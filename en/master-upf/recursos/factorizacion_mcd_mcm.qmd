@@ -1,11 +1,11 @@
 ---
-title: "Factoring, Maximum Common Divider (MCD) and Minimum Common Multiple (mcm)"
-subtitle: "Calculator for factorial decomposition, MCD and mcm"
+title: "Factorisation, Greatest Common Divisor (GCD) and Lowest Common Multiple (LCM)"
+subtitle: "Calculator and practice for prime factorisation, GCD and LCM"
 filename: factorizacion_mcd_mcm
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Calculator to help understand factorial decomposition, MCD and mcm"
+description: "Calculator and practice to understand prime factorisation, GCD and LCM"
 categories: [Maths]
 toc: true
 number-sections: true
@@ -19,369 +19,51 @@ format: html
 html-table-processing: none
 ---
 
-## About this Factoring Tool, MCD and mcm
+## About this tool
 
-The tool **Factorization, MCD and mcm** is an interactive web application designed for secondary school students to practice the decomposition of natural numbers into prime factors and the calculation of the Maximum Common Divider (MCD) and the minimum common multiple (mcm) visually and immediately. Simply enter a set of numbers into a text field to instantly get your factor tree, exponent table, and both results with your mathematical justification.
+**Factorisation, GCD and LCM** is an interactive web application for secondary school students to practise splitting natural numbers into prime factors and finding the Greatest Common Divisor (GCD) and the Lowest Common Multiple (LCM). Enter a set of numbers to get their factor trees, the table of exponents and both results with their justification.
 
-It is a self-contained resource in a single HTML file, so it works directly in any browser without installation or internet connection.
+It is a single self-contained HTML file, so it works in any browser without installation.
 
 ## Purpose and objectives
 
-The purpose of this tool is to reinforce one of the fundamental blocks of arithmetic in secondary: factor decomposition and its application to the calculation of MCD and mcm, contents that are key to work fractions, proportionality and problem solving. By automating the calculations and showing the procedure step by step, the resource allows the student to check their own results and understand the reasoning behind them, rather than merely memorizing an algorithm.
+The aim is to reinforce prime factorisation and its use in calculating the GCD and the LCM, which are key for working with fractions, proportionality and problem solving. The specific objectives are:
 
-Specific objectives of the tool include:
-
-- Decompose several natural numbers into their prime factors, visualizing the process using a factorization tree and its expression in the form of powers.
-- Organize the prime factors of all numbers entered in a comparative table of exponents, facilitating the identification of common and non-common factors.
-- Calculate the MCD by taking the common prime factors raised to the lowest exponent, understanding the mathematical criterion that underpins this calculation.
-- Calculate the mcm by taking all the prime factors, common and uncommon, raised to the greatest exponent, reinforcing the conceptual difference with respect to the MCD.
-- Practice with different sets of numbers autonomously, receiving immediate feedback on invalid inputs (decimal, negative or less than two numbers).
+- Split several natural numbers into prime factors, using a factor tree and power notation.
+- Compare the exponents of all the numbers in a table to identify common and non-common factors.
+- Calculate the GCD by taking the common prime factors raised to the lowest exponent.
+- Calculate the LCM by taking all the prime factors, common and non-common, raised to the highest exponent.
+- Practise independently, with immediate feedback.
 
 ## Instructions for use
 
-The operation of the tool is simple and does not require any prior configuration steps.
+### Entering data
 
-### Introduction of data
+Write between 2 and 10 natural numbers in the text field, separated by commas or spaces (for example, "24, 36, 60"). Decimals, negative numbers and thousands separators are not accepted.
 
-In the text field at the top, write at least two natural numbers, separated by commas or spaces (for example, "24, 36, 60"). The tool does not support decimal or negative numbers, and displays an error message if the entry does not meet these requirements or if a single number is entered.
+### Results
 
-### Calculation of results
+Press **"Calculate"** (or the Enter key) to see the prime factorisation of each number, the table of exponents, the GCD and the LCM, a check of the results and, for two numbers, the Euclidean algorithm.
 
-When you press the **"Calculate"** button (or press the Enter key), the application processes the numbers entered and displays the results organized into several sections. First, the numbers entered as a summary appear, followed by the decomposition into prime factors of each, represented both in power notation and in a factorization tree.
+### Restarting
 
-Below is a table of exponents that compares, for each detected prime factor, the corresponding exponent in each of the numbers entered. Finally, the calculated MCD and mcm are presented, accompanied by a brief explanation of the criterion used (lower exponent for the MCD, higher exponent for the mcm).
+The **"Clear"** button empties the input field and hides the previous results.
 
-### Restarting the tool
+### Practice, problems and tips
 
-The button **"Clean up"** deletes the contents of the input field and hides previous results, leaving the tool ready to enter a new set of numbers.
+Besides the calculator, the tool has three sections:
 
+- **Practice**: exercises at three levels in which you factorise, choose the exponents and calculate the GCD and the LCM, with graded hints and feedback on each mistake.
+- **Problems**: nine situations in context with changing figures, where you first decide whether the GCD or the LCM is needed.
+- **Tips**: how to read the questions, divisibility rules, typical mistakes, shortcuts and uses in upper secondary.
+
+The language (Spanish, Catalan or English) is chosen at the top of the tool.
+
+## Calculator and practice
+
+::: {.column-screen-inset-right}
 ```{=html}
-<div id="tool-factorizacion" class="math-tool-wrapper">
-<style>
-  #tool-factorizacion * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-  #tool-factorizacion {
-    margin: 0; padding: 20px;
-    background: var(--bs-body-bg, #f8f9fa);
-    border: 1px solid #dee2e6;
-    border-radius: 12px;
-    max-width: 100%;
-    overflow: hidden;
-  }
-  #tool-factorizacion .card {
-    background: transparent;
-    max-width: 100%;
-    width: 100%;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-  }
-  #tool-factorizacion h1 {
-    text-align: center;
-    color: #2a5298;
-    margin-top: 0;
-    font-size: 24px;
-  }
-  #tool-factorizacion p.subtitle {
-    text-align: center;
-    color: #555;
-    margin-top: -8px;
-    margin-bottom: 25px;
-    font-size: 14px;
-  }
-  #tool-factorizacion .input-area {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-    flex-wrap: wrap;
-  }
-  #tool-factorizacion .input-area input[type=text] {
-    flex: 1;
-    padding: 12px 14px;
-    border: 2px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    min-width: 250px;
-  }
-  #tool-factorizacion .input-area input[type=text]:focus { border-color: #2a5298; outline: none; }
-  #tool-factorizacion button {
-    background: #2a5298;
-    color: #fff;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background .2s;
-  }
-  #tool-factorizacion button:hover { background: #1e3c72; }
-  #tool-factorizacion button.secondary {
-    background: #888;
-  }
-  #tool-factorizacion button.secondary:hover { background: #666; }
-  #tool-factorizacion .hint {
-    font-size: 13px;
-    color: #777;
-    margin-bottom: 20px;
-  }
-  #tool-factorizacion .error {
-    background: #ffe0e0;
-    color: #a10000;
-    border: 1px solid #ffb3b3;
-    padding: 10px 14px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    display: none;
-  }
-  #tool-factorizacion .results {
-    display: none;
-  }
-  #tool-factorizacion .section {
-    margin-top: 25px;
-  }
-  #tool-factorizacion .section h2 {
-    color: #2a5298;
-    border-bottom: 2px solid #dee2e6;
-    padding-bottom: 6px;
-    font-size: 20px;
-  }
-  #tool-factorizacion table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-  }
-  #tool-factorizacion th, #tool-factorizacion td {
-    border: 1px solid #ddd;
-    padding: 8px 12px;
-    text-align: center;
-    font-size: 15px;
-  }
-  #tool-factorizacion th { background: #f0f4f8; color: #2a5298; }
-  #tool-factorizacion .factor-tree {
-    font-family: 'Courier New', monospace;
-    background: #f7f9fc;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 14px;
-    margin-top: 8px;
-    white-space: pre;
-    font-size: 15px;
-    overflow-x: auto;
-  }
-  #tool-factorizacion .result-box {
-    display: inline-block;
-    background: #eef7ee;
-    border: 1px solid #a8d8a8;
-    border-radius: 8px;
-    padding: 12px 20px;
-    margin: 8px 8px 0 0;
-    font-size: 17px;
-    color: #1a5c1a;
-  }
-  #tool-factorizacion .result-box b { font-size: 22px; }
-  #tool-factorizacion .steps {
-    background: #fdfdf2;
-    border: 1px solid #e6e6a8;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-top: 10px;
-    font-size: 14px;
-    color: #555;
-  }
-  #tool-factorizacion .chip {
-    display: inline-block;
-    background: #e8eef5;
-    color: #2a5298;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 14px;
-    margin: 2px;
-  }
-</style>
-<div class="card">
-  <h1>Factoring, MCD and mcm</h1>
-  <p class="subtitle">Enter a group of natural numbers to break them down into prime factors and calculate their Maximum Common Divider (MCD) and least common multiple (mcm).</p>
-
-  <div class="input-area">
-    <input type="text" id="numbersInput" placeholder="Ex: 24, 36, 60" autofocus>
-    <button onclick="calcular()">Calculate</button>
-    <button class="secondary" onclick="limpiar()">Clear</button>
-  </div>
-  <p class="hint">Write the natural numbers separated by commas or spaces (minimum 2 numbers, no decimals or negatives).</p>
-
-  <div class="error" id="errorBox"></div>
-
-  <div class="results" id="results">
-
-    <div class="section">
-      <h2>Numbers entered</h2>
-      <div id="numbersChips"></div>
-    </div>
-
-    <div class="section">
-      <h2>Decomposition into prime factors</h2>
-      <div id="factorizations"></div>
-    </div>
-
-    <div class="section">
-      <h2>Table of exponents</h2>
-      <div id="exponentTable"></div>
-    </div>
-
-    <div class="section">
-      <h2>Maximum Common Divider (MCD)</h2>
-      <div id="mcdBox"></div>
-    </div>
-
-    <div class="section">
-      <h2>Minimum Common Multiple (mcm)</h2>
-      <div id="mcmBox"></div>
-    </div>
-
-  </div>
-</div>
-
-<script>
-function factorize(n) {
-  let factors = [];
-  let num = n;
-  let d = 2;
-  while (d * d <= num) {
-    while (num % d === 0) {
-      factors.push(d);
-      num /= d;
-    }
-    d++;
-  }
-  if (num > 1) factors.push(num);
-  return factors;
-}
-
-function factorsToExponentMap(factors) {
-  let map = {};
-  factors.forEach(f => { map[f] = (map[f] || 0) + 1; });
-  return map;
-}
-
-function factorizationString(map) {
-  return Object.keys(map).sort((a,b)=>a-b).map(p => map[p] === 1 ? p : `${p}^${map[p]}`).join(' x ');
-}
-
-function buildTree(n) {
-  let lines = [];
-  let num = n;
-  let d = 2;
-  lines.push(`${num} |`);
-  while (num > 1) {
-    while (num % d === 0) {
-      lines.push(`${num.toString().padStart(String(n).length)} | ${d}`);
-      num = num / d;
-    }
-    d++;
-  }
-  lines.push(`${1}`.padStart(String(n).length) + ' |');
-  return lines.join('\n');
-}
-
-function limpiar() {
-  document.getElementById('numbersInput').value = '';
-  document.getElementById('results').style.display = 'none';
-  document.getElementById('errorBox').style.display = 'none';
-  document.getElementById('numbersInput').focus();
-}
-
-function calcular() {
-  const errorBox = document.getElementById('errorBox');
-  errorBox.style.display = 'none';
-  const raw = document.getElementById('numbersInput').value;
-  const parts = raw.split(/[\s,]+/).filter(x => x.length > 0);
-
-  if (parts.length < 2) {
-    errorBox.textContent = 'Enter at least two numbers separated by commas or spaces.';
-    errorBox.style.display = 'block';
-    document.getElementById('results').style.display = 'none';
-    return;
-  }
-
-  let numbers = [];
-  for (const p of parts) {
-    if (!/^\d+$/.test(p)) {
-      errorBox.textContent = `"${p}"is not a valid natural number. Use only positive integers.`;
-      errorBox.style.display = 'block';
-      document.getElementById('results').style.display = 'none';
-      return;
-    }
-    const n = parseInt(p, 10);
-    if (n < 1) {
-      errorBox.textContent = 'Numbers must be greater than 0.';
-      errorBox.style.display = 'block';
-      document.getElementById('results').style.display = 'none';
-      return;
-    }
-    numbers.push(n);
-  }
-
-  document.getElementById('numbersChips').innerHTML = numbers.map(n => `<span class="chip">${n}</span>`).join(' ');
-
-  let factorMaps = [];
-  let factorizeHTML = '';
-  numbers.forEach(n => {
-    const factors = factorize(n);
-    const map = factorsToExponentMap(factors);
-    factorMaps.push(map);
-    factorizeHTML += `
-      <div style="margin-bottom:18px;">
-        <b>${n}</b> = ${factorizationString(map)}
-        <div class="factor-tree">${buildTree(n)}</div>
-      </div>`;
-  });
-  document.getElementById('factorizations').innerHTML = factorizeHTML;
-
-  let allPrimes = new Set();
-  factorMaps.forEach(m => Object.keys(m).forEach(p => allPrimes.add(parseInt(p))));
-  allPrimes = Array.from(allPrimes).sort((a,b)=>a-b);
-
-  let tableHTML = '<table><tr><th>Number</th>' + allPrimes.map(p => `<th>${p}</th>`).join('') + '</tr>';
-  numbers.forEach((n, idx) => {
-    tableHTML += `<tr><td><b>${n}</b></td>`;
-    allPrimes.forEach(p => {
-      tableHTML += `<td>${factorMaps[idx][p] || 0}</td>`;
-    });
-    tableHTML += '</tr>';
-  });
-  tableHTML += '</table>';
-  document.getElementById('exponentTable').innerHTML = tableHTML;
-
-  let mcdExp = {};
-  let mcmExp = {};
-  allPrimes.forEach(p => {
-    let exps = factorMaps.map(m => m[p] || 0);
-    mcdExp[p] = Math.min(...exps);
-    mcmExp[p] = Math.max(...exps);
-  });
-
-  let mcd = 1, mcm = 1;
-  allPrimes.forEach(p => {
-    mcd *= Math.pow(p, mcdExp[p]);
-    mcm *= Math.pow(p, mcmExp[p]);
-  });
-
-  const mcdFactorsStr = allPrimes.filter(p => mcdExp[p] > 0).map(p => mcdExp[p] === 1 ? p : `${p}^${mcdExp[p]}`).join(' x ') || '1';
-  const mcmFactorsStr = allPrimes.filter(p => mcmExp[p] > 0).map(p => mcmExp[p] === 1 ? p : `${p}^${mcmExp[p]}`).join(' x ');
-
-  document.getElementById('mcdBox').innerHTML = `
-    <div class="result-box">MCD(${numbers.join(', ')}) = <b>${mcd}</b></div>
-    <div class="steps">Take the common prime factors raised to <b>minor</b> exponent: ${mcdFactorsStr} = ${mcd}</div>`;
-
-  document.getElementById('mcmBox').innerHTML = `
-    <div class="result-box">mcm(${numbers.join(', ')}) = <b>${mcm}</b></div>
-    <div class="steps">All prime factors (common and non-common) are taken to be <b>major</b> exponent: ${mcmFactorsStr} = ${mcm}</div>`;
-
-  document.getElementById('results').style.display = 'block';
-}
-
-document.getElementById('numbersInput').addEventListener('keyup', function(e){
-  if (e.key === 'Enter') calcular();
-});
-</script>
-</div>
+<iframe src="factorizacion_mcd_mcm/factorizacion_mcd_mcm.html" title="Factorisation, GCD and LCM" style="width:100%; height:85vh; min-height:620px; border:1px solid #d9dee8; border-radius:12px;" loading="lazy"></iframe>
 ```
+:::
+

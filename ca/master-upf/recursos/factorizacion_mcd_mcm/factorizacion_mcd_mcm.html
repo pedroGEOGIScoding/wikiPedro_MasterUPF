@@ -184,7 +184,7 @@
 <body>
 <template id="app-es">
 <div class="card">
-  <div class="lang"><label for="lang-select">Idioma / Llengua</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option></select></div>
+  <div class="lang"><label for="lang-select">Idioma / Llengua / Language</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option></select></div>
   <h1>Factorización, MCD y mcm</h1>
   <p class="subtitle">Introduce un grupo de números naturales para descomponerlos en factores primos y calcular su Máximo Común Divisor (MCD) y su mínimo común múltiplo (mcm).</p>
 
@@ -806,7 +806,7 @@ nuevaPractica(1);
 </script>
 <template id="app-ca">
 <div class="card">
-  <div class="lang"><label for="lang-select">Idioma / Llengua</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option></select></div>
+  <div class="lang"><label for="lang-select">Idioma / Llengua / Language</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option></select></div>
   <h1>Factorització, MCD i mcm</h1>
   <p class="subtitle">Introdueix un grup de nombres naturals per descompondre'ls en factors primers i calcular-ne el màxim comú divisor (MCD) i el mínim comú múltiple (mcm).</p>
 
@@ -1426,10 +1426,635 @@ function solucionProblema() {
 $('probMenu').innerHTML = PROBLEMAS.map((p, i) => `<button class="light small" onclick="nuevoProblema(${i})">${i + 1}. ${p[0]}</button>`).join('');
 nuevaPractica(1);
 </script>
+<template id="app-en">
+<div class="card">
+  <div class="lang"><label for="lang-select">Idioma / Llengua / Language</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option></select></div>
+  <h1>Factorisation, GCD and LCM</h1>
+  <p class="subtitle">Enter a group of natural numbers to split them into prime factors and find their greatest common divisor (GCD) and lowest common multiple (LCM).</p>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-calc" aria-selected="true" onclick="pestana('calc')">Calculator</button>
+    <button role="tab" id="t-prac" aria-selected="false" onclick="pestana('prac')">Practice</button>
+    <button role="tab" id="t-prob" aria-selected="false" onclick="pestana('prob')">Problems</button>
+    <button role="tab" id="t-tips" aria-selected="false" onclick="pestana('tips')">Tips</button>
+  </nav>
+
+  <section class="panel" id="p-calc">
+  <p class="hint">Before pressing “Calculate”, try to estimate the result: the GCD cannot be larger than the smallest number and the LCM cannot be smaller than the largest one.</p>
+  <label class="lbl" for="numbersInput">Numbers</label>
+  <div class="input-area">
+    <input type="text" id="numbersInput" placeholder="E.g. 24, 36, 60" autofocus>
+    <button onclick="calcular()">Calculate</button>
+    <button class="secondary" onclick="limpiar()">Clear</button>
+  </div>
+  <p class="hint">Write the natural numbers separated by commas or spaces (between 2 and 10 numbers, no decimals or negatives, up to 10<sup>12</sup> each).</p>
+
+  <div class="row">
+    <button class="light small" onclick="ejemplo('24, 36, 60')">Example: three numbers</button>
+    <button class="light small" onclick="ejemplo('15, 28')">Coprime</button>
+    <button class="light small" onclick="ejemplo('18, 90')">One divides the other</button>
+    <button class="light small" onclick="ejemplo(null)">Random</button>
+  </div>
+
+  <div class="error" id="errorBox" role="alert"></div>
+  <div class="notice" id="noticeBox" role="status"></div>
+
+  <div class="results" id="results">
+
+    <div class="section">
+      <h2>Numbers entered</h2>
+      <div id="numbersChips"></div>
+    </div>
+
+    <div class="section">
+      <h2>Prime factorisation</h2>
+      <div id="factorizations"></div>
+    </div>
+
+    <div class="section">
+      <h2>Table of exponents</h2>
+      <div id="exponentTable"></div>
+    </div>
+
+    <div class="section">
+      <h2>Greatest common divisor (GCD)</h2>
+      <div id="mcdBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>Lowest common multiple (LCM)</h2>
+      <div id="mcmBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>Check and go further</h2>
+      <div id="extraBox"></div>
+    </div>
+
+  </div>
+  </section>
+
+  <section class="panel" id="p-prac" hidden>
+    <p>Do the factorisation yourself, choose the exponents and calculate. Ask for hints only when you need them.</p>
+    <div class="row">
+      <button class="small" onclick="nuevaPractica(1)">Level 1: two numbers</button>
+      <button class="small" onclick="nuevaPractica(2)">Level 2: larger numbers</button>
+      <button class="small" onclick="nuevaPractica(3)">Level 3: three numbers</button>
+    </div>
+    <div class="score" id="pracScore"></div>
+    <div id="pracArea"></div>
+  </section>
+
+  <section class="panel" id="p-prob" hidden>
+    <p>First decide whether the problem asks for the GCD or the LCM. The figures change every time you repeat a problem.</p>
+    <div class="row" id="probMenu"></div>
+    <div class="score" id="probScore"></div>
+    <div id="probArea"></div>
+  </section>
+
+  <section class="panel" id="p-tips" hidden>
+    <details open><summary>GCD or LCM? How to read the question</summary>
+      <ul>
+        <li><b>GCD</b>: sharing out, cutting or grouping into equal parts, <b>as large as possible</b> and with nothing left over. The result is a divisor of the data.</li>
+        <li><b>LCM</b>: coinciding again, or gathering the <b>smallest</b> amount that can be made with groups of several sizes. The result is a multiple of the data.</li>
+        <li>Do not rely only on the words “greatest” or “least”: ask yourself whether the answer <b>divides</b> the data or is a <b>multiple</b> of them.</li>
+      </ul>
+    </details>
+    <details><summary>Divisibility rules</summary>
+      <ul>
+        <li><b>2</b>: the last digit is even.</li>
+        <li><b>3</b>: the sum of the digits is a multiple of 3 (in 123, 1+2+3 = 6).</li>
+        <li><b>5</b>: it ends in 0 or 5.</li>
+        <li><b>11</b>: the difference between the sums of alternate digits is 0 or a multiple of 11.</li>
+        <li>To find out whether <i>n</i> is prime, it is enough to try the primes <i>p</i> such that <i>p</i><sup>2</sup> ≤ <i>n</i>.</li>
+      </ul>
+    </details>
+    <details><summary>The two rules and typical mistakes</summary>
+      <ul>
+        <li><b>GCD</b>: <b>common</b> factors with the <b>lowest</b> exponent.</li>
+        <li><b>LCM</b>: <b>common and non-common</b> factors with the <b>highest</b> exponent.</li>
+        <li>If a prime does not appear in a number, its exponent is 0, and <i>p</i><sup>0</sup> = 1.</li>
+        <li>1 is not a prime number.</li>
+        <li>Multiplying all the numbers gives a common multiple, but not always the lowest one.</li>
+      </ul>
+    </details>
+    <details><summary>Shortcuts</summary>
+      <ul>
+        <li>If <i>a</i> divides <i>b</i>: GCD(<i>a</i>, <i>b</i>) = <i>a</i> and LCM(<i>a</i>, <i>b</i>) = <i>b</i>.</li>
+        <li>With <b>two</b> numbers: GCD(<i>a</i>, <i>b</i>) · LCM(<i>a</i>, <i>b</i>) = <i>a</i> · <i>b</i>. With three it is not true in general.</li>
+        <li>Euclidean algorithm: divide, replace with the divisor and the remainder, and repeat. The last non-zero remainder is the GCD.</li>
+      </ul>
+    </details>
+    <details><summary>What it is used for in upper secondary</summary>
+      <ul>
+        <li><b>Fractions</b>: 5/24 + 7/36 = 15/72 + 14/72 = 29/72, because LCM(24, 36) = 72.</li>
+        <li><b>Polynomials</b>: with <i>x</i><sup>2</sup> − 4 = (<i>x</i> − 2)(<i>x</i> + 2) and <i>x</i><sup>2</sup> + 4<i>x</i> + 4 = (<i>x</i> + 2)<sup>2</sup>, the GCD is <i>x</i> + 2 and the LCM is (<i>x</i> − 2)(<i>x</i> + 2)<sup>2</sup>.</li>
+        <li><b>Radicals</b>: the common index of a fourth root and a sixth root is LCM(4, 6) = 12.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+</template>
+<script type="text/plain" id="js-en">
+function factorize(n) {
+  let factors = [];
+  let num = n;
+  let d = 2;
+  while (d * d <= num) {
+    while (num % d === 0) {
+      factors.push(d);
+      num /= d;
+    }
+    d++;
+  }
+  if (num > 1) factors.push(num);
+  return factors;
+}
+
+function factorsToExponentMap(factors) {
+  let map = {};
+  factors.forEach(f => { map[f] = (map[f] || 0) + 1; });
+  return map;
+}
+
+/* Potencias y productos con notación matemática: 2³ · 3 */
+function factorizationString(map) {
+  return Object.keys(map).sort((a,b)=>a-b)
+    .map(p => map[p] === 1 ? p : `${p}<sup>${map[p]}</sup>`)
+    .join(' · ');
+}
+
+function criterio(q, p) {
+  if (q === p) return `${p} is prime`;
+  const cifras = String(q).split('').map(Number);
+  if (p === 2) return 'ends in an even digit';
+  if (p === 3) return `its digits add up to ${cifras.reduce((a,b)=>a+b,0)}, a multiple of 3`;
+  if (p === 5) return `acaba en ${q % 10}`;
+  if (p === 11) return `alternate digits: the difference is a multiple of 11`;
+  return `${q} = ${p} · ${q/p}`;
+}
+
+function buildTree(n) {
+  let q = n;
+  const rows = factorize(n).map(p => {
+    const row = `<tr><td class="q">${q}</td><td class="d">${p}</td><td class="why">${criterio(q,p)}</td></tr>`;
+    q /= p;
+    return row;
+  });
+  rows.push('<tr><td class="q">1</td><td class="d"></td><td></td></tr>');
+  return `<table class="tree">${rows.join('')}</table>`;
+}
+
+function limpiar() {
+  document.getElementById('numbersInput').value = '';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('errorBox').style.display = 'none';
+  document.getElementById('noticeBox').style.display = 'none';
+  document.getElementById('numbersInput').focus();
+}
+
+const MAX_VALOR = 1e12;   /* límite para que la factorización sea inmediata y exacta */
+const MAX_CANTIDAD = 10;
+
+function mostrarError(texto) {
+  const errorBox = document.getElementById('errorBox');
+  errorBox.textContent = texto;
+  errorBox.style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+}
+
+function calcular() {
+  const noticeBox = document.getElementById('noticeBox');
+  document.getElementById('errorBox').style.display = 'none';
+  noticeBox.style.display = 'none';
+  const raw = document.getElementById('numbersInput').value.trim();
+  const comaPegada = /\d,\d/.test(raw);
+
+  const millar = raw.match(/(?<!\d)[1-9]\d{0,2}(,000)+(?!\d)/);
+  if (millar) return mostrarError(`Write “${millar[0]}” without thousands separators: ${millar[0].replace(/,/g,'')}.`);
+
+  /* «1,5 2»: mezcla comas pegadas y espacios, puede ser un decimal */
+  if (comaPegada && /\d\s+\d/.test(raw)) {
+    return mostrarError(`It is not clear whether “${raw}” contains decimals. Only natural numbers are allowed. If they are different numbers, separate them all in the same way, for example: 1, 5, 2.`);
+  }
+
+  const parts = raw.split(/[\s,;]+/).filter(x => x.length > 0);
+  if (parts.length < 2) return mostrarError('Enter at least two numbers separated by commas or spaces.');
+  if (parts.length > MAX_CANTIDAD) return mostrarError(`Enter no more than ${MAX_CANTIDAD} numbers.`);
+
+  let numbers = [];
+  for (const p of parts) {
+    if (!/^\d+$/.test(p) && /^\d{1,3}(\.\d{3})+$/.test(p)) return mostrarError(`Write “${p}” without thousands separators: ${p.replace(/\./g,'')}.`);
+    if (!/^\d+$/.test(p) && /^-/.test(p)) return mostrarError(`“${p}” is negative. The natural numbers accepted by this calculator start at 1.`);
+    if (!/^\d+$/.test(p)) return mostrarError(`"${p}" is not a valid natural number. Use positive whole numbers only.`);
+    const n = Number(p);
+    if (n < 1) return mostrarError('The numbers must be greater than 0.');
+    if (n > MAX_VALOR) return mostrarError('Number too large: the maximum allowed is 1000000000000 (one trillion).');
+    numbers.push(n);
+  }
+
+  if (comaPegada) {
+    noticeBox.textContent = `I have read the comma as a number separator: ${numbers.join('; ')}. If you meant to write a decimal, remember that only natural numbers are allowed here.`;
+    noticeBox.style.display = 'block';
+  }
+
+  document.getElementById('numbersChips').innerHTML = numbers.map(n => `<span class="chip">${n}</span>`).join(' ');
+
+  let factorMaps = [];
+  let factorizeHTML = '';
+  numbers.forEach(n => {
+    const factors = factorize(n);
+    const map = factorsToExponentMap(factors);
+    factorMaps.push(map);
+    const expresion = n === 1
+      ? '<b>1</b>: it has no prime factors (1 is not a prime number).'
+      : `<b>${n}</b> = ${factorizationString(map)}`;
+    factorizeHTML += `
+      <div style="margin-bottom:18px;">
+        ${expresion}
+        <div class="factor-tree scroll">${buildTree(n)}</div>
+      </div>`;
+  });
+  document.getElementById('factorizations').innerHTML = factorizeHTML;
+
+  let allPrimes = new Set();
+  factorMaps.forEach(m => Object.keys(m).forEach(p => allPrimes.add(parseInt(p))));
+  allPrimes = Array.from(allPrimes).sort((a,b)=>a-b);
+
+  let tableHTML = '<table><tr><th>Number</th>' + allPrimes.map(p => `<th>${p}</th>`).join('') + '</tr>';
+  numbers.forEach((n, idx) => {
+    tableHTML += `<tr><td><b>${n}</b></td>`;
+    allPrimes.forEach(p => {
+      const col = factorMaps.map(m => m[p] || 0), e = col[idx];
+      const clases = [e === Math.min(...col) && e > 0 ? 'min' : '', e === Math.max(...col) ? 'max' : ''].join(' ');
+      tableHTML += `<td class="${clases}">${e}</td>`;
+    });
+    tableHTML += '</tr>';
+  });
+  [['GCD: lowest', Math.min], ['LCM: highest', Math.max]].forEach(([nombre, f]) => {
+    tableHTML += `<tr class="res"><th>${nombre}</th>` + allPrimes.map(p => `<td>${f(...factorMaps.map(m => m[p] || 0))}</td>`).join('') + '</tr>';
+  });
+  tableHTML += '</table><p class="hint">Green background: lowest exponent of a common factor (GCD). Blue box: highest exponent (LCM).</p>';
+  tableHTML = '<div class="scroll">' + tableHTML + '</div>';
+  document.getElementById('exponentTable').innerHTML = allPrimes.length
+    ? tableHTML
+    : '<p>There is no table: the number 1 has no prime factors.</p>';
+
+  let mcdExp = {};
+  let mcmExp = {};
+  allPrimes.forEach(p => {
+    let exps = factorMaps.map(m => m[p] || 0);
+    mcdExp[p] = Math.min(...exps);
+    mcmExp[p] = Math.max(...exps);
+  });
+
+  /* BigInt: el mcm puede superar la precisión de los números normales */
+  let mcd = 1n, mcm = 1n;
+  allPrimes.forEach(p => {
+    mcd *= BigInt(p) ** BigInt(mcdExp[p]);
+    mcm *= BigInt(p) ** BigInt(mcmExp[p]);
+  });
+
+  const potencias = exps => {
+    const map = {};
+    allPrimes.filter(p => exps[p] > 0).forEach(p => { map[p] = exps[p]; });
+    return factorizationString(map);
+  };
+
+  let mcdTexto;
+  if (mcd > 1n) {
+    mcdTexto = `Take the common prime factors raised to the <b>lowest</b> exponent: ${potencias(mcdExp)} = ${mcd}`;
+  } else if (numbers.includes(1)) {
+    mcdTexto = 'The only divisor of 1 is 1 itself. Since 1 is one of the numbers, <b>GCD = 1</b>.';
+  } else if (numbers.length === 2) {
+    mcdTexto = 'The two numbers have no common prime factor, so <b>GCD = 1</b>: they are <b>coprime</b>.';
+  } else {
+    mcdTexto = 'There is no prime factor common to <b>all</b> the numbers (although some of them may share one), so <b>GCD = 1</b>.';
+  }
+
+  const mcmTexto = mcm > 1n
+    ? `Take all the prime factors (common and non-common) raised to the <b>highest</b> exponent: ${potencias(mcmExp)} = ${mcm}`
+    : 'All the numbers are 1, and the lowest positive common multiple is 1: <b>LCM = 1</b>.';
+
+  document.getElementById('mcdBox').innerHTML = `
+    <div class="result-box">GCD(${numbers.join(', ')}) = <b>${mcd}</b></div>
+    <div class="steps">${mcdTexto}</div>`;
+
+  document.getElementById('mcmBox').innerHTML = `
+    <div class="result-box">LCM(${numbers.join(', ')}) = <b>${mcm}</b></div>
+    <div class="steps">${mcmTexto}</div>`;
+
+  document.getElementById('extraBox').innerHTML = extras(numbers, mcd, mcm);
+  document.getElementById('results').style.display = 'block';
+}
+
+document.getElementById('numbersInput').addEventListener('keyup', function(e){
+  if (e.key === 'Enter') calcular();
+});
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = (a, b) => a / gcd(a, b) * b;
+const MCD = ns => ns.reduce(gcd);
+const MCM = ns => ns.reduce(lcm);
+const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const elige = v => v[azar(0, v.length - 1)];
+const expo = n => factorsToExponentMap(factorize(n));
+const fact = n => n === 1 ? '1' : factorizationString(expo(n));
+const natural = s => /^\s*\d+\s*$/.test(s) ? Number(s) : null;
+function aviso(el, texto, bien) { el.className = 'fb ' + (bien ? 'good' : 'bad'); el.innerHTML = texto; }
+
+function pestana(id) {
+  ['calc','prac','prob','tips'].forEach(k => {
+    $('p-' + k).hidden = k !== id;
+    $('t-' + k).setAttribute('aria-selected', k === id);
+  });
+}
+
+/* ---------- Calculadora ---------- */
+function ejemplo(s) {
+  if (s === null) { const g = azar(2, 12); s = [g * azar(2, 15), g * azar(2, 15), g * azar(2, 15)].slice(0, azar(2, 3)).join(', '); }
+  $('numbersInput').value = s;
+  calcular();
+}
+/* Si se cambian los datos, se ocultan los resultados anteriores */
+$('numbersInput').addEventListener('input', () => {
+  ['results','errorBox','noticeBox'].forEach(id => $(id).style.display = 'none');
+});
+
+function extras(ns, mcd, mcm) {
+  let h = `<div class="box"><h3>Check</h3>
+    <p>Each number divided by the GCD gives a whole number: ${ns.map(n => `${n} : ${mcd} = ${BigInt(n) / mcd}`).join('; ')}.</p>
+    <p>The LCM divided by each number gives a whole number: ${ns.map(n => `${mcm} : ${n} = ${mcm / BigInt(n)}`).join('; ')}.</p></div>`;
+  if (ns.length === 2) {
+    const [a, b] = ns, M = Math.max(a, b), m = Math.min(a, b);
+    if (M % m === 0) h += `<div class="box"><h3>Shortcut</h3>Since ${m} divides ${M}, straight away GCD = ${m} and LCM = ${M}.</div>`;
+    h += `<div class="box"><h3>Relationship between GCD and LCM</h3>${mcd} · ${mcm} = ${mcd * mcm} = ${a} · ${b}</div>`;
+    let x = M, y = m, pasos = [];
+    while (y) { pasos.push(`${x} = ${Math.floor(x / y)} · ${y} + ${x % y}`); [x, y] = [y, x % y]; }
+    h += `<div class="box"><h3>Another method: the Euclidean algorithm</h3>${pasos.join('<br>')}<br>The last divisor, ${x}, is the GCD.</div>`;
+  } else {
+    const prod = ns.reduce((p, n) => p * BigInt(n), 1n);
+    h += `<div class="box"><h3>Think about it</h3>GCD · LCM = ${mcd * mcm} and the product of the numbers is ${prod}. ${mcd * mcm === prod ? 'Here they match, but with more than two numbers this does not always happen.' : 'They do not match: the relationship only holds in general for two numbers.'}</div>`;
+  }
+  return h;
+}
+
+/* ---------- Pistas (comunes a práctica y problemas) ---------- */
+function darPista(E, idCaja) {
+  if (E.vistas >= E.pistas.length) return;
+  E.usoPista = true;
+  $(idCaja).insertAdjacentHTML('beforeend', `<div><b>Hint ${E.vistas + 1}.</b> ${E.pistas[E.vistas]}</div>`);
+  E.vistas++;
+}
+const marcador = { prac: { sin: 0, con: 0 }, prob: { sin: 0, con: 0 } };
+function puntuar(E, k) {
+  if (E.cerrado) return;
+  E.cerrado = true;
+  marcador[k][E.usoPista ? 'con' : 'sin']++;
+  $(k + 'Score').textContent = `Solved without hints: ${marcador[k].sin} · with hints: ${marcador[k].con}`;
+}
+
+/* ---------- Práctica guiada ---------- */
+let P = null;
+function numerosPractica(nivel) {
+  const max = nivel === 1 ? 100 : 500, k = nivel === 3 ? 3 : 2;
+  const coprimos = nivel === 2 && Math.random() < 0.15;
+  for (;;) {
+    const g = elige([2,3,4,6,8,9,10,12,15,18,20]);
+    /* primos entre sí: dos números compuestos sin factores comunes */
+    const ns = Array.from({length: k}, () => coprimos
+      ? elige([105,112,121,125,128,135,143,144,169,175,189,196,225,242,243,256])
+      : g * elige([1,2,3,4,5,6,7,8,9,10,12,14,15,18,20,21,25,27,28,35]));
+    if (new Set(ns).size < k || ns.some(n => n < 6 || n > max)) continue;
+    if (nivel === 2 && Math.max(...ns) <= 100) continue;
+    if (coprimos ? MCD(ns) !== 1 : MCD(ns) === 1) continue;
+    return ns;
+  }
+}
+
+function nuevaPractica(nivel, fijos) {
+  const ns = fijos || numerosPractica(nivel);
+  const primos = [...new Set(ns.flatMap(factorize))].sort((a, b) => a - b);
+  P = { ns, primos, q: ns.slice(), hechos: ns.map(() => []), vistas: 0, fase: 1, pistas: [], usoPista: false, cerrado: false };
+  pistasFase();
+  $('pracArea').innerHTML = `
+    <div class="box"><h3>Numbers: ${ns.join(', ')}</h3></div>
+    <div class="box"><h3>Step 1. Split into prime factors</h3><div id="f1"></div></div>
+    <div id="f2"></div><div id="f3"></div>
+    <div class="row">
+      <button class="light small" onclick="darPista(P,'pracHints')">Ask for a hint</button>
+      <button class="light small" onclick="solucionPractica()">Show solution</button>
+      <button class="small" onclick="nuevaPractica(${nivel})">Another exercise</button>
+    </div>
+    <div class="hints" id="pracHints" aria-live="polite"></div>
+    <div id="pracSol"></div>`;
+  $('f1').innerHTML = ns.map((n, i) => `<div style="margin-bottom:14px"><div id="arbol${i}"></div></div>`).join('');
+  ns.forEach((_, i) => pintaArbol(i));
+}
+
+function pistasFase() {
+  const i = P.q.findIndex(q => q > 1);
+  if (P.fase === 1) {
+    const q = P.q[i], p = factorize(q)[0];
+    P.pistas = ['Try the primes in order: 2, 3, 5, 7, 11… and repeat the same one while you can.',
+      'Rules: 2 if it ends in an even digit; 3 if the sum of the digits is a multiple of 3; 5 if it ends in 0 or 5.',
+      `The next step with ${q} is to divide by ${p}.`];
+  } else if (P.fase === 2) {
+    P.pistas = ['Look at each column separately: how many times does that prime appear in each number?',
+      'GCD: the lowest exponent (0 if it is missing from any number). LCM: the highest exponent.',
+      `In the column for factor ${P.primos[0]}, the exponents are ${P.ns.map(n => expo(n)[P.primos[0]] || 0).join(', ')}.`];
+  } else {
+    P.pistas = ['A divisor cannot be larger than any of the numbers; a multiple cannot be smaller.',
+      'Multiply the powers using the exponents you have chosen. A power with exponent 0 equals 1.',
+      `GCD = ${potenciasTexto(Math.min)} and LCM = ${potenciasTexto(Math.max)}. You just need to work them out.`];
+  }
+  P.vistas = 0;
+}
+function potenciasTexto(f) {
+  const m = {};
+  P.primos.forEach(p => { const e = f(...P.ns.map(n => expo(n)[p] || 0)); if (e) m[p] = e; });
+  return Object.keys(m).length ? factorizationString(m) : '1';
+}
+
+function pintaArbol(i) {
+  const n = P.ns[i], q = P.q[i];
+  let c = n;
+  const filas = P.hechos[i].map(p => { const f = `<tr><td class="q">${c}</td><td class="d">${p}</td></tr>`; c /= p; return f; }).join('');
+  const fin = q > 1
+    ? `<div class="row primes"><span>Which prime do you divide <b>${q}</b> by?</span>
+        ${[2,3,5,7].map(p => `<button class="light" onclick="divide(${i},${p})">${p}</button>`).join('')}
+        <input class="num" id="otro${i}" inputmode="numeric" aria-label="Another prime for ${q}" placeholder="Other" style="width:80px" onkeyup="if(event.key==='Enter')divide(${i},Number(this.value))">
+        <button class="light" onclick="divide(${i},Number($('otro${i}').value))">Divide</button></div>`
+    : `<p><b>${n}</b> = ${fact(n)}</p>`;
+  $('arbol' + i).innerHTML = `<table class="tree">${filas}<tr><td class="q">${q}</td><td class="d"></td></tr></table>${fin}<div class="fb" id="fbA${i}" aria-live="polite"></div>`;
+}
+
+function divide(i, p) {
+  const q = P.q[i], fb = $('fbA' + i);
+  if (!Number.isInteger(p) || p < 2) return aviso(fb, 'Write a prime number (2, 3, 5, 7, 11, 13…).');
+  if (factorize(p).length > 1) return aviso(fb, `${p} is not prime: ${p} = ${fact(p)}. Divide by one of its factors.`);
+  if (q % p) return aviso(fb, `${q} is not divisible by ${p}: ${q} = ${p} · ${Math.floor(q / p)} + ${q % p}.`);
+  P.q[i] = q / p; P.hechos[i].push(p);
+  pintaArbol(i);
+  $('pracHints').innerHTML = '';
+  if (P.q.every(x => x === 1)) { P.fase = 2; pintaExponentes(); }
+  pistasFase();
+}
+
+function pintaExponentes() {
+  const celdas = tipo => P.primos.map(p => `<td><input class="exp" inputmode="numeric" id="${tipo}${p}" aria-label="Exponent of factor ${p} in the ${tipo === 'd' ? 'GCD' : 'LCM'}"></td>`).join('');
+  $('f2').innerHTML = `<div class="box"><h3>Step 2. Choose the exponents</h3>
+    <div class="scroll"><table><tr><th>Number</th>${P.primos.map(p => `<th>${p}</th>`).join('')}</tr>
+    ${P.ns.map(n => `<tr><td><b>${n}</b></td>${P.primos.map(p => `<td>${expo(n)[p] || 0}</td>`).join('')}</tr>`).join('')}
+    <tr><th>GCD</th>${celdas('d')}</tr><tr><th>LCM</th>${celdas('m')}</tr></table></div>
+    <div class="row"><button class="small" onclick="compruebaExp()">Check exponents</button></div>
+    <div class="fb" id="fbE" aria-live="polite"></div></div>`;
+}
+
+function compruebaExp() {
+  let mensajes = new Set(), fallos = 0;
+  P.primos.forEach(p => {
+    const col = P.ns.map(n => expo(n)[p] || 0), min = Math.min(...col), max = Math.max(...col);
+    [['d', min, max], ['m', max, min]].forEach(([t, bien, otro]) => {
+      const inp = $(t + p), v = natural(inp.value), ok = v === bien;
+      inp.className = 'exp ' + (ok ? 'ok' : 'ko');
+      if (ok) return;
+      fallos++;
+      if (v === null) mensajes.add('Fill in all the boxes; if the factor is not used, write 0.');
+      else if (v === otro) mensajes.add(t === 'd' ? 'For the GCD take the <b>lowest</b> exponent; if the prime factor is missing from a number, it is 0.' : 'For the LCM take the <b>highest</b> exponent, even if the factor appears in only one number.');
+      else mensajes.add('Some exponent is neither the lowest nor the highest in its column.');
+    });
+  });
+  if (fallos) return aviso($('fbE'), [...mensajes].join('<br>'));
+  aviso($('fbE'), 'Correct exponents.', true);
+  if (P.fase === 3) return;
+  P.fase = 3; pistasFase(); $('pracHints').innerHTML = '';
+  $('f3').innerHTML = `<div class="box"><h3>Step 3. Calculate</h3>
+    <div class="row"><label for="rD">GCD =</label><input class="num" id="rD" inputmode="numeric">
+    <label for="rM">LCM =</label><input class="num" id="rM" inputmode="numeric">
+    <button class="small" onclick="compruebaFinal()">Check</button></div>
+    <div class="fb" id="fbD" aria-live="polite"></div><div class="fb" id="fbM" aria-live="polite"></div></div>`;
+}
+
+function errorMCD(v, ns) {
+  const D = MCD(ns), M = MCM(ns);
+  if (v === null || v < 1) return 'Write a natural number.';
+  if (v === M) return 'You have written the LCM: the GCD is a <b>divisor</b> of the numbers.';
+  if (v > Math.min(...ns)) return `Can a divisor of ${Math.min(...ns)} be larger than ${Math.min(...ns)}?`;
+  const n = ns.find(x => x % v);
+  if (n) return `Does ${v} divide ${n}? Check it.`;
+  return `${v} divides them all, but there is a larger common divisor.`;
+}
+function errorMCM(v, ns) {
+  const D = MCD(ns);
+  if (v === null || v < 1) return 'Write a natural number.';
+  if (v === D) return 'You have written the GCD: the LCM is a <b>multiple</b> of the numbers.';
+  const n = ns.find(x => v % x);
+  if (n) return `Is ${v} a multiple of ${n}? Check it.`;
+  return `${v} is a common multiple, but it is not the <b>lowest</b>.`;
+}
+
+function compruebaFinal() {
+  const d = natural($('rD').value), m = natural($('rM').value), okD = d === MCD(P.ns), okM = m === MCM(P.ns);
+  $('rD').className = 'num ' + (okD ? 'ok' : 'ko');
+  $('rM').className = 'num ' + (okM ? 'ok' : 'ko');
+  aviso($('fbD'), okD ? `Correct GCD.${d === 1 ? ' There are no prime factors common to all of them.' : ''}` : errorMCD(d, P.ns), okD);
+  aviso($('fbM'), okM ? 'Correct LCM.' : errorMCM(m, P.ns), okM);
+  if (okD && okM) puntuar(P, 'prac');
+}
+
+function solucionPractica() {
+  P.cerrado = true;
+  $('pracSol').innerHTML = `<div class="box"><h3>Solution</h3>${P.ns.map(n => `${n} = ${fact(n)}`).join('<br>')}
+    <p>GCD = ${potenciasTexto(Math.min)} = <b>${MCD(P.ns)}</b><br>LCM = ${potenciasTexto(Math.max)} = <b>${MCM(P.ns)}</b></p></div>`;
+}
+
+/* ---------- Problemas en contexto ---------- */
+function par(factores, comunes) {
+  for (;;) {
+    const g = elige(comunes), a = elige(factores), b = elige(factores);
+    if (a !== b && gcd(a, b) === 1) return [g * a, g * b, g];
+  }
+}
+const lista = ns => ns.map(n => `${n} = ${fact(n)}`).join('; ');
+function problema(tipo, ns, texto, resp, unidad, fin) { return { tipo, ns, texto, resp, unidad, fin }; }
+
+const PROBLEMAS = [
+  ['Charity packs', () => { const [a, b, g] = par([3,4,5,7,8,9,10,11], [6,8,12,15]);
+    return problema('mcd', [a, b], `With ${a} notebooks and ${b} pens, we want to make the largest possible number of identical packs with nothing left over. How many packs can be made?`, g, 'packs', `Each pack has ${a / g} notebooks and ${b / g} pens.`); }],
+  ['Buses', () => { const [a, b] = elige([[12,18],[8,12],[10,15],[12,20],[15,20],[9,12],[18,24],[20,30]]);
+    return problema('mcm', [a, b], `Two bus lines leave the station together. One leaves every ${a} minutes and the other every ${b}. How many minutes go by until they leave together again?`, lcm(a, b), 'minutes', ''); }],
+  ['Tiles', () => { const [a, b, g] = par([4,5,7,8,9,11], [30,40,50,60]);
+    return problema('mcd', [a, b], `A rectangular floor measuring ${a} cm by ${b} cm is to be covered with identical square tiles, as large as possible and without cutting any. How long is the side of each tile?`, g, 'cm', `You need ${a / g} · ${b / g} = ${a / g * b / g} tiles.`); }],
+  ['Ribbons', () => { const g = elige([12,15,18,24]), ns = elige([[4,5,7],[3,5,8],[5,6,7],[4,7,9]]).map(k => k * g);
+    return problema('mcd', ns, `Three ribbons measure ${ns[0]} cm, ${ns[1]} cm and ${ns[2]} cm. They are cut into equal pieces, as long as possible and with no waste. How long is each piece?`, g, 'cm', `There are ${ns.reduce((s, n) => s + n / g, 0)} pieces altogether.`); }],
+  ['Lights', () => { const ns = elige([[6,8,10],[4,6,9],[10,12,15],[8,12,18],[9,12,15]]);
+    return problema('mcm', ns, `Three lights blink every ${ns[0]}, ${ns[1]} and ${ns[2]} seconds. They have just blinked at the same time. How many seconds will it take for them to coincide again?`, MCM(ns), 'seconds', ''); }],
+  ['Hot dogs', () => { const [a, b] = elige([[6,8],[6,10],[8,10],[10,12],[6,14]]);
+    return problema('mcm', [a, b], `Sausages are sold in packs of ${a} and buns in bags of ${b}. What is the smallest number of hot dogs you can make without any sausage or bun left over?`, lcm(a, b), 'hot dogs', `You have to buy ${lcm(a, b) / a} packs of sausages and ${lcm(a, b) / b} bags of buns.`); }],
+  ['Gears', () => { const [a, b] = elige([[24,36],[18,30],[20,32],[16,40],[28,42],[30,45]]), m = lcm(a, b);
+    return problema('mcm', [a, b], `A gear wheel with ${a} teeth meshes with another with ${b}. The two teeth in contact are marked. How many turns does the first wheel have to make for the marks to meet again?`, m / a, 'turns', `LCM = ${m} teeth must go by: the first wheel makes ${m} : ${a} = ${m / a} turns and the second one ${m / b}.`); }],
+  ['Cubes in a box', () => { const g = elige([4,5,6,8]), k = elige([[2,3,5],[3,4,5],[3,5,7],[4,5,7]]), ns = k.map(x => x * g);
+    return problema('mcd', ns, `A ${ns[0]} × ${ns[1]} × ${ns[2]} cm box is to be completely filled with identical cubes, as large as possible. How many cubes fit in it?`, k[0] * k[1] * k[2], 'cubes', `The edge of the cube is GCD = ${g} cm and ${k.join(' · ')} cubes fit.`); }],
+  ['Students (challenge)', () => { const ns = elige([[4,5,6],[3,4,5],[6,8,9],[4,6,10]]), m = MCM(ns), r = azar(1, 2), k = azar(2, 4), lo = m * (k - 1) + r + 1, hi = m * k + r + 1;
+    return problema('mcm', ns, `Between ${lo} and ${hi} students are going on a trip. If they are grouped in ${ns[0]}s, in ${ns[1]}s or in ${ns[2]}s, there are always ${r} left over. How many students are there?`, m * k + r, 'students', `If you take away the ${r} left over, you get a common multiple: ${m} · ${k} = ${m * k}. Adding ${r} gives ${m * k + r}.`); }]
+];
+
+let Q = null;
+function nuevoProblema(i) {
+  const [titulo, gen] = PROBLEMAS[i], pr = gen(), esD = pr.tipo === 'mcd';
+  const calc = esD ? MCD(pr.ns) : MCM(pr.ns);
+  Q = Object.assign(pr, { i, calc, vistas: 0, usoPista: false, cerrado: false, elegido: false });
+  Q.pistas = ['Does what you are looking for divide the data (smaller parts) or is it a multiple of them (something that repeats or builds up)?',
+    esD ? 'This is a GCD problem: common factors with the lowest exponent.' : 'This is an LCM problem: all the factors with the highest exponent.',
+    `Start by factorising: ${lista(pr.ns)}.`];
+  $('probArea').innerHTML = `<div class="box"><h3>${titulo}</h3><p>${pr.texto}</p>
+    <div class="row"><b>1. What do you have to calculate?</b>
+      <button class="light small" onclick="eligeTipo('mcd')">GCD</button>
+      <button class="light small" onclick="eligeTipo('mcm')">LCM</button></div>
+    <div class="fb" id="fbT" aria-live="polite"></div>
+    <div id="resp" hidden><div class="row"><label for="rP"><b>2. Answer</b></label><input class="num" id="rP" inputmode="numeric" onkeyup="if(event.key==='Enter')compruebaProblema()"><span>${pr.unidad}</span>
+      <button class="small" onclick="compruebaProblema()">Check</button></div>
+    <div class="fb" id="fbP" aria-live="polite"></div></div>
+    <div class="row">
+      <button class="light small" onclick="darPista(Q,'probHints')">Ask for a hint</button>
+      <button class="light small" onclick="solucionProblema()">Show solution</button>
+      <button class="small" onclick="nuevoProblema(${i})">New figures</button></div>
+    <div class="hints" id="probHints" aria-live="polite"></div><div id="probSol"></div></div>`;
+}
+function eligeTipo(t) {
+  if (t !== Q.tipo) return aviso($('fbT'), t === 'mcd'
+    ? 'The GCD would give a number less than or equal to the data. Does the situation ask you to share out, or to wait for something to coincide or build up?'
+    : 'The LCM would give a number greater than or equal to the data. Does the situation ask you to build up, or to split the data into equal pieces?');
+  Q.elegido = true;
+  aviso($('fbT'), `Good: you have to calculate the ${t === 'mcd' ? 'GCD' : 'LCM'}.`, true);
+  $('resp').hidden = false;
+}
+function compruebaProblema() {
+  const v = natural($('rP').value), ok = v === Q.resp;
+  $('rP').className = 'num ' + (ok ? 'ok' : 'ko');
+  if (ok) { puntuar(Q, 'prob'); return aviso($('fbP'), `Correct: ${Q.resp} ${Q.unidad}. ${Q.fin}`, true); }
+  let msg;
+  if (v === null) msg = 'Write a natural number.';
+  else if (v === Q.calc) msg = `${Q.calc} is the ${Q.tipo === 'mcd' ? 'GCD' : 'LCM'}, but read the question again: there is one step left.`;
+  else if (Q.resp !== Q.calc) msg = 'First calculate the ' + (Q.tipo === 'mcd' ? 'GCD' : 'LCM') + ' and then think about what exactly you are being asked.';
+  else msg = Q.tipo === 'mcd' ? errorMCD(v, Q.ns) : errorMCM(v, Q.ns);
+  aviso($('fbP'), msg);
+}
+function solucionProblema() {
+  Q.cerrado = true;
+  $('probSol').innerHTML = `<div class="box"><h3>Solution</h3>${lista(Q.ns)}<p>${Q.tipo === 'mcd' ? 'GCD' : 'LCM'}(${Q.ns.join(', ')}) = ${Q.calc}</p><p>${Q.fin}</p><p><b>Answer: ${Q.resp} ${Q.unidad}.</b></p></div>`;
+}
+$('probMenu').innerHTML = PROBLEMAS.map((p, i) => `<button class="light small" onclick="nuevoProblema(${i})">${i + 1}. ${p[0]}</button>`).join('');
+nuevaPractica(1);
+</script>
 <script>
 /* selector de idioma: cada lengua tiene su contenido en la misma página */
 (function(){
-  const DEFAULT_LANG='ca', KEY='factorizacion_lang_'+DEFAULT_LANG, LANGS=['es','ca'];
+  const DEFAULT_LANG='ca', KEY='factorizacion_lang_'+DEFAULT_LANG, LANGS=['es','ca','en'];
   let lang=location.hash.slice(1);
   if(!LANGS.includes(lang)){ try{ lang=localStorage.getItem(KEY); }catch(e){} }
   if(!LANGS.includes(lang)) lang=DEFAULT_LANG;
