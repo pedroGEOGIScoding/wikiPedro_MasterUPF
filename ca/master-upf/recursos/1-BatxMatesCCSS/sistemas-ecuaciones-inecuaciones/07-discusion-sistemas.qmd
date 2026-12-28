@@ -1,0 +1,478 @@
+---
+title: "Tema 4.7 Discussió d'un sistema d'equacions"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Sistemes d'equacions i inequacions"
+filename: 07-discusion-sistemas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què significa discutir un sistema, sistemes equivalents i transformacions vàlides i prohibides, classificació en compatible determinat, compatible indeterminat i incompatible, criteri de les raons de coeficients a/a', b/b' i c/c' amb la seva formulació segura mitjançant productes creuats, el determinant d'ordre dos com a drecera i la seva relació amb la regla de Cramer, interpretació geomètrica dels tres casos, expressió per càlcul manipulables de les infinites solucions i discussió completa de paràmetre."
+categories: [sistemes d'equacions, 1 Batx, matemàtiques CCSS, discussió de sistemes, determinant, paràmetre, sistemes equivalents]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Què significa discutir un sistema
+
+Fins aquí l'objectiu era sempre el mateix: trobar la solució. Però en moltes situacions interessa una pregunta prèvia i més fina: ** Quantes solucions té aquest sistema?** Respondre-la sense resoldre el sistema, o abans de resoldre'l, és el que s'anomena **discuteix** el sistema.
+
+::: {.callout-note}
+## Discuteix un sistema
+
+**Discutir ** un sistema d'equacions és classificar-lo segons el nombre de solucions que té. La classificació és aquesta:
+
+- **Compatible **, si teniu alguna solució.
+  - **Compatible determinat** (abreujat **SCD**), si la solució és **única**.
+  - **Compatible indeterminat** (abreujat **SCI**), si teniu **més d'una ** solució. En els sistemes lineals, «més d'una» implica automàticament **infinites**.
+- **Incompatible ** (abreujat **SI**), si **no té cap ** solució.
+
+Discutir no és resoldre: es pot saber que un sistema té solució única sense haver-la calculat, i es pot saber que no té cap sense haver intentat trobar-la.
+:::
+
+Per què val la pena aquesta distinció? Perquè en les aplicacions el tipus de sistema és informació valuosa per si mateixa. Un sistema incompatible que modelitza una situació real avisa que les dades de l'enunciat es contradiuen; un compatible indeterminat avisa que falten dades, perquè les condicions són coherents però insuficients; i un compatible determinat garanteix que el problema està ben plantejat.
+
+En un sistema **lineal** no hi ha terme mitjà entre una i infinites solucions, i la raó és geomètrica: dues rectes diferents del pla es tallen com a màxim en un punt, i si comparteixen dos punts són la mateixa recta. La propietat falla quan el sistema deixa de ser lineal, perquè una recta i una circumferència sí que poden tallar-se en exactament dos punts.
+
+## Sistemes equivalents
+
+Tots els mètodes de resolució fan el mateix: substituir el sistema per un altre més senzill amb les mateixes solucions. Convé posar nom a aquesta idea.
+
+::: {.callout-note}
+## Definició de sistemes equivalents
+
+Dos sistemes d'equacions són **equivalents** si tenen exactament **les mateixes solucions**.
+
+No cal que tinguin el mateix nombre d'equacions ni que se semblin: l'única cosa que importa és el conjunt solució.
+:::
+
+Les transformacions que produeixen sistemes equivalents són aquestes:
+
+::: {.callout-note}
+## Transformacions que conserven les solucions
+
+1. **Intercanvia** dues equacions de lloc.
+2. **Multiplicar** (o dividir) una equació completa per un nombre **diferent de zero**.
+3. **Substituir una equació per la suma d'ella mateixa i un múltiple d'una altra **, és a dir, per $E_i + \lambda E_j$ amb $i \neq j$.
+4. **Suprimir** una equació que sigui combinació lineal de les altres, perquè no aporta informació nova.
+5. **Simplificar ** cada equació per separat: eliminar parèntesis, denominadors i decimals, agrupar termes semblants i transposar termes d'un membre a un altre.
+
+Les transformacions 1, 2 i 3 són les anomenades **operacions elementals**, i són la base tant del mètode de reducció com del mètode de Gauss.
+:::
+
+::: {.callout-warning}
+## Transformacions prohibides
+
+Hi ha operacions que semblen innocents i destrueixen informació:
+
+- **Multiplica una equació per $0$.** La converteix en $0=0$, que és certa però buida. El sistema resultant sol tenir més solucions que l'original.
+- **Substituir les dues equacions per combinacions proporcionals entre si**, com canviar $E_1$ per $E_1+E_2$ i alhora $E_2$ per $2E_1+2E_2$: les noves equacions diuen el mateix i s'ha perdut una condició.
+- **Eleva al quadrat** una equació o multiplicant-la per una expressió amb incògnites: podeu introduir solucions falses.
+
+La regla segura és senzilla: en l'operació 3, l'equació que es modifica ha de conservar el seu coeficient $1$ i només se li afegeix un múltiple de **altra** equació.
+:::
+
+**Exemple 1.** Els sistemes
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 3 \\
+x & - & y & = & 1
+\end{array}
+\right.
+\qquad\text{i}\qquad
+\left\{
+\begin{array}{rcrcr}
+2x & & & = & 4 \\
+x & - & y & = & 1
+\end{array}
+\right.
+$$
+
+són equivalents: el segon s'obté substituint la primera equació per la suma de les dues. Els dos tenen com a única solució $(2,1)$, i el segon la delata a la primera mirada. Resoldre un sistema és encadenar transformacions d'aquest tipus fins que la resposta es llegeixi sense esforç.
+
+## El criteri de les raons de coeficients
+
+Per a un sistema de dues equacions amb dues incògnites escrit en la forma
+
+$$
+\left\{
+\begin{array}{rcrcr}
+ax & + & by & = & c \\
+a'x & + & b'y & = & c'
+\end{array}
+\right.
+$$
+
+existeix un criteri de classificació purament aritmètic: basta comparar tres quocients.
+
+::: {.callout-note}
+## Criteri de les raons
+
+- Si $\dfrac{a}{a'} \neq \dfrac{b}{b'}$, el sistema és **compatible determinat**: té una solució única. Les rectes són **secants**.
+- Si $\dfrac{a}{a'} = \dfrac{b}{b'} = \dfrac{c}{c'}$, el sistema és **compatible indeterminat**: té infinites solucions. Les rectes són **coincidents**.
+- Si $\dfrac{a}{a'} = \dfrac{b}{b'} \neq \dfrac{c}{c'}$, el sistema és **incompatible**: no té solució. Les rectes són **paral·leles**.
+:::
+
+La raó de fons és fàcil de veure. Que les tres raons coincideixin significa que la segona equació és la primera multiplicada per un nombre: diu el mateix amb altres xifres, i sobra. Que coincideixin les dues primeres però no la tercera significa que els membres esquerres són proporcionals però els drets no: si $ax+by$ val $c$, llavors $a'x+b'y$ està obligat a valer $\lambda c$, i l'equació exigeix una altra cosa. Contradicció.
+
+::: {.callout-caution}
+## Cura amb els denominadors nuls
+
+El criteri de les raons s'escriu amb fraccions i, quan un coeficient de la segona equació és $0$, alguna d'aquestes fraccions no existeix. En el cas de
+
+$$
+\left\{
+\begin{array}{rcrcr}
+3x & - & 2y & = & 5 \\
+-6x & + & 4y & = & 0
+\end{array}
+\right.
+$$
+
+les dues primeres raons valen $-\dfrac{1}{2}$, però $\dfrac{c}{c'} = \dfrac{5}{0}$ no té sentit. La conclusió correcta és que la tercera raó **no** és igual a les altres dues —si ho fos, $c'$ hauria de ser $-10$— i el sistema és incompatible.
+
+Per a no dependre de divisions, el criteri s'enuncia amb **productes creuats**, que sempre estan definits:
+
+- $ab' - a'b \neq 0$ $\Rightarrow$ **SCD**.
+- $ab' - a'b = 0$ i $ac' - a'c = 0$ i $bc' - b'c = 0$ $\Rightarrow$ **SCI**.
+- $ab' - a'b = 0$ i algun de $ac' - a'c$ o $bc' - b'c$ diferent de zero $\Rightarrow$ **SI**.
+
+En l'exemple, $ab'-a'b = 3\cdot4-(-6)(-2) = 0$ i $ac'-a'c = 3\cdot0-(-6)\cdot5 = 30 \neq 0$: incompatible.
+:::
+
+**Exemple 2.** Classifica els dos sistemes següents.
+
+$$
+\text{a) } \left\{
+\begin{array}{rcrcr}
+4x & - & 6y & = & 2 \\
+-6x & + & 9y & = & -3
+\end{array}
+\right.
+\qquad\qquad
+\text{b) } \left\{
+\begin{array}{rcrcr}
+x & + & 2y & = & 1 \\
+3x & - & y & = & 11
+\end{array}
+\right.
+$$
+
+En a) les tres raons valen $-\dfrac{2}{3}$, després és **compatible indeterminat**: la segona equació és la primera multiplicada per $-\dfrac{3}{2}$. En b), $\dfrac{1}{3} \neq \dfrac{2}{-1}$, després és **compatible determinat**, amb solució única.
+
+## El determinant d'ordre dos
+
+La quantitat $ab'-a'b$ del criteri dels productes creuats té nom propi i notació específica.
+
+::: {.callout-note}
+## Determinant d'una matriu quadrada d'ordre dues
+
+S'anomena **determinant** de la matriu de coeficients del sistema al nombre
+
+$$
+D = \begin{vmatrix} a & b \\ a' & b' \end{vmatrix} = ab' - a'b
+$$
+
+Es calcula multiplicant en creu: **producte de la diagonal principal menys producte de la diagonal secundària**.
+:::
+
+::: {.callout-important}
+## Per què el determinant decideix
+
+Reduïm el sistema general eliminant la $x$. Multipliquem la primera equació per $a'$ i la segona per $-a$, i sumem:
+
+$$
+(a'b - ab')\,y = a'c - ac'
+\qquad\text{és a dir}\qquad
+-D\,y = a'c - ac'
+$$
+
+Anàlogament, eliminant la $y$ s'obté $D\,x = cb' - c'b$. Ara tot depèn de $D$:
+
+- Si $D \neq 0$, les dues equacions es poden dividir entre $D$ i hi ha **una única** solució:
+  $$
+  x = \dfrac{cb' - c'b}{ab' - a'b}, \qquad y = \dfrac{ac' - a'c}{ab' - a'b}
+  $$
+- Si $D = 0$, les equacions queden en la forma $0 = k$. Si a més els segons membres són nuls, es converteixen en $0=0$ i hi ha **infinites** solucions; si algun no ho és, la igualtat és falsa i **no hi ha ** solució.
+
+És a dir: **el determinant distingeix el cas determinat dels altres dos, i per separar aquests altres dos cal mirar els termes independents.**
+:::
+
+Les dues fórmules del cas $D\neq0$ es poden escriure de forma memoritzable observant que els numeradors són també determinants:
+
+$$
+x = \dfrac{\begin{vmatrix} c & b \\ c' & b' \end{vmatrix}}{\begin{vmatrix} a & b \\ a' & b' \end{vmatrix}},
+\qquad
+y = \dfrac{\begin{vmatrix} a & c \\ a' & c' \end{vmatrix}}{\begin{vmatrix} a & b \\ a' & b' \end{vmatrix}}
+$$
+
+El denominador és sempre $D$, i el numerador de cada incògnita s'obté substituint **su** columna de coeficients per la de termes independents. Aquesta és la **regla de Cramer**, vàlida per a sistemes de qualsevol mida i que aquí usarem com a drecera de càlcul i com a criteri de discussió.
+
+**Exemple 3.** Discute i resol, si és possible,
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & + & 3y & = & 5 \\
+x & - & y & = & 1
+\end{array}
+\right.
+$$
+
+El determinant és $D = 2\cdot(-1) - 1\cdot 3 = -2-3 = -5 \neq 0$, després el sistema és compatible determinat. Aplicant les fórmules,
+
+$$
+x = \dfrac{\begin{vmatrix} 5 & 3 \\ 1 & -1 \end{vmatrix}}{-5} = \dfrac{-5-3}{-5} = \dfrac{-8}{-5} = \dfrac{8}{5},
+\qquad
+y = \dfrac{\begin{vmatrix} 2 & 5 \\ 1 & 1 \end{vmatrix}}{-5} = \dfrac{2-5}{-5} = \dfrac{-3}{-5} = \dfrac{3}{5}
+$$
+
+Comprovació: $2\cdot\dfrac{8}{5} + 3\cdot\dfrac{3}{5} = \dfrac{16+9}{5} = 5$ i $\dfrac{8}{5}-\dfrac{3}{5} = 1$.
+
+::: {.callout-tip}
+## Tres eines per al mateix
+
+Raons, determinant i reducció són tres presentacions d'un mateix fet:
+
+- El **criteri de les raons** és el més ràpid, però cal vigilar els zeros en el denominador.
+- El **determinant** és el més segur i es generalitza a sistemes majors, encara que no distingeix per si sol incompatible d'indeterminat.
+- **Resoldre per reducció ** i llegir si surt una equació, $0=0$ o $0=k$ és el més lent i el que mai falla, i a més dóna la solució.
+
+Bon hàbit: discutir amb el determinant i, si surt $D=0$, mirar els termes independents.
+:::
+
+## Interpretació geomètrica
+
+La discussió té una lectura visual que el determinant completa.
+
+| Àlgebra | Determinant | Rectes | Tipus | Solucions |
+|---|---|---|---|---|
+| $\dfrac{a}{a'}\neq\dfrac{b}{b'}$ | $D \neq 0$ | secants | SCD | una |
+| $\dfrac{a}{a'}=\dfrac{b}{b'}=\dfrac{c}{c'}$ | $D = 0$ | coincidents | SCI | infinites |
+| $\dfrac{a}{a'}=\dfrac{b}{b'}\neq\dfrac{c}{c'}$ | $D = 0$ | paral·leles | SI | cap |
+
+: Discussió d'un sistema lineal de dues equacions amb dues incògnites {.striped}
+
+Que $D = ab'-a'b$ s'anul·li significa que els pendents coincideixen, perquè $-\dfrac{a}{b} = -\dfrac{a'}{b'}$ equival a $ab'=a'b$: **el determinant mesura el paral·lelisme**.
+
+## Com s'escriuen les infinites solucions
+
+Dir «infinites solucions» no és una resposta completa: cal descriure-les.
+
+::: {.callout-note}
+## Expressió paramètrica de la solució d'un SCI
+
+1. Comprova que el sistema és compatible indeterminat (les dues equacions són proporcionals) i **queda't amb una sola equació**; l'altra sobra.
+2. Iguala una de les incògnites a un **paràmetre**: $y = \lambda$, amb $\lambda \in \mathbb{R}$.
+3. Desplaça l'altra incògnita en funció de $\lambda$.
+4. Escriu la solució com un parell que depèn de $\lambda$ i, si vols, dóna dues o tres solucions concretes assignant valors a $\lambda$.
+:::
+
+**Exemple 4.** Descriu les solucions de
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & - & 4y & = & 6 \\
+x & - & 2y & = & 3
+\end{array}
+\right.
+$$
+
+La primera equació és el doble de la segona, així que el sistema és compatible indeterminat i n'hi ha prou amb $x-2y=3$. Prenent $y=\lambda$ resulta $x = 3+2\lambda$, de manera que les solucions són
+
+$$
+(x,y) = (3+2\lambda,\ \lambda), \qquad \lambda \in \mathbb{R}
+$$
+
+Amb $\lambda = 0$ surt $(3,0)$; amb $\lambda=1$, $(5,1)$; amb $\lambda=-2$, $(-1,-2)$. Totes elles i només elles són els punts de la recta $x-2y=3$. El nombre de paràmetres necessaris s'anomena **grau de llibertat**, i en un sistema de dues incògnites compatible indeterminat sempre és $1$.
+
+### Applet · Discussió d'un sistema 2×2 {.unnumbered}
+
+Escriu els sis coeficients del sistema i observa alhora les tres raons $a/a'$, $b/b'$ i $c/c'$ amb l'advertiment corresponent si algun denominador és nul, el valor del determinant $D$ amb el seu càlcul en creu, la posició relativa de les dues rectes i la classificació raonada del sistema. Quan el sistema resulta compatible indeterminat, apareix a més l'expressió paramètrica de les infinites solucions. Les entrades admeten enters, decimals amb coma —com $1{,}5$— i fraccions amb barra —com $3/4$.
+
+::: {#panel-discusion2 .applet-panel data-applet-sys="discusion2"}
+:::
+
+Un experiment que convé fer: fixa els coeficients de les incògnites de manera que $D=0$ i canvia només els termes independents. El sistema salta entre incompatible i indeterminat sense que el determinant es mogui, la qual cosa demostra que $D=0$ per si sol no decideix quin dels dos casos es dóna.
+
+## Sistemes amb un paràmetre
+
+Un **sistema amb paràmetre** és un sistema en el qual algun coeficient o algun terme independent no és un nombre concret, sinó una lletra —habitualment $k$, $m$ o $a$— que pot prendre qualsevol valor real. No és un sistema, sinó una família infinita de sistemes, un per cada valor del paràmetre, i l'objectiu és classificar-los tots alhora.
+
+::: {.callout-note}
+## Mètode per a discutir un sistema amb un paràmetre
+
+1. **Calcula el determinant** $D$ de la matriu de coeficients. Sortirà una expressió que depèn del paràmetre.
+2. **Torna l'equació $D=0$.** Les seves solucions són els **valors crítics** del paràmetre: els únics en què el sistema pot deixar de ser compatible determinat.
+3. **Per a tot valor del paràmetre diferent dels crítics **, $D \neq 0$ i el sistema és compatible determinat. Si es demana, dóna la solució en funció del paràmetre.
+4. **Estudia cada valor crític per separat.** Substitueix aquest valor concret en el sistema i clasifícal amb les raons o resolent-lo: sortirà compatible indeterminat o incompatible.
+5. **Redacta la discussió ** en una taula o llista de casos, sense deixar cap valor del paràmetre sense classificar.
+:::
+
+El pas 4 és el que més s'oblida: saber que $D=0$ per a un cert valor del paràmetre no diu si en aquest cas hi ha infinites solucions o cap. Cal substituir i mirar.
+
+**Exemple 5.** Discuteix, segons els valors de $k$, el sistema
+
+$$
+\left\{
+\begin{array}{rcrcr}
+kx & + & y & = & 1 \\
+x & + & ky & = & 1
+\end{array}
+\right.
+$$
+
+El determinant és
+
+$$
+D = \begin{vmatrix} k & 1 \\ 1 & k \end{vmatrix} = k^2 - 1
+$$
+
+i s'anul·la quan $k^2=1$, és a dir, per a $k=1$ i $k=-1$. Aquests són els dos valors crítics.
+
+**Cas $k \neq 1$ i $k \neq -1$.** Com $D = k^2-1 \neq 0$, el sistema és **compatible determinat**. La seva solució s'obté amb les fórmules del determinant:
+
+$$
+x = \dfrac{\begin{vmatrix} 1 & 1 \\ 1 & k \end{vmatrix}}{k^2-1} = \dfrac{k-1}{k^2-1} = \dfrac{k-1}{(k-1)(k+1)} = \dfrac{1}{k+1}
+$$
+
+i per simetria $y = \dfrac{1}{k+1}$. Es comprova: $k\cdot\dfrac{1}{k+1} + \dfrac{1}{k+1} = \dfrac{k+1}{k+1} = 1$.
+
+**Cas $k=1$.** Resta
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 1 \\
+x & + & y & = & 1
+\end{array}
+\right.
+$$
+
+Les dues equacions són idèntiques: **compatible indeterminat**, amb solucions $x = 1-\lambda$, $y=\lambda$. Geomètricament, les dues rectes s'han superposat.
+
+**Cas $k=-1$.** Resta
+
+$$
+\left\{
+\begin{array}{rcrcr}
+-x & + & y & = & 1 \\
+x & - & y & = & 1
+\end{array}
+\right.
+$$
+
+Sumant les dues equacions s'obté $0 = 2$, fals: **incompatible**. La primera equació diu que $y-x$ val $1$ i la segona que val $-1$. Geomètricament, les dues rectes s'han tornat paral·leles.
+
+La discussió completa es resumeix així:
+
+| Valors de $k$ | $D = k^2-1$ | Tipus | Solucions |
+|---|---|---|---|
+| $k \neq 1$ i $k \neq -1$ | $\neq 0$ | SCD | $x = y = \dfrac{1}{k+1}$ |
+| $k = 1$ | $0$ | SCI | $x=1-\lambda$, $y=\lambda$ |
+| $k = -1$ | $0$ | SI | cap |
+
+: Discussió del sistema de l'exemple 5 {.striped}
+
+Noteu que la fórmula $x=y=\dfrac{1}{k+1}$ deixa de tenir sentit justament en $k=-1$: l'aparició del valor crític en el denominador de la solució general no és casual, és la mateixa informació vista d'una altra manera.
+
+**Exemple 6.** Discuteix, segons els valors de $m$, el sistema
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & + & 3y & = & 5 \\
+4x & + & my & = & 10
+\end{array}
+\right.
+$$
+
+El determinant és $D = 2m-12$, que s'anul·la en $m=6$: únic valor crític. Per a $m \neq 6$ el sistema és **compatible determinat**; per a $m=6$ la segona equació és $4x+6y=10$, exactament el doble de la primera, després les tres raons valen $\dfrac{1}{2}$ i el sistema és **compatible indeterminat**, amb solucions $y=\lambda$, $x = \dfrac{5-3\lambda}{2}$.
+
+Aquest exemple ensenya una cosa important: **hi ha famílies en les quals mai apareix el cas incompatible**. Si la segona equació hagués estat $4x+my=7$, a $m=6$ tindríem $4x+6y=7$ davant de $4x+6y=10$ i el sistema hauria estat incompatible. El tipus que apareix en el valor crític depèn dels termes independents, no del determinant.
+
+::: {.callout-caution}
+## Errors típics en discutir un sistema
+
+1. Confondre «indeterminat» amb «incompatible»: el primer té massa solucions, el segon no té cap. En la mateixa línia, interpretar $0=0$ com que no hi ha solució o $0=5$ com que hi ha infinites, quan és exactament a l'inrevés.
+2. Aplicar el criteri de les raons amb algun coeficient nul en la segona equació, dividint entre zero sense adonar-se.
+3. Compara les raons sense ordenar abans les equacions en la forma $ax+by=c$.
+4. Calcular el determinant com a $ab'+a'b$ o com $ab-a'b'$: és $ab'-a'b$, en creu.
+5. Concloure $D=0$ que el sistema és incompatible sense estudiar els termes independents: amb $D=0$ caben els dos casos.
+6. Resoldre $D=0$ i aturar-se aquí, sense classificar els valors crítics, o oblidar alguna solució de $D=0$: si és de segon grau, hi pot haver **dos** valors crítics.
+7. Aplicar la solució general del paràmetre també en els valors crítics, on el denominador s'anul·la i la fórmula no val.
+8. Respon «infinites solucions» sense escriure-les amb un paràmetre, o dir que un sistema lineal té «dues solucions», la qual cosa és impossible.
+:::
+
+### Applet · Sistemes amb paràmetre {.unnumbered}
+
+Tria un sistema de la família amb paràmetre, mou el lliscador de $k$ i observa com es desplacen i giren les dues rectes mentre l'applet calcula el determinant, assenyala els valors crítics, classifica el sistema per al valor actual i mostra la taula de discussió completa. Detenti exactament en cada valor crític: veuràs les rectes superposar-se —cas indeterminat— o posar-se paral·leles —cas incompatible—. Els coeficients fixos s'escriuen com a enters, com a decimals amb coma —per exemple $2{,}5$— o com a fraccions amb barra —per exemple $1/3$.
+
+::: {#panel-parametro .applet-panel data-applet-sys="parametro"}
+:::
+
+::: {.callout-tip}
+## Discuteix abans de calcular
+
+En qualsevol model amb dades reals els coeficients porten incorporat un error, i un sistema el determinant del qual està molt prop de zero és inestable: una variació diminuta pot desplaçar la solució sense límit.
+
+La idea de classificar un sistema comparant informació amb incògnites culmina, en cursos posteriors, en un resultat que compara el rang de la matriu de coeficients amb el de la matriu ampliada. El que has fet aquí és el cas més petit d'aquest teorema: dues equacions proporcionals aporten una sola condició, i amb una condició no es determinen dos nombres.
+:::
+
+## Resum de l'apartat
+
+- **Discutir ** un sistema és classificar-lo segons el seu nombre de solucions, sense necessitat de resoldre'l.
+- Un sistema és **compatible determinat** si teniu una solució única, **compatible indeterminat** si teniu infinites i **incompatible** si no en té cap. En els sistemes lineals no hi ha altres possibilitats.
+- Dos sistemes són **equivalents** si tenen les mateixes solucions. Es passa d'un a un altre amb les **operacions elementals**: intercanviar equacions, multiplicar una equació per un nombre **no nul** i sumar a una equació un múltiple d'una altra. Multiplicar per $0$ està prohibit.
+- **Criteri de les raons**: $\dfrac{a}{a'}\neq\dfrac{b}{b'}$ dóna SCD; $\dfrac{a}{a'}=\dfrac{b}{b'}=\dfrac{c}{c'}$ dona SCI; $\dfrac{a}{a'}=\dfrac{b}{b'}\neq\dfrac{c}{c'}$ dona SI.
+- Si algun coeficient de la segona equació és zero, el criteri s'aplica mitjançant **productes creuats** per a no dividir entre zero.
+- El **determinant** $D = \begin{vmatrix} a & b \\ a' & b' \end{vmatrix} = ab'-a'b$ és la drecera de la discussió: $D\neq0$ equival a compatible determinat.
+- Quan $D=0$ cal mirar els **termes independents** per a decidir entre indeterminat i incompatible: el determinant només no basta.
+- Amb $D \neq 0$ la solució s'obté amb la **regla de Cramer**: cada incògnita és un quocient de determinants amb $D$ en el denominador.
+- **Geomètricament **, $D\neq0$ significa rectes secants i $D=0$ rectes amb el mateix pendent: coincidents si a més coincideixen les ordenades en l'origen i paral·leles si no.
+- Les **infinites solucions** d'un SCI s'escriuen amb un paràmetre: es pren $y=\lambda$ i s’aïlla $x$. El grau de llibertat és $1$.
+- Per a **discutir un sistema amb paràmetre** es calcula $D$, es resol $D=0$ per a trobar els **valors crítics**, es conclou que fora d'ells el sistema és determinat i s'estudia després cada valor crític substituint-lo en el sistema.
+
+## Exercicis proposats
+
+1. Classifica sense resoldre, usant el criteri de les raons, indica en cada cas la posició de les rectes i calcula a més el determinant per comprovar que el resultat és coherent:
+   a) $\left\{\begin{array}{l} 3x-2y=5 \\ -6x+4y=0 \end{array}\right.$
+   b) $\left\{\begin{array}{l} 4x-6y=2 \\ -6x+9y=-3 \end{array}\right.$
+   c) $\left\{\begin{array}{l} -x+y=3 \\ 2x-y=-1 \end{array}\right.$
+   d) $\left\{\begin{array}{l} 2x+y=-3 \\ -4x+2y=-6 \end{array}\right.$
+2. Torna per la regla de Cramer $\left\{\begin{array}{l} 3x+5y=1 \\ 2x-y=7 \end{array}\right.$ i comprova la solució.
+3. Escriu amb un paràmetre totes les solucions de $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=-3 \end{array}\right.$ i dóna tres solucions concretes.
+4. Troba el valor de $m$ per al qual $\left\{\begin{array}{l} 2x+3y=1 \\ 4x+my=2 \end{array}\right.$ és compatible indeterminat, i explica per què aquesta família no té cap valor de $m$ que la faci incompatible.
+5. Troba el valor de $a$ per al qual $\left\{\begin{array}{l} 3x-y=2 \\ ax+2y=5 \end{array}\right.$ és incompatible, i comprova que amb aquest valor les rectes són paral·leles.
+6. Discuteix segons els valors de $k$ el sistema $\left\{\begin{array}{l} x+ky=3 \\ 2x+4y=k \end{array}\right.$ i presenta el resultat en una taula.
+7. Discuteix segons els valors de $k$ el sistema $\left\{\begin{array}{l} kx+y=1 \\ x+ky=1 \end{array}\right.$, donant la solució general quan existeixi.
+8. Troba valors de $b$ i $c$ perquè el sistema $\left\{\begin{array}{l} 2x-3y=6 \\ bx+9y=c \end{array}\right.$ sigui: a) compatible determinat; b) compatible indeterminat; c) incompatible.
+9. Decideix si són equivalents els sistemes $\left\{\begin{array}{l} x+y=4 \\ x-y=2 \end{array}\right.$ i $\left\{\begin{array}{l} 2x=6 \\ 2y=2 \end{array}\right.$, i justifica quines transformacions porten del primer al segon.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+1. a) $\dfrac{3}{-6}=\dfrac{-2}{4}=-\dfrac{1}{2}$, però el terme independent de la segona és $0$ i hauria de ser $-10$: incompatible, rectes paral·leles.
+   b) Les tres raons valen $-\dfrac{2}{3}$: compatible indeterminat, rectes coincidents.
+   c) $\dfrac{-1}{2}\neq\dfrac{1}{-1}$, és a dir $-\dfrac{1}{2}\neq-1$: compatible determinat, rectes assecants.
+   d) $\dfrac{2}{-4}=-\dfrac{1}{2}$ i $\dfrac{1}{2}$ són diferents: compatible determinat, rectes assecants.
+   Determinants: $0$, $0$, $-1$ i $8$ respectivament, coherents amb les quatre classificacions.
+2. $D = 3(-1)-2\cdot5=-13$. Llavors $x = \dfrac{1\cdot(-1)-7\cdot5}{-13} = \dfrac{-36}{-13}=\dfrac{36}{13}$ i $y = \dfrac{3\cdot7-2\cdot1}{-13} = \dfrac{19}{-13}=-\dfrac{19}{13}$. Comprovació en la segona equació: $2\cdot\dfrac{36}{13}+\dfrac{19}{13} = \dfrac{72+19}{13} = \dfrac{91}{13} = 7$.
+3. La primera equació és la segona multiplicada per $-3$: el sistema és compatible indeterminat i n'hi ha prou amb $x-2y=3$. Prenent $y=\lambda$, les solucions són $(3+2\lambda,\lambda)$. Per exemple $(3,0)$, $(5,1)$ i $(1,-1)$.
+4. $D = 2m-12$ s'anul·la en $m=6$, i llavors la segona equació és $4x+6y=2$, exactament el doble de la primera: compatible indeterminat. La família no pot ser incompatible perquè el terme independent de la segona ja és el doble del de la primera, així que en fer-se proporcionals els coeficients les dues equacions coincideixen.
+5. $D = 3\cdot2-a\cdot(-1) = 6+a$, que s'anul·la en $a=-6$. Amb aquest valor el sistema és $3x-y=2$ i $-6x+2y=5$; les raons dels coeficients valen $-\dfrac{1}{2}$ i la dels termes independents $\dfrac{2}{5}$, diferent: incompatible. Les pendents són ambdues $3$, després les rectes són paral·leles.
+6. $D = 4-2k$, que s'anul·la en $k=2$. Per a $k\neq2$ el sistema és compatible determinat. Per a $k=2$ queda $x+2y=3$ i $2x+4y=2$; la segona equival a $x+2y=1$, incompatible amb la primera. Taula: si $k\neq2$, SCD; si $k=2$, SI. Aquesta família mai no és indeterminada.
+7. $D = k^2-1$, amb valors crítics $k=1$ i $k=-1$. Per a $k\neq\pm1$ el sistema és compatible amb $x=y=\dfrac{1}{k+1}$. Per a $k=1$ les dues equacions són $x+y=1$: compatible indeterminat, amb solucions $(1-\lambda,\lambda)$. Per a $k=-1$ el sistema és $-x+y=1$ i $x-y=1$, la suma del qual dóna $0=2$: incompatible.
+8. El determinant és $D = 18+3b$, que s'anul·la a $b=-6$. a) Qualsevol $b\neq-6$ amb qualsevol $c$, per exemple $b=1$ i $c=0$. b) $b=-6$ i $c=-18$, perquè llavors la segona equació és la primera multiplicada per $-3$. c) $b=-6$ i qualsevol $c\neq-18$, per exemple $c=0$.
+9. Sí que són equivalents: els dos tenen com a única solució $(3,1)$. Es passa del primer al segon substituint la primera equació per la suma de les dues, que dóna $2x=6$, i la segona per la resta de la primera menys la segona, que dóna $2y=2$. Ambdues són operacions elementals admissibles.
+:::

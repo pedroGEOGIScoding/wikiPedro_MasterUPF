@@ -1,0 +1,552 @@
+---
+title: "Tema 4.2 Espai mostral"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 02-espacio-muestral
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició i notació de l'espai mostral, tipus d'espai mostral, successos segur i impossible, les tres eines per construir E (diagrama d'arbre, taula de doble entrada i combinatòria), l'error de D'Alembert, tres monedes, extraccions amb i sense devolució i exercicis proposats amb solució, amb applets manipulables."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Espai mostral
+
+Ja saps distingir un experiment aleatori d'un determinista. El següent pas és escriure amb precisió **què pot passar**. Aquest conjunt té nom propi i és l'objecte més important de tot el tema.
+
+::: {.callout-important}
+## Espai mostral
+
+El **espai mostral** d'un experiment aleatori està format per **tots els resultats possibles** que es poden produir en realitzar-lo. Es denota amb $E$ (en textos universitaris veuràs també $\Omega$).
+
+Cadascun dels resultats simples de $E$ és un **succès elemental**.
+:::
+
+Notació que convé fixar des del principi, perquè la usarem durant tot el tema:
+
+$$
+E = \{e_1, e_2, \ldots, e_n\}, \qquad |E| = \operatorname{card}(E) = n .
+$$
+
+La barra vertical o la paraula «cardinal» signifiquen el mateix: **quants elements tenen ** el conjunt.
+
+**Exemples bàsics.**
+
+- Llança un dau: $E = \{1, 2, 3, 4, 5, 6\}$, amb $|E| = 6$.
+- Llança una moneda: $E = \{C, X\}$, amb $|E| = 2$.
+- Extreu una bola d'una urna amb 4 vermelles, 1 negre i 2 grogues, anotant **només el color**: $E = \{R, N, A\}$, amb $|E| = 3$.
+
+Aquest últim cas mereix una pausa llarga. A l'urna hi ha **7 boles**, però l'espai mostral només té **3 successos elementals**. Per què? Perquè hem decidit anotar únicament el color. Si haguéssim numerat les boles de l'1 al 7 i anotat el número, l'espai mostral tindria 7 elements i seria un experiment diferent **amb el mateix material**.
+
+::: {.callout-important}
+## La conclusió més rendible de tot l'apartat
+
+L'espai mostral **no el determina el material de l'experiment, sinó la pregunta que fem**.
+
+La mateixa urna, la mateixa baralla o el mateix donat produeixen espais mostrals diferents segons què decideixin observar. Per això, abans d'escriure $E$, la primera pregunta no és «què hi ha?», sinó «**què anoto?**».
+:::
+
+Convé a més fixar des d'avui una imatge mental que estalvia moltíssims errors més endavant:
+
+- L'espai mostral $E$ es dibuixa com un **rectangle**.
+- Un esdeveniment es dibuixa com una **regió interior** d'aquest rectangle.
+
+Aquesta representació s'anomena **diagrama de Venn** i serà la nostra eina gràfica principal quan operem amb successos. Interioritza ara que «$E$ = rectánguel» i «suceso = región dins del rectangle» s'evitarà confondre elements amb conjunts.
+
+::: {.callout-note}
+## Com s'escriu un conjunt correctament
+
+Tres convenis que es donen per sabuts en els exàmens:
+
+1. Els elements van entre **claus** i separats per comes: $E = \{1, 2, 3\}$.
+2. El **ordre no importa**: $\{1, 2\}$ i $\{2, 1\}$ són el mateix conjunt.
+3. Els elements **no es repeteixen**: encara que un dau tingués tres cares marcades amb el $1$, s'escriu $\{1, X, 2\}$ i no $\{1, 1, 1, X, X, 2\}$.
+
+El tercer conveni provoca sorpreses, i tornarem a ell en els exercicis: un resultat s'escriu **una sola vegada**, encara que es repeteixi en el material.
+:::
+
+### Applet · Constructor d'espais mostrals {.unnumbered}
+
+Tria l'experiment (moneda, dau, baralla, urna) i canvia **què s'observa**. Observa com el mateix material produeix espais mostrals de grandàries molt diferents segons la pregunta que formulis: és la millor comprovació possible de la conclusió anterior.
+
+::: {#panel-espacio-muestral .applet-panel data-applet-est4="espacioMuestral"}
+:::
+
+### Tipus d'espai mostral
+
+No tots els espais mostrals són igual de manejables. Convé saber en quin terreny jugues.
+
+| Tipus | Descripció | Exemple | Cardinal |
+|:---|:---|:---|:---|
+| Finit | Nombre limitat de resultats | Inicia un dau | $6$ |
+| Infinit numerable | Es poden llistar, però no acaben | Llança una moneda fins a la primera cara: $E = \{C, XC, XXC, \ldots\}$ | $\infty$ (comptable) |
+| Infinit continu | Els resultats formen un interval | Temps d'espera de l'autobús: $E = [0, 15]$ minuts | $\infty$ (no comptable) |
+
+: Tipus d'espai mostral {#tbl-tipos-e}
+
+En aquest curs treballaràs **gairebé sempre amb espais finits**, que són els que permeten comptar casos. Els altres dos apareixen puntualment:
+
+- El **infinit numerable** és fàcil de descriure amb punts suspensius, i la seva lògica és la mateixa que la del cas finit.
+- El **infinit continu** reapareixerà a la **distribució normal**, on ocorre alguna cosa aparentment absurd: la probabilitat d'un valor concret és $0$ i només tenen sentit els intervals.
+
+::: {.callout-tip}
+## Una bestreta que convé desar
+
+Si l'espai mostral és continu, preguntar «quina probabilitat hi ha que l'autobús trigui exactament $7{,}000\ldots$ minuts?» no té resposta útil: és $0$. La pregunta bona és «quina probabilitat hi ha que tard entre 5 i 10 minuts?». Quan arribin a la normal, recorda que la culpa no la té la fórmula: la té el tipus d'espai mostral.
+:::
+
+### Successos segur i impossible (anticip)
+
+Hi ha dos successos que estan presents a **tots** els experiments, sense excepció:
+
+$$
+\text{Succés segur: } E \quad (\text{sempre ocorre}), \qquad \text{Succés impossible: } \varnothing \quad (\text{mai ocorre}) .
+$$
+
+En llançar un dau:
+
+- «Obtén un nombre menor que 7» és el **succès segur**: coincideix amb $E$ sencer.
+- «Obtenir un 9» és el **succès impossible**: cap resultat de $E$ el compleix, així que el conjunt està buit.
+
+::: {.callout-warning}
+## $\varnothing$ no és $\{0\}$ ni $\{\varnothing\}$
+
+El conjunt buit **no té cap element**: $|\varnothing| = 0$. No és «el conjunt que conté el zero», que tindria un element. Escriure $\{0\}$ quan vols dir $\varnothing$ és un error que canvia completament el resultat d'un recompte.
+
+Tampoc s'escriu $\{\varnothing\}$: això seria un conjunt amb un element dins.
+:::
+
+Els desenvoluparem amb calma en l'apartat següent, juntament amb els altres tipus de successos. Aquí només els presentem perquè apareixeran ja en els exemples d'aquest apartat.
+
+### Com construir l'espai mostral: tres eines
+
+Determinar $E$ correctament és, en l'exercici, **la meitat de la feina**. Un espai mostral mal construït arruïna qualsevol càlcul posterior, per molt bé que apliques després les fórmules: estaràs resolent amb precisió un problema que no és el teu.
+
+Disposem de tres mètodes de recompte, i triar l'adequat depèn de l'experiment:
+
+1. **Diagrama d'arbre**: quan l'experiment es realitza a **etapes**.
+2. **Taula de doble entrada**: quan hi ha **exactament dos** etapes.
+3. **Combinatòria**: quan $|E|$ és tan gran que no es pot dibuixar i només necessitem **comptar**.
+
+#### El diagrama d'arbre
+
+El **diagrama d'arbre** és un mètode gràfic de recompte que consisteix a marcar, com si fossin branques d'un arbre, els possibles resultats de l'experiment. **L'espai mostral s'obté en les branques finals.**
+
+**Exemple resolt.** Es tria a l'atzar una samarreta (vermella o blava) i un pantalons (vaquer, de lli o xandall). Quins són els conjunts possibles?
+
+*Pas 1.* Es fixa la primera elecció: samarreta vermella ($R$) o blau ($A$). Surten dues branques del tronc.
+
+*Pas 2.* De cadascuna d'aquestes dues branques surten tres branques, una per pantalons: vaquer ($V$), lli ($L$), chándal ($C$).
+
+*Pas 3.* Es llegeixen les branques finals de dalt a baix:
+
+$$
+E = \{RV,\, RL,\, RC,\, AV,\, AL,\, AC\}, \qquad |E| = 2 \cdot 3 = 6 .
+$$
+
+**Un altre exemple, amb el menú d'un restaurant.** Primer plat (pasta $P$ o llegums $L$) i segon (pescat $P$, carn $C$ o ous $H$):
+
+$$
+E = \{PP,\, PC,\, PH,\, LP,\, LC,\, LH\}, \qquad |E| = 2 \cdot 3 = 6 .
+$$
+
+El patró que emergeix és el mateix. Per a un experiment en dues etapes amb $n_1$ i $n_2$ resultats,
+
+$$
+|E| = n_1 \cdot n_2 ,
+$$
+
+i, en general, per a $k$ etapes obtenim la **regla del producte**:
+
+$$
+|E| = n_1 \cdot n_2 \cdot \ldots \cdot n_k = \prod_{i=1}^{k} n_i .
+$$
+
+::: {.callout-note}
+## Per què es multiplica i no se suma
+
+És el dubte més repetit. Es multiplica perquè **cada** opció de la primera etapa es combina amb **totes** les de la segona: per cada samarreta hi ha tres pantalons complets, després hi ha $3 + 3 = 2 \cdot 3$ conjunts.
+
+Regla de decisió ràpida:
+
+- **i** després allò» (etapes successives) $\longrightarrow$ **multiplicar**.
+- «O això **o** allò» (casos alternatius i excloents) $\longrightarrow$ **sumar**.
+:::
+
+::: {.callout-tip}
+## Quan val la pena dibuixar l'arbre
+
+Dibuixa l'arbre quan $|E|$ sigui petit —diguem fins a 20 o 30 branques— i **necessiteu la llista**, no només el nombre. Si només necessites el cardinal, la regla del producte t'ho dóna en una línia. I si l'arbre et surt amb centenars de branques, has triat l'eina equivocada: paràs a la combinatòria.
+:::
+
+### Applet · Arbre per a construir l'espai mostral {.unnumbered}
+
+Afegeix o treu etapes i canvia el nombre d'opcions de cadascuna. Observa que l'espai mostral són **sempre les branques finals**, mai els nodes intermedis, i comprova que el nombre de fulls coincideix amb el producte de les opcions de cada etapa.
+
+::: {#panel-arbol-muestral .applet-panel data-applet-est4="arbolMuestral"}
+:::
+
+#### La taula de doble entrada
+
+Quan l'experiment té **exactament dues etapes**, una taula és més compacta que un arbre i molt més fàcil de llegir.
+
+**Exemple resolt.** Es llança una moneda i un dau i s'anoten els resultats. Descriu l'espai mostral $E$.
+
+*Pas 1. Espais mostrals simples.*
+
+$$
+\text{Per a la moneda: } E_1 = \{C, X\} , \qquad \text{per al dau: } E_2 = \{1, 2, 3, 4, 5, 6\} .
+$$
+
+*Pas 2. Taula amb els successos elementals de cada experiment en els marges.*
+
+|   | 1 | 2 | 3 | 4 | 5 | 6 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **C** | C1 | C2 | C3 | C4 | C5 | C6 |
+| **X** | X1 | X2 | X3 | X4 | X5 | X6 |
+
+: Taula de doble entrada per al llançament d'una moneda i un dau {#tbl-doble-entrada}
+
+*Pas 3.* El conjunt de les **cadires interiors** de la taula és l'espai mostral:
+
+$$
+E = \{C1, C2, C3, C4, C5, C6, X1, X2, X3, X4, X5, X6\}, \qquad |E| = 2 \cdot 6 = 12 .
+$$
+
+Formalment, el que hem construït és el **producte cartesià**
+
+$$
+E = E_1 \times E_2 .
+$$
+
+::: {.callout-note}
+## On tornaràs a veure aquesta taula
+
+Aquesta mateixa estructura reapareixerà dues vegades:
+
+- A **experiments compostos**, com a forma d'escriure $E$ quan hi ha dues etapes.
+- A **probabilitat condicionada**, amb el nom de **taules de contingència**, ja amb freqüències dins de les caselles en lloc de rètols.
+
+Si us acostumeu ara a llegir marges i interior per separat, aquestes taules no et sorprendran.
+:::
+
+### Applet · Taula de doble entrada {.unnumbered}
+
+Canvia els dos experiments simples i observa com s'omple l'interior de la taula. Fixa't en què el cardinal és sempre el producte del nombre de files pel de columnes, i en què les caselles interiors són **parells ordenats**: C1 i 1C descriurien el mateix resultat només si acordem un ordre de lectura.
+
+::: {#panel-tabla-doble .applet-panel data-applet-est4="tablaDoble"}
+:::
+
+#### Combinatòria: quan $E$ no es pot dibuixar
+
+De vegades $|E|$ té milions d'elements i només necessitem **comptar-lo**, no llistar-ho. Aquí és on el tema anterior es converteix en eina. Recordatori de fórmules:
+
+- Variacions amb repetició: $VR_{n,m} = n^m$.
+- Variacions sense repetició: $V_{n,m} = \dfrac{n!}{(n-m)!}$.
+- Permutacions: $P_n = V_{n,n} = n!$.
+- Combinacions: $C_{n,m} = \dbinom{n}{m} = \dfrac{n!}{m!\,(n-m)!}$.
+
+Totes elles amb el conveni $0! = 1$.
+
+::: {.callout-important}
+## Criteri de decisió en dues preguntes
+
+Davant qualsevol recompte, feu **sempre** aquestes dues preguntes, i en aquest ordre:
+
+1. **Influeix l'ordre?** Si canviar l'ordre dóna una agrupació diferent, són variacions o permutacions. Si no, són combinacions.
+2. **Es poden repetir els elements?** Si l'element «torneu al conjunt» després d'usar-lo, hi ha repetició; si «es gasta», no.
+
+Amb aquestes dues respostes la fórmula està decidida. L'error habitual no és equivocar-se en el càlcul, sinó contestar malament a la primera pregunta.
+:::
+
+**Exemple resolt: la quiniela.** Una quiniela consta de 14 caselles i cadascuna s'omple amb un dels símbols $1$, $X$, $2$. Quantes quinielas diferents existeixen?
+
+Influeix l'ordre (la casella 1 no és la 7) i els símbols es repeteixen, després són variacions amb repetició:
+
+$$
+|E| = VR_{3,14} = 3^{14} = 4\,782\,969 .
+$$
+
+**Exemple resolt: la loteria primitiva.** S'extreuen 6 boles d'una urna amb 49. Quants resultats possibles hi ha?
+
+No influeix l'ordre (el butllet no distingeix en quin ordre van sortir) ni es repeteixen elements, després són combinacions:
+
+$$
+|E| = C_{49,6} = \binom{49}{6} = \frac{49!}{6! \cdot 43!} = 13\,983\,816 .
+$$
+
+::: {.callout-caution}
+## Una dada per a donar escala
+
+$13\,983\,816$ segons són uns **162 dies**. Si omplerteu una combinació per segon, sense dormir ni aturar, trigareu **més de cinc mesos** en exhaurir l'espai mostral.
+
+Aquesta és la manera més honesta d'explicar per què «em tocarà quan toc» és una mala estratègia financera: la grandària de $E$ no és una opinió, és un número que es pot calcular.
+:::
+
+### Applet · Compta l'espai mostral amb combinatòria {.unnumbered}
+
+Introdueix les dades de l'experiment i observa com canvia $|E|$ quan s'activa o desactiva l'ordre i la repetició. Compara els quatre casos amb els **mismos** $n$ i $m$: la diferència entre ells és enorme i convé veure-la amb nombres concrets.
+
+::: {#panel-cuenta-muestral .applet-panel data-applet-est4="cuentaMuestral"}
+:::
+
+### Exemples d'espais mostrals
+
+#### L'error de D'Alembert
+
+**Enunciat.** Llançam dues monedes i anotem les cares obtingudes. Un alumne escriu
+
+$$
+E_{\text{mal}} = \{0 \text{ cares},\; 1 \text{ cara},\; 2 \text{ cares}\}
+$$
+
+i conclou que $P(1 \text{ cara}) = 1/3$. On està l'error?
+
+**Resolució.** L'error és clàssic: el va cometre un matemàtic francès molt notable al segle XVIII, i segueix apareixent en tots els cursos. Construïm l'arbre de les dues etapes:
+
+$$
+E = \{CC,\, CX,\, XC,\, XX\}, \qquad |E| = 2^2 = 4 .
+$$
+
+Ara observeu: l'esdeveniment «1 cara» correspon a **dos** branques, $CX$ i $XC$, perquè podeu sortir cara a la primera moneda o a la segona. Per tant
+
+$$
+P(1 \text{ cara}) = \frac{2}{4} = \frac{1}{2} \neq \frac{1}{3} .
+$$
+
+**Comentari final.** És important entendre què està malament i què no. L'espai mostral $\{0, 1, 2\}$ **no és incorrecte com a descripció** de l'experiment: els seus tres elements són resultats possibles i són els únics possibles. El problema és que **els seus elements no són equiprobables**: el $1$ pesa el doble que el $0$ i el $2$.
+
+::: {.callout-important}
+## La regla que s'ha de gravar
+
+La regla de laplace —casos favorables entre casos possibles— **només es pot aplicar quan tots els esdeveniments elementals tenen la mateixa probabilitat**.
+
+Per això, quan l'experiment es realitza en etapes, l'espai mostral fiable és **sempre el de les branques finals de l'arbre**: aquestes sí que són equiprobables si cada etapa ho és.
+:::
+
+::: {.callout-tip}
+## Com detectar l'error de D'Alembert en el vostre propi examen
+
+Sospiteu sempre que hàgiu construït $E$ **agrupant** o **comptant** resultats en lloc de llistar-los («nombre de cares», «suma dels daus», «quants defectuosos»). Un espai mostral format per recomptes gairebé mai no és equiprobable.
+
+Prova amb la suma de dos daus: $E = \{2, 3, \ldots, 12\}$ té 11 elements, i si apliqués Laplace sortiria $P(7) = 1/11$. La resposta correcta és $6/36 = 1/6$, gairebé el doble.
+:::
+
+### Applet · L'error de D'Alembert {.unnumbered}
+
+Compara els dos espais mostrals del mateix experiment i observa el repartiment real de les branques. Fixa't en quantes branques de l'arbre cauen en cada element de l'espai agrupat: aquí està, visible, tot l'error.
+
+::: {#panel-dalembert .applet-panel data-applet-est4="dalembert"}
+:::
+
+#### Tres monedes
+
+**Enunciat.** Es llancen tres monedes i s'anota el nombre de cares i d'encreuaments. Escriu l'espai mostral.
+
+**Resolució.** Si descrivim l'experiment per recomptes, obtenim
+
+$$
+E = \{3\text{ cares},\; 2\text{ cares i }1\text{ creu},\; 1\text{ cara i }2\text{ creus},\; 3\text{ creus}\} ,
+$$
+
+una descripció vàlida amb **4 elements**. Però, per la qual cosa acabem d'aprendre, aquest espai no és equiprobable. L'espai mostral equiprobable té $2^3 = 8$ elements:
+
+$$
+E' = \{CCC,\, CCX,\, CXC,\, XCC,\, CXX,\, XCX,\, XXC,\, XXX\} .
+$$
+
+Comptem quantes branques cauen en cada recompte:
+
+| Nombre de cares | Resultats de $E'$ | Branques |
+|:---|:---|:---:|
+| 3 cares | $CCC$ | 1 |
+| 2 cares | $CCX,\, CXC,\, XCC$ | 3 |
+| 1 cara | $CXX,\, XCX,\, XXC$ | 3 |
+| 0 cares | $XXX$ | 1 |
+
+: Repartiment de les 8 branques del llançament de tres monedes {#tbl-tres-monedas}
+
+Les 8 branques es reparteixen com $1, 3, 3, 1$, i es comprova que
+
+$$
+1 + 3 + 3 + 1 = 8 = 2^3 .
+$$
+
+**Comentari final.** Acabeu de descobrir, sense saber-ho, els **nombres combinatoris**:
+
+$$
+\binom{3}{0} = 1, \quad \binom{3}{1} = 3, \quad \binom{3}{2} = 3, \quad \binom{3}{3} = 1 .
+$$
+
+Els nombres de cares no són equiprobables, però els seus pesos no són arbitraris: són la quarta fila del triangle de Pascal. Esteu a un pas de la **distribució binomial**, on aquests pesos es convertiran en la fórmula central del tema.
+
+### Applet · Tres monedes {.unnumbered}
+
+Explora l'espai mostral complet i els esdeveniments que es poden definir sobre ell. Observa l'histograma de recomptes: la forma $1, 3, 3, 1$ és simètrica i no plana, i aquesta falta de planitud és exactament el que invalida aplicar Laplace sobre el nombre de cares.
+
+::: {#panel-tres-monedas .applet-panel data-applet-est4="tresMonedas"}
+:::
+
+#### Amb devolució o sense
+
+**Enunciat.** En una urna hi ha 3 boles: blanca ($B$), negra ($N$) i vermella ($R$). Extrem dues boles i anotem l'ordre. Escriu l'espai mostral en els dos casos possibles.
+
+**Resolució. Cas amb reemplaçament ** (tornem la primera bola abans de treure la segona). Hi ha ordre i hi ha repetició:
+
+$$
+|E| = VR_{3,2} = 3^2 = 9, \qquad E = \{BB,\, BN,\, BR,\, NB,\, NN,\, NR,\, RB,\, RN,\, RR\} .
+$$
+
+**Cas sense reemplaçament.** Hi ha ordre i no hi ha repetició:
+
+$$
+|E| = V_{3,2} = \frac{3!}{(3-2)!} = 6, \qquad E = \{BN,\, BR,\, NB,\, NR,\, RB,\, RN\} .
+$$
+
+**Comentari final.** L'enunciat canvia **dues paraules** i l'espai mostral perd tres elements: desapareixen exactament $BB$, $NN$ i $RR$, els resultats amb bola repetida.
+
+::: {.callout-warning}
+## La informació que més es passa per alt
+
+«Amb devolució / sense devolució» és la dada que més vegades s'oblida en llegir un enunciat, i el que més canvia el resultat. De vegades no apareix amb aquestes paraules: «s'extreuen dues boles **a la vegada**» significa sense devolució, i «s'extreu una bola, **s'anota i es torna**» significa amb devolució.
+
+I aquest detall no és només de recompte: és exactament el que distingirà **successos independents** de **sucesos dependents** quan arribem a la probabilitat condicionada. Si retorneu la bola, la segona extracció no sap res de la primera; si no la torneu, sí.
+:::
+
+### Applet · Amb i sense devolució {.unnumbered}
+
+Canvia l'interruptor de devolució i observa quins elements apareixen i desapareixen de l'espai mostral. Fixa't en què els que desapareixen són sempre els d'elements repetits, i en com se separen els dos cardinals en augmentar el nombre d'extraccions.
+
+::: {#panel-devolucion .applet-panel data-applet-est4="devolucion"}
+:::
+
+#### Exercicis proposats amb solució
+
+Intenta cada apartat **abans** de desplegar la solució. Escriure el conjunt complet a mà, encara que sigui llarg, és la millor inversió de temps d'aquest apartat.
+
+**1.** Una urna conté 3 boles blanques numerades de l'1 al 3 i 2 boles negres amb els números 4 i 5. S'extreu una bola i s'observen color i nombre. Calcula $E$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+E = \{B1,\, B2,\, B3,\, N4,\, N5\}, \qquad |E| = 5 .
+$$
+
+Observa que aquí no hi ha producte cartesià: els números 1, 2, 3 només van amb $B$, i el 4 i el 5 només amb $N$. No totes les combinacions de color i nombre existeixen en l'urna.
+:::
+
+**2.** Un codi consta d'una lletra vocal i un número de l'1 al 3. Quants codis diferents hi ha? Escríbels.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Dues etapes independents, amb 5 vocals i 3 números:
+
+$$
+|E| = 5 \cdot 3 = 15 ,
+$$
+
+$$
+E = \{A1, A2, A3,\, E1, E2, E3,\, I1, I2, I3,\, O1, O2, O3,\, U1, U2, U3\} .
+$$
+:::
+
+**3.** Per sortir a córrer es tria a l'atzar entre sabatilles taronges o blaves i mitjons de ratlles, blancs o negres. Descriu $E$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Amb $N$ = naranjas, $A$ = azules, $R$ = rayas, $B$ = blancos i $N'$ = negros:
+
+$$
+|E| = 2 \cdot 3 = 6, \qquad E = \{NR,\, NB,\, NN',\, AR,\, AB,\, AN'\} .
+$$
+
+Fixa't en el detall de notació: hem hagut de distingir $N$ (taronges) de $N'$ (negres). Triar símbols que no xoquin és part del treball.
+:::
+
+**4.** Es llança un dau i s'extreu una bola d'una bossa que conté boles vermelles i negres. Halla $E$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+E = \{1R, 2R, 3R, 4R, 5R, 6R,\, 1N, 2N, 3N, 4N, 5N, 6N\}, \qquad |E| = 2 \cdot 6 = 12 .
+$$
+
+Observa que el nombre de boles de cada color **no afecta l'espai mostral**: només hi ha dos colors possibles. Sí que afectarà les probabilitats, però això és una altra cosa.
+:::
+
+**5.** Quants números de cinc xifres es poden escriure amb els dígits de l'1 al 9 sense repetir cap xifra?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Influeix l'ordre i no hi ha cap repetició:
+
+$$
+V_{9,5} = \frac{9!}{4!} = 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5 = 15\,120 .
+$$
+:::
+
+**6.** Quants gelats de tres sabors diferents es poden servir en una gelateria que té 12 sabors?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No influeix l'ordre (un gelat de maduixa, nata i xocolata és el mateix en qualsevol ordre) i no hi ha repetició:
+
+$$
+C_{12,3} = \binom{12}{3} = \frac{12 \cdot 11 \cdot 10}{6} = 220 .
+$$
+:::
+
+**7.** Troba el nombre total de **successos** (no de successos elementals) de l'experiment «llança un dau».
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Un esdeveniment és qualsevol **subconjunt** de $E$, així que cal comptar tots els subconjunts d'un conjunt de 6 elements:
+
+$$
+\sum_{k=0}^{6} \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 2^6 = 64 .
+$$
+
+En general, si $|E| = n$, llavors $|\mathcal{P}(E)| = 2^{|E|} = 2^n$. Aquest resultat és el cor de l'apartat següent, així que no ho perdins de vista.
+:::
+
+### Tancament i pont a l'apartat següent
+
+Fins aquí hem establert **tres pilars** sobre els quals es recolza la resta del tema:
+
+- Un experiment és **aleatori** quan coneixem els resultats possibles, però no quin ocorrerà.
+- El **espai mostral** $E$ és el conjunt de tots aquests resultats, i depèn de **la pregunta que formulem**, no només del material de l'experiment.
+- Per a construir-lo disposem de **arbre**, **taula de doble entrada** i **combinatòria**, i el criteri de fiabilitat és que els seus elements siguin **equiprobables**.
+
+El que encara no hem fet és el més interessant. En la pràctica gairebé mai preguntem per un resultat aïllat: preguntem per «que surti parell», «que surti almenys una cara», «que la peça sigui defectuosa». Totes aquestes preguntes **agrupen diversos resultats**, i aquestes agrupacions tenen nom: s'anomenen **successos**.
+
+En l'apartat següent definirem què és un esdeveniment amb precisió, veurem que hi ha exactament cinc tipus fonamentals, aprendrem a relacionar-los i comptarem quants successos diferents genera un espai mostral de $n$ elements. La resposta —$2^n$— ja l'has calculat en l'exercici 7 sense saber que estavas resolent el problema central del pròxim apartat.
+
+## Repàs ràpid {.unnumbered}
+
+- $E$ és el conjunt de **tots els resultats possibles**; cada resultat simple és un **succés elemental**. Notació: $E = \{e_1, \ldots, e_n\}$, $|E| = n$.
+- L'espai mostral depèn de **què decideixs observar**, no del material de l'experiment.
+- Tipus: **finit**, **infinit numerable** i **infinit continu**. En aquest curs, gairebé sempre finit.
+- Sempre existeixen el **succés segur** $E$ i el **succès impossible** $\varnothing$.
+- Tres eines: **arbre** (etapes, dóna la llista), **taula de doble entrada** (dues etapes, $E = E_1 \times E_2$) i **combinatòria** (només el cardinal).
+- Regla del producte: $|E| = n_1 \cdot n_2 \cdot \ldots \cdot n_k$.
+- Criteri combinatori: primer **importa l'ordre?**, després **hi ha repetició?**.
+- Error de D'Alembert: un espai mostral per **recomptes** no sol ser equiprobable. Fiate de les **rames finals de l'arbre**.
+- «Amb o sense devolució» canvia l'espai mostral i anticipa la diferència entre successos independents i dependents.
+- Si $|E| = n$, el nombre total d'esdeveniments és $2^n$.

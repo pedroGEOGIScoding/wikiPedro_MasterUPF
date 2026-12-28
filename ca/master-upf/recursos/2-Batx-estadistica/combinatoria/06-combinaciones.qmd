@@ -1,0 +1,287 @@
+---
+title: "Tema 3.6 Combinacions"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 6 de 9)"
+filename: 06-combinaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Combinacions i nombre combinatori. Per què es divideix per m, les lletres de MIQUEL, la Loteria Primitiva, l'elecció de comissions, el principi de comptar de dues maneres i les combinacions amb repetició."
+categories: [combinatòria, combinacions, número combinatori, primitiva, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La situació
+
+Les **combinacions** apareixen quan es trien $m$ elements d'entre $n$ i **l'ordre no importa**. El que es construeix no és una llista ordenada sinó un **subconjunt**.
+
+Exemples: una comissió d'alumnes, una aposta de la Primitiva, una mà de cartes, un equip, un subconjunt qualsevol.
+
+## De les variacions a les combinacions
+
+### El raonament clau
+
+Supó que volem formar comissions de 3 alumnes elegits entre 7. Si l'ordre importa, la resposta seria
+
+$$
+V_{7,3} = 7 \cdot 6 \cdot 5 = 210 .
+$$
+
+Però la comissió $\{$Ana, Berta, Carlos$\}$ ha estat comptada diverses vegades en aquestes 210: una per cada ordre possible d'aquests tres noms, és a dir, $P_3 = 3! = 6$ vegades.
+
+Com **cada** comissió s'ha comptat exactament $3!$ vegades, només cal dividir:
+
+$$
+C_{7,3} = \frac{V_{7,3}}{P_3} = \frac{210}{6} = 35 .
+$$
+
+::: {.callout-note}
+## Combinacions de $n$ elements presos de $m$ a $m$
+
+$$
+C_{n,m} = \frac{V_{n,m}}{P_m} = \frac{n!}{m! \, (n-m)!} = \binom{n}{m}
+$$
+
+El símbol $\dbinom{n}{m}$ s'anomena **nombre combinatori** i es llegeix «$n$ sobre $m$». Requereix $0 \leq m \leq n$.
+:::
+
+::: {.callout-important}
+## La idea que cal gravar
+
+$$
+\text{combinacions} = \frac{\text{variacions}}{\text{permutacions del grup triat}}
+$$
+
+Dividir per $m!$ és exactament «oblidar l'ordre». Aquesta operació —comptar de més i després dividir per les repeticions— és una de les tècniques més potents de tota la combinatòria, i tornaràs a veure-la en les permutacions amb repetició i en molts problemes mixtos.
+:::
+
+### Applet · De l'ordre al no ordre {.unnumbered}
+
+::: {#panel-ordenNoOrden .applet-panel data-applet-est3="ordenNoOrden"}
+:::
+
+### Applet · Dividir per m factorial {.unnumbered}
+
+::: {#panel-dividirPorM .applet-panel data-applet-est3="dividirPorM"}
+:::
+
+## Càlcul pràctic del nombre combinatori
+
+Mai calcules $\dbinom{49}{6}$ trobant $49!$: són 63 xifres. Usa la forma abreujada
+
+$$
+\binom{n}{m} = \frac{n \cdot (n-1) \cdot \ldots \cdot (n-m+1)}{m!},
+$$
+
+amb exactament $m$ factors a dalt i $m!$ a baix.
+
+**Exemples.**
+
+$$
+\binom{6}{4} = \frac{6 \cdot 5 \cdot 4 \cdot 3}{4!} = \frac{360}{24} = 15,
+\qquad
+\binom{6}{2} = \frac{6 \cdot 5}{2} = 15 .
+$$
+
+$$
+\binom{12}{3} = \frac{12 \cdot 11 \cdot 10}{6} = 220,
+\qquad
+\binom{8}{3} = \frac{8 \cdot 7 \cdot 6}{6} = 56,
+\qquad
+\binom{8}{4} = \frac{8 \cdot 7 \cdot 6 \cdot 5}{24} = 70 .
+$$
+
+$$
+\binom{7}{2} = 21, \qquad \binom{5}{3} = 10, \qquad \binom{5}{4} = 5, \qquad \binom{6}{3} = 20 .
+$$
+
+::: {.callout-tip}
+## Drecera: usa el $m$ més petit
+
+Com $\dbinom{n}{m} = \dbinom{n}{n-m}$ (el veurem en l'apartat següent), per a calcular $\dbinom{20}{18}$ convé fer $\dbinom{20}{2} = 190$: dos factors en comptes de divuit.
+:::
+
+## Exemples resolts
+
+### Lletres de MIQUEL
+
+Quants grups diferents de 4 lletres es poden formar amb les 6 lletres de `MIQUEL`, sense que importi l'ordre i sense repetir?
+
+$$
+C_{6,4} = \binom{6}{4} = 15 .
+$$
+
+Si l'ordre importa seria $V_{6,4} = 360$, exactament $15 \cdot 4! = 15 \cdot 24 = 360$. La relació entre ambdós nombres és la millor comprovació que la fórmula està ben aplicada.
+
+De forma anàloga, amb les 5 lletres de `DELIT` preses de 4 en 4: $C_{5,4} = 5$.
+
+### La Loteria Primitiva
+
+En la Primitiva es trien 6 números diferents d'entre 49, i l'ordre en què surten no importa:
+
+$$
+C_{49,6} = \binom{49}{6} = \frac{49 \cdot 48 \cdot 47 \cdot 46 \cdot 45 \cdot 44}{6!} = 13\,983\,816 .
+$$
+
+La probabilitat d'encertar els sis amb un sol bitllet és
+
+$$
+P = \frac{1}{13\,983\,816} \approx 0{,}0000000715 \approx 7{,}15 \cdot 10^{-8}.
+$$
+
+::: {.callout-warning}
+## Pensament crític sobre l'atzar
+
+Gairebé 14 milions de combinacions. Per a fer-se una idea: si omplerteu una butlleta per segon, sense dormir, trigaries més de **quatre mesos i mig** a escriure-ne totes. I així i tot hi ha qui diu que «el 1-2-3-4-5-6 no pot sortir». Sí que pot: té exactament la mateixa probabilitat que qualsevol altra aposta, perquè la fórmula $C_{49,6}$ tracta totes les combinacions per igual. El que sí que canvia si jugues aquesta aposta és que, en cas d'encertar, **compartiries el premi amb moltes més persones**, perquè és una combinació popular. La matemàtica és neutral; la psicologia dels jugadors no ho és.
+:::
+
+### Comissions i grups
+
+**Comissió simple.** De 12 alumnes es trien 3 per a una comissió: $C_{12,3} = 220$.
+
+**Comissió amb quotes.** De 7 noies i 5 nois, una comissió de 4 amb exactament 2 de cada sexe:
+
+$$
+C_{7,2} \cdot C_{5,2} = 21 \cdot 10 = 210 .
+$$
+
+Es tria cada subgrup per separat i es multipliquen (principi de multiplicació).
+
+**Comissió amb «almenys».** Dels mateixos 12, una comissió de 4 amb **almenys una noia**. Per complementari, el total menys les comissions de només nois:
+
+$$
+C_{12,4} - C_{5,4} = 495 - 5 = 490 .
+$$
+
+### Escolliu telèfons
+
+De 8 models de telèfon disponibles cal emportar-se 3 a la botiga. L'ordre en què es col·loquen en l'aparador no es considera:
+
+$$
+C_{8,3} = 56 .
+$$
+
+Si a més calgués col·locar-los en tres prestatges numerats, sí que importaria l'ordre: $V_{8,3} = 336 = 56 \cdot 3!$.
+
+### Applet · Combinacions {.unnumbered}
+
+::: {#panel-combinaciones .applet-panel data-applet-est3="combinaciones"}
+:::
+
+### Applet · Loteria Primitiva {.unnumbered}
+
+::: {#panel-primitiva .applet-panel data-applet-est3="primitiva"}
+:::
+
+## Compta de dues maneres
+
+Una de les idees més elegants de la combinatòria: si comptem **el mateix conjunt** seguint dos raonaments diferents, els dos resultats han de coincidir. Això demostra identitats sense fer un sol càlcul algebraic.
+
+**Exemple 1: les encaixades.** En una reunió de $n$ persones tots es donen la mà una vegada. Quantes apretons hi ha?
+
+- *Primer conte.* Cada apretó és una parella no ordenada: $\dbinom{n}{2}$.
+- *Segon compte.* Cada persona dóna $n-1$ apretons, i hi ha $n$ persones; però així cada apretó es compta dues vegades (una per cada participant): $\dfrac{n(n-1)}{2}$.
+
+D'aquí surt la identitat $\dbinom{n}{2} = \dfrac{n(n-1)}{2}$, que és justament la fórmula.
+
+**Exemple 2: els subconjunts.** Quants subconjunts tenen un conjunt de $n$ elements?
+
+- *Primer conte.* Per a cada element decideixo si entra o no: $2^n$.
+- *Segon compte.* Els subconjunts amb $0$ elements són $\dbinom{n}{0}$, els de $1$ element són $\dbinom{n}{1}$, etc. Sumant tots:
+
+$$
+\binom{n}{0} + \binom{n}{1} + \ldots + \binom{n}{n} = 2^n .
+$$
+
+Amb $n = 6$: $1 + 6 + 15 + 20 + 15 + 6 + 1 = 64 = 2^6$. Aquesta identitat reapareixerà en el triangle de Pascal.
+
+**Exemple 3: triar un comitè amb president.** De $n$ persones es tria un comitè de $m$ i dins d'ell un president.
+
+- *Primer conte.* Primer el comitè, després el president: $\dbinom{n}{m} \cdot m$.
+- *Segon compte.* Primer el president, després la resta del comitè entre els quals queden: $n \cdot \dbinom{n-1}{m-1}$.
+
+Per tant $m \dbinom{n}{m} = n \dbinom{n-1}{m-1}$, una identitat gens evident que aquí surt sola.
+
+::: {.callout-tip}
+## Per què aquesta tècnica és tan valuosa
+
+Comptar de dues maneres és un argument **combinatori**, no algebraic: no manipula fórmules, raona sobre objectes. En molts casos és més curt, més convincent i molt més fàcil de recordar que la demostració amb factorials. Si algun dia oblidades una fórmula, intenta reconstruir-la comptant una cosa concreta de dues formes diferents.
+:::
+
+### Applet · Comptar de dues maneres {.unnumbered}
+
+::: {#panel-dosCaminos .applet-panel data-applet-est3="dosCaminos"}
+:::
+
+## Combinacions amb repetició
+
+És el cas menys freqüent en 2n de Batxillerat, però convé conèixer-ho. Es trien $m$ elements d'entre $n$, **sense importar l'ordre** i **poent repetir**.
+
+Exemple típic: en una gelateria amb 7 sabors es demanen 3 boles, i es poden repetir sabors. Com que no importa en quina ordre es posen en el cucurut i sí que es pot repetir sabor, no val ni $C_{7,3}$ ni $VR_{7,3}$.
+
+::: {.callout-note}
+## Combinacions amb repetició
+
+$$
+CR_{n,m} = \binom{n + m - 1}{m} = \frac{(n+m-1)!}{m! \, (n-1)!}
+$$
+:::
+
+Amb la gelateria:
+
+$$
+CR_{7,3} = \binom{9}{3} = \frac{9 \cdot 8 \cdot 7}{6} = 84 .
+$$
+
+**Un altre exemple.** Repartir 3 dolços idèntics entre 4 nens:
+
+$$
+CR_{4,3} = \binom{6}{3} = 20 .
+$$
+
+### D'on surt aquesta fórmula
+
+La demostració clàssica s'anomena **de les estrelles i barres**. Representa les $m$ eleccions com a estrelles i separa els $n$ tipus amb $n-1$ barres. Per exemple, amb 7 sabors i 3 boles, «dos de maduixa i una de llimona» seria:
+
+```
+★★ | ★ | | | | |
+```
+
+Cada selecció correspon a una fila amb $m$ estrelles i $n-1$ barres, és a dir, $m + n - 1$ símbols dels quals cal decidir **quals $m$ són estrelles**. I això és exactament $\dbinom{n+m-1}{m}$.
+
+### Applet · Combinacions amb repetició {.unnumbered}
+
+::: {#panel-combinacionesRep .applet-panel data-applet-est3="combinacionesRep"}
+:::
+
+## Exercicis proposats
+
+**1.** En una classe de 25 alumnes es trien 4 per a un concurs. De quantes maneres? I si a més cal assignar-los quatre papers diferents?
+
+**2.** Quantes mans de 5 cartes es poden formar amb una baralla espanyola de 40 cartes? Quantes contenen exactament 3 ors?
+
+**3.** Quantes diagonals tenen un polígon de $n$ costats? Ajut: compte tots els segments entre vèrtexs i resta els costats.
+
+**4.** Un equip de bàsquet té 12 jugadors. Quants quintets inicials diferents hi ha? I si el pivot ha de ser un dels 2 jugadors alts?
+
+**5.** En una bossa hi ha 6 boles vermelles i 4 blaves. S'extreuen 3 sense reemplaçament. De quantes maneres es poden obtenir exactament 2 vermelles?
+
+**6.** De quantes maneres es poden repartir 5 pastissos idèntics entre 3 persones?
+
+## Repàs ràpid
+
+- Combinacions $\Leftrightarrow$ **l'ordre no importa**; es construeixen subconjunts.
+- $C_{n,m} = \dbinom{n}{m} = \dfrac{n!}{m!(n-m)!} = \dfrac{V_{n,m}}{P_m}$.
+- Divideix per $m!$ és «oblida l'ordre».
+- Per a calcular a mà: $m$ factors descendents a dalt, $m!$ a baix; usa el $m$ més petit.
+- **Comptar de dues maneres** demostra identitats sense àlgebra.
+- Amb repetició i sense ordre: $CR_{n,m} = \dbinom{n+m-1}{m}$.

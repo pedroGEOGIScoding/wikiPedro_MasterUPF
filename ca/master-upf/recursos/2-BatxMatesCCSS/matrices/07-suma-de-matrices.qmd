@@ -1,0 +1,529 @@
+---
+title: "Tema 1.7 Suma de matrius i propietats"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Matrius (Part 7 de 17)"
+filename: 07-suma-de-matrices
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Panorama de les operacions amb matrius, definició de la suma de matrius element a element, condició imprescindible d'igual dimensió, matriu oposada i resta de matrius, propietats associativa i commutativa, la matriu nul·la com a element neutre, la matriu oposada com a element simètric, l'estructura de grup abelià explicada sense tecnicismes i la seva conseqüència pràctica en aïllar en equacions matricials, exemples resolts pas a pas, errors típics i exercicis amb solució."
+categories: [matrius, suma de matrius, operacions, propietats, grup abelià, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Comença l'àlgebra de les matrius
+
+Fins ara les matrius han estat, sobretot, una forma ordenada de guardar informació: hem après a llegir-les, a mesurar-les, a classificar-les i a girar-les. A partir d'aquí les matrius deixen de ser taules i passen a ser **objectes amb els quals es calcula**. Igual que amb els nombres reals se suma, es resta, es multiplica i es divideix, amb les matrius definirem operacions, a estudiar quines propietats tenen i —això és l'interessant— a descobrir quins de les regles de l'àlgebra de tota la vida continuen sent vàlides i quins es trenquen.
+
+El pla del tema és aquest:
+
+- La **suma** i la **resta** de matrius, que és el que veurem ara. Es fa element a element i es comporta pràcticament igual que la suma de nombres.
+- El **producte d'una matriu per un nombre**, que també es fa element a element i tampoc reserva sorpreses.
+- El **producte de dues matrius**, que no es fa element a element, exigeix una condició de compatibilitat i trenca amb gairebé tot el que sabies: no és commutatiu, no es pot cancel·lar i hi ha matrius no nul·les el producte de les quals és la matriu nul·la.
+- La **potència** i, al final del tema, la **matriu inversa**, que és el més semblant a una divisió que existeix en aquest món.
+
+Comencem, doncs, per l'operació més amable de totes.
+
+::: {.callout-tip}
+## Una motivació amb dades
+
+Una cadena té dues tendes i ven tres productes. Les vendes de gener, per botiga i producte, es recullen en una matriu $E$ de dimensió $2\times 3$, i les de febrer en una altra matriu $F$ de la mateixa dimensió. Com s'obté la taula del primer bimestre? És evident: sumant cada casella amb la casella corresponent. Les vendes del producte 2 a la botiga 1 durant el bimestre són les de gener més les de febrer, i res més.
+
+Aquesta operació tan natural és exactament la suma de matrius. I també explica per què és imprescindible que les dues matrius tinguin la mateixa dimensió: si una taula tingués tres productes i l'altra quatre, no hi hauria manera d'emparellar les caselles.
+:::
+
+## Definició de la suma
+
+::: {.callout-note}
+## Definició: suma de matrius
+
+Donades dues matrius $A=(a_{ij})$ i $B=(b_{ij})$ **de la mateixa dimensió** $m\times n$, s'anomena **matriu suma** $A+B$ a la matriu d'aquesta mateixa dimensió $m\times n$ els elements de la qual són la suma dels elements de $A$ i de $B$ que ocupen la mateixa posició:
+
+$$
+A+B = C, \qquad \text{on}\qquad c_{ij} = a_{ij} + b_{ij}
+$$
+
+Si les dimensions de $A$ i $B$ no coincideixen, **la suma no està definida**.
+:::
+
+Escrit en forma estesa:
+
+$$
+\begin{pmatrix}
+a_{11} & \cdots & a_{1n} \\
+\vdots & & \vdots \\
+a_{m1} & \cdots & a_{mn}
+\end{pmatrix}
++
+\begin{pmatrix}
+b_{11} & \cdots & b_{1n} \\
+\vdots & & \vdots \\
+b_{m1} & \cdots & b_{mn}
+\end{pmatrix}
+=
+\begin{pmatrix}
+a_{11}+b_{11} & \cdots & a_{1n}+b_{1n} \\
+\vdots & & \vdots \\
+a_{m1}+b_{m1} & \cdots & a_{mn}+b_{mn}
+\end{pmatrix}
+$$
+
+Tres observacions importants abans de calcular res:
+
+1. **El resultat té la mateixa dimensió que els sumants.** Sumar dues matrius $2\times 3$ dóna una matriu $2\times 3$. Mai canvia la mida.
+2. **No hi ha cap altra condició.** Es poden sumar matrius de qualsevol dimensió, quadrades o no, sempre que ambdues tinguin la mateixa.
+3. **L'operació és «local»**: cada casella del resultat depèn únicament de les dues caselles corresponents. Això, que ara sembla una obvietat, deixarà de ser cert en el producte de matrius, on cada casella del resultat depèn d'una fila sencera i d'una columna sencera.
+
+### Exemple 1
+
+Suma, si és possible, matrius
+
+$$
+A = \begin{pmatrix} 3 & -3 & 2 \\ 7 & -5 & 6 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 4 & 5 & 0 \\ -2 & 6 & -3 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 3 & 2 & 4 & 2 \\ 2 & 5 & 2 & 3 \\ 7 & 6 & 1 & 2 \end{pmatrix}
+$$
+
+Les matrius $A$ i $B$ tenen dues dimensió $2\times 3$, de manera que es poden sumar:
+
+$$
+A+B = \begin{pmatrix} 3+4 & -3+5 & 2+0 \\ 7+(-2) & -5+6 & 6+(-3) \end{pmatrix}
+= \begin{pmatrix} 7 & 2 & 2 \\ 5 & 1 & 3 \end{pmatrix}
+$$
+
+En canvi, **no és possible** sumar $C$ amb $A$ ni amb $B$: $C$ és $3\times 4$ i les altres són $2\times 3$. No és que el resultat surti rar, és que l'operació no està definida. I en un examen la resposta correcta a «calcula $A+C$» és escriure que aquesta suma no existeix i explicar per què, no inventar-se un resultat.
+
+## La matriu oposada i la resta
+
+::: {.callout-note}
+## Definició: matriu oposada i resta
+
+La **matriu oposada** de $A=(a_{ij})$ és la matriu $-A$ formada pels oposats dels elements de $A$:
+
+$$
+-A = (-a_{ij})
+$$
+
+Té, òbviament, la mateixa dimensió que $A$.
+
+La **resta** o **diferència** de dues matrius de la mateixa dimensió es defineix com
+
+$$
+A - B = A + (-B), \qquad \text{és a dir}\qquad (A-B)_{ij} = a_{ij} - b_{ij}
+$$
+:::
+
+Dit d'una altra manera, restar és sumar l'oposada, exactament igual que amb els nombres. A l'exercici no cal escriure la matriu oposada com a pas intermedi: es resta directament casella a casella.
+
+### Exemple 2
+
+Amb les matrius $A$ i $B$ de l'exemple anterior:
+
+$$
+-B = \begin{pmatrix} -4 & -5 & 0 \\ 2 & -6 & 3 \end{pmatrix}
+$$
+
+$$
+A - B = \begin{pmatrix} 3-4 & -3-5 & 2-0 \\ 7-(-2) & -5-6 & 6-(-3) \end{pmatrix}
+= \begin{pmatrix} -1 & -8 & 2 \\ 9 & -11 & 9 \end{pmatrix}
+$$
+
+Fixa't en la cura que cal tenir amb els signes: $7-(-2) = 7+2 = 9$ i $6-(-3) = 6+3 = 9$. La majoria dels errors en aquest apartat no són conceptuals, són de signe.
+
+::: {.callout-caution}
+## La resta no és commutativa
+
+Tret que les dues matrius siguin idèntiques, $A-B$ i $B-A$ són diferents. El que sí que es compleix sempre és
+
+$$
+A - B = -(B-A)
+$$
+
+és a dir, una és l'oposada de l'altra. Comprova-ho amb l'exemple anterior: $B-A = \begin{pmatrix} 1 & 8 & -2 \\ -9 & 11 & -9 \end{pmatrix}$, que és exactament $A-B$ amb tots els signes canviats.
+:::
+
+### Applet · Suma i resta de matrius {.unnumbered}
+
+Escriu dues matrius i observa el càlcul de la casella a la casella. Prova a canviar el nombre de files o columnes d'una d'elles per a veure quin missatge apareix quan les dimensions deixen de ser compatibles, i compara el resultat de $A-B$ amb el de $B-A$.
+
+::: {#panel-suma .applet-panel data-applet-mtx="suma"}
+:::
+
+## Propietats de la suma
+
+Com la suma de matrius es fa element a element, hereta directament les propietats de la suma de nombres reals. Aquesta és la idea que hi ha darrere de totes les demostracions que segueixen: cada igualtat entre matrius es redueix a comprovar una igualtat entre nombres en una casella genèrica.
+
+::: {.callout-note}
+## Les quatre propietats
+
+Siguin $A$, $B$ i $C$ matrius de la mateixa dimensió $m\times n$.
+
+**Associatiu.** $\quad A + (B+C) = (A+B) + C$
+
+**Commutativa.** $\quad A + B = B + A$
+
+**Element neutre.** Existeix la **matriu nul·la** $O$ de dimensió $m\times n$, formada íntegrament per zeros, que compleix
+
+$$
+A + O = O + A = A
+$$
+
+**Element oposat.** Per a cada matriu $A$ existeix la vostra oposada $-A$, de la mateixa dimensió, que compleix
+
+$$
+A + (-A) = (-A) + A = O
+$$
+:::
+
+::: {.callout-important}
+## Per què es compleixen
+
+**Associacions.** L'element $(i,j)$ de $A+(B+C)$ és $a_{ij} + (b_{ij}+c_{ij})$, i l'element $(i,j)$ de $(A+B)+C$ és $(a_{ij}+b_{ij}) + c_{ij}$. Aquests dos nombres són iguals perquè la suma de nombres reals és associativa. Com passa en totes les posicions i les dimensions coincideixen, les dues matrius són iguals.
+
+**Commutativa.** L'element $(i,j)$ del primer membre és $a_{ij}+b_{ij}$ i el segon és $b_{ij}+a_{ij}$; són iguals perquè la suma de nombres reals és commutativa.
+
+**Element neutre.** L'element $(i,j)$ de $A+O$ és $a_{ij}+0 = a_{ij}$.
+
+**Element oposat.** L'element $(i,j)$ de $A+(-A)$ és $a_{ij} + (-a_{ij}) = 0$, després totes les caselles del resultat són zero i la matriu obtinguda és la nul·la.
+
+En els quatre casos la demostració té la mateixa estructura: **es comprova la igualtat en una casella genèrica $(i,j)$ i s'invoca la propietat corresponent dels nombres reals**. Val la pena aprendre aquest esquema, perquè és el que es demana quan un enunciat diu «justifica la propietat».
+:::
+
+::: {.callout-warning}
+## Hi ha una matriu nul·la per a cada dimensió
+
+Quan escrivim $O$ estem sent deliberadament imprecisos: no hi ha «una» matriu nul·la, sinó una per cada dimensió possible. La matriu nul·la que actua com a neutre per a les matrius $2\times 3$ és
+
+$$
+O = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+
+i no serveix per a sumar amb una matriu $3\times 3$. En les anotacions s'escriu simplement $O$ perquè el context deixa clar de quina dimensió es parla; en un examen, si hi ha risc de confusió, convé indicar-la.
+:::
+
+### Exemple 3: comprovació de l'associativa
+
+Sean
+
+$$
+A = \begin{pmatrix} 1 & 3 \\ 6 & -2 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 0 & 1 \\ 3 & -4 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 2 & -1 \\ 0 & 5 \end{pmatrix}
+$$
+
+**Camí de l'esquerra.** Primer $B+C = \begin{pmatrix} 2 & 0 \\ 3 & 1 \end{pmatrix}$, i després
+
+$$
+A + (B+C) = \begin{pmatrix} 1+2 & 3+0 \\ 6+3 & -2+1 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ 9 & -1 \end{pmatrix}
+$$
+
+**Camí de la dreta.** Primer $A+B = \begin{pmatrix} 1 & 4 \\ 9 & -6 \end{pmatrix}$, i després
+
+$$
+(A+B) + C = \begin{pmatrix} 1+2 & 4-1 \\ 9+0 & -6+5 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ 9 & -1 \end{pmatrix}
+$$
+
+Coincideixen. La conseqüència pràctica de l'associativa és que en una suma de diverses matrius **els parèntesis sobren**: es pot escriure $A+B+C$ sense ambigüitat i sumar en l'ordre que resulti més còmode. Combinada amb la commutativa, permet a més reordenar els sumants lliurement, cosa que s'usa constantment en simplificar expressions matricials.
+
+### Exemple 4: la matriu oposada
+
+Determina la matriu oposada de
+
+$$
+A = \begin{pmatrix} -1 & 3 & 4 \\ 0 & 2 & -4 \end{pmatrix}
+$$
+
+i comprova que és el seu element oposat respecte de la suma.
+
+$$
+-A = \begin{pmatrix} 1 & -3 & -4 \\ 0 & -2 & 4 \end{pmatrix}
+$$
+
+$$
+A + (-A) = \begin{pmatrix} -1+1 & 3-3 & 4-4 \\ 0+0 & 2-2 & -4+4 \end{pmatrix}
+= \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = O
+$$
+
+Observeu que el $0$ de la posició $(2,1)$ té per oposat una altra vegada $0$: l'oposat de zero és zero, i per això les caselles nul·les no canvien.
+
+### Applet · Propietats de la suma {.unnumbered}
+
+Genera matrius a l'atzar o escriu les teves i comprova en paral·lel els dos comptes de cada propietat: la commutativa, l'associativa, el paper de la matriu nul·la i el de la matriu oposada. Fixa't en què les dues columnes de càlcul sempre acaben en la mateixa matriu, encara que el camí sigui diferent.
+
+::: {#panel-propSuma .applet-panel data-applet-mtx="propSuma"}
+:::
+
+## Què significa «grup abelià»
+
+És possible que sentiu o useu que el conjunt de matrius de dimensió $m\times n$, amb l'operació suma, «té estructura de grup abelià» o «grup commutatiu». Sona intimidant, però no diu res que no hàgim demostrat ja.
+
+::: {.callout-note}
+## La idea, sense tecnicismes
+
+Dir que un conjunt amb una operació forma un **grup abelià** significa exactament cinc coses:
+
+1. **L'operació no se surt del conjunt.** En sumar dues matrius $m\times n$ obtenim una altra matriu $m\times n$. Mai apareix un objecte d'una altra espècie.
+2. **És associativa **, de manera que els parèntesis no importen.
+3. **Hi ha un element neutre**, la matriu nul·la, que sumada a qualsevol altra la deixa igual.
+4. **Cada element té el seu oposat**, i en sumar-los s'obté el neutre.
+5. **És commutativa** —això és el que afegeix l'adjectiu *abelià*—, així que l'ordre dels sumands dóna igual.
+
+Els nombres sencers amb la suma compleixen exactament el mateix, i també els nombres reals amb la suma. Dir que les matrius $m\times n$ formen un grup abelià és, ni més ni menys, dir que **amb la suma de matrius es pot treballar amb la mateixa llibertat amb la qual treballeu amb la suma de nombres**.
+:::
+
+Això té una conseqüència pràctica que usaràs constantment i que convé formular explícitament.
+
+::: {.callout-important}
+## Es pot aïllar com sempre
+
+Considera una equació matricial del tipus
+
+$$
+X + B = C
+$$
+
+on $X$ és una matriu desconeguda i $B$, $C$ són dades de la mateixa dimensió. Per a aïllar $X$ se suma $-B$ en els dos membres:
+
+$$
+(X + B) + (-B) = C + (-B)
+$$
+
+Aplicant l'associativa en el primer membre, $X + \bigl(B + (-B)\bigr) = X + O = X$. I per tant
+
+$$
+X = C - B
+$$
+
+És a dir: **en les sumes i restes de matrius es pot passar un terme d'un membre a un altre canviant el signe**, igual que en les equacions numèriques. La justificació d'aquest costum són precisament les quatre propietats anteriors.
+
+Desa aquesta observació, perquè quan arribem a les equacions matricials amb productes, del tipus $A\cdot X = B$, **aquesta llibertat desapareixerà**: allà no es podrà «passar dividint», ni tan sols «passar multiplicant» sense dir per quin costat es multiplica. La suma és dòcil; el producte, no.
+:::
+
+## Exemples resolts
+
+### Exemple 5: troba els elements desconeguts
+
+Troba els valors de $x$, $y$ i $z$ sabent que $A+B=C$, on
+
+$$
+A = \begin{pmatrix} 2 & -1 \\ 0 & 5 \end{pmatrix}, \qquad
+B = \begin{pmatrix} x & 3 \\ y & z \end{pmatrix}, \qquad
+C = \begin{pmatrix} 5 & 2 \\ -4 & 5 \end{pmatrix}
+$$
+
+En sumar casella a casella i igualar amb $C$ s'obté un sistema de quatre equacions, cadascuna amb una sola incògnita:
+
+$$
+\begin{array}{ll}
+2 + x = 5 & \Longrightarrow\; x = 3 \\
+-1 + 3 = 2 & \text{es compleix sempre} \\
+0 + y = -4 & \Longrightarrow\; y = -4 \\
+5 + z = 5 & \Longrightarrow\; z = 0
+\end{array}
+$$
+
+Per tant $B = \begin{pmatrix} 3 & 3 \\ -4 & 0 \end{pmatrix}$. Observeu que la segona equació és una **condició de compatibilitat**: si en lloc d'un $2$ hagués aparegut un $7$ en aquesta posició de $C$, el problema no tindria solució, per molts valors de $x$, $y$ i $z$ que probéssim.
+
+Una altra manera de resoldre-ho, més ràpida, és aïllar la matriu sencera: de $A+B=C$ se segueix $B = C - A$, i n'hi ha prou calcular la resta.
+
+$$
+B = C - A = \begin{pmatrix} 5-2 & 2-(-1) \\ -4-0 & 5-5 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ -4 & 0 \end{pmatrix}
+$$
+
+que confirma el resultat i de pas il·lustra el rebuig que acabem de justificar.
+
+### Exemple 6: una equació matricial de suma
+
+Torna l'equació $X - A = B + A$, on
+
+$$
+A = \begin{pmatrix} 1 & 0 & -2 \\ 3 & 1 & 4 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 0 & 5 & 1 \\ -1 & 2 & 0 \end{pmatrix}
+$$
+
+S’aïlla $X$ passant $-A$ al segon membre:
+
+$$
+X = B + A + A = B + 2A
+$$
+
+Encara que el producte per un nombre l'estudiarem formalment en l'apartat següent, $2A$ és aquí simplement $A+A$:
+
+$$
+A + A = \begin{pmatrix} 2 & 0 & -4 \\ 6 & 2 & 8 \end{pmatrix}
+$$
+
+$$
+X = \begin{pmatrix} 0+2 & 5+0 & 1-4 \\ -1+6 & 2+2 & 0+8 \end{pmatrix}
+= \begin{pmatrix} 2 & 5 & -3 \\ 5 & 4 & 8 \end{pmatrix}
+$$
+
+**Comprovació.** $X - A = \begin{pmatrix} 1 & 5 & -1 \\ 2 & 3 & 4 \end{pmatrix}$ i $B + A = \begin{pmatrix} 1 & 5 & -1 \\ 2 & 3 & 4 \end{pmatrix}$. Coincideixen.
+
+### Exemple 7: sumes que respecten un tipus de matriu
+
+Comprova que la suma de dues matrius triangulars superiors del mateix ordre torna a ser triangular superior.
+
+$$
+\begin{pmatrix} 2 & 5 & -1 \\ 0 & 3 & 4 \\ 0 & 0 & 7 \end{pmatrix}
++
+\begin{pmatrix} 1 & 0 & 6 \\ 0 & -2 & 1 \\ 0 & 0 & 5 \end{pmatrix}
+=
+\begin{pmatrix} 3 & 5 & 5 \\ 0 & 1 & 5 \\ 0 & 0 & 12 \end{pmatrix}
+$$
+
+I la raó general és immediata: per sota de la diagonal ambdues matrius tenen zeros, i $0+0=0$, així que la suma també els té. El mateix argument val per a les triangulars inferiors, per a les diagonals, per a les simètriques i per a les antisimètriques. **La suma respecta els tipus de matrius**, cosa que, avancem ja, el producte no sempre fa.
+
+::: {.callout-caution}
+## Errors típics de l'apartat
+
+- **Sumar matrius de dimensions diferents** emplenant amb zeros la més petita. No està permès: si les dimensions no coincideixen, la suma no existeix, i punt.
+- **Sumar «com si fos un producte»**, és a dir, multiplicant files per columnes. La suma és casella amb casella, sense més.
+- **Perdre signes en restar.** Recorda que $a - (-b) = a+b$. Si treballes escrivint primer l'oposada i sumant després, cometràs menys errors.
+- **Escriure $A+O=O$** per analogia amb el producte per zero. La matriu nul·la és el neutre de la suma, no un element absorbent: $A+O=A$.
+- **Creeu que $A-B$ i $B-A$ són iguals.** Són oposades.
+- **Confon la matriu nul·la amb la matriu identitat.** La nul·la, $O$, és tota de zeros i és el neutre de la **suma**. La identitat, $I$, té uns a la diagonal i serà el neutre del **producte** de matrius quadrades.
+:::
+
+::: {.callout-tip}
+## Per què la suma es defineix així i no d'una altra manera
+
+Podria semblar arbitrari definir la suma casella a casella, però no ho és: és l'única definició que fa que les matrius serveixin per al que s'usen. Si una matriu representa un conjunt de dades —vendes, estocs, fluxos, notes—, sumar dues matrius ha de significar acumular les dades, i això només s'aconsegueix casella amb casella.
+
+Quan en cursos posteriors les matrius representin ** transformacions** en lloc de dades, la suma continuarà sent la mateixa i el seu significat serà igualment natural: la transformació suma és la que aplica les dues i suma els resultats. El cas del producte serà molt diferent, i per això la seva definició t'assemblarà al principi molt més estranya: representa **encadenar** dues transformacions, no acumular dades.
+:::
+
+## Resum de l'apartat
+
+- Dues matrius es poden sumar **si i només si tenen la mateixa dimensió**. El resultat té aquesta mateixa dimensió.
+- La suma es fa **element a element**: $(A+B)_{ij} = a_{ij}+b_{ij}$.
+- La **matriu oposada** $-A$ està formada pels oposats dels elements de $A$, i **restar és sumar l'oposada**: $A-B = A+(-B)$.
+- La suma és **associació** i **commutativa**, té com a **element neutre** la matriu nul·la $O$ de la dimensió corresponent i cada matriu té el seu **element oposat**.
+- Aquestes quatre propietats, més el fet que la suma de dues matrius $m\times n$ torni a ser $m\times n$, es resumeixen dient que les matrius d'una dimensió fixa formen un **grup abelià** amb la suma.
+- Conseqüència pràctica: en les igualtats matricials amb sumes i restes es pot **aïllar passant termes d'un membre a un altre canviant el signe**, exactament igual que amb nombres.
+- La suma **respecta els tipus**: la suma de triangulars superiors és triangular superior, la de simètriques és simètrica, i així successivament.
+
+## Exercicis proposats
+
+**1.** Calcula $A+B$ i $A-B$ per a
+
+$$
+A = \begin{pmatrix} 2 & -3 \\ 0 & 5 \\ 1 & -1 \end{pmatrix}, \qquad
+B = \begin{pmatrix} -4 & 1 \\ 6 & -5 \\ 0 & 2 \end{pmatrix}
+$$
+
+**2.** Indica raonadament quines d'aquestes operacions es poden efectuar, essent $A$ de dimensió $2\times 4$, $B$ de dimensió $4\times 2$ i $C$ de dimensió $2\times 4$: $A+B$, $A+C$, $A - C$, $B + B$, $A + B^t$.
+
+**3.** Efectua l'operació
+
+$$
+\begin{pmatrix} -1 & 2 & 3 \\ 0 & -4 & 5 \end{pmatrix}
+- \begin{pmatrix} -2 & -3 & 1 \\ 4 & 0 & -1 \end{pmatrix}
++ \begin{pmatrix} -1 & 1 & 0 \\ 2 & 3 & 1 \end{pmatrix}
+$$
+
+**4.** Troba els elements que falten sabent que $A+B=C$:
+
+$$
+A = \begin{pmatrix} 1 & x & 4 \\ 0 & 2 & -3 \end{pmatrix}, \quad
+B = \begin{pmatrix} y & 5 & -1 \\ 3 & z & 3 \end{pmatrix}, \quad
+C = \begin{pmatrix} 4 & 2 & 3 \\ 3 & 0 & 0 \end{pmatrix}
+$$
+
+**5.** Torna l'equació matricial $X + A = B$, amb
+
+$$
+A = \begin{pmatrix} 3 & -1 \\ 2 & 0 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 1 & 1 \\ -5 & 4 \end{pmatrix}
+$$
+
+i comprova el resultat.
+
+**6.** Escriu la matriu oposada de $A = \begin{pmatrix} 0 & -7 \\ 2 & 3 \end{pmatrix}$ i calcula $A+(-A)$.
+
+**7.** Raona si és cert o fals: si $A$ i $B$ són dues matrius de la mateixa dimensió i $A+B=A$, llavors $B$ és la matriu nul·la.
+
+**8.** Siguin $A$ i $B$ dues matrius simètriques del mateix ordre. Demostra que $A-B$ també és simètrica.
+
+**9.** Una empresa fabrica dos models de motxilla en tres tallers. La matriu $P$ recull la producció del primer trimestre i la matriu $Q$ la del segon, amb una fila per model i una columna per taller:
+
+$$
+P = \begin{pmatrix} 120 & 95 & 140 \\ 80 & 110 & 60 \end{pmatrix}, \qquad
+Q = \begin{pmatrix} 130 & 90 & 150 \\ 75 & 120 & 65 \end{pmatrix}
+$$
+
+Calcula la producció del semestre i la variació del segon trimestre respecte del primer, i interpreta el signe de cada element d'aquesta segona matriu.
+
+**10.** Raona si és cert que la suma de dues matrius diagonals del mateix ordre torna a ser diagonal, i si ocorre el mateix amb la suma de dues matrius identitat del mateix ordre.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.**
+
+$$
+A+B = \begin{pmatrix} -2 & -2 \\ 6 & 0 \\ 1 & 1 \end{pmatrix},
+\qquad
+A-B = \begin{pmatrix} 6 & -4 \\ -6 & 10 \\ 1 & -3 \end{pmatrix}
+$$
+
+**2.** $A+B$ **no** es pot: $2\times 4$ enfront de $4\times 2$. $A+C$ **sí**: ambdues són $2\times 4$. $A-C$ **sí**, per la mateixa raó. $B+B$ **sí**: és una matriu $4\times 2$ sumada amb si mateixa, i dóna $2B$. $A+B^t$ **sí**: la transposada de $B$ és $2\times 4$, igual que $A$.
+
+**3.** S'opera d'esquerra a dreta, o s'agrupen les tres caselles alhora:
+
+$$
+\begin{pmatrix} -1+2-1 & 2+3+1 & 3-1+0 \\ 0-4+2 & -4-0+3 & 5+1+1 \end{pmatrix}
+= \begin{pmatrix} 0 & 6 & 2 \\ -2 & -1 & 7 \end{pmatrix}
+$$
+
+**4.** De la primera fila: $1+y=4$ dóna $y=3$; $x+5=2$ dona $x=-3$; i $4-1=3$ es compleix. De la segona fila: $0+3=3$ es compleix; $2+z=0$ dóna $z=-2$; i $-3+3=0$ es compleix. Així doncs $x=-3$, $y=3$, $z=-2$.
+
+**5.** S'està desenganxant, $X = B - A$:
+
+$$
+X = \begin{pmatrix} 1-3 & 1-(-1) \\ -5-2 & 4-0 \end{pmatrix} = \begin{pmatrix} -2 & 2 \\ -7 & 4 \end{pmatrix}
+$$
+
+Comprovació: $X + A = \begin{pmatrix} -2+3 & 2-1 \\ -7+2 & 4+0 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ -5 & 4 \end{pmatrix} = B$.
+
+**6.** $-A = \begin{pmatrix} 0 & 7 \\ -2 & -3 \end{pmatrix}$ i $A+(-A) = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} = O$.
+
+**7. Cert.** Sumant $-A$ en els dos membres de $A+B=A$ s'obté $(-A)+A+B = (-A)+A$, és a dir $O+B=O$ i per tant $B=O$. És la propietat de simplificació de la suma, i només pot aplicar-se perquè tota matriu té oposada.
+
+**8.** Si $A^t=A$ i $B^t=B$, llavors, usant que la transposada d'una suma és la suma de les transposades i que la transposada de $-B$ és $-B^t$:
+
+$$
+(A-B)^t = A^t - B^t = A - B
+$$
+
+després $A-B$ coincideix amb la seva transposada.
+
+**9.** La producció del semestre és
+
+$$
+P+Q = \begin{pmatrix} 250 & 185 & 290 \\ 155 & 230 & 125 \end{pmatrix}
+$$
+
+i la variació és
+
+$$
+Q-P = \begin{pmatrix} 10 & -5 & 10 \\ -5 & 10 & 5 \end{pmatrix}
+$$
+
+Els elements positius indiquen que la producció d'aquest model en aquest taller ha augmentat en el segon trimestre, i els negatius que ha disminuït: el model 1 va baixar cinc unitats en el taller 2 i el model 2 va baixar cinc unitats en el taller 1. La resta de caselles van créixer. Observi's que la matriu de variació té la mateixa dimensió que les de partida i que la seva interpretació és immediata precisament perquè la resta es fa casella a casella.
+
+**10.** **Sí** en el primer cas: fora de la diagonal ambdues matrius tenen zeros i $0+0=0$, així que la suma també els té i segueix sent diagonal. **No** en el segon, si per «ser la matriu identitat» s'entén tenir uns exactament en la diagonal: $I+I$ és una matriu diagonal amb doses en la diagonal, que és escalar però ja no és la identitat. La suma conserva la propietat de ser diagonal, però no la de ser identitat.
+:::
+
+## Continua
+
+En l'apartat següent es formalitzem el que en l'exemple 6 hem usat de tapadillo: **multiplicar una matriu per un nombre**. Veurem les seves propietats i, amb elles, aprendrem a manejar combinacions lineals de matrius, una eina que reapareixerà en estudiar el rang.

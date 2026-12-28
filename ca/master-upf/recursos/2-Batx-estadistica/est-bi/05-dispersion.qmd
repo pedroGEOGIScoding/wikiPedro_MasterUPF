@@ -1,0 +1,149 @@
+---
+title: "Tema 2.5 Diagrames de dispersió"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 5 de 8)"
+filename: 05-dispersion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Diagrama de dispersió com a eina visual central de l'anàlisi bidimensional. Com dibuixar-ho, com llegir-ho, quines formes típiques apareixen i per què sempre cal mirar el núvol abans de calcular r."
+categories: [estadística, estadística bidimensional, diagrama de dispersió, núvol de punts, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Què és un diagrama de dispersió
+
+Un **diagrama de dispersió** (o **núvol de punts**) és una representació en el pla cartesià en la qual cada individu se situa segons els seus dos valors:
+
+- Eix horitzontal: la variable $X$.
+- Eix vertical: variable $Y$.
+- Cada individu aporta un punt $(x_i, y_i)$.
+
+És l'eina visual bàsica de l'anàlisi bidimensional. Abans de calcular cap covariància ni cap coeficient de correlació, es dibuixa el núvol.
+
+::: {.callout-important}
+## Regla no escrita
+
+**Primer es dibuixa, després es calcula, finalment s'interpreta.**
+
+Un nombre (una covariància, un $r$) pot ser enganyós si no s'ha vist abans la forma de les dades. Un $r \approx 0$ pot correspondre a una paràbola perfecta; un $r$ molt alt pot ser degut a un únic punt atípic. El núvol evita ambdós errors.
+:::
+
+## Com es construeix
+
+Per dibuixar un diagrama de dispersió a mà o amb la calculadora se segueixen tres passos:
+
+1. Determina els rangs $[\min X, \max X]$ i $[\min Y, \max Y]$ per a triar les escales dels eixos.
+2. Marca a l'eix horitzontal els valors de $X$ i al vertical els de $Y$.
+3. Situa cada parell $(x_i, y_i)$ com un punt.
+
+Quan dos individus coincideixen exactament en $(x, y)$, és habitual assenyalar-ho amb un punt més gran o amb un petit nombre.
+
+## Què mireu quan el núvol ja està dibuixat
+
+En llegir un núvol s'ha d'establir sempre en les mateixes quatre coses: **adreça**, **forma**, **intensitat** i **punts atípics**.
+
+### Direcció
+
+- Si en augmentar $X$ tendeix a augmentar $Y$, l'associació és **directa** o positiva.
+- Si en augmentar $X$ tendeix a disminuir $Y$, és **inversa** o negativa.
+- Si no hi ha tendència clara, l'associació és pràcticament nul·la.
+
+### Forma
+
+- Si el núvol es pot aproximar per una **recta**, la relació és lineal.
+- Si dibuixeu una **corba** (paràbola, exponencial...), la relació és no lineal.
+- Si teniu forma d'**abanico** (més ampla en un extrem), parlem d'heterocedasticitat; la relació és lineal només aproximadament.
+
+### Intensitat
+
+- Quant **més estreta** és la banda de punts al voltant de la seva tendència, major intensitat.
+- Quant **més dispersa**, menor intensitat.
+
+### Punts atípics
+
+- Punts clarament allunyats de la resta poden influir molt en la covariància, en $r$ i en les rectes de regressió.
+- Abans de calcular és útil marcar-los i decidir si són errors, outliers legítims o esdeveniments rars.
+
+### Applet · Diagrama de dispersió {.unnumbered}
+
+::: {#panel-dispersion .applet-panel data-applet-est2="dispersion"}
+:::
+
+## Núvols típics que apareixeran en el tema
+
+En classe repassarem, amb dades reals o de laboratori, sis núvols diferents. Aprendre-les de memòria ajuda molt a diagnosticar situacions noves.
+
+### Positiva forta
+
+Punts alineats pujant cap a la dreta. Banda estreta. Coeficient $r$ proper a $+1$. Exemple clàssic: hores d'estudi i nota.
+
+### Positiva moderada o feble
+
+La tendència ascendent es veu, però la banda és ampla. $r$ es mou entre $+0{,}3$ i $+0{,}7$.
+
+### Negativa forta
+
+Punts alineats baixant cap a la dreta. $r$ proper a $-1$. Exemple: hores de videojocs i nota, o pressió d'un pneumàtic i desgast.
+
+### Núvol sense direcció
+
+Els punts ocupen una zona més o menys circular sense tendència clara. $r$ proper a $0$: **independència lineal**.
+
+### No lineal
+
+Els punts dibuixen una paràbola, una U o una S. Hi ha relació forta, però $r$ pot ser gairebé $0$. Aquí el diagrama de dispersió salva d'errors catastròfics.
+
+### Un punt atípic dominant
+
+Un sol punt molt allunyat pot arrossegar $r$ cap al $+1$ o el $-1$ encara que la resta del núvol no mostri tendència. En eliminar aquest punt la conclusió pot canviar radicalment. És un motiu més per a no confiar només en el número.
+
+## Un exemple visual complet
+
+Tornem al parell de dades del capítol anterior:
+
+$$
+(1,2), (2,3), (3,5), (4,4), (5,6).
+$$
+
+El seu núvol:
+
+- Té **direcció** ascendent.
+- Té **forma** aproximadament rectilínia.
+- La **intensitat** és alta: els punts estan prop d'una recta imaginària.
+- No hi ha punts atípics evidents.
+
+Tot això encaixarà més tard amb $\sigma_{XY} = 1{,}8$ i $r = 0{,}9$: són les mateixes conclusions que hem llegit a ull, però quantificades.
+
+::: {.callout-tip}
+## Consell pedagògic
+
+Quan resolguis un exercici, escriviu **abans** del càlcul el vostre diagnòstic visual: «positiva forta», «negativa moderada», «nula», «no lineal». Després compara amb el $r$ obtingut. Si el número contradiu el teu diagnòstic, hi ha una mica rar i cal investigar.
+:::
+
+## Quan hi ha moltes dades
+
+Si el nombre d'individus és molt gran, el núvol de punts pot saturar-se. S'empren llavors variants útils:
+
+- **Diagrama de punts amb transparència **, per a veure zones de concentració.
+- **Núvol amb mostreig aleatori**, prenent un subconjunt representatiu.
+- **Diagrama de contorns o hexbin**, que agrupa punts per regions.
+
+Aquestes eines són pròpies de cursos posteriors o de programari estadístic; en $2^{\circ}$ de Batxillerat n'hi ha prou amb núvols ben dibuixats de $10$ a $50$ individus.
+
+## Repàs ràpid
+
+- El diagrama de dispersió situa cada individu com un punt $(x_i, y_i)$.
+- En llegir-ho s'observen **adreça, forma, intensitat** i **punts atípics**.
+- El núvol va **sempre abans** que la covariància i el coeficient de correlació.
+- Diferents patrons típics: positiva forta, negativa forta, sense direcció, no lineal i amb outlier dominant.
+- Quan $r$ no coincideix amb el que el núvol «diu», el nombre enganya, no la vista.

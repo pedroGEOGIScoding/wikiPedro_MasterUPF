@@ -1,0 +1,177 @@
+---
+title: "Tema 3.3 El significat de n i de m"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 3 de 9)"
+filename: 03-n-y-m
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Com llegir un enunciat de combinatòria i identificar el conjunt base (n), la grandària de l'agrupació (m), si importa l'ordre i si hi ha repetició. Les tres preguntes i el classificador de problemes."
+categories: [combinatòria, mètode, ordre, repetició, classificació, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El pas que decideix el problema
+
+Gairebé tots els errors de combinatòria no es cometen calculant, sinó **abans de calcular**. Es trien malament $n$ i $m$, o es decideix malament si importa l'ordre. Aquesta secció és, per això, la més important del tema, encara que no contingui cap fórmula nova.
+
+## Què són $n$ i $m$
+
+::: {.callout-note}
+## Els dos números que cal extreure de l'enunciat
+
+- $n$ és el nombre d'elements **disponibles**, la grandària del conjunt del qual es tria.
+- $m$ és el nombre d'elements **que formen cada agrupació**, la grandària del que es construeix.
+
+En molts llibres, $m$ apareix escrit com $k$ o com $r$. El nom és igual; el que importa és el paper que juga.
+:::
+
+Una frase que gairebé sempre funciona:
+
+> «Es prenen $m$ elements **d'entre** $n$ disponibles.»
+
+Si aconseguís escriure l'enunciat amb aquesta estructura, ja teniu $n$ i $m$.
+
+### Exemples d'identificació
+
+| Enunciat | $n$ | $m$ |
+|:---|:---:|:---:|
+| Podi (or, plata, bronze) en una carrera amb 8 corredors | $8$ corredors | $3$ llocs de treball |
+| Codis PIN de 4 xifres | $10$ xifres | $4$ posicions |
+| Comissió de 3 alumnes elegits entre 12 | $12$ alumnes | $3$ membres |
+| Quinzena de 14 partits amb signes 1, X, 2 | $3$ signes | $14$ partits |
+| Primitiva: 6 números d'entre 49 | $49$ números | $6$ escollits |
+| Ordenar 5 persones en un banc de 5 places | $5$ persones | $5$ places |
+
+: Identificació de $n$ i $m$ en enunciats típics {.ap-tbl .ap-cmb}
+
+::: {.callout-warning}
+## L'error més habitual: intercanviar $n$ i $m$
+
+En la quiniela molta gent escriu $n = 14$ i $m = 3$. És a l'inrevés. El conjunt del qual es tria és $\{1, \text{X}, 2\}$, que té 3 elements, i cal omplir 14 caselles. Cada casella és una **etapa** i el conjunt base és el dels signes.
+
+Truc infal·lible: pregúntate **d'on trec cada element que escric**. Aquest lloc és el conjunt base, i la seva grandària és $n$.
+:::
+
+::: {.callout-important}
+## Quan $m > n$ és possible
+
+Si no hi ha repetició, forçosament $m \leq n$: no es poden triar 5 alumnes diferents d'un grup de 3. Però **amb repetició** sí que pot ocórrer que $m > n$, com en la quiniela ($m = 14 > n = 3$) o en els codis PIN ($m = 4 > n = 10$ no, però un codi de 20 xifres sí que tindria $m = 20 > n = 10$). Que $m$ sigui més gran que $n$ és, de fet, un senyal fort que hi ha repetició.
+:::
+
+### Applet · Identificar n i m {.unnumbered}
+
+::: {#panel-nym .applet-panel data-applet-est3="nym"}
+:::
+
+## Les tres preguntes
+
+Tot problema de combinatòria elemental es resol responent a tres preguntes, sempre en aquest ordre.
+
+::: {.callout-note}
+## El protocol de les tres preguntes
+
+**1. Entren tots els elements en cada agrupació?**
+És a dir, és $m = n$? Si entren tots, parlarem de **permutacions**.
+
+**2. Importa l'ordre?**
+Si en reordenar els mateixos elements obtinc una agrupació **diferent**, l'ordre importa i estem davant **variacions** o **permutacions**. Si obtinc la mateixa, no importa i estem davant **combinacions**.
+
+**3. Es poden repetir els elements?**
+Si un mateix element del conjunt base pot aparèixer diverses vegades en la mateixa agrupació, l'agrupació és **amb repetició**.
+:::
+
+Amb les respostes, la fórmula es tria sola:
+
+| Tots? | Ordre? | Repetició? | Tipus |
+|:---:|:---:|:---:|:---|
+| No ($m < n$) | Sí | No | Variacions ordinàries $V_{n,m}$ |
+| No | Sí | Sí | Variacions amb repetició $VR_{n,m}$ |
+| Sí ($m = n$) | Sí | No | Permutacions $P_n$ |
+| Sí | Sí | Sí | Permutacions amb repetició $PR_n^{a,b,\ldots}$ |
+| No | No | No | Combinacions $C_{n,m}$ |
+| No | No | Sí | Combinacions amb repetició $CR_{n,m}$ |
+
+: El quadre de decisió complet {.ap-tbl .ap-cmb}
+
+### Com decidir si l'ordre importa
+
+Aquesta és la pregunta que més dubtes genera. Hi ha un test infalible:
+
+> **Presa dos elements concrets, intercàmbials de lloc i pregúntate si el resultat és una situació diferent en el context del problema.**
+
+Exemples del test:
+
+- **Podi.** «Ana oro, Berta plata» enfront de «Berta oro, Ana plata». Són situacions **diferents**: l'ordre importa.
+- **Comissió de dos alumnes.** «Ana i Berta» enfront de «Berta i Ana». És la **misma** comissió: l'ordre no importa.
+- **Nombre de tres xifres.** $132$ i $312$ són nombres **diferents**: l'ordre importa.
+- **Primitiva.** Aposta $\{3, 7, 12, 20, 33, 41\}$ o els mateixos números en un altre ordre és la **misma** aposta: l'ordre no importa.
+
+::: {.callout-tip}
+## Paraules clau que solen delatar cada cas
+
+Aquestes pistes ajuden, però **mai substitueixen el raonament**. Utilitzar-les com a primera hipòtesi i confirmala amb el test d'intercanviar dos elements.
+
+- Suggereixen **ordre**: podi, rànquing, classificació, càrrecs diferents (president, secretari...), número, codi, contrasenya, matrícula, col·locar en fila, primera i segona extracció.
+- Suggereixen **no ordre**: comissió, equip, grup, subconjunt, triar, aposta, mà de cartes, amanida de fruites, delegació.
+- Suggereixen **repetició**: es torna, amb reemplaçament, es pot repetir, xifres (excepte avís), llançar un dau diverses vegades, la mateixa persona pot ocupar diversos càrrecs.
+- Suggereixen **sense repetició**: persones diferents, sense reemplaçament, no es pot repetir, lletres diferents, càrrecs incompatibles.
+:::
+
+### Applet · Les tres preguntes {.unnumbered}
+
+::: {#panel-tresPreguntas .applet-panel data-applet-est3="tresPreguntas"}
+:::
+
+## Casos en els quals cal trossejar el problema
+
+No tots els enunciats encaixen directament en una casella del quadre. De vegades cal aplicar els principis de multiplicació i addició **combinats amb** les fórmules.
+
+**Exemple 1: càrrecs amb restricció.** En un club de 20 socis es trien president, secretari i tresorer, però el president ha de ser un dels 5 fundadors. Aquí es trosseja:
+
+$$
+5 \cdot 19 \cdot 18 = 1\,710 .
+$$
+
+Primer es tria president entre els 5 fundadors; després, els altres dos càrrecs entre els 19 socis restants, en ordre.
+
+**Exemple 2: comissió amb quotes.** De 7 noies i 5 nois es forma una comissió de 4 persones amb exactament 2 de cada. Es tria cada grup per separat i es multiplica:
+
+$$
+C_{7,2} \cdot C_{5,2} = 21 \cdot 10 = 210 .
+$$
+
+**Exemple 3: casos excloents.** Quants números de tres xifres diferents es poden formar amb $\{0,1,2,3,4\}$? No es pot aplicar $V_{5,3}$ directament perquè el $0$ no pot anar davant. Es trosseja per etapes: $4$ opcions per a la primera xifra (totes menys el 0), $4$ per a la segona (les restants, inclòs el 0) i $3$ per a la tercera:
+
+$$
+4 \cdot 4 \cdot 3 = 48 .
+$$
+
+::: {.callout-important}
+## La combinatòria real gairebé sempre és mixta
+
+Els problemes d'examen rares vegades són «aplica $V_{8,3}$ i ja està». L'habitual és **descompondre** el problema en etapes o en casos, aplicar una fórmula senzilla en cada tros i després multiplicar o sumar. Si un enunciat no encaixa en cap casella, no significa que no sàpies la teoria: significa que cal trossejar-ho.
+:::
+
+### Applet · Classificador de problemes {.unnumbered}
+
+::: {#panel-clasificador .applet-panel data-applet-est3="clasificador"}
+:::
+
+## Repàs ràpid
+
+- $n$ és la grandària del **conjunt base**; $m$ és la grandària de **cada agrupació**.
+- Per a trobar $n$: pregúntate d'on surt cada element que escriviu.
+- Les tres preguntes: entren tots? importa l'ordre? Hi ha repetició?
+- El test de l'ordre: intercanvia dos elements i mira si canvia la situació.
+- Si $m > n$, necessàriament hi ha repetició.
+- Molts problemes requereixen **trocear** en etapes (multiplicar) o en casos (sumar) abans d'aplicar fórmules.

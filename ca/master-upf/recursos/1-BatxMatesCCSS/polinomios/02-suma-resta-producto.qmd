@@ -1,0 +1,427 @@
+---
+title: "Tema 2.2 Suma, resta i multiplicació de polinomis"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Polinomis i fraccions algebraiques"
+filename: 02-suma-resta-producto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Suma i resta terme a terme, oposat i propietats de la suma, producte de monomis i de polinomis, grau de la suma i del producte, factor comú, identitats notables, triangle de Tartaglia i binomi de Newton, amb demostració geomètrica i applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, identitats notables, binomi de Newton, factor comú]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Sumar i restar polinomis
+
+Sumar polinomis és agrupar termes semblants: els monomis del mateix grau se sumen entre si i els altres es copien tal qual.
+
+::: {.callout-note}
+## Definició de suma
+
+Si
+$$
+P(x) = a_n x^n + \cdots + a_1 x + a_0, \qquad Q(x) = b_m x^m + \cdots + b_1 x + b_0,
+$$
+la seva suma és el polinomi el coeficient de grau del qual $k$ és $a_k + b_k$:
+$$
+(P + Q)(x) = \sum_k (a_k + b_k)\, x^k .
+$$
+Els coeficients que no existeixen es prenen com a $0$.
+:::
+
+A la pràctica, el més segur és escriure els dos polinomis **ordenats i un sota l'altre, alineats per graus**, deixant buit on falti un terme, i sumar columna a columna. És exactament la mateixa disposició amb la qual sumes nombres per columnes, i per la mateixa raó: cada columna és una «unitat» diferent.
+
+**Exemple 1.** Suma $P(x) = 2x^4 - 3x^3 + 2x^2 + 4x - 1$ i $Q(x) = x^3 - 5x^2 + 7$.
+
+$$
+\begin{array}{rrrrrr}
+ 2x^4 & -\,3x^3 & +\,2x^2 & +\,4x & -\,1 \\
+      & +\,x^3  & -\,5x^2 &       & +\,7 \\
+\hline
+ 2x^4 & -\,2x^3 & -\,3x^2 & +\,4x & +\,6
+\end{array}
+$$
+
+És a dir, $(P+Q)(x) = 2x^4 - 2x^3 - 3x^2 + 4x + 6$.
+
+::: {.callout-note}
+## Polinomi oposat i resta
+
+El **oposat** de $P(x)$ és el polinomi $-P(x)$ que s'obté canviant de signe **tots** els seus coeficients. La resta es defineix llavors com
+$$
+P(x) - Q(x) = P(x) + \bigl(-Q(x)\bigr).
+$$
+:::
+
+**Exemple 2.** Amb els polinomis anteriors,
+$$
+P(x) - Q(x) = 2x^4 - 3x^3 + 2x^2 + 4x - 1 - x^3 + 5x^2 - 7 = 2x^4 - 4x^3 + 7x^2 + 4x - 8 .
+$$
+
+::: {.callout-warning}
+## L'error més car del tema
+
+En restar cal canviar el signe de **tots** els termes del substrant, no només del primer. Escriu
+$$
+(3x^2 + 2x - 5) - (x^2 - 4x + 1) = 3x^2 + 2x - 5 - x^2 - 4x + 1
+$$
+és fals: el correcte és $\;3x^2 + 2x - 5 - x^2 + 4x - 1 = 2x^2 + 6x - 6$. Si el parèntesi et despista, escriu primer l'oposat en una línia a part.
+:::
+
+### Propietats de la suma
+
+Per a qualssevol $P, Q, R \in \mathbb{R}[x]$ es compleix:
+
+1. **Interna**: $P + Q$ també és un polinomi.
+2. **Associativa**: $(P + Q) + R = P + (Q + R)$.
+3. **Commutativa **: $P + Q = Q + P$.
+4. **Element neutre**: existeix el polinomi nul $0(x)$ amb $P + 0 = P$.
+5. **Element oposat **: per a cada $P$ existeix $-P$ amb $P + (-P) = 0(x)$.
+
+Totes es demostren igual: com la suma es fa coeficient a coeficient, cada propietat s'hereta de la propietat corresponent en $\mathbb{R}$. Per exemple, la commutativa es compleix perquè $a_k + b_k = b_k + a_k$ per a cada $k$.
+
+::: {.callout-note}
+## Estructura de grup commutatiu
+
+Les cinc propietats anteriors signifiquen que $\bigl(\mathbb{R}[x], +\bigr)$ és un **grup commutatiu** (o abelià), igual que $(\mathbb{Z}, +)$. Reconèixer estructures repetides en objectes diferents —nombres, polinomis, vectors, matrius— és una de les idees més rendibles de les matemàtiques: el que demostra una vegada per al grup val per a tots ells.
+:::
+
+### Grau de la suma
+
+::: {.callout-important}
+## El grau d'una suma pot baixar
+
+Si $P$ i $Q$ no són nuls i la suma tampoc ho és,
+$$
+\text{grau}(P + Q) \leq \max\bigl(\text{grau}(P),\ \text{grau}(Q)\bigr).
+$$
+Mai puja, però pot baixar si els termes principals es cancel·len.
+:::
+
+**Exemple 3.** $P(x) = 3x^3 + 4x^2 - 1$ i $Q(x) = -3x^3 + 5x - 3$ tenen ambdós grau $3$, però
+$$
+P(x) + Q(x) = 4x^2 + 5x - 4
+$$
+té grau $2$. Els termes $3x^3$ i $-3x^3$ s'han anul·lat. En el cas extrem $P + (-P) = 0(x)$, que ni tan sols té grau.
+
+### Applet · Suma i resta amb els termes alineats {.unnumbered}
+
+Escriu dos polinomis i observa com es col·loquen alineats per graus i com s'opera columna a columna.
+
+::: {#panel-sumaRestaPol .applet-panel data-applet-pol="sumaRestaPol"}
+:::
+
+Prova un parell de polinomis del mateix grau els coeficients principals del qual siguin oposats i comprova que el grau del resultat baixa. Després faig la resta d'un polinomi amb si mateix i observa què queda.
+
+## Multiplicació de polinomis
+
+### Producte de monomis
+
+La regla és directa i surt de les propietats de les potències:
+
+$$
+\bigl(a x^{n}\bigr)\cdot\bigl(b x^{m}\bigr) = (a\cdot b)\, x^{\,n+m} .
+$$
+
+Els coeficients es multipliquen; els exponents es **sumen**.
+
+::: {.callout-caution}
+## Sumar exponents, no multiplicar-los
+
+$3x^2 \cdot 5x^4 = 15x^6$, no $15x^8$. Els exponents es multipliquen quan eleven una potència a una altra: $\bigl(x^2\bigr)^4 = x^8$. Són dues situacions diferents.
+:::
+
+### Producte de polinomis
+
+::: {.callout-note}
+## Definició de producte
+
+El producte $P(x)\cdot Q(x)$ s'obté aplicant la **propietat distributiva**: es multiplica cada terme de $P$ per cada terme de $Q$ i se sumen tots els resultats, agrupant després els semblants.
+
+El coeficient de grau $k$ del producte és
+$$
+c_k = \sum_{i+j=k} a_i \cdot b_j .
+$$
+:::
+
+Si $P$ té $N$ termes i $Q$ té $M$, es generen $N \cdot M$ productes parcials abans d'agrupar. Ordenar-los en una taula de doble entrada evita oblits.
+
+**Exemple 4.** Multiplica $(x + 3)(x^2 - 2x + 4)$.
+
+|  | $x^2$ | $-2x$ | $+4$ |
+|---|---|---|---|
+| $x$ | $x^3$ | $-2x^2$ | $4x$ |
+| $+3$ | $3x^2$ | $-6x$ | $12$ |
+
+Sumant i agrupant: $x^3 + (-2 + 3)x^2 + (4 - 6)x + 12 = x^3 + x^2 - 2x + 12$.
+
+**Exemple 5.** Multiplica $\bigl(3x^4 - 2x^2 + x - 1\bigr)\bigl(-2x^5 - 3x^3 + 2\bigr)$. Surten $4 \cdot 3 = 12$ productes parcials i, després d'agrupar,
+$$
+-6x^9 - 5x^7 - 2x^6 + 8x^5 + 3x^4 + 3x^3 - 4x^2 + 2x - 2 .
+$$
+
+### Grau del producte
+
+::: {.callout-note}
+## Teorema del grau del producte
+
+Si $P$ i $Q$ no són nuls, llavors
+$$
+\text{grau}(P \cdot Q) = \text{grau}(P) + \text{grau}(Q).
+$$
+:::
+
+**Justificació.** El terme de major grau del producte només pot sortir de multiplicar els termes principals entre si: $a_n x^n \cdot b_m x^m = a_n b_m\, x^{n+m}$. Com $a_n \neq 0$ i $b_m \neq 0$ i en $\mathbb{R}$ el producte de dos nombres no nuls no és nul, el coeficient $a_n b_m$ tampoc ho és, i cap altre producte parcial assoleix el grau $n+m$. $\blacksquare$
+
+::: {.callout-important}
+## Aquí el grau mai baixa
+
+En la suma el grau podia descendir per cancel·lació; en el producte és impossible. La raó profunda és que $\mathbb{R}$ no té «divisors de zero». D'aquí se segueix alguna cosa que usaràs constantment: **si un producte de polinomis és el polinomi nul, algun dels factors és nul**.
+:::
+
+### Propietats del producte
+
+1. **Interna**: $P\cdot Q$ és un polinomi.
+2. **Associativa**: $(P\cdot Q)\cdot R = P\cdot (Q\cdot R)$.
+3. **Commutativa **: $P\cdot Q = Q\cdot P$.
+4. **Element neutre**: el polinomi constant $1$ compleix $P \cdot 1 = P$.
+5. **Distributiva respecte de la suma**: $P\cdot (Q + R) = P\cdot Q + P\cdot R$.
+
+Manca una propietat que sí que tenen els nombres racionals: **element invers**. Excepte les constants no nul·les, cap polinomi té invers dins de $\mathbb{R}[x]$, perquè el grau del producte és la suma de graus i $\text{grau}(P) + \text{grau}(Q) = 0$ obliga que ambdós siguin de grau $0$. Per això $\mathbb{R}[x]$ no és un cos i cal ampliar-lo amb les fraccions algebraiques.
+
+### Treure factor comú
+
+Llegir la distributiva de dreta a esquerra és **treure el factor comú**, la primera tècnica de factorització:
+$$
+a\cdot b + a\cdot c = a\cdot (b + c).
+$$
+
+**Exemple 6.** $6x^4 - 9x^3 + 3x^2 = 3x^2\bigl(2x^2 - 3x + 1\bigr)$. S'extreu el màxim comú divisor dels coeficients ($3$) i la menor potència de $x$ present ($x^2$).
+
+::: {.callout-caution}
+## No perdis l'un
+
+En treure factor comú en $5x^3 + 5x$ queda $5x\bigl(x^2 + 1\bigr)$, no $5x\bigl(x^2\bigr)$. Quan extreu exactament un terme, en el seu lloc queda un $1$, no un buit. Comprova-ho sempre tornant a multiplicar.
+:::
+
+### Applet · Multiplicar amb la taula de productes creuats {.unnumbered}
+
+Introdueix dos factors i observa la taula completa de productes parcials abans i després d'agrupar els termes semblants.
+
+::: {#panel-productoCruzado .applet-panel data-applet-pol="productoCruzado"}
+:::
+
+Compte les caselles de la taula i les compares amb el nombre de termes de cada factor. Comprova a més que el grau del resultat coincideix sempre amb la suma dels graus, sense excepció.
+
+## Identitats notables
+
+Certs productes apareixen tantes vegades que convé reconèixer-los de memòria. No són regles noves: són casos particulars de la distributiva, i sempre pots recuperar-los multiplicant.
+
+::: {.callout-note}
+## Identitats notables bàsiques
+
+$$
+\begin{aligned}
+(a + b)^2 &= a^2 + 2ab + b^2 \\
+(a - b)^2 &= a^2 - 2ab + b^2 \\
+(a + b)(a - b) &= a^2 - b^2 \\
+(x + a)(x + b) &= x^2 + (a + b)\,x + a\cdot b
+\end{aligned}
+$$
+:::
+
+::: {.callout-note}
+## Identitats notables de tercer grau i altres
+
+$$
+\begin{aligned}
+(a + b)^3 &= a^3 + 3a^2 b + 3ab^2 + b^3 \\
+(a - b)^3 &= a^3 - 3a^2 b + 3ab^2 - b^3 \\
+(a + b + c)^2 &= a^2 + b^2 + c^2 + 2ab + 2ac + 2bc \\
+a^3 - b^3 &= (a - b)\bigl(a^2 + ab + b^2\bigr) \\
+a^3 + b^3 &= (a + b)\bigl(a^2 - ab + b^2\bigr) \\
+a^4 - b^4 &= \bigl(a^2 + b^2\bigr)(a + b)(a - b)
+\end{aligned}
+$$
+:::
+
+**Exemple 7.** $(3x + 5)^2 = (3x)^2 + 2\cdot(3x)\cdot 5 + 5^2 = 9x^2 + 30x + 25$.
+
+**Exemple 8.** $\bigl(2x^3 - 4\bigr)\bigl(2x^3 + 4\bigr) = \bigl(2x^3\bigr)^2 - 4^2 = 4x^6 - 16$.
+
+**Exemple 9.** $\bigl(2x^4 - 1\bigr)^3$. Amb $a = 2x^4$ i $b = 1$:
+$$
+\bigl(2x^4\bigr)^3 - 3\bigl(2x^4\bigr)^2 + 3\bigl(2x^4\bigr) - 1 = 8x^{12} - 12x^{8} + 6x^{4} - 1 .
+$$
+
+::: {.callout-warning}
+## El quadrat d'una suma no és la suma dels quadrats
+
+$(a + b)^2 \neq a^2 + b^2$. Falta el doble producte $2ab$. Comprova-ho amb nombres: $(3 + 4)^2 = 49$, mentre que $3^2 + 4^2 = 25$. El mateix avís val per a $\sqrt{a+b} \neq \sqrt{a} + \sqrt{b}$ i per a $(a+b)^3$.
+:::
+
+::: {.callout-tip}
+## Les identitats es llegeixen en els dos sentits
+
+D'esquerra a dreta serveixen per a **desenvolupar**; de dreta a esquerra, per a **factoritzar**. Reconèixer que $9x^2 - 30x + 25$ és $(3x - 5)^2$ estalvia un munt de treball en l'apartat de factorització i en la simplificació de fraccions algebraiques.
+:::
+
+### Applet · Identitats notables amb comprovació numèrica {.unnumbered}
+
+Trieu la identitat, escriviu les peces $A$ i $B$ i observeu d'on surt cada terme del desenvolupament. L'applet comprova a més la igualtat substituint un valor concret.
+
+::: {#panel-notablesPol .applet-panel data-applet-pol="notablesPol"}
+:::
+
+Prova amb $A = 3x$ i $B = 2$ i localitza el doble producte. Després repeteix amb la resta i comprova que només canvia el signe del terme central, mentre que en el cub s'alternen els signes.
+
+## Demostració geomètrica del quadrat d'una suma
+
+Les identitats notables es poden demostrar algebraicament, però també **vegeu**.
+
+Considera un quadrat de costat $a + b$. La seva àrea és $(a+b)^2$. Si el talls amb una línia horitzontal i una altra vertical situades a distància $a$ dels costats corresponents, queda dividit en quatre peces:
+
+- un quadrat de costat $a$, d'àrea $a^2$;
+- un quadrat de costat $b$, d'àrea $b^2$;
+- dos rectangles de costats $a$ i $b$, cadascun d'àrea $ab$.
+
+Com l'àrea total és la suma de les àrees de les peces,
+$$
+(a + b)^2 = a^2 + ab + ab + b^2 = a^2 + 2ab + b^2 .
+$$
+
+Aquí es veu per què el terme central és **el doble** del producte: hi ha dos rectangles, no un.
+
+Per a la diferència l'argument és anàleg. Partint d'un quadrat de costat $a$ es retallen dues bandes d'amplada $b$; en fer-ho, el quadrat petit de costat $b$ de la cantonada s'ha llevat dues vegades, i cal retornar-lo:
+$$
+(a - b)^2 = a^2 - 2ab + b^2 .
+$$
+
+::: {.callout-tip}
+## Per què val la pena la versió geomètrica
+
+Els matemàtics grecs feien així tota la seva àlgebra: sense símbols, amb àrees. Una demostració visual no substitueix a l'algebraica —només cobreix el cas $a, b > 0$—, però explica el *perquè* molt millor que una cadena de manipulacions. Quan oblides una identitat, torna al dibuix.
+:::
+
+### Applet · Demostració geomètrica del quadrat d'una suma {.unnumbered}
+
+Tria les dues longituds i observa com es descompon el quadrat gran en les seves quatre peces.
+
+::: {#panel-cuadradoGeom .applet-panel data-applet-pol="cuadradoGeom"}
+:::
+
+Fes $a = b$ i comprova que les quatre peces són iguals, de manera que $(a+a)^2 = 4a^2$, coherent amb $(2a)^2$. Activa després la versió de la diferència i localitza el tros que es resta dues vegades.
+
+## Potències d'un polinomi i binomi de Newton
+
+Elevar un polinomi a una potència natural és multiplicar-lo per si mateix:
+$$
+P(x)^n = \underbrace{P(x)\cdot P(x)\cdots P(x)}_{n \text{ factors}} , \qquad P(x)^0 = 1 .
+$$
+
+Del teorema del grau del producte es dedueix immediatament que $\text{grau}\bigl(P^n\bigr) = n\cdot\text{grau}(P)$.
+
+Per al cas d'un binomi existeix una drecera. Si escriviu les successives potències de $(a+b)$ i només es fixen en els coeficients, només apareix un patró:
+
+$$
+\begin{array}{c}
+1 \\
+1 \quad 1 \\
+1 \quad 2 \quad 1 \\
+1 \quad 3 \quad 3 \quad 1 \\
+1 \quad 4 \quad 6 \quad 4 \quad 1 \\
+1 \quad 5 \quad 10 \quad 10 \quad 5 \quad 1
+\end{array}
+$$
+
+És el **triangle de Tartaglia** (també anomenat de Pascal). Es construeix posant uns en els extrems i sumant els dos números que queden just damunt de cada buit.
+
+::: {.callout-note}
+## Binomi de Newton
+
+Per a tot natural $n$,
+$$
+(a + b)^n = \sum_{m=0}^{n} \binom{n}{m}\, a^{\,n-m}\, b^{\,m},
+\qquad \binom{n}{m} = \dfrac{n!}{m!\,(n-m)!} .
+$$
+Els nombres combinatoris $\binom{n}{m}$ són exactament els de la fila $n$ del triangle. Per a $(a - b)^n$ només cal alternar els signes: $+, -, +, -, \ldots$
+:::
+
+Observa la mecànica del desenvolupament: hi ha $n+1$ termes, l'exponent de $a$ baixa de $n$ a $0$ mentre el de $b$ puja de $0$ a $n$, i en cada terme els dos exponents sumen sempre $n$.
+
+**Exemple 10.** $(x + 2)^4$. La fila $4$ és $1,\ 4,\ 6,\ 4,\ 1$:
+$$
+x^4 + 4x^3\cdot 2 + 6x^2\cdot 2^2 + 4x\cdot 2^3 + 2^4 = x^4 + 8x^3 + 24x^2 + 32x + 16 .
+$$
+
+**Exemple 11.** $(x - 1)^5$. La fila $5$ és $1,\ 5,\ 10,\ 10,\ 5,\ 1$ i els signes alternen:
+$$
+x^5 - 5x^4 + 10x^3 - 10x^2 + 5x - 1 .
+$$
+
+::: {.callout-caution}
+## Les peces inclouen el coeficient
+
+A $(2x + 1)^3$ la peça $A$ és $2x$ **entera**, no només la $x$. El primer terme és $(2x)^3 = 8x^3$, i el segon $3\cdot(2x)^2\cdot 1 = 12x^2$. Oblida elevar el coeficient és la fallada més habitual en usar el triangle.
+:::
+
+### Applet · Triangle de Tartaglia i binomi de Newton {.unnumbered}
+
+Tria l'exponent i les peces del binomi, i comprova com la fila corresponent del triangle genera els coeficients del desenvolupament.
+
+::: {#panel-trianguloPascal .applet-panel data-applet-pol="trianguloPascal"}
+:::
+
+Suma els números d'una fila qualsevol: sempre obteniu una potència de $2$. La raó és que substituir $a = b = 1$ en el binomi de Newton dóna $2^n$ com a suma de tots els coeficients.
+
+## Curiositats i pensament crític
+
+- **Tartaglia** (1499-1557), el sobrenom del qual significa «tartamut» per una ferida de guerra infantil, va descobrir un mètode per resoldre equacions de tercer grau i el va mantenir en secret: en aquella època els matemàtics es disputaven posats mitjançant desafiaments públics i una tècnica exclusiva era un actiu professional. **Cardano** va aconseguir que l'hi confiés sota jurament i el va publicar en 1545 en el seu *Ars Magna*, deslligant una enemistat cèlebre.
+- El triangle es coneixia a la Xina i al món islàmic segles abans de Pascal i de Tartaglia. Els noms dels resultats matemàtics indiquen amb freqüència qui els va difondre, no qui els va descobrir.
+- Les diagonals del triangle amaguen sorpreses: la tercera conté els nombres triangulars $1, 3, 6, 10, \ldots$ i la suma de certes diagonals obliqües produeix la successió de Fibonacci.
+- La identitat $a^2 - b^2 = (a+b)(a-b)$ permet fer càlcul mental: $37 \cdot 43 = (40-3)(40+3) = 1600 - 9 = 1591$. Els mètodes de factorització d'enters grans que sostenen la criptografia moderna parteixen d'aquesta mateixa idea.
+- Cura amb generalitzar patrons: la suma dels coeficients d'una fila del triangle és $2^n$, però moltes regularitats que es «ven» en uns pocs casos fallen més endavant. En matemàtiques, veure un patró és el principi del treball, no el final: cal demostrar-ho.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a practicar amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa el [Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html) i el [Entrenador de Fraccions Algebraiques](../../entrenador_fracciones_algebraicas.html).
+:::
+
+## Errors freqüents
+
+1. Sumar termes no semblants: $3x^2 + 5x$ no és $8x^3$ ni $8x^2$. Només s'agrupen els del mateix grau.
+2. En restar, canviar el signe únicament del primer terme del substrant en lloc de tots.
+3. Multiplicar els exponents en multiplicar monomis: $x^3 \cdot x^4 = x^7$, no $x^{12}$.
+4. Creure que $(a + b)^2 = a^2 + b^2$, oblidant el doble producte.
+5. Aplica malament la identitat de la diferència: $(a-b)^2$ acaba a $+b^2$, perquè el quadrat d'un nombre negatiu és positiu.
+6. Confon $a^2 - b^2$ amb $(a - b)^2$. La primera es factoritza com $(a+b)(a-b)$; la segona és un producte notable diferent.
+7. En treure factor comú, deixar un espai reservat on hauria de quedar un $1$: $5x^3 + 5x = 5x\bigl(x^2 + 1\bigr)$.
+8. Perdre productes parcials en multiplicar polinomis llargs. Si $P$ té $N$ termes i $Q$ té $M$, han de sortir $N \cdot M$ abans d'agrupar.
+9. Sumar els graus en la suma o comparar-los en el producte. En la suma el grau és com a molt el major; en el producte és exactament la suma.
+10. En el binomi de Newton, elevar només la lletra i oblidar el coeficient: en $(2x+1)^3$ el primer terme és $8x^3$.
+11. Escriu malament la fila del triangle per a començar a comptar en $1$ en lloc de $0$. La fila $n$ té $n+1$ nombres.
+
+## Què has de saber fer
+
+- Sumar i restar polinomis agrupant termes semblants, col·locant-los alineats per graus quan convingui.
+- Escriure l'oposat d'un polinomi i usar-lo per a transformar una resta en una suma.
+- Enunciar les propietats de la suma i explicar per què $\bigl(\mathbb{R}[x], +\bigr)$ és un grup commutatiu.
+- Justificar per què el grau d'una suma pot baixar però mai pujar, amb un exemple propi.
+- Multiplicar monomis aplicant correctament les propietats de les potències.
+- Multiplicar polinomis de forma ordenada, amb taula de productes creuats o en columnes, sense perdre termes.
+- Demostrar que el grau del producte és la suma dels graus i deduir que un producte de polinomis no nuls mai és nul.
+- Treure factor comú identificant el màxim comú divisor dels coeficients i la menor potència de la indeterminada.
+- Reconèixer i aplicar les identitats notables en ambdós sentits: per desenvolupar i per factoritzar.
+- Explica la demostració geomètrica de $(a+b)^2$ i de $(a-b)^2$ amb un dibuix.
+- Construir el triangle de Tartaglia i usar el binomi de Newton per desenvolupar potències d'un binomi, incloent casos amb coeficients i amb signes alternats.
+- Calcular el grau d'una potència d'un polinomi sense necessitat de desenvolupar-la.

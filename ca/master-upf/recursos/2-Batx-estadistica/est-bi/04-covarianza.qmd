@@ -1,0 +1,170 @@
+---
+title: "Tema 2.4 Covariància"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 4 de 8)"
+filename: 04-covarianza
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Covariància com a mesura del signe i la intensitat bruta de l'associació lineal entre dues variables. Fórmula conceptual i fórmula operativa, interpretació gràfica per quadrants i càlcul amb taula de doble entrada."
+categories: [estadística, estadística bidimensional, covariància, quadrants, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Idea intuïtiva: mirar el núvol des del centre
+
+Fixem-nos en el núvol de punts i en el seu **centre de gravetat** $(\bar{x}, \bar{y})$. Tractem per ell les dues rectes horitzontal i vertical: queden quatre quadrants.
+
+- En els quadrants **superior dret** i **inferior esquerre**, els punts tenen $x_i - \bar{x}$ i $y_i - \bar{y}$ **amb el mateix signe**, de manera que el producte $(x_i - \bar{x})(y_i - \bar{y})$ és **positiu**.
+- En els quadrants **superior esquerre** i **inferior dret**, els signes són contraris, així que el producte és **negatiu**.
+
+La covariància és la mitjana aritmètica d'aquests productes. Per això:
+
+- Molts punts en la diagonal ascendent ⇒ la suma és positiva ⇒ **covariància positiva**.
+- Molts punts en la diagonal descendent ⇒ la suma és negativa ⇒ **covariància negativa**.
+- Repartiment equilibrat ⇒ la suma es cancel·la ⇒ **covariància propera a zero**.
+
+::: {.callout-important}
+## La covariància és una mitjana de productes
+
+$$
+\sigma_{XY} = \dfrac{1}{N}\sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})
+$$
+
+És un **nombre amb signe**: el signe indica l'adreça de l'associació lineal i el valor absolut indica la força «bruta» (encara sensible a les unitats de $X$ i $Y$).
+:::
+
+### Applet · Els signes de la covariància {.unnumbered}
+
+::: {#panel-cuadrantes .applet-panel data-applet-est2="cuadrantes"}
+:::
+
+## Fórmula conceptual i fórmula operativa
+
+Partint de la definició com a mitjana de productes, es pot reescriure de forma més còmoda de calcular:
+
+**Fórmula conceptual**
+
+$$
+\sigma_{XY} = \dfrac{1}{N}\sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y}).
+$$
+
+**Fórmula operativa**
+
+$$
+\sigma_{XY} = \dfrac{\sum_{i=1}^{N} x_i y_i}{N} - \bar{x}\,\bar{y}.
+$$
+
+Ambdues donen el mateix. La conceptual és la que cal **entendre**; l'operativa és la que sol **usar-se** en els càlculs a mà i amb calculadora, perquè no obliga a emplenar una columna de restes.
+
+::: {.callout-tip}
+## De la mitjana de productes al producte de mitjanes
+
+L'equivalència surt d'expandir el quadrat: $(x_i - \bar{x})(y_i - \bar{y}) = x_i y_i - \bar{x}\, y_i - \bar{y}\, x_i + \bar{x}\bar{y}$. En fer una mitjana, els dos termes centrals es cancel·len perquè $\overline{x_i} = \bar{x}$ i $\overline{y_i} = \bar{y}$.
+:::
+
+## Exemple guiat
+
+Considerem $N = 5$ parells:
+
+$$
+(1, 2),\ (2, 3),\ (3, 5),\ (4, 4),\ (5, 6).
+$$
+
+**Pas 1 · Mitjanes marginals.**
+
+$$
+\bar{x} = \dfrac{1+2+3+4+5}{5} = 3,
+$$
+
+$$
+\bar{y} = \dfrac{2+3+5+4+6}{5} = 4.
+$$
+
+**Pas 2 · Fórmula conceptual.** Emplenem la taula de desviacions:
+
+| $x_i$ | $y_i$ | $x_i - \bar{x}$ | $y_i - \bar{y}$ | $(x_i-\bar{x})(y_i-\bar{y})$ |
+|---|---|---|---|---|
+| 1 | 2 | $-2$ | $-2$ | $4$ |
+| 2 | 3 | $-1$ | $-1$ | $1$ |
+| 3 | 5 | $0$ | $1$ | $0$ |
+| 4 | 4 | $1$ | $0$ | $0$ |
+| 5 | 6 | $2$ | $2$ | $4$ |
+
+$$
+\sum(x_i - \bar{x})(y_i - \bar{y}) = 9,\qquad \sigma_{XY} = \dfrac{9}{5} = 1{,}8.
+$$
+
+**Pas 3 · Fórmula operativa (comprovació).**
+
+$$
+\sum x_i y_i = 1\cdot2 + 2\cdot3 + 3\cdot5 + 4\cdot4 + 5\cdot6 = 69.
+$$
+
+$$
+\sigma_{XY} = \dfrac{69}{5} - 3\cdot 4 = 13{,}8 - 12 = 1{,}8.
+$$
+
+Coincideixen. La covariància és **positiva**, així que l'associació entre $X$ i $Y$ és directa.
+
+### Applet · Covarianza pas a pas {.unnumbered}
+
+::: {#panel-covarianza .applet-panel data-applet-est2="covarianza"}
+:::
+
+## Covariància amb taula de doble entrada
+
+Quan les dades estan agrupades en una taula, la fórmula operativa s'adapta multiplicant cada producte $x_j y_i$ per la seva freqüència $n_{ij}$:
+
+$$
+\sigma_{XY} = \dfrac{\displaystyle\sum_{i=1}^{p}\sum_{j=1}^{k} n_{ij}\, x_j\, y_i}{N} - \bar{x}\,\bar{y}.
+$$
+
+Interpretació pedagògica: primer es calculen les mitjanes marginals amb els totals, i després es recorre l'interior de la taula sumant $n_{ij}\, x_j\, y_i$.
+
+### Applet · Covariança amb taula de doble entrada {.unnumbered}
+
+::: {#panel-covarianzaTabla .applet-panel data-applet-est2="covarianzaTabla"}
+:::
+
+## Propietats importants de la covariància
+
+- **Signe**: el signe $\sigma_{XY}$ indica l'adreça de l'associació lineal.
+- **Escala**: la covariància depèn de les **unitats** de $X$ i $Y$. Multiplica tots els $y_i$ per $10$ multiplica la covariància per $10$. Per això, per a comparar situacions diferents necessitem normalitzar i apareixerà el coeficient $r$ en el pròxim capítol.
+- **Translació**: suma una constant a tots els $x_i$ (o a tots els $y_i$) **no canvia** la covariància.
+- **Rango**: compleix la desigualtat $|\sigma_{XY}| \le \sigma_X\, \sigma_Y$, que és el que fa que $r$ quedi acotat entre $-1$ i $1$.
+- **Covariància nul·la**: si $\sigma_{XY} = 0$, no hi ha dependència **lineal**. Però podria haver-hi una relació no lineal forta (com una paràbola).
+
+::: {.callout-warning}
+## Covariància petita no significa «variables independents»
+
+Una covariància propera a zero descarta dependència lineal, no dependència general. A l'escenari «no lineal» del laboratori, la paràbola perfecta $y = 8 - 0{,}3(x-5)^2$ té $\sigma_{XY} = 0$ i no obstant això la relació és total.
+:::
+
+## Una revisió ràpida abans de seguir
+
+Quan calculis una covariància, poseu aquestes preguntes:
+
+- Té el signe que esperava en mirar el núvol?
+- Coincideixen la fórmula conceptual i l'operativa?
+- Es veu la magnitud afectada per unitats molt diferents a $X$ i $Y$?
+
+Si les tres respostes són coherents, estàs llest per al següent pas: normalitzar i obtenir el coeficient de correlació.
+
+## Repàs ràpid
+
+- La covariància mesura el **signe** i la **intensitat bruta** de la relació lineal.
+- Fórmula conceptual: mitjana de $(x_i - \bar{x})(y_i - \bar{y})$.
+- Fórmula operativa: $\dfrac{\sum x_i y_i}{N} - \bar{x}\bar{y}$.
+- Amb taula de doble entrada apareixen les freqüències $n_{ij}$ multiplicant cada producte.
+- **Signe positiu** ⇒ associació directa; **signe negatiu** ⇒ associació inversa; **pròxima a $0$** ⇒ no hi ha dependència lineal.
+- El seu valor depèn de les unitats: per això caldrà escalar-la per poder comparar.

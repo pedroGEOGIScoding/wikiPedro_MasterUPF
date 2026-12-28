@@ -1,0 +1,408 @@
+---
+title: "Tema 1.8 Radicals, potències d'exponent fraccionari i racionalització"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Nombres reals"
+filename: 08-radicales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Radical i índex, equivalència entre potències d'exponent fraccionari i radicals, propietats, radicals equivalents, simplificació, extracció i introducció de factors, suma i resta de semblants, producte i quocient amb índex comú, potència i arrel d'un radical i racionalització de denominadors."
+categories: [nombres reals, 1 Batx, matemàtiques CCSS, radicals, racionalització, potències]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Per què fan falta els radicals
+
+Quan en l'apartat dels irracionals va aparèixer $\sqrt{2}$ com la diagonal d'un quadrat de costat 1, va aparèixer també un problema pràctic: aquest nombre té infinites xifres decimals no periòdiques, així que **mai** es pot escriure del tot amb decimals. Si treballeu amb $1{,}41$ perdeu informació, si treballeu amb $\sqrt{2}$ no perdeu res.
+
+Els radicals són el llenguatge que permet calcular amb aquests nombres de forma **exacta**: sumar-los, multiplicar-los, dividir-los i simplificar-los sense recórrer en cap moment a una aproximació decimal. Només al final, si el problema ho demana, es prem la calculadora.
+
+I hi ha una segona idea, encara més potent: un radical **no és** un objecte nou. És una potència disfressada, una potència l'exponent de la qual és una fracció. Amb aquesta sola observació, totes les regles dels radicals deixen de ser una llista que memoritzar i es converteixen en les propietats de les potències que ja coneixes.
+
+## Radical, índex i radicant
+
+::: {.callout-note}
+## Definició d'arrel n-èsima
+
+Donats un nombre real $a$ i un nombre natural $n \ge 2$, s'anomena **arrel n-èsima de $a$** al número real $b$ que compleix
+
+$$
+\sqrt[n]{a} = b \iff b^{n} = a .
+$$
+
+En l'expressió $\sqrt[n]{a}$:
+
+- $n$ és el **índex** del radical (sempre un natural major o igual que 2),
+- $a$ és el **radicant** o quantitat subradical,
+- tota l'expressió $\sqrt[n]{a}$ és el **radical**.
+
+Quan $n = 2$ l'índex no s'escriu: $\sqrt{a}$ significa $\sqrt[2]{a}$, i es llegeix «arrel quadrada de $a$». Amb $n = 3$ es diu «arrel cúbica».
+:::
+
+La radicació és la **operació inversa** de la potenciació: elevar a $n$ i extreure l'arrel $n$-èsima es desfan mútuament. Comprovar-ho és l'única manera fiable de saber si una arrel està ben calculada.
+
+::: {.callout-important}
+## Condició d'existència: la paritat de l'índex mana
+
+- Si l'índex $n$ és **parell**, el radicant ha de complir $a \ge 0$. No existeix cap nombre real el quadrat del qual sigui negatiu, perquè el quadrat d'un positiu i el d'un negatiu són tots dos positius. Per tant $\sqrt{-9}$ **no és un nombre real**.
+- Si l'índex $n$ és **impar**, el radiant pot ser qualsevol nombre real. Per exemple $\sqrt[3]{-8} = -2$, perquè $(-2)^{3} = -8$.
+- L'índex sempre és positiu: no existeix una arrel d'índex $-5$.
+- Quan l'índex és parell i el radiant positiu hi ha **dos** nombres que elevats a $n$ donen $a$, un de positiu i un altre negatiu: $2^{2} = 4$ i $(-2)^{2} = 4$. Per conveni, $\sqrt[n]{a}$ designa la **arrel positiva**, anomenada arrel aritmètica. Si es vol l'altra s'escriu $-\sqrt{4} = -2$, i si es volen les dues, $\pm\sqrt{4}$.
+:::
+
+**Exemple resolt 1.** Decideix si existeixen a $\mathbb{R}$ i calcúl·les si és possible: $\sqrt[4]{81}$, $\sqrt[3]{-125}$, $\sqrt{-16}$, $\sqrt[5]{32}$.
+
+- $\sqrt[4]{81} = 3$, perquè $3^{4} = 81$. Existeix: índex parell, radicant positiu.
+- $\sqrt[3]{-125} = -5$, perquè $(-5)^{3} = -125$. Existeix: índex senar.
+- $\sqrt{-16}$ **no existeix** en els reals: índex parell i radicant negatiu.
+- $\sqrt[5]{32} = 2$, perquè $2^{5} = 32$.
+
+## Potències d'exponent fraccionari
+
+::: {.callout-note}
+## Definició i equivalència fonamental
+
+Per a $a > 0$ i una fracció $\dfrac{m}{n}$ amb $n \ge 2$ es defineix
+
+$$
+a^{m/n} = \sqrt[n]{a^{m}} = \left(\sqrt[n]{a}\right)^{m} .
+$$
+
+En particular $a^{1/n} = \sqrt[n]{a}$ i, amb exponent negatiu,
+
+$$
+a^{-m/n} = \dfrac{1}{a^{m/n}} = \dfrac{1}{\sqrt[n]{a^{m}}} .
+$$
+:::
+
+Per què aquesta definició i no una altra? Perquè és l'única que **respecta les propietats de les potències**. Si es vol que continuï valent $(a^{p})^{q} = a^{pq}$, llavors
+
+$$
+\left(a^{1/n}\right)^{n} = a^{(1/n)\cdot n} = a^{1} = a ,
+$$
+
+és a dir, $a^{1/n}$ és exactament aquest número que elevat a $n$ dóna $a$: l'arrel $n$-ésima. No hi ha elecció: la definició ve forçada per la coherència.
+
+**Exemple resolt 2.** Passa d'una forma a una altra.
+
+$$
+(81)^{3/4} = \sqrt[4]{81^{3}} = \left(\sqrt[4]{81}\right)^{3} = 3^{3} = 27 ,
+$$
+
+$$
+\sqrt[3]{5^{2}} = 5^{2/3}, \qquad \sqrt{12} = 12^{1/2}, \qquad \dfrac{1}{\sqrt[5]{9^{4}}} = 9^{-4/5} .
+$$
+
+Observa el detall de la primera línia: elevar $81$ al cub abans d'extreure l'arrel obliga a manejar $531\,441$; extreure primer l'arrel quarta redueix el compte a $3^{3}$. Gairebé sempre convé **extreure l'arrel primer**.
+
+::: {.callout-tip}
+## Truc de càlcul
+
+Si l'exponent fraccionari es pot simplificar, simplifícal abans de fer res: baixar l'índex del radical és sempre un avantatge.
+
+$$
+8^{2/3} = \sqrt[3]{8^{2}} = \sqrt[3]{64} = 4 \quad\text{o millor}\quad 8^{2/3} = \left(\sqrt[3]{8}\right)^{2} = 2^{2} = 4 .
+$$
+:::
+
+### Applet · Potencias d'exponent fraccionari {.unnumbered}
+
+::: {#panel-potenciaFraccionaria .applet-panel data-applet-re="potenciaFraccionaria"}
+:::
+
+## Propietats dels radicals
+
+Totes es demostren igual: es passa a exponent fraccionari, s'aplica la propietat corresponent de les potències i es torna a la notació d'arrel.
+
+::: {.callout-note}
+## Les cinc propietats
+
+Amb radicants positius i $n, m \ge 2$:
+
+1. **Radicals equivalents.** Multiplica l'índex i l'exponent de la taula del mateix número $p \ne 0$ no canvia el valor:
+   $$
+   \sqrt[n]{a^{m}} = \sqrt[n\cdot p]{a^{m\cdot p}} .
+   $$
+2. **Producte d'igual índex.** $\sqrt[n]{a}\cdot\sqrt[n]{b} = \sqrt[n]{a\,b}$.
+3. **Cocient d'igual índex.** $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}$, amb $b \ne 0$.
+4. **Potència d'un radical.** $\left(\sqrt[n]{a}\right)^{m} = \sqrt[n]{a^{m}}$.
+5. **Arrel d'una arrel.** $\sqrt[m]{\sqrt[n]{a}} = \sqrt[m\cdot n]{a}$.
+:::
+
+**Demostracions.**
+
+*Propietat 1.* $\sqrt[np]{a^{mp}} = a^{mp/np} = a^{m/n} = \sqrt[n]{a^{m}}$, perquè la fracció $\dfrac{mp}{np}$ se simplifica a $\dfrac{m}{n}$.
+
+*Propietat 2.* $\sqrt[n]{a}\cdot\sqrt[n]{b} = a^{1/n}\,b^{1/n} = (a\,b)^{1/n} = \sqrt[n]{a\,b}$, usant que una potència d'un producte és el producte de les potències.
+
+*Propietat 3.* $\dfrac{a^{1/n}}{b^{1/n}} = \left(\dfrac{a}{b}\right)^{1/n} = \sqrt[n]{\dfrac{a}{b}}$.
+
+*Propietat 4.* $\left(a^{1/n}\right)^{m} = a^{m/n} = \sqrt[n]{a^{m}}$.
+
+*Propietat 5.* $\sqrt[m]{\sqrt[n]{a}} = \left(a^{1/n}\right)^{1/m} = a^{1/(mn)} = \sqrt[mn]{a}$.
+
+**Exemple resolt 3.** $\sqrt{5} = \sqrt[6]{5^{3}} = \sqrt[6]{125}$, perquè l'índex i l'exponent s'han multiplicat ambdós per 3. Els dos radicals són **equivalents**: valen exactament el mateix, $2{,}23606\ldots$
+
+**Exemple resolt 4.** $\sqrt[3]{\sqrt{x}} = \sqrt[6]{x}$ i $\sqrt[3]{\sqrt[5]{2}} = \sqrt[15]{2}$.
+
+::: {.callout-warning}
+## Error freqüentíssim
+
+No existeix cap propietat per a l'arrel d'una suma:
+
+$$
+\sqrt{a+b} \neq \sqrt{a} + \sqrt{b} .
+$$
+
+Comprova-ho: $\sqrt{9+16} = \sqrt{25} = 5$, mentre que $\sqrt{9}+\sqrt{16} = 3+4 = 7$. L'arrel es reparteix sobre productes i quocients, **mai** sobre sumes i restes.
+:::
+
+## Simplificació: extreure i introduir factors
+
+::: {.callout-note}
+## Regla de l'extracció
+
+Es factoritza el radicant en factors primers i, per a cada cosí, es divideix el seu exponent entre l'índex:
+
+$$
+\sqrt[n]{a^{\,qn+r}} = a^{q}\,\sqrt[n]{a^{\,r}} .
+$$
+
+El **cocient** $q$ indica quantes còpies del factor surten fora; el **resta** $r$, les que es queden dins. Un radical està **simplificat** quan tots els exponents del radiant són menors que l'índex.
+:::
+
+**Exemple resolt 5.** Simplifica $\sqrt{108}$.
+
+$$
+108 = 2^{2}\cdot 3^{3} \Rightarrow \sqrt{108} = \sqrt{2^{2}\cdot 3^{2}\cdot 3} = 2\cdot 3\sqrt{3} = 6\sqrt{3} .
+$$
+
+Comprovació numèrica: $6\cdot 1{,}7320\ldots = 10{,}3923\ldots$, i $\sqrt{108} = 10{,}3923\ldots$
+
+**Exemple resolt 6.** Simplifica $\sqrt[4]{1250}$.
+
+$$
+1250 = 2\cdot 5^{4} \Rightarrow \sqrt[4]{1250} = \sqrt[4]{5^{4}\cdot 2} = 5\sqrt[4]{2} .
+$$
+
+**Exemple resolt 7.** El camí invers, **introduir** factors, serveix per a comparar radicals. Per a ficar un factor dins d'una arrel d'índex $n$ cal elevar-lo a $n$:
+
+$$
+6\sqrt{3} = \sqrt{6^{2}\cdot 3} = \sqrt{108}, \qquad 2\sqrt[3]{5} = \sqrt[3]{2^{3}\cdot 5} = \sqrt[3]{40} .
+$$
+
+::: {.callout-tip}
+## Quan s'acorda cada direcció
+
+- **Extreure ** factors és el que es fa gairebé sempre: deixa el radicant el més petit possible i permet reconèixer radicals semblants per sumar-los.
+- **Introduir ** factors és útil per comparar dos radicals del mateix índex: una vegada tot està dins, el major radicant és el major nombre.
+:::
+
+### Applet · Simplificació de radicals: extreure i introduir factors {.unnumbered}
+
+::: {#panel-simplificaRad .applet-panel data-applet-re="simplificaRad"}
+:::
+
+## Suma i resta de radicals semblants
+
+::: {.callout-important}
+## Només se sumen els semblants
+
+Dos radicals són **semejants** quan, ja simplificats, tenen el **mai índex** i el **mateix radicant**. Únicament en aquest cas es poden sumar o restar, i el que se suma són els coeficients:
+
+$$
+p\sqrt[n]{a} + q\sqrt[n]{a} = (p+q)\sqrt[n]{a} .
+$$
+
+Funciona exactament igual que amb els monomis semblants: $3x + 5x = 8x$, però $3x + 5y$ es queda com està.
+:::
+
+**Exemple resolt 8.** $7\sqrt{5} + 15\sqrt{5} - \sqrt{5} = (7+15-1)\sqrt{5} = 21\sqrt{5}$.
+
+**Exemple resolt 9.** A primera vista els tres sumands de $\sqrt{18} + \sqrt{50} + \sqrt{8}$ no són semblants. Se simplifiquen primer:
+
+$$
+\sqrt{18} = 3\sqrt{2}, \qquad \sqrt{50} = 5\sqrt{2}, \qquad \sqrt{8} = 2\sqrt{2},
+$$
+
+i ara sí:
+
+$$
+\sqrt{18} + \sqrt{50} + \sqrt{8} = (3+5+2)\sqrt{2} = 10\sqrt{2} \approx 14{,}142 .
+$$
+
+**Exemple resolt 10.** $3\sqrt{12} - \sqrt{27} = 3\cdot 2\sqrt{3} - 3\sqrt{3} = 6\sqrt{3} - 3\sqrt{3} = 3\sqrt{3}$.
+
+::: {.callout-warning}
+## El que no es pot fer
+
+$\sqrt{4} + \sqrt{9}$ val $2 + 3 = 5$, i no $\sqrt{13} \approx 3{,}61$. Quan els radicals no són semblants i les arrels no són exactes, la suma **es queda indicada**: $\sqrt{2} + \sqrt[3]{2}$ no se simplifica més. Només si el problema demana un valor numèric se substitueix cada radical per la seva aproximació.
+:::
+
+### Applet · Suma i resta de radicals semblants {.unnumbered}
+
+::: {#panel-sumaRad .applet-panel data-applet-re="sumaRad"}
+:::
+
+## Producte i quocient amb diferent índex
+
+Les propietats 2 i 3 exigeixen el **mateix índex**. Si els índexs són diferents, primer es redueixen a **índex comú**.
+
+::: {.callout-note}
+## Mètode de l'índex comú
+
+1. Es calcula el m.c.m. dels índexs: aquest és l'índex comú $c$.
+2. Per a cada radical es divideix $c$ entre el seu índex i el radicant s'eleva a aquest quocient (propietat dels radicals equivalents).
+3. Ja amb el mateix índex es multipliquen o divideixen els radicants.
+4. Se simplifica el resultat extraient factors.
+:::
+
+**Exemple resolt 11.** Calcula $\sqrt{8}\cdot\sqrt[3]{7}$.
+
+$\text{m.c.m.}(2,3) = 6$, després $\sqrt{8} = \sqrt[6]{8^{3}} = \sqrt[6]{2^{9}}$ i $\sqrt[3]{7} = \sqrt[6]{7^{2}} = \sqrt[6]{49}$. Per tant
+
+$$
+\sqrt{8}\cdot\sqrt[3]{7} = \sqrt[6]{2^{9}\cdot 7^{2}} = 2\sqrt[6]{2^{3}\cdot 7^{2}} = 2\sqrt[6]{392} \approx 5{,}577 .
+$$
+
+**Exemple resolt 12.** Calcula $\dfrac{\sqrt{3}\cdot\sqrt[3]{4}}{\sqrt[6]{24}}$.
+
+$$
+\dfrac{\sqrt[6]{3^{3}}\cdot\sqrt[6]{4^{2}}}{\sqrt[6]{24}} = \sqrt[6]{\dfrac{3^{3}\cdot 2^{4}}{2^{3}\cdot 3}} = \sqrt[6]{3^{2}\cdot 2} = \sqrt[6]{18} .
+$$
+
+**Exemple resolt 13.** Potència i arrel d'un radical. Aplicant les propietats 4 i 5:
+
+$$
+\left(\sqrt[5]{3}\right)^{2} = \sqrt[5]{9}, \qquad \sqrt[3]{\sqrt{x^{7}}} = \sqrt[6]{x^{7}} = x\sqrt[6]{x} .
+$$
+
+::: {.callout-tip}
+## Criteri d'ordre en els càlculs
+
+En una expressió llarga amb radicals, aquest ordre estalvia molta feina: **simplificar** cada radical, **reduir** a índex comú només si cal multiplicar o dividir, **operar**, i **tornar a simplificar** el resultat.
+:::
+
+### Applet · Producte i quocient de radicals de diferent índex {.unnumbered}
+
+::: {#panel-operaRad .applet-panel data-applet-re="operaRad"}
+:::
+
+## Racionalització de denominadors
+
+::: {.callout-note}
+## Què és racionalitzar
+
+**Racionalitzar** una fracció consisteix a trobar una altra **equivalent** que no tingui radicals en el denominador. Per aconseguir-ho es multiplica numerador i denominador per l'expressió adequada, la qual cosa no canvia el valor de la fracció perquè equival a multiplicar per 1.
+:::
+
+### Cas 1 · Denominador amb una arrel quadrada
+
+Es multiplica a dalt i a baix per aquesta mateixa arrel:
+
+$$
+\dfrac{3}{\sqrt{5}} = \dfrac{3}{\sqrt{5}}\cdot\dfrac{\sqrt{5}}{\sqrt{5}} = \dfrac{3\sqrt{5}}{5} .
+$$
+
+### Cas 2 · Denominador amb una arrel d'índex $n$
+
+Cal completar l'exponent fins a l'índex. Si el denominador és $\sqrt[n]{a^{m}}$, es multiplica per $\sqrt[n]{a^{\,n-m}}$, perquè llavors $\sqrt[n]{a^{m}}\cdot\sqrt[n]{a^{n-m}} = \sqrt[n]{a^{n}} = a$.
+
+**Exemple resolt 14.** Racionalitza $\dfrac{6}{\sqrt[4]{x^{3}}}$.
+
+$$
+\dfrac{6}{\sqrt[4]{x^{3}}} = \dfrac{6}{\sqrt[4]{x^{3}}}\cdot\dfrac{\sqrt[4]{x}}{\sqrt[4]{x}} = \dfrac{6\sqrt[4]{x}}{\sqrt[4]{x^{4}}} = \dfrac{6\sqrt[4]{x}}{x} .
+$$
+
+### Cas 3 · Denominador amb un binomi d'arrels quadrades
+
+Es multiplica pel **conjugat**, que és el mateix binomi amb el signe central canviat, per a poder usar la identitat $(x+y)(x-y) = x^{2}-y^{2}$ i fer desaparèixer les arrels.
+
+| Denominador | Conjugat | Producte |
+|---|---|---|
+| $\sqrt{a}+\sqrt{b}$ | $\sqrt{a}-\sqrt{b}$ | $a-b$ |
+| $c+\sqrt{b}$ | $c-\sqrt{b}$ | $c^{2}-b$ |
+| $\sqrt{a}-c$ | $\sqrt{a}+c$ | $a-c^{2}$ |
+
+**Exemple resolt 15.** Racionalitza $\dfrac{2\sqrt{3}}{3+\sqrt{5}}$.
+
+$$
+\dfrac{2\sqrt{3}}{3+\sqrt{5}} = \dfrac{2\sqrt{3}\,(3-\sqrt{5})}{(3+\sqrt{5})(3-\sqrt{5})} = \dfrac{2\sqrt{3}\,(3-\sqrt{5})}{9-5} = \dfrac{2\sqrt{3}\,(3-\sqrt{5})}{4} = \dfrac{\sqrt{3}\,(3-\sqrt{5})}{2} .
+$$
+
+**Exemple resolt 16.** Racionalitza $\dfrac{1}{\sqrt{7}-\sqrt{3}}$.
+
+$$
+\dfrac{1}{\sqrt{7}-\sqrt{3}} = \dfrac{\sqrt{7}+\sqrt{3}}{(\sqrt{7}-\sqrt{3})(\sqrt{7}+\sqrt{3})} = \dfrac{\sqrt{7}+\sqrt{3}}{7-3} = \dfrac{\sqrt{7}+\sqrt{3}}{4} .
+$$
+
+::: {.callout-tip}
+## Per a què serveix realment?
+
+Amb calculadora podria semblar un capritx, però racionalitzar és imprescindible per a **comparar** expressions que semblen diferents i són iguals, per a **sumar** fraccions amb radicals (fa falta un denominador sense arrels per trobar el comú) i per a **detectar** simplificacions amagades. A més, dividir a mà entre $\sqrt{2} = 1{,}41421\ldots$ és incòmode, mentre que dividir entre 2 és immediat: $\dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2} = 0{,}7071\ldots$
+:::
+
+### Applet · Racionalització de denominadors {.unnumbered}
+
+::: {#panel-racionalizar .applet-panel data-applet-re="racionalizar"}
+:::
+
+## Pensament crític i curiositats
+
+::: {.callout-caution}
+## És el mateix exacte que precís?
+
+Una calculadora us dóna $\sqrt{2} = 1{,}4142135624$: deu xifres, molta **precisió**, però no és **exacte**. L'expressió $\sqrt{2}$ sí que ho és. Quan en un examen es demana «el resultat exacte», s'està demanant justament que no apareguin decimals aproximats: $3\sqrt{2}$ en lloc de $4{,}2426$.
+
+Pensa a més en com s'acumulen els errors: si en un càlcul amb cinc passos arrodonits en cada pas, l'error final pot ser molt major que el d'un arrodoniment únic al final. Treballar amb radicals fins a l'últim moment és també una estratègia de precisió.
+:::
+
+::: {.callout-note}
+## El símbol de l'arrel
+
+El signe $\sqrt{\ \ }$ es va començar a usar al segle XVI i sembla procedir d'una $r$ estilitzada, inicial de *radix* («arrel» en llatí). Abans s'escrivia literalment «radix de 2». El traç horitzontal que cobreix el radicant, avui imprescindible per saber on acaba el radicant, es va afegir després: a $\sqrt{a+b}$ i $\sqrt{a}+b$ tota la diferència està en la longitud d'aquest traç.
+:::
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a practicar aquest apartat amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa el [Entrenador de Radicals](../../entrenador_radicales.html).
+:::
+
+## Errors freqüents
+
+1. Escriu $\sqrt{a+b} = \sqrt{a}+\sqrt{b}$. L'arrel només es reparteix sobre productes i quocients.
+2. Sumar radicals que no són semblants: $\sqrt{2}+\sqrt{3}$ no és $\sqrt{5}$.
+3. Sumar els radicants en lloc dels coeficients: $3\sqrt{2}+5\sqrt{2}$ és $8\sqrt{2}$, no $8\sqrt{4}$ ni $15\sqrt{2}$.
+4. Multiplicar radicant amb índexs diferents sense reduir abans a índex comú.
+5. Oblida que en introduir un factor dins d'un radical d'índex $n$ cal elevar-lo a $n$: $2\sqrt[3]{5} = \sqrt[3]{40}$, no $\sqrt[3]{10}$.
+6. Donar per vàlid $\sqrt{-16}$ o $\sqrt[4]{-3}$: amb índex parell el radiant no pot ser negatiu.
+7. Escriure $\sqrt{4} = \pm 2$ quan es demana l'arrel aritmètica: $\sqrt{4} = 2$, i $-2$ és $-\sqrt{4}$.
+8. Simplificar només a mitges: deixar $\sqrt{72}$ com $2\sqrt{18}$ en lloc de $6\sqrt{2}$.
+9. Racionalitza només multiplicant el denominador: s'ha de multiplicar **numerador i denominador** per la mateixa expressió.
+10. Usa com a conjugat $3+\sqrt{5}$ l'expressió $-3+\sqrt{5}$: el signe que canvia és el **central**, després és $3-\sqrt{5}$.
+11. Confondre $a^{m/n}$ amb $\dfrac{a^{m}}{n}$: l'exponent fraccionari afecta tota la potència.
+12. No simplificar la fracció de l'exponent abans d'operar, complicant el compte sense necessitat.
+
+## Què has de saber fer
+
+- Identificar índex, radicant i radical, i decidir si un radical existeix en $\mathbb{R}$ segons la paritat de l'índex.
+- Passar de radical a potència d'exponent fraccionari i a l'inrevés, inclosos els exponents negatius.
+- Enunciar i demostrar les cinc propietats dels radicals passant per les potències.
+- Reconèixer i construir radicals equivalents multiplicant o dividint índex i exponent pel mateix nombre.
+- Simplificar un radical factoritzant el radicant i extraient tots els factors possibles.
+- Introduir factors dins d'un radical per comparar dos radicals del mateix índex.
+- Sumar i restar radicals, simplificant abans per descobrir els que són semblants.
+- Multiplicar i dividir radicals de diferent índex reduint a l'índex comú.
+- Calcular potències de radicals i arrels d'arrels.
+- Racionalitzar denominadors amb un monòmi, amb una arrel d'índex $n$ i amb un binomi, usant el conjugat.
+- Comprova cada resultat numèricament amb la calculadora, sabent distingir un valor exacte d'una aproximació.

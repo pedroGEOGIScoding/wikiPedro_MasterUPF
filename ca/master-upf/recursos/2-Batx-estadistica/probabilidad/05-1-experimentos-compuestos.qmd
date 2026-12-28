@@ -1,0 +1,380 @@
+---
+title: "Tema 4.5 Experiments compostos i arbre ponderat"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 05-1-experimentos-compuestos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Experiments de diverses etapes, producte cartesià de l'espai mostral, les tres regles de l'arbre ponderat i el reemplaçament com a dependència entre etapes, amb exemples resolts d'urnes, monedes i baralla i applets manipulables."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Fins ara has treballat amb experiments d'una sola acció: llançar un dau, extreure una bola, triar una carta. Però la majoria de les situacions interessants **encadenen diverses accions**.
+
+::: {.callout-note}
+## Definició: experiment compost
+
+Un **experiment compost** és aquell format per dos o més experiments aleatoris simples, anomenats **etapes** o **proves**, realitzats de forma successiva o simultània.
+:::
+
+Exemples típics:
+
+- Llançar una moneda i un dau, i anotar els dos resultats.
+- Extreure dues cartes d'una baralla, una després de l'altra.
+- Triar primer plat, segon plat i postres d'un menú.
+- Treure tres boles d'una urna.
+
+L'experiment simple corresponent («llançar una moneda») s'anomena llavors **prova** o **etapa** de l'experiment compost.
+
+Si les etapes tenen espais mostrals $E_1, E_2, \ldots, E_k$, l'espai mostral de l'experiment compost és el **producte cartesià**:
+
+$$
+E = E_1 \times E_2 \times \cdots \times E_k = \{\, (x_1, x_2, \ldots, x_k) : x_i \in E_i \,\}
+$$
+
+::: {.callout-important}
+## La novetat conceptual de
+
+Cada esdeveniment elemental és ara una **$k$-tupla ordenada**, no un nombre ni una lletra solts. En l'apartat 4.2 un resultat era «un 4»; aquí un resultat és «(cara, 4)». Si t'oblides de l'ordre dins de la tupla, comptaràs malament: $(\text{cara}, 4)$ i $(4, \text{cara})$ descriuen la mateixa cosa només si acordes per endavant quina etapa va primer.
+:::
+
+El cardinal s'obté amb la regla del producte:
+
+$$
+|E| = |E_1| \cdot |E_2| \cdots |E_k| = \prod_{i=1}^{k} |E_i|
+$$
+
+i si les $k$ etapes són idèntiques amb $n$ resultats cadascuna,
+
+$$
+|E| = n^k .
+$$
+
+Com a recordatori de l'apartat de l'espai mostral, aquestes són les tres eines per determinar i comptar $E$:
+
+| Eina | Quan s'utilitza en experiments compostos |
+|---|---|
+| Taula de doble entrada | Exactament 2 etapes i pocs resultats |
+| Diagrama d'arbre | 2 o més etapes; imprescindible si les etapes s'influeixen |
+| Combinatòria ($VR_{n,m}$, $V_{n,m}$, $C_{n,m}$) | De vegades $|E|$ té milions d'elements i només necessitem explicar-ho, no llistar-lo |
+
+: Eines per a determinar i comptar $E$
+
+## L'arbre ponderat: l'eina central
+
+Un diagrama d'arbre «sec» només diu **què** pot passar. Un **arbre ponderat** afegeix una probabilitat a cada branca i diu a més **amb quina freqüència** passa. És, amb diferència, l'instrument més rendible de tot el tema: amb ell resoldràs problemes que no admeten ni taula ni fórmula combinatòria.
+
+### Les tres regles de l'arbre
+
+::: {.callout-note}
+## Regla 1: al llarg d'un camí es multiplica
+
+$$
+P(A \cap B) = P(A) \cdot P(B \mid A)
+$$
+
+on $P(B \mid A)$ és la probabilitat de la segona etapa **una vegada conegut** el resultat de la primera; ara com ara, llegeix-la simplement com «la probabilitat que escrivim en la branca de la segona etapa». Per a $k$ etapes:
+
+$$
+P(A_1 \cap A_2 \cap \cdots \cap A_k) = P(A_1) \cdot P(A_2 \mid A_1) \cdots P(A_k \mid A_1 \cap \cdots \cap A_{k-1})
+$$
+:::
+
+::: {.callout-note}
+## Regla 2: entre camins diferents se suma
+
+Dos camins complets de l'arbre són **sempre incompatibles** (no poden ocórrer alhora), així que les seves probabilitats se sumen sense restar res:
+
+$$
+P(S) = \sum_{\text{camins favorables a } S} P(\text{camí})
+$$
+:::
+
+::: {.callout-note}
+## Regla 3: cada node suma 1
+
+Les probabilitats de les branques que surten d'un mateix punt sumen sempre la unitat:
+
+$$
+\sum_{\text{branques d'un node}} P(\text{branca}) = 1
+$$
+:::
+
+::: {.callout-tip}
+## Per a què serveix de veritat la Regla 3
+
+Aquesta tercera regla **no serveix per a calcular**: serveix per a **detectar errors en tres segons**. Abans de multiplicar res, recorre els nodes i comprova que cada ventall de branques suma 1. I en acabar, comprova que la suma de tots els camins complets també val 1. Si no quadra, no segueixis: hi ha un error de plantejament, no d'aritmètica.
+:::
+
+#### Exemple resolt: urna sense devolució
+
+Una urna conté 2 boles blanques i 2 blaves. S'extreuen dues boles **sense retorn** i s'anoten el color.
+
+Pas 1. Primera etapa. Hi ha 4 boles, 2 de cada color:
+
+$$
+P(B_1) = \frac{2}{4} = \frac{1}{2}, \qquad P(A_1) = \frac{2}{4} = \frac{1}{2}
+$$
+
+Pas 2. Segona etapa. Ara queden 3 boles i la seva composició **depèn del que heu sortit abans**:
+
+- Si la primera va ser blanca, queden 1 blanca i 2 blaus: $P(B_2 \mid B_1) = \tfrac{1}{3}$, $P(A_2 \mid B_1) = \tfrac{2}{3}$.
+- Si la primera va ser blava, queden 2 blanques i 1 blau: $P(B_2 \mid A_1) = \tfrac{2}{3}$, $P(A_2 \mid A_1) = \tfrac{1}{3}$.
+
+Pas 3. Multiplico al llarg de cada camí (Regla 1):
+
+$$
+P(BB) = \frac{2}{4}\cdot\frac{1}{3} = \frac{2}{12}, \qquad P(BA) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12}
+$$
+
+$$
+P(AB) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12}, \qquad P(AA) = \frac{2}{4}\cdot\frac{1}{3} = \frac{2}{12}
+$$
+
+Pas 4. Comprovacions. Regla 3 en el node inicial: $\tfrac{2}{4} + \tfrac{2}{4} = 1$; en el node després de treure blanca: $\tfrac{1}{3} + \tfrac{2}{3} = 1$. Correcte. I la comprovació global (Regla 2):
+
+$$
+\frac{2}{12} + \frac{4}{12} + \frac{4}{12} + \frac{2}{12} = \frac{12}{12} = 1 \ \checkmark
+$$
+
+Pas 5. Ara puc respondre qualsevol pregunta sobre aquest experiment:
+
+$$
+P(\text{blau i després blanca}) = \frac{2}{4}\cdot\frac{2}{3} = \frac{1}{3}
+$$
+
+$$
+P(\text{una de cada color}) = P(BA) + P(AB) = \frac{4}{12} + \frac{4}{12} = \frac{2}{3}
+$$
+
+$$
+P(\text{del mateix color}) = P(BB) + P(AA) = \frac{2}{12} + \frac{2}{12} = \frac{1}{3}
+$$
+
+::: {.callout-important}
+## Observació de màxima importància
+
+Els quatre successos elementals d'aquest arbre **no són equiprobables** ($\tfrac{2}{12}$ enfront de $\tfrac{4}{12}$) i, no obstant això, l'arbre ha calculat correctament. Aquesta és el gran avantatge del mètode: **l'arbre ponderat funciona fins i tot quan la regla de Laplace no es pot aplicar directament** a l'experiment global. La raó la veuràs al final de l'apartat: l'apliquem branca a branca, allí on sí que es compleix.
+:::
+
+### Applet · Les tres regles de l'arbre {.unnumbered}
+
+::: {#panel-reglas-arbol .applet-panel data-applet-est4="reglasArbol"}
+:::
+
+Modifica les probabilitats de les branques i observa què avisa l'applet quan un node deixa de sumar 1: és exactament el control que has de fer tu a mà abans de calcular.
+
+#### Exemple resolt: dues urnes triades amb una moneda
+
+Es disposa de dues urnes. L'urna verda conté 3 boles blanques i 2 negres. L'urna vermella conté 4 boles blanques i 1 negra. Es llança una moneda equilibrada: si surt cara s'extreu una bola de l'urna verda i si surt creu s'extreu de l'urna vermella. Quina és la probabilitat que la bola extreta sigui blanca?
+
+Pas 1. Defineix els esdeveniments **abans de dibuixar res**:
+
+$$
+V = \text{«extreure de l'urna verda»}, \qquad R = \text{«extreure de l'urna vermella»}
+$$
+
+$$
+B = \text{Obtén la bola blanca}, \qquad N = \text{«Obtén la bola negra»}
+$$
+
+Pas 2. Primera etapa, la moneda equilibrada: $P(V) = P(R) = 0{,}5$.
+
+Pas 3. Segona etapa, segons l'urna:
+
+$$
+P(B \mid V) = \frac{3}{5}, \quad P(N \mid V) = \frac{2}{5}, \qquad P(B \mid R) = \frac{4}{5}, \quad P(N \mid R) = \frac{1}{5}
+$$
+
+Pas 4. Els camins favorables a «bola blanca» són dos, i incompatibles entre si, així que aplico la Regla 2:
+
+$$
+P(B) = P(V) \cdot P(B \mid V) + P(R) \cdot P(B \mid R)
+$$
+
+$$
+P(B) = 0{,}5 \cdot \frac{3}{5} + 0{,}5 \cdot \frac{4}{5} = 0{,}30 + 0{,}40 = 0{,}70
+$$
+
+La probabilitat de treure bola blanca és del **70 %**.
+
+Pas 5. Comprovació global amb els quatre camins:
+
+$$
+0{,}30 + 0{,}20 + 0{,}40 + 0{,}10 = 1 \ \checkmark
+$$
+
+**Comentari final.** Fixa't en què la resposta, $0{,}70$, està entre $\tfrac{3}{5} = 0{,}6$ i $\tfrac{4}{5} = 0{,}8$: és la **mitjana ponderada** de les dues proporcions, amb pesos $0{,}5$ i $0{,}5$. Aquesta estructura de «primer elix d'on, després extrec» és exactament la del teorema de la probabilitat total que estudiaran més endavant. Aquí ja ho estàs usant, només que dibuixat.
+
+### Applet · Dues urnes triades amb una moneda {.unnumbered}
+
+::: {#panel-dos-urnas .applet-panel data-applet-est4="dosUrnas"}
+:::
+
+Canvia la composició de les urnes i també el biaix de la moneda. Comprova que $P(B)$ sempre queda **entre** les dues proporcions de blanques: mai no es pot sortir d'aquest interval.
+
+#### Exemple resolt: moneda i donat alhora
+
+Es llança una moneda i un dau i s'anoten els dos resultats. Calcula $|E|$ i la probabilitat d'obtenir «cara i un nombre més gran que 4».
+
+Pas 1. Producte cartesià: $E = \{C, X\} \times \{1,2,3,4,5,6\}$, després
+
+$$
+|E| = 2 \cdot 6 = 12 .
+$$
+
+Pas 2. Les dues etapes són **independents**: el dau no sap què ha sortit en la moneda. Així, la branca de la segona etapa val $\tfrac{1}{6}$ surti el que surti en la primera, i
+
+$$
+P(\text{cara i major que 4}) = P(C) \cdot P(>4) = \frac{1}{2} \cdot \frac{2}{6} = \frac{1}{6} .
+$$
+
+Pas 3. Control per recompte directe: els casos favorables són $(C,5)$ i $(C,6)$, dos de dotze, és a dir $\tfrac{2}{12} = \tfrac{1}{6}$ $\checkmark$.
+
+**Comentari final.** Quan les etapes són independents, la Regla 1 se simplifica a $P(A\cap B) = P(A)\cdot P(B)$, sense condicionar. I aquí els dotze successos elementals **sí** són equiprobables, amb probabilitat $\tfrac{1}{12}$ cadascun, així que el recompte del pas 3 és legítim. Compara amb l'exemple de l'urna sense devolució, on no ho era.
+
+### Applet · Arbre ponderat {.unnumbered}
+
+::: {#panel-arbol-ponderado .applet-panel data-applet-est4="arbolPonderado"}
+:::
+
+Construeix el teu propi arbre de dues o tres etapes i llegeix al peu la comprovació que tots els camins sumen 1. Abans de prémer, intenta anticipar quin camí serà el més probable.
+
+## El reemplaçament com a dependència entre etapes
+
+Ja vesteix en l'apartat de l'espai mostral que extreure amb o sense devolució canvia el recompte. Ara ve el que de veritat importa: **canvia la relació entre les etapes**.
+
+- **Amb devolució **: la composició no canvia, i les probabilitats de la segona etapa són idèntiques a les de la primera. Les etapes són **independents**.
+- **Sense devolució**: la composició canvia, i canvia de manera diferent segons el que hagi sortit abans. Les etapes són **dependents**.
+
+::: {.callout-tip}
+## La pregunta que cal fer-se sempre
+
+«L'element torna al conjunt després d'usar-lo, o es gasta?» Si torna, les branques de la segona etapa són totes iguals. Si es gasta, cada node de la segona etapa porta nombres diferents. Aquesta és tota la diferència, i explica per què l'arbre és imprescindible en el segon cas.
+:::
+
+### El mateix experiment, les dues versions
+
+Reprenguem l'urna de 2 blanques i 2 blaves i comparem les dues versions camí a camí.
+
+| Camí | Sense devolució | Amb devolució |
+|---|---|---|
+| $BB$ | $\dfrac{2}{4}\cdot\dfrac{1}{3} = \dfrac{1}{6} \approx 0{,}167$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
+| $BA$ | $\dfrac{2}{4}\cdot\dfrac{2}{3} = \dfrac{1}{3} \approx 0{,}333$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
+| $AB$ | $\dfrac{2}{4}\cdot\dfrac{2}{3} = \dfrac{1}{3} \approx 0{,}333$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
+| $AA$ | $\dfrac{2}{4}\cdot\dfrac{1}{3} = \dfrac{1}{6} \approx 0{,}167$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
+
+: El reemplaçament com a dependència entre etapes
+
+Amb devolució els quatre camins són **equiprobables**; sense devolució, no. I fixi't en la conseqüència pràctica:
+
+- Sense devolució és **més probable** treure dos colors diferents ($\tfrac{2}{3}$) que dos iguals ($\tfrac{1}{3}$).
+- Amb devolució ambdues coses són igual de probables ($\tfrac{1}{2}$ i $\tfrac{1}{2}$).
+
+L'enunciat canvia dues paraules i la resposta es duplica.
+
+### Applet · Amb i sense reemplaçament {.unnumbered}
+
+::: {#panel-reemplazamiento .applet-panel data-applet-est4="reemplazamiento"}
+:::
+
+Activa i desactiva el reemplaçament sobre la mateixa urna i observa quines són les branques que canvien: només les de la segona etapa, i només perquè canvia el denominador.
+
+#### Exemple resolt: dues figures de la baralla
+
+S'extreuen dues cartes d'una baralla espanyola de 40 cartes. Calcula la probabilitat que ambdues siguin figures (hi ha 12 figures).
+
+**a) Amb reemplaçament** (etapes independents). La baralla torna a tenir 40 cartes i 12 figures en la segona extracció:
+
+$$
+P = \frac{12}{40}\cdot\frac{12}{40} = 0{,}3 \cdot 0{,}3 = 0{,}09
+$$
+
+**b) Sense reemplaçament** (etapes dependents). Si la primera va ser figura, queden 39 cartes i només 11 figures:
+
+$$
+P = \frac{12}{40}\cdot\frac{11}{39} = \frac{132}{1560} \approx 0{,}0846
+$$
+
+**Comentari final.** La diferència ($9\ \%$ enfront de $8{,}46\ \%$) sembla petita, però és **sistemàtica**: sense devolució, treure dos elements del mateix tipus sempre és menys probable, perquè el primer «gasta» un dels favorables. I al contrari, treure dos elements de tipus diferents sempre és més probable sense devolució, com acaben de veure en la taula de l'urna.
+
+### Applet · Dues figures de la baralla {.unnumbered}
+
+::: {#panel-baraja-figuras .applet-panel data-applet-est4="barajaFiguras"}
+:::
+
+Canvia el nombre de cartes favorables i comprova quan la diferència entre les dues versions es fa menyspreable. La pista és en l'exemple següent.
+
+#### Exemple resolt: un cas límit per a pensar
+
+S'extreuen dues boles d'una urna amb 5 vermelles, 2 blaves i 3 blanques. Quina és la probabilitat que la segona sigui vermella sabent que la primera ho va ser?
+
+Sense devolució queden 9 boles i 4 vermelles; amb devolució continua havent-hi 10 boles i 5 vermelles:
+
+$$
+\text{Sense devolució: } \frac{4}{9} \approx 0{,}444 \qquad\qquad \text{Amb devolució: } \frac{5}{10} = 0{,}5
+$$
+
+**Pregunta de rebot.** Si l'urna tingués 5.000 vermelles i 5000 blaus en comptes de 5 i 5, quant es diferenciarien tots dos valors?
+
+$$
+\frac{4999}{9999} \approx 0{,}49995 \quad \text{enfront de} \quad 0{,}5
+$$
+
+Pràcticament res.
+
+::: {.callout-important}
+## Conclusió que s'usa en tota l'estadística
+
+Quan la població és **molt gran respecte a la mostra**, extreure sense devolució s'assembla tant a extreure amb devolució que podem tractar les etapes **com a independents**. És la raó per la qual les enquestes, que òbviament no pregunten dues vegades a la mateixa persona, s'analitzen amb models d'extracció amb reemplaçament.
+:::
+
+**Comentari final.** El criteri pràctic habitual és que la mostra no passi d'aproximadament el 5% de la població. Amb 10 boles i 2 extraccions estem en el 20%: la diferència es nota. Amb 10 000 boles i 2 extraccions estem en el $0{,}02\ \%$: la diferència és invisible.
+
+#### Exemple resolt: tres extraccions sense devolució
+
+Una urna té 4 boles vermelles i 3 verds. S'extreuen tres boles sense devolució. Quina és la probabilitat que les tres siguin vermelles? I la que cap sigui vermella?
+
+Pas 1. Tres etapes, aplico la Regla 1 encadenant:
+
+$$
+P(RRR) = \frac{4}{7}\cdot\frac{3}{6}\cdot\frac{2}{5} = \frac{24}{210} = \frac{4}{35} \approx 0{,}114
+$$
+
+Pas 2. «Cap vermella» significa les tres verdes, i només hi ha 3 verds:
+
+$$
+P(VVV) = \frac{3}{7}\cdot\frac{2}{6}\cdot\frac{1}{5} = \frac{6}{210} = \frac{1}{35} \approx 0{,}029
+$$
+
+Pas 3. Control amb combinatòria, que ha de coincidir:
+
+$$
+P(RRR) = \frac{C_{4,3}}{C_{7,3}} = \frac{4}{35} \ \checkmark
+$$
+
+**Comentari final.** Observa que els denominadors baixen $7, 6, 5$ i els numeradors baixen segons el color que es va gastant. I observa el control del pas 3: quan **no** importa l'ordre i totes les boles són igual de probables, el quocient de combinacions dóna el mateix que l'arbre. L'arbre, en canvi, segueix funcionant quan l'ordre importa o quan les etapes canvien de naturalesa.
+
+## Repàs ràpid
+
+- Un **experiment compost** té dues o més etapes; els vostres esdeveniments elementals són **tuples ordenades** i $|E| = |E_1|\cdot|E_2|\cdots|E_k|$, o $n^k$ si les etapes són idèntiques.
+- **Regla 1**: per un camí **multiplica**, $P(A\cap B) = P(A)\cdot P(B\mid A)$.
+- **Regla 2**: entre camins es **suma**, perquè els camins complets són incompatibles.
+- **Regla 3**: cada node suma $1$. No serveix per a calcular, serveix per a **caça els errors** en tres segons.
+- **Amb devolució **: etapes **independents**, les branques de la segona etapa no canvien, i llavors $P(A\cap B) = P(A)\cdot P(B)$.
+- **Sense devolució**: etapes **dependents**, cada node porta els seus propis números; sortir dues vegades el mateix és menys probable.
+- Si la població és enorme respecte a la mostra, les dues versions són pràcticament iguals.
+- L'arbre ponderat funciona **encara que els esdeveniments elementals de l'experiment global no siguin equiprobables**.
+
+En l'apartat següent veurem què ocorre quan les etapes deixen de tenir la mateixa forma i el producte cartesià deixa de valer, i discutirem un cas històric cèlebre sobre el perill de comptar casos sense comprovar que són equiprobables.

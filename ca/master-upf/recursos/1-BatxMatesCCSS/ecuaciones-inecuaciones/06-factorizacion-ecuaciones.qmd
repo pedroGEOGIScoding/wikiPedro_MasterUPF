@@ -1,0 +1,393 @@
+---
+title: "Tema 3.6 Equacions polinòmiques i factorització"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Equacions i inequacions"
+filename: 06-factorizacion-ecuaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Principi del producte nul, factor comú i identitats notables, teorema de la resta i teorema del factor, regla de Ruffini i recerca d'arrels racionals entre els divisors del terme independent, multiplicitat d'una arrel, factors quadràtics irreductibles i estratègia general per resoldre equacions polinòmiques de grau alt, amb applets manipulables."
+categories: [equacions, 1 Batx, matemàtiques CCSS, factorització, Ruffini, teorema de la resta, arrels racionals, producte nul]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Del grau 2 al grau n
+
+Per a les equacions de primer i segon grau disposa de fórmules tancades: aïllades, o apliqueu la fórmula del discriminant, i acabeu. Quan el grau puja a $3$, $4$ o més, aquest camí es talla. Existeix una fórmula per al grau $3$ i una altra per al $4$, però són monstruoses i no s'usen; i a partir del grau $5$ **no existeix** cap fórmula general amb radicals, cosa que no és una llacuna del coneixement sinó un teorema demostrat.
+
+Llavors, com es resol $x^4 - 5x^2 + 4 = 0$ o $2x^3 - 3x^2 - 3x + 2 = 0$? Amb una idea completament diferent: **no s’aïlla la incògnita, es descompon el polinomi en factors** i s'aprofita una propietat elemental dels nombres.
+
+::: {.callout-note}
+## Definició d'equació polinòmica
+
+Una **equació polinòmica** de grau $n$ és una equació que es pot escriure en la forma
+$$
+a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0 = 0, \qquad a_n \neq 0 .
+$$
+Les seves solucions s'anomenen **arrels** del polinomi $P(x) = a_n x^n + \cdots + a_0$.
+:::
+
+El primer, sempre: **passar tot a un membre** deixant $0$ a l'altre. Sense aquesta forma, res del que ve funciona.
+
+## El principi del producte nul
+
+::: {.callout-important}
+## Principi del producte nul
+
+Un producte de nombres reals és zero **si i només si** algun dels factors és zero:
+$$
+A \cdot B = 0 \iff A = 0 \ \text{ o } \ B = 0 .
+$$
+En conseqüència, si aconseguís escriure
+$$
+P(x) = a_n (x - r_1)(x - r_2)\cdots(x - r_k)\cdot Q(x) = 0,
+$$
+les solucions són $r_1, r_2, \ldots, r_k$ juntament amb les arrels de $Q(x)$.
+:::
+
+Aquesta propietat és el motor de tot l'apartat, i val la pena entendre per què és tan especial: **no funciona amb cap altre número**. Que un producte valgui $12$ no diu res sobre els factors; que valgui $0$ ho diu tot. Els nombres reals no tenen «divisors de zero», i aquesta és precisament la propietat que converteix la factorització en un mètode de resolució.
+
+**Exemple 1.** Ressol $(x-3)(2x+5)(x^2+1) = 0$.
+
+Cada factor per separat:
+$$
+x - 3 = 0 \Rightarrow x = 3; \qquad 2x+5 = 0 \Rightarrow x = -\dfrac{5}{2}; \qquad x^2 + 1 = 0 \Rightarrow \text{sense solució real}.
+$$
+$$
+S = \left\{-\dfrac{5}{2},\; 3\right\}.
+$$
+
+::: {.callout-caution}
+## El producte nul exigeix un producte i exigeix el zero
+
+$(x-3)(x+1) = 5$ **no** es dedueix $x-3=5$ o $x+1=5$. El raonament només val amb el $0$ a l'altre costat. Per resoldre aquesta equació cal desenvolupar, passar el $5$ i factoritzar de nou.
+:::
+
+### Applet · Principi del producte nul, factor a factor {.unnumbered}
+
+Escriu un polinomi, mira la seva factorització i obre els factors un a un amb el lliscador: l'applet resol cada factor per separat i va acumulant les solucions. Els factors quadràtics sense arrels reals es marquen a part.
+
+::: {#panel-productoNulo .applet-panel data-applet-eq="productoNulo"}
+:::
+
+Prova amb polinomis que tinguin un factor irreductible: comprovaràs que aquest factor no aporta cap solució real, però segueix formant part de la factorització. Factoritzar i resoldre no són el mateix.
+
+## Primeres eines: factor comú i identitats notables
+
+Abans de treure l'artilleria pesant convé mirar si el polinomi es deixa factoritzar «a ull».
+
+### Treure factor comú
+
+::: {.callout-note}
+## Factor comú
+
+Si tots els termes comparteixen un factor, s'extreu:
+$$
+a\,b + a\,c = a\,(b+c).
+$$
+El factor comú pot ser un nombre, una potència de la incògnita o un parèntesi sencer.
+:::
+
+**Exemple 2.** Ressol $x^3 - 4x = 0$.
+$$
+x(x^2 - 4) = 0 \;\Longrightarrow\; x\,(x-2)(x+2) = 0 \;\Longrightarrow\; S = \{-2,\,0,\,2\}.
+$$
+
+::: {.callout-warning}
+## Mai divideixis els dos membres per una expressió amb incògnita
+
+De $x^3 = 4x$ és temptador dividir entre $x$ i escriure $x^2 = 4$. En fer-ho perds la solució $x = 0$, perquè estàs dividint per zero just en el cas que t'interessa. El correcte és passar tot a un membre i **factoritzar**: la solució perduda reapareix com el factor $x$.
+:::
+
+**Exemple 3.** Ressol $x^2(x-1) - 3(x-1) = 0$. El parèntesi $(x-1)$ és un factor comú:
+$$
+(x-1)(x^2-3) = 0 \;\Longrightarrow\; x = 1, \quad x = \pm\sqrt{3}. \qquad S = \{1,\, \sqrt{3},\, -\sqrt{3}\}.
+$$
+
+### Identitats notables
+
+::: {.callout-note}
+## Les tres identitats que cal reconèixer al vol
+
+$$
+a^2 + 2ab + b^2 = (a+b)^2, \qquad a^2 - 2ab + b^2 = (a-b)^2, \qquad a^2 - b^2 = (a+b)(a-b).
+$$
+La tercera, la **diferència de quadrats**, és la més rendible de totes: converteix un binomi en un producte sense cap compte.
+:::
+
+**Exemple 4.** Ressol $x^4 - 16 = 0$. Es diferencia de quadrats dues vegades seguides:
+$$
+x^4 - 16 = (x^2-4)(x^2+4) = (x-2)(x+2)(x^2+4).
+$$
+El factor $x^2+4$ no té arrels reals, de manera que $S = \{-2,\,2\}$.
+
+Convé afegir dues identitats més, útils amb les galledes:
+$$
+a^3 - b^3 = (a-b)(a^2+ab+b^2), \qquad a^3 + b^3 = (a+b)(a^2-ab+b^2).
+$$
+
+**Exemple 5.** Ressol $x^3 - 8 = 0$. Com a $8 = 2^3$:
+$$
+(x-2)(x^2+2x+4) = 0 .
+$$
+El trinomi té discriminant $4 - 16 = -12 < 0$, després $S = \{2\}$. L'equació de grau $3$ té una única arrel real, encara que el grau suggereix tres.
+
+## Teorema de la resta i teorema del factor
+
+Quan ni el factor comú ni les identitats serveixen, fa falta un mètode sistemàtic. Tot es recolza en dos resultats germans.
+
+::: {.callout-note}
+## Teorema de la resta
+
+La resta de dividir el polinomi $P(x)$ entre $(x - a)$ és exactament $P(a)$:
+$$
+P(x) = (x-a)\,C(x) + r \quad \text{amb} \quad r = P(a).
+$$
+:::
+
+La demostració és d'una línia: com el divisor té grau $1$, la resta és una constant $r$; substituint $x = a$ en la identitat de la divisió, el terme $(a-a)C(a)$ s'anul·la i queda $P(a) = r$.
+
+::: {.callout-important}
+## Teorema del factor
+
+$$
+(x-a) \ \text{és factor de} \ P(x) \iff P(a) = 0 \iff a \ \text{és arrel de} \ P .
+$$
+:::
+
+Aquest és el pont entre les dues meitats del problema. **Cerca arrels ** i **cerca factors** són la mateixa tasca: cada arrel que trobis et regala un factor, i cada factor que extreguis baixa el grau en una unitat.
+
+**Exemple 6.** És $x-2$ factor de $P(x) = x^3 - 3x^2 + 4$? Calculo $P(2) = 8 - 12 + 4 = 0$. Sí que ho és.
+
+**Exemple 7.** Troba $k$ perquè $x+1$ sigui un factor de $P(x)=x^3 + kx^2 - 5x + 2$. El teorema del factor exigeix $P(-1) = 0$:
+$$
+-1 + k + 5 + 2 = 0 \;\Longrightarrow\; k = -6 .
+$$
+
+## La regla de Ruffini
+
+Comprovar si $P(a)=0$ i, en cas afirmatiu, dividir entre $(x-a)$ són dues operacions que la **regla de Ruffini** realitza alhora i amb molt pocs comptes.
+
+::: {.callout-note}
+## Com s'aplica la regla de Ruffini
+
+Per a dividir $P(x)$ entre $(x-a)$:
+
+1. Escriu els **coeficients ordenats** de major a menor grau, **posant zeros** en els graus que faltin.
+2. Col·loca $a$ a l'esquerra.
+3. Baixa el primer coeficient tal qual.
+4. Multiplícal per $a$, súmal al coeficient següent i repeteix fins al final.
+5. Els nombres obtinguts, llevat de l'últim, són els coeficients del ** quocient** (de grau una unitat menor). L'últim és el **resta**, que pel teorema de la resta val $P(a)$.
+:::
+
+::: {.callout-caution}
+## Els zeros dels graus que falten
+
+A $x^4 - 1$ els coeficients són $1,\ 0,\ 0,\ 0,\ -1$, no $1,\ -1$. Oblidar un zero desplaça tota la cadena de sumes i produeix un resultat sense cap sentit. És, amb diferència, l'error més comú en Ruffini.
+:::
+
+**Exemple 8.** Divideix $P(x) = 2x^3 - 3x^2 - 3x + 2$ entre $x - 2$.
+
+Coeficients: $2,\ -3,\ -3,\ 2$ i $a = 2$. Sota el $2$; $2\cdot 2 = 4$, i $-3 + 4 = 1$; $1\cdot 2 = 2$, i $-3+2 = -1$; $-1\cdot 2 = -2$, i $2 + (-2) = 0$. La resta és $0$, després $x=2$ és arrel, i el quocient és $2x^2 + x - 1$. Per tant
+$$
+2x^3 - 3x^2 - 3x + 2 = (x-2)(2x^2+x-1).
+$$
+
+### Applet · Ruffini pas a pas i teorema de la resta {.unnumbered}
+
+Introdueix el polinomi i el valor $a$, i segueix la construcció de la taula de Ruffini fila a fila. L'applet indica si la resta és zero —i per tant si $a$ és arrel—, escriu el quocient i comprova el teorema de la resta calculant $P(a)$ per substitució directa.
+
+::: {#panel-ruffiniLab .applet-panel data-applet-eq="ruffiniLab"}
+:::
+
+Proveu primer amb un valor que **no** sigui arrel i comprova que la resta coincideix exactament amb $P(a)$: això és el teorema de la resta en acció. Després utilitza una arrel i observa com baixa el grau del quocient.
+
+## Per on començar a provar? Les arrels racionals
+
+Ruffini serveix per a comprovar un candidat, però d'on surten els candidats? No cal provar a l'atzar: hi ha un teorema que redueix la cerca a una llista finita i normalment curta.
+
+::: {.callout-important}
+## Teorema de les arrels racionals
+
+Sigui $P(x)=a_nx^n + \cdots + a_1x + a_0$ amb **coeficients sencers**. Si la fracció irreductible $\dfrac{p}{q}$ és arrel de $P$, llavors:
+
+- $p$ és divisor del **terme independent** $a_0$,
+- $q$ és divisor del **coeficient principal** $a_n$.
+
+En particular, si el polinomi és **mònic** ($a_n = 1$), totes les seves arrels racionals són **entes i divisores de $a_0$**.
+:::
+
+**Exemple 9.** Candidats de $P(x) = x^3 - 6x^2 + 11x - 6$. És mònic, així que n'hi ha prou amb els divisors de $6$: $\pm 1, \pm 2, \pm 3, \pm 6$. Provant: $P(1) = 1-6+11-6 = 0$. Ja tenim una arrel, i amb Ruffini el quocient és $x^2-5x+6$, les arrels del qual són $2$ i $3$. La factorització és $(x-1)(x-2)(x-3)$ i $S = \{1,2,3\}$.
+
+**Exemple 10.** Candidats de $P(x) = 2x^3 - 3x^2 - 3x + 2$. Divisors de $2$ (terme independent): $\pm1, \pm2$. Divisors de $2$ (coeficient principal): $\pm1,\pm2$. La llista de candidats $p/q$ és $\pm1$, $\pm2$, $\pm\dfrac{1}{2}$. De l'exemple 8 sabem que $x=2$ és arrel; el quocient $2x^2+x-1$ es factoritza com $(2x-1)(x+1)$, amb arrels $\dfrac{1}{2}$ i $-1$, ambdues a la llista. Així:
+$$
+2x^3-3x^2-3x+2 = 2(x-2)\left(x-\dfrac{1}{2}\right)(x+1), \qquad S = \left\{-1,\, \dfrac{1}{2},\, 2\right\}.
+$$
+
+::: {.callout-tip}
+## Comença sempre pels candidats petits
+
+Prova en aquest ordre: $1$, $-1$, $2$, $-2$... Els llibres de text i els exàmens usen arrels senceres petites en la majoria dels casos, i $P(1)$ es calcula mentalment: és la **suma de tots els coeficients**. Si aquesta suma dóna zero, $x=1$ és arrel i t'has estalviat tota la taula.
+:::
+
+::: {.callout-warning}
+## El teorema no garanteix que hi hagi arrels racionals
+
+$x^2 - 2$ té arrels $\pm\sqrt{2}$, que no són racionals; $x^2+1$ no té cap arrel real. Si esgotes la llista de candidats sense èxit, no és que t'hagis equivocat: és que aquest polinomi no té arrels racionals, i cal buscar un altre camí.
+:::
+
+### Applet · Cercador d'arrels racionals per divisors {.unnumbered}
+
+L'applet pren el seu polinomi, extreu el terme independent i el coeficient principal, llista tots els divisors, construeix la taula completa de candidats $p/q$ i avalua $P$ en cadascun per assenyalar quines són arrels de veritat.
+
+::: {#panel-raicesCandidatas .applet-panel data-applet-eq="raicesCandidatas"}
+:::
+
+Compara un polinomi mònic amb un altre el coeficient principal del qual sigui $6$: veureu com la llista de candidats es dispara en aparèixer els denominadors. Aquest creixement explica per què convé treure factor comú numèric sempre que es pugui.
+
+## Multiplicitat d'una arrel
+
+::: {.callout-note}
+## Definició de multiplicitat
+
+Una arrel $a$ de $P(x)$ té **multiplicitat $m$** si $(x-a)^m$ divideix $P(x)$ però $(x-a)^{m+1}$ no. Si $m=1$ l'arrel és **simple**; si $m=2$, **doble**; si $m=3$, **triple**.
+
+En l'exercici: en aplicar Ruffini amb el valor $a$, si la resta torna a sortir $0$ en repetir amb el **mateix** $a$, l'arrel és múltiple. Cal insistir fins que la resta deixi d'anul·lar-se.
+:::
+
+**Exemple 11.** Factoritza $P(x) = x^4 - 2x^3 + 2x - 1$.
+
+Com la suma de coeficients és $1-2+0+2-1 = 0$, $x=1$ és arrel. Ruffini amb $1$ dóna el quocient $x^3 - x^2 - x + 1$. La suma dels seus coeficients torna a ser $0$, de manera que $x=1$ és arrel altra vegada; Ruffini de nou dóna $x^2 - 1$... i $x=1$ torna a ser arrel. Després del tercer pas queda $x+1$. Per tant:
+$$
+P(x) = (x-1)^3 (x+1), \qquad S = \{1,\,-1\},
+$$
+amb $x=1$ de multiplicitat $3$ i $x=-1$ simple. Fixa't en la distinció: el conjunt solució té **dos** elements, encara que el polinomi sigui de grau $4$ i tingui «quatre arrels comptant multiplicitats».
+
+::: {.callout-important}
+## Compta les arrels amb multiplicitat
+
+Un polinomi de grau $n$ té **com a màxim $n$ arrels reals**, i exactament $n$ si es compten amb la seva multiplicitat i s'admeten les complexes (teorema fonamental de l'àlgebra). Geomètricament, una arrel de multiplicitat parell fa que el gràfic **toc** l'eix horitzontal sense creuar-lo; una de multiplicitat senar ho ** travessa**.
+:::
+
+## Factors quadràtics irreductibles
+
+No tot polinomi es descompon en factors de primer grau amb coeficients reals.
+
+::: {.callout-note}
+## Polinomi irreductible en $\mathbb{R}[x]$
+
+Un polinomi de segon grau $ax^2+bx+c$ és **irreduïble sobre $\mathbb{R}$** quan el seu discriminant $\Delta = b^2-4ac$ és negatiu: no té arrels reals i no es pot escriure com a producte de dos factors de primer grau amb coeficients reals.
+
+Es demostra que **tot** polinomi amb coeficients reals es descompon en producte de factors de grau $1$ i de factors de grau $2$ irreductibles. No fan falta peces de grau major.
+:::
+
+**Exemple 12.** Factoritza i resol $x^4 + x^3 - x - 1 = 0$.
+
+La suma de coeficients és $0$, després $x=1$ és arrel. Ruffini dóna el quocient $x^3+2x^2+2x+1$. Ara $x=-1$ és arrel d'aquest ($-1+2-2+1=0$), i Ruffini dóna $x^2+x+1$, el discriminant del qual és $1-4 = -3 < 0$: irreductible. Resultat:
+$$
+x^4+x^3-x-1 = (x-1)(x+1)(x^2+x+1), \qquad S = \{-1,\, 1\}.
+$$
+
+## Estratègia general per a una equació polinòmica
+
+::: {.callout-important}
+## El guió complet
+
+1. **Iguala a zero** i ordena el polinomi de major a menor grau.
+2. **Saca factor comú**, inclòs el numèric i les potències de $x$. Si sortiu $x^k$, ja teniu l'arrel $x=0$ amb multiplicitat $k$.
+3. **Cerca identitats notables**: diferència de quadrats, quadrats perfectes, suma o diferència de cubs.
+4. Si el grau és $2$, aplica la fórmula. Si és $4$ i només hi ha exponents parells, usa el canvi $t=x^2$ (biquadrada).
+5. Si continua havent-hi grau alt, llista els **candidats racionals** amb el teorema dels divisors i aplica **Ruffini** fins a baixar a grau $2$.
+6. **Insisteix amb la mateixa arrel** per a detectar multiplicitats.
+7. Torna el factor de grau $2$ final i **descarta** els factors irreductibles.
+8. **Escriu la factorització completa** i el conjunt solució $S$, indicant les multiplicitats.
+:::
+
+**Exemple 13 (complet).** Ressol $2x^5 - 2x^4 - 16x^3 + 16x^2 + 32x - 32 = 0$.
+
+**Factor comú numèric.** Tots els coeficients són parells: $2(x^5 - x^4 - 8x^3 + 8x^2 + 16x - 16) = 0$. El $2$ no aporta solucions, de manera que treballi amb el parèntesi.
+
+**Candidats.** És mònic i el terme independent és $-16$: candidats $\pm1,\pm2,\pm4,\pm8,\pm16$.
+
+**Ruffini amb $x=1$.** La suma de coeficients és $1-1-8+8+16-16=0$: és arrel. Quocient: $x^4 - 8x^2 + 16$.
+
+**Reconec una identitat.** $x^4-8x^2+16 = (x^2-4)^2 = \big((x-2)(x+2)\big)^2 = (x-2)^2(x+2)^2$.
+
+**Factorització completa.**
+$$
+2(x-1)(x-2)^2(x+2)^2 = 0 .
+$$
+
+**Solucions.** $S = \{-2,\,1,\,2\}$, amb $x=1$ simple i $x=\pm 2$ dobles. Grau $5$, tres solucions diferents, cinc comptant multiplicitats: $1+2+2 = 5$. Tot quadra.
+
+### Applet · Factorització completa i conjunt solució {.unnumbered}
+
+Escriu un polinomi de qualsevol grau i l'applet el descompon pas a pas: factor comú, arrels racionals per Ruffini, multiplicitats, factors quadràtics irreductibles i verificació que el producte reconstrueix el polinomi de partida. Al final mostra el conjunt solució.
+
+::: {#panel-factorizaTotal .applet-panel data-applet-eq="factorizaTotal"}
+:::
+
+Presta atenció al pas de verificació: multiplicar de nou els factors i comprovar que surt el polinomi original és l'única forma segura de saber que no has perdut res pel camí. Acostum-te a fer-ho també a mà.
+
+## Una mica d'història: per què no hi ha fórmula per al grau 5
+
+La recerca de fórmules per resoldre equacions va ocupar als matemàtics durant mil·lennis i va produir un dels episodis més novel·lescs de la història de la ciència.
+
+- La fórmula del **grau 2** era coneguda, en formes geomètriques o verbals, per babilonis, grecs i indis; la seva versió algebraica moderna procedeix de l'àlgebra àrab medieval.
+- El **grau 3** es va resistir fins a la Itàlia del segle XVI. **Scipione del Ferro** va trobar un mètode per a un cas particular i el va mantenir en secret; **Niccolò Fontana, anomenat Tartaglia**, el va redescobrir pel seu compte. **Gerolamo Cardano** va aconseguir que Tartaglia li ho comuniqués sota jurament de no publicar-lo i, en descobrir després el treball previ del Ferro, es va considerar alliberat del jurament i el va publicar en el seu *Ars Magna* (1545). La disputa entre ambdós va ser llarga i agra; la fórmula encara es coneix com **fórmula de Cardano**.
+- El **grau 4** el va resoldre **Ludovico Ferrari**, deixeble de Cardano, reduint-lo a una cúbica auxiliar. També va aparèixer en el *Ars Magna*.
+- I aquí es va detenir tot durant gairebé tres segles. Ningú trobava la fórmula del **grau 5**. El 1824 el noruec **Niels Henrik Abel** va demostrar que la cerca era impossible: no existeix cap fórmula general amb radicals per al grau 5 ni superiors. Poc després, el francès **Évariste Galois** va explicar *per què*, creant en el procés la teoria de grups i una de les branques més fèrtils de l'àlgebra moderna.
+
+::: {.callout-tip}
+## Què et diu això sobre el mètode que estàs aprenent
+
+Que la factorització no és un truc de segona categoria a falta de fórmula: per al grau 5 d'ara endavant **és l'única cosa que hi ha**, juntament amb els mètodes numèrics aproximats. Els exercicis es trien amb arrels racionals precisament perquè Ruffini funcioni; en un problema real, l'habitual és haver de recórrer a l'ordinador.
+:::
+
+Val la pena afegir que Abel va morir als 26 anys i Galois als 20, en un duel. Els seus treballs, ignorats en vida, són avui la base de l'àlgebra que s'estudia en qualsevol universitat.
+
+## Practica amb els entrenadors
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per practicar la descomposició de polinomis, la regla de Ruffini, el càlcul del màxim comú divisor i del mínim comú múltiple de polinomis, amb correcció automàtica, pistes graduades, resolució pas a pas i repàs d'errors, usa el [Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html).
+:::
+
+## Errors freqüents
+
+1. **Aplicar el producte nul sense tenir un zero.** De $(x-1)(x+2)=4$ no se segueix res sobre els factors: primer cal desenvolupar, igualar a zero i tornar a factoritzar.
+2. **Divideix els dos membres per $x$.** A $x^3 = 4x$ això fa perdre la solució $x=0$. Cal factoritzar, no dividir.
+3. **Oblida els coeficients zero a Ruffini.** En $x^4-1$ els coeficients són $1,0,0,0,-1$; saltar-se els zeros invalida tota la taula.
+4. **Provar candidats fora de la llista.** Els candidats racionals són quocients d'un divisor del terme independent entre un divisor del coeficient principal; provar $x=5$ en un polinomi amb terme independent $6$ és perdre el temps.
+5. **Detenir-se en la primera arrel.** Cal seguir fins a arribar a grau $2$, i repetir amb la mateixa arrel per si és múltiple.
+6. **Confondre «arrel» amb «factor».** L'arrel és $a$; el factor és $(x-a)$. Escriure el factor com $(x+a)$ quan l'arrel és positiva, és un canvi de signe que espatlla la factorització.
+7. **Donar com a solució les arrels d'un factor irreducible.** Si el discriminant és negatiu, aquest factor no aporta cap solució real, per més que formi part de la descomposició.
+8. **Comptar malament les solucions.** Un polinomi de grau $4$ pot tenir menys de quatre solucions diferents: les multiplicitats i els factors irreductibles redueixen el compte.
+9. **Oblida el factor comú numèric en escriure la factorització.** $2x^2-8$ és $2(x-2)(x+2)$, no $(x-2)(x+2)$; l'equació té les mateixes solucions, però la factorització és incorrecta.
+10. **No verifiquis la factorització.** Multiplicar els factors i comprovar que es recupera el polinomi original detecta gairebé qualsevol error de Ruffini en uns segons.
+
+## Què has de saber fer
+
+- Sé enunciar el principi del producte nul i explicar per què només funciona amb el zero.
+- Sé passar tots els termes a un membre i ordenar el polinomi abans de començar a factoritzar.
+- Sé treure factor comú, inclosos el factor numèric i les potències de la incògnita, i identificar l'arrel $x=0$ i la seva multiplicitat.
+- Sé reconèixer i aplicar les identitats notables, especialment la diferència de quadrats i la suma i diferència de galledes.
+- Sé enunciar i usar el teorema de la resta per calcular restes sense fer la divisió.
+- Sé enunciar el teorema del factor i explicar per què buscar arrels i buscar factors són la mateixa tasca.
+- S'aplica la regla de Ruffini amb una soltesa, incloent-hi els zeros dels graus que manquen.
+- Sé llistar els candidats arran racional a partir dels divisors del terme independent i del coeficient principal.
+- Sé detectar la multiplicitat d'una arrel repetint Ruffini amb el mateix valor.
+- Sé identificar un factor quadràtic irreductible pel seu discriminant i excloure'l del conjunt solució.
+- Sé aplicar l'estratègia general completa a una equació polinòmica de grau alt i escriure la seva factorització i la seva conjunt solució.
+- Sé verificar una factorització multiplicant de nou els factors.
+- Sé explicar, en termes generals, per què existeixen fórmules fins al grau 4 i no n'hi ha a partir del grau 5, citant a Cardano, Tartaglia, Ferrari, Abel i Galois.

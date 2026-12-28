@@ -1,0 +1,275 @@
+---
+title: "Tema 3.5 Permutacions"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 5 de 9)"
+filename: 05-permutaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Permutacions ordinàries, circulars i amb repetició. Persones en un banc, testes i pilotes, taules rodones, anagrames de CASA i MATEMÀTIQUES, i blocs d'elements que van junts, amb applets manipulables."
+categories: [combinatòria, permutacions, permutacions circulars, anagrames, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La situació
+
+Les **permutacions** són el cas particular de les variacions en què **enfronten tots els elements**: $m = n$. Es tracta, senzillament, de **ordenar** un conjunt complet.
+
+$$
+P_n = V_{n,n} = \frac{n!}{(n-n)!} = \frac{n!}{0!} = n!
+$$
+
+Aquí es veu per fi la utilitat pràctica del conveni $0! = 1$: sense ell, aquesta cadena d'igualtats no tancaria.
+
+::: {.callout-note}
+## Permutacions ordinàries de $n$ elements
+
+$$
+P_n = n!
+$$
+
+Compten de quantes maneres es poden **ordenar** $n$ elements diferents, usant-los tots i sense repetir-ne cap.
+:::
+
+## Permutacions ordinàries
+
+### Exemples resolts
+
+**Persones en un banc.** De quantes maneres es poden asseure 5 persones en un banc de 5 places?
+
+$$
+P_5 = 5! = 120 .
+$$
+
+Raonament directe: 5 candidats per a la primera plaça, 4 per a la segona, 3, 2 i 1. El producte és $5!$.
+
+**Macetes en una lleixa.** Amb 6 tests diferents en una lleixa de 6 buits:
+
+$$
+P_6 = 6! = 720 .
+$$
+
+**Pilotes de color en fila.** Amb 3 pilotes de colors diferents: $P_3 = 3! = 6$, i aquí sí que es poden escriure totes: RVA, RAV, VRA, VAR, ARV, AVR.
+
+**Llibres en una prestatgeria.** Amb 7 llibres diferents: $P_7 = 7! = 5\,040$.
+
+### Amb condicions addicionals
+
+Els enunciats d'examen afegeixen gairebé sempre alguna restricció. L'estratègia general és: **fixar primer l'obligat i permutar la resta**.
+
+**Exemple A: una persona en un lloc fix.** 5 persones en un banc, però Anna s'ha d'asseure a l'extrem esquerre. La seva plaça està decidida; queden 4 persones per a 4 places:
+
+$$
+1 \cdot P_4 = 4! = 24 .
+$$
+
+**Exemple B: alternar.** 3 nois i 3 noies en fila, alternant sexes. Hi ha 2 patrons possibles (comença noi o comença noia). Dins de cada patró, els nois s'ordenen de $3!$ maneres i les noies de $3!$:
+
+$$
+2 \cdot 3! \cdot 3! = 2 \cdot 6 \cdot 6 = 72 .
+$$
+
+**Exemple C: complementari.** 5 persones en un banc de manera que Ana **no** estigui a l'extrem esquerre:
+
+$$
+P_5 - 4! = 120 - 24 = 96 .
+$$
+
+### Applet · Permutacions {.unnumbered}
+
+::: {#panel-permutaciones .applet-panel data-applet-est3="permutaciones"}
+:::
+
+## Elements que van junts: la tècnica del bloc
+
+Un tipus de problema molt freqüent: *«de quantes maneres es poden asseure $n$ persones si dues d'elles volen estar juntes?»*
+
+La tècnica és preciosa pel simple:
+
+1. **Enganxa** els elements que han d'anar junts i tràtals com **un sol bloc**. Si eren $k$ elements, ara teniu $n - k + 1$ objectes.
+2. Permuta aquests $n - k + 1$ objectes: $(n-k+1)!$ maneres.
+3. **Dins del bloc **, els $k$ elements també es poden reordenar: $k!$ maneres.
+4. Multiplica.
+
+$$
+\#(\text{junts}) = (n-k+1)! \cdot k!
+$$
+
+**Exemple.** 6 persones en fila, i dos amics concrets volen estar junts. El bloc redueix a 5 objectes:
+
+$$
+5! \cdot 2! = 120 \cdot 2 = 240 .
+$$
+
+I si la pregunta fos «de quantes maneres poden col·locar-se **sense** que aquests dos estiguin junts?», s'usa el complementari:
+
+$$
+6! - 240 = 720 - 240 = 480 .
+$$
+
+::: {.callout-tip}
+## Per què es multiplica per $k!$
+
+És l'error més habitual: enganxar el bloc i oblidar-se que el bloc té vida interior. «Ana-Berta» i «Berta-Ana» són col·locacions diferents encara que en ambdues estiguin juntes. Dibuixa el cas petit amb 3 persones i comprova-ho: sense el factor $2!$ et surten 2 i en realitat són 4.
+:::
+
+### Applet · Elements que van junts {.unnumbered}
+
+::: {#panel-bloques .applet-panel data-applet-est3="bloques"}
+:::
+
+## Permutacions circulars
+
+Quan els elements es col·loquen **al voltant d'una taula rodona** (o en un collaret, o en una ronda), no hi ha una primera posició: l'única cosa que distingeix una disposició d'una altra és **qui està al costat de qui**.
+
+Si girem tota la taula una posició, obtenim la mateixa disposició. Com hi ha $n$ girs possibles que donen la mateixa configuració, cada disposició circular s'ha comptat $n$ vegades en usar $P_n$. Per tant:
+
+::: {.callout-note}
+## Permutacions circulars de $n$ elements
+
+$$
+PC_n = \frac{P_n}{n} = \frac{n!}{n} = (n-1)!
+$$
+:::
+
+La lectura intuïtiva és encara millor: **fixa a una persona** en qualsevol cadira (aquesta elecció no aporta res nou, només trenca la simetria) i ordena a les $n-1$ restants al seu voltant. Surt de $(n-1)!$ disposicions.
+
+**Exemples.**
+
+- 5 persones en una taula rodona: $PC_5 = 4! = 24$.
+- 8 cavallers en la taula rodona: $PC_8 = 7! = 5\,040$.
+- 6 persones al voltant d'una foguera: $PC_6 = 5! = 120$.
+
+::: {.callout-important}
+## Quan és circular de veritat
+
+No n'hi ha prou que la taula sigui rodona. Si les cadires estan **numerades**, o si hi ha una posició distingida (la capçalera, el lloc amb vistes), llavors les rotacions **sí** produeixen situacions diferents i cal usar $P_n = n!$, no $(n-1)!$.
+
+Preguntat: si tothom s'aixeca i es corre una cadira a la dreta, ha canviat una cosa rellevant? Si la resposta és no, és circular.
+:::
+
+### Applet · Permutacions circulars {.unnumbered}
+
+::: {#panel-circulares .applet-panel data-applet-est3="circulares"}
+:::
+
+## Permutacions amb repetició
+
+Ara els elements que ordenem **no són tots diferents**. El cas paradigmàtic són els anagrames d'una paraula amb lletres repetides.
+
+### El raonament amb CASA
+
+`CASA` té 4 lletres, però la `A` apareix dues vegades. Si les lletres fossin totes diferents hi hauria $4! = 24$ ordenacions. No obstant això, en intercanviar entre si les dues `A` obtenim la mateixa paraula. Com les dues `A` es poden permutar de $2! = 2$ maneres i totes donen la mateixa paraula, hem comptat cada paraula **dues vegades**:
+
+$$
+\frac{4!}{2!} = \frac{24}{2} = 12 .
+$$
+
+Efectivament hi ha 12 anagrames de `CASA`: AACS, AASC, ACAS, ACSA, ASAC, ASCA, CAAS, CASA, CSAA, SAAC, SACA, SCAA.
+
+### La fórmula general
+
+::: {.callout-note}
+## Permutacions amb repetició
+
+Si s'ordenen $n$ elements dels quals hi ha $a$ iguals d'un tipus, $b$ iguals d'un altre, ..., $z$ iguals d'un altre, amb $a + b + \ldots + z = n$, el nombre d'ordenacions diferents és
+
+$$
+PR_n^{\,a,\,b,\,\ldots,\,z} = \frac{n!}{a! \cdot b! \cdot \ldots \cdot z!}
+$$
+
+També s'escriu $P(n; a, b, \ldots, z)$. Els elements que apareixen una sola vegada contribueixen amb un $1! = 1$ en el denominador i es poden ometre.
+:::
+
+### Exemples resolts
+
+**MATEMÀTIQUES.** La paraula té 11 lletres: `M` (2), `A` (3), `T` (2), `E` (1), `I` (1), `C` (1), `S` (1). Per tant
+
+$$
+PR_{11}^{\,3,2,2,1,1,1,1} = \frac{11!}{3! \cdot 2! \cdot 2!} = \frac{39\,916\,800}{6 \cdot 2 \cdot 2} = \frac{39\,916\,800}{24} = 1\,663\,200 .
+$$
+
+**Boles de colors.** Amb 5 boles, 3 vermelles i 2 blaves, indistingibles dins de cada color:
+
+$$
+PR_5^{\,3,2} = \frac{5!}{3! \cdot 2!} = \frac{120}{12} = 10 .
+$$
+
+**Banderes de franges.** Amb 11 franges, 6 vermelles i 5 blanques:
+
+$$
+PR_{11}^{\,6,5} = \frac{11!}{6! \cdot 5!} = 462 .
+$$
+
+**Paraula amb dos grups.** Amb 7 lletres, 4 iguals d'un tipus i 3 d'un altre:
+
+$$
+PR_7^{\,4,3} = \frac{5\,040}{24 \cdot 6} = 35 .
+$$
+
+**La quiniela plena.** Quantes quinielas de 14 partits tenen exactament 9 uns, 3 equis i 2 doses? És una permutació amb repetició de la seqüència de signes:
+
+$$
+PR_{14}^{\,9,3,2} = \frac{14!}{9! \cdot 3! \cdot 2!} = 20\,020 .
+$$
+
+Aquest exemple és especialment bonic perquè mostra que la mateixa quiniela es pot analitzar de dues maneres: **quants quinieles hi ha en total** ($VR_{3,14} = 3^{14}$) i ** quantes tenen una composició donada** ($PR_{14}^{9,3,2}$).
+
+::: {.callout-warning}
+## No confondre amb combinacions
+
+$PR_n^{a,b}$ amb només dos tipus coincideix numèricament amb $C_{n,a}$. No és casualitat: escollir en què $a$ posicions va el primer tipus és el mateix que ordenar la seqüència. Ho veurem en l'apartat de combinacions. Però amb **tres o més** tipus ja no hi ha tal coincidència directa i cal usar la fórmula completa.
+:::
+
+### Applet · Permutacions amb repetició {.unnumbered}
+
+::: {#panel-permutacionesRep .applet-panel data-applet-est3="permutacionesRep"}
+:::
+
+### Applet · Anagrames d'una paraula {.unnumbered}
+
+::: {#panel-anagramas .applet-panel data-applet-est3="anagramas"}
+:::
+
+## Quadre comparatiu de les permutacions
+
+| Tipus | Situació | Fórmula | Exemple |
+|:---|:---|:---:|:---|
+| Ordinàries | Ordena $n$ elements diferents en fila | $P_n = n!$ | 5 persones en un banc: $120$ |
+| Circulars | Ordena $n$ elements en cercle | $PC_n = (n-1)!$ | 5 en taula rodona: $24$ |
+| Amb repetició | Ordena $n$ elements amb grups iguals | $\dfrac{n!}{a!\,b!\,\ldots}$ | `CASA`: $12$ |
+| Amb bloc | $k$ elements han d'anar plegats | $(n-k+1)! \cdot k!$ | 6 persones, 2 juntes: $240$ |
+
+: Els quatre tipus de permutació {.ap-tbl .ap-cmb}
+
+## Exercicis proposats
+
+**1.** De quantes maneres es poden col·locar 8 llibres en una prestatgeria? I si 3 d'ells, de la mateixa col·lecció, han d'anar seguits?
+
+**2.** Calcula el nombre d'anagrames de les paraules `OSO`, `PATATA`, `ESTADISTICA` i `COMBINATORIA`.
+
+**3.** 7 amics se sentin en una taula rodona. De quantes maneres? I si dos d'ells es neguen a asseure's junts?
+
+**4.** Amb 4 boles vermelles, 3 blaves i 2 verds (indistingibles dins de cada color) posades en fila, quantes seqüències diferents hi ha?
+
+**5.** Quantes quinieles de 14 partits tenen exactament 10 uns? I exactament 10 uns i 4 equis?
+
+**6.** De quantes maneres es poden asseure 4 nois i 4 noies en fila si: a) no hi ha restriccions; b) s'alternen; c) els nois van tots junts.
+
+## Repàs ràpid
+
+- Permutació $\Leftrightarrow$ **s'ordenen tots** els elements ($m = n$).
+- $P_n = n!$; el cas $P_n = V_{n,n}$ justifica el conveni $0! = 1$.
+- Circulars: es perd el punt de partida, $PC_n = (n-1)!$.
+- Amb repetició: es divideix pel factorial de cada grup d'iguals.
+- Bloc de $k$ junts: $(n-k+1)! \cdot k!$; no oblideu el $k!$ interior.
+- «No junts» es resol gairebé sempre per complementari.

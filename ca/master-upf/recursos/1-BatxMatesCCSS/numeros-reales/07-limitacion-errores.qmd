@@ -1,0 +1,346 @@
+---
+title: "Tema 1.7 Limitació d'errors"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Nombres reals"
+filename: 07-limitacion-errores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Cota de l'error absolut i de l'error relatiu, relació entre nombre de decimals i cota, cotes en les aproximacions de pi i de les arrels, propagació de l'error en suma, resta, producte i quocient, i expressió del resultat amb la precisió adequada en dades estadístiques i econòmiques."
+categories: [nombres reals, 1 Batx, matemàtiques CCSS, errors, cotes d'error, propagació]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El problema: l'error real no es coneix
+
+En l'apartat anterior calculava l'error absolut comparant l'aproximació amb el valor exacte. Però en qualsevol situació real —una mesura amb una regla, una dada d'una enquesta, un preu— **el valor exacte és desconegut**. Si ho coneguessin, no estarien aproximant.
+
+El que sí que es pot fer sempre és **acotar** l'error: garantir que, sigui quin sigui el valor exacte, la desviació no passa de certa quantitat.
+
+::: {.callout-important}
+## Idea clau
+
+Una dada aproximada sense cota d'error és una dada incompleta. Dir «la longitud és $7{,}0$ cm» no informa igual que dir «la longitud és $7{,}0 \pm 0{,}05$ cm»: la segona expressió diu a més **quant podem fiar-nos**.
+:::
+
+## Cota de l'error absolut
+
+::: {.callout-note}
+## Cota de l'error absolut
+
+Una **cota de l'error absolut** d'una aproximació $\tilde{x}$ és qualsevol número $\varepsilon > 0$ tal que es pugui garantir
+
+$$
+E_a = |x - \tilde{x}| \leq \varepsilon .
+$$
+
+Equival a afirmar que el valor exacte està en l'interval
+
+$$
+x \in [\tilde{x} - \varepsilon,\; \tilde{x} + \varepsilon] ,
+$$
+
+el que s'escriu de forma abreujada $x = \tilde{x} \pm \varepsilon$.
+:::
+
+Reconèixeràs en aquest interval el **entorn de centre $\tilde{x}$ i radi $\varepsilon$** de l'apartat d'intervals: acotar un error i descriure un entorn són exactament el mateix.
+
+::: {.callout-note}
+## Cota segons el mètode d'aproximació
+
+Si s'ha aproximat en un ordre la unitat del qual és $u$ (desembres, $u = 0{,}1$; centèsimes, $u = 0{,}01$; centenes, $u = 100$, etc.):
+
+- per **arrodoniment**, la cota és **mitja unitat** d'aquest ordre: $\varepsilon = \dfrac{u}{2}$;
+- per **truncament**, la cota és **una unitat** sencera: $\varepsilon = u$.
+:::
+
+La raó és geomètrica: en arrodonir es tria el veí més pròxim de la malla de pas $u$, i el punt més llunyà possible és el punt mitjà, a distància $u/2$. En truncar, en canvi, sempre cau a l'extrem esquerre de la casella, i el valor exacte pot estar en qualsevol punt d'ella, fins a una distància $u$.
+
+**Exemple resolt 1.** Si $\pi \approx 3{,}1416$, arrodonit a les deumil·lèsimes, llavors
+
+$$
+E_a \leq \frac{0{,}0001}{2} = 0{,}00005 ,
+$$
+
+és a dir, mitja unitat de l'últim ordre conservat, o cosa que és el mateix, cinc cienmilésimas. S'escriu $\pi = 3{,}1416 \pm 0{,}00005$.
+
+**Exemple resolt 2.** Si $N \approx 3{,}7$, arrodonit en les dècimes, $E_a \leq 0{,}05$ i per tant $N \in [3{,}65,\ 3{,}75]$.
+
+**Exemple resolt 3.** Si $N \approx 300$ i sabem que s'ha arrodonit a les **centenes**, llavors $E_a \leq 50$ i $N \in [250,\ 350]$. Si en canvi s'hagués arrodonit a les unitats, la cota seria $0{,}5$. El mateix número escrit, dues precisions completament diferents: per això cal indicar sempre l'ordre d'aproximació.
+
+**Exemple resolt 4.** Troba una cota de l'error absolut d'aquestes aproximacions: $6{,}3$; $562$; $562{,}00$.
+
+$$
+6{,}3 \rightarrow E_a \leq 0{,}05 ; \qquad
+562 \rightarrow E_a \leq 0{,}5 ; \qquad
+562{,}00 \rightarrow E_a \leq 0{,}005 .
+$$
+
+Encara que $562$ i $562{,}00$ valguin el mateix, no diuen el mateix: els zeros escrits afirmen que la mesura arriba fins a les centèsimes.
+
+## Relació entre el nombre de decimals i la cota
+
+Cada decimal que es conserva **divideix la cota entre deu**:
+
+| Decimals conservats | Cota amb arrodoniment | Cota amb truncament |
+|---|---|---|
+| $0$ | $0{,}5$ | $1$ |
+| $1$ | $0{,}05$ | $0{,}1$ |
+| $2$ | $0{,}005$ | $0{,}01$ |
+| $3$ | $0{,}0005$ | $0{,}001$ |
+| $4$ | $0{,}00005$ | $0{,}0001$ |
+| $d$ | $\dfrac{10^{-d}}{2}$ | $10^{-d}$ |
+
+::: {.callout-tip}
+## De la banda contrària: quants decimals necessito
+
+Si us exigeixen que l'error no passi de $\varepsilon$, n'hi ha prou amb conservar $d$ decimals, on $d$ és el menor sencer que compleix
+
+$$
+\frac{10^{-d}}{2} \leq \varepsilon .
+$$
+
+Per exemple, per garantir un error menor que una mil·lèsima cal $3$ decimals arrodonint ($0{,}0005 \leq 0{,}001$), però $4$ si es trunca.
+:::
+
+## Cota de l'error relatiu
+
+::: {.callout-note}
+## Cota de l'error relatiu
+
+$$
+E_r = \frac{E_a}{|x|} \leq \frac{\varepsilon}{|\tilde{x}|} .
+$$
+
+Com el valor exacte es desconeix, es divideix per l'aproximació: la diferència entre ambdós denominadors és menyspreable enfront de la pròpia cota.
+:::
+
+**Exemple resolt 5.** Per a $\pi \approx 3{,}14$ (arrodoniment en les centèsimes):
+
+$$
+E_a \leq 0{,}005 , \qquad
+E_r \leq \frac{0{,}005}{3{,}14} \approx 0{,}00159 \longrightarrow 0{,}159\,\% .
+$$
+
+**Exemple resolt 6.** Per a $\pi \approx 3{,}1416$:
+
+$$
+E_a \leq 0{,}00005 , \qquad
+E_r \leq \frac{0{,}00005}{3{,}1416} \approx 0{,}0000159 \longrightarrow 0{,}0016\,\% .
+$$
+
+Dos decimals més han dividit la cota relativa per cent.
+
+**Exemple resolt 7 (arrels).** Si es pren $\sqrt{2} \approx 1{,}41$ **truncant** a les centèsimes, la cota és $0{,}01$, no $0{,}005$:
+
+$$
+E_a \leq 0{,}01 , \qquad
+E_r \leq \frac{0{,}01}{1{,}41} \approx 0{,}0071 \longrightarrow 0{,}71\,\% ,
+$$
+
+i el valor exacte està garantit en $[1{,}41,\ 1{,}42)$. Amb l'arrodoniment $\sqrt{2} \approx 1{,}41$ la cota seria la meitat i l'interval $[1{,}405,\ 1{,}415]$. Com $\sqrt{2} = 1{,}41421356\ldots$, ambdues afirmacions són certes, però la de l'arrodoniment és més informativa.
+
+::: {.callout-caution}
+## Compara les precisions
+
+Dues mesures amb cotes absolutes molt diferents poden tenir precisions semblants, i a l'inrevés. Una longitud de $7{,}4$ cm amb cota $0{,}05$ cm té cota relativa $0{,}68\,\%$; una massa de $970$ g amb cota $5$ g té cota relativa $0{,}52\,\%$. La segona mesura és proporcionalment **més precisa**, encara que la seva cota absoluta sigui cent vegades major.
+:::
+
+### Applet · Cota de l'error absolut i de l'error relatiu {.unnumbered}
+
+::: {#panel-cotas .applet-panel data-applet-re="cotas"}
+:::
+
+## Propagació d'errors en operar
+
+Les dades aproximades s'utilitzen per a calcular altres coses, i els errors **viatgen** amb ells. Convé saber com.
+
+### Suma i resta
+
+Si $a$ té cota $\varepsilon_a$ i $b$ té cota $\varepsilon_b$, llavors $a + b$ està entre $(a - \varepsilon_a) + (b - \varepsilon_b)$ i $(a + \varepsilon_a) + (b + \varepsilon_b)$, després
+
+$$
+\varepsilon_{a+b} \leq \varepsilon_a + \varepsilon_b .
+$$
+
+Amb la resta ocorre el mateix, perquè el pitjor cas es dóna quan una dada falla per excés i l'altre per defecte:
+
+$$
+\varepsilon_{a-b} \leq \varepsilon_a + \varepsilon_b .
+$$
+
+::: {.callout-note}
+## Regla de la suma i la resta
+
+**En cada suma o resta, les cotes d'error absolut se sumen.** Per tant, encadenar moltes sumes i restes pot fer créixer l'error perillosament.
+:::
+
+**Exemple resolt 8.** Una balança comet un error menor o igual que $50$ g. Es preparen $5$ paquets de mig quilo i s'ajunten en un lot. Cada paquet pesa entre $450$ g i $550$ g, de manera que el lot pesa entre $2\,250$ g i $2\,750$ g:
+
+$$
+\varepsilon_{\text{lot}} \leq 5 \cdot 50 = 250 \ \text{g},
+\qquad
+\text{lot} = 2\,500 \pm 250 \ \text{g}.
+$$
+
+La cota relativa segueix sent el $10\,\%$, la mateixa que la d'un paquet: en sumar quantitats de la mateixa grandària i la mateixa precisió relativa, la precisió relativa es manté.
+
+::: {.callout-warning}
+## Restar quantitats semblants és perillós
+
+Si dues poblacions es coneixen amb cota $50\,000$ i valen $47\,600\,000$ i $46\,700\,000$, la diferència és $900\,000 \pm 100\,000$: la cota absoluta tot just ha canviat, però la **cota relativa s'ha disparat** del $0{,}1\,\%$ al $11\,\%$. Aquest fenomen, la cancel·lació, és la causa més habitual de conclusions falses en comparar dades aproximades semblances.
+:::
+
+### Producte i quocient
+
+Aquí el que se suma són els **errors relatius**:
+
+$$
+\varepsilon_{r,\,ab} \leq \varepsilon_{ra} + \varepsilon_{rb} ,
+\qquad
+\varepsilon_{r,\,a/b} \leq \varepsilon_{ra} + \varepsilon_{rb} .
+$$
+
+En termes de cotes absolutes, per al producte:
+
+$$
+\varepsilon_{ab} \leq |a|\,\varepsilon_b + |b|\,\varepsilon_a + \varepsilon_a \varepsilon_b ,
+$$
+
+on l'últim terme sol ser menyspreable enfront dels dos primers.
+
+::: {.callout-note}
+## Regla del producte i del quocient
+
+**En multiplicar o dividir, les cotes d'error relatiu se sumen.** En conseqüència, en elevar al quadrat la cota relativa es **duplica**, i en elevar al cub es **triplica**.
+:::
+
+**Exemple resolt 9 (l'àrea d'un cercle).** Es mesura el radi d'una circumferència amb una regla mil·limetrada i surt $r = 7{,}0$ cm, amb cota $\varepsilon_r = 0{,}05$ cm. Es vol l'àrea $A = \pi r^{2}$.
+
+El radi està entre $6{,}95$ i $7{,}05$, de manera que l'àrea està entre
+
+$$
+\pi \cdot 6{,}95^{2} \approx 151{,}7 \quad \text{i} \quad \pi \cdot 7{,}05^{2} \approx 156{,}1 .
+$$
+
+L'amplitud de l'interval és $4{,}4$ i la meitat, $2{,}2$, és la cota de l'error absolut. Per tant
+
+$$
+A = 153{,}9 \pm 2{,}2 \ \text{cm}^{2} .
+$$
+
+Comparant precisions relatives:
+
+$$
+r: \ E_r \leq \frac{0{,}05}{7} \approx 0{,}71\,\% ,
+\qquad
+A: \ E_r \leq \frac{2{,}2}{153{,}9} \approx 1{,}43\,\% .
+$$
+
+La cota relativa s'ha **duplicat**, exactament el que prediu la regla en elevar al quadrat. **S'ha perdut precisió en operar.**
+
+**Exemple resolt 10 (renda per càpita).** El PIB d'una comunitat és $1\,460\,000 \pm 5\,000$ milers d'euros i la seva població és $47{,}6 \pm 0{,}05$ (en unitats de deu mil habitants). Les cotes relatives
+
+$$
+\frac{5\,000}{1\,460\,000} \approx 0{,}34\,\% ,
+\qquad
+\frac{0{,}05}{47{,}6} \approx 0{,}11\,\% ,
+$$
+
+de manera que el quocient té cota relativa $\leq 0{,}45\,\%$. Com el quocient val uns $30\,672$, la cota absoluta és $0{,}0045 \cdot 30\,672 \approx 138$, i el resultat s'expressa com $30\,672 \pm 138$, o millor encara, arrodonit amb sensatesa: **uns $30\,700$ euros per habitant**.
+
+### Applet · Propagació d'errors en operar {.unnumbered}
+
+::: {#panel-propagacion .applet-panel data-applet-re="propagacion"}
+:::
+
+## Expressar el resultat amb la precisió adequada
+
+::: {.callout-tip}
+## Criteri pràctic
+
+1. Calcula el resultat i la seva cota d'error.
+2. Arrodoneix la **cota** a una o dues xifres significatives.
+3. Arrodoneix el **resultat** al mateix ordre que la cota.
+4. Escriu el resultat en la forma valor $\pm$ cota, indicant les unitats.
+:::
+
+No té cap sentit escriure $A = 153{,}93804\ldots \pm 2{,}2$: si la cota està en les dècimes, totes les xifres posteriors són soroll. El correcte és $A = 153{,}9 \pm 2{,}2\ \text{cm}^{2}$.
+
+::: {.callout-important}
+## Regla d'or de les xifres significatives en operar
+
+- En sumes i restes, el resultat té tants **decimals** com la dada amb menys decimals.
+- En productes i quocients, el resultat té tantes **xifres significatives** com la dada amb menys xifres significatives.
+:::
+
+**Exemple resolt 11.** $12{,}4 + 3{,}671 = 16{,}071 \approx 16{,}1$, perquè $12{,}4$ només té un decimal.
+
+**Exemple resolt 12.** $2{,}5 \cdot 3{,}14159 = 7{,}853975 \approx 7{,}9$, perquè $2{,}5$ només té dues xifres significatives.
+
+### Applet · Error absolut i error relatiu {.unnumbered}
+
+::: {#panel-errores .applet-panel data-applet-re="errores"}
+:::
+
+## Aplicació a dades estadístiques i econòmiques
+
+Les dades amb les quals treballaràs en estadística vénen gairebé sempre acompanyats d'una cota:
+
+- Les enquestes publiquen un **marge d'error**: «$\pm 2{,}8$ punts percentuals, amb un nivell de confiança del $95\,\%$». Aquest marge és exactament una cota d'error, encara que probabilística.
+- Els índexs econòmics es publiquen arrodonits: un IPC del $3{,}1\,\%$ significa $3{,}1 \pm 0{,}05$.
+- Les recomptes de població són estimacions: la xifra $47\,615\,034$ transmet una falsa exactitud, quan la cota real és de desenes de milers.
+
+::: {.callout-caution}
+## Pensament crític
+
+Si una enquesta dóna al partit A un $31\,\%$ i al partit B un $29\,\%$, ambdós amb marge $\pm 2{,}8$ punts, la diferència real està entre $-3{,}6$ i $+7{,}6$ punts: **l'empat tècnic entra dins del possible**. Titular «A avança a B» és anar més enllà del que les dades permeten. Comparar la diferència amb la suma de les cotes és la manera matemàtica de detectar aquest abús.
+:::
+
+**Exemple resolt 13 (variació interanual).** L'aturada registrada passa de $2\,785\,400$ a $2\,781\,100$ persones, cada dada amb cota $\pm 5\,000$. La variació és
+
+$$
+-4\,300 \pm 10\,000 ,
+$$
+
+així que la disminució **no és significativa**: la cota de l'error de la resta és major que la pròpia diferència. Amb aquestes dades no es pot afirmar que l'atur hagi baixat.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a practicar aquest apartat amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa la [Calculadora de Notació Científica](../../calculadora_notacion_cientifica.html).
+:::
+
+## Errors freqüents
+
+1. Confondre l'error real amb la cota: la cota és una garantia, no una mesura de la fallada comesa.
+2. Utilitzar mitja unitat com a cota quan l'aproximació és per truncament; en aquest cas la cota és una unitat sencera.
+3. Oblida l'ordre d'aproximació en acotar sencers acabats en zeros: $300$ arrodonit en centenes té cota $50$, no $0{,}5$.
+4. Escriure el resultat amb més xifres de les que la cota permet, com $153{,}93804 \pm 2{,}2$.
+5. Resta les cotes en restar quantitats: les cotes **sempre se sumen**, també a la resta.
+6. Sumar cotes absolutes en un producte: en el producte el que se suma són les cotes **relatives**.
+7. Suposar que en elevar al quadrat la precisió es manté: la cota relativa es duplica.
+8. Donar per bona una diferència menor que la cota de l'error i treure'n conclusions.
+9. Arrodoneix la cota cap avall: la cota sempre s'arrodoneix **cap amunt**, per a continuar sent una garantia.
+10. Encadena operacions amb dades ja arrodonides en lloc d'arrossegar xifres extra i arrodonir només al final.
+
+## Què has de saber fer
+
+- Calcula la cota de l'error absolut d'una aproximació conegut l'ordre i el mètode (arrodoniment o truncament).
+- Escriure l'interval $[\tilde{x} - \varepsilon,\ \tilde{x} + \varepsilon]$ i l'expressió abreujada $\tilde{x} \pm \varepsilon$.
+- Relacionar el nombre de decimals conservats amb la cota, en els dos sentits: dels decimals a la cota i de la cota exigida als decimals necessaris.
+- Calcular la cota de l'error relatiu i expressar-la en percentatge.
+- Acotar l'error d'aproximacions de $\pi$, d'arrels i de fraccions amb diferents nombres decimals.
+- Aplicar les regles de propagació en suma, resta, producte i quocient, i reconèixer quan es perd precisió.
+- Detectar el perill de restar quantitats semblants.
+- Expressar un resultat amb la precisió adequada, coherent amb la seva cota d'error i amb les xifres significatives de les dades.
+- Interpretar marges d'error d'enquestes i dades econòmiques, i decidir si una diferència observada és significativa.

@@ -1,0 +1,270 @@
+---
+title: "Tema 5.2 Funcions polinòmiques i interpolació"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Funcions (Part 2 de 4)"
+filename: 02-polinomicas-lineal-cuadratica-interpolacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Segona part del tema de funcions de 1r de Batxillerat de Matemàtiques Aplicades a les Ciències Socials, dedicada a les funcions polinòmiques, la funció afí i lineal, la funció quadràtica i la interpolació lineal i quadràtica"
+categories: [funcions, polinòmiques, afí, quadràtica, interpolació, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Funcions polinòmiques
+
+Una funció polinòmica és aquella l'expressió analítica de la qual és un polinomi:
+
+$$
+f(x)=a_{n}x^{n}+a_{n-1}x^{n-1}+\ldots+a_{1}x+a_{0}.
+$$
+
+El seu domini és **sempre** tot $\mathbb{R}$, perquè un polinomi es pot avaluar en qualsevol nombre real. No hi ha denominadors, ni arrels, ni logaritmes que imposin condicions.
+
+### El que diu el
+
+| Grau | Nom | Gràfica |
+|---|---|---|
+| $0$ | Constant | Recta horitzontal |
+| $1$ | Afí o lineal | Recta |
+| $2$ | Quadràtica | Paràbola |
+| $3$ | Cúbica | Corba amb fins a dos canvis de direcció |
+
+Dues observacions útils. El nombre de talls amb l'eix horitzontal **mai supera el grau**, perquè aquests talls són les arrels del polinomi. I el tall amb l'eix vertical és sempre el terme independent, perquè $f(0)=a_{0}$.
+
+<div data-applet-fn="polinomica"></div>
+
+::: {.callout-tip title="Activitat guiada amb l'applet de polinòmiques"}
+1. Amb $a=1$, $b=0$, $c=-3$, $d=0$ obtindreu $x^{3}-3x$. Compte els talls amb l'eix horitzontal i compari'l amb el grau.
+2. Pon $a=0$: la funció baixa a grau dos. Pon també $b=0$: baixa a un grau. Observa com canvia el nombre màxim de talls.
+3. Mou només $d$. La gràfica es desplaça verticalment sense canviar de forma. Desa aquesta idea per a les transformacions.
+4. Compara les branques d'un polinomi de grau tres amb les d'un de grau dos. En grau senar surten en direccions oposades.
+:::
+
+## Funció afí i funció lineal
+
+Les funcions polinòmiques de primer grau s'anomenen **afines** i són del tipus
+
+$$
+f(x)=mx+n.
+$$
+
+El seu gràfic és una recta de pendent $m$ que passa pel punt $(0,n)$. El número $n$ s'anomena **ordenada a l'origen**.
+
+### Casos particulars
+
+- Si $m=0$, la funció $f(x)=n$ s'anomena **constant**, i el seu gràfic és una recta paral·lela a l'eix horitzontal.
+- Si $n=0$, la funció $f(x)=mx$ s'anomena **lineal**, i el seu gràfic passa per l'origen. És la funció de proporcionalitat directa.
+- Si $m\neq0$ i $n\neq0$, la recta és creixent quan $m>0$ i decreixent quan $m<0$.
+
+::: {.callout-note title="Què és exactament el pendent"}
+La pendent és la variació de $y$ quan $x$ augmenta **una** unitat:
+
+$$
+m=\frac{\Delta y}{\Delta x}=\frac{y_{2}-y_{1}}{x_{2}-x_{1}}.
+$$
+
+I està lligada a la trigonometria: $m=\tan\alpha$, on $\alpha$ és l'angle que la recta forma amb l'eix horitzontal. Per tant $\alpha=\arctan m$.
+:::
+
+### Exemple de càlcul
+
+Per a $y=3x-1$, donem dos valors. Amb $x=0$ obtenim $y=-1$, després passa per $(0,-1)$. Amb $x=1$ obtenim $y=2$, després passa per $(1,2)$. El pendent és
+
+$$
+m=\frac{2-(-1)}{1-0}=3,
+$$
+
+que coincideix amb el coeficient de $x$, com havia de ser. L'angle amb l'eix horitzontal és $\arctan 3\approx 71{,}57^{\circ}$.
+
+<div data-applet-fn="afin"></div>
+
+::: {.callout-tip title="Activitat guiada amb l'applet de la funció afí"}
+1. Reprodueix $y=3x-1$ i verifica el pendent, el tall amb l'eix vertical i l'angle.
+2. Pon $m=0$ i $n=2$. Quin tipus de funció és? Compte a l'eix horitzontal?
+3. Pon $n=0$ i mou $m$. Totes les rectes passen pel mateix punt: quin?
+4. Cerca la recta que passa per $(0,4)$ i talla l'eix horitzontal a $x=2$.
+5. Compara $m=2$ amb $m=-2$. L'angle canvia de signe: interprétalo.
+:::
+
+<div data-applet-fn="rectados"></div>
+
+::: {.callout-tip title="Activitat guiada amb la recta per dos punts"}
+1. Amb $(0,-1)$ i $(1,2)$ recupera $y=3x-1$.
+2. Amb $(-1,0)$ i $(0,2)$ proveeix la recta i comprova que el seu angle és $\arctan 2\approx 63{,}43^{\circ}$.
+3. Pon els dos punts amb la mateixa abscisa. Llegeix l'avís: la recta seria vertical i no és una funció.
+4. Pon els dos punts amb la mateixa ordenada. La pendent val zero: funció constant.
+5. Calcula la distància entre $(3,6)$ i $(2,9)$ i comprova que val $\sqrt{10}$.
+:::
+
+## Funció quadràtica
+
+Les funcions polinòmiques de segon grau s'anomenen **quadràtiques**:
+
+$$
+f(x)=ax^{2}+bx+c,\qquad a\neq 0.
+$$
+
+El vostre gràfic és una **paràbola**, i el seu domini és $\mathbb{R}$.
+
+### Elements que cal saber localitzar
+
+El **vèrtice** té abscisa
+
+$$
+x_{V}=-\frac{b}{2a},
+$$
+
+i la seva ordenada s'obté substituint, o bé amb la fórmula
+
+$$
+y_{V}=-\frac{b^{2}-4ac}{4a}.
+$$
+
+A més:
+
+- Si $a>0$, el vèrtex és un **mínim** i les branques obren cap amunt.
+- Si $a<0$, el vèrtex és un **màxim** i les branques obren cap avall.
+- Com més gran és $|a|$, més tancades són les branques.
+- La recta vertical $x=x_{V}$ és el **eix de simetria** de la paràbola.
+- El recorregut és $[y_{V},+\infty)$ si $a>0$, i $(-\infty,y_{V}]$ si $a<0$.
+
+### Exemple de càlcul
+
+Representem $f(x)=-x^{2}+4x-1$.
+
+$$
+x_{V}=-\frac{4}{2\cdot(-1)}=2,\qquad y_{V}=f(2)=-4+8-1=3.
+$$
+
+El vèrtex és $V(2,3)$ i, com $a=-1<0$, es tracta d'un **màxim**. Construint una taula de valors al voltant del vèrtex es dibuixa la paràbola amb precisió.
+
+### Forma canònica
+
+Tota paràbola es pot escriure com a
+
+$$
+f(x)=a\left(x-h\right)^{2}+k,
+$$
+
+on $(h,k)$ és **directament** el vèrtex. Aquesta escriptura estalvia càlculs i anticipa l'apartat de transformacions: $h$ trasllada en horitzontal i $k$ en vertical.
+
+<div data-applet-fn="cuadratica"></div>
+
+::: {.callout-tip title="Activitat guiada amb la funció quadràtica"}
+1. Reprodueix $f(x)=-x^{2}+4x-1$ i comprova el vèrtex $V(2,3)$ i que és un màxim.
+2. Mantén $b$ i $c$ i canvia $a$ de $-1$ a $1$. El vèrtex passa de màxim a mínim. Es mou també de lloc?
+3. Proveu $a=1$, $b=-1$, $c=-2$, que és $x^{2}-x-2$. Localitza els dos talls amb l'eix horitzontal.
+4. Cerca coeficients perquè la paràbola no talli l'eix horitzontal. Comprova el signe del discriminant.
+5. Augmenta $|a|$ mantenint el vèrtex i observa com es tanquen les branques.
+6. Representa alhora, mentalment, $f(x)=3x-1$ i $g(x)=5x+4$ i troba el seu punt de tall. Després comprova-ho resolent el sistema.
+:::
+
+<div data-applet-fn="canonica"></div>
+
+::: {.callout-tip title="Activitat guiada amb la forma canònica"}
+1. Amb $a=1$, $h=2$, $k=-3$, desenvolupa a mà l'expressió i compareu-la amb la qual mostra l'applet.
+2. Mou $h$ i $k$ sense tocar $a$. La forma no canvia: només es trasllada.
+3. Cerca els valors de $h$ i $k$ que fan que la paràbola sigui tangent a l'eix horitzontal.
+4. Escriu $x^{2}-6x+5$ en forma canònica completant quadrats i verifica amb l'applet.
+:::
+
+## Interpolació i extrapolació
+
+Fins ara coneixíem la fórmula de la funció. Però moltes vegades només tenim **dades**, i necessitem estimar valors intermedis.
+
+::: {.callout-note title="Definició"}
+La **interpolació** permet conèixer de manera aproximada valors intermedis que pren una funció desconeguda a partir de dades conegudes. Quan el valor cercat queda **fora** de l'interval conegut, però molt proper, es parla de **extrapolació**.
+:::
+
+### Interpolació lineal
+
+Si coneixem dos punts $(x_{0},y_{0})$ i $(x_{1},y_{1})$ d'una funció l'expressió de la qual desconeixem, per a $x\in[x_{0},x_{1}]$ estimem
+
+$$
+f(x)=y_{0}+\frac{y_{1}-y_{0}}{x_{1}-x_{0}}\left(x-x_{0}\right).
+$$
+
+És simplement la recta que passa pels dos punts coneguts.
+
+**Exemple de càlcul.** La població espanyola en milers d'habitants va ser de $18\,617$ el 1900 i de $21\,389$ el 1920. Estimem la de 1910:
+
+$$
+f(1910)=18\,617+\frac{21\,389-18\,617}{1920-1900}\left(1910-1900\right)=20\,003,
+$$
+
+és a dir uns $20\,003\,000$ habitants.
+
+::: {.callout-important title="La fiabilitat depèn de la distància"}
+En la interpolació lineal es compleixen dues coses: es desconeix l'expressió analítica de la funció, i **com més propers estiguin $x_{0}$ i $x_{1}$, menor és l'error** de suposar que la funció és una recta en aquest tram.
+:::
+
+### Interpolació quadràtica
+
+Si coneixem **tres** punts no alineats, podem ajustar una paràbola $f(x)=ax^{2}+bx+c$ imposant que passi pels tres. Això obliga a resoldre un sistema de tres equacions amb tres incògnites, exactament el que s'aprèn amb el mètode de Gauss.
+
+**Exemple de càlcul.** Amb les dades de població de 1900, 1920 i 1940, el sistema és
+
+$$
+\left\{
+\begin{array}{l}
+18\,617=a\cdot 1900^{2}+b\cdot 1900+c\\
+21\,389=a\cdot 1920^{2}+b\cdot 1920+c\\
+26\,014=a\cdot 1940^{2}+b\cdot 1940+c
+\end{array}
+\right.
+$$
+
+Resolent-lo i avaluant el 1910 s'obté una estimació d'uns $20\,679$ milers d'habitants, una mica diferent de la que donava la interpolació lineal.
+
+::: {.callout-caution title="Pensament crític"}
+Els dos mètodes donen resultats diferents per al mateix any: $20\,003$ enfront de $20\,679$. Quin és millor? No hi ha cap resposta automàtica. La paràbola usa més informació, però també suposa una forma concreta de creixement. Amb dades gairebé lineals, la recta és més prudent. Interpolar sempre és **modelitza**, i modelitza sempre és decidir.
+:::
+
+### Extrapolació
+
+Amb les dades de població de 2019, 2020 i 2021 es pot estimar la de 2022 perllongant la recta de l'últim tram. La tècnica és idèntica; el que canvia és la confiança: fora de l'interval conegut no hi ha res que garanteixi que la tendència continuï.
+
+<div data-applet-fn="interlineal"></div>
+
+::: {.callout-tip title="Activitat guiada amb la interpolació lineal"}
+1. Reprodueix l'exemple de 1910 i comprova el valor $20\,003$.
+2. Estima la població de 1970 a partir de les dades de 1960, que eren $30\,583$, i de 1981, que eren $37\,743$. Heu de sortir uns $33\,993$ milers.
+3. Estima $\sqrt{10}$ prenent $(9,3)$ i $(16,4)$. Compara amb el valor real i calcula l'error.
+4. Repeteix l'estimació de $\sqrt{10}$ amb $(9,3)$ i $(11,\sqrt{11})$. Millora el resultat? Relacióal amb la distància entre els punts.
+5. Demana un valor fora de l'interval i observa l'avís d'extrapolació.
+:::
+
+<div data-applet-fn="intercuadratica"></div>
+
+::: {.callout-tip title="Activitat guiada amb la interpolació quadràtica"}
+1. Amb els beneficis $(2017,12315)$, $(2019,16240)$ i $(2021,23230)$, estima 2018.
+2. Compara aquest resultat amb la interpolació lineal entre 2017 i 2019. Quin és major? Per què?
+3. Comprova que la paràbola passa exactament pels tres punts donats. L'applet el verifica.
+4. Pon tres punts alineats i observa què ocorre amb el coeficient $a$.
+5. Repte: estima $\sqrt{10}$ amb tres punts, $(4,2)$, $(9,3)$ i $(16,4)$, i compara amb la interpolació lineal.
+:::
+
+## Errors freqüents en aquesta part
+
+1. Creure que una funció polinòmica pot tenir punts exclosos del domini.
+2. Confondre funció lineal amb funció afí: la lineal passa per l'origen.
+3. Calcular el vèrtex com a $x=\dfrac{b}{2a}$, oblidant el signe menys.
+4. Donar el recorregut d'una paràbola com a $\mathbb{R}$.
+5. Interpretar el pendent com el valor de $y$, en lloc de com la seva variació.
+6. En la forma canònica, llegir el vèrtex com a $(-h,k)$.
+7. Interpolar amb punts que no tanquen el valor buscat, sense advertir que s'està extrapolant.
+8. Presentar una estimació interpolada com si fos una dada exacta.
+
+## Continua el tema
+
+La pàgina següent aborda les funcions **racionals, amb radicals, la funció inversa, les definides a trossos i el valor absolut**, on el domini deixa de ser tot $\mathbb{R}$ i apareixen les asímptotes.

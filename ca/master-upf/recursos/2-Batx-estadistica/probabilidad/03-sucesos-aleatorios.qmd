@@ -1,0 +1,592 @@
+---
+title: "Tema 4.3 Successos aleatoris. Tipus"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 03-sucesos-aleatorios
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició de succés com a subconjunt de l'espai mostral, els cinc tipus fonamentals, diagrames de Venn, relacions de compatibilitat, complementarietat i inclusió, l'espai de successos i la fórmula 2 elevat a n, el parany del succés elemental, la taula de traducció del llenguatge natural al de conjunts, pensament crític i activitats amb solució."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Successos aleatoris. Tipus
+
+En l'apartat anterior vam aprendre a construir l'espai mostral $E$, el conjunt de tots els resultats possibles. Però en l'exercici **gairebé mai preguntem per un resultat aïllat**. Preguntem per coses com:
+
+- «que surti parell»,
+- «que surti almenys una cara»,
+- «que la peça sigui defectuosa»,
+- «que la carta sigui una figura».
+
+Totes aquestes preguntes tenen alguna cosa en comú: **agrupen diversos resultats**. Posar-li nom i estructura matemàtica a aquestes agrupacions és el contingut d'aquest apartat.
+
+::: {.callout-important}
+## Succes
+
+Donat l'espai mostral $E$ d'un experiment aleatori, s'anomena **succès** a qualsevol **subconjunt** de $E$, és a dir, a cadascun dels possibles resultats o **agrupacions de resultats** de l'experiment. En notació de conjunts:
+
+$$
+A \subseteq E .
+$$
+
+Es diu que l'esdeveniment $A$ **es verifica** (o ha ocorregut) quan el resultat $x$ obtingut en realitzar l'experiment compleix que «$x$ pertany a $A$»:
+
+$$
+x \in A .
+$$
+:::
+
+I aquesta és la idea central de l'apartat, així que convé dir-la de la forma més curta possible:
+
+::: {.callout-warning}
+## Un resultat és un element de $E$; un esdeveniment és un subconjunt de $E$
+
+Confon $3$ amb $\{3\}$ sembla una pedanteria de notació, però és **exactament l'arrel** de la majoria dels errors del tema.
+
+- $3 \in E$: el $3$ és un **resultat**, un element de l'espai mostral.
+- $\{3\} \subseteq E$: «sortir un tres» és un **succès**, un subconjunt d'un sol element.
+
+Els símbols correctes són $\in$ per a elements i $\subseteq$ (o $\subset$) per a conjunts. Escriure $3 \subseteq E$ o $\{3\} \in E$ és incorrecte, i quan comencem a unir i intersecar successos aquesta confusió farà que les operacions deixin de tenir sentit.
+:::
+
+### Els cinc tipus fonamentals
+
+Sigui $E$ l'espai mostral d'un experiment aleatori. Es defineixen els següents subconjunts de $E$:
+
+| Mena de succés | Definició | Notació | Exemple (llança un dau) |
+|:---|:---|:---|:---|
+| Elemental | Format per un sol element de $E$ | $\{x\} \subseteq E$ | $\{4\}$ = «sortir un 4» |
+| Compost | Format per dos o més successos elementals | $A \subseteq E$, $\operatorname{card}(A) \geq 2$ | $\{2, 4, 6\}$ = «sortir parell» |
+| Assegurança | Ocorre sempre; coincideix amb $E$ | $E$ | $\{1,2,3,4,5,6\}$ = «sortir menor que 7» |
+| Impossible | No ocorre mai; és el conjunt buit | $\varnothing$ | $\varnothing$ = «sortir un 9» |
+| Contrari o complementari | Tots els elements de $E$ que no són a $A$ | $\overline{A} = E - A$ | Si $A = \{1, 5\}$, $\overline{A} = \{2,3,4,6\}$ |
+
+: Els cinc tipus fonamentals de succés {#tbl-tipos-suceso}
+
+Fórmules associades al succés contrari, les quatre imprescindibles:
+
+$$
+\overline{A} = E - A , \qquad \overline{\overline{A}} = A , \qquad A \cup \overline{A} = E , \qquad A \cap \overline{A} = \varnothing .
+$$
+
+Les dues últimes es llegeixen en paraules així: **un esdeveniment i el seu contrari cobreixen tot l'espai mostral i no se solapen en res**. Aquesta parella de propietats és la que farà funcionar el teorema de la probabilitat total més endavant en el tema, així que no les tractis com a adorn.
+
+::: {.callout-note}
+## Quatre notacions per al mateix
+
+El succés contrari apareix en la bibliografia de quatre formes diferents, i convé que reconeguis totes:
+
+$$
+\overline{A} = A^{c} = A' = E - A .
+$$
+
+També l'espai mostral es denota $E$ en els llibres de batxillerat i $\Omega$ en textos universitaris. Aquí usem $\overline{A}$ i $E$ per coherència amb la resta del curs, però si en un examen o en un llibre ves $A^c$ o $\Omega$, ja saps que és el mateix.
+:::
+
+::: {.callout-tip}
+## Com classificar en tres segons
+
+El tipus d'un esdeveniment depèn **només de quants elements té** el seu conjunt:
+
+- $0$ elements $\longrightarrow$ impossible.
+- $1$ element $\longrightarrow$ elemental.
+- $2$ o més $\longrightarrow$ compost.
+- Tots els de $E$ $\longrightarrow$ segur (i també compost, si $|E| \geq 2$).
+
+Per tant: **tradueix primer la frase a un conjunt, compta després**. Mai classifiquis llegint l'enunciat.
+:::
+
+### Applet · Tipus d'esdeveniment {.unnumbered}
+
+Escriu esdeveniments sobre un espai mostral i observa com es classifiquen automàticament. Fixa't en els casos en què un mateix esdeveniment rep **dues etiquetes alhora** (compost i segur, per exemple): això no és una fallada de l'applet, és que les dues classificacions responen a criteris diferents.
+
+::: {#panel-tipos-suceso .applet-panel data-applet-est4="tiposSuceso"}
+:::
+
+### Diagrames de Venn dels tipus
+
+El rectangle representa **sempre** $E$. Aquestes quatre imatges són les que han de quedar-te gravades, perquè a partir de l'apartat següent totes les operacions amb successos es raonaran sobre elles:
+
+1. **Un succés i el seu contrari.** El cercle $A$ i tot el que en queda fora dins del rectangle. Entre els dos omplen el rectangle i no es trepitgen.
+2. **Successos incompatibles (disjunts).** Dos cercles separats, sense cap punt en comú.
+3. **Successos compatibles.** Dos cercles que se solapen: la zona comuna és la intersecció.
+4. **Inclusió de successos.** Un cercle petit dins d'un altre més gran.
+
+::: {.callout-note}
+## Com llegir un diagrama de Venn sense equivocar-se
+
+- El **rectangle** és $E$: tot el que podeu passar. Res existeix fora del rectangle.
+- Cada **regió** és un esdeveniment, i els **punts** dins de les regions són els resultats.
+- «Fora de $A$» sempre significa «dins del rectangle però fora del cercle», mai «fora del dibuix».
+
+Quan dubtes d'una expressió amb esdeveniments, dibuixa el diagrama i **pinta**. És més ràpid i més fiable que intentar recordar una fórmula.
+:::
+
+### Applet · Diagrames de Venn dels tipus {.unnumbered}
+
+Canvia el tipus de relació entre els esdeveniments i observa com es mouen els cercles. Para esment al pas de compatibles a incompatibles: l'única cosa que canvia és si la regió de solap conté algun resultat o està buida.
+
+::: {#panel-venn-tipos .applet-panel data-applet-est4="vennTipos"}
+:::
+
+### Relacions entre successos
+
+Ja sabem classificar un succés aïllat. Ara cal classificar **parelles** de successos, i hi ha tres relacions que apareixen constantment en els enunciats.
+
+#### Successos incompatibles i compatibles
+
+Si la intersecció de dos esdeveniments és l'esdeveniment impossible, és a dir, $A \cap B = \varnothing$, es diu que són **incompatibles** (o **disjunts**). En cas contrari es diu que són **compatibles**:
+
+$$
+A \cap B = \varnothing \;\Longrightarrow\; A, B \text{ incompatibles} .
+$$
+
+Dos fets que cal fixar:
+
+- Els successos incompatibles **no poden ocórrer simultàniament** en una mateixa realització de l'experiment.
+- Els **sucesos elementals són sempre incompatibles entre si**, perquè un experiment produeix un únic resultat. Si sortiu un $4$, no heu sortit un $5$.
+
+#### Successos complementaris
+
+Dos successos $A$ i $B$ són **complementaris** si, sent disjunts, la vostra unió és el total:
+
+$$
+A \cap B = \varnothing \;\wedge\; A \cup B = E ,
+$$
+
+d'on es dedueix immediatament
+
+$$
+B = E - A = \overline{A} .
+$$
+
+::: {.callout-warning}
+## Incompatible i complementari no són el mateix
+
+En llançar un dau, $A = \{1, 3\}$ i $B = \{2\}$ són **incompatibles**, perquè $A \cap B = \varnothing$, però **no** són complementaris, perquè
+
+$$
+A \cup B = \{1, 2, 3\} \neq E .
+$$
+
+Complementari és un cas particular, **més fort**, d'incomptable: exigeix a més que entre els dos cobreixin tot $E$. Tots els complementaris són incompatibles, però no a l'inrevés.
+:::
+
+#### Inclusió de successos
+
+Un esdeveniment $A$ està **contingut** o **inclòs** en un altre $B$, el que s'escriu $A \subset B$, si tots els elements de $A$ són a $B$:
+
+$$
+A \subset B \iff A \cap B = A .
+$$
+
+**Exemple resolt (amb donat).** Sigui $E = \{1,2,3,4,5,6\}$.
+
+- Si $A = \{3, 6\}$ i $B = \{1, 3, 4, 6\}$, llavors $A \subset B$, perquè tots els elements de $A$ ($3$ i $6$) són a $B$.
+- Si $A = \{3, 5, 6\}$ i $B = \{1, 3, 4, 6\}$, llavors $A \not\subset B$, perquè el $5$ està en $A$ però no en $B$. N'hi ha prou **un sol** element fora per a trencar la inclusió.
+
+La lectura probabilística de la inclusió és molt intuïtiva: si sempre que ocorre $A$ també passa $B$, llavors $B$ és «més fàcil» que $A$:
+
+$$
+A \subset B \;\Longrightarrow\; P(A) \leq P(B) .
+$$
+
+::: {.callout-tip}
+## Un control d'errors gratis
+
+La implicació anterior serveix com a **detector de disbarats**. Si en un problema obtens $P(\text{treure figura}) = 0{,}2$ i $P(\text{treure cavall}) = 0{,}3$, alguna cosa està malament sense necessitat de revisar els càlculs: tot cavall és figura, després «cavall» $\subset$ «figura» i la seva probabilitat no pot ser major.
+
+Acostumant a fer aquesta comprovació al final de cada exercici: costa cinc segons i salva exàmens.
+:::
+
+### Applet · Relacions entre successos {.unnumbered}
+
+Introdueix dos successos i observa el veredicte sobre les tres relacions alhora. Comprova amb exemples propis l'afirmació anterior: cerca parelles incompatibles que **no** siguin complementàries, i comprova que no podeu trobar complementàries que no siguin incompatibles.
+
+::: {#panel-relaciones .applet-panel data-applet-est4="relaciones"}
+:::
+
+### L'espai de successos: quants hi ha?
+
+::: {.callout-important}
+## Espai de successos
+
+Donat un espai mostral $E$, el conjunt de **tots els esdeveniments possibles** es denota $\mathcal{P}(E)$ i s'anomena **espai d'esdeveniments** (o **conjunt de les parts** de $E$). Si $E$ té $n$ elements, es verifica
+
+$$
+|\mathcal{P}(E)| = 2^{n} .
+$$
+:::
+
+Per què $2^n$? El raonament és elegant i mereix entendre-ho, no memoritzar-lo. Per a construir un subconjunt recorrem els $n$ elements de $E$ i prenem, per cadascun, una **decisió binària**: «el met» o «no ho fica». Són $n$ decisions independents amb $2$ opcions cadascuna, així que per la regla del producte surten
+
+$$
+\underbrace{2 \cdot 2 \cdot \ldots \cdot 2}_{n \text{ factors}} = 2^{n}
+$$
+
+subconjunts. I no oblideus que entre ells estan **sempre** $\varnothing$ (no fica res) i el mateix $E$ (el met tot).
+
+#### Exemple resolt: llançament d'una moneda
+
+$E = \{C, X\}$, amb $n = 2$:
+
+$$
+|\mathcal{P}(E)| = 2^{2} = 4 , \qquad \mathcal{P}(E) = \bigl\{\; \varnothing,\; \{C\},\; \{X\},\; \{C, X\} \;\bigr\} .
+$$
+
+Identifiquem un en un, que és l'exercici veritablement útil:
+
+- $\varnothing$ és el succés **impossible**.
+- $\{C\}$ i $\{X\}$ són els dos successos **elementals**.
+- $\{C, X\}$ és alhora **compost** (té dos elements) i el succés **segur** (coincideix amb $E$).
+
+#### Exemple resolt: llançament d'un dau
+
+Amb $n = 6$:
+
+$$
+|\mathcal{P}(E)| = 2^{6} = 64 .
+$$
+
+I la comprovació per combinatòria, comptant els subconjunts segons la seva grandària:
+
+$$
+\sum_{k=0}^{6} \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64 .
+$$
+
+$1$ subconjunt buit, $6$ elementals, $15$ de dos elements, $20$ de tres, $15$ de quatre, $6$ de cinc i $1$ de sis. En general,
+
+$$
+\sum_{k=0}^{n} \binom{n}{k} = 2^{n} ,
+$$
+
+que és justament la suma d'una fila del triangle de Pascal.
+
+::: {.callout-note}
+## Seixanta-quatre preguntes sobre un dau
+
+Sol sorprendre bastant: **sis** resultats possibles generen **seixanta i quatre** preguntes diferents que es poden formular sobre l'experiment. I el creixement és explosiu: amb $n = 10$ hi ha $1\,024$ successos, i amb $n = 20$ ja més d'un milió.
+
+Això explica per què necessitem un **àlgebra** de successos (l'apartat següent) i no una llista: enumerar tots els successos és impossible quan l'experiment es complica una mica.
+:::
+
+#### Exemple resolt: l'última xifra de la loteria
+
+Considerem un sorteig de loteria i ens fixem **només en l'última xifra** del número premiat:
+
+$$
+E = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}, \qquad n = 10, \qquad |\mathcal{P}(E)| = 2^{10} = 1\,024 .
+$$
+
+Definim tres successos sobre aquest espai:
+
+$$
+A = \{0, 1, 2, 3\} \ (\text{ser menor que } 4), \quad B = \{0, 2, 4, 6, 8\} \ (\text{ser parell}), \quad C = \{6, 7, 8, 9\} \ (\text{ser major que } 5) .
+$$
+
+I classifiquen les seves relacions:
+
+- $A$ i $C$ són **incompatibles**: $A \cap C = \varnothing$, no comparteixen cap xifra.
+- $A$ i $B$ són **compatibles**: comparteixen el $0$ i el $2$.
+- $\overline{B} = \{1, 3, 5, 7, 9\}$, que és el succés «ser imparell», **complementari** de $B$.
+
+**Comentari final.** Observa el mètode: primer s'escriu cada esdeveniment **com a conjunt**, després es calculen interseccions i només al final es posa l'etiqueta. Mai a l'inrevés.
+
+### Applet · Espai de successos i $2^n$ {.unnumbered}
+
+Tria la mida de $E$ i observa la llista completa de subconjunts i el seu recompte per mides. Fixa't en dues coses: la simetria de les recomptes ($1, 6, 15, 20, 15, 6, 1$) i la velocitat a la qual $2^n$ es torna immanejable.
+
+::: {#panel-partes-e .applet-panel data-applet-est4="partesE"}
+:::
+
+### El parany del succés elemental
+
+Aquest apartat és el que separa la memorització de la comprensió, així que fes-ho amb llapis abans de llegir la taula. Considera el llançament d'un dau,
+
+$$
+E = \{1, 2, 3, 4, 5, 6\} ,
+$$
+
+i decideix si aquests successos són elementals o compostos:
+
+| Succes | Conjunt | Tipus |
+|:---|:---|:---|
+| Surt d'un 2 | $\{2\}$ | Elemental |
+| **«Surt múltiple de 5»** | $\{5\}$ | **Elemental** |
+| Surt del nombre primer | $\{2, 3, 5\}$ | Compost |
+| Surt senar | $\{1, 3, 5\}$ | Compost |
+| «Surt i senar» | $\varnothing$ | Impossible |
+| «Que no surti un 7» | $\{1,2,3,4,5,6\}$ | Assegurança |
+| **«Sortir número d'una xifra»** | $\{1,2,3,4,5,6\}$ | **Assegurança** |
+
+: El parany del succés elemental {#tbl-trampa}
+
+Les dues files en negreta són les que generen debat.
+
+- **«Surt múltiple de 5»** sona a compost perquè l'enunciat és una frase elaborada, però en aquest espai mostral només hi ha **un** múltiple de 5, així que el conjunt té un únic element: **és elemental**. Si el dau tingués 20 cares, la mateixa frase donaria $\{5, 10, 15, 20\}$ i seria compost.
+- **«Surt número d'una xifra»** és l'esdeveniment **segureu disfressat**: tots els resultats del dau tenen una xifra.
+
+::: {.callout-important}
+## Conclusió
+
+El tipus d'un esdeveniment **no depèn de com està redactat**, sinó de ** quants elements de $E$ conté**. Tradueix sempre la frase a un conjunt abans de classificar.
+
+I un segon advertiment, de nivell més fi: qualsevol esdeveniment compost es pot expressar com **unió dels seus successos elementals**. Per exemple,
+
+$$
+\{1, 3, 5\} = \{1\} \cup \{3\} \cup \{5\} .
+$$
+
+Aquesta descomposició és la que permetrà **sumar probabilitats d'esdeveniments elementals** per a obtenir la d'un esdeveniment compost, que és la tècnica més usada de tot el tema.
+:::
+
+### Applet · El parany del succés elemental {.unnumbered}
+
+Introdueix enunciats en llenguatge natural i compara el conjunt que generen amb l'etiqueta que tu haurien posat per intuïció. Observa especialment què ocorre quan **canvies l'espai mostral** deixant la frase igual: la mateixa frase pot passar d'elemental a composta.
+
+::: {#panel-trampa-elemental .applet-panel data-applet-est4="trampaElemental"}
+:::
+
+### Del llenguatge natural al llenguatge de conjunts
+
+Els problemes d'examen estan redactats en llenguatge corrent, però es resolen en **teoria de conjunts**. Aquesta taula de traducció és probablement l'eina més rendible de tot el tema.
+
+Treballem amb l'experiment «llançar tres monedes»:
+
+$$
+E = \{CCC,\, CCX,\, CXC,\, XCC,\, CXX,\, XCX,\, XXC,\, XXX\}, \qquad |E| = 2^3 = 8 .
+$$
+
+| Enunciat en castellà | Subcés com a conjunt | N.º d'elements |
+|:---|:---|:---:|
+| «Salen exactament 3 cares» | $\{CCC\}$ | 1 |
+| Surt almenys una cara | $E - \{XXX\}$ | 7 |
+| No surt cap cara | $\{XXX\}$ | 1 |
+| «Salen com a màxim 2 cares» | $E - \{CCC\}$ | 7 |
+| «Salen exactament 2 cares» | $\{CCX,\, CXC,\, XCC\}$ | 3 |
+| «Salen més de 3 cares» | $\varnothing$ | 0 |
+| «Salen menys de 4 cares» | $E$ | 8 |
+
+: Del llenguatge natural al llenguatge de conjunts {#tbl-traduccion}
+
+::: {.callout-important}
+## Regla d'or: «almenys» i «com a màxim» demanen el contrari
+
+Les expressions **«almenys»** i **«com a màxim»** són, gairebé sempre, una invitació a treballar amb el **succès contrari**, perquè el contrari té molts menys casos que comptar.
+
+Fixa't a la segona fila: comptar directament els $7$ resultats amb almenys una cara és tediós i propens a error; identificar el **únic** resultat sense cap cara és immediat. I amb quatre monedes la diferència és de $15$ casos enfront de $1$.
+
+Això es convertirà en la fórmula
+
+$$
+P(A) = 1 - P(\overline{A}) ,
+$$
+
+que probablement és la fórmula que més exercicis de les proves d'accés resol per si sola.
+:::
+
+::: {.callout-tip}
+## Diccionari de traducció
+
+| Frase | Conjunt |
+|:---|:---|
+| «$A$ i $B$» | $A \cap B$ |
+| «$A$ o $B$» (o almenys un) | $A \cup B$ |
+| «no $A$» | $\overline{A}$ |
+| «almenys un dels dos» | $A \cup B$ |
+| «cap dels dos» | $\overline{A} \cap \overline{B}$ |
+| «$A$ però no $B$» | $A \cap \overline{B}$ |
+| «exactament un dels dos» | $(A \cap \overline{B}) \cup (\overline{A} \cap B)$ |
+
+Aquestes equivalències són el contingut de l'apartat següent. Si les vas usant ja, arribaràs amb mig tema fet.
+:::
+
+### Applet · Traductor d'enunciats {.unnumbered}
+
+Escriu la frase en castellà i observa el conjunt i el cardinal que li corresponen. Comprova amb l'applet la regla d'or: compara el nombre de casos que cal comptar amb l'enunciat directe i amb el contrari.
+
+::: {#panel-traductor .applet-panel data-applet-est4="traductor"}
+:::
+
+### Pensament crític: quatre preguntes incòmodes
+
+Aquestes preguntes no tenen resposta memoritzable; serveixen per a discutir en classe i per a detectar si de veritat has entès l'apartat.
+
+**1. És el mateix «succés impossible» que «succes de probabilitat zero»?**
+
+En espais mostrals **finits**, sí. Però pensa en la distribució normal: la probabilitat que una persona mesuri **exactament** $1{,}750000\ldots$ m és $0$ i, no obstant això, l'esdeveniment no és impossible, perquè algú té aquesta altura. És a dir,
+
+$$
+A = \varnothing \;\Longrightarrow\; P(A) = 0 ,
+$$
+
+però la implicació recíproca **no és certa en general**. La fletxa va en un sol sentit, i aquesta asimetria és una de les raons per les quals la probabilitat va necessitar una fonamentació molt més sofisticada que la intuïtiva.
+
+**2. Pot un succés ser alhora compost i segur?**
+
+Sí. En el llançament d'un dau, $\{1,2,3,4,5,6\}$ té $6$ elements (compost) i passa sempre (segur). Les categories «elemental/compost» i «segur/impossible» classifiquen segons **criteris diferents**: el primer compte elements, la segona descriu quan ocorre. Demanar que siguin incompatibles és com demanar que ningú sigui alhora alt i esquerrà.
+
+**3. Incompatible significa independent?**
+
+No, i aquest és **l'error més car del tema**. Són conceptes de naturalesa completament diferent: incompatible és una propietat **de conjunts** (no se solapen), independent serà una propietat **de probabilitats**. De fet, més endavant veurem que són gairebé oposats:
+
+$$
+A \cap B = \varnothing \;\Longrightarrow\; P(A \cap B) = 0 ,
+$$
+
+$$
+A, B \text{ independents} \;\Longrightarrow\; P(A \cap B) = P(A) \cdot P(B) .
+$$
+
+Pensall a poc a poc: si $A$ i $B$ són incompatibles i passa $A$, llavors sabeu **amb certesa** que $B$ no ha passat. Això és la **màxima dependència possible**, no independència. Saber que ha passat $A$ us heu donat informació total sobre $B$.
+
+**4. Quants successos hi ha si l'espai mostral és infinit?**
+
+Aquí la fórmula $2^n$ deixa de tenir sentit immediat. Respondre a aquesta pregunta va obligar als matemàtics del segle XX a construir tota una teoria, la dels **conjunts mesurables**, perquè resulta que en un espai infinit no es pot assignar probabilitat a *tots* els subconjunts sense caure en contradiccions. Queda fora del batxillerat, però convé saber que la frontera existeix i que està molt prop del que estem fent.
+
+### Activitats proposades amb solució
+
+Fes cada activitat **amb llapis i paper** abans de desplegar la solució.
+
+**1.** Es llança un dau. Donats els successos
+
+$$
+A = \{1, 2, 3\}, \quad B = \{1, 3, 5\}, \quad C = \{2, 4, 6\}, \quad D = \{1, 3\} ,
+$$
+
+classifica cada succés i determina quines parelles són incompatibles i quines inclusions es compleixen.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+**Classificació.** Els quatre són **compostos**: tots tenen dos o més elements.
+
+**Incompatibilitat.** $B$ i $C$ són incompatibles, perquè $B \cap C = \varnothing$. De fet són **complementaris**, ja que a més $B \cup C = E$; és a dir, $C = \overline{B}$ («parell» és el contrari de «impar»).
+
+$A$ i $C$ són **compatibles**, perquè comparteixen el $2$: $A \cap C = \{2\}$.
+
+**Inclusions.** Es compleix $D \subset A$ (el $1$ i el $3$ són a $A$) i també $D \subset B$. En conseqüència, $P(D) \leq P(A)$ i $P(D) \leq P(B)$.
+:::
+
+**2.** En una fruteria hi ha taronges, pomes, plàtans i prunes. Es tria una peça a l'atzar i s'anota quina fruita és. Escriu $E$, un esdeveniment segur, un d'impossible i dos compostos. Quants successos hi ha en total?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+E = \{N, M, P, C\} .
+$$
+
+- **Assegurança:** «sortir taronja, poma, plàtan o pruna» $= E$.
+- **Impossible:** «sortir un síndria» $= \varnothing$.
+- **Compostos:** $\{N, M\}$ i $\{P, C\}$, per exemple.
+
+Total de successos: $|\mathcal{P}(E)| = 2^{4} = 16$.
+:::
+
+**3.** S'extreu una carta de la baralla espanyola de 40 cartes. Raona si aquests successos són compatibles o incompatibles:
+
+$$
+A = \text{«treure un as»}, \quad B = \text{«treure bastos»}, \quad C = \text{«treure un cavall»}, \quad D = \text{«treure una figura»} .
+$$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+- $A$ i $B$ són **compatibles**: existeix l'as de bastos, després $A \cap B \neq \varnothing$.
+- $A$ i $C$ són **incompatibles**: cap carta és alhora as i cavall.
+- $A$ i $D$ són **incompatibles**, si considerem que les figures són només sota, cavall i rei.
+- $C$ i $D$ són **compatibles**, i més encara: $C \subset D$, perquè **tot cavall és figura**. Per tant $P(C) \leq P(D)$.
+
+Fixa't en què aquí no hem escrit els conjunts element a element: amb 40 cartes basta raonar sobre si existeix o no una carta comuna.
+:::
+
+**4.** Troba el nombre total de successos de l'experiment consistent a triar una bola d'una bossa amb cinc boles de colors diferents i anotar el color.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n = |E| = 5$, després
+
+$$
+|\mathcal{P}(E)| = 2^{5} = 32 .
+$$
+:::
+
+**5.** Es llança un dau de quinielas: un hexaedre amb 3 cares marcades amb $1$, 2 cares amb $X$ i 1 cara amb $2$. Escriu el vostre espai mostral i vaig donar quants esdeveniments teniu.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+E = \{1, X, 2\} , \quad \text{i no } \{1, 1, 1, X, X, 2\} .
+$$
+
+Un resultat s'escriu **una sola vegada**, encara que es repeteixi en el material. Per tant $n = 3$ i hi ha $2^{3} = 8$ successos.
+
+**Avís important:** aquí els esdeveniments elementals **no són equiprobables**, cosa que impedeix aplicar directament la regla del Laplace. El $1$ és tres vegades més probable que el $2$. L'espai mostral és correcte; el que no es pot és comptar casos favorables sobre casos possibles.
+:::
+
+**6.** Un esdeveniment $A$ verifica $\overline{A} = A$. És possible? Raona la resposta.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No, excepte en el cas degenerat $E = \varnothing$.
+
+Raonament: si existís algun $x \in A$, llavors per definició $x \notin \overline{A}$, el que contradiu la igualtat $\overline{A} = A$. I si $A = \varnothing$, llavors $\overline{A} = E$, només coincideix amb $A$ si $E = \varnothing$.
+
+Formalment seria necessari que $A \cap \overline{A} = A \neq \varnothing$, però sabem que $A \cap \overline{A} = \varnothing$ sempre. Impossible.
+
+Aquest tipus d'exercici, que no demana calcular sinó raonar sobre les propietats, apareix amb freqüència en les proves d'accés i es resol **sempre** tornant a les quatre fórmules de l'esdeveniment contrari.
+:::
+
+### Pont a l'apartat següent
+
+Ja sabem què és un esdeveniment, quants tipus hi ha, com es relacionen per inclusió i compatibilitat, i quants successos genera un espai mostral de $n$ elements. El que encara **no** sabem és **combinar-los**.
+
+En l'apartat següent, «Operacions amb successos», formalitzarem la unió $A \cup B$, la intersecció $A \cap B$ i la diferència
+
+$$
+A - B = A \cap \overline{B} ,
+$$
+
+i demostrarem les **lleis de De Morgan**:
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B} , \qquad \overline{A \cap B} = \overline{A} \cup \overline{B} .
+$$
+
+Juntament amb la fórmula de recompte que ja podem anticipar:
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| ,
+$$
+
+on el terme que es resta corregeix el fet d'haver comptat dues vegades els elements comuns.
+
+I fixeu en un detall que dóna la mesura del salt: el **succès contrari**, que aquí hem presentat com un simple «tipus d'esdeveniment», es convertirà en la **eina operativa més rendible** de tot el tema.
+
+## Repàs ràpid {.unnumbered}
+
+- Un **succès** és qualsevol subconjunt de $E$: $A \subseteq E$. Passa quan el resultat obtingut compleix $x \in A$.
+- $3$ és un **resultat** ($\in$); $\{3\}$ és un **succés** ($\subseteq$). No els confonguis.
+- Cinc tipus: **elemental** ($1$ element), **compost** ($\geq 2$), **segur** ($E$), **impossible** ($\varnothing$) i **contrari** ($\overline{A} = E - A$).
+- Fórmules contrari: $\overline{\overline{A}} = A$, $A \cup \overline{A} = E$, $A \cap \overline{A} = \varnothing$. Notacions: $\overline{A} = A^c = A' = E - A$.
+- **Incompatibles**: $A \cap B = \varnothing$. **Complementaris**: a més $A \cup B = E$. Complementari és més fort que incompatible.
+- **Inclusió**: $A \subset B \iff A \cap B = A$, i llavors $P(A) \leq P(B)$.
+- **Espai d'esdeveniments**: $|\mathcal{P}(E)| = 2^{n}$, perquè cada element es fica o no es fica. També $\sum_{k=0}^{n} \binom{n}{k} = 2^n$.
+- El tipus d'un esdeveniment depèn de **quants elements tenen**, no de com estigui redactat. Tradueix primer, classifica després.
+- «Almenys» i «com a màxim» $\longrightarrow$ treballa amb el **contrari**: $P(A) = 1 - P(\overline{A})$.
+- **Incompatible no és independent**: són idees de naturalesa diferent i, de fet, gairebé oposades.

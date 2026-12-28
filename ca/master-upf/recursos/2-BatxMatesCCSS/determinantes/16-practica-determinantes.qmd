@@ -1,0 +1,513 @@
+---
+title: "Tema 2.16 Pràctica i autoavaluació"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 16 de 16)"
+filename: 16-practica-determinantes
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Full de pràctica global del tema de determinants, amb el mapa dels quinze apartats, taules resum dels mètodes de càlcul de determinants, del rang i de la inversa, recopilació dels errors típics del tema, vint exercicis de repàs graduats amb solucions completes, autoavaluació tipus test i applets d'entrenament i diagnòstic."
+categories: [determinants, pràctica, autoavaluació, rang, matriu inversa, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Com utilitzar aquest full
+
+Aquest full **no introdueix continguts nous**: recull els quinze apartats del tema, els ordena en un mapa, resumeix els mètodes en taules de decisió, reuneix els errors més freqüents i els posa a prova amb exercicis graduats. Cada exercici porta el seu nivell —**bàsic**, **mitjà** o **avançat**— i la seva solució completa en un desplegable.
+
+Treballa amb paper i llapis, i **no obrius la solució fins a haver acabat**. Quan l'obrís, compara el camí, no només el resultat: la fallada gairebé mai està en l'últim pas, sinó abans, en un signe del tauler d'adjunts o en una operació de fila que sí que alterava el determinant.
+
+::: {.callout-tip}
+## Pla de treball recomanat
+
+- **Sessió 1 (45 min).** Blocs 1 i 2: ordre $2$ i $3$, i propietats. És la base de tota la resta.
+- **Sessió 2 (45 min).** Bloc 3: desenvolupament per adjunts, fer zeros i ordres superiors.
+- **Sessió 3 (45 min).** Blocs 4 i 5: rang per menors, amb paràmetre inclòs, i matriu inversa.
+- **Sessió 4 (30 min).** Test i applet d'entrenament, sense apunts i amb rellotge.
+
+Si les andes just de temps, prioritza els de nivell **mitjà**: són els que millor indiquen si el tema està assentat.
+:::
+
+## Mapa del tema
+
+Tot el tema neix d'una idea: **a cada matriu quadrada se li associa un nombre**, el seu determinant, i aquest número conté una quantitat sorprenent d'informació sobre la matriu. Els quinze apartats anteriors no són quinze temes: són una sola idea desplegada en tres moviments.
+
+**Primer moviment: què és i com es calcula (apartats 2.1 a 2.4).** En el 2.1 apareix la definició: una suma de productes d'elements, un de cada fila i un de cada columna, la meitat amb un signe i la meitat amb el contrari, definida només per a matrius quadrades. Els casos manejables arriben en el 2.2: $ad-bc$ en l'ordre $2$ i la **regla de Sarrus** en l'ordre $3$, que no val en cap altre ordre. Calcular al brut és car, i per això el 2.3 recull les **onze propietats** i el 2.4 les converteix en estratègia: mirar la matriu abans de calcular, perquè molts determinants es resolen sense desenvolupar res.
+
+**Segon moviment: el desenvolupament per adjunts (apartats 2.5 a 2.9).** El 2.5 defineix el **menor complementari** $\alpha_{ij}$, el determinant que queda en ratllar una fila i una columna; el 2.6 li afegeix el signe del tauler d'escacs i obté el **adjunt** $A_{ij} = (-1)^{i+j}\alpha_{ij}$. Amb ells, el 2.7 enuncia el resultat central: el determinant és la suma dels productes dels elements de **una línia qualsevol** pels seus adjunts, i convé triar la línia amb més zeros. El 2.8 ho aplica de forma recursiva a les ordres $4$ i $5$, i el 2.9 el combina amb la propietat que sumar a una línia una combinació lineal de les altres no altera el determinant: és el **mètode de fer zeros**.
+
+**Tercer moviment: les dues aplicacions (apartats 2.10 a 2.15).** La primera és el **rang**: el 2.10 generalitza el menor a qualsevol submatriu quadrada, el 2.11 defineix el rang com l'ordre del major menor no nul i l'identifica amb el que ja coneixien per Gauss, el 2.12 dóna l'algorisme d'orlat i el 2.13 el porta al cas amb **paràmetres**, on la discussió es redueix a resoldre $\det = 0$ arrel separat. La segona és la **inversa**: el 2.14 reuneix els adjunts a $\operatorname{Adj}(A)$ i demostra que $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$, i el 2.15 divideix entre $|A|$ per a obtenir $A^{-1} = \frac{1}{|A|}\operatorname{Adj}(A)^t$, amb el criteri $|A| \neq 0$.
+
+Vist així, el tema té una columna vertebral clara:
+
+| Bloc | Què es demana | Eina | Forma de la resposta |
+|---|---|---|---|
+| Càlcul (2.1–2.4) | $\lvert A\rvert$ amb el mínim treball | $ad-bc$, Sarrus, propietats | un número |
+| Adjunts (2.5–2.9) | $\lvert A\rvert$ en qualsevol ordre | desenvolupament i $F_i \to F_i + k\,F_j$ | un número |
+| Rango (2.10–2.13) | files realment independents | menors i orlat | un enter, o diversos casos |
+| Inversa (2.14–2.15) | desfer el producte | $\frac{1}{\lvert A\rvert}\operatorname{Adj}(A)^t$ | una matriu o «no existeix» |
+
+::: {.callout-important}
+## La idea que uneix el tema
+
+El determinant és un **detector de dependència lineal**. Val zero exactament quan les files de la matriu no són independents, és a dir, quan una d'elles es pot escriure amb les altres. Tota la resta es dedueix d'aquí: per això dues files iguals o proporcionals ho anul·len; per això el rang es mesura buscant el major menor **no** nul; per això hi ha inversa si i només si el determinant no és zero, ja que només es pot desfer una transformació que no hagi perdut informació.
+:::
+
+## Taula resum · Mètodes de càlcul d'un determinant
+
+| Mètode | Vàlid a | Cost | Quan s'ha d'utilitzar |
+|---|---|---|---|
+| $\lvert a_{11}\rvert = a_{11}$ | ordre $1$ | nul | sempre |
+| $ad-bc$ | ordre $2$ | immediat | sempre |
+| Regla de Sarrus | **només ordre $3$** | sis productes | ordre $3$ sense zeros aprofitables |
+| Propietats | qualsevol ordre | gairebé nul | si hi ha línia de zeros, línies iguals o proporcionals, o factors comuns |
+| Triangular o diagonal | qualsevol ordre | producte de la diagonal | si la matriu ja és triangular |
+| Desenvolupament per adjunts | qualsevol ordre | $n$ determinants d'ordre $n-1$ | si alguna línia té diversos zeros |
+| Fer zeros i desenvolupar | qualsevol ordre | un sol determinant d'ordre $n-1$ | ordre $4$ o $5$, i sempre que hi hagi un $1$ o un $-1$ per a usar de pivot |
+
+::: {.callout-tip}
+## L'ordre en què cal pensar
+
+1. **Hi ha una línia de zeros, dues línies iguals o dues proporcionals?** Val $0$ i heu acabat.
+2. **Es pot treure algun factor comú d'una línia?** Sàcal: els nombres es fan petits.
+3. **És triangular o gairebé triangular?** Multiplica la diagonal, o acaba de triangular.
+4. **És d'ordre $2$ o $3$?** Aplica $ad-bc$ o Sarrus.
+5. **És d'ordre $4$ o més?** Cerca un pivot $1$ o $-1$, feix zeros en la seva columna i desenvolupa per ella.
+:::
+
+## Taula resum · Rang i inversa
+
+| Objectiu | Mètode | Procediment | Senyal d'alt |
+|---|---|---|---|
+| Rang | Gauss | escalonar i comptar files no nul·les | apareixen files nul·les |
+| Rang | menors | orlar un menor no nul fins que tots els orlats siguin zero | tots els orlats valen $0$ |
+| Rang amb paràmetre | menors | resoldre $\det = 0$ i estudiar cada arrel a part | cap: donar tots els casos |
+| Existeix la inversa? | determinant | calcula $\lvert A\rvert$ | $\lvert A\rvert = 0$: no existeix |
+| Inversa d'ordre $2$ | fórmula ràpida | intercanviar la diagonal principal, canviar el signe de la secundària, dividir entre $ad-bc$ | $ad-bc=0$ |
+| Inversa d'ordre $3$ | determinants | $\lvert A\rvert$, nou adjunts, transposar, dividir | $\lvert A\rvert = 0$ |
+| Inversa d'ordre $\ge 4$ | Gauss-Jordan | escalonar $(A\mid I)$ fins a $(I\mid A^{-1})$ | fila nul·la a l'esquerra |
+| Inversa amb paràmetre | determinants | arrels de $\lvert A\rvert = 0$ i fórmula per a la resta | — |
+
+Equivalències que convé tenir gravades per a una matriu quadrada d'ordre $n$:
+$$
+|A| \neq 0
+\iff \operatorname{rg}(A) = n
+\iff A \text{ és regular}
+\iff \text{existeix } A^{-1} .
+$$
+Amb les propietats numèriques associades: $|A^t| = |A|$, $|kA| = k^n|A|$, $|A\cdot B| = |A|\cdot|B|$, $|A^{-1}| = \dfrac{1}{|A|}$ i $|\operatorname{Adj}(A)| = |A|^{\,n-1}$.
+
+::: {.callout-caution}
+## Errors típics de tot el tema
+
+**Sobre la definició i el càlcul directe**
+
+1. Calcula el determinant d'una matriu **no quadrada**: no existeix.
+2. Interpretar $|A|$ com un **valor absolut**: el determinant pot ser negatiu.
+3. Usa la **regla de Sarrus en ordre $4$**: només val per a l'ordre $3$.
+4. A Sarrus, oblidar que els tres productes de les diagonals secundàries van **restats**, o restar només un.
+5. Escriure $+ -3$ en lloc de $+ (-3)$ i perdre el control dels signes.
+
+**Sobre les propietats**
+
+6. Creu que $|A + B| = |A| + |B|$: **fals** en general, mentre que $|A\cdot B| = |A|\cdot|B|$ sí que és cert.
+7. Usa $|kA| = k\,|A|$: el correcte és $|kA| = k^n|A|$, perquè el factor surt de **cada** una de les $n$ línies.
+8. Creeu que $F_i \to k\,F_i$ no canvia res: multiplica el determinant per $k$, i $F_i \leftrightarrow F_j$ canvia el **signe**. L'única operació innòcua és $F_i \to F_i + k\,F_j$.
+9. Treure el factor comú de **tota la matriu** quan només es pot treure d'una línia alhora.
+
+**Sobre menors i adjunts**
+
+10. Confondre el **menor complementari** amb el **adjunt**: es diferencien en el signe $(-1)^{i+j}$.
+11. Aplica aquest signe a l'element $a_{ij}$ en lloc del menor, o oblidar els signes alternats en desenvolupar.
+12. Trieu per a desenvolupar la línia amb més nombres grans en comptes de la que teniu més zeros.
+13. Multiplicar els elements d'una línia pels adjunts de **altra**: aquesta suma val $0$, no $|A|$.
+
+**Sobre el rang**
+
+14. Dir que el rang és el nombre de files, sense comprovar la independència.
+15. En orlar, canviar de menor testimoni a meitat del procés i perdre el fil del raonament.
+16. Descarta l'ordre $3$ perquè **un** menor d'ordre $3$ és zero: han de ser zero **tots** els orlats del menor no nul escollit.
+17. Només podeu fer un paràmetre i **oblida estudiar cada arrel** des de $\det = 0$ per separat.
+18. Divideix una fila entre el paràmetre sense discutir el cas en què valgui zero.
+
+**Sobre la inversa**
+
+19. Oblida la **transposició** a $A^{-1} = \frac{1}{|A|}\operatorname{Adj}(A)^t$.
+20. Aplica la regla ràpida de l'ordre $2$ a una matriu d'ordre $3$.
+21. Divideix entre $|A|$ només alguns elements, o perd signes en dividir entre un determinant negatiu.
+22. Continua calculant els adjunts quan ja se sap que $|A| = 0$, o no **comprova** amb $A\cdot A^{-1} = I$.
+23. Donar només el resultat final sense indicar el mètode, o no tancar la discussió amb la llista completa de casos.
+:::
+
+## Bloc 1 · Determinants d'ordre 2 i 3
+
+**1 (bàsic).** Calcula $\begin{vmatrix} 3 & -1 \\ 2 & 4\end{vmatrix}$ i $\begin{vmatrix} 2 & 5 \\ 4 & 10\end{vmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$\begin{vmatrix} 3 & -1 \\ 2 & 4\end{vmatrix} = 3\cdot 4 - (-1)\cdot 2 = 12 + 2 = 14$.
+
+$\begin{vmatrix} 2 & 5 \\ 4 & 10\end{vmatrix} = 20 - 20 = 0$, previsible perquè la segona fila és el doble de la primera.
+:::
+
+**2 (bàsic).** Calcula per la regla de Sarrus $\begin{vmatrix} 1 & 2 & 3 \\ 0 & -1 & 4 \\ 2 & 1 & 5\end{vmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Els productes amb signe $+$ són $1\cdot(-1)\cdot 5 = -5$, $2\cdot 4\cdot 2 = 16$ i $3\cdot 0\cdot 1 = 0$; sumen $11$. Els de signe $-$ són $3\cdot(-1)\cdot 2 = -6$, $1\cdot 4\cdot 1 = 4$ i $2\cdot 0\cdot 5 = 0$; sumen $-2$. Per tant
+$$
+\begin{vmatrix} 1 & 2 & 3 \\ 0 & -1 & 4 \\ 2 & 1 & 5\end{vmatrix} = 11 - (-2) = 13 .
+$$
+:::
+
+**3 (mitjà).** Ressol $\begin{vmatrix} x & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x\end{vmatrix} = 0$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Per Sarrus, el determinant és $x^3 + 1 + 1 - (x + x + x) = x^3 - 3x + 2$. Es factoritza perquè $x = 1$ és arrel evident:
+$$
+x^3 - 3x + 2 = (x-1)(x^2 + x - 2) = (x-1)(x-1)(x+2) = (x-1)^2(x+2).
+$$
+Les solucions són $x = 1$ (doble) i $x = -2$. Que $x=1$ ho anul·li era previsible: amb $x = 1$ les tres files són iguals.
+:::
+
+**4 (mitjà).** Calcula l'àrea del triangle de vèrtexs $A(1, 1)$, $B(4, 2)$ i $C(2, 5)$ usant un determinant.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Amb $\overrightarrow{AB} = (3, 1)$ i $\overrightarrow{AC} = (1, 4)$, l'àrea és la meitat del valor absolut del determinant que formen:
+$$
+\frac{1}{2}\left|\begin{vmatrix} 3 & 1 \\ 1 & 4\end{vmatrix}\right| = \frac{1}{2}\,|12 - 1| = \frac{11}{2} = 5{,}5 \text{ u.c.}
+$$
+Si hagués sortit $0$, els tres punts estarien alineats.
+:::
+
+## Bloc 2 · Propietats
+
+**5 (bàsic).** Sigui $A$ d'ordre $3$ amb $|A| = 5$. Calcula $|A^t|$, $|2A|$, $|-A|$, $|A^2|$ i $|A^{-1}|$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$|A^t| = 5$. Com l'ordre és $3$, $|2A| = 2^3\cdot 5 = 40$ i $|-A| = (-1)^3\cdot 5 = -5$. Per la propietat del producte, $|A^2| = 25$. I $|A^{-1}| = \dfrac{1}{5}$, que existeix perquè $|A| \neq 0$.
+:::
+
+**6 (mitjà).** Se sap que $\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i\end{vmatrix} = 4$. Calcula, es justifica cada pas:
+
+(i) $\begin{vmatrix} 2a & 2b & 2c \\ d & e & f \\ g & h & i\end{vmatrix}$, (ii) $\begin{vmatrix} a & b & c \\ g & h & i \\ d & e & f\end{vmatrix}$, (iii) $\begin{vmatrix} a+2d & b+2e & c+2f \\ d & e & f \\ g & h & i\end{vmatrix}$, (iv) $\begin{vmatrix} 3a & 3b & 3c \\ 3d & 3e & 3f \\ 3g & 3h & 3i\end{vmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+(i) S'ha multiplicat **una** línia per $2$: val $8$.
+
+(ii) S'han intercanviat dues files, després canvia de signe: val $-4$.
+
+(iii) A la primera fila se li ha sumat $2$ vegades la segona; aquesta operació **no altera** el determinant: segueix valent $4$.
+
+(iv) S'han multiplicat les tres files per $3$: el determinant queda multiplicat per $3^3 = 27$ i val $108$.
+:::
+
+**7 (mitjà).** Siguin $A$ i $B$ d'ordre $3$ amb $|A| = 2$ i $|B| = -3$. Calcula $|A\cdot B|$, $|B^t\cdot A|$, $|2A\cdot B|$ i $|A^{-1}\cdot B|$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$|A\cdot B| = 2\cdot(-3) = -6$. Com $|B^t| = |B|$, també $|B^t\cdot A| = -6$. A més $|2A| = 2^3\cdot 2 = 16$, després $|2A\cdot B| = 16\cdot(-3) = -48$. I $|A^{-1}\cdot B| = \dfrac{1}{|A|}\cdot|B| = \dfrac{-3}{2} = -1{,}5$.
+:::
+
+**8 (avançat).** Demostra que si $A$ és d'ordre $3$ i compleix $A^2 = I$, llavors $|A| = 1$ o $|A| = -1$, i que $A^{-1} = A$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Prenent determinants a $A^2 = I$ i usant $|A\cdot B| = |A|\cdot|B|$: $|A|^2 = |I| = 1$, després $|A| = \pm 1$. En particular $|A| \neq 0$, de manera que $A$ és regular i existeix $A^{-1}$. Multiplicant $A\cdot A = I$ per $A^{-1}$ a l'esquerra:
+$$
+A^{-1}(A\cdot A) = A^{-1}\cdot I \implies (A^{-1}A)\cdot A = A^{-1} \implies A = A^{-1} .
+$$
+La matriu és la seva pròpia inversa. Un exemple d'ordre $2$ és $\begin{pmatrix} 0 & 1 \\ 1 & 0\end{pmatrix}$, amb determinant $-1$.
+:::
+
+## Bloc 3 · Adjunts, fer zeros i ordres superiors
+
+**9 (bàsic).** Per a $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1\end{pmatrix}$, calcula el més petit complementari $\alpha_{23}$ i l'adjunt $A_{23}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Suprimint la fila $2$ i la columna $3$ queda $\alpha_{23} = \begin{vmatrix} 1 & 2 \\ 2 & 1\end{vmatrix} = 1 - 4 = -3$. El signe és $(-1)^{2+3} = -1$, després $A_{23} = -(-3) = 3$: menor i adjunt es diferencien exactament en aquest signe.
+:::
+
+**10 (mitjà).** Calcula el determinant d'ordre $4$
+$$
+\begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 1 & 0 & 1 \\ 0 & 1 & 2 & -1 \\ 1 & 0 & 1 & 2\end{vmatrix}
+$$
+fent zeros en la primera columna.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+L'element $a_{11} = 1$ és un pivot ideal. Amb $F_2 \to F_2 - 2F_1$ i $F_4 \to F_4 - F_1$, que **no alteren** el determinant:
+$$
+\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -3 & 2 & -5 \\ 0 & 1 & 2 & -1 \\ 0 & -2 & 2 & -1\end{vmatrix}.
+$$
+Es desenvolupa per la primera columna, on només sobreviu el $1$ de la posició $(1,1)$, amb signe $+$:
+$$
+= 1\cdot\begin{vmatrix} -3 & 2 & -5 \\ 1 & 2 & -1 \\ -2 & 2 & -1\end{vmatrix}.
+$$
+Per Sarrus, els productes positius són $6$, $4$ i $-10$, que sumen $0$; els negatius són $20$, $6$ i $-2$, que sumen $24$. El determinant d'ordre $3$ val $0 - 24 = -24$, i el d'ordre $4$ també: **$-24$**.
+:::
+
+## Bloc 4 · Menors i rang
+
+**11 (bàsic).** Quants menors d'ordre $2$ té una matriu de dimensió $3\times 4$?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Hi ha $3$ parelles de files i $6$ de columnes, així que hi ha $3\cdot 6 = 18$ menors d'ordre $2$. El major ordre possible és $3$, i d'aquest ordre hi ha $4$ menors.
+:::
+
+**12 (bàsic).** Calcula l'interval de $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 1 & 1\end{pmatrix}$ per més petit.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+El determinant d'ordre $3$ és zero perquè $F_2 = 2F_1$. Busquem un menor d'ordre $2$ no nul:
+$$
+\begin{vmatrix} 1 & 2 \\ 1 & 1\end{vmatrix} = 1 - 2 = -1 \neq 0
+$$
+amb les files $1$ i $3$ i les columnes $1$ i $2$. Per tant $\operatorname{rg}(A) = 2$.
+:::
+
+**13 (mitjà).** Calcula el rang de $M = \begin{pmatrix} 1 & 2 & 0 & 1 \\ 2 & 1 & 1 & 0 \\ 0 & 1 & -1 & 1\end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+El menor de les dues primeres files i columnes és $\begin{vmatrix} 1 & 2 \\ 2 & 1\end{vmatrix} = -3 \neq 0$, així que el rang és almenys $2$. Ho orlem amb la tercera fila i la tercera columna:
+$$
+\begin{vmatrix} 1 & 2 & 0 \\ 2 & 1 & 1 \\ 0 & 1 & -1\end{vmatrix} = 1\cdot(-1-1) - 2\cdot(-2-0) + 0 = -2 + 4 = 2 \neq 0 .
+$$
+Hi ha un menor d'ordre $3$ no nul i la matriu només té tres files, de manera que $\operatorname{rg}(M) = 3$.
+:::
+
+**14 (mitjà).** Discuteix l'interval de $P = \begin{pmatrix} 1 & 1 & k \\ 1 & k & 1 \\ k & 1 & 1\end{pmatrix}$ segons els valors de $k$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Per Sarrus,
+$$
+|P| = 1 + k + k - (k^3 + 1 + 1) = -k^3 + 3k - 2 = -(k^3 - 3k + 2) = -(k-1)^2(k+2).
+$$
+- Si $k \neq 1$ i $k \neq -2$, llavors $|P| \neq 0$ i $\operatorname{rg}(P) = 3$.
+- Si $k = 1$, les tres files són $(1,1,1)$: $\operatorname{rg}(P) = 1$.
+- Si $k = -2$, el determinant és zero, però el menor $\begin{vmatrix} 1 & 1 \\ 1 & -2\end{vmatrix} = -3 \neq 0$, després $\operatorname{rg}(P) = 2$.
+:::
+
+**15 (avançat).** Discuteix l'interval de $Q = \begin{pmatrix} 1 & -1 & 2 \\ 2 & 1 & -1 \\ 1 & 5 & a\end{pmatrix}$ segons els valors de $a$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Desenvolupant per la primera fila,
+$$
+|Q| = 1\cdot(a + 5) + 1\cdot(2a + 1) + 2\cdot 9 = 3a + 24 = 3(a + 8).
+$$
+- Si $a \neq -8$, llavors $|Q| \neq 0$ i $\operatorname{rg}(Q) = 3$.
+- Si $a = -8$, el determinant s'anul·la, però el menor $\begin{vmatrix} 1 & -1 \\ 2 & 1\end{vmatrix} = 3 \neq 0$, de manera que $\operatorname{rg}(Q) = 2$.
+
+Aquest menor no depèn de $a$, així que el rang mai baix de $2$.
+:::
+
+## Bloc 5 · Matriu dels adjunts i inversa
+
+**16 (bàsic).** Calcula $\operatorname{Adj}(A)$, $\operatorname{Adj}(A)^t$ i $A^{-1}$ per a $A = \begin{pmatrix} 2 & 1 \\ 3 & 4\end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Els adjunts són $A_{11} = 4$, $A_{12} = -3$, $A_{21} = -1$ i $A_{22} = 2$, després
+$$
+\operatorname{Adj}(A) = \begin{pmatrix} 4 & -3 \\ -1 & 2\end{pmatrix}, \qquad \operatorname{Adj}(A)^t = \begin{pmatrix} 4 & -1 \\ -3 & 2\end{pmatrix}.
+$$
+Com a $|A| = 8 - 3 = 5 \neq 0$,
+$$
+A^{-1} = \frac{1}{5}\begin{pmatrix} 4 & -1 \\ -3 & 2\end{pmatrix} = \begin{pmatrix} \tfrac45 & -\tfrac15 \\[2pt] -\tfrac35 & \tfrac25\end{pmatrix}.
+$$
+Comprovació amb sencers: $A\cdot \operatorname{Adj}(A)^t = \begin{pmatrix} 8-3 & -2+2 \\ 12-12 & -3+8\end{pmatrix} = 5\cdot I_2$.
+:::
+
+**17 (mitjà).** Calcula per determinants la inversa de $B = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & 1 \\ 1 & 1 & 2\end{pmatrix}$ i comprova-la.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+**Determinant**, s'està desenvolupant per la primera fila:
+$$
+|B| = 1\cdot\begin{vmatrix} 1 & 1 \\ 1 & 2\end{vmatrix} - 0 + 2\cdot\begin{vmatrix} 0 & 1 \\ 1 & 1\end{vmatrix} = 1\cdot 1 + 2\cdot(-1) = -1 \neq 0 .
+$$
+**Adjunts**, cada menor amb el signe del tauler:
+$$
+B_{11} = 1, \quad B_{12} = -\begin{vmatrix} 0 & 1 \\ 1 & 2\end{vmatrix} = 1, \quad B_{13} = -1, \quad
+B_{21} = -\begin{vmatrix} 0 & 2 \\ 1 & 2\end{vmatrix} = 2, \quad B_{22} = 0 ,
+$$
+$$
+B_{23} = -\begin{vmatrix} 1 & 0 \\ 1 & 1\end{vmatrix} = -1, \quad
+B_{31} = \begin{vmatrix} 0 & 2 \\ 1 & 1\end{vmatrix} = -2, \quad B_{32} = -1, \quad B_{33} = 1 .
+$$
+Llavors
+$$
+\operatorname{Adj}(B) = \begin{pmatrix} 1 & 1 & -1 \\ 2 & 0 & -1 \\ -2 & -1 & 1\end{pmatrix},
+\qquad
+\operatorname{Adj}(B)^t = \begin{pmatrix} 1 & 2 & -2 \\ 1 & 0 & -1 \\ -1 & -1 & 1\end{pmatrix},
+$$
+i en dividir entre $|B| = -1$ tots els signes canvien:
+$$
+B^{-1} = \begin{pmatrix} -1 & -2 & 2 \\ -1 & 0 & 1 \\ 1 & 1 & -1\end{pmatrix}.
+$$
+Comprovació de la primera fila del producte $B\cdot B^{-1}$: $(1,0,2)\cdot(-1,-1,1) = 1$, $(1,0,2)\cdot(-2,0,1) = 0$ i $(1,0,2)\cdot(2,1,-1) = 0$. Les altres dues files donen $(0,1,0)$ i $(0,0,1)$.
+:::
+
+**18 (mitjà).** Determina per a quins valors de $m$ existeix la inversa de $C = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & m\end{pmatrix}$ i calcúlala per a $m = 2$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Restant la primera fila a les altres dues, la qual cosa no altera el determinant:
+$$
+|C| = \begin{vmatrix} 1 & 1 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & m-1\end{vmatrix} = m - 1 ,
+$$
+per ser triangular. Hi ha $C^{-1}$ si i només si $m \neq 1$; amb $m = 1$ les files primera i tercera són iguals.
+
+Per a $m = 2$ es té $|C| = 1$ i els adjunts són $C_{11} = 3$, $C_{12} = C_{13} = C_{21} = C_{31} = -1$, $C_{22} = C_{33} = 1$ i $C_{23} = C_{32} = 0$, d'on
+$$
+C^{-1} = \frac{1}{1}\operatorname{Adj}(C)^t = \begin{pmatrix} 3 & -1 & -1 \\ -1 & 1 & 0 \\ -1 & 0 & 1\end{pmatrix}.
+$$
+Comprovació de la primera fila: $(1,1,1)\cdot(3,-1,-1) = 1$, $(1,1,1)\cdot(-1,1,0) = 0$ i $(1,1,1)\cdot(-1,0,1) = 0$.
+:::
+
+**19 (mitjà).** Torna l'equació matricial $A\cdot X = B$ amb $A = \begin{pmatrix} 3 & 1 \\ 5 & 2\end{pmatrix}$ i $B = \begin{pmatrix} 2 & 1 \\ 1 & 0\end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$|A| = 6 - 5 = 1 \neq 0$, després $A^{-1} = \begin{pmatrix} 2 & -1 \\ -5 & 3\end{pmatrix}$. Com $A$ multiplica a $X$ per l'esquerra, es multipliquen els dos membres per $A^{-1}$ **per l'esquerra**:
+$$
+X = A^{-1}B = \begin{pmatrix} 2 & -1 \\ -5 & 3\end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 0\end{pmatrix} = \begin{pmatrix} 4-1 & 2 \\ -10+3 & -5\end{pmatrix} = \begin{pmatrix} 3 & 2 \\ -7 & -5\end{pmatrix}.
+$$
+Comprovació: $A\cdot X = \begin{pmatrix} 9-7 & 6-5 \\ 15-14 & 10-10\end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 0\end{pmatrix} = B$.
+:::
+
+**20 (avançat).** Sigui $A$ d'ordre $3$ amb $|A| = 3$. Calcula $|\operatorname{Adj}(A)|$, $\big|A\cdot \operatorname{Adj}(A)^t\big|$ i $\big|2\operatorname{Adj}(A)^t\big|$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Per la propietat $|\operatorname{Adj}(A)| = |A|^{\,n-1}$ amb $n = 3$: $|\operatorname{Adj}(A)| = 3^2 = 9$.
+
+Per la identitat fonamental, $A\cdot \operatorname{Adj}(A)^t = 3I_3$, i $|3I_3| = 3^3 = 27$; també surt com a $|A|\cdot|\operatorname{Adj}(A)^t| = 3\cdot 9 = 27$.
+
+I $|2\operatorname{Adj}(A)^t| = 2^3\cdot 9 = 72$, perquè transposar no canvia el determinant i el factor $2$ surt de cadascuna de les tres files.
+:::
+
+## Autoavaluació tipus test
+
+Respon sense calculadora ni apunts i compara després amb el desplegable.
+
+**T1.** El determinant està definit per a: (a) qualsevol matriu; (b) només les quadrades; (c) només les regulars.
+
+**T2.** La regla de Sarrus serveix per a: (a) qualsevol ordre; (b) només l'ordre $3$; (c) les ordres $2$ i $4$.
+
+**T3.** Si una matriu té dues columnes proporcionals, el seu determinant: (a) val $0$; (b) és positiu; (c) no se sap.
+
+**T4.** Per a una matriu d'ordre $3$, $|3A|$ val: (a) $3|A|$; (b) $9|A|$; (c) $27|A|$.
+
+**T5.** L'operació $F_2 \to F_2 + 5F_1$: (a) deixa el determinant igual; (b) el multiplica per $5$; (c) canvia el signe.
+
+**T6.** L'adjunt $A_{32}$ és igual a: (a) $\alpha_{32}$; (b) $-\alpha_{32}$; (c) $a_{32}\cdot\alpha_{32}$.
+
+**T7.** La suma dels elements de la fila $1$ pels adjunts de la fila $2$ val: (a) $|A|$; (b) $0$; (c) depèn.
+
+**T8.** Si en una matriu $3\times 5$ tots els menors d'ordre $3$ són zero i hi ha un d'ordre $2$ no nul, l'interval és: (a) $2$; (b) $3$; (c) $5$.
+
+**T9.** Una matriu quadrada té inversa si i només si: (a) no té zeros; (b) $|A| \neq 0$; (c) és simètrica.
+
+**T10.** La fórmula correcta de la inversa és: (a) $\frac{1}{|A|}\operatorname{Adj}(A)$; (b) $\frac{1}{|A|}\operatorname{Adj}(A)^t$; (c) $|A|\cdot\operatorname{Adj}(A)^t$.
+
+::: {.callout-note collapse="true"}
+## Solucions del test
+
+**T1** (b). **T2** (b): només l'ordre $3$. **T3** (a): dues línies proporcionals l'anul·len. **T4** (c): $|kA| = k^n|A|$ amb $n = 3$. **T5** (a). **T6** (b): el signe és $(-1)^{3+2} = -1$. **T7** (b): propietat de la línia aliena. **T8** (a). **T9** (b). **T10** (b): amb la transposició.
+
+Repàs segons les fallades: T1 i T2 → 2.1 i 2.2; T3, T4 i T5 → propietats (2.3, 2.4 i 2.9); T6 i T7 → adjunts (2.6 i 2.7); T8 → rang per menors (2.11 i 2.12); T9 i T10 → inversa (2.14 i 2.15).
+:::
+
+### Applet · Autoavaluació del tema {.unnumbered}
+
+Trieu el bloc que voleu entrenar —càlcul directe, propietats, adjunts, fer zeros, rang o inversa— i el nombre de preguntes; el plafó genera enunciats nous cada vegada. Escriu les matrius per files separades per `;`, usa fraccions del tipus `7/2` i respon `no existe` quan una matriu sigui singular. En cada fallada veuràs el pas en el qual el teu desenvolupament se separa del correcte, i el resum final indica quin apartat repassar.
+
+::: {#panel-autoevaluacion .applet-panel data-applet-det="autoevaluacion"}
+:::
+
+### Applet · Entrenador de determinants {.unnumbered}
+
+Aquest panell funciona a contrarellotge: proposa determinants i rangs de dificultat creixent i demana **només el resultat**. Pots fixar l'ordre de les matrius, decidir si apareixen zeros aprofitables o paràmetres i veure, després de cada resposta, el camí més curt que existia —sovint una propietat que estalviava tot el desenvolupament—.
+
+::: {#panel-entrenador .applet-panel data-applet-det="entrenador"}
+:::
+
+### Applet · Diagnòstic del motor {.unnumbered}
+
+Aquest panell no planteja exercicis: comprova que els applets funcionen en el vostre navegador, indicant quins mòduls s'han carregat i si la representació de fórmules està activa. Utilitzeu-ho només si algun applet apareix en blanc.
+
+::: {#panel-diagnostico .applet-panel data-applet-det="diagnostico"}
+:::
+
+## Què has de saber fer
+
+Màrcate un punt sol si podrias fer-ho en un examen, sense anotacions i sense dubtar:
+
+- Explicar què és un determinant, per a quines matrius està definit i per què $|A|$ no és un valor absolut.
+- Calcula els determinants d'ordre $2$ i $3$ amb $ad-bc$ i amb Sarrus, sabent que aquesta **només** val en l'ordre $3$.
+- Enunciar i **usar** les propietats, i conèixer l'efecte de cada operació elemental.
+- Distingir menor complementari i adjunt, i col·locar bé els signes del tauler d'escacs.
+- Desenvolupar per la línia amb més zeros, i fer zeros amb $F_i \to F_i + k\,F_j$ a les ordres $4$ i $5$.
+- Calcular el rang per orlat i discutir-lo amb paràmetre, sense oblidar cap cas.
+- Construeix $\operatorname{Adj}(A)$ i la vostra transposada, i comprovar que $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$.
+- Decidir si una matriu és regular o singular, calcular la inversa amb la fórmula dels adjunts, **comprovar-la** amb $A\cdot A^{-1} = I$ i discutir per a quins valors d'un paràmetre existeix.
+- Triar amb criteri entre determinants i Gauss-Jordan segons l'ordre.
+
+::: {.callout-tip}
+## Cap a on segueix això
+
+El tema següent són els **sistemes d'equacions lineals**, i tot això estava preparant el terreny. Un sistema s'escriu com una equació matricial $A\cdot X = B$, i les dues eines d'aquest tema decideixen el seu comportament: comparant el rang de la matriu de coeficients amb el de l'ampliada se sap si hi ha solució i quantes, i quan $A$ és quadrada amb $|A| \neq 0$ la solució és única i s'obté amb $X = A^{-1}B$ o amb quocients de determinants.
+
+Les discussions amb paràmetre que has practicat són les que apareixeran allà, amb una diferència: en lloc de «el rang és $2$» caldrà respondre «el sistema és compatible indeterminat». El càlcul serà el mateix; canviarà el que significa.
+:::
+
+## Resum del tema
+
+Un **determinant** és un nombre associat a cada matriu **quadrada**: $ad-bc$ en l'ordre $2$, la **regla de Sarrus** en l'ordre $3$ i, en qualsevol ordre, el desenvolupament pels **adjunts** d'una línia, $|A| = a_{i1}A_{i1} + \cdots + a_{in}A_{in}$, amb $A_{ij} = (-1)^{i+j}\alpha_{ij}$.
+
+Les **propietats** són l'eina més rendible: permeten anul·lar un determinant d'un cop d'ull quan hi ha una línia de zeros o dues línies proporcionals, extreure factors comuns d'una línia i fer zeros amb $F_i \to F_i + k\,F_j$, l'única operació que no altera el valor. Convé recordar que $F_i \leftrightarrow F_j$ canvia el signe, que $F_i \to k\,F_i$ multiplica per $k$, que $|kA| = k^n|A|$, que $|A\cdot B| = |A|\cdot|B|$ i que $|A+B| \neq |A| + |B|$ en general.
+
+D'aquí surten les dues aplicacions. El **rang** és l'ordre del major menor no nul i es calcula pregant fins que tots els orlats s'anul·len; amb paràmetres, la discussió gira entorn de les arrels de $\det = 0$. I **inversa** existeix si i només si $|A| \neq 0$, amb la fórmula
+$$
+A^{-1} = \frac{1}{|A|}\operatorname{Adj}(A)^t ,
+$$
+conseqüència de la identitat $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$. Un sol nombre decideix si una matriu té rang màxim, si les seves files són independents i si es pot invertir: això fa del determinant l'eina central de l'àlgebra del curs.

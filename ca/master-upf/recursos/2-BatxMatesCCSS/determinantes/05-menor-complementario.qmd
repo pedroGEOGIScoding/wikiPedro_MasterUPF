@@ -1,0 +1,442 @@
+---
+title: "Tema 2.5 Menor complementari d'un element"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 5 de 16)"
+filename: 05-menor-complementario
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició de menor complementari d'un element com a determinant de la matriu que queda en suprimir la seva fila i la seva columna, notació, càlcul sistemàtic en matrius d'ordre 3 i d'ordre 4, taula completa dels menors complementaris, recompte de quants hi ha, relació amb la reducció d'ordre i separació clara respecte del concepte d'adjunt, amb exemples resolts, errors típics i applets manipulables."
+categories: [determinants, menor complementari, submatrius, reducció d'ordre, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De què va aquest apartat
+
+Fins ara saps calcular determinants d'ordre $2$ amb la fórmula del producte creuat i d'ordre $3$ amb la regla de Sarrus. També sabeu utilitzar les propietats per a simplificar abans de calcular. Però si en un examen t'apareix un determinant d'ordre $4$, cap d'aquestes dues eines serveix: la fórmula d'ordre $2$ és massa curta i **la regla de Sarrus no es pot estendre a l'ordre 4**, per molt temptadores que resultin les diagonals.
+
+Fa falta una idea diferent, i aquesta idea és tan senzilla que resulta gairebé decebedora: **reduir l'ordre**. Si suposéssim convertir un determinant d'ordre $4$ en una combinació de determinants d'ordre $3$, el problema estaria resolt, perquè els d'ordre $3$ ja els sabem calcular. I si es pot baixar de $4$ a $3$, també es podrà baixar de $5$ a $4$, de $6$ a $5$, i així fins on calgui.
+
+La peça bàsica d'aquesta maquinària de reducció és el **menor complementari**. És simplement el determinant que queda quan tapes amb el dit la fila i la columna d'un element i calcules el determinant del que sobra. Res més. En aquest apartat aprendràs a construir-lo sense equivocar-te de fila ni de columna, a organitzar-los tots en una taula i a distingir-lo amb nitidesa del concepte que ve immediatament després, el **adjunt**, amb el qual es confon el noranta per cent de les vegades.
+
+Val la pena prendre's aquest apartat amb calma. És curt en teoria però decisiu en conseqüències: sobre ell es recolzen el desenvolupament per adjunts, el càlcul de determinants de qualsevol ordre, el rang per menors i la matriu inversa. Un error de concepte aquí s'arrossega durant tot el tema.
+
+## Suprimir una fila i una columna
+
+Abans de definir res, convé fixar amb precisió l'operació que està en el centre de tot: llevar-li a una matriu una fila sencera i una columna sencera.
+
+::: {.callout-note}
+## Definició: submatriu complementària d'un element
+
+Sigui $A$ una matriu **quadrada** d'ordre $n$ i sigui $a_{ij}$ un dels seus elements. S'anomena **submatriu complementària** de $a_{ij}$ a la matriu d'ordre $n-1$ que s'obté **suprimint completament la fila $i$ i la columna $j$** de $A$.
+
+Els elements que sobreviuen conserven la seva posició relativa: els que estaven a l'esquerra segueixen a l'esquerra i els que estaven a dalt segueixen a dalt. Simplement es tanquen els buits.
+:::
+
+Observa dos detalls que semblen obvis i que no obstant això són font constant de fallades:
+
+- Se suprimeix **la fila sencera i la columna sencera**, no només l'element $a_{ij}$. El mateix element desapareix, clar, però també desapareixen els seus $n-1$ companys de fila i els seus $n-1$ companys de columna. Dels $n^2$ elements inicials queden $(n-1)^2$.
+- La submatriu que queda és de nou **quadrada**, d'ordre $n-1$. Això no és casualitat: suprimim una fila i una columna, així que la matriu perd una unitat en cada dimensió. I com és quadrada, té determinant.
+
+Aquest determinant és precisament el que ens interessa.
+
+## Definició de menor complementari
+
+::: {.callout-note}
+## Definició: menor complementari
+
+Donada una matriu quadrada $A$ d'ordre $n$, s'anomena **menor complementari** de l'element $a_{ij}$, i s'escriu $\alpha_{ij}$, al **determinant d'ordre $n-1$** format per tots els elements de $A$ excepte els que pertanyen a la fila $i$ i a la columna $j$:
+
+$$
+\alpha_{ij} = \det\bigl(\text{submatriz de } A \text{ sense la fila } i \text{ ni la columna } j\bigr)
+$$
+
+El menor complementari és, per tant, **un nombre**, no una matriu.
+:::
+
+::: {.callout-warning}
+## Un menor complementari és un nombre
+
+Aquest és el primer punt on convé ser estricte. La submatriu que queda en tapar la fila i la columna **és una matriu**; el seu determinant **és un nombre**. Quan es demana $\alpha_{23}$ la resposta correcta és alguna cosa com $-2$, mai una taula de nombres entre parèntesis.
+
+En alguns textos es reserva la lletra $M_{ij}$ per a la submatriu i s'escriu $\alpha_{ij} = \det(M_{ij})$; en altres es diu directament $M_{ij}$ al número. Aquí s'usarà sempre $\alpha_{ij}$ per al nombre, que és la notació més estesa en Batxillerat, però si en un enunciat ves $M_{ij}$ ja saps que es refereix al mateix.
+:::
+
+Fixa't en un fet que sorprèn al principi: **el valor de $a_{ij}$ no intervé en el seu propi menor complementari**. L'element marca la posició, diu quina fila i quina columna cal suprimir, i després desapareix d'escena. Dues matrius que només es diferenciïn en l'element $a_{23}$ tenen exactament el mateix $\alpha_{23}$.
+
+### Exemple resolt 1: dos menors complementaris d'una matriu d'ordre 3
+
+Determina els més petits complementaris $\alpha_{11}$ i $\alpha_{23}$ de
+
+$$
+A = \begin{pmatrix} 2 & -1 & 0 \\ 0 & 1 & -2 \\ -2 & 0 & 1 \end{pmatrix}
+$$
+
+**Càlcul de $\alpha_{11}$.** L'element és $a_{11} = 2$, que ocupa la fila $1$ i la columna $1$. Suprimim aquesta fila i aquesta columna, és a dir, suprimim la primera fila completa $(2,\ -1,\ 0)$ i la primera columna completa $(2,\ 0,\ -2)$. Queden els quatre elements del quadrat inferior dret:
+
+$$
+\alpha_{11} = \begin{vmatrix} 1 & -2 \\ 0 & 1 \end{vmatrix} = 1\cdot 1 - (-2)\cdot 0 = 1
+$$
+
+**Càlcul de $\alpha_{23}$.** Ara l'element és $a_{23} = -2$, a la fila $2$ i a la columna $3$. S'elimina la segona fila $(0,\ 1,\ -2)$ i la tercera columna $(0,\ -2,\ 1)$. Sobreviuen la primera i la tercera files, restringides a les columnes primera i segona:
+
+$$
+\alpha_{23} = \begin{vmatrix} 2 & -1 \\ -2 & 0 \end{vmatrix} = 2\cdot 0 - (-1)\cdot(-2) = 0 - 2 = -2
+$$
+
+Observa que el $-2$ que ocupava la posició $(2,3)$ no apareix en el càlcul. El seu paper s'ha esgotat en indicar-nos quina línia i quina columna calia tapar.
+
+### Applet · Menor complementari {.unnumbered}
+
+Escriu una matriu quadrada, feu clic sobre un element i observeu com es ressaltaran la fila i la columna que se suprimiran abans que aparegui el determinant resultant. Experimenta canviant **només l'element seleccionat**: comprovaràs que el seu menor complementari no varia, perquè aquest nombre no intervé en el càlcul. Prova també a triar elements de les cantonades i del centre per veure quin submatriu queda en cada cas.
+
+::: {#panel-menorComp .applet-panel data-applet-det="menorComp"}
+:::
+
+### Exemple resolt 2: tots els menors complementaris d'una matriu d'ordre 3
+
+Calcula els nou menors complementaris de
+
+$$
+B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}
+$$
+
+Convé treballar de forma ordenada, fila per fila, per no saltar-se cap.
+
+**Primera fila.**
+
+$$
+\alpha_{11} = \begin{vmatrix} 2 & -1 \\ 1 & 2 \end{vmatrix} = 4 - (-1) = 5,
+\qquad
+\alpha_{12} = \begin{vmatrix} 3 & -1 \\ 1 & 2 \end{vmatrix} = 6 - (-1) = 7,
+\qquad
+\alpha_{13} = \begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} = 3 - 2 = 1
+$$
+
+**Segona fila.**
+
+$$
+\alpha_{21} = \begin{vmatrix} 0 & 4 \\ 1 & 2 \end{vmatrix} = 0 - 4 = -4,
+\qquad
+\alpha_{22} = \begin{vmatrix} 2 & 4 \\ 1 & 2 \end{vmatrix} = 4 - 4 = 0,
+\qquad
+\alpha_{23} = \begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} = 2 - 0 = 2
+$$
+
+**Tercera fila.**
+
+$$
+\alpha_{31} = \begin{vmatrix} 0 & 4 \\ 2 & -1 \end{vmatrix} = 0 - 8 = -8,
+\qquad
+\alpha_{32} = \begin{vmatrix} 2 & 4 \\ 3 & -1 \end{vmatrix} = -2 - 12 = -14,
+\qquad
+\alpha_{33} = \begin{vmatrix} 2 & 0 \\ 3 & 2 \end{vmatrix} = 4 - 0 = 4
+$$
+
+Llocs en forma de taula, els més petits complementaris de $B$ són
+
+$$
+\begin{pmatrix} 5 & 7 & 1 \\ -4 & 0 & 2 \\ -8 & -14 & 4 \end{pmatrix}
+$$
+
+Tres comentaris sobre aquesta taula:
+
+- **Apareix un zero.** $\alpha_{22} = 0$ perquè la submatriu $\begin{pmatrix} 2 & 4 \\ 1 & 2\end{pmatrix}$ té les files proporcionals. Que un menor complementari s'anul·li és perfectament normal i no indica cap error.
+- **La taula no s'assembla a $B$.** No hi ha cap relació posició a posició entre $b_{ij}$ i $\alpha_{ij}$: el primer és una dada de partida i el segon és el resultat d'un càlcul amb tots els altres elements.
+- **Els signes de la taula són els que surten dels determinants.** Encara no hem aplicat cap signe addicional. Això arribarà en l'apartat següent i és exactament el que converteix un menor complementari en un adjunt.
+
+### Applet · Taula completa de menors {.unnumbered}
+
+Introdueix una matriu quadrada d'ordre $3$ o $4$ i genera de cop la taula amb tots els seus menors complementaris; comprova després un o dos d'ells a mà per assegurar-te que el criteri que uses en suprimir files i columnes coincideix amb el de l'applet. Fixa't en particular en si apareixen zeros i cerca en la matriu original la raó que els produeix.
+
+::: {#panel-tablaMenores .applet-panel data-applet-det="tablaMenores"}
+:::
+
+## Menors complementaris en ordre 4
+
+En ordre $3$ els menors complementaris són determinants d'ordre $2$ i es calculen de cap. En ordre $4$ són determinants d'ordre $3$, així que cadascun exigeix una regla de Sarrus completa. El procediment, no obstant això, és idèntic.
+
+### Exemple resolt 3: menors complementaris d'una matriu d'ordre 4
+
+Sigui
+
+$$
+C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}
+$$
+
+**Menor complementari $\alpha_{11}$.** Se suprimeixen la primera fila i la primera columna:
+
+$$
+\alpha_{11} = \begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix}
+$$
+
+Apliquem Sarrus. Productes amb signe positiu: $2\cdot 0\cdot 2 = 0$, $3\cdot 3\cdot 0 = 0$ i $6\cdot 4\cdot(-1) = -24$. Productes amb signe negatiu: $6\cdot 0\cdot 0 = 0$, $2\cdot 3\cdot(-1) = -6$ i $3\cdot 4\cdot 2 = 24$. Per tant
+
+$$
+\alpha_{11} = \bigl(0 + 0 + (-24)\bigr) - \bigl(0 + (-6) + 24\bigr) = -24 - 18 = -42
+$$
+
+**Menor complementari $\alpha_{22}$.** Se suprimeixen la segona fila i la segona columna:
+
+$$
+\alpha_{22} = \begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+$$
+
+Els productes positius són $2\cdot 0\cdot 2 = 0$, $0\cdot 3\cdot 1 = 0$ i $7\cdot 2\cdot(-1) = -14$; els negatius, $7\cdot 0\cdot 1 = 0$, $2\cdot 3\cdot(-1) = -6$ i $0\cdot 2\cdot 2 = 0$. Així:
+
+$$
+\alpha_{22} = -14 - (-6) = -8
+$$
+
+**Menor complementari $\alpha_{43}$.** Se suprimeixen la quarta fila i la tercera columna. Queden les tres primeres files amb les columnes primera, segona i quarta:
+
+$$
+\alpha_{43} = \begin{vmatrix} 2 & 1 & 7 \\ 1 & 2 & 6 \\ 2 & 4 & 3 \end{vmatrix} = (12 + 12 + 28) - (28 + 48 + 3) = 52 - 79 = -27
+$$
+
+**Menor complementari $\alpha_{34}$.** Se suprimeixen la tercera fila i la quarta columna:
+
+$$
+\alpha_{34} = \begin{vmatrix} 2 & 1 & 0 \\ 1 & 2 & 3 \\ 1 & 0 & -1 \end{vmatrix} = \bigl(-4 + 3 + 0\bigr) - \bigl(0 + 0 - 1\bigr) = -1 - (-1) = 0
+$$
+
+Que $\alpha_{34}$ valgui $0$ no té res de particular: la tercera columna d'aquesta submatriu és combinació lineal de les altres dues.
+
+::: {.callout-caution}
+## S'ha produït un error en suprimir la línia
+
+Quan la matriu és d'ordre $4$ o $5$, l'error més freqüent no està en el càlcul del determinant petit, sinó en **haver ratllat la fila o la columna equivocada**. Sol deure's a dues causes:
+
+- **Compta des de zero.** Els índexs s'expliquen des de $1$: la primera fila és la fila $1$, no la fila $0$. Si a $\alpha_{23}$ ratxes la fila $3$ i la columna $4$, tota la resta sobra.
+- **Invertir l'ordre dels índexs.** A $\alpha_{ij}$, el primer índex és **sempre la fila** i el segon és **sempre la columna**. $\alpha_{23}$ i $\alpha_{32}$ són en general nombres diferents: a la matriu $C$ de l'exemple, $\alpha_{34} = 0$ mentre que $\alpha_{43} = -27$.
+
+Un truc molt eficaç: abans d'escriure res, tatxa físicament amb el llapis la fila i la columna sobre l'enunciat. El que quedi sense ratllar és exactament la submatriu.
+:::
+
+## Quants menors complementaris té una matriu
+
+Cada posició $(i,j)$ de la matriu dóna lloc a un mínim complementari, així que una matriu quadrada d'ordre $n$ té exactament $n^2$ menors complementaris:
+
+- ordre $2$: $4$ menors complementaris, i tots són determinants d'ordre $1$, és a dir, números solts;
+- ordre $3$: $9$ menors complementaris, tots d'ordre $2$;
+- ordre $4$: $16$ menors complementaris, tots d'ordre $3$;
+- ordre $5$: $25$ menors complementaris, tots d'ordre $4$.
+
+::: {.callout-tip}
+## El cas de l'ordre 2, que sembla un joc de paraules
+
+En una matriu $A = \begin{pmatrix} a & b \\ c & d\end{pmatrix}$, el més petit complementari de $a$ s'obté tapant la primera fila i la primera columna. Queda un únic element, $d$, i el determinant d'ordre $1$ de la matriu $(d)$ és el mateix $d$. És a dir:
+
+$$
+\alpha_{11} = d, \qquad \alpha_{12} = c, \qquad \alpha_{21} = b, \qquad \alpha_{22} = a
+$$
+
+Cada menor complementari és simplement **l'element de la cantonada oposada**. Aquest cas, aparentment trivial, explica d'on surt la fórmula $|A| = ad - bc$ quan l'escrivim com $a\cdot\alpha_{11} - b\cdot\alpha_{12} = a d - b c$. El desenvolupament per adjunts que veuràs en els apartats següents ja estava amagat en la fórmula d'ordre $2$ des del principi.
+:::
+
+::: {.callout-important}
+## Per què aquesta definició és tan útil
+
+Un determinant d'ordre $n$ és, per definició, una suma de $n!$ productes. Per a $n = 4$ això són $24$ productes de quatre factors; per a $n = 5$, $120$ productes de cinc factors. Calcular-los un a un és inviable en un examen i gairebé ho és a mà en qualsevol circumstància.
+
+Els menors complementaris permeten reorganitzar aquesta suma gegantina **agrupant els productes segons quin element d'una línia fixa apareix en ells**. Dels $n!$ productes, exactament $(n-1)!$ contenen l'element $a_{i1}$, altres $(n-1)!$ contenen a $a_{i2}$, i així successivament. Quan es treu factor comú a $a_{ij}$ en el seu grup, el que queda entre parèntesis és —excepte un signe— el menor complementari $\alpha_{ij}$.
+
+Aquest és el motiu profund que la fórmula del desenvolupament per adjunts funcioni, i explica per què el menor complementari apareix pertot arreu en la resta del tema: és la peça que converteix un problema d'ordre $n$ en diversos problemes d'ordre $n-1$.
+:::
+
+## La distinció que cal tenir claríssima
+
+Aquest apartat i el següent introdueixen dos objectes gairebé idèntics i amb noms semblants. Val la pena avançar-ho aquí, perquè és **l'error típic central de tot el tema**.
+
+::: {.callout-caution}
+## Menor complementari no és el mateix que
+
+- El **menor complementari** $\alpha_{ij}$ és el determinant de la submatriu que queda en tapar la fila $i$ i la columna $j$. Es calcula i ja està: no se li afegeix cap signe.
+- El **adjunt** $A_{ij}$ és aquest mateix nombre **multiplicat per $(-1)^{i+j}$**, és a dir, amb el signe conservat o canviat segons la posició.
+
+En conseqüència:
+
+$$
+A_{ij} = (-1)^{i+j}\,\alpha_{ij}
+$$
+
+Els dos coincideixen quan $i+j$ és parell i són **oposats** quan $i+j$ és senar. A la matriu $B$ de l'exemple resolt 2, $\alpha_{12} = 7$ però $A_{12} = -7$; en canvi $\alpha_{11} = 5$ i també $A_{11} = 5$.
+
+Regla pràctica: si l'enunciat diu «menor complementari», **no toquin el signe**. Si diu «adjunt», mira la paritat de $i+j$. Posar un signe de més o de menys on no toca canvia el resultat final del determinant i és la causa número u de resultats erronis en aquest tema.
+:::
+
+::: {.callout-tip}
+## On es tornaran a trobar aquests números
+
+- En el **desenvolupament per adjunts**, per a calcular determinants de qualsevol ordre.
+- En el **càlcul de l'interval per menors**, on es generalitza la idea a submatrius qualssevol, no només a les que s'obtenen tapant una fila i una columna.
+- A la **matriu dels adjunts** i a la fórmula de la **matriu inversa**, on cal calcular els $n^2$ adjunts de cop. Si has après a organitzar la taula dels menors complementaris, aquest càlcul es torna mecànic.
+
+Calcular menors complementaris amb ordre i sense errors de signe és, per tant, una inversió que s'amortitza tres o quatre vegades al llarg del tema.
+:::
+
+## Resum de l'apartat
+
+- La **submatriu complementària** de $a_{ij}$ s'obté suprimint la fila $i$ i la columna $j$ completes. És quadrada d'ordre $n-1$.
+- El **menor complementari** $\alpha_{ij}$ és el determinant d'aquesta submatriu. És un **nombre**, no una matriu.
+- El valor de $a_{ij}$ **no intervé** en el càlcul de $\alpha_{ij}$: només assenyala quina fila i quina columna cal suprimir.
+- El primer índex indica la **fila** i el segon, la **columna**. En general $\alpha_{ij} \neq \alpha_{ji}$.
+- Una matriu d'ordre $n$ té $n^2$ més petits complementaris, tots ells d'ordre $n-1$.
+- En ordre $2$, el menor complementari de cada element és l'element de la cantonada oposada.
+- Que un menor complementari valgui $0$ és normal: indica que la submatriu té línies proporcionals o dependents.
+- El **adjunt** és el més petit complementari amb el signe $(-1)^{i+j}$ davant: $A_{ij} = (-1)^{i+j}\alpha_{ij}$. No són sinònims.
+
+## Exercicis proposats
+
+**1 (bàsic).** Donada $A = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$, calcula els seus quatre més petits complementaris.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Cada submatriu és d'ordre $1$, de manera que el seu determinant és el mateix element que queda:
+
+$$
+\alpha_{11} = 5, \qquad \alpha_{12} = 4, \qquad \alpha_{21} = -1, \qquad \alpha_{22} = 3
+$$
+
+Com es va anunciar, cadascun és l'element de la cantonada oposada.
+:::
+
+**2 (bàsic).** Calcula $\alpha_{12}$ i $\alpha_{31}$ de $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 1 \\ 5 & -1 & 0 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Per a $\alpha_{12}$ se suprimeixen la fila $1$ i la columna $2$:
+
+$$
+\alpha_{12} = \begin{vmatrix} 2 & 1 \\ 5 & 0 \end{vmatrix} = 0 - 5 = -5
+$$
+
+Per a $\alpha_{31}$ se suprimeixen la fila $3$ i la columna $1$:
+
+$$
+\alpha_{31} = \begin{vmatrix} 2 & 3 \\ 4 & 1 \end{vmatrix} = 2 - 12 = -10
+$$
+:::
+
+**3 (bàsic).** Escriu la taula completa dels nou menors complementaris de $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 3 & -1 \\ 2 & 1 & 1 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+$$
+\alpha_{11} = \begin{vmatrix} 3 & -1 \\ 1 & 1\end{vmatrix} = 4,
+\quad
+\alpha_{12} = \begin{vmatrix} 0 & -1 \\ 2 & 1\end{vmatrix} = 2,
+\quad
+\alpha_{13} = \begin{vmatrix} 0 & 3 \\ 2 & 1\end{vmatrix} = -6
+$$
+
+$$
+\alpha_{21} = \begin{vmatrix} 0 & 2 \\ 1 & 1\end{vmatrix} = -2,
+\quad
+\alpha_{22} = \begin{vmatrix} 1 & 2 \\ 2 & 1\end{vmatrix} = -3,
+\quad
+\alpha_{23} = \begin{vmatrix} 1 & 0 \\ 2 & 1\end{vmatrix} = 1
+$$
+
+$$
+\alpha_{31} = \begin{vmatrix} 0 & 2 \\ 3 & -1\end{vmatrix} = -6,
+\quad
+\alpha_{32} = \begin{vmatrix} 1 & 2 \\ 0 & -1\end{vmatrix} = -1,
+\quad
+\alpha_{33} = \begin{vmatrix} 1 & 0 \\ 0 & 3\end{vmatrix} = 3
+$$
+
+La taula és $\begin{pmatrix} 4 & 2 & -6 \\ -2 & -3 & 1 \\ -6 & -1 & 3 \end{pmatrix}$.
+:::
+
+**4 (mitjà).** Calcula $\alpha_{23}$ i $\alpha_{32}$ de $C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$ i comprova que són diferents.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Per a $\alpha_{23}$ suprimim la fila $2$ i la columna $3$:
+
+$$
+\alpha_{23} = \begin{vmatrix} 2 & 1 & 7 \\ 2 & 4 & 3 \\ 1 & 0 & 2 \end{vmatrix} = (16 + 3 + 0) - (28 + 0 + 4) = 19 - 32 = -13
+$$
+
+Per a $\alpha_{32}$ suprimim la fila $3$ i la columna $2$:
+
+$$
+\alpha_{32} = \begin{vmatrix} 2 & 0 & 7 \\ 1 & 3 & 6 \\ 1 & -1 & 2 \end{vmatrix} = (12 + 0 - 7) - (21 - 12 + 0) = 5 - 9 = -4
+$$
+
+En efecte, $\alpha_{23} = -13 \neq -4 = \alpha_{32}$: l'ordre dels índexs importa.
+:::
+
+**5 (mitjà).** Sigui $A$ una matriu d'ordre $3$ la segona fila de la qual és $(0,\ 0,\ 0)$. Què podeu afirmar sobre $\alpha_{21}$, $\alpha_{22}$ i $\alpha_{23}$? Y sobre $\alpha_{11}$?
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+En calcular $\alpha_{21}$, $\alpha_{22}$ o $\alpha_{23}$ se suprimeix precisament la fila de zeros, així que la submatriu resultant està formada per les files primera i tercera: **no hi ha cap raó perquè aquests menors s'anul·lin**, i en general valdran el que valguin.
+
+En canvi, en calcular $\alpha_{11}$ se suprimeix la fila $1$, de manera que la fila de zeros **seguiu present** a la submatriu. Un determinant amb una línia de zeros val $0$, després $\alpha_{11} = 0$. El mateix passa amb $\alpha_{12}$, $\alpha_{13}$, $\alpha_{31}$, $\alpha_{32}$ i $\alpha_{33}$: tots els més petits complementaris d'elements que **no** són a la segona fila són nuls.
+:::
+
+**6 (mitjà).** Se sap que en una matriu d'ordre $4$ es compleix $\alpha_{14} = 0$. Es pot deduir d'aquí que $a_{14} = 0$? Justifícal.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+No. El menor complementari $\alpha_{14}$ es calcula amb la submatriu que **no conté** ni la fila $1$ ni la columna $4$, de manera que el valor de $a_{14}$ no intervé en absolut. Que $\alpha_{14}$ sigui nul només informa que aquesta submatriu d'ordre $3$ té les seves files linealment dependents.
+
+Per exemple, a la matriu $C$ de l'exercici 4 es compleix $\alpha_{34} = 0$ i no obstant això $a_{34} = 3 \neq 0$.
+:::
+
+**7 (mitjà).** A la matriu $B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$ se sap que $|B| = 14$. Calcula la suma $2\alpha_{11} - 0\cdot\alpha_{12} + 4\alpha_{13}$ i compareu-la amb $|B|$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Amb els valors calculats en l'exemple resolt 2, $\alpha_{11} = 5$, $\alpha_{12} = 7$ i $\alpha_{13} = 1$:
+
+$$
+2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 10 - 0 + 4 = 14
+$$
+
+Coincideix amb $|B| = 14$. Els signes alterns $+,\,-,\,+$ que hem usat són exactament els factors $(-1)^{1+j}$: acaben d'aplicar, sense saber-ho, el desenvolupament pels adjunts de la primera fila que s'estudia en l'apartat 2.7.
+:::
+
+**8 (avançat).** Quants menors complementaris tenen una matriu d'ordre $6$? De quina ordre és cadascun? Si per a calcular un determinant d'ordre $2$ calen $2$ productes i per a un d'ordre $3$ calen $6$, estima quants productes costaria calcular **tots** els menors complementaris d'una matriu d'ordre $4$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Una matriu d'ordre $6$ té $6^2 = 36$ menors complementaris, cadascun d'ells un determinant d'ordre $5$.
+
+En ordre $4$ hi ha $4^2 = 16$ menors complementaris, i cadascun és un determinant d'ordre $3$ que per Sarrus costa $6$ productes de tres factors. En total, $16\cdot 6 = 96$ productes. És molta feina, i per això en la pràctica **mai es calculen els setze**: en el desenvolupament per adjunts n'hi ha prou amb els d'una sola línia, i si aquesta línia té zeros, amb menys encara.
+:::
+
+**9 (avançat).** Sigui $A$ una matriu quadrada d'ordre $3$ i $A^{t}$ la vostra transposada. Relaciona el menor complementari $\alpha_{ij}$ de $A$ amb el menor complementari corresponent de $A^{t}$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+En transposar, la fila $i$ de $A$ es converteix en la columna $i$ de $A^{t}$ i la columna $j$ de $A$ es converteix en la fila $j$ de $A^{t}$. Suprimir a $A$ la fila $i$ i la columna $j$ equival, per tant, a suprimir a $A^{t}$ la fila $j$ i la columna $i$, i les dues submatrius que queden són transposades l'una de l'altra.
+
+Com el determinant d'una matriu coincideix amb el de la seva transposada, es conclou:
+
+$$
+\alpha_{ij}(A) = \alpha_{ji}\bigl(A^{t}\bigr)
+$$
+
+És la traducció als menors complementaris de la primera propietat dels determinants: tot el que val per a files val per a columnes.
+:::

@@ -1,0 +1,216 @@
+---
+title: "Tema 3.2 El factorial"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 2 de 9)"
+filename: 02-factorial
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició del factorial, el conveni 0 = 1, la relació recursiva, la simplificació de quocients de factorials i el creixement explosiu de n, amb calculadora i visualitzador manipulables."
+categories: [combinatòria, factorial, simplificació, creixement, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Per què necessitem una notació nova
+
+Imagina que vols col·locar 8 llibres diferents en una prestatgeria. Per al primer buit tens 8 opcions; una vegada col·locat, per al segon et queden 7; després 6, i així fins a l'últim. Pel principi de multiplicació hi ha
+
+$$
+8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 40\,320
+$$
+
+ordenacions diferents. Aquest tipus de producte —tots els nombres naturals des de $n$ fins a $1$— apareix tantes vegades en combinatòria que mereix un símbol propi.
+
+## Definició
+
+::: {.callout-note}
+## Factorial d'un nombre natural
+
+Per a $n \in \mathbb{N}$ amb $n \geq 1$, es defineix el **factorial de $n$**, i s'escriu $n!$, com el producte de tots els nombres naturals des de $1$ fins a $n$:
+
+$$
+n! = n \cdot (n-1) \cdot (n-2) \cdot \ldots \cdot 3 \cdot 2 \cdot 1 .
+$$
+
+A més, per conveni,
+
+$$
+0! = 1 .
+$$
+:::
+
+Els primers valors són:
+
+| $n$ | $n!$ | Desenvolupament |
+|:---:|---:|:---|
+| $0$ | $1$ | per conveni |
+| $1$ | $1$ | $1$ |
+| $2$ | $2$ | $2 \cdot 1$ |
+| $3$ | $6$ | $3 \cdot 2 \cdot 1$ |
+| $4$ | $24$ | $4 \cdot 3 \cdot 2 \cdot 1$ |
+| $5$ | $120$ | $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$ |
+| $6$ | $720$ | $6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$ |
+| $7$ | $5\,040$ | $7 \cdot 6!$ |
+| $8$ | $40\,320$ | $8 \cdot 7!$ |
+| $10$ | $3\,628\,800$ | $10 \cdot 9!$ |
+| $11$ | $39\,916\,800$ | $11 \cdot 10!$ |
+
+: Primers valors del factorial {.ap-tbl .ap-cmb}
+
+### Per què $0! = 1$ i no $0$?
+
+És una pregunta excel·lent i mereix una resposta raonada, no un «perquè sí».
+
+**Primera raó: coherència amb la recursió.** De la definició se segueix immediatament que
+
+$$
+n! = n \cdot (n-1)! \qquad \text{per a } n \geq 1 .
+$$
+
+Si apliquem aquesta igualtat amb $n = 1$ obtenim $1! = 1 \cdot 0!$, és a dir, $1 = 0!$. L'única definició que manté la regla vàlida fins a baix és $0! = 1$.
+
+**Segona raó: el producte buit.** En matemàtiques, un producte sense factors val $1$, igual que una suma sense sumands val $0$. Com $0!$ és el producte de «cap número», val $1$.
+
+**Tercera raó: sentit combinatori.** $n!$ compte de quantes maneres es poden ordenar $n$ objectes. De quantes maneres es pot ordenar el conjunt buit? D'exactament una: no col·locant res. Per tant $0! = 1$.
+
+::: {.callout-important}
+## Cura amb la calculadora i amb el signe
+
+- $n!$ només està definit per a **enters no negatius**. No existeix $(-3)!$ ni $(2{,}5)!$ en aquest curs.
+- $n!$ **no és distributiu**: en general $(a+b)! \neq a! + b!$. Per exemple, $(2+3)! = 120$ mentre que $2! + 3! = 2 + 6 = 8$.
+- Tampoc $(a \cdot b)! = a! \cdot b!$. Per exemple, $(2 \cdot 3)! = 720$ i $2! \cdot 3! = 12$.
+:::
+
+### Applet · Calculadora de factorials {.unnumbered}
+
+::: {#panel-factorial .applet-panel data-applet-est3="factorial"}
+:::
+
+## La relació recursiva i el seu ús pràctic
+
+La igualtat
+
+$$
+n! = n \cdot (n-1)!
+$$
+
+es pot encadenar tantes vegades com convingui:
+
+$$
+n! = n \cdot (n-1) \cdot (n-2)! = n \cdot (n-1) \cdot (n-2) \cdot (n-3)! = \ldots
+$$
+
+Aquesta és l'eina que permet **simplificar quocients de factorials sense calcular-los**, cosa imprescindible perquè els factorials es disparen de seguida.
+
+### Exemple guiat
+
+Simplifica $\dfrac{8!}{5!}$.
+
+En lloc de calcular $8! = 40\,320$ i $5! = 120$, desenvolupem el numerador només fins a arribar a $5!$:
+
+$$
+\frac{8!}{5!} = \frac{8 \cdot 7 \cdot 6 \cdot 5!}{5!} = 8 \cdot 7 \cdot 6 = 336 .
+$$
+
+Observa que queden exactament $8 - 5 = 3$ factors, començant per $8$ i baixant. Aquesta és l'estructura que reapareixerà en les variacions.
+
+### Altres exemples
+
+$$
+\frac{10!}{8!} = 10 \cdot 9 = 90, \qquad
+\frac{7!}{7!} = 1, \qquad
+\frac{n!}{(n-1)!} = n .
+$$
+
+Un cas una mica més elaborat:
+
+$$
+\frac{(n+2)!}{n!} = \frac{(n+2)(n+1) \cdot n!}{n!} = (n+2)(n+1) = n^2 + 3n + 2 .
+$$
+
+::: {.callout-tip}
+## Regla pràctica de simplificació
+
+Per a simplificar $\dfrac{a!}{b!}$ amb $a > b$: escriu el numerador baixant des de $a$ i **pàrate just a $b!$**. El que queda a dalt són $a - b$ factors consecutius:
+
+$$
+\frac{a!}{b!} = a \cdot (a-1) \cdot \ldots \cdot (b+1).
+$$
+:::
+
+::: {.callout-warning}
+## Errors freqüents en simplificar
+
+- $\dfrac{8!}{4!} \neq 2!$. No es «divideixen els nombres de dins». El resultat correcte és $8 \cdot 7 \cdot 6 \cdot 5 = 1\,680$.
+- $\dfrac{6!}{2! \cdot 3!}$ **no** se simplifica cancel·lant $2!$ contra part de $6!$ a ull: cal desenvolupar amb cura. Aquí $\dfrac{720}{2 \cdot 6} = 60$.
+:::
+
+### Applet · Simplificar factorials {.unnumbered}
+
+::: {#panel-simplifica .applet-panel data-applet-est3="simplifica"}
+:::
+
+## Equacions amb factorials
+
+En els exàmens apareixen equacions senzilles on la incògnita està dins d'un factorial. L'estratègia sempre és la mateixa: **simplificar fins a convertir-la en una equació polinòmica**.
+
+**Exemple.** Ressol $\dfrac{(n+1)!}{(n-1)!} = 42$.
+
+$$
+\frac{(n+1)!}{(n-1)!} = \frac{(n+1) \cdot n \cdot (n-1)!}{(n-1)!} = (n+1) \cdot n = n^2 + n .
+$$
+
+Per tant $n^2 + n - 42 = 0$, les solucions del qual són $n = 6$ i $n = -7$. Com $n$ ha de ser un enter no negatiu i a més $n - 1 \geq 0$, l'única solució vàlida és
+
+$$
+n = 6 .
+$$
+
+::: {.callout-note}
+## No oblideu descartar solucions
+
+Tota equació amb factorials porta condicions implícites: els arguments dels factorials han de ser **enters majors o iguals que zero**. Resoldre l'equació és la meitat del treball; comprovar quines solucions tenen sentit és l'altra meitat.
+:::
+
+## El creixement explosiu del factorial
+
+El factorial creix més de pressa que qualsevol funció exponencial. Compara:
+
+| $n$ | $2^n$ | $n^3$ | $n!$ |
+|:---:|---:|---:|---:|
+| $5$ | $32$ | $125$ | $120$ |
+| $10$ | $1\,024$ | $1\,000$ | $3\,628\,800$ |
+| $15$ | $32\,768$ | $3\,375$ | $\approx 1{,}31 \cdot 10^{12}$ |
+| $20$ | $1\,048\,576$ | $8\,000$ | $\approx 2{,}43 \cdot 10^{18}$ |
+
+: Comparació de ritmes de creixement {.ap-tbl .ap-cmb}
+
+Per fer-se una idea: $52!$, el nombre de baralles de pòquer diferents, és aproximadament $8 \cdot 10^{67}$, un nombre major que la quantitat estimada d'àtoms de la nostra galàxia. Cada vegada que baralles bé una baralla de 52 cartes, obtingues amb gairebé total seguretat una ordenació que **mai ha existit abans** en la història de l'univers.
+
+::: {.callout-tip}
+## Pensament crític
+
+Aquest creixement explica per què la combinatòria és útil i per què la força bruta no ho és. Un ordinador que examinés mil milions d'ordenacions per segon trigaria més que l'edat de l'univers a recórrer les $20!$ ordenacions de 20 objectes. Comptar amb fórmula no és una comoditat: en molts casos és la **única** via possible.
+:::
+
+### Applet · Creixement del factorial {.unnumbered}
+
+::: {#panel-crecimiento .applet-panel data-applet-est3="crecimiento"}
+:::
+
+## Repàs ràpid
+
+- $n! = n \cdot (n-1) \cdot \ldots \cdot 2 \cdot 1$, i per conveni $0! = 1$.
+- La relació clau és $n! = n \cdot (n-1)!$; encadenant-la se simplifiquen els quocients.
+- $\dfrac{a!}{b!}$ amb $a > b$ deixa $a - b$ factors consecutius començant en $a$.
+- El factorial **no** és distributiu respecte de la suma ni del producte.
+- $n!$ creix més ràpid que qualsevol exponencial: per això fa falta comptar amb fórmules i no enumerant.

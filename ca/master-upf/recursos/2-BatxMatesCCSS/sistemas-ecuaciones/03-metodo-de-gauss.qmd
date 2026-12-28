@@ -1,0 +1,226 @@
+---
+title: "Tema 3.3 Mètode de Gauss per a resoldre sistemes"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Sistemes d'equacions (Part 3 de 9)"
+filename: 03-metodo-de-gauss
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El mètode de Gauss converteix qualsevol sistema en un escalonat equivalent mitjançant transformacions elementals. Funciona sempre, sense condicions, i a més classifica el sistema amb només mirar l'última fila no nul·la de la matriu ampliada."
+categories: [sistemes d'equacions, mètode de Gauss, transformacions elementals, discussió, paràmetre, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El mètode que funciona sempre
+
+La matriu inversa exigia dues condicions. Gauss no exigeix cap: serveix per a qualsevol sistema, amb més equacions que incògnites o al contrari, compatible o incompatible.
+
+I fa dues coses alhora. **Resol ** el sistema i, de pas, el **classifica**. Per això és l'eina de referència del tema, i dos dels vuit objectius parlen directament d'ella.
+
+## Sistemes equivalents
+
+Dos sistemes són **equivalents** si tenen les mateixes solucions, encara que no tinguin el mateix nombre d'equacions cite:file:250.
+
+I per a passar d'un sistema a un altre equivalent s'usen les **teccions elementals** cite:file:245:
+
+1. **Intercanvia** dues equacions: $E_i \leftrightarrow E_j$.
+2. **Multiplica o divideix ** una equació per un nombre diferent de zero: $E_i \to aE_i$.
+3. **Substituir** una equació per la suma d'ella mateixa més una altra multiplicada per un nombre: $E_i \to E_i + bE_j$.
+
+I a més es pot **suprimir** una equació que sigui combinació lineal de les altres, perquè no aporta informació cite:file:250.
+
+::: {.callout-important}
+## La condició «diferent de zero» no és un adorn
+
+Si multipliqueu una equació per zero, la converteix en $0=0$ i **destrueix informació**: el sistema resultant ja no és equivalent, perquè tindria més solucions que l'original.
+
+Aquest és la mateixa cura que calia tenir en el tema 1 amb el rang, i pel mateix motiu.
+:::
+
+## El procediment
+
+El mètode consisteix a escriure la **matriu ampliada** i esglaonar fins que tots els elements per sota de la diagonal siguin zero cite:file:245.
+
+### Exemple desenvolupat del llibre
+
+Resolguem
+
+$$
+\left\{\begin{aligned} x-3y+2z &= -1 \\ -2x+4z &= -6 \\ x-2y+z &= 0 \end{aligned}\right.
+$$
+
+**Pas 1.** Escrivim la matriu ampliada:
+
+$$
+\left(\begin{array}{ccc|c} 1 & -3 & 2 & -1 \\ -2 & 0 & 4 & -6 \\ 1 & -2 & 1 & 0 \end{array}\right)
+$$
+
+**Pas 2.** Fem zeros a la primera columna amb $E_2 \to E_2 + 2E_1$ i $E_3 \to E_3 - E_1$:
+
+$$
+\left(\begin{array}{ccc|c} 1 & -3 & 2 & -1 \\ 0 & -6 & 8 & -8 \\ 0 & 1 & -1 & 1 \end{array}\right)
+$$
+
+**Pas 3.** Intercanviem les files segona i tercera, per tenir un 1 com a pivot, i fem zero sota:
+
+$$
+\left(\begin{array}{ccc|c} 1 & -3 & 2 & -1 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 2 & -2 \end{array}\right)
+$$
+
+**Pas 4.** Tornem a escriure el sistema i resolem des de dalt: de $2z=-2$ surt $z=-1$; de $y-z=1$ surt $y=0$; i de la primera, $x=1$ cite:file:245.
+
+::: {.callout-tip}
+## Dos consells que eviten fraccions
+
+**Col·loca un 1 com a pivot** sempre que pugueu, intercanviant files. Treballar amb pivot 1 elimina totes les fraccions del procés.
+
+**No arrosseguis denominadors.** Si una equació queda amb fraccions, multiplícala pel mínim comú múltiple abans de seguir: és una transformació permesa i el sistema continua sent equivalent.
+:::
+
+### Applet · Mètode de Gauss {.unnumbered}
+
+<div data-applet-sis="gauss"></div>
+
+## Discuteix amb Gauss
+
+**Discuteix ** un sistema és classificar-lo segons el nombre de solucions cite:file:245. Amb Gauss es fa mirant la **última fila no nul·la** de la matriu ampliada, i només hi ha tres casos cite:file:245:
+
+| Forma de l'última fila no nul·la | Situació | Tipus |
+|---|---|---|
+| Hi ha tantes equacions vàlides com incògnites | es buida tot | SCD |
+| Hi ha més incògnites que equacions vàlides | queden paràmetres | SCI |
+| Coeficients nuls i terme independent no nul | $0 = b$ impossible | SI |
+
+::: {.callout-note}
+## Dos exemples que es diferencien en un sol nombre
+
+El llibre compara aquests dos sistemes cite:file:245:
+
+$$
+\left\{\begin{aligned} x+y-z &= 2 \\ 2x-y+2z &= -2 \\ 3x+z &= \mathbf{0} \end{aligned}\right.
+\qquad
+\left\{\begin{aligned} x+y-z &= 2 \\ 2x-y+2z &= -2 \\ 3x+z &= \mathbf{1} \end{aligned}\right.
+$$
+
+En esglaonar, el primer es queda amb **dos** equacions i tres incògnites: compatible indeterminat. El segon produeix l'equació $0 = -1$: incompatible.
+
+Només canvia l'últim nombre, i el sistema passa de tenir infinites solucions a no tenir cap. Aquí es veu que la compatibilitat **no depèn només dels coeficients**: els termes independents també decideixen.
+:::
+
+::: {.callout-warning}
+## Files de zero: quan es poden tirar
+
+Si en esglaonar et queda una fila **entera** de zeros, terme independent inclòs, aquesta equació és trivial i es pot suprimir: era combinació lineal de les altres i no aportava res cite:file:245.
+
+Però si la fila té els coeficients a zero i el terme independent **no**, no es pot tirar: és el senyal que el sistema és incompatible.
+
+Confondre aquests dos casos és l'error de lectura més freqüent de l'apartat.
+:::
+
+### Applet · Discutir amb Gauss {.unnumbered}
+
+<div data-applet-sis="gaussdisc"></div>
+
+## Discussió amb un paràmetre
+
+Es diu que un sistema **depèn d'un paràmetre** quan algun dels seus coeficients o termes independents és un nombre real que pot prendre qualsevol valor cite:file:245.
+
+Discutir-ho és identificar per a quins valors del paràmetre és SCD, SCI o SI.
+
+### Exemple resolt del llibre
+
+$$
+\left\{\begin{aligned} 2x-y+2z &= 2 \\ 2x-4z &= -4 \\ -y+\lambda z &= 1 \end{aligned}\right.
+$$
+
+S'escalona fins a obtenir un sistema equivalent, i s'analitza l'última fila. Apareix el factor $\lambda - 6$, que s'anul·la quan $\lambda = 6$ cite:file:245:
+
+- Si $\lambda = 6$, l'última fila queda amb coeficient zero i terme independent no nul: **sistema incompatible**.
+- Si $\lambda \neq 6$, hi ha tantes equacions vàlides com incògnites: **compatible determinat**, amb solució en funció de $\lambda$ cite:file:245.
+
+::: {.callout-important}
+## L'error que invalida tota la discussió
+
+**Mai dividides per una expressió que contingui el paràmetre** sense comprovar abans que no s'anul·la.
+
+Si en esglaonar feixos $E_2 \to E_2 - \dfrac{3}{\lambda-6}E_1$, esteu suposant en silenci que $\lambda \neq 6$. I aquest cas, que has exclòs sense dart compte, és just el que l'exercici volia que estudiessin.
+
+La forma segura de treballar és multiplicar en lloc de dividir, o separar el cas crític **abans** d'operar.
+:::
+
+### Applet · Gauss amb un paràmetre {.unnumbered}
+
+<div data-applet-sis="gaussparam"></div>
+
+## Activitats proposades
+
+**1.** Torna per Gauss cite:file:245:
+
+$$
+\text{a) } \left\{\begin{aligned} x+2y-2z &= 1 \\ y-z &= 1 \\ 3x-2z &= 7 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} -x-y+z &= 0 \\ 2x-2y+z &= 3 \\ x-y &= 0 \end{aligned}\right.
+$$
+
+**2.** Analitza i resol per Gauss cite:file:250:
+
+$$
+\text{a) } \left\{\begin{aligned} 2x-3y+5z &= 3 \\ 3x+y-2z &= -1 \\ 4x-5y+2z &= 5 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} 2x+3y-z &= 4 \\ x-2y+3z &= 1 \\ 6x+2y+2z &= 2 \end{aligned}\right.
+$$
+
+**3.** Discute per Gauss aquests sistemes cite:file:245:
+
+$$
+\text{a) } \left\{\begin{aligned} x+2y-2z &= 1 \\ -x-y+z &= 0 \\ y-z &= 1 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} -2x+y-z &= 1 \\ 2x-2y+z &= 3 \\ -y-2z &= 7 \end{aligned}\right.
+$$
+
+**4.** Discute per Gauss en funció de $m$ cite:file:245:
+
+$$
+\left\{\begin{aligned} 2x+y+z &= 2 \\ 3x-y+z &= 0 \\ x-y+mz &= 1 \end{aligned}\right.
+$$
+
+**5.** Torna per Gauss el sistema de quatre incògnites cite:file:245:
+
+$$
+\left\{\begin{aligned} 3x-2y-t &= -2 \\ x+2y-2z-t &= 0 \\ y+z-4t &= -4 \end{aligned}\right.
+$$
+
+**6.** Determina dues constants $a$ i $b$ perquè, en afegir l'equació $4x+y+az=b$ al sistema $3x-y+z=5$, $2x+3y+z=8$, el sistema resultant sigui compatible indeterminat cite:file:245.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** En a, esglaonant s'arriba a un sistema compatible determinat. En b, la tercera equació diu $x=y$, i substituint s'obté la solució. Usa l'applet per a veure tots els passos amb la seva notació.
+
+**2.** L'apartat a és compatible determinat. En el b cal fixar-se en la tercera equació: és combinació de les dues primeres excepte en el terme independent, així que surt incompatible. Compruèbal.
+
+**3.** En a, en esglaonar queda una fila de zeros completa: **compatible indeterminat**, amb un paràmetre. En b apareix una equació impossible: **incompatible**.
+
+**4.** El valor crític s'obté en anul·lar el pivot de l'última fila. Per a la resta de valors de $m$ el sistema és compatible determinat. Localitzeu-ho amb l'applet movent el lliscador i després justifícal escalonant a mà.
+
+**5.** Tres equacions i quatre incògnites: si és compatible, serà necessàriament **indeterminat**, amb almenys un paràmetre. Escalona i expressa la solució en funció de $t$.
+
+**6.** L'equació afegida ha de ser **combinació lineal** de les dues primeres, terme independent inclòs. Cerca els coeficients $\alpha$ i $\beta$ com ara $\alpha(3,-1,1) + \beta(2,3,1) = (4,1,a)$, i llavors $b$ haureu de valer $5\alpha + 8\beta$.
+
+De la primera component surt $3\alpha+2\beta=4$ i de la segona $-\alpha+3\beta=1$. S'està resolent, $\alpha=10/11$ i $\beta=7/11$. Amb això ja surten $a$ i $b$.
+
+Aquest exercici és excel·lent perquè usa el mètode al revés: en lloc de resoldre un sistema, es construeix un amb les propietats que es demanen.
+:::
+
+## Continua
+
+Gauss resol i classifica, però barreja les dues coses. La part 4 introdueix un criteri que **separa** la classificació del càlcul: el **teorema de Rouché-Frobenius**.

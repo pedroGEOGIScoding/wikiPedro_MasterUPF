@@ -1,0 +1,455 @@
+---
+title: "Tema 4.6 Els límits de la regla de Laplace"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 06-2-limites-de-laplace
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Quan la regla de Laplace no es pot aplicar, el donat carregat i el dau de quinielas asimètric, la maniobra de rescat de l'espai mostral fi, les probabilitats a posteriori i la llei dels grans números, el principi de raó insuficient i la crítica de fons a la definició clàssica, amb activitats resoltes."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja saps aplicar la regla de Laplace. Aquest document és l'altra meitat, i és la meitat que distingeix a qui entén la probabilitat de qui només sap dividir dos nombres.
+
+La pregunta que organitza tot el que ve és senzilla de formular i difícil de respondre amb honestedat: **què faig quan l'experiment no és regular?** I una pregunta més incòmoda encara: **com sé que un experiment és regular?**
+
+::: {.callout-important}
+## Avís sobre la importància d'aquest apartat
+
+Aquesta part és, amb diferència, la més important del tema 4.6. Tot l'anterior es resumeix en una fórmula d'una línia; el que ve ara és el que evita aplicar-la malament, i aplicar-la mal és l'error més freqüent en els exercicis de probabilitat de tot el Batxillerat.
+:::
+
+## Quan no es pot aplicar la regla de Laplace
+
+La regla de Laplace és un **avall**, no una definició universal. Funciona perquè, si tots els successos elementals pesen el mateix, sumar probabilitats és el mateix que comptar casos. Quan els pesos deixen de ser iguals, comptar casos deixa de mesurar probabilitat.
+
+I aquí ve la idea que cal interioritzar: **la probabilitat continua existint quan no hi ha equiprobabilitat**. El que desapareix és la drecera.
+
+### El dau carregat
+
+**Enunciat.** Sigui un trucat donat en el qual la probabilitat de cada cara és proporcional al seu valor:
+
+$$
+p(1) = \frac{1}{21}, \quad p(2) = \frac{2}{21}, \quad p(3) = \frac{3}{21}, \quad p(4) = \frac{4}{21}, \quad p(5) = \frac{5}{21}, \quad p(6) = \frac{6}{21}
+$$
+
+**Comprovació que l'assignació és vàlida.** Una assignació de probabilitats als successos elementals només és admissible si totes són no negatives i sumen 1:
+
+$$
+\frac{1 + 2 + 3 + 4 + 5 + 6}{21} = \frac{21}{21} = 1 \ \checkmark
+$$
+
+D'aquí surt el 21 del denominador: no és un nombre màgic, és la suma $1+2+3+4+5+6$, triada precisament perquè el total tancament en 1.
+
+**L'espai mostral no ha canviat.** Continua sent
+
+$$
+E = \{1, 2, 3, 4, 5, 6\}
+$$
+
+exactament el mateix que en un dau normal. I, no obstant això, la regla de Laplace donaria resultats **falsos**. Comparem l'esdeveniment «sortir parell»:
+
+$$
+\text{Laplace (donat normal)}: \quad P(\text{parell}) = \frac{3}{6} = 0{,}5
+$$
+
+$$
+\text{Dau carregat}: \quad P(\text{parell}) = p(2) + p(4) + p(6) = \frac{2 + 4 + 6}{21} = \frac{12}{21} = \frac{4}{7} \approx 0{,}571
+$$
+
+**Comentari final.** La diferència entre $0{,}5$ i $0{,}571$ no sembla gran, però fixeu en el que significa: **el mateix espai mostral admet dues assignacions de probabilitat diferents**, i res en el conjunt $E$ permet distingir-les. La informació sobre els pesos ve de fora del conjunt, de la física del dau.
+
+::: {.callout-important}
+## Idea clau de l'apartat
+
+La probabilitat continua existint encara que no hi hagi equiprobabilitat; el que desapareix és el **atajo** de comptar casos.
+
+Sobre un mateix espai mostral es poden definir **infinites** assignacions de probabilitat diferents. L'espai mostral diu què pot passar; l'assignació de probabilitats diu amb quina freqüència. Són dues coses independents.
+:::
+
+Repara que, sense Laplace, el càlcul de $P(\text{parell})$ ha continuat sent possible. Per què? Perquè hem usat una altra propietat, la que la probabilitat d'una unió de successos incompatibles és la suma de les seves probabilitats. Aquesta propietat **no necessita equiprobabilitat**, i és la protagonista de l'apartat 4.7. Desa aquesta observació: les propietats de la probabilitat són més generals que la regla que les va inspirar.
+
+### Applet · El dau carregat {.unnumbered}
+
+Introdueix els sis pesos que vulguis (l'applet els normalitza perquè sumin 1) i compara la probabilitat real de cada esdeveniment amb el que donaria Laplace. Escriu els pesos separats per comes, per exemple `1, 2, 3, 4, 5, 6` per al donat proporcional al valor.
+
+::: {#panel-dado-cargado .applet-panel data-applet-est4="dadoCargado"}
+:::
+
+### El dau de quinielas asimètric
+
+**Enunciat.** Un dau de quinieles té 3 cares marcades amb `1`, 2 cares amb `X` i 1 cara amb `2`. Quin és el seu espai mostral i quines són les probabilitats de cada resultat?
+
+**L'espai mostral.** És
+
+$$
+E = \{1,\ X,\ 2\}
+$$
+
+i **no** $\{1, 1, 1, X, X, 2\}$, perquè en l'espai mostral cada resultat s'escriu **una sola vegada**. Un conjunt no té elements repetits: això ja ho sabies de l'apartat de successos.
+
+**Les probabilitats.** Però llavors:
+
+$$
+P(1) = \frac{3}{6} = \frac{1}{2}, \qquad P(X) = \frac{2}{6} = \frac{1}{3}, \qquad P(2) = \frac{1}{6}
+$$
+
+Tres successos elementals i tres probabilitats **diferents**. Aplica el Laplace sobre $E$ i diu $1/3$ per a cadascun seria un error greu: donaria $P(1) = 1/3$ quan en realitat val $1/2$.
+
+::: {.callout-warning}
+## Pregunta per a classe: llavors Laplace és inútil aquí?
+
+No. S'aplica sobre les **6 cares físiques**, que sí que són equiprobables per simetria del cub, i després es **agrupen** les cares que porten el mateix símbol.
+
+És a dir, no hem abandonat Laplace: hem canviat d'espai mostral. Hem treballat en l'espai fi de les cares, $\{c_1, c_2, c_3, c_4, c_5, c_6\}$, on l'equiprobabilitat està justificada, i després hem sumat.
+:::
+
+::: {.callout-important}
+## La maniobra de rescat universal
+
+Quan els resultats que t'interessen no són equiprobables, **busca un espai mostral més fi en el qual sí que ho siguin i agrupa després**.
+
+Aquesta única frase resol una quantitat enorme de problemes i explica de cop diversos errors clàssics:
+
+- El **error de D'Alembert** amb dues monedes: a $\{2\text{ cares},\ 1\text{ cara},\ 0\text{ cares}\}$ no hi ha equiprobabilitat; a $\{CC, CX, XC, XX\}$ sí.
+- La **suma de dos daus**: a $\{2, 3, \dots, 12\}$ no hi ha equiprobabilitat; en les 36 parelles ordenades sí.
+- El **donat de quinielas**: a $\{1, X, 2\}$ no hi ha equiprobabilitat; en les 6 cares sí.
+
+Són tres disfresses del mateix problema i una sola solució.
+:::
+
+**Comentari final.** Anem amb compte amb una conseqüència subtil. La maniobra de rescat funciona **quan existeix** un espai fi amb simetria recognoscible. En el dau carregat de l'apartat anterior no existeix: no hi ha cap manera de partir la cara 6 en sis trossets equiprobables que es pugui justificar físicament. Aquí cal renunciar a Laplace de veritat.
+
+### Applet · El dau de quinielas asimètric {.unnumbered}
+
+Reparteix les 6 cares entre els símbols `1`, `X` i `2` i introduïu quantes cares que hi ha cadascun, per exemple `3`, `2` i `1`. L'applet mostra en paral·lel el que donaria Laplace sobre els tres símbols i el valor correcte obtingut sobre les cares. Proveu la configuració simètrica `2`, `2`, `2` per a veure quan coincideixin.
+
+::: {#panel-quiniela-asimetrica .applet-panel data-applet-est4="quinielaAsimetrica"}
+:::
+
+## Quan no hi ha simetria i cal experimentar
+
+**Situació.** En un sac hi ha barrejats grans d'ordi i de blat. Com calcularies la probabilitat que un gra agafat a l'atzar sigui d'ordi?
+
+Pensà un moment abans de seguir. No hi ha cap simetria que ens digui la proporció: no sabem quants grans hi ha de cada classe, ni podem deduir-ho de la forma del sac. **Laplace és inaplicable.**
+
+L'única via és **repetir l'experiment moltes vegades** i usar la freqüència relativa, que per la llei dels grans nombres tendeix a la probabilitat:
+
+$$
+P(A) = \lim_{N \to \infty} \frac{n_A}{N}
+$$
+
+on $n_A$ és el nombre de vegades que ha ocorregut $A$ i $N$ el nombre de repeticions.
+
+::: {.callout-note}
+## Definició: probabilitat a priori i a posteriori
+
+A les probabilitats obtingudes per **experimentació** se les anomena probabilitats **a posteriori**.
+
+A les quals es calculen **sense experimentar**, mitjançant fórmules i raonaments, se les anomena probabilitats **a priori**.
+:::
+
+| Criteri | A priori | A posteriori |
+|---|---|---|
+| Cal experimentar? | No | Sí, moltes vegades |
+| Com s'obté | Laplace, combinatòria, arbre | Freqüència relativa |
+| Precisió | Valor exacte | Aproximat, amb error de truncament |
+| Quan s'usa | Hi ha simetria recognoscible | No hi ha simetria, o l'experiment és destructiu |
+
+: Probabilitats a priori enfront de probabilitats a posteriori
+
+::: {.callout-tip}
+## No són rivals són complementàries
+
+La relació entre ambdues és la **llei dels grans nombres**: les probabilitats a posteriori **tenen** a les a priori quan el nombre d'experiments creix. Per això són compatibles i no rivals.
+
+Dit d'una altra manera: quan pots calcular a priori, l'experimentació et serveix de comprovació; quan no pots, l'experimentació és la teva única font. I en els dos casos apunten al mateix nombre.
+:::
+
+Fixa't en l'última fila de la taula: «o l'experiment és destructiu». És un cas que es passa per alt i apareix en la indústria constantment. Per saber la probabilitat que un fusible aguant una sobrecàrrega cal cremar fusibles; per saber la probabilitat que un coixí es dispari bé cal estavellar cotxes. No hi ha simetria que ajudi i cada mesurament costa diners. Aquí l'estadística no és un luxe teòric: és l'única eina disponible.
+
+::: {.callout-warning}
+## Cura amb l'error de truncament
+
+Una probabilitat a posteriori és sempre **aproximada**. Si llances una moneda equilibrada 10 vegades i surten 7 cares, la freqüència relativa és $0{,}7$ i la probabilitat real és $0{,}5$. No hi ha contradicció: 10 tirades són poques.
+
+La llei dels grans nombres garanteix la convergència, però **no diu a quina velocitat**. Com a norma pràctica d'aula: amb centenars de repeticions s'estabilitza la primera xifra decimal; amb milers, la segona.
+:::
+
+### Applet · Sense simetria: cal experimentar {.unnumbered}
+
+Fixa una proporció oculta de grans d'ordi, simula extraccions i observa com la freqüència relativa s'acosta a la proporció real a mesura que augmenta el nombre de repeticions. Introdueix el nombre d'extraccions com a enter, per exemple `1000`, i una llavor per a poder repetir el mateix experiment en classe.
+
+::: {#panel-frecuentista .applet-panel data-applet-est4="frecuentista"}
+:::
+
+## Història i pensament crític: els límits de la definició clàssica
+
+Arribats aquí podrias pensar que ja està tot resolt: si hi ha simetria ús Laplace, i si no n'hi ha experiment. Però queda pendent la pregunta més difícil, la qual va donar treball als matemàtics durant més d'un segle: **com es decideix que hi ha simetria?**
+
+### El principi de raó insuficient i el seu fracàs
+
+Abans de Laplace, Jacob Bernoulli va proposar el **principi de raó insuficient**:
+
+> «Si ignorem completament les diferents maneres en què pot ocórrer un succés, i no tenim per tant cap base raonable de preferència, és tan probable que aquest succés ocorri d'una manera com d'una altra.»
+
+Sona raonable. Sona, de fet, a sentit comú: si no tinc motiu per a preferir un resultat, els repartiment per igual. Però **condueix a l'absurd**. Aplicant-ho sense cautela:
+
+- «No sé si Mart està habitat, així que $P(\text{habitat}) = 1/2$.»
+- «Si ho està, no sé si ho està només per dones, així que $P = 1/2$.»
+- «Ni només per homes: $P = 1/2$.»
+- «Ni només per nens: $P = 1/2$.»
+
+Però llavors, sumant les tres últimes afirmacions, que es refereixen a situacions incompatibles entre si:
+
+$$
+\frac{1}{2} + \frac{1}{2} + \frac{1}{2} \neq \frac{1}{2}
+$$
+
+la qual cosa és manifestament absurd: hem obtingut que la probabilitat de «estar habitat només per dones, només per homes o solo per nens» val $3/2$, major que 1, i a més hauria de ser menor o igual que la de «estar habitat», que era $1/2$.
+
+::: {.callout-important}
+## Per què es va descartar el principi
+
+El principi va ser descartat, entre altres motius, perquè **es basava en la ignorància**: semblava deduir-se que el càlcul de probabilitats seria més eficaç com més equilibradament ignorant fos qui l'usés.
+
+I hi ha una mica més greu: el resultat **depèn de com trossos les possibilitats**. Si divideix «Mart» en dos casos, surt $1/2$; si el divideixen en quatre, surt $1/4$. La mateixa ignorància produeix nombres diferents segons com es redacti la llista, i un nombre que depèn de la redacció no mesura res del món.
+:::
+
+::: {.callout-tip}
+## El que sí que conserva: un criteri negatiu
+
+Al principi de raó insuficient li queda, però, un valor com **criteri negatiu**:
+
+> No pot afirmar-se que dos successos siguin igualment probables si existeix algun motiu per a preferir un a l'altre.
+
+És a dir: serveix per a **rebutjar** equiprobabilitats, no per a establir-les. **La ignorància no genera equiprobabilitat.**
+:::
+
+Aquest criteri negatiu és, en la pràctica, molt útil. Quan algú et digui «hi ha un 50% de possibilitats que plogui demà perquè o plou o no plou», ja tens la rèplica exacta: existeixen motius per a preferir una de les dues opcions (l'estació, la pressió, l'històric del lloc), després l'equiprobabilitat no està justificada.
+
+### La crítica de fons
+
+La definició clàssica, tot i ser intuïtivament lògica i acceptable, **no resulta del tot satisfactòria**, i la raó és molt elegant: **no proporciona cap criteri per a decidir quan els casos possibles poden considerar-se simètrics o igualment possibles.**
+
+Dit d'una altra manera:
+
+::: {.callout-note}
+## El forat de la definició clàssica
+
+La regla de Laplace ens diu **què fer una vegada sabem** que hi ha equiprobabilitat, però no ens diu **com saber-ho**.
+
+Hi ha fins i tot un problema de circularitat: si defineixs la probabilitat a partir de casos «igualment probables», estàs usant la noció de probabilitat dins de la seva pròpia definició.
+:::
+
+**Pregunta final per als més inquiets: si la definició de Laplace té aquest forat, per què la seguim usant?**
+
+Perquè en els experiments amb **simetria física recognoscible** (donats, monedes, urnes, sorteigs, mostrejos aleatoris) funciona perfectament i dóna el **valor exacte sense necessitat d'experimentar**. I quan la simetria falla, tenim les freqüències relatives i, més endavant en el curs, els models binomial i normal.
+
+::: {.callout-tip}
+## Com s'ha tancat el forat (per a saber més)
+
+En el segle XX la sortida va ser deixar de definir la probabilitat i començar a **axiomatitzar-la**: es declara que una probabilitat és qualsevol assignació que compleixi tres regles ($P(A) \geq 0$, $P(E) = 1$ i additivitat en successos incompatibles) i s'estudien les conseqüències. Laplace i les freqüències relatives passen a ser dues **maneres de construir** assignacions que compleixen els axiomes, no dues definicions rivals de què és la probabilitat.
+
+Aquest és exactament el punt de vista de l'apartat 4.7: veuràs que les propietats que demostrarem no necessiten equiprobabilitat per a res.
+:::
+
+### Applet · El principi de raó insuficient {.unnumbered}
+
+Trosseja una mateixa situació de diverses maneres diferents i observa com el principi de raó insuficient assigna probabilitats incompatibles entre si. Tria el nombre de casos en què divideix la situació, per exemple `2` i després `4`, i compara els resultats.
+
+::: {#panel-razon-insuficiente .applet-panel data-applet-est4="razonInsuficiente"}
+:::
+
+## Activitats proposades amb solució
+
+Intenta cada activitat abans d'obrir la solució. Les tres últimes són les importants.
+
+**1.** Es llança un dau. Calcula la probabilitat d'obtenir: a) nombre primer; b) múltiple de 3; c) un nombre que no sigui el 4.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Experiment regular, $\operatorname{card}(E) = 6$.
+
+a) Els primers de $E$ són $\{2, 3, 5\}$, després
+
+$$
+P = \frac{3}{6} = 0{,}5
+$$
+
+Recorda que l'1 **no** és primer, i que el 2 sí que ho és encara que sigui parell.
+
+b) Els múltiples de 3 són $\{3, 6\}$, després
+
+$$
+P = \frac{2}{6} = \frac{1}{3}
+$$
+
+c) «No ser el 4» és $\{1, 2, 3, 5, 6\}$, després
+
+$$
+P = \frac{5}{6} \approx 0{,}833
+$$
+
+També es pot fer per contra: $1 - 1/6 = 5/6$. És la propietat que es formalitza en l'apartat següent.
+:::
+
+**2.** En una urna hi ha 3 boles blanques numerades de l'1 al 3 i 2 negres amb els números 4 i 5. S'extreu una bola. Calcula la probabilitat que sigui blanca i la que el seu número sigui parell.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Escrivim primer l'espai mostral amb la informació completa de cada bola:
+
+$$
+E = \{B_1,\ B_2,\ B_3,\ N_4,\ N_5\}, \qquad \operatorname{card}(E) = 5
+$$
+
+**Blanca:** $\{B_1, B_2, B_3\}$, després
+
+$$
+P = \frac{3}{5} = 0{,}6
+$$
+
+**Número parell:** $\{B_2, N_4\}$, després
+
+$$
+P = \frac{2}{5} = 0{,}4
+$$
+
+**Blanca i parell:** $\{B_2\}$, després
+
+$$
+P = \frac{1}{5} = 0{,}2
+$$
+
+Fixa't en la utilitat d'haver etiquetat cada bola amb **les dues** característiques (color i nombre): així els tres successos es llegeixen directament del conjunt sense tornar a l'enunciat.
+:::
+
+**3.** S'extreu una carta de la baralla espanyola de 40 cartes. Calcula la probabilitat que sigui una figura o de copes.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Usant el recompte de la baralla: hi ha 12 figures i 10 copes, i 3 cartes són alhora figura i de copes (sota, cavall i rei de copes). Per la fórmula de recompte de la unió:
+
+$$
+\operatorname{card}(A \cup B) = 12 + 10 - 3 = 19
+$$
+
+Després
+
+$$
+P = \frac{19}{40} = 0{,}475
+$$
+
+Si s'ha sumat $12 + 10 = 22$ s'hauria comptat tres cartes dues vegades i el resultat, $22/40$, seria fals. Aquesta resta és la llavor de la regla de la suma de l'apartat 4.7.
+:::
+
+**4.** Quina és la probabilitat d'encertar **exactament els 13 primers** resultats d'una quiniela de 14 i fallar l'últim, emplenant-la a l'atzar amb un equiprobable donat de tres símbols?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Casos possibles, com en l'exemple de la quiniela:
+
+$$
+\operatorname{card}(E) = 3^{14} = 4\,782\,969
+$$
+
+Casos favorables: els 13 primers resultats estan fixats (només hi ha una manera d'encertar-los) i l'últim ha de ser **erroni**, el que admet 2 símbols dels 3. Després
+
+$$
+\operatorname{card}(A) = 1 \cdot 2 = 2
+$$
+
+$$
+P = \frac{2}{4\,782\,969} \approx 0{,}00000042
+$$
+
+És a dir, **el doble** que encertar els 14. Resulta xocant, però és correcte: hi ha dos butllets que compleixen la condició i només un que encerta els 14.
+:::
+
+**5.** Un dau està trucat de manera que $P(6) = 0{,}25$ i les altres cinc cares són equiprobables entre si. Calcula $P(\text{parell})$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Les cinc cares restants reparteixen $1 - 0{,}25 = 0{,}75$ a parts iguals, després cadascuna val
+
+$$
+\frac{0{,}75}{5} = 0{,}15
+$$
+
+Com els successos elementals són incompatibles, se sumen:
+
+$$
+P(\text{parell}) = P(2) + P(4) + P(6) = 0{,}15 + 0{,}15 + 0{,}25 = 0{,}55
+$$
+
+Noteu que **Laplace donaria $0{,}5$ i estaria malament**. I observa el mètode: s'ha usat que les probabilitats dels elementals sumen 1 per deduir el valor de les cares desconegudes. Aquest és el procediment estàndard amb daus trucats.
+:::
+
+**6.** Es llancen dos daus i se sumen les seves cares. És $P(\text{suma} = 7) = P(\text{suma} = 2)$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+**No.** L'espai mostral fi té $6^2 = 36$ resultats equiprobables, parelles ordenades.
+
+Suma 7: $\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}$, després
+
+$$
+P = \frac{6}{36} = \frac{1}{6}
+$$
+
+Suma 2: només $(1,1)$, després
+
+$$
+P = \frac{1}{36}
+$$
+
+L'espai $\{2, 3, \dots, 12\}$ **no és equiprobable**: és el mateix error de D'Alembert amb una altra disfressa, i explica per què en el parchís el 7 és la suma més freqüent. Aquí has aplicat la maniobra de rescat: treballar en l'espai fi de les 36 parelles i agrupar després.
+:::
+
+**7.** En una classe de 30 alumnes, 18 són noies. Es tria un delegat a l'atzar. És un experiment regular? Calcula la probabilitat que sigui noi.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+**Sí que és regular ** respecte als alumnes: tots tenen la mateixa probabilitat de ser elegits, perquè el sorteig no mira el sexe. El que **no** passa és que els esdeveniments «noia» i «noi» siguin equiprobables.
+
+$$
+P(\text{noi}) = \frac{30 - 18}{30} = \frac{12}{30} = 0{,}4
+$$
+
+Aquesta distinció entre «l'experiment és regular» i «els successos que m'interessen són equiprobables» és exactament el que cal dominar. La regularitat autoritza a usar Laplace; la grandària dels successos es compta després.
+:::
+
+## Repàs ràpid {.unnumbered}
+
+- La probabilitat **existeix** sense equiprobabilitat; el que desapareix és la drecera de comptar casos.
+- Sobre un mateix espai mostral caben **infinites** assignacions de probabilitat: $E = \{1,\dots,6\}$ val per al dau normal i per al carregat.
+- Una assignació és vàlida si totes les probabilitats són no negatives i **sumen 1**. Aquest control resol gairebé tots els exercicis de daus trucats.
+- **Maniobra de rescat universal**: Si els resultats que us interessen no són equiprobables, cerca un espai mostral més fi on sí que ho siguin i **agrupa després**. Dau de quinielas, dues monedes, suma de dos daus.
+- Quan no hi ha simetria (grans en un sac, xinxetes, assajos destructius) cal **experimentar**: la freqüència relativa tendeix a la probabilitat,
+  $$
+  P(A) = \lim_{N \to \infty} \frac{n_A}{N}
+  $$
+- **A priori** (exacta, sense experimentar) i **a posteriori** (aproximada, experimentant) no són rivals: la llei dels grans nombres les connecta.
+- El **principi de raó insuficient** falla perquè depèn de com trossos els casos; només conserva valor com a criteri negatiu: **la ignorància no genera equiprobabilitat**.
+- La **crítica de fons** a Laplace: diu què fer quan hi ha equiprobabilitat, però no com saber que n'hi ha. Se segueix usant perquè en els experiments amb simetria física recognoscible dóna el valor exacte i gratis.
+
+En l'apartat següent canviem d'estratègia. En lloc de calcular probabilitats una a una, estudiarem les **propietats** que les relacionen: el rang, l'esdeveniment contrari i la regla de la suma. I comprovaràs una cosa important: aquestes propietats **no necessiten equiprobabilitat**, així que continuen funcionant fins i tot en els daus trucats d'aquest apartat.

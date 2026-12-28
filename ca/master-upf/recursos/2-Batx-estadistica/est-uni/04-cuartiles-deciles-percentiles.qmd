@@ -1,0 +1,62 @@
+---
+title: "Tema 1.4 Quartils, decils i percentils"
+subtitle: "Estadística · 2n de Batxillerat — Estadística unidimensional (Part 4 de 8)"
+filename: 04-cuartiles-deciles-percentiles
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Mesures de posició no central que són quartils, decils i percentils; càlcul discret i interpolació lineal en dades agrupades."
+categories: [estadística, quartils, decils, percentils, interpolació, RIC, 2 Batx]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Posicions, no mitjanes
+
+Els quantils ordenen la població. $Q_1$, $Q_2$ i $Q_3$ deixen per sota el 25%, el 50% i el 75% de les dades. $Q_2$ és la mitjana.
+
+Els decils $D_k$ divideixen en deu parts; els percentils $P_k$, en cent. Es compleix $Q_1=P_{25}$, $Q_2=P_{50}$, $Q_3=P_{75}$, i $D_k=P_{10k}$.
+
+### Applet · Quantils discrets {.unnumbered}
+
+<div data-applet-est1="cuantiles"></div>
+
+## Dades agrupades: interpolació
+
+Quan el quantil cau dins d'una classe, s'aproxima suposant repartiment uniforme dins de l'interval:
+
+$$
+P_k=L_i+\dfrac{\dfrac{k\,N}{100}-F_{i-1}}{f_i}\cdot a_i
+$$
+
+on $L_i$ és el límit inferior de la classe, $F_{i-1}$ l'acumulada anterior, $f_i$ la seva freqüència i $a_i$ l'amplitud.
+
+::: {.callout-important}
+## Primer localitza la classe
+
+Cerca la primera freqüència acumulada que assoleixi la posició demanada. Només després interpoles. Utilitzar la freqüència d'una classe equivocada dóna un resultat numèricament raonable i completament fals.
+:::
+
+### Applet · Interpolació lineal {.unnumbered}
+
+<div data-applet-est1="interpolacion"></div>
+
+## Rango intercuartílico
+
+$$
+\text{RIC}=Q_3-Q_1
+$$
+
+El $\text{RIC}$ mesura l'amplitud del 50% central i resisteix millor els valors extrems que el recorregut total. És la mesura que organitza el diagrama de caixa.
+
+## Activitats
+
+**1.** Amb les vendes de pastissos 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, calcula $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ i $P_{36}$.
+
+**2.** En una prova de 80 preguntes amb 600 persones, calcula interval modal, mitjà, $D_8$ i $P_{73}$ a partir de les classes i freqüències donades en el quadern d'exercicis.
+
+**3.** Explica què significa que una nota sigui $P_{90}$.

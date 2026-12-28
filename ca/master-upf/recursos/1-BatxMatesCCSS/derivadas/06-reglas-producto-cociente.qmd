@@ -1,0 +1,220 @@
+---
+title: "Tema 7.6 Regles del producte i del quocient"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 6 de 7)"
+filename: 06-reglas-producto-cociente
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Regles del producte i quocient"
+categories: [derivades de, regles de derivació, potència, exponencial, logaritme, trigonometria, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## L'error que gairebé tots cometem primer
+
+Ja saps derivar sumes: la derivada d'una suma és la suma de les derivades. És una regla tan còmoda que la ment la generalitza sense permís, i apareix això:
+
+$$
+(f \cdot g)' \stackrel{?}{=} f' \cdot g'
+$$
+
+**És fals.** I convé comprovar-ho amb un exemple tan simple que no admeti discussió.
+
+Pren $f(x) = x$ i $g(x) = x$. El seu producte és $f(x)\cdot g(x) = x^2$, la derivada del qual ja coneixes:
+
+$$
+(x^2)' = 2x
+$$
+
+Però si multipliquessin les derivades, obtindries $f'(x) \cdot g'(x) = 1 \cdot 1 = 1$. I $2x$ no és $1$.
+
+::: {.callout-important}
+## Per què falla la intuïció
+
+En derivar mides com canvia una quantitat. En una suma, cada terme canvia pel seu compte i els canvis se sumen sense interferir. En un producte no: si creix un factor, l'efecte sobre el resultat depèn de **quant val l'altre factor** en aquest moment. Els dos factors es destorben, i la regla ha de recollir-lo.
+:::
+
+## La regla del producte
+
+$$
+\bigl(f(x) \cdot g(x)\bigr)' = f'(x)\cdot g(x) + f(x) \cdot g'(x)
+$$
+
+Es llegeix així: **deriu el primer pel segon sense tocar, més el primer sense tocar per la derivada del segon**. Dos sumants, i en cadascun només es deriva un factor.
+
+### D'on surt
+
+Apliquem la definició al producte $P(x) = f(x)g(x)$:
+
+$$
+P'(x) = \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x)g(x)}{h}
+$$
+
+El truc consisteix a sumar i restar el mateix terme en el numerador, que no canvia res però permet agrupar:
+
+$$
+f(x+h)g(x+h) - \underbrace{f(x)g(x+h) + f(x)g(x+h)}_{\text{es cancel·len}} - f(x)g(x)
+$$
+
+Agrupant de dos en dos i separant el límit:
+
+$$
+P'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}\,g(x+h) + f(x)\lim_{h \to 0}\frac{g(x+h)-g(x)}{h}
+$$
+
+El primer límit és $f'(x)$, el segon és $g'(x)$, i $g(x+h)$ tendeix a $g(x)$ per ser continu. Queda la regla.
+
+### Exemple resolt
+
+Deriva $f(x) = (3x^2 - 1)(x^3 + 2x)$.
+
+Identifica les dues peces i les seves derivades per separat, **abans** de muntar res:
+
+| Peça | Val | La seva derivada |
+|---|---|---|
+| Primera | $3x^2 - 1$ | $6x$ |
+| Segona | $x^3 + 2x$ | $3x^2 + 2$ |
+
+I ara se substitueix en la fórmula:
+
+$$
+f'(x) = 6x(x^3+2x) + (3x^2-1)(3x^2+2)
+$$
+
+Desenvolupant i agrupant:
+
+$$
+f'(x) = 6x^4 + 12x^2 + 9x^4 + 6x^2 - 3x^2 - 2 = 15x^4 + 15x^2 - 2
+$$
+
+::: {.callout-tip}
+## Comprovació que sempre pots fer
+
+Aquest producte es pot multiplicar primer i derivar després: $f(x) = 3x^5 + 6x^3 - x^3 - 2x = 3x^5 + 5x^3 - 2x$, la derivada del qual és $15x^4 + 15x^2 - 2$. Coincideix. Quan els factors són polinomis tens sempre aquesta via de verificació, i val la pena usar-la les primeres vegades per guanyar confiança en la regla.
+:::
+
+::: {data-applet-der="producto"}
+:::
+
+## La regla del quocient
+
+$$
+\left(\frac{f(x)}{g(x)}\right)' = \frac{f'(x)\cdot g(x) - f(x)\cdot g'(x)}{\bigl(g(x)\bigr)^2}
+$$
+
+Tres detalls que marquen la diferència entre encertar i fallar:
+
+- En el numerador hi ha una **resta**, no una suma. I l'ordre importa: primer el que porta $f'$.
+- El denominador va **al quadrat**, i s'escriu sense derivar.
+- La regla només val on $g(x) \neq 0$.
+
+### Exemple resolt
+
+Deriva $f(x) = \dfrac{2x+1}{x^2-3}$.
+
+| Peça | Val | La seva derivada |
+|---|---|---|
+| Numerador | $2x+1$ | $2$ |
+| Denominador | $x^2-3$ | $2x$ |
+
+$$
+f'(x) = \frac{2(x^2-3) - (2x+1)(2x)}{(x^2-3)^2}
+$$
+
+Desenvolupem només el numerador i deixem el denominador factoritzat:
+
+$$
+f'(x) = \frac{2x^2 - 6 - 4x^2 - 2x}{(x^2-3)^2} = \frac{-2x^2 - 2x - 6}{(x^2-3)^2}
+$$
+
+::: {.callout-note}
+## No desenvolupis el denominador
+
+Escriure $(x^2-3)^2$ és millor que escriure $x^4 - 6x^2 + 9$. Quan més endavant busquis màxims i mínims necessitarà resoldre $f'(x) = 0$, i per a això només importa el numerador. Un denominador factoritzat també et diu d'un cop d'ull on la funció no està definida.
+:::
+
+::: {data-applet-der="cocienteregla"}
+:::
+
+## Els quatre errors que més es repeteixen
+
+Aquests són les fallades que apareixen en els exàmens, en ordre de freqüència:
+
+1. **Multiplicar les derivades** en un producte, en lloc d'aplicar la regla.
+2. **Sumar en comptes de restar** en el numerador del quocient.
+3. **Inverteix l'ordre** de la resta i obtindre el resultat amb el signe canviat.
+4. **Derivar el denominador** en elevar-lo al quadrat, escrivint $2g(x)g'(x)$ on només havia d'anar $\bigl(g(x)\bigr)^2$.
+
+::: {.callout-warning}
+## Una fracció no sempre demana la regla del quocient
+
+Si el denominador és un nombre, no cal: $\dfrac{3x^2+x}{5}$ és el mateix que $\dfrac{1}{5}(3x^2+x)$, i derives com una constant per una funció. La regla del quocient només és necessària quan **hi ha $x$ en el denominador**.
+:::
+
+::: {data-applet-der="errorcomun"}
+:::
+
+## Exercicis
+
+Intenta cadascun abans de mirar la solució.
+
+**a)** $f(x) = x^2 \cdot \sqrt{x}$
+
+**b)** $f(x) = \dfrac{x}{x+1}$
+
+**c)** $f(x) = (x^2+1)(x^2-1)$
+
+**d)** $f(x) = \dfrac{x^2-4}{x-2}$
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**a)** Amb la regla del producte, essent $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$:
+
+$$
+f'(x) = 2x\sqrt{x} + x^2\cdot\frac{1}{2\sqrt{x}} = 2x\sqrt{x} + \frac{x^2}{2\sqrt{x}} = \frac{5}{2}x^{3/2}
+$$
+
+Més ràpid: $x^2\sqrt{x} = x^{5/2}$, i per la regla de la potència $f'(x) = \frac{5}{2}x^{3/2}$. Mateix resultat, la meitat de treball.
+
+**b)** Regla del quocient:
+
+$$
+f'(x) = \frac{1\cdot(x+1) - x\cdot 1}{(x+1)^2} = \frac{1}{(x+1)^2}
+$$
+
+Observa que és positiva sempre, així que la funció creix en tot el seu domini.
+
+**c)** És una diferència de quadrats: $f(x) = x^4 - 1$, i per tant $f'(x) = 4x^3$. Amb la regla del producte surt $2x(x^2-1) + (x^2+1)2x = 4x^3$, igual però amb més passos.
+
+**d)** Simplifica primer. Per a $x \neq 2$ es té $f(x) = \dfrac{(x-2)(x+2)}{x-2} = x+2$, després $f'(x) = 1$. Aplicar la regla del quocient aquí és correcte però absurdament laboriós.
+:::
+
+::: {.callout-important}
+## La lliçó dels exercicis a, c i d
+
+Abans d'aplicar una regla, **mira si podeu simplificar**. Multiplicar els factors, sumar exponents o cancel·lar una fracció converteix sovint un problema de regla del producte o del quocient en una derivada immediata. La regla és l'eina de reserva, no la primera opció.
+:::
+
+## Resum
+
+| Situació | Regla | Resultat |
+|---|---|---|
+| $f + g$ | Suma | $f' + g'$ |
+| $k \cdot f$ amb $k$ constant | Constant per funció | $k \cdot f'$ |
+| $f \cdot g$ | Producte | $f'g + fg'$ |
+| $\dfrac{f}{g}$ | Quocient | $\dfrac{f'g - fg'}{g^2}$ |
+
+En el proper apartat veureu la regla de la cadena, que és la que permet derivar funcions ficades dins d'altres funcions, com $(3x+1)^5$ o $\sqrt{x^2+1}$.

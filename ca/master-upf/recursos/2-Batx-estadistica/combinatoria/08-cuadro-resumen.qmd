@@ -1,0 +1,268 @@
+---
+title: "Tema 3.8 Quadre resum i errors freqüents"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 8 de 9)"
+filename: 08-cuadro-resumen
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "L'esquema de decisió complet de la combinatòria, la taula de les sis fórmules, les relacions útils entre elles, el mètode pas a pas per enfocar qualsevol problema i el catàleg d'errors freqüents amb la seva correcció."
+categories: [combinatòria, resum, esquema, errors freqüents, mètode, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## L'esquema de decisió
+
+Tot l'après en el tema es condensa en un únic arbre de decisió. Recórrer de dalt a baix amb cada problema.
+
+```
+                    ¿Entran TODOS los elementos? (¿m = n?)
+                     /                              \
+                   SÍ                                NO
+                    |                                 |
+        ¿Hi ha elementos repetidos?          ¿Importa el ORDEN?
+         /                 \                 /              \
+       NO                  SÍ              SÍ                NO
+        |                   |               |                 |
+  Permutaciones      Permutaciones   ¿Se pueden      ¿Se pueden
+   ordinarias        con repetición   repetir?        repetir?
+     P_n = n!         n!/(a!·b!···)    /      \        /      \
+                                     NO      SÍ      NO       SÍ
+                                      |       |       |        |
+                                  V(n,m)   VR(n,m)  C(n,m)  CR(n,m)
+```
+
+I, en paral·lel, no oblidin els dos principis que estan per sobre de totes les fórmules:
+
+- Etapes successives («i ... i ... i ...») $\longrightarrow$ **multiplicar**.
+- Casos excloents («o ... o ... o ...») $\longrightarrow$ **sumar**.
+
+### Applet · Esquema de decisió {.unnumbered}
+
+::: {#panel-esquema .applet-panel data-applet-est3="esquema"}
+:::
+
+## La taula de les sis fórmules
+
+| Tipus | Ordre? | Repetició? | Fórmula | Condició | Exemple |
+|:---|:---:|:---:|:---:|:---:|:---|
+| Variacions ordinàries | Sí | No | $V_{n,m} = \dfrac{n!}{(n-m)!}$ | $m \leq n$ | Podi: $V_{8,3} = 336$ |
+| Variacions amb repetició | Sí | Sí | $VR_{n,m} = n^m$ | — | Quinzena: $3^{14} = 4\,782\,969$ |
+| Permutacions ordinàries | Sí | No | $P_n = n!$ | $m = n$ | Banc: $P_5 = 120$ |
+| Permutacions circulars | Sí | No | $PC_n = (n-1)!$ | $m = n$ | Mesa: $PC_5 = 24$ |
+| Permutacions amb repetició | Sí | Sí | $\dfrac{n!}{a!\,b!\,\ldots}$ | $m = n$ | `CASA`: $12$ |
+| Combinacions ordinàries | No | No | $C_{n,m} = \dbinom{n}{m}$ | $m \leq n$ | Primitiva: $13\,983\,816$ |
+| Combinacions amb repetició | No | Sí | $CR_{n,m} = \dbinom{n+m-1}{m}$ | — | Geleteria: $CR_{7,3} = 84$ |
+
+: Quadre resum de la combinatòria {.ap-tbl .ap-cmb}
+
+### Applet · Taula resum interactiva {.unnumbered}
+
+::: {#panel-resumenTabla .applet-panel data-applet-est3="resumenTabla"}
+:::
+
+## Relacions útils entre fórmules
+
+Aquestes igualtats no són fórmules noves que memoritzar: són **comprovacions** que permeten verificar un resultat o reconstruir una fórmula oblidada.
+
+**1. La permutació és una variació total.**
+
+$$
+P_n = V_{n,n} = \frac{n!}{0!} = n!
+$$
+
+**2. La combinació és la variació sense ordre.**
+
+$$
+C_{n,m} = \frac{V_{n,m}}{P_m} \qquad \Longleftrightarrow \qquad V_{n,m} = C_{n,m} \cdot P_m
+$$
+
+Aquesta és la més útil de totes per a comprovar: si heu calculat $C_{6,4} = 15$ i $V_{6,4} = 360$, verifica que $360 = 15 \cdot 24$. Si no quadra, alguna cosa està malament.
+
+**3. La circular perd una volta.**
+
+$$
+PC_n = \frac{P_n}{n} = (n-1)!
+$$
+
+**4. Simetria dels combinatoris.**
+
+$$
+\binom{n}{m} = \binom{n}{n-m}
+$$
+
+**5. Suma d'una fila del triangle.**
+
+$$
+\sum_{m=0}^{n} \binom{n}{m} = 2^n
+$$
+
+**6. Desigualtat de mides.** Per als mateixos $n$ i $m$ (amb $m \leq n$):
+
+$$
+C_{n,m} \leq V_{n,m} \leq VR_{n,m}
+$$
+
+Si el vostre resultat «sense ordre» és més gran que el «amb ordre», hi ha un error segur.
+
+::: {.callout-tip}
+## Comprovació de sensatesa
+
+Abans de donar un resultat per bo, poseu tres preguntes:
+
+1. És un **nombre sencer**? Totes aquestes fórmules tenen objectes; mai no pot sortir un decimal.
+2. És **positiu**?
+3. Té un **ordre de magnitud raonable**? Si et pregunten per comissions de 3 alumnes entre 12 i et surt més d'un milió, revisa.
+:::
+
+## Com enfocar un problema pas a pas
+
+::: {.callout-note}
+## El protocol complet
+
+**Pas 1. Lee i descriu què és «una agrupació».**
+Escriu amb les paraules un exemple concret de resultat vàlid. Si no ets capaç d'escriure un, encara no has entès el problema.
+
+**Pas 2. Identifica el conjunt base i la mida $n$.**
+Preguntat: d'on trec cada element que escric?
+
+**Pas 3. Identifica la mida de l'agrupació, $m$.**
+Quants elements tenen cada resultat vàlid?
+
+**Pas 4. Aplica les tres preguntes.**
+Entren tots? Importa l'ordre? Hi ha repetició?
+
+**Pas 5. Comprova l'ordre amb el test de l'intercanvi.**
+Agafa dos elements concrets, càmbuls de lloc i decideix si el resultat és diferent.
+
+**Pas 6. Mira si hi ha restriccions que obliguin a trossejar.**
+Posicions fixes, elements prohibits, «almenys», «exactament», quotes per grups. Si n'hi ha, descompó en etapes (multiplicar) o en casos (sumar).
+
+**Pas 7. Aplica la fórmula i calcula.**
+
+**Pas 8. Comprova.**
+Sensatesa del nombre, relacions entre fórmules i, si el cas és petit, compta a mà per verificar.
+:::
+
+### Un problema complet amb el protocol
+
+**Enunciat.** En un grup de 10 alumnes (6 noies i 4 nois) es forma una comissió de 4 persones amb almenys 2 noies. Quantes comissions hi ha?
+
+*Pas 1.* Una agrupació és un grup de 4 noms, per exemple $\{$Ana, Berta, Carlos, Diana$\}$.
+
+*Passos 2-3.* $n = 10$ alumnes, $m = 4$ membres.
+
+*Pas 4.* No entren tots ($4 < 10$); l'ordre **no** importa (una comissió no té càrrecs); no hi ha repetició (una persona no pot ocupar dues places). Després són **combinacions ordinàries**.
+
+*Pas 6.* La restricció «almenys 2 noies» obliga a trossejar en casos excloents: exactament 2, 3 o 4 noies.
+
+*Pas 7.*
+
+$$
+C_{6,2}C_{4,2} + C_{6,3}C_{4,1} + C_{6,4}C_{4,0} = 15 \cdot 6 + 20 \cdot 4 + 15 \cdot 1 = 90 + 80 + 15 = 185 .
+$$
+
+*Pas 8.* Comprovació per complementari: el total de comissions és $C_{10,4} = 210$, i les que tenen menys de 2 noies són les de 0 noies ($C_{4,4} = 1$) i les d'1 noia ($C_{6,1}C_{4,3} = 6 \cdot 4 = 24$). Llavors $210 - 1 - 24 = 185$. Coincideix.
+
+::: {.callout-important}
+## Dos camins sempre que puguis
+
+Resoldre el mateix problema de dues formes (directa i per complementari, o per etapes i per casos) és la millor garantia que el resultat és correcte. Costa un minut més i evita el 90% dels errors d'examen.
+:::
+
+## Errors freqüents i la seva correcció
+
+### 1. Confon $n$ i $m$
+
+*Error.* En la quiniela escriure $VR_{14,3} = 14^3$.
+*Correcció.* El conjunt base són els 3 signes i hi ha 14 caselles: $VR_{3,14} = 3^{14}$.
+*Prevenció.* La base de la potència és sempre «opcions per casella».
+
+### 2. Usa variacions quan l'ordre no importa
+
+*Error.* Comptar comissions de 3 entre 7 com $V_{7,3} = 210$.
+*Correcció.* $C_{7,3} = 35$.
+*Prevenció.* Aplica el test d'intercanvi abans de triar la fórmula.
+
+### 3. Usar combinacions quan l'ordre sí que importa
+
+*Error.* Comptar podis de 8 corredors com a $C_{8,3} = 56$.
+*Correcció.* $V_{8,3} = 336$.
+*Prevenció.* Càrrecs diferents, llocs numerats o xifres d'un nombre $\Rightarrow$ hi ha ordre.
+
+### 4. Oblida el $k!$ interior del bloc
+
+*Error.* 6 persones amb 2 juntes: escriure només $5! = 120$.
+*Correcció.* $5! \cdot 2! = 240$.
+*Prevenció.* El bloc també es reordena per dins.
+
+### 5. Usa $n!$ en una taula rodona
+
+*Error.* 5 persones en taula rodona: $5! = 120$.
+*Correcció.* $PC_5 = 4! = 24$.
+*Prevenció.* Si girar a tots una cadira no canvia res, és circular.
+
+### 6. No divideixis pels elements repetits
+
+*Error.* Anagrames de `CASA`: $4! = 24$.
+*Correcció.* $\dfrac{4!}{2!} = 12$.
+*Prevenció.* Compte les lletres repetides **abans** de calcular.
+
+### 7. Sumar quan s'ha de multiplicar
+
+*Error.* 3 camins A a B i 4 de B a C: $3 + 4 = 7$ trajectes.
+*Correcció.* $3 \cdot 4 = 12$.
+*Prevenció.* «Y» multiplica, «o» suma.
+
+### 8. Compta dues vegades en casos que se solapen
+
+*Error.* Comissions «amb almenys una noia» calculades com «elegeixo una noia ($6$ maneres) i després 3 persones qualssevol de les 9 restants».
+*Correcció.* Aquest mètode compta diverses vegades la mateixa comissió. Cal trossejar en casos excloents o usar el complementari.
+*Prevenció.* Si un mateix resultat es pot obtenir per dos camins diferents del recompte, estàs comptant de més.
+
+### 9. Confondre «almenys un» amb «exactament un»
+
+*Error.* Codis de 4 xifres amb exactament un 7: $10^4 - 9^4 = 3\,439$.
+*Correcció.* Això és «almenys un». «Exactament un» $4 \cdot 9^3 = 2\,916$.
+*Prevenció.* Subratlla la paraula exacta de l'enunciat.
+
+### 10. Errors de manipulació amb factorials
+
+*Error.* $\dfrac{8!}{4!} = 2!$, o bé $(2+3)! = 2! + 3!$.
+*Correcció.* $\dfrac{8!}{4!} = 8 \cdot 7 \cdot 6 \cdot 5 = 1\,680$; $(2+3)! = 120 \neq 8$.
+*Prevenció.* El factorial no es reparteix ni se simplifica «per dins».
+
+### 11. Oblida les restriccions sobre la primera xifra
+
+*Error.* Nombres de 3 xifres diferents amb $\{0,1,2,3,4\}$: $V_{5,3} = 60$.
+*Correcció.* El $0$ no pot anar davant: $4 \cdot 4 \cdot 3 = 48$.
+*Prevenció.* Quan aparegui el $0$ en un problema de nombres, sempre revisa la primera posició.
+
+### 12. Donar un resultat no enter
+
+*Error.* Qualsevol resultat amb decimals.
+*Correcció.* Revisar el càlcul: aquestes fórmules sempre donen sencers.
+*Prevenció.* És la comprovació més barata que existeix.
+
+### Applet · Detector d'errors {.unnumbered}
+
+::: {#panel-errores .applet-panel data-applet-est3="errores"}
+:::
+
+## Repàs ràpid
+
+- L'esquema de decisió es recorre sempre en el mateix ordre: tots? $\rightarrow$ ordre? $\rightarrow$ Repetició?
+- Per sobre de les fórmules estan els dos principis: multiplicar (etapes) i sumar (casos excloents).
+- $V_{n,m} = C_{n,m} \cdot P_m$ és la millor comprovació creuada.
+- $C_{n,m} \leq V_{n,m} \leq VR_{n,m}$ sempre.
+- Els resultats són sencers positius i de magnitud raonable.
+- Resoldre per dos camins diferents elimina gairebé tots els errors.

@@ -1,0 +1,203 @@
+---
+title: "Tema 3.2 Expressió matricial d'un sistema"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Sistemes d'equacions (Part 2 de 9)"
+filename: 02-expresion-matricial
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Tot sistema d'equacions lineals es resumeix en l'expressió AX=B, amb la matriu de coeficients, la d'incògnites i la de termes independents. Quan A té inversa, el sistema es resol aïllant X com en una equació de primer grau."
+categories: [sistemes d'equacions, expressió matricial, matriu ampliada, matriu inversa, AX=B, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Per què convé passar a matrius
+
+En el tema 1 vam veure que una igualtat entre matrius condensa moltes equacions alhora. Ara utilitzarem això a l'inrevés: **converteix un sistema en una sola igualtat matricial**.
+
+L'avantatge no és només estètica. Una bona idea és substituir els sistemes pels seus coeficients i treballar amb matrius; i una altra bona idea és simplificar aquestes matrius aconseguint que molts coeficients siguin nuls, que és en el que consistirà el mètode de Gauss cite:file:250.
+
+## Les tres matrius
+
+Donat un sistema de $m$ equacions amb $n$ incògnites, es defineixen tres matrius cite:file:245:
+
+$$
+\underbrace{\begin{pmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{m1} & \cdots & a_{mn} \end{pmatrix}}_{A,\ \text{coeficients}}
+\cdot
+\underbrace{\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}}_{X,\ \text{incògnites}}
+=
+\underbrace{\begin{pmatrix} b_1 \\ \vdots \\ b_m \end{pmatrix}}_{B,\ \text{termes independents}}
+$$
+
+I el sistema complet es resumeix en
+
+$$
+A\cdot X = B
+$$
+
+::: {.callout-important}
+## Comprova que el producte reprodueix el sistema
+
+No et creas la fórmula: multiplica. En fer $A\cdot X$ obtindreu una matriu columna la primera fila de la qual és exactament $a_{11}x_1 + \cdots + a_{1n}x_n$, és a dir, el membre esquerre de la primera equació.
+
+Igualar-la a $B$ significa igualar fila a fila, i això són les $m$ equacions del sistema. L'expressió matricial no és una notació capritxosa: és **el mateix sistema** escrit d'una altra manera.
+:::
+
+## La matriu ampliada
+
+S'anomena **matriu ampliada** del sistema, i s'escriu $A^{*}$, a la matriu formada pels coeficients de les incògnites **i** els termes independents de cada equació cite:file:245:
+
+$$
+A^{*} = \left(\begin{array}{ccc|c} a_{11} & \cdots & a_{1n} & b_1 \\ \vdots & \ddots & \vdots & \vdots \\ a_{m1} & \cdots & a_{mn} & b_m \end{array}\right)
+$$
+
+La línia vertical no és obligatòria, però convé dibuixar-la: recorda que l'última columna juga un paper diferent.
+
+::: {.callout-note}
+## La matriu ampliada és la protagonista del tema
+
+Sobre ella es treballa a Gauss, i el seu rang és la meitat del teorema de Rouché-Frobenius. És, amb diferència, l'objecte que més manejarà en les nou parts.
+
+I fixeu en un detall que s'utilitzarà molt: $A^{*}$ té exactament **una columna més** que $A$. Per això el seu rang només pot ser igual al de $A$ o un més. No hi ha una altra possibilitat.
+:::
+
+### Applet · Expressió matricial {.unnumbered}
+
+<div data-applet-sis="matricial"></div>
+
+## S'està resolent X
+
+Si el sistema s'escriu $AX = B$, és temptador aïllar $X$ com en una equació de primer grau. I es pot, amb dues condicions:
+
+$$
+AX = B \;\Longrightarrow\; A^{-1}AX = A^{-1}B \;\Longrightarrow\; IX = A^{-1}B \;\Longrightarrow\; \boxed{X = A^{-1}B}
+$$
+
+::: {.callout-important}
+## Les dues condicions, i el que signifiquen
+
+Perquè existeixi $A^{-1}$ calen dues coses cite:file:250:
+
+**Que $A$ sigui quadrada**, és a dir, que el sistema tingui **tantes equacions com incògnites**.
+
+**Que $|A| \neq 0$**, és a dir, que les equacions siguin linealment independents.
+
+I aquestes condicions no són un tecnicisme. Ens estan dient alguna cosa sobre el sistema: perquè tingui solució única, el nombre d'equacions **linealment independents** ha de coincidir amb el nombre d'incògnites cite:file:250.
+:::
+
+### Exemple del llibre
+
+Resolguem matricialment
+
+$$
+\left\{\begin{aligned} x+y-z &= 0 \\ -2x-y+z &= -1 \\ x-y+2z &= 0 \end{aligned}\right.
+$$
+
+La matriu de coeficients té determinant $|A| = 1 \neq 0$, així que existeix $A^{-1}$ cite:file:245. S'està calculant i multiplicant:
+
+$$
+X = A^{-1}B = \begin{pmatrix} -1 & -1 & 0 \\ 5 & 3 & 1 \\ 3 & 2 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ -3 \\ -2 \end{pmatrix}
+$$
+
+Després $x=1$, $y=-3$, $z=-2$ cite:file:245.
+
+::: {.callout-warning}
+## Cura amb l'ordre i amb el determinant
+
+És $X = A^{-1}B$, amb la inversa **a l'esquerra**. Escriure $BA^{-1}$ donaria una altra cosa, o directament no existiria, perquè les dimensions no encaixen.
+
+I si $|A| = 0$, aquest mètode **no es pot aplicar**. Això no significa que el sistema no tingui solució: pot ser incompatible o compatible indeterminat. Per saber-ho fan falta Gauss o Rouché-Frobenius, i per aquest motiu aquest mètode sigui el més limitat dels tres del tema.
+:::
+
+### Applet · Resol amb la matriu inversa {.unnumbered}
+
+<div data-applet-sis="inversamat"></div>
+
+## Comparació amb els altres mètodes
+
+| Mètode | Quan serveix | Avantatge |
+|---|---|---|
+| Matriu inversa | Només si $A$ és quadrada i $\lvert A\rvert \neq 0$ | Elegant i directe |
+| Gauss | **Sempre** | A més classifica el sistema |
+| Cramer | Quadrat amb $\lvert A\rvert \neq 0$, o generalitzat | Da cada incògnita per separat |
+
+::: {.callout-tip}
+## Quan s'ha seleccionat la matriu inversa
+
+Gairebé mai, si l'objectiu és només resoldre: calcular una inversa d'ordre 3 costa més que escalonar.
+
+Però hi ha un cas en què és la millor opció: quan has de resoldre **diversos sistemes amb la mateixa matriu $A$** i diferents termes independents. Calcules $A^{-1}$ una vegada i només multipliques. És exactament el que fa un ordinador quan resol el mateix model amb dades noves.
+:::
+
+## Activitats proposades
+
+**1.** Escriu mitjançant equacions el sistema l'expressió matricial del qual és cite:file:245:
+
+$$
+\begin{pmatrix} 1 & 2 & -1 \\ 1 & -2 & 1 \\ 0 & -2 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ -2 \end{pmatrix}
+$$
+
+**2.** Determina l'expressió matricial d'aquest sistema i resol-lo com una equació matricial cite:file:245:
+
+$$
+\left\{\begin{aligned} -3x+y+2z &= 0 \\ -x-2y+z &= -2 \\ x-y+z &= 1 \end{aligned}\right.
+$$
+
+**3.** Escriu en forma matricial cite:file:250:
+
+$$
+\text{a) } \left\{\begin{aligned} x+2y-3z &= -2 \\ -x-y+2z &= 3 \\ 3y-5z &= 0 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} 6x+y &= 15 \\ 2x-3y &= 8 \end{aligned}\right.
+$$
+
+**4.** Ressol mitjançant la matriu inversa cite:file:250:
+
+$$
+\text{a) } \left\{\begin{aligned} 2x-y &= 0 \\ -5x+3y &= -1 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} x-4y &= 10 \\ -2x+5y &= -11 \end{aligned}\right.
+$$
+
+**5.** Pot resoldre's pel mètode de la matriu inversa un sistema de dues equacions i tres incògnites? Raona la resposta.
+
+**6.** Un sistema $MX = N$ té tres incògnites i se sap que $\operatorname{rg}(M) = 2$. Pot tenir solució única? cite:file:250
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** El sistema és
+
+$$
+\left\{\begin{aligned} x+2y-z &= 1 \\ x-2y+z &= 0 \\ -2y &= -2 \end{aligned}\right.
+$$
+
+Fixa't en la tercera equació: els zeros de la matriu signifiquen que $x$ i $z$ **no apareixen** en ella. És l'error de lectura més comú.
+
+**2.** El determinant de la matriu de coeficients no s'anul·la, així que existeix la inversa i el sistema té solució única. Comprova-la amb l'applet, que mostra la inversa i la verificació.
+
+**3.** En la matriu de coeficients és $\begin{pmatrix} 1&2&-3 \\ -1&-1&2 \\ 0&3&-5 \end{pmatrix}$ i en b és $\begin{pmatrix} 6&1 \\ 2&-3 \end{pmatrix}$. Cura en a amb la tercera equació: el coeficient de $x$ és **zero**, no s'omet.
+
+**4.** En a, $|A| = 1$ i la solució és $x=-1$, $y=-2$. En b, $|A| = -3$ i la solució és $x=-2$, $y=-3$. Comprova les dues substituint.
+
+**5.** No. Amb dues equacions i tres incògnites la matriu $A$ és $2\times 3$, no és quadrada i per tant no té inversa. El mètode exigeix el mateix nombre d'equacions que d'incògnites cite:file:250.
+
+I hi ha una raó de fons: amb menys equacions que incògnites el sistema, si és compatible, té **infinites** solucions, i una única matriu $X$ no podria representar-les totes.
+
+**6.** No pot tenir solució única. Si el rang de $M$ és 2 i hi ha tres incògnites, el rang és menor que el nombre d'incògnites, així que el sistema és incompatible o compatible indeterminat.
+
+La justificació completa la tindràs en la part 4, amb Rouché-Frobenius.
+:::
+
+## Continua
+
+La part 3 presenta el mètode que sí que funciona **sempre**, sense condicions: el **mètode de Gauss**.

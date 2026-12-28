@@ -1,0 +1,265 @@
+---
+title: "Tema 6.2 Càlcul de límits i operacions amb límits"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Límits d'una funció (Part 2 de 5)"
+filename: 02-calculo-operaciones-limites
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Segona part del tema de límits de 1r de Batxillerat de Matemàtiques Aplicades a les Ciències Socials, dedicada al càlcul de límits de potències, polinomis i quocients de polinomis, i a les operacions amb límits"
+categories: [límits, potències, polinomis, quocients, operacions, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-lim="diagnostico"></div> -->
+
+## Límit de potències
+
+Cal distingir amb cura dues famílies que s'assemblen molt en l'escriptura i no s'assemblen en res en el comportament.
+
+### Base variable, exponent fix
+
+$$
+\lim_{n \to \infty} n^{k}=
+\left\{
+\begin{array}{ll}
++\infty & \text{si } k>0\\
+1 & \text{si } k=0\\
+0 & \text{si } k<0
+\end{array}
+\right.
+$$
+
+El cas $k<0$ s'entén reescrivint la potència: $n^{-2}=\dfrac{1}{n^{2}}$, i en créixer el denominador el quocient tendeix a zero.
+
+### Base fixa, exponent variable
+
+$$
+\lim_{n \to \infty} k^{n}=
+\left\{
+\begin{array}{ll}
++\infty & \text{si } k>1\\
+1 & \text{si } k=1\\
+0 & \text{si } -1<k<1\\
+\text{no existeix} & \text{si } k\leq -1
+\end{array}
+\right.
+$$
+
+### Exemples de càlcul
+
+$$
+\lim_{n \to \infty} n^{2}=+\infty,\qquad \lim_{n \to \infty} n^{-2}=\lim_{n \to \infty}\frac{1}{n^{2}}=0,
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{1}{2}\right)^{n}=0\ \text{ perquè } 0<\frac{1}{2}<1,\qquad \lim_{n \to \infty}(-2)^{n}\ \text{ no existeix.}
+$$
+
+::: {.callout-important title="El cas més delicat"}
+Quan $k\leq -1$ la successió alterna de signe. Amb $k=-1$ obtenim $-1,1,-1,1,\ldots$, que no s'acosta a cap valor. Amb $k=-2$ obtenim $-2,4,-8,16,\ldots$, que alterna **i a més** creix en valor absolut.
+
+En cap dels dos casos hi ha límit, ni finit ni infinit. Dir que «tén infinit» seria incorrecte, perquè no es pot predir el signe d'un terme avançat.
+:::
+
+<div data-applet-lim="limpot"></div>
+
+::: {.callout-tip title="Activitat guiada amb les potències"}
+1. Recorre els dos tipus amb $k=2$, $k=0$, $k=-2$, $k=0{,}5$, $k=1$ i $k=-2$.
+2. Calcula $\lim \sqrt[3]{n}$, que és $\lim n^{1/3}$. Quin signe té l'exponent?
+3. Proveu $k^{n}$ amb $k=0{,}9$ i amb $k=1{,}1$. La diferència és mínima i el resultat, oposat.
+4. Repte: quant val $\lim \left(-\dfrac{1}{2}\right)^{n}$? Fixa't en què el valor absolut decreix.
+:::
+
+## Límit d'un polinomi
+
+::: {.callout-note title="Regla"}
+El límit d'un polinomi a l'infinit coincideix amb el límit del seu **monomi de major grau**:
+
+$$
+\lim_{n \to \infty}\left(a_{k}n^{k}+a_{k-1}n^{k-1}+\cdots+a_{1}n+a_{0}\right)=\lim_{n \to \infty} a_{k}n^{k}.
+$$
+:::
+
+### Exemples de càlcul
+
+$$
+\lim_{n \to \infty}\left(3n^{2}-5n+3\right)=\lim_{n \to \infty} 3n^{2}=3\cdot(+\infty)=+\infty,
+$$
+
+$$
+\lim_{n \to \infty}\left(-2n^{2}-5n+3\right)=\lim_{n \to \infty}\left(-2n^{2}\right)=(-2)\cdot(+\infty)=-\infty.
+$$
+
+Només el coeficient principal decideix el signe del resultat. Els altres termes són irrellevants en l'infinit, per grans que siguin els seus coeficients.
+
+<div data-applet-lim="limpoli"></div>
+
+::: {.callout-tip title="Activitat guiada amb els polinomis"}
+1. Escriu `3,-5,3` i comprova que el límit és $+\infty$.
+2. Canvia a `-2,-5,3` i observa que només canvia el signe del resultat.
+3. Proveu `-0.5,0,-2,7`, que correspon a $-\tfrac{1}{2}n^{3}-2n+7$.
+4. Mira l'última columna de la taula, el quocient entre el polinomi i el seu monomi principal. Tendeix a un: aquesta és la justificació de la regla.
+:::
+
+## Límit d'un quocient de polinomis
+
+Tot es redueix a **comparar els graus**.
+
+| Comparació | Límit |
+|---|---|
+| $\operatorname{grado}(P)>\operatorname{grado}(Q)$ | $\pm\infty$, amb el signe del quocient de coeficients principals |
+| $\operatorname{grado}(P)=\operatorname{grado}(Q)$ | El quocient dels coeficients principals |
+| $\operatorname{grado}(P)<\operatorname{grado}(Q)$ | $0$ |
+
+La justificació és la de l'apartat anterior. Quan $n$ es fa molt gran, a dalt i a baix manen els monomis principals, de manera que n'hi ha prou simplificar:
+
+$$
+\lim_{n \to \infty}\frac{a_{m}n^{m}+\cdots}{b_{k}n^{k}+\cdots}=\lim_{n \to \infty}\frac{a_{m}n^{m}}{b_{k}n^{k}}.
+$$
+
+### Exemples de càlcul
+
+$$
+\lim_{n \to \infty}\frac{3n^{2}-5n}{4n-5}=\lim_{n \to \infty}\frac{3n^{2}}{4n}=+\infty,
+$$
+
+$$
+\lim_{n \to \infty}\frac{3n^{2}-5}{4n^{2}}=\lim_{n \to \infty}\frac{3n^{2}}{4n^{2}}=\frac{3}{4},
+$$
+
+$$
+\lim_{n \to \infty}\frac{3n-4}{4n^{2}-5}=\lim_{n \to \infty}\frac{3n}{4n^{2}}=0.
+$$
+
+<div data-applet-lim="limcoc"></div>
+
+::: {.callout-tip title="Activitat guiada amb els quocients"}
+1. Reprodueix els tres exemples anteriors amb `3,-5,0` entre `4,-5`, després `3,0,-5` entre `4,0,0` i `3,-4` entre `4,0,-5`.
+2. Escriu sense fer càlculs el valor de $\lim \dfrac{5x^{2}-3x+2}{2x^{2}-5x+1}$ i comprova-ho.
+3. Prova `8,0` entre `2,3,-1`, que correspon a $\dfrac{8n}{2n^{2}+3n-1}$.
+4. Un cas curiós del llibre: $\dfrac{(n-1)^{10}}{(n+2)^{10}}$. Sense desenvolupar, quant val el límit? Els dos tenen grau $10$ i coeficient principal $1$.
+5. Fixa't en la velocitat de convergència amb `1,0` entre `1,1000`. Amb $n=10$ el valor enganya.
+:::
+
+::: {.callout-caution title="Pensament crític"}
+Aquesta regla és la primera eina seriosa del tema, i també la primera temptació d'aplicar-la mecànicament.
+
+Considera $\lim \dfrac{\sqrt{n^{3}}}{n^{2}}$. Els graus aparents són $3$ i $2$, i la regla mal aplicada donaria infinit. Però el grau real del numerador és $\tfrac{3}{2}$, perquè l'arrel divideix l'exponent entre el seu índex. El límit és zero.
+
+**Comparar graus exigeix saber quin és el grau de veritat.** Tornarem sobre això en la pàgina d'indeterminacions.
+:::
+
+## Operacions amb límits
+
+::: {.callout-note title="Propietats"}
+Si $a_{n}$ i $b_{n}$ són dues successions els límits de les quals **existeixen**, i l'operació entre aquests límits està definida, es compleix:
+
+$$
+\lim\left(a_{n}+b_{n}\right)=\lim a_{n}+\lim b_{n},\qquad \lim\left(a_{n}-b_{n}\right)=\lim a_{n}-\lim b_{n},
+$$
+
+$$
+\lim\left(a_{n}\cdot b_{n}\right)=\lim a_{n}\cdot\lim b_{n},\qquad \lim\frac{a_{n}}{b_{n}}=\frac{\lim a_{n}}{\lim b_{n}}\ \text{ si }\lim b_{n}\neq 0,
+$$
+
+$$
+\lim\left(a_{n}\right)^{b_{n}}=\left(\lim a_{n}\right)^{\lim b_{n}},\qquad \lim \sqrt[k]{a_{n}}=\sqrt[k]{\lim a_{n}},
+$$
+
+$$
+\lim \log_{b} a_{n}=\log_{b}\left(\lim a_{n}\right),\qquad \lim \ln a_{n}=\ln\left(\lim a_{n}\right).
+$$
+:::
+
+Un cas particular molt usat: si una de les funcions és una constant,
+
+$$
+\lim\left(K\cdot a_{n}\right)=K\cdot\lim a_{n}.
+$$
+
+### Exemples de càlcul
+
+$$
+\lim_{n \to \infty}\left(\frac{4n+1}{2n}+\frac{3n^{2}}{n^{2}-3}\right)=2+3=5,
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{4n^{3}-1}{4n^{2}}\cdot\frac{n^{2}}{3n^{2}+1}\right)=(+\infty)\cdot\frac{1}{3}=+\infty,
+$$
+
+$$
+\lim_{n \to \infty}\log_{2}\left(\frac{4n^{3}-1}{2n^{3}}\right)^{3}=3\log_{2} 2=3,
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{2n^{3}-1}{3n^{3}}\right)^{n}=\left(\frac{2}{3}\right)^{+\infty}=0.
+$$
+
+Fixa't en l'últim: el límit de la base és $\tfrac{2}{3}$, menor que un, i l'exponent creix, després la potència tendeix a zero. Aquí les propietats funcionen sense problema perquè l'operació resultant **està definida**.
+
+<div data-applet-lim="operlim"></div>
+
+::: {.callout-tip title="Activitat guiada amb les operacions"}
+1. Reprodueix el primer exemple amb `(4*n+1)/(2*n)` i `3*n^2/(n^2-3)`, en mode suma.
+2. Calcula $\lim\left(\dfrac{3n^{2}-1}{n^{3}}-\dfrac{4n^{5}}{2n^{4}+3}\right)$ amb la resta.
+3. Prova `(2*n^3-1)/(3*n^3)` elevat a `n` i comprova que tendeix a zero.
+4. Ara prova `(n+1)/n` elevat a `n`. L'applet us avisarà que hi ha una **indeterminació**: és el tema de la pàgina següent.
+5. Calcula $\lim \ln\dfrac{n^{2}+3}{2n^{2}}$ raonant primer quant val l'argument.
+:::
+
+::: {.callout-important title="La condició que s'oblida"}
+Totes aquestes propietats exigeixen dos requisits. Primer, que **els dos límits existeixin**. Segon, que **l'operació entre ells està definida**.
+
+Si el primer límit és $+\infty$ i el segon també, la suma està definida i val $+\infty$. Però la resta no ho està: és $\infty-\infty$, una indeterminació.
+
+Per això l'applet, quan detecta un d'aquests casos, es nega a aplicar la regla i t'ho adverteix. No és una fallada: és matemàticament el correcte.
+:::
+
+## El que sí que està determinat
+
+Abans d'estudiar les indeterminacions convé tenir clar el que **no** ho és. Aquestes operacions tenen resultat sense necessitat de treballar més.
+
+**Suma amb infinit.** $k+\infty=+\infty$ i $+\infty+\infty=+\infty$.
+
+**Producte amb infinit**, sempre que $k\neq 0$. $k\cdot\infty=\infty$.
+
+**Cocient amb infinit.** $\dfrac{k}{\infty}=0$ i $\dfrac{\infty}{k}=\infty$.
+
+**Quocient amb zero**, sempre que $k\neq 0$. $\dfrac{0}{k}=0$ i $\dfrac{k}{0}=\infty$.
+
+**Potències amb infinit.** $k^{+\infty}=+\infty$ si $k>1$, val $1$ si $k=1$, val $0$ si $-1<k<1$ i no existeix si $k\leq-1$. A més $(+\infty)^{+\infty}=+\infty$ i $(+\infty)^{-\infty}=0$.
+
+**Arrels amb infinit.** $\sqrt[k]{+\infty}=+\infty$. I $\sqrt[k]{-\infty}$ val $-\infty$ si l'índex és senar, i no existeix si és parell.
+
+::: {.callout-note title="Un cas que mereix atenció"}
+Per què $\dfrac{k}{0}=\infty$ quan $k\neq 0$?
+
+Pensa a $\dfrac{1}{0{,}1}=10$, $\dfrac{1}{0{,}01}=100$, $\dfrac{1}{0{,}001}=1000$. En dividir entre alguna cosa cada vegada més petit, el quocient creix sense topall. Aquest és el significat exacte de l'expressió.
+
+I ara la pregunta interessant: quant val $\dfrac{0}{0}$? Aquí els dos efectes competeixen, i per això és indeterminat. És l'assumpte de la pàgina següent.
+:::
+
+## Errors freqüents en aquesta part
+
+1. Confon $n^{k}$ amb $k^{n}$, que tenen regles completament diferents.
+2. Dir que $(-2)^{n}$ tendeix a infinit, quan no té límit.
+3. Aplicar la comparació de graus sense tenir en compte els radicals.
+4. Creure que el terme de major coeficient mana, en lloc del de major grau.
+5. En comparar graus iguals, donar com a límit $1$ en lloc del quocient de coeficients.
+6. Aplicar les propietats de les operacions quan algun dels límits és infinit, sense comprovar que l'operació està definida.
+7. Escriu $\dfrac{\infty}{\infty}=1$.
+8. Escriu $1^{\infty}=1$.
+
+## Continua el tema
+
+La pàgina següent es dedica completament a les **indeterminacions** i als mètodes per a resoldre-les. Veràs les set que marca el currículum i, sobretot, apareixerà el número $e$ en el lloc on realment neix.

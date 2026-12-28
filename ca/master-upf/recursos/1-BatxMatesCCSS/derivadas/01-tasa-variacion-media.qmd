@@ -1,0 +1,436 @@
+---
+title: "Tema 7.1 Taxa de variació mitjana"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 1 de 7)"
+filename: 01-tasa-variacion-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La taxa de variació mitjana mesura quant creix o decreix una funció entre dos valors, i coincideix amb el pendent de la recta secant que uneix els dos punts de la gràfica. És el primer pas cap a la derivada."
+categories: [derivades de, taxa de variació, secant, pendent, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## D'on surt aquest tema (Com mesurem el que canvia entre dos moments)
+
+Al segle XVII, i gairebé al mateix temps, Newton i Leibniz van arribar al concepte de derivada i amb ell al **càlcul diferencial**. Allò va ser tan potent que durant dècades es va pensar que tot podria conèixer-se mitjançant funcions i les seves derivades: és el que es va dir el *determinisme científic*.
+
+La idea de fons és senzilla i molt pràctica: gairebé mai ens interessa només el valor d'una magnitud, sinó **com està canviant**.
+
+::: {.callout-note}
+## L'exemple de la part meteorològica
+
+Per predir el temps no n'hi ha prou amb saber la pressió atmosfèrica d'aquest moment. El que anuncia bon o mal temps són les **variacions brusques** d'aquesta pressió.
+
+Una caiguda de $12$ mm de pressió no té cap conseqüència si passa al llarg de cinc dies, però sí que la té si ocorre en només $8$ hores. De fet, el criteri operatiu és aquest: una caiguda de pressió que duri més de tres hores i que sigui, en mitjana, superior a $1{,}3$ mm per hora anuncia mal temps.
+
+Fixa't en la forma d'aquest criteri: *mil·límetres per hora*. Una variació dividida entre un temps. Això és exactament el que definirem ara.
+:::
+
+El mateix ocorre amb una funció de costos, de beneficis o de preus de venda d'una empresa. El valor del benefici d'aquest any diu una cosa; saber si el benefici **està pujant o baixant**, i a quin ritme, diu una altra força més útil per a decidir.
+
+## Taxa de variació i taxa de variació mitjana
+
+Comencem per la magnitud més simple: quant ha canviat la funció entre dos valors de la variable.
+
+::: {.callout-important}
+## Definició · Taxa de variació
+
+Es defineix la **taxa de variació** d'una funció $f$ entre els valors $a$ i $b$ com
+
+$$\mathrm{TV}(a,b)=f(b)-f(a)$$
+:::
+
+Aquest nombre té un problema: no diu res sobre el **temps o el recorregut** en què s'ha produït el canvi. Tornant al part meteorològic, una caiguda de $12$ mm de pressió és la mateixa taxa de variació tant si ocorre en cinc dies com si ocorre en vuit hores, i no obstant això el seu significat és radicalment diferent.
+
+La correcció és dividir entre l'interval recorregut.
+
+::: {.callout-important}
+## Definició · Taxa de variació mitjana
+
+Es defineix la **taxa de variació mitjana** d'una funció $f$ entre els valors $a$ i $b$ com el quocient
+
+$$\mathrm{TVM}([a,b])=\dfrac{f(b)-f(a)}{b-a}$$
+
+El numerador és el **increment de la funció** i el denominador és el **increment de la variable**.
+:::
+
+Amb aquesta definició, la lectura és sempre la mateixa: *quants unitats de $y$ per cada unitat de $x$*, en mitjana, al llarg de l'interval.
+
+### Què significa el signe
+
+Com en l'interval $[a,b]$ es compleix $b-a>0$, el signe de la taxa de variació mitjana és el signe del numerador:
+
+- Si $\mathrm{TVM}([a,b])>0$, llavors $f(b)>f(a)$: la funció acaba més amunt d'on va començar.
+- Si $\mathrm{TVM}([a,b])<0$, llavors $f(b)<f(a)$: la funció acaba més avall.
+- Si $\mathrm{TVM}([a,b])=0$, la funció acaba exactament a la mateixa alçada.
+
+::: {.callout-warning}
+## Cura amb el cas nul
+
+Que la taxa de variació mitjana sigui zero **no significa que la funció no hagi canviat**. Significa que ha tornat al mateix valor.
+
+La funció $f(x)=x^{2}$ a l'interval $[-2,2]$ té
+
+$$\mathrm{TVM}([-2,2])=\dfrac{f(2)-f(-2)}{2-(-2)}=\dfrac{4-4}{4}=0$$
+
+i no obstant això aquesta funció baixa fins a $0$ i torna a pujar fins a $4$. La taxa de variació mitjana només mira els dos extrems: és cega a tot el que passa pel camí. Recorda aquesta limitació, perquè és la que ens obligarà a inventar la derivada.
+:::
+
+## La interpretació geomètrica: és un pendent
+
+Aquí està la idea que fa que tot el tema encaix.
+
+::: {.callout-important}
+## Propietat fonamental
+
+La taxa de variació mitjana d'una funció $f$ a l'interval $[a,b]$ coincideix exactament amb la **pendent de la recta secant** al gràfic que passa pels punts $A\left(a,f(a)\right)$ i $B\left(b,f(b)\right)$.
+:::
+
+La raó és que el pendent de la recta que passa per dos punts $(x_{0},y_{0})$ i $(x_{1},y_{1})$ es calcula així:
+
+$$m=\dfrac{y_{1}-y_{0}}{x_{1}-x_{0}}$$
+
+i si prenem $y_{0}=f(a)$ e $y_{1}=f(b)$, obtenim literalment la fórmula de la taxa de variació mitjana. No són dos conceptes semblants: **són el mateix nombre vist de dues maneres**.
+
+Aquesta doble lectura és el que fa que les derivades serveixin alhora per a problemes d'economia, de física i de geometria.
+
+### Exemple resolt 1
+
+Calculem la taxa de variació mitjana de $f(x)=3x^{2}-2$ a l'interval $[-1,2]$.
+
+$$\mathrm{TVM}([-1,2])=\dfrac{f(2)-f(-1)}{2-(-1)}=\dfrac{\left(3\cdot 2^{2}-2\right)-\left(3\cdot\left(-1\right)^{2}-2\right)}{2+1}=\dfrac{10-1}{3}=3$$
+
+Observa el parèntesi en $\left(-1\right)^{2}$. Sense ell, $-1^{2}$ val $-1$ i tot l'exercici es va a terra.
+
+### Exemple resolt 2
+
+Calculem la taxa de variació mitjana de $y=x^{2}+3x$ a l'interval $[1,3]$.
+
+$$\mathrm{TVM}([1,3])=\dfrac{f(3)-f(1)}{3-1}=\dfrac{\left(9+9\right)-\left(1+3\right)}{2}=\dfrac{18-4}{2}=7$$
+
+Comprobem la interpretació geomètrica. La recta que passa pels punts $(1,4)$ i $(3,18)$ té equació
+
+$$y=7x-3$$
+
+i el seu pendent és, efectivament, $7$. Els dos camins donen el mateix nombre.
+
+### Exemple resolt 3
+
+La mateixa funció $y=x^{2}+3x$, ara en l'interval $[-2,0]$:
+
+$$\mathrm{TVM}([-2,0])=\dfrac{f(0)-f(-2)}{0-(-2)}=\dfrac{0-\left(4-6\right)}{2}=\dfrac{0-\left(-2\right)}{2}=\dfrac{2}{2}=1$$
+
+La recta que passa per $(-2,-2)$ i $(0,0)$ és $y=x$, de pendent $1$. Una altra vegada coincideixen.
+
+::: {.callout-tip}
+## El que acabem de descobrir sense adonar-nos
+
+La mateixa funció ha donat $\mathrm{TVM}=7$ en un interval i $\mathrm{TVM}=1$ en un altre. Per a una funció no lineal, **la taxa de variació mitjana depèn de l'interval que triïs**. No és una propietat de la funció: és una propietat de la funció *i* de l'interval.
+:::
+
+### Applet · Taxa de variació mitjana {.unnumbered}
+
+<div data-applet-der="tvm"></div>
+
+### Applet · La TVM tram a tram {.unnumbered}
+
+<div data-applet-der="tvmtramos"></div>
+
+## El cas de les funcions de primer grau
+
+Hi ha una família de funcions per a la qual la taxa de variació mitjana no depèn de l'interval: les de primer grau, $f(x)=mx+n$, el gràfic de la qual és una recta.
+
+Comproveu-ho amb àlgebra:
+
+$$\mathrm{TVM}([a,b])=\dfrac{\left(mb+n\right)-\left(ma+n\right)}{b-a}=\dfrac{m\left(b-a\right)}{b-a}=m$$
+
+El resultat és $m$, el pendent de la recta, **per a qualsevol interval**. Té sentit: si la gràfica és una recta, la secant entre dos punts qualssevol d'aquesta recta és la recta mateixa.
+
+::: {.callout-note}
+## Per què això importa tant
+
+Aquesta propietat és la que caracteritza a les funcions lineals entre totes les altres. I és també la raó que en la vida real s'usin tant els models lineals: són els únics en els quals *una sola xifra de creixement* descriu honestament tot el recorregut.
+
+Quan el model deixa de ser lineal, qualsevol titular del tipus «l'economia creix al $2\%$» està resumint amb un sol número alguna cosa que en realitat canvia d'un mes a un altre. No és mentida, però és una mitjana, i convé saber-ho.
+:::
+
+## Velocitat mitjana i acceleració mitjana
+
+La taxa de variació mitjana adopta noms diferents segons quin mesuri la funció.
+
+| Si la funció relaciona... | El seu TVM es diu... | Unitats habituals |
+|---|---|---|
+| temps amb espai recorregut | velocitat mitjana | km/h, m/s |
+| temps amb velocitat | acceleració mitjana | m/s² |
+| unitats produïdes amb cost | cost mig marginal | €/unitat |
+| temps amb població | creixement mitjà | habitants/any |
+
+El cas més intuïtiu és el primer. Un cotxe que triga $5$ hores a recórrer $550$ km porta una velocitat mitjana de
+
+$$v_{m}=\dfrac{550}{5}=110\ \mathrm{km/h}$$
+
+### Exemple resolt · L'avioneta
+
+Una avioneta fa un recorregut entre dues ciutats modificant la seva velocitat. De la seva gràfica temps-distància es llegeixen aquestes dades: als $15$ minuts ha recorregut $150$ km, als $30$ minuts ha recorregut $300$ km i als $90$ minuts ha recorregut $600$ km.
+
+$$\mathrm{TVM}([15,30])=\dfrac{300-150}{30-15}=\dfrac{150}{15}=10$$
+
+$$\mathrm{TVM}([30,90])=\dfrac{600-300}{90-30}=\dfrac{300}{60}=5$$
+
+Interpretació: en el primer tram la distància varia a raó de $10$ km per minut, i en el segon a raó de $5$ km per minut. L'avioneta ha reduït la seva velocitat a la meitat.
+
+### Exemple resolt · Funció de costos
+
+Sigui $C(x)=x^{2}+7x$ la funció de costos, on $C(x)$ indica el cost de fabricar $x$ unitats.
+
+Entre $0$ i $1\,000$ unitats:
+
+$$\mathrm{TVM}([0,1000])=\dfrac{C(1000)-C(0)}{1000-0}=\dfrac{\left(1\,000\,000+7\,000\right)-0}{1\,000}=\dfrac{1\,007\,000}{1\,000}=1\,007$$
+
+Entre $100$ i $500$ unitats:
+
+$$\mathrm{TVM}([100,500])=\dfrac{C(500)-C(100)}{500-100}=\dfrac{\left(250\,000+3\,500\right)-\left(10\,000+700\right)}{400}=\dfrac{242\,800}{400}=607$$
+
+::: {.callout-tip}
+## Pensa un moment en aquest resultat
+
+Fabricar unitats surt **més car per unitat** quan ja fabriques moltes: $1\,007$ € per unitat en mitjana en el primer tram contra $607$ € en el segon. Això és perquè el terme $x^{2}$ fa que el cost s'acceleri.
+
+Un model així descriu una fàbrica que s'està saturant: hores extra, més avaries, matèria primera més cara en esgotar els proveïdors barats. La forma de la funció compta una història econòmica.
+:::
+
+### Applet · Velocitat mitjana a partir d'una taula {.unnumbered}
+
+<div data-applet-der="velocidad"></div>
+
+## La versió amb increment: l'interval $[a,a+h]$
+
+Sovint convé escriure l'interval no amb els seus dos extrems, sinó amb l'extrem esquerre i la seva **longitud**. Si anomenem $h$ a aquesta longitud, l'interval és $[a,a+h]$ i la definició queda així:
+
+$$\mathrm{TVM}([a,a+h])=\dfrac{f(a+h)-f(a)}{\left(a+h\right)-a}=\dfrac{f(a+h)-f(a)}{h}$$
+
+És la mateixa fórmula, però escrita d'una manera enormement més útil, perquè ara **tot depèn d'un sol paràmetre**, $h$. Podem preguntar-nos què li passa a aquest quocient quan $h$ es fa petit, i aquí és on neix la derivada, en l'apartat següent.
+
+::: {.callout-note}
+## La notació de Leibniz
+
+Gottfried Wilhelm Leibniz (1646–1716) es va adonar cap a 1673 que determinar la tangent a una corba depèn de la raó entre les diferències d'ordenades i d'abscises quan aquestes diferències es fan infinitament petites. Necessitava un llenguatge per a això, i el que va triar va ser especialment afortunat: va escriure
+
+$$\dfrac{dy}{dx}$$
+
+on $dy$ i $dx$ **no són numerador i denominador**, sinó un tot inseparable. Es llegeix «derivada de $y$ respecte de $x$».
+
+Leibniz va ser també el primer a usar el terme *derivar*, en el sentit de «deduir», en una carta dirigida a Newton.
+:::
+
+### Exemple resolt · TVM amb increment
+
+Calculem $\mathrm{TVM}([2,2+h])$ per a $f(x)=x^{2}-x+3$.
+
+$$f(2+h)=\left(2+h\right)^{2}-\left(2+h\right)+3=4+4h+h^{2}-2-h+3=h^{2}+3h+5$$
+
+$$f(2)=4-2+3=5$$
+
+$$\mathrm{TVM}([2,2+h])=\dfrac{\left(h^{2}+3h+5\right)-5}{h}=\dfrac{h^{2}+3h}{h}=\dfrac{h\left(h+3\right)}{h}=h+3$$
+
+Fixa't en el que ha passat: hem obtingut una **fórmula** per a la taxa de variació mitjana de tots els intervals que comencen a $2$. Amb $h=1$ dóna $4$; amb $h=0{,}1$ dona $3{,}1$; amb $h=0{,}01$ dona $3{,}01$.
+
+I amb $h$ cada vegada més petit? Sembla acostar-se a $3$. Desa aquest número: en l'apartat següent resultarà ser $f'(2)$.
+
+## Quan la taxa de variació mitjana enganya
+
+Aquest apartat no està en tots els llibres, però és el més important per a no usar malament l'eina.
+
+::: {.callout-warning}
+## Tres paranys habituals
+
+**Trampa 1 · La mitjana que ningú ha viscut.** Un cotxe recorre $40$ km en la primera hora i $200$ km en la segona. La seva velocitat mitjana és $120$ km/h, una xifra que el velocímetre pot no haver marcat mai de forma sostinguda.
+
+**Trampa 2 · Triar l'interval que convé.** Mira aquests guanys d'una empresa, en milers d'euros:
+
+| Any | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 |
+|---|---|---|---|---|---|---|
+| Guanys | 427 | 503 | 432 | 570 | 470 | 515 |
+
+Entre 2009 i 2014 la taxa de variació mitjana és $\dfrac{515-427}{5}=17{,}6$ milers d'euros per any. Entre 2011 i 2014, en canvi, és $\dfrac{515-432}{3}\approx 27{,}6$. La segona xifra sona molt millor, i les dues són correctes. Triar el punt de partida és una decisió, no un càlcul.
+
+**Trampa 3 · Confondre el màxim amb el creixement.** En aquesta mateixa taula, els guanys màxims es van donar en **2012**. Però la taxa de variació mitjana entre 2012 i 2013 és negativa. Ser el millor any i estar creixent són coses diferents.
+:::
+
+::: {.callout-tip}
+## Pensament crític
+
+Quan llegiu a la premsa una xifra del tipus «X ha crescut un Y % de mitjana», feu sempre tres preguntes: **entre quines dues dates**, **per què aquestes dues dates** i **què ha passat pel camí**. Les tres respostes estan amagades en la definició de taxa de variació mitjana, i la primera sol estar en la lletra petita.
+:::
+
+## Activitats proposades
+
+**1.** Troba la taxa de variació mitjana en els intervals $[-3,2]$, $[1,5]$ i $[0,3]$ de les funcions següents.
+
+a) $y=3x-4$ · b) $y=-2x-3$ · c) $y=0{,}5x+2$ · d) $y=x-1$
+
+A la vista del que obtinguin, creuen que la taxa de variació mitjana de les funcions polinòmiques de primer grau és sempre constant i igual al pendent de la recta que les representa?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Les taxes són, respectivament, $3$, $-2$, $0{,}5$ i $1$ **en els tres intervals**. Sí: per a una funció de primer grau $f(x)=mx+n$ la taxa de variació mitjana val $m$ en qualsevol interval, com es va demostrar en l'apartat 3.
+:::
+
+**2.** Troba la taxa de variació mitjana de $y=x^{2}-1$ en els intervals $[-3,2]$, $[1,5]$ i $[0,3]$. És ara constant?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$\mathrm{TVM}([-3,2])=\dfrac{3-8}{5}=-1$, $\quad\mathrm{TVM}([1,5])=\dfrac{24-0}{4}=6$, $\quad\mathrm{TVM}([0,3])=\dfrac{8-(-1)}{3}=3$.
+
+No és constant. La funció no és de primer grau, així que el seu pendent canvia d'un punt a un altre.
+:::
+
+**3.** Troba la taxa de variació mitjana de $y=x^{3}+1$ en els intervals $[-3,2]$, $[1,5]$ i $[0,3]$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$\mathrm{TVM}([-3,2])=\dfrac{9-(-26)}{5}=7$, $\quad\mathrm{TVM}([1,5])=\dfrac{126-2}{4}=31$, $\quad\mathrm{TVM}([0,3])=\dfrac{28-1}{3}=9$.
+
+Tampoc és constant, i les diferències són encara majors que en el cas quadràtic.
+:::
+
+**4.** En estudiar l'aterratge d'avions es grava una pel·lícula des que l'avió toca terra fins que es para, i es mesuren temps i distàncies.
+
+| Temps (s) | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|---|---|---|---|
+| Distància (m) | 0 | 100 | 175 | 230 | 270 | 300 | 325 | 340 |
+
+a) Calcula la velocitat mitjana de l'avió durant tot l'aterratge.
+b) Calcula la velocitat mitjana en els intervals $[0,6]$, $[2,10]$ i $[6,14]$.
+c) És constant?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+a) $\dfrac{340-0}{14-0}\approx 24{,}29$ m/s.
+
+b) $\dfrac{230}{6}\approx 38{,}33$; $\quad\dfrac{300-100}{8}=25$; $\quad\dfrac{340-230}{8}=13{,}75$ m/s.
+
+c) No ho és, i a més va **disminuint**, que és exactament el que s'espera d'un avió frenant. Introdueix aquestes dades en l'applet de velocitat mitjana per a veure la corba.
+:::
+
+**5.** S'estudia la posició d'un cotxe respecte de la sortida d'un túnel.
+
+| Temps (s) | 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 |
+|---|---|---|---|---|---|---|---|---|---|
+| Distància (m) | 0 | 100 | 200 | 290 | 370 | 430 | 510 | 610 | 720 |
+
+a) Calcula la velocitat mitjana en $[0,40]$.
+b) Calcula la velocitat mitjana a $[15,25]$ i a $[20,30]$. És constant?
+c) Si la velocitat màxima permesa és de $120$ km/h, consideres que ha pogut sobrepassar-la en algun moment? I si el límit és de $80$ km/h?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+a) $\dfrac{720}{40}=18$ m/s, és a dir $18\cdot 3{,}6=64{,}8$ km/h.
+
+b) $\dfrac{430-290}{10}=14$ m/s i $\dfrac{510-370}{10}=14$ m/s. Coincideixen per casualitat en aquests dos trams, però no en tots: a $[35,40]$ la velocitat mitjana és $22$ m/s, o $79{,}2$ km/h.
+
+c) Amb límit de $120$ km/h no hi ha indici d'infracció: cap tram s'acosta. Amb límit de $80$ km/h, en canvi, l'últim tram dóna $79{,}2$ km/h **de mitjana**, i una mitjana de $79{,}2$ és perfectament compatible amb haver passat de $80$ durant part del tram. Aquí la taxa de variació mitjana ja no basta: fa falta la velocitat instantània, i per això existeix l'apartat següent.
+:::
+
+**6.** L'AVE surt de l'estació i augmenta la seva velocitat fins a arribar a $250$ km/h en $10$ minuts, manté aquesta velocitat constant durant hora i mitja, i comença a disminuir-la fins a parar-se en altres $10$ minuts.
+
+a) Representa la funció temps-velocitat.
+b) Indica l'acceleració mitjana en els primers $10$ minuts.
+c) Indica l'acceleració mitjana entre el minut $10$ i el minut $100$.
+d) Determina l'acceleració mitjana en els últims $10$ minuts.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+b) $\dfrac{250-0}{10}=25$ km/h per minut.
+
+c) $\dfrac{250-250}{90}=0$: la velocitat no canvia, l'acceleració mitjana és nul·la.
+
+d) $\dfrac{0-250}{10}=-25$ km/h per minut. El signe negatiu indica frenada.
+
+Observa que l'acceleració mitjana és la taxa de variació mitjana de la **velocitat**, no de l'espai.
+:::
+
+**7.** La funció de beneficis d'una empresa és $B(x)=x^{2}+7x+\sqrt{x}$, on $B(x)$ és el benefici en fabricar $x$ unitats. Calcula la taxa de variació mitjana dels beneficis entre $0$ i $100$ unitats, i entre $25$ i $100$ unitats.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$B(0)=0$, $\quad B(25)=625+175+5=805$, $\quad B(100)=10\,000+700+10=10\,710$.
+
+$\mathrm{TVM}([0,100])=\dfrac{10\,710}{100}=107{,}1$
+
+$\mathrm{TVM}([25,100])=\dfrac{10\,710-805}{75}=\dfrac{9\,905}{75}\approx 132{,}07$
+
+El benefici per unitat creix amb el volum: és el contrari del que passava amb la funció de costos de l'exemple anterior.
+:::
+
+**8.** Una empresa determina que els costos de producció per treballador contractat són $C(x)=x+\sqrt{x}$ i que els ingressos per vendes, també per treballador, són $I(x)=2x+x^{2}$. Els beneficis són $B(x)=I(x)-C(x)$. Determina la taxa de variació mitjana de $B$ si es contracten entre $100$ i $2\,500$ treballadors.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$B(x)=2x+x^{2}-x-\sqrt{x}=x^{2}+x-\sqrt{x}$.
+
+$B(100)=10\,000+100-10=10\,090$
+
+$B(2\,500)=6\,250\,000+2\,500-50=6\,252\,450$
+
+$\mathrm{TVM}([100,2500])=\dfrac{6\,252\,450-10\,090}{2\,400}=\dfrac{6\,242\,360}{2\,400}\approx 2\,600{,}98$
+
+::: {.callout-warning}
+## Nota crítica sobre aquest model
+
+Aquestes funcions **no són contínues** en la realitat: no es poden contractar $3{,}7$ treballadors. Es tracta en rigor de funcions escalonades, i les tractem com a contínues perquè l'error que es comet és petit enfront de les xifres manejades.
+
+A més, el model diu que els beneficis creixen indefinidament en contractar més gent. Això és fals a partir d'un cert punt, i forma part del teu treball com a estudiant de ciències socials saber on deixa de valer un model.
+:::
+:::
+
+**9.** Calcula la taxa de variació mitjana de $f(x)=x^{2}-x+3$ en els intervals $[2,3]$, $[2,4]$, $[2,5]$, $[2,6]$, $[3,5]$ i $[3,6]$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$f(2)=5$, $f(3)=9$, $f(4)=15$, $f(5)=23$, $f(6)=33$.
+
+$\mathrm{TVM}([2,3])=4$; $\quad\mathrm{TVM}([2,4])=5$; $\quad\mathrm{TVM}([2,5])=6$; $\quad\mathrm{TVM}([2,6])=7$; $\quad\mathrm{TVM}([3,5])=7$; $\quad\mathrm{TVM}([3,6])=8$.
+
+Observa el patró dels quatre primers: $4$, $5$, $6$, $7$. Cada vegada que l'interval s'allarga una unitat, la taxa puja una unitat. Això no és casualitat, i ho entendran del tot en calcular $\mathrm{TVM}([2,2+h])=h+3$.
+:::
+
+**10.** Calcula $\mathrm{TVM}([a,a+h])$ de $f(x)=x^{2}-x+3$ per a a) $a=2$ i b) $a=3$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+a) $f(2+h)=h^{2}+3h+5$ i $f(2)=5$, després $\mathrm{TVM}=\dfrac{h^{2}+3h}{h}=h+3$.
+
+b) $f(3+h)=\left(3+h\right)^{2}-\left(3+h\right)+3=h^{2}+5h+9$ i $f(3)=9$, després $\mathrm{TVM}=\dfrac{h^{2}+5h}{h}=h+5$.
+
+Amb $h$ molt petit, el primer s'apropa a $3$ i el segon a $5$. Aquests dos nombres seran $f'(2)$ i $f'(3)$.
+:::
+
+## El que cal portar-se d'aquest apartat
+
+- La taxa de variació, $f(b)-f(a)$, mesura el canvi; la taxa de variació mitjana ho mesura **per unitat de variable**.
+- $\mathrm{TVM}([a,b])$ és la **pendent de la recta assecant** que uneix $\left(a,f(a)\right)$ amb $\left(b,f(b)\right)$. Un nombre, dues lectures.
+- Només és constant per a funcions de primer grau. Per a les altres, depèn de l'interval triat.
+- Escrita com a $\dfrac{f(a+h)-f(a)}{h}$, tot depèn d'un sol paràmetre. Reduir aquest $h$ fins al límit és, literalment, l'apartat següent.

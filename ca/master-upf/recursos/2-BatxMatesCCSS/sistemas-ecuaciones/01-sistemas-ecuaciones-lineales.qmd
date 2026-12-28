@@ -1,0 +1,225 @@
+---
+title: "Tema 3.1 Sistemes d'equacions lineals"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Sistemes d'equacions (Part 1 de 9)"
+filename: 01-sistemas-ecuaciones-lineales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què és una equació lineal, què és un sistema i com es classifiquen segons el nombre de solucions. Aquí es fixa el vocabulari que estructura les nou parts del tema i es veu la interpretació geomètrica amb dues incògnites."
+categories: [sistemes d'equacions, equació lineal, compatible, incompatible, sistemes escalonats, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El problema que obre el tema
+
+Tens tarifa de trucades il·limitades, però les dades es paguen. En 20 dies has gastat **1292 MB** usant només tres aplicacions, i el mòbil et diu quant temps has estat en cadascuna: 5 hores a YouTube, 20 en Twitter i 6 en Instagram. Quants megabytes consumeix cada aplicació per hora d'ús? cite:file:245
+
+Cridant $Y$, $T$ i $I$ a aquests consums, la informació es tradueix en una equació:
+
+$$
+5Y + 20T + 6I = 1292
+$$
+
+I aquí apareix l'assumpte central del tema: **una sola equació amb tres incògnites té infinites solucions**. Per tenir una resposta única calen almenys dues equacions més cite:file:245.
+
+::: {.callout-note}
+## Els vuit objectius del tema
+
+Resoldre un sistema per Gauss; discutir-lo i resoldre'l amb un paràmetre per Gauss; discutir-ho amb el teorema de Rouché-Frobenius; resoldre un sistema compatible amb la regla de Cramer; resoldre'l amb Cramer en general; discutir i resoldre un sistema homogeni; discutir un sistema amb paràmetres per Rouché-Frobenius; i resoldre un sistema amb paràmetres per Cramer.
+
+Vuit objectius i **tres eines**: Gauss, Rouché-Frobenius i Cramer. El tema consisteix a aprendre quan usar cadascuna.
+:::
+
+## Equació lineal
+
+Una **equació lineal** amb incògnites $x_1, x_2, \ldots, x_n$ és una igualtat de la forma
+
+$$
+a_1x_1 + a_2x_2 + \cdots + a_nx_n = b
+$$
+
+on els números $a_1, \ldots, a_n$ són els **coeficients** i $b$ és el **terme independent** [citi:file:245].
+
+Una **solució** és cada conjunt de valors que fan que la igualtat es compleixi.
+
+::: {.callout-important}
+## Què no és lineal
+
+En una equació lineal **no** poden aparèixer una incògnita al quadrat, el producte de dues incògnites, ni funcions trigonomètriques o logarítmiques cite:file:245.
+
+Cada incògnita apareix sola, multiplicada per un nombre i res més. Aquesta restricció és el que fa que tot el tema funcioni: si hi hagués quadrats, cap dels tres mètodes serviria.
+:::
+
+### Exemple del llibre
+
+En l'equació $2x_1 - x_2 + x_3 - 3x_4 = 6$ els coeficients són $2$, $-1$, $1$ i $-3$, i el terme independent és $6$. Una solució és $x_1=3$, $x_2=x_3=x_4=0$, perquè $2\cdot 3 = 6$ cite:file:245.
+
+I hi ha infinites més: basta donar valors arbitraris a tres incògnites i aïllar la quarta.
+
+### Applet · Una equació lineal {.unnumbered}
+
+<div data-applet-sis="ecuacionlineal"></div>
+
+## Sistema d'equacions lineals
+
+Un **sistema de $m$ equacions lineals amb $n$ incògnites** és el conjunt de $m$ equacions lineals amb les mateixes $n$ incògnites, del qual es busca una solució **común** cite:file:245.
+
+$$
+\left\{\begin{aligned}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &= b_1 \\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &= b_2 \\
+&\;\vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= b_m
+\end{aligned}\right.
+$$
+
+::: {.callout-tip}
+## Com s'anomenen les incògnites
+
+Amb dues incògnites s'utilitzen $x$ i $y$. Amb tres, $x$, $y$ i $z$. Amb quatre, $x$, $y$, $z$ i $t$. I amb més de quatre s'afegeixen subíndexs: $x_1, x_2, \ldots, x_n$ cite:file:245.
+:::
+
+## Classificació
+
+Els sistemes es classifiquen segons el **nombre de solucions**:
+
+- **Incompatibles **, si no tenen solució.
+- **Compatibles **, si tenen solució. I dins d'aquests:
+  - **Determinats **, si la solució és única.
+  - **Indeterminats **, si n'hi ha més d'una, i llavors hi ha infinites.
+
+S'abreguen **SI**, **SCD** i **SCI**, i aquestes tres sigles apareixeran en tot el tema.
+
+### Els tres casos, amb exemples del llibre
+
+**Compatible determinat.** El sistema $x+y=2$, $2x-y=-2$ té la solució única $x=0$, $y=2$ cite:file:245.
+
+**Compatible indeterminat.** El sistema $x+y=2$, $-2x-2y=-4$ té infinites solucions, perquè la segona equació és la primera multiplicada per $-2$ i no aporta res nou. S'expressa prenent una incògnita com a paràmetre: $x = 2-t$, $y=t$ cite:file:245.
+
+**Incompatible.** El sistema $x+y=2$, $-x-y=-3$ no té solució: en sumar les dues equacions queda $0=-1$, que és absurd cite:file:245.
+
+### Applet · Classificador de sistemes {.unnumbered}
+
+<div data-applet-sis="clasifica"></div>
+
+## Interpretació geomètrica
+
+Amb **dos** incògnites cada equació és una **recta** en el pla, i resoldre el sistema és buscar el punt de tall. Només hi ha tres possibilitats:
+
+| Posició de les rectes | Tipus | Solucions |
+|---|---|---|
+| Secants, es tallen en un punt | SCD | una |
+| Coincidents, són la mateixa recta | SCI | infinites |
+| Paral·lels diferents | SI | cap |
+
+::: {.callout-note}
+## I amb tres incògnites, què passa?
+
+Amb tres incògnites cada equació és un **pla** a l'espai, i amb més de tres és un **hiperplà** que ja no es pot dibuixar cite:file:250.
+
+Aquí està la raó de ser del tema. La intuïció geomètrica s'esgota de seguida, però l'àlgebra segueix funcionant igual amb tres incògnites que amb un milió. De fet, els mateixos procediments que aprendran aquí s'usen per resoldre sistemes amb un milió d'equacions, ara amb ordinadors cite:file:250.
+:::
+
+### Applet · Interpretació gràfica {.unnumbered}
+
+<div data-applet-sis="grafico2"></div>
+
+## Sistemes esglaonats
+
+Un sistema està **escalonat** quan cada equació té almenys una incògnita menys que l'anterior cite:file:245. Es resol començant per l'última equació i pujant.
+
+### Exemple del llibre
+
+$$
+\left\{\begin{aligned}
+3x - y + 2z &= 0 \\
+y - z &= 1 \\
+z &= 1
+\end{aligned}\right.
+$$
+
+De la tercera equació, $z=1$. Substituint en la segona, $y-1=1$, després $y=2$. I a la primera, $3x-2+2=0$, després $x=0$ cite:file:245.
+
+::: {.callout-important}
+## Tot el tema empeny cap aquí
+
+Un sistema escalonat es resol sense cap mètode especial: només cal aïllar de baix a dalt.
+
+Per això el **mètode de Gauss** de la part 3 consisteix precisament a convertir un sistema qualsevol en un escalonat **equivalent**, és a dir, amb exactament les mateixes solucions. Si entenens bé aquest apartat, la part 3 ja no té misteri.
+:::
+
+### Applet · Sistemes esglaonats {.unnumbered}
+
+<div data-applet-sis="escalonado"></div>
+
+## Activitats proposades
+
+**1.** Escriu una equació amb tres incògnites de coeficients $4$, $-1$ i $1$ i terme independent $-2$. Calcula tres solucions diferents cite:file:245.
+
+**2.** Determina si $x=1$, $y=0$, $z=-1$ és una solució d'aquest sistema cite:file:245:
+
+$$
+\left\{\begin{aligned} x+y+z &= 1 \\ 2x+2y+2z &= 0 \\ x-y+z &= 0 \end{aligned}\right.
+$$
+
+**3.** Classifica aquests sistemes segons el seu nombre de solucions cite:file:245:
+
+$$
+\text{a) } \left\{\begin{aligned} -2x+y &= 2 \\ 2x-y &= -2 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} -x+2y &= 4 \\ 2x-4y &= 1 \end{aligned}\right.
+$$
+
+**4.** Resol gràficament i classifica cite:file:250:
+
+$$
+\text{a) } \left\{\begin{aligned} x-y &= -3 \\ x+2y &= 6 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} x-y &= -3 \\ 2x-2y &= -6 \end{aligned}\right.
+\qquad
+\text{c) } \left\{\begin{aligned} x-y &= -3 \\ 2x-2y &= 5 \end{aligned}\right.
+$$
+
+**5.** Ressol aquest sistema escalonat cite:file:245:
+
+$$
+\left\{\begin{aligned} x+y-z &= 1 \\ y - z &= 1 \\ -y + z &= 1 \end{aligned}\right.
+$$
+
+**6.** Un sistema té tres equacions i quatre incògnites. Pot ser compatible determinat? Raona la resposta sense fer cap càlcul.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** L'equació és $4x - y + z = -2$. Tres solucions: amb $y=z=0$ surt $x=-1/2$; amb $x=0$ i $z=0$ surt $y=2$; amb $x=0$ i $y=0$ surt $z=-2$. Hi ha infinites més.
+
+**2.** No és solució. Compleix la primera equació, perquè $1+0-1=0 \neq 1$... en realitat **ni la primera compleix**: $1+0+(-1)=0$ i hauria de donar $1$. Basta que falli una equació perquè no sigui solució del sistema.
+
+Aquest exercici ensenya una cosa important: una solució del sistema ha de verificar **totes** les equacions, no algunes.
+
+**3.** En l'apartat a, la segona equació és la primera multiplicada per $-1$: és la mateixa recta, després **SCI**, amb infinites solucions.
+
+En el b, els coeficients són proporcionals però els termes independents no ($-1/2$ enfront de $4/1$): rectes paral·leles diferents, després **SI**.
+
+**4.** En a les rectes es tallen en $(0,3)$: SCD. En b són la mateixa recta: SCI. En c són paral·leles: SI.
+
+**5.** Sumant la segona i la tercera equació surt $0=2$, que és impossible: el sistema és **incompatible**. Comprova amb l'applet que efectivament el detecta.
+
+**6.** No pot ser-ho. Amb quatre incògnites i només tres equacions, el rang és com a màxim 3, sempre menor que el nombre d'incògnites. Si el sistema és compatible, serà necessàriament **indeterminat**.
+
+Aquest raonament és l'avantsala de Rouché-Frobenius, i podràs justificar-lo amb precisió en acabar la part 4.
+:::
+
+## Continua
+
+La part 2 introdueix l'eina que converteix un sistema en un objecte manejable: la seva **expressió matricial**, que ho resumeix tot en $A\cdot X = B$.

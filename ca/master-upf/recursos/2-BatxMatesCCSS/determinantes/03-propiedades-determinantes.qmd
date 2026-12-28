@@ -1,0 +1,527 @@
+---
+title: "Tema 2.3 Propietats dels determinants"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 3 de 16)"
+filename: 03-propiedades-determinantes
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Les onze propietats que converteixen el càlcul de determinants en un joc d'observació, des de la igualtat entre una matriu i la seva transposada fins al determinant del producte, passant per l'efecte d'intercanviar línies, de multiplicar-les per un número, que siguin iguals o proporcionals o combinació lineal de les altres, la propietat clau de sumar a una línia una combinació de les altres i el determinant d'una matriu triangular, amb l'advertiment essencial que el determinant d'una suma no és la suma dels applets determinants."
+categories: [determinants, propietats, matriu triangular, producte de matrius, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De què va aquest apartat
+
+Al final de l'apartat anterior et trobà diverses vegades amb la mateixa escena: un determinant que valia zero, i una raó visible perquè valgués zero. Dues files iguals. Dues files proporcionals. Una fila que era la suma de les altres dues. En tots aquests casos hicisti els sis productes de Sarrus, els sumeix amb cura i obtuvisti zero, quan podrias haver-ho dit d'un cop d'ull.
+
+Aquest apartat converteix aquestes observacions en **onze propietats** amb enunciat precís i amb justificació. No són onze regles soltes que calgui memoritzar: són onze conseqüències de la mateixa definició, la de la part 1, i totes es demostren mirant què els ocorre als $n!$ productes quan es manipula la matriu.
+
+La seva utilitat és doble. D'una banda permeten **anticipar** el resultat en molts casos, estalviant tot el càlcul. Per un altre, i això és el decisiu, permeten **transformar** un determinant en un altre que val el mateix però és molt més fàcil de calcular. Aquesta segona via és la que fa possible resoldre determinants d'ordre 4, 5 o 6, per als quals Sarrus no existeix i el desenvolupament directe és inabordable.
+
+Un avís de vocabulari: en el que segueix, **línia** significa indistintament fila o columna. Gràcies a la primera propietat, el que val per a les files val per a les columnes.
+
+## Propietat 1. El determinant de la transposada
+
+::: {.callout-note}
+## Propietat 1
+
+El determinant d'una matriu coincideix amb el de la seva transposada:
+
+$$
+|A^{t}| = |A|
+$$
+:::
+
+**Justificació.** Cada sumant del determinant pren un element de cada fila i de cada columna. En transposar, files i columnes intercanvien els seus papers, de manera que els sumants continuen sent els mateixos productes dels mateixos números, només que descrits a l'inrevés. Es pot comprovar en ordre 3 escrivint els sis productes de $|A|$ i els sis de $|A^{t}|$: són idèntics, i també coincideixen els seus signes.
+
+**Exemple.** Amb
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 3 & -1 & 2 \\ 0 & 4 & 1 \end{pmatrix},
+\qquad
+A^{t} = \begin{pmatrix} 1 & 3 & 0 \\ 2 & -1 & 4 \\ 0 & 2 & 1 \end{pmatrix}
+$$
+
+s'obté, aplicant Sarrus a cadascuna,
+
+$$
+|A| = -1 + 0 + 0 - 0 - 8 - 6 = -15,
+\qquad
+|A^{t}| = -1 + 0 + 0 - 0 - 6 - 8 = -15
+$$
+
+Aquesta propietat s'enuncia la primera perquè duplica gratis totes les altres: qualsevol afirmació sobre files es tradueix automàticament en la mateixa afirmació sobre columnes. I té una conseqüència pràctica enorme: en simplificar un determinant **no estàs obligat a treballar per files**, podeu operar per columnes o alternar ambdues coses, una llibertat que no teníem en calcular rangs per Gauss.
+
+## Propietat 2. Una línia de zero
+
+::: {.callout-note}
+## Propietat 2
+
+Si una matriu quadrada té una fila o una columna els elements de la qual són tots zero, el seu determinant és zero.
+:::
+
+**Justificació.** Cadascun dels $n!$ sumants conté, per definició, un element d'aquesta línia. Com tots els seus elements valen zero, cada sumant conté un factor nul i, per tant, val zero. La suma de $n!$ zeros és zero.
+
+**Exemple.**
+
+$$
+\begin{vmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 4 & 5 & 6 \end{vmatrix} = 0
+$$
+
+No cal escriure cap producte: la segona fila decideix el resultat.
+
+## Propietat 3. Intercanvia dues línies
+
+::: {.callout-note}
+## Propietat 3
+
+Si en una matriu quadrada s'intercanvien dues files (o dues columnes), el determinant **canvi de signe**:
+
+$$
+|B| = -|A|
+$$
+
+on $B$ és la matriu que resulta de $A$ després de l'intercanvi.
+:::
+
+**Justificació.** Els $n!$ productes continuen sent els mateixos nombres multiplicats entre si, perquè els elements no han canviat de valor, només de posició. El que canvia és la paritat de l'aparellament entre files i columnes: intercanviar dues files inverteix aquesta paritat en **tots** els sumants alhora, així que els que eren positius passen a ser negatius i viceversa. El resultat és l'oposat.
+
+**Exemple en ordre 2.**
+
+$$
+\begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix} = -2,
+\qquad
+\begin{vmatrix} 3 & 4 \\ 1 & 2 \end{vmatrix} = 3\cdot 2 - 4\cdot 1 = 2
+$$
+
+**Exemple en ordre 3.** Partint de la matriu $A$ de la propietat 1, amb $|A|=-15$, i intercanviant les seves dues primeres files:
+
+$$
+\begin{vmatrix} 3 & -1 & 2 \\ 1 & 2 & 0 \\ 0 & 4 & 1 \end{vmatrix} = 6 + 0 + 8 - 0 - 0 + 1 = 15
+$$
+
+::: {.callout-warning}
+## Comptar els intercanvis
+
+Si s'intercanvien dues línies **dues vegades**, el determinant torna al seu valor inicial, perquè $-(-|A|) = |A|$. En general, després de $p$ intercanvis el determinant queda multiplicat per $(-1)^{p}$: un nombre parell d'intercanvis el deixa igual i un nombre senar el canvia de signe.
+
+Això és essencial quan reordenis files per a col·locar un $1$ en una posició còmoda. **Porta el compte dels intercanvis que fas.** Perdre un signe per descuit és l'error que més exercicis espatlla en la part 9.
+:::
+
+## Propietat 4. Dues línies iguals
+
+::: {.callout-note}
+## Propietat 4
+
+Si una matriu quadrada té dues files (o dues columnes) iguals, el seu determinant és zero.
+:::
+
+**Justificació.** És una conseqüència elegant de la propietat anterior. Si $A$ té les files $i$ i $j$ iguals i intercanviem precisament aquestes dues, la matriu **no canvia en absolut**, perquè les files eren idèntiques. Però, per la propietat 3, el seu determinant ha d'haver canviat de signe. Així que $|A| = -|A|$, és a dir, $2|A| = 0$ i per tant $|A| = 0$.
+
+**Exemple.**
+
+$$
+\begin{vmatrix} 2 & 5 & 1 \\ 3 & 0 & 4 \\ 2 & 5 & 1 \end{vmatrix} = 0
+$$
+
+Les files primera i tercera coincideixen. Si desenvolupeu Sarrus obtindreu $0+40+15-0-40-15 = 0$, però el càlcul era innecessari.
+
+### Applet · Laboratori de propietats {.unnumbered}
+
+Aquest applet és el banc de proves de l'apartat. Introdueix una matriu d'ordre 2 o 3, anota el seu determinant i aplícale després les transformacions que ofereix el panell: transposar, intercanviar dues línies, multiplicar una línia per un nombre, sumar a una línia un múltiple d'una altra, repetir una línia. En cada cas l'applet mostra la matriu transformada, el seu determinant i el **factor** pel qual ha quedat multiplicat l'original.
+
+Fes almenys aquests quatre experiments i anota les teves conclusions abans de llegir les propietats següents. Primer, transpó i comprova que el determinant no es mou. Segon, intercanvia dues files i després les mateixes dues columnes, i observa que els dos canvis de signe es cancel·len. Tercer, multiplica una fila per $3$ i comprova que el factor que apareix és exactament $3$; multiplica després **totes** les files per $3$ i veureu que el factor és $27$, no $3$. I quart, suma a una fila el doble d'una altra i comprova que el determinant no varia en absolut: aquesta serà la propietat 9, la més útil de totes.
+
+::: {#panel-propiedades .applet-panel data-applet-det="propiedades"}
+:::
+
+## Propietat 5. Multiplica una línia per un nombre
+
+::: {.callout-note}
+## Propietat 5
+
+Si tots els elements d'una fila (o d'una columna) d'una matriu quadrada es multipliquen per un nombre $k$, el determinant queda multiplicat per $k$:
+
+$$
+\begin{vmatrix} k\,a_{11} & k\,a_{12} & k\,a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}
+= k\,\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}
+$$
+:::
+
+**Justificació.** En cada sumant del determinant apareix **exactament un** factor procedent d'aquesta línia. En multiplicar la línia per $k$, cada sumant queda multiplicat per $k$ una sola vegada, i $k$ es pot treure factor comú de la suma sencera.
+
+**Exemple.** Partim de $\begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix} = -2$ i multipliquem la primera fila per $5$:
+
+$$
+\begin{vmatrix} 5 & 10 \\ 3 & 4 \end{vmatrix} = 20 - 30 = -10 = 5\cdot(-2)
+$$
+
+Llegida al revés, aquesta propietat és l'eina que més treball estalvia: **d'una línia es pot treure factor comú**. Si una fila és $(6,\,9,\,12)$, s'extreu el $3$ i la fila passa a ser $(2,\,3,\,4)$, quedant el determinant multiplicat per $3$ per fora. Amb números grans o amb fraccions, aquest moviment simplifica el càlcul de manera espectacular, i l'explotarem sistemàticament en l'apartat següent.
+
+::: {.callout-caution}
+## $|kA|$ no és $k\,|A|$
+
+Aquí s'amaga un dels errors més freqüents de tot el tema. La propietat parla de multiplicar **una sola línia**. Però quan escrivim $kA$ estem multiplicant per $k$ **tots** els elements de la matriu, és a dir, les $n$ files alhora. S'està aplicant la propietat una vegada per cada fila:
+
+$$
+|kA| = k^{n}\,|A|
+$$
+
+on $n$ és l'ordre de la matriu. Així, per a una matriu d'ordre 3, $|2A| = 8|A|$, no $2|A|$. I per a una d'ordre 4, $|2A| = 16|A|$.
+
+**Exemple.** Amb $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, el determinant del qual és $-2$:
+
+$$
+|3A| = \begin{vmatrix} 3 & 6 \\ 9 & 12 \end{vmatrix} = 36 - 54 = -18 = 3^{2}\cdot(-2)
+$$
+
+Si haguéssim escrit $3\cdot(-2) = -6$ ens hauríem equivocat per un factor de $3$. Cada vegada que vegi un nombre multiplicant a una matriu completa dins d'un determinant, pregúntate quin és l'ordre.
+:::
+
+## Propietat 6. Dues línies proporcionals
+
+::: {.callout-note}
+## Propietat 6
+
+Si una matriu quadrada té dues files (o dues columnes) proporcionals, el seu determinant és zero.
+:::
+
+**Justificació.** Si la fila $j$ és $k$ vegades la fila $i$, traiem $k$ factor comú de la fila $j$ usant la propietat 5. El que queda dins és un determinant amb les files $i$ i $j$ iguals, que val zero per la propietat 4. I $k\cdot 0 = 0$.
+
+**Exemple.**
+
+$$
+\begin{vmatrix} 2 & 3 \\ 8 & 12 \end{vmatrix} = 24 - 24 = 0,
+\qquad
+\begin{vmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 5 & 0 & 1 \end{vmatrix} = 0
+$$
+
+En el segon, $F_2 = 2F_1$. Val la pena entrenar l'ull: el factor no sempre és sencer ni salta a la vista, així que compara element a element i comprova que la raó és la mateixa en les $n$ posicions.
+
+## Propietat 7. Descomposició d'una línia en suma
+
+::: {.callout-note}
+## Propietat 7
+
+Si tots els elements d'una línia són sumats de dos sumands, el determinant es descompon en la **suma de dos determinants**: un amb els primers sumants en aquesta línia i un altre amb els segons, deixant la resta de línies intactes en ambdós.
+
+$$
+\begin{vmatrix} a_{11}+b_{11} & a_{12}+b_{12} \\ a_{21} & a_{22} \end{vmatrix}
+=
+\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}
++
+\begin{vmatrix} b_{11} & b_{12} \\ a_{21} & a_{22} \end{vmatrix}
+$$
+:::
+
+**Justificació.** En cada sumant del determinant hi ha exactament un factor d'aquesta línia, de la forma $a_{1j}+b_{1j}$. Aplicant la propietat distributiva, cada sumant es parteix en dos, un amb $a_{1j}$ i un altre amb $b_{1j}$. Agrupant per separat tots els primers i tots els segons s'obtenen justament els dos determinants de l'enunciat.
+
+**Exemple en ordre 2.**
+
+$$
+\begin{vmatrix} 5 & 2 \\ 3 & 5 \end{vmatrix} = 25 - 6 = 19
+$$
+
+i descomponent $(5,\,2) = (1,\,2) + (4,\,0)$:
+
+$$
+\begin{vmatrix} 1 & 2 \\ 3 & 5 \end{vmatrix} + \begin{vmatrix} 4 & 0 \\ 3 & 5 \end{vmatrix}
+= (5-6) + (20-0) = -1 + 20 = 19
+$$
+
+**Exemple en ordre 3.**
+
+$$
+\begin{vmatrix} 1+2 & 3+1 & 0+5 \\ 2 & 1 & 3 \\ 4 & 0 & 1 \end{vmatrix}
+=
+\begin{vmatrix} 1 & 3 & 0 \\ 2 & 1 & 3 \\ 4 & 0 & 1 \end{vmatrix}
++
+\begin{vmatrix} 2 & 1 & 5 \\ 2 & 1 & 3 \\ 4 & 0 & 1 \end{vmatrix}
+$$
+
+Els tres determinants valen, respectivament, $23$, $31$ i $-8$, i en efecte $31 + (-8) = 23$.
+
+## Propietat 8. Una línia de combinació lineal de les altres
+
+::: {.callout-note}
+## Propietat 8
+
+Si en una matriu quadrada una línia és **combinació lineal** de les altres, el seu determinant és zero.
+:::
+
+**Justificació.** Suposem que $F_3 = \lambda F_1 + \mu F_2$. Per la propietat 7 descomponem el determinant en dos: un amb $\lambda F_1$ a la tercera fila i un altre amb $\mu F_2$. En el primer, la tercera fila és proporcional a la primera; en el segon, és proporcional a la segona. Tots dos són zero per la propietat 6, i la seva suma també.
+
+**Exemple.**
+
+$$
+\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 6 & 9 & 12 \end{vmatrix} = 0
+$$
+
+En efecte, $F_3 = 2F_1 + F_2$, perquè $2\cdot(1,\,2,\,3) + (4,\,5,\,6) = (6,\,9,\,12)$. Desenvolupant per Sarrus s'obté $60 + 72 + 108 - 90 - 54 - 96 = 0$, però la propietat estalvia les sis multiplicacions.
+
+Aquesta propietat connecta el determinant amb el concepte de **rang** que estudia en el tema anterior. Si una fila és una combinació lineal de les altres, les files no són independents, la matriu d'ordre $n$ té un rang menor que $n$ i el seu determinant s'anul·la. El recíproc també és cert, i sobre aquesta equivalència es construeix tot el càlcul de rangs de les parts 11 a 13:
+
+$$
+|A| \neq 0 \iff \text{les files de } A \text{ són linealment independents} \iff \operatorname{rg}(A) = n
+$$
+
+## Propietat 9. Sumar a una línia una combinació de les altres
+
+::: {.callout-note}
+## Propietat 9
+
+Si a una fila (o columna) d'una matriu quadrada se li suma una combinació lineal de les restants, el determinant **no varia**. En particular, la transformació
+
+$$
+F_i \rightarrow F_i + k\,F_j \qquad (i \neq j)
+$$
+
+deixa el determinant exactament igual.
+:::
+
+**Justificació.** Descomposem per la propietat 7 el determinant de la matriu transformada: queda el determinant original més un altre en el qual la fila $i$ és $k\,F_j$. Aquest segon té dues files proporcionals —la $i$ i la $j$— i val zero per la propietat 6. Per tant, el determinant no canvia.
+
+**Exemple.** Tornem a la matriu $A$ de la propietat 1, amb $|A| = -15$, i fem $F_2 \rightarrow F_2 - 3F_1$:
+
+$$
+\begin{vmatrix} 1 & 2 & 0 \\ 3 & -1 & 2 \\ 0 & 4 & 1 \end{vmatrix}
+\;\longrightarrow\;
+\begin{vmatrix} 1 & 2 & 0 \\ 0 & -7 & 2 \\ 0 & 4 & 1 \end{vmatrix}
+$$
+
+El nou determinant té dos zeros en la primera columna i es calcula gairebé de cap: només sobreviu el sumant de la diagonal principal més el que baixa per l'esquerra, i resulta $1\cdot(-7)\cdot 1 - 1\cdot 2\cdot 4 = -7 - 8 = -15$. Coincideix, com devia.
+
+::: {.callout-important}
+## La propietat més important del tema
+
+Compara les propietats 3, 5 i 9, perquè les tres descriuen operacions amb files i les tres es comporten de manera diferent:
+
+- $F_i \leftrightarrow F_j$ (intercanvi): el determinant **canvi de signe**.
+- $F_i \rightarrow k\,F_i$ (multiplica una fila): el determinant **queda multiplicat per $k$**.
+- $F_i \rightarrow F_i + k\,F_j$ (suma a una fila un múltiple d'una altra): el determinant **no canvia**.
+
+Només la tercera és gratuïta, i per això és la que s'usa una vegada i una altra. Amb ella es poden fabricar tants zeros com es vulgui en una línia sense alterar el valor del determinant, i portar així qualsevol matriu a forma triangular o a una forma amb una línia gairebé buida. Aquest és el **mètode de fer zeros**, que desenvoluparem en la part 9, i és l'única manera raonable de calcular determinants d'ordre 4 o superior.
+
+Dos avisos sobre el seu ús. El primer, la fila que es **modifica** és $F_i$, la qual va davant de la fletxa; $F_j$ s'usa però no canvia. El segon, el coeficient $k$ multiplica a la fila que s'usa, **mai** a la qual es modifica: la transformació $F_2 \rightarrow 3F_2 + F_1$ **sí** altera el determinant, multiplicant-ho per $3$, i confondre-la amb $F_2 \rightarrow F_2 + 3F_1$ és un error clàssic.
+:::
+
+## Propietat 10. El determinant d'un producte
+
+::: {.callout-note}
+## Propietat 10
+
+El determinant del producte de dues matrius quadrades del mateix ordre és el producte dels seus determinants:
+
+$$
+|A\cdot B| = |A|\cdot|B|
+$$
+:::
+
+**Exemple.** Sean
+
+$$
+A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}
+$$
+
+amb $|A| = 6-1 = 5$ i $|B| = 0-(-2) = 2$. El seu producte és
+
+$$
+A\cdot B = \begin{pmatrix} 2\cdot 1 + 1\cdot 2 & 2\cdot(-1)+1\cdot 0 \\ 1\cdot 1 + 3\cdot 2 & 1\cdot(-1)+3\cdot 0 \end{pmatrix}
+= \begin{pmatrix} 4 & -2 \\ 7 & -1 \end{pmatrix}
+$$
+
+i el seu determinant val $4\cdot(-1) - (-2)\cdot 7 = -4 + 14 = 10 = 5\cdot 2$, com anunciava la propietat.
+
+Val la pena destacar dues conseqüències immediates. La primera: com el producte de nombres sí que és commutatiu, es té $|A\cdot B| = |B\cdot A|$ **encara que $A\cdot B \neq B\cdot A$**. És a dir, dos productes que donen matrius diferents tenen el mateix determinant. La segona, aplicant la propietat repetidament:
+
+$$
+|A^{n}| = |A|^{n}
+$$
+
+I una tercera, que s'usarà a la part 15: si $A$ té inversa, de $A\cdot A^{-1} = I$ i de $|I| = 1$ es dedueix que $|A|\cdot|A^{-1}| = 1$, és a dir,
+
+$$
+|A^{-1}| = \frac{1}{|A|}
+$$
+
+el que exigeix, de pas, que $|A| \neq 0$. Aquí està, en una línia, la raó que una matriu amb determinant nul no pugui tenir inversa.
+
+### Applet · Determinant d'un producte {.unnumbered}
+
+Comprova la propietat 10 per ti mateix amb l'applet. Introdueix dues matrius quadrades del mateix ordre i el panell calcula $|A|$, $|B|$, la matriu producte $A\cdot B$ i el seu determinant, perquè verifiquis la igualtat en cada cas. Fes tres proves dirigides: calcula també $B\cdot A$ i comprova que, sent una matriu diferent de $A\cdot B$, té el mateix determinant; posa una matriu amb determinant zero i observa que el producte també el té, decidint el resultat per si sola; i prova amb potències, calculant $A^{3}$ i comparant el seu determinant amb $|A|^{3}$.
+
+::: {#panel-productoDet .applet-panel data-applet-det="productoDet"}
+:::
+
+## Propietat 11. Matrius triangulars i diagonals
+
+::: {.callout-note}
+## Propietat 11
+
+El determinant d'una matriu **triangular** —superior o inferior— o **diagonal** és el producte dels elements de la seva diagonal principal:
+
+$$
+\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ 0 & a_{22} & a_{23} \\ 0 & 0 & a_{33} \end{vmatrix}
+= a_{11}\,a_{22}\,a_{33}
+$$
+
+En particular, el determinant de la matriu identitat $|I| = 1$.
+:::
+
+**Justificació.** Tots els sumants del determinant, excepte el de la diagonal principal, contenen almenys un factor situat per sota d'ella, i en una matriu triangular superior aquests factors són zero. Només sobreviu, doncs el producte $a_{11}a_{22}\cdots a_{nn}$. Per a una triangular inferior el raonament és simètric, i una matriu diagonal és alhora dels dos tipus.
+
+**Exemple.**
+
+$$
+\begin{vmatrix} 2 & 5 & -1 \\ 0 & 3 & 4 \\ 0 & 0 & -2 \end{vmatrix} = 2\cdot 3\cdot(-2) = -12
+$$
+
+Dóna igual el que valguin el $5$, el $-1$ i el $4$: no intervenen. Si algun element de la diagonal fos zero, el determinant sencer seria zero.
+
+Aquesta propietat és la destinació natural del mètode de fer zeros: s'usa la propietat 9 per transformar la matriu en triangular sense alterar el determinant i després es multiplica la diagonal. Ho veuràs aplicat amb detall en l'apartat següent.
+
+### Applet · Determinant d'una matriu triangular {.unnumbered}
+
+Usa aquest applet per veure per què la propietat 11 és certa i no només per creure-la. Introdueix una matriu triangular i la subfinestra mostra els $n!$ sumands del desenvolupament assenyalant en vermell el factor nul que anul·la a cadascun; al final queda un només en peu, el de la diagonal. Experimenta canviant els elements que estan **per damunt** de la diagonal i comprova que el resultat no es mou ni un àpex; canvia després un de la diagonal i veuràs que el determinant canvia proporcionalment. Pon un zero en la diagonal i observa com tot s'anul·la. Prova també amb la identitat de diversos ordres per a confirmar que el seu determinant val sempre $1$.
+
+::: {#panel-triangular .applet-panel data-applet-det="triangular"}
+:::
+
+## L'avís que cal recordar: la suma
+
+::: {.callout-warning}
+## En general, $|A+B| \neq |A| + |B|$
+
+El determinant **no** és compatible amb la suma de matrius. La igualtat $|A+B| = |A|+|B|$ és falsa, i no per casualitat ni per un cas rar: és falsa gairebé sempre.
+
+Un contraexemple mínim ho aclareix tot. Prenguem $A = B = I$, la identitat d'ordre 2. Llavors $|A| = |B| = 1$, de manera que $|A|+|B| = 2$. Però
+
+$$
+A + B = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix},
+\qquad
+|A+B| = 4
+$$
+
+i $4 \neq 2$. De fet, la propietat 5 explica el que passa: $A+B = 2I$ i, sent d'ordre 2, $|2I| = 2^{2}|I| = 4$.
+
+La raó profunda és la que ja es va advertir en la propietat 7. Allà es podia descompondre el determinant en suma **perquè només una línia era suma de dues sumands**. En sumar dues matrius, en canvi, es modifiquen totes les línies alhora, i aquesta descomposició ordenada deixa de funcionar.
+:::
+
+### Applet · El determinant d'una suma {.unnumbered}
+
+Aquest applet existeix perquè l'advertiment anterior deixi de ser una frase i passi a ser una evidència. Introdueix dues matrius quadrades i compara en pantalla $|A+B|$ amb $|A|+|B|$: la subfinestra mostra els dos nombres junts i la seva diferència. Genera deu parells de matrius a l'atzar i compta en quants casos coincideixen; comprovaràs que gairebé mai. Busca després algun parell en què sí que coincideixin —hi ha— i raona per què aquests casos no salven la igualtat general: **una propietat matemàtica ha de complir-se sempre, i basta un contraexemple per derrocar-la**. Aprofita també per a comparar $|A\cdot B|$ amb $|A|\cdot|B|$ en els mateixos parells i veure la diferència de comportament.
+
+::: {#panel-sumaNoSuma .applet-panel data-applet-det="sumaNoSuma"}
+:::
+
+## Resum de l'apartat
+
+1. $|A^{t}| = |A|$: tot el vàlid per a files ho és per a columnes.
+2. Una línia de zeros anul·la el determinant.
+3. Intercanviar dues línies canvia el signe del determinant.
+4. Dues línies iguals l'anul·len.
+5. Multiplicar una línia per $k$ multiplica el determinant per $k$; per tant, $|kA| = k^{n}|A|$.
+6. Dues línies proporcionals l'anul·len.
+7. Si una línia és suma de dos sumands, el determinant es descompon en suma de dos determinants.
+8. Una línia combinació lineal de les altres l'anul·la, i això equival al fet que el rang sigui menor que l'ordre.
+9. Sumar a una línia una combinació lineal de les altres **no altera** el determinant: és la propietat clau del mètode de fer zeros.
+10. $|A\cdot B| = |A|\cdot|B|$, d'on $|A^{n}| = |A|^{n}$ i $|A^{-1}| = 1/|A|$.
+11. El determinant d'una matriu triangular o diagonal és el producte de la seva diagonal principal, i $|I| = 1$.
+
+I l'avís: **$|A+B| \neq |A|+|B|$** en general.
+
+## Exercicis proposats
+
+**1.** Sabent que $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = -1$, calcula raonadament:
+
+a) $\begin{vmatrix} c & d \\ a & b \end{vmatrix}$, b) $\begin{vmatrix} 3a & 3b \\ c & d \end{vmatrix}$, c) $\begin{vmatrix} a & c \\ b & d \end{vmatrix}$, d) $\begin{vmatrix} 2a & 2b \\ 2c & 2d \end{vmatrix}$.
+
+**2.** Sense desenvolupar, justifica per què valen zero aquests determinants:
+
+$$
+\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 3 \\ 5 & 7 & 4 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 7 & 8 & 9 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 3 & 4 \\ 2 & 1 & 3 \\ 3 & 4 & 7 \end{vmatrix}
+$$
+
+**3.** Si $A$ és una matriu quadrada d'ordre $3$ amb $|A| = 4$, calcula $|3A|$, $|A^{t}|$, $|A^{2}|$ i $|A^{-1}|$.
+
+**4.** Raona si són veritables o falses:
+
+a) Si $|A| = |B|$, llavors $A = B$.
+
+b) Si $A$ és d'ordre $4$, llavors $|-A| = |A|$.
+
+c) $|A\cdot B| = |B\cdot A|$ sempre que tots dos productes existeixin i siguin quadrats del mateix ordre.
+
+d) Si una matriu té dues columnes iguals, el seu determinant és zero.
+
+**5.** Comprova amb les matrius $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ i $B = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$ que $|A\cdot B| = |A|\cdot|B|$ i que, en canvi, $|A+B| \neq |A| + |B|$.
+
+**6.** Sabent que $\begin{vmatrix} x & y & z \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix} = 5$, calcula sense desenvolupar:
+
+a) $\begin{vmatrix} 2x & 2y & 2z \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix}$, b) $\begin{vmatrix} 1 & 1 & 1 \\ 3 & 0 & 2 \\ x & y & z \end{vmatrix}$, c) $\begin{vmatrix} x+3 & y & z+2 \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix}$.
+
+**7.** Calcula el determinant de la matriu triangular
+
+$$
+\begin{pmatrix} 1 & 7 & -3 & 2 \\ 0 & -2 & 5 & 9 \\ 0 & 0 & 4 & -6 \\ 0 & 0 & 0 & 3 \end{pmatrix}
+$$
+
+**8.** Explica per què, si una matriu quadrada d'ordre $3$ compleix $A^{2} = A$ i $|A| \neq 0$, necessàriament $|A| = 1$.
+
+**9.** Sigui $A$ una matriu quadrada d'ordre $3$ tal que $|A| = -2$. Calcula $|2A^{t}\cdot A|$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** a) S'han intercanviat les dues files, després el determinant canvia de signe: val $1$. b) S'ha multiplicat la primera fila per $3$, després val $3\cdot(-1) = -3$. c) És la transposada, després val $-1$. d) S'han multiplicat les dues files per $2$, és a dir, és $|2A|$ amb $n=2$: val $2^{2}\cdot(-1) = -4$.
+
+**2.** El primer té $F_1 = 3F_2$, files proporcionals. El segon té una fila de zeros. El tercer té $F_3 = F_1 + F_2$, és a dir, una fila combinació lineal de les altres dues.
+
+**3.** $|3A| = 3^{3}\cdot 4 = 27\cdot 4 = 108$. $|A^{t}| = 4$. $|A^{2}| = |A|^{2} = 16$. $|A^{-1}| = 1/4 = 0{,}25$.
+
+**4.** a) **Falsa.** Infinites matrius diferents comparteixen determinant; per exemple, totes les de determinant zero. b) **Veritable.** $|-A| = (-1)^{4}|A| = |A|$, perquè l'ordre és parell. Si l'ordre és senar el signe canviaria. c) **Veritable.** Tots dos valen $|A|\cdot|B|$, encara que les matrius $A\cdot B$ i $B\cdot A$ siguin diferents. d) **Veritable**, per les propietats 1 i 4 combinades.
+
+**5.** $|A| = 3$ i $|B| = 2\cdot 1 - (-1)\cdot 1 = 3$. El producte és
+
+$$
+A\cdot B = \begin{pmatrix} 4 & 1 \\ 3 & 3 \end{pmatrix}, \qquad |A\cdot B| = 12 - 3 = 9 = 3\cdot 3
+$$
+
+En canvi,
+
+$$
+A+B = \begin{pmatrix} 3 & 1 \\ 1 & 4 \end{pmatrix}, \qquad |A+B| = 12 - 1 = 11 \neq 3 + 3 = 6
+$$
+
+**6.** a) La primera fila s'ha multiplicat per $2$: val $2\cdot 5 = 10$. b) S'han intercanviat les files primera i tercera, un sol intercanvi: val $-5$. c) Per la propietat 7, es descompon en el determinant original més un altre la primera fila del qual és $(3,\,0,\,2)$, igual a la segona; aquest segon val zero. Total: $5$.
+
+**7.** És triangular superior, així que el determinant és el producte de la diagonal: $1\cdot(-2)\cdot 4\cdot 3 = -24$.
+
+**8.** Prenent determinants a $A^{2} = A$ i usant la propietat 10: $|A|^{2} = |A|$, d'on $|A|^{2} - |A| = 0$ i $|A|\,(|A|-1) = 0$. Les úniques possibilitats són $|A| = 0$ i $|A| = 1$; com es descarta la primera per hipòtesi, queda $|A| = 1$.
+
+**9.** S'apliquen tres propietats encadenades. Primer, $|2A^{t}| = 2^{3}|A^{t}| = 8\cdot(-2) = -16$, perquè l'ordre és $3$ i el determinant de la transposada coincideix amb el de $A$. Després, per la propietat del producte,
+
+$$
+|2A^{t}\cdot A| = |2A^{t}|\cdot|A| = (-16)\cdot(-2) = 32
+$$
+:::
+
+## Continua
+
+Ja teniu el catàleg complet de propietats. En l'apartat següent deixaran de ser teoria per a convertir-se en **estratègia**: aprendràs a mirar un determinant abans de tocar-lo, a decidir quina propietat aplicar en cada situació, a treure factors comuns i a triangular amb la propietat 9, resolent determinants que pel camí directe serien inabordables.

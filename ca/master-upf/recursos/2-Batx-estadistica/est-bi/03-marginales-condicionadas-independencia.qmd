@@ -1,0 +1,173 @@
+---
+title: "Tema 2.3 Distribucions marginals, condicionades i independència"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 3 de 8)"
+filename: 03-marginales-condicionadas-independencia
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribucions marginals, distribucions condicionades i concepte d'independència estadística. Mitjanes marginals, mitjanes condicionades, freqüència esperada sota independència i comparació observat-esperat."
+categories: [estadística, estadística bidimensional, marginals, condicionades, INDEPENDÈNCIA, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De la taula conjunta a les descripcions marginals
+
+Amb la taula de doble entrada muntada podem «mirar per separat» cada variable. N'hi ha prou amb quedar-se amb els **totals marginals** que vam aprendre en la secció anterior.
+
+- La **distribució marginal de $X$** són els parells $(x_j, f_{\bullet j})$ amb $j = 1, \ldots, k$.
+- La **distribució marginal de $Y$** són els parells $(y_i, f_{i\bullet})$ amb $i = 1, \ldots, p$.
+
+Són distribucions **unidimensionals**, així que se'ls aplica tot l'arsenal del tema anterior: mitjana, desviació típica, moda, mitjana, gràfics de barres, etc.
+
+::: {.callout-note}
+## Doble lectura
+
+- Els **marges** descriuen a $X$ i a $Y$ per separat.
+- El **interior** descriu a $X$ i $Y$ **juntes**, i per tant conté la informació sobre la seva possible relació.
+:::
+
+## Mitjanes i desviacions marginals
+
+A partir dels totals marginals, les mitjanes marginals es calculen com en qualsevol distribució de freqüències:
+
+$$
+\bar{x} = \dfrac{\sum_{j=1}^{k} f_{\bullet j}\, x_j}{N}, \qquad
+\bar{y} = \dfrac{\sum_{i=1}^{p} f_{i\bullet}\, y_i}{N}.
+$$
+
+I les **variances marginals**,
+
+$$
+\sigma_X^2 = \dfrac{\sum_{j=1}^{k} f_{\bullet j}\, x_j^2}{N} - \bar{x}^2, \qquad
+\sigma_Y^2 = \dfrac{\sum_{i=1}^{p} f_{i\bullet}\, y_i^2}{N} - \bar{y}^2.
+$$
+
+Les seves arrels quadrades són les **desviacions típiques marginals** $\sigma_X$ i $\sigma_Y$, que reapareixeran en normalitzar la covariància.
+
+### Applet · Distribucions marginals {.unnumbered}
+
+::: {#panel-marginales .applet-panel data-applet-est2="marginales"}
+:::
+
+## Disposició de $Y$ condicionada a $X = x_j$
+
+Estableix un valor concret de $X$, per exemple $X = x_j$, equival a **quedar només amb aquesta columna** de la taula. Els individus d'aquesta columna formen una submostra dins de la qual podem tornar a preguntar com es distribueix $Y$. És la **distribució de $Y$ condicionada a $X = x_j$**.
+
+Les freqüències relatives condicionades es calculen dividint cada casella pel total de la seva columna:
+
+$$
+h_{i \mid j} = \dfrac{n_{ij}}{f_{\bullet j}}, \qquad \sum_{i=1}^{p} h_{i\mid j} = 1.
+$$
+
+Simètricament, condicionar $Y$ a un valor $y_i$ significa quedar-se amb aquesta fila i dividir pel seu total $f_{i\bullet}$.
+
+La **mitjana condicionada** de $Y$ donada $X = x_j$ és
+
+$$
+\bar{y}\mid_{X = x_j} = \sum_{i=1}^{p} h_{i \mid j}\, y_i = \dfrac{\sum_{i=1}^{p} n_{ij}\, y_i}{f_{\bullet j}}.
+$$
+
+::: {.callout-tip}
+## Per a què serveix una mitjana condicionada?
+
+Compara $\bar{y}\mid_{X=2}$, $\bar{y}\mid_{X=4}$ i $\bar{y}\mid_{X=6}$ en l'exemple d'hores d'estudi i nota. Si són clarament creixents, hi ha indicis de dependència positiva: **la mitjana de la nota depèn del valor de les hores d'estudi**.
+:::
+
+### Applet · Distribucions condicionades {.unnumbered}
+
+::: {#panel-condicionadas .applet-panel data-applet-est2="condicionadas"}
+:::
+
+## Independència estadística
+
+Es diu que $X$ i $Y$ són **estadísticament independents** quan totes les distribucions condicionades de $Y$ (una per cada valor de $X$) coincideixen amb la distribució marginal de $Y$. En altres paraules, saber el valor de $X$ **no aporta informació** sobre $Y$.
+
+Traduït a freqüències absolutes, la independència equival a
+
+$$
+n_{ij} = \dfrac{f_{i\bullet}\, f_{\bullet j}}{N} \quad \text{per a tot } i, j.
+$$
+
+És a dir, la freqüència observada en una casella és exactament el **producte dels seus totals marginals dividit per $N$**. A aquest valor se l'anomena **freqüència esperada sota independència**:
+
+$$
+n_{ij}^{\text{esperada}} = \dfrac{f_{i\bullet}\, f_{\bullet j}}{N}.
+$$
+
+::: {.callout-warning}
+## Cura amb la paraula «independència»
+
+La independència estadística **no** diu que les variables no tinguin res a veure: diu que **les dades observades** són compatibles amb l'absència de relació. Com tota mesura empírica, admet graus: dues taules poden semblar independents «gairebé del tot» sense ser-ho exactament.
+:::
+
+## Aprendre a llegir la taula comparant observat i esperat
+
+La forma didàctica més clara de detectar dependència és comparar cada freqüència observada $n_{ij}$ amb el seu valor esperat sota independència. Les caselles on $n_{ij}$ és clarament major que $n_{ij}^{\text{esperada}}$ indiquen associació entre aquests valors; les caselles on és clarament menor indiquen rebuig entre aquests valors.
+
+Recordant l'exemple d'hores d'estudi i nota:
+
+- La casella $(X=6, Y=10)$ té $9$ individus.
+- El seu valor esperat sota independència seria $\dfrac{13 \cdot 18}{50} = 4{,}68$.
+
+$9$ és gairebé el doble de $4{,}68$: hi ha més individus que estudien molt i treuen un $10$ dels quals caldria esperar si les variables fossin independents. És un indici clar d'associació positiva.
+
+### Applet · Independència estadística (observat vs esperat) {.unnumbered}
+
+::: {#panel-independencia .applet-panel data-applet-est2="independencia"}
+:::
+
+## Exemple complet
+
+Reprenguem la taula anterior:
+
+| Nota \\ Hores | 2 | 4 | 6 | Total |
+|---|---|---|---|---|
+| 4 | 6 | 2 | 0 | 8 |
+| 6 | 5 | 6 | 3 | 14 |
+| 8 | 2 | 7 | 6 | 15 |
+| 10 | 1 | 3 | 9 | 13 |
+| Total | 14 | 18 | 18 | 50 |
+
+Les mitjanes marginals:
+
+$$
+\bar{x} = \dfrac{14 \cdot 2 + 18 \cdot 4 + 18 \cdot 6}{50} = \dfrac{208}{50} = 4{,}16,
+$$
+
+$$
+\bar{y} = \dfrac{8 \cdot 4 + 14 \cdot 6 + 15 \cdot 8 + 13 \cdot 10}{50} = \dfrac{366}{50} = 7{,}32.
+$$
+
+Les mitjanes condicionades de la nota segons les hores:
+
+$$
+\bar{y}\mid_{X=2} = \dfrac{6\cdot 4 + 5\cdot 6 + 2\cdot 8 + 1\cdot 10}{14} = \dfrac{80}{14} \approx 5{,}71.
+$$
+
+$$
+\bar{y}\mid_{X=4} = \dfrac{2\cdot 4 + 6\cdot 6 + 7\cdot 8 + 3\cdot 10}{18} = \dfrac{130}{18} \approx 7{,}22.
+$$
+
+$$
+\bar{y}\mid_{X=6} = \dfrac{0\cdot 4 + 3\cdot 6 + 6\cdot 8 + 9\cdot 10}{18} = \dfrac{156}{18} \approx 8{,}67.
+$$
+
+Les tres mitjanes condicionades són creixents ($5{,}71 < 7{,}22 < 8{,}67$): **la mitjana de la nota creix amb les hores d'estudi**. Aquest és l'indici numèric de dependència positiva que en les següents seccions quantificarem amb la covariància i amb $r$.
+
+## Repàs ràpid
+
+- **Marginals**: descripcions de $X$ i de $Y$ per separat, obtingudes dels totals de columna i fila.
+- **Condicionades**: descripcions de $Y$ (o de $X$) fixant un valor concret de l'altra variable; s'obtenen dividint pel total d'aquesta columna o fila.
+- **Mitjana condicionada**: mitjana de $Y$ dins d'una columna, informa de si $Y$ depèn de $X$.
+- **Independència**: es reparteix quan $n_{ij} = \dfrac{f_{i\bullet}\, f_{\bullet j}}{N}$ per a totes les caselles.
+- Comparar observat amb esperat és la forma clàssica de detectar dependència sense recórrer encara a la correlació.

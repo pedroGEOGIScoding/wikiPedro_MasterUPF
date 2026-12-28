@@ -1,0 +1,436 @@
+---
+title: "Tema 1.12 Rang d'una matriu"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Matrius (Part 12 de 17)"
+filename: 12-rango-de-una-matriz
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició de rang d'una matriu com a nombre màxim de línies linealment independents, igualtat entre el rang per files i el rang per columnes, la cota rg(A) menor o igual que el mínim de m i n amb la seva justificació, rang de la matriu nul·la i de la identitat, rang de la transposada, les tres transformacions elementals que no alteren el rang i les operacions prohibides que sí que l'alteren, exemples resolts de càlcul i connexió amb la discussió inversa."
+categories: [matrius, rang, dependència lineal, transformacions elementals, sistemes d'equacions, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Un nombre que resumeix tota una taula
+
+En l'apartat anterior apreneu a detectar si una fila d'una matriu aporta informació nova o si és només una còpia disfressada de les altres. Al final de cada exemple apareixia sempre la mateixa frase: «hi ha dues files independents», «hi ha una sola», «hi ha tres». I apareixia a més una observació important: **quines files** són les independents pot triar-se de diverses formes, però **quants** hi ha és sempre el mateix.
+
+Aquest nombre no depèn de com mires la matriu. És una propietat seva, tan objectiva com la seva dimensió o el seu determinant. Es diu **rang**, i és probablement el concepte més rendible de tot el bloc d'àlgebra: amb ell es decideix si una matriu té inversa, quantes solucions té un sistema d'equacions lineals i si un conjunt de dades conté informació repetida.
+
+Tot el que segueix en el curs —la matriu inversa, les equacions matricials, el teorema de Rouché-Frobenius, la discussió de sistemes amb paràmetres— es recolza a saber calcular rangs amb soltesa.
+
+::: {.callout-tip}
+## Per a què serveix un rang fora de l'examen
+
+Imagina una empresa que registra set indicadors mensuals de la seva activitat en una taula. Si en calcular el rang d'aquesta matriu surt $4$, significa que només quatre dels set indicadors aporten informació pròpia: els altres tres es poden reconstruir a partir d'ells i el seu mesurament és esforç malgastat. Aquest raonament és exactament el que s'usa en estadística i en economia per reduir el nombre de variables d'un model.
+
+El mateix càlcul apareix en l'anàlisi de xarxes socials, en l'estudi de l'estabilitat d'estructures, en la compressió d'imatges i en els sistemes de recomanació. En tots els casos la pregunta és la mateixa: de totes aquestes dades, quants són realment independents?
+:::
+
+## Definició
+
+::: {.callout-note}
+## Definició: rang d'una matriu
+
+S'anomena **rang** d'una matriu $A$ de dimensió $m\times n$, i s'escriu $\operatorname{rg}(A)$, al **nombre màxim de files linealment independents** que té, és a dir, al nombre de files que no es poden expressar com a combinació lineal de les restants.
+
+Equivalentment, és el nombre màxim de columnes linealment independents. Ambdues quantitats coincideixen sempre, com es justifica més avall.
+:::
+
+Abans de calcular res, convé fixar els casos extrems, que serveixen de control de qualitat de qualsevol resultat.
+
+::: {.callout-note}
+## Casos immediats
+
+- **Matriu nul·la.** $\operatorname{rg}(A) = 0$ si i només si $A$ és la matriu nul·la. Cap fila aporta informació perquè totes són de zeros, i aquesta és la **única** situació en la qual el rang val zero. Si en un exercici us surt rang $0$ i la matriu té algun element no nul, hi ha un error.
+- **Matriu identitat.** $\operatorname{rg}(I_n) = n$. Cada fila té un $1$ en una posició on totes les altres tenen zeros, de manera que cap es pot obtenir combinant les altres: les $n$ files són independents.
+- **Matriu escalonada.** El rang és el nombre de files **no nul·les**, pel raonament de l'apartat anterior. Aquest és el cas que ens interessarà provocar mitjançant transformacions.
+- **Qualsevol matriu no nul·la.** $\operatorname{rg}(A)\ge 1$, ja que una fila amb algun element diferent de zero és, per si sola, linealment independent.
+:::
+
+### Exemple resolt 1: rangs que es llegeixen directament
+
+$$
+A = \begin{pmatrix} 1 & 1 & 1 \\ 2 & 2 & 2 \\ 3 & 3 & 3 \end{pmatrix},
+\quad
+B = \begin{pmatrix} 1 & 2 & 3 \\ 1 & 2 & 4 \\ 1 & 2 & 5 \end{pmatrix},
+\quad
+C = \begin{pmatrix} 1 & 2 & 4 \\ 0 & 3 & 2 \\ 0 & 0 & 0 \end{pmatrix},
+\quad
+D = \begin{pmatrix} 1 & \pi & e \\ 0 & 1 & a \\ 0 & 0 & 2 \end{pmatrix}
+$$
+
+**$\operatorname{rg}(A) = 1$.** Les tres files són proporcionals: $F_2 = 2F_1$ i $F_3 = 3F_1$. Només una aporta informació.
+
+**$\operatorname{rg}(B) = 2$.** Aquí és més còmode mirar les columnes: $C_2 = 2C_1$, després $C_2$ és dependent. Resten $C_1$ i $C_3$, que no són proporcionals, així que hi ha dues columnes independents. Per files s'arriba al mateix: $F_3 = 2F_2 - F_1$.
+
+**$\operatorname{rg}(C) = 2$.** Està escalonada i té dues files no nul·les.
+
+**$\operatorname{rg}(D) = 3$.** Està escalonada, cap fila és nul·la i cap element de la diagonal s'anul·la. Observa que el resultat **no depèn del valor de $a$**, ni que apareguin nombres irracionals: l'única cosa que compte és l'estructura de zeros.
+
+## La cota fonamental
+
+::: {.callout-important}
+## Per què $0 \le \operatorname{rg}(A) \le \min(m,n)$
+
+Si $A$ té dimensió $m\times n$, el seu rang no pot passar del menor dels dos nombres:
+
+$$
+0 \le \operatorname{rg}(A) \le \min\{m, n\}
+$$
+
+**Justificació.** Per definició, el rang és alhora el nombre de files independents i el nombre de columnes independents. Com només hi ha $m$ files, no hi pot haver més de $m$ independents; i com només hi ha $n$ columnes, no hi pot haver més de $n$. El rang ha de complir les dues condicions simultàniament, així que és menor o igual que el mínim.
+
+**Un exemple que ho fa evident.** Sigui una matriu de $4$ files i $3$ columnes. Té com a màxim $3$ columnes independents, després el seu rang és com a molt $3$. I per tant **no pot tenir quatre files independents**, encara que a primera vista cap sembli combinació de les altres: alguna dependència hi haurà necessàriament, encara que calgui buscar-la amb coeficients.
+
+Recorda l'últim exercici de l'apartat anterior: dues files independents de longitud $2$ generen ja totes les files de dos elements, així que una matriu amb $2$ columnes mai no té rang major que $2$, per moltes files que se li afegeixin.
+:::
+
+::: {.callout-note}
+## El rang per files coincideix amb l'interval per columnes
+
+Aquest és un resultat profund i gens obvi: en qualsevol matriu, el nombre màxim de files independents és **exactament igual** al nombre màxim de columnes independents. La demostració completa es fa en cursos posteriors, però la conseqüència és immediata i utilíssima:
+
+$$
+\operatorname{rg}(A) = \operatorname{rg}\!\left(A^{t}\right)
+$$
+
+perquè transposar intercanvia el paper de files i columnes i el número resultant és el mateix.
+
+**Com s'aprofita.** Si una matriu té **més files que columnes**, calcular l'interval per files obliga a gestionar moltes relacions. És més còmode transposar-la i treballar amb la transposada, que té menys files. El rang obtingut és el mateix i el treball és bastant menor.
+:::
+
+### Applet · Rang d'una matriu {.unnumbered}
+
+Edita els elements de la matriu i observa com l'applet marca les files que aporten informació nova i les que es poden deduir de les anteriors; comprova en cada cas que el rang que apareix mai supera el mínim entre el nombre de files i el de columnes.
+
+::: {#panel-rango .applet-panel data-applet-mtx="rango"}
+:::
+
+### Exemple resolt 2: rang màxim en una matriu rectangular
+
+Calcula el rang de
+
+$$
+A = \begin{pmatrix} 1 & 4 & 6 & 2 \\ 3 & 2 & 5 & 1 \\ 4 & 6 & 1 & 0 \end{pmatrix}
+$$
+
+**Cota prèvia.** La matriu és $3\times 4$, després $\operatorname{rg}(A)\le \min\{3,4\} = 3$. L'interval només pot ser $0$, $1$, $2$ o $3$; i com hi ha elements no nuls, almenys $1$.
+
+**Descarta els valors baixos.** No hi ha files proporcionals: per exemple, $F_2$ no és múltiple de $F_1$ perquè $3/1 = 3$ però $2/4 = 0{,}5$. Després $F_1$ i $F_2$ són independents i $\operatorname{rg}(A)\ge 2$.
+
+**Investigar si hi ha dependència.** Plantegem $F_3 = k_1F_1 + k_2F_2$ i comparem per columnes:
+
+$$
+\begin{array}{ll}
+\text{columna 1:} & 4 = k_1 + 3k_2 \\
+\text{columna 2:} & 6 = 4k_1 + 2k_2 \\
+\text{columna 3:} & 1 = 6k_1 + 5k_2 \\
+\text{columna 4:} & 0 = 2k_1 + k_2
+\end{array}
+$$
+
+De la quarta equació, $k_2 = -2k_1$. Substituint en la primera:
+
+$$
+4 = k_1 + 3(-2k_1) = -5k_1 \;\Rightarrow\; k_1 = -\frac{4}{5},
+\qquad
+k_2 = \frac{8}{5}
+$$
+
+**Comprovació a la columna 2:**
+
+$$
+4\left(-\frac{4}{5}\right) + 2\left(\frac{8}{5}\right) = -\frac{16}{5} + \frac{16}{5} = 0 \neq 6 \;\times
+$$
+
+No s'ha pogut, després $F_3$ **no** és una combinació lineal de $F_1$ i $F_2$. Les tres files són independents i
+
+$$
+\operatorname{rg}(A) = 3
+$$
+
+que a més és el valor màxim possible. Es diu llavors que la matriu té **rang màxim**.
+
+### Exemple resolt 3: aprofitar la transparència
+
+Calcula el rang de
+
+$$
+B = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \\ -1 & -2 \end{pmatrix}
+$$
+
+**Cota prèvia.** És $4\times 2$, després $\operatorname{rg}(B) \le \min\{4,2\} = 2$. Buscar dependències entre quatre files seria laboriós, però la cota ens diu que sobren files per força.
+
+**Per columnes.** Només hi ha dues columnes, i $C_2 = 2C_1$: són dependents. Com $C_1$ no és nul·la, hi ha exactament **una** columna independent:
+
+$$
+\operatorname{rg}(B) = 1
+$$
+
+**Contrast per files.** Efectivament, $F_2 = 2F_1$, $F_3 = 3F_1$ i $F_4 = -F_1$: les quatre files són múltiples de la primera, i només una és independent. El mateix número, amb molt menys treball.
+
+::: {.callout-warning}
+## Estratègia de càlcul abans del mètode de Gauss
+
+Mentre no disposis de l'esglaonament, aquest ordre de treball resol la majoria dels exercicis:
+
+1. **Escriu la cota** $\operatorname{rg}(A)\le\min(m,n)$. Delimita les possibilitats i demostra que has entès la definició.
+2. **Elimina files o columnes òbviament dependents **: nul·les, repetides, proporcionals.
+3. **Trieu el camí més curt**: si hi ha més files que columnes, treballeu per columnes o amb la transposada.
+4. **Cerca un conjunt independent el més gran possible** i demostra que les línies restants en depenen, o que no en depenen.
+5. **Contrasta amb la cota**: si obteniu un rang més gran que $\min(m,n)$, hi ha un error segur.
+:::
+
+## Quines operacions no canvien el rang
+
+Calcular rangs investigant dependències una per una és lent. L'alternativa consisteix a **modificar la matriu** fins que el seu rang es llegeixi d'una cop d'ull, usant operacions que garanteixin que l'interval no canvia. Aquestes operacions s'anomenen ** transformacions elementals**, i són la base del mètode que es desenvolupa en l'apartat següent.
+
+::: {.callout-note}
+## Definició: transformacions elementals
+
+Les següents operacions **no alteren l'interval** d'una matriu:
+
+**T1. Intercanvia dues files.** $F_i \leftrightarrow F_j$.
+
+**T2. Multiplica una fila per un nombre diferent de zero.** $F_i \to aF_i$ amb $a \neq 0$.
+
+**T3. Sumar a una fila un múltiple d'una altra. ** $F_i \to aF_i + bF_j$ amb $a\neq 0$, essent $i \neq j$.
+
+Com el rang per files coincideix amb el rang per columnes, les tres transformacions valen igual substituint «fila» per «columna». A més, **per a calcular un rang sí que es poden barrejar** transformacions de files i columnes en el mateix procés. Això és una diferència important respecte a la resolució de sistemes d'equacions, on només estan permeses les operacions per files perquè les columnes representen incògnites.
+:::
+
+::: {.callout-important}
+## Per què el rang es conserva
+
+Les tres transformacions respecten el rang perquè **no creen ni destrueixen informació**: la matriu nova i l'antiga es poden obtenir una de l'altra.
+
+**T1, intercanviar files.** El rang és el nombre màxim de files independents, i aquest nombre no depèn de l'ordre en què estiguin escrites. Reordena una llista no canvia quants elements diferents.
+
+**T2, multiplicar per $a\neq 0$.** Si $F_i$ era independent de la resta, $aF_i$ també ho és: qualsevol relació de dependència per a $aF_i$ es converteix en una per a $F_i$ dividint entre $a$. I l'operació és reversible, perquè basta multiplicar per $1/a$ per a tornar enrere. **El requisit $a\neq 0$ és essencial**: multiplica per zero destrueix la fila.
+
+**T3, suma un múltiple d'una altra fila.** La nova fila $aF_i + bF_j$ segueix contenint la informació de $F_i$, perquè $F_j$ roman a la matriu i es pot recuperar $F_i$ despullant: $F_i = \frac{1}{a}\left[(aF_i + bF_j) - bF_j\right]$. La condició $a\neq 0$ garanteix que aquesta recuperació és possible. Qualsevol fila que fos combinació lineal de les antigues ho segueix sent de les noves, i a l'inrevés.
+:::
+
+::: {.callout-caution}
+## Dues operacions prohibides
+
+**Multiplica una fila per zero.** La transformació $F_2 \to 0\cdot F_2$ converteix la fila en una fila de zeros: la informació desapareix i l'interval baix. És la raó exacta de la condició $a\neq 0$ en T2.
+
+$$
+\begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix} \;\text{té rang } 2,
+\qquad
+\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix} \;\text{té rang } 1
+$$
+
+**Substituir una fila per una combinació d'altres dues, sense que ella intervingui.** L'operació $F_2 \to F_1 + F_3$ és il·legal: destrueix completament la informació de $F_2$ i la reemplaça per alguna cosa que ja estava a la matriu. Per exemple,
+
+$$
+A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\;\xrightarrow{\;F_2 \to F_1 + F_3\;}\;
+\begin{pmatrix} 1 & 0 & 0 \\ 1 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix}
+$$
+
+La primera té rang $3$; la segona, l'interval $2$, perquè la seva segona fila és la suma de les altres dues. El rang ha canviat.
+
+**Regla que evita els dos errors:** en tota transformació, **la fila que es modifica ha de seguir apareixent en l'operació** amb coeficient diferent de zero. És a dir, $F_2 \to 3F_2 - 5F_1$ és correcta; $F_2 \to -5F_1$ no ho és.
+:::
+
+### Applet · El rang no canvia amb les operacions elementals {.unnumbered}
+
+Aplica a la matriu les tres transformacions permeses —intercanviar dues files, multiplicar una fila per un nombre no nul i sumar a una fila un múltiple d'una altra— i comprova que el rang es manté invariable en tots els passos; prova després l'operació prohibida de multiplicar una fila per zero i observa com el rang sí que disminueix.
+
+::: {#panel-rangoLab .applet-panel data-applet-mtx="rangoLab"}
+:::
+
+### Exemple resolt 4: usa transformacions per a simplificar
+
+Calcula el rang de
+
+$$
+A = \begin{pmatrix} 2 & 4 & 6 \\ 1 & 3 & 5 \\ 3 & 7 & 11 \end{pmatrix}
+$$
+
+**Cota:** $\operatorname{rg}(A)\le 3$.
+
+**Simplifiquem.** Apliquem $F_1 \to \tfrac12 F_1$ (permès, el factor no és zero):
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 1 & 3 & 5 \\ 3 & 7 & 11 \end{pmatrix}
+$$
+
+Ara restarem la primera fila a la segona, $F_2 \to F_2 - F_1$, i li restarem el triple a la tercera, $F_3 \to F_3 - 3F_1$. En ambdues la fila que canvia segueix present amb coeficient $1$, així que són legals:
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 1 & 2 \end{pmatrix}
+$$
+
+Les files segona i tercera són ara idèntiques. Amb $F_3 \to F_3 - F_2$:
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+
+**Lectura del resultat.** La matriu final està esglaonada i té dues files no nul·les, després el seu rang és $2$. Com cap de les transformacions altera el rang,
+
+$$
+\operatorname{rg}(A) = 2
+$$
+
+**Interpretació.** En la matriu original, la tercera fila depenia de les altres dues. En efecte, $F_3 = F_1 + F_2$: $2+1 = 3$, $4+3 = 7$, $6+5 = 11$. La transformació ho ha tret a la llum sense necessitat de plantejar cap sistema de coeficients, i aquest és precisament l'atractiu del mètode que es desenvolupa en l'apartat 1.13.
+
+### Exemple resolt 5: el rang pot dependre d'un paràmetre
+
+Estudia el rang de
+
+$$
+A = \begin{pmatrix} 1 & 2 \\ 3 & k \end{pmatrix}
+$$
+
+segons els valors de $k$.
+
+Les dues files són dependents exactament quan són proporcionals, és a dir, quan existeix $\alpha$ amb $\begin{pmatrix} 3 & k \end{pmatrix} = \alpha\begin{pmatrix} 1 & 2 \end{pmatrix}$. De la primera coordenada, $\alpha = 3$; llavors la segona exigeix $k = 6$.
+
+- Si $k = 6$, la matriu és $\begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix}$, amb $F_2 = 3F_1$, i $\operatorname{rg}(A) = 1$.
+- Si $k \neq 6$, les files no són proporcionals, són independents i $\operatorname{rg}(A) = 2$.
+
+Aquest tipus de discussió, en la qual el rang canvia per a certs valors del paràmetre, és el cor dels exercicis de sistemes d'equacions. Aquí només s'ha vist el cas més senzill; amb el mètode de Gauss de l'apartat següent es resoldran casos de major grandària de manera sistemàtica.
+
+## Per a què s'usarà l'interval
+
+::: {.callout-tip}
+## Dues destinacions immediates
+
+**La matriu inversa.** Una matriu quadrada $A$ d'ordre $n$ té inversa si i només si $\operatorname{rg}(A) = n$, és a dir, si teniu un rang màxim. Quan alguna fila depèn de les altres, la matriu «perd informació» en multiplicar i la seva acció no es pot desfer: no hi ha inversa. Les matrius de rang màxim s'anomenen **regulars** o **inversibles**; les altres, **singulars**. Recorda la lectura geomètrica de l'apartat del producte: una matriu singular aixafa el pla sobre una recta, i aquest aixafament no té marxa enrere.
+
+**La discussió de sistemes.** Tot sistema d'equacions lineals s'escriu com $A\cdot X = B$, on $A$ és la matriu de coeficients. El **teorema de Rouché-Frobenius** afirma que el nombre de solucions queda determinat per dos rangs: el de $A$ i el de la matriu ampliada amb la columna de termes independents. Comparant aquests dos nombres amb el nombre d'incògnites es decideix si el sistema no té solució, té una sola o té infinites. Sense saber calcular rangs, aquesta discussió és impossible; amb el rang, es converteix en un procediment mecànic.
+:::
+
+::: {.callout-caution}
+## Errors típics d'aquest apartat
+
+- **Donar un rang més gran que $\min(m,n)$.** És impossible. En una matriu $2\times 5$ l'interval mai passa des de $2$.
+- **Dir que l'interval és $0$ perquè «gairebé tot són zeros».** L'interval val $0$ **només** per a la matriu nul·la.
+- **Compta les files en lloc de files independents.** El rang no és el nombre de files de la matriu, sinó el de les que aporten informació nova.
+- **Multiplica una fila per zero en simplificar.** Redueix el rang i falseja el resultat.
+- **Fa $F_2 \to F_1 + F_3$.** La fila que es modifica ha d'intervenir en l'operació amb coeficient no nul.
+- **Suposeu que el rang d'una matriu amb paràmetres sempre és el mateix.** Gairebé mai ho és: cal discutir els valors que anul·len les dependències.
+- **Confondre rang i dimensió.** Una matriu $3\times 3$ pot tenir rang $3$, $2$, $1$ o $0$; la dimensió no decideix l'interval.
+:::
+
+::: {.callout-warning}
+## Què es demana justificar en les proves
+
+En un examen no n'hi ha prou amb escriure el número. Un càlcul de rang ben presentat inclou:
+
+1. La **cota** $\operatorname{rg}(A)\le\min(m,n)$, indicada al començament.
+2. La **justificació de la cota inferior**: quines files concretes són independents i per què.
+3. La **justificació de la cota superior**: quines files depenen de les anteriors i amb quina combinació, escrita explícitament, o bé la comprovació que cap depèn.
+4. La **conclusió** en la forma $\operatorname{rg}(A) = 2$.
+
+Si s'utilitzen transformacions elementals, cada pas ha d'anar **anotat** ($F_2 \to F_2 - 3F_1$) perquè es vegi que l'operació és de les permeses. Un escalonament sense anotacions es llegeix com una sèrie de nombres que apareixen del no-res.
+:::
+
+## Resum de l'apartat
+
+- El **rang** d'una matriu, $\operatorname{rg}(A)$, és el nombre màxim de files linealment independents, o equivalentment de columnes.
+- **El rang per files coincideix amb l'interval per columnes**, i per tant $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$.
+- **Cota fonamental**: $0 \le \operatorname{rg}(A) \le \min\{m,n\}$. Un rang major és impossible i delata un error.
+- $\operatorname{rg}(A) = 0$ **només** si $A$ és la matriu nul·la; $\operatorname{rg}(I_n) = n$; el rang d'una matriu escalonada és el seu nombre de files no nul·les.
+- Si la matriu té més files que columnes, cal calcular l'interval **per columnes** o treballar amb la transposada.
+- **Transformacions elementals que conserven l'interval **: intercanviar dues files; multiplicar una fila per $a\neq 0$; substituir $F_i$ per $aF_i + bF_j$ amb $a\neq 0$. Val igual per columnes, i per a calcular intervals es poden **mesclar** files i columnes.
+- **Prohibit** multiplicar una fila per zero i prohibit substituir una fila per una combinació en la qual ella no aparegui.
+- Una matriu quadrada d'ordre $n$ té **inversa** si i només si el seu rang és $n$.
+- El rang és l'eina amb la qual es **discudeix el nombre de solucions** d'un sistema d'equacions lineals.
+
+## Exercicis proposats
+
+**1.** Sense fer càlculs llargs, indica el rang de cada matriu i justifica la resposta:
+
+$$
+A = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
+\quad
+B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},
+\quad
+C = \begin{pmatrix} 5 & -1 & 3 & 0 \end{pmatrix},
+\quad
+D = \begin{pmatrix} 2 & 4 \\ 1 & 2 \\ -3 & -6 \end{pmatrix}
+$$
+
+**2.** Quin és el màxim rang possible d'una matriu de dimensió $2\times 7$? Y d'una de $6\times 3$? Raona les respostes.
+
+**3.** Calcula el rang de
+
+$$
+A = \begin{pmatrix} 1 & 3 & 2 \\ 2 & 1 & 4 \\ 4 & 7 & 8 \end{pmatrix}
+$$
+
+indicant la relació de dependència si existeix.
+
+**4.** Calcula l'interval de $A = \begin{pmatrix} 1 & -1 & 2 & 3 \\ 2 & 1 & 1 & 0 \\ 3 & 0 & 3 & 3 \end{pmatrix}$ usant transformacions elementals i anotant cada pas.
+
+**5.** Discuteix l'interval de $A = \begin{pmatrix} 1 & 1 & 1 \\ 2 & 2 & m \end{pmatrix}$ segons els valors de $m$.
+
+**6.** Justifica que si una matriu quadrada d'ordre $3$ té dues files iguals, el seu rang és com a màxim $2$ i per tant no té inversa.
+
+**7.** Se sap que una matriu $A$ és de dimensió $5\times 3$ i que $\operatorname{rg}(A) = 3$. Quantes de les seves files són necessàriament combinació lineal de les altres?
+
+**8.** Aplica a $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ l'operació $F_2 \to 2F_2 - 6F_1$ i comprova que l'interval no canvia. Aplícale després $F_2 \to 0\cdot F_2$ i comprova que sí que canvia. Explica la diferència.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** $\operatorname{rg}(A) = 0$, perquè és la matriu nul·la (únic cas possible de rang zero). $\operatorname{rg}(B) = 3$, per ser la identitat d'ordre $3$. $\operatorname{rg}(C) = 1$: té una sola fila i no és nul·la. $\operatorname{rg}(D) = 1$, perquè $C_2 = 2C_1$ i només queda una columna independent; equivalentment, $F_2 = \tfrac12 F_1$ i $F_3 = -\tfrac32 F_1$.
+
+**2.** Per a una matriu $2\times 7$: $\min\{2,7\} = 2$, després l'interval màxim és $2$. Per a una $6\times 3$: $\min\{6,3\} = 3$, després l'interval màxim és $3$. En ambdós casos el nombre de columnes o de files més petit limita quantes línies independents pot haver-hi.
+
+**3.** Cota: $\operatorname{rg}(A)\le 3$. $F_1$ i $F_2$ no són proporcionals, després l'interval és almenys $2$. Plantegem $F_3 = k_1F_1 + k_2F_2$:
+
+- columna 1: $4 = k_1 + 2k_2$
+- columna 2: $7 = 3k_1 + k_2$
+- columna 3: $8 = 2k_1 + 4k_2$
+
+De les dues primeres: multiplicant la primera per $3$ i restant, $12 - 7 = (3k_1 + 6k_2) - (3k_1 + k_2)$, és a dir, $5 = 5k_2$, després $k_2 = 1$ i $k_1 = 2$. Comprovació en la tercera: $2\cdot 2 + 4\cdot 1 = 8$, correcte. Per tant $F_3 = 2F_1 + F_2$ i
+
+$$
+\operatorname{rg}(A) = 2
+$$
+
+**4.** Cota: $\operatorname{rg}(A)\le 3$. Amb $F_2 \to F_2 - 2F_1$ i $F_3 \to F_3 - 3F_1$:
+
+$$
+\begin{pmatrix} 1 & -1 & 2 & 3 \\ 0 & 3 & -3 & -6 \\ 0 & 3 & -3 & -6 \end{pmatrix}
+$$
+
+Amb $F_3 \to F_3 - F_2$:
+
+$$
+\begin{pmatrix} 1 & -1 & 2 & 3 \\ 0 & 3 & -3 & -6 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+$$
+
+Matriu escalonada amb dues files no nul·les, després $\operatorname{rg}(A) = 2$. En la matriu original es complia $F_3 = F_1 + F_2$.
+
+**5.** Cota: $\operatorname{rg}(A)\le\min\{2,3\} = 2$, i com la matriu no és nul·la, l'interval és $1$ o $2$. Les dues files són proporcionals quan $F_2 = 2F_1$, el que exigeix $m = 2$.
+
+- Si $m = 2$: $\operatorname{rg}(A) = 1$.
+- Si $m \neq 2$: $\operatorname{rg}(A) = 2$.
+
+**6.** Si $F_1 = F_2$, llavors $F_2 = 1\cdot F_1$ és una combinació lineal de les altres, després no podreu formar part d'un conjunt independent juntament amb $F_1$. Com a molt queden $F_1$ i $F_3$ independents, de manera que $\operatorname{rg}(A)\le 2 < 3$. En no tenir rang màxim, la matriu és singular i no té inversa.
+
+**7.** La matriu té $5$ files i rang $3$, és a dir, només $3$ d'elles són independents. Les altres $\mathbf{2}$ són necessàriament combinació lineal de les altres. Observa a més que l'interval $3$ és el màxim possible aquí, perquè $\min\{5,3\} = 3$.
+
+**8.** La matriu de partida té un rang $2$: les files no són proporcionals, ja que $3/1 = 3$ però $4/2 = 2$.
+
+Amb $F_2 \to 2F_2 - 6F_1$ s'obté $\begin{pmatrix} 1 & 2 \\ 0 & -4 \end{pmatrix}$, que està escalonada amb dues files no nul·les: rang $2$, sense canvis. L'operació és legítima perquè $F_2$ intervé amb coeficient $2\neq 0$, de manera que es pot recuperar la fila original aïllant.
+
+Amb $F_2 \to 0\cdot F_2$ s'obté $\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$, de rang $1$. Aquí la informació de la segona fila s'ha destruït i no hi ha forma de recuperar-la: l'operació no és reversible i per això no està permesa.
+:::

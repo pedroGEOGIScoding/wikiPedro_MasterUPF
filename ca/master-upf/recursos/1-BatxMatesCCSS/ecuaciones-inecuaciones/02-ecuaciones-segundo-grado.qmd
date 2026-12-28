@@ -1,0 +1,360 @@
+---
+title: "Tema 3.2 Equacions de segon grau"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Equacions i inequacions"
+filename: 02-ecuaciones-segundo-grado
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Forma general de l'equació de segon grau, equacions incompletes i els seus mètodes ràpids, deducció completa de la fórmula general completant quadrats, el discriminant i els tres casos, interpretació gràfica amb la paràbola, vèrtex i eix de simetria, relacions de Cardano-Vieta entre coeficients i arrels, reconstrucció de l'equació a partir de les seves solucions, factorització i problemes resolts, amb applets manipulables."
+categories: [equacions, 1 Batx, matemàtiques CCSS, segon grau, paràbola, discriminant]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La forma general
+
+Quan una situació involucra un producte de dues quantitats que depenen del mateix —l'àrea d'un terreny els costats del qual estan relacionats, l'ingrés d'una empresa quan el preu afecta a la demanda, l'altura d'un projectil— apareix la incògnita elevada al quadrat i les tècniques de l'apartat anterior deixen de servir.
+
+::: {.callout-note}
+## Definició d'equació de segon grau
+
+Una equació **segon grau** (o **quadràtica**) amb una incògnita és tota equació que es pot escriure en la forma general
+$$
+ax^2 + bx + c = 0, \qquad \text{amb } a, b, c \in \mathbb{R} \text{ i } a \neq 0.
+$$
+
+- $a$ és el **coeficient principal** o coeficient quadràtic.
+- $b$ és el **coeficient lineal**.
+- $c$ és el **terme independent**.
+
+L'equació és **completa** si $b \neq 0$ i $c \neq 0$, i **incompleta** si manca algun d'aquests dos termes.
+:::
+
+La condició $a \neq 0$ és el que distingeix aquest tipus d'equació de l'anterior: si $a$ fos zero, l'equació seria de primer grau i tot el que segueix no tindria sentit, començant per la fórmula general, el denominador de la qual és $2a$.
+
+Abans d'identificar els coeficients cal portar l'equació a la forma general. Per exemple, $3x(x-1) = 2x + 4$ no està en forma general; desenvolupa i agrupa,
+$$
+3x^2 - 3x = 2x + 4 \iff 3x^2 - 5x - 4 = 0,
+$$
+i ara sí: $a = 3$, $b = -5$, $c = -4$. Els coeficients es llegeixen **amb el seu signe**.
+
+## Equacions incompletes: els mètodes ràpids
+
+Quan manca $b$ o falta $c$, la fórmula general funciona, però és una marrada innecessària: hi ha camins molt més curts.
+
+### Falta el terme independent: $ax^2 + bx = 0$
+
+Es treu factor comú $x$ i s'usa que un producte és zero només si ho és algun dels seus factors:
+$$
+ax^2 + bx = 0 \iff x(ax + b) = 0 \iff x = 0 \ \text{ o } \ ax + b = 0 \iff x = 0 \ \text{ o } \ x = -\dfrac{b}{a}.
+$$
+
+::: {.callout-warning}
+## Mai dividides entre la incògnita
+
+A $3x^2 - 12x = 0$ és temptador dividir els dos membres entre $x$ i quedar-se amb $3x - 12 = 0$, o sigui $x = 4$. Però en dividir entre $x$ estàs dividint entre alguna cosa que podria ser zero, la qual cosa està prohibit: acaben de perdre la solució $x = 0$. La factorització és l'únic camí segur. Una equació incompleta d'aquest tipus **sempre** té a $x = 0$ entre les seves solucions, perquè el terme independent val zero.
+:::
+
+**Exemple 1.** $3x^2 - 12x = 0 \iff 3x(x-4) = 0 \iff x = 0$ o $x = 4$. Després $S = \{0, 4\}$.
+
+### Falta el terme lineal: $ax^2 + c = 0$
+
+S’aïlla $x^2$ directament:
+$$
+ax^2 + c = 0 \iff x^2 = -\dfrac{c}{a} \iff x = \pm\sqrt{-\dfrac{c}{a}},
+$$
+i només hi ha solucions reals quan $-c/a \geq 0$, és a dir, quan $a$ i $c$ tenen signes contraris (o $c = 0$).
+
+**Exemple 2.** $2x^2 - 50 = 0 \iff x^2 = 25 \iff x = \pm 5$, després $S = \{-5, 5\}$.
+
+**Exemple 3.** $x^2 + 9 = 0 \iff x^2 = -9$. Cap nombre real elevat al quadrat dóna un resultat negatiu, així que $S = \varnothing$.
+
+::: {.callout-warning}
+## El doble signe no és opcional
+
+En aïllar de $x^2 = 25$ cal escriure $x = \pm 5$. Quedar només amb $x = 5$ perd la meitat de les solucions. El símbol $\sqrt{\ }$ designa per definició l'arrel **positiva**; el $\pm$ ho poses tu en resoldre l'equació.
+:::
+
+### Falten els dos: $ax^2 = 0$
+
+Queda $x^2 = 0$, l'única solució del qual és $x = 0$, que es considera una **solució doble**.
+
+### Applet · Equacions incompletes {.unnumbered}
+
+::: {#panel-incompletas .applet-panel data-applet-eq="incompletas"}
+:::
+
+## Deducció de la fórmula general
+
+La fórmula que utilitzeu la resta del curs no cau del cel: s'obté amb un procediment anomenat **completar quadrats**, que consisteix a fabricar artificialment el desenvolupament d'un binomi al quadrat per poder aïllar amb una arrel.
+
+::: {.callout-note}
+## Teorema (fórmula general de l'equació de segon grau)
+
+Les solucions reals de $ax^2 + bx + c = 0$, amb $a \neq 0$, són
+$$
+x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a},
+$$
+sempre que la quantitat subradical $b^2 - 4ac$ sigui major o igual que zero.
+:::
+
+**Demostració.** Partim de l'equació en forma general i, com $a \neq 0$, podem dividir entre $a$ els dos membres:
+$$
+ax^2 + bx + c = 0 \iff x^2 + \dfrac{b}{a}x + \dfrac{c}{a} = 0 \iff x^2 + \dfrac{b}{a}x = -\dfrac{c}{a}.
+$$
+
+Ara busquem convertir el primer membre en un quadrat perfecte. S'està recordant que
+$$
+\left(x + k\right)^2 = x^2 + 2kx + k^2,
+$$
+perquè $2k = \dfrac{b}{a}$ ha de ser $k = \dfrac{b}{2a}$. Sumem $k^2 = \dfrac{b^2}{4a^2}$ als dos membres, cosa lícita per la regla de la suma:
+$$
+x^2 + \dfrac{b}{a}x + \dfrac{b^2}{4a^2} = -\dfrac{c}{a} + \dfrac{b^2}{4a^2}.
+$$
+
+El primer membre ja és el quadrat d'un binomi, i el segon es redueix a comú denominador $4a^2$:
+$$
+\left(x + \dfrac{b}{2a}\right)^2 = \dfrac{b^2 - 4ac}{4a^2}.
+$$
+
+Prenent arrel quadrada en ambdós membres -i aquí apareix el doble signe- amb $2a > 0$ o $2a<0$ però el quadrat és $4a^2$:
+$$
+x + \dfrac{b}{2a} = \pm\,\dfrac{\sqrt{b^2 - 4ac}}{2a}.
+$$
+
+Finalment, es despulla $x$ restant $\dfrac{b}{2a}$ i se sumen les dues fraccions, que ja tenen el mateix denominador:
+$$
+x = -\dfrac{b}{2a} \pm \dfrac{\sqrt{b^2-4ac}}{2a} = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}. \qquad \blacksquare
+$$
+
+::: {.callout-tip}
+## Completar quadrats no és només un truc per a demostrar
+
+El mateix procediment serveix per a escriure qualsevol trinomi de segon grau en la forma $a(x-p)^2 + q$, que és la **forma canònica**. En ella es llegeixen d'un cop d'ull el vèrtex de la paràbola, $(p, q)$, i el seu eix de simetria, $x = p$. Tornaràs a trobar-te aquesta tècnica en estudiar funcions quadràtiques i, més endavant, en la integració de funcions racionals.
+:::
+
+### Applet · Completar quadrats {.unnumbered}
+
+::: {#panel-completarCuadrado .applet-panel data-applet-eq="completarCuadrado"}
+:::
+
+## El discriminant i els tres casos
+
+En la fórmula general, tot depèn del signe del que hi ha dins de l'arrel.
+
+::: {.callout-note}
+## Definició i discussió
+
+S'anomena **discriminant** de l'equació $ax^2 + bx + c = 0$ al número
+$$
+\Delta = b^2 - 4ac.
+$$
+
+- Si $\Delta > 0$: l'equació té **dues solucions reals diferents**,
+  $x_1 = \dfrac{-b+\sqrt{\Delta}}{2a}$ i $x_2 = \dfrac{-b-\sqrt{\Delta}}{2a}$.
+- Si $\Delta = 0$: l'equació té **una solució doble real**, $x = -\dfrac{b}{2a}$.
+- Si $\Delta < 0$: l'equació **no té solucions reals**, $S = \varnothing$.
+:::
+
+El nom ho diu tot: el discriminant *discrimina*, permet decidir quantes solucions hi ha sense necessitat de calcular-les. En molts problemes això és l'única cosa que es pregunta.
+
+**Exemple 4.** $x^2 - 5x + 6 = 0$. Aquí $\Delta = 25 - 24 = 1 > 0$, després hi ha dues solucions:
+$$
+x = \dfrac{5 \pm 1}{2} \Longrightarrow x_1 = 3, \quad x_2 = 2.
+$$
+
+**Exemple 5.** $x^2 - 4x + 4 = 0$. Ara $\Delta = 16 - 16 = 0$, després hi ha una solució doble $x = \dfrac{4}{2} = 2$. Coherent amb què $x^2-4x+4 = (x-2)^2$.
+
+**Exemple 6.** $x^2 + x + 1 = 0$. Aquí $\Delta = 1 - 4 = -3 < 0$: no hi ha solucions reals.
+
+**Exemple 7 (arrels irracionals).** $x^2 - 2x - 1 = 0$ té $\Delta = 4 + 4 = 8$, i
+$$
+x = \dfrac{2 \pm \sqrt{8}}{2} = \dfrac{2 \pm 2\sqrt{2}}{2} = 1 \pm \sqrt{2}.
+$$
+Convé simplificar el radical abans de dividir; les solucions són $1+\sqrt2 \approx 2{,}414$ i $1-\sqrt2 \approx -0{,}414$.
+
+**Exemple 8 (amb coeficients decimals).** $0{,}5x^2 - x - 1{,}5 = 0$. Multiplicant tot per $2$ s'obté l'equació equivalent $x^2 - 2x - 3 = 0$, amb $\Delta = 4 + 12 = 16$ i solucions $x = \dfrac{2\pm4}{2}$, és a dir $3$ i $-1$. Suprimiu decimals i denominats abans d'aplicar la fórmula estalvia moltíssims errors.
+
+::: {.callout-warning}
+## Errors de signe al discriminant
+
+Si $b$ o $c$ són negatius, sempre substitueixen entre parèntesis. A $2x^2 - 7x - 4 = 0$ és $\Delta = (-7)^2 - 4\cdot2\cdot(-4) = 49 + 32 = 81$, i no $49 - 32$. I recorda que $-b$ amb $b = -7$ val $+7$.
+:::
+
+### Applet · Discriminant i nombre de solucions {.unnumbered}
+
+::: {#panel-discriminante .applet-panel data-applet-eq="discriminante"}
+:::
+
+## Interpretació gràfica: la paràbola
+
+Tota la discussió anterior es veu d'un sol cop si es dibuixa la funció associada.
+
+::: {.callout-note}
+## Arrels i talls amb l'eix OX
+
+Resol $ax^2 + bx + c = 0$ equival a cercar els punts on la paràbola $y = ax^2+bx+c$ talla a l'eix d'abscises, perquè els punts de l'eix OX són exactament els que tenen $y = 0$.
+
+- $\Delta > 0$: la paràbola curta a l'eix OX en **dos** punts.
+- $\Delta = 0$: la paràbola és **tangent** a l'eix OX: ho toca en un únic punt, que és el seu vèrtex.
+- $\Delta < 0$: la paràbola **no curta** a l'eix OX; queda sencera per damunt (si $a>0$) o per sota (si $a<0$).
+:::
+
+::: {.callout-note}
+## Elements de la paràbola $y = ax^2 + bx + c$
+
+- **Obre cap amunt** si $a > 0$ (el vèrtex és un mínim) i **cap avall** si $a < 0$ (el vèrtex és un màxim). Com més gran és $|a|$, més estreta és.
+- **Vegeu **: $V\left(-\dfrac{b}{2a},\; c - \dfrac{b^2}{4a}\right)$. La seva abscisa s'obté també com el punt mitjà de les dues arrels.
+- **Eix de simetria**: la recta vertical $x = -\dfrac{b}{2a}$.
+- **Tall amb l'eix OY**: el punt $(0, c)$, perquè $y(0) = c$.
+:::
+
+L'abscisa del vèrtex surt directament de la fórmula general: les dues arrels són $\dfrac{-b}{2a}$ més i menys la mateixa quantitat, així que estan col·locades simètricament respecte de $x = -\dfrac{b}{2a}$. Aquesta propietat té una conseqüència pràctica molt útil: **si coneixes una arrel i el vèrtex, l'altra arrel surt sense resoldre res**, per simetria.
+
+**Exemple 9.** Per a $y = x^2 - 2x - 3$: com $a = 1 > 0$, obre cap amunt; el vèrtex està a $x_V = \dfrac{2}{2} = 1$, amb $y_V = 1 - 2 - 3 = -4$, és a dir $V(1,-4)$; l'eix de simetria és $x = 1$; talla a l'eix OY a $(0,-3)$; i com $\Delta = 4+12 = 16 > 0$, talla a l'eix OX a $x = 3$ i $x = -1$, que són simètrics respecte de $x=1$.
+
+### Applet · Els coeficients a, b i c en la paràbola {.unnumbered}
+
+::: {#panel-parabolaABC .applet-panel data-applet-eq="parabolaABC"}
+:::
+
+## Relacions de Cardano-Vieta
+
+Els coeficients d'una equació i les seves solucions estan lligats per dues igualtats senzilles i sorprenentment potents.
+
+::: {.callout-note}
+## Suma i producte de les arrels
+
+Si $x_1$ i $x_2$ són les solucions de $ax^2+bx+c=0$ (amb $\Delta \geq 0$), llavors
+$$
+S = x_1 + x_2 = -\dfrac{b}{a}, \qquad P = x_1 \cdot x_2 = \dfrac{c}{a}.
+$$
+:::
+
+**Demostració.** Sumant les dues expressions de la fórmula general, les arrels es cancel·len:
+$$
+x_1 + x_2 = \dfrac{-b+\sqrt{\Delta}}{2a} + \dfrac{-b-\sqrt{\Delta}}{2a} = \dfrac{-2b}{2a} = -\dfrac{b}{a}.
+$$
+Multiplicant-les, apareix una suma per diferència:
+$$
+x_1 \cdot x_2 = \dfrac{(-b)^2 - \left(\sqrt{\Delta}\right)^2}{4a^2} = \dfrac{b^2 - (b^2-4ac)}{4a^2} = \dfrac{4ac}{4a^2} = \dfrac{c}{a}. \qquad \blacksquare
+$$
+
+::: {.callout-note}
+## Reconstrucció de l'equació a partir de les seves arrels
+
+Si es coneixen la suma $S$ i el producte $P$ de dos nombres, l'equació mònica que els té per solucions és
+$$
+x^2 - Sx + P = 0,
+$$
+i qualsevol altra equació amb aquestes mateixes solucions s'obté multiplicant-la per un número $a \neq 0$.
+:::
+
+**Exemple 10.** Escriu una equació de segon grau les solucions del qual siguin $5$ i $-2$.
+
+$S = 5 + (-2) = 3$ i $P = 5\cdot(-2) = -10$, després l'equació és $x^2 - 3x - 10 = 0$. Si es vol amb coeficient principal $2$, n'hi ha prou multiplicar: $2x^2 - 6x - 20 = 0$.
+
+**Exemple 11 (ús com a control).** Heu resolt $2x^2 - 7x + 3 = 0$ i obtindreu $x_1 = 3$ i $x_2 = \frac12$. Comprovació instantània: $S = 3 + \frac12 = \frac72 = -\frac{b}{a} = \frac{7}{2}$ ✓ i $P = 3 \cdot \frac12 = \frac32 = \frac{c}{a} = \frac32$ ✓.
+
+**Exemple 12 (sense resoldre).** Sabent que una de les solucions de $x^2 - 9x + 20 = 0$ és $4$, trobareu l'altra. Com $P = 20$, l'altra val $20/4 = 5$; i en efecte $4 + 5 = 9 = S$.
+
+::: {.callout-tip}
+## Dos noms per a fórmules
+
+Aquestes relacions apareixen en l'obra del francès François Viète a finals del segle XVI i es generalitzen a equacions de qualsevol grau en els treballs de l'italià Gerolamo Cardano, el tractat de 1545 va recollir a més els mètodes de resolució de la cúbica i la quàrtica. Per això es coneixen indistintament com fórmules de Vieta o de Cardano-Vieta. Viète va ser també qui va popularitzar l'ús de lletres per designar tant les incògnites com les dades conegudes, el pas que va convertir l'àlgebra retòrica dels segles anteriors en l'àlgebra simbòlica que manegen avui.
+:::
+
+### Applet · Suma i producte de les arrels {.unnumbered}
+
+::: {#panel-vieta .applet-panel data-applet-eq="vieta"}
+:::
+
+## Factorització d'un trinomi de segon grau
+
+Conèixer les arrels equival a conèixer la factorització, i això serà decisiu en simplificar fraccions algebraiques i en resoldre inequacions.
+
+::: {.callout-note}
+## Descomposició factorial
+
+Si $x_1$ i $x_2$ són les solucions de $ax^2+bx+c = 0$, llavors
+$$
+ax^2 + bx + c = a\,(x - x_1)(x - x_2).
+$$
+Si la solució és doble, $ax^2+bx+c = a\,(x-x_1)^2$. I si $\Delta < 0$ el trinomi **no es pot descompondre** en factors de primer grau amb coeficients reals: es diu que és irreductible.
+:::
+
+**Exemple 13.** $2x^2 - 10x + 12 = 0$ té solucions $2$ i $3$, després
+$$
+2x^2 - 10x + 12 = 2(x-2)(x-3).
+$$
+No oblideu el factor $a = 2$ davant: sense ell la igualtat seria falsa, com es veu donant a $x$ qualsevol valor.
+
+**Exemple 14.** $x^2 - 6x + 9 = (x-3)^2$, perquè l'arrel $3$ és doble.
+
+**Exemple 15.** $x^2 + x + 1$ té $\Delta = -3 < 0$: és irreductible sobre els reals i no admet descomposició.
+
+## Problemes amb equacions de segon grau
+
+El guió és el mateix de l'apartat anterior, amb un pas més al final: com sol haver-hi dues solucions matemàtiques, cal **decidir quines són vàlides en el context**.
+
+**Exemple 16 (geometria).** Un rectangle té $3$ cm més de base que d'alçada i la seva àrea és de $54$ cm². Troba les seves dimensions.
+
+Sigui $x$ l'alçada en cm; la base és $x+3$ i l'àrea,
+$$
+x(x+3) = 54 \iff x^2 + 3x - 54 = 0.
+$$
+Amb $\Delta = 9 + 216 = 225$ i $\sqrt{225} = 15$, surt $x = \dfrac{-3\pm15}{2}$, és a dir $x_1 = 6$ i $x_2 = -9$. La segona es descarta: una longitud no pot ser negativa. L'alçada mesura $6$ cm i la base $9$ cm, i en efecte $6 \cdot 9 = 54$.
+
+**Exemple 17 (números).** Troba dos nombres naturals consecutius el producte dels quals sigui $182$.
+
+Amb $x$ i $x+1$: $x^2 + x - 182 = 0$, $\Delta = 1 + 728 = 729$, $\sqrt{729} = 27$, després $x = \dfrac{-1\pm27}{2}$: $x_1 = 13$ i $x_2 = -14$. Com es demanen naturals, els nombres són $13$ i $14$.
+
+**Exemple 18 (economia).** Una empresa ven $q$ unitats i el seu benefici en euros és $B(q) = -q^2 + 120q - 3\,200$. Per a quines produccions el benefici és nul? I quin és el benefici màxim?
+
+Benefici nul: $-q^2+120q-3200 = 0 \iff q^2 - 120q + 3200 = 0$, amb $\Delta = 14\,400 - 12\,800 = 1\,600$ i $\sqrt{1600} = 40$; així $q = \dfrac{120\pm40}{2}$, o sigui $q_1 = 40$ i $q_2 = 80$. Entre aquestes dues produccions el benefici és positiu. Com $a = -1 < 0$, la paràbola obre cap avall i el màxim està en el vèrtex, $q_V = \dfrac{40+80}{2} = 60$, amb $B(60) = -3\,600 + 7\,200 - 3\,200 = 400$ €.
+
+**Exemple 19 (física aplicada).** Es llança un objecte cap amunt i la seva alçada en metres als $t$ segons és $h(t) = 20t - 5t^2$. Quan està a $15$ m d'alçada?
+
+$20t - 5t^2 = 15 \iff 5t^2 - 20t + 15 = 0 \iff t^2 - 4t + 3 = 0$, les solucions del qual són $t = 1$ i $t = 3$. **Les dues són vàlides**: l'objecte passa pels $15$ m en pujar (a $1$ s) i en baixar (a $3$ s). Aquest exemple mostra que descartar per sistema la segona solució és un error tan greu com acceptar una longitud negativa.
+
+::: {.callout-warning}
+## Descartar solucions requereix un motiu de l'enunciat
+
+Una solució només es rebutja si contradiu el context: longituds o preus negatius, nombre d'objectes fraccionari, edats impossibles. Mai es descarta «perquè són dos i només vull una». I sempre cal dir explícitament per què es descarta.
+:::
+
+## Practica amb els entrenadors
+
+Quan les solucions surten irracionals convé deixar-les en forma exacta i simplificada, no en decimals arrodonits. Repassa la simplificació de radicals, l'extracció de factors i la racionalització amb el [Entrenador de radicals](../../entrenador_radicales.html).
+
+## Errors freqüents
+
+- **Aplicar la fórmula sense ordenar l'equació.** Els coeficients només es llegeixen quan tot està igualat a zero i ordenat per graus.
+- **Perdre la solució $x=0$** en dividir entre $x$ en una equació incompleta $ax^2+bx=0$.
+- **Oblida el doble signe** en aïllar $x^2 = k$.
+- **Equivoca el signe $-4ac$** quan $a$ o $c$ són negatius.
+- **Divideix només una suma entre $2a$.** A $\dfrac{-b\pm\sqrt{\Delta}}{2a}$ el denominador afecta tota l'expressió de dalt; no es pot simplificar $\dfrac{2\pm2\sqrt2}{2}$ ratllant només un dels dosos.
+- **Dir que $\Delta<0$ significa que la solució és zero.** Significa que no hi ha cap solució real.
+- **Oblida el factor $a$ a la factorització** $a(x-x_1)(x-x_2)$.
+- **Confondre l'equació amb la funció.** $ax^2+bx+c=0$ és una equació amb dues solucions com a màxim; $y = ax^2+bx+c$ és una funció definida per a tot $x$. Les solucions de la primera són els talls de la gràfica de la segona amb l'eix OX.
+
+## Què has de saber fer
+
+1. Reconèixer una equació de segon grau, portar-la a la forma general i identificar $a$, $b$ i $c$ amb el seu signe.
+2. Resol les tres classes d'equacions incompletes pel mètode ràpid, sense perdre solucions.
+3. Reprodueix la deducció de la fórmula general completant quadrats.
+4. Calcular el discriminant, decidir quantes solucions hi ha i justificar la resposta.
+5. Aplicar la fórmula general amb soltesa, deixant les solucions irracionals simplificades.
+6. Relacionar $\Delta$, el signe de $a$, el vèrtex i l'eix de simetria amb la forma i la posició de la paràbola.
+7. Utilitzar les relacions de Cardano-Vieta per comprovar solucions, trobar una arrel coneguda l'altra i construir una equació a partir de les seves solucions.
+8. Factoritzar un trinomi de segon grau o justificar que és irreductible.
+9. Plantejar, resoldre i interpretar problemes quadràtics, decidint amb criteri quines solucions són vàlides.

@@ -1,0 +1,399 @@
+---
+title: "Tema 2.5 Arrels d'un polinomi. Propietats"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Polinomis i fraccions algebraiques"
+filename: 05-raices-propiedades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició d'arrel d'un polinomi, equivalència entre arrel, factor i tall amb l'eix X, nombre màxim d'arrels, teorema fonamental de l'àlgebra, criteri de l'arrel racional amb justificació, multiplicitat i el seu efecte en la gràfica, relacions de Cardano-Viète i reconstrucció d'un polinomi a partir de les seves arrels, amb applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, arrels, factorització, multiplicitat]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Què és una arrel
+
+::: {.callout-note}
+## Definició d'arrel o zero d'un polinomi
+
+Un nombre $\alpha$ és **arrel** (o **zero**) del polinomi $P(x)$ quan el seu valor numèric en aquest punt és zero:
+
+$$
+\alpha \text{ és arrel de } P(x) \iff P(\alpha) = 0 .
+$$
+:::
+
+Comprova si un nombre és arrel és, per tant, un simple càlcul de valor numèric. Per a $P(x) = x^3 - x^2 - 8x + 12$:
+
+$$
+P(2) = 8 - 4 - 16 + 12 = 0, \qquad P(1) = 1 - 1 - 8 + 12 = 4 \neq 0 .
+$$
+
+Així que $2$ és arrel de $P(x)$ i $1$ no ho és. Naturalment, si el polinomi és de grau alt convé usar la taula de Ruffini: la seva última casella és precisament $P(\alpha)$.
+
+::: {.callout-important}
+## Tres maneres de dir el mateix
+
+Per a un polinomi $P(x)$ i un nombre $\alpha$, aquestes tres afirmacions són equivalents:
+
+$$
+P(\alpha) = 0
+\quad\Longleftrightarrow\quad
+(x-\alpha) \text{ és factor de } P(x)
+\quad\Longleftrightarrow\quad
+\text{la gràfica de } y = P(x) \text{ tala o toca l'eix X en } x=\alpha .
+$$
+
+La primera equivalència és el teorema del factor. La segona és la definició mateixa de tall amb l'eix X: els punts de l'eix X són els que tenen $y=0$, i $y = P(\alpha)$.
+:::
+
+Aquesta triple lectura és la idea central de l'apartat: **buscar arrels, factoritzar i dibuixar talls amb l'eix X són tres versions del mateix problema**. Segons el que et convingui, saltes d'una a l'altra.
+
+**Exemple 1.** El polinomi $P(x) = x^3 - x^2 - 8x + 12$ s'anul·la a $x=2$ i a $x=-3$. S'està aplicant el Ruffini dues vegades s'obté
+
+$$
+P(x) = (x-2)^2 (x+3),
+$$
+
+i la seva gràfica toca l'eix X en $x=2$ i el travessa en $x=-3$. Més endavant veuràs per què aquesta diferència de comportament no és casual.
+
+## Quantes arrels poden tenir un polinomi
+
+::: {.callout-note}
+## Nombre màxim d'arrels
+
+Un polinomi de grau $n$ (no nul) té **com a màxim $n$ arrels reals diferents**.
+:::
+
+**Demostració.** Supó que $\alpha_1, \alpha_2, \ldots, \alpha_k$ són arrels diferents de $P(x)$. Pel teorema del factor, $x-\alpha_1$ divideix $P(x)$, de manera que $P(x) = (x-\alpha_1)C_1(x)$. S'està substituint $x=\alpha_2$:
+
+$$
+0 = P(\alpha_2) = (\alpha_2 - \alpha_1)\, C_1(\alpha_2),
+$$
+
+i com $\alpha_2 \neq \alpha_1$ el primer factor no és zero, després $C_1(\alpha_2)=0$ i per tant $x-\alpha_2$ divideix a $C_1(x)$. Repetint l'argument amb totes les arrels s'arriba a
+
+$$
+P(x) = (x-\alpha_1)(x-\alpha_2)\cdots(x-\alpha_k)\, C_k(x).
+$$
+
+El grau del membre de la dreta és almenys $k$, perquè el grau d'un producte és la suma dels graus. Com el grau de $P(x)$ és $n$, es conclou que $k \le n$. $\blacksquare$
+
+::: {.callout-caution}
+## Pensament crític: «com a màxim» no és «exactament»
+
+El teorema posa un sostre, no un sòl. Un polinomi de grau 4 pot tenir 4 arrels reals ($x^4-5x^2+4$), 2 ($x^4-1$), 1 o cap ($x^4+1$). El que **no** pot tenir és 5. I hi ha una excepció curiosa: el polinomi nul, $P(x)=0$, s'anul·la en tots els nombres, i per això se li deixa sense grau.
+:::
+
+::: {.callout-note}
+## Teorema fonamental de l'àlgebra (versió divulgativa)
+
+Si s'admeten els **nombres complexos**, tot polinomi de grau $n \ge 1$ té exactament $n$ arrels, comptant cada una tantes vegades com indiqui la seva multiplicitat. En conseqüència, tot polinomi es descompon en $n$ factors de grau 1 amb coeficients complexos.
+:::
+
+Aquest resultat, demostrat per **Gauss** a finals del segle XVIII, explica per què en el conjunt dels nombres reals els comptes «no quadran»: $x^2+4$ no té cap arrel real, però sí dues arrels complexes, $2i$ i $-2i$. En aquest curs treballem amb arrels reals, així que la frase que utilitzarà és la del sostre: **com a màxim tantes arrels com el grau**.
+
+## El criteri de l'arrel racional
+
+Cerca arrels provant nombres a l'atzar seria desesperant: hi ha infinits. Afortunadament, quan els coeficients són sencers, la llista de candidats racionals és **finita** i molt curta.
+
+::: {.callout-note}
+## Criteri de l'arrel racional
+
+Sigui $P(x) = a_n x^n + \cdots + a_1 x + a_0$ un polinomi amb **coeficients sencers** i $a_0 \neq 0$. Si la fracció irreductible $\dfrac{p}{q}$ és arrel de $P(x)$, llavors
+
+$$
+p \text{ divideix a } a_0 \qquad\text{i}\qquad q \text{ divideix a } a_n .
+$$
+
+En particular:
+
+- Les arrels **enteres** de $P(x)$ són divisors del terme independent $a_0$.
+- Si el coeficient principal és $a_n = \pm 1$, totes les arrels racionals són forçosament **enteres**.
+:::
+
+**Demostració.** Si $\dfrac{p}{q}$ (irreduïble) és arrel, llavors
+
+$$
+a_n \dfrac{p^n}{q^n} + a_{n-1}\dfrac{p^{n-1}}{q^{n-1}} + \cdots + a_1 \dfrac{p}{q} + a_0 = 0 .
+$$
+
+Multiplicant tot per $q^n$ s'obté una igualtat entre nombres sencers:
+
+$$
+a_n p^n + a_{n-1}p^{n-1}q + \cdots + a_1 p\, q^{n-1} + a_0 q^n = 0 .
+$$
+
+Ara es llegeix dues vegades aquesta igualtat:
+
+- Desplaçant l'últim terme, $a_0 q^n = -p\left(a_n p^{n-1} + \cdots + a_1 q^{n-1}\right)$. El membre dret és múltiple de $p$, de manera que $p$ divideix $a_0 q^n$; i com $p$ i $q$ no tenen factors comuns, $p$ divideix a $a_0$.
+- Desplaçant el primer, $a_n p^n = -q\left(a_{n-1}p^{n-1} + \cdots + a_0 q^{n-1}\right)$, que és múltiple de $q$; amb el mateix argument, $q$ divideix $a_n$. $\blacksquare$
+
+**Exemple 2.** Troba les arrels racionals de $P(x) = x^3 - 7x + 6$.
+
+Aquí $a_n = 1$ i $a_0 = 6$: els candidats són els divisors de 6 amb els dos signes, $\pm1, \pm2, \pm3, \pm6$. S'està provant: $P(1)=0$, $P(2)=0$, $P(-3)=0$. Ja són tres, i el grau és 3, així que no hi ha més:
+
+$$
+x^3 - 7x + 6 = (x-1)(x-2)(x+3).
+$$
+
+**Exemple 3.** Troba les arrels racionals de $P(x) = 2x^3 - 3x^2 - 11x + 6$.
+
+Ara $a_n = 2$ i $a_0 = 6$, de manera que $p \in \{1,2,3,6\}$ i $q \in \{1,2\}$. Els candidats són
+
+$$
+\pm 1,\; \pm 2,\; \pm 3,\; \pm 6,\; \pm\dfrac{1}{2},\; \pm\dfrac{3}{2} .
+$$
+
+S'està provant $x=-2$, $x=\dfrac{1}{2}$ i $x=3$, i amb elles
+
+$$
+2x^3 - 3x^2 - 11x + 6 = 2(x+2)\left(x-\dfrac{1}{2}\right)(x-3) = (x+2)(2x-1)(x-3).
+$$
+
+Fixa't en l'última escriptura: quan l'arrel és $\dfrac{p}{q}$, el factor sencer corresponent és $qx - p$.
+
+**Exemple 4.** El polinomi $P(x) = 7x^3 - 23x^2 + 2x + 6$ té candidats $\pm1, \pm2, \pm3, \pm6, \pm\frac{1}{7}, \pm\frac{2}{7}, \pm\frac{3}{7}, \pm\frac{6}{7}$, i **cap** l'anul·la: no té arrels racionals. Sí que té arrels reals (el seu gràfic talla l'eix X), però són irracionals i amb les eines del curs només es poden aproximar.
+
+::: {.callout-warning}
+## El criteri exigeix coeficients sencers
+
+Si el polinomi té coeficients fraccionaris, el criteri no s'aplica tal qual: cal treure primer factor comú el denominador. Per exemple, a $\dfrac{1}{2}x^2 - \dfrac{5}{2}x + 3 = \dfrac{1}{2}\left(x^2-5x+6\right)$ es busquen les arrels del parèntesi, que són $2$ i $3$.
+:::
+
+### Applet · Arrels sencers i divisors del terme independent {.unnumbered}
+
+Aquest applet construeix la llista de candidats sencers a partir dels divisors del terme independent i avalua el polinomi en cadascun d'ells.
+
+::: {#panel-raicesEnteras .applet-panel data-applet-pol="raicesEnteras"}
+:::
+
+Observa el cas en què el terme independent val 0: llavors $x=0$ ja és arrel, es treu factor comú $x$ i els candidats surten del següent coeficient no nul. Per què era necessari aquest arranjament? Perquè tots els números divideixen a 0 i la llista de candidats deixaria de ser finita.
+
+### Applet · Candidats p/q i coeficient principal {.unnumbered}
+
+Aquí es genera la llista completa de candidats racionals, creuant els divisors del terme independent amb els del coeficient principal.
+
+::: {#panel-raizRacionalPQ .applet-panel data-applet-pol="raizRacionalPQ"}
+:::
+
+Compara un polinomi amb $a_n=1$ i un altre amb $a_n=6$: en el primer només hi ha candidats sencers; en el segon la llista es multiplica. Prova també $x^3-2$: no té cap arrel racional, però $\sqrt[3]{2}$ és una arrel real perfectament legítima.
+
+## Multiplicitat d'una arrel
+
+::: {.callout-note}
+## Definició de multiplicitat
+
+L'arrel $\alpha$ de $P(x)$ té **multiplicitat $m$** quan $(x-\alpha)^m$ divideix $P(x)$ però $(x-\alpha)^{m+1}$ ja no. És a dir,
+
+$$
+P(x) = (x-\alpha)^m\, Q(x) \qquad \text{amb } Q(\alpha) \neq 0 .
+$$
+
+Si $m=1$ es diu que l'arrel és **simple**; si $m=2$, **doble**; si $m=3$, **triple**.
+:::
+
+En la pràctica, la multiplicitat és el nombre de vegades que Ruffini «funciona» seguides amb la mateixa arrel. A l'Exemple 1, $P(x) = (x-2)^2(x+3)$: l'arrel $2$ és doble i l'arrel $-3$ és simple.
+
+::: {.callout-important}
+## L'efecte de la multiplicitat en el gràfic
+
+- Si la multiplicitat és **impar**, el gràfic **travessa** l'eix X en aquesta arrel: el polinomi canvia de signe.
+- Si la multiplicitat és **parell**, el gràfic **rebota**: toca l'eix i torna al mateix costat, sense canviar de signe.
+:::
+
+**Justificació.** Prop de l'arrel s'escriu $P(x) = (x-\alpha)^m Q(x)$ amb $Q(\alpha)\neq 0$. Si $x$ està prou a prop de $\alpha$, el factor $Q(x)$ manté el signe de $Q(\alpha)$, de manera que el signe de $P(x)$ el decideix $(x-\alpha)^m$. I una potència $(x-\alpha)^m$ canvia de signe en passar per $\alpha$ només si $m$ és senar; si $m$ és parell sempre és positiva (o nul·la al punt), així que el signe de $P$ no canvia. $\blacksquare$
+
+**Exemple 5.** Compara les tres gràfiques de $y=x$, $y=x^2$ i $y=x^3$ a l'origen: la primera creua, la segona rebota, la tercera torna a creuar però «bugada». Les tres tenen la mateixa única arrel, $x=0$, amb multiplicitats 1, 2 i 3.
+
+**Exemple 6.** El polinomi $P(x) = x^2(x-2)^2$ és de grau 4 i només té dues arrels diferents, $0$ i $2$, ambdues dobles. Com $2+2=4$, no hi ha cap altra arrel, i com les dues multiplicitats són parells, $P(x) \ge 0$ per a tot $x$: el gràfic mai baix de l'eix X.
+
+### Applet · Multiplicitat i forma de la gràfica {.unnumbered}
+
+L'applet factoritza el polinomi, indica la multiplicitat de cada arrel i dibuixa la corba amb les arrels marcades, distingint els talls dels rebots.
+
+::: {#panel-multiplicidadGrafica .applet-panel data-applet-pol="multiplicidadGrafica"}
+:::
+
+Prova a comparar $(x-1)^2(x+2)$ amb $(x-1)^3(x+2)$: el punt $x=1$ passa de rebot a tall només per canviar la paritat de l'exponent. I observa quan la suma de les multiplicitats coincideix amb el grau: és el senyal que el polinomi es descompon per complet en factors de grau 1.
+
+## Arrels sencers, racionals, irracionals i cap
+
+Convé tenir clar el mapa de possibilitats, perquè les tècniques del curs només aconsegueixen una part d'ell.
+
+| Tipus d'arrel | Exemple | Com es troba |
+|---|---|---|
+| Entera | $x^2-5x+6$ té $2$ i $3$ | Divisors del terme independent |
+| Racional no sencera | $2x-1$ té $\dfrac{1}{2}$ | Candidats $\dfrac{p}{q}$ |
+| Irracional | $x^2-2$ té $\pm\sqrt{2}$ | Fórmula de l'equació de segon grau |
+| Cap real | $x^2+4$, $x^4+1$ | Es comprova que el discriminant és negatiu |
+
+**Exemple 7.** Descompó $P(x) = x^4-2x^3-x^2+4x-2$ tant com puguis dins dels nombres reals.
+
+Amb Ruffini s'obté $P(x) = (x-1)^2\left(x^2-2\right)$. El factor $x^2-2$ no té arrels racionals, però sí reals: resolent $x^2-2=0$ surten $\pm\sqrt{2}$, de manera que en els reals la descomposició completa és
+
+$$
+P(x) = (x-1)^2\left(x-\sqrt{2}\right)\left(x+\sqrt{2}\right).
+$$
+
+**Exemple 8.** En canvi, $Q(x) = (x-1)^2\left(x^2+1\right)$ ja no es pot descompondre més amb coeficients reals: $x^2+1$ no s'anul·la mai, perquè $x^2 \ge 0$ implica $x^2+1 \ge 1$.
+
+::: {.callout-warning}
+## Que Ruffini es detingui no significa que no hi hagi arrels
+
+Ruffini amb candidats racionals només detecta arrels racionals. Quan el procés es para, cal mirar el factor que queda: si és de grau 2, es resol amb la fórmula habitual i poden aparèixer arrels irracionals o cap real.
+:::
+
+::: {.callout-tip}
+## Un factor de grau 2 sense arrels reals és irreducible
+
+Un polinomi de segon grau amb discriminant $b^2-4ac<0$ no es pot factoritzar en els reals. Per tant, en la factorització real de qualsevol polinomi poden aparèixer dos tipus de peces: factors de grau 1 i factors de grau 2 irreductibles.
+:::
+
+## Relacions de Cardano-Viète
+
+Els coeficients d'un polinomi guarden informació sobre les seves arrels fins i tot abans de calcular-les.
+
+::: {.callout-note}
+## Suma i producte de les arrels
+
+Si $P(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_0$ té les arrels $x_1, x_2, \ldots, x_n$ (comptades amb la seva multiplicitat i admetent les complexes), llavors
+
+$$
+x_1 + x_2 + \cdots + x_n = -\dfrac{a_{n-1}}{a_n},
+\qquad
+x_1 \cdot x_2 \cdots x_n = (-1)^n \dfrac{a_0}{a_n}.
+$$
+:::
+
+**Justificació.** Pel teorema fonamental de l'àlgebra es pot escriure
+
+$$
+P(x) = a_n (x-x_1)(x-x_2)\cdots(x-x_n).
+$$
+
+En desenvolupar el producte, el coeficient de $x^{n-1}$ resulta ser $-a_n\left(x_1+\cdots+x_n\right)$, perquè cada terme de grau $n-1$ s'obté prenent $x$ de tots els parèntesis menys un. Igualant amb $a_{n-1}$ s'obté la primera fórmula. Per a la segona només cal fer $x=0$: d'una banda $P(0)=a_0$, i de l'altra $a_n(-x_1)(-x_2)\cdots(-x_n) = a_n(-1)^n x_1\cdots x_n$. $\blacksquare$
+
+**Exemple 9.** A $x^2-5x+6$: la suma de les arrels és $-\dfrac{-5}{1}=5$ i el producte és $(-1)^2\dfrac{6}{1}=6$. Cercant dos nombres que sumin 5 i multipliquin 6 s'arriba en un segon a $2$ i $3$, sense usar la fórmula general.
+
+**Exemple 10.** A $2x^3-3x^2-11x+6$, les arrels del qual són $-2$, $\dfrac{1}{2}$ i $3$:
+
+$$
+-2 + \dfrac{1}{2} + 3 = \dfrac{3}{2} = -\dfrac{-3}{2}, \qquad
+(-2)\cdot\dfrac{1}{2}\cdot 3 = -3 = (-1)^3\dfrac{6}{2}.
+$$
+
+Les dues relacions es compleixen, la qual cosa confirma que les arrels oposades són correctes i que no falta cap.
+
+::: {.callout-tip}
+## Utilitzeu-les com a control d'error
+
+Si has factoritzat un polinomi i la suma o el producte de les teves arrels no coincideix amb el que anuncien els coeficients, hi ha un error segur: o una arrel mal calculada, o una que se t'ha escapat, o una multiplicitat mal comptada.
+:::
+
+### Applet · Cardano-Viète numèric {.unnumbered}
+
+L'applet calcula la suma i el producte de les arrels de dues maneres —a partir de les arrels i a partir dels coeficients— i les compara.
+
+::: {#panel-vieteNumerico .applet-panel data-applet-pol="vieteNumerico"}
+:::
+
+Prova amb $x^2+x+1$, que no té arrels reals: les relacions continuen valent, perquè s'apliquen també a les dues arrels complexes conjugades d'aquest factor. És una bona pista que el teorema fonamental de l'àlgebra no és un adorn teòric.
+
+## Reconstruir un polinomi a partir de les arrels
+
+El procés també funciona a l'inrevés. Si coneixes les arrels i les seves multiplicitats, pots escriure el polinomi.
+
+::: {.callout-note}
+## Polinomi amb arrels donades
+
+El polinomi de grau mínim amb arrels $\alpha_1, \ldots, \alpha_k$ i multiplicitats $m_1, \ldots, m_k$ és
+
+$$
+P(x) = k_0 \left(x-\alpha_1\right)^{m_1} \cdots \left(x-\alpha_k\right)^{m_k},
+$$
+
+on $k_0 \neq 0$ és qualsevol constant. El seu grau és $m_1 + \cdots + m_k$.
+:::
+
+La constant $k_0$ no es pot determinar només amb les arrels: hi ha infinits polinomis amb els mateixos zeros i tots són múltiples uns dels altres. Per fixar-la cal una dada més, per exemple el valor del polinomi en un punt que no sigui arrel.
+
+**Exemple 11.** Escriu un polinomi de grau 3 amb arrel doble a $x=1$ i arrel simple a $x=-2$.
+
+$$
+P(x) = (x-1)^2(x+2) = x^3 - 3x + 2 .
+$$
+
+Si a més s'exigeix $P(0)=4$, com el valor obtingut és $P(0)=2$, cal multiplicar per 2: $P(x)=2\left(x^3-3x+2\right)$.
+
+**Exemple 12.** Escriu un polinomi amb **coeficients sencers** les arrels del qual siguin $\dfrac{1}{2}$ (doble) i $-3$.
+
+Prenent $k_0 = 4$ es netegen els denominadors:
+
+$$
+P(x) = 4\left(x-\dfrac{1}{2}\right)^2 (x+3) = (2x-1)^2(x+3) = 4x^3 + 8x^2 - 11x + 3 .
+$$
+
+Comprova el criteri de l'arrel racional: aquí $a_n=4$ i $a_0=3$, i en efecte $\dfrac{1}{2}$ compleix que $1$ divideix $3$ i $2$ divideix a $4$.
+
+### Applet · Constructor de polinomis a partir d'arrels {.unnumbered}
+
+Escriu les arrels que vulgueu, amb repeticions per a les multiplicitats, trieu la constant i l'applet retorna la forma factoritzada, la desenvolupada i la gràfica.
+
+::: {#panel-constructorRaices .applet-panel data-applet-pol="constructorRaices"}
+:::
+
+Canvia només la constant $k_0$ i observa que la corba s'estira o es reflecteix, però els punts de tall amb l'eix X no es mouen. Repeti una arrel tres vegades i mira què li passa a la gràfica en aquest punt.
+
+## Nota històrica: la fórmula que no existeix
+
+Per a les equacions de segon grau hi ha fórmula des de l'antiguitat; els mètodes de **al-Juarismi** al segle IX ja la contenen en llenguatge geomètric. A la Itàlia del Renaixement es va donar el salt següent: **Tartaglia** va trobar un procediment per a les cúbiques i **Cardà** el va publicar en 1545 juntament amb la solució de les de quart grau. La notació amb lletres que avui usem, i les relacions entre coeficients i arrels d'aquest apartat, es deuen en bona mesura a **Viète**, a finals del segle XVI.
+
+Amb dos casos resolts, la comunitat matemàtica esperava que el cinquè grau caigués aviat. No va caure. **Ruffini** va publicar un intent de demostració que no era possible, i el 1824 **Abel**, mort amb només 26 anys, va demostrar definitivament que **no existeix cap fórmula general amb radicals que resolgui l'equació de cinquè grau**. Poc després **Galois**, també mort molt jove, va explicar *per què*: va associar a cada equació un grup de simetries de les seves arrels, i va demostrar que la solubilitat per radicals depèn de l'estructura d'aquest grup. D'aquí va néixer la teoria de grups, avui imprescindible en criptografia i en física.
+
+::: {.callout-caution}
+## Pensament crític: no existeix fórmula, però sí solucions
+
+El resultat d'Abel no diu que les equacions de grau 5 no tinguin solucions: el teorema fonamental de l'àlgebra garanteix que les tenen. Diu que no es poden escriure amb una fórmula tancada feta de sumes, productes i radicals. En la pràctica es calculen per mètodes aproximats, i això basta per a qualsevol aplicació real. És un bon exemple que en matemàtiques «impossible» significa sempre «impossible amb aquestes eines», i convé llegir l'enunciat complet abans de treure conclusions.
+:::
+
+::: {.callout-tip}
+## Practica amb els entrenadors
+
+- [Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html): busca arrels, factoriza i comprova al moment.
+- [Entrenador de radicals](../../entrenador_radicales.html): útil quan apareixen arrels irracionals del tipus $\pm\sqrt{2}$.
+:::
+
+## Errors freqüents
+
+1. **Confondre arrel amb factor.** Si l'arrel és $\alpha$, el factor és $x-\alpha$: per a l'arrel $-3$ el factor és $x+3$, no $x-3$.
+2. **Oblidar els candidats negatius.** Els divisors del terme independent cal provar-los amb els dos signes.
+3. **Cerca només candidats sencers quan el coeficient principal no és $\pm1$.** A $2x^3-3x^2-11x+6$ se us escaparia l'arrel $\dfrac{1}{2}$.
+4. **Aplicar el criteri de l'arrel racional a polinomis amb coeficients fraccionaris.** Primer cal treure factor comú el denominador.
+5. **Comptar malament les multiplicitats.** A $(x-1)^2(x+2)$ hi ha dues arrels diferents però tres arrels comptades amb multiplicitat, tantes com el grau.
+6. **Creure que tota arrel és racional.** $x^2-2$ té dues arrels reals i cap és una fracció.
+7. **Dir que un polinomi sense arrels racionals no té arrels.** Pot tenir-les irracionals, i en els complexos sempre les té.
+8. **Equivocar el signe del producte de les arrels.** El factor $(-1)^n$ depèn del grau: per a grau senar el producte és $-\dfrac{a_0}{a_n}$.
+9. **Pensar que les arrels determinen un únic polinomi.** Determinen una família: qualsevol múltiple per una constant no nul·la té exactament les mateixes arrels.
+
+## Què has de saber fer
+
+- Comprova si un nombre és arrel d'un polinomi, per substitució directa o amb l'última casella de Ruffini.
+- Passar amb soltesa entre les tres lectures d'una arrel: valor que anul·la, factor de grau 1 i tall amb l'eix X.
+- Justifica per què un polinomi de grau $n$ no pot tenir més de $n$ arrels reals diferents.
+- Enunciar el teorema fonamental de l'àlgebra en la seva versió divulgativa i explicar per què hi ha polinomis sense arrels reals.
+- Escriure la llista completa de candidats arran racional d'un polinomi amb coeficients sencers i justificar el criteri.
+- Trobar totes les arrels racionals d'un polinomi i escriure la seva factorització, inclòs el cas de factors del tipus $qx-p$.
+- Determinar la multiplicitat d'una arrel i predir si el gràfic curt o rebota en aquest punt.
+- Distingir arrels senceres, racionals, irracionals i l'absència d'arrels reals, i saber quina eina usar en cada cas.
+- Usa les relacions de Cardano-Viète per a comprovar una factorització i per a trobar arrels senzilles de memòria.
+- Construir un polinomi amb arrels i multiplicitats donades, ajustant la constant per complir una condició addicional o per obtenir coeficients sencers.

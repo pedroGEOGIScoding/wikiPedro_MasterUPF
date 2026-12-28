@@ -1,0 +1,153 @@
+---
+title: "Tema 2.2 Taules de doble entrada"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 2 de 8)"
+filename: 02-tablas-doble-entrada
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Construcció de taules de doble entrada. Freqüències absolutes i relatives conjuntes, totals marginals, comprovació de N i lectura pedagògica de la informació conjunta."
+categories: [estadística, estadística bidimensional, taula de doble entrada, freqüències conjuntes, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Del llistat desordenat a la taula
+
+Quan treballem amb **pocs individus** n'hi ha prou amb llistar els parells $(x_i, y_i)$. Quan la mostra és gran o hi ha valors repetits, aquesta llista es fa il·legible i convé ordenar-la en una **taula de doble entrada** (també anomenada taula de contingència o taula bidimensional de freqüències).
+
+La idea és senzilla: en el marge esquerre es col·loquen els valors diferents de $Y$, al marge superior els valors diferents de $X$, i a l'interior s'anoten **quants individus** presenten cada combinació.
+
+::: {.callout-important}
+## Regla d'or per a llegir una taula de doble entrada
+
+- El **interior** descriu la relació conjunta entre $X$ i $Y$.
+- El **marge inferior** només descriu $X$.
+- El **marge dret** només descriu $Y$.
+- La **esquina inferior dreta** sempre és $N$, el total.
+:::
+
+## Freqüència absoluta conjunta
+
+Siguin $x_1, x_2, \ldots, x_k$ els valors diferents de $X$ i $y_1, y_2, \ldots, y_p$ els valors diferents de $Y$. S'anomena **freqüència absoluta conjunta** de $(x_j, y_i)$ al nombre d'individus que alhora presenten $X = x_j$ i $Y = y_i$. Es denota
+
+$$
+n_{ij} = \#\bigl\{k \in \{1,\ldots,N\} : x_k = x_j \text{ i } y_k = y_i\bigr\}.
+$$
+
+Les seves propietats bàsiques són:
+
+- $n_{ij} \ge 0$ per a tot parell.
+- $\displaystyle\sum_{i=1}^{p}\sum_{j=1}^{k} n_{ij} = N$.
+
+## Totals marginals
+
+Sumant cada fila o cada columna de l'interior obtenim els **totals marginals**:
+
+- Total de la fila $i$ (nombre d'individus amb $Y = y_i$):
+
+$$
+f_{i\bullet} = \sum_{j=1}^{k} n_{ij}.
+$$
+
+- Total de la columna $j$ (nombre d'individus amb $X = x_j$):
+
+$$
+f_{\bullet j} = \sum_{i=1}^{p} n_{ij}.
+$$
+
+Els totals marginals són les **distribucions marginals** de $Y$ i de $X$ respectivament. Si sumem tots els totals de fila (o tots els de columna) obtenim $N$:
+
+$$
+\sum_{i=1}^{p} f_{i\bullet} = \sum_{j=1}^{k} f_{\bullet j} = N.
+$$
+
+::: {.callout-tip}
+## Comprovació ràpida
+
+Cada vegada que omplis una taula de doble entrada, comprova que la suma dels totals de fila coincideix amb la suma dels totals de columna. Aquest número ha de ser $N$. Si no coincideix, hi ha un error de recompte.
+:::
+
+## Freqüència relativa conjunta
+
+La freqüència absoluta $n_{ij}$ es converteix en relativa (o proporció) dividint per $N$:
+
+$$
+h_{ij} = \dfrac{n_{ij}}{N}.
+$$
+
+Les seves propietats són:
+
+- $0 \le h_{ij} \le 1$.
+- $\displaystyle\sum_{i,j} h_{ij} = 1$.
+
+Multiplicant per $100$ obtenim percentatges. Els percentatges són còmodes per comparar taules de mides molt diferents.
+
+## Exemple guiat: hores d'estudi i nota
+
+Prenem $50$ estudiants que van declarar les hores setmanals dedicades a l'estudi (agrupades en $2$, $4$ i $6$ hores) i la nota obtinguda (en trams $4$, $6$, $8$ i $10$). La taula observada és:
+
+| Nota \\ Hores | 2 | 4 | 6 |
+|---|---|---|---|
+| 4 | 6 | 2 | 0 |
+| 6 | 5 | 6 | 3 |
+| 8 | 2 | 7 | 6 |
+| 10 | 1 | 3 | 9 |
+
+Els totals marginals resulten:
+
+- Files ($Y$): $8, 14, 15, 13$ (amb nota $4, 6, 8, 10$ respectivament).
+- Columnes ($X$): $14, 18, 18$ (amb estudi $2, 4, 6$ respectivament).
+- Total: $N = 50$.
+
+Podem calcular per exemple la freqüència relativa conjunta de «estudia $6$ hores i treu $10$»:
+
+$$
+h_{4,3} = \dfrac{n_{4,3}}{N} = \dfrac{9}{50} = 0{,}18 = 18\ \%.
+$$
+
+Aquest número diu que el $18\ \%$ de la mostra estudia molt **i** treu la nota màxima.
+
+::: {.callout-note}
+## Files o columnes, quin va primer?
+
+En aquest curs convenim que el primer subíndex de $n_{ij}$ és la **fila** (valor de $Y$) i el segon la **columna** (valor de $X$). És un conveni: només importa mantenir-lo.
+:::
+
+### Applet · Taula de doble entrada {.unnumbered}
+
+::: {#panel-tabla2d .applet-panel data-applet-est2="tabla2d"}
+:::
+
+## Com es veu una relació a la taula
+
+En una **taula de doble entrada** també es percep (encara que de manera menys visual que en el núvol) si hi ha relació entre $X$ i $Y$:
+
+- Si els individus es concentren a la **diagonal principal** (poc estudi i nota baixa, molt estudi i nota alta), hi ha **relació positiva**.
+- Si es concentren a la **diagonal secundària**, la relació és **negativa**.
+- Si es reparteixen proporcionalment entre totes les caselles, amb prou feines hi ha dependència.
+
+## Errors freqüents en construir la taula
+
+En preparar una taula de doble entrada solen aparèixer aquestes fallades, que convé evitar:
+
+- Confondre el paper de $X$ i $Y$ i col·locar les dades a l'inrevés. Abans de comptar, cal decidir quina variable va en files i quin en columnes.
+- Oblida els zeros: si una casella no té cap individu, cal escriure $0$; no deixar-la en blanc.
+- Sumar malament els totals marginals. Un desquadre entre la suma de files i de columnes sempre és un error de recompte.
+- No comprova que $\sum n_{ij} = N$.
+
+## Repàs ràpid
+
+- Una taula de doble entrada organitza els parells $(x_i, y_i)$ per caselles.
+- La **freqüència absoluta conjunta** $n_{ij}$ compta quants individus hi ha a cada casella.
+- Els **totals marginals** $f_{i\bullet}$ i $f_{\bullet j}$ són les distribucions marginals de $Y$ i de $X$.
+- La **freqüència relativa conjunta** és $h_{ij} = n_{ij}/N$; les sumes totals valen $1$.
+- Abans de calcular mitges o covariances, sempre es comprova que la taula suma $N$.

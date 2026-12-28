@@ -1,0 +1,577 @@
+---
+title: "Tema 4.8 Probabilitat condicional: la fórmula, les taules i la regla del producte"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 08-1-probabilidad-condicional
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què significa condicionar un succés a un altre, la versió de Laplace i la fórmula general de la probabilitat condicionada, el mètode de les taules de contingència i la regla del producte que per fi justifica els arbres ponderats, amb exemples resolts pas a pas i applets manipulables."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Fins ara totes les vostres probabilitats es calculaven «des de zero», sense més informació que la que donava l'enunciat: una urna amb tantes boles, un dau de sis cares, una baralla de quaranta cartes. Però en la vida real gairebé mai es parteix de zero.
+
+- El metge no calcula la probabilitat que tinguis una malaltia: la calcula **sabent que la vostra anàlisi ha donat positiu**.
+- L'asseguradora no cobra el mateix a tots els conductors: ajusta el preu **sabent la teva edat i l'historial**.
+- El meteoròleg no diu «plou el 15% dels dies de l'any»: diu quina probabilitat de pluja hi ha **sabent** la pressió, la humitat i la temperatura d'avui.
+
+En els tres casos ocorre el mateix: **apareix informació nova i les probabilitats canvien**. Formalitzar aquest canvi és l'objecte d'aquest apartat, i és, sense exageració, el concepte més rendible de tot el tema: d'ell sortiran la regla del producte, la independència, el teorema de la probabilitat total i el teorema de Bayes.
+
+::: {.callout-important}
+## Per què aquest apartat és l'eix del tema
+
+Tot el que heu fet fins ara (Laplace, propietats, regla de la suma) es referia a **un** experiment vist de cop. La probabilitat condicionada us permet raonar **per etapes**: primer sé una cosa, després actualitzo. Els quatre apartats que queden del tema són conseqüències d'aquesta única idea.
+:::
+
+## Definició i notació
+
+La probabilitat d'un esdeveniment $B$ **quan se sap que heu tingut lloc** un altre esdeveniment $A$ s'anomena **probabilitat condicionada**. S'escriu $P(B\mid A)$ i es llegeix «probabilitat de $B$ condicionada a $A$», o «probabilitat de $B$ donada $A$».
+
+::: {.callout-note}
+## Definició: probabilitat condicionada (versió del Laplace)
+
+Quan es calculen probabilitats condicionades mitjançant la regla de Laplace cal tenir en compte que el **espai mostral nou** $E'$ coincideix amb l'esdeveniment $A$. D'aquí surt directament:
+
+$$
+P(B\mid A) = \frac{n(A\cap B)}{n(A)} = \frac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)}
+$$
+
+És a dir: **casos favorables a $B$ dins de $A$**, dividits per **els casos de $A$**.
+:::
+
+Llegeix una altra vegada la fórmula i fixi't en el que ha desaparegut: el cardinal de $E$. Tot el que queda fora de $A$ **deixa d'existir**. Aquesta és la imatge mental que has d'instal·lar d'una vegada:
+
+::: {.callout-tip}
+## La frase per a la pissarra
+
+**Condicionar no és multiplicar ni dividir per un nombre màgic: és canviar d'univers.** El succés al qual condiciones es converteix en el teu nou espai mostral, i dins d'ell tornes a comptar com sempre.
+:::
+
+Convé ordenar la notació des del principi, perquè el 90% dels errors d'aquest apartat són errors de lectura, no de càlcul:
+
+| Escriptura | Es llegeix | El que **ja sabeu** | El que **preguntes** |
+|---|---|---|---|
+| $P(B)$ | probabilitat de $B$ | res | si ocorre $B$ |
+| $P(B\mid A)$ | probabilitat de $B$ dau $A$ | que ha ocorregut $A$ | si ocorre $B$ |
+| $P(A\mid B)$ | probabilitat de $A$ dau $B$ | que ha ocorregut $B$ | si ocorre $A$ |
+| $P(A\cap B)$ | probabilitat de $A$ i $B$ | res | si ocorren **els dos** |
+
+: Com es llegeix cadascuna de les quatre expressions
+
+::: {.callout-warning}
+## Regla d'or de la notació
+
+**Darrere de la barra va la dada que ja tens.** Abans d'escriure res, pregúntate: «què em diu l'enunciat que ja ha passat?». Això va a la dreta del $\mid$. Si us acostumeu a fer-ho, no tornaràs a confondre $P(A\mid B)$ amb $P(B\mid A)$, i ja veuràs en el fitxer següent que aquesta confusió és capaç de condemnar a un innocent.
+:::
+
+Un detall de vocabulari: la notació amb barra vertical, $P(B\mid A)$, és la que usarem sempre aquí, però en molts llibres trobaràs la barra inclinada, $P(B/A)$. Signifiquen exactament el mateix. La barra vertical es prefereix perquè la inclinada es confon visualment amb una divisió, i condicionar **no** és dividir l'esdeveniment.
+
+### Applet · Què significa condicionar {.unnumbered}
+
+Tria un espai mostral, marca l'esdeveniment al qual condiciones i observa com l'univers s'encongeix: les caselles de fora s'apaguen i el denominador canvia.
+
+::: {#panel-condicional .applet-panel data-applet-est4="condicional"}
+:::
+
+## La fórmula general
+
+La versió de Laplace de la probabilitat condicionada només val quan tots els successos elementals són equiprobables, perquè compta casos. Lliberarem d'aquesta condició amb un truc purament algebraic: dividir numerador i denominador entre el cardinal de $E$.
+
+$$
+P(B\mid A) = \frac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)}
+= \frac{\operatorname{card}(A\cap B)/\operatorname{card}(E)}{\operatorname{card}(A)/\operatorname{card}(E)}
+$$
+
+Però cadascun d'aquests dos quocients és, per Laplace, una probabilitat. I així obtenim la fórmula vàlida **sempre**, hi hagi o no equiprobabilitat:
+
+::: {.callout-note}
+## Definició general de probabilitat condicionada
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)} \qquad \text{amb } P(A) > 0
+$$
+
+i, simètricament,
+
+$$
+P(A\mid B) = \frac{P(A\cap B)}{P(B)} \qquad \text{amb } P(B) > 0
+$$
+:::
+
+Fixa't en el que acabem de guanyar. La primera versió necessitava poder comptar casos igualment probables; aquesta segona només necessitarà **probabilitats**, vengen d'on vinguin: de Laplace, d'una freqüència relativa observada o d'una dada que dóna l'enunciat.
+
+::: {.callout-caution}
+## Observació important sobre el denominador
+
+Condicionar a un esdeveniment de probabilitat zero **no té sentit**, igual que no té sentit preguntar «sabent que ha ocorregut alguna cosa impossible». Per això la definició exigeix $P(A)>0$. No és un tecnicisme per adornar: si en un exercici t'hi surt un denominador nul, és que has plantejat malament el condicionament.
+:::
+
+Abans dels exemples, tres propietats que es dedueixen de la definició i que convé tenir localitzades, perquè diuen una cosa molt tranquil·litzadora: **una vegada fixat el condicionant, la probabilitat condicionada es comporta com una probabilitat normal**.
+
+$$
+P(\varnothing \mid A) = 0, \qquad P(E \mid A) = 1, \qquad P(A\mid A) = 1
+$$
+
+$$
+P(\overline{B}\mid A) = 1 - P(B\mid A)
+$$
+
+$$
+P(B_1 \cup B_2 \mid A) = P(B_1\mid A) + P(B_2 \mid A) - P(B_1\cap B_2\mid A)
+$$
+
+::: {.callout-tip}
+## El que diuen aquestes tres propietats
+
+Que dins del nou univers $A$ **tot funciona igual**: hi ha un esdeveniment segur (que ara és $A$ mateix), un esdeveniment impossible, un contrari que resta d'1 i una regla de la suma idèntica a la qual ja coneixes. Condicionar no trenca les regles del joc: només canvia el tauler. Això també significa que l'estratègia del «almenys» continua sent vàlida: $P(\text{almenys un}\mid A) = 1 - P(\text{cap}\mid A)$.
+:::
+
+### La classe de 22 estudiants
+
+**Enunciat.** En una classe de 22 estudiants, 7 són aficionats al bàsquet, 12 al futbol i 6 a tots dos esports. Si es tria un estudiant a l'atzar, calcula la probabilitat que:
+
+a) sigui aficionat al futbol, sabent que també ho és al bàsquet;
+b) sigui aficionat al futbol, sabent que **no** ho és al bàsquet.
+
+::: {.callout-warning}
+## L'ambigüitat que bloqueja a mitja classe
+
+La convenció matemàtica és que **els 7 aficionats al bàsquet inclouen els 6 que ho són a tots dos esports**. Molts alumnes, en canvi, llegeixen «7 només de bàsquet». Si ho interpreten així, sumen $7+12+6=25>22$ i es bloquegen sense entendre per què. Quan un enunciat diu «7 són aficionats al bàsquet», està descrivint el succés complet $A$, no la part exclusiva $A - B$. La taula de contingència dissol l'ambigüitat en deu segons.
+:::
+
+**Pas 1. Defineixo els esdeveniments amb lletres.**
+
+$$
+A = \text{«ser aficionat al bàsquet»}, \qquad \overline{A} = \text{«no ser aficionat al bàsquet»}
+$$
+
+$$
+B = \text{«ser aficionat al futbol»}
+$$
+
+**Pas 2. Comprovo que l'experiment és regular.** Tots els estudiants tenen la mateixa probabilitat de ser triats, així que puc usar Laplace i comptar persones.
+
+**Pas 3. Pas previ obligatori: la taula de contingència.** Abans de calcular res, ordeno els 22 estudiants.
+
+| | Futbol sí | Futbol no | Total |
+|---|---|---|---|
+| **Bàsquet sí ($A$)** | 6 | 1 | 7 |
+| **Bàsquet no ($\overline{A}$)** | 6 | 9 | 15 |
+| **Total** | 12 | 10 | 22 |
+
+: Taula de contingència de la classe de 22 estudiants
+
+Les cel·les que no donava l'enunciat s'obtenen **per diferències**, i en aquest ordre: $7-6=1$, $12-6=6$, $22-7=15$, $15-6=9$. Amb la taula davant, l'enunciat deixa de ser ambigu i els dos apartats es llegeixen directament.
+
+**Pas 4. Apartat a).** Condicionar a $A$ significa **mira només la primera fila**, el total de la qual és 7:
+
+$$
+P(B\mid A) = \frac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)} = \frac{6}{7} \approx 0{,}857
+$$
+
+**Pas 5. Apartat b).** Condicionar a $\overline{A}$ significa **mira només la segona fila**, el total de la qual és 15:
+
+$$
+P(B\mid \overline{A}) = \frac{\operatorname{card}(\overline{A}\cap B)}{\operatorname{card}(\overline{A})} = \frac{6}{15} = \frac{2}{5} = 0{,}4
+$$
+
+**Pas 6. Comparació dels tres valors.** Aquí està l'interessant de l'exercici:
+
+$$
+P(B) = \frac{12}{22} \approx 0{,}545
+$$
+
+$$
+P(B\mid A) = \frac{6}{7} \approx 0{,}857 \quad \text{(sube)}
+$$
+
+$$
+P(B\mid \overline{A}) = \frac{6}{15} = 0{,}400 \quad \text{(baixa)}
+$$
+
+Saber que a algú li agrada el bàsquet **augmenta** la probabilitat que li agradi el futbol; saber que no li agrada **la redueix**. Com la informació modifica el resultat, els esdeveniments són **dependents**.
+
+**Pas 7. Comprovació formal de la dependència.**
+
+$$
+P(A)\cdot P(B) = \frac{7}{22}\cdot\frac{12}{22} \approx 0{,}174
+\qquad \text{enfront de} \qquad
+P(A\cap B) = \frac{6}{22} \approx 0{,}273
+$$
+
+No coincideixen, després els successos són dependents. Aquesta comprovació és el criteri que sistematitzarem en l'arxiu següent.
+
+**Comentari final.** Observa l'estructura del resultat: $P(B\mid A)$ i $P(B\mid \overline{A})$ queden **una a cada costat** de $P(B)$, i $P(B)$ és exactament la mitjana ponderada de les dues, amb pesos $\tfrac{7}{22}$ i $\tfrac{15}{22}$:
+
+$$
+\frac{7}{22}\cdot\frac{6}{7} + \frac{15}{22}\cdot\frac{6}{15} = \frac{6}{22} + \frac{6}{22} = \frac{12}{22} = P(B) \ \checkmark
+$$
+
+Això no és casualitat ni és un truc: és el **teorema de la probabilitat total**, que veuràs formalitzat en l'apartat següent del tema. Ja ho estàs usant.
+
+### Applet · La classe de 22 estudiants {.unnumbered}
+
+Canvia les tres dades de l'enunciat (aficionats a cada esport i a tots dos) i observa dues coses: quan la taula es torna impossible perquè una cel·la sortiria negativa, i com $P(B\mid A)$ i $P(B\mid\overline{A})$ se situen sempre als dos costats de $P(B)$.
+
+::: {#panel-clase22 .applet-panel data-applet-est4="clase22"}
+:::
+
+### Amb probabilitats en lloc de recomptes
+
+**Enunciat.** En un estudi sobre malalties cardíaques s'ha establert que la probabilitat de patir hipertensió arterial és $0{,}2$ i la de patir ambdues malalties és $0{,}05$. Triada una persona a l'atzar, quina és la probabilitat que pateixi alguna malaltia cardíaca sabent que té problemes d'hipertensió?
+
+**Pas 1. Successos.**
+
+$$
+A = \text{«Atura la hipertensió»}, \qquad B = \text{«pènyer malaltia cardíaca»}
+$$
+
+**Pas 2. Tradueixo les dades.** La probabilitat de patir hipertensió és $P(A)$; «la de patir ambdues malalties» és la de la **intersecció**:
+
+$$
+P(A) = 0{,}2, \qquad P(A\cap B) = 0{,}05
+$$
+
+**Pas 3. Identifico què em demanen.** «Que pateix una malaltia cardíaca **sabent que** té hipertensió»: el que ja sé va darrere de la barra, així que em demanen $P(B\mid A)$.
+
+**Pas 4. Aplico la fórmula general.**
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)} = \frac{0{,}05}{0{,}2} = 0{,}25 = 25\ \%
+$$
+
+**Comentari final.** Fixa't en què aquí **no hi havia res a comptar**: no sabem quantes persones van participar en l'estudi, ni quantes eren hipertenses. Només teníem dues probabilitats, i la fórmula general ha funcionat igual. Aquest és precisament el motiu d'haver passat de la versió de Laplace a la versió general. Un control mental ràpid per a no equivocar-se de fórmula: el resultat, $0{,}25$, ha de ser **major o igual** que $P(A\cap B) = 0{,}05$, perquè en condicionar hem reduït l'univers i la mateixa quantitat es reparteix entre menys casos. Si en dividir us surt un número **menor** que la intersecció, heu posat la fracció del revés.
+
+::: {.callout-caution}
+## Trampa numèrica clàssica
+
+Una probabilitat condicionada **mai** pot ser més gran que 1. Si t'hi surt $1{,}4$, no has descobert res nou: has dividit pel nombre equivocat, gairebé segur perquè has posat en el denominador la probabilitat de la intersecció en lloc de la del condicionant. Recorda que sempre $A\cap B \subseteq A$, i per tant $P(A\cap B)\le P(A)$: el numerador d'una condicionada mai no supera el seu denominador.
+:::
+
+### Applet · La fórmula general amb probabilitats {.unnumbered}
+
+Introdueix $P(A)$, $P(B)$ i $P(A\cap B)$ (accepta decimals amb coma, fraccions i percentatges) i l'applet calcula les dues condicionades, avisant si les dades són incompatibles entre si.
+
+::: {#panel-cond-prob .applet-panel data-applet-est4="condProb"}
+:::
+
+## Taules de contingència
+
+Hi ha un mètode molt eficaç per a calcular probabilitats condicionades i probabilitats d'esdeveniments compostos: organitzar les dades en una taula de doble entrada anomenada **taula de contingència**. No és una tècnica menor ni un dibuix auxiliar; en els problemes de dues característiques és, amb diferència, el camí més ràpid i el que menys errors produeix.
+
+::: {.callout-note}
+## El procediment, en cinc passos
+
+1. **Organitzar** les dades en una taula de doble entrada amb les dues variables (una en files, una altra en columnes).
+2. **Completar** les cel·les que faltin, de manera que les sumes de files i columnes donin els totals corresponents.
+3. **Comprova** que l'experiment és regular, per a poder utilitzar Laplace.
+4. **Defineix ** els esdeveniments amb lletres.
+5. **Extreu** de la taula les dades necessàries.
+:::
+
+I aquí està el truc que converteix la taula en una màquina de condicionar:
+
+::: {.callout-tip}
+## Condicionar és triar una fila o una columna
+
+**Condicionar és triar una fila o una columna i usar el seu total com a nou denominador.** Si condiciones a «nen», el teu món és la columna «Nens» i el denominador és el seu total. Si condiciones a «ulls blaus», el teu món és la fila «Ulls blaus» i el denominador és el total d'aquesta fila. El gran total de la taula només s'usa per a les probabilitats **no** condicionades.
+:::
+
+Val la pena deixar per escrit la correspondència completa entre el que demana l'enunciat i el que cal mirar en la taula, perquè és literalment tot el que necessites:
+
+| El que demana l'enunciat | Numerador | Denominador |
+|---|---|---|
+| $P(A)$ | total de la fila o columna de $A$ | gran total |
+| $P(A\cap B)$ | cel·la de l'encreuament de $A$ i $B$ | gran total |
+| $P(B\mid A)$ | cel·la de l'encreuament de $A$ i $B$ | total de $A$ |
+| $P(A\mid B)$ | cel·la de l'encreuament de $A$ i $B$ | total de $B$ |
+
+: Què mirar en la taula segons el que es pregunti
+
+Observa la fila tercera i la quarta: **el numerador és el mateix**. Les dues condicionades comparteixen la casella de l'encreuament i es diferencien només en el total pel qual divideixen. D'aquí sortirà, en l'arxiu següent, tot l'assumpte de l'asimetria del condicionament.
+
+### Applet · Laboratori de taules de contingència {.unnumbered}
+
+Canvia els quatre recomptes i observa com es mouen $P(A\mid B)$ i $P(B\mid A)$: gairebé mai coincideixen, i només ho fan quan els dos totals marginals són iguals.
+
+::: {#panel-contingencia-lab .applet-panel data-applet-est4="contingenciaLab"}
+:::
+
+### Naciments en un hospital
+
+**Enunciat.** En un hospital hi ha hagut 200 naixements. 105 són nens i, d'aquests, 21 tenen els ulls blaus. A més, 38 de les nenes nascudes tenen els ulls blaus. Elabora la taula de contingència i calcula algunes probabilitats.
+
+**Pas 1. Identifico les dues variables:** el sexe (nen / nena) i el color d'ulls (blaves / un altre color). Poso una en columnes i una altra en files.
+
+**Pas 2. Col·loco les dades que dóna l'enunciat:** el gran total (200), el total de nens (105), la cel·la nens amb ulls blaus (21) i la cel·la nenes amb ulls blaus (38).
+
+**Pas 3. Complet per diferències.** Aquest és el pas que cal fer amb ordre, escrivint la resta al costat de cada número:
+
+- $105 - 21 = 84$ nens d'un altre color d'ulls.
+- $200 - 105 = 95$ nenes en total.
+- $95 - 38 = 57$ nenes d'un altre color d'ulls.
+- $21 + 38 = 59$ nounats amb ulls blaus.
+- $200 - 59 = 141$ nounats d'un altre color d'ulls.
+
+| | Nens | Nenes | Total |
+|---|---|---|---|
+| **Ulls blaus** | 21 | 38 | 59 |
+| **Un altre color** | 84 | 57 | 141 |
+| **Total** | 105 | 95 | 200 |
+
+: Taula de contingència dels 200 naixements
+
+**Pas 4. Control de la taula.** Les dues files sumen $59+141=200$ i les dues columnes sumen $105+95=200$. Quadra, així que puc seguir.
+
+**Pas 5. Probabilitat simple** (denominador: el gran total):
+
+$$
+P(\text{no blaus}) = \frac{141}{200} = 0{,}705
+$$
+
+**Pas 6. Probabilitats condicionades.** Aquí hi ha la potència del mètode: n'hi ha prou amb mirar la fila o la columna correcta.
+
+$$
+P(\text{blaves}\mid \text{nen}) = \frac{21}{105} = 0{,}20
+$$
+
+$$
+P(\text{blaves}\mid \text{nena}) = \frac{38}{95} = 0{,}40
+$$
+
+$$
+P(\text{nena}\mid \text{blaves}) = \frac{38}{59} \approx 0{,}644
+$$
+
+**Comentari final.** Compara les dues últimes expressions amb moltíssima atenció, perquè tornaran diverses vegades en la resta del tema. **Tenen el mateix numerador, 38**, i no obstant això valen $0{,}40$ i $0{,}644$. L'única cosa que ha canviat és el total pel qual dividim: 95 nenes enfront de 59 nounats d'ulls blaus. Inverteix el condicionament **no** és una operació innocent.
+
+::: {.callout-important}
+## Una dada honesta sobre aquest exemple
+
+Aquests 200 naixements són **una mostra concreta d'un hospital concret**, no una llei de la naturalesa. Que aquí el 40% de les nenes tingui ulls blaus enfront del 20% dels nens és una característica d'aquestes dades. La probabilitat que calculem és la d'«elegir a l'atzar una d'aquestes 200 fitxes», no la d'un nounat qualsevol del món. Distingir entre la població de la qual parles i la mostra que tens davant és un hàbit de pensament crític que va molt més allà d'aquesta assignatura.
+:::
+
+### Applet · Naciments en un hospital {.unnumbered}
+
+Modifica les quatre dades de l'enunciat i comprova com s'omple la taula per diferències. Si alguna cel·la sortiria negativa, l'applet t'avisa: l'enunciat seria impossible.
+
+::: {#panel-hospital .applet-panel data-applet-est4="hospital"}
+:::
+
+### Ús de tecnologies
+
+**Enunciat.** S'ha preguntat a 43 nois i 57 noies sobre l'ús de noves tecnologies. Dels enquestats, 30 nois i 45 noies usen habitualment ordinador, i la resta usen tauletes. Calcula la probabilitat que, triat un jove a l'atzar:
+
+a) usi habitualment tauleta;
+b) sigui noia, sabent que usa tauleta;
+c) usi ordenador, sabent que és noi.
+
+**Pas 1. Successos.** Crido $D$ a l'esdeveniment «usa habitualment la tauleta». Els altres els nomenaré amb paraules perquè es llegeixi millor.
+
+**Pas 2. Taula.** El gran total és $43+57=100$ joves. Les cel·les de tauleta surten per diferència: $57-45=12$ noies i $43-30=13$ nois.
+
+| | Chicas | Chicos | Total |
+|---|---|---|---|
+| **Ordinador** | 45 | 30 | 75 |
+| **Tauleta** | 12 | 13 | 25 |
+| **Total** | 57 | 43 | 100 |
+
+: Taula de contingència de l'ús de tecnologies
+
+**Pas 3. Apartat a).** Probabilitat simple, denominador el gran total:
+
+$$
+P(D) = \frac{25}{100} = 0{,}25
+$$
+
+**Pas 4. Apartat b).** «Sabent que usa la tauleta»: el meu món és la **fila** «Tableta», amb total 25.
+
+$$
+P(\text{noia}\mid D) = \frac{12}{25} = 0{,}48
+$$
+
+**Pas 5. Apartat c).** «Sabent que és noi»: el meu món és la **columna** «Chicos», amb total 43.
+
+$$
+P(\text{ordinador}\mid \text{noi}) = \frac{30}{43} \approx 0{,}698
+$$
+
+**Comentari final.** Tres preguntes, tres denominadors diferents: 100, 25 i 43. Si en les tres haguessin dividit per 100 (l'error més freqüent de l'apartat), haurien obtingut $0{,}25$, $0{,}12$ i $0{,}30$, que **no responen a res del que es preguntava**. Abans d'escriure la fracció, dilo en veu alta: «el meu món és...». I observa també que l'apartat b) compara malament si no té cura: hi ha més noies que nois en l'enquesta, així que el $0{,}48$ no significa que les noies usin menys tauleta. De fet, $P(D\mid\text{noia}) = \tfrac{12}{57}\approx 0{,}211$ davant de $P(D\mid\text{noi}) = \tfrac{13}{43}\approx 0{,}302$: en proporció, els nois usen més tauleta. Una altra vegada l'asimetria.
+
+### Applet · Ús de tecnologies {.unnumbered}
+
+Introdueix el nombre de nois i noies i quants usen ordinador en cada grup. L'applet construeix la taula, calcula les sis condicionades possibles i et deixa comparar-les per files i per columnes.
+
+::: {#panel-tecnologias .applet-panel data-applet-est4="tecnologias"}
+:::
+
+## La regla del producte: per fi justifiquem els arbres
+
+Quan estudiasti els arbres ponderats acceptés una regla sense demostració: «al llarg d'un camí es multiplica». Ja podem justificar-la. N'hi ha prou amb **aïllar** $P(A\cap B)$ de la definició de probabilitat condicionada.
+
+Partim de
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)}
+$$
+
+i multipliquem els dos membres per $P(A)$:
+
+::: {.callout-note}
+## Regla del producte (o de la probabilitat composta)
+
+$$
+P(A\cap B) = P(A)\cdot P(B\mid A) = P(B)\cdot P(A\mid B)
+$$
+:::
+
+I aquesta expressió és **literalment la Regla 1 de l'arbre ponderat**. Quan multiplicava $\tfrac{2}{4}\cdot\tfrac{1}{3}$ en una urna sense devolució, estavas aplicant $P(A)\cdot P(B\mid A)$ sense saber-ho: el $\tfrac{1}{3}$ era una probabilitat condicionada.
+
+::: {.callout-tip}
+## El que acabes de guanyar
+
+L'arbre ponderat ha deixat de ser una recepta i s'ha convertit en un **teorema dibuixat**. Cada branca de la primera etapa és una probabilitat simple; cada branca posterior és una probabilitat **condicionada** a tot el que ha ocorregut abans en aquest camí; i cada full és la probabilitat d'una intersecció. Ara saps exactament què estàs escrivint en cada lloc.
+:::
+
+Observa a més que la regla del producte es pot llegir en **dues direccions**, i que les dues donen el mateix nombre:
+
+$$
+P(A)\cdot P(B\mid A) = P(A\cap B) = P(B)\cdot P(A\mid B)
+$$
+
+Aquesta doble lectura és la que permetrà, al final del tema, «donar-li la volta» a un arbre: és el germen del teorema de Bayes.
+
+### Generalització a tres successos
+
+Per a tres successos la generalització és la que convé demostrar en classe, perquè la demostració és d'una línia i usa només el que ja tenim:
+
+$$
+P(A\cap B\cap C) = P(A)\cdot P(B\mid A)\cdot P(C\mid A\cap B)
+$$
+
+**Demostració.** Apliquem la regla del producte al parell format per l'esdeveniment $A\cap B$ i l'esdeveniment $C$:
+
+$$
+P\bigl((A\cap B)\cap C\bigr) = P(A\cap B)\cdot P(C\mid A\cap B)
+$$
+
+i substituïm $P(A\cap B) = P(A)\cdot P(B\mid A)$:
+
+$$
+P(A\cap B\cap C) = P(A)\cdot P(B\mid A)\cdot P(C\mid A\cap B) \qquad \blacksquare
+$$
+
+El patró es prolonga totes les etapes que vulgueu: cada factor nou està condicionat a **tot l'anterior**.
+
+$$
+P(A_1\cap A_2\cap\cdots\cap A_n) = P(A_1)\cdot P(A_2\mid A_1)\cdot P(A_3\mid A_1\cap A_2)\cdots P(A_n\mid A_1\cap\cdots\cap A_{n-1})
+$$
+
+::: {.callout-caution}
+## Què NO diu la regla del producte
+
+**No** diu que $P(A\cap B) = P(A)\cdot P(B)$. Aquesta igualtat, sense la barra, només és certa en un cas particular (successos independents) que estudiarem en l'arxiu següent. Escriure-la sense comprovar-ho és l'error més car del tema: apareix en gairebé tots els exàmens corregits i converteix un problema ben plantejat en un resultat sense sentit.
+:::
+
+### Applet · La regla del producte {.unnumbered}
+
+Introdueix $P(A)$ i $P(B\mid A)$ i comprova que el producte coincideix amb la probabilitat de la intersecció; després inverteix l'ordre i comprova que $P(B)\cdot P(A\mid B)$ dóna el mateix.
+
+::: {#panel-regla-producto .applet-panel data-applet-est4="reglaProducto"}
+:::
+
+### Biblioteca
+
+**Enunciat.** En una biblioteca hi ha 14 dones i 10 homes. D'aquestes persones, 8 dones i 5 homes estan llegint. Triada una persona a l'atzar, calcula la probabilitat que sigui dona i estigui llegint.
+
+**Pas 1. Detecte l'estructura.** «Sea dona **i** esteu llegint» és una **intersecció**: em demanen $P(A\cap B)$. Toca la regla del producte.
+
+**Pas 2. Successos i dades.** Hi ha $14+10=24$ persones en total.
+
+$$
+A = \text{«ser dona»} \implies P(A) = \frac{14}{24} \approx 0{,}583
+$$
+
+$$
+B\mid A = \text{«llegir, sabent que és dona»} \implies P(B\mid A) = \frac{8}{14} \approx 0{,}571
+$$
+
+Fixa't en el denominador de la segona dada: **14, núm. 24**. En condicionar a «ser dona», el meu món són les 14 dones.
+
+**Pas 3. Aplico la regla del producte.**
+
+$$
+P(A\cap B) = P(A)\cdot P(B\mid A) = \frac{14}{24}\cdot\frac{8}{14} = \frac{8}{24} = \frac{1}{3} \approx 0{,}333
+$$
+
+**Comentari final.** Fixa't en com el 14 es cancel·la: el resultat és simplement «8 de 24», que és el que hauríem dit **comptant directament** les 8 dones que llegeixen entre les 24 persones. La regla del producte i el recompte directe són la mateixa cosa vista des de dos angles. La cancel·lació no és una coincidència d'aquest exercici: és la pròpia definició de condicionada llegida a l'inrevés.
+
+::: {.callout-note}
+## Llavors, per a què serveix la regla del producte?
+
+Si el recompte directe dóna el mateix, per què complicar-se? Perquè el recompte directe **només funciona quan teniu la taula completa davant**. Quan les dades vénen donats com a percentatges («el 60% són dones i d'elles el 57% llegeix»), no hi ha res a comptar i la regla del producte és l'únic camí. I en els problemes de diverses etapes (dues extraccions, tres factories) tampoc existeix una taula que emplenar.
+:::
+
+### Cafeteria
+
+**Enunciat.** En una cafeteria hi ha 12 homes i 10 dones. D'aquestes persones, 7 homes i 4 dones estan prenent cafè. Triada una persona a l'atzar, calcula la probabilitat que sigui dona i estigui prenent cafè.
+
+**Pas 1. Total de persones:** $12+10=22$.
+
+**Pas 2. Successos i dades.** Amb $A$ = «ser dona» i $B$ = «pren el cafè»:
+
+$$
+P(A) = \frac{10}{22} \approx 0{,}455, \qquad P(B\mid A) = \frac{4}{10} = 0{,}4
+$$
+
+**Pas 3. Regla del producte.**
+
+$$
+P(A\cap B) = \frac{10}{22}\cdot\frac{4}{10} = \frac{4}{22} = \frac{2}{11} \approx 0{,}182
+$$
+
+**Pas 4. Control per recompte directe.** Hi ha 4 dones prenent cafè de 22 persones: $\tfrac{4}{22}$ $\checkmark$.
+
+**Comentari final.** Val la pena aprofitar aquest exemple per a practicar la lectura de la taula completa, que aquí seria:
+
+| | Homes | Dones | Total |
+|---|---|---|---|
+| **Presa de cafè** | 7 | 4 | 11 |
+| **No pren cafè** | 5 | 6 | 11 |
+| **Total** | 12 | 10 | 22 |
+
+: Taula de contingència de la cafeteria
+
+Amb ella a la vista pots respondre a preguntes que l'enunciat no feia. Per exemple, «sabent que algú està prenent cafè, quina és la probabilitat que sigui dona?» és $P(A\mid B) = \tfrac{4}{11}\approx 0{,}364$, mentre que $P(B\mid A) = 0{,}4$. Una altra vegada dos nombres diferents amb el mateix numerador. I observa un detall curiós d'aquesta taula: la meitat exacta dels presents pren cafè, $P(B)=\tfrac{11}{22}=0{,}5$, mentre que entre les dones només ho fa el 40%. Prendre cafè i ser dona **no** són successos independents en aquesta cafeteria.
+
+### Applet · Biblioteca i cafeteria {.unnumbered}
+
+Canvia la composició del local i qui està fent l'activitat. L'applet mostra alhora la regla del producte, el recompte directe i la taula de contingència, perquè vegis que els tres camins porten al mateix nombre.
+
+::: {#panel-biblioteca .applet-panel data-applet-est4="biblioteca"}
+:::
+
+## Repàs ràpid
+
+- **Condicionar és canviar d'univers**: l'esdeveniment condicionant $A$ passa a ser el nou espai mostral $E'$, i tot el que queda fora deixa de comptar.
+- Versió del Laplace: $P(B\mid A) = \dfrac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)}$, vàlida només amb equiprobabilitat.
+- Versió general, vàlida sempre: $P(B\mid A) = \dfrac{P(A\cap B)}{P(A)}$ amb $P(A)>0$. Condicionar a un esdeveniment impossible no té sentit.
+- **Darrere de la barra va la dada que ja saps.** És la regla que evita gairebé tots els errors de l'apartat.
+- Fixat el condicionant, la probabilitat condicionada compleix les mateixes propietats que una probabilitat normal: contrari, regla de la suma, succés segur i succés impossible.
+- **Taula de contingència**: organitza, completa per diferències, comprova els totals, defineix els esdeveniments i extreu. Condicionar és triar una fila o una columna i usar **el seu** total com a denominador.
+- Les dues condicionades $P(A\mid B)$ i $P(B\mid A)$ comparteixen numerador (la cel·la de l'encreuament) i es diferencien en el denominador. Per això gairebé mai valen el mateix.
+- **Regla del producte**: $P(A\cap B) = P(A)\cdot P(B\mid A) = P(B)\cdot P(A\mid B)$. És la Regla 1 de l'arbre ponderat, ja demostrada, i s'estén a tantes etapes com vulguis condicionant a tot l'anterior.
+- Cura: $P(A\cap B) = P(A)\cdot P(B)$ **no** és la regla del producte, sinó un cas particular que cal justificar.
+
+En l'arxiu següent estudiarem justament aquest cas particular (la independència), resoldrem d'una vegada la confusió entre «independent» i «incompatible» i veurem fins a on pot arribar l'error d'invertir un condicionament.

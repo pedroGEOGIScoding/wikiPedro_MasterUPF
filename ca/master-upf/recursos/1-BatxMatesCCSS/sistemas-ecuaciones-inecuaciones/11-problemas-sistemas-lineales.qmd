@@ -1,0 +1,564 @@
+---
+title: "Tema 4.11 Problemes d'equacions lineals"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Sistemes d'equacions i inequacions"
+filename: 11-problemas-sistemas-lineales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Mètode complet de resolució de problemes mitjançant sistemes lineals, elecció i definició de les incògnites, diccionari de traducció del llenguatge corrent a l'algebraic, plantejament raonat i resolució pel mètode de Gauss, comprovació en l'enunciat i interpretació del resultat en el seu context, amb una bateria àmplia de problemes d'edats, mescles, preus i compres, xifres d'un nombre, mòbils i trajectes, oferta i demanda, repartiments i inversions contradictoris."
+categories: [sistemes d'equacions, 1 Batx, matemàtiques CCSS, problemes, modelització, mètode de Gauss, mescles, oferta i demanda]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La part difícil no són els comptes
+
+Ja saps resoldre un sistema $3\times3$ pel mètode de Gauss i discutir-lo comparant rangs. Això és la meitat del treball. L'altra meitat consisteix en **passar d'un text en castellà a un sistema d'equacions**.
+
+És una tasca diferent i cal entrenar-la a part. Un problema no es resol llegint-lo per damunt i buscant números que sumar: es resol decidint què es desconeix, posant-li nom i traduint cada frase de l'enunciat en una igualtat. Una vegada plantejat el sistema, la resta és rutina mecànica que ja dominen.
+
+I convé dir-ho amb claredat: **en un problema no importa tant arribar al número final com el procés seguit**. Un plantejament correcte amb un error aritmètic demostra que has entès la situació; un resultat encertat sense justificació, no.
+
+## El mètode de resolució de problemes
+
+::: {.callout-note}
+## Les quatre fases
+
+**1. Comprendre.** Llegeix l'enunciat sencer, sense pressa, almenys dues vegades. Identifica què es pregunta, quines dades hi ha i quines relacions s'estableixen entre ells. Si us ajuda, feu un esquema, una taula o un dibuix. No comencis a escriure equacions fins a tenir clara la situació.
+
+**2. Plantejar.** Trieu les incògnites i **defineix-les per escrit**, amb les seves unitats: «$x$ = número d'entrades normals venudes». Després tradueix cada condició de l'enunciat en una equació. En acabar, compte: has de tenir tantes equacions **independents** com incògnites per a esperar una solució única.
+
+**3. Resoldre.** Aplica el mètode de Gauss al sistema. Aquí no cal pensar, només calcular amb ordre.
+
+**4. Comprovar i interpretar.** Substitueix la solució en el **enunciat**, no només en les equacions: comprova que cada frase es compleix. I pregúntate si el resultat té sentit: pot haver-hi $-3$ persones?, poden vendre's $7{,}4$ entrades?, és raonable un preu de $0{,}02$ €? Acaba redactant la resposta amb paraules i unitats.
+:::
+
+::: {.callout-warning}
+## La comprovació es fa en l'enunciat
+
+Comprovar en les equacions que tu heu escrit només detecta errors de càlcul. Si us heu equivocat **en traduir**, el sistema serà coherent amb si mateix i la comprovació no dirà res. Torna al text original i verifica frase a frase: «la tercera rep tant com les altres dues juntes»: $600 = 400 + 200$, correcte.
+:::
+
+## Com triar les incògnites
+
+No hi ha una única elecció possible, però unes són molt més còmodes que unes altres. Aquestes orientacions ajuden:
+
+- **Crida incògnita al que es pregunta.** Si es demana « quants homes, dones i nens hi ha», les incògnites naturals són aquests tres números.
+- **Tria magnituds de la mateixa naturalesa.** Barrejar «quills de cafè» amb «preu del cafè» sol produir equacions no lineals; que les tres incògnites siguin quantitats del mateix tipus (totes quilos, totes euros, totes anys).
+- **Evita incògnites derivades.** Si $x$ és l'edat actual, l'edat dins de $5$ anys és $x+5$: cada incògnita innecessària exigeix una equació més.
+- **Usa unitats coherents.** Decideix una unitat i conviértelo tot abans de plantejar.
+
+## Diccionari de traducció
+
+Gairebé totes les frases dels enunciats d'aquest tema responen a un grapat de patrons. Convé tenir-los automatitzats.
+
+::: {.callout-note}
+## Del castellà a l'àlgebra
+
+| Es diu | S'escriu |
+|---|---|
+| la suma de $x$, $y$ i $z$ és $S$ | $x+y+z=S$ |
+| $x$ és el doble de $y$ | $x = 2y$ |
+| $x$ excedeix a $y$ en $k$ unitats | $x = y + k$ |
+| $x$ és tant com $y$ i $z$ junts | $x = y+z$ |
+| la mitjana de $x$ i $z$ és $y$ | $2y = x + z$ |
+| fa $t$ anys, $x$ era el doble que $y$ | $x - t = 2(y-t)$ |
+| dins de $t$ anys, $x$ serà $k$ vegades $y$ | $x + t = k(y+t)$ |
+| el $r$ per cent de $x$ | $\dfrac{r}{100}\,x$ |
+| número de tres xifres $x$, $y$, $z$ | $100x + 10y + z$ |
+| invertir l'ordre de les xifres | $100z + 10y + x$ |
+| temps emprat a velocitat $v$ a recórrer $x$ | $\dfrac{x}{v}$ |
+| cost total de $x$ unitats a $p$ euros | $p\,x$ |
+:::
+
+::: {.callout-caution}
+## Els dos errors clàssics de traducció
+
+**«$x$ és el doble de $y$» s'escriu $x = 2y$, no $2x = y$.** Comprova sempre amb un cas concret: si $y=3$ i $x$ és el doble, $x=6$; substituint, $6 = 2\cdot3$ és cert i $2\cdot6 = 3$ és fals.
+
+**«Fa dos anys» afecta a totes les edats, no sols a una.** Si avui tenen $x$ i $y$ anys, fa dos anys tenien $x-2$ i $y-2$. Escriure $x-2 = 2y$ en lloc de $x-2 = 2(y-2)$ és l'error més repetit dels problemes d'edats.
+:::
+
+### Applet · De l'enunciat al sistema {.unnumbered}
+
+L'applet proposa un problema contextualitzat d'un banc ampli (edats, mescles, compres, xifres, trajectes, mercats i inversions) i t'acompanya en les dues fases delicades. Primer escolliu i definiu les incògnites entre diverses opcions; després introduïu les equacions, una per línia, amb el format habitual (`x+y+z=200`, `x=3z`, `9x+6y+4z=1340`). L'applet comprova si el vostre sistema és equivalent al correcte, avisa de quina condició mancada o has traduït malament i, si el plantejament és vàlid, ho resol per Gauss amb tots els passos i la comprovació final.
+
+::: {#panel-problemas .applet-panel data-applet-sys="problemas"}
+:::
+
+Aprofita que podeu plantejar el mateix problema amb **incògnites diferents**: comprovareu que el sistema canvia completament i la solució no. També et serà útil escriure a propòsit una equació mal traduïda (per exemple, $2x = y$ on havia d'anar $x = 2y$) per veure com l'applet detecta la discrepància i quina solució absurda produeix.
+
+## Problemes d'edats
+
+**Problema 1.** Una mare té una edat igual al doble de la suma de les edats dels dos fills. L'edat del fill menor és la meitat de la del seu germà, i la suma de les edats dels dos nens i la de la mare és de $45$ anys. Quina edat té cadascun?
+
+**Plantejament.** Les tres quantitats desconegudes són les tres edats actuals:
+
+- $x$ = edad de la mare, en anys,
+- $y$ = edad del fill major, en anys,
+- $z$ = edad del fill menor, en anys.
+
+Traduïm frase a frase:
+
+- «la mare té el doble de la suma de les edats dels seus fills»: $x = 2(y+z)$, és a dir, $x - 2y - 2z = 0$;
+- «el menor té la meitat que el seu germà»: $z = \dfrac{y}{2}$, és a dir, $-y + 2z = 0$;
+- «la suma de les tres edats és $45$»: $x + y + z = 45$.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & - & 2y & - & 2z & = & 0 \\
+ & - & y & + & 2z & = & 0 \\
+x & + & y & + & z & = & 45
+\end{array}
+\right.
+$$
+
+**Resolució.** Amb $F_3 \to F_3 - F_1$ queda $3y + 3z = 45$, és a dir, $y + z = 15$. Juntament amb $-y + 2z = 0$, sumandeu: $3z = 15 \Rightarrow z = 5$. Llavors $y = 10$ i $x = 2(10+5) = 30$.
+
+**Comprovació en l'enunciat.** La mare té $30$ anys i els seus fills $10$ i $5$. La suma de les edats dels fills és $15$, i el seu doble és $30$: correcte. El menor, $5$, té la meitat que el més gran, $10$: correcte. Les tres edats sumen $30+10+5 = 45$: correcte.
+
+**Resposta.** La mare té $30$ anys; el fill gran, $10$, i el menor, $5$.
+
+**Problema 2.** En una reunió hi ha homes, dones i nens. Si hi hagués un nen més, hi hauria tants nens com homes i dones junts. Si hi hagués vuit dones més, el nombre de dones duplicaria a la suma d'homes i nens. I el triple del nombre d'homes més el nombre de dones és igual al nombre de nens més cinc. Quantes persones de cada classe hi ha?
+
+**Plantejament.** $x$ = número d'homes, $y$ = número de dones, $z$ = número de nens.
+
+- «si hi hagués un nen més, hi hauria tants nens com homes i dones junts»: $z + 1 = x + y$, és a dir, $x + y - z = 1$;
+- «si hi hagués vuit dones més, duplicarien a homes i nens junts»: $y + 8 = 2(x+z)$, és a dir, $-2x + y - 2z = -8$;
+- «el triple d'homes més les dones és igual als nens més cinc»: $3x + y = z + 5$, és a dir, $3x + y - z = 5$.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & - & z & = & 1 \\
+-2x & + & y & - & 2z & = & -8 \\
+3x & + & y & - & z & = & 5
+\end{array}
+\right.
+$$
+
+**Resolució per Gauss.** $F_2 \to F_2 + 2F_1$ dóna $3y - 4z = -6$. $F_3 \to F_3 - 3F_1$ dona $-2y + 2z = 2$, que se simplifica a $-y + z = 1$, és a dir, $y = z - 1$.
+
+S'està substituint a $3y - 4z = -6$: $3(z-1) - 4z = -6 \Rightarrow -z - 3 = -6 \Rightarrow z = 3$. Llavors $y = 2$ i, de la primera equació, $x = 1 - y + z = 1 - 2 + 3 = 2$.
+
+**Comprovació en l'enunciat.** Hi ha $2$ homes, $2$ dones i $3$ nens. Amb un nen més serien $4$, igual que $2+2$ adults: correcte. Amb vuit dones més serien $10$, el doble de $2+3=5$: correcte. El triple d'homes més dones és $6+2=8$, i els nens més cinc són $3+5=8$: correcte.
+
+**Resposta.** Assisteixen $2$ homes, $2$ dones i $3$ nens.
+
+::: {.callout-tip}
+## Comprova que la solució és «possible»
+
+Aquí les incògnites expliquen persones: han de sortir nombres **enters i no negatius**. Pregunta-te sempre, abans de resoldre, quins valors pot prendre cada incògnita: sencer, positiu, menor que un total, comprès entre $0$ i $9$ si és una xifra.
+:::
+
+## Problemes de mescles i de preus
+
+**Problema 3.** Un comerç prepara $100$ kg d'una barreja de tres cafès que costen $9$, $7$ i $5$ euros el quilo, respectivament, i vol vendre-la a $7{,}20$ euros el quilo. A més, la quantitat de cafè del primer tipus ha de ser igual a la suma de les quantitats dels altres dos. Quants quilos cal posar de cada classe?
+
+**Plantejament.** $x$, $y$, $z$ = kilos de cafè de la primera, segona i tercera classe.
+
+- «la mescla pesa $100$ kg»: $x + y + z = 100$;
+- «val $7{,}20$ €/kg», després el valor total és $100 \cdot 7{,}20 = 720$ euros, i aquest valor és la suma dels valors parcials: $9x + 7y + 5z = 720$;
+- «la primera classe és tant com les altres dues juntes»: $x = y + z$, és a dir, $x - y - z = 0$.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 100 \\
+9x & + & 7y & + & 5z & = & 720 \\
+x & - & y & - & z & = & 0
+\end{array}
+\right.
+$$
+
+**Resolució.** Sumant la primera i la tercera: $2x = 100 \Rightarrow x = 50$, i per tant $y + z = 50$. S'està portant $x=50$ a la segona: $450 + 7y + 5z = 720 \Rightarrow 7y + 5z = 270$. Com a $z = 50 - y$:
+$$
+7y + 5(50-y) = 270 \;\Longrightarrow\; 2y + 250 = 270 \;\Longrightarrow\; y = 10, \qquad z = 40 .
+$$
+
+**Comprovació en l'enunciat.** $50 + 10 + 40 = 100$ kg. Valor: $50\cdot9 + 10\cdot7 + 40\cdot5 = 450 + 70 + 200 = 720$ euros, que entre $100$ kg són $7{,}20$ €/kg. I $50 = 10 + 40$: correcte.
+
+**Resposta.** Cal barrejar $50$ kg de la primera classe, $10$ kg de la segona i $40$ kg de la tercera.
+
+::: {.callout-important}
+## L'equació del valor en una barreja
+
+En tot problema de barreja hi ha **dues equacions estructurals**: una de **quantitats** (els quilos, litres o unitats se sumen) i una altra de **valor** (preu per quantitat se suma). Mai se sumen els preus entre si: $9 + 7 + 5$ no significa res en aquest problema. El preu de la barreja és una **mitjana ponderada**, no una mitjana aritmètica, i per això es calcula dividint el valor total entre la quantitat total.
+:::
+
+**Problema 4.** En una papereria, dos quaderns, un bolígraf i tres carpetes costen $22$ euros; un quadern, tres bolígrafs i una carpeta costen $14$ euros; i tres quaderns, dos bolígrafs i dues carpetes costen $24$ euros. Quin és el preu de cada article?
+
+**Plantejament.** $x$, $y$, $z$ = precio en euros d'un quadern, d'un bolígraf i d'una carpeta.
+$$
+\left\{
+\begin{array}{rcrcrcr}
+2x & + & y & + & 3z & = & 22 \\
+x & + & 3y & + & z & = & 14 \\
+3x & + & 2y & + & 2z & = & 24
+\end{array}
+\right.
+$$
+
+**Resolució per Gauss.** Convé posar a dalt la segona equació, el coeficient de la qual en $x$ és $1$:
+$$
+\left(\begin{array}{rrr|r}
+1 & 3 & 1 & 14 \\
+2 & 1 & 3 & 22 \\
+3 & 2 & 2 & 24
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - 2F_1,\ \ F_3 \to F_3 - 3F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 3 & 1 & 14 \\
+0 & -5 & 1 & -6 \\
+0 & -7 & -1 & -18
+\end{array}\right)
+$$
+$$
+\xrightarrow{\ F_3 \to 5F_3 - 7F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 3 & 1 & 14 \\
+0 & -5 & 1 & -6 \\
+0 & 0 & -12 & -48
+\end{array}\right)
+$$
+De l'última fila, $z = 4$. De la segona, $-5y + 4 = -6 \Rightarrow y = 2$. De la primera, $x = 14 - 6 - 4 = 4$.
+
+**Comprovació en l'enunciat.** $2\cdot4 + 2 + 3\cdot4 = 8+2+12 = 22$ €; $4 + 6 + 4 = 14$ €; $12 + 4 + 8 = 24$ €. Tot correcte, i els tres preus són positius, com ha de ser.
+
+**Resposta.** El quadern costa $4$ euros; el bolígraf, $2$ euros, i la carpeta, $4$ euros.
+
+## Problemes de xifres
+
+Els problemes sobre les xifres d'un nombre tenen un patró fix que convé memoritzar: un nombre de tres xifres $x$, $y$, $z$ (centenes, desenes, unitats) **val** $100x + 10y + z$. Confondre el nombre amb la suma de les xifres és l'error central d'aquest tipus de problemes.
+
+**Problema 5.** Les tres xifres d'un nombre sumen $24$. Si a aquest número se li resta el que resulta d'invertir l'ordre de les seves xifres, s'obté $198$. La xifra de les desenes és la mitjana aritmètica de les altres dues. Troba el nombre.
+
+**Plantejament.** $x$ = cifra de les centenes, $y$ = cifra de les desenes, $z$ = cifra de les unitats, amb $x, y, z$ sencers entre $0$ i $9$ i $x \neq 0$.
+
+- «les xifres sumen $24$»: $x + y + z = 24$;
+- «el nombre menys l'invertit és $198$»:
+$$
+(100x + 10y + z) - (100z + 10y + x) = 198 \;\Longrightarrow\; 99x - 99z = 198 \;\Longrightarrow\; x - z = 2;
+$$
+- «la xifra de les desenes és la mitjana de les altres dues»: $y = \dfrac{x+z}{2}$, és a dir, $x - 2y + z = 0$.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 24 \\
+x &  &  & - & z & = & 2 \\
+x & - & 2y & + & z & = & 0
+\end{array}
+\right.
+$$
+
+**Resolució.** Restant la tercera de la primera: $3y = 24 \Rightarrow y = 8$. Llavors $x + z = 16$, i amb $x - z = 2$ s'obté $2x = 18 \Rightarrow x = 9$ i $z = 7$.
+
+**Comprovació en l'enunciat.** El nombre és $987$. Les xifres sumen $9+8+7=24$. L'invertit és $789$, i $987 - 789 = 198$. La mitjana de $9$ i $7$ és $8$, la xifra de les desenes. A més $x$, $y$, $z$ són xifres vàlides i $x\neq0$.
+
+**Resposta.** El nombre és $987$.
+
+::: {.callout-tip}
+## Per què sempre apareix un múltiple de $99$
+
+Restar un nombre de tres xifres i el seu invertit deixa $99(x-z)$: el terme de les desenes es cancel·la i les centenes i unitats intercanvien el seu paper. Per això aquest tipus de diferències són sempre múltiples de $99$: $198$, $297$, $396$, $594$... Si un enunciat et diu que la diferència és $200$, el problema no té solució amb xifres senceres, i convé detectar-lo abans de perdre deu minuts.
+:::
+
+## Problemes de mòbils i trajectes
+
+**Problema 6.** Un ciclista recorre un trajecte de $180$ km compost per un tram pla, un de pujada i un altre de baixada. Circula a $60$ km/h en el pla, a $40$ km/h en la pujada i a $80$ km/h en la baixada, i triga en total tres hores i mitja. El tram de pujada mesura el doble que el de baixada. Quant mesura cada tram?
+
+**Plantejament.** $x$, $y$, $z$ = longitud en quilòmetres del tram pla, del de pujada i del de baixada. Recorda que el temps emprat en un tram és $\dfrac{\text{distància}}{\text{velocitat}}$.
+
+- «el trajecte mesura $180$ km»: $x + y + z = 180$;
+- «tarda $3{,}5$ hores»: $\dfrac{x}{60} + \dfrac{y}{40} + \dfrac{z}{80} = 3{,}5$;
+- «la pujada és el doble que la baixada»: $y = 2z$, és a dir, $y - 2z = 0$.
+
+La segona equació té denominadors; el mínim comú múltiple de $60$, $40$ i $80$ és $240$, i multiplicant per ell:
+$$
+4x + 6y + 3z = 840 .
+$$
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 180 \\
+4x & + & 6y & + & 3z & = & 840 \\
+ &  & y & - & 2z & = & 0
+\end{array}
+\right.
+$$
+
+**Resolució.** $F_2 \to F_2 - 4F_1$ dóna $2y - z = 120$. Amb $y = 2z$: $4z - z = 120 \Rightarrow z = 40$, després $y = 80$ i $x = 180 - 80 - 40 = 60$.
+
+**Comprovació en l'enunciat.** Els trams mesuren $60 + 80 + 40 = 180$ km. Temps: $\dfrac{60}{60} = 1$ h, $\dfrac{80}{40} = 2$ h, $\dfrac{40}{80} = 0{,}5$ h; en total $3{,}5$ hores. I la pujada, $80$ km, és el doble de la baixada, $40$ km.
+
+**Resposta.** El tram pla mesura $60$ km; el de pujada, $80$ km, i el de baixada, $40$ km.
+
+::: {.callout-caution}
+## Suprimeix els denominadors abans d'esglaonar
+
+L'equació de temps gairebé sempre ve amb fraccions. Multiplicar-la pel mínim comú múltiple dels denominadors **abans** d'esglaonar no és un capritx: treballar amb $4x+6y+3z=840$ evita la meitat dels errors possibles.
+:::
+
+## Problemes d'oferta i demanda
+
+En economia, la **demanda** d'un bé sol modelitzar-se com una funció decreixent del seu preu (com més car, menys es compra) i la **oferta** com una funció creixent (com més car, més es produeix). Quan ambdues són lineals, determinar els seus coeficients a partir d'unes poques dades observades condueix a un sistema lineal.
+
+**Problema 7.** La quantitat demandada setmanalment d'un article ve donada per $D = a - b\,p$, i l'oferta per $S = c + 3p$, on $p$ és el preu en euros. Se sap que a un preu de $4$ euros es demanen $80$ unitats, que a un preu de $10$ euros es demanen $50$ unitats i que el preu d'equilibri, aquell per al qual oferta i demanda coincideixen, és de $6$ euros. Troba $a$, $b$ i $c$, i comprova l'equilibri.
+
+**Plantejament.** Aquí les incògnites **no** són quantitats de producte, sinó els **paràmetres del model**: $a$, $b$ i $c$. És un bon exemple que les incògnites són «el que no se sap», no necessàriament «el que es compra».
+
+- «a $4$ euros es demanen $80$ unitats»: $a - 4b = 80$;
+- «a $10$ euros es demanen $50$ unitats»: $a - 10b = 50$;
+- «a $6$ euros l'oferta iguala a la demanda»: $a - 6b = c + 3\cdot 6$, és a dir, $a - 6b - c = 18$.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+a & - & 4b &  &  & = & 80 \\
+a & - & 10b &  &  & = & 50 \\
+a & - & 6b & - & c & = & 18
+\end{array}
+\right.
+$$
+
+**Resolució.** $F_2 \to F_2 - F_1$ dóna $-6b = -30 \Rightarrow b = 5$, i llavors $a = 80 + 20 = 100$. En la tercera: $100 - 30 - c = 18 \Rightarrow c = 52$.
+
+**Comprovació i interpretació.** El model és $D = 100 - 5p$ i $S = 52 + 3p$. A $4$ euros: $D = 80$, correcte. A $10$ euros: $D = 50$, correcte. Equilibri:
+$$
+100 - 5p = 52 + 3p \;\Longrightarrow\; 48 = 8p \;\Longrightarrow\; p = 6 ,
+$$
+i la quantitat d'equilibri és $D(6) = S(6) = 70$ unitats.
+
+**Resposta.** $a = 100$, $b = 5$ i $c = 52$. En l'equilibri s'intercanvien $70$ unitats setmanals a $6$ euros cadascuna.
+
+::: {.callout-tip}
+## Què signifiquen els coeficients
+
+A $D = 100 - 5p$, el $100$ és la demanda «teòrica» a preu zero i el $5$ mesura la **sensibilitat** al preu: per cada euro de pujada es perden $5$ unitats de demanda. A $S = 52 + 3p$, el $3$ diu que per cada euro de pujada els productors ofereixen $3$ unitats més.
+:::
+
+## Problemes de repartiments i inversions
+
+**Problema 8.** Una persona inverteix $30\,000$ euros repartits en tres productes financers que rendeixen, respectivament, el $2\,\%$, el $4\,\%$ i el $6\,\%$ anual, i obté al cap d'un any $1\,100$ euros d'interessos. L'invertit al $6\,\%$ és la meitat de l'invertit al $2\,\%$. Quant va col·locar en cada producte?
+
+**Plantejament.** $x$, $y$, $z$ = euros invertits al $2\,\%$, al $4\,\%$ i al $6\,\%$.
+
+- «el total invertit és $30\,000$»: $x + y + z = 30\,000$;
+- «els interessos sumen $1\,100$»: $0{,}02x + 0{,}04y + 0{,}06z = 1\,100$, que multiplicada per $100$ queda $2x + 4y + 6z = 110\,000$ i, dividida entre $2$, $x + 2y + 3z = 55\,000$;
+- «l'invertit al $6\,\%$ és la meitat de l'invertit al $2\,\%$»: $z = \dfrac{x}{2}$, és a dir, $x - 2z = 0$.
+
+**Resolució.** Restant la primera de la segona equació simplificada: $y + 2z = 25\,000$. Amb $x = 2z$, la primera queda $2z + y + z = 30\,000$, és a dir, $y + 3z = 30\,000$. Restant: $z = 5\,000$. Llavors $y = 15\,000$ i $x = 10\,000$.
+
+**Comprovació en l'enunciat.** El total és $10\,000 + 15\,000 + 5\,000 = 30\,000$ euros. Interessos: $200 + 600 + 300 = 1\,100$ euros. I $5\,000$ és la meitat de $10\,000$.
+
+**Resposta.** Va invertir $10\,000$ euros al $2\,\%$, $15\,000$ al $4\,\%$ i $5\,000$ al $6\,\%$.
+
+## Quan el sistema no té solució única
+
+No tots els problemes condueixen a un sistema compatible determinat, i saber llegir els altres dos casos també s'avalua.
+
+**Problema 9 (dades redundants).** Un magatzem ven caragols, rosques i aranel·les. Un lot amb un cargol, una rosca i una aranel·la costa $30$ cèntims; un altre amb dos caragols, tres rosques i una onel·la costa $65$ cèntims; i un altre amb tres caragols, quatre femelles i dues araneles costa $95$ cèntims. Quant val cada peça?
+
+**Plantejament.** $x$, $y$, $z$ = precio en cèntims d'un cargol, una rosca i una aranella.
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 30 \\
+2x & + & 3y & + & z & = & 65 \\
+3x & + & 4y & + & 2z & = & 95
+\end{array}
+\right.
+$$
+
+**Resolució.** $F_2 \to F_2 - 2F_1$ dóna $y - z = 5$; $F_3 \to F_3 - 3F_1$ dona $y - z = 5$; i $F_3 \to F_3 - F_2$ deixa $0 = 0$. El sistema és **compatible indeterminat**: la tercera condició era la suma de les dues primeres i no aportava informació nova.
+
+Amb $z = k$: $y = 5 + k$ i $x = 30 - y - z = 25 - 2k$, amb $k \in \mathbb{R}$.
+
+**Interpretació en el context.** Hi ha infinites solucions matemàtiques, però el context les restringeix: els preus han de ser **enters positius** en cèntims, la qual cosa exigeix
+$$
+k \geq 1 \quad \text{i} \quad 25 - 2k \geq 1 \;\Longrightarrow\; k \leq 12 .
+$$
+Hi ha, per tant, $12$ repartiments de preus possibles. Per exemple, amb $k = 10$: cargol $5$ cèntims, fem clic $15$, trieu $10$; comprovació: $5+15+10=30$, $10+45+10=65$, $15+60+20=95$. Tot correcte.
+
+**Resposta.** Les dades no basten per a determinar els preus: fan falta més informació o una dada diferent. El problema té infinites solucions matemàtiques i dotze solucions amb sentit econòmic.
+
+**Problema 10 (dades contradictòries).** Amb els mateixos lots, si el tercer costarà $100$ cèntims en lloc de $95$, en esglaonar s'obtindria $0 = 5$ i el sistema seria **incompatible**: no és que estigui mal resolt, és que **les dades es contradiuen** i algun dels preus anunciats estaria malament.
+
+::: {.callout-important}
+## Què respondre en cada cas
+
+- **SCD:** hi ha una única resposta. Es dóna amb les seves unitats i es comprova que té sentit (positiva, sencera, dins del rang raonable).
+- **SCI:** l'enunciat no aporta informació suficient. S'escriu la solució paramètrica i es **restringe amb les condicions del context**, que sovint deixen un nombre finit de possibilitats.
+- **SI:** les dades són incompatibles entre si. S'explica quina és la contradicció, assenyalant quina combinació d'equacions la produeix.
+:::
+
+## Errors freqüents
+
+1. **No definir les incògnites.** Escriure equacions amb $x$, $y$, $z$ sense dir què són, i en quines unitats, fa que la meitat del raonament sigui impossible de seguir i de corregir.
+2. **Fusiona les unitats.** Sumar euros amb cèntims, o quilòmetres amb metres, produeix sistemes la solució dels quals no significa res.
+3. **Traduir «el doble de» a l'inrevés.** «$x$ és el doble de $y$» és $x = 2y$. Comprova-ho sempre amb un exemple numèric.
+4. **Oblida aplicar el desplaçament temporal a totes les edats.** «Feu $t$ anys» resta $t$ a **totes** les incògnites d'aquesta frase.
+5. **Confondre el nombre amb la suma de les xifres.** El nombre és $100x+10y+z$; la suma de xifres és $x+y+z$. Són dues coses diferents i apareixen ambdues en el mateix problema.
+6. **Sumar preus en un problema de mescles.** El preu final és una mitjana ponderada; l'equació correcta iguala **valors**, no preus.
+7. **No suprimiu els denominadors.** Les equacions de temps i les de percentatges es manegen molt millor multiplicades pel mínim comú múltiple o per $100$.
+8. **Plantejar més incògnites de les necessàries.** Si l'edat dins de cinc anys és $x+5$, no cal una incògnita nova; cada incògnita sobrant exigeix una equació addicional.
+9. **Comprova només en les equacions.** Cal tornar al text de l'enunciat; és l'única manera de detectar un error de traducció.
+10. **Donar una resposta sense unitats ni frase.** «$x=4$» no és una resposta; «el quadern costa $4$ euros» sí que ho és.
+11. **Accepta els resultats impossibles.** Un nombre negatiu de persones, una xifra major que $9$ o un preu negatiu indiquen que cal revisar el plantejament, no que el problema sigui així.
+
+## Resum de l'apartat
+
+- Resol un problema amb sistemes té **quatre fases**: comprendre, plantejar, resoldre i comprovar i interpretar. La part difícil, i la que més puntua, és plantejar.
+- Les incògnites es **defineixen per escrit** amb les seves unitats, i convé triar-les entre les magnituds que pregunta l'enunciat, evitant incògnites derivades.
+- Cada frase es tradueix en una equació seguint els patrons del **diccionari de traducció**: dobles i meitats, sumes i diferències, mitjanes, percentatges, edats desplaçades en el temps, valor posicional de les xifres i relació entre distància, velocitat i temps.
+- En els problemes de **mescles** sempre hi ha una equació de **quantitats** i una altra de **valor**; el preu de la barreja és una **mitjana ponderada**.
+- En els problemes de **xifres**, el nombre de tres xifres val $100x+10y+z$, i la diferència amb el seu invertit és sempre múltiple de $99$.
+- En els problemes de **trajectes**, el temps de cada tram és distància dividida entre velocitat, i convé treure denominadors; en els de **oferta i demanda**, les incògnites poden ser els **paràmetres del model**, i el preu d'equilibri és el que iguala oferta i demanda.
+- Un sistema **compatible indeterminat** significa que falten dades: es dóna la solució paramètrica i es restringeix amb les condicions del context (enters, positius, acotats), que solen deixar un nombre finit de possibilitats.
+- Un sistema **incompatible** significa que les dades de l'enunciat es contradiuen; cal explicar on està la contradicció.
+- La comprovació es fa **en l'enunciat**, frase a frase, i la resposta es redacta amb paraules i unitats.
+
+## Exercicis proposats
+
+**1 (bàsic · edats).** Les edats de tres germans sumen $28$ anys. Fa dos anys, l'edat del major era igual a la suma de les edats dels altres dos. Dins de tres anys, el mitjà tindrà el doble que el petit. Quina edat té cadascun?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$x$, $y$, $z$ = edades actuals del major, del mitjà i del petit, en anys.
+
+- $x + y + z = 28$;
+- $x - 2 = (y-2) + (z-2)$, és a dir, $x - y - z = -2$;
+- $y + 3 = 2(z+3)$, és a dir, $y - 2z = 3$.
+
+Sumant les dues primeres: $2x = 26 \Rightarrow x = 13$, i per tant $y + z = 15$. Amb $y = 2z + 3$: $3z + 3 = 15 \Rightarrow z = 4$ i $y = 11$.
+
+Comprovació: $13+11+4=28$; fa dos anys, $11 = 9 + 2$; dins de tres, $14 = 2\cdot 7$. Correcte.
+
+**Resposta:** tenen $13$, $11$ i $4$ anys.
+:::
+
+**2 (bàsic · mescles).** Es preparen $20$ kg d'una barreja de fruita seca amb ametlles a $12$ €/kg, nous a $8$ €/kg i avellanes a $6$ €/kg, que es ven a $9{,}50$ €/kg. La quantitat d'ametlles és igual a la suma de les altres dues. Quants quilos hi ha de cada fruit?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$x$, $y$, $z$ = kilos d'ametlles, nous i avellanes.
+
+- $x + y + z = 20$;
+- $12x + 8y + 6z = 20 \cdot 9{,}50 = 190$;
+- $x = y + z$.
+
+De la primera i la tercera: $2x = 20 \Rightarrow x = 10$ i $y + z = 10$. En la segona: $120 + 8y + 6z = 190 \Rightarrow 8y + 6z = 70$. Amb $z = 10 - y$: $8y + 60 - 6y = 70 \Rightarrow 2y = 10 \Rightarrow y = 5$ i $z = 5$.
+
+Comprovació: $10+5+5=20$ kg; valor $120 + 40 + 30 = 190$ €, que entre $20$ kg són $9{,}50$ €/kg.
+
+**Resposta:** $10$ kg d'ametlles, $5$ kg de nous i $5$ kg d'avellanes.
+:::
+
+**3 (mig · entrades).** En una sessió de cinema es venen entrades normals a $9$ €, reduïdes a $6$ € i infantils a $4$ €. Es van vendre $200$ entrades i es van recaptar $1\,340$ euros. El nombre d'entrades normals va ser el triple del d'infantils. Quantes entrades de cada tipus es van vendre?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$x$, $y$, $z$ = número d'entrades normals, reduïdes i infantils.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 200 \\
+9x & + & 6y & + & 4z & = & 1\,340 \\
+x &  &  & - & 3z & = & 0
+\end{array}
+\right.
+$$
+
+De la tercera, $x = 3z$. En la primera: $4z + y = 200 \Rightarrow y = 200 - 4z$. En la segona:
+$$
+27z + 6(200-4z) + 4z = 1\,340 \;\Longrightarrow\; 27z + 1\,200 - 24z + 4z = 1\,340 \;\Longrightarrow\; 7z = 140 \;\Longrightarrow\; z = 20 .
+$$
+Llavors $x = 60$ i $y = 120$.
+
+Comprovació: $60+120+20 = 200$ entrades; $540 + 720 + 80 = 1\,340$ euros; i $60 = 3\cdot20$.
+
+**Resposta:** $60$ normals, $120$ reduïdes i $20$ infantils.
+:::
+
+**4 (mitjà · trajectes).** Un ciclista recorre $120$ km en $5$ hores, distribuïts en un tram pla a $30$ km/h, un de pujada a $15$ km/h i un de baixada a $40$ km/h. El tram pla mesura tant com els altres dos junts. Troba la longitud de cada tram.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$x$, $y$, $z$ = kilómetrus de pla, pujada i baixada.
+
+- $x+y+z = 120$;
+- $\dfrac{x}{30} + \dfrac{y}{15} + \dfrac{z}{40} = 5$, que multiplicada per $120$ queda $4x + 8y + 3z = 600$;
+- $x = y+z$.
+
+De la primera i la tercera: $2x = 120 \Rightarrow x = 60$ i $y+z = 60$. En l'equació de temps: $240 + 8y + 3z = 600 \Rightarrow 8y + 3z = 360$. Amb $z = 60-y$: $8y + 180 - 3y = 360 \Rightarrow 5y = 180 \Rightarrow y = 36$ i $z = 24$.
+
+Comprovació de temps: $\dfrac{60}{30} = 2$ h, $\dfrac{36}{15} = 2{,}4$ h, $\dfrac{24}{40} = 0{,}6$ h; total $5$ hores.
+
+**Resposta:** $60$ km de pla, $36$ km de pujada i $24$ km de baixada.
+:::
+
+**5 (mitjà · inversions).** Es reparteixen $24\,000$ euros entre tres fons que rendeixen el $3\,\%$, el $5\,\%$ i el $8\,\%$ anual, i s'obtenen $1\,290$ euros d'interessos. L'invertit al $8\,\%$ és la tercera part de l'invertit al $3\,\%$. Quant es va col·locar en cada fons?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$x$, $y$, $z$ = euros al $3\,\%$, al $5\,\%$ i al $8\,\%$.
+
+- $x+y+z = 24\,000$;
+- $3x + 5y + 8z = 129\,000$ (l'equació $0{,}03x+0{,}05y+0{,}08z = 1\,290$ multiplicada per $100$);
+- $x = 3z$.
+
+Substituint $x = 3z$: $3z + y + z = 24\,000 \Rightarrow y = 24\,000 - 4z$, y
+$$
+9z + 5(24\,000 - 4z) + 8z = 129\,000 \;\Longrightarrow\; 9z + 120\,000 - 20z + 8z = 129\,000 \;\Longrightarrow\; -3z = 9\,000 .
+$$
+Surt $z = -3\,000$, un valor **negatiu**, impossible en aquest context.
+
+**Resposta:** el sistema és compatible determinat, però la seva solució no té sentit en el context: una quantitat invertida no pot ser negativa. Les dades de l'enunciat són, per tant, incompatibles amb la situació descrita, i detectar-lo i explicar-ho és la resposta correcta.
+:::
+
+**6 (avançat · monedes, solució indeterminada).** Una màquina expenedora ha recaptat $6$ euros en monedes de $20$ cèntims, de $50$ cèntims i de $1$ euro, amb un total de $15$ monedes. Quantes monedes hi ha de cada classe?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$x$, $y$, $z$ = número de monedes de $20$ cèntims, de $50$ cèntims i de $1$ euro. Treballant en cèntims:
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 15 \\
+20x & + & 50y & + & 100z & = & 600
+\end{array}
+\right.
+$$
+
+Només hi ha **dos** equacions i **tres** incògnites: el sistema és compatible indeterminat. S'està simplificant la segona entre $10$: $2x + 5y + 10z = 60$. S'està substituint $x = 15 - y - z$:
+$$
+30 - 2y - 2z + 5y + 10z = 60 \;\Longrightarrow\; 3y + 8z = 30 .
+$$
+
+Ara entra el context: $x$, $y$, $z$ han de ser **enters no negatius**. De $3y = 30 - 8z$ es dedueix que $8z$ ha de ser múltiple de $3$, després $z$ és múltiple de $3$; i $z \leq 3$ perquè si $z\geq 6$ el valor de $y$ seria negatiu.
+
+- $z = 0$: $y = 10$, $x = 5$. Comprovació: $5+10+0=15$ monedes i $100 + 500 + 0 = 600$ cèntims.
+- $z = 3$: $y = 2$, $x = 10$. Comprovació: $10+2+3=15$ monedes i $200+100+300=600$ cèntims.
+
+**Resposta:** hi ha dos repartiments possibles: $5$ monedes de $20$ cèntims i $10$ de $50$; o bé $10$ monedes de $20$ cèntims, $2$ de $50$ i $3$ de $1$ euro. Amb les dades donades no es pot decidir entre ells.
+:::

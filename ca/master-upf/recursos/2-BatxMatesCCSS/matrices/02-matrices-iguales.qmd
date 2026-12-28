@@ -1,0 +1,367 @@
+---
+title: "Tema 1.2 Matrius iguals"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Matrius (Part 2 de 17)"
+filename: 02-matrices-iguales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Quan dues matrius són iguals, la doble condició de mateixa dimensió i elements iguals terme a terme, la igualtat matricial com abreviatura de m per n igualtats numèriques simultànies, problemes de determinació d'incògnites que condueixen a sistemes d'equacions, casos amb solució única, sense solució i indeterminats, i el paper de la igualtat de matrius com a criteri de comprovació en tot el tema."
+categories: [matrius, igualtat de matrius, sistemes d'equacions, Àlgebra, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Quan diuen el mateix dues taules?
+
+Amb els nombres la pregunta «són iguals?» no té misteri: $3$ i $3$ són el mateix nombre, i $3$ i $3{,}1$ no ho són. Amb les matrius cal afinar una mica més, perquè una matriu no és un nombre sinó **un munt de nombres col·locats d'una forma concreta**, i per tant pot fallar la igualtat per dos motius completament diferents: perquè els números no coincideixin o perquè la col·locació no coincideixi.
+
+Miu-ho amb un exemple quotidià. Una taula amb les notes de tres alumnes en dues assignatures i una altra taula amb les notes de dos alumnes en tres assignatures poden contenir exactament els mateixos sis números, i tanmateix descriuen situacions que no tenen res a veure. Si un ordinador hagués de decidir si les dues taules són «la mateixa informació», el primer que comprovaria no serien els números: seria la forma.
+
+Per això la definició d'igualtat de matrius té **dues condicions encadenades**, i l'ordre en què es comproven importa molt a l'hora de redactar un exercici.
+
+Aquest apartat és breu en teoria i molt rendible en exercicis, perquè la igualtat de matrius és la porta d'entrada a un tipus de problema que apareix una vegada i una altra en les proves d'accés: aquells en els quals es demana **determinar els valors d'uns paràmetres perquè es compleixi certa igualtat**. Tots ells es resolen de la mateixa manera: convertir una igualtat entre matrius en un sistema d'equacions i resoldre'l.
+
+## La definició
+
+::: {.callout-note}
+## Definició de matrius iguals
+
+Dues matrius $A=(a_{ij})$ i $B=(b_{ij})$ són **iguals**, i s'escriu $A=B$, quan es compleixen alhora les dues condicions següents:
+
+1. **Tenen la mateixa dimensió**: si $A$ és $m\times n$, llavors $B$ ha de ser també $m\times n$. És a dir, el mateix nombre de files *i* el mateix nombre de columnes.
+2. **Els elements que ocupen la mateixa posició coincideixen **, és a dir,
+$$
+a_{ij}=b_{ij} \quad \text{per a tot } i \text{ i tot } j .
+$$
+
+Si falla qualsevol de les dues condicions, les matrius són diferents i s'escriu $A\ne B$.
+:::
+
+La segona condició està escrita de forma molt compacta, així que convé desplegar-la. Quan diem que $a_{ij}=b_{ij}$ per a tot $i$ i tot $j$, estem dient, en el cas de dues matrius $2\times 3$, això:
+
+$$
+a_{11}=b_{11},\quad a_{12}=b_{12},\quad a_{13}=b_{13},\quad a_{21}=b_{21},\quad a_{22}=b_{22},\quad a_{23}=b_{23}.
+$$
+
+Sis igualtats numèriques que s'han de complir **simultàniament**. Aquí està la clau de tot l'apartat.
+
+::: {.callout-important}
+## Una igualtat de matrius són $m\cdot n$ igualtats de nombres
+
+Escriure $A=B$ entre dues matrius de dimensió $m\times n$ **no és una equació**: és un paquet de $m\cdot n$ equacions numèriques empaquetades en un sol símbol.
+
+Aquesta és la raó que les matrius siguin tan útils i també la raó que es resolguin tants problemes amb elles. Un enunciat que digui «fla $x$, $y$, $z$ i $t$ sabent que aquestes dues matrius són iguals» t'està donant, en realitat, un sistema de tantes equacions com caselles tingui la matriu. Pot ser que el sistema sigui trivial —cada equació aïlla directament una incògnita— o pot ser que les incògnites apareguin barrejades i calgui resoldre'l amb els mètodes de substitució, igualació o reducció que ja coneixes.
+
+I funciona en els dos sentits: per a **comprovar** que un resultat és correcte (per exemple, que la matriu inversa que has calculat compleix $A\cdot A^{-1}=I$) cal verificar que coincideixen **totes** les caselles, no una o dues.
+:::
+
+## Primer la forma, després els números
+
+### Exemple 1. Dues matrius amb els mateixos nombres que no són iguals
+
+Considerem
+
+$$
+A = \begin{pmatrix} 3 & 3 \\ 3 & 3 \\ 3 & 3 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 3 & 3 & 3 \\ 3 & 3 & 3 \end{pmatrix}.
+$$
+
+Tots els elements d'ambdues valen $3$ i ambdues tenen sis elements. Tanmateix:
+
+- Dimensió de $A$: $3\times 2$.
+- Dimensió de $B$: $2\times 3$.
+
+Com les dimensions no coincideixen, **$A\ne B$**, i ni tan sols té sentit plantejar-se la comparació element a element: en $B$ existeix una casella $b_{13}$ que en $A$ simplement no existeix.
+
+La conclusió pràctica és que **la comprovació de dimensions va sempre primer**. Si falla, l'exercici acaba aquí i es respon que la igualtat és impossible, sigui com sigui el valor dels paràmetres que apareguin.
+
+### Exemple 2. Igualtat amb una incògnita
+
+Sean
+
+$$
+A = \begin{pmatrix} 3 & 3 & 3 \\ 3 & 3 & 3 \end{pmatrix},
+\qquad
+C = \begin{pmatrix} 3 & 3 & 3 \\ 3 & x & 3 \end{pmatrix}.
+$$
+
+Ara les dimensions sí que coincideixen: ambdues són $2\times 3$. Comparem posició a posició i veiem que cinc de les sis igualtats es compleixen soles ($3=3$). L'única que imposa una condició és la de la posició $(2,2)$:
+
+$$
+a_{22}=c_{22} \iff 3=x .
+$$
+
+Per tant $A=C$ **si i només si** $x=3$. Quan $x$ pren qualsevol altre valor les matrius són diferents, encara que se semblin molt.
+
+## Problemes d'igualtat amb diverses incògnites
+
+Aquest és el model d'exercici que cal dominar. Es donen dues matrius amb lletres i es demana trobar els valors que fan que siguin iguals.
+
+::: {.callout-note}
+## Procediment
+
+1. **Compara les dimensions.** Si no coincideixen, la resposta és que no existeix cap valor que faci iguals les matrius, i s'acabà.
+2. **Iguala posició a posició**, escrivint una equació per casella i en ordre (primera tota la fila $1$, després la fila $2$, ...). Numerar les equacions ajuda molt.
+3. **Descarta les identitats**, és a dir, les igualtats que es compleixen soles com $2=2$; no aporten informació. I detecta de seguida les **contradiccions** com a $5=3$, que fan impossible la igualtat.
+4. **Torna el sistema** que queda. Pot ser que cada equació aïlla una incògnita directament o que estiguin enllaçades.
+5. **Comprova** substituint els valors obtinguts en les dues matrius i verificant que surten idèntiques.
+:::
+
+### Exemple 3. Equacions independents
+
+Determina $a$, $b$, $x$, $y$ i $z$ perquè
+
+$$
+A = \begin{pmatrix} a & 1 & 4 \\ 1 & 5 & -9 \end{pmatrix}
+\qquad\text{i}\qquad
+B = \begin{pmatrix} 3 & 1 & 4 \\ b & x & z \end{pmatrix}
+$$
+
+siguin iguals, sabent a més que $y=x$.
+
+Les dimensions coincideixen, ambdues són $2\times 3$. Iguala la casella de selecció:
+
+$$
+a=3,\qquad 1=1,\qquad 4=4,
+$$
+$$
+1=b,\qquad 5=x,\qquad -9=z .
+$$
+
+Les igualtats $1=1$ i $4=4$ són identitats i no diuen res. Les altres buiden directament cada incògnita:
+
+$$
+a=3,\qquad b=1,\qquad x=5,\qquad z=-9,
+$$
+
+i de la condició afegida, $y=x=5$.
+
+Comprovació: substituint, ambdues matrius queden $\begin{pmatrix} 3 & 1 & 4 \\ 1 & 5 & -9 \end{pmatrix}$, així que la solució és correcta. Aquest és el cas fàcil: **cada casella conté una sola incògnita**, i el «sistema» es resol per simple lectura.
+
+### Exemple 4. Incògnites barrejades: apareix un sistema de veritat
+
+Troba els valors de $x$, $y$, $z$ i $t$ perquè es compleixi
+
+$$
+\begin{pmatrix} x+y & 3 \\ z-t & 2z+t \end{pmatrix}
+=
+\begin{pmatrix} 7 & 3 \\ 1 & 8 \end{pmatrix}.
+$$
+
+Les dimensions coincideixen ($2\times 2$). Igualem posició a posició:
+
+$$
+\text{(1)}\ x+y=7, \qquad \text{(2)}\ 3=3, \qquad \text{(3)}\ z-t=1, \qquad \text{(4)}\ 2z+t=8 .
+$$
+
+L'equació (2) és una identitat. Ens queden tres equacions amb quatre incògnites, però **no formen un únic sistema embullat**: les incògnites $x$, $y$ apareixen només en (1), i $z$, $t$ només en (3) i (4). Es poden tractar per separat.
+
+Del bloc $\{z-t=1,\ 2z+t=8\}$, sumant les dues equacions s'eliminarà $t$:
+
+$$
+(z-t)+(2z+t)=1+8 \;\Longrightarrow\; 3z=9 \;\Longrightarrow\; z=3,
+$$
+
+i substituint en la primera, $3-t=1$, després $t=2$.
+
+Del bloc $\{x+y=7\}$ hi ha una sola equació amb dues incògnites: **infinites solucions**. Podem escriure-les en funció d'un paràmetre: $x=\lambda$, $y=7-\lambda$ amb $\lambda$ qualsevol nombre real.
+
+La resposta completa és, per tant: $z=3$, $t=2$, i qualsevol parell $x$, $y$ amb $x+y=7$. Val la pena dir-ho per escrit així, perquè una resposta del tipus «$x=3$, $y=4$» seria incompleta: seria *una* solució, no *la* solució.
+
+::: {.callout-important}
+## Per què això connecta amb els sistemes d'equacions
+
+Igualar dues matrius produeix un sistema d'equacions, i ja saps que un sistema pot ser **compatible determinat** (una única solució), **compatible indeterminat** (infinites) o **incompatible** (cap). Els tres casos es donen en els problemes d'igualtat de matrius, i en un examen cal dir explícitament en quin estàs.
+
+La relació funciona també al revés i és una de les idees més potents del curs: qualsevol sistema d'equacions lineals es pot escriure com una **igualtat entre matrius**, del tipus $A\cdot X=B$, on $A$ conté els coeficients, $X$ les incògnites i $B$ els termes independents. Aquest serà el contingut de la part 16. Que la igualtat de matrius signifiqui «coincideixen totes les caselles» és precisament el que fa que aquesta escriptura sigui fidel al sistema original.
+:::
+
+### Exemple 5. Quan la igualtat és impossible
+
+Estudia si hi ha valors de $x$ i $y$ tals que
+
+$$
+\begin{pmatrix} x+2 & 5 \\ 1 & y \end{pmatrix}
+=
+\begin{pmatrix} x+2 & 5 \\ 4 & y \end{pmatrix}.
+$$
+
+Les dimensions coincideixen. Igualant:
+
+$$
+x+2=x+2,\qquad 5=5,\qquad 1=4,\qquad y=y .
+$$
+
+La tercera igualtat és **falsa qualsevol que sigui el valor de les incògnites**: no conté cap lletra i afirma que $1=4$. N'hi ha prou amb això: no existeixen valors de $x$ i $y$ que facin iguals les matrius. El sistema és incompatible.
+
+Observa que les altres tres igualtats es compleixen sempre. No importa: perquè $A=B$ cal **totes**. Una sola casella discrepant ja trenca la igualtat, igual que un sol dígit diferent trenca la igualtat entre dos números de telèfon.
+
+### Exemple 6. Una igualtat que amaga una equació de segon grau
+
+Determina $x$ perquè
+
+$$
+\begin{pmatrix} x^2 & 0 \\ 0 & x \end{pmatrix}
+=
+\begin{pmatrix} 9 & 0 \\ 0 & 3 \end{pmatrix}.
+$$
+
+Les igualtats que resulten són $x^2=9$, $0=0$, $0=0$ i $x=3$.
+
+De la primera, $x=3$ o $x=-3$. De l'última, $x=3$. Com el sistema exigeix que **ambdues** es compleixin alhora, el valor $x=-3$ queda descartat i l'única solució és
+
+$$
+x=3 .
+$$
+
+Aquest exemple mostra un descuit molt freqüent: resoldre només una de les equacions i donar per bones totes les seves solucions. Les equacions d'un problema d'igualtat de matrius es resolen **conjuntament**, i les solucions vàlides són les comunes a totes elles.
+
+### Applet · Igualtat de matrius {.unnumbered}
+
+Escriu dues matrius, amb incògnites si vols (`x`, `y`, `z`, `t`), i feu clic per a comparar-les. L'applet comprova primer les dimensions i, si coincideixen, planteja el sistema casella a casella i et diu quins valors fan iguals les matrius o per què és impossible. Fixa't especialment en quines caselles produeixen equacions útils, quines són identitats que no aporten res i quins generen una contradicció.
+
+::: {#panel-igualdad .applet-panel data-applet-mtx="igualdad"}
+:::
+
+## Errors típics
+
+::: {.callout-caution}
+## Les cinc fallades més freqüents
+
+**Compara sense mirar la dimensió.** És l'error greu. Abans d'escriure una sola equació cal verificar que ambdues matrius tenen el mateix nombre de files i el mateix de columnes. En un examen, escriure aquesta comprovació val punts.
+
+**Creu que n'hi ha prou que coincideixin «gairebé totes» les caselles.** No hi ha igualtat parcial: o coincideixen totes o les matrius són diferents.
+
+**Confon $a_{ij}$ amb $a_{ji}$ en aparellar.** Es comparen caselles **de la mateixa posició**: $a_{12}$ amb $b_{12}$, no amb $b_{21}$. Comparar posicions creuades és una altra cosa, i té el seu propi nom: transposició, que veurem en la part 5.
+
+**Donar una sola solució quan hi ha infinites.** Si en el sistema queda alguna incògnita lliure, cal dir-ho i expressar la solució amb un paràmetre. Escriure un exemple concret no és respondre a l'enunciat.
+
+**Acceptar solucions que només compleixen una de les equacions.** Quan apareixen equacions de segon grau o valors absoluts, cadascuna pot donar diverses solucions; només valen les que satisfan totes alhora. Comprova al final substituint és ràpid i evita perdre l'exercici.
+:::
+
+::: {.callout-tip}
+## On tornaràs a usar això
+
+La igualtat de matrius reapareixerà constantment, gairebé sempre disfressada:
+
+- En calcular la **matriu inversa per definició** (part 14) plantejarem $A\cdot X=I$ amb les incògnites de $X$ sense conèixer, i igualarem casella a casella. Surt un sistema, exactament com aquí.
+- En **comprovar** qualsevol resultat —una inversa, la solució d'una equació matricial, una potència— la verificació consisteix a veure que dues matrius coincideixen en totes les seves caselles.
+- En els problemes del tipus «determina la matriu $X$ que commuta amb $A$», és a dir, que compleix $A\cdot X=X\cdot A$, la tècnica és la mateixa: escriure $X$ amb incògnites genèriques, fer els dos productes i igualar posició a posició.
+- I en la part 16, quan escriguem un sistema d'equacions lineals com una única igualtat matricial, serà la definició d'aquest apartat la que garanteixi que no es perd ni s'afegeix informació.
+
+Dit d'una altra manera: aquest apartat no és un tràmit. És la definició que converteix l'àlgebra de matrius en una eina amb la qual es poden plantejar i comprovar problemes.
+:::
+
+## Resum de l'apartat
+
+- Dues matrius són **iguals** quan tenen la **misma dimensió** i a més **coincideixen element a element**: $a_{ij}=b_{ij}$ per a tot $i$ i tot $j$.
+- Les dues condicions són necessàries. Si les dimensions difereixen, la igualtat és impossible encara que els nombres siguin els mateixos; si coincideixen les dimensions però falla una sola casella, tampoc hi ha igualtat.
+- Una igualtat entre matrius $m\times n$ equival a un **sistema de $m\cdot n$ equacions** numèriques que s'han de complir simultàniament.
+- Aquest sistema pot ser compatible determinat, compatible indeterminat o incompatible, i en la resposta cal indicar quin és el cas: una solució concreta, una família de solucions amb paràmetre o la inexistència de solució.
+- Les igualtats del tipus $2=2$ són identitats i es descarten; una igualtat falsa sense incògnites, com $1=4$, basta per a concloure que la igualtat matricial és impossible.
+- La igualtat de matrius és la base de la comprovació de tots els resultats posteriors del tema i de l'escriptura matricial dels sistemes d'equacions.
+
+## Exercicis proposats
+
+1. Di raonadament si són iguals les matrius
+$$
+A=\begin{pmatrix} 1 & 2 & 3 \end{pmatrix}, \qquad B=\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}.
+$$
+
+2. Troba $a$, $b$, $x$ i $y$ perquè
+$$
+\begin{pmatrix} a & 6 & 3 \\ b & 0 & -1 \end{pmatrix}
+=
+\begin{pmatrix} 2 & y & 3 \\ 0 & x & -1 \end{pmatrix}.
+$$
+
+3. Determina $x$, $y$ i $z$ perquè es compleixi
+$$
+\begin{pmatrix} x+1 & 3 & 0 \\ z+1 & x+2 & z-1 \end{pmatrix}
+=
+\begin{pmatrix} 2 & y+1 & 0 \\ y & 3 & 2 \end{pmatrix}.
+$$
+
+4. Troba $x$, $y$, $z$ i $t$ sabent que
+$$
+\begin{pmatrix} 2x-y & 4 \\ z+t & z-t \end{pmatrix}
+=
+\begin{pmatrix} 5 & 4 \\ 6 & 2 \end{pmatrix}
+\qquad\text{i}\qquad x+y=4 .
+$$
+
+5. Estudia si existeixen valors de $m$ que facin iguals
+$$
+\begin{pmatrix} m & 2 \\ 3 & m \end{pmatrix}
+\qquad\text{i}\qquad
+\begin{pmatrix} m & 2 \\ 3 & m+1 \end{pmatrix}.
+$$
+
+6. Determina tots els valors de $x$ i $y$ que compleixen
+$$
+\begin{pmatrix} x^2 & y \\ 0 & 1 \end{pmatrix}
+=
+\begin{pmatrix} 4 & y^2 \\ 0 & 1 \end{pmatrix}.
+$$
+
+7. Escriu totes les matrius $X$ de dimensió $2\times 2$ de la forma $X=\begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$ que compleixin $X=\begin{pmatrix} 3 & b \\ 0 & 3 \end{pmatrix}$. Quantes hi ha?
+
+8. Una matriu $2\times 2$ té per elements $a_{ij}=i+jx$. Troba $x$ perquè aquesta matriu sigui igual a $\begin{pmatrix} 3 & 5 \\ 4 & 6 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** No són iguals. $A$ té dimensió $1\times 3$ i $B$ té dimensió $3\times 1$: són una matriu fila i una matriu columna, i encara que continguin els mateixos números en el mateix ordre, la primera condició de la definició ja falla. Aquest parell és, de fet, l'exemple més senzill d'una matriu i la seva transposada.
+
+**2.** Les dimensions coincideixen ($2\times 3$). Igualant: $a=2$, $6=y$, $3=3$, $b=0$, $0=x$, $-1=-1$. Per tant
+$$
+a=2,\qquad b=0,\qquad x=0,\qquad y=6 .
+$$
+
+**3.** Les igualtats són $x+1=2$, $3=y+1$, $0=0$, $z+1=y$, $x+2=3$ i $z-1=2$.
+
+De $x+1=2$ surt $x=1$, valor coherent amb $x+2=3$. De $3=y+1$ surt $y=2$. De $z-1=2$ surt $z=3$, i cal comprovar que també es compleix $z+1=y$: substituint, $3+1=4$ davant de $y=2$, és a dir, $4=2$, que és **fals**.
+
+Conclusió: **no existeixen** valors de $x$, $y$, $z$ que facin iguals les dues matrius; el sistema és incompatible. L'exercici ensenya que cal resoldre el sistema complet i no detenir-se quan s'ha aïllat cada lletra una vegada.
+
+**4.** Les igualtats útils són $2x-y=5$, $z+t=6$ i $z-t=2$, juntament amb la condició afegida $x+y=4$.
+
+Per a $z$ i $t$: sumant, $2z=8$, després $z=4$, i llavors $t=6-4=2$.
+
+Per a $x$ i $y$: del sistema $\{2x-y=5,\ x+y=4\}$, sumant ambdues s'elimina $y$ i queda $3x=9$, després $x=3$ i $y=1$.
+
+Solució: $x=3$, $y=1$, $z=4$, $t=2$. Comprovació: $2\cdot3-1=5$, $4+2=6$, $4-2=2$. Correcte.
+
+**5.** Les igualtats són $m=m$, $2=2$, $3=3$ i $m=m+1$. Aquesta última equival a $0=1$, que és falsa per a qualsevol $m$. No existeix cap valor de $m$: les matrius sempre són diferents.
+
+**6.** Les condicions són $x^2=4$ i $y=y^2$ (les altres dues són identitats).
+
+De $x^2=4$: $x=2$ o $x=-2$.
+
+$y=y^2$: $y^2-y=0$, és a dir, $y(y-1)=0$, després $y=0$ o $y=1$.
+
+Com les dues equacions són independents entre si, valen totes les combinacions: hi ha **quatre** solucions, $(x,y)=(2,0)$, $(2,1)$, $(-2,0)$ i $(-2,1)$.
+
+**7.** S'està igualant la casella de selecció: $a=3$, $b=b$, $0=0$, $a=3$. L'única condició és $a=3$; l'element $b$ queda **lliure**. Per tant, hi ha infinites matrius, totes de la forma
+$$
+X=\begin{pmatrix} 3 & b \\ 0 & 3 \end{pmatrix}
+$$
+
+amb $b$ qualsevol nombre real.
+
+**8.** La matriu definida per $a_{ij}=i+jx$ és
+$$
+\begin{pmatrix} 1+x & 1+2x \\ 2+x & 2+2x \end{pmatrix}.
+$$
+Igualant: $1+x=3$ dóna $x=2$; $1+2x=5$ dona $x=2$; $2+x=4$ dona $x=2$; $2+2x=6$ dona $x=2$. Les quatre equacions són compatibles i donen el mateix valor, després $x=2$. Si alguna d'elles hagués donat un valor diferent, la resposta hauria estat que no existeix tal $x$.
+:::

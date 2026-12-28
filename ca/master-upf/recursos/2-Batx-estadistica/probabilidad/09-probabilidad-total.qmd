@@ -1,0 +1,611 @@
+---
+title: "Tema 4.9 Teorema de la probabilitat total"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 09-probabilidad-total
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Sistema complet de successos, enunciat i demostració del teorema de la probabilitat total, la seva lectura com a arbre escrit en una línia, quatre exemples resolts pas a pas (tres factories, dues urnes i una moneda, urnes de diferent grandària i test mèdic), mètode de resolució en cinc passos, la interpretació del teorema com a mitjana ponderada i el pont cap al teorema de Bayes."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En l'apartat 4.5 calculsti la probabilitat de treure bola blanca quan una moneda decidia de quina urna extreure, i ho vaig fer sumant «a ull» els dos camins favorables de l'arbre. Va funcionar perquè només hi havia dues urnes i el dibuix cabia en un quadern.
+
+Però imagina ara una empresa que fabrica peces en tres factories diferents, cadascuna amb el seu percentatge de producció i el seu percentatge de defectes. O un hospital amb cinc grups de pacients. O una urna triada entre deu. Sumar «a ull» deixa de ser una estratègia: cal organitzar la suma de manera sistemàtica per a no oblidar cap camí i per a no comptar dues vegades el mateix.
+
+Aquesta organització és el **teorema de la probabilitat total**, i respon sempre a la mateixa pregunta:
+
+::: {.callout-note}
+## La pregunta de l'apartat
+
+Quina és la probabilitat que succeeixi un esdeveniment $B$ que pot arribar per **diverses vies diferents i excloents**?
+:::
+
+Fixa't en les dues paraules clau de l'enunciat: **diferents** (les vies no s'encavalquen) i **excloents** (arriba per una i només una). Tot l'apartat consisteix a formalitzar aquestes dues paraules i a extreure les seves conseqüències.
+
+## Sistema complet de successos
+
+Abans del teorema necessitem definir amb precisió què significa «diverses vies diferents i excloents». Aquest és el paper del concepte de sistema complet.
+
+::: {.callout-important}
+## Definició
+
+Una sèrie d'esdeveniments $A_1, A_2, \dots, A_n$ forma un **sistema complet d'esdeveniments** (o una **partició de l'espai mostral**) si compleix les dues condicions següents:
+
+1. Són **incompatibles dos a dos**: $A_i \cap A_j = \varnothing$ sempre que $i \neq j$.
+2. La vostra **unió és l'espai mostral**: $A_1 \cup A_2 \cup \dots \cup A_n = E$.
+:::
+
+En llenguatge pla: els successos $A_i$ **cobriran totes les possibilitats sense solapar-se**. Cada resultat de l'experiment cau en un i només un d'ells. Si dibuixeu l'espai mostral com un rectangle, la partició el trosseja igual que un trencaclosques: sense buits i sense peces superposades.
+
+I aquí està la idea que fa útil el concepte: quan la partició trosseja $E$, també trosseja **qualsevol esdeveniment** $B$ que dibuixos dins. Cada tros de $B$ pertany a un sol $A_i$, així que l'esdeveniment $B$ queda repartit entre les peces del trencaclosques sense perdre ni repetir res.
+
+### La conseqüència immediata: els pesos sumen un {.unnumbered}
+
+Com els $A_i$ són incompatibles dos a dos i la seva unió és tot $E$, les seves probabilitats se sumen sense restar res i el resultat ha de ser $P(E) = 1$:
+
+$$
+\sum_{i=1}^{n} P(A_i) = P(A_1) + P(A_2) + \dots + P(A_n) = 1
+$$
+
+::: {.callout-warning}
+## El vostre primer control d'errors
+
+Aquesta igualtat és el control d'errors més barat de tot l'apartat. Si els percentatges de partida **no sumen 100%**, llavors o l'enunciat està mal copiat, o ho has entès malament, o falta una causa. Comprova-ho **abans** d'escriure la fórmula del teorema, no després.
+:::
+
+### El sistema complet més senzill de tots {.unnumbered}
+
+Per a trobar esdeveniments incompatibles la unió dels quals sigui el total no cal cercar molt: n'hi ha prou amb **un esdeveniment i el seu contrari**.
+
+$$
+A \cup \overline{A} = E, \qquad A \cap \overline{A} = \varnothing
+$$
+
+Aquesta partició de dos elements és la que apareix en la majoria dels problemes d'examen: fumador o no fumador, malalt o sa, peça de la màquina antiga o de la nova, alumne de ciències o de lletres. Convé que la reconeguis a l'instant, perquè quan l'identifiquen ja tens $P(\overline{A}) = 1 - P(A)$ i mig problema resolt.
+
+::: {.callout-caution}
+## Tres particions falses que cal saber descartar
+
+- $\{$«saca bola blanca», «saca bola de $U_1$»$\}$: **no** és partició, perquè els dos successos poden ocórrer alhora.
+- $\{$«l'alumne estudia anglès», «l'alumne estudia francès»$\}$: **no** és partició, perquè hi ha alumnes que estudien els dos i alumnes que no estudien cap dels dos. Falla la incompatibilitat i falla el recobriment.
+- $\{$«la peça ve de la factoria 1», «la peça ve de la factoria 2»$\}$ quan hi ha **tres** factories: els successos són incompatibles, però la seva unió no és $E$. Falta una peça del trencaclosques i les probabilitats no sumaran 1.
+:::
+
+### Applet · Sistema complet de successos {.unnumbered}
+
+Introdueix diverses llistes de successos i comprova si formen partició: l'applet et diu quina de les dues condicions falla i et mostra la suma de les probabilitats.
+
+::: {#panel-sistema-completo .applet-panel data-applet-est4="sistemaCompleto"}
+:::
+
+Treballa sobretot els casos en què la suma dóna $0{,}98$ o $1{,}03$: són els errors típics de transcripció d'un enunciat, i qui detecta aquesta suma s'estalvia el problema sencer.
+
+## Enunciat i demostració
+
+::: {.callout-important}
+## Teorema de probabilitat total
+
+Si $A_1, A_2, \dots, A_n$ formen un sistema complet d'esdeveniments amb $P(A_i) > 0$, llavors la probabilitat de qualsevol esdeveniment $B$ es pot calcular com a
+
+$$
+P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)
+$$
+:::
+
+Desenvolupada per a $n$ causes, sense el símbol de sumatori:
+
+$$
+P(B) = P(A_1)P(B \mid A_1) + P(A_2)P(B \mid A_2) + \dots + P(A_n)P(B \mid A_n)
+$$
+
+Llegeix la fórmula a poc a poc i veureu que cada sumant té la mateixa forma: **pes de la causa** multiplicat per **probabilitat de l'efecte dins d'aquesta causa**. Ni un sol sumand se surt del patró.
+
+### Demostració en tres línies
+
+**Pas 1.** Com els $A_i$ cobreixen tot $E$, l'esdeveniment $B$ es descompon així:
+
+$$
+B = (B \cap A_1) \cup (B \cap A_2) \cup \dots \cup (B \cap A_n)
+$$
+
+**Pas 2.** Aquests trossos són incompatibles dos a dos (perquè els $A_i$ ho són), de manera que les seves probabilitats se sumen sense restar res:
+
+$$
+P(B) = P(B \cap A_1) + P(B \cap A_2) + \dots + P(B \cap A_n)
+$$
+
+**Pas 3.** Aplicant la regla del producte a cada sumant, $P(B \cap A_i) = P(A_i) \cdot P(B \mid A_i)$ s'obté la fórmula de l'enunciat. $\blacksquare$
+
+::: {.callout-note}
+## Aquest teorema no conté cap idea nova
+
+I això és una bona notícia, no una decepció. És la **suma de successos incompatibles** (apartat 4.7) més la **regla del producte** (apartat 4.8), aplicades alhora. Tot el que has construït en el tema convergeix aquí:
+
+- de l'apartat 4.3 ve la idea de trossejar un succés en parts;
+- del 4.4, les operacions $\cap$ i $\cup$;
+- del 4.7, que les parts incompatibles se sumen;
+- del 4.8, que un camí de dues etapes es multiplica.
+
+Si alguna vegada oblida la fórmula en un examen, podeu **reconstruir-la** amb aquestes tres línies. Val la pena que les facis una vegada a mà sense mirar.
+:::
+
+::: {.callout-warning}
+## On s'usa cada hipòtesi
+
+En el pas 1 s'usa que la unió dels $A_i$ és $E$; si necessités una causa, la descomposició de $B$ perdria un tros i el resultat sortiria **massa petit**. En el pas 2 s'usa que són incompatibles; si dues causes se solaparen, hi hauria un tros comptat **dues vegades** i el resultat sortiria massa gran. La condició $P(A_i) > 0$ només serveix perquè $P(B \mid A_i)$ tingui sentit: no es pot condicionar per un esdeveniment impossible.
+:::
+
+### Applet · Teorema de la probabilitat total {.unnumbered}
+
+Escriu els pesos de les causes separats per comes, per exemple `0,60; 0,25; 0,15`, i les condicionades corresponents, per exemple `0,01; 0,04; 0,02`. L'applet comprova primer que els pesos sumen 1 i després desenvolupa la suma per sumant.
+
+::: {#panel-total .applet-panel data-applet-est4="total"}
+:::
+
+## El teorema és un arbre escrit en una línia
+
+Aquesta és la traducció visual del teorema, i és la que de veritat cal interioritzar. Si us quedes només amb la fórmula, l'oblidaràs; si us quedes amb l'arbre, la fórmula la reconstruïs sola.
+
+- **Primer nivell de l'arbre**: la partició $A_1, A_2, \dots, A_n$. Les seves probabilitats sumen 1.
+- **Segon nivell**: probabilitats condicionades $P(B \mid A_i)$. En cada node, les dues branques ($B$ i $\overline{B}$) sumen 1.
+- **Càlcul **: Multiplica al llarg de cada camí i suma els camins que acaben a $B$.
+
+Exactament les tres regles de l'arbre ponderat que ja coneixien, ara amb nom i cognoms. El sumatori $\sum_i P(A_i)P(B \mid A_i)$ és l'escriptura comprimida de «recorre les branques favorables, multiplica dins de cadascuna i suma entre elles».
+
+::: {.callout-tip}
+## Quan l'arbre i quan la fórmula coincideixi
+
+Amb dues o tres causes, dibuixa l'arbre: es veu tot i et protegeix d'oblidar un camí. Amb cinc o deu causes, el dibuix no cap i la fórmula (o, millor, una taula de quatre columnes com la que veuràs en 4.10) és imprescindible. L'arbre és la comprensió; la fórmula és l'eina de treball.
+:::
+
+### Les tres factories
+
+Una empresa elabora les seves peces en tres factories. El percentatge de producció i el de peces defectuoses de cada factoria es recullen en la taula:
+
+| Concepte | Factoria 1 | Factoria 2 | Factoria 3 |
+|---|---|---|---|
+| Producció | 60 % | 25 % | 15 % |
+| Defectuoses | 1 % | 4 % | 2 % |
+
+Es tria una peça a l'atzar de tota la producció. Quina és la probabilitat que sigui defectuosa?
+
+**Pas 1: definir els successos.**
+
+$$
+F_i = \text{peça fabricada en la factoria } i; \qquad D = \text{peça defectuosa}
+$$
+
+**Pas 2: comprovar que és un sistema complet.** Una peça es fabrica en una sola factoria, després $F_i \cap F_j = \varnothing$; i tota peça es fabrica en alguna de les tres, després $F_1 \cup F_2 \cup F_3 = E$. A més:
+
+$$
+0{,}60 + 0{,}25 + 0{,}15 = 1 \ \checkmark
+$$
+
+**Pas 3: identificar les dades.** Els percentatges de producció són els **pesos** i els defectes són les **condicionades**:
+
+$$
+P(F_1) = 0{,}60, \qquad P(F_2) = 0{,}25, \qquad P(F_3) = 0{,}15
+$$
+
+$$
+P(D \mid F_1) = 0{,}01, \qquad P(D \mid F_2) = 0{,}04, \qquad P(D \mid F_3) = 0{,}02
+$$
+
+**Pas 4: aplicar el teorema.**
+
+$$
+P(D) = P(F_1)P(D \mid F_1) + P(F_2)P(D \mid F_2) + P(F_3)P(D \mid F_3)
+$$
+
+$$
+P(D) = 0{,}60 \cdot 0{,}01 + 0{,}25 \cdot 0{,}04 + 0{,}15 \cdot 0{,}02
+$$
+
+$$
+P(D) = 0{,}006 + 0{,}010 + 0{,}003 = 0{,}019
+$$
+
+La probabilitat de triar una peça defectuosa és del $1{,}9\ \%$.
+
+**Pas 5: verificar.** El resultat $1{,}9$ està entre el mínim ($1$) i el màxim ($4$) de les taxes de defectes. Ha de ser així **sempre**, i en l'apartat de pensament crític veuràs per què.
+
+**Comentari final.** Observa un detall que gairebé ningú mira la primera vegada: la factoria amb **més defectes per peça** és la 2, però la que aporta més defectuoses al total és també la 2 ($0{,}010$ de $0{,}019$) per molt poc sobre l'1 ($0{,}006$), i això a pesar que la 1 fabrica més del doble de peces. Volum i qualitat competeixen en cada sumant, i qui guanya depèn dels números concrets.
+
+### Applet · Les tres factories {.unnumbered}
+
+Modifica els percentatges de producció i de defectes i observa com es reparteix la contribució de cada factoria al total.
+
+::: {#panel-tres-factorias .applet-panel data-applet-est4="tresFactorias"}
+:::
+
+Proveu aquest experiment: manteniu les taxes de defectes i canvieu la producció a $90\ \%$, $5\ \%$ i $5\ \%$. Veràs que el major aportador de peces defectuoses passa a ser la factoria de **millor** qualitat, simplement perquè fabrica gairebé tot.
+
+### Les dues urnes i la moneda
+
+Es disposa de dues urnes. L'urna verda conté 3 boles blanques i 2 negres; l'urna vermella conté 4 blanques i 1 negra. Es llança una moneda: si surt cara s'extreu una bola de l'urna verda, i si surt creu, de l'urna vermella. Quina és la probabilitat que la bola sigui blanca?
+
+**Pas 1.** Successos: $V =$ extreu de l'urna verda, $R =$ extreu de l'urna vermella, $B =$ bola blanca.
+
+**Pas 2.** $V$ i $R$ formen un sistema complet: $V \cap R = \varnothing$ i $V \cup R = E$, amb
+
+$$
+P(V) = P(R) = 0{,}5 \ \Rightarrow \ 0{,}5 + 0{,}5 = 1 \ \checkmark
+$$
+
+**Pas 3.** Les condicionades es llegeixen directament en la composició de cada urna:
+
+$$
+P(B \mid V) = \frac{3}{5} = 0{,}6, \qquad P(B \mid R) = \frac{4}{5} = 0{,}8
+$$
+
+**Pas 4.** Apliquem el teorema:
+
+$$
+P(B) = P(V)P(B \mid V) + P(R)P(B \mid R) = 0{,}5 \cdot \frac{3}{5} + 0{,}5 \cdot \frac{4}{5} = 0{,}30 + 0{,}40 = 0{,}70
+$$
+
+**Pas 5.** Verificació doble. D'una banda, $0{,}6 \le 0{,}7 \le 0{,}8$ $\checkmark$. Per un altre, la probabilitat de negra ha de completar la unitat:
+
+$$
+P(N) = 0{,}5 \cdot \frac{2}{5} + 0{,}5 \cdot \frac{1}{5} = 0{,}20 + 0{,}10 = 0{,}30, \qquad 0{,}70 + 0{,}30 = 1 \ \checkmark
+$$
+
+**Comentari final.** És el mateix càlcul que hicisti amb l'arbre en l'apartat 4.5. L'única cosa que heu canviat és que ara **té nom i demostració**. Aquí les dues urnes tenen el mateix nombre de boles, i per això funcionaria també la drecera d'ajuntar-les totes: $7$ blanques de $10$ boles donen $0{,}7$. En l'exemple següent aquesta drecera rebenta.
+
+### Dues urnes de diferent grandària
+
+Es disposa de dues urnes: $U_1$ conté 2 boles blanques i 12 negres, i $U_2$ conté 3 blanques i 10 negres. Es tria una urna a l'atzar i s'extreu una bola. Troba la probabilitat que sigui negra i la que sigui blanca.
+
+**Pas 1.** Dades. Ara $U_1$ té $14$ boles i $U_2$ té $13$:
+
+$$
+P(U_1) = P(U_2) = 0{,}5, \qquad P(N \mid U_1) = \frac{12}{14}, \qquad P(N \mid U_2) = \frac{10}{13}
+$$
+
+**Pas 2.** Probabilitat total de bola negra:
+
+$$
+P(N) = 0{,}5 \cdot \frac{12}{14} + 0{,}5 \cdot \frac{10}{13} = \frac{6}{14} + \frac{5}{13} = \frac{3}{7} + \frac{5}{13} = \frac{39 + 35}{91} = \frac{74}{91}
+$$
+
+$$
+P(N) \approx 0{,}4286 + 0{,}3846 = 0{,}8132
+$$
+
+**Pas 3.** Per contra:
+
+$$
+P(\text{blanca}) = 1 - 0{,}8132 = 0{,}1868
+$$
+
+**Pas 4.** Comprovació per la via directa, que és el control que mai has de saltar-te:
+
+$$
+P(\text{blanca}) = 0{,}5 \cdot \frac{2}{14} + 0{,}5 \cdot \frac{3}{13} = \frac{1}{14} + \frac{3}{26} = \frac{13 + 21}{182} = \frac{34}{182} = \frac{17}{91} \approx 0{,}1868 \ \checkmark
+$$
+
+::: {.callout-caution}
+## L'error clàssic d'aquest exemple
+
+Aquí **no** es pot sumar tot i dir «hi ha 5 blanques entre 27 boles», és a dir, $\frac{5}{27} \approx 0{,}185$.
+
+Encara que el nombre se sembli al correcte ($0{,}1868$), el raonament és **fals**. Les urnes tenen una mida diferent però la **misma** probabilitat de ser triades, així que les boles de $U_2$ estan sobrerepresentades: cada bola de $U_2$ té probabilitat $\tfrac{1}{2}\cdot\tfrac{1}{13} = \tfrac{1}{26}$ de sortir, mentre que cada bola de $U_1$ només té $\tfrac{1}{2}\cdot\tfrac{1}{14} = \tfrac{1}{28}$. No són 27 boles equiprobables, i per tant Laplace no s'aplica al munt conjunt.
+:::
+
+**Comentari final.** Que els dos valors quedin tan a prop és una casualitat d'aquestes dades: $14$ i $13$ són mides semblants. Canvia $U_2$ per una urna amb 3 blanques i 1 negra i veuràs que la drecera es desploma: el teorema donaria $0{,}5\cdot\tfrac{2}{14} + 0{,}5\cdot\tfrac{3}{4} \approx 0{,}446$, mentre que el recompte conjunt donaria $\tfrac{5}{18} \approx 0{,}278$. Un error de l'ordre de $60\ \%$.
+
+### Applet · Dues urnes i una moneda {.unnumbered}
+
+Canvia la composició de les dues urnes i compara el valor correcte que dóna el teorema amb el qual donaria el recompte conjunt de totes les boles.
+
+::: {#panel-urnas-moneda .applet-panel data-applet-est4="urnasMoneda"}
+:::
+
+Cerca una configuració on els dos valors coincideixin exactament i una altra en la qual difereixin més de $0{,}2$. Després intenta enunciar tu la condició: els dos coincideixen només quan les urnes tenen el mateix nombre de boles.
+
+### Test mèdic: el que prepara Bayes
+
+Una malaltia afecta el $1\ \%$ de la població. Existeix una prova que detecta la malaltia en el $99\ \%$ dels malalts, però que també dóna positiu en el $5\ \%$ de les persones sanes. Es tria una persona a l'atzar i se li fa la prova. Quina és la probabilitat que doni positiu?
+
+**Pas 1.** Successos:
+
+$$
+Enf = \text{estar malalt}, \qquad San = \text{estar sa}, \qquad Pos = \text{el test dóna positiu}
+$$
+
+**Pas 2.** La partició és $\{Enf, San\}$, la més senzilla de totes (un esdeveniment i el seu contrari), amb
+
+$$
+P(Enf) = 0{,}01, \qquad P(San) = 0{,}99, \qquad 0{,}01 + 0{,}99 = 1 \ \checkmark
+$$
+
+**Pas 3.** Condicionades. La primera és la **sensibilitat** de la prova; la segona, la **taxa de falsos positius**:
+
+$$
+P(Pos \mid Enf) = 0{,}99, \qquad P(Pos \mid San) = 0{,}05
+$$
+
+**Pas 4.** Apliquem el teorema:
+
+$$
+P(Pos) = P(Enf)P(Pos \mid Enf) + P(San)P(Pos \mid San)
+$$
+
+$$
+P(Pos) = 0{,}01 \cdot 0{,}99 + 0{,}99 \cdot 0{,}05 = 0{,}0099 + 0{,}0495 = 0{,}0594
+$$
+
+**Pas 5.** Verificació: $0{,}05 \le 0{,}0594 \le 0{,}99$ $\checkmark$, i el valor està enganxat a l'extrem inferior perquè el pes del grup «sans» és enorme.
+
+Gairebé el $6\ \%$ de la població donaria positiu, però només el $1\ \%$ està malalta. Ja només amb això saps que **la majoria dels positius no són malalts**, encara que encara no hàgim calculat quants.
+
+::: {.callout-important}
+## La pregunta que encara no podem respondre
+
+Si a tu t'ha donat positiu, quina és la probabilitat que estiguis realment malalt?
+
+Observa on està la dada reveladora: d'aquests $0{,}0594$, només $0{,}0099$ correspon a malalts reals. És a dir, la part «bona» del total és aproximadament una sisena part. Deixa la pregunta oberta: es respon amb el teorema de Bayes, en l'apartat 4.10.
+:::
+
+::: {.callout-tip}
+## El mateix càlcul amb freqüències naturals
+
+Traduir a persones concretes fa transparent el resultat. Sobre $10\ 000$ persones:
+
+- Infermes: $100$. D'elles donen positiu $99$.
+- Sanes: $9\ 900$. D'elles donen positiu $495$.
+- Total de positius: $99 + 495 = 594$, és a dir, $\frac{594}{10\ 000} = 0{,}0594$ $\checkmark$.
+
+Quan un problema de probabilitat total o de Bayes se'l resisteixi, traduí-lo a «de cada $10\ 000$ persones...». És el mateix càlcul amb nombres sencers i sense comes decimals.
+:::
+
+## Mètode de resolució en cinc passos
+
+| Pas | Acció | Control |
+|---|---|---|
+| 1 | Identificar el succés $B$ pel qual pregunta l'enunciat | Sol ser l'«efecte» |
+| 2 | Identifica la partició $A_1, \dots, A_n$ | Són les «causes» o el primer nivell de l'arbre |
+| 3 | Comprova que $\sum P(A_i) = 1$ | Si no sumen 1, hi ha un error |
+| 4 | Escriu les condicionades $P(B \mid A_i)$ | Ull: no són $P(A_i \mid B)$ |
+| 5 | Multiplica i suma | El resultat ha d'estar entre el menor i el major dels $P(B \mid A_i)$ |
+
+::: {.callout-tip}
+## Com distingir la partició de l'esdeveniment $B$ quan l'enunciat és confús
+
+- La **partició** respon a la pregunta «d'on ve?»: quina factoria, quina urna, quina màquina, quin proveïdor, quin grup de població.
+- El **succès $B$** respon a «què li passa?»: és defectuosa, és blanca, dóna positiu, aprova, falla.
+
+Si dubtes, fixi't en els percentatges de l'enunciat. Els que **sumeixen 100%** entre si són la partició. Els que **no sumen res en particular** són les condicionades: en l'exemple de les factories, $1 + 4 + 2 = 7$, i aquest $7$ no significa absolutament res.
+:::
+
+::: {.callout-caution}
+## L'error més freqüent de l'apartat: invertir la barra
+
+Les dades de l'enunciat són gairebé sempre del tipus «el $4\ \%$ de les peces de la factoria 2 són defectuoses», és a dir, $P(D \mid F_2) = 0{,}04$. No és el mateix que «el $4\ \%$ de les peces defectuoses són de la factoria 2», que seria $P(F_2 \mid D) = 0{,}04$.
+
+Regla pràctica: en l'expressió $P(B \mid A)$, l'esdeveniment $A$ és el **col·lectiu dins del qual estàs mirant**. «Dels malalts, el 99% dóna positiu» descriu el col·lectiu dels malalts, després és $P(Pos \mid Enf)$. Marca en l'enunciat la paraula «de» i veuràs la barra.
+:::
+
+### Applet · Mètode de resolució en cinc passos {.unnumbered}
+
+L'applet et proposa un enunciat i t'obliga a recórrer els cinc passos en ordre: primer assenyales l'efecte, després la partició, després comproves la suma, després col·loca les condicionades i només llavors et deixa calcular.
+
+::: {#panel-cinco-pasos .applet-panel data-applet-est4="cincoPasos"}
+:::
+
+Utilitzeu-ho fins que el pas 3 (comproveu que els pesos sumen 1) us surti de forma automàtica, sense pensar-ho.
+
+## Pensament crític: el teorema és una mitjana ponderada
+
+Aquesta interpretació és la més útil de totes, i la que més errors t'evitarà. Com $\sum_i P(A_i) = 1$, l'expressió
+
+$$
+P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)
+$$
+
+és exactament una **mitjana aritmètica ponderada** de les probabilitats condicionades $P(B \mid A_i)$, on els pesos són les probabilitats $P(A_i)$. És la mateixa estructura que la mitjana ponderada de les notes d'un curs: nota final igual a suma de (pes de l'examen per nota de l'examen), amb els pesos sumant 1.
+
+Tres conseqüències que convé extreure amb detall.
+
+**1. El resultat sempre queda entre el mínim i el màxim.**
+
+$$
+\min_i P(B \mid A_i) \ \le \ P(B) \ \le \ \max_i P(B \mid A_i)
+$$
+
+En l'exemple de les factories, $0{,}01 \le 0{,}019 \le 0{,}04$ $\checkmark$. Si obteniu $P(D) = 0{,}07$, sabeu l'instant que us heu equivocat **sense revisar ni un sol càlcul**. És el control de qualitat més rendible del tema: costa cinc segons i detecta la majoria dels errors d'embalum.
+
+**2. Posen més les causes més freqüents.** La factoria 2 és la més pota ($4\ \%$ de defectes), però com només produeix el $25\ \%$, aporta $0{,}010$ al total, poc més que la factoria 1, que amb un $1\ \%$ de defectes aporta $0{,}006$ per fabricar el $60\ \%$ de les peces. Una causa mediocre i molt freqüent pot aportar més problemes que una causa desastrosa i rara.
+
+**3. La intuïció falla quan els pesos són molt desiguals.** És el que ocorre en la prova mèdica: la taxa de falsos positius sembla petita ($5\ \%$), però s'aplica al $99\ \%$ de la població, mentre que l'altíssima sensibilitat ($99\ \%$) s'aplica només al $1\ \%$. Resultat: la majoria dels positius són falsos. I observa que la mitjana ponderada, $0{,}0594$, està moltíssim més prop del $0{,}05$ que del $0{,}99$, precisament perquè el pes dels sans aixafa el del grup malalt.
+
+::: {.callout-note}
+## Un cas límit que aclareix la fórmula
+
+Què passa si totes les condicionades són iguals, $P(B \mid A_i) = p$ per a tot $i$? Llavors
+
+$$
+P(B) = \sum_i P(A_i)\cdot p = p \sum_i P(A_i) = p \cdot 1 = p
+$$
+
+És a dir, si l'efecte és igual de probable en totes les causes, la partició **no aporta informació** i el repartiment és irrellevant. Traduït: si les tres factories tinguessin el mateix $2\ \%$ de defectes, tancar una o ampliar una altra no canviaria res la qualitat global. Aquest cas és la definició que $B$ sigui **independent** de la partició.
+:::
+
+### Una pregunta més per a debatre
+
+Si en l'exemple de les factories es tanqués la factoria 2 i la seva producció es repartís a parts iguals entre les altres dues, baixaria la taxa de defectes?
+
+Pensall abans de mirar: la factoria que es tanca és la pitjor de les tres, així que sembla que sí. Però quant? Baixaria fins al $1\ \%$, que és la millor taxa disponible?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Els pesos nous són $P(F_1) = 0{,}60 + 0{,}125 = 0{,}725$ i $P(F_3) = 0{,}15 + 0{,}125 = 0{,}275$, que sumen 1 $\checkmark$. Les taxes de defectes no canvien, perquè tancar una factoria no millora les màquines de les altres:
+
+$$
+P(D) = 0{,}725 \cdot 0{,}01 + 0{,}275 \cdot 0{,}02 = 0{,}00725 + 0{,}0055 = 0{,}01275
+$$
+
+Baixaria del $1{,}9\ \%$ al $1{,}275\ \%$: una millora considerable, però **no** fins al $1\ \%$, perquè la factoria 3 segueix duplicant la taxa de l'1 i ara carrega amb més producció. El nou valor està, com sempre, entre $0{,}01$ i $0{,}02$ $\checkmark$.
+
+Un exercici excel·lent per a veure que el teorema no només descriu: permet **simular decisions** abans de prendre-les. Preguntes encadenades per a seguir el debat: què seria més eficaç, tancar la factoria 2 o aconseguir que baixi la seva taxa del $4\ \%$ al $2\ \%$? I si repartir la producció de la 2 obligués a forçar les màquines i pugés les altres dues taxes mig punt?
+:::
+
+## Activitats proposades amb solució
+
+Intenta cada activitat abans d'obrir la solució. Comença sempre comprovant que els pesos sumen 1 i acaba sempre comprovant que el resultat queda entre el menor i el major dels $P(B \mid A_i)$.
+
+**1.** La taula mostra el percentatge de producció i de caragols defectuosos que fabriquen tres màquines. Troba la probabilitat que un cargol triat a l'atzar sigui defectuós.
+
+| Concepte | Màquina 1 | Màquina 2 | Màquina 3 |
+|---|---|---|---|
+| Producció | 35 % | 40 % | 25 % |
+| Defectuosos | 3 % | 2 % | 4 % |
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Primer el control: $0{,}35 + 0{,}40 + 0{,}25 = 1$ $\checkmark$.
+
+$$
+P(D) = 0{,}35 \cdot 0{,}03 + 0{,}40 \cdot 0{,}02 + 0{,}25 \cdot 0{,}04 = 0{,}0105 + 0{,}0080 + 0{,}0100 = 0{,}0285
+$$
+
+És a dir, el $2{,}85\ \%$, valor comprès entre el $2\ \%$ i el $4\ \%$ $\checkmark$. Guarda aquests tres productes: els vas a reutilitzar en les activitats de l'apartat 4.10.
+:::
+
+**2.** En un institut, el $45\ \%$ dels alumnes són de ciències i la resta són de lletres. Aproven matemàtiques el $80\ \%$ dels de ciències i el $60\ \%$ dels de lletres. Triat un alumne a l'atzar, quina és la probabilitat que aprovi matemàtiques?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+La partició és $\{C, L\}$ amb $P(C) = 0{,}45$ i $P(L) = 1 - 0{,}45 = 0{,}55$:
+
+$$
+P(Ap) = 0{,}45 \cdot 0{,}80 + 0{,}55 \cdot 0{,}60 = 0{,}36 + 0{,}33 = 0{,}69
+$$
+
+És a dir, el $69\ \%$, entre el $60\ \%$ i el $80\ \%$ $\checkmark$, i més a prop del $60\ \%$ perquè el grup de lletres és major. Observa el detall de l'enunciat: «la resta» t'obliga a calcular $0{,}55$; aquest és el pas que més s'oblida.
+:::
+
+**3.** Una urna conté 4 boles vermelles i 6 blaves. S'extreu una bola, no es torna, i s'extreu una segona. Quina és la probabilitat que la segona sigui vermella?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+La partició no és «de quina urna», sinó **el color de la primera bola**: $\{R_1, A_1\}$.
+
+$$
+P(R_2) = \frac{4}{10}\cdot\frac{3}{9} + \frac{6}{10}\cdot\frac{4}{9} = \frac{12}{90} + \frac{24}{90} = \frac{36}{90} = 0{,}4
+$$
+
+Resultat notable: coincideix amb $P(R_1) = \tfrac{4}{10} = 0{,}4$. No és casualitat. Sense informació sobre la primera extracció, la segona bola té exactament les mateixes probabilitats que la primera; és la propietat de **intercanviabilitat**, i explica per què en un sorteig dóna igual l'ordre en què et toqui triar.
+
+Aquest exemple ensenya a més que la partició no ha de ser un «lloc de procedència»: pot ser el resultat d'una etapa anterior del propi experiment.
+:::
+
+**4.** Tres proveïdors subministren components a una fàbrica: $A$ el $50\ \%$, $B$ el $30\ \%$ i $C$ el $20\ \%$. La proporció de components que fallen és del $2\ \%$, $3\ \%$ i $5\ \%$ respectivament. Quin percentatge del total falla?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+P(F) = 0{,}50 \cdot 0{,}02 + 0{,}30 \cdot 0{,}03 + 0{,}20 \cdot 0{,}05 = 0{,}010 + 0{,}009 + 0{,}010 = 0{,}029
+$$
+
+El $2{,}9\ \%$, entre el $2\ \%$ i el $5\ \%$ $\checkmark$. Fixa't en alguna cosa cridaner: el proveïdor $A$ (el més gran i el millor) i el proveïdor $C$ (el més petit i el pitjor) aporten **exactament el mateix**, $0{,}010$ cadascun. Volum i qualitat es compensen al mil·límetre amb aquestes dades.
+:::
+
+**5.** En una població, el $30\ \%$ són fumadors. La probabilitat de patir certa afecció respiratòria és del $25\ \%$ entre els fumadors i del $7\ \%$ entre els no fumadors. Calcula la probabilitat que una persona triada a l'atzar pateixi l'afecció.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+P = 0{,}30 \cdot 0{,}25 + 0{,}70 \cdot 0{,}07 = 0{,}075 + 0{,}049 = 0{,}124
+$$
+
+El $12{,}4\ \%$, entre el $7\ \%$ i el $25\ \%$ $\checkmark$. I una lectura interessant: els fumadors són només el $30\ \%$ de la població, però aporten $0{,}075$ dels $0{,}124$ casos, és a dir el $60{,}5\ \%$ dels afectats. Aquest percentatge és justament la resposta que donarà Bayes en l'apartat següent.
+:::
+
+**6.** Es llança un dau. Si surt 1 o 2, s'extreu una bola d'una urna amb 3 blanques i 2 negres; en cas contrari, d'una urna amb 1 blanca i 4 negres. Troba la probabilitat d'obtenir bola blanca.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Els pesos vénen del dau, i convé agrupar cares:
+
+$$
+P(U_1) = \frac{2}{6} = \frac{1}{3}, \qquad P(U_2) = \frac{4}{6} = \frac{2}{3}, \qquad \frac{1}{3} + \frac{2}{3} = 1 \ \checkmark
+$$
+
+$$
+P(B) = \frac{1}{3}\cdot\frac{3}{5} + \frac{2}{3}\cdot\frac{1}{5} = \frac{3}{15} + \frac{2}{15} = \frac{5}{15} = \frac{1}{3} \approx 0{,}333
+$$
+
+Entre $\tfrac{1}{5} = 0{,}2$ i $\tfrac{3}{5} = 0{,}6$ $\checkmark$. Agrupar les sis cares del dau en dues branques és perfectament legítim: l'única cosa que necessita el teorema és que les causes siguin incompatibles i cobreixin tot $E$, no que siguin successos elementals.
+:::
+
+**7.** (Per a pensar.) En l'exemple de les factories, quina de les tres aporta més peces defectuoses al total? I quin té pitjor qualitat?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Aporta més la **factoria 2** ($0{,}010$ dels $0{,}019$, és a dir el $53\ \%$ de totes les defectuoses), i a més és també la de **pitjor qualitat** ($4\ \%$). Aquí les dues preguntes tenen la mateixa resposta, però això és una coincidència d'aquestes dades.
+
+Canvia la producció a $90\ \%$, $5\ \%$, $5\ \%$ mantenint les taxes de defectes:
+
+$$
+P(D) = 0{,}90\cdot0{,}01 + 0{,}05\cdot0{,}04 + 0{,}05\cdot0{,}02 = 0{,}009 + 0{,}002 + 0{,}001 = 0{,}012
+$$
+
+Ara l'aportador més gran és la factoria 1 ($0{,}009$ de $0{,}012$, el $75\ \%$), que és precisament **la de millor qualitat**. La responsabilitat sobre un problema no coincideix necessàriament amb la taxa de fallada, i aquesta distinció és just la que resoldrà Bayes: «quanta culpa té cada causa del que ha passat?» és una pregunta diferent de «quina causa és més ferralla?».
+:::
+
+## Pont al teorema de Bayes
+
+El teorema de la probabilitat total recorre l'arbre **de dalt a baix**: conegudes les causes, calcula la probabilitat de l'efecte.
+
+$$
+\text{Cautes} \longrightarrow \text{Efecte}: \qquad P(B) = \sum_{i=1}^{n} P(A_i)P(B \mid A_i)
+$$
+
+Però en la pràctica gairebé sempre ens interessa la direcció contrària. El control de qualitat no pregunta «quina probabilitat hi ha que surti una peça defectuosa?», sinó: **he trobat una peça defectuosa, de quina factoria és més probable que vingui?** El metge no pregunta per la probabilitat d'un positiu, sinó per la d'estar malalt donat un positiu. El jurat no pregunta per la probabilitat de trobar una prova, sinó per la que l'acusat sigui culpable donada la prova.
+
+A l'apartat 4.10, el teorema de Bayes **inverteix la fletxa**:
+
+$$
+\text{Efecte} \longrightarrow \text{Cautes}: \qquad P(A_j \mid B) = \frac{P(A_j) \cdot P(B \mid A_j)}{\displaystyle\sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)}
+$$
+
+::: {.callout-important}
+## Mira el denominador
+
+És **exactament** el teorema de la probabilitat total que acabeu d'aprendre. Per això aquest apartat era imprescindible: sense ell, Bayes no es pot ni escriure.
+
+I mira el numerador: és **un només** dels sumands del denominador. Bayes és, en el fons, la regla de Laplace aplicada al conjunt dels camins que acaben en $B$: «de tot el que arriba a $B$, quina fracció passa per $A_j$». Bayes calcula probabilitats **després** de realitzar l'experiment; s'ocupa de l'estudi de l'anomenada **probabilitat a posteriori**.
+:::
+
+## Repàs ràpid
+
+- Un **sistema complet d'esdeveniments** és una partició de $E$: successos incompatibles dos a dos la unió dels quals és tot l'espai mostral. Les seves probabilitats sumen 1, i aquesta suma és el teu primer control d'errors.
+- La partició més freqüent en els exàmens és $\{A, \overline{A}\}$.
+- **Teorema de la probabilitat total**: $P(B) = \sum_i P(A_i)P(B \mid A_i)$. Es demostra en tres línies: trossejar $B$, sumar trossos incompatibles i aplicar la regla del producte.
+- És un **arbre escrit en una línia**: primer nivell la partició, segon nivell les condicionades, multiplicar per camins i sumar els favorables.
+- Mètode en cinc passos: efecte, partició, comprovar que els pesos sumen 1, condicionades en el sentit correcte, multiplicar i sumar.
+- No inverteixis la barra: les dades de l'enunciat són $P(B \mid A_i)$, mai $P(A_i \mid B)$.
+- El teorema és una **mitjana ponderada** de les condicionades, així que el resultat queda sempre entre la menor i la major d'elles.
+- Amb urnes de diferent grandària triades amb la mateixa probabilitat, **no** es poden ajuntar totes les boles: cada bola de l'urna petita pesa més.
+- El denominador de Bayes és aquest teorema. Ja tens muntada la meitat de l'apartat següent.

@@ -1,0 +1,195 @@
+---
+title: "Tema 3.7 Sistemes homogenis"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Sistemes d'equacions (Part 7 de 9)"
+filename: 07-sistemas-homogeneos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Un sistema és homogeni quan tots els seus termes independents són zero. Sempre és compatible, perquè la solució trivial el compleix, i l'única pregunta és si aquesta és l'única solució o hi ha infinites. El decideix el rang enfront del nombre d'incògnites."
+categories: [sistemes d'equacions, sistemes homogenis, solució trivial, rang, solucions infinites, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Un tipus de sistema que mai falla
+
+Un sistema és **homogeni** quan tots els termes independents són zero cite:file:245:
+
+$$
+\left\{\begin{aligned}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &= 0 \\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &= 0 \\
+&\;\vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= 0
+\end{aligned}\right.
+$$
+
+I té una propietat que ho fa especial: **sempre** és compatible.
+
+::: {.callout-important}
+## Per què un homogeni mai no és incompatible
+
+Dues raons, i les dues són bones.
+
+**La directa.** Prenent totes les incògnites iguals a zero, cada equació es compleix: $0 = 0$. Aquesta és la **solució trivial**, i sempre hi ha cite:file:245.
+
+**La de Rouché-Frobenius.** Les matrius $A$ i $A^{*}$ només es diferencien en una columna de **zeros**, i una columna de zeros no aporta rang. Per tant $\operatorname{rg}(A) = \operatorname{rg}(A^{*})$ **sempre**, i el teorema diu que el sistema és compatible cite:file:245.
+
+La segona raó és la que convé saber dir en un examen, perquè explica el fenomen en lloc de només comprovar-lo.
+:::
+
+## L'única pregunta que queda
+
+Si un homogeni sempre és compatible, la classificació es redueix a dos casos cite:file:245:
+
+| Rang davant d'incògnites | Tipus | Solucions |
+|---|---|---|
+| $\operatorname{rg}(A) = n$ | SCD | **només** la trivial |
+| $\operatorname{rg}(A) < n$ | SCI | infinites, a més de la trivial |
+
+I per a sistemes quadrats hi ha una drecera immediata: basta mirar si $|A| = 0$. Si el determinant no s'anul·la, el rang és màxim i només hi ha la trivial cite:file:250.
+
+::: {.callout-note}
+## El que es pregunta de veritat en un examen
+
+Ningú et felicitarà per trobar la solució trivial: és aquí per definició i en general **no té interès** cite:file:250.
+
+Quan un exercici demana resoldre un homogeni, el que cerca és la **família paramètrica** de solucions no trivials. I si el sistema només té la trivial, el que espera és que ho justifiquis amb el rang o amb el determinant.
+:::
+
+## Exemple resolt del llibre
+
+$$
+\left\{\begin{aligned} 2x-3y+z &= 0 \\ -2x-2z &= 0 \\ -3y-z &= 0 \end{aligned}\right.
+$$
+
+**Pas 1.** Es calcula el rang de la matriu de coeficients. Surt $\operatorname{rg}(A) = 2$ cite:file:245.
+
+**Pas 2.** Es compara amb el nombre d'incògnites: $2 < 3$, després el sistema és **compatible indeterminat**.
+
+**Pas 3.** Es prescindeix d'una equació, la que sobra, i es passa una incògnita al segon membre. Amb $z = \lambda$ s'obté:
+
+$$
+x = -\lambda, \qquad y = -\tfrac{\lambda}{3}, \qquad z = \lambda
+$$
+
+que amb $\lambda$ recorrent els reals dóna totes les solucions [citi:file:245].
+
+::: {.callout-tip}
+## Comprova que el trivial està inclòs
+
+Substitueix $\lambda = 0$ en la solució anterior: surt $x=y=z=0$, trivial.
+
+Aquesta comprovació és un bon control. En un homogeni, la solució paramètrica **deu** contenir la trivial. Si en posar el paràmetre a zero no t'hi surt, hi ha un error de signe en alguna part.
+:::
+
+### Applet · Sistemes homogenis {.unnumbered}
+
+<div data-applet-sis="homogeneo"></div>
+
+## L'estructura de les solucions
+
+Els homogenis tenen una propietat que **cap altre sistema** té, i val la pena veure-la.
+
+Si $u$ i $v$ són dues solucions d'un homogeni, llavors:
+
+- **$u + v$** també és solució.
+- **$k\cdot u$** també és solució, per a qualsevol número $k$.
+
+::: {.callout-important}
+## I això falla en els no homogenis
+
+Pensa per què. Si $u$ i $v$ compleixen $Au = 0$ i $Av = 0$, llavors $A(u+v) = Au + Av = 0 + 0 = 0$. Funciona perquè els zeros se sumen i continuen sent zero.
+
+Però si el sistema fos $Au = B$ amb $B \neq 0$, llavors $A(u+v) = B + B = 2B \neq B$: la suma **no** és solució.
+
+Aquesta diferència és la que fa que les solucions d'un homogeni formin una estructura ordenada, generada per unes poques solucions bàsiques, mentre que les d'un sistema qualsevol no.
+:::
+
+### Applet · Solucions d'un homogeni {.unnumbered}
+
+<div data-applet-sis="homobase"></div>
+
+## Homogenis amb paràmetre
+
+És un exercici molt freqüent, i té un avantatge sobre el cas general: **no cal comparar dos rangs**, perquè sempre coincideixen. Basta estudiar el rang de $A$.
+
+### Exemple del llibre
+
+$$
+\left\{\begin{aligned} ax+y+z &= 0 \\ -y+2az &= 0 \\ -x+ay &= 0 \end{aligned}\right.
+$$
+
+Es calcula el determinant en funció de $a$ i s'iguala a zero. El valor crític és $a=0$ cite:file:245:
+
+- Si $a \neq 0$, el determinant no s'anul·la, l'interval és 3 i igual al nombre d'incògnites: **només la solució trivial**.
+- Si $a = 0$, l'interval baix a 2 i hi ha **infinites** solucions, que s'expressen amb un paràmetre cite:file:245.
+
+::: {.callout-tip}
+## La discussió d'un homogeni és més curta
+
+En un sistema qualsevol cal estudiar els dos rangs i comparar. En un homogeni, només un.
+
+I la resposta té sempre la mateixa forma: «per a tal valor del paràmetre hi ha infinites solucions; per als altres, només la trivial». Si la teva resposta diu «incompatible» en algun cas, has comès un error, perquè això és impossible en un homogeni.
+:::
+
+## Activitats proposades
+
+**1.** Torna aquest sistema homogeni cite:file:245:
+
+$$
+\left\{\begin{aligned} 5x-y+2z &= 0 \\ -2x+y-z &= 0 \\ -x-y-z &= 0 \end{aligned}\right.
+$$
+
+**2.** Discute i resol aquests sistemes homogenis cite:file:250:
+
+$$
+\text{a) } \left\{\begin{aligned} 3x+2y+z &= 0 \\ 4x+2y+3z &= 0 \\ 2x-y+3z &= 0 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} 2x+3y+z &= 0 \\ -2x+y-3z &= 0 \\ 4x+2y+4z &= 0 \end{aligned}\right.
+$$
+
+**3.** Explica com han de ser els coeficients d'un sistema homogeni perquè tingui **només** la solució trivial cite:file:245.
+
+**4.** Escriu un sistema homogeni de quatre equacions que tingui: a) solució única, b) infinites solucions. Torna cada cite:file:245.
+
+**5.** Discute i resol en funció de $m$ cite:file:245:
+
+$$
+\left\{\begin{aligned} mx+2z &= 0 \\ my-z &= 0 \\ x-y+z &= 0 \end{aligned}\right.
+$$
+
+**6.** Un sistema homogeni té tres equacions i quatre incògnites. Pot tenir només la solució trivial? Raó sense calcular res.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** El rang de la matriu de coeficients és 3, igual al nombre d'incògnites, així que l'única solució és la **trivial**: $x=y=z=0$ cite:file:249.
+
+**2.** En el determinant no s'anul·la, després només la trivial. En b cal comprovar-ho: si el determinant és zero, apareixeran infinites solucions amb un paràmetre. L'applet et dóna el rang i la família completa.
+
+**3.** Que siguin **linealment independents**, és a dir, que el rang de la matriu de coeficients iguali el nombre d'incògnites. Per a un sistema quadrat, equival al fet que $|A| \neq 0$.
+
+**4.** Per a a, n'hi ha prou amb quatre equacions el rang de les quals sigui igual al nombre d'incògnites, per exemple les de la matriu identitat més una repetida. Per a b, que el rang sigui menor: repeteix equacions o feixes proporcionals.
+
+Fixa't en el detall: amb quatre equacions pots tenir solució única **només si** hi ha com a màxim quatre incògnites i el rang arriba al nombre d'incògnites.
+
+**5.** Es calcula el determinant en funció de $m$ i s'anul·la. Per als valors crítics apareixen infinites solucions; per a la resta, només la trivial. Usa l'applet movent el lliscador i després justifica amb el determinant.
+
+**6.** **No pot.** Amb quatre incògnites i només tres equacions, el rang és com a màxim 3, sempre menor que 4. Per tant el sistema és necessàriament compatible **indeterminat** i té infinites solucions.
+
+Regla general molt útil: un sistema homogeni amb **més incògnites que equacions** sempre té solucions no trivials. I aquesta observació resol molts apartats de raonar sense escriure un sol compte.
+:::
+
+## Continua
+
+La part 8 junta tot l'anterior en l'exercici més freqüent de la prova d'accés: els **sistemes amb paràmetres**, discutits amb Rouché-Frobenius i resolts amb Cramer.

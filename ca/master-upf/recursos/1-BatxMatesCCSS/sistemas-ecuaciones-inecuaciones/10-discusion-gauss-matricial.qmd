@@ -1,0 +1,854 @@
+---
+title: "Tema 4.10 Discussió d'un sistema mitjançant el mètode de Gauss"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Sistemes d'equacions i inequacions"
+filename: 10-discusion-gauss-matricial
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Expressió matricial d'un sistema lineal, matriu de coeficients, matriu d'incògnites i matriu de termes independents, equació matricial A·X=B, matriu ampliada i escalonament sobre ella, concepte de rang a partir dels pivots, criteri de discussió comparant el rang de la matriu de coeficients amb el de l'ampliada i amb el nombre d'incògnites, graus de llibertat i solució paramètrica d'un sistema compatible indeterminat, sistemes homogenis i discussió de sistemes amb paràmetres, amb miniaplicacions manipulables."
+categories: [sistemes d'equacions, 1 Batx, matemàtiques CCSS, matriu ampliada, expressió matricial, rang, discussió de sistemes, sistemes homogenis, PARÀMETRES]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Escriu menys per a veure més
+
+Quan apliqueu el mètode de Gauss a mà, gran part del temps se us copiarà una vegada i una altra les lletres $x$, $y$, $z$, els signes $+$ i els signes $=$. Aquesta escriptura no aporta res: les incògnites estan sempre en el mateix lloc i en el mateix ordre. L'única cosa que canvia d'un pas a un altre són **els nombres**.
+
+D'aquí sorgeix una idea molt senzilla i enormement fèrtil: **prescindir de les lletres i quedar-se només amb els coeficients**, col·locats en una taula rectangular que conservi les posicions. Aquesta taula es diu **matriu**, i treballar amb ella no només estalvia escriptura, sinó que fa visible d'un cop d'ull l'estructura del sistema: on hi ha zeros, quines files s'assemblen, quantes equacions aporten informació nova.
+
+Aquest apartat té dues meitats. En la primera aprendràs a escriure un sistema en **forma matricial** i a tornar de la matriu al sistema. En la segona usaràs aquesta escriptura per a **discutir** un sistema, és a dir, per a decidir si teniu una solució, infinites o cap, i quants paràmetres necessita la resposta.
+
+## Expressió matricial de sistema
+
+::: {.callout-note}
+## Matrius associades a un sistema
+
+Donat el sistema
+$$
+\left\{
+\begin{array}{rcrcrcr}
+a_1x & + & b_1y & + & c_1z & = & d_1 \\
+a_2x & + & b_2y & + & c_2z & = & d_2 \\
+a_3x & + & b_3y & + & c_3z & = & d_3
+\end{array}
+\right.
+$$
+es defineixen:
+
+- la **matriu de coeficients** $A$, que recull els coeficients de les incògnites;
+- la **matriu d'incògnites** $X$, una columna amb $x$, $y$, $z$;
+- la **matriu de termes independents** $B$, una columna amb $d_1$, $d_2$, $d_3$.
+
+$$
+A = \begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{pmatrix}, \qquad
+X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}, \qquad
+B = \begin{pmatrix} d_1 \\ d_2 \\ d_3 \end{pmatrix}.
+$$
+:::
+
+Les **files** de $A$ corresponen a les **equacions** i les **columnes** a les **incògnites**: la primera columna guarda tots els coeficients de $x$, la segona els de $y$ i la tercera els de $z$. Per això l'ordre importa tant: si en una equació falta una incògnita, cal escriure un $0$ a la seva casella, perquè en cas contrari les columnes deixen de significar el que deuen.
+
+::: {.callout-important}
+## L'equació matricial $A\cdot X = B$
+
+El sistema complet es resumeix en una sola igualtat:
+$$
+A \cdot X = B,
+$$
+on el producte $A\cdot X$ es calcula multiplicant **cada fila de $A$ per la columna $X$**, terme a terme, i sumant:
+$$
+\begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{pmatrix}
+\cdot
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+=
+\begin{pmatrix} a_1x + b_1y + c_1z \\ a_2x + b_2y + c_2z \\ a_3x + b_3y + c_3z \end{pmatrix}.
+$$
+Igualar aquesta columna a $B$ és exactament igualar cada equació al seu terme independent.
+:::
+
+Aquesta escriptura és molt més que una abreviatura elegant. Converteix «un sistema de tres equacions» en «una equació amb una incògnita», on la incògnita és la columna $X$. Tota la teoria posterior de matrius —i bona part de l'estadística, l'economia i la informàtica que se secunden en ella— neix de prendre's de debò aquesta analogia.
+
+**Exemple 1.** Escriu en forma matricial el sistema
+$$
+\left\{
+\begin{array}{rcrcrcr}
+2x & + & y & - & 2z & = & 7 \\
+x & + & y & + & z & = & 0 \\
+3x & + & 2y & + & 2z & = & 1
+\end{array}
+\right.
+$$
+$$
+\begin{pmatrix} 2 & 1 & -2 \\ 1 & 1 & 1 \\ 3 & 2 & 2 \end{pmatrix}
+\cdot
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+=
+\begin{pmatrix} 7 \\ 0 \\ 1 \end{pmatrix}.
+$$
+
+**Exemple 2.** Escriu en forma matricial $\{x - y = 3,\ x - z = 2,\ y - z = -1\}$. Aquí a cada equació li falta una incògnita, i els zeros són imprescindibles:
+$$
+\begin{pmatrix} 1 & -1 & 0 \\ 1 & 0 & -1 \\ 0 & 1 & -1 \end{pmatrix}
+\cdot
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+=
+\begin{pmatrix} 3 \\ 2 \\ -1 \end{pmatrix}.
+$$
+
+**Exemple 3 (camí invers).** Quin sistema representa l'equació matricial següent?
+$$
+\begin{pmatrix} 3 & 0 & -1 \\ 0 & 2 & 5 \\ 1 & 1 & 0 \end{pmatrix}
+\cdot
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+=
+\begin{pmatrix} 4 \\ -1 \\ 6 \end{pmatrix}
+$$
+Es llegeix fila a fila, saltant els coeficients nuls:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+3x &  &  & - & z & = & 4 \\
+ &  & 2y & + & 5z & = & -1 \\
+x & + & y &  &  & = & 6
+\end{array}
+\right.
+$$
+
+## La matriu ampliada
+
+Per resoldre, però, no n'hi ha prou amb $A$: calen també els termes independents, perquè les operacions elementals els modifiquen igual que als coeficients.
+
+::: {.callout-note}
+## Matriu ampliada
+
+La **matriu ampliada** del sistema, que es denota $(A\,|\,B)$, s'obté afegint a $A$ la columna $B$ separada per una línia vertical:
+$$
+(A\,|\,B) = \left(\begin{array}{rrr|r}
+a_1 & b_1 & c_1 & d_1 \\
+a_2 & b_2 & c_2 & d_2 \\
+a_3 & b_3 & c_3 & d_3
+\end{array}\right).
+$$
+La línia vertical no és un signe d'operació: és només un recordatori que aquesta última columna no és el coeficient de cap incògnita, sinó el segon membre de cada equació.
+:::
+
+::: {.callout-important}
+## Les operacions elementals s'apliquen a files completes
+
+Les tres transformacions que ja coneixes —$F_i \leftrightarrow F_j$, $F_i \to kF_i$ amb $k\neq0$, $F_i \to F_i + kF_j$— s'apliquen a la matriu ampliada exactament igual que al sistema, **incloent sempre la columna de termes independents**. Oblida aquesta columna és l'error més freqüent en començar a treballar amb matrius, i produeix un sistema que ja no és equivalent a l'original.
+:::
+
+**Exemple 4 (Gauss sobre la matriu ampliada).** Resolguem una altra vegada el sistema de l'exemple 1, ara en forma matricial.
+$$
+\left(\begin{array}{rrr|r}
+2 & 1 & -2 & 7 \\
+1 & 1 & 1 & 0 \\
+3 & 2 & 2 & 1
+\end{array}\right)
+\xrightarrow{\ F_1 \leftrightarrow F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+2 & 1 & -2 & 7 \\
+3 & 2 & 2 & 1
+\end{array}\right)
+$$
+$$
+\xrightarrow{\ F_2 \to F_2 - 2F_1,\ \ F_3 \to F_3 - 3F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -1 & -4 & 7 \\
+0 & -1 & -1 & 1
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -1 & -4 & 7 \\
+0 & 0 & 3 & -6
+\end{array}\right)
+$$
+Es torna al llenguatge d'equacions i es resol cap enrere:
+$$
+3z = -6 \Rightarrow z = -2; \qquad -y - 4(-2) = 7 \Rightarrow y = 1; \qquad x + 1 - 2 = 0 \Rightarrow x = 1 .
+$$
+La solució és $(1,1,-2)$. Compara la quantitat d'escriptura amb la de l'apartat anterior: és el mateix càlcul amb la meitat de tinta i amb les columnes sempre alineades, la qual cosa redueix moltíssim els errors d'espec.
+
+### Applet · Del sistema a l'equació matricial i a la matriu ampliada {.unnumbered}
+
+Escriu un sistema (una equació per línia, amb el format `2x+y-2z=7`, admetent incògnites absents, fraccions i decimals amb coma) i l'applet construeix la matriu de coeficients $A$, la columna d'incògnites $X$, la columna de termes independents $B$, l'equació matricial $A\cdot X = B$ i la matriu ampliada $(A\,|\,B)$. També funciona al revés: introdueix una matriu ampliada fila a fila i l'applet reconstrueix el sistema d'equacions corresponent.
+
+::: {#panel-matricial .applet-panel data-applet-sys="matricial"}
+:::
+
+Practica sobretot amb sistemes als quals **els faltin incògnites**, com $x - z = 2$ o $y + z = 1$: és on s'aprèn que un espai reservat en l'equació és un $0$ en la matriu, i no una columna que desapareix. Proveu també a alterar l'ordre de les incògnites en una equació (escriure `4y+2x=6`) i comprova que l'applet les col·loca igualment en la seva columna.
+
+## El rang d'una matriu
+
+Ja saps que, en esglaonar, unes files es converteixen en files nul·les i altres conserven un pivot. Convé posar nom a aquest compte, perquè és la que decideix tot.
+
+::: {.callout-note}
+## Definició de rang
+
+El **rang** d'una matriu és el nombre de **pivots** que apareixen en portar-la a forma escalonada mitjançant operacions elementals, és a dir, el nombre de **files no nul·les** de la matriu esglaonada. S'escriu $\operatorname{rg}(A)$.
+
+Interpretat en termes del sistema: el rang és el nombre d'equacions que aporten **informació realment nova**. Les equacions redundants es converteixen en files nul·les i no compten.
+:::
+
+Encara que l'esglaonament es pot fer de diverses formes diferents, el nombre de pivots que s'obté al final és **sempre el mateix**: el rang és una propietat de la matriu, no del camí triat. A més, el rang mai pot superar ni al nombre de files ni al nombre de columnes.
+
+**Exemple 5.** En la matriu escalonada de l'exemple 4,
+$$
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -1 & -4 & 7 \\
+0 & 0 & 3 & -6
+\end{array}\right),
+$$
+hi ha tres files no nul·les, amb pivots $1$, $-1$ i $3$. Per tant $\operatorname{rg}(A) = 3$ i també $\operatorname{rg}(A\,|\,B) = 3$: afegeix la columna de termes independents no crea cap pivot nou.
+
+**Exemple 6.** Calculem els dos rangs del sistema $\{x+2y+3z=4,\ -x+3y-z=-2,\ 2x-y+4z=6\}$:
+$$
+\left(\begin{array}{rrr|r}
+1 & 2 & 3 & 4 \\
+-1 & 3 & -1 & -2 \\
+2 & -1 & 4 & 6
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 + F_1,\ \ F_3 \to F_3 - 2F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 2 & 3 & 4 \\
+0 & 5 & 2 & 2 \\
+0 & -5 & -2 & -2
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 + F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 2 & 3 & 4 \\
+0 & 5 & 2 & 2 \\
+0 & 0 & 0 & 0
+\end{array}\right)
+$$
+L'última fila és nul·la **entera**, columna de termes independents inclosa. Hi ha dos pivots en la part de coeficients i cap més en afegir l'última columna:
+$$
+\operatorname{rg}(A) = 2, \qquad \operatorname{rg}(A\,|\,B) = 2 .
+$$
+
+**Exemple 7.** I ara el sistema $\{2x-3y+z=2,\ 3x-2y+z=-4,\ -x-y=1\}$:
+$$
+\left(\begin{array}{rrr|r}
+2 & -3 & 1 & 2 \\
+3 & -2 & 1 & -4 \\
+-1 & -1 & 0 & 1
+\end{array}\right)
+\xrightarrow{\ F_1 \leftrightarrow F_3\ }
+\left(\begin{array}{rrr|r}
+-1 & -1 & 0 & 1 \\
+3 & -2 & 1 & -4 \\
+2 & -3 & 1 & 2
+\end{array}\right)
+$$
+$$
+\xrightarrow{\ F_2 \to F_2 + 3F_1,\ \ F_3 \to F_3 + 2F_1\ }
+\left(\begin{array}{rrr|r}
+-1 & -1 & 0 & 1 \\
+0 & -5 & 1 & -1 \\
+0 & -5 & 1 & 4
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+-1 & -1 & 0 & 1 \\
+0 & -5 & 1 & -1 \\
+0 & 0 & 0 & 5
+\end{array}\right)
+$$
+A la part de coeficients l'última fila és nul·la, però la matriu ampliada té aquí un $5$: aquesta fila **sí** és no nul·la i aporta un pivot més. Així:
+$$
+\operatorname{rg}(A) = 2, \qquad \operatorname{rg}(A\,|\,B) = 3 .
+$$
+Els rangs **no coincideixen**, i aquesta diferència és exactament la fila incompatible $0=5$.
+
+## El criteri de discussió
+
+Els tres exemples anteriors contenen ja tota la teoria. Només falta enunciar-la.
+
+::: {.callout-important}
+## Criteri del rang (teorema de Rouché-Frobenius)
+
+Sigui un sistema lineal $A\cdot X = B$ amb $n$ incògnites. Llavors:
+
+- Si $\operatorname{rg}(A) \neq \operatorname{rg}(A\,|\,B)$, el sistema és **incompatible** (SI): no té solució.
+- Si $\operatorname{rg}(A) = \operatorname{rg}(A\,|\,B) = n$, el sistema és **compatible determinat** (SCD): té una solució única.
+- Si $\operatorname{rg}(A) = \operatorname{rg}(A\,|\,B) = r < n$, el sistema és **compatible indeterminat** (SCI): té infinites solucions, que depenen de
+$$
+n - r
+$$
+**PARÀMETRES**. Aquest nombre s'anomena **graus de llibertat** del sistema.
+:::
+
+Convé entendre per què el criteri funciona, perquè així deixa de ser una regla que memoritzar.
+
+Que $\operatorname{rg}(A) \neq \operatorname{rg}(A\,|\,B)$ significa que, en esglaonar, ha aparegut una fila amb tots els coeficients nuls i terme independent no nul: l'equació $0 = d$ amb $d\neq0$, que cap terna pot complir. I només pot ocórrer que el rang de l'ampliada sigui **una unitat major**, mai menor, perquè afegir una columna no destrueix pivots.
+
+Que els rangs coincideixin i valguin $n$ significa que cada incògnita té el seu pivot: la substitució cap enrere determina una a una totes elles, sense marge d'elecció.
+
+I que els rangs coincideixin però siguin menors que $n$ significa que hi ha $n-r$ incògnites **sense pivot**: són lliures, se'ls assigna un paràmetre i les altres queden escrites en funció d'ells.
+
+::: {.callout-note}
+## Quadre resum per a un sistema $3\times3$
+
+| $\operatorname{rg}(A)$ | $\operatorname{rg}(A\vert B)$ | Tipus | Solucions | Geometria |
+|---|---|---|---|---|
+| $3$ | $3$ | SCD | una | tres plans amb un punt comú |
+| $2$ | $2$ | SCI | infinites, $1$ paràmetre | tres plans amb una recta comuna |
+| $1$ | $1$ | SCI | infinites, $2$ paràmetres | els tres plans coincideixen |
+| $2$ | $3$ | SI | cap | prisma triangular o dos paral·lels |
+| $1$ | $2$ | SI | cap | plans paral·lels diferents |
+:::
+
+::: {.callout-caution}
+## Compara tres números, no dos
+
+La discussió requereix mirar **tres** quantitats: $\operatorname{rg}(A)$, $\operatorname{rg}(A|B)$ i el nombre d'incògnites $n$. Una fallada típica consisteix a comprovar només que els rangs coincideixen i concloure «compatible», sense dir si és determinat o indeterminat. Un altre, encara més greu, és comparar el rang amb el nombre de **equacions** en lloc d'amb el nombre de **incògnites**.
+:::
+
+### Applet · Comparació de rangs i tipus de sistema {.unnumbered}
+
+Introdueix el sistema o directament la seva matriu ampliada. L'applet escalona, marca els pivots, calcula $\operatorname{rg}(A)$ i $\operatorname{rg}(A\,|\,B)$, els compara entre si i amb el nombre d'incògnites, i mostra la conclusió raonada: tipus de sistema, nombre de graus de llibertat i, quan procedeix, la solució escrita en forma paramètrica.
+
+::: {#panel-rangoDiscusion .applet-panel data-applet-sys="rangoDiscusion"}
+:::
+
+Un experiment que aclareix molt: part d'un sistema compatible indeterminat i canvia **només** el terme independent de l'última equació. Veràs que $\operatorname{rg}(A)$ no es mou —els coeficients no han canviat— però $\operatorname{rg}(A|B)$ puja una unitat i el sistema passa a ser incompatible. Els coeficients decideixen la «forma» del sistema; els termes independents decideixen si aquesta forma és compatible amb el que es demana.
+
+## La solució d'un sistema compatible indeterminat
+
+Quan el sistema és SCI, la resposta no és un punt sinó una **família infinita** de ternes, i cal saber escriure-la amb precisió.
+
+::: {.callout-note}
+## Com escriure la solució paramètrica
+
+1. Escalona i localitza els **pivots**. Les incògnites amb pivot són les **principals**; les que no el tenen són **lliures**.
+2. Assigna un paràmetre a cada incògnita lliure: $z = k$, i si n'hi hagués dos, $y = t$, $z = k$.
+3. Desplaça cap enrere les incògnites principals en funció dels paràmetres.
+4. Escriu la solució indicant explícitament que els paràmetres recorren tots els nombres reals: «amb $k \in \mathbb{R}$».
+:::
+
+**Exemple 8.** De l'exemple 6, la matriu escalonada era
+$$
+\left(\begin{array}{rrr|r}
+1 & 2 & 3 & 4 \\
+0 & 5 & 2 & 2 \\
+0 & 0 & 0 & 0
+\end{array}\right),
+$$
+amb $\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2 < 3 = n$: és **SCI amb un grau de llibertat**. Els pivots són a les columnes de $x$ i $y$, després $z$ és lliure. Amb $z = k$:
+$$
+5y + 2k = 2 \Rightarrow y = \dfrac{2-2k}{5}; \qquad x = 4 - 2y - 3k = 4 - \dfrac{4-4k}{5} - 3k = \dfrac{16-11k}{5} .
+$$
+$$
+x = \dfrac{16-11k}{5}, \qquad y = \dfrac{2-2k}{5}, \qquad z = k, \qquad k \in \mathbb{R}.
+$$
+Amb $k = 1$ s'obté la solució particular $(1,0,1)$, que efectivament compleix les tres equacions originals: $1+0+3=4$, $-1+0-1=-2$ i $2-0+4=6$.
+
+::: {.callout-warning}
+## El paràmetre no és una resposta a mig fer
+
+Un alumne que escriviu «$x$ depèn de $z$» no ha finalitzat l'exercici. Cal **donar el paràmetre un nom**, escriure les tres coordenades en funció d'ell i dir que recorre $\mathbb{R}$. I convé comprovar la solució substituint un valor concret del paràmetre: si amb $k=0$ i amb $k=1$ es compleixen les tres equacions, la família és gairebé amb seguretat correcta.
+:::
+
+## Sistemes homogenis
+
+::: {.callout-note}
+## Sistema homogeni i la discussió
+
+Un sistema és **homogeni** quan $B$ és la columna nul·la:
+$$
+A \cdot X = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}.
+$$
+
+En afegir a $A$ una columna de zeros no pot aparèixer cap pivot nou, de manera que
+$$
+\operatorname{rg}(A) = \operatorname{rg}(A\,|\,B) \quad \text{sempre}.
+$$
+Per tant **un sistema homogeni mai no és incompatible**. Només caben dues possibilitats:
+
+- $\operatorname{rg}(A) = n$: **SCD**, i l'única solució és la **trivial** $(0,0,0)$.
+- $\operatorname{rg}(A) = r < n$: **SCI**, amb infinites solucions no trivials i $n-r$ paràmetres.
+:::
+
+Això té una lectura geomètrica clara: els tres plans passen per l'origen, així que aquest punt està sempre en la intersecció. La pregunta és si la intersecció es redueix a ell o conté a més una recta o un pla.
+
+**Exemple 9.** Discute $\{x+y+z=0,\ x-y=0,\ 2x+z=0\}$.
+$$
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+1 & -1 & 0 & 0 \\
+2 & 0 & 1 & 0
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - F_1,\ \ F_3 \to F_3 - 2F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -2 & -1 & 0 \\
+0 & -2 & -1 & 0
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -2 & -1 & 0 \\
+0 & 0 & 0 & 0
+\end{array}\right)
+$$
+$\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2 < 3$: **SCI amb un paràmetre**. Amb $z = 2k$ (escollit $2k$ per a evitar denominadors): $-2y - 2k = 0 \Rightarrow y = -k$; i $x = -y - z = k - 2k = -k$. Solució:
+$$
+x = -k, \qquad y = -k, \qquad z = 2k, \qquad k \in \mathbb{R}.
+$$
+Amb $k=-1$ s'obté $(1,1,-2)$: $1+1-2=0$, $1-1=0$, $2-2=0$. Correcte. Les solucions formen una recta que passa per l'origen.
+
+## Discussió de sistemes amb paràmetres
+
+L'ús més exigent del criteri de l'interval apareix quan algun dels coeficients o dels termes independents no és un nombre, sinó una **lletra** que pot prendre qualsevol valor. La pregunta ja no és «ressol», sinó «**discuteu segons els valors del paràmetre**».
+
+::: {.callout-note}
+## Estratègia
+
+1. Escalona **com si el paràmetre fos un nombre**, però **sense dividir mai per una expressió que contingui el paràmetre** ni multiplicar per ella, perquè podria valer zero.
+2. Arribarà a una darrera fila del tipus $p(m)\,z = q(m)$, on $p$ i $q$ són expressions amb el paràmetre.
+3. Troba els **valors crítics**: els que anul·len el pivot, és a dir, les solucions de $p(m) = 0$.
+4. **Cas general** ($p(m)\neq 0$): hi ha pivot, el sistema és SCD.
+5. **Casos crítics**: substitueix cada valor crític i mira què queda en l'última fila. Si és $0=0$, SCI; si és $0=q$ amb $q\neq0$, SI.
+6. Presenta el resultat en una **taula de discussió** i resol els casos que demani l'enunciat.
+:::
+
+::: {.callout-caution}
+## Mai dividides pel paràmetre
+
+Si en algun pas et ves temptat de fer $F_3 \to \dfrac{1}{m-2}F_3$, deteniu: si $m = 2$ estarien dividint per zero i perdries precisament el cas interessant. Reordena les files o usa multiplicadors sencers; sempre hi ha una forma d'esglaonament sense dividir per expressions amb el paràmetre.
+:::
+
+**Exemple 10 (discussió completa).** Discuteix, segons els valors de $m$ i $n$, el sistema
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 1 \\
+2x & + & 3y & + & z & = & 4 \\
+3x & + & 4y & + & mz & = & n
+\end{array}
+\right.
+$$
+
+**Escalonament.**
+$$
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+2 & 3 & 1 & 4 \\
+3 & 4 & m & n
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - 2F_1,\ \ F_3 \to F_3 - 3F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+0 & 1 & -1 & 2 \\
+0 & 1 & m-3 & n-3
+\end{array}\right)
+$$
+$$
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+0 & 1 & -1 & 2 \\
+0 & 0 & m-2 & n-5
+\end{array}\right)
+$$
+
+**Valor crític.** El tercer pivot és $m-2$, que s'anul·la si $m = 2$.
+
+**Cas 1: $m \neq 2$** (amb $n$ qualsevol). Hi ha tres pivots:
+$$
+\operatorname{rg}(A) = \operatorname{rg}(A|B) = 3 = n_{\text{inc}} \;\Longrightarrow\; \textbf{SCD}.
+$$
+La solució és $z = \dfrac{n-5}{m-2}$, $y = 2 + z$ i $x = 1 - y - z = -1 - 2z$. Per exemple, amb $m=3$ i $n=5$ és $z=0$, $y=2$, $x=-1$; comprovació: $-1+2+0=1$, $-2+6+0=4$, $-3+8+0=5$. Correcte.
+
+**Cas 2: $m = 2$ i $n = 5$.** L'última fila és $0 = 0$:
+$$
+\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2 < 3 \;\Longrightarrow\; \textbf{SCI amb un paràmetre}.
+$$
+Amb $z = k$: $y = 2+k$ i $x = 1 - (2+k) - k = -1-2k$. Solució: $x = -1-2k$, $y = 2+k$, $z = k$, amb $k \in \mathbb{R}$. Comprovació en la tercera equació original amb $m=2$, $n=5$: $3(-1-2k) + 4(2+k) + 2k = -3-6k+8+4k+2k = 5$. Correcte per a tot $k$.
+
+**Cas 3: $m = 2$ i $n \neq 5$.** L'última fila és $0 = n-5 \neq 0$:
+$$
+\operatorname{rg}(A) = 2 \neq 3 = \operatorname{rg}(A|B) \;\Longrightarrow\; \textbf{SI}.
+$$
+
+**Taula de discussió.**
+
+| Valors | $\operatorname{rg}(A)$ | $\operatorname{rg}(A\vert B)$ | Tipus |
+|---|---|---|---|
+| $m \neq 2$, qualsevol $n$ | $3$ | $3$ | SCD |
+| $m = 2$, $n = 5$ | $2$ | $2$ | SCI, un paràmetre |
+| $m = 2$, $n \neq 5$ | $2$ | $3$ | SI |
+
+**Exemple 11 (un sol paràmetre).** Discute $\{x+y+z=1,\ x+2y+3z=3,\ x+4y+mz=m\}$.
+
+Amb $F_2 \to F_2 - F_1$ i $F_3 \to F_3 - F_1$:
+$$
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+0 & 1 & 2 & 2 \\
+0 & 3 & m-1 & m-1
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - 3F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+0 & 1 & 2 & 2 \\
+0 & 0 & m-7 & m-7
+\end{array}\right)
+$$
+
+Valor crític: $m = 7$.
+
+- **Si $m \neq 7$:** tres pivots, **SCD**. De la tercera, $z = 1$; de la segona, $y = 2 - 2 = 0$; de la primera, $x = 1 - 0 - 1 = 0$. Solució $(0,0,1)$, la mateixa per a tots aquests valors de $m$. Comprovació en la tercera: $0 + 0 + m\cdot 1 = m$. Correcte.
+- **Si $m = 7$:** l'última fila és $0 = 0$, **SCI amb un paràmetre**. Amb $z = k$: $y = 2-2k$ i $x = 1 - (2-2k) - k = k - 1$. Solució: $x = k-1$, $y = 2-2k$, $z = k$, amb $k\in\mathbb{R}$. Comprovació en la segona equació: $(k-1) + 2(2-2k) + 3k = k-1+4-4k+3k = 3$. Correcte.
+
+Observa que aquí **no hi ha cap valor de $m$ que faci el sistema incompatible**: el terme independent de l'última fila s'anul·la exactament per al mateix valor que el pivot. Aquest detall depèn de l'enunciat i cal comprovar-lo sempre; no es pot donar per descomptat que els tres casos apareixen.
+
+### Applet · Discussió amb paràmetre pel mètode de Gauss {.unnumbered}
+
+Escriu un sistema en el qual algun dels coeficients o termes independents sigui la lletra `m` (per exemple, `x+y+m z = 2` o `3x+4y+m z = n`) i l'applet l'escalona tractant el paràmetre de forma simbòlica, sense dividir mai per expressions que puguin anul·lar-se. Mostra el pivot final, calcula els **valors crítics** que l'anul·len, estudia cadascun d'ells per separat i construeix la taula de discussió amb els rangs i el tipus de sistema en cada cas; a més resol el cas general i els casos compatibles.
+
+::: {#panel-discuteGauss .applet-panel data-applet-sys="discuteGauss"}
+:::
+
+Utilitza el lliscador del paràmetre per a veure com es comporta la solució **prop. ** d'un valor crític: comprovaràs que les coordenades es disparen en apropar-se a ell, el que anticipa que en aquest punt exacte el sistema deixa de tenir solució única. És una bona manera d'entendre per què els valors crítics són especials i no una raresa algebraica.
+
+## Errors freqüents
+
+1. **Oblida els zeros de les incògnites absents.** A $-x-y=1$ el coeficient de $z$ és $0$; sense aquest zero les columnes es desplacen i tota la matriu és falsa.
+2. **No aplicar les operacions a la columna de termes independents.** La línia vertical separa, però no aïlla: les operacions afecten la fila completa.
+3. **Confon $\operatorname{rg}(A)$ amb $\operatorname{rg}(A|B)$.** Són dos nombres diferents, i la discussió consisteix precisament a comparar-los.
+4. **Compara el rang amb el nombre d'equacions.** El criteri compara amb el nombre de **incògnites**.
+5. **Dir «compatible» i quedar-se aquí.** Cal precisar si és determinat o indeterminat i, en el segon cas, quants paràmetres hi ha.
+6. **Compta malament els graus de llibertat.** Són $n - r$, no $n$ ni $r$.
+7. **Divideix per una expressió amb el paràmetre.** Aquesta divisió amaga justament el cas crític i fa desaparèixer la discussió.
+8. **Oblidar estudiar el cas crític.** Trobar $m=2$ i no substituir-lo deixa l'exercici a mig fer: cal veure què queda en l'última fila amb aquest valor.
+9. **Suposar que un sistema homogeni pot ser incompatible.** Mai ho és, perquè la columna de zeros no aporta pivots.
+10. **Donar la solució d'un SCI sense nomenar el paràmetre ni indicar que $\mathbb{R}$.**
+11. **Creu que el rang depèn de com s'escaloni.** No depèn: el nombre de pivots és sempre el mateix.
+
+## Resum de l'apartat
+
+- Un sistema lineal s'escriu a **forma matricial** com $A \cdot X = B$, amb $A$ la matriu de coeficients, $X$ la columna d'incògnites i $B$ la columna de termes independents.
+- Les **files** de $A$ són les equacions i les **columnes**, les incògnites; tota incògnita absent aporta un $0$.
+- La **matriu ampliada** $(A\,|\,B)$ afegeix la columna de termes independents després d'una línia vertical, i sobre ella s'apliquen les operacions elementals per files **completes**.
+- El **rang** d'una matriu és el nombre de pivots de la seva forma escalonada, és a dir, el nombre d'equacions amb informació independent. No depèn del camí d'esglaonament.
+- **Criteri de discussió **: si $\operatorname{rg}(A) \neq \operatorname{rg}(A|B)$, **SI**; si $\operatorname{rg}(A) = \operatorname{rg}(A|B) = n$, **SCD**; si $\operatorname{rg}(A) = \operatorname{rg}(A|B) = r < n$, **SCI** amb $n-r$ paràmetres.
+- Els **graus de llibertat** d'un SCI són $n - r$, i coincideixen amb el nombre d'incògnites **sense pivot**, que són les que es prenen com a paràmetres.
+- La solució d'un SCI s'escriu a **forma paramètrica**, nomenant el paràmetre i assenyalant que recorre $\mathbb{R}$; convé comprovar-la amb un valor concret.
+- Un **sistema homogeni** compleix sempre $\operatorname{rg}(A) = \operatorname{rg}(A|B)$: mai no és incompatible. O només té la solució trivial ($r = n$) o infinites solucions ($r < n$).
+- Per a **discutir amb paràmetre** s'escalona sense dividir mai per expressions que el continguin, es troben els **valors crítics** que anul·len l'últim pivot i s'estudia per separat el cas general i cada cas crític, resumint en una **taula de discussió**.
+
+## Exercicis proposats
+
+**1 (bàsic).** Escriu l'equació matricial $A\cdot X = B$ i la matriu ampliada del sistema $\{3x+4y+5z=2,\ x-y+2z=-6,\ -2x-y+z=8\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\begin{pmatrix} 3 & 4 & 5 \\ 1 & -1 & 2 \\ -2 & -1 & 1 \end{pmatrix}
+\cdot
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+=
+\begin{pmatrix} 2 \\ -6 \\ 8 \end{pmatrix},
+\qquad
+(A\,|\,B) = \left(\begin{array}{rrr|r}
+3 & 4 & 5 & 2 \\
+1 & -1 & 2 & -6 \\
+-2 & -1 & 1 & 8
+\end{array}\right).
+$$
+:::
+
+**2 (bàsic).** Escriu el sistema d'equacions que correspon a la matriu ampliada
+$$
+\left(\begin{array}{rrr|r}
+1 & 0 & -1 & 2 \\
+0 & 1 & -1 & -1 \\
+1 & -1 & 0 & 3
+\end{array}\right).
+$$
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x &  &  & - & z & = & 2 \\
+ &  & y & - & z & = & -1 \\
+x & - & y &  &  & = & 3
+\end{array}
+\right.
+$$
+
+Els zeros de la matriu indiquen incògnites absents, no equacions incompletes mal escrites.
+:::
+
+**3 (bàsic).** Calcula $\operatorname{rg}(A)$ i $\operatorname{rg}(A|B)$ i classifica el sistema la matriu escalonada del qual és
+$$
+\left(\begin{array}{rrr|r}
+1 & 2 & -1 & 3 \\
+0 & 1 & 4 & -2 \\
+0 & 0 & 0 & 7
+\end{array}\right).
+$$
+
+::: {.callout-note collapse="true"}
+## Solució
+
+A la part de coeficients hi ha dues files no nul·les: $\operatorname{rg}(A) = 2$. En l'ampliació, la tercera fila no és nul·la perquè acaba en $7$: $\operatorname{rg}(A|B) = 3$.
+
+Com $2 \neq 3$, el sistema és **incompatible**. La tercera fila és l'equació $0=7$.
+:::
+
+**4 (bàsic).** Classifica el sistema la matriu escalonada del qual és
+$$
+\left(\begin{array}{rrr|r}
+2 & -1 & 3 & 1 \\
+0 & 5 & 1 & 0 \\
+0 & 0 & 0 & 0
+\end{array}\right)
+$$
+i indica quants paràmetres tindrà la seva solució.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2$ i hi ha $n = 3$ incògnites. Com $2 = 2 < 3$, el sistema és **compatible indeterminat**.
+
+Graus de llibertat: $3 - 2 = 1$. La solució tindrà **un** paràmetre. Els pivots són a les columnes de $x$ i $y$, així que la incògnita lliure és $z$.
+:::
+
+**5 (mitjà).** Discute i resol $\{x-y=3,\ x-z=2,\ y-z=-1\}$ usant la matriu ampliada.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\left(\begin{array}{rrr|r}
+1 & -1 & 0 & 3 \\
+1 & 0 & -1 & 2 \\
+0 & 1 & -1 & -1
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - F_1\ }
+\left(\begin{array}{rrr|r}
+1 & -1 & 0 & 3 \\
+0 & 1 & -1 & -1 \\
+0 & 1 & -1 & -1
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+1 & -1 & 0 & 3 \\
+0 & 1 & -1 & -1 \\
+0 & 0 & 0 & 0
+\end{array}\right)
+$$
+
+$\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2 < 3$: **SCI amb un paràmetre**.
+
+Amb $z = k$: $y = -1 + k$ i $x = 3 + y = 2 + k$. Solució: $x = 2+k$, $y = k-1$, $z = k$, amb $k \in \mathbb{R}$.
+
+Comprovació amb $k=1$: $(3,0,1)$, que compleix $3-0=3$, $3-1=2$ i $0-1=-1$. Correcte.
+:::
+
+**6 (mitjà).** Discute i resol $\{x+4y-z=2,\ 3x-y+z=1,\ -2x+y-z=0\}$ mitjançant rangs.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\left(\begin{array}{rrr|r}
+1 & 4 & -1 & 2 \\
+3 & -1 & 1 & 1 \\
+-2 & 1 & -1 & 0
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - 3F_1,\ \ F_3 \to F_3 + 2F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 4 & -1 & 2 \\
+0 & -13 & 4 & -5 \\
+0 & 9 & -3 & 4
+\end{array}\right)
+$$
+$$
+\xrightarrow{\ F_3 \to 13F_3 + 9F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 4 & -1 & 2 \\
+0 & -13 & 4 & -5 \\
+0 & 0 & -3 & 7
+\end{array}\right)
+$$
+
+Tres pivots: $\operatorname{rg}(A) = \operatorname{rg}(A|B) = 3 = n$, **SCD**.
+
+$-3z = 7 \Rightarrow z = -\dfrac{7}{3}$; $-13y + 4\left(-\dfrac{7}{3}\right) = -5 \Rightarrow -13y = \dfrac{13}{3} \Rightarrow y = -\dfrac{1}{3}$; $x = 2 - 4y + z = 2 + \dfrac{4}{3} - \dfrac{7}{3} = 1$.
+
+Solució: $\left(1, -\dfrac{1}{3}, -\dfrac{7}{3}\right)$.
+:::
+
+**7 (mitjà).** Estudia el sistema homogeni $\{x - 3y + 2z = 0,\ 2x - 2y - z = 0,\ x + y - 5z = 0\}$ i dóna la seva solució.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\left(\begin{array}{rrr|r}
+1 & -3 & 2 & 0 \\
+2 & -2 & -1 & 0 \\
+1 & 1 & -5 & 0
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - 2F_1,\ \ F_3 \to F_3 - F_1\ }
+\left(\begin{array}{rrr|r}
+1 & -3 & 2 & 0 \\
+0 & 4 & -5 & 0 \\
+0 & 4 & -7 & 0
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+1 & -3 & 2 & 0 \\
+0 & 4 & -5 & 0 \\
+0 & 0 & -2 & 0
+\end{array}\right)
+$$
+
+$\operatorname{rg}(A) = \operatorname{rg}(A|B) = 3 = n$: **SCD**, i per ser homogeni l'única solució és la **trivial** $(0,0,0)$.
+
+Fixa't en què la columna de termes independents ha romàs nul·la durant tot el procés: en un sistema homogeni sempre ocorre així.
+:::
+
+**8 (mitjà).** Un sistema $3\times3$ té $\operatorname{rg}(A) = 1$ i $\operatorname{rg}(A|B) = 1$. De quin tipus és? Quants paràmetres té la seva solució? Com són els tres plans?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Els rangs coincideixen, de manera que és **compatible**; com $1 < 3$, és **compatible indeterminat**.
+
+Graus de llibertat: $3 - 1 = 2$. La solució depèn de **dos** paràmetres.
+
+Geomètricament, només hi ha una equació amb informació pròpia: les altres dues són múltiples seves. Els tres plans són **el mateix pla**, i tots els seus punts són solució.
+:::
+
+**9 (avançat).** Discuteix segons els valors de $a$ el sistema $\{x+y+z=1,\ 2x+y+az=2,\ x+2y+z=3\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+2 & 1 & a & 2 \\
+1 & 2 & 1 & 3
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - 2F_1,\ \ F_3 \to F_3 - F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+0 & -1 & a-2 & 0 \\
+0 & 1 & 0 & 2
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 + F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 1 \\
+0 & -1 & a-2 & 0 \\
+0 & 0 & a-2 & 2
+\end{array}\right)
+$$
+
+Valor crític: $a = 2$.
+
+**Si $a \neq 2$:** tres pivots, $\operatorname{rg}(A) = \operatorname{rg}(A|B) = 3$, **SCD**. S'obté $z = \dfrac{2}{a-2}$, $y = (a-2)z = 2$ i $x = 1 - y - z = -1 - \dfrac{2}{a-2}$.
+
+**Si $a = 2$:** l'última fila és $0 = 2$, després $\operatorname{rg}(A) = 2 \neq 3 = \operatorname{rg}(A|B)$: **SI**, sense solució.
+
+No hi ha cap valor de $a$ per al qual el sistema sigui compatible indeterminat.
+:::
+
+**10 (avançat).** Discuteix segons $k$ el sistema homogeni $\{x+y+z=0,\ x-y+kz=0,\ 2x+kz=0\}$ i troba les solucions quan no sigui determinat.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Per ser homogeni, els rangs coincideixen sempre i el sistema mai és incompatible.
+
+$$
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+1 & -1 & k & 0 \\
+2 & 0 & k & 0
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - F_1,\ \ F_3 \to F_3 - 2F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -2 & k-1 & 0 \\
+0 & -2 & k-2 & 0
+\end{array}\right)
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\left(\begin{array}{rrr|r}
+1 & 1 & 1 & 0 \\
+0 & -2 & k-1 & 0 \\
+0 & 0 & -1 & 0
+\end{array}\right)
+$$
+
+El tercer pivot és $-1$ per a **qualsevol** valor de $k$: mai s'anul·la. Per tant $\operatorname{rg}(A) = 3 = n$ sempre i el sistema és **SCD** per a tot $k$, amb l'única solució trivial $(0,0,0)$.
+
+És un bon recordatori que la presència d'un paràmetre no garanteix que existeixin valors crítics: cal calcular-los, i a vegades no n'hi ha.
+:::
+
+**11 (avançat).** Sigui el sistema $\{x + 2y - z = 1,\ 2x + 4y + mz = 2,\ 3x + 6y + z = n\}$. Disculti-ho segons $m$ i $n$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$$
+\left(\begin{array}{rrr|r}
+1 & 2 & -1 & 1 \\
+2 & 4 & m & 2 \\
+3 & 6 & 1 & n
+\end{array}\right)
+\xrightarrow{\ F_2 \to F_2 - 2F_1,\ \ F_3 \to F_3 - 3F_1\ }
+\left(\begin{array}{rrr|r}
+1 & 2 & -1 & 1 \\
+0 & 0 & m+2 & 0 \\
+0 & 0 & 4 & n-3
+\end{array}\right)
+$$
+
+La segona columna s'ha aïllat completament: la incògnita $y$ **mai** té pivot, de manera que el rang no podrà passar de $2$ i el sistema no pot ser compatible determinat en cap cas.
+
+Intercanviant les dues darreres files per a tenir el pivot $4$ a dalt i aplicant després $F_3 \to 4F_3 - (m+2)F_2$, l'última fila queda $0 = -(m+2)(n-3)$.
+
+- **Si $(m+2)(n-3) = 0$**, és a dir, si $m = -2$ o $n = 3$: l'última fila és $0=0$ i $\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2 < 3$. **SCI amb un paràmetre**, la incògnita lliure és $y$. Per exemple, amb $n = 3$: $z = 0$ i $x = 1 - 2y + z = 1 - 2k$ prenent $y = k$; solució $x = 1-2k$, $y=k$, $z=0$.
+- **Si $m \neq -2$ i $n \neq 3$:** l'última fila és $0 = d$ amb $d \neq 0$, després $\operatorname{rg}(A) = 2 \neq 3 = \operatorname{rg}(A|B)$. **SI**.
+
+Aquest exercici mostra un cas en què el sistema **mai** és compatible determinat, perquè dues de les equacions tenen proporcionals els coeficients de $x$ i de $y$.
+:::
+
+**12 (avançat).** Explica per què, si en esglaonar una matriu ampliada apareix una fila nul·la en la part de coeficients, el rang de l'ampliada només pot ser igual o una unitat major que el de $A$, mai dues unitats major.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Afegir la columna $B$ pot convertir en no nul·la una fila que era nul·la a $A$, i això afegeix com a molt **un** pivot nou: el de l'última columna.
+
+En efecte, totes les files nul·les de la part de coeficients són iguals entre si en aquesta part (tot zeros); si dues d'elles tinguessin terme independent no nul, amb una resta $F_i \to F_i - \lambda F_j$ adequada s'anul·laria una de les dues. És a dir, totes les files incompatibles es redueixen a **una sola**.
+
+Per tant
+$$
+\operatorname{rg}(A) \leq \operatorname{rg}(A|B) \leq \operatorname{rg}(A) + 1 ,
+$$
+i la discussió només té dos escenaris: rangs iguals (compatible) o rangs que difereixen en una unitat (incompatible).
+:::

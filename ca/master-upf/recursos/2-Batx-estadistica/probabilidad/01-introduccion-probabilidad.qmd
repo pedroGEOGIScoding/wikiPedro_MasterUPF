@@ -1,0 +1,282 @@
+---
+title: "Tema 4.1 Introducció a la probabilitat"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 01-introduccion-probabilidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Per què necessitem la probabilitat, experiments deterministes i aleatoris, freqüència relativa i llei dels grans números, definició freqüentista de probabilitat, exemple resolt de classificació d'experiments i zona de discussió sobre la naturalesa de l'atzar, amb applets manipulables."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Introducció: per què necessitem la probabilitat?
+
+Fins ara, en matemàtiques has treballat gairebé sempre amb **certes**. Si resols
+
+$$
+2x + 4 = 10 ,
+$$
+
+la solució és $x = 3$ i no hi ha discussió possible: no existeix una segona resposta, ni una resposta «probable», ni un marge d'error. Tota la teva experiència matemàtica anterior està construïda sobre aquest sòl ferm.
+
+No obstant això, la major part de les decisions importants de la vida real es prenen **sense certesa**:
+
+- Un metge valora si una prova positiva significa realment que hi ha malaltia.
+- Una asseguradora fixa el preu d'una pòlissa sense saber qui tindrà un accident.
+- Un meteoròleg anuncia «70% de probabilitat de pluja» i així i tot pot no ploure.
+- Un concursant de televisió decideix si canvia de porta quan el presentador li obre una porta buida.
+
+En cap d'aquests casos existeix una fórmula que retorni un sí o un no. I així i tot cal decidir, i hi ha decisions millors i pitjors. Aquí és on entren les matemàtiques de l'atzar.
+
+::: {.callout-important}
+## Què és exactament la probabilitat
+
+La **probabilitat** és la branca de les matemàtiques que posa **nombres a l'atzar**: converteix la incertesa en una magnitud **mesurable**, **comparable** i **operable**.
+
+Les tres paraules importen:
+
+- **Medible**: a un esdeveniment incert li assignem un nombre entre $0$ i $1$.
+- **Comparable **: si $P(A) = 0{,}7$ i $P(B) = 0{,}2$, podem afirmar amb rigor que $A$ és més probable que $B$.
+- **Operable**: amb aquests nombres es pot calcular, sumar, multiplicar i deduir conseqüències noves.
+:::
+
+Aquest tema és el punt de partida d'un bloc llarg que arriba fins a la inferència estadística del tercer trimestre. Tot el que construeix aquí —espai mostral, successos, operacions— és la bastida sobre el qual després es recolzen la probabilitat condicionada, el teorema de Bayes, la distribució binomial i la normal. Val la pena fer-ho a poc a poc.
+
+::: {.callout-note}
+## Una mica d'història, perquè explica l'enfocament
+
+El càlcul de probabilitats no va néixer a la universitat, sinó a la **taula de joc**. Els jocs d'atzar tenen milers d'anys, però la seva fonamentació matemàtica és recent: va haver-hi intents seriosos al segle XVI i va ser al segle XVII, a partir de la correspondència entre dos matemàtics francesos sobre una aposta de daus aparentment contradictòria, quan es van establir els primers fonaments formals.
+
+Això explica per què el tema està ple de daus, monedes, urnes i baralles: no és infantilisme, és que són els **models més nets** que existeixen. Un dau és un laboratori d'atzar portàtil, barat i perfectament descrit.
+:::
+
+Abans de poder mesurar l'atzar cal decidir **quan estem davant atzar de veritat**. I aquesta distinció és el primer contingut seriós del tema.
+
+::: {.callout-note}
+## Experiment aleatori i experiment determinista
+
+Un **experiment aleatori** és aquell del qual **no es pot predir el resultat** abans de realitzar-lo: depèn de l'atzar.
+
+Un **experiment determinista** és aquell el resultat del qual **es coneix abans de realitzar-lo**, perquè en les mateixes condicions s'obté sempre el mateix.
+:::
+
+La definició anterior és la que apareix en els llibres, però és massa breu per treballar amb ella. Perquè un experiment sigui aleatori **en sentit matemàtic** ha de complir tres condicions:
+
+1. És **repetible** en condicions essencialment idèntiques.
+2. Es coneix **per endavant** el conjunt de tots els resultats possibles.
+3. **No es pot predir** quin d'aquests resultats ocorrerà en una realització concreta.
+
+::: {.callout-warning}
+## El matís que gairebé tothom passa per alt
+
+Fixa't bé en la segona condició. L'atzar matemàtic **no és «no saber res»**: és **saber-ho tot menys el resultat concret**.
+
+Quan llances un dau saps moltíssim: saps que sortirà un dels sis nombres, saps que no sortirà un $7$, saps que no sortirà una lletra. L'única cosa que ignores és **qual** dels sis. Si no saberes ni tan sols quins resultats són possibles, no tindríem un experiment aleatori: tindrias simplement ignorància, i sobre la ignorància pura no es pot calcular.
+:::
+
+### Applet · Determinista o aleatori {.unnumbered}
+
+Manipula les condicions de l'experiment i observa quines de les tres condicions es compleixen en cada cas. Fixa't en particular en els exemples que fallen **només** la segona condició: són els que solen classificar-se malament.
+
+::: {#panel-determinista-azar .applet-panel data-applet-est4="deterministaAzar"}
+:::
+
+### Definició de probabilitat
+
+La connexió entre «atzar» i «nombre» neix d'un fet **experimental** sorprenent, no d'una definició inventada per conveniència: si repetim moltíssimes vegades un experiment, les **freqüències relatives s'estabilitzen**.
+
+Recorda la freqüència relativa del tema d'estadística descriptiva. La freqüència relativa d'un esdeveniment $A$ és
+
+$$
+f_r(A) = \frac{n_A}{N} ,
+$$
+
+on $n_A$ és el nombre de vegades que ocorre el succés $A$ i $N$ el nombre total de repeticions de l'experiment.
+
+Un control de qualitat d'una fàbrica il·lustra molt bé l'estabilització. S'examinen peces i es compta quantes són defectuoses:
+
+| Peces examinades $N$ | 10 | 100 | 1 000 | 10 000 |
+|---|---|---|---|---|
+| Peces defectuoses $n_A$ | 1 | 12 | 116 | 1 104 |
+| Freqüència relativa $f_r$ | 0,1 | 0,12 | 0,116 | 0,1104 |
+
+: Estabilització de les freqüències relatives en un control de qualitat {#tbl-estabilizacion}
+
+Llegeix la tercera fila d'esquerra a dreta: $0{,}1$, després $0{,}12$, després $0{,}116$, després $0{,}1104$. Les freqüències relatives **oscil·len al principi** i després es **aproximen a un valor fix**, al voltant de $0{,}11$. Amb $N = 10$ el resultat és pràcticament anecdòtic; amb $N = 10\,000$ comença a ser una mesura seriosa.
+
+Aquest valor límit és el que anomenem **probabilitat**:
+
+$$
+P(A) = \lim_{N \to \infty} \frac{n_A}{N} .
+$$
+
+::: {.callout-important}
+## Llei dels grans números
+
+L'estabilització de les freqüències relatives quan $N$ creix es coneix com **llei dels grans nombres**. És un resultat profund i també la raó per la qual un casino, **encara que perdi amb un client concret**, guanya amb seguretat al llarg d'un any: amb milions de jugades, la freqüència relativa dels seus guanys s'enganxa al valor teòric i l'atzar deixa de tenir lloc per actuar.
+
+Cura amb la lectura a l'inrevés: la llei dels grans números **no diu res** sobre la pròxima jugada. Només parla del comportament a llarg termini.
+:::
+
+Aquesta definició s'anomena **freqüentista** perquè defineix la probabilitat a partir de freqüències observades. Té una virtut enorme —és empírica, es pot comprovar— i un inconvenient pràctic: exigeix repetir l'experiment infinites vegades, la qual cosa mai podràs fer. Per això en el proper apartat del tema apareixerà la **regla de Laplace**, que permet calcular la probabilitat **a priori**, sense realitzar ni un sol llançament, sempre que els resultats possibles siguin equiprobables.
+
+::: {.callout-note}
+## Conseqüències immediates de la definició
+
+Com $0 \leq n_A \leq N$, en dividir entre $N$ s'obté directament:
+
+$$
+0 \leq f_r(A) \leq 1 \quad \Longrightarrow \quad 0 \leq P(A) \leq 1 .
+$$
+
+A més:
+
+- Si $A$ passa **sempre**, llavors $n_A = N$ i $P(A) = 1$.
+- Si $A$ **mai** passa, llavors $n_A = 0$ i $P(A) = 0$.
+
+Una probabilitat no pot ser negativa ni més gran que $1$. Si en un exercici us surt $P(A) = 1{,}3$ o $P(A) = -0{,}2$, hi ha un error de càlcul garantit: no cal ni revisar l'enunciat per a saber-ho.
+:::
+
+::: {.callout-tip}
+## Tres llenguatges per al mateix nombre
+
+La mateixa probabilitat s'escriu de tres maneres i convé que les tradueixin sense pensar:
+
+$$
+\frac{1}{4} \;=\; 0{,}25 \;=\; 25\ \% .
+$$
+
+En el text d'un problema apareixerà el percentatge; en els vostres càlculs usaràs la fracció, perquè és exacta i no arrossega errors d'arrodoniment; el decimal serveix per comparar d'un cop d'ull. Treballa **amb fraccions** fins al final i converteix a decimal o percentatge només en la resposta.
+:::
+
+### Applet · Freqüència relativa i llei dels grans números {.unnumbered}
+
+Simula moltes repeticions de l'experiment i observa com la freqüència relativa **baila molt al principi** i es va aixafant contra la línia teòrica. Fixa't en dues coses: la diferència entre $N = 20$ i $N = 2\,000$, i el fet que la corba no s'acosti «en línia recta», sinó amb oscil·lacions cada vegada més petites.
+
+::: {#panel-frecuencias .applet-panel data-applet-est4="frecuencias"}
+:::
+
+### Exemple resolt 1: classificar experiments
+
+**Enunciat.** Decideix si els següents experiments són aleatoris o deterministes i justifica la resposta.
+
+1. Determinar el punt d'ebullició de l'aigua.
+2. Mesura la temperatura de fusió del gel.
+3. Llança un dau i anota el resultat.
+4. Llança una moneda i anota el resultat.
+
+**Resolució pas a pas.**
+
+**1. Punt d'ebullició de l'aigua.** En les mateixes condicions físiques, el resultat serà sempre el mateix: $100\ ^{\circ}\mathrm{C}$ a pressió normal. Es compleix la condició 1 (és repetible) i es compleix la 2 (sabem el resultat possible), però **errora la 3**: sí que podem predir el resultat. **No és aleatori: és determinista.**
+
+**2. Temperatura de fusió del gel.** Sempre $0\ ^{\circ}\mathrm{C}$ en les mateixes condicions. Mateix raonament. **Determinista.**
+
+**3. Llança un dau.** És repetible; coneixem per endavant els resultats possibles, $1, 2, 3, 4, 5, 6$; i no podem predir quin sortirà en el tiratge següent. Es compleixen les tres condicions. **És aleatori.**
+
+**4. Llançar una moneda.** Els resultats possibles són cara i creu, el llançament és repetible i el resultat és imprevisible. **És aleatori.**
+
+**Comentari final.** Observa l'estructura del raonament: en els quatre casos les condicions 1 i 2 es compleixen, i l'única cosa que decideix és la condició 3. En l'exercici, per a classificar un experiment només cal preguntar-te: *si repeteixo això exactament igual, em sortirà sempre el mateix?* Si la resposta és sí, és determinista.
+
+::: {.callout-caution}
+## «No ho sé» no és el mateix que «és aleatori»
+
+Un error freqüentíssim: classificar com a aleatori tot el que no sabem calcular. Si us pregunten per la resta de dividir $2^{100}$ entre $7$, tu probablement no saps la resposta de memòria, però el resultat **està determinat**: és un càlcul, no un sorteig. Repetir la divisió mil vegades donaria mil vegades el mateix.
+
+Regla pràctica: l'aleatorietat és una propietat **de l'experiment**, no del seu coneixement sobre ell.
+:::
+
+### Applet · Classificador d'experiments {.unnumbered}
+
+Escriu tu mateix experiments -els de classe, els de la teva vida diària, els que se'n passin- i comprova la classificació condició per condició. Observa què ocorre amb casos davantera com «adivinar la nota del meu pròxim examen» o «mesurar la meva altura amb una cinta mètrica».
+
+::: {#panel-clasificador .applet-panel data-applet-est4="clasificador"}
+:::
+
+#### Zona de discussió: l'atzar existeix o és ignorància?
+
+Un donat obeeix les lleis de la mecànica clàssica. Si coneguéssim amb precisió infinita la seva posició inicial, la seva velocitat, la seva rotació, el fregament amb la taula i l'elasticitat del xoc, podríem predir la cara que sortirà? **En teoria, sí.**
+
+Llavors, el dau és realment aleatori o simplement som incapaços de mesurar?
+
+Aquesta és una excel·lent pregunta de debat i no té una resposta tancada. La postura operativa de l'estadística és **pragmàtica**: tractem un fenomen com a aleatori quan la informació necessària per predir-lo és **inaccessible en l'exercici**. És el que s'anomena **atzar epistèmic**, atzar que prové dels límits del nostre coneixement.
+
+::: {.callout-note}
+## Dues classes d'atzar
+
+- **Azar epistèmic**: el sistema està determinat, però la informació necessària és inassolible. El dau, la moneda, la ruleta, el temps atmosfèric.
+- **L'atzar ontològic **: l'atzar seria una propietat irreductible de la realitat, no un defecte de la nostra mesura. En física quàntica l'atzar sembla ser d'aquest segon tipus.
+
+Per a aquest curs treballarem sempre amb atzar epistèmic, que és més que suficient: el model funciona igual de bé en tots dos casos, i aquesta és precisament la seva força.
+:::
+
+**Exercici de pensament crític: classifica i justifica.**
+
+| Experiment | Aleatori? | Motiu |
+|---|---|---|
+| Soltar una pedra i veure si cau | No | La gravetat determina el resultat |
+| Treure una bola d'una urna sense mirar | Sí | El resultat depèn de l'extracció concreta |
+| Calcula la resta de $2^{100}$ en dividir entre $7$ | No | És un càlcul, encara que encara no ho sàpies |
+| Pregunta l'alçada a una persona triada a l'atzar de la classe | Sí | El resultat depèn de qui es triï |
+| Predir si demà plourà | Sí (en la pràctica) | El sistema és caòtic i no mesurable per complet |
+
+: Classificació crítica d'experiments {#tbl-critica}
+
+La quarta fila és la més potent de la taula, i mereix que et detinguis en ella. L'alçada de cada company de classe és un **dada fixa**: no canvia perquè la mida, no és aleatòria en absolut. El que és aleatori és el **mecanisme de selecció**, és a dir, a qui tries. L'atzar no està en la magnitud, està en el procediment.
+
+::: {.callout-important}
+## Aquesta idea reapareixerà en el tercer trimestre
+
+La distinció «la dada és fixa, el mecanisme de selecció és aleatori» és exactament la llavor del **mostreig**. Quan estudiem teoria de mostres, la població serà fixa i coneguda en principi, i tota l'aleatorietat vindrà de com triem la mostra. Si aquesta idea ja et resulta natural, aquest tema et costarà la meitat.
+:::
+
+**Quatre preguntes per al debat, sense resposta tancada.**
+
+1. Si un ordinador genera «nombres aleatoris» amb una fórmula determinista, són realment aleatoris? *Pista: s'anomenen pseudoaleatoris, i són perfectament predictibles si coneixes la llavor. I no obstant això serveixen per simular casinos sencers. Per què n'hi ha prou amb això?*
+2. Un meteoròleg diu «70% de probabilitat de pluja» i no plou. S'ha equivocat? *Pista: pensa en com comprovaries l'afirmació. Amb un dia basta? Quants dies farien falta?*
+3. Té sentit parlar de la probabilitat d'un esdeveniment que ocorre **una sola vegada**, com «que aquest equip guanyi la lliga enguany»? *Pista: la definició freqüentista exigeix repetir; aquí no es pot. Existeix una altra interpretació, la subjectiva, que sí que ho admet.*
+4. Si llances una moneda equilibrada i surten cinc cares seguides, és més probable que la sisena sigui creu? *Pista: la moneda no té memòria, no porta el compte. Torneu-ho a l'applet següent abans de respondre.*
+
+### Applet · La fal·làcia del jugador {.unnumbered}
+
+Llança la moneda o gira la ruleta moltes vegades i observa les ratxas. Comprova dos fets que semblen contradictoris i no ho són: apareixen ratxes llargues amb total normalitat, i **la probabilitat del següent resultat no canvia mai** pel que hagi sortit abans. Observa també com la freqüència relativa global s'acosta a la meitat sense que cap resultat hagi de «compensar» res.
+
+::: {#panel-falacia .applet-panel data-applet-est4="falacia"}
+:::
+
+::: {.callout-caution}
+## La fal·làcia del jugador, amb nom i cognoms
+
+La creença que «després de moltes cares toca creu» s'anomena **falàcia del jugador**. És un error, i bastant car: els llançaments són independents, així que
+
+$$
+P(\text{creu en la tirada } 6) = \frac{1}{2}
+$$
+
+passi el que hagi passat en les cinc anteriors. La moneda no sap què ha sortit abans.
+
+El que sí que és cert és que **una ratxa llarga és poc probable per endavant**: $P(\text{5 cares seguides}) = (1/2)^5 = 1/32$. Però una vegada que la ratxa ja ha ocorregut, és informació del passat i no altera el futur. Distingir «poc probable a priori» de «influeix en el següent» és una de les habilitats més valuoses de tot el tema.
+:::
+
+## Repàs ràpid {.unnumbered}
+
+- La probabilitat converteix la incertesa en un nombre **mesurable, comparable i operable**.
+- Un experiment és **aleatori** si és repetible, coneixem per endavant tots els resultats possibles i no podem predir quin ocorrerà. Si falla la tercera condició, és **determinista**.
+- L'atzar matemàtic no és ignorança total: és **saber-ho tot menys el resultat concret**.
+- La freqüència relativa és $f_r(A) = \dfrac{n_A}{N}$ i **s'estabilitza** en créixer $N$ (llei dels grans nombres).
+- Definició freqüentista: $P(A) = \displaystyle\lim_{N \to \infty} \frac{n_A}{N}$, amb $0 \leq P(A) \leq 1$.
+- Classificar un experiment no depèn del que tu sàpies calcular, sinó de si el resultat està determinat.
+- La moneda **no té memòria**: creure el contrari és la fal·làcia del jugador.
+- En molts fenòmens el fix és la dada i l'aleatoari és el **mecanisme de selecció**. Recordi-ho quan arribi el mostreig.
+
+A l'apartat següent, donarem el primer pas tècnic: aprendre a escriure amb precisió **el conjunt de tots els resultats possibles** d'un experiment aleatori, l'espai mostral. Veràs que construir-ho bé és, literalment, la meitat del treball de qualsevol problema de probabilitat.

@@ -1,0 +1,406 @@
+---
+title: "Tema 2.7 Fraccions algebraiques"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1.º de Batxillerat — Polinomis i fraccions algebraiques"
+filename: 07-fracciones-algebraicas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició i analogia amb les fraccions numèriques, valors que anul·len el denominador i restriccions del domini, fraccions equivalents, simplificació per factorització i l'error de ratllar sumants, suma i resta amb el m.c.m., producte, divisió i inversa, fraccions de dos pisos, descomposició en fraccions simples i equacions racionals, amb applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, fraccions algebraiques, domini, equacions racionals]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De les fraccions de nombres a les fraccions de polinomis
+
+Els polinomis es poden sumar, restar i multiplicar sense sortir del conjunt dels polinomis, però en dividir apareix un problema conegut: $x^2-1$ dividit entre $x+2$ no és un polinomi. Ocorre el mateix que amb els enters, on $3:4$ obliga a inventar la fracció $\dfrac{3}{4}$.
+
+::: {.callout-note}
+## Fracció algebraica
+
+Una **fracció algebraica** és el quocient indicat de dos polinomis,
+
+$$
+\dfrac{P(x)}{Q(x)}, \qquad \text{amb } Q(x) \text{ no nul.}
+$$
+
+$P(x)$ és el numerador i $Q(x)$ el denominador.
+:::
+
+L'analogia amb les fraccions numèriques és total, i convé aprofitar-la perquè totes les regles es traslladen tal qual:
+
+| Fraccions numèriques | Fraccions algebraiques |
+|---|---|
+| $\dfrac{6}{9} = \dfrac{2}{3}$ dividint entre $3$ | $\dfrac{x^2-1}{x^2+2x+1} = \dfrac{x-1}{x+1}$ dividint entre $x+1$ |
+| Denominador $0$ prohibit | Es prohibeixen els valors que anul·len $Q(x)$ |
+| Se sumen amb el m.c.m. dels denominadors | Se sumen amb el m.c.m. dels polinomis del denominador |
+| Es multiplica en línia, es divideix per la inversa | Igual |
+
+També hi ha una diferència important: una fracció numèrica és un nombre; una fracció algebraica és una **expressió** que produeix un nombre diferent per a cada valor de $x$ (i cap per als valors prohibits). Per això parlarem de domini.
+
+::: {.callout-tip}
+## Tot polinomi és una fracció algebraica
+
+Igual que $5 = \dfrac{5}{1}$, qualsevol polinomi es pot veure com a fracció algebraica de denominador 1. I la divisió sencera de polinomis, $P = Q\cdot C + R$, permet escriure
+
+$$
+\dfrac{P(x)}{Q(x)} = C(x) + \dfrac{R(x)}{Q(x)},
+$$
+
+que és l'equivalent de passar de $\dfrac{7}{3}$ a $2+\dfrac{1}{3}$. Aquesta forma és molt útil per estudiar funcions i les seves asímptotes.
+:::
+
+## Els valors que anul·len el denominador
+
+És el detall que separa una resposta correcta d'una resposta gairebé correcta.
+
+::: {.callout-important}
+## Restriccions del domini
+
+Una fracció algebraica no està definida en els valors de $x$ que anul·len el denominador. Aquests valors són, exactament, les **arrels del denominador**, i cal cercar-les **en el denominador original**, abans de simplificar.
+:::
+
+Per trobar-les es factoritza el denominador i s'iguala cada factor a zero:
+
+$$
+\dfrac{x+1}{x^2-4} = \dfrac{x+1}{(x-2)(x+2)} \;\Rightarrow\; x \neq 2, \quad x \neq -2.
+$$
+
+El domini de l'expressió és llavors $\mathbb{R}\setminus\{-2,2\}$.
+
+::: {.callout-warning}
+## Simplifica no retorna els valors perduts
+
+$$
+\dfrac{x^2-9}{x-3} = \dfrac{(x-3)(x+3)}{x-3} = x+3 \qquad \text{però només si } x \neq 3.
+$$
+
+L'expressió de l'esquerra no existeix a $x=3$; la de la dreta val $6$. Són iguals en tots els punts **menys** en un, i per això la restricció $x\neq 3$ s'arrossega fins al final. En dibuixar la funció es veuria un forat en el punt $(3,6)$.
+:::
+
+## Fraccions equivalents
+
+::: {.callout-note}
+## Equivalència
+
+Dues fraccions algebraiques són **equivalents** quan
+
+$$
+\dfrac{P}{Q} = \dfrac{R}{S} \iff P \cdot S = R \cdot Q .
+$$
+:::
+
+És el criteri dels **productes creuats**, idèntic al numèric. I d'ell surten les dues operacions bàsiques:
+
+- **Amplifica**: Multiplica el numerador i el denominador per un mateix polinomi no nul. És el que es fa en buscar denominador comú.
+- **Simplificar**: divideix el numerador i el denominador entre un factor comú. És el que es fa en reduir.
+
+$$
+\dfrac{x-1}{x+2} = \dfrac{(x-1)(x+3)}{(x+2)(x+3)} \quad (x\neq -3)
+$$
+
+Comprova amb productes creuats: $(x-1)(x+2)(x+3) = (x-1)(x+3)(x+2)$. Cert.
+
+::: {.callout-tip}
+## Canvia el signe de dos dels tres llocs no canvia la fracció
+
+$$
+\dfrac{-(x-1)}{x+2} = \dfrac{x-1}{-(x+2)} = -\dfrac{x-1}{x+2}
+$$
+
+És un recurs molt pràctic quan apareixen $x-3$ i $3-x$ en la mateixa expressió: com $3-x = -(x-3)$, es pot unificar el denominador traient un signe menys.
+:::
+
+## Simplificar: només es cancel·len factors
+
+La recepta és curta: **factoritza a dalt, factoritza a sota, cancel·la els factors comuns**. Sense factoritzar no hi ha res a cancel·lar.
+
+$$
+\dfrac{x^3-5x^2+7x-3}{x^3-2x^2-5x+6}
+= \dfrac{(x-1)^2(x-3)}{(x-1)(x-3)(x+2)}
+= \dfrac{x-1}{x+2}
+$$
+
+amb les restriccions $x\neq 1$, $x\neq 3$, $x\neq -2$, llegides del denominador **de partida**.
+
+::: {.callout-note}
+## Fracció irreductible
+
+Una fracció algebraica és **irreducible** quan el m.c.d. del seu numerador i el seu denominador és una constant, és a dir, quan ja no comparteixen cap factor de grau $\geq 1$.
+:::
+
+### Applet · Simplificar fraccions algebraiques {.unnumbered}
+
+::: {#panel-simplificaFrax .applet-panel data-applet-pol="simplificaFrax"}
+:::
+
+Comença pel primer preajustament, $\dfrac{x^3-5x^2+7x-3}{x^3-2x^2-5x+6}$, i fixi't en dues coses: els factors que desapareixen i la llista de valors exclosos, que continua tenint tres elements encara que en la fracció final només es vegi un. Prova després amb $\dfrac{x+2}{x^2+3}$: l'applet respon que ja és irreductible.
+
+### L'error de ratllar sumant
+
+Aquest és, amb diferència, l'error més repetit del tema.
+
+::: {.callout-warning}
+## El que mai es pot fer
+
+$$
+\dfrac{x^2+3}{x+3} \neq \dfrac{x^2}{x}, \qquad
+\dfrac{2x+6}{x+6} \neq \dfrac{2x}{x} = 2, \qquad
+\dfrac{x+5}{5} \neq x
+$$
+
+Cancel·la exigeix que el cancel·lat sigui **un factor de tot el numerador i de tot el denominador**. A $x^2+3$ el número 3 és un **sumant**, no un factor: no divideix l'expressió completa.
+:::
+
+La forma més convincent de veure-ho és substituir. A $\dfrac{2x+6}{x+6}$ amb $x=1$ surt $\dfrac{8}{7} \approx 1{,}14$, núm. 2. Un sol contraexemple numèric basta per tombar una igualtat falsa: això és un argument matemàtic complet.
+
+### Applet · Tachar mal enfront de simplificar bé {.unnumbered}
+
+::: {#panel-tacharMal .applet-panel data-applet-pol="tacharMal"}
+:::
+
+L'applet fa el ratllat incorrecte, la simplificació correcta i avalua les tres expressions en el valor que trieu. Quan els nombres no coincideixen, la igualtat és falsa; quan coincideixen en el preajustament $\dfrac{x^2-1}{x-1}$ és perquè aquí sí que hi havia un factor comú de veritat. Usa aquest applet cada vegada que dubtes d'una cancel·lació.
+
+## Suma i resta amb denominador comú
+
+::: {.callout-note}
+## Procediment
+
+1. Factoritza tots els denominadors.
+2. Calcula el **m.c.m.**: tots els factors, comuns i no comuns, al major exponent.
+3. Amplifica cada fracció multiplicant numerador i denominador pel que li falti.
+4. Suma o resta els **numeradors**, deixant el denominador comú intacte.
+5. Simplifica el resultat i escriu les restriccions.
+:::
+
+Un exemple amb el m.c.m. amagat en la factorització:
+
+$$
+\dfrac{x+3}{x^2-1} + \dfrac{2x-5}{x+1}
+= \dfrac{x+3}{(x-1)(x+1)} + \dfrac{2x-5}{x+1}
+$$
+
+El m.c.m. de $(x-1)(x+1)$ i $(x+1)$ és $(x-1)(x+1) = x^2-1$: la primera fracció ja ho té, la segona cal amplificar-la per $x-1$.
+
+$$
+= \dfrac{x+3}{x^2-1} + \dfrac{(2x-5)(x-1)}{x^2-1}
+= \dfrac{x+3+2x^2-7x+5}{x^2-1}
+= \dfrac{2x^2-6x+8}{x^2-1}
+$$
+
+El numerador admet factor comú 2, i $x^2-3x+4$ té $\Delta = 9-16 <0$, de manera que és irreductible i no hi ha res més a cancel·lar:
+
+$$
+= \dfrac{2\left(x^2-3x+4\right)}{(x-1)(x+1)}, \qquad x \neq 1,\; x\neq -1 .
+$$
+
+::: {.callout-warning}
+## El parèntesi de la resta
+
+En restar, el numerador de la segona fracció entra **enter** entre parèntesis:
+
+$$
+\dfrac{A}{D} - \dfrac{B+C}{D} = \dfrac{A-(B+C)}{D} = \dfrac{A-B-C}{D}.
+$$
+
+Oblida aquest parèntesi i escriviu $A-B+C$ és l'error de signe més habitual de l'apartat.
+:::
+
+Un altre exemple, ara amb un denominador que és un quadrat:
+
+$$
+\dfrac{1}{x^2-1} + \dfrac{1}{x^2+2x+1}
+= \dfrac{1}{(x-1)(x+1)} + \dfrac{1}{(x+1)^2}
+$$
+
+El m.c.m. és $(x-1)(x+1)^2$: es pren el factor $(x+1)$ al **major** exponent, que és 2.
+
+$$
+= \dfrac{(x+1) + (x-1)}{(x-1)(x+1)^2} = \dfrac{2x}{(x-1)(x+1)^2}, \qquad x\neq 1,\; x\neq -1 .
+$$
+
+### Applet · Sumar i restar fraccions algebraiques {.unnumbered}
+
+::: {#panel-sumaFrax .applet-panel data-applet-pol="sumaFrax"}
+:::
+
+L'applet mostra el m.c.m., com queda cada fracció amplificada, la suma de numeradors i la simplificació final. Compara el preajustament $\dfrac{1}{x-1}+\dfrac{1}{x+1}$, on els denominadors no comparteixen res, amb $\dfrac{3x-2}{x^2+x}+\dfrac{4}{x^2+x-2}$, on el m.c.m. té tres factors diferents: veureu que multiplicar els denominadors sense més funciona, però obliga a simplificar molt després.
+
+## Producte, divisió i inversa
+
+Aquestes dues operacions són més còmodes que la suma, perquè no fa falta denominador comú.
+
+::: {.callout-note}
+## Producte i divisió
+
+$$
+\dfrac{A}{B} \cdot \dfrac{C}{D} = \dfrac{A\,C}{B\,D}, \qquad
+\dfrac{A}{B} : \dfrac{C}{D} = \dfrac{A}{B} \cdot \dfrac{D}{C} = \dfrac{A\,D}{B\,C}.
+$$
+
+La **inversa** de $\dfrac{A}{B}$ (amb $A$ no nul) és $\dfrac{B}{A}$, i el seu producte és 1.
+:::
+
+El consell pràctic és no multiplicar al brut: **factoritza primer i cancel·la abans de desenvolupar**.
+
+$$
+\dfrac{x^2-1}{x^2+x} \cdot \dfrac{x+1}{x-1}
+= \dfrac{(x-1)(x+1)}{x(x+1)} \cdot \dfrac{x+1}{x-1}
+= \dfrac{x+1}{x}
+$$
+
+amb $x\neq 0$, $x\neq -1$, $x\neq 1$. Si haguessin multiplicat els quatre polinomis haurien hagut de factoritzar un grau 3 a dalt i un altre a baix per arribar al mateix lloc.
+
+::: {.callout-important}
+## En dividir apareixen restriccions noves
+
+A $\dfrac{A}{B} : \dfrac{C}{D}$ cal exigir $B\neq 0$, $D \neq 0$ **i a més** $C\neq 0$, perquè $C$ passa a ser denominador. És la raó que les divisions de fraccions algebraiques tinguin sempre més valors exclosos dels que sembla.
+:::
+
+### Applet · Producte, divisió i inversa de fraccions algebraiques {.unnumbered}
+
+::: {#panel-multiDivFrax .applet-panel data-applet-pol="multiDivFrax"}
+:::
+
+Canvia l'operació entre $\cdot$ i $:$ amb les mateixes dades i observa com es modifiquen tant el resultat com la llista de restriccions. El predefinit $\dfrac{1}{x+1} : \dfrac{1}{x-1}$ és el més net per a entendre la inversa.
+
+## Fraccions de dos pisos
+
+Una **fracció complexa** és una fracció el numerador de la qual o denominador conté alhora fraccions. Hi ha dues maneres de resoldre-la i les dues són correctes:
+
+1. **Pis a pis **: es redueix el numerador a una sola fracció, es redueix el denominador a una sola fracció i es divideix la primera entre la segona.
+2. **Multiplicant a dalt i a baix pel m.c.m.** de tots els denominadors petits, per fer-los desaparèixer de cop.
+
+$$
+\dfrac{\;1+\dfrac{1}{x}\;}{\;1-\dfrac{1}{x}\;}
+= \dfrac{\;\dfrac{x+1}{x}\;}{\;\dfrac{x-1}{x}\;}
+= \dfrac{x+1}{x}\cdot\dfrac{x}{x-1}
+= \dfrac{x+1}{x-1}, \qquad x\neq 0,\; x\neq 1 .
+$$
+
+Amb el segon mètode es multiplica tot per $x$ i s'arriba en un sol pas a $\dfrac{x+1}{x-1}$. Useu amb la restricció $x\neq 0$: desapareix de la vista, però segueix vigent perquè en l'expressió original hi havia $\dfrac{1}{x}$.
+
+::: {.callout-warning}
+## La ratlla principal mana
+
+A $\dfrac{\;\frac{1}{x}\;}{\;\frac{1}{y}\;}$ la ratlla llarga és la divisió principal. Escriure aquestes expressions en una sola línia sense parèntesis és una font segura d'errors: $1/x/1/y$ no significa gens clar. Usa sempre parèntesis: $(1/x):(1/y)$.
+:::
+
+### Applet · Fraccions de dos pisos {.unnumbered}
+
+::: {#panel-fraxCompleja .applet-panel data-applet-pol="fraxCompleja"}
+:::
+
+L'applet resol pel mètode pis a pis: primer suma amunt, després multiplica per la inversa de baix. Proveu el predefinit $\left(\dfrac{1}{x}+\dfrac{1}{x+1}\right):\dfrac{1}{x^2+x}$, que es simplifica fins a un polinomi: és un bon recordatori que el resultat d'operar fraccions algebraiques pot no ser una fracció.
+
+## Un avanç: descomposició en fraccions simples
+
+Fins ara hem anat de diverses fraccions a una sola. El camí invers també és útil (i en 2.º de batxillerat serà imprescindible per a integrar).
+
+Si el denominador es factoritza en factors de grau 1 diferents, es pot escriure
+
+$$
+\dfrac{5x+1}{(x-1)(x+2)} = \dfrac{A}{x-1} + \dfrac{B}{x+2}.
+$$
+
+Es treu el denominador comú: $5x+1 = A(x+2) + B(x-1)$. Ara es trien valors còmodes de $x$:
+
+- amb $x=1$: $6 = 3A \Rightarrow A = 2$;
+- amb $x=-2$: $-9 = -3B \Rightarrow B = 3$.
+
+$$
+\dfrac{5x+1}{(x-1)(x+2)} = \dfrac{2}{x-1} + \dfrac{3}{x+2}
+$$
+
+I es comprova sumant de nou: $\dfrac{2(x+2)+3(x-1)}{(x-1)(x+2)} = \dfrac{5x+1}{(x-1)(x+2)}$. Correcte.
+
+::: {.callout-caution}
+## Pensament crític: per què n'hi ha prou amb donar valors?
+
+Perquè la igualtat $5x+1 = A(x+2)+B(x-1)$ s'ha de complir per a **tots** els valors de $x$; en particular, per als que anul·len un parèntesi. Trieu $x=1$ i $x=-2$ no és un truc, és aprofitar la definició d'identitat polinòmica. L'alternativa —igualar coeficients grau a grau i resoldre el sistema— porta al mateix resultat amb més comptes.
+:::
+
+## Dues aplicacions que veuràs de seguida
+
+### Domini de funcions racionals
+
+Una funció definida per una fracció algebraica existeix en tots els reals **menys** en les arrels del denominador. Localitzar-les és, una altra vegada, factoritzar:
+
+$$
+f(x) = \dfrac{x^2+1}{x^3-x} = \dfrac{x^2+1}{x(x-1)(x+1)}
+\;\Rightarrow\;
+\operatorname{Dom} f = \mathbb{R}\setminus\{-1,0,1\}.
+$$
+
+En aquests tres punts la gràfica tindrà asímptotes verticals o forats, segons si el factor es cancel·la o no amb el numerador.
+
+### Equacions racionals
+
+Una equació amb la incògnita en algun denominador es resol així: es troben les restriccions, es multiplica tot pel m.c.m. dels denominadors, es resol l'equació polinòmica que queda i **es descarten** les solucions que estaven prohibides.
+
+$$
+\dfrac{3}{x-1} = \dfrac{2}{x+1}
+\;\Rightarrow\;
+3(x+1) = 2(x-1)
+\;\Rightarrow\;
+3x+3 = 2x-2
+\;\Rightarrow\;
+x = -5 .
+$$
+
+Com $-5$ no és ni 1 ni $-1$, la solució és vàlida.
+
+::: {.callout-important}
+## Solucions falses: el cas que cal conèixer
+
+$$
+\dfrac{x}{x-3} = \dfrac{3}{x-3} + 2
+$$
+
+Restricció: $x\neq 3$. Multiplicant per $x-3$: $x = 3 + 2(x-3)$, és a dir $x = 2x-3$, després $x=3$. Però $x=3$ està prohibit, de manera que **l'equació no té solució**. Si no comproves les restriccions, lliuraments una solució que no existeix.
+:::
+
+::: {.callout-tip}
+## Practica amb l'entrenador
+
+Automatitza aquestes operacions amb
+[Entrenador de fraccions algebraiques](../../entrenador_fracciones_algebraicas.html):
+simplificacions, sumes amb m.c.m., productes i divisions amb correcció immediata. Si necessiteu repassar la factorització prèvia, torneu a
+[Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html).
+:::
+
+## Errors freqüents
+
+1. **Taxa sumant.** $\dfrac{x^2+3}{x+3}$ no es simplifica. Només es cancel·len factors del numerador i del denominador complets.
+2. **Cerca les restriccions en la fracció ja simplificada.** Les arrels del denominador es llegeixen en el denominador **original**: a $\dfrac{x^2-9}{x-3}$ cal excloure $x=3$ encara que el resultat sigui $x+3$.
+3. **Oblida el parèntesi en restar numeradors.** $\dfrac{A}{D}-\dfrac{B+C}{D} = \dfrac{A-B-C}{D}$, no $\dfrac{A-B+C}{D}$.
+4. **Sumar numeradors i denominadors per separat.** $\dfrac{1}{x}+\dfrac{1}{x+1}$ no és $\dfrac{2}{2x+1}$; cal passar pel m.c.m.
+5. **Multiplicar els denominadors en comptes de calcular el m.c.m.** No és un error de resultat, però infla els comptes i obliga a simplificar molt al final.
+6. **Prendre el m.c.m. amb els exponents menors.** En el m.c.m. cada factor va al **major** exponent; els menors són cosa del m.c.d.
+7. **Inverteix la fracció equivocada en dividir.** S'inverteix sempre la **segona**.
+8. **No exclou el numerador del divisor.** A $\dfrac{A}{B}:\dfrac{C}{D}$ també cal $C \neq 0$.
+9. **Perdre de vista les restriccions intermèdies en les fraccions de dos pisos.** Els denominadors petits que desapareixen en multiplicar pel m.c.m. continuen imposant condicions.
+10. **Acceptar qualsevol solució d'una equació racional.** Cal comprovar-la contra la llista de valors prohibits: les solucions falses existeixen.
+11. **Simplificar coeficients numèrics mal.** A $\dfrac{2x+4}{2}$ es pot dividir tot entre 2, perquè 2 és factor de **tot** el numerador: $\dfrac{2(x+2)}{2}=x+2$. A $\dfrac{2x+3}{2}$, no.
+
+## Què has de saber fer
+
+- Definir fracció algebraica i explicar l'analogia amb les fraccions numèriques, inclosa l'escriptura $\dfrac{P}{Q} = C + \dfrac{R}{Q}$.
+- Trobar els valors que anul·len el denominador i escriure el domini d'una fracció algebraica factoritzant.
+- Decidir si dues fraccions algebraiques són equivalents usant productes creuats, i amplificar o simplificar a voluntat.
+- Simplificar una fracció algebraica factoritzant numerador i denominador, indicant sempre les restriccions de l'enunciat original.
+- Justifica amb un contraexemple numèric per què no es poden ratllar sumant.
+- Sumar i restar fraccions algebraiques calculant el m.c.m. dels denominadors i cuidant els parèntesis de la resta.
+- Multiplicar i dividir fraccions algebraiques cancel·lant abans de desenvolupar, i escriure la inversa d'una fracció.
+- Resoldre fraccions de dos pisos pels dos mètodes i mantenir les restriccions que desapareixen a la vista.
+- Descompondre una fracció senzilla en suma de fraccions simples amb denominadors de grau 1 i comprovar el resultat.
+- Calcular el domini d'una funció racional i resoldre equacions racionals descartant les solucions prohibides.

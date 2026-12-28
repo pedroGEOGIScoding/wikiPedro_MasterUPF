@@ -1,0 +1,501 @@
+---
+title: "Tema 2.7 Desenvolupament d'un determinant pels seus adjunts"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 7 de 16)"
+filename: 07-desarrollo-por-adjuntos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Enunciat i justificació del desenvolupament d'un determinant pels adjunts d'una línia qualsevol, comprovació que el resultat no depèn de la fila o columna triada, criteri per triar la línia amb més zeros, la fórmula d'ordre 3 i d'ordre 2 com a casos particulars i el resultat que la suma dels elements d'una línia pels adjunts d'una altra és sempre zero, amb exemples resolts, errors típics i applets manipulables."
+categories: [determinants, desenvolupament per adjunts, adjunts, reducció d'ordre, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De què va aquest apartat
+
+Ja tens les dues peces: el menor complementari, que baixa l'ordre d'un determinant, i l'adjunt, que li afegeix el signe correcte. Manca la instrucció de muntatge: **com es combinen aquestes peces per a reconstruir el determinant sencer**.
+
+La resposta és el resultat més important de tot el tema i s'enuncia en una sola frase: el determinant és la suma dels productes dels elements de **una línia qualsevol** pels seus adjunts respectius. Qualsevol. Dóna igual que triïs la primera fila, la tercera columna o la que se't ocorri: el resultat és sempre el mateix nombre.
+
+Que doni el mateix la línia triada no és un detall menor, sinó la font de gairebé tota la potència pràctica del mètode. Si un determinant té una fila amb tres zeros, desenvolupar per ella significa que tres dels quatre sumants s'anul·len i només cal calcular un determinant d'ordre inferior en comptes de quatre. En canvi, si trieu una fila sense zeros, fa quatre vegades el treball per arribar exactament al mateix lloc.
+
+En aquest apartat veuràs l'enunciat, la justificació de per què totes les línies donen el mateix, el criteri per triar bé i un resultat sorprenent que apareix sempre en els exàmens: la suma dels elements d'una línia pels adjunts de **una altra** línia val zero, sempre.
+
+## El teorema del desenvolupament
+
+::: {.callout-note}
+## Desenvolupament d'un determinant pels adjunts d'una línia
+
+El determinant d'una matriu quadrada $A$ d'ordre $n$ és igual a la suma dels productes dels elements d'una fila o d'una columna qualsevol pels seus adjunts corresponents.
+
+**Desenvolupament per la fila $i$:**
+
+$$
+|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + a_{i3}A_{i3} + \dots + a_{in}A_{in}
+$$
+
+**Desenvolupament per la columna $j$:**
+
+$$
+|A| = a_{1j}A_{1j} + a_{2j}A_{2j} + a_{3j}A_{3j} + \dots + a_{nj}A_{nj}
+$$
+
+En notació compacta, per a qualsevol fila $i$ fixada:
+
+$$
+|A| = \sum_{j=1}^{n} a_{ij}A_{ij}
+$$
+:::
+
+Abans d'aplicar-ho, convé llegir-ho a poc a poc i fixar-se en tres coses.
+
+- **Els índexs que es repeteixen.** En cada sumant, l'element i el seu adjunt tenen **els mateixos dos subíndexs**: $a_{23}$ va amb $A_{23}$, mai amb $A_{32}$ ni amb $A_{22}$. És l'error d'escriptura més freqüent.
+- **El nombre de sumands.** Hi ha exactament $n$ sumants, un per cada element de la línia triada, ni un més ni un menys.
+- **On estan els signes.** No cal escriure signes alterns a mà: ja estan dins de cada adjunt. Si en lloc d'adjunts uses menors complementaris, llavors sí que has de posar tu el $(-1)^{i+j}$, i aquí és on es colen els errors.
+
+::: {.callout-warning}
+## Escriure el desenvolupament amb menors complementaris
+
+Moltes vegades resulta còmode escriure el desenvolupament directament amb menors complementaris, que són els determinants que de veritat cal calcular. Llavors la fórmula queda, per a la fila $i$:
+
+$$
+|A| = (-1)^{i+1}a_{i1}\alpha_{i1} + (-1)^{i+2}a_{i2}\alpha_{i2} + \dots + (-1)^{i+n}a_{in}\alpha_{in}
+$$
+
+Per a la primera fila els signes són $+,\,-,\,+,\,-,\dots$; per a la segona, $-,\,+,\,-,\,+,\dots$, i així alternant. **La primera pregunta que cal fer-se en desenvolupar per una línia és amb quin signe comença.** Si la línia és la fila $3$, comença a $+$ perquè $3+1 = 4$ és parell; si és la fila $2$ o la columna $2$, comença a $-$.
+:::
+
+### Exemple resolt 1: el mateix determinant per tres camins
+
+Calcula $|A|$ per a
+
+$$
+A = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}
+$$
+
+de tres maneres: amb la regla de Sarrus, desenvolupant per la primera fila i desenvolupant per la tercera columna.
+
+**Per la regla de Sarrus.** Els productes positius són $2\cdot 2\cdot 2 = 8$, $0\cdot(-1)\cdot 1 = 0$ i $4\cdot 3\cdot 1 = 12$; els negatius, $4\cdot 2\cdot 1 = 8$, $2\cdot(-1)\cdot 1 = -2$ i $0\cdot 3\cdot 2 = 0$. Per tant
+
+$$
+|A| = (8 + 0 + 12) - \bigl(8 + (-2) + 0\bigr) = 20 - 6 = 14
+$$
+
+**Per la primera fila.** Els signes comencen a $+$ i alternen: $+,\,-,\,+$.
+
+$$
+|A| = 2\begin{vmatrix} 2 & -1 \\ 1 & 2 \end{vmatrix} - 0\begin{vmatrix} 3 & -1 \\ 1 & 2 \end{vmatrix} + 4\begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix}
+$$
+
+$$
+|A| = 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 10 - 0 + 4 = 14
+$$
+
+**Per la tercera columna.** Els signes de la columna $3$ comencen a $+$, perquè $1+3 = 4$ és parell, i alternen cap avall: $+,\,-,\,+$.
+
+$$
+|A| = 4\begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} - (-1)\begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} + 2\begin{vmatrix} 2 & 0 \\ 3 & 2 \end{vmatrix}
+$$
+
+$$
+|A| = 4\cdot 1 + 1\cdot 2 + 2\cdot 4 = 4 + 2 + 8 = 14
+$$
+
+Els tres camins condueixen a $14$. Observa el segon sumant de l'últim desenvolupament: l'element és $-1$ i el signe de posició és $-$, de manera que el producte queda $-(-1)\cdot 2 = +2$. Escriure $-(-1)$ amb parèntesis, i no $--1$ evita l'error clàssic.
+
+### Exemple resolt 2: una altra matriu, dues línies diferents
+
+Calcula $|B|$ per a
+
+$$
+B = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 1 \\ 5 & -1 & 0 \end{pmatrix}
+$$
+
+**Comprovació prèvia amb Sarrus.**
+
+$$
+|B| = (0 + 10 - 6) - (60 + 0 - 1) = 4 - 59 = -55
+$$
+
+**Desenvolupament per la tercera columna,** que és la que té un zero:
+
+$$
+|B| = +3\begin{vmatrix} 2 & 4 \\ 5 & -1 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 \\ 5 & -1 \end{vmatrix} + 0\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix}
+$$
+
+$$
+|B| = 3(-2 - 20) - (-1 - 10) + 0 = 3\cdot(-22) + 11 = -66 + 11 = -55
+$$
+
+El tercer determinant no fa cap falta: el seu element val $0$ i tot el sumant s'anul·la. Es pot escriure «$+\,0$» i passar de llarg.
+
+**Desenvolupament per la segona fila,** on no hi ha cap zero que ajudi. Els signes comencen en $-$:
+
+$$
+|B| = -2\begin{vmatrix} 2 & 3 \\ -1 & 0 \end{vmatrix} + 4\begin{vmatrix} 1 & 3 \\ 5 & 0 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 \\ 5 & -1 \end{vmatrix}
+$$
+
+$$
+|B| = -2(0 + 3) + 4(0 - 15) - (-1 - 10) = -6 - 60 + 11 = -55
+$$
+
+Mateix resultat, més treball: tres determinants d'ordre $2$ en lloc de dos.
+
+### Applet · Desenvolupament per adjunts {.unnumbered}
+
+Introdueix una matriu, tria una fila o una columna i observa el desenvolupament escrit terme a terme, amb l'element, el signe, el menor complementari i el producte separats. Experimenta desenvolupant la mateixa matriu per línies diferents i comprova que el total no varia, encara que els sumants intermedis siguin completament diferents.
+
+::: {#panel-desarrollo .applet-panel data-applet-det="desarrollo"}
+:::
+
+## Per què dóna el mateix la línia triada
+
+::: {.callout-important}
+## La raó de fons
+
+Que $2n$ desenvolupaments diferents —$n$ per files i $n$ per columnes— produeixin sempre el mateix nombre sembla miraculós. No ho és: els tres desenvolupaments de l'exemple 1 no són tres fórmules diferents, sinó **tres formes d'agrupar els mateixos sis productes**.
+
+Recorda la definició: el determinant d'ordre $n$ és la suma de tots els productes possibles de $n$ elements, un de cada fila i un de cada columna, amb signe positiu la meitat i negatiu l'altra meitat. En ordre $3$ són $6$ productes de tres factors.
+
+Ara fixeu una línia, per exemple la primera fila. **Cadascun dels sis productes conté exactament un element d'aquesta fila**, perquè tot producte pren un element de cada fila. Així que els sis productes es reparteixen en tres grups segons quin sigui aquest element: els que porten $a_{11}$, els que porten $a_{12}$ i els que porten $a_{13}$. Cada grup té $2! = 2$ productes.
+
+Si en el grup de $a_{11}$ treus factor comú $a_{11}$, el que queda entre parèntesi és la suma dels productes possibles amb un element de cadascuna de les files i columnes restants, amb els seus signes: és a dir, **el menor complementari $\alpha_{11}$**. El mateix ocorre amb els altres dos grups, excepte per un ajust de signe que resulta ser exactament $(-1)^{1+j}$.
+
+Total: $|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13}$. I si en lloc de la primera fila fixem la tercera columna, el repartiment dels sis productes és diferent, però **són els mateixos sis productes**, així que la suma final és idèntica. Per això el resultat no depèn de la línia.
+
+Comprovació directa en ordre $3$: el desenvolupament per la primera fila dóna
+
+$$
+|A| = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})
+$$
+
+i en llevar els parèntesis apareixen els sis productes de la regla de Sarrus, amb els seus signes, ni un més ni un menys.
+:::
+
+::: {.callout-tip}
+## L'ordre 2 també és un desenvolupament adjunt
+
+En una matriu $\begin{pmatrix} a & b \\ c & d\end{pmatrix}$, el desenvolupament per la primera fila diu
+
+$$
+|A| = a\,A_{11} + b\,A_{12} = a\cdot d + b\cdot(-c) = ad - bc
+$$
+
+perquè $\alpha_{11} = d$ i $\alpha_{12} = c$, aquest últim amb signe canviat. La fórmula del producte creuat que aprengués al principi del tema **no és un cas a part**: és aquest mateix teorema aplicat a l'ordre $2$. I el mateix passa amb la regla de Sarrus, que s'obté de desenvolupar un determinant d'ordre $3$ i llevar parèntesis.
+
+És a dir: el desenvolupament per adjunts no és una tècnica més entre altres, és **la** definició operativa del determinant, i tota la resta són dreceres seves per a ordres petits.
+:::
+
+## Tria bé la línia
+
+Com totes les línies donen el mateix resultat, l'elecció és lliure i convé aprofitar-la. El criteri és únic i no admet discussió.
+
+::: {.callout-note}
+## Criteri d'elecció
+
+Desenvolupa sempre per **la línia que tingui més zeros**. Cada zero d'aquesta línia elimina un determinant d'ordre $n-1$ complet, que és el càlcul més car del procés.
+
+Si hi ha empat, preferiu la línia que a més contingui un $1$ o un $-1$, perquè evita multiplicacions grans.
+:::
+
+Un determinant d'ordre $4$ desenvolupat per una línia sense zeros exigeix calcular **quatre** determinants d'ordre $3$, és a dir, quatre regles de Sarrus amb els seus $24$ productes en total. Si la línia té dos zeros, només cal **dos**. Si teniu tres zeros, **un**. L'estalvi no és marginal: és la diferència entre un exercici de cinc minuts i un de vint.
+
+### Exemple resolt 3: una línia amb un sol element no nul
+
+Calcula
+
+$$
+|G| = \begin{vmatrix} 1 & 2 & 3 & 4 \\ 2 & 0 & 0 & 0 \\ 3 & 1 & 2 & 1 \\ 0 & 1 & 1 & 2 \end{vmatrix}
+$$
+
+La segona fila té tres zeros: és, amb diferència, la millor candidata. Desenvolupem per ella. Els signes de la fila $2$ comencen a $-$, així que el terme $a_{21}$ porta signe negatiu:
+
+$$
+|G| = -2\begin{vmatrix} 2 & 3 & 4 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{vmatrix} + 0 - 0 + 0
+$$
+
+Només queda un determinant d'ordre $3$. Per Sarrus:
+
+$$
+\begin{vmatrix} 2 & 3 & 4 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{vmatrix} = (8 + 3 + 4) - (8 + 2 + 6) = 15 - 16 = -1
+$$
+
+Per tant
+
+$$
+|G| = -2\cdot(-1) = 2
+$$
+
+Un determinant d'ordre $4$ resolt amb **una sola** regla de Sarrus. Si haguéssim desenvolupat per la primera fila haurien fet falta quatre.
+
+### Applet · Tria la millor línia {.unnumbered}
+
+Carrega una matriu i deixa que l'applet compti els zeros de cada fila i de cada columna abans de recomanar-te una línia. Experimenta afegint o llevant zeros i observa com canvia la recomanació i quants determinants d'ordre inferior t'estalvis en cada cas; compara després el treball real de desenvolupar per la línia recomanada i per una altra qualsevol.
+
+::: {#panel-eligeLinea .applet-panel data-applet-det="eligeLinea"}
+:::
+
+::: {.callout-tip}
+## Fabrica els zeros que no hi ha
+
+I si cap línia té zeros? Llavors es fabriquen. La propietat que diu que **suma a una línia una combinació lineal de les altres no altera el determinant** permet crear tants zeros com es vulgui abans de desenvolupar. Aquesta combinació de les dues idees —fer zeros primer, desenvolupar després— és el mètode estàndard per a ordres alts i s'estudia amb detall en l'apartat 2.9.
+:::
+
+## La suma amb els adjunts d'una altra línia
+
+I ara el resultat que gairebé sempre apareix en forma de pregunta teòrica, i que desconcerta a qui no ho ha vist abans.
+
+::: {.callout-note}
+## Suma d'una línia pels adjunts d'una altra
+
+Si es multipliquen els elements d'una línia pels adjunts **d'una altra línia paral·lela** i se sumen, el resultat és sempre **zero**:
+
+$$
+a_{i1}A_{k1} + a_{i2}A_{k2} + \dots + a_{in}A_{kn} = 0 \qquad \text{si } i \neq k
+$$
+
+El mateix val per a columnes.
+:::
+
+::: {.callout-important}
+## Per què val zero
+
+La demostració és d'una elegància notable i convé entendre-la, perquè és un raonament que es reutilitza en l'apartat de la matriu inversa.
+
+Sigui $A$ una matriu d'ordre $n$ i considerem la suma $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}$, és a dir, els elements de la **fila 1** multiplicats pels adjunts de la **fila 3**.
+
+Construïm una matriu auxiliar $A'$ idèntica a $A$ tret que la tercera fila s'ha substituït per una còpia de la primera. És a dir, $A'$ té la fila $1$ repetida en la posició $3$.
+
+Dues observacions:
+
+- Els adjunts de la tercera fila de $A'$ **coincideixen amb els de $A$**, perquè en calcular $A'_{3j}$ se suprimeix precisament la tercera fila, que és l'única que hem modificat. El que queda és idèntic en les dues matrius.
+- Desenvolupant $|A'|$ per la seva tercera fila, els elements de la qual són $a_{11}$, $a_{12}$, $a_{13}$, obtenim exactament la suma que ens interessa:
+
+$$
+|A'| = a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}
+$$
+
+Però $A'$ té **dues files iguals**, la primera i la tercera, i un determinant amb dues línies iguals val zero (propietat 4 de l'apartat 2.3). Per tant $|A'| = 0$ i la suma val zero. L'argument no usa res especial de les files $1$ i $3$: funciona per a qualsevol parell de línies paral·leles diferents.
+:::
+
+### Exemple resolt 4: comprovació numèrica
+
+Amb la matriu $A = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$, els adjunts de la qual són
+
+$$
+\begin{pmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{pmatrix}
+= \begin{pmatrix} 5 & -7 & 1 \\ 4 & 0 & -2 \\ -8 & 14 & 4 \end{pmatrix}
+$$
+
+comprovem diverses combinacions.
+
+**Fila 1 amb els seus propis adjunts** (ha de donar $|A|$):
+
+$$
+2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14
+$$
+
+**Fila 3 amb els seus propis adjunts** (ha de donar $|A|$ una altra vegada):
+
+$$
+1\cdot(-8) + 1\cdot 14 + 2\cdot 4 = -8 + 14 + 8 = 14
+$$
+
+**Fila 1 amb els adjunts de la fila 3** (ha de donar $0$):
+
+$$
+2\cdot(-8) + 0\cdot 14 + 4\cdot 4 = -16 + 0 + 16 = 0
+$$
+
+**Fila 2 amb els adjunts de la fila 1** (ha de donar $0$):
+
+$$
+3\cdot 5 + 2\cdot(-7) + (-1)\cdot 1 = 15 - 14 - 1 = 0
+$$
+
+**Columna 1 amb els adjunts de la columna 3** (ha de donar $0$):
+
+$$
+2\cdot 1 + 3\cdot(-2) + 1\cdot 4 = 2 - 6 + 4 = 0
+$$
+
+Els cinc resultats són els previstos. La regla es resumeix així: **amb els adjunts propis surt el determinant; amb els adjunts aliens surt zero**.
+
+### Applet · Adjunts d'una línia aliena {.unnumbered}
+
+Tria una línia d'elements i, per separat, una línia d'adjunts, i observa el valor de la suma resultant. Experimenta fent coincidir ambdues línies i separant-les després: comprovaràs que el resultat salta bruscament entre el determinant i el zero, sense valors intermedis, per moltes matrius diferents que provis.
+
+::: {#panel-filaAjena .applet-panel data-applet-det="filaAjena"}
+:::
+
+::: {.callout-tip}
+## Per a què serveix aquest resultat
+
+Sembla un joc, però és la clau del càlcul de la matriu inversa. Si formem la matriu dels adjunts i la multipliquem adequadament per $A$, cada element de la diagonal del producte és una suma «línia pels seus propis adjunts», és a dir, $|A|$; i cada element de fora de la diagonal és una suma «línia per adjunts aliens», és a dir, $0$. El producte resulta
+
+$$
+|A|\cdot I = \begin{pmatrix} |A| & 0 & 0 \\ 0 & |A| & 0 \\ 0 & 0 & |A| \end{pmatrix}
+$$
+
+i d'aquí surt, dividint per $|A|$, la fórmula de la inversa que s'estudia en l'apartat 2.15. Tot el bloc final del tema descansa sobre aquest zero.
+:::
+
+::: {.callout-caution}
+## Errors típics en desenvolupar
+
+- **Creuar els índexs.** L'element $a_{23}$ va multiplicat per $A_{23}$, no per $A_{32}$. Escriu sempre els dos subíndexs en el mateix ordre.
+- **Oblida amb quin signe comença la línia.** En desenvolupar per la fila $2$ o per la columna $2$, el primer sumant porta signe $-$. Comprova la paritat abans de començar, no després.
+- **Posar signes alterns i a més usar adjunts.** O uses adjunts, que ja porten el signe, o uses menors complementaris i poses tu els signes. Fer les dues coses equival a no posar cap.
+- **Fusiona dues línies.** Un desenvolupament utilitza els $n$ elements de **una sola** línia. Si en un mateix desenvolupament apareixen $a_{11}$ i $a_{21}$, hi ha un error de plantejament.
+- **Multiplicar per l'element quan l'adjunt ja l'inclou.** L'adjunt $A_{ij}$ **no conté** a $a_{ij}$, de manera que cal multiplicar. Qui creu que ja està inclòs s'oblida del factor i obté un número sense sentit.
+:::
+
+## Resum de l'apartat
+
+- **Teorema del desenvolupament:** $|A| = a_{i1}A_{i1} + \dots + a_{in}A_{in}$ per a qualsevol fila $i$, i anàlogament per a qualsevol columna.
+- El resultat **no depèn** de la línia triada, perquè tots els desenvolupaments reagrupen els mateixos $n!$ productes de la definició.
+- Els signes ja estan dins dels adjunts; si s'usen menors complementaris cal afegir $(-1)^{i+j}$.
+- El desenvolupament per la fila $2$ o la columna $2$ comença amb signe $-$.
+- **Convé desenvolupar per la línia amb més zeros:** cada zero elimina un determinant d'ordre $n-1$.
+- La fórmula d'ordre $2$ i la regla de Sarrus són casos particulars d'aquest teorema.
+- La suma dels elements d'una línia pels adjunts de **altra** línia paral·lela val sempre $0$, perquè equival al determinant d'una matriu amb dues línies iguals.
+- Aquest zero és la peça que fa funcionar la fórmula de la matriu inversa.
+
+## Exercicis proposats
+
+**1 (bàsic).** Escriu el desenvolupament de $|A|$ per la segona fila per a una matriu genèrica d'ordre $3$, indicant els signes.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+$$
+|A| = -a_{21}\begin{vmatrix} a_{12} & a_{13} \\ a_{32} & a_{33} \end{vmatrix} + a_{22}\begin{vmatrix} a_{11} & a_{13} \\ a_{31} & a_{33} \end{vmatrix} - a_{23}\begin{vmatrix} a_{11} & a_{12} \\ a_{31} & a_{32} \end{vmatrix}
+$$
+
+Comença a $-$ perquè $2+1 = 3$ és senar.
+:::
+
+**2 (bàsic).** Calcula $\begin{vmatrix} 1 & 3 & 0 \\ 2 & -1 & 4 \\ 5 & 0 & 2 \end{vmatrix}$ desenvolupant per la línia més convenient.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+La tercera fila i la segona columna tenen un zero cadascuna; també la primera fila. Triem la **tercera fila**, que a més comença per signe $+$:
+
+$$
+|A| = 5\begin{vmatrix} 3 & 0 \\ -1 & 4\end{vmatrix} - 0 + 2\begin{vmatrix} 1 & 3 \\ 2 & -1\end{vmatrix} = 5\cdot 12 + 2\cdot(-7) = 60 - 14 = 46
+$$
+:::
+
+**3 (bàsic).** Calcula el mateix determinant de l'exercici anterior que desenvolupa la **primera columna** i comprova que coincideixi.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+$$
+|A| = 1\begin{vmatrix} -1 & 4 \\ 0 & 2\end{vmatrix} - 2\begin{vmatrix} 3 & 0 \\ 0 & 2\end{vmatrix} + 5\begin{vmatrix} 3 & 0 \\ -1 & 4\end{vmatrix} = 1\cdot(-2) - 2\cdot 6 + 5\cdot 12 = -2 - 12 + 60 = 46
+$$
+
+Coincideix, com havia de passar.
+:::
+
+**4 (mitjà).** Calcula $\begin{vmatrix} 2 & 1 & 0 \\ 0 & 3 & 0 \\ 4 & -2 & 5 \end{vmatrix}$ triant raonadament la línia.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+La segona fila té dos zeros: només quedarà un sumant. Comença en signe $-$, però el terme no nul és el segon, que porta $+$:
+
+$$
+|A| = -0 + 3\begin{vmatrix} 2 & 0 \\ 4 & 5\end{vmatrix} - 0 = 3\cdot 10 = 30
+$$
+
+La tercera columna, amb dos zeros també, hauria servit igual de bé.
+:::
+
+**5 (mitjà).** Calcula $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 0 & 0 & 2 & 0 \\ 1 & 1 & 1 & 1 \\ 2 & 0 & 1 & 3 \end{vmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+La segona fila té tres zeros. El seu únic element no nul és $a_{23} = 2$, el signe del qual és $(-1)^{2+3} = -1$:
+
+$$
+|A| = -2\begin{vmatrix} 1 & 2 & 4 \\ 1 & 1 & 1 \\ 2 & 0 & 3 \end{vmatrix}
+$$
+
+Per Sarrus: $(3 + 4 + 0) - (8 + 0 + 6) = 7 - 14 = -7$. Per tant
+
+$$
+|A| = -2\cdot(-7) = 14
+$$
+:::
+
+**6 (mitjà).** Atesa $A = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$, amb adjunts $A_{21} = 4$, $A_{22} = 0$ i $A_{23} = -2$, calcula $a_{31}A_{21} + a_{32}A_{22} + a_{33}A_{23}$ sense cap determinant nou i explica el resultat.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+$$
+1\cdot 4 + 1\cdot 0 + 2\cdot(-2) = 4 + 0 - 4 = 0
+$$
+
+Val zero perquè s'estan multiplicant els elements de la **fila 3** pels adjunts de la **fila 2**. Equival al determinant de la matriu que resulta de copiar la fila $3$ en el lloc de la fila $2$, que tindria dues files iguals.
+:::
+
+**7 (mitjà).** Quants determinants d'ordre $3$ cal calcular, com a màxim, per a resoldre un determinant d'ordre $4$ per adjunts? I com a mínim, si una línia té tres zeros?
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Com a màxim, **quatre**: un per cada element de la línia triada, si cap és nul.
+
+Com a mínim, **un**: Si la línia té tres zeros, tres dels quatre sumants s'anul·len i només sobreviu el que correspon a l'element no nul. I si la línia sencera fos de zeros, no caldria calcular cap, perquè el determinant seria $0$.
+:::
+
+**8 (avançat).** Sigui $A$ una matriu d'ordre $3$ amb $|A| = 7$. Quant val $a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31}$? Y $a_{11}A_{12} + a_{21}A_{22} + a_{31}A_{32}$?
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+La primera suma recorre els elements de la **columna 1** multiplicats pels adjunts de la **columna 1**: és el desenvolupament per aquesta columna, després val $|A| = 7$.
+
+La segona suma pren els elements de la columna $1$ i els adjunts de la columna $2$: són línies diferents, de manera que val $0$.
+:::
+
+**9 (avançat).** Justifica que si una matriu quadrada té una fila de zeros, el seu determinant és nul, usant únicament el teorema del desenvolupament.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Desenvolupem per aquesta mateixa fila de zeros. Cada sumant és de la forma $a_{ij}A_{ij}$ amb $a_{ij} = 0$, després tots els sumands valen $0$ i la suma també:
+
+$$
+|A| = 0\cdot A_{i1} + 0\cdot A_{i2} + \dots + 0\cdot A_{in} = 0
+$$
+
+No cal conèixer cap dels adjunts: per grans que siguin, estan multiplicats per zero. Aquest argument val per a qualsevol ordre i és una demostració completa de la propietat 2 de l'apartat 2.3.
+:::
+
+**10 (avançat).** Una matriu d'ordre $3$ compleix que la segona columna és $(0,\ 0,\ 1)$. Expressa $|A|$ en funció d'un únic determinant d'ordre $2$ i determina el signe.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+Desenvolupant per la segona columna, els dos primers sumants s'anul·len i queda només el tercer, amb signe $(-1)^{3+2} = -1$:
+
+$$
+|A| = -1\cdot\begin{vmatrix} a_{11} & a_{13} \\ a_{21} & a_{23} \end{vmatrix} = -\bigl(a_{11}a_{23} - a_{13}a_{21}\bigr)
+$$
+
+El signe del resultat depèn, per tant, del d'aquest determinant d'ordre $2$: és l'oposat.
+:::

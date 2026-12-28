@@ -1,0 +1,291 @@
+---
+title: "Tema 1.2 Números irracionals"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Nombres reals"
+filename: 02-numeros-irracionales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició de nombre irracional, demostració per reducció a l'absurd de la irracionalitat de l'arrel de 2, regles de formació d'irracionals, els números pi, i i el número d'or, arrels no exactes i curiositats històriques, amb applets manipulables."
+categories: [nombres reals, 1 Batx, matemàtiques CCSS, irracionals, nombre d'or, pi]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El problema que no cabia en $\mathbb{Q}$
+
+En l'apartat anterior va quedar demostrat que les fraccions produeixen exactament dos tipus de decimals: exactes i periòdics. La pregunta natural és immediata: **existeixen decimals infinits que no siguin periòdics?**
+
+Existeixen, i són fàcils de fabricar. Mira aquest número:
+
+$$
+0{,}101001000100001000001\ldots
+$$
+
+on després de cada 1 es posa un zero més que abans. És infinit, la regla de construcció és claríssima, no hi ha cap ambigüitat sobre quina xifra ocupa cada posició... i **no hi ha període**, perquè els blocs de zeros creixen indefinidament i cap bloc es repeteix cíclicament. Per la caracterització de l'apartat anterior, aquest nombre no es pot escriure com a fracció d'enters.
+
+::: {.callout-note}
+## Definició de nombre irracional
+
+Un nombre és **irracional** si la seva expressió decimal és **infinita i no periòdica**; equivalentment, si **no** es pot escriure com a quocient de dos nombres sencers.
+
+El conjunt dels irracionals es denota $\mathbb{I}$ (de vegades $\mathbb{R} \setminus \mathbb{Q}$), i es defineix per exclusió:
+
+$$
+\mathbb{I} = \mathbb{R} - \mathbb{Q}.
+$$
+:::
+
+::: {.callout-caution}
+## Un nombre amb molts decimals no és «gairebé irracional»
+
+$\dfrac{1}{7} = 0{,}\overline{142857}$ plena la pantalla de la calculadora, i és racional. $0{,}75$ té dos decimals, i també. El que decideix no és **quants** decimals hi ha, sinó si són **infinits** i si **es repeteixen cíclicament**. Cap calculadora pot respondre a això: fa falta un argument matemàtic.
+:::
+
+### Applet · Fabricar nombres irracionals {.unnumbered}
+
+::: {#panel-irracionales .applet-panel data-applet-re="irracionales"}
+:::
+
+## Regles de formació d'irracionals
+
+Hi ha tres fàbriques fiables de nombres irracionals.
+
+### Regla de les xifres
+
+S'inventa una **regla de construcció** de les xifres decimals que no doni lloc a període:
+
+- $0{,}1234567891011121314\ldots$ escrivint tots els naturals seguits.
+- $1{,}2468101214\ldots$ escrivint els nombres parells.
+- $0{,}1101001000100001\ldots$ augmentant cada vegada el bloc de zeros.
+
+El nombre queda perfectament determinat (sabem quina xifra hi ha en cada posició) i alhora no és periòdic, així que és irracional.
+
+### Suma i producte amb racionals
+
+::: {.callout-important}
+## Racional operat amb irracional
+
+Si $q$ és racional i $i$ és irracional:
+
+- $q + i$ és **irracional**.
+- $q \cdot i$ és **irracional** sempre que $q \neq 0$.
+
+Demostració de la primera (per reducció a l'absurd): si $q + i$ fos racional, diguem $q + i = r \in \mathbb{Q}$, llavors $i = r - q$ seria resta de dos racionals, i per tant racional, en contra del supòsit.
+:::
+
+Així, sabent que $\sqrt{2}$ és irracional, són irracionals de regal $\sqrt{2} + 3$, $-\sqrt{2}$, $\dfrac{\sqrt{2}}{5}$, $\dfrac{1 + \sqrt{2}}{2}$ i $100\sqrt{2}$.
+
+::: {.callout-warning}
+## Entre irracionals no hi ha cap regla
+
+Irracional més irracional pot ser racional: $(2 + \sqrt{2}) + (2 - \sqrt{2}) = 4$.
+Irracional per irracional pot ser racional: $\sqrt{2} \cdot \sqrt{2} = 2$, i $\sqrt{2} \cdot \sqrt{8} = 4$.
+Irracional entre irracional també: $\dfrac{\sqrt{18}}{\sqrt{2}} = 3$.
+
+Per tant $\mathbb{I}$ **no** és tancat per a les operacions: no hi ha teorema que valgui, cal estudiar cada cas.
+:::
+
+### Arrels no exactes
+
+::: {.callout-note}
+## Criteri de les arrels quadrades
+
+Si $n$ és un nombre natural que **no** és un quadrat perfecte, llavors $\sqrt{n}$ és irracional.
+
+Així, $\sqrt{2}, \sqrt{3}, \sqrt{5}, \sqrt{6}, \sqrt{7}, \sqrt{8}, \sqrt{10}, \ldots$ són irracionals, mentre que $\sqrt{1}, \sqrt{4}, \sqrt{9}, \sqrt{16}, \sqrt{25}, \ldots$ són sencers.
+:::
+
+La versió general és igual d'útil: $\sqrt[k]{n}$ és irracional llevat que **tots** els exponents de la factorització en cosins de $n$ siguin múltiples de $k$. Per exemple $\sqrt[3]{54}$ és irracional, ja que $54 = 2 \cdot 3^3$ i el 2 apareix amb exponent 1; en canvi $\sqrt[3]{216} = 6$, perquè $216 = 2^3 \cdot 3^3$.
+
+## La irracionalitat de $\sqrt{2}$
+
+Aquest és el resultat històric que va trencar la matemàtica grega, i una de les demostracions més boniques que vas a veure: es demostra que alguna cosa **no** existeix.
+
+::: {.callout-important}
+## Teorema
+
+$\sqrt{2}$ no és un nombre racional.
+:::
+
+**Demostració (per reducció a l'absurd).**
+
+Se suposa el contrari del que es vol provar i es busca una contradicció.
+
+**Pas 1.** Suposem que $\sqrt{2}$ és racional. Llavors es pot escriure
+
+$$
+\sqrt{2} = \dfrac{p}{q}
+$$
+
+amb $p, q$ enters, $q \neq 0$, i la fracció **irreductible** (sempre es pot simplificar fins que ho sigui: és el representant canònic de l'apartat 1). Aquesta hipòtesi d'irreducibilitat és la clau de tota la demostració.
+
+**Pas 2.** Elevant al quadrat els dos membres:
+
+$$
+2 = \dfrac{p^2}{q^2} \quad \Longrightarrow \quad p^2 = 2q^2.
+$$
+
+**Pas 3.** El membre dret és parell, després $p^2$ és parell. I si $p^2$ és parell, $p$ ha de ser parell: si $p$ fos senar, $p = 2k+1$, el seu quadrat seria $p^2 = 4k^2 + 4k + 1$, senar.
+
+**Pas 4.** En ser $p$ parell, s'escriu $p = 2k$ amb $k$ sencer. S'està substituint:
+
+$$
+(2k)^2 = 2q^2 \quad \Longrightarrow \quad 4k^2 = 2q^2 \quad \Longrightarrow \quad q^2 = 2k^2.
+$$
+
+**Pas 5.** Ara $q^2$ és parell, i pel mateix raonament del pas 3, $q$ és parell.
+
+**Pas 6.** Contradicció: $p$ i $q$ són els dos parells, de manera que la fracció $\dfrac{p}{q}$ es pot simplificar per 2. Però havíem suposat que era **irreducible**. Impossible.
+
+Com l'únic punt de partida ha estat suposar que $\sqrt{2}$ és racional, i això condueix a un absurd, la suposició és falsa. Per tant $\sqrt{2} \notin \mathbb{Q}$. $\blacksquare$
+
+::: {.callout-tip}
+## La mateixa demostració serveix per a moltes més arrels
+
+L'argument funciona amb qualsevol cosí: canviant el 2 per 3 es demostra que $\sqrt{3}$ és irracional; per 5, que ho és $\sqrt{5}$. La versió general es fa comptant **exponents** en la factorització: a $p^2 = n q^2$, cada cosí apareix amb exponent parell a $p^2$ i a $q^2$; si $n$ té algun cosí amb exponent senar, els dos costats no poden coincidir.
+
+Us: l'argument **no** funciona amb $\sqrt{4}$, i no ha de funcionar, perquè $\sqrt{4} = 2$ sí que és racional. Si creeu que heu demostrat que $\sqrt{4}$ és irracional, reviseu el pas 3.
+:::
+
+### Applet · La irracionalitat de l'arrel de 2 {.unnumbered}
+
+::: {#panel-raizDos .applet-panel data-applet-re="raizDos"}
+:::
+
+## Els irracionals amb nom propi
+
+### El nombre $\pi$
+
+$\pi$ és el quocient entre la longitud d'una circumferència i el seu diàmetre, el mateix per a totes les circumferències:
+
+$$
+\pi = 3{,}14159265358979\ldots
+$$
+
+La seva història és la història de la precisió del càlcul:
+
+| Època | Valor usat | Aproximació decimal |
+|---|---|---|
+| Textos antics | $3$ | $3$ |
+| Egipte | $\dfrac{256}{81}$ | $3{,}16049\ldots$ |
+| Babilònia | $3 + \dfrac{1}{8}$ | $3{,}125$ |
+| Matemàtica àrab medieval | 17 xifres exactes | — |
+| Primeres computadores (1949) | 2\,037 xifres | — |
+| Càlcul distribuït (2011) | més de $10$ bilions de xifres | — |
+
+::: {.callout-note}
+## Aproximacions útils de $\pi$
+
+$\dfrac{22}{7} = 3{,}\overline{142857}$ encerta 2 decimals i $\dfrac{355}{113} = 3{,}14159292\ldots$ encerta 6. Són **aproximacions racionals**, no $\pi$: per molt bona que sigui una fracció, sempre falla a partir d'alguna xifra.
+:::
+
+### El nombre $e$
+
+$$
+e = 2{,}718281828459045\ldots
+$$
+
+És la base dels **logaritmes neperians** ($\ln x = \log_e x$) i apareix en tots els processos de creixement o decreixement continu: una població que creix de forma contínua segueix $P = P_0 \cdot e^{t}$, i també governa l'interès compost continu, la desintegració radioactiva i el refredament d'un cos.
+
+Es pot obtenir com a límit de $\left(1 + \dfrac{1}{n}\right)^n$ en créixer $n$: amb $n = 10$ dona $2{,}5937$; amb $n = 1\,000$, $2{,}7169$; amb $n = 1\,000\,000$, $2{,}718280$. Euler va arribar a calcular 23 xifres a mà i li va donar el nom que encara usem.
+
+::: {.callout-caution}
+## Cura amb la memòria visual
+
+Les xifres $2{,}718281828\ldots$ semblen repetir «1828», i molts estudiants conclouen que $e$ és periòdic. La xifra següent és $4$, i després $59045\ldots$: la repetició és una casualitat de les primeres xifres. Un període s'ha de repetir **sempre**, no dues vegades.
+:::
+
+### El número d'or $\varphi$
+
+$$
+\varphi = \dfrac{1 + \sqrt{5}}{2} = 1{,}6180339887498948\ldots
+$$
+
+Apareix en resoldre el problema de la **proporció àuria**: dividir un segment en dues parts $a$ i $b$ (amb $a > b$) de manera que el total sigui al major el que el més gran és al menor:
+
+$$
+\dfrac{a + b}{a} = \dfrac{a}{b} = \varphi.
+$$
+
+Cridant $x = \dfrac{a}{b}$, la condició es converteix en $1 + \dfrac{1}{x} = x$, és a dir $x^2 - x - 1 = 0$, la solució positiva de la qual és $\varphi$. Que en la fórmula aparegui $\sqrt{5}$ garanteix que $\varphi$ és irracional (racional més irracional, dividit per racional).
+
+::: {.callout-important}
+## Propietats que fan únic a $\varphi$
+
+$$
+\varphi^2 = \varphi + 1, \qquad \dfrac{1}{\varphi} = \varphi - 1 = 0{,}6180339\ldots
+$$
+
+És l'únic nombre positiu l'invers del qual s'obté restant-li 1. A més, els quocients de termes consecutius de la successió de Fibonacci ($1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \ldots$) s'acosten a $\varphi$:
+
+$$
+\dfrac{8}{5} = 1{,}6, \quad \dfrac{13}{8} = 1{,}625, \quad \dfrac{21}{13} = 1{,}6154\ldots, \quad \dfrac{55}{34} = 1{,}61764\ldots
+$$
+:::
+
+### Applet · El número d'or {.unnumbered}
+
+::: {#panel-aureo .applet-panel data-applet-re="aureo"}
+:::
+
+## Algebraics i transcendents
+
+No tots els irracionals són igual de «salvatges».
+
+::: {.callout-note}
+## Dues famílies d'irracionals
+
+- Un nombre és **algebraic** si és una solució d'alguna equació polinòmica amb coeficients sencers. $\sqrt{2}$ ho és ($x^2 - 2 = 0$), i $\varphi$ també ($x^2 - x - 1 = 0$).
+- Un nombre és **trascendent** si no ho és de cap. $\pi$ i $e$ són transcendents; demostrar-ho va costar segles.
+:::
+
+De la transcendència de $\pi$ es dedueix que **la quadratura del cercle és impossible**: no hi ha forma de construir amb regla i compàs un quadrat amb la mateixa àrea que un cercle donat, perquè les construccions amb regla i compàs només produeixen certs nombres algebraics. Un problema obert durant més de dos mil anys es va tancar estudiant el tipus de número que és $\pi$.
+
+## Curiositats històriques i pensament crític
+
+- El descobriment que la diagonal del quadrat de costat 1 no és commensurable amb el costat va ser una crisi intel·lectual per a l'escola pitagòrica, que sostenia que tot era expressable mitjançant raons de nombres sencers. La diagonal mesura $\sqrt{2}$ pel teorema de Pitàgores, així que el contraexemple estava dibuixat en qualsevol rajola.
+- La paraula «irracional» no significa «il·lògic»: ve de *ràtio*, raó o quocient. Irracional és el que no és quocient d'enters.
+- Hi ha moltíssims més irracionals que racionals, encara que els irracionals siguin més difícils d'escriure. Es veurà en l'apartat següent amb la idea de cardinal.
+- Si trieu un nombre «a l'atzar» de l'interval $(0,1)$, la probabilitat que surti racional és zero. Els números amb els quals treballem diàriament són l'excepció, no la regla.
+- Ningú ha demostrat encara si $\pi + e$ és irracional. Sembla obvi, però no hi ha demostració.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per practicar aquest apartat amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa l'entrenador [Recta real, Pitàgores i Tales](../../recta_real_pitagoras_tales.html).
+:::
+
+## Errors freqüents
+
+1. Decidir si un nombre és irracional mirant la pantalla de la calculadora. La pantalla sempre mostra un decimal finit, és a dir, un racional.
+2. Creeu que $\dfrac{22}{7}$ o $3{,}14$ «són» $\pi$. Són aproximacions racionals; $\pi$ és irracional per definició.
+3. Pensar que $e$ és periòdic perquè les xifres $1828$ semblen repetir-se.
+4. Suposar que la suma o el producte de dos irracionals és sempre irracional. $\sqrt{2} \cdot \sqrt{2} = 2$.
+5. Afirma que totes les arrels són irracionals: $\sqrt{49} = 7$ i $\sqrt[3]{125} = 5$ són sencers.
+6. Oblida la hipòtesi de fracció **irreducible** en la demostració de $\sqrt{2}$. Sense ella no hi ha contradicció i la demostració cau.
+7. Escriu $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$. Amb $a = b = 2$: $\sqrt{4} = 2$ però $\sqrt{2} + \sqrt{2} = 2{,}828\ldots$
+8. Confondre «infinits decimals» amb «irracional»: $\dfrac{1}{3}$ té infinits decimals i és racional.
+9. Dir que $\varphi = 1{,}618$. Aquest és un arrodoniment; $\varphi = \dfrac{1 + \sqrt{5}}{2}$ és el valor exacte.
+10. Fusiona «irracional» amb «trascendent». Tot transcendent és irracional, però $\sqrt{2}$ és irracional i algebraic.
+
+## Què has de saber fer
+
+- Definir nombre irracional de les dues formes equivalents (per la seva expressió decimal i per la impossibilitat d'escriure'l com a fracció).
+- Construir nombres irracionals amb una regla de xifres i justificar per què no poden tenir període.
+- Aplicar les regles de formació: racional més irracional, i racional no nul per irracional.
+- Posar contraexemples que mostrin que la suma i el producte d'irracionals poden ser racionals.
+- Decidir si una arrel és exacta o irracional factoritzant el radicant.
+- Reproduir completament i ordenadament la demostració per reducció a l'absurd de la irracionalitat de $\sqrt{2}$, assenyalant on s'usa la hipòtesi d'irreducibilitat.
+- Adaptar aquesta demostració a $\sqrt{3}$ i explicar per què falla amb $\sqrt{4}$.
+- Reconèixer $\pi$, $e$ i $\varphi$, saber d'on surt cadascun i manejar les seves aproximacions sense confondre-les amb el nombre.
+- Deduir $\varphi$ a partir de la proporció àuria resolent $x^2 - x - 1 = 0$.
+- Distingeix el nombre algebraic del nombre transcendent amb exemples.

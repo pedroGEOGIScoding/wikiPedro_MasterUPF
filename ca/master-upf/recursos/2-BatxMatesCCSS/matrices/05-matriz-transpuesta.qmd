@@ -1,0 +1,468 @@
+---
+title: "Tema 1.5 Matriu transposada"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Matrius (Part 5 de 17)"
+filename: 05-matriz-transpuesta
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició de la matriu transposada d'una matriu, notació, com s'obté canviant files per columnes, dimensió del resultat, comportament de la diagonal principal, propietats de la transposició amb les seves justificacions, la doble transposició, la transposada d'una suma i d'un producte per un número, l'avançament de la transposada d'un producte amb la inversió de l'ordre dels factors, exemples resolts pas a pas, errors típics i exercicis amb solució."
+categories: [matrius, transposada, Àlgebra, 2 Batx, matemàtiques CCSS, propietats]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La mateixa informació llegida al revés
+
+Imagina una taula en la qual les files són tres tendes i les columnes són quatre productes, i en cada casella apareix quantes unitats s'han venut. És una matriu de dimensió $3\times 4$. Ara imagina que el departament de producció vol la mateixa informació però organitzada a l'inrevés: una fila per producte i una columna per botiga. Ningú ha mesurat res nou, ningú ha calculat res: simplement s'ha girat la taula. Aquest gir, que en la pràctica d'un full de càlcul es fa amb un sol clic, té nom propi en l'àlgebra de matrius i és l'operació més senzilla de tot el tema.
+
+Es diu **transposició**, i encara que sembli un mer canvi de format, resulta ser una peça essencial. D'ella neixen dos tipus de matrius molt importants —les simètriques i les antisimètriques, que estudiarem en l'apartat següent—, apareix de nou en calcular inverses mitjançant determinants i és l'operació que relaciona el rang per files amb el rang per columnes. Convé, per tant, dominar-la bé des del principi, perquè serà present en la resta del tema.
+
+::: {.callout-note}
+## Definició: matriu transposada
+
+Donada una matriu $A$ de dimensió $m\times n$, s'anomena **matriu transposada de $A$**, i es representa per $A^t$, a la matriu de dimensió $n\times m$ que s'obté en canviar en $A$ les files per les columnes (o, el que és el mateix, les columnes per les files).
+
+En termes d'elements, la definició cap en una línia:
+
+$$
+\text{si } A = (a_{ij}) \quad\text{llavors}\quad A^t = (a_{ji})
+$$
+
+És a dir: l'element que ocupava la posició $(i,j)$ a $A$ passa a ocupar la posició $(j,i)$ a $A^t$.
+:::
+
+Val la pena detenir-se un moment en les dues conseqüències immediates d'aquesta definició, perquè són les que permeten detectar errors d'embalum sense fer cap compte.
+
+**La dimensió es dóna la volta.** Si $A$ té $m$ files i $n$ columnes, llavors $A^t$ té $n$ files i $m$ columnes. Una matriu $2\times 5$ es transposa en una $5\times 2$. Només hi ha un cas en el qual la dimensió no canvia: quan $A$ és quadrada, és a dir, quan $m=n$. Per això la transposició de matrius quadrades és especialment interessant, i per això només té sentit preguntar-se si una matriu coincideix amb la seva transposada quan és quadrada.
+
+**Els elements de la diagonal principal no es mouen.** Un element de la diagonal principal és de la forma $a_{ii}$, amb els dos subíndexs iguals; en intercanviar-los es queda com estava. La diagonal principal actua, doncs, com un eix de simetria: tot el que està per damunt es reflecteix a baix i tot el que està per sota es reflecteix a dalt, mentre la diagonal roman fixa.
+
+## Com es transposa en la pràctica
+
+El procediment més segur no consisteix a anar element per element buscant la seva nova posició, que és lent i propens a despistes, sinó a treballar per línies completes:
+
+::: {.callout-note}
+## Procediment
+
+1. Comprova la dimensió de $A$, posem $m\times n$, i escriviu el buit d'una matriu $n\times m$.
+2. Pren la **primera fila** de $A$ sencera i escríbela com a **primera columna** de $A^t$.
+3. Pren la segona fila de $A$ i escríbela com a segona columna de $A^t$.
+4. Continua fins a exhaurir les $m$ files de $A$.
+5. Verifica que la matriu obtinguda té exactament $n$ files i $m$ columnes.
+:::
+
+Vegem el cas més habitual, una matriu $2\times 3$:
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+A^t = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}
+$$
+
+La primera fila $(1,2,3)$ s'ha convertit en la primera columna, i la segona fila $(4,5,6)$ a la segona columna. La dimensió ha passat de $2\times 3$ a $3\times 2$, com devia.
+
+Amb una matriu quadrada l'efecte de mirall es veu molt millor:
+
+$$
+B = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+B^t = \begin{pmatrix} 1 & 4 & 7 \\ 2 & 5 & 8 \\ 3 & 6 & 9 \end{pmatrix}
+$$
+
+Fixa't en què $1$, $5$ i $9$ —la diagonal principal— segueixen exactament on estaven, i que les parelles $\{2,4\}$, $\{3,7\}$ i $\{6,8\}$ s'han intercanviat.
+
+I un cas extrem però molt útil: una matriu fila es transposa en una matriu columna, i viceversa.
+
+$$
+F = \begin{pmatrix} 2 & -1 & 0 & 5 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+F^t = \begin{pmatrix} 2 \\ -1 \\ 0 \\ 5 \end{pmatrix}
+$$
+
+Aquesta observació no és anecdòtica: quan en l'apartat del producte de matrius necessitem multiplicar una fila per una columna, la columna sol ser la transposada d'una altra fila.
+
+::: {.callout-tip}
+## Un truc per a matrius molt allargades
+
+En matrius molt rectangulars, del tipus $3\times 5$, és fàcil perdre el compte i saltar-se una columna. Un recurs còmode consisteix en **completa mentalment la matriu fins a fer-la quadrada**, afegint files (o columnes) imaginàries farcides d'asteriscs, transposar la matriu quadrada resultant —la qual cosa és senzill, perquè basta reflectir respecte de la diagonal— i suprimir després les files o columnes afegides, que en la transposada s'hauran convertit respectivament en columnes o files.
+
+$$
+\begin{pmatrix} 0 & 1 & 2 & 3 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \end{pmatrix}^{t}
+=
+\begin{pmatrix} 0 & 5 & 9 \\ 1 & 6 & 10 \\ 2 & 7 & 11 \\ 3 & 8 & 12 \end{pmatrix}
+$$
+
+I una comprovació instantània que hauríeu de fer sempre: si $A$ era $3\times 4$, la transposada ha de ser $4\times 3$. Si us surt una altra cosa, hi ha un error d'embalum i no cal ni mirar els números.
+:::
+
+::: {.callout-note}
+## Transposada o transposada
+
+Les dues formes són correctes i les veuràs escrites de les dues maneres en diferents llibres. El que no canvia mai és el símbol: $A^t$. En alguns textos universitaris s'empra també $A^{T}$ o $A'$, però en Batxillerat la notació estàndard és $A^t$, amb la $t$ minúscula col·locada com a exponent.
+:::
+
+### Applet · Transposició de matrius {.unnumbered}
+
+Escriu una matriu qualsevol i observa com cada fila de $A$ es converteix en una columna de $A^t$: Estableix com canvia la dimensió, comprova que la diagonal principal es queda suprimida i usa els botons de verificació per a posar a prova les propietats que estudiem a continuació amb les teves pròpies matrius.
+
+::: {#panel-transpuesta .applet-panel data-applet-mtx="transpuesta"}
+:::
+
+## Propietats de la transposició
+
+Les propietats de la transposició són quatre. Tres d'elles són gairebé evidents quan es pensa en el que fa l'operació, i la quarta amaga una sorpresa que convé entendre bé perquè és una font clàssica d'errors.
+
+### La doble transposició retorna la matriu original
+
+$$
+(A^t)^t = A
+$$
+
+És la propietat més intuïtiva: si canvieu files per columnes i torneu a canviar files per columnes, estic on vaig començar.
+
+::: {.callout-important}
+## Justificació
+
+Treballem amb els subíndexs, que és on la demostració es torna transparent. Anomenem $B=A^t$. Per definició de transposada, $b_{ij}=a_{ji}$.
+
+Ara transposem $B$ i anomenem $C=B^t$. De nou per definició, $c_{ij}=b_{ji}$. I substituint l'anterior amb els índexs intercanviats, $b_{ji}=a_{ij}$. Per tant
+
+$$
+c_{ij} = b_{ji} = a_{ij} \qquad \text{per a tot } i,j
+$$
+
+Les dues matrius tenen a més la mateixa dimensió: si $A$ era $m\times n$, llavors $A^t$ és $n\times m$ i $(A^t)^t$ torna a ser $m\times n$. Coincideixen dimensions i coincideixen tots els elements, després $(A^t)^t=A$.
+:::
+
+En el llenguatge de l'àlgebra es diu que la transposició és una operació **involutiva**: aplicada dues vegades, deixa les coses com estaven. Altres exemples coneguts són l'oposat d'un nombre, $-(-a)=a$, o l'invers, $(a^{-1})^{-1}=a$.
+
+### La transposada d'una suma
+
+$$
+(A+B)^t = A^t + B^t
+$$
+
+Amb la condició, evidentment, que $A$ i $B$ tinguin la mateixa dimensió, que és el que fa falta per poder sumar-les.
+
+::: {.callout-important}
+## Justificació
+
+L'element $(i,j)$ de $(A+B)^t$ és, per definició de transposada, l'element $(j,i)$ de $A+B$, és a dir, $a_{ji}+b_{ji}$.
+
+D'altra banda, l'element $(i,j)$ de $A^t+B^t$ és la suma de l'element $(i,j)$ de $A^t$ més l'element $(i,j)$ de $B^t$, és a dir, $a_{ji}+b_{ji}$.
+
+Els dos coincideixen per a qualsevol posició, així que les matrius són iguals. En el fons la raó és que sumar i transposar són dues operacions que actuen casella a casella i no es destorben: dóna igual sumar primer i girar després, que girar primer i sumar després.
+:::
+
+### La transposada d'un producte per un nombre
+
+$$
+(k\cdot A)^t = k\cdot A^t \qquad \text{per a tot escalar } k
+$$
+
+L'escalar surt intacte. La justificació és del mateix estil: l'element $(i,j)$ de $(kA)^t$ és l'element $(j,i)$ de $kA$, que val $k\,a_{ji}$; i l'element $(i,j)$ de $kA^t$ és $k$ per l'element $(i,j)$ de $A^t$, que també val $k\,a_{ji}$. Multiplicar per un nombre afecta a tots els elements per igual, sense importar en quina posició estiguin, i per això l'ordre en què es fan les dues operacions és irrellevant.
+
+### La transposada d'un producte inverteix l'ordre
+
+$$
+(A\cdot B)^t = B^t\cdot A^t
+$$
+
+Aquí hi ha la propietat que cal memoritzar amb cura, perquè l'ordre dels factors **s'inverteix**. Encara no hem definit el producte de matrius —ho farem en els apartats 1.9 i 1.10—, però convé avançar l'enunciat ara, perquè és una propietat de la transposició i perquè la seva justificació en termes de dimensions s'entén perfectament sense saber calcular ni un sol producte.
+
+::: {.callout-important}
+## Per què l'ordre ha d'invertir-se
+
+Recordem la regla de compatibilitat que veurem amb detall més endavant: per a poder multiplicar $A\cdot B$ cal que el nombre de columnes de $A$ coincideixi amb el nombre de files de $B$, i el resultat té tantes files com $A$ i tantes columnes com $B$. Esquemàticament:
+
+$$
+(m\times n)\cdot(n\times p) = m\times p
+$$
+
+Suposem ara que $A$ és $2\times 3$ i $B$ és $3\times 4$. Llavors $A\cdot B$ és $2\times 4$, i la vostra transposada $(A\cdot B)^t$ és $4\times 2$.
+
+Mirem què ocorre amb les transposades per separat: $A^t$ és $3\times 2$ i $B^t$ és $4\times 3$.
+
+- El producte $A^t\cdot B^t$ seria $(3\times 2)\cdot(4\times 3)$: el $2$ no coincideix amb el $4$, de manera que **aquest producte ni tan sols existeix**.
+- El producte $B^t\cdot A^t$ és $(4\times 3)\cdot(3\times 2) = 4\times 2$, que és exactament la dimensió que necessitàvem.
+
+És a dir, la propietat no podria ser d'una altra manera: l'únic ordre que produeix una matriu de la dimensió correcta és l'invertit. No hi ha res a memoritzar si es raona amb les dimensions.
+:::
+
+::: {.callout-caution}
+## Errors típics
+
+- **Escriure $(A\cdot B)^t = A^t\cdot B^t$.** És l'error més freqüent de l'apartat. L'ordre s'inverteix sempre. En canvi, amb la suma no s'inverteix res, perquè la suma sí que és commutativa: $(A+B)^t=A^t+B^t=B^t+A^t$.
+- **Conserva la dimensió en transposar una matriu rectangular.** Si $A$ és $2\times 3$ i introduïu una $A^t$ de dimensió $2\times 3$, heu copiat la matriu canviant algun número de lloc, però no l'has transposat.
+- **Confondre transposar amb canviar de signe.** La transposada de $A$ no és $-A$: els nombres no canvien de valor, només de posició. La matriu oposada $-A$ és una altra cosa completament diferent.
+- **Transposa només la part de damunt de la diagonal.** El reflex és complet: el de dalt baixa i el de baix puja, simultàniament.
+- **Creeu que $A\cdot A^t$ i $A^t\cdot A$ són la mateixa matriu.** Si $A$ és $2\times 3$, la primera és $2\times 2$ i la segona és $3\times 3$. Ni tan sols tenen la mateixa grandària.
+:::
+
+## Exemples resolts
+
+### Exemple 1: transposar i tornar a transposar
+
+Donada
+
+$$
+A = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & -4 \end{pmatrix}
+$$
+
+calcula $A^t$ i comprova que $(A^t)^t = A$.
+
+La matriu $A$ és $2\times 3$, després $A^t$ ha de ser $3\times 2$. La primera fila $(2,-1,0)$ passa a ser la primera columna i la segona fila $(3,5,-4)$ la segona columna:
+
+$$
+A^t = \begin{pmatrix} 2 & 3 \\ -1 & 5 \\ 0 & -4 \end{pmatrix}
+$$
+
+Repetim l'operació sobre $A^t$, que és $3\times 2$ i per tant donarà una matriu $2\times 3$. La primera fila $(2,3)$ es converteix en primera columna, la segona fila $(-1,5)$ en segona columna i la tercera $(0,-4)$ en tercera columna:
+
+$$
+(A^t)^t = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & -4 \end{pmatrix} = A
+$$
+
+### Exemple 2: la transposada d'una suma
+
+Donades
+
+$$
+A = \begin{pmatrix} 1 & 2 & -1 \\ 3 & 0 & 1 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 4 & 0 & -1 \\ -2 & 1 & 0 \end{pmatrix}
+$$
+
+comprova que $(A+B)^t = A^t + B^t$.
+
+**Camí de l'esquerra.** Sumem primer, element a element, i transposem després:
+
+$$
+A+B = \begin{pmatrix} 1+4 & 2+0 & -1-1 \\ 3-2 & 0+1 & 1+0 \end{pmatrix}
+= \begin{pmatrix} 5 & 2 & -2 \\ 1 & 1 & 1 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+(A+B)^t = \begin{pmatrix} 5 & 1 \\ 2 & 1 \\ -2 & 1 \end{pmatrix}
+$$
+
+**Camí de la dreta.** Transposem primer i sumem després:
+
+$$
+A^t = \begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix},
+\qquad
+B^t = \begin{pmatrix} 4 & -2 \\ 0 & 1 \\ -1 & 0 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+A^t+B^t = \begin{pmatrix} 5 & 1 \\ 2 & 1 \\ -2 & 1 \end{pmatrix}
+$$
+
+Els dos camins condueixen a la mateixa matriu, com anunciava la propietat.
+
+### Exemple 3: la transposada d'un múltiple
+
+Amb la mateixa matriu $A$ de l'exemple anterior, comproveu que $(3A)^t = 3A^t$.
+
+$$
+3A = \begin{pmatrix} 3 & 6 & -3 \\ 9 & 0 & 3 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+(3A)^t = \begin{pmatrix} 3 & 9 \\ 6 & 0 \\ -3 & 3 \end{pmatrix}
+$$
+
+$$
+3A^t = 3\begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix}
+= \begin{pmatrix} 3 & 9 \\ 6 & 0 \\ -3 & 3 \end{pmatrix}
+$$
+
+Coincideixen. Com dèiem, el factor $3$ no distingeix posicions i per això pot entrar o sortir de la transposició sense conseqüències.
+
+### Exemple 4: la inversió de l'ordre en un producte
+
+Considerem
+
+$$
+D = \begin{pmatrix} -1 & 2 \\ 3 & 1 \end{pmatrix} \ (2\times 2),
+\qquad
+A = \begin{pmatrix} 3 & 0 & 4 \\ -2 & 1 & 1 \end{pmatrix} \ (2\times 3)
+$$
+
+El producte $D\cdot A$ sí que es pot fer, perquè $D$ té $2$ columnes i $A$ té $2$ files, i dóna una matriu $2\times 3$. Encara que el procediment complet el veurem més endavant, avancem el resultat:
+
+$$
+D\cdot A = \begin{pmatrix} -7 & 2 & -2 \\ 7 & 1 & 13 \end{pmatrix}
+\qquad\Longrightarrow\qquad
+(D\cdot A)^t = \begin{pmatrix} -7 & 7 \\ 2 & 1 \\ -2 & 13 \end{pmatrix}
+$$
+
+Ara les transposades per separat:
+
+$$
+D^t = \begin{pmatrix} -1 & 3 \\ 2 & 1 \end{pmatrix} \ (2\times 2),
+\qquad
+A^t = \begin{pmatrix} 3 & -2 \\ 0 & 1 \\ 4 & 1 \end{pmatrix} \ (3\times 2)
+$$
+
+La propietat afirma que $(D\cdot A)^t = A^t\cdot D^t$, i en efecte aquest producte és $(3\times 2)\cdot(2\times 2) = 3\times 2$, la dimensió correcta. El seu valor és
+
+$$
+A^t\cdot D^t = \begin{pmatrix} -7 & 7 \\ 2 & 1 \\ -2 & 13 \end{pmatrix}
+$$
+
+exactament $(D\cdot A)^t$. En canvi, $D^t\cdot A^t$ seria $(2\times 2)\cdot(3\times 2)$, un producte que **no existeix**. Quan dins d'uns apartats sàpies multiplicar matrius, torna a aquest exemple i refés els comptes: és la millor manera de fixar la propietat.
+
+::: {.callout-tip}
+## Dues conseqüències que surten gratis
+
+**Primera.** La matriu $A\cdot A^t$ sempre és simètrica, sigui quin sigui $A$, quadrada o no. En efecte, aplicant la quarta propietat i després la primera:
+
+$$
+(A\,A^t)^t = (A^t)^t\, A^t = A\,A^t
+$$
+
+A més sempre existeix i sempre és quadrada, perquè si $A$ és $m\times n$ el producte té dimensió $(m\times n)\cdot(n\times m) = m\times m$. És una pregunta de raonar clàssica en les proves d'accés a la universitat.
+
+**Segona.** Aquesta mateixa inversió de l'ordre reapareixerà al final del tema amb les matrius inverses, en la fórmula $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$. No és casualitat: sempre que una operació «desfà» l'ordre en què s'han encadenat dues transformacions, apareix el mateix fenomen. És el mateix que ocorre en vestir-se i desvestir-se: si primer et poses els mitjons i després les sabates, per desfer-ho has de llevar-te primer les sabates.
+:::
+
+::: {.callout-warning}
+## El que es demana en un examen
+
+En les proves d'accés no n'hi ha prou amb escriure la matriu transposada: quan l'enunciat diu «raona» o «justifica», cal citar la propietat que s'usa. Una resposta completa a «és $A\,A^t$ simètrica?» no és «sí, ho he comprovat amb un exemple», sinó la cadena d'igualtats anterior, que val per a totes les matrius alhora. Un exemple mai demostra una afirmació general, encara que sí que basta per a refutar-la: per a justificar que alguna cosa **no** es compleix sempre, un sol contraexemple és suficient i és la resposta esperada.
+:::
+
+## Una nota sobre el rang
+
+Encara que el rang d'una matriu l'estudiarem en els apartats 1.12 i 1.13, convé deixar caure aquí un resultat que es recolza directament en la transposició: el rang d'una matriu coincideix amb el de la seva transposada,
+
+$$
+\operatorname{rg}(A) = \operatorname{rg}(A^t)
+$$
+
+Dit en paraules, el nombre de files realment independents d'una matriu és igual al nombre de columnes independents. És un fet gens evident i sorprenentment útil: permet calcular el rang treballant amb files o amb columnes, segons el que resulti més còmode. Deu-ho per a quan arribi el moment.
+
+## Resum de l'apartat
+
+- La **transposada** de $A=(a_{ij})$ de dimensió $m\times n$ és la matriu $A^t=(a_{ji})$ de dimensió $n\times m$, obtinguda en canviar files per columnes.
+- La dimensió s'inverteix; només es conserva si la matriu és **quadrada**.
+- Els elements de la **diagonal principal** no canvien de posició.
+- Una matriu fila es transposa en una matriu columna, i a l'inrevés.
+- Propietats: $(A^t)^t = A$; $(A+B)^t = A^t+B^t$; $(kA)^t = kA^t$; i $(A\cdot B)^t = B^t\cdot A^t$, **amb l'ordre invertit**.
+- La raó de la inversió de l'ordre és de dimensions: només així el producte és compatible i té la grandària correcta.
+- Conseqüència útil: $A\cdot A^t$ sempre és una matriu quadrada i simètrica.
+
+## Exercicis proposats
+
+**1.** Calcula $A^t$ i indica la seva dimensió, per a
+
+$$
+A = \begin{pmatrix} 2 & -1 & 3 & 5 \\ -4 & 2 & 0 & 1 \end{pmatrix}
+$$
+
+**2.** Transposa les matrius següents i indica quines coincideixen amb la seva transposada:
+
+$$
+P = \begin{pmatrix} 1 & 5 \\ 5 & 0 \end{pmatrix}, \qquad
+Q = \begin{pmatrix} 4 & 5 \\ 2 & 0 \end{pmatrix}, \qquad
+R = \begin{pmatrix} 3 & 0 \\ 0 & -3 \end{pmatrix}
+$$
+
+**3.** Sigui $M$ una matriu de dimensió $4\times 7$. Sense fer cap compte, indica la dimensió de $M^t$, de $(M^t)^t$ i de $M+M^t$ si és que aquesta última existeix.
+
+**4.** Donades
+
+$$
+A = \begin{pmatrix} 2 & 0 \\ -1 & 3 \\ 4 & 1 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 1 & -2 \\ 5 & 0 \\ -3 & 2 \end{pmatrix}
+$$
+
+comprova que $(A+B)^t = A^t+B^t$ i que $(-2A)^t = -2A^t$.
+
+**5.** Troba $x$ i $y$ perquè es compleixi
+
+$$
+\begin{pmatrix} 1 & x \\ -3 & 4 \end{pmatrix}^{t} = \begin{pmatrix} 1 & -3 \\ y & 4 \end{pmatrix}
+$$
+
+**6.** Sigui $A$ una matriu de dimensió $3\times 5$ i $B$ de dimensió $5\times 2$. Indica, raonadament, quins d'aquests productes existeixen i quina dimensió tenen: $A\cdot B$, $B^t\cdot A^t$, $A^t\cdot B^t$, $A\cdot A^t$, $A^t\cdot A$.
+
+**7.** Raona si és cert o fals: existeix alguna matriu $2\times 3$ que coincideixi amb la vostra transposada.
+
+**8.** Sigui $A$ una matriu qualsevol. Demostra, usant les propietats de la transposició, que $A+A^t$ només té sentit si $A$ és quadrada i que, en aquest cas, coincideix amb la seva pròpia transposada.
+
+**9.** Escriu la transposada de la matriu columna $C = \begin{pmatrix} 3 \\ -2 \\ 0 \end{pmatrix}$ i explica quin tipus de matriu és el resultat.
+
+**10.** Si $A$ i $B$ són matrius quadrades del mateix ordre i $k$ és un nombre real, demostra que $(kA+B)^t = kA^t+B^t$ combinant dues de les propietats de l'apartat.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** $A$ és $2\times 4$, després $A^t$ és $4\times 2$:
+
+$$
+A^t = \begin{pmatrix} 2 & -4 \\ -1 & 2 \\ 3 & 0 \\ 5 & 1 \end{pmatrix}
+$$
+
+**2.**
+
+$$
+P^t = \begin{pmatrix} 1 & 5 \\ 5 & 0 \end{pmatrix} = P, \qquad
+Q^t = \begin{pmatrix} 4 & 2 \\ 5 & 0 \end{pmatrix} \neq Q, \qquad
+R^t = \begin{pmatrix} 3 & 0 \\ 0 & -3 \end{pmatrix} = R
+$$
+
+Coincideixen amb la vostra transposada $P$ i $R$. La matriu $R$ és diagonal, i tota matriu diagonal coincideix amb la seva transposada, perquè fora de la diagonal només hi ha zeros.
+
+**3.** $M^t$ és $7\times 4$ i $(M^t)^t$ és $4\times 7$, la pròpia $M$. La suma $M+M^t$ **no existeix**: caldria sumar una matriu $4\times 7$ amb una $7\times 4$ i les dimensions no coincideixen.
+
+**4.** Sumant primer, $A+B = \begin{pmatrix} 3 & -2 \\ 4 & 3 \\ 1 & 3 \end{pmatrix}$, i per tant
+
+$$
+(A+B)^t = \begin{pmatrix} 3 & 4 & 1 \\ -2 & 3 & 3 \end{pmatrix}
+$$
+
+Transposant primer, $A^t = \begin{pmatrix} 2 & -1 & 4 \\ 0 & 3 & 1 \end{pmatrix}$ i $B^t = \begin{pmatrix} 1 & 5 & -3 \\ -2 & 0 & 2 \end{pmatrix}$, la suma de la qual és la mateixa matriu. Per a la segona igualtat, $-2A = \begin{pmatrix} -4 & 0 \\ 2 & -6 \\ -8 & -2 \end{pmatrix}$ i
+
+$$
+(-2A)^t = \begin{pmatrix} -4 & 2 & -8 \\ 0 & -6 & -2 \end{pmatrix} = -2A^t
+$$
+
+**5.** La transposada de la matriu de l'esquerra és $\begin{pmatrix} 1 & -3 \\ x & 4 \end{pmatrix}$. Igualant l'element a element amb la matriu de la dreta és $y = x$, i no hi ha més condicions: qualsevol parell de valors iguals serveix. Si l'enunciat exigís a més, per exemple, que la matriu fos simètrica, caldria imposar $x=-3$ i llavors $y=-3$.
+
+**6.** $A$ és $3\times 5$, $B$ és $5\times 2$, $A^t$ és $5\times 3$ i $B^t$ és $2\times 5$.
+
+- $A\cdot B$: $(3\times 5)(5\times 2)$, **existeix**, dimensió $3\times 2$.
+- $B^t\cdot A^t$: $(2\times 5)(5\times 3)$, **existeix**, dimensió $2\times 3$. És justament $(A\cdot B)^t$.
+- $A^t\cdot B^t$: $(5\times 3)(2\times 5)$, **no existeix**, perquè $3\neq 2$.
+- $A\cdot A^t$: $(3\times 5)(5\times 3)$, **existeix**, dimensió $3\times 3$.
+- $A^t\cdot A$: $(5\times 3)(3\times 5)$, **existeix**, dimensió $5\times 5$. Observeu que no és la mateixa matriu que l'anterior: ni tan sols tenen la mateixa grandària.
+
+**7. Fals.** Si $A$ és $2\times 3$, la vostra transposada és $3\times 2$, i dues matrius de dimensions diferents mai no poden ser iguals, amb independència dels nombres que continguin. Només una matriu quadrada pot coincidir amb la seva transposada.
+
+**8.** Per a sumar $A$ i $A^t$ cal que tinguin la mateixa dimensió. Si $A$ és $m\times n$, llavors $A^t$ és $n\times m$, i la igualtat de dimensions obliga a $m=n$: la matriu ha de ser quadrada. En aquest cas, aplicant la propietat de la suma i la de la doble transposició:
+
+$$
+(A+A^t)^t = A^t + (A^t)^t = A^t + A = A + A^t
+$$
+
+on l'últim pas usa que la suma de matrius és commutativa. La matriu $A+A^t$ coincideix, doncs, amb la seva transposada; a l'apartat següent direm que és **simètrica**.
+
+**9.** $C^t = \begin{pmatrix} 3 & -2 & 0 \end{pmatrix}$. La transposada d'una matriu columna de dimensió $3\times 1$ és una matriu fila de dimensió $1\times 3$.
+
+**10.** Aplicant primer la propietat de la suma i després la del producte per un número:
+
+$$
+(kA+B)^t = (kA)^t + B^t = k\,A^t + B^t
+$$
+
+Aquesta igualtat, vàlida per a qualssevol escalars i matrius sumables, es resumeix dient que la transposició és una operació **lineal**: respecta les sumes i els múltiples.
+:::
+
+## Continua
+
+En l'apartat següent utilitzarem la transposició per definir dues famílies de matrius quadrades amb una estructura molt particular —les **simètriques** i les **antisimètriques**— i demostrarem un resultat elegant: tota matriu quadrada es descompon, d'una única manera, com a suma d'una de cada classe.

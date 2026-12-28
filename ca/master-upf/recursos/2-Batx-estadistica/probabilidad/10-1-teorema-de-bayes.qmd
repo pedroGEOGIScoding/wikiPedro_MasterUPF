@@ -1,0 +1,446 @@
+---
+title: "Tema 4.10 Teorema de Bayes"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 10-1-teorema-de-bayes
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Probabilitats a priori i a posteriori, enunciat i demostració del teorema de Bayes, la seva lectura com a fracció de camins de l'arbre, tres exemples resolts amb la taula de quatre columnes (les tres factories al revés, les dues urnes i la prova mèdica amb l'efecte de la prevalença) i el mètode de resolució en cinc passos."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+El teorema de la probabilitat total recorre l'arbre de dalt a baix: conegudes les causes, calcula la probabilitat de l'efecte. Però les preguntes que de veritat importen gairebé sempre van en sentit contrari:
+
+- El control de qualitat troba una peça defectuosa i pregunta **de quina factoria procedeix**.
+- El pacient rep un positiu i pregunta **si està realment malalt**.
+- El jurat veu una prova i pregunta **si l'acusat és culpable**.
+
+En els tres casos coneixem el **efecte** i volem remuntar-nos fins a la **causa**. Aquesta inversió és el teorema de Bayes, publicat pòstumament al segle XVIII i considerat avui una de les eines més potents de tota l'estadística: està darrere del filtre de spam del teu correu, dels sistemes de diagnòstic mèdic assistit i de bona part de la intel·ligència artificial moderna.
+
+::: {.callout-note}
+## Les dues adreces de l'arbre
+
+$$
+\text{Probabilitat total:} \quad \text{Causa} \longrightarrow \text{Efecte}
+$$
+
+$$
+\text{Bayes:} \quad \text{Efecte} \longrightarrow \text{Causa}
+$$
+
+Són el mateix arbre recorregut en sentits oposats. Per això no pots aprendre Bayes sense dominar abans la probabilitat total: el segon es construeix literalment sobre el primer.
+:::
+
+## Probabilitats a priori i a posteriori
+
+Abans del teorema convé fixar dos conceptes que ja han aparegut de manera implícita en tot el tema, i que ara reben el seu nom tècnic.
+
+::: {.callout-important}
+## Definicions
+
+- **Probabilitat a priori**: la que coneixem **abans** de realitzar l'experiment o observar la dada. En l'exemple de les factories, $P(F_2) = 0{,}25$.
+- **Probabilitat a posteriori**: la qual calculem **després** d'observar un resultat. En aquest mateix exemple, $P(F_2 \mid \text{defectuosa})$.
+:::
+
+El teorema de Bayes calcula probabilitats després de realitzar l'experiment, és a dir, s'ocupa de l'estudi de la **probabilitat a posteriori**. I aquesta és la idea de fons, que va molt més allà de les matemàtiques d'examen:
+
+::: {.callout-note}
+## Bayes és la matemàtica d'aprendre de l'experiència
+
+Parts d'una creença inicial, observes una dada i **actualitzes** la creença. Ni més ni menys que el que fa un metge quan rep el resultat d'una analítica, un detectiu quan troba una petjada o un científic quan obté un resultat experimental.
+
+El notable és que aquest procés, que sembla qualitatiu i fins a subjectiu, té una fórmula exacta: dime la teva creença inicial i la fiabilitat de la teva dada, i et dic amb precisió quin ha de ser la teva creença final. Ni una mica més, ni una mica menys.
+:::
+
+Hi ha un tercer nom tècnic que et convé conèixer perquè ordena la resolució dels problemes:
+
+- La **verosimilitud** és $P(B \mid A_i)$: la probabilitat de la dada observada **suposant** cada causa. És el que dóna l'enunciat.
+
+Amb aquests tres noms, l'estructura de tot problema de Bayes és sempre la mateixa: tens les **a priori** i les **verosimilituds**, i et demanen una **a posteriori**.
+
+::: {.callout-caution}
+## El vocabulari també és un control d'errors
+
+Fixa't en què a priori i a posteriori es refereixen **al mateix esdeveniment** $A_j$: la causa. L'única cosa que canvia és si has vist ja la dada o no. Si el teu «a posteriori» és la probabilitat d'un altre succés diferent, has plantejat malament el problema.
+
+I ull amb el parany de llenguatge: «a posteriori» no significa «després en el temps». La causa ocorre abans que l'efecte (la peça es fabrica abans d'estar defectuosa); el que va després és **la teva observació**. Bayes no inverteix el temps, inverteix el flux d'informació.
+:::
+
+## Enunciat i demostració
+
+::: {.callout-important}
+## Teorema de Bayes
+
+Sigui $A_1, A_2, \dots, A_n$ un sistema complet d'esdeveniments amb $P(A_i) > 0$, i sigui $B$ un esdeveniment amb $P(B) > 0$. Sabent que s'ha produït $B$, es compleix:
+
+$$
+P(A_j \mid B) = \frac{P(A_j) \cdot P(B \mid A_j)}{\displaystyle\sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)}
+$$
+:::
+
+### Demostració en dues línies {.unnumbered}
+
+**Pas 1.** Per la definició de probabilitat condicionada i la regla del producte de l'apartat 4.8:
+
+$$
+P(A_j \mid B) = \frac{P(A_j \cap B)}{P(B)} = \frac{P(A_j) \cdot P(B \mid A_j)}{P(B)}
+$$
+
+**Pas 2.** Substituint el denominador pel teorema de la probabilitat total de l'apartat 4.9:
+
+$$
+P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)
+$$
+
+s'obté la fórmula de l'enunciat. $\blacksquare$
+
+Dues línies. Literalment. Tota la fama de Bayes descansa sobre una definició i un teorema que ja coneixien.
+
+### Lectura estructural: és Laplace sobre els camins {.unnumbered}
+
+Aquesta és la lectura que cal subratllar i memoritzar, perquè converteix una fórmula amb sumatori en alguna cosa que es veu d'un cop d'ull en l'arbre:
+
+- El **numerador** és **un sol camí** de l'arbre: el que passa per $A_j$ i arriba a $B$.
+- El **denominador** és la **suma de tots els camins** que arriben a $B$.
+
+És a dir, Bayes calcula **quina fracció del total de casos favorables aporta cada causa**. No hi ha cap idea nova: és la regla de Laplace aplicada al conjunt dels camins que acaben en $B$, amb la diferència que els camins no són equiprobables i per això cal pesar-los amb la seva probabilitat en lloc d'explicar-los.
+
+$$
+P(A_j \mid B) = \frac{\text{camí que passa per } A_j \text{ i arriba a } B}{\text{tots els camins que arriben a } B}
+$$
+
+::: {.callout-tip}
+## Propietat de control: les a posteriori sumen 1
+
+$$
+\sum_{j=1}^{n} P(A_j \mid B) = 1
+$$
+
+És obvi amb la lectura anterior: si sumes tots els numeradors obtens exactament el denominador. Aprofita-ho sempre. Quan un problema et demana una sola a posteriori, calcula també les altres: si no sumen 1, hi ha un error en algun producte i el detectes sense revisar res més.
+
+Formalment, aquesta propietat diu que $\{A_1, \dots, A_n\}$ segueix sent un sistema complet **dins** del nou espai condicionat per $B$. Condicionar no trenca la partició: només canvia els pesos.
+:::
+
+::: {.callout-warning}
+## El que Bayes no diu
+
+$P(A_j \mid B)$ **no** mesura si $A_j$ ha causat $B$ en sentit físic. Mesura quanta de la probabilitat de $B$ passa per $A_j$. Una causa pot tenir una a posteriori altíssima simplement per ser molt freqüent, encara que sigui la més inofensiva de totes. Ho veuràs en l'exemple de les factories i, sobretot, en la prova mèdica.
+:::
+
+### Applet · Teorema de Bayes pas a pas {.unnumbered}
+
+Introdueix les probabilitats a priori separades per comes, per exemple `0,60; 0,25; 0,15`, i les versemblatures, per exemple `0,01; 0,04; 0,02`. L'applet construeix la taula de quatre columnes, marca el camí del numerador i comprova que les a posteriori sumen 1.
+
+::: {#panel-bayes .applet-panel data-applet-est4="bayes"}
+:::
+
+Fixa't a la barra de cada causa: la seva longitud és l'aportació $P(A_i)P(B \mid A_i)$ i la seva etiqueta és la probabilitat a posteriori. Bayes és, visualment, «què tros de la barra total és el meu?».
+
+## Exemples resolts
+
+Els tres exemples que segueixen són els mateixos de l'apartat 4.9, ara recorreguts a l'inrevés. Que siguin els mateixos és intencionat: et permet comparar directament les columnes de a priori i de a posteriori i veure com la informació reordena les creences.
+
+### Les tres factories, ara a l'inrevés
+
+Reprenguem l'exemple de les tres factories. Una empresa elabora els seus productes en tres factories, amb la producció i els defectes següents:
+
+| Concepte | Factoria 1 | Factoria 2 | Factoria 3 |
+|---|---|---|---|
+| Producció | 60 % | 25 % | 15 % |
+| Defectuoses | 1 % | 4 % | 2 % |
+
+Si s'observa que una peça és defectuosa, quina és la probabilitat que procedeixi de la factoria 2?
+
+Successos: $F_i =$ peça fabricada en la factoria $i$; $D =$ peça defectuosa. Els $F_i$ formen un sistema complet, perquè tota peça es fabrica en una i només una factoria, i $0{,}60 + 0{,}25 + 0{,}15 = 1$ $\checkmark$.
+
+**Pas 1: calcular els tres camins.** Això ja ho vam fer en l'apartat 4.9, i és exactament el mateix càlcul:
+
+$$
+P(F_1)P(D \mid F_1) = 0{,}60 \cdot 0{,}01 = 0{,}006
+$$
+
+$$
+P(F_2)P(D \mid F_2) = 0{,}25 \cdot 0{,}04 = 0{,}010
+$$
+
+$$
+P(F_3)P(D \mid F_3) = 0{,}15 \cdot 0{,}02 = 0{,}003
+$$
+
+**Pas 2: el denominador és la suma**, és a dir, la probabilitat total:
+
+$$
+P(D) = 0{,}006 + 0{,}010 + 0{,}003 = 0{,}019
+$$
+
+**Pas 3: aplicar Bayes.**
+
+$$
+P(F_2 \mid D) = \frac{0{,}25 \cdot 0{,}04}{0{,}019} = \frac{0{,}010}{0{,}019} = 0{,}5263
+$$
+
+La probabilitat que la peça defectuosa procedeixi de la factoria 2 és $52{,}63\ \%$.
+
+**Pas 4: la taula completa**, que és el que de veritat cal aprendre a construir:
+
+| Factoria | A priori | Verosimilitud | Producte | A posteriori |
+|---|---|---|---|---|
+| Factoria 1 | 0,60 | 0,01 | 0,006 | 0,006 / 0,019 = 0,3158 |
+| Factoria 2 | 0,25 | 0,04 | 0,010 | 0,010 / 0,019 = 0,5263 |
+| Factoria 3 | 0,15 | 0,02 | 0,003 | 0,003 / 0,019 = 0,1579 |
+| Total | 1,00 | — | 0,019 | 1,0000 |
+
+La segona columna és $P(F_i)$; la tercera, $P(D \mid F_i)$; l'última, $P(F_i \mid D)$.
+
+**Comentari final.** L'anàlisi crítica està a comparar la **primera** i la **última** columna:
+
+- Abans de saber res, la factoria 2 era la menys probable de les dues grans ($25\ \%$).
+- Sabent que la peça és defectuosa, passa a ser **la més probable** ($52{,}63\ \%$).
+- La factoria 1, que era la preferida amb diferència ($60\ \%$), cau al $31{,}58\ \%$.
+- La factoria 3 amb prou feines es mou: del $15\ \%$ al $15{,}79\ \%$, perquè la seva taxa de defectes ($2\ \%$) està molt a prop de la mitjana global ($1{,}9\ \%$).
+
+La informació ha reordenat per complet les nostres creences: això és exactament el que fa Bayes. I observa la regla general que s'amaga en l'última vinyeta: **una causa puja si la seva versemblança està per sobre de la mitjana ponderada i baixa si està per sota**. Compara cada taxa amb el $1{,}9\ \%$ global i sabràs el sentit del moviment abans de dividir res.
+
+::: {.callout-tip}
+## El mateix problema amb 10 000 peces
+
+$$
+\text{Factoria 1: } 6\,000 \text{ peces} \Rightarrow 60 \text{ defectuoses}
+$$
+
+$$
+\text{Factoria 2: } 2\,500 \text{ peces} \Rightarrow 100 \text{ defectuoses}
+$$
+
+$$
+\text{Factoria 3: } 1\,500 \text{ peces} \Rightarrow 30 \text{ defectuoses}
+$$
+
+Total de defectuoses: $60 + 100 + 30 = 190$. I ara la pregunta és de recompte pur: d'aquestes $190$, quantes són de la factoria 2? Cent.
+
+$$
+P(F_2 \mid D) = \frac{100}{190} = 0{,}5263 \ \checkmark
+$$
+
+Sense fórmules i sense comes decimals. Quan un problema de Bayes es resisteixi, tradueix-lo a «de cada 10 000...».
+:::
+
+### Les dues urnes
+
+Es disposa de dues urnes: $U_1$ conté 2 boles blanques i 12 negres, i $U_2$ conté 3 blanques i 10 negres. Es tria una urna a l'atzar i s'extreu una bola. Si la bola extreta resulta ser negra, troba la probabilitat que procedeixi de la primera urna i la que procedeixi de la segona.
+
+**Pas 1: dades.**
+
+$$
+P(U_1) = P(U_2) = 0{,}5, \qquad P(N \mid U_1) = \frac{12}{14}, \qquad P(N \mid U_2) = \frac{10}{13}
+$$
+
+**Pas 2: camins.**
+
+$$
+0{,}5 \cdot \frac{12}{14} = \frac{6}{14} = \frac{3}{7} \approx 0{,}4286, \qquad 0{,}5 \cdot \frac{10}{13} = \frac{5}{13} \approx 0{,}3846
+$$
+
+**Pas 3: denominador**, que és la probabilitat total ja calculada en 4.9:
+
+$$
+P(N) = \frac{3}{7} + \frac{5}{13} = \frac{74}{91} \approx 0{,}4286 + 0{,}3846 = 0{,}8132
+$$
+
+**Pas 4: resultats.**
+
+$$
+P(U_1 \mid N) = \frac{0{,}4286}{0{,}8132} \approx 0{,}527, \qquad P(U_2 \mid N) = \frac{0{,}3846}{0{,}8132} \approx 0{,}473
+$$
+
+En fraccions exactes, per a qui vulgui el valor sense arrodoniments:
+
+$$
+P(U_1 \mid N) = \frac{3/7}{74/91} = \frac{3 \cdot 13}{74} = \frac{39}{74}, \qquad P(U_2 \mid N) = \frac{35}{74}
+$$
+
+**Pas 5: comprovació.** $0{,}527 + 0{,}473 = 1$ $\checkmark$, o bé $\tfrac{39}{74} + \tfrac{35}{74} = \tfrac{74}{74} = 1$ $\checkmark$.
+
+**Comentari final.** És lleugerament més probable que vingui de la primera urna, perquè allí la proporció de negres és major: $\tfrac{12}{14} \approx 0{,}857$ enfront de $\tfrac{10}{13} \approx 0{,}769$. Fixa't en la lògica: les dues urnes partien empatades al $50\ \%$, i l'única cosa que trenca l'empat és la **verosimilitud**. Quan les a priori són iguals, Bayes es redueix a comparar versemblatures; quan són diferents, cal barallar els dos factors.
+
+::: {.callout-note}
+## I si la bola hagués sortit blanca
+
+Val la pena fer el càlcul simètric, perquè el resultat gira:
+
+$$
+0{,}5\cdot\frac{2}{14} = \frac{1}{14} \approx 0{,}0714, \qquad 0{,}5\cdot\frac{3}{13} = \frac{3}{26} \approx 0{,}1154
+$$
+
+$$
+P(\text{blanca}) = \frac{17}{91} \approx 0{,}1868
+$$
+
+$$
+P(U_1 \mid \text{blanca}) \approx \frac{0{,}0714}{0{,}1868} \approx 0{,}382, \qquad P(U_2 \mid \text{blanca}) \approx 0{,}618
+$$
+
+Amb bola negra l'urna favorita és $U_1$; amb bola blanca és $U_2$. La mateixa pregunta, dues dades diferents, dues respostes oposades. Això és exactament el que significa que l'evidència informe.
+:::
+
+### Applet · Les tres factories, ara a l'inrevés {.unnumbered}
+
+Canvia produccions i taxes de defectes i observa les dues columnes extremes de la taula: quina causa puja, quina causa baixa i per què.
+
+::: {#panel-bayes-factorias .applet-panel data-applet-est4="bayesFactorias"}
+:::
+
+Cerca un joc de dades en el qual la factoria **més gran** també sigui la més probable a posteriori, i un altre en què sigui la **menys** probable. La frontera està en si la seva taxa de defectes queda per damunt o per sota de la mitjana global.
+
+### La prova mèdica: la resposta que sorprèn
+
+Reprenguem l'exemple de la malaltia que afecta el $1\ \%$ de la població. La prova detecta la malaltia en el $99\ \%$ dels malalts i dóna positiu en el $5\ \%$ de les persones sanes. Si a una persona la prova li dóna positiu, quina és la probabilitat que estigui realment malalta?
+
+Abans de calcular, **apunta la teva estimació** a mà alçada. Guarda-la i comparera-la amb el resultat.
+
+**Pas 1: la taula.**
+
+| Grup | A priori | Verosimilitud del positiu | Producte |
+|---|---|---|---|
+| Malalts | 0,01 | 0,99 | 0,0099 |
+| Sanos | 0,99 | 0,05 | 0,0495 |
+| Total | 1,00 | — | 0,0594 |
+
+**Pas 2: aplicar Bayes.**
+
+$$
+P(\text{malalt} \mid \text{positiu}) = \frac{0{,}0099}{0{,}0594} = \frac{1}{6} \approx 0{,}1667
+$$
+
+Només el $16{,}7\ \%$. Dit d'una altra manera: **més de 5 de cada 6 positius són falses alarmes**, a pesar que la prova encerta el $99\ \%$ de les vegades en els malalts.
+
+**Pas 3: comprovació.** $P(\text{sano} \mid \text{positiu}) = \tfrac{0{,}0495}{0{,}0594} = \tfrac{5}{6} \approx 0{,}8333$, i $\tfrac16 + \tfrac56 = 1$ $\checkmark$.
+
+**Per què?** Perquè el $5\ \%$ de falsos positius s'aplica a un grup **enorme** (el $99\ \%$ de la població), mentre que el $99\ \%$ d'encerts s'aplica a un grup **diminut** (el $1\ \%$). El grup gran, fins i tot equivocant-se poc, genera molts més positius en termes absoluts.
+
+::: {.callout-important}
+## En números absoluts, sobre 10 000 persones
+
+- $100$ estan malaltes; d'elles, $99$ donen positiu (i $1$ dóna negatiu: un fals negatiu).
+- $9\,900$ estan sanes; d'elles, $495$ donen positiu (falsos positius) i $9\,405$ donen negatiu.
+- Positius totals: $99 + 495 = 594$. D'ells, malalts: $99$.
+
+$$
+P(\text{malalt} \mid \text{positiu}) = \frac{99}{594} = \frac{1}{6} \approx 0{,}1667 \ \checkmark
+$$
+
+Aquesta representació amb **freqüències naturals** en lloc de percentatges és didàcticament molt més eficaç: els $495$ falsos positius enfront dels $99$ veritables es veuen de cop, sense necessitat de creure's cap fórmula.
+:::
+
+**El paper de la prevalença.** Mantinguem exactament la mateixa prova i canviem només la proporció de malalts en la població:
+
+| Prevalença | Probabilitat de positiu | Malalt donat positiu |
+|---|---|---|
+| 0,1 % | 0,0509 | 1,9 % |
+| 1 % | 0,0594 | 16,7 % |
+| 10 % | 0,1440 | 68,8 % |
+| 50 % | 0,5200 | 95,2 % |
+
+Comproveu una de les files per a convèncer-vos. Amb prevalença $0{,}10$:
+
+$$
+P(Pos) = 0{,}10\cdot0{,}99 + 0{,}90\cdot0{,}05 = 0{,}099 + 0{,}045 = 0{,}144
+$$
+
+$$
+P(\text{malalt} \mid \text{positiu}) = \frac{0{,}099}{0{,}144} = 0{,}6875 \approx 68{,}8\ \%
+$$
+
+::: {.callout-important}
+## Conclusió sanitària de primer ordre
+
+La **misma** prova és gairebé inútil com a garbellat poblacional i molt fiable aplicada a un grup de risc. La seva qualitat tècnica no ha canviat ni un decimal entre la primera fila i l'última: l'única cosa que canvia és **a qui la hi fas**.
+
+Per això les proves mèdiques s'administren a poblacions seleccionades (per edat, per símptomes, per antecedents) i no indiscriminadament, i per això un positiu en un garbellat massiu es confirma sempre amb una segona prova. La segona prova ja no s'aplica al $1\ \%$ de prevalença, sinó a un grup amb prevalença del $16{,}7\ \%$: l'a posteriori de la primera prova es converteix en la a priori de la segona.
+:::
+
+**Comentari final.** Compara ara la vostra estimació inicial amb el $16{,}7\ \%$. Si deixeu «un $95\ \%$» o «un $99\ \%$», estàs en la resposta majoritària, i aquesta reacció no és ximpleria: és un biaix cognitiu ben documentat amb nom propi, l'oblit de la taxa base, del qual parlarem en l'arxiu següent.
+
+### Applet · La prova mèdica {.unnumbered}
+
+Mou els tres paràmetres (prevalència, sensibilitat i taxa de falsos positius) i observa com es mou la probabilitat d'estar malalt donat un positiu.
+
+::: {#panel-test-medico .applet-panel data-applet-est4="testMedico"}
+:::
+
+Dos experiments que convé fer amb l'applet:
+
+1. Deixa la prevalença a $0{,}01$ i puja la sensibilitat del $99\ \%$ al $100\ \%$. Veràs que la resposta a penes es mou.
+2. Deixa la sensibilitat a $99\ \%$ i baixa la taxa de falsos positius del $5\ \%$ al $1\ \%$. La resposta es dispara.
+
+Amb això ja pots contestar només a la pregunta «què caldria millorar d'aquesta prova?».
+
+## Mètode de resolució en cinc passos
+
+| Pas | Acció |
+|---|---|
+| 1 | Identificar l'efecte $B$: la dada que ja coneixes, el qual va darrere de la barra |
+| 2 | Identificar la partició de causes $A_1, \dots, A_n$ i comprovar que $\sum P(A_i) = 1$ |
+| 3 | Construir la taula: a priori, versemblança, producte |
+| 4 | Sumar la columna de productes: aquest és $P(B)$, el denominador |
+| 5 | Dividir el producte de la causa demanada entre el total |
+
+**Comprovació final:** Les probabilitats a posteriori de totes les causes han de sumar 1.
+
+::: {.callout-tip}
+## Truc per a no invertir la barra
+
+Subratlla en l'enunciat la paraula «sabent que», «si s'observa que», «si resulta que» o «atès que». El que va **just després** és l'esdeveniment $B$ que condiciona, i el que es pregunta és la causa.
+
+- «**Si** la peça **és defectuosa**, de quina factoria procedeix?» $\Rightarrow$ $B = D$, es demana $P(F_j \mid D)$.
+- «Quina probabilitat hi ha que una peça sigui defectuosa?» $\Rightarrow$ no hi ha condició: és probabilitat total, $P(D)$.
+
+I un avís d'examen: les dues preguntes apareixen gairebé sempre en el mateix problema, com a apartats a) i b). L'apartat a) sol ser la probabilitat total i el b), Bayes. Si has fet bé l'a), el denominador del b) ja està calculat i no cal repetir res.
+:::
+
+::: {.callout-caution}
+## Els quatre errors que més cars surten
+
+1. **Sumar malament la columna de productes.** És el denominador de totes les respostes: un error aquí contamina el problema sencer. Comprova que la suma estigui entre la menor i la major de les versemblatures.
+2. **Posar en el numerador la a priori sola** ($0{,}25$) en lloc del producte ($0{,}010$). El numerador és un camí complet, no mitja branca.
+3. **Confondre versemblança amb a posteriori.** $P(D \mid F_2) = 0{,}04$ i $P(F_2 \mid D) = 0{,}5263$ són nombres completament diferents del mateix problema.
+4. **Donar la resposta sense interpretar-la.** Un $0{,}5263$ sense la frase «és més probable que la peça defectuosa vingui de la factoria 2 que de les altres dues juntes» està a mig acabar.
+:::
+
+::: {.callout-note}
+## Quan la partició només té dues causes
+
+Amb $\{A, \overline{A}\}$, que és el cas més freqüent, la fórmula s'escriu còmodament així:
+
+$$
+P(A \mid B) = \frac{P(A)P(B \mid A)}{P(A)P(B \mid A) + P(\overline{A})P(B \mid \overline{A})}
+$$
+
+Memoritza aquesta versió i la general la reconstruïs afegint sumants. Tota la prova mèdica, la fal·làcia del fiscal i el filtre de spam es resolen amb aquestes dues línies.
+:::
+
+## Repàs ràpid
+
+- **A priori** és el que sabies abans de la dada; **a posteriori**, el que saps després; **verosimilitud**, la probabilitat de la dada sota cada causa.
+- **Teorema de Bayes**: l'a posteriori d'una causa és el seu camí dividit entre la suma de tots els camins que arriben a aquest efecte.
+- Es demostra en dues línies: definició de condicionada més probabilitat total en el denominador.
+- El denominador de Bayes **és** el teorema de la probabilitat total. Si ja ho has calculat, no ho repeteixin.
+- La taula de quatre columnes (a priori, versemblança, producte, a posteriori) resol qualsevol problema de l'apartat.
+- Control obligatori: les a posteriori sumen 1.
+- Una causa **súvol** de a priori a a posteriori si la seva versemblança supera la mitjana ponderada, i baixa en cas contrari.
+- En la prova mèdica, un positiu amb prevalença del $1\ \%$ només significa un $16{,}7\ \%$ de probabilitat d'estar malalt: els falsos positius del grup majoritari aixafen als veritables.
+- La qualitat d'una prova diagnòstica no basta: importa **a qui** se li aplica.
+- Quan un problema es resisteixi, tradueix a «de cada 10 000...».
+
+A l'arxiu següent tanquem el cercle amb el concurs de les tres portes, la fal·làcia del fiscal, l'oblit de la taxa base i el mapa complet del tema.

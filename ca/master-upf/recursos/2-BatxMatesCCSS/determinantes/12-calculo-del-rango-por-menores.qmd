@@ -1,0 +1,469 @@
+---
+title: "Tema 2.12 Càlcul del rang a partir dels seus menors"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 12 de 16)"
+filename: 12-calculo-del-rango-por-menores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El mètode dels orlats per calcular el rang d'una matriu sense examinar tots els seus menors, definició de menor orlat, enunciat i justificació del teorema dels orlats, algorisme ordenat pas a pas i exemples resolts complets en matrius de dimensió 3 per 4 i 4 per 4."
+categories: [determinants, rang, orlats, algorismes, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De què va aquest apartat
+
+La definició del rang com a ordre del major menor no nul és impecable des del punt de vista teòric i desastrosa des del punt de vista pràctic. Recorda el recompte: una matriu $3\times 4$ té $34$ menors, una $4\times 4$ té $69$ i una $4\times 5$ té $125$. Aplicar la definició al peu de la lletra significaria començar pels menors de l'ordre més alt, calcular-los tots, i si s'anul·len baixar un ordre i tornar a calcular-los tots. Ningú fa això.
+
+El que es fa és el contrari: **començar per sota i pujar**, i en cada pujada examinar només un grapat molt reduït de menors. L'eina que ho permet es diu **orlar**, i el resultat que garanteix que la drecera és legítim es coneix com **teorema dels orlats**. Amb ell, el rang d'una matriu $4\times 4$ es decideix amb sis o set determinants en lloc de seixanta-nou.
+
+::: {.callout-tip}
+## D'on ve la paraula
+
+«Orlar» significa envoltar alguna cosa amb una orla, és a dir, amb una vora o una sanefa. Un orlat més petit és un menor al qual s'ha afegit una vora: una fila més i una columna més de la matriu original. La imatge és exacta, perquè el menor de partida queda **dins** del nou, ocupant la seva cantonada, i les línies afegides l'envolten.
+
+Aquesta relació de contenció és la clau de tot. No examinarem menors d'ordre $h+1$ qualssevol: examinarem només els que **contenen** a un menor d'ordre $h$ que ja sabem que no és zero. I el teorema diu que amb aquests basta.
+:::
+
+## Menors orlats
+
+::: {.callout-note}
+## Definició: menor orlat
+
+Sigui $M$ un menor d'ordre $h$ d'una matriu $A$ de dimensió $m\times n$, format amb certes $h$ files i certes $h$ columnes. S'anomena **menor orlat** de $M$ a qualsevol menor d'ordre $h+1$ obtingut afegint a $M$:
+
+- una de les $m-h$ files de $A$ que no intervenen en $M$, i
+- una de les $n-h$ columnes de $A$ que no intervenen en $M$.
+
+Per tant, un menor d'ordre $h$ té exactament
+
+$$
+(m-h)\cdot(n-h)
+$$
+
+menors orlats: cal triar una fila entre les $m-h$ sobrants i una columna entre les $n-h$ sobrants.
+:::
+
+Compara aquesta quantitat amb el nombre total de menors d'ordre $h+1$, que és $\dbinom{m}{h+1}\dbinom{n}{h+1}$. En una matriu $4\times 4$, un menor d'ordre $2$ té $(4-2)(4-2) = 4$ orlats, mentre que menors d'ordre $3$ hi ha $\dbinom{4}{3}^2 = 16$. Passem de setze determinants a quatre, i en matrius majors l'estalvi és molt més espectacular.
+
+### Exemple: identificar els orlats d'un menor
+
+Sigui
+
+$$
+A = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{pmatrix}
+$$
+
+i sigui $M$ el menor format amb les files $1$, $2$ i les columnes $1$, $2$:
+
+$$
+M = \begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1
+$$
+
+Les files sobrants són la $3$ i la $4$; les columnes sobrants, la $3$ i la $4$. Els $(4-2)(4-2) = 4$ orlats de $M$ són, per tant, els menors d'ordre $3$ amb llistes
+
+$$
+M_{\,1\,2\,3\;\mid\;1\,2\,3}, \quad
+M_{\,1\,2\,3\;\mid\;1\,2\,4}, \quad
+M_{\,1\,2\,4\;\mid\;1\,2\,3}, \quad
+M_{\,1\,2\,4\;\mid\;1\,2\,4}
+$$
+
+Tots ells contenen les files $1$, $2$ i les columnes $1$, $2$, és a dir, contenen a $M$. Els altres dotze menors d'ordre $3$ de la matriu **no** són orlats de $M$: per exemple, $M_{\,1\,3\,4\,\mid\,2\,3\,4}$ no conté la fila $2$ ni la columna $1$.
+
+### Applet · Orlar un menor {.unnumbered}
+
+Selecciona un menor d'ordre petit en la matriu i demana a l'applet que mostri un per un els seus orlats: comprova que en cada orlat el menor de partida apareix complet dins del nou, compta quants orlats hi ha i verifica que aquest nombre coincideix amb el producte de les files sobrants per les columnes sobrants.
+
+::: {#panel-orlado .applet-panel data-applet-det="orlado"}
+:::
+
+## El teorema dels orlats
+
+::: {.callout-important}
+## Teorema dels orlats
+
+Sigui $A$ una matriu de dimensió $m\times n$ i sigui $M$ un menor d'ordre $h$ de $A$ amb $M \neq 0$. Si **tots** els orlats més petits de $M$ són nuls, llavors
+
+$$
+\operatorname{rg}(A) = h
+$$
+
+**Què afirma exactament.** Que per a descartar l'interval $h+1$ no cal comprovar els $\dbinom{m}{h+1}\dbinom{n}{h+1}$ menors d'aquest ordre: només cal comprovar els $(m-h)(n-h)$ que envolten un menor no nul concret. Si aquests s'anul·len, tots els altres s'anul·len també, i el rang es queda en $h$.
+
+**Idea de la justificació.** Anomenem $F_{i_1},\ldots,F_{i_h}$ a les files de $M$ i $C_{j_1},\ldots,C_{j_h}$ a les columnes. Com $M \neq 0$, aquestes $h$ files són linealment independents i $\operatorname{rg}(A)\ge h$.
+
+Prenem ara qualsevol altra fila $F_p$ de $A$, amb $p$ diferent de tots els $i_k$. La hipòtesi diu que, en afegir $F_p$ i qualsevol columna sobrant $C_q$, el determinant resultant és zero. Aquests $n-h$ determinants nuls formen un sistema de condicions sobre $F_p$, i d'ell es dedueix que $F_p$ és combinació lineal de $F_{i_1},\ldots,F_{i_h}$. La raó, en termes que ja maneges: si $F_p$ aportés informació nova respecte d'aquestes $h$ files, algun dels orlats tindria els seus $h+1$ files independents i el seu determinant no seria zero.
+
+Com això passa per a **tota** fila $F_p$ fora de $M$, totes les files de $A$ són combinació lineal de les $h$ files de $M$. El nombre màxim de files independents és llavors exactament $h$, i per l'equivalència de l'apartat anterior, $\operatorname{rg}(A) = h$.
+:::
+
+::: {.callout-warning}
+## Les dues condicions són inseparables
+
+El teorema exigeix dues coses alhora, i llevar qualsevol d'elles l'invalida:
+
+**El menor de partida ha de ser diferent de zero.** Si $M = 0$, els seus orlats poden ser tots nuls i l'interval és més gran que $h$. Exemple:
+
+$$
+A = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 2 \\ 1 & 3 & 0 \end{pmatrix}
+$$
+
+El menor $M_{\,1\,2\,\mid\,1\,2} = \begin{vmatrix} 0 & 0 \\ 0 & 0 \end{vmatrix} = 0$ té un únic orlat, el determinant complet, que també és zero. Si el teorema valgués per a menors nuls conclouríem rang $2$, però de fet $\begin{vmatrix} 0 & 1 \\ 1 & 0 \end{vmatrix} = -1 \neq 0$ obliga que el rang sigui almenys $2$, i cal investigar més. **Només s'orlen menors no nuls.**
+
+**Han d'anul·lar-se tots els orlats, sense excepció.** N'hi ha prou que un no s'anul·li perquè el rang sigui almenys $h+1$, i llavors cal continuar el procés amb aquest nou menor com a punt de partida. En l'exemple resolt 2 veuràs un cas en el qual tres dels quatre orlats són zero i el quart no: la conclusió canvia per complet.
+:::
+
+## L'algorisme
+
+::: {.callout-note}
+## Càlcul del rang per orlats, pas a pas
+
+**Pas 0.** Si $A$ és la matriu nul·la, $\operatorname{rg}(A) = 0$ i s'ha acabat. Escriu també la cota $\operatorname{rg}(A)\le\min\{m,n\}$.
+
+**Pas 1.** Cerca un element diferent de zero. És un menor d'ordre $1$ no nul, després $\operatorname{rg}(A)\ge 1$. Convé triar un $1$ o un $-1$ si n'hi ha algun.
+
+**Pas 2.** Orla aquest element: cerca entre els seus orlats un menor d'ordre $2$ diferent de zero. Si ho trobes, $\operatorname{rg}(A)\ge 2$ i passa al pas següent amb ell. Si **tots** els seus orlats són zero, el teorema tanca el problema: $\operatorname{rg}(A) = 1$.
+
+**Pas 3.** Amb el menor d'ordre $2$ no nul trobat, repeteix: calcula els seus orlats d'ordre $3$. Si algun no s'anul·la, teniu $\operatorname{rg}(A)\ge 3$ i continueu amb ell. Si tots s'anul·len, $\operatorname{rg}(A) = 2$.
+
+**Pas $k$.** El procés es repeteix pujant d'ordre. Acaba d'una d'aquestes dues formes:
+
+- tots els orlats d'un menor no nul d'ordre $h$ s'anul·len, i llavors $\operatorname{rg}(A) = h$;
+- s'aconsegueix l'ordre màxim $\min\{m,n\}$ amb un menor no nul, i llavors $\operatorname{rg}(A) = \min\{m,n\}$, perquè ja no hi ha ordre superior que investigar.
+:::
+
+::: {.callout-tip}
+## Com triar bé el menor de partida
+
+Aquesta elecció decideix quant treballarà, perquè el menor triat apareixerà dins de **tots** els determinants posteriors. Tres criteris:
+
+1. **Cerca zeros al voltant.** Si trieu una submatriu el veïnatge de la qual està plena de zeros, els orlats tindran molts zeros i es calcularan gairebé de cap.
+2. **Busca uns i menys uns.** Un menor com $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix}$ o $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix}$ val $1$ i no arrossega nombres grans.
+3. **Si hi ha paràmetres, evitals.** Quan la matriu depèn de $k$, intenta que el menor de partida **no contingui el paràmetre**. Així la seva no anul·lació queda garantida per a tots els valors de $k$ i la cota inferior del rang no depèn de la discussió. És la idea central de l'apartat següent.
+
+I una observació d'embalum: si en la matriu apareixen a simple vista dues files iguals, proporcionals o una que és suma d'altres dues, anòtal abans de començar. Cada relació d'aquest tipus anul·la de cop famílies completes de menors.
+:::
+
+## Exemples resolts complets
+
+### Exemple resolt 1: matriu $3\times 4$
+
+Calcula el rang de
+
+$$
+A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}
+$$
+
+**Pas 0: cota.** $\operatorname{rg}(A)\le\min\{3,4\} = 3$. La matriu no és nul·la, després l'interval és $1$, $2$ o $3$.
+
+**Pas 1: menor d'ordre $1$.** Prenem $a_{11} = 1 \neq 0$. Després $\operatorname{rg}(A)\ge 1$. Triem aquest element perquè val $1$ i està en una cantonada, cosa que facilita els orlats.
+
+**Pas 2: pregària fins a l'ordre $2$.** El nostre menor és a la fila $1$ i la columna $1$. Li sobren les files $2$, $3$ i les columnes $2$, $3$, $4$: té $(3-1)(4-1) = 6$ orlats. Provem amb la fila $2$ i la columna $2$:
+
+$$
+\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 4 - 4 = 0
+$$
+
+S'anul·la. No cal rendir-se: basta que **un** dels sis no s'anul·li. Provem amb la fila $2$ i la columna $3$:
+
+$$
+M_{\,1\,2\;\mid\;1\,3} = \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
+$$
+
+Per tant $\operatorname{rg}(A)\ge 2$ i seguim amb aquest menor, que anomenarem $M_2$. Fila sobrant: la $3$. Columnes sobrants: la $2$ i la $4$.
+
+**Pas 3: pregària fins a l'ordre $3$.** El menor $M_2$ té $(3-2)(4-2) = 1\cdot 2 = 2$ orlats. Només dos determinants d'ordre $3$ decideixen tot el problema, enfront dels quatre menors d'ordre $3$ que té la matriu.
+
+*Primer prellat:* afegim la fila $3$ i la columna $2$. Les files queden $1$, $2$, $3$ i les columnes $1$, $2$, $3$ ordenades de manera creixent:
+
+$$
+M_{\,1\,2\,3\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & 2 & -1 \\ 2 & 4 & 1 \\ 3 & 6 & 0 \end{vmatrix}
+$$
+
+Aquí no cal ni Sarrus: la segona columna és el doble de la primera, $C_2 = 2C_1$, i un determinant amb dues columnes proporcionals val zero. Primer orlat nul.
+
+*Segon orlat:* afegim la fila $3$ i la columna $4$. Files $1$, $2$, $3$ i columnes $1$, $3$, $4$:
+
+$$
+M_{\,1\,2\,3\;\mid\;1\,3\,4} = \begin{vmatrix} 1 & -1 & 3 \\ 2 & 1 & 0 \\ 3 & 0 & 3 \end{vmatrix}
+$$
+
+Per Sarrus, els productes positius sumen
+
+$$
+1\cdot 1\cdot 3 + (-1)\cdot 0\cdot 3 + 3\cdot 2\cdot 0 = 3
+$$
+
+i els negatius
+
+$$
+3\cdot 1\cdot 3 + 1\cdot 0\cdot 0 + (-1)\cdot 2\cdot 3 = 9 - 6 = 3
+$$
+
+després el determinant val $3 - 3 = 0$. Segon orlat nul.
+
+**Conclusió.** Els dos orlats de $M_2$ són nuls i $M_2 \neq 0$. Pel teorema dels orlats,
+
+$$
+\operatorname{rg}(A) = 2
+$$
+
+**Comprovació independent.** A $A$ es compleix $F_3 = F_1 + F_2$: $3 = 1+2$, $6 = 2+4$, $0 = -1+1$ i $3 = 3+0$. Hi ha doncs dues files independents i la tercera es dedueix d'elles, el que confirma el rang $2$.
+
+**Cost.** Hem calculat un menor d'ordre $1$, dos d'ordre $2$ i dos d'ordre $3$: cinc avaluacions. El mètode directe hauria exigit, en el pitjor dels casos, examinar els quatre menors d'ordre $3$ i els divuit d'ordre $2$.
+
+### Exemple resolt 2: matriu $4\times 4$
+
+Calcula el rang de
+
+$$
+B = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{pmatrix}
+$$
+
+**Pas 0: cota.** $\operatorname{rg}(B)\le 4$. En ser quadrada, el més ràpid seria calcular $|B|$; ho farem, però al final, per veure l'algorisme complet en acció.
+
+**Pas 1: menor d'ordre $1$.** Prenem $b_{11} = 1 \neq 0$, després $\operatorname{rg}(B)\ge 1$.
+
+**Pas 2: pregària fins a l'ordre $2$.** Afegim la fila $2$ i la columna $2$:
+
+$$
+M_2 = M_{\,1\,2\;\mid\;1\,2} = \begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1 - 0 = 1 \neq 0
+$$
+
+Ha sortit a la primera. A més val $1$, la qual cosa és còmode. Després $\operatorname{rg}(B)\ge 2$. Files sobrants: $3$ i $4$. Columnes sobrants: $3$ i $4$.
+
+**Pas 3: pregària fins a l'ordre $3$.** Hi ha $(4-2)(4-2) = 4$ orlats, davant dels $16$ menors d'ordre $3$ de la matriu. Els recorrem.
+
+*Orlat amb la fila $3$ i la columna $3$:*
+
+$$
+M_{\,1\,2\,3\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & 1 & -1 \end{vmatrix}
+$$
+
+Productes positius: $1\cdot 1\cdot(-1) + 0\cdot 3\cdot 0 + 2\cdot 2\cdot 1 = -1 + 0 + 4 = 3$. Productes negatius: $0\cdot 1\cdot 2 + 1\cdot 3\cdot 1 + 0\cdot 2\cdot(-1) = 0 + 3 + 0 = 3$. Valor: $3 - 3 = 0$. **Nul.**
+
+*Orlat amb la fila $3$ i la columna $4$:*
+
+$$
+M_{\,1\,2\,3\;\mid\;1\,2\,4} = \begin{vmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \\ 0 & 1 & -2 \end{vmatrix}
+$$
+
+Productes positius: $1\cdot 1\cdot(-2) + 0\cdot 0\cdot 0 + 1\cdot 2\cdot 1 = -2 + 0 + 2 = 0$. Productes negatius: $0\cdot 1\cdot 1 + 1\cdot 0\cdot 1 + 0\cdot 2\cdot(-2) = 0$. Valor: $0 - 0 = 0$. **Nul.**
+
+*Orlat amb la fila $4$ i la columna $3$:*
+
+$$
+M_{\,1\,2\,4\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 1 & 1 & 1 \end{vmatrix}
+$$
+
+Productes positius: $1\cdot 1\cdot 1 + 0\cdot 3\cdot 1 + 2\cdot 2\cdot 1 = 1 + 0 + 4 = 5$. Productes negatius: $1\cdot 1\cdot 2 + 1\cdot 3\cdot 1 + 0\cdot 2\cdot 1 = 2 + 3 + 0 = 5$. Valor: $5 - 5 = 0$. **Nul.**
+
+*Orlat amb la fila $4$ i la columna $4$:*
+
+$$
+M_3 = M_{\,1\,2\,4\;\mid\;1\,2\,4} = \begin{vmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \\ 1 & 1 & 1 \end{vmatrix}
+$$
+
+Productes positius: $1\cdot 1\cdot 1 + 0\cdot 0\cdot 1 + 1\cdot 2\cdot 1 = 1 + 0 + 2 = 3$. Productes negatius: $1\cdot 1\cdot 1 + 1\cdot 0\cdot 1 + 0\cdot 2\cdot 1 = 1 + 0 + 0 = 1$. Valor: $3 - 1 = 2 \neq 0$. **No nul.**
+
+**Moment didàctic.** Si després del tercer orllat nul·lat haguéssim conclòs «rang $2$», l'exercici estaria malament. Tres dels quatre orlats s'anul·len i el quart no: **el teorema exigeix els quatre nuls**, i aquí no es compleix. El que hi ha és $\operatorname{rg}(B)\ge 3$, i seguim amb $M_3$.
+
+**Pas 4: pregària fins a l'ordre $4$.** El menor $M_3$ utilitza les files $1$, $2$, $4$ i les columnes $1$, $2$, $4$. Useu la fila $3$ i us sobra la columna $3$, de manera que teniu $(4-3)(4-3) = 1$ orlat, que és necessàriament el determinant complet de $B$:
+
+$$
+|B| = \begin{vmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{vmatrix}
+$$
+
+Ho calculem fent zeros en la primera columna amb la propietat que no altera el determinant, prenent $F_1$ com a pivot. Apliquem $F_2 \to F_2 - 2F_1$ i $F_4 \to F_4 - F_1$ (la fila $3$ ja té un zero):
+
+$$
+|B| = \begin{vmatrix} 1 & 0 & 2 & 1 \\ 0 & 1 & -1 & -2 \\ 0 & 1 & -1 & -2 \\ 0 & 1 & -1 & 0 \end{vmatrix}
+$$
+
+Les files segona i tercera d'aquesta matriu són **idèntiques**, i un determinant amb dues files iguals val zero. Per tant $|B| = 0$.
+
+**Conclusió.** L'únic orlat de $M_3$ és nul i $M_3 = 2 \neq 0$. Pel teorema dels orlats,
+
+$$
+\operatorname{rg}(B) = 3
+$$
+
+**Comprovació independent.** El determinant s'anul·lava perquè, en la matriu original, $F_3 = F_2 - 2F_1$: en efecte, $2 - 2\cdot 1 = 0$, $1 - 2\cdot 0 = 1$, $3 - 2\cdot 2 = -1$ i $0 - 2\cdot 1 = -2$. Hi ha llavors tres files independents —per exemple $F_1$, $F_2$, $F_4$, precisament les que formen $M_3$— i la quarta es dedueix d'elles.
+
+**Cost.** Un menor d'ordre $1$, un d'ordre $2$, quatre d'ordre $3$ i un d'ordre $4$: set avaluacions davant dels $69$ menors que té la matriu. I d'aquestes set, dos s'han resolt sense aritmètica, veient una columna proporcional o dues files iguals.
+
+### Applet · Rango per menors {.unnumbered}
+
+Introdueix una matriu i segueix l'algorisme amb l'applet: tria tu el menor de partida i observa com canvia el nombre d'orlats que cal examinar segons aquesta elecció; prova en la mateixa matriu un menor de partida envoltat de zeros i un altre envoltat de nombres grans per veure la diferència de treball amb idèntic resultat final.
+
+::: {#panel-rangoMenores .applet-panel data-applet-det="rangoMenores"}
+:::
+
+::: {.callout-caution}
+## Errors típics d'aquest apartat
+
+- **Orlar un menor nul.** El teorema només s'aplica a menors diferents de zero. Si el menor de partida s'anul·la, cal canviar-lo per un altre, no pregar-lo.
+- **Concloure amb un sol orlat nul.** Cal **tots**. En l'exemple 2, tres de quatre s'anul·laven i el rang era $3$, no $2$.
+- **Canviar de menor a meitat del procés.** Els orlats que es calculen han d'envoltar **al mateix** menor. Si barreges menors d'ordre $2$ diferents, la llista de determinants que examines ja no cobreix el que el teorema exigeix.
+- **Comptar malament els orlats.** Són $(m-h)(n-h)$, no $m-h$ ni $n-h$. En una matriu $4\times 5$, un menor d'ordre $2$ té $(4-2)(5-2) = 6$ orlats.
+- **Desordena files o columnes quan s'escriu l'orlat.** Les llistes van sempre en ordre creixent; reordenar-les canvia el signe i confon.
+- **Oblida la cota superior.** Quan s'arriba a un menor no nul d'ordre $\min\{m,n\}$ el procés **termina**: no hi ha cap ordre superior. No cal buscar orlats que no existeixen.
+- **Ignora les relacions visibles.** Si una fila és suma d'altres dos, tots els menors que usin les tres s'anul·len. Detectar-ho estalvia pàgines de càlcul.
+:::
+
+::: {.callout-warning}
+## Una observació sobre les matrius quadrades
+
+Si $A$ és quadrada d'ordre $n$, el primer que cal fer **sempre** és calcular $|A|$:
+
+- si $|A| \neq 0$, llavors $\operatorname{rg}(A) = n$ i el problema està resolt amb un sol determinant;
+- si $|A| = 0$, saps que $\operatorname{rg}(A) \le n-1$ i llavors sí que convé arrencar l'algorisme d'orlats des de baix.
+
+En l'exemple resolt 2 hem fet a propòsit el recorregut complet per il·lustrar el mètode, però en un examen l'eficient hauria estat començar per $|B| = 0$, deduir $\operatorname{rg}(B)\le 3$ i buscar directament un menor d'ordre $3$ no nul, que és $M_3 = 2$. Dos determinants en lloc de set.
+:::
+
+### Applet · Repte de rang {.unnumbered}
+
+Enfréntate a matrius generades a l'atzar i decideix el seu rang abans de demanar la solució; usa l'applet per comprovar quants determinants has necessitat i compari'l amb el camí mínim que proposa, parant esment a les matrius quadrades, on una sola avaluació pot bastar.
+
+::: {#panel-retoRango .applet-panel data-applet-det="retoRango"}
+:::
+
+::: {.callout-tip}
+## El mètode per dins, en dues línies
+
+Tot el capítol es resumeix en una idea: **el rang es construeix de baix cap amunt, i en cada graó només cal mirar la vora**. Cada vegada que pug un ordre ho fas conservant el testimoni que ja tenes, i el teorema garanteix que no se t'escapa res per fora d'aquesta vora.
+
+Aquesta estructura reapareix en molts algoritmes de matemàtiques aplicades: mantenir una solució parcial certificada i ampliar-la mínimament en cada pas, en lloc d'examinar totes les possibilitats. És la mateixa filosofia dels mètodes que s'empren en programació lineal i en l'anàlisi de grans conjunts de dades, on examinar tots els casos és impossible i l'eficiència depèn de tenir un teorema que autoritzi a mirar només uns pocs.
+:::
+
+## Resum de l'apartat
+
+- Un **menor orlat** d'un menor $M$ d'ordre $h$ és un menor d'ordre $h+1$ que s'obté afegint a $M$ una fila i una columna de les quals no hi intervenen. Un menor d'ordre $h$ d'una matriu $m\times n$ té $(m-h)(n-h)$ orlats.
+- **Teorema dels orlats:** si $M$ és un menor **no nul** d'ordre $h$ i **tots** els seus orlats són nuls, llavors $\operatorname{rg}(A) = h$.
+- Les dues hipòtesis són necessàries: el menor de partida no pot ser zero, i no n'hi ha prou que alguns orlats s'anul·lin.
+- **Algorisme:** des d'un element no nul i pregar successivament. Si en algun pas tots els orlats s'anul·len, el rang és l'ordre assolit; si s'arriba a un menor no nul d'ordre $\min\{m,n\}$, el rang és aquest mínim.
+- Convé escollir el menor de partida **amb zeros al voltant**, amb valor $1$ o $-1$ i, si hi ha paràmetres, **sense el paràmetre dins**.
+- Tota relació de dependència visible entre línies anul·la famílies completes de menors i estalvia càlculs.
+- Si la matriu és **quadrada**, comença per $|A|$: si no és zero, l'interval és màxim i has acabat.
+- L'estalvi és real: en una matriu $4\times 4$ l'algorisme decideix el rang amb unes set avaluacions enfront dels $69$ menors que la matriu té.
+
+## Exercicis proposats
+
+**1.** Quants orlats tenen un menor d'ordre $2$ en una matriu de dimensió $3\times 5$? I un menor d'ordre $3$ en una matriu $4\times 6$?
+
+**2.** Calcula per orlats el rang de
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 4 & 1 \\ 3 & 6 & 1 \end{pmatrix}
+$$
+
+**3.** Calcula el rang de
+
+$$
+B = \begin{pmatrix} 1 & -1 & 0 & 2 \\ 2 & 1 & 3 & 1 \\ 3 & 0 & 3 & 3 \end{pmatrix}
+$$
+
+indicant en cada pas quin menor uses i quants orlats examines.
+
+**4.** En una matriu $4\times 4$ s'ha trobat un menor d'ordre $2$ no nul i heu comprovat que dos dels seus orlats són zero. Pots concloure que el rang és $2$? Explica quina falta.
+
+**5.** Calcula el rang de
+
+$$
+C = \begin{pmatrix} 2 & 1 & 1 & 0 \\ 1 & 0 & 2 & 1 \\ 3 & 1 & 3 & 1 \end{pmatrix}
+$$
+
+**6.** Justifica que si una matriu de dimensió $3\times 5$ té un menor d'ordre $3$ diferent de zero, ja no s'ha d'orlar més. Quant val el seu rang?
+
+**7.** Sigui $D$ una matriu $5\times 4$ de la qual se sap que existeix un menor d'ordre $3$ no nul i que els seus $(5-3)(4-3) = 2$ orlats són nuls. Quin és el rang de $D$? Quantes de les seves files són combinació lineal de les altres?
+
+**8.** Calcula el rang de
+
+$$
+E = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 5 \end{pmatrix}
+$$
+
+usant el fet que $F_3 = F_1 + F_2$ per a descartar els menors d'ordre $3$ sense calcular-los.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** En una matriu $3\times 5$, un menor d'ordre $2$ té $(3-2)(5-2) = 1\cdot 3 = 3$ orlats. En una $4\times 6$, un menor d'ordre $3$ té $(4-3)(6-3) = 1\cdot 3 = 3$ orlats.
+
+**2.** *Cota:* $\operatorname{rg}(A)\le 3$. *Ordre 1:* $a_{11} = 1\neq 0$. *Ordre 2:* s'està pregant amb la fila $2$ i la columna $2$ surt $\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 0$; es prova amb la fila $2$ i la columna $3$:
+
+$$
+\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1 \neq 0
+$$
+
+després $\operatorname{rg}(A)\ge 2$. *Ordre 3:* el menor utilitza les files $1$, $2$ i les columnes $1$, $3$; us sobra la fila $3$ i la columna $2$, de manera que té $(3-2)(3-2) = 1$ ortat, el determinant complet. Com $C_2 = 2C_1$, aquest determinant és zero. Pel teorema,
+
+$$
+\operatorname{rg}(A) = 2
+$$
+
+**3.** *Cota:* $\operatorname{rg}(B)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
+
+$$
+\begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
+$$
+
+després $\operatorname{rg}(B)\ge 2$. *Ordre 3:* us sobre la fila $3$ i us sobren les columnes $3$ i $4$, de manera que hi ha $(3-2)(4-2) = 2$ orlats.
+
+Primer prellat, columnes $1$, $2$, $3$: és un determinant en el qual $F_3 = F_1 + F_2$, ja que $3 = 1+2$, $0 = -1+1$ i $3 = 0+3$. Val zero.
+
+Segon orlat, columnes $1$, $2$, $4$: la mateixa relació $F_3 = F_1 + F_2$ es compleix també en la quarta columna, $3 = 2+1$. Val zero.
+
+Els dos orlats són nuls, després $\operatorname{rg}(B) = 2$.
+
+**4.** **No** es pot concloure. En una matriu $4\times 4$, un menor d'ordre $2$ té $(4-2)(4-2) = 4$ orlats, i el teorema exigeix que **els quatre** siguin nuls. Falten per examinar-ne dos. Si algun dels dos restants no s'anul·la, el rang és almenys $3$ i cal continuar el procés amb ell.
+
+**5.** *Cota:* $\operatorname{rg}(C)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
+
+$$
+\begin{vmatrix} 2 & 1 \\ 1 & 0 \end{vmatrix} = 0 - 1 = -1 \neq 0
+$$
+
+després $\operatorname{rg}(C)\ge 2$. *Ordre 3:* us sobre la fila $3$ i us sobren les columnes $3$ i $4$: hi ha $2$ orlats. Abans de calcular-los, observeu que $F_3 = F_1 + F_2$, ja que $3 = 2+1$, $1 = 1+0$, $3 = 1+2$ i $1 = 0+1$. Tot menor d'ordre $3$ usa les tres files i hereteu aquesta combinació lineal, després **els dos orlats són zero** sense necessitat de calcular res:
+
+$$
+\operatorname{rg}(C) = 2
+$$
+
+**6.** Perquè en una matriu $3\times 5$ l'ordre màxim d'un menor és $\min\{3,5\} = 3$. Un menor d'ordre $3$ no nul no admet orlats, ja que no queda cap quarta fila a afegir: $(3-3)(5-3) = 0$. El procés acaba per dalt i el rang d'aquesta matriu és
+
+$$
+\operatorname{rg} = 3
+$$
+
+que és el rang màxim possible per a aquesta dimensió.
+
+**7.** Es compleixen les dues hipòtesis del teorema —el menor d'ordre $3$ no és nul i tots els seus orlats, que són dos, s'anul·len—, després $\operatorname{rg}(D) = 3$. La matriu té $5$ files i només $3$ independents, de manera que $5 - 3 = 2$ files són combinació lineal de les altres. Noteu que $3 = \min\{5,4\} - 1$, és a dir, la matriu no té rang màxim.
+
+**8.** *Cota:* $\operatorname{rg}(E)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
+
+$$
+\begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} = 2 - 1 = 1 \neq 0
+$$
+
+després $\operatorname{rg}(E)\ge 2$. *Ordre 3:* Primer es comprovarà la relació anunciada. $F_1 + F_2 = (1+1,\; 1+2,\; 1+3,\; 1+4) = (2,3,4,5) = F_3$. Correcte.
+
+Qualsevol menor d'ordre $3$ de $E$ usa obligatòriament les tres files, i en restringir-se a tres columnes la relació es conserva: la tercera fila de la submatriu segueix sent la suma de les altres dues. Un determinant amb una fila combinació lineal de les altres val zero, després **els quatre** menors d'ordre $3$ són nuls, i en particular els dos orlats del nostre menor. Per tant
+
+$$
+\operatorname{rg}(E) = 2
+$$
+
+Aquest exercici mostra el millor ús del mètode: una relació ben detectada elimina diversos determinants de cop.
+:::

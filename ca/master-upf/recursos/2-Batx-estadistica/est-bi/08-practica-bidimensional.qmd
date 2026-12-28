@@ -1,0 +1,259 @@
+---
+title: "Tema 2.8 Pràctica i consolidació"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 8 de 8)"
+filename: 08-practica-bidimensional
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Col·lecció de problemes resolts i d'exercicis proposats per consolidar tota l'estadística bidimensional. Entrenador interactiu, laboratori final i itinerari de repàs."
+categories: [estadística, estadística bidimensional, exercicis, laboratori, entrenador, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Com treballar aquesta secció
+
+Els exercicis segueixen l'ordre natural del tema. Abans de mirar la solució convé:
+
+1. Dibuixar el núvol de punts i dir a ull què esperem.
+2. Calcular les mitjanes i les variàncies marginals.
+3. Aplicar la fórmula operativa de la covariància.
+4. Calcular $r$ i $r^2$ i classificar-los en l'escala d'intensitat.
+5. Si escau, obtenir les rectes de regressió.
+6. Interpretar en el context de l'enunciat.
+
+::: {.callout-tip}
+## Consell pedagògic
+
+Les mateixes dades poden aparèixer diverses vegades en diferents apartats de l'exercici. Reutilitza els càlculs previs: no torneu a calcular mitjanes ni sumes que ja coneixeu.
+:::
+
+## Laboratori d'exploració
+
+Utilitza el laboratori per assajar càlculs, per reproduir els exemples de la teoria o per verificar els teus propis problemes.
+
+### Applet · Laboratori bidimensional {.unnumbered}
+
+::: {#panel-laboratorio .applet-panel data-applet-est2="laboratorio"}
+:::
+
+## Entrenador amb correcció automàtica
+
+L'entrenador et proposa exercicis complets i comprova les vostres respostes al vol. Ideal per a l'estudi abans d'un examen.
+
+### Applet · Entrenador bidimensional {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-est2="entrenador"}
+:::
+
+## Problema resolt tipus examen: pintura
+
+En un assaig industrial es mesura la concentració de dissolvent $X$ (en g/l) i el temps d'assecat $Y$ (en minuts):
+
+| $x_i$ | $5$ | $10$ | $20$ | $30$ |
+|---|---|---|---|---|
+| $y_i$ | $16$ | $17$ | $18$ | $19$ |
+
+**a)** Calcula les mitjanes marginals, la covariància, el coeficient de correlació i les dues rectes de regressió.
+
+**b)** Estima el temps d'assecat per a $X = 25$ g/l i indica si és interpolació o extrapolació.
+
+**c)** Estima la concentració necessària perquè el temps d'assecat sigui $Y = 17{,}8$ min.
+
+**Solució.**
+
+**a)** Reproduïm els càlculs fets en el capítol anterior:
+
+$$
+\bar{x} = 16{,}25,\quad \bar{y} = 17{,}5,\quad \sigma_{XY} = 10{,}625,
+$$
+
+$$
+\sigma_X^2 = 92{,}1875,\quad \sigma_Y^2 = 1{,}25,\quad r \approx 0{,}99.
+$$
+
+Les dues rectes de regressió són
+
+$$
+Y|X:\ \hat{y} = 0{,}12 x + 15{,}55,\qquad X|Y:\ \hat{x} = 8{,}5 y - 132{,}5.
+$$
+
+**b)** Com volem estimar $Y$, usem $Y|X$:
+
+$$
+\hat{y}(25) = 0{,}12\cdot 25 + 15{,}55 = 18{,}55\ \text{min}.
+$$
+
+Com $25 \in [5, 30]$, es tracta de **interpolació**: el valor estimat és fiable.
+
+**c)** Ara volem estimar $X$ conegut $Y$, de manera que utilitzem $X|Y$:
+
+$$
+\hat{x}(17{,}8) = 8{,}5\cdot 17{,}8 - 132{,}5 = 18{,}8\ \text{g/l}.
+$$
+
+Com $17{,}8 \in [16, 19]$, també és interpolació.
+
+## Problema resolt: hores d'estudi i nota
+
+Reprenguem la taula de doble entrada del tema:
+
+| Nota \\ Hores | 2 | 4 | 6 |
+|---|---|---|---|
+| 4 | 6 | 2 | 0 |
+| 6 | 5 | 6 | 3 |
+| 8 | 2 | 7 | 6 |
+| 10 | 1 | 3 | 9 |
+
+**a)** Calcula les mitjanes marginals.
+
+**b)** Calcula la covariància.
+
+**c)** Calcula $r$ i $r^2$ i comenta el resultat.
+
+**d)** Troba la recta $Y|X$ i estima la nota mitjana per a $X = 5$ hores d'estudi.
+
+**Solució.**
+
+Summem els totals marginals:
+
+- Columnes ($X$): $14, 18, 18$.
+- Files ($Y$): $8, 14, 15, 13$.
+- Total: $N = 50$.
+
+**a)** Mitges marginals:
+
+$$
+\bar{x} = \dfrac{14\cdot 2 + 18\cdot 4 + 18\cdot 6}{50} = 4{,}16,\qquad \bar{y} = \dfrac{8\cdot 4 + 14\cdot 6 + 15\cdot 8 + 13\cdot 10}{50} = 7{,}32.
+$$
+
+**b)** Suma de $n_{ij}\, x_j\, y_i$ s'està recorrent la casella de selecció:
+
+| $Y \backslash X$ | 2 | 4 | 6 |
+|---|---|---|---|
+| 4 | $6\cdot 2\cdot 4 = 48$ | $2\cdot 4\cdot 4 = 32$ | $0$ |
+| 6 | $5\cdot 2\cdot 6 = 60$ | $6\cdot 4\cdot 6 = 144$ | $3\cdot 6\cdot 6 = 108$ |
+| 8 | $2\cdot 2\cdot 8 = 32$ | $7\cdot 4\cdot 8 = 224$ | $6\cdot 6\cdot 8 = 288$ |
+| 10 | $1\cdot 2\cdot 10 = 20$ | $3\cdot 4\cdot 10 = 120$ | $9\cdot 6\cdot 10 = 540$ |
+
+$$
+\sum n_{ij}\, x_j\, y_i = 48 + 32 + 60 + 144 + 108 + 32 + 224 + 288 + 20 + 120 + 540 = 1616.
+$$
+
+$$
+\sigma_{XY} = \dfrac{1616}{50} - 4{,}16\cdot 7{,}32 = 32{,}32 - 30{,}45 \approx 1{,}87.
+$$
+
+**c)** Variàncies marginals (usant la fórmula operativa):
+
+$$
+\sigma_X^2 = \dfrac{14\cdot 4 + 18\cdot 16 + 18\cdot 36}{50} - 4{,}16^2 \approx 20{,}00 - 17{,}31 \approx 2{,}69.
+$$
+
+$$
+\sigma_Y^2 = \dfrac{8\cdot 16 + 14\cdot 36 + 15\cdot 64 + 13\cdot 100}{50} - 7{,}32^2 \approx 57{,}84 - 53{,}58 \approx 4{,}26.
+$$
+
+$$
+\sigma_X \approx 1{,}64,\quad \sigma_Y \approx 2{,}06,\qquad r = \dfrac{1{,}87}{1{,}64\cdot 2{,}06} \approx 0{,}55,\qquad r^2 \approx 0{,}30.
+$$
+
+Correlació **positiva moderada**: hi ha una relació directa entre hores d'estudi i nota, encara que un $30\ \%$ de la variabilitat de la nota s'explica linealment per les hores.
+
+**d)** Recta $Y|X$:
+
+$$
+b_{YX} = \dfrac{1{,}87}{2{,}69} \approx 0{,}70,\qquad a_{YX} = 7{,}32 - 0{,}70\cdot 4{,}16 \approx 4{,}41.
+$$
+
+$$
+\hat{y} = 0{,}70 x + 4{,}41.
+$$
+
+Per a $X = 5$:
+
+$$
+\hat{y}(5) = 0{,}70\cdot 5 + 4{,}41 = 7{,}91.
+$$
+
+Com $5$ està dins de l'interval observat, és una interpolació; s'estimaria una nota mitjana propera a $8$.
+
+## Exercicis proposats
+
+**1.** Deu alumnes apunten hores de somni ($X$) i minuts de retard en arribar a l'institut ($Y$):
+
+| $x_i$ | $4$ | $5$ | $5$ | $6$ | $6$ | $7$ | $7$ | $8$ | $8$ | $9$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $y_i$ | $30$ | $25$ | $20$ | $22$ | $15$ | $18$ | $12$ | $10$ | $8$ | $5$ |
+
+a. Dibuixa el núvol.
+b. Calcula $\bar{x}, \bar{y}, \sigma_X, \sigma_Y, \sigma_{XY}, r$ i $r^2$.
+c. Comenta el signe i la intensitat de l'associació.
+d. Troba les dues rectes de regressió.
+e. Estima el retard esperat per a $X = 6{,}5$ hores de son.
+
+**2.** La taula següent recull, per a $30$ famílies, el nombre de persones ($X$) i la despesa mensual en la compra en euros ($Y$):
+
+| $Y \backslash X$ | 2 | 3 | 4 |
+|---|---|---|---|
+| 200 | 3 | 1 | 0 |
+| 300 | 4 | 3 | 1 |
+| 400 | 2 | 4 | 3 |
+| 500 | 1 | 2 | 6 |
+
+a. Troba els totals marginals.
+b. Calcula les mitjanes marginals, les variàncies marginals i la covariància.
+c. Obtén $r$ i comenta la relació.
+d. Quant s'estima que gastarà una família de $5$ persones? És interpolació o extrapolació?
+
+**3.** En un examen s'han estudiat dues rectes de regressió:
+
+$$
+Y|X:\ y = 0{,}75 x + 2,\qquad X|Y:\ x = 0{,}5 y + 3.
+$$
+
+a. Calcula el centre de gravetat $(\bar{x}, \bar{y})$.
+b. Obtén $r^2$ i $r$.
+c. Determina el signe de l'associació.
+d. Comprova que les dues rectes es tallen efectivament en $(\bar{x}, \bar{y})$.
+
+**4.** Els temps $Y$ (en segons) que triga certa reacció química a completar-se a diferents temperatures $X$ (en graus Celsius) són:
+
+| $x_i$ | $20$ | $30$ | $40$ | $50$ | $60$ |
+|---|---|---|---|---|---|
+| $y_i$ | $80$ | $52$ | $30$ | $20$ | $12$ |
+
+a. Dibuixa el núvol i comenta la forma.
+b. Ajusta primer una recta i calcula $r^2$.
+c. Considera després si una paràbola $y = a + bx + cx^2$ millora l'ajust. Interpreta.
+
+**5.** Explica amb les vostres paraules per què els següents titulars de premsa no demostren una relació causa-efecte i quina **tercera variable** podria explicar la correlació observada:
+
+a. «Els països amb més televisors per habitant tenen major esperança de vida.»
+b. «Els estudiants que desdejunen treuen millors notes.»
+c. «Quants més gelats es venen, més ofegaments es produeixen.»
+
+## Autoavaluació final
+
+Sense mirar la teoria, respon a aquestes preguntes ràpides:
+
+- En què es diferencien la fórmula conceptual i la fórmula operativa de la covariància?
+- Podeu $r$ valer $-1{,}2$? Y $0$? Què significa cada cas?
+- Per què les dues rectes de regressió es tallen en $(\bar{x}, \bar{y})$?
+- Quina és la diferència entre interpolar i extrapolar?
+- Què distingeix una correlació **forta** d'una **causal**?
+
+::: {.callout-note}
+## Darrera recomanació
+
+Aquest tema s'aprèn molt més amb dades concretes que amb fórmules aïllades. Aprofita els applets per a **jugar** amb diferents escenaris, canviar punts i veure com es mouen les rectes i els coeficients. Aquest vaivé entre gràfic i nombre és la millor manera de fixar la intuïció estadística.
+:::

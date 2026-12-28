@@ -1,0 +1,422 @@
+---
+title: "Tema 2.6 Factorització de polinomis"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Polinomis i fraccions algebraiques"
+filename: 06-factorizacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Factoritzar un polinomi pas a pas amb l'estratègia completa (factor comú, identitats notables, equació de segon grau i Ruffini amb el criteri de l'arrel racional), polinomis irreductibles, biquadrats i agrupació, multiplicitat, unicitat de la descomposició, m.c.d. i m.c.m. de polinomis i resolució d'equacions per factorització, amb applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, factorització, mcd i mcm, equacions]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Què significa factoritzar
+
+Sumar, restar i multiplicar polinomis serveix per a **construir** expressions cada vegada més grans. Factoritzar és el camí contrari: partir d'un polinomi ja desenvolupat i escriure-ho com **producte** de polinomis més senzills.
+
+$$
+x^3 - 4x^2 + x + 6 = (x+1)(x-2)(x-3)
+$$
+
+Les dues expressions són el mateix polinomi: si multipliques la dreta obteniu l'esquerra. Però la forma de la dreta diu molt més, perquè un producte revela de cop quan el polinomi val zero.
+
+::: {.callout-note}
+## Factoritza un polinomi
+
+**Factoritza** un polinomi $P(x)$ és escriure-lo com a producte d'un nombre i de polinomis de grau el més petit possible que ja no es puguin descompondre més:
+
+$$
+P(x) = a \cdot F_1(x) \cdot F_2(x) \cdots F_k(x).
+$$
+
+Cada $F_i(x)$ és un **factor** de $P(x)$, és a dir, un polinomi que divideix $P(x)$ amb la resta zero.
+:::
+
+### Per a què serveix de veritat
+
+Factoritzar no és un exercici decoratiu: és l'eina que desbloqueja tres tasques que vas a fer durant tot el batxillerat.
+
+1. **Resol equacions.** Un producte val zero només si algun dels seus factors val zero. De $(x+1)(x-2)(x-3)=0$ es llegeixen les tres solucions sense cap compte més: $x=-1$, $x=2$, $x=3$.
+2. **Simplificar fraccions algebraiques.** Només es poden cancel·lar **factors**, i per a tenir factors cal factoritzar abans. És exactament el que faràs en l'apartat següent.
+3. **Estudiar el signe d'una expressió.** El signe d'un producte es decideix factor a factor. Així es resolen inequacions i es localitzen els intervals on una funció és positiva o negativa.
+
+A això s'afegeixen dos usos més discrets però constants: calcular el **m.c.d. i el m.c.m.** de polinomis (necessaris per sumar fraccions) i detectar les **arrels amb la seva multiplicitat**, que és el que explica la forma de la gràfica prop de cada tall amb l'eix.
+
+## Polinomis irreductibles: fins on es pot arribar
+
+En factoritzar un nombre enter paras quan tots els factors són primers. Amb polinomis ocorre el mateix, amb una paraula diferent.
+
+::: {.callout-note}
+## Polinomi irreductible
+
+Un polinomi de grau $\geq 1$ és **irreducible** quan no es pot escriure com a producte de dos polinomis de grau menor (amb el tipus de coeficients amb què estiguem treballant).
+:::
+
+Treballant amb coeficients reals, els irreductibles són només de dues classes:
+
+- **Els de grau 1**, del tipus $x-a$ o $ax+b$. Sempre són irreductibles.
+- **Els de grau 2 sense arrels reals**, és a dir, amb discriminant $\Delta = b^2-4ac < 0$. Per exemple $x^2+1$ o $x^2+x+1$, el discriminant del qual és $1-4=-3$.
+
+Qualsevol polinomi de grau 3 o més **es pot ** descompondre en factors de grau 1 i 2: no existeixen irreductibles de grau alt. Aquesta és una conseqüència del teorema fonamental de l'àlgebra, i és la raó que l'estratègia que ve a continuació sempre pugui continuar avançant.
+
+::: {.callout-important}
+## «Irreducible» depèn d'on visquin els coeficients
+
+$x^2-2$ és irreductible si exigeixes coeficients **racionals**, perquè $\sqrt{2}$ no és racional. En canvi, amb coeficients **reals** sí que es descompon:
+
+$$
+x^2-2 = \left(x-\sqrt{2}\right)\left(x+\sqrt{2}\right).
+$$
+
+En els exercicis del curs se sobreentén que busquem factors amb coeficients racionals o, quan es demana expressament, amb les arrels reals exactes. Si un enunciat diu «factoritza» sense més, basta arribar a factors de grau 1 amb números senzills i factors de grau 2 amb $\Delta<0$.
+:::
+
+## L'estratègia completa, en ordre
+
+Factoritzar és un procés mecànic si respecta l'ordre. Cada pas deixa el polinomi més petit per al següent.
+
+::: {.callout-tip}
+## Script de factorització
+
+1. **Saca factor comú.** Un nombre, una potència de $x$ o els dos. Això baixa el grau i neteja els coeficients.
+2. **Mira si és una identitat notable.** Quadrat d'una suma o d'una diferència, suma per diferència, cub, biquadrat. És el més ràpid quan encaixa.
+3. **Si el grau és 2, usa l'equació de segon grau.** Amb les arrels $x_1$ i $x_2$ la factorització és immediata.
+4. **Si el grau és 3 o més, aplica Ruffini** provant només els candidats que dóna el criteri de l'arrel racional.
+5. **Repeteix ** amb el quocient que et quedi, fins que tots els factors siguin irreductibles.
+:::
+
+### Pas 1: factor comú
+
+Tot el que aparegui en **tots** els termes surt fora del parèntesi: el m.c.d. dels coeficients i la potència de $x$ de menor exponent.
+
+$$
+12x^3-16x^2+4x = 4x\left(3x^2-4x+1\right) = 4x(3x-1)(x-1)
+$$
+
+Fixa't en el detall que més s'oblida: en treure $4x$ de $4x$ queda **1**, no zero. I si un polinomi no té terme independent, segur que es pot treure alguna potència de $x$; això ja et regala l'arrel $x=0$.
+
+Escriu un polinomi a l'applet i observa com s'elegeix el factor comú i com es comprova el resultat desfent el parèntesi.
+
+### Applet · Factor comú guiat {.unnumbered}
+
+::: {#panel-factorComun .applet-panel data-applet-pol="factorComun"}
+:::
+
+Prova amb $3x^2+5x+7$: l'applet avisa que no hi ha res a treure, perquè el terme independent no és zero i els coeficients no tenen divisors comuns. Aquest avís també és informació útil.
+
+### Pas 2: identitats notables
+
+Les identitats que ja coneixes, llegides de dreta a esquerra, són dreceres de factorització:
+
+$$
+A^2 \pm 2AB + B^2 = (A \pm B)^2, \qquad A^2-B^2 = (A+B)(A-B),
+$$
+
+$$
+A^3 \pm 3A^2B + 3AB^2 \pm B^3 = (A \pm B)^3.
+$$
+
+Per a reconèixer-les sempre s'ha de preguntar el mateix: *Els extrems són quadrats (o cubs) perfectes?* Si ho són, es comprova el terme central.
+
+$$
+4x^2+12x+9 = (2x)^2 + 2\cdot(2x)\cdot 3 + 3^2 = (2x+3)^2
+$$
+
+$$
+9x^2-4 = (3x)^2-2^2 = (3x+2)(3x-2)
+$$
+
+::: {.callout-warning}
+## La suma de quadrats no es factoritza
+
+$x^2+4$ **no** és $(x+2)^2$ ni $(x+2)(x-2)$: és irreductible, perquè no té arrels reals. Només la **diferència** de quadrats es descompon. Comprova sempre desenvolupant: $(x+2)^2 = x^2+4x+4 \neq x^2+4$.
+:::
+
+### Applet · Detector d'identitats notables {.unnumbered}
+
+::: {#panel-detectaNotable .applet-panel data-applet-pol="detectaNotable"}
+:::
+
+L'applet no es limita a dir sí o no: quan troba la identitat indica qui són $A$ i $B$ i multiplica per verificar la igualtat. Si contesta que no hi ha identitat, hauràs de seguir amb els passos 3 o 4.
+
+### Pas 3: trinomis de segon grau a partir de les seves arrels
+
+Amb grau 2 no cal inventar res: es resol l'equació i s'escriu la factorització.
+
+::: {.callout-note}
+## Factorització d'un trinomi
+
+Si $x_1$ i $x_2$ són les arrels de $ax^2+bx+c=0$, llavors
+
+$$
+ax^2+bx+c = a\,(x-x_1)(x-x_2).
+$$
+
+Si $\Delta = 0$ hi ha una arrel doble i queda $a(x-x_1)^2$. Si $\Delta<0$ el trinomi és irreductible i es deixa tal qual.
+:::
+
+El factor $a$ davant és imprescindible: sense ell el coeficient principal no quadra. Per exemple, a $2x^2-5x-3$ les arrels són
+
+$$
+x = \dfrac{5 \pm \sqrt{25+24}}{4} = \dfrac{5 \pm 7}{4} \;\Rightarrow\; x_1 = 3,\quad x_2 = -\dfrac{1}{2},
+$$
+
+i per tant
+
+$$
+2x^2-5x-3 = 2(x-3)\left(x+\dfrac{1}{2}\right) = (x-3)(2x+1).
+$$
+
+Les dues últimes formes són correctes; la segona és més elegant perquè reparteix el 2 dins del parèntesi amb l'arrel fraccionària. Aquest truc funciona sempre: si una arrel és $\dfrac{p}{q}$, podeu escriure el factor com a $(qx-p)$.
+
+### Pas 4: Ruffini amb el criteri de l'arrel racional
+
+Per a grau 3 o més es busca una arrel i es divideix. La clau és no provar a l'atzar.
+
+::: {.callout-note}
+## Criteri de l'arrel racional
+
+Si el polinomi de coeficients sencers
+
+$$
+P(x) = a_nx^n + \cdots + a_1x + a_0
+$$
+
+té una arrel racional $\dfrac{p}{q}$ irreductible, llavors $p$ és divisor de $a_0$ i $q$ és divisor de $a_n$.
+:::
+
+En particular, si el polinomi és **mònic** ($a_n=1$) les úniques arrels racionals possibles són els **divisors sencers del terme independent**. Aquest és el cas més habitual en els exercicis.
+
+Vegem $2x^3-3x^2-2x+3$. Els candidats són $\pm 1, \pm 3, \pm\dfrac{1}{2}, \pm\dfrac{3}{2}$. Com $P(1) = 2-3-2+3 = 0$, dividim entre $x-1$:
+
+$$
+\begin{array}{c|rrrr}
+ & 2 & -3 & -2 & 3\\
+1 & & 2 & -1 & -3\\
+\hline
+ & 2 & -1 & -3 & 0
+\end{array}
+$$
+
+El quocient és $2x^2-x-3$, de grau 2, i tornem al pas 3: les seves arrels són $\dfrac{3}{2}$ i $-1$, després
+
+$$
+2x^3-3x^2-2x+3 = (x-1)(2x-3)(x+1).
+$$
+
+::: {.callout-caution}
+## Pensament crític: què passa si cap candidat és arrel?
+
+Llavors el polinomi no té arrels racionals i Ruffini no pot ajudar. Amb grau 4 encara queda una sortida: provar si és biquadrat o si admet agrupació. Amb grau 3 i sense arrels racionals, el polinomi es deixa com està (o es recorre a mètodes que no són d'aquest curs). Que Ruffini falli **no** significa que no hi hagi arrels reals: $x^3-2$ té l'arrel $\sqrt[3]{2}$, que no és racional.
+:::
+
+### Applet · Factorització pas a pas {.unnumbered}
+
+::: {#panel-factorizaGuia .applet-panel data-applet-pol="factorizaGuia"}
+:::
+
+Aquest applet és el guió complet en acció: en cada línia diu quina tècnica aplica, mostra el resultat parcial i al final torna a multiplicar tots els factors per verificar la identitat. Utilitzeu-ho per a comprovar els vostres exercicis, però escriviu primer la vostra pròpia factorització en paper: la gràcia està a comparar el vostre camí amb el seu.
+
+## Dos casos amb truc: biquadrats i agrupació
+
+### Polinomis biquadrats
+
+Un polinomi **biquadrat** només té potències parells: $ax^4+bx^2+c$. Amb el canvi $t=x^2$ es converteix en un de segon grau.
+
+$$
+x^4-8x^2-9 \;\xrightarrow{\,t=x^2\,}\; t^2-8t-9 = (t-9)(t+1)
+$$
+
+Desfent el canvi,
+
+$$
+x^4-8x^2-9 = \left(x^2-9\right)\left(x^2+1\right) = (x-3)(x+3)\left(x^2+1\right).
+$$
+
+Observa el final: $x^2-9$ és diferència de quadrats i segueix trencant-se, mentre que $x^2+1$ és irreductible i aquí es para. Un biquadrat sol necessitar **dos** tècniques seguides.
+
+### Factorització per agrupació
+
+Quan hi ha quatre termes i cap de les tècniques anteriors encaixa, s'agrupen de dos en dos buscant un parèntesi repetit:
+
+$$
+x^3+x^2-4x-4 = x^2(x+1)-4(x+1) = (x+1)\left(x^2-4\right) = (x+1)(x-2)(x+2).
+$$
+
+$$
+6x^3-3x^2-2x+1 = 3x^2(2x-1)-(2x-1) = (2x-1)\left(3x^2-1\right)
+$$
+
+El senyal que l'agrupació funciona és que el parèntesi surti **idèntic** en els dos grups. Si no coincideix, canvieu l'aparellament; si segueix sense coincidir, torneu a Ruffini.
+
+## Multiplicitat dins de la factorització
+
+Quan un mateix factor apareix repetit s'escriu amb exponent, i aquest exponent és la **multiplicitat** de l'arrel.
+
+$$
+x^4-x^3-3x^2+5x-2 = (x-1)^3(x+2)
+$$
+
+Aquí $x=1$ és arrel **triple** i $x=-2$ és arrel **simple**. Dues conseqüències que convé tenir clares:
+
+- La suma de les multiplicitats de tots els factors de grau 1, més el doble del nombre de factors de grau 2 irreductibles, és exactament el **grau** del polinomi. En l'exemple: $3+1=4$.
+- Un polinomi de grau $n$ té **com a màxim** $n$ arrels diferents, i exactament $n$ comptant multiplicitats (si s'admeten també les complexes).
+
+::: {.callout-tip}
+## Multiplicitat i gràfica
+
+Prop d'una arrel **simple** el gràfic travessa l'eix $X$. Prop d'una arrel **doble** el toca i rebota, sense canviar de signe. Prop d'una arrel **triple** torna a travessar-lo, però aplanant-se. És a dir: la paritat de la multiplicitat decideix si hi ha canvi de signe.
+:::
+
+## La factorització és única
+
+::: {.callout-note}
+## Unicitat de la factorització
+
+Tot polinomi de grau $\geq 1$ es descompon en producte d'un nombre i de polinomis irreductibles, i aquesta descomposició és **única** excepte l'ordre dels factors i constants multiplicatives.
+:::
+
+És la mateixa idea que la descomposició d'un enter en factors primers: $360 = 2^3\cdot 3^2\cdot 5$ i no hi ha cap altra manera. Dóna igual el camí que segueixi —factor comú primer, Ruffini després, o a l'inrevés—: si no t'equivoquen, arribaràs als mateixos factors.
+
+Aquesta unicitat és la que permet comparar dos polinomis factoritzats i calcular el seu m.c.d. i el seu m.c.m. igual que amb els nombres.
+
+## m.c.d. i m.c.m. de polinomis
+
+::: {.callout-note}
+## Definicions
+
+El **m.c.d.** de dos polinomis és el polinomi de major grau que divideix els dos. El **m.c.m.** és el de menor grau que és múltiple dels dos. Tots dos es determinen excepte un factor numèric, així que solen escriure mònics o amb el coeficient que resulti del càlcul.
+:::
+
+La recepta, calcada de l'aritmètica, és:
+
+- **m.c.d.**: producte dels factors **comuns** elevats al **menor** exponent.
+- **m.c.m.**: producte de **tots** els factors (comuns i no comuns) elevats al **major** exponent.
+
+Amb $P(x) = x^3-3x+2$ i $Q(x)=2x^2-2$:
+
+$$
+P(x) = (x-1)^2(x+2), \qquad Q(x) = 2(x-1)(x+1)
+$$
+
+$$
+\operatorname{m.c.d.}(P,Q) = x-1, \qquad \operatorname{m.c.m.}(P,Q) = 2(x-1)^2(x+1)(x+2)
+$$
+
+I es conserva la propietat numèrica que et servirà de comprovació:
+
+$$
+\operatorname{m.c.d.}(P,Q) \cdot \operatorname{m.c.m.}(P,Q) = P(x) \cdot Q(x)
+$$
+
+(excepte constants). Si en acabar el producte no encaixa amb $P\cdot Q$, hi ha un factor mal col·locat.
+
+### Applet · m.c.d. i m.c.m. de dos polinomis {.unnumbered}
+
+::: {#panel-mcdMcmPol .applet-panel data-applet-pol="mcdMcmPol"}
+:::
+
+La taula de l'applet separa els factors comuns dels quals només estan en un dels polinomis i mostra l'exponent triat en cada cas. Llegeix la taula de dalt a baix abans de mirar el resultat: és la forma més ràpida d'aprendre la recepta.
+
+::: {.callout-tip}
+## Quan es factoritza s'embussa: l'algorisme d'Euclides
+
+Si no aconseguís factoritzar, el m.c.d. es pot obtenir amb divisions successives, igual que amb nombres: divideix $P$ entre $Q$, després $Q$ entre la resta, i així fins que la resta sigui zero. L'últim divisor no nul és el m.c.d. És un mètode segur, encara que no et dóna els factors.
+:::
+
+## Resol les equacions per factorització
+
+Aquí es veu el rendiment de tot l'apartat. L'eina és una propietat elemental dels nombres:
+
+::: {.callout-note}
+## Propietat del producte nul
+
+$$
+A \cdot B = 0 \iff A = 0 \;\text{ o }\; B = 0.
+$$
+:::
+
+Per tant, per a resoldre $P(x)=0$ només cal factoritzar $P$ i igualar a zero cada factor:
+
+$$
+x^3-4x^2+x+6 = 0 \iff (x+1)(x-2)(x-3)=0 \iff x=-1,\; x=2,\; x=3.
+$$
+
+::: {.callout-warning}
+## El producte nul només funciona contra el zero
+
+$(x-1)(x-2)=6$ **no** es dedueix $x-1=6$ o $x-2=6$. Cal passar tot a un membre, deixar zero a l'altre costat i factoritzar llavors: $x^2-3x+2=6 \Rightarrow x^2-3x-4=0 \Rightarrow (x-4)(x+1)=0$.
+:::
+
+### Applet · Resol les equacions per factorització {.unnumbered}
+
+::: {#panel-ecuFactoriza .applet-panel data-applet-pol="ecuFactoriza"}
+:::
+
+L'applet factoritza, escriu la llista de solucions amb la seva multiplicitat i substitueix cadascuna en el polinomi original per comprovar que dóna zero. Aquest últim pas és el que haurias de fer sempre tu també: costa deu segons i detecta gairebé tots els errors.
+
+## Del producte al signe
+
+Un polinomi factoritzat permet estudiar el seu signe sense calcular ni un valor: es col·loquen les arrels en la recta real, queden diversos intervals i en cadascun es decideix el signe multiplicant els signes dels factors. Els factors de multiplicitat parell no canvien el signe; els de multiplicitat senar, sí.
+
+### Applet · Signe d'un polinomi factoritzat {.unnumbered}
+
+::: {#panel-signoFactorizado .applet-panel data-applet-pol="signoFactorizado"}
+:::
+
+Proveu amb $(x+2)(x-1)^2$: veureu que a $x=1$ el gràfic del signe **no** canvia, perquè el factor està al quadrat. Amb $x^3-x$, en canvi, hi ha tres arrels simples i el signe s'alterna en els quatre intervals. Aquesta lectura és la base de les inequacions polinòmiques.
+
+## Nota històrica
+
+La pregunta «tot polinomi es pot factoritzar?» va trigar segles a respondre's. Al segle XVI **Tartaglia** i **Cardà** van trobar fórmules per a les equacions de tercer i quart grau, i en el camí van aparèixer arrels de nombres negatius que ningú sabia interpretar; va ser **Bombelli** qui va començar a operar amb elles sense escandalitzar-se. Dos segles més tard, **Gauss** va demostrar en la seva tesi doctoral (1799) el resultat que avui anomenem **teorema fonamental de l'àlgebra**: tot polinomi de grau $n\geq 1$ té almenys una arrel complexa i, per tant, es descompon en $n$ factors de grau 1 amb coeficients complexos.
+
+La conseqüència pràctica és la que uses en classe: amb coeficients reals, els factors complexos s'aparellen de dos en dos i donen trinomis de grau 2 amb coeficients reals $\Delta<0$. Per aquest motiu la llista d'irreducibles reals tingui només dues entrades.
+
+Queda un contrast que val la pena recordar: **Abel** va demostrar en 1824 que a partir del grau 5 no existeix cap fórmula general amb radicals per trobar les arrels. És a dir, sabem amb certesa que la factorització **existeix** encara que no existeixi una recepta per a trobar-la. Per això Ruffini i el criteri de l'arrel racional continuen sent tan valuosos: són les eines que sí que funcionen en els casos amb nombres manejables.
+
+::: {.callout-tip}
+## Practica amb l'entrenador
+
+Per automatitzar l'estratègia completa i el càlcul de m.c.d. i m.c.m., entrena amb el càlcul
+[Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html):
+genera polinomis nous, factoriza i corregeix a l'instant. Si vols repassar el signe sobre la recta real, també teniu
+[Visor de la recta real](../../recta_real_pitagoras_tales.html).
+:::
+
+## Errors freqüents
+
+1. **Treure factor comú i deixar el parèntesi incomplet.** A $4x^2+4x = 4x(x+\;?\;)$ manca l'1: és $4x(x+1)$. Comprova sempre multiplicant de nou.
+2. **Confon $x^2+9$ amb una diferència de quadrats.** La suma de quadrats és irreductible; només es factoritza la diferència.
+3. **Oblida el coeficient principal en factoritzar un trinomi.** $2x^2-5x-3$ no és $(x-3)\left(x+\frac{1}{2}\right)$, sinó $2(x-3)\left(x+\frac{1}{2}\right) = (x-3)(2x+1)$.
+4. **Provar en Ruffini números que no són candidats.** Amb $P(x)=x^3+2x^2-5x-6$ només tenen sentit els divisors de 6; provar $x=4$ és perdre el temps.
+5. **Parar la factorització massa aviat.** Si el quocient que queda és $x^2-4$ o $x^2-8x-9$, encara es descompon. Només es para en grau 1 o en grau 2 amb $\Delta<0$.
+6. **Escriu el factor amb el signe de l'arrel.** Si l'arrel és $-3$, el factor és $(x+3)$. Surt de $x-(-3)$.
+7. **Ignora la multiplicitat.** Si Ruffini dóna dues vegades la mateixa arrel, el factor va al quadrat; escriure-ho una sola vegada canvia el polinomi.
+8. **Canvia el polinomi a «simplificar» coeficients.** Dividir $2x^2-2$ entre 2 i quedar-se amb $x^2-1$ és legítim per trobar arrels, però per a factoritzar cal arrossegar el 2: $2(x-1)(x+1)$.
+9. **Prendre els factors comuns al major exponent en el m.c.d.** És al **menor**; el major és per al m.c.m.
+10. **Aplicar el producte nul amb el segon membre diferent de zero.** Primer s'iguala a zero, després es factoritza.
+
+## Què has de saber fer
+
+- Explicar què és factoritzar i per a què serveix, amb almenys tres aplicacions concretes.
+- Reconèixer si un polinomi és irreductible i justificar-lo amb el grau o amb el discriminant.
+- Aplicar l'estratègia completa en l'ordre correcte: factor comú, identitats notables, equació de segon grau i Ruffini amb el criteri de l'arrel racional.
+- Treure el factor comú numèric i de potències de $x$, i comprovar el resultat desfent el parèntesi.
+- Detectar i usar les identitats notables com a drecera de factorització, inclosa la diferència de quadrats.
+- Factoritza un trinomi $ax^2+bx+c$ a partir de les seves arrels, col·locant correctament el coeficient $a$.
+- Enumerar els candidats arran racional d'un polinomi amb coeficients sencers i usar-los en Ruffini.
+- Factoritzar polinomis biquadrats amb el canvi $t=x^2$ i polinomis de quatre termes per agrupació.
+- Escriure la factorització amb multiplicitats i relacionar la suma de multiplicitats amb el grau.
+- Calcular el m.c.d. i el m.c.m. de dos polinomis a partir de la seva factorització i comprovar el resultat amb la propietat del producte.
+- Resoldre equacions polinòmiques per factorització usant la propietat del producte nul i verificar cada solució.
+- Estudiar el signe d'un polinomi factoritzat sobre la recta real, distingint multiplicitats parells i imparells.

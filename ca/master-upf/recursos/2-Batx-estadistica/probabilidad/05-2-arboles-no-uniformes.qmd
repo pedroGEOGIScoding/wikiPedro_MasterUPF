@@ -1,0 +1,545 @@
+---
+title: "Tema 4.5 Arbres no uniformes i pràctica"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 05-2-arboles-no-uniformes
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Experiments en els quals el producte cartesià falla, la paradoxa històrica de Fermat i Roberval sobre l'equiprobabilitat, un bloc ampli d'activitats resoltes amb arbres ponderats i el pont cap a la definició de probabilitat de Laplace."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En l'apartat anterior tots els arbres tenien la mateixa forma en totes les seves branques: la segona etapa era sempre «extreure una bola» o sempre «llançar el dau». Ara trencarem aquesta comoditat, perquè els enunciats reals la trenquen amb freqüència.
+
+## Arbres no uniformes: quan el producte cartesià falla
+
+Tot l'anterior suposa que la segona etapa té sempre el **mateix nombre de resultats possibles**, i de fet de la **misma naturalesa**. Però això no sempre ocorre.
+
+::: {.callout-warning}
+## Quan deixa de valer $|E| = n_1 \cdot n_2$
+
+Si la segona etapa **depèn de què ha sortit en la primera no només en les seves probabilitats, sinó en la seva pròpia llista de resultats**, llavors no existeix un producte cartesià únic i la fórmula $|E| = n_1 \cdot n_2$ deixa de ser vàlida. El cardinal cal obtenir-lo **sumant per blocs**.
+:::
+
+### Exemple resolt: dau, moneda o urna {.unnumbered}
+
+Es llança un dau. Si surt parell, es llança una moneda; si surt senar, s'extreu una bola d'una urna amb 3 boles numerades. Descriu $E$ i calcula la probabilitat d'obtenir cara.
+
+Pas 1. Reconec l'estructura. La primera etapa té 6 resultats, però la segona **canvi de natura**: unes vegades és $\{C, X\}$ i altres és $\{1, 2, 3\}$. No hi ha producte cartesià únic.
+
+Pas 2. Descric $E$ per blocs:
+
+$$
+E = \{2C, 2X, 4C, 4X, 6C, 6X\} \cup \{1{\cdot}1, 1{\cdot}2, 1{\cdot}3, 3{\cdot}1, 3{\cdot}2, 3{\cdot}3, 5{\cdot}1, 5{\cdot}2, 5{\cdot}3\}
+$$
+
+Pas 3. El cardinal s'obté sumant blocs, no multiplicant:
+
+$$
+|E| = 3 \cdot 2 + 3 \cdot 3 = 6 + 9 = 15
+$$
+
+Pas 4. La probabilitat de cara. Només aporten els tres camins que passen per «parell», i cadascun val $\tfrac{1}{6}\cdot\tfrac{1}{2}$:
+
+$$
+P(\text{cara}) = \frac{3}{6}\cdot\frac{1}{2} = \frac{1}{4}
+$$
+
+Pas 5. Comprovació global. La branca «parell» aporta 6 camins de probabilitat
+
+$$
+\frac{1}{6}\cdot\frac{1}{2} = \frac{1}{12},
+$$
+
+és a dir, $\tfrac{6}{12} = \tfrac{1}{2}$. La branca «impar» aporta 9 camins de probabilitat
+
+$$
+\frac{1}{6}\cdot\frac{1}{3} = \frac{1}{18},
+$$
+
+és a dir, $\tfrac{9}{18} = \tfrac{1}{2}$. Total: $1$ $\checkmark$.
+
+**Comentari final.** Els 15 successos elementals **no** són equiprobables: sis valen $\tfrac{1}{12}$ i nou valen $\tfrac{1}{18}$. Si algú comptés «casos favorables partit per casos possibles» diria que $P(\text{cara}) = \tfrac{3}{15} = 0{,}2$, i estaria **mal**: la resposta és $0{,}25$. Aquest és l'error més greu que es pot cometre en tot el tema.
+
+::: {.callout-important}
+## Quan les branques deixen de ser uniformes, l'arbre és obligatori
+
+La taula de doble entrada i la combinatòria directa es tornen **inútils**, i l'arbre passa de ser còmode a ser imprescindible. Aquest és exactament el tipus d'estructura sobre la qual es munten els teoremes de la **probabilitat total** i de **Bayes**, que estudiaran en el tema següent.
+:::
+
+### Exemple resolt: moneda que es rellança {.unnumbered}
+
+Es llança una moneda. Si surt cara, es llança un dau; si surt creu, es llança la moneda una altra vegada. Descriu $E$, calcula $|E|$ i comprova que les probabilitats sumen 1.
+
+Pas 1. Espai mostral per blocs:
+
+$$
+E = \{C1, C2, C3, C4, C5, C6, XC, XX\} \Rightarrow |E| = 6 + 2 = 8
+$$
+
+Pas 2. Probabilitats de cada bloc. Sis camins de
+
+$$
+\frac{1}{2}\cdot\frac{1}{6} = \frac{1}{12}
+$$
+
+i dos camins de
+
+$$
+\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4} .
+$$
+
+Pas 3. Suma:
+
+$$
+\frac{6}{12} + \frac{2}{4} = \frac{1}{2} + \frac{1}{2} = 1 \ \checkmark
+$$
+
+**Comentari final.** Arbre no uniforme i successos elementals no equiprobables: $XC$ és tres vegades més probable que $C3$, encara que els dos siguin «un resultat» de l'experiment. Pregunta per a pensar: quin és el resultat més probable d'aquest experiment? És $XC$ o $XX$, empatats a $\tfrac14$, i no cap dels que porten donat.
+
+### Exemple resolt: l'examen amb segona oportunitat {.unnumbered}
+
+Un alumne aprova l'examen de juny amb probabilitat $0{,}6$. Si ho aprova, ja no fa res més. Si ho suspèn, va a la recuperació, que aprova amb probabilitat $0{,}5$. Quina és la probabilitat que acabi aprovant l'assignatura?
+
+Pas 1. L'estructura és no uniforme: la branca «aprova al juny» **no té segona etapa**, mentre que la branca «suspèn» sí.
+
+Pas 2. Camins favorables a «aprova l'assignatura»:
+
+- Aprova al juny: $0{,}6$.
+- Suspèn al juny i aprova la recuperació: $0{,}4 \cdot 0{,}5 = 0{,}2$.
+
+Pas 3. Sumo els camins (Regla 2), que són incompatibles:
+
+$$
+P(\text{aprova}) = 0{,}6 + 0{,}2 = 0{,}8
+$$
+
+Pas 4. Comprovació: l'únic camí restant és «suspèn les dues», amb $0{,}4 \cdot 0{,}5 = 0{,}2$, i $0{,}8 + 0{,}2 = 1$ $\checkmark$.
+
+**Comentari final.** Aquí hi ha un camí **longitud 1** i dos camins de **longitud 2**. L'arbre no té per què ser simètric ni tenir totes les fulles a la mateixa profunditat; l'única cosa que ha de complir és que cada node sumi 1 i que les fulles sumin 1 en total.
+
+### Applet · Quan el producte cartesià falla {.unnumbered}
+
+::: {#panel-arbol-no-uniforme .applet-panel data-applet-est4="arbolNoUniforme"}
+:::
+
+Compara en l'applet el cardinal obtingut per blocs amb el qual donaria la fórmula del producte, i mira la llista de probabilitats dels successos elementals: veuràs que hi ha dos valors diferents, i per això Laplace no es pot aplicar al conjunt.
+
+## Pensament crític: la paradoxa de Fermat i Roberval
+
+Aquest episodi històric és el millor material de discussió del tema. Léelo, decideix la teva resposta i només després obre la solució.
+
+**El problema.** Dos jugadors, $A$ i $B$, juguen a cara o creu amb una moneda equilibrada. El joc consisteix a llançar dues vegades. $A$ guanya si en alguna tirada surt cara; $B$ guanya si després de les dues tirades no ha sortit cap cara. Quina és la probabilitat que guanyi $A$?
+
+**Solució de Fermat.** S'està representant la cara per $1$ i creu per $0$:
+
+$$
+E_F = \{11, 10, 01, 00\}; \qquad |E_F| = 2^2 = 4
+$$
+
+$A$ gana en els tres primers casos, i els quatre casos són simètrics, després
+
+$$
+P(A) = \frac{3}{4}; \qquad P(B) = \frac{1}{4} .
+$$
+
+**Objecció de Roberval.** «En els casos $10$ i $11$ no calia llançar la segona moneda: $A$ ja havia guanyat». Els seus casos possibles són llavors
+
+$$
+E_R = \{1, 01, 00\}; \qquad |E_R| = 3
+$$
+
+i conclou
+
+$$
+P(A) = \frac{2}{3}; \qquad P(B) = \frac{1}{3},
+$$
+
+diferent del resultat de Fermat. Qui té raó?
+
+::: {.callout-tip collapse="true"}
+## Resolució en dos nivells
+
+**Nivell 1. Cal definir l'experiment.** Si el joc consisteix a llançar dues vegades **passeu el que passeu**, l'experiment és el de Fermat. Si el joc **s'atura** quan $A$ guanya, els llançaments ja no són plenament independents: la realització del segon depèn del resultat del primer, i la descripció de Roberval és la correcta com **llista de resultats**.
+
+**Nivell 2. Tot i així, Roberval calcula malament.** El seu espai mostral descriu bé el seu joc, però els seus tres resultats **no són equiprobables**. Dibuixa l'arbre ponderat i es veu a l'instant:
+
+$$
+P(1) = 0{,}5, \qquad P(01) = 0{,}25, \qquad P(00) = 0{,}25
+$$
+
+$$
+P(A) = 0{,}5 + 0{,}25 = 0{,}75 = \frac{3}{4}
+$$
+
+La resposta correcta és $\tfrac{3}{4}$ **en les dues versions del joc**. El $\tfrac{2}{3}$ surt de comptar casos com si fossin equiprobables quan no ho són.
+:::
+
+::: {.callout-important}
+## Moraleja doble
+
+1. **Defineix l'experiment sense ambigüitat.** Abans de comptar, decideix exactament què es fa i quan es para.
+2. **No podes branques de l'arbre**, encara que el joc ja estigui decidit: en podar-les destrueixen l'equiprobabilitat. Un full que correspon a un camí curt «pesa» més que un full d'un camí llarg.
+
+Això enllaça directament amb l'error de D'Alembert de l'apartat 4.2 i amb el dau de quinielas d'espai mostral $E = \{1, X, 2\}$, els tres resultats del qual tampoc són equiprobables encara que siguin tres.
+:::
+
+Quatre preguntes per al debat:
+
+1. Si en lloc de dos llançaments el joc fora de tres, quina seria $P(A)$? Pensa pel complementari.
+2. Canvia la resposta si la moneda està trucada amb $P(\text{cara}) = 0{,}3$? Calcúl·lo pel complementari i compara.
+3. Se t'ocorre un joc real en el qual la gent confongui «nombre de resultats possibles» amb «probabilitats iguals»?
+4. Per què el complementari és aquí tan còmode? Perquè «cap cara» és un únic camí, mentre que «alguna cara» són varis.
+
+::: {.callout-tip collapse="true"}
+## Respostes raonades a les quatre
+
+**1.** «Cap cara en tres tirades» és $0{,}5^3 = 0{,}125$, després $P(A) = 1 - 0{,}125 = 0{,}875$.
+
+**2.** «Cap cara en dues tirades» passa a valer $0{,}7^2 = 0{,}49$, després $P(A) = 0{,}51$. L'estructura de l'arbre és la mateixa; només canvien els pesos.
+
+**3.** El cas més comú és la quiniela: molta gent assumeix que $1$, $X$ i $2$ són igual de probables perquè són tres símbols. També les loteries amb «nombres bonics», o creure que en dos fills «un de cada» és tan probable com «els dos nens» (no ho és: $\tfrac12$ enfront de $\tfrac14$).
+
+**4.** Perquè «almenys un» sempre té un contrari d'un sol camí: «cap». És la tècnica que usaràs en gairebé tots els problemes de «almenys».
+:::
+
+### Applet · La paradoxa de Fermat i Roberval {.unnumbered}
+
+::: {#panel-fermat-roberval .applet-panel data-applet-est4="fermatRoberval"}
+:::
+
+Alterna entre l'arbre complet i l'arbre podat i observa que el full podat conserva el seu pes $0{,}5$: la poda canvia el dibuix, però no pot canviar la probabilitat.
+
+## Activitats proposades amb solució
+
+Intenta cada activitat abans d'obrir la solució. Dibuixa sempre l'arbre, encara que l'enunciat no ho demani, i comprova la Regla 3 abans de calcular.
+
+**1.** S'extreuen dues boles d'una urna amb 3 vermelles i 5 negres, **sense devolució**. Construeix l'arbre ponderat, comprova que suma 1 i calcula la probabilitat que siguin de diferent color.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Primera etapa: $P(R) = \tfrac{3}{8}$, $P(N) = \tfrac{5}{8}$. Segona etapa, sobre 7 boles:
+
+$$
+P(RN) = \frac{3}{8}\cdot\frac{5}{7} = \frac{15}{56}, \qquad P(NR) = \frac{5}{8}\cdot\frac{3}{7} = \frac{15}{56}
+$$
+
+$$
+P(RR) = \frac{3}{8}\cdot\frac{2}{7} = \frac{6}{56}, \qquad P(NN) = \frac{5}{8}\cdot\frac{4}{7} = \frac{20}{56}
+$$
+
+Suma: $\dfrac{15+15+6+20}{56} = \dfrac{56}{56} = 1$ $\checkmark$.
+
+Distint color:
+
+$$
+\frac{15}{56} + \frac{15}{56} = \frac{30}{56} = \frac{15}{28} \approx 0{,}536 .
+$$
+:::
+
+**2.** Repeteix l'activitat anterior **amb retorn** i compara els resultats.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Ara les dues etapes són idèntiques, amb denominador 8:
+
+$$
+P(RR) = \frac{9}{64}, \qquad P(RN) = P(NR) = \frac{15}{64}, \qquad P(NN) = \frac{25}{64}
+$$
+
+Suma: $\tfrac{9+15+15+25}{64} = 1$ $\checkmark$. Distint color:
+
+$$
+\frac{30}{64} = 0{,}469 .
+$$
+
+Menor que abans ($0{,}536$): **sense devolució és més fàcil obtenir colors diferents**, perquè la primera extracció «gasta» una bola del color que ha sortit i deixa l'altre color relativament més abundant.
+:::
+
+**3.** D'una baralla espanyola de 40 cartes s'extreuen dues cartes. Calcula la probabilitat que la primera sigui un as i la segona sigui d'or si: **a)** s'extreuen les dues sense reemplaçament; **b)** es reemplaça la primera abans d'extreure la segona.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+**b)** És el cas fàcil, per independència. Hi ha 4 asos i 10 ors:
+
+$$
+P = \frac{4}{40}\cdot\frac{10}{40} = 0{,}1 \cdot 0{,}25 = 0{,}025
+$$
+
+**a)** Cal separar en dos camins, perquè l'as pot ser o no d'ors:
+
+$$
+P = \underbrace{\frac{1}{40}\cdot\frac{9}{39}}_{\text{l'as era d'ors}} + \underbrace{\frac{3}{40}\cdot\frac{10}{39}}_{\text{l'as no era d'ors}} = \frac{9 + 30}{1560} = \frac{39}{1560} = 0{,}025
+$$
+
+Curiosament **coincideixen**. L'explicació completa està just sota aquesta activitat.
+:::
+
+### Per què coincideixen els dos resultats de l'activitat 3 {.unnumbered}
+
+Val la pena detenir-se aquí, perquè el resultat sorprèn i l'explicació és preciosa.
+
+**L'explicació intuïtiva: tot està en la mitjana.** En treure un as, la probabilitat que la segona sigui d'or no és $\tfrac{10}{39}$ sempre: és $\tfrac{9}{39}$ una quarta part de les vegades (quan l'as era d'ors) i $\tfrac{10}{39}$ les tres quartes parts restants. I aquesta mitjana ponderada val exactament el mateix que la proporció original:
+
+$$
+\frac{1}{4}\cdot\frac{9}{39} + \frac{3}{4}\cdot\frac{10}{39} = \frac{9+30}{156} = \frac{39}{156} = \frac{1}{4}
+$$
+
+És a dir, **saber que la primera carta va ser un as no aporta cap informació sobre el pal de la segona**. La pèrdua d'un or ocorre amb probabilitat $\tfrac14$, que és precisament la proporció d'or a la baralla, així que l'efecte es cancel·la.
+
+**L'explicació aritmètica elegant.** Fixa't en els números sense simplificar:
+
+$$
+\frac{39}{1560}, \qquad \text{amb } 1560 = 40 \cdot 39 .
+$$
+
+El $39$ del numerador cancel·la el $39$ del denominador:
+
+$$
+\frac{39}{40 \cdot 39} = \frac{1}{40} = 0{,}025,
+$$
+
+que és exactament el mateix que
+
+$$
+\frac{4 \cdot 10}{40^2} = \frac{40}{1600} = \frac{1}{40} .
+$$
+
+El numerador sense reemplaçament és $1\cdot 9 + 3 \cdot 10 = 39 = 4\cdot 10 - 1$, és a dir, el numerador amb reemplaçament **menys un**, i el denominador és el de reemplaçament reduït en el mateix factor proporcional. Els dos s'encongeixen alhora.
+
+**La condició general.** Siguin $A$ i $B$ dues propietats d'una carta en una baralla de $n$ cartes. Extrem dos sense reemplaçament i volem que la primera compleixi $A$ i la segona compleixi $B$. Separant segons si la primera carta complia també $B$:
+
+$$
+P_{\text{sense}} = \frac{|A \cap B|\cdot(|B|-1) + (|A| - |A\cap B|)\cdot|B|}{n(n-1)} = \frac{|A|\cdot|B| - |A \cap B|}{n(n-1)}
+$$
+
+Mentre que amb reemplaçament:
+
+$$
+P_{\text{amb}} = \frac{|A|\cdot|B|}{n^2}
+$$
+
+Igualant ambdues expressions i simplificant s'arriba a la condició exacta:
+
+$$
+P_{\text{sense}} = P_{\text{amb}} \iff n\cdot|A\cap B| = |A|\cdot|B| \iff \frac{|A\cap B|}{n} = \frac{|A|}{n}\cdot\frac{|B|}{n}
+$$
+
+I aquesta última igualtat és, literalment, la definició que $A$ i $B$ siguin **independents** en una sola extracció.
+
+::: {.callout-note}
+## Conclusió
+
+Els dos resultats coincideixen **si i només si** les dues propietats són independents dins d'una única carta. En el nostre cas, «ser as» i «ser d'ors» ho són, perquè la baralla és una quadrícula perfecta de 4 pals per 10 números:
+
+$$
+\frac{1}{40} = \frac{4}{40}\cdot\frac{10}{40} \ \checkmark
+$$
+
+Si la baralla tingués, per exemple, dos asos d'ors, la coincidència es trencaria.
+:::
+
+**4.** Es disposa de dues urnes: $U_1$ amb 2 blanques i 12 negres, i $U_2$ amb 3 blanques i 10 negres. Es tria una urna a l'atzar i s'extreu una bola. Dibuixa l'arbre i calcula la probabilitat que sigui negra.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Primera etapa: $P(U_1) = P(U_2) = \tfrac12$. Segona etapa: $U_1$ té 14 boles i $U_2$ té 13.
+
+$$
+P(N) = \frac{1}{2}\cdot\frac{12}{14} + \frac{1}{2}\cdot\frac{10}{13} = \frac{6}{14} + \frac{5}{13} = \frac{39 + 35}{91} = \frac{74}{91} \approx 0{,}813
+$$
+
+Control: $P(B) = \tfrac12\cdot\tfrac{2}{14} + \tfrac12\cdot\tfrac{3}{13} = \tfrac{1}{14} + \tfrac{3}{26} = \tfrac{17}{91}$, i $\tfrac{74}{91} + \tfrac{17}{91} = 1$ $\checkmark$.
+
+Cura amb la temptació de sumar totes les boles de les dues urnes: això donaria $\tfrac{22}{27} \approx 0{,}815$, un valor semblant però **incorrecte**, perquè les urnes no tenen el mateix nombre de boles i la moneda les tria amb el mateix pes.
+:::
+
+**5.** Un calaix té 4 mitjons negres i 6 blaus. Saques dues a fosques. Quina és la probabilitat de formar una parella del mateix color?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Sense devolució, evidentment:
+
+$$
+P = \frac{4}{10}\cdot\frac{3}{9} + \frac{6}{10}\cdot\frac{5}{9} = \frac{12 + 30}{90} = \frac{42}{90} \approx 0{,}467
+$$
+
+**Menys de la meitat de les vegades.** És un resultat que sorprèn i que convida a discutir: quants mitjons caldria treure per **garantir** una parella? Tres, perquè amb només dos colors el tercer mitjà repeteix algun per força. I observa la diferència entre «garantir» (certesa, no hi ha atzar) i «probabilitat», que és del que va aquest tema.
+:::
+
+**6.** Es llança una moneda. Si surt cara, es llança un dau; si surt creu, es llança la moneda una altra vegada. Descriu $E$, calcula $|E|$ i comprova que les probabilitats sumen 1.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+E = \{C1, C2, C3, C4, C5, C6, XC, XX\}, \qquad |E| = 6 + 2 = 8
+$$
+
+Sis camins de $\tfrac12\cdot\tfrac16 = \tfrac{1}{12}$ i dos camins de $\tfrac12\cdot\tfrac12 = \tfrac14$:
+
+$$
+\frac{6}{12} + \frac{2}{4} = 1 \ \checkmark
+$$
+
+Arbre no uniforme i esdeveniments elementals **no** equiprobables.
+:::
+
+**7.** En una fàbrica, la màquina $M_1$ produeix el 60% de les peces i la $M_2$ el 40%. El 3% de les peces de $M_1$ són defectuoses i el 5% de les de $M_2$ també. Es tria una peça a l'atzar. Quina és la probabilitat que sigui defectuosa?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+P(D) = 0{,}6 \cdot 0{,}03 + 0{,}4 \cdot 0{,}05 = 0{,}018 + 0{,}020 = 0{,}038
+$$
+
+És a dir, el $3{,}8\ \%$. Comprovació: $P(\overline{D}) = 0{,}6\cdot0{,}97 + 0{,}4\cdot0{,}95 = 0{,}582 + 0{,}380 = 0{,}962$, i $0{,}038 + 0{,}962 = 1$ $\checkmark$.
+
+I observa que $0{,}038$ està entre $0{,}03$ i $0{,}05$, més a prop de $0{,}03$ perquè $M_1$ pesa més. Aquest control mental et salvarà d'errors d'embalum.
+:::
+
+**8.** Es llancen tres monedes. Calcula la probabilitat d'obtenir almenys una cara i la d'obtenir exactament dues cares.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Aquí els $2^3 = 8$ camins **sí** són equiprobables, amb probabilitat $\tfrac18$ cadascun.
+
+«Almenys una cara», pel complementari:
+
+$$
+P = 1 - P(XXX) = 1 - \frac{1}{8} = \frac{7}{8} = 0{,}875
+$$
+
+«Exactament dues cares»: els camins $CCX$, $CXC$ i $XCC$, després
+
+$$
+P = \frac{3}{8} = 0{,}375 .
+$$
+
+No confonguis «exactament dos» amb «almenys dos», que a més inclouria $CCC$ i valdria $\tfrac48 = \tfrac12$.
+:::
+
+**9.** Una urna té 5 boles blanques i 3 vermelles. S'extreuen dues sense devolució. Calcula la probabilitat que la segona sigui blanca.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Cal sumar els dos camins que acaben en blanca:
+
+$$
+P(B_2) = \frac{5}{8}\cdot\frac{4}{7} + \frac{3}{8}\cdot\frac{5}{7} = \frac{20 + 15}{56} = \frac{35}{56} = \frac{5}{8}
+$$
+
+Sorpresa: surt $\tfrac58$, **exactament la mateixa probabilitat que en la primera extracció**. No és casualitat. Si no saps res del resultat de la primera bola, la segona té la mateixa probabilitat que la primera; per simetria, qualsevol posició de l'extracció és equivalent. Aquesta és la raó per la qual en un sorteig dóna igual l'ordre en què et toqui triar.
+:::
+
+**10.** Es llança un dau. Si surt 1 o 2, s'extreu una bola d'una urna amb 3 blanques i 1 negra; en qualsevol altre cas, s'extreu d'una urna amb 1 blanca i 4 negres. Calcula $P(\text{blanca})$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Primera etapa: $P(\{1,2\}) = \tfrac26 = \tfrac13$ i $P(\{3,4,5,6\}) = \tfrac46 = \tfrac23$.
+
+$$
+P(\text{blanca}) = \frac{1}{3}\cdot\frac{3}{4} + \frac{2}{3}\cdot\frac{1}{5} = \frac{1}{4} + \frac{2}{15} = \frac{15 + 8}{60} = \frac{23}{60} \approx 0{,}383
+$$
+
+Control: $P(\text{negre}) = \tfrac13\cdot\tfrac14 + \tfrac23\cdot\tfrac45 = \tfrac{1}{12} + \tfrac{8}{15} = \tfrac{5 + 32}{60} = \tfrac{37}{60}$, i $\tfrac{23}{60} + \tfrac{37}{60} = 1$ $\checkmark$.
+
+Fixa't en què les sis cares del dau s'han agrupat en dues branques: agrupar branques equivalents és legítim i simplifica moltíssim el dibuix.
+:::
+
+**11.** Un tirador encerta el blanc amb probabilitat $0{,}7$. Dispara tres vegades de manera independent. Calcula la probabilitat que encerti almenys una vegada i la que encerti exactament una vegada.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Almenys un, pel complementari:
+
+$$
+P = 1 - 0{,}3^3 = 1 - 0{,}027 = 0{,}973
+$$
+
+Exactament un: hi ha tres camins, segons en quin tir encerta, i cadascun val $0{,}7\cdot0{,}3\cdot0{,}3$:
+
+$$
+P = 3 \cdot 0{,}7 \cdot 0{,}09 = 0{,}189
+$$
+
+Observa que l'arbre té $2^3 = 8$ fulles, però **no** són equiprobables: van des de $0{,}7^3 = 0{,}343$ fins a $0{,}3^3 = 0{,}027$. Aquí comptar fulles seria un desastre.
+:::
+
+**12.** S'extreuen dues cartes d'una baralla de 40 sense devolució. Calcula la probabilitat que almenys una sigui d'ors.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Pel complementari, «cap d'ors» significa les dues dels altres tres pals (30 cartes):
+
+$$
+P(\text{cap ors}) = \frac{30}{40}\cdot\frac{29}{39} = \frac{870}{1560} \approx 0{,}5577
+$$
+
+$$
+P(\text{almenys una ors}) = 1 - 0{,}5577 = 0{,}4423
+$$
+
+Si ho haguessin fet per camins favorables haurias de sumar tres camins ($OO$, $O\overline{O}$, $\overline{O}O$); el complementari és un únic camí. Regla pràctica: **com a «almenys», pensa en el contrari**.
+:::
+
+### Applet · Entrenador d'arbres i successos {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-est4="entrenador"}
+:::
+
+L'entrenador et proposa enunciats nous, et demana les probabilitats de les branques i corregeix les teves respostes al vol. Traballar-ho fins que la comprovació de la Regla 3 et surti de forma automàtica, sense pensar.
+
+## Pont cap a la probabilitat de Laplace
+
+Ja heu vist com descompondre un experiment en etapes, representar-lo amb un arbre ponderat i calcular la probabilitat de qualsevol esdeveniment **multiplicant** al llarg dels camins i **sumant** entre ells. També saps distingir etapes independents de dependents segons hi hagi o no reemplaçament.
+
+Hi ha, però, una peça que hem usat **sense justificar**: d'on surten els nombres que escrivim en les branques. Quan diem que la probabilitat de treure blanca és $\tfrac{2}{4}$, estem aplicant implícitament una regla que encara no hem enunciat.
+
+En l'apartat següent, «Definició de probabilitat de Laplace», la formalitzem per fi:
+
+$$
+P(A) = \frac{\text{n.º de casos favorables a } A}{\text{n.º de casos possibles}}
+$$
+
+amb la condició que **els successos elementals siguin equiprobables**.
+
+::: {.callout-important}
+## La idea que tanca l'apartat
+
+Entenderàs llavors per què l'arbre ponderat segueix funcionant fins i tot quan aquesta condició **falla** en l'experiment global: perquè la regla de Laplace s'aplica **rama a branca**, allà on sí que es compleix, i l'arbre s'encarrega de combinar els resultats amb la multiplicació i la suma. Aquesta és la raó profunda que l'arbre sigui l'eina més potent del tema.
+:::
+
+## Repàs ràpid
+
+- Si la segona etapa **canvia de natura** segons el que s'ha passat en la primera, no hi ha producte cartesià i $|E|$ s'obté **sumant per blocs**.
+- En un arbre no uniforme els successos elementals **no són equiprobables**: comptar casos favorables partit per casos possibles dóna resultats falsos.
+- L'arbre pot tenir fulles a diferent profunditat; l'única cosa obligatòria és que cada node sumi 1 i que totes les fulles sumin 1.
+- La paradoxa de Fermat i Roberval ensenya dues coses: **defineix l'experiment** i **no podes branques**, perquè la poda destrueix l'equiprobabilitat.
+- «Almenys un» es calcula gairebé sempre pel **complementari**.
+- Sense devolució, dos elements iguals són menys probables i dos diferents més probables que amb devolució; les dues versions coincideixen només quan les propietats implicades són independents.
+- Un control mental que mai falla: una mitjana ponderada de proporcions ha de quedar **entre** la major i la menor d'elles.
+
+Amb això acaba la part 1 del tema. El següent apartat formalitza la regla de Laplace i a partir d'aquí construirem l'axiomàtica de la probabilitat.

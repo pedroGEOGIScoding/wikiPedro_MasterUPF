@@ -1,0 +1,618 @@
+---
+title: "Tema 4.9 Resolució pel mètode de Gauss"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Sistemes d'equacions i inequacions"
+filename: 09-metodo-gauss
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Sistemes equivalents i operacions elementals per files amb la notació F_i → F_i − kF_j, algoritme complet del mètode de Gauss per a sistemes 3×3, elecció del pivot i de l'ordre de les equacions, esglaonament i substitució cap enrere, exemples resolts dels tres tipus de sistema, aparició de files nul·les i de files incompatibles, forma escalonada i pivots, variant de Gaus-Jordan i simplificació."
+categories: [sistemes d'equacions, 1 Batx, matemàtiques CCSS, mètode de Gauss, sistemes escalonats, operacions elementals, pivots]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Per què cal un mètode, i no només enginy
+
+Un sistema $3\times3$ es pot resoldre aïllant i substituint, com vesteix en l'apartat anterior. El problema és que aquest camí depèn de la teva habilitat per triar bé: quina incògnita aïlles, en quina equació, en quin ordre. Amb sort surten nombres sencers; amb mala sort, fraccions que es van complicant fins que un signe perdut arruïna mitja pàgina.
+
+A més, la substitució no respon amb claredat a la pregunta més important: ** Quantes solucions té?** Quan apareix una mica rar a mig camí —una identitat, una contradicció— cal parar-se a interpretar-la, i no sempre resulta evident.
+
+El **mètode de Gauss** resol les dues coses alhora. És un **algoritme**: una seqüència fixa de passos que, aplicada sense pensar, sempre arriba al final. I el seu resultat és un sistema escalonat l'última fila del qual diu, d'un cop d'ull, si el sistema té una solució, infinites o cap. Funciona amb tres incògnites i amb trenta, i és exactament el que fa un ordinador quan li demanen resoldre un sistema lineal.
+
+::: {.callout-note}
+## La idea en una frase
+
+El mètode de Gauss consisteix a transformar el sistema, mitjançant operacions que **no canvien les seves solucions**, en un altre **equivalent** i **escalonat**, en el qual cada equació té almenys una incògnita menys que l'anterior; aquest sistema es resol de baix a dalt per substitució cap enrere.
+:::
+
+És una generalització del mètode de reducció que ja coneixes: allà sumaves o restaves equacions per eliminar una incògnita; aquí fas el mateix, però de forma ordenada i sistemàtica, eliminant primer $x$ de totes les equacions excepte la primera, i després $y$ de totes excepte les dues primeres.
+
+## Sistemes equivalents i transformacions permeses
+
+::: {.callout-note}
+## Sistemes equivalents
+
+Dos sistemes són **equivalents** quan tenen **exactament les mateixes solucions**. No cal que tinguin les mateixes equacions, ni tan sols el mateix nombre d'equacions: l'única cosa que importa és el conjunt solució.
+:::
+
+Tot el mètode es recolza en què existeixen transformacions que converteixen un sistema en un altre equivalent. Són tres, i convé entendre per què cadascuna és lícita.
+
+::: {.callout-important}
+## Operacions elementals per files
+
+Sigui un sistema les equacions del qual (o **files**) anomenem $F_1$, $F_2$, $F_3$.
+
+1. **Intercanvia dues files**: $F_i \leftrightarrow F_j$. L'ordre en què escriu les condicions d'un problema no canvia el problema.
+2. **Multiplica una fila per un nombre no nul**: $F_i \to k\,F_i$ amb $k \neq 0$. Multiplicar els dos membres d'una igualtat pel mateix nombre no altera quins valors la compleixen; s'exigeix $k\neq0$ perquè en multiplicar per zero es perdria tota la informació d'aquesta equació.
+3. **Sumar a una fila un múltiple d'una altra **: $F_i \to F_i + k\,F_j$, amb $i \neq j$. Si una terna compleix $F_i$ i compleix $F_j$, també compleix qualsevol combinació d'ambdues; i com $F_j$ es conserva intacta, el pas es pot desfer restant el mateix. Per això l'operació és reversible i no guanya ni perd solucions.
+:::
+
+La tercera és l'operació de treball del mètode, i la seva forma més usada és
+$$
+F_i \to F_i - k\,F_j ,
+$$
+on $k$ es tria justament perquè s'anul·li un coeficient de $F_i$.
+
+::: {.callout-caution}
+## Dues transformacions prohibides
+
+- **Multiplicar una fila per zero.** $F_2 \to 0\cdot F_2$ converteix l'equació en $0=0$ i suprimeix informació: el sistema resultant pot tenir més solucions que l'original.
+- **Substituir dues files alhora per combinacions seves**, del tipus $F_1 \to F_1+F_2$ i $F_2 \to F_1 - F_2$ fetes **simultànicament** amb les files ja modificades. Si mescles les dues equacions i perden les originals, pots acabar amb un sistema que no és equivalent. La regla d'or és: **en cada pas es modifica una sola fila, i la fila que s'usa com a auxiliar es deixa intacta**.
+:::
+
+::: {.callout-note}
+## Com s'escriu cada pas
+
+La notació és obligatòria en qualsevol examen, perquè és el que permet a qui llegeix (i a tu mateix, en revisar) seguir el raonament:
+
+- $F_1 \leftrightarrow F_2$: s'intercanvien la primera i la segona equacions.
+- $F_2 \to F_2 - 2F_1$: la nova segona equació és l'antiga segona menys el doble de la primera.
+- $F_3 \to 3F_3 + 2F_2$: la nova tercera és el triple de l'antiga tercera més el doble de la segona.
+
+Escriu l'operació **al costat de la fila que canvia**, mai al costat de la qual s'utilitza com a auxiliar.
+:::
+
+## L'algorisme, pas a pas
+
+::: {.callout-note}
+## Mètode de Gauss per a un sistema $3\times3$
+
+**Pas 0. Preparar.** Escriu les tres equacions amb les incògnites **en el mateix ordre i alineades en columnes**, i els termes independents sols en el segon membre. Si falta una incògnita, deixa el buit: el seu coeficient és $0$.
+
+**Pas 1. Trieu la primera equació.** Col·loca a dalt una equació el coeficient de $x$ sigui $1$ o $-1$, o almenys un divisor dels altres coeficients d'aquesta columna. Aquest coeficient és el **primer pivot**. Si cal, utilitzeu $F_1 \leftrightarrow F_2$ o $F_1 \leftrightarrow F_3$.
+
+**Pas 2. Fa zeros a la primera columna.** Amb $F_2 \to F_2 - k_2F_1$ i $F_3 \to F_3 - k_3F_1$, triant $k_2$ i $k_3$ perquè desaparegui la $x$ de la segona i la tercera equacions.
+
+**Pas 3. Fa un zero a la segona columna.** Treballant només amb les files segona i tercera, aplica $F_3 \to F_3 - k\,F_2$ per a eliminar la $y$ de la tercera equació. **No torneu a tocar la primera fila**: si ho feu, reapareixerà la $x$ que tant us va costar eliminar.
+
+**Pas 4. Llegeix l'última fila i conclou.** Ja tens un sistema escalonat. Si el coeficient $z$ no és nul, desplaceu $z$ i pujant cap enrere. Si la fila és $0=0$ o $0=d$ amb $d \neq 0$, interpreta el cas com s'explica més avall.
+
+**Pas 5. Comprova.** Substitueix la solució en el **sistema original**, no en l'escalonat.
+:::
+
+::: {.callout-tip}
+## Simplifica sempre que puguis
+
+Si en algun moment una equació queda amb tots els coeficients múltiples d'un mateix nombre, divideix-la: $F_2 \to \dfrac{1}{2}F_2$ converteix $-4y+6z=10$ en $-2y+3z=5$ i estalvia comptes en tot el que segueix. De la mateixa manera, si una equació té denominadors, multiplícala pel mínim comú múltiple abans de començar. Treballar amb nombres petits no és una qüestió d'elegància: és la millor prevenció contra els errors.
+:::
+
+## Exemple complet 1: sistema compatible determinat
+
+**Exemple 1.** Torna per Gauss
+$$
+\left\{
+\begin{array}{rcrcrcr}
+2x & + & y & - & 2z & = & 7 \\
+x & + & y & + & z & = & 0 \\
+3x & + & 2y & + & 2z & = & 1
+\end{array}
+\right.
+$$
+
+**Pas 1.** La segona equació té coeficient $1$ a $x$: la subo al primer lloc amb $F_1 \leftrightarrow F_2$.
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 0 \\
+2x & + & y & - & 2z & = & 7 \\
+3x & + & 2y & + & 2z & = & 1
+\end{array}
+\right.
+$$
+
+**Pas 2.** Elimino la $x$ de les files segona i tercera:
+$$
+F_2 \to F_2 - 2F_1, \qquad F_3 \to F_3 - 3F_1 .
+$$
+Per a $F_2$: $(2-2)x + (1-2)y + (-2-2)z = 7 - 0$, és a dir, $-y - 4z = 7$.
+Per a $F_3$: $(3-3)x + (2-3)y + (2-3)z = 1 - 0$, és a dir, $-y - z = 1$.
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 0 \\
+ & - & y & - & 4z & = & 7 \\
+ & - & y & - & z & = & 1
+\end{array}
+\right.
+$$
+
+**Pas 3.** Elimino la $y$ de la tercera amb $F_3 \to F_3 - F_2$:
+$$
+(-1+1)y + (-1+4)z = 1 - 7 \;\Longrightarrow\; 3z = -6 .
+$$
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 0 \\
+ & - & y & - & 4z & = & 7 \\
+ &  &  &  & 3z & = & -6
+\end{array}
+\right.
+$$
+
+**Pas 4. Substitució cap enrere.**
+$$
+3z = -6 \Rightarrow z = -2; \qquad -y - 4(-2) = 7 \Rightarrow -y + 8 = 7 \Rightarrow y = 1; \qquad x + 1 + (-2) = 0 \Rightarrow x = 1 .
+$$
+
+**Pas 5. Comprovació en el sistema original.**
+$$
+2\cdot1 + 1 - 2\cdot(-2) = 2+1+4 = 7; \qquad 1+1-2 = 0; \qquad 3\cdot1 + 2\cdot1 + 2\cdot(-2) = 3+2-4 = 1 .
+$$
+Tot quadra. La solució és $(1, 1, -2)$ i el sistema és **compatible determinat**: els tres plans es tallen en aquest únic punt.
+
+**Exemple 2 (quan el pivot no divideix).** Ressol
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 4y & + & 3z & = & -1 \\
+2x & - & 3y & - & 2z & = & 1 \\
+-x & + & 2y & + & 4z & = & 2
+\end{array}
+\right.
+$$
+
+La primera equació ja té pivot $1$, així que es pot començar directament. Amb $F_2 \to F_2 - 2F_1$ i $F_3 \to F_3 + F_1$:
+
+- $F_2$: $(2-2)x + (-3-8)y + (-2-6)z = 1 - (-2)$, és a dir, $-11y - 8z = 3$.
+- $F_3$: $(-1+1)x + (2+4)y + (4+3)z = 2 + (-1)$, és a dir, $6y + 7z = 1$.
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 4y & + & 3z & = & -1 \\
+ & - & 11y & - & 8z & = & 3 \\
+ &  & 6y & + & 7z & = & 1
+\end{array}
+\right.
+$$
+
+Ara s'ha d'eliminar la $y$ de la tercera fila, però $-11$ no divideix a $6$ ni al revés. En lloc d'introduir fraccions, es fa com en el mètode de reducció: es multiplica cada fila pel necessari perquè els coeficients de $y$ siguin oposats. Amb $F_3 \to 11F_3 + 6F_2$:
+$$
+11\cdot 6y + 6\cdot(-11y) = 0; \qquad 11\cdot7z + 6\cdot(-8z) = 77z - 48z = 29z; \qquad 11\cdot1 + 6\cdot3 = 11 + 18 = 29 .
+$$
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 4y & + & 3z & = & -1 \\
+ & - & 11y & - & 8z & = & 3 \\
+ &  &  &  & 29z & = & 29
+\end{array}
+\right.
+$$
+
+Substitució cap enrere: $z = 1$; després $-11y - 8 = 3 \Rightarrow -11y = 11 \Rightarrow y = -1$; i finalment $x + 4(-1) + 3 = -1 \Rightarrow x - 1 = -1 \Rightarrow x = 0$.
+
+Solució: $(0,-1,1)$. Comprovació en el sistema original: $0 - 4 + 3 = -1$; $0 + 3 - 2 = 1$; $0 - 2 + 4 = 2$. Correcte.
+
+::: {.callout-tip}
+## Multiplica una fila també està permès
+
+En el pas $F_3 \to 11F_3 + 6F_2$ s'ha multiplicat la fila que canvia per $11$. És una combinació de dues operacions elementals (multiplicar per $11\neq0$ i sumar un múltiple d'una altra fila), així que és perfectament lícita i evita treballar amb fraccions des del principi. El que **no** podeu fer és multiplicar per $11$ la fila auxiliar $F_2$ i deixar-la modificada.
+:::
+
+### Applet · Mètode de Gauss pas a pas {.unnumbered}
+
+Introdueix el sistema (una equació per línia, amb el format `2x+y-2z=7`; s'admeten fraccions com `3/4`, decimals amb coma i equacions amb incògnites absents) i tria el mode de treball. A **mode automàtic** l'applet executa l'esglaonament complet i mostra la matriu ampliada després de cada pas juntament amb l'operació emprada, escrita en la notació $F_i \to F_i - kF_j$. A **mode manual** ets tu qui decideix en cada moment quina operació aplicar —intercanviar dues files, multiplicar una fila per un nombre o sumar-li un múltiple d'una altra— i l'applet l'executa i t'avisa si l'operació no és vàlida o si no acosta a l'objectiu.
+
+::: {#panel-gauss .applet-panel data-applet-sys="gauss"}
+:::
+
+Comença en mode automàtic amb un sistema senzill per veure el guió complet, i passa després a la manera manual: és aquí on s'aprèn de veritat, perquè has de decidir quin coeficient vols anul·lar i calcular tu el multiplicador $k$. Un bon exercici consisteix a intentar esglaonar un sistema en el mínim nombre d'operacions possible.
+
+## Files nul·les i files incompatibles
+
+En esglaonar no sempre s'arriba a una tercera equació del tipus $C''z = D''$ amb $C''\neq0$. Hi ha dues desenllaços més, i són tan importants com el primer.
+
+::: {.callout-important}
+## Lectura de l'última fila
+
+- **Fila amb pivot**: $C''z = D''$ amb $C''\neq 0$. Hi ha un únic valor de $z$ i, pujant, un únic valor de $y$ i de $x$. El sistema és **compatible determinat**.
+- **Fila nul·la**: $0x + 0y + 0z = 0$, o sigui $0 = 0$. És una igualtat certa però buida: aquesta equació era **conseqüència** de les altres i no aporta informació. Queden dues equacions útils amb tres incògnites, així que el sistema és **compatible indeterminat**, amb infinites solucions.
+- **Fila incompatible**: $0x+0y+0z = d$ amb $d \neq 0$, o sigui $0 = d$. És una igualtat **falsa**: cap terna pot complir-la. El sistema és **incompatible** i no té solució.
+:::
+
+Darrere d'aquesta lectura hi ha una interpretació molt concreta. Una fila nul·la significa que una de les equacions de l'enunciat era **redundant**: repetia, potser disfressada, alguna cosa que les altres ja deien. Una fila incompatible significa que les equacions es **contradiuen**: l'enunciat demana quelcom impossible. En un problema real, el primer sol indicar que una dada sobrava i el segon que una dada està mal presa.
+
+::: {.callout-caution}
+## $0=0$ no és un error, i $0=5$ tampoc
+
+Quan apareix $0=0$ molts alumnes creuen que s'han equivocat i tornen enrere a buscar la fallada. No hi ha tal: és un resultat legítim que significa «infinites solucions». I $0=5$ tampoc no és un error de càlcul: és la forma en què el mètode et comunica que el sistema no té solució. L'única cosa que cal fer en ambdós casos és **interpretar** i escriure la conclusió.
+:::
+
+## Exemple complet 2: sistema compatible indeterminat
+
+**Exemple 3.** Ressol
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 2y & + & 3z & = & 4 \\
+-x & + & 3y & - & z & = & -2 \\
+2x & - & y & + & 4z & = & 6
+\end{array}
+\right.
+$$
+
+Amb $F_2 \to F_2 + F_1$ i $F_3 \to F_3 - 2F_1$:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 2y & + & 3z & = & 4 \\
+ &  & 5y & + & 2z & = & 2 \\
+ & - & 5y & - & 2z & = & -2
+\end{array}
+\right.
+$$
+I ara $F_3 \to F_3 + F_2$ dóna $0y + 0z = 0$:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 2y & + & 3z & = & 4 \\
+ &  & 5y & + & 2z & = & 2 \\
+ &  &  &  & 0 & = & 0
+\end{array}
+\right.
+$$
+
+**Fila nul·la: sistema compatible indeterminat.** La tercera equació era la suma de les dues primeres multiplicades convenientment, i per això ha desaparegut. Queden dues equacions amb tres incògnites: cal deixar una incògnita lliure.
+
+**Escriptura de la solució paramètrica.** Es pren com a paràmetre la incògnita que no té pivot, en aquest cas $z$, i s'escriu $z = k$ amb $k \in \mathbb{R}$. De la segona equació:
+$$
+5y = 2 - 2k \;\Longrightarrow\; y = \dfrac{2-2k}{5} .
+$$
+De la primera:
+$$
+x = 4 - 3k - 2\cdot\dfrac{2-2k}{5} = \dfrac{20 - 15k - 4 + 4k}{5} = \dfrac{16 - 11k}{5} .
+$$
+La solució general
+$$
+x = \dfrac{16-11k}{5}, \qquad y = \dfrac{2-2k}{5}, \qquad z = k, \qquad k \in \mathbb{R}.
+$$
+
+**Comprovació amb un valor concret.** Amb $k = 1$: $x = 1$, $y = 0$, $z = 1$. En el sistema original: $1 + 0 + 3 = 4$; $-1 + 0 - 1 = -2$; $2 - 0 + 4 = 6$. Correcte. Amb $k = -2$: $x = \dfrac{38}{5}$, $y = \dfrac{6}{5}$, $z = -2$, que també compleix les tres equacions.
+
+Geomètricament, els tres plans comparteixen una recta: tots els punts d'aquesta recta, i només ells, són solució.
+
+## Exemple complet 3: sistema incompatible
+
+**Exemple 4.** Resol i classifica
+$$
+\left\{
+\begin{array}{rcrcrcr}
+2x & - & 3y & + & z & = & 2 \\
+3x & - & 2y & + & z & = & -4 \\
+-x & - & y &  &  & = & 1
+\end{array}
+\right.
+$$
+
+La tercera equació té coeficient $-1$ a $x$ i a més li falta la $z$: és la candidata ideal per a encapçalar. Aplico $F_1 \leftrightarrow F_3$:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+-x & - & y & + & 0z & = & 1 \\
+3x & - & 2y & + & z & = & -4 \\
+2x & - & 3y & + & z & = & 2
+\end{array}
+\right.
+$$
+Ara $F_2 \to F_2 + 3F_1$ i $F_3 \to F_3 + 2F_1$:
+$$
+F_2: \ (3-3)x + (-2-3)y + z = -4 + 3 \;\Rightarrow\; -5y + z = -1,
+$$
+$$
+F_3: \ (2-2)x + (-3-2)y + z = 2 + 2 \;\Rightarrow\; -5y + z = 4 .
+$$
+$$
+\left\{
+\begin{array}{rcrcrcr}
+-x & - & y & + & 0z & = & 1 \\
+ & - & 5y & + & z & = & -1 \\
+ & - & 5y & + & z & = & 4
+\end{array}
+\right.
+$$
+Finalment, $F_3 \to F_3 - F_2$ deixa $0y + 0z = 4 - (-1) = 5$:
+$$
+0 = 5 .
+$$
+
+**Fila incompatible: el sistema no té solució.** I la lectura és transparent: les dues últimes equacions diuen que la mateixa expressió $-5y+z$ val alhora $-1$ i $4$, la qual cosa és impossible. Geomètricament, els tres plans es tallen dos a dos però no tenen cap punt comú.
+
+::: {.callout-warning}
+## Quan apareix la contradicció, s'acaba
+
+Si a la meitat de l'esglaonament us surt $0 = 5$, no seguiu calculant ni intenteu «aïllar $z$». El sistema és incompatible i la resposta és «no té solució». Escriu aquesta conclusió i, si l'enunciat ho demana, interpreta geomètricament.
+:::
+
+## Forma escalonada i pivots
+
+Val la pena posar nom al que s'obté al final del procés, perquè en l'apartat següent aquest vocabulari serà la base de la discussió.
+
+::: {.callout-note}
+## Pivoti i forma escalonada
+
+En un sistema escalonat, el **pivot** d'una fila és el **primer coeficient no nul** d'aquesta fila, llegint d'esquerra a dreta.
+
+Un sistema està en **forma escalonada** quan:
+
+- les files nul·les, si n'hi ha, estan totes al final;
+- el pivot de cada fila està **estrictament més a la dreta** que el de la fila anterior.
+
+El nombre de pivots coincideix amb el nombre d'equacions **realment independents** del sistema, és a dir, amb la quantitat d'informació no redundant que conté.
+:::
+
+En l'exemple 1, la forma escalonada tenia pivots en $x$, en $y$ i en $z$: tres pivots i tres incògnites, i per això la solució era única. En l'exemple 3 hi havia pivots en $x$ i en $y$, però no en $z$: dos pivots i tres incògnites, i la incògnita sense pivot, $z$, es va convertir en el paràmetre. Aquesta correspondència no és casual:
+
+::: {.callout-important}
+## Incògnites amb pivot i incògnites lliures
+
+En un sistema compatible, cada incògnita **amb pivot** queda determinada; cada incògnita **sense pivot** és **lliure** i es pren com a paràmetre. El nombre de paràmetres és
+$$
+\text{(nombre d'incògnites)} - \text{(nombre de pivots)} ,
+$$
+i es diu **graus de llibertat** del sistema.
+:::
+
+### Applet · Forma escalonada, pivots i files especials {.unnumbered}
+
+Escriu un sistema o una matriu ampliada i l'applet l'escalona marcant en cada pas els **pivots** trobats, comptant quants hi ha i assenyalant de forma destacada les **files nul·les** ($0=0$) i les **files incompatibles** ($0=d$ amb $d\neq0$) que vagin apareixent. Al final indica quantes incògnites tenen pivot, quantes queden lliures i quina conclusió se segueix sobre el nombre de solucions.
+
+::: {#panel-escalonada .applet-panel data-applet-sys="escalonada"}
+:::
+
+Un experiment molt revelador: part d'un sistema amb solució única i modifica **només el terme independent** de la tercera equació. Veràs que el sistema passa a ser incompatible sense que canviï cap pivot. Després, en un sistema indeterminat, feix el mateix: comprovaràs que aquí sí que basta tocar un terme independent per convertir la fila nul·la en fila incompatible. És la diferència entre el que aporten els coeficients i el que aporten els termes independents.
+
+## Una variant: el mètode de Gauss-Jordan
+
+El mètode de Gauss deixa zeros **per sota** dels pivots i acaba amb una substitució cap enrere. Si continueu el procés fent zeros també **per damunt** dels pivots i es divideix cada fila pel seu pivot, s'arriba a un sistema del tipus
+$$
+\left\{
+\begin{array}{rcl}
+x & = & p \\
+y & = & q \\
+z & = & r
+\end{array}
+\right.
+$$
+en el qual la solució es llegeix directament, sense substituir res. Aquesta variant es coneix com **mètode de Gauss-Jordan**.
+
+Quin convé? A mà, per a sistemes $3\times3$, el mètode de Gauss pur sol ser més ràpid: la substitució cap enrere costa molt poc i evita fraccions intermèdies. Gauss-Jordan resulta preferible quan cal resoldre molts sistemes amb els mateixos coeficients o quan es treballa amb un ordinador, on la sistematicitat importa més que el nombre de comptes.
+
+::: {.callout-tip}
+## Un mètode amb dos mil anys d'història
+
+L'eliminació ordenada d'incògnites apareix descrita en un tractat xinès de fa més de dos mil·lennis, on els coeficients es col·locaven amb varetes sobre un tauler en columnes i es restaven columnes entre si exactament com aquí es resten files. A Europa, el procediment es va difondre al començament del segle XIX lligat als càlculs astronòmics i geodèsics, on calia ajustar sistemes grans a partir d'observacions amb error, i d'aquí va prendre el nom amb el qual avui s'estudia.
+
+El cridaner és que l'algorisme no ha canviat: la rutina que resol sistemes lineals dins d'un full de càlcul, d'un programa d'estadística o del motor de recomanacions d'una plataforma digital és, amb optimitzacions tècniques, aquest mateix escalonament. Aprendre-ho a mà amb tres incògnites és aprendre el que després s'executa amb milers.
+:::
+
+## Errors freqüents
+
+1. **No alinear les incògnites en columnes.** Si una equació ve com $3x = 2y - 1$, cal reescriure-la com a $3x - 2y + 0z = -1$ abans de començar. Escalonar amb les columnes desordenades garanteix el desastre.
+2. **Oblidar els coeficients nuls.** A $-x - y = 1$ el coeficient de $z$ és $0$, i aquesta columna existeix. Saltar-la desplaça tots els comptes.
+3. **Aplica l'operació a la fila equivocada.** $F_3 \to F_3 - 2F_1$ modifica $F_3$; $F_1$ queda **igual**. Modificar també l'auxiliar trenca l'equivalència.
+4. **Torna a tocar la primera fila en el tercer pas.** En eliminar la $y$ de la tercera equació només es poden utilitzar les files segona i tercera; si es barreja la primera, reapareix la $x$.
+5. **Errors de signe en restar.** $F_3 \to F_3 - F_2$ resta **tots** els termes, inclòs l'independent i amb el seu signe: $1 - 7 = -6$, no $1 + 7$.
+6. **Multiplica per zero.** $F_2 \to 0\cdot F_2$ està prohibit: no és una transformació vàlida.
+7. **Interpretar $0=0$ com a error.** És una fila nul·la i significa infinites solucions.
+8. **Interpretar $0=d$ com «$z=0$».** No: $0z = 5$ no té solució, no dóna $z=0$. Aquesta confusió converteix un sistema incompatible en una resposta inventada.
+9. **Donar la solució d'un SCI com si fos única.** Cal escriure la solució **paramètrica** completa, amb el paràmetre i el seu recorregut, no un punt solt.
+10. **Comprovar en el sistema escalonat en lloc de l'original.** Si t'has equivocat en esglaonar, el sistema escalonat serà coherent amb si mateix i no detectaràs res. La comprovació només val en les equacions de partida.
+
+## Resum de l'apartat
+
+- Dos sistemes són **equivalents** si tenen les mateixes solucions. El mètode de Gauss produeix sistemes equivalents cada vegada més senzills.
+- Les **operacions elementals per files** són tres: $F_i \leftrightarrow F_j$, $F_i \to k F_i$ amb $k \neq 0$, i $F_i \to F_i + kF_j$ amb $i \neq j$. Només es modifica la fila indicada; l'auxiliar es conserva.
+- Està prohibit multiplicar una fila per $0$ i està prohibit substituir dues files alhora per combinacions mútues.
+- El **algoritme** consisteix a col·locar a dalt una equació amb pivot còmode, fer zeros en la primera columna, fer un zero en la segona columna sense tornar a tocar la primera fila i resoldre per **substitució cap enrere**.
+- Si els multiplicadors surten fraccionaris, es pot usar $F_3 \to a F_3 + b F_2$ amb el mínim comú múltiple, igual que en el mètode de reducció.
+- La **última fila** decideix: pivot no nul $\Rightarrow$ **SCD**; **fila nul·la** $0=0$ $\Rightarrow$ **SCI**; **fila incompatible** $0=d$ amb $d\neq0$ $\Rightarrow$ **SI**.
+- Una fila nul·la indica una equació **redundant**; una fila incompatible indica equacions **contradictòries**.
+- El **pivot** d'una fila és el seu primer coeficient no nul. Les incògnites amb pivot queden determinades; les **incògnites lliures** es prenen com a paràmetres, i el seu nombre són els **graus de llibertat**.
+- En un **SCI** la solució s'escriu a **forma paramètrica**, amb $z = k$ (o la incògnita lliure que correspongui) i les altres en funció de $k$.
+- El **mètode de Gauss-Jordan** prolonga el procés fins a deixar la solució escrita directament, fent zeros també per sobre dels pivots.
+- La comprovació final es fa sempre en el **sistema original**.
+
+## Exercicis proposats
+
+**1 (bàsic).** Escriu quina operació elemental s'ha aplicat en cada cas i di si és vàlida: a) passar de $F_2: 2x+4y=6$ a $F_2: x+2y=3$; b) passar de $F_2: 2x+y=5$ a $F_2: 0=0$ multiplicant per $0$; c) intercanviar $F_1$ i $F_3$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+a) $F_2 \to \dfrac{1}{2}F_2$. **Vàlida**: s'ha multiplicat per $\dfrac{1}{2} \neq 0$.
+
+b) $F_2 \to 0\cdot F_2$. **No vàlida**: Multiplica per zero destrueix l'equació i podeu afegir solucions.
+
+c) $F_1 \leftrightarrow F_3$. **Vàlida**: l'ordre de les equacions és irrellevant.
+:::
+
+**2 (bàsic).** Torna per Gauss $\{x+y+z=2,\ 3x-y=1,\ 5x+7y-3z=3\}$, escrivint cada operació elemental que apliqueu.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Amb $F_2 \to F_2 - 3F_1$ i $F_3 \to F_3 - 5F_1$:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 2 \\
+ & - & 4y & - & 3z & = & -5 \\
+ &  & 2y & - & 8z & = & -7
+\end{array}
+\right.
+$$
+Ara $F_3 \to 2F_3 + F_2$: $4y - 4y = 0$; $-16z - 3z = -19z$; $-14 - 5 = -19$. Queda $-19z = -19$, després $z = 1$.
+
+S'està substituint: $-4y - 3 = -5 \Rightarrow -4y = -2 \Rightarrow y = \dfrac{1}{2}$. I $x = 2 - \dfrac{1}{2} - 1 = \dfrac{1}{2}$.
+
+Solució: $\left(\dfrac{1}{2}, \dfrac{1}{2}, 1\right)$. Comprovació: $\dfrac{1}{2}+\dfrac{1}{2}+1=2$; $\dfrac{3}{2}-\dfrac{1}{2}=1$; $\dfrac{5}{2}+\dfrac{7}{2}-3=3$. Correcte.
+:::
+
+**3 (bàsic).** Classifica sense acabar de resoldre: en esglaonar tres sistemes s'ha arribat a les terceres files $7z = 14$, $0 = 0$ i $0 = -3$. De quin tipus és cadascun?
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$7z = 14$: pivot no nul, **compatible determinat**.
+
+$0 = 0$: fila nul·la, **compatible indeterminat** amb un paràmetre.
+
+$0 = -3$: fila incompatible, **incompatible**, sense solució.
+:::
+
+**4 (mitjà).** Ressol $\{x - y - 4z = -1,\ 2x + y - 3z = 0,\ x + 2y + 3z = 1\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$F_2 \to F_2 - 2F_1$: $3y + 5z = 2$. $F_3 \to F_3 - F_1$: $3y + 7z = 2$.
+
+$F_3 \to F_3 - F_2$: $2z = 0 \Rightarrow z = 0$.
+
+Llavors $3y = 2 \Rightarrow y = \dfrac{2}{3}$, i $x = -1 + y + 4z = -1 + \dfrac{2}{3} = -\dfrac{1}{3}$.
+
+Solució: $\left(-\dfrac{1}{3}, \dfrac{2}{3}, 0\right)$. Comprovació en la tercera equació original: $-\dfrac{1}{3} + \dfrac{4}{3} + 0 = 1$. Correcte.
+:::
+
+**5 (mitjà).** Resol i classifica $\{x + y - z = 1,\ 2x + 3y - z = 4,\ 3x + 4y - 2z = 6\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$F_2 \to F_2 - 2F_1$: $y + z = 2$. $F_3 \to F_3 - 3F_1$: $y + z = 3$.
+
+$F_3 \to F_3 - F_2$: $0 = 1$. **Fila incompatible**.
+
+El sistema és **incompatible**: no té solució. Els plans segon i tercer exigeixen que $y+z$ valgui alhora $2$ i $3$.
+:::
+
+**6 (mitjà).** Torna el sistema homogeni $\{x + y + 2z = 0,\ 2x + 5y - 6z = 0,\ 3x + 4y + z = 0\}$ i vaig donar si teniu solucions diferents de la trivial.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$F_2 \to F_2 - 2F_1$: $3y - 10z = 0$. $F_3 \to F_3 - 3F_1$: $y - 5z = 0$.
+
+Intercanvi $F_2 \leftrightarrow F_3$ per a tenir pivot $1$: la segona fila és $y - 5z = 0$ i la tercera $3y - 10z = 0$. Amb $F_3 \to F_3 - 3F_2$: $5z = 0 \Rightarrow z = 0$.
+
+Llavors $y = 0$ i $x = 0$. La **única** solució és la trivial $(0,0,0)$: el sistema és **compatible determinat**.
+
+Fixa't en què en un sistema homogeni els termes independents són zero i **continguts a zero** després de qualsevol operació elemental: mai no pot aparèixer una fila incompatible.
+:::
+
+**7 (mitjà).** Ressol $\{x + 4y - z = 2,\ 3x - y + z = 1,\ -2x + y - z = 0\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$F_2 \to F_2 - 3F_1$: $-13y + 4z = -5$. $F_3 \to F_3 + 2F_1$: $9y - 3z = 4$.
+
+Els coeficients $9$, $-3$ i $4$ no tenen cap factor comú, de manera que la tercera fila no es pot simplificar; recorre al mínim comú múltiple amb $F_3 \to 13F_3 + 9F_2$: $117y - 117y = 0$; $-39z + 36z = -3z$; $52 - 45 = 7$. Resta $-3z = 7 \Rightarrow z = -\dfrac{7}{3}$.
+
+De la segona: $-13y = -5 - 4z = -5 + \dfrac{28}{3} = \dfrac{13}{3} \Rightarrow y = -\dfrac{1}{3}$.
+
+De la primera: $x = 2 - 4y + z = 2 + \dfrac{4}{3} - \dfrac{7}{3} = 1$.
+
+Solució: $\left(1, -\dfrac{1}{3}, -\dfrac{7}{3}\right)$. Sistema compatible determinat.
+:::
+
+**8 (avançat).** Resol i expressa la solució en forma paramètrica: $\{x + y + z = 3,\ 2x - y + z = 3,\ 3x + 0y + 2z = 6\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$F_2 \to F_2 - 2F_1$: $-3y - z = -3$. $F_3 \to F_3 - 3F_1$: $-3y - z = -3$.
+
+$F_3 \to F_3 - F_2$: $0 = 0$. **Fila nul·la: sistema compatible indeterminat.**
+
+Hi ha pivots a $x$ i a $y$; la incògnita lliure és $z$. Tomo $z = k$.
+
+De la segona: $-3y = -3 + k \Rightarrow y = \dfrac{3-k}{3} = 1 - \dfrac{k}{3}$.
+
+De la primera: $x = 3 - y - z = 3 - 1 + \dfrac{k}{3} - k = 2 - \dfrac{2k}{3}$.
+
+Solució general: $x = 2 - \dfrac{2k}{3}$, $y = 1 - \dfrac{k}{3}$, $z = k$, amb $k \in \mathbb{R}$. Un grau de llibertat: els tres plans comparteixen una recta.
+
+Comprovació amb $k=3$: $(0,0,3)$, que compleix $0+0+3=3$, $0-0+3=3$ i $0+0+6=6$.
+:::
+
+**9 (avançat).** En resoldre per Gauss un sistema $3\times3$ s'arriba a la forma escalonada amb files $x - 2y + z = 1$, $3y - 2z = 0$ i $0 = 0$. Quants pivots hi ha? Quants graus de llibertat? Escriu la solució general.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Hi ha **dos pivots**: el $1$ de la $x$ a la primera fila i el $3$ de la $y$ a la segona. La tercera fila és nul·la.
+
+Graus de llibertat $= 3 - 2 = 1$. La incògnita lliure és $z$.
+
+Amb $z = k$: de la segona, $y = \dfrac{2k}{3}$; de la primera, $x = 1 + 2y - z = 1 + \dfrac{4k}{3} - k = 1 + \dfrac{k}{3}$.
+
+Solució: $x = 1 + \dfrac{k}{3}$, $y = \dfrac{2k}{3}$, $z = k$, $k \in \mathbb{R}$.
+:::
+
+**10 (avançat).** Troba el valor de $a$ perquè el sistema $\{x + y + z = 1,\ 2x + 3y + z = 4,\ 3x + 4y + az = 5\}$ sigui incompatible.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+$F_2 \to F_2 - 2F_1$: $y - z = 2$. $F_3 \to F_3 - 3F_1$: $y + (a-3)z = 2$.
+
+$F_3 \to F_3 - F_2$: $(a-3+1)z = 0$, és a dir, $(a-2)z = 0$.
+
+Si $a \neq 2$, hi ha pivot i el sistema és compatible determinat ($z=0$, $y=2$, $x=-1$).
+
+Si $a = 2$, l'última fila és $0 = 0$: fila **nula**, sistema **compatible indeterminat**.
+
+Conclusió: **no existeix cap valor de $a$** que faci incompatible el sistema. El terme independent de la tercera fila s'anul·la sempre, així que mai no pot aparèixer una fila incompatible. Si en lloc de $5$ el tercer terme independent fos $6$, l'última fila seria $(a-2)z = 1$ i el sistema sí que seria incompatible per a $a = 2$.
+:::
+
+**11 (avançat).** Dissenya tu un sistema $3\times3$ incompatible en el qual les tres equacions siguin diferents i cap sigui múltiple d'una altra. Explica com ho has construït.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+N'hi ha prou que el primer membre de la tercera equació sigui la suma dels dos primers i el terme independent **no** sigui la suma dels seus. Per exemple:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 1 \\
+x & - & y & + & 2z & = & 3 \\
+2x & +&0y & + & 3z & = & 7
+\end{array}
+\right.
+$$
+Aquí $F_3$ té per coeficients la suma dels de $F_1$ i $F_2$ ($2$, $0$, $3$), però el terme independent hauria de ser $1+3=4$ i val $7$.
+
+En esglaonar, $F_3 \to F_3 - F_1 - F_2$ deixa $0 = 3$: fila incompatible. Cap equació és múltiple d'una altra i, no obstant això, el sistema no té solució. Geomètricament, els tres plans formen un prisma triangular.
+:::

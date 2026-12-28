@@ -1,0 +1,291 @@
+---
+title: "Tema 5.3 Racionals, radicals, inversa i funcions a trossos"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Funcions (Part 3 de 4)"
+filename: 03-racionales-radicales-inversa-trozos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Tercera part del tema de funcions de 1r de Batxillerat de Matemàtiques Aplicades a les Ciències Socials, dedicada a les funcions racionals i les seves asímptotes, les funcions amb radicals, la funció inversa, les funcions definides a trossos, el valor absolut i la part sencera"
+categories: [funcions, racionals, asímptotes, radicals, funció inversa, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Funcions racionals
+
+Les **funcions racionals** són aquelles l'expressió analítica de les quals és un quocient de polinomis:
+
+$$
+f(x)=\frac{P(x)}{Q(x)},\qquad Q(x)\not\equiv 0.
+$$
+
+El seu domini és $\mathbb{R}$ menys els valors que anul·len el denominador.
+
+### La proporcionalitat inversa
+
+El cas bàsic és
+
+$$
+f(x)=\frac{k}{x},\qquad k\neq 0,
+$$
+
+la gràfica del qual és una **hipèrbola**. Les seves característiques són un catàleg complet d'idees noves:
+
+- El domini és $\mathbb{R}-\{0\}$, perquè no està definit a $x=0$. Es diu que allà hi ha una **síntota vertical**.
+- A mesura que $|x|$ creix, la funció s'apropa a $y=0$. Es diu que allà hi ha una **síntota horitzontal**.
+- El gràfic **no curt** cap dels eixos de coordenades.
+- És una funció **impar**, simètrica respecte de l'origen.
+- Si $k>0$, la gràfica ocupa el primer i el tercer quadrant, i és decreixent en cada branca.
+- Si $k<0$ ocupa el segon i el quart, i és creixent en cada branca.
+
+::: {.callout-important title="Un detall que es corregeix poc"}
+No és correcte dir que $f(x)=\dfrac{1}{x}$ és decreixent. Ho és **en cadascuna de les seves dues branques**, però no en tot el domini, perquè el domini està partit: en passar de $x=-1$ a $x=1$ la funció salta de $-1$ a $1$, és a dir, augmenta. La monotonia només es pot afirmar dins d'intervals continguts en el domini.
+:::
+
+### Assumpcions desplaçades
+
+Amb la forma
+
+$$
+f(x)=\frac{k}{x-p}+q
+$$
+
+l'asímptota vertical passa a $x=p$ i l'horitzontal a $y=q$. El recorregut és llavors $\mathbb{R}-\{q\}$.
+
+Aquest és el pont cap al tema de límits: una asímptota descriu **cap a on tendeix** la funció sense arribar mai.
+
+<div data-applet-fn="racional"></div>
+
+::: {.callout-tip title="Activitat guiada amb les funcions racionals"}
+1. Amb $k=2$, $p=0$, $q=0$ tens $f(x)=\dfrac{2}{x}$. Localitza les dues asímptotes i comprova que la gràfica està en el primer i tercer quadrant.
+2. Canvia $k$ a $-2$. La gràfica salta al segon i quart quadrant i la monotonia s'inverteix.
+3. Mou $p$ a $3$. La asímptota vertical viatja amb ell. Quin és ara el domini?
+4. Mou $q$ a $2$. Ara el gràfic **sí** talla a l'eix horitzontal. Troba el punt de tall resolent $f(x)=0$.
+5. Proveu valors grans de $k$ i observa que la hipèrbola s'allunya dels eixos.
+6. Amb $p=q=0$, verifica en l'applet de simetries que la funció és senar.
+:::
+
+## Funcions amb radicals
+
+Són les funcions en l'expressió de les quals apareix la variable sota un signe radical, $f(x)=\sqrt[n]{g(x)}$.
+
+| Índex | Domini |
+|---|---|
+| $n$ **parell** | L'interval on $g(x)\geq 0$ |
+| $n$ **senar** | El domini de $g$ |
+
+### Exemples de càlcul
+
+$$
+f(x)=\sqrt{x-1}\ \Longrightarrow\ x-1\geq 0\ \Longrightarrow\ \operatorname{Dom} f=[1,+\infty).
+$$
+
+$$
+f(x)=\sqrt{x^{2}-1}\ \Longrightarrow\ x^{2}-1\geq 0\ \Longrightarrow\ \operatorname{Dom} f=(-\infty,-1]\cup[1,+\infty).
+$$
+
+$$
+f(x)=\sqrt[3]{x}\ \Longrightarrow\ \operatorname{Dom} f=\mathbb{R}.
+$$
+
+En el segon cas cal estudiar el signe de $x^{2}-1$: és negatiu entre $-1$ i $1$, i aquí la funció no existeix.
+
+::: {.callout-important title="Per què només es pren l'arrel positiva"}
+A $f(x)=\sqrt[n]{g(x)}$ amb $n$ parell, només es considera el resultat **positiu** de l'arrel. Si també es prengués el negatiu, cada valor de $x$ tindria dues imatges i no seria una funció. Aquest és el motiu profund, no un capritx de notació.
+:::
+
+<div data-applet-fn="radical"></div>
+
+::: {.callout-tip title="Activitat guiada amb les funcions radicals"}
+1. Amb el `x-1` i l'índex parell, comprova que el domini comença a $1$.
+2. Amb el `x^2-1`, localitza l'interval prohibit i relacióa-lo amb la inequació $x^{2}-1\geq 0$.
+3. Amb el mateix radicant, canvia a índex senar. El domini passa a ser tot $\mathbb{R}$. Explica per què.
+4. Proveu `x^2+1` amb un índex parell. No hi ha res prohibit: raóal sense la gràfica.
+5. Proveu `36-x^2` amb l'índex parell i descriu el domini com a interval tancat.
+6. Fixa't en la corba grisa discontínua, que és el radicant. On queda per sota de l'eix i l'índex és parell, la funció desapareix.
+:::
+
+## Funció inversa
+
+::: {.callout-note title="Definició"}
+La **funció inversa** de $f$ és una funció $f^{-1}$ tal que si $f(a)=b$, llavors $f^{-1}(b)=a$. Desfà el que $f$ fa.
+:::
+
+### Com es calcula
+
+1. Escriu la funció en la forma $y=f(x)$.
+2. Intercanvia $x$ per $y$ en els dos membres.
+3. Desplaçament $y$.
+
+### Exemples de càlcul
+
+**Cas afí.** Sigui $f(x)=3x+9$.
+
+$$
+y=3x+9\ \longrightarrow\ x=3y+9\ \longrightarrow\ y=\frac{x-9}{3}=\frac{1}{3}x-3.
+$$
+
+**Cas racional.** Sigui $g(x)=\dfrac{5x}{2x-1}$.
+
+$$
+x=\frac{5y}{2y-1}\ \longrightarrow\ x\left(2y-1\right)=5y\ \longrightarrow\ y\left(2x-5\right)=x\ \longrightarrow\ y=\frac{x}{2x-5}.
+$$
+
+**Cas amb radical.** Sigui $h(x)=\sqrt{x+2}$.
+
+$$
+x=\sqrt{y+2}\ \longrightarrow\ x^{2}=y+2\ \longrightarrow\ y=x^{2}-2.
+$$
+
+### Les dues propietats clau
+
+Les gràfiques d'una funció i de la inversa són **simètriques respecte de la recta** $y=x$. I a més
+
+$$
+\operatorname{Dom} f^{-1}=\operatorname{Im} f,\qquad \operatorname{Im} f^{-1}=\operatorname{Dom} f.
+$$
+
+Es veu molt bé amb l'arrel quadrada: $f(x)=\sqrt{x}$ té domini i recorregut $[0,+\infty)$, i la seva inversa és $f^{-1}(x)=x^{2}$, però **restringida** a $x\geq0$.
+
+::: {.callout-caution title="Pensament crític"}
+La funció $f(x)=x^{2}$ definida en tot $\mathbb{R}$ **no té inversa**, perquè no és injectiva: $f(2)=f(-2)=4$, de manera que $f^{-1}(4)$ tindria dos candidats. Només en restringir el domini a $x\geq0$ apareix la inversa $\sqrt{x}$. Moraleja: l'existència inversa no és una propietat de la fórmula, sinó de la fórmula **juntament amb el seu domini**.
+:::
+
+<div data-applet-fn="inversa"></div>
+
+::: {.callout-tip title="Activitat guiada amb la funció inversa"}
+1. Comença amb $3x+9$ i segueix els passos del procés. Comprova la simetria respecte de la recta grisa.
+2. Passa a $\sqrt{x+2}$. Observa que la inversa és una paràbola, però només la meitat. Per què només la meitat?
+3. Prova el cas racional i localitza les dues exclusions, una en cada funció. No coincideixen.
+4. Trieu $x^{2}$ amb $x\geq0$ i raona què passaria sense aquesta restricció.
+5. Verifica en qualsevol cas que $f$ i després $f^{-1}$ retorna el número de partida.
+:::
+
+## Funcions definides a trossos
+
+Moltes situacions reals no es poden escriure amb una única expressió: tarifes telefòniques, trams de l'impost sobre la renda, portes segons el pes.
+
+::: {.callout-note title="Definició"}
+Una funció **definida a trossos** és una funció que té diferents expressions analítiques segons l'interval en què es trobi la variable independent.
+:::
+
+### Com es representa
+
+Es dibuixa cada expressió **només en el seu tram**, prestant especial atenció al valor de la funció en els extrems dels intervals. Aquí es decideix si la gràfica es pot traçar sense aixecar el llapis, és a dir, si és contínua.
+
+### Exemple de càlcul
+
+$$
+f(x)=\left\{
+\begin{array}{ll}
+x^{2} & \text{si } x\leq 1\\
+0{,}5x & \text{si } 1<x\leq 4\\
+\log_{2}x & \text{si } x>4
+\end{array}
+\right.
+$$
+
+En el primer tram hi ha una paràbola de vèrtex $(0,0)$, i en l'extrem $f(1)=1$. En el segon tram hi ha una recta creixent, amb $f(1)=0{,}5$ i $f(4)=2$. En el tercer, una funció logarítmica creixent amb $f(4)=2$.
+
+Observa el detall important: a $x=1$ el tram esquerre arriba a $1$ i el dret arrenca a $0{,}5$, de manera que **hi ha un salt**. En canvi a $x=4$ els dos trams valen $2$, i el gràfic encaixa.
+
+<div data-applet-fn="trozos"></div>
+
+::: {.callout-tip title="Activitat guiada amb les funcions a trossos"}
+1. Reprodueix l'exemple amb `x^2`, `0.5x` i `log(x)/log(2)`, amb talls a $1$ i $4$. Localitza el salt i l'encaix.
+2. Modifica el segon tram a `x` i comprova si desapareix el salt a $x=1$.
+3. Construeix la funció que val $2$ si $x<-2$, `x^2-7` si $-2\leq x\leq0$, i `-7-x` si $x>0$. Calcula $f(-3)$, $f(-2)$ i $f(1)$.
+4. Proveu `2`, `x^2-6x+9` i `5` amb talls a $2$ i $4$. Troba $f(3)$ i $f(10)$.
+5. Repte: ajusta un tram perquè els tres encaixin i la gràfica es pugui dibuixar sense aixecar el llapis.
+:::
+
+## Funció valor absolut
+
+La funció valor absolut associa a cada nombre real el seu valor absolut, i és un cas particular de funció a trossos:
+
+$$
+f(x)=|x|=\left\{
+\begin{array}{ll}
+x & \text{si } x\geq 0\\
+-x & \text{si } x<0
+\end{array}
+\right.
+$$
+
+La seva gràfica està formada per dos semirectes que s'ajunten a l'origen, una decreixent i una altra creixent.
+
+### Dues transformacions que cal no confondre
+
+| Expressió | Efecte sobre la gràfica |
+|---|---|
+| $\left|f(x)\right|$ | Reflecteix cap amunt la part que estava per sota de l'eix horitzontal |
+| $f\left(|x|\right)$ | Suprimeix la part esquerra i la substitueix pel reflex de la dreta |
+
+La primera mai no és negativa. La segona és **sempre parell**.
+
+<div data-applet-fn="absoluto"></div>
+
+::: {.callout-tip title="Activitat guiada amb el valor absolut"}
+1. Amb `x^2-4`, compara les tres corbes. En quin interval es diferencien $f$ i $\left|f\right|$?
+2. Amb `x-2`, observeu el pic que apareix a $\left|f(x)\right|$. En quin punt es forma i per què?
+3. Amb `x^3`, la diferència entre les dues transformacions és màxima. Descriví-la amb les vostres paraules.
+4. Cerca una funció per a la qual $\left|f(x)\right|=f(x)$ en tot el seu domini. Quina condició compleix?
+5. Comprova a la taula que $f\left(|x|\right)$ dóna el mateix valor a $x$ i a $-x$.
+:::
+
+## Funció de la part sencera
+
+La funció part sencera associa a cada nombre real el major sencer menor o igual que ell, i s'escriu $f(x)=\left[x\right]$. És una funció a trossos amb **infinits trams constants**, i el seu gràfic té forma d'escala.
+
+De manera general,
+
+$$
+f(x)=n\ \text{ si }\ x\in[n,n+1),\qquad n\in\mathbb{Z}.
+$$
+
+### Exemple de càlcul
+
+Un supermercat lliura un val de $5$ euros per cada $40$ euros de compra. La quantitat rebuda en vals és
+
+$$
+f(x)=5\left[\frac{x}{40}\right].
+$$
+
+Amb una compra de $95$ euros, $\left[\dfrac{95}{40}\right]=\left[2{,}375\right]=2$, després el client rep $10$ euros.
+
+La funció decimal, $f(x)=x-\left[x\right]$, és **periòdica de període** $1$, i és un exemple senzill de la periodicitat que vam veure a la primera pàgina.
+
+<div data-applet-fn="parteentera"></div>
+
+::: {.callout-tip title="Activitat guiada amb la part sencera"}
+1. Reprodueix l'exemple del supermercat i comprova que amb $95$ euros es reben $10$.
+2. Esbrina quant caldria gastar per a rebre $15$ euros. Hi ha un únic valor o un interval?
+3. Amb una compra de $79$ euros, quant es perd per no arribar a $80$?
+4. Modela aquest altre cas: correus cobra $0{,}30$ euros pels primers $25$ grams i $0{,}20$ per cada $25$ grams o fracció addicional. Ajusta els paràmetres i descríbel.
+5. Explica per què aquesta funció no és contínua en cap nombre sencer.
+:::
+
+## Errors freqüents en aquesta part
+
+1. Dir que $\dfrac{1}{x}$ és decreixent en tot el seu domini.
+2. Afirmar que una funció curta a la seva asímptota.
+3. Donar el domini de $\sqrt{x^{2}-1}$ com un únic interval.
+4. Oblidar que l'arrel d'índex senar no imposa restriccions.
+5. En calcular la inversa, no intercanviar les variables i limitar-se a aïllar.
+6. Donar com a inversa $x^{2}$ la funció $\sqrt{x}$ sense restringir el domini.
+7. Confon $\left|f(x)\right|$ amb $f\left(|x|\right)$.
+8. En una funció a trossos, dibuixar cada expressió en tot l'eix en lloc de només en el seu tram.
+9. No comprova el valor de la funció a les fronteres dels trams.
+
+## Continua el tema
+
+L'última pàgina tracta les **operacions amb funcions, la composició i les transformacions elementals**, tres eines que permeten construir funcions noves a partir de les quals ja coneixes.

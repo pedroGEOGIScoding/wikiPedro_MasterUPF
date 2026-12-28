@@ -1,0 +1,571 @@
+---
+title: "Tema 4.4 Propietats i lleis de De Morgan"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 04-2-propiedades-de-morgan
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Àlgebra de successos, propietats de la unió, la intersecció i el complementari, les dues lleis de De Morgan amb exemples resolts del dau i de la loteria, taula mestra de traducció d'enunciats i zona de pensament crític."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja saps operar amb successos. Ara toca saber **simplificar**: reconeix quan dues expressions que semblen diferents descriuen el mateix esdeveniment. Això no és àlgebra decorativa. En un problema de probabilitat, saber que «no ocorre cap dels dos» és el mateix que «el contrari de la unió» converteix un càlcul impossible en un d'una línia.
+
+## Propietats de les operacions
+
+Els successos d'un experiment aleatori, amb la unió, la intersecció i el complementari, formen el que en matemàtiques superiors es diu un **àlgebra de Boole**. Aquestes són les regles del joc per simplificar expressions.
+
+**Commutativa**
+
+$$
+A \cap B = B \cap A, \qquad A \cup B = B \cup A
+$$
+
+**Associativa**
+
+$$
+A \cap (B \cap C) = (A \cap B) \cap C, \qquad A \cup (B \cup C) = (A \cup B) \cup C
+$$
+
+**Distributiva**
+
+$$
+A \cap (B \cup C) = (A \cap B) \cup (A \cap C)
+$$
+
+$$
+A \cup (B \cap C) = (A \cup B) \cap (A \cup C)
+$$
+
+**Element neutre**
+
+$$
+A \cap E = A, \qquad A \cup \varnothing = A
+$$
+
+**Element complementari**
+
+$$
+A \cap \overline{A} = \varnothing, \qquad A \cup \overline{A} = E
+$$
+
+**Idempotent**
+
+$$
+A \cap A = A \cup A = A
+$$
+
+**Simplificativa**
+
+$$
+A \cap (A \cup B) = A, \qquad A \cup (A \cap B) = A
+$$
+
+**Contrari del contrari**
+
+$$
+\overline{\overline{A}} = A
+$$
+
+::: {.callout-note}
+## La distributiva doble és el que sorprèn
+
+En els nombres, la multiplicació es distribueix sobre la suma, però la suma no es distribueix sobre la multiplicació: $2 + (3 \cdot 4) \neq (2+3)\cdot(2+4)$. En esdeveniments, en canvi, **les dues distributives són vàlides**. La unió es distribueix sobre la intersecció i la intersecció sobre la unió. És una simetria que els nombres no tenen i convé no arrossegar intuïcions aritmètiques aquí.
+:::
+
+::: {.callout-tip}
+## La idempotent i la simplificativa, en una frase
+
+- Idempotent: repetir un esdeveniment no afegeix informació. «Surt o surt parell» és «surt parell».
+- Simplificativa: si $A$ ja està dins de $A \cup B$, intersecar-los deixa $A$. És el mateix raonament de sempre: $A \subset A\cup B$ i $A \cap B \subset A$.
+:::
+
+### Exemple resolt: comprova la distributiva amb el dau {.unnumbered}
+
+Siguin $A = \{1,2,3\}$, $B = \{1,3,5\}$ i $C = \{2,4,6\}$ a $E = \{1,2,3,4,5,6\}$. Comprova que $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.
+
+Primer membre:
+
+$$
+B \cup C = \{1,2,3,4,5,6\} = E \Rightarrow A \cap E = \{1,2,3\}
+$$
+
+Segon membre:
+
+$$
+A \cap B = \{1,3\}, \quad A \cap C = \{2\} \Rightarrow \{1,3\} \cup \{2\} = \{1,2,3\} \ \checkmark
+$$
+
+**Comentari final.** Les dues vies donen $A$, com havia de ser: en ser $B \cup C = E$, el primer membre és $A \cap E = A$ per l'element neutre. Quan puguis, cerca dreceres com aquest abans de calcular tot.
+
+### Exemple resolt: una simplificació algebraica {.unnumbered}
+
+Demostra que $A \cup (\overline{A} \cap B) = A \cup B$.
+
+Pas 1. Aplico la distributiva de la unió sobre la intersecció:
+
+$$
+A \cup (\overline{A} \cap B) = (A \cup \overline{A}) \cap (A \cup B)
+$$
+
+Pas 2. Ús l'element complementari, $A \cup \overline{A} = E$:
+
+$$
+= E \cap (A \cup B)
+$$
+
+Pas 3. Ús l'element neutre de la intersecció:
+
+$$
+= A \cup B
+$$
+
+**Comentari final.** Llegiu-ho en paraules perquè no s'oblidi: «$A$, o $B$ sense $A$» és exactament «$A$ o $B$». L'expressió $A \cup (\overline{A}\cap B)$ és la forma d'escriure la unió com a suma de **dos trossos disjunts**, i per això s'usa tant en probabilitat: en ser incompatibles, les seves probabilitats se sumen sense restar res.
+
+### Applet · Comprovador de propietats {.unnumbered}
+
+::: {#panel-propiedades .applet-panel data-applet-est4="propiedades"}
+:::
+
+Tria una propietat, introdueix els teus propis successos i comprova si els dos membres coincideixen. Intenta també forçar un contraexemple de la commutativa de la diferència: veuràs que apareix gairebé sempre.
+
+### Les lleis de De Morgan
+
+De totes les propietats anteriors hi ha **tres d'aprenentatge obligatori**: la del contrari i aquestes dues, conegudes com a lleis de De Morgan:
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B}
+$$
+
+$$
+\overline{A \cap B} = \overline{A} \cup \overline{B}
+$$
+
+En paraules: **el contrari de la unió és la intersecció dels contraris**, i **el contrari de la intersecció és la unió dels contraris**.
+
+::: {.callout-important}
+## Com fer-les intuïtives (i no oblidar-les mai)
+
+Sigui $A =$ «porta ulleres» i $B =$ «tenir els ulls clars».
+
+- $\overline{A \cup B}$ significa «no és cert que porti ulleres o tingui ulls clars». Si això és veritat, la persona **ni** porta ulleres **ni** té ulls clars: no porta ulleres **i** no té ulls clars. És a dir, $\overline{A} \cap \overline{B}$.
+- $\overline{A \cap B}$ significa «no és cert que porti ulleres i tingui ulls clars». N'hi ha prou que li falli **una** de les dues condicions, no necessàriament les dues. És a dir, $\overline{A} \cup \overline{B}$.
+
+La regla mecànica («es canvia $\cup$ per $\cap$ i es posa ratlla a cadascun») s'oblida en un mes; el raonament del «ni... ni...» no s'oblida.
+:::
+
+### Exemple resolt: verificació numèrica de De Morgan {.unnumbered}
+
+En una urna hi ha 8 boles numerades de l'1 al 8. S'extreu una bola a l'atzar i es consideren $A =$ «sortir número major que 3» i $B =$ «sortir número parell». Comprova les tres propietats obligatòries.
+
+Dades de partida:
+
+$$
+A = \{4,5,6,7,8\} \Rightarrow \overline{A} = \{1,2,3\}
+$$
+
+$$
+B = \{2,4,6,8\} \Rightarrow \overline{B} = \{1,3,5,7\}
+$$
+
+$$
+A \cup B = \{2,4,5,6,7,8\}, \qquad A \cap B = \{4,6,8\}
+$$
+
+**a)** Primera llei de De Morgan:
+
+$$
+\overline{A \cup B} = \{1,3\}; \qquad \overline{A} \cap \overline{B} = \{1,2,3\} \cap \{1,3,5,7\} = \{1,3\} \ \checkmark
+$$
+
+**b)** Segona llei de De Morgan:
+
+$$
+\overline{A \cap B} = \{1,2,3,5,7\}; \qquad \overline{A} \cup \overline{B} = \{1,2,3\} \cup \{1,3,5,7\} = \{1,2,3,5,7\} \ \checkmark
+$$
+
+**c)** Contrari del contrari:
+
+$$
+\overline{\overline{A}} = \overline{\{1,2,3\}} = \{4,5,6,7,8\} = A \ \checkmark
+$$
+
+**Comentari final.** Fixa't en la grandària dels dos resultats: el contrari de la unió té només 2 elements i el contrari de la intersecció té 5. És coherent amb la intuïció: és difícil que **no ocorri cap** dels dos successos i és fàcil que **no ocorrin els dos alhora**.
+
+### Applet · Lleis de De Morgan pas a pas {.unnumbered}
+
+::: {#panel-morgan .applet-panel data-applet-est4="morgan"}
+:::
+
+Introdueix $A$, $B$ i l'espai mostral, i segueix la verificació regió a regió. Observa que l'applet pinta primer el contrari de la unió i després la intersecció dels contraris: són la mateixa zona exterior del diagrama.
+
+#### Exemple resolt: bateria completa sobre el dau
+
+Llançam un dau, $E = \{1,2,3,4,5,6\}$, i considerem
+
+$$
+A = \{1,2,3\}, \quad B = \{1,3,5\}, \quad C = \{2,4,6\}, \quad D = \{1,3\}.
+$$
+
+Calculem totes les operacions. Interseccions:
+
+$$
+A \cap B = \{1,3\}; \qquad A \cap C = \{2\}; \qquad B \cap C = \varnothing
+$$
+
+Unions:
+
+$$
+A \cup B = \{1,2,3,5\}; \qquad A \cup C = \{1,2,3,4,6\}; \qquad B \cup C = \{1,2,3,4,5,6\} = E
+$$
+
+Contraris:
+
+$$
+\overline{A} = \{4,5,6\}; \qquad \overline{B} = \{2,4,6\}; \qquad \overline{C} = \{1,3,5\}
+$$
+
+Diferències:
+
+$$
+A - B = \{2\}; \qquad B - C = \{1,3,5\} = B; \qquad D - B = \varnothing
+$$
+
+**Comentari final: tres lectures que convé dir en veu alta.**
+
+1. $B \cap C = \varnothing$: són **incompatibles**, i a més $B \cup C = E$, després són **complementaris**, és a dir, $\overline{B} = C$. Comprova en la llista de contraris que efectivament $\overline{B} = \{2,4,6\} = C$.
+2. $B - C = B$: restar un conjunt disjunt no lleva res. En general, $B \cap C = \varnothing \Rightarrow B - C = B$.
+3. $D - B = \varnothing$ perquè $D \subset B$.
+
+I de propina, una comprovació de De Morgan amb aquestes dades: $\overline{A \cap B} = \overline{\{1,3\}} = \{2,4,5,6\}$, mentre que $\overline{A} \cup \overline{B} = \{4,5,6\} \cup \{2,4,6\} = \{2,4,5,6\}$ $\checkmark$.
+
+### Applet · Bateria sobre el dau {.unnumbered}
+
+::: {#panel-morgan-dado .applet-panel data-applet-est4="morganDado"}
+:::
+
+L'applet reprodueix aquesta bateria i t'atura canviar els quatre successos. Fixa't especialment en quines parelles resulten incompatibles i en quins són a més complementàries: són dues coses diferents.
+
+#### Exemple resolt: l'última xifra de la loteria
+
+En un sorteig de loteria ens fixem només en l'última xifra premiada, així que
+
+$$
+E = \{0,1,2,3,4,5,6,7,8,9\}
+$$
+
+i considerem
+
+$$
+A = \{0,1,2,3\}, \qquad B = \{0,2,4,6,8\}, \qquad C = \{6,7,8,9\}.
+$$
+
+Pas 1. Unions i interseccions bàsiques:
+
+$$
+A \cup B = \{0,1,2,3,4,6,8\}; \qquad A \cap B = \{0,2\}
+$$
+
+$$
+A \cap C = \varnothing \ \text{(incompatibles)}; \qquad B \cap C = \{6,8\}
+$$
+
+Pas 2. Expressions amb parèntesis, respectant l'ordre d'operacions:
+
+$$
+(A \cup B) \cap C = \{0,1,2,3,4,6,8\} \cap \{6,7,8,9\} = \{6,8\}
+$$
+
+$$
+(A \cap B) \cup C = \{0,2\} \cup \{6,7,8,9\} = \{0,2,6,7,8,9\}
+$$
+
+Pas 3. Verificació de De Morgan sobre un espai de 10 elements:
+
+$$
+\overline{A \cup B} = \{5,7,9\}
+$$
+
+$$
+\overline{A} = \{4,5,6,7,8,9\}, \quad \overline{B} = \{1,3,5,7,9\} \Rightarrow \overline{A} \cap \overline{B} = \{5,7,9\} \ \checkmark
+$$
+
+**Comentari final.** Els tres elements que queden, $5$, $7$ i $9$, són les xifres que no estan ni en $A$ ni en $B$: senars i majors que 3. És la lectura del «ni... ni...» en acció. Observa a més que els parèntesis del pas 2 canvien per complet el resultat: $(A\cup B)\cap C$ té 2 elements i $(A \cap B) \cup C$ té 6. En successos, com en aritmètica, el parèntesi mana.
+
+### Applet · L'última xifra de la loteria {.unnumbered}
+
+::: {#panel-morgan-loteria .applet-panel data-applet-est4="morganLoteria"}
+:::
+
+Canvia els tres successos i comprova si segueixeu trobant parelles incompatibles. Intenta també construir un cas en el qual $(A\cup B)\cap C = (A\cap B)\cup C$ i explica per què passa.
+
+#### Activitats proposades amb solució
+
+**1.** En l'extracció d'una bola d'una bossa amb 10 boles numerades de l'1 al 10 es consideren $A =$ «número parell» i $B =$ «múltiple de 3». Calcula $A \cup B$, $A \cap B$, $\overline{A \cup B}$ i $\overline{A} \cap B$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$A = \{2,4,6,8,10\}$ i $B = \{3,6,9\}$.
+
+$$
+A \cup B = \{2,3,4,6,8,9,10\}; \qquad A \cap B = \{6\}
+$$
+
+$$
+\overline{A \cup B} = \{1,5,7\}
+$$
+
+$$
+\overline{A} \cap B = \{1,3,5,7,9\} \cap \{3,6,9\} = \{3,9\}
+$$
+
+L'últim resultat es llegeix «múltiple de 3 senar». I comprova De Morgan: $\overline{A} \cap \overline{B} = \{1,3,5,7,9\} \cap \{1,2,4,5,7,8,10\} = \{1,5,7\} = \overline{A\cup B}$ $\checkmark$.
+:::
+
+**2.** De postres es pot triar poma vermella o verda, pruna vermella, pera verda o groga, o plàtan. Siguin $A =$ «elegir fruita vermella», $B =$ «escollir poma» i $C =$ «triar plàtan o pera». Troba $A \cap B$ i comprova que $\overline{A \cup B} = \overline{A} \cap \overline{B}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Amb les inicials, $E = \{MR, MV, CR, PV, PA, PL\}$ (manzana vermella, poma verda, pruna vermella, pera verda, pera groga, plàtan). Llavors
+
+$$
+A = \{MR, CR\}, \qquad B = \{MR, MV\}, \qquad C = \{PL, PV, PA\}.
+$$
+
+$$
+A \cap B = \{MR\}; \qquad A \cup B = \{MR, MV, CR\}; \qquad \overline{A \cup B} = \{PV, PA, PL\} = C
+$$
+
+D'altra banda, $\overline{A} = \{MV, PV, PA, PL\}$ i $\overline{B} = \{CR, PV, PA, PL\}$, després
+
+$$
+\overline{A} \cap \overline{B} = \{PV, PA, PL\} \ \checkmark
+$$
+
+Detall bonic: el contrari de «vermella o poma» resulta ser exactament $C$, «plàtan o pera». Té sentit: el que no és vermell ni és poma és precisament la resta del menú.
+:::
+
+**3.** Es gira una ruleta dividida en 12 sectors numerats de l'1 al 12. Expressa com a unió o intersecció: $A =$ «múltiple de 3 o de 7»; $B =$ «múltiple de 2 i de 3»; $C =$ «divisor de 6 i de 8».
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+A = \{3,6,9,12\} \cup \{7\} = \{3,6,7,9,12\}
+$$
+
+$$
+B = \{2,4,6,8,10,12\} \cap \{3,6,9,12\} = \{6,12\}
+$$
+
+$$
+C = \{1,2,3,6\} \cap \{1,2,4,8\} = \{1,2\}
+$$
+
+Observa que $B$ són els múltiples de 6 i $C$ són els divisors comuns de 6 i 8, és a dir, els divisors del seu màxim comú divisor, que és 2.
+:::
+
+**4.** Demostra que $A \cup (\overline{A} \cap B) = A \cup B$ usant només les propietats.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Per la distributiva,
+
+$$
+A \cup (\overline{A} \cap B) = (A \cup \overline{A}) \cap (A \cup B) = E \cap (A \cup B) = A \cup B,
+$$
+
+on en l'últim pas s'ha usat l'element neutre de la intersecció.
+:::
+
+**5.** En una competició de natació, el 65% són menors de 30 anys, el 53% són noies i el 88% són nois o menors de 30 anys. Calcula el percentatge de noies menors de 30 anys.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Siguin $A =$ «ser menor de 30» i $B =$ «ser noia», amb
+
+$$
+|A| = 0{,}65, \qquad |B| = 0{,}53, \qquad |\overline{B} \cup A| = 0{,}88 .
+$$
+
+Per De Morgan, $\overline{\overline{B} \cup A} = B \cap \overline{A}$, després les noies de 30 o més són
+
+$$
+1 - 0{,}88 = 0{,}12 .
+$$
+
+I com tota noia és o menor de 30 o no ho és, $|B| = |B \cap A| + |B \cap \overline{A}|$, així que
+
+$$
+|B \cap A| = 0{,}53 - 0{,}12 = 0{,}41 .
+$$
+
+És a dir, el **41 %**. El pas clau és reconèixer que la dada estranya, «nois o menors de 30», és el contrari de «noies de 30 o més».
+:::
+
+**6.** Escriu amb operacions d'esdeveniments, essent $A$, $B$ i $C$ tres successos qualssevol: a) «ocorre exactament un dels tres»; b) «no ocorre cap»; c) «ocorren almenys dos».
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+**a)** Cal exigir un i negar els altres dos, i sumar les tres possibilitats:
+
+$$
+(A \cap \overline{B} \cap \overline{C}) \cup (\overline{A} \cap B \cap \overline{C}) \cup (\overline{A} \cap \overline{B} \cap C)
+$$
+
+**b)** Per De Morgan generalitzat:
+
+$$
+\overline{A} \cap \overline{B} \cap \overline{C} = \overline{A \cup B \cup C}
+$$
+
+**c)** «Almenys dos» són les tres parelles, sense exigir res del tercer:
+
+$$
+(A \cap B) \cup (A \cap C) \cup (B \cap C)
+$$
+
+Els tres solapaments ja inclouen el cas que ocorrin els tres, així que no cal afegir-lo a part.
+:::
+
+## Taula mestra de traducció
+
+Aquesta taula és el resum operatiu de l'apartat. Còpia-la a mà en la primera pàgina de les teves anotacions del tema i consola-la cada vegada que comencis un problema.
+
+| Enunciat | Succes | Truc |
+|---|---|---|
+| «Ocorre $A$ o $B$» («o» inclusiva) | $A \cup B$ | Inclou el cas que ocorrin ambdós |
+| «Ocorren $A$ i $B$» | $A \cap B$ | Zona comuna |
+| «No ocorre $A$» | $\overline{A}$ | Usa $1 - P(A)$ |
+| «Ocorre $A$ però no $B$» | $A \cap \overline{B}$ | Mai deixar-ho com $A - B$ |
+| «No ocorre cap dels dos» | $\overline{A} \cap \overline{B} = \overline{A \cup B}$ | De Morgan |
+| «No ocorren els dos alhora» | $\overline{A} \cup \overline{B} = \overline{A \cap B}$ | De Morgan |
+| «Ocorre almenys un» | $A \cup B$ | Contrari de «cap» |
+| «Ocorre exactament un» | $(A \cap \overline{B}) \cup (\overline{A} \cap B)$ | Diferència simètrica |
+
+: Resum operatiu de traducció d'enunciats
+
+::: {.callout-caution}
+## El parany que més cau en l'examen
+
+Les dues files de De Morgan són les que més es confonen. Diagnòstic rapidíssim: **Què és el contrari de «els dos aproven»?**
+
+La resposta incorrecta habitual és «els dos suspenen». La correcta és «**almenys un suspèn**», perquè
+
+$$
+\overline{A \cap B} = \overline{A} \cup \overline{B} .
+$$
+
+«Els dos suspenen» és $\overline{A} \cap \overline{B}$, que és el contrari de «almenys un aprova». Si t'equivoquen aquí, t'equivocaràs en tots els problemes de «almenys».
+:::
+
+### Exemple resolt: passa la taula mestra per un enunciat real {.unnumbered}
+
+Una empresa fabrica làmpades. Sigui $A =$ «la làmpada té un defecte de pintura» i $B =$ «la làmpada té un defecte elèctric». Tradueix i simplifica:
+
+**a)** «La làmpada surt a la venda», és a dir, no té cap defecte:
+
+$$
+\overline{A} \cap \overline{B} = \overline{A \cup B}
+$$
+
+**b)** «La làmpada es pot reparar en el taller», és a dir, no acumula els dos defectes:
+
+$$
+\overline{A \cap B} = \overline{A} \cup \overline{B}
+$$
+
+**c)** «La làmpada només té el defecte de pintura»:
+
+$$
+A \cap \overline{B}
+$$
+
+**d)** «La làmpada té un únic defecte»:
+
+$$
+(A \cap \overline{B}) \cup (\overline{A} \cap B)
+$$
+
+**Comentari final.** Observa com els apartats a) i b) s'assemblen en l'enunciat i són successos molt diferents en grandària: b) conté a a) i moltíssim més. En probabilitat això es traduirà en $P(\overline{A\cup B}) \le P(\overline{A \cap B})$, sempre.
+
+### Applet · Taula mestra de traducció {.unnumbered}
+
+::: {#panel-tabla-maestra .applet-panel data-applet-est4="tablaMaestra"}
+:::
+
+L'applet et dóna un enunciat en castellà i has de triar l'expressió de successos correcta, o al contrari. Trabaja-ho fins a encadenar deu encerts seguits en les dues files de De Morgan.
+
+## Pensament crític
+
+Quatre preguntes per discutir en classe. Pensa la resposta abans d'obrir la pista.
+
+**1. Per què $A - B$ no és commutativa i $A \cup B$ sí?**
+
+::: {.callout-tip collapse="true"}
+## Pista raonada
+
+Perquè la unió i la intersecció són **simètriques en la seva definició**: «$x$ està en un o altre» no distingeix papers. La diferència, en canvi, estableix un paper asimètric: un aporta els elements i l'altre els lleva.
+
+Pregunta de rebot: quina relació ha de complir-se perquè $A - B = B - A$? Només si $A = B$, i en aquest cas ambdues són $\varnothing$.
+:::
+
+**2. Com han de ser $A$ i $B$ perquè $\overline{A \cap B} = \overline{A} \cap \overline{B}$?**
+
+::: {.callout-tip collapse="true"}
+## Pista raonada
+
+Per De Morgan sabem que el primer membre és $\overline{A} \cup \overline{B}$. Així que la pregunta equival a exigir
+
+$$
+\overline{A} \cup \overline{B} = \overline{A} \cap \overline{B},
+$$
+
+la qual cosa només ocorre si $\overline{A} = \overline{B}$, és a dir, si $A = B$. Moraleja: la igualtat que molts escriuen per descuit només és certa en un cas degenerat.
+:::
+
+**3. Quina relació han de complir $A$ i $B$ perquè $P(A \cup B) = P(A)$ i $P(A \cap B) = P(B)$?**
+
+::: {.callout-tip collapse="true"}
+## Pista raonada
+
+Ambdues condicions diuen el mateix: que $B \subset A$. Si $B$ està dins de $A$, unir-los no afegeix res i intersecar-los deixa exactament $B$. Dibújalo: el diagrama de Venn amb un cercle dins de l'altre resol la pregunta d'un cop de vista.
+:::
+
+**4. Es pot tenir $A \cap B = \varnothing$ sent $A$ i $B$ no buits i molt grans?**
+
+::: {.callout-tip collapse="true"}
+## Pista raonada
+
+Sí, i és el normal. En el dau, $\{1,3,5\}$ i $\{2,4,6\}$ són grans, no buits i disjunts: entre els dos esgoten tot l'espai mostral. Que dos successos siguin **incompatibles** no diu res sobre la seva grandària ni sobre la seva probabilitat; diu només que no comparteixen resultats.
+
+Rebot: pot haver-hi tres successos no buits, incompatibles dos a dos, en el dau? Sí: $\{1,2\}$, $\{3,4\}$ i $\{5,6\}$. I quatre? També, però algun haurà de ser elemental.
+:::
+
+## Repàs ràpid
+
+- La unió, la intersecció i el complementari compleixen commutativa, associativa, **les dues distributives**, neutre, complementari, idempotent i simplificativa.
+- Tres propietats són de memorització obligatòria: $\overline{\overline{A}} = A$ i les dues lleis de De Morgan.
+- $\overline{A \cup B} = \overline{A} \cap \overline{B}$ és el «**ni... ni...**»: no ocorre cap.
+- $\overline{A \cap B} = \overline{A} \cup \overline{B}$ és el «**no els dos alhora**»: almenys un falla.
+- El contrari de «els dos aproven» és «almenys un suspèn», mai «els dos suspenen».
+- $A - B$ s'escriu sempre com $A \cap \overline{B}$, perquè només sabem calcular probabilitats d'unions, interseccions i contraris.
+- La taula mestra tradueix vuit enunciats típics; còpia i úsala abans de calcular res.
+
+En l'apartat següent canviem d'escena: passem d'un sol experiment a **experiments compostos** per diverses etapes, i apareix l'eina més rendible de tot el tema, l'arbre ponderat.

@@ -1,0 +1,355 @@
+---
+title: "Tema 8.5 Representació de funcions racionals"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Aplicacions de la derivada (Part 5 de 5)"
+filename: 05-representacion-funciones-racionales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "En un quocient de polinomis les asímptotes són l'element que estructura la gràfica. Verticals en els zeros del denominador, i horitzontal o obliqua segons els graus. Amb la distinció decisiva entre una asímptota vertical i un simple buit en la gràfica."
+categories: [derivades de, aplicacions, funcions racionals, asímptotes, asímptota obliqua, buit, discontinuïtat, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El tipus de funció que més apareix
+
+Una funció **racional** és un quocient de dos polinomis:
+
+$$
+f(x) = \frac{P(x)}{Q(x)}
+$$
+
+És el cas estrella d'aquest tema en els exàmens, i per una raó concreta: reuneix totes les dificultats del guió en una sola funció. Domini amb exclusions, asímptotes de tres classes, derivada que exigeix la regla del quocient, i una gràfica partida en diverses branques.
+
+Si dominen les racionals, dominen el tema.
+
+::: {.callout-note}
+## L'element que ho organitza tot
+
+En un polinomi l'esquelet del dibuix el donaven els extrems. En una racional ho donen les **asíntotes**.
+
+Dibúixal sempre primer, amb traç discontinu. Són les parets i els sòls entre els quals la gràfica ha d'encaixar, i una vegada col·locades, la resta gairebé es dibuixa només.
+:::
+
+## Assumptes verticals
+
+Es busquen en els valors exclosos del domini, és a dir, en els **zeros del denominador**.
+
+Però ull, i això és el més important de l'apartat: **no tot zero del denominador produeix una asímptota**.
+
+### La condició completa
+
+Sigui $a$ un valor amb $Q(a)=0$. Llavors:
+
+- Si $P(a) \neq 0$, hi ha **síntota vertical** a $x=a$.
+- Si $P(a) = 0$ també, cal simplificar la fracció, i el més probable és que quedi un **buit**.
+
+::: {.callout-important}
+## Asímptota enfront de buit
+
+Aquest és l'error més repetit del tema. Compara aquestes dues funcions:
+
+$$
+f(x) = \frac{x+1}{x^2-1} \qquad \text{i} \qquad g(x)=\frac{x-1}{x^2-1}
+$$
+
+Les dues tenen el denominador $x^2-1=(x-1)(x+1)$, que s'anul·la a $\pm 1$. Però es comporten de manera diferent.
+
+A $f$, el numerador s'anul·la a $x=-1$. S'està simplificant:
+
+$$
+f(x) = \frac{x+1}{(x-1)(x+1)} = \frac{1}{x-1} \quad \text{per a } x \neq -1
+$$
+
+Així que $f$ té asímptota vertical a $x=1$, però a $x=-1$ només té un **buit**: la funció s'apropa al valor $-\tfrac{1}{2}$ i simplement no està definida aquí.
+
+A $g$, el numerador s'anul·la a $x=1$, de manera que passa el simètric: asímptota a $x=-1$ i buit a $x=1$.
+:::
+
+### Com s'estudia el comportament
+
+Una asímptota vertical no es descriu dient només on està. Cal dir **cap a on es va la funció per cada costat**, i no ha de ser el mateix:
+
+$$
+\lim_{x\to a^-}f(x) \qquad \text{i} \qquad \lim_{x\to a^+}f(x)
+$$
+
+Per calcular-los basta substituir un valor molt pròxim i mirar el signe del resultat. Amb $f(x)=\dfrac{1}{x-1}$:
+
+- Per l'esquerra, $x=0{,}99$ dóna $\dfrac{1}{-0{,}01}=-100$: es va a $-\infty$.
+- Per la dreta, $x=1{,}01$ dóna $\dfrac{1}{0{,}01}=100$: es va a $+\infty$.
+
+::: {.callout-tip}
+## Només importa el signe, no el valor
+
+No cal calcular el nombre exacte. N'hi ha prou amb determinar el signe del numerador i del denominador prop del punt.
+
+A $\dfrac{1}{x-1}$ a prop de $x=1$, el numerador sempre és positiu. El denominador és negatiu a l'esquerra i positiu a la dreta. Positiu entre negatiu dóna negatiu, i positiu entre positiu dóna positiu. Fet.
+:::
+
+::: {data-applet-apl="huecos"}
+:::
+
+## Asímptotes horitzontals i obliqües
+
+Aquestes dues es decideixen comparant els **graus** del numerador i del denominador. I són excloents: si n'hi ha una, no pot haver-hi l'altra.
+
+Sigui $n$ el grau de $P$ i $m$ el grau de $Q$.
+
+### Els quatre casos
+
+| Comparació | Resultat |
+|---|---|
+| $n < m$ | ASÍmptota horitzontal $y=0$ |
+| $n = m$ | ASÍmptota horitzontal $y = \dfrac{a_n}{b_m}$, quocient de coeficients principals |
+| $n = m+1$ | ASÍmptota **obliqua**, s'obté dividint |
+| $n > m+1$ | Ni horitzontal ni obliqua |
+
+::: {.callout-note}
+## D'on surt cada cas
+
+Pensa en qui guanya la cursa quan $x$ es fa enorme.
+
+Si el denominador té més grau, creix més ràpid, la fracció es fa diminuta i tendeix a zero. D'aquí el $y=0$.
+
+Si els graus són iguals, tots dos creixen al mateix ritme i l'única cosa que queda és la proporció entre els seus coeficients principals. A $\dfrac{3x^2+5}{2x^2-1}$ la asímptota és $y=\tfrac{3}{2}$, i els termes $5$ i $-1$ acaben sent irrellevants.
+
+Si el numerador guanya per un grau, la fracció creix com una recta, i aquesta recta és la asímptota obliqua.
+:::
+
+### Com es calcula l'obliqua
+
+Es divideix $P(x)$ entre $Q(x)$. El quocient és la asímptota:
+
+$$
+\frac{P(x)}{Q(x)} = C(x) + \frac{R(x)}{Q(x)}
+$$
+
+Com la resta $R$ té menor grau que $Q$, aquesta segona fracció tendeix a zero en allunyar-se. El que queda és $y = C(x)$, que en aquest cas és una recta perquè el quocient surt de grau 1.
+
+### Exemple
+
+Troba la asímptota obliqua de $f(x) = \dfrac{x^2+1}{x}$.
+
+Aquí la divisió és immediata sense necessitat de Ruffini:
+
+$$
+\frac{x^2+1}{x} = \frac{x^2}{x} + \frac{1}{x} = x + \frac{1}{x}
+$$
+
+Quan $x$ creix, el terme $\tfrac{1}{x}$ es fa menyspreable, i la funció es comporta com a $y=x$. Aquesta és la asímptota obliqua.
+
+::: {.callout-tip}
+## Com saber per quin costat va la gràfica
+
+Fixa't en el signe de la resta. A $f(x)=x+\dfrac{1}{x}$, aquesta resta és positiva quan $x>0$, així que el gràfic queda **per damunt** de la asímptota a la part dreta.
+
+I per a $x<0$ la resta és negatiu, de manera que queda **per sota**. Amb això ja saps de quin costat dibuixar cada branca, sense tabular ni un punt.
+:::
+
+::: {data-applet-apl="asintotas"}
+:::
+
+## Una drecera important en la derivada
+
+En derivar una racional apareix sempre aquesta estructura:
+
+$$
+f'(x) = \frac{P'(x)Q(x) - P(x)Q'(x)}{\bigl(Q(x)\bigr)^2}
+$$
+
+I el denominador està **al quadrat**, de manera que mai no és negatiu.
+
+Conseqüència pràctica: **el signe de la derivada el decideix només el numerador**. No cal estudiar el signe del denominador, únicament saber on s'anul·la per a excloure'l.
+
+::: {.callout-important}
+## No desenvolupis el denominador
+
+Escriu $\left(x^2-1\right)^2$ i deixeu-ho així. Mai ho expandeixis a $x^4-2x^2+1$.
+
+Hi ha dues raons. Primera, que per a resoldre $f'(x)=0$ només necessiteu el numerador. I segona, que la forma factoritzada t'ensenya d'un cop d'ull on estan els punts exclosos.
+
+Desenvolupar-ho és treball extra que a més amaga informació útil.
+:::
+
+## Exemple complet, pas a pas
+
+Representació $f(x) = \dfrac{x^2+1}{x}$.
+
+**1. Domini.** El denominador s'anul·la en $x=0$:
+
+$$
+\mathrm{Dom}(f) = \mathbb{R}-\{0\}
+$$
+
+**2. Corts.** El numerador $x^2+1$ mai s'anul·la, perquè $x^2 \geq 0$ implica $x^2+1 \geq 1$. Així que **no talla a l'eix $X$**.
+
+I no talla a l'eix $Y$ perquè $x=0$ no està en el domini. Aquesta funció no toca cap eix.
+
+**3. Simetria.** Substituïm:
+
+$$
+f(-x) = \frac{x^2+1}{-x} = -\frac{x^2+1}{x} = -f(x)
+$$
+
+És **impar**: simètrica respecte de l'origen. Això significa que basta estudiar $x>0$ i girar mitja volta.
+
+**4. Assumpcions.** Vertical a $x=0$, perquè el numerador val 1 aquí, diferent de zero. Comportament:
+
+- Per l'esquerra: numerador positiu, denominador negatiu, es va a $-\infty$.
+- Per la dreta: els dos positius, es va a $+\infty$.
+
+Graus: numerador 2, denominador 1. Com $2 = 1+1$, hi ha **síntota obliqua**, que ja calculem: $y=x$.
+
+**5. Monotonia.** Derivams:
+
+$$
+f'(x) = \frac{2x \cdot x - (x^2+1)\cdot 1}{x^2} = \frac{2x^2-x^2-1}{x^2} = \frac{x^2-1}{x^2}
+$$
+
+El denominador és positiu, de manera que el signe ho dóna $x^2-1$, que s'anul·la a $x=\pm 1$.
+
+Partim amb aquests dos valors i amb el punt exclòs:
+
+| Interval | Signe de $x^2-1$ | Comportament |
+|---|---|---|
+| $(-\infty,-1)$ | $+$ | creix |
+| $(-1,0)$ | $-$ | decreix |
+| $(0,1)$ | $-$ | decreix |
+| $(1,+\infty)$ | $+$ | creix |
+
+En $x=-1$ passa de créixer a decréixer: **màxim relatiu** en $(-1,-2)$.
+
+A $x=1$ passa de decréixer a créixer: **mínim relatiu** a $(1,2)$.
+
+**6. El dibuix.** Dues branques separades per la asímptota vertical. L'esquerra ve des de l'obliqua per sota, assoleix el màxim $(-1,-2)$ i baixa cap a $-\infty$. La dreta ve de $+\infty$, arriba al mínim $(1,2)$ i puja penjant-se a l'obliqua per damunt.
+
+::: {.callout-warning}
+## Un màxim per sota d'un mínim
+
+Fixa't en alguna cosa que desconcerta a molta gent: el màxim val $-2$ i el mínim val $2$. **El màxim està més avall que el mínim.**
+
+No és un error. Són extrems **relatius**, cadascun el major o menor de la seva pròpia branca. Com les dues branques estan separades per una asímptota, no es comparen entre si.
+
+Aquesta situació és habitual en racionals amb asímptota obliqua, i és un bon senyal que has entès el que significa «relatiu».
+:::
+
+::: {data-applet-apl="reprac"}
+:::
+
+## Les funcions de proporcionalitat inversa
+
+El cas més simple de racional mereix esment propi:
+
+$$
+f(x) = \frac{k}{x}
+$$
+
+El seu gràfic és una **hipérbola** amb dues branques, asímptota vertical $x=0$ i asímptota horitzontal $y=0$. Si $k>0$ les branques estan en el primer i tercer quadrant; si $k<0$, en el segon i quart.
+
+És senar, no té talls amb els eixos, no té extrems, i la seva derivada $f'(x)=-\dfrac{k}{x^2}$ mai s'anul·la.
+
+::: {.callout-note}
+## On apareix això en la vida real
+
+La proporcionalitat inversa està a tot arreu. El temps d'un viatge enfront de la velocitat, la pressió d'un gas enfront del seu volum, la intensitat de la llum enfront de la distància.
+
+I totes comparteixen el tret característic: en duplicar la causa, l'efecte es redueix a la meitat. La asímptota horitzontal $y=0$ expressa que l'efecte s'apropa a zero però mai ho aconsegueix.
+:::
+
+## Exercicis
+
+**1.** Troba el domini i les asímptotes de $f(x)=\dfrac{2x-1}{x+3}$.
+
+**2.** Determina si a $x=2$ la funció $f(x)=\dfrac{x^2-4}{x-2}$ té asímptota o buit.
+
+**3.** Troba les asímptotes de $f(x)=\dfrac{x^2}{x-1}$.
+
+**4.** Representa $f(x)=\dfrac{x}{x^2+1}$ seguint l'script complet.
+
+**5.** Pot una funció racional tallar a la seva asímptota horitzontal? Raona la resposta amb un exemple.
+
+**6.** Troba $a$ perquè $f(x)=\dfrac{ax+1}{x-2}$ tingui asímptota horitzontal $y=3$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** El denominador s'anul·la a $x=-3$, després $\mathrm{Dom}(f)=\mathbb{R}-\{-3\}$.
+
+Vertical: a $x=-3$ el numerador val $-7\neq 0$, de manera que sí que hi ha asímptota vertical.
+
+Horitzontal: els graus són iguals, ambdós 1, després $y=\dfrac{2}{1}=2$.
+
+**2.** El numerador $x^2-4=(x-2)(x+2)$ també s'anul·la a $x=2$. S'està simplificant:
+
+$$
+f(x)=\frac{(x-2)(x+2)}{x-2}=x+2 \quad \text{per a } x\neq 2
+$$
+
+És un **buit**, no una asímptota. La funció és la recta $y=x+2$ amb un punt suprimit a $(2,4)$.
+
+**3.** Vertical a $x=1$, perquè el numerador val 1 aquí.
+
+Graus 2 i 1, amb $2=1+1$, després hi ha obliqua. Dividint $x^2$ entre $x-1$ per Ruffini s'obté quocient $x+1$ i la resta 1:
+
+$$
+f(x)=x+1+\frac{1}{x-1}
+$$
+
+La asímptota obliqua és $y=x+1$.
+
+**4.** Domini: $x^2+1$ mai s'anul·la, després $\mathrm{Dom}(f)=\mathbb{R}$. És una racional **sin** asímptotes verticals.
+
+Corts: el numerador s'anul·la en $x=0$, i aquest punt està en el domini. Talla en l'origen, que és també el tall amb l'eix $Y$.
+
+Simetria: $f(-x)=\dfrac{-x}{x^2+1}=-f(x)$, és **impar**.
+
+Assumptes: grau 1 a dalt i 2 a baix, amb $1<2$, després horitzontal $y=0$. Sense obliqua.
+
+Monotonia: és la funció de l'exercici 4 de l'apartat 1:
+
+$$
+f'(x)=\frac{1-x^2}{(x^2+1)^2}
+$$
+
+Creix a $(-1,1)$ i decreix fora. Mínim a $\left(-1,-\tfrac{1}{2}\right)$ i màxim a $\left(1,\tfrac{1}{2}\right)$.
+
+La gràfica és una corba contínua que puja des de $y=0$ per sota, arriba al mínim, creua l'origen, assoleix el màxim i torna cap a $y=0$ per sobre.
+
+**5.** **Sí que podeu **, i aquest exercici 4 és la prova: la vostra asímptota horitzontal és $y=0$ i la funció talla l'eix $X$ a l'origen.
+
+La confusió ve de creure que una asímptota és una frontera infranquejable. No ho és. Una asímptota descriu el comportament **a l'infinit**, i no diu res sobre el que passa a la zona central del gràfic.
+
+El que no pot fer una funció és tallar una asímptota **vertical**, perquè això exigiria estar definida en un punt que precisament no està en el domini.
+
+**6.** Els graus del numerador i del denominador són ambdós 1, així que la asímptota horitzontal és el quocient dels coeficients principals:
+
+$$
+y=\frac{a}{1}=a
+$$
+
+Perquè valgui 3 fa falta $a=3$. La funció és $f(x)=\dfrac{3x+1}{x-2}$.
+:::
+
+## Resum del tema
+
+| Element | Com s'obté |
+|---|---|
+| Domini | Exclou els zeros del denominador |
+| ASÍmptota vertical | Cero del denominador que **no** anul·la el numerador |
+| Hueco | Cero que anul·la numerador i denominador alhora |
+| Horitzontal $y=0$ | Grau de dalt menor que el de baix |
+| Horitzontal $y=a_n/b_m$ | Graus iguals |
+| Obliqua | Grau de dalt just un més, es divideix |
+| Signe de $f'$ | Ho decideix només el numerador, perquè el denominador va al quadrat |
+
+Amb aquest apartat es tanca el tema i també el bloc d'anàlisi del curs. Has recorregut el camí complet: de la taxa de variació mitjana a la derivada, de la derivada a les regles de càlcul, i de les regles a la lectura d'una funció sencera a partir del signe de dues derivades.

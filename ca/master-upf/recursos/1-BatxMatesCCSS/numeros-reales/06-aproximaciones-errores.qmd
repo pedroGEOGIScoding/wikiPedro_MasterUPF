@@ -1,0 +1,287 @@
+---
+title: "Tema 1.6 Aproximacions i errors"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Nombres reals"
+filename: 06-aproximaciones-errores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Aproximació per arrodoniment i per truncament, xifres significatives, error absolut i error relatiu en percentatge, arrodoniment a xifres significatives i criteris per a decidir la precisió adequada, amb exemples comparats d'economia i mesura."
+categories: [nombres reals, 1 Batx, matemàtiques CCSS, aproximacions, errors, xifres significatives]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Per què gairebé mai es treballa amb el valor exacte
+
+Els nombres reals tenen, en general, infinites xifres decimals. En la vida real no es poden usar totes:
+
+- Si vols comprar un terç de metre de cinta, no li demanen al dependent $0{,}333\ldots$ metres: li demanen $33$ o $34$ centímetres.
+- Un foli A4 mesura $29{,}7$ cm amb una regla que arriba al mil·límetre. Si el divideixen en $8$ parts, la calculadora diu $3{,}7125$ cm, però la regla no distingeix aquesta precisió: el raonable és $3{,}7$ cm.
+- En un examen de $9$ preguntes iguals tens $5$ bé. La nota és $10 \cdot 5 : 9 = 5{,}5555\ldots$; escriure tots aquests decimals seria fingir que es pot distingir una part entre deu mil milions de l'examen. L'assenyat és $5{,}6$.
+
+::: {.callout-important}
+## Idea clau
+
+Aproximar no és «fer trampa» ni «tenir menys cura»: és **dir la veritat sobre el que realment se sap**. Escriure més xifres de les que les dades permeten és una forma de mentir amb nombres.
+:::
+
+Una **aproximació** d'un nombre real $x$ és un altre número $\tilde{x}$, amb poques xifres, que s'usa en el seu lloc. Aproximar **per defecte** significa quedar-se per sota del valor real, i **per excés**, quedar-se per damunt.
+
+## Aproximació per truncament
+
+::: {.callout-note}
+## Truncament
+
+Trunca un nombre a $d$ decimals consisteix en **suprimir** totes les xifres a partir del decimal $d$-èsim, sense modificar les que es conserven.
+:::
+
+Exemples amb $\pi = 3{,}14159265\ldots$
+
+$$
+\pi \approx 3{,}1 \ (\text{1 decimal}), \qquad
+\pi \approx 3{,}14 \ (\text{2 decimals}), \qquad
+\pi \approx 3{,}1415 \ (\text{4 decimals}).
+$$
+
+En els nombres positius, el truncament és sempre una aproximació **per defecte**: el valor que s'obté mai supera a l'exacte. És el que fa, per exemple, un sortidor que només cobra cèntims sencers, o un comptador que només compta unitats completes.
+
+## Aproximació per arrodoniment
+
+::: {.callout-note}
+## Regla de l'arrodoniment
+
+Per a arrodonir $d$ decimals:
+
+1. Localitza la **xifra d'arrodoniment**, la qual ocupa el lloc decimal $d$-èsim.
+2. Mira **només la xifra següent**.
+3. Si aquesta xifra és menor que $5$, la xifra d'arrodoniment es queda igual.
+4. Si és $5$ o més gran, se suma una unitat a la xifra d'arrodoniment.
+5. Se suprimeixen totes les xifres posteriors.
+:::
+
+**Exemple resolt 1.** Arrodoneix $\pi = 3{,}1415926535\ldots$ a les deumil·lèsimes. La xifra de les deumil·lèsimes és $5$ i la següent és $9 \geq 5$, de manera que se suma una unitat: $\pi \approx 3{,}1416$. Comproveu que, efectivament, $\pi$ està més a prop de $3{,}1416$ que $3{,}1415$.
+
+**Exemple resolt 2.** Arrodoneix $\sqrt{2} = 1{,}41421356\ldots$ a les centèsimes. La xifra de les centèsimes és $1$ i la següent és $4 < 5$, després es deixa igual: $\sqrt{2} \approx 1{,}41$.
+
+**Exemple resolt 3.** Arrodoneix $5{,}995$ a les centèsimes. En sumar una unitat a l'última xifra es produeix un arrossegament: $5{,}995 \approx 6{,}00$. **Els dos zeros cal escriure'ls**, perquè indiquen fins a on s'ha arrodonit.
+
+**Exemple resolt 4.** Arrodoneix $7\,555\,555$ als milers: $7\,556\,000$. Cal completar amb zeros a la dreta, perquè el nombre continua sent de la mateixa grandària.
+
+**Exemple resolt 5.** Arrodoneix $8{,}94999$ a les dècimes. Es mira **només** el $4$, no tota la cua: $8{,}9$.
+
+::: {.callout-warning}
+## Error freqüent
+
+Arrodoneix «en cadena»: $8{,}94999 \to 8{,}9500 \to 8{,}95 \to 9{,}0$. Està malament. La regla mira **una única xifra**, la immediatament següent a la d'arrodoniment. Arrodonir per etapes infla el resultat.
+:::
+
+::: {.callout-tip}
+## Dos criteris pràctics
+
+- Si el resultat d'un problema són euros, s'arrodoneix **sempre en els cèntims**.
+- Si voleu donar un resultat amb $2$ decimals, treballeu amb $3$ o $4$ en els passos intermedis i arrodoneix **només al final**. Amb $A = 9{,}65$, $B = 6{,}98$ i $C = 4{,}99$, calcular $(A \cdot B) \cdot C^{2}$ arrodonint pel camí dóna $1\,677{,}26$, mentre que el resultat correcte, arrodonint només al final, és $1\,677{,}20$.
+:::
+
+### Applet · Arrodoniment i truncament {.unnumbered}
+
+::: {#panel-aproxima .applet-panel data-applet-re="aproxima"}
+:::
+
+## Xifres significatives
+
+::: {.callout-note}
+## Xifres significatives
+
+Són les xifres «amb valor» que s'utilitzen per a expressar un número aproximat: les que aporten informació sobre la quantitat mesurada, no les que només situen la coma.
+:::
+
+Regles per explicar-les:
+
+1. Tota xifra **diferent de zero** és significativa: $7{,}42$ té $3$ i $89{,}053$ té $5$.
+2. Els **zeros intermedis** són significatius: $2\,004$ té $4$ xifres significatives i $7\,000{,}03$ té $6$.
+3. Els **zeros a l'esquerra mai** són significatius, només col·loquen la coma: $0{,}0002$ té $1$ xifra significativa.
+4. Els **zeros finals darrere de la coma sí** ho són, perquè informen de la precisió de la mesura: $65{,}00$ té $4$ xifres significatives, i escriure-ho així afirma que s'ha mesurat fins a les centèsimes.
+
+::: {.callout-warning}
+## El cas ambigu dels sencers acabats en zeros
+
+A $30\,000$ no se sap quantes xifres són significatives: podrien ser $1$, $2$, $3$, $4$ o $5$, segons en quin ordre s'hagi aproximat. La notació científica desfà l'ambigüitat:
+
+$$
+3 \cdot 10^{4} \ (1\ \text{xifra}), \quad
+3{,}0 \cdot 10^{4} \ (2), \quad
+3{,}00 \cdot 10^{4} \ (3), \quad
+3{,}0000 \cdot 10^{4} \ (5).
+$$
+:::
+
+::: {.callout-important}
+## Idea clau
+
+La precisió d'una aproximació es mesura millor pel nombre de **xifres significatius** que pel nombre de decimals. $0{,}0002$ té quatre decimals i només una xifra significativa: es coneix amb molt poca precisió.
+:::
+
+### Arrodoniment a un nombre donat de xifres significatives
+
+Es procedeix igual que en l'arrodoniment decimal, però comptant les xifres significatives des de la primera diferent de zero.
+
+**Exemple resolt 6.** Arrodoneix $3{,}7182$ a $1$, $2$, $3$ i $4$ xifres significatives:
+
+$$
+4 ; \qquad 3{,}7 ; \qquad 3{,}72 ; \qquad 3{,}718 .
+$$
+
+**Exemple resolt 7.** Arrodoneix $42{,}27$ a $3$ xifres significatives: $42{,}3$. I a $2$: $42$.
+
+**Exemple resolt 8.** Arrodoneix $\dfrac{1}{9} = 0{,}1111\ldots$ a $3$ xifres significatives: $0{,}111$. Els zeros de l'esquerra no compten.
+
+**Exemple resolt 9.** Arrodoneix $2\,785\,400$ (nombre de persones en atur) a $2$ xifres significatives: $2{,}8 \cdot 10^{6}$, és a dir, «uns $2{,}8$ milions». Així és com es comuniquen aquestes xifres en la premsa, i així és com ha d'interpretar-se la seva precisió.
+
+### Applet · Xifres significatives {.unnumbered}
+
+::: {#panel-cifrasSignificativas .applet-panel data-applet-re="cifrasSignificativas"}
+:::
+
+## Error absolut
+
+::: {.callout-note}
+## Error absolut
+
+Si $x$ és el valor exacte i $\tilde{x}$ una aproximació seva, el **error absolut** és
+
+$$
+E_a = |x - \tilde{x}| .
+$$
+
+Es mesura en les mateixes unitats que el nombre i representa la **distància** entre els dos valors en la recta real.
+:::
+
+**Exemple resolt 10.** Si s'aproxima $\pi \approx 3{,}1416$, l'error absolut és
+
+$$
+E_a = |\pi - 3{,}1416| = |3{,}14159265\ldots - 3{,}1416| \approx 0{,}0000073 ,
+$$
+
+unes set milionèsimes.
+
+**Exemple resolt 11.** Si s'aproxima $\sqrt{3} \approx 1{,}73$, com $\sqrt{3} = 1{,}7320508\ldots$,
+
+$$
+E_a = |1{,}7320508\ldots - 1{,}73| \approx 0{,}0021 .
+$$
+
+::: {.callout-warning}
+## Cura
+
+Si no coneixeu el valor exacte —i en una mesura real mai ho coneixes— **no podeu calcular l'error absolut**. Només pots acotar-ho, és a dir, garantir que no passa d'una certa quantitat. D'això tracta l'apartat següent.
+:::
+
+## Error relatiu
+
+L'error absolut no basta per jutjar la qualitat d'una aproximació: equivocar-se en $1$ metre en mesurar un camp de futbol és greu, i equivocar-se en $1$ metre en mesurar la distància entre Madrid i Barcelona és irrellevant.
+
+::: {.callout-note}
+## Error relatiu
+
+$$
+E_r = \frac{E_a}{|x|} = \frac{|x - \tilde{x}|}{|x|} ,
+$$
+
+que sol expressar-se en tant per cent multiplicant per $100$. No té unitats, de manera que permet comparar aproximacions de magnituds completament diferents. Si no es coneix el valor exacte, se substitueix per l'aproximat: la diferència és menyspreable.
+:::
+
+**Exemple resolt 12.** Amb $\sqrt{3} \approx 1{,}73$ i $E_a \approx 0{,}0021$:
+
+$$
+E_r = \frac{0{,}0021}{1{,}7320508\ldots} \approx 0{,}0012 \longrightarrow 0{,}12\,\% .
+$$
+
+**Exemple resolt 13 (comparació).** Es tenen dues aproximacions: $A = 7{,}4$ amb $E_a \leq 0{,}05$ i $B = 970$ amb $E_a \leq 5$. L'error absolut de $B$ és cent vegades major, però:
+
+$$
+A: \ E_r \leq \frac{0{,}05}{7{,}4} \approx 0{,}0068 \longrightarrow 0{,}68\,\% ,
+\qquad
+B: \ E_r \leq \frac{5}{970} \approx 0{,}0052 \longrightarrow 0{,}52\,\% .
+$$
+
+Proporcionalment, l'aproximació **millor és la de $B$**.
+
+**Exemple resolt 14 (dades socials).** El nombre d'habitants d'un país és $47\,615\,034$ i es publica arrodonit com $47\,600\,000$:
+
+$$
+E_a = 15\,034 , \qquad
+E_r = \frac{15\,034}{47\,615\,034} \approx 0{,}000316 \longrightarrow 0{,}032\,\% .
+$$
+
+Un error absolut de quinze mil persones sona enorme, però és un error relatiu de tres centèsimes d'un per cent: l'aproximació és perfectament raonable per a parlar de població.
+
+::: {.callout-tip}
+## Criteri de precisió
+
+Un error relatiu per sota del $1\,\%$ sol considerar-se acceptable en mesures escolars i en dades socioeconòmiques. Per a càlculs financers amb diners s'exigeix molt més: l'arrodoniment es fa en el cèntim, i la llei obliga a especificar el criteri.
+:::
+
+### Applet · Error absolut i error relatiu {.unnumbered}
+
+::: {#panel-errores .applet-panel data-applet-re="errores"}
+:::
+
+## Comparació d'aproximacions: una taula resum
+
+Per a $x = \pi$, amb diferents criteris:
+
+| Aproximació | Mètode | Xifres significatives | Error absolut | Error relatiu |
+|---|---|---|---|---|
+| $3$ | arrodoniment a unitats | 1 | $0{,}1416$ | $4{,}507\,\%$ |
+| $3{,}1$ | truncament a 1 decimal | 2 | $0{,}0416$ | $1{,}324\,\%$ |
+| $3{,}14$ | arrodoniment a 2 decimals | 3 | $0{,}0016$ | $0{,}051\,\%$ |
+| $3{,}1416$ | arrodoniment a 4 decimals | 5 | $0{,}0000073$ | $0{,}00023\,\%$ |
+| $\dfrac{22}{7}$ | fracció clàssica | — | $0{,}00126$ | $0{,}040\,\%$ |
+
+Fixa't en dues coses. Primera: **cada xifra significativa més divideix l'error aproximadament entre deu**. Segona: la fracció $\tfrac{22}{7}$, coneguda des de l'Antiguitat, és millor que $3{,}14$ amb només dues xifres en joc; les aproximacions racionals poden ser sorprenentment eficients.
+
+::: {.callout-caution}
+## Pensament crític
+
+Quan un titular diu «l'atur baixa en 4 300 persones», convé preguntar-se per la precisió de la dada. Si l'enquesta que el produeix té un marge d'error de desenes de milers de persones, aquesta variació està **per sota de l'error** i no significa res. Comparar una diferència amb la cota d'error de les dades és el primer reflex crític davant qualsevol estadística.
+:::
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a practicar aquest apartat amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa la [Calculadora de Notació Científica](../../calculadora_notacion_cientifica.html).
+:::
+
+## Errors freqüents
+
+1. Arrodoneix mirant més d'una xifra o arrodonint per etapes: $8{,}94999$ s'arrodoneix a $8{,}9$, no a $9{,}0$.
+2. Confon arrodonir amb truncar: trunqueu $3{,}19$ a un decimal $3{,}1$; arrodoneix a $3{,}2$.
+3. No escriviu els zeros finals que indiquen la precisió: si l'arrodoniment és $6{,}00$, escriviu $6$ perd informació.
+4. Comptar com a significatius els zeros de l'esquerra: $0{,}0002$ té una sola xifra significativa.
+5. Oblida que $65$ i $65{,}00$ no expressen la mateixa precisió.
+6. Donar l'error absolut amb signe negatiu: l'error absolut és un valor absolut, sempre $\geq 0$.
+7. Calcular l'error relatiu dividint per l'aproximació quan es coneix el valor exacte (encara que en la pràctica la diferència sigui mínima, la definició divideix pel valor exacte).
+8. Expressar l'error relatiu com si fos un percentatge sense multiplicar per $100$: $0{,}0012$ és $0{,}12\,\%$, no $0{,}0012\,\%$.
+9. Arrodoneix en els passos intermedis i arrossega l'error fins al resultat final.
+10. Copia totes les xifres de la calculadora en la resposta: si les dades tenen tres xifres significatives, el resultat no pot tenir nou.
+
+## Què has de saber fer
+
+- Aproximar un nombre per truncament i per arrodoniment al nombre de decimals demanat, aplicant la regla correctament.
+- Distingir aproximacions per defecte i per excés.
+- Comptar les xifres significatives d'un número escrit i explicar el paper de cada zero.
+- Arrodonir a un nombre donat de xifres significatives i expressar el resultat en notació científica.
+- Resoldre l'ambigüitat dels sencers acabats en zeros mitjançant notació científica.
+- Calcular l'error absolut i l'error relatiu d'una aproximació, i expressar el relatiu en percentatge.
+- Comparar dues aproximacions de magnituds diferents i decidir quin és proporcionalment millor.
+- Triar la precisió adequada a la situació: cèntims en diners, mil·límetres amb una regla mil·limetrada, xifres significatives coherents amb les dades.
+- Interpretar críticament dades estadístiques publicades, valorant si una diferència està per damunt o per sota de l'error de les dades.

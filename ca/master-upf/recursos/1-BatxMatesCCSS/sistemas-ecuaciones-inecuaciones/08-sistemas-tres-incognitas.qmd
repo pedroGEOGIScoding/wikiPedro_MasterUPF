@@ -1,0 +1,540 @@
+---
+title: "Tema 4.8 Sistemes lineals amb tres incògnites"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Sistemes d'equacions i inequacions"
+filename: 08-sistemas-tres-incognitas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Equacions lineals amb tres incògnites, forma general d'un sistema 3×3, la terna ordenada com a solució i la seva comprovació, interpretació geomètrica de cada equació com un pla i de la solució com a intersecció, les posicions relatives de tres plans i la seva correspondència amb sistemes compatibles determinats, indeterminats i incompatibles, sistemes escalonats i resolució per substitució successiva cap enrere, sistemes amb més o menys equacions que manipulables."
+categories: [sistemes d'equacions, 1 Batx, matemàtiques CCSS, tres incògnites, plànols, sistemes escalonats, classificació de sistemes]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De dues incògnites a tres
+
+Fins ara tots els sistemes que has resolt tenien dues incògnites, i això t'ha permès recolzar-te constantment en un dibuix: cada equació era una recta del pla i resoldre el sistema era localitzar el punt on es tallaven. Aquest suport visual és còmode, però és també una limitació, perquè la immensa majoria de les situacions reals tenen més de dues dades desconeixes.
+
+Pensa en un problema tan corrent com aquest: en una reunió hi ha homes, dones i nens; es coneix el total d'assistents, es coneix la relació entre el nombre de nens i el d'adults, i es coneix els diners recaptats amb tres preus d'entrada diferents. Hi ha **tres** quantitats desconegudes i **tres** informacions. Amb dues incògnites no cap: fa falta ampliar el marc.
+
+La bona notícia és que gairebé res de l'après es perd. Les idees **solució**, **sistema equivalent**, de **transformació permesa** i de **classificació en compatible determinat, compatible indeterminat i incompatible** funcionen exactament igual. El que canvia és el nombre de comptes i, sobretot, la imatge geomètrica: en lloc de rectes en un pla, ara tindrem **plans a l'espai**.
+
+## Equacions lineals amb tres incògnites
+
+::: {.callout-note}
+## Definició
+
+Una **equació lineal amb tres incògnites** és tota equació que es pot escriure en la forma
+$$
+ax + by + cz = d,
+$$
+on $x$, $y$, $z$ són les **incògnites**; $a$, $b$, $c$ són els **coeficients**, i $d$ és el **terme independent**.
+
+És «lineal» perquè cada incògnita apareix elevada a la primera potència, multiplicada només per números, sense productes entre incògnites, sense arrels, sense denominadors amb lletres i sense funcions.
+:::
+
+Convé tenir clar quin **no** és lineal. No ho són $x^2 + y - z = 1$ (hi ha un quadrat), ni $xy + z = 4$ (hi ha un producte d'incògnites), ni $\dfrac{1}{x} + y + z = 0$ (la incògnita està en un denominador), ni $\sqrt{x} + y = z$. En canvi sí que són lineals $-3x + \dfrac{y}{2} - z = 0$ (el $2$ és un nombre, no una incògnita) i $0{,}5x - y = 7$, on falta la $z$: això significa simplement que el seu coeficient és $c = 0$.
+
+::: {.callout-note}
+## Solució d'una equació lineal amb tres incògnites
+
+Una **solució** és cada **terna ordenada** de nombres $(x_0, y_0, z_0)$ que, substituïda en l'equació, la converteix en una igualtat numèrica veritable.
+
+L'ordre importa: $(1, 2, 3)$ i $(3, 2, 1)$ són ternes diferents, encara que tinguin els mateixos nombres.
+:::
+
+**Exemple 1.** A l'equació $3x + 4y - 2z + t = 15$ hi ha quatre incògnites ($x$, $y$, $z$, $t$), els coeficients són $3$, $4$, $-2$ i $1$, i el terme independent és $15$. La quaterna $x=1$, $y=3$, $z=2$, $t=4$ és solució, perquè
+$$
+3\cdot 1 + 4\cdot 3 - 2\cdot 2 + 4 = 3 + 12 - 4 + 4 = 15 .
+$$
+L'exemple mostra que la idea s'estén sense cap canvi a quatre o més incògnites; nosaltres treballarem gairebé sempre amb tres.
+
+Una sola equació lineal amb tres incògnites té **infinites** solucions, i a més amb molta llibertat: pots triar lliurement dos de les tres incògnites i la tercera queda determinada. Per exemple, a $x + y + z = 6$, si decidiu $y = 2$ i $z = 1$, llavors $x = 3$. Aquesta doble llibertat es tradueix geomètricament en què el conjunt de solucions és una superfície de dues dimensions: **un pla**.
+
+## Sistemes de tres equacions amb tres incògnites
+
+::: {.callout-note}
+## Forma general de sistema $3\times 3$
+
+$$
+\left\{
+\begin{array}{rcrcrcr}
+a_1x & + & b_1y & + & c_1z & = & d_1 \\
+a_2x & + & b_2y & + & c_2z & = & d_2 \\
+a_3x & + & b_3y & + & c_3z & = & d_3
+\end{array}
+\right.
+$$
+
+Els nombres $a_i$, $b_i$, $c_i$ són els **coeficients** i els $d_i$ els **termes independents**. Una **solució del sistema** és una terna $(x_0,y_0,z_0)$ que verifica **les tres equacions alhora**. **Resol ** el sistema és trobar totes les solucions; **discuteix-lo** és a dir quantes té sense necessitat de calcular-les.
+:::
+
+La paraula clau de la definició és **a la vegada**. Un error molt repetit consisteix a trobar valors que compleixen dos de les tres equacions i donar-los per bons. Amb tres equacions cal comprovar les tres, sense excepció.
+
+**Exemple 2.** És $(1,-1,0)$ solució del sistema
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 2y & - & z & = & -1 \\
+2x & - & y & + & 3z & = & 3 \\
+5x & + & y & + & 2z & = & 4
+\end{array}
+\right. \ ?
+$$
+
+Substituïm ordenadament $x=1$, $y=-1$, $z=0$ en cada equació:
+
+- Primera: $1 + 2\cdot(-1) - 0 = 1 - 2 = -1$. Coincideix amb $-1$. **Es compleix.**
+- Segona: $2\cdot 1 - (-1) + 3\cdot 0 = 2 + 1 = 3$. Coincideix amb $3$. **Es compleix.**
+- Tercera: $5\cdot 1 + (-1) + 2\cdot 0 = 5 - 1 = 4$. Coincideix amb $4$. **Es compleix.**
+
+Les tres es compleixen, després $(1,-1,0)$ **és** solució del sistema.
+
+**Exemple 3.** I la terna $(0,0,1)$ en el mateix sistema? Primera equació: $0 + 0 - 1 = -1$, correcte. Segona: $0 - 0 + 3 = 3$, correcte. Tercera: $0 + 0 + 2 = 2 \neq 4$. **No és solució.** Dos encerts i una fallada basten per a descartar-la: no hi ha solucions «parcials».
+
+::: {.callout-caution}
+## Substituir és substituir, amb signes i tot
+
+En comprovar una terna, escriviu sempre els valors **entre parèntesis**: $2\cdot 1 - (-1) + 3\cdot 0$. Si introduïu $2 - -1$ sense parèntesis, és una qüestió de temps que perdeu un signe. I no reutilitzen resultats d'una equació en una altra: cada equació es comprova des de zero.
+:::
+
+### Applet · Comprovació de ternes en un sistema 3×3 {.unnumbered}
+
+Escriu les tres equacions del sistema (una per línia, amb el format habitual `2x-y+3z=3`, admetent coeficients negatius, fraccions com `3/4` i decimals amb coma) i a continuació una terna $(x_0,y_0,z_0)$. L'applet substitueix la terna en cada equació per separat, mostra el valor que pren el primer membre, el compara amb el terme independent i marca amb claredat quins es compleixen i quins no. Observa que només quan **les tres** queden marcades la terna és solució del sistema.
+
+::: {#panel-ternaSolucion .applet-panel data-applet-sys="ternaSolucion"}
+:::
+
+Prova a partir d'una solució correcta i modifica **una sola** de les tres coordenades: veureu com normalment fallen diverses equacions alhora. Prova també ternes que satisfacin exactament dues equacions; t'ajudarà a interioritzar que aquest cas, geomètricament, correspon a un punt que està en dos dels plans però no en el tercer.
+
+## Interpretació geomètrica: cada equació és un pla
+
+En dues incògnites, l'equació $ax + by = c$ representava una **recta** del pla. Amb tres incògnites, la situació es trasllada a l'espai de tres dimensions, on cada punt ve donat per tres coordenades $(x,y,z)$.
+
+::: {.callout-important}
+## Una equació lineal amb tres incògnites és un pla
+
+El conjunt de punts $(x,y,z)$ de l'espai que verifiquen $ax + by + cz = d$ (amb $a$, $b$, $c$ no tots nuls) és un **pla**.
+
+En conseqüència, un sistema de tres equacions amb tres incògnites descriu **tres plans**, i el seu conjunt de solucions és exactament la **intersecció** d'aquests tres plans.
+:::
+
+Aquesta traducció és molt rendible, perquè converteix una pregunta algebraica («quants solucions té?») en una pregunta geomètrica («com es tallen tres plans?») que la intuïció maneja molt millor. I la llista de possibilitats és curta: dos plans diferents o són paral·lels, o es tallen en una recta; en afegir el tercer, la intersecció comuna només pot ser **un punt**, **una recta**, **un pla sencer** o **el conjunt buit**.
+
+Fixa't en el paral·lelisme amb el cas de dues incògnites. Allà, dues rectes es tallaven en un punt (sistema compatible determinat), eren paral·leles (incompatible) o coincidien (compatible indeterminat). Aquí la classificació és la mateixa, però hi ha més maneres geomètriques diferents d'arribar a cadascuna d'elles.
+
+## Els tres tipus de sistema i les seves imatges
+
+::: {.callout-note}
+## Classificació
+
+- **Sistema compatible determinat (SCD):** té una **única** solució. Els tres plans tenen exactament **un punt** comú.
+- **Sistema compatible indeterminat (SCI):** té **infinites** solucions. Els tres plans comparteixen **una recta** (infinites solucions amb un paràmetre) o són **el mateix pla** (infinites solucions amb dos paràmetres).
+- **Sistema incompatible (SI):** **no té** solució. Els tres plans **no tenen cap punt** en comú.
+:::
+
+Val la pena detallar com pot produir-se cada cas, perquè en els exercicis apareixen tots:
+
+**Un punt (SCD).** Els tres plans es tallen dos a dos en rectes diferents que concorren en un punt, com el racó d'una habitació: sòl i dues parets es troben en una única cantonada.
+
+**Una recta (SCI amb un paràmetre).** Els tres plans passen per una mateixa recta, com les tres fulles d'un llibre obert que comparteixen el llom. També ocorre si dos dels plans són coincidents i el tercer els talla.
+
+**Un pla (SCI amb dos paràmetres).** Les tres equacions descriuen el mateix pla; una és múltiple d'una altra i la tercera també. Qualsevol punt del pla és solució.
+
+**Sense solució (SI).** Aquí hi ha diverses formes geomètriques diferents:
+
+- Els tres plans són ** paral·lels** i diferents (imagina tres prestatges d'una llibreria).
+- **Dos són paral·lels** i el tercer els talla: cada tall és una recta, però no hi ha punt comú als tres.
+- Els tres es tallen **dos a dos** en tres rectes **paral·leles** diferents, formant una espècie de **prisma triangular** sense tapes. Aquest cas és traït: qualsevol parella de plans es talla, i no obstant això no hi ha cap punt que estigui en els tres.
+
+::: {.callout-warning}
+## Que es tallin dos a dos no garanteix solució
+
+El cas del prisma triangular és el millor antídot contra un raonament temptador i fals: «com cada parell d'equacions té solució, el sistema ha de tenir-la». No és cert. La compatibilitat és una propietat del sistema **complet**, no de les vostres parelles.
+:::
+
+### Applet · Posicions relatives de tres plans {.unnumbered}
+
+L'applet presenta un esquema de les posicions que poden adoptar tres plans en l'espai i l'enllaça amb el tipus de sistema corresponent. Tria un escenari (plans secants en un punt, amb recta comuna, coincidents, paral·lels, dos paral·lels i un assecant, o prisma triangular), observa l'esquema i llegeix el sistema que el produeix juntament amb la seva classificació i el seu conjunt de solucions. Presta atenció a què distingeix geomètricament el SCI de recta del SCI de pla.
+
+::: {#panel-planos3 .applet-panel data-applet-sys="planos3"}
+:::
+
+Després de recórrer tots els escenaris, intenta l'exercici invers: mira un sistema i anticipa el dibuix abans de prémer. Aquesta capacitat d'imaginar la configuració és la que després et permetrà interpretar un resultat algebraic sense quedar-te només amb els comptes.
+
+## Sistemes escalonats: el cas que es resol només
+
+Hi ha una família de sistemes $3\times 3$ que es resol gairebé sense esforç, i serà la peça central de tot el que ve després.
+
+::: {.callout-note}
+## Sistema escalonat (o triangular)
+
+Un sistema és **escalonat** quan cada equació té, almenys, una incògnita menys que l'anterior:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+Ax & + & By & + & Cz & = & D \\
+ &  & B'y & + & C'z & = & D' \\
+ &  &  &  & C''z & = & D''
+\end{array}
+\right.
+$$
+:::
+
+La seva resolució és immediata i es fa **de baix a dalt**, procediment que rep el nom de **substitució cap enrere**: de la tercera equació s'enlaira $z$; aquest valor es porta a la segona i s'obté $y$; amb ambdós se'n va a la primera i s'obté $x$.
+
+**Exemple 4.** Ressol
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 0 \\
+ & - & y & - & 4z & = & 7 \\
+ &  &  &  & 3z & = & -6
+\end{array}
+\right.
+$$
+
+De la tercera: $3z = -6 \Rightarrow z = -2$.
+
+A la segona: $-y - 4\cdot(-2) = 7 \Rightarrow -y + 8 = 7 \Rightarrow -y = -1 \Rightarrow y = 1$.
+
+A la primera: $x + 1 + (-2) = 0 \Rightarrow x - 1 = 0 \Rightarrow x = 1$.
+
+La solució és $(1, 1, -2)$, i el sistema és **compatible determinat**. Comprovació en l'equació que no es va usar per aïllar res nou, la primera: $1 + 1 - 2 = 0$. Correcte.
+
+L'última equació del sistema escalonat és la que mana, i val la pena avançar ja el que ocorre segons el seu aspecte:
+
+- Si és $C''z = D''$ amb $C'' \neq 0$, hi ha un únic valor de $z$ i el sistema és **SCD**.
+- Si $0z = 0$, és a dir, una **fila nul·la**, aquesta equació no aporta informació: sobra, i el sistema passa a tenir dues equacions útils amb tres incògnites. És **SCI**.
+- Si $0z = D''$ queda amb $D'' \neq 0$, tenim una **fila incompatible**: cap nombre multiplicat per zero dóna un valor diferent de zero. El sistema és **SI**.
+
+Tot el treball del mètode de Gauss, que veuràs en l'apartat següent, consisteix precisament a transformar qualsevol sistema en un escalonat equivalent per a poder llegir la resposta en aquesta última fila.
+
+## Resolució per substitució successiva
+
+Abans de disposar d'un mètode sistemàtic, un sistema $3\times 3$ es pot atacar amb la tècnica que ja coneixes: **aïllar una incògnita i substituir-la** en les altres equacions, reduint el problema a un sistema $2\times 2$ i després a una equació de primer grau.
+
+**Exemple 5 (complet).** Ressol
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 2y & - & z & = & -1 \\
+2x & - & y & + & 3z & = & 3 \\
+5x & + & y & + & 2z & = & 4
+\end{array}
+\right.
+$$
+
+**Pas 1. Triar bé què es buida.** Convé una incògnita amb coeficient $1$ o $-1$, per a no arrossegar fraccions. En la primera equació, $x$ té coeficient $1$:
+$$
+x = -1 - 2y + z .
+$$
+
+**Pas 2. Substituir en les altres dues.** En la segona:
+$$
+2(-1 - 2y + z) - y + 3z = 3 \;\Longrightarrow\; -2 - 4y + 2z - y + 3z = 3 \;\Longrightarrow\; -5y + 5z = 5 .
+$$
+Dividint entre $5$: $-y + z = 1$, és a dir, $y = z - 1$.
+
+**Pas 3. Expressa també $x$ en funció de $z$.** Com $x = -1 - 2y + z$ i $y = z-1$:
+$$
+x = -1 - 2(z-1) + z = -1 - 2z + 2 + z = 1 - z .
+$$
+
+**Pas 4. Portar tot a l'equació que encara no s'ha usat.** En la tercera:
+$$
+5(1-z) + (z-1) + 2z = 4 \;\Longrightarrow\; 5 - 5z + z - 1 + 2z = 4 \;\Longrightarrow\; 4 - 2z = 4 \;\Longrightarrow\; z = 0 .
+$$
+
+**Pas 5. Recuperar les altres incògnites.**
+$$
+x = 1 - z = 1, \qquad y = z - 1 = -1, \qquad z = 0 .
+$$
+
+**Pas 6. Comprova en el sistema original.** $1 - 2 - 0 = -1$; $2 + 1 + 0 = 3$; $5 - 1 + 0 = 4$. Les tres equacions es compleixen: la solució és $(1,-1,0)$ i el sistema és compatible determinat. Geomètricament, els tres plans es tallen en aquest únic punt.
+
+::: {.callout-tip}
+## Tria la incògnita més còmoda, no la primera que vegi
+
+Abans de aïllar, recorre les nou caselles de coeficients cercant un $1$ o un $-1$. Desplaça $x$ de $7x + 3y - 5z = 2$ produeix fraccions amb el denominador $7$ en tots els comptes següents; desplaceu $z$ de $x + y - z = 4$ no en produeix cap. Els cinc minuts que dediquen a mirar t'estalvien mitja pàgina d'errors.
+:::
+
+::: {.callout-caution}
+## L'equació gastada
+
+Si despiteu $x$ en la primera equació i substitueixes en la segona i la tercera, la primera equació queda **usada**: ja no podeu tornar-hi com si fos informació nova. Una fallada típica consisteix a substituir en les tres, inclosa aquella de la qual es va aïllar, i obtenir la identitat $0=0$; sembla que apareix un sistema indeterminat quan en realitat no s'ha fet res.
+:::
+
+## Sistemes amb més o amb menys equacions que incògnites
+
+No tots els sistemes són quadrats. Pot haver-hi dues equacions amb tres incògnites, o quatre equacions amb tres incògnites, i ambdues situacions apareixen amb freqüència en els problemes.
+
+**Menys equacions que incògnites.** El sistema
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & 2y & - & z & = & 2 \\
+2x & + & y & - & 2z & = & 1
+\end{array}
+\right.
+$$
+és un sistema lineal perfectament legítim amb tres incògnites. Geomètricament són dos plans: o són paral·lels (sense solució) o es tallen en una recta (infinites solucions). Mai pot tenir solució única. Restant el doble de la primera a la segona s'obté $-3y = -3$, després $y = 1$; substituint, $x = 2 - 2 + z = z$. Prenent $z = k$ com a paràmetre, les solucions són
+$$
+x = k, \qquad y = 1, \qquad z = k, \qquad k \in \mathbb{R},
+$$
+és a dir, infinites solucions que formen una recta. El sistema és **compatible indeterminat**.
+
+::: {.callout-important}
+## Regla de l'escassetat d'informació
+
+Un sistema lineal amb **menys equacions que incògnites** mai no pot ser compatible determinat: o és incompatible, o té infinites solucions. És un resultat de pur sentit comú: amb dues dades no es poden fixar tres quantitats.
+
+Cura amb el recíproc, que és fals: tenir tantes equacions com incògnites **no** garanteix solució única. Basta que una equació repeteixi la informació d'una altra.
+:::
+
+**Més equacions que incògnites.** Afegir una quarta equació a un sistema $3\times 3$ sol fer-ho incompatible, perquè imposa una condició addicional que el punt solució probablement no compleixi. Però no sempre: si la quarta equació és conseqüència de les anteriors (per exemple, la suma de dues d'elles), no aporta res nou i el sistema continua sent compatible. En els problemes contextualitzats això ocorre quan una dada de l'enunciat és redundant.
+
+## Sistemes homogenis: una primera mirada
+
+::: {.callout-note}
+## Sistema homogeni
+
+Un sistema és **homogeni** quan tots els seus termes independents són zero:
+$$
+\left\{
+\begin{array}{rcrcrcr}
+a_1x & + & b_1y & + & c_1z & = & 0 \\
+a_2x & + & b_2y & + & c_2z & = & 0 \\
+a_3x & + & b_3y & + & c_3z & = & 0
+\end{array}
+\right.
+$$
+:::
+
+Els sistemes homogenis tenen una propietat que els fa especials: **mai són incompatibles**. La terna $(0,0,0)$ sempre és solució, perquè en substituir s'obté $0 = 0$ en les tres equacions. Aquesta solució rep el nom de **solució trivial**.
+
+Per tant, l'única pregunta interessant en un sistema homogeni és si teniu **només** la solució trivial (SCD) o si teniu a més **infinites solucions no trivials** (SCI). Geomètricament, els tres plans passen tots per l'origen, així que forçosament comparteixen almenys aquest punt; el dubte és si comparteixen a més una recta o un pla sencer.
+
+**Exemple 6.** El sistema $\{x+y+z=0,\ x-y=0,\ 2x+z=0\}$ té, a més de $(0,0,0)$, la solució $(1,1,-2)$, com es comprova immediatament: $1+1-2=0$, $1-1=0$, $2-2=0$. És, per tant, compatible indeterminat, i les seves infinites solucions formen una recta que passa per l'origen.
+
+::: {.callout-tip}
+## D'on ve tot això
+
+Els sistemes lineals amb diverses incògnites es resolien per eliminació molt abans que existís l'àlgebra simbòlica. En el tractat xinès conegut com a *Els nou capítols de l'art matemàtic*, compilat fa més de dos mil anys, apareix un procediment anomenat *fangcheng* en el qual els coeficients d'un sistema es col·loquen en columnes sobre un tauler de càlcul i es van combinant fins a deixar una única incògnita en l'última columna. És, amb una altra notació i un altre suport, exactament el mètode que estàs a punt d'estudiar.
+
+A Europa el procediment es va popularitzar a partir dels treballs de Carl Friedrich Gauss al començament del segle XIX, que el va emprar per ajustar observacions astronòmiques: el càlcul de l'òrbita de l'asteroide Ceres a partir d'uns pocs mesuraments exigia resoldre sistemes grans amb la màxima economia d'operacions. D'aquí ve que el mètode porti avui el seu nom.
+:::
+
+## Errors freqüents
+
+1. **Donar per solució una terna que compleix només dues equacions.** Amb tres equacions cal verificar les tres, sempre.
+2. **Confondre l'ordre de la terna.** La solució és $(x,y,z)$ en aquest ordre; escriure els números a l'atzar converteix una resposta correcta en incorrecta.
+3. **Cridar lineal al que no ho és.** Un producte $xy$, un quadrat o una incògnita en el denominador trenquen la linealitat i tot el que s'ha dit aquí deixa d'aplicar-se.
+4. **Oblidar que un coeficient pot ser zero.** L'equació $x + 2y = 5$ dins d'un sistema amb tres incògnites és $x + 2y + 0z = 5$: segueix sent un pla, i cal tractar-la amb les tres columnes.
+5. **Perdre signes en substituir.** Substituir $x = -1 - 2y + z$ a $2x$ dona $-2 - 4y + 2z$; escriure $-2 - 2y + z$ (oblidant multiplicar-ho tot per $2$) és l'error més habitual del mètode de substitució.
+6. **Substituir en l'equació de la qual es va aïllar.** S'obté $0=0$ i es creu, erròniament, que el sistema és indeterminat.
+7. **Creure que tres equacions garanteixen solució única.** El cas del prisma triangular i el de les equacions repetides demostren el contrari.
+8. **Suposar que un sistema amb menys equacions que incògnites és sempre compatible.** Dos plans paral·lels i diferents formen un sistema incompatible amb dues equacions i tres incògnites.
+9. **Dir que un sistema homogeni pot ser incompatible.** Mai ho és: la solució trivial sempre és aquí.
+10. **No comprova la solució final.** La comprovació en el sistema original costa trenta segons i detecta pràcticament qualsevol error de càlcul.
+
+## Resum de l'apartat
+
+- Una **equació lineal amb tres incògnites** és de la forma $ax+by+cz=d$, amb les incògnites en primer grau, sense productes entre elles ni denominadors amb lletres.
+- Una **solució** és una **terna ordenada** $(x_0,y_0,z_0)$; una solució del **sistema** ha de verificar **totes** les equacions alhora.
+- Cada equació lineal amb tres incògnites representa un **pla** a l'espai, i el conjunt de solucions del sistema és la **intersecció** dels tres plans.
+- La intersecció només pot ser **un punt** (SCD), **una recta** o **un pla** (SCI) o **el buit** (SI).
+- Hi ha tres configuracions geomètriques diferents que produeixen un sistema incompatible: plans paral·lels, dos paral·lels amb un assecant i el **prisma triangular**. Que els plans es tallin dos a dos no n'hi ha prou perquè hi hagi solució.
+- Un **sistema escalonat** es resol per **substitució cap enrere**, començant per l'última equació.
+- L'última fila d'un sistema escalonat decideix el tipus: coeficient no nul $\Rightarrow$ SCD; **fila nul·la** $0=0$ $\Rightarrow$ SCI; **fila incompatible** $0 = d$ amb $d\neq 0$ $\Rightarrow$ SI.
+- La **substitució successiva** resol qualsevol sistema $3\times3$, però convé aïllar la incògnita amb coeficient $1$ o $-1$ per a evitar fraccions.
+- Un sistema amb **menys equacions que incògnites** mai no és compatible determinat.
+- Un **sistema homogeni** ($d_1=d_2=d_3=0$) sempre és compatible, perquè admet la **solució trivial** $(0,0,0)$; només cal decidir si teniu a més solucions no trivials.
+
+## Exercicis proposats
+
+**1 (bàsic).** Indica quines d'aquestes equacions són lineals amb tres incògnites i, en les quals ho siguin, assenyala coeficients i terme independent: a) $8 - 4x + 2y = z$; b) $x^2 + y - z = 3$; c) $5y + 2x + z = 8$; d) $\dfrac{x}{3} - y + 2z = 0$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+a) És lineal. Reordenada: $-4x + 2y - z = -8$, coeficients $-4$, $2$, $-1$ i terme independent $-8$.
+
+b) **No** és lineal: apareix $x^2$.
+
+c) És lineal: $2x + 5y + z = 8$, coeficients $2$, $5$, $1$ i terme independent $8$.
+
+d) És lineal: coeficients $\dfrac{1}{3}$, $-1$, $2$ i terme independent $0$. Que un coeficient sigui fraccionari no trenca la linealitat; el que la trencaria seria tenir la incògnita en el denominador.
+:::
+
+**2 (bàsic).** Comprova si $(2,-1,1)$ és una solució del sistema $\{x+y+z=2,\ 2x-y-3z=2,\ x+3y+z=0\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Primera: $2 - 1 + 1 = 2$. Correcte. Segona: $4 + 1 - 3 = 2$. Correcte. Tercera: $2 - 3 + 1 = 0$. Correcte.
+
+Les tres es compleixen, després **sí** és solució.
+:::
+
+**3 (bàsic).** Torna el sistema escalonat
+$$
+\left\{
+\begin{array}{rcrcrcr}
+2x & - & y & + & z & = & 3 \\
+ &  & 3y & - & 2z & = & -1 \\
+ &  &  &  & 4z & = & 8
+\end{array}
+\right.
+$$
+
+::: {.callout-note collapse="true"}
+## Solució
+
+De la tercera, $z = 2$. En la segona, $3y - 4 = -1 \Rightarrow 3y = 3 \Rightarrow y = 1$. En la primera, $2x - 1 + 2 = 3 \Rightarrow 2x = 2 \Rightarrow x = 1$.
+
+Solució: $(1,1,2)$. Sistema compatible determinat. Comprovació: $2-1+2=3$; $3-4=-1$; $8=8$.
+:::
+
+**4 (bàsic).** Classifica sense resoldre, mirant només l'última equació, aquests tres sistemes esglaonats: a) $\{x+y+z=1,\ y-z=2,\ 5z=10\}$; b) $\{x+y+z=1,\ y-z=2,\ 0z=0\}$; c) $\{x+y+z=1,\ y-z=2,\ 0z=7\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+a) El coeficient $z$ no és zero: **compatible determinat**, solució única.
+
+b) Fila nul·la, $0=0$: la tercera equació no aporta res, queden dues equacions útils amb tres incògnites. **Compatible indeterminat **, infinites solucions dependents d'un paràmetre.
+
+c) Fila incompatible: $0z = 7$ és impossible. **Incompatible **, sense solució.
+:::
+
+**5 (mitjà).** Torna per substitució successiva
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & - & z & = & 0 \\
+x & - & y & + & z & = & 2 \\
+-x & + & y & + & z & = & 4
+\end{array}
+\right.
+$$
+
+::: {.callout-note collapse="true"}
+## Solució
+
+De la primera, $x = z - y$. Substituint en la segona: $(z-y) - y + z = 2 \Rightarrow -2y + 2z = 2 \Rightarrow z = y + 1$. Llavors $x = (y+1) - y = 1$.
+
+En la tercera: $-1 + y + (y+1) = 4 \Rightarrow 2y = 4 \Rightarrow y = 2$. Per tant $z = 3$ i $x = 1$.
+
+Solució: $(1,2,3)$. Comprovació: $1+2-3=0$; $1-2+3=2$; $-1+2+3=4$. Correcte.
+:::
+
+**6 (mitjà).** Resol $\{x+z=1,\ 2x-y-2z=4,\ x+3y+z=3\}$ i interpreta el resultat geomètricament.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+De la primera, $x = 1 - z$. En la segona: $2(1-z) - y - 2z = 4 \Rightarrow 2 - 2z - y - 2z = 4 \Rightarrow -y - 4z = 2 \Rightarrow y = -2 - 4z$.
+
+En la tercera: $(1-z) + 3(-2-4z) + z = 3 \Rightarrow 1 - z - 6 - 12z + z = 3 \Rightarrow -5 - 12z = 3 \Rightarrow z = -\dfrac{2}{3}$.
+
+Llavors $x = 1 + \dfrac{2}{3} = \dfrac{5}{3}$ i $y = -2 + \dfrac{8}{3} = \dfrac{2}{3}$.
+
+Solució única $\left(\dfrac{5}{3}, \dfrac{2}{3}, -\dfrac{2}{3}\right)$: és un sistema compatible determinat i els tres plans es tallen en aquest únic punt.
+:::
+
+**7 (mitjà).** Estudia el sistema $\{x+y=1,\ x+z=1,\ y+z=1\}$.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+De la primera, $y = 1-x$; de la segona, $z = 1-x$. En la tercera: $(1-x)+(1-x)=1 \Rightarrow 2-2x=1 \Rightarrow x = \dfrac{1}{2}$.
+
+Llavors $y = z = \dfrac{1}{2}$. Solució única $\left(\dfrac{1}{2},\dfrac{1}{2},\dfrac{1}{2}\right)$: compatible determinat.
+
+Observa que cap equació conté les tres incògnites i així i tot el sistema queda perfectament determinat. Els coeficients nuls no són un obstacle.
+:::
+
+**8 (mitjà).** Resol el sistema de dues equacions amb tres incògnites $\{x + y + 2z = 0,\ 2x + 5y - 6z = 0\}$ i descriu el conjunt de solucions.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+És un sistema **homogeni**, així que $(0,0,0)$ és solució i el sistema és compatible. Restant el doble de la primera a la segona: $3y - 10z = 0$, és a dir, $y = \dfrac{10z}{3}$.
+
+Substituint en la primera: $x = -y - 2z = -\dfrac{10z}{3} - 2z = -\dfrac{16z}{3}$.
+
+S'està agafant $z = 3k$ per a evitar els denominats: $x = -16k$, $y = 10k$, $z = 3k$, amb $k \in \mathbb{R}$.
+
+Hi ha infinites solucions: és **compatible indeterminat**, i les solucions formen una recta que passa per l'origen. Amb $k=1$ s'obté $(-16, 10, 3)$; comprovació: $-16+10+6=0$ i $-32+50-18=0$.
+:::
+
+**9 (avançat).** Sense fer comptes llargs, raona quin tipus de sistema és
+$$
+\left\{
+\begin{array}{rcrcrcr}
+x & + & y & + & z & = & 1 \\
+2x & + & 2y & + & 2z & = & 2 \\
+3x & + & 3y & + & 3z & = & 5
+\end{array}
+\right.
+$$
+
+::: {.callout-note collapse="true"}
+## Solució
+
+La segona equació és exactament el doble de la primera: representen **el mateix pla** i no aporta informació nova.
+
+La tercera té els mateixos coeficients multiplicats per $3$, però el terme independent hauria de ser $3$ per a ser el mateix pla, i val $5$. És un pla **paral·lel** i diferent al primer.
+
+Per tant no hi ha cap punt comú: el sistema és **incompatible**. Geomètricament, dos plans coincidents i un tercer paral·lel a ells.
+:::
+
+**10 (avançat).** Troba el valor de $m$ perquè la terna $(1,-2,3)$ sigui solució del sistema $\{x - y + z = 6,\ 2x + y + mz = 6,\ x + y - z = -4\}$ i comprova després les tres equacions.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Primera: $1 + 2 + 3 = 6$. Es compleix sense condicions sobre $m$.
+
+Tercera: $1 - 2 - 3 = -4$. També es compleix.
+
+Segona: $2\cdot 1 + (-2) + m\cdot 3 = 6 \Rightarrow 3m = 6 \Rightarrow m = 2$.
+
+Amb $m = 2$: $2 - 2 + 6 = 6$. Correcte. Les tres equacions es verifiquen i $(1,-2,3)$ és solució.
+:::
+
+**11 (avançat).** Un sistema $3\times 3$ té per solucions totes les ternes de la forma $(1+k,\ 2-k,\ k)$ amb $k \in \mathbb{R}$. De quin tipus és? Escriu dues solucions concretes i explica quina figura geomètrica formen totes elles.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Hi ha **infinites** solucions, una per cada valor del paràmetre $k$, de manera que el sistema és **compatible indeterminat**.
+
+Amb $k=0$ s'obté $(1,2,0)$; amb $k=1$, $(2,1,1)$.
+
+Totes les solucions depenen de **un sol** paràmetre, i en variar $k$ el punt es desplaça en una adreça fixa: formen una **recta** de l'espai. Els tres plans del sistema comparteixen, per tant, aquesta recta.
+
+Observa a més que en totes les solucions es compleix $x + y = 3$ i $x - z = 1$: són dues de les relacions que defineixen la recta.
+:::
+
+**12 (avançat).** Justifica que el sistema homogeni $\{x+y+z=0,\ x-y+2z=0,\ 3x+y+4z=0\}$ té solucions diferents de la trivial i descríbeles.
+
+::: {.callout-note collapse="true"}
+## Solució
+
+Observa que la tercera equació és la suma de la primera multiplicada per $2$ i la segona: $2(x+y+z) + (x-y+2z) = 3x + y + 4z$, i $2\cdot 0 + 0 = 0$. És, doncs, **redundant**: el sistema equival a les dues primeres equacions.
+
+Amb dues equacions útils i tres incògnites hi ha infinites solucions. Restant la segona de la primera: $2y - z = 0$, després $z = 2y$. I de la primera, $x = -y - z = -y - 2y = -3y$.
+
+Prenent $y = k$: $x = -3k$, $y = k$, $z = 2k$, amb $k \in \mathbb{R}$. És **compatible indeterminat**, i les solucions formen una recta per l'origen. Amb $k=1$: $(-3,1,2)$, que efectivament compleix $-3+1+2=0$, $-3-1+4=0$ i $-9+1+8=0$.
+:::

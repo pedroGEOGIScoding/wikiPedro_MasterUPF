@@ -1,0 +1,406 @@
+---
+title: "Tema 3.9 Equacions trigonomètriques"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Equacions i inequacions"
+filename: 09-ecuaciones-trigonometricas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Circumferència goniomètrica, raons dels angles notables, graus i radians, equacions elementals sen x = k, cos x = k i tg x = k amb totes les seves famílies de solucions, casos sense solució, equacions reductibles amb identitats i equacions que porten a una quadràtica en una raó, amb applets manipulables."
+categories: [equacions, 1 Batx, matemàtiques CCSS, trigonometria, circumferència goniomètrica, radians]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Què canvia quan la incògnita està dins d'un sinus
+
+Fins ara la incògnita apareixia multiplicada, elevada a una potència, sota una arrel o en un exponent. En una **equació trigonomètrica** la incògnita està dins d'una raó trigonomètrica:
+
+$$
+\operatorname{sen} x = \dfrac{1}{2}, \qquad 2\cos^2 x - \cos x - 1 = 0, \qquad \operatorname{tg}(2x) = \sqrt{3}
+$$
+
+La diferència essencial amb tot l'anterior és aquesta: **una equació trigonomètrica que té una solució té infinites**. La raó és que el sinus, el cosinus i la tangent són funcions *periòdiques*: en fer una volta completa a la circumferència es torna al mateix punt i, per tant, a les mateixes raons. Si $x_0$ és una solució de $\operatorname{sen} x = k$, també ho són $x_0 + 2\pi$, $x_0 + 4\pi$, $x_0 - 2\pi$ i, en general, $x_0 + 2k\pi$ per a qualsevol nombre enter $k$.
+
+Això obliga a distingir dues respostes diferents a la mateixa pregunta, i confondre-les és l'error més repetit del tema:
+
+- **La família de solucions**: totes, escrites amb el paràmetre sencer $k$. És la resposta completa.
+- **Les solucions del primer gir**: només les que cauen a l'interval $[0, 2\pi)$, és a dir, entre $0^{\circ}$ i $360^{\circ}$. És una resposta parcial, que només val si l'enunciat la demana expressament.
+
+::: {.callout-important}
+## Llegeix sempre què es demana
+
+«Ressol $\operatorname{sen} x = \dfrac{1}{2}$» i «ressol $\operatorname{sen} x = \dfrac{1}{2}$ a $[0,2\pi)$» són dos exercicis diferents. El primer té infinites solucions i la resposta ha de portar $+2k\pi$; el segon té exactament dos. Si dónes dues solucions quan es demanen totes, la resposta està incompleta; si dónes les famílies quan es demana el primer gir, la resposta no està contestant a la pregunta.
+:::
+
+## Repàs: la circumferència goniomètrica
+
+Tota la trigonometria que necessites per a resoldre equacions cap en un dibuix: la **circumferència goniomètrica**, la circumferència de ràdio $1$ centrada en l'origen.
+
+::: {.callout-note}
+## Definició de les raons en la circumferència goniomètrica
+
+Sigui $P$ el punt de la circumferència de ràdio $1$ que s'aconsegueix girant un angle $\alpha$ des del semieix positiu d'abscises, en sentit contrari a les agulles del rellotge. Llavors
+
+$$
+\cos \alpha = \text{abscissa de } P, \qquad \operatorname{sen} \alpha = \text{ordenada de } P, \qquad \operatorname{tg} \alpha = \dfrac{\operatorname{sen}\alpha}{\cos\alpha}
+$$
+
+La tangent es llegeix també com l'ordenada del punt de tall de la recta que passa per l'origen i $P$ amb la recta vertical $x = 1$.
+:::
+
+D'aquesta definició surten, sense memoritzar res més, les tres propietats que governen les equacions elementals:
+
+1. **El si i el cosinus estan acotats.** Són coordenades d'un punt d'una circumferència de ràdio $1$, així que
+   $$
+   -1 \leq \operatorname{sen} \alpha \leq 1, \qquad -1 \leq \cos \alpha \leq 1
+   $$
+   Per això $\operatorname{sen} x = 3$ no té solució: cap punt de la circumferència té ordenada $3$.
+
+2. **La tangent no està acotada.** Podeu valer qualsevol nombre real, i no existeix quan $\cos \alpha = 0$, és a dir, a $\alpha = \dfrac{\pi}{2} + k\pi$.
+
+3. **La identitat fonamental.** Com $P$ està en la circumferència de ràdio $1$, les seves coordenades compleixen el teorema de Pitàgores:
+   $$
+   \operatorname{sen}^2 \alpha + \cos^2 \alpha = 1
+   $$
+
+::: {.callout-tip}
+## El quadrat s'escriu davant
+
+$\operatorname{sen}^2 x$ significa $(\operatorname{sen} x)^2$, no $\operatorname{sen}(x^2)$. És una abreviatura còmoda però perillosa: dins del parèntesi va l'angle, l'exponent afecta al resultat de la raó.
+:::
+
+### Applet · Circumferència goniomètrica i raons de l'angle {.unnumbered}
+
+Mou l'angle i observa alhora el punt de la circumferència, les seves projeccions sobre els eixos, el valor exacte de les raons quan l'angle és notable i la lectura de la tangent sobre la recta vertical.
+
+::: {#panel-circunGonio .applet-panel data-applet-eq="circunGonio"}
+:::
+
+Fixa't en dues coses mentre jugues amb l'applet: el cosinus és la coordenada **horitzontal** i el sinus la **vertical** —molts errors vénen d'intercanviar-les—, i en passar de $0^{\circ}$ a $360^{\circ}$ cada valor del sinus diferent de $1$ i $-1$ s'aconsegueix exactament en **dos**
+
+## Graus i radians
+
+Un angle es pot mesurar en graus sexagesimals (la circumferència completa són $360^{\circ}$) o en **radians** (la circumferència completa són $2\pi$ radians). Un radià és l'angle l'arc del qual mesura el mateix que el radi.
+
+La conversió és una proporció directa:
+
+$$
+\dfrac{\text{graus}}{180} = \dfrac{\text{radians}}{\pi}
+\qquad\Longrightarrow\qquad
+\text{rad} = \text{graus}\cdot\dfrac{\pi}{180}, \qquad
+\text{graus} = \text{rad}\cdot\dfrac{180}{\pi}
+$$
+
+| Graus | $0^{\circ}$ | $30^{\circ}$ | $45^{\circ}$ | $60^{\circ}$ | $90^{\circ}$ | $180^{\circ}$ | $270^{\circ}$ | $360^{\circ}$ |
+|---|---|---|---|---|---|---|---|---|
+| Radianes | $0$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{3}$ | $\dfrac{\pi}{2}$ | $\pi$ | $\dfrac{3\pi}{2}$ | $2\pi$ |
+
+: Equivalència entre graus i radians {.striped}
+
+En les equacions trigonomètriques es treballa habitualment en radians, perquè les famílies de solucions s'escriuen amb $\pi$. Si l'enunciat dóna les dades en graus, la resposta es pot donar en graus usant $+k\cdot 360^{\circ}$ en lloc de $+2k\pi$; el que no es pot barrejar les dues unitats en la mateixa expressió.
+
+## Raons dels angles notables
+
+Aquestes són les raons que convé tenir disponibles sense calculadora, perquè són les que apareixen en gairebé tots els exercicis:
+
+| $\alpha$ | $0$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{3}$ | $\dfrac{\pi}{2}$ |
+|---|---|---|---|---|---|
+| $\operatorname{sen}\alpha$ | $0$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{3}}{2}$ | $1$ |
+| $\cos\alpha$ | $1$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{1}{2}$ | $0$ |
+| $\operatorname{tg}\alpha$ | $0$ | $\dfrac{\sqrt{3}}{3}$ | $1$ | $\sqrt{3}$ | no existeix |
+
+: Raons trigonomètriques dels angles notables del primer quadrant {.striped}
+
+Per als altres quadrants no cal memoritzar res nou: n'hi ha prou el **angle de referència** (l'angle agut que forma el radi amb l'eix horitzontal) i el signe que correspon al quadrant.
+
+::: {.callout-note}
+## Signes per quadrants
+
+| Quadrant | Angles | $\operatorname{sen}$ | $\cos$ | $\operatorname{tg}$ |
+|---|---|---|---|---|
+| I | $0^{\circ}$–$90^{\circ}$ | $+$ | $+$ | $+$ |
+| II | $90^{\circ}$–$180^{\circ}$ | $+$ | $-$ | $-$ |
+| III | $180^{\circ}$–$270^{\circ}$ | $-$ | $-$ | $+$ |
+| IV | $270^{\circ}$–$360^{\circ}$ | $-$ | $+$ | $-$ |
+
+El si té el signe de l'ordenada i el cosinus el de l'abscisa; la tangent, el del quocient.
+:::
+
+Per exemple, $\operatorname{sen} 150^{\circ} = \operatorname{sen} 30^{\circ} = \dfrac{1}{2}$, perquè $150^{\circ}$ està en el segon quadrant (seno positiu) i el seu angle de referència és $180^{\circ} - 150^{\circ} = 30^{\circ}$. En canvi $\cos 150^{\circ} = -\cos 30^{\circ} = -\dfrac{\sqrt{3}}{2}$.
+
+## Equacions elementals
+
+Anomenem **equació elemental** a les tres d'aquest tipus, on $k$ és un nombre:
+
+$$
+\operatorname{sen} x = k, \qquad \cos x = k, \qquad \operatorname{tg} x = k
+$$
+
+Resoldre qualsevol equació trigonomètrica consisteix, al final, a reduir-la a una o diverses equacions elementals. Per això convé dominar aquestes tres a fons.
+
+### El si: $\operatorname{sen} x = k$
+
+Geomètricament es busquen els punts de la circumferència la **ordenada** val $k$. Si $|k| \leq 1$, la recta horitzontal d'alçada $k$ talla a la circumferència en dos punts (un només si $k = 1$ o $k = -1$), simètrics respecte de l'eix vertical.
+
+Si $\alpha$ és l'angle del primer o del quart quadrant amb $\operatorname{sen}\alpha = k$, les dues famílies són
+
+$$
+x = \alpha + 2k\pi \qquad \text{i} \qquad x = \pi - \alpha + 2k\pi, \qquad k \in \mathbb{Z}
+$$
+
+**Exemple resolt.** Ressol $\operatorname{sen} x = \dfrac{1}{2}$.
+
+L'angle del primer quadrant amb si $\dfrac{1}{2}$ és $\alpha = \dfrac{\pi}{6}$ ($30^{\circ}$). L'altre punt amb la mateixa ordenada està en el segon quadrant: $\pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$ ($150^{\circ}$). Les solucions són
+
+$$
+x = \dfrac{\pi}{6} + 2k\pi \qquad \text{o} \qquad x = \dfrac{5\pi}{6} + 2k\pi, \qquad k \in \mathbb{Z}
+$$
+
+En el primer gir: $x = \dfrac{\pi}{6}$ i $x = \dfrac{5\pi}{6}$, és a dir, $30^{\circ}$ i $150^{\circ}$.
+
+### El cosinus: $\cos x = k$
+
+Ara es busquen els punts amb **abscisa** $k$. La recta vertical curta a la circumferència en dos punts simètrics respecte de l'eix horitzontal, així que les solucions són oposades:
+
+$$
+x = \alpha + 2k\pi \qquad \text{i} \qquad x = -\alpha + 2k\pi = 2\pi - \alpha + 2k\pi
+$$
+
+**Exemple resolt.** Ressol $\cos x = -\dfrac{\sqrt{2}}{2}$.
+
+L'angle de referència compleix $\cos\alpha = \dfrac{\sqrt{2}}{2}$, després $\alpha = \dfrac{\pi}{4}$. Com el cosinus és negatiu, els angles estan en els quadrants II i III:
+
+$$
+x = \pi - \dfrac{\pi}{4} = \dfrac{3\pi}{4} \qquad \text{i} \qquad x = \pi + \dfrac{\pi}{4} = \dfrac{5\pi}{4}
+$$
+
+La resposta completa és $x = \dfrac{3\pi}{4} + 2k\pi$ o $x = \dfrac{5\pi}{4} + 2k\pi$, amb $k \in \mathbb{Z}$.
+
+### La tangent: $\operatorname{tg} x = k$
+
+La tangent té període $\pi$, no $2\pi$: els angles $\alpha$ i $\alpha + \pi$ estan en punts diametralment oposats i tenen les dues coordenades canviades de signe, així que el seu quocient no canvia. Per això hi ha **una sola família**:
+
+$$
+x = \alpha + k\pi, \qquad k \in \mathbb{Z}
+$$
+
+i a més l'equació $\operatorname{tg} x = k$ **sempre té solució**, sigui com sigui $k$, perquè la tangent recorre tots els nombres reals.
+
+**Exemple resolt.** Ressol $\operatorname{tg} x = \sqrt{3}$. Com $\operatorname{tg}\dfrac{\pi}{3} = \sqrt{3}$, la solució és $x = \dfrac{\pi}{3} + k\pi$. En el primer gir hi ha dos: $\dfrac{\pi}{3}$ ($60^{\circ}$) i $\dfrac{4\pi}{3}$ ($240^{\circ}$).
+
+::: {.callout-warning}
+## El període de la tangent és $\pi$
+
+Escriure $x = \dfrac{\pi}{3} + 2k\pi$ com a resposta de $\operatorname{tg} x = \sqrt{3}$ deixa fora la meitat de les solucions. La tangent repeteix valors cada mitja volta, no cada volta.
+:::
+
+### Quan no hi ha solució
+
+Si $|k| > 1$, les equacions $\operatorname{sen} x = k$ i $\cos x = k$ **no tenen cap solució**. No és que siguin difícils: és que la recta horitzontal (o vertical) d'alçada $k$ no arriba a tallar a la circumferència de ràdio $1$. La resposta correcta és «no té solució», i convé justificar-la amb l'acotació, no amb la calculadora.
+
+L'equació $\operatorname{tg} x = k$, en canvi, mai no és impossible.
+
+### Applet · Equacions elementals: sen x = k, cos x = k, tg x = k {.unnumbered}
+
+Tria la raó i el valor de $k$ —admet fraccions i arrels com `1/2`, `sqrt3/2` o `raiz(3)`— i compara la família completa, les solucions del primer gir, la lectura en la circumferència i la lectura com a tall d'una recta horitzontal amb la gràfica de la funció.
+
+::: {#panel-trigElemental .applet-panel data-applet-eq="trigElemental"}
+:::
+
+Prova en l'applet els casos $k = 1$, $k = -1$ i $k = 0$: són els únics en què el sinus o el cosinus donen **una sola** família, perquè la recta és tangent a la circumferència o passa pel seu centre. Prova després $k = 2$ i observa el missatge d'impossibilitat.
+
+## Equacions que es redueixen a una elemental
+
+La majoria dels exercicis no vénen en forma elemental. L'estratègia general és sempre la mateixa:
+
+::: {.callout-note}
+## Estratègia general
+
+1. **Deixa una sola raó trigonomètrica.** Usa identitats per a escriure-ho tot en funció de $\operatorname{sen} x$, o tot en funció de $\cos x$.
+2. **Deixa un sol angle.** Si apareixen $2x$ o $x/2$ juntament amb $x$, utilitza les fórmules de l'angle doble o meitat per igualar els angles.
+3. **Torna l'equació algebraica** que queda, tractant la raó com si fos una incògnita $t$.
+4. **Desfés el canvi**: cada valor de $t$ dóna una equació elemental.
+5. **Filtra i comprova**: descarta els valors amb $|t| > 1$ per al sinus i el cosinus, i comprova les solucions si heu elevat al quadrat.
+:::
+
+Les identitats que s'usen en aquest curs són poques:
+
+$$
+\operatorname{sen}^2 x + \cos^2 x = 1
+$$
+
+$$
+\operatorname{sen}(2x) = 2\operatorname{sen} x \cos x, \qquad
+\cos(2x) = \cos^2 x - \operatorname{sen}^2 x = 1 - 2\operatorname{sen}^2 x = 2\cos^2 x - 1
+$$
+
+$$
+\operatorname{tg} x = \dfrac{\operatorname{sen} x}{\cos x}
+$$
+
+**Exemple resolt.** Ressol $\operatorname{sen}(2x) = \operatorname{sen} x$.
+
+Hi ha dos angles diferents, $2x$ i $x$. S'aplica l'angle doble:
+
+$$
+2\operatorname{sen} x \cos x = \operatorname{sen} x
+\;\Longrightarrow\;
+2\operatorname{sen} x \cos x - \operatorname{sen} x = 0
+\;\Longrightarrow\;
+\operatorname{sen} x\,(2\cos x - 1) = 0
+$$
+
+Un producte és zero quan ho és algun dels seus factors, així que l'equació es parteix en dos elementals:
+
+$$
+\operatorname{sen} x = 0 \;\Longrightarrow\; x = k\pi
+\qquad\text{o}\qquad
+\cos x = \dfrac{1}{2} \;\Longrightarrow\; x = \pm\dfrac{\pi}{3} + 2k\pi
+$$
+
+::: {.callout-important}
+## Mai dividides els dos membres per una raó trigonomètrica
+
+En l'exemple anterior és temptador dividir entre $\operatorname{sen} x$ i quedar-se amb $2\cos x = 1$. En fer-ho es perden totes les solucions amb $\operatorname{sen} x = 0$, que són infinites. Dividir per una expressió que pot valer zero està prohibit: cal **factoritzar** i aplicar que un producte és nul si ho és algun dels seus factors.
+:::
+
+**Exemple resolt.** Resol $\cos(2x) + \cos x = 0$ triant la versió adequada de l'angle doble.
+
+Com l'altre terme porta $\cos x$, interessa la versió $\cos(2x) = 2\cos^2 x - 1$:
+
+$$
+2\cos^2 x - 1 + \cos x = 0
+$$
+
+Amb el canvi $t = \cos x$ queda $2t^2 + t - 1 = 0$, les solucions del qual són $t = \dfrac{1}{2}$ i $t = -1$. En desfer el canvi:
+
+$$
+\cos x = \dfrac{1}{2} \;\Longrightarrow\; x = \pm\dfrac{\pi}{3} + 2k\pi,
+\qquad
+\cos x = -1 \;\Longrightarrow\; x = \pi + 2k\pi
+$$
+
+### Applet · Reduir amb identitats: sen² + cos² = 1 i l'angle doble {.unnumbered}
+
+Tria una de les plantilles -identitat fonamental, angle doble o factorització- i segueix el desenvolupament complet: quina identitat convé, per què aquesta versió i no una altra, en quines equacions elementals es parteix i quines són les solucions.
+
+::: {#panel-trigIdentidad .applet-panel data-applet-eq="trigIdentidad"}
+:::
+
+## Equacions que porten a una quadràtica
+
+Quan en l'equació apareix una sola raó, elevada al quadrat i sense elevar, el canvi de variable la converteix en una equació de segon grau corrent:
+
+$$
+a\operatorname{sen}^2 x + b\operatorname{sen} x + c = 0
+\quad\xrightarrow{\;t=\operatorname{sen} x\;}\quad
+at^2 + bt + c = 0
+$$
+
+**Exemple resolt.** Resol $2\cos^2 x - \cos x - 1 = 0$ i dóna les solucions del primer gir.
+
+Amb $t = \cos x$: $2t^2 - t - 1 = 0$, discriminant $\Delta = 1 + 8 = 9$, solucions $t = 1$ i $t = -\dfrac{1}{2}$.
+
+- $\cos x = 1 \;\Longrightarrow\; x = 0 + 2k\pi$. En el primer gir: $x = 0$.
+- $\cos x = -\dfrac{1}{2} \;\Longrightarrow\; x = \dfrac{2\pi}{3} + 2k\pi$ o $x = \dfrac{4\pi}{3} + 2k\pi$. En el primer gir: $\dfrac{2\pi}{3}$ i $\dfrac{4\pi}{3}$.
+
+A $[0,2\pi)$ hi ha tres solucions: $0$, $\dfrac{2\pi}{3}$ i $\dfrac{4\pi}{3}$.
+
+**Exemple resolt amb filtre.** Torna $2\operatorname{sen}^2 x - 3\operatorname{sen} x + 1 = 0$... i compareu-lo amb $\operatorname{sen}^2 x - 3\operatorname{sen} x + 2 = 0$.
+
+En el primer, $2t^2 - 3t + 1 = 0$ dóna $t = 1$ i $t = \dfrac{1}{2}$: els dos valors són admissibles i produeixen tres solucions en el primer gir.
+
+En el segon, $t^2 - 3t + 2 = 0$ dóna $t = 1$ i $t = 2$. El valor $t = 2$ **cal descartar-lo**: cap angle té sinus $2$. Només queda $\operatorname{sen} x = 1$, és a dir, $x = \dfrac{\pi}{2} + 2k\pi$.
+
+::: {.callout-caution}
+## El filtre no és opcional
+
+Resoldre la quadràtica és la part fàcil. La part que decideix la nota és acordar-se de comprovar, per a cada solució $t$, si compleix $|t| \leq 1$ quan la raó és un sinus o un cosinus. Si no ho compleix, aquest valor no genera cap solució: es descarta i es diu per què.
+:::
+
+Si l'equació barreja $\operatorname{sen}^2 x$ amb $\cos x$, primer s'unifica amb la identitat fonamental. Per exemple, a $\operatorname{sen}^2 x + \cos x = 1$ se substitueix $\operatorname{sen}^2 x = 1 - \cos^2 x$:
+
+$$
+1 - \cos^2 x + \cos x = 1 \;\Longrightarrow\; \cos x - \cos^2 x = 0 \;\Longrightarrow\; \cos x\,(1 - \cos x) = 0
+$$
+
+d'on $\cos x = 0$ (és a dir, $x = \dfrac{\pi}{2} + k\pi$) o $\cos x = 1$ (és a dir, $x = 2k\pi$).
+
+### Applet · Equació trigonomètrica reduïble a una quadràtica {.unnumbered}
+
+Escriu els coeficients $a$, $b$ i $c$, trieu la raó i observa el canvi de variable, el discriminant, el filtre dels valors impossibles i les famílies de solucions que sobreviuen.
+
+::: {#panel-trigCuadratica .applet-panel data-applet-eq="trigCuadratica"}
+:::
+
+## Interpretació gràfica i periodicitat
+
+Cada equació elemental es pot llegir com el tall de dos gràfiques: la de la funció trigonomètrica i la recta horitzontal $y = k$. Aquesta lectura explica tot l'anterior d'un cop d'ull:
+
+- La corba del sinus i la del cosinus oscil·len entre $-1$ i $1$ i es repeteixen cada $2\pi$: per això hi ha infinits talls, agrupats en dues famílies separades per $2\pi$.
+- Si la recta està per sobre de $1$ o per sota de $-1$, no hi ha talls: no hi ha solució.
+- La corba de la tangent puja de $-\infty$ a $+\infty$ en cada tram de longitud $\pi$: per això talla a qualsevol recta horitzontal exactament una vegada per tram, i d'aquí la família única amb $+k\pi$.
+
+En Ciències Socials aquestes funcions apareixen en modelitzar fenòmens **estacionals**: vendes que pugen per Nadal i baixen a l'estiu, consum elèctric al llarg del dia, temporades turístiques. Un model del tipus $V(t) = 1000 + 200\operatorname{sen}\left(\dfrac{\pi t}{6}\right)$ descriu unes vendes mensuals amb un cicle anual, i preguntar «en quins mesos les vendes valen $1100$?» és exactament resoldre una equació trigonomètrica. La periodicitat, que en classe sembla una molèstia, és just el que fa útil el model: prediu que el patró es repetirà.
+
+## Curiositats i pensament crític
+
+- La paraula **seno** procedeix d'una cadena de traduccions amb un error per mitjà. El terme sànscrit *jya-ardha* («mitjana corda») va passar a l'àrab com *yaib*, que a més significa «plegament» o «badia»; en traduir-lo al llatí al segle XII es va triar *sinus*, que és el que significa «seno» en castellà. El nom no descriu la idea: la descriu «mitjana corda».
+- **Hiparc de Nicea**, al segle II aC. C., va construir la primera taula de cordes coneguda, l'avantpassat directe de les taules de sins. La seva motivació era astronòmica: predir posicions d'astres.
+- El radià no és una unitat arbitrària: és l'única mesura angular amb la qual la derivada del si torna a ser el cosinus sense factors de conversió. Aquesta és la raó per la qual el càlcul es fa sempre en radians.
+- Les funcions trigonomètriques són la base de l'**anàlisi de Fourier**, amb el qual es descompon qualsevol senyal periòdic en suma de sins i cusens. D'aquí surten la compressió d'àudio i d'imatge, i també la descomposició d'una sèrie econòmica en tendència i component estacional.
+- Un advertiment estadístic: ajustar una component periòdica a una sèrie curta de dades és fàcil i enganyós. Si només tens dos anys de vendes, gairebé qualsevol ona «encaixa». L'estacionalitat cal justificar-la amb un mecanisme (el calendari, el clima, el curs escolar), no només amb l'ajust.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per repassar la relació entre la circumferència, el teorema de Pitàgores i la lectura de punts sobre la recta real, usa l'entrenador [Recta real, Pitàgores i Tales](../../recta_real_pitagoras_tales.html). Per a les quadràtiques que apareixen després del canvi de variable, l'[Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html) us ajuda a factoritzar sense errors.
+:::
+
+## Practica amb els entrenadors
+
+1. Col·loca a la circumferència goniomètrica els angles $\dfrac{2\pi}{3}$, $\dfrac{5\pi}{4}$ i $\dfrac{11\pi}{6}$, i dóna les seves tres raons exactes.
+2. Torna, donant la família completa i les solucions del primer gir: $\operatorname{sen} x = -\dfrac{\sqrt{2}}{2}$, $\cos x = 0$, $\operatorname{tg} x = -1$.
+3. Explica sense calculadora per què $\cos x = \dfrac{5}{4}$ no té solució.
+4. Torna $2\operatorname{sen}^2 x + \operatorname{sen} x - 1 = 0$ a $[0, 2\pi)$.
+5. Torna $\cos(2x) = \operatorname{sen} x$ passant tot a sins amb $\cos(2x) = 1 - 2\operatorname{sen}^2 x$.
+6. Ressol $\operatorname{sen}(2x) = \cos x$ factoritzant, sense dividir per $\cos x$.
+7. Comprova amb l'applet d'equacions elementals quantes solucions té $\operatorname{tg} x = 5$ en el primer gir, i explica per què són dos i no quatre.
+
+## Errors freqüents
+
+1. Donar només les solucions del primer gir quan l'enunciat demana totes. Manca el $+2k\pi$ o el $+k\pi$.
+2. Donar les famílies amb $k$ quan l'enunciat restringeix a $[0,2\pi)$ i no concretar els valors.
+3. Usa $+2k\pi$ a la tangent. El seu període és $\pi$, de manera que la família correcta porta $+k\pi$.
+4. Oblida la segona família del sinus o del cosinus: queda amb $x = \dfrac{\pi}{6}$ a $\operatorname{sen} x = \dfrac{1}{2}$ i no mostra $\dfrac{5\pi}{6}$.
+5. Divideix els dos membres per $\operatorname{sen} x$ o $\cos x$ per a simplificar. Es perden solucions: cal factoritzar.
+6. Accepta els valors amb $|t| > 1$ després del canvi de variable. $\operatorname{sen} x = 2$ o $\cos x = -3$ no donen cap solució.
+7. Confon $\operatorname{sen}^2 x$ amb $\operatorname{sen}(x^2)$, o escriure $\operatorname{sen} 2x = 2\operatorname{sen} x$, que és fals.
+8. Fusiona els graus i radians en la mateixa resposta, del tipus $x = 30^{\circ} + 2k\pi$.
+9. Aplicar la versió de l'angle doble que no toca i quedar-se amb una equació amb dues raons diferents.
+10. Intercanviar sinus i cosinus en la circumferència: el cosinus és l'abscisa (horitzontal) i el si l'ordenada (vertical).
+11. Perdre el signe en passar d'un quadrant a un altre: $\cos 150^{\circ}$ és negatiu, encara que el seu angle de referència sigui $30^{\circ}$.
+12. Usa la calculadora en mode graus creient que està en radians. L'arc sinus de $0{,}5$ és $30$ o $0{,}5236$ segons el mode, i només un dels dos és el que necessiteu.
+
+## Què has de saber fer
+
+- Situar un angle en la circumferència goniomètrica i llegir en ella el si, el cosinus i la tangent, amb el seu signe.
+- Convertir angles de graus a radians i al revés, i reconèixer els angles notables en les dues unitats.
+- Donar de memòria les raons de $0$, $\dfrac{\pi}{6}$, $\dfrac{\pi}{4}$, $\dfrac{\pi}{3}$ i $\dfrac{\pi}{2}$, i deduir les dels altres quadrants amb l'angle de referència i el signe.
+- Resol les equacions elementals $\operatorname{sen} x = k$, $\cos x = k$ i $\operatorname{tg} x = k$ donant **totes** les solucions en forma de famílies.
+- Escriure les solucions del primer gir a partir de les famílies, i distingir amb claredat les dues respostes.
+- Justificar, amb l'acotació del si i del cosinus, per què una equació no té solució quan $|k| > 1$.
+- Redueix a una equació elemental usant $\operatorname{sen}^2 x + \cos^2 x = 1$ i fórmules de l'angle doble, triant la versió que unifica la raó.
+- Factoritzar en lloc de dividir quan apareix un factor comú que pot anul·lar-se.
+- Resol les equacions que porten a una quadràtica en $\operatorname{sen} x$ o $\cos x$ mitjançant canvi de variable, filtrant els valors impossibles.
+- Interpretar gràficament una equació trigonomètrica com a tall d'una corba periòdica amb una recta horitzontal.
+- Explica per què una equació trigonomètrica amb solució té infinites, i quin paper juga el paràmetre sencer $k$.

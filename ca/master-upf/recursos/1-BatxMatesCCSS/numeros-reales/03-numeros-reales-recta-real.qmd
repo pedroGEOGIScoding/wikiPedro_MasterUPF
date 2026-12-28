@@ -1,0 +1,363 @@
+---
+title: "Tema 1.3 Nombres reals, recta real i propietats"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Nombres reals"
+filename: 03-numeros-reales-recta-real
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El conjunt R com a unió de racionals i irracionals, la recta real i la completitud, ordre i propietats de les operacions, valor absolut i distància, representació exacta d'arrels amb el teorema de Pitàgores i de fraccions amb el teorema de Tales, densitat i cardinalitat, amb applets manipulables."
+categories: [nombres reals, 1 Batx, matemàtiques CCSS, recta real, valor absolut, cardinalitat]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El conjunt dels nombres reals
+
+Els dos apartats anteriors han construït dues peces complementàries: els racionals (decimals exactes o periòdics) i els irracionals (decimals infinits no periòdics). Juntant-les s'obté el conjunt amb el qual es treballa en tot el batxillerat.
+
+::: {.callout-note}
+## Definició
+
+El conjunt de **nombres reals** és la unió dels racionals i els irracionals:
+
+$$
+\mathbb{R} = \mathbb{Q} \cup \mathbb{I}, \qquad \mathbb{Q} \cap \mathbb{I} = \varnothing.
+$$
+
+La segona igualtat és tan important com la primera: cap nombre és racional i irracional alhora, així que la classificació no deixa dubtes ni solapaments.
+:::
+
+La cadena completa d'inclusions és
+
+$$
+\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R},
+$$
+
+i totes les inclusions són **estrictes**: $-3 \in \mathbb{Z}$ però $-3 \notin \mathbb{N}$; $\dfrac{1}{2} \in \mathbb{Q}$ però $\dfrac{1}{2} \notin \mathbb{Z}$; $\sqrt{2} \in \mathbb{R}$ però $\sqrt{2} \notin \mathbb{Q}$.
+
+Un nombre real pot veure's sempre de dues maneres, i convé dominar les dues:
+
+1. Com una **expressió decimal**, possiblement infinita.
+2. Com un **punt de la recta**.
+
+### Applet · Classifica nombres reals {.unnumbered}
+
+::: {#panel-clasifica .applet-panel data-applet-re="clasifica"}
+:::
+
+## La recta real i la completitud
+
+Per construir la recta real es fixa un punt com a origen ($0$), un altre a la seva dreta com a unitat ($1$), i amb això queda determinada la posició de tots els altres.
+
+::: {.callout-important}
+## Propietat fonamental (completitud)
+
+A cada nombre real li correspon **un** punt de la recta, i a cada punt de la recta li correspon **un** nombre real. La correspondència és biunívoca: la recta real no té forats.
+
+Aquesta propietat és la que **no** té $\mathbb{Q}$, i és la veritable raó de ser de $\mathbb{R}$.
+:::
+
+### Els forats de $\mathbb{Q}$: intervals encaixats
+
+Observa aquesta cadena d'intervals, cadascun dins de l'anterior:
+
+$$
+[1{,}4;\, 1{,}5] \supset [1{,}41;\, 1{,}42] \supset [1{,}414;\, 1{,}415] \supset [1{,}4142;\, 1{,}4143] \supset \ldots
+$$
+
+Els seus extrems són tots racionals, les seves longituds són $0{,}1$, $0{,}01$, $0{,}001$... i tendeixen a zero, així que atrapen **un únic punt**. Aquest punt és $\sqrt{2}$, que no és racional.
+
+Si només existissin els racionals, la cadena no atraparia res: hi hauria un forat just aquí. En $\mathbb{R}$, en canvi, tota cadena d'intervals encaixats la longitud dels quals tendeix a zero determina exactament un nombre real. Això és la completitud.
+
+::: {.callout-tip}
+## Com pensar la recta
+
+$\mathbb{Q}$ és com una regla amb infinites marques, tan juntes com vulguis, però amb buits microscòpics entre elles. $\mathbb{R}$ és la regla sòlida, sense buits. Els dos conjunts són densos; només un és complet.
+:::
+
+### Applet · Zoom a la recta real {.unnumbered}
+
+::: {#panel-rectaZoom .applet-panel data-applet-re="rectaZoom"}
+:::
+
+## Ordre en $\mathbb{R}$
+
+A la recta, l'ordre és la posició: $a < b$ significa que $a$ està a l'esquerra de $b$. Formalment, $a < b$ quan $b - a$ és positiu.
+
+::: {.callout-note}
+## Propietats de l'ordre
+
+Per a qualssevol $a, b, c \in \mathbb{R}$:
+
+- **Tricotomia**: es compleix una i només una de les tres possibilitats $a < b$, $a = b$, $a > b$.
+- **Transitiva**: si $a < b$ i $b < c$, llavors $a < c$.
+- **Compatible amb la suma **: si $a < b$, llavors $a + c < b + c$ per a qualsevol $c$.
+- **Compatible amb el producte**: si $a < b$ i $c > 0$, llavors $a \cdot c < b \cdot c$. Però si $c < 0$, la desigualtat **s'inverteix**: $a \cdot c > b \cdot c$.
+:::
+
+::: {.callout-warning}
+## La regla que més suspensos causa
+
+Multiplicar o dividir una desigualtat per un nombre negatiu **canvia el sentit** del signe. De $-2x < 6$ es passa a $x > -3$, no a $x < -3$. Comprova-ho sempre amb un valor: $x = 0$ compleix $-2 \cdot 0 = 0 < 6$, i efectivament $0 > -3$.
+:::
+
+Comparar reals qualssevol es fa comparant les seves expressions decimals xifra a xifra, d'esquerra a dreta. Així, $\sqrt{2} = 1{,}41421\ldots$ i $1{,}414 < \sqrt{2} < 1{,}415$, perquè la quarta xifra decidint és $2 > 0$.
+
+## Propietats de les operacions
+
+La suma i el producte de reals compleixen les propietats habituals, i val la pena escriure-les amb precisió perquè justifiquen totes les manipulacions algebraiques que faràs aquest curs.
+
+::: {.callout-note}
+## Propietats de la suma
+
+Per a qualssevol $a, b, c \in \mathbb{R}$:
+
+- **Associativa**: $(a + b) + c = a + (b + c)$.
+- **Commutativa **: $a + b = b + a$.
+- **Element neutre**: existeix $0$ amb $a + 0 = a$.
+- **Element oposat **: per a cada $a$ existeix $-a$ amb $a + (-a) = 0$.
+:::
+
+::: {.callout-note}
+## Propietats del producte
+
+Per a qualssevol $a, b, c \in \mathbb{R}$:
+
+- **Associativa**: $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+- **Commutativa **: $a \cdot b = b \cdot a$.
+- **Element neutre**: existeix $1$ amb $a \cdot 1 = a$.
+- **Element invers**: per a cada $a \neq 0$ existeix $a^{-1} = \dfrac{1}{a}$ amb $a \cdot \dfrac{1}{a} = 1$.
+- **Distributiva respecte de la suma**: $a \cdot (b + c) = a \cdot b + a \cdot c$.
+:::
+
+Amb aquestes propietats, $\mathbb{R}$ és un **cos ordenat i complet**. La paraula «complet» és l'única cosa que el distingeix de $\mathbb{Q}$, que també és un cos ordenat.
+
+::: {.callout-important}
+## Per a què serveix la distributiva
+
+La distributiva llegida d'esquerra a dreta és **quitar parèntesis**; llegida de dreta a esquerra és **treure factor comú**, l'operació més rendible de l'àlgebra:
+
+$$
+3x + 3y = 3(x + y), \qquad 5a^2 - 15a = 5a(a - 3).
+$$
+
+Cada vegada que factoritzes, simplifiquen una fracció algebraica o resol una equació igualant a zero, estàs usant la distributiva.
+:::
+
+::: {.callout-caution}
+## Dues coses que no són propietats
+
+$\mathbb{R}$ **no** té divisors de zero: si $a \cdot b = 0$, llavors $a = 0$ o $b = 0$. Això és el que permet resoldre $x(x-3) = 0$ dient $x = 0$ o $x = 3$.
+
+I el zero **no** té invers: no existeix cap real $z$ amb $0 \cdot z = 1$. Per això no es pot dividir entre zero, i no és una convenció arbitrària.
+:::
+
+## Valor absolut i distància
+
+::: {.callout-note}
+## Definició de valor absolut
+
+$$
+|x| = \begin{cases} x & \text{si } x \geq 0 \\ -x & \text{si } x < 0 \end{cases}
+$$
+
+Geomètricament, $|x|$ és la **distància de $x$ a l'origen**, i per tant mai no és negatiu.
+:::
+
+**Exemple 1.** $|7| = 7$; $|-7| = -(-7) = 7$; $|0| = 0$; $|3 - 8| = |-5| = 5$.
+
+::: {.callout-note}
+## Propietats del valor absolut
+
+Per a qualssevol $a, b \in \mathbb{R}$:
+
+- **No negativitat**: $|a| \geq 0$.
+- **Definició positiva**: $|a| = 0 \iff a = 0$.
+- **Simetria **: $|a| = |-a|$.
+- **Producte**: $|a \cdot b| = |a| \cdot |b|$, i $\left|\dfrac{a}{b}\right| = \dfrac{|a|}{|b|}$ si $b \neq 0$.
+- **Desigualtat triangular**: $|a + b| \leq |a| + |b|$.
+- $|a|^2 = a^2$ i $\sqrt{a^2} = |a|$.
+:::
+
+::: {.callout-warning}
+## La desigualtat triangular és una desigualtat, no una igualtat
+
+Amb $a = 3$ i $b = 5$: $|8| = 8 = 3 + 5$, hi ha igualtat. Amb $a = 3$ i $b = -5$: $|-2| = 2$ mentre que $|3| + |-5| = 8$. La igualtat només es dóna quan $a$ i $b$ tenen el **sense signe**. I en general $|a + b| \neq |a| + |b|$.
+:::
+
+::: {.callout-important}
+## Distància entre dos punts de la recta
+
+$$
+\operatorname{dist}(x, y) = |x - y| = |y - x|
+$$
+
+El valor absolut fa que el resultat no depengui de l'ordre: la distància no té signe.
+:::
+
+**Exemple 2.** Un ascensor puja del soterrani $-9$ al pis $5$. Recorre $\operatorname{dist}(-9, 5) = |-9 - 5| = 14$ plantes. Restar sense valor absolut dóna $-14$, que no té sentit com a recorregut.
+
+**Exemple 3.** Un termòmetre passa de $-1\,^\circ$C a $5\,^\circ$C. La variació és de $|5 - (-1)| = 6$ graus.
+
+**Exemple 4.** Traduir a distàncies:
+
+- $|x| = 4$: els punts a distància 4 de l'origen, és a dir $x = 4$ o $x = -4$.
+- $|x - 3| = 5$: els punts a distància 5 del punt 3, és a dir $x = 8$ o $x = -2$.
+- $|x + 2| < 1$: els punts a distància menor que 1 del punt $-2$, és a dir $-3 < x < -1$.
+
+Aquesta lectura geomètrica del valor absolut és la que s'explota en l'apartat següent amb els entorns.
+
+### Applet · Valor absolut i distància {.unnumbered}
+
+::: {#panel-valorAbsoluto .applet-panel data-applet-re="valorAbsoluto"}
+:::
+
+## Representació exacta en la recta
+
+Els decimals només permeten **aproximar** la posició d'un irracional. Amb regla i compàs es pot col·locar el punt **exacte**.
+
+### Arrels quadrats amb el teorema de Pitàgores
+
+En un triangle rectangle de catets $1$ i $1$, la hipotenusa mesura
+
+$$
+\sqrt{1^2 + 1^2} = \sqrt{2}.
+$$
+
+Basta aixecar aquest triangle sobre el segment $[0,1]$ i traslladar la hipotenusa a la recta amb el compàs: el punt obtingut és $\sqrt{2}$ exactament, sense cap arrodoniment.
+
+El mètode general consisteix a **descompondre la taula de continguts en suma de quadrats**:
+
+- $\sqrt{5} = \sqrt{2^2 + 1^2}$: catets 2 i 1.
+- $\sqrt{10} = \sqrt{3^2 + 1^2}$: catets 3 i 1.
+- $\sqrt{13} = \sqrt{3^2 + 2^2}$: catets 3 i 2.
+
+Quan no hi ha descomposició en dos quadrats, s'usen **triangles encadenats**: s'aprofita una hipotenusa ja construïda com a catet de la següent. Així,
+
+$$
+\sqrt{12} = \sqrt{3^2 + 1^2 + 1^2 + 1^2},
+$$
+
+és a dir, es parteix de $\sqrt{9} = 3$, es construeix $\sqrt{10}$, després $\sqrt{11}$ i finalment $\sqrt{12}$, afegint cada vegada un catet de longitud 1 perpendicular a la hipotenusa anterior. La figura resultant es diu espiral d'arrels.
+
+### Fraccions amb el teorema de Tales
+
+Per a col·locar $\dfrac{p}{q}$ cal dividir la unitat en $q$ parts iguals, i això no es fa mesurant:
+
+1. Des del punt sencer es traça una **semirrecta auxiliar** qualsevol.
+2. Sobre ella es marquen $q$ segments iguals amb el compàs (la longitud és lliure).
+3. S'uneix l'última marca amb el punt següent de l'eix.
+4. Es tracen **paral·lel·les** a aquesta recta per les altres marques.
+
+Pel teorema de Tales, les paral·leles tallen la unitat en $q$ parts iguals, i comptant $p$ d'elles s'obté la fracció exacta.
+
+::: {.callout-tip}
+## Què demostra cada construcció
+
+Pitàgores col·loca **irracionals quadràtics**. Tals col·loca **racionals**. Cap de les dues construccions serveix per a $\pi$: en ser transcendent, no es pot construir amb regla i compàs. Per això la quadratura del cercle és impossible.
+:::
+
+### Applet · Representar arrels i fraccions en la recta {.unnumbered}
+
+::: {#panel-raicesPitagoras .applet-panel data-applet-re="raicesPitagoras"}
+:::
+
+## Densitat i cardinalitat
+
+### Densitat
+
+::: {.callout-note}
+## Els tres conjunts són densos
+
+Entre dos nombres reals diferents qualssevol hi ha **infinits racionals** i **infinits irracionals**.
+
+Per a trobar un racional entre $a$ i $b$, només cal truncar les expressions decimals en la primera xifra en què difereixen. Per a trobar un irracional, es pren un racional intermedi i se li suma un irracional suficientment petit, per exemple $\dfrac{\sqrt{2}}{10^{n}}$ amb $n$ gran.
+:::
+
+**Exemple 5.** Entre $\sqrt{2} = 1{,}41421\ldots$ i $1{,}415$: el racional $1{,}4142$ serveix, i l'irracional $1{,}4143 + \dfrac{\sqrt{2}}{10^{6}}$ també.
+
+### Cardinalidad
+
+Aquí apareix una de les idees més contraintuïtives de les matemàtiques: hi ha **diferents mides d'infinit**.
+
+::: {.callout-important}
+## Infinit numerable
+
+Un conjunt infinit és **numerable** si els seus elements es poden posar en una llista, és a dir, aparellar-se un a un amb els naturals. Resulta que
+
+$$
+\operatorname{Card}(\mathbb{N}) = \operatorname{Card}(\mathbb{Z}) = \operatorname{Card}(\mathbb{Q}).
+$$
+
+Amb $\mathbb{Z}$ la llista és fàcil: $0, 1, -1, 2, -2, 3, -3, \ldots$ Amb $\mathbb{Q}$ es recorren les fraccions en diagonal per la suma de numerador i denominador: $\dfrac{1}{1}, \dfrac{1}{2}, \dfrac{2}{1}, \dfrac{1}{3}, \dfrac{3}{1}, \ldots$, saltant les repetides.
+:::
+
+::: {.callout-important}
+## El continu
+
+Cantor va demostrar que $\mathbb{R}$ **no** és numerable: per molt llista que sigui la vostra llista de reals, sempre es pot construir un nombre que no hi està (canviant la primera xifra del primer, la segona del segon, i així). El cardinal s'anomena **potència del continu**, i
+
+$$
+\operatorname{Card}(\mathbb{R}) = \operatorname{Card}\big((0,1)\big) > \operatorname{Card}(\mathbb{Q}).
+$$
+
+Com $\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$ i $\mathbb{Q}$ és numerable, els irracionals són els responsables d'aquest salt: **hi ha infinitament més irracionals que racionals**.
+:::
+
+::: {.callout-caution}
+## Dos fets que costa acceptar, i són certs
+
+En l'interval $(0,1)$, tan petit, hi ha tants nombres reals com en tota la recta.
+
+I en aquest mateix interval hi ha **més** nombres que racionals en tota la recta, encara que els racionals estiguin pertot arreu. La densitat i el cardinal són propietats independents.
+:::
+
+## Curiositats i pensament crític
+
+- La construcció rigorosa de $\mathbb{R}$ és del segle XIX, més de dos mil anys després que s'usessin arrels i proporcions. Dedekind la va fer «tallant» la recta de racionals pels forats, i Cantor amb successions de racionals que s'espreten entre si.
+- Escriure $\sqrt{2} = 1{,}41$ en un examen és un error conceptual, no un arrodoniment: s'està afirmant que un irracional és racional. El correcte és $\sqrt{2} \approx 1{,}41$.
+- Un ordinador mai maneja reals: treballa amb racionals de precisió limitada. Per això una suma de decimals pot donar un resultat lleugerament diferent de l'esperat.
+- La recta real és el model de gairebé tot el que es mesura: temps, temperatura, altura, diners. Que sigui completa és el que garanteix que una magnitud que creix de manera contínua passi per tots els valors intermedis.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per practicar aquest apartat amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa l'entrenador [Recta real, Pitàgores i Tales](../../recta_real_pitagoras_tales.html).
+:::
+
+## Errors freqüents
+
+1. Escriure $\mathbb{R} = \mathbb{Q} \cap \mathbb{I}$ en lloc de $\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$. La intersecció és buida.
+2. Simplifica $\sqrt{a^2} = a$. El correcte és $\sqrt{a^2} = |a|$: amb $a = -3$ el resultat és $3$.
+3. Oblida invertir la desigualtat en multiplicar per un nombre negatiu.
+4. Dir que $|a + b| = |a| + |b|$. Només és cert si $a$ i $b$ tenen el mateix signe.
+5. Escriure $|x| = -2$ com si tingués solució. El valor absolut mai és negatiu.
+6. Calcular una distància sense valor absolut i donar un resultat negatiu.
+7. Interpretar $|-x| = x$ sense condicions: si $x = -4$, $|-x| = 4 \neq -4$.
+8. Col·locar $\sqrt{2}$ a la recta «a ull» o mesurant $1{,}41$ quan es demana construcció exacta amb Pitàgores.
+9. Divideix la unitat en parts iguals amb la regla mil·limetrada en lloc d'aplicar Tales.
+10. Confon la densitat amb completitud: $\mathbb{Q}$ és dens però té forats.
+11. Pensar que tots els infinits són iguals, o que $(0,1)$ té «menys» nombres que $\mathbb{R}$.
+12. Creu que el zero té invers.
+
+## Què has de saber fer
+
+- Escriure $\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$ i classificar qualsevol nombre en el conjunt més petit al qual pertany.
+- Explicar què significa la completitud i posar l'exemple dels intervals encaixats que atrapen $\sqrt{2}$.
+- Enunciar les propietats de l'ordre i usar-les correctament en manipular desigualtats, inclòs el canvi de sentit amb factors negatius.
+- Enumerar les propietats associativa, commutativa, distributiva i l'existència de neutres i inversos, i reconèixer-les en un càlcul concret.
+- Calcula els valors absoluts i distàncies, i aplica les propietats, especialment $\sqrt{a^2} = |a|$ i la desigualtat triangular.
+- Traduir expressions amb valor absolut a enunciats sobre distàncies, i a l'inrevés.
+- Representa exactament $\sqrt{n}$ a la recta descomponent $n$ en suma de quadrats, encadenant triangles si cal.
+- Representar exactament una fracció amb el teorema de Tales, descrivint els quatre passos de la construcció.
+- Trobar racionals i irracionals entre dos reals donats.
+- Explicar amb les teves paraules la diferència entre infinit numerable i potència del continu, i per què hi ha més irracionals que racionals.

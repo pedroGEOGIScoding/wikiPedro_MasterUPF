@@ -1,0 +1,480 @@
+---
+title: "Tema 2.4 Càlcul d'un determinant usant les seves propietats"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 4 de 16)"
+filename: 04-calculo-con-propiedades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Estratègia de càlcul amb determinants, amb el protocol de mirar abans d'operar, la detecció a simple vista de línies de zeros, línies iguals, proporcionals o combinació lineal de les altres, l'extracció de factors comuns d'una línia o de la matriu sencera, la triangulació mitjançant la propietat de sumar a una línia un múltiple d'una altra i diversos exemples complets d'ordre 3 i d'ordre 4 resolts sense desenvolupar, amb applets manipulables."
+categories: [determinants, propietats, factor comú, triangulació, estratègia, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De què va aquest apartat
+
+Hi ha dues maneres d'enfrontar-se a un determinant. La primera consisteix a llançar-se a calcular: aplicar Sarrus, encadenar els sis productes i confiar a no perdre cap signe. La segona consisteix a **mirar-lo primer**, cercar-hi una estructura que permeti simplificar-lo i només després, si cal, calcular. La diferència entre ambdues no és d'estil, sinó de resultats: la primera falla quan l'ordre passa de tres o els nombres creixen; la segona funciona sempre.
+
+Aquest apartat ensenya la segona. Amb les onze propietats de la part anterior a la mà, vas a aprendre un **protocol d'inspecció** que s'aplica abans d'escriure res, i tres tècniques de simplificació que resolen la immensa majoria dels exercicis: reconèixer els determinants que valen zero, extreure factors comuns i triangular amb la propietat 9.
+
+Veràs determinants d'ordre 4 resolts sense haver estudiat encara el desenvolupament per adjunts, i veuràs també determinants amb lletres que es resolen en tres línies. La idea que ha de quedar-te és senzilla i val per a tot el curs: **en matemàtiques, l'observació és una forma de càlcul**.
+
+## Abans de calcular, mirar
+
+::: {.callout-note}
+## Protocol d'inspecció
+
+Davant qualsevol determinant, i abans d'escriure una sola multiplicació, recorre aquesta llista per ordre:
+
+1. Hi ha una **línia de zeros**? Si n'hi ha, el determinant val $0$ i hem acabat.
+2. Hi ha **dues línies iguals**? Si n'hi ha, val $0$.
+3. Hi ha **dues línies proporcionals**? Si n'hi ha, val $0$.
+4. Hi ha una línia que sigui **suma o combinació lineal** d'altres? Si la hi ha, val $0$.
+5. La matriu és **triangular o diagonal**? Si ho és, el resultat és el producte de la diagonal principal.
+6. Hi ha algun **factor comú** en alguna línia? Si n'hi ha, sàcol fora i treballa amb nombres més petits.
+7. Hi ha algun **$1$ o $-1$** ben situat? Si n'hi ha, useu-ho de pivot per a fer zeros.
+
+Només si cap de les set preguntes dóna fruit es passa al càlcul directe.
+:::
+
+Les quatre primeres preguntes són detectors de zero; les tres últimes, simplificadors. Recorrer la llista costa vint segons i estalvia, amb freqüència, tot l'exercici.
+
+### Els quatre detectors de zero
+
+Convé entrenar l'ull amb casos concrets. En els quatre determinants següents el resultat és $0$ i en cap d'ells cal calcular res:
+
+$$
+\begin{vmatrix} 3 & 1 & 4 \\ 0 & 0 & 0 \\ 2 & 9 & 1 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 7 & 1 & 0 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 5 & 7 & 9 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 5 & 6 \\ 2 & 3 & 5 \\ 4 & 1 & 5 \end{vmatrix}
+$$
+
+En el primer hi ha una fila de zeros. En el segon, $F_2 = 2F_1$: files proporcionals. En el tercer, $F_3 = F_1 + F_2$, una fila combinació lineal de les altres. I en el quart el parany està a les columnes: $C_3 = C_1 + C_2$, perquè $1+5=6$, $2+3=5$ i $4+1=5$. Aquest últim és el més difícil de veure, i per això el protocol s'ha de recórrer **mirant files i columnes**, no només files.
+
+::: {.callout-caution}
+## Els tres despistes de la inspecció
+
+**Mira només les files.** La propietat 1 garanteix que tot val igual per a columnes, i molts enunciats amaguen aquí la simetria. Acostumant a llegir el determinant en les dues direccions.
+
+**Cerca només proporcions senceres.** Dues línies poden ser proporcionals amb raó $\tfrac{1}{2}$, $-3$ o $0{,}4$. Comprova la raó en totes les posicions, no només en la primera.
+
+**Confondre «té zeros» amb «val zero».** Una matriu plena de zeros dispersos pot tenir determinant diferent de zero. Només una **línia sencera** de zeros l'anul·la amb seguretat.
+:::
+
+### Inspecció d'un cas complet
+
+$$
+\begin{vmatrix} 12 & 7 & 19 \\ -4 & 25 & 21 \\ 8 & 32 & 40 \end{vmatrix}
+$$
+
+Els nombres conviden a calcular de pressa i malament: sis productes de dues xifres i una resta final amb moltes probabilitats de descuit. Abans d'això, recorrem el protocol.
+
+No hi ha línies de zeros, ni iguals, ni proporcionals. La tercera fila és múltiple de $8$, així que ja hi ha alguna cosa a aprofitar. Però val la pena continuar mirant, i en concret mirar **les columnes**. Observa la primera fila: $12 + 7 = 19$. Ara la segona: $-4 + 25 = 21$. I la tercera: $8 + 32 = 40$. En les tres es compleix el mateix, és a dir,
+
+$$
+C_3 = C_1 + C_2
+$$
+
+La tercera columna és combinació lineal de les altres dues i, per la propietat 8, el determinant val **zero**. Cero multiplicacions, zero risc d'error.
+
+Aquest exemple ensenya dues coses. La primera, que una relació pot estar oculta en les columnes quan les files no diuen res. I la segona, que convé comprovar sumes i restes senzilles entre línies —$C_1+C_2$, $F_1-F_2$, $F_1+F_3$— abans de donar per perduda la inspecció: són les combinacions lineals més habituals en els enunciats.
+
+### Applet · Dreceres i detectors {.unnumbered}
+
+Aquest applet és un entrenador de vista. Introdueix una matriu quadrada i, abans de prémer res, decideix tu si el seu determinant val zero i per què; després demana l'anàlisi i el panell et dirà quines propietats ha detectat —línia de zeros, línies iguals, proporcionals, combinació lineal, estructura triangular, factors comuns— i quin és el camí més curt fins al resultat. Usa els escenaris preparats per entrenar els casos difícils, especialment els que amaguen la relació en les columnes i no en les files. Un bon exercici: carrega un escenari, tapa la pantalla amb la mà, aposta per un valor i comprova-ho després. Repeteix-ho fins a encertar deu seguits.
+
+::: {#panel-atajos .applet-panel data-applet-det="atajos"}
+:::
+
+## Treure el factor comú d'una línia
+
+La propietat 5 diu que multiplicar una línia per $k$ multiplica el determinant per $k$. Llegida a l'inrevés, permet **extreure** un factor comú d'una línia i treure'l fora del determinant. És la tècnica que més simplifica el càlcul quan apareixen nombres grans o fraccions.
+
+::: {.callout-important}
+## Un factor per a cada línia, no per a cada matriu
+
+Quan saques un factor comú, deixa molt clar **de quina línia** l'has tret, i que només ho treu **una vegada**. L'error clàssic consisteix a veure que tots els elements de la matriu són múltiples de $2$ i escriure un únic $2$ fora. Si la matriu és d'ordre 3 i les tres files es divideixen entre $2$, surten fora tres doses, és a dir, $2^{3} = 8$. És la mateixa qüestió de $|kA| = k^{n}|A|$ vista des de l'altre costat.
+:::
+
+### Exemple 1. Un factor a cada fila
+
+$$
+\begin{vmatrix} 3 & 6 & 9 \\ 2 & 5 & 1 \\ 4 & 0 & 8 \end{vmatrix}
+$$
+
+La primera fila és múltiple de $3$ i la tercera ho és de $4$. Saquem els dos factors:
+
+$$
+= 3\cdot\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 1 \\ 4 & 0 & 8 \end{vmatrix}
+= 3\cdot 4\cdot\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 1 \\ 1 & 0 & 2 \end{vmatrix}
+$$
+
+Ara Sarrus sobre nombres petits. Positius: $1\cdot 5\cdot 2 = 10$, $2\cdot 1\cdot 1 = 2$ i $3\cdot 2\cdot 0 = 0$, que sumen $12$. Negatius: $3\cdot 5\cdot 1 = 15$, $1\cdot 1\cdot 0 = 0$ i $2\cdot 2\cdot 2 = 8$, que sumen $23$. Per tant el determinant interior val $12 - 23 = -11$ i
+
+$$
+|A| = 12\cdot(-11) = -132
+$$
+
+Si haguéssim aplicat Sarrus directament sobre la matriu de partida hauríem manejat productes com $3\cdot 5\cdot 8 = 120$ i $9\cdot 2\cdot 0$, amb molt més risc d'error aritmètic.
+
+### Exemple 2. Factor comú i detector combinats
+
+$$
+\begin{vmatrix} 101 & 102 & 103 \\ 104 & 105 & 106 \\ 107 & 108 & 109 \end{vmatrix}
+$$
+
+Aquí no hi ha cap factor comú evident i els números són incòmodes. Però la propietat 9 permet restar columnes sense alterar el resultat. Fem $C_2 \rightarrow C_2 - C_1$ i $C_3 \rightarrow C_3 - C_1$:
+
+$$
+= \begin{vmatrix} 101 & 1 & 2 \\ 104 & 1 & 2 \\ 107 & 1 & 2 \end{vmatrix}
+$$
+
+I ara salta a la vista: la tercera columna és el doble de la segona, després el determinant val $0$. Tres restes i una mirada han substituït a sis productes de tres xifres.
+
+### Applet · Treure factor comú {.unnumbered}
+
+Practica l'extracció de factors amb aquest applet. Introdueix una matriu i el panell t'indica, línia per línia, quin és el màxim comú divisor dels seus elements i què queda dins en treure'l. Experimenta amb tres situacions. Primera, treu el factor d'una sola fila i comprova que el determinant interior queda dividit exactament per aquest nombre. Segona, treu factors de dues o tres línies seguides i observa com s'acumulen multiplicant-se fora. I tercera —la més instructiva—, carrega una matriu els elements de la qual siguin tots múltiples de $2$, treu el factor de cada fila per separat i comprova que el resultat global és $2^{n}$, no $2$. Prova també amb matrius de fraccions: treure un denominador comú converteix el determinant en un altre de nombres sencers.
+
+::: {#panel-factorComun .applet-panel data-applet-det="factorComun"}
+:::
+
+### Exemple 3. Factor comú amb lletres
+
+$$
+\begin{vmatrix} 1 & a & b+c \\ 1 & b & a+c \\ 1 & c & a+b \end{vmatrix}
+$$
+
+L'estructura suggereix sumar la segona columna a la tercera. Fem $C_3 \rightarrow C_3 + C_2$, operació que per la propietat 9 no altera el determinant:
+
+$$
+= \begin{vmatrix} 1 & a & a+b+c \\ 1 & b & a+b+c \\ 1 & c & a+b+c \end{vmatrix}
+$$
+
+Ara la tercera columna té un factor comú $a+b+c$, que traiem fora:
+
+$$
+= (a+b+c)\cdot\begin{vmatrix} 1 & a & 1 \\ 1 & b & 1 \\ 1 & c & 1 \end{vmatrix} = (a+b+c)\cdot 0 = 0
+$$
+
+perquè el determinant que queda té les columnes primera i tercera iguals. El resultat és $0$ **per a qualssevol valors de $a$, $b$ i $c$**, i s'ha obtingut sense desenvolupar ni un sol producte.
+
+## Triangular amb la propietat 9
+
+La tècnica més potent de l'apartat consisteix a usar $F_i \rightarrow F_i + k\,F_j$ per fabricar zeros fins a deixar la matriu triangular, i aplicar llavors la propietat 11: el determinant és el producte de la diagonal principal.
+
+::: {.callout-note}
+## El mètode, pas a pas
+
+1. **Aconsegueix un $1$ o un $-1$ a la cantonada superior esquerra.** Si no n'hi ha, intercanvia dues línies per portar-lo allà, recordant que cada intercanvi canvia el signe; o treu un factor comú d'alguna línia per fabricar-lo.
+2. **Fes zeros a la resta de la primera columna** amb transformacions del tipus $F_i \rightarrow F_i - a_{i1}F_1$. Cap d'elles altera el determinant.
+3. **Repeteix el procés** amb l'element de la posició $(2,2)$ per a la segona columna, després amb el $(3,3)$, i així successivament.
+4. **Multiplica la diagonal principal** de la matriu triangular obtinguda i no oblideu els signes dels intercanvis ni els factors que hàgiu tret.
+:::
+
+::: {.callout-warning}
+## Les tres operacions no són intercanviables
+
+Repeteix-ho mentalment cada vegada que facis una transformació:
+
+- $F_i \rightarrow F_i + k\,F_j$: el determinant **no canvia**. És l'operació gratuïta.
+- $F_i \leftrightarrow F_j$: el determinant **canvia de signe**.
+- $F_i \rightarrow k\,F_i$: el determinant **queda multiplicat per $k$**, així que cal dividir per $k$ al final, o millor, escriure el factor fora en el moment de treure'l.
+
+I una quarta que **no** és vàlida: no es pot substituir $F_i$ per $2F_i + 3F_j$ i seguir com si res, perquè aquí hi ha una multiplicació amagada que multiplica el determinant per $2$. Si necessiteu fer-ho, introduïu el $\tfrac{1}{2}$ corresponent fora del determinant.
+:::
+
+### Exemple 4. Triangulació en ordre 3
+
+Calcula
+
+$$
+|A| = \begin{vmatrix} 2 & -1 & 3 \\ 1 & 2 & -1 \\ 3 & 1 & 4 \end{vmatrix}
+$$
+
+**Pas 1.** No hi ha cap $1$ a la cantonada, però sí a la posició $(2,1)$. Intercanviem les dues primeres files, la qual cosa canvia el signe:
+
+$$
+|A| = -\begin{vmatrix} 1 & 2 & -1 \\ 2 & -1 & 3 \\ 3 & 1 & 4 \end{vmatrix}
+$$
+
+**Pas 2.** Fem zeros sota el pivot amb $F_2 \rightarrow F_2 - 2F_1$ i $F_3 \rightarrow F_3 - 3F_1$. La segona fila passa a ser $(2-2,\ -1-4,\ 3+2) = (0,\,-5,\,5)$ i la tercera $(3-3,\ 1-6,\ 4+3) = (0,\,-5,\,7)$:
+
+$$
+|A| = -\begin{vmatrix} 1 & 2 & -1 \\ 0 & -5 & 5 \\ 0 & -5 & 7 \end{vmatrix}
+$$
+
+**Pas 3.** Amb $F_3 \rightarrow F_3 - F_2$ la tercera fila queda $(0,\,0,\,2)$:
+
+$$
+|A| = -\begin{vmatrix} 1 & 2 & -1 \\ 0 & -5 & 5 \\ 0 & 0 & 2 \end{vmatrix}
+$$
+
+**Pas 4.** La matriu és triangular superior, així que el determinant interior és el producte de la diagonal:
+
+$$
+|A| = -\bigl(1\cdot(-5)\cdot 2\bigr) = -(-10) = 10
+$$
+
+Comprovació per Sarrus sobre la matriu original: positius $2\cdot 2\cdot 4 = 16$, $(-1)\cdot(-1)\cdot 3 = 3$ i $3\cdot 1\cdot 1 = 3$, que sumen $22$; negatius $3\cdot 2\cdot 3 = 18$, $2\cdot(-1)\cdot 1 = -2$ i $(-1)\cdot 1\cdot 4 = -4$, que sumen $12$. I en efecte $22 - 12 = 10$.
+
+### Exemple 5. Un determinant d'ordre 4
+
+Aquí la regla de Sarrus no existeix i el desenvolupament directe tindria $24$ sumands. Amb la propietat 9 es resol en quatre passos.
+
+$$
+|M| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 3 & 1 & -1 \\ -1 & 1 & 4 & 2 \\ 3 & -2 & 0 & 1 \end{vmatrix}
+$$
+
+**Pas 1.** El pivot ja està: $a_{11} = 1$. Fem zeros a la resta de la primera columna amb $F_2 \rightarrow F_2 - 2F_1$, $F_3 \rightarrow F_3 + F_1$ i $F_4 \rightarrow F_4 - 3F_1$:
+
+$$
+|M| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 3 & 3 & 5 \\ 0 & -8 & 3 & -8 \end{vmatrix}
+$$
+
+Comprova una de les files per a convèncer-te: la tercera era $(-1,\,1,\,4,\,2)$ i en sumar-li la primera queda $(-1+1,\ 1+2,\ 4-1,\ 2+3) = (0,\,3,\,3,\,5)$.
+
+**Pas 2.** El pivot nou és el $-1$ de la posició $(2,2)$. Fem zeros a sota amb $F_3 \rightarrow F_3 + 3F_2$ i $F_4 \rightarrow F_4 - 8F_2$:
+
+$$
+|M| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 0 & 12 & -16 \\ 0 & 0 & -21 & 48 \end{vmatrix}
+$$
+
+En efecte, $(0,\,3,\,3,\,5) + 3\cdot(0,\,-1,\,3,\,-7) = (0,\,0,\,12,\,-16)$, i $(0,\,-8,\,3,\,-8) - 8\cdot(0,\,-1,\,3,\,-7) = (0,\,0,\,-21,\,48)$.
+
+**Pas 3.** Abans de seguir, s'ha saquejat el factor comú $4$ de la tercera fila per a no arrossegar nombres grans:
+
+$$
+|M| = 4\cdot\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 0 & 3 & -4 \\ 0 & 0 & -21 & 48 \end{vmatrix}
+$$
+
+Ara $F_4 \rightarrow F_4 + 7F_3$ deixa l'última fila a $(0,\,0,\,0,\,48-28) = (0,\,0,\,0,\,20)$:
+
+$$
+|M| = 4\cdot\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 0 & 3 & -4 \\ 0 & 0 & 0 & 20 \end{vmatrix}
+$$
+
+**Pas 4.** La matriu és triangular. Multipliquem la diagonal i el factor extret:
+
+$$
+|M| = 4\cdot\bigl(1\cdot(-1)\cdot 3\cdot 20\bigr) = 4\cdot(-60) = -240
+$$
+
+Tot l'exercici ha costat set transformacions i una multiplicació final. Compari-ho amb els $24$ productes de quatre factors que exigiria la definició.
+
+::: {.callout-tip}
+## Com triar el pivot
+
+La qualitat d'un pivot es mesura per dos criteris. El primer és el seu **valor**: un $1$ o un $-1$ evita fraccions, perquè els coeficients $k$ de les transformacions surten sencers. El segon és el seu **posició**: interessa que a la seva fila i a la seva columna hi hagi ja molts zeros, perquè llavors hi ha menys treball que fer.
+
+Si no hi ha cap $1$ a la matriu, teniu tres recursos. Treure un factor comú d'alguna línia pot fabricar-lo: de la fila $(4,\,6,\,10)$ surt un $2$ i resta $(2,\,3,\,5)$. Restar dues línies semblants també: si $F_1$ comença per $7$ i $F_2$ per $6$, la transformació $F_1 \rightarrow F_1 - F_2$ deixa un $1$ en la primera posició sense alterar el determinant. I sempre pots treballar per columnes si allí trobes un pivot millor.
+:::
+
+::: {.callout-tip}
+## Per què els ordinadors fan exactament això
+
+El mètode que acabes d'aplicar no és un truc escolar: és **el** algoritme que usa qualsevol programa de càlcul per obtenir determinants, i la raó és purament econòmica. Calcular un determinant d'ordre $n$ per la definició exigeix l'ordre de $n!$ productes: $24$ en ordre 4, $120$ en ordre 5, més de tres milions i mig en ordre 10. Triangular amb la propietat 9, en canvi, exigeix l'ordre de $n^{3}$ operacions: unes $64$ en ordre 4 i unes mil en ordre 10.
+
+La diferència es torna abismal de seguida. Un determinant d'ordre 20 tindria, per la definició, més de dos trillons de sumands, mentre que la triangulació el resol en uns pocs milers d'operacions. Per això, encara que en l'examen manejes ordres 3 i 4, la tècnica que estàs aprenent és la mateixa que s'aplica a matrius de milers de files en economia, en logística o en tractament d'imatges.
+:::
+
+### Exemple 6. Un determinant amb paràmetre resolt per propietats
+
+$$
+\begin{vmatrix} a+1 & a & a \\ a & a+1 & a \\ a & a & a+1 \end{vmatrix}
+$$
+
+Cada fila suma el mateix, $3a+1$. Aprofitem-ho amb $C_1 \rightarrow C_1 + C_2 + C_3$, que és una combinació lineal de les altres columnes i per tant no altera el determinant:
+
+$$
+= \begin{vmatrix} 3a+1 & a & a \\ 3a+1 & a+1 & a \\ 3a+1 & a & a+1 \end{vmatrix}
+= (3a+1)\cdot\begin{vmatrix} 1 & a & a \\ 1 & a+1 & a \\ 1 & a & a+1 \end{vmatrix}
+$$
+
+Ara $F_2 \rightarrow F_2 - F_1$ i $F_3 \rightarrow F_3 - F_1$:
+
+$$
+= (3a+1)\cdot\begin{vmatrix} 1 & a & a \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{vmatrix} = (3a+1)\cdot 1 = 3a+1
+$$
+
+El resultat és un polinomi de primer grau en $a$, obtingut sense desenvolupar. De pas queda resolta la pregunta habitual: la matriu no té inversa quan $3a+1 = 0$, és a dir, per a $a = -\tfrac{1}{3}$.
+
+### Applet · Repte de propietats {.unnumbered}
+
+És el moment de comprovar si has interioritzat l'estratègia. Aquest applet et proposa determinants de dificultat creixent i et demana que **trieu la transformació** en cada pas, en lloc de dart el resultat fet: treure un factor, intercanviar dues línies, sumar a una línia un múltiple d'una altra o declarar que el determinant és zero per una propietat concreta. El panell aplica la teva elecció, actualitza la matriu i porta el compte del factor acumulat, avisant-te si oblida un signe o un factor. Intenta resoldre cada repte en el mínim nombre de passos i compara la teva marca amb la solució òptima que mostra l'applet al final. Fixa't especialment en els reptes en els quals la propietat decisiva està en les columnes.
+
+::: {#panel-retoPropiedades .applet-panel data-applet-det="retoPropiedades"}
+:::
+
+::: {.callout-caution}
+## Errors típics del càlcul amb propietats
+
+**Perdre el signe d'un intercanvi.** Cada vegada que intercanvies dues línies, escriu el signe menys davant del determinant en aquest mateix moment. Deixar-ho «per al final» és la garantia d'oblidar-lo.
+
+**Treure un factor i no posar-lo fora.** Si dividiu una fila entre $3$, el $3$ ha d'aparèixer multiplicant per fora. El determinant que queda dins **ja no val el mateix** que l'original.
+
+**Modificar la fila equivocada.** A $F_2 \rightarrow F_2 - 3F_1$ la fila que canvia és la segona; la primera es queda exactament com estava. Reescriure-la també és un error freqüent quan es fan diverses transformacions seguides.
+
+**Encadenar transformacions que es trepitgen.** Si en el mateix pas fas $F_2 \rightarrow F_2 - F_1$ i $F_1 \rightarrow F_1 - F_2$, la segona utilitza una $F_2$ que ja ha canviat i el resultat és incorrecte. Usa sempre com a referència files **que no es modifiquin en aquest pas**.
+
+**Triangular a mitges i aplicar la propietat 11.** El producte de la diagonal només val si **tots** els elements per sota d'ella (o tots els de damunt) són zero. Amb un sol element supervivent, la propietat no es pot utilitzar.
+
+**Oblida comprovar.** Quan el determinant és d'ordre 3, verifica el resultat amb Sarrus. Costa un minut i detecta qualsevol signe perdut pel camí.
+:::
+
+## Resum de l'apartat
+
+- **Mira abans de calcular.** El protocol de set preguntes resol o simplifica la majoria dels determinants.
+- Anulen el determinant: una línia de zeros, dues línies iguals, dues línies proporcionals i una línia combinació lineal de les altres. Cerca **en files i en columnes**.
+- Si la matriu és triangular o diagonal, el determinant és el producte de la diagonal principal.
+- De cada línia es pot **sagafar un factor comú**; si es treu de les $n$ línies, el factor total és $k^{n}$.
+- $F_i \rightarrow F_i + k\,F_j$ **no altera** el determinant: és l'eina per a fabricar zeros i triangular.
+- $F_i \leftrightarrow F_j$ canvia el signe i $F_i \rightarrow k\,F_i$ multiplica per $k$. Porta el compte d'ambdós.
+- Un bon pivot és un $1$ o un $-1$ situat on hi hagi molts zeros al voltant. Si no n'hi ha, fabrícal traient un factor comú o restant dues línies semblants.
+- Amb aquestes tècniques es resolen determinants d'ordre 4 i superior sense necessitat de la definició ni de Sarrus.
+
+## Exercicis proposats
+
+**1.** Sense calcular, justifica quins d'aquests determinants valen zero:
+
+$$
+\begin{vmatrix} 2 & 4 & 6 \\ 1 & 2 & 3 \\ 5 & 1 & 0 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 0 & 1 \\ 3 & 2 & 5 \\ 4 & 1 & 5 \end{vmatrix},
+\qquad
+\begin{vmatrix} 7 & 2 & 1 \\ 0 & 3 & 5 \\ 0 & 0 & -4 \end{vmatrix}
+$$
+
+**2.** Saca tots els factors comuns possibles i calcula després:
+
+$$
+\begin{vmatrix} 4 & 8 & 12 \\ 3 & 1 & 2 \\ 5 & 10 & 15 \end{vmatrix}
+$$
+
+**3.** Calcula triangulant:
+
+$$
+\begin{vmatrix} 1 & 3 & 2 \\ 2 & 1 & -1 \\ 4 & 2 & 3 \end{vmatrix}
+$$
+
+**4.** Calcula el determinant d'ordre 4
+
+$$
+\begin{vmatrix} 1 & -1 & 2 & 0 \\ 2 & 1 & -1 & 3 \\ 0 & 3 & 1 & -2 \\ 1 & 2 & 0 & 4 \end{vmatrix}
+$$
+
+**5.** Calcula, sense desenvolupar més de l'imprescindible:
+
+$$
+\begin{vmatrix} 5 & 0 & 0 & 0 \\ 7 & -1 & 0 & 0 \\ 2 & 3 & 4 & 0 \\ 9 & 8 & 6 & 2 \end{vmatrix}
+$$
+
+**6.** Demostra que, qualsevol que sigui $a$, $b$ i $c$,
+
+$$
+\begin{vmatrix} a & b & c \\ a & b & c \\ 1 & 2 & 3 \end{vmatrix} = 0
+$$
+
+i explica quina propietat el garanteix.
+
+**7.** Calcula
+
+$$
+\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 1 & 3 & 6 & 10 \\ 1 & 4 & 10 & 20 \end{vmatrix}
+$$
+
+usant la propietat 9 amb la primera fila com a pivot.
+
+**8.** Si $A$ és d'ordre $3$ i $|A| = 5$, quant val el determinant de la matriu que s'obté en multiplicar la primera fila de $A$ per $2$, intercanviar després les files segona i tercera i sumar finalment a la primera fila el triple de la tercera?
+
+**9.** Troba els valors de $k$ per als quals s'anul·la
+
+$$
+\begin{vmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix}
+$$
+
+utilitzant la tècnica de l'exemple 6.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** El primer val $0$ perquè $F_1 = 2F_2$, files proporcionals. El segon val $0$ perquè $C_3 = C_1 + C_2$: en efecte, $1+0=1$, $3+2=5$ i $4+1=5$. El tercer **no** val zero: és triangular superior i el seu determinant és $7\cdot 3\cdot(-4) = -84$.
+
+**2.** De la primera fila surt $4$ i de la tercera surt $5$:
+
+$$
+= 4\cdot 5\cdot\begin{vmatrix} 1 & 2 & 3 \\ 3 & 1 & 2 \\ 1 & 2 & 3 \end{vmatrix} = 20\cdot 0 = 0
+$$
+
+perquè les files primera i tercera del determinant interior són iguals. El resultat és $0$.
+
+**3.** Amb $F_2 \rightarrow F_2 - 2F_1$ i $F_3 \rightarrow F_3 - 4F_1$ s'obté
+
+$$
+\begin{vmatrix} 1 & 3 & 2 \\ 0 & -5 & -5 \\ 0 & -10 & -5 \end{vmatrix}
+$$
+
+i amb $F_3 \rightarrow F_3 - 2F_2$ l'última fila queda $(0,\,0,\,5)$. El determinant és $1\cdot(-5)\cdot 5 = -25$.
+
+**4.** Amb el pivot $a_{11}=1$: $F_2 \rightarrow F_2 - 2F_1$ dona $(0,\,3,\,-5,\,3)$, la tercera fila ja comença per zero i $F_4 \rightarrow F_4 - F_1$ dóna $(0,\,3,\,-2,\,4)$. Resta
+
+$$
+\begin{vmatrix} 1 & -1 & 2 & 0 \\ 0 & 3 & -5 & 3 \\ 0 & 3 & 1 & -2 \\ 0 & 3 & -2 & 4 \end{vmatrix}
+$$
+
+Ara $F_3 \rightarrow F_3 - F_2$ dóna $(0,\,0,\,6,\,-5)$ i $F_4 \rightarrow F_4 - F_2$ dona $(0,\,0,\,3,\,1)$. Finalment $F_4 \rightarrow F_4 - \tfrac{1}{2}F_3$ deixa $(0,\,0,\,0,\,\tfrac{7}{2})$, i el determinant és
+
+$$
+1\cdot 3\cdot 6\cdot\tfrac{7}{2} = 63
+$$
+
+**5.** És triangular inferior, així que n'hi ha prou multiplicar la diagonal: $5\cdot(-1)\cdot 4\cdot 2 = -40$.
+
+**6.** Les files primera i segona són idèntiques, siguin quals siguin $a$, $b$ i $c$. Per la propietat 4, el determinant és zero. També podeu raonar-vos amb la propietat 3: en intercanviar aquestes dues files la matriu no canvia, després $|A| = -|A|$ i per tant $|A| = 0$.
+
+**7.** Restant la primera fila a les altres, $F_2 \rightarrow F_2 - F_1$, $F_3 \rightarrow F_3 - F_1$ i $F_4 \rightarrow F_4 - F_1$:
+
+$$
+\begin{vmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 2 & 5 & 9 \\ 0 & 3 & 9 & 19 \end{vmatrix}
+$$
+
+Amb $F_3 \rightarrow F_3 - 2F_2$ i $F_4 \rightarrow F_4 - 3F_2$ queda
+
+$$
+\begin{vmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 3 & 10 \end{vmatrix}
+$$
+
+i amb $F_4 \rightarrow F_4 - 3F_3$ l'última fila és $(0,\,0,\,0,\,1)$. El determinant val $1\cdot 1\cdot 1\cdot 1 = 1$.
+
+**8.** S'apliquen les tres propietats en ordre. Multiplicar una fila per $2$ multiplica el determinant per $2$: queda $10$. Intercanvia dues files canvia el signe: queda $-10$. Sumar a una fila un múltiple d'una altra no altera res: el resultat final és $-10$.
+
+**9.** Cada fila suma $k+2$, així que amb $C_1 \rightarrow C_1 + C_2 + C_3$ la primera columna s'omple de $k+2$ i es treu fora:
+
+$$
+= (k+2)\cdot\begin{vmatrix} 1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix}
+$$
+
+Amb $F_2 \rightarrow F_2 - F_1$ i $F_3 \rightarrow F_3 - F_1$ el determinant interior es torna triangular:
+
+$$
+= (k+2)\cdot\begin{vmatrix} 1 & 1 & 1 \\ 0 & k-1 & 0 \\ 0 & 0 & k-1 \end{vmatrix} = (k+2)(k-1)^{2}
+$$
+
+S'anul·la, per tant, per a $k = -2$ i per a $k = 1$. Aquest segon valor es veia venir: amb $k=1$ les tres files de la matriu de partida serien iguals.
+:::
+
+## Continua
+
+Les propietats resolen moltíssim, però no tot. Quan un determinant no presenta cap estructura aprofitable cal un mètode general, i aquest mètode és el **desenvolupament per adjunts**, que redueix un determinant d'ordre $n$ a diversos d'ordre $n-1$. Per a construir-lo necessitem dos conceptes previs: el **menor complementari** d'un element, que és l'assumpte de l'apartat següent, i el **adjunt**, que veurem just després.

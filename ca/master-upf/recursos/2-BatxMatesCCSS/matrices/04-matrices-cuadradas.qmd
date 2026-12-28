@@ -1,0 +1,420 @@
+---
+title: "Tema 1.4 Tipus de matrius quadrades"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Matrius (Part 4 de 17)"
+filename: 04-matrices-cuadradas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Diagonal principal i diagonal secundària d'una matriu quadrada, traça i les seves propietats, matrius triangulars superior i inferior, matriu diagonal, matriu escalar, matriu identitat o unitat i el seu paper com a element neutre del producte, jerarquia entre tots aquests tipus i avançament de les matrius simètriques, antisimètriques, regulars i singulars, amb exemples resolts i applet manipulable."
+categories: [matrius, matriu quadrada, diagonal principal, traça, matriu triangular, matriu identitat, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## El territori on passa gairebé tot
+
+En la part anterior separem les matrius en rectangulars i quadrades i vam dir que gairebé tot l'interès del tema es concentra en les segones. Aquí es veu per què. En una matriu quadrada, files i columnes parlen del mateix conjunt d'objectes i apareix una línia privilegiada, la **diagonal principal**, que va de la cantonada superior esquerra a la inferior dreta. Aquesta línia marca un dins i un fora, un a dalt i un a baix, i classificar una matriu quadrada consisteix, gairebé sempre, a preguntar-se **quins elements són zero respecte d'aquesta diagonal**.
+
+La collita és abundant: matrius triangulars, diagonals, escalars i la matriu identitat, que és a les matrius el que el nombre $1$ és als nombres. I totes elles tenen alguna cosa en comú: els càlculs amb elles són molt més ràpids que amb una matriu qualsevol. Multiplicar dues matrius diagonals d'ordre $3$ costa tres multiplicacions en lloc de vint-i-set. Eleva una matriu diagonal a la potència $100$ és immediat. Per això, en la pràctica, bona part del treball de l'àlgebra lineal consisteix a transformar matrius complicades en matrius d'aquests tipus.
+
+En aquest apartat es defineix a més la **traça**, un nombre associat a cada matriu quadrada, i s'avançen quatre etiquetes més —simètrica, antisimètrica, regular i singular— que es desenvoluparan en les parts 6 i 14. Convé tenir el mapa complet des del principi, encara que alguns territoris es visitin més endavant.
+
+## Les dues diagonals
+
+::: {.callout-note}
+## Diagonal principal i diagonal secundària
+
+Sigui $A$ una matriu quadrada d'ordre $n$.
+
+- La **diagonal principal** està formada pels elements $a_{ii}$, és a dir, aquells els dos subíndexs dels quals coincideixen: $a_{11}$, $a_{22}$, ..., $a_{nn}$. Geomètricament, són els que es recorren partint de la cantonada superior esquerra i avançant una fila i una columna en cada pas.
+- La **diagonal secundària** està formada pels elements $a_{ij}$ amb $i+j=n+1$: $a_{1n}$, $a_{2,\,n-1}$, ..., $a_{n1}$. Es recorren partint de la cantonada superior dreta, avançant una fila i retrocedint una columna en cada pas.
+:::
+
+En la matriu d'ordre $3$
+
+$$
+A = \begin{pmatrix} 5 & 2 & 0 \\ 3 & 0 & 2 \\ 1 & 3 & 4 \end{pmatrix}
+$$
+
+la diagonal principal està formada per $a_{11}=5$, $a_{22}=0$ i $a_{33}=4$, i la diagonal secundària per $a_{13}=0$, $a_{22}=0$ i $a_{31}=1$. Observa que en ordre imparell les dues diagonals comparteixen l'element central; en ordre parell no comparteixen cap.
+
+La diagonal principal és, amb diferència, la més important: sobre ella es defineix la traça, respecte d'ella es defineixen les matrius triangulars, diagonals i simètriques, i en ella es recolzen els pivots del mètode de Gauss que estudiarem en la part 13. La diagonal secundària apareix bastant menys, sobretot en els determinants d'ordre $2$ i $3$, però convé saber localitzar-la perquè els enunciats l'esmenten.
+
+::: {.callout-caution}
+## L'error de comptar malament la diagonal
+
+Per saber si un element està en la diagonal principal, n'hi ha prou de comprovar si els seus dos subíndexs són iguals. Així, $a_{33}$ està en la diagonal i $a_{23}$ no, per molt a prop que sembli estar.
+
+Amb la diagonal secundària el criteri és diferent: els seus subíndexs han de **sumar** $n+1$. En ordre $4$, aquesta diagonal la formen $a_{14}$, $a_{23}$, $a_{32}$ i $a_{41}$, perquè en tots ells $i+j=5$. Una fallada típica consisteix a aplicar el criteri de l'ordre $3$ a una matriu d'ordre $4$ i col·locar malament els elements.
+:::
+
+## La traça
+
+::: {.callout-note}
+## Definició de traça
+
+S'anomena **traça** d'una matriu quadrada $A$ d'ordre $n$, i s'escriu $\operatorname{tr}(A)$, a la suma dels elements de la seva diagonal principal:
+
+$$
+\operatorname{tr}(A)=a_{11}+a_{22}+\cdots+a_{nn}.
+$$
+
+La traça és un **nombre**, no una matriu, i només està definida per a matrius quadrades.
+:::
+
+Per exemple, per a la matriu $A$ de més amunt, $\operatorname{tr}(A)=5+0+4=9$. Per a
+
+$$
+B=\begin{pmatrix} 2 & 7 \\ -1 & -3 \end{pmatrix}
+$$
+
+resulta $\operatorname{tr}(B)=2+(-3)=-1$.
+
+La traça té tres propietats senzilles i molt útils, que es comproven directament sumant diagonals:
+
+::: {.callout-important}
+## Propietats de la traça
+
+Si $A$ i $B$ són matrius quadrades del mateix ordre i $k$ és un nombre real:
+
+1. $\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$.
+2. $\operatorname{tr}(k\,A)=k\cdot\operatorname{tr}(A)$.
+3. $\operatorname{tr}(A^{t})=\operatorname{tr}(A)$.
+
+Les dues primeres són immediates: com la suma de matrius i el producte per un nombre es fan element a element, en particular es fan així sobre la diagonal. La tercera ho és encara més: en transposar, l'element $a_{ii}$ pararà a la posició $(i,i)$, és a dir, **la diagonal principal no es mou**.
+
+Aquestes justificacions tan curtes són exactament el tipus de raonament que es demana en una prova d'accés quan l'enunciat diu «justifica la teva resposta». No fa falta més, però fa falta escriure-ho.
+:::
+
+Hi ha una quarta propietat, més sorprenent, que es pot comprovar amb exemples encara que la seva demostració general quedi fora del curs: $\operatorname{tr}(A\cdot B)=\operatorname{tr}(B\cdot A)$, **encara que** en general $A\cdot B\ne B\cdot A$. És a dir, el producte de matrius no és commutatiu, però la seva traça no s'assabenta. És un bon exemple que certes quantitats resumeixen informació que es conserva encara que l'objecte canviï.
+
+## Matrius triangulars
+
+::: {.callout-note}
+## Definició de matriu triangular
+
+Sigui $A$ una matriu quadrada d'ordre $n$.
+
+- $A$ és **triangular superior** si tots els elements situats **per sota** de la diagonal principal són zero, és a dir, $a_{ij}=0$ sempre que $i>j$.
+- $A$ és **triangular inferior** si tots els elements situats **per damunt** de la diagonal principal són zero, és a dir, $a_{ij}=0$ sempre que $i<j$.
+
+Els elements de la diagonal i els de l'altre costat poden valer qualsevol cosa, inclòs zero.
+:::
+
+$$
+\text{Triangular superior: }
+\begin{pmatrix} 1 & 2 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 1 \end{pmatrix},
+\qquad
+\text{triangular inferior: }
+\begin{pmatrix} 1 & 0 & 0 \\ 2 & 4 & 0 \\ 2 & 0 & 3 \end{pmatrix}.
+$$
+
+El nom és transparent: els elements que poden ser diferents de zero dibuixen un triangle amb vèrtex en una cantonada i base en la diagonal. La manera de recordar quin és quin és fixar-se en **on està el triangle de nombres**, no on estan els zeros: si els números ocupen la zona de dalt, la matriu és triangular superior.
+
+::: {.callout-caution}
+## «Per sota» significa $i>j$
+
+Traduir la frase a subíndexs evita el mareig. Estar per sota de la diagonal significa haver baixat més files de les columnes que s'han avançat, és a dir, $i>j$: són posicions com $a_{21}$, $a_{31}$, $a_{32}$. Estar per sobre significa $i<j$: $a_{12}$, $a_{13}$, $a_{23}$.
+
+I ull amb un parany clàssic dels exàmens: una matriu triangular superior **pot** tenir zeros en la diagonal o en la part de dalt. La definició només exigeix que la part de baix sigui tota de zeros; no diu res de la resta. Per això la matriu nul·la és, alhora, triangular superior i triangular inferior.
+:::
+
+## Matriu diagonal
+
+::: {.callout-note}
+## Definició de matriu diagonal
+
+Una matriu quadrada és **diagonal** quan tots els elements que **no** són a la diagonal principal són zero:
+
+$$
+a_{ij}=0 \quad \text{sempre que } i\ne j .
+$$
+
+Equivalentment, una matriu és diagonal si i només si és alhora triangular superior i triangular inferior.
+:::
+
+Exemples:
+
+$$
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 2 \end{pmatrix},
+\qquad
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix},
+\qquad
+\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}.
+$$
+
+Observa el segon exemple: **els elements de la diagonal poden ser zero** i la matriu segueix sent diagonal. La definició només parla del que hi ha fora.
+
+Les matrius diagonals són còmodes fins a l'escàndol. La seva suma es calcula sumant les diagonals, el seu producte es calcula multiplicant les diagonals terme a terme, i les seves potències s'obtenen elevant cada element de la diagonal:
+
+$$
+\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}^{3}
+=
+\begin{pmatrix} 2^3 & 0 \\ 0 & 5^3 \end{pmatrix}
+=
+\begin{pmatrix} 8 & 0 \\ 0 & 125 \end{pmatrix}.
+$$
+
+Ho comprovarem formalment en la part 10, però pots anticipar-ho mentalment: en multiplicar, cada fila només té un número diferent de zero i cada columna també, així que gairebé tots els productes que intervenen s'anul·len.
+
+## Matriu escalar
+
+::: {.callout-note}
+## Definició de matriu escalar
+
+Una **matriu escalar** és una matriu diagonal en la qual **tots** els elements de la diagonal principal són iguals.
+:::
+
+$$
+\begin{pmatrix} 7 & 0 \\ 0 & 7 \end{pmatrix},
+\qquad
+\begin{pmatrix} 4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 4 \end{pmatrix},
+\qquad
+\begin{pmatrix} -3 & 0 & 0 & 0 \\ 0 & -3 & 0 & 0 \\ 0 & 0 & -3 & 0 \\ 0 & 0 & 0 & -3 \end{pmatrix}.
+$$
+
+El nom ve que una matriu escalar es pot escriure com un nombre —un **escala**— multiplicant a la matriu identitat:
+
+$$
+\begin{pmatrix} k & 0 & 0 \\ 0 & k & 0 \\ 0 & 0 & k \end{pmatrix}
+= k\cdot \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+= k\cdot I .
+$$
+
+Aquesta factorització és molt pràctica: quan en un càlcul apareix una matriu escalar, es treu $k$ com a factor comú i queda només la identitat, que no molesta.
+
+## Matriu identitat o unitat
+
+::: {.callout-note}
+## Definició de matriu identitat
+
+La **matriu identitat**, també anomenada **matriu unitat**, és la matriu escalar els elements de la qual de la diagonal principal valen tots $1$. Es denota per $I$, o per $I_n$ si es vol precisar l'ordre:
+
+$$
+I_1=\begin{pmatrix} 1 \end{pmatrix},\quad
+I_2=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},\quad
+I_3=\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+I_4=\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
+$$
+
+Hi ha una matriu identitat de cada ordre, i la seva traça és $\operatorname{tr}(I_n)=n$.
+:::
+
+::: {.callout-important}
+## La identitat és el $1$ de les matrius
+
+La raó que aquesta matriu tingui nom propi i símbol propi és la següent propietat, que demostrarem en la part 10:
+
+$$
+I_m\cdot A = A \qquad\text{i}\qquad A\cdot I_n = A
+$$
+
+per a qualsevol matriu $A$ de dimensió $m\times n$. És a dir, multiplicar per la identitat **no canvia res**, exactament igual que multiplicar un nombre per $1$.
+
+Per aquest motiu la identitat sigui el **element neutre del producte de matrius**, mentre que la matriu nul·la és l'element neutre de la suma. I d'aquí també la definició de matriu inversa que veurem en la part 14: $A^{-1}$ és la matriu que compleix $A\cdot A^{-1}=A^{-1}\cdot A=I$, de la mateixa manera que l'invers d'un nombre és aquell pel qual cal multiplicar-lo per obtenir $1$.
+
+En les proves d'accés, mitja dotzena d'equacions matricials es resolen usant únicament aquesta propietat. Convé tenir-la completament automatitzada.
+:::
+
+## Com encaixen uns tipus dins d'altres
+
+Els tipus anteriors no són independents: formen una cadena de casos cada vegada més particulars.
+
+$$
+\text{identitat} \subset \text{escala} \subset \text{diagonal} \subset
+\begin{cases} \text{triangular superior} \\ \text{triangular inferior} \end{cases}
+\subset \text{quadrada}
+$$
+
+Llegit en paraules: tota matriu identitat és escalar; tota escalar és diagonal; tota diagonal és alhora triangular superior i triangular inferior; i totes elles són quadrades. Les implicacions **no** funcionen al revés: hi ha matrius diagonals que no són escalars, com $\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}$, i matrius triangulars que no són diagonals, com qualsevol amb un element no nul fora de la diagonal.
+
+Un cas que convé tenir resolt per endavant: la **matriu nul·la d'ordre $n$** és escalar (amb $k=0$), diagonal, triangular superior, triangular inferior i simètrica. És, juntament amb la identitat, la matriu que acumula més etiquetes.
+
+### Exemple 1. Classificació de quatre matrius quadrades
+
+$$
+A=\begin{pmatrix} 2 & 0 & 0 \\ 0 & -7 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+B=\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+C=\begin{pmatrix} -1 & 0 & 0 \\ 2 & 3 & 0 \\ 4 & 6 & 9 \end{pmatrix},\quad
+D=\begin{pmatrix} 3 & 5 & -2 \\ 0 & 1 & 7 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+
+- $A$ té zeros en totes les posicions fora de la diagonal, després és **diagonal** (i per tant triangular superior i triangular inferior). No és escalar, perquè $2$, $-7$ i $1$ no són iguals. La vostra traça és $2-7+1=-4$.
+- $B$ és diagonal amb tots els elements de la diagonal iguals a $1$: és la **matriu identitat** d'ordre $3$, i en conseqüència escalar i diagonal. La vostra traça és $3$.
+- $C$ té zeros en tota la zona de damunt de la diagonal, després és **triangular inferior**. No és diagonal, perquè $c_{21}=2\ne 0$. La vostra traça és $-1+3+9=11$.
+- $D$ té zeros en tota la zona de sota la diagonal: és **triangular superior**. Que $d_{33}=0$ no ho impedeix, perquè la definició no posa condicions sobre la diagonal. La vostra traça és $3+1+0=4$.
+
+### Exemple 2. Construeix matrius amb condicions
+
+**a)** Escriu una matriu diagonal d'ordre $4$ que compleixi $a_{22}=7$.
+
+N'hi ha prou amb posar un $7$ en la segona posició de la diagonal, qualsevol cosa en la resta de la diagonal i zeros fora. Per exemple:
+
+$$
+\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 7 & 0 & 0 \\ 0 & 0 & -2 & 0 \\ 0 & 0 & 0 & 5 \end{pmatrix}
+$$
+
+Hi ha infinites respostes vàlides, i per això l'enunciat diu «escriu una».
+
+**b)** Escriu una matriu triangular superior amb tres columnes els elements diferents de zero de les quals compleixin $a_{ij}=i+j$.
+
+En demanar tres columnes i ser triangular, s'entén quadrada d'ordre $3$. Els elements que poden ser no nuls són els de la diagonal i els de damunt, és a dir, els que compleixen $i\le j$; en ells posem $a_{ij}=i+j$, i en la resta, zeros:
+
+$$
+\begin{pmatrix} 2 & 3 & 4 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}
+$$
+
+Compara amb l'exemple de la part 1, on la llei $a_{ij}=i+j$ s'aplicava a **totes** les posicions i sortia una matriu simètrica. La mateixa fórmula, restringida a una zona, produeix un tipus de matriu completament diferent.
+
+**c)** Escriu una matriu escalar d'ordre $3$ la traça valgui $-12$.
+
+Si és escalar, els tres elements diagonals són iguals a $k$, de manera que $\operatorname{tr}(A)=3k=-12$, d'on $k=-4$:
+
+$$
+\begin{pmatrix} -4 & 0 & 0 \\ 0 & -4 & 0 \\ 0 & 0 & -4 \end{pmatrix} = -4\,I_3 .
+$$
+
+Aquí, a diferència dels apartats anteriors, la resposta és **única**.
+
+## Avançament: simètriques, antisimètriques, regulars i singulars
+
+Per completar el mapa, quatre etiquetes més que es desenvoluparan en apartats posteriors però que convé conèixer ja, perquè apareixen en el classificador i en molts enunciats.
+
+::: {.callout-note}
+## Quatre tipus que s'estudien més endavant
+
+- **Matriu simètrica**: matriu quadrada que coincideix amb la vostra transposada, $A=A^{t}$, el qual equival al fet que $a_{ij}=a_{ji}$ per a tots els índexs. Els elements col·locats en posicions simètriques respecte de la diagonal principal són iguals, de manera que la matriu «es reflecteix» en la seva diagonal. Exemple: $\begin{pmatrix} 1 & 4 \\ 4 & 3 \end{pmatrix}$. S'estudia en la part 6.
+- **Matriu antisimètrica**: matriu quadrada la transposada de la qual coincideix amb la seva oposada, $A^{t}=-A$, és a dir, $a_{ij}=-a_{ji}$. Com a conseqüència, **tots els elements de la diagonal principal són zero**, ja que $a_{ii}=-a_{ii}$ obliga a $a_{ii}=0$; en particular la seva traça és sempre $0$. Exemple: $\begin{pmatrix} 0 & 5 \\ -5 & 0 \end{pmatrix}$. S'estudia en la part 6.
+- **Matriu regular** (o inversible): matriu quadrada que té **matriu inversa**, és a dir, per a la qual existeix una altra matriu $B$ amb $A\cdot B=B\cdot A=I$. S'estudia en la part 14.
+- **Matriu singular**: matriu quadrada que **no** té inversa. Tota matriu quadrada és regular o singular, i no hi ha terme mitjà.
+:::
+
+Aquestes dues últimes etiquetes són de naturalesa diferent a les anteriors. Que una matriu sigui triangular o diagonal es veu d'un cop d'ull: basta mirar on estan els zeros. Que sigui regular o singular **no es veu**: cal calcular alguna cosa, o bé el rang (part 12) o bé el determinant, i només llavors es pot decidir. Per exemple, $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ sembla perfectament normal i no obstant això és singular, perquè la seva segona fila és el doble de la primera i no aporta informació nova.
+
+Un avís útil per a més endavant: en les matrius **triangulars i diagonals** sí que hi ha un criteri ràpid, que justificarem quan toqui. Una matriu triangular és regular si i només si **cap** element de la seva diagonal principal és zero. Per això la matriu $D$ de l'exemple 1, amb un zero en la diagonal, serà singular.
+
+### Applet · Matrius quadrades notables {.unnumbered}
+
+Tria un tipus de matriu quadrada a la galeria i l'applet genera un exemple, ressalta la diagonal principal i la secundària i mostra l'ordre i la traça. Després modifica algun element i observa quines etiquetes es conserven i quins es perden: és la millor manera d'entendre que canviar un sol zero pot treure a una matriu de la família de les diagonals però deixar-la dins de la de les triangulars.
+
+::: {#panel-cuadradas .applet-panel data-applet-mtx="cuadradas"}
+:::
+
+## Errors típics
+
+::: {.callout-caution}
+## Cinc confusions freqüents
+
+**Canvia la «superior» per «inferior».** Es diu triangular **superior** a la qual té els nombres a dalt i els zeros a baix. Pensa sempre on està el triangle de nombres, no on estan els zeros.
+
+**Exigeix que la diagonal sigui no nul·la.** Ni les triangulars ni les diagonals demanen res sobre la diagonal principal. Una matriu amb zeros en la diagonal pot ser perfectament triangular o diagonal; el que passa és que llavors serà singular.
+
+**Confondre diagonal amb escalar.** Diagonal significa «zeros fora de la diagonal». Escalar significa a més «tots els de la diagonal iguals». La segona és un cas particular de la primera.
+
+**Creure que la traça és una matriu.** La traça és un nombre. Escriure $\operatorname{tr}(A)=\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$ no té sentit; el correcte seria $\operatorname{tr}(A)=4$.
+
+**Decidir a ull si una matriu és regular.** La regularitat no es veu en la disposició dels zeros excepte en els casos triangulars. Cal calcular rang o determinant i justificar-ho; en una prova d'accés, afirmar-ho sense càlcul no puntua.
+:::
+
+::: {.callout-tip}
+## Per què aquests tipus importen tant en la pràctica
+
+Les matrius diagonals són les que descriuen processos **independents**: cada variable evoluciona pel seu compte, sense barrejar-se amb les altres. Si una matriu d'un model econòmic o poblacional resulta ser diagonal, el problema es descompon en diversos problemes d'una sola variable, molt més fàcils.
+
+Les matrius triangulars són el resultat natural del **mètode de Gauss**: Esglaonar una matriu és, precisament, transformar-la en una triangular sense canviar la informació essencial. Tota la part 13 consisteix a fer això, i funciona perquè en una matriu triangular la informació es llegeix d'un cop d'ull.
+
+La matriu identitat és l'objectiu del **mètode de Gauss-Jordan** de la part 15: es parteix de $(A\mid I)$ i s'opera fins a convertir la part esquerra en la identitat; el que apareix a la dreta és la inversa. I la propietat $A\cdot I=I\cdot A=A$ és la que permet aïllar matrius en les equacions de la part 16.
+
+Finalment, la traça i el determinant són els dos nombres que resumeixen una matriu quadrada. En cursos posteriors es descobreix que tots dos estan relacionats amb els anomenats valors propis, que són els que governen el comportament a llarg termini dels models matricials: quina població s'estabilitza, quin procés es dispara i quin procés s'extingeix.
+:::
+
+## Resum de l'apartat
+
+- En una matriu quadrada d'ordre $n$, la **diagonal principal** la formen els elements $a_{ii}$ i la **diagonal secundària** els elements amb $i+j=n+1$.
+- La **traça**, $\operatorname{tr}(A)$, és la suma dels elements de la diagonal principal. És un nombre, només existeix per a matrius quadrades i compleix $\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$, $\operatorname{tr}(kA)=k\operatorname{tr}(A)$ i $\operatorname{tr}(A^{t})=\operatorname{tr}(A)$.
+- Una matriu és **triangular superior** si $a_{ij}=0$ per a $i>j$ i **triangular inferior** si $a_{ij}=0$ per a $i<j$.
+- Una matriu és **diagonal** si $a_{ij}=0$ per a $i\ne j$, és a dir, si és alhora triangular superior i inferior. És **escalar** si tots els elements de la diagonal són iguals, i **identitat** si aquests elements van tots $1$.
+- Es compleix la cadena identitat $\subset$ escalar $\subset$ diagonal $\subset$ triangular $\subset$ quadrada, i cap implicació és reversible.
+- La matriu identitat és el **element neutre del producte**: $I\cdot A=A\cdot I=A$. La matriu nul·la ho és de la suma.
+- S'anomenen **simètrica** si $A=A^{t}$, **antisimètrica** si $A^{t}=-A$ (amb diagonal de zeros i traça nul·la), **regular** si teniu inversa i **singular** si no la teniu. Les dues últimes no es reconeixen a simple vista: cal calcular.
+
+## Exercicis proposats
+
+1. Per a cada matriu, indica la seva ordre, tots els tipus als quals pertany i la seva traça:
+$$
+A=\begin{pmatrix} 2 & 0 & 0 \\ 0 & -7 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+B=\begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix},\quad
+C=\begin{pmatrix} 1 & 3 & 0 & 3 \\ 0 & 2 & 4 & 6 \\ 0 & 0 & 3 & 2 \\ 0 & 0 & 0 & 7 \end{pmatrix},\quad
+D=\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.
+$$
+
+2. Escriu els elements de la diagonal principal i de la diagonal secundària de
+$$
+M=\begin{pmatrix} 2 & 0 & 3 & 0 \\ 3 & 2 & 1 & 0 \\ 2 & 1 & 3 & 1 \\ 0 & 0 & 1 & 2 \end{pmatrix}
+$$
+i calcula la seva traça.
+
+3. Escriu una matriu diagonal d'ordre $3$ la traça de la qual sigui $10$ i en la qual cap element de la diagonal sigui zero. És única la teva resposta?
+
+4. Escriu una matriu escalar d'ordre $4$ la traça valgui $22$. És única ara?
+
+5. Sigui $A$ una matriu quadrada d'ordre $3$ amb $\operatorname{tr}(A)=6$. Calcula $\operatorname{tr}(5A)$, $\operatorname{tr}(A^{t})$ i $\operatorname{tr}(A+I_3)$, justificant cada resultat.
+
+6. Raona si són veritables o falses les següents afirmacions: a) tota matriu triangular superior és diagonal; b) tota matriu diagonal és triangular superior; c) la matriu nul·la d'ordre $3$ és escalar; d) una matriu antisimètrica pot tenir traça $5$; e) la traça de $I_5$ és $1$.
+
+7. Escriu una matriu quadrada d'ordre $3$, amb $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ i $a_{31}=2$, que sigui antisimètrica. Comproveu que la vostra traça és zero.
+
+8. Sigui $T$ una matriu triangular superior d'ordre $3$ la diagonal principal de la qual és $(2,\,k,\,5)$. Per a quins valors de $k$ podeu assegurar que $T$ és regular? Què ocorre si $k=0$?
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** $A$ és quadrada d'ordre $3$ i **diagonal**, després també triangular superior i inferior; no és escalar perquè els elements de la diagonal són diferents. $\operatorname{tr}(A)=2-7+1=-4$.
+
+$B$ és quadrada d'ordre $2$, diagonal i a més **escalar**, ja que tots dos elements diagonals valen $5$; es pot escriure $B=5I_2$. No és la identitat. $\operatorname{tr}(B)=10$.
+
+$C$ és quadrada d'ordre $4$ i **triangular superior**; no és diagonal perquè hi ha elements no nuls per sobre de la diagonal. $\operatorname{tr}(C)=1+2+3+7=13$.
+
+$D$ és la **matriu nul·la** d'ordre $2$: és quadrada, nul·la, diagonal, escalar (amb $k=0$), triangular superior, triangular inferior, simètrica i antisimètrica. $\operatorname{tr}(D)=0$. També és singular, perquè una matriu triangular amb zeros en la diagonal no té inversa.
+
+**2.** La diagonal principal està formada per $m_{11}=2$, $m_{22}=2$, $m_{33}=3$ i $m_{44}=2$. La diagonal secundària la formen els elements amb $i+j=5$: $m_{14}=0$, $m_{23}=1$, $m_{32}=1$ i $m_{41}=0$. La traça és $2+2+3+2=9$.
+
+**3.** Per exemple,
+$$
+\begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix},
+$$
+ja que $2+3+5=10$ i cap element diagonal és zero. **No** és única: qualsevol terna de nombres no nuls que sumi $10$ serveix, com $(1,4,5)$ o $(-1,4,7)$.
+
+**4.** Si s'escalarà d'ordre $4$, els seus quatre elements diagonals valen el mateix, $k$, i $4k=22$, d'on $k=5{,}5$. La matriu és
+$$
+\begin{pmatrix} 5{,}5 & 0 & 0 & 0 \\ 0 & 5{,}5 & 0 & 0 \\ 0 & 0 & 5{,}5 & 0 \\ 0 & 0 & 0 & 5{,}5 \end{pmatrix} = 5{,}5\,I_4 ,
+$$
+i aquesta vegada sí que és **única**: la condició de ser escalar fixa tots els elements quan es coneix la traça.
+
+**5.** Aplicant les propietats:
+
+- $\operatorname{tr}(5A)=5\operatorname{tr}(A)=5\cdot 6=30$, perquè en multiplicar la matriu per $5$ cada element de la diagonal queda multiplicat per $5$.
+- $\operatorname{tr}(A^{t})=\operatorname{tr}(A)=6$, perquè en transposar la diagonal principal no s'altera.
+- $\operatorname{tr}(A+I_3)=\operatorname{tr}(A)+\operatorname{tr}(I_3)=6+3=9$, ja que la traça de la suma és la suma de les traces i la identitat d'ordre $3$ té traça $3$.
+
+**6.** a) **Falsa**: $\begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ és triangular superior i no és diagonal. b) **Veritable**: si tots els elements fora de la diagonal són zero, en particular ho són els de sota. c) **Veritable**: és diagonal amb tots els elements de la diagonal iguals a $0$, després és escalar amb $k=0$. d) **Falsa**: en una matriu antisimètrica la diagonal és de zeros, així que la seva traça val sempre $0$. e) **Falsa**: $\operatorname{tr}(I_5)=1+1+1+1+1=5$; en general $\operatorname{tr}(I_n)=n$.
+
+**7.** Com és antisimètrica, la diagonal és de zeros i les posicions simètriques són oposades. De $a_{12}=1$ surt $a_{21}=-1$; de $a_{23}=-3$ surt $a_{32}=3$; de $a_{31}=2$ surt $a_{13}=-2$. La dada $a_{22}=0$ és coherent amb la diagonal nul·la:
+$$
+\begin{pmatrix} 0 & 1 & -2 \\ -1 & 0 & -3 \\ 2 & 3 & 0 \end{pmatrix}
+$$
+La seva traça és $0+0+0=0$, com havia de passar.
+
+**8.** Una matriu triangular és regular exactament quan **cap** element de la seva diagonal principal és zero. Aquí els elements són $2$, $k$ i $5$; els dos primers i l'últim ja són no nuls, de manera que la condició es redueix a $k\ne 0$.
+
+Si $k=0$, la matriu té un zero a la diagonal i és **singular**: no té inversa. En la part 12 veuràs la raó de fons, que és que en aquest cas el seu rang és menor que $3$, és a dir, alguna de les seves files no aporta informació nova.
+:::

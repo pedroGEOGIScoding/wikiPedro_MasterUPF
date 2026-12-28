@@ -1,0 +1,160 @@
+---
+title: "Tema 2.6 Correlació lineal"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 6 de 8)"
+filename: 06-correlacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Coeficient de correlació de Pearson r. Fórmula, propietats, interpretació, coeficient de determinació r quadrat i errors freqüents en interpretar l'associació lineal."
+categories: [estadística, estadística bidimensional, correlació, Pearson, coeficient de determinació, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Per què necessitem alguna cosa més que la covariància
+
+La covariància ens ha donat ja dues coses útils: **el signe** de l'associació lineal i **una idea de la seva magnitud**. No obstant això, té un defecte important: depèn de les **unitats** en què mesurem $X$ i $Y$.
+
+- Si expressem $Y$ en hores i després ho passem a minuts, tots els $y_i$ es multipliquen per $60$ i la covariància també es multiplica per $60$. La relació **no ha canviat**, però el nombre sí.
+- A més, dues parelles de variables poden tenir covariances de valors molt diferents i no obstant això descriure una relació **igual de fort**.
+
+Per a poder **comparar** situacions diferents i per a poder dir «aquesta correlació és forta» o «aquesta és feble» de manera absoluta, escalesm la covariància dividint-la pel producte de les desviacions típiques marginals.
+
+## Definició del coeficient de correlació de Pearson
+
+S'anomena **coeficient de correlació lineal de Pearson** entre $X$ i $Y$ al nombre
+
+$$
+r = \dfrac{\sigma_{XY}}{\sigma_X\, \sigma_Y}.
+$$
+
+És, per tant, la covariància **estendarditzada**. Com $\sigma_X$ i $\sigma_Y$ són sempre positives, el signe de $r$ coincideix amb el signe de la covariància.
+
+::: {.callout-important}
+## Propietats essencials de $r$
+
+- Està **acitat**: $-1 \le r \le 1$.
+- **No teniu unitats**: és un nombre pur.
+- El **signe** coincideix amb el de la covariància.
+- Si multipliquem $X$ (o $Y$) per una constant positiva, $r$ no canvia. Si la constant és negativa, $r$ canvia de signe.
+- $r = \pm 1$ només si tots els punts estan **exactament** sobre una recta.
+:::
+
+### Applet · Coeficient de correlació de Pearson {.unnumbered}
+
+::: {#panel-correlacion .applet-panel data-applet-est2="correlacion"}
+:::
+
+## Escala pedagògica d'intensitat
+
+Interpretar $r$ és un exercici de sensibilitat. La següent escala orientativa ens servirà durant el curs:
+
+| $|r|$ aproximat | Intensitat |
+|---|---|
+| $0{,}00$–$0{,}20$ | pràcticament inexistent |
+| $0{,}20$–$0{,}45$ | feble |
+| $0{,}45$–$0{,}75$ | moderada |
+| $0{,}75$–$0{,}95$ | FORT |
+| $0{,}95$–$1{,}00$ | molt fort |
+
+::: {.callout-warning}
+## No hi ha una única escala universal
+
+Aquestes franges són orientatives i depenen del context. En física una $r = 0{,}9$ pot considerar-se dolenta; en ciències socials pot ser excepcionalment bona. L'escala anterior és útil per als nostres exemples de classe.
+:::
+
+## Exemple guiat
+
+Amb els cinc parells del capítol anterior:
+
+$$
+(1,2), (2,3), (3,5), (4,4), (5,6),
+$$
+
+ja sabíem que
+
+$$
+\bar{x} = 3, \quad \bar{y} = 4, \quad \sigma_{XY} = 1{,}8.
+$$
+
+Calculem ara les desviacions típiques marginals:
+
+$$
+\sigma_X^2 = \dfrac{1 + 4 + 9 + 16 + 25}{5} - 3^2 = 11 - 9 = 2,\qquad \sigma_X = \sqrt{2} \approx 1{,}414.
+$$
+
+$$
+\sigma_Y^2 = \dfrac{4 + 9 + 25 + 16 + 36}{5} - 4^2 = 18 - 16 = 2,\qquad \sigma_Y = \sqrt{2} \approx 1{,}414.
+$$
+
+I apliquem la fórmula:
+
+$$
+r = \dfrac{\sigma_{XY}}{\sigma_X\, \sigma_Y} = \dfrac{1{,}8}{\sqrt{2}\cdot \sqrt{2}} = \dfrac{1{,}8}{2} = 0{,}9.
+$$
+
+Interpretació: correlació **positiva** i **forta** entre $X$ i $Y$. La nostra vista havia predit el mateix en observar el núvol.
+
+## El coeficient de determinació $r^2$
+
+Elevant $r$ al quadrat s'obté el **coeficient de determinació**:
+
+$$
+r^2 = \dfrac{\sigma_{XY}^2}{\sigma_X^2\, \sigma_Y^2}.
+$$
+
+Aquest nombre està entre $0$ i $1$ i se sol expressar en percentatge. La seva interpretació és especialment clara:
+
+> $r^2$ és la proporció de la variància de $Y$ que queda explicada linealment per $X$ (o, per simetria, la proporció de la variància de $X$ explicada per $Y$).
+
+En l'exemple anterior:
+
+$$
+r^2 = 0{,}9^2 = 0{,}81 = 81\ \%.
+$$
+
+És a dir, el $81\ \%$ de la variabilitat de $Y$ queda «capturada» per una recta a partir de $X$. Només un $19\ \%$ és degut a altres factors.
+
+### Applet · Coeficient de determinació r² {.unnumbered}
+
+::: {#panel-determinacion .applet-panel data-applet-est2="determinacion"}
+:::
+
+## Correlació no és causalitat
+
+Un $r$ proper a $\pm 1$ només diu que hi ha **associació lineal**. No diu res sobre per què. Abans d'afirmar que $X$ **causa** $Y$ cal descartar tres alternatives:
+
+- **Causalitat inversa**: potser $Y$ és la que causa $X$.
+- **Tercera variable**: potser una variable $Z$ oculta produeix alhora canvis en $X$ i en $Y$ (és la causa comuna de les famoses **correlacions espúries**).
+- **Casualitat**: en mostres petites pot aparèixer un $r$ alt per pur atzar; en cursos posteriors apreneu a controlar aquesta incertesa amb tests estadístics.
+
+::: {.callout-note}
+## La cita didàctica
+
+«La correlació no implica causalitat, però la causalitat implica correlació». Detectar correlació només és un **primer indici** que motiva una investigació posterior sobre les causes.
+:::
+
+## Errors freqüents en interpretar $r$
+
+- Confon $r$ amb el pendent d'una recta. El pendent porta unitats i $r$ no.
+- Extrapola la interpretació $r$ **fora** de l'interval observat.
+- Conclou la independència total quan $r = 0$. Només es descarta la dependència **lineal**.
+- Considerar que $r$ és simètric en unitats: compte amb les transformacions no lineals de $X$ o de $Y$.
+- Anunciar causalitat a partir d'un $r$ alt.
+
+## Repàs ràpid
+
+- $r = \dfrac{\sigma_{XY}}{\sigma_X \sigma_Y}$ està sempre entre $-1$ i $+1$.
+- És un **nombre pur** i **comparable** entre situacions diferents.
+- El seu signe coincideix amb el de la covariància; el seu valor absolut mesura la intensitat de l'associació **lineal**.
+- $r^2$ mesura la **proporció** de variància d'una variable explicada linealment per l'altra.
+- $r$ **no** implica causalitat.

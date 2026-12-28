@@ -1,0 +1,589 @@
+---
+title: "Tema 4.7 La regla de la suma"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 07-2-regla-de-la-suma
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La regla de la suma amb successos incompatibles i en el cas general, les quatre regions del diagrama de Venn i la taula 2x2 de verificació, monotonia, diferència i De Morgan en versió probabilística, quatre exemples resolts complets, pensament crític i activitats amb solució."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja tens el rang, el succés segur, l'impossible, la suma dels elementals i el contrari. Amb això pots controlar errors i resoldre els problemes d'una sola condició. Però els enunciats reals gairebé mai tenen una sola condició: tenen dues, i pregunten per «o», per «i», per «ni l'un ni l'altre».
+
+Aquest document està dedicat a l'eina que resol tota aquesta família de problemes: la **regla de la suma**. És una única fórmula, i d'ella es dedueixen totes les altres.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+Una fórmula, $P(A \cup B) = P(A) + P(B) - P(A \cap B)$, i per què es resta; un dibuix, les **quatre regions** del diagrama de Venn, que converteix qualsevol enunciat de dues condicions en un sudoku de sumes; una tècnica, **treballar cap endarrere**, per a aïllar el que no et donen; i un hàbit, **tancar sempre amb la taula de verificació**, que detecta el 90% dels errors aritmètics.
+:::
+
+## La regla de la suma
+
+### Successos incompatibles
+
+::: {.callout-note}
+## Propietat: unió d'esdeveniments incompatibles
+
+Quan dos successos són **incompatibles**, la probabilitat de la seva unió és la suma de les seves probabilitats:
+
+$$
+A \cap B = \varnothing \Rightarrow P(A \cup B) = P(A) + P(B)
+$$
+
+I en general, per a $n$esdeveniments incompatibles **dos a dos**:
+
+$$
+P(A_1 \cup A_2 \cup \cdots \cup A_n) = P(A_1) + P(A_2) + \cdots + P(A_n)
+$$
+:::
+
+**Justificació.** Si els esdeveniments no tenen elements comuns, en explicar els de la unió no es repeteix cap, després $\operatorname{card}(A \cup B) = \operatorname{card}(A) + \operatorname{card}(B)$; dividint entre $\operatorname{card}(E)$ surt la fórmula.
+
+::: {.callout-tip}
+## Això ja ho usaven en els arbres
+
+Aquesta propietat és exactament la **Regla 2 dels arbres ponderats**: entre camins diferents **se suma**, perquè els camins d'un arbre són sempre incompatibles.
+
+Pensall: un recorregut concret de l'arbre exclou a tots els altres; si has anat per la branca de dalt no has anat per la de baix. Per això podia sumar els camins favorables sense restar res. La regla no era un truc del dibuix, era aquesta propietat.
+:::
+
+Fixa't a l'expressió **«dos a dos»** de la versió general. No n'hi ha prou que la intersecció dels tres sigui buida: cal que **cada parella** sigui incompatible. És una precisió que s'oblida i que produeix errors quan hi ha més de dos successos.
+
+### Exemple resolt: suma els esdeveniments incompatibles {.unnumbered}
+
+**Enunciat.** S'extreu una carta d'una baralla espanyola de 40. Calcula la probabilitat que sigui un as o un rei.
+
+**Pas 1.** $A$ = «treure as», $B$ = «treure rei». Una carta **no pot ser as i rei alhora**, després $A \cap B = \varnothing$: són incompatibles.
+
+**Pas 2.** En ser incompatibles, la regla se simplifica: $P(A \cup B) = \dfrac{4}{40} + \dfrac{4}{40} = \dfrac{8}{40} = \dfrac{1}{5} = 0{,}2$.
+
+**Comentari final.** Compara amb l'exemple de «figura o copes», on calia restar 3 cartes. La diferència entre els dos problemes no està en la fórmula, és a **si existeixen o no casos que compleixin les dues condicions**. Aquesta és la pregunta que has de fer-te abans d'escriure res.
+
+### Applet · Regla de la suma amb successos incompatibles {.unnumbered}
+
+Introdueix dos successos sense elements comuns i comprova que la probabilitat de la unió és la suma exacta de les dues. Escriu els conjunts entre claus i separats per comes, per exemple `{1, 3}` i `{4, 6}`. Si introdueixes successos amb algun element comú, l'applet t'avisa que la fórmula simplificada no val.
+
+::: {#panel-suma-incompatibles .applet-panel data-applet-est4="sumaIncompatibles"}
+:::
+
+### El cas general
+
+::: {.callout-note}
+## Propietat: regla de la suma
+
+Per a dos successos **qualssevol**, la probabilitat de la seva unió és la suma de les seves probabilitats menys la de la seva intersecció:
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+$$
+:::
+
+**Per què es resta.** En sumar $P(A) + P(B)$, la zona comuna s'ha comptat **dues vegades**: una en mesurar $A$ i una altra en mesurar $B$. Restar $P(A \cap B)$ la deixa explicada una sola vegada, que és el correcte. És el mateix argument del recompte de la unió, traslladat a probabilitats.
+
+**Comprovació de coherència.** Si $A$ i $B$ són incompatibles, $A \cap B = \varnothing$ i $P(A \cap B) = 0$, de manera que la fórmula general es redueix a la del cas incompatible.
+
+::: {.callout-important}
+## Només hi ha una fórmula
+
+La regla de la suma és **una sola**, i la dels incompatibles és un **cas particular** d'ella. Si us acostumes a escriure sempre la general, el cas incompatible es resol només, perquè el terme que es resta val 0.
+
+Consell pràctic: escriu sempre els tres termes. És més difícil equivocar-se per escriure un $-0$ que per oblidar un $-P(A \cap B)$ que calia.
+:::
+
+::: {.callout-warning}
+## L'error número u de tot el tema
+
+Aplica $P(A \cup B) = P(A) + P(B)$ **sense comprovar** que els esdeveniments són incompatibles.
+
+Com es detecta: el resultat sol sortir major que 1, o major que alguna cota evident del problema. Com s'evita: abans de sumar, pregúntate en veu alta «pot haver-hi algun cas que compleixi les dues condicions?». Si la resposta és sí, cal restar.
+:::
+
+### Applet · Regla de la suma en el cas general {.unnumbered}
+
+Mou $P(A)$, $P(B)$ i $P(A \cap B)$ i observa com canvia $P(A \cup B)$ en el diagrama de Venn. Introdueix les probabilitats com a decimals, fraccions o percentatges, per exemple `0,7`, `0,4` i `0,28`. Prova a posar una intersecció més gran que $P(A)$: l'applet t'explicarà per què aquesta dada és impossible.
+
+::: {#panel-suma-general .applet-panel data-applet-est4="sumaGeneral"}
+:::
+
+### Les quatre regions del diagrama de Venn
+
+Tota parella d'esdeveniments parteix l'espai mostral a **quatre trossos disjunts**, les probabilitats dels quals sumen 1:
+
+$$
+P(A \cap B) + P(A \cap \overline{B}) + P(\overline{A} \cap B) + P(\overline{A} \cap \overline{B}) = 1
+$$
+
+Léelas una por una, perquè cadascuna correspon a una frase del castellà:
+
+- $P(A \cap B)$: **«els dos»**.
+- $P(A \cap \overline{B})$: **«$A$ però no $B$»**, és a dir, només $A$.
+- $P(\overline{A} \cap B)$: **«$B$ però no $A$»**, és a dir, només $B$.
+- $P(\overline{A} \cap \overline{B})$: **«ni un ni un altre»**.
+
+No hi ha cap cinquena possibilitat: qualsevol resultat de l'experiment cau en una i només una d'aquestes quatre caselles.
+
+::: {.callout-tip}
+## La taula 2×2 es completa com un sudoku
+
+Aquesta descomposició és molt útil per a resoldre problemes, perquè permet muntar una taula $2 \times 2$ de probabilitats i omplir-la per sumes i restes:
+
+|  | $B$ | $\overline{B}$ | Total |
+|---|---|---|---|
+| $A$ | $P(A \cap B)$ | $P(A \cap \overline{B})$ | $P(A)$ |
+| $\overline{A}$ | $P(\overline{A} \cap B)$ | $P(\overline{A} \cap \overline{B})$ | $P(\overline{A})$ |
+| Total | $P(B)$ | $P(\overline{B})$ | $1$ |
+
+: La taula de les quatre regions del diagrama de Venn
+
+**Cada fila suma el seu total, cada columna suma el seu i els totals sumen 1.** Amb només tres dades independents pots omplir les nou caselles. És, literalment, un sudoku de sumes.
+:::
+
+I aquí arriba el consell més rendible de tot l'apartat: **munta la taula fins i tot quan no t'hi demanin**. És el mètode més ràpid per contestar qualsevol pregunta sobre dos successos, perquè una vegada emplenada totes les respostes estan dins, i a més funciona com a verificació automàtica.
+
+### Applet · Les quatre regions del diagrama de Venn {.unnumbered}
+
+Introdueix tres dades qualssevol i l'applet completa la taula $2 \times 2$, pinta cada regió en el diagrama de Venn i comprova que els quatre trossos sumen 1. Podeu escriure les dades com a decimals, fraccions o percentatges, per exemple `0,7`, `0,4` i `0,28`.
+
+::: {#panel-cuatro-regiones .applet-panel data-applet-est4="cuatroRegiones"}
+:::
+
+### Conseqüències útils
+
+De les propietats anteriors es dedueixen unes altres que convé tenir a mà. Cap és nova: totes surten de la regla de la suma i de la propietat del contrari.
+
+**Monotonia.** Si un esdeveniment està contingut en un altre, la seva probabilitat és menor o igual:
+
+$$
+A \subset B \Rightarrow P(A) \leq P(B)
+$$
+
+*Lectura intuïtiva*: si sempre que ocorre $A$ també passa $B$, llavors $B$ és «més fàcil». Per exemple, «treure el rei de copes» està contingut a «treure figura», i $1/40 \leq 12/40$.
+
+**Probabilitat de la diferència.**
+
+$$
+P(A - B) = P(A \cap \overline{B}) = P(A) - P(A \cap B)
+$$
+
+*Justificació*: $A$ es parteix en dos trossos disjunts, $A \cap B$ i $A \cap \overline{B}$, després
+
+$$
+P(A) = P(A \cap B) + P(A \cap \overline{B})
+$$
+
+i basta aïllar. Aquesta descomposició és la mateixa que usades amb cardinals, i és la llavor del teorema de la probabilitat total.
+
+**Lleis de De Morgan en versió probabilística.** Combinant les lleis de De Morgan de l'àlgebra de successos amb $P(\overline{A}) = 1 - P(A)$ s'obtenen les dues fórmules que més exercicis d'accés a la universitat resolen:
+
+$$
+P(\overline{A} \cup \overline{B}) = P(\overline{A \cap B}) = 1 - P(A \cap B)
+$$
+
+$$
+P(\overline{A} \cap \overline{B}) = P(\overline{A \cup B}) = 1 - P(A \cup B)
+$$
+
+::: {.callout-important}
+## Aprèn a llegir-les en castellà, no de memòria
+
+- $\overline{A} \cap \overline{B}$ és **«ni un ni un altre»**, i és el contrari de «almenys un», que és $A \cup B$. D'aquí $1 - P(A \cup B)$.
+- $\overline{A} \cup \overline{B}$ és **«no els dos alhora»**, i és el contrari de «els dos», que és $A \cap B$. D'aquí $1 - P(A \cap B)$.
+
+Si les llegeixes així no necessites recordar quin símbol es converteix en quin: la frase t'ho diu. I si dubtes, mira la taula $2 \times 2$: «ni un ni altre» és una sola casella, i «no els dos alhora» són les altres tres.
+:::
+
+### Resum d'eines
+
+| Situació | Fórmula |
+|---|---|
+| Rang | $0 \leq P(A) \leq 1$ |
+| Assegurança i impossible | $P(E) = 1$, $P(\varnothing) = 0$ |
+| Contrari | $P(\overline{A}) = 1 - P(A)$ |
+| Unió (incompatibles) | $P(A \cup B) = P(A) + P(B)$ |
+| Unió (general) | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ |
+| Diferència | $P(A \cap \overline{B}) = P(A) - P(A \cap B)$ |
+| «Ni l'un ni l'altre» | $P(\overline{A} \cap \overline{B}) = 1 - P(A \cup B)$ |
+| «No els dos alhora» | $P(\overline{A} \cup \overline{B}) = 1 - P(A \cap B)$ |
+| Inclusió | $A \subset B \Rightarrow P(A) \leq P(B)$ |
+
+: Taula resum d'esdeveniments i fórmules
+
+Nou files, i en realitat **dues idees**: el contrari i la regla de la suma. Tota la resta són combinacions d'aquestes dues.
+
+### Applet · Conseqüències útils de la regla de la suma {.unnumbered}
+
+Tria la fórmula que vols aplicar, introdueix les dades disponibles i l'applet la resol mostrant la deducció a partir de la regla de la suma i del contrari. Prova els escenaris amb les dades dels exemples que vénen a continuació.
+
+::: {#panel-consecuencias .applet-panel data-applet-est4="consecuencias"}
+:::
+
+### Exemple: el problema tipus
+
+**Enunciat.** La probabilitat que una persona sigui morena és $0{,}7$; la que tingui els ulls clars és $0{,}4$; i la que sigui morena i tingui els ulls clars és $0{,}28$. Calcula la probabilitat que, triada una persona a l'atzar:
+
+a) no sigui bruna;
+b) sigui bruna o tingui els ulls clars;
+c) no sigui bruna o no tingui els ulls clars.
+
+**Pas 0. Nomenar els successos.** Aquest pas no és opcional:
+
+$$
+A = \text{«ser morena»}, \qquad B = \text{«tenir els ulls clars»}
+$$
+
+$$
+P(A) = 0{,}7, \qquad P(B) = 0{,}4, \qquad P(A \cap B) = 0{,}28
+$$
+
+**a)** «No ser morena» és $\overline{A}$, després $P(\overline{A}) = 1 - 0{,}7 = 0{,}3$.
+
+**b)** «Ser morena o tenir ulls clars» és $A \cup B$, després $P(A \cup B) = 0{,}7 + 0{,}4 - 0{,}28 = 0{,}82$.
+
+**c)** «No ser bruna o no tenir ulls clars» és $\overline{A} \cup \overline{B}$, i per De Morgan, $P(\overline{A} \cup \overline{B}) = P(\overline{A \cap B}) = 1 - 0{,}28 = 0{,}72$.
+
+**Taula 2×2 completa**, que sempre s'hauria de construir per a verificar:
+
+|  | $B$ | $\overline{B}$ | Total |
+|---|---|---|---|
+| $A$ | $0{,}28$ | $0{,}42$ | $0{,}70$ |
+| $\overline{A}$ | $0{,}12$ | $0{,}18$ | $0{,}30$ |
+| Total | $0{,}40$ | $0{,}60$ | $1{,}00$ |
+
+: Taula de verificació del problema tipus
+
+Repassa com s'ha emplenat: $0{,}42 = 0{,}70 - 0{,}28$ per files, $0{,}12 = 0{,}40 - 0{,}28$ per columnes, i $0{,}18$ s'obté de qualsevol de les dues maneres, el que ja és una comprovació. I observa que $P(A \cup B) = 0{,}82$ també es llegeix a la taula com $1 - 0{,}18$, la casella de «ni un ni altre».
+
+::: {.callout-note}
+## Detall que mereix un comentari
+
+Observeu que $0{,}7 \cdot 0{,}4 = 0{,}28$, exactament el valor de $P(A \cap B)$.
+
+Això significa que en aquesta població el color del pèl i el dels ulls són **independents**: saber que algú és morè no canvia el que esperem sobre els seus ulls. No és una casualitat de l'enunciat, és una propietat d'aquestes dades, i és la porta d'entrada a l'apartat següent.
+:::
+
+### El mateix tipus però amb dependència
+
+**Enunciat.** La probabilitat que una persona porti ulleres és $0{,}6$; la que tingui els ulls clars és $0{,}6$; i la que porti ulleres i tingui els ulls clars és $0{,}52$. Calcula $P(\overline{A})$, $P(A \cup B)$ i $P(\overline{A} \cup \overline{B})$.
+
+Amb $A$ = «porta ulleres» i $B$ = «tenir ulls clars», els tres comptes són idèntics a les de l'exemple anterior:
+
+$$
+P(\overline{A}) = 1 - 0{,}6 = 0{,}4, \qquad P(A \cup B) = 0{,}6 + 0{,}6 - 0{,}52 = 0{,}68, \qquad P(\overline{A} \cup \overline{B}) = 1 - 0{,}52 = 0{,}48
+$$
+
+**Però aquí hi ha una cosa diferent.** El producte de probabilitats és $0{,}6 \cdot 0{,}6 = 0{,}36 \neq 0{,}52$, després els esdeveniments **no són independents**. Recorda el criteri:
+
+$$
+P(A \cap B) = P(A) \cdot P(B) \iff A \text{ i } B \text{ independents}
+$$
+
+Com $0{,}6 \cdot 0{,}6 = 0{,}36 \neq 0{,}52$, la igualtat no es compleix i els esdeveniments són **dependents**.
+
+#### Què significa en termes reals {.unnumbered}
+
+La forma més didàctica d'explicar-ho no és amb el producte, sinó amb la **probabilitat condicionada**, que és on es veu el significat real:
+
+$$
+P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{0{,}52}{0{,}6} = 0{,}8\overline{6} \approx 0{,}867
+$$
+
+- Sense informació, $B$ té probabilitat $0{,}6$.
+- Sabent que heu passat $A$, la probabilitat de $B$ **súvol** a $0{,}867$.
+- Saber que $A$ va ocórrer **canvia** el que esperem de $B$: això és exactament la definició de dependència.
+
+El contrast amb el complementari ho fa encara més visual:
+
+$$
+P(B \mid \overline{A}) = \frac{P(B) - P(A \cap B)}{P(\overline{A})} = \frac{0{,}6 - 0{,}52}{0{,}4} = 0{,}2
+$$
+
+És a dir, si $A$ no passa, $B$ passa de $0{,}6$ a un $0{,}2$. La informació sobre $A$ és **enormement informativa** sobre $B$.
+
+#### Comparació amb el cas independent {.unnumbered}
+
+| Situació | $P(A \cap B)$ | $P(B \mid A)$ | Lectura |
+|---|---|---|---|
+| Independència teòrica | $0{,}36$ | $0{,}60$ | Saber $A$ no aporta res sobre $B$ |
+| Les dades de l'enunciat | $0{,}52$ | $0{,}867$ | Saber $A$ gairebé garanteix $B$ |
+
+: Comparació entre successos dependents i independents
+
+Com $0{,}52 > 0{,}36$, l'associació és **positiva**: els dos successos «van junts» més del que l'atzar pur justificaria. Si el valor hagués estat menor que $0{,}36$ (per exemple $0{,}25$), la dependència seria **negativa**: un esdeveniment frenaria a l'altre.
+
+#### Les tres formes equivalents de comprovar-ho {.unnumbered}
+
+Dóna igual quin uses, perquè són la mateixa condició escrita de tres maneres:
+
+1. $P(A \cap B) = P(A) \cdot P(B)$: la més ràpida per a calcular.
+2. $P(B \mid A) = P(B)$: la més intuïtiva conceptualment.
+3. $P(A \mid B) = P(A)$: simètrica de l'anterior; la independència mai és «de l'un cap a l'altre», sempre és **mútua**.
+
+::: {.callout-tip}
+## Un detall que sol sorprendre
+
+Comprova la primera **basta**: no cal verificar les tres. I si falla una, fallen les tres. Són equivalents en el sentit fort de la paraula.
+:::
+
+**Comentari final.** Compara els dos exemples anteriors. Els enunciats són gairebé idèntics, les tres preguntes són les mateixes i les fórmules també. L'única cosa que canvia és un nombre, $0{,}28$ enfront de $0{,}52$, i aquest nombre decideix si els dos trets tenen alguna cosa a veure entre si. La regla de la suma no distingeix els dos casos: li dóna igual. La probabilitat condicionada sí, i per això fa falta l'apartat següent.
+
+### Treballa cap enrere
+
+Fins ara et donaven $P(A)$, $P(B)$ i $P(A \cap B)$, i calculava la unió. Els problemes interessants van a l'inrevés: et donen la unió i et demanen la intersecció.
+
+**Enunciat.** A una competició de natació han acudit un 65% de menors de 30 anys, un 53% de noies, i un 88% són nois o menors de 30 anys. Calcula la probabilitat de ser noia i menor de 30 anys, i la de ser noi.
+
+**Pas 0. Nomenar els successos.** Aquí és on es guanya o es perd el problema:
+
+$$
+A = \text{«menor de 30»}, \qquad B = \text{«ser noia»}, \qquad \overline{B} = \text{«ser noi»}
+$$
+
+$$
+P(A) = 0{,}65, \qquad P(B) = 0{,}53, \qquad P(\overline{B} \cup A) = 0{,}88
+$$
+
+Observa que la tercera dada **mescla** un esdeveniment en contra de l'altre. Això és el que fa el problema diferent, i per això convé escriure'l amb símbols abans de tocar la calculadora.
+
+**Pas 1. Ser noi.** $P(\overline{B}) = 1 - 0{,}53 = 0{,}47$.
+
+**Pas 2. Xic i menor de 30**, despullant de la regla de la suma aplicada a $\overline{B}$ i $A$:
+
+$$
+0{,}88 = 0{,}47 + 0{,}65 - P(\overline{B} \cap A) \Rightarrow P(\overline{B} \cap A) = 1{,}12 - 0{,}88 = 0{,}24
+$$
+
+**Pas 3. Noia i menor de 30**, usant que els menors de 30 es reparteixen entre nois i noies:
+
+$$
+P(B \cap A) = P(A) - P(\overline{B} \cap A) = 0{,}65 - 0{,}24 = 0{,}41
+$$
+
+És a dir, el **41 %**.
+
+**Comprovació amb la taula:**
+
+|  | $A$ (menor de 30) | $\overline{A}$ | Total |
+|---|---|---|---|
+| $B$ (noia) | $0{,}41$ | $0{,}12$ | $0{,}53$ |
+| $\overline{B}$ (noi) | $0{,}24$ | $0{,}23$ | $0{,}47$ |
+| Total | $0{,}65$ | $0{,}35$ | $1{,}00$ |
+
+: Taula de verificació d'errors
+
+Totes les files i totes les columnes quadran.
+
+::: {.callout-important}
+## Tanca sempre amb la verificació
+
+Acostumeu-te a acabar qualsevol problema de dos successos emplenant la taula completa. **Detecta el 90% dels errors aritmètics**, i ho fa en menys d'un minut: si una fila no suma el seu total, l'error està en aquesta fila.
+
+I té un segon avantatge: si l'examen pregunta després per una altra cosa («i la probabilitat de ser noia major de 30?»), la resposta ja està en la taula, $0{,}12$, sense cap compte nou.
+:::
+
+### Applet · Treballar cap enrere {.unnumbered}
+
+Introdueix les dades que et doni l'enunciat, incloses unions o interseccions de contraris, i l'applet aïlla el que falta indicant quina fórmula usa en cada pas. Escriu les dades com a decimals, fraccions o percentatges, per exemple `65%`, `53%` i `88%` per al problema de la competició.
+
+::: {#panel-hacia-atras .applet-panel data-applet-est4="haciaAtras"}
+:::
+
+### Amb fraccions
+
+**Enunciat.** Els esdeveniments $A$ i $B$ se sap que
+
+$$
+P(A) = 0{,}4, \qquad P(B) = 0{,}5, \qquad P(A \cap B) = 0{,}2
+$$
+
+Calcula $P(A \cup B)$, $P(\overline{A} \cup \overline{B})$ i $P(\overline{A} \cap \overline{B})$.
+
+**Resolució.**
+
+$$
+P(A \cup B) = 0{,}4 + 0{,}5 - 0{,}2 = 0{,}7, \qquad P(\overline{A} \cup \overline{B}) = 1 - 0{,}2 = 0{,}8, \qquad P(\overline{A} \cap \overline{B}) = 1 - 0{,}7 = 0{,}3
+$$
+
+**Comentari final.** Tres preguntes i tres fórmules diferents, totes de la taula resum. Un avís útil: aquí $0{,}4 \cdot 0{,}5 = 0{,}2 = P(A \cap B)$, així que aquests dos successos **sí** són independents. Quan resolguis un problema d'aquest tipus, fer aquesta multiplicació de comprovació et costa cinc segons i et dóna informació gratis.
+
+## Pensament crític
+
+Les quatre preguntes següents no tenen una resposta d'una línia. Pensales abans de llegir el raonament.
+
+**1. Probabilitat 0 significa impossible?**
+
+En espais mostrals **finits**, sí: si $P(A) = 0$ i tots els esdeveniments elementals tenen probabilitat positiva, llavors $A = \varnothing$. Però la implicació general només va en un sentit:
+
+$$
+A = \varnothing \Rightarrow P(A) = 0, \qquad \text{però} \qquad P(A) = 0 \nRightarrow A = \varnothing
+$$
+
+Recupera aquí l'exemple que deixem pendent: la probabilitat que una persona mesuri **exactament** $1{,}750000\ldots$ m és zero, i no obstant això algú té aquesta altura. Ho veuràs amb detall en la distribució normal. El mateix val per a $P(A) = 1$, que no obliga que $A = E$.
+
+**2. Per què la probabilitat no pot passar d'1?**
+
+Perquè $A \subseteq E$ i la probabilitat mesura una **proporció**. Un tros no pot ser major que el tot.
+
+Pregunta de rebot: té sentit dir «hi ha un 150% de probabilitats que guanyi el meu equip»? És una hipèrbola del llenguatge col·loquial, matemàticament absurda. Detectar aquests abusos en titulars de premsa és un excel·lent exercici d'alfabetització estadística, i apareixen més del que sembla: percentatges que sumen 130%, «el doble de probable que segur», riscos que «es multipliquen per cinc» sense dir des de quin valor de partida.
+
+**3. Si $A$ i $B$ són incompatibles, quina relació han de complir $P(A)$ i $P(B)$ perquè $P(A \cup B) = 3P(A)$?**
+
+En ser incompatibles, $P(A) + P(B) = 3P(A)$, després $P(B) = 2P(A)$. El segon esdeveniment ha de ser exactament **el doble de probable** que el primer. Fixa't en què la condició no fixa els valors, només la seva raó: serveixen $0{,}1$ i $0{,}2$, o $0{,}3$ i $0{,}6$, però no $0{,}4$ i $0{,}8$, perquè llavors la unió valdria $1{,}2$.
+
+**4. Un avís que mai sobra: incompatible no és el mateix que independent.**
+
+Aquí adquireix per fi forma numèrica:
+
+$$
+\text{Incompatibles}: \ P(A \cap B) = 0, \qquad \text{Independents}: \ P(A \cap B) = P(A) \cdot P(B)
+$$
+
+Si $A$ i $B$ són incompatibles i **ambdós tenen probabilitat positiva**, llavors $P(A \cap B) = 0 \neq P(A) P(B)$, de manera que són necessàriament **dependents**.
+
+I la lectura intuïtiva és contundent: si dos successos són incompatibles, saber que ha ocorregut un t'informa moltíssim de l'altre, perquè et diu que **no** ha ocorregut. Això és el contrari de la independència. Són conceptes gairebé oposats, no sinònims.
+
+## Activitats proposades amb solució
+
+**1.** Els successos $A$ i $B$ se sap que $P(A) = 0{,}4$, $P(B) = 0{,}3$ i $P(A \cap B) = 0{,}1$. Calcula $P(A \cup B)$, $P(\overline{A} \cup \overline{B})$ i $P(\overline{A} \cap B)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$$
+P(A \cup B) = 0{,}4 + 0{,}3 - 0{,}1 = 0{,}6, \qquad P(\overline{A} \cup \overline{B}) = 1 - 0{,}1 = 0{,}9, \qquad P(\overline{A} \cap B) = 0{,}3 - 0{,}1 = 0{,}2
+$$
+
+La tercera és la fórmula de la diferència: «$B$ però no $A$» és $B$ menys la part de $B$ que comparteix amb $A$.
+:::
+
+**2.** Si $P(A) = \dfrac{1}{2}$, $P(B) = \dfrac{1}{3}$ i $P(A \cup B) = \dfrac{2}{3}$, trobeu $P(A \cap B)$ i $P(\overline{A} \cap \overline{B})$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Desplaçament de la regla de la suma:
+
+$$
+P(A \cap B) = \frac{1}{2} + \frac{1}{3} - \frac{2}{3} = \frac{1}{6}, \qquad P(\overline{A} \cap \overline{B}) = 1 - P(A \cup B) = 1 - \frac{2}{3} = \frac{1}{3}
+$$
+
+Nota de mètode: amb fraccions, cerca primer el denominador comú (aquí 6) i opera després. $\frac{3}{6} + \frac{2}{6} - \frac{4}{6} = \frac{1}{6}$.
+:::
+
+**3.** Què han de complir $A$ i $B$ perquè $P(A \cup B) = P(A)$ i $P(A \cap B) = P(B)$ simultàniament?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Ambdues condicions equivalen a $B \subset A$.
+
+Si $B$ està contingut en $A$, s'uneix no afegeix res (la unió és $A$) i intersecar-los deixa $B$ (tot $B$ està dins de $A$). Comprova-ho també amb la regla de la suma: substituint $P(A \cap B) = P(B)$ en la fórmula general surt $P(A \cup B) = P(A) + P(B) - P(B) = P(A)$, així que les dues condicions són en realitat la mateixa.
+:::
+
+**4.** En un grup, el 60% practica esport, el 45% toca un instrument i el 25% fa totes dues coses. Triat un alumne a l'atzar, calcula la probabilitat que: a) faci almenys una de les dues activitats; b) no en faci cap; c) faci esport però no toqui instrument.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Amb $A$ = «practica esport» i $B$ = «toca un instrument»:
+
+a) «Almenys una» és la unió: $P(A \cup B) = 0{,}60 + 0{,}45 - 0{,}25 = 0{,}80$.
+
+b) «Cap» és el contrari de la unió: $P(\overline{A} \cap \overline{B}) = 1 - 0{,}80 = 0{,}20$.
+
+c) «Esport però no instrument» és la diferència: $P(A \cap \overline{B}) = 0{,}60 - 0{,}25 = 0{,}35$.
+
+**Taula de verificació:** les quatre regions són $0{,}25$, $0{,}35$, $0{,}20$ i $0{,}20$, y
+
+$$
+0{,}25 + 0{,}35 + 0{,}20 + 0{,}20 = 1 \ \checkmark
+$$
+
+Comprova també la independència: $0{,}60 \cdot 0{,}45 = 0{,}27 \neq 0{,}25$, després en aquest grup esport i música estan lleugerament associats de forma negativa.
+:::
+
+**5.** Es llança una moneda 5 vegades. Calcula la probabilitat d'obtenir almenys una cara.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Contrari: «cap cara», és a dir, cinc creus.
+
+$$
+P(\overline{A}) = \left( \frac{1}{2} \right)^{5} = \frac{1}{32} \Rightarrow P(A) = 1 - \frac{1}{32} = \frac{31}{32} \approx 0{,}969
+$$
+
+Sense la propietat del contrari caldria sumar cinc casos.
+:::
+
+**6.** Demostra que $P(A \cap \overline{B}) + P(\overline{A} \cap B) = P(A \cup B) - P(A \cap B)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El membre esquerre és la probabilitat de la **diferència simètrica**, és a dir, la d'«exactament un dels dos».
+
+Descomponem $A \cup B$ en els seus tres trossos disjunts:
+
+$$
+P(A \cup B) = P(A \cap \overline{B}) + P(\overline{A} \cap B) + P(A \cap B)
+$$
+
+i aïllant els dos primers termes s'obté la igualtat demanada.
+
+Interpretació: «almenys un» menys «els dos» és «exactament un». La demostració és una lectura del diagrama de Venn, no un càlcul.
+:::
+
+**7.** Un dau està trucat de manera que $P(\text{parell}) = 0{,}6$ i, dins dels parells, les tres cares són equiprobables; el mateix ocorre amb els senars. Calcula $P(\{2, 3\})$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Els parells reparteixen $0{,}6$ entre tres cares i els senars reparteixen $0{,}4$ entre altres tres:
+
+$$
+P(2) = \frac{0{,}6}{3} = 0{,}2, \qquad P(3) = \frac{0{,}4}{3} \approx 0{,}133
+$$
+
+Com els successos elementals són incompatibles, se sumen: $P(\{2, 3\}) = 0{,}2 + 0{,}133 = 0{,}333$.
+
+Noteu que les propietats **segueixen valent encara que Laplace no es pugui aplicar**: aquesta és la seva veritable potència. Aquí no hi ha equiprobabilitat global i, no obstant això, la regla de la suma per a incompatibles funciona igual.
+:::
+
+## Pont a l'apartat de probabilitat condicionada
+
+Amb Laplace sabem calcular probabilitats i amb aquestes propietats sabem combinar-les. Però tot el que hem fet comparteix una limitació de fons: **hem tractat els successos com si la informació no fluís entre ells**.
+
+Quan algú ens diu «sabent que la carta extreta és una figura...», l'espai mostral **s'encongeix** i totes les probabilitats canvien. Ja no hi ha 40 cartes possibles, hi ha 12.
+
+En l'apartat següent, «Probabilitat condicionada. Successos dependents i independents», introduirem la definició i, amb ella, la **regla del producte** que ja usàvem intuïtivament en els arbres:
+
+$$
+P(B \mid A) = \frac{P(A \cap B)}{P(A)}, \qquad P(A \cap B) = P(A) \cdot P(B \mid A) = P(B) \cdot P(A \mid B)
+$$
+
+Recuperarem llavors les taules $2 \times 2$ d'aquest apartat convertides en **taules de contingència**, i podrem per fi distingir amb rigor el que portem quatre apartats anunciant: la diferència entre successos **incompatibles** i successos **independents**.
+
+## Repàs ràpid {.unnumbered}
+
+- **Incompatibles**: $A \cap B = \varnothing \Rightarrow P(A \cup B) = P(A) + P(B)$. És la Regla 2 dels arbres: entre camins diferents se suma.
+- **Cas general**: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Es resta perquè la zona comuna s'ha comptat dues vegades. Hi ha **una sola** fórmula; la d'incomptables és el cas $P(A \cap B) = 0$.
+- **Quatre regions**: $P(A \cap B) + P(A \cap \overline{B}) + P(\overline{A} \cap B) + P(\overline{A} \cap \overline{B}) = 1$, i d'aquí la taula $2 \times 2$ que es completa com un sudoku amb tres dades.
+- **Monotonia**: $A \subset B \Rightarrow P(A) \leq P(B)$. **Diferència**: $P(A \cap \overline{B}) = P(A) - P(A \cap B)$.
+- **De Morgan en probabilitat**: «ni un ni altre» és $1 - P(A \cup B)$; «no els dos alhora» és $1 - P(A \cap B)$.
+- **Treballa enrere**: Si us donen la unió, desplaceu la intersecció. I **tanca sempre amb la taula de verificació**.
+- **Independència**: $P(A \cap B) = P(A) \cdot P(B)$. Comprovar-ho costa una multiplicació i dóna informació gratis.
+- **Incompatible no és independent**: dos successos incompatibles de probabilitat positiva són necessàriament dependents.
+- $P(A) = 0$ **no** implica $A = \varnothing$ en general, i $P > 1$ o $P < 0$ és sempre un error de càlcul.

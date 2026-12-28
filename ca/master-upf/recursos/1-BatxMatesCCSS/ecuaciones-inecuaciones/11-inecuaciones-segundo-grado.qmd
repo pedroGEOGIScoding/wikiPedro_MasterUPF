@@ -1,0 +1,409 @@
+---
+title: "Tema 3.11 Inequacions de segon grau"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Equacions i inequacions"
+filename: 11-inecuaciones-segundo-grado
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Signe de la paràbola segons el discriminant i el signe del coeficient principal amb els sis casos, mètode de la taula de signes, relació entre arrels i intervals, inequacions factoritzades i de grau superior, inequacions racionals amb valors exclosos i inequacions amb valor absolut, amb applets manipulables."
+categories: [inequacions, 1 Batx, matemàtiques CCSS, paràbola, taula de signes, valor absolut]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Una inequació que no s'escapça
+
+Una inequació de segon grau és una desigualtat que, després de passar tot a un membre, té la forma
+
+$$
+ax^2 + bx + c < 0, \qquad ax^2 + bx + c > 0, \qquad ax^2 + bx + c \leq 0, \qquad ax^2 + bx + c \geq 0 \qquad (a \neq 0)
+$$
+
+La primera diferència amb les de primer grau és que **no es pot aïllar la incògnita**. A $x^2 - 5x + 6 > 0$ no hi ha cap manera de deixar la $x$ sola: el quadrat ho impedeix. I hi ha un parany pitjor, que convé desactivar com més aviat millor.
+
+::: {.callout-important}
+## De $x^2 > 9$ no se segueix $x > 3$
+
+És cert que $x = 4$ compleix $x^2 > 9$. Però $x = -5$ també: $(-5)^2 = 25 > 9$. La solució $x^2 > 9$ no és $x > 3$, sinó $x < -3$ **o** $x > 3$, és a dir, $(-\infty,-3)\cup(3,+\infty)$.
+
+L'arrel quadrada no conserva les desigualtats quan hi ha negatius per mitjà. Mai «es treu el quadrat»: s'estudia el **signe**.
+:::
+
+La segona diferència és més profunda: mentre que la solució d'una inequació de primer grau és sempre una semirecta, la d'una de segon grau pot ser un interval acotat, una unió de dues semirectes, tota la recta, la recta sense un punt, un sol punt o el conjunt buit. Sis formes diferents, i l'estratègia correcta consisteix a saber decidir quin toca.
+
+## La idea clau: estudiar el signe
+
+Resol $ax^2+bx+c > 0$ és preguntar **per a quins valors de $x$ la paràbola $y = ax^2+bx+c$ queda per sobre de l'eix horitzontal**. I una paràbola només pot canviar de signe en creuar l'eix, és a dir, en les seves arrels.
+
+::: {.callout-note}
+## Principi del canvi de signe
+
+Un polinomi només pot canviar de signe en passar per una de les seves arrels. Entre dues arrels consecutives —i en les semirectes exteriors— el signe és **constant**.
+
+Per tant, n'hi ha prou amb trobar les arrels, partir la recta real en trams i esbrinar el signe en cada tram provant **un sol nombre** del seu interior.
+:::
+
+Això converteix un problema amb infinites comprovacions en un problema amb dos o tres. Tot el mètode de la taula de signes es recolza en aquest principi.
+
+## Els sis casos segons el discriminant i el signe de $a$
+
+Sigui $\Delta = b^2 - 4ac$ el discriminant. La combinació del seu signe amb el de $a$ produeix exactament sis situacions.
+
+::: {.callout-note}
+## Els sis casos del signe de la paràbola
+
+**Amb $a > 0$ (paràbola amunt):**
+
+1. $\Delta > 0$: hi ha dues arrels $x_1 < x_2$. La paràbola és **negativa entre les arrels** i positiva fora.
+   - $ax^2+bx+c > 0 \Rightarrow (-\infty,x_1)\cup(x_2,+\infty)$
+   - $ax^2+bx+c < 0 \Rightarrow (x_1,x_2)$
+2. $\Delta = 0$: hi ha una arrel doble $x_1$. La paràbola toca l'eix i no el creua: és **positiva a tot arreu excepte en $x_1$**, on val $0$.
+   - $> 0 \Rightarrow \mathbb{R} - \{x_1\}$; $\geq 0 \Rightarrow \mathbb{R}$; $< 0 \Rightarrow \varnothing$; $\leq 0 \Rightarrow \{x_1\}$
+3. $\Delta < 0$: no hi ha arrels. La paràbola està **entera per sobre de l'eix**.
+   - $> 0$ i $\geq 0 \Rightarrow \mathbb{R}$; $< 0$ i $\leq 0 \Rightarrow \varnothing$
+
+**Amb $a < 0$ (paràbola cap avall):** tot s'inverteix.
+
+4. $\Delta > 0$: **positiva entre les arrels**, negativa fos.
+5. $\Delta = 0$: negativa a tot arreu excepte en l'arrel doble.
+6. $\Delta < 0$: sencera per sota de l'eix.
+:::
+
+No s'ha de memoritzar la taula: cal **dibuixa la paràbola**. Amb el signe de $a$ saps si obre cap amunt o cap avall; amb el discriminant saps si talla l'eix en dos punts, en un o en cap. Un esquema a mà alçada, amb l'eix i la corba, respon a la pregunta sense cap regla addicional.
+
+::: {.callout-tip}
+## Truc: posa sempre $a > 0$
+
+Si el coeficient $x^2$ és negatiu, multiplica els dos membres per $-1$ **girant el sentit** de la desigualtat. Així redueixen sis casos a tres i sempre treballes amb paràboles cap amunt. Per exemple, $-x^2+4x-3 \geq 0$ equival a $x^2-4x+3 \leq 0$, la solució del qual és $[1,3]$.
+:::
+
+### Applet · El signe de la paràbola: els sis casos {.unnumbered}
+
+Mou els coeficients $a$, $b$ i $c$, tria la relació i observa alhora el discriminant, el cas en què estàs, el gràfic de la paràbola amb la zona solució ombrejada i el conjunt solució escrit com a interval.
+
+::: {#panel-signoParabola .applet-panel data-applet-eq="signoParabola"}
+:::
+
+Detent en els casos degenerats: fixa $\Delta < 0$ i comprova que la resposta només pot ser $\mathbb{R}$ o $\varnothing$; fixa $\Delta = 0$ i comprova com el pas de $>$ a $\geq$ afegeix un únic punt a la solució.
+
+## El mètode de la taula de signes
+
+La taula de signes és el procediment sistemàtic que serveix per a les de segon grau i també per a les de grau superior i les racionals. Val la pena fer-ho sempre igual.
+
+::: {.callout-note}
+## Mètode de la taula de signes
+
+1. **Passa tot a un membre**, deixant $0$ a l'altre. Mai es resol una inequació amb termes als dos costats.
+2. **Troba les arrels ** del polinomi (o els zeros del numerador i els pols del denominador, si és racional).
+3. **Ordena** aquests valors de menys a més gran i parteix la recta real en trams.
+4. **Determina el signe en cada tram** substituint un nombre qualsevol del seu interior.
+5. **Selecciona els trams** el signe dels quals compleix la desigualtat.
+6. **Decideix els extrems**: entren si la desigualtat és $\leq$ o $\geq$ **i** el valor no anul·la un denominador.
+7. Escriu la solució com a unió d'intervals i deixeu-la a la recta real.
+:::
+
+**Exemple resolt.** Ressol $x^2 - 5x + 6 > 0$.
+
+Les arrels de $x^2-5x+6=0$ són $x=2$ i $x=3$. Els trams són $(-\infty,2)$, $(2,3)$ i $(3,+\infty)$.
+
+| Tram | $(-\infty,2)$ | $(2,3)$ | $(3,+\infty)$ |
+|---|---|---|---|
+| Número de prova | $0$ | $2{,}5$ | $4$ |
+| Valor del polinomi | $6$ | $-0{,}25$ | $2$ |
+| Signe | $+$ | $-$ | $+$ |
+
+: Taula de signes de $x^2-5x+6$ {.striped}
+
+Es demana signe positiu, així que la solució és $(-\infty,2)\cup(3,+\infty)$. Els extrems no entren perquè la desigualtat és estricta.
+
+Si la inequació fos $x^2-5x+6 \leq 0$, la resposta seria l'interval tancat $[2,3]$: el tram negatiu més els dos extrems, que anul·len el polinomi i per tant compleixen la igualtat.
+
+**Exemple resolt amb $\Delta = 0$.** Ressol $x^2 - 6x + 9 > 0$.
+
+Com $x^2-6x+9=(x-3)^2$, l'única arrel és $x=3$, doble. Un quadrat mai no és negatiu, i només val $0$ a $x=3$. Per tant la solució és $\mathbb{R} - \{3\}$, que s'escriu $(-\infty,3)\cup(3,+\infty)$.
+
+Amb $\geq$ la solució seria $\mathbb{R}$; amb $<$, el conjunt buit; amb $\leq$, el conjunt $\{3\}$ format per un únic punt.
+
+**Exemple resolt amb $\Delta < 0$.** Ressol $x^2 + x + 3 < 0$.
+
+$\Delta = 1 - 12 = -11 < 0$ i $a = 1 > 0$: la paràbola no curta a l'eix i està sencera per damunt. No hi ha cap valor amb el polinomi negatiu: la solució és $\varnothing$.
+
+::: {.callout-warning}
+## No cal calcular les arrels que no existeixen
+
+Si el discriminant és negatiu, la fórmula no dóna res i la taula de signes tindria un sol tram. N'hi ha prou amb provar **un** nombre, per exemple $x=0$, per a conèixer el signe en tota la recta. Escriure «no té solució» o «$\mathbb{R}$» és la resposta completa.
+:::
+
+## Arrels, factorització i intervals
+
+Quan el polinomi està factoritzat, la taula de signes es pot emplenar sense substituir, multiplicant els signes de cada factor.
+
+$$
+x^2 - 5x + 6 = (x-2)(x-3)
+$$
+
+| Tram | $(-\infty,2)$ | $(2,3)$ | $(3,+\infty)$ |
+|---|---|---|---|
+| $x-2$ | $-$ | $+$ | $+$ |
+| $x-3$ | $-$ | $-$ | $+$ |
+| Producte | $+$ | $-$ | $+$ |
+
+: Signe d'un producte a partir del signe dels seus factors {.striped}
+
+Aquesta lectura s'estén a qualsevol grau. Per a $(x+1)(x-2)^2(x-4) \leq 0$ hi ha tres arrels, $-1$, $2$ i $4$, però la de $x=2$ té **multiplicitat parell**.
+
+::: {.callout-note}
+## Multiplicitat i canvi de signe
+
+- Si una arrel té **multiplicitat senar**, el polinomi **canvia** de signe en passar per ella.
+- Si teniu **multiplicitat parell**, el polinomi **no canvia** de signe: només toca l'eix i torna.
+
+Per això $(x-2)^2$ mai no és negatiu i $(x-2)^3$ sí que canvia de signe a $2$.
+:::
+
+En l'exemple, el producte és positiu en $(-\infty,-1)$, negatiu en $(-1,2)$, negatiu també en $(2,4)$ —perquè el factor doble no canvia el signe— i positiu en $(4,+\infty)$. Com es demana $\leq 0$, la solució és $[-1,4]$, que inclou el punt $2$ perquè allà el polinomi val exactament $0$.
+
+### Applet · Taula de signes i inequacions de grau superior {.unnumbered}
+
+Escriu un polinomi de qualsevol grau, tria la relació i observa la seva factorització, les arrels amb la seva multiplicitat, la taula de signes completa amb els números de prova i el conjunt solució.
+
+::: {#panel-tablaSignosPol .applet-panel data-applet-eq="tablaSignosPol"}
+:::
+
+## Inequacions racionals
+
+Una **inequació racional** compara un quocient de polinomis amb un nombre. Aquí apareix una dificultat nova: hi ha valors on l'expressió **no existeix**.
+
+::: {.callout-important}
+## Per què no es pot multiplicar en creu
+
+A $\dfrac{x-1}{x+2} > 0$ és temptador multiplicar els dos membres per $x+2$ i quedar-se amb $x-1>0$. Està prohibit, i per la mateixa raó que ja coneixes: multiplicar per un nombre negatiu gira el sentit, i el signe de $x+2$ ** depèn del valor de $x$**. Com no sabem si és positiu o negatiu, el pas no està justificat i produeix respostes falses.
+
+El correcte és deixar la fracció comparada amb **zero** i estudiar el signe del quocient.
+:::
+
+::: {.callout-note}
+## Mètode per a inequacions racionals
+
+1. Passa tot al primer membre i redueix a **una sola fracció** amb denominador comú.
+2. Troba els **zeros del numerador** i els **pols del denominador** (els valors que l'anul·len).
+3. Ordena tots aquests valors i construeix la taula de signes del quocient: el signe d'una fracció és el producte dels signes de numerador i denominador.
+4. Selecciona els trams que compleixen la desigualtat.
+5. Els zeros del numerador entren si la desigualtat és $\leq$ o $\geq$. **Els pols mai entren**, encara que la desigualtat no sigui estricta: allí l'expressió no existeix.
+:::
+
+**Exemple resolt.** Ressol $\dfrac{x-1}{x+2} \geq 0$.
+
+Cero del numerador: $x=1$. Polo: $x=-2$. Trams: $(-\infty,-2)$, $(-2,1)$, $(1,+\infty)$.
+
+| Tram | $(-\infty,-2)$ | $(-2,1)$ | $(1,+\infty)$ |
+|---|---|---|---|
+| $x-1$ | $-$ | $-$ | $+$ |
+| $x+2$ | $-$ | $+$ | $+$ |
+| Quocient | $+$ | $-$ | $+$ |
+
+: Signe d'un quocient {.striped}
+
+Es demana $\geq 0$, després valen els trams positius. El $1$ entra (anula el numerador i la fracció val $0$); el $-2$ **no** entra. Solució: $(-\infty,-2)\cup[1,+\infty)$.
+
+**Exemple resolt amb comparació diferent de zero.** Ressol $\dfrac{1}{x-3} < 2$.
+
+Mai es multiplica per $x-3$. Es passa tot al primer membre i es redueix:
+
+$$
+\dfrac{1}{x-3} - 2 < 0
+\;\Longrightarrow\;
+\dfrac{1 - 2(x-3)}{x-3} < 0
+\;\Longrightarrow\;
+\dfrac{7 - 2x}{x-3} < 0
+$$
+
+Cero del numerador: $x = \dfrac{7}{2} = 3{,}5$. Polo: $x = 3$. Provant en cada tram, el quocient és negatiu en $(-\infty,3)$ i en $(3{,}5\,;+\infty)$. Solució: $(-\infty,3)\cup\left(\dfrac{7}{2},+\infty\right)$.
+
+Observeu el que hauria passat multiplicant en creu: $1 < 2(x-3)$ dóna $x > 3{,}5$, i es perd tota la semirecta $(-\infty,3)$, que sí que és solució. La drecera no és només incorrecte: dóna menys de la meitat de la resposta.
+
+### Applet · Inequacions racionals i valors exclosos {.unnumbered}
+
+Escriu numerador, denominador i nombre amb el qual es compara. L'applet redueix a una sola fracció, marca els pols com exclosos, construeix la taula de signes i contrasta el resultat amb números de prova.
+
+::: {#panel-inecRacionalPolos .applet-panel data-applet-eq="inecRacionalPolos"}
+:::
+
+## Inequacions amb valor absolut
+
+El valor absolut $|A|$ mesura la **distància** de $A$ al zero. Aquesta lectura resol directament les dues formes bàsiques.
+
+::: {.callout-note}
+## Les dues traduccions
+
+Sigui $k > 0$.
+
+- $|A| < k$ significa «la distància de $A$ al zero és menor que $k$», és a dir,
+  $$
+  -k < A < k
+  $$
+  una **doble desigualtat** que es resol com una sola condició. La solució és un interval.
+
+- $|A| > k$ significa «la distància és major que $k$», és a dir,
+  $$
+  A < -k \quad\text{o}\quad A > k
+  $$
+  dos casos separats per «o». La solució és una **unió** de dues semirectes.
+
+Amb $\leq$ i $\geq$ val el mateix, incloent els extrems.
+:::
+
+**Exemple resolt.** Ressol $|2x-1| < 3$.
+
+$$
+-3 < 2x-1 < 3
+\;\Longrightarrow\;
+-2 < 2x < 4
+\;\Longrightarrow\;
+-1 < x < 2
+$$
+
+Solució: $(-1,2)$.
+
+**Exemple resolt.** Ressol $|2x-1| \geq 3$.
+
+$$
+2x-1 \leq -3 \quad\text{o}\quad 2x-1 \geq 3
+\;\Longrightarrow\;
+x \leq -1 \quad\text{o}\quad x \geq 2
+$$
+
+Solució: $(-\infty,-1]\cup[2,+\infty)$. És exactament el complementari del cas anterior, com calia esperar.
+
+**Casos degenerats.** Si el segon membre és negatiu o zero, la resposta es llegeix sense càlcul:
+
+- $|A| < -2$: impossible, perquè un valor absolut mai és negatiu. Solució $\varnothing$.
+- $|A| > -2$: sempre cert. Solució $\mathbb{R}$.
+- $|A| \leq 0$: només es compleix on $A = 0$. Solució: un únic punt.
+- $|A| > 0$: es compleix a tot arreu excepte on $A=0$. Solució: $\mathbb{R}$ menys aquest punt.
+
+::: {.callout-caution}
+## No reparteixis el valor absolut per la suma
+
+$|x+3|$ **no** és $|x| + 3$ ni $|x| + |3|$. El valor absolut no es distribueix sobre la suma: només respecta el producte i el quocient. Per a $x = -5$, $|x+3| = 2$ però $|x|+3 = 8$.
+:::
+
+### Applet · Inequacions amb valor absolut {.unnumbered}
+
+Escriu l'expressió de dins i el nombre de comparació -inclosos negatius i zero per veure els casos degenerats- i observa la traducció a doble desigualtat o a unió de casos, el conjunt solució i la lectura gràfica amb el raïm de $|ax+b|$.
+
+::: {#panel-inecAbsoluto .applet-panel data-applet-eq="inecAbsoluto"}
+:::
+
+## Problemes contextualitzats
+
+**Problema 1 · Zona de beneficis.** El benefici mensual, en milers d'euros, d'una empresa que produeix $x$ centenars d'unitats es modelitza amb $B(x) = -x^2 + 10x - 16$. Per a quines produccions hi ha benefici?
+
+S'exigeix $B(x) > 0$, és a dir, $-x^2+10x-16 > 0$. Multiplicant per $-1$ i girant el sentit: $x^2-10x+16 < 0$. Les arrels són $2$ i $8$, i la paràbola (cap amunt) és negativa entre elles. Solució: $2 < x < 8$, és a dir, entre $200$ i $800$ unitats. Fora d'aquest interval l'empresa perd diners, tant per produir poc (no cobreix costos fixos) com per produir massa (els costos creixen més de pressa que els ingressos).
+
+**Problema 2 · Rendibilitat per unitat.** El cost mitjà per unitat és $C(x) = \dfrac{200 + 5x}{x}$ euros, amb $x > 0$ unitats. Quan el cost mig baixa de $9$ euros?
+
+$$
+\dfrac{200+5x}{x} < 9
+\;\Longrightarrow\;
+\dfrac{200+5x-9x}{x} < 0
+\;\Longrightarrow\;
+\dfrac{200-4x}{x} < 0
+$$
+
+Cero del numerador: $x = 50$. Polo: $x = 0$. El quocient és negatiu en $(-\infty,0)$ i en $(50,+\infty)$. Com el context exigeix $x>0$, la resposta és $x > 50$: cal produir més de $50$ unitats. És l'efecte de repartir el cost fix entre més unitats.
+
+**Problema 3 · Tolerància de fabricació.** Una màquina envasa pots el contingut nominal dels quals és de $500$ mil·lilitres, amb una tolerància de $8$ mil·lilitres. Expressa la condició d'acceptació i l'interval de continguts vàlids.
+
+$$
+|x - 500| \leq 8
+\;\Longrightarrow\;
+-8 \leq x - 500 \leq 8
+\;\Longrightarrow\;
+492 \leq x \leq 508
+$$
+
+L'interval d'acceptació és $[492, 508]$ mil·lilitres. Aquesta és la forma habitual d'escriure un **marge d'error** en control de qualitat i també en estadística, on un interval de confiança té exactament aquesta estructura de centre i radi.
+
+**Problema 4 · Llindar demogràfic.** La població d'un municipi, en milers d'habitants i amb $t$ en anys des de 2020, s'ajusta per $P(t) = 0{,}5t^2 - 4t + 20$. En quins anys la població està per sota de $14$ mil habitants?
+
+$$
+0{,}5t^2-4t+20 < 14
+\;\Longrightarrow\;
+0{,}5t^2-4t+6 < 0
+\;\Longrightarrow\;
+t^2-8t+12 < 0
+$$
+
+Arrels $2$ i $6$, paràbola amunt: la solució és $(2,6)$. Entre 2022 i 2026 la població va estar per sota de $14$ mil habitants. Fora d'aquest interval, el model diu que la supera.
+
+::: {.callout-warning}
+## Interpreta abans de donar per bona la resposta
+
+En aquests problemes la variable sol tenir un domini amb sentit: $x>0$ unitats, $t\geq0$ anys, continguts positius. Després de resoldre la inequació cal **intersecar** el conjunt obtingut amb aquest domini. I convé desconfiar de les extrapolacions: un model quadràtic de població ajustat amb poques dades creix sense límit, alguna cosa que cap municipi fa.
+:::
+
+## Curiositats i pensament crític
+
+- El mètode de la taula de signes és un cas particular d'una idea molt general en matemàtiques: una funció contínua només pot canviar de signe passant per zero. Aquest enunciat, formalitzat, és el **teorema de Bolzano**, i és la base dels mètodes numèrics que aproximen arrels per bisecció.
+- **René Descartes** va publicar el 1637 una regla que acota el nombre d'arrels positives d'un polinomi comptant els canvis de signe dels seus coeficients. Se segueix cridant *regla dels signes de Descartes* i continua sent útil per a saber quants trams esperar abans de calcular res.
+- Les inequacions quadràtiques apareixen en finances cada vegada que hi ha un cost amb dos efectes oposats: produir poc no amortitza els costos fixos, produir molt dispara els variables. La zona de benefici sol ser un interval acotat, no una semirecta.
+- Els **intervals de confiança** de l'estadística són inequacions amb valor absolut disfressades: dir que una estimació té un marge d'error de $\pm 3$ punts és a dir que $|p - \hat p| \leq 3$. Quan en un titular s'afirma que un partit «súvol» perquè passa de $22$ a $23$ punts amb un marge de $3$, l'afirmació no se sosté: els dos valors caben en el mateix interval.
+- Multiplicar en creu és la drecera prohibida més popular del tema, i no és casualitat: a les **equacions** sí que està permès. Molts errors del bloc d'inequacions consisteixen a aplicar regles correctes de les igualtats a un context on el signe importa.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a factoritzar amb soltesa els polinomis de les taules de signes, utilitza el [Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html). Per a representar els conjunts solució i comparar extrems sobre la recta, tens [Recta real, Pitàgores i Tales](../../recta_real_pitagoras_tales.html).
+:::
+
+## Practica amb els entrenadors
+
+1. Torna, indicant el cas al qual pertany cadascuna: $x^2-x-6 \leq 0$; $x^2+4 > 0$; $-x^2+2x-1 \geq 0$; $2x^2-8 < 0$.
+2. Ressol $x^2 \geq 16$ i explica per què la resposta no és $x \geq 4$.
+3. Construeix la taula de signes de $(x+2)(x-1)^2(x-3)$ i resol la inequació $\leq 0$.
+4. Torna $\dfrac{x+1}{x-2} \leq 1$ sense multiplicar en creu, i compara amb el resultat erroni que dóna la drecera.
+5. Torna $\dfrac{x^2-9}{x} > 0$ i dibuixa la solució a la recta real.
+6. Resol $|3-2x| \leq 5$ i $|x+4| > 1$.
+7. Escriu amb valor absolut la condició «$x$ dista de $7$ menys de $0{,}5$» i dóna l'interval corresponent.
+8. Amb l'applet de la paràbola, troba uns coeficients per als quals la solució de $ax^2+bx+c \geq 0$ sigui exactament un punt, i explica què té d'especial aquest cas.
+
+## Errors freqüents
+
+1. «Suprimeix el quadrat» i passa des de $x^2>9$ a $x>3$, perdent la semirecta negativa.
+2. Resoldre la inequació sense passar tot a un membre, comparant trossos amb nombres diferents de zero.
+3. Oblida girar el sentit en multiplicar la inequació per $-1$ per a fer positiu el coeficient principal.
+4. Donar com a solució la unió quan toca la intersecció: en $\Delta>0$ i $a>0$, el signe negatiu es dóna **entre** les arrels, no fos.
+5. Confondre el cas $\Delta<0$: amb $a>0$ el polinomi sempre és positiu, de manera que $<0$ dóna $\varnothing$ i $>0$ dona $\mathbb{R}$; molts escriuen el contrari.
+6. En el cas $\Delta=0$, oblidar el punt aïllat: la solució de $(x-3)^2 \leq 0$ és $\{3\}$, no $\varnothing$.
+7. Ignora la multiplicitat parell d'una arrel i fa canviar el signe on no canvia.
+8. Multiplicar en creu en una inequació racional.
+9. Incloure un pol en la solució perquè la desigualtat porta $\leq$. Els pols s'exclouen sempre.
+10. Reduir malament a una sola fracció en comparar amb un nombre diferent de zero, oblidant el parèntesi del numerador.
+11. Escriure $|x+3| = |x| + 3$ o repartir el valor absolut per una suma.
+12. A $|A| > k$ amb $k>0$, escriure la doble desigualtat $-k > A > k$, que no té sentit: aquest cas és una unió, no un interval.
+13. No comprova la resposta amb un número de prova de cada tram, que és la forma més ràpida de detectar un signe canviat.
+
+## Què has de saber fer
+
+- Reconèixer una inequació de segon grau i explicar per què no es pot aïllar la incògnita.
+- Justifica el principi del canvi de signe i usa-lo per a partir la recta real en trams.
+- Determinar el signe d'una paràbola a partir del signe de $a$ i del discriminant, i reproduir els sis casos amb un esquema gràfic.
+- Resoldre una inequació quadràtica mitjançant la taula de signes, amb números de prova i decisió raonada dels extrems.
+- Escriure el conjunt solució com a unió d'intervals i representar-lo en la recta real.
+- Relacionar les arrels de l'equació associada amb les fronteres dels intervals solució.
+- Resoldre inequacions factoritzades i de grau superior, tenint en compte la multiplicitat de cada arrel.
+- Resoldre inequacions racionals reduint a una sola fracció comparada amb zero, i explicar per què no es pot multiplicar en creu.
+- Excloure sempre els pols del conjunt solució, amb independència del signe de la desigualtat.
+- Traduir una inequació amb valor absolut a una doble desigualtat o a una unió de dos casos, segons el sentit.
+- Resoldre els casos degenerats amb valor absolut sense fer càlculs, raonant sobre la no negativitat.
+- Plantejar i resoldre problemes de zones de benefici, cost mitjà, toleràncies i llindars, ajustant la resposta al domini amb sentit.

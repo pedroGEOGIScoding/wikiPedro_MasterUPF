@@ -1,0 +1,331 @@
+---
+title: "Tema 2.3 Divisió de polinomis"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Polinomis i fraccions algebraiques"
+filename: 03-division-polinomios
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Algorisme de la divisió de polinomis, condició de grau de la resta, identitat D = d·c + r, existència i unicitat del quocient i la resta, divisió exacta i divisibilitat, coeficients fraccionaris, divisió entre un monomi i comprovació de resultats, amb applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, divisió, divisibilitat, algorisme]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## L'analogia amb la divisió sencera
+
+Abans de dividir polinomis convé recordar amb precisió què es fa en dividir nombres sencers, perquè el procediment és literalment el mateix amb un altre alfabet.
+
+En dividir $673$ entre $12$ obtens quocient $56$ i resta $1$, i escrius
+$$
+673 = 12 \cdot 56 + 1 .
+$$
+
+Dues condicions caracteritzen aquest resultat:
+
+1. Es compleix la **identitat** $D = d\cdot c + r$, on $D$ és el dividend, $d$ el divisor, $c$ el quocient i $r$ la resta.
+2. La resta és **menor** que el divisor: $0 \leq r < d$.
+
+La segona condició no és un adorn. No obstant això, la identitat es pot complir d'infinites formes: també és cert que $672 = 12\cdot 48 + 96$, i no obstant això $48$ no és el quocient de dividir $672$ entre $12$, perquè $96$ és més gran que $12$ i encara «cap» més vegades el divisor. És la condició sobre la resta la que fa que el quocient i la resta siguin **únics**.
+
+En els polinomis ocorre exactament el mateix, amb una única traducció: on en $\mathbb{Z}$ es compara el **mida** dels nombres, en $\mathbb{R}[x]$ es compara el **grau** dels polinomis.
+
+## El teorema de la divisió
+
+::: {.callout-note}
+## Teorema de la divisió euclidiana de polinomis
+
+Donats dos polinomis $D(x)$ i $d(x)$ amb $d(x)$ no nul, existeixen **dos únics** polinomis $c(x)$ i $r(x)$ tals que
+$$
+D(x) = d(x)\cdot c(x) + r(x),
+$$
+on $r(x)$ és el polinomi nul o bé $\text{grau}\bigl(r\bigr) < \text{grau}\bigl(d\bigr)$.
+
+S'anomenen **cocient** i **Resta** de la partició de $D$ entre $d$.
+:::
+
+La **existència** queda garantida pel mateix algorisme que veuràs a continuació: és un procediment que sempre acaba, perquè en cada pas el grau del dividend parcial disminueix almenys en una unitat, i una successió decreixent de nombres naturals no pot prolongar-se indefinidament.
+
+::: {.callout-important}
+## Demostració de la unicitat
+
+Supó que hi hagués dues parelles vàlides:
+$$
+D = d\cdot c_1 + r_1 = d\cdot c_2 + r_2 .
+$$
+Restant, $d\cdot\bigl(c_1 - c_2\bigr) = r_2 - r_1$.
+
+Si $c_1 \neq c_2$, el membre esquerre té un grau $\text{grau}(d) + \text{grau}\bigl(c_1 - c_2\bigr) \geq \text{grau}(d)$. Però el membre dret és una resta de dos polinomis de grau menor que $\text{grau}(d)$, així que el seu grau també és menor que $\text{grau}(d)$. Contradicció.
+
+Per tant $c_1 = c_2$, i substituint, $r_1 = r_2$. $\blacksquare$
+:::
+
+De la identitat es dedueix a més una relació de graus molt útil com a control ràpid: quan la divisió es pot realitzar,
+$$
+\text{grau}(c) = \text{grau}(D) - \text{grau}(d).
+$$
+
+## L'algorisme de la divisió
+
+El procediment es disposa en la caixa de sempre i repeteix tres passos.
+
+::: {.callout-note}
+## Passos de l'algorisme
+
+1. **Divideix ** el terme de major grau del dividend (o del dividend parcial) entre el terme de major grau del divisor. El monomi obtingut és el següent terme del quocient.
+2. **Multiplica** aquest monomi per **tot** el divisor i **resta** el resultat del dividend parcial.
+3. **Repeteix ** amb el nou dividend parcial mentre el seu grau sigui major o igual que el del divisor. Quan sigui menor, aquest polinomi és la resta.
+:::
+
+Abans de començar, ordena els dos polinomis de major a menor grau i deixa buits en els graus que faltin: és la manera de no descol·locar les columnes.
+
+**Exemple 1.** Divideix $D(x) = x^3 + 4x^2 - 2x + 1$ entre $d(x) = x + 5$.
+
+- $x^3 : x = x^2$. Es multiplica: $x^2(x+5) = x^3 + 5x^2$, i es resta: queda $-x^2 - 2x + 1$.
+- $-x^2 : x = -x$. Es multiplica: $-x(x+5) = -x^2 - 5x$, i es resta: queda $3x + 1$.
+- $3x : x = 3$. Es multiplica: $3(x+5) = 3x + 15$, i es resta: queda $-14$.
+
+El grau de $-14$ és $0$, menor que el grau $1$ del divisor: s'ha acabat.
+$$
+c(x) = x^2 - x + 3, \qquad r(x) = -14 .
+$$
+
+Comprovació amb la identitat:
+$$
+(x+5)\bigl(x^2 - x + 3\bigr) + (-14) = x^3 + 4x^2 - 2x + 15 - 14 = x^3 + 4x^2 - 2x + 1 .\ \checkmark
+$$
+
+**Exemple 2.** Divideix $6x^4 + 11x^3 - 9x^2 - 25x + 10$ entre $2x^2 + x - 3$.
+
+Seguint els mateixos passos s'obté
+$$
+c(x) = 3x^2 + 4x - 2, \qquad r(x) = -11x + 4 .
+$$
+
+Observa que la resta té el grau $1$, menor que el grau $2$ del divisor: és el màxim que es pot exigir. I el grau del quocient és $4 - 2 = 2$, com anunciava la relació de graus.
+
+::: {.callout-warning}
+## Les dues fallades que arruïnen una divisió llarga
+
+1. **No deixeu el buit** per als graus que manquen. En dividir $x^4 - 1$ cal treballar amb $x^4 + 0x^3 + 0x^2 + 0x - 1$; si no, les columnes es desplacen i tot surt malament.
+2. **No canviïs els signes en restar.** En cada etapa es resta el producte complet, així que tots els seus termes canvien de signe. Molts escriuen directament el producte amb els signes canviats i després sumen, precisament per a no oblidar-lo.
+:::
+
+### Applet · Divisió llarga pas a pas {.unnumbered}
+
+Introdueix el dividend i el divisor i segueix la divisió en la caixa habitual, amb l'explicació de què ocorre en cada etapa.
+
+::: {#panel-divisionLargaPaso .applet-panel data-applet-pol="divisionLargaPaso"}
+:::
+
+Comprova en cada etapa que el grau del dividend parcial ha baixat, i que el procés es deté exactament quan aquest grau és menor que el del divisor. Fixa't també en el recompte d'etapes: coincideix amb el grau del quocient més un.
+
+## Divisió exacta i divisibilitat
+
+::: {.callout-note}
+## Divisió exacta
+
+La divisió $D(x)$ entre $d(x)$ és **exacta** quan la resta és el polinomi nul. En aquest cas
+$$
+D(x) = d(x)\cdot c(x),
+$$
+i es diu que $d(x)$ és un **divisor** de $D(x)$, que $D(x)$ és **múltiple** de $d(x)$, o que $d(x)$ **divideix** a $D(x)$.
+:::
+
+Aquesta és la porta d'entrada a la factorització: factoritzar un polinomi és escriure-ho com a producte de polinomis de menor grau, és a dir, trobar els seus divisors.
+
+**Exemple 3.** $x^2 - 9 = (x+3)(x-3)$, després $x + 3$ divideix a $x^2 - 9$ i el quocient és $x - 3$. La divisió és exacta.
+
+::: {.callout-important}
+## No tots els polinomis es poden descompondre
+
+El polinomi $x^2 + 1$ no és divisible per cap polinomi real de grau $1$.
+
+**Demostració.** Si ho fos, existiria una descomposició $x^2 + 1 = (ax + b)(cx + e)$ amb $a \neq 0$ i $c \neq 0$. Llavors $x = -\dfrac{b}{a}$ anul·laria el segon membre i, per tant, també el primer. Però $x^2 + 1 \geq 1 > 0$ per a tot nombre real $x$, de manera que cap real l'anul·la. Contradicció. $\blacksquare$
+
+Els polinomis que no es poden descompondre en factors de menor grau s'anomenen **irreducibles**, i fan en $\mathbb{R}[x]$ el mateix paper que els nombres primers en $\mathbb{Z}$: són les peces bàsiques de tota factorització.
+:::
+
+::: {.callout-caution}
+## Quan té sentit dividir
+
+El divisor no pot ser el polinomi nul, igual que no es divideix entre $0$. Perquè la divisió produeixi un quocient no nul cal que $\text{grau}(D) \geq \text{grau}(d)$. En cas contrari l'algorisme no pot ni arrencar, perquè no hi ha res a dividir entre el terme principal del divisor.
+:::
+
+## Què passa si el divisor té major grau
+
+Quan $\text{grau}(d) > \text{grau}(D)$ l'algorisme s'atura abans de començar, i el teorema segueix complint-se de la forma més senzilla possible:
+$$
+c(x) = 0, \qquad r(x) = D(x),
+$$
+perquè $D(x) = d(x)\cdot 0 + D(x)$ i el grau de $D$ ja és menor que el de $d$.
+
+És exactament el que passa en dividir $3$ entre $7$ en els sencers: quocient $0$ i resta $3$.
+
+**Exemple 4.** En dividir $x + 2$ entre $x^3 - 1$, el quocient és $0$ i la resta és $x + 2$.
+
+::: {.callout-tip}
+## Raonar per reducció a l'absurd
+
+Podries preguntar-te si en algun cas el quocient podria tenir grau positiu fins i tot sent el divisor de major grau que el dividend. No: si $c \neq 0$, el producte $d\cdot c$ tindria grau $\text{grau}(d) + \text{grau}(c) > \text{grau}(D)$, i en sumar-li una resta de grau encara menor que $\text{grau}(d)$ no hi hauria forma que el terme principal es cancel·lés. El grau del segon membre seria major que el del primer, la qual cosa és impossible.
+:::
+
+## Divisió entre un monomi
+
+Quan el divisor és un sol monòmi, l'algorisme se simplifica moltíssim: basta dividir cada terme del dividend entre ell.
+
+$$
+\dfrac{a x^{n}}{b x^{m}} = \dfrac{a}{b}\, x^{\,n-m} \qquad (n \geq m).
+$$
+
+Els termes el grau dels quals sigui menor que el del monòmi no es poden dividir dins de $\mathbb{R}[x]$ i formen la resta.
+
+**Exemple 5.** Divideix $8x^4 - 2x^3 - 2x^2 - x + 4$ entre $4x$.
+
+$$
+\dfrac{8x^4}{4x} = 2x^3, \quad
+\dfrac{-2x^3}{4x} = -\dfrac{1}{2}x^2, \quad
+\dfrac{-2x^2}{4x} = -\dfrac{1}{2}x, \quad
+\dfrac{-x}{4x} = -\dfrac{1}{4} .
+$$
+
+El terme independent $4$ té grau $0$, menor que el grau $1$ del divisor: es queda com a resta.
+$$
+c(x) = 2x^3 - \dfrac{1}{2}x^2 - \dfrac{1}{2}x - \dfrac{1}{4}, \qquad r(x) = 4 .
+$$
+
+Identitat: $4x\left(2x^3 - \dfrac{1}{2}x^2 - \dfrac{1}{2}x - \dfrac{1}{4}\right) + 4 = 8x^4 - 2x^3 - 2x^2 - x + 4$. $\checkmark$
+
+::: {.callout-warning}
+## Divideix entre un monomi no és «tachar»
+
+$\dfrac{6x^2 + 3x}{3x}$ val $2x + 1$, no $2x$. Cada terme del numerador s'ha de dividir, inclòs l'últim. I, al contrari, $\dfrac{6x^2 + 3}{3x + 1}$ no es pot simplificar terme a terme: això només funciona quan el **divisor** és un únic monomi, perquè la propietat distributiva actua sobre el dividend, no sobre el divisor.
+:::
+
+### Applet · Dividir entre un monòmi, terme a terme {.unnumbered}
+
+Introdueix el dividend i el monomi divisor mitjançant el seu coeficient i el seu grau, i observa quins termes passen al quocient i quins es queden en la resta.
+
+::: {#panel-divisionMonomio .applet-panel data-applet-pol="divisionMonomio"}
+:::
+
+Cerca un divisor de grau $0$ (una constant) i comprova que llavors la resta és sempre nul: dividir entre un nombre mai deixa resta en $\mathbb{R}[x]$. Augmenta després el grau del monòmi i observa com creix la resta.
+
+## Coeficients fraccionaris
+
+Res obliga que els coeficients siguin sencers. Encara que el dividend i el divisor ho siguin, el quocient pot tenir fraccions, perquè en el primer pas de l'algorisme es divideix un coeficient entre un altre.
+
+**Exemple 6.** Divideix $x^6 + 3x^4 + 3x - 8$ entre $2x^4 + 1$.
+
+- $x^6 : 2x^4 = \dfrac{1}{2}x^2$. Es multiplica: $\dfrac{1}{2}x^2\bigl(2x^4+1\bigr) = x^6 + \dfrac{1}{2}x^2$, i es resta: queda $3x^4 - \dfrac{1}{2}x^2 + 3x - 8$.
+- $3x^4 : 2x^4 = \dfrac{3}{2}$. Es multiplica: $\dfrac{3}{2}\bigl(2x^4+1\bigr) = 3x^4 + \dfrac{3}{2}$, i es resta: queda $-\dfrac{1}{2}x^2 + 3x - \dfrac{19}{2}$.
+
+El grau de la resta és $2$, menor que el grau $4$ del divisor. Per tant
+$$
+c(x) = \dfrac{1}{2}x^2 + \dfrac{3}{2}, \qquad r(x) = -\dfrac{1}{2}x^2 + 3x - \dfrac{19}{2} .
+$$
+
+::: {.callout-tip}
+## Treballa amb fraccions, no decimals
+
+Escriure $0{,}5$ en lloc de $\dfrac{1}{2}$ funciona en aquest cas, però quan apareix un $\dfrac{1}{3}$ els decimals deixen de ser exactes i arrosseguen un error d'arrodoniment fins al final. Amb fraccions el resultat és exacte sempre, i la comprovació de la identitat surt neta.
+:::
+
+## La comprovació
+
+Tota divisió ha de comprovar-se. No és un tràmit: és el control de qualitat que detecta qualsevol error de signe o de columna.
+
+::: {.callout-note}
+## Doble comprovació
+
+1. **Identitat**: multiplica $d(x)\cdot c(x)$, súmale $r(x)$ i comprova que obtens exactament $D(x)$.
+2. **Grau**: comprova que $r(x)$ és nul o que el seu grau és menor que el de $d(x)$.
+
+Les dues condicions són necessàries. Si falla la primera, hi ha un error de càlcul; si falla la segona, la divisió està incompleta i encara es pot continuar dividint.
+:::
+
+Hi ha a més una drecera de verificació ràpida: com la identitat és una igualtat de polinomis, es compleix per a **tot** valor de $x$. Heu de triar un número còmode i comprovar els valors numèrics.
+
+**Exemple 7.** En la divisió de l'exemple 2, amb $x = 2$:
+$$
+D(2) = 108, \qquad d(2) = 7, \qquad c(2) = 18, \qquad r(2) = -18,
+$$
+i en efecte $7\cdot 18 + (-18) = 126 - 18 = 108$. $\checkmark$
+
+::: {.callout-caution}
+## Una comprovació numèrica no és una demostració
+
+Que la igualtat es compleixi en $x = 2$ no garanteix que la divisió sigui correcta: dos polinomis diferents poden coincidir en un punt. És un filtre ràpid i molt eficaç per a **detectar** errors, però per a **confirmar** el resultat cal fer el producte complet. Evita a més el valor $x = 1$: en sumar tots els coeficients, dos errors compensats passen desapercebuts.
+:::
+
+### Applet · Comprovador de la identitat de la divisió {.unnumbered}
+
+Escriu el dividend, el divisor i la teva proposta de quocient i resta, i comprova alhora les dues condicions del teorema.
+
+::: {#panel-pruebaDivision .applet-panel data-applet-pol="pruebaDivision"}
+:::
+
+Introdueix a propòsit un quocient correcte amb una resta de grau massa alt i observa quina condició falla. És el mateix cas que $672 = 12\cdot 48 + 96$: la identitat es compleix, però el resultat no és la divisió.
+
+## Aplicacions
+
+- **Factoritzar.** Si coneixes un divisor d'un polinomi, dividir entre ell et dóna l'altre factor i redueix el grau del problema. Encadenant divisions s'arriba a la descomposició completa.
+- **Simplificar fraccions algebraiques.** Una fracció $\dfrac{P(x)}{Q(x)}$ només es simplifica cancel·lant **factors** comuns, i per a trobar-los cal dividir. És la base del màxim comú divisor de polinomis.
+- **Separar la part sencera.** De la identitat $D = d\cdot c + r$ s'obté, dividint tot entre $d$,
+$$
+\dfrac{D(x)}{d(x)} = c(x) + \dfrac{r(x)}{d(x)} .
+$$
+Això expressa una fracció algebraica impròpia com un polinomi més una fracció pròpia, igual que $\dfrac{673}{12} = 56 + \dfrac{1}{12}$. És imprescindible en estudiar asímptotes de funcions racionals i en integrar.
+- **Resol equacions.** Baixar el grau d'una equació polinòmica dividint entre un factor conegut és la tècnica estàndard quan el grau supera el $2$.
+- **Interpretar models.** Si un cost total $C(x)$ és un polinomi i $x$ el nombre d'unitats, el quocient $\dfrac{C(x)}{x}$ és el cost mitjà per unitat, i la seva part sencera indica el comportament a llarg termini.
+
+## Curiositats i pensament crític
+
+- L'algorisme de la divisió és la base del **algoritme d'Euclides**, que calcula el màxim comú divisor encadenant divisions i quedant-se amb les restes. Descrit cap a l'any 300 aC. C. per a nombres sencers, funciona sense canvis per a polinomis, i segueix sent un dels procediments més usats en informàtica.
+- Quan el divisor és de la forma $x - a$ existeix una drecera, la **regla de Ruffini**, descoberta pel matemàtic italià Paolo Ruffini a començaments del segle XIX. No és un mètode diferent: és la mateixa divisió llarga escrita només amb els coeficients.
+- Ruffini va intentar demostrar que les equacions de grau cinc no es poden resoldre amb radicals. La seva prova tenia llacunes; la va completar **Abel** el 1824, i **Galois** va explicar poc després la raó profunda del fenomen. Que existeixin objectes matemàtics sense fórmula resolutiva no és un fracàs: és un resultat.
+- Una calculadora que divideix polinomis treballa sempre amb coeficients racionals exactes, no amb decimals, precisament per evitar que els arrodoniments facin aparèixer restes que haurien de ser nuls. Si en un càlcul obtens una resta minúscul però no zero, sospita de l'aritmètica abans que del teorema.
+- La condició «grau de la resta menor que grau del divisor» és el que converteix a $\mathbb{R}[x]$ en un domini euclidià, la propietat abstracta que garanteix que existeix factorització única. És la mateixa propietat que fa que tot sencer es descomposi en cosins d'una única manera.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a practicar amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa el [Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html) i el [Entrenador de Fraccions Algebraiques](../../entrenador_fracciones_algebraicas.html).
+:::
+
+## Errors freqüents
+
+1. No ordenar el dividend o el divisor abans de començar, o no deixar buit per als graus que falten.
+2. En restar el producte de cada etapa, canviar el signe només del primer terme en lloc de tots.
+3. Multiplicar el monòmi del quocient únicament pel primer terme del divisor, en comptes de per el divisor complet.
+4. Detenir la divisió abans d'hora, deixant una resta amb grau major o igual que el del divisor.
+5. Continuar dividint quan la resta ja té grau menor que el divisor, i inventar termes amb exponents negatius.
+6. Confondre el quocient amb la resta en escriure el resultat final, o donar només un dels dos.
+7. Creure que la resta sempre és un nombre. Només ho és quan el divisor té grau $1$; amb un divisor de grau $3$, la resta pot tenir grau $2$.
+8. Dir que la resta té el grau $0$ quan és el polinomi nul. El polinomi nul no té grau.
+9. Rebutjar un quocient amb coeficients fraccionaris. És perfectament correcte: $\mathbb{R}[x]$ admet qualsevol coeficient real.
+10. En dividir entre un monòmi, oblidar dividir l'últim terme del dividend, o «tatxar» termes en el divisor quan aquest té més d'un terme.
+11. Desa per bona una divisió només perquè la comprovació numèrica funciona en un punt, especialment si aquest punt és $x = 1$.
+
+## Què has de saber fer
+
+- Explicar l'analogia entre la divisió sencera de nombres i la de polinomis, i quin paper juga la condició sobre la resta.
+- Enunciar el teorema de la divisió de polinomis amb precisió, incloent-hi el cas de resta nul.
+- Justificar la unicitat del quocient i de la resta mitjançant un raonament amb graus.
+- Aplicar l'algorisme de la divisió de forma ordenada, deixant buits per als graus que falten.
+- Determinar per endavant el grau del quocient i el grau màxim de la resta a partir dels graus del dividend i del divisor.
+- Reconèixer quan una divisió és exacta i expressar la divisibilitat en els diferents llenguatges equivalents: divisor, múltiple, factor.
+- Justifica per què $x^2 + 1$ no és divisible per cap polinomi real de grau $1$.
+- Resoldre el cas en què el divisor té major grau que el dividend, i explicar per què el quocient és nul.
+- Dividir un polinomi entre un monòmi terme a terme, identificant correctament la resta.
+- Manejar divisions amb coeficients fraccionaris sense recórrer a decimals aproximats.
+- Comprovar qualsevol divisió verificant la identitat $D = d\cdot c + r$ i la condició de grau de la resta.
+- Usa la divisió per a separar la part sencera d'una fracció algebraica i explicar per a què serveix.

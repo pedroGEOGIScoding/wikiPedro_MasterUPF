@@ -1,0 +1,247 @@
+---
+title: "Tema 3.1 Introducció a la combinatòria"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 1 de 9)"
+filename: 01-introduccion-combinatoria
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què és la combinatòria i per a què serveix. El diagrama d'arbre com a primera eina de recompte, el principi de multiplicació i el principi d'addició, amb exemples manipulables de menús, codis i trajectes."
+categories: [combinatòria, recompte, diagrama d'arbre, principi de multiplicació, principi d'addició, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La pregunta de tot el tema
+
+La combinatòria respon sempre a la mateixa pregunta, formulada de mil maneres diferents:
+
+> De quantes formes diferents pot ocórrer alguna cosa?
+
+Sembla una pregunta menor, però és la porta d'entrada a la probabilitat. Quan en el tema següent introduïm la regla de Laplace,
+
+$$
+P(A) = \frac{\text{casos favorables}}{\text{casos possibles}},
+$$
+
+resultarà que *comptar* el numerador i el denominador és l'única dificultat real. Si sabeu comptar, sabeu calcular probabilitats. Si no saps comptar, cap fórmula de probabilitat et salvarà.
+
+::: {.callout-important}
+## Per què la combinatòria costa al principi
+
+La combinatòria no és difícil pels càlculs: gairebé tot es redueix a productes i factorials. És difícil perquè cal **decidir què s'està comptant** abans de calcular res. Dos problemes amb els mateixos nombres poden tenir respostes completament diferents segons si l'ordre importa o no, i segons si es poden repetir elements o no.
+
+Per això aquest tema insisteix una vegada i una altra en el mateix ritual: primer es descriu amb precisió què és «una forma», i només després es tria la fórmula.
+:::
+
+## Definició i primers exemples
+
+La **combinatòria** és la part de les matemàtiques que s'ocupa de comptar de quantes maneres es poden agrupar o ordenar els elements d'un conjunt, seguint unes regles donades.
+
+Cadascuna d'aquestes maneres es diu **agrupació** (o «cas», o «configuració»). Comptar significa dir quantes agrupacions diferents existeixen, sense necessitat d'escriure-les totes.
+
+Situacions típiques que resoldrem al llarg del tema:
+
+- Quants menús diferents es poden formar amb 2 primers plats i 3 segons?
+- De quantes maneres poden quedar els tres primers llocs d'una carrera amb 8 corredors?
+- Quantes quinielas diferents de 14 partits existeixen?
+- Quantes apostes diferents hi ha en la Loteria Primitiva?
+- Quantes paraules diferents, amb o sense sentit, es poden formar amb les lletres de `CASA`?
+- Quants codis PIN de 4 xifres hi ha, i quants tenen almenys un 7?
+
+Fixa't en què en totes elles la resposta és un número, no una llista. La gràcia de la combinatòria és precisament **no haureu d'escriure la llista**.
+
+::: {.callout-note}
+## Vocabulari a usar en tot el tema
+
+- **Conjunt base**: els objectes disponibles per a triar. La mida s'anomena $n$.
+- **Agrupació**: una de les maneres possibles d'escollir o ordenar.
+- **Mida de l'agrupació **: quants elements tenen cada agrupació. S'anomena $m$ (en molts llibres apareix com $k$ o $r$).
+- **Importa l'ordre**: dues agrupacions amb els mateixos elements col·locats de diferent manera es consideren **diferents**.
+- **Amb repetició **: un mateix element del conjunt base pot aparèixer més d'una vegada dins de l'agrupació.
+:::
+
+## El diagrama d'arbre
+
+El **diagrama d'arbre** és l'eina més elemental i alhora la més honesta: dibuixa totes les possibilitats, una per una. No serveix per a comptar milions de casos, però serveix per a **entendre** per què les fórmules funcionen.
+
+Es construeix així:
+
+1. Es parteix d'un punt inicial (l'arrel).
+2. Es dibuixa una branca per cada opció de la **primera etapa**.
+3. Des del final de cada branca es dibuixen les opcions de la **segona etapa**.
+4. Es repeteix fins a esgotar les etapes.
+5. Cada **camí complet** de l'arrel a un full és una agrupació diferent.
+
+### Exemple bàsic: menú
+
+Un restaurant ofereix 2 primers plats (sopa o amanida) i 3 segons (pollo, peix o pasta). Quants menús diferents hi ha?
+
+L'arbre té 2 branques inicials, i de cadascuna surten 3. En total,
+
+$$
+2 \cdot 3 = 6
+$$
+
+fulles, és a dir, 6 menús: sopa–pollastre, sopa–pescat, sopa–pastura, amanida–pollastre, amanida–pescat, amanida–pastura.
+
+::: {.callout-tip}
+## El que l'arbre ensenya de veritat
+
+Observa que **de cada** branca de la primera etapa surten **les mateixes 3** opcions. Aquesta repetició idèntica és la raó profunda per la qual es multiplica en comptes de sumar. Quan en la resta del tema apliques una fórmula, imagina sempre l'arbre que hi ha darrere.
+:::
+
+### Applet · Diagrama d'arbre {.unnumbered}
+
+::: {#panel-arbol .applet-panel data-applet-est3="arbol"}
+:::
+
+## El principi de multiplicació
+
+És el principi fonamental del recompte, i pràcticament tot el tema es dedueix d'ell.
+
+::: {.callout-note}
+## Principi de multiplicació (regla del producte)
+
+Si una tasca es realitza a $k$ etapes successives, i
+
+- la primera etapa es pot fer de $n_1$ formes,
+- la segona etapa es pot fer de $n_2$ formes **sigui com sigui** el resultat de la primera,
+- …
+- l'etapa $k$-ésima es pot fer de $n_k$ formes,
+
+llavors el nombre total de resultats possibles és
+
+$$
+n_1 \cdot n_2 \cdot \ldots \cdot n_k .
+$$
+:::
+
+La condició clau està en negreta: el nombre d'opcions de cada etapa **no pot dependre** del que s'ha triat abans. Si depèn, cal trossejar el problema en casos.
+
+### Exemples resolts
+
+**Camisetes i pantalons.** Amb 5 samarretes i 3 pantalons es poden formar $5 \cdot 3 = 15$ conjunts diferents.
+
+**Matrícules antigues.** Amb 4 xifres seguides de 3 lletres preses d'un alfabet de 20 lletres vàlides, hi ha
+
+$$
+10 \cdot 10 \cdot 10 \cdot 10 \cdot 20 \cdot 20 \cdot 20 = 10^4 \cdot 20^3 = 80\,000\,000
+$$
+
+matrícules possibles.
+
+**Trajectes.** Per anar d'A a B hi ha 3 camins i de B a C hi ha 4. Per anar d'A a C passant per B hi ha $3 \cdot 4 = 12$ trajectes.
+
+::: {.callout-warning}
+## Un error clàssic
+
+«Tinc 3 camins d'A a B i 4 de B a C, després hi ha 7 trajectes» és fals. Se suma quan les opcions són **alternatives excloents** (o una, o l'altra) i es multiplica quan són **etapes successives** (primer una, després l'altra). Davant el dubte, pregúntate: haig de fer les dues coses, o només una d'elles?
+:::
+
+### Applet · Principi de multiplicació {.unnumbered}
+
+::: {#panel-multiplicacion .applet-panel data-applet-est3="multiplicacion"}
+:::
+
+## El principi d'addició
+
+::: {.callout-note}
+## Principi d'addició (regla de la suma)
+
+Si una tasca es pot realitzar mitjançant $k$ procediments **incompatibles entre si** (no es poden donar alhora i no comparteixen resultats), i el procediment $i$ admet $n_i$ resultats, llavors el nombre total de resultats és
+
+$$
+n_1 + n_2 + \ldots + n_k .
+$$
+:::
+
+La paraula crítica aquí és **incompatibles**: els conjunts de resultats no s'han de solapar. Si se solapen, cal restar el comptat dues vegades, i això ja és el principi d'inclusió-exclusió.
+
+### Exemples resolts
+
+**Transport.** Per anar de Gavà a Barcelona hi ha 4 trens i 3 autobusos. Com el viatge es fa *o* en tren *o* amb autobús, hi ha $4 + 3 = 7$ maneres d'anar.
+
+**Codi Morse.** Quants símbols diferents es poden formar amb punts i ratlles usant entre 1 i 4 signes? Cada longitud és un cas incompatible amb les altres:
+
+$$
+2^1 + 2^2 + 2^3 + 2^4 = 2 + 4 + 8 + 16 = 30 .
+$$
+
+Dins de cada longitud es multiplica (etapes successives); entre longituds diferents se suma (casos excloents). Aquest exemple combina els dos principis i per això és tan instructiu.
+
+::: {.callout-tip}
+## Regla mnemotècnica
+
+- «**Y** ... i ... i ...» $\longrightarrow$ es **multiplica**.
+- «**O** ... o ... o ...» $\longrightarrow$ es **suma**.
+
+Tradueix l'enunciat a aquesta frase abans de tocar la calculadora.
+:::
+
+### Applet · Multiplicar o sumar {.unnumbered}
+
+::: {#panel-adicion .applet-panel data-applet-est3="adicion"}
+:::
+
+## Un cas complet: comptar codis
+
+Els codis i contrasenyes són el terreny natural del principi de multiplicació, i també el lloc on apareix la tècnica del **complementari**, que usarem moltes vegades.
+
+**Problema.** Quants codis PIN de 4 xifres existeixen? Quants contenen almenys un 7?
+
+*Total.* Cada posició admet 10 xifres i es poden repetir, després hi ha $10^4 = 10\,000$ codis.
+
+*Almenys un 7.* Comptar directament els que tenen exactament un 7, exactament dos, etc., és llarg. És molt més ràpid comptar els que **no** tenen cap 7: cada posició admet 9 xifres, després hi ha $9^4 = 6\,561$. Per tant
+
+$$
+10\,000 - 6\,561 = 3\,439
+$$
+
+codis contenen almenys un 7.
+
+::: {.callout-important}
+## La tècnica del complementari
+
+Quan en un enunciat apareix «**almenys un**», gairebé sempre és més curt comptar el total i restar-li el cas «**cap**»:
+
+$$
+\#(\text{almenys un}) = \#(\text{total}) - \#(\text{cap}).
+$$
+
+Reconèixer aquest senyal estalvia molt treball, i tornarà a aparèixer en el tema de probabilitat amb el succés contrari.
+:::
+
+### Applet · Comptador de codis {.unnumbered}
+
+::: {#panel-codigos .applet-panel data-applet-est3="codigos"}
+:::
+
+## Com s'organitza el tema
+
+La resta del tema desenvolupa, amb nom propi i fórmula, els casos particulars del principi de multiplicació:
+
+- **3.1.2 El factorial.** L'operació que apareix en totes les fórmules.
+- **3.1.3 El significat de $n$ i de $m$.** Com llegir un enunciat i extreure els dos números clau.
+- **3.2 Variacions.** L'ordre importa; amb repetició i sense.
+- **3.3 Permutacions.** S'ordenen tots els elements; ordinàries, circulars i amb repetició.
+- **3.4 Combinacions.** L'ordre no importa; el nombre combinatori.
+- **3.5 Triangle de Pascal i binomi de Newton.** Les propietats dels nombres combinatoris.
+- **3.6 Quadre resum.** L'esquema de decisió i els errors freqüents.
+- **3.7 Pràctica.** Exercicis i laboratori lliure.
+
+## Repàs ràpid
+
+- La combinatòria compta agrupacions **sense escriure-les totes**.
+- El diagrama d'arbre és l'eina visual de base: cada camí és una agrupació.
+- **Etapes successives $\rightarrow$ multiplicar.** **Alternatives excloents $\rightarrow$ sumar.**
+- El principi de multiplicació exigeix que el nombre d'opcions de cada etapa no depengui del triat abans.
+- «Almenys un» suggereix comptar pel **complementari**.

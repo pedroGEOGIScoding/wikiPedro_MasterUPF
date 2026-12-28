@@ -1,0 +1,587 @@
+---
+title: "Tema 1.8 Producte d'una matriu per un número"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Matrius (Part 8 de 17)"
+filename: 08-producto-por-un-numero
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definició del producte d'un nombre real o escalar per una matriu, càlcul element a element, casos particulars del zero, de l'u i del menys un, propietats distributiva respecte de la suma de matrius i respecte de la suma d'escalars, propietat associativa mixta, element unitat, extracció de factor comú, la matriu escalar com a múltiple de la identitat, combinacions lineals de matrius i sistemes d'equacions matricials, exemples resolts pas a pas, exercicis típics, errors i solució."
+categories: [matrius, producte per escalar, combinació lineal, operacions, propietats, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Duplica una taula sencera
+
+Supon que una matriu $A$ recull els preus dels articles d'un catàleg, amb una fila per proveïdor i una columna per article, i que s'aplica una pujada del $10\,\%$ a tots ells. La taula nova no exigeix recalcular gens complicat: cada preu es multiplica per $1{,}1$ i ja està. L'operació afecta totes les caselles per igual.
+
+Aquesta és exactament la idea del **producte d'un nombre per una matriu**. És la segona operació del tema i, com la suma, es realitza element a element, així que tampoc reserva sorpreses. Però convé estudiar-la amb detall per dos motius: perquè les seves propietats s'usen constantment en manipular expressions matricials, i perquè combinada amb la suma dóna lloc a les **combinacions lineals**, un concepte que serà central quan estudiem les combinacions lineals de files i el rang d'una matriu.
+
+Comencem per observar que l'operació no és realment nova. Ja sabem sumar matrius, i per tant sabem calcular $A+A$. El resultat és una matriu de la mateixa dimensió en la qual cada casella conté l'element corresponent de $A$ dues vegades, és a dir, multiplicat per $2$. De la mateixa manera, $A+A+A$ té en cada posició l'element de $A$ multiplicat per $3$. La definició que ve a continuació és, senzillament, l'extensió natural d'aquesta idea a qualsevol número real, inclosos els negatius i els fraccionaris.
+
+::: {.callout-note}
+## Definició: producte d'un nombre per una matriu
+
+Donada una matriu $A=(a_{ij})$ de dimensió $m\times n$ i un nombre real $k$ —al que en aquest context se l'anomena **escalar**—, es defineix el producte $k\cdot A$ com la matriu de la **misma dimensió** $m\times n$ els elements de la qual s'obtenen multiplicant cada element de $A$ per $k$:
+
+$$
+k\cdot A = C, \qquad \text{on}\qquad c_{ij} = k\cdot a_{ij}
+$$
+:::
+
+En forma estesa:
+
+$$
+k\cdot
+\begin{pmatrix}
+a_{11} & \cdots & a_{1n} \\
+\vdots & & \vdots \\
+a_{m1} & \cdots & a_{mn}
+\end{pmatrix}
+=
+\begin{pmatrix}
+k\,a_{11} & \cdots & k\,a_{1n} \\
+\vdots & & \vdots \\
+k\,a_{m1} & \cdots & k\,a_{mn}
+\end{pmatrix}
+$$
+
+A diferència de la suma, aquí **no hi ha cap condició prèvia**: qualsevol nombre es pot multiplicar per qualsevol matriu, sigui quina sigui la seva dimensió. El producte està sempre definit i el resultat mai canvia de grandària.
+
+::: {.callout-warning}
+## Escala no significa «petit»
+
+La paraula *escalar* s'usa en àlgebra per a distingir els nombres dels objectes amb què s'està treballant —en aquest cas, les matrius—. Un escalar pot ser qualsevol nombre real: $5$, $-\tfrac{2}{3}$, $0{,}25$ o $\sqrt{2}$. El nom al·ludeix que multiplicar per ell «escala» l'objecte, és a dir, l'engrandeix o l'empenyeix mantenint la seva forma.
+:::
+
+### Exemples immediats
+
+$$
+3\cdot \begin{pmatrix} 1 & 0 & 3 & 4 \\ 2 & 5 & 4 & 7 \end{pmatrix}
+= \begin{pmatrix} 3 & 0 & 9 & 12 \\ 6 & 15 & 12 & 21 \end{pmatrix}
+$$
+
+$$
+-2\cdot \begin{pmatrix} 2 & 0 \\ -1 & 3 \\ 4 & 7 \end{pmatrix}
+= \begin{pmatrix} -4 & 0 \\ 2 & -6 \\ -8 & -14 \end{pmatrix}
+$$
+
+$$
+\frac{1}{7}\cdot \begin{pmatrix} 49 & -56 \\ 21 & -7 \end{pmatrix}
+= \begin{pmatrix} 7 & -8 \\ 3 & -1 \end{pmatrix}
+$$
+
+En el segon exemple cal vigilar els signes: en multiplicar per un nombre negatiu, els elements negatius es tornen positius. En el tercer, multiplicar per $\tfrac17$ equival a dividir entre $7$; de fet **divideix una matriu entre un nombre** significa exactament multiplicar-la per l'invers d'aquest nombre, i és l'única «divisió» que existeix en aquest tema. Divideix una matriu entre una altra matriu no té sentit, i aquest advertiment serà fonamental al final del tema.
+
+### Casos particulars que convé tenir memoritzats
+
+- $\;1\cdot A = A$. Multiplicar per un no canvia res.
+- $\;0\cdot A = O$. Multiplica per zero dóna la matriu nul·la de la mateixa dimensió que $A$.
+- $\;(-1)\cdot A = -A$. Multiplicar per menys un dóna la matriu oposada, la que definim en l'apartat anterior. Per això la resta $A-B$ també es pot escriure com a $A + (-1)\cdot B$.
+- $\;k\cdot O = O$ per a qualsevol escalar $k$.
+
+::: {.callout-important}
+## Una propietat que el producte de matrius no tindrà
+
+Si $k\cdot A = O$, llavors necessàriament $k=0$ o bé $A=O$.
+
+La justificació és curta: si $k\neq 0$, es pot multiplicar la igualtat per $\tfrac{1}{k}$, i llavors $\tfrac1k\,(k A) = \tfrac1k\, O$, és a dir $A = O$. Dit d'una altra manera, **el producte per un escalar no té divisors de zero**: perquè s'anul·li, s'ha d'anul·lar un dels dos factors.
+
+Retén-ho, perquè quan estudiem el producte de dues matrius veurem que allà **això falla**: existeixen matrius $A\neq O$ i $B\neq O$ el producte $A\cdot B$ és la matriu nul·la. És una de les diferències més cridaneres entre l'àlgebra de matrius i l'àlgebra dels nombres.
+:::
+
+### Applet · Producte d'una matriu per un nombre {.unnumbered}
+
+Mou el control lliscant de l'escalar $k$ —admet valors negatius i fraccionaris— i observa com cada element de la matriu es multiplica alhora. Pareu esment al que passa quan $k$ val $0$, $1$ o $-1$, i usa els botons de comprovació per a verificar les propietats que estudiem a continuació amb les teves pròpies matrius.
+
+::: {#panel-escalar .applet-panel data-applet-mtx="escalar"}
+:::
+
+## Propietats
+
+Siguin $A$ i $B$ matrius de la mateixa dimensió $m\times n$, i siguin $k$ i $h$ nombres reals qualssevol.
+
+::: {.callout-note}
+## Les quatre propietats
+
+**Distributiva respecte de la suma de matrius.**
+
+$$
+k\,(A+B) = k\,A + k\,B
+$$
+
+**Distributiva respecte de la suma d'escalars.**
+
+$$
+(k+h)\,A = k\,A + h\,A
+$$
+
+**Asociativa mixta (o pseudoasociativa).**
+
+$$
+k\,(h\,A) = (k\,h)\,A
+$$
+
+**Element unitat (o propietat modular).**
+
+$$
+1\cdot A = A
+$$
+:::
+
+::: {.callout-important}
+## Per què es compleixen
+
+Com en l'apartat anterior, totes les demostracions consisteixen a comprovar la igualtat en una casella genèrica $(i,j)$ i recolzar-se en les propietats dels nombres reals.
+
+**Distributiva respecte de la suma de matrius.** L'element $(i,j)$ del primer membre és $k\,(a_{ij}+b_{ij})$. El del segon és $k\,a_{ij} + k\,b_{ij}$. Són iguals perquè la multiplicació de nombres reals és distributiva respecte de la suma.
+
+**Distributiva respecte de la suma d'escalars.** L'element $(i,j)$ del primer membre és $(k+h)\,a_{ij}$ i el segon és $k\,a_{ij}+h\,a_{ij}$; de nou la distributiva dels nombres reals.
+
+**Asociativa mixta.** L'element $(i,j)$ del primer membre és $k\,(h\,a_{ij})$ i el del segon, $(k\,h)\,a_{ij}$; coincideixen per l'associativa del producte de nombres reals.
+
+**Element unitat.** L'element $(i,j)$ de $1\cdot A$ és $1\cdot a_{ij} = a_{ij}$.
+
+I les dimensions coincideixen en tots els casos, perquè cap de les dues operacions altera la grandària de les matrius.
+:::
+
+Aquestes quatre propietats, juntament amb les quatre de la suma de l'apartat anterior, es resumeixen dient que el conjunt de les matrius d'una dimensió fixa té **estructura d'espai vectorial**. No cal manejar aquesta expressió en Batxillerat; el que sí que cal és entendre el seu significat pràctic, que és molt concret: **les expressions amb matrius, sumes i escalars es manipulen amb les mateixes regles que les expressions algebraiques de sempre**. Es poden llevar parèntesis, treure factor comú, agrupar termes semblants i aïllar. Tot el que apreneu a fer amb $2(x+y)-3x$ val igual amb $2(A+B)-3A$.
+
+### Treure factor comú
+
+La propietat distributiva llegida de dreta a esquerra permet **extreure un factor comú** d'una matriu, la qual cosa simplifica moltíssim els comptes quan tots els elements són múltiples d'un mateix nombre:
+
+$$
+\begin{pmatrix} 12 & -18 \\ 6 & 30 \end{pmatrix}
+= 6\cdot \begin{pmatrix} 2 & -3 \\ 1 & 5 \end{pmatrix}
+$$
+
+I també permet escriure amb elegància les matrius amb fraccions, evitant arrossegar denominadors:
+
+$$
+\begin{pmatrix} \tfrac{1}{3} & \tfrac{2}{3} \\[4pt] -\tfrac{4}{3} & \tfrac{5}{3} \end{pmatrix}
+= \frac{1}{3}\begin{pmatrix} 1 & 2 \\ -4 & 5 \end{pmatrix}
+$$
+
+Un cas especialment útil és el de les **matrius escalars**, aquelles matrius diagonals els elements de la diagonal són tots iguals. Qualsevol matriu escalar és un múltiple de la identitat:
+
+$$
+\begin{pmatrix} k & 0 & 0 \\ 0 & k & 0 \\ 0 & 0 & k \end{pmatrix}
+= k\cdot \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+= k\cdot I
+$$
+
+D'aquí els ve el nom: es comporten igual que l'escala $k$. Aquesta observació serà molt còmoda quan apareguin expressions com $A - 3I$ en les equacions matricials del final del tema.
+
+::: {.callout-caution}
+## Errors típics
+
+- **Multiplica només la primera fila o només la diagonal.** L'escala afecta **tots** els elements, sense excepció. És l'error número u de l'apartat, i convé desactivar-lo ara, perquè en el tema de determinants apareixerà una regla que se li sembla però que diu una cosa molt diferent: allí es treu factor comú de **una sola fila**, i no de la matriu sencera. Confondre ambdues coses és un clàssic. Per a les matrius, la regla és senzilla: si multipliqueu per $k$ una matriu $3\times 3$, queden multiplicats els nou elements.
+- **Oblida el signe en distribuir un escalar negatiu.** A $-2(A-B)$ el resultat és $-2A+2B$, no $-2A-2B$.
+- **Escriure $k(A+B) = kA + B$.** L'escalar entra en els dos sumands.
+- **Pensar que $2A$ significa posar un $2$ en algun lloc de la matriu.** $2A$ és $A+A$: tots els elements duplicats.
+- **Confon $kA$ amb $A^k$.** El primer és un producte per un nombre i existeix sempre; el segon és una potència, només té sentit per a matrius quadrades i es calcula amb el producte de matrius, que veurem més endavant.
+:::
+
+## Exemples resolts
+
+### Exemple 1: una expressió amb parèntesi
+
+Donades
+
+$$
+A = \begin{pmatrix} 3 & 1 \\ -1 & 4 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 2 & 0 \\ -3 & -1 \end{pmatrix}, \qquad
+C = \begin{pmatrix} -2 & 3 \\ 1 & -2 \end{pmatrix}
+$$
+
+calcula $2(A-B) + 3C$.
+
+**Pas 1: la resta del parèntesi.**
+
+$$
+A - B = \begin{pmatrix} 3-2 & 1-0 \\ -1-(-3) & 4-(-1) \end{pmatrix}
+= \begin{pmatrix} 1 & 1 \\ 2 & 5 \end{pmatrix}
+$$
+
+**Pas 2: els dos productes per un número.**
+
+$$
+2(A-B) = \begin{pmatrix} 2 & 2 \\ 4 & 10 \end{pmatrix},
+\qquad
+3C = \begin{pmatrix} -6 & 9 \\ 3 & -6 \end{pmatrix}
+$$
+
+**Pas 3: la suma final.**
+
+$$
+2(A-B)+3C = \begin{pmatrix} 2-6 & 2+9 \\ 4+3 & 10-6 \end{pmatrix}
+= \begin{pmatrix} -4 & 11 \\ 7 & 4 \end{pmatrix}
+$$
+
+Res impedeix fer-ho per l'altre camí, distribuint primer: $2A - 2B + 3C$. S'obté el mateix resultat, i precisament això és el que garanteix la propietat distributiva. Tria el camí amb menys operacions: aquí ha estat més curt restar primer.
+
+### Exemple 2: comprovació de les propietats distributives
+
+Amb les matrius
+
+$$
+A = \begin{pmatrix} 1 & -2 \\ 0 & 3 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 4 & 1 \\ -1 & 2 \end{pmatrix}
+$$
+
+i els escalars $k=3$, $h=-1$, comprovem les tres propietats principals.
+
+**Primera: $k(A+B) = kA+kB$.**
+
+$$
+A+B = \begin{pmatrix} 5 & -1 \\ -1 & 5 \end{pmatrix}
+\;\Longrightarrow\;
+3(A+B) = \begin{pmatrix} 15 & -3 \\ -3 & 15 \end{pmatrix}
+$$
+
+$$
+3A = \begin{pmatrix} 3 & -6 \\ 0 & 9 \end{pmatrix},
+\quad
+3B = \begin{pmatrix} 12 & 3 \\ -3 & 6 \end{pmatrix}
+\;\Longrightarrow\;
+3A+3B = \begin{pmatrix} 15 & -3 \\ -3 & 15 \end{pmatrix}
+$$
+
+**Segona: $(k+h)A = kA+hA$.** Aquí $k+h = 3+(-1) = 2$, després
+
+$$
+2A = \begin{pmatrix} 2 & -4 \\ 0 & 6 \end{pmatrix}
+$$
+
+$$
+3A + (-1)A = \begin{pmatrix} 3 & -6 \\ 0 & 9 \end{pmatrix} + \begin{pmatrix} -1 & 2 \\ 0 & -3 \end{pmatrix}
+= \begin{pmatrix} 2 & -4 \\ 0 & 6 \end{pmatrix}
+$$
+
+**Tercera: $k(hA) = (kh)A$.** D'una banda, $hA = (-1)A = \begin{pmatrix} -1 & 2 \\ 0 & -3 \end{pmatrix}$ i
+
+$$
+3\,(hA) = \begin{pmatrix} -3 & 6 \\ 0 & -9 \end{pmatrix}
+$$
+
+Per un altre, $kh = 3\cdot(-1) = -3$ i
+
+$$
+(-3)A = \begin{pmatrix} -3 & 6 \\ 0 & -9 \end{pmatrix}
+$$
+
+Les tres comprovacions surten. Insistim que una comprovació amb matrius concretes **no demostra** la propietat: la demostració és la del raonament per caselles que hem escrit més amunt. El que sí que fan aquests càlculs és afermar el maneig i detectar errors propis.
+
+### Exemple 3: producte per un escalar i transposició
+
+Comprova amb $A = \begin{pmatrix} 2 & -1 & 0 \\ 5 & 3 & -4 \end{pmatrix}$ que $(kA)^t = k\,A^t$ per a $k=-3$.
+
+$$
+-3A = \begin{pmatrix} -6 & 3 & 0 \\ -15 & -9 & 12 \end{pmatrix}
+\;\Longrightarrow\;
+(-3A)^t = \begin{pmatrix} -6 & -15 \\ 3 & -9 \\ 0 & 12 \end{pmatrix}
+$$
+
+$$
+A^t = \begin{pmatrix} 2 & 5 \\ -1 & 3 \\ 0 & -4 \end{pmatrix}
+\;\Longrightarrow\;
+-3A^t = \begin{pmatrix} -6 & -15 \\ 3 & -9 \\ 0 & 12 \end{pmatrix}
+$$
+
+És la propietat que ja vam veure en l'apartat de la transposada, ara amb les dues operacions ben definides: multiplicar per un número i transposar són operacions que es poden intercanviar sense conseqüències.
+
+## Combinacions lineals de matrius
+
+En ajuntar les dues operacions que portem apareix un tipus d'expressió que resultarà central en la resta del tema.
+
+::: {.callout-note}
+## Definició: combinació lineal
+
+Donades dues matrius $A$ i $B$ de la mateixa dimensió i dos escalars $\alpha$ i $\beta$, s'anomena **combinació lineal** de $A$ i $B$ amb coeficients $\alpha$ i $\beta$ a la matriu
+
+$$
+\alpha\,A + \beta\,B
+$$
+
+De forma general, una combinació lineal de les matrius $A_1, A_2, \dots, A_p$ (totes de la mateixa dimensió) és qualsevol matriu de la forma
+
+$$
+\alpha_1 A_1 + \alpha_2 A_2 + \cdots + \alpha_p A_p
+$$
+
+amb $\alpha_1,\dots,\alpha_p$ nombres reals.
+:::
+
+Tota combinació lineal de matrius $m\times n$ torna a ser una matriu $m\times n$: la suma no canvia la dimensió i el producte per un escalar tampoc. Aquesta idea reapareixerà en l'apartat 1.11 aplicada a les **files** d'una matriu, i d'ella naixerà el concepte de rang. Val la pena, per tant, familiaritzar-se amb ella ara en la seva versió més senzilla.
+
+### Exemple 4: calcular i reconèixer una combinació lineal
+
+Amb
+
+$$
+A = \begin{pmatrix} 1 & 2 \\ 0 & -1 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 3 & 0 \\ 1 & 2 \end{pmatrix}
+$$
+
+**(a)** Calcula $2A+3B$.
+
+$$
+2A = \begin{pmatrix} 2 & 4 \\ 0 & -2 \end{pmatrix}, \qquad
+3B = \begin{pmatrix} 9 & 0 \\ 3 & 6 \end{pmatrix}
+\;\Longrightarrow\;
+2A+3B = \begin{pmatrix} 11 & 4 \\ 3 & 4 \end{pmatrix}
+$$
+
+**(b)** Troba, si existeixen, escalars $\alpha$ i $\beta$ tals que $\alpha A + \beta B = \begin{pmatrix} 11 & 4 \\ 3 & 4 \end{pmatrix}$.
+
+Escrivim la combinació en general:
+
+$$
+\alpha A + \beta B = \begin{pmatrix} \alpha + 3\beta & 2\alpha \\ \beta & -\alpha + 2\beta \end{pmatrix}
+$$
+
+i igualem casella a casella amb la matriu objectiu. S'obté un sistema de quatre equacions amb dues incògnites:
+
+$$
+\begin{array}{ll}
+\alpha + 3\beta = 11 & \\
+2\alpha = 4 & \Longrightarrow\; \alpha = 2 \\
+\beta = 3 & \\
+-\alpha + 2\beta = 4 &
+\end{array}
+$$
+
+De la segona equació surt $\alpha=2$ i de la tercera $\beta=3$. Comprovem que aquests valors satisfan també les altres dues: $2+3\cdot 3 = 11$ i $-2+2\cdot 3 = 4$. Efectivament, la matriu objectiu és la combinació $2A+3B$, com sabíem per l'apartat (a).
+
+Val la pena observar que un sistema amb més equacions que incògnites **pot no tenir solució**. Si en la matriu objectiu canviéssim un sol nombre, per exemple el $4$ de baix a la dreta per un $7$, l'última equació passaria a ser $-\alpha+2\beta=7$, incompatible amb $\alpha=2$ i $\beta=3$: llavors aquesta matriu **no** seria combinació lineal de $A$ i $B$.
+
+### Exemple 5: anul·la una combinació lineal
+
+Existeixen escalars $\alpha$ i $\beta$, no tots dos nuls, com ara $\alpha A + \beta B = O$ amb les matrius anteriors?
+
+Igualant la combinació general a la matriu nul·la:
+
+$$
+\begin{cases}
+\alpha + 3\beta = 0 \\
+2\alpha = 0 \\
+\beta = 0 \\
+-\alpha + 2\beta = 0
+\end{cases}
+$$
+
+La segona dona $\alpha = 0$ i la tercera $\beta=0$, valors que satisfan totes les altres. L'única manera d'anul·lar la combinació és prendre els dos coeficients nuls. Quan això ocorre es diu que les matrius són **linealment independents**, i en l'apartat 1.11 veurem l'enorme importància d'aquesta idea aplicada a les files d'una matriu.
+
+### Applet · Combinacions lineals de matrius {.unnumbered}
+
+Ajusta els dos coeficients $\alpha$ i $\beta$ amb els controls lliscants i observa com canvia en directe la matriu $\alpha A+\beta B$. Proveu els escenaris preparats per a anul·lar la combinació i per a assolir una matriu objectiu, i configureu-vos que moltes matrius de la mateixa mida **no** es poden obtenir per més que moveu els coeficients.
+
+::: {#panel-combinaLineal .applet-panel data-applet-mtx="combinaLineal"}
+:::
+
+### Exemple 6: un sistema d'equacions matricials
+
+Resol el sistema
+
+$$
+\begin{cases}
+2X + Y = A \\
+X - Y = B
+\end{cases}
+\qquad\text{amb}\qquad
+A = \begin{pmatrix} 4 & 2 \\ 0 & 6 \end{pmatrix}, \quad
+B = \begin{pmatrix} 2 & 1 \\ 3 & 0 \end{pmatrix}
+$$
+
+Les incògnites $X$ i $Y$ són matrius de dimensió $2\times 2$, però això tot just canvia el procediment: **totes les propietats que usa el mètode de reducció són les que hem demostrat en aquest apartat i en l'anterior**, així que es pot operar igual que amb un sistema numèric.
+
+**Pas 1: sumar les dues equacions.** El terme $Y$ es cancel·la amb $-Y$:
+
+$$
+(2X+Y) + (X-Y) = A + B \;\Longrightarrow\; 3X = A+B
+$$
+
+$$
+A+B = \begin{pmatrix} 6 & 3 \\ 3 & 6 \end{pmatrix}
+\;\Longrightarrow\;
+X = \frac{1}{3}\begin{pmatrix} 6 & 3 \\ 3 & 6 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}
+$$
+
+Fixa't en què dividir entre $3$ és multiplicar per l'escalar $\tfrac13$, operació que sí que està permesa.
+
+**Pas 2: substitueix per a trobar $Y$.** De la segona equació, $Y = X - B$:
+
+$$
+Y = \begin{pmatrix} 2-2 & 1-1 \\ 1-3 & 2-0 \end{pmatrix}
+= \begin{pmatrix} 0 & 0 \\ -2 & 2 \end{pmatrix}
+$$
+
+**Pas 3: comprovar.**
+
+$$
+2X + Y = \begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix} + \begin{pmatrix} 0 & 0 \\ -2 & 2 \end{pmatrix}
+= \begin{pmatrix} 4 & 2 \\ 0 & 6 \end{pmatrix} = A
+$$
+
+$$
+X - Y = \begin{pmatrix} 2-0 & 1-0 \\ 1+2 & 2-2 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 3 & 0 \end{pmatrix} = B
+$$
+
+::: {.callout-warning}
+## Un avís per a més endavant
+
+Aquest sistema s'ha resolt exactament com un de nombres perquè en ell només apareixen sumes de matrius i productes per escalars. Quan les equacions matricials incloguin **productes de matrius**, del tipus $A\cdot X + B = C$, el mètode canviarà radicalment: caldrà multiplicar per la inversa de $A$ i, a més, decidir si es multiplica per l'esquerra o per la dreta, perquè el producte de matrius no és commutatiu. És el contingut de l'apartat 1.16, i una de les preguntes més freqüents en les proves d'accés.
+:::
+
+::: {.callout-tip}
+## Escala amunt, escala avall
+
+La multiplicació per un escalar té una lectura geomètrica molt visual quan les matrius representen punts o transformacions del pla. Si una matriu columna $\begin{pmatrix} x \\ y \end{pmatrix}$ representa un punt, multiplicar-la per $k$ produeix el punt situat en la mateixa adreça des de l'origen, però a $k$ vegades la distància: si $k>1$ el punt s'allunya, si $0<k<1$ s'acosta i si $k<0$ salta a l'altre costat de l'origen.
+
+Aquesta imatge —estirar, encongir o donar la volta sense canviar de direcció— és la que justifica el nom de *escalar*, i explica per què aquesta operació és tan important en informàtica gràfica: canviar la grandària d'una imatge és, literalment, multiplicar una matriu per un nombre.
+:::
+
+## Resum de l'apartat
+
+- El producte d'un escalar $k$ per una matriu $A$ s'obté multiplicant **tots** els elements de $A$ per $k$: $(kA)_{ij} = k\,a_{ij}$. Està sempre definit i no canvia la dimensió.
+- Casos particulars: $1\cdot A = A$, $\;0\cdot A = O$, $\;(-1)\cdot A = -A$, $\;k\cdot O = O$.
+- Si $kA = O$, llavors $k=0$ o $A=O$: no hi ha divisors de zero. El producte de matrius no tindrà aquesta bona propietat.
+- Propietats: $k(A+B) = kA+kB$, $\;(k+h)A = kA+hA$, $\;k(hA) = (kh)A$, $\;1\cdot A = A$.
+- Llegides al revés, les distributives permeten **treure factor comú**; tota matriu escalar s'escriu com a $k\cdot I$.
+- Una **combinació lineal** de matrius de la mateixa dimensió és una expressió $\alpha A + \beta B + \cdots$, i el resultat sempre té aquesta mateixa dimensió.
+- Els sistemes d'equacions matricials en els quals només intervenen sumes i escalars es resolen per reducció o substitució, exactament igual que els sistemes numèrics.
+
+## Exercicis proposats
+
+**1.** Calcula $-3A$ i $\tfrac12 A$ per a
+
+$$
+A = \begin{pmatrix} 2 & -4 & 6 \\ 0 & 8 & -10 \end{pmatrix}
+$$
+
+**2.** Amb
+
+$$
+A = \begin{pmatrix} 1 & 3 \\ -2 & 0 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 2 & 0 \\ -3 & -1 \end{pmatrix}, \qquad
+C = \begin{pmatrix} -2 & 3 \\ 1 & -2 \end{pmatrix}
+$$
+
+calcula $\;(-2)(A-C) - 3(B+2C)$.
+
+**3.** Saca factor comú a la matriu $\begin{pmatrix} -15 & 25 \\ 10 & -5 \end{pmatrix}$ i escríbela com un escalar per una matriu d'elements sencers el més petits possible.
+
+**4.** Escriu com a múltiple de la identitat la matriu $\begin{pmatrix} -4 & 0 & 0 \\ 0 & -4 & 0 \\ 0 & 0 & -4 \end{pmatrix}$.
+
+**5.** Comprova amb $k=5$, $h=-2$ i la matriu $A = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}$ que es compleixen $(k+h)A = kA+hA$ i $k(hA) = (kh)A$.
+
+**6.** Torna l'equació matricial $3X - A = 2X + B$, essent
+
+$$
+A = \begin{pmatrix} 1 & 0 \\ 4 & -2 \end{pmatrix}, \qquad
+B = \begin{pmatrix} -3 & 5 \\ 0 & 1 \end{pmatrix}
+$$
+
+**7.** Resol el sistema
+
+$$
+\begin{cases}
+X + Y = \begin{pmatrix} 5 & 1 \\ 3 & 7 \end{pmatrix} \\[6pt]
+X - Y = \begin{pmatrix} 1 & -3 \\ 1 & 1 \end{pmatrix}
+\end{cases}
+$$
+
+**8.** Determina si la matriu $\begin{pmatrix} 5 & 8 \\ -1 & 1 \end{pmatrix}$ és combinació lineal de $A = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}$ i $B = \begin{pmatrix} 1 & 0 \\ -1 & 0 \end{pmatrix}$, i en cas afirmatiu troba els coeficients.
+
+**9.** Raona si és cert o fals: si $kA = kB$ amb $k\neq 0$, llavors $A=B$.
+
+**10.** Sigui $A$ una matriu simètrica i $k$ un nombre real. Demostra que $kA$ també és simètrica, i explica què passa si $A$ és antisimètrica.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.**
+
+$$
+-3A = \begin{pmatrix} -6 & 12 & -18 \\ 0 & -24 & 30 \end{pmatrix},
+\qquad
+\tfrac12 A = \begin{pmatrix} 1 & -2 & 3 \\ 0 & 4 & -5 \end{pmatrix}
+$$
+
+**2.** Primer els parèntesis: $A-C = \begin{pmatrix} 3 & 0 \\ -3 & 2 \end{pmatrix}$ i $2C = \begin{pmatrix} -4 & 6 \\ 2 & -4 \end{pmatrix}$, després $B+2C = \begin{pmatrix} -2 & 6 \\ -1 & -5 \end{pmatrix}$. Ara els productes:
+
+$$
+(-2)(A-C) = \begin{pmatrix} -6 & 0 \\ 6 & -4 \end{pmatrix},
+\qquad
+3(B+2C) = \begin{pmatrix} -6 & 18 \\ -3 & -15 \end{pmatrix}
+$$
+
+i finalment la resta:
+
+$$
+(-2)(A-C) - 3(B+2C) = \begin{pmatrix} -6+6 & 0-18 \\ 6+3 & -4+15 \end{pmatrix} = \begin{pmatrix} 0 & -18 \\ 9 & 11 \end{pmatrix}
+$$
+
+**3.** Tots els elements són múltiples de $5$:
+
+$$
+\begin{pmatrix} -15 & 25 \\ 10 & -5 \end{pmatrix} = 5\begin{pmatrix} -3 & 5 \\ 2 & -1 \end{pmatrix}
+$$
+
+També es podria treure $-5$, obtenint $-5\begin{pmatrix} 3 & -5 \\ -2 & 1 \end{pmatrix}$; les dues respostes són correctes.
+
+**4.** És una matriu escalar d'ordre $3$, després $\;-4\cdot I$.
+
+**5.** Amb $k+h = 3$: $\;3A = \begin{pmatrix} 3 & -3 \\ 6 & 0 \end{pmatrix}$, i $5A + (-2)A = \begin{pmatrix} 5 & -5 \\ 10 & 0 \end{pmatrix} + \begin{pmatrix} -2 & 2 \\ -4 & 0 \end{pmatrix} = \begin{pmatrix} 3 & -3 \\ 6 & 0 \end{pmatrix}$. Coincideixen. Per a la segona, $hA = \begin{pmatrix} -2 & 2 \\ -4 & 0 \end{pmatrix}$ i $5(hA) = \begin{pmatrix} -10 & 10 \\ -20 & 0 \end{pmatrix}$; d'altra banda $kh = -10$ i $(-10)A = \begin{pmatrix} -10 & 10 \\ -20 & 0 \end{pmatrix}$. Coincideixen.
+
+**6.** S'agrupen les $X$ en un membre: $3X - 2X = A + B$, és a dir $X = A+B$:
+
+$$
+X = \begin{pmatrix} 1-3 & 0+5 \\ 4+0 & -2+1 \end{pmatrix} = \begin{pmatrix} -2 & 5 \\ 4 & -1 \end{pmatrix}
+$$
+
+**7.** Sumant les dues equacions, $2X = \begin{pmatrix} 6 & -2 \\ 4 & 8 \end{pmatrix}$, després
+
+$$
+X = \tfrac12\begin{pmatrix} 6 & -2 \\ 4 & 8 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ 2 & 4 \end{pmatrix}
+$$
+
+Restant-les, $2Y = \begin{pmatrix} 4 & 4 \\ 2 & 6 \end{pmatrix}$, després $Y = \begin{pmatrix} 2 & 2 \\ 1 & 3 \end{pmatrix}$. Comprovació: $X+Y = \begin{pmatrix} 5 & 1 \\ 3 & 7 \end{pmatrix}$ i $X-Y = \begin{pmatrix} 1 & -3 \\ 1 & 1 \end{pmatrix}$.
+
+**8.** Es planteja $\alpha A + \beta B = \begin{pmatrix} \alpha+\beta & 2\alpha \\ \alpha-\beta & \alpha \end{pmatrix}$ i iguala:
+
+$$
+\begin{cases}
+\alpha + \beta = 5 \\
+2\alpha = 8 \\
+\alpha - \beta = -1 \\
+\alpha = 1
+\end{cases}
+$$
+
+La segona equació exigeix $\alpha = 4$ i la quarta exigeix $\alpha = 1$. Són incompatibles, de manera que la matriu **no** és combinació lineal de $A$ i $B$.
+
+**9. Cert.** De $kA = kB$ se segueix $kA - kB = O$, és a dir $k(A-B) = O$ per la distributiva. Com el producte per un escalar no té divisors de zero i $k\neq 0$, ha de ser $A-B = O$, o sigui $A=B$. La hipòtesi $k\neq 0$ és imprescindible: si $k=0$, la igualtat $0\cdot A = 0\cdot B$ es compleix per a qualssevol $A$ i $B$ de la mateixa dimensió i no permet concloure res.
+
+**10.** Si $A^t = A$, llavors, usant la propietat de la transposada d'un múltiple,
+
+$$
+(kA)^t = k\,A^t = k\,A
+$$
+
+després $kA$ coincideix amb la seva transposada i és simètrica. Si $A$ és antisimètrica, $A^t=-A$ i llavors $(kA)^t = kA^t = -kA = -(kA)$, de manera que $kA$ és antisimètrica. Multiplicar per un nombre **conserva** ambdós tipus de simetria, i també conserva la propietat de ser diagonal o triangular. L'únic cas degenerat és $k=0$, que converteix qualsevol matriu en la nul·la, la qual, com vam veure, és alhora simètrica i antisimètrica.
+:::
+
+## Continua
+
+Amb la suma i el producte per un nombre dominats, arriba el moment de l'operació gran del tema. En l'apartat següent començarem pel cas més simple —el producte d'una matriu fila per una matriu columna— per construir després, sobre ell, el **producte de dues matrius**, l'operació que dóna a les matrius tota la seva potència i que trenca amb diverses de les regles de l'àlgebra que fins ara donàvem per segures.

@@ -1,0 +1,148 @@
+---
+title: "Tema 2.1 Presentació de l'estadística bidimensional"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 1 de 8)"
+filename: 01-presentacion-bidimensional
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Introducció a l'estadística bidimensional. Es presenta la idea d'estudiar dues característiques en cada individu i l'itinerari del tema, des de la taula de doble entrada fins a la regressió, amb exemples manipulables."
+categories: [estadística, estadística bidimensional, correlació, regressió, dependència, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La pregunta de tot el tema
+
+Fins ara en cada individu miràvem **una única característica**: l'altura, la nota o el nombre de germans. En l'estadística bidimensional cada individu aporta **dues característiques alhora** i la pregunta central canvia:
+
+> Estan relacionades les dues variables? I si ho estan, com són de forts aquesta relació i en quina direcció va?
+
+La resposta es construeix en cinc graons que es repetiran al llarg del tema:
+
+1. **Taula**. Ordena els parells $(x_i, y_i)$ en una taula de doble entrada.
+2. **Núvol**. Dibuixa el diagrama de dispersió per a veure la forma.
+3. **Covariància**. Mesurar amb un número el signe i la força bruta de l'associació lineal.
+4. **Correlació**. Escala la covariància a l'interval $[-1, 1]$ per a poder comparar situacions diferents.
+5. **Regressió**. Ajusta una recta que permet **predir** una variable a partir de l'altra.
+
+::: {.callout-important}
+## Un càlcul correcte pot donar una conclusió dolenta
+
+Que dues variables augmentin alhora no significa que una causi l'altra. L'estadística bidimensional detecta **associació**, no causalitat. Trobar $r$ molt alt és una invitació a investigar, no una demostració.
+
+Exemple clàssic: el consum de gelats i les insolacions augmenten simultàniament a l'estiu. No és que els gelats provoquin insolacions: hi ha una **tercera variable**, la temperatura, que les mou a les dues.
+:::
+
+## De l'individu al parell ordenat
+
+En estadística unidimensional cada individu aportava **una dada**. En bidimensional aporta **dos**:
+
+$$
+\text{individu } i \longrightarrow (x_i, y_i)
+$$
+
+Per tant, el conjunt de dades és una llista de $N$ parells ordenats,
+
+$$
+(x_1, y_1),\ (x_2, y_2),\ \ldots,\ (x_N, y_N).
+$$
+
+L'ordre dins del parell importa: canviar $X$ per $Y$ canvia completament la interpretació (per exemple, no és el mateix predir la nota a partir de les hores d'estudi que al revés).
+
+::: {.callout-note}
+## Notació a usar tot el tema
+
+- $X$ e $Y$: les dues variables observades.
+- $x_i$: el valor de $X$ en l'individu $i$.
+- $y_i$: el valor de $Y$ en l'individu $i$.
+- $N$: el nombre total d'individus.
+- $\bar{x}$, $\bar{y}$: les seves mitjanes marginals.
+- $\sigma_X$, $\sigma_Y$: les seves desviacions típiques marginals.
+- $\sigma_{XY}$: la covariància entre $X$ e $Y$.
+- $r$: el coeficient de correlació de Pearson.
+- $n_{ij}$, $f_{i\bullet}$, $f_{\bullet j}$: freqüències absolutes conjuntes i marginals.
+:::
+
+## El diagrama de dispersió: direcció, forma i intensitat
+
+Abans de calcular res convé **mira el núvol de punts**. En ella observem tres coses:
+
+- **Direcció**. Si en créixer $X$ tendeix a créixer $Y$, la relació és **directa** o positiva. Si en créixer $X$ tendeix a decréixer $Y$, és **inversa** o negativa.
+- **Forma**. Si el núvol es pot aproximar per una recta, parlem de **relació lineal**. Si dibuixeu una paràbola, una corba o un ventall, la relació existeix però **no és lineal**.
+- **Intensitat**. Com d'estreta o ampla és la banda de punts. Com més estreta, major intensitat.
+
+::: {.callout-warning}
+## $r$ només mesura la part lineal
+
+Una paràbola perfecta pot donar $r \approx 0$ perquè $r$ està dissenyat per a detectar rectes. Per això el diagrama de dispersió sempre va **abans** que el càlcul.
+:::
+
+### Applet · Estadística bidimensional en un cop d'ull {.unnumbered}
+
+::: {#panel-presentacion .applet-panel data-applet-est2="presentacion"}
+:::
+
+## Escenaris que apareixeran en el tema
+
+Al llarg del tema tornarem sobre sis situacions tipus, totes basades en dades reals o de laboratori de classe. Veure-les aquí resumides t'ajudarà a distingir els casos.
+
+### Correlació positiva forta
+
+Hores d'estudi davant de nota final del trimestre. Els punts pugen clarament cap a la dreta, la banda és estreta i $r$ s'aproxima a $+1$. És el model típic de dependència lineal directa.
+
+### Correlació negativa forta
+
+Hores de videojocs enfront de nota. Els punts baixen cap a la dreta. La covariància i $r$ són negatius, amb $r$ proper a $-1$ si la banda és estreta.
+
+### Correlació nula
+
+Número de calçat enfront de nota. El núvol no mostra l'adreça, $r$ val pràcticament zero. Les dues variables són **linealment independents**.
+
+### Relació no lineal
+
+Dosi de fertilitzant enfront de collita, on per sota o per sobre d'una dosi òptima la collita empitjora. El núvol dibuixa una paràbola. Hi ha relació forta, però $r$ pot ser gairebé $0$: mirar el núvol salva.
+
+### Correlació espúria
+
+Consum de gelats enfront d'insolacions diàries. $r$ sembla molt alt, però la variable «temperatura» és la responsable. És l'exemple canònic per a separar **correlació** de **causalitat**.
+
+### Dades que cauen exactament sobre una recta
+
+Si tots els punts estan alineats exactament sobre $y = mx + n$, obtenim $r = \pm 1$. És el cas ideal, gairebé mai apareix en observacions reals.
+
+## Com s'organitza el tema
+
+En la resta del tema anirem escalonant aquestes idees:
+
+- **2.2 Taules de doble entrada.** Com ordenar els parells en una taula i calcular els seus totals marginals.
+- **2.3 Distribucions marginals i condicionades · independència.** Com passar de la taula conjunta a les descripcions de $X$, de $Y$ i de $Y$ per a cada valor concret de $X$.
+- **2.4 Covariància.** El primer nombre que resumeix signe i intensitat bruta.
+- **2.5 Diagrames de dispersió.** Interpretació visual guiada.
+- **2.6 Correlació lineal.** El coeficient $r$ i el seu quadrat $r^2$.
+- **2.7 Regressió lineal.** Les dues rectes de regressió, la seva interpretació i les prediccions.
+- **2.8 Pràctica.** Exercicis complets per a consolidar el tema.
+
+::: {.callout-tip}
+## Consell pedagògic
+
+Sempre en aquest ordre: **primer es dibuixa, després es calcula, per últim s'interpreta**. Un $r$ sense núvol i sense interpretació és un nombre buit.
+:::
+
+## Repàs ràpid
+
+Per consolidar abans de passar a la secció següent:
+
+- L'estadística bidimensional estudia **dos variables** en cada individu.
+- La informació bàsica és una llista de parells $(x_i, y_i)$.
+- La primera anàlisi sempre és visual: el diagrama de dispersió.
+- La correlació mesura **associació lineal**, no causalitat ni relacions corbes.
+- L'objectiu final del tema és **predir** una variable a partir de l'altra mitjançant una recta de regressió.

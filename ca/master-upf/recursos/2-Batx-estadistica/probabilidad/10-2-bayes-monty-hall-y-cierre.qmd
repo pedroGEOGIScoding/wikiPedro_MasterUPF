@@ -1,0 +1,536 @@
+---
+title: "Tema 4.10 Bayes contra la intuïció i tancament del tema"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 10-2-bayes-monty-hall-y-cierre
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El concurs de les tres portes resolt amb Bayes, la fal·làcia del fiscal quantificada, l'oblit de la taxa base, la versió de Bayes com a actualització de creences en forma d'avantatge, un bloc d'activitats resoltes i el tancament del tema amb el mapa conceptual complet i la taula de fórmules de referència ràpida."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja teniu la fórmula de Bayes i sabeu construir la taula de quatre columnes. El que queda és el més interessant del tema: comprovar que aquesta fórmula guanya totes les discussions contra la intuïció, fins i tot quan la intuïció crida molt forta.
+
+Els tres casos d'aquest arxiu (el concurs de les tres portes, la fal·làcia del fiscal i l'oblit de la taxa base) tenen alguna cosa en comú: gairebé tothom s'equivoca la primera vegada, i l'error no es corregeix raonant més de pressa, sinó escrivint la taula.
+
+## Tanquem el cercle: el concurs de les tres portes
+
+Al principi del tema plantegem el repte: concurses en un programa, hi ha premi darrere d'una de tres portes, tries la número 1, el presentador obre la número 3 i està buida, i t'ofereix canviar a la número 2. Canvies?
+
+Ara tenim les eines per a respondre-ho amb rigor.
+
+::: {.callout-warning}
+## Les regles exactes del concurs (sense elles no hi ha problema)
+
+Abans de calcular cal fixar el comportament del presentador, perquè la resposta depèn d'ell:
+
+1. El premi està col·locat a l'atzar, amb probabilitat $\tfrac13$ darrere de cada porta.
+2. El presentador **sap** on està el premi.
+3. El presentador **mai** obre la porta que heu triat.
+4. El presentador **mai** obre la porta del premi.
+5. Si té dues portes possibles per obrir, tria entre elles a l'atzar, $50\ \%$.
+
+Si canvieu qualsevol d'aquestes regles, canvieu el resultat. És la mateixa lliçó de la paradoxa de Fermat i Roberval de l'apartat 4.5: **defineix l'experiment abans d'explicar**.
+:::
+
+**Pas 1: successos.** $C_i =$ el premi està darrere de la porta $i$, amb $P(C_i) = \tfrac13$ a priori. Sigui $B = $ «el presentador obre la porta 3».
+
+**Pas 2: versemblança.** Aquí està tota la subtilesa, i convé raonar-la a poc a poc, porta per porta:
+
+$$
+P(B \mid C_1) = \frac{1}{2} \quad \text{(premi en la 1: pot obrir la 2 o la 3, i tria a l'atzar)}
+$$
+
+$$
+P(B \mid C_2) = 1 \quad \text{(premi en la 2: està obligat a obrir la 3)}
+$$
+
+$$
+P(B \mid C_3) = 0 \quad \text{(mai obre la porta del premi)}
+$$
+
+**Pas 3: probabilitat total.**
+
+$$
+P(B) = \frac{1}{3}\cdot\frac{1}{2} + \frac{1}{3}\cdot 1 + \frac{1}{3}\cdot 0 = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}
+$$
+
+**Pas 4: Bayes.**
+
+$$
+P(C_1 \mid B) = \frac{\frac{1}{3}\cdot\frac{1}{2}}{\frac{1}{2}} = \frac{1/6}{1/2} = \frac{1}{3}, \qquad P(C_2 \mid B) = \frac{\frac{1}{3}\cdot 1}{\frac{1}{2}} = \frac{1/3}{1/2} = \frac{2}{3}
+$$
+
+I, evidentment, $P(C_3 \mid B) = 0$: acabeu de veure que aquesta porta està buida.
+
+**Pas 5: comprovació i decisió.** $\tfrac13 + \tfrac23 + 0 = 1$ $\checkmark$.
+
+::: {.callout-important}
+## Convé canviar de porta
+
+Calen guanyar guanys amb probabilitat $\tfrac13$; canviant, amb $\tfrac23$. **Canvia duplica les vostres possibilitats.**
+:::
+
+**L'explicació intuïtiva ** que sol desbloquejar a qui no ho accepta: la teva porta inicial tenia $\tfrac13$ i aquesta probabilitat **no canvia**, perquè el presentador no t'ha donat cap informació sobre ella (obrís el que obrís, anava a obrir una porta buida diferent de la teva). Els $\tfrac23$ restants estaven repartits entre les portes 2 i 3; en descartar la 3, **tots es concentren en la 2**.
+
+Dit en el llenguatge de la taula: la porta 2 tenia la mateixa a priori que la teva, però una versemblança **doble** ($1$ enfront de $\tfrac12$), perquè el presentador estava obligat a obrir la 3 i no tenia elecció. Aquesta obligació és la informació que t'ha donat sense voler.
+
+::: {.callout-tip}
+## La versió de les cent portes
+
+Si l'argument segueix sense convèncer-te, engrandeix el problema. Hi ha $100$ portes, trieu la número 1 (probabilitat $\tfrac{1}{100}$) i el presentador, que sap on està el premi, obre $98$ portes buides i deixa només la teva i la número 57.
+
+De veritat creus que la teva elecció a cegues entre cent portes té la mateixa probabilitat que l'única supervivent d'un sedà dirigit? La vostra porta segueix valent $\tfrac{1}{100}$; l'altra val $\tfrac{99}{100}$.
+
+Engrandir el problema és una tècnica general de pensament crític: si un raonament és correcte, ha de continuar sent correcte en portar les dades a l'extrem.
+:::
+
+::: {.callout-caution}
+## I si el presentador no sabés on està el premi
+
+Suposem que obre una porta a l'atzar entre les dues que no has triat, i resulta que està buida per sort. Llavors $P(B \mid C_2) = \tfrac12$ igual que $P(B \mid C_1)$, i
+
+$$
+P(B) = \frac13\cdot\frac12 + \frac13\cdot\frac12 + \frac13\cdot\frac12 = \frac12,
+$$
+
+però ara els tres camins inclouen el cas en què obre la porta del premi. Condicionant que la porta oberta estigui buida, les dues portes restants queden **empatades** a $\tfrac12$ i fa igual canviar.
+
+Compara les dues versions: les dades observades són idèntiques (has vist una porta buida), i no obstant això la resposta canvia. El que informa no és només **el que ves**, sinó **el mecanisme que l'ha produït**. Aquesta és probablement la idea més profunda de tot el tema.
+:::
+
+### Applet · El concurs de les tres portes {.unnumbered}
+
+Simula milers de partides amb les dues estratègies (quedar-se i canviar) i compara les freqüències relatives amb els valors teòrics $\tfrac13$ i $\tfrac23$.
+
+::: {#panel-monty-hall .applet-panel data-applet-est4="montyHall"}
+:::
+
+Fixa't en alguna cosa que tanca el tema completament: aquí conviuen les **dos** definicions de probabilitat que heu estudiat. La freqüencial (simular i comptar, apartat 4.1) i la calculada amb Bayes (apartat 4.10) donen el mateix número. La llei dels grans nombres i el teorema de Bayes són dos camins cap a la mateixa veritat.
+
+## Pensament crític: Bayes contra la intuïció
+
+Els dos apartats que segueixen no són curiositats: són la raó per la qual aquest tema forma part de l'educació de qualsevol ciutadà. Un error de Bayes comès en un jutjat o en un hospital té conseqüències reals.
+
+### La fal·làcia del fiscal resolta
+
+En l'apartat 4.8 deixem oberta aquesta qüestió en estudiar l'asimetria del condicionament. Ara podem **quantificar-la**.
+
+Suposem que una prova d'ADN coincideix amb l'acusat, i que la probabilitat d'una coincidència en una persona innocent és d'1 entre un milió. La fiscalia conclou: «la probabilitat que sigui innocent és d'1 entre un milió».
+
+::: {.callout-warning}
+## On està el salt il·legítim
+
+La dada que es té és
+
+$$
+P(\text{coincidència} \mid \text{innocent}) = 10^{-6}
+$$
+
+i el que la fiscalia afirma és
+
+$$
+P(\text{innocent} \mid \text{coincidència}) = 10^{-6}
+$$
+
+Són dos nombres diferents: s'ha invertit la barra sense permís. És exactament l'error que en l'apartat 4.8 anomenem **fal·làcia del fiscal**, i Bayes ens diu quant s'allunya de la realitat.
+:::
+
+Posem que la cerca es va fer sobre una base de dades d'un milió de persones, de les quals només una és culpable:
+
+| Grup | A priori | Verosimilitud de la coincidència | Producte |
+|---|---|---|---|
+| Culpable | $10^{-6}$ | 1 | $1 \cdot 10^{-6}$ |
+| Innocent | $\approx 1$ | $10^{-6}$ | $\approx 1 \cdot 10^{-6}$ |
+| Total | 1 | — | $\approx 2 \cdot 10^{-6}$ |
+
+$$
+P(\text{culpable} \mid \text{coincidència}) \approx \frac{10^{-6}}{2 \cdot 10^{-6}} = 0{,}5
+$$
+
+**No un $99{,}9999\ \%$, sinó un $50\ \%$.** És a dir, amb aquesta única prova la balança està exactament en el mitjà: és tan probable que l'assenyalat sigui el culpable com que sigui un dels innocents que ha coincidit per atzar.
+
+La raó és la mateixa que en la prova mèdica: hi ha **tants** innocents que, fins i tot amb una taxa d'error minúscula, generen tantes coincidències falses com veritables hi ha. En nombres rodons: un milió d'innocents per una taxa de $10^{-6}$ dóna aproximadament **una** coincidència falsa esperada, just la mateixa que l'única veritable.
+
+::: {.callout-important}
+## Per què això importa fora de l'aula
+
+Aquest error ha provocat condemnes injustes reals en diversos països, i és l'argument més contundent que es pot donar sobre per què l'estadística importa. Un tribunal que confon $P(\text{prova} \mid \text{innocent})$ amb $P(\text{innocent} \mid \text{prova})$ no comet un error tècnic menor: s'equivoca en un factor de centenars de milers.
+
+Observa a més d'on surt el $50\ \%$: de la **a priori**, és a dir, que la cerca es fes a cegues sobre un milió de persones. Si l'acusat hagués estat identificat abans per altres proves independents (estava en el lloc, tenia mòbil, hi ha testimonis), la seva a priori ja no seria $10^{-6}$ sinó molt major, i la coincidència d'ADN sí resultaria demoledora. La mateixa dada de laboratori val molt o poc segons el que ja se sàpiga del cas.
+:::
+
+Preguntes per al debat, sense tancar-lo:
+
+1. Si la base de dades tingués cent mil persones en lloc d'un milió, situaria o baixaria la probabilitat de culpabilitat? Calcúl·lo.
+2. Canvia alguna cosa si a més hi ha un testimoni que situa a l'acusat en el lloc? Com s'incorpora aquesta dada a la taula?
+3. És el mateix «no hi ha proves suficients» que «és innocent»? Tradueix les dues frases a probabilitats.
+4. Deuria un jurat rebre formació estadística? O deurien els perits estar obligats a presentar el número correcte?
+
+::: {.callout-tip collapse="true"}
+## Pistes raonades
+
+**1.** Amb cent mil persones, la a priori del culpable passa a ser $10^{-5}$ i els innocents són $\approx 10^5$. Productes: $1\cdot10^{-5}$ i $10^5 \cdot 10^{-6} \cdot 10^{-5}$... convenen fer-ho amb recomptes: s'espera $0{,}1$ coincidències falses davant de $1$ veritable, després
+
+$$
+P(\text{culpable} \mid \text{coincidència}) \approx \frac{1}{1{,}1} \approx 0{,}91 .
+$$
+
+Quant menor és la base de dades, més informativa és la coincidència. Cerca en bases enormes debilita cada troballa.
+
+**2.** El testimoni multiplica la a priori abans d'aplicar la prova d'ADN, i per això els dos indicis junts valen molt més que la suma de les seves parts. La tècnica està en 4.10.6.2.1: els avantatges es multipliquen.
+
+**3.** No és el mateix. «No hi ha proves suficients» diu que l'a posteriori no arriba al llindar exigit; «és innocent» afirmaria que l'a posteriori de culpabilitat és gairebé nul·la. La presumpció d'innocència és, en llenguatge bayesià, una regla sobre **el llindar de decisió**, no sobre la probabilitat.
+
+**4.** Aquí no hi ha resposta matemàtica. Argumenta tu, però amb nombres damunt de la taula.
+:::
+
+### L'oblit de la taxa base
+
+L'error psicològic que subjeu a tot l'anterior té nom: **despreu de la probabilitat a priori** o, més gràficament, **oblit de la taxa base**.
+
+La nostra intuïció es fixa en el cridaner (la prova encerta el $99\ \%$) i ignora l'avorriment (només el $1\ \%$ està malalt). Bayes obliga a mirar les dues coses ** alhora**, i d'aquí ve la seva incomoditat: no permet quedar-se amb la dada impressionant i oblidar el context.
+
+::: {.callout-note}
+## La prova de diagnòstic que pots fer-te a tu mateix
+
+Torna a l'exemple de la prova mèdica de l'apartat 4.10.3.3 i recorda la teva estimació inicial. La resposta majoritària és «un $99\ \%$» o «un $95\ \%$». El valor correcte és el $16{,}7\ \%$.
+
+Aquesta distància entre el que creus i el que és no es corregeix amb més intuïció, sinó amb la taula. I l'impacte de la sorpresa és precisament el que fa que ja no se t'oblidi.
+:::
+
+El mecanisme de l'error és sempre el mateix, i es pot enunciar en una frase: **quan un grup és molt més nombrós que l'altre, els seus errors petits superen en nombre als encerts del grup rar**. Apareix en molts més llocs dels quals sembla:
+
+- **Alarmes i controls.** Un detector amb un $1\ \%$ de falses alarmes col·locat on el succés perillós és raríssim produeix gairebé només falses alarmes. I el personal aprèn a ignorar-lo, la qual cosa anul·la el detector.
+- **Antidopatge i controls antifrau.** La mateixa estructura: un positiu aïllat en una població neta és poc concloent, i per això s'exigeix contraanàlisi.
+- **Perfils de sospitosos.** Un tret present en el $80\ \%$ dels culpables i en el $5\ \%$ de la població general assenyala, en termes absoluts, a moltíssims més innocents que culpables.
+- **Titulars de premsa.** «La majoria dels accidentats portava el cinturó posat» no diu gens dolent del cinturó: diu que gairebé tothom ho porta. La taxa base explica el titular.
+
+::: {.callout-caution}
+## Com protegir-te de l'error en tres preguntes
+
+Cada vegada que et presentin una dada impressionant sobre un test, un perfil o un indici, pregunta:
+
+1. Quina és la **taxa base**? Quina proporció de la població té realment la característica?
+2. Quina és la taxa de **falsos positius** aplicada al grup majoritari?
+3. Quants casos absoluts surten de cada grup si imagino **10 000** individus?
+
+Amb la tercera pregunta ja gairebé mai fa falta la fórmula.
+:::
+
+### Applet · L'oblit de la taxa base {.unnumbered}
+
+L'applet dibuixa la població sencera en caselles i acoloreix veritables positius i falsos positius. Mou la prevalença i observa com un grup es menja a l'altre.
+
+::: {#panel-tasa-base .applet-panel data-applet-est4="tasaBase"}
+:::
+
+Busca la prevalença a la qual els positius veritables igualen als falsos, és a dir, la que fa que la resposta sigui just el $50\ \%$. Amb aquesta prova està entorn del $4{,}8\ \%$, i comprovar-ho t'ensenya més que resoldre deu exercicis rutinaris.
+
+#### Ampliació: Bayes com a actualització de creences
+
+Existeix una forma alternativa d'escriure el teorema, especialment còmoda quan només hi ha **dos** causes, que fa transparent el que passa. S'obté dividint la fórmula de Bayes d'una causa entre la de l'altra: els denominadors, que són iguals, es cancel·len.
+
+$$
+\frac{P(A_1 \mid B)}{P(A_2 \mid B)} = \frac{P(A_1)}{P(A_2)} \cdot \frac{P(B \mid A_1)}{P(B \mid A_2)}
+$$
+
+En paraules:
+
+$$
+\text{avantatge final} = \text{avantatge inicial} \times \text{factor d'evidència}
+$$
+
+La **avantatge** (o raó de probabilitats) és «quants vegades més probable és una causa que l'altra». El **factor d'evidència** mesura quantes vegades més fàcilment produeix la dada la primera causa que la segona.
+
+En la prova mèdica:
+
+$$
+\frac{P(\text{malalt} \mid +)}{P(\text{sano} \mid +)} = \frac{0{,}01}{0{,}99} \cdot \frac{0{,}99}{0{,}05} = \frac{1}{99} \cdot 19{,}8 = 0{,}2
+$$
+
+És a dir, **1 malalt per cada 5 sans** entre els positius, que és el $\tfrac16$ que ja coneixíem:
+
+$$
+\text{avantatge } 1\!:\!5 \ \Longrightarrow \ P = \frac{1}{1+5} = \frac{1}{6} \approx 0{,}1667 \ \checkmark
+$$
+
+::: {.callout-important}
+## El que aquesta versió fa transparent
+
+L'evidència multiplica la creença prèvia per $19{,}8$: és una prova **molt** informativa, gairebé vint vegades més favorable a la hipòtesi de malaltia que a la de salut. Però com es partia d'un avantatge de $1$ contra $99$, ni multiplicar per $19{,}8$ basta per a superar el $50\ \%$.
+
+$$
+\frac{1}{99} \xrightarrow{\ \times 19{,}8\ } \frac{1}{5}
+$$
+
+Aquí es veu el conflicte sencer en dos nombres: l'evidència empeny fort, la taxa base tira més forta encara.
+:::
+
+::: {.callout-tip}
+## Dues conseqüències molt útils
+
+**1. Les evidències independents es multipliquen.** Si fas una segona prova independent igual de fiable, l'avantatge es multiplica una altra vegada per $19{,}8$:
+
+$$
+\frac{1}{99} \cdot 19{,}8 \cdot 19{,}8 = 3{,}96 \ \Longrightarrow \ P = \frac{3{,}96}{1 + 3{,}96} \approx 0{,}80
+$$
+
+Dos positius consecutius porten del $16{,}7\ \%$ al $80\ \%$. Per això en medicina es confirma sempre.
+
+**2. Un factor d'evidència igual a 1 no informa.** Si la dada és igual de probable sota les dues hipòtesis, l'avantatge no es mou i la teva creença ha de quedar-se exactament on estava. Aquest és el criteri matemàtic del que significa «una dada irrellevant», i explica per què la porta oberta del concurs no informa sobre la teva porta inicial però sí sobre l'altra.
+:::
+
+### Applet · Bayes com a actualització de creences {.unnumbered}
+
+Introdueix l'avantatge inicial i el factor d'evidència i aplica evidències successives, una a una, observant com es desplaça la creença.
+
+::: {#panel-actualiza-creencias .applet-panel data-applet-est4="actualizaCreencias"}
+:::
+
+Comprova les dues propietats importants: una evidència contrària (factor menor que 1) desplaça la creença en sentit invers, i cap quantitat finita d'evidències aconsegueix arribar exactament a $0$ o a $1$. Bayes mai aconsegueix la certesa absoluta, només s'acosta; i qui parteix d'una creença de $0$ mai l'actualitzarà, perquè $0 \times$ qualsevol cosa continua sent $0$. Això també és una lliçó sobre el dogmatisme.
+
+## Activitats proposades amb solució
+
+Intenta cada activitat abans d'obrir la solució. Construeix sempre la taula de quatre columnes i comprova que les a posteriori sumen 1.
+
+**1.** Amb les dades de l'exercici de les tres màquines (producció $35\ \%$, $40\ \%$, $25\ \%$; defectuosos $3\ \%$, $2\ \%$, $4\ \%$), si el cargol és defectuós, quina és la probabilitat que sigui de la màquina 1?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Productes: $0{,}0105$; $0{,}0080$; $0{,}0100$. Total: $0{,}0285$.
+
+$$
+P(M_1 \mid D) = \frac{0{,}0105}{0{,}0285} \approx 0{,}368
+$$
+
+I les altres: $P(M_2 \mid D) \approx 0{,}281$ i $P(M_3 \mid D) \approx 0{,}351$. Sumen 1 $\checkmark$.
+
+Lectura crítica: la màquina 1 és la més probable a posteriori sense ser ni la que més produeix ni la pitjor. És l'equilibri entre les dues coses el que la col·loca a dalt.
+:::
+
+**2.** En una població, el $30\ \%$ són fumadors. Padexen certa afecció el $25\ \%$ dels fumadors i el $7\ \%$ dels no fumadors. Si una persona pateix l'afecció, quina és la probabilitat que sigui fumadora?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Productes: $0{,}30\cdot0{,}25 = 0{,}075$ i $0{,}70\cdot0{,}07 = 0{,}049$. Total: $0{,}124$.
+
+$$
+P(\text{fumador} \mid \text{afecció}) = \frac{0{,}075}{0{,}124} \approx 0{,}605
+$$
+
+El $60{,}5\ \%$, davant del $30\ \%$ a priori: l'afecció duplica la sospita de tabaquisme.
+
+I observa el que **no** diu el resultat: no diu que el tabac causi l'afecció al $60{,}5\ \%$ dels fumadors (això és el $25\ \%$, la versemblança). Diu que, entre els afectats, sis de cada deu fumen.
+:::
+
+**3.** Tres proveïdors subministren el $50\ \%$, $30\ \%$ i $20\ \%$ dels components, amb taxes d'error del $2\ \%$, $3\ \%$ i $5\ \%$. Un component falla. Quin proveïdor és el més probable?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Productes: $0{,}010$; $0{,}009$; $0{,}010$. Total: $0{,}029$. A posteriori: $0{,}345$; $0{,}310$; $0{,}345$.
+
+**Empaten** el proveïdor $A$ (el més gran) i el $C$ (el pitjor). Un magnífic exemple que volum i qualitat es compensen: $A$ falla poc però subministra molt, $C$ falla molt però subministra poc, i el producte dels dos factors coincideix.
+
+Pregunta per a pensar: què faria baixar més els errors totals, reduir la taxa de $C$ del $5\ \%$ al $3\ \%$ o treure-li a $A$ la meitat de la seva quota?
+:::
+
+**4.** Una urna té 3 boles blanques i 1 negra; una altra té 1 blanca i 3 negres. Es tria una urna a l'atzar i s'extreu una bola blanca. De quina urna procedeix amb més probabilitat?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Productes: $0{,}5 \cdot 0{,}75 = 0{,}375$ i $0{,}5 \cdot 0{,}25 = 0{,}125$. Total: $0{,}5$.
+
+$$
+P(U_1 \mid \text{blanca}) = \frac{0{,}375}{0{,}5} = 0{,}75, \qquad P(U_2 \mid \text{blanca}) = \frac{0{,}125}{0{,}5} = 0{,}25
+$$
+
+És tres vegades més probable que vingui de la primera urna. En forma d'avantatge: l'avantatge inicial era $1\!:\!1$ i el factor d'evidència és $\tfrac{0{,}75}{0{,}25} = 3$, després l'avantatge final és $3\!:\!1$ $\checkmark$. Amb a priori iguals, l'avantatge final **és** el factor d'evidència.
+:::
+
+**5.** Un correu electrònic conté la paraula «gratis». Se sap que el $40\ \%$ dels correus són spam, que el $60\ \%$ del spam conté aquesta paraula i que només el $3\ \%$ dels correus legítims la conté. Quina és la probabilitat que sigui spam?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Productes: $0{,}40 \cdot 0{,}60 = 0{,}24$ i $0{,}60 \cdot 0{,}03 = 0{,}018$. Total: $0{,}258$.
+
+$$
+P(\text{spam} \mid \text{«gratis»}) = \frac{0{,}24}{0{,}258} \approx 0{,}930
+$$
+
+El $93\ \%$. Aquest és l'algorisme que utilitza realment el vostre gestor de correu, i s'anomena **classificador bayesià ingenu**: per a cada paraula sospitosa calcula un factor d'evidència i els multiplica tots, exactament com en l'apartat d'ampliació.
+
+Aquí el factor d'evidència de «gratis» és $\tfrac{0{,}60}{0{,}03} = 20$, i l'avantatge inicial era $\tfrac{0{,}40}{0{,}60} = \tfrac23$. Avantatge final: $\tfrac23 \cdot 20 = 13{,}\overline{3}$, és a dir, $P = \tfrac{13{,}33}{14{,}33} \approx 0{,}930$ $\checkmark$. Es diu «enginy» perquè suposa que les paraules apareixen de manera independent, la qual cosa no és cert, però funciona sorprenentment bé.
+:::
+
+**6.** (Per a pensar.) En l'exemple de la prova mèdica, què caldria millorar perquè un positiu fos més fiable: la sensibilitat ($99\ \%$) o la taxa de falsos positius ($5\ \%$)?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+La **taxa de falsos positius**, amb diferència.
+
+S'està pujant la sensibilitat al $100\ \%$:
+
+$$
+P(\text{malalt} \mid +) = \frac{0{,}01 \cdot 1}{0{,}01\cdot 1 + 0{,}99\cdot0{,}05} = \frac{0{,}010}{0{,}0595} \approx 0{,}168
+$$
+
+Es passa del $16{,}7\ \%$ al $16{,}8\ \%$: res.
+
+S'estan baixant els falsos positius al $1\ \%$:
+
+$$
+P(\text{malalt} \mid +) = \frac{0{,}0099}{0{,}0099 + 0{,}99\cdot0{,}01} = \frac{0{,}0099}{0{,}0198} = 0{,}5
+$$
+
+Es passa al $50\ \%$: un salt enorme.
+
+**El coll d'ampolla està sempre en el grup majoritari.** Millorar el tracte al grup rar a penes mou el resultat, perquè la seva contribució absoluta és petita per definició. És la mateixa idea que en enginyeria es diu optimitzar la baula que limita.
+:::
+
+## Tancament del tema: el mapa complet del tema de Probabilitat
+
+Amb Bayes es tanca el recorregut. Val la pena reconstruir el camí sencer, perquè **la coherència del tema és el seu millor argument**: no has après deu receptes independents, has construït una sola cadena en la qual cada baula sosté al següent.
+
+### El mapa conceptual en text {.unnumbered}
+
+Llegeix aquest mapa de dalt a baix i comprova que podeu justificar cada fletxa:
+
+```
+                    EXPERIMENTO ALEATORIO  (4.1)
+                             |
+                             v
+              ESPACIO MUESTRAL E: ¿qué puede pasar?  (4.2)
+                             |
+                             v
+                 SUCESOS: subconjuntos de E  (4.3)
+                             |
+             +---------------+----------------+
+             |                                |
+             v                                v
+   OPERACIONES  (4.4)                EXPERIMENTOS COMPUESTOS  (4.5)
+   union, interseccion,               arboles ponderados,
+   contrario, De Morgan               con y sin devolucion
+             |                                |
+             +---------------+----------------+
+                             |
+                             v
+              ¿QUE NUMERO LE PONGO?  (4.6 y 4.1.1)
+              Laplace si hay simetria
+              frecuencia relativa si no la hay
+                             |
+                             v
+              PROPIEDADES DE LA PROBABILIDAD  (4.7)
+              rango, contrario, regla de la suma
+                             |
+                             v
+              PROBABILIDAD CONDICIONADA  (4.8)
+              reduce el espacio muestral,
+              regla del producto, independencia
+                             |
+             +---------------+----------------+
+             |                                |
+             v                                v
+   PROBABILIDAD TOTAL  (4.9)          TEOREMA DE BAYES  (4.10)
+   causas ---> efecto                 efecto ---> causa
+   media ponderada                    fraccion de caminos
+             |                                |
+             +---------------+----------------+
+                             |
+                             v
+              DECISIONES CON INFORMACION INCOMPLETA
+              medicina, justicia, control de calidad,
+              filtros de spam, concursos de television
+```
+
+Les dues branques finals no són dos temes: són **el mateix arbre llegit en les dues direccions**, i el denominador de la de la dreta és literalment la fórmula de l'esquerra.
+
+### Què aporta cada apartat {.unnumbered}
+
+| Apartat | Aportació | Pregunta que respon |
+|---|---|---|
+| 4.1 | Experiment aleatori i freqüència relativa | Què és l'atzar i com es mesura? |
+| 4.2 | Espai mostral | Què pot passar? |
+| 4.3 | Successos i tipus | Com agrup els resultats? |
+| 4.4 | Operacions amb esdeveniments | Com combino «i», «o», «no»? |
+| 4.5 | Experiments compostos | I si hi ha diverses etapes? |
+| 4.6 | Regla de Laplace | Com poso un número? |
+| 4.7 | Propietats | Quines regles compleixen aquests números? |
+| 4.8 | Probabilitat condicionada | Com canvia tot en rebre informació? |
+| 4.9 | Probabilitat total | Conegudes les causes, quina probabilitat té l'efecte? |
+| 4.10 | Teorema de Bayes | Conegut l'efecte, quina era la causa? |
+
+### Taula de referència ràpida de fórmules {.unnumbered}
+
+Les quatre primeres cal saber-les **de memòria**; les tres últimes es dedueixen d'elles més el diagrama d'arbre.
+
+| Idea | Fórmula | Quan s'usa |
+|---|---|---|
+| Regla de Laplace | $P(A) = \dfrac{n(A)}{n(E)}$ | Successos elementals equiprobables |
+| Successiu contrari | $P(\overline{A}) = 1 - P(A)$ | Problemes de «almenys» |
+| Regla de la suma | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ | «$A$ o $B$», compatibles o no |
+| Regla del producte | $P(A \cap B) = P(A) \cdot P(B \mid A)$ | «$A$ i $B$», un camí de l'arbre |
+| Condicionada | $P(B \mid A) = \dfrac{P(A \cap B)}{P(A)}$ | Quan arriba informació nova |
+| Independència | $P(A \cap B) = P(A) \cdot P(B)$ | Comprova si una dada informa |
+| Probabilitat total | $P(B) = \sum_i P(A_i) \cdot P(B \mid A_i)$ | Efecte amb diverses causes excloents |
+| Teorema de Bayes | $P(A_j \mid B) = \dfrac{P(A_j)P(B \mid A_j)}{\sum_i P(A_i)P(B \mid A_i)}$ | Remuntar-se de l'efecte a la causa |
+
+També convé tenir a mà les dues lleis de De Morgan de l'apartat 4.4, que serveixen per a reescriure un succés incòmode en un còmode:
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B}, \qquad \overline{A \cap B} = \overline{A} \cup \overline{B}
+$$
+
+::: {.callout-important}
+## Les quatre fórmules que el generen tot
+
+$$
+P(A) = \frac{n(A)}{n(E)}, \qquad P(\overline{A}) = 1 - P(A)
+$$
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B), \qquad P(A \cap B) = P(A) \cdot P(B \mid A)
+$$
+
+Tota la resta, probabilitat total i Bayes inclosos, es dedueix d'aquestes quatre més el diagrama d'arbre. Si en un examen et quedes en blanc, escriu aquestes quatre en el marge i reconstrueix el que necessitis.
+:::
+
+### Applet · Mapa complet del tema {.unnumbered}
+
+Recorre el mapa per apartats, repassa la fórmula clau de cadascun i resol un problema de repàs mixt en el qual tu has de decidir **que eina toca**.
+
+::: {#panel-mapa-tema .applet-panel data-applet-est4="mapaTema"}
+:::
+
+Aquest últim pas és el més important i el que no es practica mai: en els exercicis de classe l'apartat et diu quina fórmula usar, i en un examen o en la vida real, no.
+
+## Repàs ràpid
+
+- En el concurs de les tres portes convé **canviar**: $\tfrac13$ si us quedes, $\tfrac23$ si canvieu. La clau està en les versemblatures, no en les a priori.
+- La resposta depèn de les regles del presentador: si obrís a l'atzar i sense saber on està el premi, donaria igual canviar. El que informa és el **mecanisme**, no només la dada.
+- **Fal·làcia del fiscal**: confondre $P(\text{prova} \mid \text{innocent})$ amb $P(\text{innocent} \mid \text{prova})$. En el cas de l'ADN, la diferència va de $10^{-6}$ a $0{,}5$.
+- **Oblit de la taxa base**: fixa en la fiabilitat del test i ignora la raresa de la malaltia. Es cura traduint a «de cada 10 000...».
+- Bayes en forma d'avantatge: avantatge final igual a avantatge inicial per factor d'evidència. Les proves independents **multipliquen** els seus factors.
+- Un factor d'evidència igual a 1 significa que la dada no informa; una creença inicial de 0 no es pot actualitzar mai.
+- En una prova diagnòstica, el coll d'ampolla sol ser la taxa de **falsos positius** del grup majoritari, no la sensibilitat.
+- Tot el tema és una cadena: espai mostral, successos, operacions, arbres, Laplace i freqüència, propietats, condicionada, probabilitat total i Bayes.
+- Quatre fórmules de memòria (Laplace, contrari, suma i producte) generen totes les altres.
+
+I una última idea amb la qual tancar el tema: la probabilitat no serveix per a endevinar el futur, sinó per a **prendre decisions raonables quan la informació és incompleta**. Això és exactament el que fa un metge davant un positiu, un jurat davant una prova, una fàbrica davant un lot i tu mateix cada vegada que decideixs si et fies d'una dada.

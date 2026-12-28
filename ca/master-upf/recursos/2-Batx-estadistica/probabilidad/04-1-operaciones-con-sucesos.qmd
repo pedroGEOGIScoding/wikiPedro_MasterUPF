@@ -1,0 +1,462 @@
+---
+title: "Tema 4.4 Operacions amb successos"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 1"
+filename: 04-1-operaciones-con-sucesos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Unió, intersecció, succés contrari, diferència i diferència simètrica. La parella de connectors lògics, el «o» inclusiu enfront del «o» exclusiu i molts exemples resolts amb el dau, la baralla i l'urna, amb applets manipulables."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En l'apartat anterior aprenent que un esdeveniment és un subconjunt de l'espai mostral $E$. El següent pas és decisiu: **combina els esdeveniments per a construir altres nous**. La raó és purament pràctica. Els enunciats gairebé mai pregunten per un succés simple; pregunten per frases com aquestes:
+
+- «que sigui rossa **o** tingui els ulls clars»
+- «que sigui noi **i** usi ordinador»
+- «que **no** sigui defectuosa»
+- «que aprovi matemàtiques, **però no** física»
+
+Cadascuna d'aquestes conjuncions del castellà té una traducció exacta al llenguatge de conjunts. Aprendre aquesta traducció és, literalment, aprendre a llegir un problema de probabilitat.
+
+| Castellano | Operació | Notació |
+|---|---|---|
+| «Que ocorri $A$ o $B$» | Unió | $A \cup B$ |
+| «Que ocorrin $A$ i $B$» | Intersecació | $A \cap B$ |
+| «Que no ocorri $A$» | Contrari | $\overline{A}$ |
+| «Que ocorri $A$ però no $B$» | Diferència | $A - B$ |
+
+: Del llenguatge natural al llenguatge de conjunts
+
+::: {.callout-important}
+## Aquestes quatre files són l'apartat sencer
+
+Tot el que ve després són propietats i conseqüències d'aquestes quatre operacions. Si dominen la taula, domines l'apartat; si no la domines, cap fórmula de probabilitat et servirà, perquè no sabràs què t'estan preguntant.
+:::
+
+## Unió de successos
+
+::: {.callout-note}
+## Definició: unió
+
+La **unió** de dos successos $A$ i $B$ de l'espai mostral és un altre esdeveniment format pels elements que pertanyen a $A$ **o** pertanyen a $B$. Es denota $A \cup B$:
+
+$$
+A \cup B = \{\, x \in E : x \in A \ \lor\ x \in B \,\}
+$$
+
+La unió es verifica sempre que passi un o altre esdeveniment, **o ambdós**.
+:::
+
+Aquesta línia es llegeix en veu alta així: «la unió de $A$ i $B$ és el conjunt dels elements $x$ de $E$ tals que $x$ pertany a $A$ o $x$ pertany a $B$».
+
+### Exemple resolt: unions sobre el dau {.unnumbered}
+
+Es tira un dau, després $E = \{1,2,3,4,5,6\}$. Expressa com a unió els successos següents.
+
+**a)** $A =$ «Sortida del nombre parell o més gran que 3».
+
+Pas 1. Tradueixo cada tros per separat: «par» $= \{2,4,6\}$ i «major que 3» $= \{4,5,6\}$.
+
+Pas 2. La «o» em demana la unió:
+
+$$
+A = \{2,4,6\} \cup \{4,5,6\} = \{2,4,5,6\}
+$$
+
+**b)** $B =$ «Surt de 2 o divisor de 4».
+
+Pas 1. «Múltiple de 2» $= \{2,4,6\}$; «divisor de 4» $= \{1,2,4\}$ (els divisors de 4 que estan a $E$).
+
+Pas 2.
+
+$$
+B = \{2,4,6\} \cup \{1,2,4\} = \{1,2,4,6\}
+$$
+
+**Comentari final.** Fixa't en un detall en el qual cal insistir: en la unió **els elements repetits s'escriuen una sola vegada**. El $4$ apareix en els dos conjunts de l'apartat a) i, no obstant això, figura una única vegada en el resultat. Aquesta observació, que sembla trivial, és l'origen de la fórmula de recompte i, més endavant, del $-P(A\cap B)$ de la regla de la suma.
+
+### Exemple resolt: la fórmula de recompte {.unnumbered}
+
+A l'apartat a) anterior, $|A_{\text{parell}}| = 3$ i $|A_{>3}| = 3$, però $|A| = 4$, no $6$. Per què?
+
+Perquè els elements comuns s'han comptat dues vegades en sumar. La correcció és exactament la grandària de la zona comuna:
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| = 3 + 3 - 2 = 4 \ \checkmark
+$$
+
+(els comuns són $\{4,6\}$, dos elements).
+
+**Comentari final.** Desa aquesta fórmula: és la mateixa estructura que la regla de la suma de probabilitats, $P(A\cup B) = P(A) + P(B) - P(A \cap B)$, que veuràs en l'apartat següent. La resta no és un capritx: evita comptar dues vegades la zona compartida.
+
+### Applet · Unió de successos {.unnumbered}
+
+::: {#panel-union .applet-panel data-applet-est4="union"}
+:::
+
+Canvia $A$ i $B$ i observa dues coses: quina regió es pinta en el diagrama de Venn i com el cardinal de la unió mai és la simple suma de cardinals quan hi ha elements comuns.
+
+### La parella $\lor$ / $\land$ de la definició
+
+En la definició apareix un símbol nou:
+
+$$
+A \cup B = \{\, x \in E : x \in A \ \lor\ x \in B \,\}
+$$
+
+Hi ha dos connectors lògics que van sempre junts i que es confonen si no es presenten alhora, perquè un defineix la unió i l'altre la intersecció.
+
+| Símbol | Nom | Es llegeix | Operació de conjunts | Definició on apareix |
+|---|---|---|---|---|
+| $\lor$ | Disjunció | «o» | Unió, $A \cup B$ | $x \in A \lor x \in B$ |
+| $\land$ | Conjunció | «i» | Intersecció $A \cap B$ | $x \in A \land x \in B$ |
+
+: La parella $\lor$ / $\land$
+
+::: {.callout-tip}
+## Truc mnemotècnic que funciona
+
+$\land$ té la forma de la **A** de «**A**mbos» i de la $\cap$ d'intersecció; $\lor$ és el seu reflex i es correspon amb la $\cup$ d'unió. La forma del símbol lògic imita la forma del símbol de conjunts corresponent. No cal memoritzar res: cal mirar el dibuix del símbol.
+:::
+
+::: {.callout-warning}
+## Punt crític: la «o» matemàtica és inclusiva
+
+Aquest és el matís que més malentesos genera. En matemàtiques, $\lor$ és **sempre inclusiu** excepte avís explícit: la proposició $p \lor q$ és vertadera quan es compleix $p$, quan es compleix $q$ i també **quan es compleixen les dues**.
+
+- «Que estudiï anglès o francès» **inclou** als qui estudien els dos idiomes.
+- El «o cafè o te» del castellà col·loquial (un o un altre, però no tots dos) és el **«o» exclusiu**, que en conjunts és la diferència simètrica $A \bigtriangleup B = (A \cup B) - (A \cap B)$.
+- Per això, en la unió, els elements repetits s'escriuen una sola vegada, i d'aquí neix el $-|A\cap B|$ de la fórmula de recompte.
+:::
+
+La taula de veritat fa visible per què la unió «es queda amb tot»:
+
+| $p$ | $q$ | $p \lor q$ | $p \land q$ |
+|---|---|---|---|
+| V | V | V | V |
+| V | F | V | F |
+| F | V | V | F |
+| F | F | F | F |
+
+: Taula de veritat de $\lor$ i de $\land$
+
+L'única fila on $p \lor q$ és falsa és aquella en la qual fallen les dues condicions. Traduït a conjunts: els únics elements que queden fora de $A \cup B$ són els que no estan ni en $A$ ni en $B$, és a dir,
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B},
+$$
+
+que és la primera llei de De Morgan. Surt directament de llegir aquesta última fila de la taula.
+
+### Exemple resolt: els idiomes de la classe {.unnumbered}
+
+En una classe, $A =$ «estudia anglès» i $B =$ «estudia francès». Hi ha 30 alumnes: 22 estudien anglès, 12 estudien francès i 6 estudien els dos. Quants estudien almenys un idioma? I quants estudien només un?
+
+Pas 1. «Almenys un idioma» és la unió, amb la «o» inclusiva:
+
+$$
+|A \cup B| = 22 + 12 - 6 = 28
+$$
+
+Pas 2. «Només un» és el «o» exclusiu, així que cal llevar dues vegades la zona comuna: una perquè no compta en «només anglès» i una altra perquè no compta en «només francès»:
+
+$$
+|A \bigtriangleup B| = 28 - 6 = 22
+$$
+
+**Comentari final.** Dues preguntes semblants, dues respostes diferents ($28$ i $22$) i una única diferència: si la «o» és inclusiva o exclusiva. Els $30 - 28 = 2$ alumnes restants no estudien cap dels dos idiomes, és a dir, estan en $\overline{A} \cap \overline{B}$.
+
+### Applet · El «o» inclusiu i el «o» exclusiu {.unnumbered}
+
+::: {#panel-o-exclusivo .applet-panel data-applet-est4="oExclusivo"}
+:::
+
+Activa i desactiva les dues condicions i comprova en la taula de veritat quines files canvien de valor en passar del «o» inclusiu al «o» exclusiu.
+
+## Intersecció de successos
+
+::: {.callout-note}
+## Definició: intersecció
+
+La **intersecció** de dos successos $A$ i $B$ és un altre esdeveniment format pels elements que pertanyen al mateix temps a $A$ **i** a $B$. Es denota $A \cap B$ i **pot ser buida**:
+
+$$
+A \cap B = \{\, x \in E : x \in A \ \land\ x \in B \,\}
+$$
+
+La intersecció es verifica només si ocorren ambdós successos simultàniament.
+:::
+
+### Exemple resolt: interseccions sobre el dau {.unnumbered}
+
+Es tira un dau.
+
+**a)** $C =$ «sortir número parell i major que 3»:
+
+$$
+C = \{2,4,6\} \cap \{4,5,6\} = \{4,6\}
+$$
+
+**b)** $D =$ «obtenir múltiple de 2 i divisor de 4»:
+
+$$
+D = \{2,4,6\} \cap \{1,2,4\} = \{2,4\}
+$$
+
+**Comentari final.** Compara amb l'exemple de la unió: els conjunts de partida són idèntics, només ha canviat la conjunció de l'enunciat, i el resultat ha passat de quatre elements a dos. La paraula «i» sempre redueix; la paraula «o» sempre amplia.
+
+### Exemple resolt: figures i copes en la baralla espanyola {.unnumbered}
+
+En extreure una carta d'una baralla espanyola de 40 cartes es consideren $A =$ «treure una figura» i $B =$ «treure copes». Troba $A \cap B$ i $A \cup B$, i dóna els seus cardinals.
+
+Pas 1. Comptem les figures. Sota, cavall i rei de cadascun dels quatre pals:
+
+$$
+|A| = 3 \cdot 4 = 12
+$$
+
+Pas 2. Comptem les copes: hi ha una carta de copes per cada nombre, després $|B| = 10$.
+
+Pas 3. La intersecció són les cartes que hi ha **y** de copes:
+
+$$
+A \cap B = \{\text{sota de copes},\ \text{cavall de copes},\ \text{rei de copes}\} \Rightarrow |A \cap B| = 3
+$$
+
+Pas 4. La unió, amb la fórmula de recompte:
+
+$$
+|A \cup B| = 12 + 10 - 3 = 19
+$$
+
+**Comentari final.** Verbalment: $A \cap B$ és «treure una figura de copes» i $A \cup B$ és «treure una figura o una copa», i són $19$ cartes de les $40$. Si s'ha sumat $12 + 10 = 22$ s'hauria comptat tres cartes dues vegades.
+
+### Exemple resolt: intersecció buida {.unnumbered}
+
+En el mateix donat, siguin $P = \{1,3,5\}$ («impar») i $Q = \{2,4,6\}$ («parell»). Llavors
+
+$$
+P \cap Q = \varnothing .
+$$
+
+**Comentari final.** Quan $A \cap B = \varnothing$ diem que els esdeveniments són **incompatibles** o **disjunts**: no poden ocórrer alhora. Ull, incompatible no significa petit: aquí els dos successos tenen tres elements cadascun, la meitat de l'espai mostral.
+
+### Applet · Intersecció de successos {.unnumbered}
+
+::: {#panel-interseccion .applet-panel data-applet-est4="interseccion"}
+:::
+
+Proveu d'introduir dos esdeveniments sense elements comuns i observeu que l'applet marca la intersecció com $\varnothing$ i avisa que són incompatibles.
+
+## Succés contrari i diferència de successos
+
+### El contrari com a operació
+
+Ja defineix l'esdeveniment contrari a l'apartat anterior, però ara l'utilitzem com **operació unaria**:
+
+$$
+\overline{A} = E - A, \qquad \overline{\overline{A}} = A
+$$
+
+Una operació unaria actua sobre un **únic** objecte; aquí l'objecte és un esdeveniment $A$. El contrari o complementari, escrit $\overline{A}$, reuneix tots els resultats de l'espai mostral que **no** pertanyen a $A$.
+
+Si en llançar un dau $A = \{2,4,6\}$ és «obtenir un nombre parell», llavors $\overline{A} = \{1,3,5\}$ és «obtenir un nombre senar». A diferència de la unió o la intersecció, que necessiten dos successos, el contrari només necessita $A$.
+
+### Exemple resolt: contraris que cal dir en veu alta {.unnumbered}
+
+Escriu el contrari de cada esdeveniment, en conjunt i en paraules. Es llança un dau.
+
+| Succes | Conjunt | Contrari | En paraules |
+|---|---|---|---|
+| «surt un 6» | $\{6\}$ | $\{1,2,3,4,5\}$ | «no surt un 6» |
+| «surt major que 4» | $\{5,6\}$ | $\{1,2,3,4\}$ | «surt menor o igual que 4» |
+| «només múltiple de 3» | $\{3,6\}$ | $\{1,2,4,5\}$ | «no surt múltiple de 3» |
+| «surt alguna cosa» | $E$ | $\varnothing$ | «no surt res» (impossible) |
+
+**Comentari final.** L'error clàssic és a la segona fila: el contrari de «major que 4» **no** és «menor que 4», sinó «menor o igual que 4». En negar una desigualtat estricta apareix l'igual. Comprova sempre que $A \cup \overline{A} = E$ i que $A \cap \overline{A} = \varnothing$: si falla alguna de les dues, el contrari està mal escrit.
+
+### Applet · Succés contrari {.unnumbered}
+
+::: {#panel-contrario .applet-panel data-applet-est4="contrario"}
+:::
+
+Escriu un esdeveniment i comprova amb l'applet les dues igualtats de control, $A \cup \overline{A} = E$ i $A \cap \overline{A} = \varnothing$, a més del contrari del contrari.
+
+### Diferència de successos
+
+::: {.callout-note}
+## Definició: diferència
+
+La **diferència** «$A$ menys $B$» de dos successos és un altre esdeveniment format pels elements de $A$ que **no** estan a $B$. Es denota $A - B$ o $A \setminus B$:
+
+$$
+A - B = \{\, x \in E : x \in A \ \land\ x \notin B \,\}
+$$
+:::
+
+I aquí arriba la identitat més útil de l'apartat, la que converteix una operació nova en dues que ja coneixes:
+
+$$
+A - B = A \cap \overline{B}
+$$
+
+::: {.callout-important}
+## Treballa sempre amb $A \cap \overline{B}$
+
+A la pràctica escriurem sempre $A \cap \overline{B}$ en lloc de $A - B$, perquè així tot queda reduït a unions, interseccions i contraris, que són les tres operacions les probabilitats de les quals sabrem calcular. La resta de conjunts no té fórmula pròpia de probabilitat; la intersecció amb el contrari, sí.
+:::
+
+Per a calcular $A - B$ s'escriuen tots els elements de $A$ i d'aquests es lleven tots els que a més estan en $B$.
+
+### Exemple resolt: bateria de diferències {.unnumbered}
+
+Es llança un dau i es consideren
+
+$$
+A = \{2,4,5,6\}, \quad B = \{1,3,4\}, \quad C = \{2,4\}, \quad D = \{1,5,6\}.
+$$
+
+Calculem una per una:
+
+$$
+A - B = \{2,5,6\}, \qquad B - A = \{1,3\}
+$$
+
+$$
+A - C = \{5,6\}, \qquad C - A = \varnothing, \qquad B - D = \{3,4\}
+$$
+
+Comproveu la primera amb la identitat: $\overline{B} = \{2,5,6\}$, després $A \cap \overline{B} = \{2,4,5,6\} \cap \{2,5,6\} = \{2,5,6\}$ $\checkmark$.
+
+**Comentari final.** Aquí s'observen dues coses molt instructives:
+
+1. $A - B \neq B - A$: la diferència **no és commutativa**, a diferència de la unió i la intersecció.
+2. $C - A = \varnothing$ perquè $C \subset A$. En general,
+
+$$
+C \subset A \iff C - A = \varnothing .
+$$
+
+### Exemple resolt: «aprova matemàtiques però no física» {.unnumbered}
+
+En un grup de 40 alumnes, 28 aproven matemàtiques, 22 aproven física i 17 aproven les dues. Quants aproven matemàtiques però no física? I quants no aproven cap?
+
+Pas 1. Nombrosa els esdeveniments: $M =$ «aprova matemàtiques», $F =$ «aprova física». Dades: $|M| = 28$, $|F| = 22$, $|M \cap F| = 17$.
+
+Pas 2. «Matemàtiques però no física» $M - F = M \cap \overline{F}$. Els que aproven matemàtiques es reparteixen en dos grups disjunts: els que també aproven física i els que no. Per tant
+
+$$
+|M \cap \overline{F}| = |M| - |M \cap F| = 28 - 17 = 11 .
+$$
+
+Pas 3. «Cap de les dues» és $\overline{M} \cap \overline{F} = \overline{M \cup F}$ (De Morgan, que formalitzarem en l'apartat següent):
+
+$$
+|M \cup F| = 28 + 22 - 17 = 33 \Rightarrow |\overline{M \cup F}| = 40 - 33 = 7 .
+$$
+
+**Comentari final.** Fixa't en la regla general que s'ha acabat d'utilitzar en el pas 2 i que convé desar:
+
+$$
+|A| = |A \cap B| + |A \cap \overline{B}| .
+$$
+
+Tot succés es parteix en dos trossos segons ocorri o no un altre succés. Aquesta descomposició és la llavor del teorema de la probabilitat total.
+
+### Applet · Diferència de successos {.unnumbered}
+
+::: {#panel-diferencia .applet-panel data-applet-est4="diferencia"}
+:::
+
+Introdueix dos successos i compara en pantalla $A - B$ amb $B - A$: l'asimetria de la diferència es veu molt millor en el diagrama que a la llista d'elements.
+
+### Diferència simètrica: el «o» exclusiu
+
+Quan en castellà diem «o cafè o te» solem voler dir l'un o l'altre, **però no tots dos**. Aquest és el «o» exclusiu, i en teoria de conjunts s'anomena **diferència simètrica**:
+
+$$
+A \bigtriangleup B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B)
+$$
+
+En termes de les operacions bàsiques:
+
+$$
+A \bigtriangleup B = (A \cap \overline{B}) \cup (\overline{A} \cap B)
+$$
+
+::: {.callout-warning}
+## Advertència lingüística important
+
+En matemàtiques, llevat que l'enunciat digui explícitament el contrari, la «o» és **sempre inclusiva**: $A \cup B$ inclou el cas en què ocorren els dos. Si un problema diu «que estudiï anglès o francès», la resposta inclou als qui estudien tots dos idiomes. Només quan l'enunciat insisteix («exactament un», «un només», «un o un altre però no els dos») cal usar $A \bigtriangleup B$.
+:::
+
+### Exemple resolt: diferència simètrica sobre el dau {.unnumbered}
+
+Amb $A = \{2,4,6\}$ («parell») i $B = \{4,5,6\}$ («major que 3»), calcula $A \bigtriangleup B$ de les dues formes.
+
+Forma 1, per diferències:
+
+$$
+A - B = \{2\}, \quad B - A = \{5\} \Rightarrow A \bigtriangleup B = \{2\} \cup \{5\} = \{2,5\}
+$$
+
+Forma 2, llevant la zona comuna a la unió:
+
+$$
+A \cup B = \{2,4,5,6\}, \quad A \cap B = \{4,6\} \Rightarrow A \bigtriangleup B = \{2,4,5,6\} - \{4,6\} = \{2,5\} \ \checkmark
+$$
+
+**Comentari final.** El resultat es llegeix «surt parell o major que 3, però no les dues coses alhora»: el $2$ és parell i no major que 3; el $5$ és major que 3 i no parell. El $4$ i el $6$ compleixen les dues condicions, així que queden fora.
+
+### Exemple resolt: exactament un encert {.unnumbered}
+
+Dos amics fan cadascun una aposta independent. Sigui $A =$ «encerta el primer» i $B =$ «encerta el segon». Escriu amb operacions d'esdeveniment:
+
+**a)** «Acerten els dos»: $A \cap B$.
+
+**b)** «Acerta almenys un»: $A \cup B$.
+
+**c)** «No encerta cap»: $\overline{A} \cap \overline{B} = \overline{A \cup B}$.
+
+**d)** «Acerta exactament un»: $(A \cap \overline{B}) \cup (\overline{A} \cap B) = A \bigtriangleup B$.
+
+**e)** «Com a molt encerta un»: $\overline{A \cap B}$.
+
+**Comentari final.** Els cinc successos són diferents i els cinc apareixen en els exàmens. Observa que d) i e) no són el mateix: «exactament un» exclou el cas de zero encerts, i «com a molt un» l'inclou. La relació és $\overline{A \cap B} = (A \bigtriangleup B) \cup (\overline{A} \cap \overline{B})$.
+
+### Applet · Diferència simètrica {.unnumbered}
+
+::: {#panel-simetrica .applet-panel data-applet-est4="simetrica"}
+:::
+
+Compara en l'applet les regions de $A \cup B$ i de $A \bigtriangleup B$: l'única diferència és la lent central, i aquesta lent és la que distingeix el «o» inclusiu de l'exclusiu.
+
+### Applet · Laboratori d'expressions de successos {.unnumbered}
+
+::: {#panel-venn-lab .applet-panel data-applet-est4="vennLab"}
+:::
+
+Aquest és la miniaplicació que més et servirà. Escriu qualsevol expressió, com `A n (B u C)` o `(A u B) - (A n B)`, i comprova si la vostra regió coincideix amb la que heu imaginat abans de prémer. Utilitzeu-ho també per a verificar els exercicis que feu a mà.
+
+## Repàs ràpid
+
+- $A \cup B$ és «$A$ o $B$» amb l'«o» **inclusiva**: els repetits s'escriuen una sola vegada, i d'aquí surt $|A \cup B| = |A| + |B| - |A \cap B|$.
+- $A \cap B$ és «$A$ i $B$»; pot ser buida, i llavors els successos són **incompatibles**.
+- Els connectors lògics van en parella: $\lor$ (forma de $\cup$) per a la unió, $\land$ (forma de $\cap$, la **A** de «Anvers») per a la intersecció.
+- $\overline{A} = E - A$ és una operació **unària**, i $\overline{\overline{A}} = A$. Control obligatori: $A \cup \overline{A} = E$ i $A \cap \overline{A} = \varnothing$.
+- $A - B = A \cap \overline{B}$. **No es commutativa**, i $C \subset A \iff C - A = \varnothing$.
+- $A \bigtriangleup B = (A \cup B) - (A \cap B)$ és l'«o» **exclusiu**: «exactament un dels dos».
+- Descomposició que s'usa constantment: $|A| = |A \cap B| + |A \cap \overline{B}|$.
+
+En l'apartat següent veurem les **propietats** d'aquestes operacions, amb les dues lleis de De Morgan com a estrella, i la taula mestra que tradueix qualsevol enunciat a una expressió de successos.

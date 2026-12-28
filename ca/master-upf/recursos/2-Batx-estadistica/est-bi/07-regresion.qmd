@@ -1,0 +1,300 @@
+---
+title: "Tema 2.7 Regressió lineal"
+subtitle: "Estadística · 2n de Batxillerat — Estadística bidimensional (Part 7 de 8)"
+filename: 07-regresion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Rectes de regressió Y sobre X i X sobre Y per mínims quadrats. Interpretació de pendent i ordenada, prediccions fiables, interpolació i extrapolació, problema invers i ajust quadràtic."
+categories: [estadística, estadística bidimensional, regressió lineal, mínims quadrats, predicció, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De descriure a predir
+
+Els apartats anteriors ens han donat eines per a **escriure** la relació entre $X$ i $Y$. L'objectiu final del tema és fer un pas més i aprendre a **predir**: donat un nou valor de $X$, quin seria el valor esperat de $Y$? I a l'inrevés.
+
+La resposta més simple, quan el núvol és aproximadament rectilínia, és ajustar una **recta de regressió**. Com veurem, hi ha dues rectes diferents, segons quina variable vulguem predir a partir de quin.
+
+::: {.callout-important}
+## No hi ha cap recta única
+
+Hi ha **dues rectes de regressió**:
+
+- La $Y$ sobre $X$ (o $Y|X$), que serveix per a predir $Y$ conegut $X$.
+- La $X$ sobre $Y$ (o $X|Y$), que serveix per a predir $X$ conegut $Y$.
+
+Coincideixen només quan $r = \pm 1$ (tots els punts alineats). En general es tallen en $(\bar{x}, \bar{y})$ i formen un petit angle. Mai s’aïlla una per a obtenir l'altra.
+:::
+
+## Recta de regressió $Y$ sobre $X$
+
+És la recta que **millor prediu $Y$ a partir de $X$** en el sentit dels **mínims quadrats**: entre totes les rectes del pla, és la que fa mínima la suma dels quadrats dels residus verticals $e_i = y_i - \hat{y}_i$.
+
+La seva equació:
+
+$$
+y - \bar{y} = \dfrac{\sigma_{XY}}{\sigma_X^2}\, (x - \bar{x}).
+$$
+
+D'aquí s'anomena **coeficient de regressió** de $Y$ sobre $X$ al nombre
+
+$$
+b_{YX} = \dfrac{\sigma_{XY}}{\sigma_X^2}.
+$$
+
+És la **pendent** de la recta $Y|X$ i s'interpreta com el canvi mitjà de $Y$ quan $X$ augmenta en una unitat.
+
+Desenvolupant l'equació punt-pendent s'obté la forma explícita
+
+$$
+\hat{y} = a_{YX} + b_{YX}\, x,\qquad a_{YX} = \bar{y} - b_{YX}\, \bar{x}.
+$$
+
+## Recta de regressió $X$ sobre $Y$
+
+Simètricament, la recta que millor prediu $X$ a partir de $Y$ minimitza els quadrats dels residus **horitzontals**:
+
+$$
+x - \bar{x} = \dfrac{\sigma_{XY}}{\sigma_Y^2}\, (y - \bar{y}).
+$$
+
+Amb coeficient de regressió
+
+$$
+b_{XY} = \dfrac{\sigma_{XY}}{\sigma_Y^2},
+$$
+
+i forma explícita
+
+$$
+\hat{x} = a_{XY} + b_{XY}\, y,\qquad a_{XY} = \bar{x} - b_{XY}\, \bar{y}.
+$$
+
+### Applet · Les dues rectes de regressió {.unnumbered}
+
+::: {#panel-rectas .applet-panel data-applet-est2="rectas"}
+:::
+
+## Relació entre les dues rectes i $r$
+
+Els dos coeficients de regressió estan connectats amb el de correlació per una identitat molt útil:
+
+$$
+r^2 = b_{YX} \cdot b_{XY}.
+$$
+
+Conseqüències importants:
+
+- **Els signes** de $b_{YX}$ i $b_{XY}$ coincideixen amb el signe de $\sigma_{XY}$ i amb el de $r$.
+- **Si $r = \pm 1$**, llavors $b_{YX}\, b_{XY} = 1$: les dues rectes són la mateixa.
+- **Si $r = 0$**, llavors $b_{YX} = b_{XY} = 0$: la recta $Y|X$ és horitzontal $y = \bar{y}$ i la recta $X|Y$ és vertical $x = \bar{x}$.
+- L'angle entre les dues rectes mesura la força de l'associació lineal: com més a prop estan, més fort és la correlació.
+
+## Exemple guiat: els cinc punts de sempre
+
+Reprenguem $(1,2), (2,3), (3,5), (4,4), (5,6)$, per als quals ja sabíem:
+
+$$
+\bar{x} = 3,\ \bar{y} = 4,\ \sigma_X^2 = 2,\ \sigma_Y^2 = 2,\ \sigma_{XY} = 1{,}8,\ r = 0{,}9.
+$$
+
+**Recta $Y|X$**
+
+$$
+b_{YX} = \dfrac{1{,}8}{2} = 0{,}9,\qquad a_{YX} = 4 - 0{,}9\cdot 3 = 1{,}3.
+$$
+
+$$
+\hat{y} = 0{,}9 x + 1{,}3.
+$$
+
+**Recta $X|Y$**
+
+$$
+b_{XY} = \dfrac{1{,}8}{2} = 0{,}9,\qquad a_{XY} = 3 - 0{,}9\cdot 4 = -0{,}6.
+$$
+
+$$
+\hat{x} = 0{,}9 y - 0{,}6.
+$$
+
+Es compleix la comprovació $b_{YX}\cdot b_{XY} = 0{,}9\cdot 0{,}9 = 0{,}81 = r^2$.
+
+## Un altre exemple: pintura i temps d'assecat
+
+Un assaig industrial dóna els següents parells de concentració de dissolvent ($X$, en g/l) i temps d'assecat ($Y$, en minuts):
+
+| $x_i$ | $y_i$ |
+|---|---|
+| $5$ | $16$ |
+| $10$ | $17$ |
+| $20$ | $18$ |
+| $30$ | $19$ |
+
+**Pas 1 · Mitjanes.**
+
+$$
+\bar{x} = \dfrac{5+10+20+30}{4} = 16{,}25,\qquad \bar{y} = \dfrac{16+17+18+19}{4} = 17{,}5.
+$$
+
+**Pas 2 · Sumes auxiliars.**
+
+$$
+\sum x_i^2 = 25 + 100 + 400 + 900 = 1425,\quad \sum y_i^2 = 256 + 289 + 324 + 361 = 1230,\quad \sum x_i y_i = 80 + 170 + 360 + 570 = 1180.
+$$
+
+**Pas 3 · Variàncies i covariància.**
+
+$$
+\sigma_X^2 = \dfrac{1425}{4} - 16{,}25^2 = 356{,}25 - 264{,}0625 = 92{,}1875,
+$$
+
+$$
+\sigma_Y^2 = \dfrac{1230}{4} - 17{,}5^2 = 307{,}5 - 306{,}25 = 1{,}25,
+$$
+
+$$
+\sigma_{XY} = \dfrac{1180}{4} - 16{,}25\cdot 17{,}5 = 295 - 284{,}375 = 10{,}625.
+$$
+
+**Pas 4 · Coeficients.**
+
+$$
+b_{YX} = \dfrac{10{,}625}{92{,}1875} \approx 0{,}12,\qquad a_{YX} = 17{,}5 - 0{,}12\cdot 16{,}25 \approx 15{,}55.
+$$
+
+$$
+b_{XY} = \dfrac{10{,}625}{1{,}25} = 8{,}5,\qquad a_{XY} = 16{,}25 - 8{,}5\cdot 17{,}5 = -132{,}5.
+$$
+
+**Pas 5 · Correlació.**
+
+$$
+r = \dfrac{10{,}625}{\sqrt{92{,}1875}\cdot \sqrt{1{,}25}} \approx \dfrac{10{,}625}{10{,}736} \approx 0{,}99.
+$$
+
+Es tracta d'una correlació **molt fort** i positiva. Les rectes són gairebé coincidents.
+
+## Residus: què es queda fora de la recta
+
+Per a cada punt observat $(x_i, y_i)$, la recta $Y|X$ prediu $\hat{y}_i = a_{YX} + b_{YX} x_i$. La diferència
+
+$$
+e_i = y_i - \hat{y}_i
+$$
+
+es diu **residu** de $y_i$. Les seves propietats:
+
+- La suma és zero: $\sum e_i = 0$.
+- La seva variància és $\sigma_Y^2 (1 - r^2)$: la part de $Y$ **no explicada** linealment per $X$.
+- Un residu gran assenyala un individu que es comporta de manera atípica donat el seu valor $X$.
+
+Els residus són la millor eina per a **auditar** una recta de regressió: quan presenten un patró clar (per exemple, tots positius en el centre i negatius en els extrems), la relació real no és lineal i una paràbola serà molt més adequada.
+
+### Miniaplicació · Residus de la recta I|X {.unnumbered}
+
+::: {#panel-residuos .applet-panel data-applet-est2="residuos"}
+:::
+
+## Predir amb la recta correcta: interpolació i extrapolació
+
+Amb les rectes ja conegudes, predir és directe: se substitueix el valor conegut en la recta adequada.
+
+- Per a estimar $\hat{y}$ conegut $x$, s'usa **I|X**.
+- Per a estimar $\hat{x}$ conegut $y$, s'usa **X|I**.
+
+::: {.callout-warning}
+## No desplaceu la recta contrària
+
+Si teniu $Y|X: \hat{y} = a + bx$ i desitgeu predir $x$ a $y$, **no** haureu de aïllar $x$ en aquesta recta. El resultat seria tractar tots els residus com si fossin verticals, quan el problema demana residus horitzontals. Usa sempre la recta $X|Y$.
+:::
+
+A més del **cura amb la recta**, cal distingir dos escenaris de predicció:
+
+- **Interpolació**: el nou valor està **dins** de l'interval observat $[\min X, \max X]$. La predicció sol ser fiable si a més $|r|$ és alt.
+- **Extrapolació**: el nou valor està **fora** de l'interval observat. Molt delicat: la recta pot no ser vàlida en aquesta zona.
+
+### Applet · Estimació: interpolació i extrapolació {.unnumbered}
+
+::: {#panel-estimacion .applet-panel data-applet-est2="estimacion"}
+:::
+
+### Applet · Interpolació vs extrapolació {.unnumbered}
+
+::: {#panel-interpolacion .applet-panel data-applet-est2="interpolacion"}
+:::
+
+## Problema invers: donades les rectes, troba la resta
+
+En molts exercicis d'examen ens donen les dues rectes de regressió i ens demanen calcular $\bar{x}$, $\bar{y}$ i $r$. El procediment és sempre el mateix:
+
+1. Resol el sistema format per les dues rectes: la solució és el punt $(\bar{x}, \bar{y})$.
+2. Identificar $b_{YX}$ com el pendent de la recta $Y|X$ i $b_{XY}$ com el pendent de la recta $X|Y$.
+3. Calcular $r^2 = b_{YX}\cdot b_{XY}$ i escollir el signe de $r$ igual al signe comú dels coeficients.
+
+::: {.callout-note}
+## Test de compatibilitat
+
+- Si el producte de pendents és **negatiu**, les dades són incompatibles: els dos coeficients han de tenir el mateix signe.
+- Si és **major que $1$**, tampoc són vàlids: sempre $|r| \le 1$.
+:::
+
+### Applet · Problema invers {.unnumbered}
+
+::: {#panel-inverso .applet-panel data-applet-est2="inverso"}
+:::
+
+## Quan la relació no és lineal: la recta no basta
+
+Si el núvol dibuixa clarament una **paràbola** o qualsevol altra corba, la recta de regressió segueix existint però és un pèssim model. En aquest cas es recorre a la **regressió quadràtica**, cercant la paràbola
+
+$$
+\hat{y} = a + b x + c x^2
+$$
+
+que fa mínima la suma dels quadrats dels residus verticals. S'obté resolent el **sistema normal**
+
+$$
+\left\{\begin{array}{l}
+a N + b \sum x_i + c \sum x_i^2 = \sum y_i \\
+a \sum x_i + b \sum x_i^2 + c \sum x_i^3 = \sum x_i y_i \\
+a \sum x_i^2 + b \sum x_i^3 + c \sum x_i^4 = \sum x_i^2 y_i
+\end{array}\right.
+$$
+
+La seva presentació en profunditat excedeix aquest curs; ens n'hi ha prou amb reconèixer quan la recta no val i provar amb una paràbola.
+
+### Applet · Regressió quadràtica {.unnumbered}
+
+::: {#panel-cuadratica .applet-panel data-applet-est2="cuadratica"}
+:::
+
+## Diagnòstic tècnic
+
+Abans d'acabar el tema comprovem que tot el motor d'applets s'ha carregat correctament.
+
+### Applet · Diagnòstic {.unnumbered}
+
+::: {#panel-diagnostico .applet-panel data-applet-est2="diagnostico"}
+:::
+
+## Repàs ràpid
+
+- Hi ha dues rectes de regressió, $Y|X$ i $X|Y$, obtingudes per mínims quadrats.
+- $b_{YX} = \sigma_{XY}/\sigma_X^2$ i $b_{XY} = \sigma_{XY}/\sigma_Y^2$; els seus signes coincideixen amb el de $\sigma_{XY}$.
+- Ambdues rectes es tallen en $(\bar{x}, \bar{y})$.
+- Es compleix $r^2 = b_{YX}\cdot b_{XY}$.
+- Per a predir $Y$ usa $Y|X$; per a predir $X$ utilitza $X|Y$. Mai enlairats una a l'altra.
+- **Interpolació** és segura dins de l'interval observat; **extrapolació** ha de ser interpretada amb precaució.
+- Quan el núvol no és lineal, la recta no basta i cal provar amb una paràbola.

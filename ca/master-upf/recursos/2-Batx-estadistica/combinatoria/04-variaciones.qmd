@@ -1,0 +1,272 @@
+---
+title: "Tema 3.4 Variacions"
+subtitle: "Estadística · 2n de Batxillerat — Combinatòria (Part 4 de 9)"
+filename: 04-variaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Variacions ordinàries i amb repetició. Deducció de les fórmules a partir del principi de multiplicació, exemples del podi, càrrecs de classe, claus, números de dues xifres, quinielas i codis, amb applets manipulables."
+categories: [combinatòria, variacions, variacions amb repetició, ordre, codis, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## La situació
+
+Les **variacions** apareixen quan es compleixen aquestes dues condicions:
+
+1. Es trien $m$ elements d'entre $n$ disponibles, amb $m$ possiblement més petit que $n$.
+2. **L'ordre importa**: col·locar els mateixos elements d'una altra manera produeix una agrupació diferent.
+
+Dins d'aquest cas hi ha dues variants, segons es puguin repetir elements o no.
+
+## Variacions ordinàries (sense repetició)
+
+### Deducció de la fórmula
+
+Pensa en el podi d'una cursa amb $8$ corredors. Cal assignar tres llocs diferents:
+
+- Per al **or** hi ha $8$ candidats.
+- Una vegada assignat l'or, per a la **plata** queden $7$.
+- Assignats or i plata, per al **bronze** queden $6$.
+
+Pel principi de multiplicació,
+
+$$
+8 \cdot 7 \cdot 6 = 336 .
+$$
+
+En seleccionar $m$ elements en ordre i sense repetir, el nombre d'opcions va baixant d'un en un, començant en $n$:
+
+$$
+V_{n,m} = n \cdot (n-1) \cdot (n-2) \cdot \ldots \cdot (n-m+1) .
+$$
+
+Observa que hi ha exactament **$m$ factors**, i que l'últim és $n - m + 1$. És un error molt comú escriure $n - m$ com a últim factor: compta els factors en un cas petit i el veuràs.
+
+::: {.callout-note}
+## Variacions ordinàries de $n$ elements presos de $m$ a $m$
+
+$$
+V_{n,m} = n \cdot (n-1) \cdot \ldots \cdot (n-m+1) = \frac{n!}{(n-m)!}
+$$
+
+amb la condició $m \leq n$. Es llegeixen «variacions de $n$ elements presos de $m$ a $m$».
+:::
+
+La forma amb factorials surt de la simplificació que vam veure en l'apartat anterior:
+
+$$
+\frac{n!}{(n-m)!} = \frac{n(n-1)\ldots(n-m+1) \cdot (n-m)!}{(n-m)!} = n(n-1)\ldots(n-m+1).
+$$
+
+Comprovació amb el podi:
+
+$$
+V_{8,3} = \frac{8!}{5!} = \frac{40\,320}{120} = 336 . \checkmark
+$$
+
+::: {.callout-tip}
+## Quina de les dues formes s'usarà
+
+- Per a **calcular a mà**, usa el producte descendent: $V_{8,3} = 8 \cdot 7 \cdot 6$. És molt més ràpid.
+- Per a **demostrar propietats** o manipular expressions algebraiques, usa $\dfrac{n!}{(n-m)!}$.
+
+Les dues són la mateixa fórmula.
+:::
+
+### Exemples resolts
+
+**Càrrecs de classe.** En un grup de 22 alumnes cal elegir delegat, subdelegat i tresorer, càrrecs que no pot acumular la mateixa persona. Com els tres càrrecs són diferents, l'ordre importa, i com ningú repeteix càrrec, no hi ha repetició:
+
+$$
+V_{22,3} = 22 \cdot 21 \cdot 20 = 9\,240 .
+$$
+
+**Claus amb lletres diferents.** Quantes claus de 3 lletres diferents es poden formar amb les lletres de la paraula `CALOR`? Hi ha $n = 5$ lletres diferents i $m = 3$ posicions ordenades:
+
+$$
+V_{5,3} = 5 \cdot 4 \cdot 3 = 60 .
+$$
+
+**Paraules amb les lletres de CARLES.** Amb les 6 lletres diferents de `CARLES`, preses de 4 en 4 i sense repetir:
+
+$$
+V_{6,4} = 6 \cdot 5 \cdot 4 \cdot 3 = 360 .
+$$
+
+**Banderes de tres franges.** Amb 7 colors disponibles i sense repetir color a la mateixa bandera:
+
+$$
+V_{7,3} = 7 \cdot 6 \cdot 5 = 210 .
+$$
+
+**Més exemples ràpids.** $V_{9,3} = 9 \cdot 8 \cdot 7 = 504$; $V_{12,4} = 12 \cdot 11 \cdot 10 \cdot 9 = 11\,880$; $V_{20,3} = 20 \cdot 19 \cdot 18 = 6\,840$.
+
+### Applet · Variacions sense repetició {.unnumbered}
+
+::: {#panel-variaciones .applet-panel data-applet-est3="variaciones"}
+:::
+
+### Applet · El podi {.unnumbered}
+
+::: {#panel-podio .applet-panel data-applet-est3="podio"}
+:::
+
+## Variacions amb repetició
+
+### Deducció de la fórmula
+
+Ara cada element pot reutilitzar-se. Pensa en els nombres de dues xifres formats amb $\{1,2,3\}$: per a la primera xifra hi ha 3 opcions, i **també** 3 per a la segona, perquè l'1 pot tornar a sortir. En total $3 \cdot 3 = 9$: els nombres $11, 12, 13, 21, 22, 23, 31, 32, 33$.
+
+Com cadascuna de les $m$ posicions admet les mateixes $n$ opcions,
+
+$$
+VR_{n,m} = \underbrace{n \cdot n \cdot \ldots \cdot n}_{m \text{ factors}} = n^m .
+$$
+
+::: {.callout-note}
+## Variacions amb repetició de $n$ elements presos de $m$ a $m$
+
+$$
+VR_{n,m} = n^m
+$$
+
+Aquí **no** cal que $m \leq n$: com els elements es poden repetir, $m$ pot ser tan gran com es vulgui.
+:::
+
+::: {.callout-important}
+## On va cada nombre en $n^m$
+
+La confusió entre $n^m$ i $m^n$ és l'error número u d'aquest apartat. La regla és:
+
+$$
+(\text{opcions per casella})^{(\text{nombre de caselles})}
+$$
+
+A la quiniela hi ha $3$ signes possibles en cadascuna de les $14$ caselles, després és $3^{14}$ i no $14^3$. La diferència és enorme: $3^{14} = 4\,782\,969$ davant de $14^3 = 2\,744$.
+:::
+
+### Exemples resolts
+
+**La quiniela.** Un butllet de 14 partits on cadascun pot ser 1, X o 2:
+
+$$
+VR_{3,14} = 3^{14} = 4\,782\,969 .
+$$
+
+Gairebé cinc milions de butlletes diferents. Si s'omplen un a l'atzar, la probabilitat d'encertar els catorze és aproximadament $1$ entre $4{,}8$ milions.
+
+**Codis numèrics.** Codis PIN de 4 xifres:
+
+$$
+VR_{10,4} = 10^4 = 10\,000 .
+$$
+
+I ja ho vam veure: els que contenen almenys un 7 són $10\,000 - 9^4 = 10\,000 - 6\,561 = 3\,439$.
+
+**Llançar un dau tres vegades.** Cada llançament té 6 resultats i hi ha 3 llançaments:
+
+$$
+VR_{6,3} = 6^3 = 216 .
+$$
+
+**Altres quinel·les.** Amb 12 partits, $3^{12} = 531\,441$. Amb 15 partits, $3^{15} = 14\,348\,907$.
+
+### Applet · Variacions amb repetició {.unnumbered}
+
+::: {#panel-variacionesRep .applet-panel data-applet-est3="variacionesRep"}
+:::
+
+### Applet · La quiniela {.unnumbered}
+
+::: {#panel-quiniela .applet-panel data-applet-est3="quiniela"}
+:::
+
+## Compara els dos casos
+
+Per al mateix parell $(n, m)$, sempre es compleix
+
+$$
+V_{n,m} \leq VR_{n,m},
+$$
+
+i la desigualtat és estricta excepte quan $m = 1$. Té sentit: permetre repeticions només pot afegir agrupacions, mai llevar-les.
+
+Amb $n = 5$ i $m = 3$:
+
+$$
+V_{5,3} = 60 \quad \text{enfront de} \quad VR_{5,3} = 125 .
+$$
+
+Les $125 - 60 = 65$ agrupacions extra són exactament aquelles en què algun element es repeteix.
+
+::: {.callout-tip}
+## Pensament crític: el món real gairebé sempre repeteix
+
+Quan dissenyes una contrasenya, les lletres es poden repetir; quan tries persones per a càrrecs diferents, no. Fixa't en què la diferència no està en matemàtiques sinó en **la física del problema**: l'element torna al conjunt després d'usar-lo, o es gasta? Aquesta pregunta —«es torna o no?»— és la traducció més útil de «amb repetició o sense?».
+:::
+
+### Applet · Comparar V i VR {.unnumbered}
+
+::: {#panel-comparaVR .applet-panel data-applet-est3="comparaVR"}
+:::
+
+## La tècnica del complementari en variacions
+
+Molts enunciats amb variacions amb repetició demanen «almenys un». Ja vam veure la idea; aquí la sistematitzem.
+
+**Estructura general.** Si cadascuna de les $m$ posicions admet $n$ opcions i volem que aparegui **almenys una vegada** un element concret (o un grup de $p$ elements prohibits en el complementari):
+
+$$
+\#(\text{almenys un}) = n^m - (n-1)^m .
+$$
+
+**Exemples.**
+
+- Codis de 4 xifres amb almenys un 7: $10^4 - 9^4 = 3\,439$.
+- Codis de 5 xifres amb almenys un 0: $10^5 - 9^5 = 100\,000 - 59\,049 = 40\,951$.
+- Llançar un dau 4 vegades i obtenir almenys un 6: $6^4 - 5^4 = 1\,296 - 625 = 671$.
+- Cinquenes amb almenys un empat (X): $3^{14} - 2^{14} = 4\,782\,969 - 16\,384 = 4\,766\,585$.
+
+::: {.callout-warning}
+## «Almenys un» no és «exactament un»
+
+Són coses diferents. «Almenys un 7» inclou els codis amb dos, tres o quatre sets. «Exactament un 7» els exclou. Si l'enunciat diu «exactament un», el complementari no serveix directament: cal triar en quina posició va el 7 ($4$ formes) i omplir les altres tres amb xifres diferents de 7 ($9^3$), la qual cosa dóna $4 \cdot 9^3 = 2\,916$.
+:::
+
+### Applet · Al menys un {.unnumbered}
+
+::: {#panel-complementario .applet-panel data-applet-est3="complementario"}
+:::
+
+## Exercicis proposats
+
+**1.** En una lliga de 12 equips, de quantes maneres poden quedar els quatre primers classificats?
+
+**2.** Quantes matrícules de tipus `1234 ABC` existeixen si s'usen 20 lletres i les lletres poden repetir-se?
+
+**3.** Quants números de 3 xifres diferents es poden formar amb les xifres $\{1,2,3,4,5,6\}$? I quants d'ells són parells?
+
+**4.** Es llança una moneda 8 vegades. Quantes seqüències de cares i creus són possibles? Quantes tenen almenys una cara?
+
+**5.** Una contrasenya consta de 3 lletres (26 possibles, amb repetició) seguides de 2 xifres. Quantes hi ha? I si les lletres no es poden repetir?
+
+**6.** Amb les lletres de la paraula `NÚMERO` (6 lletres diferents), quantes paraules de 4 lletres sense repetir es poden formar? Quantes comencen per vocal?
+
+## Repàs ràpid
+
+- Variacions $\Leftrightarrow$ **l'ordre importa** i $m$ pot ser menor que $n$.
+- Sense repetició: $V_{n,m} = n(n-1)\ldots(n-m+1) = \dfrac{n!}{(n-m)!}$, amb $m$ factors i $m \leq n$.
+- Amb repetició: $VR_{n,m} = n^m$, sense restricció sobre $m$.
+- A $n^m$: la base és el nombre de **opcions per casella**, l'exponent és el nombre de **caselles**.
+- «Almenys un» $\longrightarrow$ complementari: $n^m - (n-1)^m$.

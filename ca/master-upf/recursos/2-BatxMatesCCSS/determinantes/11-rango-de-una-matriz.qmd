@@ -1,0 +1,464 @@
+---
+title: "Tema 2.11 Rang d'una matriu"
+subtitle: "Matemàtiques Aplicades a les CCSS · 2n de Batxillerat — Determinants (Part 11 de 16)"
+filename: 11-rango-de-una-matriz
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El rang d'una matriu definit com l'ordre del major menor no nul, la seva equivalència amb el nombre de files linealment independents i amb el rang obtingut pel mètode de Gauss, la cota rg(A) menor o igual que el mínim de m i n, la igualtat rg(A) igual a rg de la transposada i el criteri del determinant per a matrius quadrades."
+categories: [determinants, rang, dependència lineal, mètode de Gauss, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De què va aquest apartat
+
+El rang d'una matriu ja el coneix. El definim com el nombre màxim de files linealment independents i ho calculaven escalonant la matriu per Gauss: transformaves fins que l'estructura de zeros permetia llegir directament quantes files aportaven informació nova.
+
+Aquí donarem una **segona definició** del mateix nombre, aquesta vegada amb determinants: el rang és l'ordre del major menor no nul que es pot extreure de la matriu. I no és un capritx, ni una definició alternativa que competeix amb l'anterior: és **exactament el mateix nombre**, obtingut per un altre camí. Bona part d'aquest apartat consisteix a entendre per què les dues formes de mirar el rang coincideixen, perquè aquest enteniment és el que permet després triar amb criteri quin mètode usar en cada problema.
+
+::: {.callout-tip}
+## Un mateix nombre, tres lectures
+
+Al final d'aquest apartat, tres descripcions de l'interval de $A$, totes equivalents:
+
+1. El nombre màxim de files (o columnes) linealment independents de $A$.
+2. El nombre de files no nul·les de qualsevol matriu escalonada obtinguda de $A$ per transformacions elementals.
+3. El **ordre del major menor de $A$ diferent de zero**.
+
+Que tres camins tan diferents portin al mateix nombre no és habitual en matemàtiques i dóna una mesura del robust que és el concepte. A la pràctica, cada lectura té el seu terreny: la primera per raonar i justificar, la segona per calcular ràpid amb nombres concrets, i la tercera per treballar amb paràmetres i per decidir si una matriu quadrada té inversa.
+:::
+
+## La definició amb determinants
+
+::: {.callout-note}
+## Definició: rang d'una matriu
+
+S'anomena **rang** d'una matriu $A$ de dimensió $m\times n$, i s'escriu $\operatorname{rg}(A)$, al **ordre del major menor de $A$ diferent de zero**.
+
+És a dir, $\operatorname{rg}(A) = h$ si es compleixen les dues condicions següents:
+
+- existeix **algun** menor d'ordre $h$ amb valor diferent de zero, i
+- **tots** els menors d'ordre $h+1$ són nuls, si és que existeixen menors d'aquest ordre.
+
+Per conveni, el rang de la matriu nul·la és $0$, perquè en ella no hi ha cap menor no nul de cap ordre: fins i tot els seus menors d'ordre $1$, que són els seus elements, valen tots zero.
+:::
+
+La definició té una estructura de dues meitats que convé aprendre de memòria, perquè és la que cal reproduir en qualsevol raonament sobre rangs:
+
+- Per a assegurar $\operatorname{rg}(A) \ge h$ només cal **exhibir un** menor d'ordre $h$ no nul. És una afirmació d'existència i es demostra mostrant un exemple.
+- Per assegurar $\operatorname{rg}(A) < h+1$ cal comprovar que **tots** els menors d'ordre $h+1$ són nuls. És una afirmació universal i no n'hi ha prou amb un cas.
+
+::: {.callout-caution}
+## L'error clàssic: dóna per tancat el rang amb un sol menor nul
+
+Supon que en una matriu $3\times 4$ s'ha trobat un menor d'ordre $2$ no nul, calcules un menor d'ordre $3$, surt zero i conclouen que l'interval és $2$. **És un error de raonament.** Que un menor d'ordre $3$ s'anul·li no impedeix que un altre no ho faci, i una matriu $3\times 4$ té quatre menors d'ordre $3$.
+
+Per exemple, en
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 6 & 1 \\ 0 & 0 & 0 & 5 \end{pmatrix}
+$$
+
+el menor format amb les tres columnes primeres val zero, perquè $C_2 = 2C_1$ i $C_3 = 3C_1$. Però el menor amb les columnes $1$, $2$ i $4$ tampoc serveix pel mateix motiu. En canvi, amb les columnes $1$, $3$ i $4$ cal mirar de veritat:
+
+$$
+\begin{vmatrix} 1 & 3 & 0 \\ 2 & 6 & 1 \\ 0 & 0 & 5 \end{vmatrix}
+= 5\cdot\begin{vmatrix} 1 & 3 \\ 2 & 6 \end{vmatrix} = 5\cdot(6-6) = 0
+$$
+
+Aquí sí que surt zero de nou, i amb les columnes $2$, $3$, $4$ passa el mateix. Només després d'esgotar els **quatre** es pot afirmar que $\operatorname{rg}(A) = 2$. La conclusió era correcta, però el raonament amb un únic menor no ho era, i en un examen es penalitza.
+:::
+
+### Exemple resolt 1: rang d'una matriu $2\times 3$
+
+Calcula el rang de
+
+$$
+A = \begin{pmatrix} 1 & -2 & 1 \\ 0 & 0 & -2 \end{pmatrix}
+$$
+
+**Ordre màxim possible.** Com $\min\{2,3\} = 2$, el major menor que es pot formar és d'ordre $2$ i per tant $\operatorname{rg}(A) \le 2$.
+
+**Busquem un menor d'ordre $2$ no nul.** Amb les columnes $1$ i $3$:
+
+$$
+\begin{vmatrix} 1 & 1 \\ 0 & -2 \end{vmatrix} = 1\cdot(-2) - 1\cdot 0 = -2 \neq 0
+$$
+
+**Conclusió.** Hem trobat un menor no nul de l'ordre màxim possible, així que ja no hi ha res més a investigar:
+
+$$
+\operatorname{rg}(A) = 2
+$$
+
+Observa el detall: el primer menor que se li passa a gairebé tothom, el de les columnes $1$ i $2$, val $\begin{vmatrix} 1 & -2 \\ 0 & 0 \end{vmatrix} = 0$. Si haguéssim parat aquí, hauríem conclòs erròniament que el rang és $1$. **Un menor nul no tanca res.**
+
+### Exemple resolt 2: rang $1$
+
+Calcula el rang de
+
+$$
+B = \begin{pmatrix} 2 & -4 & 6 \\ -1 & 2 & -3 \\ 3 & -6 & 9 \end{pmatrix}
+$$
+
+**Cota.** $\operatorname{rg}(B)\le 3$.
+
+**Menors d'ordre $3$.** Hi ha un només, el propi determinant. Com $F_2 = -\tfrac12 F_1$, hi ha dues files proporcionals i per tant $|B| = 0$. Després $\operatorname{rg}(B) \le 2$.
+
+**Menors d'ordre $2$.** Hi ha $\dbinom{3}{2}\dbinom{3}{2} = 9$. Veurem que tots s'anul·len sense calcular-los un a un: en $B$ es compleix $F_2 = -\tfrac12 F_1$ i $F_3 = \tfrac32 F_1$, és a dir, **les tres files són proporcionals entre si**. Qualsevol submatriu $2\times 2$ hereta aquesta proporcionalitat entre les seves dues files, i un determinant amb dues files proporcionals és zero. Els nou de menys d'ordre $2$ són nuls i $\operatorname{rg}(B)\le 1$.
+
+**Menors d'ordre $1$.** L'element $a_{11} = 2 \neq 0$ és un element menor d'ordre $1$ no nul. Per tant
+
+$$
+\operatorname{rg}(B) = 1
+$$
+
+**Lectura.** La matriu té nou elements i tota la seva informació es redueix a una sola fila; les altres dues són còpies reescalades.
+
+## Per què aquesta definició coincideix amb l'anterior
+
+::: {.callout-important}
+## Equivalència entre el rang per menors i el rang per independència lineal
+
+Sigui $r$ el nombre màxim de files linealment independents de $A$ i sigui $s$ l'ordre del major menor no nul de $A$. Veurem que $r = s$ provant les dues desigualtats.
+
+**Primer, $s \le r$.** Si existeix un menor d'ordre $s$ no nul, format amb certes $s$ files de $A$, aquestes $s$ files són linealment independents: si una d'elles fos combinació lineal de les altres, aquesta relació s'heretaria en la submatriu i el determinant seria zero, contra el supòsit. Després $A$ té almenys $s$ files independents, és a dir, $r \ge s$.
+
+**Segon, $r \le s$.** Si $A$ té $r$ files linealment independents, voleu-nos amb la submatriu $R$ de $r\times n$ només formada per elles. Les $r$ files són independents, de manera que $\operatorname{rg}(R) = r$ com a nombre de files independents; i com el rang per files coincideix amb l'interval per columnes, $R$ també té $r$ columnes independents. Triant aquestes $r$ columnes s'obté una submatriu quadrada d'ordre $r$ les files de la qual són independents, i una matriu quadrada amb totes les seves files independents té determinant diferent de zero. Aquest determinant és un menor d'ordre $r$ de $A$ no nul, després $s \ge r$.
+
+De les dues desigualtats se segueix $r = s$: **l'ordre del major menor no nul és el nombre de línies independents**. Les dues definicions nomenen el mateix nombre, i d'ara endavant usarem la que resulti més còmoda.
+:::
+
+::: {.callout-note}
+## Conseqüències immediates
+
+**Cota fonamental.** Com l'ordre d'un menor no pot passar de manera $\min\{m,n\}$,
+
+$$
+0 \le \operatorname{rg}(A) \le \min\{m,\, n\}
+$$
+
+Un rang major que aquest mínim és impossible i delata un error de càlcul.
+
+**Rang de la transposada.** Els menors de $A^{t}$ són exactament els transposats dels menors de $A$ —intercanviar files per columnes en triar és el mateix que transposar—, i transposar no canvia el valor d'un determinant. Per tant $A$ i $A^{t}$ tenen els mateixos menors no nuls i
+
+$$
+\operatorname{rg}(A) = \operatorname{rg}\!\left(A^{t}\right)
+$$
+
+**Rang zero.** $\operatorname{rg}(A) = 0$ si i només si $A$ és la matriu nul·la, perquè només n'hi ha prou amb un element no nul per a tenir un menor d'ordre $1$ no nul.
+
+**Rang de la identitat.** $\operatorname{rg}(I_n) = n$, perquè $|I_n| = 1 \neq 0$ és un menor d'ordre $n$ no nul.
+
+**Matriu escalonada.** Si $A$ és escalonada amb $k$ files no nul·les, prenent les $k$ files no nul·les i les $k$ columnes dels pivots s'obté una submatriu triangular amb tots els elements de la diagonal diferents de zero; el seu determinant és el producte d'aquesta diagonal i no s'anul·la. Després $\operatorname{rg}(A) = k$.
+:::
+
+### Applet · Rango com a ordre del major menor no nul {.unnumbered}
+
+Introdueix una matriu i recorre amb l'applet els menors de cada ordre, de major a menor: fixeu en què el rang és el primer ordre en el qual apareix almenys un menor no nul, i comprova que per sobre d'aquest ordre **tots** els menors s'anul·len, no només algun.
+
+::: {#panel-rangoDef .applet-panel data-applet-det="rangoDef"}
+:::
+
+## El cas de matrius quadrades
+
+Quan la matriu és quadrada, la definició per menors dóna un criteri immediat que s'usarà constantment en el que queda de tema.
+
+::: {.callout-note}
+## Criteri del determinant
+
+Sigui $A$ una matriu quadrada d'ordre $n$. Llavors:
+
+$$
+|A| \neq 0 \;\Longleftrightarrow\; \operatorname{rg}(A) = n
+$$
+
+En aquest cas es diu que $A$ té **rang màxim**, que és **regular** o **inversible**, i que les seves $n$ files són linealment independents.
+
+Si $|A| = 0$, la matriu s'anomena **singular**, el seu rang és estrictament menor que $n$ i alguna de les seves files és combinació lineal de les altres.
+:::
+
+La raó és que una matriu quadrada d'ordre $n$ té **un únic** menor d'ordre $n$: el seu propi determinant. Si no s'anul·la, l'interval és $n$ sense més comprovació; si s'anul·la, el rang baix i cal seguir buscant en els menors d'ordre $n-1$.
+
+### Exemple resolt 3: rang de matriu quadrada d'ordres $3$
+
+Calcula el rang de
+
+$$
+C = \begin{pmatrix} 2 & -1 & 3 \\ 1 & 4 & -2 \\ 3 & 3 & 1 \end{pmatrix}
+$$
+
+**Pas 1: el menor d'ordre màxim.** Per Sarrus, els productes positius sumen
+
+$$
+2\cdot 4\cdot 1 + (-1)\cdot(-2)\cdot 3 + 3\cdot 1\cdot 3 = 8 + 6 + 9 = 23
+$$
+
+i els negatius
+
+$$
+3\cdot 4\cdot 3 + 2\cdot(-2)\cdot 3 + (-1)\cdot 1\cdot 1 = 36 - 12 - 1 = 23
+$$
+
+Després $|C| = 23 - 23 = 0$ i l'interval és menor que $3$.
+
+**Pas 2: un menor d'ordre $2$.** Amb les files $1$ i $2$ i les columnes $1$ i $2$:
+
+$$
+\begin{vmatrix} 2 & -1 \\ 1 & 4 \end{vmatrix} = 8 + 1 = 9 \neq 0
+$$
+
+**Conclusió.**
+
+$$
+\operatorname{rg}(C) = 2
+$$
+
+**Comprovació per dependència.** El determinant s'anul·lava perquè $F_3 = F_1 + F_2$: en efecte, $2+1 = 3$, $-1+4 = 3$ i $3+(-2) = 1$. Encaixa amb l'interval $2$: hi ha dues files independents i la tercera es dedueix d'elles.
+
+::: {.callout-warning}
+## No s'ha pogut confondre l'ordre amb el rang
+
+En una matriu quadrada d'ordre $4$, l'interval pot valer $4$, $3$, $2$, $1$ o $0$. El **ordre** és una dada de mida i no decideix res; el **rang** és una propietat del contingut. De la mateixa manera, una matriu $2\times 9$ té nou columnes i el seu rang mai passarà de $2$.
+
+I a l'inrevés: si en un problema us surt que una matriu $3\times 3$ té rang $4$, no cal buscar l'error en la interpretació, sinó en l'aritmètica, perquè aquest resultat és impossible.
+:::
+
+## Comparació amb el mètode de Gauss
+
+Les dues tècniques donen el mateix número, però no costen el mateix. Convé tenir-les les dues disponibles i saber quan tira una i quan l'altra.
+
+### Exemple resolt 4: la mateixa matriu pels dos camins
+
+Calcula el rang de
+
+$$
+D = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}
+$$
+
+**Camí 1: per menors.**
+
+*Cota.* $\operatorname{rg}(D)\le\min\{3,4\} = 3$.
+
+*Un menor d'ordre $2$ no nul.* Files $1$ i $2$, columnes $1$ i $3$:
+
+$$
+\begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
+\;\Longrightarrow\; \operatorname{rg}(D)\ge 2
+$$
+
+*Els menors d'ordre $3$.* Hi ha quatre, un per cada columna descartada. Però en $D$ es compleix $F_3 = F_1 + F_2$, i qualsevol submatriu d'ordre $3$ usa les tres files, així que hereta aquesta combinació lineal. Un determinant amb una fila combinació lineal de les altres val zero, després **els quatre** menors d'ordre $3$ són nuls i
+
+$$
+\operatorname{rg}(D) = 2
+$$
+
+**Camí 2: per Gauss.** Amb $F_2 \to F_2 - 2F_1$ i $F_3 \to F_3 - 3F_1$:
+
+$$
+\begin{pmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -6 \\ 0 & 0 & 3 & -6 \end{pmatrix}
+$$
+
+Y amb $F_3 \to F_3 - F_2$:
+
+$$
+\begin{pmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -6 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+$$
+
+Dues files no nul·les, després $\operatorname{rg}(D) = 2$. **El mateix resultat.**
+
+**Balanç.** En aquest cas Gauss ha estat més curt, i amb matrius numèriques sol ser-ho. L'avantatge del camí per menors aquí ha estat conceptual: l'observació $F_3 = F_1 + F_2$ ha permès descartar els quatre menors d'ordre $3$ de cop, sense calcular cap.
+
+### Applet · Rango per menors enfront de rang per Gauss {.unnumbered}
+
+Escriu una matriu i compara en paral·lel les dues vies: a l'esquerra l'esglaonament pas a pas i a la dreta la cerca de menors no nuls per ordres descendents; comprova que el nombre final és sempre el mateix i observa en quin tipus de matrius cada mètode necessita menys operacions.
+
+::: {#panel-rangoVsGauss .applet-panel data-applet-det="rangoVsGauss"}
+:::
+
+::: {.callout-tip}
+## Quan convé cada mètode
+
+**Usa Gauss quan:**
+
+- la matriu és numèrica i de grandària moderada, sobretot si ja té zeros o uns ben col·locats;
+- només et demanen el rang, sense més preguntes al voltant;
+- la matriu és rectangular i allargada, amb moltes més columnes que files.
+
+**Usa menors quan:**
+
+- la matriu **conté paràmetres**. És el cas decisiu: esglaonar amb paràmetres obliga a dividir entre expressions que poden anul·lar-se i la discussió es descontrola, mentre que un menor amb paràmetre és un polinomi que s'iguala a zero i es resol. És el contingut de l'apartat 2.13.
+- la matriu és **quadrada** i sospites que té rang màxim: un sol determinant el resol.
+- ja coneixes alguna dependència entre línies, perquè llavors molts menors s'anul·len sense necessitat de calcular-los.
+- et demanen alhora el rang i la inversa: el determinant que calcules per al rang és el que necessites per a la inversa.
+
+**I un advertiment de mètode mixt.** Res impedeix combinar els dos: es pot simplificar la matriu amb transformacions elementals —que no alteren el rang— i aplicar després l'estudi per menors a la matriu simplificada. És sovint el més ràpid. L'única cosa que no es pot fer és simplificar amb transformacions que sí que canvien el rang.
+:::
+
+::: {.callout-important}
+## Per què les transformacions de Gauss no canvien els menors rellevants
+
+Que els dos mètodes coincideixin pot semblar sorprenent, però se segueix de les propietats dels determinants que ja coneixes:
+
+- $F_i \leftrightarrow F_j$ canvia el signe dels menors afectats, i un número no nul continua sent no nul en canviar de signe. El rang no es veu.
+- $F_i \to k F_i$ amb $k\neq 0$ multiplica aquests menors per $k$, i un número no nul multiplicat per $k \neq 0$ continua sent no nul.
+- $F_i \to F_i + k F_j$ **no altera** el valor dels menors que contenen les dues files $i$ i $j$, per la propietat que sumar a una línia un múltiple d'una altra deixa el determinant igual.
+
+En els tres casos, un menor que era nul continua sent nul i un que no ho era segueix sense ser-ho. Per això l'ordre del major menor no nul es conserva al llarg de tot l'esglaonament, i en arribar a la forma escalonada aquest ordre es llegeix com el nombre de files no nul·les.
+:::
+
+## Rang i sistemes d'equacions
+
+::: {.callout-tip}
+## El destí de tot això
+
+Tot sistema d'equacions lineals s'escriu $A\cdot X = B$, amb $A$ la matriu de coeficients. Ampliant-la amb la columna de termes independents s'obté $A' = (A\,|\,B)$. El teorema de Rouché-Frobenius afirma que el nombre de solucions queda decidit comparant tres nombres: $\operatorname{rg}(A)$, $\operatorname{rg}(A')$ i el nombre d'incògnites $n$.
+
+- Si $\operatorname{rg}(A) \neq \operatorname{rg}(A')$, el sistema és **incompatible**: no té solució.
+- Si $\operatorname{rg}(A) = \operatorname{rg}(A') = n$, és **compatible determinat**: solució única.
+- Si $\operatorname{rg}(A) = \operatorname{rg}(A') < n$, és **compatible indeterminat**: infinites solucions.
+
+Fixa't en què les matrius $A$ i $A'$ tenen diferent nombre de columnes, així que l'eina que necessites és l'interval de matrius **rectangulars**. I quan el sistema depèn d'un paràmetre, aquests rangs cal discutir-los. Aquest és el motiu pel qual l'aparell de menors que estem construint és imprescindible i no un adorn.
+:::
+
+::: {.callout-caution}
+## Errors típics d'aquest apartat
+
+- **Concloure el rang després d'un únic menor nul de l'ordre següent.** Per a baixar l'interval cal **tots** els més petits d'aquest ordre nuls.
+- **Oblida la cota.** Un rang més gran que $\min\{m,n\}$ és impossible; escriure-la al principi evita disbarats.
+- **Dir que l'interval és $0$ perquè hi ha molts zeros.** L'interval val $0$ només per a la matriu nul·la.
+- **Cerca el determinant d'una matriu rectangular.** No existeix. En una matriu rectangular només hi ha menors.
+- **Escriure $\operatorname{rg}(A) = |A|$.** El rang és un ordre, no un valor. El correcte és: si $|A|\neq 0$ llavors $\operatorname{rg}(A) = n$.
+- **Trieu sempre les primeres files i columnes.** El menor format per les cantonades superiors esquerres pot anul·lar-se encara que el rang sigui màxim; hi ha llibertat total per triar.
+- **Confondre «$|A| = 0$» amb «$A$ és la matriu nul·la».** Moltíssimes matrius no nul·les tenen determinant zero.
+:::
+
+::: {.callout-warning}
+## Com es redacta un càlcul de rang
+
+Una solució completa conté, en aquest ordre:
+
+1. La **cota**: $\operatorname{rg}(A)\le\min\{m,n\}$.
+2. El **menor testimoni**: un testimoni més petit, amb les files i columnes identificades, el valor calculat de les quals no és zero. Això estableix la cota inferior.
+3. **anulació de l'ordre següent**: tots els menors d'ordre immediatament superior, calculats o justificats per una dependència lineal visible.
+4. La **conclusió**: $\operatorname{rg}(A) = h$.
+
+Si us dona suport en una relació com $F_3 = F_1 + F_2$ per a descartar de cop diversos menors, **escríbela i comprova-la** element a element. És un argument perfectament vàlid i estalvia molta feina, però només si queda demostrat que la relació es compleix.
+:::
+
+## Resum de l'apartat
+
+- El **rang** de $A$ és el **ordre del major menor de $A$ diferent de zero**, i s'escriu $\operatorname{rg}(A)$.
+- Aquest nombre coincideix amb el **nombre màxim de files (o columnes) linealment independents** i amb el nombre de files no nul·les de qualsevol escalonada de $A$: les tres lectures són equivalents.
+- Per a provar $\operatorname{rg}(A)\ge h$ n'hi ha prou **un** menor d'ordre $h$ no nul; per a provar $\operatorname{rg}(A)<h$ cal **tots** els d'ordre $h$ nuls.
+- **Cota:** $0\le\operatorname{rg}(A)\le\min\{m,n\}$.
+- $\operatorname{rg}(A) = 0$ només per a la matriu nul·la; $\operatorname{rg}(I_n) = n$.
+- $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$, perquè els menors de la transposada són els transposats dels menors i transposar no canvia un determinant.
+- Si $A$ és quadrada d'ordre $n$: $\;|A|\neq 0 \Longleftrightarrow \operatorname{rg}(A) = n$. Llavors $A$ és **regular**; si $|A| = 0$ és **singular**.
+- Les transformacions elementals **no canvien el rang**, perquè no converteixen menors nuls en no nuls ni al contrari.
+- **Gauss** és preferible amb matrius numèriques; **els menors** són imprescindibles amb paràmetres i amb matrius quadrades de les quals també es vol la inversa.
+- El rang és l'eina amb la qual es discuteix el nombre de solucions d'un sistema lineal.
+
+## Exercicis proposats
+
+**1.** Calcula, usant menors, el rang de
+
+$$
+A = \begin{pmatrix} 1 & -1 \\ 2 & -2 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 3 & 0 & -1 \\ 0 & 0 & 0 \end{pmatrix},
+\qquad
+C = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
+$$
+
+**2.** Calcula el rang de
+
+$$
+D = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}
+$$
+
+justificant per què tots els menors d'ordre $2$ s'anul·len sense calcular-los un a un.
+
+**3.** Determina si la matriu
+
+$$
+E = \begin{pmatrix} 1 & -1 & 2 \\ 2 & 1 & -1 \\ 1 & -4 & 7 \end{pmatrix}
+$$
+
+és regular o singular, i dóna el seu rang.
+
+**4.** Se sap que $A$ és de dimensió $4\times 6$ i que $\operatorname{rg}(A) = 3$. Respon: **(a)** quantes files de $A$ són combinació lineal de les altres? **(b)** quant val $\operatorname{rg}(A^{t})$? **(c)** poden ser no nuls alguns menors d'ordre $4$ de $A$?
+
+**5.** Calcula el rang de
+
+$$
+F = \begin{pmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & 3 & 2 \end{pmatrix}
+$$
+
+per menors i per Gauss, i compara el treball que exigeix cada mètode.
+
+**6.** Justifica que si una matriu quadrada d'ordre $3$ té dues columnes proporcionals, el seu rang és com a màxim $2$ i no té inversa.
+
+**7.** És possible que una matriu $5\times 3$ tingui un rang $4$? I rang $3$? I rang $0$ sense ser la matriu nul·la? Raona les tres respostes.
+
+**8.** Sigui $A$ quadrada d'ordre $3$ amb $|A| = 5$. Calcula $\operatorname{rg}(A)$, $\operatorname{rg}(A^{t})$ i $\operatorname{rg}(2A)$, justificant l'últim amb la propietat $|kA| = k^{n}|A|$.
+
+::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** Per a $A$: l'únic menor d'ordre $2$ val $\begin{vmatrix} 1 & -1 \\ 2 & -2 \end{vmatrix} = -2 + 2 = 0$, després l'interval és menor que $2$; i $a_{11} = 1 \neq 0$ és un menor d'ordre $1$ no nul. Així mateix $\operatorname{rg}(A) = 1$.
+
+Per a $B$: els tres més petits d'ordre $2$ contenen la fila de zeros, així que tots són nuls; i $b_{11} = 3\neq 0$. Després $\operatorname{rg}(B) = 1$.
+
+Per a $C$: tots els elements són zeros, no hi ha cap menor no nul de cap ordre i $\operatorname{rg}(C) = 0$. És l'únic cas possible de rang zero.
+
+**2.** A $D$ es compleix $F_2 = 2F_1$ i $F_3 = 3F_1$: les tres files són proporcionals entre si. Qualsevol submatriu $2\times 2$ està formada per dues files proporcionals, després el seu determinant és zero. Per tant els nou menors d'ordre $2$ són nuls i el rang és menor que $2$. Com a $d_{11} = 1\neq 0$,
+
+$$
+\operatorname{rg}(D) = 1
+$$
+
+**3.** Per Sarrus, els productes positius sumen $1\cdot 1\cdot 7 + (-1)\cdot(-1)\cdot 1 + 2\cdot 2\cdot(-4) = 7 + 1 - 16 = -8$ i els negatius $1\cdot 1\cdot 2 + 1\cdot(-1)\cdot(-4) + (-1)\cdot 2\cdot 7 = 2 + 4 - 14 = -8$. Després $|E| = -8 - (-8) = 0$: la matriu és **singular** i no té inversa. Com a
+
+$$
+\begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
+$$
+
+resulta $\operatorname{rg}(E) = 2$. I efectivament $F_3 = 3F_1 - F_2$: $3\cdot 1 - 2 = 1$, $3\cdot(-1) - 1 = -4$ i $3\cdot 2 - (-1) = 7$.
+
+**4.** **(a)** Hi ha $4$ files i només $3$ independents, després **una** d'elles és combinació lineal de les altres. **(b)** $\operatorname{rg}(A^{t}) = 3$, perquè el rang no canvia en transposar; noteu que $A^{t}$ és $6\times 4$. **(c)** No. Si algun menor d'ordre $4$ no és nul, l'interval serà almenys $4$, i sabem que és $3$. Tots els menors d'ordre $4$ de $A$ són nuls.
+
+**5.** *Per menors.* Cota: $\operatorname{rg}(F)\le\min\{2,4\} = 2$. Amb les columnes $1$ i $2$,
+
+$$
+\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0
+$$
+
+després $\operatorname{rg}(F) = 2$, que és el màxim possible. Un sol determinant d'ordre $2$ i hem acabat.
+
+*Per Gauss.* La matriu ja està esglaonada: el primer pivot és a la posició $(1,1)$ i el segon a la $(2,2)$, amb zeros per sota. Dues files no nul·les, després $\operatorname{rg}(F) = 2$.
+
+*Comparació.* Aquí els dos mètodes són immediats perquè la matriu té la identitat d'ordre $2$ en les dues primeres columnes. En general, quan la matriu és molt allargada i amb pocs zeros, Gauss obliga a arrossegar totes les columnes mentre que l'estudi per menors pot quedar-se en un bloc petit i ben triat.
+
+**6.** Si $C_1$ i $C_2$ són proporcionals, el determinant de la matriu és zero per la propietat de les línies proporcionals, després $\operatorname{rg}(A) < 3$, és a dir, $\operatorname{rg}(A)\le 2$. En no tenir rang màxim, $|A| = 0$ i la matriu és singular: no existeix $A^{-1}$.
+
+**7.** Rang $4$: **impossible**, perquè $\operatorname{rg}(A)\le\min\{5,3\} = 3$; a més no hi ha menys d'ordre $4$, ja que només hi ha tres columnes. Rang $3$: **possible**, és el rang màxim d'aquesta dimensió i s'aconsegueix quan existeixi un menor d'ordre $3$ no nul. Rang $0$ sense ser nul·la: **impossible**, perquè qualsevol element diferent de zero és ja un menor d'ordre $1$ no nul i garanteix rang almenys $1$.
+
+**8.** Com $|A| = 5 \neq 0$, la matriu és regular i $\operatorname{rg}(A) = 3$. En transposar l'interval no canvia, després $\operatorname{rg}(A^{t}) = 3$; coherent a més amb $|A^{t}| = |A| = 5$. Per a $2A$, amb $n = 3$,
+
+$$
+|2A| = 2^{3}\cdot|A| = 8\cdot 5 = 40 \neq 0
+$$
+
+després $\operatorname{rg}(2A) = 3$. En general, multiplicar una matriu per un nombre diferent de zero mai canvia el seu rang: equival a multiplicar totes les files per aquest nombre, que és una transformació elemental permesa.
+:::

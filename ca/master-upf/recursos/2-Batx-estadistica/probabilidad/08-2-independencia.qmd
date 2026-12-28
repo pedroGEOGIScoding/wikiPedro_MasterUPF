@@ -1,0 +1,619 @@
+---
+title: "Tema 4.8 Independència de successos i l'asimetria del condicionament"
+subtitle: "Estadística · 2n de Batxillerat — Probabilitat parteix 2"
+filename: 08-2-independencia
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Successos dependents i independents, les tres caracteritzacions equivalents de la independència, la diferència definitiva entre independent i incompatible, l'asimetria entre P(A donat B) i P(B donat A), la fal·làcia del fiscal, activitats resoltes i el pont al teorema de la probabilitat total."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja teniu la definició de probabilitat condicionada i la regla del producte. Amb aquestes dues eines podreu respondre a la pregunta que dóna sentit a tot l'apartat: **Sapreu que heu passat $A$ canvia les meves expectatives sobre $B$, o no les canvieu en absolut?**
+
+Si les canvieu, els esdeveniments estan **relacionats**; si no les canvieu, són **independents**. I aquí és on el tema es torna delicat, perquè la paraula «independent» arrossega en el llenguatge comú un significat que no coincideix amb el matemàtic, i perquè gairebé tothom (inclosos jurats, periodistes i de vegades mèdics) confon $P(A\mid B)$ amb $P(B\mid A)$.
+
+Aquest fitxer té, per tant, dos objectius: donar un criteri operatiu per decidir si dos successos són independents, i **desactivar dos errors de raonament** que van molt més allà d'un examen de Batxillerat.
+
+## Successos dependents i independents
+
+::: {.callout-note}
+## Definició: successos dependents
+
+Dos successos $A$ i $B$ són **dependents** quan el fet que succeeixi un **influeix ** en què s'esdevingui l'altre. Es compleix llavors la regla del producte en la seva forma general:
+
+$$
+P(A\cap B) = P(A)\cdot P(B\mid A) = P(B)\cdot P(A\mid B)
+$$
+:::
+
+::: {.callout-note}
+## Definició: successos independents
+
+Dos successos $A$ i $B$ són **independents** quan el fet que succeeixi un **no influeix ** en què s'esdevingui l'altre. Es compleix llavors $P(B\mid A) = P(B)$ i, per tant, la regla del producte se simplifica:
+
+$$
+P(A\cap B) = P(A)\cdot P(B)
+$$
+:::
+
+Observa d'on surt la simplificació, perquè no és un axioma nou: si $P(B\mid A) = P(B)$, substituint en $P(A\cap B) = P(A)\cdot P(B\mid A)$ s'obté directament $P(A\cap B) = P(A)\cdot P(B)$. No hi ha cap fórmula nova que memoritzar: hi ha **una sola** regla del producte, i la independència és el cas en què el factor condicionat es deixa de condicionar.
+
+### Les tres caracteritzacions equivalents
+
+Hi ha tres maneres de comprovar si dos successos són independents, i les tres són equivalents: **basta comprovar una d'elles**.
+
+$$
+P(B\mid A) = P(B)
+\quad\Longleftrightarrow\quad
+P(A\mid B) = P(A)
+\quad\Longleftrightarrow\quad
+P(A\cap B) = P(A)\cdot P(B)
+$$
+
+::: {.callout-tip}
+## Quin de les tres convé usar
+
+A la pràctica, **la tercera** és la més còmoda per dues raons: és **simètrica** (no has de decidir què condiciona a què) i **no exigeix dividir** (així que no cal preocupar-se de si algun denominador s'anul·la). Reserva les dues primeres per quan l'enunciat ja et doni una condicionada feta.
+:::
+
+::: {.callout-important}
+## Criteri operatiu
+
+**Multiplica les probabilitats per separat i compara amb la de la intersecció.** Si coincideixen, independents; si no coincideixen, dependents. Res més. I tens molt clar que la independència **no es decideix per intuïció ni pel significat de les paraules**: es decideix comparant dos nombres.
+:::
+
+Una conseqüència bonica i gens evident, que demostrarà com a activitat al final del fitxer: la independència **s'hereta en passar al contrari**. Si $A$ i $B$ són independents, també ho són $A$ i $\overline{B}$, i $\overline{A}$ i $B$, i $\overline{A}$ i $\overline{B}$. Té tot el sentit: si saber que ocorre $B$ no informa sobre $A$, saber que **no** ocorre tampoc hauria d'informar.
+
+### Applet · Dependents o independents {.unnumbered}
+
+Introdueix $P(A)$, $P(B)$ i $P(A\cap B)$ i comprova les tres caracteritzacions alhora. Fixa't en què les tres donen sempre el mateix veredicte: no pot passar que una digui «independents» i una altra «dependents».
+
+::: {#panel-independencia .applet-panel data-applet-est4="independencia"}
+:::
+
+### Extracció amb reemplaçament
+
+**Enunciat.** Si s'extreu, **amb reemplaçament**, dues cartes d'una baralla espanyola de 40 cartes, calcula la probabilitat que totes dues siguin figures. Hi ha 12 figures a la baralla.
+
+**Pas 1. Degut si hi ha independència.** Es tracta de successos independents **perquè en ser una extracció amb reemplaçament es retorna la primera carta a la baralla**: en la segona extracció la baralla està exactament igual que al principi, amb 40 cartes i 12 figures.
+
+**Pas 2. Probabilitats de cada etapa.** Amb $A$ = «figura en la primera extracció» i $B$ = «figura en la segona»:
+
+$$
+P(A) = \frac{12}{40} = 0{,}3, \qquad P(B) = \frac{12}{40} = 0{,}3
+$$
+
+**Pas 3. Aplico la versió simplificada de la regla del producte.**
+
+$$
+P(A\cap B) = P(A)\cdot P(B) = 0{,}3\cdot 0{,}3 = 0{,}09
+$$
+
+**Pas 4. L'anàleg amb copes.** Hi ha 10 copes a la baralla:
+
+$$
+P(\text{dues copes}) = \frac{10}{40}\cdot\frac{10}{40} = 0{,}25\cdot 0{,}25 = 0{,}0625
+$$
+
+**Comentari final.** Compara aquest resultat amb el que ocorreria **sense** reemplaçament: en aquest cas, si la primera carta va ser figura, queden 39 cartes i només 11 figures, i
+
+$$
+P(A\cap B) = \frac{12}{40}\cdot\frac{11}{39} = \frac{132}{1560} \approx 0{,}0846
+$$
+
+Dues paraules de l'enunciat («amb» o «sense») canvien la relació entre els successos i, amb ella, el resultat. I observa que sense devolució la probabilitat és **menor**: la primera carta «gasta» una de les favorables.
+
+::: {.callout-caution}
+## La dada que cal buscar en tot enunciat d'extraccions
+
+Abans d'escriure una sola fracció, localitza en el text la paraula que decideix tot: «amb devolució», «es torna», «es reintrodueix», «simultàniament», «successivament sense retornar», «es deixa fora». Si l'enunciat no ho diu explícitament i les boles s'extreuen «al mateix temps» o «de cop», la convenció és tractar-ho **sense devolució**, perquè una mateixa bola no pot sortir dues vegades.
+:::
+
+### Comprova la independència en una taula
+
+Reprenem la taula de l'hospital que construeix en l'arxiu anterior: 200 naixements, 105 nens dels quals 21 amb ulls blaus, i 38 nenes amb ulls blaus.
+
+| | Nens | Nenes | Total |
+|---|---|---|---|
+| **Ulls blaus** | 21 | 38 | 59 |
+| **Un altre color** | 84 | 57 | 141 |
+| **Total** | 105 | 95 | 200 |
+
+: Taula de contingència dels 200 naixements
+
+**Pregunta.** Són independents «ser nen» i «tenir ulls blaus»?
+
+**Pas 1. Calculo les dues probabilitats marginals.** Denominador: el gran total.
+
+$$
+P(\text{nen}) = \frac{105}{200} = 0{,}525, \qquad P(\text{blaves}) = \frac{59}{200} = 0{,}295
+$$
+
+**Pas 2. Multiplico.**
+
+$$
+P(\text{nen})\cdot P(\text{blaves}) = 0{,}525\cdot 0{,}295 \approx 0{,}155
+$$
+
+**Pas 3. Calculo la probabilitat de la intersecció.** És la cel·la de l'encreuament, dividida pel gran total:
+
+$$
+P(\text{nen}\cap\text{blaves}) = \frac{21}{200} = 0{,}105
+$$
+
+**Pas 4. Comparo.** Com $0{,}105 \neq 0{,}155$, els esdeveniments són **dependents**.
+
+**Pas 5. Ho confirmo per l'altra via**, la de les condicionades:
+
+$$
+P(\text{blaves}\mid\text{nen}) = \frac{21}{105} = 0{,}20
+\qquad\text{enfront de}\qquad
+P(\text{blaves}\mid\text{nena}) = \frac{38}{95} = 0{,}40
+$$
+
+El sexe del nounat **sí informa** sobre el color dels seus ulls en aquesta mostra: entre les nenes la proporció d'ulls blaus és el doble.
+
+**Comentari final.** Fixa't en la tercera comparació possible, la qual moltes vegades resulta més eloqüent en classe: $P(\text{blaves}) = 0{,}295$, mentre que $P(\text{blaves}\mid\text{nen}) = 0{,}20$. La informació ha **mogut** la probabilitat, i això és exactament el que significa dependència. Si els esdeveniments fossin independents, les tres xifres ($0{,}295$, $0{,}20$ i $0{,}40$) serien iguals.
+
+::: {.callout-note}
+## Com seria una taula de successos independents
+
+En una taula de contingència, la independència significa que **totes les files tenen la mateixa composició percentual** (i també totes les columnes). Per exemple, amb 200 naixements, 105 nens i 59 d'ulls blaus, la taula independent tindria a la cel·la de l'encreuament $200\cdot 0{,}525\cdot 0{,}295 \approx 31$ en lloc de 21. Aquesta comparació entre l'observat i el que hi hauria sota independència és, dit de pas, la idea central del contrast $\chi^2$ que s'estudia en cursos posteriors.
+:::
+
+### Applet · Comprova la independència en una taula {.unnumbered}
+
+Modifica els recomptes d'una taula de doble entrada i observa el veredicte. Cerca a mà una taula que surti independent: comprovaràs que no és tan fàcil, perquè la independència exacta és un cas molt particular.
+
+::: {#panel-test-independencia .applet-panel data-applet-est4="testIndependencia"}
+:::
+
+### Resum: la dependència és el reemplaçament
+
+Gairebé tots els enunciats de Batxillerat cauen en una d'aquestes quatre situacions. Val la pena aprendre's la taula, perquè permet decidir en cinc segons quina fórmula usar.
+
+| Situació | Relació | Fórmula que s'aplica |
+|---|---|---|
+| Extracció **amb** devolució | Independents | $P(A\cap B) = P(A)\cdot P(B)$ |
+| Extracció **sense** devolució | Dependents | $P(A\cap B) = P(A)\cdot P(B\mid A)$ |
+| Llançaments successius de donat o moneda | Independents | L'objecte no té memòria |
+| Dues característiques d'un mateix individu | Cal comprovar-ho | Compara $P(A\cap B)$ amb $P(A)\cdot P(B)$ |
+
+: Com identificar successos dependents i independents
+
+::: {.callout-important}
+## La fila més important és la quarta
+
+Les tres primeres files es resolen llegint l'enunciat. La quarta **no**: quan els dos successos són dues característiques de la mateixa persona (ser noia i usar tauleta, ser nen i tenir ulls blaus, anar a treballar i ser home), **no hi ha cap raó a priori** perquè siguin independents ni perquè siguin dependents. Cal fer la comprovació numèrica. Qui contesta «són independents perquè són coses diferents» està endevinant, no raonant.
+:::
+
+I un advertiment sobre les monedes i els daus, que enllaça amb la fal·làcia del jugador que ja vesteix al principi del tema: la independència dels llançaments successius no és una dada de l'enunciat, és una **propietat física** de l'objecte. Una moneda no porta comptabilitat del que ha sortit abans. En canvi, una urna sense devolució **sí** «recorda» el que s'ha tret, perquè li falten boles. Tota la diferència entre les dues situacions està en si l'experiment conserva memòria o no.
+
+### La confusió que cal erradicar: independent ≠ incompatible
+
+Aquest és el punt en el qual més alumnes perden punts en les proves, i ja l'hem anunciat diverses vegades al llarg del tema. Amb la fórmula davant es pot resoldre definitivament.
+
+$$
+\textbf{Independents:}\quad P(A\cap B) = P(A)\cdot P(B)
+$$
+
+$$
+\textbf{Incompatibles:}\quad A\cap B = \varnothing \implies P(A\cap B) = 0
+$$
+
+Són dues condicions **diferents**: una parla d'un producte, l'altra d'un conjunt buit. I ara, l'argument decisiu. Suposem que $A$ i $B$ són incompatibles amb $P(A)>0$ i $P(B)>0$. Llavors:
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)} = \frac{0}{P(A)} = 0 \neq P(B)
+$$
+
+És a dir: **si sé que ha ocorregut $A$, sé amb total certesa que $B$ no ha passat**. Això és la màxima dependència imaginable, just el contrari de la independència.
+
+::: {.callout-warning}
+## Frase per a la pissarra
+
+**Dos successos incompatibles (amb probabilitat no nul·la) són sempre dependents.** «Incompatible» significa *no poden ocórrer junts*; «independent» significa *no s'informen mútuament*. No només no són sinònims: són **gairebé antònims**.
+:::
+
+**Exercici de diagnòstic ràpid.** En llançar un dau, són independents $A = \{1,3,5\}$ (sortir senar) i $B = \{2,4,6\}$ (sortir parell)?
+
+$$
+P(A)\cdot P(B) = 0{,}5\cdot 0{,}5 = 0{,}25
+\qquad\text{però}\qquad
+P(A\cap B) = 0
+$$
+
+**No són independents**, encara que molts alumnes diran que sí «perquè són coses diferents». Pensall amb paraules: si et dic que ha sortit senar, sentin igual d'insegur sobre si ha sortit parell? Evidentment no: ho saps amb certesa absoluta. Això és dependència total.
+
+Convé també desfer la confusió en l'altre sentit, amb dos casos que aclareixen les quatre combinacions possibles:
+
+| Situació | Incompatibles? | Independents? |
+|---|---|---|
+| Surt de parell i surt senar amb un dau | Sí | No (dependència total) |
+| Cara en la moneda i 5 en el dau | No | Sí |
+| Ulls blaus i ser nen (taula de l'hospital) | No | No |
+| Successió impossible i qualsevol altre | Sí | Sí (cas degenerat) |
+
+: Les quatre combinacions d'incompatibilitat i independència
+
+::: {.callout-tip}
+## Com no tornar a equivocar-se
+
+Associa cada paraula al seu dibuix. **Incompatibles**: dos cercles de Venn **separats**, sense zona comuna. **Independents**: dos cercles que **sí** es tallen, i a més la zona comuna té exactament la mida que li toca per proporció. La incompatibilitat és una propietat dels **conjunts**; la independència és una propietat de les **probabilitats**. Es veuen en dibuixos diferents perquè parlen de coses diferents.
+:::
+
+### Applet · Independent no és incompatible {.unnumbered}
+
+Mou el solapament de dos successos i observa les dues etiquetes al mateix temps. Comprova que l'únic punt en el qual es pot ser incompatible i independent alhora és el cas degenerat en què un dels dos successos té probabilitat nul·la.
+
+::: {#panel-incompatible-vs-independiente .applet-panel data-applet-est4="incompatibleVsIndependiente"}
+:::
+
+## Pensament crític: l'asimetria del condicionament
+
+Aquesta secció prepara directament el teorema de Bayes i és, des del punt de vista de la formació intel·lectual, la més valuosa de tot el tema. No afegeix fórmules noves: ensenya a **no** deixar-se enganyar per les que ja teniu.
+
+### No és el mateix $P(A\mid B)$ i $P(B\mid A)$
+
+Tornem una vegada més a la taula de l'hospital:
+
+$$
+P(\text{nena}\mid\text{blaves}) = \frac{38}{59} \approx 0{,}644
+$$
+
+$$
+P(\text{blaves}\mid\text{nena}) = \frac{38}{95} = 0{,}40
+$$
+
+**Mateix numerador, diferent denominador, resultats molt diferents.** Invertir el condicionament no és una operació innocent: no és com canviar l'ordre d'una suma.
+
+Un exemple caricaturesc perquè no se t'oblidi mai. Pensa en els successos «ser jugador professional de bàsquet» i «tenir més de dos metres d'altura»:
+
+$$
+P(\text{tenir dos metres}\mid\text{ser professional}) \approx 1
+$$
+
+$$
+P(\text{ser professional}\mid\text{tenir dos metres}) \ll 1
+$$
+
+Gairebé tots els jugadors professionals d'elit són altíssims; gairebé cap persona altíssima és jugador professional. Les dues frases sonen semblants i descriuen situacions **completament diferents**. La raó és purament aritmètica: el numerador (les persones que compleixen les dues coses) és el mateix, però els denominadors són de grandàries abismalment diferents.
+
+::: {.callout-important}
+## D'on ve l'asimetria
+
+De la regla del producte llegida en les dues direccions:
+
+$$
+P(A\mid B) = P(B\mid A)\cdot\frac{P(A)}{P(B)}
+$$
+
+Les dues condicionades es diferencien pel factor $P(A)/P(B)$. Només coincideixen quan $P(A) = P(B)$. I aquesta expressió, que has obtingut sense cap esforç, **és el teorema de Bayes**. Ho estudiaran amb nom propi al final del tema, però ja el tens escrit davant.
+:::
+
+### Applet · L'asimetria del condicionament {.unnumbered}
+
+Trieu $P(B\mid A)$ i mou les probabilitats de partida. Veràs que $P(A\mid B)$ pot ser molt més gran o molt menor, i que el responsable és sempre el quocient $P(A)/P(B)$.
+
+::: {#panel-asimetria .applet-panel data-applet-est4="asimetria"}
+:::
+
+### La fal·làcia del fiscal
+
+Aquest error d'inversió té conseqüències greus en el món real. En un judici, la fiscalia pot afirmar, amb total correcció tècnica:
+
+> «La probabilitat que les proves coincideixin sent l'acusat innocent és d'1 entre un milió.»
+
+I el jurat entén:
+
+> «La probabilitat que l'acusat sigui innocent donades les proves és d'1 entre un milió.»
+
+Són quantitats **completament diferents**:
+
+$$
+P(\text{proves}\mid\text{innocent}) \neq P(\text{innocent}\mid\text{proves})
+$$
+
+La primera diu com de rares són les proves si la persona és innocent. La segona diu com de probable és la innocència una vegada vistes les proves. I per a passar de l'una a l'altra fa falta una dada que la frase del fiscal **no esmenta en cap moment**: la probabilitat prèvia d'innocència, és a dir, quanta gent podria haver comès el delicte abans de mirar les proves.
+
+::: {.callout-warning}
+## Per què la dada que falta ho canvia tot
+
+Imagina que la coincidència és d'1 entre un milió i que el sospitós s'ha buscat en una base de dades de 30 milions de persones. Llavors cal esperar unes 30 coincidències per pur atzar entre persones innocents. La prova «1 entre un milió» continua sent certa, però la probabilitat que **aquest** acusat sigui culpable, sense més indicis, està llunyíssims de ser aclaparadora. La xifra impressionant i la conclusió són dues coses diferents.
+:::
+
+Planteja això en classe i **deixa la pregunta oberta**: és el millor ganxo possible per als dos últims apartats del tema. Aquestes són tres preguntes per al debat, sense resposta tancada:
+
+1. Si una dada és correcta i la conclusió és falsa, de qui és l'error: de qui parla o de qui escolta? Canvia la teva resposta si qui parla sap com s'interpretarà la seva frase?
+2. Se t'ocorren titulars de premsa amb aquesta mateixa estructura? Pensa en frases del tipus «el 90% dels detinguts per aquest delicte complien tal característica» i pregúntate què s'està condicionant a què.
+3. Quina dada mínima demanaries tu, com a membre del jurat, abans d'acceptar la conclusió del fiscal?
+
+::: {.callout-tip}
+## La pista per a les tres preguntes
+
+En les tres, l'exercici consisteix en **escriure les dues condicionades amb símbols** abans d'opinar. Quan ho facis, veuràs que la frase de partida i la conclusió tenen la barra en llocs diferents. I la dada que falta sempre és el mateix: la probabilitat **prèvia** de l'esdeveniment que es vol concloure.
+:::
+
+### Applet · La fal·làcia del fiscal {.unnumbered}
+
+Ajusta la taxa de coincidència de la prova i la grandària de la població de possibles sospitosos, i observa com canvia la probabilitat de culpabilitat. El mateix «1 entre un milió» pot ser demolidor o gairebé irrellevant segons la segona dada.
+
+::: {#panel-fiscal .applet-panel data-applet-est4="fiscal"}
+:::
+
+### Altres dues preguntes per a debatre
+
+**Primera pregunta. La família amb dos fills.** Si sé que en una família amb dos fills **almenys un és nena**, quina és la probabilitat que els dos ho siguin?
+
+Abans de llegir la solució, respon de cap. Gairebé tothom diu $\tfrac{1}{2}$.
+
+Espai mostral, amb $N$ = niño i $\tilde{N}$ = niña, per ordre de naixement:
+
+$$
+E = \{ NN,\ N\tilde{N},\ \tilde{N}N,\ \tilde{N}\tilde{N} \}
+$$
+
+i els quatre casos són equiprobables. Condicionar a «almenys una nena» **reduïu l'univers** a tres casos:
+
+$$
+E' = \{ N\tilde{N},\ \tilde{N}N,\ \tilde{N}\tilde{N} \}
+$$
+
+D'aquests tres, només un compleix «les dues són nenes», després
+
+$$
+P(\text{dues nenes}\mid\text{almenys una nena}) = \frac{1}{3}
+$$
+
+i **no** $\tfrac{1}{2}$.
+
+::: {.callout-caution}
+## Per què falla la intuïció aquí
+
+Perquè la intuïció condiciona a «una filla concreta és nena» (per exemple, la major), i llavors sí que surt $\tfrac{1}{2}$: l'univers quedaria $\{\tilde{N}N,\ \tilde{N}\tilde{N}\}$. Però l'enunciat no assenyala a cap filla en particular: diu «almenys una». Són dos condicionaments diferents i donen respostes diferents. Disculti-ho en classe: el debat sol ser més útil que la fórmula.
+:::
+
+**Segona pregunta. La fal·làcia del jugador.** Han sortit cinc cares seguides. És més probable que ara surti creu?
+
+No: els llançaments són **independents** i la moneda no té memòria.
+
+$$
+P(\text{creu}\mid\text{cinc cares prèvies}) = P(\text{creu}) = 0{,}5
+$$
+
+Contrasta aquesta situació amb l'extracció **sense** devolució, on el passat **sí** informa: si d'una urna amb 5 vermelles i 5 blaus has tret ja cinc vermelles, la següent serà blava amb probabilitat 1. La diferència entre ambdues situacions és exactament la diferència entre independència i dependència, i és la raó per la qual aquest apartat importa.
+
+::: {.callout-note}
+## Una precisió honesta
+
+Tot l'anterior suposa que la moneda és equilibrada. Si no ho sabés per endavant, cinc cares seguides serien una **petita evidència** que la moneda està trucada cap a cara, i llavors convindria apostar per cara, no per creu. És just el contrari del que diu la fal·làcia. I aquesta forma de raonar (usar les dades observades per revisar el que creien sobre la moneda) és de nou Bayes apuntant el cap.
+:::
+
+### Errors freqüents
+
+| Error | Correcció |
+|---|---|
+| Escriu $P(A\mid B)$ quan es vol dir $P(B\mid A)$ | Preguntar-se sempre: quina és la dada que ja sé? Aquest va darrere de la barra |
+| Usa $P(A\cap B) = P(A)\cdot P(B)$ sense comprovar la independència | Només val si són independents; si no, usar $P(A)\cdot P(B\mid A)$ |
+| Divideix pel total general en condicionar | El denominador és el total de la fila o columna triada |
+| Dir «incompatibles, després independents» | Són conceptes oposats: incompatibles amb probabilitat no nul·la són sempre dependents |
+| Oblida que sense devolució canvien els denominadors | En la segona extracció hi ha un element menys |
+| Obtenir una condicionada més gran que 1 i no revisar | S'ha invertit la fracció: el numerador mai no supera el denominador |
+| Concloure independència «perquè són coses diferents» | La independència es comprova amb nombres, no amb el significat de les paraules |
+
+: Resum d'errors freqüents de la probabilitat condicionada
+
+## Activitats proposades amb solució
+
+Intenta cada activitat abans de desplegar la solució. En les que porten taula, **construïu-la tu primer**: la meitat de l'exercici consisteix en això.
+
+**1.** En un autobús viatgen 32 persones: 18 treballaran i, d'aquestes, 10 són homes. De les quals no treballaran, 5 són dones. Si es tria una persona a l'atzar i és home, calcula la probabilitat que vagi a treballar.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Completo la taula per diferències: $18-10=8$ dones que treballaran; $32-18=14$ persones que no treballaran; $14-5=9$ homes que no treballaran; $10+9=19$ homes; $8+5=13$ dones.
+
+| | Homes | Dones | Total |
+|---|---|---|---|
+| **Treballarà** | 10 | 8 | 18 |
+| **No treballarà** | 9 | 5 | 14 |
+| **Total** | 19 | 13 | 32 |
+
+: Taula de contingència de l'autobús
+
+«És home» és la dada que ja tinc, així que el meu món és la columna «Homes», amb total 19:
+
+$$
+P(\text{treballa}\mid\text{home}) = \frac{10}{19} \approx 0{,}526
+$$
+
+Compara amb $P(\text{treballa}) = \tfrac{18}{32} = 0{,}5625$: saber que és un home baix lleugerament la probabilitat, després els esdeveniments són dependents en aquesta mostra.
+:::
+
+**2.** Encuestades 30 persones sobre on passen les vacances: 17 prefereixen la platja, 8 la muntanya i 5 reparteixen les vacances entre tots dos llocs. Triada una a l'atzar, calcula la probabilitat que passi les vacances a la platja: a) sabent que també va a la muntanya; b) sabent que no les reparteix amb la muntanya.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) Condiciono a «muntanya», que són 8 persones; d'elles, 5 van també a la platja:
+
+$$
+P = \frac{5}{8} = 0{,}625
+$$
+
+b) Els que no van a la muntanya són $30-8=22$, i d'ells van a la platja $17-5=12$:
+
+$$
+P = \frac{12}{22} \approx 0{,}545
+$$
+
+Observa que l'apartat b) exigeix adonar-se que els 17 de la platja **inclouen** als 5 que reparteixen; si no ho veus, la resta $17-5$ no apareix.
+:::
+
+**3.** Es tria a l'atzar una bola pintada i numerada d'una caixa la composició de la qual és la següent:
+
+| | Vermell | Blau | Blanc | Total |
+|---|---|---|---|---|
+| **Numerada amb 1** | 3 | 4 | 1 | 8 |
+| **Numerada amb 2** | 3 | 2 | 3 | 8 |
+| **Total** | 6 | 6 | 4 | 16 |
+
+: Composició de la caixa de boles
+
+Calcula $P(1\mid\text{vermell})$, $P(2\mid\text{blau})$ i $P(2\mid\text{blanc})$. Comprova a més si «ser vermella» i «estar numerada amb 1» són independents.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Cada condicionada utilitza el total de la columna:
+
+$$
+P(1\mid\text{vermell}) = \frac{3}{6} = 0{,}5, \qquad
+P(2\mid\text{blau}) = \frac{2}{6} \approx 0{,}333, \qquad
+P(2\mid\text{blanc}) = \frac{3}{4} = 0{,}75
+$$
+
+Independència de «vermell» i «numerada amb 1»:
+
+$$
+P(\text{vermell})\cdot P(1) = \frac{6}{16}\cdot\frac{8}{16} = 0{,}1875
+\qquad\text{enfront de}\qquad
+P(\text{vermell}\cap 1) = \frac{3}{16} = 0{,}1875
+$$
+
+Coincideixen, després **sí són independents**. Comprova-ho també amb l'altra via: $P(1\mid\text{vermell}) = 0{,}5$ i $P(1) = \tfrac{8}{16} = 0{,}5$. Saber que la bola és vermella no informa res sobre el seu nombre. Fixa't en què amb «blau» o amb «blanc» no ocorreria el mateix: la independència és una propietat de **cada parella** d'esdeveniments, no de la taula sencera.
+:::
+
+**4.** En una urna hi ha 2 boles blanques i 2 blaves. Si la primera bola extreta no es torna, trobeu la probabilitat d'obtenir una bola blava i després una blanca.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Sense devolució, així que regla del producte en la seva forma general. Amb $A$ = «blau a la primera» i $B$ = «blanca a la segona»:
+
+$$
+P(A) = \frac{2}{4}, \qquad P(B\mid A) = \frac{2}{3}
+$$
+
+perquè després de treure una blava queden 3 boles, de les quals 2 són blanques.
+
+$$
+P(A\cap B) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12} = \frac{1}{3} \approx 0{,}333
+$$
+:::
+
+**5.** S'extreuen dues boles d'una urna amb 5 vermelles, 2 blaves i 3 blanques. Troba la probabilitat que la segona sigui vermella si la primera ho és i no s'ha retornat. I si es torna?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Sense devolució queden 9 boles i 4 vermelles:
+
+$$
+P(R_2\mid R_1) = \frac{4}{9} \approx 0{,}444
+$$
+
+Amb devolució l'urna torna a tenir 10 boles i 5 vermelles, i les extraccions són independents:
+
+$$
+P(R_2\mid R_1) = P(R_2) = \frac{5}{10} = 0{,}5
+$$
+
+La segona igualtat **és** la definició d'independència: la condició no ha canviat res.
+:::
+
+**6.** En un grup de 15 homes i 18 dones, 6 homes i 4 dones parlen dos idiomes estrangers. Triada una persona a l'atzar, calcula la probabilitat que sigui dona i no parli dos idiomes estrangers.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Hi ha $15+18=33$ persones. De les 18 dones, 4 parlen dos idiomes, així que $18-4=14$ no els parlen. Amb $A$ = «ser dona» i $\overline{B}$ = «no parlar dos idiomes»:
+
+$$
+P(A\cap\overline{B}) = \frac{18}{33}\cdot\frac{14}{18} = \frac{14}{33} \approx 0{,}424
+$$
+
+De nou el 18 es cancel·la i queda el recompte directe: 14 de 33.
+:::
+
+**7.** Demostra que si $A$ i $B$ són independents, també ho són $A$ i $\overline{B}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Descomposo $A$ a la part que està a $B$ i la que no:
+
+$$
+P(A\cap\overline{B}) = P(A) - P(A\cap B)
+$$
+
+Ús de la hipòtesi d'independència, $P(A\cap B) = P(A)\cdot P(B)$, i sac factor comú:
+
+$$
+P(A\cap\overline{B}) = P(A) - P(A)\cdot P(B) = P(A)\bigl(1 - P(B)\bigr) = P(A)\cdot P(\overline{B})
+$$
+
+que és exactament la condició d'independència de $A$ i $\overline{B}$. La independència es «hereta» en passar al contrari, un resultat gens evident i molt útil: repetint l'argument s'obté també la independència de $\overline{A}$ amb $B$ i de $\overline{A}$ amb $\overline{B}$.
+:::
+
+**8.** Sabent que $P(A) = 0{,}5$, $P(B) = 0{,}4$ i $P(A\cup B) = 0{,}7$, determina si $A$ i $B$ són independents.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+L'enunciat no dóna la intersecció, però la regla de la suma sí:
+
+$$
+P(A\cap B) = P(A) + P(B) - P(A\cup B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2
+$$
+
+I d'altra banda
+
+$$
+P(A)\cdot P(B) = 0{,}5\cdot 0{,}4 = 0{,}20
+$$
+
+Coincideixen: **són independents**. Aquest exercici és el model d'una pregunta clàssica d'examen: et donen tres probabilitats, la intersecció s'obté amb la regla de la suma i després s'aplica el criteri del producte. Aneu amb compte, perquè canviant un sol decimal el resultat s'inverteix: amb $P(A\cup B) = 0{,}72$ sortiria $P(A\cap B) = 0{,}18 \neq 0{,}20$ i serien dependents.
+:::
+
+## Repàs ràpid
+
+- **Independents**: $P(B\mid A) = P(B)$, o equivalentment $P(A\mid B) = P(A)$, o equivalentment $P(A\cap B) = P(A)\cdot P(B)$. Basta comprovar una de les tres; la tercera és la més còmoda.
+- **Dependents**: la informació mou la probabilitat, i cal usar la regla del producte completa, $P(A\cap B) = P(A)\cdot P(B\mid A)$.
+- Amb devolució, independents; sense devolució, dependents. Els llançaments de daus i monedes són independents perquè l'objecte **no té memòria**.
+- Quan els dos successos són dues característiques d'un mateix individu, la independència **cal comprovar numèricament**.
+- **Incompatible no és independent**: dos successos incompatibles amb probabilitat no nul·la són sempre dependents, perquè saber que ocorre un garanteix que l'altre no ocorre.
+- La independència s'hereta en passar al contrari.
+- $P(A\mid B)$ i $P(B\mid A)$ comparteixen numerador i es diferencien en el factor $P(A)/P(B)$. Confondre-les és la **falàcia del fiscal**, i per a invertir un condicionament cal conèixer la probabilitat prèvia.
+- Davant qualsevol enunciat: escriu els successos amb lletres, localitza què va darrere de la barra i decideix si hi ha o no independència **abans** de multiplicar.
+
+## Pont al teorema de la probabilitat total
+
+Ja disposem de l'eina que faltava. Amb la probabilitat condicionada i la regla del producte podem recórrer un arbre ponderat de dalt a baix amb total rigor:
+
+$$
+P(A\cap B) = P(A)\cdot P(B\mid A)
+$$
+
+Però fixi't en el que **encara no sabem fer** de manera sistemàtica. En l'exemple de les dues urnes triades amb una moneda sumàvem els camins favorables «a ull»: eren dos i es veien d'un cop d'ull. Quan les causes possibles siguin cinc fàbriques, tres màquines o quatre urnes, necessitarem una fórmula que organitzi aquesta suma. Aquesta fórmula és el **teorema de la probabilitat total**:
+
+$$
+P(B) = \sum_{i=1}^{n} P(A_i)\cdot P(B\mid A_i)
+$$
+
+i no és una altra cosa que «baixar per totes les branques de l'arbre i sumar». De fet ja l'has usat dues vegades en aquest tema sense cridar-la pel seu nom: en la classe de 22 estudiants, quan comprovasti que $P(B)$ era la mitjana ponderada de $P(B\mid A)$ i $P(B\mid\overline{A})$; i en les dues urnes, quan sumeix els dos camins que portaven a bola blanca.
+
+Després, a l'apartat del **teorema de Bayes**, invertirem el sentit de la fletxa. I aquí respondrem per fi a la pregunta que hem deixat oberta en la fal·làcia del fiscal: **conegut l'efecte, quina era la causa més probable?**

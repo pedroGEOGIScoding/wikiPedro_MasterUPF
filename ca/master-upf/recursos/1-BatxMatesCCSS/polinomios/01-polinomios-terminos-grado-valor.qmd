@@ -1,0 +1,397 @@
+---
+title: "Tema 2.1 Polinomis. Termes, grau i valor numèric"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Polinomis i fraccions algebraiques"
+filename: 01-polinomios-terminos-grado-valor
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "De l'expressió algebraica al polinomi, coeficients, grau, polinomi ordenat, complet i mònic, igualtat de polinomis, valor numèric i algorisme d'Horner, el conjunt Rx i models polinòmics de cost, àrea i ingressos, amb applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, monomis, grau, valor numèric]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## De l'expressió algebraica al polinomi
+
+Quan en una situació apareix una quantitat que no coneixes -o que pot prendre molts valors- la representes amb una lletra i segueixes calculant amb ella com si fos un nombre. Això és fer **àlgebra**: una expressió algebraica combina nombres i lletres mitjançant operacions.
+
+No totes les expressions algebraiques són igual de manejables:
+
+$$
+3x^2 - 5x + 2, \qquad \dfrac{x+1}{x-3}, \qquad \sqrt{x} + 1, \qquad 2^x, \qquad \dfrac{5}{x^2}
+$$
+
+Només la primera és un polinomi. Les altres quatre tenen la indeterminada en un lloc prohibit: en un denominador, dins d'una arrel o en l'exponent. La restricció no és un capritx: en limitar-se a sumes de potències d'exponent natural s'obté una família d'expressions amb la qual es pot sumar, restar i multiplicar sense sortir-se mai d'ella, i això les converteix en l'eina de càlcul més còmoda de l'àlgebra.
+
+::: {.callout-note}
+## Definició de monomi
+
+Un **monomi** a la indeterminada $x$ és una expressió de la forma
+$$
+a \cdot x^{n},
+$$
+on $a \in \mathbb{R}$ és el **coeficient** i $n$ és un nombre natural (inclòs el $0$) anomenat **grau** del monomi. La part $x^n$ és la **part literal**.
+
+Dos monomis són **semblants** quan tenen la mateixa part literal, és a dir, el mateix grau.
+:::
+
+Així, $-7x^3$ és un monomi de grau $3$ i coeficient $-7$; el nombre $5$ és un monòmi de grau $0$, perquè $5 = 5x^0$. En canvi $3x^{-2}$ i $4x^{1/2}$ no són monomis: els seus exponents no són naturals.
+
+::: {.callout-note}
+## Definició de polinomi
+
+Un **polinomi** en la indeterminada $x$ és una suma finita de monòmis no semblants:
+$$
+P(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_2 x^2 + a_1 x + a_0,
+$$
+amb $a_0, a_1, \ldots, a_n \in \mathbb{R}$.
+
+- Els nombres $a_k$ són els **coeficients**; $a_k$ acompanya $x^k$.
+- $a_0$ és el **terme independent**.
+- Si $a_n \neq 0$, el nombre $n$ és el **grau** del polinomi, s'escriu $\text{grau}(P) = n$, i $a_n$ és el **coeficient principal** o coeficient líder.
+:::
+
+La condició $a_n \neq 0$ és essencial: el grau el marca el terme de major exponent **que realment apareix**. Escriure $0x^7 + 3x^2 - 1$ no produeix un polinomi de grau 7, sinó el mateix polinomi de grau 2 de sempre.
+
+Segons el nombre de termes, els polinomis reben noms tradicionals: **monomi** (un), **binomi** (dos), **trinomio** (tres) i **quatrinomi** (quatre). A partir d'aquí es diu simplement «polinomi de cinc termes».
+
+**Exemple 1.** A $P(x) = 4x^6 - 2x^4 - 3x^2 - 2x + 1$ el grau és $6$, el coeficient principal és $4$ i el terme independent és $1$. Els coeficients de $x^5$ i de $x^3$ valen $0$: no estan escrits, però existeixen.
+
+::: {.callout-tip}
+## El coeficient que no veus també compta
+
+Un coeficient absent no és «res»: és un zero. Aquesta idea, que ara sembla trivial, serà decisiva en la divisió i en la regla de Ruffini, on oblidar un zero desplaça tots els càlculs i destrossa el resultat.
+:::
+
+## Ordena, redueix i completa
+
+Un mateix polinomi es pot escriure de moltes formes. Per comparar-los i operar amb ells convé fixar una escriptura estàndard.
+
+::: {.callout-note}
+## Polinomi ordenat, reduït i complet
+
+- Està **reduït** quan no queden monomis semblants sense agrupar.
+- **ordenat** quan els seus termes apareixen de major a menor grau (ordre decreixent; també s'usa el creixent).
+- És **complet** quan apareixen tots els graus des del $n$ fins al $0$; si cap falta, és **incomplet**.
+- És **mònic** quan el seu coeficient principal val $1$.
+:::
+
+**Exemple 2.** Ordena i redueix $Q(x) = 7x^3 - 2x^4 + 4x^5 + 4x^2 - 6x^3$.
+
+Primer s'agrupen els semblants: $7x^3 - 6x^3 = x^3$. Després s'ordena de major a menor grau:
+$$
+Q(x) = 4x^5 - 2x^4 + x^3 + 4x^2 .
+$$
+És un polinomi de grau $5$, coeficient principal $4$, incomplet (falta el grau $1$) i amb terme independent $0$.
+
+**Exemple 3.** El polinomi $R(x) = 1 - 7x^3 + 4x + 8x^4 + 6x^5$ ordenat s'escriu
+$$
+R(x) = 6x^5 + 8x^4 - 7x^3 + 4x + 1,
+$$
+de grau $5$ i incomplet, perquè mancada el terme de grau $2$. Si es vol completar, s'escriu aquest buit explícitament:
+$$
+R(x) = 6x^5 + 8x^4 - 7x^3 + 0x^2 + 4x + 1 .
+$$
+
+Un cas amb nom propi és el **binomi de primer grau** $ax - b$ amb $a \neq 0$. Igualar-lo a zero dóna l'equació $ax - b = 0$, la solució de la qual és $x = \dfrac{b}{a}$; i l'expressió $y = ax - b$ és l'equació d'una recta. Gairebé tot el que estudiaran en aquest tema són generalitzacions d'aquest cas elemental.
+
+### Applet · Anatomia d'un polinomi {.unnumbered}
+
+Escriu qualsevol expressió i observa com s'ordena, com es redueixen els termes semblants i quin paper juga cada peça. Fixa't especialment en què ocorre quan dos termes del mateix grau es cancel·len.
+
+::: {#panel-anatomiaPol .applet-panel data-applet-pol="anatomiaPol"}
+:::
+
+Proveu amb $7x^3 - 6x^3 + 2$ i comprova que el grau del resultat no és $3$, sinó $1$... o el que sortiu. L'escriptura inicial pot enganyar: el grau només es llegeix **després** de reduir.
+
+## Polinomis en diverses indeterminades
+
+Res obliga a usar una sola lletra. Un monomi en diverses indeterminades és un producte d'un nombre per potències d'exponent natural d'aquestes lletres, i el seu grau és la **suma** de tots els exponents.
+
+**Exemple 4.**
+
+- $5y^4 - 6x^2 + 11x$ té grau $4$ (pel terme $5y^4$); es diu que és de grau $4$ en $y$ i de grau $2$ en $x$.
+- $3x^2y^3 - 2 + 5y^2$ té grau $5$, perquè en $3x^2y^3$ els exponents sumen $2 + 3 = 5$.
+- $8x + 9y - 3z$ té grau $1$ en cadascuna dels seus tres indeterminades.
+
+::: {.callout-caution}
+## Cura amb el grau en diverses lletres
+
+El grau d'un monòmi amb diverses lletres **no** és el major exponent, sinó la suma de tots. El monomi $3x^2y^3$ és de grau $5$, no de grau $3$.
+:::
+
+En la resta del tema treballaràs gairebé sempre amb una sola indeterminada: és el cas que permet dividir, factoritzar i buscar arrels amb mètodes sistemàtics.
+
+## Igualtat de polinomis
+
+::: {.callout-note}
+## Criteri d'igualtat
+
+Dos polinomis $P(x)$ i $Q(x)$ són **iguals** si, una vegada ordenats i reduïts, tenen el mateix grau i **tots els seus coeficients del mateix grau coincideixen**:
+$$
+P(x) = Q(x) \iff a_k = b_k \quad \text{per a tot } k .
+$$
+:::
+
+Aquest criteri, tan senzill d'enunciar, és una eina de càlcul molt potent: converteix una igualtat d'expressions en un **sistema d'equacions** amb els coeficients.
+
+**Exemple 5.** Troba $a$ i $b$ perquè $(x + a)(x + 3) = x^2 + 7x + b$.
+
+Desenvolupant el primer membre: $x^2 + (a + 3)x + 3a$. Igualant coeficient a coeficient:
+$$
+\begin{cases} a + 3 = 7 \\ 3a = b \end{cases}
+\;\Longrightarrow\;
+a = 4, \quad b = 12 .
+$$
+
+::: {.callout-important}
+## Igualtat de polinomis no és el mateix que igualtat de valors en un punt
+
+Que $P(2) = Q(2)$ no significa que $P$ i $Q$ siguin iguals: $x^2$ i $2x$ coincideixen en $x = 2$ i són polinomis diferents. La igualtat de polinomis exigeix que **tots** els coeficients coincideixin, el que equival al fet que els valors coincideixin per a **tots** els nombres reals.
+:::
+
+### Applet · Igualtat de polinomis {.unnumbered}
+
+Introdueix dues expressions —poden portar parèntesi i productes— i compara els seus coeficients un a un.
+
+::: {#panel-igualdadPol .applet-panel data-applet-pol="igualdadPol"}
+:::
+
+Compara $x^2 - 1$ amb $(x-1)(x+1)$: són escriptures diferents del mateix polinomi. Ara compara $x^2$ amb $2x$ i localitza en quins graus fallen els coeficients, encara que a $x = 2$ ambdós valguin $4$.
+
+## El polinomi nul i els polinomis constants
+
+Dos casos límit mereixen atenció pròpia.
+
+- Un **polinomi constant** és de la forma $P(x) = c$ amb $c \neq 0$. El seu grau és $0$. Els polinomis de grau $0$ juntament amb el polinomi nul són exactament els nombres reals.
+- El **polinomi nul** és $0(x) = 0$: tots els seus coeficients són zero. No teniu cap grau (alguns textos us assignen el conveni $-\infty$, útil perquè les fórmules de grau continuïn funcionant).
+
+::: {.callout-warning}
+## El polinomi nul no té grau $0$
+
+$P(x) = 5$ té grau $0$; $P(x) = 0$ no té grau. La diferència importa: en la divisió de polinomis la resta pot ser el polinomi nul, i dir «grau $0$» en aquest cas portaria a conclusions falses.
+:::
+
+## El conjunt $\mathbb{R}[x]$
+
+S'anomena $\mathbb{R}[x]$ al conjunt de **tots** els polinomis amb coeficients reals en la indeterminada $x$, i $\mathbb{R}_n[x]$ al dels polinomis de grau menor o igual que $n$.
+
+$$
+\mathbb{R}_0[x] \subset \mathbb{R}_1[x] \subset \mathbb{R}_2[x] \subset \cdots \subset \mathbb{R}[x]
+$$
+
+Per què es diu que $\mathbb{R}[x]$ «s'assembla als nombres sencers»? Perquè comparteix amb $\mathbb{Z}$ exactament la mateixa estructura d'operacions:
+
+| Propietat | En el cas de $\mathbb{Z}$ | En el cas de $\mathbb{R}[x]$ |
+|---|---|---|
+| Suma i producte interns | sí | sí |
+| Element neutre de la suma | $0$ | $0(x)$ |
+| Oposat | $-a$ | $-P(x)$ |
+| Element neutre del producte | $1$ | $1$ |
+| Invers multiplicatiu | no (salvo $\pm 1$) | no (excepte constants) |
+| Divisió amb resta | sí | sí |
+| Descomposició en «prims» | factorització | factorització |
+
+La coincidència no és casual i s'aprofitarà al llarg del tema: la divisió sencera amb la seva resta, la divisibilitat, el màxim comú divisor i la descomposició en factors irreductibles es traslladen gairebé paraula per paraula de $\mathbb{Z}$ a $\mathbb{R}[x]$.
+
+::: {.callout-important}
+## Divideix un polinomi entre un altre no sol donar un polinomi
+
+$\dfrac{x^2 - 1}{x + 1} = x - 1$ sí que és un polinomi, però $\dfrac{1}{x}$ no ho és. Igual que $\mathbb{Z}$ s'amplia a $\mathbb{Q}$ per a poder dividir sempre, $\mathbb{R}[x]$ s'amplia al conjunt de les **fraccions algebraiques**, quocients de dos polinomis amb denominador no nul. Aquest serà la destinació final del tema.
+:::
+
+## Valor numèric
+
+::: {.callout-note}
+## Definició de valor numèric
+
+El **valor numèric** de $P(x)$ a $x = a$, escrit $P(a)$, és el nombre real que s'obté en substituir la indeterminada per $a$ i efectuar totes les operacions.
+:::
+
+Dit d'una altra manera, un polinomi defineix una **funció polinòmica** $P: \mathbb{R} \to \mathbb{R}$. Cada valor de $x$ produeix una alçada $P(x)$ en el gràfic.
+
+**Exemple 6.** Calcula el valor numèric de $P(x) = 3x^4 - \dfrac{1}{5}x^2 - 2$ a $x = 5$.
+$$
+P(5) = 3 \cdot 5^4 - \dfrac{1}{5}\cdot 5^2 - 2 = 3 \cdot 625 - \dfrac{25}{5} - 2 = 1875 - 5 - 2 = 1868 .
+$$
+
+**Exemple 7.** Calcula $Q(y) = 4y^3 - 3y + 7$ a $y = -1$.
+$$
+Q(-1) = 4 \cdot (-1)^3 - 3 \cdot (-1) + 7 = -4 + 3 + 7 = 6 .
+$$
+
+::: {.callout-caution}
+## L'error clàssic amb els negatius
+
+$-3^2$ i $(-3)^2$ no són el mateix: el primer val $-9$ i el segon $9$. En substituir un valor negatiu, escriviu **sempre** el parèntesi: a $x^2 - 5x$ amb $x = -3$ queda $(-3)^2 - 5\cdot(-3) = 9 + 15 = 24$.
+:::
+
+Dos valors numèrics apareixen tan sovint que convé tenir-los memoritzats:
+
+- $P(0) = a_0$, el terme independent.
+- $P(1) = a_n + a_{n-1} + \cdots + a_0$, la suma de tots els coeficients.
+
+## L'algorisme d'Horner
+
+Substituir directament obliga a calcular moltes potències. Hi ha un camí més econòmic basat en una reescriptura del polinomi.
+
+::: {.callout-note}
+## Factorització anidada
+
+Tot polinomi admet l'escriptura
+$$
+P(x) = \Bigl( \cdots \bigl( (a_n x + a_{n-1})\, x + a_{n-2} \bigr) x + \cdots \Bigr) x + a_0 .
+$$
+Basta treure factor comú $x$ repetidament començant pels termes de major grau.
+:::
+
+Per a $P(x) = 3x^4 - x^2 + 2x - 7$, amb coeficients $3,\, 0,\, -1,\, 2,\, -7$:
+$$
+P(x) = \bigl(((3x + 0)x - 1)x + 2\bigr)x - 7 .
+$$
+
+Avaluar aquesta expressió de dins cap a fora consisteix a repetir sempre el mateix: **multiplica per $a$ i suma el següent coeficient**. Aquest procediment és el **algoritme d'Horner**.
+
+::: {.callout-note}
+## Algorisme d'Horner
+
+Per a calcular $P(a)$ amb coeficients ordenats de major a menor grau (incloent-hi els zeros):
+
+1. Comença amb $b_n = a_n$.
+2. Repeteix $b_{k-1} = b_k \cdot a + a_{k-1}$ fins a exhaurir els coeficients.
+3. L'últim valor obtingut és $P(a)$.
+:::
+
+**Exemple 8.** Calcula $P(2)$ per a $P(x) = 3x^4 - x^2 + 2x - 7$ per Horner.
+
+Coeficients: $3,\ 0,\ -1,\ 2,\ -7$.
+
+$$
+\begin{aligned}
+b_4 &= 3, \\
+b_3 &= 3\cdot 2 + 0 = 6, \\
+b_2 &= 6\cdot 2 - 1 = 11, \\
+b_1 &= 11\cdot 2 + 2 = 24, \\
+b_0 &= 24\cdot 2 - 7 = 41 .
+\end{aligned}
+$$
+
+Després $P(2) = 41$. Comprovació directa: $3\cdot 16 - 4 + 4 - 7 = 48 - 7 = 41$.
+
+::: {.callout-tip}
+## Per què Horner és més eficient
+
+Substituir directament en un polinomi de grau $n$ requereix l'ordre de $\dfrac{n(n+1)}{2}$ multiplicacions si es calculen les potències una a una, o $2n$ si es reutilitzen. Horner necessita exactament $n$ multiplicacions i $n$ sumes, i és el mètode que empren les calculadores i els ordinadors. A més arrossega menys error d'arrodoniment, perquè encadena operacions petites en lloc de manejar potències enormes.
+:::
+
+::: {.callout-important}
+## Horner i Ruffini són el mateix càlcul
+
+Els nombres $b_n, b_{n-1}, \ldots, b_1$ que apareixen pel camí no són escombraries: són exactament els coeficients del quocient de dividir $P(x)$ entre $x - a$, i $b_0 = P(a)$ és la resta. És la **regla de Ruffini**, que veuràs més endavant. Un mateix càlcul respon a dues preguntes diferents.
+:::
+
+### Applet · Valor numèric: substitució directa i Horner {.unnumbered}
+
+Compara els dos camins sobre el mateix polinomi i el mateix valor: la substitució terme a terme i l'encadenat d'Horner.
+
+::: {#panel-valorHorner .applet-panel data-applet-pol="valorHorner"}
+:::
+
+Fixa't en el recompte d'operacions que mostra l'applet: com més gran és el grau, major és l'avantatge d'Horner. Comprova també que l'últim nombre de l'encadenat coincideix sempre amb el valor numèric.
+
+### Applet · El valor numèric en el gràfic {.unnumbered}
+
+El valor numèric té una lectura visual immediata: és l'alçada de la corba $y = P(x)$ sobre el punt $x = a$.
+
+::: {#panel-graficaValor .applet-panel data-applet-pol="graficaValor"}
+:::
+
+Mou el control lliscant i cerca els valors de $a$ on el punt marcat cau exactament sobre l'eix horitzontal. Aquests nombres, amb $P(a) = 0$, són les **arrels** del polinomi i protagonitzen l'apartat següent del tema.
+
+## Polinomis que modelen situacions
+
+Els polinomis s'usen per descriure situacions reals en les quals una quantitat depèn d'una altra de forma suau i previsible.
+
+**Exemple 9 (cost).** Un taller té un cost fix mensual de $1200$ euros i un cost variable de $18$ euros per unitat, amb un estalvi per volum de $0{,}05$ euros per unitat al quadrat. El cost total de fabricar $x$ unitats és
+$$
+C(x) = -0{,}05x^2 + 18x + 1200 .
+$$
+Per a $x = 0$ s'obté $C(0) = 1200$: el terme independent és el cost fix, el qual es paga encara que no es produeixi res. Aquest és el significat econòmic del valor numèric en zero.
+
+**Exemple 10 (ingressos i benefici).** Si cada unitat es ven a $40$ euros, l'ingrés és $I(x) = 40x$ i el benefici
+$$
+B(x) = I(x) - C(x) = 0{,}05x^2 + 22x - 1200 .
+$$
+Amb $x = 5$ el benefici és negatiu: s'embeni massa poc per cobrir el cost fix. Amb $x = 60$ ja és positiu. El valor de $x$ en el qual $B(x) = 0$ és el **llindar de rendibilitat**, i calcular-lo és resoldre una equació polinòmica.
+
+**Exemple 11 (geometria).** A una cartolina quadrada de costat $20$ cm se li retallen quadrats de costat $x$ a les cantonades i s'aixequen les vores per formar una caixa. El seu volum és
+$$
+V(x) = x\,(20 - 2x)^2 = 4x^3 - 80x^2 + 400x ,
+$$
+un polinomi de grau $3$ amb sentit sol per a $0 < x < 10$.
+
+::: {.callout-warning}
+## El model té un domini amb sentit
+
+Matemàticament $V(-3)$ es pot calcular, però un costat negatiu no significa res. Abans de donar per bo un valor numèric, pregúntate si el nombre que has substituït té sentit en la situació descrita. Els models polinòmics solen ser vàlids només en un interval.
+:::
+
+### Applet · Polinomios que modelen situacions {.unnumbered}
+
+Tria un model, fixa el valor de la variable i observa com l'applet desenvolupa el polinomi, calcula el seu valor numèric i l'interpreta.
+
+::: {#panel-modeloPol .applet-panel data-applet-pol="modeloPol"}
+:::
+
+Compara el valor del model de benefici a $x = 5$ i a $x = 20$: el signe canvia. Localitzar on ocorre aquest canvi és una de les raons per les quals interessa saber resoldre equacions polinòmiques.
+
+## Curiositats i pensament crític
+
+- La paraula **àlgebra** procedeix del títol del tractat *Hisab al-yabr wa-l-muqabala*, escrit cap a l'any 820 a la Casa de la Saviesa de Bagdad. *Al-Jabr* significa «recompondre» o «restaurar», i descriu l'operació de passar un terme a l'altre costat d'una igualtat.
+- De la llatinització del nom de l'autor, **al-Juarismi**, procedeix la paraula **algoritme**. Que avui dics «algoritme d'Horner» a un procediment de càlcul és un ressò directe d'aquell llibre.
+- Durant segles la incògnita no es va anomenar $x$. A la Itàlia del Renaixement se l'anomenava *cosa*, i als algebristes, *cosistes*. La notació moderna amb lletres finals de l'alfabet per a les incògnites es deu a **Descartes**, i l'ús sistemàtic de lletres per als coeficients, a **Viète**.
+- Un polinomi de grau $n$ queda completament determinat per $n+1$ valors numèrics seus. Per això dos punts determinen una recta i tres punts, una paràbola. Aquesta idea és la base de la interpolació amb la qual es reconstrueixen dades que falten en una sèrie estadística.
+- Que un model polinòmic ajust molt bé unes dades no garanteix que predigui bé el futur. Amb grau suficient es pot passar per **tots** els punts observats i així fallar estrepitosament fora de l'interval de dades. Un ajust perfecte és motiu de sospita, no de confiança.
+
+::: {.callout-tip}
+## Eina d'entrenament
+
+Per a practicar amb correcció automàtica, pistes graduades, resolució pas a pas, mode examen i repàs d'errors, usa el [Entrenador de factorització, m.c.d. i m.c.m.](../../factorizacion_mcd_mcm.html) i el [Entrenador de Fraccions Algebraiques](../../entrenador_fracciones_algebraicas.html).
+:::
+
+## Errors freqüents
+
+1. Considera el polinomi a una expressió amb la indeterminada en el denominador, dins d'una arrel o en l'exponent. $\dfrac{3}{x} + 2$, $\sqrt{x}$ i $2^x$ no són polinomis.
+2. Llegeix el grau abans de reduir. A $7x^3 - 7x^3 + 5x$ el grau és $1$, no $3$.
+3. Confondre el grau amb el nombre de termes: $x^{10} + 1$ té dos termes i grau $10$.
+4. Dir que el polinomi nul té grau $0$. No té grau; el que val $0$ és el grau de les constants no nul·les.
+5. Oblida els coeficients zero dels termes que falten en escriure la llista de coeficients. A $x^3 - 1$ la llista és $1,\ 0,\ 0,\ -1$.
+6. En diverses indeterminades, prendre com a grau el major exponent en lloc de la suma: $3x^2y^3$ té grau $5$.
+7. Substituir un valor negatiu sense parèntesi: a $x^2$ amb $x = -4$ cal escriure $(-4)^2 = 16$, no $-4^2 = -16$.
+8. Creure que dos polinomis que coincideixen en un punt són iguals. La igualtat exigeix que coincideixin **tots** els coeficients.
+9. A Horner, comença sumant en lloc d'arrossegar el coeficient principal, o canviar l'ordre dels coeficients. Han d'anar de major a menor grau i sense buits.
+10. Donar per vàlid un valor numèric que no té sentit en el context del model, com un nombre negatiu d'unitats produïdes.
+
+## Què has de saber fer
+
+- Distingir una expressió algebraica qualsevol d'un polinomi, i justificar per què una expressió donada no ho és.
+- Identificar en un polinomi els coeficients, el terme independent, el coeficient principal i el grau.
+- Ordenar i reduir un polinomi, i decidir si és complet, incomplet o mònic.
+- Escriure la llista de coeficients d'un polinomi incomplet sense oblidar els zeros.
+- Calcular el grau d'un monòmi i d'un polinomi en diverses indeterminades.
+- Decidir si dos polinomis són iguals comparant coeficients, i usar aquest criteri per trobar paràmetres desconeguts.
+- Distingir el polinomi nul dels polinomis constants i explicar per què el primer no té grau.
+- Explicar en quin sentit $\mathbb{R}[x]$ es comporta com a $\mathbb{Z}$ i per què cal ampliar-lo a les fraccions algebraiques.
+- Calcular valors numèrics per substitució directa, amb especial cura en els valors negatius i fraccionaris.
+- Aplicar l'algorisme d'Horner, justificar per què funciona a partir de la factorització anidada i explicar el seu avantatge en nombre d'operacions.
+- Interpretar el valor numèric com l'altura de la gràfica i reconèixer les arrels com els punts on aquesta altura és zero.
+- Construir i interpretar models polinòmics senzills de cost, ingrés, benefici, àrea i volum, discutint l'interval de valors amb sentit.
