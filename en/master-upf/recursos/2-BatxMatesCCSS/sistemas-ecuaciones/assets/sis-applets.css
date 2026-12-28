@@ -1,0 +1,156 @@
+/* =====================================================================
+   sis-applets.css · Tema de sistemas de ecuaciones · 2.º Bachillerato CCSS
+
+   Complementa ../assets/applets.css con las clases «mx-» que generan
+   sis-applets.js y sis-applets-extra.js. Mismo lenguaje visual que los
+   applets de matrices.
+   ===================================================================== */
+
+/* Armazón: título, instrucciones, controles y salida */
+.applet .mx-title {
+  margin: 0 0 .55rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1a3554;
+  line-height: 1.3;
+}
+.applet .mx-instr { margin: 0 0 .8rem; font-size: .95rem; line-height: 1.55; color: #33414f; }
+.applet .mx-instr b { color: #12385f; }
+
+.applet .mx-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem .9rem;
+  align-items: flex-end;
+  margin: 0 0 .7rem;
+}
+.applet .mx-field {
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+  flex: 1 1 13rem;
+  min-width: 9rem;
+  max-width: 100%;
+  font-size: .86rem;
+  font-weight: 600;
+  color: #33414f;
+}
+.applet .mx-field > span { line-height: 1.25; }
+.applet .mx-in {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .36rem .5rem;
+  font: inherit;
+  font-weight: 500;
+  font-size: .96rem;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #b6c2cf;
+  border-radius: 7px;
+}
+.applet textarea.mx-in,
+.applet input[type="text"].mx-in {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .94rem;
+}
+.applet .mx-in:focus {
+  outline: none;
+  border-color: #1a6fc4;
+  box-shadow: 0 0 0 3px rgba(26, 111, 196, .16);
+}
+.applet input[type="range"].mx-in { padding: 0; border: 0; accent-color: #1a6fc4; }
+.applet .mx-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #1a6fc4;
+}
+
+.applet .mx-out { font-size: .96rem; line-height: 1.62; color: #26313d; }
+.applet .mx-out > *:first-child { margin-top: 0; }
+.applet .mx-out > *:last-child { margin-bottom: 0; }
+
+/* Mensajes */
+.applet .mx-info { margin: .55rem 0; }
+.applet .mx-ok,
+.applet .mx-warn,
+.applet .mx-bad {
+  margin: .55rem 0;
+  padding: .5rem .7rem;
+  border-left: 4px solid;
+  border-radius: 0 7px 7px 0;
+}
+.applet .mx-ok   { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
+.applet .mx-warn { border-color: #e07b00; background: #fff8e1; color: #6b4300; }
+.applet .mx-bad  { border-color: #c0392b; background: #fdecee; color: #8d2018; font-weight: 600; }
+
+/* Botones */
+.applet .mx-btn {
+  margin: .25rem 0;
+  padding: .42rem .9rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1a6fc4;
+  border: 1px solid #1a6fc4;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.applet .mx-btn:hover { background: #12558f; border-color: #12558f; }
+.applet .mx-btn.mx-sec { color: #1a3554; background: #fff; border-color: #b8c9dd; }
+.applet .mx-btn.mx-sec:hover { background: #eaf2fb; }
+
+/* Disposición de matrices y sistemas */
+.applet .mx-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .8rem;
+  margin: .5rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.applet .mx-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .7rem 1.4rem;
+  margin: .6rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.applet .mx-sep { margin-top: .9rem; padding-top: .6rem; border-top: 1px dashed #cfd8dc; }
+
+/* Pasos de Gauss y Cramer */
+.applet .mx-steps { display: flex; flex-direction: column; gap: .45rem; margin: .6rem 0; }
+.applet .mx-step {
+  padding: .45rem .6rem;
+  background: #fbfcfe;
+  border: 1px solid #e3e9ef;
+  border-left: 3px solid #1a6fc4;
+  border-radius: 0 7px 7px 0;
+  overflow-x: auto;
+}
+.applet .mx-step-lab { display: block; margin-bottom: .2rem; font-size: .86rem; font-weight: 700; color: #475569; }
+
+/* Clasificación y fila destacada de las tablas */
+.applet .mx-badge {
+  display: inline-block;
+  margin-right: .3rem;
+  padding: .13rem .62rem;
+  font-size: .8rem;
+  font-weight: 700;
+  color: #0d47a1;
+  background: #e3f2fd;
+  border: 1px solid #a3c9ee;
+  border-radius: 999px;
+}
+.applet .ap-tbl tr.mx-pivot > td { background: #fff7e6; color: #7a4b00; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .applet .mx-field { flex: 1 1 100%; }
+}
+@media print {
+  .applet .mx-inputs, .applet .mx-btn { display: none; }
+}
