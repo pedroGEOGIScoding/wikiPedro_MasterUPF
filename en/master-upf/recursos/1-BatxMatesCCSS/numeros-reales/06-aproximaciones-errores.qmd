@@ -1,0 +1,287 @@
+---
+title: "Topic 1.6 Approximations and errors"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Real numbers"
+filename: 06-aproximaciones-errores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Approximation by rounding and truncation, significant figures, absolute error and relative error in percentage, rounding to significant figures and criteria to decide the appropriate accuracy, with comparative examples of economy and measure."
+categories: [real numbers, 1 Batx, CCSS Mathematics, Approximate, errors, significant figures]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Why you almost never work with the exact value
+
+Real numbers have, in general, infinite decimal places. In real life, not all of them can be used:
+
+- If you want to buy a third of a meter of tape, do not ask the clerk $0{,}333\ldots$ meters: you ask him $33$ or $34$ centimeters.
+- A folio A4 measures $29{,}7$ cm with a ruler that reaches the millimeter. If you divide it into $8$ parts, the calculator says $3{,}7125$ cm, but your rule does not distinguish that precision: reasonable is $3{,}7$ cm.
+- In an exam of $9$ equal questions you have $5$ good. The note is $10 \cdot 5 : 9 = 5{,}5555\ldots$; to write down all those decimals would be to pretend that one can distinguish a part among ten billion of the exam. The sensible thing is $5{,}6$.
+
+::: {.callout-important}
+## Key idea
+
+Approaching is not “cheating” or “being less careful”: it’s ** telling the truth about what you really know**. Writing more numbers than the data allows is one way to lie with numbers.
+:::
+
+One **approximation** of a real number $x$ is another number $\tilde{x}$, with few figures, which is used instead. To approximate **by default** means to stay below the actual value, and ** by excess**, to stay above.
+
+## Approach by truncation
+
+::: {.callout-note}
+## Truncation
+
+Truncate a number to $d$ decimals consists of **remove** all figures from the decimal $d$th, without modifying those that are preserved.
+:::
+
+Examples with $\pi = 3{,}14159265\ldots$
+
+$$
+\pi \approx 3{,}1 \ (\text{1 decimal place}), \qquad
+\pi \approx 3{,}14 \ (\text{2 decimal places}), \qquad
+\pi \approx 3{,}1415 \ (\text{4 decimals}).
+$$
+
+In positive numbers, truncation is always an approximation **by default**: the value obtained never exceeds the exact value. It is what makes, for example, a dispenser that only charges whole cents, or an accountant that only counts complete units.
+
+## Rounding approach
+
+::: {.callout-note}
+## Rounding rule
+
+To round to $d$ decimals:
+
+1. Locate the **rounding figure**, which occupies the decimal place $d$-that's it.
+2. See **only the following figure **.
+3. If that figure is less than $5$, the rounding figure stays the same.
+4. If it is $5$ or greater, one unit is added to the rounding figure.
+5. All subsequent figures are deleted.
+:::
+
+**Example solved 1.** Round $\pi = 3{,}1415926535\ldots$ to ten thousandths. The ten thousandth figure is $5$ and the following is $9 \geq 5$, so one unit is added: $\pi \approx 3{,}1416$. It proves that, indeed, $\pi$ it is closer to $3{,}1416$ that of $3{,}1415$.
+
+**Solved example 2.** Round $\sqrt{2} = 1{,}41421356\ldots$ to hundredths. The number of hundredths is $1$ and the following is $4 < 5$, then it is left the same: $\sqrt{2} \approx 1{,}41$.
+
+**Resolved example 3.** Round $5{,}995$ to hundredths. Adding a unit to the last figure results in a drag: $5{,}995 \approx 6{,}00$. **The two zeros must be written**, because they indicate how far it has been rounded.
+
+**Resolved example 4.** Round $7\,555\,555$ to the thousands: $7\,556\,000$. You have to complete with zeros on the right, because the number is still the same size.
+
+**Resolved example 5.** Round $8{,}94999$ to the tenths. It looks **single** the $4$, not the whole queue: $8{,}9$.
+
+::: {.callout-warning}
+## Frequent error
+
+Round ‘in chain’: $8{,}94999 \to 8{,}9500 \to 8{,}95 \to 9{,}0$. It's wrong. The rule looks **a single figure**, the one immediately following the rounding one. Rounding in stages inflates the result.
+:::
+
+::: {.callout-tip}
+## Two practical criteria
+
+- If the result of a problem is euros, it is rounded ** always in cents**.
+- If you want to give a result with $2$ decimals, work with $3$ or $4$ in the intermediate steps and round ** only at the end**. With $A = 9{,}65$, $B = 6{,}98$ and $C = 4{,}99$, calculate $(A \cdot B) \cdot C^{2}$ by rounding down the path gives $1\,677{,}26$, while the correct result, by rounding only at the end, is $1\,677{,}20$.
+:::
+
+### Applet · Rounding and truncation {.unnumbered}
+
+::: {#panel-aproxima .applet-panel data-applet-re="aproxima"}
+:::
+
+## Significant figures
+
+::: {.callout-note}
+## Significant figures
+
+These are the “valued” numbers that are used to express an approximate number: those that provide information about the measured quantity, not those that only place the comma.
+:::
+
+Rules for counting them:
+
+1. Every figure ** other than zero** is significant: $7{,}42$ has $3$ and $89{,}053$ has $5$.
+2. ** Intermediate zeros** are significant: $2\,004$ it has $4$ significant figures and $7\,000{,}03$ it has $6$.
+3. The **zeros on the left** are never significant, they just place the comma: $0{,}0002$ it has $1$ significant figure.
+4. **Final zeros behind the comma are,** because they report measurement accuracy:$65{,}00$ it has $4$ significant figures, and writing it thus states that it has been measured down to hundredths.
+
+::: {.callout-warning}
+## The ambiguous case of integers ending in zeros
+
+In $30\,000$ it is not known how many figures are significant: they could be $1$, $2$, $3$, $4$ or $5$, depending on in which order it was approximated. Scientific notation undoes the ambiguity:
+
+$$
+3 \cdot 10^{4} \ (1\ \text{figure}), \quad
+3{,}0 \cdot 10^{4} \ (2), \quad
+3{,}00 \cdot 10^{4} \ (3), \quad
+3{,}0000 \cdot 10^{4} \ (5).
+$$
+:::
+
+::: {.callout-important}
+## Key idea
+
+The accuracy of an approximation is better measured by the number of ** significant figures** than by the number of decimals.$0{,}0002$ It has four decimal places and only one significant figure: it is known with very little precision.
+:::
+
+### Rounding to a given number of significant figures
+
+It is the same as in decimal rounding, but counting significant figures from the first non-zero.
+
+**Resolved Example 6.** Rounds $3{,}7182$ to $1$, $2$, $3$ and $4$ significant figures:
+
+$$
+4 ; \qquad 3{,}7 ; \qquad 3{,}72 ; \qquad 3{,}718 .
+$$
+
+**Solved example 7.** Round $42{,}27$ to $3$ significant figures: $42{,}3$. And a $2$: $42$.
+
+**Resolved example 8.** Round $\dfrac{1}{9} = 0{,}1111\ldots$ to $3$ significant figures: $0{,}111$. The zeros on the left don’t count.
+
+**Resolved example 9.** It rounds up $2\,785\,400$ (number of unemployed persons) to $2$ significant figures: $2{,}8 \cdot 10^{6}$, i.e. ‘about $2{,}8$ million’. This is how these figures are communicated in the press, and this is how their accuracy should be interpreted.
+
+### Applet · Significant figures {.unnumbered}
+
+::: {#panel-cifrasSignificativas .applet-panel data-applet-re="cifrasSignificativas"}
+:::
+
+## Absolute error
+
+::: {.callout-note}
+## Absolute error
+
+If $x$ is the exact value and $\tilde{x}$ his approach, the **absolute error** is
+
+$$
+E_a = |x - \tilde{x}| .
+$$
+
+It is measured in the same units as the number and represents the **distance** between the two values on the real line.
+:::
+
+**Example solved 10.** If it approaches $\pi \approx 3{,}1416$, the absolute error is
+
+$$
+E_a = |\pi - 3{,}1416| = |3{,}14159265\ldots - 3{,}1416| \approx 0{,}0000073 ,
+$$
+
+about seven millionths.
+
+**Resolved Example 11.** If it approaches $\sqrt{3} \approx 1{,}73$, such as $\sqrt{3} = 1{,}7320508\ldots$,
+
+$$
+E_a = |1{,}7320508\ldots - 1{,}73| \approx 0{,}0021 .
+$$
+
+::: {.callout-warning}
+## Careful
+
+If you don’t know the exact value  and to an actual extent you never do  ** you can’t calculate the absolute error**. You can only limit it, that is, ensure that it does not exceed a certain amount. That is what the next paragraph is all about.
+:::
+
+## Relative error
+
+The absolute error is not enough to judge the quality of an approximation: to be wrong in $1$ meter when measuring a football field is serious, and to be wrong in $1$ meter when measuring the distance between Madrid and Barcelona is irrelevant.
+
+::: {.callout-note}
+## Relative error
+
+$$
+E_r = \frac{E_a}{|x|} = \frac{|x - \tilde{x}|}{|x|} ,
+$$
+
+which is usually expressed as a percentage multiplying by $100$. It has no units, so it allows you to compare approximations of completely different magnitudes. If the exact value is not known, it is substituted by the approximate: the difference is negligible.
+:::
+
+**Solved example 12.** With $\sqrt{3} \approx 1{,}73$ and $E_a \approx 0{,}0021$:
+
+$$
+E_r = \frac{0{,}0021}{1{,}7320508\ldots} \approx 0{,}0012 \longrightarrow 0{,}12\,\% .
+$$
+
+**Resolved Example 13 (comparison).** There are two approaches: $A = 7{,}4$ with $E_a \leq 0{,}05$ and $B = 970$ with $E_a \leq 5$. The absolute error of $B$ is a hundred times greater, but:
+
+$$
+A: \ E_r \leq \frac{0{,}05}{7{,}4} \approx 0{,}0068 \longrightarrow 0{,}68\,\% ,
+\qquad
+B: \ E_r \leq \frac{5}{970} \approx 0{,}0052 \longrightarrow 0{,}52\,\% .
+$$
+
+Proportionally, the approximation **it is better to $B$**.
+
+**Resolved Example 14 (social data).** The number of inhabitants of a country is $47\,615\,034$ and is published rounded as $47\,600\,000$:
+
+$$
+E_a = 15\,034 , \qquad
+E_r = \frac{15\,034}{47\,615\,034} \approx 0{,}000316 \longrightarrow 0{,}032\,\% .
+$$
+
+An absolute error of fifteen thousand people sounds enormous, but it is a relative error of three hundredths of one percent: the approximation is perfectly reasonable to talk about population.
+
+::: {.callout-tip}
+## Precision criterion
+
+A relative error below $1\,\%$ is often considered acceptable in school measures and socio-economic data. For financial calculations with money much more is required: rounding is done in the penny, and the law obliges to specify the criterion.
+:::
+
+### Applet · Absolute error and relative error {.unnumbered}
+
+::: {#panel-errores .applet-panel data-applet-re="errores"}
+:::
+
+## Comparison of approximations: a summary table
+
+For $x = \pi$, with different criteria:
+
+| Approximation | Method | Significant figures | Absolute error | Relative error |
+|---|---|---|---|---|
+| $3$ | rounding to units | 1 | $0{,}1416$ | $4{,}507\,\%$ |
+| $3{,}1$ | truncation to 1 decimal | 2 | $0{,}0416$ | $1{,}324\,\%$ |
+| $3{,}14$ | rounding to 2 decimal places | 3 | $0{,}0016$ | $0{,}051\,\%$ |
+| $3{,}1416$ | rounding to 4 decimal places | 5 | $0{,}0000073$ | $0{,}00023\,\%$ |
+| $\dfrac{22}{7}$ | classical fraction | — | $0{,}00126$ | $0{,}040\,\%$ |
+
+Look at two things. First: ** each significant figure further divides the error roughly by ten**. Second: the fraction $\tfrac{22}{7}$, known since antiquity, is better than $3{,}14$ with only two figures in play; rational approximations can be surprisingly efficient.
+
+::: {.callout-caution}
+## Critical thinking
+
+When a headline says “unemployment falls by 4,300 people”, it is worth asking about the accuracy of the data. If the survey that produces it has a margin of error of tens of thousands of people, that variation is ** below the error** and means nothing. Comparing a difference with the error level of the data is the first critical reflex to any statistic.
+:::
+
+::: {.callout-tip}
+## Training tool
+
+To practice this section with automatic correction, graded clues, step-by-step resolution, exam mode y review of failures, use the [ Scientific Notation Calculator](../../calculadora_notacion_cientifica.html).
+:::
+
+## Frequent errors
+
+1. Rounding by looking at more than one figure or rounding by stages: $8{,}94999$ is rounded to $8{,}9$, not to $9{,}0$.
+2. Confusing rounding with truncate: truncate $3{,}19$ to a decimal gives $3{,}1$; rounding gives $3{,}2$.
+3. Do not write the final zeros that indicate accuracy: if rounding is $6{,}00$, write $6$ loses information.
+4. Counting the left zeros as significant: $0{,}0002$ has a single significant figure.
+5. Note that $65$ and $65{,}00$ do not express the same accuracy.
+6. Give the absolute error with negative sign: the absolute error is an absolute value, always $\geq 0$.
+7. Calculate the relative error by dividing by the approximation when the exact value is known (although in practice the difference is minimal, the definition divides by the exact value).
+8. Express the relative error as a percentage without multiplying by $100$: $0{,}0012$ is $0{,}12\,\%$, not $0{,}0012\,\%$.
+9. Round up the intermediate steps and drag the error to the final result.
+10. Copy all the figures from the calculator into the answer: if the data has three significant figures, the result cannot have nine.
+
+## What you should know how to do
+
+- Approximate a number by truncation and rounding to the number of decimal places ordered, applying the rule correctly.
+- Distinguish approximations by default and by excess.
+- Count the significant figures of a written number and explain the role of each zero.
+- Round to a given number of significant figures and express the result in scientific notation.
+- Solve the ambiguity of integers ending in zeros using scientific notation.
+- Calculate the absolute error and the relative error of an approximation, and express the relative in percentage.
+- Compare two different magnitude approximations and decide which is proportionally better.
+- Choose the correct precision for the situation: cents in money, millimeters with a millimetre rule, significant figures consistent with the data.
+- Critically interpret published statistical data, assessing whether a difference is above or below the error of the data.

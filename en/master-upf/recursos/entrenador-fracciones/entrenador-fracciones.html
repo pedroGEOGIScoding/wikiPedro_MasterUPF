@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic Fractions Trainer · 1st Baccalaureate</title>
+<style>
+:root{--navy:#1b2a4a;--blue:#2f6fed;--orange:#a84a12;--green:#1f7a38;--red:#e0483e;--purple:#6c4fd6;--teal:#0e8f83;--bg:#f4f6fb;--card:#fff;}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+body{margin:0;background:var(--bg);color:var(--navy);}
+header{background:var(--navy);color:#fff;padding:18px;text-align:center;}
+header h1{margin:0;font-size:1.3rem;}
+header p{margin:4px 0 0;font-size:.8rem;opacity:.85;}
+.container{max-width:900px;margin:20px auto;padding:0 16px;}
+.mode-bar{display:flex;justify-content:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.mode-btn{padding:8px 16px;border:2px solid var(--blue);border-radius:20px;background:#fff;color:var(--blue);cursor:pointer;font-weight:600;font-size:.85rem;}
+.mode-btn.active{background:var(--blue);color:#fff;}
+.mode-btn.repaso{border-color:var(--purple);color:var(--purple);}
+.mode-btn.repaso.active{background:var(--purple);color:#fff;}
+.mode-btn.imprimir{border-color:#0f766e;color:#0f766e;}
+.mode-btn.imprimir:hover{background:#0f766e;color:#fff;}
+.level-bar{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;}
+.level-label{font-size:.78rem;color:#667;font-weight:600;margin-right:2px;}
+.lvl{padding:6px 14px;border-radius:16px;border:2px solid #ccd6ec;background:#fff;cursor:pointer;font-weight:700;font-size:.78rem;color:#667;}
+.lvl[data-l="facil"].active{background:var(--green);border-color:var(--green);color:#fff;}
+.lvl[data-l="medio"].active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.lvl[data-l="dificil"].active{background:var(--red);border-color:var(--red);color:#fff;}
+.lvl[data-l="todos"].active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;justify-content:center;}
+.tab{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:24px;background:#fff;color:var(--navy);cursor:pointer;font-size:.9rem;font-weight:600;border:2px solid var(--blue);}
+.tab.active{background:var(--blue);color:#fff;}
+.badge{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:12px;}
+.badge-facil{background:#e3f6e8;color:var(--green);}
+.badge-medio{background:#fdeee0;color:var(--orange);}
+.badge-dificil{background:#fbe4e2;color:var(--red);}
+.badge-reto{background:#e6e0fa;color:var(--purple);}
+.tab.active .badge-facil{background:#fff;color:var(--green);}
+.tab.active .badge-medio{background:#fff;color:var(--orange);}
+.tab.active .badge-dificil{background:#fff;color:var(--red);}
+.tab.active .badge-reto{background:#fff;color:var(--purple);}
+.card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:18px;}
+.info-box{background:#eef2fb;border-radius:10px;padding:12px 16px;font-size:.82rem;color:#3a4a6b;margin-bottom:16px;line-height:1.7;}
+.info-box summary{cursor:pointer;font-weight:700;color:var(--navy);}
+.exam-progress{display:none;text-align:center;font-weight:700;color:var(--purple);font-size:.9rem;margin-bottom:6px;}
+.stats{display:flex;justify-content:space-between;font-size:.82rem;color:#555;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.stats b{color:var(--navy);}
+.timer{font-weight:700;color:var(--orange);}
+.qtag{text-align:center;font-size:.72rem;color:#5b6478;letter-spacing:.04em;text-transform:uppercase;font-weight:700;margin-bottom:2px;}
+.instructions{text-align:center;font-size:.82rem;color:#666;margin-bottom:10px;background:#eef2fb;border-radius:8px;padding:8px 12px;}
+.ejemplo-toggle{display:block;margin:0 auto 12px;background:#fff;border:2px dashed var(--teal);color:var(--teal);}
+.question{font-size:1.3rem;text-align:center;margin:20px 0;font-weight:600;color:var(--navy);line-height:1.7;}
+.question .op{font-size:1rem;color:#777;font-weight:500;display:block;margin-bottom:10px;}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 6px;}
+.frac .num{display:block;padding:0 6px 3px;border-bottom:2px solid var(--navy);}
+.frac .den{display:block;padding:3px 6px 0;}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;}
+.answer-row input[type=text]{padding:10px 14px;border:2px solid #ccd6ec;border-radius:8px;font-size:1rem;width:230px;text-align:center;}
+.answer-row input[type=text]:focus{outline:none;border-color:var(--blue);}
+.syntax-hint{text-align:center;font-size:.72rem;color:#5b6478;margin-bottom:10px;}
+.btn-row{display:flex;gap:10px;justify-content:center;margin-bottom:6px;flex-wrap:wrap;}
+button{padding:9px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.85rem;}
+.btn-check{background:var(--blue);color:#fff;}
+.btn-hint{background:var(--orange);color:#fff;}
+.btn-solucion{background:var(--purple);color:#fff;}
+.btn-teoria{background:var(--teal);color:#fff;}
+.btn-next{background:var(--navy);color:#fff;}
+button:disabled{background:#ccc!important;color:#888!important;cursor:not-allowed;}
+.feedback{text-align:center;font-size:.92rem;margin-top:10px;min-height:20px;font-weight:600;}
+.hint-box,.solucion-box,.teoria-box,.ejemplo-box{background:#fff6ea;border-left:4px solid var(--orange);padding:14px 16px;border-radius:8px;margin-top:14px;font-size:.9rem;display:none;white-space:pre-line;line-height:1.75;}
+.solucion-box{background:#f1ecff;border-left:4px solid var(--purple);}
+.teoria-box{background:#e7f6f4;border-left:4px solid var(--teal);}
+.ejemplo-box{background:#eaf3ff;border-left:4px solid var(--blue);white-space:normal;}
+.ejemplo-box b.step{color:var(--blue);}
+.solucion-box .final{font-weight:700;color:var(--purple);margin-top:8px;display:block;}
+.ref-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px;}
+.ref-table th,.ref-table td{border:1px solid #dde3f0;padding:7px;text-align:left;}
+.ref-table th{background:var(--navy);color:#fff;}
+.section-title{font-size:1rem;color:var(--navy);margin-top:0;border-bottom:2px solid var(--orange);padding-bottom:6px;}
+.error-log table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem;}
+.error-log th,.error-log td{border:1px solid #dde3f0;padding:6px;text-align:center;}
+.error-log th{background:#e4e9f7;}
+.pct-bar{background:#e8ecf5;border-radius:6px;height:8px;overflow:hidden;margin-top:3px;}
+.pct-bar div{height:100%;border-radius:6px;}
+.export-btn{background:var(--green);color:#fff;margin-top:10px;}
+.reset-btn{background:var(--red);color:#fff;margin-top:10px;margin-left:8px;}
+footer{text-align:center;font-size:.7rem;color:#888;padding:16px;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:14px;}
+.exam-modal{background:#fff;border-radius:14px;padding:24px 28px;max-width:640px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.3);max-height:88vh;overflow-y:auto;}
+.exam-grade{font-size:2.2rem;font-weight:800;text-align:center;margin:8px 0;}
+.exam-grade.aprobado{color:var(--green);}
+.exam-grade.suspenso{color:var(--red);}
+.exam-modal table{width:100%;border-collapse:collapse;font-size:.78rem;margin:12px 0;}
+.exam-modal th,.exam-modal td{border:1px solid #dde3f0;padding:5px 6px;text-align:center;}
+.exam-modal th{background:#e4e9f7;}
+/* ---------- examen imprimible ---------- */
+.print-modal{background:#fff;border-radius:14px;padding:22px 26px;max-width:460px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,.3);}
+.popt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:.9rem;color:var(--navy);}
+.popt select,.popt input[type=text]{padding:7px 10px;border:1.5px solid #ccd6ec;border-radius:8px;font-size:.9rem;font-family:inherit;min-width:190px;}
+.popt.check{justify-content:flex-start;gap:8px;}
+.popt.check label{font-weight:500;}
+#printWrap{display:none;position:fixed;inset:0;background:#e9edf6;overflow:auto;z-index:200;padding:0 0 60px;}
+#printWrap.show{display:block;}
+.print-toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;font-weight:600;font-size:.9rem;flex-wrap:wrap;gap:8px;}
+.print-toolbar button{background:var(--green);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;margin-left:8px;font-family:inherit;font-size:.85rem;}
+.print-toolbar button.sec{background:#37507a;}
+.sheet{background:#fff;max-width:820px;margin:22px auto;padding:38px 44px;box-shadow:0 6px 22px rgba(0,0,0,.12);color:#16233d;}
+.sheet h2{font-size:1.25rem;margin:0 0 2px;text-align:center;}
+.sheet .sub{text-align:center;font-size:.82rem;color:#5b6a86;margin-bottom:14px;}
+.sheet .idline{display:flex;gap:18px;font-size:.85rem;border:1px solid #b9c4d8;border-radius:8px;padding:10px 12px;margin-bottom:12px;}
+.sheet .idline span{flex:1;border-bottom:1px solid #8794ad;padding-bottom:2px;}
+.sheet .instr{font-size:.78rem;color:#5b6a86;border-left:3px solid var(--blue);padding:6px 10px;margin-bottom:18px;background:#f6f9ff;}
+.pq{margin-bottom:6px;page-break-inside:avoid;break-inside:avoid;}
+.pq-head{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;line-height:2;}
+.pq-num{font-weight:700;color:var(--blue);min-width:26px;}
+.pq-pts{margin-left:auto;font-size:.72rem;color:#5b6478;white-space:nowrap;}
+.pq-hint{font-size:.75rem;color:#8a6d1f;background:#fff8e6;border-radius:6px;padding:3px 8px;margin:2px 0 0 36px;display:inline-block;}
+.pq-space{border:1px dashed #c3ccdd;border-radius:6px;margin:6px 0 14px 36px;}
+.sol-item{font-size:.86rem;line-height:1.95;padding:7px 0;border-bottom:1px solid #e6ebf5;page-break-inside:avoid;break-inside:avoid;}
+.sol-item .ans{color:#0f766e;font-weight:700;}
+.sol-steps{font-size:.8rem;color:#42506b;background:#f6f9ff;border-radius:6px;padding:6px 10px;margin-top:4px;white-space:pre-line;}
+@media print{
+  @page{size:A4;margin:14mm 13mm;}
+  body{background:#fff!important;}
+  header,.container,.overlay,footer{display:none!important;}
+  #printWrap{display:block!important;position:static;padding:0;background:#fff;overflow:visible;}
+  .no-print{display:none!important;}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .sheet+.sheet{page-break-before:always;}
+}
+.teoria-box,.ejemplo-box{white-space:normal;}
+.teoria-box h4{margin:8px 0 2px;color:var(--teal);} .teoria-box p,.teoria-box ul,#guia p,#guia ul,#guia ol,.ejemplo-box ol{margin:4px 0 8px;}
+.ejemplo-box li{margin-bottom:8px;}
+.ctx{display:block;font-size:.98rem;font-weight:500;margin-bottom:10px;line-height:1.5;}
+.preview{text-align:center;font-size:1.05rem;margin:6px 0;line-height:1.6;} .preview .frac .num,.preview .frac .den{font-size:1rem;}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0;}
+.keys button{background:#eef2fb;color:var(--navy);border:1px solid #ccd6ec;min-width:42px;min-height:40px;padding:6px 10px;font-size:1rem;}
+.clave{text-align:center;font-size:.86rem;margin:6px auto;max-width:600px;}
+.mini-note{font-size:.75rem;color:#5b6478;font-weight:400;}
+.nowrap{white-space:nowrap;}
+#guia details{border:1px solid #dde3f0;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:.88rem;line-height:1.8;}
+#guia summary{cursor:pointer;font-weight:700;}
+.ruf{border-collapse:collapse;margin:6px 0;} .ruf td{padding:2px 12px;text-align:right;} .ruf td:first-child{border-right:2px solid var(--navy);} .ruf tr:last-child td{border-top:2px solid var(--navy);}
+#detective .paso{display:block;width:100%;text-align:left;background:#fff;color:var(--navy);border:2px solid #ccd6ec;margin:8px 0;font-size:.95rem;line-height:1.7;}
+#detective .paso span{color:#5b6478;font-size:.75rem;margin-right:8px;}
+#detective .paso:disabled{background:#f6f8fc!important;color:var(--navy)!important;cursor:default;}
+#detective .paso.hallado{border-color:var(--red);background:#fdecea!important;}
+#detective .ok{color:var(--green);font-weight:600;} #detective .ko{color:var(--red);}
+@media screen and (max-width:600px){
+ header{padding:10px;} header h1{font-size:1.05rem;} header p{display:none;}
+ .container{margin:10px auto;padding:0 8px;} .card{padding:14px;}
+ .mode-bar,.tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;margin-bottom:8px;}
+ .mode-bar button,.tabs button{white-space:nowrap;flex:0 0 auto;}
+ .tab{padding:7px 12px;font-size:.82rem;} #instructionsBox{display:none!important;}
+ .question{margin:10px 0;font-size:1.15rem;}
+ .keys{gap:4px;} .keys button{min-width:34px;padding:6px 4px;}
+ .qtag{margin-bottom:8px;}
+}
+</style>
+<style>#idiomas{display:flex;justify-content:center;gap:6px;padding:8px}#idiomas button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:20px;border:2px solid #1d2a4a;background:#fff;color:#1d2a4a;cursor:pointer}#idiomas button[aria-pressed="true"]{background:#1d2a4a;color:#fff}@media print{#idiomas{display:none}}</style><style data-en-fix>[data-l="es"],[data-l="ca"]{display:none!important}</style>
+</head>
+<body>
+<nav id="idiomas" aria-label="Language"><button type="button" lang="en" data-l="es" aria-pressed="true" onclick="cambiarIdioma('es')">Castellano</button><button type="button" lang="ca" data-l="ca" aria-pressed="false" onclick="cambiarIdioma('ca')">Catalan</button></nav>
+<header>
+<h1>Algebraic Fractions Trainer</h1>
+<p>1st year of Baccalaureate · Solve on paper and check here · Works without internet connection</p>
+</header>
+<div class="container">
+
+<div class="mode-bar">
+  <button class="mode-btn active" id="modePractica" onclick="setMode('practica')">📘 Practice</button>
+  <button class="mode-btn" id="modeExamen" onclick="setMode('examen')">📝 Test (10 questions)</button>
+  <button class="mode-btn repaso" id="modeRepaso" onclick="setMode('repaso')">🔁 Review mistakes (<span id="failCount">0</span>)</button>
+  <button class="mode-btn imprimir" id="modeImprimir" onclick="openPrintDialog()">🖨️ Printable Exam (PDF)</button>
+</div>
+
+<div class="level-bar" id="levelBar"><span class="level-label">LEVEL:</span></div>
+
+<div class="tabs" id="tabs"></div>
+
+<details class="info-box">
+<summary>i   How to use this tool (students and teachers)</summary>
+<p><b>For the student:</b> choose a category and a level, solve the exercise always in your notebook showing all the steps, and then write here the final result and the values of x not allowed to check it automatically. Use "Track" if you get stuck, and "View Solution" to review the entire process before or after checking. The "Example Resolved" button shows you a case already solved step by step before starting. You can practice in free mode, take a 10-question timed exam, or review only the exercises you’ve failed.</p>
+<p><b>For the teachers:</b> the performance panel and the exportable history to CSV collect every check made in this browser (orientative: students can delete it). The "Printable Exam (PDF)" button generates a paper exam with statements, operating space and solution sheet, ready to print or save as PDF, with the option to generate two different models (A and B).</p>
+</details>
+
+<div class="card">
+<div class="exam-progress" id="examProgress"></div>
+<div class="stats">
+<span>Attempted: <b id="total">0</b></span> <span>Correct: <b id="score">0</b></span> <span>Streak: <b id="streak">0</b> 🔥 (best: <b id="bestStreak">0</b>)</span> <span>⏱ <span class="timer" id="timerVal">0s</span></span>
+</div>
+<div class="qtag" id="qtag"></div>
+<div class="instructions" id="instructionsBox">Solve the exercise in your notebook by showing all the steps. When you're done, type in the simplified end result and the x values that are not allowed, and press "Check."</div>
+
+<button class="ejemplo-toggle" id="ejemploBtn" onclick="toggleEjemplo()">📌 See resolved example of this category</button>
+<div class="ejemplo-box" id="ejemploBox"></div>
+
+<div class="question" id="question">Choose a category to start</div>
+
+<div class="answer-row">
+  <input type="text" id="answerInput" aria-label="Your simplified result" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex: (x+3)/(x-5)" onkeydown="if(event.key==='Enter')checkAnswer()" oninput="vistaPrevia()">
+  <button class="btn-check" onclick="checkAnswer()">✅ Check</button>
+</div>
+<div class="preview" id="preview" aria-live="polite"></div>
+<div class="keys" id="keys" aria-label="Mathematical Keyboard"><button type="button" onclick="teclear('x')" aria-label="x">x</button><button type="button" onclick="teclear('^2')" aria-label="squared">x²</button><button type="button" onclick="teclear('(')" aria-label="open parentheses">(</button><button type="button" onclick="teclear(')')" aria-label="close parentheses">)</button><button type="button" onclick="teclear('+')" aria-label="more">+</button><button type="button" onclick="teclear('-')" aria-label="less">−</button><button type="button" onclick="teclear('*')" aria-label="by">·</button><button type="button" onclick="teclear('/')" aria-label="fraction">a/b</button><button type="button" onclick="teclear('⌫')" aria-label="delete">⌫</button></div>
+<div class="answer-row" id="domainRow">
+  <label for="domainInput">Values of x not allowed:</label>
+  <input type="text" id="domainInput" placeholder="Ex: 2, -3" autocomplete="off" onkeydown="if(event.key==='Enter')checkAnswer()">
+</div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="clave" id="clave"></div>
+<div class="syntax-hint">Write the result using * to multiply, ^ for powers and parentheses to group: for example (x+3)/(x-5) or 2*(x-1)/x. Put the denominator in parentheses</div>
+
+<div class="btn-row">
+<button class="btn-hint" id="hintBtn" onclick="nextHintLevel()">💡 Hint</button>
+<button class="btn-solucion" id="solucionBtn" onclick="toggleSolucion()">📋 View solution</button>
+<button class="btn-teoria" id="teoriaBtn" onclick="toggleTeoria()">📘 Theory</button>
+<button class="btn-next" id="nextBtn" onclick="skipQuestion()">New financial year ➜</button>
+</div>
+
+<div class="hint-box" id="hintBox"></div>
+<div class="solucion-box" id="solucionBox"></div>
+<div class="teoria-box" id="teoriaBox"></div>
+</div>
+
+<div class="card apoyo">
+<div class="section-title">🕵️ Find the error <span class="mini-note">(does not score)</span></div>
+<div id="detective"></div>
+</div>
+
+<div class="card error-log">
+<div class="section-title">📊 Performance by category</div>
+<table id="errorTable">
+<thead><tr><th>Category</th><th>Correct</th><th>Attempts</th><th>%</th></tr></thead>
+<tbody></tbody>
+</table>
+<button class="export-btn" onclick="exportCSV()">⬇ Export History (CSV)</button>
+<button class="reset-btn" onclick="resetState()">🗑 Restart session</button>
+</div>
+
+<div class="card apoyo">
+<div class="section-title">📖 Guide to Solving Algebraic Fractions</div>
+<div id="guia"></div>
+</div>
+
+</div>
+
+<div class="overlay" id="examOverlay">
+  <div class="exam-modal">
+    <div class="section-title">📝 Outcome of the review</div>
+    <div class="exam-grade" id="examGrade"></div>
+    <div style="text-align:center;font-size:.85rem;color:#555;" id="examMeta"></div>
+    <table>
+      <thead><tr><th>#</th><th>Question</th><th>Your answer</th><th>Right</th><th></th></tr></thead>
+      <tbody id="examTableBody"></tbody>
+    </table>
+    <div class="btn-row">
+      <button style="background:var(--blue);color:#fff" onclick="startExam()">🔄 Repeat Exam</button>
+      <button style="background:var(--navy);color:#fff" onclick="exitExam()">📘 Back to practice</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="printOverlay">
+  <div class="print-modal">
+    <div class="section-title">🖨️ Generate printable exam</div>
+    <div class="popt">
+      <label>Level</label>
+      <select id="pLevel">
+        <option value="facil">Easy</option>
+        <option value="medio" selected>Medium</option>
+        <option value="dificil">Hard</option>
+        <option value="mixto">Mixed (progressive)</option>
+      </select>
+    </div>
+    <div class="popt">
+      <label>No. of questions</label>
+      <select id="pCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+    </div>
+    <div class="popt">
+      <label>Space to Operate</label>
+      <select id="pSpace"><option value="60">Small</option><option value="95" selected>Normal</option><option value="140">Broad</option></select>
+    </div>
+    <div class="popt">
+      <label>Models</label>
+      <select id="pModels"><option value="1" selected>Model A only</option><option value="2">Models A and B (same types, other numbers)</option></select>
+    </div>
+    <div class="popt check"><input type="checkbox" id="pSolutions" checked><label for="pSolutions">Include solution sheet</label></div>
+    <div class="popt check"><input type="checkbox" id="pSteps" checked><label for="pSteps">Include step by step resolution</label></div>
+    <div class="popt check"><input type="checkbox" id="pHints"><label for="pHints">Include a hint under each statement</label></div>
+    <div class="popt"><label>Group / course</label><input type="text" id="pGroup" placeholder="Ex: 1st Bach B"></div>
+    <div class="popt"><label>Center / Teacher</label><input type="text" id="pTeacher" placeholder="(optional)"></div>
+    <div class="btn-row">
+      <button style="background:var(--blue);color:#fff" onclick="buildPrintExam()">📄 Generate</button>
+      <button style="background:var(--navy);color:#fff" onclick="closePrintDialog()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="printWrap">
+  <div class="print-toolbar no-print">
+    <span>Test Preview</span>
+    <div>
+      <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <button class="sec" onclick="buildPrintExam()">🔄 Other version</button>
+      <button class="sec" onclick="closePrintView()">✕ Close</button>
+    </div>
+  </div>
+  <div id="printSheet"></div>
+</div>
+
+<footer>Offline tool · No internet connection required · v6</footer>
+
+<script>
+/* ==========================================================
+   DATOS BASE
+   ========================================================== */
+const categories = [
+ {id:'simplificar', label:'1. Simplification', dif:'facil', difLabel:'Easy'},
+ {id:'sumarResta', label:'2. Addition and subtraction', dif:'dificil', difLabel:'Hard'},
+ {id:'multiplicar', label:'3. Multiplication', dif:'medio', difLabel:'Medium'},
+ {id:'dividir', label:'4. Division', dif:'medio', difLabel:'Medium'},
+ {id:'combinadas', label:'5. Combined operations', dif:'reto', difLabel:'Challenge'},
+ {id:'contextos', label:'6. Problems in context', dif:'medio', difLabel:'Medium'},
+];
+const catLabel = {}; categories.forEach(c=>catLabel[c.id]=c.label);
+
+const LEVELS = [
+ {id:'todos', label:'All'},
+ {id:'facil', label:'Easy'},
+ {id:'medio', label:'Medium'},
+ {id:'dificil', label:'Hard'}
+];
+
+/* ==========================================================
+   AYUDANTES DE FORMATO
+   ========================================================== */
+function rnd(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function choice(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function fmt(n){ if(n>0) return '+ '+n; if(n<0) return '- '+(-n); return ''; }
+function fracHtml(num,den){ return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`; }
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pickTipo(map, level){
+  const keys = Object.keys(map).filter(k => level==='todos'||!level || map[k]===level);
+  return choice(keys.length?keys:Object.keys(map));
+}
+
+/* ==========================================================
+   GENERADORES DE EJERCICIOS (papel + comprobación automática)
+   ========================================================== */
+const SIMPLIFICAR_LEVELS = {trinomTrinom:'facil', difcuadTrinom:'medio', cubicaFactorComun:'medio', binomioCuadrado:'dificil'};
+function genSimplificar(level){
+ const tipo=pickTipo(SIMPLIFICAR_LEVELS, level);
+
+ if(tipo==='trinomTrinom'){
+  let a=rnd(2,7), b=rnd(2,7), c=rnd(2,7);
+  while(b===a) b=rnd(2,7);
+  while(c===a||c===b) c=rnd(2,7);
+  const numHtml=`x² ${fmt(-(a+b))}x + ${a*b}`;
+  const denHtml=`x² ${fmt(-(a+c))}x + ${a*c}`;
+  return {
+   p:{a,b,c},
+   qHtml:`<span class="op">Simplify the algebraic fraction:</span>${fracHtml(numHtml,denHtml)}`,
+   hints:[
+    `Factor the numerator: look for two numbers that add up ${-(a+b)} and multiply ${a*b}.`,
+    `Factor the denominator: find two numbers that add up ${-(a+c)} and multiply ${a*c}.`,
+    `Compare both factorizations: you will see a factor repeated in numerator and denominator.`
+   ],
+   solucion:`Numbering: x² ${fmt(-(a+b))}x + ${a*b} = (x-${a})(x-${b})\nDenominador: x² ${fmt(-(a+c))}x + ${a*c} = (x-${a})(x-${c})\n\nFactorized fraction:\n(x-${a})(x-${b}) / [(x-${a})(x-${c})]\n\nCanceling the common factor (x-${a}):`,
+   final:`(x-${b}) / (x-${c})`, cat:'simplificar', tipo, level:'facil'
+  };
+ }
+ if(tipo==='difcuadTrinom'){
+  let a=rnd(2,8), c=rnd(2,8);
+  while(c===a) c=rnd(2,8);
+  const numHtml=`x² - ${a*a}`;
+  const denHtml=`x² ${fmt(c-a)}x ${fmt(-a*c)}`;
+  return {
+   p:{a,c},
+   qHtml:`<span class="op">Simplify the algebraic fraction:</span>${fracHtml(numHtml,denHtml)}`,
+   hints:[
+    `The numerator is a difference of squares: x²-${a*a} = (x-${a})(x+${a}).`,
+    `The denominator is a trinomial: look for two numbers that add up ${c-a} and multiply ${-a*c}.`,
+    `You will see that (x-${a}) appears in both: can be cancelled.`
+   ],
+   solucion:`Numbering: x² - ${a*a} = (x-${a})(x+${a}) [difference of squares]\nName: x² ${fmt(c-a)}x ${fmt(-a*c)} = (x-${a})(x+${c})\n\nFactorized fraction:\n(x-${a})(x+${a}) / [(x-${a})(x+${c})]\n\nCancelando (x-${a}):`,
+   final:`(x+${a}) / (x+${c})`, cat:'simplificar', tipo, level:'medio'
+  };
+ }
+ if(tipo==='cubicaFactorComun'){
+  let a=rnd(2,7), k=choice([2,3,4]);
+  const numHtml=`${k}x³ ${fmt(-k*a*a)}x`;
+  const denHtml=`x³ ${fmt(a)}x²`;
+  return {
+   p:{a,k},
+   qHtml:`<span class="op">Simplify the algebraic fraction:</span>${fracHtml(numHtml,denHtml)}`,
+   hints:[
+    `Takes out common factor ${k}x in the numerator.`,
+    `After taking out common factor, you will recognize a difference of squares within the parenthesis.`,
+    `In the denominator, take x² as a common factor.`
+   ],
+   solucion:`Numbering: ${k}x³ ${fmt(-k*a*a)}x = ${k}x(x²-${a*a}) = ${k}x(x-${a})(x+${a})\nDenominador: x³ ${fmt(a)}x² = x²(x+${a})\n\nFactorized fraction:\n${k}x(x-${a})(x+${a}) / [x²(x+${a})]\n\nCancelando (x+${a}) and an x:`,
+   final:`${k}(x-${a}) / x`, cat:'simplificar', tipo, level:'medio'
+  };
+ }
+ let a=rnd(2,9);
+ const numHtml=`x² + ${2*a}x + ${a*a}`;
+ const denHtml=`x² - ${a*a}`;
+ return {
+   p:{a},
+  qHtml:`<span class="op">Simplify the algebraic fraction:</span>${fracHtml(numHtml,denHtml)}`,
+  hints:[
+   `The numerator is the development of a square of a binomial: (x+${a})².`,
+   `The denominator is a difference of squares.`,
+   `One factor (x+${a}) is cancelled.`
+  ],
+  solucion:`Numbering: x²+${2*a}x+${a*a} = (x+${a})² [square of a binomial]\nName: x²-${a*a} = (x-${a})(x+${a}) [square difference]\n\nFactorized fraction:\n(x+${a})² / [(x-${a})(x+${a})]\n\n Cancelling a factor (x+${a}):`,
+  final:`(x+${a}) / (x-${a})`, cat:'simplificar', tipo, level:'dificil'
+ };
+}
+
+const SUMARRESTA_LEVELS = {conXfactor:'facil', restaConParentesis:'facil', binomiosSimples:'medio', difCuadFactorComun:'dificil'};
+function genSumarResta(level){
+ const tipo=pickTipo(SUMARRESTA_LEVELS, level);
+ if(tipo==='binomiosSimples'){
+  let a=rnd(2,7), b=rnd(2,7);
+  while(b===a) b=rnd(2,7);
+  const op=choice(['+','-']);
+  const opWord= op==='+' ? 'Suma':'Subtract';
+  const qHtml=`<span class="op">${opWord} and simplifies the result:</span>${fracHtml('1',`x+${a}`)} <b> ${op} </b> ${fracHtml('1',`x+${b}`)}`;
+  let numDesc, finalStr;
+  if(op==='+'){ numDesc=`(x+${b})+(x+${a}) = 2x+${a+b}`; finalStr=`(2x+${a+b}) / [(x+${a})(x+${b})]`; }
+  else { numDesc=`(x+${b})-(x+${a}) = ${b-a}`; finalStr = `${b-a} / [(x+${a})(x+${b})]`; }
+  return {
+   p:{a,b,op},
+   qHtml, cat:'sumarResta', tipo, level:'medio',
+   hints:[
+    `The m.c.m. of the denominators is (x+${a})(x+${b}), since they do not share factors.`,
+    `Multiply each fraction so that both have that common denominator.`,
+    `${opWord} the numerators obtained and simplifies if possible.`
+   ],
+   solucion:`m.c.m. = (x+${a})(x+${b})\n\n1/(x+${a}) = (x+${b}) / [(x+${a})(x+${b})]\n1/(x+${b}) = (x+${a}) / [(x+${a})(x+${b})]\n\n${opWord} numeradores: ${numDesc}`,
+   final:finalStr
+  };
+ }
+ if(tipo==='conXfactor'){
+  let a=rnd(2,9);
+  const qHtml=`<span class="op">Add and simplify the result:</span>${fracHtml('x',`x-${a}`)} <b> + </b> 1`;
+  return {
+   p:{a},
+   qHtml, cat:'sumarResta', tipo, level:'facil',
+   hints:[
+    `Write the "1" as a fraction with the same denominator: (x-${a})/(x-${a}).`,
+    `Add the numerators of both fractions.`,
+    `The denominator remains the same.`
+   ],
+   solucion:`1 = (x-${a}) / (x-${a})\n\nx/(x-${a}) + (x-${a})/(x-${a}) = [x+(x-${a})] / (x-${a})`,
+   final:`(2x-${a}) / (x-${a})`
+  };
+ }
+ if(tipo==='restaConParentesis'){
+  let a=rnd(3,9), b=rnd(2,8);
+  while(b===a) b=rnd(2,8);
+  const qHtml=`<span class="op">Subtract and simplify the result:</span>${fracHtml(`x+${a}`,'x')} <b> - </b> ${fracHtml(`x+${b}`,'x')}`;
+  const diff=a-b;
+  return {
+   p:{a,b},
+   qHtml, cat:'sumarResta', tipo, level:'facil',
+   hints:[
+    `Since both fractions already have the same denominator, subtract the numerators directly.`,
+    `Write the numerator of the second fraction in parentheses before subtracting, so as not to be mistaken with the sign.`,
+    `Simplify the resulting numerator.`
+   ],
+   solucion:`Same denominator → subtracts numerators:\n(x+${a}) - (x+${b}) = x+${a}-x-${b} = ${diff}`,
+   final:`${diff} / x`
+  };
+ }
+ // difCuadFactorComun: 1/(x²-a²) - 1/[x(x-a)]
+ let a=rnd(2,9);
+ const qHtml=`<span class="op">Subtract and simplify the result:</span>${fracHtml('1',`x² - ${a*a}`)} <b> - </b> ${fracHtml('1',`x(x-${a})`)}`;
+ return {
+   p:{a},
+  qHtml, cat:'sumarResta', tipo, level:'dificil',
+  hints:[
+   `Factor the first denominator: it is a difference of squares: x²-${a*a} = (x-${a})(x+${a}).`,
+   `The second denominator is already factored: x(x-)${a}). How they share the factor (x-)${a}), the m.c.m. is x(x-${a})(x+${a}).`,
+   `Convert each fraction to that common denominator and subtract the numerators carefully.`
+  ],
+  solucion:`Factored denominators:\nx²-${a*a} = (x-${a})(x+${a})\nx(x-${a})\n\nm.c.m. = x(x-${a})(x+${a})\n\n1/[(x-${a})(x+${a})] = x / [x(x-${a})(x+${a})]\n1/[x(x-${a})] = (x+${a}) / [x(x-${a})(x+${a})]\n\n Subtracting numerators: x - (x+${a}) = ${-a}`,
+  final:`${-a} / [x(x-${a})(x+${a})]`
+ };
+}
+
+const MULTIPLICAR_LEVELS = {cancelaCruzado:'facil', difcuadPorTrinom:'medio', cuadInverso:'dificil'};
+function genMultiplicar(level){
+ const tipo=pickTipo(MULTIPLICAR_LEVELS, level);
+ if(tipo==='cancelaCruzado'){
+  let a=rnd(2,8), b=rnd(2,8), c=rnd(2,8);
+  while(b===a) b=rnd(2,8);
+  while(c===a||c===b) c=rnd(2,8);
+  const qHtml=`<span class="op">Multiply and simplify the result:</span>${fracHtml(`x+${a}`,`x+${b}`)} <b> · </b> ${fracHtml(`x+${b}`,`x+${c}`)}`;
+  return {
+   p:{a,b,c},
+   qHtml, cat:'multiplicar', tipo, level:'facil',
+   hints:[
+    `Multiply numerator by numerator and denominator by denominator.`,
+    `Before you develop, look at what factor is repeated up and down.`,
+    `The factor (x+${b}) cancels directly without multiplying everything.`
+   ],
+   solucion:`(x+${a})/(x+${b}) · (x+${b})/(x+${c})\n\n The factor (x+${b}) appears in the numerator of the second fraction and in the denominator of the first: it is cancelled.`,
+   final:`(x+${a}) / (x+${c})`
+  };
+ }
+ if(tipo==='difcuadPorTrinom'){
+  let a=rnd(2,9);
+  const qHtml=`<span class="op">Multiply and simplify the result:</span>${fracHtml(`x² - ${a*a}`,'x')} <b> · </b> ${fracHtml('1',`x+${a}`)}`;
+  return {
+   p:{a},
+   qHtml, cat:'multiplicar', tipo, level:'medio',
+   hints:[
+    `Factor first the numerator of the first fraction: it is a difference of squares.`,
+    `Multiply numerators and denominators.`,
+    `The factor (x+${a}) is cancelled.`
+   ],
+   solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a})/x · 1/(x+${a}) = (x-${a})(x+${a}) / [x(x+${a})]\n\nCancelando (x+${a}):`,
+   final:`(x-${a}) / x`
+  };
+ }
+ // cuadInverso: (x²-a²)/(x+a)²  ·  (x+a)/x  ->  (x-a)/x
+ let a=rnd(2,9);
+ const qHtml=`<span class="op">Multiply and simplify the result:</span>${fracHtml(`x² - ${a*a}`,`(x+${a})²`)} <b> · </b> ${fracHtml(`x+${a}`,'x')}`;
+ return {
+   p:{a},
+  qHtml, cat:'multiplicar', tipo, level:'dificil',
+  hints:[
+   `Factorize x²-${a*a} as difference of squares: (x-${a})(x+${a}).`,
+   `The denominator (x+${a})² are two factors (x+${a}) repetidos.`,
+   `After multiplying, the two factors are cancelled (x+${a}of the denominator with those of the numerator.`
+  ],
+  solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a}) / (x+${a})² · (x+${a})/x\n\n= (x-${a})(x+${a})(x+${a}) / [(x+${a})²·x]\n\nCancelling the two factors (x+${a}):`,
+  final:`(x-${a}) / x`
+ };
+}
+
+const DIVIDIR_LEVELS = {inversoDirecto:'facil', difcuadDividida:'medio', dividirAvanzado:'dificil'};
+function genDividir(level){
+ const tipo=pickTipo(DIVIDIR_LEVELS, level);
+ if(tipo==='inversoDirecto'){
+  let a=rnd(2,8), b=rnd(2,8), c=rnd(2,8);
+  while(b===a) b=rnd(2,8);
+  while(c===a||c===b) c=rnd(2,8);
+  const qHtml=`<span class="op">Divide y simplify the result:</span>${fracHtml(`x+${a}`,`x+${b}`)} <b> : </b> ${fracHtml(`x+${a}`,`x+${c}`)}`;
+  return {
+   p:{a,b,c},
+   qHtml, cat:'dividir', tipo, level:'facil',
+   hints:[
+    `Divide is multiplied by the inverse of the second fraction.`,
+    `Turn over the second fraction: (x+${c})/(x+${a}), and multiply by the first.`,
+    `The factor (x+${a}) is cancelled.`
+   ],
+   solucion:`(x+${a})/(x+${b}) : (x+${a})/(x+${c}) = (x+${a})/(x+${b}) · (x+${c})/(x+${a})\n\nCancelando (x+${a}):`,
+   final:`(x+${c}) / (x+${b})`
+  };
+ }
+ if(tipo==='difcuadDividida'){
+  let a=rnd(2,9);
+  const qHtml=`<span class="op">Divide y simplify the result:</span>${fracHtml(`x² - ${a*a}`,'1')} <b> : </b> ${fracHtml(`x+${a}`,'1')}`;
+  return {
+   p:{a},
+   qHtml, cat:'dividir', tipo, level:'medio',
+   hints:[
+    `Factorize x²-${a*a} as a difference of squares.`,
+    `Write the division as a multiplication by the inverse of (x+${a}).`,
+    `The factor (x+${a}) is cancelled.`
+   ],
+   solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a}) : (x+${a}) = (x-${a})(x+${a}) · 1/(x+${a})\n\nCancelando (x+${a}):`,
+   final:`(x-${a})`
+  };
+ }
+ // dividirAvanzado: (x²-a²)/x : (x+a)/x²  ->  x(x-a)
+ let a=rnd(2,9);
+ const qHtml=`<span class="op">Divide y simplify the result:</span>${fracHtml(`x² - ${a*a}`,'x')} <b> : </b> ${fracHtml(`x+${a}`,'x²')}`;
+ return {
+   p:{a},
+  qHtml, cat:'dividir', tipo, level:'dificil',
+  hints:[
+   `Dividing is multiplying by the inverse of the second fraction: x²/(x+${a}).`,
+   `Factorize x²-${a*a} as a difference of squares before multiplying.`,
+   `The factor (x+${a}) is cancelled y there remains a free x in the numerator.`
+  ],
+  solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a})/x : (x+${a})/x² = (x-${a})(x+${a})/x · x²/(x+${a})\n\nCancelando (x+${a}) and simplifying x²/x = x:`,
+  final:`x(x-${a})`
+ };
+}
+
+const COMBINADAS_LEVELS = {sumaPorFrac:'facil', compoundParen:'medio', restaEntreFrac:'dificil'};
+function genCombinadas(level){
+ const tipo=pickTipo(COMBINADAS_LEVELS, level);
+ let a=rnd(2,9);
+ if(tipo==='sumaPorFrac'){
+  const qHtml=`<span class="op">Solve and simplify the result:</span> ( ${fracHtml('x',`x+${a}`)} + 1 ) <b> · </b> ${fracHtml(`x+${a}`,'x')}`;
+  return {
+   p:{a},
+   qHtml, cat:'combinadas', tipo, level:'facil',
+   hints:[
+    `Solve what is inside the parentheses first: sum x/(x+${a}) + 1.`,
+    `To add, write the "1" as (x+${a})/(x+${a}).`,
+    `Multiply the parenthetical result by the outside fraction and cancel the common factor.`
+   ],
+   solucion:`Parentheses: x/(x+${a}) + 1 = x/(x+${a}) + (x+${a})/(x+${a}) = (2x+${a})/(x+${a})\n\n Multiplying by (x+${a})/x:\n(2x+${a})/(x+${a}) · (x+${a})/x\n\nCancelando (x+${a}):`,
+   final:`(2x+${a}) / x`
+  };
+ }
+ if(tipo==='compoundParen'){
+  // [x/(x-a) - 1] : [x/(x+a)]  ->  a(x+a) / [x(x-a)]
+  const qHtml=`<span class="op">Solve and simplify the result:</span> ( ${fracHtml('x',`x-${a}`)} - 1 ) <b> : </b> ${fracHtml('x',`x+${a}`)}`;
+  return {
+   p:{a},
+   qHtml, cat:'combinadas', tipo, level:'medio',
+   hints:[
+    `Solve the parentheses first: x/(x-${a}) - 1 = [x-(x-${a})]/(x-${a}).`,
+    `The parenthetical numerator is simplified to a constant: ${a}.`,
+    `Divide the parenthetical result by x/(x+${a}), i.e. multiply by its inverse (x+${a})/x.`
+   ],
+   solucion:`Parentheses: x/(x-${a}) - 1 = [x-(x-${a})]/(x-${a}) = ${a}/(x-${a})\n\nDividing by x/(x+${a}):\n${a}/(x-${a}) · (x+${a})/x`,
+   final:`${a}(x+${a}) / [x(x-${a})]`
+  };
+ }
+ // restaEntreFrac
+ const qHtml=`<span class="op">Solve and simplify the result:</span> ( ${fracHtml('1',`x-${a}`)} - ${fracHtml('1',`x+${a}`)} ) <b> · </b> ${fracHtml(`x-${a}`,'2')}`;
+ return {
+   p:{a},
+  qHtml, cat:'combinadas', tipo, level:'dificil',
+  hints:[
+   `Solve the parentheses first: subtract the two fractions using the m.c.m. (x-${a})(x+${a}).`,
+   `The numerator of the rest will be: (x+${a})-(x-${a}) = ${2*a}.`,
+   `Multiply the result of the parentheses by (x-${a})/2 and simplify by cancelling what you can.`
+  ],
+  solucion:`Parentheses: 1/(x-${a}) - 1/(x+${a})\nm.c.m. = (x-${a})(x+${a})\n= [(x+${a})-(x-${a})] / [(x-${a})(x+${a})]\n= ${2*a} / [(x-${a})(x+${a})]\n\n Multiplying by (x-${a})/2:\n${2*a}/[(x-${a})(x+${a})] · (x-${a})/2\n\nCancelando (x-${a}) and simplifying ${2*a}/2 = ${a}:`,
+  final:`${a} / (x+${a})`
+ };
+}
+
+const generators = {};
+/* genera un ejercicio que no esté repetido y, si se pide, del mismo tipo */
+function generarUnico(cat, level, usados, tipo){
+  let q;
+  for(let i=0;i<2000;i++){ q=generators[cat](level); if(!usados.has(q.qHtml) && (!tipo||q.tipo===tipo)) break; }
+  usados.add(q.qHtml); q.cat=cat; return q;
+}
+
+/* ==========================================================
+   COMPROBADOR DE EXPRESIONES (cálculo exacto con polinomios)
+   ========================================================== */
+function sintaxis(msg){ const e=new Error(msg); e.sintaxis=true; return e; }
+function normalizar(s){
+  return s.replace(/²/g,'^2').replace(/³/g,'^3').replace(/[−–—]/g,'-').replace(/[·×⋅]/g,'*')
+          .replace(/X/g,'x').replace(/(\d),(\d)/g,'$1.$2');
+}
+function parsear(texto){
+  const s=normalizar(texto).replace(/\s+$/,'');
+  if(s.length>120) throw sintaxis('The expression is too long.');
+  const re=/\s*(\d+(?:\.\d+)?|x|[+\-*\/^()\[\]])/y, tk=[];
+  while(re.lastIndex<s.length){
+    const m=re.exec(s);
+    if(!m) throw sintaxis('Use only numbers, x, +, -, *, /, ^ y parentheses.');
+    tk.push(m[1]);
+  }
+  let i=0;
+  const esNum=t=>/^\d/.test(t||''), abre=t=>t==='('||t==='[';
+  function suma(){
+    const terms=[{sign:1,node:producto()}];
+    while(tk[i]==='+'||tk[i]==='-'){ const sign=tk[i++]==='+'?1:-1; terms.push({sign,node:producto()}); }
+    return terms.length===1 ? terms[0].node : {t:'sum',terms};
+  }
+  function producto(){
+    let a=signo();
+    for(;;){
+      if(tk[i]==='*'){ i++; a={t:'mul',a,b:signo()}; }
+      else if(tk[i]==='/'){
+        i++; a={t:'div',a,b:signo()};
+        if(tk[i]==='x'||abre(tk[i])||esNum(tk[i]))
+          throw sintaxis('It is not clear what is in the denominator. Put whole in parentheses, for example 3/(x(x+1)).');
+      }
+      else if(tk[i]==='x'||abre(tk[i])) a={t:'mul',a,b:potencia()};
+      else if(esNum(tk[i])){
+        if(tk[i-1]===')'||tk[i-1]===']') a={t:'mul',a,b:potencia()};
+        else throw sintaxis('A sign is missing before a number. For a power write x^2.');
+      }
+      else return a;
+    }
+  }
+  function signo(){
+    if(tk[i]==='-'){ i++; return {t:'neg',a:signo()}; }
+    if(tk[i]==='+'){ i++; return signo(); }
+    return potencia();
+  }
+  function potencia(){
+    const base=atomo();
+    if(tk[i]!=='^') return base;
+    i++;
+    const par=abre(tk[i]); if(par) i++;
+    const e=tk[i++];
+    if(!/^\d+$/.test(e||'')||Number(e)>10) throw sintaxis('The exponent must be a natural number (maximum 10).');
+    if(par){ if(tk[i]!==')'&&tk[i]!==']') throw sintaxis('The parenthesis of the exponent must be closed.'); i++; }
+    if(tk[i]==='^') throw sintaxis('Use parentheses to write a power of another power.');
+    return {t:'pow',a:base,e:Number(e)};
+  }
+  function atomo(){
+    const t=tk[i++];
+    if(t==='x') return {t:'x'};
+    if(esNum(t)) return {t:'num',v:t};
+    if(abre(t)){
+      const n=suma(), cierre=t==='('?')':']';
+      if(tk[i]!==cierre) throw sintaxis('Check the parentheses: some need to be closed.');
+      i++; return n;
+    }
+    throw sintaxis('The expression is incomplete or has a plus sign. Check her out.');
+  }
+  const ast=suma();
+  if(i<tk.length) throw sintaxis('Check the parentheses and signs.');
+  return ast;
+}
+
+/* polinomios con coeficientes enteros exactos: [término independiente, x, x², ...] */
+const recortar=p=>{ while(p.length&&p[p.length-1]===0n) p.pop(); return p; };
+function pSuma(a,b){ const r=[]; for(let i=0;i<Math.max(a.length,b.length);i++) r.push((a[i]||0n)+(b[i]||0n)); return recortar(r); }
+function pProd(a,b){
+  if(!a.length||!b.length) return [];
+  if(a.length+b.length>60) throw sintaxis('The expression is too big. Simplify it.');
+  const r=new Array(a.length+b.length-1).fill(0n);
+  a.forEach((x,i)=>b.forEach((y,j)=>{ r[i+j]+=x*y; }));
+  return recortar(r);
+}
+const mcd=(a,b)=>{ a=a<0n?-a:a; b=b<0n?-b:b; while(b){ [a,b]=[b,a%b]; } return a; };
+const contenido=p=>p.reduce(mcd,0n);
+function primitivo(p){ const c=contenido(p); return c>1n ? p.map(v=>v/c) : p.slice(); }
+function gradoMCD(a,b){
+  a=primitivo(a); b=primitivo(b);
+  while(b.length){
+    let r=a.slice();
+    while(r.length>=b.length){
+      const lr=r[r.length-1], lb=b[b.length-1], d=r.length-b.length;
+      r=r.map(v=>v*lb); b.forEach((v,i)=>{ r[i+d]-=v*lr; }); recortar(r);
+    }
+    a=b; b=primitivo(r);
+  }
+  return a.length-1;
+}
+/* cualquier expresión como cociente de polinomios, sin simplificar */
+function racional(n){
+  if(n.t==='x') return {n:[0n,1n],d:[1n]};
+  if(n.t==='num'){
+    const [ent,dec='']=n.v.split('.');
+    return {n:recortar([BigInt(ent+dec)]), d:[10n**BigInt(dec.length)]};
+  }
+  if(n.t==='neg'){ const a=racional(n.a); return {n:a.n.map(v=>-v), d:a.d}; }
+  if(n.t==='pow'){ const a=racional(n.a); let r={n:[1n],d:[1n]}; for(let i=0;i<n.e;i++) r={n:pProd(r.n,a.n),d:pProd(r.d,a.d)}; return r; }
+  if(n.t==='sum') return n.terms.reduce((acc,t)=>{
+    const a=racional(t.node), num=t.sign<0?a.n.map(v=>-v):a.n;
+    return {n:pSuma(pProd(acc.n,a.d),pProd(num,acc.d)), d:pProd(acc.d,a.d)};
+  },{n:[],d:[1n]});
+  const a=racional(n.a), b=racional(n.b);
+  if(n.t==='mul') return {n:pProd(a.n,b.n), d:pProd(a.d,b.d)};
+  if(!b.n.length) throw sintaxis('You\'re dividing by zero. Check the denominator.');
+  return {n:pProd(a.n,b.d), d:pProd(a.d,b.n)};
+}
+
+/* ---------- ¿está escrito como una sola fracción irreducible? ---------- */
+const hijos=n=>n.t==='sum' ? n.terms.map(t=>t.node) : [n.a,n.b].filter(Boolean);
+const tieneDivision=n=>n.t==='div' || hijos(n).some(tieneDivision);
+function monomio(n){
+  if(n.t==='num') return {g:0, cero:Number(n.v)===0};
+  if(n.t==='x') return {g:1, cero:false};
+  if(n.t==='neg') return monomio(n.a);
+  if(n.t==='pow'){ const a=monomio(n.a); return a && {g:a.g*n.e, cero:a.cero}; }
+  if(n.t==='mul'){ const a=monomio(n.a), b=monomio(n.b); return a&&b && {g:a.g+b.g, cero:a.cero||b.cero}; }
+  return null;
+}
+function sumasAgrupadas(n){
+  if(n.t==='sum'){
+    const ms=n.terms.map(t=>monomio(t.node));
+    if(ms.some(m=>!m||m.cero) || new Set(ms.map(m=>m.g)).size<ms.length) return false;
+  }
+  return hijos(n).every(sumasAgrupadas);
+}
+function faltaSimplificar(ast){
+  const arriba=[], abajo=[]; let divisiones=0, mezclada=false;
+  (function recorrer(n,den){
+    if(n.t==='neg') return recorrer(n.a,den);
+    if(n.t==='mul'){ recorrer(n.a,den); recorrer(n.b,den); return; }
+    if(n.t==='div'){ divisiones++; recorrer(n.a,den); recorrer(n.b,!den); return; }
+    if(tieneDivision(n)) mezclada=true;
+    (den?abajo:arriba).push(n);
+  })(ast,false);
+  if(mezclada||divisiones>1) return 'Write the result as a fraction.';
+  if(!sumasAgrupadas(ast)) return 'Operate and group similar terms.';
+  if([arriba,abajo].some(l=>l.filter(f=>f.t==='num').length>1)) return 'Operate the remaining numbers by multiplying.';
+  const producto=l=>l.reduce((p,f)=>{
+    const r=racional(f);
+    if(r.d.length!==1||r.d[0]!==1n) mezclada=true;
+    return pProd(p,r.n);
+  },[1n]);
+  const N=producto(arriba), D=producto(abajo);
+  if(mezclada) return 'Write it without decimals.';
+  if(!N.length) return divisiones ? 'The result can be written simply as 0.' : '';
+  if(gradoMCD(N,D)>0) return 'The numerator and denominator still have a common factor.';
+  if(mcd(contenido(N),contenido(D))>1n) return 'You can still simplify the numbers.';
+  return '';
+}
+/* estado: 'correcto' | 'sinSimplificar' | 'incorrecto' | 'sintaxis' */
+function evaluarRespuesta(respuesta, solucion){
+  try{
+    const ast=parsear(respuesta), a=racional(ast), b=racional(parsear(solucion));
+    const igual=pSuma(pProd(a.n,b.d), pProd(b.n,a.d).map(v=>-v)).length===0;
+    if(!igual) return {estado:'incorrecto'};
+    const motivo=faltaSimplificar(ast);
+    return motivo ? {estado:'sinSimplificar', msg:motivo} : {estado:'correcto'};
+  }catch(e){
+    if(e.sintaxis) return {estado:'sintaxis', msg:e.message};
+    throw e;
+  }
+}
+
+/* ==========================================================
+   DOMINIO, PISTAS GRADUADAS Y ERRORES TÍPICOS
+   Pistas: 1) pregunta  2) estrategia  3) primer paso
+   ========================================================== */
+const sg=n=>n<0?`(x-${-n})`:`(x+${n})`;
+const SUMANDO='You have crossed out terms that are adding up. Only factors are simplified: factor first numerator and denominator.';
+const SIN_INVERTIR='You seem to have multiplied without investing. To divide, multiply by the inverse of the second fraction (the divider).';
+const UNO='The 1 cannot be added directly to the numerator: write it before as a fraction with the same denominator.';
+const DIDACTICA={
+ trinomTrinom:({a,b,c})=>({excluidos:[a,c],
+  hints:['Can you cross something out already, or do you first have to write numerator and denominator as products?',
+   'It\'s two trinomials. For each, look for two numbers knowing their sum and their product.',
+   `Start with the numerator: two numbers that add up ${-(a+b)} and multiply ${a*b}.`],
+  errores:[[`(${-(a+b)}x+${a*b})/(${-(a+c)}x+${a*c})`,SUMANDO],[`(x+${b})/(x+${c})`,'Check for signs of factorization: if r is a root, the factor is (x - r).']]}),
+ difcuadTrinom:({a,c})=>({excluidos:[a,-c],
+  hints:['Do you recognize any notable identity in the numerator? What is the shape of the denominator?',
+   'Above is a difference of squares; below, a trinomial that you can factor by looking for its roots.',
+   `First step: x² - ${a*a} = (x-${a})(x+${a}). Now you factor the denominator.`],
+  errores:[[`(-${a*a})/(${c-a}x-${a*c})`,SUMANDO],[`(x-${a})/(x+${c})`,'You have cancelled a factor other than the one that is repeated. Compare the two factorizations well.']]}),
+ cubicaFactorComun:({a,k})=>({excluidos:[0,-a],
+  hints:['Before thinking about identities: what do all the terms of each polynomial have in common?',
+   'Take out the common factor up and down and then look at what\'s inside the parentheses.',
+   `First step: ${k}x³ - ${k*a*a}x = ${k}x(x² - ${a*a}). Keep factoring.`],
+  errores:[[`(x-${a})/x`,'The numerical factor you took out as a common factor has been lost.'],[`${k}(x-${a})`,'Check the powers of x: in the denominator there is x² and up only one x.'],[`${k}(x-${a})/x^2`,'Check the powers of x: an x of the numerator is simplified with one of the denominator.']]}),
+ binomioCuadrado:({a})=>({excluidos:[a,-a],
+  hints:['What remarkable identity does each polynomial resemble?',
+   'Above is the square of a binomial and below is a difference of squares.',
+   `First step: check the double product x² + ${2*a}x + ${a*a} and write it as a square.`],
+  errores:[[`(${2*a}x+${a*a})/(-${a*a})`,SUMANDO]]}),
+ binomiosSimples:({a,b,op})=>({excluidos:[-a,-b],
+  hints:['Do the denominators share any factors? What is your least common multiple?',
+   'Converts the two fractions to the common denominator and operates only the numerators.',
+   `First step: 1/(x+${a}) = (x+${b}) / [(x+${a})(x+${b})]. You turn the other one.`],
+  errores:[[op==='+'?`2/(2x+${a+b})`:`0`,'No separate numerators and denominators are operated. We need a common denominator.'],...(op==='+'?[[`2/((x+${a})(x+${b}))`,'You have put the common denominator, but it is necessary to also transform the numerators.']]:[])]}),
+ conXfactor:({a})=>({excluidos:[a],
+  hints:['How can you write the number 1 so that it has the same denominator as the fraction?',
+   'With the same denominator, the numerators are added and the denominator is maintained.',
+   `First step: 1 = (x-${a})/(x-${a}).`],
+  errores:[[`(x+1)/(x-${a})`,UNO],[`(x+1)/(x-${a-1})`,'No denominators are added. Find a common denominator.']]}),
+ restaConParentesis:({a,b})=>({excluidos:[0],
+  hints:['Look at the denominators: do you need to calculate an mp?',
+   'They already have the same denominator. The minus sign affects the entire second numerator.',
+   `First step: Write [(x+${a}) - (x+${b})] / x and remove parentheses carefully.`],
+  errores:[[`${a+b}/x`,'The minus sign affects the two terms of the second numerator: use parentheses.'],[`(2x+${a+b})/x`,'You have added the numerators, but you have to subtract them.']]}),
+ difCuadFactorComun:({a})=>({excluidos:[0,a,-a],
+  hints:['Before looking for the common denominator: is each denominator factorized?',
+   'The m.c.m. takes all the different factors, without repeating the one they share.',
+   `First step: x² - ${a*a} = (x-${a})(x+${a}). Compare it with x(x-${a}).`],
+  errores:[[`0`,'Moving to the common denominator, each numerator is multiplied by the missing factor.']]}),
+ cancelaCruzado:({a,b,c})=>({excluidos:[-b,-c],
+  hints:['Do products need to be developed? Look at numerators and denominators before multiplying.',
+   'In a product, any numerator can be simplified with any denominator.',
+   'First step: write a single fraction leaving the indicated products and look for the repeated factor.'],
+  errores:[]}),
+ difcuadPorTrinom:({a})=>({excluidos:[0,-a],
+  hints:['What polynomial can be factored before multiplying?',
+   'Factor out the difference in squares and look for a factor that is up and down.',
+   `First step: x² - ${a*a} = (x-${a})(x+${a}).`],
+  errores:[[`x-${a}`,'The x of the denominator does not cancel with anything: it must remain there.'],[`(x+${a})/x`,'You\'ve cancelled the other factor. Look at which one is in the denominator.']]}),
+ cuadInverso:({a})=>({excluidos:[0,-a],
+  hints:['How many equal factors does the square of the denominator hide?',
+   'Factor everything and count how many times each factor appears up and down.',
+   `First step: x² - ${a*a} = (x-${a})(x+${a}) y (x+${a})² = (x+${a})(x+${a}).`],
+  errores:[[`(x-${a})(x+${a})/x`,'Count the factors: you can cancel two up with two down.'],[`(x-${a})/(x(x+${a}))`,'You have left a factor in the denominator that still has a partner in the numerator.']]}),
+ inversoDirecto:({a,b,c})=>({excluidos:[-a,-b,-c],
+  hints:['How does a division of fractions become a multiplication?',
+   'Invert only the divisor and simplify before multiplying.',
+   `First step: (x+${a})/(x+${b}) · (x+${c})/(x+${a}).`],
+  errores:[[`(x+${a})^2/((x+${b})(x+${c}))`,SIN_INVERTIR]]}),
+ difcuadDividida:({a})=>({excluidos:[-a],
+  hints:['By what expression are you dividing? Can the dividend be factored?',
+   'Factor and convert the division into a product by the inverse.',
+   `First step: x² - ${a*a} = (x-${a})(x+${a}).`],
+  errores:[[`(x-${a})(x+${a})^2`,SIN_INVERTIR],[`x+${a}`,'You\'ve canceled the factor that wasn\'t. Which one do you divide?']]}),
+ dividirAvanzado:({a})=>({excluidos:[0,-a],
+  hints:['What is the divisor? What happens to you when you turn division into product?',
+   'It inverts the divisor, factorizes and simplifies also the powers of x.',
+   `First step: (x² - ${a*a})/x · x²/(x+${a}).`],
+  errores:[[`(x-${a})(x+${a})^2/x^3`,SIN_INVERTIR],[`(x-${a})/x`,'Check the powers: x² between x and x in the numerator.']]}),
+ sumaPorFrac:({a})=>({excluidos:[0,-a],
+  hints:['Which operation should be done first?',
+   'Solve the parenthesis by writing 1 as a fraction, and then simplify the product.',
+   `First step: 1 = (x+${a})/(x+${a}).`],
+  errores:[[`(x+1)/x`,UNO]]}),
+ compoundParen:({a})=>({excluidos:[0,a,-a],
+  hints:['What needs to be solved first? Then, look at the type of operation.',
+   'Subtract within the parenthesis and then multiply by the inverse of the divisor.',
+   `First step: 1 = (x-${a})/(x-${a}), within the parentheses.`],
+  errores:[[`${a}x/((x-${a})(x+${a}))`,SIN_INVERTIR],[`(x-1)(x+${a})/x`,UNO]]}),
+ restaEntreFrac:({a})=>({excluidos:[a,-a],
+  hints:['What do you need to solve first and what common denominator do you need?',
+   'Subtract the fractions from the parenthesis and simplify before multiplying.',
+   `First step: the m.c.m. is (x-${a})(x+${a}).`],
+  errores:[[`${2*a}/(x+${a})`,'It is necessary to simplify with the 2 of the denominator, or it has been lost when multiplying.'],[`0`,'The minus sign affects the entire second numerator: use parentheses.']]}),
+};
+function completar(q){
+  q.clave=CLAVES[q.tipo];
+  for(const k of ['qHtml','solucion']) q[k]=q[k].replace(/([+-]) 1x\b/g,'$1 x');
+  return Object.assign(q, DIDACTICA[q.tipo](q.p));
+}
+const textoDominio=ex=>ex.slice().sort((u,v)=>u-v).map(v=>'x ≠ '+v).join(', ');
+
+/* lee "2, -3", "x≠2; x≠-3", "±3" o "0 y 5" */
+function leerDominio(texto){
+  const t=normalizar(texto).toLowerCase().replace(/\+\s*-|\+\/-/g,'±').replace(/x|≠|!=|<>|=|\{|\}/g,' ').replace(/\by\b/g,' ')
+    .replace(/([±-])\s+(?=\d)/g,'$1');
+  const out=new Set();
+  for(const tk of t.split(/[\s,;]+/).filter(Boolean)){
+    const m=/^(±|[+-])?(\d+)$/.exec(tk);
+    if(!m) return null;
+    const v=Number(m[2]);
+    if(m[1]==='±'){ out.add(v); out.add(0-v); } else out.add(m[1]==='-'?0-v:v);
+  }
+  return out.size ? [...out] : null;
+}
+function revisarDominio(valores, q){
+  const faltan=q.excluidos.filter(v=>!valores.includes(v)).length;
+  const sobran=valores.filter(v=>!q.excluidos.includes(v)).length;
+  if(!faltan&&!sobran) return '';
+  if(faltan) return 'Some value is missing in the domain. Look at all the denominators of the statement, before simplifying'+(/<b>\s*:\s*<\/b>/.test(q.qHtml)?', and remember that the divisor cannot be set to 0 either.':'.');
+  return 'In the domain there is some value left over: only those that nullify a denominator (or the divisor) of the statement are excluded.';
+}
+function diagnosticar(respuesta, q){
+  const igual=otra=>{ const r=evaluarRespuesta(respuesta,otra).estado; return r==='correcto'||r==='sinSimplificar'; };
+  for(const [expr,msg] of (q.errores||[])) if(igual(expr)) return msg;
+  if(igual(`-(${q.final})`)) return 'The result has the sign changed. Check the subtractions: the least affects the entire numerator.';
+  const f=racional(parsear(q.final));
+  if(f.n.length){ const r=racional(parsear(respuesta));
+    if(!pSuma(pProd(r.n,f.n), pProd(r.d,f.d).map(v=>-v)).length) return 'You have exchanged numerator and denominator. If there is a division, only the divisor is reversed.'; }
+  return 'Review the factorization and each step. You can check this by substituting a permitted number, for example x = 1, in the statement and in your result.';
+}
+
+/* ==========================================================
+   NUEVOS TIPOS DE EJERCICIO
+   ========================================================== */
+const fac=r=>r>0?`(x-${r})`:`(x+${-r})`;
+function poli(cs){           // coeficientes de mayor a menor grado
+  const g=cs.length-1; let s='';
+  cs.forEach((c,i)=>{
+    if(!c) return;
+    const e=g-i, v=Math.abs(c), x=e===0?'':e===1?'x':e===2?'x²':'x³';
+    s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+((v===1&&e>0)?'':v)+x;
+  });
+  return s||'0';
+}
+function enteros(n){ const s=new Set(); while(s.size<n){ const v=choice([-4,-3,-2,-1,1,2,3,4,5]); s.add(v); } return [...s]; }
+const enunciado=(orden,mates)=>`<span class="op">${orden}</span>${mates}`;
+const SIMP='Simplify the algebraic fraction:';
+const NUEVOS={
+ trinomSignos(){
+  let a,b,c; do{ [a,b,c]=enteros(3); }while(a+b===0||a+c===0);
+  const N=poli([1,-(a+b),a*b]), D=poli([1,-(a+c),a*c]);
+  return {p:{a,b,c}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
+   solucion:`Numbering: ${N} = ${fac(a)}${fac(b)}\nDenominador: ${D} = ${fac(a)}${fac(c)}\nIt is simplified ${fac(a)}:`,
+   final:`${fac(b)}/${fac(c)}`};
+ },
+ opuestos(){
+  const a=rnd(2,9), N=`x - ${a}`, D=`${a*a} - x²`;
+  return {p:{a}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
+   solucion:`${D} = (${a} - x)(${a} + x)\nComo ${a} - x = -(x - ${a}):\n(x-${a}) / [-(x-${a})(x+${a})]\nIt is simplified (x-${a}) and the minus sign remains:`,
+   final:`-1/(x+${a})`};
+ },
+ principal(){
+  let a,k,b; do{ a=rnd(2,6); k=choice([2,3]); b=choice([1,5,7]); }while(k*a===b);
+  const N=poli([k,k*a-b,-a*b]), D=poli([1,0,-a*a]);
+  return {p:{a,k,b}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
+   solucion:`Numerator roots: x = -${a} y x = ${b}/${k}\n${N} = ${k}(x+${a})(x - ${b}/${k}) = (x+${a})(${k}x-${b})\nDenominador: ${D} = (x-${a})(x+${a})\nSimplified (x+${a}):`,
+   final:`(${k}x-${b})/(x-${a})`};
+ },
+ ruffini(){
+  const [r,s,t,u]=enteros(4);
+  const N=poli([1,-(r+s+t),r*s+r*t+s*t,-r*s*t]), D=poli([1,-(r+u),r*u]);
+  return {p:{r,s,t,u}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
+   solucion:`Numerator: The constant term dividers are tested. x = ${r} is root, and when applying Ruffini:\n${N} = ${fac(r)}(${poli([1,-(s+t),s*t])}) = ${fac(r)}${fac(s)}${fac(t)}\nDenominador: ${D} = ${fac(r)}${fac(u)}\nIt is simplified ${fac(r)}:`,
+   final:`${fac(s)}${fac(t)}/${fac(u)}`};
+ },
+ tresFracciones(){
+  const a=rnd(2,9);
+  return {p:{a}, qHtml:enunciado('Operates and simplifies:',`${fracHtml('1',`x-${a}`)} <b> + </b> ${fracHtml('1',`x+${a}`)} <b> - </b> ${fracHtml(2*a,`x² - ${a*a}`)}`),
+   expr:`1/(x-${a})+1/(x+${a})-${2*a}/(x^2-${a*a})`,
+   solucion:`m.c.m. = (x-${a})(x+${a})\nNumeradores: (x+${a}) + (x-${a}) - ${2*a} = 2x - ${2*a} = 2(x-${a})\nQueda 2(x-${a}) / [(x-${a})(x+${a})]. It is simplified (x-${a}):`,
+   final:`2/(x+${a})`};
+ },
+ factorRepetido(){
+  const a=rnd(2,9);
+  return {p:{a}, qHtml:enunciado('Subtract and simplify:',`${fracHtml('x',`(x-${a})²`)} <b> - </b> ${fracHtml('1',`x-${a}`)}`),
+   expr:`x/(x-${a})^2-1/(x-${a})`,
+   solucion:`m.c.m. = (x-${a})² (the repeated factor, with the highest exponent)\n1/(x-${a}) = (x-${a})/(x-${a})²\nNumeradores: x - (x-${a}) = ${a}`,
+   final:`${a}/(x-${a})^2`};
+ },
+ divisionReal(){
+  let a=rnd(2,9), b=rnd(2,9); while(b===a) b=rnd(2,9);
+  return {p:{a,b}, qHtml:enunciado('Divide y simplifies:',`${fracHtml(`x² - ${a*a}`,`x² + ${2*b}x + ${b*b}`)} <b> : </b> ${fracHtml(`x-${a}`,`x+${b}`)}`),
+   expr:`((x^2-${a*a})/(x^2+${2*b}x+${b*b}))/((x-${a})/(x+${b}))`,
+   solucion:`x² - ${a*a} = (x-${a})(x+${a})\nx² + ${2*b}x + ${b*b} = (x+${b})²\n The divisor is reversed: (x-${a})(x+${a})/(x+${b})² · (x+${b})/(x-${a})\n They are simplified (x-${a}) and a factor (x+${b}):`,
+   final:`(x+${a})/(x+${b})`};
+ },
+ jerarquia(){
+  const a=rnd(2,9);
+  return {p:{a}, qHtml:enunciado('Respect the hierarchy and simplify:',`${fracHtml('1',`x+${a}`)} <b> + </b> ${fracHtml('x',`x-${a}`)} <b> · </b> ${fracHtml(`x-${a}`,`(x+${a})²`)}`),
+   expr:`1/(x+${a})+(x/(x-${a}))*((x-${a})/(x+${a})^2)`,
+   solucion:`First the product: x/(x-${a}) · (x-${a})/(x+${a})² = x/(x+${a})²\nAfter the sum: (x+${a})/(x+${a})² + x/(x+${a})²`,
+   final:`(2x+${a})/(x+${a})^2`};
+ },
+ precioMedio(){
+  const a=rnd(2,9), k=rnd(2,6), R=poli([k,0,-k*a*a]);
+  return {p:{a,k}, qHtml:`<span class="ctx">A shop enters R(x) = ${R} euros when selling x+${a} units (with x &gt; ${a}). Expresses and simplifies the average price per unit:</span>${fracHtml(R,`x+${a}`)}`,
+   expr:`(${R})/(x+${a})`,
+   solucion:`${R} = ${k}(x² - ${a*a}) = ${k}(x-${a})(x+${a})\nSimplified (x+${a}):`,
+   final:`${k}(x-${a})`};
+ },
+ costeMedio(){
+  const F=choice([120,150,200,300,450,600]), v=rnd(3,12);
+  return {p:{F,v}, qHtml:`<span class="ctx">Make x t-shirts cost ${F} + ${v}x euros. How much does the average cost per t-shirt exceed? ${v}&nbsp;€ variable cost? Calculate:</span>${fracHtml(`${F} + ${v}x`,'x')} <b> - </b> ${v}`,
+   expr:`(${F}+${v}x)/x-${v}`,
+   solucion:`${v} = ${v}x/x\n(${F} + ${v}x - ${v}x) / x\n It is the fixed cost divided between the x units:`,
+   final:`${F}/x`};
+ },
+ ahorro(){
+  const F=choice([120,180,240,360,600]), a=rnd(2,6);
+  return {p:{F,a}, qHtml:`<span class="ctx">A group of x people rent a place by ${F}&nbsp;€. If they point ${a} how much does each of the initials save?</span>${fracHtml(F,'x')} <b> - </b> ${fracHtml(F,`x+${a}`)}`,
+   expr:`${F}/x-${F}/(x+${a})`,
+   solucion:`m.c.m. = x(x+${a})\nNumeradores: ${F}(x+${a}) - ${F}x = ${F*a}`,
+   final:`${F*a}/(x(x+${a}))`};
+ },
+};
+const NIVELES_NUEVOS={
+ simplificar:{trinomSignos:'medio',opuestos:'medio',principal:'dificil',ruffini:'dificil'},
+ sumarResta:{tresFracciones:'dificil',factorRepetido:'dificil'},
+ multiplicar:{},
+ dividir:{divisionReal:'medio'},
+ combinadas:{jerarquia:'medio'},
+ contextos:{costeMedio:'facil',precioMedio:'medio',ahorro:'dificil'}
+};
+Object.assign(DIDACTICA,{
+ trinomSignos:({a,b,c})=>({excluidos:[a,c],
+  hints:['What signs should the two numbers you look for have in each trinomial?','If the product is negative, the numbers have a different sign; if positive, the same sign as the sum.',`First step: in the numerator look for two roots that add ${a+b} and multiply ${a*b}. Each root r gives the factor (x - r).`],
+  errores:[[`(x+${b})/(x+${c})`,'Check the signs: if r is a root, the factor is (x - r).']]}),
+ opuestos:({a})=>({excluidos:[a,-a],
+  hints:['Does the numerator look like some factor below, but with the order changed?','Factor the difference in squares. Remember that a - x = -(x - a).',`First step: ${a*a} - x² = (${a} - x)(${a} + x).`],
+  errores:[[`1/(x+${a})`,'A sign has been lost: (x - a) and (a - x) are opposites, their quotient is -1.']]}),
+ principal:({a,k,b})=>({excluidos:[a,-a],
+  hints:['The numerator begins with a number other than 1. How does it affect your factorization?','Find the roots with the second-degree formula and use a(x - x1)(x - x2).',`First step: a numerator root is x = -${a}. Divide by Ruffini to find the other factor.`],
+  errores:[[`(x-${b})/(x-${a})`,'Do not forget the main coefficient: ax² + bx + c = a(x - x1)(x - x2).'],[`(x-${b}/${k})/(x-${a})`,'Do not forget the main coefficient: ax² + bx + c = a(x - x1)(x - x2).']]}),
+ ruffini:({r,s,t,u})=>({excluidos:[r,u],
+  hints:['The numerator is grade 3. What numbers can be your whole roots?','Test the divisors of the constant term, with positive and negative signs, and apply Ruffini.',`First step: apply Ruffini to the numerator with x = ${r}.`],
+  errores:[[`${fac(s)}${fac(t)}`,'You are missing the denominator factor that is not simplified.']]}),
+ tresFracciones:({a})=>({excluidos:[a,-a],
+  hints:['Are any of the denominators a product of the other two?','The m.c.m. is the third denominator, factored.',`First step: x² - ${a*a} = (x-${a})(x+${a}).`],
+  errores:[[`(2x-${2*a})/(x^2-${a*a})`,'It can still be factored and simplified.']]}),
+ factorRepetido:({a})=>({excluidos:[a],
+  hints:['Do we have to multiply the two denominators, or does one already contain the other?','The m.c.m. takes each factor once, with its greatest exponent.',`First step: 1/(x-${a}) = (x-${a})/(x-${a})².`],
+  errores:[[`(x-1)/(x-${a})^2`,'The second fraction is also transformed: multiplies numerator and denominator by the same factor.'],[`-${a}/(x-${a})^2`,'The least affects the entire numerator: x - (x - a).']]}),
+ divisionReal:({a,b})=>({excluidos:[a,-b],
+  hints:['What three expressions can you factor before investing?','Factor, invert the divider and simplify before multiplying.',`First step: x² + ${2*b}x + ${b*b} = (x+${b})².`],
+  errores:[[`(x-${a})^2(x+${a})/(x+${b})^3`,SIN_INVERTIR]]}),
+ jerarquia:({a})=>({excluidos:[a,-a],
+  hints:['There is a sum and a product. Which goes first?','Simplify the product and then look for the common denominator.',`First step: calculate x/(x-)${a}) · (x-${a})/(x+${a})².`],
+  errores:[[`(1/(x+${a})+x/(x-${a}))*(x-${a})/(x+${a})^2`,'The product is made before the sum.']]}),
+ precioMedio:({a,k})=>({excluidos:[-a],
+  hints:['Before splitting, can the collection be factored?','Take out common factor and look for a remarkable identity.',`First step: ${k}x² - ${k*a*a} = ${k}(x² - ${a*a}).`],
+  errores:[[`x-${a}`,'The numerical common factor has been lost.']]}),
+ costeMedio:({F,v})=>({excluidos:[0],
+  hints:['How do you subtract a number from a fraction?','Write the number with the same denominator, x.',`First step: ${v} = ${v}x/x.`],
+  errores:[[`${F}`,'Don’t lose the denominator: numerators are subtracted, but x remains.']]}),
+ ahorro:({F,a})=>({excluidos:[0,-a],
+  hints:['What is the common denominator of x and x plus another quantity?','M.C.M. is the product. Careful with the rest.',`First step: ${F}/x = ${F}(x+${a}) / [x(x+${a})].`],
+  errores:[[`0/(x(x+${a}))`,'Each numerator is multiplied by the missing factor.'],[`-${F*a}/(x(x+${a}))`,'Savings is what was paid before minus what is paid after: check the order.']]}),
+});
+const CLAVES={
+ trinomTrinom:'Factoring turns sums into products, and only products can be simplified.',
+ trinomSignos:'The product sign and the sum sign tell you the root signs.',
+ difcuadTrinom:'a² - b² = (a - b)(a + b). Look for it whenever you see two squares subtracting.',
+ cubicaFactorComun:'The common factor is the first thing you look at.',
+ binomioCuadrado:'Square of a binomial: check the double product before giving it for good.',
+ opuestos:'(x - a) and (a - x) are opposites: simplifying them leaves -1.',
+ principal:'With main coefficient a: ax² + bx + c = a(x - x1)(x - x2).',
+ ruffini:'The entire roots of a polynomial divide its constant term.',
+ binomiosSimples:'In addition and subtraction, the denominators are never added.',
+ conXfactor:'Any number can be written as a fraction with the denominator you need.',
+ restaConParentesis:'In front of a subtracted numerator, put parentheses.',
+ difCuadFactorComun:'Factor the denominators before calculating the m.c.m.',
+ tresFracciones:'After adding, check if the numerator can be factored.',
+ factorRepetido:'In the m.c.m., each factor goes with its greatest exponent.',
+ cancelaCruzado:'In a product, simplify before multiplying.',
+ difcuadPorTrinom:'A factor above can be simplified with one below, even if they are of different fractions, if they are multiplying.',
+ cuadInverso:'Each factor above cancels only one from below.',
+ inversoDirecto:'Divide is multiplied by the inverse of the divisor.',
+ difcuadDividida:'Factor before dividing.',
+ divisionReal:'Factor, invert and simplify, in that order. The divisor also cannot be set to 0.',
+ dividirAvanzado:'x² / x = x, provided that x is not 0.',
+ sumaPorFrac:'First the parentheses.',
+ compoundParen:'First the parenthesis and then the division.',
+ restaEntreFrac:'Simplify in each step: the numbers will be smaller.',
+ jerarquia:'Parentheses, products and divisions, additions and subtractions.',
+ precioMedio:'The result may be a polynomial, but the domain remains that of the statement.',
+ costeMedio:'The average cost is the fixed cost plus variable cost.',
+ ahorro:'Check with a number: in context problems the result must make sense.'
+};
+
+/* ==========================================================
+   TEORÍA, EJEMPLOS, MÉTODO Y DETECTIVE DE ERRORES
+   {numerador|denominador} se dibuja como fracción
+   ========================================================== */
+const M=s=>s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(m,n,d)=>fracHtml(n,d));
+const lista=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+const bloque=(t,c)=>`<h4>${t}</h4>${c}`;
+const TEORIA={
+simplificar:bloque('What it means to simplify','<p>Divide numerator and denominator by <b>factor</b> common: {A·C|B·C} = {A|B}, con B ≠ 0 and C ≠ 0.</p>')+
+ bloque('Procedure',lista(['Write down the values that override the original denominator.','Factor numerator and denominator.','Cancel the equal factors.','Make sure there are none left.']))+
+ bloque('Factor and summing are not the same','<p>In {x(x+2)|x(x-5)} the x multiplies everything: it cancels. In {x+2|x-5} the x is added: <b>cannot be crossed out </b>.</p>')+
+ bloque('Opposites','<p>a - x = -(x - a), therefore {x-3|3-x} = -1, with x ≠ 3.</p>'),
+sumarResta:bloque('Same denominator','<p>The numerators are operated and the denominator is maintained: {A|D} - {B|D} = {A - (B)|D}.</p>')+
+ bloque('Different denominator',lista(['Factor each denominator.','m.c.m.: all the different factors, each with its greatest exponent.','Multiply each numerator by what is missing from its denominator to get to m.c.m.','Operate the numerators with parentheses.','Factor the numerator obtained and simplify.']))+
+ bloque('Example of m.c.m.','<p>x² - 4 = (x2)(x+2) and x² + 4x + 4 = (x+2)². The m.c.m. is (x-2)(x+2)².</p>'),
+multiplicar:bloque('Rule','<p>{A|B} · {C|D} = {A·C|B·D}, con B ≠ 0 and D ≠ 0.</p>')+
+ bloque('Key Council','<p>Do not develop the products. Factor everything, simplify any numerator with any denominator and multiply at the end.</p>'),
+dividir:bloque('Rule','<p>{A|B} : {C|D} = {A|B} · {D|C} = {A·D|B·C}</p>')+
+ bloque('Dominance of a Division','<p>B ≠ 0, D ≠ 0 and also C ≠ 0, because it cannot be divided by zero.</p>')+
+ bloque('Order of work',lista(['Factor out the four expressions.','Write down the domain.','Reverse only the divisor.','Simplify and multiply.'])),
+combinadas:bloque('Hierarchy',lista(['Parentheses.','Products and divisions, from left to right.','Additions and subtractions.']))+
+ bloque('Council','<p>Solve one operation on each line and copy the rest unchanged. Simplify each partial result.</p>'),
+contextos:bloque('Translating the statement',lista(['Average cost: total cost between number of units, {C(x)|x}.','Unit Price: Revenue between units sold.','Divide equally: number by number of people.','Savings: what was paid before minus what is paid after.']))+
+ bloque('Domain and context','<p>The algebraic domain excludes values that override denominators. Context can restrict more: a number of people must be natural and greater than 0.</p>')
+};
+const EJ=(titulo,pasos)=>({titulo,pasos});
+const EJEMPLOS={
+simplificar:[EJ('Simplify {x² - 9|x² - 3x}',['<b>Factor Up</b> (difference of squares): x² - 9 = (x-3)(x+3).','<b>Factor down</b> (common factor: x² - 3x = x(x-3).','<b>Domain</b>, before simplifying: x ≠ 0, x ≠ 3.','<b>Cancel</b> (x-3): {x+3|x}']),
+ EJ('With Ruffini: {x³ - 2x² - 5x + 6|x² - 1}',['Dividers of 6: ±1, ±2, ±3, ±6. It is tested x = 1: 1 - 2 - 5 + 6 = 0, it is root.','<b>Ruffini with 1</b>:<table class="ruf"><tr><td></td><td>1</td><td>-2</td><td>-5</td><td>6</td></tr><tr><td>1</td><td></td><td>1</td><td>-1</td><td>-6</td></tr><tr><td></td><td>1</td><td>-1</td><td>-6</td><td><b>0</b></td></tr></table>','x² - x - 6 = (x-3)(x+2), so the numerator is (x-1)(x-3)(x+2).','Denominator: (x-1)(x+1). Domain: x ≠ 1, x ≠ -1.','<b>Cancel</b> (x-1): {(x-3)(x+2)|x+1}'])],
+sumarResta:[EJ('Subtract {x|x² - 4} - {1|x+2}',['Factorizes: x² - 4 = (x-2)(x+2). Domain: x ≠ 2, x ≠ -2.','m.c.m. = (x-2)(x+2). The second fraction is missing (x-2).','Subtract with parentheses: x - (x-2) = 2.','Outcome: {2|(x-2)(x+2)}']),
+ EJ('When at the end it is simplified: {2|x-1} - {4|x² - 1}',['m.c.m. = (x-1)(x+1). Dominio: x ≠ 1, x ≠ -1.','Numberers: 2(x+1) - 4 = 2x - 2.','Factor the result: 2x - 2 = 2(x-1).','Cancel (x-1): {2|x+1}'])],
+multiplicar:[EJ('Multiply {x² - 4|x+3} · {x² + 3x|x-2}',['Factorize: (x-2)(x+2) and x(x+3).','Domain: x ≠ -3, x ≠ 2.','Write a single undeveloped fraction: {(x-2)(x+2)·x(x+3)|(x+3)(x-2)}','Cancels (x-2) and (x+3): x(x+2)'])],
+dividir:[EJ('Divide {x² - 1|x+4} : {x+1|x}',['Factorizes: x² - 1 = (x-1)(x+1).','Domain: x ≠ -4, x ≠ 0 and, as the divisor cannot be 0, x ≠ -1.','Invert only the splitter: {(x-1)(x+1)|x+4} · {x|x+1}','Cancel (x+1): {x(x-1)|x+4}'])],
+combinadas:[EJ('Solve (1 - {1|x}) : {x-1|x+1}',['First the parenthesis: 1 - {1|x} = {x-1|x}.','Domain: x ≠ 0, x ≠ -1 and, being divisor, x ≠ 1.','Reverse the splitter: {x-1|x} · {x+1|x-1}','Cancel (x-1): {x+1|x}'])],
+contextos:[EJ('They are divided 240 € between x people and 2 more arrive. How much does each one save?',['First pay each one {240|x} and then {240|x+2}.','Savings: {240|x} - {240|x+2}, with x ≠ 0 and x ≠ -2. Also, in this problem x is a number of people: natural and greater than 0.','Numberers: 240(x+2) - 240x = 480.','Savings: {480|x(x+2)}','Check with x = 10: 24 - 20 = 4 and {480|120}  = 4.'])]
+};
+let ejVisto={cat:null,n:0,paso:1};
+function pintarEjemplo(){
+  const l=EJEMPLOS[ejVisto.cat], e=l[ejVisto.n%l.length];
+  let h=`<b class="step">Example ${ejVisto.n%l.length+1} de ${l.length}:</b> ${e.titulo}<ol>`+e.pasos.slice(0,ejVisto.paso).map(p=>`<li>${p}</li>`).join('')+'</ol>';
+  if(ejVisto.paso<e.pasos.length) h+='<p class="mini-note">Think about the next step before pressing.</p><button class="btn-check" onclick="ejVisto.paso++;pintarEjemplo()">See next step</button>';
+  else if(l.length>1) h+='<button class="btn-check" onclick="ejVisto.n++;ejVisto.paso=1;pintarEjemplo()">Another example</button>';
+  $('ejemploBox').innerHTML=M(h);
+}
+
+const GUIA=[
+['🧭 Method in 5 steps','<ol><li><b>Factorize</b> all the numerators and denominators.</li><li><b>Write down the domain</b> before simplifying.</li><li><b>Opera</b>: m.c.m. to add or subtract; inverse to divide.</li><li><b>Simplify</b> factors never add up.</li><li><b>Check</b> with an allowed number.</li></ol>'],
+['🔍 How do I factor this?','<p>Ask yourself in this order:</p><ol><li>Is there <b>common factor</b>? 3x² - 12x = 3x(x-4).</li><li>Do two terms that are square and subtract? a² - b² = (a-b)(a+b).</li><li>Three terms? See if it is a square: a² ± 2ab + b² = (a±b)².</li><li>If not, solve ax² + bx + c = 0: <span class="nowrap">x = {-b ± √(b² - 4ac)|2a}</span> and write a(x-x1)(x-x2). If b² - 4ac &lt; 0, it cannot be factored with real numbers.</li><li>Grade 3 or higher? <b>Ruffini</b> the divisors of the constant term.</li></ol>'],
+['⚠️ Mistakes that cost more points','<table class="ref-table"><tr><th>Mal</th><th>Okay</th></tr><tr><td>{x+6|x} = 6</td><td>It is not simplified: {x+6|x} = 1 + {6|x}</td></tr><tr><td>{1|a} + {1|b} = {2|a+b}</td><td>{1|a} + {1|b} = {a+b|ab}</td></tr><tr><td>(x+3)² = x² + 9</td><td>(x+3)² = x² + 6x + 9</td></tr><tr><td>-(x - 5) = -x - 5</td><td>-(x - 5) = -x + 5</td></tr><tr><td>{x-2|x-2} = 0</td><td>{x-2|x-2} = 1, with x ≠ 2</td></tr></table>'],
+['✅ Before pressing Check',lista(['Have I factored in as much as possible?','Did I put parentheses when subtracting?','Did I just invert the divider?','Are there any factors that are repeated above and below?','Does the domain include the denominators of the statement and the divisor?','If I substitute an allowed value (e.g., x = 10) in the statement and in my result, does it come out the same?'])],
+['📝 At the exam',lista(['Write down each factorization, even if you see it head-on.','Use the equal sign between steps and don\'t erase what\'s right.','Leave the result factored.','If you get stuck, move on to another question and come back later.'])]
+];
+function pintarGuia(){ $('guia').innerHTML=GUIA.map(g=>`<details><summary>${g[0]}</summary>${M(g[1])}</details>`).join(''); }
+
+/* cada paso: [texto, expresión equivalente]; "mal" es el índice del primer paso erróneo */
+const DETECTIVE=[
+{e:'(x^2-9)/(x^2-3x)',t:'{x² - 9|x² - 3x}',mal:1,p:[['I copy the fraction: {x² - 9|x² - 3x}','(x^2-9)/(x^2-3x)'],['I cross out x² top and bottom: {-9|-3x}','-9/(-3x)'],['Simplified: {3|x}','3/x']],por:'x² is a summation. Factoring: the right result is {x+3|x}.'},
+{e:'(x+5)/x-(x+2)/x',t:'{x+5|x} - {x+2|x}',mal:0,p:[['{x + 5 - x + 2|x}','(x+5-x+2)/x'],['{7|x}','7/x']],por:'Missing parenthesis: x + 5 - (x + 2). The result is {3|x}.'},
+{e:'1/(x+2)+1/(x+3)',t:'{1|x+2} + {1|x+3}',mal:0,p:[['Sum of numerators and denominators: {2|2x+5}','2/(2x+5)'],['It cannot be simplified further.','2/(2x+5)']],por:'We need the common denominator (x+2)(x+3). The result is {2x+5|(x+2)(x+3)}.'},
+{e:'(x/(x+1))/(x/(x+3))',t:'{x|x+1} : {x|x+3}',mal:0,p:[['Online Multiply: {x · x|(x+1)(x+3)}','x^2/((x+1)(x+3))'],['{x²|(x+1)(x+3)}','x^2/((x+1)(x+3))']],por:'The divider must be reversed. The result is {x+3|x+1}.'},
+{e:'1/(x-1)+2/(x+1)',t:'{1|x-1} + {2|x+1}',mal:1,p:[['The m.c.m. is (x-1)(x+1).','1/(x-1)+2/(x+1)'],['{x + 1 + 2|(x-1)(x+1)}','(x+3)/((x-1)(x+1))'],['{x+3|(x-1)(x+1)}','(x+3)/((x-1)(x+1))']],por:'The 2 is also multiplied by (x-1): the numerator is x + 1 + 2(x-1) = 3x - 1.'},
+{e:'(x^2+6x+9)/(x^2-9)',t:'{x² + 6x + 9|x² - 9}',mal:2,p:[['{(x+3)²|(x-3)(x+3)}','(x+3)^2/((x-3)(x+3))'],['{x+3|x-3}','(x+3)/(x-3)'],['I cross out the x and the 3: -1','-1']],por:'In {x+3|x-3} the x and 3 are adding up: it was already finished.'},
+{e:'(x-3)/(9-x^2)',t:'{x-3|9 - x²}',mal:1,p:[['{x-3|(3-x)(3+x)}','(x-3)/((3-x)(3+x))'],['I cross out x-3 with 3-x: {1|3+x}','1/(3+x)']],por:'x - 3 3 - x and are opposites, not equal. The result is -{1|x+3}.'},
+{e:'(x+2)/x-1',t:'{x+2|x} - 1',mal:0,p:[['{x + 2 - 1|x}','(x+1)/x'],['{x+1|x}','(x+1)/x']],por:'The 1 is {x|x}. The numerator is x + 2 - x = 2: the result is {2|x}.'},
+{e:'((x^2-4)/(x+2))*(1/x)',t:'{x² - 4|x+2} · {1|x}',mal:1,p:[['{(x-2)(x+2)|x(x+2)}','(x-2)(x+2)/(x(x+2))'],['I cross out (x+2): x - 2','x-2'],['Outcome: x - 2','x-2']],por:'The denominator x has been lost: the result is {x-2|x}.'}
+];
+let detN=Math.floor(Math.random()*DETECTIVE.length);
+function pintarDetective(){
+  const d=DETECTIVE[detN];
+  $('detective').innerHTML=M(`<p>A colleague has solved <b>${d.t}</b>. Touch the <b>first step</b> that's wrong.</p>`+
+   d.p.map((p,i)=>`<button class="paso" onclick="revisarPaso(${i})"  <span>Step ${i+1}</span> ${p[0]}</button>`).join('')+
+   '<div id="detRespuesta" aria-live="polite"></div><button class="btn-next" onclick="detN=(detN+1)%DETECTIVE.length;pintarDetective()">Another case ➜</button>');
+}
+function revisarPaso(i){
+  const d=DETECTIVE[detN], botones=document.querySelectorAll('#detective .paso'), r=$('detRespuesta');
+  if(i===d.mal){ botones.forEach((b,k)=>{ b.disabled=true; if(k===i) b.classList.add('hallado'); }); r.innerHTML=M(`<p class="ok">✅ That's it. ${d.por}</p>`); }
+  else r.innerHTML=`<p class="ko">${i<d.mal?'That step is correct. Keep reading.':'That step drags a previous error. Find out where it starts.'}</p>`;
+}
+
+/* ---------- vista previa y teclado ---------- */
+function dibujar(n){
+  const g=m=>m.t==='sum'?`(${dibujar(m)})`:dibujar(m);
+  if(n.t==='num') return n.v.replace('.',',');
+  if(n.t==='x') return '<i>x</i>';
+  if(n.t==='neg') return '−'+g(n.a);
+  if(n.t==='pow') return `${n.a.t==='x'||n.a.t==='num'?dibujar(n.a):`(${dibujar(n.a)})`}<sup>${n.e}</sup>`;
+  if(n.t==='sum') return n.terms.map((t,i)=>(t.sign<0?' − ':i?' + ':'')+dibujar(t.node)).join('');
+  if(n.t==='div') return fracHtml(dibujar(n.a),dibujar(n.b));
+  return g(n.a)+(n.b.t==='num'?'·':'')+g(n.b);
+}
+function vistaPrevia(){
+  const v=$('answerInput').value.trim(), out=$('preview');
+  if(!v){ out.innerHTML=''; return; }
+  try{ out.innerHTML='It is understood: '+dibujar(parsear(v)); }
+  catch(e){ if(!e.sintaxis) throw e; out.innerHTML='<span class="mini-note">The expression cannot be read yet.</span>'; }
+}
+function teclear(t){
+  const i=$('answerInput'); if(i.disabled) return;
+  let a=i.selectionStart??i.value.length, b=i.selectionEnd??a;
+  if(t==='⌫'){ if(a===b&&a>0) a--; t=''; }
+  i.value=i.value.slice(0,a)+t+i.value.slice(b);
+  i.focus(); i.setSelectionRange(a+t.length,a+t.length); vistaPrevia();
+}
+
+/* reúne en cada categoría los tipos iniciales y los nuevos */
+const ANTIGUOS={simplificar:[genSimplificar,SIMPLIFICAR_LEVELS], sumarResta:[genSumarResta,SUMARRESTA_LEVELS], multiplicar:[genMultiplicar,MULTIPLICAR_LEVELS], dividir:[genDividir,DIVIDIR_LEVELS], combinadas:[genCombinadas,COMBINADAS_LEVELS], contextos:[null,{}]};
+delete DIVIDIR_LEVELS.difcuadDividida;   // se sustituye por una división de fracciones real
+categories.forEach(c=>{
+  const [antiguo,niveles]=ANTIGUOS[c.id], mapa=Object.assign({},niveles,NIVELES_NUEVOS[c.id]);
+  generators[c.id]=level=>{
+    const tipo=pickTipo(mapa,level);
+    let q;
+    if(NUEVOS[tipo]) q=Object.assign(NUEVOS[tipo](),{cat:c.id,tipo,level:mapa[tipo]});
+    else do{ q=antiguo(mapa[tipo]); }while(q.tipo!==tipo);
+    return completar(q);
+  };
+});
+
+/* ==========================================================
+   EXAMEN IMPRIMIBLE (PDF)
+   ========================================================== */
+function openPrintDialog(){ document.getElementById('printOverlay').style.display='flex'; }
+function closePrintDialog(){ document.getElementById('printOverlay').style.display='none'; }
+function closePrintView(){ document.getElementById('printWrap').classList.remove('show'); document.body.style.overflow=''; }
+
+function printLevelsFor(n, levelOpt){
+  if(levelOpt!=='mixto') return new Array(n).fill(levelOpt);
+  const seq=['facil','medio','dificil'], out=[];
+  for(let i=0;i<n;i++) out.push(seq[Math.min(2, Math.floor(i*3/n))]);
+  return out;
+}
+function printQuestions(n, levelOpt, usados=new Set()){
+  const levels=printLevelsFor(n, levelOpt), qs=[];
+  let bag=[];
+  for(let i=0;i<n;i++){
+    if(bag.length===0) bag=shuffle(categories.slice());
+    qs.push(generarUnico(bag.pop().id, levels[i], usados));
+  }
+  return qs;
+}
+/* modelo B: mismos tipos y orden que el A, con otros números */
+function printTwin(qs, usados){ return qs.map(q=>generarUnico(q.cat, q.level, usados, q.tipo)); }
+function printQuestionBlock(q, i, space, withHint){
+  let html=`<div class="pq"><div class="pq-head"><span class="pq-num">${i+1}.</span>`+
+    `<span>${q.qHtml.replace('<span class="op">','<span class="op" style="display:inline">').replace(/^<span class="op"[^>]*>[^<]*<\/span>/,'')}</span><span class="pq-pts">${catLabel[q.cat]}</span></div>`;
+  if(withHint && q.hints && q.hints.length) html+=`<div class="pq-hint">💡 ${q.hints[0]}</div>`;
+  html+=`<div class="pq-space" style="height:${space}px"></div>`;
+  return html+'</div>';
+}
+function printSolutionBlock(q, i, withSteps){
+  let html=`<div class="sol-item"><b>${i+1}.</b> ${q.qHtml}<br>`+
+    `<span class="ans">Solution: ${q.final}</span> · <b>Domain:</b> ${textoDominio(q.excluidos)}`;
+  if(withSteps && q.solucion) html+=`<div class="sol-steps">${q.solucion}\nResultado: ${q.final}</div>`;
+  return html+'</div>';
+}
+function printModelSheets(qs, opts, modelo){
+  const hoy=new Date().toLocaleDateString('es-ES');
+  const nivelTxt = opts.level==='mixto' ? 'Mixed (progressive difficulty)' : LEVELS.find(l=>l.id===opts.level).label;
+  const punt=Math.round(10/qs.length*100)/100;
+  let h=`<div class="sheet">
+    <h2>Examination of Algebraic Fractions${modelo?' · Model '+modelo:''}</h2>
+    <div class="sub">1st year of Baccalaureate ·: ${nivelTxt} · ${qs.length} questions${opts.teacher?' · '+opts.teacher:''}</div>
+    <div class="idline"><span>Name and surname:</span><span style="max-width:120px">${opts.group?opts.group:'Group:'}</span><span style="max-width:130px">Date: ${hoy}</span></div>
+    <div class="instr">Write all the factoring steps in the reserved space. Every question is worth ${(''+punt).replace('.',',')} punto${punt===1?'':'s'}.
+      It always simplifies the result to the maximum and indicates the values of x that do not belong to the domain.</div>`;
+  qs.forEach((q,i)=>{ h+=printQuestionBlock(q,i,opts.space,opts.hints); });
+  h+=`<div style="margin-top:18px;text-align:right;font-size:.8rem;color:#5b6a86">Nota: ______ / 10</div></div>`;
+  if(opts.solutions){
+    h+=`<div class="sheet">
+      <h2>Solution Sheet${modelo?' · Model '+modelo:''}</h2>
+      <div class="sub">Algebraic fraction examination · Level: ${nivelTxt} · For teacher use</div>`;
+    qs.forEach((q,i)=>{ h+=printSolutionBlock(q,i,opts.steps); });
+    h+=`<div style="margin-top:14px;font-size:.75rem;color:#5b6a86">Suggested criteria: ${(''+punt).replace('.',',')} punto${punt===1?'':'s'} by question; value the factorization and the procedure even if the final result is not completely simplified.</div></div>`;
+  }
+  return h;
+}
+function buildPrintExam(){
+  const opts={
+    level:document.getElementById('pLevel').value,
+    count:parseInt(document.getElementById('pCount').value,10),
+    space:parseInt(document.getElementById('pSpace').value,10),
+    models:parseInt(document.getElementById('pModels').value,10),
+    solutions:document.getElementById('pSolutions').checked,
+    steps:document.getElementById('pSteps').checked,
+    hints:document.getElementById('pHints').checked,
+    group:(document.getElementById('pGroup').value||'').trim(),
+    teacher:(document.getElementById('pTeacher').value||'').trim()
+  };
+  let html='';
+  if(opts.models===2){
+    const usados=new Set(), modeloA=printQuestions(opts.count,opts.level,usados);
+    html += printModelSheets(modeloA, opts, 'A');
+    html += printModelSheets(printTwin(modeloA,usados), opts, 'B');
+  } else {
+    html = printModelSheets(printQuestions(opts.count,opts.level), opts, '');
+  }
+  document.getElementById('printSheet').innerHTML=html;
+  closePrintDialog();
+  const w=document.getElementById('printWrap');
+  w.classList.add('show'); w.scrollTop=0; document.body.style.overflow='hidden';
+}
+
+/* ==========================================================
+   MOTOR DE LA APLICACIÓN
+   ========================================================== */
+let currentCat=categories[0].id, currentLevel='todos', current=null, actualCat=null;
+let score=0,total=0,streak=0,bestStreak=0,hintLevel=0,answered=false,mode='practica';
+let timerSec=0, timerInterval=null;
+let stats={}; categories.forEach(c=>stats[c.id]={correct:0,attempts:0});
+let history=[], failedQueue=[], exam=null;
+
+const $=id=>document.getElementById(id);
+const tabsEl=$('tabs'), levelBar=$('levelBar'), questionEl=$('question'), qtagEl=$('qtag');
+const scoreEl=$('score'), totalEl=$('total'), streakEl=$('streak'), bestStreakEl=$('bestStreak');
+const feedbackEl=$('feedback'), hintBox=$('hintBox'), solucionBox=$('solucionBox'), teoriaBox=$('teoriaBox'), ejemploBox=$('ejemploBox');
+const hintBtn=$('hintBtn'), solucionBtn=$('solucionBtn'), teoriaBtn=$('teoriaBtn'), ejemploBtn=$('ejemploBtn');
+const answerInput=$('answerInput'), domainInput=$('domainInput'), nextBtn=$('nextBtn');
+const examOverlay=$('examOverlay'), examGrade=$('examGrade'), examMeta=$('examMeta'), examTableBody=$('examTableBody'), examProgress=$('examProgress');
+const statsBody=document.querySelector('#errorTable tbody');
+const instructionsBox=$('instructionsBox');
+
+/* ---------- persistencia ---------- */
+const STORAGE_KEY = 'fraccionestrainerstatev3';
+function saveState(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify({score,total,streak,bestStreak,currentCat,currentLevel,stats,history,failedQueue}));}catch(e){}
+}
+function loadState(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY); if(!raw)return;
+  const s=JSON.parse(raw);
+  score=s.score||0; total=s.total||0; streak=s.streak||0; bestStreak=s.bestStreak||0;
+  currentCat=s.currentCat||categories[0].id; currentLevel=s.currentLevel||'todos';
+  if(s.stats) categories.forEach(c=>{if(s.stats[c.id]) stats[c.id]=s.stats[c.id];});
+  if(s.history) history=s.history;
+  if(s.failedQueue) failedQueue=s.failedQueue;
+ }catch(e){}
+}
+function resetState(){
+ if(!confirm('Are you sure you want to restart? All data from this session will be deleted.'))return;
+ if(exam){ clearTimeout(exam.espera); exam=null; }
+ localStorage.removeItem(STORAGE_KEY);
+ score=0;total=0;streak=0;bestStreak=0;history=[];failedQueue=[];currentLevel='todos';
+ categories.forEach(c=>stats[c.id]={correct:0,attempts:0});
+ renderTabs(); renderLevels(); updateHeaderStats(); updateStatsTable(); updateFailCount(); setModeUI('practica'); newQuestion();
+}
+
+/* ---------- render ---------- */
+function renderLevels(){
+ levelBar.querySelectorAll('.lvl').forEach(b=>b.remove());
+ LEVELS.forEach(l=>{
+  const b=document.createElement('button');
+  b.className='lvl'+(l.id===currentLevel?' active':''); b.dataset.l=l.id; b.textContent=l.label;
+  b.onclick=()=>{ if(mode==='examen'){alert('Finish or leave the exam to change your level.');return;} currentLevel=l.id; renderLevels(); saveState(); if(mode!=='repaso') newQuestion(); };
+  levelBar.appendChild(b);
+ });
+}
+function renderTabs(){
+ tabsEl.innerHTML='';
+ categories.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='tab'+(c.id===currentCat?' active':'');
+  b.innerHTML=`<span>${c.label}</span>`;
+  b.onclick=()=>{ if(mode==='examen') return; currentCat=c.id; if(mode==='repaso') setModeUI('practica'); renderTabs(); newQuestion(); };
+  tabsEl.appendChild(b);
+ });
+}
+
+/* ---------- modos ---------- */
+function setModeUI(m){
+ mode=m;
+ $('modePractica').classList.toggle('active', m==='practica');
+ $('modeExamen').classList.toggle('active', m==='examen');
+ $('modeRepaso').classList.toggle('active', m==='repaso');
+ const inExam = m==='examen';
+ hintBtn.style.display = inExam ? 'none' : 'inline-block';
+ solucionBtn.style.display = inExam ? 'none' : 'inline-block';
+ teoriaBtn.style.display = inExam ? 'none' : 'inline-block';
+ ejemploBtn.style.display = inExam ? 'none' : 'block';
+ instructionsBox.style.display = inExam ? 'none' : 'block';
+ tabsEl.style.display = (m==='practica') ? 'flex' : 'none';
+ examProgress.style.display = inExam ? 'block' : 'none';
+ document.querySelectorAll('.apoyo').forEach(e=>e.style.display=inExam?'none':'block');
+ nextBtn.textContent = inExam ? 'Leave blank ➜' : 'New financial year ➜';
+}
+function abandonarExamen(){
+ if(mode==='examen' && exam && exam.idx<exam.questions.length && !confirm('The exam is half done. You want to abandon him?')) return false;
+ if(exam) clearTimeout(exam.espera);
+ return true;
+}
+function setMode(m){
+ if(m==='examen'){ if(abandonarExamen()) startExam(); return; }
+ if(m==='repaso'){
+  if(failedQueue.length===0){ alert('You have no flaws to review! 🎉'); return; }
+  if(!abandonarExamen()) return;
+  exam=null; setModeUI('repaso'); newQuestion(); return;
+ }
+ if(!abandonarExamen()) return;
+ exam=null; setModeUI('practica'); renderTabs(); newQuestion();
+}
+
+/* ---------- temporizador ---------- */
+function startTimer(){
+ clearInterval(timerInterval); timerSec=0; $('timerVal').textContent='0s';
+ timerInterval=setInterval(()=>{ timerSec++; $('timerVal').textContent=timerSec+'s'; },1000);
+}
+
+/* ---------- nueva pregunta ---------- */
+function newQuestion(){
+ if(mode==='examen' && exam){
+  if(exam.idx>=exam.questions.length){ finishExam(); return; }
+  current=exam.questions[exam.idx]; actualCat=current.cat;
+  examProgress.textContent=`Question ${exam.idx+1} de ${exam.questions.length}`;
+ } else if(mode==='repaso'){
+  if(failedQueue.length===0){ alert('You\'ve gone over all your failures! 🎉'); setModeUI('practica'); newQuestion(); return; }
+  current=failedQueue[0]; actualCat=current.cat;
+ } else {
+  actualCat=currentCat;
+  current=generators[actualCat](currentLevel);
+ }
+ hintLevel=0; answered=false;
+ qtagEl.textContent = `${catLabel[actualCat]} · level ${(LEVELS.find(l=>l.id===current.level)||{}).label || current.level}`;
+ questionEl.innerHTML=current.qHtml;
+ answerInput.value=''; answerInput.disabled=false;
+ $('preview').innerHTML=''; $('clave').textContent='';
+ domainInput.value=''; domainInput.disabled=false;
+ $('domainRow').style.display = current.excluidos ? 'flex' : 'none';
+ document.querySelector('label[for="domainInput"]').textContent = actualCat==='contextos' ? 'Values of x that override a denominator:' : 'Values of x not allowed:';
+ feedbackEl.textContent=''; feedbackEl.style.color='';
+ hintBox.style.display='none'; hintBox.textContent='';
+ solucionBox.style.display='none';
+ teoriaBox.style.display='none';
+ ejemploBox.style.display='none';
+ hintBtn.disabled=false;
+ startTimer();
+ answerInput.focus();
+}
+function skipQuestion(){
+ if(mode==='examen' && exam){
+  if(!answered && confirm('Leave this question blank? It will count as not correct.')) grade(false,'(blank)',{motivo:'blank'});
+  return;
+ }
+ if(mode==='repaso' && !answered && failedQueue.length>1){ failedQueue.push(failedQueue.shift()); saveState(); }
+ newQuestion();
+}
+
+/* ---------- pistas / solución / teoría / ejemplo ---------- */
+function nextHintLevel(){
+ if(!current) return;
+ if(hintLevel>=current.hints.length) return;
+ hintLevel++;
+ hintBox.style.display='block';
+ hintBox.textContent=current.hints.slice(0,hintLevel).map((t,i)=>`Hint ${i+1} de ${current.hints.length}: ${t}`).join('\n');
+ if(hintLevel>=current.hints.length) hintBtn.disabled=true;
+}
+function toggleSolucion(){
+ const open = solucionBox.style.display==='block';
+ if(!open){
+  if(!answered){ current.ayuda=true; saveState(); }
+  solucionBox.style.display='block';
+  solucionBox.innerHTML = current.solucion.replace(/\n/g,'<br>') + `<span class="final">Final result: ${current.final}${current.excluidos?` · Domain: ${textoDominio(current.excluidos)}`:''}</span>`;
+ } else { solucionBox.style.display='none'; }
+}
+function toggleTeoria(){
+ const open = teoriaBox.style.display==='block';
+ teoriaBox.style.display = open ? 'none':'block';
+ if(!open) teoriaBox.innerHTML = M(TEORIA[actualCat] || TEORIA.simplificar);
+}
+function toggleEjemplo(){
+ const open = ejemploBox.style.display==='block';
+ ejemploBox.style.display = open ? 'none':'block';
+ if(!open){ ejVisto={cat:actualCat,n:0,paso:1}; pintarEjemplo(); }
+}
+
+/* ---------- comprobación de la respuesta ---------- */
+function checkAnswer(){
+ if(!current||answered) return;
+ const raw=(answerInput.value||'').trim();
+ if(raw===''){ feedbackEl.style.color='var(--red)'; feedbackEl.textContent='⚠ Write the final result before checking.'; return; }
+ const r=evaluarRespuesta(raw, current.final);
+ if(r.estado==='sintaxis'){ avisar('⚠ Check the script (it does not count as an attempt). '+r.msg); return; }
+ if(r.estado==='sinSimplificar' && mode!=='examen'){ avisar('🟡 You\'re good: it\'s equivalent, but it\'s still to be finished. '+r.msg+' It doesn\'t count as an attempt yet.'); return; }
+ let errorDominio='', dominio='';
+ if(current.excluidos){
+  dominio=domainInput.value.trim();
+  if(dominio===''){ avisar('⚠ Failed to indicate the values of x not allowed (domain).'); domainInput.focus(); return; }
+  const valores=leerDominio(dominio);
+  if(!valores){ avisar('⚠ Write the domain as numbers separated by commas, for example: 2, -3 (does not count as intent).'); domainInput.focus(); return; }
+  errorDominio=revisarDominio(valores,current);
+ }
+ if(r.estado==='correcto' && errorDominio && mode!=='examen'){ avisar('🟡 The expression is fine. '+errorDominio+' It doesn\'t count as an attempt yet.'); domainInput.focus(); return; }
+ const correct=r.estado==='correcto' && !errorDominio;
+ let motivo='', detalle='';
+ if(r.estado==='sinSimplificar'){ motivo='without simplifying'; detalle=r.msg; }
+ else if(r.estado==='incorrecto'){ motivo='incorrect result'; detalle=diagnosticar(raw,current); }
+ else if(errorDominio){ motivo='incorrect domain'; detalle=errorDominio; }
+ grade(correct, dominio ? `${raw} [dominio: ${dominio}]` : raw, {motivo, detalle});
+}
+function avisar(texto){ feedbackEl.style.color='#9a5b00'; feedbackEl.textContent=texto; answerInput.focus(); }
+function grade(correct, userAnswer, info={}){
+ const enExamen=mode==='examen';
+ const conAyuda=!enExamen && !!current.ayuda;
+ const reintento=!enExamen && !!current.fallado;
+ const puntua=!conAyuda && !reintento;
+ const otraVez=!correct && !enExamen && puntua;   // primer fallo: se puede reintentar
+ if(puntua){
+  total++; stats[actualCat].attempts++;
+  if(correct){ score++; streak++; stats[actualCat].correct++; if(streak>bestStreak) bestStreak=streak; }
+  else { streak=0; }
+ }
+ updateHeaderStats();
+ history.push({categoria:actualCat, nivel:current.level, modo:mode, pregunta:current.qHtml.replace(/<[^>]*>/g,' '), correcta:current.final, tuya:userAnswer, acierto:correct, ayuda:conAyuda, reintento, motivo:info.motivo||'', tiempo:timerSec});
+ if(history.length>300) history.shift();
+
+ if(otraVez){
+  current.fallado=true;
+  if(mode!=='repaso'){
+   const copy=Object.assign({},current,{cat:actualCat}); delete copy.fallado; delete copy.ayuda;
+   failedQueue.push(copy); if(failedQueue.length>40) failedQueue.shift();
+  }
+  updateFailCount(); updateStatsTable(); saveState();
+  avisar('❌ Not yet. '+info.detalle+' Try again (the retry no longer scores).');
+  feedbackEl.style.color='var(--red)';
+  return;
+ }
+ answered=true; answerInput.disabled=true; domainInput.disabled=true; clearInterval(timerInterval);
+ delete current.ayuda; delete current.fallado;
+ $('clave').textContent=(!enExamen&&current.clave)?'💡 To remember: '+current.clave:'';
+ const solucion=current.final+(current.excluidos?` · Domain: ${textoDominio(current.excluidos)}`:'');
+ feedbackEl.style.color = correct ? 'var(--green)' : 'var(--red)';
+ if(conAyuda){
+  feedbackEl.style.color='var(--purple)';
+  feedbackEl.textContent=(correct?'Matches the solution':`It doesn't match. ${info.detalle} Solution: ${solucion}`)+'. You had seen the solution: it does not count on your successes or on the streak.';
+ } else if(correct){
+  feedbackEl.textContent = reintento ? '✅ I do now. Well corrected.' : '✅ Right! Good work.';
+ } else {
+  feedbackEl.textContent=`❌ ${info.detalle||''} Solution: ${solucion}`;
+ }
+
+ if(mode==='repaso'){
+  if(correct && puntua) failedQueue.shift(); else failedQueue.push(failedQueue.shift());
+ }
+ updateFailCount(); updateStatsTable(); saveState();
+
+ if(enExamen&&exam){
+  exam.results.push({qHtml:current.qHtml, user:userAnswer, correctAns:solucion, ok:correct, motivo:info.motivo||'', detalle:info.detalle||''});
+  if(correct) exam.correct++;
+  exam.time+=timerSec; exam.idx++;
+  const enCurso=exam;
+  enCurso.espera=setTimeout(()=>{ if(exam!==enCurso) return; if(exam.idx>=exam.questions.length) finishExam(); else newQuestion(); }, 700);
+ }
+}
+
+/* ---------- examen digital ---------- */
+function startExam(){
+ if(exam) clearTimeout(exam.espera);
+ examOverlay.style.display='none';
+ const usados=new Set();
+ const cats=shuffle(categories).concat(shuffle(categories)).slice(0,10);
+ exam={questions:cats.map(c=>generarUnico(c.id,currentLevel,usados)), idx:0, correct:0, results:[], time:0};
+ setModeUI('examen'); newQuestion();
+}
+function finishExam(){
+ clearInterval(timerInterval);
+ const n=exam.questions.length, nota=Math.round(exam.correct/n*100)/10;
+ examGrade.textContent=`Note: ${(''+nota).replace('.',',')} / 10`;
+ examGrade.className='exam-grade '+(nota>=5?'aprobado':'suspenso');
+ const m=Math.floor(exam.time/60), s=exam.time%60;
+ examMeta.textContent=`${exam.correct} hits of ${n} · Time: ${m>0?m+' min ':''}${s} s`;
+ examTableBody.innerHTML='';
+ exam.results.forEach((r,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${i+1}</td><td style="text-align:left">${r.qHtml}</td><td>${r.user}</td><td>${r.correctAns}</td><td>${r.ok?'✅':'❌'}${r.motivo?`<br><small title="${r.detalle}">${r.motivo}</small>${r.detalle?`<br><small>${r.detalle}</small>`:''}`:''}</td>`;
+  examTableBody.appendChild(tr);
+ });
+ examOverlay.style.display='flex';
+}
+function exitExam(){ examOverlay.style.display='none'; exam=null; setModeUI('practica'); renderTabs(); newQuestion(); }
+
+/* ---------- estadísticas ---------- */
+function updateHeaderStats(){
+ scoreEl.textContent=score; totalEl.textContent=total; streakEl.textContent=streak; bestStreakEl.textContent=bestStreak;
+}
+function updateFailCount(){ $('failCount').textContent=failedQueue.length; }
+function updateStatsTable(){
+ statsBody.innerHTML='';
+ categories.forEach(c=>{
+  const s=stats[c.id];
+  const pct = s.attempts>0 ? Math.round((s.correct/s.attempts)*100) : 0;
+  const color = s.attempts===0 ? '#ccd6ec' : (pct>=75?'var(--green)':pct>=50?'var(--orange)':'var(--red)');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td style="text-align:left">${c.label}</td><td>${s.correct}</td><td>${s.attempts}</td><td>${s.attempts>0?pct+'%':'-'}<div class="pct-bar"><div style="width:${pct}%;background:${color}"></div></div></td>`;
+  statsBody.appendChild(tr);
+ });
+}
+
+function exportCSV(){
+ if(history.length===0){ alert('There is no history to export yet.'); return; }
+ let csv='Categoria;Nivel;Modo;Pregunta;ResultadoCorrecto;TuRespuesta;Acierto;TiempoSeg\n';
+ history.forEach(h=>{
+  const esc=s=>('"'+String(s).replace(/"/g,'""')+'"');
+  csv+=[esc(catLabel[h.categoria]||h.categoria), esc(h.nivel), esc(h.modo), esc(h.pregunta), esc(h.correcta), esc(h.tuya), esc((h.acierto?'Right':'Incorrect')+(h.motivo?' ('+h.motivo+')':'')+(h.ayuda?' · with solution view':h.reintento?' · reintento':'')), esc(h.tiempo)].join(';')+'\n';
+ });
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a'); a.href=url; a.download='historial_fracciones.csv';
+ document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ URL.revokeObjectURL(url);
+}
+
+/* ---------- arranque ---------- */
+pintarGuia();
+pintarDetective();
+document.addEventListener('keydown',e=>{ if(e.key==='Enter' && answered && mode!=='examen' && e.target===document.body) skipQuestion(); });
+loadState();
+updateHeaderStats();
+renderTabs();
+renderLevels();
+updateStatsTable();
+updateFailCount();
+setModeUI('practica');
+newQuestion();
+</script>
+<script>document.documentElement.lang='es'; function cambiarIdioma(l){ if(l==='es') return; if(mode==='examen'&&exam&&exam.idx<exam.questions.length&&!confirm('If you change your language, you will miss the current exam. Continue?')) return; try{localStorage.setItem('fraccionesIdioma',l)}catch(e){} location.hash=l; location.reload(); }</script></body>
+</html>

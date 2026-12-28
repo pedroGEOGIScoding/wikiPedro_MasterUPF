@@ -1,0 +1,348 @@
+---
+title: "Topic 1.3 Classification of matrices"
+subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Matrices (Part 3 of 17)"
+filename: 03-clasificacion-matrices
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Classification of matrices according to their shape, rectangular matrix and square matrix, order of a square matrix, matrix row column y matrix and their role as vectors, null matrix of each dimension and why there are many null matrices, first contact with the transpose and with the exchange of rows by columns, complete schema of types by form and criteria for classifying any matrix safely."
+categories: [matrices, Classification, Square Matrix, Row Matrix, Column Matrix, null matrix, Transpose, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Why we need to classify
+
+Until now a matrix was simply a table of numbers. It might seem that this is enough, but as soon as you start operating an uncomfortable fact appears: ** not all matrices behave the same**. Two matrices can be added only if they have the same dimension. Two matrices can be multiplied only if the columns of the first coincide in number with the rows of the second. A matrix can only be squared if it is square. Only some matrices have inverse. And there are matrices that, multiplied by any other, leave it the same.
+
+All these differences depend on the **form** of the matrix and the **disposition of their zeros**. That is why the vocabulary of types that is introduced in this section is not a decorative catalog: it is the way to know in advance what can be done with a matrix and what not.
+
+In this section we classify the matrices according only to their form – how many rows and how many columns they have – and we also present two types that depend on their elements and that are needed immediately: the null matrix y, as an advance, the transpose. The fine classification of square matrices, which is much richer, is the content of part 4.
+
+## The criterion of the shape: rectangular and square
+
+::: {.callout-note}
+## Rectangular matrix and square matrix
+
+Let $A$ be a dimension matrix $m\times n$.
+
+- If the number of rows is ** other than ** the number of columns, $m\ne n$ the matrix is called **rectangular **.
+- If the number of rows ** coincides** with that of columns, $m=n$, the matrix is called **square**, and that common number $n$ is called **order** of the matrix. It is then said that $A$ is a square matrix of order $n$, and its dimension $n\times n$ is often abbreviated by simply writing $n$.
+:::
+
+For example,
+
+$$
+A=\begin{pmatrix} 1 & 0 & 5 \\ 2 & 3 & 6 \end{pmatrix}
+\qquad\text{is rectangular in dimension } 2\times 3,
+$$
+
+while
+
+$$
+B=\begin{pmatrix} 2 & 4 & 5 \\ 0 & 3 & 2 \\ 1 & 3 & 0 \end{pmatrix}
+\qquad\text{is square of order } 3 .
+$$
+
+The distinction seems minor and yet it changes everything. In a square matrix it makes sense to talk about **diagonal**, of **powers** $A^2$, $A^3$, ..., of **reverse** and of **determinant**; in a rectangular shape, none of those four things exist. In fact, almost all the interest of matrix algebra is concentrated in squares, and rectangulars appear mostly as data tables and as matrices of coefficients of systems of equations.
+
+::: {.callout-important}
+## “Square” does not mean “with the same numbers”
+
+A matrix is squared by its **form**, not because of its content. These two are squares of order $2$:
+
+$$
+\begin{pmatrix} 7 & 0 \\ -1 & 4 \end{pmatrix}
+\qquad\text{and}\qquad
+\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
+$$
+
+and this is not even if it has four elements:
+
+$$
+\begin{pmatrix} 1 & 2 & 3 & 4 \end{pmatrix}.
+$$
+
+To decide this, it is enough to count horizontal and vertical lines. Nothing more.
+:::
+
+## Inside the rectangulars: matrices row y matrices column
+
+Between the rectangular matrices there are two extreme cases that receive their own name because they appear continuously.
+
+::: {.callout-note}
+## Row matrix y Column matrix
+
+- One **row Matrix** it has only one row. Its dimension is $1\times n$.
+- One **column Matrix** it has only one column. Its dimension is $m\times 1$.
+:::
+
+Examples of row matrices:
+
+$$
+\begin{pmatrix} 2 & 3 \end{pmatrix}_{1\times 2},
+\qquad
+\begin{pmatrix} 1 & 0 & -3 \end{pmatrix}_{1\times 3},
+\qquad
+\begin{pmatrix} 3 & 5 & 2 & -3 \end{pmatrix}_{1\times 4}.
+$$
+
+Examples of column matrices:
+
+$$
+\begin{pmatrix} 2 \\ 3 \end{pmatrix}_{2\times 1},
+\qquad
+\begin{pmatrix} 1 \\ 0 \\ -3 \end{pmatrix}_{3\times 1},
+\qquad
+\begin{pmatrix} 3 \\ 5 \\ 2 \\ -3 \end{pmatrix}_{4\times 1}.
+$$
+
+These thin matrices are also called **row Vectors** and **column Vectors**, and not by whim: a vector of the plane, $(3,-1)$, or space, $(2,0,5)$, is exactly an ordered list of numbers, i.e. a row matrix. Writing it vertically, as column matrix, is the usual thing when you want to multiply by a matrix, because the product of matrices requires that the dimensions fit in a very specific way.
+
+You have to retain an idea that will be used in part 9: **any row of an matrix is, by itself, a row matrix, and any column is a column matrix**. When a matrix $A$ of dimension $m\times n$ is decomposed into its rows $F_1$, $F_2$, ..., $F_m$, it is seen as a stack of $m$ matrices $1\times n$. And when the basic operation of the product is defined as “row by column”, a matrix $1\times n$ is being multiplied by a matrix $n\times 1$ to obtain a single number.
+
+A curious case: a dimension matrix $1\times 1$, such as $\begin{pmatrix} 3 \end{pmatrix}$, is both row matrix, column matrix and order square matrix $1$. It is the matrix that most closely resembles a number, although formally it is not.
+
+## The null matrix
+
+::: {.callout-note}
+## Definition of null matrix
+
+It's called **null matrix**, or zero matrix, to that in which **all** its elements are zero. It is represented with the symbol $0$, and if you want to specify its size, $0_{m\times n}$ or, if it is square of order $n$, $0_n$.
+:::
+
+The important thing here is that **there is a null matrix for each dimension**, and they are all written with the same symbol:
+
+$$
+0_{2\times 1}=\begin{pmatrix} 0 \\ 0 \end{pmatrix},
+\qquad
+0_{1\times 2}=\begin{pmatrix} 0 & 0 \end{pmatrix},
+\qquad
+0_{2}=\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
+\qquad
+0_{2\times 3}=\begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+$$
+
+The four are different from each other – they do not have the same dimension, so by the definition of the previous section they are not equal – but they all fulfill the same role: that of ** neutral element of the sum** within their size. In part 7 we will see that $A+0=A$, provided that $0$ has exactly the dimension of $A$.
+
+The null matrix is also the protagonist of one of the most famous surprises of the subject. With real numbers, if a product is zero, some of the factors are zero. With matrices this ** ceases to be true **: there exist matrices $A\ne 0$ and $B\ne 0$ whose product is the null matrix. We’ll check it out in part 10, and it’s one of the reasons you can’t happily “split” matrices or simplify factors.
+
+::: {.callout-caution}
+## Beware of the symbol $0$
+
+The same symbol designates the number zero and the null matrix, and it must be deduced from the context which is which. In an expression like $A+B=0$, $0$ is the null matrix of the dimension of $A$; in $\det(A)=0$, $0$ is the number zero.
+
+An additional caveat: that a matrix has many zeros** does not** makes it the null matrix. The null matrix has them **all** zero, without exception. And do not confuse the null matrix with the identity matrix, which we will study in part 4: the null is the neutral of the sum and the identity is the neutral of the product.
+:::
+
+## Advance: the transpose
+
+Although the transposition has its own section – part 5 – it should be presented now, because it appears in the classification of square matrices and because it explains at a stroke the relationship between row matrices y column matrices.
+
+::: {.callout-note}
+## Definition of transpose
+
+Given a matrix $A$ of dimension $m\times n$, it is called **transpose** of $A$, and denoted $A^{t}$, to the matrix of dimension $n\times m$ that is obtained ** by changing the rows in order by columns**: row $i$ of $A$ becomes column $i$ of $A^{t}$.
+
+In element notation, if $A=(a_{ij})$ then $A^{t}=(a_{ji})$.
+:::
+
+For example, given
+
+$$
+A=\begin{pmatrix} 2 & -3 & 1 \\ 0 & 4 & 5 \end{pmatrix}
+$$
+
+$2\times 3$, its transposition is
+
+$$
+A^{t}=\begin{pmatrix} 2 & 0 \\ -3 & 4 \\ 1 & 5 \end{pmatrix}
+$$
+
+of dimension $3\times 2$. The first row of $A$, $(2,\ -3,\ 1)$, has become the first column of $A^{t}$; the second row, in the second column.
+
+Here are three immediate consequences that should be clear from now on:
+
+1. The transpose of a ** row matrix** is a ** column matrix** with the same numbers, and vice versa. Those two matrices of the previous section that contained $1$, $2$ and $3$ but were not the same are, precisely, one transpose of the other.
+2. When transposed, the dimension $m\times n$ becomes $n\times m$. Therefore, ** only if the matrix is square ** its transpose has the same dimension as it.
+3. Transpose twice returns the starting matrix: $(A^{t})^{t}=A$.
+
+Whether or not a square matrix matches its transpose gives rise to two important types, the **symmetric** ($A=A^{t}$) and **antisymmetric** ($A^{t}=-A$), this is discussed in Part 6.
+
+## Scheme of the classification by form
+
+Gathering all of the above, any matrix falls into one of these categories:
+
+| Type | Condition | Dimension | Example |
+|---|---|---|---|
+| Row Matrix | a single row | $1\times n$ | $\begin{pmatrix} 1 & 0 & 4 \end{pmatrix}$ |
+| Column Matrix | a single column | $m\times 1$ | $\begin{pmatrix} 2 \\ -1 \end{pmatrix}$ |
+| Rectangular matrix | $m\ne n$ | $m\times n$ | $\begin{pmatrix} 1 & 0 & 2 \\ 3 & 1 & 5 \end{pmatrix}$ |
+| Square Order Matrix $n$ | $m=n$ | $n\times n$ | $\begin{pmatrix} 0 & 2 \\ 1 & 4 \end{pmatrix}$ |
+| Null matrix | all zero elements | anyone | $\begin{pmatrix} 0 & 0 \\ 0 & 0 \\ 0 & 0 \end{pmatrix}$ |
+
+Note that the categories ** are not exclusive**. A row matrix $1\times 4$ is also rectangular. A null matrix of order $3$ is also square. A matrix $1\times 1$ is row, column and square at the same time. When an exam asks for “classify this matrix”, the correct answer usually includes **various** labels, not a single one, and it is convenient to give them all ordered from the general to the particular: “it is a square matrix of order $3$, and in addition it is null”.
+
+### Example 1. Classification of a group of matrices
+
+Let’s classify these five:
+
+$$
+A=\begin{pmatrix} -2 & 1 & 0 \end{pmatrix},\quad
+B=\begin{pmatrix} 4 \\ 7 \end{pmatrix},\quad
+C=\begin{pmatrix} 0 & 0 \\ 0 & 0 \\ 0 & 0 \end{pmatrix},\quad
+D=\begin{pmatrix} 1 & 2 & 0 \\ 0 & 4 & 2 \\ 1 & 0 & 1 \end{pmatrix},\quad
+E=\begin{pmatrix} 1 & 0 & 5 \\ 2 & 3 & 6 \end{pmatrix}
+$$
+
+- $A$ he has a row y three columns: it is one **row Matrix** of dimension $1\times 3$; being $1\ne 3$, it is also rectangular.
+- $B$ has two rows and one column: it is a **column Matrix** of dimension $2\times 1$, it is also rectangular.
+- $C$ has three rows and two columns and all its elements are worth zero: it is a **null matrix** of dimension $3\times 2$, it is also rectangular. It is not square, so it cannot be called $0_3$; it is written $0_{3\times 2}$.
+- $D$ has three rows and three columns: it is a **square Order Matrix $3$**. Its elements do not follow any special pattern, so that inside the squares it does not get another name.
+- $E$ has two rows and three columns: it is **rectangular** of dimension $2\times 3$, and it's neither row, nor column, nor null, nor square.
+
+### Example 2. Write matrices with form conditions
+
+Write an example of each of these matrices: a) a row matrix with four columns; b) a column matrix with four rows; c) a square matrix of order $4$; d) the null matrix of dimension $2\times 3$.
+
+a) It should have dimension $1\times 4$, for example $\begin{pmatrix} 3 & -1 & 0 & 2 \end{pmatrix}$.
+
+b) It must have dimension $4\times 1$:
+
+$$
+\begin{pmatrix} 3 \\ -1 \\ 0 \\ 2 \end{pmatrix}
+$$
+
+It is, in fact, the transpose of the former.
+
+c) It must have dimension $4\times 4$, i.e. sixteen elements:
+
+$$
+\begin{pmatrix} 1 & 2 & 0 & 1 \\ 0 & 3 & 1 & 1 \\ 2 & 0 & 1 & 3 \\ 1 & 1 & 0 & 2 \end{pmatrix}
+$$
+
+d) The null matrix of that dimension is unique:
+
+$$
+0_{2\times 3}=\begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+
+It is worth noting the difference between paragraphs a), b) and c), where there are ** infinite** valid examples, and d), where there is ** only one**: fixed the dimension, the null matrix is completely determined.
+
+### Example 3. Deduct the type from the dimension of another matrix
+
+If $A$ is a dimension matrix $3\times 5$, what type is it $A^{t}$? And what can be said of a matrix $B$ such that $B$ and $B^{t}$ have the same dimension?
+
+$A$ is rectangular, with more columns than rows. Its transpose has dimension $5\times 3$, then $A^{t}$ is also rectangular, but now with more rows than columns. Neither is row or column.
+
+For the second question: if $B$ is $m\times n$, then $B^{t}$ is $n\times m$. Both of them have the same dimension obligates that $m=n$, that is, $B$ it must be **square**. This small reasoning is what justifies that only square matrices can be symmetrical: to be able to compare $B$ with $B^{t}$ it is necessary, first of all, that they have the same shape.
+
+### Applet · Matrix Sorter {.unnumbered}
+
+Type any matrix, or use the stage buttons, and the applet will tell you **all** the labels that correspond to it, explaining in each case why yes or no. Try modifying a single element  for example, breaking a zero in a corner  and see which tags get lost. In challenge mode, try to guess the classification before you unclog it.
+
+::: {#panel-clasifica .applet-panel data-applet-mtx="clasifica"}
+:::
+
+## Typical Mistakes When Sorting
+
+::: {.callout-caution}
+## What Fails Most
+
+**Confusing dimension with number of elements.** A matrix $2\times 3$ and a $3\times 2$ both have six elements and are not of the same type nor can they be added together. The dimension is a **pair** of numbers and must always be given in the order rows by columns.
+
+**Call a “fat” matrix square.** The only criterion is $m=n$. A matrix $2\times 4$ is neither square nor like it, although it has many elements.
+
+**Give only one label.** Categories overlap. A null matrix of order $2$ is null, square, diagonal, upper triangular, lower triangular and symmetrical at the same time. In a grading exercise, falling short also subtracts.
+
+**Say “the null matrix” without indicating the dimension.** There are infinite null matrices, one for each dimension, and they are distinct from each other. When the context doesn’t clarify, you have to write $0_{m\times n}$.
+
+**Transpose by "spinning" the matrix.** The transposition is not a rotation or any symmetry: row $1$ becomes column $1$, row $2$ column $2$, and so on, preserving the order. If when transposing you also reverse the order of the elements within the row, the result is incorrect.
+:::
+
+::: {.callout-tip}
+## What is each type for?
+
+**Matrix row y matrix column** are the mathematical way to write a list of data: the prices of several products, the coordinates of a point, the probabilities of several events. In economics, a price row vector multiplied by a column of quantities vector directly gives the total expense, and that product  that of part 9  is the most elementary matrix operation there is.
+
+**Rectangular matrices** are the data tables: surveys, production, notes, sales. And they are also the matrices of coefficients of systems of equations, where the number of rows is that of equations and that of columns that of unknowns, two numbers that do not have to coincide.
+
+**Square matrices** are those that describe relationships of a set with itself  connections between cities, transitions between states, links between web pages  and those that represent geometric transformations such as turns and symmetries. They are the only ones that can be raised to powers, and that is why they are the ones that appear when studying how a system evolves by repeating a process many times: multiply $n$ times by the same matrix describes the state after $n$ stages.
+
+**The null matrix** is the starting point of everything: the "there is nothing" state, the neutral of addition, the result of subtracting a matrix from itself.
+:::
+
+## Summary of paragraph
+
+- According to its shape, a dimension matrix $m\times n$ is **rectangular** if $m\ne n$ and **square of order $n$** if $m=n$.
+- A ** row matrix ** has dimension $1\times n$ and a ** column matrix ** dimension $m\times 1$. Both are particular cases of rectangular matrix, except for the matrix $1\times 1$, which is also square.
+- Each row of an matrix is a row matrix y each column is a column matrix; on this idea the product of matrices is built.
+- The **null matrix** has all its elements equal to zero; there is one for each dimension and it is denoted $0_{m\times n}$. It is the neutral element of the sum.
+- The **transpose** $A^{t}$ is obtained by changing rows by columns; if $A$ is $m\times n$, then $A^{t}$ is $n\times m$, and $(A^{t})^{t}=A$. Only square matrices have the same dimension as their transpose.
+- The categories are not exclusive: when classifying you have to give **all** the corresponding labels, and in the access tests it is valued to justify each one.
+
+## Proposed exercises
+
+1. Classify each of these matrices by indicating their dimension and **all** the names that correspond to them:
+$$
+A=\begin{pmatrix} 7 & 0 & 1 & 2 \end{pmatrix},\quad
+B=\begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix},\quad
+C=\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix},\quad
+D=\begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 4 \\ 1 & 2 & 0 \\ 0 & 3 & 5 \end{pmatrix},\quad
+E=\begin{pmatrix} 5 \end{pmatrix}.
+$$
+
+2. Write, if possible, an example of: a) rectangular matrix of order $3$; b) square matrix with six elements; c) row matrix that is also null; d) square matrix of order $2$ that is both row.
+
+3. A matrix has $12$ elements. What dimensions can it have? In which of these cases is it square? In which is row or column matrix?
+
+4. Write the transpose of
+$$
+A=\begin{pmatrix} 2 & -1 & 3 & 5 \\ 4 & 2 & 0 & 1 \end{pmatrix}
+$$
+and indicates the dimension of $A$ and $A^{t}$.
+
+5. Let $A$ be a dimension matrix $4\times 7$. Say, reasoning the answer, what is the dimension of $A^{t}$, of $(A^{t})^{t}$ and whether any of the three matrices can be square.
+
+6. Write the dimension matrix $3\times 3$ defined by $a_{ij}=0$ for all values of $i$ and $j$, and explain why that matrix simultaneously meets several of the definitions in this section.
+
+7. Five cities are linked by bus lines. Explain what form the matrix will have that records with a $1$ the existence of direct line between each pair of cities and with a $0$ its absence, and tell what type it is. What if we were to register, instead, the lines between those five cities and three airports?
+
+8. Reason if these statements are true or false: a) every null matrix is square; b) every square matrix of order $1$ is row matrix; c) if $A$ is rectangular, $A^{t}$ it is also rectangular; d) two matrices with the same number of elements have the same dimension.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $A$ is of dimension $1\times 4$: matrix **row** and rectangular. $B$ is $3\times 1$: matrix **column**, rectangular and also **null**, $0_{3\times 1}$. $C$ is $2\times 2$: matrix **square Order $2$**. $D$ is $4\times 3$: **rectangular**, no more labels. $E$ is $1\times 1$: it is both a matrix **row**, matrix **column** and matrix **square Order $1$**.
+
+**2.** a) Not possible: the word “order” is only used with square matrices, and a square matrix is not rectangular. If the statement wanted to say “of dimension $3\times n$”, it would be worth for example one $3\times 5$. b) It is also not possible: a square matrix of order $n$ has $n^2$ elements, and $6$ is not a perfect square. c) Yes: $\begin{pmatrix} 0 & 0 & 0 \end{pmatrix}$, the null matrix $0_{1\times 3}$. d) It is not possible: a square matrix of order $2$ has two rows, and a row matrix has only one.
+
+**3.** The possible dimensions are the pairs whose product is $12$: $1\times 12$, $2\times 6$, $3\times 4$, $4\times 3$, $6\times 2$ and $12\times 1$. None is square, because $12$ it is not a perfect square. It is row matrix in case $1\times 12$ and column matrix in case $12\times 1$.
+
+**4.** Exchanging rows by columns:
+$$
+A^{t}=\begin{pmatrix} 2 & 4 \\ -1 & 2 \\ 3 & 0 \\ 5 & 1 \end{pmatrix}
+$$
+$A$ it has dimension $2\times 4$ and $A^{t}$ it has dimension $4\times 2$.
+
+**5.** $A^{t}$ it has dimension $7\times 4$, because when transposing rows and columns are exchanged. $(A^{t})^{t}$ it has dimension $4\times 7$ again, that is, it is its own $A$. None can be square, since $4\ne 7$: a matrix and its transpose only have the same dimension when the starting matrix is square.
+
+**6.** The matrix is
+$$
+0_3=\begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+It **null**, because all its elements are worth zero, and it is **square Order $3$**, because it has as many rows as columns. When we study part 4 you will see that it is also diagonal, upper triangular and lower triangular, since all the conditions of those types refer to certain elements being zero, and here they are all.
+
+**7.** As the five cities relate to themselves, rows and columns represent the same set: the matrix has five rows and five columns, that is, it is ** square of order $5$**. In addition, since the existence of a line between two cities does not depend on meaning, it will coincide with its transpose, and its main diagonal will be zeros if the lines of a city are not counted with itself. If instead we cross five cities with three airports, rows and columns describe different sets and the matrix would be **rectangular** of dimension $5\times 3$.
+
+**8.** (a) **False**: there are null matrices of any dimension, such as $0_{2\times 3}$. (b) **True**: a Matrix $1\times 1$ has a single row, then is row matrix (and also column). c) **False** in general, in terms of appearance, but **true** as an affirmation: yes $A$ is $m\times n$ with $m\ne n$, then $A^{t}$ is $n\times m$ and it continues to fulfill that its two dimensions are different, then it is also rectangular. d) **False**: $\begin{pmatrix} 1 & 2 & 3 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ have three elements each and dimensions $1\times 3$ and $3\times 1$.
+:::

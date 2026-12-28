@@ -1,0 +1,365 @@
+---
+title: "Topic 8.3 Graphic representation of functions"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Applications of the derivative (Part 3 of 5)"
+filename: 03-representacion-grafica-funciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The complete script for drawing any function without tabulating points like domain, cuts with axes, symmetries, asymptotes, monotony and curvature. And the reverse exercise, sketch a graph from a list of features."
+categories: [derived, Applications, Representation of Functions, Domain, Symmetry, Asymptotes, Outline, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Draw without tabulation
+
+In compulsory education you drew functions by making a table of values: you chose a few $x$, you calculated their $y$, you marked the points and the unions. It works with straight lines and parables, and nothing else.
+
+The problem is that ** a table of values does not guarantee anything that happens between the points **. You could tabulate $x=-2,-1,0,1,2$ on a function that has a vertical asymptote at $x=0{,}5$, not notice it, and join with a smooth curve what actually shoots to infinity.
+
+::: {.callout-note}
+## The change of method
+
+Now you are going to do the opposite: first ** you deduce** the properties of the function, and only at the end you draw. The specific points you calculate will be very few, and you will choose them because they are important, not because they are comfortable.
+
+The result is not an approximate drawing: it is a graph **justified**, where every stretch has a reason behind it that you can write.
+:::
+
+## The complete script
+
+Six paragraphs, in that order. Order matters, because each step uses information from the previous ones.
+
+1. **Domain**
+2. **Cuts with axes**
+3. **Symmetries**
+4. **Asymptotes and infinite branches**
+5. **Monotony and extremes**
+6. **Curvature and Turning Points**
+
+And with all that, the drawing.
+
+::: {.callout-tip}
+## Why this order
+
+Dominance comes first because it delimits the playing field: there is no point in studying growth at points where the function does not exist.
+
+Asymptotes go before monotony because they tell you where the branches are headed, and that helps you interpret the signboard.
+
+And the curvature goes to the end because it is the hue that rounds the outline, not what structures it.
+:::
+
+## Step 1: Domain
+
+The domain is the set of values of $x$ where the function exists. In high school there are only three reasons to exclude a value:
+
+| Status | Condition | Example |
+|---|---|---|
+| Null denominator | The denominator must be non-zero | $\dfrac{1}{x-3}$ excludes $x=3$ |
+| Index root even | The radicand must be greater than or equal to zero | $\sqrt{x-1}$ demand $x \geq 1$ |
+| Logarithm | The argument must be strictly positive | $\ln(x)$ demand $x>0$ |
+
+A **polynomial** has none of those three things, so your domain is always $\mathbb{R}$. It is the most comfortable case and the one in the next section.
+
+## Step 2: Cutting with the shafts
+
+**Cut with the shaft $Y$.** It is obtained by substituting $x=0$. There is at most one, and there is none if $0$ it is not in the domain.
+
+$$
+\text{Period } (0, f(0))
+$$
+
+**Cuts with the shaft $X$.** These are the solutions of $f(x)=0$. There may be several, one or none.
+
+$$
+f(x) = 0 \ \Longrightarrow \ \text{points } (x_i, 0)
+$$
+
+::: {.callout-important}
+## In a fraction, only the numerator
+
+To solve $\dfrac{P(x)}{Q(x)} = 0$ it is enough to nullify the **numerator**, because a fraction is worth zero when its numerator is worth zero.
+
+But you have to check later that that solution ** is in the domain **. If it also nullifies the denominator, it is not a cut: it is an excluded point.
+:::
+
+## Step 3: Symmetries
+
+Only two types are searched, and both are checked by calculating $f(-x)$ and comparing it to $f(x)$.
+
+**Par function.** If $f(-x) = f(x)$, the graph is symmetrical with respect to ** axis $Y$**. The left half is the reflection of the right.
+
+**Odd function.** If $f(-x) = -f(x)$, the graph is symmetric with respect to **origin **. The left half is the right turned half a turn.
+
+If neither occurs, it is said to have no symmetry, and no further investigation is undertaken.
+
+::: {.callout-tip}
+## The Shortcut of Exponents
+
+In a polynomial the check is immediate:
+
+- If **all** exponents are pairs, the function is even. Example: $x^4-3x^2+1$.
+- If **all** are odd, the function is odd. Example: $x^3-2x$.
+- If they are mixed, there is no symmetry. Example: $x^3+x^2$.
+
+The term constant counts as a par exponent, because $5 = 5x^0$.
+:::
+
+::: {.callout-note}
+## Why it is worth looking for symmetry
+
+A symmetry ** reduces the work by half **. If you know that the function is even, you study only $x \geq 0$ and draw the other half reflecting.
+
+And it works as an error control: if at the end of your table of signs it turns out that the sections are not symmetrical and you had detected even symmetry, you have made a mistake in some step.
+:::
+
+## Step 4: Asymptotes and infinite branches
+
+An asymptote is a line that the graph approaches indefinitely. There are three classes, and they should be ordered.
+
+### Vertical asymptotes
+
+They are line $x=a$ where the function is fired to infinity:
+
+$$
+\lim_{x \to a} f(x) = \pm\infty
+$$
+
+They are looking for points that **are not in the domain**. In a rational function, the zeros of the denominator.
+
+You have to study the behavior ** on each side **, because it does not have to be the same: the function can go to $+\infty$ on the left and $-\infty$ on the right.
+
+### Horizontal asymptotes
+
+They are line $y=L$ to which the function approaches when moving away:
+
+$$
+\lim_{x \to \pm\infty} f(x) = L
+$$
+
+A function has a maximum of two, one for each side, and the usual thing is that it is the same.
+
+### Oblique Asymptotes
+
+They are line $y=mx+n$ to which the graph approaches when moving away. They can only exist if **there is no** horizontal asymptote on that side: they are alternatives, not consistent.
+
+In a rational function they occur when the degree of the numerator exceeds by ** exactly one** that of the denominator, and are obtained by dividing the polynomials.
+
+::: {.callout-warning}
+## A polynomial has no asymptotes
+
+None of the three. It has no verticals because its domain is everything $\mathbb{R}$. And it has neither horizontal nor oblique because its branches grow faster than any straight line, unless the polynomial is of degree one, and then the function already **is** a straight line.
+
+What a polynomial has are **infinite branches**, which are described with boundaries but are not asymptotes. This is a distinction that should be well written.
+:::
+
+## Step 5: Monotony and extremes
+
+You have already mastered paragraph 1. The operational summary:
+
+1. Calculate $f'(x)$.
+2. Resolve $f'(x)=0$.
+3. The domain is split with those points ** and the points excluded from the domain **.
+4. Study the sign at each interval.
+5. Classify the extremes by changing sign or with $f''$.
+
+::: {.callout-important}
+## Excluded points also split the table
+
+This is a classic oblivion. If the function has a vertical asymptote at $x=2$, that value should appear as a cut in the sign table even though $f'(2)$ is not worth zero.
+
+The reason is that the sign of $f'$ can also change when crossing a discontinuity, not just when passing through a zero.
+:::
+
+## Step 6: Bend and inflection points
+
+Paragraph 2. The summary:
+
+1. Calculate $f''(x)$.
+2. Resolve $f''(x)=0$.
+3. Split the domain with those points and those excluded.
+4. Study the sign: convex positive, concave negative.
+5. Confirm each inflection by checking the **change** of a sign.
+
+In rational functions the second derivative is usually unpleasant to calculate. If the statement does not explicitly ask for it, with the first five steps you already have enough for a correct outline.
+
+## The script applied, with a complete example
+
+Represents $f(x) = \dfrac{x^2}{x^2-1}$.
+
+**1. Dominion.** The denominator $x^2-1$ is annulled in $x=-1$ and $x=1$. Therefore:
+
+$$
+\mathrm{Dom}(f) = \mathbb{R} - \{-1, 1\}
+$$
+
+**2. Cuts.** We nullify the numerator: $x^2=0$ gives $x=0$. And $0$ it is in the domain, then it cuts at the origin. With the axis $Y$: $f(0)=\dfrac{0}{-1}=0$. The only cut is $(0,0)$.
+
+**3. Symmetry.** Substitute:
+
+$$
+f(-x) = \frac{(-x)^2}{(-x)^2-1} = \frac{x^2}{x^2-1} = f(x)
+$$
+
+It is **par**: symmetrical with respect to the axis $Y$. This tells us that whatever happens in $x=1$ will happen the same way in $x=-1$.
+
+**4. Asymptotes.** The numerator is not annulled in $x=-1$ and $x=1$. And horizontal:
+
+$$
+\lim_{x\to\pm\infty} \frac{x^2}{x^2-1} = 1
+$$
+
+because the degrees are equal and the quotient of main coefficients is $\tfrac{1}{1}$. The horizontal asymptote is $y=1$.
+
+**5. Monotony.** By the quotient rule:
+
+$$
+f'(x) = \frac{2x(x^2-1) - x^2\cdot 2x}{(x^2-1)^2} = \frac{2x^3-2x-2x^3}{(x^2-1)^2} = \frac{-2x}{(x^2-1)^2}
+$$
+
+The denominator is squared, so it's always positive. The sign decides it $-2x$: positive if $x<0$, negative if $x>0$.
+
+Starting with the excluded points and zero:
+
+| Interval | Sign of $f'$ | Behaviour |
+|---|---|---|
+| $(-\infty,-1)$ | $+$ | increases |
+| $(-1,0)$ | $+$ | increases |
+| $(0,1)$ | $-$ | decreases |
+| $(1,+\infty)$ | $-$ | decreases |
+
+In $x=0$ go from growing to decreasing: there are **relative Maximum** in $(0,0)$.
+
+**6. The drawing.** This can already be traced. Three branches: the left goes up from $y=1$ towards $+\infty$ sticking to $x=-1$; the central one is a hill with vertex at the origin that goes down towards $-\infty$ on both sides; the right goes down from $+\infty$ until approaching $y=1$.
+
+::: {.callout-note}
+## A detail that usually surprises
+
+The central branch has a maximum at $(0,0)$, but that value **zero is less** than the $1$ of the horizontal asymptote.
+
+There is no contradiction: it is a maximum **relative**, the highest of its environment. In the whole function it is not the greatest value by far, because the lateral branches reach $+\infty$.
+
+It’s a good reminder of why the word “relative” isn’t an ornament.
+:::
+
+::: {data-applet-apl="guion"}
+:::
+
+## The reverse exercise
+
+So far you have started from the formula. But exams often show the problem in reverse: they give you a list of properties and ask you ** to draw** a function that fulfills them.
+
+It is a different and more difficult exercise, because there is no mechanical procedure. Each condition must be translated into a feature of the drawing.
+
+### The Translation Dictionary
+
+| They tell you | Drawings |
+|---|---|
+| $\mathrm{Dom}(f)=\mathbb{R}-\{2\}$ | A vertical line prohibited in $x=2$ |
+| $f(0)=3$ | The Point $(0,3)$ |
+| $f'(1)=0$ | Horizontal tangent in $x=1$ |
+| $f'(x)>0$ in $(0,2)$ | That stretch goes up |
+| $f''(x)<0$ in $(0,2)$ | That stretch is shaped like a ridge |
+| $\lim_{x\to 2^+}f(x)=+\infty$ | The right branch goes up pasted to $x=2$ |
+| $\lim_{x\to\infty}f(x)=1$ | Approaches the horizontal $y=1$ |
+| Maximum in $(1,4)$ | A peak at that exact point |
+| It is odd | You draw the right half and you turn the half around |
+
+::: {.callout-tip}
+## The order to draw
+
+1. First mark the ** asymptotes** with a dashed stroke. It's the scaffolding.
+2. Mark them **specific points** they give you: cuts, extremes, inflections.
+3. Draw the ** trend arrows** on each branch, according to the boundaries.
+4. And only then it unites everything with smooth curves respecting growth and curvature.
+
+If you start by drawing the curve and then try to fit the asymptotes together, it almost always goes wrong.
+:::
+
+::: {.callout-warning}
+## There is no “solution”
+
+In these exercises there are ** infinite** correct graphs. Anyone who meets all the conditions is worth it, and the teacher’s is just one of them.
+
+What is corrected is not the resemblance to a model, but that your drawing meets each condition of the statement. So it is advisable to go through the list at the end and check them one by one.
+:::
+
+::: {data-applet-apl="reconstruye"}
+:::
+
+## Exercises
+
+**1.** Find the domain of $f(x) = \dfrac{x+1}{x^2-4}$ and its slices with the axes.
+
+**2.** Study the symmetry of these three functions: $f(x)=x^4-x^2$, $g(x)=x^3+x$, $h(x)=x^2+x$.
+
+**3.** Find the asymptotes of $f(x)=\dfrac{3x}{x-2}$.
+
+**4.** Represent $f(x) = \dfrac{1}{x^2-1}$ following the full script.
+
+**5.** Draw a continuous function that fulfills at once: $f(-1)=0$, $f(2)=3$, increasing in $(-\infty,2)$, decreasing in $(2,+\infty)$, and with $\lim_{x\to\pm\infty}f(x)=-\infty$.
+
+**6.** Can a function have horizontal asymptote $y=2$ and oblique asymptote at the same time, both on the right side? Reason the answer.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** The denominator $x^2-4$ is annulled in $x=\pm 2$, then $\mathrm{Dom}(f)=\mathbb{R}-\{-2,2\}$.
+
+Cut with $X$: we nullify the numerator, $x+1=0$ da $x=-1$, it is in the domain. Period $(-1,0)$.
+
+Cut with $Y$: $f(0)=\dfrac{1}{-4}=-\tfrac{1}{4}$. Period $\left(0,-\tfrac{1}{4}\right)$.
+
+**2.** In $f$ all exponents are pairs, then **pair**. In $g$ they are all odd, so **odd**. In $h$ they are mixed, so ** it has no symmetry** of these two types.
+
+Checking of $h$: $h(-x)=x^2-x$, which is not equal to $h(x)=x^2+x$ nor its opposite $-x^2-x$.
+
+**3.** Vertical: the denominator is nullified in $x=2$ and the numerator is valid $6 \neq 0$ there, then $x=2$ is vertical asymptote.
+
+Horizontal: the degrees are equal, both 1, so the asymptote is the quotient of main coefficients, $y=\dfrac{3}{1}=3$.
+
+There is no oblique, because there is already horizontal.
+
+**4.** Domain: $\mathbb{R}-\{-1,1\}$.
+
+Cuts: the numerator is the constant 1, which never cancels, then does not cut to the axis $X$. With $Y$: $f(0)=\dfrac{1}{-1}=-1$, point $(0,-1)$.
+
+Symmetry: $f(-x)=\dfrac{1}{x^2-1}=f(x)$, is **par**.
+
+Asymptotes: vertical at $x=\pm 1$, and horizontal $y=0$ because the degree above is lower.
+
+Monotony: $f'(x)=\dfrac{-2x}{(x^2-1)^2}$, with the same sign as in the example text. It grows in $(-\infty,-1)\cup(-1,0)$ and decreases in $(0,1)\cup(1,+\infty)$. Relative maximum in $(0,-1)$.
+
+The graph has three branches: the two sides go to $y=0$ below and rise to $+\infty$ next to the asymptotes, and the central one is a hill with a vertex at $(0,-1)$ that goes down to $-\infty$ on both sides.
+
+**5.** It is a curve in the shape of a single ridge. Go up from $-\infty$ to the left, pass by $(-1,0)$, reach its maximum at $(2,3)$ and then go down towards $-\infty$.
+
+As it is continuous and there is only one change of growth, the maximum in $(2,3)$ is also **absolute**. And by Bolzano's theorem, going down from 3 to $-\infty$ you have to cross the axis again to the right of $x=2$, so there is a second cut with the axis $X$ even though the statement does not mention it.
+
+**6.** No, it's impossible.
+
+If there is a horizontal asymptote $y=2$ on the right, then $f(x)$ it tends to 2, a finite value. If there were an oblique $y=mx+n$ with $m \neq 0$, then $f(x)$ would tend to $\pm\infty$.
+
+A function cannot tend to both a number and infinity on the same side, because the limit, when it exists, is unique. The two asymptotes are ** exclusive**: either one, or the other, or neither.
+:::
+
+## Script summary
+
+| Step | What is calculated | Tool |
+|---|---|---|
+| 1 | Domain | Denominators, roots, logarithms |
+| 2 | Cuts with axes | $f(0)$ and $f(x)=0$ |
+| 3 | Symmetries | Compare $f(-x)$ with $f(x)$ |
+| 4 | Asymptotes | Limits on excluded points and infinity |
+| 5 | Monotony and extremes | Sign of $f'$ |
+| 6 | Curvature and inflections | Sign of $f''$ |
+
+In the following two sections you will apply this script to the two types of function that most appear in the exams: the ** polynomials**, where steps 1, 3 and 4 are greatly simplified, and the ** rational**, where step 4 is the protagonist.

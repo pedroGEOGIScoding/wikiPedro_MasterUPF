@@ -1,0 +1,287 @@
+---
+title: "Item 3.6 Combinations"
+subtitle: "Statistics · 2nd Baccalaureate  Combinatory (Part 6 of 9)"
+filename: 06-combinaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Combinations and combinatorial number. Why it is divided by m!, the letters of MIQUEL, the Primitive Lottery, the choice of committees, the principle of counting in two ways and combinations with repetition."
+categories: [Combinatorics, combinations, combinatorial number, Primitive, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The situation
+
+**Combinations** appear when $m$ elements are chosen from $n$ to ** the order does not matter**. What is being constructed is not an ordered list but an **subset**.
+
+Examples: a committee of students, a bet of the Primitive, a hand of cards, a team, any subset.
+
+## Variations to Combinations
+
+### The Key Reasoning
+
+Suppose we want to form committees of 3 students chosen from 7. If order mattered, the answer would be
+
+$$
+V_{7,3} = 7 \cdot 6 \cdot 5 = 210 .
+$$
+
+But the committee $\{$Ana, Berta, Carlos$\}$ has been counted several times in those 210: one for every possible order of those three names, that is, $P_3 = 3! = 6$ times.
+
+As ** each ** committee has been counted exactly $3!$ times, it suffices to divide:
+
+$$
+C_{7,3} = \frac{V_{7,3}}{P_3} = \frac{210}{6} = 35 .
+$$
+
+::: {.callout-note}
+## Combinations of $n$ elements taken from $m$ into $m$
+
+$$
+C_{n,m} = \frac{V_{n,m}}{P_m} = \frac{n!}{m! \, (n-m)!} = \binom{n}{m}
+$$
+
+The symbol $\dbinom{n}{m}$ it is called **combinatorial number** and read «$n$ over $m$». Requires $0 \leq m \leq n$.
+:::
+
+::: {.callout-important}
+## The idea to record
+
+$$
+\text{combinations} = \frac{\text{changes}}{\text{permutations of the chosen group}}
+$$
+
+Dividing by $m!$ is exactly “forgetting order.” This operation  overcounting and then splitting by repetitions  is one of the most powerful techniques in all of combinatorics, and you’ll see it again in repeat permutations and in many mixed problems.
+:::
+
+### Applet · Order to non-order {.unnumbered}
+
+::: {#panel-ordenNoOrden .applet-panel data-applet-est3="ordenNoOrden"}
+:::
+
+### Applet · Divide by m factorial {.unnumbered}
+
+::: {#panel-dividirPorM .applet-panel data-applet-est3="dividirPorM"}
+:::
+
+## Practical calculation of the combinatorial number
+
+Never calculate $\dbinom{49}{6}$ by finding $49!$: that's 63 figures. Use the abbreviated form
+
+$$
+\binom{n}{m} = \frac{n \cdot (n-1) \cdot \ldots \cdot (n-m+1)}{m!},
+$$
+
+with exactly $m$ factors above and $m!$ below.
+
+**Examples.**
+
+$$
+\binom{6}{4} = \frac{6 \cdot 5 \cdot 4 \cdot 3}{4!} = \frac{360}{24} = 15,
+\qquad
+\binom{6}{2} = \frac{6 \cdot 5}{2} = 15 .
+$$
+
+$$
+\binom{12}{3} = \frac{12 \cdot 11 \cdot 10}{6} = 220,
+\qquad
+\binom{8}{3} = \frac{8 \cdot 7 \cdot 6}{6} = 56,
+\qquad
+\binom{8}{4} = \frac{8 \cdot 7 \cdot 6 \cdot 5}{24} = 70 .
+$$
+
+$$
+\binom{7}{2} = 21, \qquad \binom{5}{3} = 10, \qquad \binom{5}{4} = 5, \qquad \binom{6}{3} = 20 .
+$$
+
+::: {.callout-tip}
+## Shortcut: use the smallest $m$
+
+As $\dbinom{n}{m} = \dbinom{n}{n-m}$ (we will see in the next section), to calculate $\dbinom{20}{18}$ it is convenient to do $\dbinom{20}{2} = 190$: two factors instead of eighteen.
+:::
+
+## Solved examples
+
+### Letras de Michael
+
+How many different groups of 4 letters can be formed with the 6 letters of `MIQUEL`, regardless of the order y without repeating?
+
+$$
+C_{6,4} = \binom{6}{4} = 15 .
+$$
+
+If the order was imported it would be $V_{6,4} = 360$, exactly $15 \cdot 4! = 15 \cdot 24 = 360$. The relationship between the two numbers is the best proof that the formula is well applied.
+
+Similarly, with the 5 letters of `DELIT` taken from 4 to 4: $C_{5,4} = 5$.
+
+### The Primitive Lottery
+
+In the Primitiva 6 different numbers are chosen from 49, and the order in which they leave does not matter:
+
+$$
+C_{49,6} = \binom{49}{6} = \frac{49 \cdot 48 \cdot 47 \cdot 46 \cdot 45 \cdot 44}{6!} = 13\,983\,816 .
+$$
+
+The probability of hitting all six with a single ticket is
+
+$$
+P = \frac{1}{13\,983\,816} \approx 0{,}0000000715 \approx 7{,}15 \cdot 10^{-8}.
+$$
+
+::: {.callout-warning}
+## Critical thinking about chance
+
+Nearly 14 million combinations. To get an idea: if you filled out one ticket per second, without sleep, it would take you more than ** four and a half months** to write them all down. And yet there are those who say that “the 1-2-3-4-5-6 cannot come out.” Yes you can: it has exactly the same probability as any other bet, because formula $C_{49,6}$ treats all combinations equally. What does change if you play that bet is that, in case of success, ** you would share the prize with many more people **, because it is a popular combination. Mathematics is neutral; player psychology is not.
+:::
+
+### Committees and Groups
+
+**Simple committee.** From 12 students 3 are chosen for a committee: $C_{12,3} = 220$.
+
+**Committee with quotas.** Of 7 girls and 5 boys, a committee of 4 with exactly 2 of each sex:
+
+$$
+C_{7,2} \cdot C_{5,2} = 21 \cdot 10 = 210 .
+$$
+
+Each subgroup is chosen separately and multiplied (multiplication principle).
+
+**Committee with "at least".** Of the same 12, a committee of 4 with **at least one girl**. In addition, the total minus the committees of only boys:
+
+$$
+C_{12,4} - C_{5,4} = 495 - 5 = 490 .
+$$
+
+### Choose Phones
+
+Out of 8 available phone models, 3 must be brought to the store. The order in which they are placed in the shop window is not considered:
+
+$$
+C_{8,3} = 56 .
+$$
+
+If you also had to place them on three numbered shelves, the order would matter: $V_{8,3} = 336 = 56 \cdot 3!$.
+
+### Applet · Combinations {.unnumbered}
+
+::: {#panel-combinaciones .applet-panel data-applet-est3="combinaciones"}
+:::
+
+### Applet · Primitive Lottery {.unnumbered}
+
+::: {#panel-primitiva .applet-panel data-applet-est3="primitiva"}
+:::
+
+## Counting in two ways
+
+One of the most elegant ideas of combinatorics: if we count **the same set** following two different reasonings, the two results must coincide. That proves identities without doing a single algebraic calculus.
+
+**Example 1: Handshakes.** In a meeting of $n$ people all shake hands once. How many grips are there?
+
+- *First count.* Each grip is an unordered pair: $\dbinom{n}{2}$.
+- *Second count.* Each person gives $n-1$ squeezes, and there are $n$ people; but thus each squeeze is counted twice (one for each participant): $\dfrac{n(n-1)}{2}$.
+
+Hence the identity $\dbinom{n}{2} = \dfrac{n(n-1)}{2}$, which is precisely the formula.
+
+**Example 2: Subassemblies.** How many subsets does a set of $n$ elements have?
+
+- *First count.* For each element I decide whether or not to enter: $2^n$.
+- *Second count.* Subsets with $0$ elements are $\dbinom{n}{0}$, those of $1$ element are $\dbinom{n}{1}$, etc. Adding all:
+
+$$
+\binom{n}{0} + \binom{n}{1} + \ldots + \binom{n}{n} = 2^n .
+$$
+
+With $n = 6$: $1 + 6 + 15 + 20 + 15 + 6 + 1 = 64 = 2^6$. This identity will reappear in Pascal's triangle.
+
+**Example 3: elect a committee with chairperson.** From $n$ persons are elected a committee of $m$ and within it a chairperson.
+
+- *First count.* First the committee, then the president: $\dbinom{n}{m} \cdot m$.
+- *Second count.* First the president, then the rest of the committee among those left: $n \cdot \dbinom{n-1}{m-1}$.
+
+Thus $m \dbinom{n}{m} = n \dbinom{n-1}{m-1}$, an identity not evident that here comes out alone.
+
+::: {.callout-tip}
+## Why this technique is so valuable
+
+Counting in two ways is an argument **combinatorics**, non-algebraic: does not manipulate formulas, reason about objects. In many cases it is shorter, more convincing and much easier to remember than factorial demonstration. If you ever forget a formula, try to reconstruct it by telling something concrete in two different ways.
+:::
+
+### Applet · Count in two ways {.unnumbered}
+
+::: {#panel-dosCaminos .applet-panel data-applet-est3="dosCaminos"}
+:::
+
+## Combinations with repetition
+
+It is the least frequent case in 2nd year of Baccalaureate, but it is advisable to know it. They are chosen $m$ elements of between $n$, **no matter the order** and **can repeat**.
+
+Typical example: in an ice cream shop with 7 flavors, 3 balls are ordered, and flavors can be repeated. Since it does not matter in what order they are put in the cone and if it can be repeated flavor, it is not worth $C_{7,3}$ or $VR_{7,3}$.
+
+::: {.callout-note}
+## Combinations with repetition
+
+$$
+CR_{n,m} = \binom{n + m - 1}{m} = \frac{(n+m-1)!}{m! \, (n-1)!}
+$$
+:::
+
+With the ice cream:
+
+$$
+CR_{7,3} = \binom{9}{3} = \frac{9 \cdot 8 \cdot 7}{6} = 84 .
+$$
+
+**Another example.** Distribute 3 identical candies between 4 children:
+
+$$
+CR_{4,3} = \binom{6}{3} = 20 .
+$$
+
+### Where does that formula come from?
+
+The classic demonstration is called **of stars and bars**. It represents the $m$ choices as stars and separates the $n$ types with $n-1$ bars. For example, with 7 flavors and 3 balls, “two strawberry and one lemon” would be:
+
+```
+★★ | ★ | | | | |
+```
+
+Each selection corresponds to a row with $m$ stars and $n-1$ bars, i.e. $m + n - 1$ symbols to be decided on ** which $m$ are stars**. And that's exactly $\dbinom{n+m-1}{m}$.
+
+### Applet · Combinations with repetition {.unnumbered}
+
+::: {#panel-combinacionesRep .applet-panel data-applet-est3="combinacionesRep"}
+:::
+
+## Proposed exercises
+
+**1.** In a class of 25 students 4 are chosen for a contest. In how many ways? What if they also have to be assigned four different roles?
+
+**2.** How many 5-card hands can be formed with a 40-card Spanish deck? How many contain exactly 3 golds?
+
+**3.** How many diagonals has a polygon of $n$ sides? Help: Count all segments between vertices and subtract the sides.
+
+**4.** A basketball team has 12 players. How many different initial quintets are there? What if the center must be one of the two high players?
+
+**5.** In a bag there are 6 red balls and 4 blue balls. 3 are removed without replacement. How many ways can you get exactly 2 red?
+
+**6.** How many ways can 5 identical cakes be distributed among 3 people?
+
+## Quick Review
+
+- Combinations $\Leftrightarrow$ **order does not matter **; subsets are built.
+- $C_{n,m} = \dbinom{n}{m} = \dfrac{n!}{m!(n-m)!} = \dfrac{V_{n,m}}{P_m}$.
+- To divide by $m!$ is to forget the order.
+- To calculate by hand: $m$ descending factors above, $m!$ below; use the smallest $m$.
+- **Counting in two ways** demonstrates identities without algebra.
+- With repetition and without order: $CR_{n,m} = \dbinom{n+m-1}{m}$.

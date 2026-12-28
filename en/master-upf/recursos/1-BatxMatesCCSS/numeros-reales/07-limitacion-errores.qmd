@@ -1,0 +1,346 @@
+---
+title: "Topic 1.7 Limitation of errors"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Real numbers"
+filename: 07-limitacion-errores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Absolute error and relative error bound, number of decimals and bounds bound, pi and root approximation bounds, error propagation in sum, subtraction, product and quotient, and result expression with adequate precision in statistical and economic data."
+categories: [real numbers, 1 Batx, CCSS Mathematics, errors, Error levels, propagation]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The problem: the real error is not known
+
+In the previous section you calculated the absolute error by comparing the approximation with the exact value. But in any real situation  a measure with a rule, a survey data, a price  **the exact value is unknown**. If you knew him, you wouldn't be approaching.
+
+What can always be done is **put down** the error: ensure that, whatever the exact value, the deviation does not exceed a certain amount.
+
+::: {.callout-important}
+## Key idea
+
+An approximate data without error dimension is an incomplete data. Saying “length is $7{,}0$ cm” does not say the same as saying “length is $7{,}0 \pm 0{,}05$ cm”: the second expression also says **how much we can trust**.
+:::
+
+## Absolute error bound
+
+::: {.callout-note}
+## Absolute error bound
+
+One **absolute error level** of an approximation $\tilde{x}$ is any number $\varepsilon > 0$ so that it can be guaranteed
+
+$$
+E_a = |x - \tilde{x}| \leq \varepsilon .
+$$
+
+It is equivalent to stating that the exact value is in the interval
+
+$$
+x \in [\tilde{x} - \varepsilon,\; \tilde{x} + \varepsilon] ,
+$$
+
+what is written in abbreviated form $x = \tilde{x} \pm \varepsilon$.
+:::
+
+You will recognize in that interval the **center environment $\tilde{x}$ and radius $\varepsilon$** of the interval section: setting an error and describing an environment are exactly the same.
+
+::: {.callout-note}
+## Quota according to the method of approximation
+
+If it is approximated in an order whose unit is $u$ (tenths, $u = 0{,}1$; hundredths, $u = 0{,}01$; hundreds, $u = 100$, etc.):
+
+- by **rounding**, the height is **half a unit** in that order: $\varepsilon = \dfrac{u}{2}$;
+- by **truncation**, the height is **a Unit** whole: $\varepsilon = u$.
+:::
+
+The reason is geometric: when rounding the nearest neighbor of the passing mesh $u$ is chosen, and the furthest point possible is the midpoint, at a distance $u/2$. When truncated, instead, it always falls on the far left of the box, and the exact value can be anywhere in it, up to a distance $u$.
+
+**Example solved 1.** If $\pi \approx 3{,}1416$, rounded in the ten thousandths, then
+
+$$
+E_a \leq \frac{0{,}0001}{2} = 0{,}00005 ,
+$$
+
+that is, half a unit of the last preserved order, or what is the same, five hundred thousandths. It is written $\pi = 3{,}1416 \pm 0{,}00005$.
+
+**Solved example 2.** If $N \approx 3{,}7$, rounded in the tenths, $E_a \leq 0{,}05$ and therefore $N \in [3{,}65,\ 3{,}75]$.
+
+**Resolved example 3.** If $N \approx 300$ and we know that it has been rounded up in the **hundreds**, then $E_a \leq 50$ and $N \in [250,\ 350]$. If it had been rounded in units, the dimension would have been $0{,}5$. The same number written, two completely different accuracies: that is why we must always indicate the order of approximation.
+
+**Resolved example 4.** Find a dimension of the absolute error of these approximations: $6{,}3$; $562$; $562{,}00$.
+
+$$
+6{,}3 \rightarrow E_a \leq 0{,}05 ; \qquad
+562 \rightarrow E_a \leq 0{,}5 ; \qquad
+562{,}00 \rightarrow E_a \leq 0{,}005 .
+$$
+
+$562$ and $562{,}00$ are the same, but they do not say the same: the written zeros claim that the measure reaches one hundredths.
+
+## Relationship between the number of decimal places and the dimension
+
+Every decimal that is preserved **divide the size by 10**:
+
+| Preserved Decimals | Height with rounding | Quota with truncation |
+|---|---|---|
+| $0$ | $0{,}5$ | $1$ |
+| $1$ | $0{,}05$ | $0{,}1$ |
+| $2$ | $0{,}005$ | $0{,}01$ |
+| $3$ | $0{,}0005$ | $0{,}001$ |
+| $4$ | $0{,}00005$ | $0{,}0001$ |
+| $d$ | $\dfrac{10^{-d}}{2}$ | $10^{-d}$ |
+
+::: {.callout-tip}
+## On the other hand, how many decimals do I need?
+
+If you are asked not to make the mistake $\varepsilon$, it is enough to keep $d$ decimal, where $d$ is the smallest integer that meets
+
+$$
+\frac{10^{-d}}{2} \leq \varepsilon .
+$$
+
+For example, to guarantee an error less than one thousandth you need $3$ decimals rounding ($0{,}0005 \leq 0{,}001$), but $4$ if truncated.
+:::
+
+## Relative error level
+
+::: {.callout-note}
+## Relative error level
+
+$$
+E_r = \frac{E_a}{|x|} \leq \frac{\varepsilon}{|\tilde{x}|} .
+$$
+
+As the exact value is unknown, it is divided by the approximation: the difference between both denominators is negligible compared to its own dimension.
+:::
+
+**Resolved example 5.** For $\pi \approx 3{,}14$ (rounding in the hundredths):
+
+$$
+E_a \leq 0{,}005 , \qquad
+E_r \leq \frac{0{,}005}{3{,}14} \approx 0{,}00159 \longrightarrow 0{,}159\,\% .
+$$
+
+**Resolved Example 6.** To $\pi \approx 3{,}1416$:
+
+$$
+E_a \leq 0{,}00005 , \qquad
+E_r \leq \frac{0{,}00005}{3{,}1416} \approx 0{,}0000159 \longrightarrow 0{,}0016\,\% .
+$$
+
+Two more decimal places have divided the relative dimension by one hundred.
+
+**Resolved Example 7 (roots).** If taken $\sqrt{2} \approx 1{,}41$ **truncation** in the hundredths, the height is $0{,}01$, no $0{,}005$:
+
+$$
+E_a \leq 0{,}01 , \qquad
+E_r \leq \frac{0{,}01}{1{,}41} \approx 0{,}0071 \longrightarrow 0{,}71\,\% ,
+$$
+
+and the exact value is guaranteed in $[1{,}41,\ 1{,}42)$. With the rounding $\sqrt{2} \approx 1{,}41$ the height would be half and the interval $[1{,}405,\ 1{,}415]$. Like $\sqrt{2} = 1{,}41421356\ldots$, both statements are true, but the rounding statement is more informative.
+
+::: {.callout-caution}
+## Compare Accuracy
+
+Two measures with very different absolute dimensions can have similar accuracies, and vice versa. A length of $7{,}4$ cm with dimension $0{,}05$ cm has relative dimension $0{,}68\,\%$; a mass of $970$ g with dimension $5$ g has relative dimension $0{,}52\,\%$. The second measure is proportionally ** more precise**, although its absolute dimension is a hundred times greater.
+:::
+
+### Applet · Absolute error and relative error {.unnumbered}
+
+::: {#panel-cotas .applet-panel data-applet-re="cotas"}
+:::
+
+## Error propagation when operating
+
+Approximate data is used to calculate other things, and errors **travel** with them. It is important to know how.
+
+### Addition and subtraction
+
+If $a$ has a dimension $\varepsilon_a$ and $b$ has a dimension $\varepsilon_b$, then $a + b$ is between $(a - \varepsilon_a) + (b - \varepsilon_b)$ and $(a + \varepsilon_a) + (b + \varepsilon_b)$, then
+
+$$
+\varepsilon_{a+b} \leq \varepsilon_a + \varepsilon_b .
+$$
+
+The same thing happens with the subtraction, because the worst case occurs when one data fails by excess and the other by default:
+
+$$
+\varepsilon_{a-b} \leq \varepsilon_a + \varepsilon_b .
+$$
+
+::: {.callout-note}
+## The rule of addition and subtraction
+
+**At each addition or subtraction, the absolute error bounds are added.** Therefore, stringing together many sums and subtractions can grow the error dangerously.
+:::
+
+**Resolved example 8.** A balance makes an error less than or equal to $50$ g. $5$ Half-kilo packages are prepared and put together in a batch. Each package weighs between $450$ g and $550$ g, so that the batch weighs between $2\,250$ g and $2\,750$ g:
+
+$$
+\varepsilon_{\text{batch}} \leq 5 \cdot 50 = 250 \ \text{g},
+\qquad
+\text{batch} = 2\,500 \pm 250 \ \text{g}.
+$$
+
+The relative dimension remains the $10\,\%$, the same as that of a package: by adding amounts of the same size and the same relative precision, the relative accuracy is maintained.
+
+::: {.callout-warning}
+## Subtracting similar amounts is dangerous
+
+If two populations are known $50\,000$ and valen $47\,600\,000$ and $46\,700\,000$, the difference is $900\,000 \pm 100\,000$: the size has hardly changed, but the **relatively high has shot up** of the $0{,}1\,\%$ to the $11\,\%$. This phenomenon, cancellation, is the most common cause of false conclusions when comparing similar approximate data.
+:::
+
+### Product and quotient
+
+Here are the **relative errors**:
+
+$$
+\varepsilon_{r,\,ab} \leq \varepsilon_{ra} + \varepsilon_{rb} ,
+\qquad
+\varepsilon_{r,\,a/b} \leq \varepsilon_{ra} + \varepsilon_{rb} .
+$$
+
+In terms of absolute dimensions, for the product:
+
+$$
+\varepsilon_{ab} \leq |a|\,\varepsilon_b + |b|\,\varepsilon_a + \varepsilon_a \varepsilon_b ,
+$$
+
+where the last term is usually despicable compared to the first two.
+
+::: {.callout-note}
+## Product and quotient rule
+
+**When multiplying or dividing, the relative error dimensions are added.** Therefore, when the relative height is squared **double**, and when you lift the bucket **triple**.
+:::
+
+**Solved example 9 (the area of a circle).** The radius of a circle is measured with a millimetre ruler and comes out $r = 7{,}0$ cm, with height $\varepsilon_r = 0{,}05$ cm. They want the area $A = \pi r^{2}$.
+
+The radius is between $6{,}95$ and $7{,}05$, so the area is between
+
+$$
+\pi \cdot 6{,}95^{2} \approx 151{,}7 \quad \text{and} \quad \pi \cdot 7{,}05^{2} \approx 156{,}1 .
+$$
+
+The amplitude of the interval is $4{,}4$ and its half, $2{,}2$, is the dimension of the absolute error. Therefore
+
+$$
+A = 153{,}9 \pm 2{,}2 \ \text{cm}^{2} .
+$$
+
+Comparing relative details:
+
+$$
+r: \ E_r \leq \frac{0{,}05}{7} \approx 0{,}71\,\% ,
+\qquad
+A: \ E_r \leq \frac{2{,}2}{153{,}9} \approx 1{,}43\,\% .
+$$
+
+The relative dimension has ** doubled**, exactly as predicted by the rule when squared. **Accuracy has been lost when operating.**
+
+**Example solved 10 (per capita income).** The GDP of a community is $1\,460\,000 \pm 5\,000$ thousand euros and its population is $47{,}6 \pm 0{,}05$ (in units of ten thousand inhabitants). The relative dimensions are
+
+$$
+\frac{5\,000}{1\,460\,000} \approx 0{,}34\,\% ,
+\qquad
+\frac{0{,}05}{47{,}6} \approx 0{,}11\,\% ,
+$$
+
+so that the quotient has relative bounds $\leq 0{,}45\,\%$. As the quotient is worth about $30\,672$, the absolute bound is $0{,}0045 \cdot 30\,672 \approx 138$, and the result is expressed as $30\,672 \pm 138$, or better yet, sensibly rounded: **about $30\,700$ euros per inhabitant**.
+
+### Applet · Error propagation while operating {.unnumbered}
+
+::: {#panel-propagacion .applet-panel data-applet-re="propagacion"}
+:::
+
+## Express the result with the right precision
+
+::: {.callout-tip}
+## Practical criteria
+
+1. Calculate the result and its error rate.
+2. Round the ** bound** to one or two significant figures.
+3. Round **result** in the same order as the height.
+4. Write the result in the value form $\pm$ dimension, indicating the units.
+:::
+
+It makes no sense to write $A = 153{,}93804\ldots \pm 2{,}2$: if the dimension is in the tenths, all subsequent figures are noise. The right thing is $A = 153{,}9 \pm 2{,}2\ \text{cm}^{2}$.
+
+::: {.callout-important}
+## Golden rule of significant figures when trading
+
+- In addition and subtraction, the result has as many **decimals** as the data with fewer decimals.
+- In products and ratios, the result has as many ** significant figures** as the data with fewer significant figures.
+:::
+
+**Solved example 11.**$12{,}4 + 3{,}671 = 16{,}071 \approx 16{,}1$, because $12{,}4$ it has only one decimal place.
+
+**Resolved Example 12.**$2{,}5 \cdot 3{,}14159 = 7{,}853975 \approx 7{,}9$, because $2{,}5$ it has only two significant figures.
+
+### Applet · Absolute error and relative error {.unnumbered}
+
+::: {#panel-errores .applet-panel data-applet-re="errores"}
+:::
+
+## Application to statistical and economic data
+
+The data with which you will work in statistics are almost always accompanied by a dimension:
+
+- The surveys published an **margin of error**: «$\pm 2{,}8$ percentage points, with a confidence level of $95\,\%$». That margin is exactly a level of error, though probabilistic.
+- Economic indices are published rounded: a CPI of $3{,}1\,\%$ means $3{,}1 \pm 0{,}05$.
+- Population counts are estimates: the figure $47\,615\,034$ conveys a false accuracy, when the actual height is tens of thousands.
+
+::: {.callout-caution}
+## Critical thinking
+
+If a poll gives match A a $31\,\%$ and match B a $29\,\%$, both with margin $\pm 2{,}8$ points, the real difference is between $-3{,}6$ and $+7{,}6$ points: **the technical tie falls within the possible**. The headline “A overtakes B” is to go beyond what the data allows. Comparing the difference with the sum of dimensions is the mathematical way to detect that abuse.
+:::
+
+**Resolved Example 13 (annual variation).** The number of people who have registered for unemployment increases from $2\,785\,400$ to $2\,781\,100$, each data with a dimension $\pm 5\,000$. The variation is
+
+$$
+-4\,300 \pm 10\,000 ,
+$$
+
+so the decrease ** is not significant**: the error dimension of the subtraction is greater than the difference itself. With this data, it is not possible to say that unemployment has fallen.
+
+::: {.callout-tip}
+## Training tool
+
+To practice this section with automatic correction, graded clues, step-by-step resolution, exam mode y review of failures, use the [ Scientific Notation Calculator](../../calculadora_notacion_cientifica.html).
+:::
+
+## Frequent errors
+
+1. Confusing the real error with the dimension: the dimension is a guarantee, not a measure of the failure committed.
+2. Use half a unit as a dimension when the approximation is by truncation; in that case the dimension is an integer unit.
+3. Forget the order of approach when bounding integers ending in zeros: $300$ rounded in hundreds has bounds $50$, not $0{,}5$.
+4. Write the result with more figures than the dimension allows, such as $153{,}93804 \pm 2{,}2$.
+5. Subtract bounds by subtracting quantities: bounds ** are always added **, also in the subtraction.
+6. Add absolute dimensions in a product: in the product what is added are the dimensions **relative**.
+7. Suppose that by squared the precision is maintained: the relative dimension doubles.
+8. Take for good a smaller difference than the error dimension and draw conclusions from it.
+9. Rounding the dimension downwards: the dimension is always rounded **upward**, to remain a guarantee.
+10. Chain trades with already rounded data instead of dragging extra figures and rounding only at the end.
+
+## What you should know how to do
+
+- Calculate the absolute error dimension of an approximation known order and method (rounding or truncation).
+- Write the interval $[\tilde{x} - \varepsilon,\ \tilde{x} + \varepsilon]$ and the abbreviated expression $\tilde{x} \pm \varepsilon$.
+- Relate the number of decimals preserved to the dimension, in both directions: from the decimals to the dimension and from the required dimension to the necessary decimals.
+- Calculate the dimension of the relative error and express it in percentage.
+- Limit the error of approximations of $\pi$, roots and fractions with different decimal numbers.
+- Apply propagation rules in addition, subtraction, product and quotient, and recognize when accuracy is lost.
+- Detect the danger of subtracting similar amounts.
+- Express a result with adequate accuracy, consistent with its error rate and significant figures in the data.
+- Interpret margins of error from surveys and economic data, and decide if an observed difference is significant.

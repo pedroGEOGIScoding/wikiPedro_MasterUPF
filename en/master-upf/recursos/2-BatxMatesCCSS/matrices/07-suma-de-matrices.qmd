@@ -1,0 +1,529 @@
+---
+title: "Topic 1.7 Sum of matrices and their properties"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 7 of 17)"
+filename: 07-suma-de-matrices
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Overview of the operations with matrices, definition of the sum of matrices element by element, essential condition of equal dimension, opposite matrix and subtraction of matrices, associative and commutative properties, the null matrix as neutral element, the opposite matrix as symmetric element, the structure of Abelian group explained without technicalities and its practical consequence when solving for in matrix equations, solved examples step by step, typical errors and exercises with solution."
+categories: [matrices, sum of matrices, operations, properties, Abelian Group, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Start the algebra of matrices
+
+So far matrices have been, above all, an orderly way of storing information: we have learned to read them, measure them, classify them and rotate them. From here the matrices cease to be tables and become ** objects with which it is calculated **. Just as with real numbers one adds, subtracts, multiplies and divides, with the matrices we will define operations, to study what properties they have y – this is the interesting thing – to discover which of the rules of algebra of all life remain valid and which are broken.
+
+The theme plan is this:
+
+- The **sum** and the **rest** of matrices, which is what we'll see now. It is made element by element and behaves practically the same as the sum of numbers.
+- The **product of a matrix by a number**, that element is also made to element and also does not reserve surprises.
+- The **product of two matrices**, that it doesn't do element by element, it demands a compatibility condition and breaks with almost everything you knew: it's not commutative, it can't be canceled, and there are non-null matrices whose product is the null matrix.
+- The **power** at the end of the topic, the **inverse Matrix**, which is the closest thing to a division that exists in this world.
+
+We begin, then, with the kindest operation of all.
+
+::: {.callout-tip}
+## Motivation with Data
+
+A chain has two stores and sells three products. January sales, by store and product, are collected in a matrix $E$ of dimension $2\times 3$, and February sales in another matrix $F$ of the same dimension. How do you get the first two-month table? It is obvious: adding each box with the corresponding box. Sales of product 2 in store 1 during the quarter are January plus February, and nothing else.
+
+That natural operation is exactly the sum of matrices. And it also explains why it is imperative that the two matrices have the same dimension: if one table had three products and the other four, there would be no way to match the boxes.
+:::
+
+## Definition of the sum
+
+::: {.callout-note}
+## Definition: sum of matrices
+
+Given two matrices $A=(a_{ij})$ and $B=(b_{ij})$ ** of the same dimension ** $m\times n$, the matrix of that same dimension $m\times n$ whose elements are the sum of the elements of $A$ and of $B$ occupying the same position is called **matrix sum** $A+B$:
+
+$$
+A+B = C, \qquad \text{where}\qquad c_{ij} = a_{ij} + b_{ij}
+$$
+
+If the dimensions of $A$ and $B$ do not match, ** the sum is not defined **.
+:::
+
+Written in Extended Form:
+
+$$
+\begin{pmatrix}
+a_{11} & \cdots & a_{1n} \\
+\vdots & & \vdots \\
+a_{m1} & \cdots & a_{mn}
+\end{pmatrix}
++
+\begin{pmatrix}
+b_{11} & \cdots & b_{1n} \\
+\vdots & & \vdots \\
+b_{m1} & \cdots & b_{mn}
+\end{pmatrix}
+=
+\begin{pmatrix}
+a_{11}+b_{11} & \cdots & a_{1n}+b_{1n} \\
+\vdots & & \vdots \\
+a_{m1}+b_{m1} & \cdots & a_{mn}+b_{mn}
+\end{pmatrix}
+$$
+
+Three important observations before calculating anything:
+
+1. **The result has the same dimension as the addends.** Adding two matrices $2\times 3$ gives one matrix $2\times 3$. It never changes size.
+2. **There are no other conditions.** Matrices of any dimension, square or not, can be added as long as they both have the same.
+3. **The operation is “local”**: each box in the result depends only on the corresponding two boxes. This, which now seems a no-brainer, will no longer be true in the product of matrices, where each box in the result depends on an entire row and an entire column.
+
+### Example 1
+
+Add, if possible, the matrices
+
+$$
+A = \begin{pmatrix} 3 & -3 & 2 \\ 7 & -5 & 6 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 4 & 5 & 0 \\ -2 & 6 & -3 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 3 & 2 & 4 & 2 \\ 2 & 5 & 2 & 3 \\ 7 & 6 & 1 & 2 \end{pmatrix}
+$$
+
+The matrices $A$ and $B$ have both dimensions $2\times 3$, so they can be added:
+
+$$
+A+B = \begin{pmatrix} 3+4 & -3+5 & 2+0 \\ 7+(-2) & -5+6 & 6+(-3) \end{pmatrix}
+= \begin{pmatrix} 7 & 2 & 2 \\ 5 & 1 & 3 \end{pmatrix}
+$$
+
+Instead, **is not possible** add $C$ with $A$ nor with $B$: $C$ is $3\times 4$ and the others are $2\times 3$. It is not that the result is rare; it is that the operation is not defined. And in an examination the correct answer to “calculates $A+C$To write that sum does not exist and to explain why, not to invent a result.
+
+## The opposite matrix and the subtraction
+
+::: {.callout-note}
+## Definition: opposite matrix and subtraction
+
+The **opposite Matrix** of $A=(a_{ij})$ is the matrix $-A$ formed by the opposites of the elements $A$:
+
+$$
+-A = (-a_{ij})
+$$
+
+It has the same dimension as $A$.
+
+The **rest** or **difference** of two matrices of the same dimension is defined as
+
+$$
+A - B = A + (-B), \qquad \text{i.e}\qquad (A-B)_{ij} = a_{ij} - b_{ij}
+$$
+:::
+
+In other words, subtraction is adding the opposite, just like with numbers. In practice, it is not necessary to write the opposite matrix as an intermediate step: square by square is directly subtracted.
+
+### Example 2
+
+With the matrices $A$ and $B$ of the previous example:
+
+$$
+-B = \begin{pmatrix} -4 & -5 & 0 \\ 2 & -6 & 3 \end{pmatrix}
+$$
+
+$$
+A - B = \begin{pmatrix} 3-4 & -3-5 & 2-0 \\ 7-(-2) & -5-6 & 6-(-3) \end{pmatrix}
+= \begin{pmatrix} -1 & -8 & 2 \\ 9 & -11 & 9 \end{pmatrix}
+$$
+
+Look at the signs: $7-(-2) = 7+2 = 9$ and $6-(-3) = 6+3 = 9$. Most of the errors in this section are not conceptual, they are sign.
+
+::: {.callout-caution}
+## The rest is not commutative
+
+Unless the two matrices are identical, $A-B$ and $B-A$ are distinct. What is always true is
+
+$$
+A - B = -(B-A)
+$$
+
+that is, one is the opposite of the other. Check it out with the above example: $B-A = \begin{pmatrix} 1 & 8 & -2 \\ -9 & 11 & -9 \end{pmatrix}$, which is exactly $A-B$ with all signs changed.
+:::
+
+### Applet · Addition and subtraction of matrices {.unnumbered}
+
+Type two matrices and look at the box-by-box calculation. Try changing the number of rows or columns in one to see which message appears when dimensions are no longer supported, and compare the result of $A-B$ with that of $B-A$.
+
+::: {#panel-suma .applet-panel data-applet-mtx="suma"}
+:::
+
+## Properties of the sum
+
+As the sum of matrices is made element by element, it directly inherits the properties of the sum of real numbers. That’s the idea behind all the demonstrations that follow: each equality between matrices boils down to checking for an equality between numbers in a generic square.
+
+::: {.callout-note}
+## The four properties
+
+They are $A$, $B$ and $C$ matrices of the same dimension $m\times n$.
+
+**Associative.**$\quad A + (B+C) = (A+B) + C$
+
+**Commutative.**$\quad A + B = B + A$
+
+**Neutral element.** There is the **null matrix** $O$ of dimension $m\times n$, made up of zeros, which
+
+$$
+A + O = O + A = A
+$$
+
+**Opposite element.** For each matrix $A$ there is its opposite $-A$, of the same dimension, which fulfills
+
+$$
+A + (-A) = (-A) + A = O
+$$
+:::
+
+::: {.callout-important}
+## Why they are fulfilled
+
+**Associative.** The element $(i,j)$ of $A+(B+C)$ is $a_{ij} + (b_{ij}+c_{ij})$, and the element $(i,j)$ of $(A+B)+C$ is $(a_{ij}+b_{ij}) + c_{ij}$. These two numbers are equal because the sum of real numbers is associative. As in all positions and dimensions coincide, the two matrices are equal.
+
+**Commutative.** The element $(i,j)$ of the first member is $a_{ij}+b_{ij}$ and that of the second is $b_{ij}+a_{ij}$; they are the same because the sum of real numbers is commutative.
+
+**Neutral element.** The element $(i,j)$ of $A+O$ is $a_{ij}+0 = a_{ij}$.
+
+**Opposite element.** The element $(i,j)$ of $A+(-A)$ is $a_{ij} + (-a_{ij}) = 0$, then all the boxes of the result are zero and the matrix obtained is the null.
+
+In all four cases the proof has the same structure: ** the equality is checked in a generic box $(i,j)$ and the corresponding property of the real numbers is invoked **. It is worth learning this scheme, because it is what is asked when a statement says “justifies the property”.
+:::
+
+::: {.callout-warning}
+## There is a null matrix for each dimension
+
+When we write $O$ we are being deliberately inaccurate: there is no null “one” matrix, but one for every possible dimension. The null matrix that acts as a neutral for matrices $2\times 3$ is
+
+$$
+O = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+
+and does not serve to add with a matrix $3\times 3$. In the notes it is written simply $O$ because the context makes clear what dimension is spoken; in an examination, if there is a risk of confusion, it is convenient to indicate it.
+:::
+
+### Example 3: Checking the associative
+
+Sean
+
+$$
+A = \begin{pmatrix} 1 & 3 \\ 6 & -2 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 0 & 1 \\ 3 & -4 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 2 & -1 \\ 0 & 5 \end{pmatrix}
+$$
+
+**Road to the left.** First $B+C = \begin{pmatrix} 2 & 0 \\ 3 & 1 \end{pmatrix}$, and then
+
+$$
+A + (B+C) = \begin{pmatrix} 1+2 & 3+0 \\ 6+3 & -2+1 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ 9 & -1 \end{pmatrix}
+$$
+
+**Road to the right.** First $A+B = \begin{pmatrix} 1 & 4 \\ 9 & -6 \end{pmatrix}$, and then
+
+$$
+(A+B) + C = \begin{pmatrix} 1+2 & 4-1 \\ 9+0 & -6+5 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ 9 & -1 \end{pmatrix}
+$$
+
+They match. The practical consequence of associative is that in a sum of several matrices ** parentheses are left over**: you can write $A+B+C$ unambiguously and add in the order that is most comfortable. Combined with the commutative, it also allows you to reorder addends freely, something that is constantly used when simplifying matrix expressions.
+
+### Example 4: The opposite matrix
+
+Determine the opposite matrix of
+
+$$
+A = \begin{pmatrix} -1 & 3 & 4 \\ 0 & 2 & -4 \end{pmatrix}
+$$
+
+and proves that it is its opposite element with respect to the sum.
+
+$$
+-A = \begin{pmatrix} 1 & -3 & -4 \\ 0 & -2 & 4 \end{pmatrix}
+$$
+
+$$
+A + (-A) = \begin{pmatrix} -1+1 & 3-3 & 4-4 \\ 0+0 & 2-2 & -4+4 \end{pmatrix}
+= \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = O
+$$
+
+Note that the $0$ of position $(2,1)$ has the opposite again $0$: the opposite of zero is zero, and so the null squares do not change.
+
+### Applet · Properties of the sum {.unnumbered}
+
+Generate random matrices or write your own and check in parallel the two accounts of each property: the commutative, the associative, the role of the null matrix and that of the opposite matrix. Note that the two calculation columns always end in the same matrix, even if the path is different.
+
+::: {#panel-propSuma .applet-panel data-applet-mtx="propSuma"}
+:::
+
+## What does "Abelian group" mean?
+
+You may hear or read that the set of dimension matrices $m\times n$, with the sum operation, “has abelian group structure” or “commutative group”. It sounds intimidating, but it doesn’t say anything we haven’t already proven.
+
+::: {.callout-note}
+## The idea, without technicalities
+
+To say that a set with an operation forms a **abelian Group** it means exactly five things:
+
+1. **The operation does not go out of the set.** When we add two matrices $m\times n$, we get another matrix $m\times n$. An object of another species never appears.
+2. **It is associative**, so parentheses don't matter.
+3. **There is a neutral element**, the null matrix, which added to any other leaves it the same.
+4. **Each element has its opposite**, and by adding them together you get the neutral.
+5. **It is commutative**  this is what the adjective *abelian* adds, so the order of the summands does not matter.
+
+The integers with the sum do exactly the same thing, and so do the real numbers with the sum. To say that matrices $m\times n$ form an abelian group is nothing less than to say that ** with the sum of matrices you can work with the same freedom with which you work with the sum of numbers **.
+:::
+
+This has a practical consequence that you will constantly use and which should be explicitly formulated.
+
+::: {.callout-important}
+## It can be solved for as always
+
+Consider a matrix equation of the type
+
+$$
+X + B = C
+$$
+
+where $X$ is an unknown matrix and $B$, $C$ are data of the same dimension. To Clear $X$ it is added $-B$ in the two members:
+
+$$
+(X + B) + (-B) = C + (-B)
+$$
+
+Applying the associative in the first member, $X + \bigl(B + (-B)\bigr) = X + O = X$. And therefore
+
+$$
+X = C - B
+$$
+
+That is: ** in the additions and subtractions of matrices you can pass a term from one member to another by changing the sign **, just like in the numerical equations. The justification for this custom is precisely the four above properties.
+
+Keep this observation, because when we come to matrix equations with products, of the type $A\cdot X = B$, **that freedom will disappear **: there you can not “spend dividing”, or even “pass multiplying” without saying which side it multiplies. The sum is docile; the product is not.
+:::
+
+## Solved examples
+
+### Example 5: Finding Unknown Items
+
+Find the values of $x$, $y$ and $z$ knowing that $A+B=C$, where
+
+$$
+A = \begin{pmatrix} 2 & -1 \\ 0 & 5 \end{pmatrix}, \qquad
+B = \begin{pmatrix} x & 3 \\ y & z \end{pmatrix}, \qquad
+C = \begin{pmatrix} 5 & 2 \\ -4 & 5 \end{pmatrix}
+$$
+
+Adding square to square and equalizing with $C$ yields a system of four equations, each with a single unknown:
+
+$$
+\begin{array}{ll}
+2 + x = 5 & \Longrightarrow\; x = 3 \\
+-1 + 3 = 2 & \text{it is always true} \\
+0 + y = -4 & \Longrightarrow\; y = -4 \\
+5 + z = 5 & \Longrightarrow\; z = 0
+\end{array}
+$$
+
+Therefore $B = \begin{pmatrix} 3 & 3 \\ -4 & 0 \end{pmatrix}$. Note that the second equation is a **compatibility condition **: if instead of a $2$ a $7$ had appeared in that position of $C$, the problem would have no solution, for many values of $x$, $y$ and $z$ that we test.
+
+Another way to solve it, faster, is to solve for the entire matrix: from $A+B=C$ it follows $B = C - A$, and just calculate the subtraction.
+
+$$
+B = C - A = \begin{pmatrix} 5-2 & 2-(-1) \\ -4-0 & 5-5 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ -4 & 0 \end{pmatrix}
+$$
+
+that confirms the result and incidentally illustrates the clearance that we have just justified.
+
+### Example 6: a sum matrix equation
+
+Solve equation $X - A = B + A$, where
+
+$$
+A = \begin{pmatrix} 1 & 0 & -2 \\ 3 & 1 & 4 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 0 & 5 & 1 \\ -1 & 2 & 0 \end{pmatrix}
+$$
+
+It is solved for $X$ by passing $-A$ to the second member:
+
+$$
+X = B + A + A = B + 2A
+$$
+
+Although the product by a number will be formally studied in the following section, $2A$ is here simply $A+A$:
+
+$$
+A + A = \begin{pmatrix} 2 & 0 & -4 \\ 6 & 2 & 8 \end{pmatrix}
+$$
+
+$$
+X = \begin{pmatrix} 0+2 & 5+0 & 1-4 \\ -1+6 & 2+2 & 0+8 \end{pmatrix}
+= \begin{pmatrix} 2 & 5 & -3 \\ 5 & 4 & 8 \end{pmatrix}
+$$
+
+**Check.**$X - A = \begin{pmatrix} 1 & 5 & -1 \\ 2 & 3 & 4 \end{pmatrix}$ and $B + A = \begin{pmatrix} 1 & 5 & -1 \\ 2 & 3 & 4 \end{pmatrix}$. They match.
+
+### Example 7: Sums that respect a matrix type
+
+Check that the sum of two upper triangular matrices of the same order is again higher triangular.
+
+$$
+\begin{pmatrix} 2 & 5 & -1 \\ 0 & 3 & 4 \\ 0 & 0 & 7 \end{pmatrix}
++
+\begin{pmatrix} 1 & 0 & 6 \\ 0 & -2 & 1 \\ 0 & 0 & 5 \end{pmatrix}
+=
+\begin{pmatrix} 3 & 5 & 5 \\ 0 & 1 & 5 \\ 0 & 0 & 12 \end{pmatrix}
+$$
+
+And the general reason is immediate: below the diagonal both matrices have zeros, and $0+0=0$, so the sum also has them. The same argument applies to the lower triangles, diagonals, symmetrics and antisymmetrics. **The sum respects the types of matrices**, which, we already advance, the product does not always do.
+
+::: {.callout-caution}
+## Typical errors of the section
+
+- **Add matrices of different dimensions** by filling the smallest one with zeros. It is not allowed: if the dimensions do not match, the sum does not exist, period.
+- **Add "as if it were a product"**, that is, multiplying rows by columns. The sum is square with square, no more.
+- **Lose signs by subtracting.** Remember that $a - (-b) = a+b$. If you work by writing the opposite first and adding later, you will make fewer mistakes.
+- **Write $A+O=O$** by analogy with the product by zero. The null matrix is the neutral of the sum, not an absorbent element: $A+O=A$.
+- **Believe that $A-B$ and $B-A$ are the same.** They are opposites.
+- **Confusing the null matrix with the identity matrix.** The null, $O$, is all of zeros and is the neutral of the **sum**. The identity, $I$, has some on the diagonal and will be the neutral of the **product** of square matrices.
+:::
+
+::: {.callout-tip}
+## Why is the sum defined this way and not otherwise?
+
+It might seem arbitrary to define the sum box by box, but it is not: it is the only definition that makes matrices work for what they are used for. If an matrix represents a set of data  sales, stocks, flows, notes  adding two matrices has to mean accumulating the data, and that only gets boxed.
+
+When in subsequent courses the matrices represent ** transformations** instead of data, the sum will remain the same and its meaning will be equally natural: the transformation sum is the one that applies the two and adds the results. The case of the product will be very different, and that is why its definition will seem much stranger at first: it represents **chaining** two transformations, not accumulating data.
+:::
+
+## Summary of paragraph
+
+- Two matrices can be added ** if and only if they have the same dimension **. The result has the same dimension.
+- The sum is made ** element by element **: $(A+B)_{ij} = a_{ij}+b_{ij}$.
+- The **opposite Matrix** $-A$ is formed by the opposites of the elements of $A$, and **to subtract is to add the opposite**: $A-B = A+(-B)$.
+- The sum is **associative** and ** commutative**, has as ** neutral element** the null matrix $O$ of the corresponding dimension and each matrix has its ** opposite element **.
+- Those four properties, plus the fact that the sum of two matrices $m\times n$ is again $m\times n$, are summarized by saying that matrices of a fixed dimension form an ** abelian group** with the sum.
+- Practical consequence: in matrix equalities with additions and subtractions one can ** solve for by passing terms from one member to another by changing the sign**, exactly as with numbers.
+- The sum ** respects the types**: the sum of upper triangulars is higher triangular, that of symmetrics is symmetric, and so on.
+
+## Proposed exercises
+
+**1.** Calculate $A+B$ and $A-B$ for
+
+$$
+A = \begin{pmatrix} 2 & -3 \\ 0 & 5 \\ 1 & -1 \end{pmatrix}, \qquad
+B = \begin{pmatrix} -4 & 1 \\ 6 & -5 \\ 0 & 2 \end{pmatrix}
+$$
+
+**2.** Indicates reasonably which of these operations can be performed, being $A$ of dimension $2\times 4$, $B$ of dimension $4\times 2$ and $C$ of dimension $2\times 4$: $A+B$, $A+C$, $A - C$, $B + B$, $A + B^t$.
+
+**3.** Perform the operation
+
+$$
+\begin{pmatrix} -1 & 2 & 3 \\ 0 & -4 & 5 \end{pmatrix}
+- \begin{pmatrix} -2 & -3 & 1 \\ 4 & 0 & -1 \end{pmatrix}
++ \begin{pmatrix} -1 & 1 & 0 \\ 2 & 3 & 1 \end{pmatrix}
+$$
+
+**4.** Find the missing elements knowing that $A+B=C$:
+
+$$
+A = \begin{pmatrix} 1 & x & 4 \\ 0 & 2 & -3 \end{pmatrix}, \quad
+B = \begin{pmatrix} y & 5 & -1 \\ 3 & z & 3 \end{pmatrix}, \quad
+C = \begin{pmatrix} 4 & 2 & 3 \\ 3 & 0 & 0 \end{pmatrix}
+$$
+
+**5.** Solve the matrix equation $X + A = B$, with
+
+$$
+A = \begin{pmatrix} 3 & -1 \\ 2 & 0 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 1 & 1 \\ -5 & 4 \end{pmatrix}
+$$
+
+and check the result.
+
+**6.** Write the opposite matrix of $A = \begin{pmatrix} 0 & -7 \\ 2 & 3 \end{pmatrix}$ and calculate $A+(-A)$.
+
+**7.** Reason whether it is true or false: if $A$ and $B$ are two matrices of the same dimension and $A+B=A$, then $B$ is the null matrix.
+
+**8.** Let $A$ and $B$ be two symmetric matrices of the same order. It shows that $A-B$ is also symmetrical.
+
+**9.** A company manufactures two backpack models in three workshops. The matrix $P$ includes the production of the first quarter and the matrix $Q$ that of the second, with one row per model and one column per workshop:
+
+$$
+P = \begin{pmatrix} 120 & 95 & 140 \\ 80 & 110 & 60 \end{pmatrix}, \qquad
+Q = \begin{pmatrix} 130 & 90 & 150 \\ 75 & 120 & 65 \end{pmatrix}
+$$
+
+It calculates the production of the semester and the variation of the second quarter with respect to the first, and interprets the sign of each element of that second matrix.
+
+**10.** Reason if it is true that the sum of two diagonal matrices of the same order returns to be diagonal, and if the same happens with the sum of two identity matrices of the same order.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.**
+
+$$
+A+B = \begin{pmatrix} -2 & -2 \\ 6 & 0 \\ 1 & 1 \end{pmatrix},
+\qquad
+A-B = \begin{pmatrix} 6 & -4 \\ -6 & 10 \\ 1 & -3 \end{pmatrix}
+$$
+
+**2.** $A+B$ **no** you can: $2\times 4$ in front of $4\times 2$. $A+C$ **yes**: both are $2\times 4$. $A-C$ **yes**, for the same reason. $B+B$ **yes**: it is a matrix $4\times 2$ joined with herself, and gave $2B$. $A+B^t$ **yes**: the Transpose of $B$ is $2\times 4$, as well as $A$.
+
+**3.** Operate from left to right, or group the three boxes together:
+
+$$
+\begin{pmatrix} -1+2-1 & 2+3+1 & 3-1+0 \\ 0-4+2 & -4-0+3 & 5+1+1 \end{pmatrix}
+= \begin{pmatrix} 0 & 6 & 2 \\ -2 & -1 & 7 \end{pmatrix}
+$$
+
+**4.** From the first row: $1+y=4$ da $y=3$; $x+5=2$ da $x=-3$; and $4-1=3$ it's true. From the second row: $0+3=3$ is fulfilled; $2+z=0$ da $z=-2$; and $-3+3=0$ it's true. Thus $x=-3$, $y=3$, $z=-2$.
+
+**5.** Clearing, $X = B - A$:
+
+$$
+X = \begin{pmatrix} 1-3 & 1-(-1) \\ -5-2 & 4-0 \end{pmatrix} = \begin{pmatrix} -2 & 2 \\ -7 & 4 \end{pmatrix}
+$$
+
+Check: $X + A = \begin{pmatrix} -2+3 & 2-1 \\ -7+2 & 4+0 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ -5 & 4 \end{pmatrix} = B$.
+
+**6.** $-A = \begin{pmatrix} 0 & 7 \\ -2 & -3 \end{pmatrix}$ and $A+(-A) = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} = O$.
+
+**7. True.** Adding $-A$ in the two members of $A+B=A$ is obtained $(-A)+A+B = (-A)+A$, i.e $O+B=O$ and therefore $B=O$. It is the simplification property of addition, and can only be applied because every matrix has an opposite.
+
+**8.** If $A^t=A$ and $B^t=B$, then using that transpose of a sum is the sum of the transposes and that transpose of $-B$ is $-B^t$:
+
+$$
+(A-B)^t = A^t - B^t = A - B
+$$
+
+then $A-B$ matches its transpose.
+
+**9.** The production of the semester is
+
+$$
+P+Q = \begin{pmatrix} 250 & 185 & 290 \\ 155 & 230 & 125 \end{pmatrix}
+$$
+
+and the variation is
+
+$$
+Q-P = \begin{pmatrix} 10 & -5 & 10 \\ -5 & 10 & 5 \end{pmatrix}
+$$
+
+The positive elements indicate that the production of that model in that workshop has increased in the second quarter, and the negative ones that it has decreased: Model 1 dropped five units in Workshop 2 and Model 2 dropped five units in Workshop 1. The rest of the boxes grew. Note that the variation matrix has the same dimension as the starting ones and that its interpretation is immediate precisely because the subtraction is squared.
+
+**10.** **Yes** in the first case: outside the diagonal both matrices have zeros and $0+0=0$, so the sum also has them and remains diagonal. **No** in the second, if by "being the identity matrix" is meant to have ones exactly on the diagonal:$I+I$ it is a diagonal matrix with twos on the diagonal, which is scalar but is no longer the identity. The sum retains the property of being diagonal, but not identity.
+:::
+
+## Continue
+
+In the following section we formalize what we have used in example 6 of capdillo: **multiply a matrix by a number **. We will see its properties and, with them, we will learn to handle linear combinations of matrices, a tool that will reappear when studying the rank.

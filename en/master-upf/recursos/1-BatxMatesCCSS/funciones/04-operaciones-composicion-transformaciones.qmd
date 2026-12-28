@@ -1,0 +1,274 @@
+---
+title: "Item 5.4 Operations, composition and transformations"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Functions (Part 4 of 4)"
+filename: 04-operaciones-composicion-transformaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Fourth part of the theme of functions of 1st year of Baccalaureate of Applied Mathematics in Social Sciences, dedicated to operations with functions, the composition of functions and elementary transformations of graphs"
+categories: [Functions, operations, Composition, Transformations, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Operations with functions
+
+Given two functions $f$ and $g$, can be combined **point to Point** to get new functions.
+
+$$
+\left(f+g\right)(x)=f(x)+g(x),\qquad \left(f-g\right)(x)=f(x)-g(x),
+$$
+
+$$
+\left(f\cdot g\right)(x)=f(x)\cdot g(x),\qquad \left(\frac{f}{g}\right)(x)=\frac{f(x)}{g(x)}.
+$$
+
+### The Domain Question
+
+For the result to exist at a point,** the two functions must exist at that point**. Therefore
+
+$$
+\operatorname{Dom}(f+g)=\operatorname{Dom}(f-g)=\operatorname{Dom}(f\cdot g)=\operatorname{Dom} f\cap\operatorname{Dom} g.
+$$
+
+In the quotient there is an added condition:
+
+$$
+\operatorname{Dom}\left(\frac{f}{g}\right)=\left\{x\in\operatorname{Dom} f\cap\operatorname{Dom} g\ :\ g(x)\neq 0\right\}.
+$$
+
+### Example of calculation
+
+They are $f(x)=x^{2}-2x$ and $g(x)=\dfrac{3}{x}$.
+
+$$
+\left(f+g\right)(x)=x^{2}-2x+\frac{3}{x}=\frac{x^{3}-2x^{2}+3}{x},
+$$
+
+$$
+\left(f\cdot g\right)(x)=\left(x^{2}-2x\right)\cdot\frac{3}{x}=\frac{3x^{3}-6x}{x}=3x-6,
+$$
+
+$$
+\left(\frac{f}{g}\right)(x)=\frac{x^{2}-2x}{\dfrac{3}{x}}=\frac{x^{3}-2x^{2}}{3}.
+$$
+
+They are: $\left(f+g\right)(1)=2$, $\left(f\cdot g\right)(2)=0$ and $\left(\dfrac{f}{g}\right)(-1)=-1$.
+
+::: {.callout-caution title="Critical thinking: simplifying changes the domain"}
+In the product we have simplified and obtained $3x-6$, which is defined throughout $\mathbb{R}$. But the original function $\left(f\cdot g\right)$ ** does not exist in $x=0$ **, because $g$ does not exist there. The simplified expression and function are not the same object: they match at all points in the original domain, but the domain must be dragged from the beginning.
+
+It's exactly the same phenomenon you already saw when simplifying algebraic fractions.
+:::
+
+::: {.callout-note title="A case to think about"}
+Dadas $f(x)=x+2$ and $g(x)=\ln(x+1)$, can be calculated $\left(\dfrac{f}{g}\right)(-2)$? No: the logarithm demands $x+1>0$, i.e. $x>-1$, and $-2$ does not meet the condition. The point is outside the domain before the quotient is considered.
+:::
+
+<div data-applet-fn="operaciones"></div>
+
+::: {.callout-tip title="Guided activity with operations"}
+1. The example is shown with `x^2-2x` and `3/x`. Check $\left(f\cdot g\right)(2)=0$ and $\left(f+g\right)(1)=2$.
+2. Put the operation in quotient and locate the zeros of $g$ that the applet marks in red.
+3. Change to `sqrt(x)` and `x/(x+1)`. What is the intersection of domains? Consider $4$ and $-1$.
+4. With the sum, evaluate on $x=0$ and explain the notice.
+5. Look at the gray curves: they are the starting functions. Locate the points where the blue result disappears.
+:::
+
+## Composition of functions
+
+Compose is **apply one function to the result of another**:
+
+$$
+\left(g\circ f\right)(x)=g\left(f(x)\right).
+$$
+
+It reads "$g$ composed with $f$", and acts first $f$ and then $g$. This reverse order of writing is the main source of confusion.
+
+### Condition of existence
+
+For it to exist $\left(g\circ f\right)(x)$ two things are needed: that $x$ belongs to the domain of $f$, and that the value $f(x)$ belongs to the domain of $g$.
+
+### Example of calculation
+
+They are $f(x)=x-3$ and $g(x)=\sqrt{x}$.
+
+$$
+\left(g\circ f\right)(x)=g\left(x-3\right)=\sqrt{x-3},
+$$
+
+it exists only if $x-3\geq 0$, i.e. in $[3,+\infty)$. Instead
+
+$$
+\left(f\circ g\right)(x)=f\left(\sqrt{x}\right)=\sqrt{x}-3,
+$$
+
+that exists in $[0,+\infty)$. **The two compositions are distinct functions and with distinct domains.**
+
+::: {.callout-important title="The composition is not commutative"}
+In general $g\circ f\neq f\circ g$. With $f(x)=x+1$ and $g(x)=x^{2}$:
+
+$$
+\left(g\circ f\right)(x)=\left(x+1\right)^{2}=x^{2}+2x+1,
+$$
+
+$$
+\left(f\circ g\right)(x)=x^{2}+1.
+$$
+
+Match only if $x=0$. Checking the composition in a single point ** does not demonstrate** that the two coincide.
+:::
+
+### Composition and the Inverse Function
+
+Here is an idea from the previous page. If $g$ is the inverse of $f$, then composing them returns the starting point:
+
+$$
+\left(f^{-1}\circ f\right)(x)=x,\qquad \left(f\circ f^{-1}\right)(x)=x.
+$$
+
+That is, in fact, the precise definition of an inverse function, and it explains why graphs are symmetrical about the line $y=x$: that line is the identity function.
+
+<div data-applet-fn="composicion"></div>
+
+::: {.callout-tip title="Guided activity with composition"}
+1. With `x-3` and `sqrt(x)`, follow the value $7$ step by step: first by $f$, then by $g$.
+2. Follow the courage now $1$. The applet warns that it does not exist. What step is it failing at?
+3. Compare the two compositions in $x=2$ and check that they do not match.
+4. Test `x+1` with `x^2` and find the only value where the two compositions match.
+5. Try `3x+9` with `x/3-3`. The two compositions give the line line $y=x$: they are inverse functions.
+6. Look for a pair of functions for which the composition does not exist at any point.
+:::
+
+## Elementary transformations
+
+If we know the graph of $y=f(x)$, we can obtain those of other functions ** without calculating any table of values **.
+
+### The four basic transformations
+
+| Function | Effect |
+|---|---|
+| $f(x)+k$ with $k>0$ | Vertical translation of $k$ units upwards |
+| $f(x)-k$ with $k>0$ | Vertical translation of $k$ units down |
+| $f(x-h)$ with $h>0$ | Horizontal translation of $h$ units to the **right** |
+| $f(x+h)$ with $h>0$ | Horizontal translation of $h$ units to the ** left** |
+| $-f(x)$ | Symmetry with respect to the horizontal axis |
+| $f(-x)$ | Symmetry with respect to the vertical axis |
+| $a\,f(x)$ with $|a|>1$ | Vertical stretching |
+| $a\,f(x)$ with $0<|a|<1$ | Vertical flattening |
+
+::: {.callout-important title="The most repeated mistake on the subject"}
+In horizontal translation the sign goes **to the contrary** than intuition suggests: $f(x-3)$ shift the graph **three units to the right**, not to the left.
+
+The reason is simple if one thinks of a point: the new function reaches in $x=3$ the value that the old one reached in $x=0$. To get the same result you have to enter a higher value, so the graph has been moved to the right.
+:::
+
+### Example of calculation
+
+We start from $f(x)=x^{2}-2x+1$ and we get:
+
+- $g(x)=x^{2}-2x+3$, which is $f(x)+2$: translation of two units upwards.
+- $h(x)=x^{2}-2x-2$, it is $f(x)-3$: translation of three units downwards.
+- $i(x)=\left(x-1\right)^{2}-2\left(x-1\right)+1$, that is $f(x-1)$: move one unit to the right.
+- $j(x)=x^{2}+2x+1$, $f(-x)$: symmetry with respect to the vertical axis.
+
+Note that the fourth case can also be seen as $\left(x+1\right)^{2}$ versus $\left(x-1\right)^{2}$, which confirms the reflection.
+
+### How they combine
+
+When there are several transformations at once, it is convenient to write the function in the form
+
+$$
+g(x)=a\,f\left(x-h\right)+k
+$$
+
+and interpret it in this order: first the horizontal translation, then the vertical factor and finally the vertical translation.
+
+::: {.callout-note title="Connection with the canonical form"}
+The canonical form of the parabola, $f(x)=a\left(x-h\right)^{2}+k$, was not an isolated trick: it is exactly this scheme applied to $y=x^{2}$. The vertex is read at once because $h$ and $k$ ** are ** translations.
+:::
+
+<div data-applet-fn="transformaciones"></div>
+
+::: {.callout-tip title="Guided activity with transformations"}
+1. With `x^2`, move Alone $k$. The parable goes up and down without changing form.
+2. Moves alone $h$ positive values and check that the graph is going to the **right**, even if there is a minus sign in the formula.
+3. Take $a=-1$ and observe the reflection on the horizontal axis. Then put $a=0{,}25$ and describe the flattening.
+4. It activates the reflection in $x$ with `x^2`. It does not change anything: it explains why, using the symmetry of the parable.
+5. Repeat the previous test with `x^3` or `sqrt(x)`, where it is seen.
+6. Represents the four cases of the solved example from `x^2-2x+1`.
+7. Challenge: starting from `1/x`, get a function with vertical asymptote at $x=2$ and horizontal at $y=-1$.
+:::
+
+## Summary chart of the topic
+
+| Family | Typical domain | Distinctive trait |
+|---|---|---|
+| Polynomial | $\mathbb{R}$ | No restrictions; cuts $\leq$ degree |
+| Afin | $\mathbb{R}$ | Line; steady slope |
+| Quadratic | $\mathbb{R}$ | Parable; vertex and axis of symmetry |
+| Rational | $\mathbb{R}$ minus zeros of the denominator | Asymptotes |
+| With radical par | Where the radicand is not negative | Restricted domain |
+| Pieces | Union of the tranches | Possible Leaps at Borders |
+| Absolute value | The Interior Function | Never negative |
+| Whole part | $\mathbb{R}$ | Stepped, discontinuous in the integers |
+
+## Frequent errors in this part
+
+1. Give as domain of $f+g$ the union of domains rather than their intersection.
+2. In the quotient, forget to exclude the zeros from the divisor.
+3. Simplify an operation and keep the domain of the simplified expression.
+4. Write $\left(g\circ f\right)(x)=f\left(g(x)\right)$, reversing the order.
+5. Two compositions are the same after testing at a single point.
+6. Move $f(x-3)$ to the left.
+7. Confusing $a\,f(x)$, stretching vertically, with $f(ax)$, compressing horizontally.
+8. Apply transformations in an arbitrary order when combining multiple.
+
+## Self-assessment of the entire topic
+
+::: {.callout-note collapse="true" title="1. Domain"}
+Find the domain of $f(x)=\dfrac{\sqrt{x+2}}{x-3}$. Outcome: $[-2,+\infty)-\{3\}$. Two conditions at the same time.
+:::
+
+::: {.callout-note collapse="true" title="2. Symmetry"}
+Classify $f(x)=\dfrac{3}{x^{2}}$. It is par, because $f(-x)=f(x)$.
+:::
+
+::: {.callout-note collapse="true" title="3. Quadratic"}
+Find the vertex and the path of $f(x)=x^{2}-6x+5$. Vertice $(3,-4)$, minimum, travel $[-4,+\infty)$.
+:::
+
+::: {.callout-note collapse="true" title="4. Interpolation"}
+Estima $\sqrt{10}$ interpolating between $(9,3)$ and $(16,4)$. Approximate result $3{,}143$, against the real value $3{,}162$.
+:::
+
+::: {.callout-note collapse="true" title="5. Rational"}
+Write the asymptotes of $f(x)=\dfrac{3}{x-2}+1$. Vertical $x=2$ and horizontal $y=1$.
+:::
+
+::: {.callout-note collapse="true" title="6. Reverse"}
+Calculate the inverse of $f(x)=\dfrac{x}{2}+1$. Outcome: $f^{-1}(x)=2x-2$.
+:::
+
+::: {.callout-note collapse="true" title="7. Composition"}
+With $f(x)=2x$ and $g(x)=x+3$, find the two compositions. Results: $\left(g\circ f\right)(x)=2x+3$ and $\left(f\circ g\right)(x)=2x+6$.
+:::
+
+::: {.callout-note collapse="true" title="8. Transformation"}
+It describes how to go from $y=\sqrt{x}$ to $y=-\sqrt{x-4}+1$. Translation of four units to the right, reflection from the horizontal axis and translation of one unit upwards.
+:::
+
+## Closure of topic
+
+A function is a rule that assigns each input to a single output. Everything else on this topic is questions about that rule: where it makes sense to apply it, what values it achieves, whether it has any symmetry, how it behaves when we move away, and how to build new rules by combining those we already know.
+
+This is the scaffolding of mathematical analysis. The following topics, ** boundaries and continuity** and then ** derivatives**, do not add new objects: they ask much more precisely about the behavior of these same functions.

@@ -1,0 +1,173 @@
+---
+title: "Topic 2.3 Marginal distributions, conditional and independence"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 3 of 8)"
+filename: 03-marginales-condicionadas-independencia
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Marginal distributions, conditional distributions and the concept of statistical independence. Marginal means, conditioned means, expected frequency under independence and observed-expected comparison."
+categories: [Statistics, Two-dimensional statistics, Marginal, Conditioned, Independence, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## From the joint table to the marginal descriptions
+
+With the double-entry table mounted we can “look separately” at each variable. Just stick with the ** marginal totals** that we learned in the previous section.
+
+- The **marginal distribution of $X$** are the pairs $(x_j, f_{\bullet j})$ with $j = 1, \ldots, k$.
+- The **marginal distribution of $Y$** are the pairs $(y_i, f_{i\bullet})$ with $i = 1, \ldots, p$.
+
+They are distributions **one-dimensional**, so you apply to them the whole arsenal of the previous topic: average, standard deviation, mode, median, bar graphs, etc.
+
+::: {.callout-note}
+## Double Reading
+
+- ** The boundaries ** describe $X$ and $Y$ separately.
+- ** The interior ** describes $X$ and $Y$ ** together**, and thus contains information about their possible relationship.
+:::
+
+## Means and marginal deviations
+
+From the marginal totals, the marginal means are calculated as in any frequency distribution:
+
+$$
+\bar{x} = \dfrac{\sum_{j=1}^{k} f_{\bullet j}\, x_j}{N}, \qquad
+\bar{y} = \dfrac{\sum_{i=1}^{p} f_{i\bullet}\, y_i}{N}.
+$$
+
+And the **marginal variances**,
+
+$$
+\sigma_X^2 = \dfrac{\sum_{j=1}^{k} f_{\bullet j}\, x_j^2}{N} - \bar{x}^2, \qquad
+\sigma_Y^2 = \dfrac{\sum_{i=1}^{p} f_{i\bullet}\, y_i^2}{N} - \bar{y}^2.
+$$
+
+Its square roots are **marginal standard deviations** $\sigma_X$ and $\sigma_Y$, that will reappear when normalizing the covariance.
+
+### Applet · Marginal distributions {.unnumbered}
+
+::: {#panel-marginales .applet-panel data-applet-est2="marginales"}
+:::
+
+## Distribution of $Y$ conditioned to $X = x_j$
+
+Setting a specific value of $X$, for example $X = x_j$, is equivalent to ** staying with only that column ** in the table. The individuals in that column form a subsample within which we can again ask how it is distributed $Y$. It is the **distribution of $Y$ conditioned to $X = x_j$**.
+
+Conditioned relative frequencies are calculated by dividing each cell by the total of its column:
+
+$$
+h_{i \mid j} = \dfrac{n_{ij}}{f_{\bullet j}}, \qquad \sum_{i=1}^{p} h_{i\mid j} = 1.
+$$
+
+Symmetrically, conditioning $Y$ to a value $y_i$ means keeping that row y divided by its total $f_{i\bullet}$.
+
+The **medium Conditioned** of $Y$ dice $X = x_j$ is
+
+$$
+\bar{y}\mid_{X = x_j} = \sum_{i=1}^{p} h_{i \mid j}\, y_i = \dfrac{\sum_{i=1}^{p} n_{ij}\, y_i}{f_{\bullet j}}.
+$$
+
+::: {.callout-tip}
+## What is a conditioned medium for?
+
+Compare $\bar{y}\mid_{X=2}$, $\bar{y}\mid_{X=4}$ and $\bar{y}\mid_{X=6}$ in the study hours and note example. If they are clearly increasing, there are signs of positive dependence: **the mean grade depends on the value of study hours**.
+:::
+
+### Applet · Conditioned Distributions {.unnumbered}
+
+::: {#panel-condicionadas .applet-panel data-applet-est2="condicionadas"}
+:::
+
+## Statistical independence
+
+It is said that $X$ e $Y$ son **statistically Independent** when all conditional distributions of $Y$ (one for each value of $X$) the marginal distribution of $Y$. In other words, knowing the value of $X$ ** does not provide information ** about $Y$.
+
+Translated to absolute frequencies, independence equals
+
+$$
+n_{ij} = \dfrac{f_{i\bullet}\, f_{\bullet j}}{N} \quad \text{for everything } i, j.
+$$
+
+That is, the frequency observed in a box is exactly the same as the **product of its marginal totals divided by $N$**. This value is called ** expected frequency under independence**:
+
+$$
+n_{ij}^{\text{expected}} = \dfrac{f_{i\bullet}\, f_{\bullet j}}{N}.
+$$
+
+::: {.callout-warning}
+## Beware of the word “independence.”
+
+Statistical independence ** does not** say that variables have nothing to do with it: it says that ** the observed data** are consistent with the absence of relationship. Like any empirical measure, it admits degrees: two tables can appear independent “almost at all” without being exactly so.
+:::
+
+## Learn to read the table by comparing observed and expected
+
+The clearest didactic way to detect dependence is to compare each observed frequency $n_{ij}$ with its expected value under independence. The boxes where $n_{ij}$ is clearly greater than $n_{ij}^{\text{expected}}$ indicate association between those values; the boxes where it is clearly smaller indicate rejection between those values.
+
+Recalling the example of hours of study and note:
+
+- Box $(X=6, Y=10)$ has $9$ individuals.
+- Its expected value under independence would be $\dfrac{13 \cdot 18}{50} = 4{,}68$.
+
+$9$ is almost twice as many $4{,}68$: there are more individuals who study a lot and get one $10$ than you would expect if the variables were independent. It is a clear indication of positive association.
+
+### Applet · Statistical independence (observed vs. expected) {.unnumbered}
+
+::: {#panel-independencia .applet-panel data-applet-est2="independencia"}
+:::
+
+## Full Example
+
+We return to the previous table:
+
+| Note \\ Hours | 2 | 4 | 6 | Total |
+|---|---|---|---|---|
+| 4 | 6 | 2 | 0 | 8 |
+| 6 | 5 | 6 | 3 | 14 |
+| 8 | 2 | 7 | 6 | 15 |
+| 10 | 1 | 3 | 9 | 13 |
+| Total | 14 | 18 | 18 | 50 |
+
+Marginal averages:
+
+$$
+\bar{x} = \dfrac{14 \cdot 2 + 18 \cdot 4 + 18 \cdot 6}{50} = \dfrac{208}{50} = 4{,}16,
+$$
+
+$$
+\bar{y} = \dfrac{8 \cdot 4 + 14 \cdot 6 + 15 \cdot 8 + 13 \cdot 10}{50} = \dfrac{366}{50} = 7{,}32.
+$$
+
+The conditioned averages of the note according to the hours:
+
+$$
+\bar{y}\mid_{X=2} = \dfrac{6\cdot 4 + 5\cdot 6 + 2\cdot 8 + 1\cdot 10}{14} = \dfrac{80}{14} \approx 5{,}71.
+$$
+
+$$
+\bar{y}\mid_{X=4} = \dfrac{2\cdot 4 + 6\cdot 6 + 7\cdot 8 + 3\cdot 10}{18} = \dfrac{130}{18} \approx 7{,}22.
+$$
+
+$$
+\bar{y}\mid_{X=6} = \dfrac{0\cdot 4 + 3\cdot 6 + 6\cdot 8 + 9\cdot 10}{18} = \dfrac{156}{18} \approx 8{,}67.
+$$
+
+The three conditioned means are increasing ($5{,}71 < 7{,}22 < 8{,}67$): **the mean of the grade increases with study hours**. This is the numerical indication of positive dependence that in the following sections we will quantify with the covariance and with $r$.
+
+## Quick Review
+
+- **Marginal**: descriptions of $X$ and $Y$ separately, obtained from column and row totals.
+- **Conditioned**: descriptions of $Y$ (or $X$) by setting a specific value of the other variable; they are obtained by dividing by the total of that column or row.
+- **Conditioned average**: average of $Y$ within a column, reports whether $Y$ depends on $X$.
+- **Independence**: given when $n_{ij} = \dfrac{f_{i\bullet}\, f_{\bullet j}}{N}$ for all squares.
+- Comparing observed with expected is the classic way to detect dependence without even resorting to correlation.

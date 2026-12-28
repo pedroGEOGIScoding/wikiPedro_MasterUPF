@@ -1,0 +1,527 @@
+---
+title: "2.3 Properties of determinants"
+subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Determinants (Part 3 of 16)"
+filename: 03-propiedades-determinantes
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The eleven properties that convert the calculation of determinants into an observation game, from the equality between a matrix and its transpose to the determinant of the product, through the effect of exchanging lines, multiplying them by a number, that they are equal or proportional or linear combination of the others, the key property of adding to a line a combination of the others and the determinant of a triangular matrix, with the essential warning that the determinant of a sum is not the sum of the determinants."
+categories: [Determinants, properties, Triangular Matrix, product of matrices, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is this paragraph about?
+
+At the end of the previous section you came across several times with the same scene: a determinant that was worth zero, and a visible reason for it to be worth zero. Two equal rows. Two proportional rows. One row was the sum of the other two. In all those cases you made the six Sarrus products, you added them carefully and got zero, when you could have said it at a glance.
+
+This section converts these observations into **eleven properties** with precise statement and justification. There are not eleven loose rules to memorize: they are eleven consequences of the same definition, that of part 1, and all are demonstrated by looking at what happens to the $n!$ products when the matrix is manipulated.
+
+Its usefulness is twofold. On the one hand they allow ** to anticipate** the result in many cases, saving all the calculation. On the other hand, and this is what is decisive, they allow **transform** one determinant in another that is worth the same but is much easier to calculate. That second way is what makes it possible to solve determinants of order 4, 5 or 6, for which Sarrus does not exist and the direct development is unaddressable.
+
+A vocabulary warning: In the following, **line** means either row or column. Thanks to the first property, what goes for rows goes for columns.
+
+## Property 1. The determinant of transpose
+
+::: {.callout-note}
+## Property 1
+
+The determinant of a matrix matches that of its transpose:
+
+$$
+|A^{t}| = |A|
+$$
+:::
+
+**Justification.** Each addition of the determinant takes an element from each row and column. When transposing, rows and columns swap their roles, so that the addends remain the same products of the same numbers, only described the other way around. It can be checked in order 3 by writing the six products of $|A|$ and the six of $|A^{t}|$: they are identical, and their signs also match.
+
+**Example.** With
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 3 & -1 & 2 \\ 0 & 4 & 1 \end{pmatrix},
+\qquad
+A^{t} = \begin{pmatrix} 1 & 3 & 0 \\ 2 & -1 & 4 \\ 0 & 2 & 1 \end{pmatrix}
+$$
+
+is obtained by applying Sarrus to each,
+
+$$
+|A| = -1 + 0 + 0 - 0 - 8 - 6 = -15,
+\qquad
+|A^{t}| = -1 + 0 + 0 - 0 - 6 - 8 = -15
+$$
+
+This property is stated first because it duplicates all others for free: any row statement automatically results in the same column statement. And it has an enormous practical consequence: by simplifying a determinant ** you are not obliged to work in rows**, you can operate in columns or alternate both, a freedom that you did not have when calculating ranges by Gauss.
+
+## Property 2. A line of zeros
+
+::: {.callout-note}
+## Property 2
+
+If a square matrix has a row or column whose elements are all zero, its determinant is zero.
+:::
+
+**Justification.** Each of the $n!$ addends contains, by definition, an element of that line. Since all of its elements are worth zero, each summation contains a null factor and is therefore worth zero. The sum of $n!$ zeros is zero.
+
+**Example.**
+
+$$
+\begin{vmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 4 & 5 & 6 \end{vmatrix} = 0
+$$
+
+There is no need to write any product: the second row decides the result.
+
+## Property 3. Exchange two lines
+
+::: {.callout-note}
+## Property 3
+
+If two rows (or two columns) are exchanged in a square matrix, the determinant ** changes sign **:
+
+$$
+|B| = -|A|
+$$
+
+where $B$ is the matrix resulting from $A$ after the exchange.
+:::
+
+**Justification.** The $n!$ the products remain the same numbers multiplied by each other, because the elements have not changed in value, only in position. What changes is the parity of the pairing between rows and columns: swapping two rows reverses that parity in **all** the addends at once, so those that were positive become negative and vice versa. The result is the opposite.
+
+**Example in order 2.**
+
+$$
+\begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix} = -2,
+\qquad
+\begin{vmatrix} 3 & 4 \\ 1 & 2 \end{vmatrix} = 3\cdot 2 - 4\cdot 1 = 2
+$$
+
+**Example in order 3.** Starting from the matrix $A$ of property 1, with $|A|=-15$, and exchanging its first two rows:
+
+$$
+\begin{vmatrix} 3 & -1 & 2 \\ 1 & 2 & 0 \\ 0 & 4 & 1 \end{vmatrix} = 6 + 0 + 8 - 0 - 0 + 1 = 15
+$$
+
+::: {.callout-warning}
+## Counting the exchanges
+
+If two lines are exchanged **twice**, the determinant returns to its initial value, because $-(-|A|) = |A|$. In general, after $p$ exchanges the determinant is multiplied by $(-1)^{p}$: an even number of exchanges leaves it equal and an odd number changes its sign.
+
+This is essential when rearranging rows to place a $1$ in a comfortable position. **Keep track of the exchanges you make.** Losing a sign through carelessness is the mistake that spoils most exercises in part 9.
+:::
+
+## Property 4. Two equal lines
+
+::: {.callout-note}
+## Property 4
+
+If a square matrix has two equal rows (or two columns), its determinant is zero.
+:::
+
+**Justification.** It is an elegant consequence of the previous property. If $A$ has the rows $i$ and $j$ equal and we exchange precisely those two, the matrix ** does not change at all**, because the rows were identical. But, for property 3, its determinant must have changed sign. So $|A| = -|A|$, that is, $2|A| = 0$ and therefore $|A| = 0$.
+
+**Example.**
+
+$$
+\begin{vmatrix} 2 & 5 & 1 \\ 3 & 0 & 4 \\ 2 & 5 & 1 \end{vmatrix} = 0
+$$
+
+The first and third rows coincide. If you develop by Sarrus you will get $0+40+15-0-40-15 = 0$, but the calculation was unnecessary.
+
+### Applet · Property Lab {.unnumbered}
+
+This applet is the test bed of the section. Enter an matrix of order 2 or 3, write down its determinant and then apply the transformations offered by the panel: transpose, exchange two lines, multiply a line by a number, add to one line a multiple of another, repeat a line. In each case the applet shows the transformed matrix, its determinant and the **factor** by which the original has been multiplied.
+
+Do at least these four experiments and write down your conclusions before reading the properties below. First, transpose and check that the determinant does not move. Second, swap two rows and then the same two columns, and notice that the two sign changes cancel. Third, multiply a row by $3$ and check that the factor that appears is exactly $3$; then multiply ** all ** rows by $3$ and you will see that the factor is $27$, not $3$. And fourth, add to one row twice as much as another and check that the determinant does not vary at all: that will be property 9, the most useful of all.
+
+::: {#panel-propiedades .applet-panel data-applet-det="propiedades"}
+:::
+
+## Property 5. Multiply a line by a number
+
+::: {.callout-note}
+## Property 5
+
+If all elements in a row (or column) of a square matrix are multiplied by a number $k$, the determinant is multiplied by $k$:
+
+$$
+\begin{vmatrix} k\,a_{11} & k\,a_{12} & k\,a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}
+= k\,\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}
+$$
+:::
+
+**Justification.** In each case, the determinant appears **exactly one** factor from that line. By multiplying the line by $k$, each summation is multiplied by $k$ once, and $k$ a common factor can be derived from the whole sum.
+
+**Example.** Then we start from $\begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix} = -2$ and multiply the first row by $5$:
+
+$$
+\begin{vmatrix} 5 & 10 \\ 3 & 4 \end{vmatrix} = 20 - 30 = -10 = 5\cdot(-2)
+$$
+
+Read the other way around, this property is the tool that saves the most work: **from a line you can get common factor**. If a row is $(6,\,9,\,12)$, the $3$ is removed and the row becomes $(2,\,3,\,4)$, with the determinant multiplied by $3$ on the outside. With large numbers or fractions, this movement simplifies the calculation dramatically, and we will systematically exploit it in the next section.
+
+::: {.callout-caution}
+## $|kA|$ is not $k\,|A|$
+
+Here is one of the most frequent mistakes of the whole subject. The property speaks of multiplying **a single line **. But when we write $kA$ we are multiplying by $k$ **all** the elements of the matrix, that is, the $n$ rows at once. Applying the property once per row:
+
+$$
+|kA| = k^{n}\,|A|
+$$
+
+where $n$ is the order of the matrix. Thus, for a matrix of order 3, $|2A| = 8|A|$, no $2|A|$. And for one of order 4, $|2A| = 16|A|$.
+
+**Example.** With $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, whose determinant is $-2$:
+
+$$
+|3A| = \begin{vmatrix} 3 & 6 \\ 9 & 12 \end{vmatrix} = 36 - 54 = -18 = 3^{2}\cdot(-2)
+$$
+
+If we had written $3\cdot(-2) = -6$ we would have been wrong by a factor of $3$. Every time you see a number multiplying a whole matrix into a determinant, ask yourself what the order is.
+:::
+
+## Property 6. Two proportional lines
+
+::: {.callout-note}
+## Property 6
+
+If a square matrix has two proportional rows (or two columns), its determinant is zero.
+:::
+
+**Justification.** If row $j$ is $k$ times row $i$, we draw $k$ common factor from row $j$ using property 5. What is left inside is a determinant with the rows $i$ and $j$ equal, which is zero for property 4. Y $k\cdot 0 = 0$.
+
+**Example.**
+
+$$
+\begin{vmatrix} 2 & 3 \\ 8 & 12 \end{vmatrix} = 24 - 24 = 0,
+\qquad
+\begin{vmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 5 & 0 & 1 \end{vmatrix} = 0
+$$
+
+In the second, $F_2 = 2F_1$. It is worth training the eye: the factor is not always integer or obvious, so compare element by element and check that the reason is the same in the $n$ positions.
+
+## Property 7. Decomposition of a line in sum
+
+::: {.callout-note}
+## Property 7
+
+If all elements of a line are the sum of two additions, the determinant is decomposed into **the sum of two determinants**: one with the first ones on that line and another with the second ones, leaving the rest of the lines intact in both.
+
+$$
+\begin{vmatrix} a_{11}+b_{11} & a_{12}+b_{12} \\ a_{21} & a_{22} \end{vmatrix}
+=
+\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}
++
+\begin{vmatrix} b_{11} & b_{12} \\ a_{21} & a_{22} \end{vmatrix}
+$$
+:::
+
+**Justification.** In each summation of the determinant there is exactly one factor of that line, of the form $a_{1j}+b_{1j}$. When you apply the distributive property, each sum is divided into two, one with $a_{1j}$ and one with $b_{1j}$. By grouping all the first and all the second ones separately, exactly the two determinants of the statement are obtained.
+
+**Example in order 2.**
+
+$$
+\begin{vmatrix} 5 & 2 \\ 3 & 5 \end{vmatrix} = 25 - 6 = 19
+$$
+
+and breaking down $(5,\,2) = (1,\,2) + (4,\,0)$:
+
+$$
+\begin{vmatrix} 1 & 2 \\ 3 & 5 \end{vmatrix} + \begin{vmatrix} 4 & 0 \\ 3 & 5 \end{vmatrix}
+= (5-6) + (20-0) = -1 + 20 = 19
+$$
+
+**Example in order 3.**
+
+$$
+\begin{vmatrix} 1+2 & 3+1 & 0+5 \\ 2 & 1 & 3 \\ 4 & 0 & 1 \end{vmatrix}
+=
+\begin{vmatrix} 1 & 3 & 0 \\ 2 & 1 & 3 \\ 4 & 0 & 1 \end{vmatrix}
++
+\begin{vmatrix} 2 & 1 & 5 \\ 2 & 1 & 3 \\ 4 & 0 & 1 \end{vmatrix}
+$$
+
+The three determinants are, respectively, $23$, $31$ and $-8$, and indeed $31 + (-8) = 23$.
+
+## Property 8. A linear combination line of the others
+
+::: {.callout-note}
+## Property 8
+
+If in a square matrix one line is **linear combination** of the others, its determinant is zero.
+:::
+
+**Justification.** Suppose that $F_3 = \lambda F_1 + \mu F_2$. For property 7 we decompose the determinant into two: one with $\lambda F_1$ in the third row y another with $\mu F_2$. In the first, the third row is proportional to the first; in the second, it is proportional to the second. Both are zero for property 6, and their sum as well.
+
+**Example.**
+
+$$
+\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 6 & 9 & 12 \end{vmatrix} = 0
+$$
+
+Indeed, $F_3 = 2F_1 + F_2$, because $2\cdot(1,\,2,\,3) + (4,\,5,\,6) = (6,\,9,\,12)$. Developing by Sarrus you get $60 + 72 + 108 - 90 - 54 - 96 = 0$, but the property saves all six multiplications.
+
+This property connects the determinant with the concept of **rank** that you studied in the previous topic. If one row is a linear combination of the others, the rows are not independent, the order matrix $n$ has a rank less than $n$ and its determinant is nullified. The reciprocal is also true, and on that equivalence the whole calculation of ranks of parts 11 to 13 is built:
+
+$$
+|A| \neq 0 \iff \text{the rows of } A \text{ they are linearly independent} \iff \operatorname{rg}(A) = n
+$$
+
+## Property 9. Adding a combination of the others to a line
+
+::: {.callout-note}
+## Property 9
+
+If a row (or column) of a square matrix is added with a linear combination of the remaining ones, the determinant ** does not vary**. In particular, the transformation
+
+$$
+F_i \rightarrow F_i + k\,F_j \qquad (i \neq j)
+$$
+
+leave the determinant exactly the same.
+:::
+
+**Justification.** We decompose by property 7 the determinant of the transformed matrix: there remains the original determinant plus another in which row $i$ is $k\,F_j$. This second has two proportional rows  the $i$ and the $j$  and is worth zero for property 6. Therefore, the determinant does not change.
+
+**Example.** We return to the matrix $A$ of property 1, with $|A| = -15$, and do $F_2 \rightarrow F_2 - 3F_1$:
+
+$$
+\begin{vmatrix} 1 & 2 & 0 \\ 3 & -1 & 2 \\ 0 & 4 & 1 \end{vmatrix}
+\;\longrightarrow\;
+\begin{vmatrix} 1 & 2 & 0 \\ 0 & -7 & 2 \\ 0 & 4 & 1 \end{vmatrix}
+$$
+
+The new determinant has two zeros in the first column and is calculated almost head-first: only the sum of the main diagonal plus the one that goes down on the left survives, and it turns out to be the most important $1\cdot(-7)\cdot 1 - 1\cdot 2\cdot 4 = -7 - 8 = -15$. I agree, as I should.
+
+::: {.callout-important}
+## The most important property of the subject
+
+Compare properties 3, 5, and 9, because all three describe row operations and all three behave differently:
+
+- $F_i \leftrightarrow F_j$ (Exchange): the determinant ** changes sign **.
+- $F_i \rightarrow k\,F_i$ (multiply a row): the determinant ** is multiplied by $k$**.
+- $F_i \rightarrow F_i + k\,F_j$ (add to one row a multiple of another): the determinant **does not change**.
+
+Only the third is free, and that’s why it’s used over and over again. With it you can make as many zeros as you want in a line without altering the value of the determinant, and thus bring any matrix to triangular shape or to a shape with an almost empty line. That's the **method of making zeros**, that we will develop in part 9, and is the only reasonable way to calculate determinants of order 4 or higher.
+
+Two warnings about its use. The first is the row that **amend** is $F_i$, the one that goes before the arrow; $F_j$ is used but does not change. The second, the coefficient $k$ multiplies the row that is used, **never** to which it is modified: the transformation $F_2 \rightarrow 3F_2 + F_1$ **yes** alters the determinant, multiplying it by $3$, and confusing it with $F_2 \rightarrow F_2 + 3F_1$ is a classic error.
+:::
+
+## Property 10. The Determinant of a Product
+
+::: {.callout-note}
+## Property 10
+
+The determinant of the product of two square matrices of the same order is the product of their determinants:
+
+$$
+|A\cdot B| = |A|\cdot|B|
+$$
+:::
+
+**Example.** Sean
+
+$$
+A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}
+$$
+
+with $|A| = 6-1 = 5$ and $|B| = 0-(-2) = 2$. Your product is
+
+$$
+A\cdot B = \begin{pmatrix} 2\cdot 1 + 1\cdot 2 & 2\cdot(-1)+1\cdot 0 \\ 1\cdot 1 + 3\cdot 2 & 1\cdot(-1)+3\cdot 0 \end{pmatrix}
+= \begin{pmatrix} 4 & -2 \\ 7 & -1 \end{pmatrix}
+$$
+
+and its determinant is $4\cdot(-1) - (-2)\cdot 7 = -4 + 14 = 10 = 5\cdot 2$, as advertised by the property.
+
+Two immediate consequences are worth noting. The first: since the product of numbers is commutative, we have $|A\cdot B| = |B\cdot A|$ **although $A\cdot B \neq B\cdot A$**. In other words, two products that give different matrices have the same determinant. The second, applying the property repeatedly:
+
+$$
+|A^{n}| = |A|^{n}
+$$
+
+And a third, which we will use in part 15: if $A$ has an inverse, from $A\cdot A^{-1} = I$ and $|I| = 1$ it follows that $|A|\cdot|A^{-1}| = 1$, that is,
+
+$$
+|A^{-1}| = \frac{1}{|A|}
+$$
+
+what it requires, in passing, is $|A| \neq 0$. There's, in one line, the reason that a zero-determinant matrix cannot have an inverse.
+
+### Applet · Product Determinant {.unnumbered}
+
+Check property 10 for yourself with the applet. Enter two square matrices of the same order and the panel calculates $|A|$, $|B|$, the product matrix $A\cdot B$ and its determinant, so that you verify the equality in each case. Make three directed tests: calculate $B\cdot A$ and check that, being a matrix other than $A\cdot B$, it has the same determinant; put a matrix with zero determinant and observe that the product also has it, deciding the result by itself; and test with powers, calculating $A^{3}$ and comparing its determinant with $|A|^{3}$.
+
+::: {#panel-productoDet .applet-panel data-applet-det="productoDet"}
+:::
+
+## Property 11. Triangular and diagonal matrices
+
+::: {.callout-note}
+## Property 11
+
+The determinant of a matrix **triangular** —higher or lower   or **diagonal** is the product of the elements of its main diagonal:
+
+$$
+\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ 0 & a_{22} & a_{23} \\ 0 & 0 & a_{33} \end{vmatrix}
+= a_{11}\,a_{22}\,a_{33}
+$$
+
+In particular, the determinant of identity matrix is $|I| = 1$.
+:::
+
+**Justification.** All determinant summands, except that of the main diagonal, contain at least one factor below it, and in a higher triangular matrix those factors are zero. Only the product survives $a_{11}a_{22}\cdots a_{nn}$. For a lower triangular the reasoning is symmetrical, and a diagonal matrix is both of the two types.
+
+**Example.**
+
+$$
+\begin{vmatrix} 2 & 5 & -1 \\ 0 & 3 & 4 \\ 0 & 0 & -2 \end{vmatrix} = 2\cdot 3\cdot(-2) = -12
+$$
+
+It doesn't matter what the value $5$, the $-1$ and the $4$: they do not intervene. If any element of the diagonal were zero, the integer determinant would be zero.
+
+This property is the natural fate of the method of making zeros: property 9 is used to transform the matrix into triangular without altering the determinant and then the diagonal is multiplied. You will see it applied in detail in the next section.
+
+### Applet · Determinant of a triangular matrix {.unnumbered}
+
+Use this applet to see why property 11 is true and not just to believe it. Introduce a triangular matrix and the panel shows you the $n!$ summands of the development by indicating in red the null factor that cancels each one; at the end there is only one standing, that of the diagonal. Experiment by changing the elements that are ** above the diagonal** and check that the result does not move one apex; change after one of the diagonal and you will see that the determinant changes proportionally. Put a zero on the diagonal and see how everything cancels out. It also tests with the identity of several orders to confirm that its determinant is always valid $1$.
+
+::: {#panel-triangular .applet-panel data-applet-det="triangular"}
+:::
+
+## The warning to remember: the sum
+
+::: {.callout-warning}
+## In general, $|A+B| \neq |A| + |B|$
+
+The determinant ** is not ** consistent with the sum of matrices. Equality $|A+B| = |A|+|B|$ is false, and not by chance nor by a rare case: it is almost always false.
+
+A minimal counterexample clarifies everything. Let's take $A = B = I$, the order 2 identity. Then $|A| = |B| = 1$, so $|A|+|B| = 2$. But
+
+$$
+A + B = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix},
+\qquad
+|A+B| = 4
+$$
+
+and $4 \neq 2$. In fact, property 5 explains what happens: $A+B = 2I$ and, being of order 2, $|2I| = 2^{2}|I| = 4$.
+
+The deep reason is the one that was already warned on property 7. There the determinant could be decomposed into sum ** because only one line was the sum of two commands **. Adding two matrices, however, modifies all the lines at once, and that ordered decomposition stops working.
+:::
+
+### Applet · The determinant of a sum {.unnumbered}
+
+This applet exists so that the above warning ceases to be a phrase and becomes an evidence. Enter two square matrices and compare on screen $|A+B|$ with $|A|+|B|$: the panel shows you the two numbers together and their difference. Generate ten pairs of matrices at random and count how many match; you’ll find that almost never. Then look for a pair that do match  there are  and reason why these cases do not save the general equality: ** a mathematical property must always be fulfilled, and a counterexample is enough to bring it down **. Take advantage also to compare $|A\cdot B|$ with $|A|\cdot|B|$ in the same pairs and see the difference in behavior.
+
+::: {#panel-sumaNoSuma .applet-panel data-applet-det="sumaNoSuma"}
+:::
+
+## Summary of paragraph
+
+1. $|A^{t}| = |A|$: everything that is valid for rows is valid for columns.
+2. A line of zeros overrides the determinant.
+3. Swapping two lines changes the sign of the determinant.
+4. Two equal lines cancel it out.
+5. Multiply a line by $k$ multiply the determinant by $k$; therefore $|kA| = k^{n}|A|$.
+6. Two proportional lines cancel it.
+7. If a line is the sum of two commands, the determinant is decomposed into the sum of two determinants.
+8. A linear combination line of the others cancels it, and this amounts to the range being less than the order.
+9. Adding one line to a linear combination of the others ** does not alter** the determinant: it is the key property of the zeroing method.
+10. $|A\cdot B| = |A|\cdot|B|$, where $|A^{n}| = |A|^{n}$ and $|A^{-1}| = 1/|A|$.
+11. The determinant of a triangular or diagonal matrix is the product of its main diagonal, and $|I| = 1$.
+
+And the warning: **$|A+B| \neq |A|+|B|$** in general.
+
+## Proposed exercises
+
+**1.** Knowing that $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = -1$, he reasonably calculates:
+
+a) $\begin{vmatrix} c & d \\ a & b \end{vmatrix}$, b) $\begin{vmatrix} 3a & 3b \\ c & d \end{vmatrix}$, c) $\begin{vmatrix} a & c \\ b & d \end{vmatrix}$, d) $\begin{vmatrix} 2a & 2b \\ 2c & 2d \end{vmatrix}$.
+
+**2.** Undeveloped, it justifies why these determinants are worth zero:
+
+$$
+\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 3 \\ 5 & 7 & 4 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 7 & 8 & 9 \end{vmatrix},
+\qquad
+\begin{vmatrix} 1 & 3 & 4 \\ 2 & 1 & 3 \\ 3 & 4 & 7 \end{vmatrix}
+$$
+
+**3.** If $A$ is a square matrix of order $3$ with $|A| = 4$, calculate $|3A|$, $|A^{t}|$, $|A^{2}|$ and $|A^{-1}|$.
+
+**4.** Whether they are true or false:
+
+a) If $|A| = |B|$, then $A = B$.
+
+b) If $A$ is of order $4$, then $|-A| = |A|$.
+
+c) $|A\cdot B| = |B\cdot A|$ as long as both products exist and are squares of the same order.
+
+d) If a matrix has two equal columns, its determinant is zero.
+
+**5.** And check with the matrixes $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$ that $|A\cdot B| = |A|\cdot|B|$ and that, instead, $|A+B| \neq |A| + |B|$.
+
+**6.** Knowing that $\begin{vmatrix} x & y & z \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix} = 5$, he calculates undeveloped:
+
+a) $\begin{vmatrix} 2x & 2y & 2z \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix}$, b) $\begin{vmatrix} 1 & 1 & 1 \\ 3 & 0 & 2 \\ x & y & z \end{vmatrix}$, c) $\begin{vmatrix} x+3 & y & z+2 \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix}$.
+
+**7.** Calculate the determinant of the triangular matrix
+
+$$
+\begin{pmatrix} 1 & 7 & -3 & 2 \\ 0 & -2 & 5 & 9 \\ 0 & 0 & 4 & -6 \\ 0 & 0 & 0 & 3 \end{pmatrix}
+$$
+
+**8.** It explains why, if a square matrix of order $3$ meets $A^{2} = A$ and $|A| \neq 0$, necessarily $|A| = 1$.
+
+**9.** Be $A$ a square matrix of order $3$ such that $|A| = -2$. Calculate $|2A^{t}\cdot A|$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** (a) The two rows have been exchanged, then the determinant changes sign: it is valid $1$. (b) The first row has been multiplied by $3$, then it is valid $3\cdot(-1) = -3$. (c) It is transposed, then it is valid $-1$. (d) The two rows have been multiplied by $2$, that is, it is $|2A|$ with $n=2$: it is valid $2^{2}\cdot(-1) = -4$.
+
+**2.** The first one has $F_1 = 3F_2$, proportional rows. The second has a row of zeros. The third has $F_3 = F_1 + F_2$, i.e. a linear combination row of the other two.
+
+**3.** $|3A| = 3^{3}\cdot 4 = 27\cdot 4 = 108$. $|A^{t}| = 4$. $|A^{2}| = |A|^{2} = 16$. $|A^{-1}| = 1/4 = 0{,}25$.
+
+**4.** a) **Falsa.** Infinite distinct matrices share determinants; for example, all zero-determinant matrices. b) ** True.** $|-A| = (-1)^{4}|A| = |A|$, because the order is even. If the order were odd the sign would change. c) **True.** Both are valid $|A|\cdot|B|$, although the matrices $A\cdot B$ and $B\cdot A$ are different. d) ** True**, for properties 1 and 4 combined.
+
+**5.** $|A| = 3$ and $|B| = 2\cdot 1 - (-1)\cdot 1 = 3$. The product is
+
+$$
+A\cdot B = \begin{pmatrix} 4 & 1 \\ 3 & 3 \end{pmatrix}, \qquad |A\cdot B| = 12 - 3 = 9 = 3\cdot 3
+$$
+
+Instead,
+
+$$
+A+B = \begin{pmatrix} 3 & 1 \\ 1 & 4 \end{pmatrix}, \qquad |A+B| = 12 - 1 = 11 \neq 3 + 3 = 6
+$$
+
+**6.** a) The first row has been multiplied by $2$: valid $2\cdot 5 = 10$. b) The first and third rows have been exchanged, a single exchange: valid $-5$. c) For property 7, it is decomposed into the original determinant plus another whose first row is $(3,\,0,\,2)$, equal to the second; that second is zero. Total: $5$.
+
+**7.** It's triangular top, so the determinant is the product of the diagonal: $1\cdot(-2)\cdot 4\cdot 3 = -24$.
+
+**8.** Taking determinants in $A^{2} = A$ and using property 10: $|A|^{2} = |A|$, from where $|A|^{2} - |A| = 0$ and $|A|\,(|A|-1) = 0$. The only possibilities are $|A| = 0$ and $|A| = 1$; since the first one is ruled out by hypothesis, it remains $|A| = 1$.
+
+**9.** Three chained properties apply. First, $|2A^{t}| = 2^{3}|A^{t}| = 8\cdot(-2) = -16$, because the order is $3$ and the determinant of transpose coincides with that of $A$. Then, by the ownership of the product,
+
+$$
+|2A^{t}\cdot A| = |2A^{t}|\cdot|A| = (-16)\cdot(-2) = 32
+$$
+:::
+
+## Continue
+
+You already have the complete catalogue of properties. In the following section, they will stop being theory to become **strategy**: you will learn to look at a determinant before touching it, to decide which property to apply in each situation, to take common factors and to triangulate with property 9, solving determinants that by the direct way would be unapproachable.

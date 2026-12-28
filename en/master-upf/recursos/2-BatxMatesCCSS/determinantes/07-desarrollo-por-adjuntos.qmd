@@ -1,0 +1,501 @@
+---
+title: "2.7 Development of a determinant by its attachments"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 7 of 16)"
+filename: 07-desarrollo-por-adjuntos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Statement and justification of the development of a determinant by the attachments of any line, verification that the result does not depend on the chosen row or column, criterion to choose the line with more zeros, the formula of order 3 and order 2 as particular cases and the result that the sum of the elements of one line by the attachments of another is always zero, with solved examples, typical errors and manipulable applets."
+categories: [Determinants, Development by Attachments, attachments, reduction of order, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is this paragraph about?
+
+You already have the two pieces: the minor, which lowers the order of a determinant, and the attachment, which adds the correct sign. The assembly instruction is missing: **how these pieces are combined to reconstruct the entire determinant **.
+
+The answer is the most important result of the whole subject and is enunciated in a single sentence: the determinant is the sum of the products of the elements of **any line** by their respective attachments. Anybody. It doesn’t matter if you choose the first row, the third column or the one that comes to mind: the result is always the same number.
+
+That the chosen line gives the same is not a minor detail, but the source of almost all the practical power of the method. If a determinant has a row with three zeroes, developing by it means that three of the four additions cancel out and only one lower order determinant instead of four has to be calculated. Instead, if you choose a row with no zeros, you’ll do four times the work to get to exactly the same place.
+
+In this section you will see the statement, the justification of why all lines give the same, the criterion to choose well and a surprising result that always appears in the exams: the sum of the elements of a line by the attachments of ** another ** line is worth zero, always.
+
+## The Theorem of Development
+
+::: {.callout-note}
+## Development of a determinant by the attachments of a line
+
+The determinant of a square matrix $A$ of order $n$ is equal to the sum of the products of the elements of a row or any column by their corresponding attachments.
+
+**Development by row $i$:**
+
+$$
+|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + a_{i3}A_{i3} + \dots + a_{in}A_{in}
+$$
+
+**Development by column $j$:**
+
+$$
+|A| = a_{1j}A_{1j} + a_{2j}A_{2j} + a_{3j}A_{3j} + \dots + a_{nj}A_{nj}
+$$
+
+In compact notation, for any fixed row $i$:
+
+$$
+|A| = \sum_{j=1}^{n} a_{ij}A_{ij}
+$$
+:::
+
+Before applying it, it is advisable to read it slowly and look at three things.
+
+- **The indexes are repeated.** In each addendum, the element and its attachment have **the same two subscripts**: $a_{23}$ goes with $A_{23}$, never with $A_{32}$ nor with $A_{22}$. This is the most common writing error.
+- **The number of additions.** There are exactly $n$ summings, one for each element of the chosen line, neither one more nor one less.
+- **Where are the signs.** Do not write alternate signs by hand: they are already inside each attachment. If instead of attachments you use minors, then you do have to put the $(-1)^{i+j}$, and that is where the errors sneak in.
+
+::: {.callout-warning}
+## Write the development with minors
+
+It is often convenient to write the development directly with minors, which are the determinants that really have to be calculated. So the formula remains, for the row $i$:
+
+$$
+|A| = (-1)^{i+1}a_{i1}\alpha_{i1} + (-1)^{i+2}a_{i2}\alpha_{i2} + \dots + (-1)^{i+n}a_{in}\alpha_{in}
+$$
+
+For the first row the signs are $+,\,-,\,+,\,-,\dots$; for the second, $-,\,+,\,-,\,+,\dots$, and so on. **The first question to ask when developing a line is what sign it starts with.** If the line is row $3$, it starts at $+$ because $3+1 = 4$ is even; if it is row $2$ or column $2$, it starts at $-$.
+:::
+
+### Example solved 1: the same determinant by three paths
+
+Calculate $|A|$ for
+
+$$
+A = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}
+$$
+
+in three ways: with Sarrus' rule, developing by the first row y developing by the third column.
+
+**By Sarrus' rule.** The positive products are $2\cdot 2\cdot 2 = 8$, $0\cdot(-1)\cdot 1 = 0$ and $4\cdot 3\cdot 1 = 12$; the negative ones are $4\cdot 2\cdot 1 = 8$, $2\cdot(-1)\cdot 1 = -2$ and $0\cdot 3\cdot 2 = 0$. Therefore
+
+$$
+|A| = (8 + 0 + 12) - \bigl(8 + (-2) + 0\bigr) = 20 - 6 = 14
+$$
+
+**On the first row.** The signs begin at $+$ and alternate: $+,\,-,\,+$.
+
+$$
+|A| = 2\begin{vmatrix} 2 & -1 \\ 1 & 2 \end{vmatrix} - 0\begin{vmatrix} 3 & -1 \\ 1 & 2 \end{vmatrix} + 4\begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix}
+$$
+
+$$
+|A| = 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 10 - 0 + 4 = 14
+$$
+
+**In the third column.** The signs of the column $3$ start at $+$, because $1+3 = 4$ it is even, and alternate downwards: $+,\,-,\,+$
+
+$$
+|A| = 4\begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} - (-1)\begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} + 2\begin{vmatrix} 2 & 0 \\ 3 & 2 \end{vmatrix}
+$$
+
+$$
+|A| = 4\cdot 1 + 1\cdot 2 + 2\cdot 4 = 4 + 2 + 8 = 14
+$$
+
+The three paths lead to $14$. Notice the second addition of the last development: the element is $-1$ and the position sign is $-$, so the product remains $-(-1)\cdot 2 = +2$. Writing $-(-1)$ with parentheses, and not $--1$, avoids the classic failure.
+
+### Resolved Example 2: Another matrix, two distinct lines
+
+Calculate $|B|$ for
+
+$$
+B = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 1 \\ 5 & -1 & 0 \end{pmatrix}
+$$
+
+**Check with Sarrus.**
+
+$$
+|B| = (0 + 10 - 6) - (60 + 0 - 1) = 4 - 59 = -55
+$$
+
+**Development by the third column,** which has a zero:
+
+$$
+|B| = +3\begin{vmatrix} 2 & 4 \\ 5 & -1 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 \\ 5 & -1 \end{vmatrix} + 0\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix}
+$$
+
+$$
+|B| = 3(-2 - 20) - (-1 - 10) + 0 = 3\cdot(-22) + 11 = -66 + 11 = -55
+$$
+
+The third determinant is not necessary: its element is valid $0$ and the whole summation is nullified. You can write "$+\,0$" and pass by.
+
+**Development by the second row,** where there is no zero to help. The signs begin at $-$:
+
+$$
+|B| = -2\begin{vmatrix} 2 & 3 \\ -1 & 0 \end{vmatrix} + 4\begin{vmatrix} 1 & 3 \\ 5 & 0 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 \\ 5 & -1 \end{vmatrix}
+$$
+
+$$
+|B| = -2(0 + 3) + 4(0 - 15) - (-1 - 10) = -6 - 60 + 11 = -55
+$$
+
+Same result, more work: three determinants of order $2$ instead of two.
+
+### Applet · Development by attachments {.unnumbered}
+
+Enter an matrix, choose a row or column, and look at the term-to-term written development, with the element, sign, minor, and product separated. Experiment by developing the same matrix by different lines and check that the total does not vary, although the intermediate summands are completely different.
+
+::: {#panel-desarrollo .applet-panel data-applet-det="desarrollo"}
+:::
+
+## Why the chosen line is the same
+
+::: {.callout-important}
+## The underlying reason
+
+That $2n$ different developments  $n$ by rows and $n$ by columns   always produce the same number seems miraculous. It is not: the three developments of Example 1 are not three distinct formulas, but ** three ways of grouping the same six products **.
+
+Remember the definition: the order determinant $n$ is the sum of all possible products of $n$ elements, one from each row y one from each column, with positive sign half and negative sign the other half. In order $3$ they are $6$ products of three factors.
+
+Now set a line, for example the first row. **Each of the six products contains exactly one item in that row,** because every product takes one item from each row. So the six products are divided into three groups according to what that element is: those that carry $a_{11}$, those that carry $a_{12}$ and those that carry $a_{13}$. Each group has $2! = 2$ products.
+
+If in the group of $a_{11}$ you take common factor $a_{11}$, what is left in brackets is the sum of the possible products with an element of each of the remaining rows and columns, with their signs: that is, **the minor $\alpha_{11}$ **. The same goes for the other two groups, except for a sign setting that turns out to be exactly $(-1)^{1+j}$.
+
+Total: $|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13}$. And if instead of the first row we set the third column, the distribution of the six products is different, but ** they are the same six products**, so the final sum is identical. The result does not depend on the line.
+
+Direct check in order $3$: development by the first row gives
+
+$$
+|A| = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})
+$$
+
+when the parentheses are removed, the six products of Sarrus's rule appear with their signs, not one more nor one less.
+:::
+
+::: {.callout-tip}
+## Order 2 is also a development by attachments
+
+In a matrix $\begin{pmatrix} a & b \\ c & d\end{pmatrix}$, the first row development says
+
+$$
+|A| = a\,A_{11} + b\,A_{12} = a\cdot d + b\cdot(-c) = ad - bc
+$$
+
+because $\alpha_{11} = d$ and $\alpha_{12} = c$, the latter with a changed sign. The cross product formula you learned at the beginning of the topic ** is not a separate case**: it is this same theorem applied to order $2$. And the same goes for Sarrus's rule, which is obtained by developing a determinant of order $3$ and removing parentheses.
+
+That is to say: the development by attachments is not one more technique among others, it is **the** operational definition of the determinant, and everything else is his shortcuts to small orders.
+:::
+
+## Choosing the line well
+
+As all lines give the same result, the choice is free and it is convenient to take advantage of it. The criterion is unique and does not allow discussion.
+
+::: {.callout-note}
+## Criterion of choice
+
+Always develop by ** the line with the most zeros **. Each zero of that line removes a complete order determinant $n-1$, which is the most expensive calculation in the process.
+
+If there is a tie, it prefers the line that also contains a $1$ or $-1$, because it avoids large multiplications.
+:::
+
+An order determinant $4$ developed by a zeroless line requires calculating ** four ** order determinants $3$, i.e. four Sarrus rules with their $24$ products in total. If the line has two zeros, you only need **two**. If he has three zeroes, **one **. Savings are not marginal: it is the difference between a five-minute exercise and a twenty-minute exercise.
+
+### Example solved 3: a line with a single non-zero element
+
+Calculate
+
+$$
+|G| = \begin{vmatrix} 1 & 2 & 3 & 4 \\ 2 & 0 & 0 & 0 \\ 3 & 1 & 2 & 1 \\ 0 & 1 & 1 & 2 \end{vmatrix}
+$$
+
+The second row has three zeroes: it is by far the best candidate. We developed for her. The signs of the row $2$ begin at $-$, so the term of $a_{21}$ bears a negative sign:
+
+$$
+|G| = -2\begin{vmatrix} 2 & 3 & 4 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{vmatrix} + 0 - 0 + 0
+$$
+
+There is only one determinant of order $3$. By Sarrus:
+
+$$
+\begin{vmatrix} 2 & 3 & 4 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{vmatrix} = (8 + 3 + 4) - (8 + 2 + 6) = 15 - 16 = -1
+$$
+
+Therefore
+
+$$
+|G| = -2\cdot(-1) = 2
+$$
+
+A determinant of order $4$ solved with **a single ** Sarrus rule. If we had developed the first row, it would have taken four.
+
+### Applet · Choose the best line {.unnumbered}
+
+Load an matrix and let the applet count the zeroes in each row and column before recommending a line. Experiment with adding or removing zeroes and see how the recommendation changes and how many lower-order determinants you save in each case; then compare the actual work to be developed by the recommended line and any other.
+
+::: {#panel-eligeLinea .applet-panel data-applet-det="eligeLinea"}
+:::
+
+::: {.callout-tip}
+## Making zeros that are not there
+
+What if no line has zeros? Then they are manufactured. The property that ** adding a linear combination of the others to a line does not alter the determinant ** allows you to create as many zeros as you want before developing. This combination of the two ideas  making zeros first, developing later  is the standard method for high orders and is discussed in detail in section 2.9.
+:::
+
+## The sum with the attachments of another line
+
+And now the result that almost always appears in the form of a theoretical question, and which baffles those who have not seen it before.
+
+::: {.callout-note}
+## Sum of one line by the attachments of another
+
+If the elements of a line are multiplied by the attachments ** of another parallel line ** and added together, the result is always **zero**:
+
+$$
+a_{i1}A_{k1} + a_{i2}A_{k2} + \dots + a_{in}A_{kn} = 0 \qquad \text{if } i \neq k
+$$
+
+The same goes for columns.
+:::
+
+::: {.callout-important}
+## Why is it worth zero
+
+The demonstration is of remarkable elegance and it is convenient to understand it, because it is a reasoning that is reused in the section of the inverse matrix.
+
+Be $A$ an matrix of order $n$ and consider the sum $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}$, in other words, the elements of the **row 1** multiplied by the attachments of the **row 3**.
+
+Let's build an auxiliary matrix $A'$ identical to $A$ unless its third row has been substituted by a copy of the first. That is, $A'$ has the row $1$ repeated in position $3$.
+
+Two observations:
+
+- The attachments of the third row of $A'$ ** coincide with those of $A$ **, because in calculating $A'_{3j}$ precisely the third row is deleted, which is the only one we have modified. What remains is identical in the two matrices.
+- Developing $|A'|$ by its third row, whose elements are $a_{11}$, $a_{12}$, $a_{13}$, we get exactly the sum that interests us:
+
+$$
+|A'| = a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}
+$$
+
+But $A'$ it has ** two equal rows**, the first and the third, and a determinant with two equal lines is zero (property 4 of section 2.3). So $|A'| = 0$ and the sum is zero. The argument does not use anything special from rows $1$ and $3$: it works for any pair of distinct parallel lines.
+:::
+
+### Example Resolved 4: Numerical Check
+
+With the matrix $A = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$, whose attachments are
+
+$$
+\begin{pmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{pmatrix}
+= \begin{pmatrix} 5 & -7 & 1 \\ 4 & 0 & -2 \\ -8 & 14 & 4 \end{pmatrix}
+$$
+
+let's look at several combinations.
+
+**Row 1 with its own attachments** (must give $|A|$):
+
+$$
+2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14
+$$
+
+**Row 3 with its own attachments** (must give $|A|$ again):
+
+$$
+1\cdot(-8) + 1\cdot 14 + 2\cdot 4 = -8 + 14 + 8 = 14
+$$
+
+**Row 1 with attachments from row 3** (must give $0$):
+
+$$
+2\cdot(-8) + 0\cdot 14 + 4\cdot 4 = -16 + 0 + 16 = 0
+$$
+
+**Row 2 with the attachments of row 1** (must give $0$):
+
+$$
+3\cdot 5 + 2\cdot(-7) + (-1)\cdot 1 = 15 - 14 - 1 = 0
+$$
+
+**Column 1 with the attachments in column 3** (must give $0$):
+
+$$
+2\cdot 1 + 3\cdot(-2) + 1\cdot 4 = 2 - 6 + 4 = 0
+$$
+
+The five results are as expected. The rule is summarized as follows: ** with the proper attachments the determinant comes out; with the foreign attachments zero **.
+
+### Applet · Attachments of a foreign line {.unnumbered}
+
+Choose a line of elements and, separately, a line of attachments, and observe the value of the resulting sum. Experiment by matching both lines and separating them later: you will see that the result jumps sharply between the determinant and zero, without intermediate values, by many different matrices that you test.
+
+::: {#panel-filaAjena .applet-panel data-applet-det="filaAjena"}
+:::
+
+::: {.callout-tip}
+## What is the purpose of this result
+
+It looks like a game, but it's the key to the inverse matrix calculation. If we form the matrix of the attachments and multiply it appropriately by $A$, each element of the diagonal of the product is a sum "line by its own attachments", that is, $|A|$; and each element outside the diagonal is a sum "line by other attachments", that is, $0$. The product turns out to be
+
+$$
+|A|\cdot I = \begin{pmatrix} |A| & 0 & 0 \\ 0 & |A| & 0 \\ 0 & 0 & |A| \end{pmatrix}
+$$
+
+and from there comes out, dividing by $|A|$, the formula of the inverse that is studied in paragraph 2.15. The entire final block of the theme rests on this zero.
+:::
+
+::: {.callout-caution}
+## Typical Mistakes When Developing
+
+- **Cross the indexes.** The element $a_{23}$ is multiplied by $A_{23}$, not by $A_{32}$. Always write the two subscripts in the same order.
+- **Forget which sign the line starts with.** When developing by the row $2$ or by the column $2$, the first adding is marked $-$. Check the parity before you start, not after.
+- **Put alternate signs and also use attachments.** Either you use attachments, which already bear the sign, or you use minors and you put the signs. To do both is to put neither.
+- **Mix two lines.** One development uses the $n$ elements of **a single **line. If they appear in the same development $a_{11}$ and $a_{21}$, there is an error of approach.
+- **Multiply by the element when the attachment already includes it.** The adjacency $A_{ij}$ ** does not contain ** to $a_{ij}$, so multiply. Whoever thinks he is already included forgets the factor and gets a meaningless number.
+:::
+
+## Summary of paragraph
+
+- **Developmental theorem:**$|A| = a_{i1}A_{i1} + \dots + a_{in}A_{in}$ for any row $i$, and similarly for any column.
+- The result ** does not depend** on the chosen line, because all developments group the same $n!$ products of the definition.
+- The signs are already inside the attachments; if minors are used, they must be added $(-1)^{i+j}$.
+- Development by row $2$ or column $2$ begins with a sign $-$.
+- **It is convenient to develop by the line with more zeros:** each zero eliminates a determinant of order $n-1$.
+- The order formula $2$ and Sarrus's rule are particular cases of this theorem.
+- The sum of the elements of a line by the attachments of **another**parallel line is always valid $0$, because it equals the determinant of a matrix with two equal lines.
+- That zero is the piece that makes the inverse matrix formula work.
+
+## Proposed exercises
+
+**1 (basic).** Write the development of $|A|$ by the second row for a generic matrix of order $3$, indicating the signs.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+$$
+|A| = -a_{21}\begin{vmatrix} a_{12} & a_{13} \\ a_{32} & a_{33} \end{vmatrix} + a_{22}\begin{vmatrix} a_{11} & a_{13} \\ a_{31} & a_{33} \end{vmatrix} - a_{23}\begin{vmatrix} a_{11} & a_{12} \\ a_{31} & a_{32} \end{vmatrix}
+$$
+
+It starts at $-$ because $2+1 = 3$ it is odd.
+:::
+
+**2 (basic).** Calculate $\begin{vmatrix} 1 & 3 & 0 \\ 2 & -1 & 4 \\ 5 & 0 & 2 \end{vmatrix}$ by developing the most convenient line.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+The third row and the second column each have a zero; also the first row. We choose the **third row**, it also begins with a sign $+$:
+
+$$
+|A| = 5\begin{vmatrix} 3 & 0 \\ -1 & 4\end{vmatrix} - 0 + 2\begin{vmatrix} 1 & 3 \\ 2 & -1\end{vmatrix} = 5\cdot 12 + 2\cdot(-7) = 60 - 14 = 46
+$$
+:::
+
+**3 (basic).** Calculate the same determinant of the previous year by developing the **first column** and check that it matches.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+$$
+|A| = 1\begin{vmatrix} -1 & 4 \\ 0 & 2\end{vmatrix} - 2\begin{vmatrix} 3 & 0 \\ 0 & 2\end{vmatrix} + 5\begin{vmatrix} 3 & 0 \\ -1 & 4\end{vmatrix} = 1\cdot(-2) - 2\cdot 6 + 5\cdot 12 = -2 - 12 + 60 = 46
+$$
+
+I agree, as it had to happen.
+:::
+
+**4 (medium).** Calculate $\begin{vmatrix} 2 & 1 & 0 \\ 0 & 3 & 0 \\ 4 & -2 & 5 \end{vmatrix}$ by reasonably choosing the line.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+The second row has two zeroes: there will only be one addition left. Start in sign $-$, but the term non-null is the second, which carries $+$:
+
+$$
+|A| = -0 + 3\begin{vmatrix} 2 & 0 \\ 4 & 5\end{vmatrix} - 0 = 3\cdot 10 = 30
+$$
+
+The third column, with two zeros as well, would have served just as well.
+:::
+
+**5 (medium).** Calculate $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 0 & 0 & 2 & 0 \\ 1 & 1 & 1 & 1 \\ 2 & 0 & 1 & 3 \end{vmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+The second row has three zeroes. Its only non-zero element is $a_{23} = 2$, whose sign is $(-1)^{2+3} = -1$:
+
+$$
+|A| = -2\begin{vmatrix} 1 & 2 & 4 \\ 1 & 1 & 1 \\ 2 & 0 & 3 \end{vmatrix}
+$$
+
+By Sarrus: $(3 + 4 + 0) - (8 + 0 + 6) = 7 - 14 = -7$. Therefore
+
+$$
+|A| = -2\cdot(-7) = 14
+$$
+:::
+
+**6 (medium).** Dada $A = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$, with attachments $A_{21} = 4$, $A_{22} = 0$ and $A_{23} = -2$, calculates $a_{31}A_{21} + a_{32}A_{22} + a_{33}A_{23}$ without making any new determinant and explains the result.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+$$
+1\cdot 4 + 1\cdot 0 + 2\cdot(-2) = 4 + 0 - 4 = 0
+$$
+
+It is worth zero because the elements of the **row 3** by the attachments of the **row 2**. It is equivalent to the determinant of the matrix that results from copying row $3$ into place of row $2$, which would have two equal rows.
+:::
+
+**7 (medium).** How many determinants of order $3$ it is necessary to calculate, at most, to solve a determinant of order $4$ by attachments? What if a line has three zeros?
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+At most, ** four**: one for each element of the chosen line, if none is null.
+
+At the very least, **one**: if the line has three zeroes, three of the four summands are nullified and only the one corresponding to the non-zero element survives. And if the whole line were zeros, none would have to be calculated, because the determinant would be $0$.
+:::
+
+**8 (advanced).** Let $A$ be a matrix of order $3$ with $|A| = 7$. How much is it worth $a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31}$? And $a_{11}A_{12} + a_{21}A_{22} + a_{31}A_{32}$?
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+The first sum covers the elements of the **column 1** multiplied by the attachments of the **column 1**: is development by that column, then worth $|A| = 7$.
+
+The second sum takes the elements from column $1$ and the attachments from column $2$: they are different lines, so it is valid $0$.
+:::
+
+**9 (advanced).** It justifies that if a square matrix has a row of zeros, its determinant is null, using only the development theorem.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+We develop by that same row of zeros. Each addition is of the form $a_{ij}A_{ij}$ with $a_{ij} = 0$, then all the additions are worth $0$ and their sum also:
+
+$$
+|A| = 0\cdot A_{i1} + 0\cdot A_{i2} + \dots + 0\cdot A_{in} = 0
+$$
+
+You do not need to know any of the attachments: however large they are, they are multiplied by zero. This argument applies to any order y is a complete proof of property 2 in section 2.3.
+:::
+
+**10 (advanced).** A matrix of order $3$ satisfies that its second column is $(0,\ 0,\ 1)$. It expresses $|A|$ as a function of a single determinant of order $2$ and determines its sign.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+Developing by the second column, the first two summands are canceled and only the third is left, with a sign $(-1)^{3+2} = -1$:
+
+$$
+|A| = -1\cdot\begin{vmatrix} a_{11} & a_{13} \\ a_{21} & a_{23} \end{vmatrix} = -\bigl(a_{11}a_{23} - a_{13}a_{21}\bigr)
+$$
+
+The sign of the result depends, therefore, on that determinant of order $2$: it is the opposite.
+:::

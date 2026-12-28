@@ -1,0 +1,220 @@
+---
+title: "Item 7.6 Product and quotient rules"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Derived from a Function (Part 6 of 7)"
+filename: 06-reglas-producto-cociente
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Product Rules and Quotient"
+categories: [derived, rules of derivation, Power, Exponential, Logarithm, Trigonometry, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## The Mistake Almost Everyone Makes First
+
+You already know how to derive sums: the derivative of a sum is the sum of the derivatives. It is such a comfortable rule that the mind generalizes it without permission, and this appears:
+
+$$
+(f \cdot g)' \stackrel{?}{=} f' \cdot g'
+$$
+
+**It's fake.** And it is convenient to check it with an example so simple that it does not admit discussion.
+
+Take $f(x) = x$ and $g(x) = x$. Its product is $f(x)\cdot g(x) = x^2$, whose derivative you already know:
+
+$$
+(x^2)' = 2x
+$$
+
+But if you multiplied the derivatives, you'd get $f'(x) \cdot g'(x) = 1 \cdot 1 = 1$. And $2x$ is not $1$.
+
+::: {.callout-important}
+## Why intuition fails
+
+By deriving you measure how a quantity changes. In a sum, each term changes on its own and the changes add up without interfering. In a product no: if you grow one factor, the effect on the outcome depends on ** how much the other factor is worth** at that time. The two factors get in the way, and the rule has to pick it up.
+:::
+
+## The product rule
+
+$$
+\bigl(f(x) \cdot g(x)\bigr)' = f'(x)\cdot g(x) + f(x) \cdot g'(x)
+$$
+
+It reads like this: ** I derive the first by the second without touching, plus the first without touching by the derivative of the second **. Two summands, and in each one only one factor is derived.
+
+### Where it comes from
+
+We apply the definition to the product $P(x) = f(x)g(x)$:
+
+$$
+P'(x) = \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x)g(x)}{h}
+$$
+
+The trick is to add and subtract the same term in the numerator, which does not change anything but allows grouping:
+
+$$
+f(x+h)g(x+h) - \underbrace{f(x)g(x+h) + f(x)g(x+h)}_{\text{they cancel}} - f(x)g(x)
+$$
+
+Grouping two by two and separating the limit:
+
+$$
+P'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}\,g(x+h) + f(x)\lim_{h \to 0}\frac{g(x+h)-g(x)}{h}
+$$
+
+The first boundary is $f'(x)$, the second is $g'(x)$, and $g(x+h)$ tends to $g(x)$ be continuous. The rule remains.
+
+### Example solved
+
+Drift $f(x) = (3x^2 - 1)(x^3 + 2x)$.
+
+Identifies the two pieces and their derivatives separately, ** before** assembling anything:
+
+| Piece | Okay | Its Derivative |
+|---|---|---|
+| First | $3x^2 - 1$ | $6x$ |
+| Second | $x^3 + 2x$ | $3x^2 + 2$ |
+
+And now it is substituted in the formula:
+
+$$
+f'(x) = 6x(x^3+2x) + (3x^2-1)(3x^2+2)
+$$
+
+Developing and grouping:
+
+$$
+f'(x) = 6x^4 + 12x^2 + 9x^4 + 6x^2 - 3x^2 - 2 = 15x^4 + 15x^2 - 2
+$$
+
+::: {.callout-tip}
+## Check what you can always do
+
+This product can be multiplied first and then derived: $f(x) = 3x^5 + 6x^3 - x^3 - 2x = 3x^5 + 5x^3 - 2x$, whose derivative is $15x^4 + 15x^2 - 2$. It matches. When the factors are polynomials you always have this way of verification, and it is worth using it the first times to gain confidence in the rule.
+:::
+
+::: {data-applet-der="producto"}
+:::
+
+## The quotient rule
+
+$$
+\left(\frac{f(x)}{g(x)}\right)' = \frac{f'(x)\cdot g(x) - f(x)\cdot g'(x)}{\bigl(g(x)\bigr)^2}
+$$
+
+Three details that make the difference between right and wrong:
+
+- In the numerator there is a **rest**, not a sum. And order matters: first the one who wears $f'$.
+- The denominator goes ** to the square **, and is written without deriving.
+- The rule only applies where $g(x) \neq 0$.
+
+### Example solved
+
+Drift $f(x) = \dfrac{2x+1}{x^2-3}$.
+
+| Piece | Okay | Its Derivative |
+|---|---|---|
+| Numberer | $2x+1$ | $2$ |
+| Denominator | $x^2-3$ | $2x$ |
+
+$$
+f'(x) = \frac{2(x^2-3) - (2x+1)(2x)}{(x^2-3)^2}
+$$
+
+We develop only the numerator and leave the factored denominator:
+
+$$
+f'(x) = \frac{2x^2 - 6 - 4x^2 - 2x}{(x^2-3)^2} = \frac{-2x^2 - 2x - 6}{(x^2-3)^2}
+$$
+
+::: {.callout-note}
+## Do not develop the denominator
+
+Writing $(x^2-3)^2$ is better than writing $x^4 - 6x^2 + 9$. When you later search for maximums and minimums you will need to solve $f'(x) = 0$, and for that only the numerator matters. A factored denominator also tells you at a glance where the function is not defined.
+:::
+
+::: {data-applet-der="cocienteregla"}
+:::
+
+## The Four Mistakes That Repeat The Most
+
+These are the failures that appear in the exams, in order of frequency:
+
+1. **Multiply the derivatives** in a product, instead of applying the rule.
+2. **Add rather than subtract** in the numerator of the quotient.
+3. **Invert the order** of the subtraction and get the result with the changed sign.
+4. **Deriving the denominator** when you square it, writing $2g(x)g'(x)$ where I just had to go $\bigl(g(x)\bigr)^2$.
+
+::: {.callout-warning}
+## A fraction does not always ask for the quotient rule
+
+If the denominator is a number, you don't need to: $\dfrac{3x^2+x}{5}$ it's the same as $\dfrac{1}{5}(3x^2+x)$, and you drift as a constant by a function. The quotient rule is only necessary when **there is $x$ in the denominator**.
+:::
+
+::: {data-applet-der="errorcomun"}
+:::
+
+## Exercises
+
+Try each before looking at the solution.
+
+**a)** $f(x) = x^2 \cdot \sqrt{x}$
+
+**b)** $f(x) = \dfrac{x}{x+1}$
+
+**c)** $f(x) = (x^2+1)(x^2-1)$
+
+**d)** $f(x) = \dfrac{x^2-4}{x-2}$
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**a)** With the product rule, being $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$:
+
+$$
+f'(x) = 2x\sqrt{x} + x^2\cdot\frac{1}{2\sqrt{x}} = 2x\sqrt{x} + \frac{x^2}{2\sqrt{x}} = \frac{5}{2}x^{3/2}
+$$
+
+Faster: $x^2\sqrt{x} = x^{5/2}$, and by the power rule $f'(x) = \frac{5}{2}x^{3/2}$. Same result, half the work.
+
+**b)** Quotient Rule:
+
+$$
+f'(x) = \frac{1\cdot(x+1) - x\cdot 1}{(x+1)^2} = \frac{1}{(x+1)^2}
+$$
+
+Note that it is always positive, so the function grows throughout its domain.
+
+**c)** It is a difference of squares: $f(x) = x^4 - 1$, and therefore $f'(x) = 4x^3$. With the product rule comes out $2x(x^2-1) + (x^2+1)2x = 4x^3$, equal but with more steps.
+
+**d)** Simplify first. To $x \neq 2$ it has $f(x) = \dfrac{(x-2)(x+2)}{x-2} = x+2$, then $f'(x) = 1$. Applying the quotient rule here is correct but absurdly laborious.
+:::
+
+::: {.callout-important}
+## The lesson of exercises a, c and d
+
+Before you apply a rule, ** see if you can simplify **. Multiplying the factors, adding exponents or canceling a fraction often turns a product or quotient rule problem into an immediate derivative. The rule is the booking tool, not the first choice.
+:::
+
+## Summary
+
+| Status | Rule | Result |
+|---|---|---|
+| $f + g$ | Suma | $f' + g'$ |
+| $k \cdot f$ with $k$ constant | Constant by function | $k \cdot f'$ |
+| $f \cdot g$ | Output | $f'g + fg'$ |
+| $\dfrac{f}{g}$ | Quotient | $\dfrac{f'g - fg'}{g^2}$ |
+
+In the next section you will see the rule of the chain, which is the one that allows deriving functions embedded within other functions, such as $(3x+1)^5$ or $\sqrt{x^2+1}$.

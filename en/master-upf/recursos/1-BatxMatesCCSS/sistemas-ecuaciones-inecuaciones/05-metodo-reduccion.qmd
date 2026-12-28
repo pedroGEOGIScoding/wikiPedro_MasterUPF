@@ -1,0 +1,521 @@
+---
+title: "Topic 4.5 Method of reduction"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Systems of Equations and Inequations"
+filename: 05-metodo-reduccion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Idea and justification of the reduction method, linear combination of equations, choice of unknown to be eliminated, calculation of multipliers with the least common multiple, cross multiplication, previous preparation of systems with parentheses, fractions and decimals, detection of degenerate cases 0=0 and 0=k, reasoned comparison of the three elementary methods and solved problems, with manipulable applets."
+categories: [Systems of Equations, 1 Batx, CCSS Mathematics, method of reduction, Linear Combination, least common multiple]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Add two equations to make an unknown disappear
+
+The previous two methods attacked the problem in the same way: solving for one unknown y by dragging it to the other equation. They always work, but force to handle fractions as long as the coefficients are not $1$ or $-1$. The method of reduction changes strategy and, when the system is well put, it is by far the fastest of the three.
+
+The idea looks best with an extreme case. Look at this system:
+
+$$
+\left\{
+\begin{array}{rcrcr}
+3x & + & 2y & = & 12 \\
+5x & - & 2y & = & 4
+\end{array}
+\right.
+$$
+
+The coefficients of the $y$ are $+2$ and $-2$: opposite. If we add the two equations term to term, the summands $+2y$ and $-2y$ cancel and remains $8x = 16$, that is, $x = 2$. Without solving for anything, without a single fraction, in a row. Substituting in the first equation, $3\cdot 2 + 2y = 12$, outputs $2y = 6$ and $y = 3$. The solution is $(2,3)$, and it is checked in the second equation: $5\cdot 2 - 2\cdot 3 = 10 - 6 = 4$.
+
+The whole method is to cause this cancellation when it is not given. But first we must answer a legitimate question: why is it allowed to add two equations?
+
+::: {.callout-important}
+## Why Two Equations Can Be Added
+
+Assume that the pair $(x_0,y_0)$ is a system solution. Then it fulfills both equalities at once:
+
+$$
+ax_0 + by_0 = c \qquad \text{and} \qquad a'x_0 + b'y_0 = c'
+$$
+
+If two numerical equalities are true, adding member to member gives another certain equality:
+
+$$
+(a+a')x_0 + (b+b')y_0 = c + c'
+$$
+
+That is: **every solution in the system is also a solution of the sum equation **. The same is true if we first multiply each equation by a number: if $ax_0+by_0=c$ it is true, so is $\lambda(ax_0+by_0)=\lambda c$ for any $\lambda$.
+
+The equation that is obtained by multiplying the equations by two numbers and adding them together is called **linear Combination** equations of the system, and we have just shown that any linear combination is a consequence of the system. To reduce is to choose the linear combination in which an unknown disappears.
+
+An important detail: the linear combination must be done with multipliers ** other than zero **. Multiplying an equation by $0$ makes it $0=0$, which is true but says nothing, and thus information is lost.
+:::
+
+## The Step by Step Method
+
+::: {.callout-note}
+## Reduction method
+
+To solve a linear system of two equations with two unknowns:
+
+1. **Prepare the system.** Remove parentheses, denominators and decimals and leave the two equations in the ordered form $ax+by=c$, with the unknowns in the same order and on the first member.
+2. **Choose the unknown you are going to remove.** It is convenient that it has equal, opposite coefficients, multiples of each other or simply smaller.
+3. **Calculate the multipliers.** If the coefficients of that unknown are $b$ and $b'$, we look for the least common multiple $m = \operatorname{mcm}(|b|,|b'|)$ and multiply each equation by the factor that brings its coefficient to $m$: the first by $m/|b|$ and the second by $m/|b'|$.
+4. **Add or subtract the equations thus obtained.** They are added if the coefficients are opposite and subtracted if they are the same. Another equivalent option: change sign one of the multipliers and always add.
+5. **Solve the first-degree equation with a single unknown** that results.
+6. **Calculate the other unknown** by substituting the value found in any of the ** original equations**  preferably the simplest coefficients  or repeating the reduction with the other unknown.
+7. **Check** the solution in the two initial equations.
+:::
+
+Step 6 supports two variants and both are correct. The substitution is shorter; double reduction has the advantage that, if you make a mistake in one of the two, the final check detects it, while an error dragged by substitution can go unnoticed.
+
+::: {.callout-warning}
+## Substitute into an original equation, not a transform
+
+When calculating the second unknown it is easy to go looking for the value to one of the equations that we have multiplied. It is not a mathematical error   those equations are also true   but it is an imprudence: if the multiplier was misapplied in some term, the failure propagates and the final check appears to square. Always go back to the statement.
+:::
+
+## When the coefficients fit
+
+**Example 1.** Resolve for reduction
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 1 \\
+2x & - & 3y & = & 2
+\end{array}
+\right.
+$$
+
+The coefficient of the $x$ in the first equation is $1$ and in the second it is $2$: they are multiples, so it is enough to multiply the first by $-2$ to appear $-2x$ and $+2x$.
+
+$$
+\left\{
+\begin{array}{rcrcr}
+-2x & - & 2y & = & -2 \\
+2x & - & 3y & = & 2
+\end{array}
+\right.
+\;\Longrightarrow\;
+-5y = 0
+\;\Longrightarrow\;
+y = 0
+$$
+
+Substituting $y=0$ into the first original equation, $x + 0 = 1$, then $x=1$. The solution is $(1,0)$, and indeed $2\cdot 1 - 3\cdot 0 = 2$.
+
+One could also have eliminated the $y$: by multiplying the first by $3$ one obtains $3x+3y=3$, which added to the second day $5x = 5$, that is $x=1$. Same result by another way; the method does not impose the choice.
+
+**Example 2.** Solve
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & + & 3y & = & 11 \\
+x & - & y & = & 8
+\end{array}
+\right.
+$$
+
+Here $y$ has coefficients $+3$ and $-1$: one is a multiple of the other. Multiply the second equation by $3$:
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & + & 3y & = & 11 \\
+3x & - & 3y & = & 24
+\end{array}
+\right.
+\;\Longrightarrow\;
+5x = 35
+\;\Longrightarrow\;
+x = 7
+$$
+
+Y de $x - y = 8$ with $x=7$ it follows $7 - y = 8$, i.e $-y = 1$ e $y = -1$. Solution: $(7,-1)$. Check in the first: $2\cdot 7 + 3\cdot(-1) = 14 - 3 = 11$.
+
+::: {.callout-tip}
+## The sign of the multiplier is yours
+
+Multiplying the second equation by $3$ and ** subtract**, or multiplying it by $-3$ and **add**, is exactly the same. Many errors of this theme are wrong subtractions: when subtracting you have to change the sign of **all** the terms of the equation, including the constant term. If it happens to you often, adopt the habit of always choosing the multiplier with the sign that allows **add**. Adding is harder to be wrong than subtracting.
+:::
+
+## When they don't fit: the least common multiple
+
+If none of the coefficients of the same unknown is a multiple of the other, the least common multiple is used.
+
+**Example 3.** Solve
+
+$$
+\left\{
+\begin{array}{rcrcr}
+3x & - & 2y & = & -2 \\
+4x & + & 3y & = & 20
+\end{array}
+\right.
+$$
+
+To remove the $x$: $\operatorname{mcm}(3,4)=12$, so we multiply the first by $4$ and the second by $-3$:
+
+$$
+\left\{
+\begin{array}{rcrcr}
+12x & - & 8y & = & -8 \\
+-12x & - & 9y & = & -60
+\end{array}
+\right.
+\;\Longrightarrow\;
+-17y = -68
+\;\Longrightarrow\;
+y = \dfrac{-68}{-17} = 4
+$$
+
+To remove the $y$: $\operatorname{mcm}(2,3)=6$, and multiply the first by $3$ and the second by $2$:
+
+$$
+\left\{
+\begin{array}{rcrcr}
+9x & - & 6y & = & -6 \\
+8x & + & 6y & = & 40
+\end{array}
+\right.
+\;\Longrightarrow\;
+17x = 34
+\;\Longrightarrow\;
+x = 2
+$$
+
+The two reductions are independent and together give the complete solution $(2,4)$ without needing to be substituted. The check is immediate: $3\cdot2-2\cdot4=6-8=-2$ and $4\cdot2+3\cdot4=8+12=20$.
+
+Notice that the coefficient at the end, $-17$ and $17$, is the same except for the sign in the two reductions. It is no coincidence: as we will see in the section dedicated to the discussion, that number is $ab'-a'b$, the amount that decides if the system has a unique solution.
+
+::: {.callout-note}
+## Cross-multiplication: the recipe that never fails
+
+If you don't feel like calculating common minimum multiples, you can always eliminate the $x$ by multiplying the first equation by $a'$ and the second by $-a$:
+
+$$
+\left\{
+\begin{array}{rcl}
+a'ax + a'by & = & a'c \\
+-aa'x - ab'y & = & -ac'
+\end{array}
+\right.
+\;\Longrightarrow\;
+(a'b - ab')\,y = a'c - ac'
+$$
+
+It always works, but produces larger numbers than necessary when the coefficients have common factors. The least common multiple is the economic version of this same idea.
+:::
+
+## Prepare the system: parentheses, fractions and decimals
+
+The method requires that the equations be in the form $ax+by=c$. That previous work is the same as you already did with the equations of an unknown.
+
+**Example 4 (parenthesis).** Solve
+
+$$
+\left\{
+\begin{array}{rcl}
+3(x-1) + 2(y+2) & = & 11 \\
+2(x+y) - (x-y) & = & 8
+\end{array}
+\right.
+$$
+
+The first one is $3x - 3 + 2y + 4 = 11$, or $3x + 2y = 10$. The second is $2x + 2y - x + y = 8$, i.e. $x + 3y = 8$. Watch out for the minus sign in front of the parenthesis: change the two terms inside.
+
+$$
+\left\{
+\begin{array}{rcrcr}
+3x & + & 2y & = & 10 \\
+x & + & 3y & = & 8
+\end{array}
+\right.
+$$
+
+We multiply the second by $-3$ and add: $3x+2y=10$ together with $-3x-9y=-24$ gives $-7y = -14$, then $y=2$. Then $x = 8 - 3\cdot 2 = 2$. Solution $(2,2)$; in the first original equation, $3(2-1)+2(2+2)=3+8=11$.
+
+**Example 5 (fractions).** Solve
+
+$$
+\left\{
+\begin{array}{rcl}
+\dfrac{x}{2} + \dfrac{y}{3} & = & 4 \\[6pt]
+\dfrac{x}{4} - \dfrac{y}{6} & = & 1
+\end{array}
+\right.
+$$
+
+Each complete equation is multiplied by the least common multiple of its denominators. The first by $6$: $3x + 2y = 24$. The second by $12$: $3x - 2y = 12$. Now the coefficients of the $y$ are opposite and it is enough to add:
+
+$$
+6x = 36 \;\Longrightarrow\; x = 6, \qquad 2y = 24 - 18 = 6 \;\Longrightarrow\; y = 3
+$$
+
+Checking equations with fractions: $\dfrac{6}{2}+\dfrac{3}{3} = 3+1 = 4$ and $\dfrac{6}{4}-\dfrac{3}{6} = 1{,}5 - 0{,}5 = 1$.
+
+**Example 6 (decimal).** Solve
+
+$$
+\left\{
+\begin{array}{rcl}
+0{,}2x + 0{,}3y & = & 1{,}3 \\
+0{,}5x - 0{,}1y & = & 0{,}7
+\end{array}
+\right.
+$$
+
+Multiplying the two equations by $10$, the decimals disappear: $2x+3y=13$ and $5x-y=7$. Then multiplying the second by $3$ and adding, $17x = 13 + 21 = 34$, then $x=2$ and $y = 5\cdot 2 - 7 = 3$. Solution $(2,3)$.
+
+::: {.callout-caution}
+## When removing denominators, multiply **all** the equation
+
+The most repeated error in this block is to multiply only the terms that have a denominator. In $\dfrac{x}{2}+\dfrac{y}{3}=4$, by multiplying by $6$ the constant term is also multiplied: it remains $24$, not $4$. And in $0{,}2x+0{,}3y=1{,}3$, when multiplying by $10$ the second member goes to $13$, not to $1{,}3$.
+:::
+
+### Applet · Reduction method {.unnumbered}
+
+Write the two equations, choose which unknown you want to eliminate y see how the multipliers are calculated from the least common multiple, how the equivalent system is and what equation of a single unknown results when adding. Try removing the $x$ first and then the $y$ to compare which choice gives more comfortable numbers. Coefficients can be written as integers, decimals with commas (e.g. $0{,}5$) or fractions with bars (e.g. $3/4$); parentheses and unknowns are also accepted in any order.
+
+::: {#panel-reduccion .applet-panel data-applet-sys="reduccion"}
+:::
+
+Look especially at systems where the coefficients of an unknown are already opposite: the applet does not need to multiply anything and the reduction is done in a single stroke. That is the ideal scenario of the method.
+
+## Degenerate cases: when the two unknowns disappear
+
+When reducing something unexpected can happen: that the unknown that we were looking to eliminate y, with her, and the other. Far from being a problem, that situation is the answer.
+
+**Example 7.** Solve
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & + & 3y & = & 5 \\
+4x & + & 6y & = & 10
+\end{array}
+\right.
+$$
+
+The first one is multiplied by $-2$ and added: $-4x-6y=-10$ plus $4x+6y=10$ gives $0 = 0$.
+
+There is no equation to solve, because the equality obtained is true but empty of content. What has happened is that the second equation is the first multiplied by $2$: both say exactly the same thing. The system has **infinite solutions**: all matching pairs $2x+3y=5$. They are expressed by taking an unknown as a parameter:
+
+$$
+y = \lambda, \qquad x = \dfrac{5-3\lambda}{2}, \qquad \lambda \in \mathbb{R}
+$$
+
+And with $\lambda = 1$ comes $(1,1)$; with $\lambda = -1$ comes $(4,-1)$; and thus infinite pairs, all of them solution.
+
+**Example 8.** Solve
+
+$$
+\left\{
+\begin{array}{rcrcr}
+2x & + & 3y & = & 5 \\
+4x & + & 6y & = & 7
+\end{array}
+\right.
+$$
+
+With the same reduction, we get $0 = -3$, that is **fake**. No pair of numbers can satisfy both equations at the same time: if $2x+3y$ is valid $5$, then $4x+6y$ has to be valid $10$, and the second equation demands $7$. The system ** has no solution**.
+
+::: {.callout-note}
+## How to Read the Result of Reduction
+
+After reducing you can find yourself with three different endings:
+
+- One **first degree equation** of type $ky = k'$ with $k \neq 0$: the system has only one solution. It **determined consistent**.
+- One **true numerical equality**, $0=0$: the two equations are proportional and there are infinite solutions. It **consistent indeterminate**.
+- One **false numerical equality**, $0 = k$ with $k \neq 0$: there is no solution. It is **incompatible**.
+
+This reading is the germ of the Gaussian systems discussion and method, and works the same with three or more unknowns.
+:::
+
+## The three methods, side by side
+
+Substitution, equalization and reduction solve the same problem and always give the same answer. The difference is in comfort, and choosing well saves half the work.
+
+Let's take the system
+
+$$
+\left\{
+\begin{array}{rcrcr}
+5x & - & y & = & 3 \\
+2x & + & 3y & = & 8
+\end{array}
+\right.
+$$
+
+**By substitution.** The $y$ of the first equation has coefficient $-1$: it solves for without fractions, $y = 5x-3$. Substituting in the second, $2x + 3(5x-3) = 8$, i.e $2x + 15x - 9 = 8$, then $17x = 17$ and $x = 1$. Then $y = 5\cdot 1 - 3 = 2$.
+
+**By equalization.** Solving for the $y$ in the two equations: $y = 5x-3$ and $y = \dfrac{8-2x}{3}$. Equalizing, $5x-3 = \dfrac{8-2x}{3}$, and multiplying by $3$, $15x - 9 = 8 - 2x$, from where $17x = 17$ and $x=1$; the $y$ no more than one of the two sets.
+
+**By reduction.** Multiplying the first equation by $3$: $15x - 3y = 9$. Added to the second, $17x = 17$ and $x=1$; after $y = 5-3 = 2$.
+
+The three paths lead to the same equation $17x=17$, which is no coincidence: all three methods are basically different ways of writing the same linear combination. The solution is $(1,2)$.
+
+::: {.callout-tip}
+## Which method to choose
+
+- **Reduction**, if the coefficients of an unknown are equal, opposite or multiples of each other. It is the fastest and the only one that avoids intermediate fractions.
+- **Substitution **, if any unknown has a coefficient $1$ or $-1$, because it is solved for without denominators. It is also the method that best generalizes to three or more unknowns.
+- **Equalization**, if the **itself** unknown is easily solved for in the two equations, or when the system is already given in the form $y = \ldots$, $y = \ldots$, this is typical of fare and break-even issues.
+
+And a rule of thumb: look at the system a few seconds before you start writing. Those seconds are worth more than any shortcut.
+:::
+
+### Applet · The three methods in parallel {.unnumbered}
+
+It introduces a system and observes how it is solved simultaneously by substitution, equalization and reduction in three parallel columns, with all the intermediate steps and a reasoned recommendation of which method is convenient in that particular case. Compare the number of fractions in each column: this is the best comfort indicator. Write the coefficients as integers, as decimals with comma  for example $1{,}5$  or as fractions with bar  for example $3/4$.
+
+::: {#panel-comparaMetodos .applet-panel data-applet-sys="comparaMetodos"}
+:::
+
+## Problems solved
+
+**Problem 1 · Locker.** In a film session have been sold $120$ tickets and raised $810$ euros. Adult admission costs $8$ euros and child, $5$ euros. How many tickets of each type have been sold?
+
+We call $x$ the number of adult tickets and $y$ the number of child tickets.
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 120 \\
+8x & + & 5y & = & 810
+\end{array}
+\right.
+$$
+
+Then, multiplying the first equation by $-5$ and adding: $-5x-5y=-600$ plus $8x+5y=810$ gives $3x = 210$, then $x = 70$ and $y = 50$. $70$ Adult and $50$ children’s tickets were sold, and the collection costs: $70\cdot 8 + 50\cdot 5 = 560 + 250 = 810$ euros.
+
+**Problem 2 · Mixing coffees.** They want to prepare $30$ kilos of a coffee mixture that will be sold at $10$ euros a kilo, combining a coffee of $12$ euros a kilo with another of $9$ euros a kilo. How many kilos of each one are needed?
+
+With $x$ kilos of the first and $y$ of the second:
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 30 \\
+12x & + & 9y & = & 300
+\end{array}
+\right.
+$$
+
+The second equation states that the total value of the mixture is $30\cdot 10 = 300$ euros. Multiplying the first by $-9$: $-9x-9y=-270$, and adding, $3x = 30$, i mean $x = 10$ e $y = 20$. $10$ Pounds of expensive coffee and $20$ pounds of cheap coffee are needed.
+
+It is worth looking at the answer with critical eyes: the price of the mixture, $10$ euros, is closer to $9$ than $12$, and consequently there are more kilos of coffee of $9$ euros. If the result had gone the other way, we would know without checking anything that there is an error.
+
+**Problem 3 · Two investments.** They are distributed $12\,000$ euros between two financial products, one to the $3\,\%$ annual and one to the $5\,\%$ annual, and at the end of the year interest sums $460$ euros. How much was invested in each product?
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 12\,000 \\
+0{,}03x & + & 0{,}05y & = & 460
+\end{array}
+\right.
+$$
+
+Multiplying the second equation by $100$ gives $3x+5y = 46\,000$, and multiplying the first by $-3$, $-3x-3y = -36\,000$. Adding, $2y = 10\,000$, then $y = 5\,000$ and $x = 7\,000$. They invested $7\,000$ euros to $3\,\%$ and $5\,000$ euros to $5\,\%$, and the interest is $210 + 250 = 460$ euros.
+
+**Problem 4 · The bottle and the stopper.** A bottle with its cap weighs $1$ kilo and $10$ grams, and the bottle weighs $1$ kilo more than the cap. How much does each thing weigh?
+
+Working in grams, with $x$ the weight of the bottle and $y$ that of the cap:
+
+$$
+\left\{
+\begin{array}{rcrcr}
+x & + & y & = & 1010 \\
+x & - & y & = & 1000
+\end{array}
+\right.
+$$
+
+The coefficients of the $y$ they are already opposites: adding, $2x = 2010$ and $x = 1005$; remaining, $2y = 10$ e $y = 5$. The bottle weighs $1005$ grams and the stopper, $5$ grams.
+
+This statement is a classic trap: the intuitive answer “the bottle weighs $1$ kilo and the cap $10$ grams” fails, because then the set would weigh $1010$ grams but the difference would be $990$ grams, not $1000$. The system is not fooled by intuition.
+
+::: {.callout-caution}
+## Typical errors in the reduction method
+
+1. Multiply only one member of the equation, or just the unknown terms, forgetting the constant term.
+2. Missubtract: change the sign of the first term and forget the rest.
+3. Choose multipliers with the same sign when the coefficients already have it, and end up doubling the unknown instead of eliminating it.
+4. Reduce without having ordered the equations before, adding the $x$ of one with the $y$ of the other.
+5. Use the multiplier $0$ in one of the equations: that destroys the information in that equation.
+6. Substitute the value found in an already transformed equation instead of an original.
+7. Interpret $0=0$ as “no solution” and $0=5$ as “infinite solutions.” It's exactly the other way around.
+8. End the exercise with a single calculated unknown.
+9. Don't check. A check on the two equations takes twenty seconds and detects almost all faults.
+:::
+
+::: {.callout-tip}
+## Where does this idea come from
+
+Eliminating an unknown by combining equations is one of the oldest techniques in algebra. In a Chinese mathematical text of more than two thousand years ago, dedicated to grain distributions and agricultural yield problems, systems of several equations are solved by placing the coefficients in columns on a calculation board and subtracting columns from each other until leaving a single unknown. The procedure is, except for the notation, identical to the one you just learned.
+
+Almost two millennia later, that same idea was systematized in what we now call Gauss’ method, which you will study later on in this topic: it is nothing more than the reduction applied in an orderly way to systems of three, four or a hundred unknowns. That's why it's worth taking her now, with two.
+:::
+
+## Summary of paragraph
+
+- The **method of reduction** it consists of multiplying the equations by appropriate numbers and adding them together so that an unknown disappears.
+- It is justified because every ** linear combination ** of the equations of a system is a consequence of the system: if the pair $(x_0,y_0)$ meets both equations, it meets any sum of multiples of them.
+- Multipliers cannot be zero, because multiplying an equation by $0$ removes its information.
+- To remove an unknown, we take its coefficient to the ** minimum common multiple** of the two absolute values and adjust the signs to be able to add.
+- The **cross multiplication** (first times $a'$, second times $-a$) always works, although it generates larger numbers than necessary.
+- Before reducing you have to **prepare ** the system: remove parentheses, denominators and decimals and order the equations in the form $ax+by=c$.
+- Removing denominators or decimals multiplies the complete equation ****, a separate term included.
+- You can calculate the second unknown by substitution in one original equation or by repeating the reduction with the other unknown.
+- The result of the reduction classifies the system: a first degree equation indicates ** single solution**; $0=0$ indicates ** infinite solutions**; $0=k$ with $k\neq0$ indicates ** no solution**.
+- The infinite solutions are expressed with an **parameter**: an unknown is taken equal to $\lambda$ and the other is solved for according to $\lambda$.
+- Reduction, substitution and equalization lead to the same final equation; the choice is a matter of comfort and is decided by looking at the coefficients.
+- The reduction is the direct antecedent of the Gaussian method for systems with more unknowns.
+
+## Proposed exercises
+
+1. Resolve by reduction, removing first the $x$ and then the $y$, and check that you get the same thing:
+   a) $\left\{\begin{array}{l} 3x-2y=4 \\ 2x-3y=2 \end{array}\right.$
+   b) $\left\{\begin{array}{l} x-3y=1 \\ 4x+5y=-2 \end{array}\right.$
+2. Solve for reduction $\left\{\begin{array}{l} 3x+4y=10 \\ 5x-2y=8 \end{array}\right.$ and indicate which multipliers you have used and why.
+3. Remove the denominators and solve $\left\{\begin{array}{l} \dfrac{x}{2}+\dfrac{y}{5}=4 \\[4pt] \dfrac{x}{3}-\dfrac{y}{2}=-\dfrac{1}{2} \end{array}\right.$
+4. Develop parentheses and resolve $\left\{\begin{array}{l} 2(x-y)+3y=9 \\ 3(x+2y)-2(x-y)=12 \end{array}\right.$
+5. Resolve $\left\{\begin{array}{l} 0{,}3x+0{,}4y=2{,}5 \\ 0{,}5x-0{,}2y=0{,}7 \end{array}\right.$ by multiplying previously by $10$.
+6. Reduce and categorize based on what you get:
+   a) $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=-3 \end{array}\right.$
+   b) $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=1 \end{array}\right.$
+   In the case of infinite solutions, write them with one parameter $\lambda$ and give three concrete solutions.
+7. A show sells two types of tickets. Three adult and two children tickets cost $61$ euros; two adult and five children tickets cost $70$ euros. Find the two prices.
+8. Find two numbers whose sum is $45$ and whose difference is $11$, raising and reducing the corresponding system.
+9. Solve the same system $\left\{\begin{array}{l} 4x+y=9 \\ 3x-2y=4 \end{array}\right.$ by all three methods and decide, arguing, which has been the most comfortable.
+10. Explain with an example why it is not allowed to multiply one of the equations by $0$ before adding.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+1. (a) Removing the $x$ with multipliers $2$ and $-3$: $5y=2$, then $y=\dfrac{2}{5}$; removing the $y$ with multipliers $3$ and $-2$: $5x=8$, then $x=\dfrac{8}{5}$. Solution $\left(\dfrac{8}{5},\dfrac{2}{5}\right)$. Check: $2\cdot\dfrac{8}{5}-3\cdot\dfrac{2}{5}=\dfrac{16-6}{5}=2$.
+   b) Then, multiply the first by $-4$: $-17y=6$, then $y=-\dfrac{6}{17}$, and $x=1+3y=-\dfrac{1}{17}$. Solution $\left(-\dfrac{1}{17},-\dfrac{6}{17}\right)$.
+2. Then the second equation is multiplied by $2$ and the coefficients of $y$ remain $+4$ and $-4$: $3x+4y=10$ and $10x-4y=16$ give $13x=26$, $x=2$, and from there $y=\dfrac{10-6}{4}=1$. Solution $(2,1)$. It was chosen $y$ because $4$ is a multiple of $2$ and there is no need to touch the first equation.
+3. Multiplying by $10$ and $6$: $5x+2y=40$ and $2x-3y=-3$. With multipliers $3$ and $2$ it is removed $y$: $19x=114$, then $x=6$ e $y=5$. Solution $(6,5)$.
+4. The equations are reduced to $2x+y=9$ and $x+8y=12$. Then, multiply the second by $-2$: $-15y=-15$, then $y=1$ and $x=4$. Solution $(4,1)$.
+5. It remains $3x+4y=25$ and $5x-2y=7$. Then, multiply the second by $2$: $13x=39$, then $x=3$, and $y=4$. Solution $(3,4)$.
+6. a) Multiplying the second by $3$ and adding results $0=0$: indeterminate consistent system. All solutions comply $x-2y=3$, i.e. $y=\lambda$, $x=3+2\lambda$. With $\lambda=0,1,-1$ they get $(3,0)$, $(5,1)$ and $(1,-1)$.
+   b) The same operation gives $0=12$, false: inconsistent system, no solution.
+7. With $a$ the adult price and $n$ the infantile, $3a+2n=61$ and $2a+5n=70$. Then multiply by $5$ and $-2$: $11a=165$, then $a=15$ euros and $n=8$ euros.
+8. $x+y=45$ and $x-y=11$. Adding, $2x=56$ and $x=28$; remaining, $2y=34$ e $y=17$. The numbers are $28$ and $17$.
+9. Solution $(2,1)$. In the first, it is necessary to solve for substitution $y=9-4x$, because its coefficient is $1$; by reduction it is enough to multiply the first one by $2$ and add, which gives $11x=22$; the equalization forces to solve $x$ or $y$ twice and drags denominators. The most comfortable is the reduction, followed closely by the substitution.
+10. In $\left\{\begin{array}{l} x+y=3 \\ x-y=1 \end{array}\right.$, whose solution is $(2,1)$, multiplying the second equation by $0$ turns it into $0=0$ and leaves only $x+y=3$, which has infinite solutions. By multiplying by zero, information has been lost and the resulting system is no longer equivalent to the starting system.
+:::

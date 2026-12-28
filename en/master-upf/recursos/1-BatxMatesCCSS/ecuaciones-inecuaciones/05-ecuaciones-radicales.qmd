@@ -1,0 +1,320 @@
+---
+title: "Topic 3.5 Radical (irrational) equations"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Equations and Inequations"
+filename: 05-ecuaciones-radicales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Equations with the unknown under the radical sign, why to square is not an equivalent transformation, condition of existence of the radicand and the sign of the other member, procedure of isolating and raising, false solutions, equations with two radicals and radicals of higher index, with manipulable applets."
+categories: [equations, 1 Batx, CCSS Mathematics, Radical Equations, Irrational Equations, False solutions, Radicals]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## When the unknown is hidden under a root
+
+In the previous section you saw that putting the unknown in a denominator forces to control the domain and check the solutions. Something similar happens when you put it ** inside a root **, but for a different and more subtle reason: not only are there values for which the equation does not make sense, but the resolution method ** itself fabricates false solutions in a systematic way **.
+
+::: {.callout-note}
+## Definition of radical equation
+
+One **radical equation** or **irrational** is an equation in which the unknown appears **under the sign of a radical**. Examples:
+$$
+\sqrt{x+7} = x+1, \qquad \sqrt{2x-3}+\sqrt{x+7} = 4, \qquad \sqrt[3]{x^2-1} = 2 .
+$$
+It is not radical, on the other hand, $x\sqrt{5} = 3$: there the root is only a numerical coefficient and the equation is of first degree.
+:::
+
+The underlying reason is that the square root function has two peculiarities that no previous operation had:
+
+- **It is not defined for negative numbers** (within reals).
+- **It never returns a negative value**: by covenant, $\sqrt{9} = 3$, not $-3$.
+
+The two peculiarities translate into two conditions to watch out for, and forgetting either of them leads to incorrect answers.
+
+## The Two Conditions of Existence
+
+::: {.callout-important}
+## Conditions for $\sqrt{A(x)} = B(x)$ to make sense
+
+For a solution $x$ acceptable is required **two** things:
+
+1. **Condition of the radicand**: $A(x) \geq 0$. If the radicand is negative, the square root does not exist in $\mathbb{R}$.
+2. **The condition of the sign **: $B(x) \geq 0$. Since the left limb is a square root, and these are never negative, the right limb cannot be either.
+
+The second condition is the one that is most forgotten, and it is exactly the one that separates true solutions from false ones.
+:::
+
+**Example 1.** The equation $\sqrt{x-1} = -2$ ** has no solution **, and is seen without making a count: the left limb is a square root, then it is worth $0$ or a positive number, and can never be worth $-2$. If, after all, you square up, you get $x-1 = 4$, i.e $x = 5$; when checking, $\sqrt{4} = 2 \neq -2$. The alleged solution was false from the beginning.
+
+**Example 2.** What Values Make Sense $\sqrt{2x-3}$? It is necessary $2x - 3 \geq 0$, i.e. $x \geq \dfrac{3}{2}$. Any candidate less than $1{,}5$ is excluded from entry.
+
+::: {.callout-tip}
+## The trick of looking before calculating
+
+Before raising anything, spend ten seconds asking yourself: can the second member be negative for some values of $x$? Are there values that leave the negative radicand? Many times that previous look saves you half a page of accounts, or warns you that the equation has no solution.
+:::
+
+## Why Square Up Is Not an Equivalent Transformation
+
+Here is the heart of the paragraph. Remember what it means for two equations to be **equivalent**: that they have exactly the same solution set. Adding the same to the two members or multiplying by a non-zero number preserves equivalence. Raise the square, ** not **.
+
+::: {.callout-warning}
+## The square erases the information from the sign
+
+The implication
+$$
+a = b \;\Longrightarrow\; a^2 = b^2
+$$
+it's always true. But the reciprocal **is false**: of $a^2 = b^2$ it only follows $a = b$ **or** $a = -b$. The square of $3$ and the square of $-3$ coincide; when raised, information about the sign is lost y can no longer be retrieved.
+
+Translated into our equation: when going from $\sqrt{A} = B$ to $A = B^2$, the new equation collects both cases $\sqrt{A} = B$ and $\sqrt{A} = -B$. Their solutions are those of the original ** plus**, possibly, those of the other.
+:::
+
+This explains where the false solutions come from: they do not appear due to a calculation error, they appear because the step "elevated squared" ** enlarges** the solution set.
+
+**Example 3.** Solve $\sqrt{x+7} = x+1$.
+
+Raising to the square: $x + 7 = (x+1)^2 = x^2 + 2x + 1$, from where $x^2 + x - 6 = 0$ and the roots are $x = 2$ and $x = -3$.
+
+Check in the original equation ****:
+
+- $x = 2$: $\sqrt{9} = 3$ and $2+1 = 3$. True.
+- $x = -3$: $\sqrt{4} = 2$ but $-3+1 = -2$. Fake. What $x=-3$ completo $\sqrt{x+7} = -(x+1)$, the **other** equation that the square had mixed with ours.
+
+Solution: $S = \{2\}$.
+
+::: {.callout-tip}
+## Another way of looking at it: the condition of the sign anticipated it
+
+In example 3, condition $B(x)\geq 0$ says $x + 1 \geq 0$, i.e. $x \geq -1$. Candidate $x=-3$ does not meet that condition and could have been discarded without substitution. The two ways   checking or demanding the conditions   lead to the same place; checking is safer, demanding is faster.
+:::
+
+### Applet · Why Square Up Creates Fake Solutions {.unnumbered}
+
+Write the radicand $A(x)$ and the other member $B(x)$ and compare the two graphs: in the first, the curve of $\sqrt{A(x)}$ versus $B(x)$; in the second, $A(x)$ versus $B(x)^2$. The second graph has ** more cuts** than the first, and those extra cuts are, exactly, the false solutions.
+
+::: {#panel-elevarCuadrado .applet-panel data-applet-eq="elevarCuadrado"}
+:::
+
+Try the scenario $\sqrt{x+7}=x+1$ and locate in the second graph the red point located at $x=-3$: it exists as a cut of the parabolas, but in the first graph there is no cut there, because the blue curve is above the green one. Test also $\sqrt{x-1}=-2$: the first graph has no cut, and still the second does.
+
+## The complete procedure
+
+::: {.callout-note}
+## Method of solving a radical equation
+
+1. **Isolate the Radical**: it leaves the root alone in one member and everything else in the other.
+2. **Raise the two members** to the power of the index (square if square root).
+3. **Solve** the resulting polynomial equation.
+4. **Check all** solutions in the original**** equation and discard the false ones.
+5. Write the solution set.
+
+If any radicals remain after step 2, the isolation  raise cycle is repeated.
+:::
+
+Step 1 is the most neglected, and it is the one that decides the difficulty of the rest.
+
+::: {.callout-caution}
+## To raise the square without isolating is to multiply the work
+
+$(\sqrt{A} + c)^2$ **no** is valid $A + c^2$: it is valid $A + 2c\sqrt{A} + c^2$, and the radical is still there, now accompanied by a factor. If you don't isolate first, the "raise" step doesn't remove the root, it just disguises it.
+:::
+
+**Example 4.** Solve $\sqrt{x+5} - x + 1 = 0$.
+
+**Step 1. Isolate the radical.**$\sqrt{x+5} = x - 1$
+
+**Step 2. Conditions.** The radicando demands $x \geq -5$; the other member's sign requires $x \geq 1$. I know any solution will deliver $x \geq 1$.
+
+**Step 3. Elevation ** $x + 5 = (x-1)^2 = x^2 - 2x + 1$, then $x^2 - 3x - 4 = 0$.
+
+**Step 4. I resolve.** $x = \dfrac{3 \pm \sqrt{9+16}}{2} = \dfrac{3\pm 5}{2}$, i.e., $x = 4$ and $x = -1$.
+
+**Step 5. I check.** With $x=4$: $\sqrt{9} = 3$ and $4-1 = 3$. True. With $x=-1$: $\sqrt{4} = 2$ but $-1-1 = -2$. False (and failing to comply) $x\geq 1$).
+
+$$
+S = \{4\}.
+$$
+
+**Example 5.** Solve $\sqrt{x^2-x+1} + x = 3x + 1$.
+
+**Step 1. Isolate it.** $\sqrt{x^2-x+1} = 2x+1$.
+
+**Step 2. Condition of the sign.** $2x+1 \geq 0 \iff x \geq -\dfrac{1}{2}$.
+
+**Step 3. I raise.**$x^2 - x + 1 = 4x^2 + 4x + 1$, hence $0 = 3x^2 + 5x$, i.e. $x(3x+5) = 0$.
+
+**Step 4. Roots.**$x = 0$ and $x = -\dfrac{5}{3}$.
+
+**Step 5. I check.** With $x=0$: $\sqrt{1} = 1$ and $2\cdot 0 + 1 = 1$. True. With $x = -\dfrac{5}{3}$: the Radicando Vale $\dfrac{25}{9}+\dfrac{5}{3}+1 = \dfrac{49}{9}$, whose root is $\dfrac{7}{3}$; but the other member is worth $2\left(-\dfrac{5}{3}\right)+1 = -\dfrac{7}{3}$. False: they coincide in absolute value but not in sign, the typical footprint of a spurious solution.
+
+$$
+S = \{0\}.
+$$
+
+Notice the detail: the radient of $-\dfrac{5}{3}$ ** yes ** was positive. The first condition did not fail, the second failed. That is why it is not enough to look at the radicand.
+
+### Applet · Resolver with check table {.unnumbered}
+
+Introduce $A(x)$ and $B(x)$ from equation $\sqrt{A(x)} = B(x)$ and the applet shows the domain, the squared elevation, the resulting polynomial equation, and a table in which each candidate is subjected to both conditions: value of the radicand and sign of the other member.
+
+::: {#panel-radicalCheck .applet-panel data-applet-eq="radicalCheck"}
+:::
+
+Look at the scenarios where **the two** roots survive and **neither** does: the radical equation can have two solutions, one, or none, and the number of roots in the elevated equation does not tell you which of the three cases it is.
+
+## Equations with two radicals
+
+When two roots appear, there is no trick that will remove them at once: you have to raise ** twice**, with a step of isolation in between.
+
+::: {.callout-note}
+## Strategy with two radicals
+
+To $\sqrt{A} + \sqrt{C} = k$:
+
+1. Isolate **one** of the radicals: $\sqrt{A} = k - \sqrt{C}$.
+2. Raise to square: $A = k^2 - 2k\sqrt{C} + C$. **a** radical remains.
+3. Isolate that radical and raise it again.
+4. Solve, and check in the original equation  now the check is even more necessary, because you have raised twice.
+
+Putting the two radicals into separate members before you start usually simplifies the accounts a lot.
+:::
+
+**Example 6.** Solve $\sqrt{2x-3} + \sqrt{x+7} = 4$.
+
+**Conditions of existence.**$2x-3\geq 0$ gives $x\geq \dfrac{3}{2}$; $x+7\geq 0$ gives $x \geq -7$. Together: $x \geq \dfrac{3}{2}$.
+
+**The first elevation.** Isolating: $\sqrt{2x-3} = 4 - \sqrt{x+7}$. Elevating:
+$$
+2x - 3 = 16 - 8\sqrt{x+7} + (x+7) = x + 23 - 8\sqrt{x+7}.
+$$
+
+**Isolate the remaining radical.**
+$$
+8\sqrt{x+7} = x + 23 - 2x + 3 = -x + 26 \;\Longrightarrow\; 8\sqrt{x+7} = 26 - x .
+$$
+
+**Second elevation.**
+$$
+64(x+7) = (26-x)^2 \;\Longrightarrow\; 64x + 448 = 676 - 52x + x^2,
+$$
+$$
+x^2 - 116x + 228 = 0 .
+$$
+
+**Resolve.**
+$$
+x = \dfrac{116 \pm \sqrt{13456 - 912}}{2} = \dfrac{116 \pm \sqrt{12544}}{2} = \dfrac{116 \pm 112}{2},
+$$
+where $x = 114$ and $x = 2$.
+
+**Check on the original.**
+
+- $x = 2$: $\sqrt{1} + \sqrt{9} = 1 + 3 = 4$. True.
+- $x = 114$: $\sqrt{225} + \sqrt{121} = 15 + 11 = 26 \neq 4$. Fake.
+
+$$
+S = \{2\}.
+$$
+
+That $26$ is not accidental: it is exactly the value of the second member after the second elevation. The candidate $114$ resolves $\sqrt{2x-3}+\sqrt{x+7} = 26$, not ours.
+
+### Applet · Equation with two radicals {.unnumbered}
+
+Choose the coefficients of $\sqrt{ax+b} + \sqrt{cx+d} = k$ and follow the two elevations. The applet marks when the term with radical product appears, how it is re-isolated and which candidates survive the final check.
+
+::: {#panel-radicalDoble .applet-panel data-applet-eq="radicalDoble"}
+:::
+
+Test degenerate cases: with $k$ negative there is no possible solution (a sum of roots cannot be negative) and with $k=0$ there can only be solution if ** the two ** roots are zero at once. Recognizing those cases at a glance is as valuable as knowing how to do the math.
+
+## Top Index Radicals
+
+With indices other than $2$ the method is the same, but the conditions change, and it is convenient to carefully distinguish between even and odd indexes.
+
+::: {.callout-important}
+## Index even versus odd index
+
+- **Even index** ($\sqrt{\ }$, $\sqrt[4]{\ }$, $\sqrt[6]{\ }$...): the radicand must be $\geq 0$ and the result is always $\geq 0$. The two usual conditions apply and there is a risk of false solutions.
+- **Odd index** ($\sqrt[3]{\ }$, $\sqrt[5]{\ }$...): is defined for **any** the real number and the sign $\sqrt[3]{-8} = -2$. Elevating the cube ** yes** is an equivalent transformation: no false solutions appear by that step.
+:::
+
+**Example 7.** Solve $\sqrt[3]{x^2 - 1} = 2$.
+
+Elevating the cube: $x^2 - 1 = 8$, then $x^2 = 9$ and $x = \pm 3$. Being the odd index, there is no condition of rooting or sign, and the two solutions are valid: checking, $\sqrt[3]{8} = 2$ in both cases.
+$$
+S = \{-3,\, 3\}.
+$$
+
+**Example 8.** Solve $\sqrt[4]{x+5} = -1$.
+
+No beads: an even index root is never negative, then $S = \varnothing$. If you raised to the fourth you would get $x + 5 = 1$, i.e $x = -4$, a candidate who checks $\sqrt[4]{1} = 1 \neq -1$.
+
+**Example 9.** Solve $\sqrt[3]{x+1} = x + 1$.
+
+Calling $t = x+1$ and raising the cube: $t = t^3$, that is, $t(t^2-1)=0$, with solutions $t = 0$, $t = 1$ and $t = -1$. Undoing, $x = -1$, $x = 0$ and $x = -2$. All three are valid   again, odd index   and all three are checked directly.
+$$
+S = \{-2,\,-1,\,0\}.
+$$
+
+## A summary that should be clear
+
+| Status | What is there to demand? | Can there be false solutions? |
+|---|---|---|
+| $\sqrt{A} = B$ | $A \geq 0$ and $B \geq 0$ | Yes, whenever it rises |
+| $\sqrt{A} = \sqrt{C}$ | $A \geq 0$ (Enough, then $A = C$) | Yes, if the step loses restrictions |
+| $\sqrt{A} + \sqrt{C} = k$ | $A\geq 0$, $C \geq 0$, $k \geq 0$ | Yes, and with more reason: two elevations |
+| $\sqrt[3]{A} = B$ | nothing | No: lifting the cube is equivalent |
+| $\sqrt[4]{A} = B$ | $A \geq 0$ and $B \geq 0$ | Yes |
+
+::: {.callout-tip}
+## A golden rule to never be wrong
+
+Check ** always** in the original equation, even if you think you have monitored all the conditions. The check costs a minute and is the only check that does not depend on you having reasoned the restrictions well.
+:::
+
+## Practice with trainers
+
+::: {.callout-tip}
+## Training tool
+
+To master the radical calculus these equations require  simplify, extract factors, rationalize denominators, and operate with different indices  with autocorrection, graded clues, and exam mode, use the [Radical Coach](../../entrenador_radicales.html).
+:::
+
+## Frequent errors
+
+1. **Raise the square without isolating the radical.**$(\sqrt{A}+c)^2 = A + 2c\sqrt{A} + c^2$: The root does not disappear, and on top of that the problem becomes complicated.
+2. **Believe that $(a+b)^2 = a^2 + b^2$.** The double product is missing. It is the error that ruins almost all equations with two radicals.
+3. **Do not check the solutions.** Raising to the square expands the solution set; without checking there is no way to know which ones are worth.
+4. **Watch only the radicand and forget the sign of the other member.** In example 5 the radicand was positive and the solution was false as well.
+5. **Take for good an equation like $\sqrt{x-1} = -2$.** An even-index root is never negative: the answer is $S=\varnothing$ without having to calculate.
+6. **Applying odd-numbered indices to even-numbered constraints.**$\sqrt[3]{-8} = -2$ exists perfectly well; requiring there to be positive causes valid solutions to be lost.
+7. **Write $\sqrt{a^2} = a$** The right thing is $\sqrt{a^2} = |a|$. That misremembered equality is, at bottom, the same that generates the false solutions.
+8. **Confusing $\sqrt{A+C}$ with $\sqrt{A}+\sqrt{C}$.** The root is not divided over a sum; check it with $\sqrt{9+16}=5$ versus $3+4=7$ cures the error forever.
+9. **Stop after the first elevation when two radicals remain.** You have to isolate again and raise again; stop before you leave the equation unsolved.
+10. **Discard candidates “just in case.”** Dismissing without checking is as bad as accepting without checking: authentic solutions are lost.
+
+## What you should know how to do
+
+- I know how to recognize a radical equation and distinguish it from an equation in which the root is just a numerical coefficient.
+- I know how to write the conditions of existence: non-negative rooting and, in even index, second non-negative member.
+- I can explain why squared does not preserve equivalence, relying on the fact that $a^2=b^2$ only implies $a=\pm b$.
+- I know how to isolate the radical before elevating and justify why that order is imperative.
+- I know how to solve a complete equation of the type $\sqrt{A(x)}=B(x)$, with verification and reasoned discard of false solutions.
+- I can solve equations with two radicals by applying two successive elevations with an intermediate isolation.
+- I can develop correctly $(k-\sqrt{C})^2$ without forgetting the double product.
+- I can anticipate the unsolvable cases: root equal to a negative number, always filing negative or sum of roots equal to a negative value.
+- I know how to deal with higher index radicals by distinguishing the behavior of even and odd indices.
+- I can justify why lifting the cube is an equivalent transformation and does not produce false solutions.
+- I know how to use a variable change when the equation allows, as in $\sqrt[3]{x+1}=x+1$.
+- I know how to write the final solution set, including the case $S=\varnothing$, and explain why each candidate discarded was not worth it.

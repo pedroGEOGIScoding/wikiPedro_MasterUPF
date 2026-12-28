@@ -1,0 +1,455 @@
+---
+title: "Topic 4.6 The Limits of Laplace's Rule"
+subtitle: "Statistics · 2nd Baccalaureate   Probability part 2"
+filename: 06-2-limites-de-laplace
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "When Laplace’s rule cannot be applied, the charged die and die of asymmetric quinielas, the fine sample space rescue maneuver, the a posteriori probabilities and the law of large numbers, the principle of insufficient reason and the background criticism to the classical definition, with resolute activities."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You already know how to apply Laplace's rule. This document is the other half, and it is the half that distinguishes who understands the probability of who only knows how to divide two numbers.
+
+The question that organizes everything that comes is simple to formulate and difficult to answer honestly: ** What do I do when the experiment is not regular?** And an even more uncomfortable question: **How do I know that an experiment is regular?**
+
+::: {.callout-important}
+## Notice on the importance of this paragraph
+
+This part is by far the most important of the topic 4.6. All of the above is summed up in a one-line formula; what comes next is what avoids applying it badly, and applying it badly is the most common mistake in probability exercises of the entire Baccalaureate.
+:::
+
+## When Laplace's rule cannot be applied
+
+Laplace's rule is a **shortcut**, not a universal definition. It works because, if all elementary events weigh the same, adding probabilities is the same as counting cases. As soon as the weights cease to be equal, counting cases ceases to measure probability.
+
+And here comes the idea that has to be internalized:** probability still exists when there is no equiprobability**. What disappears is the shortcut.
+
+### The loaded die
+
+**Enunciated.** Let be a trick dice in which the probability of each face is proportional to its value:
+
+$$
+p(1) = \frac{1}{21}, \quad p(2) = \frac{2}{21}, \quad p(3) = \frac{3}{21}, \quad p(4) = \frac{4}{21}, \quad p(5) = \frac{5}{21}, \quad p(6) = \frac{6}{21}
+$$
+
+**Check that the assignment is valid.** An assignment of probabilities to elementary events is only admissible if all are non-negative and sum 1:
+
+$$
+\frac{1 + 2 + 3 + 4 + 5 + 6}{21} = \frac{21}{21} = 1 \ \checkmark
+$$
+
+Hence the 21 of the denominator: it is not a magic number, it is the sum $1+2+3+4+5+6$, chosen precisely so that the total closes in 1.
+
+**The sample space has not changed.** It is still
+
+$$
+E = \{1, 2, 3, 4, 5, 6\}
+$$
+
+exactly the same as in a normal die. And yet, Laplace’s rule would yield results **fake**. Let’s compare the “coming out” event:
+
+$$
+\text{Laplace (normal given)}: \quad P(\text{pair}) = \frac{3}{6} = 0{,}5
+$$
+
+$$
+\text{Given Loaded}: \quad P(\text{pair}) = p(2) + p(4) + p(6) = \frac{2 + 4 + 6}{21} = \frac{12}{21} = \frac{4}{7} \approx 0{,}571
+$$
+
+**Final comment.** The difference between $0{,}5$ and $0{,}571$ doesn’t seem great, but notice what it means: ** the same sample space supports two distinct probability assignments**, and nothing in the set $E$ makes it possible to distinguish them. The information about the weights comes from outside the set, from the physics of the die.
+
+::: {.callout-important}
+## Key idea of the section
+
+Probability still exists even if there is no equiprobability; what disappears is the probability **shortcut** of counting cases.
+
+Over the same sample space, **infinite** different probability assignments can be defined. The sample space tells what can happen; the probability assignment tells how often. They are two independent things.
+:::
+
+Without Laplace, the calculation of $P(\text{pair})$ has remained possible. Why is that? Because we have used another property, that the probability of a union of mutually exclusive events is the sum of their probabilities. That property ** does not need equiprobability**, and is the protagonist of paragraph 4.7. Keep this observation: the properties of probability are more general than the rule that inspired them.
+
+### Applet · The loaded die {.unnumbered}
+
+Enter the six weights you want (the applet normalizes them to add up 1) and compares the actual probability of each event with what Laplace would give. Write the weights separated by commas, for example `1, 2, 3, 4, 5, 6` for the dice proportional to the value.
+
+::: {#panel-dado-cargado .applet-panel data-applet-est4="dadoCargado"}
+:::
+
+### The asymmetric quinielas die
+
+**Enunciated.** A quiniela die has 3 faces marked with `1`, 2 faces with `X` and 1 face with `2`. What is your sample space and what are the probabilities of each outcome?
+
+**The sample space.** It
+
+$$
+E = \{1,\ X,\ 2\}
+$$
+
+and ** not ** $\{1, 1, 1, X, X, 2\}$, because in the sample space each result is written ** only once **. A set has no repeated elements: you already knew that from the events section.
+
+**The odds.** But then:
+
+$$
+P(1) = \frac{3}{6} = \frac{1}{2}, \qquad P(X) = \frac{2}{6} = \frac{1}{3}, \qquad P(2) = \frac{1}{6}
+$$
+
+Three elementary events and three probabilities **different**. Applying Laplace on $E$ and saying $1/3$ for each would be a serious mistake: I would give $P(1) = 1/3$ when in fact it is worth $1/2$.
+
+::: {.callout-warning}
+## Question for class: So Laplace is useless here?
+
+No. It applies to the **6 Physical Faces**, which are equal to the symmetry of the cube, and then **grouping** faces bearing the same symbol.
+
+That is, we have not left Laplace: we have changed sample space. We have worked in the fine space of faces, $\{c_1, c_2, c_3, c_4, c_5, c_6\}$, where equiprobability is justified, and then we have added.
+:::
+
+::: {.callout-important}
+## The Universal Rescue Maneuver
+
+When the results you are interested in are not equiprobable, ** look for a finer sample space in which they are and group them together **.
+
+This single sentence solves a huge number of problems and explains several classic mistakes at once:
+
+- The **d'Alembert's error** with two coins: in $\{2\text{ faces},\ 1\text{ face},\ 0\text{ faces}\}$ there is no equipment $\{CC, CX, XC, XX\}$ yeah.
+- The **sum of two dice**: in $\{2, 3, \dots, 12\}$ there is no equiprobability; in the 36 ordered pairs yes.
+- The **dice of quinielas**: in $\{1, X, 2\}$ there is no equiprobability; on all 6 faces yes.
+
+There are three disguises of the same problem and one solution.
+:::
+
+**Final comment.** Beware of a subtle consequence. The rescue maneuver works ** when there is** a fine space with recognizable symmetry. In the loaded die of the previous section there is no such thing as: there is no way to break face 6 into six equivalent bits that can be physically justified. You really have to give up on Laplace.
+
+### Applet · The asymmetric quiniela die {.unnumbered}
+
+Divide the 6 faces between the symbols `1`, `X` and `2` and enter how many faces each carries, for example `3`, `2` and `1`. The applet shows in parallel what Laplace would give on the three symbols and the correct value obtained on the faces. Test the symmetric configuration `2`, `2`, `2` to see when they match.
+
+::: {#panel-quiniela-asimetrica .applet-panel data-applet-est4="quinielaAsimetrica"}
+:::
+
+## When there is no symmetry and you have to experience
+
+**Situation.** In a bag are mixed grains of barley and wheat. How would you calculate the probability that a randomly picked grain is barley?
+
+Think about it for a moment before moving on. There is no symmetry that tells us the proportion: we do not know how many grains there are of each kind, nor can we deduce it from the shape of the sack. **Laplace is inapplicable.**
+
+The only way is to ** repeat the experiment many times** and use relative frequency, which by the law of large numbers tends to probability:
+
+$$
+P(A) = \lim_{N \to \infty} \frac{n_A}{N}
+$$
+
+where $n_A$ is the number of times it has occurred $A$ and $N$ the number of repetitions.
+
+::: {.callout-note}
+## Definition: probability a priori and a posteriori
+
+The probabilities obtained by ** experimentation** are called probabilities **a posteriori**.
+
+Those who are calculated **without experimenting**, through formulas and reasoning, they are called probabilities **a priori**.
+:::
+
+| Criterion | A priori | A posteriori |
+|---|---|---|
+| Do we have to experiment? | No | Yes, many times |
+| How it is obtained | Laplace, combinatorics, tree | Relative frequency |
+| Accuracy | Exact value | Approximate, with truncation error |
+| When to use | There is recognizable symmetry | There is no symmetry, or the experiment is destructive |
+
+: a priori versus a posteriori probabilities
+
+::: {.callout-tip}
+## They are not rivals, they are complementary
+
+The relationship between the two is the **the Law of Large Numbers**: probabilities a posteriori **tend** a priori when the number of experiments increases. That is why they are consistent and not rivals.
+
+In other words, when you can calculate a priori, experimentation serves as proof; when you can’t, experimentation is your only source. In both cases, it is the same number.
+:::
+
+Look at the last row of the table: “or the experiment is destructive.” It is a case that is overlooked and appears in the industry constantly. To know the probability of a fuse holding an overload you have to burn fuses; to know the probability of an airbag shooting well you have to crash cars. There is no symmetry that helps y every measurement costs money. There statistics is not a theoretical luxury: it is the only tool available.
+
+::: {.callout-warning}
+## Beware of the truncation error
+
+A posteriori probability is always **approx**. If you toss a balanced coin 10 times and 7 faces come out, the relative frequency is $0{,}7$ and the actual probability is $0{,}5$. There is no contradiction: 10 rolls are few.
+
+The law of large numbers guarantees convergence, but **does not say at what speed**. As a practical classroom rule: with hundreds of repetitions, the first decimal place is stabilized; with thousands, the second.
+:::
+
+### Applet · Without symmetry: you have to experiment {.unnumbered}
+
+Set a hidden proportion of barley grains, simulate extractions and observe how the relative frequency approaches the actual proportion as the number of repetitions increases. Enter the number of extractions as an integer, for example `1000`, and a seed to be able to repeat the same experiment in class.
+
+::: {#panel-frecuentista .applet-panel data-applet-est4="frecuentista"}
+:::
+
+## History and Critical Thinking: The Limits of the Classical Definition
+
+Here you might think that everything is already solved: if there is symmetry I use Laplace, and if there is no experiment. But the most difficult question remains, the one that gave mathematicians work for more than a century: **How do you decide there is symmetry?**
+
+### The Principle of Insufficient Reason and Its Failure
+
+Before Laplace, Jacob Bernoulli proposed the **principle of Insufficient Reason**:
+
+> “If we completely ignore the different ways in which an event can occur, and therefore have no reasonable basis of preference, it is just as likely that such an event will happen one way or the other.”
+
+Sounds reasonable. It sounds, in fact, like common sense: if I have no reason to prefer a result, I give it equally. But **leads to absurdity**. Apply it without caution:
+
+- "I don't know if Mars is inhabited, so $P(\text{inhabited}) = 1/2$.»
+- “If it is, I don’t know if it’s just for women, so $P = 1/2$.»
+- “Not just for men: $P = 1/2$.»
+- Not just for children: $P = 1/2$.»
+
+But then, adding the last three statements, which refer to mutually incompatible situations:
+
+$$
+\frac{1}{2} + \frac{1}{2} + \frac{1}{2} \neq \frac{1}{2}
+$$
+
+this is manifestly absurd: we have obtained that the probability of “being inhabited only by women, only by men or only by children” is worth $3/2$, greater than 1, and also should be less than or equal to that of “being inhabited”, which was $1/2$.
+
+::: {.callout-important}
+## Why the Beginning Was Discarded
+
+The principle was discarded, among other reasons, because ** it was based on ignorance**: it seemed to follow that the calculation of probabilities would be more effective the more balancedly ignorant the person using it.
+
+And there is something more serious: the result **depends on how you divide the possibilities **. If you divide Mars into two cases, exit $1/2$; if you divide it into four, exit $1/4$. The same ignorance produces different numbers depending on how the list is drawn, and a number that depends on the wording does not measure anything in the world.
+:::
+
+::: {.callout-tip}
+## What you do keep: a negative criterion
+
+The insufficient ratio principle, however, has a value like **negative criterion**:
+
+> It cannot be said that two events are equally probable if there is any reason to prefer one to the other.
+
+That is, it serves to ** reject** equiprobabilities, not to establish them. **Ignorance does not generate equiprobability.**
+:::
+
+This negative criterion is, in practice, very useful. When someone tells you “there is a 50% chance that it will rain tomorrow because it will rain or not,” you already have the exact answer: there are reasons to prefer one of the two options (the season, the pressure, the history of the place), then the equiprobability is not justified.
+
+### The background criticism
+
+The classical definition, while intuitively logical and acceptable, ** is not entirely satisfactory**, and the reason is very elegant: ** it does not provide any criteria for deciding when possible cases can be considered symmetrical or equally possible.**
+
+In other words:
+
+::: {.callout-note}
+## The hole of the classic definition
+
+Laplace's rule tells us **what to do once we know** that there is equiprobability, but it does not tell us **how to know**.
+
+There’s even a circularity problem: if you define probability from “equally probable” cases, you’re using the notion of probability within its own definition.
+:::
+
+**Final question for the restless: if Laplace’s definition has this hole, why do we keep using it?**
+
+Because in experiments with **recognisable physical symmetry** (given, coins, ballot boxes, random draws, random sampling) it works perfectly and gives the exact ** value without the need to experiment**. And when symmetry fails, we have the relative frequencies and, later in the course, the binomial and normal models.
+
+::: {.callout-tip}
+## How the hole closed (to know more)
+
+In the 20th century, the way out was to stop defining probability and start **axiomatizing it**: a probability is declared to be any assignment that meets three rules ($P(A) \geq 0$, $P(E) = 1$ and additivity in mutually exclusive events) and the consequences are studied. Laplace and the relative frequencies become two **ways to Build** assignments that meet axioms, not two competing definitions of what probability is.
+
+That is exactly the view of paragraph 4.7: you will see that the properties we are going to demonstrate do not need equiprobability at all.
+:::
+
+### Applet · The Principle of Insufficient Reason {.unnumbered}
+
+It breaks down the same situation in several different ways and observes how the principle of insufficient ratio assigns incompatible probabilities to each other. Choose the number of cases you divide the situation into, for example `2` and then `4`, and compare the results.
+
+::: {#panel-razon-insuficiente .applet-panel data-applet-est4="razonInsuficiente"}
+:::
+
+## Proposed activities with solution
+
+Try each activity before opening the solution. The last three are important.
+
+**1.** A dice is thrown. Calculate the probability of getting: a) prime number; b) multiple of 3; c) a number other than 4.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Regular experiment, $\operatorname{card}(E) = 6$.
+
+a) The cousins of $E$ son $\{2, 3, 5\}$, then
+
+$$
+P = \frac{3}{6} = 0{,}5
+$$
+
+Remember that 1**** is prime, and 2 is even.
+
+b) The multiples of 3 are $\{3, 6\}$, then
+
+$$
+P = \frac{2}{6} = \frac{1}{3}
+$$
+
+c) “Not to be 4” is $\{1, 2, 3, 5, 6\}$, then
+
+$$
+P = \frac{5}{6} \approx 0{,}833
+$$
+
+It can also be done on the contrary: $1 - 1/6 = 5/6$. It is the property that is formalized in the following section.
+:::
+
+**2.** In an urn there are 3 white balls numbered from 1 to 3 and 2 black with the numbers 4 and 5. A ball is removed. Calculate the probability that it is white and the probability that its number is even.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+We first write the sample space with the complete information of each ball:
+
+$$
+E = \{B_1,\ B_2,\ B_3,\ N_4,\ N_5\}, \qquad \operatorname{card}(E) = 5
+$$
+
+**White:**$\{B_1, B_2, B_3\}$, then
+
+$$
+P = \frac{3}{5} = 0{,}6
+$$
+
+**Number even:** $\{B_2, N_4\}$, then
+
+$$
+P = \frac{2}{5} = 0{,}4
+$$
+
+**White and even:** $\{B_2\}$, then
+
+$$
+P = \frac{1}{5} = 0{,}2
+$$
+
+Notice the utility of having labeled each ball with ** the two** characteristics (color and number): thus the three events are read directly from the set without returning to the statement.
+:::
+
+**3.** One card is drawn from the Spanish deck of 40 cards. Calculate the probability that it is a figure or cup.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Using the deck count: there are 12 figures and 10 cups, and 3 cards are both figure and cup (pot, horse and king of cups). By the binding count formula:
+
+$$
+\operatorname{card}(A \cup B) = 12 + 10 - 3 = 19
+$$
+
+Then
+
+$$
+P = \frac{19}{40} = 0{,}475
+$$
+
+If you had added $12 + 10 = 22$ you would have counted three cards twice and the result, $22/40$, would be false. This subtraction is the seed of the sum rule in paragraph 4.7.
+:::
+
+**4.** What is the probability of correcting **the first 13** results from a pool of 14 and miss the last, filling it at random with an equiprobable die of three symbols?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Possible cases, as in the quiniela example:
+
+$$
+\operatorname{card}(E) = 3^{14} = 4\,782\,969
+$$
+
+Favorable cases: the first 13 results are fixed (there is only one way to get them right) and the last must be **wrong**, which supports 2 of the 3 symbols. Then
+
+$$
+\operatorname{card}(A) = 1 \cdot 2 = 2
+$$
+
+$$
+P = \frac{2}{4\,782\,969} \approx 0{,}00000042
+$$
+
+That is to say, **the double** that hit the 14. It is shocking, but it is correct: there are two tickets that meet the condition and only one that hits the 14.
+:::
+
+**5.** A dice is tricked so that $P(6) = 0{,}25$ and the other five faces are equal to each other. Calculate $P(\text{pair})$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The remaining five faces are $1 - 0{,}25 = 0{,}75$ equal parts, then each one is worth
+
+$$
+\frac{0{,}75}{5} = 0{,}15
+$$
+
+Since elementary events are mutually exclusive, they add up:
+
+$$
+P(\text{pair}) = P(2) + P(4) + P(6) = 0{,}15 + 0{,}15 + 0{,}25 = 0{,}55
+$$
+
+Note that **Laplace would give $0{,}5$ and would be wrong **. And look at the method: the probabilities of the elementals have been used to add up to 1 to deduce the value of the unknown faces. That's the standard procedure with call dice.
+:::
+
+**6.** Two dice are thrown and their faces are added. Is it $P(\text{sum} = 7) = P(\text{sum} = 2)$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**No.** The fine sample space has $6^2 = 36$ equiprobable results, the pairs ordered.
+
+Addition 7: $\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}$, then
+
+$$
+P = \frac{6}{36} = \frac{1}{6}
+$$
+
+Sum 2: alone $(1,1)$, then
+
+$$
+P = \frac{1}{36}
+$$
+
+Space $\{2, 3, \dots, 12\}$** is not equiprobable**: it is the same error of D'Alembert with another disguise, and explains why in the parkis the 7 is the most frequent sum. Here you have applied the rescue maneuver: work on the fine space of the 36 pairs and group them together afterwards.
+:::
+
+**7.** In a class of 30 students, 18 are girls. A delegate is chosen at random. Is it a regular experiment? Calculate the probability that it is small.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**It is regular** with regard to the students: everyone has the same probability of being chosen, because the draw does not look at sex. What **no** the “girl” and “boy” events are equally likely.
+
+$$
+P(\text{boy}) = \frac{30 - 18}{30} = \frac{12}{30} = 0{,}4
+$$
+
+This distinction between “experiment is regular” and “events that interest me are equiprobable” is exactly what needs to be mastered. Regularity authorizes using Laplace; the size of events is counted later.
+:::
+
+## Quick Review {.unnumbered}
+
+- Probability ** exists** without equiprobability; what disappears is the shortcut of counting cases.
+- On the same sample space fit **infinite** probability assignments: $E = \{1,\dots,6\}$ it is valid for the normal die and for the loaded one.
+- An assignment is valid if all probabilities are non-negative and ** add up to 1**. That control solves almost every trick dice exercise.
+- **Universal rescue maneuver**: if the results you are interested in are not equiprobable, look for a finer sample space where they are and **group later**. Bungee dice, two coins, sum of two dice.
+- When there is no symmetry (grains in a sack, tacks, destructive tests) you have to ** experiment**: the relative frequency tends to probability,
+  $$
+  P(A) = \lim_{N \to \infty} \frac{n_A}{N}
+  $$
+- **A priori** (exact, without experimenting) and **a posteriori** (approximate, experiencing) are not rivals: the law of large numbers connects them.
+- The **insufficient ratio principle** fails because it depends on how you slice cases; it only retains value as a negative criterion: **ignorance does not generate equiprobability**.
+- The **criticism of background** laplace says what to do when there is equiprobability, but not how to know there is. It is still used because in experiments with recognizable physical symmetry it gives the exact value and free.
+
+In the next section we change our strategy. Instead of calculating probabilities one by one, let's study the **properties** they are related to each other: the range, the opposite event and the rule of addition. And you will see something important: those properties ** do not need equiprobability**, so they continue to work even in the cheated dice of this section.

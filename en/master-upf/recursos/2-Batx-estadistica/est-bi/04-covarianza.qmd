@@ -1,0 +1,170 @@
+---
+title: "Topic 2.4 Covariance"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 4 of 8)"
+filename: 04-covarianza
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Covariance as a measure of the sign and gross intensity of the linear association between two variables. Conceptual formula and operating formula, graphical interpretation by quadrants and calculation with double entry table."
+categories: [Statistics, Two-dimensional statistics, covariance, Quadrants, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Intuitive idea: looking at the cloud from the center
+
+Let’s look at the point cloud and its ** center of gravity ** $(\bar{x}, \bar{y})$. We have two straight lines, horizontal and vertical: there are four quadrants.
+
+- In the Quadrants **top right** e **lower left**, the points have $x_i - \bar{x}$ and $y_i - \bar{y}$ **with the same sign**, so the product $(x_i - \bar{x})(y_i - \bar{y})$ is **positive**.
+- In the Quadrants **top Left** e **lower Right**, the signs are contrary, so the product is **negative**.
+
+Covariance is the arithmetic mean of these products. This is why:
+
+- Many points on the ascending diagonal ⇒ sum is positive ⇒ ** positive covariance **.
+- Many points on the descending diagonal ⇒ sum is negative ⇒ ** negative covariance **.
+- Balanced distribution ⇒ sum is cancelled ⇒ ** covariance close to zero **.
+
+::: {.callout-important}
+## Covariance is an average of products
+
+$$
+\sigma_{XY} = \dfrac{1}{N}\sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})
+$$
+
+It is a **number with sign**: the sign indicates the direction of the linear association and the absolute value indicates the "raw" force (still sensitive to the units of $X$ e $Y$).
+:::
+
+### Applet · Signs of covariance {.unnumbered}
+
+::: {#panel-cuadrantes .applet-panel data-applet-est2="cuadrantes"}
+:::
+
+## Conceptual formula and operational formula
+
+Starting from the definition as average of products, it can be more conveniently rewritten to calculate:
+
+**Conceptual formula**
+
+$$
+\sigma_{XY} = \dfrac{1}{N}\sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y}).
+$$
+
+**Operational formula**
+
+$$
+\sigma_{XY} = \dfrac{\sum_{i=1}^{N} x_i y_i}{N} - \bar{x}\,\bar{y}.
+$$
+
+Both give the same. Conceptual is what you need **understand**; this is the operation that usually **use** in the calculations by hand and with calculator, because it does not force to fill a column of subtractions.
+
+::: {.callout-tip}
+## From average products to average products
+
+Equivalence comes out of expanding the square: $(x_i - \bar{x})(y_i - \bar{y}) = x_i y_i - \bar{x}\, y_i - \bar{y}\, x_i + \bar{x}\bar{y}$. When averaging, the two central terms are cancelled because $\overline{x_i} = \bar{x}$ and $\overline{y_i} = \bar{y}$.
+:::
+
+## Guided example
+
+Let us consider $N = 5$ pairs:
+
+$$
+(1, 2),\ (2, 3),\ (3, 5),\ (4, 4),\ (5, 6).
+$$
+
+**Step 1 · Marginal averages.**
+
+$$
+\bar{x} = \dfrac{1+2+3+4+5}{5} = 3,
+$$
+
+$$
+\bar{y} = \dfrac{2+3+5+4+6}{5} = 4.
+$$
+
+**Step 2 · Conceptual formula.** Fill in the deviation table:
+
+| $x_i$ | $y_i$ | $x_i - \bar{x}$ | $y_i - \bar{y}$ | $(x_i-\bar{x})(y_i-\bar{y})$ |
+|---|---|---|---|---|
+| 1 | 2 | $-2$ | $-2$ | $4$ |
+| 2 | 3 | $-1$ | $-1$ | $1$ |
+| 3 | 5 | $0$ | $1$ | $0$ |
+| 4 | 4 | $1$ | $0$ | $0$ |
+| 5 | 6 | $2$ | $2$ | $4$ |
+
+$$
+\sum(x_i - \bar{x})(y_i - \bar{y}) = 9,\qquad \sigma_{XY} = \dfrac{9}{5} = 1{,}8.
+$$
+
+**Step 3 · Operational formula (check).**
+
+$$
+\sum x_i y_i = 1\cdot2 + 2\cdot3 + 3\cdot5 + 4\cdot4 + 5\cdot6 = 69.
+$$
+
+$$
+\sigma_{XY} = \dfrac{69}{5} - 3\cdot 4 = 13{,}8 - 12 = 1{,}8.
+$$
+
+They match. Covariance is **positive**, so the association between $X$ and $Y$ is direct.
+
+### Applet · Covariance step by step {.unnumbered}
+
+::: {#panel-covarianza .applet-panel data-applet-est2="covarianza"}
+:::
+
+## Covariance with double entry table
+
+When the data are grouped in a table, the operating formula is adapted by multiplying each product $x_j y_i$ by its frequency $n_{ij}$:
+
+$$
+\sigma_{XY} = \dfrac{\displaystyle\sum_{i=1}^{p}\sum_{j=1}^{k} n_{ij}\, x_j\, y_i}{N} - \bar{x}\,\bar{y}.
+$$
+
+Pedagogical interpretation: first the marginal means are calculated with the totals, and then the inside of the table is run summing $n_{ij}\, x_j\, y_i$.
+
+### Applet · Covariance with double entry table {.unnumbered}
+
+::: {#panel-covarianzaTabla .applet-panel data-applet-est2="covarianzaTabla"}
+:::
+
+## Important properties of covariance
+
+- **Sign**: the sign of $\sigma_{XY}$ indicates the direction of the linear association.
+- **Scale**: the covariance depends on the ** units** of $X$ and $Y$. Multiply all $y_i$ by $10$ multiply the covariance by $10$. Therefore, to compare different situations we need to normalize and the coefficient $r$ will appear in the next chapter.
+- **Translation**: adding a constant to all $x_i$ (or to all $y_i$) ** does not change** the covariance.
+- **Range**: meet the Inequality $|\sigma_{XY}| \le \sigma_X\, \sigma_Y$, which is what makes it $r$ be cut off between $-1$ and $1$.
+- **Null covariance**: if $\sigma_{XY} = 0$, there is no dependence **linear**. But there could be a strong nonlinear relationship (like a parable).
+
+::: {.callout-warning}
+## Small covariance does not mean “independent variables”
+
+A covariance close to zero rules out linear dependence, not general dependence. In the “nonlinear” scenario of the laboratory, the perfect parabola $y = 8 - 0{,}3(x-5)^2$ has $\sigma_{XY} = 0$ and yet the relationship is total.
+:::
+
+## A quick check before proceeding
+
+When calculating a covariance, ask yourself these questions:
+
+- Does it have the sign you expected when looking at the cloud?
+- Do the conceptual and operational formulas coincide?
+- Is the magnitude affected by very different units in $X$ and $Y$?
+
+If all three answers are consistent, you’re ready for the next step: normalize and get the correlation coefficient.
+
+## Quick Review
+
+- Covariance measures the **sign** and ** gross intensity** of the linear relationship.
+- Conceptual formula: average of $(x_i - \bar{x})(y_i - \bar{y})$.
+- Operating formula: $\dfrac{\sum x_i y_i}{N} - \bar{x}\bar{y}$.
+- With double entry table the frequencies $n_{ij}$ appear multiplying each product.
+- **Positive sign**⇒ direct association; **negative sign**⇒ inverse association; **close to $0$**⇒ there is no linear dependence.
+- Its value depends on the units: that is why it will need to be scaled in order to compare.

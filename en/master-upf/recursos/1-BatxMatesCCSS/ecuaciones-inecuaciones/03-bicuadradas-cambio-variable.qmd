@@ -1,0 +1,299 @@
+---
+title: "Topic 3.3 Two-square equations and variable change"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Equations and Inequations"
+filename: 03-bicuadradas-cambio-variable
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The technique of variable change as a general idea, bisquare equations ax⁴+bx²+c=0 with the analysis of the number of real roots according to the sign of auxiliary solutions, bipotential equations ax^2n+bx^n+c=0 with the distinction between even and odd exponents, and other useful variable changes with radicals, exponentials and repeated polynomial expressions, with manipulable applets."
+categories: [equations, 1 Batx, CCSS Mathematics, Bisquare, variable change]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The idea of variable change
+
+You know how to solve first and second degree equations. From the third degree onwards there is no universal elementary method, so the usual mathematical strategy is another:** reduce the new problem to one already solved**. Variable change is the tool that does just that.
+
+Look at this fourth-degree equation:
+$$
+x^4 - 13x^2 + 36 = 0.
+$$
+It's not second grade, but *it looks like a lot*: only appear $x^4$ and $x^2$, and $x^4 = (x^2)^2$. If you put a new name for the expression $x^2$, say $t$, the equation becomes
+$$
+t^2 - 13t + 36 = 0,
+$$
+you do know how to solve. The price to be paid is that in the end there will be **undo the change**, and that step is the one that concentrates all the difficulty and all the mistakes.
+
+::: {.callout-note}
+## The variable change method
+
+1. **Identify** an expression that is repeated in the equation, so that the equation is written as a function only of it and its square.
+2. **Substitute** that expression with an auxiliary variable $t$, obtaining a second degree equation in $t$.
+3. **Solve** the auxiliary equation.
+4. **Undo the change** for each value of $t$ obtained by solving the equation $t = \text{expression}$.
+5. **Discard** the values of $t$ that are not admissible and ** check** the solutions in the original equation.
+:::
+
+::: {.callout-tip}
+## Two different variables, two different sets of solutions
+
+The values of $t$ **are not** the solutions of the original equation are an intermediate result. Finishing the exercise by typing “$t = 4$ and $t = 9$” is to leave the problem half-done. The answer must always be given in terms of $x$, and its number may be greater or less than that of values of $t$.
+:::
+
+## Bisquare equations
+
+::: {.callout-note}
+## Definition
+
+An equation **bisquare** is a fourth degree equation of the form
+$$
+ax^4 + bx^2 + c = 0, \qquad a \neq 0,
+$$
+where only power appears **pairs** of the unknown.
+
+With change $x^2 = t$ (and therefore $x^4 = t^2$) it becomes the second degree equation
+$$
+at^2 + bt + c = 0.
+$$
+:::
+
+Once the auxiliary is resolved, undoing the change means resolving $x^2 = t$ for each value obtained, and that is where the sign of $t$ decides everything.
+
+::: {.callout-note}
+## How many solutions each value of $t$
+
+- If $t > 0$: Equation $x^2 = t$ provides **two** solutions, $x = \pm\sqrt{t}$.
+- If $t = 0$:   sport **a** single solution, $x = 0$.
+- If $t < 0$: **does not provide any** no real square is negative.
+
+Consequently, a two-square equation can have $0$, $1$, $2$, $3$ or $4$ real solutions, and never more than four.
+:::
+
+**Example 1 (four solutions).** Solve $x^4 - 13x^2 + 36 = 0$.
+
+With $x^2 = t$: $t^2 - 13t + 36 = 0$, whose discrimination is $\Delta = 169 - 144 = 25$, so
+$$
+t = \dfrac{13\pm5}{2} \Longrightarrow t_1 = 9, \quad t_2 = 4.
+$$
+We undo the change: from $x^2 = 9$ exit $x = \pm3$, and of $x^2 = 4$ exit $x = \pm2$. Therefore
+$$
+S = \{-3, -2, 2, 3\}.
+$$
+Check with $x=2$: $16 - 13\cdot4 + 36 = 16 - 52 + 36 = 0$ ✓.
+
+**Example 2 (only two solutions).** Solve $x^4 - 5x^2 - 36 = 0$.
+
+The Auxiliary $t^2 - 5t - 36 = 0$ it has $\Delta = 25 + 144 = 169$ and roots $t = \dfrac{5\pm13}{2}$, i mean $t_1 = 9$ and $t_2 = -4$. La primera da $x = \pm3$; the second, $x^2 = -4$, it **discard** because there is no real solution. Like this $S = \{-3, 3\}$.
+
+**Example 3 (no solution).** Solve $x^4 + 5x^2 + 4 = 0$.
+
+The Auxiliary $t^2+5t+4=0$ has roots $t = -1$ and $t = -4$, both negative. None is acceptable, then $S = \varnothing$. It could have been predicted: with $x$ real, $x^4$, $5x^2$ and $4$ are all greater than or equal to zero, and $4$ is strictly positive, so the sum can never be nullified.
+
+**Example 4 (a double root in $t$).** Solve $x^4 - 8x^2 + 16 = 0$.
+
+Here $\Delta = 64 - 64 = 0$ and there is a single double root $t = 4$, from which they come out $x = \pm2$. Then $S = \{-2, 2\}$: there are two solutions, each of them twofold. Consistent with that $x^4-8x^2+16 = (x^2-4)^2 = (x-2)^2(x+2)^2$.
+
+**Example 5 (with $t=0$: three solutions).** Solve $x^4 - 4x^2 = 0$.
+
+The helper is $t^2 - 4t = 0$, incomplete: $t(t-4) = 0$, then $t = 0$ or $t = 4$. The value $t=0$ provides the only solution $x = 0$ and the value $t=4$ provides $x = \pm2$. Total, $S = \{-2, 0, 2\}$: three solutions. It could also be solved directly by factoring, $x^2(x^2-4) = 0$.
+
+**Example 6 (with principal coefficient other than 1).** Solve $4x^4 - 17x^2 + 4 = 0$.
+
+Auxiliary: $4t^2-17t+4 = 0$, with $\Delta = 289 - 64 = 225$ and $t = \dfrac{17\pm15}{8}$, i.e. $t_1 = 4$ and $t_2 = \dfrac14$. From there $x = \pm2$ and $x = \pm\dfrac12$, then $S = \left\{-2, -\tfrac12, \tfrac12, 2\right\}$.
+
+**Example 7 (irrational solutions).** Solve $x^4 - 3x^2 + 1 = 0$.
+
+Auxiliary: $t^2-3t+1=0$, with $\Delta = 5$ and $t = \dfrac{3\pm\sqrt5}{2}$. The two roots are positive (approximately $2{,}618$ and $0{,}382$), so there are four real solutions:
+$$
+x = \pm\sqrt{\dfrac{3+\sqrt5}{2}}, \qquad x = \pm\sqrt{\dfrac{3-\sqrt5}{2}}.
+$$
+In such a case they are left in exact form; the decimal value is given only if the statement asks for it.
+
+::: {.callout-tip}
+## Why solutions always go in pairs
+
+In a bisquare there are only even powers of $x$, and the even powers do not distinguish the sign: $(-x)^4 = x^4$ and $(-x)^2 = x^2$. So if $r$ is a solution, $-r$ it is also a solution, and the graph of $y = ax^4+bx^2+c$ is symmetrical about the OY axis. The only solution that can appear “alone”, without a partner, is $x = 0$, because it is its own opposite. Hence the odd number of solutions  three  can only occur when $c = 0$.
+:::
+
+::: {.callout-warning}
+## The two classic mistakes of the bisquares
+
+**First:** stay in $t$. If you answer $t_1 = 9$, $t_2 = 4$ you have solved the auxiliary equation, not the proposal.
+
+**Second:** forget the double sign when undoing the change, and give $x = 3$ and $x = 2$ instead of $x = \pm3$ and $x = \pm2$. Half of the solutions are lost.
+:::
+
+### Applet · Step-by-step two-squares {.unnumbered}
+
+::: {#panel-bicuadrada .applet-panel data-applet-eq="bicuadrada"}
+:::
+
+## Bipotential Equations
+
+The bisquare is nothing special: it is the case $n = 2$ of a much larger family.
+
+::: {.callout-note}
+## Definition
+
+An equation **bipotential** is an equation of the form
+$$
+a\,x^{2n} + b\,x^{n} + c = 0, \qquad a \neq 0,\ n \in \mathbb{N},
+$$
+in which the two exponents that appear are $2n$ and $n$, in other words, one double the other.
+
+As $x^{2n} = \left(x^{n}\right)^2$, the Change $x^n = t$ she transforms it into $at^2 + bt + c = 0$.
+:::
+
+When undoing the change it is necessary to solve $x^n = t$, and here the parity of $n$ radically changes the count.
+
+::: {.callout-note}
+## How much does each value of $t$ provide, according to $n$
+
+**If $n$ is even **, the power $x^n$ is never negative:
+
+- $t > 0$ it offers two solutions, $x = \pm\sqrt[n]{t}$;
+- $t = 0$ bring one, $x = 0$;
+- $t < 0$ does not bring any.
+
+**If $n$ is odd **, the power $x^n$ runs through all the real numbers and retains the sign:
+
+- **any** value of $t$, positive, zero or negative, provides exactly one solution, $x = \sqrt[n]{t}$.
+:::
+
+**Example 8 (grade six, $n=3$).** Solve $x^6 + 19x^3 - 216 = 0$.
+
+With $x^3 = t$    $t^2 + 19t - 216 = 0$, whose discrimination is $\Delta = 361 + 864 = 1\,225$ and $\sqrt{1225} = 35$, then
+$$
+t = \dfrac{-19\pm35}{2} \Longrightarrow t_1 = 8, \quad t_2 = -27.
+$$
+As $n = 3$ it is odd, **the two** values are useful: of $x^3 = 8$ exit $x = 2$, and of $x^3 = -27$ exit $x = -3$. Therefore $S = \{-3, 2\}$. Notice that a sixth-degree equation has turned out to have only two real solutions, and they are not symmetrical.
+
+**Example 9 (grade six with two positive roots).** Solve $x^6 - 9x^3 + 8 = 0$.
+
+Auxiliary: $t^2-9t+8=0$, with roots $t_1 = 8$ and $t_2 = 1$. From there $x = \sqrt[3]{8} = 2$ and $x = \sqrt[3]{1} = 1$, then $S = \{1, 2\}$.
+
+**Example 10 (grade eight, $n=4$).** Solve $x^8 - 17x^4 + 16 = 0$.
+
+Auxiliary: $t^2 - 17t + 16 = 0$, with roots $t_1 = 16$ and $t_2 = 1$. As $n=4$ is even and both are positive, each provides two solutions: $x = \pm\sqrt[4]{16} = \pm2$ and $x = \pm\sqrt[4]{1} = \pm1$. Like this $S = \{-2,-1,1,2\}$.
+
+**Example 11 (grade ten, $n=5$).** Solve $x^{10} - 33x^5 + 32 = 0$.
+
+Auxiliary: $t^2-33t+32=0$, with roots $t_1 = 32$ and $t_2 = 1$. As $n = 5$ is odd, each value gives only one solution: $x = \sqrt[5]{32} = 2$ and $x = \sqrt[5]{1} = 1$. Then $S = \{1, 2\}$.
+
+::: {.callout-warning}
+## Don’t confuse “high grade” with “many solutions”
+
+A bipotential equation of degree $2n$ has at most four real solutions if $n$ is even, and at most two if $n$ is odd, however high the degree. The general bound  a polynomial equation of degree $m$ has at most $m$ roots  is just a ceiling, not a promise.
+:::
+
+### Applet · Bipotential Equations {.unnumbered}
+
+::: {#panel-bipotencial .applet-panel data-applet-eq="bipotencial"}
+:::
+
+## Other variable changes
+
+The structure $a\,[\ \cdot\ ]^2 + b\,[\ \cdot\ ] + c = 0$ appears with expressions of all kinds within the brackets, not just with powers of $x$.
+
+### When a polynomial expression is repeated
+
+If a polynomial $g(x)$ is repeated in the equation, it is taken $t = g(x)$; then, each value of $t$ forces to solve the equation $g(x) = t$, which is usually of second degree and can provide two solutions, one or none.
+
+**Example 12.** Solve $\left(x^2 - 3x\right)^2 - 2\left(x^2-3x\right) - 8 = 0$.
+
+With $t = x^2-3x$    $t^2 - 2t - 8 = 0$, with roots $t_1 = 4$ and $t_2 = -2$. Undo:
+
+- $x^2 - 3x = 4 \iff x^2-3x-4 = 0$, with $\Delta = 9+16 = 25$ and solutions $x = 4$ and $x = -1$.
+- $x^2 - 3x = -2 \iff x^2-3x+2 = 0$, with $\Delta = 9-8 = 1$ and solutions $x = 2$ and $x = 1$.
+
+Therefore $S = \{-1, 1, 2, 4\}$. The original equation is of the fourth degree and has, in effect, four solutions. Developing it would have given $x^4 - 6x^3 + 7x^2 + 6x - 8 = 0$, much more uncomfortable to solve.
+
+**Example 13 (with a value of $t$ unusable).** Solve $\left(x^2 + x\right)^2 - 8\left(x^2+x\right) + 12 = 0$.
+
+With $t = x^2+x$: $t^2-8t+12=0$, roots $t_1 = 6$ and $t_2 = 2$.
+
+- $x^2+x = 6 \iff x^2+x-6=0$, with solutions $x = 2$ and $x = -3$.
+- $x^2+x = 2 \iff x^2+x-2=0$, with solutions $x = 1$ and $x = -2$.
+
+Here $S = \{-3,-2,1,2\}$. If in any case the discriminant were negative, that value of $t$ would simply not provide solutions.
+
+### When a square root appears
+
+In an equation of the type $a\,x + b\sqrt{x} + c = 0$ it should be noted that $x = \left(\sqrt{x}\right)^2$: the appropriate change is $t = \sqrt{x}$.
+
+::: {.callout-warning}
+## Condition $t \geq 0$ is mandatory
+
+Since $\sqrt{x}$ designates the positive root, any negative **** value of $t$ must be discarded even if it is a legitimate solution of the auxiliary equation. In addition, when undoing the change with $x = t^2$ it is convenient to check the result in the original equation, because squared can introduce false solutions.
+:::
+
+**Example 14.** Solve $x - 5\sqrt{x} + 6 = 0$.
+
+With $t = \sqrt{x}$, $t \geq 0$: $t^2 - 5t + 6 = 0$, roots $t_1 = 3$ and $t_2 = 2$, both are admissible. They are undoing, $x = 3^2 = 9$ and $x = 2^2 = 4$. Check: $9 - 5\cdot3 + 6 = 0$ ✓ and $4 - 5\cdot2 + 6 = 0$ ✓. Then $S = \{4, 9\}$.
+
+**Example 15 (discarded).** Solve $x - \sqrt{x} - 6 = 0$.
+
+Auxiliary: $t^2 - t - 6 = 0$, of roots $t_1 = 3$ and $t_2 = -2$. The second is discarded because a square root cannot be worth $-2$. Only $x = 9$ remains, and indeed $9 - 3 - 6 = 0$ ✓. If it had not been rejected, the false solution would have been taken for granted $x = 4$, which is substituted gives $4 - 2 - 6 = -4 \neq 0$.
+
+### When there is an exponential
+
+In equations of the type $a\,k^{2x} + b\,k^{x} + c = 0$ it takes advantage of that $k^{2x} = \left(k^{x}\right)^2$ and is taken $t = k^x$.
+
+::: {.callout-warning}
+## Condition $t > 0$ is mandatory
+
+A positive base power is ** always strictly positive**: there is no real $x$ with $2^x = -3$ or $2^x = 0$. Every value of $t$ less than or equal to zero is discarded without further ado.
+:::
+
+**Example 16.** Solve $2^{2x} - 5\cdot2^x + 4 = 0$.
+
+With $t = 2^x$: $t^2-5t+4=0$, roots $t_1 = 4$ and $t_2 = 1$, both positive. Undoing, $2^x = 4$ da $x = 2$, and $2^x = 1$ da $x = 0$. Then $S = \{0, 2\}$.
+
+**Example 17 (discarded).** Solve $2^{2x} + 2^x - 6 = 0$.
+
+Auxiliary: $t^2+t-6=0$, of roots $t_1 = 2$ and $t_2 = -3$. The negative is discarded; from $2^x = 2$ it comes out $x = 1$. Like this $S = \{1\}$.
+
+::: {.callout-tip}
+## Variable change, beyond this topic
+
+This same idea will reappear again and again: in the logarithmic equations (taking $t = \log x$), in the trigonometric equations (with $t = \operatorname{sen} x$ or $t = \cos x$, where the admissibility condition is $-1 \leq t \leq 1$), in the inequations and, later, in the calculation of integrals by substitution. What you learn here is not an isolated procedure, but a way of thinking: ** when a problem looks like another that you already know how to solve, change the name to the part that hinders**.
+:::
+
+### Applet · Other variable changes {.unnumbered}
+
+::: {#panel-cambioAuxiliar .applet-panel data-applet-eq="cambioAuxiliar"}
+:::
+
+## Practice with trainers
+
+When undoing the changes, square roots and $n$-th roots appear constantly to be simplified and compared. Go back to him [Radical Coach](../../entrenador_radicales.html).
+
+## Frequent errors
+
+- **Give the values of $t$ as a final answer.** They are an intermediate step; the solution is expressed in $x$.
+- **Forget the $\pm$** when undoing $x^2 = t$ or $x^n = t$ with $n$ pair.
+- **Accept negative values of $t$** in a bisquare, or in a change $t=\sqrt{x}$ or $t = k^x$. Each exchange rate carries its own eligibility condition, and it must be stated when making the change, not at the end.
+- **Apply the change to an equation that does not have the proper form.** In $x^4 + 2x^3 - x^2 + 5 = 0$ there is a $x^3$: it is not bisquare and the change $x^2=t$ does not simplify it.
+- **Confusing the number of solutions in $t$ with the number of solutions in $x$.** Two values of $t$ can give four, three, two, one or no solution in $x$.
+- **Discard in $t$ what had to be discarded in $x$, or the other way around.** Discarding by sign is done over $t$; discarding by context of the problem, about $x$.
+- **Do not check when the change involves squared.** This is the only way to find false solutions.
+
+## What you should know how to do
+
+1. Recognize when an equation supports a variable change, identifying the expression that is repeated.
+2. Solve complete and incomplete two-square equations, undoing the change with the double sign.
+3. Reasonably determine how many real solutions a bisquare has according to the sign of the auxiliary roots, and explain why they can never be more than four.
+4. Solve bipotential equations $ax^{2n}+bx^n+c=0$ by clearly distinguishing cases $n$ even and $n$ odd.
+5. Apply variable changes with repeated polynomial expressions, with radicals and with exponentials.
+6. Declare and apply the condition of admissibility of each change ($t \geq 0$, $t>0$) and justify the discards.
+7. Check the solutions obtained in the original equation and correctly write the solution set.

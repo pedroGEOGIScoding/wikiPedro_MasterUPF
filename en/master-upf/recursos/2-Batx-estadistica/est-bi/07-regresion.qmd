@@ -1,0 +1,300 @@
+---
+title: "Topic 2.7 Linear regression"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 7 of 8)"
+filename: 07-regresion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Regression lines Y over X and X over Y by least squares. Slope and orderly interpretation, reliable predictions, interpolation and extrapolation, inverse problem and quadratic adjustment."
+categories: [Statistics, Two-dimensional statistics, Linear Regression, least squares, prediction, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## From describing to predicting
+
+The above sections have given us tools to ** describe** the relationship between $X$ and $Y$. The ultimate goal of the topic is to take it one step further and learn how to **predict**: given a new value of $X$, what would be the expected value of $Y$? And vice versa.
+
+The simplest answer, when the cloud is roughly rectilinear, is to adjust a **regression Line**. As we will see, there are two distinct lines, depending on which variable we want to predict from which one.
+
+::: {.callout-important}
+## There is no single line
+
+There are ** two regression lines**:
+
+- That of $Y$ over $X$ (or $Y|X$), that serves to predict $Y$ known $X$.
+- That of $X$ over $Y$ (or $X|Y$), that serves to predict $X$ known $Y$.
+
+They coincide only when $r = \pm 1$ (all points aligned). They are generally cut into $(\bar{x}, \bar{y})$ and form a small angle. Never solve for one to get the other.
+:::
+
+## Regression line of $Y$ over $X$
+
+It is the line that ** best predicts $Y$ from $X$** in the direction of the ** least squares**: among all the lines of the plane, it is the one that makes the sum of the squares of the vertical residues $e_i = y_i - \hat{y}_i$ minimum.
+
+His equation:
+
+$$
+y - \bar{y} = \dfrac{\sigma_{XY}}{\sigma_X^2}\, (x - \bar{x}).
+$$
+
+From here it is called **regression coefficient** of $Y$ over $X$ to the number
+
+$$
+b_{YX} = \dfrac{\sigma_{XY}}{\sigma_X^2}.
+$$
+
+It is the **pending** of the line line $Y|X$ and is interpreted as the mean change of $Y$ when $X$ it increases by one unit.
+
+By developing the point-slope equation we obtain the explicit form
+
+$$
+\hat{y} = a_{YX} + b_{YX}\, x,\qquad a_{YX} = \bar{y} - b_{YX}\, \bar{x}.
+$$
+
+## Regression line of $X$ over $Y$
+
+Symmetrically, the line that best predicts $X$ from $Y$ minimizes the squares of the horizontal residues ****:
+
+$$
+x - \bar{x} = \dfrac{\sigma_{XY}}{\sigma_Y^2}\, (y - \bar{y}).
+$$
+
+With regression coefficient
+
+$$
+b_{XY} = \dfrac{\sigma_{XY}}{\sigma_Y^2},
+$$
+
+and explicit form
+
+$$
+\hat{x} = a_{XY} + b_{XY}\, y,\qquad a_{XY} = \bar{x} - b_{XY}\, \bar{y}.
+$$
+
+### Applet · The two regression lines {.unnumbered}
+
+::: {#panel-rectas .applet-panel data-applet-est2="rectas"}
+:::
+
+## The relationship between the two lines and $r$
+
+The two regression coefficients are connected to the correlation coefficient by a very useful identity:
+
+$$
+r^2 = b_{YX} \cdot b_{XY}.
+$$
+
+Important consequences:
+
+- **The signs** of $b_{YX}$ and $b_{XY}$ coincide with the sign of $\sigma_{XY}$ and with the $r$.
+- **If $r = \pm 1$**, then $b_{YX}\, b_{XY} = 1$: the two lines are the same.
+- **If $r = 0$**, then $b_{YX} = b_{XY} = 0$: the Line Line $Y|X$ is horizontal $y = \bar{y}$ and the line $X|Y$ it is vertical $x = \bar{x}$.
+- The angle between the two lines measures the strength of the linear association: the closer they are, the stronger the correlation.
+
+## Guided example: the five usual points
+
+Recapture $(1,2), (2,3), (3,5), (4,4), (5,6)$, for those of us who already knew:
+
+$$
+\bar{x} = 3,\ \bar{y} = 4,\ \sigma_X^2 = 2,\ \sigma_Y^2 = 2,\ \sigma_{XY} = 1{,}8,\ r = 0{,}9.
+$$
+
+**Line $Y|X$**
+
+$$
+b_{YX} = \dfrac{1{,}8}{2} = 0{,}9,\qquad a_{YX} = 4 - 0{,}9\cdot 3 = 1{,}3.
+$$
+
+$$
+\hat{y} = 0{,}9 x + 1{,}3.
+$$
+
+**Line $X|Y$**
+
+$$
+b_{XY} = \dfrac{1{,}8}{2} = 0{,}9,\qquad a_{XY} = 3 - 0{,}9\cdot 4 = -0{,}6.
+$$
+
+$$
+\hat{x} = 0{,}9 y - 0{,}6.
+$$
+
+The check is fulfilled $b_{YX}\cdot b_{XY} = 0{,}9\cdot 0{,}9 = 0{,}81 = r^2$.
+
+## Another example: paint and drying time
+
+An industrial test gives the following pairs of solvent concentration ($X$, in g/l) and drying time ($Y$, in minutes):
+
+| $x_i$ | $y_i$ |
+|---|---|
+| $5$ | $16$ |
+| $10$ | $17$ |
+| $20$ | $18$ |
+| $30$ | $19$ |
+
+**Step 1 · Stockings.**
+
+$$
+\bar{x} = \dfrac{5+10+20+30}{4} = 16{,}25,\qquad \bar{y} = \dfrac{16+17+18+19}{4} = 17{,}5.
+$$
+
+**Step 2 · Auxiliary sums.**
+
+$$
+\sum x_i^2 = 25 + 100 + 400 + 900 = 1425,\quad \sum y_i^2 = 256 + 289 + 324 + 361 = 1230,\quad \sum x_i y_i = 80 + 170 + 360 + 570 = 1180.
+$$
+
+**Step 3 · Variances and covariance.**
+
+$$
+\sigma_X^2 = \dfrac{1425}{4} - 16{,}25^2 = 356{,}25 - 264{,}0625 = 92{,}1875,
+$$
+
+$$
+\sigma_Y^2 = \dfrac{1230}{4} - 17{,}5^2 = 307{,}5 - 306{,}25 = 1{,}25,
+$$
+
+$$
+\sigma_{XY} = \dfrac{1180}{4} - 16{,}25\cdot 17{,}5 = 295 - 284{,}375 = 10{,}625.
+$$
+
+**Step 4 · Coefficients.**
+
+$$
+b_{YX} = \dfrac{10{,}625}{92{,}1875} \approx 0{,}12,\qquad a_{YX} = 17{,}5 - 0{,}12\cdot 16{,}25 \approx 15{,}55.
+$$
+
+$$
+b_{XY} = \dfrac{10{,}625}{1{,}25} = 8{,}5,\qquad a_{XY} = 16{,}25 - 8{,}5\cdot 17{,}5 = -132{,}5.
+$$
+
+**Step 5 · Correlation.**
+
+$$
+r = \dfrac{10{,}625}{\sqrt{92{,}1875}\cdot \sqrt{1{,}25}} \approx \dfrac{10{,}625}{10{,}736} \approx 0{,}99.
+$$
+
+This is a very strong **** and positive correlation. The lines are almost coincident.
+
+## Waste: what stays out of line
+
+For each point observed $(x_i, y_i)$, the line $Y|X$ predicts $\hat{y}_i = a_{YX} + b_{YX} x_i$. The difference
+
+$$
+e_i = y_i - \hat{y}_i
+$$
+
+it is called **waste** of $y_i$. Its properties:
+
+- Its sum is zero: $\sum e_i = 0$.
+- Its variance is $\sigma_Y^2 (1 - r^2)$: the part of $Y$ ** not explained** linearly by $X$.
+- A large residue indicates an individual who behaves atypically given its value of $X$.
+
+Residues are the best tool for **auditing** a regression line: when they present a clear pattern (for example, all positive in the center and negative at the ends), the actual relationship is not linear and a parabola will be much more suitable.
+
+### Applet · Residuos de la recta Y|X {.unnumbered}
+
+::: {#panel-residuos .applet-panel data-applet-est2="residuos"}
+:::
+
+## Predicting with the right line: interpolation and extrapolation
+
+With known lines, predicting is straightforward: substitute the known value on the proper line.
+
+- To estimate $\hat{y}$ known $x$, is used **Y|X**.
+- To estimate $\hat{x}$ known $y$, is used **X|Y**.
+
+::: {.callout-warning}
+## Never solve for the wrong line
+
+If you have $Y|X: \hat{y} = a + bx$ and you want to predict $x$ dice $y$, **no** you must clear $x$ on that line. The result would be to treat all waste as if it were vertical, when the problem calls for horizontal waste. Always use the line line $X|Y$.
+:::
+
+In addition to the ** beware of the line **, there are two prediction scenarios:
+
+- **Interpolation**: the new value is **within ** of the observed interval $[\min X, \max X]$. The prediction is usually reliable if it is also $|r|$ high.
+- **Extrapolation**: the new value is ** outside ** of the observed interval. Very delicate: the line line may not be valid in that area.
+
+### Applet · Estimate: interpolation and extrapolation {.unnumbered}
+
+::: {#panel-estimacion .applet-panel data-applet-est2="estimacion"}
+:::
+
+### Applet · Interpolation vs extrapolation {.unnumbered}
+
+::: {#panel-interpolacion .applet-panel data-applet-est2="interpolacion"}
+:::
+
+## Inverse problem: given the lines, find the rest
+
+In many examination exercises we are given the two regression lines and asked to calculate $\bar{x}$, $\bar{y}$ and $r$. The procedure is always the same:
+
+1. Solve the system formed by the two lines: the solution is the point $(\bar{x}, \bar{y})$.
+2. Identify $b_{YX}$ as the slope of the line $Y|X$ and $b_{XY}$ as the slope of the line $X|Y$.
+3. Calculate $r^2 = b_{YX}\cdot b_{XY}$ and choose the sign of $r$ equal to the common sign of the coefficients.
+
+::: {.callout-note}
+## Compatibility test
+
+- If the slope product is **negative**, the data are incompatible: the two coefficients must have the same sign.
+- If it is **greater than $1$**, they are also not valid: always $|r| \le 1$.
+:::
+
+### Applet · Reverse problem {.unnumbered}
+
+::: {#panel-inverso .applet-panel data-applet-est2="inverso"}
+:::
+
+## When the relation is not linear: the line is not enough
+
+If the cloud clearly shows a **parable** or any other curve, the regression line still exists but is a lousy model. In this case, recourse is made to **quadratic regression**, looking for the Parable
+
+$$
+\hat{y} = a + b x + c x^2
+$$
+
+which makes the sum of the squares of the vertical waste minimum. It is obtained by solving the **normal system**
+
+$$
+\left\{\begin{array}{l}
+a N + b \sum x_i + c \sum x_i^2 = \sum y_i \\
+a \sum x_i + b \sum x_i^2 + c \sum x_i^3 = \sum x_i y_i \\
+a \sum x_i^2 + b \sum x_i^3 + c \sum x_i^4 = \sum x_i^2 y_i
+\end{array}\right.
+$$
+
+Its presentation in depth exceeds this course; it is enough for us to recognize when the line is not valid and try with a parable.
+
+### Applet · Quadratic regression {.unnumbered}
+
+::: {#panel-cuadratica .applet-panel data-applet-est2="cuadratica"}
+:::
+
+## Technical diagnosis
+
+Before finishing the topic we checked that the whole applet engine has been loaded correctly.
+
+### Applet · Diagnosis {.unnumbered}
+
+::: {#panel-diagnostico .applet-panel data-applet-est2="diagnostico"}
+:::
+
+## Quick Review
+
+- There are two regression lines, $Y|X$ and $X|Y$, obtained by least squares.
+- $b_{YX} = \sigma_{XY}/\sigma_X^2$ and $b_{XY} = \sigma_{XY}/\sigma_Y^2$; his signs coincide with the $\sigma_{XY}$.
+- Both lines are cut in $(\bar{x}, \bar{y})$.
+- It is true $r^2 = b_{YX}\cdot b_{XY}$.
+- To predict $Y$ use $Y|X$; to predict $X$ use $X|Y$. Never solve for one into the other.
+- **Interpolation** is safe within the range observed; ** extrapolation** should be interpreted with caution.
+- When the cloud is not linear, the line line is not enough and you have to try a parabola.

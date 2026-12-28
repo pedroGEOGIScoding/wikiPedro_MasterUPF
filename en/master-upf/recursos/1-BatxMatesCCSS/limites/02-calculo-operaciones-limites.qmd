@@ -1,0 +1,265 @@
+---
+title: "Topic 6.2 Calculation of limits and operations with limits"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Limits of a Function (Part 2 of 5)"
+filename: 02-calculo-operaciones-limites
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Second part of the topic of limits of 1st Baccalaureate Mathematics Applied to Social Sciences, dedicated to the calculation of limits of powers, polynomials and ratios of polynomials, and to operations with limits"
+categories: [Limits, Powers, Polynomials, ratios, operations, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-lim="diagnostico"></div> -->
+
+## Power Limit
+
+Carefully distinguish two families that closely resemble each other in writing and do not resemble each other at all in behavior.
+
+### Variable base, fixed exponent
+
+$$
+\lim_{n \to \infty} n^{k}=
+\left\{
+\begin{array}{ll}
++\infty & \text{if } k>0\\
+1 & \text{if } k=0\\
+0 & \text{if } k<0
+\end{array}
+\right.
+$$
+
+The case $k<0$ is understood by rewriting the power: $n^{-2}=\dfrac{1}{n^{2}}$, and as the denominator grows the quotient tends to zero.
+
+### Fixed base, variable exponent
+
+$$
+\lim_{n \to \infty} k^{n}=
+\left\{
+\begin{array}{ll}
++\infty & \text{if } k>1\\
+1 & \text{if } k=1\\
+0 & \text{if } -1<k<1\\
+\text{does not exist} & \text{if } k\leq -1
+\end{array}
+\right.
+$$
+
+### Examples of calculation
+
+$$
+\lim_{n \to \infty} n^{2}=+\infty,\qquad \lim_{n \to \infty} n^{-2}=\lim_{n \to \infty}\frac{1}{n^{2}}=0,
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{1}{2}\right)^{n}=0\ \text{ because } 0<\frac{1}{2}<1,\qquad \lim_{n \to \infty}(-2)^{n}\ \text{ does not exist.}
+$$
+
+::: {.callout-important title="The most delicate case"}
+When $k\leq -1$ the alternate sequence of sign. With $k=-1$ we obtain $-1,1,-1,1,\ldots$, it does not come close to any value. With $k=-2$ we obtain $-2,4,-8,16,\ldots$, alternate **and in addition** it grows in absolute value.
+
+In neither case is there a limit, neither finite nor infinite. To say that “tends to infinity” would be wrong, because you can’t predict the sign of an advanced term.
+:::
+
+<div data-applet-lim="limpot"></div>
+
+::: {.callout-tip title="Guided activity with the potencies"}
+1. Go through the two types with $k=2$, $k=0$, $k=-2$, $k=0{,}5$, $k=1$, and $k=-2$.
+2. It is calculated $\lim \sqrt[3]{n}$, which is $\lim n^{1/3}$. What sign does the exponent have?
+3. Try $k^{n}$ with $k=0{,}9$ and $k=1{,}1$. The difference is minimal and the result is opposite.
+4. Challenge: how much is it worth $\lim \left(-\dfrac{1}{2}\right)^{n}$? Notice that the absolute value decreases.
+:::
+
+## Limit of a polynomial
+
+::: {.callout-note title="Rule"}
+The limit of a polynomial at infinity coincides with the limit of its **higher grade monomial**:
+
+$$
+\lim_{n \to \infty}\left(a_{k}n^{k}+a_{k-1}n^{k-1}+\cdots+a_{1}n+a_{0}\right)=\lim_{n \to \infty} a_{k}n^{k}.
+$$
+:::
+
+### Examples of calculation
+
+$$
+\lim_{n \to \infty}\left(3n^{2}-5n+3\right)=\lim_{n \to \infty} 3n^{2}=3\cdot(+\infty)=+\infty,
+$$
+
+$$
+\lim_{n \to \infty}\left(-2n^{2}-5n+3\right)=\lim_{n \to \infty}\left(-2n^{2}\right)=(-2)\cdot(+\infty)=-\infty.
+$$
+
+Only the main coefficient decides the sign of the result. The other terms are irrelevant at infinity, however large their coefficients.
+
+<div data-applet-lim="limpoli"></div>
+
+::: {.callout-tip title="Guided activity with polynomials"}
+1. Write `3,-5,3` and check that the limit is $+\infty$.
+2. Change to `-2,-5,3` and notice that only the sign of the result changes.
+3. Test `-0.5,0,-2,7`, which corresponds to $-\tfrac{1}{2}n^{3}-2n+7$.
+4. Look at the last column of the table, the ratio between the polynomial and its main monomial. You tend to one: that is the justification of the rule.
+:::
+
+## Limit of a Ratio of Polynomials
+
+It all comes down to **compare the grades**.
+
+| Comparison | Limit |
+|---|---|
+| $\operatorname{grado}(P)>\operatorname{grado}(Q)$ | $\pm\infty$, with the sign of the main coefficient quotient |
+| $\operatorname{grado}(P)=\operatorname{grado}(Q)$ | The quotient of the main coefficients |
+| $\operatorname{grado}(P)<\operatorname{grado}(Q)$ | $0$ |
+
+The justification is that of the previous paragraph. When $n$ gets very large, the main monomials command up and down, so it suffices to simplify:
+
+$$
+\lim_{n \to \infty}\frac{a_{m}n^{m}+\cdots}{b_{k}n^{k}+\cdots}=\lim_{n \to \infty}\frac{a_{m}n^{m}}{b_{k}n^{k}}.
+$$
+
+### Examples of calculation
+
+$$
+\lim_{n \to \infty}\frac{3n^{2}-5n}{4n-5}=\lim_{n \to \infty}\frac{3n^{2}}{4n}=+\infty,
+$$
+
+$$
+\lim_{n \to \infty}\frac{3n^{2}-5}{4n^{2}}=\lim_{n \to \infty}\frac{3n^{2}}{4n^{2}}=\frac{3}{4},
+$$
+
+$$
+\lim_{n \to \infty}\frac{3n-4}{4n^{2}-5}=\lim_{n \to \infty}\frac{3n}{4n^{2}}=0.
+$$
+
+<div data-applet-lim="limcoc"></div>
+
+::: {.callout-tip title="Guided activity with quotients"}
+1. The three examples above are: `3,-5,0` between `4,-5`, then `3,0,-5` between `4,0,0`, and `3,-4` between `4,0,-5`.
+2. Write the value of $\lim \dfrac{5x^{2}-3x+2}{2x^{2}-5x+1}$ without calculation and check it.
+3. Test `8,0` between `2,3,-1`, which corresponds to $\dfrac{8n}{2n^{2}+3n-1}$.
+4. A curious case from the book: $\dfrac{(n-1)^{10}}{(n+2)^{10}}$. Undeveloped, how much is the limit worth? Both have grade $10$ and main coefficient $1$.
+5. Look at the speed of convergence with `1,0` between `1,1000`. With $n=10$ courage deceives.
+:::
+
+::: {.callout-caution title="Critical thinking"}
+This rule is the first serious tool of the subject, and also the first temptation to apply it mechanically.
+
+Consider $\lim \dfrac{\sqrt{n^{3}}}{n^{2}}$. Apparent degrees are $3$ and $2$, and the misapplied rule would give infinity. But the actual degree of the numerator is $\tfrac{3}{2}$, because the root divides the exponent by its index. The limit is zero.
+
+**Comparing degrees requires knowing what the degree of truth is.** We will return to this on the indeterminacy page.
+:::
+
+## Operations with limits
+
+::: {.callout-note title="Properties"}
+If $a_{n}$ and $b_{n}$ are two sequences whose boundaries ** exist**, and the operation between those boundaries is defined, then:
+
+$$
+\lim\left(a_{n}+b_{n}\right)=\lim a_{n}+\lim b_{n},\qquad \lim\left(a_{n}-b_{n}\right)=\lim a_{n}-\lim b_{n},
+$$
+
+$$
+\lim\left(a_{n}\cdot b_{n}\right)=\lim a_{n}\cdot\lim b_{n},\qquad \lim\frac{a_{n}}{b_{n}}=\frac{\lim a_{n}}{\lim b_{n}}\ \text{ if }\lim b_{n}\neq 0,
+$$
+
+$$
+\lim\left(a_{n}\right)^{b_{n}}=\left(\lim a_{n}\right)^{\lim b_{n}},\qquad \lim \sqrt[k]{a_{n}}=\sqrt[k]{\lim a_{n}},
+$$
+
+$$
+\lim \log_{b} a_{n}=\log_{b}\left(\lim a_{n}\right),\qquad \lim \ln a_{n}=\ln\left(\lim a_{n}\right).
+$$
+:::
+
+A well-used particular case: if one of the functions is a constant,
+
+$$
+\lim\left(K\cdot a_{n}\right)=K\cdot\lim a_{n}.
+$$
+
+### Examples of calculation
+
+$$
+\lim_{n \to \infty}\left(\frac{4n+1}{2n}+\frac{3n^{2}}{n^{2}-3}\right)=2+3=5,
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{4n^{3}-1}{4n^{2}}\cdot\frac{n^{2}}{3n^{2}+1}\right)=(+\infty)\cdot\frac{1}{3}=+\infty,
+$$
+
+$$
+\lim_{n \to \infty}\log_{2}\left(\frac{4n^{3}-1}{2n^{3}}\right)^{3}=3\log_{2} 2=3,
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{2n^{3}-1}{3n^{3}}\right)^{n}=\left(\frac{2}{3}\right)^{+\infty}=0.
+$$
+
+Look at the last one: the base limit is $\tfrac{2}{3}$, less than one, and the exponent grows, then the power tends to zero. Here the properties work without problem because the resulting operation ** is defined**.
+
+<div data-applet-lim="operlim"></div>
+
+::: {.callout-tip title="Guided activity with operations"}
+1. Play the first example with `(4*n+1)/(2*n)` and `3*n^2/(n^2-3)`, in sum mode.
+2. Calculate $\lim\left(\dfrac{3n^{2}-1}{n^{3}}-\dfrac{4n^{5}}{2n^{4}+3}\right)$ with the rest.
+3. Test `(2*n^3-1)/(3*n^3)` raised to `n` and check that it tends to zero.
+4. Now test `(n+1)/n` raised to `n`. The applet will warn you that there is an **indeterminacy**: it is the subject of the next page.
+5. Calculate $\lim \ln\dfrac{n^{2}+3}{2n^{2}}$ by first reasoning how much the argument is worth.
+:::
+
+::: {.callout-important title="The condition that is forgotten"}
+All of these properties require two requirements. First, that **the two limits exist**. Second, that ** the operation between them is defined **.
+
+If the first limit is $+\infty$ and the second limit is also, the sum is defined and is valid $+\infty$. But the rest is not: it is $\infty-\infty$, an indeterminacy.
+
+That’s why the applet, when it detects one of those cases, refuses to apply the rule y warns you. It’s not a mistake: it’s mathematically the right thing to do.
+:::
+
+## What is determined
+
+Before studying indeterminacy, it is important to be clear about what ** is not **. These operations are successful without any further work.
+
+**It adds up to infinity.**$k+\infty=+\infty$ and $+\infty+\infty=+\infty$.
+
+**The product with infinity**, provided $k\neq 0$. $k\cdot\infty=\infty$.
+
+**The ratio is infinite.**$\dfrac{k}{\infty}=0$ and $\dfrac{\infty}{k}=\infty$.
+
+**Quotient with zero**, whenever $k\neq 0$. $\dfrac{0}{k}=0$ and $\dfrac{k}{0}=\infty$.
+
+**Powers with infinity.**$k^{+\infty}=+\infty$ If $k>1$, it is worth $1$ if $k=1$, it is worth $0$ if $-1<k<1$ and does not exist if $k\leq-1$. In addition $(+\infty)^{+\infty}=+\infty$ and $(+\infty)^{-\infty}=0$.
+
+**Roots with infinity.**$\sqrt[k]{+\infty}=+\infty$ And $\sqrt[k]{-\infty}$ is valid $-\infty$ if the index is odd, and does not exist if it is even.
+
+::: {.callout-note title="A case that deserves attention"}
+Why $\dfrac{k}{0}=\infty$ when $k\neq 0$?
+
+Think about $\dfrac{1}{0{,}1}=10$, $\dfrac{1}{0{,}01}=100$, $\dfrac{1}{0{,}001}=1000$. By dividing by something smaller and smaller, the quotient grows without a stop. That is the exact meaning of the expression.
+
+And now the interesting question: how much is it worth $\dfrac{0}{0}$? Here the two effects compete, and that is why it is indeterminate. This is the subject of the next page.
+:::
+
+## Frequent errors in this part
+
+1. Confusing $n^{k}$ with $k^{n}$, which have completely different rules.
+2. To say that $(-2)^{n}$ tends to infinity, when there is no limit.
+3. Apply the degree comparison without regard to radicals.
+4. Believe that the higher coefficient term commands, rather than the higher degree.
+5. When comparing equal grades, give as a limit $1$ instead of the coefficient ratio.
+6. Apply the properties of the operations when any of the limits is infinite, without checking that the operation is defined.
+7. Write $\dfrac{\infty}{\infty}=1$.
+8. Write $1^{\infty}=1$.
+
+## Continue the topic
+
+The following page is entirely devoted to the **indeterminacies** and methods for solving them. You will see the seven that mark the curriculum and, above all, the number $e$ will appear in the place where it is really born.

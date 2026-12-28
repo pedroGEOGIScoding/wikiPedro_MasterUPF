@@ -1,0 +1,367 @@
+---
+title: "Topic 1.2 Equal matrices"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 2 of 17)"
+filename: 02-matrices-iguales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "When two matrices are equal, the double condition of the same dimension and equal elements term to term, the matrix equality as abbreviation of m by n simultaneous numerical equalities, problems of determination of unknowns that lead to systems of equations, cases with single solution, unsolved and indeterminate, and the role of matrix equality as a test criterion throughout the subject."
+categories: [matrices, equality of matrices, Systems of Equations, algebra, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## When do two tables say the same thing?
+
+With numbers the question “are they equal?” has no mystery: $3$ and $3$ are the same number, and $3$ and $3{,}1$ are not. With matrices you have to fine tune a little more, because a matrix is not a number but **a bunch of numbers placed in a particular way**, and therefore equality can fail for two completely different reasons: because the numbers do not match or because the placement does not match.
+
+Look at it with an everyday example. A table with the grades of three students in two subjects and another table with the grades of two students in three subjects can contain exactly the same six numbers, and yet describe situations that have nothing to do. If a computer had to decide whether the two tables are “the same information”, the first thing it would check would not be the numbers: it would be the shape.
+
+That is why the definition of equality of matrices has ** two chained conditions**, and the order in which they are checked matters a lot when writing an exercise.
+
+This section is brief in theory and very profitable in exercises, because the equality of matrices is the gateway to a type of problem that appears again and again in the access tests: those in which it is asked ** to determine the values of some parameters so that a certain equality is met**. All of them are solved in the same way: convert an equality between matrices into a system of equations and solve it.
+
+## The definition
+
+::: {.callout-note}
+## Definition of equal matrices
+
+Two matrices $A=(a_{ij})$ and $B=(b_{ij})$ son **equals**, and it is written $A=B$, when both of the following conditions are met:
+
+1. **They have the same dimension **: if $A$ it is $m\times n$, then $B$ it must also be $m\times n$. That is, the same number of rows * and * the same number of columns.
+2. **The elements that occupy the same position coincide**, i.e
+$$
+a_{ij}=b_{ij} \quad \text{for everything } i \text{ and everything } j .
+$$
+
+If either of the two conditions fails, the matrices are distinct and are written $A\ne B$.
+:::
+
+The second condition is very compactly written, so it should be deployed. When we say $a_{ij}=b_{ij}$ for everything $i$ and everything $j$, we are saying, in the case of two matrices $2\times 3$, this:
+
+$$
+a_{11}=b_{11},\quad a_{12}=b_{12},\quad a_{13}=b_{13},\quad a_{21}=b_{21},\quad a_{22}=b_{22},\quad a_{23}=b_{23}.
+$$
+
+Six numerical equalities are to be fulfilled ** simultaneously**. Here is the key to the whole section.
+
+::: {.callout-important}
+## A matrix equality is $m\cdot n$ number equality
+
+Writing $A=B$ between two dimension matrices $m\times n$ ** is not an equation **: it is a package of $m\cdot n$ numerical equations packed into a single symbol.
+
+This is why matrices are so useful and also why so many problems with them are solved. A statement that says “fina $x$, $y$, $z$ and $t$ knowing that these two matrices are the same” is actually giving you a system of as many equations as the matrix has. The system may be trivial  each equation directly solves for an unknown  or the unknowns may appear mixed and have to be solved with the substitution, equalization, or reduction methods you already know.
+
+And it works both ways: for **to check ** that a result is correct (for example, that the inverse matrix you have calculated meets $A\cdot A^{-1}=I$) you have to check that **all ** boxes match, not one or two.
+:::
+
+## First the form, then the numbers
+
+### Example 1. Two matrices with the same numbers that are not equal
+
+Let's consider
+
+$$
+A = \begin{pmatrix} 3 & 3 \\ 3 & 3 \\ 3 & 3 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 3 & 3 & 3 \\ 3 & 3 & 3 \end{pmatrix}.
+$$
+
+All elements of both are valid $3$ and both have six elements. However:
+
+- Dimension of $A$: $3\times 2$.
+- Dimension of $B$: $2\times 3$.
+
+As the dimensions do not coincide,**$A\ne B$** and it does not even make sense to consider the comparison element by element: in $B$ there is a box $b_{13}$ that in $A$ simply does not exist.
+
+The practical conclusion is that **the dimension check always goes first**. If it fails, the exercise ends there and it is answered that equality is impossible, whatever the value of the parameters that appear.
+
+### Example 2. Equality with an unknown
+
+Sean
+
+$$
+A = \begin{pmatrix} 3 & 3 & 3 \\ 3 & 3 & 3 \end{pmatrix},
+\qquad
+C = \begin{pmatrix} 3 & 3 & 3 \\ 3 & x & 3 \end{pmatrix}.
+$$
+
+Now the dimensions do match: both are $2\times 3$. We compare position to position and see that five of the six equalities are fulfilled alone ($3=3$). The only one that imposes a condition is the position $(2,2)$:
+
+$$
+a_{22}=c_{22} \iff 3=x .
+$$
+
+Therefore $A=C$ **if and only if** $x=3$. When $x$ takes any other value the matrices are different, although they look very similar.
+
+## Problems of equality with several unknowns
+
+This is the exercise model that needs to be mastered. Two matrices are given with letters and asked to find the values that make them equal.
+
+::: {.callout-note}
+## Procedure
+
+1. **Compare the dimensions.** If they do not match, the answer is that there is no value that makes the matrices equal, and it is over.
+2. **Match position to position**, writing one equation per square and in order (first the whole row $1$, then the row $2$, ...). Numbering the equations helps a lot.
+3. **Discard identities**, i.e., equalities that are fulfilled alone as $2=2$; they do not provide information. And it immediately detects the ** contradictions** as $5=3$, which make equality impossible.
+4. **Resolve the remaining system**. Each equation may solve for an unknown directly or be linked.
+5. **Check** by substituting the values obtained in the two matrices and verifying that they are identical.
+:::
+
+### Example 3. Independent equations
+
+Determines $a$, $b$, $x$, $y$ and $z$ for which
+
+$$
+A = \begin{pmatrix} a & 1 & 4 \\ 1 & 5 & -9 \end{pmatrix}
+\qquad\text{and}\qquad
+B = \begin{pmatrix} 3 & 1 & 4 \\ b & x & z \end{pmatrix}
+$$
+
+be the same, knowing that $y=x$.
+
+The dimensions coincide, both are $2\times 3$. Match box to box:
+
+$$
+a=3,\qquad 1=1,\qquad 4=4,
+$$
+$$
+1=b,\qquad 5=x,\qquad -9=z .
+$$
+
+The equalities $1=1$ and $4=4$ are identities and say nothing. The others solve for each unknown directly:
+
+$$
+a=3,\qquad b=1,\qquad x=5,\qquad z=-9,
+$$
+
+of the added condition, $y=x=5$.
+
+Check: by substituting, both matrices are left $\begin{pmatrix} 3 & 1 & 4 \\ 1 & 5 & -9 \end{pmatrix}$, so the solution is correct. This is the easy case: **each box contains a single unknown**, and the “system” is solved by simple reading.
+
+### Example 4. Mixed unknowns: a system of truth appears
+
+Find the values of $x$, $y$, $z$ and $t$ to be fulfilled
+
+$$
+\begin{pmatrix} x+y & 3 \\ z-t & 2z+t \end{pmatrix}
+=
+\begin{pmatrix} 7 & 3 \\ 1 & 8 \end{pmatrix}.
+$$
+
+The dimensions coincide ($2\times 2$). Match position to position:
+
+$$
+\text{(1)}\ x+y=7, \qquad \text{(2)}\ 3=3, \qquad \text{(3)}\ z-t=1, \qquad \text{(4)}\ 2z+t=8 .
+$$
+
+Equation (2) is an identity. We have three equations left with four unknowns, but ** they do not form a single entangled system **: the unknowns $x$, $y$ appear only in (1), and $z$, $t$ only in (3) and (4). They can be treated separately.
+
+From the block $\{z-t=1,\ 2z+t=8\}$, adding the two equations is eliminated $t$:
+
+$$
+(z-t)+(2z+t)=1+8 \;\Longrightarrow\; 3z=9 \;\Longrightarrow\; z=3,
+$$
+
+and substituting in the first, $3-t=1$, then $t=2$.
+
+From the block $\{x+y=7\}$ there is only one equation with two unknowns: ** infinite solutions **. We can write them according to a parameter: $x=\lambda$, $y=7-\lambda$ with $\lambda$ any real number.
+
+The complete answer is therefore: $z=3$, $t=2$, and any pair $x$, $y$ with $x+y=7$. It’s worth saying in writing like that, because a response of the kind.”$x=3$, $y=4$It would be incomplete: it would be *a* solution, no *the* solution.
+
+::: {.callout-important}
+## Why this connects to systems of equations
+
+Matching two matrices produces a system of equations, and you know that a system can be **consistent given** (a single solution), **consistent indeterminate** (infinite) or **inconsistent** (none). All three cases occur in the problems of equality of matrices, and in an examination you have to say explicitly in which you are.
+
+The relationship also works the other way around and is one of the most powerful ideas of the course: any system of linear equations can be written as a **equality between matrices**, of type $A\cdot X=B$, where $A$ contains the coefficients, $X$ the unknowns and $B$ the independent terms. That will be the content of part 16. That the equality of matrices means “match all the boxes” is precisely what makes that writing faithful to the original system.
+:::
+
+### Example 5. When equality is impossible
+
+Find out if there are any values of $x$ and $y$
+
+$$
+\begin{pmatrix} x+2 & 5 \\ 1 & y \end{pmatrix}
+=
+\begin{pmatrix} x+2 & 5 \\ 4 & y \end{pmatrix}.
+$$
+
+The dimensions coincide. Matching:
+
+$$
+x+2=x+2,\qquad 5=5,\qquad 1=4,\qquad y=y .
+$$
+
+The third equality is **whatever the value of the unknowns**: it does not contain any letters and states that $1=4$. There are no values of $x$ and $y$ that make the matrices equal. The system is inconsistent.
+
+Notice that the other three equalities are always met. Never mind: so that $A=B$ we need **all**. A single discrepant square already breaks the equality, just as a different single digit breaks the equality between two phone numbers.
+
+### Example 6. An equality that hides a second degree equation
+
+Determine $x$ to
+
+$$
+\begin{pmatrix} x^2 & 0 \\ 0 & x \end{pmatrix}
+=
+\begin{pmatrix} 9 & 0 \\ 0 & 3 \end{pmatrix}.
+$$
+
+The equalities that result are $x^2=9$, $0=0$, $0=0$ and $x=3$.
+
+The first, $x=3$ or $x=-3$. From the last, $x=3$. Since the system requires that ** both** be met at once, the value $x=-3$ is discarded and the only solution is
+
+$$
+x=3 .
+$$
+
+This example shows a very frequent oversight: solve only one of the equations and take for good all its solutions. The equations of a matrix equality problem are solved ** together**, and the valid solutions are those common to all of them.
+
+### Applet · Matrix Equality {.unnumbered}
+
+Type two matrices, with unknowns if you want (`x`, `y`, `z`, `t`), and tap to compare them. The applet checks the dimensions first and, if they match, raises the box-by-box system y tells you which values make the matrices equal or why it is impossible. Pay particular attention to which squares produce useful equations, which are non-contributing identities, and which create a contradiction.
+
+::: {#panel-igualdad .applet-panel data-applet-mtx="igualdad"}
+:::
+
+## Typical mistakes
+
+::: {.callout-caution}
+## The five most frequent failures
+
+**Compare without looking at the dimension.** It's the big mistake. Before writing a single equation, verify that both matrices have the same number of rows and the same number of columns. On an exam, writing that check is worth points.
+
+**To believe that it is enough to match “almost all” the boxes.** There is no partial equality: either all match or the matrices are different.
+
+**Confusing $a_{ij}$ with $a_{ji}$ when pairing.** They are compared ** of the same position **: $a_{12}$ with $b_{12}$, not with $b_{21}$. Comparing cross positions is another thing, and has its own name: transposition, which we will see in part 5.
+
+**Give only one solution when there are infinite.** If there is any question left in the system, it must be said and the solution expressed with a parameter. To write a concrete example is not to respond to the statement.
+
+**Accept solutions that meet only one of the equations.** When second-degree equations or absolute values appear, each can give several solutions; only those that satisfy all at once are valid. Checking at the end by substituting is quick and avoids losing exercise.
+:::
+
+::: {.callout-tip}
+## Where will you use this again?
+
+Matrix equality will constantly reappear, almost always in disguise:
+
+- When calculating the ** inverse matrix by definition** (part 14) we will raise $A\cdot X=I$ with the unknowns of $X$ without knowing, and we will equalize box by box. A system comes out, exactly like here.
+- By **checking** any result  an inverse, the solution of a matrix equation, a power  checking consists of seeing that two matrices match in all their squares.
+- In problems of the type “determines the matrix $X$ that switches with $A$”, i.e., that meets $A\cdot X=X\cdot A$, the technique is the same: write $X$ with generic unknowns, make the two products and equalize position to position.
+- And in part 16, when we write a system of linear equations as a single matrix equality, it will be the definition of this section that guarantees that no information is lost or added.
+
+In other words, this section is not a procedure. It is the definition that turns matrix algebra into a tool with which problems can be raised and checked.
+:::
+
+## Summary of paragraph
+
+- Two matrices are **equals** when they have the **the same dimension** and in addition **match element to element**: $a_{ij}=b_{ij}$ for everything $i$ and everything $j$.
+- Both conditions are necessary. If the dimensions differ, equality is impossible even if the numbers are the same; if the dimensions match but a single square fails, there is also no equality.
+- Equality between matrices $m\times n$ is equivalent to an **system of $m\cdot n$ equations** numbers that have to be fulfilled simultaneously.
+- That system can be determined consistent, indeterminate consistent or inconsistent, and the answer must indicate which is the case: a specific solution, a family of solutions with parameters or the absence of a solution.
+- Equalities of the type $2=2$ are identities and are discarded; a false equality without unknowns, as $1=4$, suffices to conclude that matrix equality is impossible.
+- Matrix equality is the basis of checking all subsequent subject results and writing matrix systems of equations.
+
+## Proposed exercises
+
+1. Reasonably if the matrices are equal
+$$
+A=\begin{pmatrix} 1 & 2 & 3 \end{pmatrix}, \qquad B=\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}.
+$$
+
+2. Find $a$, $b$, $x$ and $y$ so that
+$$
+\begin{pmatrix} a & 6 & 3 \\ b & 0 & -1 \end{pmatrix}
+=
+\begin{pmatrix} 2 & y & 3 \\ 0 & x & -1 \end{pmatrix}.
+$$
+
+3. Determines $x$, $y$ and $z$ to be fulfilled
+$$
+\begin{pmatrix} x+1 & 3 & 0 \\ z+1 & x+2 & z-1 \end{pmatrix}
+=
+\begin{pmatrix} 2 & y+1 & 0 \\ y & 3 & 2 \end{pmatrix}.
+$$
+
+4. Find $x$, $y$, $z$ and $t$ knowing that
+$$
+\begin{pmatrix} 2x-y & 4 \\ z+t & z-t \end{pmatrix}
+=
+\begin{pmatrix} 5 & 4 \\ 6 & 2 \end{pmatrix}
+\qquad\text{and}\qquad x+y=4 .
+$$
+
+5. Study whether there are values of $m$ that make equal
+$$
+\begin{pmatrix} m & 2 \\ 3 & m \end{pmatrix}
+\qquad\text{and}\qquad
+\begin{pmatrix} m & 2 \\ 3 & m+1 \end{pmatrix}.
+$$
+
+6. Determines all values of $x$ and $y$ that meet
+$$
+\begin{pmatrix} x^2 & y \\ 0 & 1 \end{pmatrix}
+=
+\begin{pmatrix} 4 & y^2 \\ 0 & 1 \end{pmatrix}.
+$$
+
+7. Write all matrices $X$ of dimension $2\times 2$ of the form $X=\begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$ that meet $X=\begin{pmatrix} 3 & b \\ 0 & 3 \end{pmatrix}$. How many are there?
+
+8. A matrix $2\times 2$ has elements $a_{ij}=i+jx$. Find $x$ so that the matrix is equal to $\begin{pmatrix} 3 & 5 \\ 4 & 6 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** They are not equal.$A$ It has dimension $1\times 3$ and $B$ it has dimension $3\times 1$: they are a row matrix and a column matrix, and although they contain the same numbers in the same order, the first condition of the definition already fails. This pair is, in fact, the simplest example of a matrix and its transpose.
+
+**2.** The dimensions coincide ($2\times 3$). They are equal: $a=2$, $6=y$, $3=3$, $b=0$, $0=x$, $-1=-1$. Therefore
+$$
+a=2,\qquad b=0,\qquad x=0,\qquad y=6 .
+$$
+
+**3.** The equalities are $x+1=2$, $3=y+1$, $0=0$, $z+1=y$, $x+2=3$ and $z-1=2$.
+
+From $x+1=2$ exit $x=1$, value consistent with $x+2=3$. From $3=y+1$ comes $y=2$. From $z-1=2$ exit $z=3$, and you have to check that it is also true $z+1=y$: substituting, $3+1=4$ in front of $y=2$, i.e $4=2$, that is **fake**.
+
+Conclusion: ** there are** no values of $x$, $y$, $z$ that make the two matrices equal; the system is inconsistent. The exercise teaches that you have to solve the whole system and not stop as soon as each letter has been solved for once.
+
+**4.** The useful equalities are $2x-y=5$, $z+t=6$ and $z-t=2$, along with the added condition $x+y=4$.
+
+To $z$ and $t$: adding, $2z=8$, then $z=4$, and then $t=6-4=2$.
+
+To $x$ e $y$: the System $\{2x-y=5,\ x+y=4\}$, adding both is eliminated $y$ and remains $3x=9$, then $x=3$ e $y=1$.
+
+Solution: $x=3$, $y=1$, $z=4$, $t=2$. Check: $2\cdot3-1=5$, $4+2=6$, $4-2=2$. Right.
+
+**5.** They are equals $m=m$, $2=2$, $3=3$ and $m=m+1$. The latter is equivalent to $0=1$, which is false for any $m$. There is no value of $m$: the matrices are always different.
+
+**6.** The conditions are $x^2=4$ and $y=y^2$ (the other two are identities).
+
+From $x^2=4$: $x=2$ or $x=-2$.
+
+From $y=y^2$: $y^2-y=0$, i.e $y(y-1)=0$, then $y=0$ or $y=1$.
+
+Since the two equations are independent of each other, all combinations are valid: there are **four** solutions, $(x,y)=(2,0)$, $(2,1)$, $(-2,0)$ and $(-2,1)$.
+
+**7.** Matching box to box: $a=3$, $b=b$, $0=0$, $a=3$. The only condition is $a=3$; the element $b$ remains ** free**. Therefore there are infinite matrices, all of the form
+$$
+X=\begin{pmatrix} 3 & b \\ 0 & 3 \end{pmatrix}
+$$
+
+with $b$ any real number.
+
+**8.** The matrix defined by $a_{ij}=i+jx$ is
+$$
+\begin{pmatrix} 1+x & 1+2x \\ 2+x & 2+2x \end{pmatrix}.
+$$
+Matching: $1+x=3$ da $x=2$; $1+2x=5$ da $x=2$; $2+x=4$ da $x=2$; $2+2x=6$ da $x=2$. The four equations are consistent and give the same value, then $x=2$. If any of them had given a different value, the answer would have been that there is no such thing $x$.
+:::

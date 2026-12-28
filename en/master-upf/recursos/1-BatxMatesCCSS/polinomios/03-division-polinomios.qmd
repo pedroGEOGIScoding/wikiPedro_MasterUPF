@@ -1,0 +1,331 @@
+---
+title: "Topic 2.3 Polynomials Division"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Polynomials and algebraic fractions"
+filename: 03-division-polinomios
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Algorithm of the division of polynomials, condition of degree of remainder, identity D = d·c + r, existence and uniqueness of quotient and remainder, exact division and divisibility, fractional coefficients, division between a monomial and check results, with manipulable applets."
+categories: [Polynomials, 1 Batx, CCSS Mathematics, Division, Divisibility, Algorithm]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The analogy with the whole division
+
+Before dividing polynomials it is convenient to remember precisely what is done when dividing whole numbers, because the procedure is literally the same with another alphabet.
+
+When you divide $673$ between $12$ you get quotient $56$ and remainder $1$, and you write
+$$
+673 = 12 \cdot 56 + 1 .
+$$
+
+Two conditions characterize this result:
+
+1. It is the **identity** $D = d\cdot c + r$, where $D$ it is the dividend $d$ the divider, $c$ the quotient and $r$ the rest.
+2. The rest is **minor** let the divider: $0 \leq r < d$.
+
+The second condition is not an ornament. Without it, identity can be fulfilled in infinite ways: it is also true that $672 = 12\cdot 48 + 96$, and yet $48$ is not the quotient of dividing $672$ by $12$, because $96$ is greater than $12$ and still “fits” more times the divisor. It is the condition over the rest that makes the quotient and the rest **single**.
+
+In polynomials exactly the same thing happens, with a single translation: where in $\mathbb{Z}$ the ** size** of the numbers is compared, in $\mathbb{R}[x]$ the ** degree** of the polynomials is compared.
+
+## The Division Theorem
+
+::: {.callout-note}
+## Theorem of the Euclidean division of polynomials
+
+Dice two polynomials $D(x)$ and $d(x)$ with $d(x)$ no, they exist **two Singles** polynomials $c(x)$ and $r(x)$ such that
+$$
+D(x) = d(x)\cdot c(x) + r(x),
+$$
+where $r(x)$ is the null polynomial or $\text{grade}\bigl(r\bigr) < \text{grade}\bigl(d\bigr)$.
+
+They are called **ratio** and **rest** the Division of $D$ between $d$.
+:::
+
+The **stock** it is guaranteed by the algorithm itself that you will see below: it is a procedure that always ends, because at each step the degree of the partial dividend decreases by at least one unit, and a decreasing succession of natural numbers cannot be prolonged indefinitely.
+
+::: {.callout-important}
+## Demonstration of uniqueness
+
+Suppose there were two valid pairs:
+$$
+D = d\cdot c_1 + r_1 = d\cdot c_2 + r_2 .
+$$
+Subtracting, $d\cdot\bigl(c_1 - c_2\bigr) = r_2 - r_1$.
+
+If $c_1 \neq c_2$, the left limb has degree $\text{grade}(d) + \text{grade}\bigl(c_1 - c_2\bigr) \geq \text{grade}(d)$. But the right member is a subtraction of two polynomials of degree less than $\text{grade}(d)$, so its degree is also less than $\text{grade}(d)$. Contradiction.
+
+Thus $c_1 = c_2$, and substituting, $r_1 = r_2$. $\blacksquare$
+:::
+
+From the identity is also deduced a very useful ratio of degrees as fast control: when the division can be performed,
+$$
+\text{grade}(c) = \text{grade}(D) - \text{grade}(d).
+$$
+
+## Algorithm of Division
+
+The procedure is arranged in the usual box and repeats three steps.
+
+::: {.callout-note}
+## Algorithm steps
+
+1. **Divide** the highest-degree term of the dividend (or partial dividend) between the highest-degree term of the divisor. The monomial obtained is the next term of the quotient.
+2. **Multiply** that monomial by **all** the divisor and **subtract** the result of the partial dividend.
+3. **Repeat** with the new partial dividend as long as its degree is greater than or equal to that of the divisor. When it is smaller, that polynomial is the rest.
+:::
+
+Before you start, order the two polynomials from highest to lowest degree and leave gaps in the missing degrees: it is the way not to displace the columns.
+
+**Example 1.** Divide $D(x) = x^3 + 4x^2 - 2x + 1$ by $d(x) = x + 5$.
+
+- $x^3 : x = x^2$. Multiply: $x^2(x+5) = x^3 + 5x^2$, and subtract: remains $-x^2 - 2x + 1$.
+- $-x^2 : x = -x$. Multiply: $-x(x+5) = -x^2 - 5x$, and subtract: remains $3x + 1$.
+- $3x : x = 3$. Multiply: $3(x+5) = 3x + 15$, and subtract: remains $-14$.
+
+The degree of $-14$ is $0$, less than the degree $1$ of the divisor: it is finished.
+$$
+c(x) = x^2 - x + 3, \qquad r(x) = -14 .
+$$
+
+Verification with identity:
+$$
+(x+5)\bigl(x^2 - x + 3\bigr) + (-14) = x^3 + 4x^2 - 2x + 15 - 14 = x^3 + 4x^2 - 2x + 1 .\ \checkmark
+$$
+
+**Example 2.** Divide $6x^4 + 11x^3 - 9x^2 - 25x + 10$ by $2x^2 + x - 3$.
+
+By following the same steps, you get
+$$
+c(x) = 3x^2 + 4x - 2, \qquad r(x) = -11x + 4 .
+$$
+
+Notice that the remainder has degree $1$, less than degree $2$ of the divisor: it is the maximum that can be demanded. And the degree of the quotient is $4 - 2 = 2$, as the ratio of degrees announced.
+
+::: {.callout-warning}
+## The two faults that ruin a long division
+
+1. **Do not leave a gap** for the missing grades. When dividing $x^4 - 1$ you have to work with $x^4 + 0x^3 + 0x^2 + 0x - 1$; otherwise, the columns move and everything goes wrong.
+2. **Do not change the signs when subtracting.** At each stage the complete product is subtracted, so all its terms change sign. Many write directly the product with the changed signs and then add, precisely to not forget it.
+:::
+
+### Applet · Long step by step division {.unnumbered}
+
+Enter the dividend and the divisor and follow the division in the usual box, with the explanation of what happens at each stage.
+
+::: {#panel-divisionLargaPaso .applet-panel data-applet-pol="divisionLargaPaso"}
+:::
+
+Check at each stage that the partial dividend grade has gone down, and that the process stops exactly when that grade is lower than the divisor. Also look at the stage count: it matches the quotient grade plus one.
+
+## Accurate division and divisibility
+
+::: {.callout-note}
+## Exact division
+
+The division of $D(x)$ into $d(x)$ is **exact** when the remainder is the null polynomial. In that case
+$$
+D(x) = d(x)\cdot c(x),
+$$
+and it is said that $d(x)$ is a **divider ** of $D(x)$, which $D(x)$ is **multiple** of $d(x)$, or that $d(x)$ **divides** to $D(x)$.
+:::
+
+This is the gateway to factoring: factoring a polynomial is writing it as a product of lower-grade polynomials, i.e. finding its divisors.
+
+**Example 3.**$x^2 - 9 = (x+3)(x-3)$, then $x + 3$ divides to $x^2 - 9$ and the quotient is $x - 3$. The division is exact.
+
+::: {.callout-important}
+## Not every polynomial can be broken down
+
+The polynomial $x^2 + 1$ is not divisible by any real polynomial of degree $1$.
+
+**Proof.** If it were, there would be a decomposition $x^2 + 1 = (ax + b)(cx + e)$ with $a \neq 0$ and $c \neq 0$. It would then $x = -\dfrac{b}{a}$ annul the second member and therefore also the first. But $x^2 + 1 \geq 1 > 0$ for every real number $x$, so no real nullifies it. Contradiction. $\blacksquare$
+
+Polynomials that cannot be decomposed into factors of lesser degree are called **irreducible**, and they do in $\mathbb{R}[x]$ the same role as prime numbers in $\mathbb{Z}$: they are the basic pieces of all factorization.
+:::
+
+::: {.callout-caution}
+## When it makes sense to divide
+
+The divisor cannot be the null polynomial, just as it cannot be divided by $0$. And for the division to produce a non-zero quotient it is necessary that $\text{grade}(D) \geq \text{grade}(d)$. Otherwise the algorithm cannot even start, because there is nothing to divide between the main term of the divisor.
+:::
+
+## What happens if the divisor has a higher degree
+
+When $\text{grade}(d) > \text{grade}(D)$ the algorithm stops before starting, and the theorem continues to be fulfilled in the simplest way possible:
+$$
+c(x) = 0, \qquad r(x) = D(x),
+$$
+because $D(x) = d(x)\cdot 0 + D(x)$ and the degree of $D$ it is less than that of $d$.
+
+This is exactly what happens when you divide $3$ between $7$ in the integers: quotient $0$ and remainder $3$.
+
+**Example 4.** When dividing $x + 2$ by $x^3 - 1$, the quotient is $0$ and the rest is $x + 2$.
+
+::: {.callout-tip}
+## Reasoning by reduction to absurdity
+
+You might wonder if in any case the quotient could have positive degree even being the divisor of greater degree than the dividend. No: if $c \neq 0$, the product $d\cdot c$ would have grade $\text{grade}(d) + \text{grade}(c) > \text{grade}(D)$, and when adding a remainder of grade even less than $\text{grade}(d)$ there would be no way for the main term to be canceled. The degree of the second member would be greater than that of the first, which is impossible.
+:::
+
+## Divided by a monomial
+
+When the divisor is a single monomial, the algorithm is greatly simplified: it suffices to divide each term of the dividend by it.
+
+$$
+\dfrac{a x^{n}}{b x^{m}} = \dfrac{a}{b}\, x^{\,n-m} \qquad (n \geq m).
+$$
+
+Terms whose degree is less than that of the monomial cannot be divided into $\mathbb{R}[x]$ and form the remainder.
+
+**Example 5.** Divide $8x^4 - 2x^3 - 2x^2 - x + 4$ by $4x$.
+
+$$
+\dfrac{8x^4}{4x} = 2x^3, \quad
+\dfrac{-2x^3}{4x} = -\dfrac{1}{2}x^2, \quad
+\dfrac{-2x^2}{4x} = -\dfrac{1}{2}x, \quad
+\dfrac{-x}{4x} = -\dfrac{1}{4} .
+$$
+
+The constant term $4$ has degree $0$, less than the degree $1$ of the divisor: it remains as remainder.
+$$
+c(x) = 2x^3 - \dfrac{1}{2}x^2 - \dfrac{1}{2}x - \dfrac{1}{4}, \qquad r(x) = 4 .
+$$
+
+Identity: $4x\left(2x^3 - \dfrac{1}{2}x^2 - \dfrac{1}{2}x - \dfrac{1}{4}\right) + 4 = 8x^4 - 2x^3 - 2x^2 - x + 4$. $\checkmark$
+
+::: {.callout-warning}
+## Dividing between a monomial is not “scratch.”
+
+$\dfrac{6x^2 + 3x}{3x}$ okay $2x + 1$, no $2x$. Each term of the numerator must be divided, including the last. And, on the contrary, $\dfrac{6x^2 + 3}{3x + 1}$ it cannot be simplified term by term: that only works when the **divider ** is a single monomial, because the distributive property acts on the dividend, not on the divisor.
+:::
+
+### Applet · Divide by a monomial, term {.unnumbered}
+
+It introduces the dividend and the divisor monomial by its coefficient and its degree, and observes which terms pass to the quotient and which remain in the rest.
+
+::: {#panel-divisionMonomio .applet-panel data-applet-pol="divisionMonomio"}
+:::
+
+Find a degree divisor $0$ (a constant) and check that then the remainder is always null: divide by a number never leaves any remainder in $\mathbb{R}[x]$. Then increase the degree of the monomial and watch the rest grow.
+
+## Fractional coefficients
+
+Nothing forces the coefficients to be integers. Although the dividend and the divisor are, the quotient can have fractions, because in the first step of the algorithm one coefficient is divided by another.
+
+**Example 6.** Divide $x^6 + 3x^4 + 3x - 8$ by $2x^4 + 1$.
+
+- $x^6 : 2x^4 = \dfrac{1}{2}x^2$. Multiply: $\dfrac{1}{2}x^2\bigl(2x^4+1\bigr) = x^6 + \dfrac{1}{2}x^2$, and subtract: remains $3x^4 - \dfrac{1}{2}x^2 + 3x - 8$.
+- $3x^4 : 2x^4 = \dfrac{3}{2}$. Multiply: $\dfrac{3}{2}\bigl(2x^4+1\bigr) = 3x^4 + \dfrac{3}{2}$, and subtract: remains $-\dfrac{1}{2}x^2 + 3x - \dfrac{19}{2}$.
+
+The degree of the remainder is $2$, less than the degree $4$ of the divisor. Therefore
+$$
+c(x) = \dfrac{1}{2}x^2 + \dfrac{3}{2}, \qquad r(x) = -\dfrac{1}{2}x^2 + 3x - \dfrac{19}{2} .
+$$
+
+::: {.callout-tip}
+## Work with fractions, not decimals
+
+Writing $0{,}5$ instead of $\dfrac{1}{2}$ works in this case, but as soon as a $\dfrac{1}{3}$ appears the decimals are no longer accurate and you drag a rounding error to the end. With fractions the result is always accurate, and the identity check comes out clean.
+:::
+
+## The Check
+
+Every division must be checked. It is not a procedure: it is the quality control that detects any sign or column error.
+
+::: {.callout-note}
+## Double check
+
+1. **Identity**: multiply $d(x)\cdot c(x)$, add it $r(x)$ and make sure you get exactly $D(x)$.
+2. **Grade**: check that $r(x)$ is zero or that its degree is less than that of $d(x)$.
+
+Both conditions are necessary. If the first fails, there is a miscalculation; if the second fails, the division is incomplete and can still be further divided.
+:::
+
+There is also a quick verification shortcut: as identity is an equality of polynomials, it holds for **every** value of $x$. Just choose a comfortable number and check the numerical values.
+
+**Example 7.** In the division of example 2, with $x = 2$:
+$$
+D(2) = 108, \qquad d(2) = 7, \qquad c(2) = 18, \qquad r(2) = -18,
+$$
+and indeed $7\cdot 18 + (-18) = 126 - 18 = 108$. $\checkmark$
+
+::: {.callout-caution}
+## A numerical check is not a demonstration
+
+That equality is fulfilled in $x = 2$ does not guarantee that the division is correct: two distinct polynomials can coincide at one point. It is a fast and very effective filter to ** detect** errors, but to ** confirm** the result must be made the complete product. Also avoid the value $x = 1$: when summing all coefficients, two compensated sign errors go unnoticed.
+:::
+
+### Applet · Division Identity Checker {.unnumbered}
+
+Write the dividend, the divisor and your proposition of quotient and remainder, and check both conditions of the theorem at once.
+
+::: {#panel-pruebaDivision .applet-panel data-applet-pol="pruebaDivision"}
+:::
+
+Purposely enter a correct quotient with too high a remainder grade and observe which condition fails. It is the same case as $672 = 12\cdot 48 + 96$: identity holds, but the result is not division.
+
+## Applications
+
+- **Factoring.** If you know a divisor of a polynomial, dividing by it gives you the other factor and reduces the degree of the problem. Chaining divisions leads to complete decomposition.
+- **Simplify algebraic fractions.** A fraction $\dfrac{P(x)}{Q(x)}$ is only simplified by cancelling **common factors**, and to find them you have to divide. It is the basis of the greatest common divisor of polynomials.
+- **Separate the whole part.** Of identity $D = d\cdot c + r$ is obtained, dividing everything between $d$,
+$$
+\dfrac{D(x)}{d(x)} = c(x) + \dfrac{r(x)}{d(x)} .
+$$
+This expresses an improper algebraic fraction as a polynomial plus an eigenfraction, just like $\dfrac{673}{12} = 56 + \dfrac{1}{12}$. It is essential when studying asymptotes of rational functions and when integrating.
+- **Solve equations.** Lowering the degree of a polynomial equation by dividing by a known factor is the standard technique when the degree exceeds $2$.
+- **Interpret models.** If a total cost $C(x)$ is a polynomial and $x$ the number of units, the quotient $\dfrac{C(x)}{x}$ is the average cost per unit, and its integer part indicates long-term behavior.
+
+## Curiosities and critical thinking
+
+- The division algorithm is the basis of Euclid's** algorithm**, which calculates the greatest common divisor by chaining divisions and keeping the remainders. Described around the year 300 a. C. for integers, works unchanged for polynomials, and remains one of the most widely used procedures in computing.
+- When the divisor is of the form $x - a$ there is a shortcut, the **Ruffini rule**, discovered by the Italian mathematician Paolo Ruffini in the early 19th century. It is not a different method: it is the same long division written only with the coefficients.
+- Ruffini tried to show that equations of degree five cannot be solved by radicals. His test had gaps; he completed it **Abel** in 1824, and **Galois** shortly after explained the deep reason for the phenomenon. That mathematical objects exist without a formula is not a failure: it is a result.
+- A calculator that divides polynomials always works with exact rational coefficients, not decimals, precisely to prevent roundings from making residues appear that should be null. If in a calculus you get a minuscule but not zero residue, suspect arithmetic before the theorem.
+- The condition “degree of the remainder less than degree of the divisor” is what makes $\mathbb{R}[x]$ a Euclidean domain, the abstract property that guarantees that there is single factorization. It is the same property that causes every integer to be broken down into primes in a single way.
+
+::: {.callout-tip}
+## Training tool
+
+To practice with auto-correct, graded clues, step-by-step resolution, exam mode y review failures, use the [factorization trainer, m.c.d. and m.c.m.](../../factorizacion_mcd_mcm.html) and the [Algebraic Fractions Trainer](../../entrenador_fracciones_algebraicas.html).
+:::
+
+## Frequent errors
+
+1. Do not order the dividend or divisor before you start, or leave no room for missing grades.
+2. When subtracting the product from each stage, change the sign only from the first term instead of all.
+3. Multiply the quotient monomial only by the first term of the divisor, rather than by the entire divisor.
+4. Stop the division early, leaving a remainder with degree greater than or equal to that of the divider.
+5. Continue to divide when the rest is already less than the divisor, and invent terms with negative exponents.
+6. Confuse the quotient with the rest when writing the final result, or give just one of the two.
+7. Believe that the rest is always a number. It is only so when the divisor has degree $1$; with a degree divisor $3$, the rest can have degree $2$.
+8. Say that the remainder has degree $0$ when it is the null polynomial. The null polynomial has no degree.
+9. Reject a quotient with fractional coefficients. It is perfectly correct: $\mathbb{R}[x]$ it supports any real coefficient.
+10. When dividing by a monomial, forget to divide the last term of the dividend, or “cross out” terms in the divisor when it has more than one term.
+11. Agree on a division just because numerical checking works at one point, especially if that point is $x = 1$.
+
+## What you should know how to do
+
+- Explain the analogy between the whole division of numbers and that of polynomials, and what role the condition plays over the rest.
+- State the polynomial division theorem accurately, including the null-remain case.
+- Justify the uniqueness of the quotient and the rest by reasoning with degrees.
+- Apply the division algorithm in an orderly manner, leaving gaps for the missing degrees.
+- Determine in advance the quotient degree and the maximum degree of the remainder from the dividend and divisor degrees.
+- Recognize when a division is accurate and express divisibility in the different equivalent languages: divisor, multiple, factor.
+- Justify why $x^2 + 1$ is not divisible by any real polynomial of degree $1$.
+- Solve the case where the divisor has a greater degree than the dividend, and explain why the quotient is zero.
+- Divide a polynomial by a term-to-term monomial, correctly identifying the rest.
+- Handle divisions with fractional coefficients without resorting to approximate decimals.
+- Check any division by verifying the identity $D = d\cdot c + r$ and grade condition of the rest.
+- Use the division to separate the whole part of an algebraic fraction and explain what it is for.

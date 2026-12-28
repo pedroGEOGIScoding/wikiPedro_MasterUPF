@@ -1,0 +1,536 @@
+---
+title: "Theme 4.10 Bayes against intuition and closure of the theme"
+subtitle: "Statistics · 2nd Baccalaureate   Probability part 2"
+filename: 10-2-bayes-monty-hall-y-cierre
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The three-door contest solved with Bayes, the quantified prosecutor fallacy, the forgetting of the base rate, Bayes’ version as an update of beliefs in the form of an advantage, a block of resolved activities and the closing of the topic with the complete conceptual map and the table of quick reference formulas."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You already have the Bayes formula and you know how to build your four-column table. What’s left is the most interesting thing about it: checking that formula wins every argument against intuition, even when intuition screams very loudly.
+
+The three cases in this file  the three-door contest, the prosecutor’s fallacy, and forgetting the base rate  have one thing in common: Almost everyone gets it wrong the first time, and the mistake isn’t corrected by reasoning faster, but by writing the chart.
+
+## We close the circle: the three-door contest
+
+At the beginning of the theme we posed the challenge: contests in a program, there is a prize behind one of three doors, you choose the number 1, the presenter opens the number 3 and is empty, and offers to change to the number 2. Are you changing?
+
+Now we have the tools to respond rigorously.
+
+::: {.callout-warning}
+## The exact rules of the contest (no problem without them)
+
+Before calculating the behavior of the presenter must be fixed, because the answer depends on him:
+
+1. The prize is placed randomly, with probability $\tfrac13$ behind each door.
+2. The presenter **knows** where the prize is.
+3. The presenter **never** open the door you have chosen.
+4. The presenter **never** open the door to the prize.
+5. If you have two possible doors to open, choose between them at random $50\ \%$.
+
+If you change any of these rules, change the result. It is the same lesson from Fermat and Roberval’s paradox in section 4.5: ** defines the experiment before counting**.
+:::
+
+**Step 1: Events.**$C_i =$ The prize is behind the door $i$, with $P(C_i) = \tfrac13$ a priori. Be $B = $ “the presenter opens door 3”.
+
+**Step 2: Likelihoods.** Here is all the subtlety, and it is convenient to reason it slowly, door by door:
+
+$$
+P(B \mid C_1) = \frac{1}{2} \quad \text{(prize in 1: you can open the 2 or the 3, and choose randomly)}
+$$
+
+$$
+P(B \mid C_2) = 1 \quad \text{(2nd prize: you are obliged to open the 3)}
+$$
+
+$$
+P(B \mid C_3) = 0 \quad \text{(never opens the door to the prize)}
+$$
+
+**Step 3: Total probability.**
+
+$$
+P(B) = \frac{1}{3}\cdot\frac{1}{2} + \frac{1}{3}\cdot 1 + \frac{1}{3}\cdot 0 = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}
+$$
+
+**Step 4: Bayes.**
+
+$$
+P(C_1 \mid B) = \frac{\frac{1}{3}\cdot\frac{1}{2}}{\frac{1}{2}} = \frac{1/6}{1/2} = \frac{1}{3}, \qquad P(C_2 \mid B) = \frac{\frac{1}{3}\cdot 1}{\frac{1}{2}} = \frac{1/3}{1/2} = \frac{2}{3}
+$$
+
+And, evidently, $P(C_3 \mid B) = 0$: you just saw that that door is empty.
+
+**Step 5: Check and decision.**$\tfrac13 + \tfrac23 + 0 = 1$$\checkmark$
+
+::: {.callout-important}
+## It is advisable to change the door
+
+Staying you want with probability $\tfrac13$; changing, with $\tfrac23$. **Change doubles your chances.**
+:::
+
+**The intuitive explanation** that usually unlocks those who do not accept it: your initial door had $\tfrac13$ and that probability ** does not change**, because the presenter has not given you any information about it (open what he opened, he would open an empty door different from yours). The remaining $\tfrac23$ were divided between gates 2 and 3; discarding gate 3, ** all concentrate on gate 2**.
+
+Said in the language of the table: door 2 had the same a priori as yours, but a plausibility **double** ($1$ in front of $\tfrac12$), because the presenter was obliged to open the 3 and had no choice. That obligation is the information you have unintentionally given.
+
+::: {.callout-tip}
+## The 100 Doors Version
+
+If the argument still doesn’t convince you, make the problem bigger. There are $100$ doors, you choose the number 1 (likelihood $\tfrac{1}{100}$) and the presenter, who knows where the prize is, opens $98$ empty doors and leaves only yours and the number 57.
+
+Do you really think your blind choice among a hundred doors has the same chance as the only survivor of a directed screen? Your door is still worth it $\tfrac{1}{100}$; the other is worth $\tfrac{99}{100}$.
+
+Enlarge the problem is a general technique of critical thinking: if a reasoning is correct, it must remain correct when taking the data to the extreme.
+:::
+
+::: {.callout-caution}
+## And if the presenter didn't know where the prize is
+
+Suppose you open a random door between the two that you have not chosen, and it turns out to be empty by luck. So $P(B \mid C_2) = \tfrac12$ just like $P(B \mid C_1)$, and
+
+$$
+P(B) = \frac13\cdot\frac12 + \frac13\cdot\frac12 + \frac13\cdot\frac12 = \frac12,
+$$
+
+but now all three paths include the case where you open the door to the prize. If the open door is empty, the remaining two doors are left empty **ties** a $\tfrac12$ and it doesn’t matter to change.
+
+Compare the two versions: the observed data are identical (you have seen an empty door), and yet the answer changes. What you report is not just **what you see**, sino **the mechanism that produced it**. This is probably the most profound idea of the whole subject.
+:::
+
+### Applet · The three-door contest {.unnumbered}
+
+It simulates thousands of games with the two strategies (stay and change) and compares relative frequencies with theoretical values $\tfrac13$ and $\tfrac23$.
+
+::: {#panel-monty-hall .applet-panel data-applet-est4="montyHall"}
+:::
+
+Look at something that closes the subject completely: here coexist the **two** definitions of probability you have studied. The frequency (simulate and count, section 4.1) and the calculated with Bayes (section 4.10) give the same number. The law of large numbers and Bayes' theorem are two paths to the same truth.
+
+## Critical thinking: Bayes versus intuition
+
+The two sections that follow are not curiosities: they are the reason why this issue is part of the education of any citizen. A Bayes mistake made in a courthouse or hospital has real consequences.
+
+### The Prosecutor's Fallacy Resolved
+
+In section 4.8 we leave this question open when studying the asymmetry of conditioning. We can now **quantify it**.
+
+Suppose that a DNA test matches the defendant, and that the probability of a match in an innocent person is 1 in a million. The prosecution concludes: “the probability that he is innocent is 1 in a million.”
+
+::: {.callout-warning}
+## Where is the illegitimate jump?
+
+The fact that you have is
+
+$$
+P(\text{matching} \mid \text{innocent}) = 10^{-6}
+$$
+
+and what the prosecution says is
+
+$$
+P(\text{innocent} \mid \text{matching}) = 10^{-6}
+$$
+
+They are two different numbers: the bar has been inverted without permission. This is exactly the error that in section 4.8 we call **the prosecutor’s fallacy**, and Bayes tells us how far away it is from reality.
+:::
+
+Let’s say the search was done on a database of one million people, of which only one is guilty:
+
+| Group | A priori | The likelihood of coincidence | Output |
+|---|---|---|---|
+| Guilty | $10^{-6}$ | 1 | $1 \cdot 10^{-6}$ |
+| Not guilty | $\approx 1$ | $10^{-6}$ | $\approx 1 \cdot 10^{-6}$ |
+| Total | 1 | — | $\approx 2 \cdot 10^{-6}$ |
+
+$$
+P(\text{guilty} \mid \text{matching}) \approx \frac{10^{-6}}{2 \cdot 10^{-6}} = 0{,}5
+$$
+
+**Not a $99{,}9999\ \%$, but a $50\ \%$.** That is, with that single test the balance is exactly in the middle: it is as likely that the one indicated is the culprit as that he is one of the innocents who has coincided by chance.
+
+The reason is the same as in the medical test: there are **so many** there are innocent people who, even with a tiny error rate, generate as many false coincidences as there are true ones. In round numbers: a million innocents for a rate of $10^{-6}$ approximately **a** expected false coincidence, just the same as the only true one.
+
+::: {.callout-important}
+## Why It Matters Outside the Classroom
+
+This error has led to real unfair condemnations in several countries, and it is the strongest argument that can be made about why statistics matter. A court that confuses $P(\text{test} \mid \text{innocent})$ with $P(\text{innocent} \mid \text{test})$ does not make a minor technical mistake: it errs by a factor of hundreds of thousands.
+
+See also where the $50\ \%$ comes from: from the **a priori **, that is, that the search was done blindly on a million people. If the accused had been identified before by other independent evidence (he was in the place, had a mobile, there are witnesses), his a priori would no longer be $10^{-6}$ but much higher, and the DNA match would be devastating. The same laboratory data is worth a lot or little according to what is already known about the case.
+:::
+
+Questions for the debate, without closing it:
+
+1. If the database had a hundred thousand people instead of a million, would it raise or lower the probability of guilt? Calculate it.
+2. Does anything change if there is also a witness who places the accused in the place? How does that data get into the table?
+3. Is it the same “not enough evidence” that “is innocent”? Translate the two sentences into probabilities.
+4. Should a jury receive statistical training? Or should experts be required to submit the correct number?
+
+::: {.callout-tip collapse="true"}
+## Reasoned Tracks
+
+**1.** With a hundred thousand people, the a priori of the guilty becomes $10^{-5}$ and the innocent are $\approx 10^5$. Products: $1\cdot10^{-5}$ and $10^5 \cdot 10^{-6} \cdot 10^{-5}$... should be done with counts: expect $0{,}1$ false matches versus $1$ true, then
+
+$$
+P(\text{guilty} \mid \text{matching}) \approx \frac{1}{1{,}1} \approx 0{,}91 .
+$$
+
+The smaller the database, the more informative the match. Searching huge bases weakens every finding.
+
+**2.** The witness multiplies the a priori before applying the DNA test, and so the two clues together are worth much more than the sum of their parts. The technique is in 4.10.6.2.1: the advantages are multiplied.
+
+**3.** It is not the same. “There is not enough evidence” says that the a posteriori does not reach the threshold required; “it is innocent” would affirm that the a posteriori of guilt is almost zero. The presumption of innocence is, in Bayesian language, a rule about **the decision threshold**, not about probability.
+
+**4.** There is no mathematical answer here. You argue, but with numbers on the table.
+:::
+
+### Forgetting the base rate
+
+The psychological error underlying all of the above has a name: ** disregard of a priori probability** or, more graphically, **forgetting the base rate**.
+
+Our intuition is fixated on the flashy (the test is right on the $99\ \%$!) and ignores the boring (only the $1\ \%$ is sick). Bayes forces us to look at both ** at the same time**, and hence his discomfort: he does not allow us to keep the impressive data and forget the context.
+
+::: {.callout-note}
+## The diagnostic test you can do for yourself
+
+Return to the medical test example in section 4.10.3.3 and remember your initial estimate. The majority answer is "a $99\ \%$" or "a $95\ \%$". The right value is the $16{,}7\ \%$.
+
+That distance between what you believe and what is is not corrected with more intuition, but with the table. And the impact of surprise is precisely what makes you not forget.
+:::
+
+The mechanism of the error is always the same, and can be stated in a sentence: ** When one group is much more numerous than the other, its small errors outnumber the successes of the rare group **. It appears on many more sites than it seems:
+
+- **Alarms and controls.** A detector with a $1\ \%$ false alarm set where the dangerous event is extremely rare produces almost only false alarms. And the staff learns to ignore it, which overrides the detector.
+- **Anti-doping and anti-fraud controls.** The same structure: a positive isolated in a clean population is inconclusive, and therefore counter-analysis is required.
+- **Profiles of suspects.** A trait present in the $80\ \%$ of the guilty and in the $5\ \%$ of the general population points, in absolute terms, to far more innocent than guilty.
+- **Press headlines.** “Most of the injured people were wearing their belts” says nothing bad about the belt: it says that almost everyone wears it. The base rate explains the headline.
+
+::: {.callout-caution}
+## How to protect yourself from error in three questions
+
+Every time you get an impressive test, profile, or hint, ask:
+
+1. What is the **base rate**? What proportion of the population actually has the characteristic?
+2. What is the rate of **false positives** applied to the majority group?
+3. How many absolute cases leave each group if I imagine **10,000** individuals?
+
+With the third question, the formula is almost never needed anymore.
+:::
+
+### Applet · The forgetting of the base rate {.unnumbered}
+
+The applet draws the entire population into squares and colors true positives and false positives. Move the prevalence and observe how one group eats the other.
+
+::: {#panel-tasa-base .applet-panel data-applet-est4="tasaBase"}
+:::
+
+It looks for the prevalence to which true positives equal false ones, i.e., the one that makes the answer just the right one $50\ \%$. This test is around $4{,}8\ \%$, and testing it teaches you more than solving ten routine exercises.
+
+#### Enlargement: Bayes as a belief update
+
+There is an alternative way to write the theorem, especially comfortable when there are only **two** causes, which makes transparent what happens. It is obtained by dividing the Bayes formula of one cause by that of the other: the denominators, which are equal, cancel out.
+
+$$
+\frac{P(A_1 \mid B)}{P(A_2 \mid B)} = \frac{P(A_1)}{P(A_2)} \cdot \frac{P(B \mid A_1)}{P(B \mid A_2)}
+$$
+
+In words:
+
+$$
+\text{final Advantage} = \text{the initial advantage} \times \text{factor of evidence}
+$$
+
+The **advantage** (“How many times more likely is one cause than the other.” The **factor of evidence** measures how many times more easily the first cause produces data than the second.
+
+In the medical test:
+
+$$
+\frac{P(\text{sick} \mid +)}{P(\text{healthy} \mid +)} = \frac{0{,}01}{0{,}99} \cdot \frac{0{,}99}{0{,}05} = \frac{1}{99} \cdot 19{,}8 = 0{,}2
+$$
+
+That is, **1 sick for every 5 healthy** among the positive, which is the $\tfrac16$ that we already knew:
+
+$$
+\text{advantage } 1\!:\!5 \ \Longrightarrow \ P = \frac{1}{1+5} = \frac{1}{6} \approx 0{,}1667 \ \checkmark
+$$
+
+::: {.callout-important}
+## What this version makes transparent
+
+Evidence multiplies previous belief by $19{,}8$: it is a test **very** it is almost twenty times more favorable to the hypothesis of disease than to health. But since it was a benefit of $1$ against $99$, neither multiplying by $19{,}8$ suffices to overcome the $50\ \%$.
+
+$$
+\frac{1}{99} \xrightarrow{\ \times 19{,}8\ } \frac{1}{5}
+$$
+
+Here you see the entire conflict in two numbers: the evidence pushes hard, the base rate pulls even harder.
+:::
+
+::: {.callout-tip}
+## Two very useful consequences
+
+**1. Independent evidence is multiplying.** If you make a second independent test equally reliable, the advantage is multiplied again by $19{,}8$:
+
+$$
+\frac{1}{99} \cdot 19{,}8 \cdot 19{,}8 = 3{,}96 \ \Longrightarrow \ P = \frac{3{,}96}{1 + 3{,}96} \approx 0{,}80
+$$
+
+Two consecutive positives lead from $16{,}7\ \%$ to $80\ \%$. That is why in medicine it is always confirmed.
+
+**2. A factor of evidence equal to 1 does not report.** If the data is just as likely under both hypotheses, the advantage does not move and your belief must stay exactly where it was. This is the mathematical criterion of what “irrelevant fact” means, and explains why the open door of the contest does not inform about your initial door but about the other one.
+:::
+
+### Applet · Bayes as a belief update {.unnumbered}
+
+It introduces the initial advantage and the evidence factor and applies successive evidences, one by one, observing how the belief shifts.
+
+::: {#panel-actualiza-creencias .applet-panel data-applet-est4="actualizaCreencias"}
+:::
+
+Check the two important properties: a contrary evidence (factor less than 1) displaces the belief in reverse, and no finite amount of evidence manages to reach exactly $0$ or $1$. Bayes never attains absolute certainty, only approaches; and whoever starts from a belief of $0$ will never actualize it, because $0 \times$ anything remains $0$. That is also a lesson on dogmatism.
+
+## Proposed activities with solution
+
+Try each activity before opening the solution. Always construct the four-column table and check that the a posteriori add up to 1.
+
+**1.** With the data of the exercise of the three machines (production $35\ \%$, $40\ \%$, $25\ \%$; defective $3\ \%$, $2\ \%$, $4\ \%$), if the screw is defective, what is the probability that it is from machine 1?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Products: $0{,}0105$; $0{,}0080$; $0{,}0100$. Total: $0{,}0285$.
+
+$$
+P(M_1 \mid D) = \frac{0{,}0105}{0{,}0285} \approx 0{,}368
+$$
+
+And the others: $P(M_2 \mid D) \approx 0{,}281$ and $P(M_3 \mid D) \approx 0{,}351$. Suman 1 $\checkmark$.
+
+Critical reading: machine 1 is the most likely a posteriori without being the one that produces the most or the worst. It’s the balance between the two that puts her up.
+:::
+
+**2.** In one population, the $30\ \%$ are smokers. They suffer from a certain condition $25\ \%$ smokers and the $7\ \%$ of non-smokers. If a person has the condition, what is the probability that they are a smoker?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Products: $0{,}30\cdot0{,}25 = 0{,}075$ and $0{,}70\cdot0{,}07 = 0{,}049$. Total: $0{,}124$.
+
+$$
+P(\text{smoker} \mid \text{condition}) = \frac{0{,}075}{0{,}124} \approx 0{,}605
+$$
+
+$60{,}5\ \%$, versus $30\ \%$ a priori: the condition doubles the suspicion of smoking.
+
+And notice what ** does not ** say about the result: it does not say that tobacco causes the $60{,}5\ \%$ condition of smokers (that is $25\ \%$, likelihood). He says that, among those affected, six out of ten smoke.
+:::
+
+**3.** Three suppliers supply the $50\ \%$, $30\ \%$ and $20\ \%$ components, with failure rates of $2\ \%$, $3\ \%$ and $5\ \%$. One component fails. Which provider is most likely?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Products: $0{,}010$; $0{,}009$; $0{,}010$. Total: $0{,}029$. Afterward: $0{,}345$; $0{,}310$; $0{,}345$.
+
+**Ematatan** the Provider $A$ (the largest) and the $C$ (the worst). A great example of which volume y quality is compensated: $A$ little fails but supplies a lot, $C$ much fails but supplies little, and the product of the two factors matches.
+
+Question to think about: what would lower more the total failures, reduce the rate of $C$ of the $5\ \%$ to the $3\ \%$ or remove it from $A$ half his quota?
+:::
+
+**4.** One urn has 3 white and 1 black balls; another has 1 white and 3 black balls. A random urn is chosen and a white ball is removed. Which urn is most likely to come from?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Products: $0{,}5 \cdot 0{,}75 = 0{,}375$ and $0{,}5 \cdot 0{,}25 = 0{,}125$. Total: $0{,}5$.
+
+$$
+P(U_1 \mid \text{white}) = \frac{0{,}375}{0{,}5} = 0{,}75, \qquad P(U_2 \mid \text{white}) = \frac{0{,}125}{0{,}5} = 0{,}25
+$$
+
+It is three times more likely to come from the first urn. In the form of advantage: the initial advantage was $1\!:\!1$ and the evidence factor is $\tfrac{0{,}75}{0{,}25} = 3$, then the final advantage is $3\!:\!1$ $\checkmark$. With a priori equals, the final advantage ** is** the evidence factor.
+:::
+
+**5.** An email contains the word “free.” It is known that the $40\ \%$ of the emails are spam, that the $60\ \%$ of the spam contains that word and that only the $3\ \%$ of the legitimate emails contains it. What is the probability that it is spam?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Products: $0{,}40 \cdot 0{,}60 = 0{,}24$ and $0{,}60 \cdot 0{,}03 = 0{,}018$. Total: $0{,}258$.
+
+$$
+P(\text{spam} \mid \text{‘free’}) = \frac{0{,}24}{0{,}258} \approx 0{,}930
+$$
+
+The $93\ \%$. This is the algorithm that your mail manager actually uses, and it’s called ** naive Bayesian classifier **: for each suspicious word it calculates an evidence factor and multiplies them all, exactly as in the enlargement section.
+
+Here the evidence factor of “free” is $\tfrac{0{,}60}{0{,}03} = 20$, and the initial advantage was $\tfrac{0{,}40}{0{,}60} = \tfrac23$. Final advantage: $\tfrac23 \cdot 20 = 13{,}\overline{3}$, i.e. $P = \tfrac{13{,}33}{14{,}33} \approx 0{,}930$ $\checkmark$. It’s called “naive” because it assumes words appear independently, which isn’t true, but it works surprisingly well.
+:::
+
+**6.** (To think.) In the medical test example, what would need to be improved to make a positive more reliable: sensitivity ($99\ \%$) or false positive rate ($5\ \%$)?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+** The false positive rate**, by far.
+
+Increasing sensitivity to $100\ \%$:
+
+$$
+P(\text{sick} \mid +) = \frac{0{,}01 \cdot 1}{0{,}01\cdot 1 + 0{,}99\cdot0{,}05} = \frac{0{,}010}{0{,}0595} \approx 0{,}168
+$$
+
+It goes from $16{,}7\ \%$ to $16{,}8\ \%$: nothing.
+
+Lowering false positives to $1\ \%$:
+
+$$
+P(\text{sick} \mid +) = \frac{0{,}0099}{0{,}0099 + 0{,}99\cdot0{,}01} = \frac{0{,}0099}{0{,}0198} = 0{,}5
+$$
+
+And then there’s $50\ \%$, which is a huge leap.
+
+**The bottleneck is always in the majority group.** Improving the treatment of the rare group hardly moves the result, because its absolute contribution is small by definition. It is the same idea that in engineering is called optimizing the limiting link.
+:::
+
+## Topic Close: the full map of the Probability topic
+
+With Bayes the route is closed. The whole path is worth reconstructing, because **the coherence of the theme is its best argument **: you have not learned ten independent recipes, you have built a single chain in which each link supports the next.
+
+### The concept map in text {.unnumbered}
+
+Read this map from top to bottom and check that you can justify each arrow:
+
+```
+                    EXPERIMENTO ALEATORIO  (4.1)
+                             |
+                             v
+              ESPACIO MUESTRAL E: ¿qué puede pasar?  (4.2)
+                             |
+                             v
+                 SUCESOS: subconjuntos de E  (4.3)
+                             |
+             +---------------+----------------+
+             |                                |
+             v                                v
+   OPERACIONES  (4.4)                EXPERIMENTOS COMPUESTOS  (4.5)
+   union, interseccion,               arboles ponderados,
+   contrario, De Morgan               con y sin devolucion
+             |                                |
+             +---------------+----------------+
+                             |
+                             v
+              ¿QUE NUMERO LE PONGO?  (4.6 y 4.1.1)
+              Laplace si hay simetria
+              frecuencia relativa si no la hay
+                             |
+                             v
+              PROPIEDADES DE LA PROBABILIDAD  (4.7)
+              rango, contrario, regla de la suma
+                             |
+                             v
+              PROBABILIDAD CONDICIONADA  (4.8)
+              reduce el espacio muestral,
+              regla del producto, independencia
+                             |
+             +---------------+----------------+
+             |                                |
+             v                                v
+   PROBABILIDAD TOTAL  (4.9)          TEOREMA DE BAYES  (4.10)
+   causas ---> efecto                 efecto ---> causa
+   media ponderada                    fraccion de caminos
+             |                                |
+             +---------------+----------------+
+                             |
+                             v
+              DECISIONES CON INFORMACION INCOMPLETA
+              medicina, justicia, control de calidad,
+              filtros de spam, concursos de television
+```
+
+The final two branches are not two topics: they are **the same tree read in the two directions**, and the denominator of the one on the right is literally the formula on the left.
+
+### What each section provides {.unnumbered}
+
+| Subparagraph | Contribution | Question that answers |
+|---|---|---|
+| 4.1 | Random experiment and relative frequency | What is chance and how is it measured? |
+| 4.2 | Sample Space | What can happen? |
+| 4.3 | Events and types | How do I group the results? |
+| 4.4 | Operations with events | How do I combine “and”, “or”, “no”? |
+| 4.5 | Compound experiments | What if there are several stages? |
+| 4.6 | Laplace's Rule | How do I put a number? |
+| 4.7 | Properties | What rules do these numbers follow? |
+| 4.8 | Conditioned probability | How does everything change when you receive information? |
+| 4.9 | Total probability | Knowing the causes, what is the probability of the effect? |
+| 4.10 | Bayes' theorem | Knowing the effect, what was the cause? |
+
+### Quick Reference Table of Formulas {.unnumbered}
+
+The first four are to be known** by memory**; the last three are deduced from them plus the tree diagram.
+
+| Idea | Formula | When to use |
+|---|---|---|
+| Laplace's Rule | $P(A) = \dfrac{n(A)}{n(E)}$ | Equibable elementary events |
+| Opposite event | $P(\overline{A}) = 1 - P(A)$ | Problems of “at least” |
+| Rule of Sum | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ | ‘$A$ or $B$, consistent or not |
+| Product rule | $P(A \cap B) = P(A) \cdot P(B \mid A)$ | $A$ and $B$, a path of the tree |
+| Conditioned | $P(B \mid A) = \dfrac{P(A \cap B)}{P(A)}$ | When new information arrives |
+| Independence | $P(A \cap B) = P(A) \cdot P(B)$ | Check if a data report |
+| Total probability | $P(B) = \sum_i P(A_i) \cdot P(B \mid A_i)$ | Effect with several exclusionary causes |
+| Bayes' theorem | $P(A_j \mid B) = \dfrac{P(A_j)P(B \mid A_j)}{\sum_i P(A_i)P(B \mid A_i)}$ | Go back from the effect to the cause |
+
+It is also convenient to have at hand the two laws of De Morgan of section 4.4, which serve to rewrite an uncomfortable event into a comfortable one:
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B}, \qquad \overline{A \cap B} = \overline{A} \cup \overline{B}
+$$
+
+::: {.callout-important}
+## The Four Formulas That Generate Everything
+
+$$
+P(A) = \frac{n(A)}{n(E)}, \qquad P(\overline{A}) = 1 - P(A)
+$$
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B), \qquad P(A \cap B) = P(A) \cdot P(B \mid A)
+$$
+
+Everything else, total probability and Bayes included, follows from these four plus the tree diagram. If on an exam you are left blank, write these four in the margin y reconstruct what you need.
+:::
+
+### Applet · Complete map of the topic {.unnumbered}
+
+Go through the map in sections, review the key formula of each one and solve a mixed review problem in which you have to decide ** which tool touches **.
+
+::: {#panel-mapa-tema .applet-panel data-applet-est4="mapaTema"}
+:::
+
+That last step is the most important and the one that is never practiced: in class exercises the section tells you what formula to use, and in an exam or in real life, no.
+
+## Quick Review
+
+- In the three-door contest it is convenient to **change **: $\tfrac13$ if you stay, $\tfrac23$ if you change. The key is in the plausibility, not in the a priori.
+- The answer depends on the rules of the presenter: if he opened randomly and without knowing where the prize is, it would not matter to change. What he reports is the **mechanism**, not just the data.
+- **Prosecutor’s Fallacy**: Confusing $P(\text{test} \mid \text{innocent})$ with $P(\text{innocent} \mid \text{test})$. In the case of DNA, the difference ranges from $10^{-6}$ to $0{,}5$.
+- **Forgetting the base rate **: look at the reliability of the test and ignore the rarity of the disease. It is cured by translating to “out of every 10,000...”.
+- Bayes in the form of an advantage: final advantage equal to initial advantage by factor of evidence. Independent evidence ** multiplies** its factors.
+- An evidence factor equal to 1 means that the data does not report; an initial belief of 0 can never be updated.
+- In a diagnostic test, the bottleneck is usually the rate of ** false positives** of the majority group, not sensitivity.
+- The whole theme is a chain: sample space, events, operations, trees, Laplace and frequency, properties, conditioned, total probability and Bayes.
+- Four memory formulas (Laplace, contra, sum and product) generate all the others.
+
+And one last idea with which to close the topic: probability does not serve to guess the future, but to ** make reasonable decisions when the information is incomplete**. That’s exactly what a doctor does before a positive, a jury before a test, a factory before a lot and yourself every time you decide if you trust a fact.

@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithm and Neperian Trainer · v6</title>
+<style>
+:root{--navy:#1b2a4a;--blue:#2f6fed;--orange:#ef8354;--green:#2e9e4f;--red:#e0483e;--purple:#6c4fd6;--teal:#0e8f83;--bg:#f4f6fb;--card:#fff;}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+body{margin:0;background:var(--bg);color:var(--navy);}
+header{background:var(--navy);color:#fff;padding:18px;text-align:center;}
+header h1{margin:0;font-size:1.3rem;}
+header p{margin:4px 0 0;font-size:.8rem;opacity:.85;}
+.container{max-width:860px;margin:20px auto;padding:0 16px;}
+.mode-bar{display:flex;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.mode-btn{padding:8px 16px;border:2px solid var(--blue);border-radius:20px;background:#fff;color:var(--blue);cursor:pointer;font-weight:600;font-size:.85rem;}
+.mode-btn.active{background:var(--blue);color:#fff;}
+.mode-btn.repaso{border-color:var(--purple);color:var(--purple);}
+.mode-btn.repaso.active{background:var(--purple);color:#fff;}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;justify-content:center;}
+.tab{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:24px;background:#fff;color:var(--navy);cursor:pointer;font-size:.9rem;font-weight:600;border:2px solid var(--blue);}
+.tab.active{background:var(--blue);color:#fff;}
+.badge{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:12px;}
+.badge-facil{background:#e3f6e8;color:var(--green);}
+.badge-medio{background:#fdeee0;color:var(--orange);}
+.badge-dificil{background:#fbe4e2;color:var(--red);}
+.badge-reto{background:#e6e0fa;color:var(--purple);}
+.tab.active .badge-facil{background:#fff;color:var(--green);}
+.tab.active .badge-medio{background:#fff;color:var(--orange);}
+.tab.active .badge-dificil{background:#fff;color:var(--red);}
+.tab.active .badge-reto{background:#fff;color:var(--purple);}
+.card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:18px;}
+.stats{display:flex;justify-content:space-between;font-size:.82rem;color:#555;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.stats b{color:var(--navy);}
+.exam-progress{display:none;text-align:center;font-weight:700;color:var(--purple);font-size:.9rem;margin-bottom:6px;}
+.question{font-size:1.3rem;text-align:center;margin:22px 0;font-weight:500;color:var(--navy);line-height:1.5;}
+.question b{color:var(--blue);font-weight:700;}
+.answer-row{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+input[type=text]{padding:10px 14px;border:2px solid #ccd6ec;border-radius:8px;font-size:1rem;width:170px;text-align:center;}
+button{padding:9px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.85rem;}
+.btn-check{background:var(--blue);color:#fff;}
+.btn-hint{background:var(--orange);color:#fff;}
+.btn-steps{background:var(--purple);color:#fff;}
+.btn-teoria{background:var(--teal);color:#fff;}
+.btn-next{background:var(--navy);color:#fff;}
+button:disabled{background:#ccc!important;color:#888!important;cursor:not-allowed;}
+.feedback{text-align:center;font-size:.9rem;margin-top:8px;min-height:20px;font-weight:600;}
+.hint-box,.steps-box,.teoria-box{background:#fff6ea;border-left:4px solid var(--orange);padding:12px 14px;border-radius:8px;margin-top:12px;font-size:.85rem;display:none;white-space:pre-line;line-height:1.5;}
+.steps-box{background:#f1ecff;border-left:4px solid var(--purple);}
+.teoria-box{background:#e7f6f4;border-left:4px solid var(--teal);}
+.ref-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px;}
+.ref-table th,.ref-table td{border:1px solid #dde3f0;padding:7px;text-align:left;}
+.ref-table th{background:var(--navy);color:#fff;}
+.section-title{font-size:1rem;color:var(--navy);margin-top:0;border-bottom:2px solid var(--orange);padding-bottom:6px;}
+.error-log table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem;}
+.error-log th,.error-log td{border:1px solid #dde3f0;padding:6px;text-align:center;}
+.error-log th{background:#e4e9f7;}
+.pct-bar{background:#e8ecf5;border-radius:6px;height:8px;overflow:hidden;margin-top:3px;}
+.pct-bar div{height:100%;border-radius:6px;}
+.export-btn{background:var(--green);color:#fff;margin-top:10px;}
+.reset-btn{background:var(--red);color:#fff;margin-top:10px;margin-left:8px;}
+.timer{font-weight:700;color:var(--orange);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:14px;}
+.modal{background:#fff;border-radius:14px;padding:24px 28px;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3);max-height:88vh;overflow-y:auto;}
+.modal.correct{border-top:8px solid var(--green);}
+.modal.incorrect{border-top:8px solid var(--red);}
+.modal-icon{font-size:2.4rem;margin-bottom:8px;}
+.modal-title{font-size:1.15rem;font-weight:700;margin-bottom:6px;}
+.modal.correct .modal-title{color:var(--green);}
+.modal.incorrect .modal-title{color:var(--red);}
+.modal-text{font-size:.9rem;color:#444;margin-bottom:12px;}
+.modal-steps{font-size:.8rem;text-align:left;background:#f1ecff;border-left:4px solid var(--purple);border-radius:8px;padding:10px 12px;margin-bottom:14px;white-space:pre-line;display:none;line-height:1.5;}
+.modal button{background:var(--navy);color:#fff;width:100%;}
+.exam-modal{background:#fff;border-radius:14px;padding:24px 28px;max-width:560px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.3);max-height:88vh;overflow-y:auto;}
+.exam-grade{font-size:2.2rem;font-weight:800;text-align:center;margin:8px 0;}
+.exam-grade.aprobado{color:var(--green);}
+.exam-grade.suspenso{color:var(--red);}
+.exam-modal table{width:100%;border-collapse:collapse;font-size:.78rem;margin:12px 0;}
+.exam-modal th,.exam-modal td{border:1px solid #dde3f0;padding:5px 6px;text-align:center;}
+.exam-modal th{background:#e4e9f7;}
+.exam-modal .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.exam-modal button{color:#fff;}
+footer{text-align:center;font-size:.7rem;color:#888;padding:16px;}
+.mode-btn.imprimir{border-color:var(--teal);color:var(--teal);}
+.mode-btn.imprimir.active,.mode-btn.imprimir:hover{background:var(--teal);color:#fff;}
+.print-modal{background:#fff;border-radius:14px;padding:22px 26px;max-width:460px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,.3);}
+.popt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:.9rem;color:var(--navy);}
+.popt select,.popt input[type=text]{padding:7px 10px;border:1.5px solid #ccd6ec;border-radius:8px;font-size:.9rem;font-family:inherit;min-width:190px;}
+.popt.check{justify-content:flex-start;gap:8px;}
+.popt.check label{font-weight:500;}
+#printWrap{display:none;position:fixed;inset:0;background:#e9edf6;overflow:auto;z-index:200;padding:0 0 60px;}
+#printWrap.show{display:block;}
+.print-toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;font-weight:600;font-size:.9rem;}
+.print-toolbar button{background:var(--green);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;margin-left:8px;font-family:inherit;font-size:.85rem;}
+.print-toolbar button.sec{background:#37507a;}
+.sheet{background:#fff;max-width:820px;margin:22px auto;padding:38px 44px;box-shadow:0 6px 22px rgba(0,0,0,.12);color:#16233d;}
+.sheet h2{font-size:1.25rem;margin:0 0 2px;text-align:center;}
+.sheet .sub{text-align:center;font-size:.82rem;color:#5b6a86;margin-bottom:14px;}
+.sheet .idline{display:flex;gap:18px;font-size:.85rem;border:1px solid #b9c4d8;border-radius:8px;padding:10px 12px;margin-bottom:12px;}
+.sheet .idline span{flex:1;border-bottom:1px solid #8794ad;padding-bottom:2px;}
+.sheet .instr{font-size:.78rem;color:#5b6a86;border-left:3px solid var(--blue);padding:6px 10px;margin-bottom:18px;background:#f6f9ff;}
+.pq{margin-bottom:6px;page-break-inside:avoid;break-inside:avoid;}
+.pq-head{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;line-height:2;}
+.pq-num{font-weight:700;color:var(--blue);min-width:26px;}
+.pq-pts{margin-left:auto;font-size:.72rem;color:#8892a8;white-space:nowrap;}
+.pq-hint{font-size:.75rem;color:#8a6d1f;background:#fff8e6;border-radius:6px;padding:3px 8px;margin:2px 0 0 36px;display:inline-block;}
+.pq-space{border:1px dashed #c3ccdd;border-radius:6px;margin:6px 0 14px 36px;}
+.sol-item{font-size:.86rem;line-height:1.95;padding:7px 0;border-bottom:1px solid #e6ebf5;page-break-inside:avoid;break-inside:avoid;}
+.sol-item .ans{color:#0f766e;font-weight:700;}
+.sol-steps{font-size:.8rem;color:#42506b;background:#f6f9ff;border-radius:6px;padding:6px 10px;margin-top:4px;}
+.page-break{page-break-before:always;break-before:page;}
+@media print{
+  @page{size:A4;margin:14mm 13mm;}
+  body{background:#fff!important;}
+  header,.container,.overlay,footer{display:none!important;}
+  #printWrap{display:block!important;position:static;padding:0;background:#fff;overflow:visible;}
+  .no-print{display:none!important;}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .sheet+.sheet{page-break-before:always;}
+}
+.keys{display:none;gap:8px;justify-content:center;margin-bottom:12px;}
+.keys button{min-width:48px;min-height:44px;font-size:1.15rem;background:#eef2fb;color:var(--navy);border:1.5px solid #ccd6ec;}
+.question small{display:block;font-size:.8rem;color:#667;}
+.errores{margin-top:12px;font-size:.85rem;}
+.errores summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;}
+.hint-box sup,.steps-box sup,.teoria-box sup{line-height:0;}
+@media (pointer:coarse){.keys{display:flex;}}
+@media screen and (max-width:600px){
+  .keys{display:flex;}
+  header{padding:10px;} header h1{font-size:1.05rem;}
+  .container{margin:10px auto;padding:0 10px;}
+  .mode-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .mode-btn{padding:8px 6px;font-size:.78rem;min-height:44px;}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;gap:8px;-webkit-overflow-scrolling:touch;}
+  .tab{flex:0 0 auto;min-height:44px;padding:8px 12px;font-size:.82rem;}
+  .card{padding:14px;}
+  .question{font-size:1.1rem;margin:14px 0;}
+  input[type=text]{width:100%;max-width:280px;font-size:16px;}
+  .answer-row button{min-height:44px;flex:1 1 40%;}
+  .ref-table,.ref-table td,.ref-table th{font-size:.74rem;padding:5px 4px;}
+  .pq-head{flex-wrap:wrap;line-height:1.8;}
+  .pq-head>span:nth-child(2){flex:1;}
+  .pq-pts{order:3;width:100%;text-align:right;line-height:1.2;}
+  .exam-modal{padding:14px;} .exam-modal table{font-size:.7rem;}
+  .print-toolbar{flex-direction:column;gap:6px;padding:8px;}
+  .sheet{margin:10px auto;padding:18px 14px;}
+}
+.grafica{display:block;width:100%;max-width:340px;height:auto;margin:10px auto;background:#fff;border:1px solid #dde3f0;border-radius:8px;}
+.choices{display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto 12px;}
+.choice{display:flex;gap:8px;text-align:left;background:#fff;color:var(--navy);border:2px solid #c9d4ef;border-radius:10px;padding:10px 14px;font-size:.95rem;cursor:pointer;}
+.choice.ok{border-color:var(--green);background:#e3f6e8;} .choice.mal{border-color:var(--red);background:#fbe4e2;}
+.choice:disabled{cursor:default;opacity:1;color:var(--navy);} .choice.ok:disabled{background:#e3f6e8;} .choice.mal:disabled{background:#fbe4e2;}
+.pasos{display:block;text-align:left;width:fit-content;margin:10px auto;background:#f3f5fb;border-radius:8px;padding:8px 14px;font-size:1rem;}
+.exam-modal{max-width:640px;} .exam-modal .grafica{max-width:170px;} .exam-modal td.res{text-align:left;} .exam-modal .res-pasos{white-space:pre-line;margin-top:4px;} .exam-modal .diag{color:var(--red);margin:4px 0;}
+.pq-ops{margin:2px 0 0 36px;font-size:.85rem;line-height:1.7;} .pq .grafica,.sol-item .grafica{max-width:240px;margin:4px 0;}
+.pq-space small{color:#8892a8;padding:4px 8px;display:block;}
+.btn-nosol{background:#eef1fa;color:var(--navy);border:2px solid #c9d4ef;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧮 Logarithm and Neperian Coach</h1>
+  <p>1st Baccalaureate</p>
+</header>
+<div class="container">
+  <div class="mode-bar">
+    <button class="mode-btn active" id="modePractica" onclick="setMode('practica')">📘 Practical Mode</button>
+    <button class="mode-btn" id="modeExamen" onclick="setMode('examen')">📝 Test (10 questions)</button>
+    <button class="mode-btn repaso" id="modeRepaso" onclick="setMode('repaso')">🔁 Review bugs (<span id="failCount">0</span>)</button>
+    <button class="mode-btn imprimir" id="modeImprimir" onclick="openPrintDialog()">🖨️ Printable Exam (PDF)</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="card">
+    <div class="exam-progress" id="examProgress"></div>
+    <div class="stats">
+      <span>Score: <b id="score">0</b> / <b id="total">0</b></span> <span>Streak: <b id="streak">0</b> 🔥 (better: <b id="bestStreak">0</b>)</span> <span>⏱ <span class="timer" id="timerVal">0s</span></span>
+    </div>
+    <div class="question" id="question">Choose a category to start</div>
+    <div class="choices" id="choices"></div>
+    <div class="answer-row" id="inputRow">
+      <input type="text" id="answerInput" inputmode="decimal" autocomplete="off" aria-label="Response" placeholder="Ex: -2, 2/3, 0.5" onkeydown="if(event.key==='Enter'){event.preventDefault();checkAnswer();}">
+      <button type="button" class="btn-nosol" id="noSolBtn" onclick="if(!answered){answerEl.value='sin solución';checkAnswer();}">∅ No solution</button>
+    </div>
+    <div class="keys" aria-label="Symbols">
+      <button type="button" data-k="-">−</button><button type="button" data-k=",">,</button><button type="button" data-k="/">/</button><button type="button" data-k="; ">;</button><button type="button" data-k="del" aria-label="Delete">⌫</button>
+    </div>
+    <div class="answer-row">
+      <button class="btn-check" id="checkBtn" onclick="checkAnswer()">Check</button>
+      <button class="btn-hint" id="hintBtn" onclick="nextHintLevel()">💡 Hint</button>
+      <button class="btn-steps" id="stepsBtn" onclick="toggleSteps()" disabled>📋 Show worked solution</button>
+      <button class="btn-teoria" id="teoriaBtn" onclick="toggleTeoria()">📚 Theory</button>
+      <button class="btn-next" id="nextBtn" onclick="skipQuestion()">Next →</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="hint-box" id="hintBox"></div>
+    <div class="steps-box" id="stepsBox"></div>
+    <div class="teoria-box" id="teoriaBox"></div>
+  </div>
+  <div class="card error-log">
+    <div class="section-title">📊 Performance by category</div>
+    <table id="errorTable">
+      <thead><tr><th>Category</th><th>Correct</th><th>Attempts</th><th>%</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button class="export-btn" onclick="exportCSV()">⬇ Export History (CSV)</button>
+    <button class="reset-btn" onclick="resetState()">🗑 Restart session</button>
+  </div>
+  <div class="card" id="formulario">
+    <div class="section-title">📖 Quick Form</div>
+    <table class="ref-table">
+      <tr><th>Concept</th><th>Formula</th></tr>
+      <tr><td>Definition</td><td>log<sub>b</sub>(x)=n⇔ b<sup>n</sup>=x</td></tr>
+      <tr><td>It exists if</td><td>b&gt;0, b≠1 and x&gt;0</td></tr>
+      <tr><td>Special cases</td><td>log<sub>b</sub>(b)=1 &nbsp;|&nbsp; log<sub>b</sub>(1)=0</td></tr>
+      <tr><td>Output</td><td>log<sub>b</sub>(x·y)=log<sub>b</sub>(x)+log<sub>b</sub>(y)</td></tr>
+      <tr><td>Quotient</td><td>log<sub>b</sub>(x/y)=log<sub>b</sub>(x)−log<sub>b</sub>(y)</td></tr>
+      <tr><td>Power</td><td>log<sub>b</sub>(x<sup>y</sup>)=y·log<sub>b</sub>(x)</td></tr>
+      <tr><td>Root</td><td>log<sub>b</sub>(<sup>n</sup>√x)=log<sub>b</sub>(x)/n</td></tr>
+      <tr><td>Change of base</td><td>log<sub>b</sub>(a)=log<sub>c</sub>(a)/log<sub>c</sub>(b)</td></tr>
+      <tr><td>Log  ln relationship</td><td>ln(x)=log(x)·ln(10)≈log(x)×2,3026</td></tr>
+      <tr><td>Compound interest</td><td>C=C<sub>0</sub>(1+r)<sup>t</sup></td></tr>
+      <tr><td>Loan fee</td><td>a=C·i/(1−(1+i)<sup>−n</sup>)</td></tr>
+      <tr><td>Conditions</td><td>In product and quotient, x&gt;0 and y&gt;0. In equations, each initial argument must be positive (x can be negative).</td></tr>
+    </table>
+    <details class="errores"><summary>⚠ Mistakes that cost points</summary>
+    <table class="ref-table">
+      <tr><th>That's not true</th><th>The Right Thing</th></tr>
+      <tr><td>log(a+b) = log a + log b</td><td>log a + log b = log(a·b)</td></tr>
+      <tr><td>log a / log b = log a − log b</td><td>log a − log b = log(a/b)</td></tr>
+      <tr><td>(log x)² = 2·log x</td><td>log(x²) = 2·log x, if x&gt;0</td></tr>
+      <tr><td>Any negative solution is discarded</td><td>In log<sub>2</sub>(−x)=7, x=−128 it is valid</td></tr>
+      <tr><td>2·3<sup>x</sup> = 6<sup>x</sup></td><td>The exponent only affects the 3</td></tr>
+    </table></details>
+  </div>
+</div>
+<div class="overlay" id="examOverlay">
+  <div class="exam-modal">
+    <div class="section-title">📝 Outcome of the review</div>
+    <div class="exam-grade" id="examGrade"></div>
+    <div style="text-align:center;font-size:.85rem;color:#555;" id="examMeta"></div>
+    <table>
+      <thead><tr><th>#</th><th>Question</th><th>Your answer</th><th>Right</th><th></th></tr></thead>
+      <tbody id="examTableBody"></tbody>
+    </table>
+    <div class="btn-row">
+      <button style="background:var(--blue)" onclick="startExam()">🔄 Repeat Exam</button>
+      <button style="background:var(--navy)" onclick="exitExam()">📘 Back to practice</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="printOverlay">
+  <div class="print-modal">
+    <div class="section-title">🖨️ Generate printable exam</div>
+    <div class="popt">
+      <label>No. of questions</label>
+      <select id="pCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+    </div>
+    <div class="popt">
+      <label>Space to Operate</label>
+      <select id="pSpace"><option value="70">Small</option><option value="110" selected>Normal</option><option value="165">Broad</option></select>
+    </div>
+    <div class="popt">
+      <label>Models</label>
+      <select id="pModels"><option value="1" selected>Model A only</option><option value="2">Models A and B (different)</option></select>
+    </div>
+    <div class="popt check"><input type="checkbox" id="pSolutions" checked><label for="pSolutions">Include solution sheet</label></div>
+    <div class="popt check"><input type="checkbox" id="pSteps" checked><label for="pSteps">Include step by step resolution</label></div>
+    <div class="popt check"><input type="checkbox" id="pHints"><label for="pHints">Include a hint under each statement</label></div>
+    <div class="popt"><label>Center / Teacher</label><input type="text" id="pTeacher" placeholder="(optional)"></div>
+    <div class="btn-row">
+      <button style="background:var(--blue)" onclick="buildPrintExam()">📄 Generate</button>
+      <button style="background:var(--navy)" onclick="closePrintDialog()">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="printWrap">
+  <div class="print-toolbar no-print">
+    <span>Test Preview</span>
+    <div>
+      <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <button class="sec" onclick="buildPrintExam()">🔄 Other version</button>
+      <button class="sec" onclick="closePrintView()">✕ Close</button>
+    </div>
+  </div>
+  <div id="printSheet"></div>
+</div>
+<footer>Offline tool · No internet connection required · v10</footer>
+
+<script>
+const categories=[
+ {id:'aleatorio',label:'🎲 Random',dif:'medio',difLabel:'Review'},
+ {id:'exacto',label:'Exact logarithms',dif:'facil',difLabel:'Easy'},
+ {id:'propiedades',label:'Properties',dif:'facil',difLabel:'Easy'},
+ {id:'cambioBase',label:'Change of base',dif:'medio',difLabel:'Medium'},
+ {id:'neperiano',label:'Neperians',dif:'medio',difLabel:'Medium'},
+ {id:'ecuacionesLog',label:'Logarithmic Equations',dif:'dificil',difLabel:'Hard'},
+ {id:'ecuacionesExp',label:'Exponential Equations',dif:'dificil',difLabel:'Hard'},
+ {id:'aplicaciones',label:'🌍 Real applications',dif:'reto',difLabel:'Challenge'},
+ {id:'sistemas',label:'Logarithmic systems',dif:'dificil',difLabel:'Hard'},
+ {id:'graficas',label:'📈 Charts and Domain',dif:'medio',difLabel:'Medium'},
+ {id:'letras',label:'Expressions with letters',dif:'medio',difLabel:'Medium'},
+ {id:'finanzas',label:'💶 Finance',dif:'reto',difLabel:'Challenge'},
+ {id:'razonar',label:'🧠 Reasoning',dif:'reto',difLabel:'Challenge'}
+];
+const realCategories=categories.filter(c=>c.id!=='aleatorio');
+const catLabel={}; realCategories.forEach(c=>catLabel[c.id]=c.label);
+
+let currentCat='aleatorio', current=null, score=0, total=0, streak=0, bestStreak=0, hintLevel=0, answered=false, mode='practica';
+let actualCat=null;
+let intento=0;
+let timerSec=0, timerInterval=null;
+let stats={}; realCategories.forEach(c=>stats[c.id]={correct:0,attempts:0});
+let history=[];
+let failedQueue=[];
+let exam=null; // {questions:[], idx, correct, results:[], time}
+
+const TEORIA={
+ exacto:`📚 The logarithm is the inverse operation of power:
+log_b(x) = n  ⇔  bⁿ = x
+"To what exponent must base b be raised to get x?"
+
+✔ CONDITIONS OF EXISTENCE: b > 0, b ≠ 1 and x > 0.
+The result n can be any real number (also negative or zero).
+
+Example: log₂(32) = 5 because 2⁵ = 32.
+
+Cases to memorize:    log_b(b) = 1  (because b¹ = b)
+• log_b(1) = 0  (because b⁰ = 1)
+• log_b(1/x) = −log_b(x)
+• log_b(√x) = log_b(x)/2 (with x > 0)
+`,
+ propiedades:`📚 LOGARITMOS PROPERTIES Valid if b > 0, b ≠ 1 and EVERY argument is positive (x > 0, y > 0).
+If the base is not written: log = log_10 Product: log(x·y) = log(x) + log(y) 2) Quotient: log(x/y) = log(x) − log(y) 3) Power: log(xʸ) = y·log(x) 4) Root: log(ⁿ√x) = log(x)/n These properties transform products into sums and powers into multiplications: that is why logarithms were invented to simplify calculations.
+
+Example: log(72) = log(8·9) = log(2³) + log(3²) = 3·log(2) + 2·log(3).`,
+ cambioBase:`📚 Conditions: a > 0, b > 0 and b ≠ 1 (the new basis c, also positive and distinct from 1).
+The calculator has only log (base 10) and ln (base e). For any other base: log_b(a) = log(a) / log(b) = ln(a) / ln(b) Example: log₃(7) = log(7)/log(3) = 0,8451/0.4771 ≈ 1.77.
+
+Trick to check: 3¹·⁷⁷ should give ≈ 7.`,
+ neperiano:`📚 Neperian logarithm (ln) is the base logarithm e ≈ 2.71828 (Euler number).
+There is only ln(x) if x > 0.
+It appears in continuous growth: populations, continuous interest, radioactive decay.
+
+Key properties:    ln(e) = 1, ln(1) = 0    ln(eⁿ) = n (ln and eˣ are inverse functions)    Complies with the same properties as log.
+
+Relationship with log: ln(x) = log(x) · ln(10) ≈ log(x) × 2,3026 log(x) = ln(x) / 2.3026`,
+ ecuacionesLog:`📚 1) Write the conditions: EVERY initial argument must be positive. 2) Put the logarithms together (add → product, subtract → quotient). 3) Apply the definition, log_b(A) = n ⇔ A = bⁿ, or equal arguments if there is a logarithm of the same base on each side. 4) Solve and check each solution under the conditions in step 1.
+
+Example: log(x) + log(x − 48) = 2. Condition: x > 48 x(x − 48) = 100 → x = 50 or x = −2. Only x = 50 complies x > 48.
+
+A negative solution may be valid:log_2(−x) = 7→ −x = 128→x = −128 (argument −x = 128 is positive).
+And there may be two: log(x) + log(11 − x) = log(24) → x = 3 and x = 8.
+There may also be none: log(9 − x) = log(x − 13) demands x < 9 and x > 13 at the same time.`,
+ ecuacionesExp:`📚 Exponential equations with a > 0 and a ≠ 1, aˣ is always positive: aˣ = c only has a solution if c > 0.
+
+Case 1   Bases can be matched: 2ˣ = 256 → 2ˣ = 2⁸ → x = 8.
+Case 2   Cannot: Take logarithms on both sides.3ˣ = 7→ x·log(3) = log(7)→x = log(7)/log(3)≈ 1.77.
+
+Case 3   Variable change: 49ˣ − 8·7ˣ + 7 = 0. With t = 7ˣ > 0: t² − 8t + 7 = 0 → t = 1 or t = 7→ x = 0 or x = 1.
+If no value of t is positive, there is no solution.
+
+Remember: the unknown "low" of the exponent thanks to the property of power: log(3ˣ) = x·log(3).`,
+ aplicaciones:`📚 Check that the argument is positive and that the result makes sense (units and sign).    Chemistry (pH): pH = −log[H⁺. Each unit of pH es ×10 in acidity.    Seismology (Richter): M = log(A/A₀). A magnitude 6 earthquake has an amplitude 10 times greater than a 5.    Sound (decibels): dB = 10·log(I/I₀).
+   Economy (composite interest): C = C₀·(1+r)ᵗ → logarithms are used to solve for t: t = log(C/C₀)/log(1+r).
+   Biology: population growth and radioactive decay (half-life).
+
+Logarithms serve to "compress" huge scales and to solve for unknowns that are in the exponent.`,
+ sistemas:`🔗 1) Conditions: each positive argument (here, x > 0 and y > 0). 2) Remove the logarithms: log x + log y = n ⇔ x·y = 10ⁿ. 3) Solve by substitution and discard what does not meet the conditions.
+If only log x and log y appear, you can use u = log x, v = log y.
+A system may have no solution.`,
+ graficas:`📈 LOGISTICAL AND EXPONENTIAL GRAPHICS y = log_b(x − h) + k: domain x > h, vertical asymptote x = h, passes by (h + 1, k).
+If b > 1 is increasing; if 0 < b < 1, decreasing. y = a·rᵗ: a is the initial value and r the factor per unit time (r > 1 grows, 0 < r < 1 decreases).
+The exponential and logarithmic of the same base are inverses: their graphs are symmetric with respect to y = x.`,
+ letras:`🔤 Develop: product → sum, quotient → subtraction, exponent → factor.
+Group: the reverse path. First convert the coefficients into exponents.
+Trick: log 5 = log(10/2) = 1 − log 2.`,
+ finanzas:`💶 FINANCIAL MATHEMATICS Compound interest:C = C₀·(1 + r)ᵗ, with r as long as one.
+Monthly capitalization: C = C₀·(1 + r/12)¹²ᵗ.
+APR (no committees) = (1 + r/12)¹² − 1.
+Constant installment of a loan: a = C·i / (1 − (1 + i)⁻ⁿ), i = tipo per period, n = número of installments.
+To solve for t, logarithms; to solve for r, index root t.`,
+ razonar:`🧠 1) Say what rule you use in each step: definition, product property, quotient or power. 2) To prove that an equality is false a counterexample is enough. 3) Before accepting a solution, check the arguments in the initial equation.
+Explain your reason with words before choosing the option.`
+};
+
+const ERRORES={
+ exacto:`• log_b(x) no es x/b: log_2(8) es un exponente, no 8 : 2.
+• No confundas base y argumento: log_2(8) = 3, but log_8(2) = 1The argument cannot be zero or negative; the result can be.`,
+ propiedades:`• log(a + b) ≠ log(a) + log(b). The sum of logarithms corresponds to the product.    log(a)/log(b) ≠ log(a) − log(b). The remainder corresponds to log(a/b).    (log x)² ≠ log(x²). Only log(x²) = 2·log(x), with x > 0.`,
+ cambioBase:`   The argument goes in the numerator: log_2(7) = log(7)/log(2).    Do not round intermediate logarithms to 2 decimal places.`,
+ neperiano:`   ln(a + b) ≠ ln(a) + ln(b).    ln(e) = 1, but log(e) ≈ 0.4343: e is not the base of log.`,
+ ecuacionesLog:`   Do not discard a solution because it is negative: look at the sign of the argument.    The conditions are checked in the initial equation, before gathering logarithms.    From log(A) + log(B) is not passed to A + B, but to A·B.`,
+ ecuacionesExp:`• 2·3ˣ ≠ 6ˣ.
+   log(7)/log(3) is not log(7/3) aˣ it is never negative or zero.`,
+ aplicaciones:`   Before taking logarithms, leave the power alone.    A percentage r is added as r/100: 3% is a factor 1.03.`,
+ sistemas:`   Each unknown must meet its condition of existence.\n   log x + log y = 2 means x·y = 100, not x + y = 2.\n   Check the solution in both equations.`,
+ graficas:`   The domain depends on the whole argument, not just x.    The asymptote is not part of the domain.`,
+ letras:`   The coefficient of a logarithm becomes an exponent.    log 5 ≠ 5; if you know log 2, log 5 = 1 − log 2.`,
+ finanzas:`   Do not confuse simple and compound interest.    The type and number of periods should use the same unit.    Do not round the monthly rate.`,
+ razonar:`   “It’s negative” does not justify ruling out a solution.    A working example does not prove a property.`
+};
+const STORAGE_KEY='log_trainer_state_v6';
+function saveState(){
+  const state={score,total,streak,bestStreak,currentCat,stats,history,failedQueue};
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const s=JSON.parse(raw);
+    score=s.score||0; total=s.total||0; streak=s.streak||0; bestStreak=s.bestStreak||0;
+    currentCat=s.currentCat||'aleatorio';
+    if(s.stats) realCategories.forEach(c=>{ if(s.stats[c.id]) stats[c.id]=s.stats[c.id]; });
+    if(s.history) history=s.history;
+    if(s.failedQueue) failedQueue=s.failedQueue.filter(q=>q.v===10);
+  }catch(e){}
+}
+function resetState(){
+  if(!confirm('Are you sure you want to restart? All data from this session will be deleted.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  score=0; total=0; streak=0; bestStreak=0; currentCat='aleatorio'; failedQueue=[]; history=[];
+  realCategories.forEach(c=>stats[c.id]={correct:0,attempts:0});
+  exam=null; setModeUI('practica');
+  updateHeaderStats(); renderTabs(); updateStatsTable(); updateFailCount(); newQuestion();
+}
+
+const tabsEl=document.getElementById('tabs');
+const scoreEl=document.getElementById('score');
+const totalEl=document.getElementById('total');
+const streakEl=document.getElementById('streak');
+const bestStreakEl=document.getElementById('bestStreak');
+const timerEl=document.getElementById('timerVal');
+const questionEl=document.getElementById('question');
+const answerEl=document.getElementById('answerInput');
+const feedbackEl=document.getElementById('feedback');
+const hintBox=document.getElementById('hintBox');
+const stepsBox=document.getElementById('stepsBox');
+const teoriaBox=document.getElementById('teoriaBox');
+const hintBtn=document.getElementById('hintBtn');
+const stepsBtn=document.getElementById('stepsBtn');
+const teoriaBtn=document.getElementById('teoriaBtn');
+const nextBtn=document.getElementById('nextBtn');
+const examOverlay=document.getElementById('examOverlay');
+const examGrade=document.getElementById('examGrade');
+const examMeta=document.getElementById('examMeta');
+const examTableBody=document.getElementById('examTableBody');
+const examProgress=document.getElementById('examProgress');
+const modePracticaBtn=document.getElementById('modePractica');
+const modeExamenBtn=document.getElementById('modeExamen');
+const modeRepasoBtn=document.getElementById('modeRepaso');
+const failCountEl=document.getElementById('failCount');
+const statsBody=document.querySelector('#errorTable tbody');
+const checkBtn=document.getElementById('checkBtn');
+
+function stripHtml(html){
+  const tmp=document.createElement('div');
+  tmp.innerHTML=html;
+  return tmp.textContent||'';
+}
+function mathPlain(html){
+  return stripHtml(html.replace(/<sub>(.*?)<\/sub>/g,'_$1').replace(/<sup>(.*?)<\/sup>/g,'^($1)'));
+}
+const tactil=window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+document.querySelectorAll('.keys button').forEach(b=>b.addEventListener('click',()=>{
+  if(answerEl.disabled) return;
+  const v=answerEl.value, a=answerEl.selectionStart??v.length, z=answerEl.selectionEnd??v.length;
+  const k=b.dataset.k;
+  if(k==='del'){ const i=a===z?Math.max(0,a-1):a; answerEl.value=v.slice(0,i)+v.slice(z); answerEl.setSelectionRange(i,i); }
+  else { answerEl.value=v.slice(0,a)+k+v.slice(z); answerEl.setSelectionRange(a+k.length,a+k.length); }
+  answerEl.focus({preventScroll:true});
+}));
+function renderTabs(){
+  tabsEl.innerHTML='';
+  categories.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='tab'+(c.id===currentCat?' active':'');
+    b.innerHTML=`<span>${c.label}</span><span class="badge badge-${c.dif}">${c.difLabel}</span>`;
+    b.onclick=()=>{ if(mode==='examen') return; currentCat=c.id; if(mode==='repaso') setModeUI('practica'); renderTabs(); newQuestion(); };
+    tabsEl.appendChild(b);
+  });
+  const act=tabsEl.querySelector&&tabsEl.querySelector('.tab.active');
+  if(act) tabsEl.scrollLeft=act.offsetLeft-tabsEl.offsetLeft-(tabsEl.clientWidth-act.offsetWidth)/2;
+}
+
+function setModeUI(m){
+  mode=m;
+  modePracticaBtn.classList.toggle('active', m==='practica');
+  modeExamenBtn.classList.toggle('active', m==='examen');
+  modeRepasoBtn.classList.toggle('active', m==='repaso');
+  const inExam = m==='examen';
+  hintBtn.style.display = inExam ? 'none' : 'inline-block';
+  stepsBtn.style.display = inExam ? 'none' : 'inline-block';
+  teoriaBtn.style.display = inExam ? 'none' : 'inline-block';
+  tabsEl.style.display = (m==='practica') ? 'flex' : 'none';
+  examProgress.style.display = inExam ? 'block' : 'none';
+  document.getElementById('formulario').style.display = inExam ? 'none' : '';
+}
+
+function examenEnCurso(){ return mode==='examen' && exam && exam.idx<exam.questions.length; }
+function setMode(m){
+  if(examenEnCurso() && !confirm('There\'s an unfinished exam. If you go out, you\'ll be lost. You want to go out?')) return;
+  if(m==='examen'){ startExam(); return; }
+  if(m==='repaso'){
+    if(failedQueue.length===0){ alert('You have no flaws to review! 🎉'); return; }
+    exam=null; setModeUI('repaso'); newQuestion(); return;
+  }
+  exam=null; setModeUI('practica'); newQuestion();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerSec=0;
+  timerEl.textContent='0s';
+  timerInterval=setInterval(()=>{ timerSec++; timerEl.textContent=timerSec+'s'; },1000);
+}
+
+function rnd(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function choice(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function r2(x){return Math.round((x+Math.sign(x)*1e-9)*100)/100;}
+function round2(x){return r2(x);}
+function raiz(n){return (n===2?'':String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]))+'√';}
+function dec(x,d){return x.toFixed(d).replace('.',',');}
+/* Cociente de logaritmos con los decimales justos (mínimo 4) para que el
+   redondeo final coincida con el valor exacto. */
+function cocienteLog(num,den,minD){
+  const exacto=Math.log10(num)/Math.log10(den);
+  let d=minD||4;
+  for(;d<9;d++){
+    const q=parseFloat(Math.log10(num).toFixed(d))/parseFloat(Math.log10(den).toFixed(d));
+    if(q.toFixed(2)===exacto.toFixed(2)) break;
+  }
+  return {a:dec(Math.log10(num),d), b:dec(Math.log10(den),d), val:round2(exacto), exacto};
+}
+
+const LOG10={2:0.3010,3:0.4771,4:0.6021,5:0.6990,6:0.7782,7:0.8451,8:0.9031,9:0.9542,10:1,11:1.0414,12:1.0792,13:1.1139,14:1.1461,15:1.1761};
+
+const L=(b)=>b===10?'log':`log<sub>${b}</sub>`;
+const P=(b)=>b===10?'log':`log_${b}`;
+
+function genExacto(){
+  const tipo=choice(['normal','normal','special','negative','root']);
+  const base=choice([2,3,4,5,6,7,8,9,10]);
+  const hints=(B,X,paso)=>[
+    `Call the result n and use the definition: log_b(x) = n ⇔ bⁿ = x. They ask you about an exponent.`,
+    `Write the exponential equation: ${B}ⁿ = ${X}.`,
+    paso];
+  if(tipo==='special'){
+    if(choice([0,1])) return {qHtml:`Calculates: <b>log<sub>${base}</sub>(${base})</b> = ?`,answer:1,hints:hints(base,base,`What exponent leaves the base as it is?`),steps:`We look for n with ${base}ⁿ = ${base}. As ${base}¹ = ${base}, log_${base}(${base}) = 1.`};
+    return {qHtml:`Calculates: <b>log<sub>${base}</sub>(1)</b> = ?`,answer:0,hints:hints(base,1,`Remember the potencies: what exponent converts any positive basis into unity?`),steps:`We look for n with ${base}ⁿ = 1. As ${base}⁰ = 1, log_${base}(1) = 0.`};
+  }
+  if(tipo==='negative'){
+    const b=choice([2,3,5,10]), n=rnd(1,3), x=Math.pow(b,n);
+    return {qHtml:`Calculates: <b>log<sub>${b}</sub>(1/${x})</b> = ?`,answer:-n,hints:hints(b,`1/${x}`,`The argument is between 0 and 1: the exponent cannot be positive. Write ${x} as a power of ${b} and remember that 1/bᵏ is a negative exponent power.`),steps:`log_${b}(1/${x}) = log_${b}(${b}^(−${n})) = −${n}.`};
+  }
+  if(tipo==='root'){
+    const [x,b,ans]=choice([[4,2,1],[8,2,1.5],[27,3,1.5],[16,2,2],[25,5,1],[32,2,2.5],[100,10,1],[1000,10,1.5]]);
+    return {qHtml:`Calculates: <b>log<sub>${b}</sub>(√${x})</b> = ?`,answer:ans,hints:hints(b,`√${x}`,`A square root is a power of exponent 1/2. Calcula primero log_${b}(${x}) and apply the power property.`),steps:`log_${b}(√${x}) = (1/2)·log_${b}(${x}) = (1/2)·${ans*2} = ${ans}.`};
+  }
+  const n=rnd(1,base<=4?6:4), x=Math.pow(base,n);
+  return {qHtml:`Calculates: <b>log<sub>${base}</sub>(${x})</b> = ?`,answer:n,hints:hints(base,x,`Write ${x} as a power of ${base} compare the exponents.`),
+    steps:`log_${base}(${x}) = n  ⇔  ${base}ⁿ = ${x}.\nComo ${base}^(${n}) = ${x}, log_${base}(${x}) = ${n}.`};
+}
+
+function genPropiedades(){
+  const tipo=choice(['producto','cociente','potencia','raiz','prod_pot','coc_pot','triple_prod']);
+  const nums=[2,3,4,5,6,7,8,9,11,12,13,14,15];
+  const a=choice(nums), b=choice(nums.filter(v=>v!==a)), c=choice(nums.filter(v=>v!==a&&v!==b));
+  const la=LOG10[a], lb=LOG10[b], lc=LOG10[c];
+  const fin=`Substitute the statement data, operate and round to 2 decimals only at the end.`;
+  const q=(datos,expr,raw,real,h1,h2,des)=>({qHtml:`Knowing that ${datos}, calculates <b>log${expr})</b> (2 decimales)`,answer:round2(raw),aprox:[raw,real],hints:[h1,h2,fin],steps:`${h2}\n${des} = ${dec(raw,4)} ≈ ${dec(round2(raw),2)}.`});
+  const d2=`log(${a})=${la} y log(${b})=${lb}`;
+  if(tipo==='producto') return q(d2,`${a*b}`,la+lb,Math.log10(a*b),`How can you write ${a*b} using the numbers you know the logarithm of?`,`It is a product: log(x·y) = log(x) + log(y).`,`log(${a*b}) = log(${a}·${b}) = log(${a}) + log(${b}) = ${la} + ${lb}`);
+  if(tipo==='cociente') return q(d2,`${a}/${b}`,la-lb,Math.log10(a/b),`Look at the operation of the argument: it's a division.`,`log(x/y) = log(x) − log(y). Respect the order: first the numerator.`,`log(${a}/${b}) = log(${a}) − log(${b}) = ${la} − ${lb}`);
+  if(tipo==='potencia'){const e=rnd(2,5); return q(`log(${a})=${la}`,`${a}<sup>${e}</sup>`,la*e,e*Math.log10(a),`The argument is a power: what property does the exponent allow to lower?`,`log(xᵏ) = k·log(x), with x > 0.`,`log(${a}^(${e})) = ${e}·log(${a}) = ${e}·${la}`);}
+  if(tipo==='raiz'){const n=choice([2,3]), r=raiz(n); return q(`log(${a})=${la}`,`${r}${a}`,la/n,Math.log10(a)/n,`Write the root as a fractional exponent power.`,`${r}x = x^(1/${n}); then apply the power property.`,`log(${r}${a}) = log(${a})/${n} = ${la}/${n}`);}
+  if(tipo==='prod_pot'){const e=rnd(2,3); return q(d2,`${a}<sup>${e}</sup>·${b}`,la*e+lb,e*Math.log10(a)+Math.log10(b),`There are two operations in the argument: first separate the product and then treat the power.`,`log(xᵏ·y) = k·log(x) + log(y). The exponent only affects its base.`,`log(${a}^(${e})·${b}) = ${e}·log(${a}) + log(${b}) = ${e}·${la} + ${lb}`);}
+  if(tipo==='coc_pot'){const e=rnd(2,3); return q(d2,`${a}/${b}<sup>${e}</sup>`,la-lb*e,Math.log10(a)-e*Math.log10(b),`Separate the quotient first and then treat the power.`,`log(x/yᵏ) = log(x) − k·log(y). The result can be negative.`,`log(${a}/${b}^(${e})) = log(${a}) − ${e}·log(${b}) = ${la} − ${e}·${lb}`);}
+  return q(`log(${a})=${la}, log(${b})=${lb} y log(${c})=${lc}`,`${a}·${b}·${c}`,la+lb+lc,Math.log10(a*b*c),`There are three factors: the ownership of the product can be applied several times.`,`log(x·y·z) = log(x) + log(y) + log(z).`,`log(${a}·${b}·${c}) = ${la} + ${lb} + ${lc}`);
+}
+
+function genCambioBase(){
+  const base=choice([2,3,4,5,6,7,8,9]);
+  const arg=choice([2,3,4,5,6,7,8,9,11,12,13,14,15,17,19,20].filter(v=>v!==base));
+  const c=cocienteLog(arg,base), val=c.val;
+  if(Number.isInteger(val)) return genCambioBase();
+  return {qHtml:`Calculate <b>log<sub>${base}</sub>(${arg})</b> using base change (rounds to 2 decimal places)`,answer:val,aprox:[c.exacto],
+    hints:[`The calculator usually has no basis ${base}Change to base 10. Before, consider: among which powers of ${base}   s ${arg}?`,`log_b(a) = log(a)/log(b). The argument goes up and the base down.`,`Calculate log${arg}) y log(${base}) with 4 decimal places, divide y round only at the end.`],
+    steps:`log_${base}(${arg}) = log(${arg})/log(${base}) = ${c.a}/${c.b} ≈ ${dec(val,2)}.`};
+}
+
+function genNeperiano(){
+  const tipo=choice(['log-to-ln','ln-to-log','ln-e-power','ln-product','ln-e-root']);
+  const vals=[2,3,4,5,6,7,8,9,11,12,13,14,15];
+  const def=`this is the base logarithm e: ln(x) = y ⇔ e^(y) = x.`;
+  if(tipo==='ln-e-power'){const n=choice([2,3,4,5,-1,-2,-3]);
+    return {qHtml:`Calculates: <b>ln(e<sup>${n}</sup>)</b> = ?`,answer:n,hints:[def,`Call and the result: e^(y) = e^(${n}).`,`Two powers of the same base are equal when their exponents are.`],steps:`ln(e^(${n})) = ${n}, because ln and eˣ are inverse functions.`};}
+  if(tipo==='ln-e-root'){const n=choice([2,3,4]), lbl=raiz(n)+'e';
+    return {qHtml:`Calculates: <b>ln${lbl})</b> = ? (you can write a fraction.)`,answer:1/n,aprox:[1/n],frac:true,hints:[def,`Write the root as a power: the root index goes to the denominator of the exponent.`,`Now apply that ln(e^(k)) = k.`],steps:`ln(${lbl}) = ln(e^(1/${n})) = 1/${n}.`};}
+  if(tipo==='ln-product'){const a=choice(vals.slice(0,7)), b=choice(vals.slice(0,7).filter(v=>v!==a)), la=round2(Math.log(a)), lb=round2(Math.log(b)), res=round2(la+lb);
+    return {qHtml:`Knowing that ln(${a})≈${la} y ln(${b})≈${lb}, calculate <b>ln${a*b})</b> (2 decimales)`,answer:res,aprox:[la+lb,Math.log(a*b)],hints:[`Write ${a*b} using the numbers you know the logarithm of.`,`ln has the same properties: ln(x·y) = ln(x) + ln(y)).`,`Substitutes the statement data and operates.`],steps:`ln(${a*b}) = ln(${a}) + ln(${b}) = ${la} + ${lb} ≈ ${dec(res,2)}.`};}
+  const val=choice(vals);
+  if(tipo==='log-to-ln'){const lg=LOG10[val], res=round2(Math.log(val));
+    return {qHtml:`Knowing that log(${val})=${lg}, calculate <b>ln${val})</b> (2 decimales)`,answer:res,aprox:[lg*2.3026,Math.log(val)],hints:[`It is a base change: base 10 to base e.`,`ln(x) = log(x)/log(e) = log(x)·ln(10).`,`Use ln(10) ≈ 2.3026. Check that, for x > 1, ln(x) is greater than log(x).`],steps:`ln(${val}) = log(${val})·ln(10) = ${lg} · 2,3026 ≈ ${dec(res,2)}.`};}
+  const ln=round2(Math.log(val)), res=round2(Math.log10(val));
+  return {qHtml:`Knowing that ln(${val})=${ln}, calculates <b>log${val})</b> (2 decimales)`,answer:res,aprox:[ln/2.3026,Math.log10(val)],hints:[`It is a base change: base e to base 10.`,`log(x) = ln(x)/ln(10).`,`Use ln(10) ≈ 2.3026. Check that, for x > 1, log(x) is less than ln(x).`],steps:`log(${val}) = ln(${val})/ln(10) = ${ln}/2,3026 ≈ ${dec(res,2)}.`};
+}
+
+/* Ecuaciones logarítmicas: la solución es siempre un conjunto (una o dos). */
+const AVISO=' <small>(If there are multiple solutions, separate them with ;)</small>';
+function ecu(enun,sols,hints,steps){return {qHtml:`Resolves: <b>${enun}</b>${AVISO}`,answer:sols[0],conjunto:sols,hints,steps};}
+function genEcuacionesLog(){
+  const tipo=choice(['basic','exp_neg','sum','diff','cuadratica','cuadratica_neg','arg_neg','desplazada_neg','dos_validas','cuadrado','ambos_lados']);
+  const dom=`Before operating, write the condition of existence: every argument must be positive.`;
+  if(tipo==='basic'){const b=choice([2,3,4,5,6,7,8,9,10]), n=rnd(2,b<=3?5:3), x=Math.pow(b,n);
+    return ecu(`${L(b)}(x) = ${n}`,[x],[dom,`It applies the definition: log_b(x) = n ⇔ x = bⁿ.`,`Calculate the power: the base of the logarithm is the base of the power.`],`Condition: x > 0\nx = ${b}^(${n}) = ${x}. Meets condition.`);}
+  if(tipo==='exp_neg'){const b=choice([2,3,5,10]), n=rnd(1,3), p=Math.pow(b,n);
+    return ecu(`${L(b)}(x) = −${n}`,[1/p],[dom,`Apply the definition. The exponent is negative, but x is still positive.`,`A negative exponent inverts the power. Leave the result as a fraction.`],`Condition: x > 0\nx = ${b}^(−${n}) = 1/${p}. Meets condition.`);}
+  if(tipo==='sum'){const b=choice([2,3,5,10]), va=Math.pow(b,rnd(1,2)), vb=Math.pow(b,rnd(1,2)), x=va*vb;
+    return ecu(`${L(b)}(x) = ${L(b)}(${va}) + ${L(b)}(${vb})`,[x],[dom,`Leave a single logarithm on the right: the sum of logarithms is the logarithm of a product.`,`If log_b(A) = log_b(B), then A = B.`],`Condition: x > 0\n${P(b)}(x) = ${P(b)}(${va}·${vb}), so x = ${x}.`);}
+  if(tipo==='diff'){const b=choice([2,3,5,10]), i=rnd(2,4), va=Math.pow(b,i), vb=Math.pow(b,rnd(1,i-1)), x=va/vb;
+    return ecu(`${L(b)}(x) = ${L(b)}(${va}) − ${L(b)}(${vb})`,[x],[dom,`The remainder of logarithms is the logarithm of a quotient (not a logarithm ratio).`,`When there is a logarithm on each side, equalize the arguments.`],`Condition: x > 0\n${P(b)}(x) = ${P(b)}(${va}/${vb}), so x = ${x}.`);}
+  if(tipo==='cuadratica'||tipo==='cuadratica_neg'){
+    const k=choice([{b:10,a:3,n:1,s:5},{b:10,a:9,n:1,s:10},{b:2,a:2,n:3,s:4},{b:2,a:6,n:4,s:8},{b:2,a:7,n:3,s:8},{b:3,a:2,n:1,s:3},{b:5,a:4,n:1,s:5},{b:3,a:8,n:2,s:9}]);
+    const pr=Math.pow(k.b,k.n), o=k.a-k.s; /* o es la raíz negativa */
+    const h=[dom,`Put the logarithms together (add → product) and apply the definition to remove the logarithm.`,`Solve the second-degree equation and substitute each root in the initial arguments.`];
+    if(tipo==='cuadratica') return ecu(`${L(k.b)}(x) + ${L(k.b)}(x − ${k.a}) = ${k.n}`,[k.s],h,
+      `Conditions: x > 0 and x    ${k.a}, i.e. x    ${k.a}.\n${P(k.b)}(x·(x − ${k.a})) = ${k.n}\nx² − ${k.a}x − ${pr} = 0  →  x = ${k.s} o x = ${o}.\nx = ${o} does not meet x    ${k.a}. Solution: x = ${k.s}.`);
+    return ecu(`${L(k.b)}(−x) + ${L(k.b)}(−x − ${k.a}) = ${k.n}`,[-k.s],h,
+      `Conditions: −x > 0y −x − ${k.a} > 0, i.e x < −${k.a}.\n${P(k.b)}((−x)·(−x − ${k.a})) = ${k.n}\nx² + ${k.a}x − ${pr} = 0  →  x = ${-k.s} o x = ${-o}.\nx = ${-o} does not comply x < −${k.a}. Solution: x = ${-k.s}\n Here the valid solution is the negative: what should be positive is the argument, not x.`);}
+  if(tipo==='arg_neg'){const b=choice([2,3,5,10]), n=rnd(1,3), p=Math.pow(b,n);
+    return ecu(`${L(b)}(−x) = ${n}`,[-p],[dom,`Apply the definition to the entire argument, with its sign.`,`Solve for x and check that argument −x is positive.`],`Condition: −x > 0, i.e x < 0.\n−x = ${b}^(${n}) = ${p}  →  x = −${p}. It is valid because the argument −x = ${p} it's positive.`);}
+  if(tipo==='desplazada_neg'){const b=choice([2,3]), n=rnd(1,2), p=Math.pow(b,n), a=p+rnd(1,8);
+    return ecu(`${L(b)}(x + ${a}) = ${n}`,[p-a],[dom,`Apply the definition: the entire argument is equal to the base raised to the second member.`,`Solve for x. Do not dismiss it by its sign: check the argument.`],`Condition: x + ${a} > 0, i.e x > −${a}.\nx + ${a} = ${b}^(${n}) = ${p}  →  x = −${a-p}. It is valid because x > −${a}.`);}
+  if(tipo==='dos_validas'){const [r,t]=choice([[1,4],[2,3],[2,5],[2,4],[3,4],[1,6],[2,8],[4,5]]), s=r+t, p=r*t;
+    return ecu(`log(x) + log(${s} − x) = log(${p})`,[r,t],[dom,`Gather the logarithms of the left and match the arguments.`,`Order the second degree equation and check each root. Don't take it for granted that a leftover.`],`Conditions: x > 0 and ${s} − x > 0, that is, 0 < x    ${s}.\nx·(${s} − x) = ${p}  →  x² − ${s}x + ${p} = 0  →  x = ${r} o x = ${t}\n Both meet the criteria.`);}
+  if(tipo==='cuadrado'){const b=choice([2,3,5]), m=rnd(1,2), v=Math.pow(b,m);
+    return ecu(`${L(b)}(x²) = ${2*m}`,[-v,v],[`Condition: x² > 0. What are the values of x?`,`Apply the definition without lowering the exponent: log(x²) = 2·log(x) is only valid if x > 0.`,`Solve x² equal to a positive number: remember how many solutions it has.`],`Condition: x² > 0, i.e. x ≠ 0.\nx²= ${b}^(${2*m}) = ${v*v}  →  x = −${v} o x = ${v}\n Both are valid.`);}
+  const b=choice([10,2,3]), x=rnd(1,10), a=rnd(1,6);
+  return ecu(`${L(b)}(x + ${a}) = ${L(b)}(${x+a})`,[x],[dom,`The two members are logarithms of the same base.`,`Match the arguments and solve for x.`],`Condition: x > −${a}.\nx + ${a} = ${x+a}  →  x = ${x}.`);
+}
+
+function genEcuacionesExp(){
+  const tipo=choice(['find_base','find_exp','log_needed','shifted']);
+  if(tipo==='find_exp'){const b=choice([2,3,4,5,10]), n=rnd(1,b<=3?6:4), x=Math.pow(b,n);
+    return {qHtml:`Resolves: <b>${b}<sup>x</sup> = ${x}</b>`,answer:n,hints:[`Can you write the two members as powers of the same base?`,`Find out what power of ${b} is equal to ${x}.`,`If b > 0 and b ≠ 1, equal powers have equal exponents.`],steps:`${b}ˣ = ${x} = ${b}^(${n}), so x = ${n}.`};}
+  if(tipo==='log_needed'){const b=choice([2,3,5,7]);
+    const c=choice([3,5,6,7,10,12,15,20,30,50,100].filter(c=>Math.abs(Math.log(c)/Math.log(b)-Math.round(Math.log(c)/Math.log(b)))>0.05));
+    const q=cocienteLog(c,b);
+    return {qHtml:`Solve with logarithms: <b>${b}<sup>x</sup> = ${c}</b> (rounds to 2 decimal places)`,answer:q.val,aprox:[q.exacto],hints:[`${c} it is not an exact power of ${b}: uses logarithms. Estimate earlier which integers x is.`,`Take logarithms on both members and lower the exponent:log(bˣ) = x·log(b).`,`Solve for x, calculate logarithms with 4 decimal places and round only at the end.`],steps:`x·log(${b}) = log(${c})\nx = log(${c})/log(${b}) = ${q.a}/${q.b} ≈ ${dec(q.val,2)}.`};}
+  if(tipo==='shifted'){const b=choice([2,3,5,10]), k=rnd(1,3), m=rnd(2,5), v=Math.pow(b,m);
+    return {qHtml:`Resolves: <b>${b}<sup>x+${k}</sup> = ${v}</b>`,answer:m-k,hints:[`Try to write ${v} as a power of ${b}.`,`When the bases match, it equals the full exponent, x + ${k}.`,`Solve for x. The result can be negative: check it by substituting.`],steps:`${b}^(x+${k}) = ${v} = ${b}^(${m})\nx + ${k} = ${m}  →  x = ${m-k}.`};}
+  const F={4:[2,2],8:[2,3],9:[3,2],16:[2,4],25:[5,2],27:[3,3],32:[2,5],36:[6,2],49:[7,2],64:[2,6],81:[3,4],100:[10,2],121:[11,2],125:[5,3],128:[2,7],216:[6,3],243:[3,5],256:[2,8],343:[7,3],512:[2,9],625:[5,4],729:[3,6],1000:[10,3],1024:[2,10]};
+  const x=choice(Object.keys(F).map(Number)), [b,n]=F[x];
+  return {qHtml:`Resolves: <b>b<sup>${n}</sup> = ${x}</b>, with b&gt;0`,answer:b,hints:[`The unknown is in the base, not in the exponent: no logarithms are needed.`,`Use the inverse operation of power: the index root ${n}.`,`Find what positive number, multiplied by itself ${n} sometimes, da ${x}.`],steps:`bⁿ = ${x} with n = ${n}  ⇒  b = ${raiz(n)}${x} = ${b}.`};
+}
+
+function genAplicaciones(){
+  const tipo=choice(['ph','ph_coef','richter','decibelios','interes','bacterias','vida_media']);
+  const miles=v=>v.toLocaleString('es-ES');
+  if(tipo==='ph'){const n=rnd(2,6);
+    return {qHtml:`Chemistry: <b>pH = −log[H⁺]</b>. A dissolution has [H⁺] = 10<sup>−${n}</sup> mol/L. What is your pH?`,answer:n,hints:[`Substitute the concentration in the formula.`,`Use that log(10ᵏ) = k, also if k is negative.`,`Do not forget the minus sign in front of the logarithm.`],steps:`pH = −log(10^(−${n})) = −(−${n}) = ${n}. Less than 7: The solution is acidic.`};}
+  if(tipo==='ph_coef'){const c=choice([2,3,4,5]), n=rnd(3,6), lc=LOG10[c], ans=round2(n-lc);
+    return {qHtml:`Chemistry: <b>pH = −log[H⁺]</b>. A solution has [H⁺] = ${c}·10<sup>−${n}</sup> mol/L. Knowing that log(${c})=${String(lc).replace('.',',')}, calculates its pH (2 decimal places).`,answer:ans,aprox:[n-lc,n-Math.log10(c)],hints:[`Concentration is a product: what property separates it?`,`log(a·10ᵏ) = log(a) + k.`,`The minus sign of the formula affects the entire sum: use parentheses.`],steps:`pH = −[log(${c}) + log(10^(−${n}))] = −(${String(lc).replace('.',',')} − ${n}) ≈ ${dec(ans,2)}.`};}
+  if(tipo==='richter'){const n=rnd(2,5), v=miles(Math.pow(10,n));
+    return {qHtml:`Seismology: Richter magnitude is <b>M = log(A/A₀</b>. An earthquake has an amplitude ${v} sometimes more than the reference. What is its magnitude?`,answer:n,hints:[`How much is the A/A₀ quotient worth according to the statement?`,`Write that number as a power of 10.`,`Applies that log(10ᵏ) = k.`],steps:`M = log(${v}) = log(10^(${n})) = ${n}. Each unit of magnitude multiplies the amplitude by 10.`};}
+  if(tipo==='decibelios'){const n=rnd(3,12);
+    return {qHtml:`Acoustics: The sound level is <b>L = 10·log(I/I₀)</b> dB. A sound has intensity I = 10<sup>${n}</sup>·I₀. How many decibels are there?`,answer:10*n,hints:[`Substitute I in the formula y simplifies the I/I₀ ratio.`,`Applies that log(10ᵏ) = k.`,`Do not forget the factor that multiplies the logarithm.`],steps:`L = 10·log(10^(${n})) = 10·${n} = ${10*n} dB.`};}
+  if(tipo==='interes'){const r=choice([2,3,4,5,6,8,10]), i=dec(r/100,2), f=dec(1+r/100,2), q=cocienteLog(2,1+r/100,6);
+    return {qHtml:`Economics: You invest capital in the <b>${r}% of annual compound interest</b>: C = C₀·(${f})<sup>t</sup>. How many years will it take <b> to double</b>? (2 decimal places)`,answer:q.val,aprox:[q.exacto],hints:[`“Duplicate” relates C to C₀: write that equality.`,`C₀ In this case, the unknown is in the exponent. Take logarithms on both members.`,`Solve for t, use all the decimals in the calculator and round at the end.`],steps:`C₀·(1 + ${i})ᵗ = 2·C₀  →  (${f})ᵗ = 2\nt = log(2)/log(${f}) = ${q.a}/${q.b} ≈ ${dec(q.val,2)} age.\nRule of 72 (estimate): 72/${r} = ${String(round2(72/r)).replace('.',',')}.`};}
+  if(tipo==='bacterias'){const k=rnd(3,8), m=Math.pow(2,k);
+    return {qHtml:`Biology: a population of bacteria <b> doubles every hour</b>:N = N₀·2<sup>t</sup>. How long will it take to multiply by ${m}?`,answer:k,hints:[`What is the relationship between N and N₀ at the end?`,`Simplify N₀ and there remains an exponential equation.`,`Write the factor as power of 2 and compare exponents.`],steps:`2ᵗ = ${m} = 2^(${k}), so t = ${k} horas.`};}
+  const T=choice([10,25,30,50]), k=rnd(2,4), fr=Math.pow(2,k);
+  return {qHtml:`Physical: A radioactive substance has a <b>half-life of ${T} years</b> (each ${T} there is half a year left.) How many years must it take for it to remain <b>1/${fr}</b> of the initial amount?`,answer:k*T,hints:[`Each period multiply the amount by 1/2. What happens after N periods?`,`Propose (1/2)ⁿ equal to the fraction remaining and find n.`,`n counts periods, not years: one last operation is missing.`],steps:`(1/2)ⁿ = 1/${fr} = (1/2)^(${k}), so n = ${k}.\nTiempo = ${k}·${T} = ${k*T} years.`};
+}
+
+const generators={
+  exacto:genExacto,
+  propiedades:genPropiedades,
+  cambioBase:genCambioBase,
+  neperiano:genNeperiano,
+  ecuacionesLog:genEcuacionesLog2,
+  ecuacionesExp:genEcuacionesExp2,
+  aplicaciones:genAplicaciones,
+  graficas:genGraficas,
+  letras:genLetras,
+  finanzas:genFinanzas,
+  razonar:genRazonar,
+  sistemas:genSistemas
+};
+
+/* ===== v9: redondeo escolar, nuevos tipos de ejercicio y diagnóstico ===== */
+function barajar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* Pregunta de opciones: ops = [[texto, explicación si es un error]], la primera es la correcta. */
+function opciones(qHtml,ops,hints,steps){
+  const vistas=new Set(), u=ops.filter(o=>!vistas.has(o[0])&&vistas.add(o[0])).slice(0,4);
+  const m=barajar(u);
+  return {qHtml,opciones:m.map(o=>o[0]),porque:m.map(o=>o[1]||''),answer:m.indexOf(u[0]),hints,steps};
+}
+const num=x=>String(+x.toFixed(4)).replace('.',',').replace('-','−');
+
+/* ---------- Gráficas y dominio ---------- */
+function grafica(f,o){
+  const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,W=300,H=220;
+  const X=x=>((x-x0)/(x1-x0)*W).toFixed(1), Y=y=>(H-(y-y0)/(y1-y0)*H).toFixed(1);
+  const px=o.px||1, py=o.py||1; let s='';
+  for(let x=Math.ceil(x0/px)*px;x<=x1;x+=px){s+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="#e3e7f2"/>`;if(x!==0&&x>x0&&x<x1)s+=`<text x="${X(x)}" y="${+Y(0)+12}" font-size="10" text-anchor="middle" fill="#5b6a86">${x}</text>`;}
+  for(let y=Math.ceil(y0/py)*py;y<=y1;y+=py){s+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="#e3e7f2"/>`;if(y!==0&&y>y0&&y<y1)s+=`<text x="${+X(0)-4}" y="${+Y(y)+3}" font-size="10" text-anchor="end" fill="#5b6a86">${y}</text>`;}
+  s+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="#1b2a4a"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="#1b2a4a"/>`;
+  if(o.asint!==undefined) s+=`<line x1="${X(o.asint)}" y1="0" x2="${X(o.asint)}" y2="${H}" stroke="#c0392b" stroke-dasharray="5 4"/>`;
+  let d='',pen=false;
+  for(let i=0;i<=900;i++){const x=x0+(x1-x0)*i/900, y=f(x);
+    if(isFinite(y)&&y>y0-2&&y<y1+2){d+=(pen?'L':'M')+X(x)+' '+Y(y);pen=true;}else pen=false;}
+  s+=`<path d="${d}" fill="none" stroke="#2f6fed" stroke-width="2.5"/>`;
+  (o.puntos||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="#e67e22"/>`);
+  return `<svg class="grafica" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de una función">${s}</svg>`;
+}
+const conDesp=(h)=>h===0?'x':(h>0?`x − ${h}`:`x + ${-h}`);
+const sumaK=k=>k===0?'':(k>0?` + ${k}`:` − ${-k}`);
+function genGraficas(){
+  const tipo=choice(['cual','cual','dominio','dominio_graf','modelo','increases']);
+  if(tipo==='cual'){
+    const b=choice([2,3]), h=choice([-2,-1,0,1,2]), k=choice([-1,0,1]);
+    const lg=x=>Math.log(x)/Math.log(b), f=x=>x>h?lg(x-h)+k:NaN;
+    const F=(H,K,B)=>`y = log<sub>${B||b}</sub>(${conDesp(H)})${sumaK(K)}`;
+    const g=grafica(f,{x0:-4,x1:12,y0:-4,y1:5,px:2,asint:h,puntos:[[h+1,k],[h+b,k+1]]});
+    return opciones(`What function does this graph represent?${g}<small>The broken line is the asymptote. Look at the two marked points.</small>`,
+      [[F(h,k)],
+       [F(h===0?2:-h,k),'Horizontal displacement is not that: the asymptote is where the argument is zero.'],
+       [F(h,k===0?1:-k),'Check the vertical offset at the point where the argument is 1.'],
+       [F(h,k,b===2?3:2),'The base does not fit: check the second point.'],
+       [F(h+1,k),'Substitute the marked points: they do not meet this formula.']],
+      ['Locate the vertical asymptote: there the argument is zero.','At the point where the argument is 1, the logarithm is 0.','Substitute the second point to check the basis.'],
+      `The asymptote is x = ${num(h)}So the argument is ${conDesp(h)}.\nEn x = ${num(h+1)} the logarithm is 0 and the graph passes through y = ${num(k)}.\nEn x = ${num(h+b)} the argument is ${b} y log_${b}(${b}) = 1, then y = ${num(k+1)}.`);
+  }
+  if(tipo==='dominio'){
+    const h=choice([2,3,4,5,6]), inv=Math.random()<0.5, b=choice([2,3,10]);
+    const arg=inv?`${h} − x`:`x + ${h}`, sol=inv?`x < ${h}`:`x > −${h}`;
+    return opciones(`What is the domain of <b>f(x) = ${b===10?'log':`log<sub>${b}</sub>`}(${arg})</b>?`,
+      [[sol],[inv?`x > ${h}`:`x < −${h}`,'Check the sense of inequality when clearing.'],
+       [inv?`x ≤ ${h}`:`x ≥ −${h}`,'The argument cannot be zero: inequality is strict.'],
+       ['x > 0','The condition affects the entire argument, not just x.']],
+      ['What does the argument of a logarithm have to do?',`Plantea ${arg} > 0.`,'Solve for x. If you multiply by a negative number, the inequality changes direction.'],
+      `${arg} > 0  ⇒  ${sol}. The vertical asymptote is x = ${inv?h:'−'+h}.`);
+  }
+  if(tipo==='dominio_graf'){
+    const h=choice([-3,-2,-1,1,2,3]), f=x=>x>h?Math.log2(x-h):NaN;
+    return opciones(`Look at the graph. What is your domain?${grafica(f,{x0:-5,x1:9,y0:-4,y1:4,asint:h,puntos:[[h+1,0]]})}`,
+      [[`(${num(h)}, +∞)`],[`[${num(h)}, +∞)`,'In the asymptote the function does not exist: the end is open.'],
+       ['(0, +∞)','The curve is shifted: look where the asymptote is.'],['ℝ','The curve does not exist to the left of the asymptote.']],
+      ['The domain is the values of x for which there is a curve.','Look at the vertical asymptote.','Decide if the tip is included.'],
+      `The curve exists only to the right of the asymptote x = ${num(h)}, without touching it: domain (${num(h)}, +∞).`);
+  }
+  if(tipo==='modelo'){
+    const a=choice([2,3,4]), sube=Math.random()<0.6, r=sube?choice([1.5,2]):0.5, ini=sube?a:a*4;
+    const f=x=>x>=0?ini*Math.pow(r,x):NaN, ym=ini*Math.pow(r,sube?3:0);
+    const M=(I,R)=>`y = ${I}·${num(R)}<sup>t</sup>`;
+    return opciones(`The graph shows a quantity y as a function of time t. Which model does it fit?${grafica(f,{x0:-1,x1:4,y0:-1,y1:Math.ceil(ym)+2,py:Math.ceil(ym/8),puntos:[[0,ini],[1,ini*r]]})}`,
+      [[M(ini,r)],[M(ini,sube?1/r:2),'If the amount grows, the base is greater than 1; if it decreases, it is between 0 and 1.'],
+       [M(ini*r,r),'The coefficient is the initial value, which corresponds to t = 0.'],
+       [`y = ${ini} ${sube?'+':'−'} ${num(Math.abs(ini*r-ini))}·t`,'That model is linear: here the quantity is multiplied, not added.']],
+      ['Read the value in t = 0.','Divide the value into t = 1 by that of t = 0: it is the factor.','An exponential model multiplies by the same factor in each unit of time.'],
+      `In t = 0, y = ${ini}. In t = 1, y = ${num(ini*r)}. The factor is ${num(r)}, so that y = ${ini}·${num(r)}ᵗ.`);
+  }
+  const casos=[['log<sub>1/2</sub>(x)','decreciente'],['log<sub>3</sub>(x)','creciente'],['ln(x)','creciente'],['log<sub>0,2</sub>(x)','decreciente']];
+  const [fx,t]=choice(casos);
+  return opciones(`The function <b>f(x) = ${fx}</b>, in his domain, he is...`,
+    [[t],[t==='creciente'?'decreasing':'creciente','Compare the base with 1.'],['constante','A logarithm changes in value when x changes.'],['growing just for x > 1','The monotony is the same throughout the domain.']],
+    ['What does it depend on if a logarithm goes up or down?','Compare the base with 1.','Check with two values of x, for example 1 and the base.'],
+    `If the base is greater than 1, the logarithm is increasing; if it is between 0 and 1, it is decreasing. Here it is ${t}.`);
+}
+
+/* ---------- Expresiones con letras ---------- */
+function genLetras(){
+  const tipo=choice(['desarrolla','agrupa','numeros']);
+  const t=(c,v)=>c===1?v:`${c}${v}`;
+  if(tipo==='desarrolla'){
+    const m=rnd(2,4), n=rnd(2,3), p=rnd(2,4);
+    return opciones(`If <b>log x = a</b>, <b>log y = b</b> and <b>log z = c</b>, it expresses <b>log(x<sup>${m}</sup>·y / z<sup>${p}</sup>)</b>.`,
+      [[`${m}a + b − ${p}c`],[`${m}a·b / (${p}c)`,'The logarithm of a product is a sum and that of a quotient, a subtraction.'],
+       [`${m}a + b + ${p}c`,'What\'s in the denominator subtracts.'],[`a<sup>${m}</sup> + b − c<sup>${p}</sup>`,'The exponent of the argument goes on to multiply, not remain as an exponent.']],
+      ['Separate the product and quotient first.','Then lower each exponent by multiplying.','Substitute each logarithm with its letter.'],
+      `log(x^(${m})) + log(y) − log(z^(${p})) = ${m}·log x + log y − ${p}·log z = ${m}a + b − ${p}c.`);
+  }
+  if(tipo==='agrupa'){
+    const m=rnd(2,4), n=rnd(2,3);
+    return opciones(`Write as a single logarithm: <b>${m}·log x + log y − ${n}·log z</b>  (x, y, z > 0)`,
+      [[`log(x<sup>${m}</sup>·y / z<sup>${n}</sup>)`],[`log(${m}x + y − ${n}z)`,'The sum of logarithms is the logarithm of the product, not the sum.'],
+       [`log(${m}x·y / (${n}z))`,'The number that multiplies the logarithm becomes the exponent of the argument.'],
+       [`log(x<sup>${m}</sup>·y·z<sup>${n}</sup>)`,'The remaining term goes to the denominator.']],
+      ['First convert each coefficient into an exponent.','Additions are grouped as a product and subtractions as a quotient.','Check which term remains: go down.'],
+      `${m}·log x = log(x^(${m})) y ${n}·log z = log(z^(${n})). The sum is a product and the subtraction is a quotient.`);
+  }
+  const i=rnd(1,4), j=rnd(1,3), conCinco=Math.random()<0.4;
+  if(conCinco){
+    return opciones(`If <b>log 2 = a</b>, express <b>log(${5*Math.pow(2,i)})</b> depending on a.`,
+      [[i===1?'1':`1 + ${t(i-1,'a')}`],[`5 + ${t(i,'a')}`,'log 5 is not worth 5.'],[`${t(i,'a')}·(1 − a)`,'The logarithm of a product is a sum.'],[`1 + ${t(i,'a')}`,'Remember that 5 = 10/2, so log 5 = 1 − a, not 1.']],
+      ['Decompose the number using 2 and 5.','Write 5 as 10/2.','log 10 = 1.'],
+      `log(5·2^(${i})) = log 5 + ${i}·log 2 = (1 − a) + ${i}a = ${i===1?'1':'1 + '+t(i-1,'a')}.`);
+  }
+  return opciones(`If <b>log 2 = a</b> and <b>log 3 = b</b>, express <b>log(${Math.pow(2,i)*Math.pow(3,j)})</b> based on a and b.`,
+    [[`${t(i,'a')} + ${t(j,'b')}`],...(i*j>1?[[`${i>1?`a<sup>${i}</sup>`:'a'} + ${j>1?`b<sup>${j}</sup>`:'b'}`,'The argument exponent multiplies the logarithm.']]:[['a/b','The division corresponds to the subtraction, and here is a product.']]),
+     [t(i*j,'ab'),'The logarithm of a product is a sum.'],[`${t(j,'a')} + ${t(i,'b')}`,'Check the factor decomposition: you have changed the exponents.'],[`${t(i+1,'a')} + ${t(j,'b')}`,'Check the decomposition into factors.']],
+    ['Break down the number into prime factors.','Apply the product property.','Apply the power property and substitute.'],
+    `${Math.pow(2,i)*Math.pow(3,j)} = 2^(${i})·3^(${j}). log(${Math.pow(2,i)*Math.pow(3,j)}) = ${i}·log 2 + ${j}·log 3 = ${t(i,'a')} + ${t(j,'b')}.`);
+}
+
+/* ---------- Matemática financiera ---------- */
+function genFinanzas(){
+  const tipo=choice(['final','inicial','tiempo','tasa','mensual','cuota','tae']);
+  const C=choice([1000,1500,2000,3000,4000,5000,6000,8000]), r=choice([2,2.5,3,3.5,4,4.5,5,6]), n=rnd(3,12), i=r/100;
+  const R=num(r), F=num(1+i), e2=x=>dec(r2(x),2);
+  const mk=(q,v,h,s,diag)=>({qHtml:q,answer:r2(v),aprox:[v],hints:h,steps:s,diag});
+  if(tipo==='final'){const v=C*Math.pow(1+i,n);
+    return mk(`Inverts <b>${C} €</b> to the <b>${R} % of annual compound interest</b> during <b>${n} years</b>. What capital will you have at the end? (in €, 2 decimal places)`,v,
+      ['Is the interest for each year calculated on the initial capital or on the accumulated capital?','C = C₀·(1 + r)ᵗ, r for one.','Do not round the power before multiplying.'],
+      `C = ${C}·${F}^(${n}) ≈ ${e2(v)} €.`,[[C*(1+i*n),'You have calculated simple interest. In the compound the factor rises to the number of years.'],[C*Math.pow(1+i,n)-C,'That’s just the interests: they ask for the final capital.']]);}
+  if(tipo==='inicial'){const Cf=choice([5000,8000,10000,12000,15000]), v=Cf/Math.pow(1+i,n);
+    return mk(`What capital should be invested today in <b>${R} Annual compound %</b> to have <b>${Cf} €</b> within <b>${n} years</b>? (in €, 2 decimal places)`,v,
+      ['Here the unknown is the initial capital.','Write C = C₀·(1 + r)ᵗ and substitute C and t.','Solve for C₀ by dividing by the whole factor.'],
+      `${Cf} = C₀·${F}^(${n})  ⇒  C₀ = ${Cf}/${F}^(${n}) ≈ ${e2(v)} €.`,[[Cf*Math.pow(1+i,n),'You have multiplied: the starting capital has to be less than the end.'],[Cf/(1+i*n),'You\'ve used simple interest.']]);}
+  if(tipo==='tiempo'){const Cf=C+choice([500,1000,2000,3000]), v=Math.log(Cf/C)/Math.log(1+i);
+    return mk(`How many years it takes <b>${C} €</b> to become <b>${Cf} €</b> to the <b>${R} Annual compound %</b>? (2 decimal places)`,v,
+      ['The unknown is in the exponent.',`Plantea ${Cf} = ${C}·${F}ᵗ leave the power alone.`,'Take logarithms and do not round to the end.'],
+      `${F}ᵗ = ${Cf}/${C}  ⇒  t = log(${Cf}/${C})/log(${F}) ≈ ${e2(v)} years.`,[[(Cf-C)/(C*i),'You\'ve raised simple interest.'],[Math.log(Cf)/Math.log(1+i),'Before taking logarithms, divide by the initial capital.']]);}
+  if(tipo==='tasa'){const Cf=Math.round(C*Math.pow(1+i,n)), v=(Math.pow(Cf/C,1/n)-1)*100;
+    return mk(`A capital of <b>${C} €</b> becomes a <b>${Cf} €</b> in <b>${n} years</b> compound annual interest. How much percent per year has been applied? (2 decimals)`,v,
+      ['The unknown is at the base of power.','Leave the power alone (1 + r)ⁿ.',`Use the index root ${n} and pass the result to percent.`],
+      `(1 + r)^(${n}) = ${Cf}/${C}  ⇒  r = (${Cf}/${C})^(1/${n}) − 1 ≈ ${dec(v/100,4)}I mean, ${e2(v)} %.`,[[v/100,'It is on one side: they ask for the percentage.'],[(Cf/C-1)/n*100,'You’ve split interest evenly: that’s simple interest.']]);}
+  if(tipo==='mensual'){const v=C*Math.pow(1+i/12,12*n);
+    return mk(`Inverts <b>${C} €</b> to the <b>${R} % per year with monthly capitalization</b> during <b>${n} years</b>. Final Capital? (in €, 2 decimal places)`,v,
+      ['Interest is added every month, not every year.','The monthly rate is r/12 and the number of periods, 12·t.','Do not round r/12.'],
+      `C = ${C}·(1 + ${num(i)}/12)^(12·${n}) ≈ ${e2(v)} €.`,[[C*Math.pow(1+i,n),'You have capitalized once a year.'],[C*Math.pow(1+i,12*n),'You have used the annual rate each month: divide by 12.'],[C*Math.pow(1+i/12,n),'The number of periods is in months.']]);}
+  if(tipo==='cuota'){const P=choice([3000,6000,9000,12000,15000]), m=choice([12,24,36,48,60]), j=i/12, v=P*j/(1-Math.pow(1+j,-m));
+    return mk(`You request a loan from <b>${P} €</b> to the <b>${R} % per year</b>, to return in <b>${m} equal Monthly Fees</b>. What is the quota? (in €, 2 decimal places)`,v,
+      ['It is an amortization with constant quota.','a = C·i/(1 − (1 + i)⁻ⁿ), with i the monthly rate and n the number of quotas.','Calculate i = r/12 without rounding.'],
+      `i = ${num(i)}/12, n = ${m}.\na = ${P}·i/(1 − (1 + i)^(−${m})) ≈ ${e2(v)} €.`,[[P/m,'This is how you repay the loan without paying interest.'],[P*(1+i)/m,'The fee is calculated with the amortization formula, not distributing one year of interest.'],[P*i/(1-Math.pow(1+i,-m)),'You have used the annual rate: the fees are monthly.']]);}
+  const v=(Math.pow(1+i/12,12)-1)*100;
+  return mk(`A bank offers a <b>${R} Nominal % per year with monthly capitalization</b>. What is the APR (no committees)? (in %, 2 decimals)`,v,
+    ['APR is what actually grows 1 € in a year.','Calculate (1 + r/12)¹² and subtract 1.','Pass the result to percent.'],
+    `TAE = (1 + ${num(i)}/12)^(12) − 1 ≈ ${dec(v/100,4)}I mean, ${e2(v)} %.`,[[r,'That is the nominal rate: with monthly capitalization the APR is somewhat higher.'],[v/100,'It is on one side: they ask for the percentage.']]);
+}
+
+/* ---------- Razonamiento ---------- */
+function genRazonar(){
+  const tipo=choice(['error','error','extrana','negativa','suma','propiedad','acota']);
+  const caso=choice([[3,10,5,-2],[9,10,10,-1],[15,100,20,-5],[21,100,25,-4],[5,14,7,-2]].filter(c=>c[1]===10||c[1]===100));
+  const [h,P10,r,s]=caso, n=P10===10?1:2;
+  if(tipo==='error'){
+    const k=choice([0,1,2]);
+    const L1=k===0?`1) log(x + x − ${h}) = ${n}`:`1) log(x·(x − ${h})) = ${n}`;
+    const L2=k===0?`2) 2x − ${h} = ${P10}`:(k===1?`2) x·(x − ${h}) = ${n}`:`2) x·(x − ${h}) = ${P10}`);
+    const L3=k===0?`3) x = ${num((P10+h)/2)}`:(k===1?`3) x² − ${h}x − ${n} = 0`:`3) x = ${r} o x = −${-s}`);
+    const L4=k===2?`4) Soluciones: ${r} y −${-s}`:(k===1?`4) I stick with the root greater than ${h}`:`4) As x    ${h}, that's the solution`);
+    const why=['Check the property that brings together two logarithms.','Review how the definition of logarithm applies.','Check the conditions of existence.'];
+    const ops=[[['In step 1'],['In step 2'],['In step 4']][k], ...[['In step 1'],['In step 2'],['In step 4'],['None: It\'s okay']].filter((_,j)=>j!==k)];
+    ops[0]=[ops[0][0]]; for(let j=1;j<ops.length;j++) ops[j]=[ops[j][0],why[k]];
+    return opciones(`To solve <b>log x + log(x − ${h}) = ${n}</b>, a student writes:<span class="pasos">${L1} <small>(I'll check the conditions at the end)</small><br>${L2}<br>${L3}<br>${L4}</span>Where is the first mistake?`,ops,
+      ['Review each step separately: what rule do you use?','Product ownership, definition of logarithm and conditions of existence.','Substitute the final solutions into the initial equation.'],
+      [`The error is in step 1: log x + log(x − ${h}) = log(x·(x − ${h})), not the logarithm of the sum.`,
+       `The error is in step 2: log A = ${n} means A = 10^(${n}) = ${P10}.`,
+       `The error is in step 4: x = −${-s} does not meet x    ${h}. The only solution is x = ${r}.`][k]);
+  }
+  if(tipo==='extrana') return opciones(`By solving <b>log x + log(x − ${h}) = ${n}</b> salen x = ${r} y x = −${-s}. Why is it discarded x = −${-s}?`,
+    [[`Because in the initial equation there are arguments that are not positive`],['Because negative solutions are never worth','A negative solution can be valid: it is decided by the sign of each argument.'],
+     ['Because a logarithmic equation has only one solution','You can have zero, one or two solutions.'],['Because it does not meet the second degree equation','Yes, it does: the problem is in the original equation.']],
+    ['Substitute the value into the initial equation.','Look at the sign of each argument.','The condition is checked before the logarithms are put together.'],
+    `With x = −${-s}The arguments x and y x − ${h} are negative and their logarithms do not exist.`);
+  if(tipo==='negativa'){const b=choice([2,3,5]), m=rnd(2,3), v=Math.pow(b,m);
+    return opciones(`Is it valid <b>x = −${v}</b> as a solution of <b>log<sub>${b}</sub>(−x) = ${m}</b>?`,
+      [[`Yes, because the argument −x is valid ${v}, which is positive`],['Because x is negative','What should be positive is the argument, which here es −x.'],
+       ['There are no logarithms of negative numbers','The argument es −x, y with this value is positive.'],['Yes, because logarithms support any number','The argument of a logarithm has to be positive.']],
+      ['Identify what the argument is.','Substitute x in the argument.','Check your sign.'],`The argument es −x = ${v} > 0, y log_${b}(${v}) = ${m}.`);}
+  if(tipo==='suma') return opciones(`Is it true that <b>log(a + b) = log a + log b</b> for any a, b > 0?`,
+    [['Not in general: with a = b = 10, the first member is log 20 and the second is worth 2'],['Yes, it is the property of the sum','There is no property for the logarithm of a sum.'],
+     ['No, it can never be true','There are particular cases where yes, such as a = b = 2.'],['As long as a and b are greater than 1','The condition does not fix the property: try a counterexample.']],
+    ['To refute an equality, a counterexample suffices.','Try Powers of 10.','What does log a + log b really equal?'],
+    `log a + log b = log(a·b). With a = b = 10: log 20 ≈ 1.30, but log 10 + log 10 = 2. It only coincides when a + b = a·b.`);
+  if(tipo==='propiedad'){const b=choice([2,3,5]), c=choice([7,11,13]);
+    return opciones(`To resolve <b>${b}<sup>x</sup> = ${c}</b> is written <b>x·log ${b} = log ${c}</b>. What justifies it?`,
+      [['Logarithms are taken on both members and the power property is applied'],['The two members are divided between the base','The unknown is in the exponent: divide not the low.'],
+       ['Ownership of the product','Here there is not a product within the logarithm, but a power.'],['The exponent goes down multiplying without touching the other member','The same operation must be applied to both members.']],
+      ['What operation has been performed on the two members?','What was in the exponent?','Remember log(bˣ).'],`If two positive numbers are equal, their logarithms also: log(${b}ˣ) = log ${c}, y log(${b}ˣ) = x·log ${b}.`);}
+  const b=choice([2,3,5]), m=rnd(1,3), lo=Math.pow(b,m), hi=lo*b, v=rnd(lo+1,hi-1);
+  return opciones(`Without calculator: between which two integers is <b>log<sub>${b}</sub>(${v})</b>?`,
+    [[`Between ${m} and ${m+1}because ${lo} < ${v} < ${hi}`],[`Between ${m+1} and ${m+2}because ${v} > ${m+1}`,'Compare the number with powers of the base.'],
+     [`Between ${m-1} and ${m}because ${v} < ${hi}`,'Cuts the number between two consecutive powers.'],[`Between ${lo} and ${hi}because ${lo} < ${v} < ${hi}`,'The logarithm is the exponent, not the power.']],
+    ['Look for consecutive powers from the base.','What\'s the number?','The logarithm is among the corresponding exponents.'],
+    `${b}^(${m}) = ${lo} < ${v} < ${b}^(${m+1}) = ${hi}as the base logarithm ${b} it is growing, ${m} < log_${b}(${v}) < ${m+1}.`);
+}
+
+/* ---------- Diagnóstico del error ---------- */
+const txt=h=>h.replace(/<svg.*?<\/svg>/g,'').replace(/<sup>(.*?)<\/sup>/g,'^{$1}').replace(/<sub>(.*?)<\/sub>/g,'_{$1}').replace(/<[^>]+>/g,'').replace(/−/g,'-');
+function diagnostico(val,q){
+  if(q.opciones) return q.porque[val]||'';
+  const t=txt(q.qHtml), cerca=(a,b,e)=>Math.abs(a-b)<=(e||0.006);
+  if(q.par){
+    if(!val.length) return 'Yes, there is a solution: check the equation you get by removing logarithms.';
+    if(!q.par.length) return 'Substitute your values into the two equations. Look at the discriminant of the second degree equation.';
+    if(val[0]===q.par[1]&&val[1]===q.par[0]) return 'You have exchanged x and y: check the order and conditions of the statement.';
+    return 'Substitute your values into the two equations and check that x and y are positive.';
+  }
+  if(q.conjunto && /<sup>x<\/sup>/.test(q.qHtml)){
+    if(!val.length) return 'There is a solution: at least one value of t is positive. Calculate the x that corresponds to it.';
+    const extra=val.filter(v=>!q.conjunto.some(r=>cerca(r,v,1e-9))), falta=q.conjunto.filter(r=>!val.some(v=>cerca(r,v,1e-9)));
+    if(extra.length && extra.every(v=>(q.t||[]).includes(v))) return 'It seems you have given values of t: we need to undo the change and calculate x.';
+    if(!q.conjunto.length) return 'Check the equation at t: look at the discriminant and remember that t, being a positive base power, has to be positive.';
+    if(extra.length && !falta.length) return 'Sober a solution: replace it in the initial equation. Only positive values of t give solutions.';
+    if(falta.length && !extra.length) return 'A solution is missing: each positive value of t gives a value of x.';
+    return 'Your value does not meet the initial equation. Check the equation at t and how you undone the change.';
+  }
+  if(q.conjunto){
+    if(!val.length) return 'Yes, there is a solution: solve and check each value before discarding it.';
+    if(!q.conjunto.length) return 'Substitute your value into the initial equation: are all arguments positive?';
+    const extra=val.filter(v=>!q.conjunto.some(r=>cerca(r,v,1e-9))), falta=q.conjunto.filter(r=>!val.some(v=>cerca(r,v,1e-9)));
+    if(extra.length && !falta.length) return 'Substitute a solution into the initial equation and see if any arguments cease to be positive.';
+    if(falta.length && !extra.length) return 'A solution is missing: solve the equation completely and check each root. Do not discard a single by its sign.';
+    if(extra.some(v=>q.conjunto.some(r=>cerca(r,-v,1e-9)))) return 'Check the sign: check your value in the argument.';
+    return 'Substitute your value into the initial equation: check that the arguments are positive and that the two members match. Check out how you have gathered the logarithms and applied the definition.';
+  }
+  const L4=x=>+Math.log10(x).toFixed(4), c=[...(q.diag||[])];
+  let m;
+  if(m=t.match(/log_\{(\d+)\}\((\d+)\) usando/)){const b=+m[1],a=+m[2];
+    c.push([Math.log(b)/Math.log(a),'You have divided the reverse: the argument goes in the numerator.'],[Math.log10(a/b),'log(a)/log(b) is not log(a/b).'],[a/b,'We need to take logarithms before dividing.']);}
+  else if(m=t.match(/(\d+)\^\{x\} = (\d+)/)){const b=+m[1],a=+m[2];
+    c.push([Math.log(b)/Math.log(a),'You have divided backwards: x = log of the result by log of the base.'],[Math.log10(a/b),'log(a)/log(b) is not log(a/b).'],[a/b,'The unknown is in the exponent: it does not solve for dividing.']);}
+  else if(m=t.match(/(\d+)\^\{x\+(\d+)\}/)){c.push([q.answer+ +m[2],'You have given the value of the complete exponent (x plus the number): x is missing.']);}
+  const g={}; for(const d of t.matchAll(/log\((\d+)\)≈([\d,]+)/g)) g[d[1]]=parseFloat(d[2].replace(',','.'));
+  if(m=t.match(/calcula log\((.+)\) \(2/)){const e=m[1]; let x;
+    if(x=e.match(/^(\d+)·(\d+)$/)) c.push([g[x[1]]*g[x[2]],'The logarithm of a product is the sum of the logarithms, not its product.']);
+    if(x=e.match(/^(\d+)\/(\d+)$/)) c.push([g[x[1]]/g[x[2]],'The logarithm of a quotient is a subtraction, not a division.'],[g[x[2]]-g[x[1]],'You have subtracted the reverse: first the numerator.']);
+    if(x=e.match(/^(\d+)\^\{(\d)\}$/)) c.push([Math.pow(g[x[1]],+x[2]),'The exponent multiplies to the logarithm.']);
+    if(x=e.match(/^(\d+)\^\{(\d)\}·(\d+)$/)) c.push([x[2]*(g[x[1]]+g[x[3]]),'The exponent only affects its base, not the entire product.']);
+    if(x=e.match(/^(\d+)\/(\d+)\^\{(\d)\}$/)) c.push([x[3]*(g[x[1]]-g[x[2]]),'The exponent only affects the denominator.']);
+  }
+  if(m=t.match(/log_\{(\d+)\}\((?:1\/)?√?(\d+)\) = \?/)) c.push([+m[2]/+m[1],'The logarithm is not a division: it is the exponent to which the base must be raised.']);
+  if(/pH/.test(t)) c.push([-q.answer,'The minus sign of the pH formula is missing.']);
+  if(/decibelios/.test(t)) c.push([q.answer/10,'Don’t forget to multiply by 10.']);
+  if(m=t.match(/vida media de (\d+)/)) c.push([q.answer/+m[1],'You have calculated the number of periods: it is necessary to pass it to years.']);
+  for(const [v,msg] of c) if(isFinite(v)&&cerca(val,v)) return msg;
+  if(cerca(val,-q.answer,q.aprox?0.006:1e-9)&&q.answer!==0) return 'The absolute value is correct: check the sign.';
+  if(q.answer!==0&&cerca(val,1/q.answer,1e-6)) return 'You have obtained the inverse: check what goes in the base and what in the argument.';
+  if(q.aprox && Math.abs(val-q.answer)<=Math.max(0.06,Math.abs(q.answer)*0.005)) return 'You’re very close: you’ve probably rounded up early. Use all decimals and round only at the end.';
+  return 'Review the approach: which formula, property or definition corresponds to this statement. You can ask for a clue.';
+}
+
+/* ===== v10: cambio de variable, ecuaciones sin solución y sistemas ===== */
+const NOTA_SOL='<small>(several solutions: separate them with ; · if there is none, "no solution")</small>';
+const SIN=/^\s*(sin\s+soluci[oó]n|no\s+solutions?|(there\s+is|it\s+has|has)\s+no\s+solution|no\s+(tiene|hay)\s+soluci[oó]n|∅)\s*\.?\s*$/i;
+function genExpCambio(){
+  const a=choice([2,3,5]), B=a*a, top=a===2?3:2, caso=choice(['dos','dos','una','una','ninguna']);
+  const termino=(c,t)=>c===0?'':` ${c>0?'+':'−'} ${t===''?Math.abs(c):(Math.abs(c)===1?'':Math.abs(c)+'·')+t}`;
+  let t1,t2,b,c,sols;
+  if(caso==='dos'){ const m=rnd(0,top-1), n=rnd(m+1,top); t1=Math.pow(a,m); t2=Math.pow(a,n); b=-(t1+t2); c=t1*t2; sols=[m,n]; }
+  else if(caso==='una'){ const m=rnd(0,top); t1=Math.pow(a,m); let k=rnd(1,6); if(k===t1) k++; t2=-k; b=-(t1-k); c=-t1*k; sols=[m]; }
+  else if(Math.random()<0.5){ const j=rnd(1,4), k=rnd(1,6); t1=-j; t2=-k; b=j+k; c=j*k; sols=[]; }
+  else { const p=rnd(1,3), q=rnd(1,4); t1=t2=null; b=-2*p; c=p*p+q; sols=[]; }
+  const ec=`${B}<sup>x</sup>${termino(b,`${a}<sup>x</sup>`)}${termino(c,'')} = 0`;
+  const pol=`t²${termino(b,'t')}${termino(c,'')} = 0`;
+  let fin;
+  if(t1===null) fin=`The discriminant is negative: there is no real value of t. The equation has no solution.`;
+  else { fin=`t = ${String(t1).replace('-','−')} o t = ${String(t2).replace('-','−')}.\nComo t = ${a}ˣ > 0, `+
+    (sols.length===2?`are worth both: x = ${sols[0]} y x = ${sols[1]}.`:sols.length===1?`solo vale t = ${t1}, y ${a}ˣ = ${t1} da x = ${sols[0]}.`:`there is no solution: the equation has no solution.`); }
+  return {qHtml:`Resolves: <b>${ec}</b> ${NOTA_SOL}`, conjunto:sols, answer:sols[0], t:t1===null?[]:[t1,t2],
+    hints:[`Look at what ${B}ˣ is the square of ${a}ˣ.`,`Make the change t = ${a}ˣ and write the second degree equation in t.`,`Solve in t and remember what values you can take ${a}ˣ before undoing the change.`],
+    steps:`Variable change: t = ${a}ˣ, with t > 0; ${B}ˣ = t².\n${pol}\n${fin}`};
+}
+function genLogSinSolucion(){
+  const b=choice([10,2,3]), lg=b===10?'log':`log<sub>${b}</sub>`;
+  const hints=['Before operating, write the condition of existence: every argument must be positive.','The two members are logarithms of the same basis: they match arguments.','Check the value obtained in the two arguments of the initial equation.'];
+  let ec,steps;
+  if(Math.random()<0.5){ const a=rnd(3,8), c=rnd(1,a), x=c-a;
+    ec=`${lg}(x − ${a}) = ${lg}(2x − ${c})`;
+    steps=`Conditions: x    ${a} y 2x > ${c}, i.e. x    ${a}.\nx − ${a} = 2x − ${c}  →  x = ${String(x).replace('-','−')}.\nNo cumple x > ${a}The equation has no solution.`; }
+  else { const h=rnd(2,6), k=h+2*rnd(1,3), x=(h+k)/2;
+    ec=`${lg}(${h} − x) = ${lg}(x − ${k})`;
+    steps=`Conditions: x    ${h} y x > ${k}. There is no number that matches the two.\n If you match the arguments, it comes out.x = ${x}, which leaves the two arguments negative: the equation has no solution.`; }
+  return {qHtml:`Resolves: <b>${ec}</b> ${NOTA_SOL}`,conjunto:[],answer:undefined,hints,steps};
+}
+function genEcuacionesLog2(){
+  if(Math.random()<0.15) return genLogSinSolucion();
+  const q=genEcuacionesLog(); q.qHtml=q.qHtml.replace(/<small>.*?<\/small>/,'').trim()+' '+NOTA_SOL; return q;
+}
+function genEcuacionesExp2(){ return Math.random()<0.35?genExpCambio():genEcuacionesExp(); }
+
+function genSistemas(){
+  const tipo=choice(['suma','suma','resta','resta','doble','doble','vacio']);
+  const sis=(e1,e2,nota)=>`Resolve the system:<span class="pasos">${e1}<br>${e2}</span><small>${nota}Write x ; y in that order. If there is no solution, “no solution.”</small>`;
+  const h=['Write the conditions first: x > 0 and y > 0.','Convert the logarithmic equation into an equation without logarithms, with properties and definition.','Solve for an unknown, substitute and check the solutions under the conditions.'];
+  const mk=(qHtml,par,steps,hints)=>({qHtml,par,answer:par[0],hints:hints||h,steps});
+  if(tipo==='suma'){ const [x,y]=choice([[8,2],[5,4],[20,5],[25,4],[50,2],[9,4],[10,3],[6,2],[7,3],[12,5]]), S=x+y, P=x*y;
+    return mk(sis(`x + y = ${S}`,`log x + log y = log ${P}`,'The solution is requested with x > y. '),[x,y],
+      `Conditions: x > 0, y > 0.\nlog(x·y) = log ${P}  →  x·y = ${P}\n With y = ${S} − x:  x² − ${S}x + ${P} = 0  →  x = ${x} o x = ${y}\n With x > y: x = ${x}; y = ${y}.`); }
+  if(tipo==='resta'){ const [x,y,n]=choice([[5,2,1],[20,5,2],[25,4,2],[50,2,2],[40,25,3],[125,8,3],[200,5,3]]), D=x-y, P=x*y;
+    return mk(sis(`x − y = ${D}`,`log x + log y = ${n}`,''),[x,y],
+      `Conditions: x > 0, y > 0.\nlog(x·y) = ${n}  →  x·y = ${P}\n With x = y + ${D}:  y² + ${D}y − ${P} = 0  →  y = ${y} o y = −${x}.\ny = −${x} does not comply y > 0. Solution: x = ${x}; y = ${y}.`); }
+  if(tipo==='doble'){ const b=choice([10,2,3]), lg=b===10?'log':`log<sub>${b}</sub>`, i=rnd(1,3); let j=rnd(0,3); if(j===i) j=0;
+    const x=Math.pow(b,i), y=Math.pow(b,j), n=i+j, m=i-j, M=String(m).replace('-','−');
+    return mk(sis(`${lg} x + ${lg} y = ${n}`,`${lg} x − ${lg} y = ${M}`,''),[x,y],
+      `Conditions: x > 0, y > 0.\nWe call u = ${lg} x, v = ${lg} y:  u + v = ${n},  u − v = ${M}.\nSumando: 2u = ${2*i}  →  u = ${i}; after v = ${j}.\nx = ${b}^(${i}) = ${x}; y = ${b}^(${j}) = ${y}.`,
+      ['The unknowns appear only within equal logarithms: can you make a variable change?','Call u and v to the two logarithms and solve the linear system.','Undo the change with the definition of logarithm.']); }
+  const S=rnd(2,6), n=choice([1,2]), P=Math.pow(10,n);
+  return mk(sis(`x + y = ${S}`,`log x + log y = ${n}`,''),[],
+    `Conditions: x > 0, y > 0.\nx·y = ${P}. With y = ${S} − x:  x² − ${S}x + ${P} = 0.\nDiscriminante: ${S*S} − ${4*P} < 0. The system has no solution.`);
+}
+function parsePar(str){
+  if(SIN.test(str)) return [];
+  const p=str.split(';');
+  if(p.length!==2) return NaN;
+  const v=p.map(t=>parseInput(t.replace(/^\s*y\s*=/i,'')));
+  return v.some(isNaN)?NaN:v;
+}
+
+const coma=t=>t.replace(/(\d)\.(\d)/g,'$1,$2');
+Object.keys(generators).forEach(k=>{
+  const g=generators[k];
+  generators[k]=(...args)=>{
+    const q=g(...args); q.v=10;
+    if(!['aplicaciones','graficas','letras','finanzas','razonar'].includes(k)){ q.qHtml=coma(q.qHtml); q.hints=q.hints.map(coma); q.steps=coma(q.steps); }
+    q.qHtml=q.qHtml.replace(/\b(log|ln)\((\d+)\)=/g,'$1($2)≈');
+    /* admite también el cálculo con logaritmos de 4 decimales */
+    const m=k==='cambioBase'?q.qHtml.match(/log<sub>(\d+)<\/sub>\((\d+)\)/):(k==='ecuacionesExp'&&q.aprox?q.qHtml.match(/(\d+)<sup>x<\/sup> = (\d+)/):null);
+    if(m){ const b=+m[1], c=+m[2];
+      [Math.log10,Math.log].forEach(f=>{ const v=r2(+f(c).toFixed(4)/+f(b).toFixed(4)); if(v!==q.answer){ q.aprox.push(v); q.alt=v; } });
+      if(q.alt!==undefined) q.steps+=`\nIf you round the logarithms to 4 decimal places earlier, you can get out ${dec(q.alt,2)}: is accepted, but with all decimals is ${dec(q.answer,2)}.`;
+    }
+    return q;
+  };
+});
+
+function pickAdaptiveCat(){
+  const weights=realCategories.map(c=>{
+    const s=stats[c.id];
+    if(s.attempts===0) return 2;
+    return Math.max(0.5, 2 - (s.correct/s.attempts)*2);
+  });
+  const totalW=weights.reduce((a,b)=>a+b,0);
+  let r=Math.random()*totalW;
+  for(let i=0;i<realCategories.length;i++){
+    r-=weights[i];
+    if(r<=0) return realCategories[i].id;
+  }
+  return realCategories[0].id;
+}
+
+function newQuestion(){
+  if(mode==='examen' && exam){
+    if(exam.idx>=exam.questions.length){ finishExam(); return; }
+    const q=exam.questions[exam.idx];
+    actualCat=q.cat; current=q;
+    examProgress.textContent=`Question ${exam.idx+1} de ${exam.questions.length}`;
+  } else if(mode==='repaso'){
+    if(failedQueue.length===0){
+      alert('You\'ve gone over all your failures! 🎉');
+      setModeUI('practica'); newQuestion(); return;
+    }
+    const q=failedQueue[0];
+    actualCat=q.cat; current=q;
+  } else if(currentCat==='aleatorio'){
+    actualCat=pickAdaptiveCat();
+    current=generators[actualCat]();
+  } else {
+    actualCat=currentCat;
+    current=generators[currentCat]();
+  }
+  hintLevel=0; answered=false;
+  questionEl.innerHTML=current.qHtml;
+  intento=0;
+  pintaOpciones();
+  answerEl.value='';
+  answerEl.disabled=false;
+  feedbackEl.textContent='';
+  hintBox.style.display='none'; hintBox.textContent='';
+  stepsBox.style.display='none';
+  teoriaBox.style.display='none';
+  stepsBtn.disabled=true;
+  hintBtn.disabled=false;
+  checkBtn.disabled=false;
+  startTimer();
+  if(!tactil) answerEl.focus();
+}
+
+function pintaOpciones(){
+  const cont=document.getElementById('choices'), es=!!current.opciones;
+  cont.innerHTML='';
+  document.getElementById('inputRow').style.display=es?'none':'';
+  document.querySelector('.keys').style.display=es?'none':'';
+  checkBtn.style.display=es?'none':'';
+  document.getElementById('noSolBtn').style.display=(current.conjunto||current.par)?'':'none';
+  answerEl.placeholder=current.par?'x ; y':'Ej: -2, 2/3, 0,5';
+  if(!es) return;
+  current.opciones.forEach((o,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='choice';
+    b.innerHTML=`<b>${'ABCD'[i]})</b> <span>${o}</span>`;
+    b.onclick=()=>{ if(answered||b.disabled) return; registerAnswer(i,'ABCD'[i]+') '+o); };
+    cont.appendChild(b);
+  });
+}
+function marcaOpciones(val,final){
+  if(!current.opciones) return;
+  Array.from(document.getElementById('choices').children).forEach((b,i)=>{
+    if(i===val) { b.classList.add(val===current.answer?'ok':'mal'); b.disabled=true; }
+    if(final){ b.disabled=true; if(i===current.answer) b.classList.add('ok'); }
+  });
+}
+
+function skipQuestion(){
+  if(mode==='examen' && exam && !answered){
+    // si hay respuesta escrita, se registra; en blanco, se pide confirmación
+    if(!current.opciones && answerEl.value.trim()){ checkAnswer(); return; }
+    if(confirm('Leave this question blank? It will count as not correct.')) registerAnswer(NaN,'—');
+    return;
+  }
+  if(mode==='repaso' && !answered && !intento && failedQueue.length>1){ failedQueue.push(failedQueue.shift()); saveState(); }
+  newQuestion();
+}
+
+function nextHintLevel(){
+  if(!current || answered) return;
+  if(hintLevel>=current.hints.length){return;}
+  hintBox.style.display='block';
+  hintLevel++;
+  hintBox.innerHTML=current.hints.slice(0,hintLevel).map((h,i)=>`<b>${i+1}. ${NIVELES[i]}:</b> ${mat(h)}`).join('\n');
+  if(hintLevel>=current.hints.length){ hintBtn.disabled=true; }
+}
+
+function toggleSteps(){
+  if(!answered && intento===1){ cierra(false,'This is the solution'); return; }
+  stepsBox.style.display = stepsBox.style.display==='block' ? 'none' : 'block';
+  stepsBox.innerHTML=mat(current.steps);
+}
+
+function toggleTeoria(){
+  const open=teoriaBox.style.display==='block';
+  teoriaBox.style.display = open ? 'none' : 'block';
+  if(!open){
+    const key=(actualCat && TEORIA[actualCat]) ? actualCat : (TEORIA[currentCat]?currentCat:'exacto');
+    teoriaBox.innerHTML=mat(TEORIA[key]+(ERRORES[key]?'\n\n⚠ FREQUENTLY ERRORS\n'+ERRORES[key]:''));
+  }
+}
+
+function normaliza(str){
+  return str.trim().replace(/[€%]/g,'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/^x=/i,'').replace(/,/g,'.');
+}
+/* Solo admite un número o una fracción completos; cualquier otra cosa es NaN. */
+function parseInput(str){
+  const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\/([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(normaliza(str));
+  if(!m) return NaN;
+  const num=parseFloat(m[1]), den=m[2]===undefined?1:parseFloat(m[2]);
+  return den===0?NaN:num/den;
+}
+/* Varias soluciones separadas por «;» o «y». */
+function parseConjunto(str){
+  if(SIN.test(str)) return [];
+  const v=str.split(/;|\band\b|y/i).map(t=>t.trim()).filter(t=>t!=='').map(parseInput);
+  return v.length && !v.some(isNaN) ? v : NaN;
+}
+const vacio=v=>!Array.isArray(v) && isNaN(v);
+function esCorrecta(val,q){
+  if(vacio(val)) return false;
+  if(q.opciones) return val===q.answer;
+  if(q.par) return Array.isArray(val) && val.length===q.par.length && q.par.every((r,i)=>Math.abs(val[i]-r)<=1e-9*Math.max(1,r));
+  if(q.conjunto){
+    const u=val.filter((x,i)=>val.findIndex(z=>Math.abs(z-x)<1e-9)===i);
+    return u.length===q.conjunto.length && q.conjunto.every(r=>u.some(x=>Math.abs(x-r)<=1e-9*Math.max(1,Math.abs(r))));
+  }
+  if(q.aprox) return q.aprox.some(r=>Math.abs(val-r)<=0.005+1e-9);
+  return Math.abs(val-q.answer)<=1e-9*Math.max(1,Math.abs(q.answer));
+}
+
+function checkAnswer(){
+  if(!current || answered) return;
+  const raw=answerEl.value.trim();
+  const val=current.par?parsePar(raw):(current.conjunto?parseConjunto(raw):parseInput(raw));
+  if((!current.aprox || Math.abs(current.answer)>=100) && raw.split(/;|\band\b|y/i).some(t=>/^\s*[-−]?[1-9]\d{0,2}(\.\d{3})+(,\d+)?\s*[€%]?\s*$/.test(t))){
+    feedbackEl.textContent='⚠ Write thousands without points (1000) and decimals with comma.';
+    feedbackEl.style.color='var(--red)';
+    return;
+  }
+  if((current.conjunto||current.par) && /\d,\s+[-−]?\d/.test(raw)){
+    feedbackEl.textContent='⚠ The comma is the decimal separator. Separate the solutions with ; (e.g., 1; 4).';
+    feedbackEl.style.color='var(--red)';
+    return;
+  }
+  if(current.par && vacio(val)){
+    feedbackEl.textContent='⚠ Write the two values separated by ; in the order x ; y (e.g. 8; 2), or "no solution".';
+    feedbackEl.style.color='var(--red)';
+    return;
+  }
+  if(vacio(val)){
+    feedbackEl.textContent='⚠ Write only the value: a number or a fraction (e.g. 8, -2, 2/3, 0.5). Calculate the powers first.';
+    feedbackEl.style.color='var(--red)';
+    return;
+  }
+  registerAnswer(val,raw);
+}
+
+function cierra(correct,titulo){
+  answered=true; checkBtn.disabled=true; answerEl.disabled=true; hintBtn.disabled=true; stepsBtn.disabled=false;
+  marcaOpciones(-1,true);
+  feedbackEl.style.color=correct?'var(--green)':'var(--red)';
+  feedbackEl.textContent=`${titulo}: ${current.opciones?'ABCD'[current.answer]:formatAnswer(current).replace(/^sin solución$/,'‘no solution’')}.`;
+  stepsBox.innerHTML=mat(current.steps); stepsBox.style.display='block';
+  if(!tactil) nextBtn.focus({preventScroll:true});
+}
+
+function registerAnswer(val,rawDisplay){
+  if(intento===1 && mode!=='examen'){
+    const ok=esCorrecta(val,current);
+    marcaOpciones(val,false);
+    const ult=history[history.length-1]; if(ult) ult.segundoIntento=ok?'acierto':'fallo';
+    saveState();
+    cierra(ok, ok?'✅ Corrected on the second attempt. Solution':'❌ Not yet. The correct answer is');
+    if(!ok){ const d=diagnostico(val,current); if(d) feedbackEl.textContent+=' '+d; }
+    return;
+  }
+  checkBtn.disabled=true;
+  answered=true;
+  clearInterval(timerInterval);
+  const correct = esCorrecta(val,current);
+  const resp = vacio(val) ? '—' : (rawDisplay||String(val));
+  total++; stats[actualCat].attempts++;
+  if(correct){
+    score++; streak++; stats[actualCat].correct++;
+    if(streak>bestStreak) bestStreak=streak;
+  } else {
+    streak=0;
+  }
+  updateHeaderStats();
+  answerEl.disabled=true;
+  stepsBtn.disabled=false;
+  history.push({categoria:actualCat, modo:mode, pregunta:mathPlain(current.qHtml), respuestaCorrecta:formatAnswer(current), respuestaUsuario:resp, acierto:correct, tiempo:timerSec, pistasUsadas:hintLevel});
+
+  if(mode==='repaso'){
+    if(correct){ failedQueue.shift(); }
+    else { failedQueue.push(failedQueue.shift()); }
+    updateFailCount();
+  } else if(!correct){
+    // guardar la pregunta fallada para repaso (máx 30)
+    failedQueue.push(Object.assign({},current,{cat:actualCat}));
+    if(failedQueue.length>30) failedQueue.shift();
+    updateFailCount();
+  }
+
+  if(mode==='examen' && exam){
+    exam.results.push({qHtml:current.qHtml, user:current.opciones?resp.slice(0,2):resp, correctAns:current.opciones?formatAnswer(current):formatAnswer(current), ok:correct, steps:current.steps, diag:(!correct&&!vacio(val))?diagnostico(val,current):''});
+    if(correct) exam.correct++;
+    exam.time+=timerSec;
+    exam.idx++;
+    updateStatsTable(); saveState();
+    if(exam.idx>=exam.questions.length){ finishExam(); }
+    else { newQuestion(); }
+    return;
+  }
+
+  updateStatsTable();
+  saveState();
+  marcaOpciones(val,correct);
+  if(!correct){
+    intento=1; answered=false; answerEl.disabled=false; checkBtn.disabled=false;
+    hintBtn.disabled=hintLevel>=current.hints.length;
+    feedbackEl.style.color='var(--red)';
+    feedbackEl.textContent='❌ Not yet. '+diagnostico(val,current)+' You have a second try.';
+    if(!tactil && !current.opciones) answerEl.select();
+    if(feedbackEl.scrollIntoView) feedbackEl.scrollIntoView({block:'nearest'});
+    return;
+  }
+  showResult(correct);
+  if(current.aprox && Math.abs(val-current.answer)>0.005+1e-9) feedbackEl.textContent+=` The difference is accepted by the intermediate rounding; the reference value is ${dec(current.answer,2)}.`;
+}
+
+function updateHeaderStats(){
+  scoreEl.textContent=score;
+  totalEl.textContent=total;
+  streakEl.textContent=streak;
+  bestStreakEl.textContent=bestStreak;
+}
+function updateFailCount(){ failCountEl.textContent=failedQueue.length; }
+
+function mat(t){
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/log_(\d+|[a-z](?![a-z]))/g,'log<sub>$1</sub>')
+    .replace(/\^\(([^()]*)\)/g,'<sup>$1</sup>');
+}
+const NIVELES=['Strategy','Approach','First step'];
+function formatAnswer(q){
+  if(q.opciones) return 'ABCD'[q.answer]+') '+q.opciones[q.answer];
+  if(q.par) return q.par.length?`x = ${q.par[0]}; y = ${q.par[1]}`:'without solution';
+  if(q.conjunto && !q.conjunto.length) return 'without solution';
+  if(q.conjunto) return q.conjunto.map(x=>formatAnswer({answer:x})).join(' and ');
+  const ans=q.answer;
+  if(q.aprox && !q.frac) return '≈ '+dec(ans,2);
+  if(Number.isInteger(ans)) return ''+ans;
+  for(let d=2;d<=1000;d++){
+    const num=ans*d;
+    if(Math.abs(num-Math.round(num))<1e-9*d) return Math.round(num)+'/'+d;
+  }
+  return dec(ans,4);
+}
+
+function showResult(correct){
+  const sol=formatAnswer(current);
+  feedbackEl.style.color=correct?'var(--green)':'var(--red)';
+  feedbackEl.textContent=correct
+    ? `✅ Right! ${sol==='without solution'?'There is no solution':'Solution: '+sol}.${streak>=5?' Streak '+streak+' 🔥':''}`
+    : `❌ Wrong. The correct answer is ${sol==='without solution'?'‘no solution’':sol}. Review the resolution:`;
+  hintBtn.disabled=true;
+  if(!correct){ stepsBox.innerHTML=mat(current.steps); stepsBox.style.display='block'; }
+  if(!tactil) nextBtn.focus({preventScroll:true});
+}
+
+/* ===== EXAMEN ===== */
+function startExam(){
+  examOverlay.style.display='none';
+  const qs=[];
+  // 10 preguntas: las 7 categorías de cálculo + 3 de gráficas, letras, finanzas o razonamiento
+  const nuevas=barajar(['graficas','letras','finanzas','razonar','sistemas']).slice(0,3);
+  realCategories.filter(c=>!['graficas','letras','finanzas','razonar','sistemas'].includes(c.id)).map(c=>c.id).concat(nuevas)
+    .forEach(id=>{ const q=generators[id](); q.cat=id; qs.push(q); });
+  qs.sort(()=>Math.random()-0.5);
+  exam={questions:qs, idx:0, correct:0, results:[], time:0};
+  setModeUI('examen');
+  newQuestion();
+}
+
+function finishExam(){
+  clearInterval(timerInterval);
+  const n=exam.questions.length;
+  const nota=round2(exam.correct/n*10);
+  examGrade.textContent=`Note: ${(''+nota).replace('.',',')} / 10`;
+  examGrade.className='exam-grade '+(nota>=5?'aprobado':'suspenso');
+  const mins=Math.floor(exam.time/60), secs=exam.time%60;
+  examMeta.textContent=`${exam.correct} hits of ${n} · Total Time: ${mins>0?mins+' min ':''}${secs} s`;
+  examTableBody.innerHTML='';
+  exam.results.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}</td><td style="text-align:left">${r.qHtml}</td><td>${r.user}</td><td>${r.correctAns}</td><td>${r.ok?'✅':'❌'}</td>`;
+    examTableBody.appendChild(tr);
+    const tr2=document.createElement('tr');
+    tr2.innerHTML=`<td colspan="5" class="res"><details><summary>Show worked solution${r.ok?'':' and possible error'}</summary>${r.diag?`<p class="diag">${r.diag}</p>`:''}<div class="res-pasos">${mat(r.steps)}</div></details></td>`;
+    examTableBody.appendChild(tr2);
+  });
+  examOverlay.style.display='flex';
+}
+
+function exitExam(){
+  examOverlay.style.display='none';
+  exam=null;
+  setModeUI('practica');
+  newQuestion();
+}
+
+function updateStatsTable(){
+  statsBody.innerHTML='';
+  realCategories.forEach(c=>{
+    const s=stats[c.id];
+    const pct = s.attempts>0 ? Math.round((s.correct/s.attempts)*100) : 0;
+    const color = s.attempts===0 ? '#ccd6ec' : (pct>=75?'var(--green)':(pct>=50?'var(--orange)':'var(--red)'));
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="text-align:left">${c.label}</td><td>${s.correct}</td><td>${s.attempts}</td><td>${s.attempts>0?pct+'%':'—'}<div class="pct-bar"><div style="width:${pct}%;background:${color}"></div></div></td>`;
+    statsBody.appendChild(tr);
+  });
+}
+
+function exportCSV(){
+  if(history.length===0){alert('There is no history to export yet.');return;}
+  let csv='Categoria,Modo,Pregunta,RespuestaCorrecta,RespuestaUsuario,Acierto,TiempoSeg,PistasUsadas,SegundoIntento\n';
+  history.forEach(h=>{
+    const esc=(s)=>('' + s).replace(/"/g,'""');
+    csv+=`"${esc(catLabel[h.categoria]||h.categoria)}","${esc(h.modo||'practica')}","${esc(h.pregunta)}","${esc(h.respuestaCorrecta)}","${esc(h.respuestaUsuario)}","${esc(h.acierto)}","${esc(h.tiempo)}","${esc(h.pistasUsadas!==undefined?h.pistasUsadas:'')}","${esc(h.segundoIntento||'')}"\n`;
+  });
+  const blob=new Blob(["\uFEFF"+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='historial_logaritmos.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ==========================================================
+   EXAMEN IMPRIMIBLE (PDF)
+   ========================================================== */
+function shuffle(a){return a.slice().sort(()=>Math.random()-0.5);}
+
+function openPrintDialog(){
+  document.getElementById('printOverlay').style.display='flex';
+}
+function closePrintDialog(){ document.getElementById('printOverlay').style.display='none'; }
+function closePrintView(){ document.getElementById('printWrap').classList.remove('show'); document.body.style.overflow=''; }
+
+function printQuestions(n){
+  const qs=[]; let bag=[];
+  for(let i=0;i<n;i++){
+    if(bag.length===0) bag=shuffle(realCategories.slice());
+    const c=bag.pop();
+    let q=generators[c.id]();
+    for(let t=0;t<30&&qs.some(z=>z.qHtml===q.qHtml);t++) q=generators[c.id]();
+    q.cat=c.id;
+    qs.push(q);
+  }
+  return qs;
+}
+function printQuestionBlock(q, i, space, withHint){
+  let html=`<div class="pq"><div class="pq-head"><span class="pq-num">${i+1}.</span>`+
+    `<span>${q.qHtml}</span><span class="pq-pts">${catLabel[q.cat]}</span></div>`;
+  if(withHint && q.hints && q.hints.length) html+=`<div class="pq-hint">💡 ${mat(q.hints[0])}</div>`;
+  if(q.opciones) html+=`<div class="pq-ops">${q.opciones.map((o,j)=>`<div>${'ABCD'[j]}) ${o}</div>`).join('')}</div>`;
+  html+=`<div class="pq-space" style="height:${space}px">${q.opciones?'<small>Justification:</small>':''}</div>`;
+  return html+'</div>';
+}
+function printSolutionBlock(q, i, withSteps){
+  let html=`<div class="sol-item"><b>${i+1}.</b> ${q.qHtml}<br>`+
+    `<span class="ans">Solution: ${formatAnswer(q)}</span>`;
+  if(withSteps && q.steps) html+=`<div class="sol-steps">${mat(q.steps)}</div>`;
+  return html+'</div>';
+}
+function printModelSheets(qs, opts, modelo){
+  const hoy=new Date().toLocaleDateString('es-ES');
+  const base=Math.floor(1000/qs.length), extra=1000-base*qs.length;
+  const pts=i=>((base+(i<extra?1:0))/100).toFixed(2).replace(/\.?0+$/,'').replace('.',',');
+  const reparto=extra===0 ? `Every question is worth ${pts(0)} ${base===100?'point':'points'}.`
+    : `Questions 1 to ${extra} valen ${pts(0)} points; from the ${extra+1} to the ${qs.length}, ${pts(extra)}.`;
+  let h=`<div class="sheet">
+    <h2>Logarithms Exam${modelo?' · Model '+modelo:''}</h2>
+    <div class="sub">1st Baccalaureate · ${qs.length} preguntas${opts.teacher?' · '+opts.teacher:''}</div>
+    <div class="idline"><span>Name:</span><span style="max-width:120px">Group:</span><span style="max-width:130px">Date: ${hoy}</span></div>
+    <div class="instr">Solve the following questions. ${reparto} Total: 10 points.
+      Express the result as whole number, fraction or decimal (2 decimal) when indicated. Surround the final answer. In the questions with options, choose one and justify it.</div>`;
+  qs.forEach((q,i)=>{ h+=printQuestionBlock(q,i,opts.space,opts.hints); });
+  h+=`<div style="margin-top:18px;text-align:right;font-size:.8rem;color:#5b6a86">Nota: ______ / 10</div></div>`;
+  if(opts.solutions){
+    h+=`<div class="sheet">
+      <h2>Solution Sheet${modelo?' · Model '+modelo:''}</h2>
+      <div class="sub">Logarithms Test · Teacher Use</div>`;
+    qs.forEach((q,i)=>{ h+=printSolutionBlock(q,i,opts.steps); });
+    h+=`<div style="margin-top:14px;font-size:.75rem;color:#5b6a86">Criteria: ${reparto} Evaluate the intermediate steps even if the final result is not correct.</div></div>`;
+  }
+  return h;
+}
+function buildPrintExam(){
+  const opts={
+    count:parseInt(document.getElementById('pCount').value,10),
+    space:parseInt(document.getElementById('pSpace').value,10),
+    models:parseInt(document.getElementById('pModels').value,10),
+    solutions:document.getElementById('pSolutions').checked,
+    steps:document.getElementById('pSteps').checked,
+    hints:document.getElementById('pHints').checked,
+    teacher:(document.getElementById('pTeacher').value||'').trim()
+  };
+  let html='';
+  if(opts.models===2){
+    html += printModelSheets(printQuestions(opts.count), opts, 'A');
+    html += printModelSheets(printQuestions(opts.count), opts, 'B');
+  } else {
+    html = printModelSheets(printQuestions(opts.count), opts, '');
+  }
+  document.getElementById('printSheet').innerHTML=html;
+  closePrintDialog();
+  const w=document.getElementById('printWrap');
+  w.classList.add('show'); w.scrollTop=0; document.body.style.overflow='hidden';
+}
+
+loadState();
+updateHeaderStats();
+updateFailCount();
+renderTabs();
+updateStatsTable();
+newQuestion();
+</script>
+</body>
+</html>

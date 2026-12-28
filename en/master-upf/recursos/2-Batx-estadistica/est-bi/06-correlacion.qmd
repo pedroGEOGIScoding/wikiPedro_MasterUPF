@@ -1,0 +1,160 @@
+---
+title: "Topic 2.6 Linear correlation"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 6 of 8)"
+filename: 06-correlacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Pearson correlation coefficient r. Formula, properties, interpretation, coefficient of determination r squared and frequent errors when interpreting the linear association."
+categories: [Statistics, Two-dimensional statistics, Correlation, Pearson, coefficient of determination, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Why we need more than covariance
+
+Covariance has already given us two useful things: ** the sign** of linear association and ** an idea of its magnitude**. However, there is one major flaw: it depends on the **units** where we measure $X$ e $Y$.
+
+- If we express $Y$ in hours and then pass it to minutes, all $y_i$ are multiplied by $60$ and the covariance is also multiplied by $60$. The ratio ** has not changed**, but the number has.
+- In addition, two pairs of variables can have very different value covariances and yet describe a very different relationship **just as strong**.
+
+In order to ** compare** different situations and to be able to say “this correlation is strong” or “this correlation is weak” absolutely, we scale the covariance by dividing it by the product of marginal standard deviations.
+
+## Definition of the Pearson correlation coefficient
+
+It's called **pearson's linear correlation coefficient** between $X$ e $Y$ to the number
+
+$$
+r = \dfrac{\sigma_{XY}}{\sigma_X\, \sigma_Y}.
+$$
+
+It is, therefore, covariance ** standardized **. Since $\sigma_X$ and $\sigma_Y$ are always positive, the sign of $r$ coincides with the sign of covariance.
+
+::: {.callout-important}
+## Essential properties of $r$
+
+- It is ** bound **: $-1 \le r \le 1$.
+- **It has no units**: it is a pure number.
+- Its **sign** it coincides with covariance.
+- If we multiply $X$ (or $Y$) by a positive constant, $r$ it does not change. If the constant is negative, $r$ it changes sign.
+- $r = \pm 1$ only if all points are **exactly** on a straight line.
+:::
+
+### Applet · Pearson correlation coefficient {.unnumbered}
+
+::: {#panel-correlacion .applet-panel data-applet-est2="correlacion"}
+:::
+
+## Pedagogical scale of intensity
+
+Interpreting $r$ is a sensitivity exercise. The following guide scale will help us during the course:
+
+| $|r|$ approx | Intensity |
+|---|---|
+| $0{,}00$–$0{,}20$ | practically non-existent |
+| $0{,}20$–$0{,}45$ | weak |
+| $0{,}45$–$0{,}75$ | moderate |
+| $0{,}75$–$0{,}95$ | strong |
+| $0{,}95$–$1{,}00$ | very strong |
+
+::: {.callout-warning}
+## There is no universal scale
+
+These bands are indicative and depend on the context. In physics one $r = 0{,}9$ it can be considered bad; in social science it can be exceptionally good. The above scale is useful for our class examples.
+:::
+
+## Guided example
+
+With the five pairs of the previous chapter:
+
+$$
+(1,2), (2,3), (3,5), (4,4), (5,6),
+$$
+
+we already knew that
+
+$$
+\bar{x} = 3, \quad \bar{y} = 4, \quad \sigma_{XY} = 1{,}8.
+$$
+
+We now calculate the marginal standard deviations:
+
+$$
+\sigma_X^2 = \dfrac{1 + 4 + 9 + 16 + 25}{5} - 3^2 = 11 - 9 = 2,\qquad \sigma_X = \sqrt{2} \approx 1{,}414.
+$$
+
+$$
+\sigma_Y^2 = \dfrac{4 + 9 + 25 + 16 + 36}{5} - 4^2 = 18 - 16 = 2,\qquad \sigma_Y = \sqrt{2} \approx 1{,}414.
+$$
+
+And we apply the formula:
+
+$$
+r = \dfrac{\sigma_{XY}}{\sigma_X\, \sigma_Y} = \dfrac{1{,}8}{\sqrt{2}\cdot \sqrt{2}} = \dfrac{1{,}8}{2} = 0{,}9.
+$$
+
+Interpretation: good health **positive** and **strong** between $X$ e $Y$. Our sight had predicted the same thing by observing the cloud.
+
+## The coefficient of determination $r^2$
+
+Raising $r$ squared gives the ** coefficient of determination **: EPMATHMARKEREP:
+
+$$
+r^2 = \dfrac{\sigma_{XY}^2}{\sigma_X^2\, \sigma_Y^2}.
+$$
+
+This number is between $0$ and $1$ and is usually expressed as a percentage. His interpretation is particularly clear:
+
+> $r^2$ is the variance ratio of $Y$ that is explained linearly by $X$ (or, by symmetry, the variance ratio of $X$ explained by $Y$).
+
+In the example above:
+
+$$
+r^2 = 0{,}9^2 = 0{,}81 = 81\ \%.
+$$
+
+That is, the $81\ \%$ of the variability of $Y$ is “captured” by a line from $X$. Only one $19\ \%$ is due to other factors.
+
+### Applet · Determination coefficient r² {.unnumbered}
+
+::: {#panel-determinacion .applet-panel data-applet-est2="determinacion"}
+:::
+
+## Correlation is not causation
+
+A $r$ proximate to $\pm 1$ only says that there is **linear association**. It says nothing about why. Before stating that $X$ ** cause ** $Y$ three alternatives must be ruled out:
+
+- **Inverse causation**: perhaps $Y$ is what causes $X$.
+- **Third variable **: perhaps a hidden variable $Z$ produces both changes in $X$ and $Y$ (it is the common cause of the famous ** spurious correlations**).
+- **Coincidence**: in small samples a $r$ high may appear by pure chance; in later courses you will learn to control that uncertainty with statistical tests.
+
+::: {.callout-note}
+## The didactic appointment
+
+“Correlation does not imply causation, but causation implies correlation.” The correlation is only one **first Indication** this leads to further research into the causes.
+:::
+
+## Common mistakes in interpreting $r$
+
+- Confusing $r$ with the slope of a straight line. The slope carries units and $r$ does not.
+- Extrapolate the interpretation of $r$ ** outside ** of the observed range.
+- Complete independence when $r = 0$. Only linear dependence ** is ruled out **.
+- Consider $r$ to be symmetric in units: watch out for the nonlinear transformations of $X$ or $Y$.
+- Announce causation from a high $r$.
+
+## Quick Review
+
+- $r = \dfrac{\sigma_{XY}}{\sigma_X \sigma_Y}$ it is always between $-1$ and $+1$.
+- It is a **pure number** and **comparable** between different situations.
+- Its sign coincides with that of covariance; its absolute value measures the intensity of the linear association ****.
+- $r^2$ measures the **proportion** variance of one variable explained linearly by the other.
+- $r$ **no ** is causal.

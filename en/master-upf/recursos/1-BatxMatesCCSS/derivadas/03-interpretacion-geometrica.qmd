@@ -1,0 +1,420 @@
+---
+title: "Topic 7.3 Geometric interpretation of the derivative"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Derived from a Function (Part 3 of 7)"
+filename: 03-interpretacion-geometrica
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The derivative at a point is the slope of the line tangent to the graph at that point. Equation of tangent and normal, tangents with conditions, sign of derivative and growth, and tangent as linear approximation."
+categories: [derived, Tangent Line, Normal Line, Pending, growth, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## The problem of the tangent line ("The derivative is the slope of the tangent line)
+
+Historically, the derivative was not born from a problem of velocities but from one of geometry: ** trace the tangent line to a curve at one of its points**. It’s the same concept, and here we’ll see why.
+
+Let’s start by specifying what a tangent is, because the idea of an elementary baccalaureate  “the line that touches the curve at a single point”  is incorrect.
+
+::: {.callout-important}
+## What is the tangent line?
+
+The line tangent to a curve at a point $P$ is that which, ** in the vicinity of $P$**, cuts the curve only into $P$ and leaves the curve always above or always below it.
+
+The two details matter:
+
+- ‘In the immediate vicinity’: the tangent may re-cut the curve **far** from the point. That doesn't disqualify her.
+- “Always above or always below”: a straight line that crosses the curve in $P$, leaving it to one side and the other, is not tangent even if it passes through $P$.
+:::
+
+::: {.callout-note}
+## An example that breaks your intuition
+
+Take $f(x)=x^{5}-3x^{2}-5x+3$ in point $(-1,4)$. His tangent line there is $y=6x+10$, and that line ** cuts back the curve ** at another point away.
+
+It is still the tangent in $(-1,4)$. The condition is local, not global. Check it in the tangent applet with `x^3-3x` and `a = 1`, which is a more manageable case.
+:::
+
+## From secants to tangent
+
+Here is the connection to the previous section, and it is the central argument of the subject.
+
+Let us take a fixed point $P\left(a,f(a)\right)$ and a moving point $Q\left(a+h,f(a+h)\right)$. The line that unites them is one **secant**, and we already know what its slope is: it is the average rate of variation.
+
+$$m_{\text{sec}}=\dfrac{f(a+h)-f(a)}{h}$$
+
+Now let's get closer $Q$ backwards $P$, i mean, let's $h\to 0$. The circling is about $P$, and at the limit it rests on the curve. That line limit is the tangent.
+
+$$\underbrace{\dfrac{f(a+h)-f(a)}{h}}_{\text{slope of the secant}}\quad\xrightarrow[h\to 0]{}\quad\underbrace{f'(a)}_{\text{slope of the tangent}}$$
+
+::: {.callout-important}
+## Geometric interpretation of the derivative
+
+Geometrically, $f'(a)$ is the **slope of the tangent line** to the graph of $f$ at the point $P\left(a,f(a)\right)$.
+:::
+
+This is the phrase that must be said by heart, and gives meaning to everything that comes after. The derivative, which we define with an abstract limit, turns out to be a visible object: an inclination.
+
+::: {.callout-warning}
+## Why the limit cannot be substituted by $h=0$
+
+If we put directly $h=0$, the Points $P$ and $Q$ they would be the same, and **at a single point pass infinite straight lines**. There would be no way to choose one.
+
+The limit is precisely the mechanism that allows us to speak of “the line for two points infinitely close” without falling into the absurdity of two equal points. Newton and Leibniz took years to clarify, and the ultimate rigor came a century and a half later.
+:::
+
+### Applet · From secants to tangent {.unnumbered}
+
+<div data-applet-der="secantes"></div>
+
+## Equation of the tangent line
+
+To write a line we need two data: **a point** through which it passes and ** its slope**. The derivative gives us the second, and the function itself the first.
+
+::: {.callout-important}
+## Equation of the tangent line
+
+The equation of the tangent line to the graph of $f$ at point $P\left(a,f(a)\right)$ is
+
+$$y-f(a)=f'(a)\cdot\left(x-a\right)$$
+:::
+
+::: {.callout-warning}
+## The Most Repeated Mistake of the Whole Issue
+
+Do not confuse $f(a)$ with $f'(a)$.
+
+- $f(a)$ is the ** height** of the point. It is on the left side of the formula.
+- $f'(a)$ is the **inclination** from the line. Multiply the parentheses.
+
+If you exchange them, you get a line that neither passes through the point nor has the correct slope. And there is a three-second check that detects it: ** substitute $x=a$ in the line line you have obtained and it should come out $f(a)$ **. Do it always.
+:::
+
+### Example solved 1 · With the definition
+
+Find the equation of the tangent line a $f(x)=\dfrac{4}{x-2}$ at the point of abscissa $x=3$.
+
+**Step 1 · Increasing the function.**
+
+$$f(3+h)-f(3)=\dfrac{4}{\left(3+h\right)-2}-\dfrac{4}{1}=\dfrac{4}{h+1}-4=\dfrac{4-4\left(h+1\right)}{h+1}=\dfrac{-4h}{h+1}$$
+
+**Step 2 · The derivative at the point.**
+
+$$f'(3)=\lim_{h\to 0}\dfrac{\dfrac{-4h}{h+1}}{h}=\lim_{h\to 0}\dfrac{-4}{h+1}=-4$$
+
+**Step 3 · The equation.** With $f(3)=4$ and $f'(3)=-4$:
+
+$$y-4=-4\left(x-3\right)\ \Longrightarrow\ y-4=-4x+12\ \Longrightarrow\ y=-4x+16$$
+
+**Check.** Substituting $x=3$: $y=-12+16=4$, that is $f(3)$. Right.
+
+### Solved example 2 · Two points of the same curve
+
+Calculate the equation of the tangent line a $f(x)=x-x^{2}$ at the points of abscissa $x=2$ and $x=-3$.
+
+The derivative function is $f'(x)=1-2x$, as will be seen in the next section.
+
+**In $x=2$:** $f(2)=2-4=-2$ and $f'(2)=1-4=-3$.
+
+$$y-\left(-2\right)=-3\left(x-2\right)\ \Longrightarrow\ y+2=-3x+6\ \Longrightarrow\ y=-3x+4$$
+
+**In $x=-3$:** $f(-3)=-3-9=-12$ and $f'(-3)=1+6=7$.
+
+$$y-\left(-12\right)=7\left(x+3\right)\ \Longrightarrow\ y+12=7x+21\ \Longrightarrow\ y=7x+9$$
+
+Watch for signs: $f(-3)=-12$ is negative, so $y-\left(-12\right)$ becomes $y+12$. And $x-\left(-3\right)$ becomes $x+3$. Parentheses are not ornaments.
+
+### Applet · Line tangent and line normal {.unnumbered}
+
+<div data-applet-der="tangente"></div>
+
+## Normal line
+
+::: {.callout-important}
+## Definition · Line normal
+
+The **normal Line** a curve at a point is perpendicular to the tangent at that point. Its equation is
+
+$$y-f(a)=\dfrac{-1}{f'(a)}\cdot\left(x-a\right)$$
+
+whenever $f'(a)\neq 0$.
+:::
+
+The reason is the relationship between slopes of perpendicular lines: if one has slope $m$, the other has slope $-\dfrac{1}{m}$.
+
+The two extreme cases deserve attention:
+
+| If... | The tangent is... | The normal is... |
+|---|---|---|
+| $f'(a)=0$ | horizontal, $y=f(a)$ | vertically, $x=a$ |
+| $f'(a)$ it does not exist because it is infinite | vertically, $x=a$ | horizontal, $y=f(a)$ |
+
+## Four types of tangent problem
+
+In exams, tangents are ordered in four different ways. The strategy changes depending on what data is missing.
+
+### Type 1 · Tangent in a known abscissa
+
+This is the direct case. Calculate $f(a)$, calculate $f'(a)$ and apply the formula. The above two examples are of this type.
+
+### Type 2 · Tangent in a known ordinate
+
+Find the tangents a $f(x)=x^{2}-3$ at the ordinate points $y=1$.
+
+**Step 1 · Find the points.** Now we give the $y$, so we solve:
+
+$$1=x^{2}-3\ \Longrightarrow\ x^{2}=4\ \Longrightarrow\ x=\pm 2$$
+
+There is **two** points: $\left(-2,1\right)$ and $\left(2,1\right)$. There will be two tangents.
+
+**Step 2 · The earrings.** With $f'(x)=2x$:
+
+$$f'(-2)=-4\qquad f'(2)=4$$
+
+**Step 3 · The two equations.**
+
+$$y-1=-4\left(x+2\right)\ \Longrightarrow\ y=-4x-7$$
+
+$$y-1=4\left(x-2\right)\ \Longrightarrow\ y=4x-7$$
+
+::: {.callout-tip}
+## Lesson of type 2
+
+When the data is ordered, it must be **solving an equation** several solutions can come out. A student who gives a single tangent has lost half of the exercise.
+:::
+
+### Type 3 · Tangents with a given slope
+
+Determine the tangents a $f(x)=\dfrac{x}{x^{2}+1}$ that are parallel to the axis of abscissas.
+
+Being parallel to the axis $x$ means having slope $0$, so the condition is $f'(x)=0$.
+
+**Step 1 · The derivative,** by the quotient rule of paragraph 6:
+
+$$f'(x)=\dfrac{1\cdot\left(x^{2}+1\right)-x\cdot 2x}{\left(x^{2}+1\right)^{2}}=\dfrac{-x^{2}+1}{\left(x^{2}+1\right)^{2}}$$
+
+**Step 2 · Match the slope.** A fraction is zero when its numerator is:
+
+$$-x^{2}+1=0\ \Longrightarrow\ x=\pm 1$$
+
+**Step 3 · The ordered ones.**
+
+$$f(1)=\dfrac{1}{2}\ \Longrightarrow\ A\left(1,\tfrac{1}{2}\right)\qquad f(-1)=-\dfrac{1}{2}\ \Longrightarrow\ B\left(-1,-\tfrac{1}{2}\right)$$
+
+**Step 4 · The tangents.** Since the slope is $0$, they are horizontal lines:
+
+$$y=\dfrac{1}{2}\qquad\text{and}\qquad y=-\dfrac{1}{2}$$
+
+::: {.callout-note}
+## Why this guy is the most important
+
+The points where $f'(x)=0$ are the **maximum and Minimum Candidates**. This exercise, which here seems like a geometry problem, is actually the engine of all the optimization problems you’ll see in the next topic: how much to charge to maximize revenue, what dimensions give the lowest cost, how many units to produce.
+:::
+
+### Type 4 · Earrings in cuts with shafts
+
+Find the slope of the tangent line a $f(x)=x^{2}+4x+3$ at the points where it intersects the axes $x$ and $y$.
+
+**Cuts with the shaft $x$:** resolve $x^{2}+4x+3=0$, that gives $x=-1$ and $x=-3$.
+
+**Cutting with the shaft $y$:** is $x=0$, with $f(0)=3$.
+
+With $f'(x)=2x+4$:
+
+$$f'(-1)=2\qquad f'(-3)=-2\qquad f'(0)=4$$
+
+The slopes are $2$, $-2$ and $4$ respectively. Notice that in the two cuts with the axis $x$ the slopes are opposite: it is the symmetry of the parabola with respect to its vertex, which is in $x=-2$.
+
+## The sign of the derivative and growth
+
+This is the application that gives the most performance, and it is deduced directly from the geometric interpretation.
+
+If $f'(a)>0$, the tangent in $a$ goes up. If $f'(a)<0$, go down. And since the tangent leans on the curve, the curve does the same.
+
+::: {.callout-important}
+## Growth criterion
+
+In an interval where $f'(x)>0$, the function $f$ is **increasing**.
+
+In an interval where $f'(x)<0$, the function $f$ is ** decreasing**.
+
+Where $f'(x)=0$, the tangent is horizontal: it is a candidate for maximum or minimum.
+:::
+
+::: {.callout-warning}
+## Two Common Confusions
+
+**Confusion 1 · Great is not the same as growing.** A function may be worth a million and be decreasing. The sign of $f'$ does not report the size of $f$, only its trend.
+
+**Confusion 2 · The interval has to be an interval.** The function $f(x)=\dfrac{1}{x}$ has $f'(x)=-\dfrac{1}{x^{2}}$, which is always negative ****. And yet $f$ is not decreasing in all its domain: $f(-1)=-1$ is less than $f(1)=1$, with $-1<1$.
+
+The reason is that the domain is **broken** into $x=0$. The criterion is applied in each range separately: $f$ decreases by $\left(-\infty,0\right)$ and decreases by $\left(0,+\infty\right)$, but not at the junction. Check it in the following applet with `1/x`.
+:::
+
+### Applet · The sign of $f'$ and growth {.unnumbered}
+
+<div data-applet-der="signo"></div>
+
+## The tangent as approximation
+
+If the tangent sticks to the curve near the point, then you can **substitute it** to make quick estimates. This idea is the basis of a huge amount of applied mathematics.
+
+::: {.callout-important}
+## Linear approximation
+
+For values of $x$ close to $a$,
+
+$$f(x)\approx f(a)+f'(a)\cdot\left(x-a\right)$$
+:::
+
+### Example solved · Estimating a root without calculator
+
+Estimamos $\sqrt{4{,}2}$. We take $f(x)=\sqrt{x}$ and $a=4$, because of $4$ we know the root.
+
+$$f(4)=2\qquad f'(4)=\dfrac{1}{2\sqrt{4}}=\dfrac{1}{4}$$
+
+$$\sqrt{4{,}2}\approx 2+\dfrac{1}{4}\cdot\left(4{,}2-4\right)=2+\dfrac{0{,}2}{4}=2+0{,}05=2{,}05$$
+
+The actual value is $2{,}0493\ldots$, so the error is about four ten thousandths. Not bad for a mental calculation.
+
+### Example solved · The approximation of the economy
+
+Let's take $f(x)=e^{x}$ in $a=0$. As $f(0)=1$ and $f'(0)=1$:
+
+$$e^{x}\approx 1+x\qquad\text{for }x\text{ small}$$
+
+This approximation justifies the fact that, for small interests, continuous compound interest and simple interest give almost the same thing. With an $2\%$, $e^{0{,}02}=1{,}0202$ in front of $1{,}02$: two thousandths of a difference. With an $50\%$, instead, $e^{0{,}5}=1{,}6487$ in front of $1{,}5$, and the approach is bad.
+
+::: {.callout-tip}
+## Critical thinking · How far can you extrapolate
+
+Many economic and social models that are presented as linear are, in fact, the most important **tangent** a phenomenon that is not. That’s fine as long as you don’t stray from the point where the model was fitted.
+
+The problem arises when extrapolating: “if sales grow $300$ units per month, in five years we will sell $18\,000$ more”. That phrase assumes that tangent is worth forever, and it’s almost never true. There is market saturation, competition, cycle changes.
+
+When you see a long-term linear forecast, ask yourself ** at what point the slope was calculated** and ** how far you have strayed from it**. The following applet lets you measure exactly that error.
+:::
+
+### Applet · The tangent as approximation {.unnumbered}
+
+<div data-applet-der="aproxima"></div>
+
+## Proposed activities
+
+**1.** Calculate the equation of the tangent line a $f(x)=x-x^{2}$ at the points of abscissa $x=2$ and $x=-3$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$y=-3x+4$ and $y=7x+9$. It is resolved in example 2 of paragraph 3.
+:::
+
+**2.** Find the point where the tangent a $f(x)=x^{2}-x$ intersects the abscissa axis, and write the tangents at those points.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+The cuts with the shaft $x$ are obtained from $x^{2}-x=0$, i.e $x\left(x-1\right)=0$, then $x=0$ and $x=1$.
+
+With $f'(x)=2x-1$: $f'(0)=-1$ and $f'(1)=1$.
+
+Tangent in $\left(0,0\right)$: $y=-x$.
+
+In $\left(1,0\right)$: $y-0=1\cdot\left(x-1\right)$, i.e. $y=x-1$.
+:::
+
+**3.** Determine the tangents a $f(x)=x^{3}-3x$ that are pending $m=0$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$f'(x)=3x^{2}-3$. So, the zero is equal to $3x^{2}=3$, then $x=\pm 1$.
+
+$f(1)=1-3=-2$ and $f(-1)=-1+3=2$.
+
+The tangents are $y=-2$ and $y=2$, two horizontal lines.
+
+These two points are the relative minimum in $\left(1,-2\right)$ and the relative maximum in $\left(-1,2\right)$. Check it in the applet of the sign of $f'$ with `x^3-3x`.
+:::
+
+**4.** Find the equation of the tangent line a $f(x)=\sin x+2\cos x$ at the point of abscissa $x=\dfrac{\pi}{2}$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$f'(x)=\cos x-2\sin x$.
+
+$f\left(\dfrac{\pi}{2}\right)=1+0=1$ and $f'\left(\dfrac{\pi}{2}\right)=0-2=-2$.
+
+$$y-1=-2\left(x-\dfrac{\pi}{2}\right)\ \Longrightarrow\ y=-2x+\pi+1$$
+
+In the tangent applet write `sin(x)+2cos(x)` and `a = 1.5708`.
+:::
+
+**5.** Determine the equation of the tangent line a $f(x)=\sin 2x-\cos x$ at the point of abscissa $x=\dfrac{\pi}{2}$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+By the chain rule of paragraph 7, $f'(x)=2\cos 2x+\sin x$.
+
+$f\left(\dfrac{\pi}{2}\right)=\sin\pi-\cos\dfrac{\pi}{2}=0-0=0$.
+
+$f'\left(\dfrac{\pi}{2}\right)=2\cos\pi+\sin\dfrac{\pi}{2}=-2+1=-1$.
+
+$$y-0=-1\left(x-\dfrac{\pi}{2}\right)\ \Longrightarrow\ y=-x+\dfrac{\pi}{2}$$
+:::
+
+**6.** Estimate $\sqrt{101}$ using the linear approximation at $a=100$, and calculate the error made.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$f(100)=10$ and $f'(100)=\dfrac{1}{2\cdot 10}=0{,}05$.
+
+$$\sqrt{101}\approx 10+0{,}05\cdot 1=10{,}05$$
+
+The real value is $10{,}049875\ldots$, then the absolute error is about $1{,}2$ hundred thousandths and the relative error, of $0{,}0012\%$.
+
+The approximation is so good because $1$ is a tiny distance compared to $100$. Try the applet with `x = 121` and you will see how it gets worse.
+:::
+
+**7.** Reason whether these statements are true or false, and correct the false ones.
+
+a) If $f'(a)=0$, then $f$ has a maximum or minimum in $a$.
+b) If $f'(a)>0$, then $f(a)>0$.
+c) The line tangent to a curve at a point cannot re-cut the curve.
+d) If $f$ is increasing in an interval, its derivative is positive in it.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+a) **Fake.** He's a candidate, not sure. In contrast, $f(x)=x^{3}$ has $f'(0)=0$ and in $x=0$ there is neither maximum nor minimum, because the function continues to grow. Correction: Yes $f'(a)=0$, then $a$ is a **candidate** relative extreme, and the sign of $f'$ on both sides.
+
+b) **Fake.** Confusing trend with value. For example: $f(x)=x-100$ in $a=0$ it has $f'(0)=1>0$ and $f(0)=-100<0$. The function goes up, but it's way down.
+
+c) **Fake.** The tangency condition is **local**. The tangent a $y=x^{3}-3x$ at $x=1$ cuts the curve again at another point.
+
+d) **Almost true, but inaccurate.** It can be positive or nullified at isolated points. For example: $f(x)=x^{3}$ is growing in $\mathbb{R}$ and yet $f'(0)=0$. Correction: Yes $f$ it’s growing, then $f'(x)\ge 0$.
+:::
+
+## What to take away from this section
+
+- $f'(a)$ is the **slope of the tangent line** in $P\left(a,f(a)\right)$. It is the same derivative of paragraph 2, viewed with geometric eyes.
+- The tangent is the **limit of secants**, and that's why the limit can't be substituted by $h=0$.
+- Equation of the tangent: $y-f(a)=f'(a)\left(x-a\right)$. Always check by substituting $x=a$.
+- The four types of problem: given abscissa, given ordinate, given slope and cuts with axes. Types 2 and 3 are usually **more than one solution**.
+- $f'>0$ it means growing and $f'<0$ decreasing, **interval by interval**, not in the union of separate intervals.
+- The tangent approximates the function close to the point, and the error grows away. Any long-term linear extrapolation deserves distrust.

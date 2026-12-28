@@ -1,0 +1,149 @@
+---
+title: "Topic 2.5 Dispersion Diagrams"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 5 of 8)"
+filename: 05-dispersion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Dispersion diagram as a central visual tool of two-dimensional analysis. How to draw it, how to read it, what typical shapes appear y why you always have to look at the cloud before calculating r."
+categories: [Statistics, Two-dimensional statistics, scattering diagram, Point Cloud, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is a scattering diagram
+
+A **scattering diagram** (or **point Cloud**) is a representation on the Cartesian plane in which each individual is placed according to his two values:
+
+- Horizontal axis: the variable $X$.
+- Vertical axis: the variable $Y$.
+- Each individual makes a point $(x_i, y_i)$.
+
+It is the basic visual tool of two-dimensional analysis. Before calculating any covariance or correlation coefficient, the cloud is drawn.
+
+::: {.callout-important}
+## Unwritten rule
+
+**First it is drawn, then calculated, finally interpreted.**
+
+A number (a covariance, a $r$) can be misleading if the form of the data has not been seen before. A $r \approx 0$ may correspond to a perfect parable; a $r$ very high may be due to a single outlier. The cloud avoids both errors.
+:::
+
+## How it is built
+
+To draw a scatter plot by hand or with the calculator, three steps are followed:
+
+1. Determine the ranges $[\min X, \max X]$ and $[\min Y, \max Y]$ to choose the scales of the axes.
+2. Mark on the horizontal axis the values of $X$ and on the vertical those of $Y$.
+3. Place each pair $(x_i, y_i)$ as a point.
+
+When two individuals coincide exactly on $(x, y)$, it is usual to point it out with a larger point or with a small number.
+
+## What to look for when the cloud is already drawn
+
+When reading a cloud, you should always look at the same four things: **direction**, **form**, **intensity** and **outliers**.
+
+### Address
+
+- If to increase $X$ tends to increase $Y$, the association is **direct** or positive.
+- If to increase $X$ tends to decrease $Y$, is **reverse** or negative.
+- If there is no clear trend, the association is practically zero.
+
+### Shape
+
+- If the cloud can be approximated by an **line**, the relationship is linear.
+- If you draw one **curve** (parabola, exponential...), the relationship is nonlinear.
+- If it is in the form of **fan** (wider at one end), we speak of heteroscedasticity; the relation is only approximately linear.
+
+### Intensity
+
+- How much **narrower** is the band of points around its trend, higher intensity.
+- How much **more dispersed**, less intensity.
+
+### Outliers
+
+- Points clearly remote from the rest can greatly influence covariance, $r$ and regression lines.
+- Before calculating it is useful to mark them and decide if they are errors, legitimate outliers or rare events.
+
+### Applet · Dispersion Diagram {.unnumbered}
+
+::: {#panel-dispersion .applet-panel data-applet-est2="dispersion"}
+:::
+
+## Typical clouds that will appear in the theme
+
+In class we will review, with real or laboratory data, six different clouds. Learning them from memory helps a lot to diagnose new situations.
+
+### Positive strong
+
+Aligned points rising to the right. Narrow band. Coefficient $r$ near $+1$. Classic example: hours of study and note.
+
+### Moderate or weak positive
+
+The upward trend is seen, but the band is wide.$r$ It moves between $+0{,}3$ and $+0{,}7$.
+
+### Strong negative
+
+Aligned points going down to the right. $r$ close to $-1$. Example: hours of video games and note, or tire pressure and wear.
+
+### Cloud without address
+
+The points occupy a more or less circular area with no clear trend.$r$ proximate $0$: **linear independence**.
+
+### Non-linear
+
+The dots draw a parabola, a U or an S. There is strong relationship, but $r$ can be almost $0$. Here the scatter plot saves from catastrophic errors.
+
+### A dominant outlier
+
+A single point far away can drag $r$ towards the $+1$ or the $-1$ although the rest of the cloud shows no trend. By eliminating that point the conclusion can change radically. It is another reason not to rely on the number alone.
+
+## A complete visual example
+
+Let’s return to the data pair from the previous chapter:
+
+$$
+(1,2), (2,3), (3,5), (4,4), (5,6).
+$$
+
+Your cloud:
+
+- It has **upward guidance **.
+- It has **form** approximately rectilinear.
+- The **intensity** is high: the points are close to an imaginary straight line.
+- There are no obvious outliers.
+
+All this will later fit with $\sigma_{XY} = 1{,}8$ and $r = 0{,}9$: they are the same conclusions that we have read by eye, but quantified.
+
+::: {.callout-tip}
+## Pedagogical Council
+
+When you solve an exercise, write **before** from the calculation your visual diagnosis: “strong positive”, “moderate negative”, “null”, “non-linear”. Then compare it with the $r$ obtained. If the number contradicts your diagnosis, there is something rare and you need to investigate.
+:::
+
+## When there is a lot of data
+
+If the number of individuals is very large, the point cloud can become saturated. Useful variants are then employed:
+
+- **Point diagram with transparency**, to see areas of concentration.
+- **Cloud with random sampling**, taking a representative subset.
+- **Contour diagram or hexbin**, which groups points by regions.
+
+These tools are typical of later courses or statistical software; in $2^{\circ}$ Bachillerato it is enough with well-drawn clouds of $10$ to $50$ individuals.
+
+## Quick Review
+
+- The scatter plot places each individual as a point $(x_i, y_i)$.
+- When they read it, they watch **direction, shape, intensity** and **atypical points**.
+- The cloud goes ** always earlier** than the covariance and correlation coefficient.
+- Different typical patterns: strong positive, strong negative, no direction, non-linear and with dominant outlier.
+- When $r$ it does not match what the cloud “says,” the number deceives, not the sight.

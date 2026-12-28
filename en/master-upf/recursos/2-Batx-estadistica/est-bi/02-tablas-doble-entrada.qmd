@@ -1,0 +1,153 @@
+---
+title: "Topic 2.2 Double Entry Tables"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 2 of 8)"
+filename: 02-tablas-doble-entrada
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Construction of double-entry tables. Joint absolute and relative frequencies, marginal totals, N-check and pedagogical reading of the joint information."
+categories: [Statistics, Two-dimensional statistics, Double entry table, joint frequencies, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## From messy list to table
+
+When we work with **few individuals** it is enough to list the pairs $(x_i, y_i)$. As soon as the sample is large or there are repeated values, that list becomes unreadable and it is convenient to order it in a **double entry table** (also called a contingency table or two-dimensional frequency table.
+
+The idea is simple: in the left margin the values other than $Y$ are placed, in the upper margin the values other than $X$, and in the interior it is noted ** how many individuals** present each combination.
+
+::: {.callout-important}
+## Golden rule for reading a double entry table
+
+- The **interior** describes the joint relationship between $X$ e $Y$.
+- The **lower margin** describes only $X$.
+- **Right margin** describes only $Y$.
+- The **lower right corner** is always $N$, the total.
+:::
+
+## Absolute frequency joint
+
+Let $x_1, x_2, \ldots, x_k$ be the values other than $X$ and $y_1, y_2, \ldots, y_p$ be the values other than $Y$. It is called ** absolute frequency joint ** of $(x_j, y_i)$ to the number of individuals that at the same time present $X = x_j$ and $Y = y_i$. Is denoted
+
+$$
+n_{ij} = \#\bigl\{k \in \{1,\ldots,N\} : x_k = x_j \text{ and } y_k = y_i\bigr\}.
+$$
+
+Its basic properties are:
+
+- $n_{ij} \ge 0$ for everything par.
+- $\displaystyle\sum_{i=1}^{p}\sum_{j=1}^{k} n_{ij} = N$.
+
+## Marginal total
+
+Adding each row or column of the interior we get the ** marginal totals**:
+
+- Total row $i$ (number of individuals with $Y = y_i$):
+
+$$
+f_{i\bullet} = \sum_{j=1}^{k} n_{ij}.
+$$
+
+- Column total $j$ (number of individuals with $X = x_j$):
+
+$$
+f_{\bullet j} = \sum_{i=1}^{p} n_{ij}.
+$$
+
+Marginal totals are the **marginal distributions** of $Y$ and $X$ respectively. If we add up all the row totals (or all the column totals) we get $N$:
+
+$$
+\sum_{i=1}^{p} f_{i\bullet} = \sum_{j=1}^{k} f_{\bullet j} = N.
+$$
+
+::: {.callout-tip}
+## Quick check
+
+Each time you fill in or read a double-entry table, check that the sum of row totals matches the sum of column totals. That number has to be $N$. If it does not match, there is a counting error.
+:::
+
+## Joint relative frequency
+
+The absolute frequency $n_{ij}$ becomes relative (or proportion) by dividing by $N$:
+
+$$
+h_{ij} = \dfrac{n_{ij}}{N}.
+$$
+
+Its properties are:
+
+- $0 \le h_{ij} \le 1$.
+- $\displaystyle\sum_{i,j} h_{ij} = 1$.
+
+Multiplying by $100$ we get percentages. The percentages are comfortable to compare tables of very different sizes.
+
+## Guided example: study hours and note
+
+We took $50$ students who declared the weekly hours devoted to the study (grouped in $2$, $4$ and $6$ hours) and the grade obtained (in sections $4$, $6$, $8$ and $10$). The observed table is:
+
+| Note \\ Hours | 2 | 4 | 6 |
+|---|---|---|---|
+| 4 | 6 | 2 | 0 |
+| 6 | 5 | 6 | 3 |
+| 8 | 2 | 7 | 6 |
+| 10 | 1 | 3 | 9 |
+
+Marginal totals are:
+
+- Rows ($Y$): $8, 14, 15, 13$ (with note $4, 6, 8, 10$ respectively).
+- Columns ($X$): $14, 18, 18$ (with study $2, 4, 6$ respectively).
+- Total: $N = 50$.
+
+We can calculate for example the joint relative frequency of “study $6$ hours and draw $10$”:
+
+$$
+h_{4,3} = \dfrac{n_{4,3}}{N} = \dfrac{9}{50} = 0{,}18 = 18\ \%.
+$$
+
+This number says that the $18\ \%$ of the sample studies a lot ** and ** gets the maximum note.
+
+::: {.callout-note}
+## Rows or columns, which goes first?
+
+In this course we agree that the first subscript of $n_{ij}$ is the ** row** (value of $Y$) and the second the ** column** (value of $X$). It’s a deal: it only matters to keep it.
+:::
+
+### Applet · Double-entry table {.unnumbered}
+
+::: {#panel-tabla2d .applet-panel data-applet-est2="tabla2d"}
+:::
+
+## What a Relationship Looks Like on the Table
+
+In one **double entry table** is also perceived (although less visually than in the cloud) if there is a relationship between $X$ e $Y$:
+
+- If individuals focus on the **main Diagonal** (little study and low note, much study and high note), there are **positive relationship**.
+- If they concentrate on the **secondary Diagonal**, the relationship is **negative**.
+- If they are distributed proportionally among all the boxes, there is hardly any dependence.
+
+## Frequent errors when constructing the table
+
+When preparing a double-entry table, these failures usually appear, which should be avoided:
+
+- Confound the role of $X$ and $Y$ and place the data upside down. Before counting, you have to decide which variable goes in rows and which in columns.
+- Forget the zeros: if a box has no individual, you have to write $0$; do not leave it blank.
+- Add marginal totals badly. A mismatch between the sum of rows and columns is always a count error.
+- Do not check that $\sum n_{ij} = N$.
+
+## Quick Review
+
+- A double-entry table organizes pairs $(x_i, y_i)$ by squares.
+- **Combined absolute frequency**$n_{ij}$ counts how many individuals are in each cell.
+- The ** marginal totals ** $f_{i\bullet}$ and $f_{\bullet j}$ are the marginal distributions of $Y$ and $X$.
+- ** The relative frequency joint ** is $h_{ij} = n_{ij}/N$; their sum totals are worth $1$.
+- Before calculating means or covariances, it is always checked that the table adds $N$.

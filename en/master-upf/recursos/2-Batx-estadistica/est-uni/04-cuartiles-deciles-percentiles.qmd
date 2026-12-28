@@ -1,0 +1,62 @@
+---
+title: "Topic 1.4 Quartiles, deciles and percentiles"
+subtitle: "Statistics · 2nd Baccalaureate   One-dimensional Statistics (Part 4 of 8)"
+filename: 04-cuartiles-deciles-percentiles
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Non-central position measurements that are quartiles, deciles and percentiles; discrete calculation and linear interpolation in grouped data."
+categories: [Statistics, Quartiles, Deciles, Percentiles, Interpolation, RIC, 2 Batx]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Positions, not averages
+
+The quantiles order the population. $Q_1$, $Q_2$ and $Q_3$ leave below 25%, 50% and 75% of the data. $Q_2$ is the median.
+
+The Deciles $D_k$ divided into ten parts; the percentiles $P_k$, in a hundred. It is true $Q_1=P_{25}$, $Q_2=P_{50}$, $Q_3=P_{75}$, and $D_k=P_{10k}$.
+
+### Applet · Discreet quantiles {.unnumbered}
+
+<div data-applet-est1="cuantiles"></div>
+
+## Grouped data: interpolation
+
+When the quantile falls into a class, it approaches assuming uniform distribution within the interval:
+
+$$
+P_k=L_i+\dfrac{\dfrac{k\,N}{100}-F_{i-1}}{f_i}\cdot a_i
+$$
+
+where $L_i$ is the lower limit of the class, $F_{i-1}$ the previous cumulative, $f_i$ its frequency, and $a_i$ the amplitude.
+
+::: {.callout-important}
+## First locate the class
+
+Find the first cumulative frequency that reaches the requested position. Only after interpolations. Using the frequency of a wrong class gives a numerically reasonable and completely false result.
+:::
+
+### Applet · Linear Interpolation {.unnumbered}
+
+<div data-applet-est1="interpolacion"></div>
+
+## Interquartile rank
+
+$$
+\text{RIC}=Q_3-Q_1
+$$
+
+$\text{RIC}$ measures the central 50% amplitude and resists extreme values better than the total travel. It is the measure that organizes the box diagram.
+
+## Activities
+
+**1.** With pie sales 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, calculate $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ and $P_{36}$.
+
+**2.** In an 80-question test with 600 people, calculate modal, median, $D_8$ and $P_{73}$ intervals from classes and frequencies given in the workbook.
+
+**3.** Explain what it means for a note to be $P_{90}$.

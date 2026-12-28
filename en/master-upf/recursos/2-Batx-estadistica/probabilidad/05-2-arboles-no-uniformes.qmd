@@ -1,0 +1,545 @@
+---
+title: "Topic 4.5 Non-uniform trees and practice"
+subtitle: "Statistics · Baccalaureate 2nd   Probability part 1"
+filename: 05-2-arboles-no-uniformes
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Experiments in which the Cartesian product fails, Fermat and Roberval's historical paradox of equiprobability, a broad block of resolved activities with weighted trees, and the bridge to Laplace's definition of probability."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+In the previous section all the trees had the same shape in all its branches: the second stage was always to “extract a ball” or always to “throw the dice”. Now let’s break that comfort, because real statements break it frequently.
+
+## Non-uniform trees: when Cartesian product fails
+
+All of this means that the second stage always has the **the same number of possible outcomes**, and in fact of the **same nature**. But that doesn't always happen.
+
+::: {.callout-warning}
+## When it ceases to be valid $|E| = n_1 \cdot n_2$
+
+If the second stage ** depends on what came out in the first not only in its probabilities, but in its own list of results**, then there is no single Cartesian product and the formula $|E| = n_1 \cdot n_2$ is no longer valid. The cardinal needs to get it **adding by blocks**.
+:::
+
+### Example solved: die, coin or urn {.unnumbered}
+
+A dice is thrown. If it comes out even, a coin is thrown; if it comes out odd, a ball is extracted from an urn with 3 numbered balls. Describe $E$ and calculate the probability of getting face.
+
+Step 1. I recognize the structure. The first stage has 6 results, but the second ** changes in nature**: sometimes it is $\{C, X\}$ and sometimes it is $\{1, 2, 3\}$. There is no single Cartesian product.
+
+Step 2. I describe $E$ by blocks:
+
+$$
+E = \{2C, 2X, 4C, 4X, 6C, 6X\} \cup \{1{\cdot}1, 1{\cdot}2, 1{\cdot}3, 3{\cdot}1, 3{\cdot}2, 3{\cdot}3, 5{\cdot}1, 5{\cdot}2, 5{\cdot}3\}
+$$
+
+Step 3. The cardinal is obtained by adding blocks, not multiplying:
+
+$$
+|E| = 3 \cdot 2 + 3 \cdot 3 = 6 + 9 = 15
+$$
+
+Step 4. The probability of face. They only provide the three paths that pass through “pair”, and each one is worth $\tfrac{1}{6}\cdot\tfrac{1}{2}$:
+
+$$
+P(\text{face}) = \frac{3}{6}\cdot\frac{1}{2} = \frac{1}{4}
+$$
+
+Step 5. Global check. The “pair” branch provides 6 probability paths
+
+$$
+\frac{1}{6}\cdot\frac{1}{2} = \frac{1}{12},
+$$
+
+i.e $\tfrac{6}{12} = \tfrac{1}{2}$. The “odd” branch provides 9 probability paths
+
+$$
+\frac{1}{6}\cdot\frac{1}{3} = \frac{1}{18},
+$$
+
+i.e $\tfrac{9}{18} = \tfrac{1}{2}$. Total: $1$ $\checkmark$.
+
+**Final comment.** The 15 Elementary Events **no** are equal: six are worth $\tfrac{1}{12}$ and nine are worth $\tfrac{1}{18}$. If someone were to count “favorable cases based on possible cases” he would say that $P(\text{face}) = \tfrac{3}{15} = 0{,}2$, and he would be **wrong **: the answer is $0{,}25$. This is the most serious mistake that can be made in the whole subject.
+
+::: {.callout-important}
+## As soon as the branches cease to be uniform, the tree is obligatory
+
+The double-entry table and the direct combinatorics become **useless**, and the tree goes from being comfortable to essential. This is exactly the type of structure on which the theorems of the **total Probability** and of **Bayes**, which you will study in the following topic.
+:::
+
+### Example Resolved: Currency that is relaunched {.unnumbered}
+
+A coin is tossed. If heads, a dice is thrown; if crosses, the coin is thrown again. Describe $E$, calculate $|E|$ and check that the probabilities add up to 1.
+
+Step 1. Sample space per block:
+
+$$
+E = \{C1, C2, C3, C4, C5, C6, XC, XX\} \Rightarrow |E| = 6 + 2 = 8
+$$
+
+Step 2. Probability of each block. Six Paths of
+
+$$
+\frac{1}{2}\cdot\frac{1}{6} = \frac{1}{12}
+$$
+
+and two paths of
+
+$$
+\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4} .
+$$
+
+Step 3. Sum:
+
+$$
+\frac{6}{12} + \frac{2}{4} = \frac{1}{2} + \frac{1}{2} = 1 \ \checkmark
+$$
+
+**Final comment.** Non-uniform tree and non-equiprobable elementary events: $XC$ is three times more likely than $C3$, although both are "a result" of the experiment. Question to think about: what is the most likely outcome of this experiment? It $XC$ or $XX$, tied to $\tfrac14$, not any of those who have given.
+
+### Example Resolved: Second Chance Exam {.unnumbered}
+
+A student passes the June exam with probability $0{,}6$. If he approves, he doesn't do anything else. If you suspend it, you go to recovery, which you probably approve of $0{,}5$. What is the probability that you will end up passing the course?
+
+Step 1. The structure is non-uniform: the "pass in June" branch ** does not have a second stage**, while the "suspend" branch does.
+
+Step 2. Paths favorable to “pass the subject”:
+
+- Adopts in June: $0{,}6$.
+- Suspends in June and approves recovery: $0{,}4 \cdot 0{,}5 = 0{,}2$.
+
+Step 3. I add the paths (Rule 2), which are incompatible:
+
+$$
+P(\text{approves}) = 0{,}6 + 0{,}2 = 0{,}8
+$$
+
+Step 4. Check: the only remaining path is "suspend both", with $0{,}4 \cdot 0{,}5 = 0{,}2$, and $0{,}8 + 0{,}2 = 1$ $\checkmark$.
+
+**Final comment.** Here there is a path of **length 1** and two paths of **length 2**. The tree does not have to be symmetrical or have all the leaves at the same depth; the only thing that has to comply is that each node adds 1 and that the leaves add 1 in total.
+
+### Applet · When Cartesian product fails {.unnumbered}
+
+::: {#panel-arbol-no-uniforme .applet-panel data-applet-est4="arbolNoUniforme"}
+:::
+
+Compare in the applet the cardinal obtained by blocks with which you would give the formula of the product, and look at the list of probabilities of the elementary events: you will see that there are two different values, and therefore Laplace can not be applied to the set.
+
+## Critical Thinking: The Fermat and Roberval Paradox
+
+This historical episode is the best discussion material on the subject. Read it, decide your answer and only then open the solution.
+
+**The problem.** Two players, $A$ and $B$, play head-to-head or cross with a balanced coin. The game consists of throwing twice. $A$ wins if any roll is expensive; $B$ wins if after the two rolls no face has come out. What is the probability that he will win $A$?
+
+**Fermat solution.** Representing face by $1$ and cross by $0$:
+
+$$
+E_F = \{11, 10, 01, 00\}; \qquad |E_F| = 2^2 = 4
+$$
+
+$A$ the first three cases, and the four cases are symmetrical, then
+
+$$
+P(A) = \frac{3}{4}; \qquad P(B) = \frac{1}{4} .
+$$
+
+**Roberval's objection.** "In cases $10$ and $11$ there was no need to throw the second coin: $A$ he had already won". Their possible cases are then
+
+$$
+E_R = \{1, 01, 00\}; \qquad |E_R| = 3
+$$
+
+and concludes
+
+$$
+P(A) = \frac{2}{3}; \qquad P(B) = \frac{1}{3},
+$$
+
+different from Fermat's result. Who's right?
+
+::: {.callout-tip collapse="true"}
+## Resolution on two levels
+
+**Level 1. The experiment must be defined.** If the game consists of throwing twice ** no matter what**, the experiment is Fermat’s. If the game ** stops** as soon as $A$ wins, the pitches are no longer fully independent: the performance of the second depends on the result of the first, and Roberval's description is correct as **list of results**.
+
+**Level 2. Still, Roberval miscalculates.** His sample space describes his game well, but his three results ** are not equiprobable**. Draw the weighted tree and you see it instantly:
+
+$$
+P(1) = 0{,}5, \qquad P(01) = 0{,}25, \qquad P(00) = 0{,}25
+$$
+
+$$
+P(A) = 0{,}5 + 0{,}25 = 0{,}75 = \frac{3}{4}
+$$
+
+The correct answer is $\tfrac{3}{4}$ ** in both versions of the game **. The $\tfrac{2}{3}$ comes out of counting cases as if they are equiliable when they are not.
+:::
+
+::: {.callout-important}
+## Double Morale
+
+1. **Define the experiment unambiguously.** Before you count, decide exactly what is done and when it stops.
+2. **You can’t prune branches from the tree**, even if the game is already decided: by pruning them you destroy equiprobability. A leaf that corresponds to a short path “weighs” more than a leaf of a long path.
+
+This is directly linked to D'Alembert's error in section 4.2 and the sample space quiniela die $E = \{1, X, 2\}$, whose three results are also not equiposable even if they are three.
+:::
+
+Four questions for the debate:
+
+1. If instead of two pitches the game were three, what would be $P(A)$? Think of the supplement.
+2. Does the answer change if the coin is tricked with $P(\text{face}) = 0{,}3$? Calculate it by the complement and compare.
+3. Can you think of a real game in which people confuse “number of possible outcomes” with “equal odds”?
+4. Why is the supplement so comfortable here? Because “no face” is a single path, while “some face” are several.
+
+::: {.callout-tip collapse="true"}
+## Reasoned Responses to Four
+
+**1.** “No face in three rolls” is $0{,}5^3 = 0{,}125$, then $P(A) = 1 - 0{,}125 = 0{,}875$.
+
+**2.** “No face in two rolls” becomes valid $0{,}7^2 = 0{,}49$, then $P(A) = 0{,}51$. The structure of the tree is the same; only the weights change.
+
+**3.** The most common case is the quiniela: many people assume that $1$, $X$ and $2$ are just as likely because they are three symbols. Also lotteries with “pretty numbers”, or believing that in two children “one of each” is as likely as “the two children” (it is not: $\tfrac12$ versus $\tfrac14$).
+
+**4.** Because “at least one” always has a one-way opposite: “none.” It’s the technique you’ll use on almost every “at least” problem.
+:::
+
+### Applet · The paradox of Fermat and Roberval {.unnumbered}
+
+::: {#panel-fermat-roberval .applet-panel data-applet-est4="fermatRoberval"}
+:::
+
+Alternate between the entire tree and the pruned tree and note that the pruned leaf retains its weight $0{,}5$: pruning changes the drawing, but it cannot change the probability.
+
+## Proposed activities with solution
+
+Try each activity before opening the solution. Always draw the tree, even if the statement does not ask for it, and check Rule 3 before calculating.
+
+**1.** Two balls are drawn from an urn with 3 red and 5 black,** with no return**. Build the weighted tree, check that it adds up to 1 and calculates the probability of them being a different color.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+First stage: $P(R) = \tfrac{3}{8}$, $P(N) = \tfrac{5}{8}$. Second stage, on 7 balls:
+
+$$
+P(RN) = \frac{3}{8}\cdot\frac{5}{7} = \frac{15}{56}, \qquad P(NR) = \frac{5}{8}\cdot\frac{3}{7} = \frac{15}{56}
+$$
+
+$$
+P(RR) = \frac{3}{8}\cdot\frac{2}{7} = \frac{6}{56}, \qquad P(NN) = \frac{5}{8}\cdot\frac{4}{7} = \frac{20}{56}
+$$
+
+Sum: $\dfrac{15+15+6+20}{56} = \dfrac{56}{56} = 1$ $\checkmark$.
+
+Different color:
+
+$$
+\frac{15}{56} + \frac{15}{56} = \frac{30}{56} = \frac{15}{28} \approx 0{,}536 .
+$$
+:::
+
+**2.** Repeat the previous activity ** with return** and compare the results.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Now the two stages are identical, with denominator 8:
+
+$$
+P(RR) = \frac{9}{64}, \qquad P(RN) = P(NR) = \frac{15}{64}, \qquad P(NN) = \frac{25}{64}
+$$
+
+Sum: $\tfrac{9+15+15+25}{64} = 1$ $\checkmark$. Different color:
+
+$$
+\frac{30}{64} = 0{,}469 .
+$$
+
+Less than before ($0{,}536$):** without return it is easier to obtain different colors**, because the first extraction "spends" one ball of the color that has come out and leaves the other color relatively more abundant.
+:::
+
+**3.** Two cards are drawn from a Spanish deck of 40 cards. Calculate the probability that the first is an ace and the second is gold if: **(a)** the two are removed without replacement; **(b)** the first one is replaced before the second one is removed.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**b)** It’s easy, by independence. There are 4 aces and 10 golds:
+
+$$
+P = \frac{4}{40}\cdot\frac{10}{40} = 0{,}1 \cdot 0{,}25 = 0{,}025
+$$
+
+**a)** It is necessary to separate in two ways, because the ace may or may not be of gold:
+
+$$
+P = \underbrace{\frac{1}{40}\cdot\frac{9}{39}}_{\text{the ace of golds}} + \underbrace{\frac{3}{40}\cdot\frac{10}{39}}_{\text{the ace was not of gold}} = \frac{9 + 30}{1560} = \frac{39}{1560} = 0{,}025
+$$
+
+** They are the same as **. The full explanation is just below this activity.
+:::
+
+### Why the two outcomes of activity 3 coincide {.unnumbered}
+
+It is worth stopping here, because the result is surprising and the explanation is beautiful.
+
+**The intuitive explanation: everything is on average.** When removing an ace, the probability that the second one is gold is not $\tfrac{10}{39}$ always: es $\tfrac{9}{39}$ a quarter of the time (when the ace was of gold) and $\tfrac{10}{39}$ the remaining three-quarters. And that weighted average is worth exactly the same as the original ratio:
+
+$$
+\frac{1}{4}\cdot\frac{9}{39} + \frac{3}{4}\cdot\frac{10}{39} = \frac{9+30}{156} = \frac{39}{156} = \frac{1}{4}
+$$
+
+That is, **knowing that the first card was an ace does not provide any information about the suit of the second **. The loss of a gold occurs with probability $\tfrac14$, which is precisely the proportion of golds in the deck, so the effect is canceled.
+
+**The elegant arithmetic explanation.** Look at the numbers without simplifying:
+
+$$
+\frac{39}{1560}, \qquad \text{with } 1560 = 40 \cdot 39 .
+$$
+
+The numerator $39$ cancels the denominator $39$:
+
+$$
+\frac{39}{40 \cdot 39} = \frac{1}{40} = 0{,}025,
+$$
+
+which is exactly the same as
+
+$$
+\frac{4 \cdot 10}{40^2} = \frac{40}{1600} = \frac{1}{40} .
+$$
+
+The non-replacement numerator is $1\cdot 9 + 3 \cdot 10 = 39 = 4\cdot 10 - 1$, i.e. the replacement numerator ** minus one**, and the denominator is that of reduced replacement by the same proportional factor. Both of them shrink at the same time.
+
+**The general condition.** Let $A$ and $B$ be two properties of a card in a deck of $n$ cards. We have two of them, and we want the first one to comply $A$ and the second one to comply $B$. Separated by whether the first letter also complied $B$:
+
+$$
+P_{\text{without}} = \frac{|A \cap B|\cdot(|B|-1) + (|A| - |A\cap B|)\cdot|B|}{n(n-1)} = \frac{|A|\cdot|B| - |A \cap B|}{n(n-1)}
+$$
+
+While with replacement:
+
+$$
+P_{\text{with}} = \frac{|A|\cdot|B|}{n^2}
+$$
+
+By matching both expressions and simplifying we arrive at the exact condition:
+
+$$
+P_{\text{without}} = P_{\text{with}} \iff n\cdot|A\cap B| = |A|\cdot|B| \iff \frac{|A\cap B|}{n} = \frac{|A|}{n}\cdot\frac{|B|}{n}
+$$
+
+And that last equality is literally the definition of $A$ and $B$ being ** independent** in a single extraction.
+
+::: {.callout-note}
+## Conclusion
+
+The two results match ** if and only if** the two properties are independent within a single chart. In our case, “to be so” and “to be of golds” are, because the deck is a perfect grid of 4 sticks for 10 numbers:
+
+$$
+\frac{1}{40} = \frac{4}{40}\cdot\frac{10}{40} \ \checkmark
+$$
+
+If the deck had, for example, two aces of gold, the match would be broken.
+:::
+
+**4.** There are two ballot boxes available: $U_1$ with 2 white and 12 black, and $U_2$ with 3 white and 10 black. A random urn is chosen and a ball is removed. Draw the tree and calculate the probability that it is black.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+First stage: $P(U_1) = P(U_2) = \tfrac12$. Second stage: $U_1$ has 14 balls and $U_2$ has 13.
+
+$$
+P(N) = \frac{1}{2}\cdot\frac{12}{14} + \frac{1}{2}\cdot\frac{10}{13} = \frac{6}{14} + \frac{5}{13} = \frac{39 + 35}{91} = \frac{74}{91} \approx 0{,}813
+$$
+
+Control: $P(B) = \tfrac12\cdot\tfrac{2}{14} + \tfrac12\cdot\tfrac{3}{13} = \tfrac{1}{14} + \tfrac{3}{26} = \tfrac{17}{91}$, and $\tfrac{74}{91} + \tfrac{17}{91} = 1$ $\checkmark$.
+
+Beware of the temptation to add all the balls of the two urns: that would give $\tfrac{22}{27} \approx 0{,}815$, a similar value but ** incorrect**, because the urns do not have the same number of balls and the coin chooses them with the same weight.
+:::
+
+**5.** One drawer has 4 black socks and 6 blue socks. You take two out in the dark. What is the probability of forming a pair of the same color?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No refund, obviously:
+
+$$
+P = \frac{4}{10}\cdot\frac{3}{9} + \frac{6}{10}\cdot\frac{5}{9} = \frac{12 + 30}{90} = \frac{42}{90} \approx 0{,}467
+$$
+
+**Less than half the time.** It is a surprising result and that invites discussion: how many socks should be taken out to ** guarantee** a couple? Three, because with only two colors the third sock repeats some by force. And look at the difference between “guaranteeing” (certainty, no chance) and “probability,” which is what this topic is all about.
+:::
+
+**6.** A coin is tossed. If heads, a dice is thrown; if crosses, the coin is thrown again. Describe $E$, calculate $|E|$ and check that the probabilities add up to 1.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+E = \{C1, C2, C3, C4, C5, C6, XC, XX\}, \qquad |E| = 6 + 2 = 8
+$$
+
+Six ways of $\tfrac12\cdot\tfrac16 = \tfrac{1}{12}$ and two ways of $\tfrac12\cdot\tfrac12 = \tfrac14$:
+
+$$
+\frac{6}{12} + \frac{2}{4} = 1 \ \checkmark
+$$
+
+Uneven tree and elementary events ** not** equiprobable.
+:::
+
+**7.** In a factory, the machine $M_1$ produces 60% of the parts and the $M_2$ 40%. 3% of the parts in $M_1$ are defective and 5% of the parts in $M_2$ are defective. A piece is chosen at random. What is the probability that it is defective?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+P(D) = 0{,}6 \cdot 0{,}03 + 0{,}4 \cdot 0{,}05 = 0{,}018 + 0{,}020 = 0{,}038
+$$
+
+In other words, the $3{,}8\ \%$. Check: $P(\overline{D}) = 0{,}6\cdot0{,}97 + 0{,}4\cdot0{,}95 = 0{,}582 + 0{,}380 = 0{,}962$, and $0{,}038 + 0{,}962 = 1$ $\checkmark$.
+
+And notice that $0{,}038$ is between $0{,}03$ and $0{,}05$, closer to $0{,}03$ because $M_1$ it weighs more. That mind control will save you from bulk errors.
+:::
+
+**8.** Three coins are thrown. Calculate the probability of getting at least one face and the probability of getting exactly two faces.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Here they are $2^3 = 8$ pathways **yes** they are equally likely, with probability $\tfrac18$ each one.
+
+‘At least one face’ means:
+
+$$
+P = 1 - P(XXX) = 1 - \frac{1}{8} = \frac{7}{8} = 0{,}875
+$$
+
+“Exactly two faces”: the paths $CCX$, $CXC$ and $XCC$, then
+
+$$
+P = \frac{3}{8} = 0{,}375 .
+$$
+
+Do not confuse “exactly two” with “at least two,” which would also include $CCC$ and be worth $\tfrac48 = \tfrac12$.
+:::
+
+**9.** An urn has 5 white balls and 3 red balls. Two are removed without return. Calculate the probability that the second is white.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+We must add the two paths that end in white:
+
+$$
+P(B_2) = \frac{5}{8}\cdot\frac{4}{7} + \frac{3}{8}\cdot\frac{5}{7} = \frac{20 + 15}{56} = \frac{35}{56} = \frac{5}{8}
+$$
+
+Surprise: comes out $\tfrac58$, **exactly the same probability as in the first extraction **. It's no coincidence. If you know nothing of the result of the first ball, the second has the same probability as the first; for symmetry, any position of the extraction is equivalent. That’s why in a draw it doesn’t matter which order you choose.
+:::
+
+**10.** A dice is thrown. If 1 or 2 comes out, a ball is extracted from an urn with 3 white and 1 black; in any other case, it is extracted from an urn with 1 white and 4 black. Calculate $P(\text{white})$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+First stage: $P(\{1,2\}) = \tfrac26 = \tfrac13$ and $P(\{3,4,5,6\}) = \tfrac46 = \tfrac23$.
+
+$$
+P(\text{white}) = \frac{1}{3}\cdot\frac{3}{4} + \frac{2}{3}\cdot\frac{1}{5} = \frac{1}{4} + \frac{2}{15} = \frac{15 + 8}{60} = \frac{23}{60} \approx 0{,}383
+$$
+
+Control: $P(\text{black}) = \tfrac13\cdot\tfrac14 + \tfrac23\cdot\tfrac45 = \tfrac{1}{12} + \tfrac{8}{15} = \tfrac{5 + 32}{60} = \tfrac{37}{60}$, and $\tfrac{23}{60} + \tfrac{37}{60} = 1$ $\checkmark$.
+
+Note that the six faces of the die have been grouped into two branches: grouping equivalent branches is legitimate and greatly simplifies the drawing.
+:::
+
+**11.** A shooter hits the target with probability $0{,}7$. Shoot three times independently. Calculate the probability that you hit at least once and the probability that you hit exactly once.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+At least one, for the supplement:
+
+$$
+P = 1 - 0{,}3^3 = 1 - 0{,}027 = 0{,}973
+$$
+
+Exactly one: there are three paths, depending on which shot is right, and each is worth $0{,}7\cdot0{,}3\cdot0{,}3$:
+
+$$
+P = 3 \cdot 0{,}7 \cdot 0{,}09 = 0{,}189
+$$
+
+Notice that the tree has $2^3 = 8$ leaves, but ** not ** are equiprobable: they range from $0{,}7^3 = 0{,}343$ to $0{,}3^3 = 0{,}027$. Counting sheets here would be a disaster.
+:::
+
+**12.** Two cards are drawn from a 40 no-return deck. Calculate the probability that at least one is gold.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+By the complementary, “none of golds” means the two of the other three suits (30 cards):
+
+$$
+P(\text{no golds}) = \frac{30}{40}\cdot\frac{29}{39} = \frac{870}{1560} \approx 0{,}5577
+$$
+
+$$
+P(\text{at least one gold}) = 1 - 0{,}5577 = 0{,}4423
+$$
+
+If you had done it in favorable ways, you would have to add three paths ($OO$, $O\overline{O}$, $\overline{O}O$); the complementary one is a single path. Practice rule: **as soon as you see “at least,” think of the opposite **.
+:::
+
+### Applet · Trees and Events Trainer {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-est4="entrenador"}
+:::
+
+The trainer proposes new statements, asks you for the probabilities of the branches and corrects your responses to the flight. Work it out until the Rule 3 check comes out automatically, without thinking.
+
+## Bridge to Laplace probability
+
+You’ve already seen how to break an experiment down into stages, represent it with a weighted tree, and calculate the probability of any event **multiplying** along the roads and **summing** between them. You also know how to distinguish independent stages from dependents depending on whether or not there is replacement.
+
+There is, however, one piece that we have used ** without justifying **: where the numbers we write in the branches come from. When we say that the probability of drawing white is $\tfrac{2}{4}$, we are implicitly applying a rule that we have not yet stated.
+
+In the next section, “Laplace Probability Definition”, we finally formalize it:
+
+$$
+P(A) = \frac{\text{no. of cases favorable to } A}{\text{no. of possible cases}}
+$$
+
+on the condition that **elementary events are equally likely**.
+
+::: {.callout-important}
+## The idea that closes the paragraph
+
+You will then understand why the weighted tree continues to function even when that condition **fault** in the global experiment: because Laplace's rule applies **branch to branch**, where it is true, and the tree is responsible for combining the results with multiplication and addition. That is the deep reason that the tree is the most powerful tool on the subject.
+:::
+
+## Quick Review
+
+- If the second stage ** changes in nature** as occurred in the first, there is no Cartesian product and $|E|$ is obtained ** adding by blocks**.
+- In a non-uniform tree elementary events ** are not equiposable**: counting favorable cases based on possible cases gives false results.
+- The tree can have leaves at different depths; the only mandatory thing is that each node adds 1 and that all the leaves add 1.
+- The paradox of Fermat and Roberval teaches two things: **define the experiment** and **do not prune branches**, because pruning destroys equiprobability.
+- “At least one” is almost always calculated by the **supplementary**.
+- Without return, two identical items are less likely and two different ones more likely than with return; the two versions match only when the properties involved are independent.
+- A Mind Control That Never Fails: A Weighted Average of Proportions Must Remain **between** the biggest and the least of them.
+
+This concludes part 1 of the topic. The next section formalizes the Laplace rule and from there we will build the axiomatic of probability.

@@ -1,0 +1,282 @@
+---
+title: "Topic 4.1 Introduction to Probability"
+subtitle: "Statistics · Baccalaureate 2nd   Probability part 1"
+filename: 01-introduccion-probabilidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Why we need probability, deterministic and random experiments, relative frequency and law of large numbers, frequentist definition of probability, resolute example of classification of experiments and zone of discussion on the nature of chance, with manipulable applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Introduction: Why do we need probability?
+
+Until now, in mathematics you have almost always worked with **certainty**. If you resolve
+
+$$
+2x + 4 = 10 ,
+$$
+
+the solution is $x = 3$ and there is no possible discussion: there is no second answer, no “probable” answer, and no margin for error. All your previous mathematical experience is built on that firm ground.
+
+However, most important real-life decisions are made ** without certainty**:
+
+- A doctor evaluates whether a positive test really means that there is disease.
+- An insurer sets the price of a policy without knowing who will have an accident.
+- A meteorologist announces “70% chance of rain” and it may still not rain.
+- A television contestant decides if he changes doors when the host opens an empty door for him.
+
+In neither case is there a formula that returns a yes or no. And yet we have to decide, and there are better and worse decisions. This is where the mathematics of chance comes in.
+
+::: {.callout-important}
+## What exactly is the probability
+
+The **probability** is the branch of mathematics that puts **random Numbers**: it turns uncertainty into magnitude **measurable**, **comparable** and **operable**.
+
+The three words matter:
+
+- **Measureable**: to an uncertain event we assign a number between $0$ and $1$.
+- **Comparable**: if $P(A) = 0{,}7$ and $P(B) = 0{,}2$, we can say with rigor that $A$ it is more likely that $B$.
+- **Operable**: with these numbers you can calculate, add, multiply and deduce new consequences.
+:::
+
+This topic is the starting point of a long block that goes all the way to third quarter statistical inference. Everything you build here  sample space, events, operations  is the scaffold on which conditioned probability, Bayes' theorem, binomial distribution, and normal are then supported. It is worth doing slowly.
+
+::: {.callout-note}
+## A little history, because it explains the approach
+
+The calculation of probabilities was not born in the university, but in the **game table**. Gambling is thousands of years old, but its mathematical foundation is recent: there were serious attempts in the 16th century and it was in the 17th century, from the correspondence between two French mathematicians on a seemingly contradictory dice bet, that the first formal foundations were established.
+
+This explains why the subject is full of dice, coins, ballot boxes and decks: it’s not infantilism, it’s that they are children **cleaner models** that exist. A die is a portable, inexpensive and perfectly described laboratory of chance.
+:::
+
+Before we can measure chance, we must decide **when we're faced with real chance**. And that distinction is the first serious content of the subject.
+
+::: {.callout-note}
+## Random experiment and deterministic experiment
+
+A **random Experiment** it is the one from which **the result cannot be predicted** before you do it, it depends on chance.
+
+A **the Determinist Experiment** it is the one whose result **know before you do it**, because under the same conditions you always get the same thing.
+:::
+
+The above definition is the one that appears in the books, but it is too short to work with. For an experiment to be random ** in a mathematical sense** it must meet three conditions:
+
+1. It is **repeatable** under essentially identical conditions.
+2. The set of all possible outcomes is known **in advance**.
+3. **It cannot be predicted** which of those outcomes will occur in a particular realization.
+
+::: {.callout-warning}
+## The nuance that almost everyone overlooks
+
+Look closely at the second condition. Mathematical chance ** is not “know nothing”**: it is **know everything except the concrete result**.
+
+When you roll a die you know a lot: you know that one of the six numbers will come out, you know that there will not be a $7$, you know that there will not be a letter. The only thing you ignore is **which ** of the six. If you didn’t even know what results were possible, you wouldn’t have a random experiment: you would simply have ignorance, and about pure ignorance you can’t calculate.
+:::
+
+### Applet · Deterministic or random {.unnumbered}
+
+Manipulate the conditions of the experiment and see which of the three conditions are met in each case. Look particularly at examples that fail **single** the second condition: they are the ones that are usually misclassified.
+
+::: {#panel-determinista-azar .applet-panel data-applet-est4="deterministaAzar"}
+:::
+
+### Definition of probability
+
+The connection between “chance” and “number” is born of fact **experimental** not a definition invented for the sake of convenience: if we repeat an experiment many times, the **relative frequencies are stabilized**.
+
+Remember the relative frequency of the descriptive statistic topic. The relative frequency of an event $A$ is
+
+$$
+f_r(A) = \frac{n_A}{N} ,
+$$
+
+where $n_A$ is the number of times the event occurs $A$ and $N$ the total number of repetitions of the experiment.
+
+A factory quality control illustrates stabilization very well. They examine parts and count how many are defective:
+
+| Tested parts $N$ | 10 | 100 | 1 000 | 10 000 |
+|---|---|---|---|---|
+| Defective parts $n_A$ | 1 | 12 | 116 | 1 104 |
+| Relative frequency $f_r$ | 0,1 | 0,12 | 0,116 | 0,1104 |
+
+: Stabilization of relative frequencies in quality control {#tbl-estabilizacion}
+
+Read the third row from left to right: $0{,}1$, then $0{,}12$, then $0{,}116$, then $0{,}1104$. The relative frequencies **oscillate at the beginning** and then it **approaching a fixed value**, around $0{,}11$. With $N = 10$ the result is practically anecdotal; with $N = 10\,000$ it begins to be a serious measure.
+
+That limit value is what we call **probability**:
+
+$$
+P(A) = \lim_{N \to \infty} \frac{n_A}{N} .
+$$
+
+::: {.callout-important}
+## The Law of Large Numbers
+
+The stabilization of relative frequencies as $N$ grows is known as **the law of large numbers**. It is a profound result and also the reason why a casino,** even if it loses with a specific client**, wins safely over the course of a year: with millions of plays, the relative frequency of its winnings sticks to theoretical value and chance ceases to have room to act.
+
+Beware of reading backwards: the law of large numbers **says nothing** on the next play. It only talks about long-term behavior.
+:::
+
+This definition is called **frequenter** because it defines the probability from observed frequencies. It has an enormous virtue   it’s empirical, you can see   and a practical drawback: it requires repeating the experiment endlessly, which you can never do. That is why in the next section of the topic will appear the **Laplace rule**, which allows calculating the probability **a priori**, without making a single launch, provided that the possible results are equivalent.
+
+::: {.callout-note}
+## Immediate consequences of the definition
+
+As $0 \leq n_A \leq N$, by dividing between $N$ you get directly:
+
+$$
+0 \leq f_r(A) \leq 1 \quad \Longrightarrow \quad 0 \leq P(A) \leq 1 .
+$$
+
+In addition:
+
+- If $A$ it happens **always**, then $n_A = N$ and $P(A) = 1$.
+- If $A$ **never** it happens, then $n_A = 0$ and $P(A) = 0$.
+
+A probability cannot be negative or greater than $1$. If an exercise is $P(A) = 1{,}3$ or $P(A) = -0{,}2$, there is a guaranteed calculation error: you do not even need to review the statement to know.
+:::
+
+::: {.callout-tip}
+## Three languages for the same number
+
+The same probability is written in three ways and it is convenient that you translate them without thinking:
+
+$$
+\frac{1}{4} \;=\; 0{,}25 \;=\; 25\ \% .
+$$
+
+The percentage will appear in the text of a problem; in your calculations you will use the fraction, because it is accurate and does not drag rounding errors; the decimal is used to compare at a glance. Work ** with fractions** until the end and convert to decimal or percentage only in the answer.
+:::
+
+### Applet · Relative frequency and law of large numbers {.unnumbered}
+
+It simulates many repetitions of the experiment and observes how the relative frequency ** dances a lot at the beginning** and is crushed against the theoretical line. Notice two things: the difference between $N = 20$ and $N = 2\,000$, and the fact that the curve does not approach “in a straight line”, but with smaller and smaller oscillations.
+
+::: {#panel-frecuencias .applet-panel data-applet-est4="frecuencias"}
+:::
+
+### Example solved 1: classifying experiments
+
+**Enunciated.** Decide whether the following experiments are random or deterministic and justify the answer.
+
+1. Determine the boiling point of water.
+2. Measure the melting temperature of ice.
+3. Throw a die and write down the result.
+4. Throw a coin and write down the result.
+
+**Resolution step by step.**
+
+**1. boiling point of water.** Under the same physical conditions, the result will always be the same: $100\ ^{\circ}\mathrm{C}$ at normal pressure. Condition 1 is met (repeatable) and condition 2 is met (we know the possible result), but ** condition 3 fails**: yes we can predict the result. **It is not random: it is deterministic.**
+
+**2. Melting temperature of ice.** Always $0\ ^{\circ}\mathrm{C}$ under the same conditions. Same reasoning. **Determinist.**
+
+**3. Throw a dice.** It is repeatable; we know in advance the possible results, $1, 2, 3, 4, 5, 6$; and we cannot predict which will come out on the next roll. All three conditions are met. **It's random.**
+
+**4. Toss a coin.** The possible results are expensive and cross, the pitch is repeatable and the result is unpredictable. **It's random.**
+
+**Final comment.** Observe the structure of reasoning: in all four cases conditions 1 and 2 are met, and only condition 3 decides. In practice, to classify an experiment it is enough to ask yourself: * if I repeat this exactly the same, will I always get the same result?* If the answer is yes, it is deterministic.
+
+::: {.callout-caution}
+## “I don’t know” isn’t the same as “it’s random.”
+
+A very common mistake: classifying as random everything that we do not know how to calculate. If they ask you for the rest of divide $2^{100}$ by $7$, you probably do not know the answer by heart, but the result ** is determined **: it is a calculation, not a draw. Repeating the division a thousand times would do the same.
+
+Rule of thumb: Randomness is a property **of the experiment**, not your knowledge of it.
+:::
+
+### Applet · Experiment classifier {.unnumbered}
+
+Write out experiments yourself  the ones in class, the ones in your daily life, the ones you can think of  and check the condition-by-condition classification. See what happens with borderline cases like “guessing my next test note” or “measuring my height with a tape measure.”
+
+::: {#panel-clasificador .applet-panel data-applet-est4="clasificador"}
+:::
+
+#### Area of discussion: does chance exist or is it ignorance?
+
+A die obeys the laws of classical mechanics. If we knew with infinite precision its initial position, its speed, its rotation, the friction with the table and the elasticity of the shock, could we predict the face that is going to come out? **Theoretically, yes.**
+
+So, is the die really random or are we simply unable to measure?
+
+This is an excellent debate question and does not have a closed answer. The operational stance of statistics is ** pragmatic**: we treat a phenomenon as random when the information needed to predict it is **inaccessible in practice**. That's what it's called **epistemic Chance**, chance that comes from the limits of our knowledge.
+
+::: {.callout-note}
+## Two Kinds of Chance
+
+- **Epistemic randomness**: the system is determined, but the necessary information is unattainable. The dice, the coin, the roulette, the weather.
+- **Ontological chance**: chance would be an irreducible property of reality, not a defect of our measure. In quantum physics chance seems to be of this second kind.
+
+For this course we will always work with epistemic chance, which is more than enough: the model works equally well in both cases, and that is precisely its strength.
+:::
+
+**Critical thinking exercise: classify and justify.**
+
+| Experiment | Random? | Reason |
+|---|---|---|
+| Drop a stone and see if it falls | No | Gravity determines the outcome |
+| Getting a Ball Out of an Urn Without Looking | Yes | The result depends on the specific extraction |
+| Calculate the rest of $2^{100}$ by dividing by $7$ | No | It's a calculation, even if you don't know it yet |
+| Ask the height of a randomly chosen person in the class | Yes | The outcome depends on who is chosen |
+| Predicting if it will rain tomorrow | Yes (in practice) | The system is chaotic and not fully measurable |
+
+: Critical classification of experiments {#tbl-critica}
+
+The fourth row is the most powerful in the table, and deserves you to stop at it. The height of each classmate is an **fixed data**: does not change because you measure it, it is not random at all. What is random is the **selection mechanism**, in other words, who you choose. Chance is not in the magnitude, it is in the procedure.
+
+::: {.callout-important}
+## This idea will reappear in the third trimester
+
+The distinction “the data is fixed, the selection mechanism is random” is exactly the seed of the **sampling**. When we study sample theory, the population will be fixed and known in principle, and all randomness will come from how we choose the sample. If that idea is already natural to you, that topic will cost you half as much.
+:::
+
+**Four questions for the debate, no closed answer.**
+
+1. If a computer generates “random numbers” with a deterministic formula, are they really random? *Hint: they are called pseudorandom, and are perfectly predictable if you know the seed. And yet they serve to simulate entire casinos. Why is that enough?*
+2. A meteorologist says “70% chance of rain” and it doesn’t rain. Was he wrong? *Hint: Think about how you would verify the claim. Is one day enough? How many days would it take?*
+3. It makes sense to talk about the probability of an event event **one time only**, how can this team win the league this year? *Hint: the frequentist definition requires repetition; here it cannot. There is another interpretation, the subjective one, that does admit it.*
+4. If you toss a balanced coin and five faces come out in a row, is the sixth more likely to be a cross? *Hint: the coin has no memory, does not keep the account. Try it out in the applet below before replying.*
+
+### Applet · The Player Fallacy {.unnumbered}
+
+Throw the coin or spin the roulette many times and watch the streaks. Check two facts that seem contradictory and are not: long streaks appear normally, and ** the probability of the next result never changes** so it has come out before. It also observes how the global relative frequency approaches half without any result having to “compensate” anything.
+
+::: {#panel-falacia .applet-panel data-applet-est4="falacia"}
+:::
+
+::: {.callout-caution}
+## The fallacy of the player, with name and surname
+
+The belief that “after many faces touches the cross” is called **player's Fallacy**. It's a mistake, and quite expensive: the releases are independent, so
+
+$$
+P(\text{cross in the roll } 6) = \frac{1}{2}
+$$
+
+no matter what happened in the previous five. The coin doesn't know what's come out before.
+
+What is true is that **a long streak is unlikely in advance**: $P(\text{5 faces in a row}) = (1/2)^5 = 1/32$. But once the streak has already occurred, it is information from the past and does not alter the future. Distinguishing “unlikely a priori” from “influence on next” is one of the most valuable skills in the whole subject.
+:::
+
+## Quick Review {.unnumbered}
+
+- Probability turns uncertainty into a number **measurable, comparable and operable**.
+- An experiment is **random** if repeatable, we know in advance all possible outcomes and cannot predict which will occur. If the third condition fails, it is **determinist**.
+- Mathematical chance is not total ignorance: it is **know everything except the actual outcome**.
+- The relative frequency is $f_r(A) = \dfrac{n_A}{N}$ and ** stabilizes** as it grows $N$ (law of large numbers).
+- Definition of frequency: $P(A) = \displaystyle\lim_{N \to \infty} \frac{n_A}{N}$, with $0 \leq P(A) \leq 1$.
+- Classifying an experiment does not depend on what you know how to calculate, but on whether the result is determined.
+- The coin ** has no memory**: to believe otherwise is the gambler’s fallacy.
+- In many phenomena the fixed is the data and the random is the data **selection mechanism**. Remember that when sampling comes.
+
+In the next section we will take the first technical step: learn to write accurately ** the set of all possible results** of a random experiment, the sample space. You’ll see that building it well is literally half the work of any probability problem.

@@ -1,0 +1,592 @@
+---
+title: "Topic 4.3 Random Events. Types"
+subtitle: "Statistics · Baccalaureate 2nd   Probability part 1"
+filename: 03-sucesos-aleatorios
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definition of event as a subset of the sample space, the five fundamental types, Venn diagrams, compatibility, complementarity and inclusion relationships, event space and formula 2 raised to n, the trap of the elementary event, the table of translation of natural language into sets, critical thinking and activities with solution."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Random events. Types
+
+In the previous section we learned how to build the sample space $E$, the set of all possible results. But in practice ** we almost never ask for an isolated result **. We ask for things like:
+
+- “Come out even,”
+- “Let at least one face come out.”
+- ‘the part is defective’,
+- "Let the card be a figure."
+
+All of these questions have something in common: ** they group together several results **. Putting name and mathematical structure to these groupings is the content of this section.
+
+::: {.callout-important}
+## Event
+
+Given the sample space $E$ in a random experiment, it is called **event** to any **subset** of $E$, each of the possible outcomes or **groupings of results** of the experiment. In set notation:
+
+$$
+A \subseteq E .
+$$
+
+It is said that the event $A$ ** is verified ** (or has occurred) when the result $x$ obtained by performing the experiment complies that "$x$ belongs to $A$":
+
+$$
+x \in A .
+$$
+:::
+
+And this is the central idea of the section, so it should be said in the shortest possible way:
+
+::: {.callout-warning}
+## A result is an element of $E$; an event is a subset of $E$
+
+Confusing $3$ with $\{3\}$ seems like a pedantry of notation, but it is ** exactly the root** of most of the errors in the subject.
+
+- $3 \in E$: $3$ is a ** result **, an element of the sample space.
+- $\{3\} \subseteq E$: "Getting out a three" is one **event**, a subset of a single element.
+
+The correct symbols are $\in$ for elements and $\subseteq$ (or $\subset$) for sets. Writing $3 \subseteq E$ or $\{3\} \in E$ is wrong, and as soon as we begin to unite and intersect events that confusion will make operations no longer make sense.
+:::
+
+### The Five Fundamental Types
+
+Let $E$ be the sample space of a random experiment. The following subsets of $E$:
+
+| Type of event | Definition | Notation | Example (casting a die) |
+|:---|:---|:---|:---|
+| Elemental | Formed by a single element of $E$ | $\{x\} \subseteq E$ | $\{4\}$ = “Getting a 4.” |
+| Compound | Formed by two or more elementary events | $A \subseteq E$, $\operatorname{card}(A) \geq 2$ | $\{2, 4, 6\}$ = “Get out par” |
+| Sure | It always happens; it coincides with $E$ | $E$ | $\{1,2,3,4,5,6\}$ = "Exit less than 7" |
+| Impossible | It never happens; it is the empty whole | $\varnothing$ | $\varnothing$ = “Getting a 9” |
+| Contrary or complementary | All elements of $E$ that are not in $A$ | $\overline{A} = E - A$ | If $A = \{1, 5\}$, $\overline{A} = \{2,3,4,6\}$ |
+
+: The five fundamental types of event {#tbl-tipos-suceso}
+
+Formulas associated with the opposite event, the four essential:
+
+$$
+\overline{A} = E - A , \qquad \overline{\overline{A}} = A , \qquad A \cup \overline{A} = E , \qquad A \cap \overline{A} = \varnothing .
+$$
+
+The last two are read in words like this: **an event and its opposite cover the entire sample space and do not overlap at all **. That pair of properties is what will make the total probability theorem work later on in the subject, so don't treat them as embellishment.
+
+::: {.callout-note}
+## Four notations for the same
+
+The opposite event appears in the bibliography in four different ways, and you should recognize all of them:
+
+$$
+\overline{A} = A^{c} = A' = E - A .
+$$
+
+Also the sample space is denoted $E$ in the high school books and $\Omega$ in university texts. Here we will use $\overline{A}$ and $E$ for consistency with the rest of the course, but if in an exam or in a book you see $A^c$ or $\Omega$, you know that it is the same.
+:::
+
+::: {.callout-tip}
+## How to classify in three seconds
+
+The type of an event depends **only on how many elements it has** its set:
+
+- $0$ elements $\longrightarrow$ impossible.
+- $1$ element $\longrightarrow$ elementary.
+- $2$ or more $\longrightarrow$ compound.
+- All of $E$ $\longrightarrow$ safe (and also compound, if $|E| \geq 2$).
+
+Therefore: **first translate the sentence into a set, then count**. Never classify by reading the statement.
+:::
+
+### Applet · Types of event {.unnumbered}
+
+Write events on a sample space and see how they are automatically sorted. Look at the cases in which the same event receives **two labels at the same time** (compound and safe, for example): that is not an applet failure, it is that the two classifications respond to different criteria.
+
+::: {#panel-tipos-suceso .applet-panel data-applet-est4="tiposSuceso"}
+:::
+
+### Venn diagrams of types
+
+The rectangle represents ** always ** $E$. These four images are the ones that must be recorded, because from the following section all operations with events will be reasoned on them:
+
+1. **An event and its opposite.** The circle $A$ and everything outside of it inside the rectangle. Between the two they fill the rectangle and do not step.
+2. **Incompatible (disjoint) events.** Two separate circles, with no point in common.
+3. **consistent events.** Two overlapping circles: the common area is the intersection.
+4. **Inclusion of events.** A small circle inside a larger one.
+
+::: {.callout-note}
+## How to Read a Venn Diagram Without Mistakes
+
+- ** The rectangle ** is $E$: all that can happen. Nothing exists outside the rectangle.
+- Each **region** it is an event, and the **points** within the regions are the results.
+- “Outside $A$” always means “inside the rectangle but outside the circle,” never “outside the drawing.”
+
+When you doubt an expression with events, draw the diagram and ** paint **. It is faster and more reliable than trying to remember a formula.
+:::
+
+### Applet · Venn diagrams of types {.unnumbered}
+
+Change the type of relationship between events and watch the circles move. Pay attention to the transition from consistent to incompatible: the only thing that changes is if the overlap region contains some result or is empty.
+
+::: {#panel-venn-tipos .applet-panel data-applet-est4="vennTipos"}
+:::
+
+### Relationships between events
+
+We already know how to classify an isolated event. Now we have to classify **couples** events, and there are three relationships that constantly appear in statements.
+
+#### Incompatible and consistent events
+
+If the intersection of two events is the impossible event, that is, $A \cap B = \varnothing$, they say they are **inconsistent** (or **disjoint**). Otherwise they are said to be **consistent**:
+
+$$
+A \cap B = \varnothing \;\Longrightarrow\; A, B \text{ inconsistent} .
+$$
+
+Two facts to note:
+
+- Mutually exclusive events ** cannot occur simultaneously ** in the same experiment.
+- The **elementary events are always mutually exclusive with each other**, because an experiment produces a single result. If a $4$, has not come out one $5$.
+
+#### Complementary events
+
+Two events $A$ and $B$ son **supplementary** if, being disjoint, their union is the total:
+
+$$
+A \cap B = \varnothing \;\wedge\; A \cup B = E ,
+$$
+
+from which it is immediately deduced
+
+$$
+B = E - A = \overline{A} .
+$$
+
+::: {.callout-warning}
+## Inconsistent and complementary are not the same thing
+
+Throwing a dice, $A = \{1, 3\}$ and $B = \{2\}$ son **inconsistent**, because $A \cap B = \varnothing$, but **no** they are complementary because
+
+$$
+A \cup B = \{1, 2, 3\} \neq E .
+$$
+
+It is a special case, ** stronger **, of incompatible: it also demands that between the two they cover everything $E$. All complements are incompatible, but not the other way around.
+:::
+
+#### Inclusion of events
+
+An event $A$ is **contained** or **included** in another $B$, which is written $A \subset B$, if all elements of $A$ are in $B$:
+
+$$
+A \subset B \iff A \cap B = A .
+$$
+
+**Example solved (with given).** Be $E = \{1,2,3,4,5,6\}$.
+
+- If $A = \{3, 6\}$ and $B = \{1, 3, 4, 6\}$, then $A \subset B$, because all the elements of $A$ ($3$ and $6$) are in $B$.
+- If $A = \{3, 5, 6\}$ and $B = \{1, 3, 4, 6\}$, then $A \not\subset B$, because the $5$ is in $A$ but not in $B$. It takes **a single** element outside to break the inclusion.
+
+The probabilistic reading of inclusion is very intuitive: if whenever it occurs $A$ it also occurs $B$, then $B$ is “easier” than $A$:
+
+$$
+A \subset B \;\Longrightarrow\; P(A) \leq P(B) .
+$$
+
+::: {.callout-tip}
+## Free error control
+
+The above implication serves as a **detector of nonsense**. If in a problem you get $P(\text{take out figure}) = 0{,}2$ and $P(\text{horse Pulling}) = 0{,}3$, something is wrong without needing to revise the calculations: every horse is figure, then “horse” $\subset$ “figure” and its probability cannot be greater.
+
+Get used to doing this check at the end of each exercise: it costs five seconds and saves exams.
+:::
+
+### Applet · Relationships between events {.unnumbered}
+
+Introduce two events and see the verdict on all three relationships at once. Check with own examples the above statement: look for incompatible pairs that **no** be complementary, and check that you cannot find complementary that are not incompatible.
+
+::: {#panel-relaciones .applet-panel data-applet-est4="relaciones"}
+:::
+
+### Event space: how many are there?
+
+::: {.callout-important}
+## Event Space
+
+Given a sample space $E$, the set of **all possible events** is denoted $\mathcal{P}(E)$ and is called **event space** (or **set of parts** of $E$). If $E$ has $n$ elements, it is verified
+
+$$
+|\mathcal{P}(E)| = 2^{n} .
+$$
+:::
+
+Why $2^n$? The reasoning is elegant and deserves to be understood, not memorized. To build a subset we go through the $n$ elements of $E$ and take, for each one, a ** binary decision**: “I put it” or “I don’t put it”. They are $n$ independent decisions with $2$ options each, so by the product rule they come out
+
+$$
+\underbrace{2 \cdot 2 \cdot \ldots \cdot 2}_{n \text{ factors}} = 2^{n}
+$$
+
+subsets. And don’t forget that among them are **always** $\varnothing$ (i don't do anything) and my own $E$ (i put it all in).
+
+#### Example solved: coin toss
+
+$E = \{C, X\}$, with $n = 2$:
+
+$$
+|\mathcal{P}(E)| = 2^{2} = 4 , \qquad \mathcal{P}(E) = \bigl\{\; \varnothing,\; \{C\},\; \{X\},\; \{C, X\} \;\bigr\} .
+$$
+
+Let’s identify one by one, which is the truly useful exercise:
+
+- $\varnothing$ is the event **impossible**.
+- $\{C\}$ and $\{X\}$ these are the two events **elementary**.
+- $\{C, X\}$ is at the same time **compound** (has two elements) and the event **secure** (matches with $E$).
+
+#### Example Resolved: Throwing a die
+
+With $n = 6$:
+
+$$
+|\mathcal{P}(E)| = 2^{6} = 64 .
+$$
+
+And combinatorial checking, counting the subsets according to their size:
+
+$$
+\sum_{k=0}^{6} \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64 .
+$$
+
+That is: $1$ empty subset, $6$ elemental, $15$ two-element, $20$ three-element, $15$ four-element, $6$ five-element, and $1$ six-element. In general,
+
+$$
+\sum_{k=0}^{n} \binom{n}{k} = 2^{n} ,
+$$
+
+which is just the sum of a row of Pascal's triangle.
+
+::: {.callout-note}
+## Sixty-four questions about a die
+
+It is usually quite surprising: **six** possible results generate **sixty-four** different questions that can be asked about the experiment. And the growth is explosive: with $n = 10$ there are $1\,024$ events, and with $n = 20$ already more than a million.
+
+This explains why we need an **algebra** of events (the next section) and not a list: listing all events is impossible as soon as the experiment gets a little complicated.
+:::
+
+#### Example Resolved: The Latest Lottery Number
+
+We consider a lottery draw and look at **only the last figure** of the winning number:
+
+$$
+E = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}, \qquad n = 10, \qquad |\mathcal{P}(E)| = 2^{10} = 1\,024 .
+$$
+
+We define three events about this space:
+
+$$
+A = \{0, 1, 2, 3\} \ (\text{be less than } 4), \quad B = \{0, 2, 4, 6, 8\} \ (\text{be par}), \quad C = \{6, 7, 8, 9\} \ (\text{to be older than } 5) .
+$$
+
+And we classify their relationships:
+
+- $A$ and $C$ are ** incompatible **: $A \cap C = \varnothing$, they do not share any figures.
+- $A$ and $B$ son **consistent**: shared the $0$ and the $2$.
+- $\overline{B} = \{1, 3, 5, 7, 9\}$, which is the event "to be odd", **supplementary** of $B$.
+
+**Final comment.** Observe the method: first write each event ** as a set**, then calculate intersections and only at the end put the label. Never the other way around.
+
+### Applet · Event space and $2^n$ {.unnumbered}
+
+Choose the size of $E$ and look at the full list of subsets and their count by sizes. Notice two things: the symmetry of the counts ($1, 6, 15, 20, 15, 6, 1$) and the speed at which $2^n$ becomes unmanageable.
+
+::: {#panel-partes-e .applet-panel data-applet-est4="partesE"}
+:::
+
+### The Trap of Elementary Event
+
+This section is the one that separates memorization from comprehension, so do it with pencil before reading the table. Consider the casting of a die,
+
+$$
+E = \{1, 2, 3, 4, 5, 6\} ,
+$$
+
+and decides whether these events are elementary or compound:
+
+| Event | Set | Type |
+|:---|:---|:---|
+| "Getting out a 2" | $\{2\}$ | Elemental |
+| **"Exit multiple of 5"** | $\{5\}$ | **Elemental** |
+| Leaving the Prime Number | $\{2, 3, 5\}$ | Compound |
+| ‘Getting out odd’ | $\{1, 3, 5\}$ | Compound |
+| “Going out even and odd” | $\varnothing$ | Impossible |
+| “Don’t get a 7.” | $\{1,2,3,4,5,6\}$ | Sure |
+| **“Out of a Number”** | $\{1,2,3,4,5,6\}$ | **Sure** |
+
+The Trap of Elementary Event {#tbl-trampa}
+
+The two rows in bold are the ones that generate debate.
+
+- **"Exit multiple of 5"** sounds like a compound because the statement is an elaborate phrase, but in this sample space there is only **a** multiple of 5, so the set has a single element: **it is elementary**. If the die had 20 faces, the same sentence would give $\{5, 10, 15, 20\}$ and it would be compound.
+- **"Out number of a number"** is the event **safe in disguise**: all the results of the die have a number.
+
+::: {.callout-important}
+## Conclusion
+
+The type of an event ** does not depend on how it is written **, but on ** how many elements of $E$ it contains **. Always translate the phrase into a set before classifying.
+
+And a second, finer level warning: any compound event can be expressed as **union of its elementary events**. For example,
+
+$$
+\{1, 3, 5\} = \{1\} \cup \{3\} \cup \{5\} .
+$$
+
+This decomposition is the one that will allow ** to add probabilities of elementary events** to obtain that of a compound event, which is the most used technique of the whole subject.
+:::
+
+### Applet · The elemental event trap {.unnumbered}
+
+Introduce statements in natural language and compare the set they generate with the label that you would have put by intuition. Notice especially what happens when ** you change the sample space** leaving the sentence the same: the same sentence can go from elementary to compound.
+
+::: {#panel-trampa-elemental .applet-panel data-applet-est4="trampaElemental"}
+:::
+
+### From natural language to set language
+
+Exam problems are written in plain language, but are solved in ** set theory**. This translation table is probably the most cost-effective tool of the whole topic.
+
+We worked with the experiment “throwing three coins”:
+
+$$
+E = \{CCC,\, CCX,\, CXC,\, XCC,\, CXX,\, XCX,\, XXC,\, XXX\}, \qquad |E| = 2^3 = 8 .
+$$
+
+| Enunciated in Spanish | Event as a whole | No. of elements |
+|:---|:---|:---:|
+| "Exactly three faces." | $\{CCC\}$ | 1 |
+| At least one face comes out.” | $E - \{XXX\}$ | 7 |
+| “No face comes out.” | $\{XXX\}$ | 1 |
+| “A maximum of two faces.” | $E - \{CCC\}$ | 7 |
+| "Exactly two faces." | $\{CCX,\, CXC,\, XCC\}$ | 3 |
+| “There are more than three faces.” | $\varnothing$ | 0 |
+| “Less than 4 sides” | $E$ | 8 |
+
+: From natural language to set language {#tbl-traduccion}
+
+::: {.callout-important}
+## Golden rule: “at least” and “at most” ask for the opposite
+
+The expressions **“At least”** and **‘at most’** they are almost always an invitation to work with him **opposite Event**, because the opposite has far fewer cases to count.
+
+Look at the second row: directly count the numbers $7$ results with at least one face is tedious and prone to error; identify the **single** the result without any face is immediate. And with four coins the difference is of $15$ cases versus $1$.
+
+This will become the formula
+
+$$
+P(A) = 1 - P(\overline{A}) ,
+$$
+
+which is probably the formula that most access test exercises solve on their own.
+:::
+
+::: {.callout-tip}
+## Translation dictionary
+
+| Phrase | Set |
+|:---|:---|
+| "$A$ and $B$" | $A \cap B$ |
+| "$A$ or $B$" (or at least one) | $A \cup B$ |
+| ‘no $A$» | $\overline{A}$ |
+| “At least one of the two.” | $A \cup B$ |
+| “Neither of us” | $\overline{A} \cap \overline{B}$ |
+| "$A$ but not $B$" | $A \cap \overline{B}$ |
+| “Exactly one of the two.” | $(A \cap \overline{B}) \cup (\overline{A} \cap B)$ |
+
+These equivalences are the content of the following paragraph. If you use them already, you will arrive with half a topic done.
+:::
+
+### Applet · Translation of statements {.unnumbered}
+
+Write the sentence in Spanish and observe the set and cardinal that correspond to it. Check with the applet the golden rule: compare the number of cases that must be counted with the direct statement and the opposite.
+
+::: {#panel-traductor .applet-panel data-applet-est4="traductor"}
+:::
+
+### Critical thinking: four uncomfortable questions
+
+These questions have no memorable answer; they serve to discuss in class and to detect if you have really understood the section.
+
+**1. Is “impossible event” the same as “zero probability event”?**
+
+In the sample spaces **finite**, yes. But think of the normal distribution: the probability that a person measures ** exactly**$1{,}750000\ldots$ m is $0$ and yet the event is not impossible, because someone has that height. I mean,
+
+$$
+A = \varnothing \;\Longrightarrow\; P(A) = 0 ,
+$$
+
+but the reciprocal involvement **it is not true in general**. The arrow goes in only one direction, and that asymmetry is one of the reasons why probability needed a much more sophisticated foundation than intuitive.
+
+**2. Can an event be both compound and safe?**
+
+Yeah. At the throw of a die, $\{1,2,3,4,5,6\}$ it has $6$ elements (composite) and always happens (safe). The categories “elementary/composite” and “safe/impossible” are classified according to ** different criteria**: the first counts elements, the second describes when it occurs. Asking for them to be incompatible is like asking that no one be both tall and left-handed.
+
+**3. Does Inconsistent mean Independent?**
+
+No, and this is **the most expensive mistake of the subject **. They are concepts of a completely different nature: incompatible is a property ** of sets** (they do not overlap), independent will be a property ** of probabilities**. In fact, later we will see that they are almost opposites:
+
+$$
+A \cap B = \varnothing \;\Longrightarrow\; P(A \cap B) = 0 ,
+$$
+
+$$
+A, B \text{ independent} \;\Longrightarrow\; P(A \cap B) = P(A) \cdot P(B) .
+$$
+
+Think about it slowly: if $A$ and $B$ are incompatible and it occurs $A$, then you know ** for sure** that $B$ has not occurred. That's the **maximum Dependency Possible**, not independence. Knowing what has happened $A$ has given you total information about $B$.
+
+**4. How many events are there if the sample space is infinite?**
+
+Here the formula $2^n$ ceases to make immediate sense. Answering this question forced twentieth-century mathematicians to construct a whole theory, that of the **measurable sets**, because it turns out that in an infinite space one cannot assign probability to *all* sub-assemblies without falling into contradictions. It is outside of high school, but it is important to know that the border exists and that it is very close to what we are doing.
+
+### Proposed activities with solution
+
+Do each activity ** with pen and paper** before deploying the solution.
+
+**1.** A dice is thrown. Given the events
+
+$$
+A = \{1, 2, 3\}, \quad B = \{1, 3, 5\}, \quad C = \{2, 4, 6\}, \quad D = \{1, 3\} ,
+$$
+
+it classifies each event and determines which pairs are mutually exclusive and which inclusions are met.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Classification.** The four are **compounds**: all have two or more elements.
+
+**Incompatibility.**$B$ and $C$ are incompatible, because $B \cap C = \varnothing$. In fact they are **supplementary**, since in addition $B \cup C = E$; i.e $C = \overline{B}$ (“Even” is the opposite of “odd.”
+
+$A$ and $C$ son **consistent**, because they share the $2$: $A \cap C = \{2\}$.
+
+**Inclusions.** It is true $D \subset A$ (the $1$ and the $3$ are in $A$) and also $D \subset B$. Therefore, $P(D) \leq P(A)$ and $P(D) \leq P(B)$.
+:::
+
+**2.** In a greenery there are oranges, apples, bananas and plums. A piece is chosen at random and it is noted what fruit it is. Write $E$, a safe event, one impossible and two compounds. How many events are there in total?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+E = \{N, M, P, C\} .
+$$
+
+- **Safe:** “leave orange, apple, banana or plum” $= E$.
+- **Impossible:** "to leave a watermelon" $= \varnothing$.
+- **Compounds:**$\{N, M\}$ and $\{P, C\}$, for example.
+
+Total events: $|\mathcal{P}(E)| = 2^{4} = 16$.
+:::
+
+**3.** One card is drawn from the Spanish deck of 40 cards. Reason if these events are consistent or mutually exclusive:
+
+$$
+A = \text{“Get an Ace Out”}, \quad B = \text{‘remove sticks’}, \quad C = \text{"Take out a horse"}, \quad D = \text{“Take a Figure”} .
+$$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+- $A$ and $B$ son **consistent**: there is an ace of sticks, then $A \cap B \neq \varnothing$.
+- $A$ and $C$ are **incompatible**: no card is both ace and horse.
+- $A$ and $D$ are **incompatible**, if we consider that the figures are only sub, horse and king.
+- $C$ and $D$ son **consistent**, and even more: $C \subset D$, because **every horse is a figure**. Therefore $P(C) \leq P(D)$.
+
+Note that here we have not written the sets element by element: with 40 cards it is enough to reason about whether or not there is a common card.
+:::
+
+**4.** Find the total number of events in the experiment by choosing a ball from a bag with five different colored balls and writing down the color.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n = |E| = 5$, then
+
+$$
+|\mathcal{P}(E)| = 2^{5} = 32 .
+$$
+:::
+
+**5.** A kite dice is thrown: a hexahedron with 3 faces marked with $1$, 2 faces with $X$ and 1 face with $2$. Write your sample space and tell how many events it has.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+E = \{1, X, 2\} , \quad \text{and no } \{1, 1, 1, X, X, 2\} .
+$$
+
+A result is written ** once**, although it is repeated in the material. There are $n = 3$ and $2^{3} = 8$ events.
+
+**Important caveat:** here the elementary events ** are not equiprobable**, which prevents directly applying Laplace's rule. The $1$ he is three times more likely to $2$. The sample space is correct; what can not be counted is favorable cases on possible cases.
+:::
+
+**6.** An event $A$ verifies $\overline{A} = A$. Is it possible? Reason the answer.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No, except in the degenerate case $E = \varnothing$.
+
+Reasoning: if there were any $x \in A$, then by definition $x \notin \overline{A}$, which contradicts equality $\overline{A} = A$. And if $A = \varnothing$, then $\overline{A} = E$, which only coincides with $A$ if $E = \varnothing$.
+
+Formally it would be necessary to $A \cap \overline{A} = A \neq \varnothing$, but we know that $A \cap \overline{A} = \varnothing$ always. Impossible.
+
+This type of exercise, which does not ask to calculate but to reason about the properties, appears frequently in the access tests and is resolved ** always** returning to the four formulas of the opposite event.
+:::
+
+### Bridge to the next section
+
+We already know what an event is, how many types there are, how they relate by inclusion and compatibility, and how many events a sample space of $n$ elements generates. What still **no** we know **combine them**.
+
+In the next section, “Operations with events”, we will formalize the union $A \cup B$, the intersection $A \cap B$ and the difference
+
+$$
+A - B = A \cap \overline{B} ,
+$$
+
+and we will demonstrate the **de Morgan's Laws**:
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B} , \qquad \overline{A \cap B} = \overline{A} \cup \overline{B} .
+$$
+
+Along with the counting formula we can already anticipate:
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| ,
+$$
+
+where the term being subtracted corrects the fact of having counted the common elements twice.
+
+And look at a detail that gives the measure of the jump: the ** contrary event **, which we have presented here as a simple “type of event”, is going to become the ** most profitable operational tool ** of the whole issue.
+
+## Quick Review {.unnumbered}
+
+- A **event** it is any subset of $E$: $A \subseteq E$. Occurs when the result obtained meets $x \in A$.
+- $3$ is a **result** ($\in$); $\{3\}$ is a **event** ($\subseteq$). Don't confuse them.
+- Five types: **elemental** ($1$ element), **compound** ($\geq 2$), **safe**($E$), **impossible** ($\varnothing$) and **otherwise** ($\overline{A} = E - A$).
+- The opposite formulas: $\overline{\overline{A}} = A$, $A \cup \overline{A} = E$, $A \cap \overline{A} = \varnothing$. Notes: $\overline{A} = A^c = A' = E - A$.
+- **Inconsistent **: $A \cap B = \varnothing$. **Complementary**: in addition $A \cup B = E$. Complementary is stronger than incompatible.
+- **Inclusion**: $A \subset B \iff A \cap B = A$, and then $P(A) \leq P(B)$.
+- **Event space**:$|\mathcal{P}(E)| = 2^{n}$, because each element gets in or doesn't get in. Also $\sum_{k=0}^{n} \binom{n}{k} = 2^n$.
+- The type of an event depends on ** how many elements it has**, not how it is worded. Translate first, categorize later.
+- “At least” and “at most” $\longrightarrow$ works with him **contrary**: $P(A) = 1 - P(\overline{A})$.
+- **Inconsistent is not independent**: they are ideas of a different nature and, in fact, almost opposite.

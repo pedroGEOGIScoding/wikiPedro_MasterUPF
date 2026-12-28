@@ -1,0 +1,192 @@
+---
+title: "Topic 3.8 Systems of equations with parameters"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Systems of Equations (Part 8 of 9)"
+filename: 08-sistemas-con-parametros
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The most frequent exercise of the access test. The system is discussed with Rouche-Frobenius's theorem by locating the critical values of the parameter, and then solved with Cramer's rule in cases where it is consistent."
+categories: [Systems of Equations, parameters, discussion, Rouche - Frobenius, Cramer, Critical Values, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The Star Exercise
+
+If you had to bet on only one type of exercise in the entrance test, this would be the one chosen. It appears year after year, in all communities, and is usually worth a significant portion of the grade.
+
+The good news is that you have an **fixed procedure**. There is nothing to invent: you have to apply well the parts 4 and 5, in the right order.
+
+## The procedure, in four steps
+
+::: {.callout-important}
+## Order matters, and a lot
+
+**Step 1.** Calculate $\operatorname{rg}(A)$ based on the parameter. If $A$ is square, this comes down to calculating $|A|$ and solving $|A| = 0$: its solutions are the **critical values**.
+
+**Step 2.** Calculate $\operatorname{rg}(A^{*})$ at each critical value, substituting the specific number.
+
+**Step 3.** Apply Rouche-Frobenius in each case and classify.
+
+**Step 4.** Resolve, with Cramer or Gauss, in cases where the system is consistent.
+
+What **no** one thing you can do is start staggering happily: the moment you divide by an expression with the parameter, you have excluded a case without realizing it.
+:::
+
+## Developed example of the book
+
+Let's discuss and solve, according to the parameter $\lambda$ :
+
+$$
+\left\{\begin{aligned} x+y-z &= \lambda \\ x+2y-z &= 3\lambda \\ 2x+\lambda y - z &= 6 \end{aligned}\right.
+$$
+
+**Step 1.** The determinant of the coefficient matrix is
+
+$$
+|A| = 2\lambda - \lambda^2 = \lambda(2-\lambda)
+$$
+
+which is cancelled in $\lambda = 0$ and $\lambda = 2$. Those are the two critical values, and for any other value $\operatorname{rg}(A) = 3$.
+
+**Step 2 and 3.** We study each case:
+
+- If $\lambda \neq 0$ and $\lambda \neq 2$: $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = 3 = n$, then **determined consistent**.
+- If $\lambda = 0$: the rank of $A$ goes down to 2, but that of $A^{*}$ is 3. As they do not match, **incompatible**.
+- If $\lambda = 2$: the two ranges are worth 2, less than 3 unknowns, then **consistent indeterminate**.
+
+**Step 4.** In the general case Cramer is applied and the solution comes out depending on $\lambda$. And in $\lambda = 2$ an equation is eliminated, an unknown is passed to the second member and solved, obtaining $x = \lambda$, $y = 4$, $z = \lambda + 2$ with $\lambda$ free [cite:.
+
+::: {.callout-note}
+## Look at the structure of the answer
+
+Three cases, each with its own classification. That’s the way the answer should be, always:
+
+**If the parameter is different from the critical values**, so be it. **If it is the first critical value**, such another. **If it is worth the second**, such another.
+
+And a wording notice: it is not enough to say “there are two critical values”. It is necessary to say ** what happens ** in each one, because they do not have to behave the same, as seen in the example: one gives incompatible and the other indeterminate.
+:::
+
+### Applet · Discussion with parameter {.unnumbered}
+
+<div data-applet-sis="paramrouche"></div>
+
+## When the matrix is not square
+
+If the system has a different number of equations than unknowns, there is no determinant to override. Then we work with **minors**, and Professor Gonzalo’s strategy is the most effective:
+
+1. Find submatrices ** without the parameter ** whose determinant is not nullified. That guarantees a minimum rank, whatever the value of the parameter.
+2. When they run out, move to the submatrices that do contain the parameter. When the determinant is annulled, the critical conditions appear.
+
+::: {.callout-tip}
+## Why this strategy saves so much work
+
+Because a child without parameter gives you information ** valid for all cases **, and that information does not have to be reviewed again in any particular case.
+
+In Gonzalo's example, the minor $\begin{vmatrix} 3 & 1 \\ 2 & 1 \end{vmatrix} = 1 \neq 0$ guarantees rank 2 no matter what. So you already know in advance that the range never goes below 2, and you just have to find out if it reaches 3.
+:::
+
+And there is a particularly instructive case: when the parameter appears in **all** rows and columns, it is not possible to choose a submatrix without it. The solution is to take ** two ** different sub-matrices and check that they cannot be canceled simultaneously. If one is nullified in $k = 14/5$ and the other in $k = 30/7$, as $k$ it cannot be worth both things at once, at least one of the two guarantees rank.
+
+## The wording of the response
+
+This is the point where more points are lost, not in the calculation.
+
+::: {.callout-warning}
+## Three Writing Mistakes That Cost a Note
+
+**Giving critical values without saying what happens in them.** "Critical values are 0 and 2" is not a discussion: it is the first step of a discussion.
+
+**Forget the general case.** After studying the critical values, it is necessary to say explicitly what happens for **all other** values.
+
+**Resolve only the general case.** If a critical value is indeterminate consistent, it must also be solved with its parameter. It is the part that is most forgotten and is usually the one that scores the most.
+:::
+
+### Applet · Case Table {.unnumbered}
+
+<div data-applet-sis="paramtabla"></div>
+
+::: {.callout-tip}
+## How to use this applet well
+
+Walk through the parameter and show you the form of the discussion: the sections where the classification is one and the isolated points where it changes. This allows you to **see** the structure before calculating.
+
+But it goes from quarter to quarter between $-6$ and $6$, so you wouldn’t find a critical value like $k = 1/3$ or $k=\sqrt{2}$. Use it to orient yourself and to check your result, never to substitute algebra.
+:::
+
+## Proposed activities
+
+**1.** Discusses in terms of $m$:
+
+$$
+\text{a) } \left\{\begin{aligned} 2mx-3y &= -3 \\ -6x+my &= m \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} x+2y+z &= m+1 \\ x+y-mz &= m \\ 2x+3y+z &= m \end{aligned}\right.
+$$
+
+**2.** Discuss and resolve, according to $\lambda$:
+
+$$
+\left\{\begin{aligned} x+y-z &= \lambda \\ x+2y-z &= 3\lambda \\ 2x+\lambda y-z &= 6 \end{aligned}\right.
+$$
+
+**3.** Discusses the values of $a$:
+
+$$
+\text{a) } \left\{\begin{aligned} x-2y &= 4 \\ 4x-3y &= a \\ 2x+y &= 5 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} -3x+ay &= 1 \\ 2x+y &= 0 \\ ax-2ay &= -1 \end{aligned}\right.
+$$
+
+**4.** Find for which values of $m$ the system is **inconsistent**:
+
+$$
+\left\{\begin{aligned} mx+y+z &= m \\ x+my+z &= m \\ x+y+z &= 1 \end{aligned}\right.
+$$
+
+**5.** Discuss according to $k$ this system with more equations than unknowns:
+
+$$
+\left\{\begin{aligned} kx+ky-z &= 2 \\ 3x-ky &= 0 \\ 5x+ky &= 0 \\ x+2z &= 1 \end{aligned}\right.
+$$
+
+**6.** Find out if this system can be indeterminate consistent or inconsistent for some value of $m$:
+
+$$
+\left\{\begin{aligned} x+3y+2z &= 0 \\ 2x+4y+3z &= 0 \\ x+y+mz &= 0 \end{aligned}\right.
+$$
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** In a, the determinant is $2m^2-18$, which is annulled in $m=3$ and $m=-3$. He studies each substituting, because they do not behave alike: one gives incompatible and the other indeterminate.
+
+In b, calculate the determinant based on $m$ and locate the critical values. The applet helps you see where the rating changes.
+
+**2.** It is the example developed in the text: consistent determined if $\lambda \neq 0$ and $\lambda \neq 2$; incompatible if $\lambda = 0$; consistent indeterminate if $\lambda = 2$, with solution $x=\lambda$, $y=4$, $z=\lambda+2$.
+
+**3.** In the two sections there are ** more equations than unknowns **, so you have to work with minors. Look first for a minor of order 2 without the parameter: in a you have it in the first and third rows.
+
+**4.** Look at the structure: if $m=1$ the three equations are almost equal. Calculate the determinant, which factorizes comfortably, and study the values that cancel it. One of them will give incompatible.
+
+**5.** It is the example of Gonzalo with four equations and three unknowns. Having more equations than unknowns, you start with the extended matrix. The result is that the system is ** always inconsistent **, for any value of $k$.
+
+That result is surprising, and it’s a good reminder that the discussion can end without any consistent case.
+
+**6.** It is a system **homogeneous**, so it can never be incompatible: part 7 guarantees it. The question boils down to whether it can be indeterminate, and for that it is enough to nullify the determinant.
+
+This exercise is a good trap: whoever does not realize that it is homogeneous will waste time studying the enlarged matrix, which here does not contribute anything.
+:::
+
+## Continue
+
+Part 9 closes the topic with what makes sense of everything: **solving real problems**, where the difficult thing is not the calculation but to translate the statement into a system.

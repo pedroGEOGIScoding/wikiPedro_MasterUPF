@@ -1,0 +1,469 @@
+---
+title: "Item 2.6 Attachment of an item"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 6 of 16)"
+filename: 06-adjunto-de-un-elemento
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definition of attachment of an element as its minor complementary affected sign that corresponds to the parity of the sum of its indices, the checkerboard of signs, quick rules for deciding the sign, complete table of attachments in order 3 and in order 4, systematic comparison between minor complementary and attachment and typical errors of sign, with resolved examples and manipulable applets."
+categories: [Determinants, attachments, minor, Signs, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is this paragraph about?
+
+In the previous section you learned to cover a row and a column and calculate the determinant of what is left over: the minor $\alpha_{ij}$. At the end, a disturbing clue appeared. With the matrix $B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2\end{pmatrix}$, whose determinant is $14$, the combination
+
+$$
+2\cdot\alpha_{11} - 0\cdot\alpha_{12} + 4\cdot\alpha_{13} = 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 14
+$$
+
+reproduced exactly the determinant. But only if those alternate signs were put on $+,\,-,\,+$. If we had added them all with a plus sign, it would have come out $2\cdot 5 + 0\cdot 7 + 4\cdot 1 = 14$ by pure chance  the second sum was null  and with another matrix the number would have been any other.
+
+These alternate signs are not a whim or a memory trick: they come from the very definition of determinant, in which half of the products enter with their sign and the other half with the opposite. In order not to have to drag them apart each time, they are incorporated into the number itself. The result is the **cofactor**, and it is the object with which you really work on the rest of the subject.
+
+In this section you will learn to calculate attachments, to decide the sign in a second looking at the position and, above all, to ** not to confuse them with minors **. That confusion is the central typical error of the subject, and most of the determinants of order$4$ that go wrong in an exam go wrong by a sign, not by multiplication.
+
+## Definition
+
+::: {.callout-note}
+## Definition: attachment of an element
+
+Given a square matrix $A$ of order $n$, it is called **cofactor** the Element $a_{ij}$, and it is written $A_{ij}$, to the supplementary minor $a_{ij}$ with the sign preserved or changed according to which $i+j$ be even or odd, respectively. That is:
+
+$$
+A_{ij} = (-1)^{\,i+j}\,\alpha_{ij}
+$$
+
+The attachment, like the minor, is **a number**.
+:::
+
+Let’s break down the factor $(-1)^{i+j}$, which is everything that separates one concept from the other:
+
+- If $i+j$ is **pair**, then $(-1)^{i+j} = +1$ and it turns out $A_{ij} = \alpha_{ij}$. The attachment and the minor ** coincide**.
+- If $i+j$ is **odd**, then $(-1)^{i+j} = -1$ and it turns out $A_{ij} = -\alpha_{ij}$. The attachment and the minor are **opposite**.
+
+In other words: the attachment is never a “new” number, it is always the least complementary or its opposite. The only thing to decide is which of the two.
+
+::: {.callout-warning}
+## Beware of Notation
+
+In this theme, three very similar symbols coexist with very different meanings:
+
+- $a_{ij}$, in lower case, it is the **element** of the matrix: a statement datum.
+- $\alpha_{ij}$, in Greek, it is the **minor**: a determinant of order $n-1$.
+- $A_{ij}$, in capital letters, it is the **cofactor**: the minor complementary with his sign.
+
+Writing $A_{ij}$ when you want to say $a_{ij}$ is an oversight of notation that in one exam can cost an entire answer. When writing by hand, exaggerate the difference in size between upper case and lower case.
+:::
+
+## The Sign Chessboard
+
+Deciding if $i+j$ is even or odd in each element ends up being automatic, but at first it is convenient to visualize it. The signs $(-1)^{i+j}$ are distributed in the matrix exactly like the squares of a chessboard: they start at $+$ in the upper left corner and alternate horizontally and vertically.
+
+For order $3$:
+
+$$
+\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}
+$$
+
+For order $4$:
+
+$$
+\begin{pmatrix} + & - & + & - \\ - & + & - & + \\ + & - & + & - \\ - & + & - & + \end{pmatrix}
+$$
+
+And the pattern continues the same for any order. Look at three immediate consequences:
+
+- **The whole of the main diagonal bears a sign $+$**, because in it $i = j$ and therefore $i+j = 2i$ is always even.
+- **Two neighboring squares** (they always have opposite signs: passing from one to the other changes an index in a unit, so change the parity.
+- **Two diagonal squares** always have the same sign: the two indices change in one unit, the sum changes by two and the parity is preserved.
+
+::: {.callout-tip}
+## Three Ways to Decide the Sign in a Second
+
+1. **Add and look at the parity.** For $A_{35}$: $3+5 = 8$, pair, sign $+$. For $A_{25}$: $2+5 = 7$, odd, sign $-$.
+2. **Compare the parity of the indices.** If $i$ and $j$ son **of the same type** —the two of them, or the two of them $+$; if they are different, the sign is $-$. So, $a_{11}$ has the two odd indices and corresponds to it $+$; $a_{12}$ he has one pair and another odd and it corresponds to him $-$; a $a_{24}$ and $a_{35}$ the Correspondence $+$, and a $a_{25}$ and $a_{32}$, $-$.
+3. **Jump across the board.** Put yourself mentally in $a_{11}$, which is $+$, and move to the position by counting horizontal and vertical steps: if the total number of steps is even, the sign is $+$; if it is odd, it is $-$.
+
+Any one of the three is worth it. Choose one and use it always the same: the objective is that deciding the sign ceases to be a decision and becomes a reflection.
+:::
+
+### Applet · Sign Board {.unnumbered}
+
+Change the order of the matrix and scroll through the boxes checking each one for the value of $i+j$ and the associated sign. Experiment in particular with the squares on the main diagonal and with pairs of neighboring squares and diagonally, to convince yourself of the three consequences that have just been stated before relying on them in an examination.
+
+::: {#panel-signos .applet-panel data-applet-det="signos"}
+:::
+
+## Solved examples
+
+### Resolved Example 1: Two attachments of an matrix of order 3
+
+It determines the attachments $A_{32}$ and $A_{22}$ of
+
+$$
+A = \begin{pmatrix} 2 & -1 & 0 \\ 0 & 1 & -2 \\ -2 & 0 & 1 \end{pmatrix}
+$$
+
+**Attachment $A_{32}$** First the minor: row $3$ and column $2$ are deleted, and the first and second rows are left with the first and third columns:
+
+$$
+\alpha_{32} = \begin{vmatrix} 2 & 0 \\ 0 & -2 \end{vmatrix} = 2\cdot(-2) - 0\cdot 0 = -4
+$$
+
+And then the sign: $3+2 = 5$, odd, then $(-1)^{3+2} = -1$ and
+
+$$
+A_{32} = (-1)^{3+2}\cdot(-4) = -(-4) = 4
+$$
+
+**Attachment $A_{22}$** The minor is obtained by deleting row $2$ and column $2$:
+
+$$
+\alpha_{22} = \begin{vmatrix} 2 & 0 \\ -2 & 1 \end{vmatrix} = 2\cdot 1 - 0\cdot(-2) = 2
+$$
+
+And the sign: $2+2 = 4$, pair, then $(-1)^{2+2} = +1$ and
+
+$$
+A_{22} = +2 = 2
+$$
+
+Here the attachment and the minor coincide, because the element is on the main diagonal.
+
+### Applet · Attachment of an element {.unnumbered}
+
+Select an element in the matrix and follow the calculation broken down into its two stages: first the minor complementary and then the sign factor. Experiment by changing the selected element to a neighboring position and check that, even if the minor changes value, the sign is always reversed when moving a box horizontally or vertically.
+
+::: {#panel-adjunto .applet-panel data-applet-det="adjunto"}
+:::
+
+### Solved Example 2: All attachments of a 3rd order matrix
+
+Calculate the nine attachments of
+
+$$
+B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}
+$$
+
+In the previous section we already obtained his table of minors:
+
+$$
+\begin{pmatrix} \alpha_{11} & \alpha_{12} & \alpha_{13} \\ \alpha_{21} & \alpha_{22} & \alpha_{23} \\ \alpha_{31} & \alpha_{32} & \alpha_{33} \end{pmatrix}
+= \begin{pmatrix} 5 & 7 & 1 \\ -4 & 0 & 2 \\ -8 & -14 & 4 \end{pmatrix}
+$$
+
+Now it is enough to overlay the sign board, box by box:
+
+$$
+\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}
+\quad\longrightarrow\quad
+\begin{pmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{pmatrix}
+= \begin{pmatrix} 5 & -7 & 1 \\ 4 & 0 & -2 \\ -8 & 14 & 4 \end{pmatrix}
+$$
+
+Five of the nine attachments match their minor and four are their opposite. Notice that $A_{22} = 0$: the sign does not change anything when the number is zero, and in that case the parity of the indices does not matter.
+
+Let us now check the combination that appeared at the end of the previous section, this time with attachments and ** without hand-added signs**:
+
+$$
+b_{11}A_{11} + b_{12}A_{12} + b_{13}A_{13} = 2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14 = |B|
+$$
+
+Alternate signs are already inside the attachments. That’s exactly the advantage of incorporating them.
+
+### Resolved Example 3: Attachments in order 4
+
+Be
+
+$$
+C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}
+$$
+
+**Attachment $A_{11}$** We already calculated $\alpha_{11} = -42$. As $1+1 = 2$ is even, $A_{11} = -42$.
+
+**Attachment $A_{21}$** The minor is obtained by deleting row $2$ and column $1$:
+
+$$
+\alpha_{21} = \begin{vmatrix} 1 & 0 & 7 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix} = (0 + 0 - 28) - (0 - 3 + 0) = -28 + 3 = -25
+$$
+
+As $2+1 = 3$ it is odd, $A_{21} = -(-25) = 25$.
+
+**Attachment $A_{43}$** We know that $\alpha_{43} = -27$. As $4+3 = 7$ it is odd, $A_{43} = 27$.
+
+**Attachment $A_{14}$** Delete row $1$ and column $4$:
+
+$$
+\alpha_{14} = \begin{vmatrix} 1 & 2 & 3 \\ 2 & 4 & 0 \\ 1 & 0 & -1 \end{vmatrix} = (-4 + 0 + 0) - (12 + 0 - 4) = -4 - 8 = -12
+$$
+
+As $1+4 = 5$ it is odd, $A_{14} = 12$.
+
+**Attachment $A_{34}$** We have already seen that $\alpha_{34} = 0$, then $A_{34} = 0$ whatever the sign is.
+
+Gathered, these five attachments are:
+
+$$
+A_{11} = -42, \qquad A_{21} = 25, \qquad A_{43} = 27, \qquad A_{14} = 12, \qquad A_{34} = 0
+$$
+
+### Example Resolved: Express an attachment without calculating it
+
+Sometimes you just ask **propose** the sign and its determinant, without reaching the number. For the matrix
+
+$$
+D = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}
+$$
+
+you have:
+
+$$
+A_{11} = +\begin{vmatrix} 5 & 6 \\ 8 & 9\end{vmatrix},
+\qquad
+A_{12} = -\begin{vmatrix} 4 & 6 \\ 7 & 9\end{vmatrix},
+\qquad
+A_{21} = -\begin{vmatrix} 2 & 3 \\ 8 & 9\end{vmatrix},
+\qquad
+A_{32} = -\begin{vmatrix} 1 & 3 \\ 4 & 6\end{vmatrix}
+$$
+
+And for a matrix of order $4$ as
+
+$$
+E = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}
+$$
+
+$e_{11}$ and $e_{22}$ are written as follows:
+
+$$
+A_{11} = +\begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix},
+\qquad
+A_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+$$
+
+This type of exercise is very profitable: it forces you to guess the sign and submatrix, which is where you really fail, without spending time on arithmetic.
+
+## Systematic comparison
+
+The two concepts are worth putting side by side, because their resemblance is misleading.
+
+| | minor $\alpha_{ij}$ | Cofactor $A_{ij}$ |
+|---|---|---|
+| What it is | Determinant of the submatrix without row $i$ and column $j$ | The same determinant affected by $(-1)^{i+j}$ |
+| It depends on the position | Just to know what's covered | To know what is covered **and** what sign to put |
+| Formula | — | $A_{ij} = (-1)^{i+j}\alpha_{ij}$ |
+| When they coincide | When $i+j$ is even | |
+| When they are opposites | When $i+j$ is odd | |
+| Where it is used | Intermediate step | Development by attachments, adjugate matrix, inverse matrix |
+
+### Applet · Minor add-on versus attachment {.unnumbered}
+
+Navigate the positions of the matrix by simultaneously seeing the minor and the attachment of each element. Experiment by looking for which squares the two values are equal and in which they are opposite, and contrast the pattern you get with the checkerboard of signs: they should fit without exceptions.
+
+::: {#panel-comparaMenorAdjunto .applet-panel data-applet-det="comparaMenorAdjunto"}
+:::
+
+## Typical mistakes
+
+::: {.callout-caution}
+## The sign applies to the minor, never to the element
+
+This is **the** error of the paragraph. The formula is
+
+$$
+A_{ij} = (-1)^{i+j}\,\alpha_{ij}
+$$
+
+and not $(-1)^{i+j}a_{ij}$ or anything like it. The element $a_{ij}$ ** does not intervene ** in its own attachment: it only says which row y which column is covered.
+
+An example with the matrix $B$ from before: the element $b_{12}$ is valid $0$ and its attachment is $A_{12} = -7$. If someone applied the sign to the element, he would get $-0 = 0$, a completely different number and without any meaning.
+
+Another example: $b_{32} = 1$, a small positive number, while $A_{32} = 14$. There is no relationship between the size of the element and that of its attachment.
+:::
+
+::: {.callout-caution}
+## Three other frequent failures
+
+- **Put the sign twice.** If you have already written a $-$, do not change the sign again at the end. A double change returns the original sign and cancels the job.
+- **Forget the sign when the child is already negative.** With $\alpha_{21} = -25$ and odd-sum indices, the attachment is $A_{21} = -(-25) = +25$. It is very easy to stay in $-25$ by inertia. Always write the parentheses: $-(-25)$, never $--25$.
+- **Confuse $A_{ij}$ with the matrix $A$.** The attachment is denoted by the same letter as the matrix, capitalized y with two subscripts. If the statement uses the letter $A$ for the matrix, be especially careful when reading: $A$ is a table, $A_{23}$ is a number.
+:::
+
+::: {.callout-important}
+## Where does the factor actually come from? $(-1)^{i+j}$
+
+The sign is not invented so that the counts fit: it follows from the definition of determinant as sum of $n!$ products, half with one sign and half with the opposite.
+
+Think of the simplest case, the element $a_{11}$. The products of the definition containing a $a_{11}$ are those that take that element and then choose one element from each row y each remaining column: exactly the products that form the determinant of the subarray obtained by covering the row $1$ and column $1$, ** and with the same signs**. Thus, the minor element $a_{11}$ corresponds to the complementary one as it is, with a sign $+$.
+
+For any other position, the idea is the same but first you have to bring the element $a_{ij}$ to the upper left corner. This is achieved by raising your row $i-1$ positions and shifting your column $j-1$ positions, which means $(i-1) + (j-1) = i+j-2$ exchanges of contiguous lines. Since each exchange of two lines ** changes the sign of the determinant ** (property 3 of paragraph 2.3), the determinant is multiplied by
+
+$$
+(-1)^{\,i+j-2} = (-1)^{\,i+j}
+$$
+
+because $(-1)^{-2} = 1$. From there, and not from an arbitrary agreement, comes the chessboard.
+:::
+
+::: {.callout-tip}
+## Why is this concept called so?
+
+An adjunct is literally something “that is added” or “accompanying.” Each element of a matrix has an accompanying number associated with it in the determinant formula, and that companion is precisely the adjunct. When in the next section we write
+
+$$
+|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + \dots + a_{in}A_{in}
+$$
+
+you will see that each element appears multiplied by its companion, one by one, without anything on or missing.
+
+The same idea, with another name, is used today in symbolic calculation programs: the expansion by cofactors   so the attachments are called in English   is one of the classic algorithms for determinants with symbolic inputs, where numerical methods are not valid because the inputs are not numbers but expressions with parameters.
+:::
+
+## Summary of paragraph
+
+- ** Attachment ** of $a_{ij}$ is $A_{ij} = (-1)^{i+j}\alpha_{ij}$: the minor complementary affected by a sign that only depends on the position.
+- If $i+j$ is **par**, cofactor and minor complementary ** coincide**; if it is **odd**, they are **opposite**.
+- The signs form an **chess Board** that begins in $+$ top left. The entire diagonal leads $+$.
+- The sign is applied ** to the minor **, never to the element $a_{ij}$, which does not intervene in its own attachment.
+- Different symbols: $a_{ij}$ is the element, $\alpha_{ij}$ the minor complementary and $A_{ij}$ the attachment.
+- If a minor is null, its attachment is also null, regardless of the sign.
+- An matrix of order $n$ has $n^2$ attachments; they are organized in the matrix of attachments to be studied in paragraph 2.14.
+- The factor $(-1)^{i+j}$ comes from the line exchanges needed to bring the element to the upper left corner.
+
+## Proposed exercises
+
+**1 (basic).** Indicates the sign that corresponds to the attachments of the positions $(1,3)$, $(2,4)$, $(3,3)$, $(4,1)$ and $(5,2)$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+- $(1,3)$: $1+3 = 4$, pair, sign $+$.
+- $(2,4)$: $2+4 = 6$, pair, sign $+$.
+- $(3,3)$: main diagonal, sign $+$.
+- $(4,1)$: $4+1 = 5$, odd, sign $-$.
+- $(5,2)$: $5+2 = 7$, odd, sign $-$.
+:::
+
+**2 (basic).** He calculates $A_{11}$, $A_{12}$, and $A_{21}$ from $M = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+The minors are the elements of the opposite corner: $\alpha_{11} = 5$, $\alpha_{12} = 4$ and $\alpha_{21} = -1$. Applying the signs:
+
+$$
+A_{11} = +5 = 5, \qquad A_{12} = -4, \qquad A_{21} = -(-1) = 1
+$$
+:::
+
+**3 (basic).** Write the table of nine attachments from $N = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 3 & -1 \\ 2 & 1 & 1 \end{pmatrix}$, knowing that your supplementary minors table is $\begin{pmatrix} 4 & 2 & -6 \\ -2 & -3 & 1 \\ -6 & -1 & 3 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+The sign is changed in the positions with $i+j$ odd, i.e. in $(1,2)$, $(2,1)$, $(2,3)$ and $(3,2)$:
+
+$$
+\begin{pmatrix} 4 & -2 & -6 \\ 2 & -3 & -1 \\ -6 & 1 & 3 \end{pmatrix}
+$$
+:::
+
+**4 (medium).** Dada $P = \begin{pmatrix} -2 & 1 \\ 7 & 12 \end{pmatrix}$, finds all its attachments and indicates which ones are negative.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+$$
+A_{11} = +12 = 12, \qquad A_{12} = -7, \qquad A_{21} = -1, \qquad A_{22} = -2
+$$
+
+They are negative $A_{12} = -7$, $A_{21} = -1$ and $A_{22} = -2$. Note that $A_{22}$ is negative even if its position sign is $+$: the final sign also depends on the value of the minor, which here is $-2$.
+:::
+
+**5 (medium).** It expresses, without calculating the determinants, the attachments $A_{13}$, $A_{31}$ and $A_{22}$ of $Q = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+$$
+A_{13} = +\begin{vmatrix} 1 & 2 & 6 \\ 2 & 4 & 3 \\ 1 & 0 & 2 \end{vmatrix},
+\qquad
+A_{31} = +\begin{vmatrix} 1 & 0 & 7 \\ 2 & 3 & 6 \\ 0 & -1 & 2 \end{vmatrix},
+\qquad
+A_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+$$
+
+All three have signs $+$ because $1+3$, $3+1$ and $2+2$ they are pairs.
+:::
+
+**6 (medium).** A student calculates $\alpha_{23} = -13$ in a certain matrix and writes $A_{23} = -13$. Is that correct? Correct if necessary.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+That's not right. As $2+3 = 5$ is odd, the sign is $-$ and therefore
+
+$$
+A_{23} = (-1)^{2+3}\cdot(-13) = -(-13) = 13
+$$
+
+The student has forgotten that changing the sign of a negative number makes it positive. Always write the parenthesis $-(-13)$, avoid this failure.
+:::
+
+**7 (medium).** In a matrix of order $3$ it is known that $a_{21} = 0$. Can you deduce something about $A_{21}$?
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+Nothing can be deduced. Attachment $A_{21}$ is constructed with elements that ** are not ** in row $2$ or column $1$, so the value of $a_{21}$ is irrelevant to it.
+
+What does follow is that, in the development of the determinant by the second row, the summing $a_{21}A_{21}$ is valid $0$: not because the attachment is null, but because the element that multiplies it is. This observation is the reason why it is interesting to develop by lines with many zeros.
+:::
+
+**8 (advanced).** Let $A$ be a matrix of order $3$ and let $B$ be the matrix that is obtained by multiplying its third row by $5$. Link the attachments $A_{11}$ and $B_{11}$, and also $A_{31}$ and $B_{31}$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+For $A_{11}$ and $B_{11}$: the submatrix that is used contains the third row, which in $B$ is multiplied by $5$. Multiply a line of a determinant by $5$ multiply the determinant by $5$, then
+
+$$
+B_{11} = 5\,A_{11}
+$$
+
+For $A_{31}$ and $B_{31}$: upon capping the row $3$, the modification disappears from the sub-matrix, which is identical in both matrices. Therefore
+
+$$
+B_{31} = A_{31}
+$$
+
+It is a good reminder that attachments on a line ** do not depend** on items on that line.
+:::
+
+**9 (advanced).** It shows that in a matrix of order $n$ there are as many attachments with sign $+$ as with sign $-$ when $n$ is even, and one more with sign $+$ when $n$ is odd.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+In each row the signs alternate starting with $+$ if the row is odd and starting with $-$ if it is even. If $n$ is **even**, each row has exactly $n/2$ squares of each sign, and adding the $n$ rows results $n^2/2$ of each type: there are as many $+$ as $-$.
+
+If $n$ is **odd**, each odd row has $\frac{n+1}{2}$ signs $+$ and $\frac{n-1}{2}$ signs $-$, and each row even in reverse. As there are $\frac{n+1}{2}$ odd rows and $\frac{n-1}{2}$ even rows, the total count of squares with $+$ is
+
+$$
+\frac{n+1}{2}\cdot\frac{n+1}{2} + \frac{n-1}{2}\cdot\frac{n-1}{2} = \frac{n^2+1}{2}
+$$
+
+and the square with $-$ is $\frac{n^2-1}{2}$. There's exactly one more with sign $+$. For $n = 3$: five squares $+$ and four $-$, as seen in the board drawn above.
+:::

@@ -1,0 +1,247 @@
+---
+title: "Topic 3.1 Introduction to Combinatorics"
+subtitle: "Statistics · 2nd Baccalaureate  Combinatory (Part 1 of 9)"
+filename: 01-introduccion-combinatoria
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What is Combinatorics and what is it for? The tree diagram as the first counting tool, the multiplication principle and the addition principle, with manipulable examples of menus, codes and paths."
+categories: [Combinatorics, Counting, tree diagram, Principle of multiplication, Principle of Addition, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The question of the whole subject
+
+Combinatorics always answers the same question, formulated in a thousand different ways:
+
+> In how many different ways can something happen?
+
+It seems like a minor question, but it is the gateway to probability. When in the next topic we write Laplace's rule,
+
+$$
+P(A) = \frac{\text{favorable cases}}{\text{possible cases}},
+$$
+
+it will turn out that *counting* the numerator and denominator is the only real difficulty. If you can count, you can calculate probabilities. If you don’t know how to count, no formula of probability will save you.
+
+::: {.callout-important}
+## Why Combinatorics Costs in the Beginning
+
+Combinatorics is not difficult by calculations: almost everything comes down to products and factorials. It's hard because you have to **decide what is being counted** before calculating anything. Two problems with the same numbers can have completely different answers depending on whether the order matters or not, and depending on whether elements can be repeated or not.
+
+That is why this theme insists again and again on the same ritual: first it accurately describes what “a form” is, and only afterwards the formula is chosen.
+:::
+
+## Definition and first examples
+
+The **combinatorics** is the part of mathematics that deals with counting how many ways the elements of a set can be grouped or ordered, following given rules.
+
+Each of those ways is called **grouping** (or “case”, or “configuration”). Counting means saying how many distinct groupings there are, without writing them all down.
+
+Typical situations that we will solve throughout the topic:
+
+- How many different menus can be formed with 2 first plates and 3 seconds?
+- How many ways can the top three finish in a race with 8 runners?
+- How many different sets of 14 games are there?
+- How many different bets are there in the Primitive Lottery?
+- How many different words, with or without meaning, can be formed with the letters of `CASA`?
+- How many 4-digit PIN codes are there, and how many have at least a 7?
+
+Notice that in all of them the answer is a number, not a list. The grace of combinatorics is precisely ** not having to write the list **.
+
+::: {.callout-note}
+## Vocabulary we will use throughout the topic
+
+- **Base set**: the objects available to choose from. Its size is called $n$.
+- **Grouping**: one of the possible ways to choose or order.
+- **Grouping size**: how many elements each grouping has. It is called $m$ (in many books it appears as $k$ or $r$).
+- **Import the order**: two groupings with the same elements placed differently are considered ** different**.
+- **Repeated**: The same element in the base set may appear more than once within the grouping.
+:::
+
+## The tree diagram
+
+The **tree diagram** is the most elementary and at the same time the most honest tool: draw all the possibilities, one by one. It doesn’t count millions of cases, but it does serve to **understand** why formulas work.
+
+It is built like this:
+
+1. It starts from a starting point (the root).
+2. One branch is drawn for each option in the ** first stage**.
+3. From the end of each branch, the options of the **second stage**.
+4. Repeat until the steps are exhausted.
+5. Each **full Path** from root to leaf is a distinct grouping.
+
+### Basic example: the menu
+
+A restaurant offers 2 first courses (soup or salad) and 3 seconds (chicken, fish or pasta). How many different menus are there?
+
+The tree has 2 initial branches, and from each one there are 3. In total,
+
+$$
+2 \cdot 3 = 6
+$$
+
+leaves, i.e. 6 menus: soup  chicken, soup  fish, soup  pasta, salad  chicken, salad  fish, salad  pasta.
+
+::: {.callout-tip}
+## What the Tree Really Teaches
+
+Notice that **from each ** branch of the first stage, **the same 3** options come out. This identical repetition is the profound reason why it multiplies rather than adds up. When you apply a formula to the rest of the topic, always imagine the tree behind it.
+:::
+
+### Applet · Tree diagram {.unnumbered}
+
+::: {#panel-arbol .applet-panel data-applet-est3="arbol"}
+:::
+
+## The principle of multiplication
+
+It is the fundamental principle of counting, and practically the whole subject follows from it.
+
+::: {.callout-note}
+## Principle of multiplication (product rule)
+
+If a task is performed in $k$ successive stages, and
+
+- the first step can be done in $n_1$ ways,
+- the second step can be done in $n_2$ ways ** whichever is ** the result of the first,
+- …
+- the $k$-th step can be done in $n_k$ ways,
+
+the total number of possible outcomes is
+
+$$
+n_1 \cdot n_2 \cdot \ldots \cdot n_k .
+$$
+:::
+
+The key condition is bold: the number of options at each stage ** cannot depend** on what was chosen before. If it depends, you have to cut the problem into cases.
+
+### Solved examples
+
+**T-shirts and pants.** With 5 T-shirts and 3 trousers, $5 \cdot 3 = 15$ different sets can be formed.
+
+**Old registration plates.** With 4 digits followed by 3 letters taken from a valid 20-letter alphabet, there are
+
+$$
+10 \cdot 10 \cdot 10 \cdot 10 \cdot 20 \cdot 20 \cdot 20 = 10^4 \cdot 20^3 = 80\,000\,000
+$$
+
+possible license plates.
+
+**Journeys.** To go from A to B there are 3 roads and from B to C there are 4. To go from A to C passing through B there are $3 \cdot 4 = 12$ routes.
+
+::: {.callout-warning}
+## A classic mistake
+
+“I have 3 roads from A to B and 4 from B to C, then there are 7 routes” is false. It is added when the options are **excluding alternatives** (or one, or the other) and multiplied when they are ** successive stages** (first one, then the other). When in doubt, ask yourself: Do I have to do both, or just one of them?
+:::
+
+### Applet · Principle of multiplication {.unnumbered}
+
+::: {#panel-multiplicacion .applet-panel data-applet-est3="multiplicacion"}
+:::
+
+## The principle of addition
+
+::: {.callout-note}
+## Addition principle (sum rule)
+
+If a task can be performed by $k$ procedures ** incompatible with each other** (cannot be given at once and do not share results), and the procedure $i$ supports $n_i$ results, then the total number of results is
+
+$$
+n_1 + n_2 + \ldots + n_k .
+$$
+:::
+
+The critical word here is **incompatible**: result sets should not overlap. If they overlap, we have to subtract what was told twice, and that is already the principle of inclusion-exclusion.
+
+### Solved examples
+
+**Transport.** To get from Gavà to Barcelona there are 4 trains and 3 buses. As the journey is made * or * by train * or * by bus, there are $4 + 3 = 7$ ways to go.
+
+**Morse code.** How many different symbols can be formed with dots and stripes using between 1 and 4 signs? Each length is a case incompatible with the others:
+
+$$
+2^1 + 2^2 + 2^3 + 2^4 = 2 + 4 + 8 + 16 = 30 .
+$$
+
+Within each length it is multiplied (successive steps); between different lengths it is added (excluding cases). This example combines the two principles and is why it is so instructive.
+
+::: {.callout-tip}
+## Mnemonic Rule
+
+- «**Y** ... and ... and ...’ $\longrightarrow$ it **multiply**.
+- «**O** ... or ... or ...’ $\longrightarrow$ it **sum**.
+
+Translate the statement into that phrase before you touch the calculator.
+:::
+
+### Applet · Multiply or add {.unnumbered}
+
+::: {#panel-adicion .applet-panel data-applet-est3="adicion"}
+:::
+
+## A complete case: counting codes
+
+Codes and passwords are the natural ground of the principle of multiplication, and also the place where the technique of multiplication appears **supplementary**, which we will use many times.
+
+**Problem.** How many 4-digit PIN codes are there? How many contain at least a 7?
+
+*Total.* Each position supports 10 digits and can be repeated, then there are $10^4 = 10\,000$ codes.
+
+*At least a 7.* Counting directly those that have exactly a 7, exactly two, etc., is long. It is much faster to count those who ** do not** have any 7: each position supports 9 figures, then there are $9^4 = 6\,561$. Therefore
+
+$$
+10\,000 - 6\,561 = 3\,439
+$$
+
+codes contain at least a 7.
+
+::: {.callout-important}
+## The complementary technique
+
+When a statement appears “** at least one**”, it is almost always shorter to count the total and subtract the case “** none**”:
+
+$$
+\#(\text{at least one}) = \#(\text{total}) - \#(\text{none}).
+$$
+
+Recognising this signal saves a lot of work, and it will reappear in the issue of probability with the opposite event.
+:::
+
+### Applet · Code counter {.unnumbered}
+
+::: {#panel-codigos .applet-panel data-applet-est3="codigos"}
+:::
+
+## How the theme is organized
+
+The rest of the theme develops, with its own name and formula, the particular cases of the principle of multiplication:
+
+- **3.1.2 The factorial.** The operation that appears in all formulas.
+- **3.1.3 The meaning of $n$ and $m$.** How to read a statement and extract the two key numbers.
+- **3.2 Variations.** Order matters, with and without repetition.
+- **3.3 Permutations.** All elements are ordered; ordinary, circular and with repetition.
+- **3.4 Combinations.** The order does not matter; the combinatorial number.
+- **3.5 Pascal's triangle and Newton's binomial.** The properties of combinatorial numbers.
+- **3.6 Summary table.** The decision scheme and frequent mistakes.
+- **3.7 Practice.** Exercises and free laboratory.
+
+## Quick Review
+
+- The combinatorics counts groupings ** without writing them all **.
+- The tree diagram is the basic visual tool: each path is a grouping.
+- **Successive stages $\rightarrow$ multiply.** **Exclusive alternatives $\rightarrow$ add up.**
+- The principle of multiplication requires that the number of options in each stage does not depend on what was chosen earlier.
+- “At least one” suggests counting for **supplementary**.

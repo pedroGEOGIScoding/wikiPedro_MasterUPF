@@ -1,0 +1,552 @@
+---
+title: "Topic 4.2 Sample Space"
+subtitle: "Statistics · Baccalaureate 2nd   Probability part 1"
+filename: 02-espacio-muestral
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Definition and notation of the sample space, types of sample space, safe and impossible events, the three tools to build E (tree diagram, double entry table and combinatorial), D'Alembert error, three coins, extractions with and without return and exercises proposed with solution, with manipulable applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Sample Space
+
+You can tell a random experiment from a deterministic one. The next step is to write accurately ** what can happen**. That set has its own name and is the most important object of the whole subject.
+
+::: {.callout-important}
+## Sample Space
+
+The **sample Space** a random experiment consists of **all possible outcomes** which can be produced by doing so. It is denoted by $E$ (in university texts you will also see $\Omega$).
+
+Each of the simple results of $E$ is a **elementary Event**.
+:::
+
+Notation that should be fixed from the beginning, because we will use it throughout the theme:
+
+$$
+E = \{e_1, e_2, \ldots, e_n\}, \qquad |E| = \operatorname{card}(E) = n .
+$$
+
+The vertical bar or the word "cardinal" means the same thing: ** how many elements the set has**.
+
+**Basic examples.**
+
+- Toss a die: $E = \{1, 2, 3, 4, 5, 6\}$, with $|E| = 6$.
+- Throwing a coin: $E = \{C, X\}$, with $|E| = 2$.
+- Draw a ball from an urn with 4 red, 1 black and 2 yellow, scoring ** only the color**: $E = \{R, N, A\}$, with $|E| = 3$.
+
+This last case deserves a long pause. In the urn there are **7 balls**, but the sample space has only **3 elementary events**. Why is that? Because we have decided to write down only the color. If we had numbered the balls from 1 to 7 and noted the number, the sample space would have 7 elements and would be a different experiment ** with the same material**.
+
+::: {.callout-important}
+## The most profitable conclusion of the whole section
+
+The sample space **this is not determined by the material of the experiment, but by the question we ask**.
+
+The same urn, the same deck or the same die produce different sample spaces depending on what you decide to observe. So, before writing $E$, the first question is not “what is there?”, but “** what do I write down?**”.
+:::
+
+It is also convenient to fix from today a mental image that saves many errors later:
+
+- The sample space $E$ it is drawn as an **rectangle**.
+- An event is drawn as an **inner Region** of that rectangle.
+
+This representation is called **venn diagram** and it will be our main graphical tool when we operate with events. Internalize now that "$E$ = rectángulo" and "suceso = región within the rectangle" will prevent you from confusing elements with sets.
+
+::: {.callout-note}
+## How to write a set correctly
+
+Three conventions that are known in the exams:
+
+1. The elements are between **keys** and separated by commas: $E = \{1, 2, 3\}$.
+2. The **order does not matter**: $\{1, 2\}$ and $\{2, 1\}$ they are the same set.
+3. The elements ** are not repeated **: even if a die had three faces marked with $1$, it is written $\{1, X, 2\}$ and not $\{1, 1, 1, X, X, 2\}$.
+
+The third covenant causes surprises, and we will return to it in the exercises: a result is written ** only once**, even if it is repeated in the material.
+:::
+
+### Applet · Sample Space Builder {.unnumbered}
+
+Choose the experiment (coin, dice, deck, urn) and change ** what is observed **. Notice how the same material produces sample spaces of very different sizes depending on the question you ask: it is the best possible check of the previous conclusion.
+
+::: {#panel-espacio-muestral .applet-panel data-applet-est4="espacioMuestral"}
+:::
+
+### Types of sample space
+
+Not all sample spaces are equally manageable. It is important to know what terrain you are playing on.
+
+| Type | Description | Example | Cardinal |
+|:---|:---|:---|:---|
+| Finito | Limited number of results | Throwing a dice | $6$ |
+| Countable infinity | They can be listed, but they don’t end | Toss a coin to the first side: $E = \{C, XC, XXC, \ldots\}$ | $\infty$ (accounting) |
+| Continuous Infinity | The results form an interval | Bus waiting time: $E = [0, 15]$ minutes | $\infty$ (non-accounting) |
+
+: Types of sample space {#tbl-tipos-e}
+
+In this course you will work ** almost always with finite spaces**, which are those that allow counting cases. The other two appear on time:
+
+- The **countable infinity** is easy to describe with ellipsis, and its logic is the same as that of the finite case.
+- The **continuous infinity** will reappear in the **normal Distribution**, where something seemingly absurd happens: the probability of a particular value is $0$ only the intervals make sense.
+
+::: {.callout-tip}
+## An advance that should be saved
+
+If the sample space is continuous, asking “what probability is there that the bus takes exactly $7{,}000\ldots$ minutes?” has no useful answer: it is $0$. The good question is, “How likely is it to take 5 to 10 minutes?” When you get to normal, remember that the blame is not the formula: it is the type of sample space.
+:::
+
+### Safe and impossible events (anticipation)
+
+Two events are present in **all** the experiments, without exception:
+
+$$
+\text{Safe event: } E \quad (\text{always happens}), \qquad \text{Impossible event: } \varnothing \quad (\text{never happens}) .
+$$
+
+When casting a die:
+
+- “Getting a number less than 7” is the **safe Event**: matches with $E$ whole.
+- “Getting a 9” is the **event Impossible**: no result of $E$ it does, so the whole thing is empty.
+
+::: {.callout-warning}
+## $\varnothing$ it is neither $\{0\}$ nor $\{\varnothing\}$
+
+The empty set ** does not have any elements **: $|\varnothing| = 0$. It is not “the set containing the zero” that would have an element. Writing $\{0\}$ when you want to say $\varnothing$ is an error that completely changes the result of a count.
+
+Nor is it written $\{\varnothing\}$: that would be a set with an element inside.
+:::
+
+We will develop them calmly in the next section, along with the other types of events. Here we only present them because they will already appear in the examples of this section.
+
+### How to build sample space: three tools
+
+Determining $E$ correctly is, in practice, **half of the work**. A poorly constructed sample space ruins any subsequent calculation, no matter how well you apply the formulas: you will be solving a problem that is not your own.
+
+We have three counting methods, and choosing the right one depends on the experiment:
+
+1. **Tree diagram**: when the experiment is performed in ** steps**.
+2. **A double-entry table**: when there are ** exactly two** stages.
+3. **** When $|E|$ is so large that it cannot be drawn and we only need ** to count**.
+
+#### The tree diagram
+
+The **tree chart** is a graphical method of counting that consists of marking, as if they were branches of a tree, the possible results of the experiment. **The sample space is obtained in the final branches.**
+
+**Example solved.** A T-shirt (red or blue) and trousers (cowboy, linen or tracksuit) are chosen at random. What are the possible sets?
+
+*Step 1.* The first choice is set: red ($R$) or blue ($A$) shirt. Two branches come out of the trunk.
+
+*Step 2.* From each of these two branches come three branches, one for trousers: cowboy ($V$), linen ($L$), tracksuit ($C$).
+
+*Step 3.* The final branches are read from top to bottom:
+
+$$
+E = \{RV,\, RL,\, RC,\, AV,\, AL,\, AC\}, \qquad |E| = 2 \cdot 3 = 6 .
+$$
+
+**Another example is a restaurant menu.** First course (pasta $P$ or legumes $L$) and second course (fish $P$, meat $C$ or eggs $H$):
+
+$$
+E = \{PP,\, PC,\, PH,\, LP,\, LC,\, LH\}, \qquad |E| = 2 \cdot 3 = 6 .
+$$
+
+The pattern that emerges is the same. For a two-stage experiment with $n_1$ and $n_2$ results,
+
+$$
+|E| = n_1 \cdot n_2 ,
+$$
+
+in general, for $k$ stages we obtain the **product rule**:
+
+$$
+|E| = n_1 \cdot n_2 \cdot \ldots \cdot n_k = \prod_{i=1}^{k} n_i .
+$$
+
+::: {.callout-note}
+## Why it multiplies and doesn’t add up
+
+It is the most repeated doubt. It multiplies because **each** the first step is combined with **all** for each shirt there are three full pants, then there are $3 + 3 = 2 \cdot 3$ together.
+
+Quick decision rule:
+
+- “First this **and** then that" (successive stages) $\longrightarrow$ **multiply**.
+- “Or this **or** that” (alternative and exclusionary cases) $\longrightarrow$ **add**.
+:::
+
+::: {.callout-tip}
+## When it is worth drawing the tree
+
+Draw the tree when $|E|$ it is small  say up to 20 or 30 branches  and ** you need the list**, not just the number. If you only need the cardinal, the product rule gives it to you in one line. And if the tree comes out with hundreds of branches, you have chosen the wrong tool: go to combinatorics.
+:::
+
+### Applet · Tree to build sample space {.unnumbered}
+
+Add or remove stages and change the number of options for each. Note that the sample space is ** always the final branches**, never the intermediate nodes, and check that the number of sheets matches the product of the options of each stage.
+
+::: {#panel-arbol-muestral .applet-panel data-applet-est4="arbolMuestral"}
+:::
+
+#### The Double Entry Table
+
+When the experiment has **exactly two stages**, a table is more compact than a tree and much easier to read.
+
+**Example solved.** A coin and die are tossed and the results recorded. Describe the sample space $E$.
+
+*Step 1. Simple sample spaces.*
+
+$$
+\text{For the coin: } E_1 = \{C, X\} , \qquad \text{for the dice: } E_2 = \{1, 2, 3, 4, 5, 6\} .
+$$
+
+*Step 2. Table with the elementary events of each experiment in the margins.*
+
+|   | 1 | 2 | 3 | 4 | 5 | 6 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **C** | C1 | C2 | C3 | C4 | C5 | C6 |
+| **X** | X1 | X2 | X3 | X4 | X5 | X6 |
+
+: Double entry table for coin and die toss {#tbl-doble-entrada}
+
+*Step 3.* The whole of the **inner Boxes** of the table is the sample space:
+
+$$
+E = \{C1, C2, C3, C4, C5, C6, X1, X2, X3, X4, X5, X6\}, \qquad |E| = 2 \cdot 6 = 12 .
+$$
+
+Formally, what we have built is the **cartesian Product**
+
+$$
+E = E_1 \times E_2 .
+$$
+
+::: {.callout-note}
+## Where will you see this table again?
+
+This same structure will reappear twice:
+
+- In ** compound experiments**, as a way of writing $E$ when there are two stages.
+- In ** conditional probability**, with the name **contingency tables**, already with frequencies inside the boxes instead of labels.
+
+If you get used to reading margins and interior separately now, those tables won’t surprise you.
+:::
+
+### Applet · Double-entry table {.unnumbered}
+
+Change the two simple experiments and see how the inside of the table is filled. Note that the cardinal is always the product of the number of rows by the number of columns, and that the inner squares are ** ordered pairs**: C1 and 1C would describe the same result only if we agree on a reading order.
+
+::: {#panel-tabla-doble .applet-panel data-applet-est4="tablaDoble"}
+:::
+
+#### Combinatorics: when $E$ cannot be drawn
+
+Sometimes $|E|$ it has millions of elements and we just need ** to count it**, not list it. This is where the previous topic becomes a tool. Reminder of formulas:
+
+- Variations with repetition: $VR_{n,m} = n^m$.
+- Variations without repetition: $V_{n,m} = \dfrac{n!}{(n-m)!}$.
+- Permutations: $P_n = V_{n,n} = n!$.
+- Combinations: $C_{n,m} = \dbinom{n}{m} = \dfrac{n!}{m!\,(n-m)!}$.
+
+All of them with the agreement $0! = 1$.
+
+::: {.callout-important}
+## Decision criterion in two questions
+
+At any count, make **always** these two questions, and in this order:
+
+1. **Does it influence order?** If changing the order gives a different grouping, they are variations or permutations. If not, they are combinations.
+2. **Can the elements be repeated?** If the element “returns to the set” after using it, there is repetition; if “it wears out”, no.
+
+With these two answers, the formula is decided. The usual mistake is not to be wrong in calculus, but to answer the first question wrong.
+:::
+
+**Example solved: the quiniela.** A quiniela consists of 14 squares and each is filled with one of the symbols $1$, $X$, $2$. How many different quineels are there?
+
+It influences the order (square 1 is not square 7) and the symbols are repeated, then they are variations with repetition:
+
+$$
+|E| = VR_{3,14} = 3^{14} = 4\,782\,969 .
+$$
+
+**Example solved: the primitive lottery.** 6 balls are extracted from an urn with 49. How many possible outcomes are there?
+
+It does not influence the order (the ticket does not distinguish in which order they came out) nor are elements repeated, then they are combinations:
+
+$$
+|E| = C_{49,6} = \binom{49}{6} = \frac{49!}{6! \cdot 43!} = 13\,983\,816 .
+$$
+
+::: {.callout-caution}
+## A data to scale
+
+$13\,983\,816$ the second is about **162 days**. If you filled in one combination per second, without sleeping or stopping, it would take **more than five months** in exhausting the sample space.
+
+This is the most honest way to explain why “it will touch me when it touches” is a bad financial strategy: the size of $E$ is not an opinion, it is a number that can be calculated.
+:::
+
+### Applet · Count the sample space with combinatorics {.unnumbered}
+
+Enter the experiment data and see how it changes $|E|$ by turning order and repetition on or off. Compare the four cases with **themselves** $n$ and $m$: the difference between them is enormous and it is convenient to see it with concrete numbers.
+
+::: {#panel-cuenta-muestral .applet-panel data-applet-est4="cuentaMuestral"}
+:::
+
+### Examples of sample spaces
+
+#### D'Alembert's mistake
+
+**Enunciated.** We throw two coins and write down the faces obtained. A student writes
+
+$$
+E_{\text{bad}} = \{0 \text{ faces},\; 1 \text{ face},\; 2 \text{ faces}\}
+$$
+
+and concludes that $P(1 \text{ face}) = 1/3$. Where's the mistake?
+
+**Resolution.** The mistake is classic: it was made by a very remarkable French mathematician in the 18th century, and it continues to appear in all courses. Let's build the tree of two stages:
+
+$$
+E = \{CC,\, CX,\, XC,\, XX\}, \qquad |E| = 2^2 = 4 .
+$$
+
+Now notice: the event “1 side” corresponds to ** two ** branches, $CX$ and $XC$, because it can be face on the first coin or on the second. Therefore
+
+$$
+P(1 \text{ face}) = \frac{2}{4} = \frac{1}{2} \neq \frac{1}{3} .
+$$
+
+**Final comment.** It is important to understand what is wrong and what is not. The sample space $\{0, 1, 2\}$ ** is not incorrect as a description ** of the experiment: its three elements are possible results and are the only possible ones. The problem is that ** its elements are not equiposable **: the $1$ weighs twice as much as the $0$ and the $2$.
+
+::: {.callout-important}
+## The rule to record
+
+Laplace’s rule  favorable cases between possible cases  ** can only be applied when all elementary events have the same probability**.
+
+Therefore, when the experiment is carried out in stages, the reliable sample space is ** always that of the final branches of the tree **: these are equivalent if each stage is.
+:::
+
+::: {.callout-tip}
+## How to spot D'Alembert's error on your own test
+
+Be suspicious whenever you have built $E$ **by grouping** or ** by counting** results instead of listing them (“number of faces”, “sum of dice”, “how many defective”). A sample space made up of counts is almost never equiprobable.
+
+Try the sum of two dice: $E = \{2, 3, \ldots, 12\}$ it has 11 elements, and if you applied Laplace it would come out $P(7) = 1/11$. The correct answer is $6/36 = 1/6$, almost double.
+:::
+
+### Applet · D'Alembert's mistake {.unnumbered}
+
+Compare the two sample spaces of the same experiment and observe the actual distribution of branches. Notice how many branches of the tree fall into each element of the grouped space: there it is, visible, all the error.
+
+::: {#panel-dalembert .applet-panel data-applet-est4="dalembert"}
+:::
+
+#### Three Coins
+
+**Enunciated.** Three coins are tossed and the number of faces and crosses is noted. Write the sample space.
+
+**Resolution.** If we describe the experiment by counts, we get
+
+$$
+E = \{3\text{ faces},\; 2\text{ faces and }1\text{ cross},\; 1\text{ face and }2\text{ crosses},\; 3\text{ crosses}\} ,
+$$
+
+a valid description with **4 elements**. But, from what we have just learned, that space is not equiprobable. The equivalent sample space has $2^3 = 8$ elements:
+
+$$
+E' = \{CCC,\, CCX,\, CXC,\, XCC,\, CXX,\, XCX,\, XXC,\, XXX\} .
+$$
+
+Let's count how many branches fall in each count:
+
+| Number of faces | Results of $E'$ | Branches |
+|:---|:---|:---:|
+| 3 Sides | $CCC$ | 1 |
+| 2 faces | $CCX,\, CXC,\, XCC$ | 3 |
+| 1 side | $CXX,\, XCX,\, XXC$ | 3 |
+| 0 faces | $XXX$ | 1 |
+
+: Distribution of the 8 branches of the three coin toss {#tbl-tres-monedas}
+
+The 8 branches are distributed as $1, 3, 3, 1$, and it is verified that
+
+$$
+1 + 3 + 3 + 1 = 8 = 2^3 .
+$$
+
+**Final comment.** You have just unknowingly discovered the **combinatory numbers**:
+
+$$
+\binom{3}{0} = 1, \quad \binom{3}{1} = 3, \quad \binom{3}{2} = 3, \quad \binom{3}{3} = 1 .
+$$
+
+Face numbers are not equiprobable, but their weights are not arbitrary: they are the fourth row of Pascal's triangle. You are one step away from the **binomial Distribution**, where those weights will become the central formula of the subject.
+
+### Applet · Three Coins {.unnumbered}
+
+Explore the entire sample space and the events that can be defined about it. Look at the histogram of counts: the shape $1, 3, 3, 1$ is symmetrical and not flat, and that lack of flatness is exactly what invalidates applying Laplace on the number of faces.
+
+::: {#panel-tres-monedas .applet-panel data-applet-est4="tresMonedas"}
+:::
+
+#### With or without return
+
+**Enunciated.** In an urn there are 3 balls: white ($B$), black ($N$) and red ($R$). Remove two balls and write down the order. Write the sample space in both possible cases.
+
+**Resolution. Case with replacement** (we return the first ball before taking out the second). There is order y there is repetition:
+
+$$
+|E| = VR_{3,2} = 3^2 = 9, \qquad E = \{BB,\, BN,\, BR,\, NB,\, NN,\, NR,\, RB,\, RN,\, RR\} .
+$$
+
+**Case without replacement.** There is order y there is no repetition:
+
+$$
+|E| = V_{3,2} = \frac{3!}{(3-2)!} = 6, \qquad E = \{BN,\, BR,\, NB,\, NR,\, RB,\, RN\} .
+$$
+
+**Final comment.** The statement changes ** two words** and the sample space loses three elements: they disappear exactly $BB$, $NN$ and $RR$, the results with repeated ball.
+
+::: {.callout-warning}
+## The Most Overlooked Information
+
+“With return / without return” is the data that is most often forgotten when reading a statement, and the one that most changes the result. Sometimes it does not appear with those words: “two balls are extracted ** at a time**” means without return, and “one ball is extracted, ** it is scored and returned**” means with return.
+
+And this detail is not just a count: it is exactly what will distinguish ** independent events** from ** dependent events** when we arrive at the conditioned probability. If you return the ball, the second extraction knows nothing about the first; if you do not return it, yes.
+:::
+
+### Applet · With and without refund {.unnumbered}
+
+Switch the return switch and see what items appear y disappear from the sample space. Notice that the ones that disappear are always those of repeated elements, and how the two cardinals separate as the number of extractions increases.
+
+::: {#panel-devolucion .applet-panel data-applet-est4="devolucion"}
+:::
+
+#### Proposed Exercises with Solution
+
+Try each item ** before ** to deploy the solution. Writing the whole set by hand, even if it is long, is the best time investment of this section.
+
+**1.** An urn contains 3 white balls numbered 1 to 3 and 2 black balls numbered 4 and 5. A ball is removed and color and number are observed. Calculate $E$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+E = \{B1,\, B2,\, B3,\, N4,\, N5\}, \qquad |E| = 5 .
+$$
+
+Note that there is no Cartesian product here: the numbers 1, 2, 3 only go with $B$, and 4 and 5 only with $N$. Not all color and number combinations exist in the urn.
+:::
+
+**2.** A code consists of a vowel letter and a number from 1 to 3. How many different codes are there? Write them down.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Two independent stages, with 5 vowels and 3 numbers:
+
+$$
+|E| = 5 \cdot 3 = 15 ,
+$$
+
+$$
+E = \{A1, A2, A3,\, E1, E2, E3,\, I1, I2, I3,\, O1, O2, O3,\, U1, U2, U3\} .
+$$
+:::
+
+**3.** To go for a run you choose randomly between orange or blue shoes and socks of stripes, white or black. Describe $E$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+With $N$ = naranjas, $A$ = azules, $R$ = rayas, $B$ = blancos and $N'$ = negros:
+
+$$
+|E| = 2 \cdot 3 = 6, \qquad E = \{NR,\, NB,\, NN',\, AR,\, AB,\, AN'\} .
+$$
+
+Notice the notation detail: We had to distinguish $N$ (oranges) from $N'$ (blacks). Choosing symbols that don’t clash is part of the job.
+:::
+
+**4.** A die is cast and a ball is removed from a bag containing red and black balls. Halla $E$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+E = \{1R, 2R, 3R, 4R, 5R, 6R,\, 1N, 2N, 3N, 4N, 5N, 6N\}, \qquad |E| = 2 \cdot 6 = 12 .
+$$
+
+Note that the number of balls of each color ** does not affect the sample space**: there are only two possible colors. It will affect the odds, but that's another thing.
+:::
+
+**5.** How many five-digit numbers can be written with the digits from 1 to 9 without repeating any figures?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Influences the order y no repetition:
+
+$$
+V_{9,5} = \frac{9!}{4!} = 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5 = 15\,120 .
+$$
+:::
+
+**6.** How many ice creams of three different flavors can be served in an ice cream parlor that has 12 flavors?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It does not influence the order (a strawberry, cream and chocolate ice cream is the same in any order) and there is no repetition:
+
+$$
+C_{12,3} = \binom{12}{3} = \frac{12 \cdot 11 \cdot 10}{6} = 220 .
+$$
+:::
+
+**7.** Find the total number of **events** (of elementary events) of the "cast a die" experiment.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+An event is any ** subset** of $E$, so you have to count all subsets of a set of 6 elements:
+
+$$
+\sum_{k=0}^{6} \binom{6}{k} = 1 + 6 + 15 + 20 + 15 + 6 + 1 = 2^6 = 64 .
+$$
+
+In general, if $|E| = n$, then $|\mathcal{P}(E)| = 2^{|E|} = 2^n$. This result is the heart of the next section, so keep an eye on it.
+:::
+
+### Closing and bridge to the next section
+
+So far we have established ** three pillars** on which the rest of the theme is based:
+
+- An experiment is **random** we know the possible outcomes, but not what will happen.
+- The **sample Space** $E$ is the set of all these results, and depends on **the question we asked**, not just the experiment material.
+- To build it we have **tree**, **double entry table** and **combinatorics**, and the criterion of reliability is that its elements are **equilibrium**.
+
+What we haven’t done yet is the most interesting thing. In practice, we almost never ask for an isolated result: we ask for "that comes out even", "that comes out at least one face", "that the part is defective". All these questions ** group several results **, and these groupings have names: they are called ** events **.
+
+In the next section we will define what an event is with precision, we will see that there are exactly five fundamental types, we will learn to relate them and we will count how many different events a sample space of $n$ elements generates. The answer  $2^n$   you have already calculated in exercise 7 without knowing that you were solving the central problem of the next section.
+
+## Quick Review {.unnumbered}
+
+- $E$ is the set of ** all possible results**; each simple result is an ** elementary event**. Notation: $E = \{e_1, \ldots, e_n\}$, $|E| = n$.
+- The sample space depends on ** what you decide to observe**, not on the material of the experiment.
+- Types: **finite**, **countable infinity** and **continuous infinity**. In this course, almost always finite.
+- There is always the **safe Event** $E$ and the **event Impossible** $\varnothing$.
+- Three tools: **tree** (stages, gives the list), **double-entry table** (two stages, $E = E_1 \times E_2$) and **combinatory** (cardinal only).
+- Product rule: $|E| = n_1 \cdot n_2 \cdot \ldots \cdot n_k$.
+- Combinatory criteria: first ** does the order matter?**, then ** is there repetition?**.
+- D'Alembert error: a sample space by ** counts** is not usually equiprobable. Trust the **end branches of the tree**.
+- “With or without return” changes the sample space and anticipates the difference between independent and dependent events.
+- If $|E| = n$, the total number of events is $2^n$.

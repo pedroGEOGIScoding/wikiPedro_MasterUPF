@@ -1,0 +1,177 @@
+---
+title: "3.3 The meaning of n and m"
+subtitle: "Statistics · 2nd Baccalaureate  Combinatory (Part 3 of 9)"
+filename: 03-n-y-m
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "How to read a combinatorial statement and identify the base set (n), the size of the cluster (m), whether the order y matters if there is repetition. The three questions and the problem classifier."
+categories: [Combinatorics, method, Order, repeat, Classification, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The step that decides the problem
+
+Almost all combinatorics errors are made not by calculating, but ** before calculating**. They are wrongly chosen $n$ and $m$, or wrongly decided if the order matters. This section is, therefore, the most important of the subject, even if it does not contain any new formula.
+
+## What are $n$ and $m$
+
+::: {.callout-note}
+## The two numbers to be extracted from the statement
+
+- $n$ is the number of elements ** available**, the size of the set from which it is chosen.
+- $m$ is the number of elements ** that make up each cluster**, the size of what is built.
+
+In many books, $m$ it is written as $k$ or $r$. The name does not matter; what matters is the role it plays.
+:::
+
+A phrase that almost always works:
+
+> “They take $m$ elements ** from among ** $n$ available.”
+
+If you are able to write the statement with that structure, you already have $n$ and $m$.
+
+### Examples of identification
+
+| Question | $n$ | $m$ |
+|:---|:---:|:---:|
+| Podium (gold, silver, bronze) in a race with 8 runners | $8$ runners | $3$ posts |
+| 4-digit PIN codes | $10$ figures | $4$ positions |
+| Committee of 3 students chosen from 12 | $12$ students | $3$ members |
+| Quiniela of 14 matches with signs 1, X, 2 | $3$ signs | $14$ parties |
+| Primitiva: 6 numbers out of 49 | $49$ numbers | $6$ elected |
+| Order 5 people on a 5-seater bench | $5$ people | $5$ places |
+
+: Identification of $n$ and $m$ in typical statements {.ap-tbl .ap-cmb}
+
+::: {.callout-warning}
+## The most common error: exchange $n$ and $m$
+
+Many people write in the quiniela $n = 14$ and $m = 3$. It's the reverse. The set that is chosen is $\{1, \text{X}, 2\}$, which has 3 elements, and you have to fill 14 boxes. Each box is a **stage** and the base set is that of the signs.
+
+Infallible Trick: Ask Yourself **where do I get each item I write?**. That site is the base set, and its size is $n$.
+:::
+
+::: {.callout-important}
+## When $m > n$ is possible
+
+If there is no repetition, compulsory $m \leq n$: 5 different students cannot be chosen from a group of 3. But ** with repetition** it can happen that $m > n$, as in the quiniela ($m = 14 > n = 3$) or in PIN codes ($m = 4 > n = 10$ no, but a 20-digit code would have $m = 20 > n = 10$). That $m$ is greater than $n$ is, in fact, a strong sign that there is repetition.
+:::
+
+### Applet · Identify n and m {.unnumbered}
+
+::: {#panel-nym .applet-panel data-applet-est3="nym"}
+:::
+
+## The three questions
+
+Every elementary combinatorics problem is solved by answering three questions, always in this order.
+
+::: {.callout-note}
+## The protocol of the three questions
+
+**1. Do all the elements come into each grouping?**
+I mean, is it $m = n$? If all of them enter, we will talk about ** permutations **.
+
+**2. Does the order matter?**
+If reordering the same elements I get a grouping **other**, order matters and we are before **changes** or **permutations**. If I get the same, it does not matter and we are before **combinations **.
+
+**3. Can the elements be repeated?**
+If the same element of the base set can appear multiple times in the same grouping, the grouping is ** with repetition**.
+:::
+
+With the answers, the formula is chosen alone:
+
+| Everybody? | Order? | Repeat? | Type |
+|:---:|:---:|:---:|:---|
+| No ($m < n$) | Yes | No | Ordinary variations $V_{n,m}$ |
+| No | Yes | Yes | Variations with repetition $VR_{n,m}$ |
+| Yes ($m = n$) | Yes | No | Permutations $P_n$ |
+| Yes | Yes | Yes | Permutations with repetition $PR_n^{a,b,\ldots}$ |
+| No | No | No | Combinations $C_{n,m}$ |
+| No | No | Yes | Combinations with repetition $CR_{n,m}$ |
+
+: The full decision table {.ap-tbl .ap-cmb}
+
+### How to Decide if Order Matters
+
+This is the most doubtful question. There is an infallible test:
+
+> **Take two concrete elements, exchange them and ask yourself if the result is a different situation in the context of the problem.**
+
+Examples of the test:
+
+- **Podium.** "Ana oro, Berta plata" vs. "Berta oro, Ana plata". They are situations **different**: order matters.
+- **Committee of two students.** "Anna and Berta" vs. "Berta and Ana". It is the **itself** committee: order does not matter.
+- **Three-digit number.**$132$ and $312$ are different ** numbers**: order matters.
+- **Primitiva.** Betting $\{3, 7, 12, 20, 33, 41\}$ or the same numbers in another order is the same **** bet: the order does not matter.
+
+::: {.callout-tip}
+## Keywords that usually reveal each case
+
+These clues help, but ** they never substitute reasoning**. Use them as a first hypothesis and confirm it with the test of exchanging two elements.
+
+- They suggest **order**: podium, ranking, ranking, different positions (president, secretary...), number, code, password, registration, place in line, first and second extraction.
+- Suggest **no order**: committee, team, group, subset, choose, bet, card hand, fruit salad, delegation.
+- Suggest **repetition**: it is returned, with replacement, can be repeated, figures (except notice), throw a die several times, the same person can occupy several positions.
+- Suggest ** without repetition**: different people, no replacement, can not be repeated, different letters, incompatible charges.
+:::
+
+### Applet · The Three Questions {.unnumbered}
+
+::: {#panel-tresPreguntas .applet-panel data-applet-est3="tresPreguntas"}
+:::
+
+## Cases in which the problem needs to be cut
+
+Not all statements fit directly into a box in the box. Sometimes we must apply the principles of multiplication and addition ** combined with** the formulas.
+
+**Example 1: Restricted charges.** In a club of 20 members are elected president, secretary and treasurer, but the president must be one of the 5 founders. Here it is chopped:
+
+$$
+5 \cdot 19 \cdot 18 = 1\,710 .
+$$
+
+First the president is elected from the 5 founders; then the other two positions from the remaining 19 partners, in order.
+
+**Example 2: committee with fees.** Of 7 girls and 5 boys a committee of 4 people is formed with exactly 2 from each. Each group is chosen separately and multiplied:
+
+$$
+C_{7,2} \cdot C_{5,2} = 21 \cdot 10 = 210 .
+$$
+
+**Example 3: Excluding cases.** How many three-digit numbers can be formed with $\{0,1,2,3,4\}$? It cannot be applied $V_{5,3}$ directly because the $0$ cannot go forward. It is broken down in stages: $4$ options for the first figure (all but 0), $4$ for the second (the remaining ones, including 0) and $3$ for the third:
+
+$$
+4 \cdot 4 \cdot 3 = 48 .
+$$
+
+::: {.callout-important}
+## Real combinatorics is almost always mixed
+
+Exam problems are rarely “applied $V_{8,3}$ and that’s it.” The usual is ** to decompose** the problem in stages or in cases, apply a simple formula in each piece and then multiply or add. If a statement does not fit in any box, it does not mean that you do not know the theory: it means that you have to chop it.
+:::
+
+### Applet · Problem classifier {.unnumbered}
+
+::: {#panel-clasificador .applet-panel data-applet-est3="clasificador"}
+:::
+
+## Quick Review
+
+- $n$ is the size of **base set**; $m$ is the size of **each cluster**.
+- To find $n$: ask yourself where each item you write comes from.
+- The three questions: Do they all come in? Does it matter the order? Is there repetition?
+- The order test: exchange two elements and see if the situation changes.
+- If $m > n$, there is necessarily repetition.
+- Many problems require ** cutting** in stages (multiplying) or in cases (adding) before applying formulas.

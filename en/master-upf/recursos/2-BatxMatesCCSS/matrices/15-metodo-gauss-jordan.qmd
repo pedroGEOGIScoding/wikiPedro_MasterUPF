@@ -1,0 +1,481 @@
+---
+title: "1.15 Gauss-Jordan method"
+subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Matrices (Part 15 of 17)"
+filename: 15-metodo-gauss-jordan
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Gauss-Jordan method for the calculation of the inverse matrix, construction of the extended matrix with the identity, algorithm of the transformation of A into the identity and justification of why the identity becomes the inverse, complete solved examples of order two and order three, detection of the singular matrices by the appearance of a null row, prohibition of mixing operations of rows and columns and practical advice to work with fractions, with manipulable applet."
+categories: [matrices, algebra, 2 Batx, CCSS Mathematics, Inverse Matrix, Gauss - Jordan, Expanded Matrix, Elementary Transformations]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## A method that takes advantage of what you already know
+
+Calculating an inverse by definition works, but is only comfortable in the order $2$. For an matrix of order $3$ we would have to pose nine unknowns and solve three systems of three equations with three unknowns each; for order $4$, sixteen unknowns and four systems. The method is correct and very slow.
+
+The good news is that you don’t need to invent anything new. The three systems that appear in the order $3$ have ** the same matrix of coefficients **, $A$, and only differ in the constant term: the first column of the identity, the second and the third. And solving multiple systems with the same coefficient matrix is precisely what the Gaussian method does when applied to an extended matrix. The idea, then, is to write $A$ and identity ** side by side** and stagger both at once.
+
+This procedure is called **gauss - Jordan method**, and is summarized in a formula that should be recorded:
+$$
+(A \mid I) \ \xrightarrow{\ \text{elementary Transformations}\ } \ (I \mid A^{-1}) .
+$$
+All work consists of ** fabricating the identity in the block on the left **. When achieved, the inverse appears alone in the right block, without any extra calculation. It's the same staggering that you used for the range, taken a step further: it's not enough to make zeros below the pivots, you have to make them also above and leave the pivots worth $1$.
+
+## The algorithm
+
+::: {.callout-note}
+## Gauss-Jordan method for calculating $A^{-1}$
+
+Let $A$ be a square matrix of order $n$.
+
+1. **Build the extended matrix**$(A \mid I_n)$: the matrix $A$ on the left, the identity of the same order on the right, separated by a vertical line. It is an matrix of $n$ rows and $2n$ columns.
+2. **Down.** With elementary transformations ** by rows **, get zeros below the main diagonal of the left block: first column $1$, then column $2$, then column $3$... in that order. If an element on the diagonal is zero, swap that row with another one below whose element in that column is not zero.
+3. **Go up.** With the left block now triangular, repeat the process in the opposite direction: use the last row to make zeros above the last pivot, then the penultimate, and so on until the first.
+4. **Normalize.** Divide each row by its diagonal element, so that the left block is exactly $I_n$.
+5. **Read the answer.** The right block is $A^{-1}$.
+6. **Check ** that $A\cdot A^{-1} = I_n$.
+
+**If at some point a row of zeros appears in the left block, the process stops:$A$ it is singular and has no inverse.**
+:::
+
+Steps 3 and 4 can be interchanged, and sometimes it is convenient: normalize before uploading usually simplifies the calculations, although enter fractions sooner. Each person ends up finding their favorite order; the important thing is not to lose sight of the objective, which is the identity on the left.
+
+::: {.callout-important}
+## Why the Right Block is the Inverse
+
+There are two ways to understand it, and both are instructive.
+
+**First explanation: they are $n$ systems solved at the same time.** Search $A^{-1}$ is to search for the matrix $X$ such that $A\cdot X = I$. If we call $X_1, X_2, \dots, X_n$ the columns of $X$ and $e_1, e_2, \dots, e_n$ the columns of identity, that equality equals the $n$ systems
+$$
+A\cdot X_1 = e_1, \quad A\cdot X_2 = e_2, \quad \dots, \quad A\cdot X_n = e_n .
+$$
+They all have the same coefficient matrix, so the operations needed to stagger are ** identical** in all of them: the only thing that changes is the constant term. By placing all the independent terms together  that is, by placing the entire identity to the right of the line  we solve the $n$ one-pass systems. When the left block becomes $I$, each system is in the form $X_j = (\text{column } j \text{ the Right Block})$, already solved.
+
+**Second explanation: each operation is a multiplication.** All elementary transformation by rows can be done by multiplying by the left by a very simple matrix, obtained by applying that same transformation to the identity. If $E_1, E_2, \dots, E_r$ are the matrices that correspond to the operations we have done, the result of the whole process in the left block is
+$$
+E_r \cdots E_2 E_1 A = I .
+$$
+That equality says exactly that the product $P = E_r\cdots E_2E_1$ is the inverse of $A$. And in the right block we have done the same operations starting from the identity, so what has been left there is
+$$
+E_r\cdots E_2E_1 \cdot I = P = A^{-1} .
+$$
+The right block keeps track of everything we've done to the left. Therefore, if the process comes to fruition, the inverse appears “free”.
+:::
+
+::: {.callout-warning}
+## Just rows, or just columns, but never both
+
+In the calculation of the range it was allowed to mix operations by rows with operations by columns, because the range by rows coincides with the range by columns. **Not here.**
+
+When calculating an inverse, each operation by rows corresponds to multiply by the left and each operation by columns corresponds to multiply by the right. If mixed, the end result is not $A^{-1}$, but a messy product of factors that means nothing. You can work the entire exercise by rows  as usual, and recommended  or all by columns, but ** they cannot be alternated within the same calculation **.
+
+If you choose columns, the layout changes: you have to write the identity **under** of $A$, not to its right. The simplest thing is to get used to always working in rows and never think about this again.
+:::
+
+## Solved Example 1 · Order 2, step by step
+
+Calculate the inverse of $A = \begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix}$ by Gauss-Jordan.
+
+**Step 1. Expanded matrix.**
+$$
+(A\mid I) = \left(\begin{array}{rr|rr}
+1 & 2 & 1 & 0 \\
+3 & 5 & 0 & 1
+\end{array}\right)
+$$
+
+**Step 2. Zeros below the diagonal.** The pivot is the $1$ of the corner. We subtract three times the first row to the second, ** also operating in the right block**:
+$$
+\left(\begin{array}{rr|rr}
+1 & 2 & 1 & 0 \\
+3 & 5 & 0 & 1
+\end{array}\right)
+\begin{array}{l} \\ F_2 \to F_2 - 3F_1 \end{array}
+\longrightarrow
+\left(\begin{array}{rr|rr}
+1 & 2 & 1 & 0 \\
+0 & -1 & -3 & 1
+\end{array}\right)
+$$
+
+**Step 3. We normalize the second row.** The pivot is worth $-1$, so multiply the row by $-1$:
+$$
+\begin{array}{l} \\ F_2 \to -F_2 \end{array}
+\longrightarrow
+\left(\begin{array}{rr|rr}
+1 & 2 & 1 & 0 \\
+0 & 1 & 3 & -1
+\end{array}\right)
+$$
+
+**Step 4. Zeros above the diagonal.** Now we use the second row to clean the $2$ of the first:
+$$
+\begin{array}{l} F_1 \to F_1 - 2F_2 \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rr|rr}
+1 & 0 & -5 & 2 \\
+0 & 1 & 3 & -1
+\end{array}\right)
+$$
+The calculation detail in the right block: $(1,0) - 2(3,-1) = (1-6,\ 0+2) = (-5, 2)$.
+
+**Step 5. Reading.** The left block is the identity, so
+$$
+A^{-1} = \begin{pmatrix} -5 & 2 \\ 3 & -1 \end{pmatrix}.
+$$
+
+**Step 6. Check.**
+$$
+\begin{pmatrix} 1 & 2 \\ 3 & 5\end{pmatrix}\cdot\begin{pmatrix} -5 & 2 \\ 3 & -1\end{pmatrix}
+= \begin{pmatrix} -5+6 & 2-2 \\ -15+15 & 6-5 \end{pmatrix}
+= \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}. \quad\checkmark
+$$
+
+**Contrast with the formula of order 2.** Here $ad-bc = 5 - 6 = -1$, and the formula
+$$
+A^{-1} = \frac{1}{-1}\begin{pmatrix} 5 & -2 \\ -3 & 1 \end{pmatrix} = \begin{pmatrix} -5 & 2 \\ 3 & -1\end{pmatrix},
+$$
+the same result. In the order $2$ the formula is always faster; Gauss-Jordan is justified from the order $3$, where the formula no longer exists.
+
+## Example solved 2 · Order 3 complete
+
+Calculate the inverse of
+$$
+A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}.
+$$
+
+**Pre-test the range.** Before you start, make sure that the exercise has a solution. Stepping mentally: $F_2 \to F_2 - F_1$ da $(0,-1,1)$ and then $F_3 \to F_3 + F_2$ da $(0,0,2)$, not null. There are three pivots,$\operatorname{rg}(A)=3$ and the inverse exists.
+
+**Step 1. Expanded matrix.**
+$$
+\left(\begin{array}{rrr|rrr}
+1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 0 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0 & 0 & 1
+\end{array}\right)
+$$
+
+**Step 2. First column.** The pivot is the $1$ from top to left. The third element of the column is already zero, so you just have to fix the second:
+$$
+\begin{array}{l} \\ F_2 \to F_2 - F_1 \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 1 & 0 & 1 & 0 & 0 \\
+0 & -1 & 1 & -1 & 1 & 0 \\
+0 & 1 & 1 & 0 & 0 & 1
+\end{array}\right)
+$$
+
+**Step 3. Second column, down.** The pivot is $-1$ in the position $(2,2)$ and below there is a $1$. Adding the two rows cancels:
+$$
+\begin{array}{l} \\ \\ F_3 \to F_3 + F_2 \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 1 & 0 & 1 & 0 & 0 \\
+0 & -1 & 1 & -1 & 1 & 0 \\
+0 & 0 & 2 & -1 & 1 & 1
+\end{array}\right)
+$$
+The left block is already triangular top and no row has been annulled: the inverse exists, as we had predicted.
+
+**Step 4. Normalize the third row.**
+$$
+\begin{array}{l} \\ \\ F_3 \to \tfrac12 F_3 \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 1 & 0 & 1 & 0 & 0 \\
+0 & -1 & 1 & -1 & 1 & 0 \\
+0 & 0 & 1 & -\tfrac12 & \tfrac12 & \tfrac12
+\end{array}\right)
+$$
+
+**Step 5. To the top: we clean the third column.** The only row with a non-zero element above the last pivot is the second:
+$$
+\begin{array}{l} \\ F_2 \to F_2 - F_3 \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 1 & 0 & 1 & 0 & 0 \\
+0 & -1 & 0 & -\tfrac12 & \tfrac12 & -\tfrac12 \\
+0 & 0 & 1 & -\tfrac12 & \tfrac12 & \tfrac12
+\end{array}\right)
+$$
+Detail: $(-1,1,0) - \left(-\tfrac12,\tfrac12,\tfrac12\right) = \left(-\tfrac12,\ \tfrac12,\ -\tfrac12\right)$.
+
+**Step 6. We normalize the second row.**
+$$
+\begin{array}{l} \\ F_2 \to -F_2 \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 1 & 0 & 1 & 0 & 0 \\
+0 & 1 & 0 & \tfrac12 & -\tfrac12 & \tfrac12 \\
+0 & 0 & 1 & -\tfrac12 & \tfrac12 & \tfrac12
+\end{array}\right)
+$$
+
+**Step 7. Clean the second column up.**
+$$
+\begin{array}{l} F_1 \to F_1 - F_2 \\ \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 0 & 0 & \tfrac12 & \tfrac12 & -\tfrac12 \\
+0 & 1 & 0 & \tfrac12 & -\tfrac12 & \tfrac12 \\
+0 & 0 & 1 & -\tfrac12 & \tfrac12 & \tfrac12
+\end{array}\right)
+$$
+
+**Step 8. Reading the result.** The left block is $I_3$, then
+$$
+A^{-1} = \begin{pmatrix}
+\tfrac12 & \tfrac12 & -\tfrac12 \\[2pt]
+\tfrac12 & -\tfrac12 & \tfrac12 \\[2pt]
+-\tfrac12 & \tfrac12 & \tfrac12
+\end{pmatrix}
+= \frac12\begin{pmatrix} 1 & 1 & -1 \\ 1 & -1 & 1 \\ -1 & 1 & 1 \end{pmatrix}.
+$$
+Taking the factor $\tfrac12$ out of the matrix is not mandatory, but it makes the answer much more readable and makes checking easier.
+
+**Step 9. Check.** We multiply $A$ by the inverse obtained, leaving the $\tfrac12$ out:
+$$
+\begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1\end{pmatrix}\cdot\frac12\begin{pmatrix} 1 & 1 & -1 \\ 1 & -1 & 1 \\ -1 & 1 & 1\end{pmatrix}
+= \frac12\begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix} = I_3 . \quad\checkmark
+$$
+For example, the element of position $(1,1)$ of the product is $1\cdot 1 + 1\cdot 1 + 0\cdot(-1) = 2$, and that of position $(1,2)$ is $1\cdot 1 + 1\cdot(-1) + 0\cdot 1 = 0$.
+
+## Example solved 3 · A triangular matrix, very fast
+
+Calculate the inverse of $B = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+The left block is already triangular top and the three pivots are worth $1$, so the "downward" and normalization steps are done. It only remains to rise:
+$$
+\left(\begin{array}{rrr|rrr}
+1 & 2 & 3 & 1 & 0 & 0 \\
+0 & 1 & 4 & 0 & 1 & 0 \\
+0 & 0 & 1 & 0 & 0 & 1
+\end{array}\right)
+\begin{array}{l} F_1 \to F_1 - 3F_3 \\ F_2 \to F_2 - 4F_3 \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 2 & 0 & 1 & 0 & -3 \\
+0 & 1 & 0 & 0 & 1 & -4 \\
+0 & 0 & 1 & 0 & 0 & 1
+\end{array}\right)
+$$
+$$
+\begin{array}{l} F_1 \to F_1 - 2F_2 \\ \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 0 & 0 & 1 & -2 & 5 \\
+0 & 1 & 0 & 0 & 1 & -4 \\
+0 & 0 & 1 & 0 & 0 & 1
+\end{array}\right)
+$$
+The last calculation: $(1,0,-3) - 2(0,1,-4) = (1,-2,-3+8) = (1,-2,5)$. Therefore
+$$
+B^{-1} = \begin{pmatrix} 1 & -2 & 5 \\ 0 & 1 & -4 \\ 0 & 0 & 1 \end{pmatrix},
+$$
+which is again triangular superior. **The inverse of a triangular matrix is triangular of the same type**, and its diagonal elements are the inverses of the originals: a labor-saving observation that should be remembered.
+
+## What happens when the matrix is singular
+
+::: {.callout-note}
+## The alarm signal
+
+If the left block is staggered by an ** integer row of zeroes to the left of the line **, the process stops. That null row indicates that $\operatorname{rg}(A) < n$, and by the criterion of the previous section the matrix is **singular**: it has no inverse.
+
+You don't have to keep operating or try to fix it with more transformations: the range doesn't change with elementary operations, so the null row can no longer be removed. The correct answer to the exercise is "$A$ has no inverse because its range is less than its order", indicating the rank obtained.
+:::
+
+Let's look at it with
+$$
+C = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 0 & 1 \end{pmatrix}.
+$$
+$$
+\left(\begin{array}{rrr|rrr}
+1 & 2 & 3 & 1 & 0 & 0 \\
+2 & 4 & 6 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 0 & 1
+\end{array}\right)
+\begin{array}{l} \\ F_2 \to F_2 - 2F_1 \\ F_3 \to F_3 - F_1 \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr}
+1 & 2 & 3 & 1 & 0 & 0 \\
+0 & 0 & 0 & -2 & 1 & 0 \\
+0 & -2 & -2 & -1 & 0 & 1
+\end{array}\right)
+$$
+The second row of the left block has been nullified, even though numbers remain on the right. It is seen why: the second row of $C$ was exactly twice the first, so that $\operatorname{rg}(C) = 2 < 3$. **$C$ It is singular and has no inverse.**
+
+Look at the interpretation from the point of view of systems: that row says $0 = -2$ in the first system, which confirms that $C\cdot X = I$ is inconsistent. It is the same phenomenon as in example 3 above, seen with another notation.
+
+::: {.callout-tip}
+## Practical tips for not getting lost with fractions
+
+Fractions are the main source of errors in this method, not theory. These habits cut failures in half.
+
+- **Delay the divisions.** Do all the zeros first with non-dividing operations, and normalize the pivots at the end. The later fractions enter, the fewer operations will drag them.
+- **Use the variant $F_i \to aF_i - bF_j$.** To nullify a $3$ under a pivot $2$ is better $F_2 \to 2F_2 - 3F_1$ than $F_2 \to F_2 - \tfrac32 F_1$: fraction is avoided altogether. Remember that factor $a$ must be non-zero.
+- **Bring out the common factor at the end.** If the whole inverse has a denominator $2$, write it as $\tfrac12$ by multiplying an integer matrix. It reads better and the check is faster.
+- **Never approach decimals.** It works with exact fractions; $0{,}333$ it is not $\tfrac13$ and rounding errors multiply at each step.
+- **One operation per line.** If you do two operations at once, make sure that neither uses a row that the other is modifying.
+- **Write operations on the sidelines.** When the final check fails  and will ever fail  being able to review the steps avoids repeating the entire exercise.
+- **Always check.** Multiplying $A$ by the result costs less than redoing the exercise, and the product must give the exact identity. If the identity comes out “almost” there is a mistake.
+:::
+
+### Applet · Gauss-Jordan method {.unnumbered}
+
+Write a square matrix of order $2$, $3$ or $4$ and choose the mode. In **automatic mode** the panel builds $(A\mid I)$ and advances step by step to $(I\mid A^{-1})$, showing the operation of each stage and the state of the two blocks: observe how the right block accumulates exactly what is done to the left. In **manual mode** you propose each operation and the applet validates it, warning if it does not approach the target. Also try a singular matrix and notice when the null row appears and the panel stops the process.
+
+::: {#panel-gaussJordan .applet-panel data-applet-mtx="gaussJordan"}
+:::
+
+::: {.callout-caution}
+## Typical mistakes
+
+1. **Operate only on one block.** Each transformation must be applied to the row **complete**, on both sides of the line. It is the most frequent error and ruins the result without giving any sign.
+2. **Mix operations by rows and columns.** Allowed for range, forbidden for inverse.
+3. **Stop in the triangular shape** and give the right block as an answer. You have to get to the exact identity, with zeros up and down and ones on the diagonal.
+4. **Disorder the steps** and lose zeros already achieved. First the column $1$ down, then the $2$, then the $3$; and only then, up.
+5. **Continue to operate after a null row.** When it appears, the exercise is over: the matrix is singular.
+6. **Confusing the order of reading.** The inverse is the block **right** at the end of the process, not the left or a mixture of the two.
+7. **Give the result without checking.** Checking is part of the exercise.
+8. **Forget normalizing a pivot** and inversely delivering a right block that corresponds to $\begin{pmatrix} 1 & 0 \\ 0 & 2\end{pmatrix}$ instead of identity.
+:::
+
+::: {.callout-tip}
+## Where does the name come from and why does it still apply?
+
+The double surname of the method recalls its double origin: the downward elimination is associated with Gauss, and the variant that continues upwards until leaving the identity was popularized at the end of the nineteenth century in manuals of geodesy, the science of measuring the Earth, where enormous systems of equations had to be solved from triangulations. It is no coincidence that the two ideas were born in applied contexts: nobody invents algorithms for pleasure, they are invented when there are too many accounts to do.
+
+Today, interestingly enough, calculation programs ** avoid** inverting matrices whenever they can. To solve $A\cdot X = B$ is faster and more stable to stagger directly than to calculate $A^{-1}$ and multiply later, because the second path does more operations and accumulates more rounding error. The inverse is still essential as **concept** —and in exams, as a tool  , but in numerical calculation it has become an object that is studied rather than calculated.
+:::
+
+## Summary of paragraph
+
+** Gauss-Jordan method** calculates the inverse of a square matrix using the schema
+$$
+(A\mid I) \longrightarrow (I \mid A^{-1}) .
+$$
+The extended matrix is written with the identity next to it, elementary transformations ** are applied in rows** until the left block is converted into the identity, and the right block becomes the inverse. The working order is: zeros below the diagonal, column by column from left to right; then zeros above, from bottom to top; and finally normalization of the pivots to $1$.
+
+It works for two equivalent reasons: the extended matrix simultaneously solves the $n$ systems $A\cdot X_j = e_j$ that define the columns of the inverse, and each operation by rows is equivalent to multiplying by the left by an elementary matrix, so that the right block accumulates the product $E_r\cdots E_1 = A^{-1}$.
+
+Two important constraints: ** you cannot mix ** row operations with column operations, unlike what happened with the rank; and if a **zero row** appears in the left block, the matrix is **singular** and the exercise ends there. It is advisable to calculate the range before starting so as not to work in vain.
+
+In practice, the biggest difficulty is **fractions**: delaying splits, using operations of the type $F_i \to aF_i - bF_j$, taking common factor at the end and always working with exact fractions avoids almost all errors. And the **verification** $A\cdot A^{-1} = I$ it should never be omitted.
+
+With the inverse already calculable for any order, we are ready for the ultimate goal of the subject: to solve ** matrix equations**.
+
+## Proposed exercises
+
+**1 (basic).** Calculate by Gauss-Jordan the inverse of $\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ and check the result with the formula of the order $2$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$$
+\left(\begin{array}{rr|rr} 2 & 1 & 1 & 0 \\ 5 & 3 & 0 & 1\end{array}\right)
+\xrightarrow{F_2 \to 2F_2 - 5F_1}
+\left(\begin{array}{rr|rr} 2 & 1 & 1 & 0 \\ 0 & 1 & -5 & 2\end{array}\right)
+\xrightarrow{F_1 \to F_1 - F_2}
+\left(\begin{array}{rr|rr} 2 & 0 & 6 & -2 \\ 0 & 1 & -5 & 2\end{array}\right)
+$$
+Normalizing with $F_1 \to \tfrac12 F_1$    $\left(\begin{array}{rr|rr} 1 & 0 & 3 & -1 \\ 0 & 1 & -5 & 2\end{array}\right)$, then $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$.
+
+With the formula: $ad-bc = 6-5 = 1$ and $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$. It matches.
+:::
+
+**2 (basic).** Does the matrix have inverse $\begin{pmatrix} 1 & 3 \\ 2 & 6 \end{pmatrix}$? Start the Gauss-Jordan method and explain what happens.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$$
+\left(\begin{array}{rr|rr} 1 & 3 & 1 & 0 \\ 2 & 6 & 0 & 1\end{array}\right)
+\xrightarrow{F_2 \to F_2 - 2F_1}
+\left(\begin{array}{rr|rr} 1 & 3 & 1 & 0 \\ 0 & 0 & -2 & 1\end{array}\right)
+$$
+The second row of the left block is null, so $\operatorname{rg} = 1 < 2$ and the matrix is **singular**: it has no inverse. Indeed, $ad-bc = 6-6 = 0$.
+:::
+
+**3 (medium).** Calculate by Gauss-Jordan the inverse of $\begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+It is triangular with ones on the diagonal, so just go up:
+$$
+\left(\begin{array}{rrr|rrr} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & 3 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1\end{array}\right)
+\begin{array}{l} F_1 \to F_1 - 2F_3 \\ F_2 \to F_2 - 3F_3 \\ \\ \end{array}
+\longrightarrow
+\left(\begin{array}{rrr|rrr} 1 & 0 & 0 & 1 & 0 & -2 \\ 0 & 1 & 0 & 0 & 1 & -3 \\ 0 & 0 & 1 & 0 & 0 & 1\end{array}\right)
+$$
+Therefore the inverse is $\begin{pmatrix} 1 & 0 & -2 \\ 0 & 1 & -3 \\ 0 & 0 & 1\end{pmatrix}$: triangular superior, like the original.
+:::
+
+**4 (medium).** Calculate by Gauss-Jordan the inverse of $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$$
+\left(\begin{array}{rrr|rrr} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1\end{array}\right)
+\xrightarrow{F_3 \to F_3 - F_1}
+\left(\begin{array}{rrr|rrr} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & -2 & 1 & -1 & 0 & 1\end{array}\right)
+$$
+$$
+\xrightarrow{F_3 \to F_3 + 2F_2}
+\left(\begin{array}{rrr|rrr} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 3 & -1 & 2 & 1\end{array}\right)
+\xrightarrow{F_3 \to \tfrac13 F_3}
+\left(\begin{array}{rrr|rrr} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 1 & -\tfrac13 & \tfrac23 & \tfrac13\end{array}\right)
+$$
+With $F_2 \to F_2 - F_3$ the second right row passes to $\left(\tfrac13, \tfrac13, -\tfrac13\right)$, and with $F_1 \to F_1 - 2F_2$ the first passes to $\left(1-\tfrac23,\ -\tfrac23,\ \tfrac23\right) = \left(\tfrac13, -\tfrac23, \tfrac23\right)$. Therefore
+$$
+A^{-1} = \frac13\begin{pmatrix} 1 & -2 & 2 \\ 1 & 1 & -1 \\ -1 & 2 & 1 \end{pmatrix}.
+$$
+Check: $A\cdot A^{-1} = \tfrac13\begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 3\end{pmatrix} = I_3$.
+:::
+
+**5 (medium).** Check, starting the method, that $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 5 & 7 & 9 \end{pmatrix}$ has no inverse, and explain the reason by looking at the rows.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+With $F_2 \to F_2 - 4F_1$ and $F_3 \to F_3 - 5F_1$ the left block goes to $\begin{pmatrix} 1 & 2 & 3 \\ 0 & -3 & -6 \\ 0 & -3 & -6\end{pmatrix}$, and with $F_3 \to F_3 - F_2$ the third row is nullified. Then $\operatorname{rg} = 2 < 3$ and the matrix is singular.
+
+The reason is obvious in the original matrix: $F_3 = F_1 + F_2$, because $(1,2,3)+(4,5,6) = (5,7,9)$. The third row does not provide new information.
+:::
+
+**6 (advanced).** Study for which values of $k$ the matrix has inverse $A = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 1 & 2 & k \end{pmatrix}$ and calculate $A^{-1}$ for $k=4$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+**existence.** Stepping: $F_3 \to F_3 - F_1$ da $(0,1,k-1)$, and $F_3 \to F_3 - F_2$ da $(0,0,k-3)$. There are three pivots if $k\neq 3$, so $A$ is regular for $k\neq 3$ and singular for $k=3$.
+
+**Case $k=4$**
+$$
+\left(\begin{array}{rrr|rrr} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & 0 & 1 & 0 \\ 1 & 2 & 4 & 0 & 0 & 1\end{array}\right)
+\xrightarrow{F_3 \to F_3 - F_1}
+\left(\begin{array}{rrr|rrr} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & 0 & 1 & 0 \\ 0 & 1 & 3 & -1 & 0 & 1\end{array}\right)
+$$
+$$
+\xrightarrow{F_3 \to F_3 - F_2}
+\left(\begin{array}{rrr|rrr} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & 0 & 1 & 0 \\ 0 & 0 & 1 & -1 & -1 & 1\end{array}\right)
+$$
+Uploading: $F_2 \to F_2 - 2F_3$ leave the second row at $(2,3,-2)$; $F_1 \to F_1 - F_3$ leave the first in $(2,1,-1)$; and $F_1 \to F_1 - F_2$ leave it on $(0,-2,1)$. Therefore
+$$
+A^{-1} = \begin{pmatrix} 0 & -2 & 1 \\ 2 & 3 & -2 \\ -1 & -1 & 1 \end{pmatrix}.
+$$
+Checking the first row of the product: $(1,1,1)$ by columns $A^{-1}$ gives $0+2-1 = 1$, $-2+3-1 = 0$ and $1-2+1 = 0$. Right.
+:::

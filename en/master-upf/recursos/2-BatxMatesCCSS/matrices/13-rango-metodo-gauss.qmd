@@ -1,0 +1,463 @@
+---
+title: "Topic 1.13 Gaussian method for range calculation"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 13 of 17)"
+filename: 13-rango-metodo-gauss
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Elementary transformations by rows and by columns and proof that they retain the rank, stepwise form of an matrix, pivots and null rows, full algorithm of the Gaussian method with the notation of operations, solved examples of square matrices of order three and of rectangular matrices, the trick of the transpose, and study of the rank of an matrix that depends on a parameter with critical values and case table, with manipulable applets."
+categories: [matrices, algebra, 2 Batx, CCSS Mathematics, Rank, Gauss's method, Elementary Transformations, Stepped Shape, parameters]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## From Definition to Procedure
+
+In the previous section it was clear what the rank of a matrix is: the number of rows  or columns, which does the same thing  linearly independent. The definition is impeccable, but as a **calculation method** it is disastrous. To determine the rank of a matrix $4\times 5$, one would have to consider, one after another, all possible linear combinations between its rows and check if any of them are nullified. With small matrices you can do it by eye; as soon as the matrix grows, the work becomes unaddressable and, above all, unreliable: it is very easy to overlook a hidden dependence.
+
+It takes a **algorithm**: a list of steps that are always the same, that do not depend on the inspiration of the moment and that end up giving the rank with certainty. This algorithm is the **gauss's method**, and it consists of an idea of almost disappointing simplicity: if I can't read the rank in the matrix that I have, I transform it into another matrix **with the same range** but where the range is read at a glance.
+
+The matrices in which the rank is read at a glance are the ** steps**, those that leave a triangle of zeros below to the left. In them it is enough to count non-zero rows. The whole section is reduced, then, to two questions: what transformations can I do without spoiling the range, and in what order must they be done to always reach the staggered form? And it is not a throwaway technique: the same staggering serves to calculate the inverse matrix, to simplify determinants on the next topic and to solve and discuss systems of linear equations.
+
+## Elementary transformations
+
+::: {.callout-note}
+## Elementary transformations by rows
+
+Given a matrix $A$, these three operations are called ** row elementary transformations **:
+
+1. **Swap two rows** with each other. It is written $F_i \leftrightarrow F_j$.
+2. **Multiply a row by a number $k \neq 0$**. It is written $F_i \to k F_i$.
+3. **Add a multiple of another row to a row**. It is written $F_i \to F_i + k F_j$, with $i \neq j$.
+
+All three have their version in columns, with the letter $C$ instead of $F$: $C_i \leftrightarrow C_j$, $C_i \to kC_i$ and $C_i \to C_i + kC_j$.
+:::
+
+The third operation is the real protagonist: it is the one that makes zeros. When we write $F_3 \to F_3 - 2F_1$ we mean that the new third row is obtained by subtracting the old one twice from the first, ** element by element **, and that the row $F_1$ ** is not touched**. That second part is often forgotten: in an operation $F_i \to F_i + kF_j$ only one row changes, the $i$; the row $j$ acts as a tool and comes out intact.
+
+::: {.callout-important}
+## Why the range does not change
+
+That these operations retain rank is not a quirk of notation: one can reason.
+
+**Exchange two rows.** The range counts how many rows are linearly independent, and that number does not depend on the order in which we write them. If $F_1$ and $F_2$ were independent, they remain so after being moved. The range is the same.
+
+**Multiply a row by $k\neq 0$.** Any linear combination that was previously done with $F_i$ can now be done with $kF_i$ by dividing the coefficient by $k$: where we previously wrote $\alpha F_i$, we now write $\tfrac{\alpha}{k}(kF_i)$. The row set information is the same, so is the number of independent rows. **The condition $k\neq 0$ is imperative**: multiplying by $0$ destroys the row y can lower the range.
+
+**Add to one row a multiple of another.** Here is the fine argument, and it should be well understood. The operation $F_i \to F_i + kF_j$ substitutes $F_i$ with a linear combination of $F_i$ and $F_j$ in which $F_i$ appears with coefficient $1$. The important thing is that the operation is **reversible**: by applying $F_i \to F_i - kF_j$ we recover the starting matrix. As the new row is obtained by combining old rows, no new information appears, and as the operation can be undone, no information is lost. If two rows were dependent, they remain so; if they were independent, they remain so. The number of independent rows is preserved.
+
+Hence the keyword of the whole section: two matrices that are obtained from each other through elementary transformations are called **equivalents**, and **equivalent matrices have the same rank**.
+:::
+
+::: {.callout-caution}
+## Operations that do spoil the range
+
+- **Multiplying a row by $0$**:$F_2 \to 0\cdot F_2$ renders the row null y can reduce the range. It's forbidden.
+- **Substitute one row for a multiple of another **, of the type $F_2 \to 3F_1$: that is not an elementary transformation, it is to delete $F_2$ and duplicate $F_1$. Information is lost.
+- **Combining rows with columns** in the same operation, such as $2F_1 + C_2$: does not make sense, because the elements that would be added do not occupy corresponding positions.
+- **Operate two rows and save the result in both** at the same time, of the style "$F_1$ becomes $F_1+F_2$ and $F_2$ becomes $F_1-F_2$". Each operation affects ** a single ** row.
+
+And a management notice: the operation $F_i \to aF_i + bF_j$ with $a\neq 0$ is also valid (it is the composition of multiply by $a$ and add $bF_j$), and sometimes avoid fractions. But if $a=0$ the row is destroyed $i$, so it must be watched.
+:::
+
+## Stepped shape, pivots and null rows
+
+::: {.callout-note}
+## Step matrix
+
+A matrix is in ** staggered form** (by rows) when:
+
+- all null rows, if any, are **at the end**;
+- in each non-zero row, the first non-zero element  called **pivot**—   s **strictly to the right** than the pivot of the previous row.
+
+The result is a ladder of zeros below the pivots:
+$$
+\begin{pmatrix}
+\boxed{2} & -1 & 3 & 0 \\
+0 & \boxed{5} & 1 & 4 \\
+0 & 0 & 0 & \boxed{-3} \\
+0 & 0 & 0 & 0
+\end{pmatrix}
+$$
+The three square elements are the pivots. Note that the pivots ** do not have to be on the diagonal **: in the example, the third pivot is on the fourth column because there was nothing left to save in the third.
+:::
+
+::: {.callout-important}
+## The theorem that makes the method work
+
+**In a staggered matrix, the rank is equal to the number of non-zero rows, i.e., the number of pivots.**
+
+The reason is the one already seen with triangular matrices. Suppose a non-zero staggered row was a linear combination of those below it. Its pivot occupies a column in which **all** the bottom rows have a zero, because the pivots of those rows are further to the right. Any linear combination of those lower rows would therefore have a zero in that column, and cannot reproduce a non-zero pivot. Contradiction: No non-zero rows depend on the following, so all non-zero rows are linearly independent. And the null rows do not contribute anything, because the row of zeros is a linear combination of anything (with all coefficients equal to zero).
+
+Uniting the two pieces  the transformations retain the range and in the staggered range is counted  we have the method:
+$$
+\operatorname{rg}(A) = \text{number of non-zero rows of any staggered form of } A .
+$$
+:::
+
+## The algorithm, step by step
+
+::: {.callout-note}
+## Gaussian Method for Range
+
+1. **Look for the first pivot.** Look at the first column. If $a_{11}=0$, swap the first row with one whose first element is not zero. If all of the first column is zero, move on to the next column and repeat.
+2. **Make zeros under the pivot.** For each row $i$ below the first, apply
+$$
+F_i \to F_i - \frac{a_{i1}}{a_{11}}\,F_1 ,
+$$
+annul the element $a_{i1}$. If you prefer to avoid fractions, use version $F_i \to a_{11}F_i - a_{i1}F_1$, remembering that $a_{11}\neq 0$.
+3. **Repeat with the remaining submatrix.** Forget the first row and the first column and go back to step 1 with what’s left over: find the second pivot, make zeros underneath, and so on.
+4. **For when there are no more rows** below the last pivot or when all that is left is zeros.
+5. **Count the non-zero rows.** That number is $\operatorname{rg}(A)$.
+:::
+
+Three time-saving practical observations. **The order matters**: you have to cancel the first column down, then the second, then the third...; if you start with the third, the zeros you win will be lost when you trade the first. **Always write the operation** next to the arrow, with the notation $F_i \to F_i - kF_j$: it is what allows you to review the exercise and find the error without repeating everything, and in the tests a response without indicated operations is considered without justification. And ** there is no need to reach the reduced step **: for the range, the step is enough, without requiring that the pivots are valid $1$ or making zeros above them.
+
+In addition, for the range  and only for the range  you can **mix operations by rows and columns**, because the row range matches the column range. In the inverse calculation this permission disappears.
+
+## Example solved 1 · A matrix $3\times 3$ with a hidden dependency
+
+Calculate the rank of
+$$
+A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 5 & 1 \\ 3 & 7 & 0 \end{pmatrix}.
+$$
+
+**Step 1.** The pivot of the first column is $a_{11}=1$, the best possible pivot, because operations will come out without fractions. Override the two elements below:
+$$
+\begin{pmatrix} 1 & 2 & -1 \\ 2 & 5 & 1 \\ 3 & 7 & 0 \end{pmatrix}
+\begin{array}{l} \\ F_2 \to F_2 - 2F_1 \\ F_3 \to F_3 - 3F_1 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 2 & -1 \\ 0 & 1 & 3 \\ 0 & 1 & 3 \end{pmatrix}.
+$$
+Detail of the calculation of $F_2$: $(2,5,1) - 2(1,2,-1) = (2-2,\ 5-4,\ 1+2) = (0,1,3)$. And from $F_3$: $(3,7,0)-3(1,2,-1) = (0,1,3)$.
+
+**Step 2.** Now we work on the submatrix formed by the second and third rows. The pivot is the $1$ of the position $(2,2)$, and below there is another $1$:
+$$
+\begin{pmatrix} 1 & 2 & -1 \\ 0 & 1 & 3 \\ 0 & 1 & 3 \end{pmatrix}
+\begin{array}{l} \\ \\ F_3 \to F_3 - F_2 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 2 & -1 \\ 0 & 1 & 3 \\ 0 & 0 & 0 \end{pmatrix}.
+$$
+
+**Step 3.** The matrix is already staggered: there are two pivots and a null row at the end. Therefore $\operatorname{rg}(A) = 2$.
+
+**Reading the result.** The null row does not mean that the third row of $A$ was zero: it means that ** it was a linear combination of the previous **. In fact, undoing the operations, $F_3 - 3F_1 - (F_2-2F_1) = 0$, that is $F_3 = F_1 + F_2$. Check it out: $(1,2,-1)+(2,5,1) = (3,7,0)$. Yes, indeed. As $A$ is a square matrix of order $3$ with rank $2 < 3$, we advance something that will be used in the following sections: $A$ is **singular** and will not have inverse.
+
+## Solved example 2 · A maximum rank matrix $3\times 3$
+
+Calculate the rank of
+$$
+B = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 5 & 7 \\ 3 & 7 & 11 \end{pmatrix}.
+$$
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 2 & 5 & 7 \\ 3 & 7 & 11 \end{pmatrix}
+\begin{array}{l} \\ F_2 \to F_2 - 2F_1 \\ F_3 \to F_3 - 3F_1 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}
+\begin{array}{l} \\ \\ F_3 \to F_3 - F_2 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}.
+$$
+
+Three non-zero rows, three pivots: $\operatorname{rg}(B) = 3$. The matrix is square in order $3$ and its rank is maximum, so $B$ is **regular** and will have inverse. Compare the two examples: $A$ and $B$ are very similar and yet their behavior is opposite. Range is precisely the tool that distinguishes these two worlds.
+
+## Resolved Example 3 · A Rectangular Matrix $3\times 4$
+
+Calculate the rank of
+$$
+C = \begin{pmatrix} 0 & -2 & 2 & 4 \\ 2 & -1 & -1 & 1 \\ 2 & -2 & 0 & 3 \end{pmatrix}.
+$$
+
+**Pre-order.** Before calculating, it is convenient to know what we expect: $\operatorname{rg}(C) \le \min(3,4) = 3$. The range cannot exceed $3$, because there are only three rows.
+
+**Step 1.** The element $c_{11}$ is worth $0$, so it does not serve as a pivot. We exchange the first row with the second, whose first element is $2$:
+$$
+\begin{pmatrix} 0 & -2 & 2 & 4 \\ 2 & -1 & -1 & 1 \\ 2 & -2 & 0 & 3 \end{pmatrix}
+\begin{array}{l} F_1 \leftrightarrow F_2 \end{array}
+\longrightarrow
+\begin{pmatrix} 2 & -1 & -1 & 1 \\ 0 & -2 & 2 & 4 \\ 2 & -2 & 0 & 3 \end{pmatrix}.
+$$
+
+**Step 2.** The second row begins with zero; you just have to fix the third:
+$$
+\begin{pmatrix} 2 & -1 & -1 & 1 \\ 0 & -2 & 2 & 4 \\ 2 & -2 & 0 & 3 \end{pmatrix}
+\begin{array}{l} \\ \\ F_3 \to F_3 - F_1 \end{array}
+\longrightarrow
+\begin{pmatrix} 2 & -1 & -1 & 1 \\ 0 & -2 & 2 & 4 \\ 0 & -1 & 1 & 2 \end{pmatrix}.
+$$
+
+**Step 3.** Second pivot: the $-2$ of the position $(2,2)$. Below is a $-1$, and in order not to drag fractions we use the variant with two coefficients:
+$$
+\begin{pmatrix} 2 & -1 & -1 & 1 \\ 0 & -2 & 2 & 4 \\ 0 & -1 & 1 & 2 \end{pmatrix}
+\begin{array}{l} \\ \\ F_3 \to 2F_3 - F_2 \end{array}
+\longrightarrow
+\begin{pmatrix} 2 & -1 & -1 & 1 \\ 0 & -2 & 2 & 4 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+The calculation: $2(0,-1,1,2) - (0,-2,2,4) = (0,-2,2,4)-(0,-2,2,4) = (0,0,0,0)$.
+
+**Conclusion.** Two pivots, one null row: $\operatorname{rg}(C) = 2$. Although the matrix has four columns, only two of its rows provide independent information; equivalently, only two of its four columns are linearly independent.
+
+::: {.callout-tip}
+## The Trick of Transpose
+
+As $\operatorname{rg}(A) = \operatorname{rg}(A^t)$, if a matrix has ** many more rows than columns** it is convenient to stagger the transpose: there will be fewer rows to fix and many fewer operations. For example, for
+$$
+D = \begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & -3 \\ 4 & 5 \end{pmatrix}
+$$
+stagger $D$ requires nullifying three elements in the first column; stagger
+$$
+D^t = \begin{pmatrix} 2 & 0 & 1 & 4 \\ 1 & 3 & -3 & 5 \end{pmatrix}
+$$
+it requires a single operation, $F_2 \to 2F_2 - F_1$, which gives $\begin{pmatrix} 2 & 0 & 1 & 4 \\ 0 & 6 & -7 & 6 \end{pmatrix}$ and rank $2$ immediately. The same result, a quarter of the work.
+:::
+
+### Applet · Gaussian method for range {.unnumbered}
+
+Write any matrix and choose the mode. In **auto mode** the panel steps the matrix showing all the steps with the notation $F_i \to F_i - kF_j$, marks the pivots, points to the rows that are nulled out and gives the rank; observe how each null row corresponds to a linear dependency between the original rows. In **manual mode** you propose each operation: the applet validates it, executes it and warns you if the step does not bring the matrix closer to the staggered form, in addition to rejecting prohibited operations such as multiplying a row by zero.
+
+::: {#panel-gaussRango .applet-panel data-applet-mtx="gaussRango"}
+:::
+
+## The rank of an matrix with a parameter
+
+This is the type of exercise that appears most often in tests, and also where more mistakes are made. The statement always has the same form: "study the rank of the matrix according to the values of the parameter $k$». The answer ** is not a number**: it is a case classification.
+
+::: {.callout-important}
+## The Golden Rule: Don’t divide by what can be worth zero
+
+By staggering an matrix with a parameter, every time you use an expression as a pivot you will implicitly be **dividing** for her. If that expression contains the parameter, it can be overridden by some particular value, and that case would be left out of the reasoning without you noticing.
+
+The right strategy has three phases:
+
+1. **Place as pivots, whenever you can, numerical elements** that do not depend on the parameter. An exchange of rows or columns is usually enough to achieve this.
+2. **Step** until the parameter is cornered at the last pivot (or last).
+3. **It equals to zero** each pivot that depends on the parameter: its solutions are the **critical values**. It studies separately the general case (parameter different from all critical values) and each critical value, substituting it in the matrix ** from the beginning** or in the last valid staggered matrix.
+
+And when there is no way to avoid dividing by an expression with the parameter, do so, but ** write the condition **: "assuming $k\neq 1$...", and treat the case $k=1$ separately.
+:::
+
+## Example solved 4 · A parameter with a single critical value
+
+Study the rank of
+$$
+M = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & k \end{pmatrix}
+\quad \text{according to the values of } k .
+$$
+
+The first column does not contain the parameter and starts with $1$: unbeatable pivot.
+$$
+\begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & k \end{pmatrix}
+\begin{array}{l} \\ F_2 \to F_2 - F_1 \\ F_3 \to F_3 - F_1 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 2 & k-1 \end{pmatrix}
+\begin{array}{l} \\ \\ F_3 \to F_3 - 2F_2 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & k-5 \end{pmatrix}.
+$$
+Notice that at no time have we divided by anything containing $k$: the two pivots used were $1$ and $1$. The parameter is isolated in the position $(3,3)$.
+
+Now the discussion is transparent: if $k-5\neq 0$, i.e. **if $k \neq 5$**, there are three pivots and $\operatorname{rg}(M) = 3$; if $k = 5$, the third row is nullified, two pivots and $\operatorname{rg}(M) = 2$ remain.
+
+The rank is never valid $1$ or $0$: the first two pivots are numeric and do not depend on $k$, so the rank is ** at least**$2$ for any value of the parameter. That observation  putting the range down by looking at the numerical pivots  is a quick check that the discussion makes sense.
+
+## Example solved 5 · Two critical values
+
+Study the rank of
+$$
+N = \begin{pmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{pmatrix}
+\quad \text{according to the values of } k .
+$$
+
+**Step 0. Choose a good pivot.** If we were to use $a_{11}=k$ as a pivot, we would be dividing by $k$ and lose the case $k=0$. We avoid it with a row swap that goes up a $1$ to the corner:
+$$
+\begin{pmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{pmatrix}
+\begin{array}{l} F_1 \leftrightarrow F_3 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 1 & k \\ 1 & k & 1 \\ k & 1 & 1 \end{pmatrix}.
+$$
+
+**Step 1. First column.**
+$$
+\begin{pmatrix} 1 & 1 & k \\ 1 & k & 1 \\ k & 1 & 1 \end{pmatrix}
+\begin{array}{l} \\ F_2 \to F_2 - F_1 \\ F_3 \to F_3 - kF_1 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}.
+$$
+Here we have multiplied by $k$, but **multiply** it is forbidden to divide; it is forbidden to divide. The coefficient of $F_1$ can be any number, including zero.
+
+**Step 2. Detect the first critical value.** The next pivot would be $k-1$, which is nullified if $k=1$. Before we divide, let’s stop and analyze that case.
+
+**Case $k=1$** Substituting in the original matrix,
+$$
+N = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix},
+$$
+the three rows are identical: with $F_2\to F_2-F_1$ and $F_3\to F_3-F_1$ there are two null rows and a single pivot. Therefore $\operatorname{rg}(N) = 1$.
+
+**Case $k \neq 1$** Now we can divide. Simplify $F_2$ between $k-1$ and $F_3$ between $1-k$, remembering that $1-k^2 = (1-k)(1+k)$:
+$$
+\begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}
+\begin{array}{l} \\ F_2 \to \frac{1}{k-1}F_2 \\ F_3 \to \frac{1}{1-k}F_3 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 1 & k \\ 0 & 1 & -1 \\ 0 & 1 & 1+k \end{pmatrix}
+\begin{array}{l} \\ \\ F_3 \to F_3 - F_2 \end{array}
+\longrightarrow
+\begin{pmatrix} 1 & 1 & k \\ 0 & 1 & -1 \\ 0 & 0 & k+2 \end{pmatrix}.
+$$
+The last pivot is $k+2$, which cancels if $k=-2$. Second critical value.
+
+**Full discussion.**
+
+| case | rank | why |
+|---|---|---|
+| $k = 1$ | $\operatorname{rg}(N) = 1$ | the three rows coincide |
+| $k = -2$ | $\operatorname{rg}(N) = 2$ | the third pivot is cancelled |
+| $k \neq 1$ and $k \neq -2$ | $\operatorname{rg}(N) = 3$ | three non-zero pivots |
+
+**Quick check.** With $k=-2$ the matrix is $\begin{pmatrix} -2 & 1 & 1 \\ 1 & -2 & 1 \\ 1 & 1 & -2 \end{pmatrix}$, and it is seen that $F_1+F_2+F_3 = (0,0,0)$: there is a linear dependence, so the rank does not reach $3$; and since $F_1$ and $F_2$ are not proportional, it is exactly $2$. Substituting the critical value and looking for dependence by eye is the best way to check the discussion.
+
+### Applet · Rank of an matrix with a parameter {.unnumbered}
+
+Introduce an matrix whose elements can contain the letter `k` and the step panel treating the parameter symbolically, without ever dividing by expressions that can be overridden. Look at how they are located **critical Values** to zero the last pivot and in the case table that summarizes the rank in each situation; then move the parameter slider and observe the **jump** the range exactly at the critical values, while between them the range remains constant.
+
+::: {#panel-rangoParam .applet-panel data-applet-mtx="rangoParam"}
+:::
+
+::: {.callout-caution}
+## Typical mistakes
+
+1. **Divide by an expression with the parameter without warning.** It is the error that most cases are carried forward: if you use $k-1$ as a pivot and do not study $k=1$ apart, the discussion is incomplete and the exercise is considered poorly resolved.
+2. **Give a number as an answer** in an exercise with parameter. The answer is a case table, not a single range.
+3. **Confuse “zero row” with “zero range.”** A null row subtracts one from the count, it does not cancel everything.
+4. **Operate on a row that is already being used as a pivot** and undo the zeros achieved. If the pivot is on $F_2$, do not modify $F_2$ while using it.
+5. **Change two rows at once** using already modified values. Write down one operation per line.
+6. **Forget the dimension $\operatorname{rg}(A)\le\min(m,n)$** and conclude that a matrix $2\times 5$ has rank $5$ because five non-zero columns come out.
+7. **Do not write operations.** Without them there is no justification, and in the evidence one asks to justify every step.
+8. **Lose a sign by subtracting rows with negative numbers.** Write the element-by-element calculation as dirty when the row has several minus signs.
+:::
+
+::: {.callout-tip}
+## An algorithm with more than two thousand years
+
+The elimination by rows is attributed to Gauss, who used it at the beginning of the 19th century to adjust astronomical observations of asteroid Ceres, but the procedure is much older: it is described in the Chinese classic *The nine chapters on mathematical art*, written around the 1st century, where systems are solved by placing the coefficients on a board and subtracting columns until triangularizing it. That is, in essence, what you just did.
+
+Today staggering remains the workhorse of numerical calculation. Its cost grows approximately as $n^3$: staggering an order matrix $1000$ requires the order of a billion operations, something trivial for a computer and impossible at hand. That’s why calculation programs don’t use the definition of rank or develop determinants: step.
+:::
+
+## Summary of paragraph
+
+The **gauss's method** converts the range calculation into a reliable mechanical procedure. It is based on two facts: the ** elementary transformations**   exchanging rows, multiplying a row by a non-zero number and adding to one row a multiple of another   ** do not alter the rank**, because they do not add or destroy information and are reversible; and in a staggered matrix **** the rank is simply the **number of non-zero rows**, that is, the number of ** pivots**.
+
+The algorithm consists of looking for a pivot in the first column (swapping rows if necessary), making zeros below with operations of the type $F_i \to F_i - kF_j$, and repeating the process with the remaining subarray, column by column and in that order. Each nulled row gives a **linear dependency** between the original rows. It is always true $\operatorname{rg}(A)\le\min(m,n)$, and as $\operatorname{rg}(A)=\operatorname{rg}(A^t)$, when there are more rows than columns it is convenient to stagger the transpose.
+
+When the matrix depends on a ** parameter**, the answer is a ** case classification**. The technique consists of using as pivots numerical elements, leaving the parameter cornered in the last pivots, equalizing those pivots to zero to obtain the ** critical values** and studying each of them separately, never dividing by an expression that can be nullified.
+
+All this will be reused immediately: the rank decides if a square matrix has **inverse** (paragraph 1.14), the same staggering calculates it (paragraph 1.15) and, in the next topic, the **determinants** will give a shortcut for the same.
+
+## Proposed exercises
+
+**1 (basic).** Indicates which operations in this list are elementary transformations by valid rows and why: $F_2 \to 3F_2$; $F_1 \to 0\cdot F_1$; $F_3 \to F_3 - 4F_1$; $F_2 \to 2F_1$; $F_1 \leftrightarrow F_3$; $F_2 \to 2F_2 + C_1$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Valids: $F_2 \to 3F_2$ (multiply by $3\neq 0$), $F_3 \to F_3 - 4F_1$ (add a multiple of another row) and $F_1 \leftrightarrow F_3$ (exchange).
+
+Invalid: $F_1 \to 0\cdot F_1$, because the factor must be non-zero and this operation can lower the range; $F_2 \to 2F_1$, because it substitutes the row $F_2$ with a multiple of another row y destroys the information of $F_2$; and $F_2 \to 2F_2 + C_1$, because it mixes a row with a column, whose elements do not occupy corresponding positions.
+:::
+
+**2 (basic).** Scale and give the rank of $\begin{pmatrix} 2 & 4 & 6 \\ 1 & 1 & 1 \\ 3 & 5 & 7 \end{pmatrix}$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+It is necessary to raise the row with the $1$: $F_1 \leftrightarrow F_2$ da $\begin{pmatrix} 1 & 1 & 1 \\ 2 & 4 & 6 \\ 3 & 5 & 7 \end{pmatrix}$. With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - 3F_1$:
+$$
+\begin{pmatrix} 1 & 1 & 1 \\ 0 & 2 & 4 \\ 0 & 2 & 4 \end{pmatrix}
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\begin{pmatrix} 1 & 1 & 1 \\ 0 & 2 & 4 \\ 0 & 0 & 0 \end{pmatrix}.
+$$
+$\operatorname{rg} = 2$. The third row of the original matrix was the sum of the other two.
+:::
+
+**3 (medium).** Calculate the rank of $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & 1 & 1 & 3 \\ 3 & 0 & 3 & 3 \end{pmatrix}$ and interpret the result.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - 3F_1$:
+$$
+\begin{pmatrix} 1 & -1 & 2 & 0 \\ 0 & 3 & -3 & 3 \\ 0 & 3 & -3 & 3 \end{pmatrix}
+\xrightarrow{\ F_3 \to F_3 - F_2\ }
+\begin{pmatrix} 1 & -1 & 2 & 0 \\ 0 & 3 & -3 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+$\operatorname{rg} = 2$: the third row was $F_1+F_2$, that is, it did not provide new information. Of the four columns, only two are linearly independent.
+:::
+
+**4 (medium).** Calculate the rank of $\begin{pmatrix} 1 & 2 \\ -1 & 0 \\ 3 & 1 \\ 0 & 5 \end{pmatrix}$ using the transpose trick.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$$
+A^t = \begin{pmatrix} 1 & -1 & 3 & 0 \\ 2 & 0 & 1 & 5 \end{pmatrix}
+\xrightarrow{\ F_2 \to F_2 - 2F_1\ }
+\begin{pmatrix} 1 & -1 & 3 & 0 \\ 0 & 2 & -5 & 5 \end{pmatrix}.
+$$
+Two pivots, $\operatorname{rg}(A^t) = 2$, and therefore $\operatorname{rg}(A) = 2$. It was predictable: with only two columns, the range could not pass from $2$, and since there are two non-proportional rows, it is exactly $2$.
+:::
+
+**5 (medium).** Study the rank of $\begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & k \\ 1 & 1 & 1 \end{pmatrix}$ according to the values of $k$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - F_1$:
+$$
+\begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & k-2 \\ 0 & -1 & 0 \end{pmatrix}
+\xrightarrow{\ F_2 \leftrightarrow F_3\ }
+\begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & k-2 \end{pmatrix}.
+$$
+It is already staggered, and has not been divided by anything containing $k$.
+
+- If $k \neq 2$: three pivots, $\operatorname{rg} = 3$.
+- If $k = 2$: the third row is nullified, $\operatorname{rg} = 2$ (and indeed, with $k=2$ the second row of the original matrix is twice the first).
+:::
+
+**6 (medium).** Study the rank of $\begin{pmatrix} k & 2 \\ 2 & k \end{pmatrix}$ according to the values of $k$, avoiding dividing by the parameter.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+We swap rows to have a numeric pivot: $\begin{pmatrix} 2 & k \\ k & 2 \end{pmatrix}$. With $F_2 \to 2F_2 - kF_1$ we obtain $\begin{pmatrix} 2 & k \\ 0 & 4-k^2 \end{pmatrix}$.
+
+The pivot $4-k^2 = (2-k)(2+k)$ is annulled if $k=2$ or $k=-2$.
+
+- If $k \neq 2$ and $k\neq -2$: $\operatorname{rg} = 2$.
+- If $k = 2$: the matrix is $\begin{pmatrix} 2 & 2 \\ 2 & 2\end{pmatrix}$ and $\operatorname{rg} = 1$.
+- If $k = -2$: the matrix is $\begin{pmatrix} -2 & 2 \\ 2 & -2\end{pmatrix}$, whose rows are opposite, and $\operatorname{rg} = 1$.
+
+The rank is never $0$, because the matrix is not null for any value of $k$ (there is always a $2$).
+:::
+
+**7 (advanced).** Be $A$ a Matrix $3\times 3$ whose third row is $F_3 = 2F_1 - F_2$. How much can it be worth $\operatorname{rg}(A)$? Justify the answer.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+As $F_3$ is a linear combination of $F_1$ and $F_2$, the stagger will be nullified and the range cannot be $3$: $\operatorname{rg}(A) \le 2$.
+
+If $F_1$ and $F_2$ are linearly independent, $\operatorname{rg}(A) = 2$. If they are proportional but not null, $\operatorname{rg}(A) = 1$. And if $F_1 = F_2 = (0,0,0)$, then also $F_3 = (0,0,0)$ and $\operatorname{rg}(A) = 0$.
+
+Therefore $\operatorname{rg}(A) \in \{0, 1, 2\}$, and in particular $A$ is always singular.
+:::
+

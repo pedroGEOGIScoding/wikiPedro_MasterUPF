@@ -1,0 +1,197 @@
+---
+title: "Theme 3.4 Ruché-Frobenius theorem"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Systems of Equations (Part 4 of 9)"
+filename: 04-teorema-rouche-frobenius
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The Rouche-Frobenius theorem classifies any system by comparing two ranges, that of the coefficient matrix and that of the extended one, without needing to solve it. It is the criterion that articulates the whole topic and the basis of the discussion with parameters."
+categories: [Systems of Equations, Rouche - Frobenius, Rank, Expanded Matrix, degrees of freedom, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Classify Unsolved
+
+Gauss classifies the system, but at the same time solves it. Sometimes it only interests the first thing: to know **how many solutions there are** without calculating them.
+
+That’s what the theorem of this section is for. And there is a practical reason of weight: when the system depends on a parameter, solving it for each value would be endless, while comparing two ranges is done once for all cases.
+
+## The statement
+
+::: {.callout-important}
+## Rouche - Frobenius theorem
+
+The condition **necessary and sufficient** for a system $AX = B$ has solution is that the rank of the coefficient matrix $A$ be the same as the rank of the extended matrix $A^{*}$ [cite:file:245].
+
+$$
+\text{The system is consistent} \iff \operatorname{rg}(A) = \operatorname{rg}(A^{*})
+$$
+:::
+
+And once we know it's consistent, the number of unknowns decides the rest:
+
+$$
+\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = r \;\begin{cases} r = n & \Rightarrow \text{SCD} \\ r < n & \Rightarrow \text{SCI} \end{cases}
+\qquad
+\operatorname{rg}(A) \neq \operatorname{rg}(A^{*}) \Rightarrow \text{SI}
+$$
+
+## Why it's true
+
+The proof of the book has two halves, and it deserves to be read because it explains ** what the theorem means ** [cite:file:245].
+
+**If the system is consistent, the ranges match.** If there is a solution $x_1=c_1, \ldots, x_n=c_n$, then each constant term $b_i$ can be written as $a_{i1}c_1 + \cdots + a_{in}c_n$. That is: the last column of $A^{*}$ is **linear combination** of the above. And a column that is a combination of others does not bring rank [cite:file:245].
+
+**If the ranges match, the system is supported.** If $\operatorname{rg}(A) = \operatorname{rg}(A^{*})$, the column of independent terms is a linear combination of the columns of coefficients, that is, there are numbers $c_1, \ldots, c_n$ that generate it. And those numbers are precisely a solution of the system [cite:file:245].
+
+::: {.callout-note}
+## The idea in a sentence
+
+The theorem says that a system has a solution ** exactly when** the column of independent terms does not provide new information.
+
+If he brings it, it’s because he’s asking for something that the coefficients can’t give, and there’s the contradiction. That is why the range goes up and the system becomes inconsistent.
+:::
+
+## There are only three cases, and there can be no more
+
+Since $A^{*}$ has **one more column** than $A$, its rank can only be equal to $A$ or one more. And since the rank of $A$ cannot pass from the number of unknowns, the complete classification is:
+
+| Ranges | Comparison with $n$ | Type |
+|---|---|---|
+| $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = n$ | same | SCD |
+| $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) < n$ | minor | SCI |
+| $\operatorname{rg}(A) \neq \operatorname{rg}(A^{*})$ | irrelevant | YES |
+
+### Applet · Ruché-Frobenius theorem {.unnumbered}
+
+<div data-applet-sis="rouche"></div>
+
+## The degrees of freedom
+
+When the system is undetermined consistent, the solution depends on ** parameters**. And their number is not arbitrary:
+
+$$
+\text{number of parameters} = n - r
+$$
+
+Unknowns less range. With three unknowns and rank 2 there are **a** parameter; with rank 1, there are **two** [cite:file:250].
+
+::: {.callout-tip}
+## What this reveals about equations
+
+The range is the number of equations that ** really provide information**, not the number of equations written.
+
+A system with five equations and rank 2 has only two useful equations: the other three are combinations of them. That’s the deep sense of range, the same one we saw in topic 1 with linearly independent rows.
+:::
+
+::: {.callout-warning}
+## Two different answers can be both correct
+
+In an indeterminate consistent system one can ** choose** which unknown makes parameter. Two students can deliver solutions that look very different and both are valid.
+
+What never changes is **how many** parameters are needed. If yours has a parameter and that of your partner two, one of the two has been wrong.
+:::
+
+### Applet · Degrees of freedom {.unnumbered}
+
+<div data-applet-sis="rouchegrado"></div>
+
+## Add an equation
+
+A very common type of exercise: given a system, **add an equation ** to result in a particular type [cite:file:250].
+
+With the theorem in hand, the recipe is immediate:
+
+- To get **SCD**: add an equation whose coefficients ** are not** linear combination of the above. So the rank of $A$ goes up to equal $n$.
+- To get **SCI**: add a Linear Combination **exact** of which there is already, constant term included. It doesn't change anything.
+- To get **SI**: copies the coefficients of a linear combination but ** changes** the constant term. So the rank of $A^{*}$ rises but not that of $A$.
+
+::: {.callout-note}
+## The third case is the most instructive
+
+Think about it: you’re writing an equation whose coefficients are perfectly consistent with the system, and yet you break it. Just change the number on the right.
+
+That’s exactly what the theorem says: incompatibility lives on **column of independent terms**, not in the coefficients.
+:::
+
+### Applet · Add an equation {.unnumbered}
+
+<div data-applet-sis="anadir"></div>
+
+## A historical note
+
+The name of **rouche - Frobenius theorem** we owe it to the Spanish mathematician Julio Rey Pastor [cite:file:250].
+
+Frobenius, in 1905, disagreed with the statement as Rouche had formulated it and proposed an alternative demonstration [cite:file:250]. Outside Spain the result is known by other names, and in some countries it is simply called Rouche-Capelli's theorem.
+
+::: {.callout-tip}
+## Why this is worth knowing
+
+Because a theorem with two surnames and a discussion behind it ceases to be a formula fallen from the sky. Someone thought about it, someone discussed it, and someone decided what to call it.
+
+And its scope is enormous: it makes it possible to solve any type of first-degree system, without exceptions, based on two ranges [cite:file:250].
+:::
+
+## Proposed activities
+
+**1.** Use the theorem to determine whether these systems are consistent and solve them by Gauss if they are [cite:file:245]:
+
+$$
+\text{a) } \left\{\begin{aligned} 2x-3y+z &= -2 \\ -x-y+2z &= 0 \\ x-4y+3z &= -2 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} x+3y-2z &= 11 \\ -2x-3y+z &= 0 \\ -x-z &= 7 \end{aligned}\right.
+$$
+
+**2.** Discuss via Rouche-Frobenius [cite:file:250]:
+
+$$
+\text{a) } \left\{\begin{aligned} x+3y-5z &= -8 \\ 3x+6y-5z &= 0 \\ 4x+9y-10z &= -8 \end{aligned}\right.
+\qquad
+\text{b) } \left\{\begin{aligned} x+2y+z &= 3 \\ x+y-3z &= 3 \\ 2x+3y+z &= 3 \end{aligned}\right.
+$$
+
+**3.** To the system $2x+2y-z=1$, $-x-y+z=3$ add an equation to make it [cite:file:245]:
+
+a) determined consistent, b) indeterminate consistent, c) incompatible.
+
+**4.** In a system of three unknowns and rank 2, how many parameters do solutions depend on? What if the rank was 1? And in a system of $n$ unknowns and rank $m$? [cite:file:245]
+
+**5.** A system $MX=N$ has three unknowns and the matrix $M$ has four rows $F_1$, $F_2$, $F_3$ and $F_4$. If it is true that $\operatorname{rg}(F_1,F_2,F_3) = \operatorname{rg}(F_1,F_2,F_4) = \operatorname{rg}(F_2,F_3,F_4) = 3$, which row would you remove to solve it? What kind of system is it? [cite:file:245]
+
+**6.** Reason if it is possible that a system of two equations with two unknowns has exactly **two** different solutions.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** In a, the two ranges must be calculated. Check it with the applet, which displays them and applies the theorem automatically. In b, look at whether the third equation is a combination of the first two.
+
+**2.** The a is consistent; the b must be studied carefully, comparing the two ranges. The two are solved with the applet, but make them by hand first.
+
+**3.** For a, something like $z=0$, i.e. $0x+0y+z=0$: brings new rank. For b, a combination like $x+y+0z=4$, which comes out of summing the two properly weighted equations. For c, the same combination but changing the constant term.
+
+The applet tells you instantly what you have achieved with the equation you write.
+
+**4.** With three unknowns and rank 2,**a** parameter. With rank 1,** two** parameters. And in general, $n-m$ parameters [cite:file:245].
+
+**5.** Since the rank of $M$ is 3 and there are three unknowns, any of the four rows can be removed: one is left over, because three already give the maximum rank. The system, if consistent, is **consistent determined **.
+
+The condition of the statement is the key: any three rows have rank 3, so none is essential.
+
+**6.** It's not possible. If a linear system has two distinct solutions, it has **infinities**: the semisum of two solutions is also a solution, and so on.
+
+Therefore, the classification of the subject has only three cases and not four. A linear system never has a finite number of solutions greater than one, and that is an exclusive property of linearity.
+:::
+
+## Continue
+
+With the classification resolved, part 5 provides a method of calculation that gives ** each question separately**, without the need to stagger: ** Cramer's rule**.

@@ -1,0 +1,461 @@
+---
+title: "Item 2.14 Matrix of attachments"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 14 of 16)"
+filename: 14-matriz-de-los-adjuntos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Construction element by element of the matrix of the attachments of a square matrix, its transpose, the notice on the two conventions of notation that circulate with the name of adjugate matrix, the fundamental identity that relates it to the determinant and the consequences that open the door to the calculation of the inverse, with complete examples of order two and three and manipulable applets."
+categories: [Determinants, matrix of attachments, attachments, Inverse Matrix, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is this paragraph about?
+
+So far the attachments have been a single-use tool: those of **a line**  the one with the most zeros   were calculated and with them the determinant was developed. The other attachments in the matrix were not needed and no one calculated them.
+
+Now let's do just the opposite: compute **all** the attachments of a square matrix, the $n^2$, and place them neatly in a new matrix of the same order. That matrix is called **the attachment matrix ** of $A$ and is written $\operatorname{Adj}(A)$.
+
+For what? The short answer is that with it the **inverse Matrix** with a single formula, valid for any order, without staggering anything and without solving any system. The long answer occupies this paragraph, and goes through a very elegant equality,
+$$
+A\cdot \operatorname{Adj}(A)^t = |A|\cdot I ,
+$$
+it reads like this: Multiplying $A$ by transposing its matrix of attachments does not leave any matrix, but a **scalar matrix** with the determinant of $A$ repeat on the entire main diagonal and zeros out. And that identity is not demonstrated by new calculations: it comes entirely from two results that you already know from paragraph 2.7, the development of a determinant by the attachments of a line and the fact that the elements of a line multiplied by the attachments of **another** add up to zero.
+
+This section does not introduce new calculation techniques: it reorganizes what you already know how to do and prepares the ground of the next section, where the formula of the inverse will appear almost as a gift.
+
+## The matrix of attachments
+
+Recall the definition of attachment. Given a square matrix $A$ of order $n$, the **minor** $\alpha_{ij}$ is the determinant of the order matrix $n-1$ what is left when deleting the row $i$ and the column $j$, and the **cofactor** the Element $a_{ij}$ is
+$$
+A_{ij} = (-1)^{i+j}\cdot \alpha_{ij} .
+$$
+The attachment is then a **number**: the minor complementary with the checkerboard sign. With this we can already define the matrix that gives name to the section.
+
+::: {.callout-note}
+## Matrix of attachments
+
+Be $A$ a Matrix **square** of order $n$. It's called **matrix of attachments** of $A$, and is represented by $\operatorname{Adj}(A)$, to the square matrix of the same order $n$ whose position element $(i,j)$ is the cofactor $A_{ij}$ the Element $a_{ij}$ of $A$:
+$$
+\operatorname{Adj}(A) = \begin{pmatrix}
+A_{11} & A_{12} & \cdots & A_{1n} \\
+A_{21} & A_{22} & \cdots & A_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+A_{n1} & A_{n2} & \cdots & A_{nn}
+\end{pmatrix}.
+$$
+Each element of $A$ is substituted ** by its attachment **, in the same position it occupied.
+:::
+
+Three immediate observations, and all three matter:
+
+**It only makes sense for square matrices.** minors require that what is left when deleting a row and column be squared again. In a rectangular matrix that does not happen, so there are neither attachments nor attachment matrices.
+
+**$\operatorname{Adj}(A)$ has the same order as $A$**, because numbers are substituted by numbers, position by position.
+
+**The elements of $A$ disappear from the result.** In the position $(1,1)$ of $\operatorname{Adj}(A)$ it is not $a_{11}$, nor $a_{11}$ multiplied by anything: it is $A_{11}$, which has been calculated precisely ** without using ** the row $1$ or the column $1$. This is the point where half of the errors of the section are concentrated, and we will return to it.
+
+### The matrix of order 2 attachments
+
+It is convenient to make the general case of order $2$ once, because it will be used constantly. Be
+$$
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}.
+$$
+The minors of a matrix of order $2$ are determinants of order $1$, that is, the surviving element itself:
+
+- $\alpha_{11} = |d| = d$, and like $(-1)^{1+1} = +1$, it turns out $A_{11} = d$.
+- $\alpha_{12} = |c| = c$, and like $(-1)^{1+2} = -1$, it turns out $A_{12} = -c$.
+- $\alpha_{21} = |b| = b$, with a sign $-$, then $A_{21} = -b$.
+- $\alpha_{22} = |a| = a$, with a sign $+$, then $A_{22} = a$.
+
+Therefore
+$$
+\operatorname{Adj}\!\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix},
+\qquad
+\operatorname{Adj}(A)^t = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
+$$
+Look at the transpose on the right: the elements of the **main diagonal have been swapped** ($a$ and $d$ change of location) and those of the **secondary diagonal has changed sign** ($b$ and $c$ stay where they are, but with the opposite sign). That’s exactly the recipe you’ll see in the next section for the inverse of order $2$, and here it shows where it comes from.
+
+### Solved example · Order 2 with numbers
+
+Let us calculate $\operatorname{Adj}(A)$ and $\operatorname{Adj}(A)^t$ for
+$$
+A = \begin{pmatrix} 4 & 3 \\ 2 & 5 \end{pmatrix}.
+$$
+We will not use the general formula: we repeat the reasoning element by element, which is what is requested in an examination.
+
+$$
+A_{11} = (-1)^{1+1}\cdot |5| = 5, \qquad
+A_{12} = (-1)^{1+2}\cdot |2| = -2,
+$$
+$$
+A_{21} = (-1)^{2+1}\cdot |3| = -3, \qquad
+A_{22} = (-1)^{2+2}\cdot |4| = 4 .
+$$
+Placing each attachment in its position:
+$$
+\operatorname{Adj}(A) = \begin{pmatrix} 5 & -2 \\ -3 & 4 \end{pmatrix},
+\qquad
+\operatorname{Adj}(A)^t = \begin{pmatrix} 5 & -3 \\ -2 & 4 \end{pmatrix}.
+$$
+And now we can do a check that anticipates what's coming. The determinant is $|A| = 4\cdot 5 - 3\cdot 2 = 14$, and
+$$
+A\cdot \operatorname{Adj}(A)^t = \begin{pmatrix} 4 & 3 \\ 2 & 5 \end{pmatrix}\begin{pmatrix} 5 & -3 \\ -2 & 4 \end{pmatrix} = \begin{pmatrix} 20 - 6 & -12 + 12 \\ 10 - 10 & -6 + 20 \end{pmatrix} = \begin{pmatrix} 14 & 0 \\ 0 & 14 \end{pmatrix} = 14\cdot I_2 .
+$$
+The determinant has appeared on the diagonal and zeros out. It is no coincidence, as we shall see.
+
+### Example solved · Order 3, cofactor to attachment
+
+This is the example that you must know how to do without hesitation. Let's take
+$$
+A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1 \end{pmatrix}.
+$$
+We have to calculate **nine** each of them has a set order $2$ with his sign. We organize them by rows, crossing out the row and column of the corresponding element.
+
+**Front row.** To $A_{11}$ we delete the row $1$ and the column $1$; the sign is $(-1)^{1+1} = +$:
+$$
+A_{11} = +\begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} = 3 - 2 = 1 .
+$$
+To $A_{12}$ we delete the row $1$ and the column $2$, and the sign is $(-1)^{1+2} = -$:
+$$
+A_{12} = -\begin{vmatrix} 0 & 2 \\ 2 & 1 \end{vmatrix} = -(0 - 4) = 4 .
+$$
+For $A_{13}$, sign $+$:
+$$
+A_{13} = +\begin{vmatrix} 0 & 3 \\ 2 & 1 \end{vmatrix} = 0 - 6 = -6 .
+$$
+
+**Second row.** The signs in the second row begin with $-$:
+$$
+A_{21} = -\begin{vmatrix} 2 & -1 \\ 1 & 1 \end{vmatrix} = -(2 + 1) = -3, \qquad
+A_{22} = +\begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3,
+$$
+$$
+A_{23} = -\begin{vmatrix} 1 & 2 \\ 2 & 1 \end{vmatrix} = -(1 - 4) = 3 .
+$$
+
+**Third row.** The signs begin again $+$:
+$$
+A_{31} = +\begin{vmatrix} 2 & -1 \\ 3 & 2 \end{vmatrix} = 4 + 3 = 7, \qquad
+A_{32} = -\begin{vmatrix} 1 & -1 \\ 0 & 2 \end{vmatrix} = -(2 - 0) = -2,
+$$
+$$
+A_{33} = +\begin{vmatrix} 1 & 2 \\ 0 & 3 \end{vmatrix} = 3 - 0 = 3 .
+$$
+
+All that remains is to place the nine numbers in their place:
+$$
+\operatorname{Adj}(A) = \begin{pmatrix} 1 & 4 & -6 \\ -3 & 3 & 3 \\ 7 & -2 & 3 \end{pmatrix},
+\qquad
+\operatorname{Adj}(A)^t = \begin{pmatrix} 1 & -3 & 7 \\ 4 & 3 & -2 \\ -6 & 3 & 3 \end{pmatrix}.
+$$
+
+::: {.callout-tip}
+## Free quality control
+
+When you have finished the nine attachments you have, without further work, **three different ways of calculating $|A|$**: developing by the first row, by the second or by the third. With the numbers above:
+$$
+|A| = 1\cdot 1 + 2\cdot 4 + (-1)\cdot(-6) = 1 + 8 + 6 = 15 ,
+$$
+$$
+|A| = 0\cdot(-3) + 3\cdot 3 + 2\cdot 3 = 0 + 9 + 6 = 15 ,
+$$
+$$
+|A| = 2\cdot 7 + 1\cdot(-2) + 1\cdot 3 = 14 - 2 + 3 = 15 .
+$$
+All three results match, so it is highly unlikely that there is an error in the attachments. Always do it: it takes thirty seconds and avoid dragging a wrong sign until the end of the exercise.
+:::
+
+::: {.callout-caution}
+## The Four Classic Mistakes in Building $\operatorname{Adj}(A)$
+
+1. **Multiply the attachment by the element.** In the position $(i,j)$ of $\operatorname{Adj}(A)$ it goes $A_{ij}$, ** not ** $a_{ij}\cdot A_{ij}$. That product appears in the development of the determinant, which is something else: there the products are added, here only the attachments are placed.
+2. **Apply the sign to the element instead of the minor.** The Sign $(-1)^{i+j}$ multiply **minor**, no to the number $a_{ij}$. If the minor comes out $-4$ and the sign is $-$, the attachment is $+4$.
+3. **Forget the sign of “uneven” positions.** Attachments of positions $(1,2)$, $(2,1)$, $(2,3)$ and $(3,2)$ carry a sign $-$ in order $3$. It’s comfortable to draw the board aside $\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}$ before you start.
+4. **Confusing positions when transposing.**$\operatorname{Adj}(A)^t$ has in the position $(i,j)$ the attachment $A_{ji}$, with the indices upside down. Transposing at the end, in a separate step and writing the entire matrix, avoids disaster.
+:::
+
+### Applet · Matrix of attachments {.unnumbered}
+
+Write a square matrix and the panel builds $\operatorname{Adj}(A)$ ** item by item **: for each position it shows which row y which column is deleted, the smallest complementary column that remains, the sign $(-1)^{i+j}$ and the resulting attachment, and fills in the matrix of attachments box by box. At the end it also shows its transpose, so you can see exactly what moves when transposing. Try the prepared scenarios of order $2$ and $3$, and look at the case of the matrix with a row of zeros: its attachments ** are not ** all null, although the determinant is.
+
+::: {#panel-matAdjuntos .applet-panel data-applet-det="matAdjuntos"}
+:::
+
+## Important notice: two conventions with the same name
+
+Here we must stop, because it is a real source of confusion when consulting different books or notes.
+
+::: {.callout-warning}
+## “Accompanying matrix” means two different things depending on the text
+
+There are two conventions:
+
+- **Convention A** (the one we use here). It is called ** matrix attachments ** of $A$, and it is written $\operatorname{Adj}(A)$, to the matrix that has the attachment $A_{ij}$ in the position $(i,j)$. The formula of the inverse then carries **transposed**:
+$$
+A^{-1} = \frac{1}{|A|}\cdot \operatorname{Adj}(A)^t .
+$$
+- **Convention B.** Other texts call ** adjugate matrix ** directly to the ** transposed** of the previous one, that is, to the one that has $A_{ji}$ in the position $(i,j)$. With that name the inverse formula is written without transposing, because transposition is already included in the definition.
+
+The two conventions give **the same inverse**: the only thing that changes is when it transposes. What you can’t do is mix them up, because then it transposes twice or none at all, and the result is incorrect.
+
+**In these notes, and in everything that follows, $\operatorname{Adj}(A)$ is the matrix of the untransposed attachments **, as defined above, and transposition is always explicitly written with the symbol $t$. If in a statement you see “adjugate matrix” without more precision, look at the formula of the inverse that text uses: if it carries $t$, it is using convention A.
+:::
+
+There is one case in which the distinction is invisible: if $A$ is **symmetric**, its attachment matrix is also, and then $\operatorname{Adj}(A)^t = \operatorname{Adj}(A)$. Therefore, it is important never to check a formula only with symmetric matrices: they do not distinguish the two conventions.
+
+## The fundamental identity
+
+We have already seen in the example of order $2$ that $A\cdot \operatorname{Adj}(A)^t$ gave a scalar matrix with the determinant on the diagonal. Let us state it in general and justify it.
+
+::: {.callout-note}
+## Identity of the attachment matrix
+
+For every square matrix $A$ of order $n$ it is
+$$
+A\cdot \operatorname{Adj}(A)^t = \operatorname{Adj}(A)^t\cdot A = |A|\cdot I_n ,
+$$
+i.e
+$$
+A\cdot \operatorname{Adj}(A)^t = \begin{pmatrix}
+|A| & 0 & \cdots & 0 \\
+0 & |A| & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & |A|
+\end{pmatrix}.
+$$
+:::
+
+::: {.callout-important}
+## Why it is fulfilled
+
+The product does not have to be calculated: it has to **read it**. Call us $P = A\cdot \operatorname{Adj}(A)^t$ let's ask ourselves what each element is $p_{ij}$.
+
+The element $p_{ij}$ is row $i$ of $A$ multiplied by column $j$ of $\operatorname{Adj}(A)^t$. Now, the column $j$ of $\operatorname{Adj}(A)^t$ is the **row $j$** of $\operatorname{Adj}(A)$, i mean $(A_{j1}, A_{j2}, \ldots, A_{jn})$: the attachments of the row $j$ of $A$. Therefore
+$$
+p_{ij} = a_{i1}A_{j1} + a_{i2}A_{j2} + \cdots + a_{in}A_{jn} .
+$$
+And we already know this expression, with two readings according to the indices:
+
+**If $i = j$**, it is the sum of the elements in the row $i$ multiplied by ** their own** attachments. That's exactly the **development of the determinant by row $i$**, so
+$$
+p_{ii} = |A| \qquad \text{for everything } i .
+$$
+The entire diagonal is $|A|$.
+
+**If $i \neq j$**, it is the sum of the elements of the row $i$ multiplied by the attachments of **another** row, the $j$. And that result, seen in paragraph 2.7, is **zero**:
+$$
+p_{ij} = 0 \qquad \text{if } i \neq j .
+$$
+The reason is transparent: that sum is the development, by the row $j$, of the determinant of the matrix that is obtained from $A$ substituting its row $j$ with a copy of the row $i$. This matrix has **two equal rows** (the $i$ and the $j$), and a determinant with two equal rows is zero.
+
+The two readings together: diagonal $|A|$, zeros outside, i.e. $P = |A|\cdot I_n$. And repeating the argument with columns instead of rows is also obtained $\operatorname{Adj}(A)^t\cdot A = |A|\cdot I_n$, so the product is the same on both sides, which is not usual with matrices.
+:::
+
+### Example solved · Identity in order 3
+
+Let us check it with the matrix of the previous example, $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1 \end{pmatrix}$, whose determinant is $|A| = 15$ and whose transpose of attachments is $\operatorname{Adj}(A)^t = \begin{pmatrix} 1 & -3 & 7 \\ 4 & 3 & -2 \\ -6 & 3 & 3 \end{pmatrix}$.
+
+Multiply row by column. First row of $A$ for the three columns:
+$$
+(1,\,2,\,-1)\cdot(1,\,4,\,-6) = 1 + 8 + 6 = 15 ,
+$$
+$$
+(1,\,2,\,-1)\cdot(-3,\,3,\,3) = -3 + 6 - 3 = 0 ,
+$$
+$$
+(1,\,2,\,-1)\cdot(7,\,-2,\,3) = 7 - 4 - 3 = 0 .
+$$
+Second row of $A$:
+$$
+(0,\,3,\,2)\cdot(1,\,4,\,-6) = 0 + 12 - 12 = 0 , \qquad
+(0,\,3,\,2)\cdot(-3,\,3,\,3) = 0 + 9 + 6 = 15 ,
+$$
+$$
+(0,\,3,\,2)\cdot(7,\,-2,\,3) = 0 - 6 + 6 = 0 .
+$$
+Third row of $A$:
+$$
+(2,\,1,\,1)\cdot(1,\,4,\,-6) = 2 + 4 - 6 = 0 , \qquad
+(2,\,1,\,1)\cdot(-3,\,3,\,3) = -6 + 3 + 3 = 0 ,
+$$
+$$
+(2,\,1,\,1)\cdot(7,\,-2,\,3) = 14 - 2 + 3 = 15 .
+$$
+I mean,
+$$
+A\cdot \operatorname{Adj}(A)^t = \begin{pmatrix} 15 & 0 & 0 \\ 0 & 15 & 0 \\ 0 & 0 & 15 \end{pmatrix} = 15\cdot I_3 = |A|\cdot I_3 .
+$$
+Each of the zeros is a row of $A$ multiplied by the attachments of another row: they are not numerical coincidences, but the property of the foreign row in action, six times.
+
+### Applet · The fundamental identity {.unnumbered}
+
+The panel takes your matrix, calculates $|A|$, builds $\operatorname{Adj}(A)$ and transposes it, makes the product box by box y ** label each box ** with its meaning: those on the diagonal are marked as “development by row $i$” and those outside as “row $i$ by attachments of row $j$, which is worth $0$”. Test a matrix with null determinant and observe the boundary case: the product exits the null matrix, because $|A|\cdot I = 0\cdot I$. This is where the formula of the inverse of the next paragraph will be broken.
+
+::: {#panel-identidadAdj .applet-panel data-applet-det="identidadAdj"}
+:::
+
+## Consequences and particular cases
+
+The previous identity is the engine of the next section, but from it and from the definition itself some useful things are already deduced.
+
+**The step in reverse.** If $|A| \neq 0$ we can divide the identity by that number:
+
+$$
+A\cdot \left(\frac{1}{|A|}\operatorname{Adj}(A)^t\right) = I_n .
+$$
+The parenthetical matrix behaves as the inverse of $A$: multiplied by $A$ gives the identity, and on the other hand also, because the identity was valid in both orders. This is the whole demonstration of the formula that we will be looking at in paragraph 2.15; it should be seen now, while identity is fresh.
+
+**The attachment matrix of identity is identity.** In $I_n$, the minor of an element of the diagonal is $|I_{n-1}| = 1$ with a sign $+$, and the minor of the elements outside have a row of zeros and are worth $0$. So $\operatorname{Adj}(I_n) = I_n$.
+
+**Diagonal matrices.** If $D$ is diagonal, each diagonal attachment is the product of **the other** diagonal elements, and those outside are zero:
+$$
+D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}
+\;\Longrightarrow\;
+\operatorname{Adj}(D) = \begin{pmatrix} 15 & 0 & 0 \\ 0 & 10 & 0 \\ 0 & 0 & 6 \end{pmatrix},
+$$
+and indeed $D\cdot \operatorname{Adj}(D)^t = \begin{pmatrix} 30 & 0 & 0 \\ 0 & 30 & 0 \\ 0 & 0 & 30 \end{pmatrix} = 30\cdot I_3$, with $|D| = 2\cdot 3\cdot 5 = 30$.
+
+**Determinantly nil.** If $|A| = 0$, the identity becomes $A\cdot \operatorname{Adj}(A)^t = 0$, the null matrix: two non-null matrices whose product is null, i.e. zero divisors. And it is the warning that there will be no reverse.
+
+::: {.callout-tip}
+## The Determinant of the Attachment Matrix
+
+With the data of the order example $3$ a small discovery can be made. We had $|A| = 15$ and
+$$
+\operatorname{Adj}(A) = \begin{pmatrix} 1 & 4 & -6 \\ -3 & 3 & 3 \\ 7 & -2 & 3 \end{pmatrix}.
+$$
+Let's calculate its determinant by Sarrus' rule:
+$$
+|\operatorname{Adj}(A)| = 1\cdot 3\cdot 3 + 4\cdot 3\cdot 7 + (-6)\cdot(-3)\cdot(-2) - \big[(-6)\cdot 3\cdot 7 + 1\cdot 3\cdot(-2) + 4\cdot(-3)\cdot 3\big]
+$$
+$$
+= 9 + 84 - 36 - \big[-126 - 6 - 36\big] = 57 + 168 = 225 .
+$$
+Y $225 = 15^2$. It is not a coincidence: for an matrix of order $n$ it is true
+$$
+|\operatorname{Adj}(A)| = |A|^{\,n-1} .
+$$
+In the order $2$ that means $|\operatorname{Adj}(A)| = |A|$, something you can check at a glance with the general formula: $\begin{vmatrix} d & -c \\ -b & a\end{vmatrix} = ad - bc$. The general justification is short if determinants are taken in the fundamental identity: $|A|\cdot|\operatorname{Adj}(A)^t| = \big||A|\cdot I_n\big| = |A|^n$, and since transposing does not alter the determinant, dividing by $|A|$ (when it is not zero) leaves the result.
+:::
+
+::: {.callout-tip}
+## Where all this comes from
+
+The matrix of the attachments was not born as an interesting object in itself, but as a by-product of a concrete calculation: solving systems of linear equations with closed formulas, without eliminating unknowns one by one. The determinants appeared in that context almost a century before the matrices, and the combination “cofactor to a table, transposed and divided by the determinant” allowed the solution of a system to be written at a stroke.
+
+In computer computing today it is almost never used: for an order matrix $n$ it requires calculating $n^2$ order determinants $n-1$, a cost that grows explosively, while the Gauss-Jordan method remains manageable. Its value is theoretical and didactic: it gives a **explicit Formula**, and a formula allows reasoning  for example, discussing for which values of a parameter the inverse exists  while an algorithm only allows calculating.
+:::
+
+## Summary of paragraph
+
+- The **matrix of attachments** $\operatorname{Adj}(A)$ of a square matrix of order $n$ is the matrix of the same order that it has in the position $(i,j)$ the Attachment $A_{ij} = (-1)^{i+j}\alpha_{ij}$.
+- It is only defined for square matrices ****, and in each position goes **only the cofactor**, never multiplied by the element $a_{ij}$.
+- In the order $2$: $\operatorname{Adj}\begin{pmatrix} a & b \\ c & d\end{pmatrix} = \begin{pmatrix} d & -c \\ -b & a\end{pmatrix}$ and $\operatorname{Adj}(A)^t = \begin{pmatrix} d & -b \\ -c & a\end{pmatrix}$: the main diagonal is exchanged and the secondary sign is changed.
+- In the order $3$ you have to calculate **nine ** determinants of order $2$ with their sign of the board. The three developments per row serve as a check.
+- Be careful with the **notation**: there are texts that call $\operatorname{Adj}(A)$ “adjugate matrix” and others to its transpose. Here $\operatorname{Adj}(A)$ goes **without transposing**, and transposition is always written.
+- Fundamental identity: $A\cdot \operatorname{Adj}(A)^t = \operatorname{Adj}(A)^t\cdot A = |A|\cdot I_n$. The diagonal comes out $|A|$ by the development by attachments of each line; the outside zeroes, by the property of the foreign line.
+- If $|A| \neq 0$, dividing the identity by $|A|$ appears the inverse: $A^{-1} = \dfrac{1}{|A|}\operatorname{Adj}(A)^t$, which is the next section. If $|A| = 0$, the product is the null matrix y there is no inverse.
+- In addition, $|\operatorname{Adj}(A)| = |A|^{\,n-1}$.
+
+## Proposed exercises
+
+**1.** Calculate $\operatorname{Adj}(A)$ and $\operatorname{Adj}(A)^t$ for $A = \begin{pmatrix} 3 & -1 \\ 2 & 4\end{pmatrix}$, and check the fundamental identity.
+
+**2.** Find the matrix of attachments $B = \begin{pmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \\ 0 & 2 & 1\end{pmatrix}$.
+
+**3.** With the matrix $B$ of the previous exercise, calculate $|B|$ in three different ways using the attachments already obtained.
+
+**4.** Be $C = \begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$. Calculate $\operatorname{Adj}(C)^t$ and the product $C\cdot \operatorname{Adj}(C)^t$. What happens and why?
+
+**5.** Check that $\operatorname{Adj}(A)^t\cdot A = |A|\cdot I_3$ for $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1\end{pmatrix}$, using the matrix of attachments calculated in the section.
+
+**6.** Be $T = \begin{pmatrix} 2 & 5 & -1 \\ 0 & 3 & 4 \\ 0 & 0 & -2 \end{pmatrix}$, upper triangular. Find out $\operatorname{Adj}(T)$ and see what shape it has $\operatorname{Adj}(T)^t$.
+
+**7.** If $A$ is a square matrix of order $3$ with $|A| = -2$, how much it is worth $|\operatorname{Adj}(A)|$? What if the order was $4$?
+
+**8.** It explains, without making any calculations, why the element of the position $(2,3)$ of the product $A\cdot \operatorname{Adj}(A)^t$ is always zero.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $A_{11} = 4$, $A_{12} = -2$, $A_{21} = 1$, $A_{22} = 3$, then
+$$
+\operatorname{Adj}(A) = \begin{pmatrix} 4 & -2 \\ 1 & 3\end{pmatrix}, \qquad \operatorname{Adj}(A)^t = \begin{pmatrix} 4 & 1 \\ -2 & 3\end{pmatrix}.
+$$
+As $|A| = 3\cdot 4 - (-1)\cdot 2 = 14$:
+$$
+A\cdot \operatorname{Adj}(A)^t = \begin{pmatrix} 3 & -1 \\ 2 & 4\end{pmatrix}\begin{pmatrix} 4 & 1 \\ -2 & 3\end{pmatrix} = \begin{pmatrix} 12 + 2 & 3 - 3 \\ 8 - 8 & 2 + 12\end{pmatrix} = \begin{pmatrix} 14 & 0 \\ 0 & 14\end{pmatrix} = 14\cdot I_2 .
+$$
+
+**2.** The nine cofactor, with their sign:
+$$
+B_{11} = +\begin{vmatrix} 3 & 1 \\ 2 & 1\end{vmatrix} = 1, \quad
+B_{12} = -\begin{vmatrix} -1 & 1 \\ 0 & 1\end{vmatrix} = 1, \quad
+B_{13} = +\begin{vmatrix} -1 & 3 \\ 0 & 2\end{vmatrix} = -2,
+$$
+$$
+B_{21} = -\begin{vmatrix} 0 & 2 \\ 2 & 1\end{vmatrix} = 4, \quad
+B_{22} = +\begin{vmatrix} 1 & 2 \\ 0 & 1\end{vmatrix} = 1, \quad
+B_{23} = -\begin{vmatrix} 1 & 0 \\ 0 & 2\end{vmatrix} = -2,
+$$
+$$
+B_{31} = +\begin{vmatrix} 0 & 2 \\ 3 & 1\end{vmatrix} = -6, \quad
+B_{32} = -\begin{vmatrix} 1 & 2 \\ -1 & 1\end{vmatrix} = -3, \quad
+B_{33} = +\begin{vmatrix} 1 & 0 \\ -1 & 3\end{vmatrix} = 3 .
+$$
+Therefore
+$$
+\operatorname{Adj}(B) = \begin{pmatrix} 1 & 1 & -2 \\ 4 & 1 & -2 \\ -6 & -3 & 3\end{pmatrix},
+\qquad
+\operatorname{Adj}(B)^t = \begin{pmatrix} 1 & 4 & -6 \\ 1 & 1 & -3 \\ -2 & -2 & 3\end{pmatrix}.
+$$
+
+**3.** In the first row: $1\cdot 1 + 0\cdot 1 + 2\cdot(-2) = 1 - 4 = -3$. For the second: $(-1)\cdot 4 + 3\cdot 1 + 1\cdot(-2) = -4 + 3 - 2 = -3$. For the third: $0\cdot(-6) + 2\cdot(-3) + 1\cdot 3 = -6 + 3 = -3$. So $|B| = -3$ and the attachments are well calculated.
+
+**4.** $\operatorname{Adj}(C) = \begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix}$ and $\operatorname{Adj}(C)^t = \begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix}$, which coincides with it because $C$ it is symmetrical. The product is
+$$
+C\cdot \operatorname{Adj}(C)^t = \begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}\begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix} = \begin{pmatrix} 4 - 4 & -2 + 2 \\ 8 - 8 & -4 + 4\end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0\end{pmatrix}.
+$$
+The null matrix exits because $|C| = 4 - 4 = 0$ and the identity says that the product is $|C|\cdot I_2 = 0\cdot I_2$. Neither of the two matrices is null: they are zero divisors. Practical consequence: $C$ will have no inverse.
+
+**5.** With $\operatorname{Adj}(A)^t = \begin{pmatrix} 1 & -3 & 7 \\ 4 & 3 & -2 \\ -6 & 3 & 3\end{pmatrix}$, the first row of this product is
+$$
+(1,\,-3,\,7)\cdot(1,\,0,\,2) = 1 + 0 + 14 = 15, \quad
+(1,\,-3,\,7)\cdot(2,\,3,\,1) = 2 - 9 + 7 = 0, \quad
+(1,\,-3,\,7)\cdot(-1,\,2,\,1) = -1 - 6 + 7 = 0 ,
+$$
+and similarly the other two rows give $(0, 15, 0)$ and $(0, 0, 15)$. In total $\operatorname{Adj}(A)^t\cdot A = 15\cdot I_3 = |A|\cdot I_3$, the same result as on the other side.
+
+**6.** The attachments are
+$$
+T_{11} = +\begin{vmatrix} 3 & 4 \\ 0 & -2\end{vmatrix} = -6, \quad
+T_{12} = -\begin{vmatrix} 0 & 4 \\ 0 & -2\end{vmatrix} = 0, \quad
+T_{13} = +\begin{vmatrix} 0 & 3 \\ 0 & 0\end{vmatrix} = 0,
+$$
+$$
+T_{21} = -\begin{vmatrix} 5 & -1 \\ 0 & -2\end{vmatrix} = 10, \quad
+T_{22} = +\begin{vmatrix} 2 & -1 \\ 0 & -2\end{vmatrix} = -4, \quad
+T_{23} = -\begin{vmatrix} 2 & 5 \\ 0 & 0\end{vmatrix} = 0,
+$$
+$$
+T_{31} = +\begin{vmatrix} 5 & -1 \\ 3 & 4\end{vmatrix} = 23, \quad
+T_{32} = -\begin{vmatrix} 2 & -1 \\ 0 & 4\end{vmatrix} = -8, \quad
+T_{33} = +\begin{vmatrix} 2 & 5 \\ 0 & 3\end{vmatrix} = 6 .
+$$
+Then, $\operatorname{Adj}(T) = \begin{pmatrix} -6 & 0 & 0 \\ 10 & -4 & 0 \\ 23 & -8 & 6\end{pmatrix}$, which is lower triangular ****, and its transpose $\operatorname{Adj}(T)^t = \begin{pmatrix} -6 & 10 & 23 \\ 0 & -4 & -8 \\ 0 & 0 & 6\end{pmatrix}$ becomes upper triangular again, like $T$. Quick check of the diagonal: $|T| = 2\cdot 3\cdot(-2) = -12$, and indeed $2\cdot(-6) = -12$, $3\cdot(-4) = -12$ and $(-2)\cdot 6 = -12$.
+
+**7.** For order $3$, $|\operatorname{Adj}(A)| = |A|^{3-1} = (-2)^2 = 4$. For the order $4$ it would be $|\operatorname{Adj}(A)| = (-2)^{4-1} = -8$.
+
+**8.** That element is row $2$ of $A$ multiplied by column $3$ of $\operatorname{Adj}(A)^t$, which is row $3$ of $\operatorname{Adj}(A)$, i.e. the attachments of the **third** row of $A$. It is, therefore, the sum of the elements of one line by the attachments of another: it coincides with the determinant of the matrix that results from changing the row $3$ of $A$ by a copy of its row $2$, matrix that has two equal rows and null determinant.
+:::

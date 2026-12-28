@@ -1,0 +1,462 @@
+---
+title: "Topic 4.4 Operations with events"
+subtitle: "Statistics · Baccalaureate 2nd   Probability part 1"
+filename: 04-1-operaciones-con-sucesos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Union, intersection, opposite event, symmetric difference and difference. The pair of logical connectors, the inclusive “o” versus the exclusive “o” and many solved examples with the die, deck and urn, with manipulable applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+In the previous section you learned that an event is a subset of the sample space $E$. The next step is decisive: ** combine events to build new ones **. The reason is purely practical. Statements almost never ask for a simple event; they ask for phrases like these:
+
+- “Let it be blonde **or** have clear eyes.”
+- “Let it be small **and** use computer
+- « **no** be defective”
+- "Approving mathematics, **but not** physics"
+
+Each of these conjunctions from Spanish has an exact translation into the language of sets. Learning that translation is literally learning to read a probability problem.
+
+| Castellano | Operation | Notation |
+|---|---|---|
+| ‘What happens $A$ or $B$’ | Union | $A \cup B$ |
+| ‘They shall occur $A$ and $B$’ | Intersection | $A \cap B$ |
+| “Let it not happen $A$» | Opposite | $\overline{A}$ |
+| ‘Let it happen $A$ but not $B$’ | Variance | $A - B$ |
+
+: From natural language to set language
+
+::: {.callout-important}
+## These four rows are the whole section
+
+All that comes after are the properties and consequences of those four operations. If you dominate the table, you dominate the section; if you do not dominate it, no probability formula will serve you, because you will not know what they are asking you.
+:::
+
+## Union of events
+
+::: {.callout-note}
+## Definition: union
+
+The **union** of two events $A$ and $B$ of the sample space is another event formed by the elements belonging to $A$ **or** they belong to $B$. Is denoted $A \cup B$:
+
+$$
+A \cup B = \{\, x \in E : x \in A \ \lor\ x \in B \,\}
+$$
+
+The union is verified whenever one or the other event occurs, **or both**.
+:::
+
+That line reads aloud thus: “the union of $A$ and $B$ is the set of elements $x$ of $E$ such that $x$ belongs to $A$ or $x$ belongs to $B$”.
+
+### Example solved: junctions on the die {.unnumbered}
+
+He rolls a dice, then $E = \{1,2,3,4,5,6\}$. It expresses as a union the following events.
+
+**a)** $A =$ "output even number or greater than 3".
+
+Step 1. I translate each piece separately: “pair” $= \{2,4,6\}$ and “greater than 3” $= \{4,5,6\}$.
+
+Step 2. The “O” asks me for union:
+
+$$
+A = \{2,4,6\} \cup \{4,5,6\} = \{2,4,5,6\}
+$$
+
+**b)** $B =$ "exit multiple of 2 or divisor of 4".
+
+Step 1. “Multiple of 2” $= \{2,4,6\}$; “divider of 4” $= \{1,2,4\}$ (the divisors of 4 that are in $E$).
+
+Step 2.
+
+$$
+B = \{2,4,6\} \cup \{1,2,4\} = \{1,2,4,6\}
+$$
+
+**Final comment.** Note a detail that must be emphasized: in the union ** the repeated elements are written only once**. The $4$ appears in the two sets of subparagraph (a) and, however, appears only once in the result. This observation, which seems trivial, is the origin of the counting formula and, later, $-P(A\cap B)$ of the rule of addition.
+
+### Example solved: the count formula {.unnumbered}
+
+In paragraph (a) above, $|A_{\text{pair}}| = 3$ and $|A_{>3}| = 3$, but $|A| = 4$, not $6$. Why is that?
+
+Because the common elements have been counted twice in addition. The correction is exactly the size of the common area:
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| = 3 + 3 - 2 = 4 \ \checkmark
+$$
+
+(The commons are $\{4,6\}$, two elements).
+
+**Final comment.** Save this formula: it is the same structure as the rule of the sum of probabilities, $P(A\cup B) = P(A) + P(B) - P(A \cap B)$, which you will see in the next section. The rest is not a whim: avoid counting the shared area twice.
+
+### Applet · Union of events {.unnumbered}
+
+::: {#panel-union .applet-panel data-applet-est4="union"}
+:::
+
+Change $A$ and $B$ and observe two things: which region is painted on the Venn diagram and how the cardinal of the union is never the simple sum of cardinals when there are common elements.
+
+### The couple $\lor$ / $\land$ of the definition
+
+A new symbol appears in the definition:
+
+$$
+A \cup B = \{\, x \in E : x \in A \ \lor\ x \in B \,\}
+$$
+
+There are two logical connectors that always go together and that are confused if they do not occur at the same time, because one defines the union and the other the intersection.
+
+| Symbol | Name | Read | Operation of sets | Definition where it appears |
+|---|---|---|---|---|
+| $\lor$ | Disjunction | ‘o’ | Union, $A \cup B$ | $x \in A \lor x \in B$ |
+| $\land$ | Conjunction | ‘and’ | Intersection, $A \cap B$ | $x \in A \land x \in B$ |
+
+: The couple $\lor$ / $\land$
+
+::: {.callout-tip}
+## Mnemonic Trick That Works
+
+$\land$ it has the form of the **A** of "**A**both" and the $\cap$ of intersection; $\lor$ is its reflection and corresponds to the $\cup$ of union. The shape of the logical symbol mimics the shape of the corresponding set symbol. You don’t have to memorize anything: you have to look at the drawing of the symbol.
+:::
+
+::: {.callout-warning}
+## Critical point: the mathematical “o” is inclusive
+
+This is the nuance that generates the most misunderstandings. In mathematics, $\lor$ is **always inclusive** unless explicitly stated: the proposal $p \lor q$ is true when it is fulfilled $p$, when it is fulfilled $q$ and also **when both are fulfilled**.
+
+- “Study English or French” ** includes** those who study both languages.
+- The “o café o te” of colloquial Castilian (one or the other, but not both) is the exclusive **“o”**, which in sets is the symmetrical difference $A \bigtriangleup B = (A \cup B) - (A \cap B)$.
+- Therefore, in the union, the repeated elements are written only once, and hence the $-|A\cap B|$ of the counting formula.
+:::
+
+The truth table makes visible why the union “takes everything”:
+
+| $p$ | $q$ | $p \lor q$ | $p \land q$ |
+|---|---|---|---|
+| V | V | V | V |
+| V | F | V | F |
+| F | V | V | F |
+| F | F | F | F |
+
+: Real Table of $\lor$ and of $\land$
+
+The only row where $p \lor q$ is false is the one in which the two conditions fail. The only elements that are outside of $A \cup B$ are those that are neither in $A$ nor in $B$, i.e
+
+$$
+\overline{A \cup B} = \overline{A} \cap \overline{B},
+$$
+
+this is De Morgan’s first law. It comes straight out of reading that last row of the table.
+
+### Example resolved: the languages of the class {.unnumbered}
+
+In a class, $A =$ “study English” and $B =$ “study French.” There are 30 students: 22 study English, 12 study French and 6 study both. How many study at least one language? And how many study just one?
+
+Step 1. “At least one language” is the union, with the inclusive “o”:
+
+$$
+|A \cup B| = 22 + 12 - 6 = 28
+$$
+
+Step 2: “Only one” is the exclusive “o”, so you have to remove the common area twice: one because it does not count in “English only” and another because it does not count in “French only”:
+
+$$
+|A \bigtriangleup B| = 28 - 6 = 22
+$$
+
+**Final comment.** Two similar questions, two different answers ($28$ and $22$) and a single difference: whether the “o” is inclusive or exclusive. The remaining $30 - 28 = 2$ students do not study either of the two languages, i.e. they are in $\overline{A} \cap \overline{B}$.
+
+### Applet · The inclusive “o” and the exclusive “o” {.unnumbered}
+
+::: {#panel-o-exclusivo .applet-panel data-applet-est4="oExclusivo"}
+:::
+
+Turn the two conditions on and off, and check the truth table to see which rows change in value when you go from inclusive “o” to exclusive “o.”
+
+## Intersection of events
+
+::: {.callout-note}
+## Definition: intersection
+
+** The intersection ** of two events $A$ and $B$ is another event formed by the elements belonging at the same time to $A$ ** and ** to $B$. It is denoted $A \cap B$ and ** can be empty**:
+
+$$
+A \cap B = \{\, x \in E : x \in A \ \land\ x \in B \,\}
+$$
+
+The intersection is verified only if both events occur simultaneously.
+:::
+
+### Example resolved: intersections on the die {.unnumbered}
+
+He rolls a dice.
+
+**a)** $C =$ ‘output even number and greater than 3’:
+
+$$
+C = \{2,4,6\} \cap \{4,5,6\} = \{4,6\}
+$$
+
+**b)** $D =$ “get multiple of 2 and divisor of 4”:
+
+$$
+D = \{2,4,6\} \cap \{1,2,4\} = \{2,4\}
+$$
+
+**Final comment.** Compare with the union example: the starting sets are identical, only the conjunction of the statement has changed, and the result has gone from four elements to two. The word “and” always reduces; the word “or” always expands.
+
+### Example solved: figures and cups in the Spanish deck {.unnumbered}
+
+When drawing a card from a Spanish deck of 40 cards, they are considered to be $A =$ “drawing a figure” and $B =$ “drawing cups”. Find $A \cap B$ and $A \cup B$, and give their cardinals.
+
+Step 1. We count the figures. King of each of the four clubs:
+
+$$
+|A| = 3 \cdot 4 = 12
+$$
+
+Step 2. We count the cups: there is a card of cups for each number, then $|B| = 10$.
+
+Step 3. The intersection is the cards that are figure ** and cup **:
+
+$$
+A \cap B = \{\text{under Cups},\ \text{horse of Cups},\ \text{king of Cups}\} \Rightarrow |A \cap B| = 3
+$$
+
+Step 4. The binding, with the counting formula:
+
+$$
+|A \cup B| = 12 + 10 - 3 = 19
+$$
+
+**Final comment.** Verbally: $A \cap B$ is “drawing a figure out of cups” and $A \cup B$ is “drawing a figure out or a cup out,” and they are $19$ cards from the $40$. If you had added $12 + 10 = 22$ you would have counted three cards twice.
+
+### Example solved: empty intersection {.unnumbered}
+
+On the same die, they are $P = \{1,3,5\}$ (“odd”) and $Q = \{2,4,6\}$ (“even”). Then
+
+$$
+P \cap Q = \varnothing .
+$$
+
+**Final comment.** When $A \cap B = \varnothing$ we say that events are **inconsistent** or **disjoint**: they cannot happen at the same time. Eye, mutually exclusive does not mean small: here the two events have three elements each, half of the sample space.
+
+### Applet · Event Intersection {.unnumbered}
+
+::: {#panel-interseccion .applet-panel data-applet-est4="interseccion"}
+:::
+
+Try entering two events with no common elements and notice that the applet marks the intersection as $\varnothing$ and warns that they are mutually exclusive.
+
+## Opposite event and difference of events
+
+### The Opposite as Operation
+
+You have already defined the opposite event in the previous section, but now we use it as **unary operation**:
+
+$$
+\overline{A} = E - A, \qquad \overline{\overline{A}} = A
+$$
+
+An unary operation acts on an **single** object; here the object is an event $A$. The opposite or complementary, written $\overline{A}$, gathers all the results of the sample space that ** does not ** belong to $A$.
+
+If throwing a die $A = \{2,4,6\}$ is “getting an even number”, then $\overline{A} = \{1,3,5\}$ is “getting an odd number”. Unlike union or intersection, which need two events, the opposite only needs $A$.
+
+### Example Resolved: Opposites to Say Out Loud {.unnumbered}
+
+Write the opposite of each event, together and in words. A dice is thrown.
+
+| Event | Set | Opposite | In words |
+|---|---|---|---|
+| "Get a 6" | $\{6\}$ | $\{1,2,3,4,5\}$ | “There is no 6.” |
+| “Sales greater than 4” | $\{5,6\}$ | $\{1,2,3,4\}$ | ‘Sales less than or equal to 4’ |
+| ‘exit multiple of 3’ | $\{3,6\}$ | $\{1,2,4,5\}$ | “There is no multiple of three.” |
+| “Come out something.” | $E$ | $\varnothing$ | “Nothing comes out” (impossible) |
+
+**Final comment.** The classic error is in the second row: the opposite of “greater than 4” **no** is "less than 4", but "less than or equal to 4". By denying a strict inequality, the equal appears. Check always that $A \cup \overline{A} = E$ and that $A \cap \overline{A} = \varnothing$: if either of the two fails, the opposite is misspelled.
+
+### Applet · Opposite event {.unnumbered}
+
+::: {#panel-contrario .applet-panel data-applet-est4="contrario"}
+:::
+
+Write an event and check with the applet the two control equalities, $A \cup \overline{A} = E$ and $A \cap \overline{A} = \varnothing$, in addition to the opposite.
+
+### Difference of events
+
+::: {.callout-note}
+## Definition: difference
+
+The **difference** «$A$ less $B$» of two events is another event formed by the elements of $A$ that **no** are in $B$. It is denoted $A - B$ or $A \setminus B$:
+
+$$
+A - B = \{\, x \in E : x \in A \ \land\ x \notin B \,\}
+$$
+:::
+
+And here comes the most useful identity of the section, which turns a new operation into two that you already know:
+
+$$
+A - B = A \cap \overline{B}
+$$
+
+::: {.callout-important}
+## Always work with $A \cap \overline{B}$
+
+In practice we will always write $A \cap \overline{B}$ instead of $A - B$, because everything is reduced to junctions, intersections and opposites, which are the three operations whose probabilities we will know how to calculate. The subtraction of sets does not have its own probability formula; the intersection with the opposite, yes.
+:::
+
+All the elements of $A$ are written to calculate $A - B$, and all those in $B$ are removed from these.
+
+### Example solved: battery of differences {.unnumbered}
+
+They throw a dice and consider themselves
+
+$$
+A = \{2,4,5,6\}, \quad B = \{1,3,4\}, \quad C = \{2,4\}, \quad D = \{1,5,6\}.
+$$
+
+Calculate one by one:
+
+$$
+A - B = \{2,5,6\}, \qquad B - A = \{1,3\}
+$$
+
+$$
+A - C = \{5,6\}, \qquad C - A = \varnothing, \qquad B - D = \{3,4\}
+$$
+
+We check the first one with the identity: $\overline{B} = \{2,5,6\}$, then $A \cap \overline{B} = \{2,4,5,6\} \cap \{2,5,6\} = \{2,5,6\}$ $\checkmark$.
+
+**Final comment.** Here are two very instructive things:
+
+1. $A - B \neq B - A$: difference ** is not commutative**, unlike union and intersection.
+2. $C - A = \varnothing$ because $C \subset A$. In general,
+
+$$
+C \subset A \iff C - A = \varnothing .
+$$
+
+### Example solved: “Approves mathematics but not physics” {.unnumbered}
+
+In a group of 40 students, 28 pass mathematics, 22 pass physics and 17 pass both. How many pass math but not physics? And how many don’t approve of any?
+
+Step 1. I name the events: $M =$ "approves mathematics", $F =$ "approves physics". Data: $|M| = 28$, $|F| = 22$, $|M \cap F| = 17$.
+
+Step 2: “Mathematical but not physical” is $M - F = M \cap \overline{F}$. Those who pass mathematics are divided into two disjoint groups: those who also pass physics and those who do not. Therefore
+
+$$
+|M \cap \overline{F}| = |M| - |M \cap F| = 28 - 17 = 11 .
+$$
+
+Step 3. “Neither” is $\overline{M} \cap \overline{F} = \overline{M \cup F}$ (From Morgan, which we will formalize in the following section):
+
+$$
+|M \cup F| = 28 + 22 - 17 = 33 \Rightarrow |\overline{M \cup F}| = 40 - 33 = 7 .
+$$
+
+**Final comment.** Look at the general rule you just used in step 2 and that should be saved:
+
+$$
+|A| = |A \cap B| + |A \cap \overline{B}| .
+$$
+
+Every event is broken into two pieces according to whether or not another event occurs. This decomposition is the seed of the total probability theorem.
+
+### Applet · Event Difference {.unnumbered}
+
+::: {#panel-diferencia .applet-panel data-applet-est4="diferencia"}
+:::
+
+Enter two events and compare $A - B$ with $B - A$ on-screen: the asymmetry of the difference looks much better in the diagram than in the list of elements.
+
+### Symmetrical difference: the exclusive “o”
+
+When in Spanish we say “o café o te” we usually mean one or the other,** but not both**. That's the exclusive "o," and in set theory it's called **symmetrical difference**:
+
+$$
+A \bigtriangleup B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B)
+$$
+
+In terms of basic operations:
+
+$$
+A \bigtriangleup B = (A \cap \overline{B}) \cup (\overline{A} \cap B)
+$$
+
+::: {.callout-warning}
+## Important linguistic warning
+
+In mathematics, unless the statement explicitly says otherwise, the “o” is ** always inclusive**: $A \cup B$ includes the case where both occur. If a problem says “study English or French,” the answer includes those who study both languages. Only when the statement insists (“exactly one”, “one”, “one or the other but not both”) must we use $A \bigtriangleup B$.
+:::
+
+### Example solved: symmetric difference over die {.unnumbered}
+
+With $A = \{2,4,6\}$ (‘pair’) and $B = \{4,5,6\}$ (‘greater than 3’), calculate $A \bigtriangleup B$ in both ways.
+
+Form 1, by differences:
+
+$$
+A - B = \{2\}, \quad B - A = \{5\} \Rightarrow A \bigtriangleup B = \{2\} \cup \{5\} = \{2,5\}
+$$
+
+Form 2, removing the common area at the junction:
+
+$$
+A \cup B = \{2,4,5,6\}, \quad A \cap B = \{4,6\} \Rightarrow A \bigtriangleup B = \{2,4,5,6\} - \{4,6\} = \{2,5\} \ \checkmark
+$$
+
+**Final comment.** The result reads “out par or greater than 3, but not both at the same time”: $2$ is even and not greater than 3; $5$ is greater than 3 and not even. Both the $4$ and the $6$ meet the two conditions, so they are left out.
+
+### Resolved Example: Exactly one hit {.unnumbered}
+
+Two friends each make an independent bet. Be $A =$ “The first one” and $B =$ “The second one is right.” Writes with event operations:
+
+**a)** “They are both right”: $A \cap B$.
+
+**b)** ‘Achieving at least one’: $A \cup B$.
+
+**c)** “No one is right”: $\overline{A} \cap \overline{B} = \overline{A \cup B}$.
+
+**d)** “Achieving exactly one”: $(A \cap \overline{B}) \cup (\overline{A} \cap B) = A \bigtriangleup B$.
+
+**e)** “At most one is right”: $\overline{A \cap B}$.
+
+**Final comment.** The five events are different and the five appear in exams. Notice that d) and e) are not the same thing: “exactly one” excludes the case of zero hits, and “at most one” includes it. The relationship is $\overline{A \cap B} = (A \bigtriangleup B) \cup (\overline{A} \cap \overline{B})$.
+
+### Applet · Symmetrical difference {.unnumbered}
+
+::: {#panel-simetrica .applet-panel data-applet-est4="simetrica"}
+:::
+
+Compare in the applet the regions of $A \cup B$ and $A \bigtriangleup B$: the only difference is the central lens, and that lens is the one that distinguishes the inclusive “o” from the exclusive.
+
+### Applet · Event Expression Lab {.unnumbered}
+
+::: {#panel-venn-lab .applet-panel data-applet-est4="vennLab"}
+:::
+
+This is the applet that will serve you the most. Type in any expressions, such as `A n (B u C)` or `(A u B) - (A n B)`, and check to see if your region matches the one you had imagined before pressing. Use it also to check the exercises you do by hand.
+
+## Quick Review
+
+- $A \cup B$ it is “$A$ or $B$with the "O" **inclusive**: repeated ones are written only once, and from there they come out $|A \cup B| = |A| + |B| - |A \cap B|$.
+- $A \cap B$ is "$A$ and $B$"; it can be empty, and then events are ** mutually exclusive**.
+- Logical connectors go in pairs: $\lor$ (form of $\cup$) for the junction, $\land$ (form of $\cap$, the **A** of "Both") for the intersection.
+- $\overline{A} = E - A$ it is an operation **unaria**, and $\overline{\overline{A}} = A$. Mandatory control: $A \cup \overline{A} = E$ and $A \cap \overline{A} = \varnothing$.
+- $A - B = A \cap \overline{B}$. **It is not commutative**, and $C \subset A \iff C - A = \varnothing$.
+- $A \bigtriangleup B = (A \cup B) - (A \cap B)$ it is the "or" ** exclusive**: "exactly one of the two".
+- Decomposition that is constantly used: $|A| = |A \cap B| + |A \cap \overline{B}|$.
+
+In the next section we will see the **properties** of these operations, with the two laws of De Morgan as star, and the master table that translates any statement into an expression of events.

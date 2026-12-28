@@ -1,0 +1,355 @@
+---
+title: "Item 8.5 Representation of rational functions"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Applications of the derivative (Part 5 of 5)"
+filename: 05-representacion-funciones-racionales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "In a polynomial quotient the asymptotes are the element that structures the graph. Vertical at the zeros of the denominator, and horizontal or oblique according to degrees. With the decisive distinction between a vertical asymptote and a simple hole in the graph."
+categories: [derived, Applications, Rational functions, Asymptotes, Oblique asymptote, Hollow, discontinuity, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The type of function that appears most
+
+A Function **rational** it is a ratio of two polynomials:
+
+$$
+f(x) = \frac{P(x)}{Q(x)}
+$$
+
+It is the star case of this theme in the exams, and for a specific reason: it brings together all the difficulties of the script in a single function. Domain with exclusions, asymptotes of three classes, derivative that requires the quotient rule, and a graph broken into several branches.
+
+If you master rationals, you master the subject.
+
+::: {.callout-note}
+## The element that organizes everything
+
+In a polynomial the skeleton of the drawing was given by the ends. In a rational way they give it **asymptotes**.
+
+Draw them always first, with a dash. They are the walls and floors between which the graphic has to fit, and once placed, the rest is almost drawn alone.
+:::
+
+## Vertical asymptotes
+
+They are searched in the values excluded from the domain, i.e. in the **zeros of the denominator**.
+
+But beware, and this is the most important part of the paragraph: ** not all zero of the denominator produces an asymptote **.
+
+### The Complete Condition
+
+Let $a$ be a value with $Q(a)=0$. Then:
+
+- If $P(a) \neq 0$, there is ** vertical asymptote ** in $x=a$.
+- If $P(a) = 0$ also, the fraction must be simplified, and most likely a **void** remains.
+
+::: {.callout-important}
+## Asymptote vs. Hollow
+
+This is the most repeated error in the subject. Compare these two functions:
+
+$$
+f(x) = \frac{x+1}{x^2-1} \qquad \text{and} \qquad g(x)=\frac{x-1}{x^2-1}
+$$
+
+Both of them have the denominator $x^2-1=(x-1)(x+1)$, which is nullified in $\pm 1$. But they behave differently.
+
+In $f$, the numerator is annulled in $x=-1$. Simplifying:
+
+$$
+f(x) = \frac{x+1}{(x-1)(x+1)} = \frac{1}{x-1} \quad \text{for } x \neq -1
+$$
+
+So $f$ has a vertical asymptote in $x=1$, but in $x=-1$ only has one **hollow**: the function approaches the value $-\tfrac{1}{2}$ and it's just not defined there.
+
+In $g$, the numerator is nullified in $x=1$, so the symmetric occurs: asymptote in $x=-1$ and hollow in $x=1$.
+:::
+
+### How behavior is studied
+
+A vertical asymptote is not described by saying only where it is. It has to be said ** where the function is going on each side**, and it does not have to be the same:
+
+$$
+\lim_{x\to a^-}f(x) \qquad \text{and} \qquad \lim_{x\to a^+}f(x)
+$$
+
+To calculate them it is enough to substitute a very close value and look at the sign of the result. With $f(x)=\dfrac{1}{x-1}$:
+
+- On the left, $x=0{,}99$ da $\dfrac{1}{-0{,}01}=-100$: is going to $-\infty$.
+- To the right, $x=1{,}01$ da $\dfrac{1}{0{,}01}=100$: is going to $+\infty$.
+
+::: {.callout-tip}
+## Only the sign matters, not the value
+
+No need to calculate the exact number. It is enough to determine the sign of the numerator and denominator near the dot.
+
+In $\dfrac{1}{x-1}$ near $x=1$, the numerator is always positive. The denominator is negative on the left and positive on the right. Positive between negative gives negative, and positive between positive gives positive. Done.
+:::
+
+::: {data-applet-apl="huecos"}
+:::
+
+## Horizontal and oblique asymptotes
+
+These two are decided by comparing the **degrees** of the numerator and denominator. And they are exclusive: if there is one, there cannot be the other.
+
+Be $n$ the degree of $P$ and $m$ the degree of $Q$.
+
+### The four cases
+
+| Comparison | Result |
+|---|---|
+| $n < m$ | Horizontal asymptote $y=0$ |
+| $n = m$ | Horizontal asymptote $y = \dfrac{a_n}{b_m}$, ratio of main coefficients |
+| $n = m+1$ | Asymptote ** oblique **, is obtained by dividing |
+| $n > m+1$ | Neither horizontal nor oblique |
+
+::: {.callout-note}
+## Where each case comes from
+
+Think about who wins the race when $x$ it becomes huge.
+
+If the denominator has more degree, it grows faster, the fraction becomes tiny and tends to zero. Hence the $y=0$.
+
+If the grades are equal, both grow at the same rate and all that remains is the ratio between their main coefficients. In $\dfrac{3x^2+5}{2x^2-1}$ the asymptote is $y=\tfrac{3}{2}$, and the terms $5$ and $-1$ end up being irrelevant.
+
+If the numerator wins by a degree, the fraction grows like a straight line, and that straight line is the oblique asymptote.
+:::
+
+### How the oblique is calculated
+
+It is divided $P(x)$ between $Q(x)$. The ratio is the asymptote:
+
+$$
+\frac{P(x)}{Q(x)} = C(x) + \frac{R(x)}{Q(x)}
+$$
+
+As the remainder $R$ has less degree than $Q$, that second fraction tends to zero when moving away. What remains is $y = C(x)$, which in this case is a straight line because the quotient comes out of grade 1.
+
+### Example
+
+Find the oblique asymptote of $f(x) = \dfrac{x^2+1}{x}$.
+
+Here the division is immediate without the need for Ruffini:
+
+$$
+\frac{x^2+1}{x} = \frac{x^2}{x} + \frac{1}{x} = x + \frac{1}{x}
+$$
+
+When $x$ grows, the term $\tfrac{1}{x}$ becomes negligible, and the function behaves as $y=x$. That's the oblique asymptote.
+
+::: {.callout-tip}
+## How to Know Which Side the Chart Goes On
+
+Look at the sign of the rest. In $f(x)=x+\dfrac{1}{x}$, that remainder is positive when $x>0$, so the graph is ** above ** of the asymptote on the right side.
+
+And for $x<0$ the rest is negative, so it's **below**. With this you already know which side to draw each branch, without tabulating a single point.
+:::
+
+::: {data-applet-apl="asintotas"}
+:::
+
+## An important short cut in the derivative
+
+When deriving a rational, this structure always appears:
+
+$$
+f'(x) = \frac{P'(x)Q(x) - P(x)Q'(x)}{\bigl(Q(x)\bigr)^2}
+$$
+
+The denominator is **squared**, so it's never negative.
+
+Practical consequence: **The sign of the derivative is decided only by the numerator **. You do not have to study the sign of the denominator, just know where it is canceled to exclude it.
+
+::: {.callout-important}
+## Do not develop the denominator
+
+Write $\left(x^2-1\right)^2$ and leave it at that. Never expand it to $x^4-2x^2+1$.
+
+There are two reasons. First, that to solve $f'(x)=0$ you only need the numerator. And second, that the factorized form shows you at a glance where the excluded points are.
+
+Developing it is extra work that also hides useful information.
+:::
+
+## Complete example, step by step
+
+Represents $f(x) = \dfrac{x^2+1}{x}$.
+
+**1. Dominion.** The denominator is nullified in $x=0$:
+
+$$
+\mathrm{Dom}(f) = \mathbb{R}-\{0\}
+$$
+
+**2. Cuts.** The numerator $x^2+1$ is never annulled, because $x^2 \geq 0$ implies $x^2+1 \geq 1$. So ** does not cut off the axis $X$**.
+
+And it does not cut off the axis $Y$ because $x=0$ it is not in the domain. This function does not touch any axis.
+
+**3. Symmetry.** Substitute:
+
+$$
+f(-x) = \frac{x^2+1}{-x} = -\frac{x^2+1}{x} = -f(x)
+$$
+
+It **odd**: symmetric about the origin. This means that it is enough to study $x>0$ and turn half a turn.
+
+**4. Asymptotes.** Vertical at $x=0$, because the numerator is 1 there, other than zero. Behaviour:
+
+- On the left: positive numerator, negative denominator, goes to $-\infty$.
+- On the right: the two positives, go to $+\infty$.
+
+Grades: numerator 2, denominator 1. As $2 = 1+1$, there is **oblique asymptote**, which we have already calculated: $y=x$.
+
+**5. Monotony.** We derive:
+
+$$
+f'(x) = \frac{2x \cdot x - (x^2+1)\cdot 1}{x^2} = \frac{2x^2-x^2-1}{x^2} = \frac{x^2-1}{x^2}
+$$
+
+The denominator is positive, so the sign gives it $x^2-1$, which is annulled in $x=\pm 1$.
+
+We start with these two values and with the excluded point:
+
+| Interval | Sign of $x^2-1$ | Behaviour |
+|---|---|---|
+| $(-\infty,-1)$ | $+$ | increases |
+| $(-1,0)$ | $-$ | decreases |
+| $(0,1)$ | $-$ | decreases |
+| $(1,+\infty)$ | $+$ | increases |
+
+In $x=-1$ go from growing to decreasing: **relative Maximum** in $(-1,-2)$.
+
+In $x=1$ it goes from decreasing to growing: ** relative minimum ** in $(1,2)$.
+
+**6. The drawing.** Two branches separated by the vertical asymptote. The left comes from the oblique below, reaches the maximum $(-1,-2)$ and goes down towards $-\infty$. The right hand comes from $+\infty$, reaches the minimum $(1,2)$ and rises sticking to the oblique above.
+
+::: {.callout-warning}
+## A maximum below a minimum
+
+Look at something that baffles a lot of people: the maximum is worth $-2$ and the minimum is worth $2$. **The maximum is lower than the minimum.**
+
+It's no mistake. They are extreme **relative**, each the major or minor of his own branch. Since the two branches are separated by an asymptote, they do not compare to each other.
+
+This situation is common in rationals with oblique asymptotes, and it’s a good sign that you’ve understood what “relative” means.
+:::
+
+::: {data-applet-apl="reprac"}
+:::
+
+## The functions of inverse proportionality
+
+The simplest case of rational deserves its own mention:
+
+$$
+f(x) = \frac{k}{x}
+$$
+
+Its graph is an **hyperbola** with two branches, vertical asymptote $x=0$ and horizontal asymptote $y=0$. If $k>0$ the branches are in the first and third quadrant; if $k<0$, in the second and fourth.
+
+It is odd, has no shaft cuts, has no ends, and its derivative $f'(x)=-\dfrac{k}{x^2}$ is never nullified.
+
+::: {.callout-note}
+## Where this appears in real life
+
+Inverse proportionality is everywhere. The time of a journey versus speed, the pressure of a gas versus its volume, the intensity of light versus distance.
+
+And they all share the characteristic feature: by doubling the cause, the effect is reduced by half. The horizontal asymptote $y=0$ expresses that the effect approaches zero but never reaches it.
+:::
+
+## Exercises
+
+**1.** Find the domain and asymptotes of $f(x)=\dfrac{2x-1}{x+3}$.
+
+**2.** Determines whether in $x=2$ the function $f(x)=\dfrac{x^2-4}{x-2}$ has asymptote or gap.
+
+**3.** Find the asymptotes of $f(x)=\dfrac{x^2}{x-1}$.
+
+**4.** Represent $f(x)=\dfrac{x}{x^2+1}$ following the full script.
+
+**5.** Can a rational function cut your asymptote horizontally? Reason the answer with an example.
+
+**6.** Find $a$ so that $f(x)=\dfrac{ax+1}{x-2}$ has a horizontal asymptote $y=3$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** The denominator is annulled in $x=-3$, then $\mathrm{Dom}(f)=\mathbb{R}-\{-3\}$.
+
+Vertical: In $x=-3$ the numerator is valid $-7\neq 0$, so there is a vertical asymptote.
+
+Horizontal: the degrees are equal, both 1, then $y=\dfrac{2}{1}=2$.
+
+**2.** The numerator $x^2-4=(x-2)(x+2)$ is also nullified in $x=2$. Simplifying:
+
+$$
+f(x)=\frac{(x-2)(x+2)}{x-2}=x+2 \quad \text{for } x\neq 2
+$$
+
+It is a **hollow**, not an asymptote. The function is the line $y=x+2$ with a point removed in $(2,4)$.
+
+**3.** Vertical at $x=1$, because the numerator is 1 there.
+
+Grades 2 and 1, with $2=1+1$, then there is oblique. Dividing $x^2$ by $x-1$ by Ruffini gives quotient $x+1$ and remainder 1:
+
+$$
+f(x)=x+1+\frac{1}{x-1}
+$$
+
+The oblique asymptote is $y=x+1$.
+
+**4.** Domain: $x^2+1$ is never nullified, then $\mathrm{Dom}(f)=\mathbb{R}$. It is a rational ** without** vertical asymptotes.
+
+Cuts: The numerator is nullified at $x=0$, and that point is in the domain. Cut at the origin, which is also the cut with the shaft $Y$.
+
+Symmetry: $f(-x)=\dfrac{-x}{x^2+1}=-f(x)$, is **odd **.
+
+Asymptotes: Grade 1 above and 2 below, with $1<2$, then horizontal $y=0$. No oblique.
+
+Monotony: this is the function of exercise 4 of paragraph 1:
+
+$$
+f'(x)=\frac{1-x^2}{(x^2+1)^2}
+$$
+
+It grows in $(-1,1)$ and decreases out. Minimum in $\left(-1,-\tfrac{1}{2}\right)$ and maximum in $\left(1,\tfrac{1}{2}\right)$.
+
+The graph is a continuous curve that rises from $y=0$ below, reaches the minimum, crosses the origin, reaches the maximum and returns to $y=0$ above.
+
+**5.** **It can**, and this exercise 4 is the test: its horizontal asymptote is $y=0$ and the function cuts the axis $X$ at the origin.
+
+The confusion comes from believing that an asymptote is an insurmountable frontier. It's not. An asymptote describes the behavior ** at infinity**, and says nothing about what happens in the central area of the graph.
+
+What a function cannot do is cut an asymptote **vertical**, because that would demand to be defined at a point that is precisely not in the domain.
+
+**6.** The numerator and denominator degrees are both 1, so the horizontal asymptote is the quotient of the main coefficients:
+
+$$
+y=\frac{a}{1}=a
+$$
+
+To make it 3 is necessary $a=3$. The function is $f(x)=\dfrac{3x+1}{x-2}$.
+:::
+
+## Summary of the topic
+
+| Element | How it is obtained |
+|---|---|
+| Domain | Exclude zeroes from the denominator |
+| Vertical asymptote | Zero of the denominator that **not** overrides the numerator |
+| Hollow | Zero nullifying numerator and denominator at once |
+| Horizontal $y=0$ | Top degree lower than bottom |
+| Horizontal $y=a_n/b_m$ | Equal degrees |
+| Oblique | Top grade just one more, splits |
+| Sign of $f'$ | It is decided only by the numerator, because the denominator goes to the square |
+
+This section closes the topic and also the course analysis block. You have gone the full way: from the average variation rate to the derivative, from the derivative to the rules of calculation, and from the rules to the reading of an entire function from the sign of two derivatives.

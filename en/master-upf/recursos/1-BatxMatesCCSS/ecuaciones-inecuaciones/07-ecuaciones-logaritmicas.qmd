@@ -1,0 +1,330 @@
+---
+title: "Topic 3.7 Logarithmic equations"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Equations and Inequations"
+filename: 07-ecuaciones-logaritmicas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Review of the definition of logarithm and its properties, domain and condition of positive argument, resolution techniques by definition, by equality of arguments and by reduction to a single logarithm, mandatory check and discard of solutions, change of base and decimal and Neperian logarithms, with manipulable applets."
+categories: [equations, 1 Batx, CCSS Mathematics, logarithm, logarithmic equations, Change of base, Neperians]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The unknown within a logarithm
+
+You have already seen three ways to complicate an equation: put the unknown in a denominator, put it under a root and raise the degree of the polynomial. There is one more: put it inside a **logarithm**. And with it reappears, for the third time, the same pattern of work: there is a **domain** what to Respect and One **verification** that you can't jump.
+
+::: {.callout-note}
+## Definition of logarithmic equation
+
+One **logarithmic equation** is an equation in which the unknown appears **in the argument of at least one logarithm**. For example:
+$$
+\log(x-3) = 2, \qquad \log_2(x^2-3x) = 2, \qquad \log x + \log(x-3) = 1 .
+$$
+It is not logarithmic $x\log 5 = 2$, where $\log 5$ is just a number that multiplies the unknown.
+:::
+
+## Review: what exactly is a logarithm
+
+::: {.callout-important}
+## Definition of logarithm
+
+Sean $a > 0$ with $a \neq 1$ and $N > 0$. The **logarithm on base $a$ of $N$** it is the exponent to which we must raise $a$ to obtain $N$:
+$$
+\log_a N = c \iff a^{c} = N .
+$$
+In other words, the logarithm ** is an exponent **. Everything you know about potencies translates, word for word, into properties of logarithms.
+:::
+
+Restrictions are not capricious:
+
+- **$a > 0$ and $a \neq 1$**: if the base were $1$, then $1^c = 1$ for everything $c$ and there would be no single exponent; if it was negative, the powers would jump out of sign and there would be no continuity.
+- **$N > 0$**: since $a^c$ is always positive, no exponent can produce a negative or null result. That's why **does not exist** the logarithm of a negative number or zero.
+
+**Example 1.**$\log_2 8 = 3$, because $2^3 = 8$. $\log_3 \dfrac{1}{9} = -2$, because $3^{-2} = \dfrac{1}{9}$. $\log_5 1 = 0$, because $5^0 = 1$. $\log_a a = 1$ for any valid basis.
+
+::: {.callout-note}
+## Two bases with their own name
+
+- **Decimal logarithm**: base $10$. It is written $\log N$ without indicating the base. It is the scale of magnitude  pH, decibels, Richter scale  because each unit means multiply by ten.
+- **Neperian logarithm** or **natural**: base $e \approx 2{,}718281828$. It is written $\ln N$. It is the one that appears in all processes of continuous growth and degrowth.
+
+In calculators there are only those two keys. For any other base the base change is used, which you will see below.
+:::
+
+## The properties, and why are those of the powers
+
+::: {.callout-important}
+## Properties of logarithms
+
+For $a>0$, $a\neq1$, $M>0$, $N>0$ and $p \in \mathbb{R}$:
+
+1. **The product **: $\log_a(M\cdot N) = \log_a M + \log_a N$.
+2. **From the ratio **: $\log_a \dfrac{M}{N} = \log_a M - \log_a N$.
+3. **The power of the power **: $\log_a (M^p) = p \cdot \log_a M$
+4. **From the root**: $\log_a \sqrt[n]{M} = \dfrac{1}{n}\log_a M$, which is the case $p = \dfrac{1}{n}$ from the previous one.
+5. **Immediate cases**: $\log_a 1 = 0$, $\log_a a = 1$, $\log_a a^{p} = p$ and $a^{\log_a N} = N$.
+:::
+
+The demonstration of the first property illustrates where they all come from: if $\log_a M = u$ and $\log_a N = v$, then $M = a^u$ and $N = a^v$, then $M\cdot N = a^{u}\cdot a^{v} = a^{u+v}$, and by definition $\log_a(MN) = u+v$. Multiplying numbers has become adding exponents. That was exactly why logarithms were invented in the 17th century: turning products into sums to simplify astronomical calculations.
+
+::: {.callout-caution}
+## The three most repeated false equalities
+
+$$
+\log_a(M+N) \neq \log_a M + \log_a N, \qquad
+\dfrac{\log_a M}{\log_a N} \neq \log_a \dfrac{M}{N}, \qquad
+(\log_a M)^p \neq p\log_a M .
+$$
+The logarithm transforms **products** in sums, not in sums. Check it with numbers: $\log(10+10) = \log 20 \approx 1{,}3$, while $\log 10 + \log 10 = 2$.
+:::
+
+**Example 2.** Develop $\log \dfrac{x^3\sqrt{y}}{z^2}$.
+$$
+\log \dfrac{x^3\sqrt{y}}{z^2} = \log x^3 + \log\sqrt{y} - \log z^2 = 3\log x + \dfrac{1}{2}\log y - 2\log z .
+$$
+
+**Example 3.** Reduces to a single logarithm $2\log x - \dfrac{1}{2}\log y + \log 3$.
+$$
+2\log x - \dfrac{1}{2}\log y + \log 3 = \log x^2 - \log\sqrt{y} + \log 3 = \log \dfrac{3x^2}{\sqrt{y}} .
+$$
+
+These two operations  developing and reducing  are, in both senses, the machinery of the whole section.
+
+## Change of base
+
+::: {.callout-note}
+## Base change formula
+
+For valid bases $a$ and $b$ and any $N>0$:
+$$
+\log_a N = \dfrac{\log_b N}{\log_b a}.
+$$
+In practice it is used with base $10$ or with base $e$:
+$$
+\log_a N = \dfrac{\log N}{\log a} = \dfrac{\ln N}{\ln a}.
+$$
+:::
+
+The justification is direct: if $c = \log_a N$, then $a^c = N$; taking logarithms on the basis $b$ in both members, $c\log_b a = \log_b N$, and solving for $c$ leaves the formula.
+
+**Example 4.** Calculate $\log_7 300$ with the calculator.
+$$
+\log_7 300 = \dfrac{\log 300}{\log 7} \approx \dfrac{2{,}4771}{0{,}8451} \approx 2{,}931 .
+$$
+Check approximate: $7^3 = 343$, something greater than $300$, so the result should be a little below $3$. Fits.
+
+### Applet · Logarithm properties checker {.unnumbered}
+
+Set the base and values of $x$, $y$, and $p$, and numerically compare the two members of each property. The applet also shows the wrong attempts  the logarithm of a sum, for example  to make you see with numbers why they fail, and applies the base change to the decimal base and the neperian.
+
+::: {#panel-logPropiedades .applet-panel data-applet-eq="logPropiedades"}
+:::
+
+Try putting $x=y$ and see how the product property becomes that of potency with $p=2$. Then look at the row of the “false property” of the sum: the difference between the two members is not a small rounding error, it’s an abyss.
+
+## The domain: the arguments must be positive
+
+::: {.callout-important}
+## Condition of existence
+
+In a logarithmic equation,** all arguments of all logarithms must be strictly positive**. The validity domain is the intersection of all these conditions:
+$$
+D = \{\, x \in \mathbb{R} \;:\; \text{argument}_1(x) > 0,\ \text{argument}_2(x) > 0,\ \ldots \,\}.
+$$
+Any candidate who leaves any negative or null argument **discard**, even if it satisfies the transformed equation.
+:::
+
+**Example 5.** Domain of $\log x + \log(x-3) = 1$. It is necessary $x>0$ and $x-3>0$, i.e. $x>3$. So, $D = (3, +\infty)$. Any candidate less than or equal to $3$ is condemned in advance.
+
+::: {.callout-warning}
+## Reduce logarithms can expand the domain
+
+When you type $\log x + \log(x-3) = \log\big(x(x-3)\big)$ you are changing the domain without realizing it: the first member demands $x>3$, but the product $x(x-3)$ is also positive when $x<0$. It is this extension that produces false solutions, just as it does when squared in radical equations. Therefore, the domain must be calculated ** on the original equation **, before touching anything.
+:::
+
+## Technique 1: Apply the definition
+
+When the equation is in the form $\log_a A(x) = c$ with $c$ a number, just go back to the definition.
+
+::: {.callout-note}
+## From Logarithm to Power
+
+$$
+\log_a A(x) = c \iff A(x) = a^{c} \quad \text{(with } A(x) > 0\text{)} .
+$$
+:::
+
+**Example 6.** Solve $\log(x-3) = 2$.
+
+Domain: $x>3$. By definition, and with implicit basis $10$:
+$$
+x - 3 = 10^2 = 100 \;\Longrightarrow\; x = 103 .
+$$
+As $103 > 3$, it is valid. $S = \{103\}$.
+
+**Example 7.** Solve $\log_2(x^2-3x) = 2$.
+
+Domain: $x^2-3x>0$, i.e $x(x-3)>0$, which is fulfilled for $x<0$ or $x>3$; so $D = (-\infty,0)\cup(3,+\infty)$. Applying the definition:
+$$
+x^2 - 3x = 2^2 = 4 \;\Longrightarrow\; x^2-3x-4=0 \;\Longrightarrow\; x = 4 \ \text{or} \ x = -1 .
+$$
+The two candidates belong to the domain: $4>3$ and $-1<0$. Check: for $x=4$, the argument is $16-12=4$ and $\log_2 4 = 2$; for $x=-1$, the argument is $1+3=4$ and $\log_2 4 = 2$. **Both are valid**:
+$$
+S = \{-1,\, 4\}.
+$$
+
+::: {.callout-tip}
+## A negative candidate is not ruled out for being negative
+
+Example 7 disassembles the most widespread error of the section: what has to be positive is the ** argument**, not the unknown. Here $x=-1$ gives an argument equal to $4$, perfectly legitimate. Automatically discarding negative values misses authentic solutions.
+:::
+
+## Technique 2: Match arguments
+
+::: {.callout-note}
+## Injectivity of the logarithm
+
+If the two members are logarithms ** of the same base**:
+$$
+\log_a A(x) = \log_a B(x) \iff A(x) = B(x), \quad \text{whenever } A(x)>0 \ \text{and}\ B(x)>0 .
+$$
+The reason is that the logarithm function is strictly monotonous: it never takes twice the same value.
+:::
+
+**Example 8.** Solve $\log(2x+1) = \log(x+5)$.
+
+The domain is: $2x+1>0$ and $x+5>0$, then $x > -\dfrac{1}{2}$. Argument matching: $2x+1 = x+5$, from where $x=4$, which is in the domain. $S = \{4\}$.
+
+**Example 9.** Solve $\log(x^2-1) = \log(3x-3)$.
+
+Domain: $x^2-1>0$ gives $x<-1$ or $x>1$; $3x-3>0$ gives $x>1$. Intersection: $D = (1,+\infty)$. Matching:
+$$
+x^2-1 = 3x-3 \;\Longrightarrow\; x^2-3x+2=0 \;\Longrightarrow\; x=1 \ \text{or} \ x=2 .
+$$
+The candidate $x=1$ **no** is in the domain (cancels both arguments), so it is discarded. $S=\{2\}$.
+
+## Technique 3: reduce to a single logarithm
+
+It is the main technique, and consists of using the properties until leaving the equation in one of the two previous ways.
+
+::: {.callout-important}
+## General procedure
+
+1. **Calculates the domain** over the original equation.
+2. **Group** all the logarithms in one member and the numbers in the other.
+3. Use the properties to reduce each member to **a single logarithm** of the same base. Remember that a number $c$ can be written as $\log_a a^{c}$.
+4. Apply the definition or match arguments.
+5. Solve the resulting algebraic equation.
+6. **Check** all candidates in the original equation and discard those that fall outside the domain.
+:::
+
+**Example 10.** Solve $\log x + \log(x-3) = 1$.
+
+**Dominion ** $x>0$ and $x-3>0$, then $D = (3,+\infty)$.
+
+**I'm shrinking.** By the ownership of the product, and writing $1 = \log 10$:
+$$
+\log\big(x(x-3)\big) = \log 10 .
+$$
+
+**Same arguments.**
+$$
+x^2 - 3x = 10 \;\Longrightarrow\; x^2-3x-10 = 0 \;\Longrightarrow\; x = 5 \ \text{or} \ x = -2 .
+$$
+
+**I check.**$x=5$ is in $D$: $\log 5 + \log 2 = \log 10 = 1$. Valid.$x=-2$**** is not in $D$: would $\log(-2)$, which does not exist.
+$$
+S = \{5\}.
+$$
+
+And look at the contrast with example 7: there the negative candidate was valid and here not. The difference is not in the candidate’s sign, but in whether the argument is positive. That's why the check has to be done **always**.
+
+**Example 11.** Solve $\log(x+6) - \log(x-2) = \log 5$.
+
+The domain is: $x>-6$ and $x>2$, then $D = (2,+\infty)$. Reducing the first member with the property of the quotient:
+$$
+\log\dfrac{x+6}{x-2} = \log 5 \;\Longrightarrow\; \dfrac{x+6}{x-2} = 5 .
+$$
+Cross product: $x+6 = 5x-10$, from which $4x=16$ and $x=4 \in D$. Check: $\log 10 - \log 2 = \log 5$. Right. $S=\{4\}$.
+
+**Example 12.** Solve $2\log x = \log(3x-2)$.
+
+The domain is: $x>0$ and $3x-2>0$, then $x>\dfrac{2}{3}$. With the power property:
+$$
+\log x^2 = \log(3x-2) \;\Longrightarrow\; x^2 = 3x-2 \;\Longrightarrow\; x^2-3x+2=0,
+$$
+with roots $x=1$ and $x=2$. The two are greater than $\dfrac{2}{3}$, so $S=\{1,\,2\}$.
+
+**Example 13 (with squared logarithm).** Solve $(\log x)^2 - 3\log x + 2 = 0$.
+
+Here what is squared is the logarithm, not the argument. With the change $t = \log x$:
+$$
+t^2 - 3t + 2 = 0 \;\Longrightarrow\; t = 1 \ \text{or} \ t = 2 .
+$$
+Undoing the change: $\log x = 1$ da $x=10$, and $\log x = 2$ da $x=100$. Both positive. $S = \{10,\,100\}$.
+
+::: {.callout-caution}
+## $(\log x)^2$ $\log(x^2)$ are not the same
+
+$\log(x^2) = 2\log x$, but $(\log x)^2$ is the square of the number that comes out of the logarithm, and is not simplified in any way. Confusing them turns Example 13 into a different equation.
+:::
+
+### Applet · Logarithmic equation with domain and discards {.unnumbered}
+
+Choose the type of equation  by definition, $\log_b A(x) = c$, or by equality of arguments, $\log_b A(x) = \log_b B(x)$  write the data and follow the whole process: condition of existence, transformation, algebraic equation, candidates and verdict of each with the value of the argument in sight.
+
+::: {#panel-logResolutor .applet-panel data-applet-eq="logResolutor"}
+:::
+
+Compare scenarios $\log_2(x^2-3x)=2$ and $\log x + \log(x-3)=1$: in the first the negative candidate survives and in the second no. The argument column explains the reason in each case, without having to rely on any memorized rule.
+
+## A historical note
+
+Logarithms were not born to solve equations, but to **saving Accounts**. **John Napier** published his tables in 1614 with the aim of converting the multiplications and enormous divisions of astronomy into additions and subtractions; the number $e$ and the adjective “Neperian” come from his Latinized name. **Henry Briggs** proposed shortly thereafter to move to the base $10$, much more comfortable for the decimal system, and calculated tables that were used for three and a half centuries. The rule of calculation, tool of engineers until the seventies of the twentieth century, is the physical materialization of property $\log(MN) = \log M + \log N$: adding lengths on a logarithmic scale is equivalent to multiplying numbers.
+
+## Practice with trainers
+
+::: {.callout-tip}
+## Training tool
+
+To practice calculus with decimal and Neperian logarithms, properties, basis change, and solving logarithmic equations with automatic correction and graded tracks, use the [Logarithm and Neperian Trainer](../../entrenador_logaritmos_neperianos.html).
+:::
+
+## Frequent errors
+
+1. **Write $\log(M+N) = \log M + \log N$** The logarithm converts products into sums, not sums into sums. This is the most common and expensive mistake.
+2. **Confusing $\dfrac{\log M}{\log N}$ with $\log\dfrac{M}{N}$.** The logarithm quotient appears in the **base shift**; the logarithm of the quotient is a **subtract**.
+3. **Do not calculate the domain before reducing.** By grouping logarithms the domain is extended; if you have not fixed it before, you will no longer be able to recover it.
+4. **Discard negative candidates automatically.** What must be positive is the argument, not the unknown: in $\log_2(x^2-3x)=2$, value $x=-1$ is a legitimate solution.
+5. **Accept unchecked candidates.** The step of reducing to a single logarithm introduces strange solutions just as easily as square them into radicals.
+6. **Mix different bases.** Matching arguments requires that the two bases match; if not, the base change must be applied first.
+7. **Forgetting that a number can be written as a logarithm.** To reduce $\log x = 1$ it is convenient to see $1$ as $\log 10$; without that step the equality of arguments cannot be applied.
+8. **Confusing $(\log x)^2$ with $\log(x^2)$.** Only the second simplifies to $2\log x$.
+9. **Believe that it exists $\log 0$.** It does not exist: no exponent makes a positive base power worth zero. When the argument tends to zero, the logarithm goes to $-\infty$.
+10. **Using the wrong key in the calculator.**`log` is base $10$ and `ln` is base $e$; for any other base you have to apply the base change formula.
+
+## What you should know how to do
+
+- I can enunciate the definition of logarithm and move from the logarithmic form to the exponential and vice versa.
+- I can justify why the basis should be positive and distinct from $1$ and why the argument should be positive.
+- I can apply the properties of the product, the quotient, the potency and the root in both directions: developing and reducing.
+- I know how to recognize and reject the most common false equalities, checking them with numerical values.
+- I can use the base change formula to calculate logarithms of any base with the calculator.
+- I can distinguish the decimal logarithm from the Neperian and know when each is used.
+- I know how to calculate the domain of a logarithmic equation by imposing that all arguments are positive.
+- I can solve equations of the type $\log_a A(x) = c$ by applying the definition.
+- I can solve equations of the type $\log_a A(x) = \log_a B(x)$ by equating arguments and justifying why it is licit.
+- I know how to reduce an equation with several logarithms to one, writing the numbers as logarithms when appropriate.
+- I can solve equations with the logarithm squared by changing variables.
+- I know how to check all candidates in the original equation and justify discarding each invalid solution for the value of your argument.

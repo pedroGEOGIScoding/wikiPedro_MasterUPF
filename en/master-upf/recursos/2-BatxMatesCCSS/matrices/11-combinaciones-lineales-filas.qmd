@@ -1,0 +1,514 @@
+---
+title: "Topic 1.11 Linear Row Combinations in an Matrix"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 11 of 17)"
+filename: 11-combinaciones-lineales-filas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What is a linear combination of rows in an matrix, linearly dependent and independent row definition, quick detection criteria (zero row, proportional rows, staggered rows), general method to find out if one row depends on the others by raising and checking the coefficient system, symmetric character of the dependency, the version for columns, and why this whole idea is exactly what gives rise to the concept of rank, with solved examples, typical errors and applets."
+categories: [matrices, Linear Combination, Linear dependence, Linear Independence, rows, Rank, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## How much information is actually in a table
+
+Look at this matrix and ask yourself how much information it contains:
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}
+$$
+
+At first glance there are nine numbers. But if you look for a moment you will see that the second row is twice the first and that the third is triple. That is, if you are given the first row, the other two ** do not bring anything new**; you could reconstruct them from memory. The table occupies nine squares, but contains only the information in a row.
+
+This phenomenon has a technical name and a precise measure. The name is **linear dependence**; the measure is the **range**, which we will see in the next section. And both are based on a single idea, that of **linear combination of rows**, which is what is studied here.
+
+It is not a decorative concept. When in the next topic you have a system of three equations with three unknowns and one of the equations is, without being noticed, the sum of the other two, that system will have infinite solutions and not just one. Detecting repeated information between rows is what decides the number of solutions in a system, and therefore is the gateway to everything that comes next.
+
+::: {.callout-tip}
+## An idea that is not just mathematics
+
+The question “how much new information does each row in this table provide?” appears in many out-of-class places. In a survey with twenty questions, if two of them measure the same, a surplus. In an economic model with several indicators, if one is a combination of the others, it does not add predictability. In image and data compression, the technique is precisely to detect and eliminate redundant information.
+
+All these problems are formulated in the same way: data is placed in an matrix and you wonder how many rows are really independent. That number is the range, and learning to recognize linear combinations is learning to calculate it.
+:::
+
+## Linear combination of rows
+
+Let's start by setting the notation. If $A$ is a matrix of $m$ rows, we will call $F_1$, $F_2$, ..., $F_m$ their rows, understood as lists of numbers. Rows can be added together and multiplied by numbers, just like row matrices are:
+
+$$
+F_1 = \begin{pmatrix} 1 & 2 & 3 \end{pmatrix},
+\quad
+F_2 = \begin{pmatrix} 0 & -1 & 4 \end{pmatrix}
+\;\Rightarrow\;
+2F_1 + 3F_2 = \begin{pmatrix} 2 & 1 & 18 \end{pmatrix}
+$$
+
+::: {.callout-note}
+## Definition: linear combination of rows
+
+Given the rows $F_{j_1}, F_{j_2}, \dots, F_{j_m}$ of a matrix, it is called **linear Combination** from them to any row of the form
+
+$$
+k_1F_{j_1} + k_2F_{j_2} + \cdots + k_mF_{j_m}
+$$
+
+where $k_1, k_2, \dots, k_m$ these are real numbers, called **coefficients** of the combination.
+
+A non-zero row $F_i$ ** depends linearly ** on the rows $F_{j_1}, \dots, F_{j_m}$ if it can be written as a linear combination of them, that is, if there are real numbers $k_1, \dots, k_m$ such that
+
+$$
+F_i = k_1F_{j_1} + k_2F_{j_2} + \cdots + k_mF_{j_m}
+$$
+
+A row is **linearly independent** when **no** depends linearly on the other rows of the matrix: there is no choice of coefficients to reproduce it.
+:::
+
+It is convenient to read the definition calmly, because it contains two different things. “Being a linear combination” is a ** construction**: you take rows, multiply them by numbers and add them. “Depending linearly” is a ** property**: a particular row turns out to be the result of that construction made with the others.
+
+::: {.callout-note}
+## The same definition applies to columns
+
+Everything that is said in this section about rows is valid, word for word, for columns. A non-zero column $C_j$ depends linearly on the columns $C_{j_1}, \dots, C_{j_m}$ if
+
+$$
+C_j = k_1C_{j_1} + k_2C_{j_2} + \cdots + k_mC_{j_m}
+$$
+
+and is linearly independent when not dependent on others. In order not to repeat everything twice, it is customary to use the word **line** when the reasoning serves both a row and a column.
+
+In practice we will almost always work with rows, because the Gauss method operates in rows and because, as you will see, the end result is the same.
+:::
+
+## Cases that are recognized with the naked eye
+
+Before setting up any system, it is advisable to have the eye trained. There are situations where dependency is obvious and nothing needs to be calculated.
+
+::: {.callout-note}
+## Four Signs of Immediate Dependence
+
+1. **A row of zeroes.** The null row is always a linear combination of the others: it is enough to take all the coefficients equal to zero. A null row never provides information.
+2. **Two equal rows.** If $F_2 = F_1$, then $F_2 = 1\cdot F_1$: dependency with coefficient $1$.
+3. **Two proportional rows.** If the elements of one row are all the same multiple of those of another, $F_i = kF_j$, there is dependency. This is the most common case in exercises.
+4. **A row that is the addition or subtraction of two others.**$F_3 = F_1 + F_2$ or $F_3 = F_1 - F_2$ are linear combinations with coefficients $1$ and $\pm 1$.
+
+If you don’t see any of these four things, it doesn’t mean that the rows are independent: it means that you have to investigate with the general method.
+:::
+
+### Example solved 1: visible dependencies
+
+Analyze the dependency of the rows of
+
+$$
+A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \\ 5 & 6 \\ -2 & -4 \end{pmatrix}
+$$
+
+**The fourth row.** It is clear that $F_4 = -2F_1$, because $-2\cdot 1 = -2$ and $-2\cdot 2 = -4$. Then $F_4$ depends linearly on $F_1$.
+
+**The third row.** It’s not a multiple of any other, but you can try two. It turns out that
+
+$$
+2F_2 - F_1 = \begin{pmatrix} 6-1 & 8-2 \end{pmatrix} = \begin{pmatrix} 5 & 6 \end{pmatrix} = F_3
+$$
+
+then $F_3 = 2F_2 - F_1$ and also depends.
+
+**The first two rows.** Are they independent of each other? For which $F_1$ depends on $F_2$ there should be a number $\alpha$ with
+
+$$
+\begin{pmatrix} 1 & 2 \end{pmatrix} = \alpha\begin{pmatrix} 3 & 4 \end{pmatrix} = \begin{pmatrix} 3\alpha & 4\alpha \end{pmatrix}
+$$
+
+The first coordinate would come out $\alpha = \tfrac13$ and the second $\alpha = \tfrac12$. As $\tfrac13 \neq \tfrac12$, ** there is no such $\alpha$**: the first two rows are linearly independent.
+
+**Conclusion.** In this matrix there are ** two ** linearly independent rows, for example $F_1$ and $F_2$, and two others that depend on them.
+
+::: {.callout-important}
+## Dependence is a mutual relationship, not a hierarchy
+
+It is tempting to say “$F_4$ depends on $F_1$” as if $F_1$ were the important row and $F_4$ the subordinate row. But from $F_4 = -2F_1$ it follows likewise $F_1 = -\tfrac12 F_4$. Dependence is a relationship **between** the rows, not a property of one of them.
+
+The same goes for longer relationships. From $F_3 = 2F_2 - F_1$ it is obtained, clearing:
+
+$$
+F_1 = 2F_2 - F_3,
+\qquad
+F_2 = \tfrac12\left(F_1 + F_3\right)
+$$
+
+All three ways say exactly the same thing. Therefore, when you are asked in an exercise “which rows are independent”, the correct answer begins with “there are two independent rows, **for example** $F_1$ and $F_2$»: the choice is not unique, but the **number** yes, it is. That invariant number is what will be called a range.
+:::
+
+### Resolved Example 2: It all depends on a single row
+
+Let's go back to the principle matrix:
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}
+$$
+
+Here $F_2 = 2F_1$ and $F_3 = 3F_1$. You can also write $F_3 = F_1 + F_2$, which is another valid linear combination of the same rows. Whichever you choose, the conclusion is the same: there are **a Single** linearly independent, and the other two depend on it.
+
+Compare this result to the initial feeling of “nine numbers, a lot of information.” The matrix only contains, in reality, the information of three numbers.
+
+### Resolved Example 3: Stepped rows are always independent
+
+Analyze the rows of
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}
+$$
+
+This reasoning is important because it justifies Gauss’s entire method of the following paragraph. It's made from the bottom up.
+
+**$F_3$ it is independent**, because it is not null y there are no rows below.
+
+**$F_2$ it is independent of $F_3$.** The element $a_{22} = 4$ is non-zero, but the corresponding element of $F_3$ is $a_{32} = 0$. No amount of $F_3$ can generate that $4$: as much as you multiply $F_3$ by a number, in that position you will still have a zero.
+
+**$F_1$ it is independent of $F_2$ and $F_3$.** The element $a_{11} = 1$ it is not null, while $a_{21} = 0$ and $a_{31} = 0$. Any combination $k_1F_2 + k_2F_3$ has a zero in the first position, so it will never be able to give $1$.
+
+**Conclusion.** The three rows are linearly independent.
+
+::: {.callout-important}
+## Why this is so useful
+
+In a matrix **stepped** —that is, with zeros below the diagonal and where each row starts with more zeros than the previous one   all non-zero rows are automatically independent, because of the argument you just read: each row has a first non-zero element in a position where all the ones below have zeroes, and that element cannot be manufactured by combining the others.
+
+Hence the strategy of section 1.13: instead of investigating dependencies by hand, the matrix is transformed into a staggered one by operations that do not alter the dependency, and then it is enough ** to count the rows that have not been annulled**. The entire Gaussian method applied to the range is supported by the previous demonstration.
+:::
+
+## The general method: pose and check
+
+When no dependency is visible, you have to work. The procedure consists of **assuming** that one row depends on the others, writing the equality with unknown coefficients, obtaining them with a few columns and  this is the essential thing   **checking them in all the others**.
+
+::: {.callout-note}
+## Procedure
+
+To find out if $F_1$ depends on $F_2$ and $F_3$:
+
+**Step 1.** Consider $F_1 = k_1F_2 + k_2F_3$ and match element to element. Each column produces an equation.
+
+**Step 2.** Take as many equations as unknowns (here, two columns) and solve the system to find $k_1$ and $k_2$.
+
+**Step 3. Check** the values obtained in ** all** the remaining equations.
+
+- If all are met, the dependency is true and the relationship is written.
+- If it fails **a Single**, the Dependency **does not exist** and the rows are independent.
+:::
+
+### Solved Example 4: A dependency that is not seen
+
+Determine the number of linearly independent rows of
+
+$$
+A = \begin{pmatrix} 2 & 0 & 3 & -4 \\ 3 & -5 & 2 & 3 \\ 8 & -10 & 7 & 2 \end{pmatrix}
+$$
+
+**Discard the easy.** No row is null y, none is multiple of another: the quotients between corresponding elements are not constant. You have to go to the general method.
+
+**Step 1. Stand up.** We assume $F_1 = k_1F_2 + k_2F_3$ and compare column by column:
+
+$$
+\begin{array}{ll}
+\text{column 1:} & 2 = 3k_1 + 8k_2 \\
+\text{column 2:} & 0 = -5k_1 - 10k_2 \\
+\text{column 3:} & 3 = 2k_1 + 7k_2 \\
+\text{column 4:} & -4 = 3k_1 + 2k_2
+\end{array}
+$$
+
+**Step 2. Resolve with the first two.** From the second equation, $-5k_1 = 10k_2$, i.e. $k_1 = -2k_2$. Substituting in the first:
+
+$$
+2 = 3(-2k_2) + 8k_2 = -6k_2 + 8k_2 = 2k_2 \;\Rightarrow\; k_2 = 1
+$$
+
+and therefore $k_1 = -2$.
+
+**Step 3. Check on the remaining columns.**
+
+$$
+\text{column 3:}\quad 2\cdot(-2) + 7\cdot 1 = -4 + 7 = 3 \;\checkmark
+$$
+
+$$
+\text{column 4:}\quad 3\cdot(-2) + 2\cdot 1 = -6 + 2 = -4 \;\checkmark
+$$
+
+The two checks fit, then the dependency is real:
+
+$$
+F_1 = -2F_2 + F_3
+$$
+
+**Conclusion.** $F_2$ and $F_3$ they are independent of each other (not proportional) $F_1$ it depends on them. There is **two** linearly independent lines.
+
+### Example Resolved 5: When the Check Fails
+
+Consider whether $F_3$ depends on $F_1$ and $F_2$ in
+
+$$
+B = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 1 & 1 & 1 & 1 \\ 2 & 3 & 4 & 6 \end{pmatrix}
+$$
+
+**We have set forth ** $F_3 = k_1F_1 + k_2F_2$:
+
+$$
+\begin{array}{ll}
+\text{column 1:} & 2 = k_1 + k_2 \\
+\text{column 2:} & 3 = 2k_1 + k_2 \\
+\text{column 3:} & 4 = 3k_1 + k_2 \\
+\text{column 4:} & 6 = 4k_1 + k_2
+\end{array}
+$$
+
+**Resolve with the first two.** Subtracting the first from the second: $1 = k_1$. Then $k_2 = 2 - 1 = 1$.
+
+**We check.** In column 3: $3\cdot 1 + 1\cdot 1 = 4$, correct. Everything is fine... until the last one:
+
+$$
+\text{column 4:}\quad 4\cdot 1 + 1\cdot 1 = 5 \neq 6 \;\times
+$$
+
+**Fail.** Therefore ** there are** no coefficients that work in all columns at once, and $F_3$ ** not ** is a linear combination of $F_1$ and $F_2$. The three rows are linearly independent.
+
+::: {.callout-caution}
+## The Step That Cannot Be Jumped
+
+Look at what happened in example 5: the coefficients $k_1 = 1$ and $k_2 = 1$ worked on **three** of the four columns. If you had stopped to see the first three square, you would have claimed a false dependence and the entire exercise would be wrong.
+
+The rule is clear: the coefficients are **get** with some equations, but **check out all the others**, without exception. It is enough for one to fail so that there is no dependence.
+
+This is the classic error of the paragraph, and also the reason why Gauss’s method, which is studied later, is preferable: it does not require guessing coefficients or checking anything, because staggering does the work alone.
+:::
+
+### Applet · Linear row combinations {.unnumbered}
+
+Choose the coefficients with which you want to combine the first two rows and see how the resulting row is constructed element by element; then use the reverse mode, in which you are given a third row and the applet finds out if it is a linear combination of the previous ones and with what exact coefficients.
+
+::: {#panel-combFilas .applet-panel data-applet-mtx="combFilas"}
+:::
+
+## The version with zero-matched combination
+
+There is another way of stating independence, equivalent to the previous one and more symmetrical, which should be known because it is the one used in later courses.
+
+::: {.callout-important}
+## Equivalent formulation
+
+The rows $F_1, F_2, \dots, F_m$ are ** linearly independent** if the only way to get
+
+$$
+k_1F_1 + k_2F_2 + \cdots + k_mF_m = 0
+$$
+
+is taking $k_1 = k_2 = \cdots = k_m = 0$. If there is any choice of coefficients ** not all nulls ** that overrides the combination, the rows are ** dependent **.
+
+**Why is it equivalent?** Suppose there is a null combination with some non-zero coefficient, for example $k_1\neq 0$. It can then be cleared:
+
+$$
+F_1 = -\frac{k_2}{k_1}F_2 - \cdots - \frac{k_m}{k_1}F_m
+$$
+
+and $F_1$ turns out to be a linear combination of the others. Conversely, if $F_1 = c_2F_2 + \cdots + c_mF_m$, passing everything to a member is obtained $1\cdot F_1 - c_2F_2 - \cdots - c_mF_m = 0$, a null combination with a coefficient equal to $1$, which is certainly not zero.
+
+This version has an advantage: ** it does not privilege any row**. Instead of asking, “Does this row depend on the others?” he asks, “Is there a relationship between all of them?” which is the honest formulation of the problem.
+:::
+
+### Example solved 6: write the relationship in null form
+
+In example 4 we get $F_1 = -2F_2 + F_3$. Passing everything to the first member:
+
+$$
+F_1 + 2F_2 - F_3 = 0
+$$
+
+Here the coefficients are $1$, $2$ and $-1$: not all null, then the three rows are dependent. Equality can be verified directly:
+
+$$
+\begin{pmatrix} 2 & 0 & 3 & -4 \end{pmatrix} + 2\begin{pmatrix} 3 & -5 & 2 & 3 \end{pmatrix} - \begin{pmatrix} 8 & -10 & 7 & 2 \end{pmatrix}
+$$
+
+$$
+= \begin{pmatrix} 2 + 6 - 8 & 0 - 10 + 10 & 3 + 4 - 7 & -4 + 6 - 2 \end{pmatrix} = \begin{pmatrix} 0 & 0 & 0 & 0 \end{pmatrix}
+$$
+
+Writing the relationship in this way is the cleanest way to present the result on an exam: a single equality that is verified at a glance.
+
+### Applet · Dependent and independent rows {.unnumbered}
+
+Enter a complete matrix and let the applet sort its rows: you’ll see which ones form an independent set, which ones can be written based on others, and with what exact coefficients, with the dependency relationship written in equal form so you can check it by hand.
+
+::: {#panel-dependencia .applet-panel data-applet-mtx="dependencia"}
+:::
+
+## Here comes the range
+
+::: {.callout-important}
+## The idea that links to the next section
+
+Let’s recap what we saw in the examples:
+
+- In $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}$ there is ** an independent ** row.
+- In $\begin{pmatrix} 2 & 0 & 3 & -4 \\ 3 & -5 & 2 & 3 \\ 8 & -10 & 7 & 2 \end{pmatrix}$ there are **two **.
+- In $\begin{pmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}$ there are **three **.
+
+In each case, the **specific choice** of the independent ranks admitted several answers, but his **number** it was always the same. That number is a feature of the matrix, not the way you look at it, and it deserves a proper name: it is the **rank**.
+
+It answers the question at the beginning: how much non-repeated information a number table contains.
+:::
+
+::: {.callout-caution}
+## Typical errors in this section
+
+- **Check only in some columns.** It has already been said, and it is repeated because it is the dominant error: the coefficients must be verified in **all**.
+- **Confusing “non-proportional” with “independent.”** That no row is a multiple of another is not enough when there are three or more rows: there can be dependence with two coefficients, as in example 4.
+- **Believe that the dependent row is always the last.** The dependence is mutual; any of the rows involved can be solved for based on the others.
+- **Forgetting that a null row is always dependent.** Although the rest of the matrix is perfectly independent, the row of zeros never counts.
+- **Mix rows and columns in the same relationship.** A linear combination of rows produces a row; it makes no sense to equate it to a column.
+- **Consider a dependency good without writing it down.** In a test you have to leave the specific relationship written, for example $F_1 = -2F_2 + F_3$, it is not enough to say “they are dependent”.
+:::
+
+::: {.callout-warning}
+## What to justify in the evidence
+
+In access tests, statements in this block usually have the form “study the linear dependence of rows” or “indicate how many independent rows it has.” In both cases it is expected:
+
+1. Explicitly rule out immediate cases (zero row, proportional rows).
+2. Put the combination with coefficients and show **how** you get them.
+3. Make the **verification** in the remaining columns, written.
+4. You will conclude with a clear phrase: “there are two independent rows, for example $F_2$ and $F_3$, and it is fulfilled $F_1 = -2F_2 + F_3$”.
+
+The first three points are reasoning; the fourth is the answer. Missing any of them costs score even if the final number is correct.
+:::
+
+## Summary of paragraph
+
+- A ** linear combination ** of rows is any expression $k_1F_{j_1} + \cdots + k_mF_{j_m}$ with real coefficients.
+- A row ** depends linearly** on others if it can be written as a linear combination of them; it is ** independent** if it cannot.
+- Everything said for rows is the same for **columns**; that is why we speak of “lines”.
+- **Immediate dependencies**: null row, equal rows, proportional rows, row that is the sum or difference of two others.
+- The non-null rows of an matrix **stepped** are always independent, because each has a non-zero element where the ones below have zeros.
+- **General method**: raise $F_i = k_1F_j + k_2F_l$, get the coefficients with some columns and ** check them in all others**. If a single check fails, there is no dependency.
+- Dependence is a relationship **mutual**: of $F_3 = 2F_2 - F_1$ it follows $F_1 = 2F_2 - F_3$.
+- Equivalent formulation: Rows are independent when the only linear combination of theirs that gives the null row is that of **all zero coefficients**.
+- The choice of independent rows is not unique, but **their number is**: that number is the **range**, which is defined in the following section.
+
+## Proposed exercises
+
+**1.** Write the row that results from the linear combination $3F_1 - 2F_2$, being $F_1 = \begin{pmatrix} 2 & -1 & 0 & 5 \end{pmatrix}$ and $F_2 = \begin{pmatrix} 1 & 3 & -2 & 4 \end{pmatrix}$.
+
+**2.** Indicates, by reasoning the answer, how many linearly independent rows these matrices have:
+
+$$
+A = \begin{pmatrix} 0 & 1 & 3 \\ 1 & 0 & -4 \\ 1 & 1 & -1 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 0 & 1 & 3 \\ 1 & 0 & -4 \\ -1 & 2 & 2 \end{pmatrix}
+$$
+
+**3.** The linear dependence of the rows of
+
+$$
+C = \begin{pmatrix} 1 & -1 & 2 \\ 2 & 1 & 3 \\ 4 & -1 & 7 \end{pmatrix}
+$$
+
+and, if there is, write the relationship in the form $k_1F_1 + k_2F_2 + k_3F_3 = 0$.
+
+**4.** Complete the missing elements so that the rows in the matrix are linearly dependent:
+
+$$
+\begin{pmatrix} 3 & -1 & b & 2 \\ -9 & a & 0 & c \end{pmatrix}
+$$
+
+**5.** It shows that if an matrix has a null row, its rows cannot all be linearly independent.
+
+**6.** They are $F_1 = \begin{pmatrix} 1 & 2 \end{pmatrix}$ and $F_2 = \begin{pmatrix} 3 & 4 \end{pmatrix}$. Check that ** any ** row $\begin{pmatrix} x & y \end{pmatrix}$ can be written as a linear combination of $F_1$ and $F_2$, and find the coefficients based on $x$ and $y$.
+
+**7.** Can a matrix of $5$ rows and $2$ columns have its five linearly independent rows? Reason the answer thinking about the previous exercise.
+
+**8.** Study the dependence of the ** columns** of the matrix $\begin{pmatrix} 1 & 2 & 3 \\ 1 & 2 & 4 \\ 1 & 2 & 5 \end{pmatrix}$ and compare it with that of their rows.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.**
+
+$$
+3F_1 - 2F_2 = \begin{pmatrix} 6 & -3 & 0 & 15 \end{pmatrix} - \begin{pmatrix} 2 & 6 & -4 & 8 \end{pmatrix} = \begin{pmatrix} 4 & -9 & 4 & 7 \end{pmatrix}
+$$
+
+**2.** In $A$, the third row is obtained by adding the first two: $F_3 = F_1 + F_2$, since $0+1 = 1$, $1+0=1$ and $3-4 = -1$. As $F_1$ and $F_2$ they are not proportional, they are independent of each other. There is **two** independent rows.
+
+In $B$, it is tested $F_3 = k_1F_1 + k_2F_2$. From the first column, $-1 = k_2$; from the second, $2 = k_1$. Check in the third: $2\cdot 3 + (-1)\cdot(-4) = 6 + 4 = 10 \neq 2$. **Fault**, there is no dependence and the **three** rows are independent.
+
+**3.** There are no proportional rows. We propose $F_3 = k_1F_1 + k_2F_2$:
+
+- column 1: $4 = k_1 + 2k_2$
+- column 2: $-1 = -k_1 + k_2$
+- column 3: $7 = 2k_1 + 3k_2$
+
+The first two are: $3 = 3k_2$, $k_2 = 1$ and $k_1 = 2$. Check in the third: $2\cdot 2 + 3\cdot 1 = 7$, correct. Therefore $F_3 = 2F_1 + F_2$, and in null form:
+
+$$
+2F_1 + F_2 - F_3 = 0
+$$
+
+There are two independent rows.
+
+**4.** With two rows, the dependency is equivalent to being proportional. As $-9 = -3\cdot 3$, the constant is $-3$ and must be fulfilled $F_2 = -3F_1$:
+
+$$
+a = -3\cdot(-1) = 3,
+\qquad
+0 = -3b \;\Rightarrow\; b = 0,
+\qquad
+c = -3\cdot 2 = -6
+$$
+
+**5.** Let $F_i$ be the null row. Taking the coefficient $1$ for it y $0$ for all others you get
+
+$$
+0\cdot F_1 + \cdots + 1\cdot F_i + \cdots + 0\cdot F_m = 0
+$$
+
+a linear combination that gives the null row ** without all coefficients being zero**. According to the equivalent formulation, rows are dependent. (Put another way: the null row is always a linear combination of the others, with all coefficients equal to zero.)
+
+**6.** It is necessary to solve $\begin{pmatrix} x & y \end{pmatrix} = k_1\begin{pmatrix} 1 & 2 \end{pmatrix} + k_2\begin{pmatrix} 3 & 4 \end{pmatrix}$, i.e. the system
+
+$$
+\left\{
+\begin{array}{l}
+k_1 + 3k_2 = x \\
+2k_1 + 4k_2 = y
+\end{array}
+\right.
+$$
+
+Subtracting twice from first to second: $-2k_2 = y - 2x$, then
+
+$$
+k_2 = \frac{2x - y}{2},
+\qquad
+k_1 = x - 3k_2 = \frac{3y - 4x}{2}
+$$
+
+There is always solution, so **any ** row of two elements is linear combination of $F_1$ and $F_2$.
+
+**7.** No. For the previous exercise, two independent rows of length $2$ already generate ** all** the rows of two elements. Any additional row will necessarily be a linear combination of them. With rows of $2$ elements there can be no more than $2$ independent, no matter how many rows the matrix has. This observation is the one that will give rise to the dimension $\operatorname{rg}(A)\le \min(m,n)$ of the following paragraph.
+
+**8.** **** Columns: $C_2 = 2C_1$, then depend; and $C_3$ is not a multiple of $C_1$, so $C_1$ and $C_3$ are independent. There is **two** independent columns.
+
+**Rows**: $F_2 - F_1 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$ and $F_3 - F_2 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$, from where $F_3 = 2F_2 - F_1$. As $F_1$ and $F_2$ they are not proportional, there is **two** independent rows.
+
+The two numbers coincide, and it is no coincidence: in the following section it is stated that the range by rows is always equal to the range by columns.
+:::

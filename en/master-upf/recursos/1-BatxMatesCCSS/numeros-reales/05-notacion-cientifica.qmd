@@ -1,0 +1,350 @@
+---
+title: "Topic 1.5 Scientific notation and its operations"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Real numbers"
+filename: 05-notacion-cientifica
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Scientific notation, mantissa and exponent, order of magnitude, comparison of very large and very small quantities, sum, subtraction, product, quotient, potencies and roots, use of the calculator and applications to economics, demography and the natural sciences."
+categories: [real numbers, 1 Batx, CCSS Mathematics, scientific notation, Order of magnitude]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Why You Need Another Way to Write Numbers
+
+When you work with real data on economics, demographics or science, there are numbers that do not fit comfortably in a line:
+
+- The Spanish public debt is around $1\,570\,000\,000\,000$ euros.
+- The population of the world exceeds $8\,100\,000\,000$.
+- The mass of an electron is $0{,}0000000000000000000000000000009109$ kilograms.
+- The diameter of an atom is about $0{,}0000000001$ meters.
+
+Writing down all those zeros is uncomfortable, it’s easy to get them wrong and, above all, ** you don’t see at a glance what the size of the number is**. Scientific notation solves all three problems at once: it compresses the writing, avoids counting errors and leaves the size of the number in sight as a power of ten.
+
+::: {.callout-important}
+## Key idea
+
+In scientific notation, the number is divided into two pieces with different papers: a few figures that say ** how is the number** and a power of ten that says ** how big** it is.
+:::
+
+## Definition: mantissa and exponent
+
+::: {.callout-note}
+## Scientific notation
+
+A real number $N$ other than zero is written in **scientific notation** if it has the form
+
+$$
+N = m \cdot 10^{n}, \qquad 1 \leq |m| < 10, \qquad n \in \mathbb{Z}.
+$$
+
+- The factor $m$ is called **mantissa**: it has a single non-zero figure in the whole part and the rest of significant figures as a decimal part.
+- The entire exponent $n$ it is called **order of magnitude** of the number.
+:::
+
+The condition $1 \leq |m| < 10$ this is what makes the book **single**: the same number cannot be written in two different ways in scientific notation. Therefore, although
+
+$$
+32{,}48 \cdot 10^{14} = 3{,}248 \cdot 10^{15} = 0{,}3248 \cdot 10^{16}
+$$
+
+there are three expressions of the same number, **only the middle one is in scientific notation **: it is the only one whose mantissa is between $1$ and $10$.
+
+::: {.callout-tip}
+## How to read the sign of the exponent
+
+- If $n > 0$, the number is **large**: $3{,}248 \cdot 10^{15}$ has $16$ integers.
+- If $n = 0$, the number is between $1$ and $10$: $7{,}25 \cdot 10^{0} = 7{,}25$.
+- If $n < 0$, the number is **small**: $8{,}561 \cdot 10^{-18}$ starts with seventeen zeros behind the comma.
+:::
+
+## From decimal writing to scientific notation
+
+The procedure is always the same:
+
+1. Find the **first non-zero figure** starting at the left.
+2. Place the comma just behind that figure: that’s the mantissa.
+3. Count how many places the comma has shifted from its original position. That number is the absolute value of the exponent.
+4. The exponent is **positive** if the original number was greater than or equal to $10$ (the comma moved to the left) and **negative** if it was less than $1$ (the comma moved to the right).
+
+**Example solved 1.** Write $384\,400\,000$ (the average distance from the Earth to the Moon, in meters) in scientific notation.
+
+The first non-zero number is $3$. By putting the comma behind it, the mantissa is $3{,}844$. The comma has jumped $8$ places to the left, and the number is large, so
+
+$$
+384\,400\,000 = 3{,}844 \cdot 10^{8}\ \text{m}.
+$$
+
+**Solved example 2.** Write $0{,}000000091$ in scientific notation.
+
+The first non-zero figure is $9$, which is in eighth place behind the comma. The mantissa is $9{,}1$ and the comma has shifted $8$ places to the right, so the exponent is negative:
+
+$$
+0{,}000000091 = 9{,}1 \cdot 10^{-8}.
+$$
+
+**Resolved example 3.** Write $-0{,}00045$ in scientific notation. The sign does not intervene in the counting, it only accompanies the mantissa:
+
+$$
+-0{,}00045 = -4{,}5 \cdot 10^{-4}.
+$$
+
+### The way back
+
+To go from scientific notation to decimal writing, the exact opposite is done: the comma is moved as many places as indicated by the exponent, to the ** right** if it is positive and to the ** left** if it is negative, completing with zeros what is needed.
+
+$$
+6{,}022 \cdot 10^{23} = 602\,200\,000\,000\,000\,000\,000\,000 ,
+\qquad
+2{,}8 \cdot 10^{-10} = 0{,}00000000028 .
+$$
+
+### Applet · From decimal writing to scientific notation {.unnumbered}
+
+::: {#panel-notacion .applet-panel data-applet-re="notacion"}
+:::
+
+## Order of magnitude and comparison of quantities
+
+The **order of magnitude** the power of a number is the power of ten of its scientific notation. It is the tool that allows you to compare things that, at first glance, are not comparable.
+
+::: {.callout-note}
+## Comparison of two numbers in scientific notation
+
+Dice $A = a \cdot 10^{p}$ and $B = b \cdot 10^{q}$ with positive mantissas:
+
+1. If $p > q$, then $A > B$: sends the exponent.
+2. If $p = q$, then the mantissas are compared.
+
+In addition, the quotient $\dfrac{A}{B} = \dfrac{a}{b} \cdot 10^{p-q}$ says directly ** how many times** is one quantity greater than the other.
+:::
+
+**Resolved example 4.** How many times greater is the world GDP, about $9{,}8 \cdot 10^{13}$ euros, than the GDP of Spain, about $1{,}46 \cdot 10^{12}$ euros?
+
+$$
+\frac{9{,}8 \cdot 10^{13}}{1{,}46 \cdot 10^{12}} = \frac{9{,}8}{1{,}46} \cdot 10^{13-12} \approx 6{,}71 \cdot 10^{1} = 67{,}1 .
+$$
+
+The world economy is about $67$ times that of Spain. Note that not a single zero has to be written.
+
+**Resolved example 5.** Compare the size of an atom, $1 \cdot 10^{-10}$ m, to the radius of the Earth, $6{,}37 \cdot 10^{6}$ m:
+
+$$
+\frac{6{,}37 \cdot 10^{6}}{1 \cdot 10^{-10}} = 6{,}37 \cdot 10^{6-(-10)} = 6{,}37 \cdot 10^{16} .
+$$
+
+There are sixteen orders of magnitude difference. No ordinary graph can represent both at the same time: you need one **logarithmic Scale**, where each step is equal to multiply by ten.
+
+::: {.callout-tip}
+## Critical thinking
+
+When a newspaper says “spending has soared by 500 million”, always ask yourself what the order of magnitude of the total budget is. Five hundred million on a budget of $10^{9}$ euros is half the expenditure; on a budget of $10^{12}$ euros is one thousandth part. The loose figure does not inform: it informs the comparison of orders.
+:::
+
+### Applet · Order of magnitude and comparison of quantities {.unnumbered}
+
+::: {#panel-ordenMagnitud .applet-panel data-applet-re="ordenMagnitud"}
+:::
+
+## Addition and Subtraction: Match exponents first
+
+The powers of ten can only be drawn common factor if they are **the same**. Therefore, before adding or subtracting, you have to rewrite the numbers with a common exponent, usually the largest.
+
+::: {.callout-note}
+## The rule of addition and subtraction
+
+1. A common power of ten is chosen, usually the largest of those that appear.
+2. All the sumandos are rewritten with that power, moving the comma of their mantissas.
+3. The power factor is common and the mantissas are added or subtracted.
+4. If the mantissa of the result is out of range $[1,10)$, the exponent is reset.
+:::
+
+**Resolved Example 6.** Calculate $5{,}83 \cdot 10^{9} + 6{,}932 \cdot 10^{12} - 7{,}5 \cdot 10^{10}$.
+
+It is taken $10^{9}$ as common power, because it is the smallest and avoids decimals:
+
+$$
+5{,}83 \cdot 10^{9} + 6\,932 \cdot 10^{9} - 75 \cdot 10^{9} = (5{,}83 + 6\,932 - 75) \cdot 10^{9} = 6\,862{,}83 \cdot 10^{9}.
+$$
+
+The mantissa $6\,862{,}83$ does not comply $1 \leq m < 10$, so it is adjusted by moving the comma three places:
+
+$$
+6\,862{,}83 \cdot 10^{9} = 6{,}86283 \cdot 10^{12}.
+$$
+
+::: {.callout-warning}
+## Frequent error
+
+$$
+5 \cdot 10^{9} + 3 \cdot 10^{12} \neq 8 \cdot 10^{21} \quad \text{nor} \quad 8 \cdot 10^{12}.
+$$
+
+The exponents **not add up** when adding, and neither can the mantissas be added if the exponents are different. First they are equal: $5 \cdot 10^{9} = 0{,}005 \cdot 10^{12}$, and then $0{,}005 \cdot 10^{12} + 3 \cdot 10^{12} = 3{,}005 \cdot 10^{12}$.
+:::
+
+## Product and quotient
+
+Here the properties of the powers do all the work, because $10^{p} \cdot 10^{q} = 10^{p+q}$ and $10^{p} : 10^{q} = 10^{p-q}$.
+
+::: {.callout-note}
+## Product and quotient rule
+
+$$
+(a \cdot 10^{p}) \cdot (b \cdot 10^{q}) = (a \cdot b) \cdot 10^{p+q},
+\qquad
+\frac{a \cdot 10^{p}}{b \cdot 10^{q}} = \frac{a}{b} \cdot 10^{p-q}.
+$$
+
+Then the mantissa is readjusted to the interval $[1,10)$ if necessary.
+:::
+
+**Example solved 7.** $(5{,}24 \cdot 10^{6}) \cdot (6{,}3 \cdot 10^{8})$.
+
+$$
+(5{,}24 \cdot 6{,}3) \cdot 10^{6+8} = 33{,}012 \cdot 10^{14} = 3{,}3012 \cdot 10^{15}.
+$$
+
+**Example solved 8.** $\dfrac{5{,}24 \cdot 10^{6}}{6{,}3 \cdot 10^{-8}}$.
+
+$$
+(5{,}24 : 6{,}3) \cdot 10^{6-(-8)} = 0{,}8317 \cdot 10^{14} = 8{,}317 \cdot 10^{13}.
+$$
+
+Observe the detail of the exponent: subtracting a negative exponent is equivalent to adding it.
+
+**Resolved Example 9 (social application).** The public debt of a country is $1{,}57 \cdot 10^{12}$ euros and its population is $4{,}85 \cdot 10^{7}$ inhabitants. Per capita debt is
+
+$$
+\frac{1{,}57 \cdot 10^{12}}{4{,}85 \cdot 10^{7}} = \frac{1{,}57}{4{,}85} \cdot 10^{5} \approx 0{,}3237 \cdot 10^{5} = 3{,}237 \cdot 10^{4} \approx 32\,370 \text{ euros per person.}
+$$
+
+### Applet · Operations in scientific notation {.unnumbered}
+
+::: {#panel-operaNotacion .applet-panel data-applet-re="operaNotacion"}
+:::
+
+## Powers and roots of numbers in scientific notation
+
+To raise to a power property is applied $(a \cdot 10^{p})^{k} = a^{k} \cdot 10^{p \cdot k}$: the mantissa is raised and **multiply** the exponent.
+
+**Example solved 10.** $(7{,}8 \cdot 10^{-7})^{3} = 7{,}8^{3} \cdot 10^{-21} = 474{,}552 \cdot 10^{-21} = 4{,}74552 \cdot 10^{-19}$.
+
+To extract a root it is necessary to first **accommodate the exponent** to be a multiple of the index, because
+
+$$
+\sqrt[k]{a \cdot 10^{p}} = \sqrt[k]{a} \cdot 10^{p/k}
+$$
+
+it is only comfortable when $p/k$ it is whole.
+
+**Resolved Example 11.** Calculate $\sqrt{4{,}9 \cdot 10^{7}}$. The exponent $7$ is odd, so the number is rewritten as $49 \cdot 10^{6}$:
+
+$$
+\sqrt{49 \cdot 10^{6}} = \sqrt{49} \cdot 10^{3} = 7 \cdot 10^{3}.
+$$
+
+**Solved example 12.** Calculate $(4{,}3 \cdot 10^{3} - 7{,}2 \cdot 10^{5})^{2}$. First the parentheses, matching exponents:
+
+$$
+4{,}3 \cdot 10^{3} - 720 \cdot 10^{3} = -715{,}7 \cdot 10^{3} = -7{,}157 \cdot 10^{5},
+$$
+
+and now the power: $(-7{,}157 \cdot 10^{5})^{2} = 51{,}22 \cdot 10^{10} = 5{,}122 \cdot 10^{11}$.
+
+## The Scientific Calculator
+
+In the calculator, scientific notation is entered with the key `EXP`, `EE` or `×10ˣ` depending on the model. That key ** already means** "by ten raised to", so:
+
+- To write $3{,}45 \cdot 10^{8}$ it is typed `3.45` `EXP` `8`.
+- To write $9{,}1 \cdot 10^{-8}$, type `9.1` `EXP` `(-)` `8`, using the sign change key, not the subtract key.
+
+::: {.callout-warning}
+## Frequent Error with Calculator
+
+Type `3.45` `×` `10` `EXP` `8` da $3{,}45 \cdot 10^{9}$, ten times more than you wanted: the key `EXP` already includes the $10$. Another typical failure is to forget parentheses in a quotient: for $\dfrac{7{,}35 \cdot 10^{4}}{5 \cdot 10^{-3}}$ you have to write the denominator in parentheses.
+:::
+
+When the screen displays `4.74552E-19` or `4.74552 -19`, it is saying $4{,}74552 \cdot 10^{-19}$. Many models allow you to set the mode `SCI` with a certain number of digits; it is a comfortable way to always work with the same precision.
+
+::: {.callout-tip}
+## Training tool
+
+To practice this section with automatic correction, graded clues, step-by-step resolution, exam mode y review of failures, use the [ Scientific Notation Calculator](../../calculadora_notacion_cientifica.html).
+:::
+
+## Applications to the social and natural sciences
+
+Scientific notation is the usual language of economic, demographic and scientific reporting. These orders of magnitude will serve as a reference:
+
+| Magnitude | Approximate value | Scientific notation |
+|---|---|---|
+| World population | 8.1 billion people | $8{,}1 \cdot 10^{9}$ |
+| Population of Spain | 48 500 000 inhabitants | $4{,}85 \cdot 10^{7}$ |
+| GDP of Spain | EUR 1.46 billion | $1{,}46 \cdot 10^{12}$ |
+| Global public debt | 87 billion euros | $8{,}7 \cdot 10^{13}$ |
+| Budget of a medium council | EUR 350 million | $3{,}5 \cdot 10^{8}$ |
+| Distance Earth-Sun | 149 600 000 000 m | $1{,}496 \cdot 10^{11}$ |
+| Light year | 9 460 000 000 000 m | $9{,}46 \cdot 10^{15}$ |
+| Number of Avogadro | 602 200 trillion particles | $6{,}022 \cdot 10^{23}$ |
+| Diameter of an atom | 0.0000000001 m | $1 \cdot 10^{-10}$ |
+| Mass of the electron | 0.000...9109 kg | $9{,}109 \cdot 10^{-31}$ |
+
+**Resolved example 13 (per capita income).** With a GDP of $1{,}46 \cdot 10^{12}$ euros and $4{,}85 \cdot 10^{7}$ inhabitants:
+
+$$
+\frac{1{,}46 \cdot 10^{12}}{4{,}85 \cdot 10^{7}} \approx 0{,}3010 \cdot 10^{5} = 3{,}010 \cdot 10^{4} \approx 30\,100 \text{ euros per inhabitant and year.}
+$$
+
+**Resolved example 14 (astronomical scale).** How long does it take light to reach the Earth from the Sun, if it travels $3 \cdot 10^{8}$ meters per second?
+
+$$
+t = \frac{1{,}496 \cdot 10^{11}}{3 \cdot 10^{8}} \approx 0{,}4987 \cdot 10^{3} = 4{,}987 \cdot 10^{2} \approx 499 \text{ seconds} \approx 8{,}3 \text{ minutes.}
+$$
+
+**Resolved Example 15 (microscopic world).** How many water molecules, $2{,}8 \cdot 10^{-10}$ m in diameter, fit in a row in one millimeter, i.e. in $10^{-3}$ m?
+
+$$
+\frac{10^{-3}}{2{,}8 \cdot 10^{-10}} = \frac{1}{2{,}8} \cdot 10^{-3+10} \approx 0{,}357 \cdot 10^{7} = 3{,}57 \cdot 10^{6},
+$$
+
+that is, about three and a half million molecules.
+
+::: {.callout-caution}
+## Curiously
+
+Scientific notation is behind the scales we use daily without realizing it: the magnitude scale of earthquakes, that of noise in decibels or that of pH advance from order to order. That an earthquake is “a point greater” than another does not mean a little more energy, but a few dozen times more. Confusing linear scale with orders-of-magnitude scale is one of the most common sources of data misinterpretation in the media.
+:::
+
+## Frequent errors
+
+1. Writing the mantissa outside the range $[1,10)$:$32{,}48 \cdot 10^{14}$ or $0{,}32 \cdot 10^{16}$ are not in scientific notation.
+2. Add the exponents by adding the numbers, or add the mantissas without having matched the exponents before.
+3. Miscount comma travel places: always count from the original position to behind the first significant figure.
+4. Put the positive exponent into a small number. If the number is less than $1$, the exponent ** must be negative **.
+5. Poorly subtract negative exponents: $10^{6} : 10^{-8} = 10^{6-(-8)} = 10^{14}$, not $10^{-2}$.
+6. When raising, add the exponent instead of multiplying it: $(10^{3})^{2} = 10^{6}$, not $10^{5}$.
+7. Type $10$ in addition to pressing `EXP` on the calculator, multiplying the result by ten.
+8. Drag the entire calculator screen as if it were accurate: if the data has three significant figures, the result cannot have nine.
+
+## What you should know how to do
+
+- Recognize whether or not a number is written in scientific notation and correct it if the mantissa falls out of range $[1,10)$.
+- Go from decimal writing to scientific notation and vice versa, in large and small numbers, with or without a sign.
+- Identify the mantissa, the exponent and the order of magnitude of a quantity.
+- Compare two quantities expressed in scientific notation and say how many times one is greater than the other.
+- Add and subtract in scientific notation by matching exponents previously.
+- Multiply and divide by applying the properties of the base ten powers.
+- Raise to a power and extract roots by accommodating the exponent to the index.
+- Enter and read numbers in scientific notation on the calculator, without doubling the factor ten.
+- Interpret real data from economics, demography and science in orders of magnitude.

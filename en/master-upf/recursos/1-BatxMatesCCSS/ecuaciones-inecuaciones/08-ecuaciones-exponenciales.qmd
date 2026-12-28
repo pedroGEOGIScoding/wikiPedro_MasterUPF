@@ -1,0 +1,372 @@
+---
+title: "Topic 3.8 Exponential Equations"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Equations and Inequations"
+filename: 08-ecuaciones-exponenciales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Equations with the unknown in the exponent, equality of powers of the same base, reduction on a common basis, change of variable that leads to a quadratic equation, use of logarithms when there is no exact power and applications to compound interest, population growth and radioactive decay with half-life, with manipulable applets."
+categories: [equations, 1 Batx, CCSS Mathematics, exponential equations, Powers, variable change, compound interest, half-life]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The unknown goes up to the exponent
+
+Compare these two equations:
+$$
+x^3 = 8, \qquad 3^{x} = 81 .
+$$
+They are very similar and radically different. In the first, the unknown is the **base** and the exponent is a datum: to solve for it, the inverse operation of raising the cube, the cubic root, is used. In the second, the unknown is the **exponent**, and the inverse operation of "elevating $3$ to something" is not any root: it is the **logarithm in base 3**.
+
+::: {.callout-note}
+## Definition of exponential equation
+
+One **exponential Equation** is an equation in which the unknown appears in **the Exponent** of some power. For example:
+$$
+3^{1-x^2} = \dfrac{1}{27}, \qquad 2^{x+3}+4^{x+1} = 320, \qquad 5^{x} = 12 .
+$$
+:::
+
+Unlike rationales, radicals and logarithmics, here ** there is no domain problem**: the expression $a^{x}$ with $a>0$ is defined for any real number. That simplifies things a lot. In return, another restriction appears that should not be lost sight of.
+
+::: {.callout-important}
+## A positive base power is always positive
+
+To $a>0$ is met $a^{x} > 0$ **for everything** $x \in \mathbb{R}$. It is never zero or a negative number. Accordingly:
+$$
+a^{x} = 0 \quad \text{and} \quad a^{x} = -5 \quad \text{they have no solution} .
+$$
+This observation, which seems like a no-brainer, will be decisive when you make a variable change.
+:::
+
+## Quick Review: Properties of Powers
+
+The whole section is based on five equalities that you already know. It should be kept fresh.
+
+::: {.callout-note}
+## Properties of Powers
+
+For $a>0$, $b>0$ and $m,n \in \mathbb{R}$:
+$$
+a^{m}\cdot a^{n} = a^{m+n}, \qquad \dfrac{a^{m}}{a^{n}} = a^{m-n}, \qquad (a^{m})^{n} = a^{m\,n},
+$$
+$$
+(a\cdot b)^{n} = a^{n}b^{n}, \qquad a^{-n} = \dfrac{1}{a^{n}}, \qquad a^{0} = 1, \qquad a^{m/n} = \sqrt[n]{a^{m}} .
+$$
+:::
+
+**Example 1.** Write $\dfrac{1}{27}$, $\sqrt{8}$ and $0{,}25$ as powers of a simple base.
+$$
+\dfrac{1}{27} = \dfrac{1}{3^3} = 3^{-3}, \qquad \sqrt{8} = \sqrt{2^3} = 2^{3/2}, \qquad 0{,}25 = \dfrac{1}{4} = 2^{-2}.
+$$
+This ability  recognizing one number as the power of another  is half the work in most of these equations.
+
+## Method 1: Equal Powers of the Same Base
+
+::: {.callout-important}
+## Injectivity of the exponential function
+
+If $a>0$ and $a\neq 1$:
+$$
+a^{\,A(x)} = a^{\,B(x)} \iff A(x) = B(x).
+$$
+The exponential function is strictly monotonous  increasing if $a>1$, decreasing if $0<a<1$  so it never takes twice the same value: to different exponents, different results.
+:::
+
+The strategy is always the same: ** write the two members as powers of the same base** and equalize the exponents.
+
+**Example 2.** Solve $3^{x} = 81$.
+
+As $81 = 3^4$, the equation is $3^{x} = 3^{4}$, then $x = 4$.
+
+**Example 3.** Solve $3^{1-x^2} = \dfrac{1}{27}$.
+
+I write the second member as a power of $3$: $\dfrac{1}{27} = 3^{-3}$. Matching exponents:
+$$
+1 - x^2 = -3 \;\Longrightarrow\; x^2 = 4 \;\Longrightarrow\; x = 2 \ \text{or} \ x = -2 .
+$$
+$$
+S = \{-2,\, 2\}.
+$$
+Check with $x=2$: the Vale exponent $1-4=-3$, and $3^{-3} = \dfrac{1}{27}$. Right.
+
+**Example 4.** Solve $2^{x-1} = 8^{x+2}$.
+
+I reduce to base $2$, because $8 = 2^3$:
+$$
+2^{x-1} = (2^3)^{x+2} = 2^{3x+6} \;\Longrightarrow\; x - 1 = 3x + 6 \;\Longrightarrow\; -7 = 2x \;\Longrightarrow\; x = -\dfrac{7}{2}.
+$$
+
+**Example 5.** Solve $\left(\dfrac{1}{5}\right)^{2x} = 125$.
+
+As $\dfrac{1}{5} = 5^{-1}$ and $125 = 5^3$:
+$$
+5^{-2x} = 5^{3} \;\Longrightarrow\; -2x = 3 \;\Longrightarrow\; x = -\dfrac{3}{2}.
+$$
+
+**Example 6.** Solve $4^{x}\cdot 8^{x-1} = 16$.
+
+All based $2$: $(2^2)^x \cdot (2^3)^{x-1} = 2^4$, i.e. $2^{2x}\cdot 2^{3x-3} = 2^{4}$. Applying the product ownership:
+$$
+2^{5x-3} = 2^{4} \;\Longrightarrow\; 5x - 3 = 4 \;\Longrightarrow\; x = \dfrac{7}{5}.
+$$
+
+::: {.callout-caution}
+## Matching exponents requires that the bases match
+
+From $2^{x} = 3^{x}$ **no** it follows $x=x$ nor anything else joyful: we must reason apart. Dividing, $\left(\dfrac{2}{3}\right)^{x} = 1$, and as the only power that is worth $1$ with a basis other than $1$ is the exponent $0$, the solution is $x=0$. Matching exponents without matching bases before is a method error, not an account error.
+:::
+
+## Method 2: Logarithms, when there is no exact power
+
+As soon as the numbers stop being “nice”, reducing to common base is impossible and you have to use the only tool that lowers an exponent: the logarithm.
+
+::: {.callout-note}
+## Taking logarithms in both members
+
+If both members are positive, the logarithm can be applied to them without altering equality; then the property of power lowers the exponent:
+$$
+a^{\,A(x)} = N \;\Longrightarrow\; \log a^{\,A(x)} = \log N \;\Longrightarrow\; A(x)\cdot \log a = \log N \;\Longrightarrow\; A(x) = \dfrac{\log N}{\log a}.
+$$
+It does not matter which base you use: with `log` or with `ln` the result is the same, because it appears as a quotient.
+:::
+
+**Example 7.** Solve $5^{x} = 12$.
+$$
+x = \log_5 12 = \dfrac{\log 12}{\log 5} \approx \dfrac{1{,}07918}{0{,}69897} \approx 1{,}544 .
+$$
+Check order of magnitude: $5^1 = 5$ and $5^2 = 25$; the $12$ is in between and closer to $5$, so an exponent something above $1{,}5$ is reasonable.
+
+**Example 8.** Solve $3^{2x-1} = 20$.
+
+Taking decimal logarithms:
+$$
+(2x-1)\log 3 = \log 20 \;\Longrightarrow\; 2x - 1 = \dfrac{\log 20}{\log 3} \approx \dfrac{1{,}30103}{0{,}47712} \approx 2{,}7268,
+$$
+$$
+2x \approx 3{,}7268 \;\Longrightarrow\; x \approx 1{,}863 .
+$$
+
+**Example 9.** Solve $e^{3x} = 7$.
+
+With base $e$ it is the Neperian logarithm: $3x = \ln 7 \approx 1{,}9459$, then $x \approx 0{,}6486$.
+
+::: {.callout-warning}
+## Isolate the power before taking logarithms
+
+In $2^{x} + 5 = 13$**** they can take input logarithms, because $\log(2^x + 5)$ it does not break down: the logarithm does not divide over sums. First the power is isolated, $2^{x} = 8$, and then it resolves  here it does not even need logarithm: $x=3$.
+:::
+
+### Applet · Exact path and logarithmic path {.unnumbered}
+
+It introduces the base, the exponent  which can be a polynomial in $x$  and the value of the second member. The applet first tries the exact path, checking if the value is an entire power of the base; if it is not, it solves with logarithms and shows the approximate result.
+
+::: {#panel-expoResolutor .applet-panel data-applet-eq="expoResolutor"}
+:::
+
+Try two almost identical scenarios, one with a second member $81$ and the other with $80$: the first is solved exactly and the second forces to go through logarithms. That boundary between the exact and the approximate is the only thing that distinguishes the two methods.
+
+## Method 3: Variable change
+
+Many exponential equations are unknown in several related exponents. The key is to recognize that ** all powers are powers of the same **.
+
+::: {.callout-important}
+## The change $t = a^{x}$
+
+Remember that
+$$
+a^{2x} = (a^{x})^{2}, \qquad a^{x+k} = a^{k}\cdot a^{x}, \qquad a^{-x} = \dfrac{1}{a^{x}} .
+$$
+Calling $t = a^{x}$, those expressions become $t^2$, $a^k t$, and $\dfrac{1}{t}$, and the equation is transformed into a polynomial equation in $t$.
+
+**Essential condition**: as $a^{x}>0$ always, only solutions with $t>0$. Values $t \leq 0$ are discarded **without exception**, because they are not from any $x$ real.
+:::
+
+**Example 10.** Solve $4^{x} - 5\cdot 2^{x} + 4 = 0$.
+
+As $4^{x} = (2^2)^x = (2^x)^2$, the change $t = 2^{x}$ gives:
+$$
+t^2 - 5t + 4 = 0 \;\Longrightarrow\; t = 1 \ \text{or} \ t = 4 .
+$$
+Both are positive, so both serve. Undoing the change:
+$$
+2^{x} = 1 \Rightarrow x = 0; \qquad 2^{x} = 4 \Rightarrow x = 2 . \qquad S = \{0,\,2\}.
+$$
+
+**Example 11.** Solve $3^{2x} - 4\cdot 3^{x} + 3 = 0$.
+
+With $t = 3^{x}$: $t^2 - 4t + 3 = 0$, with solutions $t=1$ and $t=3$. Undoing: $3^{x}=1$ da $x=0$; $3^{x}=3$ da $x=1$. $S = \{0,\,1\}$.
+
+**Example 12 (with a solution discarded).** Solve $2^{2x} + 3\cdot 2^{x} - 4 = 0$.
+
+With $t = 2^{x}$: $t^2 + 3t - 4 = 0$, whose roots are $t=1$ and $t=-4$. The root $t=-4$ **is discarded **: no base power $2$ is valid $-4$. It remains $2^{x} = 1$, that is, $x=0$. $S=\{0\}$.
+
+**Example 13 (the case of the disguised statement).** Solve $2^{x+3} + 4^{x+1} = 320$.
+
+First I develop each power to appear $2^{x}$:
+$$
+2^{x+3} = 2^{3}\cdot 2^{x} = 8\cdot 2^{x}, \qquad 4^{x+1} = 4\cdot 4^{x} = 4\cdot (2^{x})^{2} .
+$$
+With $t = 2^{x}$ the equation is:
+$$
+8t + 4t^{2} = 320 \;\Longrightarrow\; 4t^2 + 8t - 320 = 0 \;\Longrightarrow\; t^2 + 2t - 80 = 0 .
+$$
+$$
+t = \dfrac{-2 \pm \sqrt{4+320}}{2} = \dfrac{-2\pm 18}{2} \;\Longrightarrow\; t = 8 \ \text{or} \ t = -10 .
+$$
+$t=-10$ is negative. From $2^{x} = 8 = 2^3$ comes $x = 3$. Check: $2^{6} + 4^{4} = 64 + 256 = 320$. Right.
+$$
+S = \{3\}.
+$$
+
+**Example 14 (with inverse powers).** Solve $2^{x} + 2^{1-x} = 3$.
+
+As $2^{1-x} = \dfrac{2}{2^{x}}$, the change $t=2^{x}$ gives $t + \dfrac{2}{t} = 3$. Multiplying by $t$ (which is positive, so nothing is lost or added):
+$$
+t^2 - 3t + 2 = 0 \;\Longrightarrow\; t = 1 \ \text{or} \ t = 2 ,
+$$
+and then they fall apart $x=0$ and $x=1$. $S = \{0,\,1\}$.
+
+### Applet · Variable change $t = a^{x}$ {.unnumbered}
+
+Set the coefficients of $p\cdot a^{2x} + q\cdot a^{x} + r = 0$ and observe the complete transformation: change approach, quadratic equation in $t$, resolution, discard of non-positive values and return to the original variable.
+
+::: {#panel-expoCambioVar .applet-panel data-applet-eq="expoCambioVar"}
+:::
+
+Look for a scenario in which the two roots in $t$ are positive and another in which one is negative: you will see that the quadratic always has two roots, but the exponential equation can end up having two solutions, one or none. The condition $t>0$ is the one that decides.
+
+## Applications: why this is being studied
+
+Exponential functions describe any process in which variation is **proportional to the amount present**. That is the case with interest-bearing money, with populations that reproduce y with radioactive materials that disintegrate. In all these cases, to ask “when will this amount be reached?” is to pose an exponential equation.
+
+### Compound interest
+
+::: {.callout-note}
+## Formula of compound interest
+
+A capital $C_0$ placed at an annual income $i$ (in both for one) for $t$ years becomes
+$$
+C = C_0\,(1+i)^{t}.
+$$
+If the interest is settled $k$ times a year, the formula becomes $C = C_0\left(1+\dfrac{i}{k}\right)^{k t}$.
+:::
+
+**Example 15.** How many years will it take for a capital to double to the annual $3\,\%$?
+
+Duplicate means $C = 2C_0$, so:
+$$
+2C_0 = C_0(1{,}03)^{t} \;\Longrightarrow\; (1{,}03)^{t} = 2 \;\Longrightarrow\; t = \dfrac{\log 2}{\log 1{,}03} \approx \dfrac{0{,}30103}{0{,}012837} \approx 23{,}45 \ \text{years}.
+$$
+Notice in a remarkable detail: the initial capital ** is simplified **. The doubling time does not depend on how much money you put in, only the revenue.
+
+### Population growth
+
+::: {.callout-note}
+## Continuous growth model
+
+$$
+P(t) = P_0\,e^{k t},
+$$
+where $P_0$ is the initial population and $k$ the instantaneous rate of growth. If $k>0$ the population grows; if $k<0$, it decreases.
+:::
+
+**Example 16.** A population of $2\,500$ individuals grows with $k = 0{,}04$. When will you arrive at $10\,000$?
+$$
+10000 = 2500\,e^{0{,}04t} \;\Longrightarrow\; e^{0{,}04t} = 4 \;\Longrightarrow\; 0{,}04t = \ln 4 \approx 1{,}3863,
+$$
+$$
+t \approx 34{,}66 \ \text{years}.
+$$
+
+### Radioactive decay and half-life
+
+::: {.callout-important}
+## Half-life or half-life
+
+The **half-life** $T$ of a radioactive substance is the time it takes for a sample to **half**. The amount remaining at time $t$ is
+$$
+N(t) = N_0\left(\dfrac{1}{2}\right)^{t/T}.
+$$
+The half-life is a physical constant of each isotope and does not depend on the initial quantity: that is what allows it to be used as a clock.
+:::
+
+**Example 17.** Carbon-14 has a half-life of $5\,730$ years. A sample retains the $31\,\%$ of its original carbon 14. How old is he?
+$$
+0{,}31\,N_0 = N_0\left(\dfrac{1}{2}\right)^{t/5730} \;\Longrightarrow\; \left(\dfrac{1}{2}\right)^{t/5730} = 0{,}31 .
+$$
+Taking logarithms:
+$$
+\dfrac{t}{5730}\cdot \log 0{,}5 = \log 0{,}31 \;\Longrightarrow\; \dfrac{t}{5730} = \dfrac{\log 0{,}31}{\log 0{,}5} \approx \dfrac{-0{,}50864}{-0{,}30103} \approx 1{,}6897,
+$$
+$$
+t \approx 9\,682 \ \text{years}.
+$$
+The result is consistent: as there is less than half but more than a quarter, the age must be between one and two half-lives, that is, between $5\,730$ and $11\,460$ years.
+
+**Example 18.** How long does it take a sample to be reduced to $25\,\%$? No calculator: the $25\,\%$ is half of half, then have passed exactly ** two half-lives **, $t = 2T$.
+
+### Applet · Compound interest, population and disintegration {.unnumbered}
+
+Choose the model, enter the data and the applet poses the corresponding exponential equation, isolates the power, solves for the time with logarithms, checks the result by substituting and draws the graph of the model with the marked solution.
+
+::: {#panel-expoModelos .applet-panel data-applet-eq="expoModelos"}
+:::
+
+Try the scenario where the final amount is ** less** than the initial in the compound interest model: time comes out negative. It is not a mistake of the machine, it is the correct answer to a question badly posed, and knowing how to interpret it is part of the work.
+
+::: {.callout-tip}
+## A quick criterion of soundness
+
+Before assuming a good result, compare it with what you know: an al$3\,\%$ capital does not double in three years, nor does a sample with the $31\,\%$ of the original carbon have two hundred years. Estimating the order of magnitude before calculating detects the $90\,\%$ of click errors.
+:::
+
+## Practice with trainers
+
+::: {.callout-tip}
+## Training tool
+
+To practice handling decimal and Neperian logarithms, essential as soon as the power is no longer accurate, use the [Logarithm and Neperian Trainer](../../entrenador_logaritmos_neperianos.html).
+
+And to work with the orders of magnitude that appear in the problems of disintegration and population growth  years, grams, number of individuals  you have the [Calculator of scientific notation](../../calculadora_notacion_cientifica.html).
+:::
+
+## Frequent errors
+
+1. **Confusing $x^{3}=8$ with $3^{x}=8$.** In the first the unknown is the base and is solved for with a root; in the second it is the exponent and a logarithm is needed.
+2. **Match exponents without matching bases first.** It is not clear from $2^{x}=3^{x}$ anything directly: it is necessary to divide and reason.
+3. **Taking logarithms without isolating the power.**$\log(2^{x}+5)$ does not break down; the logarithm does not divide over sums.
+4. **Write $\log(a^{x}) = (\log a)^{x}$** The correct is $\log(a^x) = x\log a$: the exponent ** goes down multiplying **.
+5. **Accept negative or null values of $t$ after variable change.** No positive-based power is worth $-4$ or $0$; those roots are always discarded.
+6. **Forget to develop $a^{x+k}$ as $a^{k}\cdot a^{x}$.** Without that step variable change cannot be applied in equations such as $2^{x+3}+4^{x+1}=320$.
+7. **I don't recognize that $4^{x} = (2^{x})^{2}$.** It is the observation that turns the equation into a quadratic; without it the exercise seems impossible.
+8. **Confusing half-life with total life.** After a half-life, the substance does not disappear: half remains. After two, the fourth part, and never reaches zero.
+9. **Use the percentage rate without dividing by 100.** A $3\,\%$ is $i=0{,}03$; writing $(1+3)^t$ multiplies the capital by four each year.
+10. **Take for good solutions without checking the order of magnitude.** Mentally checking that the result is reasonable detects almost all calculator errors.
+
+## What you should know how to do
+
+- I know how to distinguish an exponential equation from a potential one and choose the right tool in each case.
+- I can justify that $a^{x}>0$ for everything $x$ and use that fact to rule out impossible solutions.
+- I can easily apply the properties of powers, including negative and fractional exponents.
+- I know how to write a number as a power of a given base to reduce the two members on a common basis.
+- I know how to solve equations of the type $a^{A(x)}=a^{B(x)}$ by matching exponents and justify why it is licit.
+- I know how to isolate the power and take logarithms when the second member is not an exact power of the base.
+- I know how to calculate the exponent with the base change formula using the calculator.
+- I can recognize when variable change proceeds $t=a^{x}$ and transform the equation into a polynomial in $t$.
+- I can develop $a^{x+k}$, $a^{2x}$ and $a^{-x}$ based on $a^{x}$ before implementing the change.
+- I can rule out solutions with $t \leq 0$ and explain why they do not come from any real value of $x$.
+- I know how to raise and solve problems of compound interest, including the question of duplication time.
+- Be able to pose and solve problems of continuous population growth with the model $P_0e^{kt}$.
+- I can use the half-life model to date a sample or calculate the amount remaining, and estimate the result by counting half-lives.
+- I can assess whether the result obtained has a reasonable order of magnitude in the context of the problem.

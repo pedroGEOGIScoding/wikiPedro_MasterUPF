@@ -1,0 +1,288 @@
+---
+title: "Item 8.2 Concavity and convexity"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Applications of the derivative (Part 2 of 5)"
+filename: 02-concavidad-convexidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The second derivative measures the curvature of a graph. Its sign distinguishes the convex from the concave sections, and its sign changes locate the inflection points. The curvature completes the information needed to represent any function."
+categories: [derived, Applications, curvature, Concavity, Convexity, tipping point, second derivative, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## Two functions that grow very differently
+
+Consider these two functions in the interval $(0,+\infty)$:
+
+$$
+f(x) = x^2 \qquad \text{and} \qquad g(x) = \sqrt{x}
+$$
+
+The two are growing: their derivatives, $2x$ and $\dfrac{1}{2\sqrt{x}}$, are positive there. With what you know from the previous section, both receive the same label.
+
+And yet they look nothing alike. The Parable Grows **faster and faster**, shooting up. The Root Grows **slowing down**, flattening. One accelerates and the other slows down.
+
+::: {.callout-note}
+## What remains to be measured
+
+The sign of $f'$ tells you whether the function goes up or down. But it doesn’t tell you if it does by accelerating or braking.
+
+This is measured by the **second derivative**, and is the information that completes the portrait of a function. It's called **curvature**.
+:::
+
+## Convexity and concavity
+
+A function that can be derived twice is:
+
+- **Convexa** in an interval if $f''(x) > 0$ in all of it.
+- **Concave** in an interval if $f''(x) < 0$ in all of it.
+
+::: {.callout-important}
+## Terminology notice
+
+These two names are an inexhaustible source of confusion, because ** not all books use them the same**. Some ancient texts and some branches of engineering call what we here call convex “concave.”
+
+The criteria that we follow, and which is the standard in mathematics and used in the exams of this course, is:
+
+$$
+f'' > 0 \ \Rightarrow \ \text{convex} \qquad f'' < 0 \ \Rightarrow \ \text{concave}
+$$
+
+If you look at another material and see the opposite, do not be alarmed: always look at which sign of $f''$ they associate with each word, because the sign does not admit discussion and the name does.
+:::
+
+### Three ways to recognize them
+
+Each one is useful in a different context, and it is convenient to have all three.
+
+**By the way.** A convex function is shaped like a valley, $\smile$, like a container that holds water. A concave has the shape of a ridge, $\frown$, like a dome.
+
+**The tangent.** In a convex stretch the tangent line lies ** below ** the curve. In a concave section it remains **above**. This characterization is the deepest of the three, and is used to define convexity without the need for derivatives.
+
+**By the rope.** If you join two points of a convex section with one segment, the chord is ** above** the curve. In a concave section it lies below.
+
+::: {.callout-tip}
+## The shape of the letter
+
+A trick that works: the word con**v**exa has a **v**, and the v points down like a valley, $\smile$.
+
+It's artificial, but it raises doubts on an exam.
+:::
+
+### Why the sign of $f''$ decides the curvature
+
+The reasoning is the same as you already used for the second derivative criterion, applied to an integer interval rather than a point.
+
+The second derivative is the derivative of the slope. If $f''>0$, then $f'$ is growing: **the slope increases** as we move forward.
+
+And a curve whose slope increases is turning upwards. It starts plummeting, then less, flattens, and then climbs higher and higher. That's exactly the shape of a valley.
+
+With $f''<0$ the opposite occurs: the slope decreases, the curve turns downward, and describes a hill.
+
+::: {data-applet-apl="tangentecurva"}
+:::
+
+## The Turning Points
+
+A ** inflection point** is a point where the function changes curvature: it goes from concave to convex or vice versa.
+
+It is the point where the graph “straightens the steering wheel”. If you were driving down the curve, it’s the moment when you stop turning to one side and start turning to the other.
+
+### How they are located
+
+As the curvature change involves a sign change in $f''$, the candidates are the points where:
+
+$$
+f''(a) = 0 \quad \text{or} \quad f''(a) \text{ does not exist}
+$$
+
+And as in the case of extremes, finding the candidate is not enough: you have to **check that the second derivative changes sign** when you pass through it.
+
+### Mandatory Counterexample
+
+Here $f(x)=x^4$. Then:
+
+$$
+f'(x) = 4x^3 \qquad f''(x) = 12x^2
+$$
+
+In $x=0$ the second derivative is nullified. But $12x^2$ is positive on both sides, because a square is never negative. So the function is **convex to both sides** and there is no curvature change.
+
+Conclusion: $x=0$ ** not ** is a tipping point of $x^4$, although $f''(0)=0$.
+
+::: {.callout-important}
+## The same logical pattern as before
+
+Compare the two situations and you will see that the structure is identical:
+
+| For extremes | For inflections |
+|---|---|
+| $f'(a)=0$ is necessary | $f''(a)=0$ is necessary |
+| But not enough | But not enough |
+| Failed in $x^3$ with $x=0$ | Failed in $x^4$ with $x=0$ |
+| We have to see if $f'$ change of sign | We have to see if $f''$ change of sign |
+
+If you understand one, you understand the other. It is the same theorem shifted a level of derivation.
+:::
+
+### Example solved
+
+Study the curvature of $f(x) = x^3 - 6x^2 + 5x$.
+
+We derived twice:
+
+$$
+f'(x) = 3x^2 - 12x + 5 \qquad f''(x) = 6x - 12
+$$
+
+Let's match the second derivative to zero:
+
+$$
+6x - 12 = 0 \ \Longrightarrow \ x = 2
+$$
+
+We study the sign on the sides:
+
+| Interval | Test point | $f''$ | Sign | Shape |
+|---|---|---|---|---|
+| $(-\infty,2)$ | $x=0$ | $-12$ | $-$ | concave |
+| $(2,+\infty)$ | $x=3$ | $6$ | $+$ | convex |
+
+There is a change of sign, then $x=2$ ** yes ** is a turning point. Its ordinate is:
+
+$$
+f(2) = 8 - 24 + 10 = -6
+$$
+
+The inflection point is $(2,-6)$, and the slope there is worth $f'(2) = 12-24+5 = -7$.
+
+::: {.callout-note}
+## Every cubic has exactly one turning point
+
+If $f(x)=ax^3+bx^2+cx+d$ with $a \neq 0$, then $f''(x)=6ax+2b$, this is a non-horizontal line. Such a line cuts the axis exactly once, and changes sign when it does.
+
+So **any** cubic has one inflection point and only one, located at:
+
+$$
+x = -\frac{b}{3a}
+$$
+
+And there is something even more elegant: that point is the **center of symmetry** of the cubic. Every cubic is symmetrical about its point of inflection, just as every parabola is symmetrical about its vertex.
+:::
+
+::: {data-applet-apl="curvatura"}
+:::
+
+## What does curvature bring to the portrait of a function?
+
+With monotony alone you know enough, but there are ambiguities that only curvature solves.
+
+Imagine being told that a function grows in $(0,3)$, with $f(0)=0$ and $f(3)=9$. There are infinite graphs that accomplish that, and three qualitatively distinct forms:
+
+- Grow **accelerating**, with $f''>0$: the curve goes out slowly and shoots at the end.
+- Grow **braking**, with $f''<0$: it goes up fast at first and flattens out.
+- Grow **linearly**, with $f''=0$: it is a straight line.
+
+All three join the same points and all three grow. Only the second derivative distinguishes them.
+
+::: {.callout-tip}
+## Why this matters outside of class
+
+In economics the distinction is decisive. If the number of infections from an epidemic grows with $f''>0$, the situation worsens rapidly. If it grows with $f''<0$, it keeps getting worse but more and more slowly, and the peak is near.
+
+When in the news it is said that “the curve is flattening”, it is being claimed exactly that the second derivative has changed sign. The turning point day is the best news possible before cases start to come down.
+:::
+
+## The Four Combined Behaviors
+
+Crossing the sign of the two derivatives come four cases, and it is convenient to have them identified at a glance:
+
+| $f'$ | $f''$ | Behaviour | Shape |
+|---|---|---|---|
+| $+$ | $+$ | Grows by accelerating | Convexa |
+| $+$ | $-$ | Grows by braking | Concave rising |
+| $-$ | $-$ | Decreasing accelerating | Concave going down |
+| $-$ | $+$ | Decreases by braking | Convex descending |
+
+::: {.callout-warning}
+## Don’t confuse the two pairs of words
+
+Growing and diminishing speak of **where it's going** function: Decide it $f'$.
+
+Concave and convex speak of **how it sags**: it decides $f''$.
+
+They're independent. A function can be increasing and concave, or decreasing and convex, without any contradiction. In an exam you can be asked for both separately, and answering one instead of the other is a common mistake.
+:::
+
+## Exercises
+
+**1.** Study the curvature of $f(x) = x^3 - 3x^2 + 1$ and find its point of inflection.
+
+**2.** Check that $f(x) = x^2 + 5$ is convex throughout $\mathbb{R}$ and has no turning points.
+
+**3.** Study the curvature of $f(x) = x^4 - 6x^2$.
+
+**4.** Find $a$ so that $f(x) = x^3 + ax^2 + 1$ has a tipping point in $x=1$.
+
+**5.** Can a parable have a turning point? Justify the answer.
+
+**6.** A function fulfills $f'(x)<0$ and $f''(x)>0$ in an interval. Describe in words what your graph is like there.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $f'(x)=3x^2-6x$ and $f''(x)=6x-6$, which is nullified in $x=1$.
+
+On the left of 1 the second derivative is negative, concave; on the right positive, convex. There is a change of sign, then $x=1$ it is a turning point.
+
+As $f(1) = 1-3+1 = -1$, the point is $(1,-1)$.
+
+**2.** $f'(x)=2x$ and $f''(x)=2$. The second derivative is the constant 2, always positive, then the function is convex throughout $\mathbb{R}$.
+
+Since $f''$ it is never annulled, there are no candidates for inflection and therefore there are none.
+
+**3.** $f'(x)=4x^3-12x$ and $f''(x)=12x^2-12=12(x^2-1)$, which is nullified in $x=-1$ and $x=1$.
+
+Signs: in $(-\infty,-1)$ positive, convex; in $(-1,1)$ negative, concave; in $(1,+\infty)$ positive, convex.
+
+There is a change of sign in the two, then both are turning points. As $f(\pm 1) = 1-6 = -5$, son $(-1,-5)$ and $(1,-5)$.
+
+**4.** $f''(x) = 6x + 2a$. For there to be inflection in $x=1$ it is necessary that $f''(1)=0$:
+
+$$
+6 + 2a = 0 \ \Longrightarrow \ a = -3
+$$
+
+And it is to be seen that with $a=-3$ it remains $f''(x)=6x-6$, which indeed changes sign in $x=1$. Confirmed.
+
+**5.** No. A parabola is $f(x)=ax^2+bx+c$ with $a\neq 0$, and its second derivative is the constant $2a$, which is never worth zero.
+
+Without zeros of $f''$ there are no candidates, so a parabola maintains the same curvature throughout its path: convex if $a>0$ and concave if $a<0$.
+
+**6.** The function ** decreases by braking **. It goes down, but with less and less slope, so its graph is a descending stretch in the shape of a valley, $\smile$, which is flattening.
+
+It’s the typical left-hand behavior of a minimum: still low, but you’re already preparing to turn.
+:::
+
+## Summary
+
+| Concept | It is detected with |
+|---|---|
+| Convex, shape $\smile$ | $f''(x) > 0$ |
+| Concave, form $\frown$ | $f''(x) < 0$ |
+| Candidate for inflection | $f''(a)=0$ or does not exist |
+| Inflection confirmed | $f''$ changes sign in $a$ |
+| Relative minimum | $f'(a)=0$ and $f''(a)>0$ |
+| Relative maximum | $f'(a)=0$ and $f''(a)<0$ |
+
+You already have the two complete reading tools. In the following section you will join them with the domain, cuts, symmetry and asymptotes to build the **full function representation script **.

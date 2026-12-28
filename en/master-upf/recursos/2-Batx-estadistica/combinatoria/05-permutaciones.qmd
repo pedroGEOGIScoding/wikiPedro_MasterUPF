@@ -1,0 +1,275 @@
+---
+title: "Topic 3.5 Permutations"
+subtitle: "Statistics · 2nd Baccalaureate  Combinatory (Part 5 of 9)"
+filename: 05-permutaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Ordinary, circular and repeated permutations. People on a bench, pots and balls, round tables, anagrams of HOUSE and MATHEMATICS, and blocks of elements that go together, with manipulable applets."
+categories: [Combinatorics, permutations, Circular permutations, Anagrams, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The situation
+
+The ** permutations ** are the particular case of the variations in which ** all elements enter **: $m = n$. It is simply a question of **order** a complete set.
+
+$$
+P_n = V_{n,n} = \frac{n!}{(n-n)!} = \frac{n!}{0!} = n!
+$$
+
+Here at last we see the practical utility of the convention $0! = 1$: without it, this chain of equalities would not close.
+
+::: {.callout-note}
+## Ordinary permutations of $n$ elements
+
+$$
+P_n = n!
+$$
+
+They count how many ways they can ** sort ** $n$ different elements, using them all and without repeating any.
+:::
+
+## Ordinary permutations
+
+### Solved examples
+
+**People in a bank.** How many ways can 5 people sit on a 5-seater bench?
+
+$$
+P_5 = 5! = 120 .
+$$
+
+Direct reasoning: 5 candidates for the first place, 4 for the second, 3, 2 and 1. The product is $5!$.
+
+**Pots on a shelf.** With 6 different pots on a shelf with 6 holes:
+
+$$
+P_6 = 6! = 720 .
+$$
+
+**Colored balls in a row.** With 3 balls of different colors: $P_3 = 3! = 6$, and here you can write all: RVA, RAV, VRA, VAR, ARV, AVR.
+
+**Books on a shelf.** With 7 different books: $P_7 = 7! = 5\,040$.
+
+### With additional conditions
+
+Examination statements almost always add some restriction. The general strategy is: ** first set the obligation and swap the rest **.
+
+**Example A: One person in a fixed place.** 5 people on a bench, but Ana should sit on the far left. Your place is decided; there are 4 people left for 4 places:
+
+$$
+1 \cdot P_4 = 4! = 24 .
+$$
+
+**Example B: Alternate.** 3 boys and 3 girls in a row, alternating sexes. There are 2 possible patterns (start boy or start girl). Within each pattern, the boys are sorted in $3!$ ways and the girls in $3!$:
+
+$$
+2 \cdot 3! \cdot 3! = 2 \cdot 6 \cdot 6 = 72 .
+$$
+
+**Example C: complementary.** 5 people on a bench so that Ana **no** is on the far left:
+
+$$
+P_5 - 4! = 120 - 24 = 96 .
+$$
+
+### Applet · Permutations {.unnumbered}
+
+::: {#panel-permutaciones .applet-panel data-applet-est3="permutaciones"}
+:::
+
+## Elements that go together: the block technique
+
+A very common type of problem: *“How many ways can people sit $n$ if two of them want to be together?”*
+
+The technique is beautiful for the simple:
+
+1. **Glue** the items that need to go together and treat them as **a single block**. If they were $k$ items, you now have $n - k + 1$ objects.
+2. Swap those $n - k + 1$ objects: $(n-k+1)!$ ways.
+3. **Within the block**, the $k$ elements can also be rearranged: $k!$ ways.
+4. Multiply.
+
+$$
+\#(\text{together}) = (n-k+1)! \cdot k!
+$$
+
+**Example.** 6 people in a row, and two concrete friends want to be together. The block reduces to 5 objects:
+
+$$
+5! \cdot 2! = 120 \cdot 2 = 240 .
+$$
+
+And if the question was, “How many ways can they be put in place?” **without** the two of them together?", the supplement is used:
+
+$$
+6! - 240 = 720 - 240 = 480 .
+$$
+
+::: {.callout-tip}
+## Why it is multiplied by $k!$
+
+It is the most common mistake: paste the block and forget that the block has an inner life. “Ana-Berta” and “Berta-Ana” are different placements even if they are together. Draw the small case with 3 people and check it out: without the factor $2!$ you get 2 and there are actually 4.
+:::
+
+### Applet · Elements that go together {.unnumbered}
+
+::: {#panel-bloques .applet-panel data-applet-est3="bloques"}
+:::
+
+## Circular permutations
+
+When the elements are placed **around a round table** (or in a necklace, or in a round), there is no first position: the only thing that distinguishes one arrangement from another is **who is next to whom**.
+
+If we turn the entire table one position, we get the same layout. As there are $n$ possible turns that give the same configuration, each circular arrangement has been counted $n$ times when using $P_n$. Therefore:
+
+::: {.callout-note}
+## Circular permutations of $n$ elements
+
+$$
+PC_n = \frac{P_n}{n} = \frac{n!}{n} = (n-1)!
+$$
+:::
+
+Intuitive reading is even better: ** it fixes a person** in any chair (that choice brings nothing new, just breaks the symmetry) and orders the remaining $n-1$ around it. The provisions are $(n-1)!$.
+
+**Examples.**
+
+- 5 people in a round table: $PC_5 = 4! = 24$.
+- 8 Gentlemen at the Round Table: $PC_8 = 7! = 5\,040$.
+- 6 people around a campfire: $PC_6 = 5! = 120$.
+
+::: {.callout-important}
+## When is it really circular?
+
+It is not enough for the table to be round. If the chairs are **numbered**, or if there is a distinguished position (the headboard, the place with views), then rotations **yes** produce different situations and must be used $P_n = n!$, not $(n-1)!$.
+
+Ask yourself: if everyone gets up and runs a chair to the right, has anything relevant changed? If the answer is no, it is circular.
+:::
+
+### Applet · Circular Permutations {.unnumbered}
+
+::: {#panel-circulares .applet-panel data-applet-est3="circulares"}
+:::
+
+## Permutations with repetition
+
+Now the elements that we order **they are not all different**. The paradigmatic case is the anagrams of a word with repeated letters.
+
+### Reasoning with home
+
+`CASA` it has 4 letters, but the `A` appears twice. If the letters were all different there would be $4! = 24$ ordinations. However, by exchanging the two `A` we get the same word. Like the two `A` can be swapped from $2! = 2$ and all give the same word, we have told every word **twice**:
+
+$$
+\frac{4!}{2!} = \frac{24}{2} = 12 .
+$$
+
+Indeed there are 12 anagrams of `CASA`: AACS, AASC, ACAS, ACSA, ASAC, ASCA, CAAS, CASA, CSAA, SAAC, SACA, SCAA.
+
+### The general formula
+
+::: {.callout-note}
+## Permutations with repetition
+
+If they are ordered $n$ elements of which there are $a$ equals of one type, $b$ equals of another, ..., $z$ equal of another, with $a + b + \ldots + z = n$, the number of distinct ordinations is
+
+$$
+PR_n^{\,a,\,b,\,\ldots,\,z} = \frac{n!}{a! \cdot b! \cdot \ldots \cdot z!}
+$$
+
+Also written $P(n; a, b, \ldots, z)$. Items that appear only once contribute a $1! = 1$ in the denominator and can be omitted.
+:::
+
+### Solved examples
+
+**Mathematics.** The word has 11 letters: `M` (2), `A` (3), `T` (2), `E` (1), `I` (1), `C` (1), `S` (1). Therefore
+
+$$
+PR_{11}^{\,3,2,2,1,1,1,1} = \frac{11!}{3! \cdot 2! \cdot 2!} = \frac{39\,916\,800}{6 \cdot 2 \cdot 2} = \frac{39\,916\,800}{24} = 1\,663\,200 .
+$$
+
+**Color balls.** With 5 balls, 3 red and 2 blue, indistinguishable within each color:
+
+$$
+PR_5^{\,3,2} = \frac{5!}{3! \cdot 2!} = \frac{120}{12} = 10 .
+$$
+
+**Striped flags.** With 11 stripes, 6 red and 5 white:
+
+$$
+PR_{11}^{\,6,5} = \frac{11!}{6! \cdot 5!} = 462 .
+$$
+
+**Word with two groups.** With 7 letters, 4 equals of one type and 3 of another:
+
+$$
+PR_7^{\,4,3} = \frac{5\,040}{24 \cdot 6} = 35 .
+$$
+
+**The kite is full.** How many sets out of 14 games have exactly 9 ones, 3 equis and 2 deuces? It is a permutation with repetition of the sequence of signs:
+
+$$
+PR_{14}^{\,9,3,2} = \frac{14!}{9! \cdot 3! \cdot 2!} = 20\,020 .
+$$
+
+This example is especially nice because it shows that the same quiniela can be analyzed in two ways:** how many quinielas there are in total** ($VR_{3,14} = 3^{14}$) and ** how many have a given composition** ($PR_{14}^{9,3,2}$).
+
+::: {.callout-warning}
+## Not to be confused with combinations
+
+$PR_n^{a,b}$ with only two types numerically matches $C_{n,a}$. It is no coincidence: choosing in which $a$ positions the first type goes is the same as ordering the sequence. We will see it in the combinations section. But with **three or more** types there is no longer such a direct match and the full formula has to be used.
+:::
+
+### Applet · Permutations with repetition {.unnumbered}
+
+::: {#panel-permutacionesRep .applet-panel data-applet-est3="permutacionesRep"}
+:::
+
+### Applet · Anagrams of a word {.unnumbered}
+
+::: {#panel-anagramas .applet-panel data-applet-est3="anagramas"}
+:::
+
+## Comparative table of permutations
+
+| Type | Status | Formula | Example |
+|:---|:---|:---:|:---|
+| Ordinary | Sort $n$ Different items in row | $P_n = n!$ | 5 people in a bank: $120$ |
+| Circulars | Sort $n$ items in circle | $PC_n = (n-1)!$ | 5 in round table: $24$ |
+| With repetition | Sort $n$ items with equal groups | $\dfrac{n!}{a!\,b!\,\ldots}$ | `CASA`: $12$ |
+| With block | $k$ elements must go together | $(n-k+1)! \cdot k!$ | 6 people, 2 together: $240$ |
+
+The Four Types of Permutation {.ap-tbl .ap-cmb}
+
+## Proposed exercises
+
+**1.** How many ways can you put 8 books on a shelf? What if 3 of them, from the same collection, should be followed?
+
+**2.** Calculate the number of anagrams of the words `OSO`, `PATATA`, `ESTADISTICA` and `COMBINATORIA`.
+
+**3.** 7 friends sit at a round table. In how many ways? What if two of them refuse to sit together?
+
+**4.** With 4 red, 3 blue and 2 green balls (indistinguishable within each color) lined up, how many different sequences are there?
+
+**5.** How many teams in 14 games have exactly 10? And exactly 10 ones and 4 equis?
+
+**6.** How many ways can 4 guys and 4 girls sit in a row if: a) there are no restrictions; b) they alternate; c) the boys all go together.
+
+## Quick Review
+
+- Permutation $\Leftrightarrow$ **are all ordered** the Elements ($m = n$).
+- $P_n = n!$; case $P_n = V_{n,n}$ justifies the convention $0! = 1$.
+- Circulars: the starting point is lost, $PC_n = (n-1)!$.
+- With repetition: is divided by the factorial of each group of equals.
+- Block $k$ together: $(n-k+1)! \cdot k!$; don't forget the $k!$ inside.
+- “Not together” is almost always resolved as complementary.

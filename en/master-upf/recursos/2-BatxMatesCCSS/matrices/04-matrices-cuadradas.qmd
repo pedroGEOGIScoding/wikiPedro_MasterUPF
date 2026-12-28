@@ -1,0 +1,420 @@
+---
+title: "Topic 1.4 Types of square matrices"
+subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Matrices (Part 4 of 17)"
+filename: 04-matrices-cuadradas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Main diagonal and secondary diagonal of a square matrix, trace and its properties, upper and lower triangular matrices, diagonal matrix, scalar matrix, identity or unit matrix and its role as neutral element of the product, hierarchy between all these types and advance of symmetric, antisymmetric, regular and singular matrices, with resolved examples and manipulable applet."
+categories: [matrices, Square Matrix, Main Diagonal, Trace, Triangular Matrix, Identity Matrix, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The place where almost everything happens
+
+In the previous part we separated the matrices into rectangular and square and said that almost all the interest of the subject is concentrated in the second. Here's why. In a square matrix, rows and columns speak of the same set of objects and a privileged line appears, the **main Diagonal**, from the top left corner to the bottom right. That line marks an inside and an outside, an up and a down, and classifying a square matrix consists, almost always, in asking ** which elements are zero with respect to that diagonal **.
+
+The harvest is abundant: triangular, diagonal, scalar matrices and the identity matrix, which is to matrices what the number $1$ is to numbers. And they all have one thing in common: calculations with them are much faster than with any matrix. Multiplying two diagonal matrices of order $3$ costs three multiplications instead of twenty-seven. Raising a diagonal matrix to the power $100$ is immediate. In practice, therefore, much of the work of linear algebra consists of transforming complicated matrices into matrices of these types.
+
+This section further defines the ** trace**, a number associated with each square matrix, and advances four more labels  symmetric, antisymmetric, regular, and singular  to be developed in parts 6 and 14. It is convenient to have the complete map from the beginning, although some territories are visited later.
+
+## The two diagonals
+
+::: {.callout-note}
+## Main diagonal and secondary diagonal
+
+Let $A$ be a square matrix of order $n$.
+
+- The **main Diagonal** it is formed by the elements $a_{ii}$, that is, those whose two subscripts coincide: $a_{11}$, $a_{22}$, …, $a_{nn}$. Geometrically, they are the ones that are walked starting from the upper left corner and advancing a row and a column in each step.
+- The **secondary Diagonal** it is formed by the elements $a_{ij}$ with $i+j=n+1$: $a_{1n}$, $a_{2,\,n-1}$, …, $a_{n1}$. They are traversed starting from the upper right corner, advancing a row y back one column in each step.
+:::
+
+In the order matrix $3$
+
+$$
+A = \begin{pmatrix} 5 & 2 & 0 \\ 3 & 0 & 2 \\ 1 & 3 & 4 \end{pmatrix}
+$$
+
+the main diagonal is formed by $a_{11}=5$, $a_{22}=0$ and $a_{33}=4$, and the secondary diagonal by $a_{13}=0$, $a_{22}=0$ and $a_{31}=1$. Notice that in odd order the two diagonals share the central element; in even order they share none.
+
+The main diagonal is, by far, the most important: on it the trace is defined, with respect to it the triangular, diagonal and symmetrical matrices are defined, and on it the pivots of the Gauss method that we will study in part 13. The secondary diagonal appears much less, especially in the determinants of order $2$ and $3$, but it is convenient to know how to locate it because the statements mention it.
+
+::: {.callout-caution}
+## The mistake of miscounting the diagonal
+
+To know if an element is on the main diagonal, it is enough to check if its two subscripts are equal. So, $a_{33}$ is on the diagonal and $a_{23}$ is not, however close it seems to be.
+
+With the secondary diagonal the criterion is different: its subscripts must **add** $n+1$. In order $4$, this diagonal is $a_{14}$, $a_{23}$, $a_{32}$ and $a_{41}$, because in all of them $i+j=5$. A typical failure is to apply the order criterion $3$ to an order matrix $4$ and misplace elements.
+:::
+
+## The Trace
+
+::: {.callout-note}
+## Definition of 'trace'
+
+It's called **trace** of a square matrix $A$ of order $n$, and it is written $\operatorname{tr}(A)$, to the sum of the elements of its main diagonal:
+
+$$
+\operatorname{tr}(A)=a_{11}+a_{22}+\cdots+a_{nn}.
+$$
+
+The trace is a **number**, not a matrix, and is only defined for square matrices.
+:::
+
+For example, for the matrix $A$ above, $\operatorname{tr}(A)=5+0+4=9$. To
+
+$$
+B=\begin{pmatrix} 2 & 7 \\ -1 & -3 \end{pmatrix}
+$$
+
+results $\operatorname{tr}(B)=2+(-3)=-1$.
+
+Trace has three simple and very useful properties, which are directly checked by adding diagonals:
+
+::: {.callout-important}
+## Properties of Trace
+
+If $A$ and $B$ are square matrices of the same order y $k$ it is a real number:
+
+1. $\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$.
+2. $\operatorname{tr}(k\,A)=k\cdot\operatorname{tr}(A)$.
+3. $\operatorname{tr}(A^{t})=\operatorname{tr}(A)$.
+
+The first two are immediate: as the sum of matrices and the product by a number are made element by element, in particular they are made so on the diagonal. The third is even more so: when transposing, the element $a_{ii}$ goes to the position $(i,i)$, that is, ** the main diagonal does not move**.
+
+Such short justifications are exactly the kind of reasoning that is called for in an access test when the statement says “justify your answer.” It doesn’t need any more, but it needs to be written.
+:::
+
+There is a fourth, more surprising property that can be checked with examples even if its general demonstration is outside the course: $\operatorname{tr}(A\cdot B)=\operatorname{tr}(B\cdot A)$, ** although ** in general $A\cdot B\ne B\cdot A$. That is, the product of matrices is not commutative, but its trace does not know. It is a good example that certain quantities summarize information that is retained even if the object changes.
+
+## Triangular matrices
+
+::: {.callout-note}
+## Definition of triangular matrix
+
+Let $A$ be a square matrix of order $n$.
+
+- $A$ is ** upper triangular** if all elements ** below** on the main diagonal are zero, i.e. $a_{ij}=0$ provided that $i>j$.
+- $A$ is ** lower triangular** if all elements ** above** the main diagonal are zero, i.e. $a_{ij}=0$ provided that $i<j$.
+
+The elements on the diagonal and those on the other side can be worth anything, including zero.
+:::
+
+$$
+\text{Upper Triangular: }
+\begin{pmatrix} 1 & 2 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 1 \end{pmatrix},
+\qquad
+\text{lower Triangular: }
+\begin{pmatrix} 1 & 0 & 0 \\ 2 & 4 & 0 \\ 2 & 0 & 3 \end{pmatrix}.
+$$
+
+The name is transparent: elements that can be non-zero draw a triangle with a vertex on a corner and base on the diagonal. The way to remember what it is to look at ** where the triangle of numbers** is, not where the zeros are: if the numbers occupy the area above, the matrix is upper triangular.
+
+::: {.callout-caution}
+## “Below” means $i>j$
+
+Translating the phrase into subscripts avoids dizziness. Being below the diagonal means that more rows have come down from the columns that have been advanced, i.e. $i>j$: they are positions like $a_{21}$, $a_{31}$, $a_{32}$. To be above means $i<j$: $a_{12}$, $a_{13}$, $a_{23}$.
+
+And eye with a classic quiz trap: an upper triangular matrix ** can** have zeros on the diagonal or at the top. The definition only requires that the bottom be all zeros; it says nothing about the rest. So the null matrix is both upper triangular and lower triangular.
+:::
+
+## Diagonal matrix
+
+::: {.callout-note}
+## Definition of diagonal matrix
+
+A square matrix is **diagonal** when all elements that ** are not** on the main diagonal are zero:
+
+$$
+a_{ij}=0 \quad \text{whenever } i\ne j .
+$$
+
+Equivalently, a matrix is diagonal if and only if it is both upper triangular and lower triangular.
+:::
+
+Examples:
+
+$$
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 2 \end{pmatrix},
+\qquad
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix},
+\qquad
+\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}.
+$$
+
+Look at the second example: ** the diagonal elements can be zero** and the matrix is still diagonal. The definition only speaks of what is outside.
+
+Diagonal matrices are comfortable until scandal. Its sum is calculated by adding the diagonals, its product is calculated by multiplying the diagonals end to end, and its powers are obtained by raising each element of the diagonal:
+
+$$
+\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}^{3}
+=
+\begin{pmatrix} 2^3 & 0 \\ 0 & 5^3 \end{pmatrix}
+=
+\begin{pmatrix} 8 & 0 \\ 0 & 125 \end{pmatrix}.
+$$
+
+We’ll formally check in part 10, but you can anticipate it mentally: by multiplying, each row only has a non-zero number and each column too, so almost every product involved cancels out.
+
+## Scalar Matrix
+
+::: {.callout-note}
+## Scalar matrix definition
+
+One **scalar matrix** is a diagonal matrix in which **all** the elements of the main diagonal are the same.
+:::
+
+$$
+\begin{pmatrix} 7 & 0 \\ 0 & 7 \end{pmatrix},
+\qquad
+\begin{pmatrix} 4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 4 \end{pmatrix},
+\qquad
+\begin{pmatrix} -3 & 0 & 0 & 0 \\ 0 & -3 & 0 & 0 \\ 0 & 0 & -3 & 0 \\ 0 & 0 & 0 & -3 \end{pmatrix}.
+$$
+
+The name comes from the fact that a scalar matrix can be written as a number  a **scalar**  multiplied to the identity matrix:
+
+$$
+\begin{pmatrix} k & 0 & 0 \\ 0 & k & 0 \\ 0 & 0 & k \end{pmatrix}
+= k\cdot \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+= k\cdot I .
+$$
+
+This factorization is very practical: when a scalar matrix appears in a calculation, it is taken $k$ as a common factor and only the identity remains, which does not bother.
+
+## Identity or Unity Matrix
+
+::: {.callout-note}
+## Definition of identity matrix
+
+The **identity Matrix**, also called **unit Matrix**, is the scalar matrix whose elements of the main diagonal are all $1$. It is denoted by $I$, or by $I_n$ if you want to specify the order:
+
+$$
+I_1=\begin{pmatrix} 1 \end{pmatrix},\quad
+I_2=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},\quad
+I_3=\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+I_4=\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
+$$
+
+There is an identity matrix of each order, and its trace is $\operatorname{tr}(I_n)=n$.
+:::
+
+::: {.callout-important}
+## Identity is the $1$ of matrices
+
+The reason this matrix has its own name and symbol is the following property, which we will demonstrate in part 10:
+
+$$
+I_m\cdot A = A \qquad\text{and}\qquad A\cdot I_n = A
+$$
+
+for any matrix $A$ of dimension $m\times n$. That is, multiplying by identity ** changes nothing **, exactly like multiplying a number by $1$.
+
+Hence the identity is the **neutral element of the matrix product**, the null matrix is the neutral element of the sum. And hence also the definition of inverse matrix that we will see in part 14: $A^{-1}$ is the matrix that meets $A\cdot A^{-1}=A^{-1}\cdot A=I$, in the same way that the inverse of a number is the one by which you have to multiply it to obtain $1$.
+
+In access tests, half a dozen matrix equations are solved using only this property. It should be completely automated.
+:::
+
+## How Some Guys Fit Into Each Other
+
+The above types are not independent: they form a chain of increasingly particular cases.
+
+$$
+\text{identity} \subset \text{scalar} \subset \text{diagonal} \subset
+\begin{cases} \text{triangular Top} \\ \text{lower Triangular} \end{cases}
+\subset \text{square}
+$$
+
+Every identity matrix is scalar; every scalar is diagonal; every diagonal is both upper triangular and lower triangular; and all of them are square. The implications ** are not** work the other way around: there are diagonal matrices that are not scalar, like $\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}$, and triangular matrices that are not diagonal, like any with a non-zero element outside of the diagonal.
+
+A case that should be resolved in advance: the **null matrix of order $n$** is scalar (with $k=0$), diagonal, upper triangular, lower triangular and symmetrical. It is, along with identity, the matrix that accumulates the most labels.
+
+### Example 1. Classification of four square matrices
+
+$$
+A=\begin{pmatrix} 2 & 0 & 0 \\ 0 & -7 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+B=\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+C=\begin{pmatrix} -1 & 0 & 0 \\ 2 & 3 & 0 \\ 4 & 6 & 9 \end{pmatrix},\quad
+D=\begin{pmatrix} 3 & 5 & -2 \\ 0 & 1 & 7 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+
+- $A$ has zeros at all positions outside the diagonal, then is **diagonal** (and thus upper triangular and lower triangular). It is not scalar, because $2$, $-7$ and $1$ are not the same. Its trace is $2-7+1=-4$.
+- $B$ is diagonal with all diagonal elements equal to $1$: is the **identity Matrix** of order $3$, and consequently scale and diagonal. Its trace is $3$.
+- $C$ it has zeros all over the area above the diagonal, then it is ** lower triangular**. It is not diagonal, because $c_{21}=2\ne 0$. Its trace is $-1+3+9=11$.
+- $D$ it has zeros in the entire area below the diagonal: it is ** top triangular**. That $d_{33}=0$ does not prevent it, because the definition does not put conditions on the diagonal. Its trace is $3+1+0=4$.
+
+### Example 2. Build matrices with conditions
+
+**a)** Write a diagonal matrix of order $4$ that meets $a_{22}=7$.
+
+Just put a $7$ in the second position of the diagonal, anything on the rest of the diagonal and zeros out. For example:
+
+$$
+\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 7 & 0 & 0 \\ 0 & 0 & -2 & 0 \\ 0 & 0 & 0 & 5 \end{pmatrix}
+$$
+
+There are endless valid answers, and that’s why the statement says “write one.”
+
+**b)** Write an upper triangular matrix with three columns whose non-zero elements meet $a_{ij}=i+j$.
+
+When asking for three columns and being triangular, it is understood square of order $3$. The elements that can be non-zero are those of the diagonal and those above, that is, those that comply $i\le j$; in them we put $a_{ij}=i+j$, and in the rest, zeros:
+
+$$
+\begin{pmatrix} 2 & 3 & 4 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}
+$$
+
+Compare with the example in part 1, where law $a_{ij}=i+j$ applied to ** all** positions and a symmetrical matrix came out. The same formula, restricted to one zone, produces a completely different type of matrix.
+
+**c)** Writes a scalar matrix of order $3$ whose trace is valid $-12$.
+
+If it is scalar, its three diagonal elements are equal to true $k$, so $\operatorname{tr}(A)=3k=-12$, hence $k=-4$:
+
+$$
+\begin{pmatrix} -4 & 0 & 0 \\ 0 & -4 & 0 \\ 0 & 0 & -4 \end{pmatrix} = -4\,I_3 .
+$$
+
+Here, unlike the previous sections, the answer is **unique**.
+
+## Advance: symmetrical, antisymmetric, regular and singular
+
+To complete the map, four more tags that will be developed in later sections but that it is convenient to know already, because they appear in the classifier and in many statements.
+
+::: {.callout-note}
+## Four types that are studied later
+
+- **symmetric matrix**: square matrix matching its transpose, $A=A^{t}$, which equals to $a_{ij}=a_{ji}$ for all indices. The elements placed in symmetrical positions with respect to the main diagonal are equal, so that the matrix “reflects” on its diagonal. Example: $\begin{pmatrix} 1 & 4 \\ 4 & 3 \end{pmatrix}$. It is studied in part 6.
+- **Antisymmetric matrix**: square matrix whose transpose coincides with its opposite, $A^{t}=-A$, that is, $a_{ij}=-a_{ji}$. As a consequence, **all elements of the main diagonal are zero**, since $a_{ii}=-a_{ii}$ forces $a_{ii}=0$; in particular its trace is always $0$. Example: $\begin{pmatrix} 0 & 5 \\ -5 & 0 \end{pmatrix}$. It is studied in part 6.
+- **Regular matrix** (or inversible): square matrix having **inverse matrix**, i.e. for which there is another matrix $B$ with $A\cdot B=B\cdot A=I$. It is discussed in part 14.
+- **Singular matrix**: square matrix that ** does not** have inverse. Every square matrix is either regular or singular, and there is no middle ground.
+:::
+
+These last two labels are of a different nature from the previous ones. Whether a matrix is triangular or diagonal is seen at a glance: just look where the zeros are. Whether it is regular or singular ** is not seen**: you have to calculate something, either the rank (part 12) or the determinant, and only then can you decide. For example, $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ it looks perfectly normal and yet is singular, because its second row is twice the first and provides no new information.
+
+A useful notice for later: in the matrices **triangular and diagonal** if there is a quick criterion, which we will justify when it touches. A triangular matrix is regular if and only if** any** element of its main diagonal is zero. So the matrix $D$ of example 1, with a zero on the diagonal, will be singular.
+
+### Applet · Notable square matrices {.unnumbered}
+
+Choose a square matrix type in the gallery and the applet generates an example, highlights the main and secondary diagonals, and displays the order and trace. Then modify some element and see which labels are preserved and which are lost: it is the best way to understand that changing a single zero can take a matrix from the family of diagonals but leave it within that of triangulars.
+
+::: {#panel-cuadradas .applet-panel data-applet-mtx="cuadradas"}
+:::
+
+## Typical mistakes
+
+::: {.callout-caution}
+## 5 Common Confusions
+
+**Change “upper” to “lower.”** It is called triangular** superior** to that with the numbers above and zeros below. Always think about where the triangle of numbers is, not where the zeros are.
+
+**Require that the diagonal be non-zero.** Neither the triangles nor the diagonals ask for anything on the main diagonal. A matrix with zeros on the diagonal can be perfectly triangular or diagonal; what happens is that then it will be singular.
+
+**Confusing diagonal with scalar.** Diagonal means "zeros off the diagonal". Scaling also means “all of the diagonal equal.” The second is a particular case of the first.
+
+**Believe that the trace is a matrix.** Trace is a number. Writing $\operatorname{tr}(A)=\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$ makes no sense; the right thing would be $\operatorname{tr}(A)=4$.
+
+**Decide by eye if a matrix is regular.** Regularity is not seen in the arrangement of zeros except in triangular cases. You have to calculate rank or determinant and justify it; in an access test, affirming it without calculation does not score.
+:::
+
+::: {.callout-tip}
+## Why these types matter so much in practice
+
+Diagonal matrices are those that describe processes **independent**: each variable evolves on its own, without mixing with the others. If a matrix of an economic or population model turns out to be diagonal, the problem breaks down into several problems of a single variable, much easier.
+
+Triangular matrices are the natural result of **gauss's method**: to scale a matrix is precisely to transform it into a triangular one without changing the essential information. The whole part 13 consists of doing that, and it works because in a triangular matrix the information is read at a glance.
+
+The identity matrix is the objective of the ** Gauss-Jordan method** of part 15: it starts from $(A\mid I)$ and operates until the left part is converted into the identity; what appears on the right is the inverse. And the property $A\cdot I=I\cdot A=A$ is the one that allows to solve for matrices in the equations of part 16.
+
+Finally, the trace and determinant are the two numbers that summarize a square matrix. In later courses it is discovered that both are related to so-called eigenvalues, which are those that govern the long-term behavior of matrix models: which population stabilizes, which process triggers y which process is extinguished.
+:::
+
+## Summary of paragraph
+
+- In a square matrix of order $n$, the **main Diagonal** the Elements Form $a_{ii}$ and the **secondary Diagonal** the elements with $i+j=n+1$.
+- The **trace**, $\operatorname{tr}(A)$, is the sum of the elements of the main diagonal. It is a number, exists only for square matrices and meets $\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$, $\operatorname{tr}(kA)=k\operatorname{tr}(A)$ and $\operatorname{tr}(A^{t})=\operatorname{tr}(A)$.
+- A matrix is **upper triangular** if $a_{ij}=0$ for $i>j$ and **lower triangular** if $a_{ij}=0$ for $i<j$.
+- A matrix is **diagonal** if $a_{ij}=0$ for $i\ne j$, i.e. if it is both upper and lower triangular. It is **scalar** if in addition all elements of the diagonal are equal, and **identity** if those elements are all valid $1$.
+- The chain identity $\subset$ scalar $\subset$ diagonal $\subset$ triangular $\subset$ squared is met, and no implication is reversible.
+- The identity matrix is the **neutral element of the product**: $I\cdot A=A\cdot I=A$. The null matrix is the sum.
+- They are called **symmetric** if $A=A^{t}$, **antisymmetric** if $A^{t}=-A$ (with zero diagonal and zero trace), **regular** if it is inverse and **single** if you don't have it. The last two are not recognized with the naked eye: you have to calculate.
+
+## Proposed exercises
+
+1. For each matrix, it indicates its order, all the types to which it belongs and its trace:
+$$
+A=\begin{pmatrix} 2 & 0 & 0 \\ 0 & -7 & 0 \\ 0 & 0 & 1 \end{pmatrix},\quad
+B=\begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix},\quad
+C=\begin{pmatrix} 1 & 3 & 0 & 3 \\ 0 & 2 & 4 & 6 \\ 0 & 0 & 3 & 2 \\ 0 & 0 & 0 & 7 \end{pmatrix},\quad
+D=\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.
+$$
+
+2. Write the elements of the main diagonal and the secondary diagonal of
+$$
+M=\begin{pmatrix} 2 & 0 & 3 & 0 \\ 3 & 2 & 1 & 0 \\ 2 & 1 & 3 & 1 \\ 0 & 0 & 1 & 2 \end{pmatrix}
+$$
+and calculate your trace.
+
+3. Write a diagonal matrix of order $3$ whose trace is $10$ and in which no element of the diagonal is zero. Is your answer the only one?
+
+4. Writes a scalar matrix of order $4$ whose trace is valid $22$. Is it unique now?
+
+5. Let $A$ be a square matrix of order $3$ with $\operatorname{tr}(A)=6$. Calculate $\operatorname{tr}(5A)$, $\operatorname{tr}(A^{t})$ and $\operatorname{tr}(A+I_3)$, justifying each result.
+
+6. Reason whether the following statements are true or false: a) every upper triangular matrix is diagonal; b) every diagonal matrix is triangular superior; c) the null matrix of order $3$ is scalar; d) an antisymmetric matrix may have trace $5$; e) the trace of $I_5$ is $1$.
+
+7. Write a square matrix of order $3$, with $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ and $a_{31}=2$, which is antisymmetric. Check that your trace is zero.
+
+8. Let $T$ be an upper triangular matrix of order $3$ whose main diagonal is $(2,\,k,\,5)$. For what values of $k$ can you assure that $T$ is regular? What happens if $k=0$?
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $A$ is square of order $3$ and ** diagonal**, then also triangular upper and lower; it is not scalar because the elements of the diagonal are distinct $\operatorname{tr}(A)=2-7+1=-4$.
+
+$B$ it is square in order $2$, diagonal and also **scale**, since both diagonal elements are valid $5$; it can be written $B=5I_2$. It's not the identity. $\operatorname{tr}(B)=10$.
+
+$C$ is square of order $4$ and **triangular Top**; is not diagonal because there are non-zero elements above the diagonal. $\operatorname{tr}(C)=1+2+3+7=13$.
+
+$D$ is the **null matrix** of order $2$: is square, null, diagonal, scalar (with $k=0$), upper triangular, lower triangular, symmetrical and antisymmetric. $\operatorname{tr}(D)=0$. It is also singular, because a triangular matrix with zeros on the diagonal has no inverse.
+
+**2.** The main diagonal is formed by $m_{11}=2$, $m_{22}=2$, $m_{33}=3$ and $m_{44}=2$. The secondary diagonal is formed by the elements with $i+j=5$: $m_{14}=0$, $m_{23}=1$, $m_{32}=1$ and $m_{41}=0$. The trace is $2+2+3+2=9$.
+
+**3.** For example,
+$$
+\begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix},
+$$
+$2+3+5=10$ and no diagonal element is zero. **No** is unique: any non-null three numbers added together $10$ serve, such as $(1,4,5)$ or $(-1,4,7)$.
+
+**4.** If it is scalar of order $4$, its four diagonal elements are worth the same, $k$, and $4k=22$, from where $k=5{,}5$. The matrix is
+$$
+\begin{pmatrix} 5{,}5 & 0 & 0 & 0 \\ 0 & 5{,}5 & 0 & 0 \\ 0 & 0 & 5{,}5 & 0 \\ 0 & 0 & 0 & 5{,}5 \end{pmatrix} = 5{,}5\,I_4 ,
+$$
+and this time it is **single**: the condition of being scalar fixes all elements as soon as the trace is known.
+
+**5.** Applying the properties:
+
+- $\operatorname{tr}(5A)=5\operatorname{tr}(A)=5\cdot 6=30$, because by multiplying the matrix by $5$ each element of the diagonal is multiplied by $5$.
+- $\operatorname{tr}(A^{t})=\operatorname{tr}(A)=6$, because when transposing the main diagonal is not altered.
+- $\operatorname{tr}(A+I_3)=\operatorname{tr}(A)+\operatorname{tr}(I_3)=6+3=9$, since the sum trace is the sum of the traces and the order identity $3$ has a trace $3$.
+
+**6.** (a) **False**: $\begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ is triangular and not diagonal. b) **True**: if all elements outside the diagonal are zero, in particular those below. c) **True**: is diagonal with all diagonal elements equal to $0$, then it's climbing with $k=0$. (d) **False**: in an antisymmetric matrix the diagonal is zeros, so its trace is always $0$. (e) **False**: $\operatorname{tr}(I_5)=1+1+1+1+1=5$; in general $\operatorname{tr}(I_n)=n$.
+
+**7.** Since it is antisymmetric, the diagonal is zero and the symmetrical positions are opposite. From $a_{12}=1$ it comes out $a_{21}=-1$; from $a_{23}=-3$ it comes out $a_{32}=3$; from $a_{31}=2$ it comes out$a_{13}=-2$. The data $a_{22}=0$ is consistent with the null diagonal:
+$$
+\begin{pmatrix} 0 & 1 & -2 \\ -1 & 0 & -3 \\ 2 & 3 & 0 \end{pmatrix}
+$$
+His plan is $0+0+0=0$, as it should be.
+
+**8.** A triangular matrix is regular exactly when ** no** element of its main diagonal is zero. Here the elements are $2$, $k$ and $5$; the first two and the last are already non-zero, so the condition is reduced to $k\ne 0$.
+
+If $k=0$, the matrix has a zero on the diagonal and becomes **singular**: it has no inverse. In part 12 you will see the background reason, which is that in that case its range is less than $3$, that is, some of its rows does not provide new information.
+:::

@@ -1,0 +1,577 @@
+---
+title: "Topic 4.8 Conditional Probability: Formula, Tables and Product Rule"
+subtitle: "Statistics · 2nd Baccalaureate   Probability part 2"
+filename: 08-1-probabilidad-condicional
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What it means to condition one event to another, Laplace’s version and the general formula of conditioned probability, the method of contingency tables and the product rule that finally justifies weighted trees, with solved examples step by step and manipulable applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Until now all your probabilities were calculated “from scratch”, with no more information than the statement gave: an urn with so many balls, a six-sided die, a deck of forty cards. But in real life you almost never start from scratch.
+
+- The doctor does not calculate the probability that you have a disease: he or she calculates it ** knowing that your test has tested positive**.
+- The insurance company does not charge the same to all drivers: adjust the price ** knowing your age and history**.
+- The meteorologist doesn’t say “it rains 15% of the days of the year”: he says how likely it is to rain **knowing** the pressure, humidity and temperature of today.
+
+In all three cases the same thing happens: ** new information appears and the probabilities change **. Formalizing this change is the object of this section, and it is, without exaggeration, the most profitable concept of the whole subject: from it will come the product rule, independence, the total probability theorem and the Bayes theorem.
+
+::: {.callout-important}
+## Why this is the focus of the topic
+
+Everything you've done so far (Laplace, properties, rule of addition) was about **a** experiment seen at once. Conditioned probability allows you to reason ** in stages**: first I know one thing, then I update. The four remaining sections of the topic are consequences of this single idea.
+:::
+
+## Definition and notation
+
+The probability of an event $B$ **when it is known to have taken place** another event $A$ it is called **conditional Probability**. It is written $P(B\mid A)$ and reads “likelihood of $B$ conditioned on $A$”, or “likelihood of $B$ given $A$”.
+
+::: {.callout-note}
+## Definition: conditional probability (Laplace version)
+
+When calculating conditional probabilities using Laplace's rule, note that the ** new sample space** $E'$ coincides with the event $A$. From there it comes directly:
+
+$$
+P(B\mid A) = \frac{n(A\cap B)}{n(A)} = \frac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)}
+$$
+
+In other words: ** favorable cases to $B$ within $A$**, divided by ** the cases of $A$**.
+:::
+
+Read the formula again y notice what has disappeared: the cardinal of $E$. Everything that is left out of $A$ ** ceases to exist **. Here’s the mental picture you need to install:
+
+::: {.callout-tip}
+## The phrase for the chalkboard
+
+**To condition is not to multiply or divide by a magic number: it is to change the universe.** The event to which you condition becomes your new sample space, and within it you re-count as always.
+:::
+
+It is convenient to order the notation from the beginning, because 90% of the errors in this section are errors of reading, not of calculation:
+
+| Writing | Read | What **you know** | What you ** ask ** |
+|---|---|---|---|
+| $P(B)$ | probability of $B$ | nothing | if it occurs $B$ |
+| $P(B\mid A)$ | probability of $B$ given $A$ | what has happened $A$ | if it occurs $B$ |
+| $P(A\mid B)$ | probability of $A$ given $B$ | what has happened $B$ | if it occurs $A$ |
+| $P(A\cap B)$ | probability of $A$ and $B$ | nothing | if they occur **the two** |
+
+: How to read each of the four expressions
+
+::: {.callout-warning}
+## Golden rule of notation
+
+**Behind the bar is the data you already have.** Before you write anything, ask yourself: “What does the statement that has already happened tell me?”. This goes to the right of the $\mid$. If you get used to it, you will not confuse $P(A\mid B)$ with $P(B\mid A)$ again, and you will see in the next file that this confusion is capable of condemning an innocent.
+:::
+
+A vocabulary detail: vertical bar notation, $P(B\mid A)$, is the one we will always use here, but in many books you will find the inclined bar, $P(B/A)$. They mean exactly the same thing. The vertical bar is preferred because the inclined is visually confused with a split, and to condition ** not** is to split the event.
+
+### Applet · What it means to condition {.unnumbered}
+
+Choose a sample space, mark the event to which you condition and observe how the universe shrinks: the outside squares are turned off and the denominator changes.
+
+::: {#panel-condicional .applet-panel data-applet-est4="condicional"}
+:::
+
+## The general formula
+
+Laplace's version of conditional probability is only valid when all elementary events are equiprobable, because it counts cases. Let’s free it from that condition with a purely algebraic trick: divide numerator and denominator by the cardinal of $E$.
+
+$$
+P(B\mid A) = \frac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)}
+= \frac{\operatorname{card}(A\cap B)/\operatorname{card}(E)}{\operatorname{card}(A)/\operatorname{card}(E)}
+$$
+
+But each of those two ratios is, by Laplace, a probability. And so we get the valid formula **always**, whether or not there is equiprobability:
+
+::: {.callout-note}
+## General definition of conditional probability
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)} \qquad \text{with } P(A) > 0
+$$
+
+and symmetrically,
+
+$$
+P(A\mid B) = \frac{P(A\cap B)}{P(B)} \qquad \text{with } P(B) > 0
+$$
+:::
+
+Look at what we just won. The first version needed to be able to count equally probable cases; this second one only needs to be counted **odds**, they come from where they come: from Laplace, from a relative frequency observed or from a datum that gives the statement.
+
+::: {.callout-caution}
+## Important observation about the denominator
+
+Conditioning an event with zero probability ** makes no sense**, just as it makes no sense to ask “knowing that something impossible has happened”. This is why the definition requires $P(A)>0$. It is not a technicality to decorate: if in an exercise you get a null denominator, it is that you have raised conditioning badly.
+:::
+
+Before the examples, three properties that are deduced from the definition and that should be located, because they say something very reassuring: ** Once the conditioning factor is fixed, the conditioned probability behaves as a normal probability **.
+
+$$
+P(\varnothing \mid A) = 0, \qquad P(E \mid A) = 1, \qquad P(A\mid A) = 1
+$$
+
+$$
+P(\overline{B}\mid A) = 1 - P(B\mid A)
+$$
+
+$$
+P(B_1 \cup B_2 \mid A) = P(B_1\mid A) + P(B_2 \mid A) - P(B_1\cap B_2\mid A)
+$$
+
+::: {.callout-tip}
+## What those three properties say
+
+That within the new universe $A$ ** everything works the same **: there is a sure event (which is now $A$ itself), an impossible event, an opposite that remains of 1 and a rule of the sum identical to the one you already know. Conditioning doesn’t break the rules of the game: it just changes the board. This also means that the “at least” strategy remains valid: $P(\text{at least one}\mid A) = 1 - P(\text{none}\mid A)$.
+:::
+
+### The class of 22 students
+
+**Enunciated.** In a class of 22 students, 7 are basketball fans, 12 are soccer fans and 6 are sports fans. If a student is chosen at random, calculate the probability that:
+
+a) be a football fan, knowing that basketball is too;
+b) i am a football fan, knowing that **** it is not basketball.
+
+::: {.callout-warning}
+## Ambiguity blocking the middle class
+
+The mathematical convention is that**all 7 basketball fans include the 6 who are fans of both sports**. Many students, on the other hand, read “7 only basketball”. If they interpret it this way, they add up $7+12+6=25>22$ and block themselves without understanding why. When a statement says “7 are basketball fans,” it is describing the entire event $A$, not the exclusive part $A - B$. The contingency table dissolves the ambiguity in ten seconds.
+:::
+
+**Step 1. I define events with letters.**
+
+$$
+A = \text{“Being a basketball fan”}, \qquad \overline{A} = \text{“Don’t be a basketball fan.”}
+$$
+
+$$
+B = \text{“Being a football fan”}
+$$
+
+**Step 2. I check that the experiment is regular.** All students are equally likely to be chosen, so I can use Laplace and count people.
+
+**Step 3. Mandatory preliminary step: the contingency table.** Before calculating anything, I order the 22 students.
+
+| | Football Yes | Football No | Total |
+|---|---|---|---|
+| **Basketball yes ($A$)** | 6 | 1 | 7 |
+| **Basketball no ($\overline{A}$)** | 6 | 9 | 15 |
+| **Total** | 12 | 10 | 22 |
+
+: Class contingency table of 22 students
+
+The cells that did not give the statement are obtained ** by differences **, and in this order: $7-6=1$, $12-6=6$, $22-7=15$, $15-6=9$. With the table in front, the statement is no longer ambiguous and the two paragraphs are read directly.
+
+**Step 4. Subparagraph (a).** To condition $A$ means **to look only at the first row**, whose total is 7:
+
+$$
+P(B\mid A) = \frac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)} = \frac{6}{7} \approx 0{,}857
+$$
+
+**Step 5. Subparagraph (b).** To condition $\overline{A}$ means **to look only at the second row**, whose total is 15:
+
+$$
+P(B\mid \overline{A}) = \frac{\operatorname{card}(\overline{A}\cap B)}{\operatorname{card}(\overline{A})} = \frac{6}{15} = \frac{2}{5} = 0{,}4
+$$
+
+**Step 6. Comparison of the three values.** Here is the interesting thing about the exercise:
+
+$$
+P(B) = \frac{12}{22} \approx 0{,}545
+$$
+
+$$
+P(B\mid A) = \frac{6}{7} \approx 0{,}857 \quad \text{(go up)}
+$$
+
+$$
+P(B\mid \overline{A}) = \frac{6}{15} = 0{,}400 \quad \text{(low)}
+$$
+
+Knowing that someone likes basketball **increases** likelihood of liking football; knowing you don't like it **the Decline**. As information modifies the outcome, events are **dependent**.
+
+**Step 7. Formal verification of dependency.**
+
+$$
+P(A)\cdot P(B) = \frac{7}{22}\cdot\frac{12}{22} \approx 0{,}174
+\qquad \text{in front of} \qquad
+P(A\cap B) = \frac{6}{22} \approx 0{,}273
+$$
+
+They don't match, so the events are dependent. This check is the criterion that we will systematize in the following file.
+
+**Final comment.** Look at the structure of the result: $P(B\mid A)$ and $P(B\mid \overline{A})$ afrika **one on each side** of $P(B)$, and $P(B)$ is exactly the weighted average of the two, with weights $\tfrac{7}{22}$ and $\tfrac{15}{22}$:
+
+$$
+\frac{7}{22}\cdot\frac{6}{7} + \frac{15}{22}\cdot\frac{6}{15} = \frac{6}{22} + \frac{6}{22} = \frac{12}{22} = P(B) \ \checkmark
+$$
+
+It is not a coincidence or a trick: it is the **total Probability Theorem**, that you will see formalized in the next section of the topic. You're already using it.
+
+### Applet · Class of 22 students {.unnumbered}
+
+Change the three data of the statement (amateurs to each sport and both) and observe two things: when the table becomes impossible because a cell would come out negative, and how $P(B\mid A)$ and $P(B\mid\overline{A})$ are always placed on both sides of $P(B)$.
+
+::: {#panel-clase22 .applet-panel data-applet-est4="clase22"}
+:::
+
+### With odds instead of counts
+
+**Enunciated.** A study on heart disease has established that the probability of suffering high blood pressure is $0{,}2$ and that of suffering both ailments is $0{,}05$. Chosen at random, what is the probability that you have heart disease knowing that you have problems with hypertension?
+
+**Step 1. Events.**
+
+$$
+A = \text{‘suffering from hypertension’}, \qquad B = \text{‘heart disease’}
+$$
+
+**Step 2. I translate the data.** "The probability of suffering from hypertension" is $P(A)$; "that of suffering both ailments" is that of the **intersection**:
+
+$$
+P(A) = 0{,}2, \qquad P(A\cap B) = 0{,}05
+$$
+
+**Step 3. I identify what they ask of me.** “Let him suffer from heart disease **knowing that** he has hypertension”: what I already know goes behind the bar, so they ask of me $P(B\mid A)$.
+
+**Step 4. I use the general formula.**
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)} = \frac{0{,}05}{0{,}2} = 0{,}25 = 25\ \%
+$$
+
+**Final comment.** Notice here ** there was nothing to tell **: we don’t know how many people participated in the study, nor how many were hypertensive. We only had two probabilities, and the overall formula has worked the same. That is precisely why we have moved from the Laplace version to the general version. A quick mind control so as not to be mistaken in formula: the result, $0{,}25$, must be ** greater or equal ** than $P(A\cap B) = 0{,}05$, because by conditioning we have reduced the universe and the same amount is divided among fewer cases. If you split a number **minor** than the intersection, you've turned the fraction upside down.
+
+::: {.callout-caution}
+## Classic Numerical Trap
+
+A conditional probability **never** can be greater than 1. If it comes out $1{,}4$, you have discovered nothing new: you have divided by the wrong number, almost certainly because you have put the probability of the intersection instead of the conditioning factor in the denominator. Remember that always $A\cap B \subseteq A$, and therefore $P(A\cap B)\le P(A)$: the numerator of a conditioned never exceeds its denominator.
+:::
+
+### Applet · The general formula with probabilities {.unnumbered}
+
+Enter $P(A)$, $P(B)$ and $P(A\cap B)$ (accept decimals with comma, fractions and percentages) and the applet calculates the two conditionals, warning if the data are incompatible with each other.
+
+::: {#panel-cond-prob .applet-panel data-applet-est4="condProb"}
+:::
+
+## Contingency tables
+
+There is a very effective method for calculating conditional probabilities and compound event probabilities: organizing the data into a double-entry table called the **contingency table**. It is neither a minor technique nor an auxiliary drawing; in two-character problems it is by far the fastest and least error producing path.
+
+::: {.callout-note}
+## The procedure, in five steps
+
+1. **Organize** the data into a double-entry table with the two variables (one in rows, one in columns).
+2. **Complete** the missing cells, so that sums of rows and columns give corresponding totals.
+3. **Check** that the experiment is regular, so you can use Laplace.
+4. **Define** events with letters.
+5. **Extract ** from the table the necessary data.
+:::
+
+And here is the trick that turns the table into a conditioning machine:
+
+::: {.callout-tip}
+## To condition is to choose a row or a column
+
+**To condition is to choose a row or column and use its total as a new denominator.** If you condition “child,” your world is the “Children” column and the denominator is its total. If you condition “blue eyes,” your world is the “Blue Eyes” row and the denominator is the total of that row. The large total of the table is only used for the conditional probabilities ** not **.
+:::
+
+It is worth writing down the full correspondence between what the statement asks for and what to look at in the table, because it is literally all you need:
+
+| What the Statement Asks | Numberer | Denominator |
+|---|---|---|
+| $P(A)$ | total of the row or column of $A$ | big Total |
+| $P(A\cap B)$ | cell of the crossing of $A$ and $B$ | big Total |
+| $P(B\mid A)$ | cell of the crossing of $A$ and $B$ | total of $A$ |
+| $P(A\mid B)$ | cell of the crossing of $A$ and $B$ | total of $B$ |
+
+: What to look at the table according to what you ask
+
+Notice the third and fourth rows: ** The numerator is the same **. The two conditionals share the crossing square and differ only in the total by which they divide. From there, in the next file, the whole matter of conditioning asymmetry will come out.
+
+### Applet · Contingency Tables Laboratory {.unnumbered}
+
+Change the four counts and observe how they move $P(A\mid B)$ and $P(B\mid A)$: they almost never match, and only do so when the two marginal totals are equal.
+
+::: {#panel-contingencia-lab .applet-panel data-applet-est4="contingenciaLab"}
+:::
+
+### Births in a hospital
+
+**Enunciated.** In one hospital there have been 200 births. 105 are children and of these, 21 have blue eyes. Also, 38 of the girls born have blue eyes. Draw up the contingency table and calculate some probabilities.
+
+**Step 1. I identify the two variables:** sex (boy/girl) and eye color (blue/other color). I put one in columns and another in rows.
+
+**Step 2. I put the data that gives the statement:** the large total (200), the total of children (105), the cell children with blue eyes (21) and the cell girls with blue eyes (38).
+
+**Step 3. Complete with differences.** This is the step that must be done in order, writing the subtraction next to each number:
+
+- $105 - 21 = 84$ children of another eye color.
+- $200 - 105 = 95$ girls in total.
+- $95 - 38 = 57$ girls of another eye color.
+- $21 + 38 = 59$ newborns with blue eyes.
+- $200 - 59 = 141$ newborns of another eye color.
+
+| | Children | Girls | Total |
+|---|---|---|---|
+| **Blue Eyes** | 21 | 38 | 59 |
+| **Other Color** | 84 | 57 | 141 |
+| **Total** | 105 | 95 | 200 |
+
+: Contingency table of 200 births
+
+**Step 4. Control of the table.** The two rows add up $59+141=200$ and the two columns add $105+95=200$. Cuadra, so I can continue.
+
+**Step 5. Simple probability** (denominator: the grand total):
+
+$$
+P(\text{not blue}) = \frac{141}{200} = 0{,}705
+$$
+
+**Step 6. Conditional probabilities.** Here is the power of the method: just look at the correct row or column.
+
+$$
+P(\text{blues}\mid \text{child}) = \frac{21}{105} = 0{,}20
+$$
+
+$$
+P(\text{blues}\mid \text{girl}) = \frac{38}{95} = 0{,}40
+$$
+
+$$
+P(\text{girl}\mid \text{blues}) = \frac{38}{59} \approx 0{,}644
+$$
+
+**Final comment.** Compare the last two expressions with a lot of attention, because they will return several times in the rest of the topic. **They have the same numerator, 38**, and yet they are worth $0{,}40$ and $0{,}644$. The only thing that has changed is the total for which we divide: 95 girls versus 59 blue-eyed newborns. Inverting conditioning** is not** an innocent operation.
+
+::: {.callout-important}
+## An honest fact about this example
+
+These 200 births are **a concrete sample of a concrete hospital**, not a law of nature. That 40% of girls here have blue eyes versus 20% of boys is a feature of this data. The probability we calculate is to “randomly choose one of these 200 chips,” not that of any newborn in the world. Distinguishing between the population you speak of and the sample you have in front of you is a critical thinking habit that goes far beyond this subject.
+:::
+
+### Applet · Hospital births {.unnumbered}
+
+Modify the four statement data and check how the table is filled by differences. If any cell comes out negative, the applet warns you: the statement would be impossible.
+
+::: {#panel-hospital .applet-panel data-applet-est4="hospital"}
+:::
+
+### Use of technologies
+
+**Enunciated.** 43 boys and 57 girls have been asked about the use of new technologies. Of those surveyed, 30 boys and 45 girls regularly use computers, with the rest using tablets. Calculate the probability that, chosen a young random:
+
+a) usually use a tablet;
+b) be a girl, knowing that she uses a tablet;
+c) use a computer, knowing it's small.
+
+**Step 1. Events.** I call $D$ the event “usual tablet use”. The others I will name with words to make it read better.
+
+**Step 2. Table.** The total is $43+57=100$ young. Tablet cells come out by difference: $57-45=12$ girls and $43-30=13$ boys.
+
+| | Girls | Guys | Total |
+|---|---|---|---|
+| **Computer** | 45 | 30 | 75 |
+| **Tablet** | 12 | 13 | 25 |
+| **Total** | 57 | 43 | 100 |
+
+: Contingency table of technology usage
+
+**Step 3. Subparagraph (a).** Simple probability, denominator the large total:
+
+$$
+P(D) = \frac{25}{100} = 0{,}25
+$$
+
+**Step 4. Subparagraph (b).** "Knowing that you use a tablet": my world is the ** row** "Tablet", totalling 25.
+
+$$
+P(\text{girl}\mid D) = \frac{12}{25} = 0{,}48
+$$
+
+**Step 5. Subparagraph (c).** "Knowing that he is a boy": my world is the **column** "Guys", totalling 43.
+
+$$
+P(\text{computer}\mid \text{boy}) = \frac{30}{43} \approx 0{,}698
+$$
+
+**Final comment.** Three questions, three different denominators: 100, 25 and 43. If you had divided by 100 (the most frequent error of the paragraph), you would have obtained $0{,}25$, $0{,}12$ and $0{,}30$, which ** do not answer anything of what was asked **. Before you write the fraction, say it out loud: “my world is...”. And note also that paragraph b) compares poorly if you are not careful: there are more girls than boys in the survey, so $0{,}48$ does not mean that girls use less tablet. In fact, $P(D\mid\text{girl}) = \tfrac{12}{57}\approx 0{,}211$ versus $P(D\mid\text{boy}) = \tfrac{13}{43}\approx 0{,}302$: in proportion, guys use more tablet. The asymmetry again.
+
+### Applet · Use of technologies {.unnumbered}
+
+Enter the number of boys and girls using computers in each group. The applet builds the table, calculates the six possible conditions and lets you compare them by rows and columns.
+
+::: {#panel-tecnologias .applet-panel data-applet-est4="tecnologias"}
+:::
+
+## The product rule: we finally justify the trees
+
+When you studied the weighted trees you accepted a rule without demonstration: “Along a path it multiplies.” We can justify it now. It is enough to **solve for ** $P(A\cap B)$ from the definition of conditional probability.
+
+We start from
+
+$$
+P(B\mid A) = \frac{P(A\cap B)}{P(A)}
+$$
+
+and multiply the two members by $P(A)$:
+
+::: {.callout-note}
+## Product (or compound probability) rule
+
+$$
+P(A\cap B) = P(A)\cdot P(B\mid A) = P(B)\cdot P(A\mid B)
+$$
+:::
+
+And this expression is **rule 1 of the weighted tree**. When you multiplied $\tfrac{2}{4}\cdot\tfrac{1}{3}$ in an unreturned urn, you were applying $P(A)\cdot P(B\mid A)$ without knowing it: the $\tfrac{1}{3}$ was a conditional probability.
+
+::: {.callout-tip}
+## What you just won
+
+The weighted tree has ceased to be a recipe and has become a **theorem drawn**. Each branch of the first stage is a simple probability; each subsequent branch is a probability ** conditioned** to everything that has occurred before in that path; and each leaf is the probability of an intersection. Now you know exactly what you’re writing on each site.
+:::
+
+Note further that the product rule can be read in **two directions**, and that both give the same number:
+
+$$
+P(A)\cdot P(B\mid A) = P(A\cap B) = P(B)\cdot P(A\mid B)
+$$
+
+That double reading is what will allow, at the end of the topic, to “turn” a tree: it is the germ of Bayes’ theorem.
+
+### Generalization to three events
+
+For three events, generalization is what should be demonstrated in class, because the demonstration is one line and uses only what we already have:
+
+$$
+P(A\cap B\cap C) = P(A)\cdot P(B\mid A)\cdot P(C\mid A\cap B)
+$$
+
+**Proof.** We apply the product rule to the pair formed by the event $A\cap B$ and the event $C$:
+
+$$
+P\bigl((A\cap B)\cap C\bigr) = P(A\cap B)\cdot P(C\mid A\cap B)
+$$
+
+and we substitute $P(A\cap B) = P(A)\cdot P(B\mid A)$:
+
+$$
+P(A\cap B\cap C) = P(A)\cdot P(B\mid A)\cdot P(C\mid A\cap B) \qquad \blacksquare
+$$
+
+The pattern is extended as many stages as you like: each new factor is conditioned to **all of the above**.
+
+$$
+P(A_1\cap A_2\cap\cdots\cap A_n) = P(A_1)\cdot P(A_2\mid A_1)\cdot P(A_3\mid A_1\cap A_2)\cdots P(A_n\mid A_1\cap\cdots\cap A_{n-1})
+$$
+
+::: {.callout-caution}
+## What the product rule does NOT say
+
+**No ** says that $P(A\cap B) = P(A)\cdot P(B)$. That equality, without the bar, is only true in a particular case (independent events) that we will study in the next file. Writing it without checking it is the most expensive mistake of the subject: it appears in almost all corrected exams and turns a well-posed problem into a meaningless result.
+:::
+
+### Applet · The product rule {.unnumbered}
+
+Enter $P(A)$ and $P(B\mid A)$ and check that the product matches the probability of the intersection; then invert the order y check that $P(B)\cdot P(A\mid B)$ does the same.
+
+::: {#panel-regla-producto .applet-panel data-applet-est4="reglaProducto"}
+:::
+
+### Library
+
+**Enunciated.** There are 14 women and 10 men in a library. Of these, 8 women and 5 men are reading. Selecting a random person, she calculates the probability that she is a woman and reading.
+
+**Step 1. I detect the structure.** “Be a woman ** and ** be reading” is an **intersection**: I am asked $P(A\cap B)$. Touch the product rule.
+
+**Step 2. Events and data.** There are $14+10=24$ people in total.
+
+$$
+A = \text{“Being a Woman”} \implies P(A) = \frac{14}{24} \approx 0{,}583
+$$
+
+$$
+B\mid A = \text{“Reading, knowing she’s a woman.”} \implies P(B\mid A) = \frac{8}{14} \approx 0{,}571
+$$
+
+Look at the denominator of the second datum: **14, not 24**. In conditioning “being a woman,” my world is the 14 women.
+
+**Step 3. I apply the product rule.**
+
+$$
+P(A\cap B) = P(A)\cdot P(B\mid A) = \frac{14}{24}\cdot\frac{8}{14} = \frac{8}{24} = \frac{1}{3} \approx 0{,}333
+$$
+
+**Final comment.** Notice how the 14 is cancelled: the result is simply “8 out of 24”, which is what we would have said ** directly** counting the 8 women who read among the 24 people. The product rule and direct count are the same thing viewed from two angles. The cancellation is not a coincidence of this exercise: it is the very definition of conditioned read backwards.
+
+::: {.callout-note}
+## So what is the product rule for?
+
+If the direct count does not matter, why complicate it? Because the direct count **only works when you have the whole board in front of you**. As soon as the data are given as percentages (“60% are women and 57% of them read”), there is nothing to tell and the product rule is the only way. And in the problems of several stages (two extractions, three factories) there is also no table to fill.
+:::
+
+### Coffee Shop
+
+**Enunciated.** In a coffee shop there are 12 men and 10 women. Of these people, 7 men and 4 women are drinking coffee. Chosen at random, she calculates the probability that she is a woman and is drinking coffee.
+
+**Step 1. Total people:** $12+10=22$.
+
+**Step 2. Events and data.** With $A$ = “being a woman” and $B$ = “taking coffee”:
+
+$$
+P(A) = \frac{10}{22} \approx 0{,}455, \qquad P(B\mid A) = \frac{4}{10} = 0{,}4
+$$
+
+**Step 3. Product rule.**
+
+$$
+P(A\cap B) = \frac{10}{22}\cdot\frac{4}{10} = \frac{4}{22} = \frac{2}{11} \approx 0{,}182
+$$
+
+**Step 4. Direct count control.** There are 4 women drinking coffee from 22 people: $\tfrac{4}{22}$ $\checkmark$.
+
+**Final comment.** It is worth taking advantage of this example to practice reading the full table, which here would be:
+
+| | Men | Women | Total |
+|---|---|---|---|
+| **Drink coffee** | 7 | 4 | 11 |
+| **He doesn't drink coffee** | 5 | 6 | 11 |
+| **Total** | 12 | 10 | 22 |
+
+: Cafeteria Contingency Table
+
+With it in sight you can answer questions that the statement did not ask. For example, “knowing that someone is drinking coffee, what is the probability that she is a woman?” is $P(A\mid B) = \tfrac{4}{11}\approx 0{,}364$, while $P(B\mid A) = 0{,}4$. Again two different numbers with the same numerator. And look at a curious detail of this table: the exact half of those present drink coffee, $P(B)=\tfrac{11}{22}=0{,}5$ while among women only 40% do. Drinking coffee and being a woman** are not** independent events in this café.
+
+### Applet · Library and cafeteria {.unnumbered}
+
+Change the composition of the premises and who is doing the activity. The applet shows both the product rule, the direct count and the contingency table, so you can see that all three paths lead to the same number.
+
+::: {#panel-biblioteca .applet-panel data-applet-est4="biblioteca"}
+:::
+
+## Quick Review
+
+- **To condition is to change the universe **: the conditioning event $A$ becomes the new sample space $E'$, and everything left outside stops counting.
+- Laplace version: $P(B\mid A) = \dfrac{\operatorname{card}(A\cap B)}{\operatorname{card}(A)}$, valid only with equiprobability.
+- General version, always valid: $P(B\mid A) = \dfrac{P(A\cap B)}{P(A)}$ with $P(A)>0$. Conditioning an impossible event makes no sense.
+- **Behind the bar is the information you already know.** It is the rule that avoids almost all the errors of the paragraph.
+- Once the condition is fixed, the conditioned probability has the same properties as a normal probability: opposite, rule of addition, safe event and impossible event.
+- **Contingency table**: organizes, completes by differences, checks totals, defines events, and extracts. To condition is to choose a row or column and use **its** total as denominator.
+- The two conditionals $P(A\mid B)$ and $P(B\mid A)$ share numerator (cross cell) and differ in denominator. That’s why they are almost never worth the same.
+- **Product rule**: $P(A\cap B) = P(A)\cdot P(B\mid A) = P(B)\cdot P(A\mid B)$. It is the weighted Rule 1 of the tree, already demonstrated, and extends to as many stages as you want conditioning all of the above.
+- Beware: $P(A\cap B) = P(A)\cdot P(B)$ ** not ** is the rule of the product, but a particular case that must be justified.
+
+In the following file we will study just that particular case (independence), we will settle once and for all the confusion between “independent” and “incompatible” and see how far the error of reversing a conditioning can go.

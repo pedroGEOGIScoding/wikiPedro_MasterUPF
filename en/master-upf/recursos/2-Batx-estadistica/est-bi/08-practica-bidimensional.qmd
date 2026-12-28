@@ -1,0 +1,259 @@
+---
+title: "Topic 2.8 Practice and consolidation"
+subtitle: "Statistics · 2nd Baccalaureate   Two-dimensional Statistics (Part 8 of 8)"
+filename: 08-practica-bidimensional
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "A collection of solved problems and exercises proposed to consolidate all the two-dimensional statistics. Interactive trainer, final laboratory and review itinerary."
+categories: [Statistics, Two-dimensional statistics, exercises, Lab, Coach, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## How to work this section
+
+The exercises follow the natural order of the subject. Before looking at the solution, it is convenient to:
+
+1. Draw the point cloud and tell eye what we expect.
+2. Calculate means and marginal variances.
+3. Apply the operative formula of covariance.
+4. Calculate $r$ and $r^2$ and rank them on the intensity scale.
+5. If applicable, get the regression lines.
+6. Interpret in the context of the statement.
+
+::: {.callout-tip}
+## Pedagogical Council
+
+The same data may appear several times in different sections of the exercise. Reuse previous calculations: don’t recalculate means or sums you already know.
+:::
+
+## Exploration laboratory
+
+Use the lab to test calculations, to reproduce examples from theory, or to check your own problems.
+
+### Applet · Two-dimensional laboratory {.unnumbered}
+
+::: {#panel-laboratorio .applet-panel data-applet-est2="laboratorio"}
+:::
+
+## Trainer with automatic correction
+
+The trainer offers you complete exercises and check your responses to the flight. Ideal for study before an exam.
+
+### Applet · Two-dimensional trainer {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-est2="entrenador"}
+:::
+
+## Problem solved exam type: painting
+
+In an industrial test, solvent concentration $X$ (in g/l) and drying time $Y$ (in minutes) are measured:
+
+| $x_i$ | $5$ | $10$ | $20$ | $30$ |
+|---|---|---|---|---|
+| $y_i$ | $16$ | $17$ | $18$ | $19$ |
+
+**a)** It calculates the marginal means, covariance, correlation coefficient and the two regression lines.
+
+**b)** It estimates the drying time for $X = 25$ g/l and indicates whether it is interpolation or extrapolation.
+
+**c)** Estimate the concentration needed for the drying time to be $Y = 17{,}8$ min.
+
+**Solution.**
+
+**a)** We reproduce the calculations made in the previous chapter:
+
+$$
+\bar{x} = 16{,}25,\quad \bar{y} = 17{,}5,\quad \sigma_{XY} = 10{,}625,
+$$
+
+$$
+\sigma_X^2 = 92{,}1875,\quad \sigma_Y^2 = 1{,}25,\quad r \approx 0{,}99.
+$$
+
+The two regression lines are
+
+$$
+Y|X:\ \hat{y} = 0{,}12 x + 15{,}55,\qquad X|Y:\ \hat{x} = 8{,}5 y - 132{,}5.
+$$
+
+**b)** As we want to estimate $Y$, we use $Y|X$:
+
+$$
+\hat{y}(25) = 0{,}12\cdot 25 + 15{,}55 = 18{,}55\ \text{min}.
+$$
+
+As $25 \in [5, 30]$, it is ** interpolation **: the estimated value is reliable.
+
+**c)** Now we want to estimate $X$ known $Y$, so we use $X|Y$:
+
+$$
+\hat{x}(17{,}8) = 8{,}5\cdot 17{,}8 - 132{,}5 = 18{,}8\ \text{g/l}.
+$$
+
+As $17{,}8 \in [16, 19]$, it is also interpolation.
+
+## Problem solved: hours of study and note
+
+We return to the double entry table of the topic:
+
+| Note \\ Hours | 2 | 4 | 6 |
+|---|---|---|---|
+| 4 | 6 | 2 | 0 |
+| 6 | 5 | 6 | 3 |
+| 8 | 2 | 7 | 6 |
+| 10 | 1 | 3 | 9 |
+
+**a)** Calculate the marginal means.
+
+**b)** Calculate the covariance.
+
+**c)** Calculate $r$ and $r^2$ and comment on the result.
+
+**d)** Find the line line $Y|X$ and estimate the average score for $X = 5$ hours of study.
+
+**Solution.**
+
+Add the marginal totals:
+
+- Columns ($X$): $14, 18, 18$.
+- Rows ($Y$): $8, 14, 15, 13$.
+- Total: $N = 50$.
+
+**a)** Marginal averages:
+
+$$
+\bar{x} = \dfrac{14\cdot 2 + 18\cdot 4 + 18\cdot 6}{50} = 4{,}16,\qquad \bar{y} = \dfrac{8\cdot 4 + 14\cdot 6 + 15\cdot 8 + 13\cdot 10}{50} = 7{,}32.
+$$
+
+**b)** Addition of $n_{ij}\, x_j\, y_i$ by going through the box:
+
+| $Y \backslash X$ | 2 | 4 | 6 |
+|---|---|---|---|
+| 4 | $6\cdot 2\cdot 4 = 48$ | $2\cdot 4\cdot 4 = 32$ | $0$ |
+| 6 | $5\cdot 2\cdot 6 = 60$ | $6\cdot 4\cdot 6 = 144$ | $3\cdot 6\cdot 6 = 108$ |
+| 8 | $2\cdot 2\cdot 8 = 32$ | $7\cdot 4\cdot 8 = 224$ | $6\cdot 6\cdot 8 = 288$ |
+| 10 | $1\cdot 2\cdot 10 = 20$ | $3\cdot 4\cdot 10 = 120$ | $9\cdot 6\cdot 10 = 540$ |
+
+$$
+\sum n_{ij}\, x_j\, y_i = 48 + 32 + 60 + 144 + 108 + 32 + 224 + 288 + 20 + 120 + 540 = 1616.
+$$
+
+$$
+\sigma_{XY} = \dfrac{1616}{50} - 4{,}16\cdot 7{,}32 = 32{,}32 - 30{,}45 \approx 1{,}87.
+$$
+
+**c)** Marginal variances (using the operating formula):
+
+$$
+\sigma_X^2 = \dfrac{14\cdot 4 + 18\cdot 16 + 18\cdot 36}{50} - 4{,}16^2 \approx 20{,}00 - 17{,}31 \approx 2{,}69.
+$$
+
+$$
+\sigma_Y^2 = \dfrac{8\cdot 16 + 14\cdot 36 + 15\cdot 64 + 13\cdot 100}{50} - 7{,}32^2 \approx 57{,}84 - 53{,}58 \approx 4{,}26.
+$$
+
+$$
+\sigma_X \approx 1{,}64,\quad \sigma_Y \approx 2{,}06,\qquad r = \dfrac{1{,}87}{1{,}64\cdot 2{,}06} \approx 0{,}55,\qquad r^2 \approx 0{,}30.
+$$
+
+Moderate ** positive correlation**: there is a direct relationship between study hours and note, although a $30\ \%$ of note variability is explained linearly by the hours.
+
+**d)** Line $Y|X$:
+
+$$
+b_{YX} = \dfrac{1{,}87}{2{,}69} \approx 0{,}70,\qquad a_{YX} = 7{,}32 - 0{,}70\cdot 4{,}16 \approx 4{,}41.
+$$
+
+$$
+\hat{y} = 0{,}70 x + 4{,}41.
+$$
+
+To $X = 5$:
+
+$$
+\hat{y}(5) = 0{,}70\cdot 5 + 4{,}41 = 7{,}91.
+$$
+
+Since $5$ is within the observed range, it is an interpolation; an average note close to $8$ would be estimated.
+
+## Proposed exercises
+
+**1.** Ten students score hours of sleep ($X$) and minutes of delay upon arrival at the institute ($Y$):
+
+| $x_i$ | $4$ | $5$ | $5$ | $6$ | $6$ | $7$ | $7$ | $8$ | $8$ | $9$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $y_i$ | $30$ | $25$ | $20$ | $22$ | $15$ | $18$ | $12$ | $10$ | $8$ | $5$ |
+
+a. Draw the cloud.
+b. Calculate $\bar{x}, \bar{y}, \sigma_X, \sigma_Y, \sigma_{XY}, r$ and $r^2$.
+c. Discuss the sign and intensity of the association.
+d. Find the two regression lines.
+e. Estimate the expected delay for $X = 6{,}5$ hours of sleep.
+
+**2.** The following table shows, for $30$ families, the number of people ($X$) and the monthly expenditure on the purchase in euros ($Y$):
+
+| $Y \backslash X$ | 2 | 3 | 4 |
+|---|---|---|---|
+| 200 | 3 | 1 | 0 |
+| 300 | 4 | 3 | 1 |
+| 400 | 2 | 4 | 3 |
+| 500 | 1 | 2 | 6 |
+
+a. Find the marginal totals.
+b. It calculates marginal means, marginal variances and covariance.
+c. Get $r$ and comment on the relationship.
+d. How much is a family of $5$ estimated to spend? Is it interpolation or extrapolation?
+
+**3.** In one examination, two regression lines have been studied:
+
+$$
+Y|X:\ y = 0{,}75 x + 2,\qquad X|Y:\ x = 0{,}5 y + 3.
+$$
+
+a. Calculate the center of gravity $(\bar{x}, \bar{y})$.
+b. Get $r^2$ and $r$.
+c. Determine the sign of the association.
+d. Check that the two lines are effectively cut in $(\bar{x}, \bar{y})$.
+
+**4.** The times $Y$ (in seconds) that a certain chemical reaction takes to complete at different temperatures $X$ (in degrees Celsius) are:
+
+| $x_i$ | $20$ | $30$ | $40$ | $50$ | $60$ |
+|---|---|---|---|---|---|
+| $y_i$ | $80$ | $52$ | $30$ | $20$ | $12$ |
+
+a. Draw the cloud and comment on the shape.
+b. First set a straight line and calculate $r^2$.
+c. Consider then whether a parable $y = a + bx + cx^2$ improves the setting. Interpret.
+
+**5.** Explain in your words why the following press headlines do not demonstrate a cause-effect relationship and what **third variable** could explain the observed correlation:
+
+a. “The countries with the most TVs per capita have the longest life expectancy.”
+b. “Students who eat breakfast get better grades.”
+c. “The more ice cream they sell, the more drownings occur.”
+
+## Final self-assessment
+
+Without looking at the theory, answer these quick questions:
+
+- How do the conceptual formula and the operative formula of covariance differ?
+- Can $r$ be valid $-1{,}2$? And $0$? What does each case mean?
+- Why the two regression lines are cut in $(\bar{x}, \bar{y})$?
+- What is the difference between interpolating and extrapolating?
+- What distinguishes a correlation **strong** of one **causal**?
+
+::: {.callout-note}
+## Latest recommendation
+
+This topic is learned much more with concrete data than with isolated formulas. Take advantage of applets to **play** with different scenarios, change points and see how the lines and coefficients move. That swing between graph and number is the best way to fix statistical intuition.
+:::

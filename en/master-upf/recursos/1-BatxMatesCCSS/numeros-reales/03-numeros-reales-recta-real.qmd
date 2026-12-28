@@ -1,0 +1,363 @@
+---
+title: "1.3 Real numbers, real line and properties"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Real numbers"
+filename: 03-numeros-reales-recta-real
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The set R as a union of rationals and irrationals, the real line and completeness, order y properties of operations, absolute value and distance, exact representation of roots with Pythagoras' theorem and fractions with Thales' theorem, density and cardinality, with manipulable applets."
+categories: [real numbers, 1 Batx, CCSS Mathematics, Real Line, absolute value, Cardinality]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The set of real numbers
+
+The previous two sections have constructed two complementary pieces: the rational (exact or periodic decimals) and the irrational (infinite non-periodic decimals). Together you get the set with which you work in the whole baccalaureate.
+
+::: {.callout-note}
+## Definition
+
+The set of ** real numbers** is the union of rational and irrational numbers:
+
+$$
+\mathbb{R} = \mathbb{Q} \cup \mathbb{I}, \qquad \mathbb{Q} \cap \mathbb{I} = \varnothing.
+$$
+
+The second equality is as important as the first: no number is rational and irrational at once, so classification leaves no doubts or overlaps.
+:::
+
+The complete chain of inclusions is
+
+$$
+\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R},
+$$
+
+and all inclusions are **strict **: $-3 \in \mathbb{Z}$ but $-3 \notin \mathbb{N}$; $\dfrac{1}{2} \in \mathbb{Q}$ but $\dfrac{1}{2} \notin \mathbb{Z}$; $\sqrt{2} \in \mathbb{R}$ but $\sqrt{2} \notin \mathbb{Q}$.
+
+A real number can always be seen in two ways, and it is convenient to master both:
+
+1. As a **decimal expression**, possibly infinite.
+2. As one **point of the line**.
+
+### Applet · Classify real numbers {.unnumbered}
+
+::: {#panel-clasifica .applet-panel data-applet-re="clasifica"}
+:::
+
+## The Real Line and Completeness
+
+To construct the real line, one point is set as the origin ($0$), another to its right as a unit ($1$), and with that the position of all the others is determined.
+
+::: {.callout-important}
+## Fundamental property (completeness)
+
+Each real number corresponds to **a** point of the line, and to each point of the line corresponds **a** real number. The correspondence is biunivocal: the real line has no holes.
+
+It is this property that **no** it has $\mathbb{Q}$, this is the real reason for being $\mathbb{R}$.
+:::
+
+### The holes of $\mathbb{Q}$: fitted intervals
+
+Observe this chain of intervals, each within the previous one:
+
+$$
+[1{,}4;\, 1{,}5] \supset [1{,}41;\, 1{,}42] \supset [1{,}414;\, 1{,}415] \supset [1{,}4142;\, 1{,}4143] \supset \ldots
+$$
+
+Their ends are all rational, their lengths are $0{,}1$, $0{,}01$, $0{,}001$... and they tend to zero, so they catch ** a single point **. That point is $\sqrt{2}$, which is not rational.
+
+If only rationals existed, the chain would catch nothing: there would be a hole right there. In $\mathbb{R}$, on the other hand, every string of nested intervals whose length tends to zero exactly determines a real number. That's completeness.
+
+::: {.callout-tip}
+## How to think line
+
+$\mathbb{Q}$ it's like a ruler with infinite marks, as close together as you want, but with microscopic gaps between them.$\mathbb{R}$ It's the solid ruler, with no gaps. The two sets are dense; only one is complete.
+:::
+
+### Applet · Zoom in on the real line {.unnumbered}
+
+::: {#panel-rectaZoom .applet-panel data-applet-re="rectaZoom"}
+:::
+
+## Order in $\mathbb{R}$
+
+On the line, the order is the position: $a < b$ means that $a$ is to the left of $b$. Formally, $a < b$ when $b - a$ is positive.
+
+::: {.callout-note}
+## Properties of order
+
+For any $a, b, c \in \mathbb{R}$:
+
+- **Trichotomy**: one and only one of the three possibilities $a < b$, $a = b$, $a > b$ is fulfilled.
+- **Transitive**: if $a < b$ and $b < c$, then $a < c$.
+- **Consistent with sum**: if $a < b$, then $a + c < b + c$ for any $c$.
+- **Product consistent **: if $a < b$ and $c > 0$, then $a \cdot c < b \cdot c$. But if $c < 0$, the inequality ** is reversed **: $a \cdot c > b \cdot c$.
+:::
+
+::: {.callout-warning}
+## The rule that causes the most suspense
+
+Multiplying or dividing an inequality by a negative number ** changes the meaning** of the sign. From $-2x < 6$ is passed to $x > -3$, no a $x < -3$. Then, check it out with a value: $x = 0$ it fulfills $-2 \cdot 0 = 0 < 6$, and indeed $0 > -3$.
+:::
+
+Comparing any reals is done by comparing their decimal expressions digit to digit, from left to right. So, $\sqrt{2} = 1{,}41421\ldots$ and $1{,}414 < \sqrt{2} < 1{,}415$, because the fourth figure deciding is $2 > 0$.
+
+## Properties of operations
+
+The sum and product of reals meet the usual properties, and it is worth writing them precisely because they justify all the algebraic manipulations that you will do this course.
+
+::: {.callout-note}
+## Properties of the sum
+
+For any $a, b, c \in \mathbb{R}$:
+
+- **Associative **: $(a + b) + c = a + (b + c)$.
+- **Commutative**: $a + b = b + a$.
+- **Neutral element**: exists $0$ with $a + 0 = a$.
+- **The opposite element**: for each $a$ it exists $-a$ with $a + (-a) = 0$.
+:::
+
+::: {.callout-note}
+## Product properties
+
+For any $a, b, c \in \mathbb{R}$:
+
+- **Associative **: $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+- **Commutative**: $a \cdot b = b \cdot a$.
+- **Neutral element**: exists $1$ with $a \cdot 1 = a$.
+- **Inverse element**: for each $a \neq 0$ it exists $a^{-1} = \dfrac{1}{a}$ with $a \cdot \dfrac{1}{a} = 1$.
+- **Distributive with respect to the sum**: $a \cdot (b + c) = a \cdot b + a \cdot c$.
+:::
+
+With these properties, $\mathbb{R}$ is a **orderly and complete body**. The word “whole” is the only thing that distinguishes it from $\mathbb{Q}$, which is also an ordered body.
+
+::: {.callout-important}
+## What is the distributive
+
+The distributive read from left to right is **remove parentheses**; read from right to left is **take out common factor**, the most profitable operation of algebra:
+
+$$
+3x + 3y = 3(x + y), \qquad 5a^2 - 15a = 5a(a - 3).
+$$
+
+Every time you factor, simplify an algebraic fraction or solve an equation by equaling zero, you are using the distributive.
+:::
+
+::: {.callout-caution}
+## Two things that are not property
+
+$\mathbb{R}$ **no** has zero divisors: yes $a \cdot b = 0$, then $a = 0$ or $b = 0$. This is what makes it possible to solve $x(x-3) = 0$ by saying $x = 0$ or $x = 3$.
+
+And the zero **no** inverse: there is no real $z$ with $0 \cdot z = 1$. That's why you can't divide by zero, and it's not an arbitrary convention.
+:::
+
+## Absolute value and distance
+
+::: {.callout-note}
+## Definition of absolute value
+
+$$
+|x| = \begin{cases} x & \text{if } x \geq 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+Geometrically, $|x|$ is the **distance of $x$ to the origin**, and so it is never negative.
+:::
+
+**Example 1.** $|7| = 7$; $|-7| = -(-7) = 7$; $|0| = 0$; $|3 - 8| = |-5| = 5$.
+
+::: {.callout-note}
+## Properties of absolute value
+
+For any $a, b \in \mathbb{R}$:
+
+- **No negativity**: $|a| \geq 0$.
+- **Positive definition**: $|a| = 0 \iff a = 0$.
+- **Symmetry**: $|a| = |-a|$.
+- **Product **: $|a \cdot b| = |a| \cdot |b|$, and $\left|\dfrac{a}{b}\right| = \dfrac{|a|}{|b|}$ if $b \neq 0$.
+- **Triangular inequality**: $|a + b| \leq |a| + |b|$.
+- $|a|^2 = a^2$ and $\sqrt{a^2} = |a|$.
+:::
+
+::: {.callout-warning}
+## Triangular inequality is inequality, not equality
+
+With $a = 3$ and $b = 5$: $|8| = 8 = 3 + 5$, there is equality. With $a = 3$ and $b = -5$: $|-2| = 2$ while $|3| + |-5| = 8$. Equality only exists when $a$ and $b$ they have the **the same sign**. And in general $|a + b| \neq |a| + |b|$.
+:::
+
+::: {.callout-important}
+## Distance between two points of the line
+
+$$
+\operatorname{dist}(x, y) = |x - y| = |y - x|
+$$
+
+The absolute value makes the result not dependent on the order: distance has no sign.
+:::
+
+**Example 2.** An elevator goes up from the basement $-9$ to the floor $5$. Travel $\operatorname{dist}(-9, 5) = |-9 - 5| = 14$ plants. Subtracting without absolute value gives $-14$, which does not make sense as a path.
+
+**Example 3.** A thermometer goes from $-1\,^\circ$C to $5\,^\circ$C. The variation is $|5 - (-1)| = 6$ degrees.
+
+**Example 4.** Translate to Distances:
+
+- $|x| = 4$: the points at distance 4 from the origin, i.e. $x = 4$ or $x = -4$.
+- $|x - 3| = 5$: the points at distance 5 from point 3, i.e. $x = 8$ or $x = -2$.
+- $|x + 2| < 1$: distance points less than 1 from point $-2$, i.e. $-3 < x < -1$.
+
+This geometric reading of the absolute value is what is exploited in the following section with environments.
+
+### Applet · Absolute value and distance {.unnumbered}
+
+::: {#panel-valorAbsoluto .applet-panel data-applet-re="valorAbsoluto"}
+:::
+
+## Exact representation on the line
+
+Decimals only allow ** to approximate** the position of an irrational. With ruler y compass you can place the point **exact**.
+
+### Square roots with the Pythagorean theorem
+
+In a right triangle of caths $1$ and $1$, the hypotenuse measures
+
+$$
+\sqrt{1^2 + 1^2} = \sqrt{2}.
+$$
+
+It is enough to lift that triangle over the segment $[0,1]$ and move the hypotenuse to the line line with the compass: the point obtained is $\sqrt{2}$ exactly, without any rounding.
+
+The general method consists of ** breaking down the radicand into sum of squares**:
+
+- $\sqrt{5} = \sqrt{2^2 + 1^2}$: catheters 2 and 1.
+- $\sqrt{10} = \sqrt{3^2 + 1^2}$: chapters 3 and 1.
+- $\sqrt{13} = \sqrt{3^2 + 2^2}$: chapters 3 and 2.
+
+When there is no decomposition in two squares, they are used **chained Triangles**: take advantage of a hypotenuse already built as a starting point for the next one. So,
+
+$$
+\sqrt{12} = \sqrt{3^2 + 1^2 + 1^2 + 1^2},
+$$
+
+that is, it starts from $\sqrt{9} = 3$, builds $\sqrt{10}$, then $\sqrt{11}$ and finally $\sqrt{12}$, each time adding a leg of length 1 perpendicular to the previous hypotenuse. The resulting figure is called a root spiral.
+
+### Fractions with Thales' theorem
+
+In order to place $\dfrac{p}{q}$ you have to divide the unit into $q$ equal parts, and that is not done by measuring:
+
+1. From the whole point a **auxiliary Ray** anyone.
+2. On it are marked $q$ equal segments with the compass (length is free).
+3. The last mark is attached to the next point on the axis.
+4. They are plotted **parallels** to that straight line by the other marks.
+
+By Thales' theorem, the parallels cut the unit into $q$ equal parts, and by counting $p$ of them the exact fraction is obtained.
+
+::: {.callout-tip}
+## What each construction shows
+
+Pythagoras places **irrational quadratics**. Such places **rational**. Neither of the two constructions serves for $\pi$: being transcendent, it cannot be built with a ruler y compass. That’s why squaring the circle is impossible.
+:::
+
+### Applet · Represent roots and fractions on the line {.unnumbered}
+
+::: {#panel-raicesPitagoras .applet-panel data-applet-re="raicesPitagoras"}
+:::
+
+## Density and cardinality
+
+### Density
+
+::: {.callout-note}
+## All three sets are dense
+
+Between any two different real numbers **rational Infinites** e **irrational Infinites**.
+
+To find a rational between $a$ and $b$, it is enough to truncate the decimal expressions in the first figure in which they differ. To find an irrational, take an intermediate rational and add a sufficiently small irrational, for example $\dfrac{\sqrt{2}}{10^{n}}$ with $n$ large.
+:::
+
+**Example 5.** Between $\sqrt{2} = 1{,}41421\ldots$ and $1{,}415$: the rational $1{,}4142$ serves, and the irrational $1{,}4143 + \dfrac{\sqrt{2}}{10^{6}}$ as well.
+
+### Cardinality
+
+Here is one of the most counterintuitive ideas in mathematics: there are ** different sizes of infinity**.
+
+::: {.callout-important}
+## Countable infinity
+
+An infinite set is **numberable** if its elements can be listed, i.e. paired one by one with natural ones. It turns out that
+
+$$
+\operatorname{Card}(\mathbb{N}) = \operatorname{Card}(\mathbb{Z}) = \operatorname{Card}(\mathbb{Q}).
+$$
+
+With $\mathbb{Z}$ the list is easy: $0, 1, -1, 2, -2, 3, -3, \ldots$ With $\mathbb{Q}$ the diagonal fractions are traversed by the sum of numerator and denominator: $\dfrac{1}{1}, \dfrac{1}{2}, \dfrac{2}{1}, \dfrac{1}{3}, \dfrac{3}{1}, \ldots$, skipping the repeated ones.
+:::
+
+::: {.callout-important}
+## The continuum
+
+Cantor proved that $\mathbb{R}$**** is not countable: however clever your list of reals may be, you can always construct a number that is not in it (changing the first figure from the first, the second from the second, and so on). His cardinal is called **power of the continuous**, and
+
+$$
+\operatorname{Card}(\mathbb{R}) = \operatorname{Card}\big((0,1)\big) > \operatorname{Card}(\mathbb{Q}).
+$$
+
+Since $\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$ and $\mathbb{Q}$ are countable, irrationals are responsible for that leap: **there are infinitely more irrational than rational**.
+:::
+
+::: {.callout-caution}
+## Two facts that are hard to accept, and they are true
+
+In the interval $(0,1)$, so small, there are as many real numbers as in the whole line.
+
+In the same interval there are **more** numbers that are rational throughout the line, even though rationals are everywhere. Density and cardinality are independent properties.
+:::
+
+## Curiosities and critical thinking
+
+- The rigorous construction of $\mathbb{R}$ is from the 19th century, more than two thousand years after roots and proportions were used. Dedekind made it by "cutting" the line of rationals through holes, and Cantor with successions of rationals that squeeze together.
+- Writing $\sqrt{2} = 1{,}41$ on an exam is a conceptual error, not a roundup: it is being asserted that an irrational is rational. The right thing is $\sqrt{2} \approx 1{,}41$.
+- A computer never handles real ones: it works with rationals of limited precision. That is why a sum of decimals can give a slightly different result than expected.
+- The real line is the model of almost everything that is measured: time, temperature, height, money. Completeness is what ensures that a continuously growing quantity passes through all intermediate values.
+
+::: {.callout-tip}
+## Training tool
+
+To practice this section with auto-correction, graded tracks, step-by-step resolution, exam mode y review of failures, use the real trainer [ Line, Pythagoras and Tales](../../recta_real_pitagoras_tales.html).
+:::
+
+## Frequent errors
+
+1. Write $\mathbb{R} = \mathbb{Q} \cap \mathbb{I}$ instead of $\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$. The intersection is empty.
+2. Simplify $\sqrt{a^2} = a$. The correct is $\sqrt{a^2} = |a|$: with $a = -3$ the result is $3$.
+3. Forget about inverting inequality by multiplying by a negative number.
+4. To say that $|a + b| = |a| + |b|$. It is only true if $a$ and $b$ have the same sign.
+5. Write $|x| = -2$ as if it had a solution. Absolute value is never negative.
+6. Calculate a distance with no absolute value and give a negative result.
+7. Interpret $|-x| = x$ without conditions: yes $x = -4$, $|-x| = 4 \neq -4$.
+8. Place $\sqrt{2}$ on the line line “by eye” or measuring $1{,}41$ when asking for exact construction with Pythagoras.
+9. Divide the unit into equal parts with the millimetre rule instead of applying Tales.
+10. Confusing density with completeness: $\mathbb{Q}$ is dense but has holes.
+11. Think that all infinities are equal, or that $(0,1)$ has “less” numbers than $\mathbb{R}$.
+12. To believe that zero has the inverse.
+
+## What you should know how to do
+
+- Write $\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$ and classify any number into the smallest set to which it belongs.
+- Explain what completeness means and give the example of embedded intervals that trap $\sqrt{2}$.
+- State the properties of the order y use them correctly when manipulating inequalities, including the change of meaning with negative factors.
+- List the associative, commutative, distributive properties and the existence of neutrals and inverses, and recognize them in a concrete calculation.
+- Calculate absolute values and distances, and apply properties, especially $\sqrt{a^2} = |a|$ and triangular inequality.
+- Translate expressions with absolute value to statements about distances, and vice versa.
+- Represent exactly $\sqrt{n}$ on the line by breaking down $n$ into sum of squares, chaining triangles if necessary.
+- Represent exactly a fraction with Thales' theorem, describing the four steps of construction.
+- Find rational and irrational between two real dice.
+- Explain with your words the difference between countable infinity and power of the continuum, and why there are more irrational than rational.

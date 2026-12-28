@@ -1,0 +1,587 @@
+---
+title: "Topic 2.13 Rank of an matrix with parameters"
+subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Determinants (Part 13 of 16)"
+filename: 13-rango-con-parametros
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Discussion of the rank of a matrix that depends on a parameter, resolution of the determinant equation equals zero, separate study of each root, choice of the least non-parameter token and orderly writing of the discussion, with complete examples in square and rectangular matrices."
+categories: [Determinants, Rank, parameters, discussion, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is this paragraph about?
+
+Until now all matrices had concrete numbers and the rank was a concrete number. Here a letter  $k$, $m$, $a$, $\lambda$   appears inside the matrix, and with it the rank ceases to be a number to become **a function of the parameter**. The question is no longer “how much is the rank worth?” but “how much is the rank worth?” **for each** value of the parameter?"
+
+The answer is always the same: there is a rank value that is given “almost always”, the maximum, and a few exceptional values of the parameter in which the rank falls. These exceptional values are precisely the ** roots of the equation obtained by equalizing the determinant ** to zero. And since each root can drop the range to a different extent, you have to study them **one by one**.
+
+::: {.callout-tip}
+## Why this is the most important part of the topic
+
+This is where the determinants method wins without discussion. Stepping by Gauss a matrix with a parameter forces you to divide between expressions like $k-2$ or $m+1$, and each division requires opening a separate case: after three steps you have an ungovernable case tree and high risk of losing a branch.
+
+With determinants there are no divisions. The determinant of a matrix with a parameter is a ** polynomial** in that parameter; it is calculated once, equalized to zero, the equation is solved and its roots are the complete and closed list of conflicting values. Everything else is routine.
+
+And it is not an artificial exercise: when in the next block you discuss systems of equations with parameter, the discussion of the system will consist of **exactly** in discussing the rank of two matrices. What you learn here you will use there without any variation.
+:::
+
+## The structure of a discussion
+
+::: {.callout-note}
+## General scheme: square matrix of order $n$ with parameter
+
+**Step 1.** Calculate $|A|$ based on the parameter. A polynomial is obtained.
+
+**Step 2.****Factorize** that polynomial and resolve $|A| = 0$. They are $k_1, k_2, \ldots$ their roots.
+
+**Step 3.** For every value of the parameter ** other than ** of those roots you have $|A|\neq 0$ and therefore
+
+$$
+\operatorname{rg}(A) = n
+$$
+
+which is the maximum range. This case is resolved at a stroke and covers almost all values.
+
+**Step 4.** Study ** each root separately **. For each $k_i$:
+
+- substitute the value in the matrix and write the resulting numerical matrix;
+- look for a minor in order $n-1$ nonzero; if it exists, the range is $n-1$;
+- if all the lower order $n-1$ are annulled, lower order $n-2$, and so on.
+
+**Step 5.** Write the conclusion as a list of cases covering **all** parameter values, no gaps and no overlaps.
+:::
+
+::: {.callout-warning}
+## Two different roots can give different ranges
+
+It is the most frequent bulk error: suppose that when the determinant is annulled the rank always falls to $n-1$, or that all the roots behave the same. **It's not like that.** Each root produces a different numerical matrix ****, with its own rank, and has to be calculated in each case.
+
+In the solved example 1 you will see a matrix $3\times 3$ whose determinant has two roots: in one the rank falls to $2$ and in the other it falls to $1$. Writing “if the determinant is zero, the rank is $2$” would have given half a discussion wrong.
+:::
+
+::: {.callout-tip}
+## The least witness: choose it without the parameter
+
+This is the trick that saves the most time. Before starting the discussion, look in the matrix for a minor ** that does not contain the letter **. If you find one of order $h$ and it is not zero, then
+
+$$
+\operatorname{rg}(A)\ge h \quad\text{for all value of } k
+$$
+
+and that bottom line should never be discussed again. With it, the discussion boils down to finding out if in each case the range is $h$ or something else.
+
+In matrices where the parameter appears in a single site this usually solves the entire problem. In matrices where it appears in all rows it is not always possible, but it is worth looking before booting.
+:::
+
+### Applet · Rank based on parameter {.unnumbered}
+
+Move the parameter slider and see how the determinant and rank change: note that the rank remains constant over almost the entire path and only falls into a few isolated values, and check that those values are exactly the roots of the polynomial that the applet shows factored.
+
+::: {#panel-rangoParam .applet-panel data-applet-det="rangoParam"}
+:::
+
+## Example solved 1: a matrix $3\times 3$ with two different cases
+
+It discusses, according to the values of $k$, the rank of
+
+$$
+A = \begin{pmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{pmatrix}
+$$
+
+**Step 1: The Determinant.** We develop by the first row:
+
+$$
+|A| = k\begin{vmatrix} k & 1 \\ 1 & k \end{vmatrix} - 1\begin{vmatrix} 1 & 1 \\ 1 & k \end{vmatrix} + 1\begin{vmatrix} 1 & k \\ 1 & 1 \end{vmatrix}
+$$
+
+Each minor is worth
+
+$$
+\begin{vmatrix} k & 1 \\ 1 & k \end{vmatrix} = k^{2}-1, \qquad
+\begin{vmatrix} 1 & 1 \\ 1 & k \end{vmatrix} = k-1, \qquad
+\begin{vmatrix} 1 & k \\ 1 & 1 \end{vmatrix} = 1-k
+$$
+
+Substituting:
+
+$$
+|A| = k(k^{2}-1) - (k-1) + (1-k) = k^{3} - k - k + 1 + 1 - k = k^{3} - 3k + 2
+$$
+
+**Step 2: Factor and solve.** We test $k = 1$: $1 - 3 + 2 = 0$, then $k-1$ is factor. Dividing,
+
+$$
+k^{3} - 3k + 2 = (k-1)(k^{2}+k-2) = (k-1)(k-1)(k+2) = (k-1)^{2}(k+2)
+$$
+
+Therefore
+
+$$
+|A| = 0 \iff (k-1)^{2}(k+2) = 0 \iff k = 1 \;\text{ or }\; k = -2
+$$
+
+**Step 3: The general case.** If $k\neq 1$ and $k\neq -2$, then $|A|\neq 0$ and
+
+$$
+\operatorname{rg}(A) = 3
+$$
+
+**Step 4a: the case $k = 1$.** Substitute:
+
+$$
+A_{k=1} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}
+$$
+
+The three rows are the same. Any minor of order $2$ has its two identical rows and is zero; indeed, they are all of the form $\begin{vmatrix} 1 & 1 \\ 1 & 1 \end{vmatrix} = 0$. So the range is less than $2$. And since the element $1$ is a minor of order $1$ not null,
+
+$$
+\operatorname{rg}(A) = 1 \quad\text{if } k = 1
+$$
+
+**Step 4b: the case $k = -2$.** Substitute:
+
+$$
+A_{k=-2} = \begin{pmatrix} -2 & 1 & 1 \\ 1 & -2 & 1 \\ 1 & 1 & -2 \end{pmatrix}
+$$
+
+We know that $|A_{k=-2}| = 0$, so the range is at most $2$. We are looking for a minor order $2$:
+
+$$
+\begin{vmatrix} -2 & 1 \\ 1 & -2 \end{vmatrix} = 4 - 1 = 3 \neq 0
+$$
+
+Then
+
+$$
+\operatorname{rg}(A) = 2 \quad\text{if } k = -2
+$$
+
+**Step 5: Conclusion.**
+
+| Parameter value | $\operatorname{rg}(A)$ |
+|:---|:---:|
+| $k\neq 1$ and $k\neq -2$ | $3$ |
+| $k = -2$ | $2$ |
+| $k = 1$ | $1$ |
+
+**Reading the result.** The two roots behave differently and that is the heart of the exercise. The root $k = 1$ is **double** in the polynomial and in it the rank sinks to $1$, because the matrix collapses into three equal rows; the root $k = -2$ is simple and the rank only goes down one step. There is no rule for skipping the study on a case-by-case basis, but there is a useful intuition: the more the substitution matrix “degenerates,” the more the rank drops.
+
+::: {.callout-important}
+## Why the General Case Solves So Quickly
+
+It might seem suspicious to dispatch infinite values of $k$ in a line, but it is correct and convenient to understand why. The determinant is a polynomial in $k$; a non-zero polynomial has a finite number of roots  at most as many as its degree  and ** outside of them it is not nullified**. Therefore, as soon as you know the roots, for any other value of $k$ you have $|A|\neq 0$ guaranteed, and the determinant criterion gives maximum rank without further checks.
+
+This is the profound reason that the range is “almost always” maximum: the fall of the range is an **exception** confined to the roots of a polynomial, and they are finite. It also explains why the statement usually asks for “discuss according to parameter values”: a response is expected with a general case and a finite list of particular cases.
+:::
+
+## Resolved Example 2: A Rectangular Matrix $3\times 4$
+
+It discusses, according to the values of $k$, the rank of
+
+$$
+B = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & k \end{pmatrix}
+$$
+
+Here the matrix ** is not square** and there is no determinant to calculate. The plan changes: the least witness and the edge theorem are used.
+
+**Step 0: dimension.** $\operatorname{rg}(B)\le\min\{3,4\} = 3$, so the range will be $1$, $2$ or $3$.
+
+**Step 1: The smallest token without parameter.** The parameter appears only in position $(3,4)$, so there are many free minors of $k$. Then we take the one from the rows $1$, $2$ and the columns $1$, $2$:
+
+$$
+M = \begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} = 2 - 1 = 1 \neq 0
+$$
+
+This value **does not depend on $k$**, then
+
+$$
+\operatorname{rg}(B)\ge 2 \quad\text{for all value of } k
+$$
+
+The rank can never be $1$ or $0$, and the discussion boils down to deciding when it is worth $2$ and when $3$.
+
+**Step 2: The edges of $M$.** The minor $M$ uses the rows $1$, $2$ and columns $1$, $2$. He's in line $3$ and the columns are left over $3$ and $4$, so you have $(3-2)(4-2) = 2$ orbs.
+
+*First row* (columns $1$, $2$, $3$):
+
+$$
+\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 2 & 3 & 4 \end{vmatrix}
+$$
+
+By Sarrus: positive $1\cdot 2\cdot 4 + 1\cdot 3\cdot 2 + 1\cdot 1\cdot 3 = 8 + 6 + 3 = 17$; negative $2\cdot 2\cdot 1 + 3\cdot 3\cdot 1 + 1\cdot 1\cdot 4 = 4 + 9 + 4 = 17$. Value: $17 - 17 = 0$. This border is null **always**, because it does not contain $k$.
+
+*Second row* (columns $1$, $2$, $4$):
+
+$$
+\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 4 \\ 2 & 3 & k \end{vmatrix}
+$$
+
+We develop by the first row:
+
+$$
+= 1\cdot\begin{vmatrix} 2 & 4 \\ 3 & k \end{vmatrix} - 1\cdot\begin{vmatrix} 1 & 4 \\ 2 & k \end{vmatrix} + 1\cdot\begin{vmatrix} 1 & 2 \\ 2 & 3 \end{vmatrix}
+$$
+
+$$
+= (2k - 12) - (k - 8) + (3 - 4) = 2k - 12 - k + 8 - 1 = k - 5
+$$
+
+**Step 3: Discussion.**
+
+*If $k\neq 5$*, the second row is valid $k-5\neq 0$: there is a minor of order $3$ not null and, as $3$ is the maximum possible order,
+
+$$
+\operatorname{rg}(B) = 3
+$$
+
+*If $k = 5$*, the two sides of $M$ are zero  the first always, the second because $k-5 = 0$— and $M\neq 0$. By the theorem of the edges,
+
+$$
+\operatorname{rg}(B) = 2
+$$
+
+**Checking the case $k = 5$.** Substituting:
+
+$$
+B_{k=5} = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 5 \end{pmatrix}
+$$
+
+and it appears that $F_3 = F_1 + F_2$, since $2 = 1+1$, $3 = 1+2$, $4 = 1+3$ and $5 = 1+4$. The third row does not provide new information: there are two independent rows and the range is $2$, as we had concluded.
+
+**Step 4: Conclusion.**
+
+| Parameter value | $\operatorname{rg}(B)$ |
+|:---|:---:|
+| $k\neq 5$ | $3$ |
+| $k = 5$ | $2$ |
+
+**Note on Savings.** The matrix has four lower order $3$; its values are $0$, $k-5$, $2k-10$ and $k-5$. All four are cancelled simultaneously only in $k = 5$, so calculating them all would have given the same result with double the work. The edge theorem has allowed us to decide with two.
+
+### Applet · Discuss rank according to parameter {.unnumbered}
+
+Practice with the applet the full discussion: enter a matrix with parameter, get the factorized determinant, choose each root and examine the resulting numerical matrix; check that the rank you get in each root matches the one that the applet calculates y pays attention to multiple roots, where the rank usually falls more than one step.
+
+::: {#panel-discuteParam .applet-panel data-applet-det="discuteParam"}
+:::
+
+## Example solved 3: three simple roots
+
+It discusses $m$ the rank of
+
+$$
+C = \begin{pmatrix} m+1 & 0 & m-1 \\ m+1 & m & 4 \\ 0 & m & 2 \end{pmatrix}
+$$
+
+**Step 1: The Determinant.** We develop by the first column, which already has a zero:
+
+$$
+|C| = (m+1)\begin{vmatrix} m & 4 \\ m & 2 \end{vmatrix} - (m+1)\begin{vmatrix} 0 & m-1 \\ m & 2 \end{vmatrix} + 0
+$$
+
+The two minors are worth
+
+$$
+\begin{vmatrix} m & 4 \\ m & 2 \end{vmatrix} = 2m - 4m = -2m,
+\qquad
+\begin{vmatrix} 0 & m-1 \\ m & 2 \end{vmatrix} = 0 - m(m-1) = -m^{2}+m
+$$
+
+Substituting:
+
+$$
+|C| = (m+1)(-2m) - (m+1)(-m^{2}+m) = (m+1)\left[-2m + m^{2} - m\right] = (m+1)(m^{2}-3m)
+$$
+
+**Step 2: Factor and solve.** Drawing $m$ common factor of the second parentheses:
+
+$$
+|C| = m(m+1)(m-3)
+$$
+
+$$
+|C| = 0 \iff m = 0 \;\text{ or }\; m = -1 \;\text{ or }\; m = 3
+$$
+
+**Step 3: General case.** If $m\notin\{-1,\,0,\,3\}$, then $|C|\neq 0$ and $\operatorname{rg}(C) = 3$.
+
+**Step 4a: $m = 0$**
+
+$$
+C_{m=0} = \begin{pmatrix} 1 & 0 & -1 \\ 1 & 0 & 4 \\ 0 & 0 & 2 \end{pmatrix}
+$$
+
+The second column is null, which alone explains whether the determinant is overridden. We are looking for a minor order $2$ not null avoiding that column, with the rows $1$, $2$ and columns $1$, $3$:
+
+$$
+\begin{vmatrix} 1 & -1 \\ 1 & 4 \end{vmatrix} = 4 + 1 = 5 \neq 0
+\;\Longrightarrow\; \operatorname{rg}(C) = 2
+$$
+
+**Step 4b: $m = -1$**
+
+$$
+C_{m=-1} = \begin{pmatrix} 0 & 0 & -2 \\ 0 & -1 & 4 \\ 0 & -1 & 2 \end{pmatrix}
+$$
+
+Now it is the first column that cancels out. With rows $1$, $2$ and columns $2$, $3$:
+
+$$
+\begin{vmatrix} 0 & -2 \\ -1 & 4 \end{vmatrix} = 0 - 2 = -2 \neq 0
+\;\Longrightarrow\; \operatorname{rg}(C) = 2
+$$
+
+**Step 4c: $m = 3$**
+
+$$
+C_{m=3} = \begin{pmatrix} 4 & 0 & 2 \\ 4 & 3 & 4 \\ 0 & 3 & 2 \end{pmatrix}
+$$
+
+There is no null line here; the nullity of the determinant comes from $F_1 = F_2 - F_3$. With rows $1$, $2$ and columns $1$, $2$:
+
+$$
+\begin{vmatrix} 4 & 0 \\ 4 & 3 \end{vmatrix} = 12 - 0 = 12 \neq 0
+\;\Longrightarrow\; \operatorname{rg}(C) = 2
+$$
+
+**Step 5: Conclusion.**
+
+| Parameter value | $\operatorname{rg}(C)$ |
+|:---|:---:|
+| $m\neq -1$, $m\neq 0$, $m\neq 3$ | $3$ |
+| $m = -1$, $m = 0$ or $m = 3$ | $2$ |
+
+**Reading.** The three roots are simple and in all three the range falls exactly one step. Compare it to example 1, where the double root sank the range to $1$. Even so, ** we have verified each case separately **: the coincidence of the three results is a conclusion, not a starting hypothesis.
+
+::: {.callout-caution}
+## Typical errors in this section
+
+- **Suppose that all roots give the same range.** This is what happens in Example 3 and what ** does not** occur in Example 1. It has to be checked on a case by case basis.
+- **Do not factor the determinant.** An unfactored polynomial hides multiple roots and makes it easy to lose some solution.
+- **Leave the parameter inside the smallest witness.** If the minor $2$ you use to limit contains $k$, its non-annulment depends on the case and the dimension is no longer universal. Look for one without a parameter.
+- **Substitute wrong.** When you bring $k = -2$ to the matrix, check the signs element by element. A sign error here changes the rank of the case.
+- **Write a discussion with gaps.** The conclusion should cover all parameter values. Phrases like “if $k$ is different from $1$” next to “if $k = -2$” simply leave values unclassified or classify them twice.
+- **Change the criteria midway.** If you start the discussion of a rectangular matrix with a minor of order $2$, continue with **its** ornate to the end.
+- **Override the determinant and do not follow.** That $|A| = 0$ just says that the range is not maximum. It remains to find out how much it is.
+:::
+
+::: {.callout-warning}
+## How the discussion is written
+
+The structure of the written response is not optional; it is part of what is evaluated. It should contain:
+
+1. The **cota**: $\operatorname{rg}(A)\le\min\{m,n\}$.
+2. The **calculation of the Determinant** or the smallest of the highest order, depending on the parameter, **factorized**.
+3. The **equation** $|A| = 0$ with its explicit roots.
+4. The **general Case**, it is formulated as "if the parameter is distinct from all roots...".
+5. One ** set aside for each root**, with the numerical matrix written and the least witness deciding the rank.
+6. One **final table or list** collect all the cases.
+
+If the matrix is rectangular there is no step 2 in its usual form: it is substituted by the choice of a minor witness and the examination of its edges, one of which will depend on the parameter.
+:::
+
+::: {.callout-tip}
+## A surprising case: the parameter that doesn’t matter
+
+There are not always conflicting values. Consider
+
+$$
+D = \begin{pmatrix} 1 & 3 & 3 & 1 \\ k & k & 3 & -1 \\ -1 & 3 & 3 & 0 \end{pmatrix}
+$$
+
+The four minors of order $3$ in the order of the columns $123$, $124$, $134$ and $234$,
+
+$$
+6(k-3), \qquad 2(2k+3), \qquad 3(k+3), \qquad 3(k-3)
+$$
+
+In order for the rank to fall from $3$ it would have to be annulled ** all four at once **, i.e. $k$ would have to be simultaneously $3$, $-\tfrac32$ and $-3$. It is impossible: the four polynomials have no common root. Therefore
+
+$$
+\operatorname{rg}(D) = 3 \quad\text{for all value of } k
+$$
+
+The conclusion “the rank does not depend on the parameter” is a perfectly valid answer, and detecting it saves a lot of work. Notice further that here ** a minor ** is not enough: to affirm that the range is $3$ always, we must see that in each value of $k$ there is at least one of the four that does not cancel, and that follows from the fact that they do not share roots.
+:::
+
+## Summary of paragraph
+
+- When the matrix depends on a parameter, the rank is **a function of the parameter** and the answer is a **case discussion**.
+- **Square matrix:** calculate $|A|$, factor it, solve $|A| = 0$. Outside the roots, the rank is maximum; at each root, the rank of the resulting numerical matrix is substituted and calculated.
+- **Rectangular matrix:** there is no determinant. One is chosen **minor witness without parameter**, the range is narrowed down and examined **their borders**, some of which will depend on the parameter.
+- **Each root is studied separately.** Two distinct roots can give different ranges, and multiple roots usually drop the range more than one step.
+- The **minor witness without parameter** is the best time investment: it sets a lower bound valid for all cases.
+- The general case covers infinite values on a line, because a nonzero polynomial has a finite number of roots.
+- The final discussion should **cover all values** of the parameter, without gaps or overlaps, and be presented in a table or list order.
+- It may happen that ** no** parameter value drops the range: it happens when maximum-order minors do not have common roots.
+- This whole procedure is the one that will be used to discuss systems of linear equations with parameter.
+
+## Proposed exercises
+
+**1.** It discusses $k$ the rank of
+
+$$
+A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{pmatrix}
+$$
+
+**2.** It discusses $m$ the rank of
+
+$$
+B = \begin{pmatrix} m & 1 & -1 \\ 1 & m & 1 \\ 1 & 1 & m \end{pmatrix}
+$$
+
+**3.** It discusses $a$ the rank of
+
+$$
+C = \begin{pmatrix} 1 & 2 & a \\ 2 & 4 & 1 \end{pmatrix}
+$$
+
+**4.** Find the values of $k$ for which the matrix
+
+$$
+D = \begin{pmatrix} 2 & k \\ k & 8 \end{pmatrix}
+$$
+
+has no inverse, and indicates the range in those cases.
+
+**5.** It discusses $t$ the rank of
+
+$$
+E = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 0 & 1 & 1 & 3 \\ 1 & 1 & 3 & t \end{pmatrix}
+$$
+
+**6.** Reason why, in a discussion with parameter, it is convenient to choose a minor witness that does not contain the letter, and what is lost if the chosen minor does contain it.
+
+**7.** Let $A$ be a square matrix of order $3$ with $|A| = (k-2)^{3}$. For what values of $k$ is $\operatorname{rg}(A) = 3$? Can it be stated, without further data, what the range is when $k = 2$?
+
+**8.** It discusses $k$ the rank of
+
+$$
+F = \begin{pmatrix} k & 1 & 0 \\ 0 & k & 1 \\ 1 & 0 & k \end{pmatrix}
+$$
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** *Determinant.* Developing by the front row,
+
+$$
+|A| = 1(k\cdot k - 1) - 1(k-1) + 1(1-k) = k^{2}-1-k+1+1-k = k^{2}-2k+1 = (k-1)^{2}
+$$
+
+*Roots.*$|A| = 0 \iff k = 1$, double root.
+
+*General case.* If $k\neq 1$, then $|A| = (k-1)^{2}\neq 0$ and $\operatorname{rg}(A) = 3$.
+
+*Case $k = 1$* The matrix becomes that of all ones:
+
+$$
+A_{k=1} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}
+$$
+
+All of its minor order $2$ have the two rows equal and are worth zero, then the range is less than $2$; and since there are non-zero elements, $\operatorname{rg}(A) = 1$.
+
+*Conclusion.*$\operatorname{rg}(A) = 3$ yes $k\neq 1$; $\operatorname{rg}(A) = 1$ yes $k = 1$. Note that here the range drops **two** steps at once, something that occurs with some frequency in multiple roots.
+
+**2.** *Determinant.* Developing by the front row,
+
+$$
+|B| = m(m^{2}-1) - 1(m-1) + (-1)(1-m) = m^{3}-m-m+1-1+m = m^{3}-m
+$$
+
+*Roots.* $m^{3}-m = m(m-1)(m+1) = 0 \iff m = 0$, $m = 1$ or $m = -1$.
+
+*General case.* If $m\notin\{-1,0,1\}$, then $\operatorname{rg}(B) = 3$.
+
+*Case $m = 0$* Remains $\begin{pmatrix} 0 & 1 & -1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}$ and the smallest of the rows $1$, $2$ and columns $1$, $2$ okay $\begin{vmatrix} 0 & 1 \\ 1 & 0 \end{vmatrix} = -1 \neq 0$, then $\operatorname{rg}(B) = 2$.
+
+*Case $m = 1$* It remains $\begin{pmatrix} 1 & 1 & -1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$, with $F_2 = F_3$. The smallest of the rows $1$, $2$ and columns $1$, $3$ is valid $\begin{vmatrix} 1 & -1 \\ 1 & 1 \end{vmatrix} = 2 \neq 0$, then $\operatorname{rg}(B) = 2$.
+
+*Case $m = -1$* Remains $\begin{pmatrix} -1 & 1 & -1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{pmatrix}$ and the smallest of the rows $1$, $3$ and columns $1$, $2$ okay $\begin{vmatrix} -1 & 1 \\ 1 & 1 \end{vmatrix} = -1-1 = -2 \neq 0$, then $\operatorname{rg}(B) = 2$.
+
+*Conclusion.*$\operatorname{rg}(B) = 3$ if $m\notin\{-1,0,1\}$ and $\operatorname{rg}(B) = 2$ in each of the three roots.
+
+**3.** *Cota.* $\operatorname{rg}(C)\le\min\{2,3\} = 2$, and since the matrix is not null, the rank is $1$ or $2$.
+
+*Minor witness.* No need to search without parameter: we examine the three minor order $2$.
+
+$$
+\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 0,
+\qquad
+\begin{vmatrix} 1 & a \\ 2 & 1 \end{vmatrix} = 1 - 2a,
+\qquad
+\begin{vmatrix} 2 & a \\ 4 & 1 \end{vmatrix} = 2 - 4a
+$$
+
+*Discussion.* All three are nullified at once when $1-2a = 0$ and $2-4a = 0$, i.e., when $a = \tfrac12$. Therefore:
+
+- if $a\neq\tfrac12$, there is a minor order $2$ not null and $\operatorname{rg}(C) = 2$;
+- if $a = \tfrac12$, all Minors of Order $2$ they are null and, when $c_{11} = 1\neq 0$, results $\operatorname{rg}(C) = 1$.
+
+*Check.* With $a = 0{,}5$ the matrix is $\begin{pmatrix} 1 & 2 & 0{,}5 \\ 2 & 4 & 1 \end{pmatrix}$ and indeed $F_2 = 2F_1$.
+
+**4.** $|D| = 16 - k^{2}$, which cancels if $k^{2} = 16$, i.e $k = 4$ or $k = -4$. For those two values the matrix is singular and has no inverse. In both cases the range is $1$, as element $d_{11} = 2\neq 0$ gives a non-zero lower order $1$ and there are no non-zero lower order $2$. For any other value of $k$, $\operatorname{rg}(D) = 2$ and the matrix is inversible.
+
+**5.** *Cota.* $\operatorname{rg}(E)\le 3$.
+
+*Minor witness without parameter.* Rows $1$, $2$ and columns $1$, $2$:
+
+$$
+\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0
+\;\Longrightarrow\; \operatorname{rg}(E)\ge 2 \text{ for everything } t
+$$
+
+*Orlados.* He's in line $3$ and the columns are left over $3$ and $4$: there is $2$ orbs.
+
+Columns $1$, $2$, $3$:
+
+$$
+\begin{vmatrix} 1 & 0 & 2 \\ 0 & 1 & 1 \\ 1 & 1 & 3 \end{vmatrix}
+= 1(3-1) - 0(0-1) + 2(0-1) = 2 - 2 = 0
+$$
+
+Columns $1$, $2$, $4$:
+
+$$
+\begin{vmatrix} 1 & 0 & 1 \\ 0 & 1 & 3 \\ 1 & 1 & t \end{vmatrix}
+= 1(t-3) - 0(0-3) + 1(0-1) = t - 4
+$$
+
+*Discussion.* If $t\neq 4$, the second row is not null and $\operatorname{rg}(E) = 3$. If $t = 4$, the two edges are null and, by the edge theorem, $\operatorname{rg}(E) = 2$.
+
+*Check.* With $t = 4$ the third row is $(1,1,3,4) = F_1 + F_2$, what confirms the rank $2$.
+
+**6.** If the smallest token does not contain the parameter, its value is a fixed number; being non-zero, it provides a lower bound of the rank ** valid simultaneously for all values ** of the parameter, and that part of the problem is closed at once. If the minor does contain the letter, its cancellation depends on the case: the values that cancel it should be discussed separately, and in them change from minor and restart the examination of edges. The universality of the dimension is therefore lost and the case tree is unnecessarily duplicated.
+
+**7.** $\operatorname{rg}(A) = 3$ exactly when $|A|\neq 0$, that is, when $(k-2)^{3}\neq 0$, in other words, for everything $k\neq 2$. When $k = 2$ it can only be stated that $\operatorname{rg}(A)\le 2$: we know that the range is not maximum, but ** not ** how much it is worth. To determine this would require the particular matrix and examine its minor order $2$; it could be $2$, $1$ or even $0$ if the matrix turned out to be null.
+
+**8.** *Determinant.* Developing by the front row,
+
+$$
+|F| = k(k\cdot k - 0) - 1(0 - 1) + 0 = k^{3} + 1
+$$
+
+*Roots.*$k^{3} + 1 = 0 \iff k^{3} = -1 \iff k = -1$, which is the only real solution.
+
+*General case.* If $k\neq -1$, then $|F|\neq 0$ and $\operatorname{rg}(F) = 3$.
+
+*Case $k = -1$* The matrix remains
+
+$$
+F_{k=-1} = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 1 & 0 & -1 \end{pmatrix}
+$$
+
+and the smaller of the rows $1$, $2$ and the columns $1$, $2$ is worth $\begin{vmatrix} -1 & 1 \\ 0 & -1 \end{vmatrix} = 1 \neq 0$, then $\operatorname{rg}(F) = 2$.
+
+*Conclusion.* $\operatorname{rg}(F) = 3$ if $k\neq -1$ and $\operatorname{rg}(F) = 2$ if $k = -1$. Notice that the determinant $k^{3}+1$ is factored as $(k+1)(k^{2}-k+1)$ and that the second factor has no real roots, confirming that there is a single conflicting value.
+:::

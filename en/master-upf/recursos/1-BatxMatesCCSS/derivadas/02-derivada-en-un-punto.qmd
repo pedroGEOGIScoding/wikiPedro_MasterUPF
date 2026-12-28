@@ -1,0 +1,415 @@
+---
+title: "Topic 7.2 Derived from a function at a point"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Derived from a Function (Part 2 of 7)"
+filename: 02-derivada-en-un-punto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The derivative of a function at a point is the limit of the average rate of variation when the interval becomes infinitely small. Definition, calculation by the three tricks of cancellation, lateral derivatives and relationship between continuity and derivability."
+categories: [derived, limit, Incremental Ratio, Derivability, Continuity, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## Why the average rate of change is not enough (From the average in an interval to the value in an instant)
+
+In the previous section we learned to measure the average change of a function in an interval. It is a useful tool, but it has a limit that appears as soon as the question becomes accurate.
+
+Let us return to the journey in paragraph 1. We know the average speed between hour $1$ and hour $2$, but ** we don’t know exactly what speed the car was going at 2 hours**. And there are situations where that distinction is everything:
+
+- If a plane is in an accident, experts do not want the average speed of flight: they want the speed **in the instant** of impact.
+- Firefighters who make a rescue tarp need to know the person’s speed **at the time** of falling on it, not their average falling speed.
+- A traffic radar does not fine for average speed: fine for instantaneous speed.
+
+::: {.callout-note}
+## How does radar actually do it?
+
+Radar does not know how to calculate an instantaneous rate of variation. What it does is **calculate the average rate of variation over a very, very small interval**, so small that the difference is irrelevant to the fine.
+
+That idea, substituting the instant with an increasingly shorter interval, is exactly the step to the limit that we are going to formalize. Applied physics came before mathematical rigor.
+:::
+
+## The Fined Car Experiment
+
+This is the example that most students click on. The last branch of the trip fits the function
+
+$$f(x)=0{,}1x^{2}+118x-143{,}3$$
+
+and we were fined in the instant $t=4$. We want to know exactly how fast we were going there.
+
+We calculate average velocities in increasingly shorter intervals starting at $4$:
+
+| Interval | Average speed |
+|---|---|
+| $[4,\,5]$ | $118{,}9$ |
+| $[4,\,4{,}1]$ | $118{,}81$ |
+| $[4,\,4{,}01]$ | $118{,}801$ |
+| $[4,\,4{,}001]$ | $118{,}8001$ |
+| $[4,\,4{,}0001]$ | $118{,}80001$ |
+
+The values $118{,}9$; $118{,}81$; $118{,}801$; $118{,}8001$; $118{,}80001$ are clearly approaching **$118{,}8$**.
+
+::: {.callout-warning}
+## “Seems to be coming” is not a demonstration
+
+Note that none of the values in the table are $118{,}8$. No one will ever be, however small we make the interval, because to calculate an average rate of variation we need **two different points**.
+
+The chart suggests the result; it does not prove it. To make sure we have to calculate the ** limit **, and for that we already have all the machinery of the previous topic.
+:::
+
+### Applet · Incremental quotient when $h\to 0$ {.unnumbered}
+
+<div data-applet-der="cociente"></div>
+
+## The definition
+
+::: {.callout-important}
+## Definition · Derivative of a function at a point
+
+Let $f$ be a continuous function at a point $x=a$. It is called ** derived from $f$ at point $a$**, and is represented by $f'(a)$, the boundary
+
+$$f'(a)=\lim_{h\to 0}\dfrac{f(a+h)-f(a)}{h}$$
+
+If that limit **it exists and is finite**, it is said that $f$ is **derivable** in $x=a$. The symbol $f'(a)$ reads "$f$ prime of $a$".
+:::
+
+That is, the derivative at a point is the limit of the average rate of variation when the length of the interval tends to zero.
+
+### The Two Equivalent Forms
+
+The definition supports another, equally valid and sometimes more comfortable writing:
+
+$$f'(a)=\lim_{x\to a}\dfrac{f(x)-f(a)}{x-a}$$
+
+The two ways say the same thing. In the first, the second point is called $a+h$ and we approach $h$ to zero; in the second, it is called $x$ and we approach $x$ to $a$. If you make the change $x=a+h$, one becomes the other.
+
+| Shape | It is used when... |
+|---|---|
+| $\lim\limits_{h\to 0}\dfrac{f(a+h)-f(a)}{h}$ | It's the usual. Comfortable to develop powers of $\left(a+h\right)$ and draw $h$ common factor. |
+| $\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}$ | It is convenient when $f$ is a polynomial and you prefer to divide by Ruffini between $x-a$. |
+
+::: {.callout-tip}
+## In both cases the same indeterminacy appears
+
+Whatever form you use, when you substitute it appears $\dfrac{0}{0}$. And that's **inevitable and good signal **: the numerator tends to zero because the function is continuous, and the denominator tends to zero per construction.
+
+If you don’t get it when substituting $\dfrac{0}{0}$, check the calculation: You almost certainly misjudged $f(a)$.
+:::
+
+### The result of the car, now rigorously
+
+Let us use the second form for $f(x)=0{,}1x^{2}+118x-143{,}3$ in $a=4$, knowing that $f(4)=330{,}3$:
+
+$$f'(4)=\lim_{x\to 4}\dfrac{\left(0{,}1x^{2}+118x-143{,}3\right)-330{,}3}{x-4}=\lim_{x\to 4}\dfrac{0{,}1x^{2}+118x-473{,}6}{x-4}$$
+
+It is an indeterminacy $\dfrac{0}{0}$, so we factor the numerator. By Ruffini with root $4$:
+
+$$0{,}1x^{2}+118x-473{,}6=\left(x-4\right)\left(0{,}1x+118{,}4\right)$$
+
+Substituting and simplifying:
+
+$$f'(4)=\lim_{x\to 4}\dfrac{\left(x-4\right)\left(0{,}1x+118{,}4\right)}{x-4}=\lim_{x\to 4}\left(0{,}1x+118{,}4\right)=0{,}4+118{,}4=118{,}8$$
+
+Confirmed. The table pointed to $118{,}8$ and the limit proves it. We were going at $118{,}8$ km/h, so the fine is fine.
+
+## How it is calculated: the three cancellation tricks
+
+It always appears $\dfrac{0}{0}$, so you always have to simplify. The technique depends on the type of function, and in practice there are only three cases.
+
+### Trick 1 · Take out $h$ common factor (polynomial functions)
+
+Let's calculate $f'(3)$ for $f(x)=x^{2}+x$.
+
+$$f(3+h)=\left(3+h\right)^{2}+\left(3+h\right)=9+6h+h^{2}+3+h=h^{2}+7h+12$$
+
+$$f(3)=9+3=12$$
+
+$$f'(3)=\lim_{h\to 0}\dfrac{\left(h^{2}+7h+12\right)-12}{h}=\lim_{h\to 0}\dfrac{h^{2}+7h}{h}=\lim_{h\to 0}\dfrac{h\left(h+7\right)}{h}=\lim_{h\to 0}\left(h+7\right)=7$$
+
+The slope of the tangent line a $y=x^{2}+x$ in $x=3$ is worth $7$.
+
+### Trick 2 · Multiply by conjugate (roots)
+
+Let's calculate $f'(4)$ for $f(x)=\sqrt{x}$.
+
+$$f'(4)=\lim_{h\to 0}\dfrac{\sqrt{4+h}-\sqrt{4}}{h}$$
+
+Multiply up and down by conjugate $\sqrt{4+h}+\sqrt{4}$:
+
+$$f'(4)=\lim_{h\to 0}\dfrac{\left(\sqrt{4+h}-\sqrt{4}\right)\left(\sqrt{4+h}+\sqrt{4}\right)}{h\left(\sqrt{4+h}+\sqrt{4}\right)}=\lim_{h\to 0}\dfrac{\left(4+h\right)-4}{h\left(\sqrt{4+h}+\sqrt{4}\right)}$$
+
+$$f'(4)=\lim_{h\to 0}\dfrac{h}{h\left(\sqrt{4+h}+\sqrt{4}\right)}=\lim_{h\to 0}\dfrac{1}{\sqrt{4+h}+\sqrt{4}}=\dfrac{1}{2\sqrt{4}}=\dfrac{1}{4}$$
+
+::: {.callout-tip}
+## From one point to all points
+
+If you repeat the above calculation with a generic $x$ instead of $4$, you get
+
+$$\left(\sqrt{x}\right)'=\dfrac{1}{2\sqrt{x}}$$
+
+and then you don't need to take limits anymore for this function: the slope at $x=9$ is $\dfrac{1}{2\cdot 3}=\dfrac{1}{6}$, just fine. That is the idea of ** derivative function ** in paragraph 4, and it is the one that converts the calculation of derivatives into a mechanical process.
+
+And notice also something subtle: the domain of $\sqrt{x}$ is $x\ge 0$, but that of its derivative is $x>0$. The derivative may have a domain ** more restrictive** than the function.
+:::
+
+### Trick 3 · Common denominator (fractions)
+
+Let us calculate the derivative of $f(x)=\dfrac{2}{x-1}$ in $x=-1$ and $x=0$.
+
+**Step 1 · Check for continuity.** It cannot be derived where the function does not exist.
+
+$$\lim_{x\to -1}\dfrac{2}{x-1}=\dfrac{2}{-2}=-1=f(-1)\qquad\lim_{x\to 0}\dfrac{2}{x-1}=\dfrac{2}{-1}=-2=f(0)$$
+
+It is continuous on both points. We can go on.
+
+**Step 2 · Increasing the function**, with common denominator.
+
+$$f(-1+h)-f(-1)=\dfrac{2}{h-2}-\dfrac{2}{-2}=\dfrac{2}{h-2}+1=\dfrac{2+h-2}{h-2}=\dfrac{h}{h-2}$$
+
+$$f(0+h)-f(0)=\dfrac{2}{h-1}-\dfrac{2}{-1}=\dfrac{2}{h-1}+2=\dfrac{2+2h-2}{h-1}=\dfrac{2h}{h-1}$$
+
+**Step 3 · Incremental quotient.** Here $h$ the denominator cancels $h$ the numerator.
+
+$$\dfrac{f(-1+h)-f(-1)}{h}=\dfrac{\dfrac{h}{h-2}}{h}=\dfrac{1}{h-2}\qquad\dfrac{f(0+h)-f(0)}{h}=\dfrac{\dfrac{2h}{h-1}}{h}=\dfrac{2}{h-1}$$
+
+**Step 4 · The limit.**
+
+$$f'(-1)=\lim_{h\to 0}\dfrac{1}{h-2}=\dfrac{1}{-2}=-\dfrac{1}{2}\qquad f'(0)=\lim_{h\to 0}\dfrac{2}{h-1}=\dfrac{2}{-1}=-2$$
+
+::: {.callout-important}
+## The Four-Step Scheme
+
+The three tricks share the same structure, and it is convenient to memorize it:
+
+1. **Check ** that $f$ is continuous at the point.
+2. Calculate the **increase** $f(a+h)-f(a)$ and simplify it.
+3. Divide between $h$ to obtain the **incremental Ratio**.
+4. Do $h\to 0$ and calculate the **limit**.
+:::
+
+### Applet · Derived by definition, step by step {.unnumbered}
+
+<div data-applet-der="definicion"></div>
+
+## Lateral derivatives
+
+Like all boundary existences, the derivative requires that **the two lateral boundaries exist and coincide**.
+
+::: {.callout-important}
+## Definition · Lateral derivatives
+
+$$f'(a^{-})=\lim_{h\to 0^{-}}\dfrac{f(a+h)-f(a)}{h}\qquad f'(a^{+})=\lim_{h\to 0^{+}}\dfrac{f(a+h)-f(a)}{h}$$
+
+The function is derivable in $a$ if and only if the two exist, are finite and equal. In this case, their common value is $f'(a)$.
+:::
+
+When the function is smooth around the point, the two sides coincide automatically and the overall limit is sufficient. Sides are only calculated separately in two situations: functions defined in pieces, and points where a peak is suspected.
+
+## Continuity and derivability
+
+This is the most important conceptual relationship of the section, and also the one that is most poorly answered in the exams.
+
+::: {.callout-important}
+## Theory
+
+If $f$ is derivable in $x=a$, then $f$ is continuous in $x=a$.
+
+The reciprocal ** is false**: there are continuous functions at a point that are not derivable in it.
+:::
+
+In other words, continuity is a condition **necessary but not sufficient**.
+
+### Why it is necessary
+
+If the function has a jump in $a$, then $f(a+h)-f(a)$ does not tend to zero when $h\to 0$. The numerator stays at a fixed value other than zero and the denominator tends to zero, so the quotient goes to infinity. The limit is not finite, and therefore there is no derivative.
+
+Geometrically: ** In a jump no tangent line can be supported **.
+
+### Why it's not enough: the beak
+
+Consider the continuous function $f(x)=\left|x\right|$ in $x=0$. Its lateral derivatives are
+
+$$f'(0^{-})=\lim_{h\to 0^{-}}\dfrac{\left|h\right|-0}{h}=\lim_{h\to 0^{-}}\dfrac{-h}{h}=-1\qquad f'(0^{+})=\lim_{h\to 0^{+}}\dfrac{h}{h}=1$$
+
+There are both, they are finite, and **do not match**. So $f$ is not derivable in $0$ even though it is continuous there.
+
+::: {.callout-note}
+## What you see on the graph of a peak
+
+At a point where the function is continuous but has a peak, the left tangent and right tangent are line **different**. In fact, at that point there are infinite straight lines that cut the curve only there and leave it on the same side.
+
+And precisely because they fit infinite, **there is none worthy to be called *the* tangent**. The derivative does not exist because the tangent is not unique.
+:::
+
+### Applet · Continue? Derivable? {.unnumbered}
+
+<div data-applet-der="derivabilidad"></div>
+
+## Type exercise · Derivability with parameters
+
+This is the classic exam problem. Determines whether this function is derivable in $x=2$, and for which values of $a$ and $b$:
+
+$$f(x)=\left\{\begin{array}{ll} 4x+a & \text{if } x<2 \\ bx^{2} & \text{if } x\ge 2 \end{array}\right.$$
+
+**Step 1 · Continuity, first.** To be derivable it has to be continuous, so we impose that condition before anything else.
+
+$$\lim_{x\to 2^{-}}f(x)=8+a\qquad\lim_{x\to 2^{+}}f(x)=4b$$
+
+It is continuous in $x=2$ if and only if
+
+$$8+a=4b$$
+
+**Step 2 · The lateral derivatives.** We derive each chunk separately and evaluate at the point of change.
+
+$$f'(x)=\left\{\begin{array}{ll} 4 & \text{if } x<2 \\ 2bx & \text{if } x>2 \end{array}\right.$$
+
+$$\lim_{x\to 2^{-}}f'(x)=4\qquad\lim_{x\to 2^{+}}f'(x)=4b$$
+
+It is derivable if $4=4b$.
+
+**Step 3 · Resolve the system.** The two conditions together:
+
+$$\left\{\begin{array}{l} 4b=4 \\ 8+a=4b \end{array}\right.$$
+
+From the first, $b=1$. Substituting in the second, $8+a=4$, then $a=-4$.
+
+::: {.callout-tip}
+## The answer
+
+The function is derivable in $x=2$ if and only if $a=-4$ and $b=1$.
+:::
+
+::: {.callout-warning}
+## The Mistake to Avoid
+
+Many students start by matching side derivatives and forget about continuity. With only $4=4b$ you get $b=1$, but $a$ it is free, and that is false: with $a=0$ and $b=1$ the function ** has a jump** in $x=2$ and is not derivable.
+
+Correct order: **continuity first, derivability later**. And the two conditions are solved as a system, not separately.
+:::
+
+Check this exercise in the previous applet: type `4x-4` in the left piece, `x^2` in the right piece, and `c = 2`. Then change your left to `4x` and watch the diagnosis change.
+
+## Notation
+
+There are three ways to write the same thing, and it is convenient to recognize them all because books and calculators mix them.
+
+| Notation | Read | Author |
+|---|---|---|
+| $f'(a)$ | "$f$ premium of $a$" | Lagrange |
+| $\left.\dfrac{dy}{dx}\right|_{x=a}$ | ‘derived from $y$ to $x$ in $a$’ | Leibniz |
+| $Df(a)$ | "$D$ from $f$ to $a$" | Cauchy |
+
+Leibniz notation is especially useful when there are several variables at play. For example, if $S=4\pi r^{2}$ is the surface of a sphere, it is written
+
+$$\dfrac{dS}{dr}=8\pi r$$
+
+and if $V=\pi r^{2}h$ is the volume of a cylinder, it is unambiguously distinguished between
+
+$$\dfrac{dV}{dr}=2\pi r h\qquad\text{and}\qquad\dfrac{dV}{dh}=\pi r^{2}$$
+
+## Proposed activities
+
+**1.** Using the definition, calculate the derivative in $x=2$ and in $x=-1$ of these functions.
+
+a) $f(x)=x+1$ · (b) $f(x)=\dfrac{x}{x-3}$ · c) $f(x)=2x^{2}+x$ · d) $f(x)=7$ · e) $f(x)=5x^{2}$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+a) $f'(2)=1$ and $f'(-1)=1$. It is a straight line: the derivative is worth $1$ in all its points.
+
+b) $f'(2)=-3$ and $f'(-1)=-\dfrac{3}{16}$. Use a common denominator.
+
+c) $f'(2)=9$ and $f'(-1)=-3$. With the general formula, $f'(x)=4x+1$.
+
+d) $f'(2)=0$ and $f'(-1)=0$. A constant never changes: its graph is horizontal.
+
+e) $f'(2)=20$ and $f'(-1)=-10$.
+:::
+
+**2.** Calculate the derivative of $f(x)=x^{2}+4$ at points $x=1$, $x=-4$, $x=0$, $x=\dfrac{2}{3}$ and $x=-\dfrac{2}{3}$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Applying the definition with $a$ generic exits $f'(a)=2a$, then the values are $2$, $-8$, $0$, $\dfrac{4}{3}$ and $-\dfrac{4}{3}$.
+
+Note the case $x=0$: the derivative is nullified. There the tangent is horizontal, and in fact it is the vertex of the parabola.
+:::
+
+**3.** It calculates, by applying the definition, the derivative of $f(x)=\sqrt{x}$ in $x=1$, $x=9$ and $x=25$. Can you calculate it in $x=0$? Reason the answer.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$f'(1)=\dfrac{1}{2}$, $\quad f'(9)=\dfrac{1}{6}$, $\quad f'(25)=\dfrac{1}{10}$.
+
+In $x=0$ **does not exist**. The formula $\dfrac{1}{2\sqrt{x}}$ would force to divide by zero, and geometrically the reason is that the tangent a $y=\sqrt{x}$ at the origin is **vertical**: its slope would be infinite, and the definition demands that the limit be finite.
+
+It is an interesting case: the function is continuous at $0$ and has no peak, and yet it is not derivable there. A third reason for non-derivability, in addition to the jump and peak.
+:::
+
+**4.** It studies whether it is derivable in $x=-1$ the following function, according to the values of $k$.
+
+$$f(x)=\left\{\begin{array}{ll} kx+2 & \text{if } x<-1 \\ x^{2}-x+k & \text{if } x\ge -1 \end{array}\right.$$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+**Continuity: ** $\lim\limits_{x\to -1^{-}}f(x)=-k+2$ and $\lim\limits_{x\to -1^{+}}f(x)=1+1+k=2+k$. Equalizing, $-k+2=2+k$, then $k=0$.
+
+**Derivability:** $f'(x)=k$ to the left and $f'(x)=2x-1$ on the right, which $x=-1$ okay $-3$. Equalizing, $k=-3$.
+
+Both conditions require values **inconsistent**: $k=0$ and $k=-3$. Therefore **there is no value of $k$** that makes the function derivable in $x=-1$.
+
+With $k=0$ it is continuous but has a peak; with any other value it is not even continuous.
+:::
+
+**5.** An exercise in interpretation. A company determines that the production costs per hired worker are $C(x)=x+\sqrt{x}$. Calculate $C'(100)$ and explain what that number means in the context of the problem.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Using the known derivatives, $C'(x)=1+\dfrac{1}{2\sqrt{x}}$, then
+
+$$C'(100)=1+\dfrac{1}{2\cdot 10}=1+0{,}05=1{,}05$$
+
+**Meaning:** when the company already has $100$ workers, hiring one more increases the cost per worker by approximately $1{,}05$ units. In economics, this value is called **marginal Cost**, and is one of the most direct applications of derivative in social science.
+
+Notice that $C'(x)$ decreases with increasing $x$: the larger the company, the less the unit cost grows when adding a worker. The model describes an economy of scale.
+:::
+
+**6.** Explain with your words, and without formulas, the difference between these three statements about a function $f$ at one point $a$:
+
+a) $f$ is defined in $a$ · b) $f$ is continuous in $a$ · c) $f$ is derivable in $a$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+a) **Defined:** there is the number $f(a)$. The graph has a point there.
+
+b) **Continua:** in addition to the point, the graph reaches it from both sides without jumping. You can draw without lifting the pencil.
+
+c) **Derivable:** in addition to not jumping, it comes **with the same inclination** from both sides. The graph is smooth, with no vertical peak or tangent.
+
+Each condition is more demanding than the previous one: derivable implies continuous, and continuous implies definite. On the contrary, it does not work in either step.
+:::
+
+## What to take away from this section
+
+- The derivative at a point is the **limit** of the mean rate of variation when the interval tends to zero: $f'(a)=\lim\limits_{h\to 0}\dfrac{f(a+h)-f(a)}{h}$.
+- There is always indeterminacy $\dfrac{0}{0}$, and you always have to simplify before substituting. Three tricks: **common factor** for polynomials, **conjugated** for roots, **common denominator** for fractions.
+- The derivative exists only if the two derivatives **sides** they exist, they are finite and they coincide.
+- **Continuity is a necessary condition, not sufficient.** There are three reasons for nonderivability: jump, peak and vertical tangent.
+- In problems with parameters, continuity is imposed **before** derivability, and the two conditions form a system.

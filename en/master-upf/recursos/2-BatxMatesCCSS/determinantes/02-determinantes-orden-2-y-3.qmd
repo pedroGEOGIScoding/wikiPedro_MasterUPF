@@ -1,0 +1,562 @@
+---
+title: "Item 2.2 Determinants of order 2 and 3"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 2 of 16)"
+filename: 02-determinantes-orden-2-y-3
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Effective calculation of the determinant in the two cases used daily, the formula of order 2 as a product of the main diagonal minus that of the secondary one and its geometric reading as an area, the six products of order 3 with the Sarrus rule and the diagram of the diagonals, the warning that Sarrus only serves in order 3, the resolution of equations with the unknown within a determinant and the calculation of areas of triangles and irregular enclosures by triangulation,"
+categories: [Determinants, Order 2, Sarrus Rule, equations, area, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What is this paragraph about?
+
+In the previous part it was defined what is a determinant: the sum of all possible products of an element of each row and each column, half with its sign and the other half with the opposite. The definition is impeccable, but as a calculation recipe it is unkind. No one wants to list matches and decide signs every time they ask for one.
+
+Fortunately, in the two orders that appear continuously  the $2$ and the $3$  the definition is compressed into two short formulas that are learned in a while and used throughout the course. With two additions in one case and six in the other, the whole work comes down to multiplying and subtracting with order.
+
+This paragraph does three things. First, he deduces and explains those two formulas, including the ** Sarrus rule**, which is the visual way to remember the six products of order 3 without mistake of sign. Second, it solves a very common type of exercise in access tests: the ** equations in which the unknown is within the determinant **, which we can now propose and solve without any additional theory. And third, it closes the problem with which we open the theme, that of the ** courtyard of the institute **, calculating really the surface of an irregular enclosure from the coordinates of its corners.
+
+## Determinant of order 2
+
+::: {.callout-note}
+## Determinant of an matrix of order 2
+
+Given the square matrix of order $2$
+
+$$
+A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}
+$$
+
+its determinant is the number
+
+$$
+|A| = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}
+= a_{11}a_{22} - a_{12}a_{21}
+$$
+:::
+
+The formula comes straight out of the definition and there is nothing to memorize blindly. $n=2$ There are $2!=2$ additions. The first one takes the element from row 1 in column 1 and that from row 2 in column 2: is $a_{11}a_{22}$, the product of the **main Diagonal**. The second takes the one in row 1 in column 2 and the one in row 2 in column 1: is $a_{12}a_{21}$, the product of the **secondary Diagonal**. One of the two is positive and the other negative, and by convention  the same thing that makes $|I|=1$  the positive is that of the main diagonal.
+
+Hence the phrase that should be recorded:
+
+> The determinant of order 2 is ** the product of the main diagonal minus the product of the secondary diagonal**.
+
+### Example 1. Four determinants of order 2
+
+$$
+\begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix}
+= 1\cdot 4 - 2\cdot 3 = 4 - 6 = -2
+$$
+
+$$
+\begin{vmatrix} 2 & 0 \\ 1 & 5 \end{vmatrix}
+= 2\cdot 5 - 0\cdot 1 = 10 - 0 = 10
+$$
+
+$$
+\begin{vmatrix} 1 & -2 \\ 0 & -5 \end{vmatrix}
+= 1\cdot(-5) - (-2)\cdot 0 = -5 + 0 = -5
+$$
+
+$$
+\begin{vmatrix} -2 & 1 \\ 7 & 12 \end{vmatrix}
+= (-2)\cdot 12 - 1\cdot 7 = -24 - 7 = -31
+$$
+
+The latter two concentrate almost all errors of order 2, and are sign errors, not multiplication errors. In the third, the second product is $(-2)\cdot 0 = 0$ and subtracts, so that it remains $-5-0$; who skips the parentheses writes $-5-(-2)\cdot 0$ badly placed and ends up changing the sign. In the fourth there is a negative factor within the first product: $(-2)\cdot 12 = -24$, and that's what **retraction** $7$, so the result moves away from zero instead of approaching.
+
+::: {.callout-caution}
+## The Mandatory Parentheses
+
+When an item is negative, always write it in parentheses within the product. The expression $2\cdot -3$ is not well written; the correct form is $2\cdot(-3)$. And never write two signs in a row: instead of $5 + -3$ it is written $5 + (-3)$, or directly $5-3$.
+
+In a determinant of order 3 you have to chain six products with six signs, and an oversight is enough to ruin the entire exercise.
+:::
+
+### Applet · Order Determinant 2 {.unnumbered}
+
+Experiment with the following applet before proceeding. Modify the four elements and see how the main and secondary diagonals are illuminated separately, and how the result is always the subtraction of your products. Deliberately test three situations: put a zero on the secondary diagonal and check that the determinant is reduced to the product of the main one; make the two rows equal and check that the result is zero; and multiply an entire row by $3$ and observe that the determinant is also multiplied by $3$. Those last two observations are, in fact, two of the properties that we will study in part 3, and seeing them here with numbers makes them seem obvious afterwards.
+
+::: {#panel-orden2 .applet-panel data-applet-det="orden2"}
+:::
+
+### What is the Determinant of Order 2
+
+A determinant of order 2 is not just an account: ** it is an area**. If we interpret each row as a vector of the plane,
+
+$$
+\vec{u} = (a_{11},\ a_{12}), \qquad \vec{v} = (a_{21},\ a_{22})
+$$
+
+then the absolute value of $|A|$ is the area of the **parallelogram** which has a $\vec u$ and $\vec v$ by sides.
+
+That reading suddenly explains several facts that would otherwise have to be memorized. If the two vectors are **proportional**, do not generate any parallelograms: they are on the same line and the figure has zero area, so the determinant is zero. If one of the vectors is the null vector, the same thing happens. And if we exchange the two rows, the parallelogram is the same but traveled in the opposite direction, so that the area does not change but the sign of the determinant does.
+
+That sign makes sense: it is positive when $\vec u$ and $\vec v$ are counterclockwise and negative otherwise. That is why, when we want an area, we take absolute value at the end; and that is why, when we want to know if three points are aligned, we just have to look if the determinant is worth zero, without worrying about its sign.
+
+## Determinant of Order 3: Sarrus' Rule
+
+::: {.callout-note}
+## Determinant of an matrix of order 3
+
+Given the square matrix of order $3$
+
+$$
+A = \begin{pmatrix}
+a_{11} & a_{12} & a_{13} \\
+a_{21} & a_{22} & a_{23} \\
+a_{31} & a_{32} & a_{33}
+\end{pmatrix}
+$$
+
+its determinant is
+
+$$
+|A| = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}
+- a_{13}a_{22}a_{31} - a_{12}a_{21}a_{33} - a_{11}a_{23}a_{32}
+$$
+:::
+
+They are the $3!=6$ sumands that announces the definition: three positives and three negatives, each with a factor of each row and each column. Check the detail yourself in the first negative summation, $a_{13}a_{22}a_{31}$: the first subscripts are $1$, $2$, $3$, one row each; the second ones are $3$, $2$, $1$, one column each. The condition is met, as in the other five.
+
+Memorizing that row of six products with their signs is uncomfortable. The ** Sarrus rule** converts memorization into a drawing.
+
+### The diagram of the diagonals
+
+The safest version of the rule consists of ** copying below the determinant its first two rows**, thus obtaining a rectangle of five rows and three columns:
+
+$$
+\begin{array}{ccc}
+a_{11} & a_{12} & a_{13} \\
+a_{21} & a_{22} & a_{23} \\
+a_{31} & a_{32} & a_{33} \\
+a_{11} & a_{12} & a_{13} \\
+a_{21} & a_{22} & a_{23}
+\end{array}
+$$
+
+In that rectangle there are three complete diagonals that ** descend to the right** and three that ** descend to the left**. The first ones add up **positive** and the second ones **negatives**:
+
+- Diagonals descending to the right: $a_{11}a_{22}a_{33}$, $a_{21}a_{32}a_{13}$, $a_{31}a_{12}a_{23}$. Reordering the factors, they are exactly $a_{11}a_{22}a_{33}$, $a_{13}a_{21}a_{32}$ and $a_{12}a_{23}a_{31}$: the three positive ones.
+- Descending diagonals to the left: $a_{13}a_{22}a_{31}$, $a_{23}a_{32}a_{11}$, $a_{33}a_{12}a_{21}$. $a_{13}a_{22}a_{31}$, $a_{11}a_{23}a_{32}$ and $a_{12}a_{21}a_{33}$: the three negatives.
+
+### Applet · Rule of Sarrus {.unnumbered}
+
+In the applet below you will see Sarrus rule built term to term. Enter a matrix of order 3 and go through the six products one by one: in each step the applet highlights the three boxes that intervene, shows the product with its sign and accumulates the partial total. Experiment with these three tests. First, enter a matrix with a row of zeros and notice that all six products cancel at once. Second, swap two rows and check that the products are the same but the signs have been crossed, so that the result changes sign. And third, it introduces a matrix with two equal rows and locates how the six products pair and cancel each other out two by two. Also try typing an matrix of order 4 and read the warning message: it is the limitation explained below.
+
+::: {#panel-sarrus .applet-panel data-applet-det="sarrus"}
+:::
+
+### Example 3. Sarrus step by step
+
+Calculate the determinant of
+
+$$
+A = \begin{pmatrix} 2 & 0 & 1 \\ -1 & 3 & -2 \\ -3 & 4 & -4 \end{pmatrix}
+$$
+
+**Adding up positives.** Main diagonal and its two parallels:
+
+$$
+2\cdot 3\cdot(-4) = -24,
+\qquad
+0\cdot(-2)\cdot(-3) = 0,
+\qquad
+1\cdot(-1)\cdot 4 = -4
+$$
+
+Its sum is $-24 + 0 + (-4) = -28$.
+
+**Adding negatives.** Secondary diagonal and its two parallels:
+
+$$
+1\cdot 3\cdot(-3) = -9,
+\qquad
+0\cdot(-1)\cdot(-4) = 0,
+\qquad
+2\cdot(-2)\cdot 4 = -16
+$$
+
+Its sum is $-9 + 0 + (-16) = -25$.
+
+**Outcome.** The two blocks are subtracted:
+
+$$
+|A| = -28 - (-25) = -28 + 25 = -3
+$$
+
+Notice that the three “positive” addends have turned out negative and the three “negative” ones too. There is no contradiction: positive and negative refer to the **sign that they enter the sum**, not the sign of the product. Confusing both is another classic.
+
+### Example 4. Two cases with structure
+
+$$
+\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{vmatrix}
+= 45 + 84 + 96 - 105 - 48 - 72 = 0
+$$
+
+In detail, the positives are $1\cdot 5\cdot 9 = 45$, $2\cdot 6\cdot 7 = 84$ and $3\cdot 4\cdot 8 = 96$, that add $225$; the negatives are $3\cdot 5\cdot 7 = 105$, $1\cdot 6\cdot 8 = 48$ and $2\cdot 4\cdot 9 = 72$, they also add $225$. The determinant is zero, and not by chance: the central row is the average of the other two, that is, it is a linear combination of them.
+
+$$
+\begin{vmatrix} 2 & 0 & -2 \\ 0 & 1 & -3 \\ 0 & 3 & 3 \end{vmatrix}
+= 6 + 0 + 0 - 0 + 18 - 0 = 24
+$$
+
+Here the first column has two zeros and the work is reduced to two additions: of the positive block only survives $2\cdot 1\cdot 3 = 6$, and of the negative only $2\cdot(-3)\cdot 3 = -18$, which when subtracted contributes $+18$. The total is $6+18 = 24$.
+
+### Example 5. A zero that can't be seen coming
+
+$$
+B = \begin{pmatrix} 3 & -2 & 2 \\ -1 & 5 & 0 \\ 2 & 3 & 2 \end{pmatrix}
+$$
+
+Positives: $3\cdot 5\cdot 2 = 30$, $(-2)\cdot 0\cdot 2 = 0$ and $2\cdot(-1)\cdot 3 = -6$, that add $24$. Negatives: $2\cdot 5\cdot 2 = 20$, $(-2)\cdot(-1)\cdot 2 = 4$ and $3\cdot 0\cdot 3 = 0$, that add $24$. Therefore
+
+$$
+|B| = 24 - 24 = 0
+$$
+
+Here there are no equal rows or proportional to the naked eye, nor striking zeros, and yet the determinant is nullified. The reason is that the third row is a linear combination of the other two: it is enough to verify that $F_1 + F_2 = (3-1,\ -2+5,\ 2+0) = (2,\ 3,\ 2) = F_3$. The practical consequence is important: **a null determinant is not always detected by the eye**, and therefore it is convenient to know well the properties of part 3.
+
+::: {.callout-warning}
+## Sarrus's rule**only** is valid for order 3
+
+This warning is one that needs to be stressed twice. Sarrus's rule is not a general principle: it is a mnemonic trick that reproduces the six summands of order 3 and ** nothing else**.
+
+Applying it to an matrix of order 4 produces eight products, when the determinant of order 4 has $4!=24$ summands. The result is not an approximation or a particular case: it is simply a meaningless number. Applying it to one of order 2 does not make sense either, because there the formula of the two diagonals is enough.
+
+For order 4 and higher we will use the **development by attachments** (parts 7 and 8) combined with the method of **making zeros** (part 9). If in an exam you find a determinant of order 4 and apply Sarrus, the exercise is lost from the first line.
+:::
+
+## Equations with the unknown within a determinant
+
+As a determinant is a number, it can be equaled to another number and pose an equation. It is a very common type of exercise because it combines two skills: calculate the determinant with ease and then solve the equation that results.
+
+The procedure is always the same and has three steps: ** develop** the determinant with the formula that corresponds to the order, ** simplify** grouping the terms with the unknown, and ** solve** the equation obtained, without forgetting to check the result.
+
+### Applet · Equations with determinants {.unnumbered}
+
+Practice with the applet before viewing resolved examples. Write a matrix with a parameter  for example, with $k$ or $x$ in some box  and see how the applet develops the determinant and returns the ** polynomial** in that letter, already reduced, along with its roots. The interesting thing is this: try to put the parameter in a single box y check that the polynomial comes out of the first degree; then put it in two boxes of the same row y you will see that it is still of the first degree; and place it in two boxes of different rows and columns to obtain a second degree polynomial. Understanding what the degree depends on will allow you to anticipate how many solutions to expect.
+
+::: {#panel-ecuacionDet .applet-panel data-applet-det="ecuacionDet"}
+:::
+
+### Example 6. An equation of first degree
+
+Solve
+
+$$
+\begin{vmatrix} 1+x & 1-x \\ 1-x & 1+x \end{vmatrix} = 12
+$$
+
+We developed by the formula of the order 2:
+
+$$
+(1+x)(1+x) - (1-x)(1-x) = 12
+$$
+
+$$
+x^2 + 2x + 1 - (x^2 - 2x + 1) = 12
+$$
+
+$$
+x^2 + 2x + 1 - x^2 + 2x - 1 = 12
+$$
+
+The second degree terms cancel out and remain $4x = 12$, i.e. $x = 3$.
+
+Check: with $x=3$ the determinant is
+
+$$
+\begin{vmatrix} 4 & -2 \\ -2 & 4 \end{vmatrix} = 16 - 4 = 12
+$$
+
+Note the parenthesis in the second product: it is essential, because the full development of $(1-x)^2$ must be subtracted, not just its first term. Removing it is the most common mistake in this exercise.
+
+### Example 7. A third degree equation
+
+Solve
+
+$$
+\begin{vmatrix} x-2 & 1-2x \\ x & x^2 \end{vmatrix} = 0
+$$
+
+We develop:
+
+$$
+(x-2)\,x^2 - (1-2x)\,x = 0
+$$
+
+$$
+x^3 - 2x^2 - x + 2x^2 = 0
+$$
+
+$$
+x^3 - x = 0
+$$
+
+We take common factor $x$, which can be because there is no constant term:
+
+$$
+x\,(x^2-1) = 0
+$$
+
+A product is zero when any of its factors are, so either $x=0$ or $x^2-1=0$, from where $x=1$ and $x=-1$. There are, then, **three solutions**: $x=-1$, $x=0$ and $x=1$.
+
+### Example 8. A parameter that overrides a determinant of order 3
+
+Calculate the value of $k$ that overrides
+
+$$
+\begin{vmatrix} 3 & 4 & -5 \\ 1 & -1 & 1 \\ 1 & -1 & k \end{vmatrix}
+$$
+
+Before developing, look at the matrix. The second and third rows are $(1,\,-1,\,1)$ and $(1,\,-1,\,k)$: if $k=1$ would be ** identical**, and a determinant with two equal rows is zero. The answer is therefore seen without making a single account. Let’s do the development anyway, both to confirm it and to verify that there are no other solutions.
+
+Positive: $3\cdot(-1)\cdot k = -3k$; $4\cdot 1\cdot 1 = 4$; $(-5)\cdot 1\cdot(-1) = 5$.
+
+Negatives: $(-5)\cdot(-1)\cdot 1 = 5$; $3\cdot 1\cdot(-1) = -3$; $4\cdot 1\cdot k = 4k$.
+
+$$
+|A| = (-3k + 4 + 5) - (5 - 3 + 4k) = -3k + 9 - 2 - 4k = -7k + 7
+$$
+
+Equalling to zero, $-7k+7=0$, i.e $k=1$, and is the **single** solution because the equation is first degree. Intuition was well on its way, and calculation confirms it.
+
+### Example 9. A parameter that gives a second degree equation
+
+Calculate the values of $k$ that nullify
+
+$$
+\begin{vmatrix} 2 & 1 & -1 \\ 0 & k-6 & 3 \\ k+1 & 2 & 0 \end{vmatrix}
+$$
+
+Here the inspection does not suggest anything, so we applied Sarrus just.
+
+Positive: $2\cdot(k-6)\cdot 0 = 0$; $1\cdot 3\cdot(k+1) = 3k+3$; $(-1)\cdot 0\cdot 2 = 0$.
+
+Negatives: $(-1)\cdot(k-6)\cdot(k+1) = -(k^2-5k-6) = -k^2+5k+6$; $2\cdot 3\cdot 2 = 12$; $1\cdot 0\cdot 0 = 0$.
+
+$$
+|A| = (3k+3) - \bigl(-k^2+5k+6+12\bigr) = 3k+3+k^2-5k-18 = k^2-2k-15
+$$
+
+Resolve $k^2-2k-15=0$:
+
+$$
+k = \frac{2 \pm \sqrt{4+60}}{2} = \frac{2 \pm 8}{2}
+$$
+
+where $k=5$ and $k=-3$. Quick check with $k=0$: the formula predicts $|A|=-15$, and in effect
+
+$$
+\begin{vmatrix} 2 & 1 & -1 \\ 0 & -6 & 3 \\ 1 & 2 & 0 \end{vmatrix}
+= 0 + 3 + 0 - (6 + 12 + 0) = 3 - 18 = -15
+$$
+
+::: {.callout-tip}
+## Check without redoing the exercise
+
+When you obtain a determinant that depends on a parameter, you have a free and very fast check: ** substitutes a comfortable value of the parameter **, usually $k=0$ or $k=1$, in the starting matrix and in the final polynomial, and verify that the two paths do the same. If they match, development is almost certainly fine; if not, you’ve located the bug without going over line by line.
+
+:::
+
+## Areas: the courtyard problem, solved
+
+We already have all the pieces to close the problem that opened the issue.
+
+::: {.callout-note}
+## Area of a triangle and a polygon
+
+The area of the triangle of vertices $P(x_1,\,y_1)$, $Q(x_2,\,y_2)$ and $R(x_3,\,y_3)$ is
+
+$$
+S = \frac{1}{2}\left|\ \begin{vmatrix} x_2-x_1 & y_2-y_1 \\ x_3-x_1 & y_3-y_1 \end{vmatrix}\ \right|
+$$
+
+where the outer bars are an ordinary absolute value. Equivalently, with a determinant of order 3:
+
+$$
+S = \frac{1}{2}\left|\ \begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}\ \right|
+$$
+
+A polygon of $k$ vertices breaks down into $k-2$ triangles by drawing diagonals from the same vertex, and its area is the sum of the areas of those triangles.
+:::
+
+### Applet · Area with determinants {.unnumbered}
+
+With the following applet you will see the connection between algebra and geometry live. Drag the three vertices of the triangle across the grid y and simultaneously observe the determinant and the area. Do three concrete experiments. First, place the three points on the same line and check that the determinant becomes exactly zero. Second, change the order of two vertices and you will see that the determinant changes sign while the area remains the same: there you touch with your finger why the absolute value is needed. And third, double the coordinates of the two vectors and observe that the area is multiplied by four, not two, which is what you would expect from a surface magnitude.
+
+::: {#panel-areaDet .applet-panel data-applet-det="areaDet"}
+:::
+
+### Example 10. Area of a triangle
+
+Calculate the area of the triangle of vertices $P(0,\,0)$, $Q(6,\,1)$ and $R(2,\,5)$, with the coordinates in meters.
+
+The vectors that come out of $P$ are $\overrightarrow{PQ}=(6,\,1)$ and $\overrightarrow{PR}=(2,\,5)$. The determinant is
+
+$$
+D = \begin{vmatrix} 6 & 1 \\ 2 & 5 \end{vmatrix} = 6\cdot 5 - 1\cdot 2 = 30 - 2 = 28
+$$
+
+and the area is worth
+
+$$
+S = \frac{28}{2} = 14 \ \text{m}^2
+$$
+
+With the variant of order 3 the same thing is obtained:
+
+$$
+\begin{vmatrix} 0 & 0 & 1 \\ 6 & 1 & 1 \\ 2 & 5 & 1 \end{vmatrix}
+= 0 + 0 + 30 - 2 - 0 - 0 = 28
+$$
+
+### Example 11. The surface of the patio
+
+A courtyard is shaped like a quadrilateral. By placing the origin of coordinates at one of its corners and measuring in meters, the four vertices, traversed in order, are
+
+$$
+A(0,\,0), \qquad B(30,\,0), \qquad C(34,\,18), \qquad D(6,\,25)
+$$
+
+Triangulate from $A$ drawing the diagonal $AC$: the quadrilateral is split in the triangles $ABC$ and $ACD$.
+
+**Triangle $ABC$** The vectors from $A$ are $\overrightarrow{AB}=(30,\,0)$ and $\overrightarrow{AC}=(34,\,18)$:
+
+$$
+\begin{vmatrix} 30 & 0 \\ 34 & 18 \end{vmatrix} = 30\cdot 18 - 0\cdot 34 = 540
+\qquad\Longrightarrow\qquad
+S_1 = \frac{540}{2} = 270 \ \text{m}^2
+$$
+
+**Triangle $ACD$** The vectors from $A$ are $\overrightarrow{AC}=(34,\,18)$ and $\overrightarrow{AD}=(6,\,25)$:
+
+$$
+\begin{vmatrix} 34 & 18 \\ 6 & 25 \end{vmatrix} = 34\cdot 25 - 18\cdot 6 = 850 - 108 = 742
+\qquad\Longrightarrow\qquad
+S_2 = \frac{742}{2} = 371 \ \text{m}^2
+$$
+
+**Total area.**
+
+$$
+S = S_1 + S_2 = 270 + 371 = 641 \ \text{m}^2
+$$
+
+The courtyard measures $641$ square meters. Look at what it took: four pairs of coordinates read on a map and two determinants of order 2. Not a single height, not a single measure on the ground. That’s exactly the kind of problem that mathematics solves better than common sense.
+
+::: {.callout-caution}
+## Typical errors of order 2 and order 3
+
+**Subtract the negative block.** In Sarrus, it is necessary to subtract the **full amount** the three negative products. If that sum is negative, subtracting it becomes positive; forgetting the parentheses at that point is failure number one.
+
+**Count five products, or seven.** The summands are exactly six, three and three. Always count before adding.
+
+**Use Sarrus in order 4.** It is forbidden and gives a meaningless number.
+
+**Forgetting the absolute value in an area**, or putting it when what is asked is the determinant. An area is never negative; a determinant is.
+
+:::
+
+## Summary of paragraph
+
+- Order 2: $\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22}\end{vmatrix} = a_{11}a_{22}-a_{12}a_{21}$, i.e. main diagonal minus secondary diagonal.
+- Order 3: six summands, three positives and three negatives, which the ** Sarrus rule** organizes by copying below the first two rows and reading the diagonals.
+- **The Sarrus rule is only valid in order 3.** Attachments and the method of making zeros are used for higher orders.
+- Always write the negative elements in parentheses and subtract the entire negative block.
+- A determinant can be equal to a number and result in an **equation**: is developed, the unknown is grouped and resolved. The degree depends on how many different rows and columns the unknown appears in.
+- Before you develop a determinant with parameter, ** look at it **: two rows that become equal for a certain value give an immediate solution.
+- The absolute value of a determinant of order 2 is the area of the parallelogram formed by its rows seen as vectors; the area of a triangle is its half.
+- A polygonal enclosure is measured ** by triangulating** from a vertex: a polygon of $k$ vertices gives $k-2$ triangles.
+
+## Proposed exercises
+
+**1.** Calculate:
+
+$$
+\begin{vmatrix} 3 & -1 \\ 5 & 2 \end{vmatrix},
+\qquad
+\begin{vmatrix} -4 & 6 \\ -2 & 3 \end{vmatrix},
+\qquad
+\begin{vmatrix} 0 & -7 \\ 8 & 0 \end{vmatrix},
+\qquad
+\begin{vmatrix} \tfrac{1}{2} & 3 \\ 4 & -1 \end{vmatrix}
+$$
+
+**2.** Calculate by Sarrus's rule:
+
+$$
+\begin{vmatrix} 1 & 3 & -2 \\ 0 & 4 & 1 \\ 2 & -1 & 5 \end{vmatrix}
+\qquad\text{and}\qquad
+\begin{vmatrix} 2 & -1 & 3 \\ 1 & 0 & -2 \\ 4 & 1 & -1 \end{vmatrix}
+$$
+
+**3.** Find the value of $m$ so that each determinant is worth zero:
+
+a) $\begin{vmatrix} 1 & 2 \\ m & 0 \end{vmatrix}$, b) $\begin{vmatrix} m & 2 \\ 3 & m \end{vmatrix}$, c) $\begin{vmatrix} m & 2 \\ -2 & m \end{vmatrix}$.
+
+**4.** Solve the equation
+
+$$
+\begin{vmatrix} x & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{vmatrix} = 0
+$$
+
+**5.** Check if the points $A(-1,\,2)$, $B(2,\,3)$ and $C(8,\,5)$ are aligned.
+
+**6.** Calculate the area of the triangle of vertices $P(1,\,1)$, $Q(4,\,2)$ and $R(2,\,5)$.
+
+**7.** Determine the area of the quadrilateral of vertices $A(0,\,0)$, $B(8,\,2)$, $C(10,\,9)$ and $D(1,\,6)$, triangulating from $A$.
+
+**8.** Without developing at all, reason how much it is worth
+
+$$
+\begin{vmatrix} 5 & 5 & 5 \\ 2 & 7 & -3 \\ 10 & 10 & 10 \end{vmatrix}
+$$
+
+**9.** Find the values of $k$ for which the following matrix ** does not ** have an inverse:
+
+$$
+A = \begin{pmatrix} k & 1 & 0 \\ 2 & k & 1 \\ 0 & 1 & 1 \end{pmatrix}
+$$
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $3\cdot 2 - (-1)\cdot 5 = 6+5 = 11$. $(-4)\cdot 3 - 6\cdot(-2) = -12+12 = 0$; the lines are proportional. $0\cdot 0 - (-7)\cdot 8 = 56$. $\tfrac{1}{2}\cdot(-1) - 3\cdot 4 = -\tfrac{1}{2} - 12 = -\tfrac{25}{2} = -12{,}5$.
+
+**2.** First: positive $1\cdot 4\cdot 5 = 20$, $3\cdot 1\cdot 2 = 6$, $(-2)\cdot 0\cdot(-1) = 0$, sum $26$; negative $(-2)\cdot 4\cdot 2 = -16$, $1\cdot 1\cdot(-1) = -1$, $3\cdot 0\cdot 5 = 0$, sum $-17$. Therefore $26-(-17) = 43$.
+
+Second: positive $2\cdot 0\cdot(-1) = 0$, $(-1)\cdot(-2)\cdot 4 = 8$, $3\cdot 1\cdot 1 = 3$, sum $11$; negative $3\cdot 0\cdot 4 = 0$, $2\cdot(-2)\cdot 1 = -4$, $(-1)\cdot 1\cdot(-1) = 1$, sum $-3$. Therefore $11-(-3) = 14$.
+
+**3.** (a) $1\cdot 0 - 2m = -2m = 0$, then $m=0$. (b) $m^2 - 6 = 0$, then $m = \sqrt{6}$ or $m = -\sqrt{6}$. (c) $m^2 + 4 = 0$ there is no real solution: **does not exist** no value of $m$ cancel it, because $m^2+4 \ge 4$ for everything $m$ real.
+
+**4.** Developed by Sarrus: positive $x^3$, $1$ and $1$; negatives $x$, $x$ and $x$. Remains $x^3 - 3x + 2 = 0$. It is seen that $x=1$ is root, and dividing is obtained $x^3-3x+2 = (x-1)(x^2+x-2) = (x-1)(x-1)(x+2)$. The solutions are $x=1$ (double) and $x=-2$. The first could be anticipated: with $x=1$ the three rows are equal.
+
+**5.** $\overrightarrow{AB} = (3,\,1)$ and $\overrightarrow{AC} = (9,\,3)$. The determinant is worth $3\cdot 3 - 1\cdot 9 = 0$, then **yes** are aligned: $\overrightarrow{AC} = 3\,\overrightarrow{AB}$.
+
+**6.** $\overrightarrow{PQ} = (3,\,1)$ and $\overrightarrow{PR} = (1,\,4)$. The determinant is $3\cdot 4 - 1\cdot 1 = 11$ and the area $\tfrac{11}{2} = 5{,}5$ square units.
+
+**7.** Triangle $ABC$: $\overrightarrow{AB}=(8,\,2)$, $\overrightarrow{AC}=(10,\,9)$, determinant $8\cdot 9 - 2\cdot 10 = 52$, area $26$. Triangle $ACD$: $\overrightarrow{AC}=(10,\,9)$, $\overrightarrow{AD}=(1,\,6)$, determinant $10\cdot 6 - 9\cdot 1 = 51$, area $25{,}5$. Total area: $26 + 25{,}5 = 51{,}5$ square units.
+
+**8.** Okay **zero**. The third row is twice the first, i.e. the first and third rows are proportional, and that overrides the determinant. If you prefer, the first row has all its elements equal and the third as well, so in development each positive product finds its negative twin. Developed by Sarrus it is confirmed: $350 - 150 + 100 - 350 - 100 + 150 = 0$.
+
+**9.** The matrix has no inverse when its determinant is annulled. For Sarrus, the positives are $k\cdot k\cdot 1 = k^2$, $1\cdot 1\cdot 0 = 0$ and $0\cdot 2\cdot 1 = 0$; the negatives are $0\cdot k\cdot 0 = 0$, $k\cdot 1\cdot 1 = k$ and $1\cdot 2\cdot 1 = 2$. So $|A| = k^2 - k - 2 = (k-2)(k+1)$, which is cancelled for $k=2$ and $k=-1$. For any other value of $k$ the matrix does have an inverse.
+
+:::
+
+## Continue
+
+You already know how to calculate determinants of order 2 and 3, but you have also seen that sometimes the result is guessed before operating: equal rows, proportional rows, rows of zeros, triangular matrices. In the next paragraph, these loose observations become **eleven properties** with precise statement and justification, and in the later you will learn to exploit them to calculate determinants with a fraction of the work, even of orders that Sarrus does not reach.

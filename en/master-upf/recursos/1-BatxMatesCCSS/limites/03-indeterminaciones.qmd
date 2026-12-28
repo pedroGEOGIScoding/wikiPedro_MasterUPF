@@ -1,0 +1,398 @@
+---
+title: "Item 6.3 Indeterminations and their resolution"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Limits of a Function (Part 3 of 5)"
+filename: 03-indeterminaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Part III of the topic of 1st Baccalaureate of Applied Mathematics in the Social Sciences, dedicated to the types of indeterminacy and methods for solving them, including the number e"
+categories: [Limits, Indeterminacy, number and, conjugate, Factoring, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-lim="diagnostico"></div> -->
+
+## What is an indeterminacy
+
+In some cases, calculating limits results in expressions that do not allow you to determine whether the limit exists or what its result is. These expressions are called **indeterminations**.
+
+::: {.callout-important title="Indeterminate does not mean nonexistent"}
+It is the most widespread confusion of the subject and should be deactivated now.
+
+Indeterminate means ** not yet determined **: it is necessary to perform previous operations to be able to decide if the limit exists and what its value is. In most cases the limit exists perfectly.
+
+Look at these three, all the kind $\infty-\infty$:
+
+$$
+\lim_{x \to +\infty}\left(x^{2}-x\right)=+\infty,\qquad \lim_{x \to +\infty}\left(x-x\right)=0,\qquad \lim_{x \to +\infty}\left(x-x^{2}\right)=-\infty.
+$$
+
+The same formal expression gives three different results. That is why it is indeterminate: the form is not enough, you have to look at the content.
+:::
+
+## The seven indeterminacy
+
+$$
+\infty-\infty,\qquad 0\cdot\infty,\qquad \frac{0}{0},\qquad \frac{\infty}{\infty},\qquad 1^{\infty},\qquad 0^{0},\qquad \infty^{0}.
+$$
+
+Each one supports variants according to the signs, but the type is the same. Thus, $(+\infty)-(+\infty)$, $(-\infty)-(-\infty)$ and $(-\infty)+(+\infty)$ are all of the type $\infty-\infty$.
+
+### Examples of identification
+
+$$
+\lim_{n \to \infty}\left(\frac{n^{2}}{2n}+\frac{1-2n^{3}}{n^{2}+2}\right)=(+\infty)+(-\infty)\ \longrightarrow\ \text{indeterminate},
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{1}{2}\right)^{n}(2n+1)=0\cdot(+\infty)\ \longrightarrow\ \text{indeterminate},
+$$
+
+$$
+\lim_{n \to \infty}\frac{2^{n}}{n}=\frac{+\infty}{+\infty}\ \longrightarrow\ \text{indeterminate},
+$$
+
+$$
+\lim_{n \to \infty}\left(\frac{n+1}{n}\right)^{n}=1^{\infty}\ \longrightarrow\ \text{indeterminate}.
+$$
+
+On the other hand **no** it is, even if it looks a lot like:
+
+$$
+\lim_{n \to \infty}\left(\frac{2}{5}\right)^{n}\cdot\frac{2n+1}{n}=0\cdot 2=0.
+$$
+
+<div data-applet-lim="tablaops"></div>
+
+::: {.callout-tip title="Guided activity with the operations table"}
+1. Go through the five combinations of addition and subtraction with infinites. When does indeterminacy appear?
+2. Test product with zero and infinity, and then product with a number and infinity. Only one is undetermined.
+3. Test power with base one and infinite exponent, and compare it with base $k$ and infinite exponent.
+4. Locate the seven indeterminations of the theme using only this applet.
+5. Challenge: Why $0^{+\infty}=0$ it is not indeterminate and $0^{0}$ yes, it is?
+:::
+
+<div data-applet-lim="clasifind"></div>
+
+::: {.callout-tip title="Guided activity with the classifier"}
+1. Type `(1/2)^n*(2*n+1)` and verify that the limit is zero, even though it is of the type $0\cdot\infty$.
+2. Test `2^n/n`, of type $\tfrac{\infty}{\infty}$. Here the exponential wins: it grows faster than any polynomial.
+3. Test `n/2^n`. It’s the same competition in reverse.
+4. Write `((n+1)/n)^n` and write down the value you are approaching. You will recognize it at the end of this page.
+:::
+
+## Indeterminacy infinite match infinite
+
+It appears mostly in polynomial ratios and, most especially, when there are **radicals**. It is solved by dividing numerator and denominator by **greater power of $n$ of the denominator**.
+
+::: {.callout-important title="The Trick of Radical Degrees"}
+The exponent of the $n$ that are under a root remains **divided by the index** from the root:
+
+$$
+\sqrt{n^{3}}=n^{3/2}\ \text{ has a degree } \frac{3}{2},\qquad \sqrt[3]{n^{2}}=n^{2/3}\ \text{ has a degree } \frac{2}{3}.
+$$
+
+With this, the whole section comes down to comparing two fractions.
+:::
+
+### Examples of calculation
+
+First case, with higher degree above:
+
+$$
+\lim_{n \to \infty}\frac{2n-1}{\sqrt[3]{n^{2}-3n+1}}.
+$$
+
+The numerator has degree $1$ and the denominator has degree $\tfrac{2}{3}$. Dividing between $n^{2/3}$,
+
+$$
+\lim_{n \to \infty}\frac{\dfrac{2n-1}{n^{2/3}}}{\dfrac{\sqrt[3]{n^{2}-3n+1}}{n^{2/3}}}=\frac{+\infty}{1}=+\infty.
+$$
+
+Second case, with higher degree below:
+
+$$
+\lim_{n \to \infty}\frac{\sqrt{n^{3}+5n^{2}}}{n^{2}+3}.
+$$
+
+The numerator has degree $\tfrac{3}{2}$ and the denominator has degree $2$. Like $\tfrac{3}{2}<2$, the limit is $0$.
+
+<div data-applet-lim="indinfinf"></div>
+
+::: {.callout-tip title="Guided activity with infinite match infinity"}
+1. The two examples above are `(2*n-1)/(n^2-3*n+1)^(1/3)` and `sqrt(n^3+5*n^2)/(n^2+3)`.
+2. Calculate $\lim \dfrac{\sqrt{8n^{4}+3n-1}}{3n^{2}-1}$. The degrees are $2$ and $2$: the limit is the coefficient ratio.
+3. Test $\dfrac{n+3}{\sqrt[4]{n^{4}-3n^{3}+5n^{2}-1}}$, from the book. How high is the denominator?
+4. Write the grades by hand before looking at the applet result. That is the skill that is evaluated.
+:::
+
+## Infinite indeterminacy minus infinite
+
+He appears in two situations, each with his own method.
+
+**Difference in quotients of polynomials.** Fraction subtraction is performed by looking for common denominator, and then degrees are compared.
+
+**Difference of Radicals.** It multiplies and divides by **conjugate**, that is, by the sum of the radicals.
+
+$$
+\sqrt{A}-\sqrt{B}=\frac{\left(\sqrt{A}-\sqrt{B}\right)\left(\sqrt{A}+\sqrt{B}\right)}{\sqrt{A}+\sqrt{B}}=\frac{A-B}{\sqrt{A}+\sqrt{B}}.
+$$
+
+### Examples of calculation
+
+With quotients:
+
+$$
+\lim_{n \to \infty}\left(\frac{2n^{2}}{2n+1}-\frac{n^{3}}{n^{2}+1}\right)=\lim_{n \to \infty}\frac{-n^{3}+2n^{2}}{2n^{3}+n^{2}+2n+1}=-\frac{1}{2}.
+$$
+
+With radicals:
+
+$$
+\lim_{n \to \infty}\left(\sqrt{n^{2}+4}-\sqrt{n^{2}-3}\right)=\lim_{n \to \infty}\frac{7}{\sqrt{n^{2}+4}+\sqrt{n^{2}-3}}=\frac{7}{+\infty}=0.
+$$
+
+Notice how elegant the second one is: after multiplying by the conjugate, the numerator becomes the **constant** $7$, and the denominator grows without a stop.
+
+::: {.callout-note title="When there is real uncertainty"}
+Indeterminacy $\infty-\infty$ **single** is obtained if the subtracted expressions have the **same grade**.
+
+That is why $\lim\left(2n-\sqrt{n^{2}-1}\right)$ it is not really conflictive: the first term has degree $1$ and the second too, so you do have to work. Instead $\lim\left(n^{2}-n\right)$ it is solved directly by taking common factor, because the degrees are different and the greater wins.
+:::
+
+<div data-applet-lim="indrestas"></div>
+
+::: {.callout-tip title="Guided activity with infinity minus infinity"}
+1. Play both examples: `2*n^2/(2*n+1)-n^3/(n^2+1)` with the fraction method, and `sqrt(n^2+4)-sqrt(n^2-3)` with the conjugate.
+2. Calculate $\lim\left(\sqrt{n+1}-\sqrt{n}\right)$ and $\lim\left(2n-\sqrt{n^{2}-1}\right)$.
+3. Test $\lim\left(\sqrt{3n+1}-n\right)$. Here the degrees are different: is the conjugate needed?
+4. Read the notice about computer arithmetic and look at the table with huge values. It is a real example of why symbolic calculation is more reliable than numerical.
+:::
+
+## Zero match zero indeterminacy
+
+It comes in ratios $\dfrac{P(x)}{Q(x)}$ at a point $c$ where $P(c)=0$ and $Q(c)=0$. Resolve **factoring and simplifying**.
+
+::: {.callout-note title="The result that makes it possible"}
+If a polynomial $P(x)$ takes the value zero in $x=c$, then it is ** divisible ** by $x-c$:
+
+$$
+P(c)=0\ \Longrightarrow\ P(x)=\left(x-c\right)P_{1}(x).
+$$
+
+It's the factor theorem, of the polynomial theme. Here you find its most useful application: if the two polynomials are nullified at $c$, both have the factor $x-c$, and that factor can be simplified.
+:::
+
+### Examples of calculation
+
+$$
+\lim_{x \to 1}\frac{x^{2}-1}{x^{3}-1}=\lim_{x \to 1}\frac{\left(x-1\right)\left(x+1\right)}{\left(x-1\right)\left(x^{2}+x+1\right)}=\lim_{x \to 1}\frac{x+1}{x^{2}+x+1}=\frac{2}{3}.
+$$
+
+$$
+\lim_{x \to -1}\frac{x^{2}-2x-3}{x^{2}+x-2}=\lim_{x \to -1}\frac{\left(x-3\right)\left(x+1\right)}{\left(x+2\right)\left(x+1\right)}=\lim_{x \to -1}\frac{x-3}{x+2}=\frac{-4}{1}=-4.
+$$
+
+When one appears **root**, is multiplied by the conjugate:
+
+$$
+\lim_{x \to 1}\frac{\sqrt{x^{2}+5}-\sqrt{x+5}}{x-1}.
+$$
+
+::: {.callout-important title="The most important idea of the whole subject"}
+In the first example, the function $\dfrac{x^{2}-1}{x^{3}-1}$ ** does not exist** in $x=1$: when substituting it outputs $\tfrac{0}{0}$, it is not a number.
+
+And yet the limit exists and is worth $\tfrac{2}{3}$.
+
+This is not a paradox: it is exactly what a limit means. The boundary describes the behavior in the **about** of the point, not at the point. The formal definition deliberately excludes the point itself, writing $0<\left|x-a\right|<\delta$.
+:::
+
+<div data-applet-lim="indcero"></div>
+
+::: {.callout-tip title="Guided activity with zero match zero"}
+1. Play the first example with `1,0,-1` between `1,0,0,-1` in $c=1$.
+2. Calculate $\lim_{x \to 3}\dfrac{x^{2}-6x+9}{x^{2}-9}$ with `1,-6,9` between `1,0,-9` in $c=3$.
+3. Test `1,-2,1,0` between `1,-3,2` and $c=1$, which corresponds to $\dfrac{x^{3}-2x^{2}+x}{x^{2}-3x+2}$.
+4. Change the point to one where the denominator is overridden but the numerator is not. The applet changes strategy: an asymptote appears.
+5. Look at the table of close values: the function approaches the boundary from both sides, even if there is no point.
+:::
+
+## Zero indeterminacy by infinity
+
+It usually occurs in products $f(x)\cdot g(x)$ where one tends to zero and the other to infinity. It is solved ** by operating and simplifying **.
+
+### Example of calculation
+
+$$
+\lim_{x \to -3}\left(x^{2}+6x+9\right)\cdot\frac{1}{3x+9}.
+$$
+
+Factoring, $x^{2}+6x+9=\left(x+3\right)^{2}$ and $3x+9=3\left(x+3\right)$, then
+
+$$
+\left(x+3\right)^{2}\cdot\frac{1}{3\left(x+3\right)}=\frac{x+3}{3},
+$$
+
+now it can be substituted:
+
+$$
+\lim_{x \to -3}\frac{x+3}{3}=\frac{0}{3}=0.
+$$
+
+::: {.callout-note title="A rewrite that always works"}
+The indeterminacy $0\cdot\infty$ can always be transformed into a known one, passing one of the factors to the denominator:
+
+$$
+f\cdot g=\frac{f}{\ \dfrac{1}{g}\ }.
+$$
+
+If $f\to 0$ and $g\to\infty$, then $\tfrac{1}{g}\to 0$, and the quotient remains of the type $\tfrac{0}{0}$. It is useful to know: it reduces seven cases to fewer cases.
+:::
+
+<div data-applet-lim="indceroinf"></div>
+
+::: {.callout-tip title="Activity guided with zero by infinity"}
+1. Replay the example with `(x^2+6*x+9)*(1/(3*x+9))` in point $-3$.
+2. Test `(1/2)^n*(2*n+1)` in infinite mode. Here the zero wins.
+3. Try `n*(1/2)^n` and then `n^10*(1/2)^n`. Surprisingly, both give zero: exponential always wins.
+4. Challenge: Write a product of the type $0\cdot\infty$ whose limit is $5$. Think About $\dfrac{5}{n}\cdot n$.
+:::
+
+## The number and
+
+::: {.callout-note title="Definition"}
+$$
+e=\lim_{n \to \infty}\left(1+\frac{1}{n}\right)^{n}\approx 2{,}718282.
+$$
+:::
+
+It is a succession **ever growing and bounded**, and that is why it has limits. His first terms are
+
+$$
+a_{1}=\left(1+1\right)^{1}=2,\qquad a_{2}=\left(1+\frac{1}{2}\right)^{2}=\frac{9}{4}=2{,}25,\qquad a_{100}=1{,}01^{100}=2{,}70481\ldots
+$$
+
+More generally, if $f(n)\to\infty$, then
+
+$$
+\lim_{n \to \infty}\left(1+\frac{1}{f(n)}\right)^{f(n)}=e.
+$$
+
+And a variant that you have to know, because it changes the result:
+
+$$
+\lim_{n \to \infty}\left(1-\frac{1}{n}\right)^{n}=e^{-1}=\frac{1}{e}.
+$$
+
+<div data-applet-lim="numeroe"></div>
+
+::: {.callout-tip title="Guided activity with the number e"}
+1. With numerator $1$ and plus sign, check the definition and the very slow convergence.
+2. Change the sign to minus and check that the result is $e^{-1}\approx 0{,}3679$.
+3. Put numerator $3$ and plus sign: the result should be $e^{3}\approx 20{,}09$.
+4. Look at the base column: it approaches one, but ** it is never one**. Here is the key to everything.
+:::
+
+::: {.callout-caution title="Critical thinking"}
+Why $1^{\infty}$ not worth $1$?
+
+If the base were exactly $1$, the result would be exactly $1$, as many times as you multiply it. But the base **is not** one: Get close to one. And the exponent grows so fast that it compensates for that minuscule difference.
+
+It is a competition between a base that barely surpasses unity and an exponent that tends to infinity. From the exact balance between the two is born the number $e$, one of the most important numbers in mathematics.
+:::
+
+## Indeterminacy one raised to infinity
+
+It is recognized because the **base tends to one** and the **exponent tends to infinity**. It resolves by transforming the expression until the definition of the number appears $e$.
+
+### The complete method
+
+$$
+\lim_{n \to \infty}\left(\frac{2n^{2}+1}{2n^{2}-2}\right)^{3n^{2}}.
+$$
+
+First write the base as $1+\text{something}$:
+
+$$
+\frac{2n^{2}+1}{2n^{2}-2}=1+\frac{3}{2n^{2}-2}=1+\frac{1}{\dfrac{2n^{2}-2}{3}}.
+$$
+
+Then the exponent is forced to match that denominator, multiplying and dividing by it:
+
+$$
+\left[\left(1+\frac{1}{\dfrac{2n^{2}-2}{3}}\right)^{\frac{2n^{2}-2}{3}}\right]^{\frac{3\cdot 3n^{2}}{2n^{2}-2}}.
+$$
+
+The bracket tends to $e$, and the new exponent tends to $\tfrac{9}{2}$, then the limit is $e^{9/2}$.
+
+### The quick formula
+
+$$
+\lim f(x)^{g(x)}=e^{\lim g(x)\left[f(x)-1\right]}\qquad\text{when } \lim f(x)=1.
+$$
+
+Let’s look at the example of the book:
+
+$$
+\lim_{x \to +\infty}\left(\frac{2x+3}{2x}\right)^{3x-2}=e^{\lim\left(3x-2\right)\left(\frac{2x+3}{2x}-1\right)}=e^{\lim\frac{9x-6}{2x}}=e^{9/2}.
+$$
+
+::: {.callout-important title="When the formula can be used"}
+The formula is valid only if ** the base tends to one **. If not, there is no indeterminacy and it is enough to apply the property of power.
+
+There is also a more general formula, always valid:
+
+$$
+\lim f(x)^{g(x)}=e^{\lim\left[g(x)\cdot\ln f(x)\right]},
+$$
+
+but for the case $1^{\infty}$ the first one is faster and more sufficient in this course.
+:::
+
+<div data-applet-lim="ind1inf"></div>
+
+::: {.callout-tip title="Guided activity with one raised to infinity"}
+1. Play the example of the book based on `(2*x+3)/(2*x)` and exponent `3*x-2`. You must leave $e^{9/2}$.
+2. Test base `(x+3)/(x+1)` and exponent `x-2`. The result is $e^{2}$.
+3. It calculates $\lim\left(1+\dfrac{5}{n}\right)^{n}$ with base `1+5/x` and exponent `x`.
+4. Test base `(2*x+3)/(2*x)` with exponent `x^2`. The exponent no longer tends to a finite number: what happens?
+5. Set a base that ** does not ** tend to one, for example `(3*x+1)/(2*x)`, and notice that the applet tells you that there is no indeterminacy.
+:::
+
+## Summary of strategies table
+
+| Indeterminate | Strategy |
+|---|---|
+| $\dfrac{\infty}{\infty}$ | Compare degrees, or divide by the greatest power of the denominator |
+| $\infty-\infty$ with quotients | Subtract fractions and compare degrees |
+| $\infty-\infty$ with Radicals | Multiply and divide by conjugate |
+| $\dfrac{0}{0}$ with polynomials | Factoring and simplifying the common factor |
+| $\dfrac{0}{0}$ with Radicals | Multiply and divide by conjugate |
+| $0\cdot\infty$ | Operate and simplify, or pass a factor to the denominator |
+| $1^{\infty}$ | Find the number $e$, or apply the quick formula |
+| $0^{0}$ and $\infty^{0}$ | Take logarithms |
+
+## Frequent errors in this part
+
+1. To say that an indeterminacy means that the limit does not exist.
+2. Write $\dfrac{\infty}{\infty}=1$ or $\infty-\infty=0$.
+3. Write $1^{\infty}=1$.
+4. Compare degrees without dividing the exponent by the root index.
+5. Multiply by the conjugate and forget that in the numerator there is a **difference** of squares.
+6. Simplify the factor $x-c$ and believe that the original function does exist in $c$.
+7. Apply the quick formula of $1^{\infty}$ when the base does not tend to one.
+8. When searching for the number $e$, do not match the exponent with the denominator.
+
+## Continue the topic
+
+The next page moves all of this to the **functions**, with the limit at infinity, the limit at a point, and the side limits. You will see that you hardly have to learn anything new: just change the $n$ by the $x$ and add the possibility of going towards $-\infty$.

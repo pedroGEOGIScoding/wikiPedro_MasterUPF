@@ -1,0 +1,618 @@
+---
+title: "Item 1.10 Product of two matrices. Calculation and properties"
+subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 10 of 17)"
+filename: 10-producto-de-matrices
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Dimension compatibility condition (m×n)·(n×p)=m×p, row-by-column rule and detailed calculation of the product of two matrices, associative and distributive properties, identity as neutral element, non-fulfilling properties (non-commutative, non-cancellative, zero divisors), failure of notable products, powers of a square matrix and formula A raised to n, idempotent, nilpotent and periodic matrices, transposed of a product and interpretation as plane transformation, four."
+categories: [matrices, product of matrices, properties, non-commutative, zero dividers, Powers, Transpose, transformations of the plane, 2 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The operation that forces you to unlearn
+
+So far, everything you have done with matrices has been carried as you expected: adding is adding square by square, with the same properties as the sum of numbers, and multiplying by a number does not hide surprises either.
+
+The product of two matrices is another story. It is not defined box by box, it can not always be done, and ** when it can be done in the two orders, the two results almost never coincide**. It also admits that two non-null matrices multiplied give the null matrix, something that with numbers is impossible. Much of the work in this section consists of deactivating automatisms: things that you took for certain since ESO and that here cease to be so.
+
+In return, it is the operation that makes sense of the whole subject: rank, inverse matrix, matrix equations and systems resolution are supported by it.
+
+::: {.callout-tip}
+## A definition that seems overdone and isn’t
+
+When you first see the “row-by-column” rule, the natural reaction is to wonder why the product isn’t defined box by box, which would be much more comfortable. The answer is that this comfortable operation exists, but it does not serve anything interesting.
+
+The row-by-column definition was chosen because it makes ** a matrix represent a transformation** and the product represent ** make one transformation after another**. It is also the one that converts a system of linear equations into equation $A\cdot X = B$, and the one that allows multiplying a consumption table by a price table of the cost table. It wasn’t invented to complicate life, but to make real-life accounts fit.
+:::
+
+## When two matrices can be multiplied
+
+::: {.callout-note}
+## Compatibility condition
+
+Two matrices $A$ and $B$ can be multiplied, in that order, if the ** number of columns of $A$** matches the ** number of rows of $B$**.
+
+If $A$ has dimension $m\times n$ and $B$ has dimension $n\times p$, the product $A\cdot B$ exists and its dimension is $m\times p$:
+
+$$
+(m\times n)\cdot(n\times p) = m\times p
+$$
+
+The product matrix has ** as many rows as the first** and ** as many columns as the second**. The number $n$, which they share, disappears from the result: it is the length of the rows and columns that are matched.
+:::
+
+The practical way to check it is to write the two dimensions in a row and look at the two numbers in the center: in $(3\times 4)\cdot(4\times 2)$ they match and the result is $3\times 2$; in $(2\times 3)\cdot(2\times 4)$ they do not match, because $3\neq 2$, and the product does not exist.
+
+::: {.callout-warning}
+## Order is part of the statement
+
+That it exists $A\cdot B$ does not at all imply that it exists $B\cdot A$. If $A$ is $3\times 4$ and $B$ is $4\times 2$, the product $A\cdot B$ is $3\times 2$, but $B\cdot A$ would be $(4\times 2)\cdot(3\times 4)$ and ** is not defined **, because $2\neq 3$. There are selectivity exercises whose only difficulty is to realize that one of the two ordered products does not exist.
+:::
+
+## Definition and calculation rule
+
+::: {.callout-note}
+## Product of two matrices
+
+Sean $A = (a_{ij})$ of dimension $m\times n$ and $B = (b_{ij})$ of dimension $n\times p$. The product $C = A\cdot B$ is the dimension matrix $m\times p$ whose element $c_{ij}$ is obtained by multiplying the **row $i$ of $A$** by the **column $j$ of $B$**, that is:
+
+$$
+c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj} = \sum_{k=1}^{n} a_{ik}\,b_{kj}
+$$
+
+Each element of the result is therefore a product of a row matrix by a column matrix: the operation of the previous section, repeated $m\cdot p$ times.
+:::
+
+The reading of the subscripts should be well established, because they are the key to everything. In $c_{ij}$, the first subscript $i$ says ** which row of $A$** is used; the second, $j$, says ** which column of $B$** is used; and the index $k$ runs the common length, matching terms until disappearing at addition.
+
+### Example solved 1: the complete calculation, step by step
+
+Calculate $A\cdot B$ being
+
+$$
+A = \begin{pmatrix} 5 & -3 & 4 \\ 0 & 1 & 2 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 4 & 2 \\ 0 & 5 \\ 1 & 3 \end{pmatrix}
+$$
+
+**First, check that it can.**$A$ is $2\times 3$ and $B$ is $3\times 2$. The columns of $A$ are $3$ and the rows of $B$ are $3$: they match, then $(2\times 3)\cdot(3\times 2) = 2\times 2$. Before operating it is convenient to draw the hole of the result, $A\cdot B = \begin{pmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{pmatrix}$.
+
+**Second: first row of $A$ by first column of $B$.**
+
+$$
+c_{11} = 5\cdot 4 + (-3)\cdot 0 + 4\cdot 1 = 20 + 0 + 4 = 24
+$$
+
+**Third: first row of $A$ by second column of $B$.**
+
+$$
+c_{12} = 5\cdot 2 + (-3)\cdot 5 + 4\cdot 3 = 10 - 15 + 12 = 7
+$$
+
+**Fourth, repeat with the second row of $A$.**
+
+$$
+c_{21} = 0\cdot 4 + 1\cdot 0 + 2\cdot 1 = 0 + 0 + 2 = 2
+$$
+
+$$
+c_{22} = 0\cdot 2 + 1\cdot 5 + 2\cdot 3 = 0 + 5 + 6 = 11
+$$
+
+**Result:** $A\cdot B = \begin{pmatrix} 24 & 7 \\ 2 & 11 \end{pmatrix}$.
+
+Look at the work order: it runs **a row of $A$ whole** against **all the columns of $B$**, and only then does it move to the next row. That orderly route is what avoids skipping boxes.
+
+### Example solved 2: Different dimensions
+
+$$
+\begin{pmatrix} 1 & 2 & 0 & 1 \\ 2 & 3 & 0 & 3 \\ 3 & 0 & 1 & 4 \end{pmatrix}
+\cdot
+\begin{pmatrix} 2 & 3 \\ 1 & 0 \\ 2 & -1 \\ 4 & 3 \end{pmatrix}
+$$
+
+Dimensions: $(3\times 4)\cdot(4\times 2) = 3\times 2$. Now each box is a sum of **four** products:
+
+$$
+\begin{pmatrix}
+1\cdot2 + 2\cdot1 + 0\cdot2 + 1\cdot4 & 1\cdot3 + 2\cdot0 + 0\cdot(-1) + 1\cdot3 \\
+2\cdot2 + 3\cdot1 + 0\cdot2 + 3\cdot4 & 2\cdot3 + 3\cdot0 + 0\cdot(-1) + 3\cdot3 \\
+3\cdot2 + 0\cdot1 + 1\cdot2 + 4\cdot4 & 3\cdot3 + 0\cdot0 + 1\cdot(-1) + 4\cdot3
+\end{pmatrix}
+=
+\begin{pmatrix} 8 & 6 \\ 19 & 15 \\ 24 & 20 \end{pmatrix}
+$$
+
+It is worth writing the intermediate matrix with all the products without adding: it occupies more, but allows to review the exercise without redoing it.
+
+### Example solved 3: Matrices in a real problem
+
+A restaurant prepares three types of menu and buys fish, vegetables and legumes weekly. The first table collects the kilos of each food that each menu carries; the second, the price per kilo of each food in two consecutive weeks.
+
+$$
+K = \begin{pmatrix} 6 & 14 & 12 \\ 8 & 18 & 13 \\ 12 & 26 & 15 \end{pmatrix},
+\qquad
+P = \begin{pmatrix} 12{,}5 & 10{,}6 \\ 16 & 11{,}9 \\ 6{,}2 & 8{,}4 \end{pmatrix}
+$$
+
+In $K$, rows are menus (simple, daily, special) and columns are food. In $P$, the rows are food and the columns are weeks. The columns of $K$ and the rows of $P$ represent **the same**, food, and so the product $(3\times 3)\cdot(3\times 2) = 3\times 2$ makes sense:
+
+$$
+K\cdot P = \begin{pmatrix} 373{,}4 & 331 \\ 468{,}6 & 408{,}2 \\ 659 & 562{,}6 \end{pmatrix}
+$$
+
+Each row is a menu and each column a week: item $(2,1)$ is the cost of the daily menu in the first week. Comparing columns, the elaboration was cheaper the second week on the three menus.
+
+::: {.callout-important}
+## The rule that reveals whether the product makes sense in a problem
+
+For a matrix product to mean something, the ** columns of the first** and the ** rows of the second** must refer to the same magnitude: in the example, both are food. This criterion is more useful than numerical dimension checking, because it also decides ** in which order** to multiply.
+:::
+
+### Applet · Product of step-by-step matrices {.unnumbered}
+
+Write two matrices, check the diagram if the dimensions are consistent and then choose a box of the result to see illuminated the row and column that intervene and the complete sum of products that generates it; change one of the dimensions to observe what happens when the product ceases to exist.
+
+::: {#panel-producto .applet-panel data-applet-mtx="producto"}
+:::
+
+## Properties that are met
+
+::: {.callout-note}
+## Product Properties of Matrices
+
+Provided that the dimensions allow the indicated operations to be carried out:
+
+1. **Associative **: $(A\cdot B)\cdot C = A\cdot(B\cdot C)$.
+2. **Distributive on the left**: $A\cdot(B + C) = A\cdot B + A\cdot C$.
+3. **Distributive on the right**: $(B + C)\cdot A = B\cdot A + C\cdot A$.
+4. **Neutral element**: if $A$ is $m\times n$, it is fulfilled $I_m\cdot A = A$ and $A\cdot I_n = A$, where $I_k$ is the identity matrix of order $k$. For square matrices of order $n$: $A\cdot I = I\cdot A = A$.
+5. **Product compatibility by a number **: $k(A\cdot B) = (kA)\cdot B = A\cdot(kB)$.
+6. **Transpose of a product **: $(A\cdot B)^t = B^t\cdot A^t$.
+:::
+
+::: {.callout-important}
+## Why there are two distributive properties and not one
+
+With real numbers a distributive suffices, because $a(b+c)$ and $(b+c)a$ are the same thing. With matrices ** they are not **, so each one needs its statement.
+
+**justification of the first.** The element $(i,j)$ of $B+C$ is $b_{kj} + c_{kj}$. Then the element $(i,j)$ of $A(B+C)$ is valid
+
+$$
+\sum_{k=1}^{n} a_{ik}(b_{kj} + c_{kj}) = \sum_{k=1}^{n} a_{ik}b_{kj} + \sum_{k=1}^{n} a_{ik}c_{kj}
+$$
+
+and those two sums are, respectively, the elements $(i,j)$ of $AB$ and $AC$. As all the boxes match, the matrices are equal. We have only used the distributive of the real numbers; the other is shown the same by changing the role of the indices.
+:::
+
+::: {.callout-important}
+## Identity as a Neutral Element, and Why Two Identities Are Needed
+
+If $A$ is $m\times n$ and not square, there is no single identity matrix that serves on both sides: you have to multiply $I_m$ by the left and $I_n$ by the right, because they are the only consistent dimensions.
+
+**Check.** When multiplying the row $i$ of $A$ by the column $j$ of $I_n$, that column has a $1$ in the position $j$ and zeros in the others, so that of all the sum a single sum survives: $a_{ij}$. Then $A\cdot I_n = A$. That is why identity is called "$1$" in matrix algebra, and why the definition of inverse matrix will be written $A\cdot A^{-1} = A^{-1}\cdot A = I$.
+:::
+
+::: {.callout-important}
+## Transpose of a product: the order is reversed
+
+$$
+(A\cdot B)^t = B^t\cdot A^t
+$$
+
+Attention to detail: it is not $A^t\cdot B^t$, and there is a dimensioning reason that makes it inevitable. If $A$ is $m\times n$ and $B$ is $n\times p$, then $A^t\cdot B^t$ would be $(n\times m)\cdot(p\times n)$, that in general **does not even exist**; instead $B^t\cdot A^t$ is $(p\times n)\cdot(n\times m) = p\times m$, just the dimension of $(A\cdot B)^t$.
+
+**Check with Example 1.** We saw that
+
+$$
+A\cdot B = \begin{pmatrix} 24 & 7 \\ 2 & 11 \end{pmatrix}
+\quad\Rightarrow\quad
+(A\cdot B)^t = \begin{pmatrix} 24 & 2 \\ 7 & 11 \end{pmatrix}
+$$
+
+On the other hand,
+
+$$
+B^t = \begin{pmatrix} 4 & 0 & 1 \\ 2 & 5 & 3 \end{pmatrix},
+\qquad
+A^t = \begin{pmatrix} 5 & 0 \\ -3 & 1 \\ 4 & 2 \end{pmatrix}
+$$
+
+$$
+B^t\cdot A^t = \begin{pmatrix} 20 + 0 + 4 & 0 + 0 + 2 \\ 10 - 15 + 12 & 0 + 5 + 6 \end{pmatrix} = \begin{pmatrix} 24 & 2 \\ 7 & 11 \end{pmatrix}
+$$
+
+They match. This property will be used as soon as matrix equations with transposes appear.
+:::
+
+## Properties that are not met
+
+This is the part of the section that generates more exam questions.
+
+### The product is not commutative
+
+In general, $A\cdot B \neq B\cdot A$. There are three levels of failure:
+
+1. **There may only be one of the two products.** If $A$ is $3\times 4$ and $B$ is $4\times 2$, there $A\cdot B$ but no $B\cdot A$.
+2. **The two may exist but have different dimensions.** If $A$ is $2\times 3$ and $B$ is $3\times 2$, $A\cdot B$ is $2\times 2$ and $B\cdot A$ is $3\times 3$: they can't even compare.
+3. **The two can exist, have the same dimension and be different.** It is the case of two square matrices of the same order, and the one that must always be on the head.
+
+**Example of the third case.** With $A = \begin{pmatrix} 2 & 0 \\ 1 & 2 \end{pmatrix}$ and $B = \begin{pmatrix} 3 & 4 \\ 2 & 1 \end{pmatrix}$:
+
+$$
+A\cdot B = \begin{pmatrix} 2\cdot3 + 0\cdot2 & 2\cdot4 + 0\cdot1 \\ 1\cdot3 + 2\cdot2 & 1\cdot4 + 2\cdot1 \end{pmatrix} = \begin{pmatrix} 6 & 8 \\ 7 & 6 \end{pmatrix}
+$$
+
+$$
+B\cdot A = \begin{pmatrix} 3\cdot2 + 4\cdot1 & 3\cdot0 + 4\cdot2 \\ 2\cdot2 + 1\cdot1 & 2\cdot0 + 1\cdot2 \end{pmatrix} = \begin{pmatrix} 10 & 8 \\ 5 & 2 \end{pmatrix}
+$$
+
+They are different matrices $2\times 2$: $A\cdot B \neq B\cdot A$.
+
+::: {.callout-note}
+## Vocabulary: switching matrices
+
+Although it generally does not happen, there are specific couples for which it is true $A\cdot B = B\cdot A$: it is said then that **commutate**. Guaranteed cases: every square matrix switches with the identity, with the null matrix, with itself and its powers ($A\cdot A^3 = A^3\cdot A = A^4$), and with the scalar matrices $kI$, because $A\cdot(kI) = kA = (kI)\cdot A$.
+
+A very common exercise is "find all commuting matrices with $A$": a generic matrix $X$ with four unknowns is raised, $AX = XA$ element by element is imposed and the resulting system is solved.
+:::
+
+### Product has zero divisors
+
+With real numbers, if $a\cdot b = 0$ then $a=0$ or $b=0$. With matrices, **this is false **.
+
+::: {.callout-important}
+## Two non-null matrices whose product is the null matrix
+
+They are $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$. Neither is the null matrix. However:
+
+$$
+A\cdot B = \begin{pmatrix} 1 - 1 & 1 - 1 \\ 1 - 1 & 1 - 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
+$$
+
+Matrices like these are called **zero-dividers**. And in case a reminder of non-commutativity is needed, in the other order the result is not null:
+
+$$
+B\cdot A = \begin{pmatrix} 1+1 & 1+1 \\ -1-1 & -1-1 \end{pmatrix} = \begin{pmatrix} 2 & 2 \\ -2 & -2 \end{pmatrix}
+$$
+
+**Practical consequence**: from equation $A\cdot X = 0$ ** no** can be deduced that $X = 0$. That reasoning, which is correct with numbers, here is a serious mistake.
+:::
+
+### The product is not cancelled
+
+With numbers, from $ab = ac$ and $a\neq 0$ it follows $b = c$. Not with matrices, either. They are $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 3 \\ 4 & 1 \end{pmatrix}$ and $C = \begin{pmatrix} 3 & 2 \\ 3 & 2 \end{pmatrix}$.
+
+$$
+A\cdot B = \begin{pmatrix} 2+4 & 3+1 \\ 2+4 & 3+1 \end{pmatrix} = \begin{pmatrix} 6 & 4 \\ 6 & 4 \end{pmatrix}
+$$
+
+$$
+A\cdot C = \begin{pmatrix} 3+3 & 2+2 \\ 3+3 & 2+2 \end{pmatrix} = \begin{pmatrix} 6 & 4 \\ 6 & 4 \end{pmatrix}
+$$
+
+It is true $A\cdot B = A\cdot C$ with $A\neq 0$ and yet, $B\neq C$. **It cannot be “simplified” $A$.**
+
+::: {.callout-caution}
+## There is no division of matrices
+
+All of the above has a common cause: in the set of matrices ** there is no general inverse element **. Only some square matrices have inverses, and those that have will be called regular; when $A$ has it, then it can be canceled by multiplying by $A^{-1}$, but $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ does not.
+
+Therefore, in matrix equations the golden rule will be: ** it is never divided by a matrix **; it is multiplied by its inverse, deciding whether from the left or from the right, because the product does not switch.
+:::
+
+### Notable products are not worth
+
+::: {.callout-caution}
+## $(A+B)^2 \neq A^2 + 2AB + B^2$
+
+Developing with the distributive property, and without using commutativity at any time:
+
+$$
+(A+B)^2 = (A+B)(A+B) = A^2 + A B + B A + B^2
+$$
+
+To be able to write $AB + BA = 2AB$ it would be $A$ and $B$ they'll switch, and generally they won't. So the correct formula is the one above, with the two terms crossed apart.
+
+For the same reason:
+
+$$
+(A+B)(A-B) = A^2 - AB + BA - B^2 \neq A^2 - B^2
+$$
+
+Every time you use such an identity you have to ** justify** that the matrices involved switch; if you can’t, develop the product term by term.
+:::
+
+### Applet · Product is not commutative {.unnumbered}
+
+Enter two square matrices and compare $A\cdot B$ with $B\cdot A$ by looking at which boxes differ; then go through the prepared scenarios to see a case of zero divisors, a fault of the cancelatory property, and a pair of matrices that do switch.
+
+::: {#panel-noConmuta .applet-panel data-applet-mtx="noConmuta"}
+:::
+
+## Powers of a Square Matrix
+
+::: {.callout-note}
+## Definition of power
+
+If $A$ it is a matrix **square** of order $n$, it is defined
+
+$$
+A^0 = I,\qquad A^1 = A,\qquad A^k = \underbrace{A\cdot A\cdots A}_{k \text{ factors}}
+$$
+
+I mean, $A^k = A^{k-1}\cdot A$. Potencies only make sense for square matrices: if $A$ it was not, the product $A\cdot A$ would not be consistent with itself.
+:::
+
+Since all the powers of $A$ are products of the same matrix, ** they switch between each other **, and thus the usual rules are met:
+
+$$
+A^m\cdot A^k = A^{m+k},
+\qquad
+(A^m)^k = A^{mk}
+$$
+
+Instead, $(A\cdot B)^k \neq A^k\cdot B^k$ except that $A$ and $B$ commute.
+
+### Solved Example 4: Calculate $A^3$
+
+Be $A = \begin{pmatrix} 0 & 1 \\ 2 & 3 \end{pmatrix}$. Successive powers are calculated, one after another:
+
+$$
+A^2 = \begin{pmatrix} 0+2 & 0+3 \\ 0+6 & 2+9 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 6 & 11 \end{pmatrix},
+\qquad
+A^3 = A^2\cdot A = \begin{pmatrix} 6 & 11 \\ 22 & 39 \end{pmatrix}
+$$
+
+### The real problem: finding $A^n$
+
+No test will ask you $A^{100}$ to make ninety-nine products: when a high power appears, ** there is always a regularity behind**, and the exercise consists of discovering it.
+
+::: {.callout-note}
+## How the formula of $A^n$
+
+**Step 1. Calculate the first powers**, usually $A^2$, $A^3$ and $A^4$.
+
+**Step 2. Conjecture the pattern.** Observe which elements are repeated, which grow y how (linearly, with powers of $2$...) and write the candidate formula for $A^n$.
+
+**Step 3. Prove it by induction.** It is tested for $n=1$ and it is proven that if it is valid for $n$ it is also valid for $n+1$, calculating $A^{n+1} = A^n\cdot A$. In the tests this step is explicitly required: enunciating the pattern without demonstrating it scores half.
+:::
+
+### Example 5: A Linear Pattern
+
+Be $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+
+$$
+A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix},
+\qquad
+A^3 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix},
+\qquad
+A^4 = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}
+$$
+
+The conjecture is immediate: $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.
+
+**Demonstration by induction.** For $n=1$ the formula gives $A$, which is true. Suppose it is valid for $n$. Then
+
+$$
+A^{n+1} = A^n\cdot A = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1+n \\ 0 & 1 \end{pmatrix}
+$$
+
+what is the formula for $n+1$. It is proven for all natural $n$. In particular, $A^{100} = \begin{pmatrix} 1 & 100 \\ 0 & 1 \end{pmatrix}$, without making even one more product.
+
+### Example solved 6: a periodic matrix
+
+Be $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+
+$$
+A^2 = \begin{pmatrix} 0\cdot0 + (-1)\cdot1 & 0\cdot(-1) + (-1)\cdot 0 \\ 1\cdot 0 + 0\cdot 1 & 1\cdot(-1) + 0\cdot 0 \end{pmatrix} = -I,
+\qquad
+A^3 = -A,
+\qquad
+A^4 = (-I)(-I) = I
+$$
+
+From here on everything repeats with ** period $4$**. To calculate any power, it is enough to divide the exponent between $4$ and keep the rest:
+
+$$
+A^{2026} = A^{4\cdot 506 + 2} = (A^4)^{506}\cdot A^2 = I\cdot(-I) = -I
+$$
+
+This trick  reducing the exponent using some power gives $I$  is the one that solves almost all exercises of high powers of selectivity.
+
+::: {.callout-note}
+## Three Names to Recognize
+
+- **Idempotent Matrix**: complejo $A^2 = A$, and then $A^n = A$ for everything $n\geq 1$. For example: $\begin{pmatrix} 2 & -2 \\ 1 & -1 \end{pmatrix}$, whose square is itself.
+- **Nilpotent matrix**: some of its power is the null matrix. For example: $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, whose square is already $0$. It is another example that a non-zero matrix can multiply by itself and give zero.
+- **Periodic matrix**: exists $p$ with $A^p = I$; the smallest of these $p$ is the period. Example 6 has a period $4$.
+
+Detecting which of these types the statement matrix belongs to saves most of the work.
+:::
+
+### Applet · Powers of a matrix {.unnumbered}
+
+Enter a square matrix and move the exponent slider to see the power sequence one below the other; see if the elements grow in a recognizable pattern, if the matrix repeats or cancels out, and use the scenarios to find idempotent, nilpotent, and periodic examples before guessing the formula of $A^n$.
+
+::: {#panel-potencia .applet-panel data-applet-mtx="potencia"}
+:::
+
+## What it means to multiply matrices
+
+::: {.callout-tip}
+## A matrix is a transformation, and the product is a composition
+
+Multiply a matrix $2\times 2$ by a column $\begin{pmatrix} x \\ y \end{pmatrix}$: you get another column, another point in the plane. A matrix $2\times 2$ it is, therefore, one **machine that transforms points of the plane into points of the plane**.
+
+For example, $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ duplicates the first coordinate and leaves the second: stretch the drawing horizontally. The matrix $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ of example 6 takes the point $(1,0)$ to $(0,1)$ and the $(0,1)$ to $(-1,0)$: it is a **turn of 90 degrees**. And now it’s understood why its fourth power is identity: four 90-degree turns leave everything as it was.
+
+With this reading, the product $A\cdot B$ means “apply first $B$ and then $A$”, and suddenly the non-commutativity is explained: turning and then stretching does not matter the same as stretching and then rotating. A matrix **single**, as $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$, it crushes the entire plane on a straight line: it loses information and therefore cannot be undone, that is, it has no inverse. That idea will reappear in the rank section and the reverse matrix section.
+:::
+
+### Applet · The matrix as transformation of the plane {.unnumbered}
+
+Edit the four elements of a matrix $2\times 2$ and see how the starting figure is deformed, where the vectors $(1,0)$ and $(0,1)$ go, what happens when applying two matrices in a row in different order y how a singular matrix crushes the whole figure on a line.
+
+::: {#panel-transforma .applet-panel data-applet-mtx="transforma"}
+:::
+
+::: {.callout-tip}
+## Another application: counting paths on a network
+
+If you build the matrix of a network by putting a $1$ in position $(i,j)$ when there is direct connection from point $i$ to $j$ and a $0$ when there is not, then element $(i,j)$ of $A^2$ counts ** how many paths of two spans ** lead from $i$ to $j$: the sum $\sum_k a_{ik}a_{kj}$ adds one $1$ for each intermediate scale $k$ connected at once with $i$ and with $j$. On this idea, the calculations of flights with transfers and social network analysis work.
+:::
+
+::: {.callout-caution}
+## Typical Matrix Product Errors
+
+- **Multiply box to box.** The product of matrices ** not ** is $c_{ij} = a_{ij}b_{ij}$. That error turns the entire exercise to zero.
+- **Multiply column by row instead of row by column.** Row of the first, column of the second, always in that order.
+- **Change the order of the factors “because it doesn’t matter”.** Never mind.
+- **Apply remarkable products.** $(A+B)^2 = A^2 + AB + BA + B^2$, no $A^2 + 2AB + B^2$.
+- **Deduct $X = 0$ from $AX = 0$**, or cancel $A$ in $AB = AC$. Both are false.
+- **Calculate powers of non-square matrices.**$A^2$ only exists if $A$ is square.
+- **Forget that $A^0 = I$**, not the null matrix nor the matrix of ones.
+- **Conjecture $A^n$ without proof.** The pattern has to be tested by induction.
+- **Write $(AB)^t = A^tB^t$** The order is reversed: $(AB)^t = B^tA^t$.
+:::
+
+## Summary of paragraph
+
+- $A\cdot B$ exists if the number of **columns of $A$** coincides with the one of **rows of $B$**, and then $(m\times n)\cdot(n\times p) = m\times p$. The element $c_{ij}$ is the **row $i$ of $A$ by the column $j$ of $B$**: $c_{ij} = \sum_{k} a_{ik}b_{kj}$.
+- **If they are fulfilled**: associative, distributive on both sides, neutral element $I$, compatibility with the product by a number and $(AB)^t = B^tA^t$.
+- **They are not fulfilled**: commutative ($AB\neq BA$), cancelative ($AB=AC$ does not imply $B=C$) nor the absence of zero divisors ($AB=0$ with $A\neq0$ and $B\neq0$).
+- The **notable products are not worth**: $(A+B)^2 = A^2+AB+BA+B^2$.
+- The ** powers** are only defined for square matrices, with $A^0=I$. To find $A^n$: calculate the first powers, conjecture the pattern and demonstrate it by induction.
+- Recognizing **idempotent matrices** ($A^2=A$), **nilpotents** ($A^k=0$) and **periodic matrices** ($A^p=I$) solves most high-power exercises.
+- Multiplying matrices is equivalent to **composing transformations**, and that reading explains why order matters. All this prepares the inverse matrix: as there is no division, the only way to solve for will be to multiply by $A^{-1}$ ** by the correct side **.
+
+## Proposed exercises
+
+**1.** Dadas $A = \begin{pmatrix} 1 & 0 & 2 \\ -2 & 1 & -3 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 2 \\ 0 & -1 \\ 3 & 1 \end{pmatrix}$, calculates $A\cdot B$ and $B\cdot A$, and indicates the size of each one.
+
+**2.** Check with $A = \begin{pmatrix} 2 & 3 \\ -1 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 7 & 4 \\ 0 & 6 \end{pmatrix}$ and $C = \begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix}$ that is fulfilled $A(B+C) = AB + AC$.
+
+**3.** Be $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$. Switch? Find $(A+B)^2$ and $A^2 + 2AB + B^2$ and compare.
+
+**4.** Find two matrices $2\times 2$ non-nulls whose product is the null matrix, other than those of the text.
+
+**5.** Dada $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$, calculates $A^2$ and $A^3$, conjecture the expression of $A^n$ and show it by induction.
+
+**6.** Be $A = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$. He calculates $A^2$, $A^3$ and deduces $A^n$.
+
+**7.** Check the equality $(A\cdot B)^t = B^t\cdot A^t$ with
+
+$$
+A = \begin{pmatrix} 1 & 2 & -1 \\ 3 & -2 & 0 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 2 & 1 \\ 3 & -2 \\ 0 & -1 \end{pmatrix}
+$$
+
+**8.** Find all matrices $X$ of order $2$ that switch with $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+
+**9.** Justifies that yes $A$ is a square matrix such that $A^2 = A$, then $A^n = A$ for everything $n\geq 1$.
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $A$ it is $2\times 3$ and $B$ it is $3\times 2$.
+
+$A\cdot B$ is $(2\times3)\cdot(3\times2) = 2\times 2$, and $B\cdot A$ is $(3\times2)\cdot(2\times3) = 3\times 3$:
+
+$$
+A\cdot B = \begin{pmatrix} 1 + 0 + 6 & 2 + 0 + 2 \\ -2 + 0 - 9 & -4 - 1 - 3 \end{pmatrix} = \begin{pmatrix} 7 & 4 \\ -11 & -8 \end{pmatrix}
+$$
+
+$$
+B\cdot A = \begin{pmatrix} 1-4 & 0+2 & 2-6 \\ 0+2 & 0-1 & 0+3 \\ 3-2 & 0+1 & 6-3 \end{pmatrix} = \begin{pmatrix} -3 & 2 & -4 \\ 2 & -1 & 3 \\ 1 & 1 & 3 \end{pmatrix}
+$$
+
+The two products exist but have different dimensions, so they are not comparable.
+
+**2.** $B + C = \begin{pmatrix} 10 & 5 \\ 1 & 8 \end{pmatrix}$, and
+
+$$
+A(B+C) = \begin{pmatrix} 20+3 & 10+24 \\ -10+0 & -5+0 \end{pmatrix} = \begin{pmatrix} 23 & 34 \\ -10 & -5 \end{pmatrix}
+$$
+
+On the other hand, $AB = \begin{pmatrix} 14 & 26 \\ -7 & -4 \end{pmatrix}$ and $AC = \begin{pmatrix} 9 & 8 \\ -3 & -1 \end{pmatrix}$, whose sum is $\begin{pmatrix} 23 & 34 \\ -10 & -5 \end{pmatrix}$. They match.
+
+**3.** $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ and $BA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$: ** do not commute **.
+
+$A+B = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, then $(A+B)^2 = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.
+
+Instead $A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ and $2AB = \begin{pmatrix} 4 & 2 \\ 2 & 2 \end{pmatrix}$, whose sum is $\begin{pmatrix} 6 & 4 \\ 4 & 4 \end{pmatrix}$, other than $(A+B)^2$. The correct formula is $A^2 + AB + BA + B^2$, which does return $\begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.
+
+**4.** For example,
+
+$$
+\begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}\cdot\begin{pmatrix} 2 & -4 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 4-4 & -8+8 \\ 2-2 & -4+4 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
+$$
+
+The general recipe: Take two matrices with proportional rows and “cross” columns so that each product is annulled row by column.
+
+**5.** Every box of $A^2$ is $1+1+1 = 3$, then $A^2 = 3A$. Then $A^3 = A^2\cdot A = 3A\cdot A = 3A^2 = 9A$. The guess is
+
+$$
+A^n = 3^{\,n-1}A
+$$
+
+**Induction.** For $n=1$, $3^0A = A$, correct. If $A^n = 3^{n-1}A$, then $A^{n+1} = A^n\cdot A = 3^{n-1}A\cdot A = 3^{n-1}A^2 = 3^{n-1}\cdot 3A = 3^{n}A$, what is the formula for $n+1$.
+
+**6.** $A^2 = \begin{pmatrix} 1 & 0 \\ 6 & 1 \end{pmatrix}$, $A^3 = \begin{pmatrix} 1 & 0 \\ 9 & 1 \end{pmatrix}$. It is conjectured
+
+$$
+A^n = \begin{pmatrix} 1 & 0 \\ 3n & 1 \end{pmatrix}
+$$
+
+Induction: $A^{n+1} = A^n A = \begin{pmatrix} 1 & 0 \\ 3n & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 3n+3 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 3(n+1) & 1 \end{pmatrix}$.
+
+**7.**
+
+$$
+A\cdot B = \begin{pmatrix} 2+6+0 & 1-4+1 \\ 6-6+0 & 3+4+0 \end{pmatrix} = \begin{pmatrix} 8 & -2 \\ 0 & 7 \end{pmatrix}
+\;\Rightarrow\;
+(A\cdot B)^t = \begin{pmatrix} 8 & 0 \\ -2 & 7 \end{pmatrix}
+$$
+
+$$
+B^t\cdot A^t = \begin{pmatrix} 2 & 3 & 0 \\ 1 & -2 & -1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\ 2 & -2 \\ -1 & 0 \end{pmatrix} = \begin{pmatrix} 2+6+0 & 6-6+0 \\ 1-4+1 & 3+4+0 \end{pmatrix} = \begin{pmatrix} 8 & 0 \\ -2 & 7 \end{pmatrix}
+$$
+
+They match.
+
+**8.** Be $X = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$.
+
+$$
+AX = \begin{pmatrix} a+c & b+d \\ c & d \end{pmatrix},
+\qquad
+XA = \begin{pmatrix} a & a+b \\ c & c+d \end{pmatrix}
+$$
+
+Matching box to box: $a + c = a$ da $c=0$; $b+d = a+b$ da $d = a$; $c = c$ does not bring anything; $d = c+d$ give it back $c=0$. Therefore
+
+$$
+X = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix}
+$$
+
+with $a$ and $b$ any reals. They are infinite, and among them are $I$ and their own $A$.
+
+**9.** By induction. For $n=1$ it is trivial and for $n=2$ it is the hypothesis. If $A^n = A$, then
+
+$$
+A^{n+1} = A^n\cdot A = A\cdot A = A^2 = A
+$$
+
+then the property is kept for everything $n\geq 1$. These matrices are the **idempotents**, and as soon as you identify one, all their powers are calculated.
+:::

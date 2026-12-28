@@ -1,0 +1,268 @@
+---
+title: "Topic 3.8 Summary chart y Common errors"
+subtitle: "Statistics · 2nd Baccalaureate  Combinatory (Part 8 of 9)"
+filename: 08-cuadro-resumen
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The complete decision scheme of the combinatorics, the table of the six formulas, the useful relationships between them, the step-by-step method to approach any problem and the catalog of frequent errors with its correction."
+categories: [Combinatorics, summary, Schematic, frequent errors, method, 2 Batx]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## The decision scheme
+
+Everything learned in the subject is condensed into a single decision tree. Run it from top to bottom with every problem.
+
+```
+                    ¿Entran TODOS los elementos? (¿m = n?)
+                     /                              \
+                   SÍ                                NO
+                    |                                 |
+        ¿Hay elementos repetidos?          ¿Importa el ORDEN?
+         /                 \                 /              \
+       NO                  SÍ              SÍ                NO
+        |                   |               |                 |
+  Permutaciones      Permutaciones   ¿Se pueden      ¿Se pueden
+   ordinarias        con repetición   repetir?        repetir?
+     P_n = n!         n!/(a!·b!···)    /      \        /      \
+                                     NO      SÍ      NO       SÍ
+                                      |       |       |        |
+                                  V(n,m)   VR(n,m)  C(n,m)  CR(n,m)
+```
+
+And, in parallel, do not forget the two principles that are above all formulas:
+
+- Successive stages ("and ... and ... and ...") $\longrightarrow$ **multiply**.
+- Excluding cases (“or ... or ... or ...”) $\longrightarrow$ **sum**.
+
+### Applet · Decision scheme {.unnumbered}
+
+::: {#panel-esquema .applet-panel data-applet-est3="esquema"}
+:::
+
+## The Table of Six Formulas
+
+| Type | Order? | Repeat? | Formula | Condition | Example |
+|:---|:---:|:---:|:---:|:---:|:---|
+| Ordinary variations | Yes | No | $V_{n,m} = \dfrac{n!}{(n-m)!}$ | $m \leq n$ | Podium: $V_{8,3} = 336$ |
+| Variations with repetition | Yes | Yes | $VR_{n,m} = n^m$ | — | Quiniela: $3^{14} = 4\,782\,969$ |
+| Ordinary permutations | Yes | No | $P_n = n!$ | $m = n$ | Bank: $P_5 = 120$ |
+| Circular permutations | Yes | No | $PC_n = (n-1)!$ | $m = n$ | Table: $PC_5 = 24$ |
+| Permutations with repetition | Yes | Yes | $\dfrac{n!}{a!\,b!\,\ldots}$ | $m = n$ | `CASA`: $12$ |
+| Ordinary combinations | No | No | $C_{n,m} = \dbinom{n}{m}$ | $m \leq n$ | Primitive: $13\,983\,816$ |
+| Combinations with repetition | No | Yes | $CR_{n,m} = \dbinom{n+m-1}{m}$ | — | Ice cream shop: $CR_{7,3} = 84$ |
+
+: Combinatorics summary chart {.ap-tbl .ap-cmb}
+
+### Applet · Interactive Summary Table {.unnumbered}
+
+::: {#panel-resumenTabla .applet-panel data-applet-est3="resumenTabla"}
+:::
+
+## Useful Relationships Between Formulas
+
+These equalities are not new formulas to memorize: they are **verifications** that allow to verify a result or reconstruct a forgotten formula.
+
+**1. The permutation is a total variation.**
+
+$$
+P_n = V_{n,n} = \frac{n!}{0!} = n!
+$$
+
+**2. Combination is variation without order.**
+
+$$
+C_{n,m} = \frac{V_{n,m}}{P_m} \qquad \Longleftrightarrow \qquad V_{n,m} = C_{n,m} \cdot P_m
+$$
+
+This is the most useful of all to check: if you have calculated $C_{6,4} = 15$ and $V_{6,4} = 360$, verify that $360 = 15 \cdot 24$. If it doesn't add up, something's wrong.
+
+**3. The circular loses a turn.**
+
+$$
+PC_n = \frac{P_n}{n} = (n-1)!
+$$
+
+**4. Symmetry of combinatorials.**
+
+$$
+\binom{n}{m} = \binom{n}{n-m}
+$$
+
+**5. Sum of a row of the triangle.**
+
+$$
+\sum_{m=0}^{n} \binom{n}{m} = 2^n
+$$
+
+**6. Inequality of sizes.** For them $n$ and $m$ (with $m \leq n$):
+
+$$
+C_{n,m} \leq V_{n,m} \leq VR_{n,m}
+$$
+
+If your result “without order” is greater than the one “with order”, there is a sure mistake.
+
+::: {.callout-tip}
+## Checking for Sense
+
+Before you give a good result, ask yourself three questions:
+
+1. It is a **whole number**? All of these formulas count objects; you can never leave a decimal.
+2. Is it **positive**?
+3. He has a **reasonable order of magnitude**? If you are asked for committees of 3 students between 12 and you get more than a million, check.
+:::
+
+## How to approach a problem step by step
+
+::: {.callout-note}
+## The complete protocol
+
+**Step 1. Read and describe what “a grouping” is.**
+Write with your words a concrete example of a valid result. If you can’t write one, you still haven’t understood the problem.
+
+**Step 2. Identify the base set and its size $n$.**
+Ask yourself: where do I get every item I write?
+
+**Step 3. Identify the size of the cluster, $m$.**
+How many elements does each valid result have?
+
+**Step 4. Apply the three questions.**
+Everybody in? Does the order matter? Is there repetition?
+
+**Step 5. Check the order with the exchange test.**
+Take two concrete elements, change them and decide if the result is different.
+
+**Step 6. See if there are any restrictions that force you to chop.**
+Fixed positions, prohibited elements, “at least”, “exactly”, quotas by groups. If there are any, decompose in stages (multiply) or in cases (add).
+
+**Step 7. Apply the formula y calculates.**
+
+**Step 8. Check.**
+Sense of number, relationships between formulas and, if the case is small, count by hand to verify.
+:::
+
+### A complete problem with the protocol
+
+**Enunciated.** In a group of 10 students (6 girls and 4 boys) a committee of 4 people is formed with at least 2 girls. How many committees are there?
+
+*Step 1.* A grouping is a group of 4 names, for example $\{$Ana, Berta, Carlos, Diana$\}$.
+
+*Steps 2  3.*$n = 10$ Students, $m = 4$ members.
+
+*Step 4.* Not all of them ($4 < 10$); the order **no** matters (a committee has no positions); there is no repetition (a person cannot occupy two places). Then they are ** ordinary combinations**.
+
+*Step 6.* The restriction “at least 2 girls” obliges to cut in exclusive cases: exactly 2, 3 or 4 girls.
+
+*Step 7.*
+
+$$
+C_{6,2}C_{4,2} + C_{6,3}C_{4,1} + C_{6,4}C_{4,0} = 15 \cdot 6 + 20 \cdot 4 + 15 \cdot 1 = 90 + 80 + 15 = 185 .
+$$
+
+*Step 8.* Complementary check: the total of committees is $C_{10,4} = 210$, and those that have less than 2 girls are those of 0 girls ($C_{4,4} = 1$) and those of 1 girl ($C_{6,1}C_{4,3} = 6 \cdot 4 = 24$). Then $210 - 1 - 24 = 185$. It matches.
+
+::: {.callout-important}
+## Two ways whenever you can
+
+Solving the same problem in two ways (direct and by supplementary, or by stages and by cases) is the best guarantee that the result is correct. It costs an extra minute and avoids 90% of exam errors.
+:::
+
+## Frequent errors and their correction
+
+### 1. Confusion $n$ and $m$
+
+*Wrong.* In the kitchen to write $VR_{14,3} = 14^3$.
+*Correction.* The base set is the 3 signs and there are 14 boxes: $VR_{3,14} = 3^{14}$.
+*Prevention.* The basis of power is always “options per square”.
+
+### 2. Using variations when order doesn’t matter
+
+*Wrong.* Count committees from 3 to 7 as $V_{7,3} = 210$.
+*Correction.* $C_{7,3} = 35$.
+*Prevention.* Apply the exchange test before choosing a formula.
+
+### 3. Use combinations when the order matters
+
+*Wrong.* Count podiums of 8 runners as $C_{8,3} = 56$.
+*Correction.* $V_{8,3} = 336$.
+*Prevention.* Different positions, numbered posts or figures of a number $\Rightarrow$ are in order.
+
+### 4. Forgetting the $k!$ inside of the block
+
+*Error.* 6 people with 2 together: write only $5! = 120$.
+*Correction.* $5! \cdot 2! = 240$.
+*Prevention.* The block is also rearranged inside.
+
+### 5. Use $n!$ in a round table
+
+*Error.* 5 people in round table: $5! = 120$.
+*Correction.* $PC_5 = 4! = 24$.
+*Prevention.* If turning everyone a chair does not change anything, it is circular.
+
+### 6. Do not divide by repeated elements
+
+*Wrong.* Anagrams of `CASA`: $4! = 24$.
+*Correction.* $\dfrac{4!}{2!} = 12$.
+*Prevention.* Count the letters repeated ** before ** calculating.
+
+### 7. Add when you need to multiply
+
+*Error.* 3 paths from A to B and 4 from B to C: $3 + 4 = 7$ paths.
+*Correction.* $3 \cdot 4 = 12$.
+*Prevention.* "And" multiplies, "or" sums.
+
+### 8. Count twice in cases that overlap
+
+*Wrong.* Committees “with at least one girl” calculated as “I choose a girl ($6$ ways) and then any 3 people out of the remaining 9.”
+*Correction.* This method counts several times the same committee. It is necessary to cut in exclusive cases or use the supplement.
+*Prevention.* If the same result can be obtained by two different ways of counting, you are counting too much.
+
+### 9. Confusing “at least one” with “exactly one”
+
+*Wrong.* 4-digit codes with exactly a 7: $10^4 - 9^4 = 3\,439$.
+*Correction.* That’s “at least one.” “Exactly one” is $4 \cdot 9^3 = 2\,916$.
+*Prevention.* Underline the exact word of the statement.
+
+### 10. Factorial manipulation errors
+
+*Error * $\dfrac{8!}{4!} = 2!$, or $(2+3)! = 2! + 3!$.
+*Correction.* $\dfrac{8!}{4!} = 8 \cdot 7 \cdot 6 \cdot 5 = 1\,680$; $(2+3)! = 120 \neq 8$.
+*Prevention.* The factorial is not distributed or simplified “inside”.
+
+### 11. Forgetting restrictions on the first figure
+
+*Wrong.* Numbers of 3 different digits with $\{0,1,2,3,4\}$: $V_{5,3} = 60$.
+*Correction.* The $0$ can't go ahead: $4 \cdot 4 \cdot 3 = 48$.
+*Prevention.* When the $0$ appears in a numbers problem, always check the first position.
+
+### 12. Give a non-whole result
+
+*Wrong.* Any result with decimals.
+*Correction.* Review the calculation: these formulas always give integers.
+*Prevention.* It's the cheapest check out there.
+
+### Applet · Error Detector {.unnumbered}
+
+::: {#panel-errores .applet-panel data-applet-est3="errores"}
+:::
+
+## Quick Review
+
+- The decision-making process is always in the same order: everyone? $\rightarrow$ Order? $\rightarrow$ Repetition?
+- Above the formulas are the two principles: multiply (steps) and add (excluding cases).
+- $V_{n,m} = C_{n,m} \cdot P_m$ this is the best cross-check.
+- $C_{n,m} \leq V_{n,m} \leq VR_{n,m}$ always.
+- The results are positive integers and of reasonable magnitude.
+- Resolving in two different ways eliminates almost all errors.

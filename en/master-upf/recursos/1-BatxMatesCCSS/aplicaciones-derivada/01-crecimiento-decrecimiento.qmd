@@ -1,0 +1,443 @@
+---
+title: "8.1 Growth and degrowth"
+subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Applications of the derivative (Part 1 of 5)"
+filename: 01-crecimiento-decrecimiento
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The sign of the derivative decides whether a function grows or shrinks. Hence the critical points, the relative maxima and minima, the criterion of the second derivative, the study of the monotony in functions defined by parts and the resolution of optimization problems."
+categories: [derived, Applications, Monotony, growth, maximum, minimum, extremes, optimization, second derivative, 1 Batx, CCSS Mathematics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+## What's this about?
+
+So far you have learned to **calculate** derivatives. You know how to derive potencies, products, quotients and compositions. It is a mechanical and necessary skill, but on its own it is useless.
+
+It is this theme that makes sense of all of the above. Here the derivative ceases to be a calculation exercise and becomes a **reading instrument**: a tool that tells you how a function behaves without drawing it point by point.
+
+::: {.callout-note}
+## The idea that sustains the whole subject
+
+The derivative at a point is the slope of the tangent. And the slope of a straight line says whether it goes up or down. Therefore, **the sign of the derivative says whether the function goes up or down**.
+
+The whole first part of the subject is that phrase, developed with precision and consequence.
+:::
+
+At the end you must be able to take a function that you have never seen before, and in ten minutes and without a calculator know where it grows, where it has its peaks and valleys, how it curves and what shape its graph has. That is the skill that is evaluated.
+
+## The sign of the derivative and monotony
+
+Let’s start by specifying the vocabulary, because in mathematics “growing” has an exact meaning.
+
+A function $f$ is **increasing** in an interval if when moving to the right the values increase. In other words: for any $x_1 < x_2$ of the interval it is fulfilled $f(x_1) < f(x_2)$.
+
+And it is **declining** if the opposite occurs: $x_1 < x_2$ involve $f(x_1) > f(x_2)$.
+
+::: {.callout-important}
+## Growth is a property of intervals, not points
+
+It makes no sense to say “the function grows in $x=2$». The growth describes what happens ** when moving**, and at a single point there is no possible displacement.
+
+The correct thing is to say “the function grows in the interval $(1,3)$”, which contains a $x=2$. It's a writing error that costs test points.
+:::
+
+### The theorem
+
+Let $f$ be a derivative function in an interval $I$.
+
+- If $f'(x) > 0$ for everything $x \in I$, then $f$ is **growing** in $I$.
+- If $f'(x) < 0$ for everything $x \in I$, then $f$ is **declining** in $I$.
+- If $f'(x) = 0$ for everything $x \in I$, then $f$ is **constant** in $I$.
+
+### Why it's true
+
+Formal proof uses the mean value theorem, which you will see in later courses. But the intuitive argument is solid and it is convenient to understand.
+
+The derivative is the limit of the incremental ratio:
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+$$
+
+If that limit is positive, then for small values of $h$ the quotient is also positive. And a quotient with positive denominator, $h>0$, can only be positive if the numerator is: $f(x+h) > f(x)$. That is, by moving a little to the right, the function has risen.
+
+::: {.callout-tip}
+## The image of the car
+
+Imagine that $f(t)$ is the position of a car in the instant $t$. So $f'(t)$ is its speed.
+
+- Positive speed: the car moves forward, position increases, $f$ grows.
+- Negative speed: the car recedes, $f$ decreases.
+- Zero speed: the car is stopped at that moment.
+
+And here is the important nuance: a car can have zero speed at any given moment ** while continuing to advance** on its journey, for example just at the moment when it lifts its foot off the accelerator and steps back on it. That case also exists in the functions, and you’ll see it as soon as you test $f(x)=x^3$ in the applet.
+:::
+
+::: {data-applet-apl="monotonia"}
+:::
+
+## Critical points
+
+Values where the derivative is null or non-existent are called **critical points** or **singular points**. They are the only places where the function can change from increasing to decreasing or vice versa.
+
+$$
+f'(a) = 0 \quad \text{or} \quad f'(a) \text{ does not exist}
+$$
+
+This is the key to the method: instead of checking the growth at infinite points, it is enough to locate the critical points and study what happens ** between** them.
+
+### The method of the sign table
+
+It is the standard procedure and must be mastered. Four steps:
+
+1. Calculate $f'(x)$.
+2. Solve the equation $f'(x)=0$ and also locate the points where $f'$ does not exist.
+3. With those values, divide the real line into intervals.
+4. Evaluate the sign of $f'$ at any point in each interval.
+
+The sign of the derivative is constant within each interval, because it can only change by passing through zero or a point of discontinuity, and those are precisely the cuts we have chosen.
+
+### Full Example
+
+Study the monotony of $f(x) = x^3 - 3x^2 - 9x + 5$.
+
+**Step 1.** We derive:
+
+$$
+f'(x) = 3x^2 - 6x - 9
+$$
+
+**Step 2.** We equate to zero and simplify by dividing by 3:
+
+$$
+3x^2 - 6x - 9 = 0 \ \Longrightarrow \ x^2 - 2x - 3 = 0 \ \Longrightarrow \ x = -1, \ x = 3
+$$
+
+**Step 3.** The critical points split the line into three intervals: $(-\infty,-1)$, $(-1,3)$ and $(3,+\infty)$.
+
+**Step 4.** We evaluate the derivative at one point of each:
+
+| Interval | Test point | $f'$ at that point | Sign | Behaviour |
+|---|---|---|---|---|
+| $(-\infty,-1)$ | $x=-2$ | $12+12-9=15$ | $+$ | increases |
+| $(-1,3)$ | $x=0$ | $0-0-9=-9$ | $-$ | decreases |
+| $(3,+\infty)$ | $x=4$ | $48-24-9=15$ | $+$ | increases |
+
+**Conclusion.** The function grows in $(-\infty,-1) \cup (3,+\infty)$ and decreases in $(-1,3)$.
+
+::: {.callout-warning}
+## Beware of the union symbol
+
+It is written $(-\infty,-1) \cup (3,+\infty)$ with union, because they are two separate sections where the same thing happens.
+
+Never write $(-\infty,-1) \cap (3,+\infty)$ with intersection: that intersection is the empty set, and you would be stating that the function does not grow anywhere.
+:::
+
+## Relative maximums and minimums
+
+A point where the function goes from growing to decreasing is a **relative Maximum**. One where it goes from declining to growing is a **relative Minimum**.
+
+The word “relative”, also called “local”, is essential: it means that this value is the greatest or the least ** compared to the points around it**, not necessarily in the whole function.
+
+::: {.callout-note}
+## Relative versus absolute
+
+In the Pyrenees mountain range, Aneto is the highest peak. But each mountain has its own summit, which is a relative maximum: the highest point of its environment.
+
+The Aneto is also the **absolute maximum** of the mountain range. A function can have many relative maxima and none absolute, such as $f(x)=x^3-3x$, which goes up to $+\infty$ and down to $-\infty$.
+:::
+
+### The first derivative criterion
+
+It is the one you have already used with the table of signs. If $f'(a)=0$:
+
+- If $f'$ pass of $+$ a $-$ crossing $a$, there is **relative Maximum** in $a$.
+- If $f'$ pass of $-$ a $+$, there is **relative Minimum** in $a$.
+- If $f'$ **does not change sign**, there is no extreme: only a horizontal tangent.
+
+That third case is the one that is most forgotten, and it is the one that distinguishes who has understood the criterion of who applies it from memory.
+
+### The Counterexample to Know
+
+Here $f(x) = x^3$. Its derivative is $f'(x)=3x^2$, which is annulled in $x=0$. But $3x^2$ it is positive on both sides of zero, because a square is never negative.
+
+In conclusion, the function ** does not stop growing** at any time. In $x=0$ it has horizontal tangent, but it is neither maximum nor minimum.
+
+::: {.callout-important}
+## Involvement goes in one direction only
+
+If there is a relative end at a point where the function is derivable, then the derivative cancels out there. That's right.
+
+But on the contrary ** no **: that the derivative is annulled does not guarantee that there is extreme. Annulling the derivative is a condition **necessary**, not sufficient.
+
+In logic it is written like this: extreme $\Rightarrow f'(a)=0$, but extreme $f'(a)=0 \nRightarrow$.
+:::
+
+### Extremes where the derivative does not exist
+
+Critical points include those where the derivative does not exist, and there may also be extremes. The canonical example is the absolute value:
+
+$$
+f(x) = |x|
+$$
+
+It has a minimum evident in $x=0$, where it is worth zero and on the sides it is worth more. But it is not derivable there: on the left the slope is $-1$ and on the right it is $+1$. There is a **peak**, and at a peak there is no single tangent.
+
+If you were looking for extremes solving alone $f'(x)=0$, you would miss this minimum. That is why the critical points are the zeros of the derivative ** and** the points where it does not exist.
+
+## The criterion of the second derivative
+
+Building the sign table always works, but it’s laborious. There is a shortcut when the function can be derived twice.
+
+Let $a$ be a point with $f'(a)=0$:
+
+- If $f''(a) > 0$, there is **relative Minimum** in $a$.
+- If $f''(a) < 0$, there is ** relative maximum** in $a$.
+- If $f''(a) = 0$, the Criterion **does not decide** and you have to go back to the table of signs.
+
+### How to remember the sign without memorizing it
+
+Many people confuse which sign corresponds to each case. You don’t have to memorize it if you understand where it comes from.
+
+In a **minimum** the function comes down and starts to rise. Its slope goes from negative to positive, that is, **the slope increases**. And if the slope increases, its derivative is positive. As the slope is $f'$, its derivative is $f''$. Then $f'' > 0$.
+
+In a ** maximum ** it occurs the opposite: the slope goes from positive to negative, decreases, and therefore $f'' < 0$.
+
+::: {.callout-tip}
+## Visual mnemonic rule
+
+A minimum is in the form of a cup that collects water, $\smile$, and $f''>0$ is positive, “upward.”
+
+A maximum is in the form of an overturned glass, $\frown$, and $f''<0$ is negative, “downward.”
+:::
+
+### Example comparing the two criteria
+
+Find the extremes of $f(x) = x^3 - 6x^2 + 9x$.
+
+First derivative:
+
+$$
+f'(x) = 3x^2 - 12x + 9 = 3(x^2-4x+3) = 3(x-1)(x-3)
+$$
+
+It is nullified in $x=1$ and $x=3$. Second derivative:
+
+$$
+f''(x) = 6x - 12
+$$
+
+We evaluate:
+
+- $f''(1) = 6-12 = -6 < 0$, then **maximum** in $x=1$, with $f(1)=1-6+9=4$.
+- $f''(3) = 18-12 = 6 > 0$, then **minimum** in $x=3$, with $f(3)=27-54+27=0$.
+
+Two replacements and we're done. The table of signs would have given the same result with more work.
+
+::: {.callout-warning}
+## When the shortcut fails
+
+With $f(x)=x^4$ we have $f'(x)=4x^3$, which is cancelled in $x=0$, and $f''(x)=12x^2$, at zero, it is also zero.
+
+The criterion does not decide. But if we looked at the sign of $f'=4x^3$, we would see that it goes from negative to positive, so there is **minimum ** in the origin. And it is obvious: $x^4$ is never negative and is worth zero only in $x=0$.
+
+Moral: when $f''(a)=0$, the second derivative criterion does not say “there is no extreme”. He says, "I don't know." They're very different things.
+:::
+
+::: {data-applet-apl="extremos2"}
+:::
+
+## Read all three graphs at once
+
+A function, its derivative, and its second derivative tell the same story from three different heights. Learning to jump from one to another is the most profitable skill of the whole subject.
+
+The correspondences are these:
+
+| In the graph of $f$ | In the graph of $f'$ | In the graph of $f''$ |
+|---|---|---|
+| Growing Tram | It is above the axis | No direct information |
+| Decreasing leg | It is below the axis | No direct information |
+| Maximum or minimum | Cut the horizontal axis | Change its sign value |
+| Change of curvature | It has a maximum or minimum | Cut the horizontal axis |
+
+::: {.callout-note}
+## A level shift
+
+Look at the pattern: what in $f$ is an end, in $f'$ is a cut with the axis. And what in $f'$ is an end, in $f''$ is a cut with the axis.
+
+Every time you drift, phenomena “go down one level.” It’s a symmetry of calculus that should be noted, because it means you can solve questions about $f$ by looking at zeros from $f'$, which is always easier.
+:::
+
+::: {data-applet-apl="trescurvas"}
+:::
+
+## Monotony in functions defined by parts
+
+A function defined in parts is studied **in pieces**, applying in each the usual method, and paying special attention to the splice points.
+
+Consider:
+
+$$
+f(x) = \begin{cases}
+x^2 & \text{if } x < 1 \\
+2x - 1 & \text{if } x \geq 1
+\end{cases}
+$$
+
+In the first piece, $f'(x)=2x$, which in $(-\infty,1)$ is negative for $x<0$ and positive for $0<x<1$. There is a minimum in $x=0$.
+
+On the second piece, $f'(x)=2$, always positive: it grows.
+
+### The Three Splice Point Controls
+
+At the point where the definition changes you have to check three things, in this order:
+
+1. **Do the values match?** On the left $f$ tends to $1^2=1$. On the right it is worth $2(1)-1=1$. They agree, then it is **continue**.
+2. **Do the earrings match?** On the left $f'$ tends to $2(1)=2$. On the right it is worth $2$. They agree, then it is **derivable**.
+3. **Does it change growth?** No, it grows on both sides. There is no extreme there.
+
+::: {.callout-important}
+## Continuity and derivability are not the same
+
+If the values do not match, there is a **jump**: the function is not continuous or derivable.
+
+If the values match but the slopes do not, the function is continuous but ** nonderivable**: there is a peak. And at a peak there may be an extreme that the method of solving $f'(x)=0$ would never find.
+
+Derivable implies continuous, but continuous does not imply derivable. The absolute value is the pocket counterexample.
+:::
+
+::: {data-applet-apl="partes"}
+:::
+
+## Optimization problems
+
+This is where the subject ceases to be a school exercise and becomes something useful. An optimization problem asks for the maximum or minimum value of a quantity subject to a condition.
+
+### The method, in five steps
+
+1. **Identify** what you want to optimize and call it, for example, $A$, $V$ or $C$.
+2. **Write** that magnitude as a function of the problem variables.
+3. **Use the statement condition** to leave everything as a function of **a single** variable. This is the step where almost everyone gets stuck.
+4. **Derive** and equalize to zero.
+5. **Check** with the second derivative which is the requested end type, and ** return to the statement** to answer what was asked.
+
+### Example solved
+
+With 40 meters of fence we want to enclose a rectangular garden of maximum area. What dimensions will it have?
+
+**Magnitude to optimize.** The area: $A = x \cdot y$, where $x$ and $y$ are the sides.
+
+**Condition.** The perimeter is 40, so $2x+2y=40$, that is $y = 20-x$.
+
+**A single variable.** Substitute:
+
+$$
+A(x) = x(20-x) = 20x - x^2
+$$
+
+**We derive and equalize to zero:**
+
+$$
+A'(x) = 20 - 2x = 0 \ \Longrightarrow \ x = 10
+$$
+
+**We check:** $A''(x) = -2 < 0$, then it is maximum.
+
+**Back to the statement.** If $x=10$, then $y = 20-10 = 10$. The maximum-area orchard is a square**** sided 10 meters, with 100 square meters.
+
+::: {.callout-tip}
+## A result that deserves to be remembered
+
+Of all rectangles with the same perimeter, the maximum area is always the square. It is no coincidence that this statement comes out the same with any perimeter.
+
+And if you generalize to any figures, the maximum area with fixed perimeter is the **circle**. This is why soap bubbles are spherical: they minimize surface area for a given volume.
+:::
+
+::: {.callout-warning}
+## Don't forget the last step
+
+The most frequent error in these problems is not calculation: it is answering $x=10$ and staying there.
+
+The statement asked about the **dimensions**, so you have to take both sides. If you asked for the maximum area, you would have to give 100. Read what is being asked y answer it with your units.
+:::
+
+::: {data-applet-apl="optimiza"}
+:::
+
+## Exercises
+
+Try each one complete before looking at the solution.
+
+**1.** It studies the monotony of $f(x) = x^3 - 12x$ and indicates its relative extremes.
+
+**2.** Find the ends of $f(x) = x^4 - 8x^2 + 3$ using the second derivative.
+
+**3.** It shows that $f(x) = x^3 + 2x + 1$ has no relative ends.
+
+**4.** Study the monotony of $f(x) = \dfrac{x}{x^2+1}$.
+
+**5.** Break the number 12 into two summations whose product is maximum.
+
+**6.** A continuous function fulfills $f'(x) > 0$ in $(-\infty,2)$ and $f'(x)<0$ in $(2,+\infty)$. What can you say about $x=2$?
+
+::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** $f'(x) = 3x^2-12 = 3(x^2-4)$, which is cancelled in $x=-2$ and $x=2$.
+
+Signs: in $(-\infty,-2)$ positive, in $(-2,2)$ negative, in $(2,+\infty)$ positive.
+
+It grows in $(-\infty,-2)\cup(2,+\infty)$ and decreases in $(-2,2)$. Relative maximum in $(-2,16)$ and relative minimum in $(2,-16)$.
+
+**2.** $f'(x) = 4x^3-16x = 4x(x^2-4)$, which is cancelled in $x=-2$, $x=0$ and $x=2$.
+
+$f''(x) = 12x^2-16$. We evaluate: $f''(-2)=32>0$ minimum; $f''(0)=-16<0$ maximum; $f''(2)=32>0$ minimum.
+
+The minimum in $(-2,-13)$ and $(2,-13)$, the maximum in $(0,3)$. The function is even, and so the two minimums are at the same height.
+
+**3.** $f'(x) = 3x^2+2$. As $3x^2 \geq 0$ for everything $x$, it has $f'(x) \geq 2 > 0$ always.
+
+The derivative is never annulled, then there are no critical points and the function is strictly increasing throughout $\mathbb{R}$. Without growth changes there can be no extremes.
+
+**4.** By the quotient rule:
+
+$$
+f'(x) = \frac{1\cdot(x^2+1) - x\cdot 2x}{(x^2+1)^2} = \frac{1-x^2}{(x^2+1)^2}
+$$
+
+The denominator is always positive, so the sign decides it $1-x^2$, which cancels at $x=\pm 1$ and is positive between them.
+
+It grows in $(-1,1)$ and decreases in $(-\infty,-1)\cup(1,+\infty)$. Minimum in $(-1,-\tfrac{1}{2})$ and maximum in $(1,\tfrac{1}{2})$.
+
+**5.** If the summations are $x$ and $12-x$, the product is $P(x)=12x-x^2$. Then $P'(x)=12-2x=0$ gives $x=6$, and $P''=-2<0$ confirms the maximum.
+
+Addends are 6 and 6, with product 36. The symmetrical distribution again.
+
+**6.** The function grows to the left of 2 and decreases to the right, so in $x=2$ there is a **relative Maximum**.
+
+Fine detail: the statement says continuous, not derivable. It could be that $f'(2)$ does not exist and that there is a peak. The maximum is guaranteed; the horizontal tangent, no.
+:::
+
+## Summary
+
+| Concept | How it is detected |
+|---|---|
+| Grow | $f'(x) > 0$ |
+| Decrece | $f'(x) < 0$ |
+| Critical point | $f'(a)=0$ or $f'(a)$ does not exist |
+| Relative maximum | $f'$ go from $+$ to $-$, or $f''(a)<0$ |
+| Relative minimum | $f'$ go from $-$ to $+$, or $f''(a)>0$ |
+| Without extreme | $f'(a)=0$ but without change of sign |
+
+In the following section you will study what information the second derivative adds beyond classifying extremes: the ** curve**, that is, where the graph curves.
