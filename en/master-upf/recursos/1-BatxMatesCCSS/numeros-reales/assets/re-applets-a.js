@@ -957,7 +957,7 @@
       'Input format: for the root, the <b>radicando</b> is a natural (<code>12</code>); for the fraction, <b>numerator</b> and <b>denominator</b> integers (<code>7</code> and <code>5</code>).',
       [{
         id: 'modo', label: 'Construction', type: 'select', value: 'pitagoras', options: [
-          { value: 'pitagoras', label: 'root with Pythagoras' }, { value: 'tales', label: 'fraction with Tales' }]
+          { value: 'pitagoras', label: 'root with Pythagoras' }, { value: 'tales', label: 'fraction with Thales' }]
       },
       { id: 'n', label: 'Radicando', type: 'number', value: 12, min: 2, max: 200 },
       { id: 'p', label: 'Numberer', type: 'number', value: 7, min: -60, max: 60 },
@@ -968,7 +968,7 @@
           { label: '√10', apply: function (c) { c.modo.value = 'pitagoras'; c.n.value = 10; } },
           { label: '√12', apply: function (c) { c.modo.value = 'pitagoras'; c.n.value = 12; } },
           { label: '√27', apply: function (c) { c.modo.value = 'pitagoras'; c.n.value = 27; } },
-          { label: '7/5 with Tales', apply: function (c) { c.modo.value = 'tales'; c.p.value = 7; c.q.value = 5; } },
+          { label: '7/5 with Thales', apply: function (c) { c.modo.value = 'tales'; c.p.value = 7; c.q.value = 5; } },
           { label: '−13/4', apply: function (c) { c.modo.value = 'tales'; c.p.value = -13; c.q.value = 4; } }
         ]
       }],
