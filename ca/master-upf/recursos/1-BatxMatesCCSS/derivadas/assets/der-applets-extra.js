@@ -62,7 +62,7 @@
       var difiere = Math.abs(va - vr) > 1e-6 * (1 + Math.abs(vr));
       if (difiere) fallos++;
       filas.push([T('x=' + nt(x)), T(nt(va, 6)), T(nt(vr, 6)),
-        difiere ? bad('no') : ok('si')]);
+        difiere ? bad('no') : ok('sí')]);
     }
     return { bien: fallos === 0 && filas.length > 0, filas: filas, fallos: fallos };
   }
@@ -199,7 +199,7 @@
       'Prova <code>sense(x)</code>: les derivades es repeteixen amb un període quatre.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^3') +
-      row(mini('a', 'avaluar en x =', 2, 0.5) + mini('k', 'quantes derivades', 4, 1))
+      row(mini('a', 'avaluar a x =', 2, 0.5) + mini('k', 'quantes derivades', 4, 1))
     );
 
     live(node, out, function () {
@@ -220,7 +220,7 @@
         filas.push([T(nombres[i] + '(x)'), TD(txi).replace(/\$\$/g, '$'),
           isFinite(vi) ? T(nt(vi, 5)) : bad('no existeix')]);
       }
-      h += tbl(['Derivada', 'Expressió', 'Valor en ' + T('x=' + qt(a))], filas);
+      h += tbl(['Derivada', 'Expressió', 'Valor a ' + T('x=' + qt(a))], filas);
 
       if (nula) {
         h += step(ok('La derivada d\'ordre ' + nula + ' és idènticament zero.') +
@@ -245,7 +245,7 @@
       if (d2) curvas.push({ f: fnOf(d2), color: '#b45309', dash: '5 4' });
       h += plot({
         xmin: a - sp, xmax: a + sp, curves: curvas,
-        caption: 'Blau ' + T('f') + ', verde ' + T("f'") + ', taronja discontinua ' + T("f''") + '.'
+        caption: 'Blau ' + T('f') + ', verde ' + T("f'") + ', taronja discontínua ' + T("f''") + '.'
       });
       return h;
     });
@@ -267,7 +267,7 @@
     ].concat(SINTAXIS),
       row(mini('k1', 'k\u2081', 1, 1)) + rowText('f1', 'primera funció', 'x^2') +
       row(mini('k2', 'k\u2082', 1, 1)) + rowText('f2', 'segona funció', 'x') +
-      row(mini('a', 'avaluar en x =', 2, 0.5))
+      row(mini('a', 'avaluar a x =', 2, 0.5))
     );
 
     live(node, out, function () {
@@ -305,14 +305,14 @@
   var TABLA = [
     { n: 'Constant', f: 'k', d: '0', ej: 'f(x)=-2\\ \\Rightarrow\\ f\'(x)=0', pr: 'La gràfica és horitzontal: el seu pendent és zero en tots els punts.' },
     { n: 'Identitat', f: 'x', d: '1', ej: 'f(x)=x\\ \\Rightarrow\\ f\'(x)=1', pr: 'La recta ' + T('y=x') + ' té pendent 1 en tots els punts.' },
-    { n: 'Potencial', f: 'x^{n}', d: 'n\\,x^{n-1}', ej: 'f(x)=x^{5}\\ \\Rightarrow\\ f\'(x)=5x^{4}', pr: 'L\'exponent baixa a multiplicar i es redueix en una unitat. Val per ' + T('n') + ' sencer, negatiu o fraccionari.' },
+    { n: 'Potencial', f: 'x^{n}', d: 'n\\,x^{n-1}', ej: 'f(x)=x^{5}\\ \\Rightarrow\\ f\'(x)=5x^{4}', pr: 'L\'exponent baixa a multiplicar i es redueix en una unitat. Val per a ' + T('n') + ' enter, negatiu o fraccionari.' },
     { n: 'Arrel quadrada', f: '\\sqrt{x}', d: '\\dfrac{1}{2\\sqrt{x}}', ej: 'f(9)\'=\\dfrac{1}{6}', pr: 'És el cas ' + T('n=\\tfrac{1}{2}') + ' de la potencial. Ull: exigeix ' + T('x>0') + '.' },
     { n: 'Rec\u00edproca', f: '\\dfrac{1}{x}', d: '-\\dfrac{1}{x^{2}}', ej: 'f(2)\'=-\\dfrac{1}{4}', pr: 'És el cas ' + T('n=-1') + '. Sempre negativa: la funció decreix en cada branca.' },
     { n: 'Exponencial de base a', f: 'a^{x}', d: 'a^{x}\\ln a', ej: 'f(x)=5^{x}\\ \\Rightarrow\\ f\'(x)=5^{x}\\ln 5', pr: 'Apareix un ' + T('\\ln a') + ' que molts alumnes obliden.' },
     { n: 'Exponencial natural', f: 'e^{x}', d: 'e^{x}', ej: 'f\'(0)=1', pr: 'L\'única que no canvia en derivar, perquè ' + '\\ln e=1' + '.' },
-    { n: 'Logaritme de base a', f: '\\log_{a}x', d: '\\dfrac{1}{x\\ln a}', ej: 'f(x)=\\log_{8}x\\ \\Rightarrow\\ f\'(x)=\\dfrac{1}{x\\ln 8}', pr: 'El ' + T('\\ln a') + ' està en el denominador, no multiplicant.' },
+    { n: 'Logaritme de base a', f: '\\log_{a}x', d: '\\dfrac{1}{x\\ln a}', ej: 'f(x)=\\log_{8}x\\ \\Rightarrow\\ f\'(x)=\\dfrac{1}{x\\ln 8}', pr: 'El ' + T('\\ln a') + ' és al denominador, no multiplicant.' },
     { n: 'Logaritme neperià', f: '\\ln x', d: '\\dfrac{1}{x}', ej: 'f\'(1)=1', pr: 'Cas ' + T('a=e') + '. La derivada més senzilla de totes les logarítmiques.' },
-    { n: 'Sin', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivar desplaça la gràfica un quart de període.' },
+    { n: 'Sinus', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivar desplaça la gràfica un quart de període.' },
     { n: 'Cosinus', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Aquí apareix el signe menys. És l\'error més repetit de les trigonomètriques.' },
     { n: 'Tangent', f: '\\tan x', d: '\\dfrac{1}{\\cos^{2}x}=1+\\tan^{2}x', ej: 'f\'(0)=1', pr: 'Les dues formes són equivalents; usa la que et convingui.' },
     { n: 'Arc sinus', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Només definida per ' + T('-1<x<1') + '.' },
@@ -325,14 +325,14 @@
   reg('tabla', function (node) {
     var opciones = TABLA.map(function (r, i) { return [String(i), r.n]; });
     var out = shell(node, 'Applet · Taula de derivades elementals', [
-      'La taula completa, sempre visible. Tria una família en el desplegable i avall apareix la seva explicació i la seva comprovació numèrica.',
-      'No hi ha drecera: aquestes quinze regles cal sabre-les-hi. Però sí que hi ha ordre, ' +
+      'La taula completa, sempre visible. Tria una família al desplegable i a sota n\'apareixen l\'explicació i la comprovació numèrica.',
+      'No hi ha drecera: aquestes quinze regles cal saber-les. Però sí que hi ha ordre, ' +
       'perquè l\'arrel i la recíproca són casos particulars de la potencial.',
       'La fila seleccionada apareix ressaltada. Canvia el punt de comprovació per a veure ' +
       'on cada regla es trenca per domini.',
-      'Comença per la ' + key('Potencial') + ': és la que més s\'usa i de la qual surten altres dues.'
+      'Comença per la ' + key('Potencial') + ': és la que més s\'usa i de la qual en surten dues més.'
     ],
-      row(sel('k', 'familia', opciones, '2') + mini('x', 'comprovar en x =', 2, 0.5))
+      row(sel('k', 'família', opciones, '2') + mini('x', 'comprovar a x =', 2, 0.5))
     );
 
     live(node, out, function () {
@@ -358,11 +358,11 @@
           var A = simpN(parse(src)), DA = simpN(D(A));
           var exa = ev(DA, x), apr = (ev(A, x + 1e-6) - ev(A, x - 1e-6)) / 2e-6;
           if (!isFinite(exa) || !isFinite(apr)) {
-            h += warnStep('En ' + T('x=' + qt(x)) + ' aquesta funció o la seva derivada no estan definides. ' +
+            h += warnStep('A ' + T('x=' + qt(x)) + ' aquesta funció o la seva derivada no estan definides. ' +
               'Canvia el punt de comprovació: no totes les famílies admeten qualsevol valor.');
           } else {
-            h += step('Comprovació amb <code>' + src + '</code> en ' + T('x=' + qt(x)) + ': ' +
-              'la regla dóna ' + key(T(nt(exa, 6))) + ' i el càlcul numèric ' + T(nt(apr, 6)) + '. ' +
+            h += step('Comprovació amb <code>' + src + '</code> a ' + T('x=' + qt(x)) + ': ' +
+              'la regla dona ' + key(T(nt(exa, 6))) + ' i el càlcul numèric ' + T(nt(apr, 6)) + '. ' +
               (Math.abs(exa - apr) < 1e-4 * (1 + Math.abs(exa)) ? ok('Coincideixen.') : bad('No coincideixen.')));
             h += plot({
               h: 240, xmin: x - 3, xmax: x + 3,
@@ -394,7 +394,7 @@
       'El truc d\'examen és sempre el mateix: ' + key('reescriure la funció com a potència') +
       ' abans de derivar. Ni les arrels ni les fraccions necessiten regla pròpia.'
     ],
-      row(mini('n', 'exponente n', 2, 0.5) + mini('x', 'avaluar en x =', 3, 0.5))
+      row(mini('n', 'exponente n', 2, 0.5) + mini('x', 'avaluar a x =', 3, 0.5))
     );
 
     live(node, out, function () {
@@ -418,7 +418,7 @@
         T("f'(" + par(x) + ')=' + nt(dx, 6)) + '.');
 
       if (!isFinite(fx) || !isFinite(dx)) {
-        h += warnStep('En ' + T('x=' + qt(x)) + ' no hi ha valor. Amb exponent negatiu la funció ' +
+        h += warnStep('A ' + T('x=' + qt(x)) + ' no hi ha valor. Amb exponent negatiu la funció ' +
           'no admet ' + T('x=0') + '; amb exponent fraccionari de denominador parell, no admet ' + T('x<0') + '.');
       }
 
@@ -455,7 +455,7 @@
       'Fixa\'t on va el ' + T('\\ln a') + ': ' + key('multiplicando') + ' en l\'exponencial, ' +
       key('dividiendo') + ' en el logaritme.'
     ],
-      row(mini('a', 'base a', 5, 0.5) + mini('x', 'avaluar en x =', 2, 0.5))
+      row(mini('a', 'base a', 5, 0.5) + mini('x', 'avaluar a x =', 2, 0.5))
     );
 
     live(node, out, function () {
@@ -571,18 +571,18 @@
   reg('entrenador', function (node) {
     var estado = { i: 0 };
     var out = shell(node, 'Applet · Entrenador de derivades', [
-      'Aquí derives tu. L\'applet proposa una funció, escriu la seva derivada i comprova si és correcta.',
-      'La comprovació és ' + key('numèricA') + ': avalua la teva resposta i la veritable en diversos punts. ' +
-      'Així accepta qualsevol forma equivalent, no sols la que jo escriuria.',
-      'Exemple: si la funció és <code>x^2-5x+2</code>, introduïu <code>2x-5</code> i premeu Comprovació.',
-      'Formes equivalents valen. Per a <code>sqrt(x)</code> s\'accepten <code>1/(2sqrt(x))</code> ' +
+      'Aquí derives tu. L\'applet proposa una funció, tu n\'escrius la derivada i ell comprova si és correcta.',
+      'La comprovació és ' + key('numèrica') + ': avalua la teva resposta i la correcta en diversos punts. ' +
+      'Així accepta qualsevol forma equivalent, no només la que jo escriuria.',
+      'Exemple: si la funció és <code>x^2-5x+2</code>, escriu <code>2x-5</code> i prem Comprova.',
+      'Les formes equivalents són vàlides. Per a <code>sqrt(x)</code> s\'accepten <code>1/(2sqrt(x))</code> ' +
       'i també <code>0.5x^(-0.5)</code>.',
-      'Polsa ' + key('Una altra funció') + ' per a canviar d\'exercici. No miris la solució abans d\'intentar-ho.'
+      'Prem ' + key('Una altra funció') + ' per a canviar d\'exercici. No miris la solució abans d\'intentar-ho.'
     ],
       rowText('r', 'la teva derivada:', '') +
       row('<button class="ap-btn" data-role="comp">Comprova</button>' +
         '<button class="ap-btn ap-alt" data-role="nueva">Una altra funció</button>' +
-        '<button class="ap-btn ap-alt" data-role="ver">Visualitza la solució</button>')
+        '<button class="ap-btn ap-alt" data-role="ver">Mostra la solució</button>')
     );
 
     var btnNueva = node.querySelector('[data-role="nueva"]');
@@ -608,26 +608,26 @@
 
       var resp = readS(node, 'r', '').replace(/\s/g, '');
       if (!resp) {
-        h += step('Escriu la vostra resposta al camp i feu clic ' + key('Comprova') + '.');
+        h += step('Escriu la teva resposta al camp i prem ' + key('Comprova') + '.');
       } else {
         var AA;
         try { AA = simpN(parse(resp)); } catch (e) {
           h += warnStep('No entenc la teva resposta: ' + e.message);
           return h;
         }
-        h += step('La vostra resposta, interpretada: ' + TD("f'(x)=" + tex(AA)));
+        h += step('La teva resposta, interpretada: ' + TD("f'(x)=" + tex(AA)));
         var puntos = [0.7, 1.3, 2.1, 3.4, -0.6, -1.8, 4.2];
         var r = comparaEn(AA, fnOf(DA), puntos);
         if (r.filas.length === 0) {
           h += warnStep('No he pogut comparar en cap punt: revisa el domini de la teva expressió.');
         } else if (r.bien) {
-          h += step(ok('Correcte ') + 'La vostra derivada coincideix amb la vertadera en tots els punts provats.');
+          h += step(ok('Correcte. ') + 'La teva derivada coincideix amb la correcta en tots els punts provats.');
         } else {
-          h += warnStep(bad('Encara no. ') + 'Difereix a ' + r.fallos + ' de els ' + r.filas.length +
-            ' punts provats. Mira la taula per a localitzar l\'error, i revisa si heu oblidat ' +
+          h += warnStep(bad('Encara no. ') + 'És diferent en ' + r.fallos + ' dels ' + r.filas.length +
+            ' punts provats. Mira la taula per a localitzar l\'error, i revisa si has oblidat ' +
             'un signe, un coeficient o el ' + T('\\ln a') + ' d\'una exponencial.');
         }
-        h += tbl(['Punt', 'La teva derivada', 'La veritable', 'Coincideix?'], r.filas);
+        h += tbl(['Punt', 'La teva derivada', 'La correcta', 'Coincideix?'], r.filas);
       }
 
       if (estado.ver) {
@@ -657,7 +657,7 @@
     ].concat(SINTAXIS),
       rowText('f', 'primer factor f(x) =', 'x') +
       rowText('g', 'segundo factor g(x) =', 'cos(x)') +
-      row(mini('a', 'avaluar en x =', 1, 0.25))
+      row(mini('a', 'avaluar a x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -710,7 +710,7 @@
     ].concat(SINTAXIS),
       rowText('f', 'numerador f(x) =', 'exp(x)') +
       rowText('g', 'denominador g(x) =', 'x^2+1') +
-      row(mini('a', 'avaluar en x =', 1, 0.25))
+      row(mini('a', 'avaluar a x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -770,20 +770,20 @@
       ', la derivada del qual és ' + T('5x^{4}') + '. Però ' + T("f'\\cdot g'=2x\\cdot 3x^{2}=6x^{3}") +
       ', que no s\'assembla en res.',
       'Prova <code>x</code> i <code>x</code>: el producte és ' + T('x^{2}') + ' i la seva derivada ' + T('2x') +
-      ', mentre que ' + T("f'\\cdot g'=1") + '. Amb ' + T('x=5') + ' això són ' + T('10') + ' enfront de ' + T('1') + '.',
+      ', mentre que ' + T("f'\\cdot g'=1") + '. Amb ' + T('x=5') + ' això són ' + T('10') + ' en lloc de ' + T('1') + '.',
       'Prova també el quocient i compara amb ' + T("\\dfrac{f'}{g'}") + '.',
       'Canvia el punt d\'avaluació: no hi ha cap punt en què les dues columnes coincideixin, ' +
       'excepte coincidències aïllades sense cap valor general.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2') +
       rowText('g', 'g(x) =', 'x^3') +
-      row(mini('a', 'avaluar en x =', 2, 0.5))
+      row(mini('a', 'avaluar a x =', 2, 0.5))
     );
 
     live(node, out, function () {
       var A = readF(node, 'f', 'x^2'), B = readF(node, 'g', 'x^3');
       var a = readN(node, 'a', 2);
-      if (!A.dast || !B.dast) return errBox('alguna funció no es pot derivar amb regles.');
+      if (!A.dast || !B.dast) return errBox('alguna funció no es pot derivar amb les regles.');
 
       var P = simpN(mul(A.ast, B.ast)), DP = simpN(D(P));
       var Q = simpN(dv(A.ast, B.ast)), DQ = simpN(D(Q));
@@ -793,14 +793,14 @@
       var bienS = simpN(add(A.dast, B.dast));
 
       var h = step('Funcions: ' + TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx) +
-        'amb ' + T("f'(x)=" + A.dtx) + ' i ' + T("g'(x)=" + B.dtx) + '.');
+        ' amb ' + T("f'(x)=" + A.dtx) + ' i ' + T("g'(x)=" + B.dtx) + '.');
 
-      h += tbl(['Operació', 'Derivada correcta', 'El que molts escriuen', 'En ' + T('x=' + qt(a))], [
+      h += tbl(['Operació', 'Derivada correcta', 'El que molts escriuen', 'A ' + T('x=' + qt(a))], [
         ['Suma ' + T('f+g'), T(tex(DS)), T(tex(bienS)), ok('coincideixen: ' + num(ev(DS, a), 4))],
         ['Producte ' + T('f\\cdot g'), T(tex(DP)), T(tex(malP)),
-          bad(num(ev(DP, a), 4) + ' enfront de ' + num(ev(malP, a), 4))],
+          bad(num(ev(DP, a), 4) + ' en lloc de ' + num(ev(malP, a), 4))],
         ['Quocient ' + T('f/g'), T(tex(DQ)), T(tex(malQ)),
-          bad(num(ev(DQ, a), 4) + ' enfront de ' + num(ev(malQ, a), 4))]
+          bad(num(ev(DQ, a), 4) + ' en lloc de ' + num(ev(malQ, a), 4))]
       ]);
 
       h += step(ok('La suma s\u00ed. ') + 'La derivada d\'una suma és la suma de les derivades, i això es demostra ' +
@@ -847,7 +847,7 @@
     ].concat(SINTAXIS),
       rowText('g', 'externa g(o), escrita amb x:', 'cos(x)') +
       rowText('f', 'interna f(x) =', 'x^4') +
-      row(mini('a', 'avaluar en x =', 1, 0.25))
+      row(mini('a', 'avaluar a x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -873,7 +873,7 @@
       h += step(key('Resultat: ') + TD(tex(CADENA)));
 
       var v1 = ev(CADENA, a), v2 = ev(DCOMP, a);
-      h += tbl(['Via de càlcul', 'Expressió', 'Valor en ' + T('x=' + qt(a))], [
+      h += tbl(['Via de càlcul', 'Expressió', 'Valor a ' + T('x=' + qt(a))], [
         ['Regla de la cadena', T(tex(CADENA)), key(T(nt(v1, 6)))],
         ['Derivant la composició directament', T(tex(DCOMP)), key(T(nt(v2, 6)))],
         ['Coincideixen?', '', isFinite(v1) && isFinite(v2) && Math.abs(v1 - v2) < 1e-6 * (1 + Math.abs(v2)) ? ok('s\u00ed') : bad('no')]
@@ -926,7 +926,7 @@
       ', i <code>cos(ln(x))</code> és una ' + key('composició') + '. No es deriven igual.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'ln(sin(x)^2)') +
-      row(mini('a', 'avaluar en x =', 1, 0.25))
+      row(mini('a', 'avaluar a x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -983,7 +983,7 @@
     ].concat(SINTAXIS),
       rowText('u', 'base u(x) =', '2x') +
       rowText('v', 'exponente v(x) =', 'x+5') +
-      row(mini('a', 'avaluar en x =', 1, 0.25))
+      row(mini('a', 'avaluar a x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -1010,7 +1010,7 @@
 
       var v1 = ev(DY, a), v2 = ev(corchete, a) * ev(Y, a);
       var apr = (ev(Y, a + 1e-6) - ev(Y, a - 1e-6)) / 2e-6;
-      h += tbl(['Via', 'Valor en ' + T('x=' + qt(a))], [
+      h += tbl(['Via', 'Valor a ' + T('x=' + qt(a))], [
         ['Derivació logarítmica', key(T(nt(v2, 6)))],
         ['Derivada simbòlica directa', key(T(nt(v1, 6)))],
         ['Càlcul numèric', T(nt(apr, 6))],
@@ -1041,19 +1041,19 @@
       '; la composició és ' + T('\\cos\\left(\\ln x\\right)') + '. Ni les funcions ni les derivades s\'assemblen.',
       'Prova <code>x^2</code> i <code>sin(x)</code>: producte ' + T('x^{2}\\sin x') +
       ', composició ' + T('\\sin^{2}x') + ' en un ordre i ' + T('\\sin x^{2}') + ' en l\'altre. Tres coses diferents.',
-      'Fixa\'t a la fila de valors numèrics: és la prova més difícil de discutir.',
+      'Fixa\'t a la fila de valors numèrics: és la prova més difícil de rebatre.',
       'La confusió entre producte i composició és, amb diferència, l\'error més car d\'aquest tema, ' +
       'perquè porta a aplicar la regla equivocada des del primer pas.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'cos(x)') +
       rowText('g', 'g(x) =', 'ln(x)') +
-      row(mini('a', 'avaluar en x =', 2, 0.25))
+      row(mini('a', 'avaluar a x =', 2, 0.25))
     );
 
     live(node, out, function () {
       var A = readF(node, 'f', 'cos(x)'), B = readF(node, 'g', 'ln(x)');
       var a = readN(node, 'a', 2);
-      if (!A.dast || !B.dast) return errBox('alguna funció no es pot derivar amb regles.');
+      if (!A.dast || !B.dast) return errBox('alguna funció no es pot derivar amb les regles.');
 
       var P = simpN(mul(A.ast, B.ast));
       var C1 = simpN(subst(A.ast, B.ast));
@@ -1069,7 +1069,7 @@
 
       var h = step('Funcions de partida: ' + TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx));
       h += tbl(['Què construïm', 'Expressió', 'La seva derivada',
-        'Valor en ' + T('x=' + qt(a)), 'Derivada en ' + T('x=' + qt(a))], [
+        'Valor a ' + T('x=' + qt(a)), 'Derivada a ' + T('x=' + qt(a))], [
         fila('Producte ' + T('f\\cdot g'), P, DP),
         fila('Composició ' + T('f\\circ g'), C1, DC1),
         fila('Composició ' + T('g\\circ f'), C2, DC2)
@@ -1087,13 +1087,13 @@
         xmin: Math.max(0.05, a - sp), xmax: a + sp,
         curves: [{ f: fnOf(P), color: '#2563eb' }, { f: fnOf(C1), color: '#059669' },
         { f: fnOf(C2), color: '#b45309', dash: '5 4' }],
-        caption: 'Blau el producte, verd ' + T('f\\circ g') + ', taronja discontinua ' + T('g\\circ f') + '.'
+        caption: 'Blau el producte, verd ' + T('f\\circ g') + ', taronja discontínua ' + T('g\\circ f') + '.'
       });
       return h;
     });
   });
 
-  console.info('derivades der-applets-extra.js carregat: 16 applets registrats.');
+  console.info('[derivades] der-applets-extra.js carregat: 16 applets registrats.');
 })();
 
 (function () {

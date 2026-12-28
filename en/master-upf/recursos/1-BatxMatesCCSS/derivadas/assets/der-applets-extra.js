@@ -62,7 +62,7 @@
       var difiere = Math.abs(va - vr) > 1e-6 * (1 + Math.abs(vr));
       if (difiere) fallos++;
       filas.push([T('x=' + nt(x)), T(nt(va, 6)), T(nt(vr, 6)),
-        difiere ? bad('no') : ok('si')]);
+        difiere ? bad('no') : ok('yes')]);
     }
     return { bien: fallos === 0 && filas.length > 0, filas: filas, fallos: fallos };
   }
@@ -199,7 +199,7 @@
       'Test <code>sin(x)</code>: the derivatives are repeated with period four.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^3') +
-      row(mini('a', 'evaluate in x =', 2, 0.5) + mini('k', 'how many derivatives', 4, 1))
+      row(mini('a', 'evaluate at x =', 2, 0.5) + mini('k', 'how many derivatives', 4, 1))
     );
 
     live(node, out, function () {
@@ -220,7 +220,7 @@
         filas.push([T(nombres[i] + '(x)'), TD(txi).replace(/\$\$/g, '$'),
           isFinite(vi) ? T(nt(vi, 5)) : bad('does not exist')]);
       }
-      h += tbl(['Derivative', 'Expression', 'Value in ' + T('x=' + qt(a))], filas);
+      h += tbl(['Derivative', 'Expression', 'Value at ' + T('x=' + qt(a))], filas);
 
       if (nula) {
         h += step(ok('The order derivative ' + nula + ' it is identically zero.') +
@@ -245,7 +245,7 @@
       if (d2) curvas.push({ f: fnOf(d2), color: '#b45309', dash: '5 4' });
       h += plot({
         xmin: a - sp, xmax: a + sp, curves: curvas,
-        caption: 'Blue ' + T('f') + ', green ' + T("f'") + ', discontinuous orange ' + T("f''") + '.'
+        caption: 'Blue ' + T('f') + ', green ' + T("f'") + ', dashed orange ' + T("f''") + '.'
       });
       return h;
     });
@@ -267,7 +267,7 @@
     ].concat(SINTAXIS),
       row(mini('k1', 'k\u2081', 1, 1)) + rowText('f1', 'first Function', 'x^2') +
       row(mini('k2', 'k\u2082', 1, 1)) + rowText('f2', 'second function', 'x') +
-      row(mini('a', 'evaluate in x =', 2, 0.5))
+      row(mini('a', 'evaluate at x =', 2, 0.5))
     );
 
     live(node, out, function () {
@@ -304,20 +304,20 @@
 
   var TABLA = [
     { n: 'Constant', f: 'k', d: '0', ej: 'f(x)=-2\\ \\Rightarrow\\ f\'(x)=0', pr: 'The graph is horizontal: its slope is zero at all points.' },
-    { n: 'Identity', f: 'x', d: '1', ej: 'f(x)=x\\ \\Rightarrow\\ f\'(x)=1', pr: 'The Line Line ' + T('y=x') + ' it has a score of 1 on all points.' },
-    { n: 'Potential', f: 'x^{n}', d: 'n\\,x^{n-1}', ej: 'f(x)=x^{5}\\ \\Rightarrow\\ f\'(x)=5x^{4}', pr: 'The exponent goes down to multiply and is reduced by one unit. Voucher ' + T('n') + ' whole, negative or fractional.' },
-    { n: 'Square root', f: '\\sqrt{x}', d: '\\dfrac{1}{2\\sqrt{x}}', ej: 'f(9)\'=\\dfrac{1}{6}', pr: 'This is the case ' + T('n=\\tfrac{1}{2}') + ' of the potential. Eye: demands ' + T('x>0') + '.' },
+    { n: 'Identity', f: 'x', d: '1', ej: 'f(x)=x\\ \\Rightarrow\\ f\'(x)=1', pr: 'The line ' + T('y=x') + ' has slope 1 at every point.' },
+    { n: 'Power', f: 'x^{n}', d: 'n\\,x^{n-1}', ej: 'f(x)=x^{5}\\ \\Rightarrow\\ f\'(x)=5x^{4}', pr: 'The exponent comes down as a factor and decreases by one. Valid for integer, negative or fractional ' + T('n') + '.' },
+    { n: 'Square root', f: '\\sqrt{x}', d: '\\dfrac{1}{2\\sqrt{x}}', ej: 'f(9)\'=\\dfrac{1}{6}', pr: 'This is the case ' + T('n=\\tfrac{1}{2}') + ' of the power rule. Careful: it requires ' + T('x>0') + '.' },
     { n: 'Reciprocal', f: '\\dfrac{1}{x}', d: '-\\dfrac{1}{x^{2}}', ej: 'f(2)\'=-\\dfrac{1}{4}', pr: 'This is the case ' + T('n=-1') + '. Always negative: the function decreases in each branch.' },
-    { n: 'Exponential from base to', f: 'a^{x}', d: 'a^{x}\\ln a', ej: 'f(x)=5^{x}\\ \\Rightarrow\\ f\'(x)=5^{x}\\ln 5', pr: 'Appears an ' + T('\\ln a') + ' many students forget.' },
-    { n: 'Exponential Natural', f: 'e^{x}', d: 'e^{x}', ej: 'f\'(0)=1', pr: 'The only one that doesn’t change when deriving, because ' + '\\ln e=1' + '.' },
-    { n: 'Base logarithm to', f: '\\log_{a}x', d: '\\dfrac{1}{x\\ln a}', ej: 'f(x)=\\log_{8}x\\ \\Rightarrow\\ f\'(x)=\\dfrac{1}{x\\ln 8}', pr: 'El ' + T('\\ln a') + ' is in the denominator, not multiplying.' },
-    { n: 'Neperian logarithm', f: '\\ln x', d: '\\dfrac{1}{x}', ej: 'f\'(1)=1', pr: 'Case ' + T('a=e') + '. The simplest derivative of all logarithmics.' },
-    { n: 'Seno', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivation shifts the graph by a quarter of a period.' },
-    { n: 'Cosine', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Here is the minus sign. This is the most common error of trigonometrics.' },
+    { n: 'Exponential, base a', f: 'a^{x}', d: 'a^{x}\\ln a', ej: 'f(x)=5^{x}\\ \\Rightarrow\\ f\'(x)=5^{x}\\ln 5', pr: 'A ' + T('\\ln a') + ' appears, which many students forget.' },
+    { n: 'Natural exponential', f: 'e^{x}', d: 'e^{x}', ej: 'f\'(0)=1', pr: 'The only one that doesn’t change when differentiated, because ' + '\\ln e=1' + '.' },
+    { n: 'Logarithm, base a', f: '\\log_{a}x', d: '\\dfrac{1}{x\\ln a}', ej: 'f(x)=\\log_{8}x\\ \\Rightarrow\\ f\'(x)=\\dfrac{1}{x\\ln 8}', pr: 'The ' + T('\\ln a') + ' is in the denominator, not multiplying.' },
+    { n: 'Natural logarithm', f: '\\ln x', d: '\\dfrac{1}{x}', ej: 'f\'(1)=1', pr: 'Case ' + T('a=e') + '. The simplest derivative of all logarithms.' },
+    { n: 'Sine', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Differentiating shifts the graph by a quarter of a period.' },
+    { n: 'Cosine', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Here the minus sign appears. It is the most common mistake with trigonometric functions.' },
     { n: 'Tangent', f: '\\tan x', d: '\\dfrac{1}{\\cos^{2}x}=1+\\tan^{2}x', ej: 'f\'(0)=1', pr: 'The two ways are equivalent; use the one that suits you.' },
     { n: 'Arc sine', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Only defined for ' + T('-1<x<1') + '.' },
-    { n: 'Cosine Arch', f: '\\arccos x', d: '-\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=-1', pr: 'The opposite of the previous one.' },
-    { n: 'Tangent arc', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Defined in Everything ' + '\\mathbb{R}' + ', and always positive.' }
+    { n: 'Arc cosine', f: '\\arccos x', d: '-\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=-1', pr: 'The opposite of the previous one.' },
+    { n: 'Arc tangent', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Defined on all of ' + '\\mathbb{R}' + ', and always positive.' }
   ];
 
   /* ---------- Applet · Tabla de derivadas elementales ---------- */
@@ -325,14 +325,14 @@
   reg('tabla', function (node) {
     var opciones = TABLA.map(function (r, i) { return [String(i), r.n]; });
     var out = shell(node, 'Applet · Table of elementary derivatives', [
-      'The complete table, always visible. Choose a family in the drop-down and below appears its explanation and its numerical check.',
-      'There is no shortcut: these fifteen rules must be known to them. But there is order, ' +
-      'because the root and the reciprocal are particular cases of potential.',
+      'The complete table, always visible. Choose a family in the drop-down and its explanation and numerical check appear below.',
+      'There is no shortcut: you have to know these fifteen rules. But there is order, ' +
+      'because the root and the reciprocal are particular cases of the power rule.',
       'The chosen row is highlighted. Change the checkpoint to see ' +
-      'where each rule is broken by domain.',
-      'Start with the ' + key('Potential') + 'It is the one that is most used and from which two others come.'
+      'where each rule fails because of the domain.',
+      'Start with the ' + key('Power') + ': it is the most used one, and two others come from it.'
     ],
-      row(sel('k', 'familia', opciones, '2') + mini('x', 'check in x =', 2, 0.5))
+      row(sel('k', 'family', opciones, '2') + mini('x', 'check at x =', 2, 0.5))
     );
 
     live(node, out, function () {
@@ -359,16 +359,16 @@
           var exa = ev(DA, x), apr = (ev(A, x + 1e-6) - ev(A, x - 1e-6)) / 2e-6;
           if (!isFinite(exa) || !isFinite(apr)) {
             h += warnStep('En ' + T('x=' + qt(x)) + ' this function or its derivative is not defined. ' +
-              'Change the checkpoint: Not all families support any value.');
+              'Change the checkpoint: not every family accepts every value.');
           } else {
-            h += step('Check with <code>' + src + '</code> en ' + T('x=' + qt(x)) + ': ' +
-              'the Rule of ' + key(T(nt(exa, 6))) + ' and numerical calculation ' + T(nt(apr, 6)) + '. ' +
+            h += step('Check with <code>' + src + '</code> at ' + T('x=' + qt(x)) + ': ' +
+              'the rule gives ' + key(T(nt(exa, 6))) + ' and the numerical calculation ' + T(nt(apr, 6)) + '. ' +
               (Math.abs(exa - apr) < 1e-4 * (1 + Math.abs(exa)) ? ok('They match.') : bad('They don\'t match.')));
             h += plot({
               h: 240, xmin: x - 3, xmax: x + 3,
               curves: [{ f: fnOf(A), color: '#2563eb' }, { f: fnOf(DA), color: '#059669' }],
               pts: [{ x: x, y: ev(A, x), color: '#dc2626' }],
-              caption: 'Blue the function, green its derivative, red dot the checked value.'
+              caption: 'The function in blue, its derivative in green, the checked value as a red dot.'
             });
           }
         } catch (e) {
@@ -394,7 +394,7 @@
       'The test trick is always the same: ' + key('rewrite Function as Power') +
       ' before deriving. Neither roots nor fractions need a rule of their own.'
     ],
-      row(mini('n', 'exponente n', 2, 0.5) + mini('x', 'evaluate in x =', 3, 0.5))
+      row(mini('n', 'exponente n', 2, 0.5) + mini('x', 'evaluate at x =', 3, 0.5))
     );
 
     live(node, out, function () {
@@ -455,7 +455,7 @@
       'Look where he\'s going ' + T('\\ln a') + ': ' + key('multiplicando') + ' in the exponential, ' +
       key('dividiendo') + ' in the logarithm.'
     ],
-      row(mini('a', 'base a', 5, 0.5) + mini('x', 'evaluate in x =', 2, 0.5))
+      row(mini('a', 'base a', 5, 0.5) + mini('x', 'evaluate at x =', 2, 0.5))
     );
 
     live(node, out, function () {
@@ -490,7 +490,7 @@
           c: [T(nt(b, 4)), T(nt(b, 4) + '^{x}\\ln ' + nt(b, 4)), T('\\dfrac{1}{x\\ln ' + nt(b, 4) + '}'),
             T(nt(Math.log(b), 5))] };
       });
-      h += tbl(['Base', 'Derived from ' + T('a^{x}'), 'Derived from ' + T('\\log_{a}x'), T('\\ln a')], filas);
+      h += tbl(['Base', 'Derivative at ' + T('a^{x}'), 'Derivative at ' + T('\\log_{a}x'), T('\\ln a')], filas);
 
       h += step(note('Very useful previous trick: before deriving a logarithm, apply its properties. ') +
         T('\\ln x^{2}=2\\ln x') + note(', and deriving that is much easier: it comes out ') +
@@ -528,7 +528,7 @@
       var s = Math.sin(x), c = Math.cos(x), t = Math.tan(x);
 
       var h = step('Point: ' + T('x=' + nt(x, 4)) + ' radians, which are ' + num(x * 180 / Math.PI, 2) + ' grados.');
-      h += tbl(['Function', 'Its value', 'Its Derivative', 'The value of the derivative'], [
+      h += tbl(['Function', 'Its value', 'Its derivative', 'The value of the derivative'], [
         [T('\\sin x'), T(nt(s, 5)), T('\\cos x'), key(T(nt(c, 5)))],
         [T('\\cos x'), T(nt(c, 5)), T('-\\sin x'), key(T(nt(-s, 5)))],
         [T('\\tan x'), Math.abs(c) < 1e-6 ? bad('does not exist') : T(nt(t, 5)),
@@ -570,19 +570,19 @@
 
   reg('entrenador', function (node) {
     var estado = { i: 0 };
-    var out = shell(node, 'Applet · Derivatives Trainer', [
-      'Here you drift. The applet proposes a function, you write its derivative and check if it is correct.',
-      'The check is ' + key('numerical') + ': evaluate your answer and the true one in several points. ' +
-      'Thus he accepts any equivalent form, not just the one I would write.',
-      'Example: If the function is <code>x^2-5x+2</code>, type <code>2x-5</code> and tap Check.',
-      'Equivalent forms are valid. For <code>sqrt(x)</code> accept <code>1/(2sqrt(x))</code> ' +
-      'and also <code>0.5x^(-0.5</code>.',
-      'Press ' + key('Another function') + ' to change the exercise. Do not look at the solution before trying.'
+    var out = shell(node, 'Applet · Derivative trainer', [
+      'Here you do the differentiating. The applet gives you a function, you write its derivative and it checks whether it is correct.',
+      'The check is ' + key('numerical') + ': it evaluates your answer and the correct one at several points. ' +
+      'So it accepts any equivalent form, not only the one I would write.',
+      'Example: If the function is <code>x^2-5x+2</code>, type <code>2x-5</code> and press Check.',
+      'Equivalent forms are valid. For <code>sqrt(x)</code> both <code>1/(2sqrt(x))</code> ' +
+      'and <code>0.5x^(-0.5)</code> are accepted.',
+      'Press ' + key('Another function') + ' to change the exercise. Do not look at the solution before trying it yourself.'
     ],
       rowText('r', 'your derivative:', '') +
       row('<button class="ap-btn" data-role="comp">Check</button>' +
         '<button class="ap-btn ap-alt" data-role="nueva">Another function</button>' +
-        '<button class="ap-btn ap-alt" data-role="ver">See the solution</button>')
+        '<button class="ap-btn ap-alt" data-role="ver">Show the solution</button>')
     );
 
     var btnNueva = node.querySelector('[data-role="nueva"]');
@@ -603,12 +603,12 @@
     live(node, out, function () {
       var src = BANCO[estado.i];
       var A = simpN(parse(src)), DA = simpN(D(A));
-      var h = step(key('Derives this function: ') + TD('f(x)=' + tex(A)));
+      var h = step(key('Differentiate this function: ') + TD('f(x)=' + tex(A)));
       h += step(note('Written in keyboard syntax: ') + '<code>' + src + '</code>');
 
       var resp = readS(node, 'r', '').replace(/\s/g, '');
       if (!resp) {
-        h += step('Type your answer in the field and tap ' + key('Check') + '.');
+        h += step('Type your answer in the field and press ' + key('Check') + '.');
       } else {
         var AA;
         try { AA = simpN(parse(resp)); } catch (e) {
@@ -619,20 +619,20 @@
         var puntos = [0.7, 1.3, 2.1, 3.4, -0.6, -1.8, 4.2];
         var r = comparaEn(AA, fnOf(DA), puntos);
         if (r.filas.length === 0) {
-          h += warnStep('I couldn’t compare at any point: check the domain of your expression.');
+          h += warnStep('I could not compare at any point: check the domain of your expression.');
         } else if (r.bien) {
-          h += step(ok('Right! ') + 'Your derivative matches the true one at all tested points.');
+          h += step(ok('Right! ') + 'Your derivative matches the correct one at all tested points.');
         } else {
           h += warnStep(bad('Not yet. ') + 'It differs in ' + r.fallos + ' of the ' + r.filas.length +
-            ' proven points. Look at the table to locate the error, and check if you have forgotten ' +
+            ' tested points. Look at the table to locate the error, and check if you have forgotten ' +
             'a sign, a coefficient or the ' + T('\\ln a') + ' of an exponential.');
         }
-        h += tbl(['Period', 'Your Derivative', 'The real one', 'Coincide?'], r.filas);
+        h += tbl(['Point', 'Your derivative', 'Correct one', 'Match?'], r.filas);
       }
 
       if (estado.ver) {
         h += step(key('Solution: ') + TD("f'(x)=" + tex(DA)));
-        h += step(note('Any equivalent form is equally valid. What matters is value, not writing.'));
+        h += step(note('Any equivalent form is equally valid. What matters is the value, not how it is written.'));
       }
       return h;
     });
@@ -657,7 +657,7 @@
     ].concat(SINTAXIS),
       rowText('f', 'primer factor f(x) =', 'x') +
       rowText('g', 'segundo factor g(x) =', 'cos(x)') +
-      row(mini('a', 'evaluate in x =', 1, 0.25))
+      row(mini('a', 'evaluate at x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -710,7 +710,7 @@
     ].concat(SINTAXIS),
       rowText('f', 'numerador f(x) =', 'exp(x)') +
       rowText('g', 'denominador g(x) =', 'x^2+1') +
-      row(mini('a', 'evaluate in x =', 1, 0.25))
+      row(mini('a', 'evaluate at x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -763,27 +763,27 @@
   /* ---------- Applet · El error de derivar factor a factor ---------- */
 
   reg('errorcomun', function (node) {
-    var out = shell(node, 'Applet · Why factor to factor is not derived', [
-      'The sum is derived piece by piece. The product and the ratio ' + key('no') +
-      '. This applet proves it with numbers, which is the only way to get it recorded.',
-      'It starts with <code>x^2</code> and <code>x^3</code>: the product is ' + T('x^{5}') +
+    var out = shell(node, 'Applet · Why you cannot differentiate factor by factor', [
+      'A sum can be differentiated term by term. A product and a quotient ' + key('cannot') +
+      '. This applet proves it with numbers, which is the only way to make it stick.',
+      'Start with <code>x^2</code> and <code>x^3</code>: the product is ' + T('x^{5}') +
       ', whose derivative is ' + T('5x^{4}') + '. But ' + T("f'\\cdot g'=2x\\cdot 3x^{2}=6x^{3}") +
-      'which is nothing like it.',
-      'Test <code>x</code> and <code>x</code>: the product is ' + T('x^{2}') + ' and its derivative ' + T('2x') +
-      'while ' + T("f'\\cdot g'=1") + '. With ' + T('x=5') + ' that\'s it ' + T('10') + ' in front of ' + T('1') + '.',
-      'Also test the ratio and compare with ' + T("\\dfrac{f'}{g'}") + '.',
+      ', which is nothing like it.',
+      'Try <code>x</code> and <code>x</code>: the product is ' + T('x^{2}') + ' and its derivative ' + T('2x') +
+      ', while ' + T("f'\\cdot g'=1") + '. With ' + T('x=5') + ' that is ' + T('10') + ' versus ' + T('1') + '.',
+      'Try the quotient too and compare with ' + T("\\dfrac{f'}{g'}") + '.',
       'Change the evaluation point: there is no point where the two columns match, ' +
       'except isolated coincidences with no general value.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2') +
       rowText('g', 'g(x) =', 'x^3') +
-      row(mini('a', 'evaluate in x =', 2, 0.5))
+      row(mini('a', 'evaluate at x =', 2, 0.5))
     );
 
     live(node, out, function () {
       var A = readF(node, 'f', 'x^2'), B = readF(node, 'g', 'x^3');
       var a = readN(node, 'a', 2);
-      if (!A.dast || !B.dast) return errBox('some functions cannot be derived by rules.');
+      if (!A.dast || !B.dast) return errBox('one of the functions cannot be differentiated with the rules.');
 
       var P = simpN(mul(A.ast, B.ast)), DP = simpN(D(P));
       var Q = simpN(dv(A.ast, B.ast)), DQ = simpN(D(Q));
@@ -793,33 +793,33 @@
       var bienS = simpN(add(A.dast, B.dast));
 
       var h = step('Functions: ' + TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx) +
-        'with ' + T("f'(x)=" + A.dtx) + ' and ' + T("g'(x)=" + B.dtx) + '.');
+        ' with ' + T("f'(x)=" + A.dtx) + ' and ' + T("g'(x)=" + B.dtx) + '.');
 
-      h += tbl(['Operation', 'Correct Derivative', 'What many write', 'En ' + T('x=' + qt(a))], [
-        ['Suma ' + T('f+g'), T(tex(DS)), T(tex(bienS)), ok('match: ' + num(ev(DS, a), 4))],
-        ['Output ' + T('f\\cdot g'), T(tex(DP)), T(tex(malP)),
-          bad(num(ev(DP, a), 4) + ' in front of ' + num(ev(malP, a), 4))],
+      h += tbl(['Operation', 'Correct derivative', 'What many write', 'At ' + T('x=' + qt(a))], [
+        ['Sum ' + T('f+g'), T(tex(DS)), T(tex(bienS)), ok('match: ' + num(ev(DS, a), 4))],
+        ['Product ' + T('f\\cdot g'), T(tex(DP)), T(tex(malP)),
+          bad(num(ev(DP, a), 4) + ' versus ' + num(ev(malP, a), 4))],
         ['Quotient ' + T('f/g'), T(tex(DQ)), T(tex(malQ)),
-          bad(num(ev(DQ, a), 4) + ' in front of ' + num(ev(malQ, a), 4))]
+          bad(num(ev(DQ, a), 4) + ' versus ' + num(ev(malQ, a), 4))]
       ]);
 
-      h += step(ok('The sum yes. ') + 'The derivative of a sum is the sum of the derivatives, and that proves ' +
-        'directly with the definition because the limit of a sum is the sum of the limits.');
-      h += warnStep(bad('The product does not. ') + 'You have to use ' + T("f'g+fg'") +
-        '. The quotient requires ' + T("\\dfrac{f'g-fg'}{g^{2}}") + '. There\'s no shortcut.');
+      h += step(ok('The sum, yes. ') + 'The derivative of a sum is the sum of the derivatives, and this follows ' +
+        'directly from the definition, because the limit of a sum is the sum of the limits.');
+      h += warnStep(bad('The product, no. ') + 'You have to use ' + T("f'g+fg'") +
+        '. The quotient needs ' + T("\\dfrac{f'g-fg'}{g^{2}}") + '. There\'s no shortcut.');
 
       h += step(key('A way to remember why. ') +
         'Think of the area of a rectangle of sides ' + T('f') + ' and ' + T('g') +
         '. If both sides grow, the area grows by ' + key('two stripes') +
         ': one of height ' + T('g') + ' and another of width ' + T('f') +
-        '. Hence the two summands of the product rule.');
+        '. Hence the two terms of the product rule.');
 
       var sp = Math.max(1.5, Math.abs(a));
       h += plot({
         xmin: a - sp, xmax: a + sp,
         curves: [{ f: fnOf(DP), color: '#059669' }, { f: fnOf(malP), color: '#dc2626', dash: '5 4' }],
         pts: [{ x: a, y: ev(DP, a), color: '#059669' }, { x: a, y: ev(malP, a), color: '#dc2626' }],
-        caption: 'Green the correct derivative of the product, red discontinuous error ' + T("f'\\cdot g'") +
+        caption: 'In green, the correct derivative of the product; in dashed red, the mistake ' + T("f'\\cdot g'") +
           '. They are different curves.'
       });
       return h;
@@ -847,7 +847,7 @@
     ].concat(SINTAXIS),
       rowText('g', 'external g(u), written with x:', 'cos(x)') +
       rowText('f', 'interna f(x) =', 'x^4') +
-      row(mini('a', 'evaluate in x =', 1, 0.25))
+      row(mini('a', 'evaluate at x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -873,7 +873,7 @@
       h += step(key('Outcome: ') + TD(tex(CADENA)));
 
       var v1 = ev(CADENA, a), v2 = ev(DCOMP, a);
-      h += tbl(['Method of calculation', 'Expression', 'Value in ' + T('x=' + qt(a))], [
+      h += tbl(['Method of calculation', 'Expression', 'Value at ' + T('x=' + qt(a))], [
         ['Chain Ruler', T(tex(CADENA)), key(T(nt(v1, 6)))],
         ['Deriving the composition directly', T(tex(DCOMP)), key(T(nt(v2, 6)))],
         ['Coincid?', '', isFinite(v1) && isFinite(v2) && Math.abs(v1 - v2) < 1e-6 * (1 + Math.abs(v2)) ? ok('yes') : bad('no')]
@@ -926,7 +926,7 @@
       ', and <code>cos(ln(x))</code> is a ' + key('composition') + '. They are not derived the same.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'ln(sin(x)^2)') +
-      row(mini('a', 'evaluate in x =', 1, 0.25))
+      row(mini('a', 'evaluate at x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -983,7 +983,7 @@
     ].concat(SINTAXIS),
       rowText('u', 'base u(x) =', '2x') +
       rowText('v', 'exponente v(x) =', 'x+5') +
-      row(mini('a', 'evaluate in x =', 1, 0.25))
+      row(mini('a', 'evaluate at x =', 1, 0.25))
     );
 
     live(node, out, function () {
@@ -1010,7 +1010,7 @@
 
       var v1 = ev(DY, a), v2 = ev(corchete, a) * ev(Y, a);
       var apr = (ev(Y, a + 1e-6) - ev(Y, a - 1e-6)) / 2e-6;
-      h += tbl(['Via', 'Value in ' + T('x=' + qt(a))], [
+      h += tbl(['Via', 'Value at ' + T('x=' + qt(a))], [
         ['Logarithmic derivation', key(T(nt(v2, 6)))],
         ['Direct Symbolic Derivative', key(T(nt(v1, 6)))],
         ['Numerical calculation', T(nt(apr, 6))],
@@ -1037,23 +1037,23 @@
   reg('productovscadena', function (node) {
     var out = shell(node, 'Applet · Product or composition: not the same', [
       'With the same two functions, very different things can be formed. This applet puts them side by side.',
-      'It starts with <code>cos(x)</code> and <code>ln(x)</code>. The product is ' + T('\\cos x\\cdot\\ln x') +
-      'The composition is ' + T('\\cos\\left(\\ln x\\right)') + '. Neither the functions nor the derivatives are alike.',
-      'Test <code>x^2</code> and <code>sin(x)</code>: product ' + T('x^{2}\\sin x') +
-      'composition ' + T('\\sin^{2}x') + ' in an order y ' + T('\\sin x^{2}') + ' in the other. Three different things.',
-      'Look at the row of numerical values: it is the most difficult test to discuss.',
-      'Confusion between product and composition is by far the most expensive mistake on this subject ' +
+      'Start with <code>cos(x)</code> and <code>ln(x)</code>. The product is ' + T('\\cos x\\cdot\\ln x') +
+      '; the composition is ' + T('\\cos\\left(\\ln x\\right)') + '. Neither the functions nor the derivatives are alike.',
+      'Try <code>x^2</code> and <code>sin(x)</code>: product ' + T('x^{2}\\sin x') +
+      ', composition ' + T('\\sin^{2}x') + ' in one order and ' + T('\\sin x^{2}') + ' in the other. Three different things.',
+      'Look at the row of numerical values: it is the hardest evidence to argue with.',
+      'Confusion between product and composition is by far the most expensive mistake in this topic ' +
       'because it leads to applying the wrong rule from the first step.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'cos(x)') +
       rowText('g', 'g(x) =', 'ln(x)') +
-      row(mini('a', 'evaluate in x =', 2, 0.25))
+      row(mini('a', 'evaluate at x =', 2, 0.25))
     );
 
     live(node, out, function () {
       var A = readF(node, 'f', 'cos(x)'), B = readF(node, 'g', 'ln(x)');
       var a = readN(node, 'a', 2);
-      if (!A.dast || !B.dast) return errBox('some functions cannot be derived by rules.');
+      if (!A.dast || !B.dast) return errBox('one of the functions cannot be differentiated with the rules.');
 
       var P = simpN(mul(A.ast, B.ast));
       var C1 = simpN(subst(A.ast, B.ast));
@@ -1068,9 +1068,9 @@
       }
 
       var h = step('Starting functions: ' + TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx));
-      h += tbl(['What we build', 'Expression', 'Its Derivative',
-        'Value in ' + T('x=' + qt(a)), 'Derived from ' + T('x=' + qt(a))], [
-        fila('Output ' + T('f\\cdot g'), P, DP),
+      h += tbl(['What we build', 'Expression', 'Its derivative',
+        'Value at ' + T('x=' + qt(a)), 'Derivative at ' + T('x=' + qt(a))], [
+        fila('Product ' + T('f\\cdot g'), P, DP),
         fila('Composition ' + T('f\\circ g'), C1, DC1),
         fila('Composition ' + T('g\\circ f'), C2, DC2)
       ]);
@@ -1078,16 +1078,16 @@
       h += step(key('The rule that applies in each case. ') +
         'Product: ' + T("f'g+fg'") + '. Composition: ' + T("g'(f(x))\\cdot f'(x)") +
         '. Choosing the wrong rule in the first step ruins the entire exercise.');
-      h += warnStep('It also notes that ' + T('f\\circ g') + ' and ' + T('g\\circ f') +
-        ' they are different from each other. ' + key('The composition is not commutative') +
-        'Unlike the product.');
+      h += warnStep('Notice too that ' + T('f\\circ g') + ' and ' + T('g\\circ f') +
+        ' are different from each other. ' + key('Composition is not commutative') +
+        ', unlike the product.');
 
       var sp = 2;
       h += plot({
         xmin: Math.max(0.05, a - sp), xmax: a + sp,
         curves: [{ f: fnOf(P), color: '#2563eb' }, { f: fnOf(C1), color: '#059669' },
         { f: fnOf(C2), color: '#b45309', dash: '5 4' }],
-        caption: 'Blue the product, green ' + T('f\\circ g') + ', discontinuous orange ' + T('g\\circ f') + '.'
+        caption: 'Blue the product, green ' + T('f\\circ g') + ', dashed orange ' + T('g\\circ f') + '.'
       });
       return h;
     });

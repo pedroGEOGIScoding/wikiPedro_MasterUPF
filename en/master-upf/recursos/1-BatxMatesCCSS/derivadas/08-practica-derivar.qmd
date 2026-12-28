@@ -1,0 +1,355 @@
+---
+title: "Topic 7.8 Differentiation practice"
+subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate — Derivative of a function (Part 8 of 8)"
+filename: 08-practica-derivar
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Practice page for the topic on derivatives. The full table of rules, a strategy for deciding which one to apply in each case, a self-correcting trainer and a set of mixed exercises that do not tell you which rule to use."
+categories: [derivatives, practice, trainer, table of derivatives, differentiation rules, revision, 1 Batx, mathematics CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## What this page is for
+
+The seven previous sections taught you the rules one at a time. In each of them you knew beforehand which rule to use, because it was the one in the title.
+
+An exam is not like that. You are given a function and **you** have to decide which rule to apply, or how many, and in what order. That decision is a different skill from calculation, and you only acquire it by practising with mixed exercises.
+
+::: {.callout-note}
+## The mistake that reveals a lack of practice
+
+A student who has studied the theory well but has not done mixed practice usually fails like this: they see $\sqrt{x^2+1}$ and apply the square root formula, forgetting the chain rule, or they see $x^2\sqrt{x}$ and set up the product rule when adding the exponents was enough.
+
+It is not a failure of knowledge: it is a failure of **recognition**. And you fix it by doing plenty of varied exercises.
+:::
+
+## The complete table
+
+Everything you need to differentiate any function in the course fits in this table. Look it up until you know it, and then look it up anyway to check.
+
+### Derivatives of elementary functions
+
+| Function | Derivative |
+|---|---|
+| $k$, constant | $0$ |
+| $x$ | $1$ |
+| $x^n$ | $n\,x^{n-1}$ |
+| $\sqrt{x}$ | $\dfrac{1}{2\sqrt{x}}$ |
+| $e^x$ | $e^x$ |
+| $a^x$ | $a^x \ln a$ |
+| $\ln x$ | $\dfrac{1}{x}$ |
+| $\log_a x$ | $\dfrac{1}{x \ln a}$ |
+| $\sin x$ | $\cos x$ |
+| $\cos x$ | $-\sin x$ |
+
+### Rules for operations
+
+| Situation | Derivative |
+|---|---|
+| $f+g$ | $f'+g'$ |
+| $k \cdot f$ | $k \cdot f'$ |
+| $f \cdot g$ | $f'g+fg'$ |
+| $\dfrac{f}{g}$ | $\dfrac{f'g-fg'}{g^2}$ |
+| $f(u(x))$ | $f'(u)\cdot u'$ |
+
+### The most frequent composite functions
+
+These come from combining the chain rule with the elementary derivatives, and they appear so often that it is worth memorising them already combined:
+
+| Function | Derivative |
+|---|---|
+| $u^n$ | $n\,u^{n-1}\,u'$ |
+| $\sqrt{u}$ | $\dfrac{u'}{2\sqrt{u}}$ |
+| $e^u$ | $e^u \cdot u'$ |
+| $\ln u$ | $\dfrac{u'}{u}$ |
+| $\sin u$ | $\cos u \cdot u'$ |
+| $\cos u$ | $-\sin u \cdot u'$ |
+
+::: {.callout-tip}
+## The common pattern in the right-hand column
+
+Notice that **all** the composite derivatives end up multiplied by $u'$. Without exception.
+
+That factor is the fingerprint of the chain rule, and if it does not appear when you differentiate a composite function, you have forgotten it. It is the quickest check you can make on your own result.
+:::
+
+### Applet · Table of derivatives {.unnumbered}
+
+<div data-applet-der="tabla"></div>
+
+## The decision strategy
+
+Before writing anything, look at the function and ask yourself these questions **in this order**. The first one you answer with a yes tells you what to do.
+
+**1. Can it be simplified?**
+
+If the answer is yes, simplify first. It is the step that saves the most work and the one most people skip.
+
+- $x^2\sqrt{x} = x^{5/2}$, which is already a power. No need for the product rule.
+- $\dfrac{x^2-4}{x-2} = x+2$ for $x \neq 2$. No need for the quotient rule.
+- $\dfrac{3x^2+x}{5} = \dfrac{1}{5}(3x^2+x)$. It is a constant times a function.
+- $\dfrac{1}{(2x+1)^2} = (2x+1)^{-2}$. It is a power, not a quotient.
+
+**2. Is it a sum or difference of several terms?**
+
+Then differentiate each term separately and keep it simple. It is the most convenient rule and you should use it whenever you can.
+
+**3. Is something enclosed in brackets, a root or a logarithm?**
+
+Then there is composition and you need the **chain rule**. Identify the inner function before writing anything.
+
+**4. Are there two blocks containing $x$ multiplying each other?**
+
+Then it is a **product**. And if one of the factors is composite, you will also have to apply the chain rule inside.
+
+**5. Is there an $x$ in the denominator that cannot be rewritten as a negative power?**
+
+Then it is a **quotient**.
+
+::: {.callout-important}
+## The order of the questions is not arbitrary
+
+Simplifying comes first because it can remove the need for everything else.
+
+And the sum comes before the rest because it breaks the problem into smaller pieces: each term is tackled separately with its own strategy.
+
+If you start by asking "is it a product or a quotient?", you skip the two most profitable shortcuts.
+:::
+
+## Applying the strategy: an example
+
+Differentiate $f(x) = \dfrac{\sqrt{x}}{x} + (3x-1)^4$.
+
+**Question 2 first.** It is a sum of two terms, so I separate them and treat them independently.
+
+**First term.** Question 1: can it be simplified?
+
+$$
+\frac{\sqrt{x}}{x} = \frac{x^{1/2}}{x} = x^{-1/2}
+$$
+
+Yes, and so it is no longer a quotient. Its derivative is immediate:
+
+$$
+\left(x^{-1/2}\right)' = -\frac{1}{2}x^{-3/2}
+$$
+
+**Second term.** Question 1: it cannot be simplified in a useful way. Question 3: there is something inside brackets raised to a power, so we use the chain rule with $u=3x-1$ and $u'=3$:
+
+$$
+\left((3x-1)^4\right)' = 4(3x-1)^3 \cdot 3 = 12(3x-1)^3
+$$
+
+**Result:**
+
+$$
+f'(x) = -\frac{1}{2}x^{-3/2} + 12(3x-1)^3
+$$
+
+::: {.callout-warning}
+## What would have happened without the strategy
+
+If you had applied the quotient rule directly to the first term, with $f=\sqrt{x}$ and $g=x$, you would have written:
+
+$$
+\frac{\frac{1}{2\sqrt{x}}\cdot x - \sqrt{x}\cdot 1}{x^2}
+$$
+
+It is correct, but now you have to simplify an expression with fractions inside fractions and radicals in the denominator. The result is the same, with five times more work and five times more chances of making a mistake.
+:::
+
+## The trainer
+
+This is where you really learn. The applet suggests functions, you write the derivative and it marks it.
+
+Use it like this to make it effective:
+
+1. Write the derivative **on paper** before typing anything.
+2. Make a mental note of which rule you used and why.
+3. Type it in and check.
+4. If it is wrong, do not move on until you understand **where** the mistake was.
+
+::: {.callout-note}
+## Why paper first
+
+Typing directly invites you to try and correct until the applet approves. That creates the illusion of having learnt without having learnt anything, because in the exam nobody marks your answer on the spot.
+
+Writing it first forces you to commit to an answer, which is what you will have to do on the day of the test.
+:::
+
+### Applet · Derivative trainer {.unnumbered}
+
+<div data-applet-der="entrenador"></div>
+
+## Telling a product from a composition
+
+This is the confusion that loses the most marks in this topic, and it deserves specific practice. The question that settles it is simple:
+
+Is there a **multiplication** between two blocks containing $x$, or is one block **enclosed** inside another operation?
+
+| Expression | What it is | Rule |
+|---|---|---|
+| $(x^2+1)(x^3-2)$ | Two factors | Product |
+| $(x^2+1)^3$ | One inside another | Chain |
+| $x^2 \cdot \sqrt{x+1}$ | Product, with a chain inside | Both |
+| $\sqrt{x^2 \cdot (x+1)}$ | Chain, with a product inside | Both, in a different order |
+
+### Applet · Product or chain {.unnumbered}
+
+<div data-applet-der="productovscadena"></div>
+
+## The most frequent mistakes
+
+Go over this list before any exam. These are, in order of frequency, the errors that show up when marking:
+
+1. **Forgetting the factor $u'$** in the chain rule.
+2. **Multiplying the derivatives** in a product, instead of applying $f'g+fg'$.
+3. **Adding instead of subtracting** in the numerator of the quotient.
+4. **Reversing the order** of that subtraction, which gives the result with the wrong sign.
+5. **Differentiating the denominator** when squaring it in the quotient rule.
+6. **Applying the quotient rule** when the denominator is just a number.
+7. **Not simplifying** before differentiating, and drowning in the algebra afterwards.
+8. **Differentiating the inner function** inside the first factor of the chain rule, writing $5(3)^4 \cdot 3$ where it should be $5(3x+1)^4\cdot 3$.
+
+### Applet · Common differentiation mistakes {.unnumbered}
+
+<div data-applet-der="errorcomun"></div>
+
+## Mixed exercises
+
+I am not telling you which rule each one needs. That is precisely the part you have to practise.
+
+**1.** $f(x) = 3x^4 - 2x^2 + 7$
+
+**2.** $f(x) = (2x-5)^6$
+
+**3.** $f(x) = x^3 \cdot e^x$
+
+**4.** $f(x) = \dfrac{x^2}{x+1}$
+
+**5.** $f(x) = \sqrt{4x-3}$
+
+**6.** $f(x) = \dfrac{x^3 \sqrt{x}}{x^2}$
+
+**7.** $f(x) = \ln(x^2+1)$
+
+**8.** $f(x) = (x^2-1)(x^2+1)$
+
+**9.** $f(x) = \dfrac{5}{x^3}$
+
+**10.** $f(x) = x \cdot (x-2)^3$
+
+::: {.callout-note collapse="true"}
+## Solutions, with the rule used in each case
+
+**1. Sum and powers.** Each term separately:
+
+$$
+f'(x) = 12x^3 - 4x
+$$
+
+The constant 7 disappears, because a constant does not change.
+
+**2. Chain rule.** Inner function $u=2x-5$ with $u'=2$:
+
+$$
+f'(x) = 6(2x-5)^5 \cdot 2 = 12(2x-5)^5
+$$
+
+**3. Product.** With $f=x^3$ and $g=e^x$, remembering that $e^x$ is its own derivative:
+
+$$
+f'(x) = 3x^2 e^x + x^3 e^x = x^2 e^x(3+x)
+$$
+
+Taking out the common factor leaves a cleaner answer and is what is expected.
+
+**4. Quotient.**
+
+$$
+f'(x) = \frac{2x(x+1) - x^2 \cdot 1}{(x+1)^2} = \frac{x^2+2x}{(x+1)^2} = \frac{x(x+2)}{(x+1)^2}
+$$
+
+**5. Chain rule with a root.** Inner function $u=4x-3$ with $u'=4$:
+
+$$
+f'(x) = \frac{4}{2\sqrt{4x-3}} = \frac{2}{\sqrt{4x-3}}
+$$
+
+**6. Simplify first.** This was the trap in the list:
+
+$$
+\frac{x^3\sqrt{x}}{x^2} = \frac{x^{7/2}}{x^2} = x^{3/2}
+$$
+
+And now it is simply a power:
+
+$$
+f'(x) = \frac{3}{2}x^{1/2} = \frac{3\sqrt{x}}{2}
+$$
+
+Applying the quotient and product rules here is correct but absurdly long.
+
+**7. Chain rule with a logarithm.** Inner function $u=x^2+1$ with $u'=2x$:
+
+$$
+f'(x) = \frac{2x}{x^2+1}
+$$
+
+**8. Simplify first.** It is a difference of squares:
+
+$$
+f(x) = x^4-1 \ \Longrightarrow \ f'(x) = 4x^3
+$$
+
+The product rule gives the same, $2x(x^2+1)+(x^2-1)2x = 4x^3$, but with twice as many steps.
+
+**9. Negative power.** We rewrite:
+
+$$
+f(x) = 5x^{-3} \ \Longrightarrow \ f'(x) = -15x^{-4} = \frac{-15}{x^4}
+$$
+
+The quotient rule was never needed.
+
+**10. Product, with the chain rule in the second factor.**
+
+$$
+f'(x) = 1\cdot(x-2)^3 + x \cdot 3(x-2)^2 = (x-2)^2\bigl[(x-2)+3x\bigr] = (x-2)^2(4x-2)
+$$
+
+And you can still take out the 2: $2(x-2)^2(2x-1)$.
+:::
+
+::: {.callout-tip}
+## What the list of solutions reveals
+
+Four of the ten exercises are solved **better without the rule they seemed to ask for**: 6, 8 and 9 can be simplified first, and 4 has no shortcut but it is worth leaving the denominator factorised.
+
+That proportion is no accident: it is roughly what you will find in an exam. Looking before calculating is not a matter of style, it is a time-saving technique with a direct effect on your mark.
+:::
+
+## Self-assessment
+
+Before you consider the topic learnt, check that you can do these five things without looking anything up:
+
+- Write the five rules for operations from memory.
+- Differentiate $(3x+1)^5$ without forgetting the factor 3.
+- Recognise in less than five seconds whether $x^2\sqrt{x+1}$ is a product, a chain or both.
+- Explain why $(f\cdot g)' \neq f' \cdot g'$ with a counterexample.
+- Simplify $\dfrac{x^2-9}{x-3}$ before differentiating, and say for which value of $x$ that simplification does not hold.
+
+If any of them resists you, go back to the corresponding section before continuing with topic 8.

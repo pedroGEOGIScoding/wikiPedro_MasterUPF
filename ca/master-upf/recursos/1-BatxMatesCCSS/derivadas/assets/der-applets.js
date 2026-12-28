@@ -744,10 +744,10 @@
     'Escriu la funció amb la variable ' + T('x') + '. El producte es pot ometre: ' +
     '<code>2x</code> i <code>3(x+1)</code> s\'entenen bé.',
     'Potències amb <code>^</code>: <code>x^2</code>, <code>x^3-2x</code>. ' +
-    'Raisos amb <code>sqrt(x)</code>. quocients amb <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
+    'Arrels amb <code>sqrt(x)</code>. Quocients amb <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
     'També admet <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
     '<code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>, i les constants <code>pi</code> i <code>e</code>.',
-    'Si barreges una lletra amb una funció, poseu l\'asterisc: <code>xsin(x)</code>, no <code>xsin(x)</code>.'
+    'Si barreges una lletra amb una funció, posa-hi l\'asterisc: <code>x*sin(x)</code>, no <code>xsin(x)</code>.'
   ];
 
   /* ---------- Applet · Tasa de variación media ---------- */

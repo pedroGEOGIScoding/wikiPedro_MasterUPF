@@ -742,10 +742,10 @@
 
   var SINTAXIS = [
     'Write the function with the variable ' + T('x') + '. The product can be omitted: ' +
-    '<code>2x</code> and <code>3(x+1)</code> they understand each other well.',
+    '<code>2x</code> and <code>3(x+1)</code> are both understood.',
     'Powers with <code>^</code>: <code>x^2</code>, <code>x^3-2x</code>. ' +
-    'Roots with <code>sqrt(x)</code>. Ratios with <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
-    'It also admits <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
+    'Roots with <code>sqrt(x)</code>. Quotients with <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
+    'It also accepts <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
     '<code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>, and the constants <code>pi</code> and <code>e</code>.',
     'If you mix a letter with a function, enter the asterisk: <code>x*sin(x)</code>, not <code>xsin(x)</code>.'
   ];

@@ -1,0 +1,355 @@
+---
+title: "Tema 7.8 Pràctica de derivació"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 8 de 8)"
+filename: 08-practica-derivar
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Pàgina de pràctica del tema de derivades. La taula completa de regles, una estratègia per decidir quina cal aplicar en cada cas, un entrenador amb correcció automàtica i una bateria d'exercicis barrejats sense avisar de quina regla toca."
+categories: [derivades, pràctica, entrenador, taula de derivades, regles de derivació, repàs, 1 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+<!-- <div data-applet-der="diagnostico"></div> -->
+
+## Per a què serveix aquesta pàgina
+
+Els set apartats anteriors t'han ensenyat les regles una per una. En cadascun sabies per endavant quina regla tocava, perquè era la del títol.
+
+En un examen no passa això. Et donen una funció i ets **tu** qui ha de decidir quina regla aplicar, o quantes, i en quin ordre. Aquesta decisió és una destresa diferent del càlcul, i només s'adquireix practicant amb exercicis barrejats.
+
+::: {.callout-note}
+## L'error que revela falta de pràctica
+
+Un alumne que ha estudiat bé la teoria però no ha fet pràctica barrejada sol fallar així: veu $\sqrt{x^2+1}$ i aplica la fórmula de l'arrel oblidant la cadena, o veu $x^2\sqrt{x}$ i munta la regla del producte quan n'hi havia prou de sumar exponents.
+
+No és un error de coneixement: és un error de **reconeixement**. I es corregeix fent molts exercicis variats.
+:::
+
+## La taula completa
+
+Tot el que necessites per derivar qualsevol funció del curs cap en aquesta taula. Consulta-la fins que te la sàpigues, i després consulta-la igualment per comprovar.
+
+### Derivades de les funcions elementals
+
+| Funció | Derivada |
+|---|---|
+| $k$, constant | $0$ |
+| $x$ | $1$ |
+| $x^n$ | $n\,x^{n-1}$ |
+| $\sqrt{x}$ | $\dfrac{1}{2\sqrt{x}}$ |
+| $e^x$ | $e^x$ |
+| $a^x$ | $a^x \ln a$ |
+| $\ln x$ | $\dfrac{1}{x}$ |
+| $\log_a x$ | $\dfrac{1}{x \ln a}$ |
+| $\sin x$ | $\cos x$ |
+| $\cos x$ | $-\sin x$ |
+
+### Regles d'operació
+
+| Situació | Derivada |
+|---|---|
+| $f+g$ | $f'+g'$ |
+| $k \cdot f$ | $k \cdot f'$ |
+| $f \cdot g$ | $f'g+fg'$ |
+| $\dfrac{f}{g}$ | $\dfrac{f'g-fg'}{g^2}$ |
+| $f(u(x))$ | $f'(u)\cdot u'$ |
+
+### Les compostes més freqüents
+
+Aquestes surten de combinar la regla de la cadena amb les elementals, i apareixen tant que convé tenir-les memoritzades ja combinades:
+
+| Funció | Derivada |
+|---|---|
+| $u^n$ | $n\,u^{n-1}\,u'$ |
+| $\sqrt{u}$ | $\dfrac{u'}{2\sqrt{u}}$ |
+| $e^u$ | $e^u \cdot u'$ |
+| $\ln u$ | $\dfrac{u'}{u}$ |
+| $\sin u$ | $\cos u \cdot u'$ |
+| $\cos u$ | $-\sin u \cdot u'$ |
+
+::: {.callout-tip}
+## El patró comú de la columna dreta
+
+Fixa't que **totes** les compostes acaben multiplicades per $u'$. Sense excepció.
+
+Aquest factor és l'empremta de la regla de la cadena, i si en derivar una funció composta no apareix, és que te l'has deixat. És la comprovació més ràpida que pots fer sobre el teu resultat.
+:::
+
+### Applet · Taula de derivades {.unnumbered}
+
+<div data-applet-der="tabla"></div>
+
+## L'estratègia de decisió
+
+Abans d'escriure res, mira la funció i fes-te aquestes preguntes **en aquest ordre**. La primera que tingui un sí per resposta et diu què cal fer.
+
+**1. Es pot simplificar?**
+
+Si la resposta és que sí, simplifica primer. És el pas que estalvia més feina i el que més gent se salta.
+
+- $x^2\sqrt{x} = x^{5/2}$, i ja és una potència. No cal la regla del producte.
+- $\dfrac{x^2-4}{x-2} = x+2$ per a $x \neq 2$. No cal la del quocient.
+- $\dfrac{3x^2+x}{5} = \dfrac{1}{5}(3x^2+x)$. És una constant per una funció.
+- $\dfrac{1}{(2x+1)^2} = (2x+1)^{-2}$. És una potència, no un quocient.
+
+**2. És una suma o una resta de diversos termes?**
+
+Aleshores deriva cada terme per separat i no t'hi compliquis. És la regla més còmoda i convé aprofitar-la sempre que es pugui.
+
+**3. Hi ha alguna cosa tancada dins d'un parèntesi, una arrel o un logaritme?**
+
+Aleshores hi ha composició i toca la regla de la **cadena**. Identifica la funció interior abans d'escriure res.
+
+**4. Hi ha dos blocs amb $x$ que es multipliquen?**
+
+Aleshores és un **producte**. I si, a més, un dels factors és compost, també hauràs d'aplicar la cadena a dins.
+
+**5. Hi ha $x$ al denominador i no es pot reescriure com a potència negativa?**
+
+Aleshores és un **quocient**.
+
+::: {.callout-important}
+## L'ordre de les preguntes no és arbitrari
+
+Simplificar va primer perquè pot eliminar la necessitat de tota la resta.
+
+I la suma va abans que les altres perquè descompon el problema en trossos més petits: cada terme s'ataca per separat amb la seva pròpia estratègia.
+
+Si comences preguntant-te «és un producte o un quocient?», et saltes les dues dreceres més rendibles.
+:::
+
+## Exemple d'aplicació de l'estratègia
+
+Deriva $f(x) = \dfrac{\sqrt{x}}{x} + (3x-1)^4$.
+
+**Primer, la pregunta 2.** És una suma de dos termes, així que els separo i els tracto de manera independent.
+
+**Primer terme.** Pregunta 1: es pot simplificar?
+
+$$
+\frac{\sqrt{x}}{x} = \frac{x^{1/2}}{x} = x^{-1/2}
+$$
+
+Sí, i amb això deixa de ser un quocient. La derivada és immediata:
+
+$$
+\left(x^{-1/2}\right)' = -\frac{1}{2}x^{-3/2}
+$$
+
+**Segon terme.** Pregunta 1: no se simplifica de manera útil. Pregunta 3: hi ha alguna cosa dins d'un parèntesi elevat a una potència, així que apliquem la cadena amb $u=3x-1$ i $u'=3$:
+
+$$
+\left((3x-1)^4\right)' = 4(3x-1)^3 \cdot 3 = 12(3x-1)^3
+$$
+
+**Resultat:**
+
+$$
+f'(x) = -\frac{1}{2}x^{-3/2} + 12(3x-1)^3
+$$
+
+::: {.callout-warning}
+## Què hauria passat sense l'estratègia
+
+Si al primer terme haguessis aplicat directament la regla del quocient, amb $f=\sqrt{x}$ i $g=x$, hauries escrit:
+
+$$
+\frac{\frac{1}{2\sqrt{x}}\cdot x - \sqrt{x}\cdot 1}{x^2}
+$$
+
+És correcte, però ara has de simplificar una expressió amb fraccions dins de fraccions i radicals al denominador. El resultat és el mateix, amb cinc vegades més feina i cinc vegades més ocasions d'equivocar-te.
+:::
+
+## L'entrenador
+
+Aquí és on s'aprèn de debò. L'applet proposa funcions, tu escrius la derivada i ell la corregeix.
+
+Fes-lo servir així perquè sigui eficaç:
+
+1. Escriu la derivada **en paper** abans de teclejar res.
+2. Apunta mentalment quina regla has fet servir i per què.
+3. Tecleja i comprova.
+4. Si falles, no passis a la següent fins que entenguis **on** era l'error.
+
+::: {.callout-note}
+## Per què primer en paper
+
+Teclejar directament convida a provar i corregir fins que l'applet hi doni el vistiplau. Això genera la il·lusió d'haver après sense haver après res, perquè a l'examen no hi ha ningú que corregeixi a l'instant.
+
+Escriure-la abans t'obliga a comprometre't amb una resposta, que és el que hauràs de fer el dia de la prova.
+:::
+
+### Applet · Entrenador de derivades {.unnumbered}
+
+<div data-applet-der="entrenador"></div>
+
+## Distingir un producte d'una composició
+
+És la confusió que més punts costa en aquest tema, i mereix una pràctica específica. La pregunta que la resol és senzilla:
+
+Hi ha un **signe de multiplicar** entre dos blocs amb $x$, o hi ha un bloc **tancat** dins d'una altra operació?
+
+| Expressió | Què és | Regla |
+|---|---|---|
+| $(x^2+1)(x^3-2)$ | Dos factors | Producte |
+| $(x^2+1)^3$ | Un dins de l'altre | Cadena |
+| $x^2 \cdot \sqrt{x+1}$ | Producte, amb cadena a dins | Totes dues |
+| $\sqrt{x^2 \cdot (x+1)}$ | Cadena, amb producte a dins | Totes dues, en un altre ordre |
+
+### Applet · Producte o cadena {.unnumbered}
+
+<div data-applet-der="productovscadena"></div>
+
+## Els errors més freqüents
+
+Repassa aquesta llista abans de qualsevol examen. Són, per ordre de freqüència, els errors que apareixen a les correccions:
+
+1. **Oblidar el factor $u'$** a la regla de la cadena.
+2. **Multiplicar les derivades** en un producte, en lloc d'aplicar $f'g+fg'$.
+3. **Sumar en lloc de restar** al numerador del quocient.
+4. **Invertir l'ordre** d'aquesta resta i obtenir el resultat amb el signe canviat.
+5. **Derivar el denominador** en elevar-lo al quadrat a la regla del quocient.
+6. **Aplicar la regla del quocient** quan el denominador és només un nombre.
+7. **No simplificar** abans de derivar, i ofegar-se en l'àlgebra posterior.
+8. **Derivar la funció interior** dins del primer factor de la cadena, escrivint $5(3)^4 \cdot 3$ on hi havia d'anar $5(3x+1)^4\cdot 3$.
+
+### Applet · Errors comuns en derivar {.unnumbered}
+
+<div data-applet-der="errorcomun"></div>
+
+## Bateria d'exercicis barrejats
+
+No et dic quina regla toca a cadascun. Aquesta és justament la part que cal entrenar.
+
+**1.** $f(x) = 3x^4 - 2x^2 + 7$
+
+**2.** $f(x) = (2x-5)^6$
+
+**3.** $f(x) = x^3 \cdot e^x$
+
+**4.** $f(x) = \dfrac{x^2}{x+1}$
+
+**5.** $f(x) = \sqrt{4x-3}$
+
+**6.** $f(x) = \dfrac{x^3 \sqrt{x}}{x^2}$
+
+**7.** $f(x) = \ln(x^2+1)$
+
+**8.** $f(x) = (x^2-1)(x^2+1)$
+
+**9.** $f(x) = \dfrac{5}{x^3}$
+
+**10.** $f(x) = x \cdot (x-2)^3$
+
+::: {.callout-note collapse="true"}
+## Solucions, amb la regla utilitzada en cada cas
+
+**1. Suma i potències.** Cada terme per separat:
+
+$$
+f'(x) = 12x^3 - 4x
+$$
+
+La constant 7 desapareix, perquè una constant no canvia.
+
+**2. Cadena.** Interior $u=2x-5$ amb $u'=2$:
+
+$$
+f'(x) = 6(2x-5)^5 \cdot 2 = 12(2x-5)^5
+$$
+
+**3. Producte.** Amb $f=x^3$ i $g=e^x$, recordant que $e^x$ és la seva pròpia derivada:
+
+$$
+f'(x) = 3x^2 e^x + x^3 e^x = x^2 e^x(3+x)
+$$
+
+Treure factor comú deixa la resposta més neta i és el que s'espera.
+
+**4. Quocient.**
+
+$$
+f'(x) = \frac{2x(x+1) - x^2 \cdot 1}{(x+1)^2} = \frac{x^2+2x}{(x+1)^2} = \frac{x(x+2)}{(x+1)^2}
+$$
+
+**5. Cadena amb arrel.** Interior $u=4x-3$ amb $u'=4$:
+
+$$
+f'(x) = \frac{4}{2\sqrt{4x-3}} = \frac{2}{\sqrt{4x-3}}
+$$
+
+**6. Simplificar primer.** Aquest era la trampa de la llista:
+
+$$
+\frac{x^3\sqrt{x}}{x^2} = \frac{x^{7/2}}{x^2} = x^{3/2}
+$$
+
+I ara és una potència i prou:
+
+$$
+f'(x) = \frac{3}{2}x^{1/2} = \frac{3\sqrt{x}}{2}
+$$
+
+Aplicar aquí el quocient i el producte és correcte, però absurdament llarg.
+
+**7. Cadena amb logaritme.** Interior $u=x^2+1$ amb $u'=2x$:
+
+$$
+f'(x) = \frac{2x}{x^2+1}
+$$
+
+**8. Simplificar primer.** És una diferència de quadrats:
+
+$$
+f(x) = x^4-1 \ \Longrightarrow \ f'(x) = 4x^3
+$$
+
+Amb la regla del producte surt el mateix, $2x(x^2+1)+(x^2-1)2x = 4x^3$, però amb el doble de passos.
+
+**9. Potència negativa.** Reescrivim:
+
+$$
+f(x) = 5x^{-3} \ \Longrightarrow \ f'(x) = -15x^{-4} = \frac{-15}{x^4}
+$$
+
+No calia la regla del quocient en cap moment.
+
+**10. Producte, amb cadena al segon factor.**
+
+$$
+f'(x) = 1\cdot(x-2)^3 + x \cdot 3(x-2)^2 = (x-2)^2\bigl[(x-2)+3x\bigr] = (x-2)^2(4x-2)
+$$
+
+I encara es pot treure el 2: $2(x-2)^2(2x-1)$.
+:::
+
+::: {.callout-tip}
+## Què revela la llista de solucions
+
+Quatre dels deu exercicis es resolen **millor sense la regla que semblaven demanar**: el 6, el 8 i el 9 se simplifiquen abans, i el 4 no admet drecera però convé deixar el denominador factoritzat.
+
+Aquesta proporció no és casual: és aproximadament la que trobaràs en un examen. Mirar abans de calcular no és un consell d'estil, és una tècnica per estalviar temps amb un efecte directe en la nota.
+:::
+
+## Autoavaluació
+
+Abans de donar el tema per sabut, comprova que pots fer aquestes cinc coses sense consultar res:
+
+- Escriure de memòria les cinc regles d'operació.
+- Derivar $(3x+1)^5$ sense oblidar el factor 3.
+- Reconèixer en menys de cinc segons si $x^2\sqrt{x+1}$ és un producte, una cadena o totes dues coses.
+- Explicar per què $(f\cdot g)' \neq f' \cdot g'$ amb un contraexemple.
+- Simplificar $\dfrac{x^2-9}{x-3}$ abans de derivar, i dir per a quin valor de $x$ no val aquesta simplificació.
+
+Si alguna se't resisteix, torna a l'apartat corresponent abans de continuar amb el tema 8.
