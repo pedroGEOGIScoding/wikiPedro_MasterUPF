@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrenador de Notación Científica · 1º Bachillerato</title>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.25rem; --s6:1.5rem; --s8:2rem; --s10:2.5rem; --s12:3rem; --s16:4rem;
+  --font-display:'Cabinet Grotesk', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body:'General Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius:14px;
+}
+:root, [data-theme="light"]{
+  --bg:#f6f5f1;
+  --surface:#ffffff;
+  --surface-2:#eef0f7;
+  --ink:#1d2033;
+  --ink-2:#565b74;
+  --ink-3:#8b90a6;
+  --line:#dcdfe9;
+  --accent:#3f45c0;
+  --accent-ink:#ffffff;
+  --accent-soft:#e6e8fb;
+  --amber:#b45309;
+  --amber-soft:#fdf0dd;
+  --ok:#166b43;
+  --ok-soft:#e0f2e8;
+  --bad:#b3383c;
+  --bad-soft:#fbe7e7;
+  --hint:#7a5b0e;
+  --hint-soft:#faf3d8;
+  --shadow:0 1px 2px rgba(29,32,51,.05),0 6px 20px rgba(29,32,51,.06);
+}
+[data-theme="dark"]{
+  --bg:#14161f;
+  --surface:#1d2030;
+  --surface-2:#262a3d;
+  --ink:#eceef7;
+  --ink-2:#a9aec5;
+  --ink-3:#787d96;
+  --line:#33384f;
+  --accent:#8d93f2;
+  --accent-ink:#14161f;
+  --accent-soft:#2b2f4d;
+  --amber:#e5a55d;
+  --amber-soft:#3a2f1e;
+  --ok:#6fd0a0;
+  --ok-soft:#1d3529;
+  --bad:#f09a9d;
+  --bad-soft:#3d2325;
+  --hint:#e3c86a;
+  --hint-soft:#37301a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  min-height:100vh;
+}
+/* ---------- header ---------- */
+header{
+  max-width:1060px;margin:0 auto;padding:var(--s6) var(--s5) var(--s4);
+  display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+}
+.logo{display:flex;align-items:center;gap:var(--s3)}
+.logo svg{flex:none}
+.title-block h1{
+  font-family:var(--font-display);font-size:var(--text-xl);font-weight:800;letter-spacing:-.02em;line-height:1.1;
+}
+.title-block p{font-size:var(--text-sm);color:var(--ink-2);margin-top:2px}
+.header-tools{margin-left:auto;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.diff-select{display:flex;align-items:center;gap:var(--s2);font-size:var(--text-sm);color:var(--ink-2)}
+select,#theme-btn{
+  font-family:var(--font-body);font-size:var(--text-sm);
+  background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:10px;padding:var(--s2) var(--s3);cursor:pointer;
+}
+#theme-btn{display:flex;align-items:center;line-height:1}
+select:focus-visible,#theme-btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---------- tabs ---------- */
+nav.tabs{
+  max-width:1060px;margin:0 auto;padding:0 var(--s5);
+  display:flex;gap:var(--s2);flex-wrap:wrap;
+}
+.tab-btn{
+  font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  padding:var(--s2) var(--s4);border-radius:999px;cursor:pointer;transition:all .15s ease;
+}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+main{max-width:1060px;margin:0 auto;padding:var(--s6) var(--s5) var(--s16)}
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* ---------- cards ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--s6);box-shadow:var(--shadow);
+}
+.theory-pill{
+  background:var(--accent-soft);border:1px solid transparent;border-radius:var(--radius);
+  padding:var(--s4) var(--s5);margin-bottom:var(--s5);font-size:var(--text-sm);color:var(--ink);
+}
+.theory-pill strong{color:var(--accent)}
+.theory-pill .sci{font-size:1em}
+h2.section{
+  font-family:var(--font-display);font-size:var(--text-lg);font-weight:800;letter-spacing:-.01em;
+  margin:var(--s8) 0 var(--s4);
+}
+h2.section:first-child{margin-top:0}
+/* ---------- scientific notation rendering ---------- */
+.sci{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sci sup{font-size:.68em}
+.big-number{
+  font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);
+  letter-spacing:.01em;overflow-wrap:anywhere;white-space:normal;
+}
+.big-number .sci{white-space:normal}
+/* ---------- exercise area ---------- */
+.exercise-context{font-size:var(--text-sm);color:var(--ink-2);margin-bottom:var(--s2)}
+.exercise-prompt{margin:var(--s4) 0 var(--s5)}
+.answer-row{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5)}
+.answer-row label{font-size:var(--text-sm);color:var(--ink-2);font-weight:500}
+input[type="text"]{
+  font-family:var(--font-body);font-size:var(--text-base);font-variant-numeric:tabular-nums;
+  background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+  padding:var(--s3) var(--s4);width:170px;
+}
+input.exp-input{width:90px}
+.times-ten{font-size:var(--text-lg);font-weight:500}
+.times-ten sup{font-size:.6em}
+.btn-row{display:flex;gap:var(--s3);flex-wrap:wrap}
+button.action{
+  font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;
+  border:none;border-radius:10px;padding:var(--s3) var(--s5);cursor:pointer;transition:filter .15s ease, transform .05s ease;
+}
+button.action:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+/* ---------- feedback ---------- */
+.feedback{border-radius:var(--radius);padding:var(--s4) var(--s5);margin-top:var(--s5);font-size:var(--text-sm);display:none}
+.feedback.show{display:block;animation:fade .2s ease}
+.feedback.ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.feedback.bad{background:var(--bad-soft);color:var(--bad)}
+.feedback.bad strong{font-weight:700}
+.hint-box{background:var(--hint-soft);color:var(--hint);border-radius:var(--radius);padding:var(--s4) var(--s5);margin-top:var(--s5);font-size:var(--text-sm);display:none}
+.hint-box.show{display:block;animation:fade .2s ease}
+.solution{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--s5);margin-top:var(--s5);font-size:var(--text-sm);display:none;
+}
+.solution.show{display:block;animation:fade .2s ease}
+.solution h4{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--s3);color:var(--accent)}
+.solution ol{padding-left:var(--s5);display:grid;gap:var(--s2)}
+.solution .sci{font-weight:600}
+/* ---------- score ---------- */
+.score-bar{
+  display:flex;gap:var(--s5);align-items:center;flex-wrap:wrap;
+  margin-top:var(--s5);padding-top:var(--s4);border-top:1px dashed var(--line);
+  font-size:var(--text-sm);color:var(--ink-2);
+}
+.score-bar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chip-ok{color:var(--ok)} .chip-bad{color:var(--bad)}
+.streak-flame{color:var(--amber);font-weight:700}
+/* ---------- theory page ---------- */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s5)}
+.mini-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s5);box-shadow:var(--shadow)}
+.mini-card h3{font-family:var(--font-display);font-size:var(--text-base);font-weight:700;margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s2)}
+.mini-card p, .mini-card li{font-size:var(--text-sm);color:var(--ink-2)}
+.mini-card ul,.mini-card ol{padding-left:var(--s5);display:grid;gap:var(--s2);margin-top:var(--s2)}
+.mini-card .ejemplo{
+  margin-top:var(--s3);background:var(--surface-2);border-radius:10px;padding:var(--s3) var(--s4);
+  font-size:var(--text-sm);color:var(--ink);
+}
+.mini-card .ejemplo b{color:var(--accent)}
+.tag{
+  display:inline-block;font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--amber-soft);color:var(--amber);border-radius:6px;padding:2px 8px;margin-bottom:var(--s3);
+}
+.tag.blue{background:var(--accent-soft);color:var(--accent)}
+.formula-hero{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:var(--s8);text-align:center;margin-bottom:var(--s6);
+}
+.formula-hero .formula{
+  font-family:var(--font-display);font-size:var(--text-xl);font-weight:800;letter-spacing:.01em;
+}
+.formula-hero .formula .m{color:var(--accent)}
+.formula-hero .formula .e{color:var(--amber)}
+.formula-hero p{font-size:var(--text-sm);color:var(--ink-2);margin-top:var(--s3);max-width:560px;margin-inline:auto}
+.leyenda{display:flex;gap:var(--s6);justify-content:center;flex-wrap:wrap;margin-top:var(--s4);font-size:var(--text-sm)}
+.leyenda span b.m{color:var(--accent)} .leyenda span b.e{color:var(--amber)}
+/* escala del universo */
+.escala{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin-top:var(--s4)}
+.escala-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4);
+  font-size:var(--text-xs);color:var(--ink-2);
+}
+.escala-item .sci{display:block;font-size:var(--text-sm);font-weight:700;color:var(--ink);margin-bottom:2px}
+.errores li{margin-bottom:var(--s2)}
+.errores .no{color:var(--bad);font-weight:600}
+.errores .si{color:var(--ok);font-weight:600}
+/* ---------- reto ---------- */
+.reto-progress{display:flex;gap:6px;margin:var(--s4) 0}
+.reto-progress .dot{width:100%;height:8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.reto-progress .dot.ok{background:var(--ok);border-color:var(--ok)}
+.reto-progress .dot.bad{background:var(--bad);border-color:var(--bad)}
+.reto-progress .dot.now{background:var(--accent);border-color:var(--accent)}
+.reto-final{text-align:center;padding:var(--s8) var(--s4)}
+.reto-final .nota{font-family:var(--font-display);font-size:var(--text-xl);font-weight:800;color:var(--accent)}
+.reto-final p{color:var(--ink-2);margin-top:var(--s3);font-size:var(--text-sm)}
+footer{
+  max-width:1060px;margin:0 auto;padding:var(--s6) var(--s5) var(--s10);
+  font-size:var(--text-xs);color:var(--ink-3);text-align:center;
+}
+@media (max-width:640px){
+  header{padding-top:var(--s4)}
+  .header-tools{margin-left:0}
+  input[type="text"]{width:130px}
+}
+/* ---------- añadidos ---------- */
+.feedback.warn{background:var(--hint-soft);color:var(--hint)}
+.sci-input{display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap}
+.sci-input input[type="text"]:first-child{width:120px}
+.sci-input input.exp-input{width:70px}
+.choices{border:0;display:grid;gap:var(--s2);margin-bottom:var(--s5)}
+.choice{display:flex;gap:var(--s3);align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4);cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tip{margin-top:var(--s2)}
+.nota-teoria{font-size:var(--text-sm);color:var(--ink-2);margin-bottom:var(--s5);text-align:center}
+.hint-box p+p{margin-top:var(--s2)}
+.rev-title{font-size:var(--text-base);margin:var(--s5) 0 var(--s3)}
+.rev-list{padding-left:var(--s5);font-size:var(--text-sm)}
+.rev{border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4);margin-bottom:var(--s3)}
+.rev summary{cursor:pointer;font-weight:600}
+.rev-msg{font-size:var(--text-sm);color:var(--bad);margin:var(--s3) 0}
+#lang-select{font-family:var(--font-body);font-size:var(--text-sm);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:var(--s2) var(--s3)}
+</style>
+</head>
+<body>
+<template id="app-es">
+
+<header>
+  <div class="logo" aria-hidden="true">
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-label="Logotipo ×10ⁿ">
+      <rect x="1.5" y="1.5" width="43" height="43" rx="11" stroke="var(--accent)" stroke-width="3"/>
+      <text x="9" y="31" font-family="Cabinet Grotesk, sans-serif" font-weight="800" font-size="19" fill="var(--accent)">10</text>
+      <circle cx="35" cy="14" r="4.5" fill="var(--amber)"/>
+    </svg>
+  </div>
+  <div class="title-block">
+    <h1>Entrenador de Notación Científica</h1>
+    <p>Matemáticas · 1º de Bachillerato</p>
+  </div>
+  <div class="header-tools">
+    <div class="diff-select">
+      <label for="difficulty">Nivel</label>
+      <select id="difficulty" aria-label="Nivel de dificultad">
+        <option value="1">Básico</option>
+        <option value="2" selected>Intermedio</option>
+        <option value="3">Avanzado</option>
+      </select>
+    </div>
+    <select id="lang-select" aria-label="Idioma / Llengua / Language">
+      <option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option>
+    </select>
+    <button id="theme-btn" aria-label="Cambiar tema claro/oscuro" title="Tema claro/oscuro">
+      <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Secciones del entrenador">
+  <button class="tab-btn active" data-tab="teoria">📖 Guía teórica</button>
+  <button class="tab-btn" data-tab="a-sci">Número → Notación</button>
+  <button class="tab-btn" data-tab="a-dec">Notación → Número</button>
+  <button class="tab-btn" data-tab="magnitud">Cambiar el exponente</button>
+  <button class="tab-btn" data-tab="operaciones">Operaciones</button>
+  <button class="tab-btn" data-tab="comparar">Comparar y orden</button>
+  <button class="tab-btn" data-tab="potencias">Potencias y errores</button>
+  <button class="tab-btn" data-tab="problemas">Problemas</button>
+  <button class="tab-btn" data-tab="detecta">Detecta el error</button>
+  <button class="tab-btn" data-tab="reto">🏆 Reto final</button>
+</nav>
+
+<main>
+
+<!-- ==================== TEORÍA ==================== -->
+<section class="panel active" id="panel-teoria">
+  <div class="formula-hero">
+    <div class="formula"><span class="m">a</span> × 10<sup class="e">n</sup></div>
+    <p>Un número está en <strong>notación científica</strong> cuando se escribe como una mantisa por una potencia de diez.</p>
+    <div class="leyenda">
+      <span><b class="m">a</b> = mantisa, con <b>1 ≤ |a| &lt; 10</b> (una sola cifra distinta de cero antes de la coma; a es negativa si el número lo es)</span>
+      <span><b class="e">n</b> = exponente, un número <b>entero</b> (positivo o negativo)</span>
+    </div>
+  </div>
+
+  <p class="nota-teoria">Si 1 ≤ |número| &lt; 10, el exponente es 0: 3,5 = 3,5 × 10<sup>0</sup>. El cero no tiene notación científica normalizada.</p>
+  <h2 class="section">Cómo convertir un número</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <span class="tag blue">Números grandes → exponente positivo</span>
+      <p>Desplaza la coma hacia la <strong>izquierda</strong> hasta dejar una sola cifra distinta de cero delante. El número de posiciones desplazadas es el exponente, con signo <strong>positivo</strong>.</p>
+      <div class="ejemplo">
+        149.600.000.000 m (distancia Tierra–Sol)<br>
+        La coma se mueve <b>11 posiciones</b> a la izquierda →
+        <span class="sci"><b>1,496 × 10<sup>11</sup></b> m</span>
+      </div>
+    </div>
+    <div class="mini-card">
+      <span class="tag blue">Números pequeños → exponente negativo</span>
+      <p>Desplaza la coma hacia la <strong>derecha</strong> hasta pasar la primera cifra distinta de cero. El número de posiciones desplazadas es el exponente, con signo <strong>negativo</strong>.</p>
+      <div class="ejemplo">
+        0,00000012 m (tamaño de un virus)<br>
+        La coma se mueve <b>7 posiciones</b> a la derecha →
+        <span class="sci"><b>1,2 × 10<sup>−7</sup></b> m</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">La escala del universo</h2>
+  <p style="font-size:var(--text-sm);color:var(--ink-2)">La notación científica permite comparar magnitudes extremas de un vistazo: basta con mirar el exponente, que indica el <strong>orden de magnitud</strong>. En esta herramienta el orden de magnitud es la potencia de 10 de la notación científica (algunos libros redondean a la potencia siguiente si a ≥ √10 ≈ 3,16).</p>
+  <div class="escala">
+    <div class="escala-item"><span class="sci">9,1 × 10<sup>−31</sup> kg</span>masa del electrón</div>
+    <div class="escala-item"><span class="sci">5,3 × 10<sup>−11</sup> m</span>radio del átomo de H</div>
+    <div class="escala-item"><span class="sci">2 × 10<sup>−6</sup> m</span>tamaño de una bacteria</div>
+    <div class="escala-item"><span class="sci">7 × 10<sup>−5</sup> m</span>grosor de un cabello</div>
+    <div class="escala-item"><span class="sci">8,3 × 10<sup>9</sup></span>población mundial (aprox.)</div>
+    <div class="escala-item"><span class="sci">3 × 10<sup>8</sup> m/s</span>velocidad de la luz (aprox.)</div>
+    <div class="escala-item"><span class="sci">5,97 × 10<sup>24</sup> kg</span>masa de la Tierra</div>
+    <div class="escala-item"><span class="sci">9,5 × 10<sup>20</sup> m</span>diámetro de la Vía Láctea</div>
+  </div>
+
+  <h2 class="section">Cambiar el exponente (la regla del balancín)</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3>⚖️ La regla</h3>
+      <p>A veces conviene escribir el mismo número con <strong>otro exponente</strong> (por ejemplo, para sumar o restar). El valor no cambia si compensamos: <strong>lo que sube el exponente, baja la mantisa</strong> (y al revés), como un balancín.</p>
+      <ul>
+        <li>Si el exponente <strong>sube k unidades</strong> → la coma de la mantisa se mueve <strong>k posiciones a la izquierda</strong>.</li>
+        <li>Si el exponente <strong>baja k unidades</strong> → la coma de la mantisa se mueve <strong>k posiciones a la derecha</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h3>✏️ Ejemplo</h3>
+      <p>Queremos expresar <span class="sci">2,43 × 10<sup>2</sup></span> con exponente 3:</p>
+      <div class="ejemplo">
+        El exponente sube 1 unidad (de 2 a 3), así que la coma se mueve 1 posición a la izquierda:<br>
+        <span class="sci"><b>2,43 × 10<sup>2</sup> = 0,243 × 10<sup>3</sup></b></span>
+      </div>
+      <p style="margin-top:var(--s3)">Ambas expresiones valen 243. Ojo: <span class="sci">0,243 × 10<sup>3</sup></span> <strong>no</strong> está en notación científica estricta (la mantisa es menor que 1), pero es un paso intermedio imprescindible en sumas y restas.</p>
+    </div>
+  </div>
+
+  <h2 class="section">Operaciones en notación científica</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3>➕ Suma y ➖ resta</h3>
+      <ol>
+        <li><strong>Iguala los exponentes</strong> (usa la regla del balancín; suele ser cómodo pasar todo al exponente mayor).</li>
+        <li>Suma o resta <strong>solo las mantisas</strong>.</li>
+        <li><strong>Normaliza</strong> el resultado si hace falta (mantisa entre 1 y 10).</li>
+      </ol>
+      <div class="ejemplo">
+        <span class="sci">9,76 × 10<sup>3</sup> + 2,43 × 10<sup>2</sup></span><br>
+        = <span class="sci">9,76 × 10<sup>3</sup> + 0,243 × 10<sup>3</sup></span><br>
+        = <span class="sci">10,003 × 10<sup>3</sup></span> = <span class="sci"><b>1,0003 × 10<sup>4</sup></b></span>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h3>✖️ Multiplicación y ➗ división</h3>
+      <ol>
+        <li><strong>Multiplica (o divide) las mantisas</strong> entre sí.</li>
+        <li><strong>Suma (o resta) los exponentes</strong>: 10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup> y 10<sup>a</sup> / 10<sup>b</sup> = 10<sup>a−b</sup>.</li>
+        <li><strong>Normaliza</strong> el resultado si hace falta.</li>
+      </ol>
+      <div class="ejemplo">
+        <span class="sci">(4 × 10<sup>5</sup>) · (6 × 10<sup>−2</sup>)</span>
+        = <span class="sci">24 × 10<sup>3</sup></span>
+        = <span class="sci"><b>2,4 × 10<sup>4</sup></b></span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">Calculadora, redondeo y error</h2>
+  <div class="grid-2">
+    <div class="mini-card"><h3>🧮 Calculadora</h3><p>Para <span class="sci">3 × 10<sup>8</sup></span> pulsa <strong>3</strong>, la tecla <strong>×10ˣ</strong> (o EXP) y <strong>8</strong>. No teclees además «× 10». Si la pantalla muestra <strong>3E8</strong>, significa <span class="sci">3 × 10<sup>8</sup></span>: anótalo de esta forma, no como 3E8.</p></div>
+    <div class="mini-card"><h3>🎯 Redondeo y error</h3><p>No redondees los pasos intermedios. Si V es el valor exacto y v el aproximado: error absoluto ε<sub>a</sub> = |V − v|; error relativo ε<sub>r</sub> = ε<sub>a</sub> / |V|. Las cifras significativas indican con cuánta precisión se conoce un dato.</p></div>
+  </div>
+
+  <h2 class="section">Antes de entregar</h2>
+  <div class="mini-card"><ul><li>¿La mantisa está entre 1 y 10?</li><li>¿El signo del exponente es coherente con el tamaño del número?</li><li>¿He puesto las unidades?</li><li>¿Tiene sentido el resultado? Compáralo con tu estimación.</li></ul></div>
+
+  <h2 class="section">Errores frecuentes</h2>
+  <div class="mini-card">
+    <ul class="errores">
+      <li><span class="no">✗</span> Escribir <span class="sci">24 × 10<sup>3</sup></span> como resultado final. <span class="si">✓</span> La mantisa debe cumplir 1 ≤ |a| &lt; 10: se normaliza a <span class="sci">2,4 × 10<sup>4</sup></span>.</li>
+      <li><span class="no">✗</span> Sumar mantisas con exponentes distintos («9,76 + 2,43»). <span class="si">✓</span> Primero hay que igualar los exponentes.</li>
+      <li><span class="no">✗</span> Confundir el signo del exponente: exponente negativo significa número <strong>pequeño</strong> (entre 0 y 1), no número negativo.</li>
+      <li><span class="no">✗</span> Al mover la coma a la izquierda, restar al exponente. <span class="si">✓</span> Coma a la izquierda ⇒ el exponente <strong>aumenta</strong>.</li>
+      <li><span class="no">✗</span> Multiplicar los exponentes en un producto. <span class="si">✓</span> Los exponentes se <strong>suman</strong> (propiedad de las potencias).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== NÚMERO → NOTACIÓN ==================== -->
+<section class="panel" id="panel-a-sci">
+  <div class="theory-pill">💡 <strong>Recuerda:</strong> desplaza la coma hasta dejar <strong>una sola cifra distinta de cero</strong> delante. Coma a la <strong>izquierda</strong> ⇒ exponente <strong>positivo</strong> (número grande); coma a la <strong>derecha</strong> ⇒ exponente <strong>negativo</strong> (número pequeño). Cuenta las posiciones: ese es el exponente.<p class="tip"><strong>Consejo:</strong> estima primero: ¿grande o pequeño? Así sabrás el signo del exponente antes de contar.</p></div>
+  <div class="card" id="ex-a-sci"></div>
+</section>
+
+<!-- ==================== NOTACIÓN → NÚMERO ==================== -->
+<section class="panel" id="panel-a-dec">
+  <div class="theory-pill">💡 <strong>Recuerda:</strong> el exponente te dice cuántas posiciones mover la coma de la mantisa. Exponente <strong>positivo</strong> ⇒ coma a la <strong>derecha</strong> (rellena con ceros). Exponente <strong>negativo</strong> ⇒ coma a la <strong>izquierda</strong> (el número empieza por «0,0…»). Puedes escribir puntos de millar si te ayudan.<p class="tip"><strong>Consejo:</strong> deshaz el camino. Si desde tu número no vuelves a la notación de partida, revisa.</p></div>
+  <div class="card" id="ex-a-dec"></div>
+</section>
+
+<!-- ==================== ORDEN DE MAGNITUD ==================== -->
+<section class="panel" id="panel-magnitud">
+  <div class="theory-pill">💡 <strong>Regla del balancín:</strong> el valor no cambia si compensas mantisa y exponente. Si el exponente <strong>sube k</strong> unidades, la coma se mueve <strong>k posiciones a la izquierda</strong>; si <strong>baja k</strong>, la coma va <strong>k a la derecha</strong>. Esta destreza es la clave para sumar y restar en notación científica.<p class="tip"><strong>Consejo:</strong> la mantisa y la potencia se compensan: si una crece, la otra disminuye.</p></div>
+  <div class="card" id="ex-magnitud"></div>
+</section>
+
+<!-- ==================== OPERACIONES ==================== -->
+<section class="panel" id="panel-operaciones">
+  <div class="theory-pill">💡 <strong>Recuerda:</strong> en <strong>sumas y restas</strong>, iguala primero los exponentes y opera solo con las mantisas. En <strong>multiplicaciones y divisiones</strong>, opera las mantisas entre sí y <strong>suma o resta los exponentes</strong>. Al final, normaliza la mantisa (1 ≤ a &lt; 10). Puedes redondear la mantisa a 3 decimales.<p class="tip"><strong>Consejo:</strong> en sumas y restas, mismo exponente, como si fuera la misma unidad. En productos y cocientes, números con números y potencias con potencias.</p></div>
+  <div class="answer-row" style="margin-bottom:var(--s4)">
+    <label for="op-select">Tipo de operación</label>
+    <select id="op-select">
+      <option value="mix" selected>Aleatoria</option>
+      <option value="add">Suma</option>
+      <option value="sub">Resta</option>
+      <option value="mul">Multiplicación</option>
+      <option value="div">División</option>
+    </select>
+  </div>
+  <div class="card" id="ex-operaciones"></div>
+</section>
+
+<section class="panel" id="panel-comparar">
+  <div class="theory-pill">💡 <strong>Comparar:</strong> primero manda el exponente. «Cuántas veces mayor» se responde dividiendo.</div>
+  <div class="card" id="ex-comparar"></div>
+</section>
+
+<section class="panel" id="panel-potencias">
+  <div class="theory-pill">💡 <strong>Potencias y raíces:</strong> (a·10<sup>n</sup>)<sup>k</sup> = a<sup>k</sup>·10<sup>n·k</sup>. <strong>Error relativo:</strong> error absoluto entre valor exacto.</div>
+  <div class="card" id="ex-potencias"></div>
+</section>
+
+<section class="panel" id="panel-problemas">
+  <div class="theory-pill">💡 <strong>Problemas:</strong> identifica la operación, estima, calcula e interpreta con unidades. Los datos son ficticios.</div>
+  <div class="card" id="ex-problemas"></div>
+</section>
+
+<section class="panel" id="panel-detecta">
+  <div class="theory-pill">💡 <strong>Detecta el error:</strong> corregir una resolución ajena ayuda a no repetir el fallo en la tuya.</div>
+  <div class="card" id="ex-detecta"></div>
+</section>
+
+<!-- ==================== RETO ==================== -->
+<section class="panel" id="panel-reto">
+  <div class="theory-pill">🏆 <strong>Reto final:</strong> 10 preguntas repartidas entre todos los tipos, al nivel de dificultad elegido arriba. Sin pistas ni soluciones hasta responder. ¿Listo para demostrar lo que sabes?</div>
+  <div class="card" id="ex-reto"></div>
+</section>
+
+</main>
+
+<footer>Herramienta didáctica de matemáticas · 1º Bachillerato · Funciona sin conexión: guarda este archivo y ábrelo con doble clic en cualquier navegador.</footer>
+
+</template>
+<script type="text/plain" id="js-es">
+"use strict";
+/* =============== utilidades =============== */
+const $ = s => document.querySelector(s);
+
+const DIFF = {
+  1:{emin:2, emax:4,  dec:1},
+  2:{emin:2, emax:8,  dec:2},
+  3:{emin:3, emax:15, dec:3}
+};
+let currentDiff = 2;
+$('#difficulty').addEventListener('change', e => { currentDiff = +e.target.value; regenAll(); });
+
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function choice(arr){ return arr[rnd(0,arr.length-1)]; }
+
+/* mantisa aleatoria como string "3,47" (última cifra decimal ≠ 0) */
+function randMantissaStr(maxDec){
+  const nDec = rnd(0, maxDec);
+  let s = String(rnd(1,9));
+  if(nDec>0){
+    let decs = '';
+    for(let i=0;i<nDec-1;i++) decs += String(rnd(0,9));
+    decs += String(rnd(1,9));
+    s += ',' + decs;
+  }
+  return s;
+}
+function mantissaVal(mStr){ return parseFloat(mStr.replace(',','.')); }
+
+/* formatea un float como mantisa española, hasta 6 decimales significativos */
+function fmt(x, maxDec=6){
+  let v = parseFloat(x.toFixed(maxDec));
+  return String(v).replace('.', ',').replace('-','−');
+}
+function fmtExp(e){ return String(e).replace('-','−'); }
+function sciHTML(mStr, e){ return `<span class="sci">${mStr} × 10<sup>${fmtExp(e)}</sup></span>`; }
+function sciFromVal(m, e, maxDec=6){ return sciHTML(fmt(m,maxDec), e); }
+
+/* número decimal completo a partir de mantisa-string y exponente (sin errores de coma flotante) */
+function decimalString(mStr, e){
+  const digits = mStr.replace(',','');
+  if(e >= 0){
+    let intPart, frac='';
+    if(digits.length <= e+1){ intPart = digits + '0'.repeat(e+1-digits.length); }
+    else { intPart = digits.slice(0, e+1); frac = digits.slice(e+1); }
+    intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return intPart + (frac ? ','+frac : '');
+  } else {
+    return '0,' + '0'.repeat(-e-1) + digits;
+  }
+}
+
+/* interpreta la entrada del alumno: admite coma o punto decimal y puntos de millar */
+function parseNum(input){
+  if(input == null) return NaN;
+  let s = String(input).trim().replace(/\s|\u00A0/g,'').replace(/−/g,'-');
+  if(s === '') return NaN;
+  if(s.includes(',')){ s = s.replace(/\./g,'').replace(',', '.'); }
+  else {
+    const dots = (s.match(/\./g)||[]).length;
+    if(dots > 1) s = s.replace(/\./g,'');
+  }
+  if(!/^-?\d*\.?\d+$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function parseInt10(input){
+  if(input == null) return NaN;
+  let s = String(input).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/\+/g,'');
+  if(!/^-?\d+$/.test(s)) return NaN;
+  return parseInt(s,10);
+}
+function approx(a, b, tol=1e-9){
+  if(b === 0) return Math.abs(a) < tol;
+  return Math.abs(a-b)/Math.abs(b) < tol;
+}
+/* «4.500» puede ser 4500 (millar) o 4,5 (decimal): se admite la lectura que coincida */
+function parseGrouped(input){
+  const s = String(input == null ? '' : input).replace(/\s|\u00A0/g,'').replace(/−/g,'-');
+  return /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s) ? parseFloat(s.replace(/\./g,'')) : NaN;
+}
+/* quita el ruido de coma flotante (0,09999999999999998 → 0,1) */
+function clean(v){ return Number(v.toPrecision(12)); }
+function normalize(v){
+  v = clean(v);
+  if(v === 0) return [0,0];
+  let e = Math.floor(Math.log10(Math.abs(v)));
+  let m = v / Math.pow(10, e);
+  if(Math.abs(m) >= 10){ m /= 10; e++; }
+  if(Math.abs(m) < 1){ m *= 10; e--; }
+  m = clean(m);
+  return [m, e];
+}
+
+/* contextos reales: [etiqueta, mantisa-string, exponente, unidad] */
+const CONTEXTS = [
+  ['la velocidad aproximada de la luz', '3', 8, 'm/s'],
+  ['la distancia Tierra–Sol', '1,496', 11, 'm'],
+  ['la masa de la Tierra', '5,97', 24, 'kg'],
+  ['el número de Avogadro', '6,022', 23, 'partículas/mol'],
+  ['la población mundial aproximada', '8,3', 9, 'personas'],
+  ['el diámetro de la Vía Láctea', '9,5', 20, 'm'],
+  ['el grosor de un cabello humano', '7', -5, 'm'],
+  ['el tamaño de una bacteria', '2', -6, 'm'],
+  ['el tamaño de un virus', '1,2', -7, 'm'],
+  ['el radio del átomo de hidrógeno', '5,3', -11, 'm'],
+  ['la carga del electrón', '1,6', -19, 'C'],
+  ['la masa de un grano de polen de maíz', '2,5', -10, 'kg'],
+  ['la capacidad de un disco duro', '2', 12, 'bytes'],
+  ['el diámetro de un glóbulo rojo', '8', -6, 'm']
+];
+
+/* =============== generadores de preguntas =============== */
+
+/* 1) Número decimal → notación científica */
+function genConvToSci(diff){
+  const d = DIFF[diff];
+  let mStr, e, contextLabel = null, unit = '';
+  const usable = CONTEXTS.filter(c => (diff===3 || Math.abs(c[2]) <= d.emax) && Math.abs(c[2]) >= d.emin && (c[1].replace(',','').length <= d.dec+1));
+  if(usable.length && Math.random() < 0.35){
+    const c = choice(usable);
+    contextLabel = c[0]; mStr = c[1]; e = c[2]; unit = c[3];
+  } else {
+    mStr = randMantissaStr(d.dec);
+    const sign = Math.random() < 0.5 ? 1 : -1;
+    e = sign * rnd(d.emin, d.emax);
+  }
+  const decStr = decimalString(mStr, e);
+  const dir = e >= 0 ? 'izquierda' : 'derecha';
+  const m0 = mantissaVal(mStr);
+  return {
+    tipo: 'Número → Notación',
+    promptHTML: (contextLabel
+      ? `<p class="exercise-context">El valor de ${contextLabel} es:</p>`
+      : `<p class="exercise-context">Expresa este número en notación científica:</p>`)
+      + `<div class="exercise-prompt big-number">${decStr}${unit ? ' <span style="font-weight:500;color:var(--ink-2)">'+unit+'</span>' : ''}</div>`,
+    fields: 'sci',
+    hints: ['¿Este número es mayor o menor que 1? Eso decide el signo del exponente.',
+      'a × 10ⁿ con 1 ≤ |a| &lt; 10. Coma a la izquierda ⇒ n positivo; a la derecha ⇒ n negativo.',
+      `La mantisa empieza por ${mStr[0]}: coloca la coma justo detrás y cuenta los saltos.`],
+    check(ans){ return checkSci(ans, m0*Math.pow(10,e), diagSci); },
+    solutionHTML: `<h4>Solución paso a paso</h4><ol>
+      <li>Localiza la primera cifra distinta de cero: <strong>${mStr[0]}</strong>. La coma debe quedar justo después de ella.</li>
+      <li>Desde su posición actual, la coma se desplaza <strong>${Math.abs(e)} ${Math.abs(e)===1?'posición':'posiciones'} hacia la ${dir}</strong>.</li>
+      <li>Coma hacia la ${dir} ⇒ exponente ${e>=0?'<strong>positivo</strong> (el número es grande)':'<strong>negativo</strong> (el número es menor que 1)'}: n = ${fmtExp(e)}.</li>
+      <li>Resultado: ${decStr} = ${sciHTML(mStr,e)}${unit? ' '+unit : ''}.</li></ol>`
+  };
+}
+
+/* 2) Notación científica → número decimal */
+function genSciToDec(diff){
+  const d = DIFF[diff];
+  const mStr = randMantissaStr(d.dec);
+  const sign = Math.random() < 0.5 ? 1 : -1;
+  const e = sign * rnd(d.emin, d.emax);
+  const decStr = decimalString(mStr, e);
+  const target = mantissaVal(mStr) * Math.pow(10, e);
+  return {
+    tipo: 'Notación → Número',
+    promptHTML: `<p class="exercise-context">Escribe este número en forma decimal completa:</p>
+      <div class="exercise-prompt big-number">${sciHTML(mStr, e)}</div>`,
+    fields: 'dec',
+    hints: ['¿El resultado será mayor o menor que 1?',
+      'Exponente positivo ⇒ coma a la derecha; negativo ⇒ coma a la izquierda.',
+      `Escribe la mantisa ${mStr} y prepara ${posiciones(Math.abs(e))} de salto.`],
+    check(ans){
+      const v = parseNum(ans.d);
+      if(isNaN(v)) return AVISO('Escribe el número completo con cifras y, si hace falta, coma decimal (por ejemplo 0,00035 o 149.600.000). No cuenta como fallo.');
+      if(approx(v, target) || approx(parseGrouped(ans.d), target)) return {ok:true};
+      return {ok:false, msg:diagDec(v, target)};
+    },
+    solutionHTML: `<h4>Solución paso a paso</h4><ol>
+      <li>La mantisa es ${mStr} y el exponente ${fmtExp(e)}.</li>
+      <li>Exponente ${e>=0?'positivo':'negativo'} ⇒ la coma se mueve <strong>${Math.abs(e)} ${Math.abs(e)===1?'posición':'posiciones'} hacia la ${e>=0?'derecha':'izquierda'}</strong>${e>=0?', rellenando con ceros si faltan cifras':', añadiendo ceros tras el «0,»'}.</li>
+      <li>Resultado: ${sciHTML(mStr,e)} = <strong>${decStr}</strong>.</li></ol>`
+  };
+}
+
+/* 3) Cambiar el orden de magnitud */
+function genMagnitud(diff){
+  const d = DIFF[diff];
+  const mStr = randMantissaStr(Math.min(d.dec,2));
+  const sign = Math.random() < 0.5 ? 1 : -1;
+  const e0 = sign * rnd(0, d.emax-3);
+  let delta = 0;
+  while(delta === 0) delta = rnd(-3, 3);
+  if(diff === 1) delta = Math.sign(delta) * Math.min(Math.abs(delta), 2);
+  const e1 = e0 + delta;
+  const m0 = mantissaVal(mStr);
+  const m1 = m0 * Math.pow(10, -delta);
+  const dir = delta > 0 ? 'izquierda' : 'derecha';
+  return {
+    tipo: 'Cambiar el exponente',
+    promptHTML: `<p class="exercise-context">Completa la igualdad con la mantisa que falta (el valor no debe cambiar):</p>
+      <div class="exercise-prompt big-number">${sciHTML(mStr, e0)} &nbsp;=&nbsp; <span style="color:var(--amber)">?</span> × 10<sup>${fmtExp(e1)}</sup></div>`,
+    fields: 'mag',
+    fieldExp: e1,
+    hints: ['Si el exponente cambia, ¿la mantisa debe hacerse más grande o más pequeña para que el valor no cambie?',
+      'Balancín: lo que sube el exponente, baja la mantisa.',
+      `El exponente pasa de ${fmtExp(e0)} a ${fmtExp(e1)}: cambia ${Math.abs(delta)}.`],
+    check(ans){
+      const m = parseNum(ans.m);
+      if(isNaN(m)) return AVISO('Escribe la nueva mantisa (puedes usar coma decimal, por ejemplo 0,243). No cuenta como fallo.');
+      if(approx(m, m1, 1e-9) || approx(parseGrouped(ans.m), m1)) return {ok:true};
+      if(approx(m * Math.pow(10,e1), m0 * Math.pow(10,e0))) return {ok:true};
+      if(approx(m, m0*Math.pow(10,delta))) return {ok:false, msg:'Has movido la coma en <strong>sentido contrario</strong>: si el exponente sube, la mantisa baja.'};
+      return {ok:false, msg:`No coincide: con esa mantisa el valor cambia. Recuerda el balancín: si el exponente ${delta>0?'sube':'baja'}, la mantisa debe hacerse ${delta>0?'más pequeña':'más grande'}.`};
+    },
+    solutionHTML: `<h4>Solución paso a paso</h4><ol>
+      <li>El exponente pasa de ${fmtExp(e0)} a ${fmtExp(e1)}: ${delta>0?'sube':'baja'} <strong>${Math.abs(delta)} ${Math.abs(delta)===1?'unidad':'unidades'}</strong>.</li>
+      <li>Regla del balancín: la coma de la mantisa se mueve <strong>${Math.abs(delta)} ${Math.abs(delta)===1?'posición':'posiciones'} hacia la ${dir}</strong> para compensar.</li>
+      <li>${mStr} → <strong>${fmt(m1,8)}</strong></li>
+      <li>Comprobación: ${sciHTML(mStr,e0)} = ${sciHTML(fmt(m1,8), e1)} — el valor es el mismo.</li></ol>`
+  };
+}
+
+/* 4) Operaciones */
+function genOperacion(diff, opWanted){
+  const d = DIFF[diff];
+  const op = (opWanted && opWanted !== 'mix') ? opWanted : choice(['add','sub','mul','div']);
+  const maxDec = Math.min(d.dec, 2);
+  let m1s = randMantissaStr(maxDec), m2s = randMantissaStr(maxDec);
+  let m1 = mantissaVal(m1s), m2 = mantissaVal(m2s);
+  let e1, e2;
+  const eCap = Math.max(3, Math.floor(d.emax*0.75));
+  if(op === 'add' || op === 'sub'){
+    const s = Math.random() < 0.5 ? 1 : -1;
+    e1 = s * rnd(0, eCap);
+    e2 = e1 - rnd(0, Math.min(3, diff+1));
+    if(op === 'sub' && m1*Math.pow(10,e1) < m2*Math.pow(10,e2)){
+      [m1s,m2s]=[m2s,m1s]; [m1,m2]=[m2,m1]; [e1,e2]=[e2,e1];
+    }
+  } else {
+    e1 = (Math.random()<0.5?1:-1) * rnd(0, eCap);
+    e2 = (Math.random()<0.5?1:-1) * rnd(0, eCap);
+  }
+  const symbols = {add:'+', sub:'−', mul:'·', div:':'};
+  const names = {add:'suma', sub:'resta', mul:'multiplicación', div:'división'};
+  let v;
+  if(op==='add') v = m1*Math.pow(10,e1) + m2*Math.pow(10,e2);
+  else if(op==='sub') v = m1*Math.pow(10,e1) - m2*Math.pow(10,e2);
+  else if(op==='mul') v = (m1*m2) * Math.pow(10, e1+e2);
+  else v = (m1/m2) * Math.pow(10, e1-e2);
+  let [mr, er] = normalize(v);
+  /* se descarta el resultado cero y los casos en que ignorar un término daría una respuesta válida */
+  if(op==='add' || op==='sub'){
+    const mayor = Math.max(m1*Math.pow(10,e1), m2*Math.pow(10,e2));
+    if(mr === 0 || Math.abs(mayor/Math.pow(10,er) - mr) <= 0.00051) return genOperacion(diff, op);
+  }
+  /* mantisa y exponente que se muestran en la solución (nunca 10 × 10ⁿ) */
+  let ms = mr, es = er;
+  const igual = Math.abs(mr - Number(mr.toFixed(4))) < 1e-9 ? '' : '≈ ';
+  if(Math.abs(Number(ms.toFixed(4))) >= 10){ ms /= 10; es++; }
+
+  /* pasos de la solución */
+  let steps;
+  if(op==='add' || op==='sub'){
+    const eMax = Math.max(e1,e2);
+    const a1 = m1 * Math.pow(10, e1-eMax);
+    const a2 = m2 * Math.pow(10, e2-eMax);
+    const raw = clean(op==='add' ? a1+a2 : a1-a2);
+    steps = `<ol>
+      <li><strong>Iguala los exponentes</strong> al mayor (10<sup>${fmtExp(eMax)}</sup>): ${sciFromVal(a1,eMax,8)} y ${sciFromVal(a2,eMax,8)}.</li>
+      <li><strong>Opera las mantisas</strong>: ${fmt(a1,8)} ${symbols[op]} ${fmt(a2,8)} = ${fmt(raw,8)} ⇒ ${sciFromVal(raw,eMax,8)}.</li>
+      <li>${(raw>=1&&raw<10)?'La mantisa ya está entre 1 y 10: el resultado ya está normalizado.':'<strong>Normaliza</strong> la mantisa (debe cumplir 1 ≤ a &lt; 10).'}</li>
+      <li>Resultado: <strong>${igual}${sciFromVal(ms,es,4)}</strong>.</li></ol>`;
+  } else {
+    const rawM = clean(op==='mul' ? m1*m2 : m1/m2);
+    const rawE = op==='mul' ? e1+e2 : e1-e2;
+    steps = `<ol>
+      <li><strong>Opera las mantisas</strong>: ${m1s} ${symbols[op]} ${m2s} ${Math.abs(rawM-Number(rawM.toFixed(4)))<1e-9?'=':'≈'} ${fmt(rawM,4)}.</li>
+      <li><strong>${op==='mul'?'Suma':'Resta'} los exponentes</strong>: ${fmtExp(e1)} ${op==='mul'?'+':'−'} (${fmtExp(e2)}) = ${fmtExp(rawE)} ⇒ ${sciFromVal(rawM,rawE,4)}.</li>
+      <li>${(Math.abs(rawM)>=1&&Math.abs(rawM)<10)?'La mantisa ya está entre 1 y 10: no hace falta normalizar.':'<strong>Normaliza</strong> la mantisa (debe cumplir 1 ≤ a &lt; 10).'}</li>
+      <li>Resultado: <strong>${igual}${sciFromVal(ms,es,4)}</strong> <span style="color:var(--ink-3)">(mantisa redondeada, si procede)</span>.</li></ol>`;
+  }
+
+  return {
+    tipo: 'Operaciones',
+    promptHTML: `<p class="exercise-context">Calcula esta ${names[op]} y expresa el resultado en notación científica (puedes redondear la mantisa a 3 decimales):</p>
+      <div class="exercise-prompt big-number">(${sciHTML(m1s,e1)}) ${symbols[op]} (${sciHTML(m2s,e2)})</div>`,
+    fields: 'sci',
+    hints: (op==='add'||op==='sub')
+      ? ['Estima: ¿qué término pesa más? El resultado tendrá un tamaño parecido.',
+         'Mismo exponente y factor común: a·10ⁿ ± b·10ⁿ = (a ± b)·10ⁿ.',
+         `Escribe los dos términos con ${pw(Math.max(e1,e2))}.`]
+      : ['Estima primero el orden de magnitud del resultado.',
+         op==='mul' ? '10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup>.' : '10<sup>a</sup> : 10<sup>b</sup> = 10<sup>a−b</sup>.',
+         `Opera las mantisas: ${m1s} ${symbols[op]} ${m2s}.`],
+    check(ans){ return checkSci(ans, v, (m,ex,mr,er) => diagOp(op,m,ex,m1,e1,m2,e2,mr,er)); },
+    solutionHTML: `<h4>Solución paso a paso</h4>${steps}`
+  };
+}
+
+/* =============== renderizador de ejercicios =============== */
+/* =============== diagnóstico, pistas y nuevos tipos =============== */
+const casi = (a,b) => approx(a,b,1e-9);
+const AVISO = msg => ({ok:false, retry:true, msg});
+const NORMALIZA = 'El <strong>valor</strong> es correcto, pero falta normalizar: la mantisa debe cumplir <strong>1 ≤ |a| &lt; 10</strong>. Corrígelo y vuelve a comprobar (no cuenta como fallo).';
+function sn(v, dec=4){ let [m,e] = normalize(v); if(Math.abs(Number(m.toFixed(dec)))>=10){ m/=10; e++; } return sciHTML(fmt(m,dec), e); }
+function pw(e){ return `10<sup>${fmtExp(e)}</sup>`; }
+function posiciones(n){ return `${n} ${n===1?'posición':'posiciones'}`; }
+
+/* errores típicos al escribir un número en notación científica */
+function diagSci(m, ex, mr, er){
+  if(casi(m,mr) && er!==0 && ex===-er) return '¿Tu número es mayor o menor que 1? Mira qué <strong>signo</strong> le corresponde al exponente.';
+  if(casi(m,mr)) return `La mantisa está bien, pero el exponente no: te has descontado en ${posiciones(Math.abs(ex-er))}. Cuenta saltos de la coma, no ceros.`;
+  if(ex===er) return 'El exponente está bien. Revisa las <strong>cifras de la mantisa</strong> y dónde has puesto la coma.';
+  return '';
+}
+function diagDec(v, target){
+  const k = Math.log10(v/target), e = Math.floor(Math.log10(target));
+  if(!isFinite(k) || Math.abs(k-Math.round(k))>1e-9) return 'Las cifras no coinciden con las de la mantisa. Cópialas en orden y mueve solo la coma.';
+  if(Math.abs(e)>1 && Math.abs(Math.floor(Math.log10(v)) + e) <= 1 && v!==target) return 'Parece que has movido la coma en <strong>sentido contrario</strong>. ¿El número debe ser mayor o menor que 1?';
+  return `Las cifras están bien, pero te has descontado en ${posiciones(Math.abs(Math.round(k)))}.`;
+}
+function diagOp(op, m, ex, m1, e1, m2, e2, mr, er){
+  const val = m*Math.pow(10,ex), es = (mm,ee) => casi(val, clean(mm*Math.pow(10,ee)));
+  if(op==='add' || op==='sub'){
+    const s = op==='add' ? m1+m2 : m1-m2;
+    if(e1!==e2 && es(s, e1+e2)) return 'Has <strong>sumado los exponentes</strong>: eso solo se hace al multiplicar. En sumas y restas se saca factor común una única potencia de 10.';
+    if(e1!==e2 && (es(s,e1) || es(s,e2))) return 'Has operado las mantisas <strong>sin igualar los exponentes</strong>. No son la misma «unidad»: escribe primero los dos números con la misma potencia de 10.';
+    const big = Math.max(m1*Math.pow(10,e1), m2*Math.pow(10,e2));
+    if(casi(val,big)) return 'Has <strong>ignorado uno de los términos</strong>. Aunque sea pequeño, cambia el resultado.';
+  } else if(op==='mul'){
+    if(es(m1*m2, e1*e2)) return `Has <strong>multiplicado los exponentes</strong>. ${pw(3)}·${pw(2)} = ${pw(5)}: cuenta cuántos dieces hay.`;
+    if(es(m1*m2, e1-e2)) return 'En un <strong>producto</strong> los exponentes se suman, no se restan.';
+    if(es(m1+m2, e1+e2)) return 'Las mantisas también se <strong>multiplican</strong>, no se suman.';
+  } else {
+    if(es(m1/m2, e1+e2)) return `En una <strong>división</strong> los exponentes se restan. Cuidado: restar un negativo es sumar.`;
+    if(es(m1/m2, e2-e1)) return 'Has restado los exponentes al revés: es el del numerador menos el del denominador.';
+    if(es(m2/m1, e2-e1)) return 'Has dividido al revés: el primer número entre el segundo.';
+  }
+  if(Math.abs(m-mr)<=0.0005+1e-9) return 'La mantisa está bien. Revisa el <strong>exponente</strong>, sobre todo al normalizar: si la coma va a la izquierda, el exponente sube.';
+  if(ex===er) return 'El exponente está bien. Revisa la <strong>operación con las mantisas</strong> y redondea solo al final (3 decimales).';
+  return '';
+}
+
+/* comprobación común de respuestas en notación científica (tolerancia: 3 decimales en la mantisa) */
+function checkSci(ans, v, diag){
+  const m = parseNum(ans.m), ex = parseInt10(ans.e);
+  if(isNaN(m) || isNaN(ex)) return AVISO('Completa la <strong>mantisa</strong> (puedes usar coma decimal) y el <strong>exponente</strong> (número entero). No cuenta como fallo.');
+  const [mr, er] = normalize(v);
+  if(Math.abs(m*Math.pow(10,ex)/Math.pow(10,er) - mr) <= 0.0005+1e-9){
+    return (Math.abs(m)>=1 && Math.abs(m)<10) ? {ok:true} : AVISO(NORMALIZA);
+  }
+  return {ok:false, msg:(diag && diag(m,ex,mr,er)) || 'No coincide. Haz antes una estimación y repasa el cálculo paso a paso.'};
+}
+
+/* --- comparar y orden de magnitud --- */
+function genComparar(diff){
+  const d = DIFF[diff], kind = choice(['mayor','veces','orden']);
+  const e = (Math.random()<0.5?1:-1)*rnd(d.emin, d.emax);
+  if(kind==='mayor'){
+    const e2 = e + choice(diff===1 ? [-1,1] : [-1,1,0]);
+    let s1 = randMantissaStr(1), s2 = randMantissaStr(1);
+    const v1 = mantissaVal(s1)*Math.pow(10,e), v2 = mantissaVal(s2)*Math.pow(10,e2);
+    if(casi(v1,v2)) return genComparar(diff);
+    const g = v1>v2 ? 0 : 1;
+    return { tipo:'Comparar', fields:'choice', options:[sciHTML(s1,e), sciHTML(s2,e2)],
+      promptHTML:'<p class="exercise-context">¿Cuál de estos dos números es <strong>mayor</strong>?</p>',
+      hints:['Piensa en los tamaños antes de mirar las mantisas.','Con la notación normalizada manda primero el exponente; la mantisa solo decide si los exponentes son iguales.',`Compara ${pw(e)} con ${pw(e2)}.`],
+      check(a){ if(a.c==null) return AVISO('Elige una opción.'); return +a.c===g ? {ok:true} : {ok:false, msg:'Compara <strong>primero los exponentes</strong> (recuerda que −3 es mayor que −5) y solo si son iguales, las mantisas.'}; },
+      solutionHTML:`<h4>Solución</h4><ol><li>Exponentes: ${fmtExp(e)} y ${fmtExp(e2)}.</li><li>${e===e2?'Son iguales: decide la mantisa.':'Son distintos: es mayor el número con el exponente mayor.'}</li><li>El mayor es ${g?sciHTML(s2,e2):sciHTML(s1,e)}.</li></ol>` };
+  }
+  if(kind==='veces'){
+    const b = choice([1.2,1.5,2,2.5,3,4]), k = choice(diff===1?[2,3]:[2,3,4,5,8]);
+    const a = clean(b*k), [am,ae] = normalize(a), eb = e, ea = eb + rnd(2,4);
+    const A = a*Math.pow(10,ea), B = b*Math.pow(10,eb), q = clean(A/B);
+    return { tipo:'Orden de magnitud', fields:'sci',
+      promptHTML:`<p class="exercise-context">¿Cuántas veces es mayor el primer número que el segundo? Responde en notación científica.</p><div class="exercise-prompt big-number">${sciHTML(fmt(am), ae+ea)} &nbsp;y&nbsp; ${sciHTML(fmt(b),eb)}</div>`,
+      hints:['«Cuántas veces mayor» no es «cuánto más»: ¿qué operación responde a esa pregunta?',`Es un cociente: ${pw('a')} : ${pw('b')} = ${pw('a−b')}.`,`Divide las mantisas: ${fmt(am)} : ${fmt(b)}.`],
+      check(ans){ return checkSci(ans, q, (m,ex)=> casi(m*Math.pow(10,ex), clean(A-B)) ? 'Has restado. «Cuántas veces» se calcula <strong>dividiendo</strong>.' : casi(m*Math.pow(10,ex), 1/q) ? 'Has dividido al revés.' : ''); },
+      solutionHTML:`<h4>Solución</h4><ol><li>Se divide: (${sciHTML(fmt(am),ae+ea)}) : (${sciHTML(fmt(b),eb)}).</li><li>Resultado: <strong>${sn(q)}</strong> veces.</li></ol>` };
+  }
+  const s = randMantissaStr(1);
+  return { tipo:'Orden de magnitud', fields:'int', label:'Orden de magnitud: 10 elevado a',
+    promptHTML:`<p class="exercise-context">Indica el orden de magnitud (criterio: la potencia de 10 de su notación científica).</p><div class="exercise-prompt big-number">${decimalString(s,e)}</div>`,
+    hints:['¿El número es mayor o menor que 1?','Escríbelo en notación científica: el orden de magnitud es la potencia de 10.','Localiza la primera cifra distinta de cero y cuenta los saltos de la coma.'],
+    check(a){ const n = parseInt10(a.n); if(isNaN(n)) return AVISO('Escribe un número entero (el exponente). No cuenta como fallo.');
+      return n===e ? {ok:true} : {ok:false, msg: n===-e ? 'Revisa el <strong>signo</strong>: ¿el número es grande o pequeño?' : `Te has descontado en ${posiciones(Math.abs(n-e))}.`}; },
+    solutionHTML:`<h4>Solución</h4><ol><li>${decimalString(s,e)} = ${sciHTML(s,e)}.</li><li>Orden de magnitud: <strong>${pw(e)}</strong>.</li></ol>` };
+}
+
+/* --- potencias, raíces y errores --- */
+function genPotencias(diff){
+  const kind = choice(diff===1 ? ['pot','raiz'] : ['pot','raiz','error']);
+  if(kind==='pot'){
+    const a = choice([2,3,4,5,1.5,2.5]), k = diff===1 ? 2 : choice([2,3]), n = (Math.random()<0.5?1:-1)*rnd(2,diff+3);
+    const v = clean(Math.pow(a,k))*Math.pow(10,n*k);
+    return { tipo:'Potencias', fields:'sci',
+      promptHTML:`<p class="exercise-context">Calcula y expresa en notación científica (redondea la mantisa a 3 decimales si hace falta).</p><div class="exercise-prompt big-number">(${sciHTML(fmt(a),n)})<sup>${k}</sup></div>`,
+      hints:['El exponente de fuera afecta a la mantisa y también a la potencia de 10.','(a·b)<sup>k</sup> = a<sup>k</sup>·b<sup>k</sup> y (10<sup>n</sup>)<sup>k</sup> = 10<sup>n·k</sup>.',`Calcula ${fmt(a)}<sup>${k}</sup>.`],
+      check(ans){ return checkSci(ans, v, (m,ex,mr,er)=> casi(m*Math.pow(10,ex), a*Math.pow(10,n*k)) ? 'Has olvidado elevar la <strong>mantisa</strong>.' : casi(m*Math.pow(10,ex), Math.pow(a,k)*Math.pow(10,n+k)) ? 'Potencia de una potencia: los exponentes se <strong>multiplican</strong>.' : diagSci(m,ex,mr,er)); },
+      solutionHTML:`<h4>Solución</h4><ol><li>${fmt(a)}<sup>${k}</sup> = ${fmt(Math.pow(a,k))} y (${pw(n)})<sup>${k}</sup> = ${pw(n*k)}.</li><li>Resultado: <strong>${sn(v)}</strong>.</li></ol>` };
+  }
+  if(kind==='raiz'){
+    const r = choice([1.2,1.5,2,2.5,3]), a = clean(r*r), n = (Math.random()<0.5?1:-1)*rnd(1,diff+1), v = r*Math.pow(10,n);
+    return { tipo:'Raíces', fields:'sci',
+      promptHTML:`<p class="exercise-context">Calcula y expresa en notación científica.</p><div class="exercise-prompt big-number">√(${sciHTML(fmt(a),2*n)})</div>`,
+      hints:['El resultado, multiplicado por sí mismo, debe dar el radicando.','√(a·10<sup>n</sup>) = √a · 10<sup>n/2</sup>, si n es par.',`Calcula √${fmt(a)}.`],
+      check(ans){ return checkSci(ans, v, (m,ex,mr,er)=> casi(m,a) ? 'Falta hacer la raíz de la <strong>mantisa</strong>.' : ex===2*n ? 'La raíz cuadrada <strong>divide entre 2</strong> el exponente.' : diagSci(m,ex,mr,er)); },
+      solutionHTML:`<h4>Solución</h4><ol><li>√${fmt(a)} = ${fmt(r)} y √${pw(2*n)} = ${pw(n)}.</li><li>Resultado: <strong>${sn(v)}</strong>.</li></ol>` };
+  }
+  const [V,v,txt] = choice([[48327,48000,'habitantes de un municipio'],[1263400,1300000,'euros de un presupuesto'],[7854,8000,'asistentes a un festival'],[316.7,320,'millones de euros de exportaciones'],[0.04763,0.048,'(tasa expresada en tanto por uno)'],[23876,24000,'visitas a una web']]);
+  const er = Math.abs(V-v)/V*100;
+  return { tipo:'Error relativo', fields:'num', label:'Error relativo (%)',
+    promptHTML:`<p class="exercise-context">El valor exacto es ${fmt(V)} y se redondea a ${fmt(v)} ${txt}. ¿Cuál es el error relativo en %? Redondea a 2 decimales.</p>`,
+    hints:['Primero calcula cuánto te has equivocado y después compáralo con el valor exacto.','ε<sub>a</sub> = |V − v| y ε<sub>r</sub> = ε<sub>a</sub> / |V|.',`ε<sub>a</sub> = |${fmt(V)} − ${fmt(v)}|.`],
+    check(a){ const x = parseNum(a.n); if(isNaN(x)) return AVISO('Escribe solo el número del porcentaje, sin el símbolo %. No cuenta como fallo.');
+      if(Math.abs(x-er)<=0.005+1e-9) return {ok:true};
+      return {ok:false, msg: Math.abs(x-Math.abs(V-v))<0.005 ? 'Eso es el error <strong>absoluto</strong>. Divídelo entre el valor exacto.' : Math.abs(x-er/100)<0.0005 ? 'Falta pasar a porcentaje: multiplica por 100.' : 'Divide el error absoluto entre el valor <strong>exacto</strong> y multiplica por 100.'}; },
+    solutionHTML:`<h4>Solución</h4><ol><li>ε<sub>a</sub> = |${fmt(V)} − ${fmt(v)}| = ${fmt(Math.abs(V-v))}.</li><li>ε<sub>r</sub> = ${fmt(Math.abs(V-v))} / ${fmt(V)} ≈ <strong>${fmt(er,2)} %</strong>.</li></ol>` };
+}
+
+/* --- problemas de ciencias sociales (datos ficticios) --- */
+function genProblema(diff){
+  const q = choice([2,2.5,3,4,5,6,8]), p = choice([1.2,1.5,2,3,4,5]), k = rnd(0,diff-1);
+  const prod = clean(q*p);
+  const sc = (v,e) => { const [m,x] = normalize(v*Math.pow(10,e)); return sciHTML(fmt(m),x); };
+  const t = choice([
+    {txt:`Un país imaginario tiene un PIB de ${sc(prod,11+k)} € y ${sc(p,7+k)} habitantes. Calcula el PIB por habitante, en euros.`, v:q*1e4, u:'€ por habitante', op:'PIB : población'},
+    {txt:`La deuda de una comunidad imaginaria es de ${sc(prod,9+k)} € y viven en ella ${sc(p,6+k)} personas. ¿Qué deuda corresponde a cada una, en euros?`, v:q*1e3, u:'€ por persona', op:'deuda : población'},
+    {txt:`Una publicación recibe ${sc(q,5+k)} visitas y la comparte el ${fmt(p)} % de quienes la ven. ¿Cuántas personas la comparten?`, v:q*1e5*Math.pow(10,k)*p/100, u:'personas', op:`visitas · ${fmt(p/100,4)}`},
+    {txt:`${sc(p,5+k)} hogares gastan de media ${sc(q,3)} € al año en alimentación. ¿Cuál es el gasto total, en euros?`, v:p*q*Math.pow(10,8+k), u:'€', op:'hogares · gasto medio'}
+  ]);
+  const v = clean(t.v);
+  return { tipo:'Problema de ciencias sociales', fields:'sci',
+    promptHTML:`<p class="exercise-prompt" style="font-size:var(--text-base)">${t.txt}</p><p class="exercise-context">Da el resultado en notación científica y prepara una frase que lo interprete (con unidades).</p>`,
+    hints:['Antes de operar, estima: ¿esperas decenas, miles o millones?','Decide la operación: repartir es dividir; calcular un total o un porcentaje es multiplicar.',`La operación es: ${t.op}.`],
+    check(ans){ return checkSci(ans, v, diagSci); },
+    solutionHTML:`<h4>Solución</h4><ol><li>Operación: ${t.op}.</li><li>Resultado: <strong>${sn(v)} ${t.u}</strong>.</li><li>Interpretación: escribe qué significa esa cifra y comprueba que el orden de magnitud es razonable. Una media no dice cómo se reparte la cantidad.</li></ol>` };
+}
+
+/* --- detectar el error --- */
+function genDetecta(diff){
+  const a = choice([4,5,6,7,8]), b = choice([3,4,5,6]), n = rnd(3,diff+4), k = rnd(1,2);
+  const x = rnd(1,4), y = rnd(2,5);
+  const E = {
+    norm:'La mantisa del resultado no está normalizada', ig:'Se han operado las mantisas sin igualar los exponentes',
+    mult:'Se han multiplicado los exponentes', signo:'Se ha calculado mal la resta con un exponente negativo',
+    sube:'Al normalizar, el exponente se ha movido en sentido contrario'
+  };
+  const casos = [
+    ['ig', `${sciHTML(x,n)} + ${sciHTML(y,n-k)} = ${sciHTML(x+y,n)}`, sn(x*10**n + y*10**(n-k))],
+    ['mult', `(${sciHTML(2,n)}) · (${sciHTML(3,k+1)}) = ${sciHTML(6,n*(k+1))}`, sciHTML(6,n+k+1)],
+    ['signo', `(${sciHTML(8,n)}) : (${sciHTML(2,-k)}) = ${sciHTML(4,n-k)}`, sciHTML(4,n+k)],
+    ['norm', `(${sciHTML(a,n)}) · (${sciHTML(b,k)}) = ${sciHTML(a*b,n+k)} &nbsp;(resultado final)`, sn(a*b*10**(n+k))],
+    ['sube', `(${sciHTML(a,n)}) · (${sciHTML(b,k)}) = ${sciHTML(a*b,n+k)} = ${sciHTML(fmt(a*b/10),n+k-1)}`, sn(a*b*10**(n+k))]
+  ];
+  const [key, mal, bien] = choice(casos);
+  const otras = Object.keys(E).filter(x=>x!==key).sort(()=>Math.random()-0.5).slice(0,2);
+  const keys = [key,...otras].sort(()=>Math.random()-0.5);
+  return { tipo:'Detecta el error', fields:'choice', options:keys.map(x=>E[x]),
+    promptHTML:`<p class="exercise-context">Esta resolución tiene un error. ¿Cuál es?</p><div class="exercise-prompt" style="font-size:var(--text-lg)">${mal}</div>`,
+    hints:['Rehaz tú el cálculo y compara línea a línea.','Revisa tres cosas: exponentes iguales al sumar, reglas de potencias y mantisa entre 1 y 10.','Calcula tú el resultado correcto y compáralo, mantisa y exponente, con el propuesto.'],
+    check(x){ if(x.c==null) return AVISO('Elige una opción.'); return keys[+x.c]===key ? {ok:true} : {ok:false, msg:'Ese no es el fallo de esta resolución. Rehaz el cálculo y compara.'}; },
+    solutionHTML:`<h4>Solución</h4><ol><li>Error: <strong>${E[key]}</strong>.</li><li>Resultado correcto: ${bien}.</li></ol>` };
+}
+
+/* =============== campos, motor de práctica =============== */
+function inputsHTML(id, q){
+  if(q.fields==='choice') return `<fieldset class="choices"><legend class="sr">Opciones</legend>${q.options.map((o,i)=>`<label class="choice"><input type="radio" name="${id}-c" value="${i}"> <span>${o}</span></label>`).join('')}</fieldset>`;
+  if(q.fields==='int' || q.fields==='num') return `<div class="answer-row"><label for="${id}-n">${q.label}</label><input type="text" id="${id}-n" autocomplete="off" inputmode="${q.fields==='int'?'text':'decimal'}"></div>`;
+  if(q.fields==='sci') return `<div class="answer-row"><label>Respuesta:</label>
+    <span class="sci-input"><input type="text" id="${id}-m" placeholder="mantisa" autocomplete="off" inputmode="decimal" aria-label="Mantisa">
+    <span class="times-ten">× 10<sup><input type="text" class="exp-input" id="${id}-e" placeholder="exp." autocomplete="off" aria-label="Exponente"></sup></span></span></div>`;
+  if(q.fields==='mag') return `<div class="answer-row"><label>Respuesta:</label>
+    <span class="sci-input"><input type="text" id="${id}-m" placeholder="nueva mantisa" autocomplete="off" inputmode="decimal" aria-label="Nueva mantisa">
+    <span class="times-ten">× 10<sup>${fmtExp(q.fieldExp)}</sup></span></span></div>`;
+  return `<div class="answer-row"><label>Respuesta:</label><input type="text" id="${id}-d" placeholder="número decimal completo" style="width:280px" autocomplete="off" inputmode="decimal" aria-label="Número decimal"></div>`;
+}
+function readAnswers(id){
+  const g = k => { const el = document.getElementById(`${id}-${k}`); return el ? el.value : null; };
+  const c = document.querySelector(`input[name="${id}-c"]:checked`);
+  return {m:g('m'), e:g('e'), d:g('d'), n:g('n'), c:c ? c.value : null};
+}
+function showFeedback(fb, res, okText){
+  fb.classList.remove('ok','bad','warn');
+  fb.classList.add('show', res.ok ? 'ok' : res.retry ? 'warn' : 'bad');
+  fb.innerHTML = res.ok ? okText : res.retry ? res.msg : '<strong>No es correcto.</strong> ' + res.msg;
+}
+
+function makeTrainer(containerId, generator){
+  const box = document.getElementById(containerId);
+  const state = {ok:0, hinted:0, bad:0, streak:0, answered:false, hint:0, q:null};
+  const score = () => `<span>✔ Aciertos sin pista: <b class="chip-ok">${state.ok}</b></span>
+    <span>💡 Con pista: <b>${state.hinted}</b></span>
+    <span>✘ Fallos: <b class="chip-bad">${state.bad}</b></span>
+    <span>Racha: <b class="streak-flame">${state.streak}${state.streak>=3?' 🔥':''}</b></span>`;
+  const updateScore = () => box.querySelector('.score-bar').innerHTML = score();
+
+  function render(){
+    state.q = generator(); state.answered = false; state.hint = 0;
+    const id = containerId;
+    box.innerHTML = `
+      ${state.q.promptHTML}
+      ${inputsHTML(id, state.q)}
+      <div class="btn-row">
+        <button class="action btn-primary" id="${id}-check">Comprobar</button>
+        <button class="action btn-ghost" id="${id}-hint">💡 Pista (0/3)</button>
+        <button class="action btn-ghost" id="${id}-sol">Ver solución</button>
+        <button class="action btn-ghost" id="${id}-next">Nueva pregunta →</button>
+      </div>
+      <div class="feedback" id="${id}-fb" role="status"></div>
+      <div class="hint-box" id="${id}-hb" role="status"></div>
+      <div class="solution" id="${id}-sb">${state.q.solutionHTML}</div>
+      <div class="score-bar">${score()}</div>`;
+    $(`#${id}-check`).addEventListener('click', check);
+    $(`#${id}-hint`).addEventListener('click', ()=>{
+      if(state.hint >= 3) return;
+      const titulo = ['Piensa','Recuerda la propiedad','Primer paso'][state.hint];
+      const hb = $(`#${id}-hb`);
+      hb.insertAdjacentHTML('beforeend', `<p><strong>${titulo}:</strong> ${state.q.hints[state.hint]}</p>`);
+      hb.classList.add('show'); state.hint++;
+      $(`#${id}-hint`).textContent = `💡 Pista (${state.hint}/3)`;
+    });
+    $(`#${id}-sol`).addEventListener('click', ()=>{
+      $(`#${id}-sb`).classList.add('show');
+      if(!state.answered){ state.answered = true; state.bad++; state.streak = 0; updateScore(); }
+    });
+    $(`#${id}-next`).addEventListener('click', render);
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if(ev.key === 'Enter'){ ev.preventDefault(); check(); } }));
+  }
+  function check(){
+    const res = state.q.check(readAnswers(containerId));
+    const fb = $(`#${containerId}-fb`);
+    if(res.ok){
+      showFeedback(fb, res, state.answered ? 'Correcto. Ya no suma, porque habías fallado o visto la solución.' : choice(['¡Correcto! 🎉','¡Muy bien! ✅','¡Exacto! 👏','¡Perfecto! 🙌']));
+      if(!state.answered){ state.hint ? state.hinted++ : state.ok++; state.streak++; }
+      state.answered = true;
+    } else {
+      showFeedback(fb, res);
+      if(res.retry) return;
+      if(!state.answered){ state.bad++; state.streak = 0; }
+      state.answered = true;
+    }
+    updateScore();
+  }
+  return {render};
+}
+
+/* =============== reto final =============== */
+const TEMAS = {
+  sci:{nombre:'Número → Notación', gen:()=>genConvToSci(currentDiff), consejo:'Cuenta saltos de la coma y decide antes el signo: ¿grande o pequeño?'},
+  dec:{nombre:'Notación → Número', gen:()=>genSciToDec(currentDiff), consejo:'Exponente positivo, coma a la derecha; negativo, a la izquierda. Comprueba volviendo atrás.'},
+  mag:{nombre:'Cambiar el exponente', gen:()=>genMagnitud(currentDiff), consejo:'La mantisa y la potencia se compensan: si una crece, la otra disminuye.'},
+  op:{nombre:'Operaciones', gen:()=>genOperacion(currentDiff,'mix'), consejo:'Sumas y restas: mismo exponente. Productos y cocientes: números con números y potencias con potencias.'},
+  comp:{nombre:'Comparar y orden de magnitud', gen:()=>genComparar(currentDiff), consejo:'Primero manda el exponente. «Cuántas veces» se calcula dividiendo.'},
+  pot:{nombre:'Potencias, raíces y errores', gen:()=>genPotencias(currentDiff), consejo:'El exponente de fuera afecta a la mantisa y a la potencia de 10.'},
+  prob:{nombre:'Problemas sociales', gen:()=>genProblema(currentDiff), consejo:'Lee qué se reparte y entre quién, estima y añade unidades.'},
+  det:{nombre:'Detecta el error', gen:()=>genDetecta(currentDiff), consejo:'Rehaz el cálculo antes de mirar la resolución propuesta.'}
+};
+const CLAVE = 'nc-repaso';
+function leerRepaso(){ try{ return JSON.parse(localStorage.getItem(CLAVE)) || {}; }catch(_){ return {}; } }
+function anotarRepaso(t, ok){
+  const r = leerRepaso(); r[t] = Math.max(0, (r[t]||0) + (ok ? -1 : 1));
+  try{ localStorage.setItem(CLAVE, JSON.stringify(r)); }catch(_){}
+}
+function mezclar(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function makeReto(containerId){
+  const box = document.getElementById(containerId), id = containerId;
+  let plan, results, q, answered, falladas;
+  const TODOS = Object.keys(TEMAS);
+  function start(temas){
+    /* 10 preguntas repartidas: todos los tipos aparecen antes de repetir */
+    plan = [];
+    while(plan.length < 10) plan.push(...mezclar(temas.slice()));
+    plan = plan.slice(0,10); results = []; falladas = []; next();
+  }
+  function progressHTML(){
+    return `<div class="reto-progress" aria-label="Progreso del reto">${plan.map((_,i)=>`<div class="dot${i<results.length ? (results[i]?' ok':' bad') : i===results.length?' now':''}"></div>`).join('')}</div>`;
+  }
+  function next(){
+    if(results.length >= plan.length) return finish();
+    q = TEMAS[plan[results.length]].gen(); answered = false;
+    box.innerHTML = `
+      <p class="exercise-context" style="font-weight:600;color:var(--accent)">Pregunta ${results.length+1} de ${plan.length} · ${q.tipo}</p>
+      ${progressHTML()}
+      ${q.promptHTML}
+      ${inputsHTML(id, q)}
+      <div class="btn-row"><button class="action btn-primary" id="${id}-check">Comprobar</button></div>
+      <div class="feedback" id="${id}-fb" role="status"></div>
+      <div class="solution" id="${id}-sb">${q.solutionHTML}</div>`;
+    const btn = $(`#${id}-check`);
+    btn.addEventListener('click', () => answered ? next() : check());
+    btn.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.repeat) ev.preventDefault(); });
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if(ev.key === 'Enter' && !answered){ ev.preventDefault(); if(!ev.repeat) check(); } }));
+    const first = box.querySelector('input'); if(first) first.focus();
+  }
+  function check(){
+    const res = q.check(readAnswers(id));
+    showFeedback($(`#${id}-fb`), res, '¡Correcto! ✅');
+    if(res.retry) return;
+    answered = true;
+    const tema = plan[results.length];
+    results.push(!!res.ok); anotarRepaso(tema, res.ok);
+    if(!res.ok){
+      $(`#${id}-sb`).classList.add('show');
+      falladas.push({tema, prompt:q.promptHTML, options:q.options, sol:q.solutionHTML, msg:res.msg});
+    }
+    const btn = $(`#${id}-check`);
+    btn.textContent = results.length >= plan.length ? 'Ver resultado final →' : 'Siguiente pregunta →';
+    btn.focus();
+  }
+  function finish(){
+    const score = results.filter(Boolean).length;
+    const temas = [...new Set(falladas.map(f=>f.tema))];
+    const msg = score >= 9 ? '¡Excelente! Dominas la notación científica. 🏅' : score >= 7 ? '¡Muy bien! Solo te falta pulir algún detalle. 💪' : score >= 5 ? 'Vas por buen camino.' : 'No te desanimes: repasa la guía y vuelve a intentarlo.';
+    box.innerHTML = `
+      ${progressHTML()}
+      <div class="reto-final"><div class="nota">${score} / ${plan.length}</div><p>${msg}</p></div>
+      ${temas.length ? `<h3 class="rev-title">Qué repasar</h3><ul class="rev-list">${temas.map(t=>`<li><strong>${TEMAS[t].nombre}:</strong> ${TEMAS[t].consejo}</li>`).join('')}</ul>
+      <h3 class="rev-title">Preguntas falladas</h3>${falladas.map((f,i)=>`<details class="rev"><summary>${i+1}. ${TEMAS[f.tema].nombre}</summary>${f.prompt}${f.options?`<ul class="rev-list">${f.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}<p class="rev-msg">${f.msg}</p><div class="solution show">${f.sol}</div></details>`).join('')}` : ''}
+      <div class="btn-row" style="justify-content:center;margin-top:var(--s6)">
+        ${temas.length ? `<button class="action btn-primary" id="${id}-fix">Practicar lo fallado</button>` : ''}
+        <button class="action ${temas.length?'btn-ghost':'btn-primary'}" id="${id}-again">Repetir el reto</button>
+      </div>`;
+    $(`#${id}-again`).addEventListener('click', () => start(TODOS));
+    if(temas.length) $(`#${id}-fix`).addEventListener('click', () => start(temas));
+  }
+  function renderIntro(){
+    const r = leerRepaso(), pend = TODOS.filter(t => r[t] > 0).sort((a,b)=>r[b]-r[a]).slice(0,3);
+    box.innerHTML = `
+      <div class="reto-final">
+        <p style="font-size:var(--text-base);color:var(--ink)">10 preguntas repartidas entre todos los tipos · nivel <strong>${{1:'Básico',2:'Intermedio',3:'Avanzado'}[currentDiff]}</strong>.</p>
+        ${pend.length ? `<p>En este dispositivo tienes pendiente repasar: <strong>${pend.map(t=>TEMAS[t].nombre).join(', ')}</strong>.</p>` : ''}
+        <div class="btn-row" style="justify-content:center;margin-top:var(--s6)">
+          <button class="action btn-primary" id="${id}-start">Comenzar el reto</button>
+          ${pend.length ? `<button class="action btn-ghost" id="${id}-old">Practicar lo pendiente</button>` : ''}
+        </div>
+      </div>`;
+    $(`#${id}-start`).addEventListener('click', () => start(TODOS));
+    if(pend.length) $(`#${id}-old`).addEventListener('click', () => start(pend));
+  }
+  return {render: renderIntro};
+}
+
+/* =============== instancias =============== */
+const trainers = {
+  'ex-a-sci': makeTrainer('ex-a-sci', () => genConvToSci(currentDiff)),
+  'ex-a-dec': makeTrainer('ex-a-dec', () => genSciToDec(currentDiff)),
+  'ex-magnitud': makeTrainer('ex-magnitud', () => genMagnitud(currentDiff)),
+  'ex-operaciones': makeTrainer('ex-operaciones', () => genOperacion(currentDiff, $('#op-select') ? $('#op-select').value : 'mix')),
+  'ex-comparar': makeTrainer('ex-comparar', () => genComparar(currentDiff)),
+  'ex-potencias': makeTrainer('ex-potencias', () => genPotencias(currentDiff)),
+  'ex-problemas': makeTrainer('ex-problemas', () => genProblema(currentDiff)),
+  'ex-detecta': makeTrainer('ex-detecta', () => genDetecta(currentDiff)),
+  'ex-reto': makeReto('ex-reto')
+};
+function regenAll(){ Object.values(trainers).forEach(t => t.render()); }
+regenAll();
+$('#op-select').addEventListener('change', () => trainers['ex-operaciones'].render());
+
+/* =============== pestañas =============== */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* =============== tema claro/oscuro =============== */
+let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('#icon-moon').style.display = dark ? 'none' : 'block';
+  $('#icon-sun').style.display = dark ? 'block' : 'none';
+}
+$('#theme-btn').addEventListener('click', () => { dark = !dark; applyTheme(); });
+applyTheme();
+</script>
+<template id="app-ca">
+
+<header>
+  <div class="logo" aria-hidden="true">
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-label="Logotip ×10ⁿ">
+      <rect x="1.5" y="1.5" width="43" height="43" rx="11" stroke="var(--accent)" stroke-width="3"/>
+      <text x="9" y="31" font-family="Cabinet Grotesk, sans-serif" font-weight="800" font-size="19" fill="var(--accent)">10</text>
+      <circle cx="35" cy="14" r="4.5" fill="var(--amber)"/>
+    </svg>
+  </div>
+  <div class="title-block">
+    <h1>Entrenador de Notació Científica</h1>
+    <p>Matemàtiques · 1r de Batxillerat</p>
+  </div>
+  <div class="header-tools">
+    <div class="diff-select">
+      <label for="difficulty">Nivell</label>
+      <select id="difficulty" aria-label="Nivell de dificultat">
+        <option value="1">Bàsic</option>
+        <option value="2" selected>Intermedi</option>
+        <option value="3">Avançat</option>
+      </select>
+    </div>
+    <select id="lang-select" aria-label="Idioma / Llengua / Language">
+      <option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option>
+    </select>
+    <button id="theme-btn" aria-label="Canvia entre tema clar i fosc" title="Tema clar/fosc">
+      <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Seccions de l'entrenador">
+  <button class="tab-btn active" data-tab="teoria">📖 Guia teòrica</button>
+  <button class="tab-btn" data-tab="a-sci">Nombre → Notació</button>
+  <button class="tab-btn" data-tab="a-dec">Notació → Nombre</button>
+  <button class="tab-btn" data-tab="magnitud">Canviar l'exponent</button>
+  <button class="tab-btn" data-tab="operaciones">Operacions</button>
+  <button class="tab-btn" data-tab="comparar">Comparar i ordre</button>
+  <button class="tab-btn" data-tab="potencias">Potències i errors</button>
+  <button class="tab-btn" data-tab="problemas">Problemes</button>
+  <button class="tab-btn" data-tab="detecta">Detecta l'error</button>
+  <button class="tab-btn" data-tab="reto">🏆 Repte final</button>
+</nav>
+
+<main>
+
+<!-- ==================== TEORÍA ==================== -->
+<section class="panel active" id="panel-teoria">
+  <div class="formula-hero">
+    <div class="formula"><span class="m">a</span> × 10<sup class="e">n</sup></div>
+    <p>Un nombre està en <strong>notació científica</strong> quan s'escriu com una mantissa multiplicada per una potència de deu.</p>
+    <div class="leyenda">
+      <span><b class="m">a</b> = mantissa, amb <b>1 ≤ |a| &lt; 10</b> (una sola xifra diferent de zero abans de la coma; a és negativa si el nombre ho és)</span>
+      <span><b class="e">n</b> = exponent, un nombre <b>enter</b> (positiu o negatiu)</span>
+    </div>
+  </div>
+
+  <p class="nota-teoria">Si 1 ≤ |nombre| &lt; 10, l'exponent és 0: 3,5 = 3,5 × 10<sup>0</sup>. El zero no té notació científica normalitzada.</p>
+  <h2 class="section">Com convertir un nombre</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <span class="tag blue">Nombres grans → exponent positiu</span>
+      <p>Desplaça la coma cap a l'<strong>esquerra</strong> fins a deixar una sola xifra diferent de zero al davant. El nombre de posicions desplaçades és l'exponent, amb signe <strong>positiu</strong>.</p>
+      <div class="ejemplo">
+        149.600.000.000 m (distància Terra–Sol)<br>
+        La coma es mou <b>11 posicions</b> cap a l'esquerra →
+        <span class="sci"><b>1,496 × 10<sup>11</sup></b> m</span>
+      </div>
+    </div>
+    <div class="mini-card">
+      <span class="tag blue">Nombres petits → exponent negatiu</span>
+      <p>Desplaça la coma cap a la <strong>dreta</strong> fins a passar la primera xifra diferent de zero. El nombre de posicions desplaçades és l'exponent, amb signe <strong>negatiu</strong>.</p>
+      <div class="ejemplo">
+        0,00000012 m (mida d'un virus)<br>
+        La coma es mou <b>7 posicions</b> cap a la dreta →
+        <span class="sci"><b>1,2 × 10<sup>−7</sup></b> m</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">L'escala de l'univers</h2>
+  <p style="font-size:var(--text-sm);color:var(--ink-2)">La notació científica permet comparar magnituds extremes d'un cop d'ull: n'hi ha prou de mirar l'exponent, que indica l'<strong>ordre de magnitud</strong>. En aquesta eina l'ordre de magnitud és la potència de 10 de la notació científica (alguns llibres arrodoneixen a la potència següent si a ≥ √10 ≈ 3,16).</p>
+  <div class="escala">
+    <div class="escala-item"><span class="sci">9,1 × 10<sup>−31</sup> kg</span>massa de l'electró</div>
+    <div class="escala-item"><span class="sci">5,3 × 10<sup>−11</sup> m</span>radi de l'àtom d'H</div>
+    <div class="escala-item"><span class="sci">2 × 10<sup>−6</sup> m</span>mida d'un bacteri</div>
+    <div class="escala-item"><span class="sci">7 × 10<sup>−5</sup> m</span>gruix d'un cabell</div>
+    <div class="escala-item"><span class="sci">8,3 × 10<sup>9</sup></span>població mundial (aprox.)</div>
+    <div class="escala-item"><span class="sci">3 × 10<sup>8</sup> m/s</span>velocitat de la llum (aprox.)</div>
+    <div class="escala-item"><span class="sci">5,97 × 10<sup>24</sup> kg</span>massa de la Terra</div>
+    <div class="escala-item"><span class="sci">9,5 × 10<sup>20</sup> m</span>diàmetre de la Via Làctia</div>
+  </div>
+
+  <h2 class="section">Canviar l'exponent (la regla del balancí)</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3>⚖️ La regla</h3>
+      <p>De vegades convé escriure el mateix nombre amb <strong>un altre exponent</strong> (per exemple, per sumar o restar). El valor no canvia si ho compensem: <strong>quan l'exponent puja, la mantissa baixa</strong> (i a l'inrevés), com un balancí.</p>
+      <ul>
+        <li>Si l'exponent <strong>puja k unitats</strong> → la coma de la mantissa es mou <strong>k posicions cap a l'esquerra</strong>.</li>
+        <li>Si l'exponent <strong>baixa k unitats</strong> → la coma de la mantissa es mou <strong>k posicions cap a la dreta</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h3>✏️ Exemple</h3>
+      <p>Volem expressar <span class="sci">2,43 × 10<sup>2</sup></span> amb exponent 3:</p>
+      <div class="ejemplo">
+        L'exponent puja 1 unitat (de 2 a 3); per tant, la coma es mou 1 posició cap a l'esquerra:<br>
+        <span class="sci"><b>2,43 × 10<sup>2</sup> = 0,243 × 10<sup>3</sup></b></span>
+      </div>
+      <p style="margin-top:var(--s3)">Totes dues expressions valen 243. Compte: <span class="sci">0,243 × 10<sup>3</sup></span> <strong>no</strong> està en notació científica estricta (la mantissa és menor que 1), però és un pas intermedi imprescindible en sumes i restes.</p>
+    </div>
+  </div>
+
+  <h2 class="section">Operacions en notació científica</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3>➕ Suma i ➖ resta</h3>
+      <ol>
+        <li><strong>Iguala els exponents</strong> (fes servir la regla del balancí; sol ser còmode passar-ho tot a l'exponent més gran).</li>
+        <li>Suma o resta <strong>només les mantisses</strong>.</li>
+        <li><strong>Normalitza</strong> el resultat si cal (mantissa entre 1 i 10).</li>
+      </ol>
+      <div class="ejemplo">
+        <span class="sci">9,76 × 10<sup>3</sup> + 2,43 × 10<sup>2</sup></span><br>
+        = <span class="sci">9,76 × 10<sup>3</sup> + 0,243 × 10<sup>3</sup></span><br>
+        = <span class="sci">10,003 × 10<sup>3</sup></span> = <span class="sci"><b>1,0003 × 10<sup>4</sup></b></span>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h3>✖️ Multiplicació i ➗ divisió</h3>
+      <ol>
+        <li><strong>Multiplica (o divideix) les mantisses</strong> entre elles.</li>
+        <li><strong>Suma (o resta) els exponents</strong>: 10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup> i 10<sup>a</sup> / 10<sup>b</sup> = 10<sup>a−b</sup>.</li>
+        <li><strong>Normalitza</strong> el resultat si cal.</li>
+      </ol>
+      <div class="ejemplo">
+        <span class="sci">(4 × 10<sup>5</sup>) · (6 × 10<sup>−2</sup>)</span>
+        = <span class="sci">24 × 10<sup>3</sup></span>
+        = <span class="sci"><b>2,4 × 10<sup>4</sup></b></span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">Calculadora, arrodoniment i error</h2>
+  <div class="grid-2">
+    <div class="mini-card"><h3>🧮 Calculadora</h3><p>Per a <span class="sci">3 × 10<sup>8</sup></span> prem <strong>3</strong>, la tecla <strong>×10ˣ</strong> (o EXP) i <strong>8</strong>. No teclegis a més «× 10». Si la pantalla mostra <strong>3E8</strong>, vol dir <span class="sci">3 × 10<sup>8</sup></span>: anota-ho d'aquesta manera, no com a 3E8.</p></div>
+    <div class="mini-card"><h3>🎯 Arrodoniment i error</h3><p>No arrodoneixis els passos intermedis. Si V és el valor exacte i v l'aproximat: error absolut ε<sub>a</sub> = |V − v|; error relatiu ε<sub>r</sub> = ε<sub>a</sub> / |V|. Les xifres significatives indiquen amb quina precisió es coneix una dada.</p></div>
+  </div>
+
+  <h2 class="section">Abans de lliurar</h2>
+  <div class="mini-card"><ul><li>La mantissa està entre 1 i 10?</li><li>El signe de l'exponent és coherent amb la mida del nombre?</li><li>Hi he posat les unitats?</li><li>Té sentit el resultat? Compara'l amb la teva estimació.</li></ul></div>
+
+  <h2 class="section">Errors freqüents</h2>
+  <div class="mini-card">
+    <ul class="errores">
+      <li><span class="no">✗</span> Escriure <span class="sci">24 × 10<sup>3</sup></span> com a resultat final. <span class="si">✓</span> La mantissa ha de complir 1 ≤ |a| &lt; 10: es normalitza a <span class="sci">2,4 × 10<sup>4</sup></span>.</li>
+      <li><span class="no">✗</span> Sumar mantisses amb exponents diferents («9,76 + 2,43»). <span class="si">✓</span> Primer cal igualar els exponents.</li>
+      <li><span class="no">✗</span> Confondre el signe de l'exponent: un exponent negatiu vol dir nombre <strong>petit</strong> (entre 0 i 1), no nombre negatiu.</li>
+      <li><span class="no">✗</span> En moure la coma cap a l'esquerra, restar a l'exponent. <span class="si">✓</span> Coma cap a l'esquerra ⇒ l'exponent <strong>augmenta</strong>.</li>
+      <li><span class="no">✗</span> Multiplicar els exponents en un producte. <span class="si">✓</span> Els exponents se <strong>sumen</strong> (propietat de les potències).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== NÚMERO → NOTACIÓN ==================== -->
+<section class="panel" id="panel-a-sci">
+  <div class="theory-pill">💡 <strong>Recorda:</strong> desplaça la coma fins a deixar <strong>una sola xifra diferent de zero</strong> al davant. Coma cap a l'<strong>esquerra</strong> ⇒ exponent <strong>positiu</strong> (nombre gran); coma cap a la <strong>dreta</strong> ⇒ exponent <strong>negatiu</strong> (nombre petit). Compta les posicions: aquest és l'exponent.<p class="tip"><strong>Consell:</strong> primer estima: gran o petit? Així sabràs el signe de l'exponent abans de comptar.</p></div>
+  <div class="card" id="ex-a-sci"></div>
+</section>
+
+<!-- ==================== NOTACIÓN → NÚMERO ==================== -->
+<section class="panel" id="panel-a-dec">
+  <div class="theory-pill">💡 <strong>Recorda:</strong> l'exponent et diu quantes posicions has de moure la coma de la mantissa. Exponent <strong>positiu</strong> ⇒ coma cap a la <strong>dreta</strong> (omple amb zeros). Exponent <strong>negatiu</strong> ⇒ coma cap a l'<strong>esquerra</strong> (el nombre comença per «0,0…»). Pots escriure punts de miler si t'ajuden.<p class="tip"><strong>Consell:</strong> desfés el camí. Si des del teu nombre no tornes a la notació inicial, revisa-ho.</p></div>
+  <div class="card" id="ex-a-dec"></div>
+</section>
+
+<!-- ==================== ORDEN DE MAGNITUD ==================== -->
+<section class="panel" id="panel-magnitud">
+  <div class="theory-pill">💡 <strong>Regla del balancí:</strong> el valor no canvia si compenses mantissa i exponent. Si l'exponent <strong>puja k</strong> unitats, la coma es mou <strong>k posicions cap a l'esquerra</strong>; si <strong>baixa k</strong>, la coma va <strong>k cap a la dreta</strong>. Aquesta destresa és la clau per sumar i restar en notació científica.<p class="tip"><strong>Consell:</strong> la mantissa i la potència es compensen: si una creix, l'altra disminueix.</p></div>
+  <div class="card" id="ex-magnitud"></div>
+</section>
+
+<!-- ==================== OPERACIONES ==================== -->
+<section class="panel" id="panel-operaciones">
+  <div class="theory-pill">💡 <strong>Recorda:</strong> en <strong>sumes i restes</strong>, iguala primer els exponents i opera només amb les mantisses. En <strong>multiplicacions i divisions</strong>, opera les mantisses entre elles i <strong>suma o resta els exponents</strong>. Al final, normalitza la mantissa (1 ≤ a &lt; 10). Pots arrodonir la mantissa a 3 decimals.<p class="tip"><strong>Consell:</strong> en sumes i restes, el mateix exponent, com si fos la mateixa unitat. En productes i quocients, nombres amb nombres i potències amb potències.</p></div>
+  <div class="answer-row" style="margin-bottom:var(--s4)">
+    <label for="op-select">Tipus d'operació</label>
+    <select id="op-select">
+      <option value="mix" selected>Aleatòria</option>
+      <option value="add">Suma</option>
+      <option value="sub">Resta</option>
+      <option value="mul">Multiplicació</option>
+      <option value="div">Divisió</option>
+    </select>
+  </div>
+  <div class="card" id="ex-operaciones"></div>
+</section>
+
+<section class="panel" id="panel-comparar">
+  <div class="theory-pill">💡 <strong>Comparar:</strong> primer mana l'exponent. «Quantes vegades més gran» es respon dividint.</div>
+  <div class="card" id="ex-comparar"></div>
+</section>
+
+<section class="panel" id="panel-potencias">
+  <div class="theory-pill">💡 <strong>Potències i arrels:</strong> (a·10<sup>n</sup>)<sup>k</sup> = a<sup>k</sup>·10<sup>n·k</sup>. <strong>Error relatiu:</strong> error absolut entre valor exacte.</div>
+  <div class="card" id="ex-potencias"></div>
+</section>
+
+<section class="panel" id="panel-problemas">
+  <div class="theory-pill">💡 <strong>Problemes:</strong> identifica l'operació, estima, calcula i interpreta amb unitats. Les dades són fictícies.</div>
+  <div class="card" id="ex-problemas"></div>
+</section>
+
+<section class="panel" id="panel-detecta">
+  <div class="theory-pill">💡 <strong>Detecta l'error:</strong> corregir la resolució d'una altra persona ajuda a no repetir l'error a la teva.</div>
+  <div class="card" id="ex-detecta"></div>
+</section>
+
+<!-- ==================== RETO ==================== -->
+<section class="panel" id="panel-reto">
+  <div class="theory-pill">🏆 <strong>Repte final:</strong> 10 preguntes repartides entre tots els tipus, al nivell de dificultat triat a dalt. Sense pistes ni solucions fins que responguis. A punt per demostrar el que saps?</div>
+  <div class="card" id="ex-reto"></div>
+</section>
+
+</main>
+
+<footer>Eina didàctica de matemàtiques · 1r de Batxillerat · Funciona sense connexió: desa aquest fitxer i obre'l amb doble clic en qualsevol navegador.</footer>
+
+</template>
+<script type="text/plain" id="js-ca">
+"use strict";
+/* =============== utilidades =============== */
+const $ = s => document.querySelector(s);
+
+const DIFF = {
+  1:{emin:2, emax:4,  dec:1},
+  2:{emin:2, emax:8,  dec:2},
+  3:{emin:3, emax:15, dec:3}
+};
+let currentDiff = 2;
+$('#difficulty').addEventListener('change', e => { currentDiff = +e.target.value; regenAll(); });
+
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function choice(arr){ return arr[rnd(0,arr.length-1)]; }
+
+/* mantisa aleatoria como string "3,47" (última cifra decimal ≠ 0) */
+function randMantissaStr(maxDec){
+  const nDec = rnd(0, maxDec);
+  let s = String(rnd(1,9));
+  if(nDec>0){
+    let decs = '';
+    for(let i=0;i<nDec-1;i++) decs += String(rnd(0,9));
+    decs += String(rnd(1,9));
+    s += ',' + decs;
+  }
+  return s;
+}
+function mantissaVal(mStr){ return parseFloat(mStr.replace(',','.')); }
+
+/* formatea un float como mantisa española, hasta 6 decimales significativos */
+function fmt(x, maxDec=6){
+  let v = parseFloat(x.toFixed(maxDec));
+  return String(v).replace('.', ',').replace('-','−');
+}
+function fmtExp(e){ return String(e).replace('-','−'); }
+function sciHTML(mStr, e){ return `<span class="sci">${mStr} × 10<sup>${fmtExp(e)}</sup></span>`; }
+function sciFromVal(m, e, maxDec=6){ return sciHTML(fmt(m,maxDec), e); }
+
+/* número decimal completo a partir de mantisa-string y exponente (sin errores de coma flotante) */
+function decimalString(mStr, e){
+  const digits = mStr.replace(',','');
+  if(e >= 0){
+    let intPart, frac='';
+    if(digits.length <= e+1){ intPart = digits + '0'.repeat(e+1-digits.length); }
+    else { intPart = digits.slice(0, e+1); frac = digits.slice(e+1); }
+    intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return intPart + (frac ? ','+frac : '');
+  } else {
+    return '0,' + '0'.repeat(-e-1) + digits;
+  }
+}
+
+/* interpreta la entrada del alumno: admite coma o punto decimal y puntos de millar */
+function parseNum(input){
+  if(input == null) return NaN;
+  let s = String(input).trim().replace(/\s|\u00A0/g,'').replace(/−/g,'-');
+  if(s === '') return NaN;
+  if(s.includes(',')){ s = s.replace(/\./g,'').replace(',', '.'); }
+  else {
+    const dots = (s.match(/\./g)||[]).length;
+    if(dots > 1) s = s.replace(/\./g,'');
+  }
+  if(!/^-?\d*\.?\d+$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function parseInt10(input){
+  if(input == null) return NaN;
+  let s = String(input).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/\+/g,'');
+  if(!/^-?\d+$/.test(s)) return NaN;
+  return parseInt(s,10);
+}
+function approx(a, b, tol=1e-9){
+  if(b === 0) return Math.abs(a) < tol;
+  return Math.abs(a-b)/Math.abs(b) < tol;
+}
+/* «4.500» puede ser 4500 (millar) o 4,5 (decimal): se admite la lectura que coincida */
+function parseGrouped(input){
+  const s = String(input == null ? '' : input).replace(/\s|\u00A0/g,'').replace(/−/g,'-');
+  return /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s) ? parseFloat(s.replace(/\./g,'')) : NaN;
+}
+/* quita el ruido de coma flotante (0,09999999999999998 → 0,1) */
+function clean(v){ return Number(v.toPrecision(12)); }
+function normalize(v){
+  v = clean(v);
+  if(v === 0) return [0,0];
+  let e = Math.floor(Math.log10(Math.abs(v)));
+  let m = v / Math.pow(10, e);
+  if(Math.abs(m) >= 10){ m /= 10; e++; }
+  if(Math.abs(m) < 1){ m *= 10; e--; }
+  m = clean(m);
+  return [m, e];
+}
+
+/* contextos reales: [etiqueta, mantisa-string, exponente, unidad] */
+const CONTEXTS = [
+  ['la velocitat aproximada de la llum', '3', 8, 'm/s'],
+  ['la distància Terra–Sol', '1,496', 11, 'm'],
+  ['la massa de la Terra', '5,97', 24, 'kg'],
+  ['el nombre d’Avogadro', '6,022', 23, 'partícules/mol'],
+  ['la població mundial aproximada', '8,3', 9, 'persones'],
+  ['el diàmetre de la Via Làctia', '9,5', 20, 'm'],
+  ['el gruix d’un cabell humà', '7', -5, 'm'],
+  ['la mida d’un bacteri', '2', -6, 'm'],
+  ['la mida d’un virus', '1,2', -7, 'm'],
+  ['el radi de l’àtom d’hidrogen', '5,3', -11, 'm'],
+  ['la càrrega de l’electró', '1,6', -19, 'C'],
+  ['la massa d’un gra de pol·len de blat de moro', '2,5', -10, 'kg'],
+  ['la capacitat d’un disc dur', '2', 12, 'bytes'],
+  ['el diàmetre d’un glòbul vermell', '8', -6, 'm']
+];
+
+/* =============== generadores de preguntas =============== */
+
+/* 1) Número decimal → notación científica */
+function genConvToSci(diff){
+  const d = DIFF[diff];
+  let mStr, e, contextLabel = null, unit = '';
+  const usable = CONTEXTS.filter(c => (diff===3 || Math.abs(c[2]) <= d.emax) && Math.abs(c[2]) >= d.emin && (c[1].replace(',','').length <= d.dec+1));
+  if(usable.length && Math.random() < 0.35){
+    const c = choice(usable);
+    contextLabel = c[0]; mStr = c[1]; e = c[2]; unit = c[3];
+  } else {
+    mStr = randMantissaStr(d.dec);
+    const sign = Math.random() < 0.5 ? 1 : -1;
+    e = sign * rnd(d.emin, d.emax);
+  }
+  const decStr = decimalString(mStr, e);
+  const dir = e >= 0 ? 'l’esquerra' : 'la dreta';
+  const m0 = mantissaVal(mStr);
+  return {
+    tipo: 'Nombre → Notació',
+    promptHTML: (contextLabel
+      ? `<p class="exercise-context">El valor de ${contextLabel} és:</p>`
+      : `<p class="exercise-context">Expressa aquest nombre en notació científica:</p>`)
+      + `<div class="exercise-prompt big-number">${decStr}${unit ? ' <span style="font-weight:500;color:var(--ink-2)">'+unit+'</span>' : ''}</div>`,
+    fields: 'sci',
+    hints: ['Aquest nombre és més gran o més petit que 1? Això decideix el signe de l’exponent.',
+      'a × 10ⁿ amb 1 ≤ |a| &lt; 10. Coma cap a l’esquerra ⇒ n positiu; cap a la dreta ⇒ n negatiu.',
+      `La mantissa comença per ${mStr[0]}: posa la coma just al darrere i compta els salts.`],
+    check(ans){ return checkSci(ans, m0*Math.pow(10,e), diagSci); },
+    solutionHTML: `<h4>Solució pas a pas</h4><ol>
+      <li>Localitza la primera xifra diferent de zero: <strong>${mStr[0]}</strong>. La coma ha de quedar just després.</li>
+      <li>Des de la posició actual, la coma es desplaça <strong>${Math.abs(e)} ${Math.abs(e)===1?'posició':'posicions'} cap a ${dir}</strong>.</li>
+      <li>Coma cap a ${dir} ⇒ exponent ${e>=0?'<strong>positiu</strong> (el nombre és gran)':'<strong>negatiu</strong> (el nombre és més petit que 1)'}: n = ${fmtExp(e)}.</li>
+      <li>Resultat: ${decStr} = ${sciHTML(mStr,e)}${unit? ' '+unit : ''}.</li></ol>`
+  };
+}
+
+/* 2) Notación científica → número decimal */
+function genSciToDec(diff){
+  const d = DIFF[diff];
+  const mStr = randMantissaStr(d.dec);
+  const sign = Math.random() < 0.5 ? 1 : -1;
+  const e = sign * rnd(d.emin, d.emax);
+  const decStr = decimalString(mStr, e);
+  const target = mantissaVal(mStr) * Math.pow(10, e);
+  return {
+    tipo: 'Notació → Nombre',
+    promptHTML: `<p class="exercise-context">Escriu aquest nombre en forma decimal completa:</p>
+      <div class="exercise-prompt big-number">${sciHTML(mStr, e)}</div>`,
+    fields: 'dec',
+    hints: ['El resultat serà més gran o més petit que 1?',
+      'Exponent positiu ⇒ coma cap a la dreta; negatiu ⇒ coma cap a l’esquerra.',
+      `Escriu la mantissa ${mStr} i prepara un salt de ${posiciones(Math.abs(e))}.`],
+    check(ans){
+      const v = parseNum(ans.d);
+      if(isNaN(v)) return AVISO('Escriu el nombre complet amb xifres i, si cal, coma decimal (per exemple 0,00035 o 149.600.000). No compta com a error.');
+      if(approx(v, target) || approx(parseGrouped(ans.d), target)) return {ok:true};
+      return {ok:false, msg:diagDec(v, target)};
+    },
+    solutionHTML: `<h4>Solució pas a pas</h4><ol>
+      <li>La mantissa és ${mStr} i l’exponent ${fmtExp(e)}.</li>
+      <li>Exponent ${e>=0?'positiu':'negatiu'} ⇒ la coma es mou <strong>${Math.abs(e)} ${Math.abs(e)===1?'posició':'posicions'} cap a ${e>=0?'la dreta':'l’esquerra'}</strong>${e>=0?', omplint amb zeros si falten xifres':', afegint zeros després del «0,»'}.</li>
+      <li>Resultat: ${sciHTML(mStr,e)} = <strong>${decStr}</strong>.</li></ol>`
+  };
+}
+
+/* 3) Cambiar el orden de magnitud */
+function genMagnitud(diff){
+  const d = DIFF[diff];
+  const mStr = randMantissaStr(Math.min(d.dec,2));
+  const sign = Math.random() < 0.5 ? 1 : -1;
+  const e0 = sign * rnd(0, d.emax-3);
+  let delta = 0;
+  while(delta === 0) delta = rnd(-3, 3);
+  if(diff === 1) delta = Math.sign(delta) * Math.min(Math.abs(delta), 2);
+  const e1 = e0 + delta;
+  const m0 = mantissaVal(mStr);
+  const m1 = m0 * Math.pow(10, -delta);
+  const dir = delta > 0 ? 'l’esquerra' : 'la dreta';
+  return {
+    tipo: 'Canviar l’exponent',
+    promptHTML: `<p class="exercise-context">Completa la igualtat amb la mantissa que falta (el valor no ha de canviar):</p>
+      <div class="exercise-prompt big-number">${sciHTML(mStr, e0)} &nbsp;=&nbsp; <span style="color:var(--amber)">?</span> × 10<sup>${fmtExp(e1)}</sup></div>`,
+    fields: 'mag',
+    fieldExp: e1,
+    hints: ['Si l’exponent canvia, la mantissa s’ha de fer més gran o més petita perquè el valor no canviï?',
+      'Balancí: quan l’exponent puja, la mantissa baixa.',
+      `L’exponent passa de ${fmtExp(e0)} a ${fmtExp(e1)}: canvia en ${Math.abs(delta)}.`],
+    check(ans){
+      const m = parseNum(ans.m);
+      if(isNaN(m)) return AVISO('Escriu la nova mantissa (pots fer servir coma decimal, per exemple 0,243). No compta com a error.');
+      if(approx(m, m1, 1e-9) || approx(parseGrouped(ans.m), m1)) return {ok:true};
+      if(approx(m * Math.pow(10,e1), m0 * Math.pow(10,e0))) return {ok:true};
+      if(approx(m, m0*Math.pow(10,delta))) return {ok:false, msg:'Has mogut la coma en <strong>sentit contrari</strong>: si l’exponent puja, la mantissa baixa.'};
+      return {ok:false, msg:`No coincideix: amb aquesta mantissa el valor canvia. Recorda el balancí: si l’exponent ${delta>0?'puja':'baixa'}, la mantissa s’ha de fer ${delta>0?'més petita':'més gran'}.`};
+    },
+    solutionHTML: `<h4>Solució pas a pas</h4><ol>
+      <li>L’exponent passa de ${fmtExp(e0)} a ${fmtExp(e1)}: ${delta>0?'puja':'baixa'} <strong>${Math.abs(delta)} ${Math.abs(delta)===1?'unitat':'unitats'}</strong>.</li>
+      <li>Regla del balancí: la coma de la mantissa es mou <strong>${Math.abs(delta)} ${Math.abs(delta)===1?'posició':'posicions'} cap a ${dir}</strong> per compensar.</li>
+      <li>${mStr} → <strong>${fmt(m1,8)}</strong></li>
+      <li>Comprovació: ${sciHTML(mStr,e0)} = ${sciHTML(fmt(m1,8), e1)} — el valor és el mateix.</li></ol>`
+  };
+}
+
+/* 4) Operaciones */
+function genOperacion(diff, opWanted){
+  const d = DIFF[diff];
+  const op = (opWanted && opWanted !== 'mix') ? opWanted : choice(['add','sub','mul','div']);
+  const maxDec = Math.min(d.dec, 2);
+  let m1s = randMantissaStr(maxDec), m2s = randMantissaStr(maxDec);
+  let m1 = mantissaVal(m1s), m2 = mantissaVal(m2s);
+  let e1, e2;
+  const eCap = Math.max(3, Math.floor(d.emax*0.75));
+  if(op === 'add' || op === 'sub'){
+    const s = Math.random() < 0.5 ? 1 : -1;
+    e1 = s * rnd(0, eCap);
+    e2 = e1 - rnd(0, Math.min(3, diff+1));
+    if(op === 'sub' && m1*Math.pow(10,e1) < m2*Math.pow(10,e2)){
+      [m1s,m2s]=[m2s,m1s]; [m1,m2]=[m2,m1]; [e1,e2]=[e2,e1];
+    }
+  } else {
+    e1 = (Math.random()<0.5?1:-1) * rnd(0, eCap);
+    e2 = (Math.random()<0.5?1:-1) * rnd(0, eCap);
+  }
+  const symbols = {add:'+', sub:'−', mul:'·', div:':'};
+  const names = {add:'aquesta suma', sub:'aquesta resta', mul:'aquesta multiplicació', div:'aquesta divisió'};
+  let v;
+  if(op==='add') v = m1*Math.pow(10,e1) + m2*Math.pow(10,e2);
+  else if(op==='sub') v = m1*Math.pow(10,e1) - m2*Math.pow(10,e2);
+  else if(op==='mul') v = (m1*m2) * Math.pow(10, e1+e2);
+  else v = (m1/m2) * Math.pow(10, e1-e2);
+  let [mr, er] = normalize(v);
+  /* se descarta el resultado cero y los casos en que ignorar un término daría una respuesta válida */
+  if(op==='add' || op==='sub'){
+    const mayor = Math.max(m1*Math.pow(10,e1), m2*Math.pow(10,e2));
+    if(mr === 0 || Math.abs(mayor/Math.pow(10,er) - mr) <= 0.00051) return genOperacion(diff, op);
+  }
+  /* mantisa y exponente que se muestran en la solución (nunca 10 × 10ⁿ) */
+  let ms = mr, es = er;
+  const igual = Math.abs(mr - Number(mr.toFixed(4))) < 1e-9 ? '' : '≈ ';
+  if(Math.abs(Number(ms.toFixed(4))) >= 10){ ms /= 10; es++; }
+
+  /* pasos de la solución */
+  let steps;
+  if(op==='add' || op==='sub'){
+    const eMax = Math.max(e1,e2);
+    const a1 = m1 * Math.pow(10, e1-eMax);
+    const a2 = m2 * Math.pow(10, e2-eMax);
+    const raw = clean(op==='add' ? a1+a2 : a1-a2);
+    steps = `<ol>
+      <li><strong>Iguala els exponents</strong> al més gran (10<sup>${fmtExp(eMax)}</sup>): ${sciFromVal(a1,eMax,8)} i ${sciFromVal(a2,eMax,8)}.</li>
+      <li><strong>Opera les mantisses</strong>: ${fmt(a1,8)} ${symbols[op]} ${fmt(a2,8)} = ${fmt(raw,8)} ⇒ ${sciFromVal(raw,eMax,8)}.</li>
+      <li>${(raw>=1&&raw<10)?'La mantissa ja està entre 1 i 10: el resultat ja està normalitzat.':'<strong>Normalitza</strong> la mantissa (ha de complir 1 ≤ a &lt; 10).'}</li>
+      <li>Resultat: <strong>${igual}${sciFromVal(ms,es,4)}</strong>.</li></ol>`;
+  } else {
+    const rawM = clean(op==='mul' ? m1*m2 : m1/m2);
+    const rawE = op==='mul' ? e1+e2 : e1-e2;
+    steps = `<ol>
+      <li><strong>Opera les mantisses</strong>: ${m1s} ${symbols[op]} ${m2s} ${Math.abs(rawM-Number(rawM.toFixed(4)))<1e-9?'=':'≈'} ${fmt(rawM,4)}.</li>
+      <li><strong>${op==='mul'?'Suma':'Resta'} els exponents</strong>: ${fmtExp(e1)} ${op==='mul'?'+':'−'} (${fmtExp(e2)}) = ${fmtExp(rawE)} ⇒ ${sciFromVal(rawM,rawE,4)}.</li>
+      <li>${(Math.abs(rawM)>=1&&Math.abs(rawM)<10)?'La mantissa ja està entre 1 i 10: no cal normalitzar.':'<strong>Normalitza</strong> la mantissa (ha de complir 1 ≤ a &lt; 10).'}</li>
+      <li>Resultat: <strong>${igual}${sciFromVal(ms,es,4)}</strong> <span style="color:var(--ink-3)">(mantissa arrodonida, si escau)</span>.</li></ol>`;
+  }
+
+  return {
+    tipo: 'Operacions',
+    promptHTML: `<p class="exercise-context">Calcula ${names[op]} i expressa el resultat en notació científica (pots arrodonir la mantissa a 3 decimals):</p>
+      <div class="exercise-prompt big-number">(${sciHTML(m1s,e1)}) ${symbols[op]} (${sciHTML(m2s,e2)})</div>`,
+    fields: 'sci',
+    hints: (op==='add'||op==='sub')
+      ? ['Estima: quin terme pesa més? El resultat tindrà una mida semblant.',
+         'El mateix exponent i factor comú: a·10ⁿ ± b·10ⁿ = (a ± b)·10ⁿ.',
+         `Escriu els dos termes amb ${pw(Math.max(e1,e2))}.`]
+      : ['Estima primer l’ordre de magnitud del resultat.',
+         op==='mul' ? '10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup>.' : '10<sup>a</sup> : 10<sup>b</sup> = 10<sup>a−b</sup>.',
+         `Opera les mantisses: ${m1s} ${symbols[op]} ${m2s}.`],
+    check(ans){ return checkSci(ans, v, (m,ex,mr,er) => diagOp(op,m,ex,m1,e1,m2,e2,mr,er)); },
+    solutionHTML: `<h4>Solució pas a pas</h4>${steps}`
+  };
+}
+
+/* =============== renderizador de ejercicios =============== */
+/* =============== diagnóstico, pistas y nuevos tipos =============== */
+const casi = (a,b) => approx(a,b,1e-9);
+const AVISO = msg => ({ok:false, retry:true, msg});
+const NORMALIZA = 'El <strong>valor</strong> és correcte, però falta normalitzar: la mantissa ha de complir <strong>1 ≤ |a| &lt; 10</strong>. Corregeix-ho i torna a comprovar (no compta com a error).';
+function sn(v, dec=4){ let [m,e] = normalize(v); if(Math.abs(Number(m.toFixed(dec)))>=10){ m/=10; e++; } return sciHTML(fmt(m,dec), e); }
+function pw(e){ return `10<sup>${fmtExp(e)}</sup>`; }
+function posiciones(n){ return `${n} ${n===1?'posició':'posicions'}`; }
+
+/* errores típicos al escribir un número en notación científica */
+function diagSci(m, ex, mr, er){
+  if(casi(m,mr) && er!==0 && ex===-er) return 'El teu nombre és més gran o més petit que 1? Mira quin <strong>signe</strong> li correspon a l’exponent.';
+  if(casi(m,mr)) return `La mantissa és correcta, però l’exponent no: t’has descomptat en ${posiciones(Math.abs(ex-er))}. Compta salts de la coma, no zeros.`;
+  if(ex===er) return 'L’exponent és correcte. Revisa les <strong>xifres de la mantissa</strong> i on has posat la coma.';
+  return '';
+}
+function diagDec(v, target){
+  const k = Math.log10(v/target), e = Math.floor(Math.log10(target));
+  if(!isFinite(k) || Math.abs(k-Math.round(k))>1e-9) return 'Les xifres no coincideixen amb les de la mantissa. Copia-les en ordre i mou només la coma.';
+  if(Math.abs(e)>1 && Math.abs(Math.floor(Math.log10(v)) + e) <= 1 && v!==target) return 'Sembla que has mogut la coma en <strong>sentit contrari</strong>. El nombre ha de ser més gran o més petit que 1?';
+  return `Les xifres són correctes, però t’has descomptat en ${posiciones(Math.abs(Math.round(k)))}.`;
+}
+function diagOp(op, m, ex, m1, e1, m2, e2, mr, er){
+  const val = m*Math.pow(10,ex), es = (mm,ee) => casi(val, clean(mm*Math.pow(10,ee)));
+  if(op==='add' || op==='sub'){
+    const s = op==='add' ? m1+m2 : m1-m2;
+    if(e1!==e2 && es(s, e1+e2)) return 'Has <strong>sumat els exponents</strong>: això només es fa quan es multiplica. En sumes i restes es treu factor comú una única potència de 10.';
+    if(e1!==e2 && (es(s,e1) || es(s,e2))) return 'Has operat les mantisses <strong>sense igualar els exponents</strong>. No són la mateixa «unitat»: escriu primer els dos nombres amb la mateixa potència de 10.';
+    const big = Math.max(m1*Math.pow(10,e1), m2*Math.pow(10,e2));
+    if(casi(val,big)) return 'Has <strong>ignorat un dels termes</strong>. Encara que sigui petit, canvia el resultat.';
+  } else if(op==='mul'){
+    if(es(m1*m2, e1*e2)) return `Has <strong>multiplicat els exponents</strong>. ${pw(3)}·${pw(2)} = ${pw(5)}: compta quants deus hi ha.`;
+    if(es(m1*m2, e1-e2)) return 'En un <strong>producte</strong> els exponents se sumen, no es resten.';
+    if(es(m1+m2, e1+e2)) return 'Les mantisses també es <strong>multipliquen</strong>, no se sumen.';
+  } else {
+    if(es(m1/m2, e1+e2)) return `En una <strong>divisió</strong> els exponents es resten. Compte: restar un nombre negatiu és sumar.`;
+    if(es(m1/m2, e2-e1)) return 'Has restat els exponents a l’inrevés: és el del numerador menys el del denominador.';
+    if(es(m2/m1, e2-e1)) return 'Has dividit a l’inrevés: el primer nombre entre el segon.';
+  }
+  if(Math.abs(m-mr)<=0.0005+1e-9) return 'La mantissa és correcta. Revisa l’<strong>exponent</strong>, sobretot en normalitzar: si la coma va cap a l’esquerra, l’exponent puja.';
+  if(ex===er) return 'L’exponent és correcte. Revisa l’<strong>operació amb les mantisses</strong> i arrodoneix només al final (3 decimals).';
+  return '';
+}
+
+/* comprobación común de respuestas en notación científica (tolerancia: 3 decimales en la mantisa) */
+function checkSci(ans, v, diag){
+  const m = parseNum(ans.m), ex = parseInt10(ans.e);
+  if(isNaN(m) || isNaN(ex)) return AVISO('Completa la <strong>mantissa</strong> (pots fer servir coma decimal) i l’<strong>exponent</strong> (nombre enter). No compta com a error.');
+  const [mr, er] = normalize(v);
+  if(Math.abs(m*Math.pow(10,ex)/Math.pow(10,er) - mr) <= 0.0005+1e-9){
+    return (Math.abs(m)>=1 && Math.abs(m)<10) ? {ok:true} : AVISO(NORMALIZA);
+  }
+  return {ok:false, msg:(diag && diag(m,ex,mr,er)) || 'No coincideix. Fes abans una estimació i repassa el càlcul pas a pas.'};
+}
+
+/* --- comparar y orden de magnitud --- */
+function genComparar(diff){
+  const d = DIFF[diff], kind = choice(['mayor','veces','orden']);
+  const e = (Math.random()<0.5?1:-1)*rnd(d.emin, d.emax);
+  if(kind==='mayor'){
+    const e2 = e + choice(diff===1 ? [-1,1] : [-1,1,0]);
+    let s1 = randMantissaStr(1), s2 = randMantissaStr(1);
+    const v1 = mantissaVal(s1)*Math.pow(10,e), v2 = mantissaVal(s2)*Math.pow(10,e2);
+    if(casi(v1,v2)) return genComparar(diff);
+    const g = v1>v2 ? 0 : 1;
+    return { tipo:'Comparar', fields:'choice', options:[sciHTML(s1,e), sciHTML(s2,e2)],
+      promptHTML:'<p class="exercise-context">Quin d’aquests dos nombres és <strong>més gran</strong>?</p>',
+      hints:['Pensa en les mides abans de mirar les mantisses.','Amb la notació normalitzada mana primer l’exponent; la mantissa només decideix si els exponents són iguals.',`Compara ${pw(e)} amb ${pw(e2)}.`],
+      check(a){ if(a.c==null) return AVISO('Tria una opció.'); return +a.c===g ? {ok:true} : {ok:false, msg:'Compara <strong>primer els exponents</strong> (recorda que −3 és més gran que −5) i, només si són iguals, les mantisses.'}; },
+      solutionHTML:`<h4>Solució</h4><ol><li>Exponents: ${fmtExp(e)} i ${fmtExp(e2)}.</li><li>${e===e2?'Són iguals: decideix la mantissa.':'Són diferents: és més gran el nombre amb l’exponent més gran.'}</li><li>El més gran és ${g?sciHTML(s2,e2):sciHTML(s1,e)}.</li></ol>` };
+  }
+  if(kind==='veces'){
+    const b = choice([1.2,1.5,2,2.5,3,4]), k = choice(diff===1?[2,3]:[2,3,4,5,8]);
+    const a = clean(b*k), [am,ae] = normalize(a), eb = e, ea = eb + rnd(2,4);
+    const A = a*Math.pow(10,ea), B = b*Math.pow(10,eb), q = clean(A/B);
+    return { tipo:'Ordre de magnitud', fields:'sci',
+      promptHTML:`<p class="exercise-context">Quantes vegades és més gran el primer nombre que el segon? Respon en notació científica.</p><div class="exercise-prompt big-number">${sciHTML(fmt(am), ae+ea)} &nbsp;i&nbsp; ${sciHTML(fmt(b),eb)}</div>`,
+      hints:['«Quantes vegades més gran» no és «quant més»: quina operació respon a aquesta pregunta?',`És un quocient: ${pw('a')} : ${pw('b')} = ${pw('a−b')}.`,`Divideix les mantisses: ${fmt(am)} : ${fmt(b)}.`],
+      check(ans){ return checkSci(ans, q, (m,ex)=> casi(m*Math.pow(10,ex), clean(A-B)) ? 'Has restat. «Quantes vegades» es calcula <strong>dividint</strong>.' : casi(m*Math.pow(10,ex), 1/q) ? 'Has dividit a l’inrevés.' : ''); },
+      solutionHTML:`<h4>Solució</h4><ol><li>Es divideix: (${sciHTML(fmt(am),ae+ea)}) : (${sciHTML(fmt(b),eb)}).</li><li>Resultat: <strong>${sn(q)}</strong> vegades.</li></ol>` };
+  }
+  const s = randMantissaStr(1);
+  return { tipo:'Ordre de magnitud', fields:'int', label:'Ordre de magnitud: 10 elevat a',
+    promptHTML:`<p class="exercise-context">Indica l’ordre de magnitud (criteri: la potència de 10 de la seva notació científica).</p><div class="exercise-prompt big-number">${decimalString(s,e)}</div>`,
+    hints:['El nombre és més gran o més petit que 1?','Escriu-lo en notació científica: l’ordre de magnitud és la potència de 10.','Localitza la primera xifra diferent de zero i compta els salts de la coma.'],
+    check(a){ const n = parseInt10(a.n); if(isNaN(n)) return AVISO('Escriu un nombre enter (l’exponent). No compta com a error.');
+      return n===e ? {ok:true} : {ok:false, msg: n===-e ? 'Revisa el <strong>signe</strong>: el nombre és gran o petit?' : `T’has descomptat en ${posiciones(Math.abs(n-e))}.`}; },
+    solutionHTML:`<h4>Solució</h4><ol><li>${decimalString(s,e)} = ${sciHTML(s,e)}.</li><li>Ordre de magnitud: <strong>${pw(e)}</strong>.</li></ol>` };
+}
+
+/* --- potencias, raíces y errores --- */
+function genPotencias(diff){
+  const kind = choice(diff===1 ? ['pot','raiz'] : ['pot','raiz','error']);
+  if(kind==='pot'){
+    const a = choice([2,3,4,5,1.5,2.5]), k = diff===1 ? 2 : choice([2,3]), n = (Math.random()<0.5?1:-1)*rnd(2,diff+3);
+    const v = clean(Math.pow(a,k))*Math.pow(10,n*k);
+    return { tipo:'Potències', fields:'sci',
+      promptHTML:`<p class="exercise-context">Calcula i expressa en notació científica (arrodoneix la mantissa a 3 decimals si cal).</p><div class="exercise-prompt big-number">(${sciHTML(fmt(a),n)})<sup>${k}</sup></div>`,
+      hints:['L’exponent de fora afecta la mantissa i també la potència de 10.','(a·b)<sup>k</sup> = a<sup>k</sup>·b<sup>k</sup> i (10<sup>n</sup>)<sup>k</sup> = 10<sup>n·k</sup>.',`Calcula ${fmt(a)}<sup>${k}</sup>.`],
+      check(ans){ return checkSci(ans, v, (m,ex,mr,er)=> casi(m*Math.pow(10,ex), a*Math.pow(10,n*k)) ? 'Has oblidat elevar la <strong>mantissa</strong>.' : casi(m*Math.pow(10,ex), Math.pow(a,k)*Math.pow(10,n+k)) ? 'Potència d’una potència: els exponents es <strong>multipliquen</strong>.' : diagSci(m,ex,mr,er)); },
+      solutionHTML:`<h4>Solució</h4><ol><li>${fmt(a)}<sup>${k}</sup> = ${fmt(Math.pow(a,k))} i (${pw(n)})<sup>${k}</sup> = ${pw(n*k)}.</li><li>Resultat: <strong>${sn(v)}</strong>.</li></ol>` };
+  }
+  if(kind==='raiz'){
+    const r = choice([1.2,1.5,2,2.5,3]), a = clean(r*r), n = (Math.random()<0.5?1:-1)*rnd(1,diff+1), v = r*Math.pow(10,n);
+    return { tipo:'Arrels', fields:'sci',
+      promptHTML:`<p class="exercise-context">Calcula i expressa en notació científica.</p><div class="exercise-prompt big-number">√(${sciHTML(fmt(a),2*n)})</div>`,
+      hints:['El resultat, multiplicat per si mateix, ha de donar el radicand.','√(a·10<sup>n</sup>) = √a · 10<sup>n/2</sup>, si n és parell.',`Calcula √${fmt(a)}.`],
+      check(ans){ return checkSci(ans, v, (m,ex,mr,er)=> casi(m,a) ? 'Falta fer l’arrel de la <strong>mantissa</strong>.' : ex===2*n ? 'L’arrel quadrada <strong>divideix entre 2</strong> l’exponent.' : diagSci(m,ex,mr,er)); },
+      solutionHTML:`<h4>Solució</h4><ol><li>√${fmt(a)} = ${fmt(r)} i √${pw(2*n)} = ${pw(n)}.</li><li>Resultat: <strong>${sn(v)}</strong>.</li></ol>` };
+  }
+  const [V,v,txt] = choice([[48327,48000,'habitants d’un municipi'],[1263400,1300000,'euros d’un pressupost'],[7854,8000,'assistents a un festival'],[316.7,320,'milions d’euros d’exportacions'],[0.04763,0.048,'(taxa expressada en tant per u)'],[23876,24000,'visites a un web']]);
+  const er = Math.abs(V-v)/V*100;
+  return { tipo:'Error relatiu', fields:'num', label:'Error relatiu (%)',
+    promptHTML:`<p class="exercise-context">El valor exacte és ${fmt(V)} i s’arrodoneix a ${fmt(v)} ${txt}. Quin és l’error relatiu en %? Arrodoneix a 2 decimals.</p>`,
+    hints:['Primer calcula quant t’has equivocat i després compara-ho amb el valor exacte.','ε<sub>a</sub> = |V − v| y ε<sub>r</sub> = ε<sub>a</sub> / |V|.',`ε<sub>a</sub> = |${fmt(V)} − ${fmt(v)}|.`],
+    check(a){ const x = parseNum(a.n); if(isNaN(x)) return AVISO('Escriu només el nombre del percentatge, sense el símbol %. No compta com a error.');
+      if(Math.abs(x-er)<=0.005+1e-9) return {ok:true};
+      return {ok:false, msg: Math.abs(x-Math.abs(V-v))<0.005 ? 'Això és l’error <strong>absolut</strong>. Divideix-lo entre el valor exacte.' : Math.abs(x-er/100)<0.0005 ? 'Falta passar-ho a percentatge: multiplica per 100.' : 'Divideix l’error absolut entre el valor <strong>exacte</strong> i multiplica per 100.'}; },
+    solutionHTML:`<h4>Solució</h4><ol><li>ε<sub>a</sub> = |${fmt(V)} − ${fmt(v)}| = ${fmt(Math.abs(V-v))}.</li><li>ε<sub>r</sub> = ${fmt(Math.abs(V-v))} / ${fmt(V)} ≈ <strong>${fmt(er,2)} %</strong>.</li></ol>` };
+}
+
+/* --- problemas de ciencias sociales (datos ficticios) --- */
+function genProblema(diff){
+  const q = choice([2,2.5,3,4,5,6,8]), p = choice([1.2,1.5,2,3,4,5]), k = rnd(0,diff-1);
+  const prod = clean(q*p);
+  const sc = (v,e) => { const [m,x] = normalize(v*Math.pow(10,e)); return sciHTML(fmt(m),x); };
+  const t = choice([
+    {txt:`Un país imaginari té un PIB de ${sc(prod,11+k)} € i ${sc(p,7+k)} habitants. Calcula el PIB per habitant, en euros.`, v:q*1e4, u:'€ per habitant', op:'PIB : població'},
+    {txt:`El deute d’una comunitat imaginària és de ${sc(prod,9+k)} € i hi viuen ${sc(p,6+k)} persones. Quin deute correspon a cadascuna, en euros?`, v:q*1e3, u:'€ per persona', op:'deute : població'},
+    {txt:`Una publicació rep ${sc(q,5+k)} visites i la comparteix el ${fmt(p)} % de qui la veu. Quantes persones la comparteixen?`, v:q*1e5*Math.pow(10,k)*p/100, u:'persones', op:`visites · ${fmt(p/100,4)}`},
+    {txt:`${sc(p,5+k)} llars gasten de mitjana ${sc(q,3)} € l’any en alimentació. Quina és la despesa total, en euros?`, v:p*q*Math.pow(10,8+k), u:'€', op:'llars · despesa mitjana'}
+  ]);
+  const v = clean(t.v);
+  return { tipo:'Problema de ciències socials', fields:'sci',
+    promptHTML:`<p class="exercise-prompt" style="font-size:var(--text-base)">${t.txt}</p><p class="exercise-context">Dona el resultat en notació científica i prepara una frase que l’interpreti (amb unitats).</p>`,
+    hints:['Abans d’operar, estima: esperes desenes, milers o milions?','Decideix l’operació: repartir és dividir; calcular un total o un percentatge és multiplicar.',`L’operació és: ${t.op}.`],
+    check(ans){ return checkSci(ans, v, diagSci); },
+    solutionHTML:`<h4>Solució</h4><ol><li>Operació: ${t.op}.</li><li>Resultat: <strong>${sn(v)} ${t.u}</strong>.</li><li>Interpretació: escriu què significa aquesta xifra i comprova que l’ordre de magnitud és raonable. Una mitjana no diu com es reparteix la quantitat.</li></ol>` };
+}
+
+/* --- detectar el error --- */
+function genDetecta(diff){
+  const a = choice([4,5,6,7,8]), b = choice([3,4,5,6]), n = rnd(3,diff+4), k = rnd(1,2);
+  const x = rnd(1,4), y = rnd(2,5);
+  const E = {
+    norm:'La mantissa del resultat no està normalitzada', ig:'S’han operat les mantisses sense igualar els exponents',
+    mult:'S’han multiplicat els exponents', signo:'S’ha calculat malament la resta amb un exponent negatiu',
+    sube:'En normalitzar, l’exponent s’ha mogut en sentit contrari'
+  };
+  const casos = [
+    ['ig', `${sciHTML(x,n)} + ${sciHTML(y,n-k)} = ${sciHTML(x+y,n)}`, sn(x*10**n + y*10**(n-k))],
+    ['mult', `(${sciHTML(2,n)}) · (${sciHTML(3,k+1)}) = ${sciHTML(6,n*(k+1))}`, sciHTML(6,n+k+1)],
+    ['signo', `(${sciHTML(8,n)}) : (${sciHTML(2,-k)}) = ${sciHTML(4,n-k)}`, sciHTML(4,n+k)],
+    ['norm', `(${sciHTML(a,n)}) · (${sciHTML(b,k)}) = ${sciHTML(a*b,n+k)} &nbsp;(resultat final)`, sn(a*b*10**(n+k))],
+    ['sube', `(${sciHTML(a,n)}) · (${sciHTML(b,k)}) = ${sciHTML(a*b,n+k)} = ${sciHTML(fmt(a*b/10),n+k-1)}`, sn(a*b*10**(n+k))]
+  ];
+  const [key, mal, bien] = choice(casos);
+  const otras = Object.keys(E).filter(x=>x!==key).sort(()=>Math.random()-0.5).slice(0,2);
+  const keys = [key,...otras].sort(()=>Math.random()-0.5);
+  return { tipo:'Detecta l’error', fields:'choice', options:keys.map(x=>E[x]),
+    promptHTML:`<p class="exercise-context">Aquesta resolució té un error. Quin és?</p><div class="exercise-prompt" style="font-size:var(--text-lg)">${mal}</div>`,
+    hints:['Refés el càlcul i compara línia a línia.','Revisa tres coses: exponents iguals en sumar, regles de les potències i mantissa entre 1 i 10.','Calcula el resultat correcte i compara’n la mantissa i l’exponent amb el proposat.'],
+    check(x){ if(x.c==null) return AVISO('Tria una opció.'); return keys[+x.c]===key ? {ok:true} : {ok:false, msg:'Aquest no és l’error d’aquesta resolució. Refés el càlcul i compara.'}; },
+    solutionHTML:`<h4>Solució</h4><ol><li>Error: <strong>${E[key]}</strong>.</li><li>Resultat correcte: ${bien}.</li></ol>` };
+}
+
+/* =============== campos, motor de práctica =============== */
+function inputsHTML(id, q){
+  if(q.fields==='choice') return `<fieldset class="choices"><legend class="sr">Opcions</legend>${q.options.map((o,i)=>`<label class="choice"><input type="radio" name="${id}-c" value="${i}"> <span>${o}</span></label>`).join('')}</fieldset>`;
+  if(q.fields==='int' || q.fields==='num') return `<div class="answer-row"><label for="${id}-n">${q.label}</label><input type="text" id="${id}-n" autocomplete="off" inputmode="${q.fields==='int'?'text':'decimal'}"></div>`;
+  if(q.fields==='sci') return `<div class="answer-row"><label>Resposta:</label>
+    <span class="sci-input"><input type="text" id="${id}-m" placeholder="mantissa" autocomplete="off" inputmode="decimal" aria-label="Mantissa">
+    <span class="times-ten">× 10<sup><input type="text" class="exp-input" id="${id}-e" placeholder="exp." autocomplete="off" aria-label="Exponent"></sup></span></span></div>`;
+  if(q.fields==='mag') return `<div class="answer-row"><label>Resposta:</label>
+    <span class="sci-input"><input type="text" id="${id}-m" placeholder="nova mantissa" autocomplete="off" inputmode="decimal" aria-label="Nova mantissa">
+    <span class="times-ten">× 10<sup>${fmtExp(q.fieldExp)}</sup></span></span></div>`;
+  return `<div class="answer-row"><label>Resposta:</label><input type="text" id="${id}-d" placeholder="nombre decimal complet" style="width:280px" autocomplete="off" inputmode="decimal" aria-label="Nombre decimal"></div>`;
+}
+function readAnswers(id){
+  const g = k => { const el = document.getElementById(`${id}-${k}`); return el ? el.value : null; };
+  const c = document.querySelector(`input[name="${id}-c"]:checked`);
+  return {m:g('m'), e:g('e'), d:g('d'), n:g('n'), c:c ? c.value : null};
+}
+function showFeedback(fb, res, okText){
+  fb.classList.remove('ok','bad','warn');
+  fb.classList.add('show', res.ok ? 'ok' : res.retry ? 'warn' : 'bad');
+  fb.innerHTML = res.ok ? okText : res.retry ? res.msg : '<strong>No és correcte.</strong> ' + res.msg;
+}
+
+function makeTrainer(containerId, generator){
+  const box = document.getElementById(containerId);
+  const state = {ok:0, hinted:0, bad:0, streak:0, answered:false, hint:0, q:null};
+  const score = () => `<span>✔ Encerts sense pista: <b class="chip-ok">${state.ok}</b></span>
+    <span>💡 Amb pista: <b>${state.hinted}</b></span>
+    <span>✘ Errors: <b class="chip-bad">${state.bad}</b></span>
+    <span>Ratxa: <b class="streak-flame">${state.streak}${state.streak>=3?' 🔥':''}</b></span>`;
+  const updateScore = () => box.querySelector('.score-bar').innerHTML = score();
+
+  function render(){
+    state.q = generator(); state.answered = false; state.hint = 0;
+    const id = containerId;
+    box.innerHTML = `
+      ${state.q.promptHTML}
+      ${inputsHTML(id, state.q)}
+      <div class="btn-row">
+        <button class="action btn-primary" id="${id}-check">Comprova</button>
+        <button class="action btn-ghost" id="${id}-hint">💡 Pista (0/3)</button>
+        <button class="action btn-ghost" id="${id}-sol">Mostra la solució</button>
+        <button class="action btn-ghost" id="${id}-next">Nova pregunta →</button>
+      </div>
+      <div class="feedback" id="${id}-fb" role="status"></div>
+      <div class="hint-box" id="${id}-hb" role="status"></div>
+      <div class="solution" id="${id}-sb">${state.q.solutionHTML}</div>
+      <div class="score-bar">${score()}</div>`;
+    $(`#${id}-check`).addEventListener('click', check);
+    $(`#${id}-hint`).addEventListener('click', ()=>{
+      if(state.hint >= 3) return;
+      const titulo = ['Pensa','Recorda la propietat','Primer pas'][state.hint];
+      const hb = $(`#${id}-hb`);
+      hb.insertAdjacentHTML('beforeend', `<p><strong>${titulo}:</strong> ${state.q.hints[state.hint]}</p>`);
+      hb.classList.add('show'); state.hint++;
+      $(`#${id}-hint`).textContent = `💡 Pista (${state.hint}/3)`;
+    });
+    $(`#${id}-sol`).addEventListener('click', ()=>{
+      $(`#${id}-sb`).classList.add('show');
+      if(!state.answered){ state.answered = true; state.bad++; state.streak = 0; updateScore(); }
+    });
+    $(`#${id}-next`).addEventListener('click', render);
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if(ev.key === 'Enter'){ ev.preventDefault(); check(); } }));
+  }
+  function check(){
+    const res = state.q.check(readAnswers(containerId));
+    const fb = $(`#${containerId}-fb`);
+    if(res.ok){
+      showFeedback(fb, res, state.answered ? 'Correcte. Ja no suma, perquè havies fallat o vist la solució.' : choice(['Correcte! 🎉','Molt bé! ✅','Exacte! 👏','Perfecte! 🙌']));
+      if(!state.answered){ state.hint ? state.hinted++ : state.ok++; state.streak++; }
+      state.answered = true;
+    } else {
+      showFeedback(fb, res);
+      if(res.retry) return;
+      if(!state.answered){ state.bad++; state.streak = 0; }
+      state.answered = true;
+    }
+    updateScore();
+  }
+  return {render};
+}
+
+/* =============== reto final =============== */
+const TEMAS = {
+  sci:{nombre:'Nombre → Notació', gen:()=>genConvToSci(currentDiff), consejo:'Compta salts de la coma i decideix abans el signe: gran o petit?'},
+  dec:{nombre:'Notació → Nombre', gen:()=>genSciToDec(currentDiff), consejo:'Exponent positiu, coma cap a la dreta; negatiu, cap a l’esquerra. Comprova-ho tornant enrere.'},
+  mag:{nombre:'Canviar l’exponent', gen:()=>genMagnitud(currentDiff), consejo:'La mantissa i la potència es compensen: si una creix, l’altra disminueix.'},
+  op:{nombre:'Operacions', gen:()=>genOperacion(currentDiff,'mix'), consejo:'Sumes i restes: mateix exponent. Productes i quocients: nombres amb nombres i potències amb potències.'},
+  comp:{nombre:'Comparar i ordre de magnitud', gen:()=>genComparar(currentDiff), consejo:'Primer mana l’exponent. «Quantes vegades» es calcula dividint.'},
+  pot:{nombre:'Potències, arrels i errors', gen:()=>genPotencias(currentDiff), consejo:'L’exponent de fora afecta la mantissa i la potència de 10.'},
+  prob:{nombre:'Problemes socials', gen:()=>genProblema(currentDiff), consejo:'Llegeix què es reparteix i entre qui, estima i afegeix unitats.'},
+  det:{nombre:'Detecta l’error', gen:()=>genDetecta(currentDiff), consejo:'Refés el càlcul abans de mirar la resolució proposada.'}
+};
+const CLAVE = 'nc-repaso';
+function leerRepaso(){ try{ return JSON.parse(localStorage.getItem(CLAVE)) || {}; }catch(_){ return {}; } }
+function anotarRepaso(t, ok){
+  const r = leerRepaso(); r[t] = Math.max(0, (r[t]||0) + (ok ? -1 : 1));
+  try{ localStorage.setItem(CLAVE, JSON.stringify(r)); }catch(_){}
+}
+function mezclar(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function makeReto(containerId){
+  const box = document.getElementById(containerId), id = containerId;
+  let plan, results, q, answered, falladas;
+  const TODOS = Object.keys(TEMAS);
+  function start(temas){
+    /* 10 preguntas repartidas: todos los tipos aparecen antes de repetir */
+    plan = [];
+    while(plan.length < 10) plan.push(...mezclar(temas.slice()));
+    plan = plan.slice(0,10); results = []; falladas = []; next();
+  }
+  function progressHTML(){
+    return `<div class="reto-progress" aria-label="Progrés del repte">${plan.map((_,i)=>`<div class="dot${i<results.length ? (results[i]?' ok':' bad') : i===results.length?' now':''}"></div>`).join('')}</div>`;
+  }
+  function next(){
+    if(results.length >= plan.length) return finish();
+    q = TEMAS[plan[results.length]].gen(); answered = false;
+    box.innerHTML = `
+      <p class="exercise-context" style="font-weight:600;color:var(--accent)">Pregunta ${results.length+1} de ${plan.length} · ${q.tipo}</p>
+      ${progressHTML()}
+      ${q.promptHTML}
+      ${inputsHTML(id, q)}
+      <div class="btn-row"><button class="action btn-primary" id="${id}-check">Comprova</button></div>
+      <div class="feedback" id="${id}-fb" role="status"></div>
+      <div class="solution" id="${id}-sb">${q.solutionHTML}</div>`;
+    const btn = $(`#${id}-check`);
+    btn.addEventListener('click', () => answered ? next() : check());
+    btn.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.repeat) ev.preventDefault(); });
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if(ev.key === 'Enter' && !answered){ ev.preventDefault(); if(!ev.repeat) check(); } }));
+    const first = box.querySelector('input'); if(first) first.focus();
+  }
+  function check(){
+    const res = q.check(readAnswers(id));
+    showFeedback($(`#${id}-fb`), res, 'Correcte! ✅');
+    if(res.retry) return;
+    answered = true;
+    const tema = plan[results.length];
+    results.push(!!res.ok); anotarRepaso(tema, res.ok);
+    if(!res.ok){
+      $(`#${id}-sb`).classList.add('show');
+      falladas.push({tema, prompt:q.promptHTML, options:q.options, sol:q.solutionHTML, msg:res.msg});
+    }
+    const btn = $(`#${id}-check`);
+    btn.textContent = results.length >= plan.length ? 'Mostra el resultat final →' : 'Pregunta següent →';
+    btn.focus();
+  }
+  function finish(){
+    const score = results.filter(Boolean).length;
+    const temas = [...new Set(falladas.map(f=>f.tema))];
+    const msg = score >= 9 ? 'Excel·lent! Domines la notació científica. 🏅' : score >= 7 ? 'Molt bé! Només et falta polir algun detall. 💪' : score >= 5 ? 'Vas per bon camí.' : 'No et desanimis: repassa la guia i torna-ho a provar.';
+    box.innerHTML = `
+      ${progressHTML()}
+      <div class="reto-final"><div class="nota">${score} / ${plan.length}</div><p>${msg}</p></div>
+      ${temas.length ? `<h3 class="rev-title">Què cal repassar</h3><ul class="rev-list">${temas.map(t=>`<li><strong>${TEMAS[t].nombre}:</strong> ${TEMAS[t].consejo}</li>`).join('')}</ul>
+      <h3 class="rev-title">Preguntes fallades</h3>${falladas.map((f,i)=>`<details class="rev"><summary>${i+1}. ${TEMAS[f.tema].nombre}</summary>${f.prompt}${f.options?`<ul class="rev-list">${f.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}<p class="rev-msg">${f.msg}</p><div class="solution show">${f.sol}</div></details>`).join('')}` : ''}
+      <div class="btn-row" style="justify-content:center;margin-top:var(--s6)">
+        ${temas.length ? `<button class="action btn-primary" id="${id}-fix">Practica els errors</button>` : ''}
+        <button class="action ${temas.length?'btn-ghost':'btn-primary'}" id="${id}-again">Repeteix el repte</button>
+      </div>`;
+    $(`#${id}-again`).addEventListener('click', () => start(TODOS));
+    if(temas.length) $(`#${id}-fix`).addEventListener('click', () => start(temas));
+  }
+  function renderIntro(){
+    const r = leerRepaso(), pend = TODOS.filter(t => r[t] > 0).sort((a,b)=>r[b]-r[a]).slice(0,3);
+    box.innerHTML = `
+      <div class="reto-final">
+        <p style="font-size:var(--text-base);color:var(--ink)">10 preguntes repartides entre tots els tipus · nivell <strong>${{1:'Bàsic',2:'Intermedi',3:'Avançat'}[currentDiff]}</strong>.</p>
+        ${pend.length ? `<p>En aquest dispositiu tens pendent repassar: <strong>${pend.map(t=>TEMAS[t].nombre).join(', ')}</strong>.</p>` : ''}
+        <div class="btn-row" style="justify-content:center;margin-top:var(--s6)">
+          <button class="action btn-primary" id="${id}-start">Comença el repte</button>
+          ${pend.length ? `<button class="action btn-ghost" id="${id}-old">Practica el que tens pendent</button>` : ''}
+        </div>
+      </div>`;
+    $(`#${id}-start`).addEventListener('click', () => start(TODOS));
+    if(pend.length) $(`#${id}-old`).addEventListener('click', () => start(pend));
+  }
+  return {render: renderIntro};
+}
+
+/* =============== instancias =============== */
+const trainers = {
+  'ex-a-sci': makeTrainer('ex-a-sci', () => genConvToSci(currentDiff)),
+  'ex-a-dec': makeTrainer('ex-a-dec', () => genSciToDec(currentDiff)),
+  'ex-magnitud': makeTrainer('ex-magnitud', () => genMagnitud(currentDiff)),
+  'ex-operaciones': makeTrainer('ex-operaciones', () => genOperacion(currentDiff, $('#op-select') ? $('#op-select').value : 'mix')),
+  'ex-comparar': makeTrainer('ex-comparar', () => genComparar(currentDiff)),
+  'ex-potencias': makeTrainer('ex-potencias', () => genPotencias(currentDiff)),
+  'ex-problemas': makeTrainer('ex-problemas', () => genProblema(currentDiff)),
+  'ex-detecta': makeTrainer('ex-detecta', () => genDetecta(currentDiff)),
+  'ex-reto': makeReto('ex-reto')
+};
+function regenAll(){ Object.values(trainers).forEach(t => t.render()); }
+regenAll();
+$('#op-select').addEventListener('change', () => trainers['ex-operaciones'].render());
+
+/* =============== pestañas =============== */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* =============== tema claro/oscuro =============== */
+let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('#icon-moon').style.display = dark ? 'none' : 'block';
+  $('#icon-sun').style.display = dark ? 'block' : 'none';
+}
+$('#theme-btn').addEventListener('click', () => { dark = !dark; applyTheme(); });
+applyTheme();
+</script>
+<template id="app-en">
+
+<header>
+  <div class="logo" aria-hidden="true">
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-label="×10ⁿ logo">
+      <rect x="1.5" y="1.5" width="43" height="43" rx="11" stroke="var(--accent)" stroke-width="3"/>
+      <text x="9" y="31" font-family="Cabinet Grotesk, sans-serif" font-weight="800" font-size="19" fill="var(--accent)">10</text>
+      <circle cx="35" cy="14" r="4.5" fill="var(--amber)"/>
+    </svg>
+  </div>
+  <div class="title-block">
+    <h1>Scientific Notation Trainer</h1>
+    <p>Mathematics · 1st year of Batxillerat</p>
+  </div>
+  <div class="header-tools">
+    <div class="diff-select">
+      <label for="difficulty">Level</label>
+      <select id="difficulty" aria-label="Difficulty level">
+        <option value="1">Basic</option>
+        <option value="2" selected>Intermediate</option>
+        <option value="3">Advanced</option>
+      </select>
+    </div>
+    <select id="lang-select" aria-label="Idioma / Llengua / Language">
+      <option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option>
+    </select>
+    <button id="theme-btn" aria-label="Switch light/dark theme" title="Light/dark theme">
+      <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Trainer sections">
+  <button class="tab-btn active" data-tab="teoria">📖 Theory guide</button>
+  <button class="tab-btn" data-tab="a-sci">Number → Notation</button>
+  <button class="tab-btn" data-tab="a-dec">Notation → Number</button>
+  <button class="tab-btn" data-tab="magnitud">Change the exponent</button>
+  <button class="tab-btn" data-tab="operaciones">Operations</button>
+  <button class="tab-btn" data-tab="comparar">Compare and order</button>
+  <button class="tab-btn" data-tab="potencias">Powers and errors</button>
+  <button class="tab-btn" data-tab="problemas">Word problems</button>
+  <button class="tab-btn" data-tab="detecta">Spot the mistake</button>
+  <button class="tab-btn" data-tab="reto">🏆 Final challenge</button>
+</nav>
+
+<main>
+
+<!-- ==================== TEORÍA ==================== -->
+<section class="panel active" id="panel-teoria">
+  <div class="formula-hero">
+    <div class="formula"><span class="m">a</span> × 10<sup class="e">n</sup></div>
+    <p>A number is in <strong>scientific notation</strong> when it is written as a mantissa times a power of ten.</p>
+    <div class="leyenda">
+      <span><b class="m">a</b> = mantissa, with <b>1 ≤ |a| &lt; 10</b> (a single non-zero digit before the decimal point; a is negative if the number is)</span>
+      <span><b class="e">n</b> = exponent, an <b>integer</b> (positive or negative)</span>
+    </div>
+  </div>
+
+  <p class="nota-teoria">If 1 ≤ |number| &lt; 10, the exponent is 0: 3.5 = 3.5 × 10<sup>0</sup>. Zero has no normalised scientific notation.</p>
+  <h2 class="section">How to convert a number</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <span class="tag blue">Large numbers → positive exponent</span>
+      <p>Move the decimal point to the <strong>left</strong> until a single non-zero digit remains in front of it. The number of places moved is the exponent, with a <strong>positive</strong> sign.</p>
+      <div class="ejemplo">
+        149,600,000,000 m (Earth–Sun distance)<br>
+        The point moves <b>11 places</b> to the left →
+        <span class="sci"><b>1.496 × 10<sup>11</sup></b> m</span>
+      </div>
+    </div>
+    <div class="mini-card">
+      <span class="tag blue">Small numbers → negative exponent</span>
+      <p>Move the decimal point to the <strong>right</strong> until it passes the first non-zero digit. The number of places moved is the exponent, with a <strong>negative</strong> sign.</p>
+      <div class="ejemplo">
+        0.00000012 m (size of a virus)<br>
+        The point moves <b>7 places</b> to the right →
+        <span class="sci"><b>1.2 × 10<sup>−7</sup></b> m</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">The scale of the universe</h2>
+  <p style="font-size:var(--text-sm);color:var(--ink-2)">Scientific notation lets you compare extreme quantities at a glance: just look at the exponent, which gives the <strong>order of magnitude</strong>. In this tool the order of magnitude is the power of 10 in scientific notation (some books round up to the next power if a ≥ √10 ≈ 3.16).</p>
+  <div class="escala">
+    <div class="escala-item"><span class="sci">9.1 × 10<sup>−31</sup> kg</span>mass of the electron</div>
+    <div class="escala-item"><span class="sci">5.3 × 10<sup>−11</sup> m</span>radius of the H atom</div>
+    <div class="escala-item"><span class="sci">2 × 10<sup>−6</sup> m</span>size of a bacterium</div>
+    <div class="escala-item"><span class="sci">7 × 10<sup>−5</sup> m</span>thickness of a hair</div>
+    <div class="escala-item"><span class="sci">8.3 × 10<sup>9</sup></span>world population (approx.)</div>
+    <div class="escala-item"><span class="sci">3 × 10<sup>8</sup> m/s</span>speed of light (approx.)</div>
+    <div class="escala-item"><span class="sci">5.97 × 10<sup>24</sup> kg</span>mass of the Earth</div>
+    <div class="escala-item"><span class="sci">9.5 × 10<sup>20</sup> m</span>diameter of the Milky Way</div>
+  </div>
+
+  <h2 class="section">Changing the exponent (the seesaw rule)</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3>⚖️ The rule</h3>
+      <p>Sometimes it helps to write the same number with <strong>a different exponent</strong> (for example, to add or subtract). The value does not change if we compensate: <strong>when the exponent goes up, the mantissa goes down</strong> (and vice versa), like a seesaw.</p>
+      <ul>
+        <li>If the exponent <strong>goes up by k</strong> → the mantissa's point moves <strong>k places to the left</strong>.</li>
+        <li>If the exponent <strong>goes down by k</strong> → the mantissa's point moves <strong>k places to the right</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h3>✏️ Example</h3>
+      <p>We want to write <span class="sci">2.43 × 10<sup>2</sup></span> with exponent 3:</p>
+      <div class="ejemplo">
+        The exponent goes up by 1 (from 2 to 3), so the point moves 1 place to the left:<br>
+        <span class="sci"><b>2.43 × 10<sup>2</sup> = 0.243 × 10<sup>3</sup></b></span>
+      </div>
+      <p style="margin-top:var(--s3)">Both expressions equal 243. Careful: <span class="sci">0.243 × 10<sup>3</sup></span> is <strong>not</strong> in strict scientific notation (the mantissa is less than 1), but it is an essential intermediate step in addition and subtraction.</p>
+    </div>
+  </div>
+
+  <h2 class="section">Operations in scientific notation</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3>➕ Addition and ➖ subtraction</h3>
+      <ol>
+        <li><strong>Match the exponents</strong> (use the seesaw rule; it is usually easiest to move everything to the larger exponent).</li>
+        <li>Add or subtract <strong>only the mantissas</strong>.</li>
+        <li><strong>Normalise</strong> the result if needed (mantissa between 1 and 10).</li>
+      </ol>
+      <div class="ejemplo">
+        <span class="sci">9.76 × 10<sup>3</sup> + 2.43 × 10<sup>2</sup></span><br>
+        = <span class="sci">9.76 × 10<sup>3</sup> + 0.243 × 10<sup>3</sup></span><br>
+        = <span class="sci">10.003 × 10<sup>3</sup></span> = <span class="sci"><b>1.0003 × 10<sup>4</sup></b></span>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h3>✖️ Multiplication and ➗ division</h3>
+      <ol>
+        <li><strong>Multiply (or divide) the mantissas</strong>.</li>
+        <li><strong>Add (or subtract) the exponents</strong>: 10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup> and 10<sup>a</sup> / 10<sup>b</sup> = 10<sup>a−b</sup>.</li>
+        <li><strong>Normalise</strong> the result if needed.</li>
+      </ol>
+      <div class="ejemplo">
+        <span class="sci">(4 × 10<sup>5</sup>) · (6 × 10<sup>−2</sup>)</span>
+        = <span class="sci">24 × 10<sup>3</sup></span>
+        = <span class="sci"><b>2.4 × 10<sup>4</sup></b></span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">Calculator, rounding and error</h2>
+  <div class="grid-2">
+    <div class="mini-card"><h3>🧮 Calculator</h3><p>For <span class="sci">3 × 10<sup>8</sup></span> press <strong>3</strong>, the <strong>×10ˣ</strong> (or EXP) key and <strong>8</strong>. Do not also type “× 10”. If the screen shows <strong>3E8</strong>, it means <span class="sci">3 × 10<sup>8</sup></span>: write it this way, not as 3E8.</p></div>
+    <div class="mini-card"><h3>🎯 Rounding and error</h3><p>Do not round intermediate steps. If V is the exact value and v the approximate one: absolute error ε<sub>a</sub> = |V − v|; relative error ε<sub>r</sub> = ε<sub>a</sub> / |V|. Significant figures show how precisely a quantity is known.</p></div>
+  </div>
+
+  <h2 class="section">Before handing in</h2>
+  <div class="mini-card"><ul><li>Is the mantissa between 1 and 10?</li><li>Does the sign of the exponent match the size of the number?</li><li>Have I included the units?</li><li>Does the result make sense? Compare it with your estimate.</li></ul></div>
+
+  <h2 class="section">Common mistakes</h2>
+  <div class="mini-card">
+    <ul class="errores">
+      <li><span class="no">✗</span> Writing <span class="sci">24 × 10<sup>3</sup></span> as the final result. <span class="si">✓</span> The mantissa must satisfy 1 ≤ |a| &lt; 10: it normalises to <span class="sci">2.4 × 10<sup>4</sup></span>.</li>
+      <li><span class="no">✗</span> Adding mantissas with different exponents (“9.76 + 2.43”). <span class="si">✓</span> First you must match the exponents.</li>
+      <li><span class="no">✗</span> Confusing the sign of the exponent: a negative exponent means a <strong>small</strong> number (between 0 and 1), not a negative number.</li>
+      <li><span class="no">✗</span> Subtracting from the exponent when moving the point left. <span class="si">✓</span> Point to the left ⇒ the exponent <strong>increases</strong>.</li>
+      <li><span class="no">✗</span> Multiplying the exponents in a product. <span class="si">✓</span> The exponents are <strong>added</strong> (laws of indices).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== NÚMERO → NOTACIÓN ==================== -->
+<section class="panel" id="panel-a-sci">
+  <div class="theory-pill">💡 <strong>Remember:</strong> move the point until <strong>a single non-zero digit</strong> is in front of it. Point to the <strong>left</strong> ⇒ <strong>positive</strong> exponent (large number); point to the <strong>right</strong> ⇒ <strong>negative</strong> exponent (small number). Count the places: that is the exponent.<p class="tip"><strong>Tip:</strong> estimate first: large or small? Then you know the sign of the exponent before counting.</p></div>
+  <div class="card" id="ex-a-sci"></div>
+</section>
+
+<!-- ==================== NOTACIÓN → NÚMERO ==================== -->
+<section class="panel" id="panel-a-dec">
+  <div class="theory-pill">💡 <strong>Remember:</strong> the exponent tells you how many places to move the mantissa's point. <strong>Positive</strong> exponent ⇒ point to the <strong>right</strong> (fill with zeros). <strong>Negative</strong> exponent ⇒ point to the <strong>left</strong> (the number starts “0,0…”). You may use thousands commas if they help.<p class="tip"><strong>Tip:</strong> work backwards. If your number does not take you back to the original notation, check it.</p></div>
+  <div class="card" id="ex-a-dec"></div>
+</section>
+
+<!-- ==================== ORDEN DE MAGNITUD ==================== -->
+<section class="panel" id="panel-magnitud">
+  <div class="theory-pill">💡 <strong>Seesaw rule:</strong> the value does not change if mantissa and exponent compensate. If the exponent <strong>goes up by k</strong>, the point moves <strong>k places left</strong>; if it <strong>goes down by k</strong>, the point moves <strong>k places right</strong>. This skill is the key to adding and subtracting in scientific notation.<p class="tip"><strong>Tip:</strong> the mantissa and the power compensate: if one grows, the other shrinks.</p></div>
+  <div class="card" id="ex-magnitud"></div>
+</section>
+
+<!-- ==================== OPERACIONES ==================== -->
+<section class="panel" id="panel-operaciones">
+  <div class="theory-pill">💡 <strong>Remember:</strong> in <strong>addition and subtraction</strong>, match the exponents first and work only with the mantissas. In <strong>multiplication and division</strong>, work with the mantissas and <strong>add or subtract the exponents</strong>. Finally, normalise the mantissa (1 ≤ a &lt; 10). You may round the mantissa to 3 decimal places.<p class="tip"><strong>Tip:</strong> in sums and differences use the same exponent, as if it were the same unit. In products and quotients, numbers go with numbers and powers with powers.</p></div>
+  <div class="answer-row" style="margin-bottom:var(--s4)">
+    <label for="op-select">Operation type</label>
+    <select id="op-select">
+      <option value="mix" selected>Random</option>
+      <option value="add">Addition</option>
+      <option value="sub">Subtraction</option>
+      <option value="mul">Multiplication</option>
+      <option value="div">Division</option>
+    </select>
+  </div>
+  <div class="card" id="ex-operaciones"></div>
+</section>
+
+<section class="panel" id="panel-comparar">
+  <div class="theory-pill">💡 <strong>Comparing:</strong> the exponent decides first. “How many times larger” is answered by dividing.</div>
+  <div class="card" id="ex-comparar"></div>
+</section>
+
+<section class="panel" id="panel-potencias">
+  <div class="theory-pill">💡 <strong>Powers and roots:</strong> (a·10<sup>n</sup>)<sup>k</sup> = a<sup>k</sup>·10<sup>n·k</sup>. <strong>Relative error:</strong> absolute error divided by the exact value.</div>
+  <div class="card" id="ex-potencias"></div>
+</section>
+
+<section class="panel" id="panel-problemas">
+  <div class="theory-pill">💡 <strong>Problems:</strong> identify the operation, estimate, calculate and interpret with units. The data are invented.</div>
+  <div class="card" id="ex-problemas"></div>
+</section>
+
+<section class="panel" id="panel-detecta">
+  <div class="theory-pill">💡 <strong>Spot the mistake:</strong> correcting someone else's working helps you avoid the same slip.</div>
+  <div class="card" id="ex-detecta"></div>
+</section>
+
+<!-- ==================== RETO ==================== -->
+<section class="panel" id="panel-reto">
+  <div class="theory-pill">🏆 <strong>Final challenge:</strong> 10 questions spread across all types, at the level chosen above. No hints or solutions until you answer. Ready to show what you know?</div>
+  <div class="card" id="ex-reto"></div>
+</section>
+
+</main>
+
+<footer>Maths learning tool · 1st year of Batxillerat · Works offline: save this file and double-click to open it in any browser.</footer>
+
+</template>
+<script type="text/plain" id="js-en">
+"use strict";
+/* =============== utilidades =============== */
+const $ = s => document.querySelector(s);
+
+const DIFF = {
+  1:{emin:2, emax:4,  dec:1},
+  2:{emin:2, emax:8,  dec:2},
+  3:{emin:3, emax:15, dec:3}
+};
+let currentDiff = 2;
+$('#difficulty').addEventListener('change', e => { currentDiff = +e.target.value; regenAll(); });
+
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function choice(arr){ return arr[rnd(0,arr.length-1)]; }
+
+/* mantisa aleatoria como string "3,47" (última cifra decimal ≠ 0) */
+function randMantissaStr(maxDec){
+  const nDec = rnd(0, maxDec);
+  let s = String(rnd(1,9));
+  if(nDec>0){
+    let decs = '';
+    for(let i=0;i<nDec-1;i++) decs += String(rnd(0,9));
+    decs += String(rnd(1,9));
+    s += '.' + decs;
+  }
+  return s;
+}
+function mantissaVal(mStr){ return parseFloat(mStr.replace(',','.')); }
+
+/* formatea un float como mantisa española, hasta 6 decimales significativos */
+function fmt(x, maxDec=6){
+  let v = parseFloat(x.toFixed(maxDec));
+  return String(v).replace('-','−');
+}
+function fmtExp(e){ return String(e).replace('-','−'); }
+function sciHTML(mStr, e){ return `<span class="sci">${mStr} × 10<sup>${fmtExp(e)}</sup></span>`; }
+function sciFromVal(m, e, maxDec=6){ return sciHTML(fmt(m,maxDec), e); }
+
+/* número decimal completo a partir de mantisa-string y exponente (sin errores de coma flotante) */
+function decimalString(mStr, e){
+  const digits = mStr.replace('.','');
+  if(e >= 0){
+    let intPart, frac='';
+    if(digits.length <= e+1){ intPart = digits + '0'.repeat(e+1-digits.length); }
+    else { intPart = digits.slice(0, e+1); frac = digits.slice(e+1); }
+    intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return intPart + (frac ? '.'+frac : '');
+  } else {
+    return '0.' + '0'.repeat(-e-1) + digits;
+  }
+}
+
+/* interpreta la entrada del alumno: admite coma o punto decimal y puntos de millar */
+function parseNum(input){
+  if(input == null) return NaN;
+  let s = String(input).trim().replace(/\s|\u00A0/g,'').replace(/−/g,'-');
+  if(s === '') return NaN;
+  /* punto decimal y coma de millar; una coma suelta que no sea de millar se admite como decimal */
+  if(/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g,'');
+  else if(!s.includes('.')) s = s.replace(',', '.');
+  if(!/^-?\d*\.?\d+$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function parseInt10(input){
+  if(input == null) return NaN;
+  let s = String(input).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/\+/g,'');
+  if(!/^-?\d+$/.test(s)) return NaN;
+  return parseInt(s,10);
+}
+function approx(a, b, tol=1e-9){
+  if(b === 0) return Math.abs(a) < tol;
+  return Math.abs(a-b)/Math.abs(b) < tol;
+}
+/* «4.500» puede ser 4500 (millar) o 4,5 (decimal): se admite la lectura que coincida */
+function parseGrouped(input){
+  const s = String(input == null ? '' : input).replace(/\s|\u00A0/g,'').replace(/−/g,'-');
+  return /^-?[1-9]\d{0,2}(,\d{3})+$/.test(s) ? parseFloat(s.replace(/,/g,'')) : NaN;
+}
+/* quita el ruido de coma flotante (0,09999999999999998 → 0,1) */
+function clean(v){ return Number(v.toPrecision(12)); }
+function normalize(v){
+  v = clean(v);
+  if(v === 0) return [0,0];
+  let e = Math.floor(Math.log10(Math.abs(v)));
+  let m = v / Math.pow(10, e);
+  if(Math.abs(m) >= 10){ m /= 10; e++; }
+  if(Math.abs(m) < 1){ m *= 10; e--; }
+  m = clean(m);
+  return [m, e];
+}
+
+/* contextos reales: [etiqueta, mantisa-string, exponente, unidad] */
+const CONTEXTS = [
+  ['the approximate speed of light', '3', 8, 'm/s'],
+  ['the Earth–Sun distance', '1.496', 11, 'm'],
+  ['the mass of the Earth', '5.97', 24, 'kg'],
+  ['Avogadro’s number', '6.022', 23, 'particles/mol'],
+  ['the approximate world population', '8.3', 9, 'people'],
+  ['the diameter of the Milky Way', '9.5', 20, 'm'],
+  ['the thickness of a human hair', '7', -5, 'm'],
+  ['the size of a bacterium', '2', -6, 'm'],
+  ['the size of a virus', '1.2', -7, 'm'],
+  ['the radius of the hydrogen atom', '5.3', -11, 'm'],
+  ['the charge of the electron', '1.6', -19, 'C'],
+  ['the mass of a maize pollen grain', '2.5', -10, 'kg'],
+  ['the capacity of a hard drive', '2', 12, 'bytes'],
+  ['the diameter of a red blood cell', '8', -6, 'm']
+];
+
+/* =============== generadores de preguntas =============== */
+
+/* 1) Número decimal → notación científica */
+function genConvToSci(diff){
+  const d = DIFF[diff];
+  let mStr, e, contextLabel = null, unit = '';
+  const usable = CONTEXTS.filter(c => (diff===3 || Math.abs(c[2]) <= d.emax) && Math.abs(c[2]) >= d.emin && (c[1].replace('.','').length <= d.dec+1));
+  if(usable.length && Math.random() < 0.35){
+    const c = choice(usable);
+    contextLabel = c[0]; mStr = c[1]; e = c[2]; unit = c[3];
+  } else {
+    mStr = randMantissaStr(d.dec);
+    const sign = Math.random() < 0.5 ? 1 : -1;
+    e = sign * rnd(d.emin, d.emax);
+  }
+  const decStr = decimalString(mStr, e);
+  const dir = e >= 0 ? 'left' : 'right';
+  const m0 = mantissaVal(mStr);
+  return {
+    tipo: 'Number → Notation',
+    promptHTML: (contextLabel
+      ? `<p class="exercise-context">The value of ${contextLabel} is:</p>`
+      : `<p class="exercise-context">Write this number in scientific notation:</p>`)
+      + `<div class="exercise-prompt big-number">${decStr}${unit ? ' <span style="font-weight:500;color:var(--ink-2)">'+unit+'</span>' : ''}</div>`,
+    fields: 'sci',
+    hints: ['Is this number greater or smaller than 1? That decides the sign of the exponent.',
+      'a × 10ⁿ with 1 ≤ |a| &lt; 10. Point to the left ⇒ n positive; to the right ⇒ n negative.',
+      `The mantissa starts with ${mStr[0]}: put the point right after it and count the jumps.`],
+    check(ans){ return checkSci(ans, m0*Math.pow(10,e), diagSci); },
+    solutionHTML: `<h4>Step-by-step solution</h4><ol>
+      <li>Find the first non-zero digit: <strong>${mStr[0]}</strong>. The point must go right after it.</li>
+      <li>From its current position, the point moves <strong>${Math.abs(e)} ${Math.abs(e)===1?'place':'places'} to the ${dir}</strong>.</li>
+      <li>Point to the ${dir} ⇒ ${e>=0?'<strong>positive</strong> exponent (the number is large)':'<strong>negative</strong> exponent (the number is less than 1)'}: n = ${fmtExp(e)}.</li>
+      <li>Result: ${decStr} = ${sciHTML(mStr,e)}${unit? ' '+unit : ''}.</li></ol>`
+  };
+}
+
+/* 2) Notación científica → número decimal */
+function genSciToDec(diff){
+  const d = DIFF[diff];
+  const mStr = randMantissaStr(d.dec);
+  const sign = Math.random() < 0.5 ? 1 : -1;
+  const e = sign * rnd(d.emin, d.emax);
+  const decStr = decimalString(mStr, e);
+  const target = mantissaVal(mStr) * Math.pow(10, e);
+  return {
+    tipo: 'Notation → Number',
+    promptHTML: `<p class="exercise-context">Write this number out in full decimal form:</p>
+      <div class="exercise-prompt big-number">${sciHTML(mStr, e)}</div>`,
+    fields: 'dec',
+    hints: ['Will the result be greater or smaller than 1?',
+      'Positive exponent ⇒ point to the right; negative ⇒ point to the left.',
+      `Write the mantissa ${mStr} and get ready to jump ${posiciones(Math.abs(e))}.`],
+    check(ans){
+      const v = parseNum(ans.d);
+      if(isNaN(v)) return AVISO('Write the full number in digits, with a decimal point if needed (for example 0.00035 or 149,600,000). This does not count as a mistake.');
+      if(approx(v, target) || approx(parseGrouped(ans.d), target)) return {ok:true};
+      return {ok:false, msg:diagDec(v, target)};
+    },
+    solutionHTML: `<h4>Step-by-step solution</h4><ol>
+      <li>The mantissa is ${mStr} and the exponent ${fmtExp(e)}.</li>
+      <li>${e>=0?'Positive':'Negative'} exponent ⇒ the point moves <strong>${Math.abs(e)} ${Math.abs(e)===1?'place':'places'} to the ${e>=0?'right':'left'}</strong>${e>=0?', filling with zeros if digits run out':', adding zeros after “0.”'}.</li>
+      <li>Result: ${sciHTML(mStr,e)} = <strong>${decStr}</strong>.</li></ol>`
+  };
+}
+
+/* 3) Cambiar el orden de magnitud */
+function genMagnitud(diff){
+  const d = DIFF[diff];
+  const mStr = randMantissaStr(Math.min(d.dec,2));
+  const sign = Math.random() < 0.5 ? 1 : -1;
+  const e0 = sign * rnd(0, d.emax-3);
+  let delta = 0;
+  while(delta === 0) delta = rnd(-3, 3);
+  if(diff === 1) delta = Math.sign(delta) * Math.min(Math.abs(delta), 2);
+  const e1 = e0 + delta;
+  const m0 = mantissaVal(mStr);
+  const m1 = m0 * Math.pow(10, -delta);
+  const dir = delta > 0 ? 'left' : 'right';
+  return {
+    tipo: 'Change the exponent',
+    promptHTML: `<p class="exercise-context">Complete the equality with the missing mantissa (the value must not change):</p>
+      <div class="exercise-prompt big-number">${sciHTML(mStr, e0)} &nbsp;=&nbsp; <span style="color:var(--amber)">?</span> × 10<sup>${fmtExp(e1)}</sup></div>`,
+    fields: 'mag',
+    fieldExp: e1,
+    hints: ['If the exponent changes, must the mantissa get bigger or smaller to keep the same value?',
+      'Seesaw: when the exponent goes up, the mantissa goes down.',
+      `The exponent goes from ${fmtExp(e0)} to ${fmtExp(e1)}: it changes by ${Math.abs(delta)}.`],
+    check(ans){
+      const m = parseNum(ans.m);
+      if(isNaN(m)) return AVISO('Write the new mantissa (you can use a decimal point, for example 0.243). This does not count as a mistake.');
+      if(approx(m, m1, 1e-9) || approx(parseGrouped(ans.m), m1)) return {ok:true};
+      if(approx(m * Math.pow(10,e1), m0 * Math.pow(10,e0))) return {ok:true};
+      if(approx(m, m0*Math.pow(10,delta))) return {ok:false, msg:'You moved the point the <strong>wrong way</strong>: if the exponent goes up, the mantissa goes down.'};
+      return {ok:false, msg:`Not right: with that mantissa the value changes. Remember the seesaw: if the exponent goes ${delta>0?'up':'down'}, the mantissa must get ${delta>0?'smaller':'bigger'}.`};
+    },
+    solutionHTML: `<h4>Step-by-step solution</h4><ol>
+      <li>The exponent goes from ${fmtExp(e0)} to ${fmtExp(e1)}: ${delta>0?'up':'down'} <strong>${Math.abs(delta)}</strong>.</li>
+      <li>Seesaw rule: the mantissa's point moves <strong>${Math.abs(delta)} ${Math.abs(delta)===1?'place':'places'} to the ${dir}</strong> to compensate.</li>
+      <li>${mStr} → <strong>${fmt(m1,8)}</strong></li>
+      <li>Check: ${sciHTML(mStr,e0)} = ${sciHTML(fmt(m1,8), e1)} — the value is the same.</li></ol>`
+  };
+}
+
+/* 4) Operaciones */
+function genOperacion(diff, opWanted){
+  const d = DIFF[diff];
+  const op = (opWanted && opWanted !== 'mix') ? opWanted : choice(['add','sub','mul','div']);
+  const maxDec = Math.min(d.dec, 2);
+  let m1s = randMantissaStr(maxDec), m2s = randMantissaStr(maxDec);
+  let m1 = mantissaVal(m1s), m2 = mantissaVal(m2s);
+  let e1, e2;
+  const eCap = Math.max(3, Math.floor(d.emax*0.75));
+  if(op === 'add' || op === 'sub'){
+    const s = Math.random() < 0.5 ? 1 : -1;
+    e1 = s * rnd(0, eCap);
+    e2 = e1 - rnd(0, Math.min(3, diff+1));
+    if(op === 'sub' && m1*Math.pow(10,e1) < m2*Math.pow(10,e2)){
+      [m1s,m2s]=[m2s,m1s]; [m1,m2]=[m2,m1]; [e1,e2]=[e2,e1];
+    }
+  } else {
+    e1 = (Math.random()<0.5?1:-1) * rnd(0, eCap);
+    e2 = (Math.random()<0.5?1:-1) * rnd(0, eCap);
+  }
+  const symbols = {add:'+', sub:'−', mul:'·', div:':'};
+  const names = {add:'addition', sub:'subtraction', mul:'multiplication', div:'division'};
+  let v;
+  if(op==='add') v = m1*Math.pow(10,e1) + m2*Math.pow(10,e2);
+  else if(op==='sub') v = m1*Math.pow(10,e1) - m2*Math.pow(10,e2);
+  else if(op==='mul') v = (m1*m2) * Math.pow(10, e1+e2);
+  else v = (m1/m2) * Math.pow(10, e1-e2);
+  let [mr, er] = normalize(v);
+  /* se descarta el resultado cero y los casos en que ignorar un término daría una respuesta válida */
+  if(op==='add' || op==='sub'){
+    const mayor = Math.max(m1*Math.pow(10,e1), m2*Math.pow(10,e2));
+    if(mr === 0 || Math.abs(mayor/Math.pow(10,er) - mr) <= 0.00051) return genOperacion(diff, op);
+  }
+  /* mantisa y exponente que se muestran en la solución (nunca 10 × 10ⁿ) */
+  let ms = mr, es = er;
+  const igual = Math.abs(mr - Number(mr.toFixed(4))) < 1e-9 ? '' : '≈ ';
+  if(Math.abs(Number(ms.toFixed(4))) >= 10){ ms /= 10; es++; }
+
+  /* pasos de la solución */
+  let steps;
+  if(op==='add' || op==='sub'){
+    const eMax = Math.max(e1,e2);
+    const a1 = m1 * Math.pow(10, e1-eMax);
+    const a2 = m2 * Math.pow(10, e2-eMax);
+    const raw = clean(op==='add' ? a1+a2 : a1-a2);
+    steps = `<ol>
+      <li><strong>Match the exponents</strong> to the larger one (10<sup>${fmtExp(eMax)}</sup>): ${sciFromVal(a1,eMax,8)} and ${sciFromVal(a2,eMax,8)}.</li>
+      <li><strong>Work out the mantissas</strong>: ${fmt(a1,8)} ${symbols[op]} ${fmt(a2,8)} = ${fmt(raw,8)} ⇒ ${sciFromVal(raw,eMax,8)}.</li>
+      <li>${(raw>=1&&raw<10)?'The mantissa is already between 1 and 10: the result is normalised.':'<strong>Normalise</strong> the mantissa (it must satisfy 1 ≤ a &lt; 10).'}</li>
+      <li>Result: <strong>${igual}${sciFromVal(ms,es,4)}</strong>.</li></ol>`;
+  } else {
+    const rawM = clean(op==='mul' ? m1*m2 : m1/m2);
+    const rawE = op==='mul' ? e1+e2 : e1-e2;
+    steps = `<ol>
+      <li><strong>Work out the mantissas</strong>: ${m1s} ${symbols[op]} ${m2s} ${Math.abs(rawM-Number(rawM.toFixed(4)))<1e-9?'=':'≈'} ${fmt(rawM,4)}.</li>
+      <li><strong>${op==='mul'?'Add':'Subtract'} the exponents</strong>: ${fmtExp(e1)} ${op==='mul'?'+':'−'} (${fmtExp(e2)}) = ${fmtExp(rawE)} ⇒ ${sciFromVal(rawM,rawE,4)}.</li>
+      <li>${(Math.abs(rawM)>=1&&Math.abs(rawM)<10)?'The mantissa is already between 1 and 10: no need to normalise.':'<strong>Normalise</strong> the mantissa (it must satisfy 1 ≤ a &lt; 10).'}</li>
+      <li>Result: <strong>${igual}${sciFromVal(ms,es,4)}</strong> <span style="color:var(--ink-3)">(mantissa rounded, where needed)</span>.</li></ol>`;
+  }
+
+  return {
+    tipo: 'Operations',
+    promptHTML: `<p class="exercise-context">Work out this ${names[op]} and give the result in scientific notation (you may round the mantissa to 3 decimal places):</p>
+      <div class="exercise-prompt big-number">(${sciHTML(m1s,e1)}) ${symbols[op]} (${sciHTML(m2s,e2)})</div>`,
+    fields: 'sci',
+    hints: (op==='add'||op==='sub')
+      ? ['Estimate: which term weighs more? The result will be of a similar size.',
+         'Same exponent and common factor: a·10ⁿ ± b·10ⁿ = (a ± b)·10ⁿ.',
+         `Write both terms with ${pw(Math.max(e1,e2))}.`]
+      : ['First estimate the order of magnitude of the result.',
+         op==='mul' ? '10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup>.' : '10<sup>a</sup> : 10<sup>b</sup> = 10<sup>a−b</sup>.',
+         `Work out the mantissas: ${m1s} ${symbols[op]} ${m2s}.`],
+    check(ans){ return checkSci(ans, v, (m,ex,mr,er) => diagOp(op,m,ex,m1,e1,m2,e2,mr,er)); },
+    solutionHTML: `<h4>Step-by-step solution</h4>${steps}`
+  };
+}
+
+/* =============== renderizador de ejercicios =============== */
+/* =============== diagnóstico, pistas y nuevos tipos =============== */
+const casi = (a,b) => approx(a,b,1e-9);
+const AVISO = msg => ({ok:false, retry:true, msg});
+const NORMALIZA = 'The <strong>value</strong> is correct, but it still needs normalising: the mantissa must satisfy <strong>1 ≤ |a| &lt; 10</strong>. Fix it and check again (this does not count as a mistake).';
+function sn(v, dec=4){ let [m,e] = normalize(v); if(Math.abs(Number(m.toFixed(dec)))>=10){ m/=10; e++; } return sciHTML(fmt(m,dec), e); }
+function pw(e){ return `10<sup>${fmtExp(e)}</sup>`; }
+function posiciones(n){ return `${n} ${n===1?'place':'places'}`; }
+
+/* errores típicos al escribir un número en notación científica */
+function diagSci(m, ex, mr, er){
+  if(casi(m,mr) && er!==0 && ex===-er) return 'Is your number greater or smaller than 1? Check which <strong>sign</strong> the exponent needs.';
+  if(casi(m,mr)) return `The mantissa is right but the exponent is not: you are out by ${posiciones(Math.abs(ex-er))}. Count jumps of the point, not zeros.`;
+  if(ex===er) return 'The exponent is right. Check the <strong>digits of the mantissa</strong> and where you put the point.';
+  return '';
+}
+function diagDec(v, target){
+  const k = Math.log10(v/target), e = Math.floor(Math.log10(target));
+  if(!isFinite(k) || Math.abs(k-Math.round(k))>1e-9) return 'The digits do not match the mantissa. Copy them in order and move only the point.';
+  if(Math.abs(e)>1 && Math.abs(Math.floor(Math.log10(v)) + e) <= 1 && v!==target) return 'It looks as if you moved the point the <strong>wrong way</strong>. Should the number be greater or smaller than 1?';
+  return `The digits are right, but you are out by ${posiciones(Math.abs(Math.round(k)))}.`;
+}
+function diagOp(op, m, ex, m1, e1, m2, e2, mr, er){
+  const val = m*Math.pow(10,ex), es = (mm,ee) => casi(val, clean(mm*Math.pow(10,ee)));
+  if(op==='add' || op==='sub'){
+    const s = op==='add' ? m1+m2 : m1-m2;
+    if(e1!==e2 && es(s, e1+e2)) return 'You <strong>added the exponents</strong>: that only happens when multiplying. In sums and differences, take out a single power of 10 as a common factor.';
+    if(e1!==e2 && (es(s,e1) || es(s,e2))) return 'You combined the mantissas <strong>without matching the exponents</strong>. They are not the same “unit”: first write both numbers with the same power of 10.';
+    const big = Math.max(m1*Math.pow(10,e1), m2*Math.pow(10,e2));
+    if(casi(val,big)) return 'You <strong>ignored one of the terms</strong>. Even if it is small, it changes the result.';
+  } else if(op==='mul'){
+    if(es(m1*m2, e1*e2)) return `You <strong>multiplied the exponents</strong>. ${pw(3)}·${pw(2)} = ${pw(5)}: count how many tens there are.`;
+    if(es(m1*m2, e1-e2)) return 'In a <strong>product</strong> exponents are added, not subtracted.';
+    if(es(m1+m2, e1+e2)) return 'The mantissas are <strong>multiplied</strong> too, not added.';
+  } else {
+    if(es(m1/m2, e1+e2)) return `In a <strong>division</strong> exponents are subtracted. Careful: subtracting a negative means adding.`;
+    if(es(m1/m2, e2-e1)) return 'You subtracted the exponents the wrong way round: numerator minus denominator.';
+    if(es(m2/m1, e2-e1)) return 'You divided the wrong way round: the first number by the second.';
+  }
+  if(Math.abs(m-mr)<=0.0005+1e-9) return 'The mantissa is right. Check the <strong>exponent</strong>, especially when normalising: if the point moves left, the exponent goes up.';
+  if(ex===er) return 'The exponent is right. Check the <strong>mantissa calculation</strong> and round only at the end (3 decimal places).';
+  return '';
+}
+
+/* comprobación común de respuestas en notación científica (tolerancia: 3 decimales en la mantisa) */
+function checkSci(ans, v, diag){
+  const m = parseNum(ans.m), ex = parseInt10(ans.e);
+  if(isNaN(m) || isNaN(ex)) return AVISO('Fill in the <strong>mantissa</strong> (decimal point allowed) and the <strong>exponent</strong> (integer). This does not count as a mistake.');
+  const [mr, er] = normalize(v);
+  if(Math.abs(m*Math.pow(10,ex)/Math.pow(10,er) - mr) <= 0.0005+1e-9){
+    return (Math.abs(m)>=1 && Math.abs(m)<10) ? {ok:true} : AVISO(NORMALIZA);
+  }
+  return {ok:false, msg:(diag && diag(m,ex,mr,er)) || 'Not right. Make an estimate first and check the calculation step by step.'};
+}
+
+/* --- comparar y orden de magnitud --- */
+function genComparar(diff){
+  const d = DIFF[diff], kind = choice(['mayor','veces','orden']);
+  const e = (Math.random()<0.5?1:-1)*rnd(d.emin, d.emax);
+  if(kind==='mayor'){
+    const e2 = e + choice(diff===1 ? [-1,1] : [-1,1,0]);
+    let s1 = randMantissaStr(1), s2 = randMantissaStr(1);
+    const v1 = mantissaVal(s1)*Math.pow(10,e), v2 = mantissaVal(s2)*Math.pow(10,e2);
+    if(casi(v1,v2)) return genComparar(diff);
+    const g = v1>v2 ? 0 : 1;
+    return { tipo:'Compare', fields:'choice', options:[sciHTML(s1,e), sciHTML(s2,e2)],
+      promptHTML:'<p class="exercise-context">Which of these two numbers is <strong>larger</strong>?</p>',
+      hints:['Think about size before looking at the mantissas.','In normalised notation the exponent decides first; the mantissa only matters if the exponents are equal.',`Compare ${pw(e)} with ${pw(e2)}.`],
+      check(a){ if(a.c==null) return AVISO('Choose an option.'); return +a.c===g ? {ok:true} : {ok:false, msg:'Compare <strong>the exponents first</strong> (remember that −3 is greater than −5) and the mantissas only if they are equal.'}; },
+      solutionHTML:`<h4>Solution</h4><ol><li>Exponents: ${fmtExp(e)} and ${fmtExp(e2)}.</li><li>${e===e2?'They are equal: the mantissa decides.':'They differ: the number with the larger exponent is larger.'}</li><li>The larger one is ${g?sciHTML(s2,e2):sciHTML(s1,e)}.</li></ol>` };
+  }
+  if(kind==='veces'){
+    const b = choice([1.2,1.5,2,2.5,3,4]), k = choice(diff===1?[2,3]:[2,3,4,5,8]);
+    const a = clean(b*k), [am,ae] = normalize(a), eb = e, ea = eb + rnd(2,4);
+    const A = a*Math.pow(10,ea), B = b*Math.pow(10,eb), q = clean(A/B);
+    return { tipo:'Order of magnitude', fields:'sci',
+      promptHTML:`<p class="exercise-context">How many times larger is the first number than the second? Answer in scientific notation.</p><div class="exercise-prompt big-number">${sciHTML(fmt(am), ae+ea)} &nbsp;and&nbsp; ${sciHTML(fmt(b),eb)}</div>`,
+      hints:['“How many times larger” is not “how much more”: which operation answers it?',`It is a quotient: ${pw('a')} : ${pw('b')} = ${pw('a−b')}.`,`Divide the mantissas: ${fmt(am)} : ${fmt(b)}.`],
+      check(ans){ return checkSci(ans, q, (m,ex)=> casi(m*Math.pow(10,ex), clean(A-B)) ? 'You subtracted. “How many times” is found by <strong>dividing</strong>.' : casi(m*Math.pow(10,ex), 1/q) ? 'You divided the wrong way round.' : ''); },
+      solutionHTML:`<h4>Solution</h4><ol><li>Divide: (${sciHTML(fmt(am),ae+ea)}) : (${sciHTML(fmt(b),eb)}).</li><li>Result: <strong>${sn(q)}</strong> times.</li></ol>` };
+  }
+  const s = randMantissaStr(1);
+  return { tipo:'Order of magnitude', fields:'int', label:'Order of magnitude: 10 to the power',
+    promptHTML:`<p class="exercise-context">Give the order of magnitude (criterion: the power of 10 in its scientific notation).</p><div class="exercise-prompt big-number">${decimalString(s,e)}</div>`,
+    hints:['Is the number greater or smaller than 1?','Write it in scientific notation: the order of magnitude is the power of 10.','Find the first non-zero digit and count the jumps of the point.'],
+    check(a){ const n = parseInt10(a.n); if(isNaN(n)) return AVISO('Write an integer (the exponent). This does not count as a mistake.');
+      return n===e ? {ok:true} : {ok:false, msg: n===-e ? 'Check the <strong>sign</strong>: is the number large or small?' : `You are out by ${posiciones(Math.abs(n-e))}.`}; },
+    solutionHTML:`<h4>Solution</h4><ol><li>${decimalString(s,e)} = ${sciHTML(s,e)}.</li><li>Order of magnitude: <strong>${pw(e)}</strong>.</li></ol>` };
+}
+
+/* --- potencias, raíces y errores --- */
+function genPotencias(diff){
+  const kind = choice(diff===1 ? ['pot','raiz'] : ['pot','raiz','error']);
+  if(kind==='pot'){
+    const a = choice([2,3,4,5,1.5,2.5]), k = diff===1 ? 2 : choice([2,3]), n = (Math.random()<0.5?1:-1)*rnd(2,diff+3);
+    const v = clean(Math.pow(a,k))*Math.pow(10,n*k);
+    return { tipo:'Powers', fields:'sci',
+      promptHTML:`<p class="exercise-context">Work out and write in scientific notation (round the mantissa to 3 decimal places if needed).</p><div class="exercise-prompt big-number">(${sciHTML(fmt(a),n)})<sup>${k}</sup></div>`,
+      hints:['The outer exponent applies to the mantissa and also to the power of 10.','(a·b)<sup>k</sup> = a<sup>k</sup>·b<sup>k</sup> and (10<sup>n</sup>)<sup>k</sup> = 10<sup>n·k</sup>.',`Work out ${fmt(a)}<sup>${k}</sup>.`],
+      check(ans){ return checkSci(ans, v, (m,ex,mr,er)=> casi(m*Math.pow(10,ex), a*Math.pow(10,n*k)) ? 'You forgot to raise the <strong>mantissa</strong> to the power.' : casi(m*Math.pow(10,ex), Math.pow(a,k)*Math.pow(10,n+k)) ? 'Power of a power: the exponents are <strong>multiplied</strong>.' : diagSci(m,ex,mr,er)); },
+      solutionHTML:`<h4>Solution</h4><ol><li>${fmt(a)}<sup>${k}</sup> = ${fmt(Math.pow(a,k))} and (${pw(n)})<sup>${k}</sup> = ${pw(n*k)}.</li><li>Result: <strong>${sn(v)}</strong>.</li></ol>` };
+  }
+  if(kind==='raiz'){
+    const r = choice([1.2,1.5,2,2.5,3]), a = clean(r*r), n = (Math.random()<0.5?1:-1)*rnd(1,diff+1), v = r*Math.pow(10,n);
+    return { tipo:'Roots', fields:'sci',
+      promptHTML:`<p class="exercise-context">Work out and write in scientific notation.</p><div class="exercise-prompt big-number">√(${sciHTML(fmt(a),2*n)})</div>`,
+      hints:['The result multiplied by itself must give the radicand.','√(a·10<sup>n</sup>) = √a · 10<sup>n/2</sup>, if n is even.',`Work out √${fmt(a)}.`],
+      check(ans){ return checkSci(ans, v, (m,ex,mr,er)=> casi(m,a) ? 'You still need the root of the <strong>mantissa</strong>.' : ex===2*n ? 'A square root <strong>halves</strong> the exponent.' : diagSci(m,ex,mr,er)); },
+      solutionHTML:`<h4>Solution</h4><ol><li>√${fmt(a)} = ${fmt(r)} and √${pw(2*n)} = ${pw(n)}.</li><li>Result: <strong>${sn(v)}</strong>.</li></ol>` };
+  }
+  const [V,v,txt] = choice([[48327,48000,'inhabitants of a town'],[1263400,1300000,'euros in a budget'],[7854,8000,'people at a festival'],[316.7,320,'million euros of exports'],[0.04763,0.048,'(a rate written as a decimal)'],[23876,24000,'visits to a website']]);
+  const er = Math.abs(V-v)/V*100;
+  return { tipo:'Relative error', fields:'num', label:'Relative error (%)',
+    promptHTML:`<p class="exercise-context">The exact value is ${fmt(V)} and it is rounded to ${fmt(v)} ${txt}. What is the relative error in %? Round to 2 decimal places.</p>`,
+    hints:['First find how far off you are, then compare it with the exact value.','ε<sub>a</sub> = |V − v| y ε<sub>r</sub> = ε<sub>a</sub> / |V|.',`ε<sub>a</sub> = |${fmt(V)} − ${fmt(v)}|.`],
+    check(a){ const x = parseNum(a.n); if(isNaN(x)) return AVISO('Write just the percentage figure, without the % sign. This does not count as a mistake.');
+      if(Math.abs(x-er)<=0.005+1e-9) return {ok:true};
+      return {ok:false, msg: Math.abs(x-Math.abs(V-v))<0.005 ? 'That is the <strong>absolute</strong> error. Divide it by the exact value.' : Math.abs(x-er/100)<0.0005 ? 'Convert it to a percentage: multiply by 100.' : 'Divide the absolute error by the <strong>exact</strong> value and multiply by 100.'}; },
+    solutionHTML:`<h4>Solution</h4><ol><li>ε<sub>a</sub> = |${fmt(V)} − ${fmt(v)}| = ${fmt(Math.abs(V-v))}.</li><li>ε<sub>r</sub> = ${fmt(Math.abs(V-v))} / ${fmt(V)} ≈ <strong>${fmt(er,2)} %</strong>.</li></ol>` };
+}
+
+/* --- problemas de ciencias sociales (datos ficticios) --- */
+function genProblema(diff){
+  const q = choice([2,2.5,3,4,5,6,8]), p = choice([1.2,1.5,2,3,4,5]), k = rnd(0,diff-1);
+  const prod = clean(q*p);
+  const sc = (v,e) => { const [m,x] = normalize(v*Math.pow(10,e)); return sciHTML(fmt(m),x); };
+  const t = choice([
+    {txt:`An imaginary country has a GDP of €${sc(prod,11+k)} and ${sc(p,7+k)} inhabitants. Work out the GDP per inhabitant, in euros.`, v:q*1e4, u:'euros per inhabitant', op:'GDP : population'},
+    {txt:`The debt of an imaginary region is €${sc(prod,9+k)} and ${sc(p,6+k)} people live there. How much debt is that per person, in euros?`, v:q*1e3, u:'euros per person', op:'debt : population'},
+    {txt:`A post gets ${sc(q,5+k)} views and ${fmt(p)} % of viewers share it. How many people share it?`, v:q*1e5*Math.pow(10,k)*p/100, u:'people', op:`views · ${fmt(p/100,4)}`},
+    {txt:`${sc(p,5+k)} households spend on average €${sc(q,3)} a year on food. What is the total spending, in euros?`, v:p*q*Math.pow(10,8+k), u:'€', op:'households · average spending'}
+  ]);
+  const v = clean(t.v);
+  return { tipo:'Social science problem', fields:'sci',
+    promptHTML:`<p class="exercise-prompt" style="font-size:var(--text-base)">${t.txt}</p><p class="exercise-context">Give the result in scientific notation and prepare a sentence interpreting it (with units).</p>`,
+    hints:['Before calculating, estimate: do you expect tens, thousands or millions?','Choose the operation: sharing out means dividing; finding a total or a percentage means multiplying.',`The operation is: ${t.op}.`],
+    check(ans){ return checkSci(ans, v, diagSci); },
+    solutionHTML:`<h4>Solution</h4><ol><li>Operation: ${t.op}.</li><li>Result: <strong>${sn(v)} ${t.u}</strong>.</li><li>Interpretation: write what the figure means and check the order of magnitude is reasonable. An average does not say how the amount is shared out.</li></ol>` };
+}
+
+/* --- detectar el error --- */
+function genDetecta(diff){
+  const a = choice([4,5,6,7,8]), b = choice([3,4,5,6]), n = rnd(3,diff+4), k = rnd(1,2);
+  const x = rnd(1,4), y = rnd(2,5);
+  const E = {
+    norm:'The mantissa of the result is not normalised', ig:'The mantissas were combined without matching the exponents',
+    mult:'The exponents were multiplied', signo:'The subtraction with a negative exponent is wrong',
+    sube:'When normalising, the exponent moved the wrong way'
+  };
+  const casos = [
+    ['ig', `${sciHTML(x,n)} + ${sciHTML(y,n-k)} = ${sciHTML(x+y,n)}`, sn(x*10**n + y*10**(n-k))],
+    ['mult', `(${sciHTML(2,n)}) · (${sciHTML(3,k+1)}) = ${sciHTML(6,n*(k+1))}`, sciHTML(6,n+k+1)],
+    ['signo', `(${sciHTML(8,n)}) : (${sciHTML(2,-k)}) = ${sciHTML(4,n-k)}`, sciHTML(4,n+k)],
+    ['norm', `(${sciHTML(a,n)}) · (${sciHTML(b,k)}) = ${sciHTML(a*b,n+k)} &nbsp;(final result)`, sn(a*b*10**(n+k))],
+    ['sube', `(${sciHTML(a,n)}) · (${sciHTML(b,k)}) = ${sciHTML(a*b,n+k)} = ${sciHTML(fmt(a*b/10),n+k-1)}`, sn(a*b*10**(n+k))]
+  ];
+  const [key, mal, bien] = choice(casos);
+  const otras = Object.keys(E).filter(x=>x!==key).sort(()=>Math.random()-0.5).slice(0,2);
+  const keys = [key,...otras].sort(()=>Math.random()-0.5);
+  return { tipo:'Spot the mistake', fields:'choice', options:keys.map(x=>E[x]),
+    promptHTML:`<p class="exercise-context">This working contains a mistake. What is it?</p><div class="exercise-prompt" style="font-size:var(--text-lg)">${mal}</div>`,
+    hints:['Redo the calculation yourself and compare line by line.','Check three things: equal exponents when adding, the laws of indices and a mantissa between 1 and 10.','Work out the correct result and compare its mantissa and exponent with the one shown.'],
+    check(x){ if(x.c==null) return AVISO('Choose an option.'); return keys[+x.c]===key ? {ok:true} : {ok:false, msg:'That is not the mistake here. Redo the calculation and compare.'}; },
+    solutionHTML:`<h4>Solution</h4><ol><li>Mistake: <strong>${E[key]}</strong>.</li><li>Correct result: ${bien}.</li></ol>` };
+}
+
+/* =============== campos, motor de práctica =============== */
+function inputsHTML(id, q){
+  if(q.fields==='choice') return `<fieldset class="choices"><legend class="sr">Options</legend>${q.options.map((o,i)=>`<label class="choice"><input type="radio" name="${id}-c" value="${i}"> <span>${o}</span></label>`).join('')}</fieldset>`;
+  if(q.fields==='int' || q.fields==='num') return `<div class="answer-row"><label for="${id}-n">${q.label}</label><input type="text" id="${id}-n" autocomplete="off" inputmode="${q.fields==='int'?'text':'decimal'}"></div>`;
+  if(q.fields==='sci') return `<div class="answer-row"><label>Answer:</label>
+    <span class="sci-input"><input type="text" id="${id}-m" placeholder="mantissa" autocomplete="off" inputmode="decimal" aria-label="Mantissa">
+    <span class="times-ten">× 10<sup><input type="text" class="exp-input" id="${id}-e" placeholder="exp." autocomplete="off" aria-label="Exponent"></sup></span></span></div>`;
+  if(q.fields==='mag') return `<div class="answer-row"><label>Answer:</label>
+    <span class="sci-input"><input type="text" id="${id}-m" placeholder="new mantissa" autocomplete="off" inputmode="decimal" aria-label="New mantissa">
+    <span class="times-ten">× 10<sup>${fmtExp(q.fieldExp)}</sup></span></span></div>`;
+  return `<div class="answer-row"><label>Answer:</label><input type="text" id="${id}-d" placeholder="full decimal number" style="width:280px" autocomplete="off" inputmode="decimal" aria-label="Decimal number"></div>`;
+}
+function readAnswers(id){
+  const g = k => { const el = document.getElementById(`${id}-${k}`); return el ? el.value : null; };
+  const c = document.querySelector(`input[name="${id}-c"]:checked`);
+  return {m:g('m'), e:g('e'), d:g('d'), n:g('n'), c:c ? c.value : null};
+}
+function showFeedback(fb, res, okText){
+  fb.classList.remove('ok','bad','warn');
+  fb.classList.add('show', res.ok ? 'ok' : res.retry ? 'warn' : 'bad');
+  fb.innerHTML = res.ok ? okText : res.retry ? res.msg : '<strong>Not correct.</strong> ' + res.msg;
+}
+
+function makeTrainer(containerId, generator){
+  const box = document.getElementById(containerId);
+  const state = {ok:0, hinted:0, bad:0, streak:0, answered:false, hint:0, q:null};
+  const score = () => `<span>✔ Correct without hints: <b class="chip-ok">${state.ok}</b></span>
+    <span>💡 With hints: <b>${state.hinted}</b></span>
+    <span>✘ Mistakes: <b class="chip-bad">${state.bad}</b></span>
+    <span>Streak: <b class="streak-flame">${state.streak}${state.streak>=3?' 🔥':''}</b></span>`;
+  const updateScore = () => box.querySelector('.score-bar').innerHTML = score();
+
+  function render(){
+    state.q = generator(); state.answered = false; state.hint = 0;
+    const id = containerId;
+    box.innerHTML = `
+      ${state.q.promptHTML}
+      ${inputsHTML(id, state.q)}
+      <div class="btn-row">
+        <button class="action btn-primary" id="${id}-check">Check</button>
+        <button class="action btn-ghost" id="${id}-hint">💡 Hint (0/3)</button>
+        <button class="action btn-ghost" id="${id}-sol">Show solution</button>
+        <button class="action btn-ghost" id="${id}-next">New question →</button>
+      </div>
+      <div class="feedback" id="${id}-fb" role="status"></div>
+      <div class="hint-box" id="${id}-hb" role="status"></div>
+      <div class="solution" id="${id}-sb">${state.q.solutionHTML}</div>
+      <div class="score-bar">${score()}</div>`;
+    $(`#${id}-check`).addEventListener('click', check);
+    $(`#${id}-hint`).addEventListener('click', ()=>{
+      if(state.hint >= 3) return;
+      const titulo = ['Think','Recall the rule','First step'][state.hint];
+      const hb = $(`#${id}-hb`);
+      hb.insertAdjacentHTML('beforeend', `<p><strong>${titulo}:</strong> ${state.q.hints[state.hint]}</p>`);
+      hb.classList.add('show'); state.hint++;
+      $(`#${id}-hint`).textContent = `💡 Hint (${state.hint}/3)`;
+    });
+    $(`#${id}-sol`).addEventListener('click', ()=>{
+      $(`#${id}-sb`).classList.add('show');
+      if(!state.answered){ state.answered = true; state.bad++; state.streak = 0; updateScore(); }
+    });
+    $(`#${id}-next`).addEventListener('click', render);
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if(ev.key === 'Enter'){ ev.preventDefault(); check(); } }));
+  }
+  function check(){
+    const res = state.q.check(readAnswers(containerId));
+    const fb = $(`#${containerId}-fb`);
+    if(res.ok){
+      showFeedback(fb, res, state.answered ? 'Correct. It no longer scores, because you had missed it or seen the solution.' : choice(['Correct! 🎉','Well done! ✅','Exactly! 👏','Perfect! 🙌']));
+      if(!state.answered){ state.hint ? state.hinted++ : state.ok++; state.streak++; }
+      state.answered = true;
+    } else {
+      showFeedback(fb, res);
+      if(res.retry) return;
+      if(!state.answered){ state.bad++; state.streak = 0; }
+      state.answered = true;
+    }
+    updateScore();
+  }
+  return {render};
+}
+
+/* =============== reto final =============== */
+const TEMAS = {
+  sci:{nombre:'Number → Notation', gen:()=>genConvToSci(currentDiff), consejo:'Count jumps of the point and settle the sign first: large or small?'},
+  dec:{nombre:'Notation → Number', gen:()=>genSciToDec(currentDiff), consejo:'Positive exponent, point to the right; negative, to the left. Check by working backwards.'},
+  mag:{nombre:'Change the exponent', gen:()=>genMagnitud(currentDiff), consejo:'The mantissa and the power compensate: if one grows, the other shrinks.'},
+  op:{nombre:'Operations', gen:()=>genOperacion(currentDiff,'mix'), consejo:'Sums and differences: same exponent. Products and quotients: numbers with numbers, powers with powers.'},
+  comp:{nombre:'Comparing and order of magnitude', gen:()=>genComparar(currentDiff), consejo:'The exponent decides first. “How many times” means divide.'},
+  pot:{nombre:'Powers, roots and errors', gen:()=>genPotencias(currentDiff), consejo:'The outer exponent applies to the mantissa and to the power of 10.'},
+  prob:{nombre:'Social science problems', gen:()=>genProblema(currentDiff), consejo:'Read what is shared and among whom, estimate, and add units.'},
+  det:{nombre:'Spot the mistake', gen:()=>genDetecta(currentDiff), consejo:'Redo the calculation before looking at the proposed working.'}
+};
+const CLAVE = 'nc-repaso';
+function leerRepaso(){ try{ return JSON.parse(localStorage.getItem(CLAVE)) || {}; }catch(_){ return {}; } }
+function anotarRepaso(t, ok){
+  const r = leerRepaso(); r[t] = Math.max(0, (r[t]||0) + (ok ? -1 : 1));
+  try{ localStorage.setItem(CLAVE, JSON.stringify(r)); }catch(_){}
+}
+function mezclar(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function makeReto(containerId){
+  const box = document.getElementById(containerId), id = containerId;
+  let plan, results, q, answered, falladas;
+  const TODOS = Object.keys(TEMAS);
+  function start(temas){
+    /* 10 preguntas repartidas: todos los tipos aparecen antes de repetir */
+    plan = [];
+    while(plan.length < 10) plan.push(...mezclar(temas.slice()));
+    plan = plan.slice(0,10); results = []; falladas = []; next();
+  }
+  function progressHTML(){
+    return `<div class="reto-progress" aria-label="Challenge progress">${plan.map((_,i)=>`<div class="dot${i<results.length ? (results[i]?' ok':' bad') : i===results.length?' now':''}"></div>`).join('')}</div>`;
+  }
+  function next(){
+    if(results.length >= plan.length) return finish();
+    q = TEMAS[plan[results.length]].gen(); answered = false;
+    box.innerHTML = `
+      <p class="exercise-context" style="font-weight:600;color:var(--accent)">Question ${results.length+1} of ${plan.length} · ${q.tipo}</p>
+      ${progressHTML()}
+      ${q.promptHTML}
+      ${inputsHTML(id, q)}
+      <div class="btn-row"><button class="action btn-primary" id="${id}-check">Check</button></div>
+      <div class="feedback" id="${id}-fb" role="status"></div>
+      <div class="solution" id="${id}-sb">${q.solutionHTML}</div>`;
+    const btn = $(`#${id}-check`);
+    btn.addEventListener('click', () => answered ? next() : check());
+    btn.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.repeat) ev.preventDefault(); });
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if(ev.key === 'Enter' && !answered){ ev.preventDefault(); if(!ev.repeat) check(); } }));
+    const first = box.querySelector('input'); if(first) first.focus();
+  }
+  function check(){
+    const res = q.check(readAnswers(id));
+    showFeedback($(`#${id}-fb`), res, 'Correct! ✅');
+    if(res.retry) return;
+    answered = true;
+    const tema = plan[results.length];
+    results.push(!!res.ok); anotarRepaso(tema, res.ok);
+    if(!res.ok){
+      $(`#${id}-sb`).classList.add('show');
+      falladas.push({tema, prompt:q.promptHTML, options:q.options, sol:q.solutionHTML, msg:res.msg});
+    }
+    const btn = $(`#${id}-check`);
+    btn.textContent = results.length >= plan.length ? 'See final result →' : 'Next question →';
+    btn.focus();
+  }
+  function finish(){
+    const score = results.filter(Boolean).length;
+    const temas = [...new Set(falladas.map(f=>f.tema))];
+    const msg = score >= 9 ? 'Excellent! You have mastered scientific notation. 🏅' : score >= 7 ? 'Very good! Just a few details to polish. 💪' : score >= 5 ? 'You are on the right track.' : 'Don’t be discouraged: review the guide and try again.';
+    box.innerHTML = `
+      ${progressHTML()}
+      <div class="reto-final"><div class="nota">${score} / ${plan.length}</div><p>${msg}</p></div>
+      ${temas.length ? `<h3 class="rev-title">What to revise</h3><ul class="rev-list">${temas.map(t=>`<li><strong>${TEMAS[t].nombre}:</strong> ${TEMAS[t].consejo}</li>`).join('')}</ul>
+      <h3 class="rev-title">Questions you missed</h3>${falladas.map((f,i)=>`<details class="rev"><summary>${i+1}. ${TEMAS[f.tema].nombre}</summary>${f.prompt}${f.options?`<ul class="rev-list">${f.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}<p class="rev-msg">${f.msg}</p><div class="solution show">${f.sol}</div></details>`).join('')}` : ''}
+      <div class="btn-row" style="justify-content:center;margin-top:var(--s6)">
+        ${temas.length ? `<button class="action btn-primary" id="${id}-fix">Practise what you missed</button>` : ''}
+        <button class="action ${temas.length?'btn-ghost':'btn-primary'}" id="${id}-again">Retake the challenge</button>
+      </div>`;
+    $(`#${id}-again`).addEventListener('click', () => start(TODOS));
+    if(temas.length) $(`#${id}-fix`).addEventListener('click', () => start(temas));
+  }
+  function renderIntro(){
+    const r = leerRepaso(), pend = TODOS.filter(t => r[t] > 0).sort((a,b)=>r[b]-r[a]).slice(0,3);
+    box.innerHTML = `
+      <div class="reto-final">
+        <p style="font-size:var(--text-base);color:var(--ink)">10 questions spread across all types · level <strong>${{1:'Basic',2:'Intermediate',3:'Advanced'}[currentDiff]}</strong>.</p>
+        ${pend.length ? `<p>On this device you still need to revise: <strong>${pend.map(t=>TEMAS[t].nombre).join(', ')}</strong>.</p>` : ''}
+        <div class="btn-row" style="justify-content:center;margin-top:var(--s6)">
+          <button class="action btn-primary" id="${id}-start">Start the challenge</button>
+          ${pend.length ? `<button class="action btn-ghost" id="${id}-old">Practise pending topics</button>` : ''}
+        </div>
+      </div>`;
+    $(`#${id}-start`).addEventListener('click', () => start(TODOS));
+    if(pend.length) $(`#${id}-old`).addEventListener('click', () => start(pend));
+  }
+  return {render: renderIntro};
+}
+
+/* =============== instancias =============== */
+const trainers = {
+  'ex-a-sci': makeTrainer('ex-a-sci', () => genConvToSci(currentDiff)),
+  'ex-a-dec': makeTrainer('ex-a-dec', () => genSciToDec(currentDiff)),
+  'ex-magnitud': makeTrainer('ex-magnitud', () => genMagnitud(currentDiff)),
+  'ex-operaciones': makeTrainer('ex-operaciones', () => genOperacion(currentDiff, $('#op-select') ? $('#op-select').value : 'mix')),
+  'ex-comparar': makeTrainer('ex-comparar', () => genComparar(currentDiff)),
+  'ex-potencias': makeTrainer('ex-potencias', () => genPotencias(currentDiff)),
+  'ex-problemas': makeTrainer('ex-problemas', () => genProblema(currentDiff)),
+  'ex-detecta': makeTrainer('ex-detecta', () => genDetecta(currentDiff)),
+  'ex-reto': makeReto('ex-reto')
+};
+function regenAll(){ Object.values(trainers).forEach(t => t.render()); }
+regenAll();
+$('#op-select').addEventListener('change', () => trainers['ex-operaciones'].render());
+
+/* =============== pestañas =============== */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* =============== tema claro/oscuro =============== */
+let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('#icon-moon').style.display = dark ? 'none' : 'block';
+  $('#icon-sun').style.display = dark ? 'block' : 'none';
+}
+$('#theme-btn').addEventListener('click', () => { dark = !dark; applyTheme(); });
+applyTheme();
+</script>
+<script>
+/* selector de idioma: cada lengua tiene su contenido en la misma página */
+(function(){
+  const DEFAULT_LANG='en', KEY='notacion_lang_'+DEFAULT_LANG, LANGS=['es','ca','en'];
+  let lang=location.hash.slice(1);
+  if(!LANGS.includes(lang)){ try{ lang=localStorage.getItem(KEY); }catch(e){} }
+  if(!LANGS.includes(lang)) lang=DEFAULT_LANG;
+  document.documentElement.lang=lang;
+  document.body.appendChild(document.getElementById('app-'+lang).content.cloneNode(true));
+  const s=document.createElement('script'); s.textContent=document.getElementById('js-'+lang).textContent; document.body.appendChild(s);
+  document.title=document.querySelector('h1').textContent;
+  const sel=document.getElementById('lang-select'); sel.value=lang;
+  sel.addEventListener('change',()=>{ try{ localStorage.setItem(KEY, sel.value); }catch(e){} history.replaceState(null,'','#'+sel.value); location.reload(); });
+})();
+</script>
+</body>
+</html>
