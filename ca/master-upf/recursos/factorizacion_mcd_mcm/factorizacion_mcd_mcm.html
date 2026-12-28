@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factorización, MCD y mcm</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body {
+    margin: 0; padding: 0;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 30px 10px;
+  }
+  .card {
+    background: #fff;
+    max-width: 900px;
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    padding: 30px 35px;
+  }
+  h1 {
+    text-align: center;
+    color: #1e3c72;
+    margin-top: 0;
+    font-size: 26px;
+  }
+  p.subtitle {
+    text-align: center;
+    color: #555;
+    margin-top: -8px;
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+  .input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  .input-area input[type=text] {
+    flex: 1;
+    padding: 12px 14px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    min-width: 250px;
+  }
+  .input-area input[type=text]:focus { border-color: #2a5298; outline: none; }
+  button {
+    background: #2a5298;
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  button:hover { background: #1e3c72; }
+  button.secondary {
+    background: #5c6370;
+  }
+  button.secondary:hover { background: #454b55; }
+  .hint {
+    font-size: 13px;
+    color: #5f5f5f;
+    margin-bottom: 20px;
+  }
+  .error {
+    background: #ffe0e0;
+    color: #a10000;
+    border: 1px solid #ffb3b3;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: none;
+  }
+  .notice {
+    background: #fff6dc;
+    color: #6b4e00;
+    border: 1px solid #ecd58a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: none;
+  }
+  .result-box, .steps { overflow-wrap: anywhere; }
+  .result-box { max-width: 100%; }
+  #exponentTable { overflow-x: auto; }
+  .results {
+    display: none;
+  }
+  .section {
+    margin-top: 25px;
+  }
+  .section h2 {
+    color: #1e3c72;
+    border-bottom: 2px solid #2a5298;
+    padding-bottom: 6px;
+    font-size: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 15px;
+  }
+  th { background: #eef2fa; color: #1e3c72; }
+
+  .result-box {
+    display: inline-block;
+    background: #eef7ee;
+    border: 1px solid #a8d8a8;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 8px 8px 0 0;
+    font-size: 17px;
+    color: #1a5c1a;
+  }
+  .result-box b { font-size: 22px; }
+  .steps {
+    background: #fdfdf2;
+    border: 1px solid #e6e6a8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+  }
+  .chip {
+    display: inline-block;
+    background: #dbe6ff;
+    color: #1e3c72;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 2px;
+  }
+  nav.tabs { display:flex; flex-wrap:wrap; gap:6px; border-bottom:2px solid #2a5298; margin-bottom:20px; }
+  nav.tabs button { background:#eef2fa; color:#1e3c72; border-radius:8px 8px 0 0; padding:10px 16px; font-size:15px; }
+  nav.tabs button[aria-selected=true] { background:#2a5298; color:#fff; }
+  .panel[hidden] { display:none; }
+  label.lbl { display:block; font-weight:600; color:#1e3c72; margin-bottom:6px; font-size:14px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+  button.small, .primes button { padding:7px 14px; font-size:14px; }
+  button.light { background:#eef2fa; color:#1e3c72; border:1px solid #b9c6e4; }
+  button.light:hover { background:#dbe6ff; }
+  input.num { width:120px; padding:9px 10px; border:2px solid #bbb; border-radius:8px; font-size:16px; }
+  input.exp { width:64px; padding:6px; text-align:center; border:2px solid #bbb; border-radius:6px; font-size:15px; }
+  input.ok { border-color:#2e7d32; background:#eef7ee; }
+  input.ko { border-color:#b00020; background:#fff0f0; }
+  .scroll { overflow-x:auto; }
+  table.tree { width:auto; font-family:'Courier New',monospace; background:#f7f9fc; }
+  table.tree td { border:none; padding:2px 10px; text-align:left; font-family:inherit; }
+  table.tree td.q { text-align:right; }
+  table.tree td.d { border-left:2px solid #2a5298; font-weight:bold; }
+  table.tree td.why { font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:#555; }
+  td.max { outline:2px solid #2a5298; outline-offset:-4px; font-weight:bold; }
+  td.min { background:#e3f3e3; }
+  tr.res th, tr.res td { background:#f4f6fb; font-weight:bold; }
+  .box { border:1px solid #d5dcec; border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .box h3 { margin:0 0 8px; color:#1e3c72; font-size:17px; }
+  .hints div { background:#fff6dc; border:1px solid #ecd58a; border-radius:8px; padding:8px 12px; margin-top:8px; font-size:14px; }
+  .fb { border-radius:8px; padding:9px 12px; margin-top:8px; font-size:14px; }
+  .fb:empty { display:none; }
+  .fb.good { background:#eef7ee; border:1px solid #a8d8a8; color:#1a5c1a; }
+  .fb.bad { background:#ffe9e9; border:1px solid #ffb3b3; color:#8a0000; }
+  .score { font-size:14px; color:#1e3c72; font-weight:600; }
+  details { border:1px solid #d5dcec; border-radius:8px; padding:10px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; color:#1e3c72; }
+  @media (max-width:600px) { body { padding:8px; } .card { padding:18px 14px; } th,td { padding:6px; } }
+  .lang { text-align:right; font-size:13px; color:#555; margin-bottom:8px; }
+  .lang select { font-size:14px; padding:5px 8px; border:1px solid #b9c6e4; border-radius:8px; }
+</style>
+</head>
+<body>
+<template id="app-es">
+<div class="card">
+  <div class="lang"><label for="lang-select">Idioma / Llengua</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option></select></div>
+  <h1>Factorización, MCD y mcm</h1>
+  <p class="subtitle">Introduce un grupo de números naturales para descomponerlos en factores primos y calcular su Máximo Común Divisor (MCD) y su mínimo común múltiplo (mcm).</p>
+
+  <nav class="tabs" role="tablist" aria-label="Apartados">
+    <button role="tab" id="t-calc" aria-selected="true" onclick="pestana('calc')">Calculadora</button>
+    <button role="tab" id="t-prac" aria-selected="false" onclick="pestana('prac')">Practica</button>
+    <button role="tab" id="t-prob" aria-selected="false" onclick="pestana('prob')">Problemas</button>
+    <button role="tab" id="t-tips" aria-selected="false" onclick="pestana('tips')">Consejos</button>
+  </nav>
+
+  <section class="panel" id="p-calc">
+  <p class="hint">Antes de pulsar «Calcular», intenta estimar el resultado: el MCD no puede ser mayor que el número más pequeño y el mcm no puede ser menor que el más grande.</p>
+  <label class="lbl" for="numbersInput">Números</label>
+  <div class="input-area">
+    <input type="text" id="numbersInput" placeholder="Ej: 24, 36, 60" autofocus>
+    <button onclick="calcular()">Calcular</button>
+    <button class="secondary" onclick="limpiar()">Limpiar</button>
+  </div>
+  <p class="hint">Escribe los números naturales separados por comas o espacios (entre 2 y 10 números, sin decimales ni negativos, hasta 10<sup>12</sup> cada uno).</p>
+
+  <div class="row">
+    <button class="light small" onclick="ejemplo('24, 36, 60')">Ejemplo: tres números</button>
+    <button class="light small" onclick="ejemplo('15, 28')">Primos entre sí</button>
+    <button class="light small" onclick="ejemplo('18, 90')">Uno divide al otro</button>
+    <button class="light small" onclick="ejemplo(null)">Al azar</button>
+  </div>
+
+  <div class="error" id="errorBox" role="alert"></div>
+  <div class="notice" id="noticeBox" role="status"></div>
+
+  <div class="results" id="results">
+
+    <div class="section">
+      <h2>Números introducidos</h2>
+      <div id="numbersChips"></div>
+    </div>
+
+    <div class="section">
+      <h2>Descomposición en factores primos</h2>
+      <div id="factorizations"></div>
+    </div>
+
+    <div class="section">
+      <h2>Tabla de exponentes</h2>
+      <div id="exponentTable"></div>
+    </div>
+
+    <div class="section">
+      <h2>Máximo Común Divisor (MCD)</h2>
+      <div id="mcdBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>Mínimo Común Múltiplo (mcm)</h2>
+      <div id="mcmBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>Comprueba y amplía</h2>
+      <div id="extraBox"></div>
+    </div>
+
+  </div>
+  </section>
+
+  <section class="panel" id="p-prac" hidden>
+    <p>Haz tú la descomposición, elige los exponentes y calcula. Pide pistas solo cuando las necesites.</p>
+    <div class="row">
+      <button class="small" onclick="nuevaPractica(1)">Nivel 1: dos números</button>
+      <button class="small" onclick="nuevaPractica(2)">Nivel 2: números mayores</button>
+      <button class="small" onclick="nuevaPractica(3)">Nivel 3: tres números</button>
+    </div>
+    <div class="score" id="pracScore"></div>
+    <div id="pracArea"></div>
+  </section>
+
+  <section class="panel" id="p-prob" hidden>
+    <p>Primero decide si el problema pide el MCD o el mcm. Los datos cambian cada vez que repites un problema.</p>
+    <div class="row" id="probMenu"></div>
+    <div class="score" id="probScore"></div>
+    <div id="probArea"></div>
+  </section>
+
+  <section class="panel" id="p-tips" hidden>
+    <details open><summary>¿MCD o mcm? Cómo leer el enunciado</summary>
+      <ul>
+        <li><b>MCD</b>: repartir, cortar o agrupar en partes iguales, <b>lo más grandes posible</b> y sin que sobre nada. El resultado es un divisor de los datos.</li>
+        <li><b>mcm</b>: volver a coincidir, o reunir la <b>menor</b> cantidad que se puede formar con grupos de varios tamaños. El resultado es un múltiplo de los datos.</li>
+        <li>No te fíes solo de las palabras «máximo» o «mínimo»: pregúntate si la respuesta <b>divide</b> a los datos o es un <b>múltiplo</b> de ellos.</li>
+      </ul>
+    </details>
+    <details><summary>Criterios de divisibilidad</summary>
+      <ul>
+        <li><b>2</b>: la última cifra es par.</li>
+        <li><b>3</b>: la suma de las cifras es múltiplo de 3 (en 123, 1+2+3 = 6).</li>
+        <li><b>5</b>: acaba en 0 o en 5.</li>
+        <li><b>11</b>: la diferencia entre las sumas de cifras alternas es 0 o múltiplo de 11.</li>
+        <li>Para saber si <i>n</i> es primo basta probar con los primos <i>p</i> que cumplen <i>p</i><sup>2</sup> ≤ <i>n</i>.</li>
+      </ul>
+    </details>
+    <details><summary>Las dos reglas y los errores típicos</summary>
+      <ul>
+        <li><b>MCD</b>: factores <b>comunes</b> con el <b>menor</b> exponente.</li>
+        <li><b>mcm</b>: factores <b>comunes y no comunes</b> con el <b>mayor</b> exponente.</li>
+        <li>Si un primo no aparece en un número, su exponente es 0, y <i>p</i><sup>0</sup> = 1.</li>
+        <li>El 1 no es primo.</li>
+        <li>Multiplicar todos los números da un múltiplo común, pero no siempre el menor.</li>
+      </ul>
+    </details>
+    <details><summary>Atajos</summary>
+      <ul>
+        <li>Si <i>a</i> divide a <i>b</i>: MCD(<i>a</i>, <i>b</i>) = <i>a</i> y mcm(<i>a</i>, <i>b</i>) = <i>b</i>.</li>
+        <li>Con <b>dos</b> números: MCD(<i>a</i>, <i>b</i>) · mcm(<i>a</i>, <i>b</i>) = <i>a</i> · <i>b</i>. Con tres no vale en general.</li>
+        <li>Algoritmo de Euclides: divide, sustituye por el divisor y el resto, y repite. El último resto distinto de 0 es el MCD.</li>
+      </ul>
+    </details>
+    <details><summary>Para qué sirve en Bachillerato</summary>
+      <ul>
+        <li><b>Fracciones</b>: 5/24 + 7/36 = 15/72 + 14/72 = 29/72, porque mcm(24, 36) = 72.</li>
+        <li><b>Polinomios</b>: con <i>x</i><sup>2</sup> − 4 = (<i>x</i> − 2)(<i>x</i> + 2) y <i>x</i><sup>2</sup> + 4<i>x</i> + 4 = (<i>x</i> + 2)<sup>2</sup>, el MCD es <i>x</i> + 2 y el mcm es (<i>x</i> − 2)(<i>x</i> + 2)<sup>2</sup>.</li>
+        <li><b>Radicales</b>: el índice común de una raíz cuarta y una raíz sexta es mcm(4, 6) = 12.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+</template>
+<script type="text/plain" id="js-es">
+function factorize(n) {
+  let factors = [];
+  let num = n;
+  let d = 2;
+  while (d * d <= num) {
+    while (num % d === 0) {
+      factors.push(d);
+      num /= d;
+    }
+    d++;
+  }
+  if (num > 1) factors.push(num);
+  return factors;
+}
+
+function factorsToExponentMap(factors) {
+  let map = {};
+  factors.forEach(f => { map[f] = (map[f] || 0) + 1; });
+  return map;
+}
+
+/* Potencias y productos con notación matemática: 2³ · 3 */
+function factorizationString(map) {
+  return Object.keys(map).sort((a,b)=>a-b)
+    .map(p => map[p] === 1 ? p : `${p}<sup>${map[p]}</sup>`)
+    .join(' · ');
+}
+
+function criterio(q, p) {
+  if (q === p) return `${p} es primo`;
+  const cifras = String(q).split('').map(Number);
+  if (p === 2) return 'acaba en cifra par';
+  if (p === 3) return `sus cifras suman ${cifras.reduce((a,b)=>a+b,0)}, múltiplo de 3`;
+  if (p === 5) return `acaba en ${q % 10}`;
+  if (p === 11) return `cifras alternas: la diferencia es múltiplo de 11`;
+  return `${q} = ${p} · ${q/p}`;
+}
+
+function buildTree(n) {
+  let q = n;
+  const rows = factorize(n).map(p => {
+    const row = `<tr><td class="q">${q}</td><td class="d">${p}</td><td class="why">${criterio(q,p)}</td></tr>`;
+    q /= p;
+    return row;
+  });
+  rows.push('<tr><td class="q">1</td><td class="d"></td><td></td></tr>');
+  return `<table class="tree">${rows.join('')}</table>`;
+}
+
+function limpiar() {
+  document.getElementById('numbersInput').value = '';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('errorBox').style.display = 'none';
+  document.getElementById('noticeBox').style.display = 'none';
+  document.getElementById('numbersInput').focus();
+}
+
+const MAX_VALOR = 1e12;   /* límite para que la factorización sea inmediata y exacta */
+const MAX_CANTIDAD = 10;
+
+function mostrarError(texto) {
+  const errorBox = document.getElementById('errorBox');
+  errorBox.textContent = texto;
+  errorBox.style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+}
+
+function calcular() {
+  const noticeBox = document.getElementById('noticeBox');
+  document.getElementById('errorBox').style.display = 'none';
+  noticeBox.style.display = 'none';
+  const raw = document.getElementById('numbersInput').value.trim();
+  const comaPegada = /\d,\d/.test(raw);
+
+  /* «1,5 2»: mezcla comas pegadas y espacios, puede ser un decimal */
+  if (comaPegada && /\d\s+\d/.test(raw)) {
+    return mostrarError(`No está claro si «${raw}» contiene decimales. Solo se admiten números naturales. Si son números distintos, sepáralos todos igual, por ejemplo: 1, 5, 2.`);
+  }
+
+  const parts = raw.split(/[\s,;]+/).filter(x => x.length > 0);
+  if (parts.length < 2) return mostrarError('Introduce al menos dos números separados por comas o espacios.');
+  if (parts.length > MAX_CANTIDAD) return mostrarError(`Introduce como máximo ${MAX_CANTIDAD} números.`);
+
+  let numbers = [];
+  for (const p of parts) {
+    if (!/^\d+$/.test(p) && /^\d{1,3}(\.\d{3})+$/.test(p)) return mostrarError(`Escribe «${p}» sin puntos de millar: ${p.replace(/\./g,'')}.`);
+    if (!/^\d+$/.test(p) && /^-/.test(p)) return mostrarError(`«${p}» es negativo. Los números naturales que admite esta calculadora empiezan en 1.`);
+    if (!/^\d+$/.test(p)) return mostrarError(`"${p}" no es un número natural válido. Usa solo enteros positivos.`);
+    const n = Number(p);
+    if (n < 1) return mostrarError('Los números deben ser mayores que 0.');
+    if (n > MAX_VALOR) return mostrarError('Número demasiado grande: el máximo admitido es 1000000000000 (un billón).');
+    numbers.push(n);
+  }
+
+  if (comaPegada) {
+    noticeBox.textContent = `He leído la coma como separador de números: ${numbers.join('; ')}. Si querías escribir un decimal, recuerda que aquí solo se admiten números naturales.`;
+    noticeBox.style.display = 'block';
+  }
+
+  document.getElementById('numbersChips').innerHTML = numbers.map(n => `<span class="chip">${n}</span>`).join(' ');
+
+  let factorMaps = [];
+  let factorizeHTML = '';
+  numbers.forEach(n => {
+    const factors = factorize(n);
+    const map = factorsToExponentMap(factors);
+    factorMaps.push(map);
+    const expresion = n === 1
+      ? '<b>1</b>: no tiene factores primos (el 1 no es primo).'
+      : `<b>${n}</b> = ${factorizationString(map)}`;
+    factorizeHTML += `
+      <div style="margin-bottom:18px;">
+        ${expresion}
+        <div class="factor-tree scroll">${buildTree(n)}</div>
+      </div>`;
+  });
+  document.getElementById('factorizations').innerHTML = factorizeHTML;
+
+  let allPrimes = new Set();
+  factorMaps.forEach(m => Object.keys(m).forEach(p => allPrimes.add(parseInt(p))));
+  allPrimes = Array.from(allPrimes).sort((a,b)=>a-b);
+
+  let tableHTML = '<table><tr><th>Número</th>' + allPrimes.map(p => `<th>${p}</th>`).join('') + '</tr>';
+  numbers.forEach((n, idx) => {
+    tableHTML += `<tr><td><b>${n}</b></td>`;
+    allPrimes.forEach(p => {
+      const col = factorMaps.map(m => m[p] || 0), e = col[idx];
+      const clases = [e === Math.min(...col) && e > 0 ? 'min' : '', e === Math.max(...col) ? 'max' : ''].join(' ');
+      tableHTML += `<td class="${clases}">${e}</td>`;
+    });
+    tableHTML += '</tr>';
+  });
+  [['MCD: menor', Math.min], ['mcm: mayor', Math.max]].forEach(([nombre, f]) => {
+    tableHTML += `<tr class="res"><th>${nombre}</th>` + allPrimes.map(p => `<td>${f(...factorMaps.map(m => m[p] || 0))}</td>`).join('') + '</tr>';
+  });
+  tableHTML += '</table><p class="hint">Fondo verde: menor exponente de un factor común (MCD). Recuadro azul: mayor exponente (mcm).</p>';
+  tableHTML = '<div class="scroll">' + tableHTML + '</div>';
+  document.getElementById('exponentTable').innerHTML = allPrimes.length
+    ? tableHTML
+    : '<p>No hay tabla: el número 1 no tiene factores primos.</p>';
+
+  let mcdExp = {};
+  let mcmExp = {};
+  allPrimes.forEach(p => {
+    let exps = factorMaps.map(m => m[p] || 0);
+    mcdExp[p] = Math.min(...exps);
+    mcmExp[p] = Math.max(...exps);
+  });
+
+  /* BigInt: el mcm puede superar la precisión de los números normales */
+  let mcd = 1n, mcm = 1n;
+  allPrimes.forEach(p => {
+    mcd *= BigInt(p) ** BigInt(mcdExp[p]);
+    mcm *= BigInt(p) ** BigInt(mcmExp[p]);
+  });
+
+  const potencias = exps => {
+    const map = {};
+    allPrimes.filter(p => exps[p] > 0).forEach(p => { map[p] = exps[p]; });
+    return factorizationString(map);
+  };
+
+  let mcdTexto;
+  if (mcd > 1n) {
+    mcdTexto = `Se toman los factores primos comunes elevados al <b>menor</b> exponente: ${potencias(mcdExp)} = ${mcd}`;
+  } else if (numbers.includes(1)) {
+    mcdTexto = 'El único divisor de 1 es el propio 1. Como 1 es uno de los números, <b>MCD = 1</b>.';
+  } else if (numbers.length === 2) {
+    mcdTexto = 'Los dos números no tienen ningún factor primo común, así que <b>MCD = 1</b>: son <b>primos entre sí</b>.';
+  } else {
+    mcdTexto = 'No hay ningún factor primo común a <b>todos</b> los números (aunque algunos puedan compartirlo), así que <b>MCD = 1</b>.';
+  }
+
+  const mcmTexto = mcm > 1n
+    ? `Se toman todos los factores primos (comunes y no comunes) elevados al <b>mayor</b> exponente: ${potencias(mcmExp)} = ${mcm}`
+    : 'Todos los números son 1, y el menor múltiplo positivo común es 1: <b>mcm = 1</b>.';
+
+  document.getElementById('mcdBox').innerHTML = `
+    <div class="result-box">MCD(${numbers.join(', ')}) = <b>${mcd}</b></div>
+    <div class="steps">${mcdTexto}</div>`;
+
+  document.getElementById('mcmBox').innerHTML = `
+    <div class="result-box">mcm(${numbers.join(', ')}) = <b>${mcm}</b></div>
+    <div class="steps">${mcmTexto}</div>`;
+
+  document.getElementById('extraBox').innerHTML = extras(numbers, mcd, mcm);
+  document.getElementById('results').style.display = 'block';
+}
+
+document.getElementById('numbersInput').addEventListener('keyup', function(e){
+  if (e.key === 'Enter') calcular();
+});
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = (a, b) => a / gcd(a, b) * b;
+const MCD = ns => ns.reduce(gcd);
+const MCM = ns => ns.reduce(lcm);
+const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const elige = v => v[azar(0, v.length - 1)];
+const expo = n => factorsToExponentMap(factorize(n));
+const fact = n => n === 1 ? '1' : factorizationString(expo(n));
+const natural = s => /^\s*\d+\s*$/.test(s) ? Number(s) : null;
+function aviso(el, texto, bien) { el.className = 'fb ' + (bien ? 'good' : 'bad'); el.innerHTML = texto; }
+
+function pestana(id) {
+  ['calc','prac','prob','tips'].forEach(k => {
+    $('p-' + k).hidden = k !== id;
+    $('t-' + k).setAttribute('aria-selected', k === id);
+  });
+}
+
+/* ---------- Calculadora ---------- */
+function ejemplo(s) {
+  if (s === null) { const g = azar(2, 12); s = [g * azar(2, 15), g * azar(2, 15), g * azar(2, 15)].slice(0, azar(2, 3)).join(', '); }
+  $('numbersInput').value = s;
+  calcular();
+}
+/* Si se cambian los datos, se ocultan los resultados anteriores */
+$('numbersInput').addEventListener('input', () => {
+  ['results','errorBox','noticeBox'].forEach(id => $(id).style.display = 'none');
+});
+
+function extras(ns, mcd, mcm) {
+  let h = `<div class="box"><h3>Comprobación</h3>
+    <p>Cada número entre el MCD da un entero: ${ns.map(n => `${n} : ${mcd} = ${BigInt(n) / mcd}`).join('; ')}.</p>
+    <p>El mcm entre cada número da un entero: ${ns.map(n => `${mcm} : ${n} = ${mcm / BigInt(n)}`).join('; ')}.</p></div>`;
+  if (ns.length === 2) {
+    const [a, b] = ns, M = Math.max(a, b), m = Math.min(a, b);
+    if (M % m === 0) h += `<div class="box"><h3>Atajo</h3>Como ${m} divide a ${M}, directamente MCD = ${m} y mcm = ${M}.</div>`;
+    h += `<div class="box"><h3>Relación entre MCD y mcm</h3>${mcd} · ${mcm} = ${mcd * mcm} = ${a} · ${b}</div>`;
+    let x = M, y = m, pasos = [];
+    while (y) { pasos.push(`${x} = ${Math.floor(x / y)} · ${y} + ${x % y}`); [x, y] = [y, x % y]; }
+    h += `<div class="box"><h3>Otro método: algoritmo de Euclides</h3>${pasos.join('<br>')}<br>El último divisor, ${x}, es el MCD.</div>`;
+  } else {
+    const prod = ns.reduce((p, n) => p * BigInt(n), 1n);
+    h += `<div class="box"><h3>Piensa</h3>MCD · mcm = ${mcd * mcm} y el producto de los números es ${prod}. ${mcd * mcm === prod ? 'Aquí coinciden, pero con más de dos números no siempre ocurre.' : 'No coinciden: la relación solo es general para dos números.'}</div>`;
+  }
+  return h;
+}
+
+/* ---------- Pistas (comunes a práctica y problemas) ---------- */
+function darPista(E, idCaja) {
+  if (E.vistas >= E.pistas.length) return;
+  E.usoPista = true;
+  $(idCaja).insertAdjacentHTML('beforeend', `<div><b>Pista ${E.vistas + 1}.</b> ${E.pistas[E.vistas]}</div>`);
+  E.vistas++;
+}
+const marcador = { prac: { sin: 0, con: 0 }, prob: { sin: 0, con: 0 } };
+function puntuar(E, k) {
+  if (E.cerrado) return;
+  E.cerrado = true;
+  marcador[k][E.usoPista ? 'con' : 'sin']++;
+  $(k + 'Score').textContent = `Resueltos sin pistas: ${marcador[k].sin} · con pistas: ${marcador[k].con}`;
+}
+
+/* ---------- Práctica guiada ---------- */
+let P = null;
+function numerosPractica(nivel) {
+  const max = nivel === 1 ? 100 : 500, k = nivel === 3 ? 3 : 2;
+  const coprimos = nivel === 2 && Math.random() < 0.15;
+  for (;;) {
+    const g = elige([2,3,4,6,8,9,10,12,15,18,20]);
+    /* primos entre sí: dos números compuestos sin factores comunes */
+    const ns = Array.from({length: k}, () => coprimos
+      ? elige([105,112,121,125,128,135,143,144,169,175,189,196,225,242,243,256])
+      : g * elige([1,2,3,4,5,6,7,8,9,10,12,14,15,18,20,21,25,27,28,35]));
+    if (new Set(ns).size < k || ns.some(n => n < 6 || n > max)) continue;
+    if (nivel === 2 && Math.max(...ns) <= 100) continue;
+    if (coprimos ? MCD(ns) !== 1 : MCD(ns) === 1) continue;
+    return ns;
+  }
+}
+
+function nuevaPractica(nivel, fijos) {
+  const ns = fijos || numerosPractica(nivel);
+  const primos = [...new Set(ns.flatMap(factorize))].sort((a, b) => a - b);
+  P = { ns, primos, q: ns.slice(), hechos: ns.map(() => []), vistas: 0, fase: 1, pistas: [], usoPista: false, cerrado: false };
+  pistasFase();
+  $('pracArea').innerHTML = `
+    <div class="box"><h3>Números: ${ns.join(', ')}</h3></div>
+    <div class="box"><h3>Paso 1. Descompón en factores primos</h3><div id="f1"></div></div>
+    <div id="f2"></div><div id="f3"></div>
+    <div class="row">
+      <button class="light small" onclick="darPista(P,'pracHints')">Pedir pista</button>
+      <button class="light small" onclick="solucionPractica()">Ver solución</button>
+      <button class="small" onclick="nuevaPractica(${nivel})">Otro ejercicio</button>
+    </div>
+    <div class="hints" id="pracHints" aria-live="polite"></div>
+    <div id="pracSol"></div>`;
+  $('f1').innerHTML = ns.map((n, i) => `<div style="margin-bottom:14px"><div id="arbol${i}"></div></div>`).join('');
+  ns.forEach((_, i) => pintaArbol(i));
+}
+
+function pistasFase() {
+  const i = P.q.findIndex(q => q > 1);
+  if (P.fase === 1) {
+    const q = P.q[i], p = factorize(q)[0];
+    P.pistas = ['Prueba con los primos en orden: 2, 3, 5, 7, 11… y repite el mismo mientras se pueda.',
+      'Criterios: 2 si acaba en cifra par; 3 si la suma de cifras es múltiplo de 3; 5 si acaba en 0 o 5.',
+      `El siguiente paso con ${q} es dividir entre ${p}.`];
+  } else if (P.fase === 2) {
+    P.pistas = ['Fíjate en cada columna por separado: ¿cuántas veces aparece ese primo en cada número?',
+      'MCD: el menor exponente (0 si falta en algún número). mcm: el mayor exponente.',
+      `En la columna del ${P.primos[0]}, los exponentes son ${P.ns.map(n => expo(n)[P.primos[0]] || 0).join(', ')}.`];
+  } else {
+    P.pistas = ['Un divisor no puede ser mayor que ningún número; un múltiplo no puede ser menor.',
+      'Multiplica las potencias con los exponentes que has elegido. Un exponente 0 vale 1.',
+      `MCD = ${potenciasTexto(Math.min)} y mcm = ${potenciasTexto(Math.max)}. Falta calcularlo.`];
+  }
+  P.vistas = 0;
+}
+function potenciasTexto(f) {
+  const m = {};
+  P.primos.forEach(p => { const e = f(...P.ns.map(n => expo(n)[p] || 0)); if (e) m[p] = e; });
+  return Object.keys(m).length ? factorizationString(m) : '1';
+}
+
+function pintaArbol(i) {
+  const n = P.ns[i], q = P.q[i];
+  let c = n;
+  const filas = P.hechos[i].map(p => { const f = `<tr><td class="q">${c}</td><td class="d">${p}</td></tr>`; c /= p; return f; }).join('');
+  const fin = q > 1
+    ? `<div class="row primes"><span>¿Entre qué primo divides <b>${q}</b>?</span>
+        ${[2,3,5,7].map(p => `<button class="light" onclick="divide(${i},${p})">${p}</button>`).join('')}
+        <input class="num" id="otro${i}" inputmode="numeric" aria-label="Otro primo para ${q}" placeholder="Otro" style="width:80px" onkeyup="if(event.key==='Enter')divide(${i},Number(this.value))">
+        <button class="light" onclick="divide(${i},Number($('otro${i}').value))">Dividir</button></div>`
+    : `<p><b>${n}</b> = ${fact(n)}</p>`;
+  $('arbol' + i).innerHTML = `<table class="tree">${filas}<tr><td class="q">${q}</td><td class="d"></td></tr></table>${fin}<div class="fb" id="fbA${i}" aria-live="polite"></div>`;
+}
+
+function divide(i, p) {
+  const q = P.q[i], fb = $('fbA' + i);
+  if (!Number.isInteger(p) || p < 2) return aviso(fb, 'Escribe un número primo (2, 3, 5, 7, 11, 13…).');
+  if (factorize(p).length > 1) return aviso(fb, `${p} no es primo: ${p} = ${fact(p)}. Divide entre uno de sus factores.`);
+  if (q % p) return aviso(fb, `${q} no es divisible entre ${p}: ${q} = ${p} · ${Math.floor(q / p)} + ${q % p}.`);
+  P.q[i] = q / p; P.hechos[i].push(p);
+  pintaArbol(i);
+  $('pracHints').innerHTML = '';
+  if (P.q.every(x => x === 1)) { P.fase = 2; pintaExponentes(); }
+  pistasFase();
+}
+
+function pintaExponentes() {
+  const celdas = tipo => P.primos.map(p => `<td><input class="exp" inputmode="numeric" id="${tipo}${p}" aria-label="Exponente del ${p} en el ${tipo === 'd' ? 'MCD' : 'mcm'}"></td>`).join('');
+  $('f2').innerHTML = `<div class="box"><h3>Paso 2. Elige los exponentes</h3>
+    <div class="scroll"><table><tr><th>Número</th>${P.primos.map(p => `<th>${p}</th>`).join('')}</tr>
+    ${P.ns.map(n => `<tr><td><b>${n}</b></td>${P.primos.map(p => `<td>${expo(n)[p] || 0}</td>`).join('')}</tr>`).join('')}
+    <tr><th>MCD</th>${celdas('d')}</tr><tr><th>mcm</th>${celdas('m')}</tr></table></div>
+    <div class="row"><button class="small" onclick="compruebaExp()">Comprobar exponentes</button></div>
+    <div class="fb" id="fbE" aria-live="polite"></div></div>`;
+}
+
+function compruebaExp() {
+  let mensajes = new Set(), fallos = 0;
+  P.primos.forEach(p => {
+    const col = P.ns.map(n => expo(n)[p] || 0), min = Math.min(...col), max = Math.max(...col);
+    [['d', min, max], ['m', max, min]].forEach(([t, bien, otro]) => {
+      const inp = $(t + p), v = natural(inp.value), ok = v === bien;
+      inp.className = 'exp ' + (ok ? 'ok' : 'ko');
+      if (ok) return;
+      fallos++;
+      if (v === null) mensajes.add('Rellena todas las casillas; si el primo no interviene, escribe 0.');
+      else if (v === otro) mensajes.add(t === 'd' ? 'En el MCD se toma el <b>menor</b> exponente; si el primo falta en un número, es 0.' : 'En el mcm se toma el <b>mayor</b> exponente, aunque el primo solo aparezca en un número.');
+      else mensajes.add('Algún exponente no es ni el menor ni el mayor de su columna.');
+    });
+  });
+  if (fallos) return aviso($('fbE'), [...mensajes].join('<br>'));
+  aviso($('fbE'), 'Exponentes correctos.', true);
+  if (P.fase === 3) return;
+  P.fase = 3; pistasFase(); $('pracHints').innerHTML = '';
+  $('f3').innerHTML = `<div class="box"><h3>Paso 3. Calcula</h3>
+    <div class="row"><label for="rD">MCD =</label><input class="num" id="rD" inputmode="numeric">
+    <label for="rM">mcm =</label><input class="num" id="rM" inputmode="numeric">
+    <button class="small" onclick="compruebaFinal()">Comprobar</button></div>
+    <div class="fb" id="fbD" aria-live="polite"></div><div class="fb" id="fbM" aria-live="polite"></div></div>`;
+}
+
+function errorMCD(v, ns) {
+  const D = MCD(ns), M = MCM(ns);
+  if (v === null || v < 1) return 'Escribe un número natural.';
+  if (v === M) return 'Has puesto el mcm: el MCD es un <b>divisor</b> de los números.';
+  if (v > Math.min(...ns)) return `¿Puede un divisor de ${Math.min(...ns)} ser mayor que ${Math.min(...ns)}?`;
+  const n = ns.find(x => x % v);
+  if (n) return `¿${v} divide a ${n}? Compruébalo.`;
+  return `${v} divide a todos, pero hay un divisor común mayor.`;
+}
+function errorMCM(v, ns) {
+  const D = MCD(ns);
+  if (v === null || v < 1) return 'Escribe un número natural.';
+  if (v === D) return 'Has puesto el MCD: el mcm es un <b>múltiplo</b> de los números.';
+  const n = ns.find(x => v % x);
+  if (n) return `¿${v} es múltiplo de ${n}? Compruébalo.`;
+  return `${v} es múltiplo común, pero no es el <b>menor</b>.`;
+}
+
+function compruebaFinal() {
+  const d = natural($('rD').value), m = natural($('rM').value), okD = d === MCD(P.ns), okM = m === MCM(P.ns);
+  $('rD').className = 'num ' + (okD ? 'ok' : 'ko');
+  $('rM').className = 'num ' + (okM ? 'ok' : 'ko');
+  aviso($('fbD'), okD ? `MCD correcto.${d === 1 ? ' No hay factores primos comunes a todos.' : ''}` : errorMCD(d, P.ns), okD);
+  aviso($('fbM'), okM ? 'mcm correcto.' : errorMCM(m, P.ns), okM);
+  if (okD && okM) puntuar(P, 'prac');
+}
+
+function solucionPractica() {
+  P.cerrado = true;
+  $('pracSol').innerHTML = `<div class="box"><h3>Solución</h3>${P.ns.map(n => `${n} = ${fact(n)}`).join('<br>')}
+    <p>MCD = ${potenciasTexto(Math.min)} = <b>${MCD(P.ns)}</b><br>mcm = ${potenciasTexto(Math.max)} = <b>${MCM(P.ns)}</b></p></div>`;
+}
+
+/* ---------- Problemas en contexto ---------- */
+function par(factores, comunes) {
+  for (;;) {
+    const g = elige(comunes), a = elige(factores), b = elige(factores);
+    if (a !== b && gcd(a, b) === 1) return [g * a, g * b, g];
+  }
+}
+const lista = ns => ns.map(n => `${n} = ${fact(n)}`).join('; ');
+function problema(tipo, ns, texto, resp, unidad, fin) { return { tipo, ns, texto, resp, unidad, fin }; }
+
+const PROBLEMAS = [
+  ['Lotes solidarios', () => { const [a, b, g] = par([3,4,5,7,8,9,10,11], [6,8,12,15]);
+    return problema('mcd', [a, b], `Con ${a} cuadernos y ${b} bolígrafos se quiere preparar el mayor número posible de lotes iguales sin que sobre nada. ¿Cuántos lotes se pueden hacer?`, g, 'lotes', `Cada lote tiene ${a / g} cuadernos y ${b / g} bolígrafos.`); }],
+  ['Autobuses', () => { const [a, b] = elige([[12,18],[8,12],[10,15],[12,20],[15,20],[9,12],[18,24],[20,30]]);
+    return problema('mcm', [a, b], `Dos líneas de autobús salen juntas de la estación. Una sale cada ${a} minutos y la otra cada ${b}. ¿Cuántos minutos pasan hasta que vuelven a salir juntas?`, lcm(a, b), 'minutos', ''); }],
+  ['Baldosas', () => { const [a, b, g] = par([4,5,7,8,9,11], [30,40,50,60]);
+    return problema('mcd', [a, b], `Un suelo rectangular de ${a} cm por ${b} cm se quiere cubrir con baldosas cuadradas iguales, lo más grandes posible y sin cortar ninguna. ¿Cuánto mide el lado de cada baldosa?`, g, 'cm', `Se necesitan ${a / g} · ${b / g} = ${a / g * b / g} baldosas.`); }],
+  ['Cintas', () => { const g = elige([12,15,18,24]), ns = elige([[4,5,7],[3,5,8],[5,6,7],[4,7,9]]).map(k => k * g);
+    return problema('mcd', ns, `Tres cintas miden ${ns[0]} cm, ${ns[1]} cm y ${ns[2]} cm. Se cortan en trozos iguales, lo más largos posible y sin desperdiciar nada. ¿Cuánto mide cada trozo?`, g, 'cm', `En total salen ${ns.reduce((s, n) => s + n / g, 0)} trozos.`); }],
+  ['Luces', () => { const ns = elige([[6,8,10],[4,6,9],[10,12,15],[8,12,18],[9,12,15]]);
+    return problema('mcm', ns, `Tres luces parpadean cada ${ns[0]}, ${ns[1]} y ${ns[2]} segundos. Ahora han parpadeado a la vez. ¿Cuántos segundos tardarán en volver a coincidir?`, MCM(ns), 'segundos', ''); }],
+  ['Perritos calientes', () => { const [a, b] = elige([[6,8],[6,10],[8,10],[10,12],[6,14]]);
+    return problema('mcm', [a, b], `Las salchichas se venden en paquetes de ${a} y los panecillos en bolsas de ${b}. ¿Cuál es el menor número de perritos que se pueden preparar sin que sobre ni una salchicha ni un panecillo?`, lcm(a, b), 'perritos', `Hay que comprar ${lcm(a, b) / a} paquetes de salchichas y ${lcm(a, b) / b} bolsas de panecillos.`); }],
+  ['Engranajes', () => { const [a, b] = elige([[24,36],[18,30],[20,32],[16,40],[28,42],[30,45]]), m = lcm(a, b);
+    return problema('mcm', [a, b], `Una rueda de ${a} dientes engrana con otra de ${b}. Se marcan los dos dientes que están en contacto. ¿Cuántas vueltas tiene que dar la primera rueda para que las marcas vuelvan a coincidir?`, m / a, 'vueltas', `Deben pasar mcm = ${m} dientes: la primera da ${m} : ${a} = ${m / a} vueltas y la segunda ${m / b}.`); }],
+  ['Cubos en una caja', () => { const g = elige([4,5,6,8]), k = elige([[2,3,5],[3,4,5],[3,5,7],[4,5,7]]), ns = k.map(x => x * g);
+    return problema('mcd', ns, `Una caja de ${ns[0]} × ${ns[1]} × ${ns[2]} cm se quiere llenar por completo con cubos iguales, lo más grandes posible. ¿Cuántos cubos caben?`, k[0] * k[1] * k[2], 'cubos', `La arista del cubo es MCD = ${g} cm y caben ${k.join(' · ')} cubos.`); }],
+  ['Alumnado (reto)', () => { const ns = elige([[4,5,6],[3,4,5],[6,8,9],[4,6,10]]), m = MCM(ns), r = azar(1, 2), k = azar(2, 4), lo = m * (k - 1) + r + 1, hi = m * k + r + 1;
+    return problema('mcm', ns, `Entre ${lo} y ${hi} alumnos van de excursión. Si se agrupan de ${ns[0]} en ${ns[0]}, de ${ns[1]} en ${ns[1]} o de ${ns[2]} en ${ns[2]}, siempre sobran ${r}. ¿Cuántos alumnos son?`, m * k + r, 'alumnos', `Si quitas los ${r} que sobran, queda un múltiplo común: ${m} · ${k} = ${m * k}. Sumando ${r} se obtienen ${m * k + r}.`); }]
+];
+
+let Q = null;
+function nuevoProblema(i) {
+  const [titulo, gen] = PROBLEMAS[i], pr = gen(), esD = pr.tipo === 'mcd';
+  const calc = esD ? MCD(pr.ns) : MCM(pr.ns);
+  Q = Object.assign(pr, { i, calc, vistas: 0, usoPista: false, cerrado: false, elegido: false });
+  Q.pistas = ['¿Lo que buscas divide a los datos (partes más pequeñas) o es un múltiplo de ellos (algo que se repite o se acumula)?',
+    esD ? 'Es un problema de MCD: factores comunes con el menor exponente.' : 'Es un problema de mcm: todos los factores con el mayor exponente.',
+    `Empieza descomponiendo: ${lista(pr.ns)}.`];
+  $('probArea').innerHTML = `<div class="box"><h3>${titulo}</h3><p>${pr.texto}</p>
+    <div class="row"><b>1. ¿Qué hay que calcular?</b>
+      <button class="light small" onclick="eligeTipo('mcd')">MCD</button>
+      <button class="light small" onclick="eligeTipo('mcm')">mcm</button></div>
+    <div class="fb" id="fbT" aria-live="polite"></div>
+    <div id="resp" hidden><div class="row"><label for="rP"><b>2. Respuesta</b></label><input class="num" id="rP" inputmode="numeric" onkeyup="if(event.key==='Enter')compruebaProblema()"><span>${pr.unidad}</span>
+      <button class="small" onclick="compruebaProblema()">Comprobar</button></div>
+    <div class="fb" id="fbP" aria-live="polite"></div></div>
+    <div class="row">
+      <button class="light small" onclick="darPista(Q,'probHints')">Pedir pista</button>
+      <button class="light small" onclick="solucionProblema()">Ver solución</button>
+      <button class="small" onclick="nuevoProblema(${i})">Otros datos</button></div>
+    <div class="hints" id="probHints" aria-live="polite"></div><div id="probSol"></div></div>`;
+}
+function eligeTipo(t) {
+  if (t !== Q.tipo) return aviso($('fbT'), t === 'mcd'
+    ? 'El MCD daría un número menor o igual que los datos. ¿La situación pide repartir, o esperar a que algo coincida o se acumule?'
+    : 'El mcm daría un número mayor o igual que los datos. ¿La situación pide acumular, o partir los datos en trozos iguales?');
+  Q.elegido = true;
+  aviso($('fbT'), `Bien: hay que calcular el ${t === 'mcd' ? 'MCD' : 'mcm'}.`, true);
+  $('resp').hidden = false;
+}
+function compruebaProblema() {
+  const v = natural($('rP').value), ok = v === Q.resp;
+  $('rP').className = 'num ' + (ok ? 'ok' : 'ko');
+  if (ok) { puntuar(Q, 'prob'); return aviso($('fbP'), `Correcto: ${Q.resp} ${Q.unidad}. ${Q.fin}`, true); }
+  let msg;
+  if (v === null) msg = 'Escribe un número natural.';
+  else if (v === Q.calc) msg = `${Q.calc} es el ${Q.tipo === 'mcd' ? 'MCD' : 'mcm'}, pero relee la pregunta: falta un paso.`;
+  else if (Q.resp !== Q.calc) msg = 'Calcula primero el ' + (Q.tipo === 'mcd' ? 'MCD' : 'mcm') + ' y piensa después qué te preguntan exactamente.';
+  else msg = Q.tipo === 'mcd' ? errorMCD(v, Q.ns) : errorMCM(v, Q.ns);
+  aviso($('fbP'), msg);
+}
+function solucionProblema() {
+  Q.cerrado = true;
+  $('probSol').innerHTML = `<div class="box"><h3>Solución</h3>${lista(Q.ns)}<p>${Q.tipo === 'mcd' ? 'MCD' : 'mcm'}(${Q.ns.join(', ')}) = ${Q.calc}</p><p>${Q.fin}</p><p><b>Respuesta: ${Q.resp} ${Q.unidad}.</b></p></div>`;
+}
+$('probMenu').innerHTML = PROBLEMAS.map((p, i) => `<button class="light small" onclick="nuevoProblema(${i})">${i + 1}. ${p[0]}</button>`).join('');
+nuevaPractica(1);
+</script>
+<template id="app-ca">
+<div class="card">
+  <div class="lang"><label for="lang-select">Idioma / Llengua</label> <select id="lang-select"><option value="es">Castellano</option><option value="ca">Català</option></select></div>
+  <h1>Factorització, MCD i mcm</h1>
+  <p class="subtitle">Introdueix un grup de nombres naturals per descompondre'ls en factors primers i calcular-ne el màxim comú divisor (MCD) i el mínim comú múltiple (mcm).</p>
+
+  <nav class="tabs" role="tablist" aria-label="Apartats">
+    <button role="tab" id="t-calc" aria-selected="true" onclick="pestana('calc')">Calculadora</button>
+    <button role="tab" id="t-prac" aria-selected="false" onclick="pestana('prac')">Practica</button>
+    <button role="tab" id="t-prob" aria-selected="false" onclick="pestana('prob')">Problemes</button>
+    <button role="tab" id="t-tips" aria-selected="false" onclick="pestana('tips')">Consells</button>
+  </nav>
+
+  <section class="panel" id="p-calc">
+  <p class="hint">Abans de prémer «Calcula», intenta estimar el resultat: l'MCD no pot ser més gran que el nombre més petit i l'mcm no pot ser més petit que el nombre més gran.</p>
+  <label class="lbl" for="numbersInput">Nombres</label>
+  <div class="input-area">
+    <input type="text" id="numbersInput" placeholder="Ex: 24, 36, 60" autofocus>
+    <button onclick="calcular()">Calcula</button>
+    <button class="secondary" onclick="limpiar()">Neteja</button>
+  </div>
+  <p class="hint">Escriu els nombres naturals separats per comes o espais (entre 2 i 10 nombres, sense decimals ni negatius, fins a 10<sup>12</sup> cadascun).</p>
+
+  <div class="row">
+    <button class="light small" onclick="ejemplo('24, 36, 60')">Exemple: tres nombres</button>
+    <button class="light small" onclick="ejemplo('15, 28')">Primers entre si</button>
+    <button class="light small" onclick="ejemplo('18, 90')">Un divideix l'altre</button>
+    <button class="light small" onclick="ejemplo(null)">A l'atzar</button>
+  </div>
+
+  <div class="error" id="errorBox" role="alert"></div>
+  <div class="notice" id="noticeBox" role="status"></div>
+
+  <div class="results" id="results">
+
+    <div class="section">
+      <h2>Nombres introduïts</h2>
+      <div id="numbersChips"></div>
+    </div>
+
+    <div class="section">
+      <h2>Descomposició en factors primers</h2>
+      <div id="factorizations"></div>
+    </div>
+
+    <div class="section">
+      <h2>Taula d'exponents</h2>
+      <div id="exponentTable"></div>
+    </div>
+
+    <div class="section">
+      <h2>Màxim comú divisor (MCD)</h2>
+      <div id="mcdBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>Mínim comú múltiple (mcm)</h2>
+      <div id="mcmBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>Comprova i amplia</h2>
+      <div id="extraBox"></div>
+    </div>
+
+  </div>
+  </section>
+
+  <section class="panel" id="p-prac" hidden>
+    <p>Fes tu la descomposició, tria els exponents i calcula. Demana pistes només quan les necessitis.</p>
+    <div class="row">
+      <button class="small" onclick="nuevaPractica(1)">Nivell 1: dos nombres</button>
+      <button class="small" onclick="nuevaPractica(2)">Nivell 2: nombres més grans</button>
+      <button class="small" onclick="nuevaPractica(3)">Nivell 3: tres nombres</button>
+    </div>
+    <div class="score" id="pracScore"></div>
+    <div id="pracArea"></div>
+  </section>
+
+  <section class="panel" id="p-prob" hidden>
+    <p>Primer decideix si el problema demana l'MCD o l'mcm. Les dades canvien cada vegada que repeteixes un problema.</p>
+    <div class="row" id="probMenu"></div>
+    <div class="score" id="probScore"></div>
+    <div id="probArea"></div>
+  </section>
+
+  <section class="panel" id="p-tips" hidden>
+    <details open><summary>MCD o mcm? Com llegir l'enunciat</summary>
+      <ul>
+        <li><b>MCD</b>: repartir, tallar o agrupar en parts iguals, <b>tan grans com sigui possible</b> i sense que sobri res. El resultat és un divisor de les dades.</li>
+        <li><b>mcm</b>: tornar a coincidir, o reunir la quantitat <b>més petita</b> que es pot formar amb grups de diverses mides. El resultat és un múltiple de les dades.</li>
+        <li>No et refiïs només de les paraules «màxim» o «mínim»: pregunta't si la resposta <b>divideix</b> les dades o n'és un <b>múltiple</b>.</li>
+      </ul>
+    </details>
+    <details><summary>Criteris de divisibilitat</summary>
+      <ul>
+        <li><b>2</b>: l'última xifra és parella.</li>
+        <li><b>3</b>: la suma de les xifres és múltiple de 3 (a 123, 1+2+3 = 6).</li>
+        <li><b>5</b>: acaba en 0 o en 5.</li>
+        <li><b>11</b>: la diferència entre les sumes de les xifres alternes és 0 o múltiple de 11.</li>
+        <li>Per saber si <i>n</i> és primer n'hi ha prou de provar amb els nombres primers <i>p</i> que compleixen <i>p</i><sup>2</sup> ≤ <i>n</i>.</li>
+      </ul>
+    </details>
+    <details><summary>Les dues regles i els errors típics</summary>
+      <ul>
+        <li><b>MCD</b>: factors <b>comuns</b> amb l'exponent <b>més petit</b>.</li>
+        <li><b>mcm</b>: factors <b>comuns i no comuns</b> amb l'exponent <b>més gran</b>.</li>
+        <li>Si un factor primer no apareix en un nombre, el seu exponent és 0, i <i>p</i><sup>0</sup> = 1.</li>
+        <li>L'1 no és primer.</li>
+        <li>Multiplicar tots els nombres dona un múltiple comú, però no sempre el més petit.</li>
+      </ul>
+    </details>
+    <details><summary>Dreceres</summary>
+      <ul>
+        <li>Si <i>a</i> divideix <i>b</i>: MCD(<i>a</i>, <i>b</i>) = <i>a</i> i mcm(<i>a</i>, <i>b</i>) = <i>b</i>.</li>
+        <li>Amb <b>dos</b> nombres: MCD(<i>a</i>, <i>b</i>) · mcm(<i>a</i>, <i>b</i>) = <i>a</i> · <i>b</i>. Amb tres no val en general.</li>
+        <li>Algorisme d'Euclides: divideix, substitueix pel divisor i el residu, i repeteix. L'últim residu diferent de 0 és l'MCD.</li>
+      </ul>
+    </details>
+    <details><summary>Per a què serveix al Batxillerat</summary>
+      <ul>
+        <li><b>Fraccions</b>: 5/24 + 7/36 = 15/72 + 14/72 = 29/72, perquè mcm(24, 36) = 72.</li>
+        <li><b>Polinomis</b>: amb <i>x</i><sup>2</sup> − 4 = (<i>x</i> − 2)(<i>x</i> + 2) i <i>x</i><sup>2</sup> + 4<i>x</i> + 4 = (<i>x</i> + 2)<sup>2</sup>, l'MCD és <i>x</i> + 2 i l'mcm és (<i>x</i> − 2)(<i>x</i> + 2)<sup>2</sup>.</li>
+        <li><b>Radicals</b>: l'índex comú d'una arrel quarta i una arrel sisena és mcm(4, 6) = 12.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+</template>
+<script type="text/plain" id="js-ca">
+function factorize(n) {
+  let factors = [];
+  let num = n;
+  let d = 2;
+  while (d * d <= num) {
+    while (num % d === 0) {
+      factors.push(d);
+      num /= d;
+    }
+    d++;
+  }
+  if (num > 1) factors.push(num);
+  return factors;
+}
+
+function factorsToExponentMap(factors) {
+  let map = {};
+  factors.forEach(f => { map[f] = (map[f] || 0) + 1; });
+  return map;
+}
+
+/* Potencias y productos con notación matemática: 2³ · 3 */
+function factorizationString(map) {
+  return Object.keys(map).sort((a,b)=>a-b)
+    .map(p => map[p] === 1 ? p : `${p}<sup>${map[p]}</sup>`)
+    .join(' · ');
+}
+
+function criterio(q, p) {
+  if (q === p) return `${p} és primer`;
+  const cifras = String(q).split('').map(Number);
+  if (p === 2) return 'acaba en xifra parella';
+  if (p === 3) return `les xifres sumen ${cifras.reduce((a,b)=>a+b,0)}, múltiple de 3`;
+  if (p === 5) return `acaba en ${q % 10}`;
+  if (p === 11) return `xifres alternes: la diferència és múltiple d'11`;
+  return `${q} = ${p} · ${q/p}`;
+}
+
+function buildTree(n) {
+  let q = n;
+  const rows = factorize(n).map(p => {
+    const row = `<tr><td class="q">${q}</td><td class="d">${p}</td><td class="why">${criterio(q,p)}</td></tr>`;
+    q /= p;
+    return row;
+  });
+  rows.push('<tr><td class="q">1</td><td class="d"></td><td></td></tr>');
+  return `<table class="tree">${rows.join('')}</table>`;
+}
+
+function limpiar() {
+  document.getElementById('numbersInput').value = '';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('errorBox').style.display = 'none';
+  document.getElementById('noticeBox').style.display = 'none';
+  document.getElementById('numbersInput').focus();
+}
+
+const MAX_VALOR = 1e12;   /* límite para que la factorización sea inmediata y exacta */
+const MAX_CANTIDAD = 10;
+
+function mostrarError(texto) {
+  const errorBox = document.getElementById('errorBox');
+  errorBox.textContent = texto;
+  errorBox.style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+}
+
+function calcular() {
+  const noticeBox = document.getElementById('noticeBox');
+  document.getElementById('errorBox').style.display = 'none';
+  noticeBox.style.display = 'none';
+  const raw = document.getElementById('numbersInput').value.trim();
+  const comaPegada = /\d,\d/.test(raw);
+
+  /* «1,5 2»: mezcla comas pegadas y espacios, puede ser un decimal */
+  if (comaPegada && /\d\s+\d/.test(raw)) {
+    return mostrarError(`No és clar si «${raw}» conté decimals. Només s'admeten nombres naturals. Si són nombres diferents, separa'ls tots igual, per exemple: 1, 5, 2.`);
+  }
+
+  const parts = raw.split(/[\s,;]+/).filter(x => x.length > 0);
+  if (parts.length < 2) return mostrarError('Introdueix almenys dos nombres separats per comes o espais.');
+  if (parts.length > MAX_CANTIDAD) return mostrarError(`Introdueix com a màxim ${MAX_CANTIDAD} nombres.`);
+
+  let numbers = [];
+  for (const p of parts) {
+    if (!/^\d+$/.test(p) && /^\d{1,3}(\.\d{3})+$/.test(p)) return mostrarError(`Escriu «${p}» sense punts de miler: ${p.replace(/\./g,'')}.`);
+    if (!/^\d+$/.test(p) && /^-/.test(p)) return mostrarError(`«${p}» és negatiu. Els nombres naturals que admet aquesta calculadora comencen a l'1.`);
+    if (!/^\d+$/.test(p)) return mostrarError(`"${p}" no és un nombre natural vàlid. Fes servir només enters positius.`);
+    const n = Number(p);
+    if (n < 1) return mostrarError('Els nombres han de ser més grans que 0.');
+    if (n > MAX_VALOR) return mostrarError('Nombre massa gran: el màxim admès és 1000000000000 (un bilió).');
+    numbers.push(n);
+  }
+
+  if (comaPegada) {
+    noticeBox.textContent = `He llegit la coma com a separador de nombres: ${numbers.join('; ')}. Si volies escriure un decimal, recorda que aquí només s'admeten nombres naturals.`;
+    noticeBox.style.display = 'block';
+  }
+
+  document.getElementById('numbersChips').innerHTML = numbers.map(n => `<span class="chip">${n}</span>`).join(' ');
+
+  let factorMaps = [];
+  let factorizeHTML = '';
+  numbers.forEach(n => {
+    const factors = factorize(n);
+    const map = factorsToExponentMap(factors);
+    factorMaps.push(map);
+    const expresion = n === 1
+      ? '<b>1</b>: no té factors primers (l\'1 no és primer).'
+      : `<b>${n}</b> = ${factorizationString(map)}`;
+    factorizeHTML += `
+      <div style="margin-bottom:18px;">
+        ${expresion}
+        <div class="factor-tree scroll">${buildTree(n)}</div>
+      </div>`;
+  });
+  document.getElementById('factorizations').innerHTML = factorizeHTML;
+
+  let allPrimes = new Set();
+  factorMaps.forEach(m => Object.keys(m).forEach(p => allPrimes.add(parseInt(p))));
+  allPrimes = Array.from(allPrimes).sort((a,b)=>a-b);
+
+  let tableHTML = '<table><tr><th>Nombre</th>' + allPrimes.map(p => `<th>${p}</th>`).join('') + '</tr>';
+  numbers.forEach((n, idx) => {
+    tableHTML += `<tr><td><b>${n}</b></td>`;
+    allPrimes.forEach(p => {
+      const col = factorMaps.map(m => m[p] || 0), e = col[idx];
+      const clases = [e === Math.min(...col) && e > 0 ? 'min' : '', e === Math.max(...col) ? 'max' : ''].join(' ');
+      tableHTML += `<td class="${clases}">${e}</td>`;
+    });
+    tableHTML += '</tr>';
+  });
+  [['MCD: el més petit', Math.min], ['mcm: el més gran', Math.max]].forEach(([nombre, f]) => {
+    tableHTML += `<tr class="res"><th>${nombre}</th>` + allPrimes.map(p => `<td>${f(...factorMaps.map(m => m[p] || 0))}</td>`).join('') + '</tr>';
+  });
+  tableHTML += '</table><p class="hint">Fons verd: exponent més petit d\'un factor comú (MCD). Requadre blau: exponent més gran (mcm).</p>';
+  tableHTML = '<div class="scroll">' + tableHTML + '</div>';
+  document.getElementById('exponentTable').innerHTML = allPrimes.length
+    ? tableHTML
+    : '<p>No hi ha taula: el nombre 1 no té factors primers.</p>';
+
+  let mcdExp = {};
+  let mcmExp = {};
+  allPrimes.forEach(p => {
+    let exps = factorMaps.map(m => m[p] || 0);
+    mcdExp[p] = Math.min(...exps);
+    mcmExp[p] = Math.max(...exps);
+  });
+
+  /* BigInt: el mcm puede superar la precisión de los números normales */
+  let mcd = 1n, mcm = 1n;
+  allPrimes.forEach(p => {
+    mcd *= BigInt(p) ** BigInt(mcdExp[p]);
+    mcm *= BigInt(p) ** BigInt(mcmExp[p]);
+  });
+
+  const potencias = exps => {
+    const map = {};
+    allPrimes.filter(p => exps[p] > 0).forEach(p => { map[p] = exps[p]; });
+    return factorizationString(map);
+  };
+
+  let mcdTexto;
+  if (mcd > 1n) {
+    mcdTexto = `Es prenen els factors primers comuns elevats a l'exponent <b>més petit</b>: ${potencias(mcdExp)} = ${mcd}`;
+  } else if (numbers.includes(1)) {
+    mcdTexto = 'L\'únic divisor d\'1 és el mateix 1. Com que 1 és un dels nombres, <b>MCD = 1</b>.';
+  } else if (numbers.length === 2) {
+    mcdTexto = 'Els dos nombres no tenen cap factor primer comú, per tant <b>MCD = 1</b>: són <b>primers entre si</b>.';
+  } else {
+    mcdTexto = 'No hi ha cap factor primer comú a <b>tots</b> els nombres (encara que alguns el puguin compartir), per tant <b>MCD = 1</b>.';
+  }
+
+  const mcmTexto = mcm > 1n
+    ? `Es prenen tots els factors primers (comuns i no comuns) elevats a l'exponent <b>més gran</b>: ${potencias(mcmExp)} = ${mcm}`
+    : 'Tots els nombres són 1, i el múltiple comú positiu més petit és 1: <b>mcm = 1</b>.';
+
+  document.getElementById('mcdBox').innerHTML = `
+    <div class="result-box">MCD(${numbers.join(', ')}) = <b>${mcd}</b></div>
+    <div class="steps">${mcdTexto}</div>`;
+
+  document.getElementById('mcmBox').innerHTML = `
+    <div class="result-box">mcm(${numbers.join(', ')}) = <b>${mcm}</b></div>
+    <div class="steps">${mcmTexto}</div>`;
+
+  document.getElementById('extraBox').innerHTML = extras(numbers, mcd, mcm);
+  document.getElementById('results').style.display = 'block';
+}
+
+document.getElementById('numbersInput').addEventListener('keyup', function(e){
+  if (e.key === 'Enter') calcular();
+});
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = (a, b) => a / gcd(a, b) * b;
+const MCD = ns => ns.reduce(gcd);
+const MCM = ns => ns.reduce(lcm);
+const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const elige = v => v[azar(0, v.length - 1)];
+const expo = n => factorsToExponentMap(factorize(n));
+const fact = n => n === 1 ? '1' : factorizationString(expo(n));
+const natural = s => /^\s*\d+\s*$/.test(s) ? Number(s) : null;
+function aviso(el, texto, bien) { el.className = 'fb ' + (bien ? 'good' : 'bad'); el.innerHTML = texto; }
+
+function pestana(id) {
+  ['calc','prac','prob','tips'].forEach(k => {
+    $('p-' + k).hidden = k !== id;
+    $('t-' + k).setAttribute('aria-selected', k === id);
+  });
+}
+
+/* ---------- Calculadora ---------- */
+function ejemplo(s) {
+  if (s === null) { const g = azar(2, 12); s = [g * azar(2, 15), g * azar(2, 15), g * azar(2, 15)].slice(0, azar(2, 3)).join(', '); }
+  $('numbersInput').value = s;
+  calcular();
+}
+/* Si se cambian los datos, se ocultan los resultados anteriores */
+$('numbersInput').addEventListener('input', () => {
+  ['results','errorBox','noticeBox'].forEach(id => $(id).style.display = 'none');
+});
+
+function extras(ns, mcd, mcm) {
+  let h = `<div class="box"><h3>Comprovació</h3>
+    <p>Cada nombre dividit per l'MCD dona un enter: ${ns.map(n => `${n} : ${mcd} = ${BigInt(n) / mcd}`).join('; ')}.</p>
+    <p>L'mcm dividit per cada nombre dona un enter: ${ns.map(n => `${mcm} : ${n} = ${mcm / BigInt(n)}`).join('; ')}.</p></div>`;
+  if (ns.length === 2) {
+    const [a, b] = ns, M = Math.max(a, b), m = Math.min(a, b);
+    if (M % m === 0) h += `<div class="box"><h3>Drecera</h3>Com que ${m} divideix ${M}, directament MCD = ${m} i mcm = ${M}.</div>`;
+    h += `<div class="box"><h3>Relació entre l'MCD i l'mcm</h3>${mcd} · ${mcm} = ${mcd * mcm} = ${a} · ${b}</div>`;
+    let x = M, y = m, pasos = [];
+    while (y) { pasos.push(`${x} = ${Math.floor(x / y)} · ${y} + ${x % y}`); [x, y] = [y, x % y]; }
+    h += `<div class="box"><h3>Un altre mètode: l'algorisme d'Euclides</h3>${pasos.join('<br>')}<br>L'últim divisor, ${x}, és l'MCD.</div>`;
+  } else {
+    const prod = ns.reduce((p, n) => p * BigInt(n), 1n);
+    h += `<div class="box"><h3>Pensa-hi</h3>MCD · mcm = ${mcd * mcm} i el producte dels nombres és ${prod}. ${mcd * mcm === prod ? 'Aquí coincideixen, però amb més de dos nombres no sempre passa.' : 'No coincideixen: la relació només és general per a dos nombres.'}</div>`;
+  }
+  return h;
+}
+
+/* ---------- Pistas (comunes a práctica y problemas) ---------- */
+function darPista(E, idCaja) {
+  if (E.vistas >= E.pistas.length) return;
+  E.usoPista = true;
+  $(idCaja).insertAdjacentHTML('beforeend', `<div><b>Pista ${E.vistas + 1}.</b> ${E.pistas[E.vistas]}</div>`);
+  E.vistas++;
+}
+const marcador = { prac: { sin: 0, con: 0 }, prob: { sin: 0, con: 0 } };
+function puntuar(E, k) {
+  if (E.cerrado) return;
+  E.cerrado = true;
+  marcador[k][E.usoPista ? 'con' : 'sin']++;
+  $(k + 'Score').textContent = `Resolts sense pistes: ${marcador[k].sin} · amb pistes: ${marcador[k].con}`;
+}
+
+/* ---------- Práctica guiada ---------- */
+let P = null;
+function numerosPractica(nivel) {
+  const max = nivel === 1 ? 100 : 500, k = nivel === 3 ? 3 : 2;
+  const coprimos = nivel === 2 && Math.random() < 0.15;
+  for (;;) {
+    const g = elige([2,3,4,6,8,9,10,12,15,18,20]);
+    /* primos entre sí: dos números compuestos sin factores comunes */
+    const ns = Array.from({length: k}, () => coprimos
+      ? elige([105,112,121,125,128,135,143,144,169,175,189,196,225,242,243,256])
+      : g * elige([1,2,3,4,5,6,7,8,9,10,12,14,15,18,20,21,25,27,28,35]));
+    if (new Set(ns).size < k || ns.some(n => n < 6 || n > max)) continue;
+    if (nivel === 2 && Math.max(...ns) <= 100) continue;
+    if (coprimos ? MCD(ns) !== 1 : MCD(ns) === 1) continue;
+    return ns;
+  }
+}
+
+function nuevaPractica(nivel, fijos) {
+  const ns = fijos || numerosPractica(nivel);
+  const primos = [...new Set(ns.flatMap(factorize))].sort((a, b) => a - b);
+  P = { ns, primos, q: ns.slice(), hechos: ns.map(() => []), vistas: 0, fase: 1, pistas: [], usoPista: false, cerrado: false };
+  pistasFase();
+  $('pracArea').innerHTML = `
+    <div class="box"><h3>Nombres: ${ns.join(', ')}</h3></div>
+    <div class="box"><h3>Pas 1. Descompon en factors primers</h3><div id="f1"></div></div>
+    <div id="f2"></div><div id="f3"></div>
+    <div class="row">
+      <button class="light small" onclick="darPista(P,'pracHints')">Demana una pista</button>
+      <button class="light small" onclick="solucionPractica()">Mostra la solució</button>
+      <button class="small" onclick="nuevaPractica(${nivel})">Un altre exercici</button>
+    </div>
+    <div class="hints" id="pracHints" aria-live="polite"></div>
+    <div id="pracSol"></div>`;
+  $('f1').innerHTML = ns.map((n, i) => `<div style="margin-bottom:14px"><div id="arbol${i}"></div></div>`).join('');
+  ns.forEach((_, i) => pintaArbol(i));
+}
+
+function pistasFase() {
+  const i = P.q.findIndex(q => q > 1);
+  if (P.fase === 1) {
+    const q = P.q[i], p = factorize(q)[0];
+    P.pistas = ['Prova amb els nombres primers per ordre: 2, 3, 5, 7, 11… i repeteix el mateix mentre es pugui.',
+      'Criteris: 2 si acaba en xifra parella; 3 si la suma de les xifres és múltiple de 3; 5 si acaba en 0 o 5.',
+      `El pas següent amb ${q} és dividir per ${p}.`];
+  } else if (P.fase === 2) {
+    P.pistas = ['Fixa\'t en cada columna per separat: quantes vegades apareix aquest factor primer en cada nombre?',
+      'MCD: l\'exponent més petit (0 si falta en algun nombre). mcm: l\'exponent més gran.',
+      `A la columna del factor ${P.primos[0]}, els exponents són ${P.ns.map(n => expo(n)[P.primos[0]] || 0).join(', ')}.`];
+  } else {
+    P.pistas = ['Un divisor no pot ser més gran que cap dels nombres; un múltiple no pot ser més petit.',
+      'Multiplica les potències amb els exponents que has triat. Una potència d\'exponent 0 val 1.',
+      `MCD = ${potenciasTexto(Math.min)} i mcm = ${potenciasTexto(Math.max)}. Falta calcular-ho.`];
+  }
+  P.vistas = 0;
+}
+function potenciasTexto(f) {
+  const m = {};
+  P.primos.forEach(p => { const e = f(...P.ns.map(n => expo(n)[p] || 0)); if (e) m[p] = e; });
+  return Object.keys(m).length ? factorizationString(m) : '1';
+}
+
+function pintaArbol(i) {
+  const n = P.ns[i], q = P.q[i];
+  let c = n;
+  const filas = P.hechos[i].map(p => { const f = `<tr><td class="q">${c}</td><td class="d">${p}</td></tr>`; c /= p; return f; }).join('');
+  const fin = q > 1
+    ? `<div class="row primes"><span>Per quin nombre primer divideixes <b>${q}</b>?</span>
+        ${[2,3,5,7].map(p => `<button class="light" onclick="divide(${i},${p})">${p}</button>`).join('')}
+        <input class="num" id="otro${i}" inputmode="numeric" aria-label="Un altre primer per a ${q}" placeholder="Altre" style="width:80px" onkeyup="if(event.key==='Enter')divide(${i},Number(this.value))">
+        <button class="light" onclick="divide(${i},Number($('otro${i}').value))">Divideix</button></div>`
+    : `<p><b>${n}</b> = ${fact(n)}</p>`;
+  $('arbol' + i).innerHTML = `<table class="tree">${filas}<tr><td class="q">${q}</td><td class="d"></td></tr></table>${fin}<div class="fb" id="fbA${i}" aria-live="polite"></div>`;
+}
+
+function divide(i, p) {
+  const q = P.q[i], fb = $('fbA' + i);
+  if (!Number.isInteger(p) || p < 2) return aviso(fb, 'Escriu un nombre primer (2, 3, 5, 7, 11, 13…).');
+  if (factorize(p).length > 1) return aviso(fb, `${p} no és primer: ${p} = ${fact(p)}. Divideix per un dels seus factors.`);
+  if (q % p) return aviso(fb, `${q} no és divisible per ${p}: ${q} = ${p} · ${Math.floor(q / p)} + ${q % p}.`);
+  P.q[i] = q / p; P.hechos[i].push(p);
+  pintaArbol(i);
+  $('pracHints').innerHTML = '';
+  if (P.q.every(x => x === 1)) { P.fase = 2; pintaExponentes(); }
+  pistasFase();
+}
+
+function pintaExponentes() {
+  const celdas = tipo => P.primos.map(p => `<td><input class="exp" inputmode="numeric" id="${tipo}${p}" aria-label="Exponent del factor ${p} a l'${tipo === 'd' ? 'MCD' : 'mcm'}"></td>`).join('');
+  $('f2').innerHTML = `<div class="box"><h3>Pas 2. Tria els exponents</h3>
+    <div class="scroll"><table><tr><th>Nombre</th>${P.primos.map(p => `<th>${p}</th>`).join('')}</tr>
+    ${P.ns.map(n => `<tr><td><b>${n}</b></td>${P.primos.map(p => `<td>${expo(n)[p] || 0}</td>`).join('')}</tr>`).join('')}
+    <tr><th>MCD</th>${celdas('d')}</tr><tr><th>mcm</th>${celdas('m')}</tr></table></div>
+    <div class="row"><button class="small" onclick="compruebaExp()">Comprova els exponents</button></div>
+    <div class="fb" id="fbE" aria-live="polite"></div></div>`;
+}
+
+function compruebaExp() {
+  let mensajes = new Set(), fallos = 0;
+  P.primos.forEach(p => {
+    const col = P.ns.map(n => expo(n)[p] || 0), min = Math.min(...col), max = Math.max(...col);
+    [['d', min, max], ['m', max, min]].forEach(([t, bien, otro]) => {
+      const inp = $(t + p), v = natural(inp.value), ok = v === bien;
+      inp.className = 'exp ' + (ok ? 'ok' : 'ko');
+      if (ok) return;
+      fallos++;
+      if (v === null) mensajes.add('Omple totes les caselles; si el factor no hi intervé, escriu 0.');
+      else if (v === otro) mensajes.add(t === 'd' ? 'A l\'MCD es pren l\'exponent <b>més petit</b>; si el factor primer falta en un nombre, és 0.' : 'A l\'mcm es pren l\'exponent <b>més gran</b>, encara que el factor només aparegui en un nombre.');
+      else mensajes.add('Algun exponent no és ni el més petit ni el més gran de la seva columna.');
+    });
+  });
+  if (fallos) return aviso($('fbE'), [...mensajes].join('<br>'));
+  aviso($('fbE'), 'Exponents correctes.', true);
+  if (P.fase === 3) return;
+  P.fase = 3; pistasFase(); $('pracHints').innerHTML = '';
+  $('f3').innerHTML = `<div class="box"><h3>Pas 3. Calcula</h3>
+    <div class="row"><label for="rD">MCD =</label><input class="num" id="rD" inputmode="numeric">
+    <label for="rM">mcm =</label><input class="num" id="rM" inputmode="numeric">
+    <button class="small" onclick="compruebaFinal()">Comprova</button></div>
+    <div class="fb" id="fbD" aria-live="polite"></div><div class="fb" id="fbM" aria-live="polite"></div></div>`;
+}
+
+function errorMCD(v, ns) {
+  const D = MCD(ns), M = MCM(ns);
+  if (v === null || v < 1) return 'Escriu un nombre natural.';
+  if (v === M) return 'Has posat l\'mcm: l\'MCD és un <b>divisor</b> dels nombres.';
+  if (v > Math.min(...ns)) return `Pot un divisor de ${Math.min(...ns)} ser més gran que ${Math.min(...ns)}?`;
+  const n = ns.find(x => x % v);
+  if (n) return `És ${v} un divisor de ${n}? Comprova-ho.`;
+  return `${v} els divideix tots, però hi ha un divisor comú més gran.`;
+}
+function errorMCM(v, ns) {
+  const D = MCD(ns);
+  if (v === null || v < 1) return 'Escriu un nombre natural.';
+  if (v === D) return 'Has posat l\'MCD: l\'mcm és un <b>múltiple</b> dels nombres.';
+  const n = ns.find(x => v % x);
+  if (n) return `És ${v} un múltiple de ${n}? Comprova-ho.`;
+  return `${v} és un múltiple comú, però no és el <b>més petit</b>.`;
+}
+
+function compruebaFinal() {
+  const d = natural($('rD').value), m = natural($('rM').value), okD = d === MCD(P.ns), okM = m === MCM(P.ns);
+  $('rD').className = 'num ' + (okD ? 'ok' : 'ko');
+  $('rM').className = 'num ' + (okM ? 'ok' : 'ko');
+  aviso($('fbD'), okD ? `MCD correcte.${d === 1 ? ' No hi ha factors primers comuns a tots.' : ''}` : errorMCD(d, P.ns), okD);
+  aviso($('fbM'), okM ? 'mcm correcte.' : errorMCM(m, P.ns), okM);
+  if (okD && okM) puntuar(P, 'prac');
+}
+
+function solucionPractica() {
+  P.cerrado = true;
+  $('pracSol').innerHTML = `<div class="box"><h3>Solució</h3>${P.ns.map(n => `${n} = ${fact(n)}`).join('<br>')}
+    <p>MCD = ${potenciasTexto(Math.min)} = <b>${MCD(P.ns)}</b><br>mcm = ${potenciasTexto(Math.max)} = <b>${MCM(P.ns)}</b></p></div>`;
+}
+
+/* ---------- Problemas en contexto ---------- */
+function par(factores, comunes) {
+  for (;;) {
+    const g = elige(comunes), a = elige(factores), b = elige(factores);
+    if (a !== b && gcd(a, b) === 1) return [g * a, g * b, g];
+  }
+}
+const lista = ns => ns.map(n => `${n} = ${fact(n)}`).join('; ');
+function problema(tipo, ns, texto, resp, unidad, fin) { return { tipo, ns, texto, resp, unidad, fin }; }
+
+const PROBLEMAS = [
+  ['Lots solidaris', () => { const [a, b, g] = par([3,4,5,7,8,9,10,11], [6,8,12,15]);
+    return problema('mcd', [a, b], `Amb ${a} llibretes i ${b} bolígrafs es vol preparar el nombre més gran possible de lots iguals sense que sobri res. Quants lots es poden fer?`, g, 'lots', `Cada lot té ${a / g} llibretes i ${b / g} bolígrafs.`); }],
+  ['Autobusos', () => { const [a, b] = elige([[12,18],[8,12],[10,15],[12,20],[15,20],[9,12],[18,24],[20,30]]);
+    return problema('mcm', [a, b], `Dues línies d'autobús surten alhora de l'estació. Una surt cada ${a} minuts i l'altra cada ${b}. Quants minuts passen fins que tornen a sortir alhora?`, lcm(a, b), 'minuts', ''); }],
+  ['Rajoles', () => { const [a, b, g] = par([4,5,7,8,9,11], [30,40,50,60]);
+    return problema('mcd', [a, b], `Un terra rectangular de ${a} cm per ${b} cm es vol cobrir amb rajoles quadrades iguals, tan grans com sigui possible i sense tallar-ne cap. Quant mesura el costat de cada rajola?`, g, 'cm', `Calen ${a / g} · ${b / g} = ${a / g * b / g} rajoles.`); }],
+  ['Cintes', () => { const g = elige([12,15,18,24]), ns = elige([[4,5,7],[3,5,8],[5,6,7],[4,7,9]]).map(k => k * g);
+    return problema('mcd', ns, `Tres cintes mesuren ${ns[0]} cm, ${ns[1]} cm i ${ns[2]} cm. Es tallen en trossos iguals, tan llargs com sigui possible i sense desaprofitar res. Quant mesura cada tros?`, g, 'cm', `En total surten ${ns.reduce((s, n) => s + n / g, 0)} trossos.`); }],
+  ['Llums', () => { const ns = elige([[6,8,10],[4,6,9],[10,12,15],[8,12,18],[9,12,15]]);
+    return problema('mcm', ns, `Tres llums fan pampallugues cada ${ns[0]}, ${ns[1]} i ${ns[2]} segons. Ara han fet pampallugues totes alhora. Quants segons trigaran a tornar a coincidir?`, MCM(ns), 'segons', ''); }],
+  ['Frankfurts', () => { const [a, b] = elige([[6,8],[6,10],[8,10],[10,12],[6,14]]);
+    return problema('mcm', [a, b], `Les salsitxes es venen en paquets de ${a} i els panets en bosses de ${b}. Quin és el nombre més petit de frankfurts que es poden preparar sense que sobri cap salsitxa ni cap panet?`, lcm(a, b), 'frankfurts', `Cal comprar ${lcm(a, b) / a} paquets de salsitxes i ${lcm(a, b) / b} bosses de panets.`); }],
+  ['Engranatges', () => { const [a, b] = elige([[24,36],[18,30],[20,32],[16,40],[28,42],[30,45]]), m = lcm(a, b);
+    return problema('mcm', [a, b], `Una roda de ${a} dents engrana amb una altra de ${b}. Es marquen les dues dents que estan en contacte. Quantes voltes ha de fer la primera roda perquè les marques tornin a coincidir?`, m / a, 'voltes', `Han de passar mcm = ${m} dents: les voltes de la primera són ${m} : ${a} = ${m / a} i les de la segona, ${m / b}.`); }],
+  ['Cubs en una capsa', () => { const g = elige([4,5,6,8]), k = elige([[2,3,5],[3,4,5],[3,5,7],[4,5,7]]), ns = k.map(x => x * g);
+    return problema('mcd', ns, `Una capsa de ${ns[0]} × ${ns[1]} × ${ns[2]} cm es vol omplir completament amb cubs iguals, tan grans com sigui possible. Quants cubs hi caben?`, k[0] * k[1] * k[2], 'cubs', `L'aresta del cub és MCD = ${g} cm i hi caben ${k.join(' · ')} cubs.`); }],
+  ['Alumnat (repte)', () => { const ns = elige([[4,5,6],[3,4,5],[6,8,9],[4,6,10]]), m = MCM(ns), r = azar(1, 2), k = azar(2, 4), lo = m * (k - 1) + r + 1, hi = m * k + r + 1;
+    return problema('mcm', ns, `Van d'excursió entre ${lo} i ${hi} alumnes. Si s'agrupen de ${ns[0]} en ${ns[0]}, de ${ns[1]} en ${ns[1]} o de ${ns[2]} en ${ns[2]}, sempre en sobren ${r}. Quants alumnes són?`, m * k + r, 'alumnes', `Si restes els ${r} que sobren, queda un múltiple comú: ${m} · ${k} = ${m * k}. Si hi sumes ${r}, obtens ${m * k + r}.`); }]
+];
+
+let Q = null;
+function nuevoProblema(i) {
+  const [titulo, gen] = PROBLEMAS[i], pr = gen(), esD = pr.tipo === 'mcd';
+  const calc = esD ? MCD(pr.ns) : MCM(pr.ns);
+  Q = Object.assign(pr, { i, calc, vistas: 0, usoPista: false, cerrado: false, elegido: false });
+  Q.pistas = ['El que busques divideix les dades (parts més petites) o n\'és un múltiple (una cosa que es repeteix o s\'acumula)?',
+    esD ? 'És un problema d\'MCD: factors comuns amb l\'exponent més petit.' : 'És un problema d\'mcm: tots els factors amb l\'exponent més gran.',
+    `Comença descomponent: ${lista(pr.ns)}.`];
+  $('probArea').innerHTML = `<div class="box"><h3>${titulo}</h3><p>${pr.texto}</p>
+    <div class="row"><b>1. Què cal calcular?</b>
+      <button class="light small" onclick="eligeTipo('mcd')">MCD</button>
+      <button class="light small" onclick="eligeTipo('mcm')">mcm</button></div>
+    <div class="fb" id="fbT" aria-live="polite"></div>
+    <div id="resp" hidden><div class="row"><label for="rP"><b>2. Resposta</b></label><input class="num" id="rP" inputmode="numeric" onkeyup="if(event.key==='Enter')compruebaProblema()"><span>${pr.unidad}</span>
+      <button class="small" onclick="compruebaProblema()">Comprova</button></div>
+    <div class="fb" id="fbP" aria-live="polite"></div></div>
+    <div class="row">
+      <button class="light small" onclick="darPista(Q,'probHints')">Demana una pista</button>
+      <button class="light small" onclick="solucionProblema()">Mostra la solució</button>
+      <button class="small" onclick="nuevoProblema(${i})">Altres dades</button></div>
+    <div class="hints" id="probHints" aria-live="polite"></div><div id="probSol"></div></div>`;
+}
+function eligeTipo(t) {
+  if (t !== Q.tipo) return aviso($('fbT'), t === 'mcd'
+    ? 'L\'MCD donaria un nombre més petit o igual que les dades. La situació demana repartir, o esperar que alguna cosa coincideixi o s\'acumuli?'
+    : 'L\'mcm donaria un nombre més gran o igual que les dades. La situació demana acumular, o partir les dades en trossos iguals?');
+  Q.elegido = true;
+  aviso($('fbT'), `Molt bé: cal calcular l'${t === 'mcd' ? 'MCD' : 'mcm'}.`, true);
+  $('resp').hidden = false;
+}
+function compruebaProblema() {
+  const v = natural($('rP').value), ok = v === Q.resp;
+  $('rP').className = 'num ' + (ok ? 'ok' : 'ko');
+  if (ok) { puntuar(Q, 'prob'); return aviso($('fbP'), `Correcte: ${Q.resp} ${Q.unidad}. ${Q.fin}`, true); }
+  let msg;
+  if (v === null) msg = 'Escriu un nombre natural.';
+  else if (v === Q.calc) msg = `${Q.calc} és l'${Q.tipo === 'mcd' ? 'MCD' : 'mcm'}, però torna a llegir la pregunta: falta un pas.`;
+  else if (Q.resp !== Q.calc) msg = 'Calcula primer l\'' + (Q.tipo === 'mcd' ? 'MCD' : 'mcm') + ' i pensa després què et pregunten exactament.';
+  else msg = Q.tipo === 'mcd' ? errorMCD(v, Q.ns) : errorMCM(v, Q.ns);
+  aviso($('fbP'), msg);
+}
+function solucionProblema() {
+  Q.cerrado = true;
+  $('probSol').innerHTML = `<div class="box"><h3>Solució</h3>${lista(Q.ns)}<p>${Q.tipo === 'mcd' ? 'MCD' : 'mcm'}(${Q.ns.join(', ')}) = ${Q.calc}</p><p>${Q.fin}</p><p><b>Resposta: ${Q.resp} ${Q.unidad}.</b></p></div>`;
+}
+$('probMenu').innerHTML = PROBLEMAS.map((p, i) => `<button class="light small" onclick="nuevoProblema(${i})">${i + 1}. ${p[0]}</button>`).join('');
+nuevaPractica(1);
+</script>
+<script>
+/* selector de idioma: cada lengua tiene su contenido en la misma página */
+(function(){
+  const DEFAULT_LANG='ca', KEY='factorizacion_lang_'+DEFAULT_LANG, LANGS=['es','ca'];
+  let lang=location.hash.slice(1);
+  if(!LANGS.includes(lang)){ try{ lang=localStorage.getItem(KEY); }catch(e){} }
+  if(!LANGS.includes(lang)) lang=DEFAULT_LANG;
+  document.documentElement.lang=lang;
+  document.body.appendChild(document.getElementById('app-'+lang).content.cloneNode(true));
+  const s=document.createElement('script'); s.textContent=document.getElementById('js-'+lang).textContent; document.body.appendChild(s);
+  document.title=document.querySelector('h1').textContent;
+  const sel=document.getElementById('lang-select'); sel.value=lang;
+  sel.addEventListener('change',()=>{ try{ localStorage.setItem(KEY, sel.value); }catch(e){} try{ history.replaceState(null,'','#'+sel.value); }catch(e){ location.hash=sel.value; } location.reload(); });
+})();
+</script>
+</body>
+</html>
