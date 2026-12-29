@@ -162,6 +162,18 @@ format:
     include-after-body:
       - text: |
           <style>
+            /* Selector de idioma: toda la fila es clicable */
+            .dropdown-menu li.dropdown-header:has(> a[onclick^="switchLanguage"]) {
+              padding: 0;
+            }
+            .dropdown-menu a[onclick^="switchLanguage"] {
+              display: block;
+              padding: 0.4rem 1rem;
+            }
+            .dropdown-menu a[onclick^="switchLanguage"]:hover,
+            .dropdown-menu a[onclick^="switchLanguage"]:focus-visible {
+              background-color: rgba(128, 128, 128, 0.18);
+            }
             /* Sidebar & margin toggle */
             body.hide-sidebars #quarto-sidebar,
             body.hide-sidebars #quarto-margin-sidebar {
