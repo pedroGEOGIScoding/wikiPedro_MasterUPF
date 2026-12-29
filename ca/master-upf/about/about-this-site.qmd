@@ -31,8 +31,8 @@ Si estàs creant el teu primer lloc web amb Quarto o necessites un lloc **en un 
 Si ja tens experiència amb Quarto i necessites crear un lloc web **multilingüe** amb navegació entre idiomes, ves directament a la [segona part](#manual-construcció-i-publicació-dun-lloc-web-quarto-multilingüe) que cobreix:
 
 - ✅ Estructura de projectes multilingües
-- ✅ Sistema de navegació entre idiomes amb JavaScript
-- ✅ Solució al problema localhost vs GitHub Pages
+- ✅ Selector d'idioma generat en publicar
+- ✅ Com afegir una traducció
 - ✅ Flux de treball per a múltiples idiomes
 
 ---
@@ -499,371 +499,107 @@ Feliç publicació! 🚀
 
 ## Manual: Construcció i Publicació d'un Lloc Web Quarto Multilingüe
 
-Aquest manual documenta el procés complet per crear, desenvolupar i publicar un lloc web Quarto multilingüe que funciona perfectament tant en desenvolupament local com en producció a GitHub Pages.
+Aquest manual explica com està muntat aquest lloc en tres idiomes: l'estructura de carpetes, el selector d'idioma i la publicació.
 
 ### Estructura del Projecte Multilingüe
 
-El lloc web està organitzat en tres idiomes amb la següent estructura de carpetes:
-
 ```
 wikiPedro_MasterUPF/
-├── es/                 # Espanyol (carpeta arrel per defecte)
-│   ├── _format.yml
-│   ├── _quarto.yml
-│   └── [fitxers .qmd]
-├── ca/                 # Català
-│   ├── _format.yml
-│   ├── _quarto.yml
-│   └── [fitxers .qmd]
-├── en/                 # Anglès
-│   ├── _format.yml
-│   ├── _quarto.yml
-│   └── [fitxers .qmd]
-├── images/             # Recursos compartits
-├── styles.css          # Estils globals
-└── _quarto.yml         # Configuració global
+├── es/          # Castellà
+│   ├── _quarto.yml, _website.yml, _format.yml
+│   ├── files/   # Documents compartits
+│   └── *.qmd
+├── ca/          # Català
+│   ├── _quarto.yml, _website.yml, _format.yml
+│   ├── files -> ../es/files
+│   └── *.qmd
+├── en/          # Anglès
+│   ├── _quarto.yml, _website.yml, _format.yml
+│   ├── files -> ../es/files
+│   └── *.qmd
+├── scripts/
+│   ├── una_copia_documentos.py
+│   └── selector_idiomas.py
+└── .github/workflows/deploy-quarto.yml
 ```
 
-**Principis clau:**
-- Cada idioma té la seva pròpia carpeta amb configuració independent
-- L'espanyol (`es/`) es renderitza a l'arrel del lloc (`/`)
-- Els recursos compartits (imatges, estils) es mantenen en carpetes comunes
-- Cada carpeta d'idioma té el seu propi `_quarto.yml` i `_format.yml`
+Cada carpeta d'idioma és un projecte Quarto independent i genera la seva part del lloc:
+
+| Carpeta | Es genera a | Adreça |
+|---|---|---|
+| `ca/` | `docs/` | `https://pedroprofe.cat/` |
+| `es/` | `docs/es/` | `https://pedroprofe.cat/es/` |
+| `en/` | `docs/en/` | `https://pedroprofe.cat/en/` |
+
+La regla principal: **una pàgina i la seva traducció tenen la mateixa ruta i el mateix nom de fitxer** a les tres carpetes.
+
+### Selector d'Idioma
+
+#### Com funciona
+
+Quarto genera cada idioma per separat, de manera que cap versió no sap quines pàgines tenen les altres. Per això el selector s'escriu al final, amb el programa `scripts/selector_idiomas.py`, que recorre totes les pàgines i:
+
+1. Enllaça les versions que existeixen.
+2. Marca com a «no disponible» les que no existeixen, per evitar errors 404.
+3. Assenyala l'idioma actiu.
+4. Afegeix les etiquetes `hreflang`, que indiquen als cercadors les versions de cada pàgina (la catalana és la predeterminada).
+
+Els enllaços són normals i relatius: es poden obrir en una altra pestanya i no depenen de JavaScript propi. La pàgina d'error 404 enllaça amb les portades de cada idioma.
+
+#### El menú a `_website.yml`
+
+A cada idioma, el menú té tres opcions identificades amb `data-lang` (exemple resumit, sense estils):
+
+```yaml
+- icon: translate
+  menu:
+    - text: "<a href='/' data-lang='ca'><img src='/images/home/catalan-flag.svg'> Català</a>"
+    - text: "<a href='/es/' data-lang='es'><img src='/images/home/spain-flag.svg'> Español</a>"
+    - text: "<a href='/en/' data-lang='en'><img src='/images/home/uk-flag.svg'> English</a>"
+```
+
+El programa substitueix aquestes opcions i hi afegeix els seus propis estils. Els canvis de disseny del menú es fan a `scripts/selector_idiomas.py`, en un sol lloc.
+
+#### Afegir una traducció
+
+1. Crea el fitxer a l'altra carpeta d'idioma, amb la mateixa ruta i el mateix nom.
+2. Afegeix-lo al menú lateral al `_website.yml` d'aquest idioma.
+3. Publica. El selector detecta la versió nova sense cap altre canvi.
 
 ### Desenvolupament Local
 
-#### Previsualització d'un Idioma Específic
-
-Per previsualitzar un idioma en desenvolupament local:
+Per treballar en el contingut d'un idioma:
 
 ```bash
-# Espanyol (des de l'arrel)
-quarto preview es
-
-# Català
 quarto preview ca
-
-# Anglès
-quarto preview en
 ```
 
-El servidor local s'executarà a `http://localhost:3000/` (o port similar).
-
-#### Renderitzat de Tot el Lloc
-
-Abans de publicar, renderitza totes les versions d'idioma:
+A la previsualització, el menú d'idiomes només porta a les portades. Per provar el selector cal generar el lloc complet i executar els dos programes:
 
 ```bash
 quarto render es && quarto render ca && quarto render en
+python3 scripts/una_copia_documentos.py docs
+python3 scripts/selector_idiomas.py docs
+python3 -m http.server -d docs      # http://localhost:8000
 ```
 
-Això genera els fitxers HTML a les carpetes corresponents:
-- `_site/` (espanyol)
-- `_site/ca/` (català)
-- `_site/en/` (anglès)
+### Publicació
 
-### Sistema de Navegació entre Idiomes
+Quan es pugen canvis a la branca `master`, GitHub Actions publica el lloc en aquest ordre:
 
-#### Funcionament del Sistema
+1. Genera la versió castellana, la catalana i l'anglesa.
+2. Deixa una sola còpia dels documents (`una_copia_documentos.py`).
+3. Escriu el selector d'idioma (`selector_idiomas.py`).
+4. Publica la carpeta `docs/` a GitHub Pages.
 
-El lloc implementa un selector d'idiomes mitjançant JavaScript que permet canviar entre les tres versions sense perdre la pàgina actual. La funció `switchLanguage()` realitza els següents passos:
+La carpeta `docs/` no es desa al repositori: la genera el mateix procés.
 
-1. **Detecta la ruta actual**: Obté l'URL on es troba l'usuari
-2. **Auto-detecta l'entorn**: Verifica si el lloc està a GitHub Pages o localhost
-3. **Estableix la ruta base**: Usa `/wikiPedro_MasterUPF/` per GitHub Pages o `/` per localhost
-4. **Neteja la ruta**: Elimina la ruta base i el prefix d'idioma existent (`ca/` o `en/`)
-5. **Construeix la nova ruta**: Genera l'URL amb el prefix de l'idioma destí
-6. **Navega**: Redirigeix el navegador a la nova versió d'idioma
+### Solució de Problemes
 
-#### Exemple de Flux de Navegació
-
-Quan canvies de l'anglès a l'espanyol:
-- Ruta actual: `/wikiPedro_MasterUPF/en/index.html` (a GitHub Pages)
-- Eliminar ruta base: `en/index.html`
-- Eliminar prefix d'idioma: `index.html`
-- Construir ruta espanyola: `/wikiPedro_MasterUPF/index.html` (l'espanyol està a l'arrel)
-- Navegar a la nova URL
-
-#### El Problema GitHub Pages vs Localhost
-
-**Problema**: La navegació entre idiomes funcionava perfectament a GitHub Pages però fallava en provar localment amb `quarto preview`.
-
-**Causa Arrel**: Desajust en l'estructura d'URL entre entorns:
-
-- **Estructura URL a GitHub Pages**:
-  ```
-  https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF/
-  ```
-  El lloc està allotjat en un subdirectori `/wikiPedro_MasterUPF/`
-
-- **Estructura URL a Localhost**:
-  ```
-  http://localhost:3000/
-  ```
-  El lloc es serveix des del directori arrel `/`
-
-La implementació original tenia una ruta base codificada:
-```javascript
-const basePath = '/wikiPedro_MasterUPF/';
-```
-
-Això funcionava a GitHub Pages on la ruta inclou `/wikiPedro_MasterUPF/`, però a localhost, la funció intentava trobar pàgines en rutes com `/wikiPedro_MasterUPF/en/index.html` que no existeixen localment (en realitat estan a `/en/index.html`).
-
-#### La Solució: Auto-Detecció d'Entorn
-
-La solució implementada detecta automàticament si el lloc s'està executant a GitHub Pages o localhost i usa la ruta base apropiada:
-
-```javascript
-// Auto-detectar entorn: GitHub Pages o localhost
-const isGitHubPages = window.location.hostname.includes('github.io');
-const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-```
-
-**Com funciona**:
-- Verifica si el hostname conté `github.io`
-- Si és així → GitHub Pages → usa `/wikiPedro_MasterUPF/` com a ruta base
-- Si no → localhost o altre → usa `/` com a ruta base
-
-**Beneficis**:
-- ✅ Funciona perfectament a GitHub Pages (producció)
-- ✅ Funciona correctament a localhost (desenvolupament)
-- ✅ No necessita modificar codi en canviar entre entorns
-- ✅ Els logs de consola ajuden a depurar problemes
-
-#### Logs de Depuració a la Consola
-
-La funció inclou logs de consola per ajudar a solucionar problemes. Obre les Eines de Desenvolupador del navegador (F12) → pestanya Console per veure:
-
-```
-Current path: /wikiPedro_MasterUPF/en/index.html
-Target language: es
-Environment: GitHub Pages
-Base path: /wikiPedro_MasterUPF/
-Clean path after removing base: en/index.html
-Clean path after removing language prefix: index.html
-New path: /wikiPedro_MasterUPF/index.html
-```
-
-Aquests logs ajuden a verificar que la funció està:
-1. Detectant l'entorn correcte
-2. Usant la ruta base correcta
-3. Netejant les rutes apropiadamente
-4. Construint URLs de destí vàlides
-
-#### Fitxers Modificats
-
-La funció `switchLanguage()` es troba a:
-- `/home/pedro/Documents/wikiPedro_MasterUPF/en/_format.yml` (línies 5-43)
-- `/home/pedro/Documents/wikiPedro_MasterUPF/es/_format.yml` (línies 5-43)
-- `/home/pedro/Documents/wikiPedro_MasterUPF/ca/_format.yml` (línies 5-43)
-
-Després de modificar aquests fitxers, sempre renderitza totes les versions d'idioma:
-```bash
-quarto render es && quarto render ca && quarto render en
-```
-
-### Publicació a GitHub Pages
-
-#### Configuració Inicial del Repositori
-
-1. **Crear repositori a GitHub**:
-   - Nom: `wikiPedro_MasterUPF`
-   - Visibilitat: Públic (necessari per GitHub Pages gratuït)
-
-2. **Configurar GitHub Pages**:
-   - Vés a Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: `main` (o `master`)
-   - Carpeta: `/ (root)`
-
-#### Configuració de Quarto per GitHub Pages
-
-Al fitxer `_quarto.yml` principal (arrel del projecte):
-
-```yaml
-project:
-  type: website
-  output-dir: _site
-  
-website:
-  site-url: "https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF"
-  
-format:
-  html:
-    theme: [cosmo, custom.scss]
-```
-
-#### Procés de Publicació
-
-**Opció 1: Publicació Manual**
-
-```bash
-# 1. Renderitzar totes les versions
-quarto render es && quarto render ca && quarto render en
-
-# 2. Afegir canvis al git
-git add .
-git commit -m "Update site content"
-
-# 3. Publicar a GitHub
-git push origin main
-```
-
-**Opció 2: Publicació amb Comandament Quarto**
-
-```bash
-quarto publish gh-pages
-```
-
-Aquest comandament:
-- Renderitza automàticament el lloc
-- Crea/actualitza la branca `gh-pages`
-- Puja els canvis a GitHub
-
-#### Verificació Post-Publicació
-
-Després de publicar, verifica:
-
-1. **URL principal**: `https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF/`
-2. **Navegació entre idiomes**: Prova els botons de canvi d'idioma
-3. **Consola del navegador**: Verifica que no hi hagi errors JavaScript
-4. **Rutes de recursos**: Assegura't que imatges i estils carreguen correctament
-
-### Solució de Problemes Específics de Llocs Multilingües
-
-::: {.callout-note}
-Per a problemes generals de Quarto i GitHub Pages, consulta la secció de solució de problemes de la Part 1.
-:::
-
-#### Els Enllaços entre Idiomes No Funcionen en Local
-
-**Símptoma**: Els botons de canvi d'idioma donen error 404 a `quarto preview`.
-
-**Solució**: Assegura't que la funció `switchLanguage()` inclou l'auto-detecció d'entorn:
-
-```javascript
-const isGitHubPages = window.location.hostname.includes('github.io');
-const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-```
-
-#### Els Enllaços entre Idiomes No Funcionen a GitHub Pages
-
-**Símptoma**: Els botons de canvi d'idioma donen error 404 a GitHub Pages.
-
-**Possibles causes i solucions**:
-
-1. **Verifica la ruta base**: Ha de coincidir amb el nom del repositori
-   ```javascript
-   const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-   ```
-
-2. **Assegura't que tots els idiomes estan renderitzats**:
-   ```bash
-   quarto render es && quarto render ca && quarto render en
-   ```
-
-3. **Verifica l'estructura de carpetes a `_site/`**:
-   ```
-   _site/
-   ├── index.html (espanyol)
-   ├── ca/
-   │   └── index.html
-   └── en/
-       └── index.html
-   ```
-
-#### Recursos (Imatges, CSS) No Carreguen
-
-**Símptoma**: Les imatges o estils no es mostren correctament.
-
-**Solucions**:
-
-1. **Usa rutes relatives des del fitxer actual**:
-   ```markdown
-   ![](../images/about/pedro.jpg)
-   ```
-   Les rutes absolutes com `/images/about/pedro.jpg` no funcionen a GitHub Pages en subdirectoris
-
-2. **Verifica que les carpetes de recursos estan fora de les carpetes d'idioma**:
-   ```
-   wikiPedro_MasterUPF/
-   ├── images/        # ✅ Correcte
-   ├── styles.css     # ✅ Correcte
-   └── es/
-       └── images/    # ❌ Incorrecte
-   ```
-
-#### Canvis No Apareixen a GitHub Pages
-
-**Solucions**:
-
-1. **Neteja la memòria cau del navegador**: Ctrl+F5 (Windows) o Cmd+Shift+R (Mac)
-
-2. **Verifica l'estat de desplegament**: 
-   - Vés a Actions a GitHub
-   - Verifica que el workflow de GitHub Pages va completar amb èxit
-
-3. **Espera uns minuts**: GitHub Pages pot trigar 1-5 minuts a actualitzar
-
-#### Depuració amb Consola del Navegador
-
-Per qualsevol problema de navegació:
-
-1. Obre DevTools (F12)
-2. Vés a la pestanya Console
-3. Busca els logs de `switchLanguage()`
-4. Verifica:
-   - Environment detectat correctament
-   - Base path és correcte
-   - Les rutes es construeixen correctament
-
-### Flux de Treball Recomanat
-
-```bash
-# 1. Desenvolupament local
-quarto preview es  # Treballar en contingut espanyol
-
-# 2. Provar navegació entre idiomes
-# Obrir navegador a localhost:3000
-# Provar botons de canvi d'idioma
-
-# 3. Renderitzar abans de publicar
-quarto render es && quarto render ca && quarto render en
-
-# 4. Verificar localment els fitxers renderitzats
-# Obrir _site/index.html al navegador
-
-# 5. Publicar a GitHub
-git add .
-git commit -m "Update content: [descripció]"
-git push origin main
-
-# 6. Verificar en producció
-# Visitar https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF/
-# Provar navegació entre idiomes
-```
-
-### Millors Pràctiques
-
-1. **Sempre renderitza tots els idiomes abans de publicar**
-   - Manté coherència entre versions
-   - Evita enllaços trencats
-
-2. **Prova localment abans de publicar**
-   - Verifica que la navegació funciona a localhost
-   - Revisa la consola del navegador buscant errors
-
-3. **Manté sincronitzada l'estructura de fitxers**
-   - Cada pàgina a `es/` ha de tenir equivalents a `ca/` i `en/`
-   - Usa el mateix `filename` al frontmatter
-
-4. **Usa la consola del navegador per depuració**
-   - Els logs de `switchLanguage()` són el teu millor amic
-   - Faciliten identificar problemes de rutes
-
-5. **Documenta canvis a l'estructura**
-   - Actualitza aquest manual si modifiques el sistema de navegació
-   - Manté notes sobre configuracions especials
+- **Un idioma surt com a «no disponible» i la traducció existeix:** comprova que la ruta i el nom del fitxer coincideixen i que la pàgina s'ha generat.
+- **El menú només porta a les portades:** falta executar `selector_idiomas.py` després de generar el lloc.
+- **La publicació falla amb «el menú de idiomas no tiene las tres opciones con data-lang»:** revisa el menú del `_website.yml` d'aquest idioma.
+- **Encara apareix el menú anterior:** torna a carregar la pàgina amb Ctrl+F5 (Cmd+Shift+R en Mac).
 
 ### Recursos Addicionals
 

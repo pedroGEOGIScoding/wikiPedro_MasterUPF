@@ -31,8 +31,8 @@ If you're creating your first Quarto website or need a site **in a single langua
 If you already have experience with Quarto and need to create a **multilingual website** with language navigation, go directly to the [second part](#manual-building-and-publishing-a-multilingual-quarto-website) which covers:
 
 - ✅ Multilingual project structure
-- ✅ Language navigation system with JavaScript
-- ✅ Solution to localhost vs GitHub Pages problem
+- ✅ Language selector generated at publishing time
+- ✅ How to add a translation
 - ✅ Workflow for multiple languages
 
 ---
@@ -499,374 +499,110 @@ Happy publishing! 🚀
 
 ## Manual: Building and Publishing a Multilingual Quarto Website
 
-This manual documents the complete process for creating, developing, and publishing a multilingual Quarto website that works perfectly in both local development and production on GitHub Pages.
+This manual explains how this three-language site is put together: the folder structure, the language selector and the publishing process.
 
 ### Multilingual Project Structure
 
-The website is organized in three languages with the following folder structure:
-
 ```
 wikiPedro_MasterUPF/
-├── es/                 # Spanish (default root folder)
-│   ├── _format.yml
-│   ├── _quarto.yml
-│   └── [.qmd files]
-├── ca/                 # Catalan
-│   ├── _format.yml
-│   ├── _quarto.yml
-│   └── [.qmd files]
-├── en/                 # English
-│   ├── _format.yml
-│   ├── _quarto.yml
-│   └── [.qmd files]
-├── images/             # Shared resources
-├── styles.css          # Global styles
-└── _quarto.yml         # Global configuration
+├── es/          # Spanish
+│   ├── _quarto.yml, _website.yml, _format.yml
+│   ├── files/   # Shared documents
+│   └── *.qmd
+├── ca/          # Catalan
+│   ├── _quarto.yml, _website.yml, _format.yml
+│   ├── files -> ../es/files
+│   └── *.qmd
+├── en/          # English
+│   ├── _quarto.yml, _website.yml, _format.yml
+│   ├── files -> ../es/files
+│   └── *.qmd
+├── scripts/
+│   ├── una_copia_documentos.py
+│   └── selector_idiomas.py
+└── .github/workflows/deploy-quarto.yml
 ```
 
-**Key principles:**
-- Each language has its own folder with independent configuration
-- Spanish (`es/`) renders to the site root (`/`)
-- Shared resources (images, styles) are kept in common folders
-- Each language folder has its own `_quarto.yml` and `_format.yml`
+Each language folder is an independent Quarto project and generates its own part of the site:
+
+| Folder | Rendered to | Address |
+|---|---|---|
+| `ca/` | `docs/` | `https://pedroprofe.cat/` |
+| `es/` | `docs/es/` | `https://pedroprofe.cat/es/` |
+| `en/` | `docs/en/` | `https://pedroprofe.cat/en/` |
+
+The main rule: **a page and its translation have the same path and file name** in the three folders.
+
+### Language Selector
+
+#### How it works
+
+Quarto renders each language separately, so no version knows which pages the others have. That is why the selector is written at the end, by `scripts/selector_idiomas.py`, which goes through every page and:
+
+1. Links the versions that exist.
+2. Marks the missing ones as "not available", to avoid 404 errors.
+3. Highlights the current language.
+4. Adds `hreflang` tags, which tell search engines about the versions of each page (Catalan is the default).
+
+The links are ordinary relative links: they can be opened in a new tab and need no custom JavaScript. The 404 error page links to the home page of each language.
+
+#### The menu in `_website.yml`
+
+In each language, the menu has three options identified with `data-lang` (shortened example, without styles):
+
+```yaml
+- icon: translate
+  menu:
+    - text: "<a href='/' data-lang='ca'><img src='/images/home/catalan-flag.svg'> Català</a>"
+    - text: "<a href='/es/' data-lang='es'><img src='/images/home/spain-flag.svg'> Español</a>"
+    - text: "<a href='/en/' data-lang='en'><img src='/images/home/uk-flag.svg'> English</a>"
+```
+
+The script replaces these options and adds its own styles. Changes to the menu design are made in `scripts/selector_idiomas.py`, in a single place.
+
+#### Adding a translation
+
+1. Create the file in the other language folder, with the same path and name.
+2. Add it to the sidebar in that language's `_website.yml`.
+3. Publish. The selector detects the new version with no other changes.
 
 ### Local Development
 
-#### Previewing a Specific Language
-
-To preview a language in local development:
+To work on the content of one language:
 
 ```bash
-# Spanish (from root)
-quarto preview es
-
-# Catalan
-quarto preview ca
-
-# English
 quarto preview en
 ```
 
-The local server will run at `http://localhost:3000/` (or similar port).
-
-#### Rendering the Entire Site
-
-Before publishing, render all language versions:
+In the preview, the language menu only leads to the home pages. To test the selector, render the whole site and run both scripts:
 
 ```bash
 quarto render es && quarto render ca && quarto render en
+python3 scripts/una_copia_documentos.py docs
+python3 scripts/selector_idiomas.py docs
+python3 -m http.server -d docs      # http://localhost:8000
 ```
 
-This generates HTML files in the corresponding folders:
-- `_site/` (Spanish)
-- `_site/ca/` (Catalan)
-- `_site/en/` (English)
+### Publishing
 
-### Language Navigation System
+When changes are pushed to the `master` branch, GitHub Actions publishes the site in this order:
 
-#### How the System Works
+1. Renders the Spanish, Catalan and English versions.
+2. Keeps a single copy of the documents (`una_copia_documentos.py`).
+3. Writes the language selector (`selector_idiomas.py`).
+4. Publishes the `docs/` folder to GitHub Pages.
 
-The site implements a language selector using JavaScript that allows switching between the three versions without losing the current page. The `switchLanguage()` function performs the following steps:
+The `docs/` folder is not stored in the repository: the process generates it.
 
-1. **Detects current path**: Gets the URL where the user is located
-2. **Auto-detects environment**: Checks if the site is running on GitHub Pages or localhost
-3. **Sets base path**: Uses `/wikiPedro_MasterUPF/` for GitHub Pages or `/` for localhost
-4. **Cleans the path**: Removes the base path and existing language prefix (`ca/` or `en/`)
-5. **Constructs new path**: Builds the URL with the target language prefix
-6. **Navigates**: Redirects the browser to the new language version
+### Troubleshooting
 
-#### Navigation Flow Example
-
-When switching from English to Spanish:
-- Current path: `/wikiPedro_MasterUPF/en/index.html` (on GitHub Pages)
-- Remove base path: `en/index.html`
-- Remove language prefix: `index.html`
-- Construct Spanish path: `/wikiPedro_MasterUPF/index.html` (Spanish is in root)
-- Navigate to new URL
-
-#### The GitHub Pages vs Localhost Issue
-
-**Problem**: Language navigation worked perfectly on GitHub Pages but failed when testing locally with `quarto preview`.
-
-**Root Cause**: URL structure mismatch between environments:
-
-- **GitHub Pages URL structure**:
-  ```
-  https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF/
-  ```
-  The site is hosted in a subdirectory `/wikiPedro_MasterUPF/`
-
-- **Localhost URL structure**:
-  ```
-  http://localhost:3000/
-  ```
-  The site is served from the root directory `/`
-
-The original implementation had a hardcoded base path:
-```javascript
-const basePath = '/wikiPedro_MasterUPF/';
-```
-
-This worked on GitHub Pages where the path includes `/wikiPedro_MasterUPF/`, but on localhost, the function tried to find pages at paths like `/wikiPedro_MasterUPF/en/index.html` which don't exist locally (they're actually at `/en/index.html`).
-
-#### The Solution: Environment Auto-Detection
-
-The implemented solution automatically detects whether the site is running on GitHub Pages or localhost and uses the appropriate base path:
-
-```javascript
-// Auto-detect environment: GitHub Pages or localhost
-const isGitHubPages = window.location.hostname.includes('github.io');
-const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-```
-
-**How it works**:
-- Checks if the hostname contains `github.io`
-- If yes → GitHub Pages → use `/wikiPedro_MasterUPF/` as base path
-- If no → localhost or other → use `/` as base path
-
-**Benefits**:
-- ✅ Works seamlessly on GitHub Pages (production)
-- ✅ Works correctly on localhost (development)
-- ✅ No need to modify code when switching between environments
-- ✅ Console logs help debug issues
-
-#### Debug Console Logs
-
-The function includes console logs to help troubleshoot issues. Open browser DevTools (F12) → Console tab to see:
-
-```
-Current path: /wikiPedro_MasterUPF/en/index.html
-Target language: es
-Environment: GitHub Pages
-Base path: /wikiPedro_MasterUPF/
-Clean path after removing base: en/index.html
-Clean path after removing language prefix: index.html
-New path: /wikiPedro_MasterUPF/index.html
-```
-
-These logs help verify that the function is:
-1. Detecting the correct environment
-2. Using the right base path
-3. Properly cleaning the paths
-4. Constructing valid target URLs
-
-#### Modified Files
-
-The `switchLanguage()` function is located in:
-- `/home/pedro/Documents/wikiPedro_MasterUPF/en/_format.yml` (lines 5-43)
-- `/home/pedro/Documents/wikiPedro_MasterUPF/es/_format.yml` (lines 5-43)
-- `/home/pedro/Documents/wikiPedro_MasterUPF/ca/_format.yml` (lines 5-43)
-
-After modifying these files, always render all language versions:
-```bash
-quarto render es && quarto render ca && quarto render en
-```
-
-### Publishing to GitHub Pages
-
-#### Initial Repository Configuration
-
-1. **Create repository on GitHub**:
-   - Name: `wikiPedro_MasterUPF`
-   - Visibility: Public (required for free GitHub Pages)
-
-2. **Configure GitHub Pages**:
-   - Go to Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: `main` (or `master`)
-   - Folder: `/ (root)`
-
-#### Quarto Configuration for GitHub Pages
-
-In the main `_quarto.yml` file (project root):
-
-```yaml
-project:
-  type: website
-  output-dir: _site
-  
-website:
-  site-url: "https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF"
-  
-format:
-  html:
-    theme: [cosmo, custom.scss]
-```
-
-#### Publishing Process
-
-**Option 1: Manual Publishing**
-
-```bash
-# 1. Render all versions
-quarto render es && quarto render ca && quarto render en
-
-# 2. Add changes to git
-git add .
-git commit -m "Update site content"
-
-# 3. Publish to GitHub
-git push origin main
-```
-
-**Option 2: Publishing with Quarto Command**
-
-```bash
-quarto publish gh-pages
-```
-
-This command:
-- Automatically renders the site
-- Creates/updates the `gh-pages` branch
-- Pushes changes to GitHub
-
-#### Post-Publication Verification
-
-After publishing, verify:
-
-1. **Main URL**: `https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF/`
-2. **Language navigation**: Test the language switch buttons
-3. **Browser console**: Verify there are no JavaScript errors
-4. **Resource paths**: Ensure images and styles load correctly
-
-### Multilingual Site-Specific Troubleshooting
-
-::: {.callout-note}
-For general Quarto and GitHub Pages issues, see the troubleshooting section in Part 1.
-:::
-
-#### Language Links Don't Work Locally
-
-**Symptom**: Language switch buttons give 404 error in `quarto preview`.
-
-**Solution**: Ensure the `switchLanguage()` function includes environment auto-detection:
-
-```javascript
-const isGitHubPages = window.location.hostname.includes('github.io');
-const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-```
-
-#### Language Links Don't Work on GitHub Pages
-
-**Symptom**: Language switch buttons give 404 error on GitHub Pages.
-
-**Possible causes and solutions**:
-
-1. **Verify the base path**: Must match the repository name
-   ```javascript
-   const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-   ```
-
-2. **Ensure all languages are rendered**:
-   ```bash
-   quarto render es && quarto render ca && quarto render en
-   ```
-
-3. **Verify the folder structure in `_site/`**:
-   ```
-   _site/
-   ├── index.html (Spanish)
-   ├── ca/
-   │   └── index.html
-   └── en/
-       └── index.html
-   ```
-
-#### Resources (Images, CSS) Don't Load
-
-**Symptom**: Images or styles don't display correctly.
-
-**Solutions**:
-
-1. **Use relative paths from current file**:
-   ```markdown
-   ![](../images/about/pedro.jpg)
-   ```
-   Absolute paths like `/images/about/pedro.jpg` don't work on GitHub Pages subdirectories
-
-2. **Verify resource folders are outside language folders**:
-   ```
-   wikiPedro_MasterUPF/
-   ├── images/        # ✅ Correct
-   ├── styles.css     # ✅ Correct
-   └── es/
-       └── images/    # ❌ Incorrect
-   ```
-
-#### Changes Don't Appear on GitHub Pages
-
-**Solutions**:
-
-1. **Clear browser cache**: Ctrl+F5 (Windows) or Cmd+Shift+R (Mac)
-
-2. **Check deployment status**: 
-   - Go to Actions on GitHub
-   - Verify the GitHub Pages workflow completed successfully
-
-3. **Wait a few minutes**: GitHub Pages can take 1-5 minutes to update
-
-#### Debugging with Browser Console
-
-For any navigation issues:
-
-1. Open DevTools (F12)
-2. Go to Console tab
-3. Look for `switchLanguage()` logs
-4. Verify:
-   - Environment detected correctly
-   - Base path is correct
-   - Paths are constructed correctly
-
-### Recommended Workflow
-
-```bash
-# 1. Local development
-quarto preview es  # Work on Spanish content
-
-# 2. Test language navigation
-# Open browser at localhost:3000
-# Test language switch buttons
-
-# 3. Render before publishing
-quarto render es && quarto render ca && quarto render en
-
-# 4. Verify locally rendered files
-# Open _site/index.html in browser
-
-# 5. Publish to GitHub
-git add .
-git commit -m "Update content: [description]"
-git push origin main
-
-# 6. Verify in production
-# Visit https://pedrogeogiscoding.github.io/wikiPedro_MasterUPF/
-# Test language navigation
-```
-
-### Best Practices
-
-1. **Always render all languages before publishing**
-   - Maintains consistency between versions
-   - Avoids broken links
-
-2. **Test locally before publishing**
-   - Verify navigation works on localhost
-   - Check browser console for errors
-
-3. **Keep file structure synchronized**
-   - Each page in `es/` should have equivalents in `ca/` and `en/`
-   - Use the same `filename` in frontmatter
-
-4. **Use browser console for debugging**
-   - `switchLanguage()` logs are your best friend
-   - They help identify path issues
-
-5. **Document structure changes**
-   - Update this manual if you modify the navigation system
-   - Keep notes on special configurations
+- **A language shows as "not available" but the translation exists:** check that the path and file name match and that the page has been rendered.
+- **The menu only leads to the home pages:** `selector_idiomas.py` has not been run after rendering.
+- **Publishing fails with "el menú de idiomas no tiene las tres opciones con data-lang":** check the menu in that language's `_website.yml`.
+- **The old menu still appears:** reload the page with Ctrl+F5 (Cmd+Shift+R on Mac).
 
 ### Additional Resources
 
-- **Official Quarto Documentation**: [https://quarto.org](https://quarto.org){target="_blank"}
+- **Official Quarto documentation**: [https://quarto.org](https://quarto.org){target="_blank"}
 - **GitHub Pages Docs**: [https://docs.github.com/pages](https://docs.github.com/pages){target="_blank"}
-- **Project Repository**: [https://github.com/pedroGEOGIScoding/wikiPedro_MasterUPF](https://github.com/pedroGEOGIScoding/wikiPedro_MasterUPF){target="_blank"}
+- **Project repository**: [https://github.com/pedroGEOGIScoding/wikiPedro_MasterUPF](https://github.com/pedroGEOGIScoding/wikiPedro_MasterUPF){target="_blank"}
