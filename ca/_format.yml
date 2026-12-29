@@ -4,59 +4,6 @@ format:
       - text: |
           <script>
           /**
-           * Handles language switching functionality for a multi-language website
-           * @param {string} targetLang - The target language code ('es', 'ca', or 'en')
-           */
-          function switchLanguage(targetLang) {
-              // Get the current URL path
-              const currentPath = window.location.pathname;
-              console.log('Current path:', currentPath);
-              console.log('Target language:', targetLang);
-              
-              // Auto-detect if running on GitHub Pages or localhost
-              // This handles different base paths for different environments
-              const isGitHubPages = window.location.hostname.includes('github.io');
-              const basePath = isGitHubPages ? '/wikiPedro_MasterUPF/' : '/';
-              console.log('Environment:', isGitHubPages ? 'GitHub Pages' : 'localhost');
-              console.log('Base path:', basePath);
-              
-              // Clean the path by removing the base path and any leading slashes
-              let cleanPath = currentPath.replace(basePath, '').replace(/^\//, '');
-              console.log('Clean path after removing base:', cleanPath);
-              
-              // Remove any existing language prefix from the path
-              // This ensures we don't stack language codes when switching multiple times
-              if (cleanPath.startsWith('es/')) {
-                  cleanPath = cleanPath.substring(3);
-              } else if (cleanPath.startsWith('en/')) {
-                  cleanPath = cleanPath.substring(3);
-              }
-              console.log('Clean path after removing language prefix:', cleanPath);
-              
-              // Handle the root index page case
-              if (cleanPath === '' || cleanPath === 'index.html') {
-                  cleanPath = 'index.html';
-              }
-              
-              // Construct the new URL path based on the target language
-              let newPath;
-              if (targetLang === 'ca') {
-                  // Catalan is the default language, so no prefix needed
-                  newPath = basePath + cleanPath;
-              } else if (targetLang === 'es') {
-                  // Add Spanish prefix
-                  newPath = basePath + 'es/' + cleanPath;
-              } else if (targetLang === 'en') {
-                  // Add English prefix
-                  newPath = basePath + 'en/' + cleanPath;
-              }
-              
-              console.log('New path:', newPath);
-              // Navigate to the new URL
-              window.location.href = newPath;
-          }
-
-          /**
            * Event listener that runs when the DOM is fully loaded
            * This adds target="_blank" to external links for better user experience
            */
@@ -162,18 +109,6 @@ format:
     include-after-body:
       - text: |
           <style>
-            /* Selector de idioma: toda la fila es clicable */
-            .dropdown-menu li.dropdown-header:has(> a[onclick^="switchLanguage"]) {
-              padding: 0;
-            }
-            .dropdown-menu a[onclick^="switchLanguage"] {
-              display: block;
-              padding: 0.4rem 1rem;
-            }
-            .dropdown-menu a[onclick^="switchLanguage"]:hover,
-            .dropdown-menu a[onclick^="switchLanguage"]:focus-visible {
-              background-color: rgba(128, 128, 128, 0.18);
-            }
             /* Sidebar & margin toggle */
             body.hide-sidebars #quarto-sidebar,
             body.hide-sidebars #quarto-margin-sidebar {
