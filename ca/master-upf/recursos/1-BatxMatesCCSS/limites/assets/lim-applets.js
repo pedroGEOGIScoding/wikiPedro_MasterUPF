@@ -549,7 +549,7 @@
 
     LI.monotonia = function (root) {
       var out = shell(root, 'Applet · Monotonia i acotació', [
-        'Si cada terme és més gran que l\'anterior, $a_{n}<a_{n+1}$, la successió és <b>monòtona creixent</b>. Si $a_{n}>a_{n+1}$, és <b>monòton decreixent</b>.',
+        'Si cada terme és més gran que l\'anterior, $a_{n}\\lt a_{n+1}$, la successió és <b>monòtona creixent</b>. Si $a_{n}>a_{n+1}$, és <b>monòton decreixent</b>.',
         'Si tots els termes són més petits que un nombre i alhora més grans que un altre, la successió està <b>acotada</b>.',
         'Prova <code>n</code> creixent i acotada inferiorment; <code>(-1)^n</code> no monòtona i acotada; <code>1/n</code> decreixent i acotada; <code>n^2</code> creixent i no acotada.',
         'L\'applet analitza els primers termes i cerca cotes. Pregunta clau: tota successió acotada té límit?'
@@ -682,7 +682,7 @@
   LI.limpot = function (root) {
     var out = shell(root, 'Applet · Límit de potències', [
       'Dues famílies molt diferents. Amb la <b>base variable</b>: $\\lim_{n \\to \\infty} n^{k}$ val $+\\infty$ si $k>0$, val $1$ si $k=0$ i val $0$ si $k<0$.',
-      'Amb el <b>exponent variable</b>: $\\lim_{n \\to \\infty} k^{n}$ val $+\\infty$ si $k>1$, val $1$ si $k=1$, val $0$ si $-1<k<1$ i no existeix si $k\\leq-1$.',
+      'Amb el <b>exponent variable</b>: $\\lim_{n \\to \\infty} k^{n}$ val $+\\infty$ si $k>1$, val $1$ si $k=1$, val $0$ si $-1\\lt k\\lt 1$ i no existeix si $k\\leq-1$.',
       'Proveu $n^{2}$, $n^{-2}$, $2^{n}$, $\\left(\\tfrac{1}{2}\\right)^{n}$ i $(-2)^{n}$.',
       'El cas $k\\leq-1$ és el més interessant: els termes alternen de signe i creixen, després no hi ha límit.'
     ],

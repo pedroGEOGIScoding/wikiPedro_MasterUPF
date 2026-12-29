@@ -206,7 +206,7 @@
       '2 3 5 4 6',
       function (c) {
         return tablaResumen(c) +
-          '<div class="mx-info">Remember: $r$ it has the same sign as $\\sigma_{XY}$ and always fulfills $-1\\le r\\le 1$.</div>';
+          '<div class="mx-info">Remember: ' + K('r') + ' it has the same sign as ' + K('\\sigma_{XY}') + ' and always fulfills ' + K('-1\\le r\\le 1') + '.</div>';
       });
   };
 

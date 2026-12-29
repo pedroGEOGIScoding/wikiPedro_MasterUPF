@@ -315,7 +315,7 @@
     { n: 'Sinus', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivar desplaça la gràfica un quart de període.' },
     { n: 'Cosinus', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Aquí apareix el signe menys. És l\'error més repetit de les trigonomètriques.' },
     { n: 'Tangent', f: '\\tan x', d: '\\dfrac{1}{\\cos^{2}x}=1+\\tan^{2}x', ej: 'f\'(0)=1', pr: 'Les dues formes són equivalents; usa la que et convingui.' },
-    { n: 'Arc sinus', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Només definida per ' + T('-1<x<1') + '.' },
+    { n: 'Arc sinus', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Només definida per ' + T('-1\\lt x\\lt 1') + '.' },
     { n: 'Arc cosinus', f: '\\arccos x', d: '-\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=-1', pr: 'L\'oposada de l\'anterior.' },
     { n: 'Arc tangent', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Definida en tot ' + '\\mathbb{R}' + ', i sempre positiva.' }
   ];

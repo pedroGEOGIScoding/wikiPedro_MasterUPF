@@ -206,7 +206,7 @@
       '2 3 5 4 6',
       function (c) {
         return tablaResumen(c) +
-          '<div class="mx-info">Recorda: $r$ té el mateix signe que $\\sigma_{XY}$ i sempre compleix $-1\\le r\\le 1$.</div>';
+          '<div class="mx-info">Recorda: ' + K('r') + ' té el mateix signe que ' + K('\\sigma_{XY}') + ' i sempre compleix ' + K('-1\\le r\\le 1') + '.</div>';
       });
   };
 

@@ -1062,7 +1062,7 @@
     var out = shell(root, 'Applet · Part-defined functions', [
       'Many real situations need several expressions depending on the interval you are in $x$: fees, taxes, shipping.',
       'Define three sections and the two cut points. The applet evaluates each slice and checks whether the function <b> fits</b> at the borders.',
-      'Book Example: $x^{2}$ if $x\\leq 1$, $0{,}5x$ if $1<x\\leq 4$, y $\\log_{2}x$ si $x>4$. Test <code>x^2</code>, <code>0.5x</code>, <code>log(x)/log(2)</code>.',
+      'Book Example: $x^{2}$ if $x\\leq 1$, $0{,}5x$ if $1\\lt x\\leq 4$, and $\\log_{2}x$ if $x>4$. Test <code>x^2</code>, <code>0.5x</code>, <code>log(x)/log(2)</code>.',
       'Other: $2$ if $x<-2$, <code>x^2-7</code> if $-2\\leq x\\leq 0$, and <code>-7-x</code> if $x>0$.'
     ],
       rowText('f1', 'tramo 1', 'x^2') +
@@ -1078,7 +1078,7 @@
       var F = function (x) { return x <= c1 ? safe(f1, x) : x <= c2 ? safe(f2, x) : safe(f3, x); };
       var h = step(TD('f(x)=\\left\\{\\begin{array}{ll}' +
         toTex(val(root, 'f1')) + ' & \\text{if } x\\leq ' + nt(c1) + '\\\\' +
-        toTex(val(root, 'f2')) + ' & \\text{if } ' + nt(c1) + '<x\\leq ' + nt(c2) + '\\\\' +
+        toTex(val(root, 'f2')) + ' & \\text{if } ' + nt(c1) + '\\lt x\\leq ' + nt(c2) + '\\\\' +
         toTex(val(root, 'f3')) + ' & \\text{if } x>' + nt(c2) + '\\end{array}\\right.'));
       [[c1, f1, f2], [c2, f2, f3]].forEach(function (p) {
         var izq = safe(p[1], p[0]), der = safe(p[2], p[0]);
@@ -1087,9 +1087,9 @@
           (Math.abs(izq - der) < 1e-6 ? ok('fit, the graph doesn\'t jump') : bad('there\'s a jump')));
       });
       var xs = [c1 - 1, c1, (c1 + c2) / 2, c2, c2 + 1];
-      h += '<table class="ap-tbl"><tr><th>' + T('x') + '</th>' + xs.map(function (x) { return '<th>' + nt(x) + '</th>'; }).join('') + '</tr>' +
+      h += '<table class="ap-tbl"><tr><th>' + T('x') + '</th>' + xs.map(function (x) { return '<th>' + T(nt(x)) + '</th>'; }).join('') + '</tr>' +
         '<tr><td>' + T('f(x)') + '</td>' + xs.map(function (x) {
-          var y = F(x); return '<td>' + (isNaN(y) ? bad('\u2014') : nt(y)) + '</td>';
+          var y = F(x); return '<td>' + (isNaN(y) ? bad('\u2014') : T(nt(y))) + '</td>';
         }).join('') + '</tr></table>';
       h += plot([{ type: 'fn', f: F }, { type: 'vline', x: c1, color: '#cbd5e1' }, { type: 'vline', x: c2, color: '#cbd5e1' }],
         { xmin: -6, xmax: 10, ymin: -6, ymax: 8 });

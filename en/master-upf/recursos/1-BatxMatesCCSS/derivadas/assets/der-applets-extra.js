@@ -315,7 +315,7 @@
     { n: 'Sine', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Differentiating shifts the graph by a quarter of a period.' },
     { n: 'Cosine', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Here the minus sign appears. It is the most common mistake with trigonometric functions.' },
     { n: 'Tangent', f: '\\tan x', d: '\\dfrac{1}{\\cos^{2}x}=1+\\tan^{2}x', ej: 'f\'(0)=1', pr: 'The two ways are equivalent; use the one that suits you.' },
-    { n: 'Arc sine', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Only defined for ' + T('-1<x<1') + '.' },
+    { n: 'Arc sine', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Only defined for ' + T('-1\\lt x\\lt 1') + '.' },
     { n: 'Arc cosine', f: '\\arccos x', d: '-\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=-1', pr: 'The opposite of the previous one.' },
     { n: 'Arc tangent', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Defined on all of ' + '\\mathbb{R}' + ', and always positive.' }
   ];

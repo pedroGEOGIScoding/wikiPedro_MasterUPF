@@ -315,7 +315,7 @@
     { n: 'Seno', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivar desplaza la gr\u00e1fica un cuarto de periodo.' },
     { n: 'Coseno', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Aqu\u00ed aparece el signo menos. Es el error m\u00e1s repetido de las trigonom\u00e9tricas.' },
     { n: 'Tangente', f: '\\tan x', d: '\\dfrac{1}{\\cos^{2}x}=1+\\tan^{2}x', ej: 'f\'(0)=1', pr: 'Las dos formas son equivalentes; usa la que te convenga.' },
-    { n: 'Arco seno', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Solo definida para ' + T('-1<x<1') + '.' },
+    { n: 'Arco seno', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Solo definida para ' + T('-1\\lt x\\lt 1') + '.' },
     { n: 'Arco coseno', f: '\\arccos x', d: '-\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=-1', pr: 'La opuesta de la anterior.' },
     { n: 'Arco tangente', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Definida en todo ' + '\\mathbb{R}' + ', y siempre positiva.' }
   ];

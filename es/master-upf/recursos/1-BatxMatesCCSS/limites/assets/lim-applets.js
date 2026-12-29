@@ -549,7 +549,7 @@
 
     LI.monotonia = function (root) {
       var out = shell(root, 'Applet \u00b7 Monoton\u00eda y acotaci\u00f3n', [
-        'Si cada t\u00e9rmino es mayor que el anterior, $a_{n}<a_{n+1}$, la sucesi\u00f3n es <b>mon\u00f3tona creciente</b>. Si $a_{n}>a_{n+1}$, es <b>mon\u00f3tona decreciente</b>.',
+        'Si cada t\u00e9rmino es mayor que el anterior, $a_{n}\\lt a_{n+1}$, la sucesi\u00f3n es <b>mon\u00f3tona creciente</b>. Si $a_{n}>a_{n+1}$, es <b>mon\u00f3tona decreciente</b>.',
         'Si todos los t\u00e9rminos son menores que un n\u00famero y a la vez mayores que otro, la sucesi\u00f3n est\u00e1 <b>acotada</b>.',
         'Prueba <code>n</code> creciente y acotada inferiormente; <code>(-1)^n</code> no mon\u00f3tona y acotada; <code>1/n</code> decreciente y acotada; <code>n^2</code> creciente y no acotada.',
         'El applet analiza los primeros t\u00e9rminos y busca cotas. Pregunta clave: \u00bftoda sucesi\u00f3n acotada tiene l\u00edmite?'
@@ -682,7 +682,7 @@
   LI.limpot = function (root) {
     var out = shell(root, 'Applet \u00b7 L\u00edmite de potencias', [
       'Dos familias muy distintas. Con la <b>base variable</b>: $\\lim_{n \\to \\infty} n^{k}$ vale $+\\infty$ si $k>0$, vale $1$ si $k=0$ y vale $0$ si $k<0$.',
-      'Con el <b>exponente variable</b>: $\\lim_{n \\to \\infty} k^{n}$ vale $+\\infty$ si $k>1$, vale $1$ si $k=1$, vale $0$ si $-1<k<1$ y no existe si $k\\leq-1$.',
+      'Con el <b>exponente variable</b>: $\\lim_{n \\to \\infty} k^{n}$ vale $+\\infty$ si $k>1$, vale $1$ si $k=1$, vale $0$ si $-1\\lt k\\lt 1$ y no existe si $k\\leq-1$.',
       'Prueba $n^{2}$, $n^{-2}$, $2^{n}$, $\\left(\\tfrac{1}{2}\\right)^{n}$ y $(-2)^{n}$.',
       'El caso $k\\leq-1$ es el m\u00e1s interesante: los t\u00e9rminos alternan de signo y crecen, luego no hay l\u00edmite.'
     ],

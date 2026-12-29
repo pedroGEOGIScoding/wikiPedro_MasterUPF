@@ -549,7 +549,7 @@
 
     LI.monotonia = function (root) {
       var out = shell(root, 'Applet · Monotony and bounding', [
-        'If each term is greater than the previous one, $a_{n}<a_{n+1}$, the succession is <b>monotonous growing</b>. If $a_{n}>a_{n+1}$, is <b>tapering monotonous</b>.',
+        'If each term is greater than the previous one, $a_{n}\\lt a_{n+1}$, the succession is <b>monotonous growing</b>. If $a_{n}>a_{n+1}$, is <b>tapering monotonous</b>.',
         'If all terms are less than one number and at the same time greater than another, the sequence is <b> bounded</b>.',
         'Test <code>n</code> and lower and lower <code>(-1)^n</code> not monotonous and bounded; <code>1/n</code> decreasing and bounding; <code>n^2</code> growing and not limited.',
         'The applet analyzes the first terms and searches for dimensions. Key Question: Does every bounded succession have a limit?'
@@ -682,7 +682,7 @@
   LI.limpot = function (root) {
     var out = shell(root, 'Applet · Power Limit', [
       'Two very different families. With the <b>variable Base</b>: $\\lim_{n \\to \\infty} n^{k}$ okay $+\\infty$ if $k>0$, okay $1$ if $k=0$ and it\'s worth $0$ if $k<0$.',
-      'With the <b>variable exponent</b>: $\\lim_{n \\to \\infty} k^{n}$ okay $+\\infty$ if $k>1$, okay $1$ if $k=1$, okay $0$ if $-1<k<1$ and does not exist if $k\\leq-1$.',
+      'With the <b>variable exponent</b>: $\\lim_{n \\to \\infty} k^{n}$ okay $+\\infty$ if $k>1$, okay $1$ if $k=1$, okay $0$ if $-1\\lt k\\lt 1$ and does not exist if $k\\leq-1$.',
       'Test $n^{2}$, $n^{-2}$, $2^{n}$, $\\left(\\tfrac{1}{2}\\right)^{n}$ and $(-2)^{n}$.',
       'The case $k\\leq-1$ is the most interesting: the terms alternate in sign and grow, then there is no limit.'
     ],
