@@ -24,7 +24,7 @@ format:
 
 A system $3\times3$ can be solved by solving for and substituting, as you saw in the previous section. The problem is that this path depends on your ability to choose well: which unknown you clear, in which equation, in which order. Hopefully whole numbers come out; with bad luck, fractions get complicated until a lost sign ruins half a page.
 
-In addition, substitution does not clearly answer the most important question: ** how many solutions does it have?** When something strange appears midway  an identity, a contradiction  you have to stop and interpret it, and it’s not always obvious.
+In addition, substitution does not clearly answer the most important question: **how many solutions does it have?** When something strange appears midway  an identity, a contradiction  you have to stop and interpret it, and it’s not always obvious.
 
 The **gauss's method** solve both things at the same time. It is a **algorithm**: a fixed sequence of steps that, applied without thinking, always comes to an end. And its result is a staggered system whose last row says, at a glance, whether the system has a solution, infinite or none. It works with three unknowns and thirty, and it’s exactly what a computer does when you ask it to solve a linear system.
 
@@ -51,7 +51,7 @@ The whole method is based on the fact that there are transformations that conver
 
 Let it be a system whose equations (or **rows**) we call $F_1$, $F_2$, $F_3$.
 
-1. **Exchange two rows **: $F_i \leftrightarrow F_j$. The order in which you write the conditions of a problem does not change the problem.
+1. **Exchange two rows**: $F_i \leftrightarrow F_j$. The order in which you write the conditions of a problem does not change the problem.
 2. **Multiply a row by a non-zero number**:$F_i \to k\,F_i$ with $k \neq 0$. Multiplying the two members of an equality by the same number does not alter which values meet it; it is required $k\neq0$ because multiplying by zero would lose all the information in that equation.
 3. **Add to a row a multiple of another**: $F_i \to F_i + k\,F_j$, with $i \neq j$. If a triple meets $F_i$ and meets $F_j$, it also meets any combination of both; and since $F_j$ is preserved intact, the step can be undone by subtracting the same. That is why the operation is reversible and does not win or lose solutions.
 :::
@@ -66,7 +66,7 @@ where $k$ is chosen just to nullify a coefficient of $F_i$.
 ## Two Forbidden Transformations
 
 - **Multiplying a row by zero.**$F_2 \to 0\cdot F_2$ converts the equation into $0=0$ and deletes information: the resulting system may have more solutions than the original.
-- **Substitute two rows at a time with their combinations**, of type $F_1 \to F_1+F_2$ and $F_2 \to F_1 - F_2$ made ** simultaneously** with the already modified rows. If you mix the two equations and lose the originals, you can end up with a system that is not equivalent. The golden rule is: ** in each step a single row is modified, and the row used as an auxiliary is left intact **.
+- **Substitute two rows at a time with their combinations**, of type $F_1 \to F_1+F_2$ and $F_2 \to F_1 - F_2$ made **simultaneously** with the already modified rows. If you mix the two equations and lose the originals, you can end up with a system that is not equivalent. The golden rule is: **in each step a single row is modified, and the row used as an auxiliary is left intact**.
 :::
 
 ::: {.callout-note}
@@ -78,7 +78,7 @@ Notation is mandatory in any exam, because it is what allows the reader (and you
 - $F_2 \to F_2 - 2F_1$: the new second equation is the old second minus twice the first.
 - $F_3 \to 3F_3 + 2F_2$: the new third is three times the old third plus twice the second.
 
-Write the operation ** next to the changing row **, never next to the one used as an auxiliary.
+Write the operation **next to the changing row**, never next to the one used as an auxiliary.
 :::
 
 ## The algorithm, step by step
@@ -86,7 +86,7 @@ Write the operation ** next to the changing row **, never next to the one used a
 ::: {.callout-note}
 ## Gaussian method for a system $3\times3$
 
-**Step 0. Prepare.** Write the three equations with the unknowns ** in the same order y aligned in columns**, and the independent terms alone on the second member. If an unknown is missing, leave the gap: its coefficient is $0$.
+**Step 0. Prepare.** Write the three equations with the unknowns **in the same order y aligned in columns**, and the independent terms alone on the second member. If an unknown is missing, leave the gap: its coefficient is $0$.
 
 **Step 1. Choose the first equation.** Place above an equation whose coefficient of $x$ is $1$ or $-1$, or at least a divisor of the other coefficients in that column. That coefficient is the **first pivot**. If necessary, use $F_1 \leftrightarrow F_2$ or $F_1 \leftrightarrow F_3$.
 
@@ -168,7 +168,7 @@ $$
 $$
 2\cdot1 + 1 - 2\cdot(-2) = 2+1+4 = 7; \qquad 1+1-2 = 0; \qquad 3\cdot1 + 2\cdot1 + 2\cdot(-2) = 3+2-4 = 1 .
 $$
-Everything's fine. The solution is $(1, 1, -2)$ and the system is **consistent determined **: the three planes are cut at that single point.
+Everything's fine. The solution is $(1, 1, -2)$ and the system is **consistent determined**: the three planes are cut at that single point.
 
 **Example 2 (when the pivot does not split).** Solve
 $$
@@ -236,12 +236,12 @@ Stepping does not always lead to a third equation of the type $C''z = D''$ with 
 ::: {.callout-important}
 ## Reading the last row
 
-- **Row with pivot**: $C''z = D''$ with $C''\neq 0$. There is a single value of $z$ and, going up, a single value of $y$ and $x$. The system is **consistent determined **.
-- **Null row**: $0x + 0y + 0z = 0$, i mean $0 = 0$. It is a certain but empty equality: that equation was **consequence** of the others and does not provide information. There are two useful equations left with three unknowns, so the system is ** indeterminate consistent**, with infinite solutions.
+- **Row with pivot**: $C''z = D''$ with $C''\neq 0$. There is a single value of $z$ and, going up, a single value of $y$ and $x$. The system is **consistent determined**.
+- **Null row**: $0x + 0y + 0z = 0$, i mean $0 = 0$. It is a certain but empty equality: that equation was **consequence** of the others and does not provide information. There are two useful equations left with three unknowns, so the system is **indeterminate consistent**, with infinite solutions.
 - **Incompatible row**: $0x+0y+0z = d$ with $d \neq 0$, that is $0 = d$. It is an equality **fake**: no threesome can fulfill it. The system is **inconsistent** and has no solution.
 :::
 
-Behind this reading is a very concrete interpretation. A null row means that one of the equations in the statement was **redundant**: he repeated, perhaps in disguise, something that the others already said. An incompatible row means that the equations ** contradict each other**: the statement asks for something impossible. In a real problem, the first usually indicates that a data was left over and the second that a data is wrongly taken.
+Behind this reading is a very concrete interpretation. A null row means that one of the equations in the statement was **redundant**: he repeated, perhaps in disguise, something that the others already said. An incompatible row means that the equations **contradict each other**: the statement asks for something impossible. In a real problem, the first usually indicates that a data was left over and the second that a data is wrongly taken.
 
 ::: {.callout-caution}
 ## $0=0$ it’s not a mistake, and $0=5$ it’s not
@@ -366,7 +366,7 @@ In a staggered system, the **pivot** of a row is the **first non-zero coefficien
 A system is in **stepped Shape** when:
 
 - the null rows, if any, are all at the end;
-- the pivot of each row is ** narrowly more to the right** than that of the previous row.
+- the pivot of each row is **narrowly more to the right** than that of the previous row.
 
 The number of pivots coincides with the number of **truly independent** equations of the system, i.e. with the amount of non-redundant information it contains.
 :::
@@ -376,7 +376,7 @@ In Example 1, the staggered form had pivots at $x$, $y$ and $z$: three pivots an
 ::: {.callout-important}
 ## Pivot unknowns and free unknowns
 
-In a consistent system, each unknown ** with pivot** is determined; each unknown ** without pivot** is **free** and is taken as a parameter. The number of parameters is
+In a consistent system, each unknown **with pivot** is determined; each unknown **without pivot** is **free** and is taken as a parameter. The number of parameters is
 $$
 \text{(number of unknowns)} - \text{(number of pivots)} ,
 $$
@@ -385,16 +385,16 @@ and it's called **degrees of freedom** of the system.
 
 ### Applet · Stepped shape, pivots and special rows {.unnumbered}
 
-Write a system or an extended matrix and applet the step by marking in each step the ** pivots** found, counting how many there are and pointing out prominently the ** null rows** ($0=0$) and the ** inconsistent rows** ($0=d$ with $d\neq0$) that appear. At the end it indicates how many unknowns have pivot, how many remain free and what conclusion is followed on the number of solutions.
+Write a system or an extended matrix and applet the step by marking in each step the **pivots** found, counting how many there are and pointing out prominently the **null rows** ($0=0$) and the **inconsistent rows** ($0=d$ with $d\neq0$) that appear. At the end it indicates how many unknowns have pivot, how many remain free and what conclusion is followed on the number of solutions.
 
 ::: {#panel-escalonada .applet-panel data-applet-sys="escalonada"}
 :::
 
-A very revealing experiment: part of a system with a single solution and modifies **only the constant term ** of the third equation. You will see that the system becomes inconsistent without changing any pivots. Then, in an indeterminate system, do the same: you will verify that there it is enough to touch a separate term to turn the null row into an inconsistent row. It is the difference between what the coefficients contribute and what the independent terms contribute.
+A very revealing experiment: part of a system with a single solution and modifies **only the constant term** of the third equation. You will see that the system becomes inconsistent without changing any pivots. Then, in an indeterminate system, do the same: you will verify that there it is enough to touch a separate term to turn the null row into an inconsistent row. It is the difference between what the coefficients contribute and what the independent terms contribute.
 
 ## A variant: the Gauss-Jordan method
 
-The Gaussian method leaves zeros ** below** the pivots and ends with a backward substitution. If you continue the process by making zeros also ** above** the pivots and divide each row by its pivot, you arrive at a system of the type
+The Gaussian method leaves zeros **below** the pivots and ends with a backward substitution. If you continue the process by making zeros also **above** the pivots and divide each row by its pivot, you arrive at a system of the type
 $$
 \left\{
 \begin{array}{rcl}
@@ -434,11 +434,11 @@ The striking thing is that the algorithm has not changed: the routine that solve
 - Two systems are **equivalents** if they have the same solutions. The Gaussian method produces increasingly simple equivalent systems.
 - The **elementary operations by rows** there are three: $F_i \leftrightarrow F_j$, $F_i \to k F_i$ with $k \neq 0$, and $F_i \to F_i + kF_j$ with $i \neq j$. Only the indicated row is modified; the auxiliary row is retained.
 - It is forbidden to multiply one row by $0$ and it is forbidden to substitute two rows at a time for mutual combinations.
-- ** Algorithm ** consists of placing a comfortable pivot equation above, making zeros in the first column, making a zero in the second column without touching the first row again y to solve for ** backward substitution**.
+- **Algorithm** consists of placing a comfortable pivot equation above, making zeros in the first column, making a zero in the second column without touching the first row again y to solve for **backward substitution**.
 - If the multipliers come out fractional, you can use $F_3 \to a F_3 + b F_2$ with the least common multiple, just like in the reduction method.
 - The **last Row** decides: non-zero pivot $\Rightarrow$ **SCD**; **null row** $0=0$ $\Rightarrow$ **SCI**; **row incompatible** $0=d$ with $d\neq0$ $\Rightarrow$ **YES**.
 - A null row indicates a **redundant** equation; an incompatible row indicates **contradictory** equations.
-- The **pivot** of a row is its first nonzero coefficient. Pivot unknowns are determined; the ** free unknowns** are taken as parameters, and their number is the ** degrees of freedom**.
+- The **pivot** of a row is its first nonzero coefficient. Pivot unknowns are determined; the **free unknowns** are taken as parameters, and their number is the **degrees of freedom**.
 - In one **SCI** the solution is written in **parametric shape**, with $z = k$ (or the free unknown that corresponds) and the others depending on $k$.
 - The **gauss - Jordan method** it extends the process until it leaves the written solution directly, making zeros also above the pivots.
 - The final check is always done on the **original system**.
@@ -528,7 +528,7 @@ Exchange $F_2 \leftrightarrow F_3$ to have pivot $1$: the second row is $y - 5z 
 
 Then $y = 0$ and $x = 0$. The **single** the solution is trivial $(0,0,0)$: the system is **determined consistent**.
 
-Note that in a homogeneous system the independent terms are zero and ** remain zero** after any elementary operation: an inconsistent row can never appear.
+Note that in a homogeneous system the independent terms are zero and **remain zero** after any elementary operation: an inconsistent row can never appear.
 :::
 
 **7 (medium).** Solve $\{x + 4y - z = 2,\ 3x - y + z = 1,\ -2x + y - z = 0\}$.
@@ -602,7 +602,7 @@ Conclusion: **There is no value of $a$** that makes the system inconsistent. The
 ::: {.callout-note collapse="true"}
 ## Solution
 
-It is sufficient that the first member of the third equation is the sum of the first two and the constant term ** is not** the sum of its own. For example:
+It is sufficient that the first member of the third equation is the sum of the first two and the constant term **is not** the sum of its own. For example:
 $$
 \left\{
 \begin{array}{rcrcrcr}

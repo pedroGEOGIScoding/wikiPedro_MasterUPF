@@ -26,14 +26,14 @@ In the previous section it was clear what the rank of a matrix is: the number of
 
 It takes a **algorithm**: a list of steps that are always the same, that do not depend on the inspiration of the moment and that end up giving the rank with certainty. This algorithm is the **gauss's method**, and it consists of an idea of almost disappointing simplicity: if I can't read the rank in the matrix that I have, I transform it into another matrix **with the same range** but where the range is read at a glance.
 
-The matrices in which the rank is read at a glance are the ** steps**, those that leave a triangle of zeros below to the left. In them it is enough to count non-zero rows. The whole section is reduced, then, to two questions: what transformations can I do without spoiling the range, and in what order must they be done to always reach the staggered form? And it is not a throwaway technique: the same staggering serves to calculate the inverse matrix, to simplify determinants on the next topic and to solve and discuss systems of linear equations.
+The matrices in which the rank is read at a glance are the **steps**, those that leave a triangle of zeros below to the left. In them it is enough to count non-zero rows. The whole section is reduced, then, to two questions: what transformations can I do without spoiling the range, and in what order must they be done to always reach the staggered form? And it is not a throwaway technique: the same staggering serves to calculate the inverse matrix, to simplify determinants on the next topic and to solve and discuss systems of linear equations.
 
 ## Elementary transformations
 
 ::: {.callout-note}
 ## Elementary transformations by rows
 
-Given a matrix $A$, these three operations are called ** row elementary transformations **:
+Given a matrix $A$, these three operations are called **row elementary transformations**:
 
 1. **Swap two rows** with each other. It is written $F_i \leftrightarrow F_j$.
 2. **Multiply a row by a number $k \neq 0$**. It is written $F_i \to k F_i$.
@@ -42,7 +42,7 @@ Given a matrix $A$, these three operations are called ** row elementary transfor
 All three have their version in columns, with the letter $C$ instead of $F$: $C_i \leftrightarrow C_j$, $C_i \to kC_i$ and $C_i \to C_i + kC_j$.
 :::
 
-The third operation is the real protagonist: it is the one that makes zeros. When we write $F_3 \to F_3 - 2F_1$ we mean that the new third row is obtained by subtracting the old one twice from the first, ** element by element **, and that the row $F_1$ ** is not touched**. That second part is often forgotten: in an operation $F_i \to F_i + kF_j$ only one row changes, the $i$; the row $j$ acts as a tool and comes out intact.
+The third operation is the real protagonist: it is the one that makes zeros. When we write $F_3 \to F_3 - 2F_1$ we mean that the new third row is obtained by subtracting the old one twice from the first, **element by element**, and that the row $F_1$ **is not touched**. That second part is often forgotten: in an operation $F_i \to F_i + kF_j$ only one row changes, the $i$; the row $j$ acts as a tool and comes out intact.
 
 ::: {.callout-important}
 ## Why the range does not change
@@ -62,9 +62,9 @@ Hence the keyword of the whole section: two matrices that are obtained from each
 ## Operations that do spoil the range
 
 - **Multiplying a row by $0$**:$F_2 \to 0\cdot F_2$ renders the row null y can reduce the range. It's forbidden.
-- **Substitute one row for a multiple of another **, of the type $F_2 \to 3F_1$: that is not an elementary transformation, it is to delete $F_2$ and duplicate $F_1$. Information is lost.
+- **Substitute one row for a multiple of another**, of the type $F_2 \to 3F_1$: that is not an elementary transformation, it is to delete $F_2$ and duplicate $F_1$. Information is lost.
 - **Combining rows with columns** in the same operation, such as $2F_1 + C_2$: does not make sense, because the elements that would be added do not occupy corresponding positions.
-- **Operate two rows and save the result in both** at the same time, of the style "$F_1$ becomes $F_1+F_2$ and $F_2$ becomes $F_1-F_2$". Each operation affects ** a single ** row.
+- **Operate two rows and save the result in both** at the same time, of the style "$F_1$ becomes $F_1+F_2$ and $F_2$ becomes $F_1-F_2$". Each operation affects **a single** row.
 
 And a management notice: the operation $F_i \to aF_i + bF_j$ with $a\neq 0$ is also valid (it is the composition of multiply by $a$ and add $bF_j$), and sometimes avoid fractions. But if $a=0$ the row is destroyed $i$, so it must be watched.
 :::
@@ -74,7 +74,7 @@ And a management notice: the operation $F_i \to aF_i + bF_j$ with $a\neq 0$ is a
 ::: {.callout-note}
 ## Step matrix
 
-A matrix is in ** staggered form** (by rows) when:
+A matrix is in **staggered form** (by rows) when:
 
 - all null rows, if any, are **at the end**;
 - in each non-zero row, the first non-zero element  called **pivot**—   s **strictly to the right** than the pivot of the previous row.
@@ -88,7 +88,7 @@ $$
 0 & 0 & 0 & 0
 \end{pmatrix}
 $$
-The three square elements are the pivots. Note that the pivots ** do not have to be on the diagonal **: in the example, the third pivot is on the fourth column because there was nothing left to save in the third.
+The three square elements are the pivots. Note that the pivots **do not have to be on the diagonal**: in the example, the third pivot is on the fourth column because there was nothing left to save in the third.
 :::
 
 ::: {.callout-important}
@@ -120,7 +120,7 @@ annul the element $a_{i1}$. If you prefer to avoid fractions, use version $F_i \
 5. **Count the non-zero rows.** That number is $\operatorname{rg}(A)$.
 :::
 
-Three time-saving practical observations. **The order matters**: you have to cancel the first column down, then the second, then the third...; if you start with the third, the zeros you win will be lost when you trade the first. **Always write the operation** next to the arrow, with the notation $F_i \to F_i - kF_j$: it is what allows you to review the exercise and find the error without repeating everything, and in the tests a response without indicated operations is considered without justification. And ** there is no need to reach the reduced step **: for the range, the step is enough, without requiring that the pivots are valid $1$ or making zeros above them.
+Three time-saving practical observations. **The order matters**: you have to cancel the first column down, then the second, then the third...; if you start with the third, the zeros you win will be lost when you trade the first. **Always write the operation** next to the arrow, with the notation $F_i \to F_i - kF_j$: it is what allows you to review the exercise and find the error without repeating everything, and in the tests a response without indicated operations is considered without justification. And **there is no need to reach the reduced step**: for the range, the step is enough, without requiring that the pivots are valid $1$ or making zeros above them.
 
 In addition, for the range  and only for the range  you can **mix operations by rows and columns**, because the row range matches the column range. In the inverse calculation this permission disappears.
 
@@ -150,7 +150,7 @@ $$
 
 **Step 3.** The matrix is already staggered: there are two pivots and a null row at the end. Therefore $\operatorname{rg}(A) = 2$.
 
-**Reading the result.** The null row does not mean that the third row of $A$ was zero: it means that ** it was a linear combination of the previous **. In fact, undoing the operations, $F_3 - 3F_1 - (F_2-2F_1) = 0$, that is $F_3 = F_1 + F_2$. Check it out: $(1,2,-1)+(2,5,1) = (3,7,0)$. Yes, indeed. As $A$ is a square matrix of order $3$ with rank $2 < 3$, we advance something that will be used in the following sections: $A$ is **singular** and will not have inverse.
+**Reading the result.** The null row does not mean that the third row of $A$ was zero: it means that **it was a linear combination of the previous**. In fact, undoing the operations, $F_3 - 3F_1 - (F_2-2F_1) = 0$, that is $F_3 = F_1 + F_2$. Check it out: $(1,2,-1)+(2,5,1) = (3,7,0)$. Yes, indeed. As $A$ is a square matrix of order $3$ with rank $2 < 3$, we advance something that will be used in the following sections: $A$ is **singular** and will not have inverse.
 
 ## Solved example 2 · A maximum rank matrix $3\times 3$
 
@@ -210,7 +210,7 @@ The calculation: $2(0,-1,1,2) - (0,-2,2,4) = (0,-2,2,4)-(0,-2,2,4) = (0,0,0,0)$.
 ::: {.callout-tip}
 ## The Trick of Transpose
 
-As $\operatorname{rg}(A) = \operatorname{rg}(A^t)$, if a matrix has ** many more rows than columns** it is convenient to stagger the transpose: there will be fewer rows to fix and many fewer operations. For example, for
+As $\operatorname{rg}(A) = \operatorname{rg}(A^t)$, if a matrix has **many more rows than columns** it is convenient to stagger the transpose: there will be fewer rows to fix and many fewer operations. For example, for
 $$
 D = \begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & -3 \\ 4 & 5 \end{pmatrix}
 $$
@@ -230,7 +230,7 @@ Write any matrix and choose the mode. In **auto mode** the panel steps the matri
 
 ## The rank of an matrix with a parameter
 
-This is the type of exercise that appears most often in tests, and also where more mistakes are made. The statement always has the same form: "study the rank of the matrix according to the values of the parameter $k$». The answer ** is not a number**: it is a case classification.
+This is the type of exercise that appears most often in tests, and also where more mistakes are made. The statement always has the same form: "study the rank of the matrix according to the values of the parameter $k$». The answer **is not a number**: it is a case classification.
 
 ::: {.callout-important}
 ## The Golden Rule: Don’t divide by what can be worth zero
@@ -241,9 +241,9 @@ The right strategy has three phases:
 
 1. **Place as pivots, whenever you can, numerical elements** that do not depend on the parameter. An exchange of rows or columns is usually enough to achieve this.
 2. **Step** until the parameter is cornered at the last pivot (or last).
-3. **It equals to zero** each pivot that depends on the parameter: its solutions are the **critical values**. It studies separately the general case (parameter different from all critical values) and each critical value, substituting it in the matrix ** from the beginning** or in the last valid staggered matrix.
+3. **It equals to zero** each pivot that depends on the parameter: its solutions are the **critical values**. It studies separately the general case (parameter different from all critical values) and each critical value, substituting it in the matrix **from the beginning** or in the last valid staggered matrix.
 
-And when there is no way to avoid dividing by an expression with the parameter, do so, but ** write the condition **: "assuming $k\neq 1$...", and treat the case $k=1$ separately.
+And when there is no way to avoid dividing by an expression with the parameter, do so, but **write the condition**: "assuming $k\neq 1$...", and treat the case $k=1$ separately.
 :::
 
 ## Example solved 4 · A parameter with a single critical value
@@ -268,7 +268,7 @@ Notice that at no time have we divided by anything containing $k$: the two pivot
 
 Now the discussion is transparent: if $k-5\neq 0$, i.e. **if $k \neq 5$**, there are three pivots and $\operatorname{rg}(M) = 3$; if $k = 5$, the third row is nullified, two pivots and $\operatorname{rg}(M) = 2$ remain.
 
-The rank is never valid $1$ or $0$: the first two pivots are numeric and do not depend on $k$, so the rank is ** at least**$2$ for any value of the parameter. That observation  putting the range down by looking at the numerical pivots  is a quick check that the discussion makes sense.
+The rank is never valid $1$ or $0$: the first two pivots are numeric and do not depend on $k$, so the rank is **at least**$2$ for any value of the parameter. That observation  putting the range down by looking at the numerical pivots  is a quick check that the discussion makes sense.
 
 ## Example solved 5 · Two critical values
 
@@ -355,11 +355,11 @@ Today staggering remains the workhorse of numerical calculation. Its cost grows 
 
 ## Summary of paragraph
 
-The **gauss's method** converts the range calculation into a reliable mechanical procedure. It is based on two facts: the ** elementary transformations**   exchanging rows, multiplying a row by a non-zero number and adding to one row a multiple of another   ** do not alter the rank**, because they do not add or destroy information and are reversible; and in a **row echelon** matrix the rank is simply the **number of non-zero rows**, that is, the number of **pivots**.
+The **gauss's method** converts the range calculation into a reliable mechanical procedure. It is based on two facts: the **elementary transformations**   exchanging rows, multiplying a row by a non-zero number and adding to one row a multiple of another   **do not alter the rank**, because they do not add or destroy information and are reversible; and in a **row echelon** matrix the rank is simply the **number of non-zero rows**, that is, the number of **pivots**.
 
 The algorithm consists of looking for a pivot in the first column (swapping rows if necessary), making zeros below with operations of the type $F_i \to F_i - kF_j$, and repeating the process with the remaining subarray, column by column and in that order. Each nulled row gives a **linear dependency** between the original rows. It is always true $\operatorname{rg}(A)\le\min(m,n)$, and as $\operatorname{rg}(A)=\operatorname{rg}(A^t)$, when there are more rows than columns it is convenient to stagger the transpose.
 
-When the matrix depends on a ** parameter**, the answer is a ** case classification**. The technique consists of using as pivots numerical elements, leaving the parameter cornered in the last pivots, equalizing those pivots to zero to obtain the ** critical values** and studying each of them separately, never dividing by an expression that can be nullified.
+When the matrix depends on a **parameter**, the answer is a **case classification**. The technique consists of using as pivots numerical elements, leaving the parameter cornered in the last pivots, equalizing those pivots to zero to obtain the **critical values** and studying each of them separately, never dividing by an expression that can be nullified.
 
 All this will be reused immediately: the rank decides if a square matrix has **inverse** (paragraph 1.14), the same staggering calculates it (paragraph 1.15) and, in the next topic, the **determinants** will give a shortcut for the same.
 

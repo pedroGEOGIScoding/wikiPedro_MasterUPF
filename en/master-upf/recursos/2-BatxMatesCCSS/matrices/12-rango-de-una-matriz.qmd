@@ -22,7 +22,7 @@ format:
 
 ## A number that sums up an entire table
 
-In the previous section you learned to detect if a row in one matrix provides new information or if it is just a disguised copy of the others. At the end of each example was always the same phrase: “there are two independent rows”, “there is only one”, “there are three”. And there was also an important observation: **what rows** are the independent ones can be chosen in several ways, but ** how many** there is is always the same.
+In the previous section you learned to detect if a row in one matrix provides new information or if it is just a disguised copy of the others. At the end of each example was always the same phrase: “there are two independent rows”, “there is only one”, “there are three”. And there was also an important observation: **what rows** are the independent ones can be chosen in several ways, but **how many** there is is always the same.
 
 That number doesn't depend on how you look at the matrix. It is his property, as objective as its dimension or determinant. It is called **rank**, and it is probably the most profitable concept of the whole block of algebra: with it it is decided whether a matrix has inverse, how many solutions a system of linear equations has, and whether a set of data contains repeated information.
 
@@ -41,7 +41,7 @@ The same calculation appears in the analysis of social networks, in the study of
 ::: {.callout-note}
 ## Definition: rank of a matrix
 
-It is called **rank ** of a matrix $A$ of dimension $m\times n$, and it is written $\operatorname{rg}(A)$, to the ** maximum number of linearly independent rows** that it has, that is, to the number of rows that cannot be expressed as a linear combination of the remaining ones.
+It is called **rank** of a matrix $A$ of dimension $m\times n$, and it is written $\operatorname{rg}(A)$, to the **maximum number of linearly independent rows** that it has, that is, to the number of rows that cannot be expressed as a linear combination of the remaining ones.
 
 Equivalently, it is the maximum number of linearly independent columns. Both quantities always coincide, as justified below.
 :::
@@ -75,7 +75,7 @@ $$
 
 **$\operatorname{rg}(C) = 2$.** It is staggered and has two non-zero rows.
 
-**$\operatorname{rg}(D) = 3$.** It is staggered, no row is null y no element of the diagonal is null. Note that the result ** does not depend on the value of $a$**, nor on irrational numbers appearing: the only thing that counts is the structure of zeros.
+**$\operatorname{rg}(D) = 3$.** It is staggered, no row is null y no element of the diagonal is null. Note that the result **does not depend on the value of $a$**, nor on irrational numbers appearing: the only thing that counts is the structure of zeros.
 
 ## The fundamental dimension
 
@@ -90,7 +90,7 @@ $$
 
 **Justification.** By definition, the range is both the number of independent rows and the number of independent columns. Since there are only $m$ rows, there can be no more than $m$ independent; and since there are only $n$ columns, there can be no more than $n$. The range has to meet both conditions simultaneously, so it is less than or equal to the minimum.
 
-**An example that makes it obvious.** Let be an matrix of $4$ rows and $3$ columns. It has at most $3$ independent columns, then its range is at most $3$. And therefore ** it cannot have four independent rows**, although at first glance neither seems a combination of the others: some dependence will necessarily exist, although it is necessary to look for it with coefficients.
+**An example that makes it obvious.** Let be an matrix of $4$ rows and $3$ columns. It has at most $3$ independent columns, then its range is at most $3$. And therefore **it cannot have four independent rows**, although at first glance neither seems a combination of the others: some dependence will necessarily exist, although it is necessary to look for it with coefficients.
 
 Remember the last exercise in the previous section: two independent rows of length $2$ already generate all the rows of two elements, so an matrix with $2$ columns never has a rank greater than $2$, no matter how many rows are added to it.
 :::
@@ -98,7 +98,7 @@ Remember the last exercise in the previous section: two independent rows of leng
 ::: {.callout-note}
 ## Range by rows matches range by columns
 
-This is a profound and not obvious result: in any matrix, the maximum number of independent rows is ** exactly equal** to the maximum number of independent columns. The complete demonstration is done in later courses, but the consequence is immediate and very useful:
+This is a profound and not obvious result: in any matrix, the maximum number of independent rows is **exactly equal** to the maximum number of independent columns. The complete demonstration is done in later courses, but the consequence is immediate and very useful:
 
 $$
 \operatorname{rg}(A) = \operatorname{rg}\!\left(A^{t}\right)
@@ -106,7 +106,7 @@ $$
 
 because transpose swaps the paper of rows and columns and the resulting number is the same.
 
-**How to take advantage.** If an matrix has ** more rows than columns**, calculating the rowwise rank forces it to handle many relationships. It is more comfortable to transpose y work with the transpose, which has fewer rows. The rank obtained is the same and the work is much lower.
+**How to take advantage.** If an matrix has **more rows than columns**, calculating the rowwise rank forces it to handle many relationships. It is more comfortable to transpose y work with the transpose, which has fewer rows. The rank obtained is the same and the work is much lower.
 :::
 
 ### Applet · Rank of an matrix {.unnumbered}
@@ -193,12 +193,12 @@ As long as you do not have the staggering, this work order solves most of the ex
 
 ## Which operations do not change the range
 
-Calculating ranges by investigating dependencies one by one is slow. The alternative is to **modify the matrix** until its rank is read at a glance, using operations that ensure that the rank does not change. These operations are called ** elementary transformations**, and are the basis of the method that is developed in the next section.
+Calculating ranges by investigating dependencies one by one is slow. The alternative is to **modify the matrix** until its rank is read at a glance, using operations that ensure that the rank does not change. These operations are called **elementary transformations**, and are the basis of the method that is developed in the next section.
 
 ::: {.callout-note}
 ## Definition: elementary transformations
 
-The following operations ** do not alter the rank** of an matrix:
+The following operations **do not alter the rank** of an matrix:
 
 **T1. Exchange two rows.** $F_i \leftrightarrow F_j$.
 
@@ -212,7 +212,7 @@ As the row rank coincides with the column rank, all three transformations are eq
 ::: {.callout-important}
 ## Why the Range is Preserved
 
-The three transformations respect rank because they ** neither create nor destroy information**: the new and old matrix can be obtained from each other.
+The three transformations respect rank because they **neither create nor destroy information**: the new and old matrix can be obtained from each other.
 
 **T1, swap rows.** The range is the maximum number of independent rows, and that number does not depend on the order in which they are written. Reordering a list does not change how many different items it contains.
 
@@ -242,7 +242,7 @@ $$
 
 The first has rank $3$; the second, rank $2$, because its second row is the sum of the other two. The range has changed.
 
-**Rule that avoids the two errors:** in every transformation, ** the row that is modified must continue to appear in operation** with a non-zero coefficient. That is, $F_2 \to 3F_2 - 5F_1$ is correct; $F_2 \to -5F_1$ it is not.
+**Rule that avoids the two errors:** in every transformation, **the row that is modified must continue to appear in operation** with a non-zero coefficient. That is, $F_2 \to 3F_2 - 5F_1$ is correct; $F_2 \to -5F_1$ it is not.
 :::
 
 ### Applet · Range does not change with elementary operations {.unnumbered}
@@ -319,7 +319,7 @@ This type of discussion, in which the rank changes for certain parameter values,
 ## Typical errors in this section
 
 - **Give a rank greater than $\min(m,n)$.** It's impossible. In a matrix $2\times 5$ the rank never exceeds $2$.
-- **To say that the range is $0$ because "almost everything is zeros".** The rank is valid $0$ ** only ** for the null matrix.
+- **To say that the range is $0$ because "almost everything is zeros".** The rank is valid $0$ **only** for the null matrix.
 - **Count rows instead of independent rows.** The rank is not the number of rows in the matrix, but the ones that provide new information.
 - **Multiply a row by zero when simplifying.** Reduce the range and falsify the result.
 - **Doing $F_2 \to F_1 + F_3$** The row that is modified has to intervene in the operation with non-zero coefficient.
@@ -334,8 +334,8 @@ In an exam, it is not enough to write the number. A well-presented range calcula
 
 1. The **level** $\operatorname{rg}(A)\le\min(m,n)$, indicated at the beginning.
 2. The **lower bound justification**: which specific rows are independent and why.
-3. The ** justification of the upper bound**: which rows depend on the previous ones and with what combination, explicitly written, or the verification that none depends.
-4. The ** conclusion ** in the form $\operatorname{rg}(A) = 2$.
+3. The **justification of the upper bound**: which rows depend on the previous ones and with what combination, explicitly written, or the verification that none depends.
+4. The **conclusion** in the form $\operatorname{rg}(A) = 2$.
 
 If you use elementary transformations, each step must go **annotated** ($F_2 \to F_2 - 3F_1$) so that it can be seen that the operation is of the allowed ones. A stagger without annotations reads like a series of numbers appearing out of nowhere.
 :::
@@ -346,7 +346,7 @@ If you use elementary transformations, each step must go **annotated** ($F_2 \to
 - **The row range coincides with the column range**, and therefore $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$.
 - **Fundamental point**: $0 \le \operatorname{rg}(A) \le \min\{m,n\}$. A higher rank is impossible and gives away an error.
 - $\operatorname{rg}(A) = 0$ **only** if $A$ is the null matrix; $\operatorname{rg}(I_n) = n$; the rank of a staggered matrix is its number of non-null rows.
-- If the matrix has more rows than columns, it is convenient to calculate the rank ** by columns** or work with the transpose.
+- If the matrix has more rows than columns, it is convenient to calculate the rank **by columns** or work with the transpose.
 - **Elemental transformations that retain rank**: swap two rows; multiply a row by $a\neq 0$; substitute $F_i$ by $aF_i + bF_j$ with $a\neq 0$. They are worth the same for columns, and to calculate ranges you can **mix** rows and columns.
 - **Forbidden** to multiply a row by zero and forbidden to substitute a row with a combination in which it does not appear.
 - A square matrix of order $n$ has **inverse**if and only if its rank is $n$.
