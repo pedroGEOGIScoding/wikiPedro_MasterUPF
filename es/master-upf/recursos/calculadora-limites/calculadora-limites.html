@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -212,8 +212,8 @@
       </select>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Commuta el mode fosc" title="Commuta el mode fosc">🌙</button>
       <div class="lang-toggle" id="langToggle">
-        <button data-lang="ca" class="active">CA</button>
-        <button data-lang="es">ES</button>
+        <button data-lang="ca">CA</button>
+        <button data-lang="es" class="active">ES</button>
       </div>
     </div>
   </header>
@@ -3712,7 +3712,7 @@ var ACTIVITIES = [
 ];
 
 /* ===================== estado ===================== */
-var LANG = "ca";
+var LANG = "es";
 var practiceMode = false;
 var view = null;            // { mode: "limit"|"asym"|"exercise", snap, ... }
 var exercise = null;        // ejercicio generado en curso
@@ -3754,7 +3754,7 @@ function limMathML(result) { return "<mrow>" + limOp(result.a, result.dir) + mm(
 $("langToggle").addEventListener("click", function (ev) {
   var b = ev.target.closest("button"); if (!b) return;
   LANG = b.getAttribute("data-lang");
-  try { localStorage.setItem("calclim.lang", LANG); } catch (e) {}
+  try { localStorage.setItem("calclim.es.lang", LANG); } catch (e) {}
   applyLangUI();
   rerender();
 });
@@ -5675,7 +5675,7 @@ $("themeToggle").addEventListener("click", function () {
 });
 
 try { if (localStorage.getItem("calclim.level") === "1") LEVEL = "1"; } catch (e) {}
-try { var saved = localStorage.getItem("calclim.lang"); if (saved && I18N[saved]) LANG = saved; } catch (e) {}
+try { var saved = localStorage.getItem("calclim.es.lang"); if (saved && I18N[saved]) LANG = saved; } catch (e) {}
 applyLangUI();
 renderEmpty();
 </script>
