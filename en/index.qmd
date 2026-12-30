@@ -66,11 +66,11 @@ pagestyle: plain
 <div class="home-intro-col">
 
 ::: {.light-content}
-![](images/about/class-image-home-page-en-color.png){}
+![](images/about/class-image-home-page-en-color.webp){loading="lazy"}
 :::
 
 ::: {.dark-content}
-![](images/about/class-image-home-page-en-bw.png){}
+![](images/about/class-image-home-page-en-bw.webp){loading="lazy"}
 :::
 </div>
 <div class="home-intro-col">
@@ -127,7 +127,19 @@ To learn more about my professional trajectory, you can visit the "About me" tab
   <!-- Science News -->
   <div class="home-widget">
     <p style="font-size: 1.5em; font-weight: bold; text-align: center; margin: 0 0 10px 0;">Latest Science News</p>
-    <iframe style="flex: 1; width: 100%; border: 0;" src="https://feed.mikle.com/widget/v2/176215/?preloader-text=Loading&" class="fw-iframe" scrolling="no" frameborder="0"></iframe>
+    <iframe style="flex: 1; width: 100%; border: 0;" data-src="https://feed.mikle.com/widget/v2/176215/?preloader-text=Loading&" class="fw-iframe" scrolling="no" frameborder="0"></iframe>
   </div>
 </div>
+<script>
+// Las noticias llevan fotos muy pesadas: se cargan al acercarse a ellas
+(function () {
+  var marco = document.querySelector('.home-widget iframe[data-src]');
+  new IntersectionObserver(function (entradas, observador) {
+    if (entradas[0].isIntersecting) {
+      marco.src = marco.dataset.src;
+      observador.disconnect();
+    }
+  }, { rootMargin: '200px' }).observe(marco);
+})();
+</script>
 ```
