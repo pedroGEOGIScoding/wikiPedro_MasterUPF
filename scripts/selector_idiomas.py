@@ -5,11 +5,13 @@ Se ejecuta después de renderizar los tres idiomas (y después de
 una_copia_documentos.py). Para cada página con selector:
 - enlaza solo las versiones que existen y marca las demás como no disponibles,
 - señala el idioma activo,
+- al cambiar de idioma conserva la sección y los parámetros de la dirección,
 - añade las etiquetas hreflang para los buscadores.
 
 Uso: python3 scripts/selector_idiomas.py docs
 """
 import html
+import json
 import os
 import posixpath
 import re
@@ -44,6 +46,69 @@ STYLE = """<style>
 .navbar .dropdown-menu .idioma.disabled .nombre,
 .navbar .dropdown-menu .idioma.disabled small { opacity: .75; }
 </style>"""
+SECTION = re.compile(r'<section\b[^>]*>')
+ATTR = re.compile(r'\b(id|class)="([^"]*)"')
+
+# Los identificadores de sección salen del título, así que cambian con el
+# idioma. MAPA traduce el de la sección actual al de la página de destino.
+SCRIPT = """<script>
+(function () {
+  var MAPA = %s;
+  function seccion() {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    var marcado = hash && document.getElementById(hash);
+    if (marcado) {
+      var caja = marcado.getBoundingClientRect();
+      if (caja.bottom > 0 && caja.top < window.innerHeight / 2) return hash;
+    }
+    if (window.scrollY < 50) return "";
+    var cabecera = document.getElementById("quarto-header");
+    var limite = (cabecera ? Math.max(cabecera.getBoundingClientRect().bottom, 0) : 0) + 60;
+    var actual = "";
+    document.querySelectorAll("main section[id]").forEach(function (s) {
+      if (s.getClientRects().length && s.getBoundingClientRect().top <= limite) actual = s.id;
+    });
+    return actual;
+  }
+  function actualizar(evento) {
+    var enlace = evento.target.closest && evento.target.closest("a.idioma[data-lang]");
+    if (!enlace) return;
+    if (!enlace.dataset.base) enlace.dataset.base = enlace.getAttribute("href");
+    var id = seccion();
+    if (id) id = (MAPA[id] || {})[enlace.dataset.lang] || id;
+    enlace.setAttribute("href",
+      enlace.dataset.base + location.search + (id ? "#" + encodeURIComponent(id) : ""));
+  }
+  ["pointerdown", "focusin", "contextmenu", "click"].forEach(function (tipo) {
+    document.addEventListener(tipo, actualizar, true);
+  });
+})();
+</script>"""
+
+
+def sections(text):
+    """(nivel, id) de cada sección de la página, en orden."""
+    found = []
+    for tag in SECTION.findall(text):
+        attrs = dict(ATTR.findall(tag))
+        level = re.search(r"\blevel\d\b", attrs.get("class", ""))
+        if level and "id" in attrs:
+            found.append((level.group(0), html.unescape(attrs["id"])))
+    return found
+
+
+def section_map(lang, versions, existing):
+    """Equivalencias de secciones, solo si las dos páginas tienen la misma estructura."""
+    here = sections(existing[versions[lang]])
+    result = {}
+    for code, target in versions.items():
+        there = sections(existing[target])
+        if code == lang or [n for n, _ in here] != [n for n, _ in there]:
+            continue
+        for (_, a), (_, b) in zip(here, there):
+            if a != b:
+                result.setdefault(a, {})[code] = b
+    return result
 
 
 def split_lang(rel):
@@ -126,6 +191,9 @@ def build(rel, text, existing):
             head.append(f'<link rel="alternate" hreflang="{code}" href="{public_url(target)}">')
         if "ca" in versions:
             head.append(f'<link rel="alternate" hreflang="x-default" href="{public_url(versions["ca"])}">')
+    if not error_page and versions:
+        data = json.dumps(section_map(lang, versions, existing), separators=(",", ":"))
+        head.append(SCRIPT % data.replace("<", "\\u003c"))
     head.append("<!-- /selector-idiomas -->")
     block = "\n" + "\n".join(head) + "\n"
     text = BLOCK.sub("", text)
