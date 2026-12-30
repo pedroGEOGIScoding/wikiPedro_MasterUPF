@@ -22,61 +22,20 @@ format:
           <script data-goatcounter="https://pedromartinezduran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
       - text: |
           <script>
-            (function () {
-                let r = new XMLHttpRequest();
-                r.addEventListener('load', function () {
-                  try {
-                    let data = JSON.parse(this.responseText);
-                    document.querySelector('#gc-visitors').innerText = data.count;
-                  } catch (e) {
-                    console.error(e);
-                  }
-                });
-                r.open('GET', 'https://pedromartinezduran.goatcounter.com/counter/' +
-                              encodeURIComponent('/') + '.json?t=' + Date.now());
-                r.send();
-              })();
-          </script>
-      - text: |
-          <script>
-            (function() {
-              function updateViews() {
-                if (!window.goatcounter || !window.goatcounter.get_data) {
-                  console.error('GoatCounter not ready');
-                  return;
-                }
-                const el = document.querySelector('#page-views-value');
-                if (!el) {
-                  console.error('Target element #page-views-value not found in DOM');
-                  return;
-                }
-                const path = window.goatcounter.get_data()['p']; // matches GoatCounter UI[web:1]
-                const r = new XMLHttpRequest();
-                r.addEventListener('load', function() {
-                  try {
-                    const data = JSON.parse(this.responseText);
-                    el.innerText = data.count; // formatted string with separators[web:1]
-                  } catch (e) {
-                    console.error('Failed to parse GoatCounter response', e);
-                  }
-                });
-                r.open('GET', 'https://pedromartinezduran.goatcounter.com/counter/' +
-                  encodeURIComponent(path) + '.json');
-                r.send();
-              }
-              // Wait a bit to ensure GoatCounter has set get_data()
-              let attempts = 0;
-              const t = setInterval(function() {
-                attempts++;
-                if (window.goatcounter && window.goatcounter.get_data) {
-                  clearInterval(t);
-                  updateViews();
-                } else if (attempts > 50) {
-                  clearInterval(t);
-                  console.error('GoatCounter get_data not available after 5 seconds');
-                }
-              }, 100);
-            })();
+          // Contador de visitas (GoatCounter): total de la web y visitas de la página actual
+          document.addEventListener('DOMContentLoaded', function () {
+            function show(selector, path) {
+              const el = document.querySelector(selector);
+              if (!el) return;
+              // Una página sin visitas responde 404, pero con {"count": "0"}
+              fetch('https://pedromartinezduran.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { el.textContent = data.count; })
+                .catch(function () {});
+            }
+            show('#gc-visitors', 'TOTAL');
+            show('#page-views-value', location.pathname);
+          });
           </script>
     filters:
       - fontawesome
