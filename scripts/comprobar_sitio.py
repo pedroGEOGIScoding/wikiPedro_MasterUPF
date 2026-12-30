@@ -75,6 +75,8 @@ def main():
                     broken.setdefault(link, rel)
 
     missing = [p for p in REQUIRED if not exists(os.path.join(SITE, p))]
+    unprotected = [p for p in REQUIRED if exists(os.path.join(SITE, p))
+                   and 'id="proteger-contenido"' not in open(os.path.join(SITE, p), encoding="utf-8").read()]
     for title, found in (("Enlaces o recursos internos rotos", broken),
                          ("Imágenes sin texto alternativo", no_alt)):
         if found:
@@ -83,8 +85,10 @@ def main():
                 print(f"  {item}  (en {where})")
     if missing:
         print("\nFaltan páginas principales:", ", ".join(missing))
+    if unprotected:
+        print("\nPáginas sin protección de contenido:", ", ".join(unprotected))
     print(f"\n{pages} páginas revisadas.")
-    if broken or no_alt or missing or not pages:
+    if broken or no_alt or missing or unprotected or not pages:
         sys.exit("La comprobación ha fallado: no se publica.")
     print("Todo correcto.")
 
