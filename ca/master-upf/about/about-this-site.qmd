@@ -9,6 +9,40 @@ lightbox:
   loop: false
 ---
 
+# Estat actual del lloc
+
+*Actualitzat el 30 de desembre de 2026.*
+
+[pedroprofe.cat](https://pedroprofe.cat/) va començar com el meu portafolis del màster de professorat de secundària a la Universitat Pompeu Fabra i avui és, a més, el lloc on reuneixo material per a les meves classes de matemàtiques.
+
+## Què hi ha al web
+
+- **Màster**: mòduls de fonaments i d'especialitat, pràcticum i treball final.
+- **Matemàtiques de 1r de Batxillerat CCSS**: nombres reals, polinomis, equacions, sistemes, funcions, límits, derivades i les seves aplicacions.
+- **Matemàtiques de 2n de Batxillerat CCSS**: matrius, determinants, sistemes i inequacions.
+- **Estadística de 2n de Batxillerat**: estadística unidimensional i bidimensional, combinatòria i probabilitat.
+- **Calculadores i entrenadors**: notació científica, radicals i MCD i mcm (en els tres idiomes); límits, derivades, representació de funcions i fraccions algebraiques (castellà i català); i logaritmes neperians (castellà).
+- **Recursos i arxius**: recursos didàctics, enllaços i documents.
+
+El web és en català (idioma principal), castellà i anglès. Alguns documents només existeixen en castellà.
+
+## Darrers canvis (desembre de 2026)
+
+- Noves calculadores i entrenadors, i una pràctica de derivades.
+- Selector d'idioma que només ofereix les versions que existeixen i manté la secció on ets.
+- Millor lectura al mòbil i correccions de fórmules i traduccions.
+- Portada més lleugera, amb un text de presentació nou.
+- Comptador amb el total de visites i les de cada pàgina.
+- Descripcions a les imatges i pàgines sense acabar amagades.
+- Mapes del lloc enviats a Google Search Console.
+- Revisió automàtica del web abans de cada publicació.
+
+## Amb què està fet
+
+Està escrit amb [Quarto](https://quarto.org/){target="_blank"}, es publica amb GitHub Actions a GitHub Pages, fa servir el domini propi `pedroprofe.cat` i compta les visites amb [GoatCounter](https://www.goatcounter.com/){target="_blank"}. El codi és al [repositori del projecte](https://github.com/pedroGEOGIScoding/wikiPedro_MasterUPF){target="_blank"}.
+
+---
+
 # Publiqueu un lloc web de Quarto a les pàgines de GitHub amb GitHub Actions
 
 Aquesta guia ofereix una guia completa per crear i publicar un lloc web de Quarto a les pàgines de GitHub mitjançant GitHub Actions per al desplegament automatitzat.
@@ -129,7 +163,7 @@ Creeu un fitxer `.gitignore` per excloure fitxers innecessaris:
 .DS_Store
 ```
 
-El directori `_site` el generarà GitHub Actions, de manera que no ho confirmem.
+El directori `_site` el generarà GitHub Actions, de manera que no l'afegim al repositori.
 
 ## Creeu el repositori a GitHub
 
@@ -208,7 +242,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
@@ -219,7 +253,7 @@ jobs:
         run: quarto render
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -232,7 +266,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 ```
 
 ### Comprensió del flux de treball
@@ -248,10 +282,10 @@ jobs:
 
 **Accions clau utilitzades:**
 
-- [`actions/checkout@v4`](https://github.com/actions/checkout){target="_blank"}: Baixeu el vostre repositori
+- [`actions/checkout@v7`](https://github.com/actions/checkout){target="_blank"}: Baixeu el vostre repositori
 - [`quarto-dev/quarto-actions/setup@v2`](https://github.com/quarto-dev/quarto-actions){target="_blank"}: instal·leu Quarto
-- [`actions/upload-pages-artifact@v3`](https://github.com/actions/upload-pages-artifact){target="_blank"}: carregueu el lloc per al desplegament
-- [`actions/deploy-pages@v4`](https://github.com/actions/deploy-pages){target="_blank"}: desplega a les pàgines de GitHub
+- [`actions/upload-pages-artifact@v5`](https://github.com/actions/upload-pages-artifact){target="_blank"}: carregueu el lloc per al desplegament
+- [`actions/deploy-pages@v5`](https://github.com/actions/deploy-pages){target="_blank"}: desplega a les pàgines de GitHub
 
 ## Implementeu el vostre lloc web
 
@@ -390,7 +424,7 @@ Les rutes absolutes com `/images/about/pedro.jpg` no funcionen a GitHub Pages qu
 
 - Assegureu-vos que el fitxer de flux de treball estigui al directori `.github/workflows/`
 - Comproveu que el fitxer tingui l'extensió `.yml` o `.yaml`
-- Confirmeu que heu premut a la branca "principal".
+- Comproveu que heu pujat els canvis a la branca `main`.
 - Proveu d'activar-lo manualment: **Accions** → **Nom del flux de treball** → **Executar el flux de treball**
 
 #### Problema: Canvis No Apareixen a GitHub Pages
@@ -429,7 +463,7 @@ Actualitzeu `.github/workflows/publish.yml` per incloure la configuració de Pyt
 
 ```yaml
 - name: Set up Python
-  uses: actions/setup-python@v5
+  uses: actions/setup-python@v7
   with:
     python-version: '3.11'
 
@@ -519,7 +553,8 @@ wikiPedro_MasterUPF/
 │   └── *.qmd
 ├── scripts/
 │   ├── una_copia_documentos.py
-│   └── selector_idiomas.py
+│   ├── selector_idiomas.py
+│   └── comprobar_sitio.py
 └── .github/workflows/deploy-quarto.yml
 ```
 
@@ -544,7 +579,7 @@ Quarto genera cada idioma per separat, de manera que cap versió no sap quines p
 3. Assenyala l'idioma actiu.
 4. Afegeix les etiquetes `hreflang`, que indiquen als cercadors les versions de cada pàgina (la catalana és la predeterminada).
 
-Els enllaços són normals i relatius: es poden obrir en una altra pestanya i no depenen de JavaScript propi. La pàgina d'error 404 enllaça amb les portades de cada idioma.
+Els enllaços són normals i relatius: es poden obrir en una altra pestanya i funcionen sense JavaScript. Un petit script hi afegeix la secció i els paràmetres de la pàgina actual, perquè en canviar d'idioma continuïs al mateix punt. La pàgina d'error 404 enllaça amb les portades de cada idioma.
 
 #### El menú a `_website.yml`
 
@@ -580,6 +615,7 @@ A la previsualització, el menú d'idiomes només porta a les portades. Per prov
 quarto render es && quarto render ca && quarto render en
 python3 scripts/una_copia_documentos.py docs
 python3 scripts/selector_idiomas.py docs
+python3 scripts/comprobar_sitio.py docs
 python3 -m http.server -d docs      # http://localhost:8000
 ```
 
@@ -590,12 +626,16 @@ Quan es pugen canvis a la branca `master`, GitHub Actions publica el lloc en aqu
 1. Genera la versió castellana, la catalana i l'anglesa.
 2. Deixa una sola còpia dels documents (`una_copia_documentos.py`).
 3. Escriu el selector d'idioma (`selector_idiomas.py`).
-4. Publica la carpeta `docs/` a GitHub Pages.
+4. Revisa el lloc (`comprobar_sitio.py`): si hi ha un enllaç intern trencat, una imatge sense text alternatiu o falta una portada, s'atura i continua en línia la versió anterior.
+5. Publica la carpeta `docs/` a GitHub Pages.
+
+El procés triga uns 20-25 minuts. Les pàgines sense acabar porten `draft: true` a la capçalera i no apareixen als menús ni al cercador.
 
 La carpeta `docs/` no es desa al repositori: la genera el mateix procés.
 
 ### Solució de Problemes
 
+- **Els canvis no es publiquen:** obre la pestanya Actions de GitHub; la comprovació indica quin enllaç o imatge falla.
 - **Un idioma surt com a «no disponible» i la traducció existeix:** comprova que la ruta i el nom del fitxer coincideixen i que la pàgina s'ha generat.
 - **El menú només porta a les portades:** falta executar `selector_idiomas.py` després de generar el lloc.
 - **La publicació falla amb «el menú de idiomas no tiene las tres opciones con data-lang»:** revisa el menú del `_website.yml` d'aquest idioma.

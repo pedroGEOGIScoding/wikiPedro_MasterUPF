@@ -9,6 +9,40 @@ lightbox:
   loop: false
 ---
 
+# Estado actual del sitio
+
+*Actualizado el 30 de diciembre de 2026.*
+
+[pedroprofe.cat](https://pedroprofe.cat/) empezó como mi portafolio del máster de profesorado de secundaria en la Universitat Pompeu Fabra y hoy es, además, el sitio donde reúno material para mis clases de matemáticas.
+
+## Qué hay en la web
+
+- **Máster**: módulos de fundamentos y de especialidad, prácticum y trabajo final.
+- **Matemáticas de 1.º de Bachillerato CCSS**: números reales, polinomios, ecuaciones, sistemas, funciones, límites, derivadas y sus aplicaciones.
+- **Matemáticas de 2.º de Bachillerato CCSS**: matrices, determinantes, sistemas e inecuaciones.
+- **Estadística de 2.º de Bachillerato**: estadística unidimensional y bidimensional, combinatoria y probabilidad.
+- **Calculadoras y entrenadores**: notación científica, radicales y MCD y mcm (en los tres idiomas); límites, derivadas, representación de funciones y fracciones algebraicas (castellano y catalán); y logaritmos neperianos (castellano).
+- **Recursos y archivos**: recursos didácticos, enlaces y documentos.
+
+La web está en catalán (idioma principal), castellano e inglés. Algunos documentos solo existen en castellano.
+
+## Últimos cambios (diciembre de 2026)
+
+- Nuevas calculadoras y entrenadores, y una práctica de derivadas.
+- Selector de idioma que solo ofrece las versiones que existen y mantiene la sección donde estás.
+- Mejor lectura en el móvil y correcciones de fórmulas y traducciones.
+- Portada más ligera, con un texto de presentación nuevo.
+- Contador con el total de visitas y las de cada página.
+- Descripciones en las imágenes y páginas sin terminar ocultas.
+- Mapas del sitio enviados a Google Search Console.
+- Revisión automática de la web antes de cada publicación.
+
+## Con qué está hecha
+
+Está escrita con [Quarto](https://quarto.org/){target="_blank"}, se publica con GitHub Actions en GitHub Pages, usa el dominio propio `pedroprofe.cat` y cuenta las visitas con [GoatCounter](https://www.goatcounter.com/){target="_blank"}. El código está en el [repositorio del proyecto](https://github.com/pedroGEOGIScoding/wikiPedro_MasterUPF){target="_blank"}.
+
+---
+
 # Publicar un Sitio Web Quarto en GitHub Pages con GitHub Actions
 
 Esta guía proporciona un recorrido completo para crear y publicar un sitio web Quarto en GitHub Pages utilizando GitHub Actions para el despliegue automatizado.
@@ -208,7 +242,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
@@ -219,7 +253,7 @@ jobs:
         run: quarto render
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -232,7 +266,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 ```
 
 ### Entendiendo el Flujo de Trabajo
@@ -248,10 +282,10 @@ jobs:
 
 **Acciones clave utilizadas:**
 
-- [`actions/checkout@v4`](https://github.com/actions/checkout){target="_blank"}: Descarga tu repositorio
+- [`actions/checkout@v7`](https://github.com/actions/checkout){target="_blank"}: Descarga tu repositorio
 - [`quarto-dev/quarto-actions/setup@v2`](https://github.com/quarto-dev/quarto-actions){target="_blank"}: Instala Quarto
-- [`actions/upload-pages-artifact@v3`](https://github.com/actions/upload-pages-artifact){target="_blank"}: Sube el sitio para el despliegue
-- [`actions/deploy-pages@v4`](https://github.com/actions/deploy-pages){target="_blank"}: Despliega en GitHub Pages
+- [`actions/upload-pages-artifact@v5`](https://github.com/actions/upload-pages-artifact){target="_blank"}: Sube el sitio para el despliegue
+- [`actions/deploy-pages@v5`](https://github.com/actions/deploy-pages){target="_blank"}: Despliega en GitHub Pages
 
 ## Desplegar tu Sitio Web
 
@@ -429,7 +463,7 @@ Actualiza `.github/workflows/publish.yml` para incluir la configuración de Pyth
 
 ```yaml
 - name: Set up Python
-  uses: actions/setup-python@v5
+  uses: actions/setup-python@v7
   with:
     python-version: '3.11'
 
@@ -519,7 +553,8 @@ wikiPedro_MasterUPF/
 │   └── *.qmd
 ├── scripts/
 │   ├── una_copia_documentos.py
-│   └── selector_idiomas.py
+│   ├── selector_idiomas.py
+│   └── comprobar_sitio.py
 └── .github/workflows/deploy-quarto.yml
 ```
 
@@ -544,7 +579,7 @@ Quarto genera cada idioma por separado, así que ninguna versión sabe qué pág
 3. Señala el idioma activo.
 4. Añade las etiquetas `hreflang`, que indican a los buscadores las versiones de cada página (la catalana es la predeterminada).
 
-Los enlaces son normales y relativos: se pueden abrir en otra pestaña y no dependen de JavaScript propio. La página de error 404 enlaza con las portadas de cada idioma.
+Los enlaces son normales y relativos: se pueden abrir en otra pestaña y funcionan sin JavaScript. Un pequeño script añade la sección y los parámetros de la página actual, para que al cambiar de idioma sigas en el mismo punto. La página de error 404 enlaza con las portadas de cada idioma.
 
 #### El menú en `_website.yml`
 
@@ -580,6 +615,7 @@ En la vista previa, el menú de idiomas solo lleva a las portadas. Para probar e
 quarto render es && quarto render ca && quarto render en
 python3 scripts/una_copia_documentos.py docs
 python3 scripts/selector_idiomas.py docs
+python3 scripts/comprobar_sitio.py docs
 python3 -m http.server -d docs      # http://localhost:8000
 ```
 
@@ -590,12 +626,16 @@ Al subir cambios a la rama `master`, GitHub Actions publica el sitio en este ord
 1. Genera la versión castellana, la catalana y la inglesa.
 2. Deja una sola copia de los documentos (`una_copia_documentos.py`).
 3. Escribe el selector de idioma (`selector_idiomas.py`).
-4. Publica la carpeta `docs/` en GitHub Pages.
+4. Revisa el sitio (`comprobar_sitio.py`): si hay un enlace interno roto, una imagen sin texto alternativo o falta una portada, se detiene y sigue en línea la versión anterior.
+5. Publica la carpeta `docs/` en GitHub Pages.
+
+El proceso tarda unos 20-25 minutos. Las páginas sin terminar llevan `draft: true` en la cabecera y no aparecen en los menús ni en el buscador.
 
 La carpeta `docs/` no se guarda en el repositorio: la genera el propio proceso.
 
 ### Solución de Problemas
 
+- **Los cambios no se publican:** abre la pestaña Actions de GitHub; la comprobación indica qué enlace o imagen falla.
 - **Un idioma sale como «no disponible» y la traducción existe:** comprueba que la ruta y el nombre del archivo coinciden y que la página se ha generado.
 - **El menú solo lleva a las portadas:** falta ejecutar `selector_idiomas.py` después de generar el sitio.
 - **La publicación falla con «el menú de idiomas no tiene las tres opciones con data-lang»:** revisa el menú del `_website.yml` de ese idioma.
