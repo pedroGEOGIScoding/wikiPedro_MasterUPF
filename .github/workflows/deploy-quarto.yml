@@ -32,11 +32,6 @@ jobs:
         with:
           version: 'release'
 
-      - name: Install Python dependencies
-        run: |
-          python3 -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
       - name: Render Spanish version (/es)
         run: |
           cd es
@@ -60,6 +55,9 @@ jobs:
 
       - name: Write the language selector
         run: python3 scripts/selector_idiomas.py docs
+
+      - name: Check the site before publishing
+        run: python3 scripts/comprobar_sitio.py docs
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

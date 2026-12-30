@@ -1,176 +1,59 @@
-# Wiki Master UPF - Multilingual Quarto Website
+# pedroprofe.cat
 
-Personal website documenting my journey through the Master's Degree in Secondary Education Teaching at Universitat Pompeu Fabra.
+Source of [pedroprofe.cat](https://pedroprofe.cat/): Pedro Martínez Duran's portfolio of the Master's Degree in Secondary Education Teaching (Universitat Pompeu Fabra) and interactive maths resources for Secondary and Baccalaureate students.
 
-## ✨ Features
+## Languages
 
-- **🌐 Multilingual:** Available in Spanish, Catalan, and English
-- **🖼️ Optimized Images:** Lazy loading for improved performance
-- **🔍 Lightbox Gallery:** Interactive image viewing with fade effects
-- **📱 Responsive Design:** Mobile-friendly layout
-- **🚀 Auto-deployment:** GitHub Actions workflow for automatic publishing
-- **🔄 Translation Scripts:** Automated content translation tools
+Each language is an independent [Quarto](https://quarto.org/) website.
 
-## 🌐 Languages
+| Folder | Language | Published at |
+|--------|----------|--------------|
+| `ca/`  | Catalan (default) | `/` |
+| `es/`  | Spanish | `/es/` |
+| `en/`  | English | `/en/` |
 
-This site is available in three languages:
-- **🇪🇸 Spanish (Español)** - Default language (root)
-- **🇨🇦 Catalan (Català)** - `/ca/`
-- **🇬🇧 English** - `/en/`
+All three render into `docs/`, which is generated and not committed. Spanish has some pages that the other two do not; the language menu marks those as not available.
 
-## 📁 Project Structure
+## Build locally
 
-```
-wiki_MasterUPF/
-├── es/              # Spanish content (renders to /docs/)
-├── ca/              # Catalan content (renders to /docs/ca/)
-├── en/              # English content (renders to /docs/en/)
-├── docs/            # Rendered output (published to GitHub Pages)
-├── python_codes/    # Translation scripts
-└── .github/
-    └── workflows/
-        └── deploy-quarto.yml  # GitHub Actions deployment
-```
+You need Quarto and Python 3.
 
-## 🚀 Local Development
-
-### Prerequisites
-- [Quarto](https://quarto.org/docs/get-started/)
-- Python 3.x (for translation scripts)
-
-Install the Python dependencies for the translation scripts:
 ```bash
-pip install -r requirements.txt
+(cd es && quarto render)
+(cd ca && quarto render)
+(cd en && quarto render)
+python3 scripts/una_copia_documentos.py docs
+python3 scripts/selector_idiomas.py docs
+python3 scripts/comprobar_sitio.py docs
 ```
 
-### Rendering the Site
+To preview one language while editing: `cd ca && quarto preview`.
 
-**Render all languages:**
-```bash
-# Spanish (default)
-cd es && quarto render && cd ..
+## Scripts
 
-# Catalan
-cd ca && quarto render && cd ..
+- `scripts/una_copia_documentos.py`: keeps a single published copy of the documents shared by the three languages.
+- `scripts/selector_idiomas.py`: writes the language menu of every page (only existing versions, keeping the current section) and the `hreflang` tags.
+- `scripts/comprobar_sitio.py`: checks the built site.
+- `python_codes/`: optional machine-translation helpers, see `python_codes/notes-of-use.qmd`. They need `pip install -r requirements.txt`. Review their output before publishing.
 
-# English
-cd en && quarto render && cd ..
-```
+## Publishing
 
-**Preview the site:**
-```bash
-cd es
-quarto preview
-```
+Every push to `master` runs `.github/workflows/deploy-quarto.yml` and publishes to GitHub Pages (about 25 minutes). The publication **stops, and the previous version stays online**, if the check finds:
 
-## 🔄 Translation Workflow
+- a broken internal link, image, document, style or script,
+- an image without alternative text,
+- a missing home page in any language.
 
-### Batch Translation
+It does not test external links or the behaviour of the interactive tools.
 
-**Translate all Catalan files:**
-```bash
-cd ca
-python3 ../python_codes/translate_to_catalan.py
-```
+## Editing content
 
-**Translate all English files:**
-```bash
-cd en
-python3 ../python_codes/translate_to_english.py
-```
+- Add alternative text to every image: `![](/images/x.webp){fig-alt="Description" loading="lazy"}`.
+- Prefer WebP images no wider than 1600 px.
+- Unfinished pages carry `draft: true` in their header, which leaves them out of menus and search. Remove the line to publish them.
 
-### Single File Translation
+## License
 
-**Translate a single Catalan file:**
-```bash
-cd ca
-python3 ../python_codes/translate_single_file.py <filename.qmd>
-```
-
-**Translate a single English file:**
-```bash
-cd en
-python3 ../python_codes/translate_single_file_en.py <filename.qmd>
-```
-
-## 📦 Deployment
-
-The site automatically deploys to GitHub Pages when you push to the `main` or `master` branch using GitHub Actions.
-
-### Manual Deployment Steps:
-
-1. **Enable GitHub Pages:**
-   - Go to repository Settings → Pages
-   - Source: GitHub Actions
-
-2. **Push changes:**
-   ```bash
-   git add .
-   git commit -m "Update content"
-   git push origin main
-   ```
-
-3. **Monitor deployment:**
-   - Check the Actions tab in your GitHub repository
-
-## 🛠️ Configuration Files
-
-Each language folder contains:
-- `_quarto.yml` - Quarto project configuration
-- `_website.yml` - Website structure and navigation
-- `_format.yml` - Output format settings
-- `_brand.yml` - Branding and styling
-
-Each `.qmd` file includes lightbox configuration in YAML front matter:
-```yaml
-lightbox:
-  match: auto
-  effect: fade
-  desc-position: bottom
-  loop: false
-```
-
-## 🖼️ Image Optimization
-
-All **39 images** across **57 `.qmd` files** (19 per language) are optimized with:
-
-- **Lazy Loading:** `loading="lazy"` attribute for improved page load performance
-- **Lightbox Gallery:** Automatic lightbox functionality with:
-  - `match: auto` - Automatically detects images
-  - `effect: fade` - Smooth fade transition
-  - `desc-position: bottom` - Description at bottom
-  - `loop: false` - No continuous loop
-- **Group Organization:** Images grouped by page filename (e.g., `group="intro-master-upf"`)
-
-### Adding Images
-
-When adding new images to `.qmd` files:
-
-```markdown
-![Alt text](/path/to/image.png){ group="filename" loading="lazy" }
-```
-
-Replace `filename` with the name of your `.qmd` file (without extension).
-
-## 📝 Adding Content
-
-1. Add content to the Spanish version in `/es/`
-2. Copy the file structure to `/ca/` and `/en/`
-3. Run translation scripts or manually translate
-4. Ensure all images include `group` and `loading="lazy"` attributes
-5. Render all versions
-6. Commit and push
-
-## 🔗 Links
-
-- **Live Site:** [Your GitHub Pages URL]
-- **Repository:** https://github.com/pedromartinezduran/wiki_MasterUPF
-- **UPF Master Program:** [Program URL]
-
-## 📄 License
-
-Copyright 2025, Pedro Martinez Duran
-
----
+Content under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Copyright Pedro Martínez Duran.
 
 *Per aspera, ad astra*
