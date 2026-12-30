@@ -15,7 +15,7 @@ from urllib.parse import unquote, urlsplit
 
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "docs")
 HOSTS = ("", "pedroprofe.cat", "www.pedroprofe.cat")
-REQUIRED = ["index.html", "es/index.html", "en/index.html", "404.html"]
+REQUIRED = ["index.html", "es/index.html", "en/index.html", "404.html", "es/404.html", "en/404.html"]
 TAGS = {"a": "href", "link": "href", "img": "src", "script": "src",
         "iframe": "src", "embed": "src", "source": "src", "object": "data"}
 

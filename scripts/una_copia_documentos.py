@@ -4,7 +4,8 @@
 Se ejecuta después de renderizar los tres idiomas. Los archivos de docs/es/files
 y docs/en/files que son idénticos a los de docs/files se eliminan, los enlaces
 de las páginas se reescriben para apuntar a la copia única y la página 404
-redirige las direcciones antiguas (/es/files/... y /en/files/...).
+redirige las direcciones antiguas (/es/files/... y /en/files/...) y lleva las
+direcciones inexistentes de /es y /en a la página de error de su idioma.
 Los documentos que solo existen en un idioma, o que son distintos, no se tocan.
 """
 import filecmp
@@ -24,7 +25,10 @@ MARK = "<!-- redireccion-documentos -->"
 REDIRECT = MARK + """<script>
 (function(){
   var m = location.pathname.match(/^\\/(es|en)\\/files\\/(.+)$/);
-  if (m) location.replace('/files/' + m[2] + location.search + location.hash);
+  if (m) { location.replace('/files/' + m[2] + location.search + location.hash); return; }
+  // GitHub Pages solo usa la 404 de la raíz (catalán): llevar a la del idioma
+  var l = location.pathname.match(/^\\/(es|en)(\\/|$)/);
+  if (l && location.pathname !== '/' + l[1] + '/404.html') location.replace('/' + l[1] + '/404.html');
 })();
 </script>"""
 
