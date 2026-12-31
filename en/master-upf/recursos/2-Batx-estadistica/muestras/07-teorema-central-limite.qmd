@@ -1,0 +1,120 @@
+---
+title: "Topic 6.8 Central limit theorem"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 07-teorema-central-limite
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The central limit theorem for sums and means, what it states and what it does not, and the n greater than 30 rule, with a simulator, examples and activities with solutions."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+In all the previous sections the bell curve has appeared, even when the population looks nothing like it. The reason is the **central limit theorem** (CLT).
+
+::: {.callout-important}
+## What you will learn here
+
+1. The statement of the CLT for sums and for means.
+2. What the theorem states and what it does **not**.
+3. What the rule $n>30$ really means.
+:::
+
+## The statement
+
+::: {.callout-note}
+## Central limit theorem
+
+Let $X_1, X_2, \dots, X_n$ be a simple random sample from a population with mean $\mu$ and standard deviation $\sigma$. For large $n$, approximately:
+
+- **Sums:** $S_n=X_1+\dots+X_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$.
+- **Means:** $\bar X=\dfrac{S_n}{n}\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$.
+
+In practice $n$ is considered large if $n>30$. If the population is already normal, the results are exact for any $n$.
+:::
+
+### Applet · The CLT in action {.unnumbered}
+
+::: {#panel-tcl .applet-panel data-applet-est6="tcl"}
+:::
+
+## What it says and what it does not
+
+| The CLT **does** state | The CLT does **not** state |
+|---|---|
+| That the distribution of $\bar X$ approaches a normal | That individual data become normal |
+| That the approximation improves as $n$ grows | That it is perfect with $n=30$ |
+| That it works without knowing the shape of the population | That it works without random sampling |
+| That the mean of the means is $\mu$ | That the standard deviation of $\bar X$ is $\sigma$ |
+
+For example, the incomes of a population are very skewed, with a long tail to the right. If we take 10,000 samples of 50 people and plot the 10,000 means, we get an almost symmetric bell. The population **is still skewed**: what has become nearly normal is the distribution of the statistic.
+
+## About the rule $n>30$
+
+It is the criterion used in exams, but it is a practical convention, not a theorem:
+
+- If the population is symmetric with no extreme values, the approximation may be good with far fewer than 30.
+- If it is very skewed or has extreme values, 30 may not be enough.
+- If it is normal, no condition on $n$ is needed.
+
+## Worked examples
+
+### Worked example: daily messages {.unnumbered}
+
+**Question.** The number of messages a person receives per day has mean 38 and standard deviation 12. The variable is discrete and skewed. In a sample of 36 people, what is the probability that the mean is below 35?
+
+**Step 1.** The population is not normal, but $n=36>30$: by the CLT, $\bar X$ is approximately normal.
+
+**Step 2.** $\sigma_{\bar X}=12/\sqrt{36}=2$, so $\bar X\sim N(38;\ 2)$.
+
+**Step 3.** $P(\bar X<35)=P(Z<-1.5)=1-0.9332=0.0668$.
+
+### Worked example: four coins {.unnumbered}
+
+**Question.** 4 coins are tossed and the heads counted. This is done in batches of 100 repetitions. What is the probability that the mean number of heads in a batch exceeds 2.17?
+
+**Step 1.** The number of heads is $X\sim B(4;\ 0.5)$, with $\mu=np=2$ and $\sigma=\sqrt{npq}=1$. It takes only five values: it is not normal.
+
+**Step 2.** Each batch is a sample of size $100>30$: $\bar X\sim N(2;\ 0.1)$.
+
+**Step 3.** $P(\bar X>2.17)=P(Z>1.7)=1-0.9554=0.0446$.
+
+::: {.callout-tip}
+## Going further: continuity correction
+
+The mean can only take values in steps of one hundredth. Computed exactly with the binomial, the probability is about $4.00\%$. The gap from $4.46\%$ comes from approximating a discrete variable by a continuous one; with the continuity correction you get almost the exact value. It is not usually required in this topic.
+:::
+
+## Activities with solutions {.unnumbered}
+
+**1.** A die is rolled 100 times. Given that one roll has $\mu=3.5$ and $\sigma\approx 1.71$, find the probability that the mean exceeds 3.8.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\sigma_{\bar X}=1.71/10=0.171$ and $z=0.3/0.171\approx 1.75$: $P(Z>1.75)=1-0.9599=0.0401$.
+:::
+
+**2.** Can the normal be applied to the mean of 10 values from a very skewed population? And to 10 values from a normal population?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+In the first case there are no guarantees ($n=10$ is small). In the second, yes, and exactly.
+:::
+
+## Quick review
+
+- The CLT is about **means and sums**, not single values.
+- Practical criterion: $n>30$.
+- It requires **random sampling**.

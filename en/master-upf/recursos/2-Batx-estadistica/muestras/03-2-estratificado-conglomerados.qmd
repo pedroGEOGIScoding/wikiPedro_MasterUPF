@@ -1,0 +1,189 @@
+---
+title: "Topic 6.3 Stratified, cluster and non-random sampling"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 03-2-estratificado-conglomerados
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Stratified sampling with equal and proportional allocation, cluster sampling and non-random sampling, with examples, activities with solutions and applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Many populations are divided into groups: school years, districts, shifts. That structure can be used to choose better, or to spend less.
+
+- How do I make sure every group is well represented?
+- What if I cannot travel to every group?
+- What happens when chance does not decide?
+
+::: {.callout-important}
+## What you will learn here
+
+1. **Stratified** sampling, with equal and proportional allocation.
+2. **Cluster** sampling and how it differs from stratified sampling.
+3. The main **non-random** methods and their risks.
+:::
+
+## Stratified sampling
+
+::: {.callout-note}
+## Definition
+
+The population is divided into groups called **strata**, **homogeneous inside** in what is studied and **different from one another**. Then a simple random sample is taken **within each stratum**.
+:::
+
+To split a sample of size $n$ among $k$ strata of sizes $N_1, \dots, N_k$ (**allocation**):
+
+| Allocation | How many are taken from stratum $i$ |
+|---|:---:|
+| **Equal** | $n_i=\dfrac{n}{k}$ |
+| **Proportional** | $n_i=\dfrac{N_i}{N}\cdot n$ |
+
+In both cases, $n_1+n_2+\dots+n_k=n$.
+
+### Worked example: a concert {.unnumbered}
+
+**Question.** 1,500 people attend a concert: 750 with full-price tickets, 500 with reduced tickets and 250 with invitations. Split a sample of 60.
+
+**Step 1. Equal.** $n_i=60/3=20$ from each group.
+
+**Step 2. Proportional.** The sampling fraction is $60/1{,}500=0.04$. Take $750\cdot 0.04=30$, $500\cdot 0.04=20$ and $250\cdot 0.04=10$.
+
+**Check.** $30+20+10=60$.
+
+### Worked example: when decimals appear {.unnumbered}
+
+**Question.** A school has 1,300 students: 426 in Year 7, 359 in Year 8, 267 in Year 9, 133 in Year 10 and 115 in Baccalaureate. Choose 100 by proportional stratified sampling.
+
+**Step 1.** The fraction is $100/1{,}300$. Apply it to each stratum.
+
+**Step 2.** Take the integer parts and give the missing individuals to the strata with the **largest decimal part**.
+
+| Stratum | $N_i$ | Exact value | Final $n_i$ |
+|---|:---:|:---:|:---:|
+| Year 7 | 426 | 32.77 | **33** |
+| Year 8 | 359 | 27.62 | **28** |
+| Year 9 | 267 | 20.54 | **20** |
+| Year 10 | 133 | 10.23 | **10** |
+| Baccalaureate | 115 | 8.85 | **9** |
+| **Total** | 1,300 | 100 | **100** |
+
+The integer parts add up to $32+27+20+10+8=97$. The 3 missing go to Baccalaureate ($0.85$), Year 7 ($0.77$) and Year 8 ($0.62$).
+
+::: {.callout-warning}
+## Compulsory check
+
+Rounding each value separately would give 101. The final column must add up to exactly $n$.
+:::
+
+### Applet · Stratified allocation {.unnumbered}
+
+::: {#panel-estratificado .applet-panel data-applet-est6="estratificado"}
+:::
+
+## Cluster sampling
+
+::: {.callout-note}
+## Definition
+
+The population is divided into groups called **clusters**, **heterogeneous inside** and **similar to one another**: each is like a miniature population. **Some groups are drawn** and all their members, or a random sample within them, are studied.
+:::
+
+**Example.** To study the reading habits of final-year students in a county with 35 schools, 6 schools are drawn and all their final-year students are surveyed. Only 6 centres need to be visited. The risk is that, for example, all 6 turn out to be urban and rural students are left out.
+
+## Stratified versus cluster
+
+| | **Stratified** | **Cluster** |
+|---|---|---|
+| The groups are | Homogeneous inside, different from one another | Heterogeneous inside, similar to one another |
+| What is chosen | Individuals from **all** groups | **Some** groups |
+| Used to | Gain precision | Reduce cost and travel |
+
+::: {.callout-warning}
+## Splitting into groups is not enough
+
+If you split the population into men and women and draw people **from both** groups, you are stratifying, not using clusters. The key question is: do individuals from all groups take part, or only from some groups drawn at random?
+:::
+
+### Applet · Four ways to choose {.unnumbered}
+
+::: {#panel-metodos .applet-panel data-applet-est6="metodosMuestreo"}
+:::
+
+## Non-random sampling
+
+| Method | What it consists of | Advantage | Main risk |
+|---|---|---|---|
+| **Convenience** (accidental) | Ask whoever is at hand | Quick and cheap | Very likely not representative |
+| **Voluntary** response | Whoever wants takes part | Almost no cost | Self-selection |
+| **Judgemental** (purposive) | An expert chooses | Useful for exploring | Depends on their judgement |
+| **Quota** | Quotas are set and the interviewer chooses within each | Controls the make-up | Bias when choosing |
+| **Snowball** | Each participant brings others | Reaches hard-to-find groups | Stays within one circle |
+
+::: {.callout-important}
+## Why it matters
+
+The formulas in the next sections, and the estimates in Topic 7, **require random sampling**. With a non-random sample the calculations can be written, but they do not mean what they seem to.
+:::
+
+### Applet · Which sampling is it? {.unnumbered}
+
+::: {#panel-tipo .applet-panel data-applet-est6="tipoMuestreo"}
+:::
+
+## Critical thinking: Literary Digest, 1936 {.unnumbered}
+
+The American magazine *Literary Digest* sent out about ten million questionnaires, received around 2.4 million replies and predicted that Roosevelt would clearly lose the election. Roosevelt won by a landslide. George Gallup, with a far smaller sample, picked the winner correctly.
+
+**What went wrong?** Addresses came from, among other sources, lists of subscribers and of telephone and car owners, which in the middle of the Great Depression over-represented better-off people. Also, only some replied, and replying was related to voting preference. These were millions of replies with **coverage bias** and **non-response bias** ([more information](https://en.wikipedia.org/wiki/The_Literary_Digest)).
+
+## Activities with solutions {.unnumbered}
+
+**1.** 350 men and 450 women attend an event. A proportional stratified sample of 80 is wanted. How many from each group?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$80\cdot\dfrac{350}{800}=35$ men and $80\cdot\dfrac{450}{800}=45$ women.
+:::
+
+**2.** A warehouse has 1,500 containers of three brands and a stratified sample of 75 with equal allocation is wanted. Explain how you would do it.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Each brand is a stratum. Number its containers and draw $75/3=25$ from each brand.
+:::
+
+**3.** A hall of residence has 5 very similar buildings, each housing students from every year. Explain how you would carry out: a) cluster sampling; b) stratified sampling.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) The buildings are the clusters: draw, say, 2 and study their residents. b) The year groups are the strata: draw residents from each year, in proportion to its size.
+:::
+
+**4.** A group of 13 villages wants to assess its recycling programme. Propose a design and justify it.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Open answer. If the villages are similar, clusters: draw some villages and study households there. If they differ a lot (size, type of collection), stratify by village and draw households in all of them.
+:::
+
+## Quick review
+
+- **Stratified**: random individuals from **all** strata.
+- **Proportional**: $n_i=\frac{N_i}{N}n$, and the sum must equal $n$.
+- **Cluster**: **groups** are drawn.
+- **Non-random**: the formulas of the topic cannot be applied.

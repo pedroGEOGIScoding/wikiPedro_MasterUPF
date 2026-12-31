@@ -1,0 +1,185 @@
+---
+title: "Tema 6.1 Població i mostra"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 01-poblacion-muestra
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què són la població, la mostra, l'individu i la mida mostral, quan es fa un cens i en què es diferencien un paràmetre i un estadístic, amb exemples, activitats amb solució i applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La teoria de mostres respon a una pregunta molt pràctica: **si només puc observar una part, què puc afirmar sobre el total, i amb quanta seguretat?**
+
+- Un institut d'opinió pregunta a 1 000 persones abans d'unes eleccions.
+- Una fàbrica revisa algunes peces, no totes.
+- Un laboratori assaja un medicament en un grup de pacients.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què són la **població**, la **mostra**, l'**individu** i la **mida**.
+2. Quan convé un **cens** i quan una mostra.
+3. La diferència entre **paràmetre** i **estadístic**, que ordena tot el tema.
+:::
+
+## El camí del tema
+
+Fins ara has treballat en dues direccions: en **estadística descriptiva** resumies unes dades que ja tenies; en **probabilitat** parties d'un model (binomial, normal) i calculaves probabilitats. La teoria de mostres uneix les dues coses.
+
+| Apartat | Pregunta que respon |
+|---|---|
+| [6.1 Població i mostra](01-poblacion-muestra.qmd) | Sobre qui vull saber i a qui observo? |
+| [6.2 Mostreig, representativitat i biaix](02-muestreo-representatividad.qmd) | Em puc fiar de la mostra? |
+| [6.3 Mostreig simple i sistemàtic](03-1-muestreo-simple-sistematico.qmd) | Com trio a l'atzar? |
+| [6.3 Estratificat i conglomerats](03-2-estratificado-conglomerados.qmd) | I si la població té grups? |
+| [6.4 Proporció mostral](04-distribucion-proporcion.qmd) | Com varia un percentatge? |
+| [6.5 Mitjana mostral](05-1-distribucion-media.qmd) | Com varia una mitjana? |
+| [6.6 Suma mostral](05-2-suma-muestral.qmd) | I si pregunten per un total? |
+| [6.7 Diferència de mitjanes](06-diferencia-medias.qmd) | Com comparo dos grups? |
+| [6.8 Teorema central del límit](07-teorema-central-limite.qmd) | Per què apareix sempre la normal? |
+| [6.9 PAU, resum i activitats](08-pau-resumen-actividades.qmd) | Com ho resolc a l'examen? |
+
+## Població, mostra i individu
+
+::: {.callout-note}
+## Definicions
+
+- **Població**: conjunt de tots els elements sobre els quals es vol estudiar alguna característica. La seva mida s'escriu $N$.
+- **Mostra**: part de la població que realment s'estudia. La seva **mida**, el nombre d'elements que la formen, s'escriu $n$.
+- **Individu** (o unitat estadística): cadascun dels elements de la població o de la mostra.
+:::
+
+Un individu no ha de ser una persona: pot ser una pila, un envàs, un arbre o un dia.
+
+### Exemple resolt: identificar cada element {.unnumbered}
+
+**Enunciat.** Un ajuntament vol saber quant triguen a arribar a la feina els veïns que treballen. Pregunta a 400 dels 41 300 que tenen feina.
+
+**Pas 1.** La població són **els veïns que treballen**: $N = 41\,300$.
+
+**Pas 2.** L'individu és cada veí amb feina.
+
+**Pas 3.** La mostra són les 400 persones preguntades: $n = 400$.
+
+**Pas 4.** La característica és el temps de desplaçament, una variable **quantitativa contínua**.
+
+::: {.callout-warning}
+## Error freqüent
+
+La població no és «tots els veïns», sinó «els veïns que treballen». Definir malament la població espatlla l'estudi des del principi, i cap càlcul posterior ho arregla.
+:::
+
+## Cens o mostra?
+
+L'ideal seria estudiar tota la població. Un estudi de **tots** els individus s'anomena **cens**. Sovint no és possible o no compensa:
+
+| Motiu | Exemple |
+|---|---|
+| La població és massa gran | Intenció de vot d'un país |
+| Costa massa diners o temps | Entrevistes personals a tota una ciutat |
+| Estudiar destrueix l'element | Comprovar quant dura una bombeta |
+| No es pot accedir a tots | Els peixos d'un llac |
+
+Si la població és petita, com una classe, el més raonable és el cens: n'hi ha prou amb l'estadística descriptiva. Quan s'estudia una mostra i es trasllada el resultat a la població, es fa **inferència estadística**, assumint un marge d'error.
+
+## Paràmetre i estadístic
+
+::: {.callout-note}
+## Definicions
+
+- Un **paràmetre** és un nombre que descriu la **població**. És fix, encara que gairebé sempre desconegut.
+- Un **estadístic** és un nombre que es calcula amb una **mostra**. Es coneix quan s'ha pres, però **canvia** d'una mostra a una altra.
+:::
+
+Els paràmetres se solen escriure amb lletres gregues i els estadístics amb lletres llatines.
+
+| Mesura | Població (paràmetre) | Mostra (estadístic) |
+|---|:---:|:---:|
+| Mitjana | $\mu$ | $\bar x$ |
+| Desviació típica | $\sigma$ | $s$ |
+| Proporció | $p$ | $\hat p$ |
+| Mida | $N$ | $n$ |
+
+::: {.callout-tip}
+## Majúscules i minúscules
+
+Escrivim $\bar X$ i $\hat P$ (majúscules) per a les **variables aleatòries**: allò que pot sortir en totes les mostres possibles. Escrivim $\bar x$ i $\hat p$ (minúscules) per al **nombre concret** que ha sortit a la nostra mostra.
+:::
+
+### Exemple resolt: les visites al gimnàs {.unnumbered}
+
+**Enunciat.** Un poliesportiu té 3 200 abonats. El registre d'accessos indica que hi van, de mitjana, 2,1 dies per setmana. Abans de tenir aquest registre, s'havia preguntat a 150 abonats a l'atzar i havia sortit una mitjana de 2,6 dies.
+
+**Pas 1.** La població són els 3 200 abonats i la mostra, els 150 preguntats.
+
+**Pas 2.** El 2,1 s'ha calculat amb **tots**: és un paràmetre, $\mu = 2{,}1$.
+
+**Pas 3.** El 2,6 surt de la mostra: és un estadístic, $\bar x = 2{,}6$.
+
+**Comentari.** La diferència no vol dir que el càlcul estigui malament. Pot ser fruit de l'atzar de la mostra o del fet que la gent recorda haver-hi anat més del que hi va anar.
+
+## Un paràmetre, molts estadístics
+
+Si l'estadístic canvia de mostra a mostra, se'l pot tractar com una **variable aleatòria** i estudiar-ne la distribució, que s'anomena **distribució en el mostreig**. Comprova-ho aquí abans de veure les fórmules.
+
+### Applet · Població i mostra {.unnumbered}
+
+::: {#panel-poblacion .applet-panel data-applet-est6="poblacionMuestra"}
+:::
+
+### Applet · Paràmetre o estadístic? {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-est6="parametroEstadistico"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Cens o mostra? Raona cada cas: a) la talla de samarreta dels 25 jugadors d'un club per encarregar equipacions; b) el pes mitjà de les síndries d'una collita de 40 tones; c) la resistència dels cascos d'un lot abans de vendre'ls.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) Cens: són pocs i cal la dada de cadascun. b) Mostra: pesar-les totes no compensa. c) Mostra: l'assaig trenca el casc, de manera que un cens no en deixaria cap per vendre.
+:::
+
+**2.** Una biblioteca vol saber quants llibres l'any llegeixen els seus 5 800 socis i envia un formulari a 300 triats a l'atzar. Indica la població, l'individu, la mida de la mostra, la característica i el tipus de variable.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Població: els 5 800 socis ($N = 5\,800$). Individu: cada soci. Mostra: els 300 triats ($n = 300$). Característica: nombre de llibres llegits l'any, variable quantitativa discreta. Si no contesten tots 300, la mida real és la dels que responen, i hi pot haver biaix.
+:::
+
+**3.** Digues si cada nombre és un paràmetre o un estadístic: a) el 48 % de 500 persones enquestades dona suport a una mesura; b) l'edat mitjana de les 135 persones del congrés d'una associació, calculada amb el cens; c) $s = 1{,}3$ cm en la longitud de 40 cargols d'una producció.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) Estadístic ($\hat p = 0{,}48$). b) Paràmetre, si la població estudiada són aquestes 135 persones. c) Estadístic.
+:::
+
+**4.** Un titular diu: «L'alçada mitjana del jovent català és de 172 cm». S'haurà mesurat tota la població? Què és, doncs, aquest nombre?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+És molt improbable que s'hagi mesurat tothom. Deu ser un estadístic $\bar x$ d'una mostra, usat per estimar el paràmetre $\mu$. Per valorar-lo caldria saber la mida de la mostra i com es va triar.
+:::
+
+## Repàs ràpid
+
+- **Població** ($N$): tots. **Mostra** ($n$): els observats. **Individu**: cada element.
+- **Cens**: s'estudia tota la població.
+- **Paràmetre**: de la població, fix ($\mu, \sigma, p$). **Estadístic**: de la mostra, variable ($\bar x, s, \hat p$).

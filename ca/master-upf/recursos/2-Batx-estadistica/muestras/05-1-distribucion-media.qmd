@@ -1,0 +1,164 @@
+---
+title: "Tema 6.5 Distribució de la mitjana mostral"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 05-1-distribucion-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribució de la mitjana mostral, condicions d'aplicació, diferència entre un individu i una mitjana i l'efecte de l'arrel de n, amb exemples, activitats amb solució i applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si una bateria solta dura més del normal, no sorprèn ningú. Que 64 bateries durin **de mitjana** molt més del normal és raríssim.
+
+- Com es reparteixen les mitjanes de totes les mostres possibles?
+- Quant es guanya si es multiplica per quatre la mida de la mostra?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La mitjana mostral $\bar X$ com a **variable aleatòria**.
+2. La seva distribució: $\bar X\sim N\left(\mu;\ \sigma/\sqrt n\right)$ i quan es pot fer servir.
+3. A distingir una pregunta sobre **un individu** d'una sobre **una mitjana**.
+:::
+
+## La mitjana mostral
+
+La **mitjana mostral** $\bar X$ és la variable aleatòria que assigna a cada mostra de mida $n$ la seva mitjana. En una mostra concreta $\{x_1, \dots, x_n\}$:
+
+$$\bar x=\frac{x_1+x_2+\dots+x_n}{n}.$$
+
+## Experiment amb una població diminuta
+
+Prenguem la població $\{1,2,3,4,5\}$. La seva mitjana és $\mu=3$ i la desviació típica, $\sigma=\sqrt{2}\approx 1{,}414$. Aquestes són **totes** les mostres de mida 4 sense reposició:
+
+| Mostra | $\{1,2,3,4\}$ | $\{1,2,3,5\}$ | $\{1,2,4,5\}$ | $\{1,3,4,5\}$ | $\{2,3,4,5\}$ |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Mitjana | 2,5 | 2,75 | 3 | 3,25 | 3,5 |
+
+- La mitjana de les cinc mitjanes és $3$: coincideix amb $\mu$.
+- Les mitjanes (de 2,5 a 3,5) estan molt més concentrades que les dades (d'1 a 5).
+
+::: {.callout-warning}
+## Aquí no val $\sigma/\sqrt{n}$
+
+La fórmula donaria $1{,}414/2=0{,}707$, però la desviació real de les cinc mitjanes és $0{,}354$. Es fa el mostreig **sense reposició** en una població de només 5 elements. La fórmula suposa observacions independents.
+:::
+
+## Distribució de la mitjana mostral
+
+::: {.callout-note}
+## Teorema
+
+Si les mostres aleatòries de mida $n$ s'agafen d'una població amb mitjana $\mu$ i desviació típica $\sigma$, aleshores
+$$E(\bar X)=\mu,\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n},$$
+i a més $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ en qualsevol d'aquests dos casos:
+
+1. La població és **normal**: val per a qualsevol $n$.
+2. La mostra és **gran**, a la pràctica $n>30$: no cal que la població sigui normal ([teorema central del límit](07-teorema-central-limite.qmd)).
+:::
+
+La quantitat $\sigma/\sqrt n$ s'anomena **error típic** de la mitjana.
+
+### Applet · Un individu o una mitjana {.unnumbered}
+
+::: {#panel-media .applet-panel data-applet-est6="mediaIndividual"}
+:::
+
+### Exemple resolt: la mitjana de 64 bateries {.unnumbered}
+
+**Enunciat.** La durada d'una bateria té mitjana 12 h i desviació típica 2,4 h. Troba la probabilitat que la durada mitjana de 64 bateries superi les 12,5 h.
+
+**Pas 1.** Es parla de la mitjana de 64: la variable és $\bar X$.
+
+**Pas 2.** No es diu que la població sigui normal, però $n=64>30$: s'aplica el teorema central del límit.
+
+**Pas 3.** $\sigma_{\bar X}=2{,}4/\sqrt{64}=0{,}3$, així que $\bar X\sim N(12;\ 0{,}3)$.
+
+**Pas 4.** $P(\bar X>12{,}5)=P(Z>1{,}67)=1-0{,}9525=0{,}0475$.
+
+## La comparació que més es pregunta
+
+Si la població és normal, quina és la probabilitat que **una** bateria duri més de 12,5 h? Ara la variable és $X$ i la desviació és $\sigma=2{,}4$:
+
+$$P(X>12{,}5)=P(Z>0{,}21)=1-0{,}5832=0{,}4168.$$
+
+| Pregunta | Variable | Desviació típica | Probabilitat |
+|---|:---:|:---:|:---:|
+| Una bateria dura més de 12,5 h | $X$ | 2,4 | 41,68 % |
+| La mitjana de 64 supera 12,5 h | $\bar X$ | 0,3 | 4,75 % |
+
+**Fer la mitjana cancel·la extrems**: les bateries bones i dolentes tendeixen a compensar-se.
+
+### Exemple resolt: població normal i $n$ petit {.unnumbered}
+
+**Enunciat.** Els pesos dels soldats d'un reemplaçament segueixen una $N(69;\ 8)$ en kg. Les guàrdies les formen 12 soldats. Quina és la probabilitat que el pes mitjà d'una guàrdia superi els 71 kg?
+
+**Pas 1.** $n=12<30$, però la població **és normal**, així que $\bar X$ és normal. Cal escriure-ho.
+
+**Pas 2.** $\sigma_{\bar X}=8/\sqrt{12}\approx 2{,}31$, i per tant $\bar X\sim N(69;\ 2{,}31)$.
+
+**Pas 3.** $P(\bar X>71)=P(Z>0{,}87)=1-0{,}8078=0{,}1922$.
+
+## L'arrel quadrada: rendiments decreixents
+
+Si es multiplica $n$ per 4, l'error típic es divideix entre 2, no entre 4:
+
+$$\frac{\sigma}{\sqrt{4n}}=\frac{\sigma}{2\sqrt n}.$$
+
+| Per dividir l'error entre… | cal multiplicar $n$ per… |
+|:---:|:---:|
+| 2 | 4 |
+| 3 | 9 |
+| 5 | 25 |
+| 10 | 100 |
+
+Per això les enquestes rarament passen d'uns pocs milers d'entrevistes: passar de 1 000 a 4 000 quadruplica el cost i només divideix l'error entre 2.
+
+### Applet · L'efecte de $\sqrt{n}$ {.unnumbered}
+
+::: {#panel-raiz .applet-panel data-applet-est6="raizN"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Una població té $\mu=50$ i $\sigma=12$. Troba la distribució de $\bar X$ en mostres de mida 36.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n=36>30$ i $12/\sqrt{36}=2$: $\bar X\sim N(50;\ 2)$.
+:::
+
+**2.** El contingut d'unes ampolles segueix una $N(500;\ 6)$ en ml. Calcula la probabilitat que la mitjana de 9 ampolles sigui menor que 497 ml.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+La població és normal. $\sigma_{\bar X}=6/\sqrt 9=2$ i $z=-1{,}5$: $P(Z<-1{,}5)=1-0{,}9332=0{,}0668$.
+:::
+
+**3.** Amb $\sigma=10$, quina mida de mostra cal perquè l'error típic sigui 2? I perquè sigui 1?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$10/\sqrt n=2$ dona $n=25$. Perquè sigui 1, $n=100$: la meitat d'error demana quatre vegades més dades.
+:::
+
+## Repàs ràpid
+
+- $E(\bar X)=\mu$ i $\sigma_{\bar X}=\sigma/\sqrt n$.
+- Normal si la població és normal (qualsevol $n$) o si $n>30$.
+- **Un individu**: divideix entre $\sigma$. **Una mitjana**: divideix entre $\sigma/\sqrt n$.

@@ -1,0 +1,172 @@
+---
+title: "Tema 6.3 Muestreo aleatorio simple y sistemático"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 03-1-muestreo-simple-sistematico
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Extracción con y sin reemplazamiento, muestreo aleatorio simple, número de muestras posibles y muestreo sistemático, con ejemplos, actividades con solución y applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ya sabemos que una buena muestra se elige al azar. Ahora toca ver **cómo** se hace.
+
+- ¿Se puede elegir dos veces al mismo individuo?
+- ¿Cuántas muestras distintas existen?
+- ¿Cómo se elige una muestra de una lista larga con un solo sorteo?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La diferencia entre extraer **con** y **sin reemplazamiento**.
+2. El **muestreo aleatorio simple** y cómo contar las muestras posibles.
+3. El **muestreo sistemático** y el coeficiente de elevación $h=N/n$.
+:::
+
+## Con o sin reemplazamiento
+
+::: {.callout-note}
+## Definiciones
+
+- **Con reemplazamiento** (o con reposición): cada individuo elegido se devuelve a la población antes de la siguiente extracción, así que puede salir varias veces.
+- **Sin reemplazamiento**: el elegido no vuelve, así que no puede repetirse.
+:::
+
+## Muestreo aleatorio simple
+
+::: {.callout-note}
+## Definición
+
+Un muestreo es **aleatorio simple** cuando todos los individuos tienen la misma probabilidad de ser elegidos y todas las muestras de tamaño $n$ son igual de probables.
+:::
+
+**Cómo se hace:**
+
+1. Se numeran los $N$ individuos de la población.
+2. Se generan $n$ números al azar entre $1$ y $N$ (tabla de números aleatorios, calculadora u hoja de cálculo).
+3. La muestra la forman los individuos con esos números.
+
+Conviene cuando la población es homogénea respecto a lo que se estudia. Su inconveniente es que, por puro azar, un grupo pequeño pero importante puede quedar mal representado.
+
+::: {.callout-warning}
+## Esto no es un muestreo aleatorio simple
+
+Tomar los primeros de la lista alfabética, los primeros que entran por la puerta o quienes se ofrecen voluntarios.
+:::
+
+### ¿Cuántas muestras hay? {.unnumbered}
+
+Para una población de $N$ elementos y muestras de tamaño $n$:
+
+| Tipo de extracción | Número de muestras | Con $\{A,B,C,D,E\}$ y $n=2$ |
+|---|:---:|:---:|
+| Sin reemplazamiento, sin contar el orden | $\displaystyle\binom{N}{n}$ | $\dbinom{5}{2}=10$ |
+| Con reemplazamiento, sin contar el orden | $\displaystyle\binom{N+n-1}{n}$ | $\dbinom{6}{2}=15$ |
+| Con reemplazamiento, contando el orden | $N^{n}$ | $5^2=25$ |
+
+::: {.callout-warning}
+## No todas las listas son igual de probables
+
+Con reemplazamiento y **sin** contar el orden, las muestras no tienen la misma probabilidad: $\{A,B\}$ se puede obtener de dos formas ($AB$ y $BA$) y $\{A,A\}$ solo de una. Por eso, para calcular probabilidades o medias, se trabaja con las $N^n$ muestras **ordenadas**, que sí son equiprobables.
+:::
+
+### Muestras y independencia {.unnumbered}
+
+En los temas siguientes llamaremos **muestra aleatoria simple** a $X_1, X_2, \dots, X_n$ cuando cada $X_i$ tiene la misma distribución que la población y las observaciones son **independientes**. Sin reemplazamiento no son estrictamente independientes, pero si la muestra es pequeña frente a la población (menos del 5 %) la aproximación es muy buena.
+
+### Applet · Todas las muestras posibles {.unnumbered}
+
+::: {#panel-lista .applet-panel data-applet-est6="listaMuestras"}
+:::
+
+## Muestreo sistemático
+
+Se ordenan los individuos, se sortea el primero y a partir de él se toman los demás a intervalos regulares.
+
+::: {.callout-note}
+## Coeficiente de elevación
+
+$$h=\frac{N}{n}$$
+
+Se toma su parte entera. Se sortea un número $k$ entre $1$ y $h$ (el **origen**) y la muestra la forman los individuos
+$$k,\; k+h,\; k+2h,\; \dots,\; k+(n-1)h.$$
+:::
+
+### Ejemplo resuelto: 90 de 1 300 {.unnumbered}
+
+**Enunciado.** En un centro hay 1 300 alumnos y se quiere una muestra sistemática de 90.
+
+**Paso 1.** $h=\dfrac{1\,300}{90}=14{,}44\ldots$ Tomamos la parte entera, $h=14$: no existe el alumno número $14{,}44$.
+
+**Paso 2.** Sorteamos el origen entre $1$ y $14$. Supongamos que sale $9$.
+
+**Paso 3.** La muestra es $9, 23, 37, 51, 65, \dots$ hasta completar 90: el último es $9+89\cdot 14=1\,255$.
+
+::: {.callout-warning}
+## Cuando la división no es exacta
+
+Con $h=14$, el número más alto que puede salir es $14+89\cdot 14=1\,260$. Los alumnos del 1 261 al 1 300 **no pueden ser elegidos nunca**. Para evitarlo se puede usar el muestreo sistemático **circular**: se sortea el origen entre $1$ y $1\,300$, se avanza de 14 en 14 y, al llegar al final de la lista, se continúa por el principio. Así todos tienen probabilidad $90/1\,300$.
+:::
+
+::: {.callout-warning}
+## La trampa de la periodicidad
+
+Si la lista tiene un patrón que se repite cada $h$ posiciones, la muestra sale sesgada. Por ejemplo, si una máquina alterna dos moldes y $h$ es par, se estaría revisando siempre el mismo molde.
+:::
+
+### Applet · Muestreo sistemático {.unnumbered}
+
+::: {#panel-sistematico .applet-panel data-applet-est6="sistematico"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Forma todas las muestras de tamaño 2 de $\{2,5,8\}$: a) sin reemplazamiento; b) con reemplazamiento sin contar el orden.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $\{2,5\},\{2,8\},\{5,8\}$: $\binom{3}{2}=3$. b) Las anteriores y $\{2,2\},\{5,5\},\{8,8\}$: $\binom{4}{2}=6$.
+:::
+
+**2.** Con la población $\{2,4,6\}$ y muestras de tamaño 2 **con reemplazamiento y contando el orden**, forma la población de las medias muestrales y calcula su media.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Hay $3^2=9$ muestras, con medias $2, 3, 4, 3, 4, 5, 4, 5, 6$. Su media es $36/9=4$, igual que la media de la población.
+:::
+
+**3.** Un vivero tiene 5 400 plantones numerados. Calcula $h$ para muestras sistemáticas de $n=54$, $n=60$ y $n=200$. Si $n=60$ y el origen es $17$, ¿cuáles son los tres primeros elegidos?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$h=100$; $h=90$; $h=27$. Con $h=90$ y $k=17$: $17, 107, 197$.
+:::
+
+**4.** En un control, se para el primer vehículo a partir de las 22:00, se dejan pasar 9, se para el siguiente, y así sucesivamente. ¿Es un muestreo sistemático? ¿Cuánto vale $h$? ¿Qué le falta para ser aleatorio?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+El salto es fijo, con $h=10$. Para que sea un muestreo sistemático aleatorio, el primer vehículo debería **sortearse** entre los 10 primeros. Además, la muestra solo representa a quienes circulan por ese punto a esas horas.
+:::
+
+## Repaso rápido
+
+- **Con reemplazamiento** se puede repetir; **sin** reemplazamiento, no.
+- **Simple**: numerar y sortear.
+- Muestras: $\binom{N}{n}$ sin reemplazamiento; $N^n$ ordenadas con reemplazamiento.
+- **Sistemático**: $h=N/n$, origen sorteado y saltos de $h$.

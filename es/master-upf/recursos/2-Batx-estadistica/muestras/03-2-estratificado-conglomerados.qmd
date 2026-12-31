@@ -1,0 +1,189 @@
+---
+title: "Tema 6.3 Muestreo estratificado, por conglomerados y no aleatorio"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 03-2-estratificado-conglomerados
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Muestreo estratificado con afijación igual y proporcional, muestreo por conglomerados y muestreos no aleatorios, con ejemplos, actividades con solución y applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Muchas poblaciones están divididas en grupos: cursos, barrios, turnos. Se puede aprovechar esa estructura para elegir mejor, o para gastar menos.
+
+- ¿Cómo consigo que todos los grupos estén bien representados?
+- ¿Y si no puedo desplazarme a todos los grupos?
+- ¿Qué pasa cuando no decide el azar?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. El muestreo **estratificado**, con afijación igual y proporcional.
+2. El muestreo por **conglomerados** y en qué se diferencia del estratificado.
+3. Los principales muestreos **no aleatorios** y sus riesgos.
+:::
+
+## Muestreo estratificado
+
+::: {.callout-note}
+## Definición
+
+La población se divide en grupos llamados **estratos**, **homogéneos por dentro** respecto a lo que se estudia y **distintos entre sí**. Después se toma una muestra aleatoria simple **dentro de cada estrato**.
+:::
+
+Para repartir una muestra de tamaño $n$ entre $k$ estratos de tamaños $N_1, \dots, N_k$ (**afijación** o asignación):
+
+| Afijación | Cuántos se toman del estrato $i$ |
+|---|:---:|
+| **Igual** | $n_i=\dfrac{n}{k}$ |
+| **Proporcional** | $n_i=\dfrac{N_i}{N}\cdot n$ |
+
+En los dos casos, $n_1+n_2+\dots+n_k=n$.
+
+### Ejemplo resuelto: un concierto {.unnumbered}
+
+**Enunciado.** A un concierto asisten 1 500 personas: 750 con entrada general, 500 con entrada reducida y 250 con invitación. Reparte una muestra de 60.
+
+**Paso 1. Igual.** $n_i=60/3=20$ de cada grupo.
+
+**Paso 2. Proporcional.** La fracción de muestreo es $60/1\,500=0{,}04$. Se toman $750\cdot 0{,}04=30$, $500\cdot 0{,}04=20$ y $250\cdot 0{,}04=10$.
+
+**Comprobación.** $30+20+10=60$.
+
+### Ejemplo resuelto: cuando salen decimales {.unnumbered}
+
+**Enunciado.** Un centro tiene 1 300 alumnos: 426 de 1.º de ESO, 359 de 2.º, 267 de 3.º, 133 de 4.º y 115 de Bachillerato. Elige 100 por muestreo estratificado proporcional.
+
+**Paso 1.** La fracción es $100/1\,300$. Se aplica a cada estrato.
+
+**Paso 2.** Se toman las partes enteras y los individuos que faltan se asignan a los estratos con **mayor parte decimal**.
+
+| Estrato | $N_i$ | Valor exacto | $n_i$ final |
+|---|:---:|:---:|:---:|
+| 1.º ESO | 426 | 32,77 | **33** |
+| 2.º ESO | 359 | 27,62 | **28** |
+| 3.º ESO | 267 | 20,54 | **20** |
+| 4.º ESO | 133 | 10,23 | **10** |
+| Bachillerato | 115 | 8,85 | **9** |
+| **Total** | 1 300 | 100 | **100** |
+
+Las partes enteras suman $32+27+20+10+8=97$. Los 3 que faltan van a Bachillerato ($0{,}85$), 1.º ($0{,}77$) y 2.º ($0{,}62$).
+
+::: {.callout-warning}
+## Comprobación obligatoria
+
+Si redondearas cada valor por separado saldrían 101. La suma de la columna final tiene que ser exactamente $n$.
+:::
+
+### Applet · Reparto estratificado {.unnumbered}
+
+::: {#panel-estratificado .applet-panel data-applet-est6="estratificado"}
+:::
+
+## Muestreo por conglomerados
+
+::: {.callout-note}
+## Definición
+
+La población se divide en grupos llamados **conglomerados**, **heterogéneos por dentro** y **parecidos entre sí**: cada uno es como una población en miniatura. Se **sortean algunos grupos** y se estudia a todos sus miembros, o una muestra aleatoria dentro de ellos.
+:::
+
+**Ejemplo.** Para estudiar los hábitos de lectura del alumnado de 2.º de Bachillerato de una comarca con 35 institutos, se sortean 6 institutos y se encuesta a todo su 2.º. Solo hay que desplazarse a 6 centros. El riesgo es que, por ejemplo, los 6 resulten urbanos y el alumnado rural quede fuera.
+
+## Estratificado frente a conglomerados
+
+| | **Estratificado** | **Conglomerados** |
+|---|---|---|
+| Los grupos son | Homogéneos por dentro, distintos entre sí | Heterogéneos por dentro, parecidos entre sí |
+| Se eligen | Individuos de **todos** los grupos | **Algunos** grupos |
+| Sirve para | Ganar precisión | Reducir coste y desplazamientos |
+
+::: {.callout-warning}
+## Dividir en grupos no basta
+
+Si separas la población en hombres y mujeres y sorteas personas **en los dos** grupos, estás estratificando, no usando conglomerados. La pregunta clave es: ¿entran individuos de todos los grupos o solo de algunos grupos sorteados?
+:::
+
+### Applet · Cuatro formas de elegir {.unnumbered}
+
+::: {#panel-metodos .applet-panel data-applet-est6="metodosMuestreo"}
+:::
+
+## Muestreos no aleatorios
+
+| Muestreo | En qué consiste | Ventaja | Riesgo principal |
+|---|---|---|---|
+| **De conveniencia** (casual) | Se pregunta a quien está a mano | Rápido y barato | Muy probable que no sea representativo |
+| **Voluntario** | Participa quien quiere | Coste casi nulo | Autoselección |
+| **Intencional** (razonado) | Una persona experta elige | Útil para explorar | Depende de su criterio |
+| **Por cuotas** | Se fijan cupos y quien encuesta elige dentro de cada uno | Controla la composición | Sesgo al elegir |
+| **Bola de nieve** | Cada participante lleva a otros | Llega a colectivos difíciles de localizar | Se queda en un mismo círculo |
+
+::: {.callout-important}
+## Por qué importa
+
+Las fórmulas de los apartados siguientes, y las estimaciones del tema 7, **exigen muestreo aleatorio**. Con una muestra no aleatoria se pueden escribir los cálculos, pero no significan lo que parece.
+:::
+
+### Applet · ¿Qué muestreo es? {.unnumbered}
+
+::: {#panel-tipo .applet-panel data-applet-est6="tipoMuestreo"}
+:::
+
+## Pensamiento crítico: Literary Digest, 1936 {.unnumbered}
+
+La revista estadounidense *Literary Digest* envió unos diez millones de cuestionarios, recibió alrededor de 2,4 millones de respuestas y pronosticó que Roosevelt perdería las elecciones con claridad. Roosevelt ganó de forma aplastante. George Gallup, con una muestra muchísimo menor, acertó el ganador.
+
+**¿Qué falló?** Las direcciones salían, entre otras fuentes, de listas de suscriptores y de propietarios de teléfono y de coche, que en plena Gran Depresión representaban de más a quienes tenían más dinero. Además, solo contestó una parte, y contestar estaba relacionado con el voto. Fueron millones de respuestas con **sesgo de cobertura** y **sesgo de no respuesta** ([más información](https://en.wikipedia.org/wiki/The_Literary_Digest)).
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** A un acto asisten 350 hombres y 450 mujeres. Se quiere una muestra estratificada proporcional de 80. ¿Cuántos de cada grupo?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$80\cdot\dfrac{350}{800}=35$ hombres y $80\cdot\dfrac{450}{800}=45$ mujeres.
+:::
+
+**2.** Un almacén tiene 1 500 envases de tres marcas y se quiere una muestra estratificada con afijación igual de 75. Explica cómo lo harías.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Cada marca es un estrato. Se numeran sus envases y se sortean $75/3=25$ de cada marca.
+:::
+
+**3.** Una residencia tiene 5 edificios muy parecidos entre sí, y en cada uno viven personas de todos los cursos. Explica cómo harías: a) un muestreo por conglomerados; b) un muestreo estratificado.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) Los edificios son los conglomerados: se sortean, por ejemplo, 2 y se estudia a sus residentes. b) Los cursos son los estratos: se sortean residentes de cada curso, en proporción a su tamaño.
+:::
+
+**4.** Una mancomunidad de 13 pueblos quiere evaluar su programa de reciclaje. Propón un diseño y justifícalo.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Respuesta abierta. Si los pueblos se parecen, conglomerados: sortear algunos pueblos y estudiar hogares en ellos. Si son muy distintos (tamaño, tipo de recogida), estratificar por pueblo y sortear hogares en todos.
+:::
+
+## Repaso rápido
+
+- **Estratificado**: individuos al azar de **todos** los estratos.
+- **Proporcional**: $n_i=\frac{N_i}{N}n$, y la suma debe dar $n$.
+- **Conglomerados**: se sortean **grupos**.
+- **No aleatorios**: no permiten aplicar las fórmulas del tema.

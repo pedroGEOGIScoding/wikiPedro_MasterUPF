@@ -1,0 +1,185 @@
+---
+title: "Tema 6.1 Población y muestra"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 01-poblacion-muestra
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Qué son la población, la muestra, el individuo y el tamaño muestral, cuándo se hace un censo y en qué se diferencian un parámetro y un estadístico, con ejemplos, actividades con solución y applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La teoría de muestras responde a una pregunta muy práctica: **si solo puedo observar una parte, ¿qué puedo afirmar sobre el total, y con cuánta seguridad?**
+
+- Un instituto de opinión pregunta a 1 000 personas antes de unas elecciones.
+- Una fábrica revisa algunas piezas, no todas.
+- Un laboratorio ensaya un medicamento en un grupo de pacientes.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué son la **población**, la **muestra**, el **individuo** y el **tamaño**.
+2. Cuándo conviene un **censo** y cuándo una muestra.
+3. La diferencia entre **parámetro** y **estadístico**, que ordena todo el tema.
+:::
+
+## El camino del tema
+
+Hasta ahora has trabajado en dos direcciones: en **estadística descriptiva** resumías unos datos que ya tenías; en **probabilidad** partías de un modelo (binomial, normal) y calculabas probabilidades. La teoría de muestras une las dos cosas.
+
+| Apartado | Pregunta que responde |
+|---|---|
+| [6.1 Población y muestra](01-poblacion-muestra.qmd) | ¿Sobre quién quiero saber y a quién observo? |
+| [6.2 Muestreo, representatividad y sesgo](02-muestreo-representatividad.qmd) | ¿Me puedo fiar de la muestra? |
+| [6.3 Muestreo simple y sistemático](03-1-muestreo-simple-sistematico.qmd) | ¿Cómo elijo al azar? |
+| [6.3 Estratificado y conglomerados](03-2-estratificado-conglomerados.qmd) | ¿Y si la población tiene grupos? |
+| [6.4 Proporción muestral](04-distribucion-proporcion.qmd) | ¿Cómo varía un porcentaje? |
+| [6.5 Media muestral](05-1-distribucion-media.qmd) | ¿Cómo varía una media? |
+| [6.6 Suma muestral](05-2-suma-muestral.qmd) | ¿Y si preguntan por un total? |
+| [6.7 Diferencia de medias](06-diferencia-medias.qmd) | ¿Cómo comparo dos grupos? |
+| [6.8 Teorema central del límite](07-teorema-central-limite.qmd) | ¿Por qué aparece siempre la normal? |
+| [6.9 PAU, resumen y actividades](08-pau-resumen-actividades.qmd) | ¿Cómo lo resuelvo en el examen? |
+
+## Población, muestra e individuo
+
+::: {.callout-note}
+## Definiciones
+
+- **Población**: conjunto de todos los elementos sobre los que se quiere estudiar alguna característica. Su tamaño se escribe $N$.
+- **Muestra**: parte de la población que realmente se estudia. Su **tamaño**, el número de elementos que la forman, se escribe $n$.
+- **Individuo** (o unidad estadística): cada uno de los elementos de la población o de la muestra.
+:::
+
+Un individuo no tiene por qué ser una persona: puede ser una pila, un envase, un árbol o un día.
+
+### Ejemplo resuelto: identificar cada elemento {.unnumbered}
+
+**Enunciado.** Un ayuntamiento quiere conocer cuánto tardan en llegar a su puesto los vecinos que trabajan. Pregunta a 400 de los 41 300 que tienen empleo.
+
+**Paso 1.** La población son **los vecinos que trabajan**: $N = 41\,300$.
+
+**Paso 2.** El individuo es cada vecino con empleo.
+
+**Paso 3.** La muestra son las 400 personas preguntadas: $n = 400$.
+
+**Paso 4.** La característica es el tiempo de desplazamiento, una variable **cuantitativa continua**.
+
+::: {.callout-warning}
+## Error frecuente
+
+La población no es «todos los vecinos», sino «los vecinos que trabajan». Definir mal la población estropea el estudio desde el principio, y ningún cálculo posterior lo arregla.
+:::
+
+## ¿Censo o muestra?
+
+Lo ideal sería estudiar a toda la población. Un estudio de **todos** los individuos se llama **censo**. Muchas veces no es posible o no compensa:
+
+| Motivo | Ejemplo |
+|---|---|
+| La población es demasiado grande | Intención de voto de un país |
+| Cuesta demasiado dinero o tiempo | Entrevistas personales a una ciudad entera |
+| Estudiar destruye el elemento | Comprobar cuánto dura una bombilla |
+| No se puede acceder a todos | Los peces de un lago |
+
+Si la población es pequeña, como una clase, lo razonable es el censo: basta con la estadística descriptiva. Cuando se estudia una muestra y se traslada el resultado a la población, se hace **inferencia estadística**, asumiendo un margen de error.
+
+## Parámetro y estadístico
+
+::: {.callout-note}
+## Definiciones
+
+- Un **parámetro** es un número que describe la **población**. Es fijo, aunque casi siempre desconocido.
+- Un **estadístico** es un número que se calcula con una **muestra**. Se conoce al tomarla, pero **cambia** de una muestra a otra.
+:::
+
+Los parámetros se suelen escribir con letras griegas y los estadísticos con letras latinas.
+
+| Medida | Población (parámetro) | Muestra (estadístico) |
+|---|:---:|:---:|
+| Media | $\mu$ | $\bar x$ |
+| Desviación típica | $\sigma$ | $s$ |
+| Proporción | $p$ | $\hat p$ |
+| Tamaño | $N$ | $n$ |
+
+::: {.callout-tip}
+## Mayúsculas y minúsculas
+
+Escribimos $\bar X$ y $\hat P$ (mayúsculas) para las **variables aleatorias**: lo que puede salir en todas las muestras posibles. Escribimos $\bar x$ y $\hat p$ (minúsculas) para el **número concreto** que ha salido en nuestra muestra.
+:::
+
+### Ejemplo resuelto: las visitas al gimnasio {.unnumbered}
+
+**Enunciado.** Un polideportivo tiene 3 200 abonados. El registro de accesos indica que van, de media, 2,1 días por semana. Antes de tener ese registro, se había preguntado a 150 abonados al azar y salió una media de 2,6 días.
+
+**Paso 1.** La población son los 3 200 abonados y la muestra, los 150 preguntados.
+
+**Paso 2.** El 2,1 se ha calculado con **todos**: es un parámetro, $\mu = 2{,}1$.
+
+**Paso 3.** El 2,6 sale de la muestra: es un estadístico, $\bar x = 2{,}6$.
+
+**Comentario.** La diferencia no implica que el cálculo esté mal. Puede deberse al azar de la muestra o a que la gente recuerda haber ido más de lo que fue.
+
+## Un parámetro, muchos estadísticos
+
+Si el estadístico cambia de muestra en muestra, se le puede tratar como una **variable aleatoria** y estudiar su distribución, que se llama **distribución en el muestreo**. Compruébalo aquí antes de ver las fórmulas.
+
+### Applet · Población y muestra {.unnumbered}
+
+::: {#panel-poblacion .applet-panel data-applet-est6="poblacionMuestra"}
+:::
+
+### Applet · ¿Parámetro o estadístico? {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-est6="parametroEstadistico"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** ¿Censo o muestra? Razona cada caso: a) la talla de camiseta de los 25 jugadores de un club para encargar equipaciones; b) el peso medio de las sandías de una cosecha de 40 toneladas; c) la resistencia de los cascos de un lote antes de venderlos.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) Censo: son pocos y hace falta el dato de cada uno. b) Muestra: pesar todas no compensa. c) Muestra: el ensayo rompe el casco, así que un censo no dejaría ninguno para vender.
+:::
+
+**2.** Una biblioteca quiere saber cuántos libros al año leen sus 5 800 socios y envía un formulario a 300 elegidos al azar. Indica población, individuo, tamaño de la muestra, característica y tipo de variable.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Población: los 5 800 socios ($N = 5\,800$). Individuo: cada socio. Muestra: los 300 elegidos ($n = 300$). Característica: número de libros leídos al año, variable cuantitativa discreta. Si no contestan los 300, el tamaño real es el de quienes responden, y puede haber sesgo.
+:::
+
+**3.** Di si cada número es un parámetro o un estadístico: a) el 48 % de 500 personas encuestadas apoya una medida; b) la edad media de las 135 personas del Congreso de una asociación, calculada con su censo; c) $s = 1{,}3$ cm en la longitud de 40 tornillos de una producción.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) Estadístico ($\hat p = 0{,}48$). b) Parámetro, si la población estudiada son esas 135 personas. c) Estadístico.
+:::
+
+**4.** Un titular dice: «La altura media de la juventud catalana es de 172 cm». ¿Se habrá medido a toda la población? ¿Qué es entonces ese número?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Es muy improbable que se haya medido a todo el mundo. Será un estadístico $\bar x$ de una muestra, usado para estimar el parámetro $\mu$. Para valorarlo habría que conocer el tamaño de la muestra y cómo se eligió.
+:::
+
+## Repaso rápido
+
+- **Población** ($N$): todos. **Muestra** ($n$): los observados. **Individuo**: cada elemento.
+- **Censo**: se estudia toda la población.
+- **Parámetro**: de la población, fijo ($\mu, \sigma, p$). **Estadístico**: de la muestra, variable ($\bar x, s, \hat p$).

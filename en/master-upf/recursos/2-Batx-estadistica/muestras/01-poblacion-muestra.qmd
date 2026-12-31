@@ -1,0 +1,185 @@
+---
+title: "Topic 6.1 Population and sample"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 01-poblacion-muestra
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What a population, a sample, an individual and the sample size are, when a census is taken and how a parameter differs from a statistic, with examples, activities with solutions and applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Sampling theory answers a very practical question: **if I can only observe a part, what can I say about the whole, and how confidently?**
+
+- A polling company asks 1,000 people before an election.
+- A factory checks some items, not all of them.
+- A laboratory tests a medicine on a group of patients.
+
+::: {.callout-important}
+## What you will learn here
+
+1. What the **population**, the **sample**, the **individual** and the **size** are.
+2. When to take a **census** and when a sample.
+3. The difference between a **parameter** and a **statistic**, which organises the whole topic.
+:::
+
+## The route through the topic
+
+So far you have worked in two directions: in **descriptive statistics** you summarised data you already had; in **probability** you started from a model (binomial, normal) and computed probabilities. Sampling theory joins the two.
+
+| Section | Question it answers |
+|---|---|
+| [6.1 Population and sample](01-poblacion-muestra.qmd) | Who do I want to know about, and who do I observe? |
+| [6.2 Sampling, representativeness and bias](02-muestreo-representatividad.qmd) | Can I trust the sample? |
+| [6.3 Simple and systematic sampling](03-1-muestreo-simple-sistematico.qmd) | How do I choose at random? |
+| [6.3 Stratified and cluster sampling](03-2-estratificado-conglomerados.qmd) | What if the population has groups? |
+| [6.4 Sample proportion](04-distribucion-proporcion.qmd) | How does a percentage vary? |
+| [6.5 Sample mean](05-1-distribucion-media.qmd) | How does a mean vary? |
+| [6.6 Sample sum](05-2-suma-muestral.qmd) | What if the question is about a total? |
+| [6.7 Difference of means](06-diferencia-medias.qmd) | How do I compare two groups? |
+| [6.8 Central limit theorem](07-teorema-central-limite.qmd) | Why does the normal always appear? |
+| [6.9 Exam, summary and activities](08-pau-resumen-actividades.qmd) | How do I solve it in the exam? |
+
+## Population, sample and individual
+
+::: {.callout-note}
+## Definitions
+
+- **Population**: the set of all the elements in which we want to study some characteristic. Its size is written $N$.
+- **Sample**: the part of the population that is actually studied. Its **size**, the number of elements in it, is written $n$.
+- **Individual** (or statistical unit): each of the elements of the population or the sample.
+:::
+
+An individual need not be a person: it can be a battery, a container, a tree or a day.
+
+### Worked example: identifying each element {.unnumbered}
+
+**Question.** A town council wants to know how long working residents take to get to work. It asks 400 of the 41,300 who have a job.
+
+**Step 1.** The population is **the residents who work**: $N = 41{,}300$.
+
+**Step 2.** The individual is each resident with a job.
+
+**Step 3.** The sample is the 400 people asked: $n = 400$.
+
+**Step 4.** The characteristic is travel time, a **continuous quantitative** variable.
+
+::: {.callout-warning}
+## Common mistake
+
+The population is not "all residents" but "the residents who work". A badly defined population spoils the study from the start, and no later calculation can repair it.
+:::
+
+## Census or sample?
+
+Ideally we would study the whole population. A study of **every** individual is called a **census**. Often it is not possible or not worth it:
+
+| Reason | Example |
+|---|---|
+| The population is too large | Voting intention in a country |
+| It costs too much money or time | Face-to-face interviews with a whole city |
+| Studying destroys the element | Checking how long a light bulb lasts |
+| Not all of them can be reached | The fish in a lake |
+
+If the population is small, such as a class, a census is the sensible choice: descriptive statistics is enough. When a sample is studied and the result is carried over to the population, we are doing **statistical inference**, accepting a margin of error.
+
+## Parameter and statistic
+
+::: {.callout-note}
+## Definitions
+
+- A **parameter** is a number that describes the **population**. It is fixed, although almost always unknown.
+- A **statistic** is a number computed from a **sample**. It is known once the sample is taken, but it **changes** from one sample to another.
+:::
+
+Parameters are usually written with Greek letters and statistics with Latin letters.
+
+| Measure | Population (parameter) | Sample (statistic) |
+|---|:---:|:---:|
+| Mean | $\mu$ | $\bar x$ |
+| Standard deviation | $\sigma$ | $s$ |
+| Proportion | $p$ | $\hat p$ |
+| Size | $N$ | $n$ |
+
+::: {.callout-tip}
+## Capital and small letters
+
+We write $\bar X$ and $\hat P$ (capitals) for the **random variables**: what may come out across all possible samples. We write $\bar x$ and $\hat p$ (small letters) for the **particular number** obtained from our sample.
+:::
+
+### Worked example: visits to the gym {.unnumbered}
+
+**Question.** A sports centre has 3,200 members. The access log shows that they attend, on average, 2.1 days a week. Before the log existed, 150 members picked at random had been asked and the mean was 2.6 days.
+
+**Step 1.** The population is the 3,200 members and the sample is the 150 asked.
+
+**Step 2.** The 2.1 was computed from **all** of them: it is a parameter, $\mu = 2.1$.
+
+**Step 3.** The 2.6 comes from the sample: it is a statistic, $\bar x = 2.6$.
+
+**Comment.** The difference does not mean the calculation is wrong. It may be due to the chance of the sample, or to people remembering more visits than they made.
+
+## One parameter, many statistics
+
+If the statistic changes from sample to sample, we can treat it as a **random variable** and study its distribution, called the **sampling distribution**. Check it here before seeing the formulas.
+
+### Applet · Population and sample {.unnumbered}
+
+::: {#panel-poblacion .applet-panel data-applet-est6="poblacionMuestra"}
+:::
+
+### Applet · Parameter or statistic? {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-est6="parametroEstadistico"}
+:::
+
+## Activities with solutions {.unnumbered}
+
+**1.** Census or sample? Justify each case: a) the shirt sizes of the 25 players of a club, to order kits; b) the mean weight of the watermelons in a 40-tonne harvest; c) the strength of the helmets in a batch before selling them.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) Census: they are few and each value is needed. b) Sample: weighing them all is not worth it. c) Sample: the test breaks the helmet, so a census would leave none to sell.
+:::
+
+**2.** A library wants to know how many books a year its 5,800 members read and sends a form to 300 chosen at random. State the population, individual, sample size, characteristic and type of variable.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Population: the 5,800 members ($N = 5{,}800$). Individual: each member. Sample: the 300 chosen ($n = 300$). Characteristic: number of books read per year, a discrete quantitative variable. If not all 300 answer, the real size is that of those who reply, and there may be bias.
+:::
+
+**3.** Say whether each number is a parameter or a statistic: a) 48% of 500 people surveyed support a measure; b) the mean age of the 135 people at an association's congress, computed from its census; c) $s = 1.3$ cm for the length of 40 screws from a production run.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) Statistic ($\hat p = 0.48$). b) Parameter, if the population studied is those 135 people. c) Statistic.
+:::
+
+**4.** A headline says: "The mean height of young Catalans is 172 cm". Was the whole population measured? What is that number, then?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It is very unlikely that everyone was measured. It is probably a statistic $\bar x$ from a sample, used to estimate the parameter $\mu$. To judge it we would need the sample size and how the sample was chosen.
+:::
+
+## Quick review
+
+- **Population** ($N$): everyone. **Sample** ($n$): those observed. **Individual**: each element.
+- **Census**: the whole population is studied.
+- **Parameter**: of the population, fixed ($\mu, \sigma, p$). **Statistic**: of the sample, variable ($\bar x, s, \hat p$).

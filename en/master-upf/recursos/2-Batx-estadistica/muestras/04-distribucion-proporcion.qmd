@@ -1,0 +1,159 @@
+---
+title: "Topic 6.4 Sampling distribution of a proportion"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 04-distribucion-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribution of the sample proportion: from binomial to normal, conditions, probabilities, intervals and margin of error, with examples, activities with solutions and an applet."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+"30% of those surveyed…" is a proportion computed from a sample. Another sample would have given another number.
+
+- Around which value do those proportions move?
+- How far from the truth do they usually fall?
+- Is it news when a party rises two points in a poll?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The distribution of the **sample proportion** $\hat P$.
+2. The conditions for using the normal.
+3. To compute probabilities and intervals and to read a margin of error.
+:::
+
+## Setting up
+
+Each individual **has** a characteristic or **does not**: votes yes or no, item faulty or sound.
+
+- $p$ is the proportion in the **population** and $q=1-p$.
+- In a random sample of size $n$, the number of individuals with the characteristic, $X$, is a random variable.
+- The **sample proportion** is $\hat P=\dfrac{X}{n}$. In a particular sample with $x$ cases, $\hat p=\dfrac{x}{n}$.
+
+## From binomial to normal
+
+Each individual has the characteristic with probability $p$ and the observations are independent, so $X\sim B(n,p)$, with $E(X)=np$ and $\sigma_X=\sqrt{npq}$.
+
+When a variable is divided by the constant $n$, its mean and standard deviation are divided by $n$ too:
+
+$$E(\hat P)=\frac{np}{n}=p,\qquad \sigma_{\hat P}=\frac{\sqrt{npq}}{n}=\sqrt{\frac{pq}{n}}.$$
+
+::: {.callout-note}
+## Distribution of the sample proportion
+
+If the sample is random and large enough,
+$$\hat P\sim N\left(p;\ \sqrt{\frac{pq}{n}}\right)\quad\text{(approximately).}$$
+
+Usual conditions: $np>5$ and $nq>5$ (or, as a quick rule, $n>30$).
+:::
+
+- $E(\hat P)=p$: $\hat P$ is an **unbiased estimator**, it is not systematically wrong.
+- $\sqrt{pq/n}$ is the **standard error** of the proportion, and it decreases as $n$ grows.
+
+### Applet · Distribution of a proportion {.unnumbered}
+
+::: {#panel-proporcion .applet-panel data-applet-est6="proporcion"}
+:::
+
+### Worked example: daily use of a platform {.unnumbered}
+
+**Question.** 40% of a platform's users use it daily. A random sample of 100 is taken. a) What distribution does the sample proportion follow? b) Find the probability that it lies between 0.35 and 0.45.
+
+**Step 1.** The question is about a sample proportion: the variable is $\hat P$.
+
+**Step 2.** $p=0.40$, $q=0.60$, $n=100$.
+
+**Step 3.** Conditions: $np=40>5$ and $nq=60>5$.
+
+**Step 4.** $\sigma_{\hat P}=\sqrt{\dfrac{0.40\cdot 0.60}{100}}=\sqrt{0.0024}\approx 0.049$, so $\hat P\sim N(0.40;\ 0.049)$.
+
+**Step 5.** Standardise: $z=\dfrac{0.45-0.40}{0.049}\approx 1.02$.
+
+**Step 6.** $P(0.35<\hat P<0.45)=P(-1.02<Z<1.02)=0.8461-(1-0.8461)=0.6922$.
+
+**Interpretation.** In about 69 out of 100 samples, the observed proportion falls between 35% and 45%. In the other 31 it is more than 5 points away without anyone having done anything wrong: that is sampling error.
+
+### Worked example: the 95% interval {.unnumbered}
+
+**Question.** 30% of the people in a city use the library. For samples of 150 people, find the interval centred on $p$ that contains 95% of sample proportions.
+
+**Step 1.** $np=45>5$, $nq=105>5$ and $\sigma_{\hat P}=\sqrt{\dfrac{0.30\cdot 0.70}{150}}\approx 0.0374$.
+
+**Step 2.** Two tails of 2.5% are left out, so we need $P(Z<z)=0.975$: $z=1.96$.
+
+**Step 3.** $0.30\pm 1.96\cdot 0.0374=0.30\pm 0.0733$, that is, $(0.2267;\ 0.3733)$.
+
+**Interpretation.** 95% of samples will give between 22.7% and 37.3% of users.
+
+::: {.callout-tip}
+## A preview of Topic 7
+
+Here we know $p$ and deduce where $\hat p$ will fall. In Topic 7 we will know $\hat p$ and estimate where $p$ may be: the same calculation read backwards.
+:::
+
+## Critical thinking: "up from 27% to 29%" {.unnumbered}
+
+A headline says support for a party has risen from 27% to 29%. The technical sheet says: sample of 1,000 people, margin of error $\pm 3.1$ points.
+
+**Where does 3.1 come from?** The pollster does not know $p$, so it uses the **worst case**. The product $p(1-p)$ is largest when $p=0.5$:
+
+$$1.96\cdot\sqrt{\frac{0.5\cdot 0.5}{1{,}000}}\approx 0.031.$$
+
+**And with the actual percentage?** With $p\approx 0.28$ the variability is a little smaller:
+
+$$1.96\cdot\sqrt{\frac{0.28\cdot 0.72}{1{,}000}}\approx 0.028,$$
+
+that is, about 2.8 points.
+
+**Conclusion.** The 2-point "rise" is smaller than the margin of error: it is compatible with support not having changed.
+
+::: {.callout-tip}
+## A finer point
+
+When **two** polls are compared, both carry error. The margin for the **difference** between two independent polls of 1,000 people with these percentages is about $3.9$ points:
+$$1.96\cdot\sqrt{\frac{0.27\cdot 0.73}{1{,}000}+\frac{0.29\cdot 0.71}{1{,}000}}\approx 0.039.$$
+:::
+
+## Activities with solutions {.unnumbered}
+
+**1.** 20% of a supplier's items arrive unlabelled. Find the distribution of $\hat P$ for samples of 100 items.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$np=20>5$, $nq=80>5$ and $\sqrt{0.20\cdot 0.80/100}=0.04$: $\hat P\sim N(0.20;\ 0.04)$.
+:::
+
+**2.** With the data above, find $P(\hat P>0.26)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=\dfrac{0.26-0.20}{0.04}=1.5$ and $P(Z>1.5)=1-0.9332=0.0668$.
+:::
+
+**3.** 50% of families in a town have a pet. What is the probability that, in a sample of 400, the proportion lies between 0.45 and 0.55?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\sigma_{\hat P}=\sqrt{0.25/400}=0.025$ and $z=\pm 2$: $P=2\cdot 0.9772-1=0.9544$.
+:::
+
+## Quick review
+
+- $\hat P\sim N\left(p;\ \sqrt{pq/n}\right)$ if $np>5$ and $nq>5$.
+- The standard error is largest when $p=0.5$.
+- A difference smaller than the margin of error does not prove a change.

@@ -1,0 +1,228 @@
+---
+title: "Tema 6.9 PAU, resumen y actividades"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 08-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Formulario del tema, protocolo de nueve pasos para la PAU, once ejercicios resueltos, actividades de pensamiento crítico y tabla de la normal estándar."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Este apartado reúne las fórmulas del tema, un protocolo para resolver problemas, ejercicios graduados y la tabla de la normal.
+
+::: {.callout-important}
+## Qué vas a encontrar aquí
+
+1. El formulario y los valores críticos.
+2. Un protocolo de nueve pasos para los problemas de la PAU.
+3. Once ejercicios con solución, actividades de pensamiento crítico y la tabla $N(0,1)$.
+:::
+
+## Formulario
+
+| Estadístico | Media | Desviación típica | Distribución |
+|---|:---:|:---:|:---:|
+| Proporción $\hat P$ | $p$ | $\sqrt{\dfrac{pq}{n}}$ | $N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$ |
+| Media $\bar X$ | $\mu$ | $\dfrac{\sigma}{\sqrt n}$ | $N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ |
+| Suma $S_n$ | $n\mu$ | $\sqrt n\,\sigma$ | $N\left(n\mu;\ \sqrt n\,\sigma\right)$ |
+| Diferencia $\bar X_1-\bar X_2$ | $\mu_1-\mu_2$ | $\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}$ | Normal |
+
+**Relaciones útiles:** $q=1-p$, $\bar X=\dfrac{S_n}{n}$, $n_i=\dfrac{N_i}{N}\,n$, $h=\dfrac{N}{n}$.
+
+**Con la tabla:** $P(Z>a)=1-P(Z\le a)$; $P(Z<-a)=1-P(Z<a)$; $P(a<Z<b)=P(Z<b)-P(Z<a)$.
+
+| Probabilidad central | 90 % | 95 % | 99 % |
+|---|:---:|:---:|:---:|
+| $z$ | 1,645 | 1,96 | 2,575 |
+
+### Applet · Intervalo central {.unnumbered}
+
+::: {#panel-intervalo .applet-panel data-applet-est6="intervaloCentral"}
+:::
+
+## Protocolo de nueve pasos
+
+1. Busca la palabra clave: ¿**un individuo**, **la media**, **el total**, **la proporción** o **la diferencia**?
+2. Define la variable aleatoria con palabras.
+3. Anota los datos con su símbolo: $\mu, \sigma, p, q, n, n_1, n_2$.
+4. Comprueba y **escribe** las condiciones: población normal, $n>30$, o $np>5$ y $nq>5$.
+5. Escribe la distribución con sus dos parámetros.
+6. Traduce la pregunta a una probabilidad con desigualdades.
+7. Tipifica y redondea $z$ a dos decimales.
+8. Consulta la tabla y usa la simetría si hace falta.
+9. Interpreta el resultado en el contexto, respondiendo a lo que se pregunta.
+
+### Applet · ¿De qué variable hablan? {.unnumbered}
+
+::: {#panel-variable .applet-panel data-applet-est6="queVariable"}
+:::
+
+### Applet · Entrenador de problemas {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-est6="entrenadorPAU"}
+:::
+
+## Ejercicios propuestos {.unnumbered}
+
+**E1.** En una empresa hay 840 empleados: 350 en producción, 280 en logística y 210 en administración. Reparte una muestra estratificada proporcional de 120.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n_1=\frac{350}{840}\cdot 120=50$, $n_2=40$ y $n_3=30$. Comprobación: $50+40+30=120$.
+:::
+
+**E2.** De una población de 5 000 individuos se quiere una muestra sistemática de 125. Calcula el coeficiente de elevación e indica cómo se procede.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$h=5\,000/125=40$. Se sortea un individuo entre los 40 primeros y después se toma uno cada 40.
+:::
+
+**E3.** Clasifica: a) se encuesta a quienes salen de una sala de cine; b) se sortean 8 aulas de un instituto y se encuesta a todo su alumnado; c) se numera a los 2 000 socios de un club y se sortean 150.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) De conveniencia: no permite generalizar con fiabilidad. b) Por conglomerados: es aleatorio, aunque depende de que las aulas no sean atípicas. c) Aleatorio simple.
+:::
+
+**E4.** Una población tiene $\mu=80$ y $\sigma=15$. Para muestras de 100, halla la distribución de la media y $P(\bar X<78)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\bar X\sim N(80;\ 1{,}5)$ y $P(\bar X<78)=P(Z<-1{,}33)=0{,}0918$.
+:::
+
+**E5.** El 25 % de los habitantes de una ciudad tiene carné de biblioteca. En una muestra de 200, calcula la probabilidad de que la proporción supere el 30 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$np=50>5$, $nq=150>5$, $\sigma_{\hat P}=\sqrt{0{,}25\cdot 0{,}75/200}\approx 0{,}0306$. $P(\hat P>0{,}30)=P(Z>1{,}63)=0{,}0516$.
+:::
+
+**E6.** El peso de un paquete tiene media 480 g y desviación típica 30 g. Calcula la probabilidad de que una caja de 25 paquetes pese más de 12,2 kg (supón que los pesos son normales).
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E(S_{25})=12\,000$ g y $\sigma_{S_{25}}=150$ g. $P(S_{25}>12\,200)=P(Z>1{,}33)=0{,}0918$.
+:::
+
+**E7.** Dos máquinas producen piezas con longitudes medias de 50 mm y 49,5 mm y desviaciones típicas de 1,2 mm y 1,5 mm. Se toman muestras de 36 y 49 piezas. Halla la distribución de la diferencia de medias y la probabilidad de que sea negativa.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$D\sim N(0{,}5;\ 0{,}2931)$, porque $\sqrt{1{,}44/36+2{,}25/49}\approx 0{,}2931$. $P(D<0)=P(Z<-1{,}71)=0{,}0436$.
+:::
+
+**E8.** Una variable tiene $\sigma=20$. ¿Qué tamaño de muestra hace que el error típico de la media sea menor que 2?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$20/\sqrt n<2$ da $\sqrt n>10$, es decir, $n>100$. El menor valor entero es $n=101$.
+:::
+
+**E9.** El tiempo de espera en una consulta tiene media 22 min y desviación típica 9 min. En muestras de 81 pacientes, halla el intervalo centrado en la media que contiene el 90 % de las medias muestrales.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\bar X\sim N(22;\ 1)$. Con $z=1{,}645$: $(20{,}355;\ 23{,}645)$.
+:::
+
+**E10.** El gasto mensual en transporte del alumnado tiene media 45 € y desviación típica 12 €. a) Probabilidad de que un estudiante gaste más de 50 € (supón normalidad). b) Probabilidad de que la media de 64 estudiantes supere 50 €. c) ¿Por qué son tan distintas?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $P(Z>0{,}42)=0{,}3372$. b) $\bar X\sim N(45;\ 1{,}5)$ y $P(Z>3{,}33)=0{,}0004$. c) La media de 64 tiene una dispersión 8 veces menor, porque $\sqrt{64}=8$.
+:::
+
+**E11.** El 8 % de las piezas de una fábrica es defectuoso y se inspeccionan 400. a) Comprueba las condiciones. b) Calcula la probabilidad de que la proporción de defectuosas sea menor que el 6 %. c) Valora la frase «si sale menos del 6 %, el proceso ha mejorado».
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $np=32>5$ y $nq=368>5$. b) $\sigma_{\hat P}\approx 0{,}01356$ y $P(Z<-1{,}47)=0{,}0708$. c) No se deduce: sin ningún cambio, alrededor del 7 % de las muestras dará menos del 6 %. Para afirmar que hay mejora hacen falta las herramientas de inferencia de los temas siguientes.
+:::
+
+## Pensamiento crítico {.unnumbered}
+
+1. **La precisión inútil.** Con 1 000 encuestas el margen es de unos $\pm 3$ puntos; con 4 000, de unos $\pm 1{,}5$. Con un presupuesto fijo, ¿cuadruplicarías la muestra o buscarías a quienes no suelen responder? Razona con error muestral y sesgo.
+2. **Cuando el promedio esconde.** Dos institutos tienen media 6,5; la desviación típica es 0,8 en uno y 2,4 en otro. ¿Es igual de fiable estimar cada media con 25 alumnos?
+3. **Diseña y anticipa.** Quieres saber cuántas horas semanales dedica tu centro a actividades extraescolares. Diseña el muestreo y escribe tres sesgos que podrían aparecer y cómo evitarlos.
+4. **Una noticia real.** Busca una encuesta con ficha técnica e identifica población, muestra, método, margen y confianza. ¿El titular exagera?
+5. **El límite del modelo.** Describe tres situaciones en las que los pesos de quienes suben a un ascensor no sean independientes.
+6. **¿Por qué la raíz?** Explica sin fórmulas por qué duplicar la muestra no divide el error entre dos.
+
+## Tabla de la normal estándar
+
+Valores de $\Phi(z)=P(Z\le z)$. La fila da las unidades y las décimas de $z$; la columna, las centésimas.
+
+::: {.tabla-normal}
+
+| $z$ | 0,00 | 0,01 | 0,02 | 0,03 | 0,04 | 0,05 | 0,06 | 0,07 | 0,08 | 0,09 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0,0** | 0,5000 | 0,5040 | 0,5080 | 0,5120 | 0,5160 | 0,5199 | 0,5239 | 0,5279 | 0,5319 | 0,5359 |
+| **0,1** | 0,5398 | 0,5438 | 0,5478 | 0,5517 | 0,5557 | 0,5596 | 0,5636 | 0,5675 | 0,5714 | 0,5753 |
+| **0,2** | 0,5793 | 0,5832 | 0,5871 | 0,5910 | 0,5948 | 0,5987 | 0,6026 | 0,6064 | 0,6103 | 0,6141 |
+| **0,3** | 0,6179 | 0,6217 | 0,6255 | 0,6293 | 0,6331 | 0,6368 | 0,6406 | 0,6443 | 0,6480 | 0,6517 |
+| **0,4** | 0,6554 | 0,6591 | 0,6628 | 0,6664 | 0,6700 | 0,6736 | 0,6772 | 0,6808 | 0,6844 | 0,6879 |
+| **0,5** | 0,6915 | 0,6950 | 0,6985 | 0,7019 | 0,7054 | 0,7088 | 0,7123 | 0,7157 | 0,7190 | 0,7224 |
+| **0,6** | 0,7257 | 0,7291 | 0,7324 | 0,7357 | 0,7389 | 0,7422 | 0,7454 | 0,7486 | 0,7517 | 0,7549 |
+| **0,7** | 0,7580 | 0,7611 | 0,7642 | 0,7673 | 0,7704 | 0,7734 | 0,7764 | 0,7794 | 0,7823 | 0,7852 |
+| **0,8** | 0,7881 | 0,7910 | 0,7939 | 0,7967 | 0,7995 | 0,8023 | 0,8051 | 0,8078 | 0,8106 | 0,8133 |
+| **0,9** | 0,8159 | 0,8186 | 0,8212 | 0,8238 | 0,8264 | 0,8289 | 0,8315 | 0,8340 | 0,8365 | 0,8389 |
+| **1,0** | 0,8413 | 0,8438 | 0,8461 | 0,8485 | 0,8508 | 0,8531 | 0,8554 | 0,8577 | 0,8599 | 0,8621 |
+| **1,1** | 0,8643 | 0,8665 | 0,8686 | 0,8708 | 0,8729 | 0,8749 | 0,8770 | 0,8790 | 0,8810 | 0,8830 |
+| **1,2** | 0,8849 | 0,8869 | 0,8888 | 0,8907 | 0,8925 | 0,8944 | 0,8962 | 0,8980 | 0,8997 | 0,9015 |
+| **1,3** | 0,9032 | 0,9049 | 0,9066 | 0,9082 | 0,9099 | 0,9115 | 0,9131 | 0,9147 | 0,9162 | 0,9177 |
+| **1,4** | 0,9192 | 0,9207 | 0,9222 | 0,9236 | 0,9251 | 0,9265 | 0,9279 | 0,9292 | 0,9306 | 0,9319 |
+| **1,5** | 0,9332 | 0,9345 | 0,9357 | 0,9370 | 0,9382 | 0,9394 | 0,9406 | 0,9418 | 0,9429 | 0,9441 |
+| **1,6** | 0,9452 | 0,9463 | 0,9474 | 0,9484 | 0,9495 | 0,9505 | 0,9515 | 0,9525 | 0,9535 | 0,9545 |
+| **1,7** | 0,9554 | 0,9564 | 0,9573 | 0,9582 | 0,9591 | 0,9599 | 0,9608 | 0,9616 | 0,9625 | 0,9633 |
+| **1,8** | 0,9641 | 0,9649 | 0,9656 | 0,9664 | 0,9671 | 0,9678 | 0,9686 | 0,9693 | 0,9699 | 0,9706 |
+| **1,9** | 0,9713 | 0,9719 | 0,9726 | 0,9732 | 0,9738 | 0,9744 | 0,9750 | 0,9756 | 0,9761 | 0,9767 |
+| **2,0** | 0,9772 | 0,9778 | 0,9783 | 0,9788 | 0,9793 | 0,9798 | 0,9803 | 0,9808 | 0,9812 | 0,9817 |
+| **2,1** | 0,9821 | 0,9826 | 0,9830 | 0,9834 | 0,9838 | 0,9842 | 0,9846 | 0,9850 | 0,9854 | 0,9857 |
+| **2,2** | 0,9861 | 0,9864 | 0,9868 | 0,9871 | 0,9875 | 0,9878 | 0,9881 | 0,9884 | 0,9887 | 0,9890 |
+| **2,3** | 0,9893 | 0,9896 | 0,9898 | 0,9901 | 0,9904 | 0,9906 | 0,9909 | 0,9911 | 0,9913 | 0,9916 |
+| **2,4** | 0,9918 | 0,9920 | 0,9922 | 0,9925 | 0,9927 | 0,9929 | 0,9931 | 0,9932 | 0,9934 | 0,9936 |
+| **2,5** | 0,9938 | 0,9940 | 0,9941 | 0,9943 | 0,9945 | 0,9946 | 0,9948 | 0,9949 | 0,9951 | 0,9952 |
+| **2,6** | 0,9953 | 0,9955 | 0,9956 | 0,9957 | 0,9959 | 0,9960 | 0,9961 | 0,9962 | 0,9963 | 0,9964 |
+| **2,7** | 0,9965 | 0,9966 | 0,9967 | 0,9968 | 0,9969 | 0,9970 | 0,9971 | 0,9972 | 0,9973 | 0,9974 |
+| **2,8** | 0,9974 | 0,9975 | 0,9976 | 0,9977 | 0,9977 | 0,9978 | 0,9979 | 0,9979 | 0,9980 | 0,9981 |
+| **2,9** | 0,9981 | 0,9982 | 0,9982 | 0,9983 | 0,9984 | 0,9984 | 0,9985 | 0,9985 | 0,9986 | 0,9986 |
+
+:::
+
+## Cierre del tema
+
+En este tema hemos recorrido siempre el mismo camino:
+
+$$\text{conocemos } \mu, \sigma, p \;\longrightarrow\; \text{deducimos cómo se comportan } \bar X,\ \hat P,\ S_n,\ \bar X_1-\bar X_2.$$
+
+En la vida real suele ocurrir lo contrario: no se conoce la intención de voto de un país, solo una muestra. El **tema 7** recorre el camino inverso, de la muestra a la población, con las mismas fórmulas. Por ejemplo, el intervalo $\mu\pm z\,\sigma/\sqrt n$ del ejercicio E9 se convertirá en $\bar x\pm z\,\sigma/\sqrt n$ para estimar $\mu$.
+
+### Applet · Mapa del tema {.unnumbered}
+
+::: {#panel-mapa-tema6 .applet-panel data-applet-est6="mapaTema6"}
+:::

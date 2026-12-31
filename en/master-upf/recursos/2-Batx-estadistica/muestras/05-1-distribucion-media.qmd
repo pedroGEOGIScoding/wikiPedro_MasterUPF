@@ -1,0 +1,164 @@
+---
+title: "Topic 6.5 Sampling distribution of the mean"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 05-1-distribucion-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribution of the sample mean, conditions of use, the difference between one individual and a mean and the effect of the square root of n, with examples, activities with solutions and applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+If a single battery lasts longer than usual, nobody is surprised. For 64 batteries to last **on average** much longer than usual is extremely rare.
+
+- How are the means of all possible samples spread?
+- What do we gain by multiplying the sample size by four?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The sample mean $\bar X$ as a **random variable**.
+2. Its distribution: $\bar X\sim N\left(\mu;\ \sigma/\sqrt n\right)$ and when it can be used.
+3. To tell a question about **one individual** from one about **a mean**.
+:::
+
+## The sample mean
+
+The **sample mean** $\bar X$ is the random variable that assigns to each sample of size $n$ its mean. For a particular sample $\{x_1, \dots, x_n\}$:
+
+$$\bar x=\frac{x_1+x_2+\dots+x_n}{n}.$$
+
+## An experiment with a tiny population
+
+Take the population $\{1,2,3,4,5\}$. Its mean is $\mu=3$ and its standard deviation $\sigma=\sqrt{2}\approx 1.414$. These are **all** the samples of size 4 without replacement:
+
+| Sample | $\{1,2,3,4\}$ | $\{1,2,3,5\}$ | $\{1,2,4,5\}$ | $\{1,3,4,5\}$ | $\{2,3,4,5\}$ |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Mean | 2.5 | 2.75 | 3 | 3.25 | 3.5 |
+
+- The mean of the five means is $3$: it matches $\mu$.
+- The means (2.5 to 3.5) are much more concentrated than the data (1 to 5).
+
+::: {.callout-warning}
+## $\sigma/\sqrt{n}$ does not apply here
+
+The formula would give $1.414/2=0.707$, but the real deviation of the five means is $0.354$. Sampling is **without replacement** from a population of only 5 elements. The formula assumes independent observations.
+:::
+
+## Distribution of the sample mean
+
+::: {.callout-note}
+## Theorem
+
+If random samples of size $n$ are taken from a population with mean $\mu$ and standard deviation $\sigma$, then
+$$E(\bar X)=\mu,\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n},$$
+and also $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ in either of these two cases:
+
+1. The population is **normal**: valid for any $n$.
+2. The sample is **large**, in practice $n>30$: the population need not be normal ([central limit theorem](07-teorema-central-limite.qmd)).
+:::
+
+The quantity $\sigma/\sqrt n$ is called the **standard error** of the mean.
+
+### Applet · One individual or a mean {.unnumbered}
+
+::: {#panel-media .applet-panel data-applet-est6="mediaIndividual"}
+:::
+
+### Worked example: the mean of 64 batteries {.unnumbered}
+
+**Question.** A battery's life has mean 12 h and standard deviation 2.4 h. Find the probability that the mean life of 64 batteries exceeds 12.5 h.
+
+**Step 1.** The question is about the mean of 64: the variable is $\bar X$.
+
+**Step 2.** The population is not said to be normal, but $n=64>30$: the central limit theorem applies.
+
+**Step 3.** $\sigma_{\bar X}=2.4/\sqrt{64}=0.3$, so $\bar X\sim N(12;\ 0.3)$.
+
+**Step 4.** $P(\bar X>12.5)=P(Z>1.67)=1-0.9525=0.0475$.
+
+## The most frequently asked comparison
+
+If the population is normal, what is the probability that **one** battery lasts more than 12.5 h? Now the variable is $X$ and the deviation is $\sigma=2.4$:
+
+$$P(X>12.5)=P(Z>0.21)=1-0.5832=0.4168.$$
+
+| Question | Variable | Standard deviation | Probability |
+|---|:---:|:---:|:---:|
+| One battery lasts more than 12.5 h | $X$ | 2.4 | 41.68% |
+| The mean of 64 exceeds 12.5 h | $\bar X$ | 0.3 | 4.75% |
+
+**Averaging cancels extremes**: good and bad batteries tend to offset each other.
+
+### Worked example: normal population and small $n$ {.unnumbered}
+
+**Question.** The weights of the soldiers in an intake follow $N(69;\ 8)$ in kg. Guard details are made up of 12 soldiers. What is the probability that a detail's mean weight exceeds 71 kg?
+
+**Step 1.** $n=12<30$, but the population **is normal**, so $\bar X$ is normal. Write this down.
+
+**Step 2.** $\sigma_{\bar X}=8/\sqrt{12}\approx 2.31$, so $\bar X\sim N(69;\ 2.31)$.
+
+**Step 3.** $P(\bar X>71)=P(Z>0.87)=1-0.8078=0.1922$.
+
+## The square root: diminishing returns
+
+Multiplying $n$ by 4 divides the standard error by 2, not by 4:
+
+$$\frac{\sigma}{\sqrt{4n}}=\frac{\sigma}{2\sqrt n}.$$
+
+| To divide the error by… | multiply $n$ by… |
+|:---:|:---:|
+| 2 | 4 |
+| 3 | 9 |
+| 5 | 25 |
+| 10 | 100 |
+
+That is why surveys rarely go beyond a few thousand interviews: going from 1,000 to 4,000 quadruples the cost and only halves the error.
+
+### Applet · The effect of $\sqrt{n}$ {.unnumbered}
+
+::: {#panel-raiz .applet-panel data-applet-est6="raizN"}
+:::
+
+## Activities with solutions {.unnumbered}
+
+**1.** A population has $\mu=50$ and $\sigma=12$. Find the distribution of $\bar X$ for samples of size 36.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n=36>30$ and $12/\sqrt{36}=2$: $\bar X\sim N(50;\ 2)$.
+:::
+
+**2.** The content of some bottles follows $N(500;\ 6)$ in ml. Find the probability that the mean of 9 bottles is below 497 ml.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The population is normal. $\sigma_{\bar X}=6/\sqrt 9=2$ and $z=-1.5$: $P(Z<-1.5)=1-0.9332=0.0668$.
+:::
+
+**3.** With $\sigma=10$, what sample size gives a standard error of 2? And of 1?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$10/\sqrt n=2$ gives $n=25$. For 1, $n=100$: half the error needs four times the data.
+:::
+
+## Quick review
+
+- $E(\bar X)=\mu$ and $\sigma_{\bar X}=\sigma/\sqrt n$.
+- Normal if the population is normal (any $n$) or if $n>30$.
+- **One individual**: divide by $\sigma$. **A mean**: divide by $\sigma/\sqrt n$.

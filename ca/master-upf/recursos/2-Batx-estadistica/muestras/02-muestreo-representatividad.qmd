@@ -1,0 +1,152 @@
+---
+title: "Tema 6.2 Mostreig, representativitat i biaix"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 02-muestreo-representatividad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què és una mostra representativa, mostreig aleatori i no aleatori, i la diferència entre error mostral i biaix, amb exemples, activitats amb solució i un simulador."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una mostra només serveix si s'assembla a la població. No n'hi ha prou que sigui gran: importa **com** s'ha triat.
+
+- Quan és representativa una mostra?
+- Quins errors s'arreglen preguntant a més gent i quins no?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és el **mostreig** i què vol dir que una mostra sigui **representativa**.
+2. La diferència entre mostreig **aleatori** i **no aleatori**.
+3. A distingir l'**error mostral** del **biaix**.
+:::
+
+## Mostreig i representativitat
+
+::: {.callout-note}
+## Definicions
+
+- El **mostreig** és el conjunt de tècniques que s'apliquen per extreure mostres d'una població.
+- Una mostra és **representativa** quan reflecteix fidelment les característiques de la població que importen per a l'estudi.
+:::
+
+## Aleatori o no aleatori
+
+::: {.callout-note}
+## Definicions
+
+- Un mostreig és **aleatori** quan tots els elements tenen **la mateixa probabilitat** de ser triats per a la mostra.
+- Un mostreig és **no aleatori** quan els elements no tenen la mateixa probabilitat de ser triats.
+:::
+
+::: {.callout-tip}
+## Un matís útil per a més endavant
+
+En alguns dissenys aleatoris, com l'[estratificat amb assignació igual](03-2-estratificado-conglomerados.qmd), no tots els individus tenen exactament la mateixa probabilitat. El que sí que passa és que decideix l'atzar i cada probabilitat és **coneguda**, de manera que es pot corregir en analitzar les dades. En els exercicis de classificació, fes servir la definició del requadre i explica el teu raonament.
+:::
+
+### Exemple resolt: és aleatori? {.unnumbered}
+
+**Enunciat.** En una ciutat de 80 000 habitants hi ha 38 000 homes i 42 000 dones. Es vol una mostra de 400 persones. Decideix si és aleatori: a) triar a l'atzar 200 homes i 200 dones; b) triar a l'atzar 190 homes i 210 dones.
+
+**Pas 1.** A a), la probabilitat que surti un home és $\dfrac{200}{38\,000}\approx 0{,}0053$ i la d'una dona, $\dfrac{200}{42\,000}\approx 0{,}0048$. No coincideixen: **no** és aleatori en el sentit de la definició.
+
+**Pas 2.** A b), $\dfrac{190}{38\,000}=\dfrac{210}{42\,000}=0{,}005$. Totes les persones tenen la mateixa probabilitat: **sí** que és aleatori.
+
+**Comentari.** El repartiment b) respecta les proporcions de la població: $\dfrac{38\,000}{80\,000}\cdot 400=190$.
+
+## Error mostral i biaix
+
+Una mostra gairebé mai no l'encerta del tot. La diferència pot tenir dues causes molt diferents.
+
+| | **Error mostral** | **Biaix** |
+|---|---|---|
+| Causa | L'atzar: observem una part i no el tot | Una selecció o una recollida de dades defectuosa |
+| Direcció | Unes vegades per sobre i d'altres per sota | Empeny sempre cap al mateix costat |
+| Disminueix en augmentar $n$? | Sí | **No** |
+| És un error de qui investiga? | No, és inevitable | Sí, s'evita dissenyant bé |
+| Es pot calcular? | Sí: és el que estudia aquest tema | No amb les fórmules del mostreig |
+
+### Applet · Error mostral i biaix {.unnumbered}
+
+::: {#panel-sesgo .applet-panel data-applet-est6="sesgoError"}
+:::
+
+## D'on surt el biaix
+
+| Origen | Exemple |
+|---|---|
+| **Selecció** mal feta | Preguntar sobre el transport públic només a l'aparcament d'un centre comercial |
+| **Exclusió** d'un grup | Una enquesta només per internet deixa fora qui no en fa servir |
+| **Manca de resposta** | Contesten sobretot les persones molt descontentes |
+| **Pregunta** mal formulada | «Està d'acord a millorar el nostre deficient servei?» |
+| **Supervivència** | Estudiar només les empreses que continuen obertes per saber com tenir èxit |
+
+::: {.callout-tip}
+## El biaix del supervivent
+
+A la Segona Guerra Mundial s'estudiaven els impactes dels avions que tornaven, per decidir on blindar-los. L'estadístic Abraham Wald va advertir que la mostra només contenia supervivents: les zones sense impactes en aquells avions podien ser precisament les que, quan eren tocades, impedien tornar.
+:::
+
+## Pensament crític: 45 000 respostes {.unnumbered}
+
+Una empresa anuncia: «Enquesta a 45 000 usuaris: el 91 % està satisfet». Abans de creure-t'ho, pregunta't:
+
+1. **A qui es va preguntar?** Si només als que continuen subscrits, els que van marxar descontents en queden fora.
+2. **Qui va respondre?** Si es va enviar a 900 000 persones, el 95 % no va contestar, i aquest silenci pot tenir un motiu.
+3. **Com es va preguntar?** «Està satisfet amb el nostre excel·lent servei?» no és una pregunta neutral.
+
+45 000 respostes mal seleccionades informen pitjor que 500 de ben seleccionades. **La mida dona precisió; el disseny dona validesa.**
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Indica si pot ser un mostreig aleatori: a) de 150 corredores d'una cursa, es trien per al control antidopatge les 15 primeres a arribar; b) es numeren les 150 i se'n sortegen 15.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) No: només poden sortir les més ràpides. b) Sí: cada corredora té probabilitat $15/150=0{,}1$.
+:::
+
+**2.** A un festival hi assisteixen 300 persones menors de 30 anys i 900 de 30 o més. Se'n sortegen 40 de cada grup. Tenen totes la mateixa probabilitat? Com ho canviaries per a una mostra de 80?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No: $40/300\approx 0{,}133$ davant de $40/900\approx 0{,}044$. Perquè tothom tingui la mateixa probabilitat cal repartir en proporció: $80\cdot 300/1\,200=20$ menors de 30 i $60$ de 30 o més.
+:::
+
+**3.** Per saber quantes hores s'estudia en un institut, es pregunta als qui són a la biblioteca un divendres a la tarda. Quin problema hi ha? S'arregla preguntant cinc divendres seguits?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Hi ha biaix de selecció: qui és a la biblioteca un divendres probablement estudia més que la mitjana. Repetir-ho cinc divendres augmenta $n$, però no corregeix el biaix. Cal sortejar entre tot l'alumnat.
+:::
+
+**4.** Descriu un estudi en què no es pugui extreure una mostra aleatòria i explica per què.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Resposta oberta. Per exemple, estudiar els peixos d'un llac: no hi ha una llista numerada de la població, de manera que no es pot garantir que tots tinguin la mateixa probabilitat de ser capturats.
+:::
+
+## Repàs ràpid
+
+- **Representativa**: reflecteix fidelment la població.
+- **Aleatori**: decideix l'atzar, amb la mateixa probabilitat per a tothom.
+- **Error mostral**: és atzar, es mesura i baixa en augmentar $n$.
+- **Biaix**: és sistemàtic i **no** baixa en augmentar $n$.

@@ -1,0 +1,123 @@
+---
+title: "Topic 6.7 Sampling distribution of a difference of means"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 06-diferencia-medias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribution of the difference of sample means, conditions and interpretation, with examples, activities with solutions and an applet."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Does one study method work better than another? Do one brand's bulbs last longer? Comparing two groups means comparing **two sample means**, and both carry error.
+
+- How much can the difference between two means vary?
+- Can the samples show the opposite of what happens in the populations?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The distribution of the **difference of sample means**.
+2. Why the **means are subtracted** and the **variances are added**.
+3. To interpret an observed difference with caution.
+:::
+
+## Setting up
+
+We have two independent populations and take a sample from each.
+
+| | Population 1 | Population 2 |
+|---|:---:|:---:|
+| Mean | $\mu_1$ | $\mu_2$ |
+| Standard deviation | $\sigma_1$ | $\sigma_2$ |
+| Sample size | $n_1$ | $n_2$ |
+| Sample mean | $\bar X_1$ | $\bar X_2$ |
+
+## The distribution of the difference
+
+::: {.callout-note}
+## Theorem
+
+$$\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right)$$
+
+if the samples are random and independent and, in addition, both populations are normal or else $n_1>30$ and $n_2>30$.
+:::
+
+::: {.callout-warning}
+## The two details that decide the exercise
+
+1. The means are subtracted, but the variances are **added**: errors do not cancel, they accumulate. Writing $\dfrac{\sigma_1}{\sqrt{n_1}}-\dfrac{\sigma_2}{\sqrt{n_2}}$ is a serious mistake (it could be negative).
+2. Keep the **order** of the subtraction to the end. If asked by how much A exceeds B, define $D=\bar X_A-\bar X_B$ and do not change it.
+:::
+
+### Applet · Difference of means {.unnumbered}
+
+::: {#panel-diferencia .applet-panel data-applet-est6="diferenciaMedias"}
+:::
+
+### Worked example: marks of two groups {.unnumbered}
+
+**Question.** In a test, women's marks have mean 6.2 and standard deviation 2; men's, mean 5.9 and standard deviation 3. Samples of 100 women and 100 men are taken. What is the probability that the difference of means exceeds 1 point?
+
+**Step 1.** Fix the order: $D=\bar X_W-\bar X_M$.
+
+**Step 2.** Random, independent samples with $n=100>30$.
+
+**Step 3.** $\mu_D=6.2-5.9=0.3$ and $\sigma_D=\sqrt{\dfrac{2^2}{100}+\dfrac{3^2}{100}}=\sqrt{0.13}\approx 0.3606$.
+
+**Step 4.** $P(D>1)=P\left(Z>\dfrac{1-0.3}{0.3606}\right)=P(Z>1.94)=1-0.9738=0.0262$.
+
+**And the other way round?** $P(D<0)=P(Z<-0.83)=1-0.7967=0.2033$. In one out of every five pairs of samples, the difference would come out **reversed** compared with the real one. That is why a single pair of samples does not "prove" a difference between groups.
+
+### Worked example: different sizes {.unnumbered}
+
+**Question.** Two populations have means 25 and 24 and standard deviations 4 and 5. Samples of 40 and 50 are taken. Find the probability that the difference of means is less than 0.75.
+
+**Step 1.** $D=\bar X_1-\bar X_2$, with $\mu_D=1$.
+
+**Step 2.** Each term is computed separately: $\sigma_D=\sqrt{\dfrac{16}{40}+\dfrac{25}{50}}=\sqrt{0.4+0.5}=\sqrt{0.9}\approx 0.9487$.
+
+**Step 3.** $P(D<0.75)=P(Z<-0.26)=1-0.6026=0.3974$.
+
+## Activities with solutions {.unnumbered}
+
+**1.** Two packing lines fill packets with means 1,002 g and 1,000 g and standard deviations 6 g and 8 g. 36 packets are taken from the first and 64 from the second. Find the distribution of $D=\bar X_1-\bar X_2$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\mu_D=2$ and $\sigma_D=\sqrt{36/36+64/64}=\sqrt2\approx 1.414$: $D\sim N(2;\ 1.414)$.
+:::
+
+**2.** With the data above, find the probability that the second line appears to fill more than the first.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$P(D<0)=P\left(Z<-\dfrac{2}{1.414}\right)=P(Z<-1.41)=1-0.9207=0.0793$.
+:::
+
+**3.** What happens to $\sigma_D$ if both sample sizes are multiplied by 4?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Each variance $\sigma_i^2/n_i$ is divided by 4, so $\sigma_D$ is divided by 2.
+:::
+
+## Quick review
+
+- $\mu_D=\mu_1-\mu_2$.
+- $\sigma_D=\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$: variances **add**.
+- Keep the order of the subtraction.

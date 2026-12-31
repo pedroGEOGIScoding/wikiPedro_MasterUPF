@@ -1,0 +1,127 @@
+---
+title: "Tema 6.6 Distribució de la suma mostral"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 05-2-suma-muestral
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribució de la suma mostral, relació amb la mitjana mostral i problemes de totals, amb exemples, activitats amb solució i un applet."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+El pes d'una capsa, la despesa d'un grup o la càrrega d'un ascensor són **totals**: sumes de moltes variables.
+
+- Quina mitjana i quina dispersió té un total?
+- Per què $\sqrt n$ apareix multiplicant i no dividint?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La distribució de la **suma mostral** $S_n$.
+2. Per què se sumen les variàncies i no les desviacions típiques.
+3. A resoldre un problema de totals per dos camins.
+:::
+
+## La suma mostral
+
+Donada una mostra aleatòria simple $X_1, X_2, \dots, X_n$, la **suma mostral** és
+
+$$S_n=X_1+X_2+\dots+X_n.$$
+
+## D'on surt l'arrel
+
+Cada $X_i$ té la mitjana $\mu$ i la desviació típica $\sigma$ de la població. Com que són independents, se sumen les mitjanes i també les **variàncies**:
+
+$$E(S_n)=n\mu,\qquad \mathrm{Var}(S_n)=n\sigma^2,\qquad \sigma_{S_n}=\sqrt n\,\sigma.$$
+
+::: {.callout-note}
+## Distribució de la suma mostral
+
+$$S_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$$
+
+aproximadament si $n>30$, i de manera exacta per a qualsevol $n$ si la població és normal.
+:::
+
+::: {.callout-warning}
+## L'error més freqüent
+
+Les variàncies se sumen; les desviacions típiques, no. La desviació típica de la suma és $\sqrt n\,\sigma$, **no** $n\sigma$.
+:::
+
+### Applet · La suma mostral {.unnumbered}
+
+::: {#panel-suma .applet-panel data-applet-est6="sumaMuestral"}
+:::
+
+### Exemple resolt: la despesa total, per dos mètodes {.unnumbered}
+
+**Enunciat.** La despesa setmanal per client d'un supermercat té mitjana 52 € i desviació típica 18 €. Es trien a l'atzar 49 clients. Quina és la probabilitat que la despesa total superi els 2 700 €?
+
+**Mètode A: amb la suma.** $E(S_{49})=49\cdot 52=2\,548$ i $\sigma_{S_{49}}=\sqrt{49}\cdot 18=126$. Com que $n=49>30$, $S_{49}\sim N(2\,548;\ 126)$:
+
+$$P(S_{49}>2\,700)=P(Z>1{,}21)=1-0{,}8869=0{,}1131.$$
+
+**Mètode B: amb la mitjana.** El total supera 2 700 € si la mitjana supera $2\,700/49\approx 55{,}10$ €. Amb $\sigma_{\bar X}=18/7\approx 2{,}571$:
+
+$$P(\bar X>55{,}10)=P(Z>1{,}21)=0{,}1131.$$
+
+Tots dos donen **11,31 %**. Saber passar d'un total a una mitjana, dividint entre $n$, permet fer servir una sola eina.
+
+### Exemple resolt: la càrrega d'un ascensor {.unnumbered}
+
+**Enunciat.** El pes de qui fa servir un ascensor segueix una $N(72;\ 12)$ en kg. La càrrega màxima és de 800 kg i hi pugen 10 persones. Calcula la probabilitat de superar-la.
+
+**Pas 1.** És un pes total: $S_{10}$. La població és normal, així que no cal $n>30$.
+
+**Pas 2.** $E(S_{10})=720$ i $\sigma_{S_{10}}=\sqrt{10}\cdot 12\approx 37{,}95$.
+
+**Pas 3.** $P(S_{10}>800)=P(Z>2{,}11)=1-0{,}9826=0{,}0174$.
+
+## Pensament crític: un 1,74 % no és poc {.unnumbered}
+
+Si l'ascensor fa 40 viatges amb 10 persones cada dia laborable, són uns 10 000 viatges l'any, i un 1,74 % suposa de l'ordre de 170 viatges amb sobrecàrrega. Una probabilitat petita per intent esdevé una cosa habitual si l'intent es repeteix moltes vegades.
+
+A més, són independents els pesos de 10 persones que pugen juntes? Si són un equip de bàsquet o un grup d'una llar d'infants, no. El model és correcte; aplicar-lo depèn del context.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Una capsa conté 100 bosses. Cada bossa pesa de mitjana 500 g, amb desviació típica 10 g. Troba la distribució del pes total.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E(S_{100})=50\,000$ g i $\sigma=\sqrt{100}\cdot 10=100$ g: $S_{100}\sim N(50\,000;\ 100)$.
+:::
+
+**2.** Amb les dades anteriors, quina és la probabilitat que les bosses pesin en total més de 50,2 kg?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$z=\dfrac{50\,200-50\,000}{100}=2$ i $P(Z>2)=1-0{,}9772=0{,}0228$.
+:::
+
+**3.** El temps d'atenció per persona en una finestreta té mitjana 4 min i desviació típica 1,5 min. Calcula la probabilitat d'atendre 36 persones en menys de 2 h 30 min.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n=36>30$, $E(S_{36})=144$ min i $\sigma=6\cdot 1{,}5=9$ min. $P(S_{36}<150)=P(Z<0{,}67)=0{,}7486$.
+:::
+
+## Repàs ràpid
+
+- $S_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$.
+- Total $>K$ equival a mitjana $>K/n$.
+- Suma: $\sqrt n$ **multiplica**. Mitjana: $\sqrt n$ **divideix**.

@@ -1,0 +1,189 @@
+---
+title: "Tema 6.3 Mostreig estratificat, per conglomerats i no aleatori"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 03-2-estratificado-conglomerados
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Mostreig estratificat amb assignació igual i proporcional, mostreig per conglomerats i mostreigs no aleatoris, amb exemples, activitats amb solució i applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Moltes poblacions estan dividides en grups: cursos, barris, torns. Es pot aprofitar aquesta estructura per triar millor, o per gastar menys.
+
+- Com aconsegueixo que tots els grups hi estiguin ben representats?
+- I si no puc desplaçar-me a tots els grups?
+- Què passa quan no decideix l'atzar?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. El mostreig **estratificat**, amb assignació igual i proporcional.
+2. El mostreig per **conglomerats** i en què es diferencia de l'estratificat.
+3. Els principals mostreigs **no aleatoris** i els seus riscos.
+:::
+
+## Mostreig estratificat
+
+::: {.callout-note}
+## Definició
+
+La població es divideix en grups anomenats **estrats**, **homogenis per dins** respecte d'allò que s'estudia i **diferents entre ells**. Després s'agafa una mostra aleatòria simple **dins de cada estrat**.
+:::
+
+Per repartir una mostra de mida $n$ entre $k$ estrats de mides $N_1, \dots, N_k$ (**assignació** o afixació):
+
+| Assignació | Quants se n'agafen de l'estrat $i$ |
+|---|:---:|
+| **Igual** | $n_i=\dfrac{n}{k}$ |
+| **Proporcional** | $n_i=\dfrac{N_i}{N}\cdot n$ |
+
+En tots dos casos, $n_1+n_2+\dots+n_k=n$.
+
+### Exemple resolt: un concert {.unnumbered}
+
+**Enunciat.** A un concert hi assisteixen 1 500 persones: 750 amb entrada general, 500 amb entrada reduïda i 250 amb invitació. Reparteix una mostra de 60.
+
+**Pas 1. Igual.** $n_i=60/3=20$ de cada grup.
+
+**Pas 2. Proporcional.** La fracció de mostreig és $60/1\,500=0{,}04$. S'agafen $750\cdot 0{,}04=30$, $500\cdot 0{,}04=20$ i $250\cdot 0{,}04=10$.
+
+**Comprovació.** $30+20+10=60$.
+
+### Exemple resolt: quan surten decimals {.unnumbered}
+
+**Enunciat.** Un centre té 1 300 alumnes: 426 de 1r d'ESO, 359 de 2n, 267 de 3r, 133 de 4t i 115 de Batxillerat. Tria'n 100 per mostreig estratificat proporcional.
+
+**Pas 1.** La fracció és $100/1\,300$. S'aplica a cada estrat.
+
+**Pas 2.** S'agafen les parts enteres i els individus que falten s'assignen als estrats amb la **part decimal més gran**.
+
+| Estrat | $N_i$ | Valor exacte | $n_i$ final |
+|---|:---:|:---:|:---:|
+| 1r ESO | 426 | 32,77 | **33** |
+| 2n ESO | 359 | 27,62 | **28** |
+| 3r ESO | 267 | 20,54 | **20** |
+| 4t ESO | 133 | 10,23 | **10** |
+| Batxillerat | 115 | 8,85 | **9** |
+| **Total** | 1 300 | 100 | **100** |
+
+Les parts enteres sumen $32+27+20+10+8=97$. Els 3 que falten van a Batxillerat ($0{,}85$), 1r ($0{,}77$) i 2n ($0{,}62$).
+
+::: {.callout-warning}
+## Comprovació obligatòria
+
+Si arrodonissis cada valor per separat en sortirien 101. La suma de la columna final ha de ser exactament $n$.
+:::
+
+### Applet · Repartiment estratificat {.unnumbered}
+
+::: {#panel-estratificado .applet-panel data-applet-est6="estratificado"}
+:::
+
+## Mostreig per conglomerats
+
+::: {.callout-note}
+## Definició
+
+La població es divideix en grups anomenats **conglomerats**, **heterogenis per dins** i **semblants entre ells**: cadascun és com una població en miniatura. Se **sortegen alguns grups** i se n'estudien tots els membres, o una mostra aleatòria de dins.
+:::
+
+**Exemple.** Per estudiar els hàbits de lectura de l'alumnat de 2n de Batxillerat d'una comarca amb 35 instituts, se sortegen 6 instituts i s'enquesta tot el seu 2n. Només cal desplaçar-se a 6 centres. El risc és que, per exemple, els 6 resultin urbans i l'alumnat rural en quedi fora.
+
+## Estratificat davant de conglomerats
+
+| | **Estratificat** | **Conglomerats** |
+|---|---|---|
+| Els grups són | Homogenis per dins, diferents entre ells | Heterogenis per dins, semblants entre ells |
+| Es trien | Individus de **tots** els grups | **Alguns** grups |
+| Serveix per | Guanyar precisió | Reduir cost i desplaçaments |
+
+::: {.callout-warning}
+## No n'hi ha prou amb dividir en grups
+
+Si separes la població en homes i dones i sorteges persones **en tots dos** grups, estàs estratificant, no fent servir conglomerats. La pregunta clau és: hi entren individus de tots els grups o només d'alguns grups sortejats?
+:::
+
+### Applet · Quatre maneres de triar {.unnumbered}
+
+::: {#panel-metodos .applet-panel data-applet-est6="metodosMuestreo"}
+:::
+
+## Mostreigs no aleatoris
+
+| Mostreig | En què consisteix | Avantatge | Risc principal |
+|---|---|---|---|
+| **De conveniència** (casual) | Es pregunta a qui es té a mà | Ràpid i barat | Molt probable que no sigui representatiu |
+| **Voluntari** | Hi participa qui vol | Cost gairebé nul | Autoselecció |
+| **Intencional** (raonat) | Una persona experta tria | Útil per explorar | Depèn del seu criteri |
+| **Per quotes** | Es fixen quotes i qui enquesta tria dins de cadascuna | Controla la composició | Biaix en triar |
+| **Bola de neu** | Cada participant en porta d'altres | Arriba a col·lectius difícils de localitzar | Es queda en un mateix cercle |
+
+::: {.callout-important}
+## Per què importa
+
+Les fórmules dels apartats següents, i les estimacions del tema 7, **exigeixen mostreig aleatori**. Amb una mostra no aleatòria es poden escriure els càlculs, però no volen dir el que sembla.
+:::
+
+### Applet · Quin mostreig és? {.unnumbered}
+
+::: {#panel-tipo .applet-panel data-applet-est6="tipoMuestreo"}
+:::
+
+## Pensament crític: Literary Digest, 1936 {.unnumbered}
+
+La revista nord-americana *Literary Digest* va enviar uns deu milions de qüestionaris, va rebre al voltant de 2,4 milions de respostes i va pronosticar que Roosevelt perdria les eleccions amb claredat. Roosevelt va guanyar de manera aclaparadora. George Gallup, amb una mostra moltíssim més petita, va encertar el guanyador.
+
+**Què va fallar?** Les adreces sortien, entre altres fonts, de llistes de subscriptors i de propietaris de telèfon i de cotxe, que en plena Gran Depressió sobrerepresentaven les persones amb més diners. A més, només en va contestar una part, i contestar estava relacionat amb el vot. Van ser milions de respostes amb **biaix de cobertura** i **biaix de no resposta** ([més informació, en anglès](https://en.wikipedia.org/wiki/The_Literary_Digest)).
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** A un acte hi assisteixen 350 homes i 450 dones. Es vol una mostra estratificada proporcional de 80. Quants de cada grup?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$80\cdot\dfrac{350}{800}=35$ homes i $80\cdot\dfrac{450}{800}=45$ dones.
+:::
+
+**2.** Un magatzem té 1 500 envasos de tres marques i es vol una mostra estratificada amb assignació igual de 75. Explica com ho faries.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Cada marca és un estrat. Se'n numeren els envasos i se sortegen $75/3=25$ de cada marca.
+:::
+
+**3.** Una residència té 5 edificis molt semblants entre si, i a cadascun hi viuen persones de tots els cursos. Explica com faries: a) un mostreig per conglomerats; b) un mostreig estratificat.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) Els edificis són els conglomerats: se'n sortegen, per exemple, 2 i s'estudien els seus residents. b) Els cursos són els estrats: se sortegen residents de cada curs, en proporció a la seva mida.
+:::
+
+**4.** Una mancomunitat de 13 pobles vol avaluar el seu programa de reciclatge. Proposa un disseny i justifica'l.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Resposta oberta. Si els pobles s'assemblen, conglomerats: sortejar alguns pobles i estudiar-hi llars. Si són molt diferents (mida, tipus de recollida), estratificar per poble i sortejar llars a tots.
+:::
+
+## Repàs ràpid
+
+- **Estratificat**: individus a l'atzar de **tots** els estrats.
+- **Proporcional**: $n_i=\frac{N_i}{N}n$, i la suma ha de donar $n$.
+- **Conglomerats**: se sortegen **grups**.
+- **No aleatoris**: no permeten aplicar les fórmules del tema.

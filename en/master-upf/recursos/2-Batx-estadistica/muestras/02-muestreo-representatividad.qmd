@@ -1,0 +1,152 @@
+---
+title: "Topic 6.2 Sampling, representativeness and bias"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 02-muestreo-representatividad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What a representative sample is, random and non-random sampling, and the difference between sampling error and bias, with examples, activities with solutions and a simulator."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+A sample is only useful if it resembles the population. Being large is not enough: what matters is **how** it was chosen.
+
+- When is a sample representative?
+- Which errors are fixed by asking more people, and which are not?
+
+::: {.callout-important}
+## What you will learn here
+
+1. What **sampling** is and what it means for a sample to be **representative**.
+2. The difference between **random** and **non-random** sampling.
+3. To tell **sampling error** apart from **bias**.
+:::
+
+## Sampling and representativeness
+
+::: {.callout-note}
+## Definitions
+
+- **Sampling** is the set of techniques used to draw samples from a population.
+- A sample is **representative** when it faithfully reflects the characteristics of the population that matter for the study.
+:::
+
+## Random or non-random
+
+::: {.callout-note}
+## Definitions
+
+- Sampling is **random** when all elements have **the same probability** of being chosen for the sample.
+- Sampling is **non-random** when elements do not have the same probability of being chosen.
+:::
+
+::: {.callout-tip}
+## A nuance that helps later
+
+In some random designs, such as [stratified sampling with equal allocation](03-2-estratificado-conglomerados.qmd), not every individual has exactly the same probability. What does happen is that chance decides and each probability is **known**, so it can be corrected for when analysing the data. In classification exercises, use the definition in the box and explain your reasoning.
+:::
+
+### Worked example: is it random? {.unnumbered}
+
+**Question.** A city of 80,000 people has 38,000 men and 42,000 women. A sample of 400 is wanted. Decide whether it is random: a) choosing 200 men and 200 women at random; b) choosing 190 men and 210 women at random.
+
+**Step 1.** In a), the probability that a man is chosen is $\dfrac{200}{38{,}000}\approx 0.0053$ and for a woman, $\dfrac{200}{42{,}000}\approx 0.0048$. They differ: it is **not** random in the sense of the definition.
+
+**Step 2.** In b), $\dfrac{190}{38{,}000}=\dfrac{210}{42{,}000}=0.005$. Everyone has the same probability: it **is** random.
+
+**Comment.** Split b) respects the proportions of the population: $\dfrac{38{,}000}{80{,}000}\cdot 400=190$.
+
+## Sampling error and bias
+
+A sample hardly ever gets it exactly right. The difference can have two very different causes.
+
+| | **Sampling error** | **Bias** |
+|---|---|---|
+| Cause | Chance: we observe a part, not the whole | Faulty selection or data collection |
+| Direction | Sometimes above, sometimes below | Always pushes the same way |
+| Does it shrink as $n$ grows? | Yes | **No** |
+| Is it the researcher's fault? | No, it is unavoidable | Yes, good design avoids it |
+| Can it be computed? | Yes: that is what this topic studies | Not with sampling formulas |
+
+### Applet · Sampling error and bias {.unnumbered}
+
+::: {#panel-sesgo .applet-panel data-applet-est6="sesgoError"}
+:::
+
+## Where bias comes from
+
+| Source | Example |
+|---|---|
+| Poor **selection** | Asking about public transport only in a shopping centre car park |
+| **Exclusion** of a group | An online-only survey leaves out people who are not online |
+| **Non-response** | Mostly very unhappy people answer |
+| Badly worded **question** | "Do you agree with improving our poor service?" |
+| **Survivorship** | Studying only companies still open to learn how to succeed |
+
+::: {.callout-tip}
+## Survivorship bias
+
+In the Second World War, the hits on returning planes were studied to decide where to add armour. The statistician Abraham Wald pointed out that the sample contained only survivors: the areas without hits on those planes could be precisely the ones that, when struck, stopped a plane from returning.
+:::
+
+## Critical thinking: 45,000 replies {.unnumbered}
+
+A company announces: "Survey of 45,000 users: 91% are satisfied". Before believing it, ask yourself:
+
+1. **Who was asked?** If only current subscribers, those who left unhappy are excluded.
+2. **Who replied?** If it was sent to 900,000 people, 95% did not answer, and that silence may have a reason.
+3. **How was it asked?** "Are you satisfied with our excellent service?" is not a neutral question.
+
+45,000 badly selected replies tell you less than 500 well selected ones. **Size gives precision; design gives validity.**
+
+## Activities with solutions {.unnumbered}
+
+**1.** Can each be random sampling? a) from 150 runners in a race, the first 15 to finish are chosen for doping control; b) the 150 are numbered and 15 are drawn.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) No: only the fastest can be chosen. b) Yes: each runner has probability $15/150=0.1$.
+:::
+
+**2.** A festival is attended by 300 people under 30 and 900 aged 30 or over. 40 are drawn from each group. Do they all have the same probability? How would you change it for a sample of 80?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No: $40/300\approx 0.133$ against $40/900\approx 0.044$. For equal probabilities the split must be proportional: $80\cdot 300/1{,}200=20$ under 30 and $60$ aged 30 or over.
+:::
+
+**3.** To find out how many hours students at a school study, those in the library on a Friday afternoon are asked. What is the problem? Is it fixed by asking on five Fridays in a row?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+There is selection bias: someone in the library on a Friday probably studies more than average. Repeating it on five Fridays increases $n$ but does not correct the bias. Draw from all the students.
+:::
+
+**4.** Describe a study where a random sample cannot be drawn and explain why.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Open answer. For example, studying the fish in a lake: there is no numbered list of the population, so it cannot be guaranteed that all have the same probability of being caught.
+:::
+
+## Quick review
+
+- **Representative**: faithfully reflects the population.
+- **Random**: chance decides, with the same probability for everyone.
+- **Sampling error**: it is chance, can be measured and shrinks as $n$ grows.
+- **Bias**: it is systematic and does **not** shrink as $n$ grows.

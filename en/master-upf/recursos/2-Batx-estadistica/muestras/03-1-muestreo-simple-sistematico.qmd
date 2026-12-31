@@ -1,0 +1,172 @@
+---
+title: "Topic 6.3 Simple random and systematic sampling"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 03-1-muestreo-simple-sistematico
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Drawing with and without replacement, simple random sampling, the number of possible samples and systematic sampling, with examples, activities with solutions and applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+We know that a good sample is chosen at random. Now let us see **how** it is done.
+
+- Can the same individual be chosen twice?
+- How many different samples are there?
+- How can a sample be taken from a long list with a single draw?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The difference between drawing **with** and **without replacement**.
+2. **Simple random sampling** and how to count the possible samples.
+3. **Systematic sampling** and the sampling interval $h=N/n$.
+:::
+
+## With or without replacement
+
+::: {.callout-note}
+## Definitions
+
+- **With replacement**: each individual drawn goes back to the population before the next draw, so it can come out several times.
+- **Without replacement**: the one drawn does not go back, so it cannot be repeated.
+:::
+
+## Simple random sampling
+
+::: {.callout-note}
+## Definition
+
+Sampling is **simple random** when all individuals have the same probability of being chosen and all samples of size $n$ are equally likely.
+:::
+
+**How it is done:**
+
+1. Number the $N$ individuals of the population.
+2. Generate $n$ random numbers between $1$ and $N$ (random number table, calculator or spreadsheet).
+3. The individuals with those numbers form the sample.
+
+It suits populations that are homogeneous in what is being studied. Its drawback is that, by pure chance, a small but important group may be poorly represented.
+
+::: {.callout-warning}
+## This is not simple random sampling
+
+Taking the first names on the alphabetical list, the first to walk through the door or those who volunteer.
+:::
+
+### How many samples are there? {.unnumbered}
+
+For a population of $N$ elements and samples of size $n$:
+
+| Type of drawing | Number of samples | With $\{A,B,C,D,E\}$ and $n=2$ |
+|---|:---:|:---:|
+| Without replacement, order ignored | $\displaystyle\binom{N}{n}$ | $\dbinom{5}{2}=10$ |
+| With replacement, order ignored | $\displaystyle\binom{N+n-1}{n}$ | $\dbinom{6}{2}=15$ |
+| With replacement, order counts | $N^{n}$ | $5^2=25$ |
+
+::: {.callout-warning}
+## Not every list is equally likely
+
+With replacement and **ignoring** order, the samples do not have the same probability: $\{A,B\}$ can be obtained in two ways ($AB$ and $BA$) and $\{A,A\}$ in only one. So, to compute probabilities or means, we work with the $N^n$ **ordered** samples, which are equally likely.
+:::
+
+### Samples and independence {.unnumbered}
+
+In the following sections, $X_1, X_2, \dots, X_n$ is a **simple random sample** when each $X_i$ has the same distribution as the population and the observations are **independent**. Without replacement they are not strictly independent, but if the sample is small compared with the population (under 5%) the approximation is very good.
+
+### Applet · All possible samples {.unnumbered}
+
+::: {#panel-lista .applet-panel data-applet-est6="listaMuestras"}
+:::
+
+## Systematic sampling
+
+The individuals are put in order, the first one is drawn and the rest are taken from it at regular intervals.
+
+::: {.callout-note}
+## Sampling interval
+
+$$h=\frac{N}{n}$$
+
+Take its integer part. Draw a number $k$ between $1$ and $h$ (the **starting point**); the sample is formed by the individuals
+$$k,\; k+h,\; k+2h,\; \dots,\; k+(n-1)h.$$
+:::
+
+### Worked example: 90 out of 1,300 {.unnumbered}
+
+**Question.** A school has 1,300 students and a systematic sample of 90 is wanted.
+
+**Step 1.** $h=\dfrac{1{,}300}{90}=14.44\ldots$ Take the integer part, $h=14$: there is no student number $14.44$.
+
+**Step 2.** Draw the starting point between $1$ and $14$. Suppose it is $9$.
+
+**Step 3.** The sample is $9, 23, 37, 51, 65, \dots$ until there are 90: the last is $9+89\cdot 14=1{,}255$.
+
+::: {.callout-warning}
+## When the division is not exact
+
+With $h=14$, the highest number that can come out is $14+89\cdot 14=1{,}260$. Students 1,261 to 1,300 **can never be chosen**. To avoid this, use **circular** systematic sampling: draw the starting point between $1$ and $1{,}300$, move forward 14 at a time and, on reaching the end of the list, continue from the beginning. Then everyone has probability $90/1{,}300$.
+:::
+
+::: {.callout-warning}
+## The periodicity trap
+
+If the list has a pattern that repeats every $h$ positions, the sample is biased. For example, if a machine alternates two moulds and $h$ is even, the same mould would always be checked.
+:::
+
+### Applet · Systematic sampling {.unnumbered}
+
+::: {#panel-sistematico .applet-panel data-applet-est6="sistematico"}
+:::
+
+## Activities with solutions {.unnumbered}
+
+**1.** List all samples of size 2 from $\{2,5,8\}$: a) without replacement; b) with replacement, order ignored.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) $\{2,5\},\{2,8\},\{5,8\}$: $\binom{3}{2}=3$. b) Those plus $\{2,2\},\{5,5\},\{8,8\}$: $\binom{4}{2}=6$.
+:::
+
+**2.** With the population $\{2,4,6\}$ and samples of size 2 **with replacement, order counts**, form the population of sample means and find its mean.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+There are $3^2=9$ samples, with means $2, 3, 4, 3, 4, 5, 4, 5, 6$. Their mean is $36/9=4$, the same as the population mean.
+:::
+
+**3.** A plant nursery has 5,400 numbered seedlings. Find $h$ for systematic samples of $n=54$, $n=60$ and $n=200$. If $n=60$ and the starting point is $17$, which are the first three chosen?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$h=100$; $h=90$; $h=27$. With $h=90$ and $k=17$: $17, 107, 197$.
+:::
+
+**4.** At a checkpoint, the first vehicle from 10 p.m. is stopped, 9 are let through, the next is stopped, and so on. Is it systematic sampling? What is $h$? What is missing for it to be random?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The step is fixed, with $h=10$. For random systematic sampling, the first vehicle should be **drawn** from the first 10. Also, the sample only represents those who drive past that point at those hours.
+:::
+
+## Quick review
+
+- **With replacement** repeats are possible; **without** replacement they are not.
+- **Simple**: number and draw.
+- Samples: $\binom{N}{n}$ without replacement; $N^n$ ordered with replacement.
+- **Systematic**: $h=N/n$, random starting point and steps of $h$.

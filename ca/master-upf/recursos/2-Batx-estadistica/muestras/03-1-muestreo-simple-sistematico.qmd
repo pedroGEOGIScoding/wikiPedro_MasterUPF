@@ -1,0 +1,172 @@
+---
+title: "Tema 6.3 Mostreig aleatori simple i sistemàtic"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 03-1-muestreo-simple-sistematico
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Extracció amb i sense reposició, mostreig aleatori simple, nombre de mostres possibles i mostreig sistemàtic, amb exemples, activitats amb solució i applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja sabem que una bona mostra es tria a l'atzar. Ara toca veure **com** es fa.
+
+- Es pot triar dues vegades el mateix individu?
+- Quantes mostres diferents hi ha?
+- Com es tria una mostra d'una llista llarga amb un sol sorteig?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La diferència entre extreure **amb** i **sense reposició**.
+2. El **mostreig aleatori simple** i com comptar les mostres possibles.
+3. El **mostreig sistemàtic** i el coeficient d'elevació $h=N/n$.
+:::
+
+## Amb reposició o sense
+
+::: {.callout-note}
+## Definicions
+
+- **Amb reposició** (o amb reemplaçament): cada individu triat es torna a la població abans de l'extracció següent, de manera que pot sortir diverses vegades.
+- **Sense reposició**: el triat no torna, de manera que no es pot repetir.
+:::
+
+## Mostreig aleatori simple
+
+::: {.callout-note}
+## Definició
+
+Un mostreig és **aleatori simple** quan tots els individus tenen la mateixa probabilitat de ser triats i totes les mostres de mida $n$ són igual de probables.
+:::
+
+**Com es fa:**
+
+1. Es numeren els $N$ individus de la població.
+2. Es generen $n$ nombres a l'atzar entre $1$ i $N$ (taula de nombres aleatoris, calculadora o full de càlcul).
+3. La mostra la formen els individus amb aquests nombres.
+
+Convé quan la població és homogènia respecte d'allò que s'estudia. El seu inconvenient és que, per pur atzar, un grup petit però important pot quedar mal representat.
+
+::: {.callout-warning}
+## Això no és un mostreig aleatori simple
+
+Agafar els primers de la llista alfabètica, els primers que entren per la porta o els qui s'ofereixen voluntaris.
+:::
+
+### Quantes mostres hi ha? {.unnumbered}
+
+Per a una població de $N$ elements i mostres de mida $n$:
+
+| Tipus d'extracció | Nombre de mostres | Amb $\{A,B,C,D,E\}$ i $n=2$ |
+|---|:---:|:---:|
+| Sense reposició, sense comptar l'ordre | $\displaystyle\binom{N}{n}$ | $\dbinom{5}{2}=10$ |
+| Amb reposició, sense comptar l'ordre | $\displaystyle\binom{N+n-1}{n}$ | $\dbinom{6}{2}=15$ |
+| Amb reposició, comptant l'ordre | $N^{n}$ | $5^2=25$ |
+
+::: {.callout-warning}
+## No totes les llistes són igual de probables
+
+Amb reposició i **sense** comptar l'ordre, les mostres no tenen la mateixa probabilitat: $\{A,B\}$ es pot obtenir de dues maneres ($AB$ i $BA$) i $\{A,A\}$ només d'una. Per això, per calcular probabilitats o mitjanes, es treballa amb les $N^n$ mostres **ordenades**, que sí que són equiprobables.
+:::
+
+### Mostres i independència {.unnumbered}
+
+En els apartats següents direm que $X_1, X_2, \dots, X_n$ és una **mostra aleatòria simple** quan cada $X_i$ té la mateixa distribució que la població i les observacions són **independents**. Sense reposició no són estrictament independents, però si la mostra és petita en comparació amb la població (menys del 5 %) l'aproximació és molt bona.
+
+### Applet · Totes les mostres possibles {.unnumbered}
+
+::: {#panel-lista .applet-panel data-applet-est6="listaMuestras"}
+:::
+
+## Mostreig sistemàtic
+
+S'ordenen els individus, se sorteja el primer i a partir d'aquest es prenen els altres a intervals regulars.
+
+::: {.callout-note}
+## Coeficient d'elevació
+
+$$h=\frac{N}{n}$$
+
+Se n'agafa la part entera. Se sorteja un nombre $k$ entre $1$ i $h$ (l'**origen**) i la mostra la formen els individus
+$$k,\; k+h,\; k+2h,\; \dots,\; k+(n-1)h.$$
+:::
+
+### Exemple resolt: 90 de 1 300 {.unnumbered}
+
+**Enunciat.** En un centre hi ha 1 300 alumnes i es vol una mostra sistemàtica de 90.
+
+**Pas 1.** $h=\dfrac{1\,300}{90}=14{,}44\ldots$ N'agafem la part entera, $h=14$: no existeix l'alumne número $14{,}44$.
+
+**Pas 2.** Sortegem l'origen entre $1$ i $14$. Suposem que surt $9$.
+
+**Pas 3.** La mostra és $9, 23, 37, 51, 65, \dots$ fins a completar-ne 90: l'últim és $9+89\cdot 14=1\,255$.
+
+::: {.callout-warning}
+## Quan la divisió no és exacta
+
+Amb $h=14$, el nombre més alt que pot sortir és $14+89\cdot 14=1\,260$. Els alumnes del 1 261 al 1 300 **no poden ser triats mai**. Per evitar-ho es pot fer servir el mostreig sistemàtic **circular**: se sorteja l'origen entre $1$ i $1\,300$, s'avança de 14 en 14 i, quan s'arriba al final de la llista, es continua pel principi. Així tothom té probabilitat $90/1\,300$.
+:::
+
+::: {.callout-warning}
+## La trampa de la periodicitat
+
+Si la llista té un patró que es repeteix cada $h$ posicions, la mostra surt esbiaixada. Per exemple, si una màquina alterna dos motlles i $h$ és parell, s'estaria revisant sempre el mateix motlle.
+:::
+
+### Applet · Mostreig sistemàtic {.unnumbered}
+
+::: {#panel-sistematico .applet-panel data-applet-est6="sistematico"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Forma totes les mostres de mida 2 de $\{2,5,8\}$: a) sense reposició; b) amb reposició sense comptar l'ordre.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $\{2,5\},\{2,8\},\{5,8\}$: $\binom{3}{2}=3$. b) Les anteriors i $\{2,2\},\{5,5\},\{8,8\}$: $\binom{4}{2}=6$.
+:::
+
+**2.** Amb la població $\{2,4,6\}$ i mostres de mida 2 **amb reposició i comptant l'ordre**, forma la població de les mitjanes mostrals i calcula'n la mitjana.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Hi ha $3^2=9$ mostres, amb mitjanes $2, 3, 4, 3, 4, 5, 4, 5, 6$. La seva mitjana és $36/9=4$, igual que la mitjana de la població.
+:::
+
+**3.** Un viver té 5 400 planters numerats. Calcula $h$ per a mostres sistemàtiques de $n=54$, $n=60$ i $n=200$. Si $n=60$ i l'origen és $17$, quins són els tres primers triats?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$h=100$; $h=90$; $h=27$. Amb $h=90$ i $k=17$: $17, 107, 197$.
+:::
+
+**4.** En un control, s'atura el primer vehicle a partir de les 22.00, se'n deixen passar 9, s'atura el següent, i així successivament. És un mostreig sistemàtic? Quant val $h$? Què li falta per ser aleatori?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El salt és fix, amb $h=10$. Perquè sigui un mostreig sistemàtic aleatori, el primer vehicle s'hauria de **sortejar** entre els 10 primers. A més, la mostra només representa qui circula per aquell punt a aquelles hores.
+:::
+
+## Repàs ràpid
+
+- **Amb reposició** es pot repetir; **sense** reposició, no.
+- **Simple**: numerar i sortejar.
+- Mostres: $\binom{N}{n}$ sense reposició; $N^n$ ordenades amb reposició.
+- **Sistemàtic**: $h=N/n$, origen sortejat i salts de $h$.

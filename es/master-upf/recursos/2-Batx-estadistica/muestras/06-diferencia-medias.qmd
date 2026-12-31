@@ -1,0 +1,123 @@
+---
+title: "Tema 6.7 Distribución de la diferencia de medias"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 06-diferencia-medias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribución de la diferencia de medias muestrales, condiciones e interpretación, con ejemplos, actividades con solución y un applet."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+¿Rinde más un método de estudio que otro? ¿Duran más las bombillas de una marca? Comparar dos grupos es comparar **dos medias muestrales**, y las dos tienen error.
+
+- ¿Cuánto puede variar la diferencia entre dos medias?
+- ¿Puede salir en las muestras lo contrario de lo que pasa en las poblaciones?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La distribución de la **diferencia de medias muestrales**.
+2. Por qué se **restan las medias** y se **suman las varianzas**.
+3. A interpretar una diferencia observada con prudencia.
+:::
+
+## Planteamiento
+
+Tenemos dos poblaciones independientes y tomamos una muestra de cada una.
+
+| | Población 1 | Población 2 |
+|---|:---:|:---:|
+| Media | $\mu_1$ | $\mu_2$ |
+| Desviación típica | $\sigma_1$ | $\sigma_2$ |
+| Tamaño de la muestra | $n_1$ | $n_2$ |
+| Media muestral | $\bar X_1$ | $\bar X_2$ |
+
+## La distribución de la diferencia
+
+::: {.callout-note}
+## Teorema
+
+$$\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right)$$
+
+si las muestras son aleatorias e independientes y, además, las dos poblaciones son normales o bien $n_1>30$ y $n_2>30$.
+:::
+
+::: {.callout-warning}
+## Los dos detalles que deciden el ejercicio
+
+1. Se restan las medias, pero se **suman** las varianzas: los errores no se cancelan, se acumulan. Escribir $\dfrac{\sigma_1}{\sqrt{n_1}}-\dfrac{\sigma_2}{\sqrt{n_2}}$ es un error grave (podría dar negativo).
+2. El **orden** de la resta se mantiene hasta el final. Si preguntan cuánto supera A a B, define $D=\bar X_A-\bar X_B$ y no lo cambies.
+:::
+
+### Applet · Diferencia de medias {.unnumbered}
+
+::: {#panel-diferencia .applet-panel data-applet-est6="diferenciaMedias"}
+:::
+
+### Ejemplo resuelto: notas de dos grupos {.unnumbered}
+
+**Enunciado.** En una prueba, las notas de las mujeres tienen media 6,2 y desviación típica 2; las de los hombres, media 5,9 y desviación típica 3. Se toman muestras de 100 mujeres y 100 hombres. ¿Cuál es la probabilidad de que la diferencia de medias sea mayor que 1 punto?
+
+**Paso 1.** Fijamos el orden: $D=\bar X_M-\bar X_H$.
+
+**Paso 2.** Muestras aleatorias e independientes, con $n=100>30$.
+
+**Paso 3.** $\mu_D=6{,}2-5{,}9=0{,}3$ y $\sigma_D=\sqrt{\dfrac{2^2}{100}+\dfrac{3^2}{100}}=\sqrt{0{,}13}\approx 0{,}3606$.
+
+**Paso 4.** $P(D>1)=P\left(Z>\dfrac{1-0{,}3}{0{,}3606}\right)=P(Z>1{,}94)=1-0{,}9738=0{,}0262$.
+
+**¿Y al revés?** $P(D<0)=P(Z<-0{,}83)=1-0{,}7967=0{,}2033$. En una de cada cinco parejas de muestras, la diferencia saldría **invertida** respecto a la real. Por eso una sola pareja de muestras no «demuestra» una diferencia entre grupos.
+
+### Ejemplo resuelto: tamaños distintos {.unnumbered}
+
+**Enunciado.** Dos poblaciones tienen medias 25 y 24 y desviaciones típicas 4 y 5. Se toman muestras de 40 y 50. Calcula la probabilidad de que la diferencia de medias sea menor que 0,75.
+
+**Paso 1.** $D=\bar X_1-\bar X_2$, con $\mu_D=1$.
+
+**Paso 2.** Cada término se calcula por separado: $\sigma_D=\sqrt{\dfrac{16}{40}+\dfrac{25}{50}}=\sqrt{0{,}4+0{,}5}=\sqrt{0{,}9}\approx 0{,}9487$.
+
+**Paso 3.** $P(D<0{,}75)=P(Z<-0{,}26)=1-0{,}6026=0{,}3974$.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Dos líneas de envasado llenan paquetes con medias 1 002 g y 1 000 g y desviaciones típicas 6 g y 8 g. Se toman 36 paquetes de la primera y 64 de la segunda. Halla la distribución de $D=\bar X_1-\bar X_2$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\mu_D=2$ y $\sigma_D=\sqrt{36/36+64/64}=\sqrt2\approx 1{,}414$: $D\sim N(2;\ 1{,}414)$.
+:::
+
+**2.** Con los datos anteriores, calcula la probabilidad de que la segunda línea parezca llenar más que la primera.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$P(D<0)=P\left(Z<-\dfrac{2}{1{,}414}\right)=P(Z<-1{,}41)=1-0{,}9207=0{,}0793$.
+:::
+
+**3.** ¿Qué le ocurre a $\sigma_D$ si se multiplican por 4 los dos tamaños de muestra?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Cada varianza $\sigma_i^2/n_i$ se divide entre 4, así que $\sigma_D$ se divide entre 2.
+:::
+
+## Repaso rápido
+
+- $\mu_D=\mu_1-\mu_2$.
+- $\sigma_D=\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$: las varianzas **se suman**.
+- Mantén el orden de la resta.

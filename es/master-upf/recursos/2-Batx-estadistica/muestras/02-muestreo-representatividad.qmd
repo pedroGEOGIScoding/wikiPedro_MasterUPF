@@ -1,0 +1,152 @@
+---
+title: "Tema 6.2 Muestreo, representatividad y sesgo"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 02-muestreo-representatividad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Qué es una muestra representativa, muestreo aleatorio y no aleatorio, y la diferencia entre error muestral y sesgo, con ejemplos, actividades con solución y un simulador."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una muestra solo sirve si se parece a la población. No basta con que sea grande: importa **cómo** se ha elegido.
+
+- ¿Cuándo es representativa una muestra?
+- ¿Qué errores se arreglan preguntando a más gente y cuáles no?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué es el **muestreo** y qué significa que una muestra sea **representativa**.
+2. La diferencia entre muestreo **aleatorio** y **no aleatorio**.
+3. A distinguir el **error muestral** del **sesgo**.
+:::
+
+## Muestreo y representatividad
+
+::: {.callout-note}
+## Definiciones
+
+- El **muestreo** es el conjunto de técnicas que se aplican para extraer muestras de una población.
+- Una muestra es **representativa** cuando refleja fielmente las características de la población que importan para el estudio.
+:::
+
+## Aleatorio o no aleatorio
+
+::: {.callout-note}
+## Definiciones
+
+- Un muestreo es **aleatorio** cuando todos los elementos tienen **la misma probabilidad** de ser elegidos para la muestra.
+- Un muestreo es **no aleatorio** cuando los elementos no tienen la misma probabilidad de ser elegidos.
+:::
+
+::: {.callout-tip}
+## Un matiz útil para más adelante
+
+En algunos diseños aleatorios, como el [estratificado con asignación igual](03-2-estratificado-conglomerados.qmd), no todos los individuos tienen exactamente la misma probabilidad. Lo que sí ocurre es que el azar decide y cada probabilidad es **conocida**, de modo que se puede corregir al analizar los datos. En los ejercicios de clasificación, usa la definición del recuadro y explica tu razonamiento.
+:::
+
+### Ejemplo resuelto: ¿es aleatorio? {.unnumbered}
+
+**Enunciado.** En una ciudad de 80 000 habitantes hay 38 000 hombres y 42 000 mujeres. Se quiere una muestra de 400 personas. Decide si es aleatorio: a) elegir al azar 200 hombres y 200 mujeres; b) elegir al azar 190 hombres y 210 mujeres.
+
+**Paso 1.** En a), la probabilidad de que un hombre salga es $\dfrac{200}{38\,000}\approx 0{,}0053$ y la de una mujer, $\dfrac{200}{42\,000}\approx 0{,}0048$. No coinciden: **no** es aleatorio en el sentido de la definición.
+
+**Paso 2.** En b), $\dfrac{190}{38\,000}=\dfrac{210}{42\,000}=0{,}005$. Todas las personas tienen la misma probabilidad: **sí** es aleatorio.
+
+**Comentario.** El reparto b) respeta las proporciones de la población: $\dfrac{38\,000}{80\,000}\cdot 400=190$.
+
+## Error muestral y sesgo
+
+Una muestra casi nunca acierta del todo. La diferencia puede tener dos causas muy distintas.
+
+| | **Error muestral** | **Sesgo** |
+|---|---|---|
+| Causa | El azar: observamos una parte y no el todo | Una selección o una recogida de datos defectuosa |
+| Dirección | Unas veces por encima y otras por debajo | Empuja siempre hacia el mismo lado |
+| ¿Disminuye al aumentar $n$? | Sí | **No** |
+| ¿Es un fallo del investigador? | No, es inevitable | Sí, se evita diseñando bien |
+| ¿Se puede calcular? | Sí: es lo que estudia este tema | No con las fórmulas del muestreo |
+
+### Applet · Error muestral y sesgo {.unnumbered}
+
+::: {#panel-sesgo .applet-panel data-applet-est6="sesgoError"}
+:::
+
+## De dónde sale el sesgo
+
+| Origen | Ejemplo |
+|---|---|
+| **Selección** mal hecha | Preguntar sobre el transporte público solo en el aparcamiento de un centro comercial |
+| **Exclusión** de un grupo | Una encuesta solo por internet deja fuera a quien no lo usa |
+| **Falta de respuesta** | Contestan sobre todo las personas muy descontentas |
+| **Pregunta** mal formulada | «¿Está de acuerdo en mejorar nuestro deficiente servicio?» |
+| **Supervivencia** | Estudiar solo las empresas que siguen abiertas para saber cómo tener éxito |
+
+::: {.callout-tip}
+## El sesgo del superviviente
+
+En la Segunda Guerra Mundial se estudiaron los impactos en los aviones que volvían, para decidir dónde blindarlos. El estadístico Abraham Wald advirtió que la muestra solo contenía supervivientes: las zonas sin impactos en esos aviones podían ser precisamente las que, al ser alcanzadas, impedían volver.
+:::
+
+## Pensamiento crítico: 45 000 respuestas {.unnumbered}
+
+Una empresa anuncia: «Encuesta a 45 000 usuarios: el 91 % está satisfecho». Antes de creerlo, pregúntate:
+
+1. **¿A quién se preguntó?** Si solo a quienes siguen suscritos, quienes se fueron descontentos quedan fuera.
+2. **¿Quién respondió?** Si se envió a 900 000 personas, el 95 % no contestó, y ese silencio puede tener un motivo.
+3. **¿Cómo se preguntó?** «¿Está satisfecho con nuestro excelente servicio?» no es una pregunta neutral.
+
+45 000 respuestas mal seleccionadas informan peor que 500 bien seleccionadas. **El tamaño da precisión; el diseño da validez.**
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Indica si puede ser un muestreo aleatorio: a) de 150 corredoras de una carrera, se elige para el control antidopaje a las 15 primeras en llegar; b) se numeran las 150 y se sortean 15.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) No: solo pueden salir las más rápidas. b) Sí: cada corredora tiene probabilidad $15/150=0{,}1$.
+:::
+
+**2.** A un festival asisten 300 personas menores de 30 años y 900 de 30 o más. Se sortean 40 de cada grupo. ¿Tienen todas la misma probabilidad? ¿Cómo lo cambiarías para una muestra de 80?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+No: $40/300\approx 0{,}133$ frente a $40/900\approx 0{,}044$. Con la misma probabilidad para todos hay que repartir en proporción: $80\cdot 300/1\,200=20$ menores de 30 y $60$ de 30 o más.
+:::
+
+**3.** Para saber cuántas horas se estudia en un instituto, se pregunta a quienes están en la biblioteca un viernes por la tarde. ¿Qué problema hay? ¿Se arregla preguntando cinco viernes seguidos?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Hay sesgo de selección: quien está en la biblioteca un viernes probablemente estudia más que la media. Repetirlo cinco viernes aumenta $n$, pero no corrige el sesgo. Hay que sortear entre todo el alumnado.
+:::
+
+**4.** Describe un estudio en el que no se pueda extraer una muestra aleatoria y explica por qué.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Respuesta abierta. Por ejemplo, estudiar los peces de un lago: no existe una lista numerada de la población, así que no se puede garantizar que todos tengan la misma probabilidad de ser capturados.
+:::
+
+## Repaso rápido
+
+- **Representativa**: refleja fielmente a la población.
+- **Aleatorio**: decide el azar, con la misma probabilidad para todos.
+- **Error muestral**: es azar, se mide y baja al aumentar $n$.
+- **Sesgo**: es sistemático y **no** baja al aumentar $n$.

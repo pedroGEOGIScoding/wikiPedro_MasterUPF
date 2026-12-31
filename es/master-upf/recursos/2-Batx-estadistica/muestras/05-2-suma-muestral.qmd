@@ -1,0 +1,127 @@
+---
+title: "Tema 6.6 Distribución de la suma muestral"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 05-2-suma-muestral
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribución de la suma muestral, relación con la media muestral y problemas de totales, con ejemplos, actividades con solución y un applet."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+El peso de una caja, el gasto de un grupo o la carga de un ascensor son **totales**: sumas de muchas variables.
+
+- ¿Qué media y qué dispersión tiene un total?
+- ¿Por qué aparece $\sqrt n$ multiplicando y no dividiendo?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La distribución de la **suma muestral** $S_n$.
+2. Por qué se suman las varianzas y no las desviaciones típicas.
+3. A resolver un problema de totales por dos caminos.
+:::
+
+## La suma muestral
+
+Dada una muestra aleatoria simple $X_1, X_2, \dots, X_n$, la **suma muestral** es
+
+$$S_n=X_1+X_2+\dots+X_n.$$
+
+## De dónde sale la raíz
+
+Cada $X_i$ tiene la media $\mu$ y la desviación típica $\sigma$ de la población. Como son independientes, las medias se suman y las **varianzas** también:
+
+$$E(S_n)=n\mu,\qquad \mathrm{Var}(S_n)=n\sigma^2,\qquad \sigma_{S_n}=\sqrt n\,\sigma.$$
+
+::: {.callout-note}
+## Distribución de la suma muestral
+
+$$S_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$$
+
+aproximadamente si $n>30$, y de forma exacta para cualquier $n$ si la población es normal.
+:::
+
+::: {.callout-warning}
+## El error más frecuente
+
+Las varianzas se suman; las desviaciones típicas, no. La desviación típica de la suma es $\sqrt n\,\sigma$, **no** $n\sigma$.
+:::
+
+### Applet · La suma muestral {.unnumbered}
+
+::: {#panel-suma .applet-panel data-applet-est6="sumaMuestral"}
+:::
+
+### Ejemplo resuelto: el gasto total, por dos métodos {.unnumbered}
+
+**Enunciado.** El gasto semanal por cliente de un supermercado tiene media 52 € y desviación típica 18 €. Se eligen al azar 49 clientes. ¿Cuál es la probabilidad de que el gasto total supere los 2 700 €?
+
+**Método A: con la suma.** $E(S_{49})=49\cdot 52=2\,548$ y $\sigma_{S_{49}}=\sqrt{49}\cdot 18=126$. Como $n=49>30$, $S_{49}\sim N(2\,548;\ 126)$:
+
+$$P(S_{49}>2\,700)=P(Z>1{,}21)=1-0{,}8869=0{,}1131.$$
+
+**Método B: con la media.** El total supera 2 700 € si la media supera $2\,700/49\approx 55{,}10$ €. Con $\sigma_{\bar X}=18/7\approx 2{,}571$:
+
+$$P(\bar X>55{,}10)=P(Z>1{,}21)=0{,}1131.$$
+
+Los dos dan **11,31 %**. Saber pasar de un total a una media, dividiendo entre $n$, permite usar una sola herramienta.
+
+### Ejemplo resuelto: la carga de un ascensor {.unnumbered}
+
+**Enunciado.** El peso de quienes usan un ascensor sigue una $N(72;\ 12)$ en kg. La carga máxima es de 800 kg y suben 10 personas. Calcula la probabilidad de superarla.
+
+**Paso 1.** Es un peso total: $S_{10}$. La población es normal, así que no hace falta $n>30$.
+
+**Paso 2.** $E(S_{10})=720$ y $\sigma_{S_{10}}=\sqrt{10}\cdot 12\approx 37{,}95$.
+
+**Paso 3.** $P(S_{10}>800)=P(Z>2{,}11)=1-0{,}9826=0{,}0174$.
+
+## Pensamiento crítico: un 1,74 % no es poco {.unnumbered}
+
+Si el ascensor hace 40 viajes con 10 personas cada día laborable, son unos 10 000 viajes al año, y un 1,74 % supone del orden de 170 viajes con sobrecarga. Una probabilidad pequeña por intento se convierte en algo habitual si el intento se repite muchas veces.
+
+Además, ¿son independientes los pesos de 10 personas que suben juntas? Si son un equipo de baloncesto o un grupo de una guardería, no. El modelo es correcto; aplicarlo depende del contexto.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Una caja contiene 100 bolsas. Cada bolsa pesa de media 500 g, con desviación típica 10 g. Halla la distribución del peso total.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E(S_{100})=50\,000$ g y $\sigma=\sqrt{100}\cdot 10=100$ g: $S_{100}\sim N(50\,000;\ 100)$.
+:::
+
+**2.** Con los datos anteriores, ¿cuál es la probabilidad de que las bolsas pesen en total más de 50,2 kg?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=\dfrac{50\,200-50\,000}{100}=2$ y $P(Z>2)=1-0{,}9772=0{,}0228$.
+:::
+
+**3.** El tiempo de atención por persona en una ventanilla tiene media 4 min y desviación típica 1,5 min. Calcula la probabilidad de atender a 36 personas en menos de 2 h 30 min.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n=36>30$, $E(S_{36})=144$ min y $\sigma=6\cdot 1{,}5=9$ min. $P(S_{36}<150)=P(Z<0{,}67)=0{,}7486$.
+:::
+
+## Repaso rápido
+
+- $S_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$.
+- Total $>K$ equivale a media $>K/n$.
+- Suma: $\sqrt n$ **multiplica**. Media: $\sqrt n$ **divide**.

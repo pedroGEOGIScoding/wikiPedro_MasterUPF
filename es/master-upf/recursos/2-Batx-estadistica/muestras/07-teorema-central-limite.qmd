@@ -1,0 +1,120 @@
+---
+title: "Tema 6.8 Teorema central del límite"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 07-teorema-central-limite
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El teorema central del límite para sumas y medias, qué afirma y qué no, y la regla n mayor que 30, con simulador, ejemplos y actividades con solución."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En todos los apartados anteriores ha aparecido la campana de Gauss, incluso cuando la población no se parece a ella. La razón es el **teorema central del límite** (TCL).
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. El enunciado del TCL para sumas y para medias.
+2. Lo que el teorema afirma y lo que **no** afirma.
+3. Qué significa de verdad la regla $n>30$.
+:::
+
+## El enunciado
+
+::: {.callout-note}
+## Teorema central del límite
+
+Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria simple de una población con media $\mu$ y desviación típica $\sigma$. Para $n$ grande, aproximadamente:
+
+- **Sumas:** $S_n=X_1+\dots+X_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$.
+- **Medias:** $\bar X=\dfrac{S_n}{n}\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$.
+
+En la práctica se considera $n$ grande si $n>30$. Si la población ya es normal, los resultados son exactos para cualquier $n$.
+:::
+
+### Applet · El TCL en acción {.unnumbered}
+
+::: {#panel-tcl .applet-panel data-applet-est6="tcl"}
+:::
+
+## Lo que dice y lo que no dice
+
+| El TCL **sí** afirma | El TCL **no** afirma |
+|---|---|
+| Que la distribución de $\bar X$ se aproxima a una normal | Que los datos individuales se vuelvan normales |
+| Que la aproximación mejora al crecer $n$ | Que con $n=30$ sea perfecta |
+| Que funciona sin conocer la forma de la población | Que funcione sin muestreo aleatorio |
+| Que la media de las medias es $\mu$ | Que la desviación típica de $\bar X$ sea $\sigma$ |
+
+Por ejemplo, los ingresos de una población son muy asimétricos, con una cola larga hacia la derecha. Si tomamos 10 000 muestras de 50 personas y dibujamos las 10 000 medias, sale una campana casi simétrica. La población **sigue siendo asimétrica**: lo que se ha vuelto casi normal es la distribución del estadístico.
+
+## Sobre la regla $n>30$
+
+Es el criterio que se usa en los exámenes, pero es un acuerdo práctico, no un teorema:
+
+- Si la población es simétrica y sin valores extremos, la aproximación puede ser buena con bastante menos de 30.
+- Si es muy asimétrica o tiene valores extremos, 30 puede no bastar.
+- Si es normal, no hace falta ninguna condición sobre $n$.
+
+## Ejemplos resueltos
+
+### Ejemplo resuelto: mensajes diarios {.unnumbered}
+
+**Enunciado.** El número de mensajes que recibe al día una persona tiene media 38 y desviación típica 12. La variable es discreta y asimétrica. En una muestra de 36 personas, ¿cuál es la probabilidad de que la media sea menor que 35?
+
+**Paso 1.** La población no es normal, pero $n=36>30$: por el TCL, $\bar X$ es aproximadamente normal.
+
+**Paso 2.** $\sigma_{\bar X}=12/\sqrt{36}=2$, así que $\bar X\sim N(38;\ 2)$.
+
+**Paso 3.** $P(\bar X<35)=P(Z<-1{,}5)=1-0{,}9332=0{,}0668$.
+
+### Ejemplo resuelto: cuatro monedas {.unnumbered}
+
+**Enunciado.** Se lanzan 4 monedas y se cuentan las caras. Se hace en tandas de 100 repeticiones. ¿Cuál es la probabilidad de que la media de caras de una tanda supere 2,17?
+
+**Paso 1.** El número de caras es $X\sim B(4;\ 0{,}5)$, con $\mu=np=2$ y $\sigma=\sqrt{npq}=1$. Solo toma cinco valores: no es normal.
+
+**Paso 2.** Cada tanda es una muestra de tamaño $100>30$: $\bar X\sim N(2;\ 0{,}1)$.
+
+**Paso 3.** $P(\bar X>2{,}17)=P(Z>1{,}7)=1-0{,}9554=0{,}0446$.
+
+::: {.callout-tip}
+## Para saber más: la corrección por continuidad
+
+La media solo puede tomar valores de centésima en centésima. Si se calcula de forma exacta con la binomial, la probabilidad es del $4{,}00\ \%$ aproximadamente. La diferencia con el $4{,}46\ \%$ se debe a aproximar una variable discreta con una continua; con la corrección por continuidad se obtiene casi el valor exacto. En este tema no se suele exigir.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Se lanza un dado 100 veces. Sabiendo que un lanzamiento tiene $\mu=3{,}5$ y $\sigma\approx 1{,}71$, calcula la probabilidad de que la media supere 3,8.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\sigma_{\bar X}=1{,}71/10=0{,}171$ y $z=0{,}3/0{,}171\approx 1{,}75$: $P(Z>1{,}75)=1-0{,}9599=0{,}0401$.
+:::
+
+**2.** ¿Se puede aplicar la normal a la media de 10 datos de una población muy asimétrica? ¿Y a la de 10 datos de una población normal?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+En el primer caso no hay garantías ($n=10$ es pequeño). En el segundo sí, y de forma exacta.
+:::
+
+## Repaso rápido
+
+- El TCL habla de **medias y sumas**, no de datos sueltos.
+- Criterio práctico: $n>30$.
+- Exige **muestreo aleatorio**.

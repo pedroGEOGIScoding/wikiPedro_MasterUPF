@@ -1,0 +1,120 @@
+---
+title: "Tema 6.8 Teorema central del límit"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 07-teorema-central-limite
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El teorema central del límit per a sumes i mitjanes, què afirma i què no, i la regla n més gran que 30, amb simulador, exemples i activitats amb solució."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En tots els apartats anteriors ha aparegut la campana de Gauss, fins i tot quan la població no s'hi assembla. La raó és el **teorema central del límit** (TCL).
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. L'enunciat del TCL per a sumes i per a mitjanes.
+2. El que el teorema afirma i el que **no** afirma.
+3. Què vol dir de veritat la regla $n>30$.
+:::
+
+## L'enunciat
+
+::: {.callout-note}
+## Teorema central del límit
+
+Sigui $X_1, X_2, \dots, X_n$ una mostra aleatòria simple d'una població amb mitjana $\mu$ i desviació típica $\sigma$. Per a $n$ gran, aproximadament:
+
+- **Sumes:** $S_n=X_1+\dots+X_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$.
+- **Mitjanes:** $\bar X=\dfrac{S_n}{n}\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$.
+
+A la pràctica es considera que $n$ és gran si $n>30$. Si la població ja és normal, els resultats són exactes per a qualsevol $n$.
+:::
+
+### Applet · El TCL en acció {.unnumbered}
+
+::: {#panel-tcl .applet-panel data-applet-est6="tcl"}
+:::
+
+## El que diu i el que no diu
+
+| El TCL **sí** que afirma | El TCL **no** afirma |
+|---|---|
+| Que la distribució de $\bar X$ s'aproxima a una normal | Que les dades individuals es tornin normals |
+| Que l'aproximació millora quan creix $n$ | Que amb $n=30$ sigui perfecta |
+| Que funciona sense conèixer la forma de la població | Que funcioni sense mostreig aleatori |
+| Que la mitjana de les mitjanes és $\mu$ | Que la desviació típica de $\bar X$ sigui $\sigma$ |
+
+Per exemple, els ingressos d'una població són molt asimètrics, amb una cua llarga cap a la dreta. Si agafem 10 000 mostres de 50 persones i dibuixem les 10 000 mitjanes, surt una campana gairebé simètrica. La població **continua sent asimètrica**: el que s'ha tornat gairebé normal és la distribució de l'estadístic.
+
+## Sobre la regla $n>30$
+
+És el criteri que es fa servir als exàmens, però és un acord pràctic, no un teorema:
+
+- Si la població és simètrica i sense valors extrems, l'aproximació pot ser bona amb força menys de 30.
+- Si és molt asimètrica o té valors extrems, 30 pot no ser suficient.
+- Si és normal, no cal cap condició sobre $n$.
+
+## Exemples resolts
+
+### Exemple resolt: missatges diaris {.unnumbered}
+
+**Enunciat.** El nombre de missatges que rep cada dia una persona té mitjana 38 i desviació típica 12. La variable és discreta i asimètrica. En una mostra de 36 persones, quina és la probabilitat que la mitjana sigui menor que 35?
+
+**Pas 1.** La població no és normal, però $n=36>30$: pel TCL, $\bar X$ és aproximadament normal.
+
+**Pas 2.** $\sigma_{\bar X}=12/\sqrt{36}=2$, així que $\bar X\sim N(38;\ 2)$.
+
+**Pas 3.** $P(\bar X<35)=P(Z<-1{,}5)=1-0{,}9332=0{,}0668$.
+
+### Exemple resolt: quatre monedes {.unnumbered}
+
+**Enunciat.** Es llancen 4 monedes i es compten les cares. Es fa en tandes de 100 repeticions. Quina és la probabilitat que la mitjana de cares d'una tanda superi 2,17?
+
+**Pas 1.** El nombre de cares és $X\sim B(4;\ 0{,}5)$, amb $\mu=np=2$ i $\sigma=\sqrt{npq}=1$. Només pren cinc valors: no és normal.
+
+**Pas 2.** Cada tanda és una mostra de mida $100>30$: $\bar X\sim N(2;\ 0{,}1)$.
+
+**Pas 3.** $P(\bar X>2{,}17)=P(Z>1{,}7)=1-0{,}9554=0{,}0446$.
+
+::: {.callout-tip}
+## Per saber-ne més: la correcció per continuïtat
+
+La mitjana només pot prendre valors de centèsima en centèsima. Si es calcula de manera exacta amb la binomial, la probabilitat és del $4{,}00\ \%$ aproximadament. La diferència amb el $4{,}46\ \%$ es deu al fet d'aproximar una variable discreta amb una de contínua; amb la correcció per continuïtat s'obté gairebé el valor exacte. En aquest tema no se sol exigir.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Es llança un dau 100 vegades. Sabent que un llançament té $\mu=3{,}5$ i $\sigma\approx 1{,}71$, calcula la probabilitat que la mitjana superi 3,8.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\sigma_{\bar X}=1{,}71/10=0{,}171$ i $z=0{,}3/0{,}171\approx 1{,}75$: $P(Z>1{,}75)=1-0{,}9599=0{,}0401$.
+:::
+
+**2.** Es pot aplicar la normal a la mitjana de 10 dades d'una població molt asimètrica? I a la de 10 dades d'una població normal?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+En el primer cas no hi ha garanties ($n=10$ és petit). En el segon sí, i de manera exacta.
+:::
+
+## Repàs ràpid
+
+- El TCL parla de **mitjanes i sumes**, no de dades soltes.
+- Criteri pràctic: $n>30$.
+- Exigeix **mostreig aleatori**.

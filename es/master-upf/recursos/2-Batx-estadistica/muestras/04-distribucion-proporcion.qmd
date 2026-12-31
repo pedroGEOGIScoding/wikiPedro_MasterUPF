@@ -1,0 +1,159 @@
+---
+title: "Tema 6.4 Distribución de la proporción muestral"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 04-distribucion-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribución de la proporción muestral: de la binomial a la normal, condiciones, probabilidades, intervalos y margen de error, con ejemplos, actividades con solución y un applet."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+«El 30 % de los encuestados…» es una proporción calculada con una muestra. Con otra muestra habría salido otro número.
+
+- ¿Alrededor de qué valor se mueven esas proporciones?
+- ¿Cuánto se separan normalmente de la verdad?
+- ¿Es noticia que un partido suba dos puntos en una encuesta?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La distribución de la **proporción muestral** $\hat P$.
+2. Las condiciones para usar la normal.
+3. A calcular probabilidades e intervalos y a leer el margen de error.
+:::
+
+## Planteamiento
+
+Cada individuo **tiene** una característica o **no** la tiene: voto sí o no, pieza defectuosa o correcta.
+
+- $p$ es la proporción en la **población** y $q=1-p$.
+- En una muestra aleatoria de tamaño $n$, el número de individuos con la característica, $X$, es una variable aleatoria.
+- La **proporción muestral** es $\hat P=\dfrac{X}{n}$. En una muestra concreta con $x$ casos, $\hat p=\dfrac{x}{n}$.
+
+## De la binomial a la normal
+
+Cada individuo tiene la característica con probabilidad $p$ y las observaciones son independientes, así que $X\sim B(n,p)$, con $E(X)=np$ y $\sigma_X=\sqrt{npq}$.
+
+Al dividir una variable entre la constante $n$, su media y su desviación típica también se dividen entre $n$:
+
+$$E(\hat P)=\frac{np}{n}=p,\qquad \sigma_{\hat P}=\frac{\sqrt{npq}}{n}=\sqrt{\frac{pq}{n}}.$$
+
+::: {.callout-note}
+## Distribución de la proporción muestral
+
+Si la muestra es aleatoria y suficientemente grande,
+$$\hat P\sim N\left(p;\ \sqrt{\frac{pq}{n}}\right)\quad\text{(aproximadamente).}$$
+
+Condiciones habituales: $np>5$ y $nq>5$ (o, como regla rápida, $n>30$).
+:::
+
+- $E(\hat P)=p$: $\hat P$ es un **estimador insesgado**, no se equivoca sistemáticamente.
+- $\sqrt{pq/n}$ es el **error típico** de la proporción, y disminuye al crecer $n$.
+
+### Applet · Distribución de la proporción {.unnumbered}
+
+::: {#panel-proporcion .applet-panel data-applet-est6="proporcion"}
+:::
+
+### Ejemplo resuelto: uso diario de una plataforma {.unnumbered}
+
+**Enunciado.** El 40 % de los usuarios de una plataforma la usa a diario. Se toma una muestra aleatoria de 100. a) ¿Qué distribución sigue la proporción muestral? b) Calcula la probabilidad de que esté entre 0,35 y 0,45.
+
+**Paso 1.** Preguntan por una proporción de muestra: la variable es $\hat P$.
+
+**Paso 2.** $p=0{,}40$, $q=0{,}60$, $n=100$.
+
+**Paso 3.** Condiciones: $np=40>5$ y $nq=60>5$.
+
+**Paso 4.** $\sigma_{\hat P}=\sqrt{\dfrac{0{,}40\cdot 0{,}60}{100}}=\sqrt{0{,}0024}\approx 0{,}049$, luego $\hat P\sim N(0{,}40;\ 0{,}049)$.
+
+**Paso 5.** Tipificamos: $z=\dfrac{0{,}45-0{,}40}{0{,}049}\approx 1{,}02$.
+
+**Paso 6.** $P(0{,}35<\hat P<0{,}45)=P(-1{,}02<Z<1{,}02)=0{,}8461-(1-0{,}8461)=0{,}6922$.
+
+**Interpretación.** En unas 69 de cada 100 muestras, la proporción observada queda entre el 35 % y el 45 %. En las otras 31 se aleja más de 5 puntos sin que nadie haya hecho nada mal: eso es el error muestral.
+
+### Ejemplo resuelto: el intervalo del 95 % {.unnumbered}
+
+**Enunciado.** El 30 % de las personas de una ciudad usa la biblioteca. En muestras de 150 personas, halla el intervalo centrado en $p$ que contiene el 95 % de las proporciones muestrales.
+
+**Paso 1.** $np=45>5$, $nq=105>5$ y $\sigma_{\hat P}=\sqrt{\dfrac{0{,}30\cdot 0{,}70}{150}}\approx 0{,}0374$.
+
+**Paso 2.** Fuera quedan dos colas del 2,5 %, así que buscamos $P(Z<z)=0{,}975$: $z=1{,}96$.
+
+**Paso 3.** $0{,}30\pm 1{,}96\cdot 0{,}0374=0{,}30\pm 0{,}0733$, es decir, $(0{,}2267;\ 0{,}3733)$.
+
+**Interpretación.** El 95 % de las muestras dará entre un 22,7 % y un 37,3 % de usuarios.
+
+::: {.callout-tip}
+## Un anticipo del tema 7
+
+Aquí conocemos $p$ y deducimos dónde caerá $\hat p$. En el tema 7 conoceremos $\hat p$ y estimaremos dónde puede estar $p$: el mismo cálculo leído del revés.
+:::
+
+## Pensamiento crítico: «sube del 27 % al 29 %» {.unnumbered}
+
+Un titular anuncia que el apoyo a un partido sube del 27 % al 29 %. La ficha técnica dice: muestra de 1 000 personas, margen de error de $\pm 3{,}1$ puntos.
+
+**¿De dónde sale el 3,1?** El instituto no conoce $p$, así que usa el **caso más desfavorable**. El producto $p(1-p)$ es máximo cuando $p=0{,}5$:
+
+$$1{,}96\cdot\sqrt{\frac{0{,}5\cdot 0{,}5}{1\,000}}\approx 0{,}031.$$
+
+**¿Y con el porcentaje concreto?** Con $p\approx 0{,}28$ la variabilidad es algo menor:
+
+$$1{,}96\cdot\sqrt{\frac{0{,}28\cdot 0{,}72}{1\,000}}\approx 0{,}028,$$
+
+es decir, unos 2,8 puntos.
+
+**Conclusión.** La «subida» de 2 puntos es menor que el margen de error: es compatible con que el apoyo no haya cambiado.
+
+::: {.callout-tip}
+## Para afinar más
+
+Al comparar **dos** encuestas, las dos tienen error. El margen de la **diferencia** entre dos encuestas independientes de 1 000 personas con estos porcentajes es de unos $3{,}9$ puntos:
+$$1{,}96\cdot\sqrt{\frac{0{,}27\cdot 0{,}73}{1\,000}+\frac{0{,}29\cdot 0{,}71}{1\,000}}\approx 0{,}039.$$
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** El 20 % de las piezas de un proveedor llega sin etiquetar. Halla la distribución de $\hat P$ en muestras de 100 piezas.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$np=20>5$, $nq=80>5$ y $\sqrt{0{,}20\cdot 0{,}80/100}=0{,}04$: $\hat P\sim N(0{,}20;\ 0{,}04)$.
+:::
+
+**2.** Con los datos anteriores, calcula $P(\hat P>0{,}26)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=\dfrac{0{,}26-0{,}20}{0{,}04}=1{,}5$ y $P(Z>1{,}5)=1-0{,}9332=0{,}0668$.
+:::
+
+**3.** El 50 % de las familias de un municipio tiene mascota. ¿Cuál es la probabilidad de que en una muestra de 400 la proporción esté entre 0,45 y 0,55?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\sigma_{\hat P}=\sqrt{0{,}25/400}=0{,}025$ y $z=\pm 2$: $P=2\cdot 0{,}9772-1=0{,}9544$.
+:::
+
+## Repaso rápido
+
+- $\hat P\sim N\left(p;\ \sqrt{pq/n}\right)$ si $np>5$ y $nq>5$.
+- El error típico es máximo con $p=0{,}5$.
+- Una diferencia menor que el margen de error no demuestra un cambio.

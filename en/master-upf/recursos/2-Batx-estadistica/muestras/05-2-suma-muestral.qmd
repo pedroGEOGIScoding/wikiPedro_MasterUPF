@@ -1,0 +1,127 @@
+---
+title: "Topic 6.6 Sampling distribution of the sum"
+subtitle: "Statistics · 2nd Baccalaureate — Sampling theory"
+filename: 05-2-suma-muestral
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribution of the sample sum, its relation to the sample mean and problems about totals, with examples, activities with solutions and an applet."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+The weight of a box, the spending of a group or the load of a lift are **totals**: sums of many variables.
+
+- What mean and spread does a total have?
+- Why does $\sqrt n$ appear multiplying rather than dividing?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The distribution of the **sample sum** $S_n$.
+2. Why variances are added and standard deviations are not.
+3. To solve a problem about totals in two ways.
+:::
+
+## The sample sum
+
+Given a simple random sample $X_1, X_2, \dots, X_n$, the **sample sum** is
+
+$$S_n=X_1+X_2+\dots+X_n.$$
+
+## Where the square root comes from
+
+Each $X_i$ has the population mean $\mu$ and standard deviation $\sigma$. Since they are independent, the means add up and so do the **variances**:
+
+$$E(S_n)=n\mu,\qquad \mathrm{Var}(S_n)=n\sigma^2,\qquad \sigma_{S_n}=\sqrt n\,\sigma.$$
+
+::: {.callout-note}
+## Distribution of the sample sum
+
+$$S_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$$
+
+approximately if $n>30$, and exactly for any $n$ if the population is normal.
+:::
+
+::: {.callout-warning}
+## The most common mistake
+
+Variances add; standard deviations do not. The standard deviation of the sum is $\sqrt n\,\sigma$, **not** $n\sigma$.
+:::
+
+### Applet · The sample sum {.unnumbered}
+
+::: {#panel-suma .applet-panel data-applet-est6="sumaMuestral"}
+:::
+
+### Worked example: total spending, two methods {.unnumbered}
+
+**Question.** Weekly spending per customer at a supermarket has mean €52 and standard deviation €18. 49 customers are picked at random. What is the probability that total spending exceeds €2,700?
+
+**Method A: with the sum.** $E(S_{49})=49\cdot 52=2{,}548$ and $\sigma_{S_{49}}=\sqrt{49}\cdot 18=126$. Since $n=49>30$, $S_{49}\sim N(2{,}548;\ 126)$:
+
+$$P(S_{49}>2{,}700)=P(Z>1.21)=1-0.8869=0.1131.$$
+
+**Method B: with the mean.** The total exceeds €2,700 if the mean exceeds $2{,}700/49\approx 55.10$ €. With $\sigma_{\bar X}=18/7\approx 2.571$:
+
+$$P(\bar X>55.10)=P(Z>1.21)=0.1131.$$
+
+Both give **11.31%**. Turning a total into a mean, by dividing by $n$, lets you use a single tool.
+
+### Worked example: the load of a lift {.unnumbered}
+
+**Question.** The weight of lift users follows $N(72;\ 12)$ in kg. The maximum load is 800 kg and 10 people get in. Find the probability of exceeding it.
+
+**Step 1.** It is a total weight: $S_{10}$. The population is normal, so $n>30$ is not needed.
+
+**Step 2.** $E(S_{10})=720$ and $\sigma_{S_{10}}=\sqrt{10}\cdot 12\approx 37.95$.
+
+**Step 3.** $P(S_{10}>800)=P(Z>2.11)=1-0.9826=0.0174$.
+
+## Critical thinking: 1.74% is not small {.unnumbered}
+
+If the lift makes 40 trips with 10 people each working day, that is about 10,000 trips a year, and 1.74% means around 170 overloaded trips. A small probability per attempt becomes commonplace if the attempt is repeated many times.
+
+Also, are the weights of 10 people who get in together independent? If they are a basketball team or a nursery group, no. The model is correct; applying it depends on the context.
+
+## Activities with solutions {.unnumbered}
+
+**1.** A box holds 100 bags. Each bag weighs 500 g on average, with standard deviation 10 g. Find the distribution of the total weight.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E(S_{100})=50{,}000$ g and $\sigma=\sqrt{100}\cdot 10=100$ g: $S_{100}\sim N(50{,}000;\ 100)$.
+:::
+
+**2.** With the data above, what is the probability that the bags weigh more than 50.2 kg in total?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=\dfrac{50{,}200-50{,}000}{100}=2$ and $P(Z>2)=1-0.9772=0.0228$.
+:::
+
+**3.** Service time per person at a counter has mean 4 min and standard deviation 1.5 min. Find the probability of serving 36 people in less than 2 h 30 min.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n=36>30$, $E(S_{36})=144$ min and $\sigma=6\cdot 1.5=9$ min. $P(S_{36}<150)=P(Z<0.67)=0.7486$.
+:::
+
+## Quick review
+
+- $S_n\sim N\left(n\mu;\ \sqrt n\,\sigma\right)$.
+- Total $>K$ is the same as mean $>K/n$.
+- Sum: $\sqrt n$ **multiplies**. Mean: $\sqrt n$ **divides**.

@@ -1,0 +1,164 @@
+---
+title: "Tema 6.5 Distribución de la media muestral"
+subtitle: "Estadística · 2.º de Bachillerato — Teoría de muestras"
+filename: 05-1-distribucion-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribución de la media muestral, condiciones de aplicación, diferencia entre un individuo y una media y el efecto de la raíz de n, con ejemplos, actividades con solución y applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si una batería suelta dura más de lo normal, no sorprende a nadie. Que 64 baterías duren **de media** mucho más de lo normal es rarísimo.
+
+- ¿Cómo se reparten las medias de todas las muestras posibles?
+- ¿Cuánto se gana al multiplicar por cuatro el tamaño de la muestra?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La media muestral $\bar X$ como **variable aleatoria**.
+2. Su distribución: $\bar X\sim N\left(\mu;\ \sigma/\sqrt n\right)$ y cuándo se puede usar.
+3. A distinguir una pregunta sobre **un individuo** de una sobre **una media**.
+:::
+
+## La media muestral
+
+La **media muestral** $\bar X$ es la variable aleatoria que asigna a cada muestra de tamaño $n$ su media. En una muestra concreta $\{x_1, \dots, x_n\}$:
+
+$$\bar x=\frac{x_1+x_2+\dots+x_n}{n}.$$
+
+## Experimento con una población diminuta
+
+Tomemos la población $\{1,2,3,4,5\}$. Su media es $\mu=3$ y su desviación típica, $\sigma=\sqrt{2}\approx 1{,}414$. Estas son **todas** las muestras de tamaño 4 sin reemplazamiento:
+
+| Muestra | $\{1,2,3,4\}$ | $\{1,2,3,5\}$ | $\{1,2,4,5\}$ | $\{1,3,4,5\}$ | $\{2,3,4,5\}$ |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Media | 2,5 | 2,75 | 3 | 3,25 | 3,5 |
+
+- La media de las cinco medias es $3$: coincide con $\mu$.
+- Las medias (de 2,5 a 3,5) están mucho más concentradas que los datos (de 1 a 5).
+
+::: {.callout-warning}
+## Aquí no vale $\sigma/\sqrt{n}$
+
+La fórmula daría $1{,}414/2=0{,}707$, pero la desviación real de las cinco medias es $0{,}354$. Se muestrea **sin reemplazamiento** en una población de solo 5 elementos. La fórmula supone observaciones independientes.
+:::
+
+## Distribución de la media muestral
+
+::: {.callout-note}
+## Teorema
+
+Si las muestras aleatorias de tamaño $n$ se toman de una población con media $\mu$ y desviación típica $\sigma$, entonces
+$$E(\bar X)=\mu,\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n},$$
+y además $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ en cualquiera de estos dos casos:
+
+1. La población es **normal**: vale para cualquier $n$.
+2. La muestra es **grande**, en la práctica $n>30$: no hace falta que la población sea normal ([teorema central del límite](07-teorema-central-limite.qmd)).
+:::
+
+La cantidad $\sigma/\sqrt n$ se llama **error típico** de la media.
+
+### Applet · Un individuo o una media {.unnumbered}
+
+::: {#panel-media .applet-panel data-applet-est6="mediaIndividual"}
+:::
+
+### Ejemplo resuelto: la media de 64 baterías {.unnumbered}
+
+**Enunciado.** La duración de una batería tiene media 12 h y desviación típica 2,4 h. Halla la probabilidad de que la duración media de 64 baterías supere las 12,5 h.
+
+**Paso 1.** Se habla de la media de 64: la variable es $\bar X$.
+
+**Paso 2.** No se dice que la población sea normal, pero $n=64>30$: se aplica el teorema central del límite.
+
+**Paso 3.** $\sigma_{\bar X}=2{,}4/\sqrt{64}=0{,}3$, así que $\bar X\sim N(12;\ 0{,}3)$.
+
+**Paso 4.** $P(\bar X>12{,}5)=P(Z>1{,}67)=1-0{,}9525=0{,}0475$.
+
+## La comparación que más se pregunta
+
+Si la población es normal, ¿cuál es la probabilidad de que **una** batería dure más de 12,5 h? Ahora la variable es $X$ y la desviación es $\sigma=2{,}4$:
+
+$$P(X>12{,}5)=P(Z>0{,}21)=1-0{,}5832=0{,}4168.$$
+
+| Pregunta | Variable | Desviación típica | Probabilidad |
+|---|:---:|:---:|:---:|
+| Una batería dura más de 12,5 h | $X$ | 2,4 | 41,68 % |
+| La media de 64 supera 12,5 h | $\bar X$ | 0,3 | 4,75 % |
+
+**Promediar cancela extremos**: las baterías buenas y malas tienden a compensarse.
+
+### Ejemplo resuelto: población normal y $n$ pequeño {.unnumbered}
+
+**Enunciado.** Los pesos de los soldados de un reemplazo siguen una $N(69;\ 8)$ en kg. Las guardias las forman 12 soldados. ¿Cuál es la probabilidad de que el peso medio de una guardia supere los 71 kg?
+
+**Paso 1.** $n=12<30$, pero la población **es normal**, así que $\bar X$ es normal. Hay que escribirlo.
+
+**Paso 2.** $\sigma_{\bar X}=8/\sqrt{12}\approx 2{,}31$, luego $\bar X\sim N(69;\ 2{,}31)$.
+
+**Paso 3.** $P(\bar X>71)=P(Z>0{,}87)=1-0{,}8078=0{,}1922$.
+
+## La raíz cuadrada: rendimientos decrecientes
+
+Al multiplicar $n$ por 4, el error típico se divide entre 2, no entre 4:
+
+$$\frac{\sigma}{\sqrt{4n}}=\frac{\sigma}{2\sqrt n}.$$
+
+| Para dividir el error entre… | hay que multiplicar $n$ por… |
+|:---:|:---:|
+| 2 | 4 |
+| 3 | 9 |
+| 5 | 25 |
+| 10 | 100 |
+
+Por eso las encuestas rara vez pasan de unos pocos miles de entrevistas: pasar de 1 000 a 4 000 cuadruplica el coste y solo divide el error entre 2.
+
+### Applet · El efecto de $\sqrt{n}$ {.unnumbered}
+
+::: {#panel-raiz .applet-panel data-applet-est6="raizN"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Una población tiene $\mu=50$ y $\sigma=12$. Halla la distribución de $\bar X$ en muestras de tamaño 36.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n=36>30$ y $12/\sqrt{36}=2$: $\bar X\sim N(50;\ 2)$.
+:::
+
+**2.** El contenido de unas botellas sigue una $N(500;\ 6)$ en ml. Calcula la probabilidad de que la media de 9 botellas sea menor que 497 ml.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+La población es normal. $\sigma_{\bar X}=6/\sqrt 9=2$ y $z=-1{,}5$: $P(Z<-1{,}5)=1-0{,}9332=0{,}0668$.
+:::
+
+**3.** Con $\sigma=10$, ¿qué tamaño de muestra hace falta para que el error típico sea 2? ¿Y para que sea 1?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$10/\sqrt n=2$ da $n=25$. Para que sea 1, $n=100$: la mitad de error pide cuatro veces más datos.
+:::
+
+## Repaso rápido
+
+- $E(\bar X)=\mu$ y $\sigma_{\bar X}=\sigma/\sqrt n$.
+- Normal si la población es normal (cualquier $n$) o si $n>30$.
+- **Un individuo**: divide entre $\sigma$. **Una media**: divide entre $\sigma/\sqrt n$.

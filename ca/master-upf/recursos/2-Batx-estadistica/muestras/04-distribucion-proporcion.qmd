@@ -1,0 +1,159 @@
+---
+title: "Tema 6.4 Distribució de la proporció mostral"
+subtitle: "Estadística · 2n de Batxillerat — Teoria de mostres"
+filename: 04-distribucion-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Distribució de la proporció mostral: de la binomial a la normal, condicions, probabilitats, intervals i marge d'error, amb exemples, activitats amb solució i un applet."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+«El 30 % dels enquestats…» és una proporció calculada amb una mostra. Amb una altra mostra hauria sortit un altre nombre.
+
+- Al voltant de quin valor es mouen aquestes proporcions?
+- Quant se separen normalment de la veritat?
+- És notícia que un partit pugi dos punts en una enquesta?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La distribució de la **proporció mostral** $\hat P$.
+2. Les condicions per fer servir la normal.
+3. A calcular probabilitats i intervals i a llegir el marge d'error.
+:::
+
+## Plantejament
+
+Cada individu **té** una característica o **no** la té: vot sí o no, peça defectuosa o correcta.
+
+- $p$ és la proporció a la **població** i $q=1-p$.
+- En una mostra aleatòria de mida $n$, el nombre d'individus amb la característica, $X$, és una variable aleatòria.
+- La **proporció mostral** és $\hat P=\dfrac{X}{n}$. En una mostra concreta amb $x$ casos, $\hat p=\dfrac{x}{n}$.
+
+## De la binomial a la normal
+
+Cada individu té la característica amb probabilitat $p$ i les observacions són independents, de manera que $X\sim B(n,p)$, amb $E(X)=np$ i $\sigma_X=\sqrt{npq}$.
+
+En dividir una variable entre la constant $n$, la mitjana i la desviació típica també es divideixen entre $n$:
+
+$$E(\hat P)=\frac{np}{n}=p,\qquad \sigma_{\hat P}=\frac{\sqrt{npq}}{n}=\sqrt{\frac{pq}{n}}.$$
+
+::: {.callout-note}
+## Distribució de la proporció mostral
+
+Si la mostra és aleatòria i prou gran,
+$$\hat P\sim N\left(p;\ \sqrt{\frac{pq}{n}}\right)\quad\text{(aproximadament).}$$
+
+Condicions habituals: $np>5$ i $nq>5$ (o, com a regla ràpida, $n>30$).
+:::
+
+- $E(\hat P)=p$: $\hat P$ és un **estimador sense biaix**, no s'equivoca sistemàticament.
+- $\sqrt{pq/n}$ és l'**error típic** de la proporció, i disminueix quan creix $n$.
+
+### Applet · Distribució de la proporció {.unnumbered}
+
+::: {#panel-proporcion .applet-panel data-applet-est6="proporcion"}
+:::
+
+### Exemple resolt: ús diari d'una plataforma {.unnumbered}
+
+**Enunciat.** El 40 % dels usuaris d'una plataforma la fa servir cada dia. S'agafa una mostra aleatòria de 100. a) Quina distribució segueix la proporció mostral? b) Calcula la probabilitat que estigui entre 0,35 i 0,45.
+
+**Pas 1.** Pregunten per una proporció de mostra: la variable és $\hat P$.
+
+**Pas 2.** $p=0{,}40$, $q=0{,}60$, $n=100$.
+
+**Pas 3.** Condicions: $np=40>5$ i $nq=60>5$.
+
+**Pas 4.** $\sigma_{\hat P}=\sqrt{\dfrac{0{,}40\cdot 0{,}60}{100}}=\sqrt{0{,}0024}\approx 0{,}049$, i per tant $\hat P\sim N(0{,}40;\ 0{,}049)$.
+
+**Pas 5.** Tipifiquem: $z=\dfrac{0{,}45-0{,}40}{0{,}049}\approx 1{,}02$.
+
+**Pas 6.** $P(0{,}35<\hat P<0{,}45)=P(-1{,}02<Z<1{,}02)=0{,}8461-(1-0{,}8461)=0{,}6922$.
+
+**Interpretació.** En unes 69 de cada 100 mostres, la proporció observada queda entre el 35 % i el 45 %. A les altres 31 se n'allunya més de 5 punts sense que ningú hagi fet res malament: això és l'error mostral.
+
+### Exemple resolt: l'interval del 95 % {.unnumbered}
+
+**Enunciat.** El 30 % de les persones d'una ciutat fa servir la biblioteca. En mostres de 150 persones, troba l'interval centrat en $p$ que conté el 95 % de les proporcions mostrals.
+
+**Pas 1.** $np=45>5$, $nq=105>5$ i $\sigma_{\hat P}=\sqrt{\dfrac{0{,}30\cdot 0{,}70}{150}}\approx 0{,}0374$.
+
+**Pas 2.** A fora queden dues cues del 2,5 % cadascuna, així que busquem $P(Z<z)=0{,}975$: $z=1{,}96$.
+
+**Pas 3.** $0{,}30\pm 1{,}96\cdot 0{,}0374=0{,}30\pm 0{,}0733$, és a dir, $(0{,}2267;\ 0{,}3733)$.
+
+**Interpretació.** El 95 % de les mostres donarà entre un 22,7 % i un 37,3 % d'usuaris.
+
+::: {.callout-tip}
+## Un avançament del tema 7
+
+Aquí coneixem $p$ i deduïm on caurà $\hat p$. Al tema 7 coneixerem $\hat p$ i estimarem on pot estar $p$: el mateix càlcul llegit a l'inrevés.
+:::
+
+## Pensament crític: «puja del 27 % al 29 %» {.unnumbered}
+
+Un titular anuncia que el suport a un partit puja del 27 % al 29 %. La fitxa tècnica diu: mostra de 1 000 persones, marge d'error de $\pm 3{,}1$ punts.
+
+**D'on surt el 3,1?** L'institut no coneix $p$, així que fa servir el **cas més desfavorable**. El producte $p(1-p)$ és màxim quan $p=0{,}5$:
+
+$$1{,}96\cdot\sqrt{\frac{0{,}5\cdot 0{,}5}{1\,000}}\approx 0{,}031.$$
+
+**I amb el percentatge concret?** Amb $p\approx 0{,}28$ la variabilitat és una mica menor:
+
+$$1{,}96\cdot\sqrt{\frac{0{,}28\cdot 0{,}72}{1\,000}}\approx 0{,}028,$$
+
+és a dir, uns 2,8 punts.
+
+**Conclusió.** La «pujada» de 2 punts és menor que el marge d'error: és compatible amb el fet que el suport no hagi canviat.
+
+::: {.callout-tip}
+## Per afinar més
+
+Quan es comparen **dues** enquestes, totes dues tenen error. El marge de la **diferència** entre dues enquestes independents de 1 000 persones amb aquests percentatges és d'uns $3{,}9$ punts:
+$$1{,}96\cdot\sqrt{\frac{0{,}27\cdot 0{,}73}{1\,000}+\frac{0{,}29\cdot 0{,}71}{1\,000}}\approx 0{,}039.$$
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** El 20 % de les peces d'un proveïdor arriba sense etiquetar. Troba la distribució de $\hat P$ en mostres de 100 peces.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$np=20>5$, $nq=80>5$ i $\sqrt{0{,}20\cdot 0{,}80/100}=0{,}04$: $\hat P\sim N(0{,}20;\ 0{,}04)$.
+:::
+
+**2.** Amb les dades anteriors, calcula $P(\hat P>0{,}26)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$z=\dfrac{0{,}26-0{,}20}{0{,}04}=1{,}5$ i $P(Z>1{,}5)=1-0{,}9332=0{,}0668$.
+:::
+
+**3.** El 50 % de les famílies d'un municipi té mascota. Quina és la probabilitat que en una mostra de 400 la proporció estigui entre 0,45 i 0,55?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\sigma_{\hat P}=\sqrt{0{,}25/400}=0{,}025$ i $z=\pm 2$: $P=2\cdot 0{,}9772-1=0{,}9544$.
+:::
+
+## Repàs ràpid
+
+- $\hat P\sim N\left(p;\ \sqrt{pq/n}\right)$ si $np>5$ i $nq>5$.
+- L'error típic és màxim amb $p=0{,}5$.
+- Una diferència menor que el marge d'error no demostra un canvi.
