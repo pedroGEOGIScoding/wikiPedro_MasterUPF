@@ -1,0 +1,356 @@
+---
+title: "Tema 5.2 Distribuciones de probabilidad discretas"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 02-distribucion-discreta
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Ley de los grandes números, función de probabilidad, función de distribución, cálculo de probabilidades a partir de la tabla, media, varianza y desviación típica de una variable aleatoria discreta, con ejemplos resueltos, ejercicios con solución y applets.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ya sabes traducir los resultados de un experimento a números. Ahora vas a **repartir la probabilidad** entre esos números y a resumir el reparto con dos cantidades: la media y la desviación típica.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Por qué las frecuencias se acercan a las probabilidades.
+2. Qué es la **función de probabilidad** y qué condiciones debe cumplir.
+3. Qué es la **función de distribución** $F(x)$ y cómo se usa.
+4. Cómo calcular la **media**, la **varianza** y la **desviación típica**.
+:::
+
+## La ley de los grandes números
+
+::: {.callout-note}
+## Ley de los grandes números (Jakob Bernoulli)
+
+Al aumentar el número de repeticiones $N$, la **frecuencia relativa** de un suceso tiende a estabilizarse en torno a un valor fijo: su **probabilidad**.
+:::
+
+Se lanza una moneda muchas veces y se cuentan las caras:
+
+| Lanzamientos | 10 | 100 | 1000 | 10 000 |
+|---|:---:|:---:|:---:|:---:|
+| Caras | 6 | 52 | 489 | 5009 |
+| Frecuencia relativa | $0{,}6$ | $0{,}52$ | $0{,}489$ | $0{,}5009$ |
+
+Las frecuencias se van acercando a $0{,}5$. Así, el comportamiento **experimental** se convierte en un comportamiento **teórico**.
+
+### Applet · La ley de los grandes números {.unnumbered}
+
+Elige un experimento y ve añadiendo lanzamientos.
+
+::: {#panel-grandes-numeros .applet-panel data-applet-est5="grandesNumeros"}
+:::
+
+## Función de probabilidad
+
+Se lanza 240 veces un dado perfecto y se obtiene la distribución **experimental** (izquierda). La distribución **teórica** (derecha) dice lo que debería salir:
+
+| Cara | Veces | $h_i$ (experimental) | | $p_i$ (teórica) | Veces esperadas |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 40 | $0{,}1667$ | | $1/6$ | 40 |
+| 2 | 39 | $0{,}1625$ | | $1/6$ | 40 |
+| 3 | 42 | $0{,}1750$ | | $1/6$ | 40 |
+| 4 | 38 | $0{,}1583$ | | $1/6$ | 40 |
+| 5 | 42 | $0{,}1750$ | | $1/6$ | 40 |
+| 6 | 39 | $0{,}1625$ | | $1/6$ | 40 |
+| Total | 240 | 1 | | 1 | 240 |
+
+::: {.callout-note}
+## Definición
+
+La **función de probabilidad** de una variable aleatoria discreta $X$ asigna a cada valor $x_i$ su probabilidad:
+
+$$
+p_i = P(X = x_i)
+$$
+
+y cumple siempre dos condiciones:
+
+$$
+0 \le p_i \le 1 \qquad \text{y} \qquad \sum_i p_i = 1
+$$
+:::
+
+Por ejemplo, al lanzar tres monedas, con $X$ = «número de caras»:
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $1/8$ | $3/8$ | $3/8$ | $1/8$ |
+
+Comprobación: $\tfrac18 + \tfrac38 + \tfrac38 + \tfrac18 = 1$.
+
+Una distribución discreta se puede presentar como **tabla**, como **fórmula** o como **gráfica**. La gráfica es un **diagrama de barras**, no un histograma: las barras van separadas porque entre dos valores del recorrido no hay nada. La altura de cada barra es su probabilidad.
+
+::: {.callout-tip}
+## Regla de oro
+
+Antes de calcular nada, **suma la fila de probabilidades**. Si no da 1, el resto del ejercicio no tiene sentido.
+:::
+
+### Ejemplo resuelto: hallar un valor desconocido {.unnumbered}
+
+**Enunciado.** La tabla define una función de probabilidad. Halla $k$ y calcula $P(X \ge 2)$.
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}2$ | $0{,}3$ | $k$ | $0{,}1$ |
+
+**Paso 1.** Las probabilidades suman 1: $0{,}2 + 0{,}3 + k + 0{,}1 = 1$, así que $k = 0{,}4$.
+
+**Paso 2.** $P(X \ge 2) = P(X=2) + P(X=3) = 0{,}4 + 0{,}1 = 0{,}5$.
+
+**Comentario final.** Una tabla con una probabilidad negativa o mayor que 1 no es válida, por muy bien que sume.
+
+## Función de distribución
+
+::: {.callout-note}
+## Definición
+
+La **función de distribución** acumula la probabilidad de izquierda a derecha:
+
+$$
+F(x) = P(X \le x) = \sum_{x_i \le x} p_i
+$$
+
+Cumple $0 \le F(x) \le 1$, es creciente y escalonada, y vale 1 a partir del valor máximo.
+:::
+
+Con las tres monedas:
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}125$ | $0{,}375$ | $0{,}375$ | $0{,}125$ |
+| $F(x_i)$ | $0{,}125$ | $0{,}5$ | $0{,}875$ | $1$ |
+
+## Calcular probabilidades
+
+Si $X$ toma valores enteros, todo se obtiene sumando $p_i$ o usando $F$:
+
+| El enunciado dice… | Suceso | Cálculo con $F$ | Tres monedas |
+|---|:---:|:---:|:---:|
+| exactamente $a$ | $X = a$ | $F(a) - F(a-1)$ | $P(X=2) = 0{,}375$ |
+| como máximo $a$, no más de $a$ | $X \le a$ | $F(a)$ | $P(X\le 2) = 0{,}875$ |
+| menos de $a$ | $X < a$ | $F(a-1)$ | $P(X<2) = 0{,}5$ |
+| al menos $a$, como mínimo $a$ | $X \ge a$ | $1 - F(a-1)$ | $P(X\ge 2) = 0{,}5$ |
+| más de $a$ | $X > a$ | $1 - F(a)$ | $P(X>2) = 0{,}125$ |
+| entre $a$ y $b$, incluidos | $a \le X \le b$ | $F(b) - F(a-1)$ | $P(1\le X\le 2) = 0{,}75$ |
+
+::: {.callout-warning}
+## Cuidado con $<$ y $\le$
+
+En una variable discreta no es lo mismo $P(X<2) = 0{,}5$ que $P(X\le 2) = 0{,}875$: la diferencia es justamente $P(X=2) = 0{,}375$. Fíjate también en el $a-1$: se resta $F(a-1)$, no $F(a)$, porque el valor $a$ sí forma parte del suceso.
+:::
+
+## Media, varianza y desviación típica
+
+Se calculan como en estadística descriptiva, **cambiando las frecuencias relativas por probabilidades**.
+
+::: {.callout-note}
+## Fórmulas
+
+$$
+\mu = \sum_i x_i\,p_i \qquad \sigma^2 = \sum_i x_i^2\,p_i - \mu^2 \qquad \sigma = \sqrt{\sigma^2}
+$$
+
+- La **media** $\mu$, o **esperanza matemática**, es el valor medio que se espera obtener al repetir el experimento muchísimas veces.
+- La **desviación típica** $\sigma$ mide cuánto se alejan los resultados de esa media.
+:::
+
+Con el dado de antes, comparamos la experiencia con el modelo:
+
+| | Experimental (240 tiradas) | Teórica |
+|---|---|---|
+| Media | $\overline{x} = \sum x_i h_i = 3{,}50$ | $\mu = \sum x_i p_i = \dfrac{21}{6} = 3{,}5$ |
+| Varianza | $15{,}15 - 3{,}50^2 = 2{,}90$ | $\dfrac{91}{6} - 3{,}5^2 = \dfrac{35}{12} \approx 2{,}92$ |
+
+::: {.callout-warning}
+## La media no tiene que ser un resultado posible
+
+Con tres monedas, $\mu = 1{,}5$ caras, y es imposible sacar media cara. La media es un promedio a largo plazo, no un resultado.
+:::
+
+### Ejemplo resuelto: la media no basta {.unnumbered}
+
+**Enunciado.** Dos juegos pagan los premios de la tabla. ¿Cuál es más arriesgado?
+
+| | Premios y probabilidades | $\mu$ | $\sum x_i^2p_i$ | $\sigma$ |
+|---|---|:---:|:---:|:---:|
+| Juego A | 4 € (0,25), 5 € (0,5), 6 € (0,25) | 5 € | $25{,}5$ | $\sqrt{0{,}5}\approx 0{,}71$ € |
+| Juego B | 1 € (0,25), 5 € (0,5), 9 € (0,25) | 5 € | $33$ | $\sqrt{8}\approx 2{,}83$ € |
+
+**Paso 1.** Las dos medias son iguales: 5 €.
+
+**Paso 2.** La desviación típica de B es cuatro veces la de A.
+
+**Comentario final.** Si solo miras la media, los dos juegos parecen idénticos. El juego B es mucho más arriesgado: sus resultados se alejan más de la media.
+
+### Ejemplo resuelto: las averías de una máquina {.unnumbered}
+
+**Enunciado.** El número de averías mensuales de una máquina tiene la distribución siguiente. Calcula: (a) la probabilidad de al menos 2 averías; (b) la de entre 2 y 4; (c) la media y la desviación típica.
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 | Σ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}35$ | $0{,}30$ | $0{,}20$ | $0{,}10$ | $0{,}05$ | 1 |
+| $F(x_i)$ | $0{,}35$ | $0{,}65$ | $0{,}85$ | $0{,}95$ | $1$ | |
+| $x_i p_i$ | 0 | $0{,}30$ | $0{,}40$ | $0{,}30$ | $0{,}20$ | $1{,}20$ |
+| $x_i^2 p_i$ | 0 | $0{,}30$ | $0{,}80$ | $0{,}90$ | $0{,}80$ | $2{,}80$ |
+
+**Paso 1.** $P(X \ge 2) = 1 - F(1) = 1 - 0{,}65 = 0{,}35$.
+
+**Paso 2.** $P(2 \le X \le 4) = F(4) - F(1) = 1 - 0{,}65 = 0{,}35$.
+
+**Paso 3.** $\mu = 1{,}2$ averías al mes; $\sigma^2 = 2{,}80 - 1{,}2^2 = 1{,}36$; $\sigma = \sqrt{1{,}36} \approx 1{,}17$.
+
+**Comentario final.** A largo plazo la máquina se avería 1,2 veces al mes. Un mes con 4 averías queda a $(4 - 1{,}2)/1{,}17 \approx 2{,}4$ desviaciones típicas de la media: es un mes anormalmente malo. Esta forma de medir distancias se llamará **tipificación** en el apartado 5.5.
+
+::: {.callout-tip}
+## Para subir nota: $E(aX+b)$
+
+Si cada avería cuesta 150 € y además hay un gasto fijo de 60 €, el coste es $C = 150X + 60$. En general:
+
+$$
+\mu_{aX+b} = a\,\mu + b \qquad\qquad \sigma_{aX+b} = |a|\,\sigma
+$$
+
+Aquí $E(C) = 150 \cdot 1{,}2 + 60 = 240$ € y $\sigma_C = 150 \cdot 1{,}17 \approx 175$ €. Sumar una cantidad fija desplaza la distribución, pero no la dispersa.
+:::
+
+### Applet · Función de probabilidad paso a paso {.unnumbered}
+
+Escribe tu propia tabla o carga un ejemplo.
+
+::: {#panel-funcion-probabilidad .applet-panel data-applet-est5="funcionProbabilidad"}
+:::
+
+## Ejercicios de clase
+
+**Ejercicio 1.** Calcula la media, la varianza y la desviación típica de la variable $X$:
+
+| $x_i$ | 1 | 3 | 4 |
+|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}3$ | $0{,}4$ | $0{,}3$ |
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+| $x_i$ | $p_i$ | $x_i p_i$ | $x_i^2 p_i$ |
+|:---:|:---:|:---:|:---:|
+| 1 | $0{,}3$ | $0{,}3$ | $0{,}3$ |
+| 3 | $0{,}4$ | $1{,}2$ | $3{,}6$ |
+| 4 | $0{,}3$ | $1{,}2$ | $4{,}8$ |
+| Σ | 1 | $2{,}7$ | $8{,}7$ |
+
+$\mu = 2{,}7$; $\sigma^2 = 8{,}7 - 2{,}7^2 = 1{,}41$; $\sigma = \sqrt{1{,}41} \approx 1{,}19$.
+:::
+
+**Ejercicio 2.** La función de probabilidad de $X$ viene dada por la tabla. Sabiendo que $P(X\le 2) = 0{,}7$ y $P(X \ge 2) = 0{,}75$, halla $\mu$ y $\sigma$.
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}1$ | $a$ | $b$ | $c$ | $0{,}2$ |
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Se escriben las tres condiciones:
+
+$$
+0{,}1+a+b+c+0{,}2 = 1 \qquad 0{,}1+a+b = 0{,}7 \qquad b+c+0{,}2 = 0{,}75
+$$
+
+De aquí salen $a = 0{,}15$, $b = 0{,}45$ y $c = 0{,}1$.
+
+$\mu = 2{,}15$; $\sum x_i^2 p_i = 6{,}05$; $\sigma^2 = 6{,}05 - 2{,}15^2 = 1{,}4275$; $\sigma \approx 1{,}19$.
+:::
+
+## Un primer modelo: la uniforme discreta
+
+$X$ sigue una distribución **uniforme discreta** cuando toma $n$ valores, todos con la misma probabilidad $\tfrac1n$. Si los valores son $1, 2, \ldots, n$:
+
+$$
+\mu = \frac{n+1}{2} \qquad\qquad \sigma^2 = \frac{n^2-1}{12}
+$$
+
+Con un dado: $\mu = 3{,}5$ y $\sigma^2 = \tfrac{35}{12} \approx 2{,}917$, lo mismo que con las fórmulas generales.
+
+## Pensamiento crítico: con o sin reposición {.unnumbered}
+
+En una clase de 25 estudiantes hay 15 chicas y 10 chicos. Se eligen 3 y $X$ = «número de chicas».
+
+| $x_i$ | 0 | 1 | 2 | 3 | $\mu$ | $\sigma$ |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Con reposición | $0{,}064$ | $0{,}288$ | $0{,}432$ | $0{,}216$ | $1{,}8$ | $0{,}849$ |
+| Sin reposición | $0{,}0522$ | $0{,}2935$ | $0{,}4565$ | $0{,}1978$ | $1{,}8$ | $0{,}812$ |
+
+La media es la misma, pero sin reposición la dispersión es menor: si ya han salido dos chicas, quedan menos disponibles y el resultado se «compensa». Lo que cambia no es el centro, sino el riesgo. Además, sin reposición las extracciones **no son independientes**, y eso decidirá en el apartado 5.3 si puedes usar la binomial.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Determina $a$ para que la tabla sea una función de probabilidad y calcula $F(2)$.
+
+| $x_i$ | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $a$ | $2a$ | $3a$ | $4a$ |
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$10a = 1$, así que $a = 0{,}1$. $F(2) = 0{,}1 + 0{,}2 = 0{,}3$.
+:::
+
+**2.** Una aseguradora cobra 300 € por una póliza. Con probabilidad $0{,}02$ tendrá que pagar 10 000 €. ¿Cuál es el beneficio esperado por póliza? ¿Y la desviación típica?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+El beneficio es $+300$ con probabilidad $0{,}98$ y $300 - 10000 = -9700$ con probabilidad $0{,}02$.
+
+$\mu = 300\cdot 0{,}98 - 9700 \cdot 0{,}02 = 100$ €.
+
+$\sigma = \sqrt{0{,}98\cdot 300^2 + 0{,}02 \cdot 9700^2 - 100^2} = 1400$ €.
+
+Para el cliente el seguro es un juego desfavorable (pierde 100 € de media), pero le protege de una pérdida enorme. La empresa gana porque vende muchas pólizas.
+:::
+
+**3.** Pagas 2 € por lanzar un dado. Si sale 6 cobras 10 €, y si no, nada. ¿Es un juego justo?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+La ganancia neta es $+8$ con probabilidad $\tfrac16$ y $-2$ con probabilidad $\tfrac56$. $\mu = \tfrac{8}{6} - \tfrac{10}{6} = -\tfrac13 \approx -0{,}33$ €. No es justo: se pierden 33 céntimos por partida a largo plazo. Para que fuera justo ($\mu = 0$), el premio tendría que ser de 12 €.
+:::
+
+**4.** Se lanzan cuatro monedas y $X$ = «número de caras». Construye la tabla y comprueba que $\mu = 2$ y $\sigma = 1$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $1/16$ | $4/16$ | $6/16$ | $4/16$ | $1/16$ |
+
+$\mu = 2$; $\sum x_i^2 p_i = 5$; $\sigma^2 = 5 - 4 = 1$. Los números 1, 4, 6, 4, 1 son los del triángulo de Pascal: acabas de calcular a mano una $B(4;\,0{,}5)$.
+:::
+
+## Repaso rápido
+
+- La **frecuencia relativa** se acerca a la probabilidad al repetir muchas veces.
+- **Función de probabilidad**: $p_i = P(X=x_i)$, con $0\le p_i\le 1$ y $\sum p_i = 1$.
+- **Función de distribución**: $F(x) = P(X\le x)$; acumula y es escalonada.
+- $\mu = \sum x_i p_i$ y $\sigma^2 = \sum x_i^2 p_i - \mu^2$.
+- La media sin la desviación típica no describe bien una distribución.
+- En variables discretas, $<$ y $\le$ **no** son lo mismo.

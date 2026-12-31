@@ -1,0 +1,228 @@
+---
+title: "Topic 5.8 PAU exam, summary and activities"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 08-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Wrap-up of the topic on binomial and normal distributions, with Catalonia PAU criteria, summaries, proposed exercises with solutions, the full standard normal table and an interactive map of the topic.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You have travelled the whole way: from a random result to a number, from bars to areas and, finally, from the binomial to the normal. On this page you have everything together for revision.
+
+## How the Catalonia PAU is marked
+
+These features appear again and again in the exams and in their marking criteria.
+
+**Binomial**
+
+- You must **identify the model** and give $n$ and $p$: it is usually worth between $0.25$ and $0.75$ points.
+- Calculations use a small $n$ and the binomial formula.
+- There are **two-stage** problems (packs, batches…).
+
+**Normal**
+
+- You are asked to **standardise** and recognise values such as $\pm1.96$ or $\pm2.58$.
+- The question usually gives data such as $P(-1.96\le Z\le1.96)=0.95$ and $P(-2.58\le Z\le2.58)=0.99$.
+- **Interpretation in context** is valued.
+
+::: {.callout-tip}
+## Advice
+
+Always write the variable, the model with its parameters, the event in symbols, the calculation with numbers and a final sentence with the conclusion.
+:::
+
+## Summary of formulas
+
+| Content | Formulas |
+|---|---|
+| Discrete variable | $p_i=P(X=x_i)$, $\sum p_i=1$, $F(x)=P(X\le x)$ |
+| Mean and variance | $\mu=\sum x_ip_i$, $\sigma^2=\sum x_i^2p_i-\mu^2$ |
+| Binomial $B(n,p)$ | $P(X=k)=\dbinom{n}{k}p^kq^{n-k}$, $\mu=np$, $\sigma=\sqrt{npq}$ |
+| At least one success | $P(X\ge1)=1-q^n$ |
+| Continuous variable | $f(x)\ge0$, total area $1$, $P(X=a)=0$ |
+| Standardisation | $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$, $x=\mu+z\,\sigma$ |
+| Table | $P(Z\le-a)=1-\Phi(a)$, $P(a<Z<b)=\Phi(b)-\Phi(a)$ |
+| Characteristic interval | $\mu\pm z_{\alpha/2}\,\sigma$ with $1.645$ (90%), $1.96$ (95%), $2.575$ (99%) |
+| Approximation | If $np\ge5$ and $nq\ge5$: $B(n,p)\approx N(np,\sqrt{npq})$, with correction $\pm0.5$ |
+
+## Proposed exercises {.unnumbered}
+
+Try to solve them before opening the solution.
+
+**1.** $12.5\%$ of the children in an area have gingivitis. 7 children are examined. Calculate the probability that exactly 2 have it and that at least one has it.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X\sim B(7,\,0.125)$. $P(X=2)\approx0.1683$ and $P(X\ge1)=1-0.875^7\approx0.6073$.
+:::
+
+**2.** $35\%$ of households have a dog. 6 households are chosen. What is the probability that between 2 and 4 have a dog?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X\sim B(6,\,0.35)$ and $P(2\le X\le4)\approx0.6586$.
+:::
+
+**3.** The weight of the trout on a fish farm follows a $N(200,50)$ in grams. Calculate $P(X\le175)$, $P(X>230)$ and $P(225<X<270)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$P(Z\le-0.5)=0.3085$; $P(Z>0.6)=0.2743$; $P(0.5<Z<1.4)=0.2277$.
+:::
+
+**4.** The weight of 2000 bulls follows a $N(500,45)$ in kg. How many will weigh more than 540 kg?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$P(Z>0.89)=0.1867$, so about 373 bulls.
+:::
+
+**5.** The diameter of Paüls cherries follows a $N(2.5,\,0.2)$ in cm. The largest $10\%$ are exported. From which diameter?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=1.28$ and $x=2.5+1.28\cdot0.2=2.756$ cm.
+:::
+
+**6.** $70\%$ of light bulbs last more than 1000 hours. Out of 50 bulbs, what is the probability that between 20 and 30 last more than 1000 hours?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$B(50,\,0.7)\approx N(35,\,3.24)$. $P(19.5<Y<30.5)=P(-4.78<Z<-1.39)\approx0.0823$.
+:::
+
+**7.** A courier company damages $2\%$ of its parcels. Calculate the probability of 2 or more damaged parcels out of 10, and of exactly 30 out of 2000.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+With 10 parcels, $B(10,\,0.02)$ and $P(X\ge2)\approx0.0162$. With 2000, we approximate by $N(40,\,6.26)$: $P(29.5<Y<30.5)\approx0.0178$.
+:::
+
+**8.** The scores in a test follow a $N(65,18)$. Students are classified into three groups: the bottom $20\%$, the central $65\%$ and the top $15\%$. Find the limits.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=-0.84$ and $z=1.04$, so the limits are $49.88$ and $83.72$ points.
+:::
+
+## Standard normal table
+
+Values of $\Phi(z)=P(Z\le z)$. The row gives the units and tenths of $z$; the column, the hundredths.
+
+::: {.tabla-normal}
+
+| $z$ | 0.00 | 0.01 | 0.02 | 0.03 | 0.04 | 0.05 | 0.06 | 0.07 | 0.08 | 0.09 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0.0** | 0.5000 | 0.5040 | 0.5080 | 0.5120 | 0.5160 | 0.5199 | 0.5239 | 0.5279 | 0.5319 | 0.5359 |
+| **0.1** | 0.5398 | 0.5438 | 0.5478 | 0.5517 | 0.5557 | 0.5596 | 0.5636 | 0.5675 | 0.5714 | 0.5753 |
+| **0.2** | 0.5793 | 0.5832 | 0.5871 | 0.5910 | 0.5948 | 0.5987 | 0.6026 | 0.6064 | 0.6103 | 0.6141 |
+| **0.3** | 0.6179 | 0.6217 | 0.6255 | 0.6293 | 0.6331 | 0.6368 | 0.6406 | 0.6443 | 0.6480 | 0.6517 |
+| **0.4** | 0.6554 | 0.6591 | 0.6628 | 0.6664 | 0.6700 | 0.6736 | 0.6772 | 0.6808 | 0.6844 | 0.6879 |
+| **0.5** | 0.6915 | 0.6950 | 0.6985 | 0.7019 | 0.7054 | 0.7088 | 0.7123 | 0.7157 | 0.7190 | 0.7224 |
+| **0.6** | 0.7257 | 0.7291 | 0.7324 | 0.7357 | 0.7389 | 0.7422 | 0.7454 | 0.7486 | 0.7517 | 0.7549 |
+| **0.7** | 0.7580 | 0.7611 | 0.7642 | 0.7673 | 0.7704 | 0.7734 | 0.7764 | 0.7794 | 0.7823 | 0.7852 |
+| **0.8** | 0.7881 | 0.7910 | 0.7939 | 0.7967 | 0.7995 | 0.8023 | 0.8051 | 0.8078 | 0.8106 | 0.8133 |
+| **0.9** | 0.8159 | 0.8186 | 0.8212 | 0.8238 | 0.8264 | 0.8289 | 0.8315 | 0.8340 | 0.8365 | 0.8389 |
+| **1.0** | 0.8413 | 0.8438 | 0.8461 | 0.8485 | 0.8508 | 0.8531 | 0.8554 | 0.8577 | 0.8599 | 0.8621 |
+| **1.1** | 0.8643 | 0.8665 | 0.8686 | 0.8708 | 0.8729 | 0.8749 | 0.8770 | 0.8790 | 0.8810 | 0.8830 |
+| **1.2** | 0.8849 | 0.8869 | 0.8888 | 0.8907 | 0.8925 | 0.8944 | 0.8962 | 0.8980 | 0.8997 | 0.9015 |
+| **1.3** | 0.9032 | 0.9049 | 0.9066 | 0.9082 | 0.9099 | 0.9115 | 0.9131 | 0.9147 | 0.9162 | 0.9177 |
+| **1.4** | 0.9192 | 0.9207 | 0.9222 | 0.9236 | 0.9251 | 0.9265 | 0.9279 | 0.9292 | 0.9306 | 0.9319 |
+| **1.5** | 0.9332 | 0.9345 | 0.9357 | 0.9370 | 0.9382 | 0.9394 | 0.9406 | 0.9418 | 0.9429 | 0.9441 |
+| **1.6** | 0.9452 | 0.9463 | 0.9474 | 0.9484 | 0.9495 | 0.9505 | 0.9515 | 0.9525 | 0.9535 | 0.9545 |
+| **1.7** | 0.9554 | 0.9564 | 0.9573 | 0.9582 | 0.9591 | 0.9599 | 0.9608 | 0.9616 | 0.9625 | 0.9633 |
+| **1.8** | 0.9641 | 0.9649 | 0.9656 | 0.9664 | 0.9671 | 0.9678 | 0.9686 | 0.9693 | 0.9699 | 0.9706 |
+| **1.9** | 0.9713 | 0.9719 | 0.9726 | 0.9732 | 0.9738 | 0.9744 | 0.9750 | 0.9756 | 0.9761 | 0.9767 |
+| **2.0** | 0.9772 | 0.9778 | 0.9783 | 0.9788 | 0.9793 | 0.9798 | 0.9803 | 0.9808 | 0.9812 | 0.9817 |
+| **2.1** | 0.9821 | 0.9826 | 0.9830 | 0.9834 | 0.9838 | 0.9842 | 0.9846 | 0.9850 | 0.9854 | 0.9857 |
+| **2.2** | 0.9861 | 0.9864 | 0.9868 | 0.9871 | 0.9875 | 0.9878 | 0.9881 | 0.9884 | 0.9887 | 0.9890 |
+| **2.3** | 0.9893 | 0.9896 | 0.9898 | 0.9901 | 0.9904 | 0.9906 | 0.9909 | 0.9911 | 0.9913 | 0.9916 |
+| **2.4** | 0.9918 | 0.9920 | 0.9922 | 0.9925 | 0.9927 | 0.9929 | 0.9931 | 0.9932 | 0.9934 | 0.9936 |
+| **2.5** | 0.9938 | 0.9940 | 0.9941 | 0.9943 | 0.9945 | 0.9946 | 0.9948 | 0.9949 | 0.9951 | 0.9952 |
+| **2.6** | 0.9953 | 0.9955 | 0.9956 | 0.9957 | 0.9959 | 0.9960 | 0.9961 | 0.9962 | 0.9963 | 0.9964 |
+| **2.7** | 0.9965 | 0.9966 | 0.9967 | 0.9968 | 0.9969 | 0.9970 | 0.9971 | 0.9972 | 0.9973 | 0.9974 |
+| **2.8** | 0.9974 | 0.9975 | 0.9976 | 0.9977 | 0.9977 | 0.9978 | 0.9979 | 0.9979 | 0.9980 | 0.9981 |
+| **2.9** | 0.9981 | 0.9982 | 0.9982 | 0.9983 | 0.9984 | 0.9984 | 0.9985 | 0.9985 | 0.9986 | 0.9986 |
+
+:::
+
+## Topic wrap-up
+
+```text
+Random experiment
+   └── Random variable X (a number for each result)
+         ├── DISCRETE (counted)    → probability function → μ, σ
+         │      └── BINOMIAL B(n, p): successes in n independent trials
+         │                 │
+         │                 │  if n·p ≥ 5 and n·q ≥ 5 (with ±0.5)
+         │                 ▼
+         └── CONTINUOUS (measured) → density function → area
+                └── NORMAL N(μ, σ)
+                      ├── standardise Z = (X − μ)/σ → N(0, 1) table
+                      └── characteristic intervals μ ± z·σ
+```
+
+| Section | What it adds | Question it answers |
+|:---:|---|---|
+| [5.1](01-variables-aleatorias.qmd) | Random variable | How do I turn results into numbers? |
+| [5.2](02-distribucion-discreta.qmd) | Discrete distribution | How is probability shared out and where is its centre? |
+| [5.3](03-1-distribucion-binomial.qmd) | Binomial and [examples](03-2-binomial-ejemplos.qmd) | How many successes will there be in $n$ trials? |
+| [5.4](04-variables-continuas.qmd) | Density | What do I do when the variable is measured? |
+| [5.5](05-1-distribucion-normal.qmd) | Normal and [standardising](05-2-tipificacion.qmd) | What probability lies under the bell? |
+| [5.6](06-intervalos-caracteristicos.qmd) | Characteristic intervals | Between which values lies the central 95%? |
+| [5.7](07-aproximacion-binomial-normal.qmd) | Approximation | What do I do if $n$ is very large? |
+
+### Applet · Topic map {.unnumbered}
+
+Choose a block to review its question, its key idea, its formula and an example.
+
+::: {#panel-mapa-tema5 .applet-panel data-applet-est5="mapaTema5"}
+:::
+
+## Appendix: the bar of the complementary event
+
+::: {.callout-note collapse="true"}
+## How $\overline{A}$ is read and used
+
+The bar above a letter is read "not A": $\overline{A}$ is the **complementary event**, everything that happens when $A$ does not occur. With a die, if $A=\{6\}$, then $\overline{A}=\{1,2,3,4,5\}$. In a Venn diagram it is the region outside the circle of $A$, but inside the sample space $E$.
+
+| Notation | Reading | Usual use |
+|:---:|---|---|
+| $\overline{A}$ | "A bar", "not A" | The most common in Baccalaureate |
+| $A^c$ | "A complement" | Set theory |
+| $A'$ | "A prime" | English-language texts and some textbooks |
+| $E-A$ | "universe minus A" | Set difference |
+
+**The bar works like invisible brackets:** it negates everything below it. $\overline{A\cup B}$ means "neither A nor B happens", and $\overline{A}\cup\overline{B}$ means "A fails or B fails", which is not the same. These are **De Morgan's laws**:
+
+$$
+\overline{A\cup B}=\overline{A}\cap\overline{B}\qquad \overline{A\cap B}=\overline{A}\cup\overline{B}
+$$
+
+**To calculate:** $P(\overline{A})=1-P(A)$. "At least one" problems are solved by first calculating "none".
+
+**Worth memorising:** $\overline{\overline{A}}=A$; $A\cup\overline{A}=E$; $A\cap\overline{A}=\varnothing$; $\overline{E}=\varnothing$; $A-B=A\cap\overline{B}$.
+
+In the PAU exam and in books you may find any of these notations: they are synonyms.
+:::

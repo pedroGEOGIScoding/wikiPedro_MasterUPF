@@ -1,0 +1,244 @@
+---
+title: "Tema 5.6 Intervals característics"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 06-intervalos-caracteristicos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Intervals característics d'una distribució normal, valors crítics 1,645, 1,96 i 2,575, regla 68-95-99,7, valors atípics, problemes inversos i pregunta tipus PAU, amb exemples, exercicis amb solució i applet.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Fins ara preguntaves: «quina probabilitat hi ha que una pera pesi entre 150 i 230 g?». Ara li donem la volta: «entre quins dos pesos hi ha el **95 % central** de les peres?».
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és un **interval característic**.
+2. D'on surten els valors **1,645**, **1,96** i **2,575**.
+3. La regla **68 – 95 – 99,7** i com detectar dades poc habituals.
+4. A resoldre el problema invers: trobar $\mu$ i $\sigma$ a partir de l'interval.
+:::
+
+## Definició
+
+L'**interval característic** de probabilitat $p=1-\alpha$ és l'interval **centrat a la mitjana** que conté aquesta probabilitat:
+
+$$
+P\left(\mu-z_{\alpha/2}\,\sigma<X<\mu+z_{\alpha/2}\,\sigma\right)=1-\alpha
+$$
+
+| Símbol | Significat |
+|:---:|---|
+| $1-\alpha$ | Probabilitat central que queda a dins |
+| $\alpha$ | Probabilitat total que queda a fora |
+| $\alpha/2$ | Probabilitat de cada cua, per simetria |
+| $z_{\alpha/2}$ | Valor crític: deixa a la seva dreta una àrea $\alpha/2$ |
+| $E=z_{\alpha/2}\,\sigma$ | Marge o semiamplitud de l'interval |
+
+### D'on surt el valor crític {.unnumbered}
+
+Per al $95\,\%$: a fora queda $\alpha=0{,}05$, així que a cada cua hi ha $0{,}025$. A la taula **no** es busca $0{,}025$, sinó l'àrea acumulada $1-0{,}025=0{,}975$, que correspon a $z=1{,}96$.
+
+| Probabilitat central | $\alpha$ | Es busca a la taula $1-\alpha/2$ | $z_{\alpha/2}$ |
+|:---:|:---:|:---:|:---:|
+| $80\,\%$ | $0{,}20$ | $0{,}90$ | $1{,}282$ |
+| $\mathbf{90\,\%}$ | $0{,}10$ | $0{,}95$ | $\mathbf{1{,}645}$ |
+| $\mathbf{95\,\%}$ | $0{,}05$ | $0{,}975$ | $\mathbf{1{,}96}$ |
+| $98\,\%$ | $0{,}02$ | $0{,}99$ | $2{,}326$ |
+| $\mathbf{99\,\%}$ | $0{,}01$ | $0{,}995$ | $\mathbf{2{,}575}$ |
+
+::: {.callout-tip}
+## Per memoritzar
+
+$90\,\%\to 1{,}645$; $95\,\%\to 1{,}96$; $99\,\%\to 2{,}575$. A la PAU també es fa servir $2{,}58$ per al $99\,\%$. Més probabilitat exigeix un interval **més ample**.
+:::
+
+## Com es calcula
+
+1. Escriu el model: $X\sim N(\mu,\sigma)$.
+2. Identifica la probabilitat central $1-\alpha$.
+3. Calcula el que queda a fora i reparteix-ho entre les dues cues, $\alpha/2$.
+4. Busca $1-\alpha/2$ a la taula i obtén $z_{\alpha/2}$.
+5. Aplica $\left(\mu-z_{\alpha/2}\,\sigma,\ \mu+z_{\alpha/2}\,\sigma\right)$.
+6. Interpreta l'interval en el context, amb unitats.
+
+### Applet · Intervals característics {.unnumbered}
+
+Tria la mitjana, la desviació típica i la probabilitat central.
+
+::: {#panel-intervalos .applet-panel data-applet-est5="intervalos"}
+:::
+
+## La regla 68 – 95 – 99,7
+
+| Interval | Probabilitat (taula) | Fora de l'interval |
+|:---:|:---:|:---:|
+| $\mu\pm\sigma$ | $0{,}6826$ | $31{,}74\,\%$ |
+| $\mu\pm2\sigma$ | $0{,}9544$ | $4{,}56\,\%$ |
+| $\mu\pm3\sigma$ | $0{,}9974$ | $0{,}26\,\%$ |
+
+Amb calculadora surten $68{,}27\,\%$, $95{,}45\,\%$ i $99{,}73\,\%$. Serveix per a **qualsevol** normal:
+
+- Un valor amb $|z|>2$ és poc habitual (menys del $5\,\%$).
+- Un valor amb $|z|>3$ és molt rar i mereix revisió.
+
+::: {.callout-warning}
+## «Rar» no vol dir «impossible» ni «erroni»
+
+Un valor extrem pot ser real: una persona excepcional, un canvi en un procés o un error de mesura. L'estadística obliga a investigar, no autoritza a esborrar dades incòmodes.
+:::
+
+### Exemple resolt: classificar anys de pluja {.unnumbered}
+
+**Enunciat.** La pluja anual d'una zona segueix una $N(450,80)$ en mm. Com es poden classificar els anys?
+
+| Pluja de l'any | Interval | Classificació |
+|:---:|:---:|---|
+| Entre $\mu-\sigma$ i $\mu+\sigma$ | $370$ a $530$ mm | Any normal |
+| Entre $\mu+\sigma$ i $\mu+2\sigma$ | $530$ a $610$ mm | Plujós |
+| Més de $\mu+2\sigma$ | Més de $610$ mm | Molt plujós |
+| Entre $\mu-2\sigma$ i $\mu-\sigma$ | $290$ a $370$ mm | Sec |
+| Menys de $\mu-2\sigma$ | Menys de $290$ mm | Molt sec |
+
+## Exemples resolts
+
+### Exemple resolt: les peres {.unnumbered}
+
+**Enunciat.** El pes de les peres d'una finca segueix una $N(190,35)$ en grams. (a) Quin percentatge pesa entre 150 i 180 g? (b) Troba l'interval característic del $95\,\%$.
+
+**Pas 1.** $P(150<X<180)=P(-1{,}14<Z<-0{,}29)=0{,}3859-0{,}1271\approx 0{,}2588$, un $25{,}88\,\%$.
+
+**Pas 2.** Per al $95\,\%$, $z_{\alpha/2}=1{,}96$.
+
+**Pas 3.** $190\pm 1{,}96\cdot 35=(121{,}4;\ 258{,}6)$ g.
+
+**Comentari final.** Segons el model, el $95\,\%$ de les peres pesa entre $121{,}4$ i $258{,}6$ g; un $2{,}5\,\%$ pesa menys i un $2{,}5\,\%$ pesa més.
+
+| Probabilitat central | Càlcul | Interval (g) |
+|:---:|:---:|:---:|
+| $90\,\%$ | $190\pm1{,}645\cdot35$ | $(132{,}4;\ 247{,}6)$ |
+| $95\,\%$ | $190\pm1{,}96\cdot35$ | $(121{,}4;\ 258{,}6)$ |
+| $99\,\%$ | $190\pm2{,}575\cdot35$ | $(99{,}9;\ 280{,}1)$ |
+
+::: {.callout-note}
+## Pensament crític
+
+Quin dels tres és «millor»? Cap en abstracte. El del $99\,\%$ cobreix més peres, però és menys precís perquè és més ample. L'elecció depèn de les conseqüències de deixar valors a fora: no és el mateix seleccionar fruita que fixar el marge de seguretat d'una peça industrial.
+:::
+
+### Exemple resolt: problema invers amb sous {.unnumbered}
+
+**Enunciat.** Els sous d'una empresa són normals i el $99\,\%$ central és a $(1150,\ 1750)$ €. Troba $\mu$ i $\sigma$.
+
+**Pas 1.** La mitjana és el centre: $\mu=\dfrac{1150+1750}{2}=1450$ €.
+
+**Pas 2.** El marge és $E=1750-1450=300$.
+
+**Pas 3.** Per al $99\,\%$, $2{,}575\,\sigma=300$, així que $\sigma\approx 116{,}5$ €.
+
+**Pas 4.** Comprovació: $1450\pm 2{,}575\cdot 116{,}5\approx 1450\pm 300$.
+
+### Exemple resolt: mitjana desconeguda {.unnumbered}
+
+**Enunciat.** $X\sim N(\mu,5)$ té com a interval del $95\,\%$ el $(10{,}2;\ 29{,}8)$. Troba $\mu$.
+
+**Pas 1.** $\mu=\dfrac{10{,}2+29{,}8}{2}=20$.
+
+**Pas 2.** Comprovació: el marge és $9{,}8$ i $1{,}96\cdot 5=9{,}8$.
+
+### Exemple resolt: una ampolla sospitosa? {.unnumbered}
+
+**Enunciat.** El contingut d'unes ampolles segueix una $N(500,4)$ en ml. És normal trobar-ne una de 490 ml?
+
+**Pas 1.** Interval del $95\,\%$: $500\pm 1{,}96\cdot 4=(492{,}16;\ 507{,}84)$ ml.
+
+**Pas 2.** $490$ queda a fora: segons el model, és un resultat inusual.
+
+**Comentari final.** Pot ser un atzar poc freqüent, una màquina mal calibrada, un error de mesura o un model inadequat. La conclusió no és «la màquina està espatllada», sinó «convé revisar el procés».
+
+## Pregunta tipus PAU
+
+### PAU: el pes de les vaques {.unnumbered}
+
+PAU Catalunya 2025, juny (adaptat).
+
+**Enunciat.** El pes de les vaques d'una granja segueix una $N(580,25)$ en kg. Calcula la probabilitat que una vaca pesi entre 531 i 629 kg.
+
+**Pas 1.** Tipifiquem:
+
+$$
+P(531\le X\le 629)=P\!\left(\frac{531-580}{25}\le Z\le\frac{629-580}{25}\right)=P(-1{,}96\le Z\le 1{,}96)
+$$
+
+**Pas 2.** $P(-1{,}96\le Z\le 1{,}96)=0{,}95$.
+
+**Comentari final.** És l'interval característic del $95\,\%$: $580\pm1{,}96\cdot25$. L'enunciat sol donar $P(-1{,}96\le Z\le1{,}96)=0{,}95$ i $P(-2{,}58\le Z\le2{,}58)=0{,}99$: cal **reconèixer-los** en tipificar.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Troba l'interval característic del $90\,\%$ de $X\sim N(6{,}2;\,0{,}8)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$6{,}2\pm 1{,}645\cdot 0{,}8=6{,}2\pm 1{,}316$, és a dir, $(4{,}884;\ 7{,}516)$.
+:::
+
+**2.** Troba l'interval característic del $98\,\%$ de $Z\sim N(0,1)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\alpha/2=0{,}01$, es busca $0{,}99$ i $z=2{,}326$: $(-2{,}326;\ 2{,}326)$.
+:::
+
+**3.** Si $X\sim N(75,5)$, quin percentatge de valors queda fora de $(65,85)$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+És $\mu\pm2\sigma$. A dins hi ha el $95{,}44\,\%$, així que a fora queda el $4{,}56\,\%$ (amb calculadora, $4{,}55\,\%$).
+:::
+
+**4.** Les alçades segueixen una $N(170,8)$ en cm. És atípic un estudiant de 197 cm segons el criteri de les tres desviacions típiques?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$z=\dfrac{197-170}{8}=3{,}375>3$. Sí: és molt poc freqüent, encara que no impossible.
+:::
+
+**5.** Dos processos A i B tenen mitjana 100; A té $\sigma=2$ i B, $\sigma=10$. Calcula els seus intervals del $95\,\%$ i decideix quin és més estable.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+A: $(96{,}08;\ 103{,}92)$. B: $(80{,}4;\ 119{,}6)$. A és més estable: per a la mateixa probabilitat, el seu interval és molt més estret.
+:::
+
+**6.** Quin error hi ha en aquesta frase: «He calculat un interval característic del 95 % per a l'alçada i, per tant, tinc un interval de confiança del 95 % per a la mitjana de la població»?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Confon dues coses. L'interval **característic** conté el $95\,\%$ dels **valors individuals**. L'interval de **confiança** estima una **mitjana** desconeguda a partir d'una mostra i té una altra fórmula.
+:::
+
+## Repàs ràpid
+
+- Interval característic: $\mu\pm z_{\alpha/2}\,\sigma$.
+- $1{,}645$ (90 %), $1{,}96$ (95 %), $2{,}575$ (99 %).
+- Més probabilitat o més $\sigma$: interval més ample.
+- Aquests valors crítics són la base dels intervals de confiança del tema d'inferència.

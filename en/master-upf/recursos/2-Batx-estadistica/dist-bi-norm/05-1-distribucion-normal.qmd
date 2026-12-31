@@ -1,0 +1,252 @@
+---
+title: "Topic 5.5 The normal distribution and its table"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 05-1-distribucion-normal
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: The Gaussian bell curve, its properties, the role of the mean and the standard deviation, the standard normal N(0,1), reading the table and the cases for calculating probabilities, with examples, exercises with solutions and applets.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Many phenomena that are measured cluster around a central value: there are few very short or very tall people and many close to the average. The picture of that pattern is the **Gaussian bell curve**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. What a **normal distribution** $N(\mu,\sigma)$ is and which properties it has.
+2. What changes in the bell curve when $\mu$ and $\sigma$ vary.
+3. How to read the **table of the standard normal** $N(0,1)$.
+4. How to calculate **any area** using symmetry and the complementary event.
+:::
+
+## Why it is so important
+
+Heights, weights, measurement errors or the marks of an exam taken by many students usually have the shape of a bell. The reason is the **central limit theorem**: when a variable is the sum of many small independent effects (inheritance, diet, climate…), its distribution is close to a normal one.
+
+::: {.callout-note}
+## A bit of history
+
+- **De Moivre** (1733) approximates the binomial by means of a curve.
+- **Laplace** and **Gauss** (late 18th and early 19th centuries) use it for measurement errors. That is why it is called the Gaussian bell curve.
+- **Galton** (1873) builds a board of pins that shows how the sum of many random events produces a bell.
+:::
+
+::: {.callout-warning}
+## Not everything is normal
+
+Household income, for example, is very skewed: there are a few very high incomes. A model is not an automatic label: you have to look at the data, the histogram and the context.
+:::
+
+## The normal distribution $N(\mu,\sigma)$
+
+A continuous variable $X$ follows a **normal distribution** with mean $\mu$ and standard deviation $\sigma$, $X\sim N(\mu,\sigma)$, if its density function is:
+
+$$
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}
+$$
+
+We will not use this formula to calculate areas (we would need to integrate), but it shows that there are **infinitely many normals**: one for each pair $\mu$ and $\sigma>0$.
+
+| Type of characteristic | Examples |
+|---|---|
+| Morphological | Height, weight, arm span, IQ |
+| Physiological | Effect of a dose, response to a treatment |
+| Sociological | Consumption of a product, score in a test |
+| Physical | Lifetime of light bulbs, measurement errors, strength of materials |
+
+: Phenomena that, under certain conditions, can be modelled with a normal distribution
+
+## Properties of the curve
+
+1. It is defined on the whole real line and is always positive.
+2. It is **symmetrical** about the line $x=\mu$: mean, median and mode coincide.
+3. It increases up to $x=\mu$, where it has its **maximum**, and then decreases.
+4. It has **points of inflection** at $x=\mu-\sigma$ and $x=\mu+\sigma$.
+5. The $OX$ axis is an asymptote: the curve approaches it without touching it.
+6. The total area is $1$: there is $0.5$ on each side of $\mu$.
+
+### What $\mu$ and $\sigma$ control {.unnumbered}
+
+| Parameter | What it controls | If it increases… |
+|:---:|---|---|
+| $\mu$ | The horizontal position | The bell moves to the right |
+| $\sigma$ | The spread or width | The bell becomes wider and flatter |
+
+For example, $X\sim N(100,15)$ and $Y\sim N(100,5)$ have the same mean, but $Y$ is much more concentrated. The interval $[85,\,115]$ covers **one** standard deviation on each side in $X$ and **three** in $Y$. The same distance means different things depending on $\sigma$.
+
+### Areas worth remembering {.unnumbered}
+
+| Interval | Approximate probability | Split on each side of $\mu$ |
+|:---:|:---:|---|
+| $\mu\pm\sigma$ | $68.26\%$ | $34.13\%$ |
+| $\mu\pm2\sigma$ | $95.44\%$ | $34.13\% + 13.59\%$ |
+| $\mu\pm3\sigma$ | $99.74\%$ | $34.13\% + 13.59\% + 2.15\%$ |
+
+::: {.callout-note}
+## Small rounding differences
+
+These are the values obtained with the four-decimal table. A calculator gives $68.27\%$, $95.45\%$ and $99.73\%$, and adding the rounded pieces of the classic diagram gives $99.72\%$.
+:::
+
+### Applet · The Gaussian bell curve {.unnumbered}
+
+Change $\mu$ and $\sigma$ and compare the curve with the reference one.
+
+::: {#panel-campana .applet-panel data-applet-est5="campana"}
+:::
+
+## The standard normal $N(0,1)$
+
+There cannot be a table for each of the infinitely many normals. Only **one** is tabulated, the simplest: the one with mean $0$ and standard deviation $1$. It is written $Z\sim N(0,1)$.
+
+The table gives the **area to the left** of each value $a\ge 0$:
+
+$$
+\Phi(a)=P(Z\le a)
+$$
+
+::: {.callout-tip}
+## How to read it
+
+- The **row** contains the units and tenths.
+- The **column** contains the hundredths.
+- The cell where they cross is $P(Z\le z)$.
+
+For $z=1.45$: row $1.4$ and column $0.05$, so $P(Z\le 1.45)=0.9265$.
+:::
+
+| $z$ | $0.04$ | $0.05$ | $0.06$ |
+|:---:|:---:|:---:|:---:|
+| $1.3$ | $0.9099$ | $0.9115$ | $0.9131$ |
+| $1.4$ | $0.9251$ | $\mathbf{0.9265}$ | $0.9279$ |
+| $1.5$ | $0.9382$ | $0.9394$ | $0.9406$ |
+
+In the PAU exam, the table values you need are usually given in the question. The full table is in [section 5.8](08-pau-resumen-actividades.qmd).
+
+### Applet · The interactive table {.unnumbered}
+
+Type a value of $z$ to see its row, its column and the area. You can also search the other way round: from a probability to $z$.
+
+::: {#panel-tabla-normal .applet-panel data-applet-est5="tablaNormal"}
+:::
+
+If you want another interactive table, you can use the one from [ProbLab Tools](https://problabtools.com/tabla-normal.html).
+
+## The calculation cases
+
+The table only gives $P(Z\le a)$ with $a\ge0$. Everything else can be reduced to that with two ideas: the total area is $1$ and the curve is **symmetrical**.
+
+| Case | Formula | Example |
+|---|---|---|
+| 1. Left of a positive value | $P(Z\le a)=\Phi(a)$ | $P(Z\le1.45)=0.9265$ |
+| 2. Right of a positive value | $P(Z\ge a)=1-\Phi(a)$ | $P(Z\ge1.45)=0.0735$ |
+| 3. Left of a negative value | $P(Z\le -a)=1-\Phi(a)$ | $P(Z\le-1.45)=0.0735$ |
+| 4. Between two values | $P(a\le Z\le b)=\Phi(b)-\Phi(a)$ | $P(1.25<Z\le2.57)=0.1005$ |
+
+As $Z$ is continuous, $<$, $\le$, $>$ and $\ge$ give the same result.
+
+::: {.callout-warning}
+## Always draw the bell curve
+
+Shade the area you are asked for before calculating. That way you will know whether the result must be greater or less than $0.5$.
+:::
+
+### Worked example: a right tail {.unnumbered}
+
+**Question.** Calculate $P(Z\ge 1.95)$.
+
+**Step 1.** The table measures from the left, so we subtract from the whole area, which equals $1$.
+
+**Step 2.** $P(Z\ge 1.95)=1-P(Z\le 1.95)=1-0.9744=0.0256$.
+
+**Final comment.** It is a tail: a small number was to be expected.
+
+### Worked example: both ends negative {.unnumbered}
+
+**Question.** Calculate $P(-2.57<Z\le -1.25)$.
+
+**Step 1.** By symmetry, the area between $-2.57$ and $-1.25$ is equal to the area between $1.25$ and $2.57$.
+
+**Step 2.** $P(1.25<Z\le 2.57)=0.9949-0.8944=0.1005$.
+
+### Worked example: ends with different signs {.unnumbered}
+
+**Question.** Calculate $P(-0.53<Z\le 2.46)$.
+
+**Step 1.** Everything to the left of $2.46$: $P(Z\le 2.46)=0.9931$.
+
+**Step 2.** The piece to the left of $-0.53$ must be removed. By symmetry it is the same size as the tail to the right of $0.53$:
+
+$$
+P(Z\le -0.53)=1-P(Z\le 0.53)=1-0.7019=0.2981
+$$
+
+**Step 3.** Subtract: $P(-0.53<Z\le 2.46)=0.9931-0.2981=0.6950$.
+
+::: {.callout-tip}
+## Shortcut for centred intervals
+
+If the ends are opposite numbers, $P(-a\le Z\le a)=2\,\Phi(a)-1$.
+:::
+
+### More direct readings {.unnumbered}
+
+- $P(Z\le 0.87)=0.8078$
+- $P(Z>2.15)=1-0.9842=0.0158$
+- $P(Z<-1.67)=1-0.9525=0.0475$
+- $P(0.25<Z<2.05)=0.9798-0.5987=0.3811$
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** Calculate $P(Z\le 1)$, $P(Z\ge 1.95)$, $P(Z\le -0.25)$ and $P(Z>-1.2)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+- $P(Z\le1)=0.8413$ (direct reading).
+- $P(Z\ge1.95)=1-0.9744=0.0256$.
+- $P(Z\le-0.25)=1-0.5987=0.4013$.
+- $P(Z>-1.2)=P(Z<1.2)=0.8849$ (symmetry).
+:::
+
+**2.** Calculate $P(0.5<Z<1.5)$, $P(1\le Z\le 1.85)$, $P(-1.2\le Z\le 1.8)$ and $P(Z=1.82)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+- $0.9332-0.6915=0.2417$.
+- $0.9678-0.8413=0.1265$.
+- $0.9641-(1-0.8849)=0.8490$.
+- $0$: an isolated value of a continuous variable has no area.
+:::
+
+**3.** Calculate $P(Z\le 0.84)$, $P(Z>1.64)$, $P(Z\le -0.67)$ and $P(-1<Z<2)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+- $0.7995$.
+- $1-0.9495=0.0505$.
+- $1-0.7486=0.2514$.
+- $0.9772-0.1587=0.8185$.
+:::
+
+## Quick Review
+
+- $N(\mu,\sigma)$: bell curve symmetrical about $\mu$; $\sigma$ sets the width.
+- $Z\sim N(0,1)$; the table gives $\Phi(z)=P(Z\le z)$.
+- Right tail: $1-\Phi(a)$. Negative value: use symmetry.
+- Between two values: subtract cumulative areas.
+- For other normals you need to **standardise**: that is the next page.

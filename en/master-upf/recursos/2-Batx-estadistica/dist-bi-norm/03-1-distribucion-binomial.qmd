@@ -1,0 +1,266 @@
+---
+title: "Topic 5.3 The binomial distribution"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 03-1-distribucion-binomial
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: The Bernoulli experiment, the four conditions of the binomial distribution, how to recognise it, where its formula comes from step by step, mean and standard deviation, with examples, activities with solutions and applets.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+The binomial answers the question **"how many times will it happen?"**:
+
+- An exam is passed with probability $0.6$. In 10 exams, what is the probability of passing at least 8?
+- A factory produces 2% defective parts. In 100 parts, how many are expected to be defective?
+- A player scores a penalty with probability $0.8$. In 5 penalties, what is the probability of scoring exactly 4?
+
+The key word is **number**: the binomial does not measure heights or weights, it **counts** how many times an event happens.
+
+::: {.callout-important}
+## What you will learn here
+
+1. What a **Bernoulli** experiment is.
+2. The **four conditions** for a variable to be binomial.
+3. Where the **formula** comes from and what each factor means.
+4. The values of the **mean** and the **standard deviation**.
+:::
+
+## The basic building block: Bernoulli
+
+::: {.callout-note}
+## Bernoulli distribution
+
+A **Bernoulli** experiment has only two results: **success** (with probability $p$) and **failure** (with probability $q = 1-p$). The variable equals 1 for success and 0 for failure.
+
+| $x_i$ | 0 (failure) | 1 (success) |
+|:---:|:---:|:---:|
+| $p_i$ | $q$ | $p$ |
+
+$$
+\mu = p \qquad \sigma^2 = p\,q \qquad \sigma = \sqrt{p\,q}
+$$
+:::
+
+"Success" does not mean "something good": it is simply the event we are counting. In quality control, success is usually "defective part". What you must do is say what it is and keep it the same throughout the problem.
+
+## The four conditions
+
+::: {.callout-note}
+## Definition
+
+A variable $X$ follows a **binomial** distribution, $X \sim B(n,p)$, if it counts the number of successes in $n$ trials such that:
+
+1. Each trial has **only two results**: success ($A$) or failure ($\overline{A}$).
+2. The probability of success $p$ is **the same in every** trial.
+3. The trials are **independent** of one another.
+4. The number of trials $n$ is **fixed** beforehand.
+:::
+
+- $n$ is the number of trials.
+- $p$ is the probability of success, and $q = 1-p$.
+- The possible values are $0, 1, 2, \ldots, n$.
+
+::: {.callout-warning}
+## 0 counts too
+
+$X = 0$ (no successes) is a possible value. Forgetting it is a very common mistake when using the complementary event.
+:::
+
+### Worked example: is it binomial and with which parameters? {.unnumbered}
+
+**Question.** In a city the percentage of smokers is 35%. A random sample of 10 people is chosen. Check whether the number of smokers in the sample follows a binomial distribution and give its parameters.
+
+**Step 1.** For each person there are two results: $A$ = "smokes" and $\overline{A}$ = "does not smoke".
+
+**Step 2.** One person's answer does not depend on the others: there is independence.
+
+**Step 3.** The probability of success is constant: $p = P(A) = 0.35$.
+
+**Step 4.** The number of trials is fixed: $n = 10$.
+
+**Final comment.** $X$ can be $0, 1, \ldots, 10$ and $X \sim B(10,\,0.35)$.
+
+## Is it binomial?
+
+| Situation | Binomial? | Reason |
+|---|:---:|---|
+| Toss a coin 10 times and count the heads | Yes: $B(10,\,0.5)$ | It meets the four conditions |
+| Roll a die 15 times and count the fours | Yes: $B(15,\,1/6)$ | The rolls are independent |
+| Draw 5 cards **with** replacement and count hearts | Yes: $B(5,\,0.25)$ | $p$ is constant |
+| Draw 5 cards **without** replacement and count hearts | No | $p$ changes with each draw |
+| Roll a die until a 6 comes up | No | $n$ is not fixed |
+| Choose 20 parts from a very large batch with 3% defective | Yes (approx.): $B(20,\,0.03)$ | Large batch: $p$ almost constant |
+| Measure how long 10 light bulbs last | No | A continuous quantity is measured, successes are not counted |
+
+::: {.callout-tip}
+## What "with replacement" means
+
+It is not a separate condition to memorise: what matters is that it guarantees **independence** and **constant probability**. If there is no replacement but the population is huge and the sample very small, you can use the binomial, stating clearly that it is an **approximation**.
+:::
+
+### Applet · Is it binomial? {.unnumbered}
+
+Check the four conditions before answering.
+
+::: {#panel-binomial-check .applet-panel data-applet-est5="binomialCheck"}
+:::
+
+## Where the formula comes from
+
+We will build it through a problem.
+
+### Worked example: three sixes in five rolls {.unnumbered}
+
+**Question.** A die is rolled 5 times. What is the probability of getting exactly 3 sixes?
+
+**Step 1.** Define the variable: $X$ = "number of sixes in 5 rolls". Success is "a 6 comes up", with $p = \tfrac16$, and failure is "a 6 does not come up", with $q = \tfrac56$.
+
+**Step 2.** Look at one particular order, for example success, success, success, failure, failure. As the rolls are independent, we multiply:
+
+$$
+\left(\tfrac16\right)^3 \left(\tfrac56\right)^2
+$$
+
+**Step 3.** The three sixes can appear in other positions. In how many ways can 3 positions be chosen out of 5, when order does not matter? These are combinations:
+
+$$
+\binom{5}{3} = \frac{5!}{3!\,(5-3)!} = \frac{5\cdot 4\cdot 3\cdot 2\cdot 1}{(3\cdot 2\cdot 1)\,(2\cdot 1)} = 10
+$$
+
+**Step 4.** Multiply the number of orders by the probability of one of them:
+
+$$
+P(X=3) = \binom{5}{3}\left(\tfrac16\right)^3\left(\tfrac56\right)^2 = 10\cdot\frac{1}{216}\cdot\frac{25}{36} \approx 0.03215
+$$
+
+**Final comment.** The formula contains $n = 5$ (trials), $k = 3$ (successes wanted), $p = \tfrac16$, $q = \tfrac56$ and $n - k = 2$ (failures).
+
+## The general formula
+
+::: {.callout-note}
+## Probability function of the binomial
+
+If $X \sim B(n,p)$, the probability of obtaining exactly $k$ successes is:
+
+$$
+P(X=k) = \binom{n}{k}\,p^k\,q^{\,n-k} \qquad k = 0, 1, \ldots, n
+$$
+
+with $\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$ and, by definition, $0! = 1$.
+:::
+
+| Factor | Meaning |
+|---|---|
+| $p^k$ | Probability of the $k$ successes |
+| $q^{n-k}$ | Probability of the $n-k$ failures |
+| $\dbinom{n}{k}$ | Number of orders in which they can appear |
+
+**Quick cases** worth recognising:
+
+$$
+P(X=0) = q^n \qquad P(X=n) = p^n \qquad P(X\ge 1) = 1 - q^n \qquad P(X=1) = n\,p\,q^{\,n-1}
+$$
+
+::: {.callout-tip}
+## In the exam
+
+Always write the formula **with the values substituted**, even if you then use a calculator or a table.
+:::
+
+### Applet · All the paths of the binomial {.unnumbered}
+
+Look at all the possible orders and count those with the number of successes you want.
+
+::: {#panel-arbol-binomial .applet-panel data-applet-est5="arbolBinomial"}
+:::
+
+## Mean and standard deviation
+
+A $B(n,p)$ is the sum of $n$ independent Bernoulli experiments, each with mean $p$ and variance $pq$. Adding them:
+
+::: {.callout-note}
+## Parameters of the binomial
+
+$$
+\mu = n\,p \qquad \sigma^2 = n\,p\,q \qquad \sigma = \sqrt{n\,p\,q}
+$$
+:::
+
+**Check with $n = 2$.**
+
+| $x_i$ | 0 | 1 | 2 |
+|:---:|:---:|:---:|:---:|
+| $p_i$ | $q^2$ | $2pq$ | $p^2$ |
+
+$\mu = 2pq + 2p^2 = 2p(q+p) = 2p$ and $\sigma^2 = 2pq + 4p^2 - 4p^2 = 2pq$. This agrees with the formulas.
+
+### Worked example: expected values {.unnumbered}
+
+**Question.** (a) 90% of the light bulbs from a factory are good: how many good ones are expected in 500? (b) A drug cures 80% of cases: how many cures are expected in 1000 patients?
+
+**Step 1.** In (a), $X \sim B(500,\,0.9)$: $\mu = 500\cdot 0.9 = 450$ and $\sigma = \sqrt{500\cdot 0.9\cdot 0.1} = \sqrt{45} \approx 6.7$.
+
+**Step 2.** In (b), $X \sim B(1000,\,0.8)$: $\mu = 800$ cures.
+
+**Final comment.** $\mu$ is the **expected** number, not the one that will certainly come up; $\sigma$ tells you how much it usually varies.
+
+## Critical thinking: binomial or not {.unnumbered}
+
+- I roll the die 6 times and count the sixes: $n$ is fixed and the number of successes varies. It is **binomial**.
+- I roll the die until a 6 comes up and count the rolls: the number of successes is fixed (one) and what varies is $n$. It is **not** binomial (it is called geometric and is not in the exam).
+
+Reading the question carefully is part of the calculation.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** 12% of the emails you receive are spam. If you choose one at random, which distribution does $X$ = "it is spam" follow? And if you check 20?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+With one email, $X \sim B(1,\,0.12)$: $\mu = 0.12$ and $\sigma = \sqrt{0.12\cdot 0.88} \approx 0.325$. With 20 emails, $X \sim B(20,\,0.12)$ and $\mu = 2.4$ spam emails are expected.
+:::
+
+**2.** A coin is tossed 10 times. Calculate the probability of getting exactly 3 heads.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X \sim B(10,\,0.5)$ and $P(X=3) = \dbinom{10}{3}\,0.5^{10} = \dfrac{120}{1024} \approx 0.1172$.
+:::
+
+**3.** An urn contains 3 white balls and 2 black ones. Two are drawn **without** replacement. Is the number of white balls binomial? Find its distribution.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It is not binomial: without replacement the draws are not independent. Counting cases, $P(X=0) = 0.1$, $P(X=1) = 0.6$ and $P(X=2) = 0.3$. So $\mu = 1.2$ and $\sigma = 0.6$. With replacement it would be $B(2,\,0.6)$, with the same mean and more variance ($0.48$ instead of $0.36$).
+:::
+
+**4.** A shooter hits the target with 90% of shots. How many hits are expected in 15 shots?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X \sim B(15,\,0.9)$, so $\mu = 15\cdot 0.9 = 13.5$ hits.
+:::
+
+## Quick Review
+
+- **Bernoulli**: one trial, two results; $\mu = p$, $\sigma^2 = pq$.
+- **Binomial**: two results, constant $p$, independence and fixed $n$.
+- $P(X=k) = \binom{n}{k} p^k q^{n-k}$, with $k$ from **0** to $n$.
+- $\binom{n}{k}$ counts the possible orders of the successes.
+- $\mu = np$ and $\sigma = \sqrt{npq}$.

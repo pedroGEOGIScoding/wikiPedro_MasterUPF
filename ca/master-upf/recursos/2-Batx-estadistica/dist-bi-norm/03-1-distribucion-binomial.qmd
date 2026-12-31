@@ -1,0 +1,266 @@
+---
+title: "Tema 5.3 La distribució binomial"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 03-1-distribucion-binomial
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: L'experiment de Bernoulli, les quatre condicions de la distribució binomial, com reconèixer-la, d'on surt la seva fórmula pas a pas, mitjana i desviació típica, amb exemples, activitats amb solució i applets.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La binomial respon a la pregunta **«quantes vegades passarà?»**:
+
+- Un examen s'aprova amb probabilitat $0{,}6$. En 10 exàmens, quina probabilitat hi ha d'aprovar-ne almenys 8?
+- Una fàbrica produeix un 2 % de peces defectuoses. En 100 peces, quantes se n'esperen de defectuoses?
+- Un jugador marca un penal amb probabilitat $0{,}8$. En 5 penals, quina probabilitat hi ha de marcar-ne exactament 4?
+
+La paraula que mana és **nombre**: la binomial no mesura alçades ni pesos, sinó que **compta** quantes vegades passa un succés.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és un experiment de **Bernoulli**.
+2. Les **quatre condicions** perquè una variable sigui binomial.
+3. D'on surt la **fórmula** i què significa cada factor.
+4. Quant valen la **mitjana** i la **desviació típica**.
+:::
+
+## La peça bàsica: Bernoulli
+
+::: {.callout-note}
+## Distribució de Bernoulli
+
+Un experiment de **Bernoulli** només té dos resultats: **èxit** (amb probabilitat $p$) i **fracàs** (amb probabilitat $q = 1-p$). La variable val 1 si hi ha èxit i 0 si hi ha fracàs.
+
+| $x_i$ | 0 (fracàs) | 1 (èxit) |
+|:---:|:---:|:---:|
+| $p_i$ | $q$ | $p$ |
+
+$$
+\mu = p \qquad \sigma^2 = p\,q \qquad \sigma = \sqrt{p\,q}
+$$
+:::
+
+«Èxit» no significa «una cosa bona»: és simplement el succés que estem comptant. En control de qualitat, l'èxit sol ser «peça defectuosa». El que és obligatori és dir quin és i mantenir-lo durant tot el problema.
+
+## Les quatre condicions
+
+::: {.callout-note}
+## Definició
+
+Una variable $X$ segueix una distribució **binomial**, $X \sim B(n,p)$, si compta el nombre d'èxits en $n$ proves que compleixen:
+
+1. Cada prova té **només dos resultats**: èxit ($A$) o fracàs ($\overline{A}$).
+2. La probabilitat d'èxit $p$ és **la mateixa en totes** les proves.
+3. Les proves són **independents** entre si.
+4. El nombre de proves $n$ està **fixat** d'entrada.
+:::
+
+- $n$ és el nombre de proves.
+- $p$ és la probabilitat d'èxit, i $q = 1-p$.
+- Els valors possibles són $0, 1, 2, \ldots, n$.
+
+::: {.callout-warning}
+## El 0 també compta
+
+$X = 0$ (cap èxit) és un valor possible. Oblidar-lo és un error molt freqüent en fer servir el succés contrari.
+:::
+
+### Exemple resolt: és binomial i amb quins paràmetres? {.unnumbered}
+
+**Enunciat.** En una ciutat el percentatge de fumadors és del 35 %. Es tria a l'atzar una mostra de 10 persones. Comprova si el nombre de fumadors de la mostra segueix una distribució binomial i dona'n els paràmetres.
+
+**Pas 1.** En cada persona hi ha dos resultats: $A$ = «fuma» i $\overline{A}$ = «no fuma».
+
+**Pas 2.** La resposta d'una persona no depèn de les altres: hi ha independència.
+
+**Pas 3.** La probabilitat d'èxit és constant: $p = P(A) = 0{,}35$.
+
+**Pas 4.** El nombre de proves està fixat: $n = 10$.
+
+**Comentari final.** $X$ pot valer $0, 1, \ldots, 10$ i $X \sim B(10;\,0{,}35)$.
+
+## És binomial?
+
+| Situació | Binomial? | Motiu |
+|---|:---:|---|
+| Llançar una moneda 10 vegades i comptar les cares | Sí: $B(10;\,0{,}5)$ | Compleix les quatre condicions |
+| Llançar 15 vegades un dau i comptar els quatres | Sí: $B(15;\,1/6)$ | Les tirades són independents |
+| Extreure 5 cartes **amb** reemplaçament i comptar ors | Sí: $B(5;\,0{,}25)$ | $p$ és constant |
+| Extreure 5 cartes **sense** reemplaçament i comptar ors | No | $p$ canvia a cada extracció |
+| Llançar un dau fins que surti un 6 | No | $n$ no està fixat |
+| Triar 20 peces d'un lot molt gran amb un 3 % de defectuoses | Sí (aprox.): $B(20;\,0{,}03)$ | Lot gran: $p$ gairebé constant |
+| Mesurar quant duren 10 bombetes | No | Es mesura una magnitud contínua, no es compten èxits |
+
+::: {.callout-tip}
+## Què significa «amb reemplaçament»
+
+No és una condició que calgui memoritzar a part: l'important és que garanteix **independència** i **probabilitat constant**. Si no hi ha reemplaçament però la població és enorme i la mostra molt petita, es pot fer servir la binomial dient expressament que és una **aproximació**.
+:::
+
+### Applet · És binomial? {.unnumbered}
+
+Comprova les quatre condicions abans de respondre.
+
+::: {#panel-binomial-check .applet-panel data-applet-est5="binomialCheck"}
+:::
+
+## D'on surt la fórmula
+
+La construirem amb un problema.
+
+### Exemple resolt: tres sisos en cinc tirades {.unnumbered}
+
+**Enunciat.** Es llança un dau 5 vegades. Quina és la probabilitat que surtin exactament 3 sisos?
+
+**Pas 1.** Definim la variable: $X$ = «nombre de sisos en 5 tirades». L'èxit és «surt un 6», amb $p = \tfrac16$, i el fracàs és «no surt un 6», amb $q = \tfrac56$.
+
+**Pas 2.** Mirem un ordre concret, per exemple èxit, èxit, èxit, fracàs, fracàs. Com que les tirades són independents, es multiplica:
+
+$$
+\left(\tfrac16\right)^3 \left(\tfrac56\right)^2
+$$
+
+**Pas 3.** Els tres sisos poden aparèixer en altres posicions. De quantes maneres es poden triar 3 posicions de 5, sense que importi l'ordre? Són combinacions:
+
+$$
+\binom{5}{3} = \frac{5!}{3!\,(5-3)!} = \frac{5\cdot 4\cdot 3\cdot 2\cdot 1}{(3\cdot 2\cdot 1)\,(2\cdot 1)} = 10
+$$
+
+**Pas 4.** Es multiplica el nombre d'ordres per la probabilitat d'un:
+
+$$
+P(X=3) = \binom{5}{3}\left(\tfrac16\right)^3\left(\tfrac56\right)^2 = 10\cdot\frac{1}{216}\cdot\frac{25}{36} \approx 0{,}03215
+$$
+
+**Comentari final.** A la fórmula apareixen $n = 5$ (proves), $k = 3$ (èxits buscats), $p = \tfrac16$, $q = \tfrac56$ i $n - k = 2$ (fracassos).
+
+## La fórmula general
+
+::: {.callout-note}
+## Funció de probabilitat de la binomial
+
+Si $X \sim B(n,p)$, la probabilitat d'obtenir exactament $k$ èxits és:
+
+$$
+P(X=k) = \binom{n}{k}\,p^k\,q^{\,n-k} \qquad k = 0, 1, \ldots, n
+$$
+
+amb $\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$ i, per definició, $0! = 1$.
+:::
+
+| Factor | Significat |
+|---|---|
+| $p^k$ | Probabilitat dels $k$ èxits |
+| $q^{n-k}$ | Probabilitat dels $n-k$ fracassos |
+| $\dbinom{n}{k}$ | Nombre d'ordres en què poden aparèixer |
+
+**Casos ràpids** que convé reconèixer:
+
+$$
+P(X=0) = q^n \qquad P(X=n) = p^n \qquad P(X\ge 1) = 1 - q^n \qquad P(X=1) = n\,p\,q^{\,n-1}
+$$
+
+::: {.callout-tip}
+## A l'examen
+
+Escriu sempre la fórmula **amb els valors substituïts**, encara que després facis servir la calculadora o una taula.
+:::
+
+### Applet · Tots els camins de la binomial {.unnumbered}
+
+Mira tots els ordres possibles i compta els que tenen els èxits que busques.
+
+::: {#panel-arbol-binomial .applet-panel data-applet-est5="arbolBinomial"}
+:::
+
+## Mitjana i desviació típica
+
+Una $B(n,p)$ és la suma de $n$ experiments de Bernoulli independents, cadascun amb mitjana $p$ i variància $pq$. Sumant:
+
+::: {.callout-note}
+## Paràmetres de la binomial
+
+$$
+\mu = n\,p \qquad \sigma^2 = n\,p\,q \qquad \sigma = \sqrt{n\,p\,q}
+$$
+:::
+
+**Comprovació amb $n = 2$.**
+
+| $x_i$ | 0 | 1 | 2 |
+|:---:|:---:|:---:|:---:|
+| $p_i$ | $q^2$ | $2pq$ | $p^2$ |
+
+$\mu = 2pq + 2p^2 = 2p(q+p) = 2p$ i $\sigma^2 = 2pq + 4p^2 - 4p^2 = 2pq$. Coincideix amb les fórmules.
+
+### Exemple resolt: valors esperats {.unnumbered}
+
+**Enunciat.** (a) El 90 % de les bombetes d'una fàbrica són bones: quantes se n'esperen de bones en 500? (b) Un fàrmac cura el 80 % dels casos: quantes curacions s'esperen en 1000 malalts?
+
+**Pas 1.** A (a), $X \sim B(500;\,0{,}9)$: $\mu = 500\cdot 0{,}9 = 450$ i $\sigma = \sqrt{500\cdot 0{,}9\cdot 0{,}1} = \sqrt{45} \approx 6{,}7$.
+
+**Pas 2.** A (b), $X \sim B(1000;\,0{,}8)$: $\mu = 800$ curacions.
+
+**Comentari final.** $\mu$ és el nombre **esperat**, no el que sortirà amb seguretat; $\sigma$ indica quant sol variar.
+
+## Pensament crític: binomial o no {.unnumbered}
+
+- Llanço el dau 6 vegades i compto els sisos: $n$ està fixat i els èxits varien. És **binomial**.
+- Llanço el dau fins que surt un 6 i compto les tirades: el nombre d'èxits està fixat (un) i el que varia és $n$. **No** és binomial (s'anomena geomètrica i no entra a l'examen).
+
+Llegir bé l'enunciat forma part del càlcul.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** El 12 % dels correus que reps són brossa. Si en tries un a l'atzar, quina distribució segueix $X$ = «és correu brossa»? I si en revises 20?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Amb un correu, $X \sim B(1;\,0{,}12)$: $\mu = 0{,}12$ i $\sigma = \sqrt{0{,}12\cdot 0{,}88} \approx 0{,}325$. Amb 20 correus, $X \sim B(20;\,0{,}12)$ i s'esperen $\mu = 2{,}4$ correus brossa.
+:::
+
+**2.** Es llança una moneda 10 vegades. Calcula la probabilitat d'obtenir exactament 3 cares.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$X \sim B(10;\,0{,}5)$ i $P(X=3) = \dbinom{10}{3}\,0{,}5^{10} = \dfrac{120}{1024} \approx 0{,}1172$.
+:::
+
+**3.** En una urna hi ha 3 boles blanques i 2 de negres. Se n'extreuen 2 **sense** reposició. És binomial el nombre de blanques? Troba'n la distribució.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No és binomial: sense reposició les extraccions no són independents. Comptant casos, $P(X=0) = 0{,}1$, $P(X=1) = 0{,}6$ i $P(X=2) = 0{,}3$. Així, $\mu = 1{,}2$ i $\sigma = 0{,}6$. Amb reposició seria $B(2;\,0{,}6)$, amb la mateixa mitjana i més variància ($0{,}48$ en lloc de $0{,}36$).
+:::
+
+**4.** Un tirador encerta el 90 % dels seus llançaments. Quants encerts s'esperen en 15 llançaments?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$X \sim B(15;\,0{,}9)$, per tant $\mu = 15\cdot 0{,}9 = 13{,}5$ encerts.
+:::
+
+## Repàs ràpid
+
+- **Bernoulli**: un intent, dos resultats; $\mu = p$, $\sigma^2 = pq$.
+- **Binomial**: dos resultats, $p$ constant, independència i $n$ fixat.
+- $P(X=k) = \binom{n}{k} p^k q^{n-k}$, amb $k$ des de **0** fins a $n$.
+- $\binom{n}{k}$ compta els ordres possibles dels èxits.
+- $\mu = np$ i $\sigma = \sqrt{npq}$.

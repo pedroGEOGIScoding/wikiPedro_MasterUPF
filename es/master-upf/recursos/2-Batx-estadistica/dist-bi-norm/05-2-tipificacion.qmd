@@ -1,0 +1,397 @@
+---
+title: "Tema 5.5 Tipificación y problemas con la normal"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 05-2-tipificacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Tipificar una variable normal, problemas directos, número de individuos, comparación con puntuaciones tipificadas, problemas inversos, percentiles y cálculo de la media o la desviación típica, con ejemplos paso a paso, ejercicios con solución y applets.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ya sabes leer la tabla de $N(0,1)$. Falta un paso para resolver **cualquier** normal: llevarla a la estándar. Eso es **tipificar**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A **tipificar** una variable y a interpretar el valor $z$.
+2. A resolver problemas **directos**: de un valor a una probabilidad.
+3. A resolver problemas **inversos**: de una probabilidad a un valor.
+4. A hallar $\mu$ o $\sigma$ cuando no se conocen.
+:::
+
+## Tipificar
+
+Todas las normales son esencialmente iguales: solo cambian el origen y la escala. Si $X\sim N(\mu,\sigma)$:
+
+$$
+Z=\frac{X-\mu}{\sigma}\sim N(0,1)
+\qquad\Longrightarrow\qquad
+P(X\le a)=P\!\left(Z\le\frac{a-\mu}{\sigma}\right)
+$$
+
+La fórmula hace dos cosas:
+
+1. **Restar $\mu$** centra la distribución en $0$.
+2. **Dividir entre $\sigma$** cambia la escala: el resultado ya no está en centímetros o euros, sino en **desviaciones típicas**.
+
+| Valor de $z$ | Interpretación |
+|:---:|---|
+| $z=0$ | Exactamente en la media |
+| $z=1$ | Una desviación típica por encima |
+| $z=-2$ | Dos desviaciones típicas por debajo |
+| $z=1{,}5$ | Una desviación típica y media por encima |
+
+Para volver al valor original se **destipifica**: $x=\mu+z\,\sigma$.
+
+### Ejemplo resuelto: tu primera tipificación {.unnumbered}
+
+**Enunciado.** $X\sim N(6,4)$. Calcula $P(X\le 9)$.
+
+**Paso 1.** Tipificamos el extremo: $z=\dfrac{9-6}{4}=0{,}75$.
+
+**Paso 2.** $P(X\le 9)=P(Z\le 0{,}75)$.
+
+**Paso 3.** En la tabla, fila $0{,}7$ y columna $0{,}05$: $0{,}7734$.
+
+**Comentario final.** Como $9$ está por encima de la media, el área tenía que ser mayor que $0{,}5$.
+
+### Applet · Tipificar paso a paso {.unnumbered}
+
+Escribe la media, la desviación típica y los extremos. Observa las dos campanas: el área no cambia.
+
+::: {#panel-tipificar .applet-panel data-applet-est5="tipificar"}
+:::
+
+## Protocolo para problemas de la normal
+
+1. **Define** la variable y sus parámetros: $X\sim N(\mu,\sigma)$.
+2. **Escribe** la probabilidad pedida: $P(X<a)$, $P(X>a)$ o $P(a<X<b)$.
+3. **Tipifica** cada extremo, redondeando $z$ a dos decimales.
+4. **Dibuja** la campana y sombrea la zona.
+5. **Reduce** al caso de la tabla (simetría y contrario) y lee.
+6. **Interpreta**: probabilidad, porcentaje o número de individuos ($n\cdot P$).
+
+::: {.callout-warning}
+## Errores frecuentes
+
+- Dividir entre la varianza en vez de entre $\sigma$.
+- Olvidar el «$1-$» del suceso contrario.
+- Dar una probabilidad negativa o mayor que $1$.
+- Confundir una probabilidad con un valor de $z$ al leer la tabla.
+:::
+
+## Problemas directos
+
+### Ejemplo resuelto 1: varias preguntas sobre la misma variable {.unnumbered}
+
+**Enunciado.** $X\sim N(6,4)$. Calcula $P(X\le3)$, $P(X\ge12)$, $P(X<7)$, $P(X>3)$ y $P(5\le X\le 8)$.
+
+| Probabilidad | Tipificación y tabla | Resultado |
+|:---:|:---:|:---:|
+| $P(X\le 3)$ | $P(Z\le -0{,}75)=1-0{,}7734$ | $0{,}2266$ |
+| $P(X\ge 12)$ | $P(Z\ge 1{,}5)=1-0{,}9332$ | $0{,}0668$ |
+| $P(X<7)$ | $P(Z<0{,}25)$ | $0{,}5987$ |
+| $P(X>3)$ | $P(Z>-0{,}75)=P(Z<0{,}75)$ | $0{,}7734$ |
+| $P(5\le X\le 8)$ | $P(-0{,}25\le Z\le 0{,}5)=0{,}6915-(1-0{,}5987)$ | $0{,}2902$ |
+
+### Ejemplo resuelto 2: entre dos valores {.unnumbered}
+
+**Enunciado.** $X\sim N(8{,}5;\,2{,}5)$. Calcula $P(8<X<9{,}3)$.
+
+**Paso 1.** $z_1=\dfrac{8-8{,}5}{2{,}5}=-0{,}2$ y $z_2=\dfrac{9{,}3-8{,}5}{2{,}5}=0{,}32$.
+
+**Paso 2.** $P(-0{,}2\le Z\le 0{,}32)=\Phi(0{,}32)-\left[1-\Phi(0{,}2)\right]$.
+
+**Paso 3.** $0{,}6255-(1-0{,}5793)=0{,}2048$.
+
+### Ejemplo resuelto 3: notas y gripe {.unnumbered}
+
+**Enunciado.** (a) Las notas de un examen siguen una $N(4;\,0{,}5)$. ¿Qué probabilidad hay de sacar 5 o más? ¿Y menos de 3,25? (b) La duración de una gripe, en días, sigue una $N(7;\,3)$. ¿Qué probabilidad hay de que dure menos de 6 días? ¿Y más de 10?
+
+**Paso 1.** $P(X\ge5)=P(Z\ge2)=1-0{,}9772=0{,}0228$.
+
+**Paso 2.** $P(X<3{,}25)=P(Z<-1{,}5)=1-0{,}9332=0{,}0668$.
+
+**Paso 3.** $P(X<6)=P(Z<-0{,}33)=1-0{,}6293=0{,}3707$.
+
+**Paso 4.** $P(X>10)=P(Z>1)=1-0{,}8413=0{,}1587$.
+
+### Más ejemplos directos {.unnumbered}
+
+| Situación | Se pide | Tipificación | Resultado |
+|---|:---:|:---:|:---:|
+| Notas $N(6{,}2;\,0{,}8)$ | $P(5\le X\le 7)$ | $P(-1{,}5\le Z\le 1)$ | $0{,}7745$ |
+| Consumo eléctrico $N(5{,}7;\,1{,}1)$, en kW | $P(5\le X\le 6)$ | $P(-0{,}64\le Z\le 0{,}27)$ | $0{,}3453$ |
+| Recuperación de una gripe $N(5;\,2{,}5)$, en días | $P(X>8{,}75)$ | $P(Z>1{,}5)$ | $0{,}0668$ |
+| $X\sim N(2,2)$ | $P(X<4)$ | $P(Z<1)$ | $0{,}8413$ |
+| $X\sim N(2,2)$ | $P(X>0)$ | $P(Z>-1)$ | $0{,}8413$ |
+| $X\sim N(2,2)$ | $P(1<X<3)$ | $P(-0{,}5<Z<0{,}5)$ | $0{,}3830$ |
+
+En las notas, eso significa que aproximadamente el $77{,}45\,\%$ del grupo saca entre 5 y 7.
+
+## De la probabilidad al número de individuos
+
+Si hay $n$ individuos y la probabilidad de una característica es $P$, se esperan aproximadamente $n\cdot P$ individuos que la cumplan.
+
+### Ejemplo resuelto 4: pesos de 2000 personas {.unnumbered}
+
+**Enunciado.** El peso de 2000 personas sigue una $N(70,6)$ en kg. ¿Cuántas pesan entre 64 y 76 kg?
+
+**Paso 1.** $P(64<X<76)=P(-1<Z<1)=2\,\Phi(1)-1=0{,}6826$.
+
+**Paso 2.** $2000\cdot 0{,}6826\approx 1365$ personas.
+
+### Ejemplo resuelto 5: un test y las estaturas {.unnumbered}
+
+**Enunciado.** (a) 300 alumnos hacen un test de agresividad con puntuaciones $N(30,12)$. (b) En un instituto, las estaturas de 650 estudiantes siguen una $N(1{,}65;\,0{,}1)$ en metros.
+
+**Paso 1.** En el test, $P(20<X<35)=P(-0{,}83<Z<0{,}42)=0{,}4595$.
+
+**Paso 2.** $P(X>42)=P(Z>1)=0{,}1587$, es decir, unos 48 alumnos.
+
+**Paso 3.** Más de $1{,}75$ m: $0{,}1587\cdot 650\approx 103$ estudiantes.
+
+**Paso 4.** Menos de $1{,}5$ m: $0{,}0668\cdot 650\approx 43$ estudiantes.
+
+### Ejemplo resuelto 6: huevos de dos granjas {.unnumbered}
+
+**Enunciado.** En un mes, la granja A produce 500 000 huevos y la granja B, 600 000. El peso sigue una normal con $\sigma=6$ g en las dos, con $\mu_A=67$ g y $\mu_B=64$ g. ¿Cuál produce más huevos XL (más de 73 g)?
+
+**Paso 1.** Granja A: $P(X_A>73)=P(Z>1)=1-0{,}8413=0{,}1587$, así que $500\,000\cdot 0{,}1587=79\,350$ huevos.
+
+**Paso 2.** Granja B: $P(X_B>73)=P(Z>1{,}5)=1-0{,}9332=0{,}0668$, así que $600\,000\cdot 0{,}0668=40\,080$ huevos.
+
+**Comentario final.** Aunque B produce más huevos, A obtiene casi el doble de huevos XL.
+
+### Ejemplo resuelto 7: dos variedades de sandía {.unnumbered}
+
+**Enunciado.** La variedad A pesa según una $N(6;\,0{,}5)$ en kg y produce 400 sandías; la variedad B, según una $N(5;\,2)$, y produce 500. Un restaurante compra las que superan los 6,5 kg. ¿De qué variedad compra más?
+
+**Paso 1.** A: $P(X_A>6{,}5)=P(Z>1)=0{,}1587$, y $400\cdot 0{,}1587\approx 63$.
+
+**Paso 2.** B: $P(X_B>6{,}5)=P(Z>0{,}75)=1-0{,}7734=0{,}2266$, y $500\cdot 0{,}2266\approx 113$.
+
+**Comentario final.** De B compra unas 50 más. Aunque su media es menor, su desviación típica es cuatro veces mayor, y eso, unido a una producción más grande, deja muchas más unidades por encima de 6,5 kg.
+
+## Comparar con puntuaciones tipificadas
+
+Para comparar valores de grupos distintos, se compara su $z$: cuántas desviaciones típicas está cada uno por encima de su media.
+
+### Ejemplo resuelto 8: ¿qué oferta es mejor? {.unnumbered}
+
+**Enunciado.** El salario de los mecánicos de motos sigue una $N(1280,200)$ y te ofrecen 1320 €. El de los mecánicos de coches sigue una $N(1060,180)$ y te ofrecen 1100 €.
+
+**Paso 1.** $z_{\text{motos}}=\dfrac{1320-1280}{200}=0{,}20$.
+
+**Paso 2.** $z_{\text{coches}}=\dfrac{1100-1060}{180}\approx 0{,}22$.
+
+**Comentario final.** Las dos superan la media en 40 €, pero la de coches es **relativamente** mejor.
+
+### Ejemplo resuelto 9: ¿quién ha destacado más? {.unnumbered}
+
+**Enunciado.** Ana saca un 8 en un examen $N(6;\,1{,}5)$ y Bruno un 8,5 en otro $N(7;\,1)$.
+
+**Paso 1.** $z_{\text{Ana}}=\dfrac{8-6}{1{,}5}\approx 1{,}33$ y $z_{\text{Bruno}}=\dfrac{8{,}5-7}{1}=1{,}5$.
+
+**Comentario final.** Bruno destaca más respecto de su grupo.
+
+### Applet · Comparar dos puntuaciones {.unnumbered}
+
+::: {#panel-compara .applet-panel data-applet-est5="comparaZ"}
+:::
+
+::: {.callout-note}
+## Pensamiento crítico
+
+Esta operación está detrás de percentiles de pruebas, notas estandarizadas, indicadores médicos o baremos deportivos. Antes de concluir que alguien «ha rendido mejor», pregunta: ¿en qué escala y respecto de qué distribución se compara?
+:::
+
+## Problemas inversos
+
+Ahora se conoce la probabilidad y se busca el valor.
+
+1. Escribe el porcentaje como **área a la izquierda**.
+2. Busca esa probabilidad (o la más próxima) **dentro** de la tabla.
+3. Lee en los márgenes el valor de $z$.
+4. **Destipifica**: $x=\mu+z\,\sigma$.
+
+### Leer la tabla al revés {.unnumbered}
+
+| Ecuación | Razonamiento | $k$ |
+|:---:|---|:---:|
+| $P(Z\le k)=0{,}9788$ | Mayor que $0{,}5$: lectura directa | $2{,}03$ |
+| $P(Z\ge k)=0{,}1038$ | $P(Z\le k)=0{,}8962$ | $1{,}26$ |
+| $P(Z\ge k)=0{,}9686$ | $k<0$: por simetría, $P(Z\le -k)=0{,}9686$ | $-1{,}86$ |
+| $P(Z\le k)=0{,}0207$ | $k<0$: $P(Z\le -k)=0{,}9793$ | $-2{,}04$ |
+| $P(Z\le k)=0{,}975$ | Lectura directa | $1{,}96$ |
+
+::: {.callout-tip}
+## Si el valor no está en la tabla
+
+$P(Z\le k)=0{,}8193$ queda entre $0{,}8186$ ($z=0{,}91$) y $0{,}8212$ ($z=0{,}92$). Se toma el valor más próximo, $0{,}91$. Si el área cae justo en medio de dos casillas, se toma el punto medio, como en $0{,}95\to 1{,}645$.
+:::
+
+### Ejemplo resuelto 10: el 5 % más bajo {.unnumbered}
+
+**Enunciado.** $X\sim N(8{,}5;\,2{,}5)$. Halla $a$ tal que $P(X\le a)=0{,}05$.
+
+**Paso 1.** El área $0{,}05$ es menor que $0{,}5$, así que $a$ está **por debajo** de la media y su $z$ es negativo.
+
+**Paso 2.** Por simetría y contrario, el opuesto deja a su izquierda $1-0{,}05=0{,}95$.
+
+**Paso 3.** En la tabla, $1{,}64\to 0{,}9495$ y $1{,}65\to 0{,}9505$. Como $0{,}95$ está en medio, $z=1{,}645$; por tanto, el nuestro es $-1{,}645$.
+
+**Paso 4.** $a=8{,}5+(-1{,}645)\cdot 2{,}5=4{,}3875$.
+
+### Ejemplo resuelto 11: percentiles {.unnumbered}
+
+**Enunciado.** (a) El peso de los alumnos sigue una $N(70,8)$. Halla el percentil 90. (b) El cociente intelectual sigue una $N(100,15)$. ¿Qué puntuación separa al 10 % superior?
+
+**Paso 1.** Percentil 90 significa dejar el $90\,\%$ por debajo: $P(X\le x)=0{,}90$. El valor más próximo de la tabla es $0{,}8997$, que corresponde a $z=1{,}28$.
+
+**Paso 2.** $x=70+1{,}28\cdot 8=80{,}24$ kg.
+
+**Paso 3.** Dejar un $10\,\%$ por encima es dejar un $90\,\%$ por debajo: $x=100+1{,}28\cdot 15=119{,}2$.
+
+::: {.callout-warning}
+## Error típico
+
+Buscar directamente $0{,}10$ en la tabla. La tabla acumula **por la izquierda**: si el $10\,\%$ está a la derecha, el $90\,\%$ está a la izquierda.
+:::
+
+### Ejemplo resuelto 12: la nota de corte {.unnumbered}
+
+**Enunciado.** En un test con puntuaciones $N(60,5)$ suspende el $67\,\%$. ¿Cuál es la nota mínima para aprobar?
+
+**Paso 1.** $P(Z\le z)=0{,}67$ da $z=0{,}44$.
+
+**Paso 2.** $x=60+0{,}44\cdot 5=62{,}2$.
+
+### Ejemplo resuelto 13: clasificar huevos {.unnumbered}
+
+**Enunciado.** El peso de los huevos de una granja sigue una $N(65,6)$ en gramos. El 10 % más ligero son pequeños (P) y el 10 % más pesado, gordos (G). ¿Qué pesos separan las categorías?
+
+**Paso 1.** En el centro queda un $80\,\%$: $P(-k<Z<k)=0{,}8$, es decir, $2\,P(Z<k)-1=0{,}8$.
+
+**Paso 2.** $P(Z<k)=0{,}9$, así que $k=1{,}28$.
+
+**Paso 3.** $65-1{,}28\cdot 6=57{,}32$ g y $65+1{,}28\cdot 6=72{,}68$ g.
+
+**Comentario final.** En la práctica: pequeños, menos de 57 g; medianos, entre 57 y 73 g; gordos, más de 73 g.
+
+### Ejemplo resuelto 14: tres grupos {.unnumbered}
+
+**Enunciado.** Las puntuaciones de un test siguen una $N(66,19)$ y se forman tres grupos ordenados con el 20 %, el 65 % y el 15 % de las personas. ¿Qué puntuaciones los separan?
+
+**Paso 1.** Primer corte, $P(X\le a)=0{,}20$. Como es menor que $0{,}5$, $z$ es negativo: buscamos $0{,}80$ y el más próximo es $0{,}84$. Luego $z_1=-0{,}84$.
+
+**Paso 2.** $a=66-0{,}84\cdot 19=50{,}04$.
+
+**Paso 3.** Segundo corte: deja por debajo el $20\,\%+65\,\%=85\,\%$. El valor más próximo a $0{,}85$ es $0{,}8508$, con $z_2=1{,}04$.
+
+**Paso 4.** $b=66+1{,}04\cdot 19=85{,}76$.
+
+### Applet · De la probabilidad al valor {.unnumbered}
+
+Elige el tipo de cola y el porcentaje, y observa dónde queda el punto de corte.
+
+::: {#panel-inverso .applet-panel data-applet-est5="inverso"}
+:::
+
+### Comprobaciones de sentido común {.unnumbered}
+
+| Si ocurre esto… | Debería pasar esto… |
+|---|---|
+| $x=\mu$ | $z=0$ y probabilidad acumulada $0{,}5$ |
+| $x>\mu$ | $z>0$ |
+| $x<\mu$ | $z<0$ |
+| Área a la derecha de un $z$ grande y positivo | Resultado pequeño |
+| Intervalo muy amplio centrado en la media | Resultado próximo a $1$ |
+| Percentil 90 | Un valor mayor que $\mu$ |
+| El 10 % inferior | Un valor menor que $\mu$ |
+
+## Hallar la media o la desviación típica
+
+### Ejemplo resuelto 15: una incógnita {.unnumbered}
+
+**Enunciado.** El peso de los recién nacidos es normal con $\mu=2{,}8$ kg y el $20\,\%$ pesa más de 3 kg. Halla $\sigma$.
+
+**Paso 1.** $P(X>3)=0{,}2$, así que $P\!\left(Z\le\dfrac{3-2{,}8}{\sigma}\right)=0{,}8$.
+
+**Paso 2.** En la tabla, $z=0{,}84$: $\dfrac{0{,}2}{\sigma}=0{,}84$.
+
+**Paso 3.** $\sigma\approx 0{,}238$ kg.
+
+### Ejemplo resuelto 16: dos incógnitas {.unnumbered}
+
+**Enunciado.** $X$ es normal, $P(X\le 75)=0{,}58$ y $P(X\ge 80)=0{,}04$. Halla $\mu$ y $\sigma$.
+
+**Paso 1.** $\dfrac{75-\mu}{\sigma}=0{,}2$.
+
+**Paso 2.** $P(X\le 80)=1-0{,}04=0{,}96$, así que $\dfrac{80-\mu}{\sigma}=1{,}75$.
+
+**Paso 3.** Las ecuaciones son $75-\mu=0{,}2\,\sigma$ y $80-\mu=1{,}75\,\sigma$. Restando: $5=1{,}55\,\sigma$.
+
+**Paso 4.** $\sigma\approx 3{,}23$ y $\mu\approx 74{,}35$.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** La duración de unas bombillas sigue una $N(1200,200)$ en horas. ¿Qué probabilidad hay de que una dure más de 1500 horas?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=1{,}5$ y $P(X>1500)=1-0{,}9332=0{,}0668$.
+:::
+
+**2.** Si $X\sim N(50,10)$, calcula $P(40<X<65)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$P(-1<Z<1{,}5)=0{,}9332-0{,}1587=0{,}7745$.
+:::
+
+**3.** Una prueba tiene puntuaciones $N(500,100)$. ¿Qué puntuación deja por debajo al 85 % de los participantes?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+El valor más próximo a $0{,}85$ es $0{,}8508$, con $z=1{,}04$: $x=500+1{,}04\cdot 100=604$.
+:::
+
+**4.** Las temperaturas máximas de una zona siguen una $N(28,3)$. ¿Qué porcentaje de días se superan los 31 °C?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=1$ y $P(X>31)=1-0{,}8413=0{,}1587$: el $15{,}87\,\%$.
+:::
+
+**5.** Detecta el error: «En una $N(70,8)$, el percentil 90 es $70-1{,}28\cdot 8=59{,}76$».
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+El percentil 90 está **por encima** de la media: $70+1{,}28\cdot 8=80{,}24$.
+:::
+
+## Repaso rápido
+
+- Tipificar: $z=\dfrac{x-\mu}{\sigma}$. Destipificar: $x=\mu+z\,\sigma$.
+- Directo: valor → $z$ → tabla → probabilidad.
+- Inverso: probabilidad → tabla → $z$ → valor.
+- Para comparar grupos distintos, compara sus $z$.
+- Número de individuos: $n\cdot P$.

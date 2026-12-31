@@ -1,0 +1,397 @@
+---
+title: "Tema 5.5 Tipificació i problemes amb la normal"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 05-2-tipificacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Tipificar una variable normal, problemes directes, nombre d'individus, comparació amb puntuacions tipificades, problemes inversos, percentils i càlcul de la mitjana o la desviació típica, amb exemples pas a pas, exercicis amb solució i applets.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja saps llegir la taula de la $N(0,1)$. Falta un pas per resoldre **qualsevol** normal: portar-la a l'estàndard. Això és **tipificar**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A **tipificar** una variable i a interpretar el valor $z$.
+2. A resoldre problemes **directes**: d'un valor a una probabilitat.
+3. A resoldre problemes **inversos**: d'una probabilitat a un valor.
+4. A trobar $\mu$ o $\sigma$ quan no es coneixen.
+:::
+
+## Tipificar
+
+Totes les normals són essencialment iguals: només canvien l'origen i l'escala. Si $X\sim N(\mu,\sigma)$:
+
+$$
+Z=\frac{X-\mu}{\sigma}\sim N(0,1)
+\qquad\Longrightarrow\qquad
+P(X\le a)=P\!\left(Z\le\frac{a-\mu}{\sigma}\right)
+$$
+
+La fórmula fa dues coses:
+
+1. **Restar $\mu$** centra la distribució en $0$.
+2. **Dividir entre $\sigma$** canvia l'escala: el resultat ja no és en centímetres o euros, sinó en **desviacions típiques**.
+
+| Valor de $z$ | Interpretació |
+|:---:|---|
+| $z=0$ | Exactament a la mitjana |
+| $z=1$ | Una desviació típica per sobre |
+| $z=-2$ | Dues desviacions típiques per sota |
+| $z=1{,}5$ | Una desviació típica i mitja per sobre |
+
+Per tornar al valor original es **destipifica**: $x=\mu+z\,\sigma$.
+
+### Exemple resolt: la teva primera tipificació {.unnumbered}
+
+**Enunciat.** $X\sim N(6,4)$. Calcula $P(X\le 9)$.
+
+**Pas 1.** Tipifiquem l'extrem: $z=\dfrac{9-6}{4}=0{,}75$.
+
+**Pas 2.** $P(X\le 9)=P(Z\le 0{,}75)$.
+
+**Pas 3.** A la taula, fila $0{,}7$ i columna $0{,}05$: $0{,}7734$.
+
+**Comentari final.** Com que $9$ està per sobre de la mitjana, l'àrea havia de ser més gran que $0{,}5$.
+
+### Applet · Tipificar pas a pas {.unnumbered}
+
+Escriu la mitjana, la desviació típica i els extrems. Observa les dues campanes: l'àrea no canvia.
+
+::: {#panel-tipificar .applet-panel data-applet-est5="tipificar"}
+:::
+
+## Protocol per a problemes de la normal
+
+1. **Defineix** la variable i els seus paràmetres: $X\sim N(\mu,\sigma)$.
+2. **Escriu** la probabilitat demanada: $P(X<a)$, $P(X>a)$ o $P(a<X<b)$.
+3. **Tipifica** cada extrem, arrodonint $z$ a dos decimals.
+4. **Dibuixa** la campana i ombreja la zona.
+5. **Redueix** al cas de la taula (simetria i contrari) i llegeix.
+6. **Interpreta**: probabilitat, percentatge o nombre d'individus ($n\cdot P$).
+
+::: {.callout-warning}
+## Errors freqüents
+
+- Dividir entre la variància en lloc de fer-ho entre $\sigma$.
+- Oblidar el «$1-$» del succés contrari.
+- Donar una probabilitat negativa o més gran que $1$.
+- Confondre una probabilitat amb un valor de $z$ en llegir la taula.
+:::
+
+## Problemes directes
+
+### Exemple resolt 1: diverses preguntes sobre la mateixa variable {.unnumbered}
+
+**Enunciat.** $X\sim N(6,4)$. Calcula $P(X\le3)$, $P(X\ge12)$, $P(X<7)$, $P(X>3)$ i $P(5\le X\le 8)$.
+
+| Probabilitat | Tipificació i taula | Resultat |
+|:---:|:---:|:---:|
+| $P(X\le 3)$ | $P(Z\le -0{,}75)=1-0{,}7734$ | $0{,}2266$ |
+| $P(X\ge 12)$ | $P(Z\ge 1{,}5)=1-0{,}9332$ | $0{,}0668$ |
+| $P(X<7)$ | $P(Z<0{,}25)$ | $0{,}5987$ |
+| $P(X>3)$ | $P(Z>-0{,}75)=P(Z<0{,}75)$ | $0{,}7734$ |
+| $P(5\le X\le 8)$ | $P(-0{,}25\le Z\le 0{,}5)=0{,}6915-(1-0{,}5987)$ | $0{,}2902$ |
+
+### Exemple resolt 2: entre dos valors {.unnumbered}
+
+**Enunciat.** $X\sim N(8{,}5;\,2{,}5)$. Calcula $P(8<X<9{,}3)$.
+
+**Pas 1.** $z_1=\dfrac{8-8{,}5}{2{,}5}=-0{,}2$ i $z_2=\dfrac{9{,}3-8{,}5}{2{,}5}=0{,}32$.
+
+**Pas 2.** $P(-0{,}2\le Z\le 0{,}32)=\Phi(0{,}32)-\left[1-\Phi(0{,}2)\right]$.
+
+**Pas 3.** $0{,}6255-(1-0{,}5793)=0{,}2048$.
+
+### Exemple resolt 3: notes i grip {.unnumbered}
+
+**Enunciat.** (a) Les notes d'un examen segueixen una $N(4;\,0{,}5)$. Quina probabilitat hi ha de treure un 5 o més? I menys de 3,25? (b) La durada d'una grip, en dies, segueix una $N(7;\,3)$. Quina probabilitat hi ha que duri menys de 6 dies? I més de 10?
+
+**Pas 1.** $P(X\ge5)=P(Z\ge2)=1-0{,}9772=0{,}0228$.
+
+**Pas 2.** $P(X<3{,}25)=P(Z<-1{,}5)=1-0{,}9332=0{,}0668$.
+
+**Pas 3.** $P(X<6)=P(Z<-0{,}33)=1-0{,}6293=0{,}3707$.
+
+**Pas 4.** $P(X>10)=P(Z>1)=1-0{,}8413=0{,}1587$.
+
+### Més exemples directes {.unnumbered}
+
+| Situació | Es demana | Tipificació | Resultat |
+|---|:---:|:---:|:---:|
+| Notes $N(6{,}2;\,0{,}8)$ | $P(5\le X\le 7)$ | $P(-1{,}5\le Z\le 1)$ | $0{,}7745$ |
+| Consum elèctric $N(5{,}7;\,1{,}1)$, en kW | $P(5\le X\le 6)$ | $P(-0{,}64\le Z\le 0{,}27)$ | $0{,}3453$ |
+| Recuperació d'una grip $N(5;\,2{,}5)$, en dies | $P(X>8{,}75)$ | $P(Z>1{,}5)$ | $0{,}0668$ |
+| $X\sim N(2,2)$ | $P(X<4)$ | $P(Z<1)$ | $0{,}8413$ |
+| $X\sim N(2,2)$ | $P(X>0)$ | $P(Z>-1)$ | $0{,}8413$ |
+| $X\sim N(2,2)$ | $P(1<X<3)$ | $P(-0{,}5<Z<0{,}5)$ | $0{,}3830$ |
+
+En les notes, això vol dir que aproximadament el $77{,}45\,\%$ del grup treu entre un 5 i un 7.
+
+## De la probabilitat al nombre d'individus
+
+Si hi ha $n$ individus i la probabilitat d'una característica és $P$, se n'esperen aproximadament $n\cdot P$ que la compleixin.
+
+### Exemple resolt 4: pesos de 2000 persones {.unnumbered}
+
+**Enunciat.** El pes de 2000 persones segueix una $N(70,6)$ en kg. Quantes pesen entre 64 i 76 kg?
+
+**Pas 1.** $P(64<X<76)=P(-1<Z<1)=2\,\Phi(1)-1=0{,}6826$.
+
+**Pas 2.** $2000\cdot 0{,}6826\approx 1365$ persones.
+
+### Exemple resolt 5: un test i les alçades {.unnumbered}
+
+**Enunciat.** (a) 300 alumnes fan un test d'agressivitat amb puntuacions $N(30,12)$. (b) En un institut, les alçades de 650 estudiants segueixen una $N(1{,}65;\,0{,}1)$ en metres.
+
+**Pas 1.** En el test, $P(20<X<35)=P(-0{,}83<Z<0{,}42)=0{,}4595$.
+
+**Pas 2.** $P(X>42)=P(Z>1)=0{,}1587$, és a dir, uns 48 alumnes.
+
+**Pas 3.** Més d'$1{,}75$ m: $0{,}1587\cdot 650\approx 103$ estudiants.
+
+**Pas 4.** Menys d'$1{,}5$ m: $0{,}0668\cdot 650\approx 43$ estudiants.
+
+### Exemple resolt 6: ous de dues granges {.unnumbered}
+
+**Enunciat.** En un mes, la granja A produeix 500 000 ous i la granja B, 600 000. El pes segueix una normal amb $\sigma=6$ g en totes dues, amb $\mu_A=67$ g i $\mu_B=64$ g. Quina produeix més ous XL (més de 73 g)?
+
+**Pas 1.** Granja A: $P(X_A>73)=P(Z>1)=1-0{,}8413=0{,}1587$, així que $500\,000\cdot 0{,}1587=79\,350$ ous.
+
+**Pas 2.** Granja B: $P(X_B>73)=P(Z>1{,}5)=1-0{,}9332=0{,}0668$, així que $600\,000\cdot 0{,}0668=40\,080$ ous.
+
+**Comentari final.** Encara que B produeix més ous, A obté gairebé el doble d'ous XL.
+
+### Exemple resolt 7: dues varietats de síndria {.unnumbered}
+
+**Enunciat.** La varietat A pesa segons una $N(6;\,0{,}5)$ en kg i produeix 400 síndries; la varietat B, segons una $N(5;\,2)$, i en produeix 500. Un restaurant compra les que superen els 6,5 kg. De quina varietat en compra més?
+
+**Pas 1.** A: $P(X_A>6{,}5)=P(Z>1)=0{,}1587$, i $400\cdot 0{,}1587\approx 63$.
+
+**Pas 2.** B: $P(X_B>6{,}5)=P(Z>0{,}75)=1-0{,}7734=0{,}2266$, i $500\cdot 0{,}2266\approx 113$.
+
+**Comentari final.** De B en compra unes 50 més. Encara que la seva mitjana és menor, la seva desviació típica és quatre vegades més gran, i això, juntament amb una producció més gran, deixa moltes més unitats per sobre de 6,5 kg.
+
+## Comparar amb puntuacions tipificades
+
+Per comparar valors de grups diferents, es compara la seva $z$: quantes desviacions típiques està cadascun per sobre de la seva mitjana.
+
+### Exemple resolt 8: quina oferta és millor? {.unnumbered}
+
+**Enunciat.** El sou dels mecànics de motos segueix una $N(1280,200)$ i t'ofereixen 1320 €. El dels mecànics de cotxes segueix una $N(1060,180)$ i t'ofereixen 1100 €.
+
+**Pas 1.** $z_{\text{motos}}=\dfrac{1320-1280}{200}=0{,}20$.
+
+**Pas 2.** $z_{\text{cotxes}}=\dfrac{1100-1060}{180}\approx 0{,}22$.
+
+**Comentari final.** Totes dues superen la mitjana en 40 €, però la de cotxes és **relativament** millor.
+
+### Exemple resolt 9: qui ha destacat més? {.unnumbered}
+
+**Enunciat.** L'Anna treu un 8 en un examen $N(6;\,1{,}5)$ i en Bru un 8,5 en un altre $N(7;\,1)$.
+
+**Pas 1.** $z_{\text{Anna}}=\dfrac{8-6}{1{,}5}\approx 1{,}33$ i $z_{\text{Bru}}=\dfrac{8{,}5-7}{1}=1{,}5$.
+
+**Comentari final.** En Bru destaca més respecte del seu grup.
+
+### Applet · Comparar dues puntuacions {.unnumbered}
+
+::: {#panel-compara .applet-panel data-applet-est5="comparaZ"}
+:::
+
+::: {.callout-note}
+## Pensament crític
+
+Aquesta operació és darrere de percentils de proves, notes estandarditzades, indicadors mèdics o barems esportius. Abans de concloure que algú «ha rendit millor», pregunta't: en quina escala i respecte de quina distribució es compara?
+:::
+
+## Problemes inversos
+
+Ara es coneix la probabilitat i es busca el valor.
+
+1. Escriu el percentatge com a **àrea a l'esquerra**.
+2. Busca aquesta probabilitat (o la més pròxima) **dins** de la taula.
+3. Llegeix als marges el valor de $z$.
+4. **Destipifica**: $x=\mu+z\,\sigma$.
+
+### Llegir la taula al revés {.unnumbered}
+
+| Equació | Raonament | $k$ |
+|:---:|---|:---:|
+| $P(Z\le k)=0{,}9788$ | Més gran que $0{,}5$: lectura directa | $2{,}03$ |
+| $P(Z\ge k)=0{,}1038$ | $P(Z\le k)=0{,}8962$ | $1{,}26$ |
+| $P(Z\ge k)=0{,}9686$ | $k<0$: per simetria, $P(Z\le -k)=0{,}9686$ | $-1{,}86$ |
+| $P(Z\le k)=0{,}0207$ | $k<0$: $P(Z\le -k)=0{,}9793$ | $-2{,}04$ |
+| $P(Z\le k)=0{,}975$ | Lectura directa | $1{,}96$ |
+
+::: {.callout-tip}
+## Si el valor no és a la taula
+
+$P(Z\le k)=0{,}8193$ queda entre $0{,}8186$ ($z=0{,}91$) i $0{,}8212$ ($z=0{,}92$). Es pren el valor més pròxim, $0{,}91$. Si l'àrea cau just al mig de dues caselles, es pren el punt mitjà, com a $0{,}95\to 1{,}645$.
+:::
+
+### Exemple resolt 10: el 5 % més baix {.unnumbered}
+
+**Enunciat.** $X\sim N(8{,}5;\,2{,}5)$. Troba $a$ tal que $P(X\le a)=0{,}05$.
+
+**Pas 1.** L'àrea $0{,}05$ és més petita que $0{,}5$, així que $a$ està **per sota** de la mitjana i la seva $z$ és negativa.
+
+**Pas 2.** Per simetria i contrari, l'oposat deixa a la seva esquerra $1-0{,}05=0{,}95$.
+
+**Pas 3.** A la taula, $1{,}64\to 0{,}9495$ i $1{,}65\to 0{,}9505$. Com que $0{,}95$ és al mig, $z=1{,}645$; per tant, el nostre és $-1{,}645$.
+
+**Pas 4.** $a=8{,}5+(-1{,}645)\cdot 2{,}5=4{,}3875$.
+
+### Exemple resolt 11: percentils {.unnumbered}
+
+**Enunciat.** (a) El pes dels alumnes segueix una $N(70,8)$. Troba el percentil 90. (b) El quocient intel·lectual segueix una $N(100,15)$. Quina puntuació separa el 10 % superior?
+
+**Pas 1.** Percentil 90 vol dir deixar el $90\,\%$ per sota: $P(X\le x)=0{,}90$. El valor més pròxim de la taula és $0{,}8997$, que correspon a $z=1{,}28$.
+
+**Pas 2.** $x=70+1{,}28\cdot 8=80{,}24$ kg.
+
+**Pas 3.** Deixar un $10\,\%$ per sobre és deixar un $90\,\%$ per sota: $x=100+1{,}28\cdot 15=119{,}2$.
+
+::: {.callout-warning}
+## Error típic
+
+Buscar directament $0{,}10$ a la taula. La taula acumula **per l'esquerra**: si el $10\,\%$ és a la dreta, el $90\,\%$ és a l'esquerra.
+:::
+
+### Exemple resolt 12: la nota de tall {.unnumbered}
+
+**Enunciat.** En un test amb puntuacions $N(60,5)$ suspèn el $67\,\%$. Quina és la nota mínima per aprovar?
+
+**Pas 1.** $P(Z\le z)=0{,}67$ dona $z=0{,}44$.
+
+**Pas 2.** $x=60+0{,}44\cdot 5=62{,}2$.
+
+### Exemple resolt 13: classificar ous {.unnumbered}
+
+**Enunciat.** El pes dels ous d'una granja segueix una $N(65,6)$ en grams. El 10 % més lleuger són petits (P) i el 10 % més pesant, grossos (G). Quins pesos separen les categories?
+
+**Pas 1.** Al centre queda un $80\,\%$: $P(-k<Z<k)=0{,}8$, és a dir, $2\,P(Z<k)-1=0{,}8$.
+
+**Pas 2.** $P(Z<k)=0{,}9$, així que $k=1{,}28$.
+
+**Pas 3.** $65-1{,}28\cdot 6=57{,}32$ g i $65+1{,}28\cdot 6=72{,}68$ g.
+
+**Comentari final.** A la pràctica: petits, menys de 57 g; mitjans, entre 57 i 73 g; grossos, més de 73 g.
+
+### Exemple resolt 14: tres grups {.unnumbered}
+
+**Enunciat.** Les puntuacions d'un test segueixen una $N(66,19)$ i es formen tres grups ordenats amb el 20 %, el 65 % i el 15 % de les persones. Quines puntuacions els separen?
+
+**Pas 1.** Primer tall, $P(X\le a)=0{,}20$. Com que és més petit que $0{,}5$, $z$ és negativa: busquem $0{,}80$ i el més pròxim és $0{,}84$. Per tant, $z_1=-0{,}84$.
+
+**Pas 2.** $a=66-0{,}84\cdot 19=50{,}04$.
+
+**Pas 3.** Segon tall: deixa per sota el $20\,\%+65\,\%=85\,\%$. El valor més pròxim a $0{,}85$ és $0{,}8508$, amb $z_2=1{,}04$.
+
+**Pas 4.** $b=66+1{,}04\cdot 19=85{,}76$.
+
+### Applet · De la probabilitat al valor {.unnumbered}
+
+Tria el tipus de cua i el percentatge, i observa on queda el punt de tall.
+
+::: {#panel-inverso .applet-panel data-applet-est5="inverso"}
+:::
+
+### Comprovacions de sentit comú {.unnumbered}
+
+| Si passa això… | Hauria de passar això… |
+|---|---|
+| $x=\mu$ | $z=0$ i probabilitat acumulada $0{,}5$ |
+| $x>\mu$ | $z>0$ |
+| $x<\mu$ | $z<0$ |
+| Àrea a la dreta d'una $z$ gran i positiva | Resultat petit |
+| Interval molt ampli centrat a la mitjana | Resultat pròxim a $1$ |
+| Percentil 90 | Un valor més gran que $\mu$ |
+| El 10 % inferior | Un valor més petit que $\mu$ |
+
+## Trobar la mitjana o la desviació típica
+
+### Exemple resolt 15: una incògnita {.unnumbered}
+
+**Enunciat.** El pes dels nadons és normal amb $\mu=2{,}8$ kg i el $20\,\%$ pesa més de 3 kg. Troba $\sigma$.
+
+**Pas 1.** $P(X>3)=0{,}2$, així que $P\!\left(Z\le\dfrac{3-2{,}8}{\sigma}\right)=0{,}8$.
+
+**Pas 2.** A la taula, $z=0{,}84$: $\dfrac{0{,}2}{\sigma}=0{,}84$.
+
+**Pas 3.** $\sigma\approx 0{,}238$ kg.
+
+### Exemple resolt 16: dues incògnites {.unnumbered}
+
+**Enunciat.** $X$ és normal, $P(X\le 75)=0{,}58$ i $P(X\ge 80)=0{,}04$. Troba $\mu$ i $\sigma$.
+
+**Pas 1.** $\dfrac{75-\mu}{\sigma}=0{,}2$.
+
+**Pas 2.** $P(X\le 80)=1-0{,}04=0{,}96$, així que $\dfrac{80-\mu}{\sigma}=1{,}75$.
+
+**Pas 3.** Les equacions són $75-\mu=0{,}2\,\sigma$ i $80-\mu=1{,}75\,\sigma$. Restant: $5=1{,}55\,\sigma$.
+
+**Pas 4.** $\sigma\approx 3{,}23$ i $\mu\approx 74{,}35$.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** La durada d'unes bombetes segueix una $N(1200,200)$ en hores. Quina probabilitat hi ha que una duri més de 1500 hores?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$z=1{,}5$ i $P(X>1500)=1-0{,}9332=0{,}0668$.
+:::
+
+**2.** Si $X\sim N(50,10)$, calcula $P(40<X<65)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$P(-1<Z<1{,}5)=0{,}9332-0{,}1587=0{,}7745$.
+:::
+
+**3.** Una prova té puntuacions $N(500,100)$. Quina puntuació deixa per sota el 85 % dels participants?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El valor més pròxim a $0{,}85$ és $0{,}8508$, amb $z=1{,}04$: $x=500+1{,}04\cdot 100=604$.
+:::
+
+**4.** Les temperatures màximes d'una zona segueixen una $N(28,3)$. Quin percentatge de dies se superen els 31 °C?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$z=1$ i $P(X>31)=1-0{,}8413=0{,}1587$: el $15{,}87\,\%$.
+:::
+
+**5.** Detecta l'error: «En una $N(70,8)$, el percentil 90 és $70-1{,}28\cdot 8=59{,}76$».
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El percentil 90 està **per sobre** de la mitjana: $70+1{,}28\cdot 8=80{,}24$.
+:::
+
+## Repàs ràpid
+
+- Tipificar: $z=\dfrac{x-\mu}{\sigma}$. Destipificar: $x=\mu+z\,\sigma$.
+- Directe: valor → $z$ → taula → probabilitat.
+- Invers: probabilitat → taula → $z$ → valor.
+- Per comparar grups diferents, compara les seves $z$.
+- Nombre d'individus: $n\cdot P$.

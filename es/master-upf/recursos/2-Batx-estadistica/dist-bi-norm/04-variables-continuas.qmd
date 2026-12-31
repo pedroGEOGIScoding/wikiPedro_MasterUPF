@@ -1,0 +1,289 @@
+---
+title: "Tema 5.4 Variables continuas y función de densidad"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 04-variables-continuas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: De las variables discretas a las continuas, del histograma a la función de densidad, la probabilidad como área, la distribución uniforme continua, la función de distribución, la media y la desviación típica, con ejemplos, ejercicios con solución y applets.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Hasta ahora las variables **contaban**: caras, aciertos, piezas defectuosas. Ahora van a **medir**: estaturas, tiempos, pesos. Entramos en las distribuciones continuas.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué distingue una variable **continua** de una discreta.
+2. Qué es una **función de densidad**.
+3. Por qué una probabilidad es un **área** y por qué $P(X=a)=0$.
+4. Cómo calcular probabilidades con la distribución **uniforme**.
+:::
+
+::: {.callout-note}
+## ¿Por qué la binomial antes que la normal?
+
+Se va de lo **discreto** (se cuenta) a lo **continuo** (se mide). Además, la normal nació históricamente como una forma de aproximar la binomial cuando el número de intentos es muy grande.
+:::
+
+## Discreta y continua
+
+Una variable aleatoria es **continua** cuando puede tomar cualquier valor real de uno o varios intervalos. Entre 170 cm y 171 cm no hay solo $170{,}1$: también $170{,}01$, $170{,}001$… Por eso la probabilidad ya no se puede repartir en barras: se reparte en **intervalos**.
+
+| Característica | Variable discreta | Variable continua |
+|---|---|---|
+| Cómo se obtiene | Se cuenta | Se mide |
+| Valores posibles | Aislados, finitos o numerables | Todos los de un intervalo |
+| Ejemplo | Número de errores en un examen | Tiempo empleado en terminarlo |
+| Representación | Barras separadas | Curva sin saltos |
+| Probabilidad de un punto | Puede ser positiva | Siempre es 0 |
+| Probabilidad | Suma de alturas de barras | Área bajo una curva |
+| Símbolos $<$ y $\le$ | Pueden cambiar el resultado | Dan el mismo resultado |
+
+::: {.callout-warning}
+## No confundas «continua» con «con decimales»
+
+Una nota guardada con dos decimales solo puede valer $0{,}00$; $0{,}01$; …; $10{,}00$. En rigor es discreta, aunque se puede **modelizar** como continua porque los saltos son muy pequeños.
+:::
+
+::: {.callout-note}
+## Para debatir
+
+¿La edad es discreta o continua? En años cumplidos es discreta; medida con toda precisión es continua. Depende también de cómo la medimos y del modelo que elegimos.
+:::
+
+## Del histograma a la función de densidad
+
+Si medimos la estatura de muchas personas y hacemos un histograma con intervalos cada vez más estrechos, el contorno se acerca a una **curva**. Esa curva ideal es la **función de densidad** $f(x)$.
+
+::: {.callout-tip}
+## Idea clave
+
+En el histograma, la frecuencia de un intervalo es el **área** de su rectángulo. En la curva, la probabilidad de un intervalo es el **área bajo la curva**.
+:::
+
+### Applet · Del histograma a la curva {.unnumbered}
+
+Aumenta las personas y estrecha los intervalos a la vez.
+
+::: {#panel-histograma .applet-panel data-applet-est5="histograma"}
+:::
+
+## La función de densidad
+
+Una función $f(x)$ es la **función de densidad** de una variable continua $X$ si cumple:
+
+1. $f(x) \ge 0$ para todo $x$ (la curva nunca baja del eje).
+2. El **área total** bajo la curva vale $1$.
+
+Y entonces:
+
+$$
+P(a \le X \le b) = \text{área bajo } f \text{ entre } a \text{ y } b
+$$
+
+En cursos superiores esa área se escribe $\displaystyle\int_a^b f(x)\,dx$. En este tema no hace falta integrar: basta con figuras geométricas o con tablas.
+
+::: {.callout-warning}
+## Densidad no es probabilidad
+
+$f(175)$ **no** es la probabilidad de medir exactamente 175 cm: es una altura. Incluso puede ser mayor que 1 si la curva es muy estrecha. Lo que vale 1 es el **área total**.
+:::
+
+### La probabilidad de un valor es cero {.unnumbered}
+
+Un solo punto es un «rectángulo» de anchura 0, así que $P(X=a)=0$. Por eso:
+
+$$
+P(a<X<b) = P(a\le X\le b) = P(a<X\le b) = P(a\le X<b)
+$$
+
+No significa que ese valor sea imposible: significa que, entre infinitos valores, uno solo no tiene área.
+
+| Situación | Discreta $X$ | Continua $Y$ |
+|---|---|---|
+| Probabilidad puntual | $P(X=2)$ puede ser $0{,}4$ | $P(Y=2)=0$ |
+| Signo estricto | En general $P(X<2)\ne P(X\le 2)$ | $P(Y<2)=P(Y\le 2)$ |
+| Intervalo | Se suman barras | Se calcula un área |
+
+### Igual anchura, distinta probabilidad {.unnumbered}
+
+El área depende de la **anchura** y de la **altura**. Dos intervalos igual de largos pueden tener probabilidades muy distintas si la curva no tiene la misma altura en los dos. Un intervalo estrecho junto al centro puede tener más probabilidad que uno ancho en una cola.
+
+## La distribución uniforme continua
+
+$X \sim U(a,b)$ cuando todos los intervalos de la misma longitud dentro de $[a,b]$ tienen la misma probabilidad. Su densidad es un rectángulo:
+
+$$
+f(x)=\begin{cases}\dfrac{1}{b-a} & \text{si } a\le x\le b\\[2mm] 0 & \text{en el resto}\end{cases}
+$$
+
+La altura es $\dfrac{1}{b-a}$ para que el área total sea $(b-a)\cdot\dfrac{1}{b-a}=1$. Así, para un intervalo $[c,d]$ contenido en $[a,b]$:
+
+$$
+P(c\le X\le d) = \frac{d-c}{b-a} = \frac{\text{longitud favorable}}{\text{longitud total}}
+$$
+
+### Ejemplo resuelto: el autobús {.unnumbered}
+
+**Enunciado.** Un autobús pasa en algún momento entre las 8:00 y las 8:20, todos igual de probables. $X$ = «minutos de espera». Calcula la probabilidad de esperar (a) entre 5 y 12 minutos; (b) menos de 5; (c) exactamente 8.
+
+**Paso 1.** $X \sim U(0,20)$ y $f(x)=\tfrac{1}{20}$.
+
+**Paso 2.** $P(5\le X\le 12) = 7\cdot\tfrac{1}{20} = 0{,}35$.
+
+**Paso 3.** $P(X<5) = \tfrac{5}{20} = 0{,}25$.
+
+**Paso 4.** $P(X=8)=0$.
+
+**Comentario final.** Dibuja siempre el rectángulo y sombrea la zona pedida: el cálculo es base por altura.
+
+### Ejemplo resuelto: hallar la constante {.unnumbered}
+
+**Enunciado.** $f(x)=k$ si $0\le x\le 4$ (y 0 fuera). Halla $k$ y calcula $P(1<X<3{,}5)$.
+
+**Paso 1.** El área total debe valer 1: $4\cdot k = 1$, luego $k = \tfrac14$.
+
+**Paso 2.** $P(1<X<3{,}5) = (3{,}5-1)\cdot\tfrac14 = 0{,}625$.
+
+### Ejemplo resuelto: el contenido de una botella {.unnumbered}
+
+**Enunciado.** El contenido de una botella se supone uniforme entre 498 ml y 502 ml. Calcula $P(499\le X\le 501)$, $P(X<499)$, $P(X>500)$ y $P(X=500)$.
+
+**Paso 1.** $X\sim U(498,502)$ y $f(x)=\tfrac14$.
+
+**Paso 2.** $P(499\le X\le 501) = \tfrac24 = 0{,}5$.
+
+**Paso 3.** $P(X<499) = \tfrac14 = 0{,}25$ y $P(X>500) = \tfrac24 = 0{,}5$.
+
+**Paso 4.** $P(X=500)=0$.
+
+### Ejemplo resuelto: densidad triangular {.unnumbered}
+
+**Enunciado.** $f(x)=2x$ si $0\le x\le 1$. Calcula $P(X\le 0{,}5)$ y $P(0{,}2<X\le 0{,}7)$.
+
+**Paso 1.** Es una densidad: es positiva y el triángulo tiene área $\tfrac{1\cdot 2}{2}=1$.
+
+**Paso 2.** $P(X\le 0{,}5)$ es un triángulo de base $0{,}5$ y altura $f(0{,}5)=1$: $\tfrac{0{,}5\cdot 1}{2}=0{,}25$.
+
+**Paso 3.** $P(0{,}2<X\le 0{,}7)$ es un trapecio de alturas $0{,}4$ y $1{,}4$: $\tfrac{0{,}4+1{,}4}{2}\cdot 0{,}5 = 0{,}45$.
+
+### Applet · La probabilidad es un área {.unnumbered}
+
+Elige una densidad y mueve los extremos del intervalo.
+
+::: {#panel-densidad .applet-panel data-applet-est5="densidad"}
+:::
+
+::: {.callout-note}
+## Pensamiento crítico
+
+¿Es razonable el modelo uniforme para una máquina de llenado? En general no: una máquina bien calibrada llena muchas botellas cerca de 500 ml y pocas cerca de los extremos. La uniforme sirve para aprender la idea de área; para errores de fabricación suele ser más realista la **normal**. Elige el modelo por la evidencia, no por comodidad.
+:::
+
+## Función de distribución, media y desviación típica
+
+La **función de distribución** es, como antes, $F(x)=P(X\le x)$, pero ahora no es una escalera: es una curva continua y creciente. Para el autobús:
+
+$$
+F(x)=\begin{cases}0 & \text{si } x<0\\ \dfrac{x}{20} & \text{si } 0\le x\le 20\\ 1 & \text{si } x>20\end{cases}
+$$
+
+Con ella:
+
+$$
+P(a\le X\le b)=F(b)-F(a)\qquad P(X>a)=1-F(a)
+$$
+
+::: {.callout-tip}
+## Compara con el caso discreto
+
+En una variable discreta con valores enteros, $P(a\le X\le b)=F(b)-F(a-1)$. En una continua desaparece el $-1$ porque $P(X=a)=0$.
+:::
+
+La media $\mu$ y la desviación típica $\sigma$ significan lo mismo que antes (centro y dispersión). En general se calculan con integrales, así que en este curso vienen dadas por el modelo. Para la uniforme:
+
+$$
+\mu=\frac{a+b}{2}\qquad \sigma^2=\frac{(b-a)^2}{12}\qquad \sigma=\frac{b-a}{\sqrt{12}}
+$$
+
+En el autobús, $\mu = 10$ minutos y $\sigma = \tfrac{20}{\sqrt{12}} \approx 5{,}77$ minutos. Esperarás 10 minutos **de media**, no cada día.
+
+## Protocolo para variables continuas
+
+1. **Define** la variable, con sus unidades.
+2. **Identifica** el intervalo de valores posibles.
+3. **Escribe** o dibuja la densidad.
+4. **Traduce** el enunciado a un intervalo de $X$.
+5. **Dibuja** y sombrea el área pedida.
+6. **Calcula** el área (uniforme: base por altura; normal: tipificación y tabla).
+7. **Interpreta** el resultado en el contexto.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** El tiempo de espera para entrar en una plataforma es uniforme entre 0 y 12 segundos. Calcula $P(X<3)$, $P(4\le X\le 10)$ y $P(X=7)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X\sim U(0,12)$. $P(X<3)=\tfrac{3}{12}=0{,}25$; $P(4\le X\le 10)=\tfrac{6}{12}=0{,}5$; $P(X=7)=0$.
+:::
+
+**2.** La longitud de una pieza sigue una $U(9{,}8;\,10{,}2)$ cm. ¿Qué probabilidad hay de que esté fuera del intervalo $[9{,}9;\,10{,}1]$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$P(9{,}9\le X\le 10{,}1)=\tfrac{0{,}2}{0{,}4}=0{,}5$, así que la probabilidad de quedar fuera es $1-0{,}5=0{,}5$.
+:::
+
+**3.** ¿Cuál puede ser una densidad en $[0,2]$? A: $f(x)=0{,}4$; B: $f(x)=0{,}5$; C: $f(x)=-0{,}5$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Solo B: es no negativa y su área es $2\cdot 0{,}5=1$. En A el área es $0{,}8$ y C toma valores negativos.
+:::
+
+**4.** ¿Son iguales $P(2<X<6)$, $P(2\le X<6)$, $P(2<X\le 6)$ y $P(2\le X\le 6)$ si $X$ es continua?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Sí. Solo cambian los extremos, y $P(X=2)=P(X=6)=0$.
+:::
+
+**5.** Alguien dice: «Como la probabilidad de que una bombilla dure exactamente 1000 horas es 0, ninguna durará 1000 horas». Corrígelo.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+En una variable continua, cualquier valor aislado tiene probabilidad 0 porque su área es nula, pero no es imposible. Además, la duración observada depende de la precisión con que se mide.
+:::
+
+**6.** Pon un ejemplo en el que el modelo uniforme sea razonable y otro en el que no.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Solución orientativa. Razonable: el instante de una llamada generada al azar dentro de una franja horaria. No razonable: las estaturas, porque se concentran alrededor de un valor central.
+:::
+
+## Repaso rápido
+
+- Continua: se **mide**; la probabilidad se asigna a **intervalos**.
+- $f(x)\ge 0$ y el área total vale $1$.
+- $P(a\le X\le b)$ es un **área**; $P(X=a)=0$.
+- Uniforme: longitud favorable entre longitud total.
+- La siguiente curva es la más importante: la **campana de Gauss**.

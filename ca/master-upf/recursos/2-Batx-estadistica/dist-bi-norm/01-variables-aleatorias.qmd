@@ -1,0 +1,235 @@
+---
+title: "Tema 5.1 Variables aleatòries"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 01-variables-aleatorias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Del succés aïllat a la distribució completa. Per què s'estudia primer la binomial i després la normal, comparació entre l'estadística descriptiva i les distribucions de probabilitat, definició de variable aleatòria i classificació en discretes i contínues.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Al tema de probabilitat calculaves la probabilitat d'**un succés concret**. Per exemple, en llançar un dau, la probabilitat que surti un 4 és $P(\{4\}) = \tfrac16$.
+
+Ara fem un pas més: en lloc d'un sol succés, els mirem **tots alhora**. Si llances dos daus i sumes les puntuacions, quina probabilitat té el 2? I el 3? I així fins al 12? Aquest repartiment complet de la probabilitat entre tots els resultats possibles és una **distribució de probabilitat**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Per què el tema va de la distribució binomial a la normal, i no al revés.
+2. En què s'assembla i en què es diferencia de l'estadística descriptiva.
+3. Què és una **variable aleatòria**.
+4. Com distingir una variable **discreta** d'una de **contínua**.
+:::
+
+::: {.callout-note}
+## Una pregunta abans de començar
+
+Llances una moneda 10 vegades i surten 10 cares. Quina probabilitat hi ha que a l'onzena surti cara?
+
+Apunta la resposta i revisa-la al final del tema. La resposta correcta és $\tfrac12$, perquè els llançaments són **independents**: la moneda no recorda què ha sortit. Qui contesta «menys de $\tfrac12$, perquè ja han sortit moltes cares» cau en la **fal·làcia del jugador**, i aquest error impedeix fer servir bé la distribució binomial.
+:::
+
+## Què estudiarem i en quin ordre
+
+Dins de les distribucions de probabilitat ens centrarem en dues:
+
+| | Distribució **binomial** | Distribució **normal** |
+|---|---|---|
+| Pregunta típica | Quantes vegades passarà? | Quant mesurarà, pesarà o durarà? |
+| Exemple | De 10 clients, quants pagaran amb targeta? | Quina proporció de persones mesura més d'1,85 m? |
+| Tipus de variable | Discreta: es **compta** | Contínua: es **mesura** |
+| Eina de càlcul | Combinatòria i potències | Taula de la $N(0,1)$ |
+
+S'estudia primer la binomial perquè va **del que és simple i es pot comptar al que és continu i abstracte**:
+
+- La binomial treballa amb nombres enters que es poden comptar, com les cares en llançar una moneda 10 vegades.
+- La normal treballa amb mesures que poden prendre infinits valors en un interval, com l'alçada o el pes.
+- La fórmula de la binomial es calcula a mà. La normal necessita càlcul integral, que a la pràctica se substitueix per una taula.
+- A més, la normal va néixer històricament com una manera d'**aproximar la binomial** quan el nombre d'intents és molt gran.
+
+### El camí del tema {.unnumbered}
+
+| Apartat | Pregunta que respon | Eina nova |
+|---|---|---|
+| 5.1 | Com converteixo resultats en nombres? | Variable aleatòria |
+| 5.2 | Com descric una distribució discreta? | Taula de probabilitat, $F(x)$, $\mu$, $\sigma$ |
+| 5.3 | Quants èxits hi haurà en $n$ intents? | $B(n,p)$ |
+| 5.4 | Com es mesura la probabilitat d'allò que es mesura? | Funció de densitat i àrees |
+| 5.5 | Quina probabilitat hi ha en una campana? | $N(\mu,\sigma)$, tipificació, taula $N(0,1)$ |
+| 5.6 | Entre quins valors hi ha el 95 % central? | Intervals característics |
+| 5.7 | I si $n$ és enorme? | Aproximar la binomial per la normal |
+| 5.8 | Com ho pregunten a les PAU? | Resum, activitats i taula |
+
+## De l'estadística descriptiva a la probabilitat
+
+En estadística descriptiva estudiaves **dades ja observades**. Ara construeixes un **model teòric** que descriu el que s'espera que passi.
+
+| | Estadística descriptiva | Distribucions de probabilitat |
+|---|---|---|
+| Punt de partida | Dades ja recollides | Un experiment aleatori (un model) |
+| Variable | Variable estadística | Variable aleatòria $X$ |
+| Repartiment | Freqüències relatives $h_i = f_i/N$ | Probabilitats $p_i$ |
+| Mitjana | $\overline{x}$ | $\mu$, o esperança $E(X)$ |
+| Dispersió | $\sigma^2$ i $\sigma$ | $\sigma^2$ i $\sigma$ |
+| Objectiu | Descriure què ha passat | Predir què pot passar |
+
+El pont entre les dues columnes és la **llei dels grans nombres**: en repetir moltes vegades un experiment, les freqüències relatives s'acosten a les probabilitats. Ho comprovaràs a l'apartat 5.2.
+
+::: {.callout-note}
+## Què és modelitzar
+
+**Modelitzar** és substituir una situació real complicada per un objecte matemàtic senzill que s'hi assembla prou. Una distribució de probabilitat és un model: no és la realitat, però permet fer prediccions sobre ella.
+
+Un model es tria comprovant que la situació compleix les seves condicions. Aquesta és l'habilitat central del tema, i la que més es valora en un examen: **abans de calcular, justificar per què es pot calcular així**.
+:::
+
+## Variable aleatòria
+
+Pensa a llançar tres monedes (C és cara i X és creu). L'espai mostral té vuit resultats:
+
+$$
+E = \{CCC,\ CCX,\ CXC,\ XCC,\ CXX,\ XCX,\ XXC,\ XXX\}
+$$
+
+Amb ells pots calcular probabilitats (cadascun val $\tfrac18$), però no pots fer operacions: no té sentit preguntar quina és la mitjana entre $CCC$ i $XXX$. La solució és **traduir cada resultat a un nombre**. Per exemple, $X$ = «nombre de cares obtingudes».
+
+::: {.callout-note}
+## Definició
+
+Una **variable aleatòria** $X$ és una funció que assigna un nombre real a cada resultat de l'espai mostral $E$ d'un experiment aleatori. (L'espai mostral també s'escriu $\Omega$.)
+
+$$
+X : E \longrightarrow \mathbb{R}
+$$
+:::
+
+| Resultat | $CCC$ | $CCX,\ CXC,\ XCC$ | $CXX,\ XCX,\ XXC$ | $XXX$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $X$ (nombre de cares) | 3 | 2 | 1 | 0 |
+
+Observa dues coses:
+
+- Diversos resultats poden tenir **el mateix valor** de $X$.
+- El **recorregut** de $X$ és el conjunt de valors que pot prendre: $\{0, 1, 2, 3\}$.
+
+### La notació {.unnumbered}
+
+| Símbol | Què significa |
+|---|---|
+| $X$, $Y$, $Z$ (majúscula) | La variable aleatòria, és a dir, la regla |
+| $x_i$ o $k$ (minúscula) | Un valor concret que pot prendre |
+| $X = 2$ | El succés «la variable ha pres el valor 2» |
+| $P(X = 2)$ | La probabilitat d'aquest succés |
+
+::: {.callout-warning}
+## Error freqüent
+
+$X$ no és un nombre: és una regla. Escriure «$X = 3$ cares» barreja les dues coses. El correcte és: «$X$ és el nombre de cares; $X$ ha pres el valor 3».
+:::
+
+### Més exemples {.unnumbered}
+
+- Es llancen dos daus i se suma la puntuació. Aquesta suma és una variable aleatòria amb valors $2, 3, 4, \ldots, 12$.
+- Es trien a l'atzar mil mongetes tendres d'una plantació i es mesura cadascuna. La longitud és una variable aleatòria.
+- En un estudi antropomètric es mesura el perímetre cranial de mil persones. El perímetre és una variable aleatòria.
+
+Sobre un mateix experiment es poden definir **moltes variables diferents**. Amb dos daus:
+
+| Variable | Recorregut |
+|---|---|
+| $X$ = suma de les dues puntuacions | $2, 3, \ldots, 12$ |
+| $Y$ = diferència (gran menys petit) | $0, 1, 2, 3, 4, 5$ |
+| $Z$ = nombre de sisos | $0, 1, 2$ |
+
+L'experiment és un, però la variable la tria qui investiga, segons la pregunta que vol respondre.
+
+## Variables discretes i contínues
+
+::: {.callout-note}
+## Definicions
+
+- Una variable aleatòria és **discreta** quan pren un nombre finit o numerable de valors **aïllats**. Els seus valors s'obtenen **comptant**.
+- Una variable aleatòria és **contínua** quan pot prendre, almenys en teoria, **qualsevol valor d'un interval** de la recta real. Els seus valors s'obtenen **mesurant**.
+:::
+
+| | Discreta | Contínua |
+|---|---|---|
+| S'obté | Comptant | Mesurant |
+| Es descriu amb | Funció de probabilitat $p_i$ | Funció de densitat $f(x)$ |
+| La probabilitat és | L'alçada d'una barra | Una àrea sota la corba |
+| Gràfica | Diagrama de barres | Corba |
+| $P(X = a)$ | Pot ser positiva | Sempre val 0 |
+| $P(X<a) = P(X\le a)$? | No | Sí |
+| Model principal | Binomial $B(n,p)$ | Normal $N(\mu,\sigma)$ |
+
+### Exemple resolt: classificar i justificar {.unnumbered}
+
+**Enunciat.** Classifica com a discreta o contínua i justifica-ho: (a) nombre de fills d'una família; (b) temps d'espera de l'autobús; (c) nombre de llançaments fins a treure un 6.
+
+**Pas 1.** A (a) es **compta**: hi ha 0, 1, 2, … fills, i no existeixen 2,4 fills. És **discreta**.
+
+**Pas 2.** A (b) es **mesura**: és possible esperar 4,3178… minuts. És **contínua**.
+
+**Pas 3.** A (c) es compten llançaments: 1, 2, 3, … No hi ha un màxim, però els valors estan separats. És **discreta**.
+
+**Comentari final.** Tenir infinits valors no converteix una variable en contínua. El que importa és si entre dos valors seguits queda un forat.
+
+### Applet · Discreta o contínua? {.unnumbered}
+
+Decideix en cada cas. Si falles, torna-hi a pensar abans de mirar l'explicació.
+
+::: {#panel-tipo-variable .applet-panel data-applet-est5="tipoVariable"}
+:::
+
+## Pensament crític: discreta per naturalesa? {.unnumbered}
+
+Els diners es compten en cèntims, així que un sou és en rigor una variable **discreta**. Per què, doncs, els estudis econòmics el tracten com a continu?
+
+Perquè amb tantíssims valors possibles i tan junts, el model continu és una aproximació excel·lent i molt més manejable. La frontera entre discret i continu no sempre és a la realitat: moltes vegades és una **decisió de qui modelitza**. La mateixa idea torna a l'apartat 5.7.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Classifica: (a) cotxes que passen per un peatge en una hora; (b) litres de benzina d'un dipòsit; (c) temperatura màxima de demà; (d) alumnes que aproven en un grup de 30.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+(a) Discreta. (b) Contínua. (c) Contínua. (d) Discreta.
+:::
+
+**2.** Es llancen dues monedes i $X$ = «nombre de creus». Escriu l'espai mostral, el valor de $X$ en cada resultat i el recorregut.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E = \{CC, CX, XC, XX\}$. Els valors de $X$ són 0, 1, 1 i 2. El recorregut és $\{0, 1, 2\}$.
+:::
+
+**3.** En l'experiment anterior, calcula $P(X = 1)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Dos resultats dels quatre tenen una sola creu ($CX$ i $XC$): $P(X=1) = \tfrac24 = 0{,}5$.
+:::
+
+## Repàs ràpid
+
+- Una **distribució de probabilitat** reparteix la probabilitat entre tots els resultats possibles.
+- Una **variable aleatòria** és una funció que posa un nombre a cada resultat de l'experiment.
+- El **recorregut** és el conjunt de valors que pot prendre.
+- **Discreta**: es compta; la probabilitat és l'alçada d'una barra.
+- **Contínua**: es mesura; la probabilitat és una àrea i $P(X = a) = 0$.
+- El model discret principal és la **binomial**; el continu, la **normal**.

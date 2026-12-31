@@ -1,0 +1,353 @@
+---
+title: "Topic 5.3 Binomial: examples and problems"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 03-2-binomial-ejemplos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: The shape of the binomial distribution, translating questions, the complementary event, reading tables, switching to the variable that counts failures, worked examples step by step, common mistakes and PAU-style questions, with applets.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You have the formula. Now you are going to use it: look at the shape of the distribution, translate the questions correctly and choose the shortest calculation.
+
+::: {.callout-important}
+## What you will learn here
+
+1. How the **shape** of the binomial changes with $n$ and $p$.
+2. How to **translate** phrases such as "at least" or "fewer than" into events.
+3. How to use the **complementary event** and **tables**.
+4. A **procedure** for solving any binomial problem.
+:::
+
+## The shape of the binomial
+
+| $B(20,p)$ | Mean $\mu = np$ | Shape |
+|:---:|:---:|---|
+| $p = 0.1$ | 2 | Results cluster near 0; the tail stretches to the **right** |
+| $p = 0.5$ | 10 | **Symmetrical**; the peak coincides with the mean |
+| $p = 0.9$ | 18 | Results cluster near 20; the tail stretches to the **left** |
+
+- The most likely value (the tallest bar) is always very close to the mean $\mu = np$.
+- As $n$ grows, the graph becomes rounder and takes on a **bell** shape. That idea is the basis of section 5.7.
+
+### Applet · The shape of the binomial {.unnumbered}
+
+::: {#panel-forma-binomial .applet-panel data-applet-est5="formaBinomial"}
+:::
+
+## Translating the question
+
+Before calculating, write each phrase in terms of $X$. With $n = 8$:
+
+| Wording | Event | Recommended calculation |
+|---|:---:|---|
+| Exactly 3 successes | $X = 3$ | Direct formula |
+| At most 2, no more than 2 | $X \le 2$ | $P(0)+P(1)+P(2)$ |
+| Fewer than 2 | $X < 2$, that is $X \le 1$ | $P(0)+P(1)$ |
+| At least 1, some | $X \ge 1$ | $1 - P(0)$ |
+| More than 6 | $X > 6$, that is $X \ge 7$ | $P(7)+P(8)$ |
+| From 3 to 5, inclusive | $3 \le X \le 5$ | $P(3)+P(4)+P(5)$ |
+
+::: {.callout-tip}
+## Strategy: the complementary event
+
+If many terms have to be added, use the **complementary event**: it usually has fewer of them.
+:::
+
+### Worked example: fewer than 8 passes {.unnumbered}
+
+**Question.** The probability of passing each exam is $0.6$. You sit 10 exams. What is the probability of passing fewer than 8?
+
+**Step 1.** $X \sim B(10,\,0.6)$ and we want $P(X<8) = P(X \le 7)$.
+
+**Step 2.** Directly there are 8 terms; the complement has only 3:
+
+$$
+P(X<8) = 1 - \left[P(8)+P(9)+P(10)\right]
+$$
+
+**Step 3.** $P(8) = 0.1209$, $P(9) = 0.0403$ and $P(10) = 0.0060$.
+
+**Step 4.** $P(X<8) = 1 - (0.1209+0.0403+0.0060) \approx 0.8328$.
+
+**Final comment.** With all the decimals the result is $0.8327$: the difference is only due to having rounded each term.
+
+### Applet · Binomial calculator {.unnumbered}
+
+Choose how the question is worded and see which bars are added.
+
+::: {#panel-binomial .applet-panel data-applet-est5="binomial"}
+:::
+
+## Binomial tables
+
+A binomial table gives probabilities of **exact values**, $P(X=k)$. It is read like this:
+
+1. Write down the model, $X \sim B(n,p)$.
+2. Go to block $n$, then to row $k$ and finally to column $p$.
+3. If the question is not about an exact value, add the cells you need or use the complement.
+
+For example, for $B(8,\,0.2)$: $P(X=2) = 0.2936$ and $P(X\le 2) = 0.1678 + 0.3355 + 0.2936 = 0.7969$.
+
+### What if $p > 0.5$? {.unnumbered}
+
+Tables usually only go up to $p = 0.5$. You do not need another table: switch to the variable that counts **failures**, $Y = n - X$, which follows a $B(n,q)$.
+
+| Event in $X$ (successes) | Equivalent event in $Y = n-X$ (failures) |
+|:---:|:---:|
+| $X = k$ | $Y = n-k$ |
+| $X \le k$ | $Y \ge n-k$ |
+| $X < k$ | $Y > n-k$ |
+| $X \ge k$ | $Y \le n-k$ |
+| $X > k$ | $Y < n-k$ |
+
+In the exam example, $Y \sim B(10,\,0.4)$ counts fails and $X \le 7$ is equivalent to $Y \ge 3$, so $P(X<8) = 1 - P(Y \le 2)$.
+
+::: {.callout-warning}
+## Typical mistake
+
+Changing $p$ to $q$ but keeping the same condition. If the variable changes, **the wording changes too**. Always write $Y = n - X$ before translating.
+:::
+
+## Worked examples
+
+### Worked example 1: students missing class {.unnumbered}
+
+**Question.** In a group of 10 students, each one misses class on 5% of days. Calculate the probability that on a given day: (a) nobody is absent; (b) everybody is absent; (c) more than 5 are absent.
+
+**Step 1.** $X$ = "number of students absent", $X \sim B(10,\,0.05)$, with $q = 0.95$.
+
+**Step 2.** Nobody absent is $X = 0$:
+
+$$
+P(X=0) = \binom{10}{0}\,0.05^0\,0.95^{10} \approx 0.5987
+$$
+
+**Step 3.** Everybody absent (nobody turns up) is $X = 10$:
+
+$$
+P(X=10) = \binom{10}{10}\,0.05^{10}\,0.95^{0} \approx 9.77\cdot 10^{-14}
+$$
+
+practically 0.
+
+**Step 4.** More than 5 means 6, 7, 8, 9 or 10:
+
+$$
+P(X>5) = P(6)+P(7)+P(8)+P(9)+P(10) \approx 2.75\cdot 10^{-6}
+$$
+
+**Final comment.** Nobody is absent on about 60% of days; more than half the group being absent is practically impossible.
+
+### Worked example 2: basic calculations {.unnumbered}
+
+**Question.** Let $X \sim B(8,\,0.2)$. Calculate $P(X=0)$, $P(X\ne 0)$, $P(X=2)$, $\mu$ and $\sigma$.
+
+**Step 1.** $P(X=0) = 0.8^8 \approx 0.1678$.
+
+**Step 2.** $P(X\ne 0) = 1 - 0.1678 = 0.8322$. With the complement one calculation is enough instead of eight.
+
+**Step 3.** $P(X=2) = \binom82\,0.2^2\,0.8^6 = 28\cdot 0.04 \cdot 0.262144 \approx 0.2936$.
+
+**Step 4.** $\mu = 8 \cdot 0.2 = 1.6$ and $\sigma = \sqrt{8\cdot 0.2\cdot 0.8} \approx 1.13$.
+
+**Final comment.** The most likely value is $X = 1$ and the second, $X = 2$: this fits with $\mu = 1.6$. Almost all the probability lies between 0 and 4.
+
+### Worked example 3: multiple-choice test with 5 options {.unnumbered}
+
+**Question.** A test has 8 questions with 5 options (only one correct). If it is answered at random, calculate the probability of: (a) getting exactly 7 right; (b) passing (4 or more); (c) getting them all wrong; (d) getting fewer than 6 right.
+
+**Step 1.** $X$ = "number of correct answers", $X \sim B(8,\,0.2)$.
+
+**Step 2.** In the table, block $n=8$, column $p=0.2$: $P(X=7) \approx 0.0001$.
+
+**Step 3.** $P(X\ge 4) = P(4)+P(5)+P(6)+P(7)+P(8) \approx 0.0563$.
+
+**Step 4.** $P(X=0) \approx 0.1678$.
+
+**Step 5.** $P(X<6) = P(0)+\cdots+P(5) \approx 0.9988$.
+
+**Final comment.** Answering at random, you pass fewer than 6 times in every 100.
+
+### Worked example 4: multiple-choice test with 4 options {.unnumbered}
+
+**Question.** Now the test has 8 questions with 4 options. $X$ = "number of correct answers", $X \sim B(8,\,0.25)$. Calculate: (a) $P(X=5)$; (b) the probability of passing; (c) of getting 7 or more right; (d) of getting fewer than 6 right.
+
+**Step 1.** $P(X=5) = \binom85\,0.25^5\,0.75^3 \approx 0.0231$.
+
+**Step 2.** $P(X\ge 4) = 1 - P(X\le 3) = 1 - (0.1001+0.2670+0.3115+0.2076) = 0.1138$.
+
+**Step 3.** $P(X\ge 7) = P(7)+P(8) \approx 0.0004$.
+
+**Step 4.** $P(X<6) = 1 - P(X\ge 6) \approx 0.9958$.
+
+**Final comment.** Passing at random only happens in 11% of cases.
+
+### Worked example 5: darts {.unnumbered}
+
+**Question.** A player hits the bullseye with probability $0.4$ and throws 8 darts. What is the probability of 3 bullseyes?
+
+**Step 1.** $X \sim B(8,\,0.4)$.
+
+**Step 2.** $P(X=3) = \binom83\,0.4^3\,0.6^5 \approx 0.2787$.
+
+**Final comment.** $\mu = 3.2$ and $\sigma^2 = 1.92$.
+
+### Worked example 6: quality control {.unnumbered}
+
+**Question.** 2% of parts are defective and 100 are inspected. What is the probability that none is defective?
+
+**Step 1.** $X \sim B(100,\,0.02)$, with $\mu = 2$ and $\sigma = 1.4$.
+
+**Step 2.** $P(X=0) = 0.98^{100} \approx 0.133$.
+
+**Final comment.** Although 2 are expected, seeing 0, 1, 3 or 4 is not unusual. On the other hand, 8 defective parts would be more than 4 standard deviations from the mean: the process would need checking.
+
+## When it is not binomial: without replacement
+
+### Worked example 7: the urn {.unnumbered}
+
+**Question.** An urn has 4 white balls and 2 red ones. Two are drawn **without** replacement. $X$ = "number of white balls". Find its distribution, $\mu$ and $\sigma$.
+
+**Step 1.** $P(X=0) = \tfrac26\cdot\tfrac15 \approx 0.067$ and $P(X=2) = \tfrac46\cdot\tfrac35 = 0.4$.
+
+**Step 2.** $P(X=1) = \tfrac46\cdot\tfrac25 + \tfrac26\cdot\tfrac45 \approx 0.533$.
+
+**Step 3.** $\mu \approx 1.33$ and $\sigma^2 \approx 0.356$, so $\sigma \approx 0.596$.
+
+**Final comment.** With replacement it would be $B(2,\,\tfrac23)$, with the same mean and $\sigma^2 \approx 0.44$: when the ball is put back, the four conditions are met.
+
+### Worked example 8: a sample from the class {.unnumbered}
+
+**Question.** In a class of 20 students there are 12 girls and 8 boys. Three are chosen at random without replacement. $X$ = "number of girls".
+
+**Step 1.** $P(X=0) = \tfrac{8}{20}\cdot\tfrac{7}{19}\cdot\tfrac{6}{18} \approx 0.049$ and $P(X=3) = \tfrac{12}{20}\cdot\tfrac{11}{19}\cdot\tfrac{10}{18} \approx 0.193$.
+
+**Step 2.** $P(X=1) \approx 0.295$ and $P(X=2) \approx 0.463$.
+
+**Step 3.** $\mu = 1.8$ and $\sigma \approx 0.80$.
+
+**Final comment.** With replacement it would be $B(3,\,0.6)$: the same mean, $1.8$, and $\sigma \approx 0.85$. Without replacement, the spread is somewhat smaller.
+
+::: {.callout-note}
+## The other class examples
+
+A **machine's breakdowns** and the **price of an insurance policy** are discrete variables that are not binomial: they are solved in section 5.2.
+:::
+
+## Procedure for binomial problems
+
+1. **Define** the variable: $X$ = "number of …".
+2. **Check** the four conditions.
+3. **Identify** $n$, $p$ and $q$, and write $X\sim B(n,p)$.
+4. **Translate** the question into an event: $X=k$, $X\le k$, $X\ge k$…
+5. **Decide** whether the complement is better.
+6. **Apply** the formula (or the table) with the numbers substituted.
+7. **Interpret** the result in context.
+
+::: {.callout-warning}
+## Common mistakes
+
+- Confusing $X<k$ with $X\le k$.
+- Forgetting $P(X=0)$ when using the complement.
+- Using the probability of failure as $p$.
+- Applying the binomial without replacement in small populations.
+:::
+
+## PAU-style questions
+
+### PAU: identifying the binomial {.unnumbered}
+
+Catalonia PAU 2025 model (adapted).
+
+**Question.** An experiment has probability of success $\tfrac13$ and is repeated 3 times independently. Let $X$ be the number of successes. Calculate $P(X=0)$ and $P(X=2)$.
+
+**Step 1.** It is repeated 3 times, there are two results, $p$ is constant and there is independence: $X \sim B(3,\,\tfrac13)$.
+
+**Step 2.** $P(X=0) = \left(\tfrac23\right)^3 = \tfrac{8}{27} \approx 0.2963$.
+
+**Step 3.** $P(X=2) = \dbinom32\left(\tfrac13\right)^2\left(\tfrac23\right)^1 = \tfrac{6}{27} = \tfrac29 \approx 0.2222$.
+
+**Final comment.** How it is marked: identifying the binomial and its parameters, 0.25 points; each probability correctly calculated, 0.5 points.
+
+### PAU: a binomial in two stages {.unnumbered}
+
+Catalonia PAU (adapted).
+
+**Question.** 1% of the light bulbs from a factory are defective. They are sold in packs of 10 and the money is refunded if a pack has 2 or more defective ones. (a) What proportion of packs is returned? (b) If you buy 3 packs, what is the probability of returning at least one?
+
+**Step 1.** For one pack, $X \sim B(10,\,0.01)$:
+
+$$
+P(X\ge 2) = 1 - \left(0.99^{10} + 10\cdot 0.01\cdot 0.99^{9}\right) = 1-(0.90438+0.09135) \approx 0.0043
+$$
+
+**Step 2.** For the three packs, $Y \sim B(3,\,0.0043)$:
+
+$$
+P(Y\ge 1) = 1 - 0.9957^3 \approx 0.0128
+$$
+
+**Final comment.** Identifying the binomial and its parameters matters as much as the calculation: always justify the model. (If you keep all the decimals from part (a) the result is $0.0127$.)
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** A coin is tossed 8 times. Let $X$ be the number of heads. Find: (a) $P(X=5)$; (b) $P(X\le 2)$; (c) $\mu$ and $\sigma$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X\sim B(8,\,0.5)$. (a) $\tfrac{56}{256} \approx 0.2188$. (b) $\tfrac{1+8+28}{256} \approx 0.1445$. (c) $\mu = 4$ and $\sigma = \sqrt2 \approx 1.414$.
+:::
+
+**2.** A person answers 6 true-or-false questions at random. What is the probability of getting exactly 4 right? And at least 4?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X \sim B(6,\,0.5)$. $P(X=4) = \tfrac{15}{64} \approx 0.2344$ and $P(X\ge 4) = \tfrac{15+6+1}{64} \approx 0.3438$.
+:::
+
+**3.** A medicine works for 70% of patients. It is given to 5 independent patients. Calculate the probability that it works for all of them and for at least 4, and also $\mu$ and $\sigma$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X \sim B(5,\,0.7)$. $P(X=5) = 0.7^5 \approx 0.1681$; $P(X\ge 4) \approx 0.3602+0.1681 = 0.5283$ (with all the decimals, $0.5282$); $\mu = 3.5$ and $\sigma = \sqrt{1.05} \approx 1.025$.
+:::
+
+**4.** 15% of a batch of parts is defective and 12 are chosen independently. How many defective ones are expected? What is $P(X\ge 3)$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X \sim B(12,\,0.15)$. $\mu = 1.8$ and $P(X\ge 3) = 1 - P(X\le 2) \approx 0.2642$.
+:::
+
+**5.** A student says: "In $B(20,\,0.9)$, since $p>0.5$, the probability of 18 successes is found in row 18 of column $0.1$". Is this right?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No. If $Y$ counts failures, $Y\sim B(20,\,0.1)$, and $X = 18$ is equivalent to $Y = 2$. You look in row 2, column $0.1$.
+:::
+
+## Quick Review
+
+- The tallest bar is near $\mu = np$; with $p = 0.5$ the graph is symmetrical.
+- Translate the question **before** calculating.
+- With many terms, use the **complementary event**.
+- Tables give $P(X=k)$; if $p>0.5$, count failures with $Y = n-X$.
+- Without replacement in small populations, it is **not** binomial.

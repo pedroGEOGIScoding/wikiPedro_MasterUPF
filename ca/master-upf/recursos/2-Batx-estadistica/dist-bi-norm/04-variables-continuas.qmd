@@ -1,0 +1,289 @@
+---
+title: "Tema 5.4 Variables contínues i funció de densitat"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 04-variables-continuas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: De les variables discretes a les contínues, de l'histograma a la funció de densitat, la probabilitat com a àrea, la distribució uniforme contínua, la funció de distribució, la mitjana i la desviació típica, amb exemples, exercicis amb solució i applets.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Fins ara les variables **comptaven**: cares, encerts, peces defectuoses. Ara **mesuraran**: alçades, temps, pesos. Entrem en les distribucions contínues.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què distingeix una variable **contínua** d'una de discreta.
+2. Què és una **funció de densitat**.
+3. Per què una probabilitat és una **àrea** i per què $P(X=a)=0$.
+4. Com calcular probabilitats amb la distribució **uniforme**.
+:::
+
+::: {.callout-note}
+## Per què la binomial abans que la normal?
+
+Es va del que és **discret** (es compta) al que és **continu** (es mesura). A més, la normal va néixer històricament com una manera d'aproximar la binomial quan el nombre d'intents és molt gran.
+:::
+
+## Discreta i contínua
+
+Una variable aleatòria és **contínua** quan pot prendre qualsevol valor real d'un o diversos intervals. Entre 170 cm i 171 cm no hi ha només $170{,}1$: també $170{,}01$, $170{,}001$… Per això la probabilitat ja no es pot repartir en barres: es reparteix en **intervals**.
+
+| Característica | Variable discreta | Variable contínua |
+|---|---|---|
+| Com s'obté | Es compta | Es mesura |
+| Valors possibles | Aïllats, finits o numerables | Tots els d'un interval |
+| Exemple | Nombre d'errors en un examen | Temps que es triga a acabar-lo |
+| Representació | Barres separades | Corba sense salts |
+| Probabilitat d'un punt | Pot ser positiva | Sempre és 0 |
+| Probabilitat | Suma d'altures de barres | Àrea sota una corba |
+| Símbols $<$ i $\le$ | Poden canviar el resultat | Donen el mateix resultat |
+
+::: {.callout-warning}
+## No confonguis «contínua» amb «amb decimals»
+
+Una nota guardada amb dos decimals només pot valer $0{,}00$; $0{,}01$; …; $10{,}00$. En rigor és discreta, encara que es pot **modelitzar** com a contínua perquè els salts són molt petits.
+:::
+
+::: {.callout-note}
+## Per debatre
+
+L'edat és discreta o contínua? En anys complerts és discreta; mesurada amb tota precisió és contínua. També depèn de com la mesurem i del model que triem.
+:::
+
+## De l'histograma a la funció de densitat
+
+Si mesurem l'alçada de moltes persones i fem un histograma amb intervals cada vegada més estrets, el contorn s'acosta a una **corba**. Aquesta corba ideal és la **funció de densitat** $f(x)$.
+
+::: {.callout-tip}
+## Idea clau
+
+A l'histograma, la freqüència d'un interval és l'**àrea** del seu rectangle. A la corba, la probabilitat d'un interval és l'**àrea sota la corba**.
+:::
+
+### Applet · De l'histograma a la corba {.unnumbered}
+
+Augmenta les persones i estreny els intervals alhora.
+
+::: {#panel-histograma .applet-panel data-applet-est5="histograma"}
+:::
+
+## La funció de densitat
+
+Una funció $f(x)$ és la **funció de densitat** d'una variable contínua $X$ si compleix:
+
+1. $f(x) \ge 0$ per a tot $x$ (la corba mai no baixa de l'eix).
+2. L'**àrea total** sota la corba val $1$.
+
+I llavors:
+
+$$
+P(a \le X \le b) = \text{àrea sota } f \text{ entre } a \text{ i } b
+$$
+
+En cursos superiors aquesta àrea s'escriu $\displaystyle\int_a^b f(x)\,dx$. En aquest tema no cal integrar: n'hi ha prou amb figures geomètriques o amb taules.
+
+::: {.callout-warning}
+## Densitat no és probabilitat
+
+$f(175)$ **no** és la probabilitat de mesurar exactament 175 cm: és una altura. Fins i tot pot ser més gran que 1 si la corba és molt estreta. El que val 1 és l'**àrea total**.
+:::
+
+### La probabilitat d'un valor és zero {.unnumbered}
+
+Un sol punt és un «rectangle» d'amplada 0, per tant $P(X=a)=0$. Per això:
+
+$$
+P(a<X<b) = P(a\le X\le b) = P(a<X\le b) = P(a\le X<b)
+$$
+
+No vol dir que aquest valor sigui impossible: vol dir que, entre infinits valors, un de sol no té àrea.
+
+| Situació | Discreta $X$ | Contínua $Y$ |
+|---|---|---|
+| Probabilitat puntual | $P(X=2)$ pot ser $0{,}4$ | $P(Y=2)=0$ |
+| Signe estricte | En general $P(X<2)\ne P(X\le 2)$ | $P(Y<2)=P(Y\le 2)$ |
+| Interval | Se sumen barres | Es calcula una àrea |
+
+### Mateixa amplada, diferent probabilitat {.unnumbered}
+
+L'àrea depèn de l'**amplada** i de l'**altura**. Dos intervals igual de llargs poden tenir probabilitats molt diferents si la corba no té la mateixa altura en tots dos. Un interval estret a prop del centre pot tenir més probabilitat que un d'ample en una cua.
+
+## La distribució uniforme contínua
+
+$X \sim U(a,b)$ quan tots els intervals de la mateixa longitud dins de $[a,b]$ tenen la mateixa probabilitat. La seva densitat és un rectangle:
+
+$$
+f(x)=\begin{cases}\dfrac{1}{b-a} & \text{si } a\le x\le b\\[2mm] 0 & \text{a la resta}\end{cases}
+$$
+
+L'altura és $\dfrac{1}{b-a}$ perquè l'àrea total sigui $(b-a)\cdot\dfrac{1}{b-a}=1$. Així, per a un interval $[c,d]$ contingut en $[a,b]$:
+
+$$
+P(c\le X\le d) = \frac{d-c}{b-a} = \frac{\text{longitud favorable}}{\text{longitud total}}
+$$
+
+### Exemple resolt: l'autobús {.unnumbered}
+
+**Enunciat.** Un autobús passa en algun moment entre les 8:00 i les 8:20, tots igual de probables. $X$ = «minuts d'espera». Calcula la probabilitat d'esperar (a) entre 5 i 12 minuts; (b) menys de 5; (c) exactament 8.
+
+**Pas 1.** $X \sim U(0,20)$ i $f(x)=\tfrac{1}{20}$.
+
+**Pas 2.** $P(5\le X\le 12) = 7\cdot\tfrac{1}{20} = 0{,}35$.
+
+**Pas 3.** $P(X<5) = \tfrac{5}{20} = 0{,}25$.
+
+**Pas 4.** $P(X=8)=0$.
+
+**Comentari final.** Dibuixa sempre el rectangle i ombreja la zona demanada: el càlcul és base per altura.
+
+### Exemple resolt: trobar la constant {.unnumbered}
+
+**Enunciat.** $f(x)=k$ si $0\le x\le 4$ (i 0 fora). Troba $k$ i calcula $P(1<X<3{,}5)$.
+
+**Pas 1.** L'àrea total ha de valer 1: $4\cdot k = 1$, per tant $k = \tfrac14$.
+
+**Pas 2.** $P(1<X<3{,}5) = (3{,}5-1)\cdot\tfrac14 = 0{,}625$.
+
+### Exemple resolt: el contingut d'una ampolla {.unnumbered}
+
+**Enunciat.** El contingut d'una ampolla se suposa uniforme entre 498 ml i 502 ml. Calcula $P(499\le X\le 501)$, $P(X<499)$, $P(X>500)$ i $P(X=500)$.
+
+**Pas 1.** $X\sim U(498,502)$ i $f(x)=\tfrac14$.
+
+**Pas 2.** $P(499\le X\le 501) = \tfrac24 = 0{,}5$.
+
+**Pas 3.** $P(X<499) = \tfrac14 = 0{,}25$ i $P(X>500) = \tfrac24 = 0{,}5$.
+
+**Pas 4.** $P(X=500)=0$.
+
+### Exemple resolt: densitat triangular {.unnumbered}
+
+**Enunciat.** $f(x)=2x$ si $0\le x\le 1$. Calcula $P(X\le 0{,}5)$ i $P(0{,}2<X\le 0{,}7)$.
+
+**Pas 1.** És una densitat: és positiva i el triangle té àrea $\tfrac{1\cdot 2}{2}=1$.
+
+**Pas 2.** $P(X\le 0{,}5)$ és un triangle de base $0{,}5$ i altura $f(0{,}5)=1$: $\tfrac{0{,}5\cdot 1}{2}=0{,}25$.
+
+**Pas 3.** $P(0{,}2<X\le 0{,}7)$ és un trapezi d'altures $0{,}4$ i $1{,}4$: $\tfrac{0{,}4+1{,}4}{2}\cdot 0{,}5 = 0{,}45$.
+
+### Applet · La probabilitat és una àrea {.unnumbered}
+
+Tria una densitat i mou els extrems de l'interval.
+
+::: {#panel-densidad .applet-panel data-applet-est5="densidad"}
+:::
+
+::: {.callout-note}
+## Pensament crític
+
+És raonable el model uniforme per a una màquina d'omplir? En general no: una màquina ben calibrada omple moltes ampolles a prop de 500 ml i poques a prop dels extrems. La uniforme serveix per aprendre la idea d'àrea; per a errors de fabricació sol ser més realista la **normal**. Tria el model per l'evidència, no per comoditat.
+:::
+
+## Funció de distribució, mitjana i desviació típica
+
+La **funció de distribució** és, com abans, $F(x)=P(X\le x)$, però ara no és una escala: és una corba contínua i creixent. Per a l'autobús:
+
+$$
+F(x)=\begin{cases}0 & \text{si } x<0\\ \dfrac{x}{20} & \text{si } 0\le x\le 20\\ 1 & \text{si } x>20\end{cases}
+$$
+
+Amb ella:
+
+$$
+P(a\le X\le b)=F(b)-F(a)\qquad P(X>a)=1-F(a)
+$$
+
+::: {.callout-tip}
+## Compara amb el cas discret
+
+En una variable discreta amb valors enters, $P(a\le X\le b)=F(b)-F(a-1)$. En una de contínua desapareix el $-1$ perquè $P(X=a)=0$.
+:::
+
+La mitjana $\mu$ i la desviació típica $\sigma$ signifiquen el mateix que abans (centre i dispersió). En general es calculen amb integrals, així que en aquest curs venen donades pel model. Per a la uniforme:
+
+$$
+\mu=\frac{a+b}{2}\qquad \sigma^2=\frac{(b-a)^2}{12}\qquad \sigma=\frac{b-a}{\sqrt{12}}
+$$
+
+A l'autobús, $\mu = 10$ minuts i $\sigma = \tfrac{20}{\sqrt{12}} \approx 5{,}77$ minuts. Esperaràs 10 minuts **de mitjana**, no cada dia.
+
+## Protocol per a variables contínues
+
+1. **Defineix** la variable, amb les seves unitats.
+2. **Identifica** l'interval de valors possibles.
+3. **Escriu** o dibuixa la densitat.
+4. **Tradueix** l'enunciat a un interval de $X$.
+5. **Dibuixa** i ombreja l'àrea demanada.
+6. **Calcula** l'àrea (uniforme: base per altura; normal: tipificació i taula).
+7. **Interpreta** el resultat en el context.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** El temps d'espera per entrar en una plataforma és uniforme entre 0 i 12 segons. Calcula $P(X<3)$, $P(4\le X\le 10)$ i $P(X=7)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$X\sim U(0,12)$. $P(X<3)=\tfrac{3}{12}=0{,}25$; $P(4\le X\le 10)=\tfrac{6}{12}=0{,}5$; $P(X=7)=0$.
+:::
+
+**2.** La longitud d'una peça segueix una $U(9{,}8;\,10{,}2)$ cm. Quina probabilitat hi ha que quedi fora de l'interval $[9{,}9;\,10{,}1]$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$P(9{,}9\le X\le 10{,}1)=\tfrac{0{,}2}{0{,}4}=0{,}5$, així que la probabilitat de quedar fora és $1-0{,}5=0{,}5$.
+:::
+
+**3.** Quina pot ser una densitat en $[0,2]$? A: $f(x)=0{,}4$; B: $f(x)=0{,}5$; C: $f(x)=-0{,}5$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Només B: és no negativa i la seva àrea és $2\cdot 0{,}5=1$. En A, l'àrea és $0{,}8$ i C pren valors negatius.
+:::
+
+**4.** Són iguals $P(2<X<6)$, $P(2\le X<6)$, $P(2<X\le 6)$ i $P(2\le X\le 6)$ si $X$ és contínua?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Sí. Només canvien els extrems, i $P(X=2)=P(X=6)=0$.
+:::
+
+**5.** Algú diu: «Com que la probabilitat que una bombeta duri exactament 1000 hores és 0, cap no durarà 1000 hores». Corregeix-ho.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+En una variable contínua, qualsevol valor aïllat té probabilitat 0 perquè la seva àrea és nul·la, però no és impossible. A més, la durada observada depèn de la precisió amb què es mesura.
+:::
+
+**6.** Posa un exemple en què el model uniforme sigui raonable i un altre en què no.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Solució orientativa. Raonable: l'instant d'una trucada generada a l'atzar dins d'una franja horària. No raonable: les alçades, perquè es concentren al voltant d'un valor central.
+:::
+
+## Repàs ràpid
+
+- Contínua: es **mesura**; la probabilitat s'assigna a **intervals**.
+- $f(x)\ge 0$ i l'àrea total val $1$.
+- $P(a\le X\le b)$ és una **àrea**; $P(X=a)=0$.
+- Uniforme: longitud favorable entre longitud total.
+- La corba següent és la més important: la **campana de Gauss**.

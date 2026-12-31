@@ -1,0 +1,356 @@
+---
+title: "Topic 5.2 Discrete probability distributions"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 02-distribucion-discreta
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Law of large numbers, probability function, distribution function, calculating probabilities from a table, and the mean, variance and standard deviation of a discrete random variable, with worked examples, exercises with solutions and applets.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You already know how to turn the results of an experiment into numbers. Now you are going to **share out the probability** among those numbers and summarise that sharing out with two quantities: the mean and the standard deviation.
+
+::: {.callout-important}
+## What you will learn here
+
+1. Why frequencies get close to probabilities.
+2. What the **probability function** is and which conditions it must satisfy.
+3. What the **distribution function** $F(x)$ is and how it is used.
+4. How to calculate the **mean**, the **variance** and the **standard deviation**.
+:::
+
+## The law of large numbers
+
+::: {.callout-note}
+## Law of large numbers (Jakob Bernoulli)
+
+As the number of repetitions $N$ increases, the **relative frequency** of an event tends to settle around a fixed value: its **probability**.
+:::
+
+A coin is tossed many times and the heads are counted:
+
+| Tosses | 10 | 100 | 1000 | 10,000 |
+|---|:---:|:---:|:---:|:---:|
+| Heads | 6 | 52 | 489 | 5009 |
+| Relative frequency | $0.6$ | $0.52$ | $0.489$ | $0.5009$ |
+
+The frequencies get closer and closer to $0.5$. In this way, **experimental** behaviour turns into **theoretical** behaviour.
+
+### Applet · The law of large numbers {.unnumbered}
+
+Choose an experiment and keep adding trials.
+
+::: {#panel-grandes-numeros .applet-panel data-applet-est5="grandesNumeros"}
+:::
+
+## Probability function
+
+A fair die is rolled 240 times, giving the **experimental** distribution (left). The **theoretical** distribution (right) says what should come up:
+
+| Face | Times | $h_i$ (experimental) | | $p_i$ (theoretical) | Expected times |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 40 | $0.1667$ | | $1/6$ | 40 |
+| 2 | 39 | $0.1625$ | | $1/6$ | 40 |
+| 3 | 42 | $0.1750$ | | $1/6$ | 40 |
+| 4 | 38 | $0.1583$ | | $1/6$ | 40 |
+| 5 | 42 | $0.1750$ | | $1/6$ | 40 |
+| 6 | 39 | $0.1625$ | | $1/6$ | 40 |
+| Total | 240 | 1 | | 1 | 240 |
+
+::: {.callout-note}
+## Definition
+
+The **probability function** of a discrete random variable $X$ assigns to each value $x_i$ its probability:
+
+$$
+p_i = P(X = x_i)
+$$
+
+and it always satisfies two conditions:
+
+$$
+0 \le p_i \le 1 \qquad \text{and} \qquad \sum_i p_i = 1
+$$
+:::
+
+For example, when tossing three coins, with $X$ = "number of heads":
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $1/8$ | $3/8$ | $3/8$ | $1/8$ |
+
+Check: $\tfrac18 + \tfrac38 + \tfrac38 + \tfrac18 = 1$.
+
+A discrete distribution can be given as a **table**, as a **formula** or as a **graph**. The graph is a **bar chart**, not a histogram: the bars are separated because there is nothing between two values of the range. The height of each bar is its probability.
+
+::: {.callout-tip}
+## Golden rule
+
+Before calculating anything, **add up the row of probabilities**. If it does not give 1, the rest of the exercise makes no sense.
+:::
+
+### Worked example: finding an unknown value {.unnumbered}
+
+**Question.** The table defines a probability function. Find $k$ and calculate $P(X \ge 2)$.
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0.2$ | $0.3$ | $k$ | $0.1$ |
+
+**Step 1.** The probabilities add up to 1: $0.2 + 0.3 + k + 0.1 = 1$, so $k = 0.4$.
+
+**Step 2.** $P(X \ge 2) = P(X=2) + P(X=3) = 0.4 + 0.1 = 0.5$.
+
+**Final comment.** A table with a probability that is negative or greater than 1 is not valid, however well it adds up.
+
+## Distribution function
+
+::: {.callout-note}
+## Definition
+
+The **distribution function** accumulates probability from left to right:
+
+$$
+F(x) = P(X \le x) = \sum_{x_i \le x} p_i
+$$
+
+It satisfies $0 \le F(x) \le 1$, it is increasing and step-shaped, and it equals 1 from the largest value onwards.
+:::
+
+With the three coins:
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0.125$ | $0.375$ | $0.375$ | $0.125$ |
+| $F(x_i)$ | $0.125$ | $0.5$ | $0.875$ | $1$ |
+
+## Calculating probabilities
+
+If $X$ takes whole-number values, everything is obtained by adding $p_i$ or by using $F$:
+
+| The question says… | Event | Calculation with $F$ | Three coins |
+|---|:---:|:---:|:---:|
+| exactly $a$ | $X = a$ | $F(a) - F(a-1)$ | $P(X=2) = 0.375$ |
+| at most $a$, no more than $a$ | $X \le a$ | $F(a)$ | $P(X\le 2) = 0.875$ |
+| fewer than $a$ | $X < a$ | $F(a-1)$ | $P(X<2) = 0.5$ |
+| at least $a$ | $X \ge a$ | $1 - F(a-1)$ | $P(X\ge 2) = 0.5$ |
+| more than $a$ | $X > a$ | $1 - F(a)$ | $P(X>2) = 0.125$ |
+| from $a$ to $b$, inclusive | $a \le X \le b$ | $F(b) - F(a-1)$ | $P(1\le X\le 2) = 0.75$ |
+
+::: {.callout-warning}
+## Take care with $<$ and $\le$
+
+For a discrete variable, $P(X<2) = 0.5$ is not the same as $P(X\le 2) = 0.875$: the difference is precisely $P(X=2) = 0.375$. Notice the $a-1$ too: you subtract $F(a-1)$, not $F(a)$, because the value $a$ is part of the event.
+:::
+
+## Mean, variance and standard deviation
+
+They are calculated as in descriptive statistics, **replacing relative frequencies with probabilities**.
+
+::: {.callout-note}
+## Formulas
+
+$$
+\mu = \sum_i x_i\,p_i \qquad \sigma^2 = \sum_i x_i^2\,p_i - \mu^2 \qquad \sigma = \sqrt{\sigma^2}
+$$
+
+- The **mean** $\mu$, or **expected value**, is the average value you expect to obtain when the experiment is repeated a great many times.
+- The **standard deviation** $\sigma$ measures how far the results are from that mean.
+:::
+
+With the die from before, we compare the experiment with the model:
+
+| | Experimental (240 rolls) | Theoretical |
+|---|---|---|
+| Mean | $\overline{x} = \sum x_i h_i = 3.50$ | $\mu = \sum x_i p_i = \dfrac{21}{6} = 3.5$ |
+| Variance | $15.15 - 3.50^2 = 2.90$ | $\dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92$ |
+
+::: {.callout-warning}
+## The mean does not have to be a possible result
+
+With three coins, $\mu = 1.5$ heads, and it is impossible to get half a head. The mean is a long-run average, not a result.
+:::
+
+### Worked example: the mean is not enough {.unnumbered}
+
+**Question.** Two games pay the prizes in the table. Which one is riskier?
+
+| | Prizes and probabilities | $\mu$ | $\sum x_i^2p_i$ | $\sigma$ |
+|---|---|:---:|:---:|:---:|
+| Game A | €4 (0.25), €5 (0.5), €6 (0.25) | €5 | $25.5$ | $\sqrt{0.5}\approx 0.71$ € |
+| Game B | €1 (0.25), €5 (0.5), €9 (0.25) | €5 | $33$ | $\sqrt{8}\approx 2.83$ € |
+
+**Step 1.** The two means are equal: €5.
+
+**Step 2.** The standard deviation of B is four times that of A.
+
+**Final comment.** If you only look at the mean, the two games seem identical. Game B is much riskier: its results lie further from the mean.
+
+### Worked example: a machine's breakdowns {.unnumbered}
+
+**Question.** The number of monthly breakdowns of a machine has the distribution below. Calculate: (a) the probability of at least 2 breakdowns; (b) of between 2 and 4; (c) the mean and the standard deviation.
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 | Σ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0.35$ | $0.30$ | $0.20$ | $0.10$ | $0.05$ | 1 |
+| $F(x_i)$ | $0.35$ | $0.65$ | $0.85$ | $0.95$ | $1$ | |
+| $x_i p_i$ | 0 | $0.30$ | $0.40$ | $0.30$ | $0.20$ | $1.20$ |
+| $x_i^2 p_i$ | 0 | $0.30$ | $0.80$ | $0.90$ | $0.80$ | $2.80$ |
+
+**Step 1.** $P(X \ge 2) = 1 - F(1) = 1 - 0.65 = 0.35$.
+
+**Step 2.** $P(2 \le X \le 4) = F(4) - F(1) = 1 - 0.65 = 0.35$.
+
+**Step 3.** $\mu = 1.2$ breakdowns a month; $\sigma^2 = 2.80 - 1.2^2 = 1.36$; $\sigma = \sqrt{1.36} \approx 1.17$.
+
+**Final comment.** In the long run the machine breaks down 1.2 times a month. A month with 4 breakdowns is $(4 - 1.2)/1.17 \approx 2.4$ standard deviations from the mean: it is an unusually bad month. This way of measuring distances will be called **standardisation** in section 5.5.
+
+::: {.callout-tip}
+## For top marks: $E(aX+b)$
+
+If each breakdown costs €150 and there is also a fixed expense of €60, the cost is $C = 150X + 60$. In general:
+
+$$
+\mu_{aX+b} = a\,\mu + b \qquad\qquad \sigma_{aX+b} = |a|\,\sigma
+$$
+
+Here $E(C) = 150 \cdot 1.2 + 60 = 240$ € and $\sigma_C = 150 \cdot 1.17 \approx 175$ €. Adding a fixed amount shifts the distribution but does not spread it out.
+:::
+
+### Applet · Probability function step by step {.unnumbered}
+
+Type your own table or load an example.
+
+::: {#panel-funcion-probabilidad .applet-panel data-applet-est5="funcionProbabilidad"}
+:::
+
+## Class exercises
+
+**Exercise 1.** Calculate the mean, variance and standard deviation of the variable $X$:
+
+| $x_i$ | 1 | 3 | 4 |
+|:---:|:---:|:---:|:---:|
+| $p_i$ | $0.3$ | $0.4$ | $0.3$ |
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+| $x_i$ | $p_i$ | $x_i p_i$ | $x_i^2 p_i$ |
+|:---:|:---:|:---:|:---:|
+| 1 | $0.3$ | $0.3$ | $0.3$ |
+| 3 | $0.4$ | $1.2$ | $3.6$ |
+| 4 | $0.3$ | $1.2$ | $4.8$ |
+| Σ | 1 | $2.7$ | $8.7$ |
+
+$\mu = 2.7$; $\sigma^2 = 8.7 - 2.7^2 = 1.41$; $\sigma = \sqrt{1.41} \approx 1.19$.
+:::
+
+**Exercise 2.** The probability function of $X$ is given by the table. Knowing that $P(X\le 2) = 0.7$ and $P(X \ge 2) = 0.75$, find $\mu$ and $\sigma$.
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0.1$ | $a$ | $b$ | $c$ | $0.2$ |
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Write down the three conditions:
+
+$$
+0.1+a+b+c+0.2 = 1 \qquad 0.1+a+b = 0.7 \qquad b+c+0.2 = 0.75
+$$
+
+This gives $a = 0.15$, $b = 0.45$ and $c = 0.1$.
+
+$\mu = 2.15$; $\sum x_i^2 p_i = 6.05$; $\sigma^2 = 6.05 - 2.15^2 = 1.4275$; $\sigma \approx 1.19$.
+:::
+
+## A first model: the discrete uniform
+
+$X$ follows a **discrete uniform** distribution when it takes $n$ values, all with the same probability $\tfrac1n$. If the values are $1, 2, \ldots, n$:
+
+$$
+\mu = \frac{n+1}{2} \qquad\qquad \sigma^2 = \frac{n^2-1}{12}
+$$
+
+With a die: $\mu = 3.5$ and $\sigma^2 = \tfrac{35}{12} \approx 2.917$, the same as with the general formulas.
+
+## Critical thinking: with or without replacement {.unnumbered}
+
+In a class of 25 students there are 15 girls and 10 boys. Three are chosen and $X$ = "number of girls".
+
+| $x_i$ | 0 | 1 | 2 | 3 | $\mu$ | $\sigma$ |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| With replacement | $0.064$ | $0.288$ | $0.432$ | $0.216$ | $1.8$ | $0.849$ |
+| Without replacement | $0.0522$ | $0.2935$ | $0.4565$ | $0.1978$ | $1.8$ | $0.812$ |
+
+The mean is the same, but without replacement the spread is smaller: if two girls have already been chosen, fewer are available and the result "evens out". What changes is not the centre but the risk. Besides, without replacement the draws are **not independent**, and in section 5.3 that will decide whether you can use the binomial.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** Find $a$ so that the table is a probability function and calculate $F(2)$.
+
+| $x_i$ | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $a$ | $2a$ | $3a$ | $4a$ |
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$10a = 1$, so $a = 0.1$. $F(2) = 0.1 + 0.2 = 0.3$.
+:::
+
+**2.** An insurer charges €300 for a policy. With probability $0.02$ it will have to pay €10,000. What is the expected profit per policy? And the standard deviation?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The profit is $+300$ with probability $0.98$ and $300 - 10000 = -9700$ with probability $0.02$.
+
+$\mu = 300\cdot 0.98 - 9700 \cdot 0.02 = 100$ €.
+
+$\sigma = \sqrt{0.98\cdot 300^2 + 0.02 \cdot 9700^2 - 100^2} = 1400$ €.
+
+For the customer, insurance is an unfavourable game (they lose €100 on average), but it protects them from an enormous loss. The company makes money because it sells many policies.
+:::
+
+**3.** You pay €2 to roll a die. If you get a 6 you receive €10, otherwise nothing. Is it a fair game?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The net gain is $+8$ with probability $\tfrac16$ and $-2$ with probability $\tfrac56$. $\mu = \tfrac{8}{6} - \tfrac{10}{6} = -\tfrac13 \approx -0.33$ €. It is not fair: in the long run you lose 33 cents per game. For it to be fair ($\mu = 0$), the prize would have to be €12.
+:::
+
+**4.** Four coins are tossed and $X$ = "number of heads". Build the table and check that $\mu = 2$ and $\sigma = 1$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $1/16$ | $4/16$ | $6/16$ | $4/16$ | $1/16$ |
+
+$\mu = 2$; $\sum x_i^2 p_i = 5$; $\sigma^2 = 5 - 4 = 1$. The numbers 1, 4, 6, 4, 1 are those of Pascal's triangle: you have just worked out a $B(4,\,0.5)$ by hand.
+:::
+
+## Quick Review
+
+- **Relative frequency** gets close to probability when there are many repetitions.
+- **Probability function**: $p_i = P(X=x_i)$, with $0\le p_i\le 1$ and $\sum p_i = 1$.
+- **Distribution function**: $F(x) = P(X\le x)$; it accumulates and is step-shaped.
+- $\mu = \sum x_i p_i$ and $\sigma^2 = \sum x_i^2 p_i - \mu^2$.
+- The mean without the standard deviation does not describe a distribution well.
+- For discrete variables, $<$ and $\le$ are **not** the same.

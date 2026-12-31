@@ -1,0 +1,356 @@
+---
+title: "Tema 5.2 Distribucions de probabilitat discretes"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 02-distribucion-discreta
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Llei dels grans nombres, funció de probabilitat, funció de distribució, càlcul de probabilitats a partir de la taula, mitjana, variància i desviació típica d'una variable aleatòria discreta, amb exemples resolts, exercicis amb solució i applets.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja saps traduir els resultats d'un experiment a nombres. Ara **repartiràs la probabilitat** entre aquests nombres i resumiràs el repartiment amb dues quantitats: la mitjana i la desviació típica.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Per què les freqüències s'acosten a les probabilitats.
+2. Què és la **funció de probabilitat** i quines condicions ha de complir.
+3. Què és la **funció de distribució** $F(x)$ i com es fa servir.
+4. Com calcular la **mitjana**, la **variància** i la **desviació típica**.
+:::
+
+## La llei dels grans nombres
+
+::: {.callout-note}
+## Llei dels grans nombres (Jakob Bernoulli)
+
+En augmentar el nombre de repeticions $N$, la **freqüència relativa** d'un succés tendeix a estabilitzar-se al voltant d'un valor fix: la seva **probabilitat**.
+:::
+
+Es llança una moneda moltes vegades i es compten les cares:
+
+| Llançaments | 10 | 100 | 1000 | 10 000 |
+|---|:---:|:---:|:---:|:---:|
+| Cares | 6 | 52 | 489 | 5009 |
+| Freqüència relativa | $0{,}6$ | $0{,}52$ | $0{,}489$ | $0{,}5009$ |
+
+Les freqüències es van acostant a $0{,}5$. Així, el comportament **experimental** es converteix en un comportament **teòric**.
+
+### Applet · La llei dels grans nombres {.unnumbered}
+
+Tria un experiment i ves afegint llançaments.
+
+::: {#panel-grandes-numeros .applet-panel data-applet-est5="grandesNumeros"}
+:::
+
+## Funció de probabilitat
+
+Es llança 240 vegades un dau perfecte i s'obté la distribució **experimental** (esquerra). La distribució **teòrica** (dreta) diu què hauria de sortir:
+
+| Cara | Vegades | $h_i$ (experimental) | | $p_i$ (teòrica) | Vegades esperades |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 40 | $0{,}1667$ | | $1/6$ | 40 |
+| 2 | 39 | $0{,}1625$ | | $1/6$ | 40 |
+| 3 | 42 | $0{,}1750$ | | $1/6$ | 40 |
+| 4 | 38 | $0{,}1583$ | | $1/6$ | 40 |
+| 5 | 42 | $0{,}1750$ | | $1/6$ | 40 |
+| 6 | 39 | $0{,}1625$ | | $1/6$ | 40 |
+| Total | 240 | 1 | | 1 | 240 |
+
+::: {.callout-note}
+## Definició
+
+La **funció de probabilitat** d'una variable aleatòria discreta $X$ assigna a cada valor $x_i$ la seva probabilitat:
+
+$$
+p_i = P(X = x_i)
+$$
+
+i sempre compleix dues condicions:
+
+$$
+0 \le p_i \le 1 \qquad \text{i} \qquad \sum_i p_i = 1
+$$
+:::
+
+Per exemple, en llançar tres monedes, amb $X$ = «nombre de cares»:
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $1/8$ | $3/8$ | $3/8$ | $1/8$ |
+
+Comprovació: $\tfrac18 + \tfrac38 + \tfrac38 + \tfrac18 = 1$.
+
+Una distribució discreta es pot presentar com a **taula**, com a **fórmula** o com a **gràfica**. La gràfica és un **diagrama de barres**, no un histograma: les barres van separades perquè entre dos valors del recorregut no hi ha res. L'alçada de cada barra és la seva probabilitat.
+
+::: {.callout-tip}
+## Regla d'or
+
+Abans de calcular res, **suma la fila de probabilitats**. Si no dona 1, la resta de l'exercici no té sentit.
+:::
+
+### Exemple resolt: trobar un valor desconegut {.unnumbered}
+
+**Enunciat.** La taula defineix una funció de probabilitat. Troba $k$ i calcula $P(X \ge 2)$.
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}2$ | $0{,}3$ | $k$ | $0{,}1$ |
+
+**Pas 1.** Les probabilitats sumen 1: $0{,}2 + 0{,}3 + k + 0{,}1 = 1$, per tant $k = 0{,}4$.
+
+**Pas 2.** $P(X \ge 2) = P(X=2) + P(X=3) = 0{,}4 + 0{,}1 = 0{,}5$.
+
+**Comentari final.** Una taula amb una probabilitat negativa o més gran que 1 no és vàlida, per molt bé que sumi.
+
+## Funció de distribució
+
+::: {.callout-note}
+## Definició
+
+La **funció de distribució** acumula la probabilitat d'esquerra a dreta:
+
+$$
+F(x) = P(X \le x) = \sum_{x_i \le x} p_i
+$$
+
+Compleix $0 \le F(x) \le 1$, és creixent i esglaonada, i val 1 a partir del valor màxim.
+:::
+
+Amb les tres monedes:
+
+| $x_i$ | 0 | 1 | 2 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}125$ | $0{,}375$ | $0{,}375$ | $0{,}125$ |
+| $F(x_i)$ | $0{,}125$ | $0{,}5$ | $0{,}875$ | $1$ |
+
+## Calcular probabilitats
+
+Si $X$ pren valors enters, tot s'obté sumant $p_i$ o fent servir $F$:
+
+| L'enunciat diu… | Succés | Càlcul amb $F$ | Tres monedes |
+|---|:---:|:---:|:---:|
+| exactament $a$ | $X = a$ | $F(a) - F(a-1)$ | $P(X=2) = 0{,}375$ |
+| com a màxim $a$, no més d'$a$ | $X \le a$ | $F(a)$ | $P(X\le 2) = 0{,}875$ |
+| menys d'$a$ | $X < a$ | $F(a-1)$ | $P(X<2) = 0{,}5$ |
+| almenys $a$, com a mínim $a$ | $X \ge a$ | $1 - F(a-1)$ | $P(X\ge 2) = 0{,}5$ |
+| més d'$a$ | $X > a$ | $1 - F(a)$ | $P(X>2) = 0{,}125$ |
+| entre $a$ i $b$, inclosos | $a \le X \le b$ | $F(b) - F(a-1)$ | $P(1\le X\le 2) = 0{,}75$ |
+
+::: {.callout-warning}
+## Compte amb $<$ i $\le$
+
+En una variable discreta no és el mateix $P(X<2) = 0{,}5$ que $P(X\le 2) = 0{,}875$: la diferència és justament $P(X=2) = 0{,}375$. Fixa't també en l'$a-1$: es resta $F(a-1)$, no $F(a)$, perquè el valor $a$ sí que forma part del succés.
+:::
+
+## Mitjana, variància i desviació típica
+
+Es calculen com en estadística descriptiva, **canviant les freqüències relatives per probabilitats**.
+
+::: {.callout-note}
+## Fórmules
+
+$$
+\mu = \sum_i x_i\,p_i \qquad \sigma^2 = \sum_i x_i^2\,p_i - \mu^2 \qquad \sigma = \sqrt{\sigma^2}
+$$
+
+- La **mitjana** $\mu$, o **esperança matemàtica**, és el valor mitjà que s'espera obtenir en repetir l'experiment moltíssimes vegades.
+- La **desviació típica** $\sigma$ mesura quant s'allunyen els resultats d'aquesta mitjana.
+:::
+
+Amb el dau d'abans, comparem l'experiència amb el model:
+
+| | Experimental (240 tirades) | Teòrica |
+|---|---|---|
+| Mitjana | $\overline{x} = \sum x_i h_i = 3{,}50$ | $\mu = \sum x_i p_i = \dfrac{21}{6} = 3{,}5$ |
+| Variància | $15{,}15 - 3{,}50^2 = 2{,}90$ | $\dfrac{91}{6} - 3{,}5^2 = \dfrac{35}{12} \approx 2{,}92$ |
+
+::: {.callout-warning}
+## La mitjana no ha de ser un resultat possible
+
+Amb tres monedes, $\mu = 1{,}5$ cares, i és impossible treure mitja cara. La mitjana és el que surt de mitjana a llarg termini, no un resultat.
+:::
+
+### Exemple resolt: la mitjana no és suficient {.unnumbered}
+
+**Enunciat.** Dos jocs paguen els premis de la taula. Quin és més arriscat?
+
+| | Premis i probabilitats | $\mu$ | $\sum x_i^2p_i$ | $\sigma$ |
+|---|---|:---:|:---:|:---:|
+| Joc A | 4 € (0,25), 5 € (0,5), 6 € (0,25) | 5 € | $25{,}5$ | $\sqrt{0{,}5}\approx 0{,}71$ € |
+| Joc B | 1 € (0,25), 5 € (0,5), 9 € (0,25) | 5 € | $33$ | $\sqrt{8}\approx 2{,}83$ € |
+
+**Pas 1.** Les dues mitjanes són iguals: 5 €.
+
+**Pas 2.** La desviació típica de B és quatre vegades la d'A.
+
+**Comentari final.** Si només mires la mitjana, els dos jocs semblen idèntics. El joc B és molt més arriscat: els seus resultats s'allunyen més de la mitjana.
+
+### Exemple resolt: les avaries d'una màquina {.unnumbered}
+
+**Enunciat.** El nombre d'avaries mensuals d'una màquina té la distribució següent. Calcula: (a) la probabilitat d'almenys 2 avaries; (b) la d'entre 2 i 4; (c) la mitjana i la desviació típica.
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 | Σ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}35$ | $0{,}30$ | $0{,}20$ | $0{,}10$ | $0{,}05$ | 1 |
+| $F(x_i)$ | $0{,}35$ | $0{,}65$ | $0{,}85$ | $0{,}95$ | $1$ | |
+| $x_i p_i$ | 0 | $0{,}30$ | $0{,}40$ | $0{,}30$ | $0{,}20$ | $1{,}20$ |
+| $x_i^2 p_i$ | 0 | $0{,}30$ | $0{,}80$ | $0{,}90$ | $0{,}80$ | $2{,}80$ |
+
+**Pas 1.** $P(X \ge 2) = 1 - F(1) = 1 - 0{,}65 = 0{,}35$.
+
+**Pas 2.** $P(2 \le X \le 4) = F(4) - F(1) = 1 - 0{,}65 = 0{,}35$.
+
+**Pas 3.** $\mu = 1{,}2$ avaries al mes; $\sigma^2 = 2{,}80 - 1{,}2^2 = 1{,}36$; $\sigma = \sqrt{1{,}36} \approx 1{,}17$.
+
+**Comentari final.** A llarg termini la màquina s'avaria 1,2 vegades al mes. Un mes amb 4 avaries queda a $(4 - 1{,}2)/1{,}17 \approx 2{,}4$ desviacions típiques de la mitjana: és un mes anormalment dolent. Aquesta manera de mesurar distàncies s'anomenarà **tipificació** a l'apartat 5.5.
+
+::: {.callout-tip}
+## Per pujar nota: $E(aX+b)$
+
+Si cada avaria costa 150 € i a més hi ha una despesa fixa de 60 €, el cost és $C = 150X + 60$. En general:
+
+$$
+\mu_{aX+b} = a\,\mu + b \qquad\qquad \sigma_{aX+b} = |a|\,\sigma
+$$
+
+Aquí $E(C) = 150 \cdot 1{,}2 + 60 = 240$ € i $\sigma_C = 150 \cdot 1{,}17 \approx 175$ €. Sumar una quantitat fixa desplaça la distribució, però no la dispersa.
+:::
+
+### Applet · Funció de probabilitat pas a pas {.unnumbered}
+
+Escriu la teva pròpia taula o carrega un exemple.
+
+::: {#panel-funcion-probabilidad .applet-panel data-applet-est5="funcionProbabilidad"}
+:::
+
+## Exercicis de classe
+
+**Exercici 1.** Calcula la mitjana, la variància i la desviació típica de la variable $X$:
+
+| $x_i$ | 1 | 3 | 4 |
+|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}3$ | $0{,}4$ | $0{,}3$ |
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+| $x_i$ | $p_i$ | $x_i p_i$ | $x_i^2 p_i$ |
+|:---:|:---:|:---:|:---:|
+| 1 | $0{,}3$ | $0{,}3$ | $0{,}3$ |
+| 3 | $0{,}4$ | $1{,}2$ | $3{,}6$ |
+| 4 | $0{,}3$ | $1{,}2$ | $4{,}8$ |
+| Σ | 1 | $2{,}7$ | $8{,}7$ |
+
+$\mu = 2{,}7$; $\sigma^2 = 8{,}7 - 2{,}7^2 = 1{,}41$; $\sigma = \sqrt{1{,}41} \approx 1{,}19$.
+:::
+
+**Exercici 2.** La funció de probabilitat de $X$ ve donada per la taula. Sabent que $P(X\le 2) = 0{,}7$ i $P(X \ge 2) = 0{,}75$, troba $\mu$ i $\sigma$.
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $0{,}1$ | $a$ | $b$ | $c$ | $0{,}2$ |
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+S'escriuen les tres condicions:
+
+$$
+0{,}1+a+b+c+0{,}2 = 1 \qquad 0{,}1+a+b = 0{,}7 \qquad b+c+0{,}2 = 0{,}75
+$$
+
+D'aquí surten $a = 0{,}15$, $b = 0{,}45$ i $c = 0{,}1$.
+
+$\mu = 2{,}15$; $\sum x_i^2 p_i = 6{,}05$; $\sigma^2 = 6{,}05 - 2{,}15^2 = 1{,}4275$; $\sigma \approx 1{,}19$.
+:::
+
+## Un primer model: la uniforme discreta
+
+$X$ segueix una distribució **uniforme discreta** quan pren $n$ valors, tots amb la mateixa probabilitat $\tfrac1n$. Si els valors són $1, 2, \ldots, n$:
+
+$$
+\mu = \frac{n+1}{2} \qquad\qquad \sigma^2 = \frac{n^2-1}{12}
+$$
+
+Amb un dau: $\mu = 3{,}5$ i $\sigma^2 = \tfrac{35}{12} \approx 2{,}917$, el mateix que amb les fórmules generals.
+
+## Pensament crític: amb reposició o sense {.unnumbered}
+
+En una classe de 25 estudiants hi ha 15 noies i 10 nois. Se'n trien 3 i $X$ = «nombre de noies».
+
+| $x_i$ | 0 | 1 | 2 | 3 | $\mu$ | $\sigma$ |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Amb reposició | $0{,}064$ | $0{,}288$ | $0{,}432$ | $0{,}216$ | $1{,}8$ | $0{,}849$ |
+| Sense reposició | $0{,}0522$ | $0{,}2935$ | $0{,}4565$ | $0{,}1978$ | $1{,}8$ | $0{,}812$ |
+
+La mitjana és la mateixa, però sense reposició la dispersió és menor: si ja han sortit dues noies, en queden menys de disponibles i el resultat es «compensa». El que canvia no és el centre, sinó el risc. A més, sense reposició les extraccions **no són independents**, i això decidirà a l'apartat 5.3 si pots fer servir la binomial.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Determina $a$ perquè la taula sigui una funció de probabilitat i calcula $F(2)$.
+
+| $x_i$ | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $a$ | $2a$ | $3a$ | $4a$ |
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$10a = 1$, per tant $a = 0{,}1$. $F(2) = 0{,}1 + 0{,}2 = 0{,}3$.
+:::
+
+**2.** Una asseguradora cobra 300 € per una pòlissa. Amb probabilitat $0{,}02$ haurà de pagar 10 000 €. Quin és el benefici esperat per pòlissa? I la desviació típica?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El benefici és $+300$ amb probabilitat $0{,}98$ i $300 - 10000 = -9700$ amb probabilitat $0{,}02$.
+
+$\mu = 300\cdot 0{,}98 - 9700 \cdot 0{,}02 = 100$ €.
+
+$\sigma = \sqrt{0{,}98\cdot 300^2 + 0{,}02 \cdot 9700^2 - 100^2} = 1400$ €.
+
+Per al client l'assegurança és un joc desfavorable (perd 100 € de mitjana), però el protegeix d'una pèrdua enorme. L'empresa hi guanya perquè ven moltes pòlisses.
+:::
+
+**3.** Pagues 2 € per llançar un dau. Si surt 6 cobres 10 €, i si no, res. És un joc just?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El guany net és $+8$ amb probabilitat $\tfrac16$ i $-2$ amb probabilitat $\tfrac56$. $\mu = \tfrac{8}{6} - \tfrac{10}{6} = -\tfrac13 \approx -0{,}33$ €. No és just: es perden 33 cèntims per partida a llarg termini. Perquè fos just ($\mu = 0$), el premi hauria de ser de 12 €.
+:::
+
+**4.** Es llancen quatre monedes i $X$ = «nombre de cares». Construeix la taula i comprova que $\mu = 2$ i $\sigma = 1$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+| $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_i$ | $1/16$ | $4/16$ | $6/16$ | $4/16$ | $1/16$ |
+
+$\mu = 2$; $\sum x_i^2 p_i = 5$; $\sigma^2 = 5 - 4 = 1$. Els nombres 1, 4, 6, 4, 1 són els del triangle de Pascal: acabes de calcular a mà una $B(4;\,0{,}5)$.
+:::
+
+## Repàs ràpid
+
+- La **freqüència relativa** s'acosta a la probabilitat en repetir moltes vegades.
+- **Funció de probabilitat**: $p_i = P(X=x_i)$, amb $0\le p_i\le 1$ i $\sum p_i = 1$.
+- **Funció de distribució**: $F(x) = P(X\le x)$; acumula i és esglaonada.
+- $\mu = \sum x_i p_i$ i $\sigma^2 = \sum x_i^2 p_i - \mu^2$.
+- La mitjana sense la desviació típica no descriu bé una distribució.
+- En variables discretes, $<$ i $\le$ **no** són el mateix.

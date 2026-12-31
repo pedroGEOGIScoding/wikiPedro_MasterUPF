@@ -1,0 +1,244 @@
+---
+title: "Topic 5.6 Characteristic intervals"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 06-intervalos-caracteristicos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Characteristic intervals of a normal distribution, critical values 1.645, 1.96 and 2.575, the 68-95-99.7 rule, unusual values, inverse problems and a PAU-style question, with examples, exercises with solutions and an applet.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+So far you asked: "what is the probability that a pear weighs between 150 and 230 g?". Now we turn it around: "between which two weights lies the **central 95%** of the pears?".
+
+::: {.callout-important}
+## What you will learn here
+
+1. What a **characteristic interval** is.
+2. Where the values **1.645**, **1.96** and **2.575** come from.
+3. The **68 – 95 – 99.7** rule and how to detect unusual data.
+4. How to solve the inverse problem: finding $\mu$ and $\sigma$ from the interval.
+:::
+
+## Definition
+
+The **characteristic interval** with probability $p=1-\alpha$ is the interval **centred at the mean** that contains that probability:
+
+$$
+P\left(\mu-z_{\alpha/2}\,\sigma<X<\mu+z_{\alpha/2}\,\sigma\right)=1-\alpha
+$$
+
+| Symbol | Meaning |
+|:---:|---|
+| $1-\alpha$ | Central probability that lies inside |
+| $\alpha$ | Total probability that lies outside |
+| $\alpha/2$ | Probability of each tail, by symmetry |
+| $z_{\alpha/2}$ | Critical value: it leaves an area $\alpha/2$ to its right |
+| $E=z_{\alpha/2}\,\sigma$ | Margin or half-width of the interval |
+
+### Where the critical value comes from {.unnumbered}
+
+For $95\%$: $\alpha=0.05$ lies outside, so each tail holds $0.025$. In the table you do **not** look up $0.025$, but the cumulative area $1-0.025=0.975$, which corresponds to $z=1.96$.
+
+| Central probability | $\alpha$ | Look up $1-\alpha/2$ in the table | $z_{\alpha/2}$ |
+|:---:|:---:|:---:|:---:|
+| $80\%$ | $0.20$ | $0.90$ | $1.282$ |
+| $\mathbf{90\%}$ | $0.10$ | $0.95$ | $\mathbf{1.645}$ |
+| $\mathbf{95\%}$ | $0.05$ | $0.975$ | $\mathbf{1.96}$ |
+| $98\%$ | $0.02$ | $0.99$ | $2.326$ |
+| $\mathbf{99\%}$ | $0.01$ | $0.995$ | $\mathbf{2.575}$ |
+
+::: {.callout-tip}
+## To memorise
+
+$90\%\to 1.645$; $95\%\to 1.96$; $99\%\to 2.575$. The PAU exam also uses $2.58$ for $99\%$. More probability requires a **wider** interval.
+:::
+
+## How it is calculated
+
+1. Write down the model: $X\sim N(\mu,\sigma)$.
+2. Identify the central probability $1-\alpha$.
+3. Calculate what lies outside and split it between the two tails, $\alpha/2$.
+4. Look up $1-\alpha/2$ in the table to obtain $z_{\alpha/2}$.
+5. Apply $\left(\mu-z_{\alpha/2}\,\sigma,\ \mu+z_{\alpha/2}\,\sigma\right)$.
+6. Interpret the interval in context, with units.
+
+### Applet · Characteristic intervals {.unnumbered}
+
+Choose the mean, the standard deviation and the central probability.
+
+::: {#panel-intervalos .applet-panel data-applet-est5="intervalos"}
+:::
+
+## The 68 – 95 – 99.7 rule
+
+| Interval | Probability (table) | Outside the interval |
+|:---:|:---:|:---:|
+| $\mu\pm\sigma$ | $0.6826$ | $31.74\%$ |
+| $\mu\pm2\sigma$ | $0.9544$ | $4.56\%$ |
+| $\mu\pm3\sigma$ | $0.9974$ | $0.26\%$ |
+
+A calculator gives $68.27\%$, $95.45\%$ and $99.73\%$. It works for **any** normal:
+
+- A value with $|z|>2$ is unusual (less than $5\%$).
+- A value with $|z|>3$ is very rare and deserves checking.
+
+::: {.callout-warning}
+## "Rare" does not mean "impossible" or "wrong"
+
+An extreme value can be real: an exceptional person, a change in a process or a measurement error. Statistics requires you to investigate; it does not allow you to delete inconvenient data.
+:::
+
+### Worked example: classifying years by rainfall {.unnumbered}
+
+**Question.** The annual rainfall in an area follows a $N(450,80)$ in mm. How can the years be classified?
+
+| Rainfall in the year | Interval | Classification |
+|:---:|:---:|---|
+| Between $\mu-\sigma$ and $\mu+\sigma$ | $370$ to $530$ mm | Normal year |
+| Between $\mu+\sigma$ and $\mu+2\sigma$ | $530$ to $610$ mm | Rainy |
+| More than $\mu+2\sigma$ | More than $610$ mm | Very rainy |
+| Between $\mu-2\sigma$ and $\mu-\sigma$ | $290$ to $370$ mm | Dry |
+| Less than $\mu-2\sigma$ | Less than $290$ mm | Very dry |
+
+## Worked examples
+
+### Worked example: the pears {.unnumbered}
+
+**Question.** The weight of the pears from an orchard follows a $N(190,35)$ in grams. (a) What percentage weighs between 150 and 180 g? (b) Find the $95\%$ characteristic interval.
+
+**Step 1.** $P(150<X<180)=P(-1.14<Z<-0.29)=0.3859-0.1271\approx 0.2588$, that is $25.88\%$.
+
+**Step 2.** For $95\%$, $z_{\alpha/2}=1.96$.
+
+**Step 3.** $190\pm 1.96\cdot 35=(121.4,\ 258.6)$ g.
+
+**Final comment.** According to the model, $95\%$ of the pears weigh between $121.4$ and $258.6$ g; $2.5\%$ weigh less and $2.5\%$ weigh more.
+
+| Central probability | Calculation | Interval (g) |
+|:---:|:---:|:---:|
+| $90\%$ | $190\pm1.645\cdot35$ | $(132.4,\ 247.6)$ |
+| $95\%$ | $190\pm1.96\cdot35$ | $(121.4,\ 258.6)$ |
+| $99\%$ | $190\pm2.575\cdot35$ | $(99.9,\ 280.1)$ |
+
+::: {.callout-note}
+## Critical thinking
+
+Which of the three is "better"? None in the abstract. The $99\%$ one covers more pears, but it is less precise because it is wider. The choice depends on the consequences of leaving values outside: selecting fruit is not the same as setting the safety margin of an industrial part.
+:::
+
+### Worked example: an inverse problem with salaries {.unnumbered}
+
+**Question.** The salaries in a company are normal and the central $99\%$ lies in $(1150,\ 1750)$ €. Find $\mu$ and $\sigma$.
+
+**Step 1.** The mean is the centre: $\mu=\dfrac{1150+1750}{2}=1450$ €.
+
+**Step 2.** The margin is $E=1750-1450=300$.
+
+**Step 3.** For $99\%$, $2.575\,\sigma=300$, so $\sigma\approx 116.5$ €.
+
+**Step 4.** Check: $1450\pm 2.575\cdot 116.5\approx 1450\pm 300$.
+
+### Worked example: unknown mean {.unnumbered}
+
+**Question.** $X\sim N(\mu,5)$ has $(10.2,\ 29.8)$ as its $95\%$ interval. Find $\mu$.
+
+**Step 1.** $\mu=\dfrac{10.2+29.8}{2}=20$.
+
+**Step 2.** Check: the margin is $9.8$ and $1.96\cdot 5=9.8$.
+
+### Worked example: a suspicious bottle? {.unnumbered}
+
+**Question.** The contents of some bottles follow a $N(500,4)$ in ml. Is it normal to find one with 490 ml?
+
+**Step 1.** $95\%$ interval: $500\pm 1.96\cdot 4=(492.16,\ 507.84)$ ml.
+
+**Step 2.** $490$ lies outside: according to the model, it is an unusual result.
+
+**Final comment.** It may be a rare chance event, a badly calibrated machine, a measurement error or an unsuitable model. The conclusion is not "the machine is broken", but "the process should be checked".
+
+## PAU-style question
+
+### PAU: the weight of cows {.unnumbered}
+
+Catalonia PAU 2025, June (adapted).
+
+**Question.** The weight of the cows on a farm follows a $N(580,25)$ in kg. Calculate the probability that a cow weighs between 531 and 629 kg.
+
+**Step 1.** Standardise:
+
+$$
+P(531\le X\le 629)=P\!\left(\frac{531-580}{25}\le Z\le\frac{629-580}{25}\right)=P(-1.96\le Z\le 1.96)
+$$
+
+**Step 2.** $P(-1.96\le Z\le 1.96)=0.95$.
+
+**Final comment.** It is the $95\%$ characteristic interval: $580\pm1.96\cdot25$. The question usually gives $P(-1.96\le Z\le1.96)=0.95$ and $P(-2.58\le Z\le2.58)=0.99$: you have to **recognise them** when you standardise.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** Find the $90\%$ characteristic interval of $X\sim N(6.2,\,0.8)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$6.2\pm 1.645\cdot 0.8=6.2\pm 1.316$, that is, $(4.884,\ 7.516)$.
+:::
+
+**2.** Find the $98\%$ characteristic interval of $Z\sim N(0,1)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\alpha/2=0.01$, look up $0.99$ and $z=2.326$: $(-2.326,\ 2.326)$.
+:::
+
+**3.** If $X\sim N(75,5)$, what percentage of values lies outside $(65,85)$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It is $\mu\pm2\sigma$. $95.44\%$ lies inside, so $4.56\%$ lies outside (with a calculator, $4.55\%$).
+:::
+
+**4.** Heights follow a $N(170,8)$ in cm. Is a student of 197 cm unusual according to the three standard deviations criterion?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=\dfrac{197-170}{8}=3.375>3$. Yes: it is very infrequent, although not impossible.
+:::
+
+**5.** Two processes A and B have mean 100; A has $\sigma=2$ and B, $\sigma=10$. Calculate their $95\%$ intervals and decide which is more stable.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+A: $(96.08,\ 103.92)$. B: $(80.4,\ 119.6)$. A is more stable: for the same probability, its interval is much narrower.
+:::
+
+**6.** What is wrong with this sentence: "I have calculated a 95% characteristic interval for height and therefore I have a 95% confidence interval for the population mean"?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It confuses two things. The **characteristic** interval contains $95\%$ of the **individual values**. The **confidence** interval estimates an unknown **mean** from a sample and has a different formula.
+:::
+
+## Quick Review
+
+- Characteristic interval: $\mu\pm z_{\alpha/2}\,\sigma$.
+- $1.645$ (90%), $1.96$ (95%), $2.575$ (99%).
+- More probability or more $\sigma$: wider interval.
+- These critical values are the basis of the confidence intervals in the inference topic.

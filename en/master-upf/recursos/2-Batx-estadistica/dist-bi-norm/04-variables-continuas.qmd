@@ -1,0 +1,289 @@
+---
+title: "Topic 5.4 Continuous variables and density functions"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 04-variables-continuas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: From discrete to continuous variables, from the histogram to the density function, probability as area, the continuous uniform distribution, the distribution function, mean and standard deviation, with examples, exercises with solutions and applets.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+So far the variables **counted**: heads, correct answers, defective parts. Now they are going to **measure**: heights, times, weights. We are entering continuous distributions.
+
+::: {.callout-important}
+## What you will learn here
+
+1. What makes a **continuous** variable different from a discrete one.
+2. What a **density function** is.
+3. Why a probability is an **area** and why $P(X=a)=0$.
+4. How to calculate probabilities with the **uniform** distribution.
+:::
+
+::: {.callout-note}
+## Why the binomial before the normal?
+
+We go from the **discrete** (counted) to the **continuous** (measured). Besides, historically the normal was born as a way of approximating the binomial when the number of trials is very large.
+:::
+
+## Discrete and continuous
+
+A random variable is **continuous** when it can take any real value in one or more intervals. Between 170 cm and 171 cm there is not only $170.1$: there is also $170.01$, $170.001$… That is why probability can no longer be shared out in bars: it is shared out over **intervals**.
+
+| Feature | Discrete variable | Continuous variable |
+|---|---|---|
+| How it is obtained | By counting | By measuring |
+| Possible values | Isolated, finite or countable | All those in an interval |
+| Example | Number of mistakes in an exam | Time taken to finish it |
+| Representation | Separate bars | Curve with no jumps |
+| Probability of a point | Can be positive | Always 0 |
+| Probability | Sum of bar heights | Area under a curve |
+| Symbols $<$ and $\le$ | Can change the result | Give the same result |
+
+::: {.callout-warning}
+## Do not confuse "continuous" with "having decimals"
+
+A mark stored with two decimal places can only be $0.00$; $0.01$; …; $10.00$. Strictly speaking it is discrete, although it can be **modelled** as continuous because the jumps are very small.
+:::
+
+::: {.callout-note}
+## To discuss
+
+Is age discrete or continuous? In completed years it is discrete; measured with full precision it is continuous. It also depends on how we measure it and on the model we choose.
+:::
+
+## From the histogram to the density function
+
+If we measure the height of many people and draw a histogram with narrower and narrower intervals, the outline approaches a **curve**. That ideal curve is the **density function** $f(x)$.
+
+::: {.callout-tip}
+## Key idea
+
+In the histogram, the frequency of an interval is the **area** of its rectangle. On the curve, the probability of an interval is the **area under the curve**.
+:::
+
+### Applet · From the histogram to the curve {.unnumbered}
+
+Increase the number of people and narrow the intervals at the same time.
+
+::: {#panel-histograma .applet-panel data-applet-est5="histograma"}
+:::
+
+## The density function
+
+A function $f(x)$ is the **density function** of a continuous variable $X$ if:
+
+1. $f(x) \ge 0$ for every $x$ (the curve never goes below the axis).
+2. The **total area** under the curve equals $1$.
+
+And then:
+
+$$
+P(a \le X \le b) = \text{area under } f \text{ between } a \text{ and } b
+$$
+
+In higher courses this area is written $\displaystyle\int_a^b f(x)\,dx$. In this topic there is no need to integrate: geometric figures or tables are enough.
+
+::: {.callout-warning}
+## Density is not probability
+
+$f(175)$ is **not** the probability of measuring exactly 175 cm: it is a height. It can even be greater than 1 if the curve is very narrow. What equals 1 is the **total area**.
+:::
+
+### The probability of one value is zero {.unnumbered}
+
+A single point is a "rectangle" of width 0, so $P(X=a)=0$. Therefore:
+
+$$
+P(a<X<b) = P(a\le X\le b) = P(a<X\le b) = P(a\le X<b)
+$$
+
+It does not mean that the value is impossible: it means that, among infinitely many values, a single one has no area.
+
+| Situation | Discrete $X$ | Continuous $Y$ |
+|---|---|---|
+| Probability at a point | $P(X=2)$ can be $0.4$ | $P(Y=2)=0$ |
+| Strict sign | In general $P(X<2)\ne P(X\le 2)$ | $P(Y<2)=P(Y\le 2)$ |
+| Interval | Bars are added | An area is calculated |
+
+### Same width, different probability {.unnumbered}
+
+The area depends on the **width** and on the **height**. Two intervals of the same length can have very different probabilities if the curve does not have the same height on both. A narrow interval near the centre can have more probability than a wide one in a tail.
+
+## The continuous uniform distribution
+
+$X \sim U(a,b)$ when all intervals of the same length inside $[a,b]$ have the same probability. Its density is a rectangle:
+
+$$
+f(x)=\begin{cases}\dfrac{1}{b-a} & \text{if } a\le x\le b\\[2mm] 0 & \text{elsewhere}\end{cases}
+$$
+
+The height is $\dfrac{1}{b-a}$ so that the total area is $(b-a)\cdot\dfrac{1}{b-a}=1$. So, for an interval $[c,d]$ contained in $[a,b]$:
+
+$$
+P(c\le X\le d) = \frac{d-c}{b-a} = \frac{\text{favourable length}}{\text{total length}}
+$$
+
+### Worked example: the bus {.unnumbered}
+
+**Question.** A bus arrives at some time between 8:00 and 8:20, all times being equally likely. $X$ = "minutes of waiting". Calculate the probability of waiting (a) between 5 and 12 minutes; (b) less than 5; (c) exactly 8.
+
+**Step 1.** $X \sim U(0,20)$ and $f(x)=\tfrac{1}{20}$.
+
+**Step 2.** $P(5\le X\le 12) = 7\cdot\tfrac{1}{20} = 0.35$.
+
+**Step 3.** $P(X<5) = \tfrac{5}{20} = 0.25$.
+
+**Step 4.** $P(X=8)=0$.
+
+**Final comment.** Always draw the rectangle and shade the region asked for: the calculation is base times height.
+
+### Worked example: finding the constant {.unnumbered}
+
+**Question.** $f(x)=k$ if $0\le x\le 4$ (and 0 outside). Find $k$ and calculate $P(1<X<3.5)$.
+
+**Step 1.** The total area must equal 1: $4\cdot k = 1$, so $k = \tfrac14$.
+
+**Step 2.** $P(1<X<3.5) = (3.5-1)\cdot\tfrac14 = 0.625$.
+
+### Worked example: the contents of a bottle {.unnumbered}
+
+**Question.** The contents of a bottle are assumed to be uniform between 498 ml and 502 ml. Calculate $P(499\le X\le 501)$, $P(X<499)$, $P(X>500)$ and $P(X=500)$.
+
+**Step 1.** $X\sim U(498,502)$ and $f(x)=\tfrac14$.
+
+**Step 2.** $P(499\le X\le 501) = \tfrac24 = 0.5$.
+
+**Step 3.** $P(X<499) = \tfrac14 = 0.25$ and $P(X>500) = \tfrac24 = 0.5$.
+
+**Step 4.** $P(X=500)=0$.
+
+### Worked example: triangular density {.unnumbered}
+
+**Question.** $f(x)=2x$ if $0\le x\le 1$. Calculate $P(X\le 0.5)$ and $P(0.2<X\le 0.7)$.
+
+**Step 1.** It is a density: it is positive and the triangle has area $\tfrac{1\cdot 2}{2}=1$.
+
+**Step 2.** $P(X\le 0.5)$ is a triangle with base $0.5$ and height $f(0.5)=1$: $\tfrac{0.5\cdot 1}{2}=0.25$.
+
+**Step 3.** $P(0.2<X\le 0.7)$ is a trapezium with heights $0.4$ and $1.4$: $\tfrac{0.4+1.4}{2}\cdot 0.5 = 0.45$.
+
+### Applet · Probability is an area {.unnumbered}
+
+Choose a density and move the ends of the interval.
+
+::: {#panel-densidad .applet-panel data-applet-est5="densidad"}
+:::
+
+::: {.callout-note}
+## Critical thinking
+
+Is the uniform model reasonable for a filling machine? In general, no: a well-calibrated machine fills many bottles close to 500 ml and few close to the ends. The uniform distribution is useful for learning the idea of area; for manufacturing errors the **normal** is usually more realistic. Choose the model because of the evidence, not for convenience.
+:::
+
+## Distribution function, mean and standard deviation
+
+The **distribution function** is, as before, $F(x)=P(X\le x)$, but now it is not a staircase: it is a continuous increasing curve. For the bus:
+
+$$
+F(x)=\begin{cases}0 & \text{if } x<0\\ \dfrac{x}{20} & \text{if } 0\le x\le 20\\ 1 & \text{if } x>20\end{cases}
+$$
+
+With it:
+
+$$
+P(a\le X\le b)=F(b)-F(a)\qquad P(X>a)=1-F(a)
+$$
+
+::: {.callout-tip}
+## Compare with the discrete case
+
+In a discrete variable with integer values, $P(a\le X\le b)=F(b)-F(a-1)$. In a continuous one the $-1$ disappears because $P(X=a)=0$.
+:::
+
+The mean $\mu$ and the standard deviation $\sigma$ mean the same as before (centre and spread). In general they are calculated with integrals, so in this course they are given by the model. For the uniform distribution:
+
+$$
+\mu=\frac{a+b}{2}\qquad \sigma^2=\frac{(b-a)^2}{12}\qquad \sigma=\frac{b-a}{\sqrt{12}}
+$$
+
+For the bus, $\mu = 10$ minutes and $\sigma = \tfrac{20}{\sqrt{12}} \approx 5.77$ minutes. You will wait 10 minutes **on average**, not every day.
+
+## Procedure for continuous variables
+
+1. **Define** the variable, with its units.
+2. **Identify** the interval of possible values.
+3. **Write** or draw the density.
+4. **Translate** the question into an interval of $X$.
+5. **Draw** and shade the area asked for.
+6. **Calculate** the area (uniform: base times height; normal: standardise and use the table).
+7. **Interpret** the result in context.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** The waiting time to log into a platform is uniform between 0 and 12 seconds. Calculate $P(X<3)$, $P(4\le X\le 10)$ and $P(X=7)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$X\sim U(0,12)$. $P(X<3)=\tfrac{3}{12}=0.25$; $P(4\le X\le 10)=\tfrac{6}{12}=0.5$; $P(X=7)=0$.
+:::
+
+**2.** The length of a part follows a $U(9.8,\,10.2)$ cm. What is the probability that it lies outside the interval $[9.9,\,10.1]$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$P(9.9\le X\le 10.1)=\tfrac{0.2}{0.4}=0.5$, so the probability of lying outside is $1-0.5=0.5$.
+:::
+
+**3.** Which one can be a density on $[0,2]$? A: $f(x)=0.4$; B: $f(x)=0.5$; C: $f(x)=-0.5$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Only B: it is non-negative and its area is $2\cdot 0.5=1$. In A the area is $0.8$ and C takes negative values.
+:::
+
+**4.** Are $P(2<X<6)$, $P(2\le X<6)$, $P(2<X\le 6)$ and $P(2\le X\le 6)$ equal if $X$ is continuous?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Yes. Only the ends change, and $P(X=2)=P(X=6)=0$.
+:::
+
+**5.** Someone says: "Since the probability that a light bulb lasts exactly 1000 hours is 0, none will last 1000 hours". Correct this.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+In a continuous variable, any isolated value has probability 0 because its area is zero, but it is not impossible. Besides, the lifetime observed depends on the precision with which it is measured.
+:::
+
+**6.** Give an example in which the uniform model is reasonable and another in which it is not.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Sample answer. Reasonable: the instant of a call generated at random within a time slot. Not reasonable: heights, because they cluster around a central value.
+:::
+
+## Quick Review
+
+- Continuous: it is **measured**; probability is assigned to **intervals**.
+- $f(x)\ge 0$ and the total area equals $1$.
+- $P(a\le X\le b)$ is an **area**; $P(X=a)=0$.
+- Uniform: favourable length over total length.
+- The next curve is the most important one: the **Gaussian bell curve**.

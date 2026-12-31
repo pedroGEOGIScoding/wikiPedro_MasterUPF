@@ -1,0 +1,252 @@
+---
+title: "Tema 5.5 La distribución normal y su tabla"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 05-1-distribucion-normal
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: La campana de Gauss, sus propiedades, el papel de la media y la desviación típica, la normal estándar N(0,1), la lectura de la tabla y los casos de cálculo de probabilidades, con ejemplos, ejercicios con solución y applets.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Muchos fenómenos que se miden se agrupan alrededor de un valor central: hay pocas personas muy bajas o muy altas y muchas cerca de la media. El dibujo de ese patrón es la **campana de Gauss**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué es una **distribución normal** $N(\mu,\sigma)$ y qué propiedades tiene.
+2. Qué cambia en la campana al variar $\mu$ y $\sigma$.
+3. A leer la **tabla de la normal estándar** $N(0,1)$.
+4. A calcular **cualquier área** con la simetría y el suceso contrario.
+:::
+
+## Por qué es tan importante
+
+Estaturas, pesos, errores de medida o notas de un examen numeroso suelen tener forma de campana. El motivo es el **teorema central del límite**: cuando una variable es la suma de muchos efectos pequeños e independientes (herencia, alimentación, clima…), su distribución se aproxima a una normal.
+
+::: {.callout-note}
+## Un poco de historia
+
+- **De Moivre** (1733) aproxima la binomial mediante una curva.
+- **Laplace** y **Gauss** (finales del siglo XVIII y principios del XIX) la usan para los errores de medida. Por eso se llama campana de Gauss.
+- **Galton** (1873) construye un tablero de clavos que muestra cómo la suma de muchos azares produce una campana.
+:::
+
+::: {.callout-warning}
+## No todo es normal
+
+La renta de las familias, por ejemplo, es muy asimétrica: hay pocas rentas muy altas. Un modelo no es una etiqueta automática: hay que mirar los datos, el histograma y el contexto.
+:::
+
+## La distribución normal $N(\mu,\sigma)$
+
+Una variable continua $X$ sigue una **distribución normal** de media $\mu$ y desviación típica $\sigma$, $X\sim N(\mu,\sigma)$, si su función de densidad es:
+
+$$
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}
+$$
+
+No vamos a usar esta fórmula para calcular áreas (haría falta integrar), pero muestra que hay **infinitas normales**: una para cada pareja $\mu$ y $\sigma>0$.
+
+| Tipo de característica | Ejemplos |
+|---|---|
+| Morfológica | Altura, peso, envergadura, cociente intelectual |
+| Fisiológica | Efecto de una dosis, respuesta a un tratamiento |
+| Sociológica | Consumo de un producto, puntuación en una prueba |
+| Física | Duración de bombillas, errores de medida, resistencia de materiales |
+
+: Fenómenos que, en determinadas condiciones, pueden modelizarse con una normal
+
+## Propiedades de la curva
+
+1. Está definida en toda la recta real y siempre es positiva.
+2. Es **simétrica** respecto de la recta $x=\mu$: media, mediana y moda coinciden.
+3. Crece hasta $x=\mu$, donde tiene el **máximo**, y después decrece.
+4. Tiene **puntos de inflexión** en $x=\mu-\sigma$ y $x=\mu+\sigma$.
+5. El eje $OX$ es una asíntota: la curva se acerca sin tocarlo.
+6. El área total es $1$: hay $0{,}5$ a cada lado de $\mu$.
+
+### Qué controlan $\mu$ y $\sigma$ {.unnumbered}
+
+| Parámetro | Qué controla | Si aumenta… |
+|:---:|---|---|
+| $\mu$ | La posición horizontal | La campana se desplaza a la derecha |
+| $\sigma$ | La dispersión o anchura | La campana se ensancha y se aplana |
+
+Por ejemplo, $X\sim N(100,15)$ e $Y\sim N(100,5)$ tienen la misma media, pero $Y$ está mucho más concentrada. El intervalo $[85,\,115]$ abarca **una** desviación típica a cada lado en $X$ y **tres** en $Y$. La misma distancia significa cosas distintas según $\sigma$.
+
+### Las áreas que conviene recordar {.unnumbered}
+
+| Intervalo | Probabilidad aproximada | Reparto a cada lado de $\mu$ |
+|:---:|:---:|---|
+| $\mu\pm\sigma$ | $68{,}26\,\%$ | $34{,}13\,\%$ |
+| $\mu\pm2\sigma$ | $95{,}44\,\%$ | $34{,}13\,\% + 13{,}59\,\%$ |
+| $\mu\pm3\sigma$ | $99{,}74\,\%$ | $34{,}13\,\% + 13{,}59\,\% + 2{,}15\,\%$ |
+
+::: {.callout-note}
+## Pequeñas diferencias de redondeo
+
+Estos valores son los que salen con la tabla de cuatro decimales. Una calculadora da $68{,}27\,\%$, $95{,}45\,\%$ y $99{,}73\,\%$, y sumando los trozos redondeados del dibujo clásico se obtiene $99{,}72\,\%$.
+:::
+
+### Applet · La campana de Gauss {.unnumbered}
+
+Cambia $\mu$ y $\sigma$ y compara la curva con la de referencia.
+
+::: {#panel-campana .applet-panel data-applet-est5="campana"}
+:::
+
+## La normal estándar $N(0,1)$
+
+No puede haber una tabla para cada una de las infinitas normales. Se tabula **una sola**, la más sencilla: la de media $0$ y desviación típica $1$. Se escribe $Z\sim N(0,1)$.
+
+La tabla da el **área a la izquierda** de cada valor $a\ge 0$:
+
+$$
+\Phi(a)=P(Z\le a)
+$$
+
+::: {.callout-tip}
+## Cómo se lee
+
+- La **fila** contiene las unidades y las décimas.
+- La **columna** contiene las centésimas.
+- La casilla de cruce es $P(Z\le z)$.
+
+Para $z=1{,}45$: fila $1{,}4$ y columna $0{,}05$, así que $P(Z\le 1{,}45)=0{,}9265$.
+:::
+
+| $z$ | $0{,}04$ | $0{,}05$ | $0{,}06$ |
+|:---:|:---:|:---:|:---:|
+| $1{,}3$ | $0{,}9099$ | $0{,}9115$ | $0{,}9131$ |
+| $1{,}4$ | $0{,}9251$ | $\mathbf{0{,}9265}$ | $0{,}9279$ |
+| $1{,}5$ | $0{,}9382$ | $0{,}9394$ | $0{,}9406$ |
+
+En la PAU, los valores de la tabla que necesitas suelen venir en el enunciado. La tabla completa está en el [apartado 5.8](08-pau-resumen-actividades.qmd).
+
+### Applet · La tabla interactiva {.unnumbered}
+
+Escribe un valor de $z$ para ver su fila, su columna y el área. También puedes buscar al revés: de una probabilidad a $z$.
+
+::: {#panel-tabla-normal .applet-panel data-applet-est5="tablaNormal"}
+:::
+
+Si quieres otra tabla interactiva, puedes usar la de [ProbLab Tools](https://problabtools.com/tabla-normal.html).
+
+## Los casos de cálculo
+
+La tabla solo da $P(Z\le a)$ con $a\ge0$. Todo lo demás se reduce con dos ideas: el área total es $1$ y la curva es **simétrica**.
+
+| Caso | Fórmula | Ejemplo |
+|---|---|---|
+| 1. A la izquierda de un positivo | $P(Z\le a)=\Phi(a)$ | $P(Z\le1{,}45)=0{,}9265$ |
+| 2. A la derecha de un positivo | $P(Z\ge a)=1-\Phi(a)$ | $P(Z\ge1{,}45)=0{,}0735$ |
+| 3. A la izquierda de un negativo | $P(Z\le -a)=1-\Phi(a)$ | $P(Z\le-1{,}45)=0{,}0735$ |
+| 4. Entre dos valores | $P(a\le Z\le b)=\Phi(b)-\Phi(a)$ | $P(1{,}25<Z\le2{,}57)=0{,}1005$ |
+
+Como $Z$ es continua, $<$, $\le$, $>$ y $\ge$ dan el mismo resultado.
+
+::: {.callout-warning}
+## Dibuja siempre la campana
+
+Sombrea el área que te piden antes de calcular. Así sabrás si el resultado debe ser mayor o menor que $0{,}5$.
+:::
+
+### Ejemplo resuelto: una cola a la derecha {.unnumbered}
+
+**Enunciado.** Calcula $P(Z\ge 1{,}95)$.
+
+**Paso 1.** La tabla mide desde la izquierda, así que restamos a toda el área, que vale $1$.
+
+**Paso 2.** $P(Z\ge 1{,}95)=1-P(Z\le 1{,}95)=1-0{,}9744=0{,}0256$.
+
+**Comentario final.** Es una cola: tenía que salir un número pequeño.
+
+### Ejemplo resuelto: los dos extremos negativos {.unnumbered}
+
+**Enunciado.** Calcula $P(-2{,}57<Z\le -1{,}25)$.
+
+**Paso 1.** Por simetría, el área entre $-2{,}57$ y $-1{,}25$ es igual a la que hay entre $1{,}25$ y $2{,}57$.
+
+**Paso 2.** $P(1{,}25<Z\le 2{,}57)=0{,}9949-0{,}8944=0{,}1005$.
+
+### Ejemplo resuelto: extremos de distinto signo {.unnumbered}
+
+**Enunciado.** Calcula $P(-0{,}53<Z\le 2{,}46)$.
+
+**Paso 1.** Todo lo que queda a la izquierda de $2{,}46$: $P(Z\le 2{,}46)=0{,}9931$.
+
+**Paso 2.** Sobra el trozo a la izquierda de $-0{,}53$. Por simetría mide lo mismo que la cola a la derecha de $0{,}53$:
+
+$$
+P(Z\le -0{,}53)=1-P(Z\le 0{,}53)=1-0{,}7019=0{,}2981
+$$
+
+**Paso 3.** Restamos: $P(-0{,}53<Z\le 2{,}46)=0{,}9931-0{,}2981=0{,}6950$.
+
+::: {.callout-tip}
+## Atajo para intervalos centrados
+
+Si los extremos son opuestos, $P(-a\le Z\le a)=2\,\Phi(a)-1$.
+:::
+
+### Más lecturas directas {.unnumbered}
+
+- $P(Z\le 0{,}87)=0{,}8078$
+- $P(Z>2{,}15)=1-0{,}9842=0{,}0158$
+- $P(Z<-1{,}67)=1-0{,}9525=0{,}0475$
+- $P(0{,}25<Z<2{,}05)=0{,}9798-0{,}5987=0{,}3811$
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Calcula $P(Z\le 1)$, $P(Z\ge 1{,}95)$, $P(Z\le -0{,}25)$ y $P(Z>-1{,}2)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+- $P(Z\le1)=0{,}8413$ (lectura directa).
+- $P(Z\ge1{,}95)=1-0{,}9744=0{,}0256$.
+- $P(Z\le-0{,}25)=1-0{,}5987=0{,}4013$.
+- $P(Z>-1{,}2)=P(Z<1{,}2)=0{,}8849$ (simetría).
+:::
+
+**2.** Calcula $P(0{,}5<Z<1{,}5)$, $P(1\le Z\le 1{,}85)$, $P(-1{,}2\le Z\le 1{,}8)$ y $P(Z=1{,}82)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+- $0{,}9332-0{,}6915=0{,}2417$.
+- $0{,}9678-0{,}8413=0{,}1265$.
+- $0{,}9641-(1-0{,}8849)=0{,}8490$.
+- $0$: un valor aislado de una variable continua no tiene área.
+:::
+
+**3.** Calcula $P(Z\le 0{,}84)$, $P(Z>1{,}64)$, $P(Z\le -0{,}67)$ y $P(-1<Z<2)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+- $0{,}7995$.
+- $1-0{,}9495=0{,}0505$.
+- $1-0{,}7486=0{,}2514$.
+- $0{,}9772-0{,}1587=0{,}8185$.
+:::
+
+## Repaso rápido
+
+- $N(\mu,\sigma)$: campana simétrica respecto de $\mu$; $\sigma$ marca la anchura.
+- $Z\sim N(0,1)$; la tabla da $\Phi(z)=P(Z\le z)$.
+- Cola derecha: $1-\Phi(a)$. Valor negativo: usa la simetría.
+- Entre dos valores: resta de áreas acumuladas.
+- Para otras normales hace falta **tipificar**: es la página siguiente.

@@ -1,0 +1,244 @@
+---
+title: "Tema 5.6 Intervalos característicos"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 06-intervalos-caracteristicos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Intervalos característicos de una distribución normal, valores críticos 1,645, 1,96 y 2,575, regla 68-95-99,7, valores atípicos, problemas inversos y pregunta tipo PAU, con ejemplos, ejercicios con solución y applet.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Hasta ahora preguntabas: «¿qué probabilidad hay de que una pera pese entre 150 y 230 g?». Ahora le damos la vuelta: «¿entre qué dos pesos está el **95 % central** de las peras?».
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué es un **intervalo característico**.
+2. De dónde salen los valores **1,645**, **1,96** y **2,575**.
+3. La regla **68 – 95 – 99,7** y cómo detectar datos poco habituales.
+4. A resolver el problema inverso: hallar $\mu$ y $\sigma$ a partir del intervalo.
+:::
+
+## Definición
+
+El **intervalo característico** de probabilidad $p=1-\alpha$ es el intervalo **centrado en la media** que contiene esa probabilidad:
+
+$$
+P\left(\mu-z_{\alpha/2}\,\sigma<X<\mu+z_{\alpha/2}\,\sigma\right)=1-\alpha
+$$
+
+| Símbolo | Significado |
+|:---:|---|
+| $1-\alpha$ | Probabilidad central que queda dentro |
+| $\alpha$ | Probabilidad total que queda fuera |
+| $\alpha/2$ | Probabilidad de cada cola, por simetría |
+| $z_{\alpha/2}$ | Valor crítico: deja a su derecha un área $\alpha/2$ |
+| $E=z_{\alpha/2}\,\sigma$ | Margen o semiamplitud del intervalo |
+
+### De dónde sale el valor crítico {.unnumbered}
+
+Para el $95\,\%$: fuera queda $\alpha=0{,}05$, así que en cada cola hay $0{,}025$. En la tabla **no** se busca $0{,}025$, sino el área acumulada $1-0{,}025=0{,}975$, que corresponde a $z=1{,}96$.
+
+| Probabilidad central | $\alpha$ | Se busca en la tabla $1-\alpha/2$ | $z_{\alpha/2}$ |
+|:---:|:---:|:---:|:---:|
+| $80\,\%$ | $0{,}20$ | $0{,}90$ | $1{,}282$ |
+| $\mathbf{90\,\%}$ | $0{,}10$ | $0{,}95$ | $\mathbf{1{,}645}$ |
+| $\mathbf{95\,\%}$ | $0{,}05$ | $0{,}975$ | $\mathbf{1{,}96}$ |
+| $98\,\%$ | $0{,}02$ | $0{,}99$ | $2{,}326$ |
+| $\mathbf{99\,\%}$ | $0{,}01$ | $0{,}995$ | $\mathbf{2{,}575}$ |
+
+::: {.callout-tip}
+## Para memorizar
+
+$90\,\%\to 1{,}645$; $95\,\%\to 1{,}96$; $99\,\%\to 2{,}575$. En la PAU también se usa $2{,}58$ para el $99\,\%$. Más probabilidad exige un intervalo **más ancho**.
+:::
+
+## Cómo se calcula
+
+1. Escribe el modelo: $X\sim N(\mu,\sigma)$.
+2. Identifica la probabilidad central $1-\alpha$.
+3. Calcula lo que queda fuera y repártelo entre las dos colas, $\alpha/2$.
+4. Busca $1-\alpha/2$ en la tabla y obtén $z_{\alpha/2}$.
+5. Aplica $\left(\mu-z_{\alpha/2}\,\sigma,\ \mu+z_{\alpha/2}\,\sigma\right)$.
+6. Interpreta el intervalo en el contexto, con unidades.
+
+### Applet · Intervalos característicos {.unnumbered}
+
+Elige la media, la desviación típica y la probabilidad central.
+
+::: {#panel-intervalos .applet-panel data-applet-est5="intervalos"}
+:::
+
+## La regla 68 – 95 – 99,7
+
+| Intervalo | Probabilidad (tabla) | Fuera del intervalo |
+|:---:|:---:|:---:|
+| $\mu\pm\sigma$ | $0{,}6826$ | $31{,}74\,\%$ |
+| $\mu\pm2\sigma$ | $0{,}9544$ | $4{,}56\,\%$ |
+| $\mu\pm3\sigma$ | $0{,}9974$ | $0{,}26\,\%$ |
+
+Con calculadora salen $68{,}27\,\%$, $95{,}45\,\%$ y $99{,}73\,\%$. Sirve para **cualquier** normal:
+
+- Un valor con $|z|>2$ es poco habitual (menos del $5\,\%$).
+- Un valor con $|z|>3$ es muy raro y merece revisión.
+
+::: {.callout-warning}
+## «Raro» no significa «imposible» ni «erróneo»
+
+Un valor extremo puede ser real: una persona excepcional, un cambio en un proceso o un error de medición. La estadística obliga a investigar, no autoriza a borrar datos incómodos.
+:::
+
+### Ejemplo resuelto: clasificar años de lluvia {.unnumbered}
+
+**Enunciado.** La lluvia anual de una zona sigue una $N(450,80)$ en mm. ¿Cómo se pueden clasificar los años?
+
+| Lluvia del año | Intervalo | Clasificación |
+|:---:|:---:|---|
+| Entre $\mu-\sigma$ y $\mu+\sigma$ | $370$ a $530$ mm | Año normal |
+| Entre $\mu+\sigma$ y $\mu+2\sigma$ | $530$ a $610$ mm | Lluvioso |
+| Más de $\mu+2\sigma$ | Más de $610$ mm | Muy lluvioso |
+| Entre $\mu-2\sigma$ y $\mu-\sigma$ | $290$ a $370$ mm | Seco |
+| Menos de $\mu-2\sigma$ | Menos de $290$ mm | Muy seco |
+
+## Ejemplos resueltos
+
+### Ejemplo resuelto: las peras {.unnumbered}
+
+**Enunciado.** El peso de las peras de una finca sigue una $N(190,35)$ en gramos. (a) ¿Qué porcentaje pesa entre 150 y 180 g? (b) Halla el intervalo característico del $95\,\%$.
+
+**Paso 1.** $P(150<X<180)=P(-1{,}14<Z<-0{,}29)=0{,}3859-0{,}1271\approx 0{,}2588$, un $25{,}88\,\%$.
+
+**Paso 2.** Para el $95\,\%$, $z_{\alpha/2}=1{,}96$.
+
+**Paso 3.** $190\pm 1{,}96\cdot 35=(121{,}4;\ 258{,}6)$ g.
+
+**Comentario final.** Según el modelo, el $95\,\%$ de las peras pesa entre $121{,}4$ y $258{,}6$ g; un $2{,}5\,\%$ pesa menos y un $2{,}5\,\%$ pesa más.
+
+| Probabilidad central | Cálculo | Intervalo (g) |
+|:---:|:---:|:---:|
+| $90\,\%$ | $190\pm1{,}645\cdot35$ | $(132{,}4;\ 247{,}6)$ |
+| $95\,\%$ | $190\pm1{,}96\cdot35$ | $(121{,}4;\ 258{,}6)$ |
+| $99\,\%$ | $190\pm2{,}575\cdot35$ | $(99{,}9;\ 280{,}1)$ |
+
+::: {.callout-note}
+## Pensamiento crítico
+
+¿Cuál de los tres es «mejor»? Ninguno en abstracto. El del $99\,\%$ cubre más peras, pero es menos preciso porque es más ancho. La elección depende de las consecuencias de dejar valores fuera: no es lo mismo seleccionar fruta que fijar el margen de seguridad de una pieza industrial.
+:::
+
+### Ejemplo resuelto: problema inverso con salarios {.unnumbered}
+
+**Enunciado.** Los salarios de una empresa son normales y el $99\,\%$ central está en $(1150,\ 1750)$ €. Halla $\mu$ y $\sigma$.
+
+**Paso 1.** La media es el centro: $\mu=\dfrac{1150+1750}{2}=1450$ €.
+
+**Paso 2.** El margen es $E=1750-1450=300$.
+
+**Paso 3.** Para el $99\,\%$, $2{,}575\,\sigma=300$, así que $\sigma\approx 116{,}5$ €.
+
+**Paso 4.** Comprobación: $1450\pm 2{,}575\cdot 116{,}5\approx 1450\pm 300$.
+
+### Ejemplo resuelto: media desconocida {.unnumbered}
+
+**Enunciado.** $X\sim N(\mu,5)$ tiene como intervalo del $95\,\%$ el $(10{,}2;\ 29{,}8)$. Halla $\mu$.
+
+**Paso 1.** $\mu=\dfrac{10{,}2+29{,}8}{2}=20$.
+
+**Paso 2.** Comprobación: el margen es $9{,}8$ y $1{,}96\cdot 5=9{,}8$.
+
+### Ejemplo resuelto: ¿una botella sospechosa? {.unnumbered}
+
+**Enunciado.** El contenido de unas botellas sigue una $N(500,4)$ en ml. ¿Es normal encontrar una de 490 ml?
+
+**Paso 1.** Intervalo del $95\,\%$: $500\pm 1{,}96\cdot 4=(492{,}16;\ 507{,}84)$ ml.
+
+**Paso 2.** $490$ queda fuera: según el modelo, es un resultado inusual.
+
+**Comentario final.** Puede ser azar poco frecuente, una máquina mal calibrada, un error de medición o un modelo inadecuado. La conclusión no es «la máquina está rota», sino «conviene revisar el proceso».
+
+## Pregunta tipo PAU
+
+### PAU: el peso de las vacas {.unnumbered}
+
+PAU Cataluña 2025, junio (adaptado).
+
+**Enunciado.** El peso de las vacas de una granja sigue una $N(580,25)$ en kg. Calcula la probabilidad de que una vaca pese entre 531 y 629 kg.
+
+**Paso 1.** Tipificamos:
+
+$$
+P(531\le X\le 629)=P\!\left(\frac{531-580}{25}\le Z\le\frac{629-580}{25}\right)=P(-1{,}96\le Z\le 1{,}96)
+$$
+
+**Paso 2.** $P(-1{,}96\le Z\le 1{,}96)=0{,}95$.
+
+**Comentario final.** Es el intervalo característico del $95\,\%$: $580\pm1{,}96\cdot25$. El enunciado suele dar $P(-1{,}96\le Z\le1{,}96)=0{,}95$ y $P(-2{,}58\le Z\le2{,}58)=0{,}99$: hay que **reconocerlos** al tipificar.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Halla el intervalo característico del $90\,\%$ de $X\sim N(6{,}2;\,0{,}8)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$6{,}2\pm 1{,}645\cdot 0{,}8=6{,}2\pm 1{,}316$, es decir, $(4{,}884;\ 7{,}516)$.
+:::
+
+**2.** Halla el intervalo característico del $98\,\%$ de $Z\sim N(0,1)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\alpha/2=0{,}01$, se busca $0{,}99$ y $z=2{,}326$: $(-2{,}326;\ 2{,}326)$.
+:::
+
+**3.** Si $X\sim N(75,5)$, ¿qué porcentaje de valores queda fuera de $(65,85)$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Es $\mu\pm2\sigma$. Dentro está el $95{,}44\,\%$, así que fuera queda el $4{,}56\,\%$ (con calculadora, $4{,}55\,\%$).
+:::
+
+**4.** Las alturas siguen una $N(170,8)$ en cm. ¿Es atípico un estudiante de 197 cm según el criterio de las tres desviaciones típicas?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=\dfrac{197-170}{8}=3{,}375>3$. Sí: es muy infrecuente, aunque no imposible.
+:::
+
+**5.** Dos procesos A y B tienen media 100; A tiene $\sigma=2$ y B, $\sigma=10$. Calcula sus intervalos del $95\,\%$ y decide cuál es más estable.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+A: $(96{,}08;\ 103{,}92)$. B: $(80{,}4;\ 119{,}6)$. A es más estable: para la misma probabilidad, su intervalo es mucho más estrecho.
+:::
+
+**6.** ¿Qué error hay en esta frase: «He calculado un intervalo característico del 95 % para la altura y, por tanto, tengo un intervalo de confianza del 95 % para la media de la población»?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Confunde dos cosas. El intervalo **característico** contiene el $95\,\%$ de los **valores individuales**. El intervalo de **confianza** estima una **media** desconocida a partir de una muestra y tiene otra fórmula.
+:::
+
+## Repaso rápido
+
+- Intervalo característico: $\mu\pm z_{\alpha/2}\,\sigma$.
+- $1{,}645$ (90 %), $1{,}96$ (95 %), $2{,}575$ (99 %).
+- Más probabilidad o más $\sigma$: intervalo más ancho.
+- Estos valores críticos son la base de los intervalos de confianza del tema de inferencia.

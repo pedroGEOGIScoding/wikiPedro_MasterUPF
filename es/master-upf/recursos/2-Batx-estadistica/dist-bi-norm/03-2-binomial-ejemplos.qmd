@@ -1,0 +1,353 @@
+---
+title: "Tema 5.3 Binomial: ejemplos y problemas"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 03-2-binomial-ejemplos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Forma de la distribución binomial, traducción de enunciados, suceso contrario, lectura de tablas, cambio a la variable de fracasos, ejemplos resueltos paso a paso, errores frecuentes y preguntas tipo PAU, con applets.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ya tienes la fórmula. Ahora vas a usarla: mirar la forma de la distribución, traducir bien los enunciados y elegir el camino de cálculo más corto.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Cómo cambia la **forma** de la binomial según $n$ y $p$.
+2. A **traducir** frases como «al menos» o «menos de» a sucesos.
+3. A usar el **suceso contrario** y las **tablas**.
+4. Un **protocolo** para resolver cualquier problema de binomial.
+:::
+
+## La forma de la binomial
+
+| $B(20,p)$ | Media $\mu = np$ | Forma |
+|:---:|:---:|---|
+| $p = 0{,}1$ | 2 | Los resultados se concentran cerca de 0; la cola se alarga hacia la **derecha** |
+| $p = 0{,}5$ | 10 | **Simétrica**; el pico coincide con la media |
+| $p = 0{,}9$ | 18 | Se agrupa cerca de 20; la cola se alarga hacia la **izquierda** |
+
+- El valor más probable (la barra más alta) está siempre muy cerca de la media $\mu = np$.
+- Cuando $n$ crece, la gráfica se va redondeando y toma forma de **campana**. Esa idea es la base del apartado 5.7.
+
+### Applet · La forma de la binomial {.unnumbered}
+
+::: {#panel-forma-binomial .applet-panel data-applet-est5="formaBinomial"}
+:::
+
+## Traducir el enunciado
+
+Antes de calcular, escribe cada frase en el lenguaje de $X$. Con $n = 8$:
+
+| Enunciado | Suceso | Cálculo recomendado |
+|---|:---:|---|
+| Exactamente 3 éxitos | $X = 3$ | Fórmula directa |
+| Como mucho 2, no más de 2 | $X \le 2$ | $P(0)+P(1)+P(2)$ |
+| Menos de 2 | $X < 2$, es decir $X \le 1$ | $P(0)+P(1)$ |
+| Al menos 1, alguno | $X \ge 1$ | $1 - P(0)$ |
+| Más de 6 | $X > 6$, es decir $X \ge 7$ | $P(7)+P(8)$ |
+| Entre 3 y 5, ambos incluidos | $3 \le X \le 5$ | $P(3)+P(4)+P(5)$ |
+
+::: {.callout-tip}
+## Estrategia: el suceso contrario
+
+Si hay que sumar muchos términos, usa el **suceso contrario**: suele tener menos sumandos.
+:::
+
+### Ejemplo resuelto: menos de 8 aprobados {.unnumbered}
+
+**Enunciado.** La probabilidad de aprobar cada examen es $0{,}6$. Se hacen 10 exámenes. ¿Qué probabilidad hay de aprobar menos de 8?
+
+**Paso 1.** $X \sim B(10;\,0{,}6)$ y se pide $P(X<8) = P(X \le 7)$.
+
+**Paso 2.** Directamente hay 8 sumandos; el contrario solo tiene 3:
+
+$$
+P(X<8) = 1 - \left[P(8)+P(9)+P(10)\right]
+$$
+
+**Paso 3.** $P(8) = 0{,}1209$, $P(9) = 0{,}0403$ y $P(10) = 0{,}0060$.
+
+**Paso 4.** $P(X<8) = 1 - (0{,}1209+0{,}0403+0{,}0060) \approx 0{,}8328$.
+
+**Comentario final.** Con todos los decimales sale $0{,}8327$: la diferencia se debe solo a haber redondeado cada sumando.
+
+### Applet · Calculadora binomial {.unnumbered}
+
+Elige cómo está redactada la pregunta y observa qué barras se suman.
+
+::: {#panel-binomial .applet-panel data-applet-est5="binomial"}
+:::
+
+## Las tablas de la binomial
+
+Una tabla binomial da probabilidades de **valores exactos**, $P(X=k)$. Se lee así:
+
+1. Escribe el modelo, $X \sim B(n,p)$.
+2. Ve al bloque $n$, después a la fila $k$ y por último a la columna $p$.
+3. Si la pregunta no es de un valor exacto, suma las casillas necesarias o usa el contrario.
+
+Por ejemplo, en $B(8;\,0{,}2)$: $P(X=2) = 0{,}2936$ y $P(X\le 2) = 0{,}1678 + 0{,}3355 + 0{,}2936 = 0{,}7969$.
+
+### ¿Y si $p > 0{,}5$? {.unnumbered}
+
+Las tablas suelen llegar solo hasta $p = 0{,}5$. No hace falta otra tabla: se cambia a la variable de **fracasos**, $Y = n - X$, que sigue una $B(n,q)$.
+
+| Suceso en $X$ (éxitos) | Suceso equivalente en $Y = n-X$ (fracasos) |
+|:---:|:---:|
+| $X = k$ | $Y = n-k$ |
+| $X \le k$ | $Y \ge n-k$ |
+| $X < k$ | $Y > n-k$ |
+| $X \ge k$ | $Y \le n-k$ |
+| $X > k$ | $Y < n-k$ |
+
+En el ejemplo de los exámenes, $Y \sim B(10;\,0{,}4)$ cuenta suspensos y $X \le 7$ equivale a $Y \ge 3$, así que $P(X<8) = 1 - P(Y \le 2)$.
+
+::: {.callout-warning}
+## Error típico
+
+Cambiar $p$ por $q$ pero dejar la misma condición. Si cambia la variable, **cambia también el enunciado**. Escribe siempre $Y = n - X$ antes de traducir.
+:::
+
+## Ejemplos resueltos
+
+### Ejemplo resuelto 1: alumnos que faltan a clase {.unnumbered}
+
+**Enunciado.** En un grupo de 10 alumnos, cada uno falta a clase un 5 % de los días. Calcula la probabilidad de que un día: (a) no falte nadie; (b) falten todos; (c) falten más de 5.
+
+**Paso 1.** $X$ = «número de alumnos que faltan», $X \sim B(10;\,0{,}05)$, con $q = 0{,}95$.
+
+**Paso 2.** Que no falte nadie es $X = 0$:
+
+$$
+P(X=0) = \binom{10}{0}\,0{,}05^0\,0{,}95^{10} \approx 0{,}5987
+$$
+
+**Paso 3.** Que falten todos (no vaya nadie) es $X = 10$:
+
+$$
+P(X=10) = \binom{10}{10}\,0{,}05^{10}\,0{,}95^{0} \approx 9{,}77\cdot 10^{-14}
+$$
+
+prácticamente 0.
+
+**Paso 4.** Más de 5 significa 6, 7, 8, 9 o 10:
+
+$$
+P(X>5) = P(6)+P(7)+P(8)+P(9)+P(10) \approx 2{,}75\cdot 10^{-6}
+$$
+
+**Comentario final.** Que no falte nadie ocurre cerca del 60 % de los días; que falte más de la mitad del grupo es prácticamente imposible.
+
+### Ejemplo resuelto 2: cálculos básicos {.unnumbered}
+
+**Enunciado.** Sea $X \sim B(8;\,0{,}2)$. Calcula $P(X=0)$, $P(X\ne 0)$, $P(X=2)$, $\mu$ y $\sigma$.
+
+**Paso 1.** $P(X=0) = 0{,}8^8 \approx 0{,}1678$.
+
+**Paso 2.** $P(X\ne 0) = 1 - 0{,}1678 = 0{,}8322$. Con el contrario basta un cálculo en vez de ocho.
+
+**Paso 3.** $P(X=2) = \binom82\,0{,}2^2\,0{,}8^6 = 28\cdot 0{,}04 \cdot 0{,}262144 \approx 0{,}2936$.
+
+**Paso 4.** $\mu = 8 \cdot 0{,}2 = 1{,}6$ y $\sigma = \sqrt{8\cdot 0{,}2\cdot 0{,}8} \approx 1{,}13$.
+
+**Comentario final.** El valor más probable es $X = 1$ y el segundo, $X = 2$: encaja con $\mu = 1{,}6$. Casi toda la probabilidad está entre 0 y 4.
+
+### Ejemplo resuelto 3: examen tipo test de 5 opciones {.unnumbered}
+
+**Enunciado.** Un test tiene 8 preguntas con 5 opciones (solo una correcta). Si se contesta al azar, calcula la probabilidad de: (a) acertar exactamente 7; (b) aprobar (4 o más); (c) fallar todas; (d) acertar menos de 6.
+
+**Paso 1.** $X$ = «número de aciertos», $X \sim B(8;\,0{,}2)$.
+
+**Paso 2.** En la tabla, bloque $n=8$, columna $p=0{,}2$: $P(X=7) \approx 0{,}0001$.
+
+**Paso 3.** $P(X\ge 4) = P(4)+P(5)+P(6)+P(7)+P(8) \approx 0{,}0563$.
+
+**Paso 4.** $P(X=0) \approx 0{,}1678$.
+
+**Paso 5.** $P(X<6) = P(0)+\cdots+P(5) \approx 0{,}9988$.
+
+**Comentario final.** Contestando al azar se aprueba menos de 6 veces de cada 100.
+
+### Ejemplo resuelto 4: examen tipo test de 4 opciones {.unnumbered}
+
+**Enunciado.** Ahora el test tiene 8 preguntas con 4 opciones. $X$ = «número de aciertos», $X \sim B(8;\,0{,}25)$. Calcula: (a) $P(X=5)$; (b) la probabilidad de aprobar; (c) la de acertar 7 o más; (d) la de acertar menos de 6.
+
+**Paso 1.** $P(X=5) = \binom85\,0{,}25^5\,0{,}75^3 \approx 0{,}0231$.
+
+**Paso 2.** $P(X\ge 4) = 1 - P(X\le 3) = 1 - (0{,}1001+0{,}2670+0{,}3115+0{,}2076) = 0{,}1138$.
+
+**Paso 3.** $P(X\ge 7) = P(7)+P(8) \approx 0{,}0004$.
+
+**Paso 4.** $P(X<6) = 1 - P(X\ge 6) \approx 0{,}9958$.
+
+**Comentario final.** Aprobar al azar solo ocurre en un 11 % de los casos.
+
+### Ejemplo resuelto 5: dardos {.unnumbered}
+
+**Enunciado.** Un jugador acierta en la diana con probabilidad $0{,}4$ y lanza 8 dardos. ¿Probabilidad de 3 dianas?
+
+**Paso 1.** $X \sim B(8;\,0{,}4)$.
+
+**Paso 2.** $P(X=3) = \binom83\,0{,}4^3\,0{,}6^5 \approx 0{,}2787$.
+
+**Comentario final.** $\mu = 3{,}2$ y $\sigma^2 = 1{,}92$.
+
+### Ejemplo resuelto 6: control de calidad {.unnumbered}
+
+**Enunciado.** El 2 % de las piezas son defectuosas y se revisan 100. ¿Cuál es la probabilidad de que no haya ninguna defectuosa?
+
+**Paso 1.** $X \sim B(100;\,0{,}02)$, con $\mu = 2$ y $\sigma = 1{,}4$.
+
+**Paso 2.** $P(X=0) = 0{,}98^{100} \approx 0{,}133$.
+
+**Comentario final.** Aunque se esperen 2, ver 0, 1, 3 o 4 no es raro. En cambio, 8 defectuosas estarían a más de 4 desviaciones típicas de la media: habría que revisar el proceso.
+
+## Cuando no es binomial: sin reemplazamiento
+
+### Ejemplo resuelto 7: la urna {.unnumbered}
+
+**Enunciado.** Una urna tiene 4 bolas blancas y 2 rojas. Se extraen dos **sin** reemplazamiento. $X$ = «número de bolas blancas». Halla su distribución, $\mu$ y $\sigma$.
+
+**Paso 1.** $P(X=0) = \tfrac26\cdot\tfrac15 \approx 0{,}067$ y $P(X=2) = \tfrac46\cdot\tfrac35 = 0{,}4$.
+
+**Paso 2.** $P(X=1) = \tfrac46\cdot\tfrac25 + \tfrac26\cdot\tfrac45 \approx 0{,}533$.
+
+**Paso 3.** $\mu \approx 1{,}33$ y $\sigma^2 \approx 0{,}356$, así que $\sigma \approx 0{,}596$.
+
+**Comentario final.** Con reemplazamiento sería $B(2;\,\tfrac23)$, con la misma media y $\sigma^2 \approx 0{,}44$: al devolver la bola se cumplen las cuatro condiciones.
+
+### Ejemplo resuelto 8: una muestra de la clase {.unnumbered}
+
+**Enunciado.** En una clase de 20 estudiantes hay 12 chicas y 8 chicos. Se eligen 3 al azar sin reposición. $X$ = «número de chicas».
+
+**Paso 1.** $P(X=0) = \tfrac{8}{20}\cdot\tfrac{7}{19}\cdot\tfrac{6}{18} \approx 0{,}049$ y $P(X=3) = \tfrac{12}{20}\cdot\tfrac{11}{19}\cdot\tfrac{10}{18} \approx 0{,}193$.
+
+**Paso 2.** $P(X=1) \approx 0{,}295$ y $P(X=2) \approx 0{,}463$.
+
+**Paso 3.** $\mu = 1{,}8$ y $\sigma \approx 0{,}80$.
+
+**Comentario final.** Con reposición sería $B(3;\,0{,}6)$: la misma media, $1{,}8$, y $\sigma \approx 0{,}85$. Sin reponer, la dispersión es algo menor.
+
+::: {.callout-note}
+## Los otros ejemplos de la clase
+
+Las **averías de una máquina** y el **precio de un seguro** son variables discretas que no son binomiales: los tienes resueltos en el apartado 5.2.
+:::
+
+## Protocolo para problemas de binomial
+
+1. **Define** la variable: $X$ = «número de …».
+2. **Comprueba** las cuatro condiciones.
+3. **Identifica** $n$, $p$ y $q$, y escribe $X\sim B(n,p)$.
+4. **Traduce** la pregunta a un suceso: $X=k$, $X\le k$, $X\ge k$…
+5. **Decide** si conviene el contrario.
+6. **Aplica** la fórmula (o la tabla) con los números sustituidos.
+7. **Interpreta** el resultado en el contexto.
+
+::: {.callout-warning}
+## Errores frecuentes
+
+- Confundir $X<k$ con $X\le k$.
+- Olvidar $P(X=0)$ al usar el contrario.
+- Usar como $p$ la probabilidad de fracaso.
+- Aplicar la binomial sin reemplazamiento en poblaciones pequeñas.
+:::
+
+## Preguntas tipo PAU
+
+### PAU: identificar la binomial {.unnumbered}
+
+Modelo PAU Cataluña 2025 (adaptado).
+
+**Enunciado.** Un experimento tiene probabilidad de éxito $\tfrac13$ y se repite 3 veces de forma independiente. Sea $X$ el número de éxitos. Calcula $P(X=0)$ y $P(X=2)$.
+
+**Paso 1.** Se repite 3 veces, hay dos resultados, $p$ es constante y hay independencia: $X \sim B(3,\,\tfrac13)$.
+
+**Paso 2.** $P(X=0) = \left(\tfrac23\right)^3 = \tfrac{8}{27} \approx 0{,}2963$.
+
+**Paso 3.** $P(X=2) = \dbinom32\left(\tfrac13\right)^2\left(\tfrac23\right)^1 = \tfrac{6}{27} = \tfrac29 \approx 0{,}2222$.
+
+**Comentario final.** Cómo se puntúa: identificar la binomial y sus parámetros, 0,25 puntos; cada probabilidad bien calculada, 0,5 puntos.
+
+### PAU: una binomial en dos etapas {.unnumbered}
+
+PAU Cataluña (adaptado).
+
+**Enunciado.** El 1 % de las bombillas de una fábrica son defectuosas. Se venden en paquetes de 10 y se devuelve el dinero si un paquete tiene 2 o más defectuosas. (a) ¿Qué proporción de paquetes se devuelve? (b) Si compras 3 paquetes, ¿qué probabilidad hay de devolver al menos uno?
+
+**Paso 1.** Para un paquete, $X \sim B(10;\,0{,}01)$:
+
+$$
+P(X\ge 2) = 1 - \left(0{,}99^{10} + 10\cdot 0{,}01\cdot 0{,}99^{9}\right) = 1-(0{,}90438+0{,}09135) \approx 0{,}0043
+$$
+
+**Paso 2.** Para los tres paquetes, $Y \sim B(3;\,0{,}0043)$:
+
+$$
+P(Y\ge 1) = 1 - 0{,}9957^3 \approx 0{,}0128
+$$
+
+**Comentario final.** Identificar la binomial y sus parámetros pesa tanto como el cálculo: justifica siempre el modelo. (Si arrastras todos los decimales del primer apartado sale $0{,}0127$.)
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Se lanza una moneda 8 veces. Sea $X$ el número de caras. Halla: (a) $P(X=5)$; (b) $P(X\le 2)$; (c) $\mu$ y $\sigma$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X\sim B(8;\,0{,}5)$. (a) $\tfrac{56}{256} \approx 0{,}2188$. (b) $\tfrac{1+8+28}{256} \approx 0{,}1445$. (c) $\mu = 4$ y $\sigma = \sqrt2 \approx 1{,}414$.
+:::
+
+**2.** Una persona responde al azar 6 preguntas de verdadero o falso. ¿Probabilidad de acertar exactamente 4? ¿Y al menos 4?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X \sim B(6;\,0{,}5)$. $P(X=4) = \tfrac{15}{64} \approx 0{,}2344$ y $P(X\ge 4) = \tfrac{15+6+1}{64} \approx 0{,}3438$.
+:::
+
+**3.** Un medicamento funciona en el 70 % de los pacientes. Se da a 5 pacientes independientes. Calcula la probabilidad de que funcione en todos y en al menos 4, y también $\mu$ y $\sigma$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X \sim B(5;\,0{,}7)$. $P(X=5) = 0{,}7^5 \approx 0{,}1681$; $P(X\ge 4) \approx 0{,}3602+0{,}1681 = 0{,}5283$ (con todos los decimales, $0{,}5282$); $\mu = 3{,}5$ y $\sigma = \sqrt{1{,}05} \approx 1{,}025$.
+:::
+
+**4.** El 15 % de un lote de piezas es defectuoso y se eligen 12 independientes. ¿Cuántas defectuosas se esperan? ¿Cuánto vale $P(X\ge 3)$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X \sim B(12;\,0{,}15)$. $\mu = 1{,}8$ y $P(X\ge 3) = 1 - P(X\le 2) \approx 0{,}2642$.
+:::
+
+**5.** Un alumno afirma: «En $B(20;\,0{,}9)$, como $p>0{,}5$, la probabilidad de 18 éxitos se busca en la fila 18 de la columna $0{,}1$». ¿Tiene razón?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+No. Si $Y$ cuenta fracasos, $Y\sim B(20;\,0{,}1)$, y $X = 18$ equivale a $Y = 2$. Se busca en la fila 2, columna $0{,}1$.
+:::
+
+## Repaso rápido
+
+- La barra más alta está cerca de $\mu = np$; con $p = 0{,}5$ la gráfica es simétrica.
+- Traduce el enunciado **antes** de calcular.
+- Con muchos sumandos, usa el **suceso contrario**.
+- Las tablas dan $P(X=k)$; si $p>0{,}5$, cuenta fracasos con $Y = n-X$.
+- Sin reemplazamiento en poblaciones pequeñas, **no** es binomial.

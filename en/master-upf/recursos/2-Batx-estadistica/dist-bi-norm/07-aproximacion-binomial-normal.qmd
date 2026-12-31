@@ -1,0 +1,271 @@
+---
+title: "Topic 5.7 Normal approximation to the binomial"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 07-aproximacion-binomial-normal
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: De Moivre's theorem, conditions for approximating a binomial by a normal, the continuity (Yates) correction and problems solved step by step, with exercises with solutions and an applet.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+In a $B(100,\,0.4)$, calculating $P(35\le X\le 45)$ means adding eleven terms, and the tables do not go that far. The solution is to replace the bars by the area under a bell curve.
+
+::: {.callout-important}
+## What you will learn here
+
+1. When a binomial **looks like** a normal.
+2. How to check the **conditions** $np\ge5$ and $nq\ge5$.
+3. How to apply the **continuity correction** (Yates).
+4. How to judge the error of the approximation.
+:::
+
+## De Moivre's theorem
+
+As $n$ increases, the bar chart of the binomial takes the shape of a bell. If $n$ is large and $p$ is not very close to $0$ or $1$:
+
+$$
+B(n,p)\approx N\!\left(np,\ \sqrt{npq}\right),\qquad q=1-p
+$$
+
+That is, $X\sim B(n,p)$ is approximated by $Y\sim N(\mu,\sigma)$ with the **same mean** $\mu=np$ and the **same standard deviation** $\sigma=\sqrt{npq}$. It makes sense: the binomial is the sum of $n$ independent Bernoulli variables, and when many small effects are added the bell appears (central limit theorem).
+
+::: {.callout-warning}
+## It is not an equality
+
+The approximation does not turn the binomial into an exact normal: it produces an **estimate**.
+:::
+
+## When it can be approximated
+
+Both conditions are required:
+
+$$
+np\ge 5\qquad\text{and}\qquad nq\ge 5
+$$
+
+The closer $p$ is to $0.5$, the better the approximation. Some books require a more cautious criterion, $\ge 10$.
+
+| Binomial | $np$ | $nq$ | Can it be approximated? |
+|:---:|:---:|:---:|---|
+| $B(100,\,0.4)$ | $40$ | $60$ | Yes: $N(40,\,4.90)$ |
+| $B(400,\,0.5)$ | $200$ | $200$ | Yes, very well: $N(200,10)$ |
+| $B(30,\,0.8)$ | $24$ | $6$ | Yes, although only just: $N(24,\,2.19)$ |
+| $B(200,\,0.03)$ | $6$ | $194$ | Yes, with caution: it may fail in the tails |
+| $B(12,\,0.15)$ | $1.8$ | $10.2$ | No: use the binomial formula |
+| $B(50,\,0.02)$ | $1$ | $49$ | No: $p$ too small |
+
+::: {.callout-note}
+## Critical reading
+
+Meeting $np\ge5$ and $nq\ge5$ does not make the approximation perfect: only reasonable. When possible, compare the approximate result with the exact one now and then.
+:::
+
+## The continuity correction
+
+The binomial is **discrete** and the normal **continuous**, where $P(Y=35)=0$. For the normal to represent each bar, the interval $[k-0.5,\ k+0.5]$ is assigned to the integer $k$. This is the **continuity correction** or **Yates** correction.
+
+| Binomial $X$ | Normal $Y$ with correction |
+|:---:|:---:|
+| $P(X=k)$ | $P(k-0.5\le Y\le k+0.5)$ |
+| $P(X\le k)$ | $P(Y\le k+0.5)$ |
+| $P(X<k)$ | $P(Y\le k-0.5)$ |
+| $P(X\ge k)$ | $P(Y\ge k-0.5)$ |
+| $P(X>k)$ | $P(Y\ge k+0.5)$ |
+| $P(a\le X\le b)$ | $P(a-0.5\le Y\le b+0.5)$ |
+
+::: {.callout-tip}
+## How to avoid mistakes
+
+Draw the bars and ask: is the number $k$ **included** in the event? The cut moves half a unit so that the bar that is included stays entirely in and the one that is not stays entirely out. After correcting, $Y$ is continuous and $<$ is the same as $\le$.
+:::
+
+### Applet · Approximate and compare {.unnumbered}
+
+Compare the exact binomial value with the normal one, with and without the correction.
+
+::: {#panel-aproximacion .applet-panel data-applet-est5="aproximacion"}
+:::
+
+## Procedure
+
+1. **Define** the variable and check that it is binomial: $X\sim B(n,p)$.
+2. **Check** $np\ge5$ and $nq\ge5$.
+3. **Calculate** $\mu=np$ and $\sigma=\sqrt{npq}$, and write $Y\sim N(\mu,\sigma)$.
+4. **Translate** the event using the continuity correction.
+5. **Standardise**, draw and use the table.
+6. **Interpret** the result as an approximation.
+
+::: {.callout-warning}
+## Common mistakes
+
+- Using $\sigma=npq$, without the square root.
+- Approximating without checking the conditions.
+- Applying the $\pm0.5$ wrongly.
+- Calculating $P(Y=k)$ without correction: it gives $0$.
+:::
+
+## Worked examples
+
+### Worked example 1: the roulette {.unnumbered}
+
+**Question.** In a roulette game the probability of winning is $0.4$. 100 games are played. What is the probability of winning between 35 and 45, both included?
+
+**Step 1.** $X\sim B(100,\,0.4)$.
+
+**Step 2.** $np=40\ge5$ and $nq=60\ge5$.
+
+**Step 3.** $\mu=40$ and $\sigma=\sqrt{24}\approx4.90$, so $Y\sim N(40,\,4.90)$.
+
+**Step 4.** The bars for 35 and 45 are included in full: $P(35\le X\le45)\approx P(34.5<Y<45.5)$.
+
+**Step 5.** $z=\dfrac{34.5-40}{4.90}\approx-1.12$ and $\dfrac{45.5-40}{4.90}\approx 1.12$.
+
+**Step 6.** $P(-1.12<Z<1.12)=2\cdot0.8686-1=0.7372$.
+
+**Final comment.** The exact binomial value is $0.7386$: the error is only $0.0014$.
+
+### Worked example 2: is the correction needed? {.unnumbered}
+
+**Question.** A coin is tossed 400 times. Calculate the probability of obtaining (a) more than 210 heads; (b) fewer than 180; (c) between 190 and 210.
+
+**Step 1.** $X\sim B(400,\,0.5)\approx Y\sim N(200,10)$.
+
+**Step 2.** $P(X>210)\approx P(Y>210.5)=P(Z>1.05)=1-0.8531=0.1469$.
+
+**Step 3.** $P(X<180)\approx P(Y<179.5)=P(Z<-2.05)=0.0202$.
+
+**Step 4.** $P(190\le X\le210)\approx P(189.5<Y<210.5)=P(|Z|<1.05)=0.7062$.
+
+**Final comment.** The exact value of (a) is $0.1469$. Without the correction we would get $P(Z>1)=0.1587$: an error of more than one percentage point ($8\%$ of the value).
+
+### Worked example 3: a poll {.unnumbered}
+
+**Question.** Only $15\%$ of a population is in favour of psychotherapy treatments. 50 people are chosen at random. What is the probability that there are (a) more than 5 in favour; (b) at most 6?
+
+**Step 1.** $X\sim B(50,\,0.15)$, with $np=7.5\ge5$ and $nq=42.5\ge5$.
+
+**Step 2.** $Y\sim N(7.5,\,2.52)$.
+
+**Step 3.** $P(X>5)\approx P(Y>5.5)=P(Z>-0.79)=0.7852$.
+
+**Step 4.** $P(X\le6)\approx P(Y<6.5)=P(Z<-0.40)=1-0.6554=0.3446$.
+
+**Final comment.** The exact values are $0.7806$ and $0.3613$. With $np=7.5$, close to the limit, the error grows.
+
+### Worked example 4: a test answered at random {.unnumbered}
+
+**Question.** A test has 100 questions with 5 options and is answered at random. What is the probability of getting right (a) more than 25; (b) fewer than 30?
+
+**Step 1.** $X\sim B(100,\,0.2)$, with $np=20$ and $nq=80$: $Y\sim N(20,4)$.
+
+**Step 2.** $P(X>25)\approx P(Y>25.5)=P(Z>1.38)=0.0838$.
+
+**Step 3.** $P(X<30)\approx P(Y<29.5)=P(Z<2.38)=0.9913$.
+
+**Final comment.** With 4 options, $B(100,\,0.25)\approx N(25,\,4.33)$ and $P(X<20)\approx P(Z<-1.27)=0.1020$.
+
+### Worked example 5: overbooking {.unnumbered}
+
+**Question.** 280 tickets are sold and each passenger turns up with probability $0.95$. What is the probability that exactly 270 turn up?
+
+**Step 1.** With the binomial formula: $P(X=270)=\dbinom{280}{270}0.95^{270}\,0.05^{10}\approx 0.0655$.
+
+**Step 2.** Approximating: $np=266$, $nq=14$ and $Y\sim N(266,\,3.65)$.
+
+**Step 3.** $P(269.5<Y<270.5)=P(0.96<Z<1.23)=0.8907-0.8315=0.0592$.
+
+**Final comment.** As $p$ is close to $1$, the approximation is worse. For a single value it is better to use the binomial formula when possible.
+
+### Worked example 6: the working population {.unnumbered}
+
+**Question.** $44\%$ of the working population works in agriculture or in services. 200 people are chosen. What is the probability that between 80 and 100 work in these sectors?
+
+**Step 1.** $B(200,\,0.44)\approx N(88,\,7.02)$.
+
+**Step 2.** $P(79.5<Y<100.5)=P(-1.21<Z<1.78)=0.9625-(1-0.8869)=0.8494$.
+
+### Worked example 7: when it cannot be done {.unnumbered}
+
+**Question.** $15\%$ of the parts in a batch are defective and 12 are chosen. Can it be approximated?
+
+**Step 1.** $np=12\cdot0.15=1.8<5$: **no**.
+
+**Final comment.** The distribution is concentrated on 0, 1 and 2 and is very skewed. It is calculated with the binomial; for example, $P(X\ge3)=0.2642$.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** Decide whether $B(40,\,0.05)$, $B(50,\,0.3)$ and $B(30,\,0.8)$ can be approximated.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The first one cannot ($np=2<5$). The second can ($np=15$, $nq=35$). The third can ($np=24$, $nq=6$).
+:::
+
+**2.** If $X\sim B(200,\,0.5)$, approximate $P(X\ge110)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$Y\sim N(100,\,7.07)$. $P(Y\ge109.5)=P(Z\ge1.34)=1-0.9099=0.0901$.
+:::
+
+**3.** $30\%$ of a population reads a newspaper. In a sample of 150 people, approximate the probability that between 40 and 50 read it, both included.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\mu=45$, $\sigma=\sqrt{31.5}\approx5.61$. $P(39.5\le Y\le50.5)=P(-0.98\le Z\le0.98)=0.6730$.
+:::
+
+**4.** An exam with 80 questions and 4 alternatives is answered at random. Approximate the probability of getting more than 25 right.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\mu=20$, $\sigma=\sqrt{15}\approx3.87$. $P(Y>25.5)=P(Z>1.42)=1-0.9222=0.0778$.
+:::
+
+**5.** A factory has $3\%$ defects. In 200 parts, approximate $P(X\ge10)$ and compare it with the exact value, $0.0808$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\mu=6$, $\sigma\approx2.41$. $P(Y\ge9.5)=P(Z\ge1.45)=1-0.9265=0.0735$. The error is $0.0073$: it meets the conditions, but $np=6$ is close to the limit.
+:::
+
+**6.** To approximate $P(8<X\le12)$ someone uses $P(8.5\le Y\le12.5)$. Is this correct?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Yes. $8<X\le12$ means $9\le X\le12$, and the correction gives $8.5\le Y\le12.5$.
+:::
+
+**7.** Why can $P(Y=35)$ not be calculated to approximate $P(X=35)$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$Y$ is continuous and $P(Y=35)=0$. You must use the area $P(34.5\le Y\le35.5)$.
+:::
+
+## Quick Review
+
+- Conditions: $np\ge5$ and $nq\ge5$.
+- $B(n,p)\approx N\!\left(np,\sqrt{npq}\right)$.
+- Continuity correction: $\pm0.5$ before standardising.
+- The result is **approximate**.
+- Order: binomial → conditions → normal → correction → standardising → table.

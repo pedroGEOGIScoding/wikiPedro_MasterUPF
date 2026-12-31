@@ -1,0 +1,228 @@
+---
+title: "Tema 5.8 PAU, resumen y actividades"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 08-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Cierre del tema de distribuciones binomial y normal, con criterios de la PAU de Cataluña, resúmenes, ejercicios propuestos con solución, tabla completa de la normal estándar y mapa interactivo del tema.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Has recorrido el camino completo: de un resultado aleatorio a un número, de las barras a las áreas y, por último, de la binomial a la normal. En esta página tienes todo junto para repasar.
+
+## Cómo se puntúa en la PAU de Cataluña
+
+En las pruebas y en sus criterios de corrección se repiten estos rasgos.
+
+**Binomial**
+
+- Hay que **identificar el modelo** y dar $n$ y $p$: suele valer entre $0{,}25$ y $0{,}75$ puntos.
+- Los cálculos usan $n$ pequeña y la fórmula binomial.
+- Aparecen problemas en **dos etapas** (paquetes, lotes…).
+
+**Normal**
+
+- Se pide **tipificar** y reconocer valores como $\pm1{,}96$ o $\pm2{,}58$.
+- El enunciado suele dar datos como $P(-1{,}96\le Z\le1{,}96)=0{,}95$ y $P(-2{,}58\le Z\le2{,}58)=0{,}99$.
+- Se valora la **interpretación en el contexto**.
+
+::: {.callout-tip}
+## Consejo
+
+Escribe siempre la variable, el modelo con sus parámetros, el suceso en símbolos, el cálculo con números y una frase final de conclusión.
+:::
+
+## Resumen de fórmulas
+
+| Contenido | Fórmulas |
+|---|---|
+| Variable discreta | $p_i=P(X=x_i)$, $\sum p_i=1$, $F(x)=P(X\le x)$ |
+| Media y varianza | $\mu=\sum x_ip_i$, $\sigma^2=\sum x_i^2p_i-\mu^2$ |
+| Binomial $B(n,p)$ | $P(X=k)=\dbinom{n}{k}p^kq^{n-k}$, $\mu=np$, $\sigma=\sqrt{npq}$ |
+| Al menos un éxito | $P(X\ge1)=1-q^n$ |
+| Variable continua | $f(x)\ge0$, área total $1$, $P(X=a)=0$ |
+| Tipificación | $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$, $x=\mu+z\,\sigma$ |
+| Tabla | $P(Z\le-a)=1-\Phi(a)$, $P(a<Z<b)=\Phi(b)-\Phi(a)$ |
+| Intervalo característico | $\mu\pm z_{\alpha/2}\,\sigma$ con $1{,}645$ (90 %), $1{,}96$ (95 %), $2{,}575$ (99 %) |
+| Aproximación | Si $np\ge5$ y $nq\ge5$: $B(n,p)\approx N(np,\sqrt{npq})$, con corrección $\pm0{,}5$ |
+
+## Ejercicios propuestos {.unnumbered}
+
+Intenta resolverlos antes de abrir la solución.
+
+**1.** El $12{,}5\,\%$ de los niños de una zona tiene gingivitis. Se examinan 7 niños. Calcula la probabilidad de que exactamente 2 la tengan y de que al menos uno la tenga.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X\sim B(7;\,0{,}125)$. $P(X=2)\approx0{,}1683$ y $P(X\ge1)=1-0{,}875^7\approx0{,}6073$.
+:::
+
+**2.** El $35\,\%$ de los hogares tiene perro. Se eligen 6 hogares. ¿Probabilidad de que tengan perro entre 2 y 4?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$X\sim B(6;\,0{,}35)$ y $P(2\le X\le4)\approx0{,}6586$.
+:::
+
+**3.** El peso de las truchas de una piscifactoría sigue una $N(200,50)$ en gramos. Calcula $P(X\le175)$, $P(X>230)$ y $P(225<X<270)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$P(Z\le-0{,}5)=0{,}3085$; $P(Z>0{,}6)=0{,}2743$; $P(0{,}5<Z<1{,}4)=0{,}2277$.
+:::
+
+**4.** El peso de 2000 toros sigue una $N(500,45)$ en kg. ¿Cuántos pesarán más de 540 kg?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$P(Z>0{,}89)=0{,}1867$, así que unos 373 toros.
+:::
+
+**5.** El diámetro de las cerezas de Paüls sigue una $N(2{,}5;\,0{,}2)$ en cm. Se exporta el $10\,\%$ de las más grandes. ¿A partir de qué diámetro?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=1{,}28$ y $x=2{,}5+1{,}28\cdot0{,}2=2{,}756$ cm.
+:::
+
+**6.** El $70\,\%$ de las bombillas dura más de 1000 horas. En 50 bombillas, ¿probabilidad de que entre 20 y 30 superen las 1000 horas?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$B(50;\,0{,}7)\approx N(35;\,3{,}24)$. $P(19{,}5<Y<30{,}5)=P(-4{,}78<Z<-1{,}39)\approx0{,}0823$.
+:::
+
+**7.** Una empresa de mensajería estropea el $2\,\%$ de los envíos. Calcula la probabilidad de que haya 2 o más envíos dañados de 10, y exactamente 30 de 2000.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Con 10 envíos, $B(10;\,0{,}02)$ y $P(X\ge2)\approx0{,}0162$. Con 2000, aproximamos por $N(40;\,6{,}26)$: $P(29{,}5<Y<30{,}5)\approx0{,}0178$.
+:::
+
+**8.** Las puntuaciones de un test siguen una $N(65,18)$. Se clasifica a los alumnos en tres grupos: el $20\,\%$ inferior, el $65\,\%$ central y el $15\,\%$ superior. Halla los límites.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$z=-0{,}84$ y $z=1{,}04$, así que los límites son $49{,}88$ y $83{,}72$ puntos.
+:::
+
+## Tabla de la normal estándar
+
+Valores de $\Phi(z)=P(Z\le z)$. La fila da las unidades y las décimas de $z$; la columna, las centésimas.
+
+::: {.tabla-normal}
+
+| $z$ | 0,00 | 0,01 | 0,02 | 0,03 | 0,04 | 0,05 | 0,06 | 0,07 | 0,08 | 0,09 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0,0** | 0,5000 | 0,5040 | 0,5080 | 0,5120 | 0,5160 | 0,5199 | 0,5239 | 0,5279 | 0,5319 | 0,5359 |
+| **0,1** | 0,5398 | 0,5438 | 0,5478 | 0,5517 | 0,5557 | 0,5596 | 0,5636 | 0,5675 | 0,5714 | 0,5753 |
+| **0,2** | 0,5793 | 0,5832 | 0,5871 | 0,5910 | 0,5948 | 0,5987 | 0,6026 | 0,6064 | 0,6103 | 0,6141 |
+| **0,3** | 0,6179 | 0,6217 | 0,6255 | 0,6293 | 0,6331 | 0,6368 | 0,6406 | 0,6443 | 0,6480 | 0,6517 |
+| **0,4** | 0,6554 | 0,6591 | 0,6628 | 0,6664 | 0,6700 | 0,6736 | 0,6772 | 0,6808 | 0,6844 | 0,6879 |
+| **0,5** | 0,6915 | 0,6950 | 0,6985 | 0,7019 | 0,7054 | 0,7088 | 0,7123 | 0,7157 | 0,7190 | 0,7224 |
+| **0,6** | 0,7257 | 0,7291 | 0,7324 | 0,7357 | 0,7389 | 0,7422 | 0,7454 | 0,7486 | 0,7517 | 0,7549 |
+| **0,7** | 0,7580 | 0,7611 | 0,7642 | 0,7673 | 0,7704 | 0,7734 | 0,7764 | 0,7794 | 0,7823 | 0,7852 |
+| **0,8** | 0,7881 | 0,7910 | 0,7939 | 0,7967 | 0,7995 | 0,8023 | 0,8051 | 0,8078 | 0,8106 | 0,8133 |
+| **0,9** | 0,8159 | 0,8186 | 0,8212 | 0,8238 | 0,8264 | 0,8289 | 0,8315 | 0,8340 | 0,8365 | 0,8389 |
+| **1,0** | 0,8413 | 0,8438 | 0,8461 | 0,8485 | 0,8508 | 0,8531 | 0,8554 | 0,8577 | 0,8599 | 0,8621 |
+| **1,1** | 0,8643 | 0,8665 | 0,8686 | 0,8708 | 0,8729 | 0,8749 | 0,8770 | 0,8790 | 0,8810 | 0,8830 |
+| **1,2** | 0,8849 | 0,8869 | 0,8888 | 0,8907 | 0,8925 | 0,8944 | 0,8962 | 0,8980 | 0,8997 | 0,9015 |
+| **1,3** | 0,9032 | 0,9049 | 0,9066 | 0,9082 | 0,9099 | 0,9115 | 0,9131 | 0,9147 | 0,9162 | 0,9177 |
+| **1,4** | 0,9192 | 0,9207 | 0,9222 | 0,9236 | 0,9251 | 0,9265 | 0,9279 | 0,9292 | 0,9306 | 0,9319 |
+| **1,5** | 0,9332 | 0,9345 | 0,9357 | 0,9370 | 0,9382 | 0,9394 | 0,9406 | 0,9418 | 0,9429 | 0,9441 |
+| **1,6** | 0,9452 | 0,9463 | 0,9474 | 0,9484 | 0,9495 | 0,9505 | 0,9515 | 0,9525 | 0,9535 | 0,9545 |
+| **1,7** | 0,9554 | 0,9564 | 0,9573 | 0,9582 | 0,9591 | 0,9599 | 0,9608 | 0,9616 | 0,9625 | 0,9633 |
+| **1,8** | 0,9641 | 0,9649 | 0,9656 | 0,9664 | 0,9671 | 0,9678 | 0,9686 | 0,9693 | 0,9699 | 0,9706 |
+| **1,9** | 0,9713 | 0,9719 | 0,9726 | 0,9732 | 0,9738 | 0,9744 | 0,9750 | 0,9756 | 0,9761 | 0,9767 |
+| **2,0** | 0,9772 | 0,9778 | 0,9783 | 0,9788 | 0,9793 | 0,9798 | 0,9803 | 0,9808 | 0,9812 | 0,9817 |
+| **2,1** | 0,9821 | 0,9826 | 0,9830 | 0,9834 | 0,9838 | 0,9842 | 0,9846 | 0,9850 | 0,9854 | 0,9857 |
+| **2,2** | 0,9861 | 0,9864 | 0,9868 | 0,9871 | 0,9875 | 0,9878 | 0,9881 | 0,9884 | 0,9887 | 0,9890 |
+| **2,3** | 0,9893 | 0,9896 | 0,9898 | 0,9901 | 0,9904 | 0,9906 | 0,9909 | 0,9911 | 0,9913 | 0,9916 |
+| **2,4** | 0,9918 | 0,9920 | 0,9922 | 0,9925 | 0,9927 | 0,9929 | 0,9931 | 0,9932 | 0,9934 | 0,9936 |
+| **2,5** | 0,9938 | 0,9940 | 0,9941 | 0,9943 | 0,9945 | 0,9946 | 0,9948 | 0,9949 | 0,9951 | 0,9952 |
+| **2,6** | 0,9953 | 0,9955 | 0,9956 | 0,9957 | 0,9959 | 0,9960 | 0,9961 | 0,9962 | 0,9963 | 0,9964 |
+| **2,7** | 0,9965 | 0,9966 | 0,9967 | 0,9968 | 0,9969 | 0,9970 | 0,9971 | 0,9972 | 0,9973 | 0,9974 |
+| **2,8** | 0,9974 | 0,9975 | 0,9976 | 0,9977 | 0,9977 | 0,9978 | 0,9979 | 0,9979 | 0,9980 | 0,9981 |
+| **2,9** | 0,9981 | 0,9982 | 0,9982 | 0,9983 | 0,9984 | 0,9984 | 0,9985 | 0,9985 | 0,9986 | 0,9986 |
+
+:::
+
+## Cierre del tema
+
+```text
+Experimento aleatorio
+   └── Variable aleatoria X (un número para cada resultado)
+         ├── DISCRETA (se cuenta)  → función de probabilidad → μ, σ
+         │      └── BINOMIAL B(n, p): éxitos en n pruebas independientes
+         │                 │
+         │                 │  si n·p ≥ 5 y n·q ≥ 5 (con ±0,5)
+         │                 ▼
+         └── CONTINUA (se mide)    → función de densidad → área
+                └── NORMAL N(μ, σ)
+                      ├── tipificar Z = (X − μ)/σ → tabla N(0, 1)
+                      └── intervalos característicos μ ± z·σ
+```
+
+| Apartado | Qué aporta | Pregunta que responde |
+|:---:|---|---|
+| [5.1](01-variables-aleatorias.qmd) | Variable aleatoria | ¿Cómo convierto los resultados en números? |
+| [5.2](02-distribucion-discreta.qmd) | Distribución discreta | ¿Cómo se reparte la probabilidad y cuál es su centro? |
+| [5.3](03-1-distribucion-binomial.qmd) | Binomial y [ejemplos](03-2-binomial-ejemplos.qmd) | ¿Cuántos éxitos habrá en $n$ intentos? |
+| [5.4](04-variables-continuas.qmd) | Densidad | ¿Qué hago cuando la variable se mide? |
+| [5.5](05-1-distribucion-normal.qmd) | Normal y [tipificación](05-2-tipificacion.qmd) | ¿Qué probabilidad hay bajo la campana? |
+| [5.6](06-intervalos-caracteristicos.qmd) | Intervalos característicos | ¿Entre qué valores está el 95 % central? |
+| [5.7](07-aproximacion-binomial-normal.qmd) | Aproximación | ¿Qué hago si $n$ es muy grande? |
+
+### Applet · Mapa del tema {.unnumbered}
+
+Elige un bloque para repasar su pregunta, su idea clave, su fórmula y un ejemplo.
+
+::: {#panel-mapa-tema5 .applet-panel data-applet-est5="mapaTema5"}
+:::
+
+## Anexo: la barra del suceso contrario
+
+::: {.callout-note collapse="true"}
+## Cómo se lee y cómo se usa $\overline{A}$
+
+La barra encima de una letra se lee «no A»: $\overline{A}$ es el **suceso contrario**, todo lo que ocurre cuando no se verifica $A$. Con un dado, si $A=\{6\}$, entonces $\overline{A}=\{1,2,3,4,5\}$. En un diagrama de Venn es la región fuera del círculo de $A$, pero dentro del espacio muestral $E$.
+
+| Notación | Lectura | Uso habitual |
+|:---:|---|---|
+| $\overline{A}$ | «A barra», «no A» | La más común en Bachillerato |
+| $A^c$ | «A complementario» | Teoría de conjuntos |
+| $A'$ | «A prima» | Textos anglosajones y algunos manuales |
+| $E-A$ | «universo menos A» | Diferencia de conjuntos |
+
+**La barra funciona como un paréntesis invisible:** niega todo lo que queda debajo. $\overline{A\cup B}$ significa «no ocurre ni A ni B», y $\overline{A}\cup\overline{B}$ significa «falla A o falla B», que no es lo mismo. Son las **leyes de De Morgan**:
+
+$$
+\overline{A\cup B}=\overline{A}\cap\overline{B}\qquad \overline{A\cap B}=\overline{A}\cup\overline{B}
+$$
+
+**Para calcular:** $P(\overline{A})=1-P(A)$. Los problemas de «al menos uno» se resuelven antes calculando «ninguno».
+
+**Conviene memorizar:** $\overline{\overline{A}}=A$; $A\cup\overline{A}=E$; $A\cap\overline{A}=\varnothing$; $\overline{E}=\varnothing$; $A-B=A\cap\overline{B}$.
+
+En la PAU y en los libros puedes encontrar cualquiera de estas notaciones: son sinónimas.
+:::

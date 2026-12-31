@@ -1,0 +1,235 @@
+---
+title: "Tema 5.1 Variables aleatorias"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 01-variables-aleatorias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Del suceso suelto a la distribución completa. Por qué se estudia primero la binomial y después la normal, comparación entre estadística descriptiva y distribuciones de probabilidad, definición de variable aleatoria y clasificación en discretas y continuas.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En el tema de probabilidad calculabas la probabilidad de **un suceso concreto**. Por ejemplo, al lanzar un dado, la probabilidad de que salga un 4 es $P(\{4\}) = \tfrac16$.
+
+Ahora damos un paso más: en lugar de un suceso, miramos **todos a la vez**. Si lanzas dos dados y sumas las puntuaciones, ¿qué probabilidad tiene el 2? ¿Y el 3? ¿Y así hasta el 12? Ese reparto completo de la probabilidad entre todos los resultados posibles es una **distribución de probabilidad**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Por qué el tema va de la distribución binomial a la normal, y no al revés.
+2. En qué se parece y en qué se diferencia de la estadística descriptiva.
+3. Qué es una **variable aleatoria**.
+4. Cómo distinguir una variable **discreta** de una **continua**.
+:::
+
+::: {.callout-note}
+## Una pregunta antes de empezar
+
+Lanzas una moneda 10 veces y salen 10 caras. ¿Qué probabilidad hay de que en la undécima salga cara?
+
+Apunta tu respuesta y revísala al final del tema. La respuesta correcta es $\tfrac12$, porque los lanzamientos son **independientes**: la moneda no recuerda lo que ha salido. Quien contesta «menos de $\tfrac12$, porque ya han salido muchas caras» cae en la **falacia del jugador**, y ese error impide usar bien la distribución binomial.
+:::
+
+## Qué vamos a estudiar y en qué orden
+
+Dentro de las distribuciones de probabilidad nos vamos a centrar en dos:
+
+| | Distribución **binomial** | Distribución **normal** |
+|---|---|---|
+| Pregunta típica | ¿Cuántas veces ocurrirá? | ¿Cuánto medirá, pesará o durará? |
+| Ejemplo | De 10 clientes, ¿cuántos pagarán con tarjeta? | ¿Qué proporción de personas mide más de 1,85 m? |
+| Tipo de variable | Discreta: se **cuenta** | Continua: se **mide** |
+| Herramienta de cálculo | Combinatoria y potencias | Tabla de la $N(0,1)$ |
+
+Se estudia primero la binomial porque va **de lo simple y contable a lo continuo y abstracto**:
+
+- La binomial trabaja con números enteros que se pueden contar, como las caras al lanzar una moneda 10 veces.
+- La normal trabaja con mediciones que pueden tomar infinitos valores en un intervalo, como la estatura o el peso.
+- La fórmula de la binomial se calcula a mano. La normal necesita cálculo integral, que en la práctica se sustituye por una tabla.
+- Además, la normal nació históricamente como una forma de **aproximar la binomial** cuando el número de intentos es muy grande.
+
+### El camino del tema {.unnumbered}
+
+| Apartado | Pregunta que responde | Herramienta nueva |
+|---|---|---|
+| 5.1 | ¿Cómo convierto resultados en números? | Variable aleatoria |
+| 5.2 | ¿Cómo describo una distribución discreta? | Tabla de probabilidad, $F(x)$, $\mu$, $\sigma$ |
+| 5.3 | ¿Cuántos éxitos habrá en $n$ intentos? | $B(n,p)$ |
+| 5.4 | ¿Cómo se mide la probabilidad de lo que se mide? | Función de densidad y áreas |
+| 5.5 | ¿Qué probabilidad hay en una campana? | $N(\mu,\sigma)$, tipificación, tabla $N(0,1)$ |
+| 5.6 | ¿Entre qué valores está el 95 % central? | Intervalos característicos |
+| 5.7 | ¿Y si $n$ es enorme? | Aproximar la binomial por la normal |
+| 5.8 | ¿Cómo lo preguntan en la PAU? | Resumen, actividades y tabla |
+
+## De la estadística descriptiva a la probabilidad
+
+En estadística descriptiva estudiabas **datos ya observados**. Ahora construyes un **modelo teórico** que describe lo que se espera que ocurra.
+
+| | Estadística descriptiva | Distribuciones de probabilidad |
+|---|---|---|
+| Punto de partida | Datos ya recogidos | Un experimento aleatorio (un modelo) |
+| Variable | Variable estadística | Variable aleatoria $X$ |
+| Reparto | Frecuencias relativas $h_i = f_i/N$ | Probabilidades $p_i$ |
+| Media | $\overline{x}$ | $\mu$, o esperanza $E(X)$ |
+| Dispersión | $\sigma^2$ y $\sigma$ | $\sigma^2$ y $\sigma$ |
+| Objetivo | Describir lo que pasó | Predecir lo que puede pasar |
+
+El puente entre las dos columnas es la **ley de los grandes números**: al repetir muchas veces un experimento, las frecuencias relativas se acercan a las probabilidades. Lo comprobarás en el apartado 5.2.
+
+::: {.callout-note}
+## Qué es modelizar
+
+**Modelizar** es sustituir una situación real complicada por un objeto matemático sencillo que se le parece lo suficiente. Una distribución de probabilidad es un modelo: no es la realidad, pero permite hacer predicciones sobre ella.
+
+Un modelo se elige comprobando que la situación cumple sus condiciones. Esta es la habilidad central del tema, y la que más se valora en un examen: **antes de calcular, justificar por qué se puede calcular así**.
+:::
+
+## Variable aleatoria
+
+Piensa en lanzar tres monedas. El espacio muestral tiene ocho resultados:
+
+$$
+E = \{CCC,\ CCX,\ CXC,\ XCC,\ CXX,\ XCX,\ XXC,\ XXX\}
+$$
+
+Con ellos puedes calcular probabilidades (cada uno vale $\tfrac18$), pero no puedes hacer cuentas: no tiene sentido preguntar cuál es la media entre $CCC$ y $XXX$. La solución es **traducir cada resultado a un número**. Por ejemplo, $X$ = «número de caras obtenidas».
+
+::: {.callout-note}
+## Definición
+
+Una **variable aleatoria** $X$ es una función que asigna un número real a cada resultado del espacio muestral $E$ de un experimento aleatorio. (El espacio muestral también se escribe $\Omega$.)
+
+$$
+X : E \longrightarrow \mathbb{R}
+$$
+:::
+
+| Resultado | $CCC$ | $CCX,\ CXC,\ XCC$ | $CXX,\ XCX,\ XXC$ | $XXX$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $X$ (número de caras) | 3 | 2 | 1 | 0 |
+
+Observa dos cosas:
+
+- Varios resultados pueden tener **el mismo valor** de $X$.
+- El **recorrido** de $X$ es el conjunto de valores que puede tomar: $\{0, 1, 2, 3\}$.
+
+### La notación {.unnumbered}
+
+| Símbolo | Qué significa |
+|---|---|
+| $X$, $Y$, $Z$ (mayúscula) | La variable aleatoria, es decir, la regla |
+| $x_i$ o $k$ (minúscula) | Un valor concreto que puede tomar |
+| $X = 2$ | El suceso «la variable ha tomado el valor 2» |
+| $P(X = 2)$ | La probabilidad de ese suceso |
+
+::: {.callout-warning}
+## Error frecuente
+
+$X$ no es un número: es una regla. Escribir «$X = 3$ caras» mezcla las dos cosas. Lo correcto es: «$X$ es el número de caras; $X$ ha tomado el valor 3».
+:::
+
+### Más ejemplos {.unnumbered}
+
+- Se lanzan dos dados y se suma la puntuación. Esa suma es una variable aleatoria con valores $2, 3, 4, \ldots, 12$.
+- Se eligen al azar mil judías verdes de una plantación y se mide cada una. La longitud es una variable aleatoria.
+- En un estudio antropométrico se mide el perímetro craneal de mil personas. El perímetro es una variable aleatoria.
+
+Sobre un mismo experimento se pueden definir **muchas variables distintas**. Con dos dados:
+
+| Variable | Recorrido |
+|---|---|
+| $X$ = suma de las dos puntuaciones | $2, 3, \ldots, 12$ |
+| $Y$ = diferencia (mayor menos menor) | $0, 1, 2, 3, 4, 5$ |
+| $Z$ = número de seises | $0, 1, 2$ |
+
+El experimento es uno, pero la variable la elige quien investiga, según la pregunta que quiere responder.
+
+## Variables discretas y continuas
+
+::: {.callout-note}
+## Definiciones
+
+- Una variable aleatoria es **discreta** cuando toma un número finito o numerable de valores **aislados**. Sus valores se obtienen **contando**.
+- Una variable aleatoria es **continua** cuando puede tomar, al menos en teoría, **cualquier valor de un intervalo** de la recta real. Sus valores se obtienen **midiendo**.
+:::
+
+| | Discreta | Continua |
+|---|---|---|
+| Se obtiene | Contando | Midiendo |
+| Se describe con | Función de probabilidad $p_i$ | Función de densidad $f(x)$ |
+| La probabilidad es | La altura de una barra | Un área bajo la curva |
+| Gráfica | Diagrama de barras | Curva |
+| $P(X = a)$ | Puede ser positiva | Siempre vale 0 |
+| ¿$P(X<a) = P(X\le a)$? | No | Sí |
+| Modelo principal | Binomial $B(n,p)$ | Normal $N(\mu,\sigma)$ |
+
+### Ejemplo resuelto: clasificar y justificar {.unnumbered}
+
+**Enunciado.** Clasifica como discreta o continua y justifica: (a) número de hijos de una familia; (b) tiempo de espera del autobús; (c) número de lanzamientos hasta sacar un 6.
+
+**Paso 1.** En (a) se **cuenta**: hay 0, 1, 2, … hijos, y no existen 2,4 hijos. Es **discreta**.
+
+**Paso 2.** En (b) se **mide**: es posible esperar 4,3178… minutos. Es **continua**.
+
+**Paso 3.** En (c) se cuentan lanzamientos: 1, 2, 3, … No hay un máximo, pero los valores están separados. Es **discreta**.
+
+**Comentario final.** Tener infinitos valores no convierte una variable en continua. Lo que importa es si entre dos valores seguidos queda un hueco.
+
+### Applet · ¿Discreta o continua? {.unnumbered}
+
+Decide en cada caso. Si fallas, vuelve a pensarlo antes de mirar la explicación.
+
+::: {#panel-tipo-variable .applet-panel data-applet-est5="tipoVariable"}
+:::
+
+## Pensamiento crítico: ¿discreta por naturaleza? {.unnumbered}
+
+El dinero se cuenta en céntimos, así que un sueldo es en rigor una variable **discreta**. ¿Por qué entonces los estudios económicos lo tratan como continua?
+
+Porque con tantísimos valores posibles y tan juntos, el modelo continuo es una aproximación excelente y mucho más manejable. La frontera entre discreto y continuo no siempre está en la realidad: muchas veces es una **decisión de quien modeliza**. La misma idea vuelve en el apartado 5.7.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Clasifica: (a) coches que pasan por un peaje en una hora; (b) litros de gasolina de un depósito; (c) temperatura máxima de mañana; (d) alumnos que aprueban en un grupo de 30.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+(a) Discreta. (b) Continua. (c) Continua. (d) Discreta.
+:::
+
+**2.** Se lanzan dos monedas y $X$ = «número de cruces». Escribe el espacio muestral, el valor de $X$ en cada resultado y el recorrido.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E = \{CC, CX, XC, XX\}$. Los valores de $X$ son 0, 1, 1 y 2. El recorrido es $\{0, 1, 2\}$.
+:::
+
+**3.** En el experimento anterior, calcula $P(X = 1)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Dos resultados de los cuatro tienen una sola cruz ($CX$ y $XC$): $P(X=1) = \tfrac24 = 0{,}5$.
+:::
+
+## Repaso rápido
+
+- Una **distribución de probabilidad** reparte la probabilidad entre todos los resultados posibles.
+- Una **variable aleatoria** es una función que pone un número a cada resultado del experimento.
+- El **recorrido** es el conjunto de valores que puede tomar.
+- **Discreta**: se cuenta; la probabilidad es la altura de una barra.
+- **Continua**: se mide; la probabilidad es un área y $P(X = a) = 0$.
+- El modelo discreto principal es la **binomial**; el continuo, la **normal**.

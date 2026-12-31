@@ -1,0 +1,252 @@
+---
+title: "Tema 5.5 La distribució normal i la seva taula"
+subtitle: "Estadística · 2n de Batxillerat — Distribucions binomial i normal"
+filename: 05-1-distribucion-normal
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: La campana de Gauss, les seves propietats, el paper de la mitjana i la desviació típica, la normal estàndard N(0,1), la lectura de la taula i els casos de càlcul de probabilitats, amb exemples, exercicis amb solució i applets.
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Molts fenòmens que es mesuren s'agrupen al voltant d'un valor central: hi ha poques persones molt baixes o molt altes i moltes a prop de la mitjana. El dibuix d'aquest patró és la **campana de Gauss**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és una **distribució normal** $N(\mu,\sigma)$ i quines propietats té.
+2. Què canvia a la campana quan varien $\mu$ i $\sigma$.
+3. A llegir la **taula de la normal estàndard** $N(0,1)$.
+4. A calcular **qualsevol àrea** amb la simetria i el succés contrari.
+:::
+
+## Per què és tan important
+
+Les alçades, els pesos, els errors de mesura o les notes d'un examen amb molts alumnes solen tenir forma de campana. El motiu és el **teorema central del límit**: quan una variable és la suma de molts efectes petits i independents (herència, alimentació, clima…), la seva distribució s'aproxima a una normal.
+
+::: {.callout-note}
+## Una mica d'història
+
+- **De Moivre** (1733) aproxima la binomial mitjançant una corba.
+- **Laplace** i **Gauss** (finals del segle XVIII i principis del XIX) la fan servir per als errors de mesura. Per això s'anomena campana de Gauss.
+- **Galton** (1873) construeix un tauler de claus que mostra com la suma de molts atzars produeix una campana.
+:::
+
+::: {.callout-warning}
+## No tot és normal
+
+La renda de les famílies, per exemple, és molt asimètrica: hi ha poques rendes molt altes. Un model no és una etiqueta automàtica: cal mirar les dades, l'histograma i el context.
+:::
+
+## La distribució normal $N(\mu,\sigma)$
+
+Una variable contínua $X$ segueix una **distribució normal** de mitjana $\mu$ i desviació típica $\sigma$, $X\sim N(\mu,\sigma)$, si la seva funció de densitat és:
+
+$$
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}
+$$
+
+No farem servir aquesta fórmula per calcular àrees (caldria integrar), però mostra que hi ha **infinites normals**: una per a cada parella $\mu$ i $\sigma>0$.
+
+| Tipus de característica | Exemples |
+|---|---|
+| Morfològica | Alçada, pes, envergadura, quocient intel·lectual |
+| Fisiològica | Efecte d'una dosi, resposta a un tractament |
+| Sociològica | Consum d'un producte, puntuació en una prova |
+| Física | Durada de bombetes, errors de mesura, resistència de materials |
+
+: Fenòmens que, en determinades condicions, es poden modelitzar amb una normal
+
+## Propietats de la corba
+
+1. Està definida a tota la recta real i sempre és positiva.
+2. És **simètrica** respecte de la recta $x=\mu$: mitjana, mediana i moda coincideixen.
+3. Creix fins a $x=\mu$, on té el **màxim**, i després decreix.
+4. Té **punts d'inflexió** a $x=\mu-\sigma$ i $x=\mu+\sigma$.
+5. L'eix $OX$ és una asímptota: la corba s'hi acosta sense tocar-lo.
+6. L'àrea total és $1$: hi ha $0{,}5$ a cada banda de $\mu$.
+
+### Què controlen $\mu$ i $\sigma$ {.unnumbered}
+
+| Paràmetre | Què controla | Si augmenta… |
+|:---:|---|---|
+| $\mu$ | La posició horitzontal | La campana es desplaça cap a la dreta |
+| $\sigma$ | La dispersió o amplada | La campana s'eixampla i s'aplana |
+
+Per exemple, $X\sim N(100,15)$ i $Y\sim N(100,5)$ tenen la mateixa mitjana, però $Y$ està molt més concentrada. L'interval $[85,\,115]$ abasta **una** desviació típica a cada banda en $X$ i **tres** en $Y$. La mateixa distància significa coses diferents segons $\sigma$.
+
+### Les àrees que convé recordar {.unnumbered}
+
+| Interval | Probabilitat aproximada | Repartiment a cada banda de $\mu$ |
+|:---:|:---:|---|
+| $\mu\pm\sigma$ | $68{,}26\,\%$ | $34{,}13\,\%$ |
+| $\mu\pm2\sigma$ | $95{,}44\,\%$ | $34{,}13\,\% + 13{,}59\,\%$ |
+| $\mu\pm3\sigma$ | $99{,}74\,\%$ | $34{,}13\,\% + 13{,}59\,\% + 2{,}15\,\%$ |
+
+::: {.callout-note}
+## Petites diferències d'arrodoniment
+
+Aquests valors són els que surten amb la taula de quatre decimals. Una calculadora dona $68{,}27\,\%$, $95{,}45\,\%$ i $99{,}73\,\%$, i sumant els trossos arrodonits del dibuix clàssic s'obté $99{,}72\,\%$.
+:::
+
+### Applet · La campana de Gauss {.unnumbered}
+
+Canvia $\mu$ i $\sigma$ i compara la corba amb la de referència.
+
+::: {#panel-campana .applet-panel data-applet-est5="campana"}
+:::
+
+## La normal estàndard $N(0,1)$
+
+No hi pot haver una taula per a cadascuna de les infinites normals. Se'n tabula **una de sola**, la més senzilla: la de mitjana $0$ i desviació típica $1$. S'escriu $Z\sim N(0,1)$.
+
+La taula dona l'**àrea a l'esquerra** de cada valor $a\ge 0$:
+
+$$
+\Phi(a)=P(Z\le a)
+$$
+
+::: {.callout-tip}
+## Com es llegeix
+
+- La **fila** conté les unitats i les dècimes.
+- La **columna** conté les centèsimes.
+- La casella d'encreuament és $P(Z\le z)$.
+
+Per a $z=1{,}45$: fila $1{,}4$ i columna $0{,}05$, per tant $P(Z\le 1{,}45)=0{,}9265$.
+:::
+
+| $z$ | $0{,}04$ | $0{,}05$ | $0{,}06$ |
+|:---:|:---:|:---:|:---:|
+| $1{,}3$ | $0{,}9099$ | $0{,}9115$ | $0{,}9131$ |
+| $1{,}4$ | $0{,}9251$ | $\mathbf{0{,}9265}$ | $0{,}9279$ |
+| $1{,}5$ | $0{,}9382$ | $0{,}9394$ | $0{,}9406$ |
+
+A la PAU, els valors de la taula que necessites solen venir a l'enunciat. La taula completa és a l'[apartat 5.8](08-pau-resumen-actividades.qmd).
+
+### Applet · La taula interactiva {.unnumbered}
+
+Escriu un valor de $z$ per veure'n la fila, la columna i l'àrea. També pots buscar al revés: d'una probabilitat a $z$.
+
+::: {#panel-tabla-normal .applet-panel data-applet-est5="tablaNormal"}
+:::
+
+Si vols una altra taula interactiva, pots fer servir la de [ProbLab Tools](https://problabtools.com/tabla-normal.html).
+
+## Els casos de càlcul
+
+La taula només dona $P(Z\le a)$ amb $a\ge0$. Tot el que queda es redueix amb dues idees: l'àrea total és $1$ i la corba és **simètrica**.
+
+| Cas | Fórmula | Exemple |
+|---|---|---|
+| 1. A l'esquerra d'un positiu | $P(Z\le a)=\Phi(a)$ | $P(Z\le1{,}45)=0{,}9265$ |
+| 2. A la dreta d'un positiu | $P(Z\ge a)=1-\Phi(a)$ | $P(Z\ge1{,}45)=0{,}0735$ |
+| 3. A l'esquerra d'un negatiu | $P(Z\le -a)=1-\Phi(a)$ | $P(Z\le-1{,}45)=0{,}0735$ |
+| 4. Entre dos valors | $P(a\le Z\le b)=\Phi(b)-\Phi(a)$ | $P(1{,}25<Z\le2{,}57)=0{,}1005$ |
+
+Com que $Z$ és contínua, $<$, $\le$, $>$ i $\ge$ donen el mateix resultat.
+
+::: {.callout-warning}
+## Dibuixa sempre la campana
+
+Ombreja l'àrea que et demanen abans de calcular. Així sabràs si el resultat ha de ser més gran o més petit que $0{,}5$.
+:::
+
+### Exemple resolt: una cua a la dreta {.unnumbered}
+
+**Enunciat.** Calcula $P(Z\ge 1{,}95)$.
+
+**Pas 1.** La taula mesura des de l'esquerra, així que restem de tota l'àrea, que val $1$.
+
+**Pas 2.** $P(Z\ge 1{,}95)=1-P(Z\le 1{,}95)=1-0{,}9744=0{,}0256$.
+
+**Comentari final.** És una cua: havia de sortir un nombre petit.
+
+### Exemple resolt: els dos extrems negatius {.unnumbered}
+
+**Enunciat.** Calcula $P(-2{,}57<Z\le -1{,}25)$.
+
+**Pas 1.** Per simetria, l'àrea entre $-2{,}57$ i $-1{,}25$ és igual a la que hi ha entre $1{,}25$ i $2{,}57$.
+
+**Pas 2.** $P(1{,}25<Z\le 2{,}57)=0{,}9949-0{,}8944=0{,}1005$.
+
+### Exemple resolt: extrems de diferent signe {.unnumbered}
+
+**Enunciat.** Calcula $P(-0{,}53<Z\le 2{,}46)$.
+
+**Pas 1.** Tot el que queda a l'esquerra de $2{,}46$: $P(Z\le 2{,}46)=0{,}9931$.
+
+**Pas 2.** Sobra el tros a l'esquerra de $-0{,}53$. Per simetria mesura el mateix que la cua a la dreta de $0{,}53$:
+
+$$
+P(Z\le -0{,}53)=1-P(Z\le 0{,}53)=1-0{,}7019=0{,}2981
+$$
+
+**Pas 3.** Restem: $P(-0{,}53<Z\le 2{,}46)=0{,}9931-0{,}2981=0{,}6950$.
+
+::: {.callout-tip}
+## Drecera per a intervals centrats
+
+Si els extrems són oposats, $P(-a\le Z\le a)=2\,\Phi(a)-1$.
+:::
+
+### Més lectures directes {.unnumbered}
+
+- $P(Z\le 0{,}87)=0{,}8078$
+- $P(Z>2{,}15)=1-0{,}9842=0{,}0158$
+- $P(Z<-1{,}67)=1-0{,}9525=0{,}0475$
+- $P(0{,}25<Z<2{,}05)=0{,}9798-0{,}5987=0{,}3811$
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Calcula $P(Z\le 1)$, $P(Z\ge 1{,}95)$, $P(Z\le -0{,}25)$ i $P(Z>-1{,}2)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+- $P(Z\le1)=0{,}8413$ (lectura directa).
+- $P(Z\ge1{,}95)=1-0{,}9744=0{,}0256$.
+- $P(Z\le-0{,}25)=1-0{,}5987=0{,}4013$.
+- $P(Z>-1{,}2)=P(Z<1{,}2)=0{,}8849$ (simetria).
+:::
+
+**2.** Calcula $P(0{,}5<Z<1{,}5)$, $P(1\le Z\le 1{,}85)$, $P(-1{,}2\le Z\le 1{,}8)$ i $P(Z=1{,}82)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+- $0{,}9332-0{,}6915=0{,}2417$.
+- $0{,}9678-0{,}8413=0{,}1265$.
+- $0{,}9641-(1-0{,}8849)=0{,}8490$.
+- $0$: un valor aïllat d'una variable contínua no té àrea.
+:::
+
+**3.** Calcula $P(Z\le 0{,}84)$, $P(Z>1{,}64)$, $P(Z\le -0{,}67)$ i $P(-1<Z<2)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+- $0{,}7995$.
+- $1-0{,}9495=0{,}0505$.
+- $1-0{,}7486=0{,}2514$.
+- $0{,}9772-0{,}1587=0{,}8185$.
+:::
+
+## Repàs ràpid
+
+- $N(\mu,\sigma)$: campana simètrica respecte de $\mu$; $\sigma$ marca l'amplada.
+- $Z\sim N(0,1)$; la taula dona $\Phi(z)=P(Z\le z)$.
+- Cua dreta: $1-\Phi(a)$. Valor negatiu: fes servir la simetria.
+- Entre dos valors: resta d'àrees acumulades.
+- Per a altres normals cal **tipificar**: és la pàgina següent.

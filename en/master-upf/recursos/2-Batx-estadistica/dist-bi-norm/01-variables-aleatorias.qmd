@@ -1,0 +1,235 @@
+---
+title: "Topic 5.1 Random variables"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 01-variables-aleatorias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: From a single event to the whole distribution. Why the binomial is studied first and the normal afterwards, how descriptive statistics compares with probability distributions, the definition of a random variable and its classification as discrete or continuous.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+In the probability topic you calculated the probability of **one particular event**. For example, when rolling a die, the probability of getting a 4 is $P(\{4\}) = \tfrac16$.
+
+Now we go one step further: instead of one event, we look at **all of them at once**. If you roll two dice and add the scores, what is the probability of 2? And of 3? And so on up to 12? This complete sharing out of the probability among all the possible results is a **probability distribution**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. Why the topic goes from the binomial distribution to the normal one, and not the other way round.
+2. How it is similar to descriptive statistics and how it differs.
+3. What a **random variable** is.
+4. How to tell a **discrete** variable from a **continuous** one.
+:::
+
+::: {.callout-note}
+## A question before you start
+
+You toss a coin 10 times and get 10 heads. What is the probability of getting heads on the eleventh toss?
+
+Write down your answer and check it at the end of the topic. The correct answer is $\tfrac12$, because the tosses are **independent**: the coin does not remember what has come up. Anyone who answers "less than $\tfrac12$, because there have already been lots of heads" falls for the **gambler's fallacy**, and that mistake stops you from using the binomial distribution properly.
+:::
+
+## What we will study and in what order
+
+Among probability distributions we will focus on two:
+
+| | **Binomial** distribution | **Normal** distribution |
+|---|---|---|
+| Typical question | How many times will it happen? | How long, how heavy, how much time? |
+| Example | Out of 10 customers, how many will pay by card? | What proportion of people are taller than 1.85 m? |
+| Type of variable | Discrete: you **count** it | Continuous: you **measure** it |
+| Calculation tool | Combinatorics and powers | $N(0,1)$ table |
+
+The binomial is studied first because this goes **from the simple and countable to the continuous and abstract**:
+
+- The binomial works with whole numbers that can be counted, such as the number of heads in 10 tosses of a coin.
+- The normal works with measurements that can take infinitely many values in an interval, such as height or weight.
+- The binomial formula can be worked out by hand. The normal needs integral calculus, which in practice is replaced by a table.
+- Besides, historically the normal was born as a way of **approximating the binomial** when the number of trials is very large.
+
+### The route through the topic {.unnumbered}
+
+| Section | Question it answers | New tool |
+|---|---|---|
+| 5.1 | How do I turn results into numbers? | Random variable |
+| 5.2 | How do I describe a discrete distribution? | Probability table, $F(x)$, $\mu$, $\sigma$ |
+| 5.3 | How many successes will there be in $n$ trials? | $B(n,p)$ |
+| 5.4 | How do you find probabilities for measured quantities? | Density function and areas |
+| 5.5 | How much probability is there under a bell curve? | $N(\mu,\sigma)$, standardisation, $N(0,1)$ table |
+| 5.6 | Between which values does the central 95% lie? | Characteristic intervals |
+| 5.7 | What if $n$ is huge? | Approximating the binomial by the normal |
+| 5.8 | How is it asked in the university entrance exam (PAU)? | Summary, exercises and table |
+
+## From descriptive statistics to probability
+
+In descriptive statistics you studied **data that had already been observed**. Now you build a **theoretical model** that describes what is expected to happen.
+
+| | Descriptive statistics | Probability distributions |
+|---|---|---|
+| Starting point | Data already collected | A random experiment (a model) |
+| Variable | Statistical variable | Random variable $X$ |
+| Sharing out | Relative frequencies $h_i = f_i/N$ | Probabilities $p_i$ |
+| Mean | $\overline{x}$ | $\mu$, or expected value $E(X)$ |
+| Spread | $\sigma^2$ and $\sigma$ | $\sigma^2$ and $\sigma$ |
+| Aim | Describe what happened | Predict what may happen |
+
+The bridge between the two columns is the **law of large numbers**: when an experiment is repeated many times, relative frequencies get close to probabilities. You will check this in section 5.2.
+
+::: {.callout-note}
+## What modelling means
+
+**Modelling** means replacing a complicated real situation with a simple mathematical object that is similar enough to it. A probability distribution is a model: it is not reality, but it lets us make predictions about it.
+
+A model is chosen by checking that the situation meets its conditions. This is the central skill of the topic, and the one most valued in an exam: **before calculating, justify why it can be calculated that way**.
+:::
+
+## Random variable
+
+Think about tossing three coins (H is heads and T is tails). The sample space has eight results:
+
+$$
+E = \{HHH,\ HHT,\ HTH,\ THH,\ HTT,\ THT,\ TTH,\ TTT\}
+$$
+
+With them you can calculate probabilities (each one is $\tfrac18$), but you cannot do arithmetic: it makes no sense to ask for the mean of $HHH$ and $TTT$. The solution is to **translate each result into a number**. For example, $X$ = "number of heads obtained".
+
+::: {.callout-note}
+## Definition
+
+A **random variable** $X$ is a function that assigns a real number to each result in the sample space $E$ of a random experiment. (The sample space is also written $\Omega$.)
+
+$$
+X : E \longrightarrow \mathbb{R}
+$$
+:::
+
+| Result | $HHH$ | $HHT,\ HTH,\ THH$ | $HTT,\ THT,\ TTH$ | $TTT$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $X$ (number of heads) | 3 | 2 | 1 | 0 |
+
+Notice two things:
+
+- Several results can have **the same value** of $X$.
+- The **range** of $X$ is the set of values it can take: $\{0, 1, 2, 3\}$.
+
+### Notation {.unnumbered}
+
+| Symbol | What it means |
+|---|---|
+| $X$, $Y$, $Z$ (capital) | The random variable, that is, the rule |
+| $x_i$ or $k$ (lower case) | A particular value it can take |
+| $X = 2$ | The event "the variable has taken the value 2" |
+| $P(X = 2)$ | The probability of that event |
+
+::: {.callout-warning}
+## Common mistake
+
+$X$ is not a number: it is a rule. Writing "$X = 3$ heads" mixes the two things. The correct way is: "$X$ is the number of heads; $X$ has taken the value 3".
+:::
+
+### More examples {.unnumbered}
+
+- Two dice are rolled and the scores are added. That sum is a random variable with values $2, 3, 4, \ldots, 12$.
+- A thousand green beans are picked at random from a plantation and each one is measured. The length is a random variable.
+- In an anthropometric study the head circumference of a thousand people is measured. The circumference is a random variable.
+
+**Many different variables** can be defined on the same experiment. With two dice:
+
+| Variable | Range |
+|---|---|
+| $X$ = sum of the two scores | $2, 3, \ldots, 12$ |
+| $Y$ = difference (larger minus smaller) | $0, 1, 2, 3, 4, 5$ |
+| $Z$ = number of sixes | $0, 1, 2$ |
+
+There is one experiment, but whoever is investigating chooses the variable, depending on the question they want to answer.
+
+## Discrete and continuous variables
+
+::: {.callout-note}
+## Definitions
+
+- A random variable is **discrete** when it takes a finite or countable number of **isolated** values. Its values are obtained by **counting**.
+- A random variable is **continuous** when it can take, at least in theory, **any value in an interval** of the real line. Its values are obtained by **measuring**.
+:::
+
+| | Discrete | Continuous |
+|---|---|---|
+| Obtained by | Counting | Measuring |
+| Described by | Probability function $p_i$ | Density function $f(x)$ |
+| Probability is | The height of a bar | An area under the curve |
+| Graph | Bar chart | Curve |
+| $P(X = a)$ | Can be positive | Is always 0 |
+| $P(X<a) = P(X\le a)$? | No | Yes |
+| Main model | Binomial $B(n,p)$ | Normal $N(\mu,\sigma)$ |
+
+### Worked example: classify and justify {.unnumbered}
+
+**Question.** Classify as discrete or continuous and justify your answer: (a) number of children in a family; (b) waiting time for the bus; (c) number of rolls until a 6 comes up.
+
+**Step 1.** In (a) you **count**: there are 0, 1, 2, … children, and there is no such thing as 2.4 children. It is **discrete**.
+
+**Step 2.** In (b) you **measure**: it is possible to wait 4.3178… minutes. It is **continuous**.
+
+**Step 3.** In (c) you count rolls: 1, 2, 3, … There is no maximum, but the values are separated. It is **discrete**.
+
+**Final comment.** Having infinitely many values does not make a variable continuous. What matters is whether there is a gap between one value and the next.
+
+### Applet · Discrete or continuous? {.unnumbered}
+
+Decide in each case. If you get it wrong, think again before reading the explanation.
+
+::: {#panel-tipo-variable .applet-panel data-applet-est5="tipoVariable"}
+:::
+
+## Critical thinking: discrete by nature? {.unnumbered}
+
+Money is counted in cents, so strictly speaking a salary is a **discrete** variable. Why, then, do economic studies treat it as continuous?
+
+Because with so very many possible values, so close together, the continuous model is an excellent and far more manageable approximation. The line between discrete and continuous is not always in reality itself: often it is a **decision made by whoever builds the model**. The same idea comes back in section 5.7.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** Classify: (a) cars passing through a toll in one hour; (b) litres of petrol in a tank; (c) tomorrow's maximum temperature; (d) students who pass in a group of 30.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+(a) Discrete. (b) Continuous. (c) Continuous. (d) Discrete.
+:::
+
+**2.** Two coins are tossed and $X$ = "number of tails". Write the sample space, the value of $X$ for each result and the range.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E = \{HH, HT, TH, TT\}$. The values of $X$ are 0, 1, 1 and 2. The range is $\{0, 1, 2\}$.
+:::
+
+**3.** In the previous experiment, calculate $P(X = 1)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Two of the four results have exactly one tail ($HT$ and $TH$): $P(X=1) = \tfrac24 = 0.5$.
+:::
+
+## Quick Review
+
+- A **probability distribution** shares out the probability among all the possible results.
+- A **random variable** is a function that gives a number to each result of the experiment.
+- The **range** is the set of values it can take.
+- **Discrete**: you count it; probability is the height of a bar.
+- **Continuous**: you measure it; probability is an area and $P(X = a) = 0$.
+- The main discrete model is the **binomial**; the main continuous one, the **normal**.

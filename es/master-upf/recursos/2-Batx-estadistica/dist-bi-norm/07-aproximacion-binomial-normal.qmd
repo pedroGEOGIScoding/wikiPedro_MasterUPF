@@ -1,0 +1,271 @@
+---
+title: "Tema 5.7 Aproximación de la binomial por la normal"
+subtitle: "Estadística · 2.º de Bachillerato — Distribuciones binomial y normal"
+filename: 07-aproximacion-binomial-normal
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Teorema de De Moivre, condiciones para aproximar una binomial por una normal, corrección de continuidad o de Yates y problemas resueltos paso a paso, con ejercicios con solución y applet.
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En una $B(100;\,0{,}4)$, calcular $P(35\le X\le 45)$ obliga a sumar once términos, y las tablas no llegan tan lejos. La solución es sustituir las barras por el área bajo una campana.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Cuándo una binomial **se parece** a una normal.
+2. A comprobar las **condiciones** $np\ge5$ y $nq\ge5$.
+3. A aplicar la **corrección de continuidad** (de Yates).
+4. A valorar cuánto se equivoca la aproximación.
+:::
+
+## El teorema de De Moivre
+
+Al aumentar $n$, el diagrama de barras de la binomial toma forma de campana. Si $n$ es grande y $p$ no está muy cerca de $0$ ni de $1$:
+
+$$
+B(n,p)\approx N\!\left(np,\ \sqrt{npq}\right),\qquad q=1-p
+$$
+
+Es decir, $X\sim B(n,p)$ se aproxima por $Y\sim N(\mu,\sigma)$ con la **misma media** $\mu=np$ y la **misma desviación típica** $\sigma=\sqrt{npq}$. Tiene sentido: la binomial es la suma de $n$ variables de Bernoulli independientes, y al sumar muchos efectos pequeños aparece la campana (teorema central del límite).
+
+::: {.callout-warning}
+## No es una igualdad
+
+La aproximación no convierte la binomial en una normal exacta: produce una **estimación**.
+:::
+
+## Cuándo se puede aproximar
+
+Se piden las dos condiciones:
+
+$$
+np\ge 5\qquad\text{y}\qquad nq\ge 5
+$$
+
+Cuanto más cerca esté $p$ de $0{,}5$, mejor es la aproximación. Algunos textos exigen un criterio más prudente, $\ge 10$.
+
+| Binomial | $np$ | $nq$ | ¿Se aproxima? |
+|:---:|:---:|:---:|---|
+| $B(100;\,0{,}4)$ | $40$ | $60$ | Sí: $N(40;\,4{,}90)$ |
+| $B(400;\,0{,}5)$ | $200$ | $200$ | Sí, muy bien: $N(200,10)$ |
+| $B(30;\,0{,}8)$ | $24$ | $6$ | Sí, aunque justo: $N(24;\,2{,}19)$ |
+| $B(200;\,0{,}03)$ | $6$ | $194$ | Sí, con cautela: puede fallar en las colas |
+| $B(12;\,0{,}15)$ | $1{,}8$ | $10{,}2$ | No: se usa la fórmula binomial |
+| $B(50;\,0{,}02)$ | $1$ | $49$ | No: $p$ demasiado pequeña |
+
+::: {.callout-note}
+## Lectura crítica
+
+Cumplir $np\ge5$ y $nq\ge5$ no hace perfecta la aproximación: solo razonable. Si es posible, compara alguna vez el resultado aproximado con el exacto.
+:::
+
+## La corrección de continuidad
+
+La binomial es **discreta** y la normal **continua**, donde $P(Y=35)=0$. Para que la normal represente cada barra, al entero $k$ se le asigna el intervalo $[k-0{,}5,\ k+0{,}5]$. Es la **corrección de continuidad** o de **Yates**.
+
+| Binomial $X$ | Normal $Y$ con corrección |
+|:---:|:---:|
+| $P(X=k)$ | $P(k-0{,}5\le Y\le k+0{,}5)$ |
+| $P(X\le k)$ | $P(Y\le k+0{,}5)$ |
+| $P(X<k)$ | $P(Y\le k-0{,}5)$ |
+| $P(X\ge k)$ | $P(Y\ge k-0{,}5)$ |
+| $P(X>k)$ | $P(Y\ge k+0{,}5)$ |
+| $P(a\le X\le b)$ | $P(a-0{,}5\le Y\le b+0{,}5)$ |
+
+::: {.callout-tip}
+## Cómo no equivocarse
+
+Dibuja las barras y pregunta: ¿el número $k$ **entra** en el suceso? El corte se mueve medio punto para incluir entera la barra que entra y dejar entera fuera la que no. Después de corregir, $Y$ es continua y da igual $<$ que $\le$.
+:::
+
+### Applet · Aproximar y comparar {.unnumbered}
+
+Compara el valor exacto de la binomial con la normal, con y sin corrección.
+
+::: {#panel-aproximacion .applet-panel data-applet-est5="aproximacion"}
+:::
+
+## Protocolo
+
+1. **Define** la variable y comprueba que es binomial: $X\sim B(n,p)$.
+2. **Comprueba** $np\ge5$ y $nq\ge5$.
+3. **Calcula** $\mu=np$ y $\sigma=\sqrt{npq}$, y escribe $Y\sim N(\mu,\sigma)$.
+4. **Traduce** el suceso con la corrección de continuidad.
+5. **Tipifica**, dibuja y usa la tabla.
+6. **Interpreta** el resultado como una aproximación.
+
+::: {.callout-warning}
+## Errores frecuentes
+
+- Usar $\sigma=npq$, sin la raíz.
+- Aproximar sin comprobar las condiciones.
+- Aplicar mal el $\pm0{,}5$.
+- Calcular $P(Y=k)$ sin corrección: da $0$.
+:::
+
+## Ejemplos resueltos
+
+### Ejemplo resuelto 1: la ruleta {.unnumbered}
+
+**Enunciado.** En una ruleta la probabilidad de ganar es $0{,}4$. Se juegan 100 partidas. ¿Qué probabilidad hay de ganar entre 35 y 45, ambas incluidas?
+
+**Paso 1.** $X\sim B(100;\,0{,}4)$.
+
+**Paso 2.** $np=40\ge5$ y $nq=60\ge5$.
+
+**Paso 3.** $\mu=40$ y $\sigma=\sqrt{24}\approx4{,}90$, así que $Y\sim N(40;\,4{,}90)$.
+
+**Paso 4.** Las barras del 35 y del 45 entran enteras: $P(35\le X\le45)\approx P(34{,}5<Y<45{,}5)$.
+
+**Paso 5.** $z=\dfrac{34{,}5-40}{4{,}90}\approx-1{,}12$ y $\dfrac{45{,}5-40}{4{,}90}\approx 1{,}12$.
+
+**Paso 6.** $P(-1{,}12<Z<1{,}12)=2\cdot0{,}8686-1=0{,}7372$.
+
+**Comentario final.** El valor binomial exacto es $0{,}7386$: el error es solo de $0{,}0014$.
+
+### Ejemplo resuelto 2: ¿hace falta corregir? {.unnumbered}
+
+**Enunciado.** Se lanza una moneda 400 veces. Calcula la probabilidad de obtener (a) más de 210 caras; (b) menos de 180; (c) entre 190 y 210.
+
+**Paso 1.** $X\sim B(400;\,0{,}5)\approx Y\sim N(200,10)$.
+
+**Paso 2.** $P(X>210)\approx P(Y>210{,}5)=P(Z>1{,}05)=1-0{,}8531=0{,}1469$.
+
+**Paso 3.** $P(X<180)\approx P(Y<179{,}5)=P(Z<-2{,}05)=0{,}0202$.
+
+**Paso 4.** $P(190\le X\le210)\approx P(189{,}5<Y<210{,}5)=P(|Z|<1{,}05)=0{,}7062$.
+
+**Comentario final.** El valor exacto de (a) es $0{,}1469$. Sin corrección saldría $P(Z>1)=0{,}1587$: un error de más de un punto porcentual (un $8\,\%$ del valor).
+
+### Ejemplo resuelto 3: un sondeo {.unnumbered}
+
+**Enunciado.** Solo el $15\,\%$ de una población es favorable a los tratamientos de psicoterapia. Se eligen 50 personas al azar. ¿Probabilidad de que haya (a) más de 5 favorables; (b) como máximo 6?
+
+**Paso 1.** $X\sim B(50;\,0{,}15)$, con $np=7{,}5\ge5$ y $nq=42{,}5\ge5$.
+
+**Paso 2.** $Y\sim N(7{,}5;\,2{,}52)$.
+
+**Paso 3.** $P(X>5)\approx P(Y>5{,}5)=P(Z>-0{,}79)=0{,}7852$.
+
+**Paso 4.** $P(X\le6)\approx P(Y<6{,}5)=P(Z<-0{,}40)=1-0{,}6554=0{,}3446$.
+
+**Comentario final.** Los valores exactos son $0{,}7806$ y $0{,}3613$. Con $np=7{,}5$, cerca del límite, el error crece.
+
+### Ejemplo resuelto 4: un test al azar {.unnumbered}
+
+**Enunciado.** Un test tiene 100 preguntas con 5 opciones y se responde al azar. ¿Probabilidad de acertar (a) más de 25; (b) menos de 30?
+
+**Paso 1.** $X\sim B(100;\,0{,}2)$, con $np=20$ y $nq=80$: $Y\sim N(20,4)$.
+
+**Paso 2.** $P(X>25)\approx P(Y>25{,}5)=P(Z>1{,}38)=0{,}0838$.
+
+**Paso 3.** $P(X<30)\approx P(Y<29{,}5)=P(Z<2{,}38)=0{,}9913$.
+
+**Comentario final.** Con 4 opciones, $B(100;\,0{,}25)\approx N(25;\,4{,}33)$ y $P(X<20)\approx P(Z<-1{,}27)=0{,}1020$.
+
+### Ejemplo resuelto 5: el overbooking {.unnumbered}
+
+**Enunciado.** Se venden 280 billetes y cada pasajero se presenta con probabilidad $0{,}95$. ¿Probabilidad de que se presenten exactamente 270?
+
+**Paso 1.** Con la fórmula binomial: $P(X=270)=\dbinom{280}{270}0{,}95^{270}\,0{,}05^{10}\approx 0{,}0655$.
+
+**Paso 2.** Aproximando: $np=266$, $nq=14$ y $Y\sim N(266;\,3{,}65)$.
+
+**Paso 3.** $P(269{,}5<Y<270{,}5)=P(0{,}96<Z<1{,}23)=0{,}8907-0{,}8315=0{,}0592$.
+
+**Comentario final.** Como $p$ está cerca de $1$, la aproximación es peor. Para un solo valor, si es posible, conviene usar la fórmula binomial.
+
+### Ejemplo resuelto 6: la población activa {.unnumbered}
+
+**Enunciado.** El $44\,\%$ de la población activa trabaja en el sector agrario o en el de servicios. Se eligen 200 personas. ¿Probabilidad de que entre 80 y 100 trabajen en ellos?
+
+**Paso 1.** $B(200;\,0{,}44)\approx N(88;\,7{,}02)$.
+
+**Paso 2.** $P(79{,}5<Y<100{,}5)=P(-1{,}21<Z<1{,}78)=0{,}9625-(1-0{,}8869)=0{,}8494$.
+
+### Ejemplo resuelto 7: cuando no se puede {.unnumbered}
+
+**Enunciado.** El $15\,\%$ de las piezas de un lote son defectuosas y se eligen 12. ¿Se puede aproximar?
+
+**Paso 1.** $np=12\cdot0{,}15=1{,}8<5$: **no**.
+
+**Comentario final.** La distribución se concentra en 0, 1 y 2 y es muy asimétrica. Se calcula con la binomial; por ejemplo, $P(X\ge3)=0{,}2642$.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Decide si se pueden aproximar $B(40;\,0{,}05)$, $B(50;\,0{,}3)$ y $B(30;\,0{,}8)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+La primera no ($np=2<5$). La segunda sí ($np=15$, $nq=35$). La tercera sí ($np=24$, $nq=6$).
+:::
+
+**2.** Si $X\sim B(200;\,0{,}5)$, aproxima $P(X\ge110)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$Y\sim N(100;\,7{,}07)$. $P(Y\ge109{,}5)=P(Z\ge1{,}34)=1-0{,}9099=0{,}0901$.
+:::
+
+**3.** El $30\,\%$ de una población lee un periódico. En una muestra de 150 personas, aproxima la probabilidad de que lo lean entre 40 y 50, ambos incluidos.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\mu=45$, $\sigma=\sqrt{31{,}5}\approx5{,}61$. $P(39{,}5\le Y\le50{,}5)=P(-0{,}98\le Z\le0{,}98)=0{,}6730$.
+:::
+
+**4.** En un examen de 80 preguntas con 4 alternativas se responde al azar. Aproxima la probabilidad de acertar más de 25.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\mu=20$, $\sigma=\sqrt{15}\approx3{,}87$. $P(Y>25{,}5)=P(Z>1{,}42)=1-0{,}9222=0{,}0778$.
+:::
+
+**5.** Una fábrica tiene un $3\,\%$ de defectos. En 200 piezas, aproxima $P(X\ge10)$ y compárala con el valor exacto, $0{,}0808$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\mu=6$, $\sigma\approx2{,}41$. $P(Y\ge9{,}5)=P(Z\ge1{,}45)=1-0{,}9265=0{,}0735$. El error es $0{,}0073$: cumple las condiciones, pero $np=6$ está cerca del límite.
+:::
+
+**6.** Para aproximar $P(8<X\le12)$ alguien usa $P(8{,}5\le Y\le12{,}5)$. ¿Es correcto?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Sí. $8<X\le12$ significa $9\le X\le12$, y la corrección da $8{,}5\le Y\le12{,}5$.
+:::
+
+**7.** ¿Por qué no se puede calcular $P(Y=35)$ para aproximar $P(X=35)$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$Y$ es continua y $P(Y=35)=0$. Hay que usar el área $P(34{,}5\le Y\le35{,}5)$.
+:::
+
+## Repaso rápido
+
+- Condiciones: $np\ge5$ y $nq\ge5$.
+- $B(n,p)\approx N\!\left(np,\sqrt{npq}\right)$.
+- Corrección de continuidad: $\pm0{,}5$ antes de tipificar.
+- El resultado es **aproximado**.
+- Orden: binomial → condiciones → normal → corrección → tipificación → tabla.

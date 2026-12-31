@@ -1,0 +1,397 @@
+---
+title: "Topic 5.5 Standardising and normal problems"
+subtitle: "Statistics · 2nd Baccalaureate — Binomial and normal distributions"
+filename: 05-2-tipificacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: Standardising a normal variable, direct problems, number of individuals, comparing with standard scores, inverse problems, percentiles and finding the mean or the standard deviation, with step-by-step examples, exercises with solutions and applets.
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You already know how to read the $N(0,1)$ table. One step is missing to solve **any** normal: turning it into the standard one. That is **standardising**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. How to **standardise** a variable and interpret the value $z$.
+2. How to solve **direct** problems: from a value to a probability.
+3. How to solve **inverse** problems: from a probability to a value.
+4. How to find $\mu$ or $\sigma$ when they are unknown.
+:::
+
+## Standardising
+
+All normals are essentially the same: only the origin and the scale change. If $X\sim N(\mu,\sigma)$:
+
+$$
+Z=\frac{X-\mu}{\sigma}\sim N(0,1)
+\qquad\Longrightarrow\qquad
+P(X\le a)=P\!\left(Z\le\frac{a-\mu}{\sigma}\right)
+$$
+
+The formula does two things:
+
+1. **Subtracting $\mu$** centres the distribution at $0$.
+2. **Dividing by $\sigma$** changes the scale: the result is no longer in centimetres or euros, but in **standard deviations**.
+
+| Value of $z$ | Interpretation |
+|:---:|---|
+| $z=0$ | Exactly at the mean |
+| $z=1$ | One standard deviation above |
+| $z=-2$ | Two standard deviations below |
+| $z=1.5$ | One and a half standard deviations above |
+
+To go back to the original value you **undo the standardisation**: $x=\mu+z\,\sigma$.
+
+### Worked example: your first standardisation {.unnumbered}
+
+**Question.** $X\sim N(6,4)$. Calculate $P(X\le 9)$.
+
+**Step 1.** Standardise the end value: $z=\dfrac{9-6}{4}=0.75$.
+
+**Step 2.** $P(X\le 9)=P(Z\le 0.75)$.
+
+**Step 3.** In the table, row $0.7$ and column $0.05$: $0.7734$.
+
+**Final comment.** Since $9$ is above the mean, the area had to be greater than $0.5$.
+
+### Applet · Standardising step by step {.unnumbered}
+
+Type the mean, the standard deviation and the end values. Look at the two bell curves: the area does not change.
+
+::: {#panel-tipificar .applet-panel data-applet-est5="tipificar"}
+:::
+
+## Procedure for normal problems
+
+1. **Define** the variable and its parameters: $X\sim N(\mu,\sigma)$.
+2. **Write** the probability asked for: $P(X<a)$, $P(X>a)$ or $P(a<X<b)$.
+3. **Standardise** each end value, rounding $z$ to two decimal places.
+4. **Draw** the bell curve and shade the region.
+5. **Reduce** it to the table case (symmetry and complement) and read.
+6. **Interpret**: probability, percentage or number of individuals ($n\cdot P$).
+
+::: {.callout-warning}
+## Common mistakes
+
+- Dividing by the variance instead of by $\sigma$.
+- Forgetting the "$1-$" of the complementary event.
+- Giving a probability that is negative or greater than $1$.
+- Confusing a probability with a value of $z$ when reading the table.
+:::
+
+## Direct problems
+
+### Worked example 1: several questions about the same variable {.unnumbered}
+
+**Question.** $X\sim N(6,4)$. Calculate $P(X\le3)$, $P(X\ge12)$, $P(X<7)$, $P(X>3)$ and $P(5\le X\le 8)$.
+
+| Probability | Standardisation and table | Result |
+|:---:|:---:|:---:|
+| $P(X\le 3)$ | $P(Z\le -0.75)=1-0.7734$ | $0.2266$ |
+| $P(X\ge 12)$ | $P(Z\ge 1.5)=1-0.9332$ | $0.0668$ |
+| $P(X<7)$ | $P(Z<0.25)$ | $0.5987$ |
+| $P(X>3)$ | $P(Z>-0.75)=P(Z<0.75)$ | $0.7734$ |
+| $P(5\le X\le 8)$ | $P(-0.25\le Z\le 0.5)=0.6915-(1-0.5987)$ | $0.2902$ |
+
+### Worked example 2: between two values {.unnumbered}
+
+**Question.** $X\sim N(8.5,\,2.5)$. Calculate $P(8<X<9.3)$.
+
+**Step 1.** $z_1=\dfrac{8-8.5}{2.5}=-0.2$ and $z_2=\dfrac{9.3-8.5}{2.5}=0.32$.
+
+**Step 2.** $P(-0.2\le Z\le 0.32)=\Phi(0.32)-\left[1-\Phi(0.2)\right]$.
+
+**Step 3.** $0.6255-(1-0.5793)=0.2048$.
+
+### Worked example 3: marks and flu {.unnumbered}
+
+**Question.** (a) The marks in an exam follow a $N(4,\,0.5)$. What is the probability of getting 5 or more? And less than 3.25? (b) The length of a flu, in days, follows a $N(7,3)$. What is the probability that it lasts less than 6 days? And more than 10?
+
+**Step 1.** $P(X\ge5)=P(Z\ge2)=1-0.9772=0.0228$.
+
+**Step 2.** $P(X<3.25)=P(Z<-1.5)=1-0.9332=0.0668$.
+
+**Step 3.** $P(X<6)=P(Z<-0.33)=1-0.6293=0.3707$.
+
+**Step 4.** $P(X>10)=P(Z>1)=1-0.8413=0.1587$.
+
+### More direct examples {.unnumbered}
+
+| Situation | Asked for | Standardisation | Result |
+|---|:---:|:---:|:---:|
+| Marks $N(6.2,\,0.8)$ | $P(5\le X\le 7)$ | $P(-1.5\le Z\le 1)$ | $0.7745$ |
+| Electricity use $N(5.7,\,1.1)$, in kW | $P(5\le X\le 6)$ | $P(-0.64\le Z\le 0.27)$ | $0.3453$ |
+| Recovery from flu $N(5,\,2.5)$, in days | $P(X>8.75)$ | $P(Z>1.5)$ | $0.0668$ |
+| $X\sim N(2,2)$ | $P(X<4)$ | $P(Z<1)$ | $0.8413$ |
+| $X\sim N(2,2)$ | $P(X>0)$ | $P(Z>-1)$ | $0.8413$ |
+| $X\sim N(2,2)$ | $P(1<X<3)$ | $P(-0.5<Z<0.5)$ | $0.3830$ |
+
+For the marks, this means that approximately $77.45\%$ of the group gets between 5 and 7.
+
+## From probability to number of individuals
+
+If there are $n$ individuals and the probability of a characteristic is $P$, approximately $n\cdot P$ individuals are expected to have it.
+
+### Worked example 4: weights of 2000 people {.unnumbered}
+
+**Question.** The weight of 2000 people follows a $N(70,6)$ in kg. How many weigh between 64 and 76 kg?
+
+**Step 1.** $P(64<X<76)=P(-1<Z<1)=2\,\Phi(1)-1=0.6826$.
+
+**Step 2.** $2000\cdot 0.6826\approx 1365$ people.
+
+### Worked example 5: a test and heights {.unnumbered}
+
+**Question.** (a) 300 students take an aggressiveness test with scores $N(30,12)$. (b) In a secondary school, the heights of 650 students follow a $N(1.65,\,0.1)$ in metres.
+
+**Step 1.** In the test, $P(20<X<35)=P(-0.83<Z<0.42)=0.4595$.
+
+**Step 2.** $P(X>42)=P(Z>1)=0.1587$, that is, about 48 students.
+
+**Step 3.** Taller than $1.75$ m: $0.1587\cdot 650\approx 103$ students.
+
+**Step 4.** Shorter than $1.5$ m: $0.0668\cdot 650\approx 43$ students.
+
+### Worked example 6: eggs from two farms {.unnumbered}
+
+**Question.** In a month, farm A produces 500,000 eggs and farm B, 600,000. The weight follows a normal distribution with $\sigma=6$ g on both, with $\mu_A=67$ g and $\mu_B=64$ g. Which one produces more XL eggs (over 73 g)?
+
+**Step 1.** Farm A: $P(X_A>73)=P(Z>1)=1-0.8413=0.1587$, so $500{,}000\cdot 0.1587=79{,}350$ eggs.
+
+**Step 2.** Farm B: $P(X_B>73)=P(Z>1.5)=1-0.9332=0.0668$, so $600{,}000\cdot 0.0668=40{,}080$ eggs.
+
+**Final comment.** Although B produces more eggs, A obtains almost twice as many XL eggs.
+
+### Worked example 7: two varieties of watermelon {.unnumbered}
+
+**Question.** Variety A weighs according to a $N(6,\,0.5)$ in kg and produces 400 watermelons; variety B, according to a $N(5,2)$, and produces 500. A restaurant buys those over 6.5 kg. Of which variety does it buy more?
+
+**Step 1.** A: $P(X_A>6.5)=P(Z>1)=0.1587$, and $400\cdot 0.1587\approx 63$.
+
+**Step 2.** B: $P(X_B>6.5)=P(Z>0.75)=1-0.7734=0.2266$, and $500\cdot 0.2266\approx 113$.
+
+**Final comment.** It buys about 50 more of B. Although its mean is lower, its standard deviation is four times greater, and that, together with a larger production, leaves many more units above 6.5 kg.
+
+## Comparing with standard scores
+
+To compare values from different groups, compare their $z$: how many standard deviations each one is above its mean.
+
+### Worked example 8: which offer is better? {.unnumbered}
+
+**Question.** The salary of motorbike mechanics follows a $N(1280,200)$ and you are offered 1320 €. The salary of car mechanics follows a $N(1060,180)$ and you are offered 1100 €.
+
+**Step 1.** $z_{\text{motorbikes}}=\dfrac{1320-1280}{200}=0.20$.
+
+**Step 2.** $z_{\text{cars}}=\dfrac{1100-1060}{180}\approx 0.22$.
+
+**Final comment.** Both exceed the mean by 40 €, but the car offer is **relatively** better.
+
+### Worked example 9: who stood out more? {.unnumbered}
+
+**Question.** Ana gets an 8 in an exam $N(6,\,1.5)$ and Bruno an 8.5 in another one $N(7,1)$.
+
+**Step 1.** $z_{\text{Ana}}=\dfrac{8-6}{1.5}\approx 1.33$ and $z_{\text{Bruno}}=\dfrac{8.5-7}{1}=1.5$.
+
+**Final comment.** Bruno stands out more relative to his group.
+
+### Applet · Comparing two scores {.unnumbered}
+
+::: {#panel-compara .applet-panel data-applet-est5="comparaZ"}
+:::
+
+::: {.callout-note}
+## Critical thinking
+
+This operation lies behind test percentiles, standardised marks, medical indicators or sports scales. Before concluding that someone "performed better", ask: on which scale and relative to which distribution is the comparison made?
+:::
+
+## Inverse problems
+
+Now the probability is known and we look for the value.
+
+1. Write the percentage as an **area to the left**.
+2. Find that probability (or the closest one) **inside** the table.
+3. Read the value of $z$ in the margins.
+4. **Undo the standardisation**: $x=\mu+z\,\sigma$.
+
+### Reading the table backwards {.unnumbered}
+
+| Equation | Reasoning | $k$ |
+|:---:|---|:---:|
+| $P(Z\le k)=0.9788$ | Greater than $0.5$: direct reading | $2.03$ |
+| $P(Z\ge k)=0.1038$ | $P(Z\le k)=0.8962$ | $1.26$ |
+| $P(Z\ge k)=0.9686$ | $k<0$: by symmetry, $P(Z\le -k)=0.9686$ | $-1.86$ |
+| $P(Z\le k)=0.0207$ | $k<0$: $P(Z\le -k)=0.9793$ | $-2.04$ |
+| $P(Z\le k)=0.975$ | Direct reading | $1.96$ |
+
+::: {.callout-tip}
+## If the value is not in the table
+
+$P(Z\le k)=0.8193$ lies between $0.8186$ ($z=0.91$) and $0.8212$ ($z=0.92$). Take the closest value, $0.91$. If the area falls exactly halfway between two cells, take the midpoint, as in $0.95\to 1.645$.
+:::
+
+### Worked example 10: the lowest 5% {.unnumbered}
+
+**Question.** $X\sim N(8.5,\,2.5)$. Find $a$ such that $P(X\le a)=0.05$.
+
+**Step 1.** The area $0.05$ is less than $0.5$, so $a$ is **below** the mean and its $z$ is negative.
+
+**Step 2.** By symmetry and complement, the opposite number leaves $1-0.05=0.95$ to its left.
+
+**Step 3.** In the table, $1.64\to 0.9495$ and $1.65\to 0.9505$. As $0.95$ is in the middle, $z=1.645$; therefore ours is $-1.645$.
+
+**Step 4.** $a=8.5+(-1.645)\cdot 2.5=4.3875$.
+
+### Worked example 11: percentiles {.unnumbered}
+
+**Question.** (a) The weight of students follows a $N(70,8)$. Find the 90th percentile. (b) IQ follows a $N(100,15)$. Which score separates the top 10%?
+
+**Step 1.** The 90th percentile means leaving $90\%$ below: $P(X\le x)=0.90$. The closest value in the table is $0.8997$, which corresponds to $z=1.28$.
+
+**Step 2.** $x=70+1.28\cdot 8=80.24$ kg.
+
+**Step 3.** Leaving $10\%$ above means leaving $90\%$ below: $x=100+1.28\cdot 15=119.2$.
+
+::: {.callout-warning}
+## Typical mistake
+
+Looking up $0.10$ directly in the table. The table accumulates **from the left**: if the $10\%$ is on the right, the $90\%$ is on the left.
+:::
+
+### Worked example 12: the pass mark {.unnumbered}
+
+**Question.** In a test with scores $N(60,5)$, $67\%$ fail. What is the minimum mark to pass?
+
+**Step 1.** $P(Z\le z)=0.67$ gives $z=0.44$.
+
+**Step 2.** $x=60+0.44\cdot 5=62.2$.
+
+### Worked example 13: grading eggs {.unnumbered}
+
+**Question.** The weight of the eggs on a farm follows a $N(65,6)$ in grams. The lightest 10% are small (S) and the heaviest 10%, large (L). Which weights separate the categories?
+
+**Step 1.** $80\%$ remains in the centre: $P(-k<Z<k)=0.8$, that is, $2\,P(Z<k)-1=0.8$.
+
+**Step 2.** $P(Z<k)=0.9$, so $k=1.28$.
+
+**Step 3.** $65-1.28\cdot 6=57.32$ g and $65+1.28\cdot 6=72.68$ g.
+
+**Final comment.** In practice: small, under 57 g; medium, between 57 and 73 g; large, over 73 g.
+
+### Worked example 14: three groups {.unnumbered}
+
+**Question.** The scores in a test follow a $N(66,19)$ and three ordered groups are formed with 20%, 65% and 15% of the people. Which scores separate them?
+
+**Step 1.** First cut, $P(X\le a)=0.20$. As it is less than $0.5$, $z$ is negative: we look for $0.80$ and the closest is $0.84$. So $z_1=-0.84$.
+
+**Step 2.** $a=66-0.84\cdot 19=50.04$.
+
+**Step 3.** Second cut: it leaves $20\%+65\%=85\%$ below. The closest value to $0.85$ is $0.8508$, with $z_2=1.04$.
+
+**Step 4.** $b=66+1.04\cdot 19=85.76$.
+
+### Applet · From probability to value {.unnumbered}
+
+Choose the type of tail and the percentage, and see where the cut-off point lies.
+
+::: {#panel-inverso .applet-panel data-applet-est5="inverso"}
+:::
+
+### Common-sense checks {.unnumbered}
+
+| If this happens… | This should happen… |
+|---|---|
+| $x=\mu$ | $z=0$ and cumulative probability $0.5$ |
+| $x>\mu$ | $z>0$ |
+| $x<\mu$ | $z<0$ |
+| Area to the right of a large positive $z$ | Small result |
+| Very wide interval centred at the mean | Result close to $1$ |
+| 90th percentile | A value greater than $\mu$ |
+| The bottom 10% | A value less than $\mu$ |
+
+## Finding the mean or the standard deviation
+
+### Worked example 15: one unknown {.unnumbered}
+
+**Question.** The weight of newborn babies is normal with $\mu=2.8$ kg and $20\%$ weigh more than 3 kg. Find $\sigma$.
+
+**Step 1.** $P(X>3)=0.2$, so $P\!\left(Z\le\dfrac{3-2.8}{\sigma}\right)=0.8$.
+
+**Step 2.** In the table, $z=0.84$: $\dfrac{0.2}{\sigma}=0.84$.
+
+**Step 3.** $\sigma\approx 0.238$ kg.
+
+### Worked example 16: two unknowns {.unnumbered}
+
+**Question.** $X$ is normal, $P(X\le 75)=0.58$ and $P(X\ge 80)=0.04$. Find $\mu$ and $\sigma$.
+
+**Step 1.** $\dfrac{75-\mu}{\sigma}=0.2$.
+
+**Step 2.** $P(X\le 80)=1-0.04=0.96$, so $\dfrac{80-\mu}{\sigma}=1.75$.
+
+**Step 3.** The equations are $75-\mu=0.2\,\sigma$ and $80-\mu=1.75\,\sigma$. Subtracting: $5=1.55\,\sigma$.
+
+**Step 4.** $\sigma\approx 3.23$ and $\mu\approx 74.35$.
+
+## Proposed activities with solution {.unnumbered}
+
+**1.** The lifetime of some light bulbs follows a $N(1200,200)$ in hours. What is the probability that one lasts more than 1500 hours?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=1.5$ and $P(X>1500)=1-0.9332=0.0668$.
+:::
+
+**2.** If $X\sim N(50,10)$, calculate $P(40<X<65)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$P(-1<Z<1.5)=0.9332-0.1587=0.7745$.
+:::
+
+**3.** A test has scores $N(500,100)$. Which score leaves 85% of the participants below it?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The closest value to $0.85$ is $0.8508$, with $z=1.04$: $x=500+1.04\cdot 100=604$.
+:::
+
+**4.** The maximum temperatures in an area follow a $N(28,3)$. On what percentage of days is 31 °C exceeded?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$z=1$ and $P(X>31)=1-0.8413=0.1587$: $15.87\%$.
+:::
+
+**5.** Spot the mistake: "In a $N(70,8)$, the 90th percentile is $70-1.28\cdot 8=59.76$".
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The 90th percentile is **above** the mean: $70+1.28\cdot 8=80.24$.
+:::
+
+## Quick Review
+
+- Standardise: $z=\dfrac{x-\mu}{\sigma}$. Undo it: $x=\mu+z\,\sigma$.
+- Direct: value → $z$ → table → probability.
+- Inverse: probability → table → $z$ → value.
+- To compare different groups, compare their $z$ values.
+- Number of individuals: $n\cdot P$.
