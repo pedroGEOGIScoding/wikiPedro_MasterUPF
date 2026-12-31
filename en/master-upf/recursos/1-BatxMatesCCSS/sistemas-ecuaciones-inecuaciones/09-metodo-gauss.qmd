@@ -5,7 +5,7 @@ filename: 09-metodo-gauss
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Sistemas equivalentes y operaciones elementales por filas con la notación F_i → F_i − kF_j, gaussian method for systems 3×3, choice of pivot and the order of equations, staggering and backward substitution, solved examples of the three types of system, appearance of null rows and inconsistent rows, staggered form and pivots, Gauss-Jordan variant and simplification strategies, with manipulable applets."
+description: "Sistemas equivalentes y operaciones elementales por filas con la notación F_i → F_i − kF_j, gaussian method for systems 3×3, choice of pivot and the order of equations, row reduction and backward substitution, solved examples of the three types of system, appearance of null rows and inconsistent rows, echelon form and pivots, Gauss-Jordan variant and simplification strategies, with manipulable applets."
 categories: [Systems of Equations, 1 Batx, CCSS Mathematics, Gauss's method, Stepped Systems, elementary operations, Pivot]
 toc: true
 number-sections: true
@@ -26,7 +26,7 @@ A system $3\times3$ can be solved by solving for and substituting, as you saw in
 
 In addition, substitution does not clearly answer the most important question: **how many solutions does it have?** When something strange appears midway  an identity, a contradiction  you have to stop and interpret it, and it’s not always obvious.
 
-The **gauss's method** solve both things at the same time. It is a **algorithm**: a fixed sequence of steps that, applied without thinking, always comes to an end. And its result is a staggered system whose last row says, at a glance, whether the system has a solution, infinite or none. It works with three unknowns and thirty, and it’s exactly what a computer does when you ask it to solve a linear system.
+The **gauss's method** solve both things at the same time. It is a **algorithm**: a fixed sequence of steps that, applied without thinking, always comes to an end. And its result is an echelon system whose last row says, at a glance, whether the system has a solution, infinite or none. It works with three unknowns and thirty, and it’s exactly what a computer does when you ask it to solve a linear system.
 
 ::: {.callout-note}
 ## The idea in a sentence
@@ -94,7 +94,7 @@ Write the operation **next to the changing row**, never next to the one used as 
 
 **Step 3. Make a zero in the second column.** Working with only the second and third rows, apply $F_3 \to F_3 - k\,F_2$ to remove $y$ from the third equation. **Do not touch the first row again**: if you do, the $x$ that cost you so much to eliminate will reappear.
 
-**Step 4. Read the last row y conclude.** You already have a staggered system. If the coefficient of $z$ is not zero, it solves for $z$ and rises by substitution backwards. If the row is $0=0$ or $0=d$ with $d \neq 0$, interpret the case as explained below.
+**Step 4. Read the last row y conclude.** You already have an echelon system. If the coefficient of $z$ is not zero, it solves for $z$ and rises by substitution backwards. If the row is $0=0$ or $0=d$ with $d \neq 0$, interpret the case as explained below.
 
 **Step 5. Check.** Substitute the solution in the **original system**, not on the stairs.
 :::
@@ -227,7 +227,7 @@ Enter the system (one equation per line, with the format `2x+y-2z=7`; fractions 
 ::: {#panel-gauss .applet-panel data-applet-sys="gauss"}
 :::
 
-Start in automatic mode with a simple system to see the whole script, and then go into manual mode: that’s where you really learn, because you have to decide which coefficient you want to cancel and calculate the multiplier yourself $k$. A good exercise is to try to stagger a system in as few operations as possible.
+Start in automatic mode with a simple system to see the whole script, and then go into manual mode: that’s where you really learn, because you have to decide which coefficient you want to cancel and calculate the multiplier yourself $k$. A good exercise is to try to row-reduce a system in as few operations as possible.
 
 ## Null rows and incompatible rows
 
@@ -351,7 +351,7 @@ $$
 ::: {.callout-warning}
 ## As soon as the contradiction appears, it ends
 
-If in the middle of the stagger you get $0 = 5$, do not continue to calculate or try to “clear $z$». The system is inconsistent and the answer is “no solution”. Write that conclusion and, if the statement asks for it, interpret it geometrically.
+If in the middle of the row-reduce you get $0 = 5$, do not continue to calculate or try to “clear $z$». The system is inconsistent and the answer is “no solution”. Write that conclusion and, if the statement asks for it, interpret it geometrically.
 :::
 
 ## Stepped shape and pivots
@@ -359,9 +359,9 @@ If in the middle of the stagger you get $0 = 5$, do not continue to calculate or
 It is worth naming what you get at the end of the process, because in the next section that vocabulary will be the basis of the discussion.
 
 ::: {.callout-note}
-## Pivot and staggered shape
+## Pivot and row-reduced shape
 
-In a staggered system, the **pivot** of a row is the **first non-zero coefficient** from that row, reading from left to right.
+In an echelon system, the **pivot** of a row is the **first non-zero coefficient** from that row, reading from left to right.
 
 A system is in **stepped Shape** when:
 
@@ -371,7 +371,7 @@ A system is in **stepped Shape** when:
 The number of pivots coincides with the number of **truly independent** equations of the system, i.e. with the amount of non-redundant information it contains.
 :::
 
-In Example 1, the staggered form had pivots at $x$, $y$ and $z$: three pivots and three unknowns, and so the solution was unique. In example 3 there were pivots in $x$ and $y$, but not in $z$: two pivots and three unknowns, and the unpivoted unknown, $z$, became the parameter. This correspondence is not accidental:
+In Example 1, the echelon form had pivots at $x$, $y$ and $z$: three pivots and three unknowns, and so the solution was unique. In example 3 there were pivots in $x$ and $y$, but not in $z$: two pivots and three unknowns, and the unpivoted unknown, $z$, became the parameter. This correspondence is not accidental:
 
 ::: {.callout-important}
 ## Pivot unknowns and free unknowns
@@ -413,7 +413,7 @@ Which one is best? By hand, for systems $3\times3$, the pure Gauss method is usu
 
 The orderly removal of unknowns is described in a Chinese treatise more than two millennia ago, where coefficients were placed with rods on a board in columns and columns were subtracted from each other exactly as rows are subtracted here. In Europe, the procedure spread at the beginning of the 19th century linked to astronomical and geodetic calculations, where large systems had to be adjusted from observations with error, and hence took the name with which it is studied today.
 
-The striking thing is that the algorithm has not changed: the routine that solves linear systems within a spreadsheet, a statistical program or the recommendation engine of a digital platform is, with technical optimizations, this same staggering. To learn it by hand with three unknowns is to learn what then runs with thousands.
+The striking thing is that the algorithm has not changed: the routine that solves linear systems within a spreadsheet, a statistical program or the recommendation engine of a digital platform is, with technical optimizations, this same row reduction. To learn it by hand with three unknowns is to learn what then runs with thousands.
 :::
 
 ## Frequent errors
@@ -427,7 +427,7 @@ The striking thing is that the algorithm has not changed: the routine that solve
 7. **Interpreting $0=0$ as error.** It is a null row y means infinite solutions.
 8. **Interpret $0=d$ as "$z=0$".** No: $0z = 5$ has no solution, does not give $z=0$. That confusion turns an inconsistent system into an invented answer.
 9. **Give the SCI solution as if it were unique.** The solution must be written **parametric** complete, with the parameter and its path, not a loose point.
-10. **Check on the staggered system instead of the original.** If you have been wrong to stagger, the staggered system will be consistent with itself and you will not detect anything. The check is valid only in the starting equations.
+10. **Check on the echelon system instead of the original.** If you have been wrong to row-reduce, the echelon system will be consistent with itself and you will not detect anything. The check is valid only in the starting equations.
 
 ## Summary of paragraph
 
@@ -479,7 +479,7 @@ Substituting: $-4y - 3 = -5 \Rightarrow -4y = -2 \Rightarrow y = \dfrac{1}{2}$. 
 Solution: $\left(\dfrac{1}{2}, \dfrac{1}{2}, 1\right)$. Check: $\dfrac{1}{2}+\dfrac{1}{2}+1=2$; $\dfrac{3}{2}-\dfrac{1}{2}=1$; $\dfrac{5}{2}+\dfrac{7}{2}-3=3$. Right.
 :::
 
-**3 (basic).** Unsolved classification: staggering three systems has reached the third rows $7z = 14$, $0 = 0$ and $0 = -3$. What kind is each one?
+**3 (basic).** Unsolved classification: row reduction three systems has reached the third rows $7z = 14$, $0 = 0$ and $0 = -3$. What kind is each one?
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -567,7 +567,7 @@ General solution: $x = 2 - \dfrac{2k}{3}$, $y = 1 - \dfrac{k}{3}$, $z = k$, with
 Check with $k=3$: $(0,0,3)$, that meets $0+0+3=3$, $0-0+3=3$ and $0+0+6=6$.
 :::
 
-**9 (advanced).** When you solve for Gauss a system $3\times3$ you get to the staggered form with rows $x - 2y + z = 1$, $3y - 2z = 0$ and $0 = 0$. How many pivots are there? How many degrees of freedom? Write the general solution.
+**9 (advanced).** When you solve for Gauss a system $3\times3$ you get to the echelon form with rows $x - 2y + z = 1$, $3y - 2z = 0$ and $0 = 0$. How many pivots are there? How many degrees of freedom? Write the general solution.
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -614,5 +614,5 @@ x & - & y & + & 2z & = & 3 \\
 $$
 Here $F_3$ has for coefficients the sum of those of $F_1$ and $F_2$ ($2$, $0$, $3$), but the constant term should be $1+3=4$ and is worth $7$.
 
-When staggered, $F_3 \to F_3 - F_1 - F_2$ leaves $0 = 3$: row incompatible. No equation is a multiple of another, and yet the system has no solution. Geometrically, the three planes form a triangular prism.
+After row reduction, $F_3 \to F_3 - F_1 - F_2$ leaves $0 = 3$: row incompatible. No equation is a multiple of another, and yet the system has no solution. Geometrically, the three planes form a triangular prism.
 :::

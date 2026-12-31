@@ -1510,7 +1510,7 @@
 
       var out = n.querySelector('.mx-out');
       var inp = n.querySelector('#entResp');
-      out.innerHTML = '<div class="mx-info">Calcula el resultat i l\'escríbel a dalt.</div>';
+      out.innerHTML = '<div class="mx-info">Calcula el resultat i l\'escriu-lo a dalt.</div>';
 
       n.querySelector('[data-a="comp"]').addEventListener('click', function () {
         var raw = String(inp.value).replace(/[\s.\u2009,]/g, '');

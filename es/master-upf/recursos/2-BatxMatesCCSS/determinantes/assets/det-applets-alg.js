@@ -474,7 +474,7 @@
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
       throw Error('Solo tienen determinante las matrices cuadradas: esta es de ' + M.f + '×' + M.c +
-        '. Para discutir un sistema con distinto número de ecuaciones e incógnitas usa el rango (S.rango).');
+        '. Para discutir un sistema con distinto número de ecuaciones e incógnitas usa el rango.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];

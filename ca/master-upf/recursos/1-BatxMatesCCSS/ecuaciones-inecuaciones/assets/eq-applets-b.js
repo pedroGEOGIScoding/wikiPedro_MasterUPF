@@ -593,7 +593,7 @@
      ================================================================== */
   R.radicalDoble = function (node) {
     S.shell(node, 'Equació amb dos radicals',
-      'Ressol ' + K('\\sqrt{ax+b} + \\sqrt{cx+d} = k') +
+      'Resol ' + K('\\sqrt{ax+b} + \\sqrt{cx+d} = k') +
       ' amb coeficients sencers. Escriu cada número a la vostra casella, amb signe si és negatiu: ' +
       '<code>2</code>, <code>-3</code>, <code>1</code>, <code>7</code>, <code>4</code>. ' +
       'L\'applet aïlla un radical, eleva al quadrat, torna a aïllar el radical que sobreviu, eleva una altra vegada i comprova.',
@@ -1297,7 +1297,7 @@
      ================================================================== */
   R.expoResolutor = function (node) {
     S.shell(node, 'Equació exponencial: potències iguals o logaritmes',
-      'Ressol ' + K('a^{E(x)} = N') + '. Escriu l\'exponent com a polinomi sense espais: ' +
+      'Resol ' + K('a^{E(x)} = N') + '. Escriu l\'exponent com a polinomi sense espais: ' +
       '<code>x+1</code>, <code>x^2-1</code>, <code>2x-3</code>. El segon membre admet sencers i fraccions: ' +
       '<code>32</code>, <code>1/27</code>, <code>10</code>, <code>0,5</code>.',
       [
@@ -1394,7 +1394,7 @@
      ================================================================== */
   R.expoCambioVar = function (node) {
     S.shell(node, 'Canvi de variable t = a^x',
-      'Ressol ' + K('p\\,a^{2x} + q\\,a^{x} + r = 0') + ' amb el canvi ' + K('t = a^{x}') +
+      'Resol ' + K('p\\,a^{2x} + q\\,a^{x} + r = 0') + ' amb el canvi ' + K('t = a^{x}') +
       '. Escriu la base i els tres coeficients sencers: <code>2</code>, <code>1</code>, <code>-5</code>, <code>4</code> ' +
       'correspon a ' + K('4^{x} - 5\\cdot 2^{x} + 4 = 0') + '. Amb ' + K('p = 0') +
       ' l\'equació en ' + K('t') + ' és de primer grau.',

@@ -745,7 +745,7 @@
     '<code>2x</code> y <code>3(x+1)</code> se entienden bien.',
     'Potencias con <code>^</code>: <code>x^2</code>, <code>x^3-2x</code>. ' +
     'Raices con <code>sqrt(x)</code>. Cocientes con <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
-    'Tambien admite <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
+    'También admite <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
     '<code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>, y las constantes <code>pi</code> y <code>e</code>.',
     'Si mezclas una letra con una función, pon el asterisco: <code>x*sin(x)</code>, no <code>xsin(x)</code>.'
   ];

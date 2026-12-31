@@ -71,7 +71,7 @@ $$
 
 **$\operatorname{rg}(A) = 1$.** Les tres files són proporcionals: $F_2 = 2F_1$ i $F_3 = 3F_1$. Només una aporta informació.
 
-**$\operatorname{rg}(B) = 2$.** Aquí és més còmode mirar les columnes: $C_2 = 2C_1$, després $C_2$ és dependent. Resten $C_1$ i $C_3$, que no són proporcionals, així que hi ha dues columnes independents. Per files s'arriba al mateix: $F_3 = 2F_2 - F_1$.
+**$\operatorname{rg}(B) = 2$.** Aquí és més còmode mirar les columnes: $C_2 = 2C_1$, per tant $C_2$ és dependent. Resten $C_1$ i $C_3$, que no són proporcionals, així que hi ha dues columnes independents. Per files s'arriba al mateix: $F_3 = 2F_2 - F_1$.
 
 **$\operatorname{rg}(C) = 2$.** Està escalonada i té dues files no nul·les.
 
@@ -124,7 +124,7 @@ $$
 A = \begin{pmatrix} 1 & 4 & 6 & 2 \\ 3 & 2 & 5 & 1 \\ 4 & 6 & 1 & 0 \end{pmatrix}
 $$
 
-**Cota prèvia.** La matriu és $3\times 4$, després $\operatorname{rg}(A)\le \min\{3,4\} = 3$. L'interval només pot ser $0$, $1$, $2$ o $3$; i com hi ha elements no nuls, almenys $1$.
+**Cota prèvia.** La matriu és $3\times 4$, per tant $\operatorname{rg}(A)\le \min\{3,4\} = 3$. L'interval només pot ser $0$, $1$, $2$ o $3$; i com hi ha elements no nuls, almenys $1$.
 
 **Descarta els valors baixos.** No hi ha files proporcionals: per exemple, $F_2$ no és múltiple de $F_1$ perquè $3/1 = 3$ però $2/4 = 0{,}5$. Després $F_1$ i $F_2$ són independents i $\operatorname{rg}(A)\ge 2$.
 
@@ -153,7 +153,7 @@ $$
 4\left(-\frac{4}{5}\right) + 2\left(\frac{8}{5}\right) = -\frac{16}{5} + \frac{16}{5} = 0 \neq 6 \;\times
 $$
 
-No s'ha pogut, després $F_3$ **no** és una combinació lineal de $F_1$ i $F_2$. Les tres files són independents i
+No s'ha pogut, per tant $F_3$ **no** és una combinació lineal de $F_1$ i $F_2$. Les tres files són independents i
 
 $$
 \operatorname{rg}(A) = 3
@@ -169,7 +169,7 @@ $$
 B = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \\ -1 & -2 \end{pmatrix}
 $$
 
-**Cota prèvia.** És $4\times 2$, després $\operatorname{rg}(B) \le \min\{4,2\} = 2$. Buscar dependències entre quatre files seria laboriós, però la cota ens diu que sobren files per força.
+**Cota prèvia.** És $4\times 2$, per tant $\operatorname{rg}(B) \le \min\{4,2\} = 2$. Buscar dependències entre quatre files seria laboriós, però la cota ens diu que sobren files per força.
 
 **Per columnes.** Només hi ha dues columnes, i $C_2 = 2C_1$: són dependents. Com $C_1$ no és nul·la, hi ha exactament **una** columna independent:
 
@@ -185,7 +185,7 @@ $$
 Mentre no disposis de l'esglaonament, aquest ordre de treball resol la majoria dels exercicis:
 
 1. **Escriu la cota** $\operatorname{rg}(A)\le\min(m,n)$. Delimita les possibilitats i demostra que has entès la definició.
-2. **Elimina files o columnes òbviament dependents **: nul·les, repetides, proporcionals.
+2. **Elimina files o columnes òbviament dependents**: nul·les, repetides, proporcionals.
 3. **Trieu el camí més curt**: si hi ha més files que columnes, treballeu per columnes o amb la transposada.
 4. **Cerca un conjunt independent el més gran possible** i demostra que les línies restants en depenen, o que no en depenen.
 5. **Contrasta amb la cota**: si obteniu un rang més gran que $\min(m,n)$, hi ha un error segur.
@@ -193,7 +193,7 @@ Mentre no disposis de l'esglaonament, aquest ordre de treball resol la majoria d
 
 ## Quines operacions no canvien el rang
 
-Calcular rangs investigant dependències una per una és lent. L'alternativa consisteix a **modificar la matriu** fins que el seu rang es llegeixi d'una cop d'ull, usant operacions que garanteixin que l'interval no canvia. Aquestes operacions s'anomenen ** transformacions elementals**, i són la base del mètode que es desenvolupa en l'apartat següent.
+Calcular rangs investigant dependències una per una és lent. L'alternativa consisteix a **modificar la matriu** fins que el seu rang es llegeixi d'una cop d'ull, usant operacions que garanteixin que l'interval no canvia. Aquestes operacions s'anomenen  **transformacions elementals**, i són la base del mètode que es desenvolupa en l'apartat següent.
 
 ::: {.callout-note}
 ## Definició: transformacions elementals
@@ -204,7 +204,7 @@ Les següents operacions **no alteren l'interval** d'una matriu:
 
 **T2. Multiplica una fila per un nombre diferent de zero.** $F_i \to aF_i$ amb $a \neq 0$.
 
-**T3. Sumar a una fila un múltiple d'una altra. ** $F_i \to aF_i + bF_j$ amb $a\neq 0$, essent $i \neq j$.
+**T3. Sumar a una fila un múltiple d'una altra.** $F_i \to aF_i + bF_j$ amb $a\neq 0$, essent $i \neq j$.
 
 Com el rang per files coincideix amb el rang per columnes, les tres transformacions valen igual substituint «fila» per «columna». A més, **per a calcular un rang sí que es poden barrejar** transformacions de files i columnes en el mateix procés. Això és una diferència important respecte a la resolució de sistemes d'equacions, on només estan permeses les operacions per files perquè les columnes representen incògnites.
 :::
@@ -347,7 +347,7 @@ Si s'utilitzen transformacions elementals, cada pas ha d'anar **anotat** ($F_2 \
 - **Cota fonamental**: $0 \le \operatorname{rg}(A) \le \min\{m,n\}$. Un rang major és impossible i delata un error.
 - $\operatorname{rg}(A) = 0$ **només** si $A$ és la matriu nul·la; $\operatorname{rg}(I_n) = n$; el rang d'una matriu escalonada és el seu nombre de files no nul·les.
 - Si la matriu té més files que columnes, cal calcular l'interval **per columnes** o treballar amb la transposada.
-- **Transformacions elementals que conserven l'interval **: intercanviar dues files; multiplicar una fila per $a\neq 0$; substituir $F_i$ per $aF_i + bF_j$ amb $a\neq 0$. Val igual per columnes, i per a calcular intervals es poden **mesclar** files i columnes.
+- **Transformacions elementals que conserven l'interval**: intercanviar dues files; multiplicar una fila per $a\neq 0$; substituir $F_i$ per $aF_i + bF_j$ amb $a\neq 0$. Val igual per columnes, i per a calcular intervals es poden **mesclar** files i columnes.
 - **Prohibit** multiplicar una fila per zero i prohibit substituir una fila per una combinació en la qual ella no aparegui.
 - Una matriu quadrada d'ordre $n$ té **inversa** si i només si el seu rang és $n$.
 - El rang és l'eina amb la qual es **discudeix el nombre de solucions** d'un sistema d'equacions lineals.
@@ -399,7 +399,7 @@ indicant la relació de dependència si existeix.
 - columna 2: $7 = 3k_1 + k_2$
 - columna 3: $8 = 2k_1 + 4k_2$
 
-De les dues primeres: multiplicant la primera per $3$ i restant, $12 - 7 = (3k_1 + 6k_2) - (3k_1 + k_2)$, és a dir, $5 = 5k_2$, després $k_2 = 1$ i $k_1 = 2$. Comprovació en la tercera: $2\cdot 2 + 4\cdot 1 = 8$, correcte. Per tant $F_3 = 2F_1 + F_2$ i
+De les dues primeres: multiplicant la primera per $3$ i restant, $12 - 7 = (3k_1 + 6k_2) - (3k_1 + k_2)$, és a dir, $5 = 5k_2$, per tant $k_2 = 1$ i $k_1 = 2$. Comprovació en la tercera: $2\cdot 2 + 4\cdot 1 = 8$, correcte. Per tant $F_3 = 2F_1 + F_2$ i
 
 $$
 \operatorname{rg}(A) = 2
@@ -417,7 +417,7 @@ $$
 \begin{pmatrix} 1 & -1 & 2 & 3 \\ 0 & 3 & -3 & -6 \\ 0 & 0 & 0 & 0 \end{pmatrix}
 $$
 
-Matriu escalonada amb dues files no nul·les, després $\operatorname{rg}(A) = 2$. En la matriu original es complia $F_3 = F_1 + F_2$.
+Matriu escalonada amb dues files no nul·les, per tant $\operatorname{rg}(A) = 2$. En la matriu original es complia $F_3 = F_1 + F_2$.
 
 **5.** Cota: $\operatorname{rg}(A)\le\min\{2,3\} = 2$, i com la matriu no és nul·la, l'interval és $1$ o $2$. Les dues files són proporcionals quan $F_2 = 2F_1$, el que exigeix $m = 2$.
 

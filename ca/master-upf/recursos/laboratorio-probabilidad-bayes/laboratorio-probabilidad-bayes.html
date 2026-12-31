@@ -267,13 +267,13 @@ footer{text-align:center;font-size:.78rem;color:var(--ink-faint);padding:6px 16p
     <div class="tree-wrap" id="treeWrap" role="group" aria-labelledby="arbolTitle"></div>
     <div class="legend">
       <span><span class="sw" aria-hidden="true" style="background:var(--nodo-causa)"></span><span data-i="leg_causa">Causa A<sub>i</sub></span></span>
-      <span><span class="sw" aria-hidden="true" style="background:var(--nodo-b)"></span><span data-i="leg_b">Suceso B</span></span>
+      <span><span class="sw" aria-hidden="true" style="background:var(--nodo-b)"></span><span data-i="leg_b">Esdeveniment B</span></span>
       <span><span class="sw" aria-hidden="true" style="background:var(--nodo-nob)"></span><span data-i="leg_nb">Contrario B̄</span></span>
       <span id="legendB"></span>
     </div>
     <ol class="reglas hide-exam">
       <li data-i="r1"><b>Multiplica</b> a lo largo de cada camino: P(camino) = P(A<sub>i</sub>) · P(B | A<sub>i</sub>).</li>
-      <li data-i="r2"><b>Suma</b> los caminos que conducen al suceso pedido (probabilidad total).</li>
+      <li data-i="r2"><b>Suma</b> los caminos que conducen al esdeveniment pedido (probabilidad total).</li>
       <li data-i="r3">En cada nudo, las ramas que salen <b>suman 1</b> (sirve para detectar errores).</li>
     </ol>
   </section>
@@ -294,7 +294,7 @@ footer{text-align:center;font-size:.78rem;color:var(--ink-faint);padding:6px 16p
     <details class="th" open>
       <summary data-i="th1s">1 · Probabilidad total: del árbol a la fórmula</summary>
       <div class="body" data-i="th1b">
-        <p>Si {A₁, …, Aₖ} es una <b>partición</b> (causas exhaustivas y disjuntas) y B es un suceso cualquiera:</p>
+        <p>Si {A₁, …, Aₖ} es una <b>partición</b> (causas exhaustivas y disjuntas) y B es un esdeveniment cualquiera:</p>
         <div class="fbox"><span class="formula">P(B) = P(A₁)·P(B|A₁) + P(A₂)·P(B|A₂) + … + P(Aₖ)·P(B|Aₖ)</span></div>
         <p>Es una <b>media ponderada</b>: pesa cada probabilidad condicionada por la probabilidad de su causa. Se lee en el árbol como la suma de los caminos que terminan en B.</p>
       </div>
@@ -545,9 +545,9 @@ function buildSucesos(e){
   const o1=R.pick(otros); let o2=R.pick(otros), g=0; while(o2===o1 && g++<30) o2=R.pick(otros);
   const k=EST.causa.length, nb=e.nB(), last=SUB[k-1]||k;
   return [
-    { q:L('¿Qué representa el suceso B en este problema?','Què representa l\'esdeveniment B en aquest problema?'),
+    { q:L('¿Qué representa el esdeveniment B en este problema?','Què representa l\'esdeveniment B en aquest problema?'),
       opts:R.sh([{t:'B = «'+nb+'»',ok:true},{t:'B = «'+o1+'»',ok:false},{t:'B = «'+o2+'»',ok:false},{t:L('B = lo contrario de «'+nb+'»','B = el contrari de «'+nb+'»'),ok:false}]),
-      expl:L('B es el suceso observado (el «efecto»): «'+nb+'». Las causas A₁, …, A'+last+' son lo que puede originarlo.','B és l\'esdeveniment observat (l\'«efecte»): «'+nb+'». Les causes A₁, …, A'+last+' són el que el pot originar.') },
+      expl:L('B es el esdeveniment observado (el «efecto»): «'+nb+'». Las causas A₁, …, A'+last+' son lo que puede originarlo.','B és l\'esdeveniment observat (l\'«efecte»): «'+nb+'». Les causes A₁, …, A'+last+' són el que el pot originar.') },
     { q:L('¿Qué forman las causas A₁, …, A'+last+'?','Què formen les causes A₁, …, A'+last+'?'),
       opts:R.sh([{t:L('Una partición: exhaustivas y disjuntas','Una partició: exhaustives i disjuntes'),ok:true},{t:L('Sucesos independientes entre sí','Esdeveniments independents entre si'),ok:false},{t:L('Sucesos que pueden ocurrir a la vez','Esdeveniments que poden passar alhora'),ok:false}]),
       expl:L('Son exhaustivas y disjuntas: forman una partición. Por eso sus probabilidades suman 1 y se puede aplicar la probabilidad total.','Són exhaustives i disjuntes: formen una partició. Per això les seves probabilitats sumen 1 i es pot aplicar la probabilitat total.') },
@@ -930,7 +930,7 @@ const HINTS = {
   apriori:['Has escrito la probabilidad a priori P(A<sub>i</sub>). La a posteriori se calcula con Bayes, una vez sabido que ocurrió B.','Has escrit la probabilitat a priori P(A<sub>i</sub>). La a posteriori es calcula amb Bayes, un cop sabut que ha passat B.'],
   post:['P(A<sub>i</sub>|B): aplica el <b>teorema de Bayes</b>: P(A<sub>i</sub>)·P(B|A<sub>i</sub>) / P(B). — Teoría §2.','P(A<sub>i</sub>|B): aplica el <b>teorema de Bayes</b>: P(A<sub>i</sub>)·P(B|A<sub>i</sub>) / P(B). — Teoria §2.'],
   sumaPost:['Las probabilidades a posteriori de todas las causas deben sumar 1. Comprueba tus resultados.','Les probabilitats a posteriori de totes les causes han de sumar 1. Comprova els resultats.'],
-  nbconf:['Has dado P(A<sub>i</sub>|B), pero aquí el suceso es B̄ (que NO ocurra B).','Has donat P(A<sub>i</sub>|B), però aquí l\'esdeveniment és B̄ (que NO passi B).'],
+  nbconf:['Has dado P(A<sub>i</sub>|B), pero aquí el esdeveniment es B̄ (que NO ocurra B).','Has donat P(A<sub>i</sub>|B), però aquí l\'esdeveniment és B̄ (que NO passi B).'],
   nb:['P(A<sub>i</sub>|B̄) = P(A<sub>i</sub>)·P(B̄|A<sub>i</sub>) / P(B̄), con P(B̄) = 1 − P(B).','P(A<sub>i</sub>|B̄) = P(A<sub>i</sub>)·P(B̄|A<sub>i</sub>) / P(B̄), amb P(B̄) = 1 − P(B).']
 };
 const hint = t => HINTS[t][LANG==='ca'?1:0];

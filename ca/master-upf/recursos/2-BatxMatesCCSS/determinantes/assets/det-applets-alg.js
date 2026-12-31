@@ -474,7 +474,7 @@
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
       throw Error('Només tenen determinant les matrius quadrades: aquesta és ' + M.f + '×' + M.c +
-        '. Per discutir un sistema amb diferent nombre d\'equacions i incògnites usa el rang (S.rango).');
+        '. Per discutir un sistema amb diferent nombre d\'equacions i incògnites usa el rang.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -2047,7 +2047,7 @@
       resumen: 'En esglaonar queden ' + G.rango + ' fila' + (G.rango === 1 ? '' : 's') +
         ' no nul·la' + (G.rango === 1 ? '' : 's') + ' i ' + nulas.length + ' fila' +
         (nulas.length === 1 ? '' : 's') + ' nul·la' + (nulas.length === 1 ? '' : 's') +
-        ', després $\\operatorname{rg}(A) = ' + G.rango + '$.'
+        ', per tant $\\operatorname{rg}(A) = ' + G.rango + '$.'
     };
   }
   /* Una operación elemental de filas, validada.
@@ -2417,7 +2417,7 @@
     tipo = String(tipo || '').replace(/\s+/g, '').toUpperCase();
     if (TIPOS_ECU.indexOf(tipo) < 0) {
       throw Error('No conec l\'equació «' + tipo + '». Els tipus disponibles són: ' +
-        TIPOS_ECU.join(', ') + '. Escríbel tal qual, per exemple "AX+B=C".');
+        TIPOS_ECU.join(', ') + '. Escriu-lo tal qual, per exemple "AX+B=C".');
     }
     var MA = mat(A, 'la matriu A');
     var MB = B === undefined || B === null ? null : mat(B, 'la matriu B');
@@ -2595,7 +2595,7 @@
       ],
       'XA=B': [
         { enunciado: 'A $XA = B$ (amb $A$ regular), per on es multiplica per $A^{-1}$?',
-          opciones: ['Per l\'esquerra', 'Per la dreta', 'Dóna igual, el producte és commutatiu', 'Es divideix entre $A$'],
+          opciones: ['Per l\'esquerra', 'Per la dreta', 'Tant és, el producte és commutatiu', 'Es divideix entre $A$'],
           correcta: 1,
           porque: 'Ara $A$ està a la dreta de $X$, de manera que s\'ha de multiplicar per $A^{-1}$ a la dreta: $XAA^{-1} = BA^{-1}$. El producte de matrius no és commutatiu.' },
         { enunciado: 'Què queda en simplificar $X(AA^{-1})$?',

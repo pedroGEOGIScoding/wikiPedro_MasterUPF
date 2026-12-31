@@ -701,7 +701,7 @@
         b += S.txt(xd, y0 - 20, '√2 ≈ 1,4142…', { size: 19, fill: COL.rojo, weight: '700' });
         b += S.txt(W / 2, 40, 'The diagonal of the square of side 1 measures √2', { size: 21, weight: '700', fill: COL.azulOsc });
         h += S.svgWrap(b, W, H, 'Square side 1 and its diagonal brought to the real line',
-          'The diagonal exists, can be drawn and can be carried with the compass to the line line: it is a perfectly real number. What does not exist is the fraction that measures it.');
+          'The diagonal exists, can be drawn and can be carried with the compass to the line: it is a perfectly real number. What does not exist is the fraction that measures it.');
         h += '<div class="mx-info">This discovery was a scandal in the school of Pythagoras, who argued that everything could be measured with ratios of whole numbers. The diagonal of the simplest possible square proved no.</div>';
         return h;
       });
@@ -858,7 +858,7 @@
           S.paso(2, 'The lengths $1, 0{,}1, 0{,}01, 0{,}001, \\ldots$ tend to $0$, so there is only one point left within all of them. That point is the number.') +
           S.paso(3, 'The <b>completeness</b> of $\\mathbb{R}$ says exactly this: every sequence of nested intervals whose amplitude tends to zero determines a single real number. ' +
             'In $\\mathbb{Q}$ this fails: the intervals $[1{,}4;\\,1{,}5]$, $[1{,}41;\\,1{,}42]$, ... do not enclose any common rational, because the point they seek is $\\sqrt{2}$.') +
-          '<div class="mx-info">That is why it is said that $\\mathbb{Q}$ has “holes” and that $\\mathbb{R}$ does not: the real ones fill the line line completely, without leaving a hole.</div>';
+          '<div class="mx-info">That is why it is said that $\\mathbb{Q}$ has “holes” and that $\\mathbb{R}$ does not: the real ones fill the line completely, without leaving a hole.</div>';
       });
   };
 

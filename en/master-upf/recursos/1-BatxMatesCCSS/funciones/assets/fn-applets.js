@@ -484,7 +484,7 @@
       }
       items.push({ type: 'points', pts: pts });
       var h = step('Relationship: ' + T(txt));
-      h += step('The Line Line ' + T('x=' + nt(a)) + ' cut the graph in ' + key(cuenta) +
+      h += step('The line ' + T('x=' + nt(a)) + ' cut the graph in ' + key(cuenta) +
         ' point' + (cuenta === 1 ? '' : 's') + '.');
       h += step(esF ? ok('It is a function') + ': no vertical cuts it twice.'
                     : bad('It is not a function') + ': there are verticals that cut it twice, then one $x$ would have two images.');
@@ -760,7 +760,7 @@
       var f = function (x) { return m * x + n; };
       var tipo = Math.abs(m) < 1e-12 ? 'constante' : Math.abs(n) < 1e-12 ? 'lineal' : 'affine';
       var h = step('Function: ' + T('f(x)=' + qt(m) + 'x+' + qt(n)) + ' \u00b7 ' + key('tipo ' + tipo));
-      h += step(key('Pending: ') + T('m=' + qt(m)) + ' ' + note('(for every unit that moves forward $x$, the $y$ ' +
+      h += step(key('Slope: ') + T('m=' + qt(m)) + ' ' + note('(for every unit that moves forward $x$, the $y$ ' +
         (m > 0 ? 'rises ' : m < 0 ? 'falls ' : 'does not change') + (m !== 0 ? qt(Math.abs(m)) : '') + ')'));
       h += step(key('Cut the vertical axis into ') + chip(T('\\left(0,' + qt(n) + '\\right)')));
       h += step(key('Cut the horizontal axis into ') + (Math.abs(m) > 1e-12
@@ -776,7 +776,7 @@
   FN.rectados = function (root) {
     var out = shell(root, 'Applet · Line by two points', [
       'Given two points, the slope is $m=\\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}}$, and with it you get the equation of the line.',
-      'Examples: $(0,-1)$ and $(1,2)$ dan Pending $3$; $(-1,0)$ and $(0,2)$ dan Pending $2$.',
+      'Examples: $(0,-1)$ and $(1,2)$ give slope $3$; $(-1,0)$ and $(0,2)$ give slope $2$.',
       'Make the two points the same abscissa. The applet warns: the line would be vertical and is not a function.',
       'Make them have the same ordered and you will get a horizontal line, zero slope.'
     ],
@@ -791,7 +791,7 @@
           '. It is not a function, because to that single value of $x$ correspond infinite $y$.');
       }
       var m = snap((y2 - y1) / (x2 - x1)), n = snap(y1 - m * x1);
-      h += step(key('Pending: ') + T('m=\\dfrac{' + nt(y2) + '-' + nt(y1) + '}{' + nt(x2) + '-' + nt(x1) + '}=' + qt(m)));
+      h += step(key('Slope: ') + T('m=\\dfrac{' + nt(y2) + '-' + nt(y1) + '}{' + nt(x2) + '-' + nt(x1) + '}=' + qt(m)));
       h += step(key('Equation: ') + T('y=' + qt(m) + 'x+' + qt(n)));
       h += step('Distance between points: ' + T('d=\\sqrt{\\left(' + nt(x2 - x1) + '\\right)^{2}+\\left(' +
         nt(y2 - y1) + '\\right)^{2}}=' + nt(Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)))));
@@ -877,7 +877,7 @@
       var dentro = (x >= Math.min(x0, x1) && x <= Math.max(x0, x1));
       var h = step(key('Interpolation line: ') +
         T('f(x)=' + nt(y0) + '+\\dfrac{' + nt(y1) + '-' + nt(y0) + '}{' + nt(x1) + '-' + nt(x0) + '}\\left(x-' + nt(x0) + '\\right)'));
-      h += step('Pending: ' + T('m=' + nt(m)) + ' ' + note('(average variation per unit)'));
+      h += step('Slope: ' + T('m=' + nt(m)) + ' ' + note('(average variation per unit)'));
       h += step(key('Estimate: ') + T('f(' + nt(x) + ')=' + nt(y)));
       h += step(dentro ? ok('It is interpolation') + ': the point is within the known range.'
         : warnStep('') && bad('It is extrapolation') + ': the point is outside the range, so the estimate is less reliable.');

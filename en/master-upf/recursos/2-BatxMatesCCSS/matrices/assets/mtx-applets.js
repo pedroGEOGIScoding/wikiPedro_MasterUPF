@@ -1950,7 +1950,7 @@
       ['Matrix algebra layer mtx-apples-alg.js', M.matricial === true],
       ['Module mtx-apples-a.js (matrices, types and transposition)', M.extraA === true],
       ['Module mtx-applets-b.js (operations and product)', M.extraB === true],
-      ['Module mtx-applets-c.js (linear combinations and range)', M.extraC === true],
+      ['Module mtx-applets-c.js (linear combinations and rank)', M.extraC === true],
       ['Module mtx-applets-d.js (inverse and matrix equations)', M.extraD === true],
       ['Reading matrices from text', ok(function () {
         var A = m('1 2 3; 4 5 6');

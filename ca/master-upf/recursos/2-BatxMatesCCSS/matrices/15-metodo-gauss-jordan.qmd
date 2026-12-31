@@ -30,7 +30,7 @@ Aquest procediment s'anomena **mètode de Gauss-Jordan**, i es resumeix en una f
 $$
 (A \mid I) \ \xrightarrow{\ \text{transformacions elementals}\ } \ (I \mid A^{-1}) .
 $$
-Tot el treball consisteix a **fabricar la identitat en el bloc de l'esquerra**. Quan s'aconsegueix, la inversa apareix sola en el bloc de la dreta, sense cap càlcul extra. És el mateix esglaonament que usasti per al rang, portat un pas més enllà: no n'hi ha prou amb fer zeros per sota dels pivots, cal fer-los també per damunt i deixar els pivots valent $1$.
+Tot el treball consisteix a **fabricar la identitat en el bloc de l'esquerra**. Quan s'aconsegueix, la inversa apareix sola en el bloc de la dreta, sense cap càlcul extra. És el mateix esglaonament que vas fer servir per al rang, portat un pas més enllà: no n'hi ha prou amb fer zeros per sota dels pivots, cal fer-los també per damunt i deixar els pivots valent $1$.
 
 ## L'algorisme
 
@@ -325,7 +325,7 @@ Les fraccions són la principal font d'errors en aquest mètode, no la teoria. A
 
 - **Retarda les divisions.** Fes primer tots els zeros amb operacions que no divideixin, i normalitza els pivots al final. Com més tard entrin les fraccions, menys operacions les arrossegaran.
 - **Usa la variant $F_i \to aF_i - bF_j$.** Per a anul·lar un $3$ sota d'un pivot $2$ és millor $F_2 \to 2F_2 - 3F_1$ que $F_2 \to F_2 - \tfrac32 F_1$: s'evita la fracció completament. Recordeu que el factor $a$ hauria de ser diferent de zero.
-- **Saca factor comú al final.** Si tota la inversa porta denominador $2$, escríbel com $\tfrac12$ multiplicant una matriu d'enters. Es llegeix millor i la comprovació és més ràpida.
+- **Saca factor comú al final.** Si tota la inversa porta denominador $2$, escriu-lo com $\tfrac12$ multiplicant una matriu d'enters. Es llegeix millor i la comprovació és més ràpida.
 - **Mai aproximats amb decimals.** Treballa amb fraccions exactes; $0{,}333$ no és $\tfrac13$ i els errors d'arrodoniment es multipliquen en cada pas.
 - **Una operació per línia.** Si fas dues operacions alhora, assegureu-vos que cap empra una fila que l'altra estigui modificant.
 - **Escriu les operacions al marge.** Quan la comprovació final falli —i alguna vegada fallarà—, poder repassar els passos evita repetir l'exercici sencer.
@@ -355,7 +355,7 @@ Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i trieu el mode. A **mode auto
 ::: {.callout-tip}
 ## D'on ve el nom i per què segueix vigent
 
-El cognom doble del mètode recorda el seu doble origen: l'eliminació cap avall s'associa a Gauss, i la variant que continua cap amunt fins a deixar la identitat es va popularitzar a finals del segle XIX en manuals de geodèsia, la ciència de mesurar la Terra, on calia resoldre sistemes enormes d'equacions procedents de triangulacions. No és casual que les dues idees naixessin en contextos aplicats: ningú inventa algoritmes per gust, s'inven quan hi ha massa comptes que fer.
+El cognom doble del mètode recorda el seu doble origen: l'eliminació cap avall s'associa a Gauss, i la variant que continua cap amunt fins a deixar la identitat es va popularitzar a finals del segle XIX en manuals de geodèsia, la ciència de mesurar la Terra, on calia resoldre sistemes enormes d'equacions procedents de triangulacions. No és casual que les dues idees naixessin en contextos aplicats: ningú inventa algoritmes per gust, s’inventen quan hi ha massa comptes que fer.
 
 Avui, curiosament, els programes de càlcul **eviten** invertir matrius sempre que poden. Per a resoldre $A\cdot X = B$ és més ràpid i més estable esglaonar directament que calcular $A^{-1}$ i multiplicar després, perquè el segon camí fa més operacions i acumula més error d'arrodoniment. La inversa segueix sent imprescindible com **concepte** —i en els exàmens, com a eina—, però en el càlcul numèric s'ha convertit en un objecte que s'estudia més que es calcula.
 :::
@@ -390,7 +390,7 @@ $$
 \xrightarrow{F_1 \to F_1 - F_2}
 \left(\begin{array}{rr|rr} 2 & 0 & 6 & -2 \\ 0 & 1 & -5 & 2\end{array}\right)
 $$
-Normalitzant amb $F_1 \to \tfrac12 F_1$ queda $\left(\begin{array}{rr|rr} 1 & 0 & 3 & -1 \\ 0 & 1 & -5 & 2\end{array}\right)$, després $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$.
+Normalitzant amb $F_1 \to \tfrac12 F_1$ queda $\left(\begin{array}{rr|rr} 1 & 0 & 3 & -1 \\ 0 & 1 & -5 & 2\end{array}\right)$, per tant $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$.
 
 Amb la fórmula: $ad-bc = 6-5 = 1$ i $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$. Coincideix.
 :::

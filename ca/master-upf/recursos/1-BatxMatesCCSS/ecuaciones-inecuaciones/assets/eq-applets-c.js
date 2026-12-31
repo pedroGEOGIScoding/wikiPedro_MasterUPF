@@ -302,7 +302,7 @@
       h += ejesAuto([
         { f: FUN[fn], col: COL.azul, label: 'y = \\operatorname{' + (fn === 'cos' ? 'cos' : 'sen') + '} x' },
         { f: function () { return valor; }, col: COL.rojo, dash: '7 5', label: 'y = ' + valorTex }
-      ], 0, 2 * PI, { paso: 1, cap: 'La recta i la corba no es tallen: cap abscisa compleix l\'equació.' });
+      ], 0, 2 * PI, { paso: 1, cap: 'La recta i la corba no es tallen: cap abscissa compleix l\'equació.' });
       return h;
     }
     var base = Tr.base[0];
@@ -412,7 +412,7 @@
   R.circunGonio = function (node) {
     S.shell(node, 'Circumferència goniomètrica i raons de l\'angle',
       'Mou el lliscador de l\'angle (en graus) i observa el punt que recorre la circumferència de ràdio 1. ' +
-      'L\'abscisa del punt és el <code>cosinus</code>, l\'ordenada és el <code>seno</code> i la tangent es llegeix ' +
+      'L\'abscissa del punt és el <code>cosinus</code>, l\'ordenada és el <code>seno</code> i la tangent es llegeix ' +
       'sobre la recta vertical <code>x = 1</code>. Els botons d\'escenari porten directament a angles notables ' +
       'com <code>30</code>, <code>135</code> o <code>240</code>.',
       [
@@ -1802,7 +1802,7 @@
       p: 'L\'equació $\\cos x = \\dfrac{3}{2}$…',
       ops: ['té dues solucions', 'no té solució', 'té una sola solució'],
       ok: 1,
-      expl: 'El cosinus d\'un angle és l\'abscisa d\'un punt de la circumferència de ràdio 1, així que ' +
+      expl: 'El cosinus d\'un angle és l\'abscissa d\'un punt de la circumferència de ràdio 1, així que ' +
         'sempre està entre $-1$ i $1$. Com $\\dfrac{3}{2} > 1$, no hi ha cap angle possible.'
     },
     {

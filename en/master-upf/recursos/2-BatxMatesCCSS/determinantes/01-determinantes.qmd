@@ -26,7 +26,7 @@ There's a pretty big yard in your high school. Now you spend your recess time ta
 
 The problem is that the courtyard is not shaped like a regular polygon. It's not a rectangle, or a circle, or a manual trapeze. It is an irregular enclosure, with corners where the wall turns, with a projection next to the tracks and a corner behind the gym. No formula you have memorized serves as such. And yet the problem has a solution, and the solution is surprisingly simple: an aerial photo or online map is taken, the images are marked **coordinates of each corner**, the enclosure is cut into triangles and the areas of those triangles are added. All the work is then reduced to knowing how to calculate precisely the area of a triangle of which we know the three vertices.
 
-That calculation, which seems like a matter of geometry, is solved with an algebraic machine that you are going to build in this topic: the **determinant**. The underlying idea is as follows. In the previous topic you learned that an matrix is a table of numbers organized by rows and columns, and that with those tables you can operate. Now we go one step further and do something that, at first glance, seems impossible: **compress an entire table of numbers into a single number** that retains essential information about it.
+That calculation, which seems like a matter of geometry, is solved with an algebraic machine that you are going to build in this topic: the **determinant**. The underlying idea is as follows. In the previous topic you learned that a matrix is a table of numbers organized by rows and columns, and that with those tables you can operate. Now we go one step further and do something that, at first glance, seems impossible: **compress an entire table of numbers into a single number** that retains essential information about it.
 
 Not all information, of course. A single number cannot save everything in a nine- or sixteen-square table. But it can hold something very concrete and very valuable: if that number is zero, the matrix is “defective” in a precise sense   its rows repeat each other, it does not provide as much information as it seems, it does not have an inverse, the associated system of equations does not behave well   and if it is not zero, the matrix is “healthy”. Also, in dimension two and three that number measures exactly one area or volume. With a single figure we answer algebra and geometry questions at the same time. That is why the determinant is one of the most profitable tools of the entire baccalaureate.
 
@@ -71,7 +71,7 @@ From the definition it is immediately deduced how many additions there are. Pair
 | $4$ | $24$ | $12$ | $12$ |
 | $5$ | $120$ | $60$ | $60$ |
 
-The table explains the structure of the topic on its own. Order 2 has two additions and resolves from memory. Order 3 has six and is solved with a visual rule, the Sarrus rule, which you will learn in part 2. From order 4 the direct definition ceases to be practicable: twenty-four products of four factors each are almost a hundred multiplications, and no reasonable student makes them by hand without mistake. Therefore, from part 3 onwards we will build indirect methods  the attachments and the method of making zeros  that reduce one large determinant to several small ones.
+The table explains the structure of the topic on its own. Order 2 has two additions and resolves from memory. Order 3 has six and is solved with a visual rule, the Sarrus rule, which you will learn in part 2. From order 4 the direct definition ceases to be practicable: twenty-four products of four factors each are almost a hundred multiplications, and no reasonable student makes them by hand without mistake. Therefore, from part 3 onwards we will build indirect methods  the cofactors and the method of making zeros  that reduce one large determinant to several small ones.
 
 ::: {.callout-important}
 ## Why the matrix is required to be square
@@ -133,7 +133,7 @@ Before calculating anything, it is convenient to see the definition in motion. I
 The smallest possible case is also the most puzzling, precisely because it is too simple.
 
 ::: {.callout-note}
-## Determinant of an matrix of order 1
+## Determinant of a matrix of order 1
 
 If $A=(a_{11})$ is a square matrix of order $1$, i.e. a matrix with a single row and a single column, its determinant is the element itself:
 
@@ -163,9 +163,9 @@ The third one deserves a comment. If the bars were an absolute value, $|-7|$ it 
 
 **Change the sign.** Write $\begin{vmatrix} -7 \end{vmatrix} = 7$. It has already been commented, but it is so frequent that it is convenient to repeat it: the determinant retains the sign of the element.
 
-**To believe that order 1 is of no use.** It will appear continuously from part 10, when we study the **minors** of a matrix: the minors of order 1 of a matrix are simply each of its elements. And the first step of the range algorithm is to look for a non-zero minor of order 1, i.e., a non-zero element. Without the order 1 convention, that algorithm would have no starting point.
+**To believe that order 1 is of no use.** It will appear continuously from part 10, when we study the **minors** of a matrix: the minors of order 1 of a matrix are simply each of its elements. And the first step of the rank algorithm is to look for a non-zero minor of order 1, i.e., a non-zero element. Without the order 1 convention, that algorithm would have no starting point.
 
-**Confusing the order with the number of elements.** An matrix of order $1$ has $1$ element; one of order $2$ has $4$; one of order $3$ has $9$. The order counts rows, not squares.
+**Confusing the order with the number of elements.** A matrix of order $1$ has $1$ element; one of order $2$ has $4$; one of order $3$ has $9$. The order counts rows, not squares.
 :::
 
 ### Applet · Order Determinant 1 {.unnumbered}
@@ -211,13 +211,13 @@ $$
 
 A square matrix with a non-zero determinant is called **regular** or **inversible**; if its determinant is zero, it is called **single** and does not support inverse. In part 15 we will demonstrate this equivalence and further obtain a closed formula for $A^{-1}$ that is constructed entirely with determinants. For now, stick with the idea: **the determinant is the detector of defective matrices**, and a single figure decides the question.
 
-### Measuring the actual information of a table: the range
+### Measuring the actual information of a table: the rank
 
-In part 11 of the previous topic you saw that one row of an matrix can be **linear combination** of the others, and that in that case it does not provide new information. The number of truly independent rows is **rank**. The determinant detects this redundancy with remarkable cleanliness: if one row is a linear combination of the others, the determinant is zero. On that idea is built, in parts 10 to 13, a complete method for calculating ranks by minors, which is the one used when the matrix depends on a parameter and cases must be discussed.
+In part 11 of the previous topic you saw that one row of a matrix can be **linear combination** of the others, and that in that case it does not provide new information. The number of truly independent rows is **rank**. The determinant detects this redundancy with remarkable cleanliness: if one row is a linear combination of the others, the determinant is zero. On that idea is built, in parts 10 to 13, a complete method for calculating ranks by minors, which is the one used when the matrix depends on a parameter and cases must be discussed.
 
 ### Discuss systems of equations
 
-In topic 3 you will study systems of linear equations and see that the question “has this system a solution, and is it unique?” is answered with determinants: Cramer’s rule gives the solution directly when the determinant of the coefficients is not zero, and Rouche-Frobenius’ theorem compares ranges  that is, determinants  to classify cases. In a way, theme 2 is the toolbox that theme 3 needs.
+In topic 3 you will study systems of linear equations and see that the question “has this system a solution, and is it unique?” is answered with determinants: Cramer’s rule gives the solution directly when the determinant of the coefficients is not zero, and Rouche-Frobenius’ theorem compares ranks  that is, determinants  to classify cases. In a way, theme 2 is the toolbox that theme 3 needs.
 
 ::: {.callout-tip}
 ## Where does this idea come from
@@ -234,7 +234,7 @@ The matrices, on the other hand, were not named until the middle of the 19th cen
 
 **Calculate the determinant of a rectangular matrix.** It is the most serious fault, because it is not a mistake of account but of concept. Before you write anything, count rows and columns.
 
-**Confusing the determinant with the matrix.** The determinant of an matrix of order 3 is not another matrix of order 3: it is a loose number. If at the end of a calculation you have a table left, you have done something else.
+**Confusing the determinant with the matrix.** The determinant of a matrix of order 3 is not another matrix of order 3: it is a loose number. If at the end of a calculation you have a table left, you have done something else.
 
 **Believing that $|A|$ is always positive.** It can be negative, and very often it is.
 
@@ -307,7 +307,7 @@ d) Every square matrix has a single determinant.
 
 **4.** There is $2! = 2$ products. The first one takes the element from row 1 in column 1 and that from row 2 in column 2: $a_{11}a_{22}$. The second takes the one in row 1 in column 2 and the one in row 2 in column 1: $a_{12}a_{21}$. The one that must have a negative sign is the second, the one in which the columns appear “crossed” with respect to the rows, and thus it is obtained $|A| = a_{11}a_{22}-a_{12}a_{21}$.
 
-**5.** a) **Falsa.** For example, a matrix with two equal rows filled with non-zero numbers has zero determinant. That the determinant is annulled indicates redundancy between the lines, not that the matrix is null. b) **Falsa.** A matrix $4\times 3$ is not square and has no determinant; it is not worth zero, it does not exist. c) **False.** It is true $-3$: the bars enclose an matrix of order 1, not a number, and the determinant retains the sign. d) **True.** The determinant is a perfectly defined number from the elements of the matrix; it does not depend on any calculation method, so two different procedures must give the same result.
+**5.** a) **Falsa.** For example, a matrix with two equal rows filled with non-zero numbers has zero determinant. That the determinant is annulled indicates redundancy between the lines, not that the matrix is null. b) **Falsa.** A matrix $4\times 3$ is not square and has no determinant; it is not worth zero, it does not exist. c) **False.** It is true $-3$: the bars enclose a matrix of order 1, not a number, and the determinant retains the sign. d) **True.** The determinant is a perfectly defined number from the elements of the matrix; it does not depend on any calculation method, so two different procedures must give the same result.
 
 **6.** With $|A|=-5\neq 0$ the matrix is regular and **yes** has inverse. With $|A|=0$ it would be singular and **not** it would have inverse. If it were of dimension $3\times 4$ it would have no determinant and no inverse: the inverse is only defined for square matrices.
 

@@ -594,7 +594,7 @@
     o = o || {};
     var y = 110, h = 104, w = 176;
     var W = Math.max(700, 90 + pasos.length * 210,
-      anW(o.titulo || 'From Matrix to Attachment', 24) + 60,
+      anW(o.titulo || 'From Matrix to Cofactor', 24) + 60,
       anW(o.igual, 22) + 60, anW(o.pie, 19) + 60);
     /* las notas van centradas bajo cada caja: la del último paso puede
        asomar por la derecha, así que también se mide */
@@ -602,7 +602,7 @@
       if (p.nota) W = Math.max(W, 60 + q * 210 + w / 2 + anW(p.nota, 17) / 2 + 24);
       W = Math.max(W, 60 + q * 210 + w / 2 + anW(p.valor, 26) / 2 + 24);
     });
-    var b = M.txt(W / 2, 46, o.titulo || 'From Matrix to Attachment', {
+    var b = M.txt(W / 2, 46, o.titulo || 'From Matrix to Cofactor', {
       size: 24, weight: 'bold', fill: COL.azulOsc
     });
     pasos.forEach(function (p, q) {
@@ -622,7 +622,7 @@
       b += M.txt(W / 2, y + h + 92, o.igual, { size: 22, weight: 'bold', fill: COL.verde });
     }
     if (o.pie) b += M.txt(W / 2, y + h + 132, o.pie, { size: 19, weight: 'bold', fill: COL.gris });
-    return fig(b, W, o.label || 'Attachment Chain', o.cap || '');
+    return fig(b, W, o.label || 'Cofactor Chain', o.cap || '');
   }
 
   /* ------------------------------------------------------------------
@@ -776,7 +776,7 @@
               M.parNegTex(FT(p)) + ' - ' + M.parNegTex(FT(q)) + ' = ' + FT(men)) + '.');
         } else {
           h += parrafo('Being of order ' + (n - 1) + ' it has to be calculated with Sarrus\'s rule (order 3) ' +
-            'or developing again by attachments: the exact result is ' +
+            'or developing again by cofactors: the exact result is ' +
             K(alfaTex(i1, j1) + ' = ' + FT(men)) + '.');
         }
 
@@ -813,11 +813,11 @@
      ================================================================== */
   R.tablaMenores = function (node) {
     return M.shell(node, 'Table of minors',
-      'Each element in the matrix has its own minor, so an matrix of ' +
+      'Each element in the matrix has its own minor, so a matrix of ' +
       K('n') + ' tiene ' + K('n^2') + ' minors. Here they all are, placed <b> in the ' +
       'position of the element to which they correspond</b>. ' + EJEMPLO + ' <b>Press a box</b> of the ' +
       '(or move the sliders) and the sub-matrix from which that minor comes out is highlighted above. ' +
-      'The indexes range <b> from 1</b>.',
+      'The indexes rank <b> from 1</b>.',
       [
         {
           id: 'A', label: 'Square matrix (one row per line)', type: 'textarea', rows: 4,
@@ -828,7 +828,7 @@
         { id: 'adj', label: 'Añadir también el adjunto A_ij', type: 'check', value: false },
         chips([
           { txt: 'Order 3 · the 9 minors', tip: 'the full table of one 3×3', set: { A: multilinea(ESC.tres), i: 1, j: 1, adj: false } },
-          { txt: 'Order 3 · Minors and Attachments', tip: 'the board sign is added', set: { A: multilinea(ESC.tres), i: 2, j: 3, adj: true } },
+          { txt: 'Order 3 · Minors and Cofactors', tip: 'the board sign is added', set: { A: multilinea(ESC.tres), i: 2, j: 3, adj: true } },
           { txt: 'With zeros', tip: 'the zeros of the element do not override its smallest', set: { A: multilinea(ESC.conCeros), i: 1, j: 2, adj: true } },
           { txt: 'Triangular', tip: 'many children come out easy', set: { A: multilinea(ESC.triangular), i: 3, j: 1, adj: false } },
           { txt: 'Order 4 · the 16 minors', tip: 'minors are of order 3', set: { A: multilinea(ESC.cuatro), i: 2, j: 2, adj: false } },
@@ -1025,7 +1025,7 @@
           cw: 130, ch: 96, size1: 34, size2: 18,
           titulo: 'The Sign Board (−1)^(i+j) of Order ' + n,
           pie: 'chosen position: row ' + i1 + ', column ' + j1 + '   \u00b7   signo ' + signoTxt(sg),
-          label: 'Attachment signboard',
+          label: 'Cofactor signboard',
           cap: 'Start with ' + K('+') + ' up to the left and alternate in each step, both by going down a ' +
             'row as when advancing a column. The orange square, if any, is the challenge.'
         });
@@ -1083,8 +1083,8 @@
      5 · Archivo 06 · adjunto de un elemento
      ================================================================== */
   R.adjunto = function (node) {
-    return M.shell(node, 'Attachment of an element',
-      'The <b> attachment </b> of the element ' + K('a_{ij}') + ' is its minor complement with the sign of the ' +
+    return M.shell(node, 'Cofactor of an element',
+      'The <b> cofactor </b> of the element ' + K('a_{ij}') + ' is its minor complement with the sign of the ' +
       'tablero: ' + K('A_{ij} = (-1)^{i+j} \\cdot \\alpha_{ij}') + '. ' + EJEMPLO + ' Choose the position ' +
       'with the sliders or <b> by pressing a cell </b>. Look at the chain below: the sign multiplies ' +
       'the <b>minor</b> ' + K('\\alpha_{ij}') + ', <b>never to the element</b> ' + K('a_{ij}') + '. Indexes ' +
@@ -1098,10 +1098,10 @@
         { id: 'j', label: 'Column j', type: 'range', min: 1, max: 5, step: 1, value: 1, ancho: '12rem' },
         { id: 'error', label: 'Show typical sign error', type: 'check', value: true },
         chips([
-          { txt: 'Signo + · position a₁₁', tip: 'i+j = 2, par: the attachment is the minor', set: { A: multilinea(ESC.tres), i: 1, j: 1, error: true } },
-          { txt: 'Signo − · position a₂₁', tip: 'i+j = 3, odd: the attachment is the opposite', set: { A: multilinea(ESC.tres), i: 2, j: 1, error: true } },
+          { txt: 'Signo + · position a₁₁', tip: 'i+j = 2, par: the cofactor is the minor', set: { A: multilinea(ESC.tres), i: 1, j: 1, error: true } },
+          { txt: 'Signo − · position a₂₁', tip: 'i+j = 3, odd: the cofactor is the opposite', set: { A: multilinea(ESC.tres), i: 2, j: 1, error: true } },
           { txt: 'Negative element with signo −', tip: 'the negative element does not change the sign of the board', set: { A: multilinea(ESC.tres), i: 1, j: 2, error: true } },
-          { txt: 'Null element', tip: 'a_ij = 0 but your attachment doesn\'t have to be 0', set: { A: multilinea(ESC.conCeros), i: 1, j: 2, error: true } },
+          { txt: 'Null element', tip: 'a_ij = 0 but your cofactor doesn\'t have to be 0', set: { A: multilinea(ESC.conCeros), i: 1, j: 2, error: true } },
           { txt: 'Order 4', tip: 'the minor is of order 3', set: { A: multilinea(ESC.cuatro), i: 3, j: 2, error: true } },
           { txt: 'Order 5', tip: 'the minor is of order 4', set: { A: multilinea(ESC.cinco), i: 4, j: 2, error: false } },
           { txt: 'With fractions', tip: 'exact arithmetic', set: { A: multilinea(ESC.fracciones), i: 2, j: 3, error: true } }
@@ -1125,15 +1125,15 @@
         h += titulo('Step 1 · the minor ' + K(alfaTex(i1, j1)));
         h += figMatriz(A, {
           fila: i, col: j,
-          titulo: 'Attachment of ' + aTxt(i1, j1) + ': line is crossed out first ' + i1 + ' and the column ' + j1,
+          titulo: 'Cofactor of ' + aTxt(i1, j1) + ': line is crossed out first ' + i1 + ' and the column ' + j1,
           notas: [
             aTxt(i1, j1) + ' = ' + NT(elem),
             alfaTxt(i1, j1) + ' = ' + NT(men),
             'signo (\u22121)^(' + i1 + '+' + j1 + ') = ' + (sg === 1 ? '+1' : '\u22121'),
             ATxt(i1, j1) + ' = ' + NT(adj)
           ],
-          pie: 'the attachment is calculated in two steps: first the minor, then the sign',
-          label: 'Row y crossed out column for attachment',
+          pie: 'the cofactor is calculated in two steps: first the minor, then the sign',
+          label: 'Row y crossed out column for cofactor',
           cap: 'Press another cell to change position.'
         });
         h += caja('minor', alfaTex(i1, j1) + ' = ' + S.detTex(sub2) + ' = ' + FT(men));
@@ -1145,8 +1145,8 @@
           ((i1 + j1) % 2 === 0 ? 'par' : 'odd') + '</b>, then the factor is worth ' +
           K(sg === 1 ? '+1' : '-1') + '.');
 
-        h += titulo('Step 3 · the attachment');
-        h += caja('Attachment of ' + aTxt(i1, j1),
+        h += titulo('Step 3 · the cofactor');
+        h += caja('Cofactor of ' + aTxt(i1, j1),
           ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1) + ' = ' +
           (sg === 1 ? '' : '-') + M.parNegTex(FT(men)) + ' = ' + FT(adj));
         h += figCadena([
@@ -1169,7 +1169,7 @@
             ' = ' + ATxt(i1, j1) + ' = ' + NT(adj),
           pie: 'the Element ' + aTxt(i1, j1) + ' = ' + NT(elem) +
             ' will be used later, by multiplying it by its adjunct in the development',
-          label: 'Element string, sign and minor to attachment',
+          label: 'Element string, sign and minor to cofactor',
           cap: 'The blue box is on purpose: ' + K('a_{ij}') + ' it is not multiplied by the sign. ' +
             'The cofactor is ' + K('(-1)^{i+j}\\alpha_{ij}') + '.'
         });
@@ -1183,7 +1183,7 @@
 
         if (sg === 1) {
           h += bien('Here ' + K('i+j = ' + (i1 + j1)) + ' it\'s even, so ' +
-            K(ATex(i1, j1) + ' = ' + alfaTex(i1, j1)) + ': the attachment and the minor <b>match</b>. ' +
+            K(ATex(i1, j1) + ' = ' + alfaTex(i1, j1)) + ': the cofactor and the minor <b>match</b>. ' +
             'This is the case where the error of the sign goes unnoticed.');
         } else {
           h += aviso('Here ' + K('i+j = ' + (i1 + j1)) + ' it\'s odd, so ' +
@@ -1196,7 +1196,7 @@
           h += titulo('The typical mistake, so as not to make it again');
           h += mal('<b>Mal:</b> apply the sign to the element and write ' +
             K('(-1)^{' + i1 + '+' + j1 + '} \\cdot ' + aTex(i1, j1) + ' = ' + FT(falso)) +
-            '. That\'s not the attachment: it\'s the element with the changed sign.');
+            '. That\'s not the cofactor: it\'s the element with the changed sign.');
           h += bien('<b>Okay:</b> the sign goes with the lesser, ' +
             K(ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1) + ' = ' + FT(adj)) +
             '. The element is used separately, in the product ' + K(aTex(i1, j1) + ATex(i1, j1)) +
@@ -1206,14 +1206,14 @@
             [K(alfaTex(i1, j1)), 'minor: unsigned determinant', K(FT(men))],
             [K('(-1)^{' + i1 + '+' + j1 + '}'), 'board sign', K(sg === 1 ? '+1' : '-1')],
             [K(ATex(i1, j1)), 'cofactor: sign for LOWER', K(FT(adj))],
-            [K('(-1)^{' + i1 + '+' + j1 + '}' + aTex(i1, j1)), 'this is not the attachment', K(FT(falso))],
+            [K('(-1)^{' + i1 + '+' + j1 + '}' + aTex(i1, j1)), 'this is not the cofactor', K(FT(falso))],
             [K(aTex(i1, j1) + ' \\cdot ' + ATex(i1, j1)), 'development along that line',
               K(FT(elem.por(adj)))]
           ]);
         }
         if (cero(elem) && !cero(adj)) {
           h += parrafo('Look at a detail: ' + K(aTex(i1, j1) + ' = 0') + ' but ' +
-            K(ATex(i1, j1) + ' = ' + FT(adj) + ' \\ne 0') + '. Attachment does not depend on the value of ' +
+            K(ATex(i1, j1) + ' = ' + FT(adj) + ' \\ne 0') + '. Cofactor does not depend on the value of ' +
             'element, but of the <b>other</b> elements of the matrix. What is cancelled is the product ' +
             K(aTex(i1, j1) + ATex(i1, j1) + ' = 0') + ', and that is why it is convenient to develop by lines with zeros.');
         }
@@ -1227,7 +1227,7 @@
   R.comparaMenorAdjunto = function (node) {
     return M.shell(node, 'Minor complementary and cofactor, side by side',
       'This applet attacks the central error of the topic head-on: <b>confusing the minor with the ' +
-      'cofactor</b>. The two come out of the same submatrix, but the attachment also bears the sign of the board: ' +
+      'cofactor</b>. The two come out of the same submatrix, but the cofactor also bears the sign of the board: ' +
       K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. They agree when ' + K('i+j') + ' it is <b>par </b> and they are ' +
       'opposites when it is <b>odd</b>. ' + EJEMPLO + ' Choose a position with the sliders or ' +
       '<b>pressing a cell</b>, and look down at the table of ' + K('n^2') + ' positions. Indices ' +
@@ -1245,7 +1245,7 @@
           { txt: 'Position with signo + (a₂₂)', tip: 'here A_ij = α_ij', set: { A: multilinea(ESC.tres), i: 2, j: 2, mapa: true } },
           { txt: 'Order 3 with zeros', tip: 'compare the nine positions', set: { A: multilinea(ESC.conCeros), i: 2, j: 1, mapa: true } },
           { txt: 'Order 4', tip: 'eight positions agree y eight oppose', set: { A: multilinea(ESC.cuatro), i: 2, j: 3, mapa: true } },
-          { txt: 'Singular matrix', tip: 'the determinant is 0, the attachments are not', set: { A: multilinea(ESC.singular), i: 3, j: 2, mapa: true } },
+          { txt: 'Singular matrix', tip: 'the determinant is 0, the cofactors are not', set: { A: multilinea(ESC.singular), i: 3, j: 2, mapa: true } },
           { txt: 'With fractions', tip: 'exact arithmetic', set: { A: multilinea(ESC.fracciones), i: 1, j: 3, mapa: true } }
         ])
       ],
@@ -1264,7 +1264,7 @@
         var h = cabecera(A);
         h += figMatriz(A, {
           fila: i, col: j,
-          titulo: 'Same submatrix for the child and for the attachment of ' + aTxt(i1, j1),
+          titulo: 'Same submatrix for the child and for the cofactor of ' + aTxt(i1, j1),
           notas: [
             alfaTxt(i1, j1) + ' = ' + NT(men),
             'signo = ' + signoTxt(sg),
@@ -1295,7 +1295,7 @@
         } else {
           h += aviso('In this position <b> they differ in the sign </b>: ' +
             K(ATex(i1, j1) + ' = -' + alfaTex(i1, j1) + ' = ' + FT(adj)) + 'while ' +
-            K(alfaTex(i1, j1) + ' = ' + FT(men)) + '. Using the minor instead of the attachment changes the ' +
+            K(alfaTex(i1, j1) + ' = ' + FT(men)) + '. Using the minor instead of the cofactor changes the ' +
             'result of the determinant.');
         }
         h += M.tabla(['', 'minor', 'Cofactor'], [
@@ -1354,7 +1354,7 @@
             };
           }, {
             cw: 176, ch: 116, size1: 21, size2: 18,
-            titulo: 'Map of minor and attachment matches',
+            titulo: 'Map of minor and cofactor matches',
             pie: 'in green, ' + coinciden + ' positions where they coincide; in red, ' + opuestos +
               ' where they differ in the sign',
             label: 'Map of coincidences between minor complementary and cofactor',
@@ -1375,7 +1375,7 @@
   R.desarrollo = function (node) {
     var st = { mostrar: null };     /* null = todos los términos */
 
-    return M.shell(node, 'Development by attachments of a line',
+    return M.shell(node, 'Development by cofactors of a line',
       'A determinant is equal to the <b>sum of the products of the elements of a line by their ' +
       'adjuntos</b>: ' + K('|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + \\dots + a_{in}A_{in}') + ' (for the row ' +
       K('i') + ') o ' + K('|A| = a_{1j}A_{1j} + \\dots + a_{nj}A_{nj}') + ' (By the column ' + K('j') +
@@ -1678,9 +1678,9 @@
      9 · Archivo 07 · la suma por los adjuntos de una línea ajena
      ================================================================== */
   R.filaAjena = function (node) {
-    return M.shell(node, 'Elements of one line by the attachments of another',
+    return M.shell(node, 'Elements of one line by the cofactors of another',
       'If you multiply the elements of a line by <b>their own</b> additions and Additions, the ' +
-      'determinant. But if you multiply them by the attachments of <b>another </b> line, the sum is worth ' +
+      'determinant. But if you multiply them by the cofactors of <b>another </b> line, the sum is worth ' +
       'always ' + K('0') + ': ' + K('a_{i1}A_{k1} + a_{i2}A_{k2} + \\dots + a_{in}A_{kn} = 0') +
       ' when ' + K('i \\ne k') + '. ' + EJEMPLO + ' Choose the two lines with the sliders and ' +
       'compare the two cases. Lines numbered <b> from 1</b>.',
@@ -1694,7 +1694,7 @@
           options: [{ value: 'fila', label: 'filas' }, { value: 'columna', label: 'columnas' }]
         },
         { id: 'i', label: 'Line i (the elements)', type: 'range', min: 1, max: 5, step: 1, value: 1, ancho: '12rem' },
-        { id: 'k', label: 'Line k (attachments)', type: 'range', min: 1, max: 5, step: 1, value: 2, ancho: '12rem' },
+        { id: 'k', label: 'Line k (cofactors)', type: 'range', min: 1, max: 5, step: 1, value: 2, ancho: '12rem' },
         chips([
           { txt: 'Rows 1 and 2 · sum 0', tip: 'the Case i ≠ k', set: { A: multilinea(ESC.tres), tipo: 'fila', i: 1, k: 2 } },
           { txt: 'Same row · sale |A|', tip: 'the case i = k is development', set: { A: multilinea(ESC.tres), tipo: 'fila', i: 2, k: 2 } },
@@ -1732,7 +1732,7 @@
         }
 
         var h = cabecera(A);
-        h += titulo('The account: elements of the ' + nombre + ' ' + i1 + ' by the attachments of the ' +
+        h += titulo('The account: elements of the ' + nombre + ' ' + i1 + ' by the cofactors of the ' +
           nombre + ' ' + k1);
         h += figMatriz(A, {
           lineaTipo: tipo, linea: i,
@@ -1744,7 +1744,7 @@
             return lista;
           })(),
           titulo: 'In the orange ' + nombre + ' ' + i1 + ' (the elements); in green the ' + nombre + ' ' +
-            k1 + ' (Where the attachments come from)',
+            k1 + ' (Where the cofactors come from)',
           notas: [
             'elements: ' + nombre + ' ' + i1,
             'adjuntos: ' + nombre + ' ' + k1,
@@ -1753,7 +1753,7 @@
           pie: i1 === k1 ? 'with i = k the sum is the determinant'
             : 'with i ≠ k the sum is 0',
           label: 'The two lines of the experiment',
-          cap: 'Each element of the orange line is multiplied by the attachment that occupies it ' +
+          cap: 'Each element of the orange line is multiplied by the cofactor that occupies it ' +
             'position within the green line.'
         });
 
@@ -1792,14 +1792,14 @@
         if (i1 === k1) {
           h += M.resultado(K(FT(suma)), 'sum with i = k (is the determinant.)');
           h += bien('You have chosen the <b>itself</b> line Twice (' + K('i = k = ' + i1) + '), so this ' +
-            'is the development by the attachments of that line: the sum is worth ' + K('|A| = ' + FT(det)) + '. ' +
+            'is the development by the cofactors of that line: the sum is worth ' + K('|A| = ' + FT(det)) + '. ' +
             'Move one of the sliders to see what happens with two different lines.');
         } else {
           /* el «≠» va por KaTeX, que lo compone con su propio espaciado */
           h += M.resultado(K(FT(suma)), 'sum with ' + K('i \\neq k'));
           if (cero(suma)) {
             h += bien('Sale <b>' + K('0') + '</b>, as it should be: the sum of the elements of a line ' +
-              'by the attachments of <b>another</b> line is always annulled, although the additions separately ' +
+              'by the cofactors of <b>another</b> line is always annulled, although the additions separately ' +
               'be nothing small.');
           } else {
             h += mal('The sum should be 0. Reload the page.');
@@ -1815,7 +1815,7 @@
         var detB = S.det(B);
         h += parrafo('Look at the matrix ' + K('B') + ' that comes out to the <b>copy the ' + nombre + ' ' + i1 +
           ' above the ' + nombre + ' ' + k1 + '</b>, leaving everything else the same. When changing only the ' +
-          nombre + ' ' + k1 + ', the attachments of that line <b> do not change</b>: they are calculated by cross-checking it, thus ' +
+          nombre + ' ' + k1 + ', the cofactors of that line <b> do not change</b>: they are calculated by cross-checking it, thus ' +
           'it does not depend on what you have written in it.');
         h += caja('Matrix B: ' + nombre + ' ' + k1 + ' has been substituted by the ' + nombre + ' ' + i1,
           S.matTex(B));

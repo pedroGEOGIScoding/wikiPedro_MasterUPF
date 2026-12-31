@@ -41,7 +41,7 @@
 
   S.reg('rouche', function (node) {
     build(node, 'Applet · Ruché-Frobenius theorem',
-      'The theorem compares two ranges: that of the coefficient matrix ' + k('A') + ' and that of the enlarged ' +
+      'The theorem compares two ranks: that of the coefficient matrix ' + k('A') + ' and that of the enlarged ' +
       k('A^{*}') + '. ' + FORMATO + '<br>Examples of the book: ' +
       '<code>1 -3 1 2<br>-2 0 2 0<br>1 -4 -3 -2</code> (determinado) \u00b7 ' +
       '<code>1 -3 1 2<br>-2 0 2 0<br>-1 -3 3 2</code> (indeterminado) \u00b7 ' +
@@ -59,7 +59,7 @@
         h += '<tr><td>Number of unknowns</td><td><b>' + n + '</b></td></tr>';
         h += '</tbody></table>';
         if (res.rA !== res.rAmp) {
-          h += err('The ranges <b>no</b> match: ' + k('\\operatorname{rg}(A) \\neq \\operatorname{rg}(A^{*})') +
+          h += err('The ranks <b>no</b> match: ' + k('\\operatorname{rg}(A) \\neq \\operatorname{rg}(A^{*})') +
             '. By the theorem, the system is <b>inconsistent</b>.');
           h += info('Interpretation: The independent terms column provides new information that ' +
             'is not in the coefficients, and that information contradicts the rest.');
@@ -84,7 +84,7 @@
   S.reg('rouchegrado', function (node) {
     build(node, 'Applet · Degrees of freedom',
       'When a system is consistent with infinitely many solutions, the number of parameters on which it depends ' +
-      'the solution is ' + k('n - r') + ': unknowns less range. ' + FORMATO +
+      'the solution is ' + k('n - r') + ': unknowns less rank. ' + FORMATO +
       '<br>Test with low-range systems: <code>1 1 1 3<br>2 2 2 6</code> (rank 1, two parameters) · ' +
       '<code>1 1 1 3<br>1 -1 0 1</code> (rank 2, a parameter).',
       [{ id: 'S', label: 'System', rows: 4, value: '1 1 1 3\n2 2 2 6' }],
@@ -110,7 +110,7 @@
         }
         h += kd(S.texSolucion(res));
         h += info('And here comes a useful consequence: the number of <b>equations that really ' +
-          'provide information</b> is the range, not the number of equations written. In the first example ' +
+          'provide information</b> is the rank, not the number of equations written. In the first example ' +
           'of the instructions there are two equations but only one is useful, because the second is twice the first.');
         h += warn('And an accuracy on the choice of parameters: you can choose <b>which</b> ' +
           'unknown as a parameter, and so two students can give answers with different appearance ' +
@@ -141,15 +141,15 @@
         var antes = S.analiza(p.A, p.b);
         var A2 = p.A.concat(q.A), b2 = p.b.concat(q.b);
         var despues = S.analiza(A2, b2);
-        var h = '<p><b>Before:</b> ' + S.etiqueta(antes.tipo) + ', with ranges ' + antes.rA + ' and ' + antes.rAmp + '.</p>';
+        var h = '<p><b>Before:</b> ' + S.etiqueta(antes.tipo) + ', with ranks ' + antes.rA + ' and ' + antes.rAmp + '.</p>';
         h += '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
         h += '<p><b>Added equation:</b></p>';
         h += '<div class="mx-flex">' + kd(S.texSistema(q.A, q.b)) + '</div>';
-        h += '<p><b>Then:</b> ' + S.etiqueta(despues.tipo) + ', with ranges ' + despues.rA + ' and ' + despues.rAmp + '.</p>';
+        h += '<p><b>Then:</b> ' + S.etiqueta(despues.tipo) + ', with ranks ' + despues.rA + ' and ' + despues.rAmp + '.</p>';
         h += '<div class="mx-flex">' + kd(S.texSistema(A2, b2)) + '</div>';
         if (despues.tipo === 'SCD') {
           h += ok('You got a system <b>determined consistent</b>. The new equation has contributed ' +
-            'independent information, raising the range to equal the number of unknowns.');
+            'independent information, raising the rank to equal the number of unknowns.');
           h += kd(S.texSolucion(despues));
         } else if (despues.tipo === 'SCI') {
           h += ok('It remains <b> consistent indeterminate</b>. The added equation is <b>combination ' +
@@ -195,7 +195,7 @@
           h += '</tbody></table>';
           h += c2
             ? ok('Cramer can be applied. And we already know, without further ado, that the system is ' +
-              '<b>determined consistent</b>: as ' + k('|A| \\neq 0') + ', both ranges are worth ' + n +
+              '<b>determined consistent</b>: as ' + k('|A| \\neq 0') + ', both ranks are worth ' + n +
               ' and by Rouche-Frobenius the solution is unique.')
             : err('Cramer cannot be applied in its direct form, because ' + k('|A| = 0') +
               '. The system may be inconsistent or indeterminate consistent; find out with Rouche-Frobenius ' +
@@ -261,7 +261,7 @@
   S.reg('cramergen', function (node) {
     build(node, 'Applet · Widespread Cramer',
       'Cramer is also suitable for systems <b> consistent indeterminate</b>, and for systems with different ' +
-      'the number of equations that are unknown. The idea: stick with as many equations as the range, ' +
+      'the number of equations that are unknown. The idea: stick with as many equations as the rank, ' +
       'and pass to the second member the remaining unknowns, turning them into parameters. ' +
       FORMATO + '<br>Book Example: <code>3 1 -1 2<br>-2 1 -1 1<br>1 2 -2 3</code>, ' +
       'which is rank 2 with three unknowns.',
@@ -271,7 +271,7 @@
         if (p.err) return err(p.err);
         var n = p.n, res = S.analiza(p.A, p.b);
         var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<p>Ranges: ' + k('\\operatorname{rg}(A) = ' + res.rA) + ' and ' +
+        h += '<p>Ranks: ' + k('\\operatorname{rg}(A) = ' + res.rA) + ' and ' +
           k('\\operatorname{rg}(A^{*}) = ' + res.rAmp) + 'with ' + n + ' unknowns.</p>';
         h += '<p>' + S.etiqueta(res.tipo) + '</p>';
         if (res.tipo === 'SI') {
@@ -283,7 +283,7 @@
             'directly, without generalizing. Use the previous applet.');
         }
         var r = res.rA;
-        h += '<p><b>Step 1.</b> The range is ' + r + 'Then alone ' + r + ' equation' + (r === 1 ? '' : 'es') +
+        h += '<p><b>Step 1.</b> The rank is ' + r + 'Then alone ' + r + ' equation' + (r === 1 ? '' : 'es') +
           ' bring' + (r === 1 ? 's' : '') + ' information. We stay with ' + r + ' and discard the rest.</p>';
         h += '<p><b>Step 2.</b> We choose ' + r + ' unknown' + (r === 1 ? '' : 's') +
           ' as the main ones, the pivots: ' +
@@ -321,7 +321,7 @@
         var n = p.n, res = S.analiza(p.A, p.b);
         var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
         h += ok('Every homogeneous system is <b>consistent</b>, without exception. The reason is immediate: ' +
-          'the column of independent terms is zeros, so it cannot provide range, and therefore ' +
+          'the column of independent terms is zeros, so it cannot provide rank, and therefore ' +
           k('\\operatorname{rg}(A) = \\operatorname{rg}(A^{*})') + ' always.');
         h += '<p>Rank: <b>' + res.rA + '</b>. Unknowns: <b>' + n + '</b>.</p>';
         if (res.rA === n) {
@@ -333,7 +333,7 @@
             h += info('Consistent with the determinant: ' + k('|A| = ' + F.tex(d)) + ' it is non-zero.');
           }
         } else {
-          h += ok('As the range is <b>minor</b> the number of unknowns, there are <b>infinite</b> ' +
+          h += ok('As the rank is <b>minor</b> the number of unknowns, there are <b>infinite</b> ' +
             'solutions besides the trivial, with ' + res.libertad + ' parameter' +
             (res.libertad === 1 ? '' : 's') + ':');
           h += kd(S.texSolucion(res));
@@ -344,7 +344,7 @@
           }
         }
         h += info('Summary of the section: a homogeneous <b>never</b> it is incompatible. The only question ' +
-          'is whether it has only the trivial or infinite solution, and that is decided by the range versus the number ' +
+          'is whether it has only the trivial or infinite solution, and that is decided by the rank versus the number ' +
           'of unknowns. For square systems, just look at whether ' + k('|A| = 0') + '.');
         h += warn('The trivial solution is always there, but in general <b> it has no interest</b>. ' +
           'When an exercise asks to solve a homogeneous one, almost always what it seeks is the family ' +
@@ -367,7 +367,7 @@
         if (p.err) return err(p.err);
         var n = p.n, res = S.analiza(p.A, p.b);
         var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<p>Range <b>' + res.rA + '</b> with <b>' + n + '</b> unknown, then there are <b>' +
+        h += '<p>Rank <b>' + res.rA + '</b> with <b>' + n + '</b> unknown, then there are <b>' +
           res.libertad + '</b> parameter' + (res.libertad === 1 ? '' : 's') + ' libre' +
           (res.libertad === 1 ? '' : 's') + '.</p>';
         if (res.libertad === 0) {
@@ -465,7 +465,7 @@
     build(node, 'Applet · Discussion with parameter',
       'The star exercise of the entrance test. Use <code>k</code> or <code>m</code> in the coefficients ' +
       'or in the independent terms: <code>k</code>, <code>-k</code>, <code>2k</code>, <code>k+1</code>, ' +
-      '<code>k-1</code>, <code>3k-2</code>. Move the slider and look at the ranges. ' +
+      '<code>k-1</code>, <code>3k-2</code>. Move the slider and look at the ranks. ' +
       'Book example: <code>1 1 -1 k<br>1 2 -1 3k<br>2 k -1 6</code>, critical in ' +
       k('k=0') + ' and ' + k('k=2') + '.',
       [
@@ -512,9 +512,9 @@
             'instructions, which has two critical values.');
         }
         h += info('<b>Review strategy.</b> First calculate ' + k('|A|') + ' depending on the parameter ' +
-          'and resolve ' + k('|A| = 0') + 'Those are the suspects. For all other values, maximum range and ' +
+          'and resolve ' + k('|A| = 0') + 'Those are the suspects. For all other values, maximum rank and ' +
           'consistent system determined. And then, <b> each critical value separately </b>, ' +
-          'substituting the number and comparing the two ranges.');
+          'substituting the number and comparing the two ranks.');
         return h;
       });
   });
@@ -568,7 +568,7 @@
           }
           h += '</ul>';
         } else {
-          h += info('No critical values are detected in the scanned range: the classification is the ' +
+          h += info('No critical values are detected in the scanned rank: the classification is the ' +
             'same for all values tested.');
         }
         h += warn('The sweep goes from quarter to quarter, so <b> it would not find a critical value</b> ' +
@@ -830,7 +830,7 @@
         else {
           h += err('No. The correct answer is <b>' + est.esperado + '</b>, and you have written <b>' +
             (mio || '(nada)') + '</b>.');
-          h += info('Compare the two ranges: ' + k('\\operatorname{rg}(A) = ' + est.res.rA) + ' and ' +
+          h += info('Compare the two ranks: ' + k('\\operatorname{rg}(A) = ' + est.res.rA) + ' and ' +
             k('\\operatorname{rg}(A^{*}) = ' + est.res.rAmp) + 'with ' + est.res.n + ' unknowns.');
         }
       } else {

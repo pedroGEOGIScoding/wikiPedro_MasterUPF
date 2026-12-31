@@ -406,7 +406,7 @@
           '\\end{array}\\right.');
 
         h += S.paso(1,
-          'Each line is an <strong>semi-Flat</strong>: its boundary is the line line you get by putting ' +
+          'Each line is an <strong>semi-Flat</strong>: its boundary is the line you get by putting ' +
           'the equal sign. We trace them all, continuous or discontinuous according to the sign.');
 
         var filasR = L.map(function (I, i) {
@@ -1074,7 +1074,7 @@
       pista: 'Compare the ratios $\\dfrac{a}{a\'}$, $\\dfrac{b}{b\'}$ and $\\dfrac{c}{c\'}$, or calculate the determinant of the coefficient matrix.',
       explica: function () {
         var hh = S.expr('System', S.sisTex(S.matDe(A), B, ['x', 'y']));
-        hh += S.paso(1, 'We calculate the ranges with the Gaussian method.' +
+        hh += S.paso(1, 'We calculate the ranks with the Gaussian method.' +
           KD('\\operatorname{rg}(A) = ' + D.rA + ', \\quad \\operatorname{rg}(A|B) = ' + D.rAb + ', \\quad n = ' + D.n));
         hh += S.paso(2, D.texto, 'ap-paso-clave');
         if (D.tipo === 'SCD') hh += S.expr('Solution', D.solTex);
@@ -1611,7 +1611,7 @@
         v: ok(function () { return S.det(S.matDe([[1, 2, 3], [0, 1, 4], [5, 6, 0]])).val() === 1; })
       },
       {
-        g: 'Algebra', n: 'Rank of an matrix with proportional rows', esperado: 'rank 1',
+        g: 'Algebra', n: 'Rank of a matrix with proportional rows', esperado: 'rank 1',
         v: ok(function () { return S.rango(S.matDe([[1, 2, 3], [2, 4, 6], [-1, -2, -3]])) === 1; })
       },
       {
@@ -1715,7 +1715,7 @@
     return S.shell(node, 'Diagnosis of engine',
       'This tab checks that the theme has loaded well and that the calculation engine responds. The first part ' +
       'tells which files have been loaded (core, linear algebra layer and modules A, B and C of applets). ' +
-      'The second performs internal checks: reading equations and inequations, Gauss, ranges, ' +
+      'The second performs internal checks: reading equations and inequations, Gauss, ranks, ' +
       'determinants, enclosure vertices, optimization and nonlinear systems. ' +
       'If any row is red, check the order of the <code>&lt;script&gt;</code> in ' +
       '<code>assets/_scripts.html</code>: first <code>sys-applets.js</code>, after ' +

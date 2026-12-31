@@ -26,9 +26,9 @@ So far you know how to calculate determinants of order $2$ with the formula of t
 
 It takes a different idea, and that idea is so simple that it’s almost disappointing: **reduce the order**. If we knew how to convert a determinant of order $4$ into a combination of determinants of order $3$, the problem would be solved, because those of order $3$ we already know how to calculate. And if it can be lowered from $4$ to $3$, it can also be lowered from $5$ to $4$, from $6$ to $5$, and so on as far as needed.
 
-The basic part of this reduction machinery is the complementary **minor**. It is simply the determinant that remains when you cover with your finger the row and column of an element and calculate the determinant of what is left over. Nothing more. In this section you will learn to build it without mistake of row or column, to organize them all in a table y to distinguish it clearly from the concept that comes immediately after, the **attachment**, with which it is confused ninety percent of the time.
+The basic part of this reduction machinery is the complementary **minor**. It is simply the determinant that remains when you cover with your finger the row and column of an element and calculate the determinant of what is left over. Nothing more. In this section you will learn to build it without mistake of row or column, to organize them all in a table y to distinguish it clearly from the concept that comes immediately after, the **cofactor**, with which it is confused ninety percent of the time.
 
-It is worth taking this paragraph in stride. It is short in theory but decisive in consequences: on it are supported the development by attachments, the calculation of determinants of any order, the rank by minors and the inverse matrix. A misconception here creeps throughout the topic.
+It is worth taking this paragraph in stride. It is short in theory but decisive in consequences: on it are supported the development by cofactors, the calculation of determinants of any order, the rank by minors and the inverse matrix. A misconception here creeps throughout the topic.
 
 ## Delete a row and column
 
@@ -73,7 +73,7 @@ In some texts the letter $M_{ij}$ is reserved for the submatrix and is written $
 
 Look at a surprising fact at the beginning: **the value of $a_{ij}$ does not intervene in its own minor**. The item marks the position, says which row y which column to delete, and then disappears from scene. Two matrices that differ only in the element $a_{23}$ have exactly the same $\alpha_{23}$.
 
-### Resolved Example 1: Two minors of an matrix of order 3
+### Resolved Example 1: Two minors of a matrix of order 3
 
 Identify minors $\alpha_{11}$ and $\alpha_{23}$ of
 
@@ -102,7 +102,7 @@ Type a square matrix, click on an element, and see how the row and column to be 
 ::: {#panel-menorComp .applet-panel data-applet-det="menorComp"}
 :::
 
-### Resolved Example 2: All Minors Complementary to an Matrix of Order 3
+### Resolved Example 2: All Minors Complementary to a matrix of Order 3
 
 Compute the nine minors of
 
@@ -152,7 +152,7 @@ Three comments on this table:
 
 - **A zero appears.**$\alpha_{22} = 0$ because the submatrix $\begin{pmatrix} 2 & 4 \\ 1 & 2\end{pmatrix}$ has proportional rows. That a minor is annulled is perfectly normal and does not indicate any error.
 - **The table does not look like $B$.** There is no position-to-position relationship between $b_{ij}$ and $\alpha_{ij}$: the first is a starting data and the second is the result of a calculation with all other elements.
-- **The signs of the table are those that come out of the determinants.** We have not yet applied any additional signs. That will come in the next section and is exactly what turns a minor into an attachment.
+- **The signs of the table are those that come out of the determinants.** We have not yet applied any additional signs. That will come in the next section and is exactly what turns a minor into a cofactor.
 
 ### Applet · Complete Table of Minors {.unnumbered}
 
@@ -165,7 +165,7 @@ Enter a square matrix of order $3$ or $4$ and generate the table with all its mi
 
 In order $3$ minors are determinants of order $2$ and are calculated head first. In order $4$ they are determinants of order $3$, so each one demands a complete Sarrus rule. The procedure, however, is identical.
 
-### Solved example 3: minors of an matrix of order 4
+### Solved example 3: minors of a matrix of order 4
 
 Be
 
@@ -240,7 +240,7 @@ $$
 \alpha_{11} = d, \qquad \alpha_{12} = c, \qquad \alpha_{21} = b, \qquad \alpha_{22} = a
 $$
 
-Each minor is simply **the element of the opposite corner**. This seemingly trivial case explains where the formula $|A| = ad - bc$ comes from when we write it as $a\cdot\alpha_{11} - b\cdot\alpha_{12} = a d - b c$. The development by attachments that you will see in the following sections was already hidden in the order formula $2$ from the beginning.
+Each minor is simply **the element of the opposite corner**. This seemingly trivial case explains where the formula $|A| = ad - bc$ comes from when we write it as $a\cdot\alpha_{11} - b\cdot\alpha_{12} = a d - b c$. The development by cofactors that you will see in the following sections was already hidden in the order formula $2$ from the beginning.
 :::
 
 ::: {.callout-important}
@@ -250,7 +250,7 @@ A determinant of order $n$ is, by definition, a sum of $n!$ products. For $n = 4
 
 The minors allow to reorganize that gigantic sum **grouping the products according to which element of a fixed line appears in them**. Of the $n!$ products, exactly $(n-1)!$ contain the element $a_{i1}$, others $(n-1)!$ contain $a_{i2}$, and so on. When the common factor a $a_{ij}$ is removed in its group, what is left in parentheses is  except for a sign  the minor $\alpha_{ij}$.
 
-That is the deep reason why the formula of development by attachments works, and explains why the minor appears everywhere in the rest of the subject: it is the piece that turns a problem of order $n$ into several problems of order $n-1$.
+That is the deep reason why the formula of development by cofactors works, and explains why the minor appears everywhere in the rest of the subject: it is the piece that turns a problem of order $n$ into several problems of order $n-1$.
 :::
 
 ## The distinction that needs to be clear
@@ -277,9 +277,9 @@ Practice rule: if the statement says “minor,” **don’t touch the sign**. If
 ::: {.callout-tip}
 ## Where will you find these numbers again?
 
-- In the **development by attachments**, to calculate determinants of any order.
+- In the **development by cofactors**, to calculate determinants of any order.
 - In the **calculation of the minor rank**, where the idea is generalized to any submatrices, not only those obtained by covering a row and a column.
-- In the **matrix of attachments** and in the formula of the **inverse matrix**, where you have to calculate the $n^2$ attachments at once. If you have learned to organize the table of minors, that calculation becomes mechanical.
+- In the **matrix of cofactors** and in the formula of the **inverse matrix**, where you have to calculate the $n^2$ cofactors at once. If you have learned to organize the table of minors, that calculation becomes mechanical.
 
 Compute minors with order y without sign errors is therefore an inversion that is amortized three or four times throughout the subject.
 :::
@@ -290,7 +290,7 @@ Compute minors with order y without sign errors is therefore an inversion that i
 - The **complementary minor** $\alpha_{ij}$ is the determinant of that submatrix. It is a **number**, not a matrix.
 - The value of $a_{ij}$ **does not intervene** in the calculation of $\alpha_{ij}$: it only indicates which row y which column to delete.
 - The first index indicates the **row** and the second, the **column**. In general $\alpha_{ij} \neq \alpha_{ji}$.
-- An matrix of order $n$ has $n^2$ minors, all of them of order $n-1$.
+- A matrix of order $n$ has $n^2$ minors, all of them of order $n-1$.
 - In order $2$, the least complementary of each element is the element in the opposite corner.
 - That a minor is valid $0$ is normal: it indicates that the subarray has proportional or dependent lines.
 - The **cofactor** is the minor complementary to the sign $(-1)^{i+j}$ in front: $A_{ij} = (-1)^{i+j}\alpha_{ij}$. They're not synonymous.
@@ -412,7 +412,7 @@ $$
 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 10 - 0 + 4 = 14
 $$
 
-Matches $|B| = 14$. The alternate signs $+,\,-,\,+$ that we have used are exactly the factors $(-1)^{1+j}$: you have just unknowingly applied the development by the attachments of the first row that is studied in section 2.7.
+Matches $|B| = 14$. The alternate signs $+,\,-,\,+$ that we have used are exactly the factors $(-1)^{1+j}$: you have just unknowingly applied the development by the cofactors of the first row that is studied in section 2.7.
 :::
 
 **8 (advanced).** How many minors does a matrix have $6$? What order is each one? If an order determinant $2$ requires $2$ products and a order determinant $3$ requires $6$, estimate how many products it would cost to calculate **all** the minors of an order matrix $4$.
@@ -422,7 +422,7 @@ Matches $|B| = 14$. The alternate signs $+,\,-,\,+$ that we have used are exactl
 
 A matrix of order $6$ has $6^2 = 36$ minors, each of them a determinant of order $5$.
 
-In order $4$ there are $4^2 = 16$ minors, and each is a determinant of order $3$ that for Sarrus costs $6$ products of three factors. In total, $16\cdot 6 = 96$ products. It is a lot of work, and that is why in practice **the sixteen are never calculated**: in the development by attachments it is enough with those of a single line, and if that line has zeros, with less still.
+In order $4$ there are $4^2 = 16$ minors, and each is a determinant of order $3$ that for Sarrus costs $6$ products of three factors. In total, $16\cdot 6 = 96$ products. It is a lot of work, and that is why in practice **the sixteen are never calculated**: in the development by cofactors it is enough with those of a single line, and if that line has zeros, with less still.
 :::
 
 **9 (advanced).** Let $A$ be a square matrix of order $3$ and let $A^{t}$ be its transpose. Relate the minor $\alpha_{ij}$ of $A$ to the corresponding minor of $A^{t}$.

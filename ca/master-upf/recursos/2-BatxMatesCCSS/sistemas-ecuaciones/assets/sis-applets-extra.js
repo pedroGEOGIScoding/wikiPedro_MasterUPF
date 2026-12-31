@@ -393,7 +393,7 @@
           ' vectors, i qualsevol combinació d\'ells és solució. Comproveu-ho: suma dos d\'ells, ' +
           'o multiplica un per 5, i substitueix en el sistema.');
         h += info('Aquesta propietat és exclusiva dels homogenis i no la tenen els altres sistemes. ' +
-          'Si sumes dues solucions d\'un sistema <b>no</b> homogeni, el que obtés ja no és solució, ' +
+          'Si sumes dues solucions d\'un sistema <b>no</b> homogeni, el que obtens ja no és solució, ' +
           'perquè els termes independents es duplicarien.');
         return h;
       });
@@ -808,7 +808,7 @@
         } while (F.isZero(S.det(A)) && intentos2 < 60);
         est.res = S.analiza(A, b);
         est.esperado = est.res.sol.map(function (t) { return t.cte; });
-        h = '<p><b>Ressol</b> el sistema' + (est.tipo.indexOf('Cramer') === 0 ? ' aplicant la regla de Cramer' : '') +
+        h = '<p><b>Resol</b> el sistema' + (est.tipo.indexOf('Cramer') === 0 ? ' aplicant la regla de Cramer' : '') +
           ' i escriu els valors separats per espais:</p>';
       }
       est.n = n;

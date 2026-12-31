@@ -876,7 +876,7 @@
         var origenOk = cumple(p, R(0), R(0));
         var enRecta = F.eq(vale, p.c);
         if (enRecta) {
-          h += warn('The origin is <b>over</b> the line line, so it\'s no use deciding. ' +
+          h += warn('The origin is <b>over</b> The line, so it\'s no use deciding. ' +
             'Let\'s try another point.');
           var probado = null;
           var cand = [[1, 0], [0, 1], [1, 1], [2, 0], [0, 2], [-1, 0]];
@@ -975,7 +975,7 @@
       k('y = mx + n') + ' along with its slope and angle, and a table of values. ' +
       'Test <code>2</code> and <code>-2</code> as slope, and observe the sign of the angle.',
       [
-        { id: 'm', label: 'Pending m', type: 'text', value: '2' },
+        { id: 'm', label: 'Slope m', type: 'text', value: '2' },
         { id: 'n', label: 'Sorted n', type: 'text', value: '-2' }
       ],
       function (v) {
@@ -986,7 +986,7 @@
           F.tex(nn < 0 ? F.neg(n) : n)) + '</div>';
         h += '<p>The line cuts to the axis ' + k('Y') + ' at the point ' + k('(0,\\; ' + F.tex(n) + ')') +
           ', because by doing ' + k('x = 0') + ' gives ' + k('y = n') + '.</p>';
-        h += '<p><b>Pending:</b> ' + k('m = ' + F.tex(m)) + '. It means that for every unit that ' +
+        h += '<p><b>Slope:</b> ' + k('m = ' + F.tex(m)) + '. It means that for every unit that ' +
           'avanza ' + k('x') + ', the ' + k('y') + ' ' + (mn > 0 ? 'rises' : (mn < 0 ? 'falls' : 'does not change')) +
           ' ' + Math.abs(mn) + ' unidad' + (Math.abs(mn) === 1 ? '' : 'es') + '.</p>';
         var ang = Math.atan(mn) * 180 / Math.PI;
@@ -1008,7 +1008,7 @@
           }
         }
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-half', 'The Line Line ' + k('y = mx+n')],
+          ['chip-half', 'The line ' + k('y = mx+n')],
           ['chip-vertex', 'Points in the table']
         ]) + '</div>';
         h += info('Two ways to draw a line: with a <b>table of values</b>, which is the most ' +

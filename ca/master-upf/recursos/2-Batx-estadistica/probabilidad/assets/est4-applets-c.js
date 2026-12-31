@@ -783,7 +783,7 @@
           pasos([
             'Abans de calcular res, <b>escriu l\'esdeveniment com a conjunt</b>: ' + K('A = \\{\\ldots\\}') + '.',
             'Si en escriure-ho dubtes entre dos conjunts, l\'enunciat és <b>amb prou feines</b>.',
-            'En aquest cas, dilo per escrit, tria una lectura raonada i resol amb ella. ' +
+            'En aquest cas, digues-ho per escrit, tria una lectura raonada i resol amb ella. ' +
               'Un examen ben corregit valora que detectin l\'ambigüitat.'
           ]) + '</div>' +
           aviso('Altres expressions igual de traïdores: «més de 3» (inclou el 3?), «fins a 4», ' +

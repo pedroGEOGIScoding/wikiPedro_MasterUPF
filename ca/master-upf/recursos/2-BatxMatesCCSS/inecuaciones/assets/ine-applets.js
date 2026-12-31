@@ -716,7 +716,7 @@
           if (v.sg === '>=') return val >= -1e-12;
           return val > 1e-12;
         }
-        h += '<p><b>Pas 2.</b> Probamos un punt de cada interval:</p><div class="mx-steps">';
+        h += '<p><b>Pas 2.</b> Provem un punt de cada interval:</p><div class="mx-steps">';
         var buenos = [];
         for (var t = 0; t < xs.length; t++) {
           var val = fx(xs[t]);
@@ -871,13 +871,13 @@
         semiplano(Lz, p);
         recta(Lz, p);
         h += '<p><b>Pas 2.</b> Prenem un punt qualsevol que no estigui en la recta i comprovem ' +
-          'si compleix la inequació. Probamos amb l\'origen:</p>';
+          'si compleix la inequació. Provem amb l\'origen:</p>';
         var vale = F.add(F.mul(p.a, R(0)), F.mul(p.b, R(0)));
         var origenOk = cumple(p, R(0), R(0));
         var enRecta = F.eq(vale, p.c);
         if (enRecta) {
           h += warn('L\'origen està <b>sobre</b> la recta, de manera que no serveix per a decidir. ' +
-            'Probamos amb un altre punt.');
+            'Provem amb un altre punt.');
           var probado = null;
           var cand = [[1, 0], [0, 1], [1, 1], [2, 0], [0, 2], [-1, 0]];
           for (var t = 0; t < cand.length; t++) {

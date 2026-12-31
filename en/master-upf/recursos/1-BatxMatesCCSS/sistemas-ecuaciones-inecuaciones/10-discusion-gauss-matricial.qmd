@@ -5,7 +5,7 @@ filename: 10-discusion-gauss-matricial
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Matrix expression of a linear system, matrix of coefficients, matrix of unknowns and matrix of independent terms, matrix equation A·X=B, extended matrix and staggering on it, concept of rank from the pivots, criterion of discussion comparing the rank of the matrix of coefficients with that of the extended and with the number of unknowns, degrees of freedom and parametric solution of an indeterminate consistent system, homogeneous systems and parametric solution of systems."
+description: "Matrix expression of a linear system, matrix of coefficients, matrix of unknowns and matrix of independent terms, matrix equation A·X=B, extended matrix and row reduction on it, concept of rank from the pivots, criterion of discussion comparing the rank of the matrix of coefficients with that of the extended and with the number of unknowns, degrees of freedom and parametric solution of an indeterminate consistent system, homogeneous systems and parametric solution of systems."
 categories: [Systems of Equations, 1 Batx, CCSS Mathematics, Expanded Matrix, Matrix expression, Rank, Discussion of systems, Homogeneous Systems, parameters]
 toc: true
 number-sections: true
@@ -193,17 +193,17 @@ Practice especially with systems that **lack unknowns**, such as $x - z = 2$ or 
 
 ## The rank of a matrix
 
-You know that, when staggered, some rows become null rows and others retain a pivot. It is worth naming that account, because it is the one that decides everything.
+You know that, after row reduction, some rows become null rows and others retain a pivot. It is worth naming that account, because it is the one that decides everything.
 
 ::: {.callout-note}
-## Definition of range
+## Definition of rank
 
 The **rank** of a matrix is the number of **pivots** that appear when brought into step form by elementary operations, i.e., the number of **non-zero rows** of the step matrix. It is written $\operatorname{rg}(A)$.
 
-Interpreted in terms of the system: Range is the number of equations that provide **really new information**. Redundant equations become null rows and do not count.
+Interpreted in terms of the system: Rank is the number of equations that provide **really new information**. Redundant equations become null rows and do not count.
 :::
 
-Although staggering can be done in several different ways, the number of pivots that you get at the end is **always the same**: the rank is a property of the matrix, not the chosen path. In addition, the range can never exceed either the number of rows or the number of columns.
+Although row reduction can be done in several different ways, the number of pivots that you get at the end is **always the same**: the rank is a property of the matrix, not the chosen path. In addition, the rank can never exceed either the number of rows or the number of columns.
 
 **Example 5.** In the step matrix of example 4,
 $$
@@ -272,7 +272,7 @@ In the coefficient part the last row is null, but the extended matrix has a $5$ 
 $$
 \operatorname{rg}(A) = 2, \qquad \operatorname{rg}(A\,|\,B) = 3 .
 $$
-The ranges **do not match**, and that difference is exactly the incompatible row $0=5$.
+The ranks **do not match**, and that difference is exactly the incompatible row $0=5$.
 
 ## The criterion of discussion
 
@@ -294,9 +294,9 @@ $$
 
 It is convenient to understand why the criterion works, because thus it ceases to be a rule to memorize.
 
-That $\operatorname{rg}(A) \neq \operatorname{rg}(A\,|\,B)$ means that, when staggered, a row has appeared with all null coefficients and independent non-zero term: the equation $0 = d$ with $d\neq0$, which no triple can meet. And it can only happen that the rank of the extended **a larger unit**, never less, because adding a column does not destroy pivots.
+That $\operatorname{rg}(A) \neq \operatorname{rg}(A\,|\,B)$ means that, after row reduction, a row has appeared with all null coefficients and independent non-zero term: the equation $0 = d$ with $d\neq0$, which no triple can meet. And it can only happen that the rank of the extended **a larger unit**, never less, because adding a column does not destroy pivots.
 
-The matching and valid ranges $n$ means that each unknown has its pivot: the backward substitution determines one by one all of them, with no margin of choice.
+The matching and valid ranks $n$ means that each unknown has its pivot: the backward substitution determines one by one all of them, with no margin of choice.
 
 And that the ranks match but are less than $n$ means that there are $n-r$ unknowns **without pivot**: they are free, they are assigned a parameter and the others are written according to them.
 
@@ -315,10 +315,10 @@ And that the ranks match but are less than $n$ means that there are $n-r$ unknow
 ::: {.callout-caution}
 ## Compare three numbers, not two
 
-The discussion calls for looking at **three** quantities: $\operatorname{rg}(A)$, $\operatorname{rg}(A|B)$ and the number of unknowns $n$. A typical failure is to check only that the ranges coincide y conclude “consistent”, without saying whether it is determined or indeterminate. Another, even more serious, is to compare the range with the number of **equations** rather than with the number of **unknowns**.
+The discussion calls for looking at **three** quantities: $\operatorname{rg}(A)$, $\operatorname{rg}(A|B)$ and the number of unknowns $n$. A typical failure is to check only that the ranks coincide y conclude “consistent”, without saying whether it is determined or indeterminate. Another, even more serious, is to compare the rank with the number of **equations** rather than with the number of **unknowns**.
 :::
 
-### Applet · Comparison of ranges and system type {.unnumbered}
+### Applet · Comparison of ranks and system type {.unnumbered}
 
 Enter the system or directly its extended matrix. The step applet, marks the pivots, calculates $\operatorname{rg}(A)$ and $\operatorname{rg}(A\,|\,B)$, compares them with each other and with the number of unknowns, and shows the reasoned conclusion: type of system, number of degrees of freedom and, where appropriate, the solution written in parametric form.
 
@@ -340,7 +340,7 @@ When the system is SCI, the answer is not a point but an **infinite Family** you
 4. Write the solution explicitly stating that the parameters run through all the real numbers: $k \in \mathbb{R}$».
 :::
 
-**Example 8.** From Example 6, the staggered matrix was
+**Example 8.** From Example 6, the echelon matrix was
 $$
 \left(\begin{array}{rrr|r}
 1 & 2 & 3 & 4 \\
@@ -429,7 +429,7 @@ The most demanding use of the rank criterion appears when one of the independent
 ::: {.callout-caution}
 ## Never divide by the parameter
 
-If at any stage you are tempted to do $F_3 \to \dfrac{1}{m-2}F_3$, stop: if $m = 2$ you would be dividing by zero and you would lose precisely the interesting case. Reorder rows or use integer multipliers; there is always a way to stagger undivided by expressions with the parameter.
+If at any stage you are tempted to do $F_3 \to \dfrac{1}{m-2}F_3$, stop: if $m = 2$ you would be dividing by zero and you would lose precisely the interesting case. Reorder rows or use integer multipliers; there is always a way to row-reduce undivided by expressions with the parameter.
 :::
 
 **Example 10 (full discussion).** It discusses, according to the values of $m$ and $n$, the system
@@ -519,7 +519,7 @@ Note that here **there is no value of $m$ that makes the system inconsistent**: 
 
 ### Applet · Gaussian parameter discussion {.unnumbered}
 
-Writes a system in which one of the independent terms or coefficients is the letter `m` (for example, `x+y+m z = 2` or `3x+4y+m z = n`) and the applet steps it by treating the parameter symbolically, never dividing it by expressions that can be overridden. It shows the final pivot, calculates the **critical values** that override it, studies each of them separately and builds the discussion table with the ranges and type of system in each case; it also solves the general case and consistent cases.
+Writes a system in which one of the independent terms or coefficients is the letter `m` (for example, `x+y+m z = 2` or `3x+4y+m z = n`) and the applet steps it by treating the parameter symbolically, never dividing it by expressions that can be overridden. It shows the final pivot, calculates the **critical values** that override it, studies each of them separately and builds the discussion table with the ranks and type of system in each case; it also solves the general case and consistent cases.
 
 ::: {#panel-discuteGauss .applet-panel data-applet-sys="discuteGauss"}
 :::
@@ -531,26 +531,26 @@ Use the slider of the parameter to see how the solution behaves **near** a criti
 1. **Forget the zeros of the missing unknowns.** In $-x-y=1$ the coefficient of $z$ is $0$; without that zero the columns are shifted and the whole matrix is false.
 2. **Do not apply operations to the independent terms column.** The vertical line separates, but does not isolate: operations affect the entire row.
 3. **Confusing $\operatorname{rg}(A)$ with $\operatorname{rg}(A|B)$.** They are two different numbers, and the discussion is precisely to compare them.
-4. **Compare the range with the number of equations.** The criterion compares with the number of **unknowns**.
+4. **Compare the rank with the number of equations.** The criterion compares with the number of **unknowns**.
 5. **Say “consistent” and stay there.** It must be specified whether it is determined or indeterminate and, in the second case, how many parameters there are.
 6. **Count the degrees of freedom poorly.** They are $n - r$, not $n$ or $r$.
 7. **Divide by an expression with the parameter.** This division hides the critical case and makes the discussion disappear.
 8. **Forget to study the critical case.** Finding $m=2$ and not substituting it leaves the exercise half done: you have to see what is in the last row with that value.
 9. **Assume that a homogeneous system may be inconsistent.** It never is, because the column of zeros does not provide pivots.
 10. **Give the solution of an SCI without naming the parameter or indicating that it runs $\mathbb{R}$.**
-11. **Believing that rank depends on how you stagger it.** It does not depend: the number of pivots is always the same.
+11. **Believing that rank depends on how you row-reduce it.** It does not depend: the number of pivots is always the same.
 
 ## Summary of paragraph
 
 - A linear system is written in **matrix form** as $A \cdot X = B$, with $A$ the coefficient matrix, $X$ the column of unknowns, and $B$ the column of independent terms.
 - **The rows** of $A$ are the equations and the **columns**, the unknowns; every absent unknown brings a $0$.
 - The **expanded Matrix** $(A\,|\,B)$ adds the column of independent terms after a vertical line, and on it are applied the elementary operations by rows **complete**.
-- The **rank** of a matrix is the number of pivots of its staggered shape, that is, the number of equations with independent information. It does not depend on the staggered path.
+- The **rank** of a matrix is the number of pivots of its row-reduced shape, that is, the number of equations with independent information. It does not depend on the row-reduced path.
 - **Classification criterion**: if $\operatorname{rg}(A) \neq \operatorname{rg}(A|B)$, **SI**; if $\operatorname{rg}(A) = \operatorname{rg}(A|B) = n$, **SCD**; if $\operatorname{rg}(A) = \operatorname{rg}(A|B) = r < n$, **SCI** with $n-r$ parameters.
 - The **degrees of freedom** of an SCI are $n - r$, and coincide with the number of unknowns **without pivot**, which are taken as parameters.
 - The solution of an SCI is written in **parametric form**, naming the parameter and indicating that it runs $\mathbb{R}$; it is convenient to check it with a specific value.
 - A **homogeneous system** always Comply $\operatorname{rg}(A) = \operatorname{rg}(A|B)$: it is never incompatible. Or it has only the trivial solution ($r = n$) or infinite solutions ($r < n$).
-- To **discuss with parameter** it is staggered without ever dividing by expressions that contain it, the **critical values** are found that cancel the last pivot and the general case and each critical case are studied separately, summarizing in a **discussion table**.
+- To **discuss with parameter** it is in echelon form without ever dividing by expressions that contain it, the **critical values** are found that cancel the last pivot and the general case and each critical case are studied separately, summarizing in a **discussion table**.
 
 ## Proposed exercises
 
@@ -599,7 +599,7 @@ $$
 The zeros of the matrix indicate missing unknowns, not incomplete misspelled equations.
 :::
 
-**3 (basic).** Calculate $\operatorname{rg}(A)$ and $\operatorname{rg}(A|B)$ and classify the system whose staggered matrix is
+**3 (basic).** Calculate $\operatorname{rg}(A)$ and $\operatorname{rg}(A|B)$ and classify the system whose echelon matrix is
 $$
 \left(\begin{array}{rrr|r}
 1 & 2 & -1 & 3 \\
@@ -616,7 +616,7 @@ In the coefficient part there are two non-null rows: $\operatorname{rg}(A) = 2$.
 Like $2 \neq 3$, the system is **inconsistent**. The third row is the equation $0=7$.
 :::
 
-**4 (basic).** Sorts the system whose staggered matrix is
+**4 (basic).** Sorts the system whose echelon matrix is
 $$
 \left(\begin{array}{rrr|r}
 2 & -1 & 3 & 1 \\
@@ -666,7 +666,7 @@ With $z = k$: $y = -1 + k$ and $x = 3 + y = 2 + k$. Solution: $x = 2+k$, $y = k-
 Check with $k=1$: $(3,0,1)$, that meets $3-0=3$, $3-1=2$ and $0-1=-1$. Right.
 :::
 
-**6 (medium).** Discuss and resolve $\{x+4y-z=2,\ 3x-y+z=1,\ -2x+y-z=0\}$ using ranges.
+**6 (medium).** Discuss and resolve $\{x+4y-z=2,\ 3x-y+z=1,\ -2x+y-z=0\}$ using ranks.
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -735,7 +735,7 @@ Note that the column of independent terms has remained null throughout the proce
 ::: {.callout-note collapse="true"}
 ## Solution
 
-The ranges match, so it is **consistent**; like $1 < 3$, it is **consistent indeterminate**.
+The ranks match, so it is **consistent**; like $1 < 3$, it is **consistent indeterminate**.
 
 Degrees of Freedom: $3 - 1 = 2$. The solution depends on **two** parameters.
 
@@ -781,7 +781,7 @@ There is no value of $a$ for which the system is consistent with infinitely many
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Because they are homogeneous, the ranges always coincide and the system is never inconsistent.
+Because they are homogeneous, the ranks always coincide and the system is never inconsistent.
 
 $$
 \left(\begin{array}{rrr|r}
@@ -827,7 +827,7 @@ $$
 \end{array}\right)
 $$
 
-The second column has been completely emptied: the unknown $y$ **never** has a pivot, so the range can not go beyond $2$ and the system cannot be consistent determined in any case.
+The second column has been completely emptied: the unknown $y$ **never** has a pivot, so the rank can not go beyond $2$ and the system cannot be consistent determined in any case.
 
 By swapping the last two rows to have pivot $4$ above and then applying $F_3 \to 4F_3 - (m+2)F_2$, the last row is left $0 = -(m+2)(n-3)$.
 
@@ -837,7 +837,7 @@ By swapping the last two rows to have pivot $4$ above and then applying $F_3 \to
 This exercise shows a case where the system is **never** consistent determined, because two of the equations have proportional coefficients of $x$ and $y$.
 :::
 
-**12 (advanced).** It explains why, if when staggering an extended matrix a null row appears in the coefficient part, the rank of the extended can only be equal to or one unit greater than that of $A$, never two units greater.
+**12 (advanced).** It explains why, if when row-reducing an extended matrix a null row appears in the coefficient part, the rank of the extended can only be equal to or one unit greater than that of $A$, never two units greater.
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -850,5 +850,5 @@ Therefore
 $$
 \operatorname{rg}(A) \leq \operatorname{rg}(A|B) \leq \operatorname{rg}(A) + 1 ,
 $$
-and the discussion only has two scenarios: equal ranges (consistent) or ranges that differ by one unit (incompatible).
+and the discussion only has two scenarios: equal ranks (consistent) or ranks that differ by one unit (incompatible).
 :::

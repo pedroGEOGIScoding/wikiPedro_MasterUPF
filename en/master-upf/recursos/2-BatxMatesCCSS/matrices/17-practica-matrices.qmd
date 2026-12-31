@@ -46,7 +46,7 @@ The whole theme revolves around the same idea: **organize information in a recta
 | Types and transposition | recognize and classify | definition and dimensions | a name and an order $m\times n$ |
 | Operations | add, multiply by a number, multiply matrices | rules of operations | a Matrix |
 | Powers | calculate $A^n$ | pattern and checking | a matrix that depends on $n$ |
-| Range | number of independent rows | gauss's method | a whole number |
+| Rank | number of independent rows | gauss's method | a whole number |
 | Reverse | undo a product | Gauss-Jordan or Order Formula $2$ | a matrix or "does not exist" |
 | Matrix equations | clear $X$ | multiplying the Inverse on the Right Side | a Matrix |
 
@@ -95,8 +95,8 @@ This is probably the most profitable table of the whole subject. Half of the exa
 | $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$ | **Yes** | the order **is reversed** also here |
 | $(A+B)^{-1} = A^{-1} + B^{-1}$ | **No** | there is no simple formula for the inverse of a sum |
 | $(A^{-1})^{-1} = A$ and $(kA)^{-1} = \tfrac1k A^{-1}$ | **Yes** | undoing it, with $k\neq 0$ |
-| $\operatorname{rg}(A^t) = \operatorname{rg}(A)$ | **Yes** | the row and column range matches |
-| Every square matrix has an inverse | **No** | only those of maximum range |
+| $\operatorname{rg}(A^t) = \operatorname{rg}(A)$ | **Yes** | the row and column rank matches |
+| Every square matrix has an inverse | **No** | only those of maximum rank |
 | There is a division of matrices | **No** | the product is substituted by the inverse |
 
 ## Resolution strategies
@@ -106,7 +106,7 @@ This is probably the most profitable table of the whole subject. Half of the exa
 | classifying a matrix | look at order, zeros and compare with $A^t$ | classification is a matter of definition |
 | a Product $A\cdot B$ | check before the dimensions fit | if the interiors do not match, the product does not exist |
 | a high power $A^n$ | calculate $A^2$, $A^3$ and look for the pattern | there is almost always a periodicity or a formula in $n$ |
-| the Range | stagger by Gauss and count non-zero rows | is the systematic method and it always works |
+| the Rank | row-reduce by Gauss and count non-zero rows | is the systematic method and it always works |
 | the rank with parameter | step by Step **Undivided by parameter** | dividing by something that may be worth $0$ loses cases |
 | the Inverse | quick formula in order $2$, Gauss-Jordan in the $3$ | are the methods of the course |
 | resolve $A\cdot X = B$ | multiply by $A^{-1}$ **by the left** | the inverse must be attached to $A$ |
@@ -124,7 +124,7 @@ This is probably the most profitable table of the whole subject. Half of the exa
 6. **Deduct from $A\cdot B = 0$ one of the two is null.** There are zero dividers.
 7. **Forgetting to reverse the order** in $(A\cdot B)^t$ and $(A\cdot B)^{-1}$.
 8. When calculating the rank, **divide a row by a parameter** without discussing the case where it is worth zero.
-9. Count the **number of rows in the matrix** as a rank instead of the non-zero rows in the staggered form.
+9. Count the **number of rows in the matrix** as a rank instead of the non-zero rows in the echelon form.
 10. In Gauss-Jordan, apply an operation to the left and **forget it on the right**, or mix operations by rows and columns.
 11. **Divide matrices**, writing $B/A$ in a clearance.
 12. Take out common factor with a **$1$** instead of identity: $(A-1)X$ means nothing, the right thing is $(A-I)X$.
@@ -215,7 +215,7 @@ With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - F_1$:
 $$
 \begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 0 & -2 & -2 \end{pmatrix}.
 $$
-Swapping the last two rows is staggered with two non-zero rows, so $\operatorname{rg}(A) = 2$. It was predictable: the second row is twice the first.
+Swapping the last two rows is in echelon form with two non-zero rows, so $\operatorname{rg}(A) = 2$. It was predictable: the second row is twice the first.
 :::
 
 **8 (medium).** Discuss the rank of $M = \begin{pmatrix} 1 & 2 \\ 2 & k\end{pmatrix}$ according to the values of $k$.
@@ -237,7 +237,7 @@ $$
 \xrightarrow{\;F_3 \to F_3 - 2F_2\;}
 \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & k-5\end{pmatrix}.
 $$
-If $k \neq 5$, the range is $3$; if $k = 5$, the last row is nullified and the range is $2$. It never goes down from $2$, because the first two staggered rows are not nullified for any value of $k$.
+If $k \neq 5$, the rank is $3$; if $k = 5$, the last row is nullified and the rank is $2$. It never goes down from $2$, because the first two row-reduced rows are not nullified for any value of $k$.
 :::
 
 ## Block 4 · Inverse Matrix
@@ -375,21 +375,21 @@ Answer without calculator and without looking at the previous sections; then com
 
 **T5.** To solve $X\cdot A = B$, you must multiply by $A^{-1}$: (a) by the left; (b) by the right; (c) it does not matter.
 
-**T6.** When discussing the rank of an matrix with a parameter $k$, operation $F_2 \to \frac{1}{k}F_2$ is: (a) always valid; (b) dangerous, because $k$ may be valid $0$; (c) mandatory for staggering.
+**T6.** When discussing the rank of a matrix with a parameter $k$, operation $F_2 \to \frac{1}{k}F_2$ is: (a) always valid; (b) dangerous, because $k$ may be valid $0$; (c) mandatory for row reduction.
 
 **T7.** If in Gauss-Jordan the left side produces a row of zeroes, then: (a) we must start again; (b) the matrix is singular and has no inverse; (c) the inverse is the null matrix.
 
 ::: {.callout-note collapse="true"}
 ## Test solutions
 
-**T1** (b): The inner dimensions must match. **T2** (b): There are zero divisors, such as $\begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix}$ squared. **T3** (b): existence of inverse equals maximum range. **T4** (b): The order is reversed. **T5** (b): The inverse should be glued to $A$, which is on the right. **T6** (b): divide by the parameter loses case $k=0$. **T7** (b): A null row means rank less than the order y, thus singular matrix.
+**T1** (b): The inner dimensions must match. **T2** (b): There are zero divisors, such as $\begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix}$ squared. **T3** (b): existence of inverse equals maximum rank. **T4** (b): The order is reversed. **T5** (b): The inverse should be glued to $A$, which is on the right. **T6** (b): divide by the parameter loses case $k=0$. **T7** (b): A null row means rank less than the order y, thus singular matrix.
 
 If you have failed T1 or T2, review the operations and their properties; if you have failed T6, the rank by Gauss; if you have failed T3, T4 or T7, the inverse matrix; and if you have failed T5, the matrix equations.
 :::
 
 ### Applet · Self-assessment of the topic {.unnumbered}
 
-Choose the block you want to train  types and transposition, operations and powers, rank, inverse or matrix equations  and the number of questions; the panel generates new statements each time, with coefficients chosen to make solutions manageable. Enter the matrices in the format that each question indicates, write the fractions as `7/2`, and answer `no existe` when an matrix is singular. When correcting you will see, in each failure, the concrete step in which your development is separated from the correct one, and the final summary tells you which section should be reviewed.
+Choose the block you want to train  types and transposition, operations and powers, rank, inverse or matrix equations  and the number of questions; the panel generates new statements each time, with coefficients chosen to make solutions manageable. Enter the matrices in the format that each question indicates, write the fractions as `7/2`, and answer `no existe` when a matrix is singular. When correcting you will see, in each failure, the concrete step in which your development is separated from the correct one, and the final summary tells you which section should be reviewed.
 
 ::: {#panel-autoevaluacion .applet-panel data-applet-mtx="autoevaluacion"}
 :::
@@ -405,11 +405,11 @@ This panel does not pose exercises: check that the applets of the page work corr
 
 Review this list and mark each point only if you could do it in an exam, without notes and without hesitation:
 
-- Indicate the order of an matrix, locate the element $a_{ij}$, write the transpose and recognize types  diagonal, scalar, identity, triangular, symmetric, antisymmetric  .
+- Indicate the order of a matrix, locate the element $a_{ij}$, write the transpose and recognize types  diagonal, scalar, identity, triangular, symmetric, antisymmetric  .
 - Add matrices, multiply them by a number and multiply two matrices by checking the dimensions first.
 - Explain with an example why the product is not commutative and why it cannot be cancelled.
 - Calculate successive powers, find the pattern of $A^n$ and **justify it**.
-- Step an matrix by Gauss, give its rank by counting non-zero rows and discuss it with a parameter **without ever dividing** by an expression that can be overridden.
+- Step a matrix by Gauss, give its rank by counting non-zero rows and discuss it with a parameter **without ever dividing** by an expression that can be overridden.
 - Decide whether a matrix is regular or singular and explain the relationship between inverse and rank.
 - Calculate the inverse of order $2$ with the fast formula and the inverse of order $3$ by Gauss-Jordan, **check** with $A\cdot A^{-1} = I$ and use the properties $(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^t)^{-1} = (A^{-1})^t$ and $(kA)^{-1} = \tfrac1k A^{-1}$.
 - Solve matrix equations of types $A\cdot X = B$, $X\cdot A = B$ and $A\cdot X + B = C$, choosing the side well and checking the solution.
@@ -418,16 +418,16 @@ Review this list and mark each point only if you could do it in an exam, without
 ::: {.callout-tip}
 ## Where this follows
 
-The following topic introduces the **determinant**, a number associated with each square matrix that summarizes at once much of what you have calculated step by step here. You have already seen a foretaste: the expression $ad-bc$ of the formula of the inverse of order $2$ is exactly the determinant of that matrix, and its nullification is the boundary between regular and singular. With determinants you can decide if a matrix has inverse without staggering, calculate the rank otherwise and get the inverse with a closed formula valid for any order.
+The following topic introduces the **determinant**, a number associated with each square matrix that summarizes at once much of what you have calculated step by step here. You have already seen a foretaste: the expression $ad-bc$ of the formula of the inverse of order $2$ is exactly the determinant of that matrix, and its nullification is the boundary between regular and singular. With determinants you can decide if a matrix has inverse without row-reducing, calculate the rank otherwise and get the inverse with a closed formula valid for any order.
 
-Then come the **systems of linear equations**, and there you will see that this whole subject was laying the groundwork. A system is nothing more than a matrix equation $A\cdot X = B$; its coefficient matrix and extended matrix have ranges that decide if there is a solution and how many; and when $A$ it is regular, the solution is simply $X = A^{-1}\cdot B$. The methods you already master – staggering, counting non-zero rows, discussing with parameter – will become the main tool there, and behind them are the economic models of productive sectors, the processing of images and almost any large calculation that a computer does today.
+Then come the **systems of linear equations**, and there you will see that this whole subject was laying the groundwork. A system is nothing more than a matrix equation $A\cdot X = B$; its coefficient matrix and extended matrix have ranks that decide if there is a solution and how many; and when $A$ it is regular, the solution is simply $X = A^{-1}\cdot B$. The methods you already master – row reduction, counting non-zero rows, discussing with parameter – will become the main tool there, and behind them are the economic models of productive sectors, the processing of images and almost any large calculation that a computer does today.
 :::
 
 ## Summary of paragraph
 
 The whole theme responds to the same idea with different clothes: **organize data in a table y operate with the entire table**. The sum and the product by a number work as one might expect; the **product of matrices**, instead, it chains rows with columns, requiring dimensions to fit together y **it is not commutative**, this leads to consequences that must always be borne in mind: it cannot be cancelled, there are zero divisors and notable identities change shape.
 
-The **rank**, calculated by staggering by Gauss and counting non-zero rows, measures how much independent information the matrix contains. The **inverse Matrix** exists precisely when that range is maximum, it is calculated with the quick formula in the order $2$ and by **Gauss - Jordan** over $(A\mid I)$ in the major orders, and fulfills $(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^t)^{-1} = (A^{-1})^t$ and $(kA)^{-1} = \tfrac1k A^{-1}$.
+The **rank**, calculated by row-reducing by Gauss and counting non-zero rows, measures how much independent information the matrix contains. The **inverse Matrix** exists precisely when that rank is maximum, it is calculated with the quick formula in the order $2$ and by **Gauss - Jordan** over $(A\mid I)$ in the major orders, and fulfills $(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^t)^{-1} = (A^{-1})^t$ and $(kA)^{-1} = \tfrac1k A^{-1}$.
 
 Inversely, they are solved **matrix equations**, substituting the non-existent division by the product with the inverse **on the right side**: $X = A^{-1}B$ for $A\cdot X = B$ and $X = B\cdot A^{-1}$ for $X\cdot A = B$. And in problems with real data the hard part is almost never calculating, but deciding what each row represents y each column and checking that the result makes sense.
 
@@ -446,7 +446,7 @@ It is singular when $ad-bc = x^2 - 4 = 0$, i.e. $x = 2$ or $x = -2$. For any oth
 ::: {.callout-note collapse="true"}
 ## Solution
 
-With $F_2 \to F_2 - 2F_1$ the row remains $\begin{pmatrix} 0 & 0 & 0 & 1\end{pmatrix}$; exchanging it with the third, the matrix is staggered and has three non-zero rows, so the rank is $3$, the maximum possible with three rows.
+With $F_2 \to F_2 - 2F_1$ the row remains $\begin{pmatrix} 0 & 0 & 0 & 1\end{pmatrix}$; exchanging it with the third, the matrix is in echelon form and has three non-zero rows, so the rank is $3$, the maximum possible with three rows.
 :::
 
 **21.** Explain why $A\cdot B = A\cdot C$ cannot be deduced $B = C$, and say which hypothesis should be added.

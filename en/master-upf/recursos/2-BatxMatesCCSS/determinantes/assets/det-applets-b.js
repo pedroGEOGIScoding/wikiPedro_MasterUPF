@@ -2058,7 +2058,7 @@
           pasos += S.paso('1', '<p>' + S.texifica(p0.descripcion) + '</p>' +
             (p0.tex ? KD(p0.tex) : ''), 'detb-ok');
           pasos += S.paso('2', '<p>' + S.texifica('This property is determined by <b>0</b> ' +
-            'directly: no Sarrus or attachment development required.') + '</p>' +
+            'directly: no Sarrus or cofactor development required.') + '</p>' +
             KD(S.detTex(A) + '= 0'), 'detb-ok');
           resumen = 'Zero operations. The property «' + (ETIQ[p0.clave] || p0.clave) +
             '» solve the determinant at a glance.';
@@ -2172,7 +2172,7 @@
             var dg = capa().desarrollo(A, mj.tipo, mj.indice);
             h += KD(dg.tex);
             h += KD(S.detTex(A) + '=' + FT(dg.total));
-            h += parrafo('For the development by attachments you have to calculate until <b>' + n +
+            h += parrafo('For the development by cofactors you have to calculate until <b>' + n +
               ' minors of order ' + (n - 1) + '</b>. The shortcut avoids much of that work.');
           }
         } else {

@@ -523,7 +523,7 @@
       var out = shell(root, 'Applet · Termes i terme general', [
         'Una successió és un conjunt de nombres reals que es poden numerar. El <b>terme general</b> $a_{n}$ permet calcular qualsevol terme sabent el lloc que ocupa.',
         'Escriu el terme general usant <code>n</code>: per exemple <code>3n</code>, <code>1/n</code>, <code>n^2-1</code>, <code>(-1)^nn</code>, <code>(3n-1)/(2n+5)</code>.',
-        'Exemple del llibre: la successió 3, 6, 9, 12, 15, 18, ... té $a_{n}=3n$, després $a_{10}=30$ i $a_{62}=186$.',
+        'Exemple del llibre: la successió 3, 6, 9, 12, 15, 18, ... té $a_{n}=3n$, per tant $a_{10}=30$ i $a_{62}=186$.',
         'Canvia el terme que voleu consultar i observa la llista i el diagrama de punts.'
       ],
         rowText('an', 'aₙ en funció de n', '3*n') +

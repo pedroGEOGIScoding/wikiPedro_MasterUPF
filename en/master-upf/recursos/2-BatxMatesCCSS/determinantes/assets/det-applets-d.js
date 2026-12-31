@@ -292,7 +292,7 @@
   function leeOrden345(txtIn, etiqueta) {
     var A = leeCuadrada(txtIn, etiqueta, 5);
     if (A.f < 3) {
-      throw Error('Write an matrix of order 3, 4 or 5. A Determinant of Order ' + A.f +
+      throw Error('Write a matrix of order 3, 4 or 5. A Determinant of Order ' + A.f +
         ' solves head first and zeros are not needed: for order 2 it is enough to ' +
         'a₁₁·a₂₂ − a₁₂·a₂₁. Try 2 1 3; 1 0 2; 3 2 1.');
     }
@@ -450,7 +450,7 @@
       b += S.txt(W / 2, yBase + 58, 'Press “Next step” to split it into four order 3 determinants',
         { size: 18, weight: '700', fill: COL.morado });
       return cierra(b, W, 'Waterfall of the determinant of order 4',
-        'Each level of the waterfall is one more development call by attachments.');
+        'Each level of the waterfall is one more development call by cofactors.');
     }
 
     /* --- nivel 2: los cuatro determinantes de orden 3 --- */
@@ -510,7 +510,7 @@
       b += S.txt(W / 2, yT + 26, 'determinant of order 4', { size: 16, weight: '700', fill: COL.gris });
     }
     return cierra(b, W, 'Waterfall of the determinant of order 4',
-      'Each level of the waterfall is one more development call by the attachments: ' +
+      'Each level of the waterfall is one more development call by the cofactors: ' +
       'order 4 becomes four determinants of order 3 and each of them is ' +
       'solve with Sarrus\'s rule.');
   }
@@ -521,7 +521,7 @@
 
     return S.shell(node, 'Order Determinant 4 step by step',
       'Sarrus\'s rule <b> only applies to order 3</b>. A determinant of order 4 is calculated ' +
-      'by the attachments of a line: it becomes <b>four determinants of ' +
+      'by the cofactors of a line: it becomes <b>four determinants of ' +
       'order 3</b>, and each of those is already solved by Sarrus. Write a matrix <b>of order 4</b> ' +
       'by rows: <code>2 1 3 1; 1 0 2 4; 3 2 1 0; 1 1 1 1</code> (or one row per line). Valen ' +
       'fractions: <code>1/2 3 0 1; 0 -2 1 1 1; 1 1 0; 2 0 1 1</code>. <b>Next step</b> ' +
@@ -618,7 +618,7 @@
 
         h += titulo('Level 2 · split it into four determinants of order 3');
         h += parrafo('The determinant is the sum of the products of the line elements ' +
-          'elected by his deputies: ' + K('|A| = \\sum a_{ij}\\cdot A_{ij}') + ', and each attachment ' +
+          'elected by his deputies: ' + K('|A| = \\sum a_{ij}\\cdot A_{ij}') + ', and each cofactor ' +
           'is ' + K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + 'with ' + K('\\alpha_{ij}') +
           ' a Determinant of <b>order 3</b>. Here is the recursion: order 4 rests on order 3.');
         h += caja('Proposed development', D.tex);
@@ -694,7 +694,7 @@
             plural(4 - nivel, 'vez', 'veces') + ' more, or <b>View All</b>.');
         } else {
           h += parrafo('<b>For the exam.</b> Development is written by the chosen line ' +
-            'indicating the sign of each attachment, each minor of order 3 is resolved by Sarrus and ' +
+            'indicating the sign of each cofactor, each minor of order 3 is resolved by Sarrus and ' +
             'sum. Before you start, see if it is appropriate <b>make Zeros</b>: with three zeros in one ' +
             'column, order 4 is reduced to a single determinant of order 3.');
         }
@@ -809,12 +809,12 @@
 
     var pie = 'The last level is of order 2: there the recursion stops because that ' +
       'it is determined by a₁₁·a₂₂ − a₁₂·a₂₁.';
-    return cierra(conect + b, W, 'Development recursion tree by attachments', pie);
+    return cierra(conect + b, W, 'Development recursion tree by cofactors', pie);
   }
 
   R.recursivo = function (node) {
     return S.shell(node, 'The Tree of Recursion',
-      'Developing by attachments is a method <b>recursive</b>: for a determinant of order ' +
+      'Developing by cofactors is a method <b>recursive</b>: for a determinant of order ' +
       K('n') + ' it has to calculate ' + K('n') + ' determinants of Order ' + K('n-1') + ', and each ' +
       'they are then split again, until order 2 is reached, which resolves head first. Choose the order ' +
       'with the slider (from 2 to 5) and see how many nodes appear in each level. There are none ' +
@@ -914,8 +914,8 @@
 
   var METODOS = [
     { clave: 'def', nombre: 'General definition', col: COL.rojo, f: costeDefinicion },
-    { clave: 'adj', nombre: 'Attachments without zeros', col: COL.naranja, f: costeAdjuntos },
-    { clave: 'cer', nombre: 'Attachments after making zeros', col: COL.verde, f: costeCeros }
+    { clave: 'adj', nombre: 'Cofactors without zeros', col: COL.naranja, f: costeAdjuntos },
+    { clave: 'cer', nombre: 'Cofactors after making zeros', col: COL.verde, f: costeCeros }
   ];
 
   function figCoste(desde, hasta, log) {
@@ -1005,7 +1005,7 @@
       'The three ways to calculate a determinant give <b>the same number</b>, but they don\'t cost it ' +
       'himself. Here are the multiplications needed with each method to ' + K('n') +
       ' from 2 to 6: the <b>general definition</b> (' + K('n!') + ' addendum ' + K('n') + ' factores), ' +
-      '<b> development by attachments</b> without any zeros and <b> development after making zeros</b>. ' +
+      '<b> development by cofactors</b> without any zeros and <b> development after making zeros</b>. ' +
       'No matrix needs to be written: choose the order rank and scale. If you want to see the ' +
       'cheap method in action, write your matrix in the zeroing applet, for example ' +
       '<code>2 1 3 1; 1 0 2 4; 3 2 1 0; 1 1 1 1</code>.',
@@ -1033,7 +1033,7 @@
         var h = parrafo('<b>The general definition</b> says that a determinant of order ' + K('n') +
           ' is the sum of ' + K('n!') + ' summing, and each summing is a product of ' + K('n') +
           ' elements: one from each row y one from each column. That\'s it ' + K('n!\\cdot(n-1)') +
-          ' multiplications. <b> Development by attachments</b> reuses accounts, but continues to ' +
+          ' multiplications. <b> Development by cofactors</b> reuses accounts, but continues to ' +
           'being recursive. And if before developing <b>make Zeros</b>, each order goes down ' +
           'with only one minor.');
 
@@ -1054,7 +1054,7 @@
         }
         h += titulo('Cost table');
         h += S.tabla(['Order n', 'Additions of the definition (n!)',
-          'Definition: Multiplications', 'Attachments without zeros', 'After making zeros',
+          'Definition: Multiplications', 'Cofactors without zeros', 'After making zeros',
           'How much it saves to make zeros'], filas);
 
         h += figCoste(desde, hasta, log);
@@ -1065,7 +1065,7 @@
         h += S.paso(1, 'With the <b>general Definition</b>, a determinant of order 6 are ' +
           K('6! = 720') + ' addition of 6 factors: ' + K(String(costeDefinicion(n6))) +
           ' multiplications and 719 additions. By hand it is unfeasible, and does not even fit on a leaf.');
-        h += S.paso(2, 'With <b>development by attachments without zeros</b> work goes down, but it continues ' +
+        h += S.paso(2, 'With <b>development by cofactors without zeros</b> work goes down, but it continues ' +
           'growing as the factorial: ' + K(String(costeAdjuntos(n6))) + ' multiplications in ' +
           'order 6, because each level of the tree multiplies the number of nodes.');
         h += S.paso(3, 'If before you know <b>make Zeros</b> in a column with ' + K('F_i \\to F_i + kF_j') +
@@ -1077,10 +1077,10 @@
           'is the queen operation of the method.', 'ap-paso-clave');
 
         h += S.kvs([
-          'range = <b>n - of ' + desde + ' to ' + hasta + '</b>',
+          'rank = <b>n - of ' + desde + ' to ' + hasta + '</b>',
           'escala = <b>' + (log ? 'logarithmic' : 'normal') + '</b>',
           'definition in n = ' + hasta + ': <b>' + costeDefinicion(hasta) + '</b>',
-          'attachments n = ' + hasta + ': <b>' + costeAdjuntos(hasta) + '</b>',
+          'cofactors n = ' + hasta + ': <b>' + costeAdjuntos(hasta) + '</b>',
           'make zeros in n = ' + hasta + ': <b>' + costeCeros(hasta) + '</b>'
         ]);
         h += aviso('With the reading of the graph: in <b> logarithmic scale</b> each strip is worth ' +
@@ -1201,7 +1201,7 @@
       'The key property is this: <b>' + K('F_i \\to F_i + kF_j') + ' does not change the value of ' +
       'determinant</b>. One is chosen <b>pivot</b> (better if it\'s worth it ' + K('1') + ' or ' + K('-1') +
       '), zeros are made in the rest of your column and it develops by that column: there remains a ' +
-      '<b>single Adding</b> and the order goes down by one. Write an matrix of order 3, 4 or 5 by rows: ' +
+      '<b>single Adding</b> and the order goes down by one. Write a matrix of order 3, 4 or 5 by rows: ' +
       '<code>2 1 3 1; 1 0 2 4; 3 2 1 0; 1 1 1 1</code> (or one row per line). Worth decimals with ' +
       '(<code>0.5</code>) and fractions (<code>1/2</code>). With <b>Next step</b> you advance one ' +
       'to one and with <b>Resolve Whole</b> you see it finished.',
@@ -1372,7 +1372,7 @@
               K(FT(res.restante)) + ': ' + K(FT(res.factor) + '\\cdot' +
               S.parNegTex(FT(res.restante)) + ' = ' + FT(res.total)) + '.');
           }
-          h += bien('The same number that is developed by attachments "a lo bruto", but with ' +
+          h += bien('The same number that is developed by cofactors "a lo bruto", but with ' +
             'far fewer accounts: there have only been <b>' +
             res.pasos.filter(function (p) { return p.tipo === 'ceros'; }).length +
             '</b> operations of making zeros.');
@@ -1393,7 +1393,7 @@
         h += parrafo('<b>How it is written on an exam.</b> The determinant is copied, each is indicated ' +
           'operation on top of arrow with notation ' + K('F_2 \\to F_2 - 3F_1') + ' (indexes ' +
           'from 1), the resulting matrix is written and, when the pivot column has only one ' +
-          'element, is developed by it and the sign of the attachment is justified with ' + K('(-1)^{i+j}') + '.');
+          'element, is developed by it and the sign of the cofactor is justified with ' + K('(-1)^{i+j}') + '.');
         return h;
       }, EJEMPLO));
   };
@@ -1488,7 +1488,7 @@
   R.pivote = function (node) {
     return S.shell(node, 'Choose the pivot',
       'The method of making zeros works with <b>any</b> pivot other than 0, but the work ' +
-      'it changes a lot depending on which one you choose. Write an matrix of order 3, 4 or 5 by rows: ' +
+      'it changes a lot depending on which one you choose. Write a matrix of order 3, 4 or 5 by rows: ' +
       '<code>2 1 3 1; 1 0 2 4; 3 2 1 0; 1 1 1 1</code> (or one row per line), say in what <b>row</b> ' +
       'and in what <b>column</b> you want the pivot (numbered from 1) and compare your choice with the ' +
       'recomendada. Valen fracciones: <code>1/2 3 0; 2 1 1; 0 1 2</code>.',
@@ -1853,7 +1853,7 @@
       safe(function (v) {
         var A = leeCuadrada(v.A, 'the Matrix', 5);
         if (A.f < 2) {
-          throw Error('Write an matrix of order 2, 3, 4, or 5. With a single number there are no rows ' +
+          throw Error('Write a matrix of order 2, 3, 4, or 5. With a single number there are no rows ' +
             'to transform. Try 2 1 3; 1 0 2; 3 2 1.');
         }
         var n = A.f;
@@ -1876,7 +1876,7 @@
         if (ultimo && !ultimo.ok) lista.push(ultimo.error);
         if (descartados > 0) {
           lista.push('I have discarded ' + descartados + ' movement(s) of the history because ' +
-            'named rows that do not exist in an matrix of ' + n + '. Press Restart Yes ' +
+            'named rows that do not exist in a matrix of ' + n + '. Press Restart Yes ' +
             'you want to start clean.');
         }
         h += avisos(lista);

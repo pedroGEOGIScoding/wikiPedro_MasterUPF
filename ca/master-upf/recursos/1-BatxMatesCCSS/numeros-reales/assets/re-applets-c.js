@@ -160,7 +160,7 @@
           ['$a^{0} = 1$', '$\\sqrt[n]{a^{0}} = 1$', '$' + a + '^{0} = 1$']
         ], {thPrimera:false});
 
-        h += '<div class="mx-info">Condició d\'existència: si l\'índex $n$ és <b>parell</b>, el radiant ha de ser més gran o igual que zero; si és <b>impar</b>, val qualsevol nombre real. ' +
+        h += '<div class="mx-info">Condició d\'existència: si l\'índex $n$ és <b>parell</b>, el radiant ha de ser més gran o igual que zero; si és <b>senar</b>, val qualsevol nombre real. ' +
           'Aquí l\'índex és $' + n + '$ (' + (n % 2 === 0 ? 'par' : 'senar') + ') i radicant $' + a + '^{' + m + '}$ és ' +
           ((a < 0 && m % 2 !== 0) ? 'negatiu' : 'positiu') + '.</div>';
         return h;
@@ -677,7 +677,7 @@
           ['neperiana ($e$)', K(kf(Math.log(x), 6)), K(kf(Math.log(a), 6)), K(kf(Math.log(x) / Math.log(a), 6))],
           ['la que has triat (' + nc(c, 4) + ')', K(kf(lcx, 6)), K(kf(lca, 6)), K(kf(lcx / lca, 6))]
         ], {thPrimera:true});
-        h += '<div class="mx-info">Dóna igual la base intermèdia que triïs: el quocient sempre surt el mateix. Aquesta és la gràcia de la fórmula. ' +
+        h += '<div class="mx-info">Tant és la base intermèdia que triïs: el quocient sempre surt el mateix. Aquesta és la gràcia de la fórmula. ' +
           'Comprovació amb l\'exponencial: $' + kf(a) + '^{' + kf(res, 6) + '} = ' + kf(Math.pow(a, res), 6) + '$.</div>';
         return h;
       });
@@ -736,7 +736,7 @@
             { f: function () { return C; }, col: COL.rojo, dash: '8 6', label: 'y = ' + kf(C), lx: 90, ly: 130 }
           ],
           puntos: [{ x: x0, y: C, tex: 'x = ' + kf(x0, 4), col: COL.verde }],
-          cap: 'Resol l\'equació exponencial és cercar l\'abscisa del punt en el qual la corba assoleix l\'altura $C$. La corba és creixent si la base és major que 1 i decreixent si està entre 0 i 1, així que la solució és única.'
+          cap: 'Resol l\'equació exponencial és cercar l\'abscissa del punt en el qual la corba assoleix l\'altura $C$. La corba és creixent si la base és major que 1 i decreixent si està entre 0 i 1, així que la solució és única.'
         });
 
         h += '<div class="mx-info"><b>Aplicació.</b> Amb $A$ igual al capital inicial, $b = 1+r$ i $C$ el muntant, el mateix compte respon a ' +

@@ -26,10 +26,10 @@ In the previous section you learned to detect if a row in one matrix provides ne
 
 That number doesn't depend on how you look at the matrix. It is his property, as objective as its dimension or determinant. It is called **rank**, and it is probably the most profitable concept of the whole block of algebra: with it it is decided whether a matrix has inverse, how many solutions a system of linear equations has, and whether a set of data contains repeated information.
 
-Everything that follows in the course  the inverse matrix, the matrix equations, the Rouche-Frobenius theorem, the discussion of systems with parameters  is based on knowing how to calculate ranges with ease.
+Everything that follows in the course  the inverse matrix, the matrix equations, the Rouche-Frobenius theorem, the discussion of systems with parameters  is based on knowing how to calculate ranks with ease.
 
 ::: {.callout-tip}
-## What is a range outside of the exam?
+## What is a rank outside of the exam?
 
 Imagine a company that records seven monthly indicators of its activity in a table. If you calculate the rank of that matrix $4$, it means that only four of the seven indicators provide information of their own: the other three can be reconstructed from them and their measurement is wasted effort. This reasoning is exactly what is used in statistics and economics to reduce the number of variables in a model.
 
@@ -51,13 +51,13 @@ Before calculating anything, it is convenient to fix the extreme cases, which se
 ::: {.callout-note}
 ## Immediate cases
 
-- **Null matrix.**$\operatorname{rg}(A) = 0$ if and only if $A$ is the null matrix. No row provides information because they are all zeros, and this is the **single** a situation in which the range is zero. If in an exercise you get rank $0$ and the matrix has some non-zero element, there is an error.
+- **Null matrix.**$\operatorname{rg}(A) = 0$ if and only if $A$ is the null matrix. No row provides information because they are all zeros, and this is the **single** a situation in which the rank is zero. If in an exercise you get rank $0$ and the matrix has some non-zero element, there is an error.
 - **Identity matrix.** $\operatorname{rg}(I_n) = n$. Each row has a $1$ in a position where all others have zeroes, so none can be obtained by combining the others: the $n$ rows are independent.
 - **Step matrix.** The rank is the number of rows **not null**, by the reasoning of the previous section. This is the case that we will be interested in provoking through transformations.
 - **Any non-zero matrix.**$\operatorname{rg}(A)\ge 1$, since a row with some non-zero element is, by itself, linearly independent.
 :::
 
-### Resolved Example 1: Ranges that are read directly
+### Resolved Example 1: Ranks that are read directly
 
 $$
 A = \begin{pmatrix} 1 & 1 & 1 \\ 2 & 2 & 2 \\ 3 & 3 & 3 \end{pmatrix},
@@ -73,30 +73,30 @@ $$
 
 **$\operatorname{rg}(B) = 2$.** Here it is more comfortable to look at the columns: $C_2 = 2C_1$, then $C_2$ it is dependent. There are $C_1$ and $C_3$, which are not proportional, so there are two independent columns. By rows you get to the same thing: $F_3 = 2F_2 - F_1$.
 
-**$\operatorname{rg}(C) = 2$.** It is staggered and has two non-zero rows.
+**$\operatorname{rg}(C) = 2$.** It is in echelon form and has two non-zero rows.
 
-**$\operatorname{rg}(D) = 3$.** It is staggered, no row is null y no element of the diagonal is null. Note that the result **does not depend on the value of $a$**, nor on irrational numbers appearing: the only thing that counts is the structure of zeros.
+**$\operatorname{rg}(D) = 3$.** It is in echelon form, no row is null y no element of the diagonal is null. Note that the result **does not depend on the value of $a$**, nor on irrational numbers appearing: the only thing that counts is the structure of zeros.
 
 ## The fundamental dimension
 
 ::: {.callout-important}
 ## Why $0 \le \operatorname{rg}(A) \le \min(m,n)$
 
-If $A$ has dimension $m\times n$, its range cannot pass from the smaller of the two numbers:
+If $A$ has dimension $m\times n$, its rank cannot pass from the smaller of the two numbers:
 
 $$
 0 \le \operatorname{rg}(A) \le \min\{m, n\}
 $$
 
-**Justification.** By definition, the range is both the number of independent rows and the number of independent columns. Since there are only $m$ rows, there can be no more than $m$ independent; and since there are only $n$ columns, there can be no more than $n$. The range has to meet both conditions simultaneously, so it is less than or equal to the minimum.
+**Justification.** By definition, the rank is both the number of independent rows and the number of independent columns. Since there are only $m$ rows, there can be no more than $m$ independent; and since there are only $n$ columns, there can be no more than $n$. The rank has to meet both conditions simultaneously, so it is less than or equal to the minimum.
 
-**An example that makes it obvious.** Let be an matrix of $4$ rows and $3$ columns. It has at most $3$ independent columns, then its range is at most $3$. And therefore **it cannot have four independent rows**, although at first glance neither seems a combination of the others: some dependence will necessarily exist, although it is necessary to look for it with coefficients.
+**An example that makes it obvious.** Let be a matrix of $4$ rows and $3$ columns. It has at most $3$ independent columns, then its rank is at most $3$. And therefore **it cannot have four independent rows**, although at first glance neither seems a combination of the others: some dependence will necessarily exist, although it is necessary to look for it with coefficients.
 
-Remember the last exercise in the previous section: two independent rows of length $2$ already generate all the rows of two elements, so an matrix with $2$ columns never has a rank greater than $2$, no matter how many rows are added to it.
+Remember the last exercise in the previous section: two independent rows of length $2$ already generate all the rows of two elements, so a matrix with $2$ columns never has a rank greater than $2$, no matter how many rows are added to it.
 :::
 
 ::: {.callout-note}
-## Range by rows matches range by columns
+## Rank by rows matches rank by columns
 
 This is a profound and not obvious result: in any matrix, the maximum number of independent rows is **exactly equal** to the maximum number of independent columns. The complete demonstration is done in later courses, but the consequence is immediate and very useful:
 
@@ -106,10 +106,10 @@ $$
 
 because transpose swaps the paper of rows and columns and the resulting number is the same.
 
-**How to take advantage.** If an matrix has **more rows than columns**, calculating the rowwise rank forces it to handle many relationships. It is more comfortable to transpose y work with the transpose, which has fewer rows. The rank obtained is the same and the work is much lower.
+**How to take advantage.** If a matrix has **more rows than columns**, calculating the rowwise rank forces it to handle many relationships. It is more comfortable to transpose y work with the transpose, which has fewer rows. The rank obtained is the same and the work is much lower.
 :::
 
-### Applet · Rank of an matrix {.unnumbered}
+### Applet · Rank of a matrix {.unnumbered}
 
 Edit the elements of the matrix and see how the applet marks the rows that provide new information and those that can be deduced from previous ones; check in each case that the rank that appears never exceeds the minimum between the number of rows and the number of columns.
 
@@ -124,7 +124,7 @@ $$
 A = \begin{pmatrix} 1 & 4 & 6 & 2 \\ 3 & 2 & 5 & 1 \\ 4 & 6 & 1 & 0 \end{pmatrix}
 $$
 
-**Pre-order.** The matrix is $3\times 4$, then $\operatorname{rg}(A)\le \min\{3,4\} = 3$. The range can only be $0$, $1$, $2$ or $3$; and as there are non-zero elements, at least $1$.
+**Pre-order.** The matrix is $3\times 4$, then $\operatorname{rg}(A)\le \min\{3,4\} = 3$. The rank can only be $0$, $1$, $2$ or $3$; and as there are non-zero elements, at least $1$.
 
 **Discard low values.** There are no proportional rows: for example, $F_2$ is not a multiple of $F_1$ because $3/1 = 3$ but $2/4 = 0{,}5$. Then $F_1$ and $F_2$ they are independent and $\operatorname{rg}(A)\ge 2$.
 
@@ -182,7 +182,7 @@ $$
 ::: {.callout-warning}
 ## Calculation strategy before the Gaussian method
 
-As long as you do not have the staggering, this work order solves most of the exercises:
+As long as you do not have the row reduction, this work order solves most of the exercises:
 
 1. **Write the dimension** $\operatorname{rg}(A)\le\min(m,n)$. Limit the possibilities and show that you have understood the definition.
 2. **Remove obviously dependent rows or columns**: null, repeated, proportional.
@@ -191,14 +191,14 @@ As long as you do not have the staggering, this work order solves most of the ex
 5. **Contrast with the dimension**: if you get a rank greater than $\min(m,n)$, there is a sure error.
 :::
 
-## Which operations do not change the range
+## Which operations do not change the rank
 
-Calculating ranges by investigating dependencies one by one is slow. The alternative is to **modify the matrix** until its rank is read at a glance, using operations that ensure that the rank does not change. These operations are called **elementary transformations**, and are the basis of the method that is developed in the next section.
+Calculating ranks by investigating dependencies one by one is slow. The alternative is to **modify the matrix** until its rank is read at a glance, using operations that ensure that the rank does not change. These operations are called **elementary transformations**, and are the basis of the method that is developed in the next section.
 
 ::: {.callout-note}
 ## Definition: elementary transformations
 
-The following operations **do not alter the rank** of an matrix:
+The following operations **do not alter the rank** of a matrix:
 
 **T1. Exchange two rows.** $F_i \leftrightarrow F_j$.
 
@@ -206,15 +206,15 @@ The following operations **do not alter the rank** of an matrix:
 
 **T3. Add to one row a multiple of another.**$F_i \to aF_i + bF_j$ with $a\neq 0$, being $i \neq j$.
 
-As the row rank coincides with the column rank, all three transformations are equal by substituting "row" for "column". In addition, **to calculate a range if they can be mixed** row and column transformations in the same process. This is an important difference from solving systems of equations, where only row operations are allowed because the columns represent unknowns.
+As the row rank coincides with the column rank, all three transformations are equal by substituting "row" for "column". In addition, **to calculate a rank if they can be mixed** row and column transformations in the same process. This is an important difference from solving systems of equations, where only row operations are allowed because the columns represent unknowns.
 :::
 
 ::: {.callout-important}
-## Why the Range is Preserved
+## Why the Rank is Preserved
 
 The three transformations respect rank because they **neither create nor destroy information**: the new and old matrix can be obtained from each other.
 
-**T1, swap rows.** The range is the maximum number of independent rows, and that number does not depend on the order in which they are written. Reordering a list does not change how many different items it contains.
+**T1, swap rows.** The rank is the maximum number of independent rows, and that number does not depend on the order in which they are written. Reordering a list does not change how many different items it contains.
 
 **T2, multiply by $a\neq 0$.** If $F_i$ was independent of the others, $aF_i$ so is: any dependency relationship for $aF_i$ becomes one for $F_i$ by dividing by $a$. And the operation is reversible, because it is enough to multiply by $1/a$ to go back. **The requirement $a\neq 0$ is essential**: multiply by zero destroys the row.
 
@@ -224,12 +224,12 @@ The three transformations respect rank because they **neither create nor destroy
 ::: {.callout-caution}
 ## Two prohibited operations
 
-**Multiply a row by zero.** The transformation $F_2 \to 0\cdot F_2$ turns the row into a row of zeros: the information disappears and the range drops. It is the exact reason for the condition $a\neq 0$ in T2.
+**Multiply a row by zero.** The transformation $F_2 \to 0\cdot F_2$ turns the row into a row of zeros: the information disappears and the rank drops. It is the exact reason for the condition $a\neq 0$ in T2.
 
 $$
-\begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix} \;\text{it has range } 2,
+\begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix} \;\text{it has rank } 2,
 \qquad
-\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix} \;\text{it has range } 1
+\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix} \;\text{it has rank } 1
 $$
 
 **Substitute one row with a combination of two others, without her intervening.** Operation $F_2 \to F_1 + F_3$ is illegal: it completely destroys $F_2$ information and replaces it with something that was already in the matrix. For example,
@@ -240,12 +240,12 @@ A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
 \begin{pmatrix} 1 & 0 & 0 \\ 1 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix}
 $$
 
-The first has rank $3$; the second, rank $2$, because its second row is the sum of the other two. The range has changed.
+The first has rank $3$; the second, rank $2$, because its second row is the sum of the other two. The rank has changed.
 
 **Rule that avoids the two errors:** in every transformation, **the row that is modified must continue to appear in operation** with a non-zero coefficient. That is, $F_2 \to 3F_2 - 5F_1$ is correct; $F_2 \to -5F_1$ it is not.
 :::
 
-### Applet · Range does not change with elementary operations {.unnumbered}
+### Applet · Rank does not change with elementary operations {.unnumbered}
 
 Apply the three allowed transformations to the matrix   swap two rows, multiply a row by a non-zero number, and add a multiple of another to one row   and check that the rank remains unchanged in all steps; then try the forbidden operation of multiplying one row by zero and see how the rank does decrease.
 
@@ -280,7 +280,7 @@ $$
 \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}
 $$
 
-**Reading the result.** The final matrix is staggered and has two non-zero rows, then its rank is $2$. As none of the transformations alter the range,
+**Reading the result.** The final matrix is in echelon form and has two non-zero rows, then its rank is $2$. As none of the transformations alter the rank,
 
 $$
 \operatorname{rg}(A) = 2
@@ -305,52 +305,52 @@ The two rows are dependent exactly when they are proportional, i.e. when it exis
 
 This type of discussion, in which the rank changes for certain parameter values, is at the heart of equation systems exercises. Here only the simplest case has been seen; with Gauss's method in the following section, larger cases will be solved systematically.
 
-## What the range will be used for
+## What the rank will be used for
 
 ::: {.callout-tip}
 ## Two immediate destinations
 
 **The inverse matrix.** A square matrix $A$ of order $n$ has inverse if and only if $\operatorname{rg}(A) = n$, i.e. if it has maximum rank. When one row depends on the others, the matrix “loses information” when multiplying and its action cannot be undone: there is no inverse. The maximum rank matrices are called **regular** or **inversible**; the others, **singles**. Remember the geometric reading of the product section: a singular matrix crushes the plane on a straight line, and that crushing has no reverse.
 
-**Discussion of systems.** Every system of linear equations is written as $A\cdot X = B$, where $A$ is the coefficient matrix. The **rouche - Frobenius theorem** the number of solutions is determined by two ranges: $A$ and the extended matrix with the column of independent terms. Comparing those two numbers with the number of unknowns decides whether the system has no solution, has only one or has infinite. Without knowing how to calculate ranges, such a discussion is impossible; with the range, it becomes a mechanical procedure.
+**Discussion of systems.** Every system of linear equations is written as $A\cdot X = B$, where $A$ is the coefficient matrix. The **rouche - Frobenius theorem** the number of solutions is determined by two ranks: $A$ and the extended matrix with the column of independent terms. Comparing those two numbers with the number of unknowns decides whether the system has no solution, has only one or has infinite. Without knowing how to calculate ranks, such a discussion is impossible; with the rank, it becomes a mechanical procedure.
 :::
 
 ::: {.callout-caution}
 ## Typical errors in this section
 
 - **Give a rank greater than $\min(m,n)$.** It's impossible. In a matrix $2\times 5$ the rank never exceeds $2$.
-- **To say that the range is $0$ because "almost everything is zeros".** The rank is valid $0$ **only** for the null matrix.
+- **To say that the rank is $0$ because "almost everything is zeros".** The rank is valid $0$ **only** for the null matrix.
 - **Count rows instead of independent rows.** The rank is not the number of rows in the matrix, but the ones that provide new information.
-- **Multiply a row by zero when simplifying.** Reduce the range and falsify the result.
+- **Multiply a row by zero when simplifying.** Reduce the rank and falsify the result.
 - **Doing $F_2 \to F_1 + F_3$** The row that is modified has to intervene in the operation with non-zero coefficient.
-- **Assume that the rank of an matrix with parameters is always the same.** It almost never is: we must discuss the values that override dependencies.
-- **Confusing range and dimension.** A matrix $3\times 3$ may have rank $3$, $2$, $1$ or $0$; the dimension does not decide rank.
+- **Assume that the rank of a matrix with parameters is always the same.** It almost never is: we must discuss the values that override dependencies.
+- **Confusing rank and dimension.** A matrix $3\times 3$ may have rank $3$, $2$, $1$ or $0$; the dimension does not decide rank.
 :::
 
 ::: {.callout-warning}
 ## What to justify in the evidence
 
-In an exam, it is not enough to write the number. A well-presented range calculation includes:
+In an exam, it is not enough to write the number. A well-presented rank calculation includes:
 
 1. The **level** $\operatorname{rg}(A)\le\min(m,n)$, indicated at the beginning.
 2. The **lower bound justification**: which specific rows are independent and why.
 3. The **justification of the upper bound**: which rows depend on the previous ones and with what combination, explicitly written, or the verification that none depends.
 4. The **conclusion** in the form $\operatorname{rg}(A) = 2$.
 
-If you use elementary transformations, each step must go **annotated** ($F_2 \to F_2 - 3F_1$) so that it can be seen that the operation is of the allowed ones. A stagger without annotations reads like a series of numbers appearing out of nowhere.
+If you use elementary transformations, each step must go **annotated** ($F_2 \to F_2 - 3F_1$) so that it can be seen that the operation is of the allowed ones. A row-reduce without annotations reads like a series of numbers appearing out of nowhere.
 :::
 
 ## Summary of paragraph
 
 - The **rank** of a matrix, $\operatorname{rg}(A)$, is the maximum number of linearly independent rows, or equivalently columns.
-- **The row range coincides with the column range**, and therefore $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$.
+- **The row rank coincides with the column rank**, and therefore $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$.
 - **Fundamental point**: $0 \le \operatorname{rg}(A) \le \min\{m,n\}$. A higher rank is impossible and gives away an error.
-- $\operatorname{rg}(A) = 0$ **only** if $A$ is the null matrix; $\operatorname{rg}(I_n) = n$; the rank of a staggered matrix is its number of non-null rows.
+- $\operatorname{rg}(A) = 0$ **only** if $A$ is the null matrix; $\operatorname{rg}(I_n) = n$; the rank of an echelon matrix is its number of non-null rows.
 - If the matrix has more rows than columns, it is convenient to calculate the rank **by columns** or work with the transpose.
-- **Elemental transformations that retain rank**: swap two rows; multiply a row by $a\neq 0$; substitute $F_i$ by $aF_i + bF_j$ with $a\neq 0$. They are worth the same for columns, and to calculate ranges you can **mix** rows and columns.
+- **Elemental transformations that retain rank**: swap two rows; multiply a row by $a\neq 0$; substitute $F_i$ by $aF_i + bF_j$ with $a\neq 0$. They are worth the same for columns, and to calculate ranks you can **mix** rows and columns.
 - **Forbidden** to multiply a row by zero and forbidden to substitute a row with a combination in which it does not appear.
 - A square matrix of order $n$ has **inverse**if and only if its rank is $n$.
-- The range is the tool with which **discuss the number of solutions** a system of linear equations.
+- The rank is the tool with which **discuss the number of solutions** a system of linear equations.
 
 ## Proposed exercises
 
@@ -384,16 +384,16 @@ indicating the dependency relationship if it exists.
 
 **7.** A matrix $A$ is known to be of dimension $5\times 3$ and that $\operatorname{rg}(A) = 3$. How many of its rows are necessarily linear combinations of the others?
 
-**8.** Apply to $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ the operation $F_2 \to 2F_2 - 6F_1$ and check that the range does not change. Apply it later $F_2 \to 0\cdot F_2$ and check that it does change. Explain the difference.
+**8.** Apply to $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ the operation $F_2 \to 2F_2 - 6F_1$ and check that the rank does not change. Apply it later $F_2 \to 0\cdot F_2$ and check that it does change. Explain the difference.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
 **1.** $\operatorname{rg}(A) = 0$, because it is the null matrix (only possible case of zero rank). $\operatorname{rg}(B) = 3$, because it is the identity of order $3$. $\operatorname{rg}(C) = 1$: it has a single row y is not null $\operatorname{rg}(D) = 1$, because $C_2 = 2C_1$ and only one independent column remains; equivalently, $F_2 = \tfrac12 F_1$ and $F_3 = -\tfrac32 F_1$.
 
-**2.** For a matrix $2\times 7$: $\min\{2,7\} = 2$, then the maximum rank is $2$. For one $6\times 3$: $\min\{6,3\} = 3$, then the maximum range is $3$. In both cases the smaller number of columns or rows limits how many independent lines there can be.
+**2.** For a matrix $2\times 7$: $\min\{2,7\} = 2$, then the maximum rank is $2$. For one $6\times 3$: $\min\{6,3\} = 3$, then the maximum rank is $3$. In both cases the smaller number of columns or rows limits how many independent lines there can be.
 
-**3.** Quota: $\operatorname{rg}(A)\le 3$. $F_1$ and $F_2$ are not proportional, so the range is at least $2$. We propose $F_3 = k_1F_1 + k_2F_2$:
+**3.** Quota: $\operatorname{rg}(A)\le 3$. $F_1$ and $F_2$ are not proportional, so the rank is at least $2$. We propose $F_3 = k_1F_1 + k_2F_2$:
 
 - column 1: $4 = k_1 + 2k_2$
 - column 2: $7 = 3k_1 + k_2$
@@ -430,7 +430,7 @@ Stepped matrix with two non-zero rows, then $\operatorname{rg}(A) = 2$. In the o
 
 **8.** The starting matrix has rank $2$: its rows are not proportional, because $3/1 = 3$ but $4/2 = 2$.
 
-With $F_2 \to 2F_2 - 6F_1$ is obtained $\begin{pmatrix} 1 & 2 \\ 0 & -4 \end{pmatrix}$, which is staggered with two non-null rows: range $2$, without change. The operation is legitimate because $F_2$ it intervenes with coefficient $2\neq 0$, so that the original row can be recovered by clearing.
+With $F_2 \to 2F_2 - 6F_1$ is obtained $\begin{pmatrix} 1 & 2 \\ 0 & -4 \end{pmatrix}$, which is in echelon form with two non-null rows: rank $2$, without change. The operation is legitimate because $F_2$ it intervenes with coefficient $2\neq 0$, so that the original row can be recovered by clearing.
 
-With $F_2 \to 0\cdot F_2$ is obtained $\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$, range $1$. Here the information in the second row has been destroyed and there is no way to recover it: the operation is not reversible and therefore not allowed.
+With $F_2 \to 0\cdot F_2$ is obtained $\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$, rank $1$. Here the information in the second row has been destroyed and there is no way to recover it: the operation is not reversible and therefore not allowed.
 :::

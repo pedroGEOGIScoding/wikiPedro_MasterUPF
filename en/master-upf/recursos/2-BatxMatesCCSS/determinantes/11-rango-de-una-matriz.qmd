@@ -22,9 +22,9 @@ format:
 
 ## What is this paragraph about?
 
-The rank of a matrix you already know. We defined it as the maximum number of linearly independent rows and you calculated it by staggering the matrix by Gauss: you transformed until the zero structure allowed you to read directly how many rows provided new information.
+The rank of a matrix you already know. We defined it as the maximum number of linearly independent rows and you calculated it by row-reducing the matrix by Gauss: you transformed until the zero structure allowed you to read directly how many rows provided new information.
 
-Here we are going to give one **second definition** of the same number, this time with determinants: the rank is the order of the greatest non-zero minor that can be extracted from the matrix. And it is not a whim, nor an alternative definition that competes with the previous one: it is **exactly the same number**, obtained by another way. A good part of this section is to understand why the two ways of looking at the range coincide, because that understanding is what then allows us to choose with criteria which method to use in each problem.
+Here we are going to give one **second definition** of the same number, this time with determinants: the rank is the order of the greatest non-zero minor that can be extracted from the matrix. And it is not a whim, nor an alternative definition that competes with the previous one: it is **exactly the same number**, obtained by another way. A good part of this section is to understand why the two ways of looking at the rank coincide, because that understanding is what then allows us to choose with criteria which method to use in each problem.
 
 ::: {.callout-tip}
 ## The same number, three readings
@@ -53,13 +53,13 @@ That is, $\operatorname{rg}(A) = h$ if both of the following conditions are met:
 By convention, the rank of the null matrix is $0$, because in it there is no non-zero minor of any order: even its minor of order $1$, which are its elements, are all zero.
 :::
 
-The definition has a two-half structure that should be learned by heart, because it is the one that must be reproduced in any reasoning about ranges:
+The definition has a two-half structure that should be learned by heart, because it is the one that must be reproduced in any reasoning about ranks:
 
 - In order to secure $\operatorname{rg}(A) \ge h$ it is sufficient **to exhibit a** minor of the order $h$ non-zero. It is an affirmation of existence and is demonstrated by showing an example.
 - To insure $\operatorname{rg}(A) < h+1$ we have to check that **all** minors of order $h+1$ they are null. It is a universal affirmation and a case is not enough.
 
 ::: {.callout-caution}
-## The classic mistake: closing the range with a single minor null
+## The classic mistake: closing the rank with a single minor null
 
 Suppose that in a matrix $3\times 4$ you have found a minor of order $2$ not null, calculate a minor of order $3$, exit zero and conclude that the rank is $2$. **It is a mistake of reasoning.** That a minor of order $3$ is annulled does not prevent another from doing so, and a matrix $3\times 4$ has four minor of order $3$.
 
@@ -79,7 +79,7 @@ $$
 Here again zero comes out, and with the columns $2$, $3$, $4$ the same thing happens. Only after exhausting them **four** it can be said that $\operatorname{rg}(A) = 2$. The conclusion was correct, but the reasoning with a single minor was not, and in an examination it is penalized.
 :::
 
-### Resolved Example 1: Rank of an matrix $2\times 3$
+### Resolved Example 1: Rank of a matrix $2\times 3$
 
 Calculate the rank of
 
@@ -101,9 +101,9 @@ $$
 \operatorname{rg}(A) = 2
 $$
 
-Notice the detail: the first minor that occurs to almost everyone, that of the columns $1$ and $2$, is worth $\begin{vmatrix} 1 & -2 \\ 0 & 0 \end{vmatrix} = 0$. If we had stopped there, we would have erroneously concluded that the range is $1$. **A minor null does not close anything.**
+Notice the detail: the first minor that occurs to almost everyone, that of the columns $1$ and $2$, is worth $\begin{vmatrix} 1 & -2 \\ 0 & 0 \end{vmatrix} = 0$. If we had stopped there, we would have erroneously concluded that the rank is $1$. **A minor null does not close anything.**
 
-### Resolved Example 2: Range $1$
+### Resolved Example 2: Rank $1$
 
 Calculate the rank of
 
@@ -128,7 +128,7 @@ $$
 ## Why does this definition match the previous one?
 
 ::: {.callout-important}
-## Equivalence between range for minor and range for linear independence
+## Equivalence between rank for minor and rank for linear independence
 
 Let $r$ be the maximum number of linearly independent rows of $A$ and let $s$ be the non-zero smallest major order of $A$. Let's see that $r = s$ by testing the two inequalities.
 
@@ -148,7 +148,7 @@ $$
 0 \le \operatorname{rg}(A) \le \min\{m,\, n\}
 $$
 
-A range greater than that minimum is impossible and gives away a calculation error.
+A rank greater than that minimum is impossible and gives away a calculation error.
 
 **Rank of transpose.** Minors of $A^{t}$ are exactly the transposes of minors of $A$   swapping rows for columns when choosing is the same as transposing   and transposing does not change the value of a determinant. Therefore $A$ and $A^{t}$ have the same non-zero minors and
 
@@ -160,7 +160,7 @@ $$
 
 **Identity rank.**$\operatorname{rg}(I_n) = n$, because $|I_n| = 1 \neq 0$ is a minor of order $n$ not null.
 
-**Step matrix.** If $A$ is staggered with $k$ non-zero rows, taking the $k$ non-zero rows and the $k$ columns of the pivots, a triangular submatrix is obtained with all elements of the diagonal other than zero; its determinant is the product of that diagonal and is not nullified. Then $\operatorname{rg}(A) = k$.
+**Step matrix.** If $A$ is in echelon form with $k$ non-zero rows, taking the $k$ non-zero rows and the $k$ columns of the pivots, a triangular submatrix is obtained with all elements of the diagonal other than zero; its determinant is the product of that diagonal and is not nullified. Then $\operatorname{rg}(A) = k$.
 :::
 
 ### Applet · Non-zero minor major order rank {.unnumbered}
@@ -183,12 +183,12 @@ $$
 |A| \neq 0 \;\Longleftrightarrow\; \operatorname{rg}(A) = n
 $$
 
-In that case it is said that $A$ has **maximum range**, which is **regular** or **inversible**, and that its $n$ rows are linearly independent.
+In that case it is said that $A$ has **maximum rank**, which is **regular** or **inversible**, and that its $n$ rows are linearly independent.
 
 If $|A| = 0$, the matrix is called **singular**, its rank is strictly less than $n$ and one of its rows is a linear combination of the others.
 :::
 
-The reason is that a square matrix of order $n$ has **a single** minor of order $n$: its own determinant. If it is not annulled, the range is $n$ without further checking; if it is annulled, the range is lowered and you have to keep looking at the lower order $n-1$.
+The reason is that a square matrix of order $n$ has **a single** minor of order $n$: its own determinant. If it is not annulled, the rank is $n$ without further checking; if it is annulled, the rank is lowered and you have to keep looking at the lower order $n-1$.
 
 ### Solved Example 3: Rank of an Order Square Matrix $3$
 
@@ -210,7 +210,7 @@ $$
 3\cdot 4\cdot 3 + 2\cdot(-2)\cdot 3 + (-1)\cdot 1\cdot 1 = 36 - 12 - 1 = 23
 $$
 
-Then $|C| = 23 - 23 = 0$ and the range is less than $3$.
+Then $|C| = 23 - 23 = 0$ and the rank is less than $3$.
 
 **Step 2: A minor of order $2$.** With rows $1$ and $2$ and columns $1$ and $2$:
 
@@ -281,7 +281,7 @@ Two non-zero rows, then $\operatorname{rg}(D) = 2$. **The same result.**
 
 ### Applet · Rank for Minors vs. Rank by Gauss {.unnumbered}
 
-Write a matrix and compare in parallel the two ways: on the left step-by-step staggering and on the right the search for non-zero minors by descending orders; check that the final number is always the same and see in which type of matrices each method needs fewer operations.
+Write a matrix and compare in parallel the two ways: on the left step-by-step row reduction and on the right the search for non-zero minors by descending orders; check that the final number is always the same and see in which type of matrices each method needs fewer operations.
 
 ::: {#panel-rangoVsGauss .applet-panel data-applet-det="rangoVsGauss"}
 :::
@@ -297,12 +297,12 @@ Write a matrix and compare in parallel the two ways: on the left step-by-step st
 
 **Use minors when:**
 
-- the matrix **contains parameters**. It is the decisive case: staggering with parameters forces you to divide between expressions that can be annulled and the discussion gets out of control, while a minor with parameter is a polynomial that equals zero and resolves. This is the content of section 2.13.
+- the matrix **contains parameters**. It is the decisive case: row reduction with parameters forces you to divide between expressions that can be annulled and the discussion gets out of control, while a minor with parameter is a polynomial that equals zero and resolves. This is the content of section 2.13.
 - the matrix is **square** and suspects that it has maximum rank: a single determinant resolves it.
 - you already know some dependency between lines, because then many smaller ones cancel out without having to calculate them.
 - they ask you for both the rank and the inverse: the determinant you calculate for the rank is what you need for the inverse.
 
-**And a mixed-method warning.** Nothing prevents combining the two: you can simplify the matrix with elementary transformations  which do not alter the rank  and then apply the study by minors to the simplified matrix. It is often the fastest. The only thing you can’t do is simplify with transformations that do change the range.
+**And a mixed-method warning.** Nothing prevents combining the two: you can simplify the matrix with elementary transformations  which do not alter the rank  and then apply the study by minors to the simplified matrix. It is often the fastest. The only thing you can’t do is simplify with transformations that do change the rank.
 :::
 
 ::: {.callout-important}
@@ -310,11 +310,11 @@ Write a matrix and compare in parallel the two ways: on the left step-by-step st
 
 That the two methods coincide may seem surprising, but it follows from the properties of the determinants you already know:
 
-- $F_i \leftrightarrow F_j$ changes the sign of the affected minors, and a non-zero number remains non-zero when changing sign. The range is not seen.
+- $F_i \leftrightarrow F_j$ changes the sign of the affected minors, and a non-zero number remains non-zero when changing sign. The rank is not seen.
 - $F_i \to k F_i$ with $k\neq 0$ multiply those smaller ones by $k$, and a nonzero number multiplied by $k \neq 0$ remains nonzero.
 - $F_i \to F_i + k F_j$ **does not alter** the value of the minors containing the two rows $i$ and $j$, by the property that adding a multiple of another to one line leaves the determinant equal.
 
-In all three cases, a child who was nil is still nil and one who was not is still not. That is why the order of the non-zero minor major is preserved throughout the stagger, and when it reaches the staggered form that order is read as the number of non-zero rows.
+In all three cases, a child who was nil is still nil and one who was not is still not. That is why the order of the non-zero minor major is preserved throughout the row-reduce, and when it reaches the echelon form that order is read as the number of non-zero rows.
 :::
 
 ## Rank and systems of equations
@@ -328,23 +328,23 @@ Every system of linear equations is written $A\cdot X = B$, with $A$ the coeffic
 - If $\operatorname{rg}(A) = \operatorname{rg}(A') = n$, is **determined consistent**: unique solution.
 - If $\operatorname{rg}(A) = \operatorname{rg}(A') < n$, it is **consistent indeterminate**: infinite solutions.
 
-Note that matrices $A$ and $A'$ have different number of columns, so the tool you need is the rank of **rectangular** matrices. And when the system depends on a parameter, those ranges need to be discussed. That is why the children’s apparatus that we are building is essential and not an ornament.
+Note that matrices $A$ and $A'$ have different number of columns, so the tool you need is the rank of **rectangular** matrices. And when the system depends on a parameter, those ranks need to be discussed. That is why the children’s apparatus that we are building is essential and not an ornament.
 :::
 
 ::: {.callout-caution}
 ## Typical errors in this section
 
-- **Finish the range after a single null minor of the following order.** To lower the range, you need **all** children of this order are null.
-- **Forget the bounds.** A range greater than $\min\{m,n\}$ is impossible; writing it at first avoids nonsense.
-- **Say that the range is $0$ because there are many zeros.** The range is worth $0$ only for the null matrix.
+- **Finish the rank after a single null minor of the following order.** To lower the rank, you need **all** children of this order are null.
+- **Forget the bounds.** A rank greater than $\min\{m,n\}$ is impossible; writing it at first avoids nonsense.
+- **Say that the rank is $0$ because there are many zeros.** The rank is worth $0$ only for the null matrix.
 - **Find the determinant of a rectangular matrix.** It doesn't exist. In a rectangular matrix there are only minors.
-- **Write $\operatorname{rg}(A) = |A|$** Range is an order not a value. The correct thing is: if $|A|\neq 0$ then $\operatorname{rg}(A) = n$.
-- **Always choose the first rows and columns.** The minor formed by the upper left corners can be cancelled even if the range is maximum; there is total freedom to choose.
+- **Write $\operatorname{rg}(A) = |A|$** Rank is an order not a value. The correct thing is: if $|A|\neq 0$ then $\operatorname{rg}(A) = n$.
+- **Always choose the first rows and columns.** The minor formed by the upper left corners can be cancelled even if the rank is maximum; there is total freedom to choose.
 - **Confusing "$|A| = 0$" with "$A$ is the null matrix".** Many non-zero matrices have zero determinants.
 :::
 
 ::: {.callout-warning}
-## How to write a range calculation
+## How to write a rank calculation
 
 A complete solution contains, in this order:
 
@@ -359,15 +359,15 @@ If you rely on a relationship like $F_3 = F_1 + F_2$ to dismiss several minors a
 ## Summary of paragraph
 
 - The **rank** of $A$ is the **order of the Major Minor $A$ non-zero**, and it is written $\operatorname{rg}(A)$.
-- That number coincides with the **maximum number of linearly independent rows (or columns)** and with the number of non-zero rows of any staggered $A$: all three readings are equivalent.
+- That number coincides with the **maximum number of linearly independent rows (or columns)** and with the number of non-zero rows of any row-reduced $A$: all three readings are equivalent.
 - To try $\operatorname{rg}(A)\ge h$ basta **a** less order $h$ not null; to prove $\operatorname{rg}(A)<h$ we need **all** the Order $h$ null.
 - **Quota:** $0\le\operatorname{rg}(A)\le\min\{m,n\}$.
 - $\operatorname{rg}(A) = 0$ only for the null matrix; $\operatorname{rg}(I_n) = n$.
 - $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$, because the minors of the transpose are the transposes of the minors and transpose does not change a determinant.
 - If $A$ is square of order $n$: $\;|A|\neq 0 \Longleftrightarrow \operatorname{rg}(A) = n$. Then $A$ is **regular**; if $|A| = 0$ is **single**.
-- Elemental transformations **do not change the range**, because they do not convert minor nulls into non-nulls or vice versa.
+- Elemental transformations **do not change the rank**, because they do not convert minor nulls into non-nulls or vice versa.
 - **Gauss** is preferable with numerical matrices; **the smaller ones** are indispensable with parameters and with square matrices of which the inverse is also wanted.
-- Range is the tool with which the number of solutions of a linear system is discussed.
+- Rank is the tool with which the number of solutions of a linear system is discussed.
 
 ## Proposed exercises
 
@@ -409,7 +409,7 @@ by minors and by Gauss, and compare the work required by each method.
 
 **6.** It justifies that if a square matrix of order $3$ has two proportional columns, its rank is at most $2$ and it has no inverse.
 
-**7.** Is it possible for a matrix $5\times 3$ to have rank $4$? And range $3$? And rank $0$ without being the null matrix? Explain the three answers.
+**7.** Is it possible for a matrix $5\times 3$ to have rank $4$? And rank $3$? And rank $0$ without being the null matrix? Explain the three answers.
 
 **8.** Let $A$ be square of order $3$ with $|A| = 5$. He calculates $\operatorname{rg}(A)$, $\operatorname{rg}(A^{t})$ and $\operatorname{rg}(2A)$, justifying the latter with the property $|kA| = k^{n}|A|$.
 
@@ -436,7 +436,7 @@ $$
 
 results $\operatorname{rg}(E) = 2$. And indeed $F_3 = 3F_1 - F_2$: $3\cdot 1 - 2 = 1$, $3\cdot(-1) - 1 = -4$ and $3\cdot 2 - (-1) = 7$.
 
-**4.** **(a)** There are $4$ rows and only $3$ independent, then **one** of them is a linear combination of the others.**(b)**$\operatorname{rg}(A^{t}) = 3$, because the range does not change when transposing; note that $A^{t}$ is $6\times 4$.**(c)** No. If any minor of order $4$ were non-zero, the rank would be at least $4$, and we know that it is $3$. All minor orders $4$ of $A$ are null.
+**4.** **(a)** There are $4$ rows and only $3$ independent, then **one** of them is a linear combination of the others.**(b)**$\operatorname{rg}(A^{t}) = 3$, because the rank does not change when transposing; note that $A^{t}$ is $6\times 4$.**(c)** No. If any minor of order $4$ were non-zero, the rank would be at least $4$, and we know that it is $3$. All minor orders $4$ of $A$ are null.
 
 **5.** *For minors.* Quota: $\operatorname{rg}(F)\le\min\{2,4\} = 2$. With columns $1$ and $2$,
 
@@ -446,7 +446,7 @@ $$
 
 then $\operatorname{rg}(F) = 2$, which is the maximum possible. We have one single order determiner $2$ and we are finished.
 
-*To Gauss.* The matrix is already staggered: the first pivot is in position $(1,1)$ and the second in position $(2,2)$, with zeros below. Two non-zero rows, then $\operatorname{rg}(F) = 2$.
+*To Gauss.* The matrix is already in echelon form: the first pivot is in position $(1,1)$ and the second in position $(2,2)$, with zeros below. Two non-zero rows, then $\operatorname{rg}(F) = 2$.
 
 *Comparison.* Here the two methods are immediate because the matrix has the order identity $2$ in the first two columns. In general, when the matrix is very elongated and with few zeros, Gauss forces to drag all the columns while the study by minors can stay in a small and well-chosen block.
 
@@ -454,7 +454,7 @@ then $\operatorname{rg}(F) = 2$, which is the maximum possible. We have one sing
 
 **7.** $4$: **impossible**, because $\operatorname{rg}(A)\le\min\{5,3\} = 3$; besides there are no minors of order $4$, since there are only three columns. Rank $3$: **possible**, is the maximum rank of that dimension and is reached as soon as there is a minor of order $3$ not null. Rank $0$ without being null: **impossible**, because any non-zero element is already a minor of order $1$ not null and guarantees rank at least $1$.
 
-**8.** As $|A| = 5 \neq 0$, the matrix is regular and $\operatorname{rg}(A) = 3$. Transposing the range does not change, then $\operatorname{rg}(A^{t}) = 3$; consistent with $|A^{t}| = |A| = 5$. For $2A$, with $n = 3$,
+**8.** As $|A| = 5 \neq 0$, the matrix is regular and $\operatorname{rg}(A) = 3$. Transposing the rank does not change, then $\operatorname{rg}(A^{t}) = 3$; consistent with $|A^{t}| = |A| = 5$. For $2A$, with $n = 3$,
 
 $$
 |2A| = 2^{3}\cdot|A| = 8\cdot 5 = 40 \neq 0

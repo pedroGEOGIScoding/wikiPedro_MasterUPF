@@ -383,7 +383,7 @@
   /* Solución (única o paramétrica) presentada con cariño. */
   function bloqueSolucion(D) {
     if (D.tipo === 'SI') {
-      return '<p class="ap-warn">When staggered a row of the type appears ' + K('0 = k') + ' with ' +
+      return '<p class="ap-warn">After row reduction a row of the type appears ' + K('0 = k') + ' with ' +
         K('k \\neq 0') + ', which is an absurdity: <b>the system has no solution</b>.</p>';
     }
     if (D.tipo === 'SCD') {
@@ -907,7 +907,7 @@
         h += S.svgWrap(ESCENAS[clave](), 760, 560,
           'Outline of three planes: ' + info.titulo,
           info.titulo + '. It is a schema, not a scaled figure: it serves to recognize relative position.');
-        h += S.kvs(['position: <b>' + info.titulo + '</b>', 'typical ranges: <b>' + info.rangos + '</b>',
+        h += S.kvs(['position: <b>' + info.titulo + '</b>', 'typical ranks: <b>' + info.rangos + '</b>',
           'tipo: <b>' + info.tipo + '</b>']);
         h += '<p class="sysb-txt">' + info.texto + '</p>';
 
@@ -1058,7 +1058,7 @@
 
         if (v.modo === 'auto') {
           var G = lin().gauss(M, { aug: 1 });
-          h += '<h5>Automatic staggering</h5>';
+          h += '<h5>Automatic row reduction</h5>';
           h += '<p class="sysb-txt">Each step uses an elementary operation: adding to a row a multiple of another ' +
             '(' + K('F_i \\to F_i - k F_j') + ') or exchange two rows. These operations do not change the ' +
             'system solutions: the system that exits is <b>equivalent</b> to the starting system.</p>';
@@ -1138,7 +1138,7 @@
           'rg(A|B) actual = <b>' + lin().rango(actual) + '</b>',
           'operations implemented: <b>' + hist.filter(function (o) { return !o.error; }).length + '</b>'
         ]);
-        h += '<p class="sysb-txt">Elementary operations do not change ranges or solutions: the ' +
+        h += '<p class="sysb-txt">Elementary operations do not change ranks or solutions: the ' +
           'the current matrix is equivalent to the starting matrix. That is why the classification does not vary for many operations ' +
           'what you do.</p>';
         h += '<div class="sysb-tipo">' + insignia(D.tipo) + '</div>';
@@ -1151,10 +1151,10 @@
      6 · Tema 4.9 · forma escalonada y pivotes
      ================================================================== */
   R.escalonada = function (node) {
-    S.shell(node, 'Stepped shape, pivots and range',
+    S.shell(node, 'Stepped shape, pivots and rank',
       'Write the extended system matrix: <b> row by line</b> and numbers separated by spaces ' +
       '(e.g. <code>1 1 1 6</code>). Valen integers (<code>-2</code>), decimals with comma (<code>0.5</code>) ' +
-      'and fractions (<code>3/4</code>). The step applet, <b>mark the pivots</b>, counts the range and locates ' +
+      'and fractions (<code>3/4</code>). The step applet, <b>mark the pivots</b>, counts the rank and locates ' +
       'the Null Rows' + K('0 = 0') + ') and the impossible rows (' + K('0 = k') + ' with ' + K('k \\neq 0') + ').',
       [
         {
@@ -1183,7 +1183,7 @@
         var h = caja('Associated system', lin().sisTex(pa.A, pa.b, vars));
         h += caja('Extended starting matrix', lin().matTex(M, { aug: 1 }));
         h += '<h5>Tiered</h5>';
-        h += pasosGauss(G, 1, 1) || '<p class="sysb-txt">The matrix was already staggered: no operation was needed.</p>';
+        h += pasosGauss(G, 1, 1) || '<p class="sysb-txt">The matrix was already in echelon form: no operation was needed.</p>';
         h += caja(v.jordan ? 'Reduced form of Gauss-Jordan (marked pivots)' : 'Stepped shape (marked pivots)',
           lin().matTex(G.fin, { aug: 1, marca: G.pivotes }));
 
@@ -1195,8 +1195,8 @@
         h += filas.length
           ? S.tabla(['Pivot', 'Row', 'Column'], filas)
           : '<p class="sysb-txt">There is no pivot: all coefficients are null.</p>';
-        h += '<p class="sysb-txt">A <b>pivot</b> is the first non-zero element of a staggered row. ' +
-          'The number of pivots of the coefficient part is the <b></b> range of ' + K('A') + '.</p>';
+        h += '<p class="sysb-txt">A <b>pivot</b> is the first non-zero element of a row-reduced row. ' +
+          'The number of pivots of the coefficient part is the <b></b> rank of ' + K('A') + '.</p>';
 
         var dg = diagnosticoFilas(G.fin);
         var rA = lin().rango(pa.A), rAb = lin().rango(M);
@@ -1361,7 +1361,7 @@
         h += caja('Coefficient matrix and extended matrix',
           'A = ' + lin().matTex(A) + ' \\qquad (A|B) = ' + lin().matTex(Ab, { aug: 1 }));
 
-        h += '<h5>Step 1 · calculate the two ranges</h5>';
+        h += '<h5>Step 1 · calculate the two ranks</h5>';
         var GA = lin().gauss(A, { aug: 0 });
         var GAb = lin().gauss(Ab, { aug: 1 });
         h += caja('Step A, there are ' + D.rA + ' pivot(s)',
@@ -1421,7 +1421,7 @@
                 f.ok ? S.badge('yes', 'si') : S.badge('no', 'no')];
             }));
         } else {
-          h += '<p class="sysb-txt">There is nothing to prove: when staggered an impossible equality appears, ' +
+          h += '<p class="sysb-txt">There is nothing to prove: after row reduction an impossible equality appears, ' +
             'so no list of values can meet all the equations at once.</p>';
         }
         return h;
@@ -1523,7 +1523,7 @@
             'rg(A) = ' + Dg.rA + ' · rg(A|B) = ' + Dg.rAb, insignia(Dg.tipo)]);
         }
         h += S.tabla(['Case', 'Expanded Matrix', 'Ranges', 'Type'], filas);
-        h += '<p class="sysb-txt">A value of ' + K('k') + ' is critical when staggering <b>disappears a ' +
+        h += '<p class="sysb-txt">A value of ' + K('k') + ' is critical when row-reducing <b>disappears a ' +
           'pivot</b>: then you have to look at the last column to know if the row is ' + K('0 = 0') +
           ' (indeterminate consistent) or ' + K('0 = k') + ' with ' + K('k \\neq 0') + ' (incompatible).</p>';
 
@@ -1533,7 +1533,7 @@
         var D2 = lin().discute(p2.A, p2.b, vars);
         h += caja('Expanded matrix with that value', lin().matTex(M2, { aug: 1 }));
         var G2 = lin().gauss(M2, { aug: 1 });
-        h += pasosGauss(G2, 1, 1) || '<p class="sysb-txt">With that value the matrix is already staggered.</p>';
+        h += pasosGauss(G2, 1, 1) || '<p class="sysb-txt">With that value the matrix is already in echelon form.</p>';
         h += caja('Stepped shape', lin().matTex(G2.fin, { aug: 1, marca: G2.pivotes }));
         var dg2 = diagnosticoFilas(G2.fin);
         if (dg2.incompatibles.length) {

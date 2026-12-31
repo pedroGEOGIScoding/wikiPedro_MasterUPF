@@ -861,7 +861,7 @@
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
       throw Error('Only the square matrices have a determinant: this is ' + M.f + '×' + M.c +
-        '. To discuss a system with different number of equations and unknowns use the range (S.range).');
+        '. To discuss a system with different number of equations and unknowns use the rank (S.range).');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -971,7 +971,7 @@
       out.gl = null;
       out.texto = 'As $\\operatorname{rg}(A) = ' + rA + '$ and $\\operatorname{rg}(A|B) = ' + rAb +
         '$ they are different, the system is <strong>inconsistent</strong>: it has no solution. ' +
-        'When staggered, a row of the type $0 = k$ with $k \\neq 0$ appears, which is absurd.';
+        'After row reduction, a row of the type $0 = k$ with $k \\neq 0$ appears, which is absurd.';
       out.teorema = 'rg(A) < rg(A|B) ⟹ inconsistent System (SI)';
       return out;
     }
@@ -1193,7 +1193,7 @@
     });
     var vi = c.menos(bb.por(vo)).entre(a);
     pasos.push({
-      desc: 'We go back to the solve for expression to get $' + vars[iv] + '$.',
+      desc: 'We go back to the expression solved for to get $' + vars[iv] + '$.',
       tex: vars[iv] + ' = ' + fTex(vi)
     });
     var sol = [];
@@ -1379,7 +1379,7 @@
       out.tipo = d.tipo;
       out.sol = d.sol;
       out.discusion = d;
-      out.texto = 'As $D = 0$, Cramer’s rule cannot be applied: you have to discuss the system with the ranges. ' +
+      out.texto = 'As $D = 0$, Cramer’s rule cannot be applied: you have to discuss the system with the ranks. ' +
         'Here it turns out ' + (d.tipo === 'SI' ? 'inconsistent' : 'consistent indeterminate') + '.';
     }
     return out;
@@ -1425,7 +1425,7 @@
       return {
         tipo: 'punto', x: x, y: y, det: d,
         tex: puntoTex(x, y),
-        texto: 'The line lines are drying: they are cut in a single point.'
+        texto: 'The lines are drying: they are cut in a single point.'
       };
     }
     var e1 = A.a.por(B.c).menos(B.a.por(A.c));

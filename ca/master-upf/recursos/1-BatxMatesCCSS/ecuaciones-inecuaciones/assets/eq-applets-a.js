@@ -1171,7 +1171,7 @@
             { x: fv(r2), y: 0, col: COL.rojo, tex: 'x_2 = ' + ft(r2) },
             { x: xv, y: yv, col: COL.verde, tex: 'V' }
           ],
-          cap: 'L\'abscisa del vèrtex és la mitjana de les dues arrels: ' + K('x_V = \\dfrac{x_1 + x_2}{2} = \\dfrac{S}{2}') +
+          cap: 'L\'abscissa del vèrtex és la mitjana de les dues arrels: ' + K('x_V = \\dfrac{x_1 + x_2}{2} = \\dfrac{S}{2}') +
             ', que és just ' + K('-\\dfrac{b}{2a}') + '.'
         });
 

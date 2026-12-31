@@ -388,7 +388,7 @@
       });
     }
     var m = s.match(/^([+-]?\d*\.?\d+)(?:e([+-]?\d+))?$/);
-    if (!m) throw Error('No entenc «' + txt + '». Escríbel així: 3,45e8 (mantissa, la lletra e i l\'exponent) o 0,00072');
+    if (!m) throw Error('No entenc «' + txt + '». Escriu-lo així: 3,45e8 (mantissa, la lletra e i l\'exponent) o 0,00072');
     var x = Number(m[1]) * Math.pow(10, m[2] ? Number(m[2]) : 0);
     if (!Number.isFinite(x)) throw Error('El nombre és massa gran per a l\'applet.');
     return { x: x, mant: Number(m[1]), exp: m[2] ? Number(m[2]) : 0, nc: notCient(x) };

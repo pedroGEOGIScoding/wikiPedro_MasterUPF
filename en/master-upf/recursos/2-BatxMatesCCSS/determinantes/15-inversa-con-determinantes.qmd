@@ -5,8 +5,8 @@ filename: 15-inversa-con-determinantes
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "The formula of the inverse matrix from the transpose of the matrix of the attachments, its justification, the condition of existence with the distinction between regular and singular matrix, the fast rule of order two, the procedure of order three with verification, the comparison with Gauss-Jordan and the discussion of the inverse with parameter, with manipulable applets."
-categories: [Determinants, Inverse Matrix, attachments, Regular matrices, parameters, 2 Batx, CCSS Mathematics]
+description: "The formula of the inverse matrix from the transpose of the matrix of the cofactors, its justification, the condition of existence with the distinction between regular and singular matrix, the fast rule of order two, the procedure of order three with verification, the comparison with Gauss-Jordan and the discussion of the inverse with parameter, with manipulable applets."
+categories: [Determinants, Inverse Matrix, cofactors, Regular matrices, parameters, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -22,9 +22,9 @@ format:
 
 ## What is this paragraph about?
 
-On the subject of matrices you calculated inverses in two ways, and both were **algorithms**: pose $A\cdot X = I$ and solve the resulting systems, or stagger the extended matrix $(A\mid I)$ to $(I \mid A^{-1})$ by Gauss-Jordan. They work, but they have two drawbacks. The first is that they say nothing **before** to start: you have to stagger and discover halfway, when a row of zeros appears, that the matrix had no inverse. The second is that they do not give an expression of $A^{-1}$, but one **recipe** to be executed; and if the matrix contains a parameter, a recipe with divisions by expressions that can be nullified becomes a minefield.
+On the subject of matrices you calculated inverses in two ways, and both were **algorithms**: pose $A\cdot X = I$ and solve the resulting systems, or row-reduce the extended matrix $(A\mid I)$ to $(I \mid A^{-1})$ by Gauss-Jordan. They work, but they have two drawbacks. The first is that they say nothing **before** to start: you have to row-reduce and discover halfway, when a row of zeros appears, that the matrix had no inverse. The second is that they do not give an expression of $A^{-1}$, but one **recipe** to be executed; and if the matrix contains a parameter, a recipe with divisions by expressions that can be nullified becomes a minefield.
 
-With the determinant that panorama changes completely. A single number, $|A|$, decide whether there is an inverse or not; and the matrix of the attachments in the previous section provides a **closed Formula** for $A^{-1}$:
+With the determinant that panorama changes completely. A single number, $|A|$, decide whether there is an inverse or not; and the matrix of the cofactors in the previous section provides a **closed Formula** for $A^{-1}$:
 $$
 A^{-1} = \frac{1}{|A|}\cdot \operatorname{Adj}(A)^t .
 $$
@@ -39,7 +39,7 @@ Let $A$ be a square matrix of order $n$. Then $A$ has inverse **if and only if**
 $$
 A^{-1} = \frac{1}{|A|}\cdot \operatorname{Adj}(A)^t ,
 $$
-in other words, the **transpose of the attachment matrix** divided between the determinant.
+in other words, the **transpose of the cofactor matrix** divided between the determinant.
 
 - If $|A| \neq 0$, $A$ is **regular** or **invertible**.
 - If $|A| = 0$, $A$ is **single** and **does not exist** $A^{-1}$.
@@ -87,17 +87,17 @@ Uniting the subject of matrices with this, the following statements about a squa
 | $A$ is regular or invertible | vocabulary |
 | $\operatorname{rg}(A) = n$ | rank |
 | no row is a linear combination of the others | linear dependence |
-| when staggered $A$ no null row appears | Gauss |
+| after row reduction $A$ no null row appears | Gauss |
 | $|A| \neq 0$ | determinants |
 
 And their denials are also equivalent: $A$ singular $\iff$ $\operatorname{rg}(A) < n$ $\iff$ $|A| = 0$.
 
-The advantage of the determinant criterion is its **cost**: a single number, calculated with Sarrus in the order $3$ or making zeros in higher orders, solves the question before undertaking any long calculation. Therefore, the first step of any inverse exercise is to **calculate $|A|$**. If zero comes out, you end up there with the answer "$A$ is singular, has no inverse", and not an attachment is calculated.
+The advantage of the determinant criterion is its **cost**: a single number, calculated with Sarrus in the order $3$ or making zeros in higher orders, solves the question before undertaking any long calculation. Therefore, the first step of any inverse exercise is to **calculate $|A|$**. If zero comes out, you end up there with the answer "$A$ is singular, has no inverse", and not a cofactor is calculated.
 
 ::: {.callout-caution}
 ## “There is no reverse” is a complete answer
 
-If $|A| = 0$, the correct answer is that the matrix **has no inverse**, and there the exercise ends. You cannot write the matrix of attachments divided by zero, nor say that “the inverse is the null matrix” or that “it is infinite.” The inverse does not exist, just as there is no inverse of the number $0$.
+If $|A| = 0$, the correct answer is that the matrix **has no inverse**, and there the exercise ends. You cannot write the matrix of cofactors divided by zero, nor say that “the inverse is the null matrix” or that “it is infinite.” The inverse does not exist, just as there is no inverse of the number $0$.
 :::
 
 ### Applet · Is there a reverse? {.unnumbered}
@@ -113,7 +113,7 @@ In the order $2$ the general formula becomes a recipe that should be memorized, 
 $$
 A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad |A| = ad - bc .
 $$
-In the previous section we calculated its matrix of attachments and its transpose:
+In the previous section we calculated its matrix of cofactors and its transpose:
 $$
 \operatorname{Adj}(A) = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix},
 \qquad
@@ -122,7 +122,7 @@ $$
 Substituting in the formula:
 
 ::: {.callout-note}
-## Reverse of an matrix of order 2
+## Reverse of a matrix of order 2
 
 If $ad - bc \neq 0$,
 $$
@@ -170,14 +170,14 @@ The panel identifies the elements $a$, $b$, $c$ and $d$ of your matrix, calculat
 
 ## The complete procedure in order 3
 
-For the order $3$ it is convenient to fix a hyphen, because there are nine attachments and many occasions of wrong sign.
+For the order $3$ it is convenient to fix a hyphen, because there are nine cofactors and many occasions of wrong sign.
 
 ::: {.callout-note}
 ## The Five Steps
 
 1. **Calculate $|A|$** If $|A| = 0$, the matrix is singular and the exercise is over.
-2. **Calculate the nine attachments** $A_{ij} = (-1)^{i+j}\alpha_{ij}$, each as a determinant of order $2$ with his sign.
-3. **Write $\operatorname{Adj}(A)$**, with each attachment in place.
+2. **Calculate the nine cofactors** $A_{ij} = (-1)^{i+j}\alpha_{ij}$, each as a determinant of order $2$ with his sign.
+3. **Write $\operatorname{Adj}(A)$**, with each cofactor in place.
 4. **Transpose**: write $\operatorname{Adj}(A)^t$ complete, in a separate step.
 5. **Divide between $|A|$** all elements and **check** than $A\cdot A^{-1} = I$.
 :::
@@ -212,7 +212,7 @@ A_{32} = -\begin{vmatrix} 1 & 3 \\ 0 & 4\end{vmatrix} = -4, \qquad
 A_{33} = +\begin{vmatrix} 1 & 2 \\ 0 & 1\end{vmatrix} = 1 .
 $$
 
-**Step 3.** The matrix of attachments:
+**Step 3.** The matrix of cofactors:
 $$
 \operatorname{Adj}(A) = \begin{pmatrix} -24 & 20 & -5 \\ 18 & -15 & 4 \\ 5 & -4 & 1 \end{pmatrix}.
 $$
@@ -246,7 +246,7 @@ $$
 $$
 |D| = 2\cdot\begin{vmatrix} 1 & 1 \\ 2 & 1\end{vmatrix} - 1\cdot\begin{vmatrix} 1 & 1 \\ 0 & 1\end{vmatrix} + 0 = 2\cdot(-1) - 1\cdot 1 = -3 \neq 0 .
 $$
-**Attachments:**
+**Cofactors:**
 $$
 D_{11} = +\begin{vmatrix} 1 & 1 \\ 2 & 1\end{vmatrix} = -1, \quad
 D_{12} = -\begin{vmatrix} 1 & 1 \\ 0 & 1\end{vmatrix} = -1, \quad
@@ -262,7 +262,7 @@ D_{31} = +\begin{vmatrix} 1 & 0 \\ 1 & 1\end{vmatrix} = 1, \quad
 D_{32} = -\begin{vmatrix} 2 & 0 \\ 1 & 1\end{vmatrix} = -2, \quad
 D_{33} = +\begin{vmatrix} 2 & 1 \\ 1 & 1\end{vmatrix} = 1 .
 $$
-**Attachment matrix and its transpose:**
+**Cofactor matrix and its transpose:**
 $$
 \operatorname{Adj}(D) = \begin{pmatrix} -1 & -1 & 2 \\ -1 & 2 & -4 \\ 1 & -2 & 1 \end{pmatrix},
 \qquad
@@ -283,12 +283,12 @@ and the two other rows give $(0,\,-3,\,0)$ and $(0,\,0,\,-3)$. I mean, $D\cdot \
 ::: {.callout-tip}
 ## Check with integers and divide at the end
 
-That trick saves mistakes: **don't split up until the last step**. It works with $\operatorname{Adj}(A)^t$, which is usually integer, checks that $A\cdot \operatorname{Adj}(A)^t$ is $|A|$ by identity and only then distributes the factor $\dfrac{1}{|A|}$. If something fails, the error will be in the attachments and you will see it immediately, without fractions involved.
+That trick saves mistakes: **don't split up until the last step**. It works with $\operatorname{Adj}(A)^t$, which is usually integer, checks that $A\cdot \operatorname{Adj}(A)^t$ is $|A|$ by identity and only then distributes the factor $\dfrac{1}{|A|}$. If something fails, the error will be in the cofactors and you will see it immediately, without fractions involved.
 :::
 
 ### Applet · Inverse by determinants {.unnumbered}
 
-The panel goes through the five steps with your matrix: determinant with the detail of the development, the attachments one by one with his minor and his sign, the matrix of attachments, the transposition marked with arrows, the division into exact fractions and the final check by both sides. In the order $4$ you will see why the method becomes heavy: it demands sixteen order determinants $3$. If the determinant is zero, stop at step 1 and explain why it does not continue.
+The panel goes through the five steps with your matrix: determinant with the detail of the development, the cofactors one by one with his minor and his sign, the matrix of cofactors, the transposition marked with arrows, the division into exact fractions and the final check by both sides. In the order $4$ you will see why the method becomes heavy: it demands sixteen order determinants $3$. If the determinant is zero, stop at step 1 and explain why it does not continue.
 
 ::: {#panel-inversaDet .applet-panel data-applet-det="inversaDet"}
 :::
@@ -316,7 +316,7 @@ The two methods give the same inverse, but they do not cost the same. It is wise
 **In short.** Determinants are used for **understand and discuss**; Gauss-Jordan **calculate** when the matrix is large. In the order $3$, that of the course, both are reasonable and worth mastering: the statement can demand a specific one, and each method checks the other.
 :::
 
-## Inverse of an matrix with parameter
+## Inverse of a matrix with parameter
 
 This is where the formula comes in. The typical question  “for what values of the parameter does the inverse exist?”  is answered in one line: the prohibited values are the values of the inverse **roots of $|A| = 0$**.
 
@@ -339,7 +339,7 @@ That is, $|A| = -(m-1)(m-3)$, and therefore:
 - If $m \neq 1$ and $m \neq 3$, then $|A| \neq 0$ and **there** $A^{-1}$.
 - If $m = 1$ or $m = 3$, then $|A| = 0$ and **does not exist** the inverse.
 
-A single second-degree equation solves the entire discussion; with Gauss-Jordan one would have to stagger by watching every pivot and every division.
+A single second-degree equation solves the entire discussion; with Gauss-Jordan one would have to row-reduce by watching every pivot and every division.
 
 **b) Calculate $A^{-1}$ for $m = 2$.** Substitute:
 $$
@@ -347,7 +347,7 @@ A = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 2 & 3 \\ 4 & 1 & -2 \end{pmatrix},
 \qquad
 |A| = -(2-1)(2-3) = -1\cdot(-1) = 1 .
 $$
-The determinant comes out of the formula already obtained, without recalculating anything. The nine attachments:
+The determinant comes out of the formula already obtained, without recalculating anything. The nine cofactors:
 $$
 A_{11} = +\begin{vmatrix} 2 & 3 \\ 1 & -2\end{vmatrix} = -7, \quad
 A_{12} = -\begin{vmatrix} 0 & 3 \\ 4 & -2\end{vmatrix} = 12, \quad
@@ -381,7 +381,7 @@ so $M$ is invertible if $k \neq 2$ and $k \neq -3$. For those allowable values, 
 $$
 M^{-1} = \frac{1}{(k+3)(k-2)}\begin{pmatrix} k+1 & -2 \\ -3 & k \end{pmatrix}.
 $$
-It is not necessary to give values a $k$: the closed formula allows writing the generic inverse, something very uncomfortable with a staggering algorithm.
+It is not necessary to give values a $k$: the closed formula allows writing the generic inverse, something very uncomfortable with a row reduction algorithm.
 
 ### Applet · Reverse with parameter {.unnumbered}
 
@@ -400,7 +400,7 @@ Enter a matrix with the parameter `k` in the positions you want. The panel calcu
 5. **Go ahead with $|A| = 0$.** If the determinant is zero, there is nothing to calculate.
 6. In an exercise with parameter, **forget some root** of $|A| = 0$, or solve the equation with changed signs. Factoring the polynomial avoids that error.
 7. **Take for good a reverse without checking it.** A product $A\cdot A^{-1}$ costs little and detects almost any failure.
-8. **Apply the quick rule of order 2 to an matrix of order 3.** Swapping the main diagonal and changing the secondary sign is valid **only** in order $2$.
+8. **Apply the quick rule of order 2 to a matrix of order 3.** Swapping the main diagonal and changing the secondary sign is valid **only** in order $2$.
 :::
 
 ## Summary of paragraph
@@ -409,7 +409,7 @@ Enter a matrix with the parameter `k` in the positions you want. The panel calcu
 - The formula is $A^{-1} = \dfrac{1}{|A|}\operatorname{Adj}(A)^t$, and is justified by dividing the identity $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$ by the number $|A|$.
 - Reciprocally, it is determined by $A\cdot A^{-1} = I$: of $|A|\cdot|A^{-1}| = 1$ results $|A^{-1}| = \dfrac{1}{|A|}$, and $|A|$ it cannot be zero.
 - Order $2$: the elements of the main diagonal are exchanged, the sign of those of the secondary is changed and divided between $ad-bc$.
-- Order $3$: five steps  determinant, nine attachments, attachment matrix, transposition, and division  checking $A\cdot A^{-1} = I$ on completion; best with integers before splitting.
+- Order $3$: five steps  determinant, nine cofactors, cofactor matrix, transposition, and division  checking $A\cdot A^{-1} = I$ on completion; best with integers before splitting.
 - **Gauss-Jordan**: the determinants win in the order $2$ and $3$, when it is only interesting to know if the inverse exists and, especially, when there is a **parameter**; Gauss-Jordan wins from the order $4$.
 - With parameter, the values for which there is no inverse are exactly the **roots of $|A| = 0$**.
 
@@ -450,7 +450,7 @@ Check: $B\cdot B^{-1} = \begin{pmatrix} 3-2 & -6+6 \\ 1-1 & -2+3\end{pmatrix} = 
 
 **3.** $|C| = 3\cdot 2 - (-6)\cdot(-1) = 6 - 6 = 0$, so $C$ is singular and **has no inverse**. It was seen coming: the first row is $-3$ times the second.
 
-**4.** $|E| = 1\cdot\begin{vmatrix} 1 & 1 \\ 0 & 1\end{vmatrix} - 2\cdot\begin{vmatrix} 0 & 1 \\ 1 & 1\end{vmatrix} + 0 = 1 - 2\cdot(-1) = 3$. The attachments are
+**4.** $|E| = 1\cdot\begin{vmatrix} 1 & 1 \\ 0 & 1\end{vmatrix} - 2\cdot\begin{vmatrix} 0 & 1 \\ 1 & 1\end{vmatrix} + 0 = 1 - 2\cdot(-1) = 3$. The cofactors are
 $$
 E_{11} = 1,\quad E_{12} = 1,\quad E_{13} = -1,\quad E_{21} = -2,\quad E_{22} = 1,\quad E_{23} = 2,\quad E_{31} = 2,\quad E_{32} = -1,\quad E_{33} = 1 ,
 $$
@@ -461,7 +461,7 @@ E^{-1} = \frac{1}{3}\begin{pmatrix} 1 & -2 & 2 \\ 1 & 1 & -1 \\ -1 & 2 & 1\end{p
 $$
 Check with integers: the first row of $E$ by the columns of $\operatorname{Adj}(E)^t$ gives $(1 + 2, \; -2 + 2, \; 2 - 2) = (3, 0, 0)$, as it should be.
 
-**5.** $|F| = 1\cdot\begin{vmatrix} 0 & 1 \\ 1 & 0\end{vmatrix} - 1\cdot\begin{vmatrix} 1 & 1 \\ 0 & 0\end{vmatrix} + 0 = -1 \neq 0$. The attachments:
+**5.** $|F| = 1\cdot\begin{vmatrix} 0 & 1 \\ 1 & 0\end{vmatrix} - 1\cdot\begin{vmatrix} 1 & 1 \\ 0 & 0\end{vmatrix} + 0 = -1 \neq 0$. The cofactors:
 $$
 F_{11} = -1,\quad F_{12} = 0,\quad F_{13} = 1,\quad F_{21} = 0,\quad F_{22} = 0,\quad F_{23} = -1,\quad F_{31} = 1,\quad F_{32} = -1,\quad F_{33} = -1 .
 $$
@@ -481,5 +481,5 @@ X = A^{-1}B = \begin{pmatrix} 3 & -5 \\ -1 & 2\end{pmatrix}\begin{pmatrix} 1 & 0
 $$
 Check: $A\cdot X = \begin{pmatrix} -14+15 & -10+10 \\ -7+9 & -5+6\end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 2 & 1\end{pmatrix} = B$.
 
-**9.** Each attachment $A_{ij}$ is a determinant of a submatrix of $A$, i.e., a sum of products of integer elements: it is therefore integer, and $\operatorname{Adj}(A)^t$ has all its integer elements. When you apply the formula it is multiplied by $\dfrac{1}{|A|} = -1$, which only changes the signs, so $A^{-1}$ it is integer. The same is true if $|A| = 1$; with any other integer, division can produce fractions.
+**9.** Each cofactor $A_{ij}$ is a determinant of a submatrix of $A$, i.e., a sum of products of integer elements: it is therefore integer, and $\operatorname{Adj}(A)^t$ has all its integer elements. When you apply the formula it is multiplied by $\dfrac{1}{|A|} = -1$, which only changes the signs, so $A^{-1}$ it is integer. The same is true if $|A| = 1$; with any other integer, division can produce fractions.
 :::

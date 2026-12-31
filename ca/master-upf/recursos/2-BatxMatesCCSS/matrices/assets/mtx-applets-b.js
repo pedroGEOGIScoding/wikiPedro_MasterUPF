@@ -683,7 +683,7 @@
             nomI = '(A + B) + C'; nomD = 'A + (B + C)';
             tex = '(A + B) + C = A + (B + C)';
             titulo = 'Propietat associativa';
-            comento = 'Dóna igual per on comencis a agrupar. Gràcies a aquesta propietat es pot escriure ' +
+            comento = 'Tant és per on comencis a agrupar. Gràcies a aquesta propietat es pot escriure ' +
               '$A + B + C$ <em>sense parèntesi</em>, perquè no hi ha ambigüitat.';
           } else if (p === 'neutro') {
             izq = S.matSuma(A, O); der = A;
@@ -850,7 +850,7 @@
             der = S.matSuma(S.matEscalar(A, k), S.matEscalar(B, k));
             tex = 'k\\,(A + B) = k\\,A + k\\,B';
             titulo = 'Distributiva respecte de la suma de matrius';
-            coment = 'Dóna igual sumar primer i multiplicar després, o multiplicar cada matriu per $k$ i ' +
+            coment = 'Tant és sumar primer i multiplicar després, o multiplicar cada matriu per $k$ i ' +
               'sumar després. És la propietat que permet «treure el factor comú» un nombre d\'una suma de matrius.';
           } else if (v.prop === 'distrib2') {
             izq = S.matEscalar(A, k.mas(hh));
@@ -1695,7 +1695,7 @@
           h += parrafo('Com $A^{' + pp.periodo + '} = I$, les potències es repeteixen en cicles de ' +
             pp.periodo + '. N\'hi ha prou amb dividir l\'exponent entre ' + pp.periodo + ' i quedar-se amb el ' +
             '<strong>resto</strong>: $100 = ' + pp.periodo + '\\cdot' + Math.floor(100 / pp.periodo) +
-            ' + ' + r100 + '$, després $A^{100} = \\left(A^{' + pp.periodo + '}\\right)^{' +
+            ' + ' + r100 + '$, per tant $A^{100} = \\left(A^{' + pp.periodo + '}\\right)^{' +
             Math.floor(100 / pp.periodo) + '}\\cdot A^{' + r100 + '} = I\\cdot A^{' + r100 + '}$.');
           h += KD('A^{100} = A^{' + r100 + '} = ' + S.matTex(M100));
         } else if (pp.periodo !== null) {

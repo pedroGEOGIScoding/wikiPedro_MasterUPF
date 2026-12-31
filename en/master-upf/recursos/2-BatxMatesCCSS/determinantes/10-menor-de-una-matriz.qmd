@@ -5,7 +5,7 @@ filename: 10-menor-de-una-matriz
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "General definition of minor h of any matrix as determinant of the submatrix formed by choosing h rows and h columns, order of a minor, essential difference with the minor of an element and combinatorial count of how many minors of order h has an matrix of dimension m by n."
+description: "General definition of minor h of any matrix as determinant of the submatrix formed by choosing h rows and h columns, order of a minor, essential difference with the minor of an element and combinatorial count of how many minors of order h has a matrix of dimension m by n."
 categories: [Determinants, Minors, Submatrices, Combinatorics, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
@@ -22,16 +22,16 @@ format:
 
 ## What is this paragraph about?
 
-Until now, whenever the word “minor” appeared it was accompanied by the surname “complementary” and always attached to a specific element: the minor of $a_{23}$, that of $a_{11}$. You crossed out the row and column of that element and calculated the determinant of what was left. It was a tool in the service of development by attachments, and only made sense in matrices **squares**, they are the only ones who have the determination.
+Until now, whenever the word “minor” appeared it was accompanied by the surname “complementary” and always attached to a specific element: the minor of $a_{23}$, that of $a_{11}$. You crossed out the row and column of that element and calculated the determinant of what was left. It was a tool in the service of development by cofactors, and only made sense in matrices **squares**, they are the only ones who have the determination.
 
 This section takes a leap of generality that seems small and is not. Let's do the opposite of cross out: **choose** a few rows and a few columns  as many rows as columns  and stick with the square bit that make up your crosses. The determinant of that bit is what we will call a **less than the matrix**.
 
-The advantage is huge. By not relying on a particular element, this idea no longer needs the starting matrix to be square: a block $2\times 2$ can be extracted from an matrix $3\times 7$. And this opens the door to measure with determinants something that until now we only knew how to measure by Gauss: the **rank** of a rectangular matrix.
+The advantage is huge. By not relying on a particular element, this idea no longer needs the starting matrix to be square: a block $2\times 2$ can be extracted from a matrix $3\times 7$. And this opens the door to measure with determinants something that until now we only knew how to measure by Gauss: the **rank** of a rectangular matrix.
 
 ::: {.callout-tip}
 ## Why is this change of viewpoint worth it?
 
-In the matrix block you calculated ranges by staggering: you transformed the matrix until the number of non-zero rows was read. The method works and is fast, but **with parameters it gets stuck**: as soon as you do $F_2 \to F_2 - \frac{1}{k}F_1$ you are dividing by $k$, and you have to open a separate case for $k = 0$; two or three more pivots and the discussion branches out without control.
+In the matrix block you calculated ranks by row-reducing: you transformed the matrix until the number of non-zero rows was read. The method works and is fast, but **with parameters it gets stuck**: as soon as you do $F_2 \to F_2 - \frac{1}{k}F_1$ you are dividing by $k$, and you have to open a separate case for $k = 0$; two or three more pivots and the discussion branches out without control.
 
 The determinants offer an elegant outlet. A minor with parameter is a polynomial, and a polynomial equals zero and resolves. The whole discussion is concentrated in a few roots, rather than dispersed in a chain of suspicious divisions. That’s the real reason why rank is studied again, now from the determinants.
 :::
@@ -91,14 +91,14 @@ Confusing **minor complementary to an element** with **minor to a matrix**. They
 | Construction | It **suppressed** the row $i$ and the column $j$ | It **choose** $h$ rows and $h$ columns |
 | Order of the result | Always $n-1$ | Any $h$ with $1\le h\le\min\{m,n\}$ |
 | Label | One element, $a_{ij}$ | Two lists: rows and columns |
-| It serves to | Attachments, development, reverse | Rank, linear dependence |
+| It serves to | Cofactors, development, reverse | Rank, linear dependence |
 
 Mnemonic rule: in the complementary **remove two lines**; in the smallest of a matrix **you stay with the ones you want**.
 :::
 
 ## Examples of child extraction
 
-### Resolved Example 1: Minors of an Matrix $3\times 4$
+### Resolved Example 1: Minors of a matrix $3\times 4$
 
 Let's consider
 
@@ -219,7 +219,7 @@ Constructing a minor of order $h$ consists of making **two independent decisions
 **Check in a known case.** If $A$ is square of order $n$ and we take $h = n-1$, it results $N(n-1) = \dbinom{n}{n-1}^2 = n^2$, and indeed a square matrix of order $n$ has exactly $n^2$ minor, one for each of its $n^2$ elements. The overall count contains the one you already knew.
 :::
 
-### Solved Example 3: Counting in an Matrix $3\times 4$
+### Solved Example 3: Counting in a matrix $3\times 4$
 
 Let us return to the matrix $A$ of example 1, of dimension $3\times 4$. The possible orders are $h = 1$, $h = 2$ and $h = 3$.
 
@@ -237,7 +237,7 @@ $$
 
 In total, $12 + 18 + 4 = 34$ minors. The order count $1$ is immediate to check: there are $12$ elements and each one is a minor order $1$. And the one of order $3$ is also seen with the naked eye: there is only one way to choose the three rows and four ways to discard a column. The smallest $18$ of order $2$ is already a respectable number for such a small matrix.
 
-### Solved Example 4: Counting in an Matrix $4\times 4$
+### Solved Example 4: Counting in a matrix $4\times 4$
 
 If $A$ is square of order $4$:
 
@@ -283,7 +283,7 @@ $$
 
 That is, **a square matrix has a single minor of maximum order: its own determinant**. This explains why in a square matrix the question “is it $|A| \neq 0$?” is so decisive: if the answer is yes, we have found a minor non-zero of the largest possible order and there is nothing else to investigate.
 
-In contrast, a matrix $3\times 5$ has $\dbinom{3}{3}\dbinom{5}{3} = 10$ lower maximum order. It is enough that **one** of the ten is not annulled so that the rank is $3$; it takes ten zeros to get rid of. This asymmetry between “just one” and “all are needed” is the axis of reasoning about ranges.
+In contrast, a matrix $3\times 5$ has $\dbinom{3}{3}\dbinom{5}{3} = 10$ lower maximum order. It is enough that **one** of the ten is not annulled so that the rank is $3$; it takes ten zeros to get rid of. This asymmetry between “just one” and “all are needed” is the axis of reasoning about ranks.
 :::
 
 ## The minor as a particular case
@@ -326,7 +326,7 @@ By Sarrus, the positive products add up $2\cdot 4\cdot 1 + 0\cdot 0\cdot 1 + (-1
 ::: {.callout-caution}
 ## Three Confusions to Avoid
 
-**"A minor has a sign."** No. The Sign $(-1)^{i+j}$ belongs to the **cofactor**, not the minor. The construction $A_{ij} = (-1)^{i+j}\alpha_{ij}$ only makes sense in the development by attachments, where there is a reference element $a_{ij}$; in a freely chosen minor $h$ there is no privileged element, so there is no sign to apply.
+**"A minor has a sign."** No. The Sign $(-1)^{i+j}$ belongs to the **cofactor**, not the minor. The construction $A_{ij} = (-1)^{i+j}\alpha_{ij}$ only makes sense in the development by cofactors, where there is a reference element $a_{ij}$; in a freely chosen minor $h$ there is no privileged element, so there is no sign to apply.
 
 **"A minor of order $h$ comes out from cross out $h$ rows."** On the contrary: he comes out from **choose** $h$ rows. If a matrix has $5$ rows and I take a minor of order $2$, I am choosing $2$ rows and discarding $3$, not crossing out $2$.
 

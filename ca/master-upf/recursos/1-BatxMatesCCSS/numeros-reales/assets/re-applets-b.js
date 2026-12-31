@@ -212,13 +212,13 @@
         h += S.paso(2, 'Es compta quants llocs s\'ha mogut la coma: <b>' + lugares + '</b> ' +
           (lugares === 1 ? 'lugar' : 'lugares') + ' cap a la <b>' + (grande ? 'esquerra' : 'dreta') + '</b>. ' +
           'Aquest número és l\'exponent, ' + (grande ? 'positiu' : 'negatiu') + ': ' + K('10^{' + n.e + '}') + '.');
-        h += S.paso(3, 'S\'escriu el producte de la mantellissa per la potència de deu: ' + KD(ncTex(x, dec)));
+        h += S.paso(3, 'S\'escriu el producte de la mantissa per la potència de deu: ' + KD(ncTex(x, dec)));
 
         var des = expande(x);
         h += '<div class="mx-info">Desenvolupament decimal: ' +
           (des ? '<b class="mx-mono">' + S.esc(des) + '</b>' : 'té ' + (Math.abs(n.e) + 1) +
             ' xifres, massa per a escriure-ho aquí') +
-          '. Comprovació de la volta enrere: es multiplica la mantellissa per ' + K('10^{' + n.e + '}') +
+          '. Comprovació de la volta enrere: es multiplica la mantissa per ' + K('10^{' + n.e + '}') +
           ', és a dir, es desplaça la coma ' + lugares + ' ' + (lugares === 1 ? 'lugar' : 'lugares') +
           ' cap a la ' + (grande ? 'dreta' : 'esquerra') + '.</div>';
 
@@ -533,7 +533,7 @@
         var k = S.entero(v.k, 1, 8, 'El nombre de xifres significatives');
         var an = analizaSig(v.n);
         var x = Number(String(v.n).trim().replace(/\s|\u202F/g, '').replace(',', '.'));
-        if (!Number.isFinite(x)) throw Error('Aquest nombre no es pot llegir. Escríbel així: 0,004070');
+        if (!Number.isFinite(x)) throw Error('Aquest nombre no es pot llegir. Escriu-lo així: 0,004070');
 
         var h = S.resultado('<b>' + an.cifras + '</b>', 'xifres significatives de ' + S.esc(String(v.n).trim()));
         h += pintaCifras(an);

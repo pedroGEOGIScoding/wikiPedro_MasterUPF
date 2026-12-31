@@ -391,7 +391,7 @@
                    In.length + ' resultado' + (In.length === 1 ? '' : 's') + ', i per Laplace ' +
                    K('P(A \\cap B) = ' + fracFull(pLap(In, E))) + '.')) +
           barajaEj +
-          aviso('<b>No confones.</b> «Par <b>i</b> major que 3» és la intersecció {4, 6}; ' +
+          aviso('<b>No confonguis.</b> «Par <b>i</b> major que 3» és la intersecció {4, 6}; ' +
                 '«parell <b>o</b> major que 3» és la unió {2, 4, 5, 6}. Una paraula de l\'enunciat canvia per ' +
                 'completo el conjunt i la probabilitat.');
       });
@@ -1945,7 +1945,7 @@
   R.arbolNoUniforme = function (node) {
     shell(node,
       'Arbres amb branques desiguals',
-      'Es llança un dau. Si sortiu <b>parell</b> es llança una moneda; si sortiu <b>impar</b> s\'extreu una bola d\'una ' +
+      'Es llança un dau. Si sortiu <b>parell</b> es llança una moneda; si sortiu <b>senar</b> s\'extreu una bola d\'una ' +
       'urna amb <i>k</i> boles numerades. La segona etapa <b>no és la mateixa</b> en les dues branques: ni té el ' +
       'mateix nombre de resultats ni les mateixes probabilitats. Canvia <i>k</i> i compara la versió agrupada ' +
       '(parell / senar) amb la versió detallada cara a cara.',
@@ -2050,7 +2050,7 @@
           ]) +
           (equi
             ? bien('<b>Cas excepcional.</b> Amb aquestes dades totes les fulles valen el mateix, ' +
-                   K(fracTex(pHojaPar)) + ', així que aquí (i només aquí) podrias aplicar la regla de Laplace ' +
+                   K(fracTex(pHojaPar)) + ', així que aquí (i només aquí) podries aplicar la regla de Laplace ' +
                    'sobre les ' + nRes + ' fulles. Cambia ' + K('k') + ' i la coincidència desapareix.')
             : S.mal('<b>Les fulles no són equiprobables.</b> Unes valen ' + fracTxt(pHojaPar) + ' i unes altres ' +
                     fracTxt(pHojaImp) + '. Si comptés «casos favorables entre ' + nRes + '" obtindries un ' +

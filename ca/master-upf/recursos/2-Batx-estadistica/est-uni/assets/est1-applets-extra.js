@@ -914,7 +914,7 @@
       nombre: 'qualitativa ordinal',
       porque: 'Les categories es poden ordenar, però les distàncies entre elles no són mesurables.',
       graficos: 'barres ordenades',
-      medidas: 'moda i mitjana'
+      medidas: 'moda i mediana'
     },
     discreta: {
       nombre: 'quantitativa discreta',
@@ -1037,7 +1037,7 @@
 
   /* 6.4 media, moda y mediana -------------------------------------- */
   R.centralizacion = function (node) {
-    shell(node, 'Mitjana, moda i mitjana',
+    shell(node, 'Mitjana, moda i mediana',
       'Cada punt blau és una dada. Activa la dada extra i movel: comprovaràs que la mitjana el persegueix i la mitjana tot just es mou.',
       [dataField('d', 'Dades', '4, 5, 5, 6, 6, 6, 7, 7, 8, 9', 3),
        { id: 'on', label: 'Afegeix una dada extra', type: 'check', value: false },

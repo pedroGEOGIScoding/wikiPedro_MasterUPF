@@ -255,7 +255,7 @@
   function leeCuadrada(txtIn, etiqueta, maxN) {
     var A = leeM(txtIn, etiqueta, maxN || 4, maxN || 4);
     if (A.f !== A.c) {
-      throw Error('Only the CUADRED matrices have determinants, attachments, and inverses, and ' +
+      throw Error('Only the CUADRED matrices have determinants, cofactors, and inverses, and ' +
         etiqueta + '   s ' + A.f + '×' + A.c + '. Write as many rows as columns, so ' +
         'ejemplo 2 1; 1 1.');
     }
@@ -444,7 +444,7 @@
     var sg = alg().signoAdj(i, j);
     var adj = alg().adjunto(A, i, j);
 
-    b += S.txt(W / 2, 44, 'Where does the attachment come from? ' + nomAdj(i, j) + ': row ' + (i + 1) +
+    b += S.txt(W / 2, 44, 'Where does the cofactor come from? ' + nomAdj(i, j) + ': row ' + (i + 1) +
       ', column ' + (j + 1), { size: 24, weight: '700', fill: COL.azulOsc });
     b += rotulos(x0, y0, cw, ch, n, n);
     b += malla(x0, y0, cw, ch, txtsDe(A), {
@@ -497,9 +497,9 @@
         T[i].push(orden < llenas ? numTxt(adj.a[i][j]) : '?');
       }
     }
-    b += S.txt(W / 2, 44, 'Matrix of Attachments: ' + llenas + ' of ' + (n * n) + ' boxes',
+    b += S.txt(W / 2, 44, 'Matrix of Cofactors: ' + llenas + ' of ' + (n * n) + ' boxes',
       { size: 24, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 76, 'in the box (row i, column j) goes the attachment of the element that occupies that place',
+    b += S.txt(W / 2, 76, 'in the box (row i, column j) goes the cofactor of the element that occupies that place',
       { size: 18, weight: '600', fill: COL.gris });
     b += rotulos(x0, y0, cw, ch, n, n);
     b += malla(x0, y0, cw, ch, T, {
@@ -525,7 +525,7 @@
         '   \u2192   ' + nomAdj(sel[0], sel[1]) + ' = ' + numTxt(adj.a[sel[0]][sel[1]]),
         { size: 20, weight: '700', fill: COL.naranja, anchor: 'start' });
     }
-    return fig(b, 'Grid of matrix attachments',
+    return fig(b, 'Grid of matrix cofactors',
       'Each box is a determinant of order ' + (n - 1) + ' with your sign: ' +
       K('\\operatorname{Adj}(A)_{ij} = A_{ij}') + '.');
   }
@@ -557,7 +557,7 @@
     b += S.txt(x0, yb, 'on the diagonal: ' + numTxt(d) + ' = |A|   (expansion by the cofactors of the row itself)',
       { size: 19, weight: '700', fill: COL.verde, anchor: 'start' });
     yb += 34;
-    b += S.txt(x0, yb, 'out of Diagonal: 0 (items in a row by attachments in ANOTHER row)',
+    b += S.txt(x0, yb, 'out of Diagonal: 0 (items in a row by cofactors in ANOTHER row)',
       { size: 19, weight: '700', fill: COL.rojo, anchor: 'start' });
     yb += 34;
     /* Aquí la condición se dice con palabras: en un rótulo largo el
@@ -569,7 +569,7 @@
     yb += 30;
     b += S.txt(x0, yb, 'and that is why |A| must not be 0',
       { size: 20, weight: '700', fill: COL.azulOsc, anchor: 'start' });
-    return fig(b, 'Identity A by transposing the attachment matrix',
+    return fig(b, 'Identity A by transposing the cofactor matrix',
       'Equality ' + K('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I') +
       ' it justifies the formula of the inverse.');
   }
@@ -748,12 +748,12 @@
      2 · Tema 2.14 · construcción de la matriz de los adjuntos
      ================================================================== */
   R.matAdjuntos = function (node) {
-    return S.shell(node, 'Construction of the attachment matrix',
+    return S.shell(node, 'Construction of the cofactor matrix',
       'Write a matrix <b>square</b> of order 2, 3 or 4 by rows: <code>1 2 3; 0 1 4; 5 6 0</code> ' +
       '(or one row per line). Integers (<code>-2</code>), decimals with comma (<code>0.5</code>) and ' +
       'fractions (<code>1/2</code>). The applet fills the grid of ' + K('n^2') +
-      ' attachments <b>one at a time</b>: usa <b>Fill in one more box</b> or <b>Fill in all</b>. ' +
-      'Choose a row and column (counting from <b>1</b>) to see where that attachment comes from: ' +
+      ' cofactors <b>one at a time</b>: usa <b>Fill in one more box</b> or <b>Fill in all</b>. ' +
+      'Choose a row and column (counting from <b>1</b>) to see where that cofactor comes from: ' +
       'which minor is complementary when crossing out its row y its column and what sign is applied to it. ' +
       'When the grid is complete they appear ' + K('\\operatorname{Adj}(A)') + ' and its transpose ' +
       'side by side.',
@@ -791,7 +791,7 @@
             set: { A: '1 2 3\n0 1 4\n5 6 0', llenas: 0, fi: 1, cj: 1 }
           },
           {
-            txt: 'Order 2 · four attachments', tip: 'attachments are loose numbers',
+            txt: 'Order 2 · four cofactors', tip: 'cofactors are loose numbers',
             set: { A: '2 1\n1 1', llenas: 4, fi: 1, cj: 2 }
           },
           {
@@ -799,15 +799,15 @@
             set: { A: '2 0 1\n1 3 2\n1 1 1', llenas: 9, fi: 2, cj: 3 }
           },
           {
-            txt: 'Order 4 · grid of 16', tip: 'each attachment is a determinant of order 3',
+            txt: 'Order 4 · grid of 16', tip: 'each cofactor is a determinant of order 3',
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', llenas: 16, fi: 3, cj: 2 }
           },
           {
-            txt: 'With zeros', tip: 'zeros make many attachments easy',
+            txt: 'With zeros', tip: 'zeros make many cofactors easy',
             set: { A: '3 0 0\n0 2 0\n0 0 5', llenas: 9, fi: 1, cj: 1 }
           },
           {
-            txt: 'Unique · det = 0', tip: 'the matrix of attachments exists the same',
+            txt: 'Unique · det = 0', tip: 'the matrix of cofactors exists the same',
             set: { A: '1 2 3\n2 4 6\n1 0 1', llenas: 9, fi: 1, cj: 1 }
           },
           {
@@ -819,7 +819,7 @@
             set: { A: '-1 2 0\n3 -4 1\n2 1 -2', llenas: 9, fi: 2, cj: 2 }
           },
           {
-            txt: 'Triangular order 3', tip: 'many attachments come out zero',
+            txt: 'Triangular order 3', tip: 'many cofactors come out zero',
             set: { A: '2 5 1\n0 3 4\n0 0 1', llenas: 9, fi: 3, cj: 1 }
           }
         ])
@@ -835,7 +835,7 @@
         var D = alg().det(A);
 
         var h = caja('Matrix A, square of order ' + n, alg().matTex(A));
-        h += parrafo('The <b>matrix of attachments</b> ' + K('\\operatorname{Adj}(A)') +
+        h += parrafo('The <b>matrix of cofactors</b> ' + K('\\operatorname{Adj}(A)') +
           ' it is in the place (row) ' + K('i') + ', column ' + K('j') + ') the Attaché ' +
           K('A_{ij}') + ' of the element that occupies the same place. As this matrix is of order ' +
           n + ', we have to calculate ' + K(n + '^2 = ' + (n * n)) + ' and each one is a ' +
@@ -845,7 +845,7 @@
 
         if (llenas === 0) {
           h += aviso('There is no box filled in yet. Click <b>Fill in a box ' +
-            'more</b> to see the attachments one by one, in the order ' +
+            'more</b> to see the cofactors one by one, in the order ' +
             K(texAdj(0, 0) + ',\\; ' + texAdj(0, 1) + ',\\; \\ldots') + 'or <b>Fill all </b> ' +
             'if you want to see them all at once.');
         }
@@ -871,7 +871,7 @@
 
         h += titulo('Where does the chosen box come from?');
         h += parrafo('You have chosen the box of the <b> row ' + (i + 1) + '</b> and the <b> column ' +
-          (j + 1) + '</b>, i.e. the element attachment ' + K(texA(i, j) + ' = ' + FT(A.a[i][j])) +
+          (j + 1) + '</b>, i.e. the element cofactor ' + K(texA(i, j) + ' = ' + FT(A.a[i][j])) +
           '. His row is crossed out y and the lower part of it is the lower part ' +
           'complementario ' + K(texMen(i, j)) + ') and the sign of the board is applied to it.');
         h += figMenor(A, i, j);
@@ -883,16 +883,16 @@
           (alg().signoAdj(i, j) > 0 ? '' : '-') + '\\left(' + FT(alg().menorComp(A, i, j)) + '\\right) = ' +
           FT(alg().adjunto(A, i, j)));
         h += parrafo('<b>Typical mistake.</b> The sign applies to <b>minor</b>, not to the element ' +
-          K(texA(i, j)) + ': the attachment is not calculated from the element itself, but from everything else ' +
+          K(texA(i, j)) + ': the cofactor is not calculated from the element itself, but from everything else ' +
           'what is left when you cross it out.');
 
         if (llenas >= n * n) {
-          h += titulo('The attachment matrix and its transpose, side by side');
+          h += titulo('The cofactor matrix and its transpose, side by side');
           h += caja('Full Grid',
             '\\operatorname{Adj}(A) = ' + alg().matTex(adj) + ' \\qquad ' +
             '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(adjT));
           h += parrafo('The transpose is obtained by changing rows by columns: ' +
-            'the Attachment ' + K(texAdj(0, 1)) + ' of ' + K('\\operatorname{Adj}(A)') + ' go to the place ' +
+            'the Cofactor ' + K(texAdj(0, 1)) + ' of ' + K('\\operatorname{Adj}(A)') + ' go to the place ' +
             '(2, 1) of ' + K('\\operatorname{Adj}(A)^{t}') + '. This is the one that appears in the ' +
             'formula of the inverse, ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + '.');
           h += aviso('<b>Two agreements in circulation.</b> Some books call ' +
@@ -908,12 +908,12 @@
 
         h += S.kvs([
           'orden = <b>' + n + '</b>',
-          'attachments that must calcular = <b>' + (n * n) + '</b>',
+          'cofactors that must calcular = <b>' + (n * n) + '</b>',
           'casillas rellenas = <b>' + llenas + '</b>',
           '|A| = <b>' + numTxt(D) + '</b>',
           nomAdj(i, j) + ' = <b>' + numTxt(alg().adjunto(A, i, j)) + '</b>'
         ]);
-        h += parrafo('<b>For the exam.</b> Always write the attachments on your site and with the sign ' +
+        h += parrafo('<b>For the exam.</b> Always write the cofactors on your site and with the sign ' +
           'if you leave the signs for the end, it is almost certain that you will lose some. ' +
           'And remember that the determinant goes free: ' +
           K('|A| = ' + texA(0, 0) + texAdj(0, 0) + ' + ' + texA(0, 1) + texAdj(0, 1) + ' + \\ldots') +
@@ -943,7 +943,7 @@
         { id: 'ver', label: 'See the development of the chosen element', type: 'check', value: true, ancho: '15rem' },
         chips([
           {
-            txt: 'Order 3 · element from outside', tip: 'one zero: row by attachments of another row',
+            txt: 'Order 3 · element from outside', tip: 'one zero: row by cofactors of another row',
             set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 1, cj: 2, ver: true }
           },
           {
@@ -955,7 +955,7 @@
             set: { A: '4 6\n1 2', fi: 1, cj: 1, ver: true }
           },
           {
-            txt: 'Order 4', tip: 'with 16 attachments identity is still being fulfilled',
+            txt: 'Order 4', tip: 'with 16 cofactors identity is still being fulfilled',
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', fi: 3, cj: 1, ver: true }
           },
           {
@@ -963,7 +963,7 @@
             set: { A: '1 2 3\n2 4 6\n1 0 1', fi: 1, cj: 1, ver: true }
           },
           {
-            txt: 'Order 3 identity', tip: 'is its own attachment matrix',
+            txt: 'Order 3 identity', tip: 'is its own cofactor matrix',
             set: { A: '1 0 0\n0 1 0\n0 0 1', fi: 1, cj: 1, ver: true }
           },
           {
@@ -988,9 +988,9 @@
         var escalar = alg().matEscalar(alg().matIdentidad(n), D);
         var coincide = alg().matIgual(P, escalar);
 
-        var h = caja('Matrix A and its attachment matrix',
+        var h = caja('Matrix A and its cofactor matrix',
           'A = ' + alg().matTex(A) + ' \\qquad \\operatorname{Adj}(A) = ' + alg().matTex(adj));
-        h += caja('The transpose of the matrix of attachments',
+        h += caja('The transpose of the matrix of cofactors',
           '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(adjT));
 
         h += titulo('The product, actually');
@@ -1013,20 +1013,20 @@
           ' of the product is the row ' + K('i') + ' of ' + K('A') + ' multiplied by the column ' +
           K('j') + ' of ' + K('\\operatorname{Adj}(A)^{t}') + '. But the column ' + K('j') + ' of ' +
           'the transpose is the <b>row</b> ' + K('j') + ' of ' + K('\\operatorname{Adj}(A)') + ', is ' +
-          'say the row attachments ' + K('j') + ' of ' + K('A') + '. So that element is ' +
-          '<b>row i of A multiplied by the attachments of row j</b>:');
+          'say the row cofactors ' + K('j') + ' of ' + K('A') + '. So that element is ' +
+          '<b>row i of A multiplied by the cofactors of row j</b>:');
         h += op('\\left(A\\cdot\\operatorname{Adj}(A)^{t}\\right)_{ij} = ' +
           'a_{i1}A_{j1} + a_{i2}A_{j2} + \\cdots + a_{in}A_{jn}');
         h += S.tabla(['Case', 'What is Adding', 'How much it\'s worth', 'Subparagraph'], [
-          [K('i = j') + ' (diagonal)', 'elements of a row by <b>their own</b> attachments: ' +
+          [K('i = j') + ' (diagonal)', 'elements of a row by <b>their own</b> cofactors: ' +
             'is the development of the determinant by that row', K('|A| = ' + FT(D)),
-            'development by attachments (2.7)'],
-          [K('i \\ne j') + ' (fuera)', 'elements of a row by attachments of <b>another</b> row',
+            'development by cofactors (2.7)'],
+          [K('i \\ne j') + ' (fuera)', 'elements of a row by cofactors of <b>another</b> row',
             K('0'), 'the foreign row (2.7, applet <b>filaAjena</b>)']
         ]);
         h += parrafo('The off-diagonal case is exactly what you see in the applet ' +
           '<b>filaAjena</b> paragraph 2.7: multiply the elements of a line by ' +
-          'attachments <b>other</b> line always gives zero, because it is equivalent to developing the ' +
+          'cofactors <b>other</b> line always gives zero, because it is equivalent to developing the ' +
           'of a matrix that has <b>two equal rows</b>.');
 
         if (v.ver) {
@@ -1047,13 +1047,13 @@
             'Note that the negative summands are in parentheses: you never write ' +
             '«+ \u22123», sino «+ (\u22123)».');
           if (esDiag) {
-            h += bien('Being on the diagonal, the attachments of the <b>own</b> row ' +
+            h += bien('Being on the diagonal, the cofactors of the <b>own</b> row ' +
               (i + 1) + ': is the <b>development of the determinant by row ' + (i + 1) + '</b>, and by ' +
               'that comes out ' + K('|A| = ' + FT(D)) + '.');
             var dev = alg().desarrollo(A, 'fila', i);
             h += caja('The same development, seen as determinant', dev.tex);
           } else {
-            h += bien('When off the diagonal, the attachments of the row have been used ' + (j + 1) +
+            h += bien('When off the diagonal, the cofactors of the row have been used ' + (j + 1) +
               ' (a row <b>away</b>) with the elements of the row ' + (i + 1) + ': the result is ' +
               K('0') + '. It is the development of the determinant of the matrix that is obtained by putting the ' +
               'row ' + (i + 1) + ' of ' + K('A') + ' also in the place of the row ' + (j + 1) +
@@ -1104,8 +1104,8 @@
   var PASOS_INV = [
     'Step 1 · the determinant',
     'Step 2 · Is it different from zero?',
-    'Step 3 · the attachment matrix',
-    'Step 4 · transpose of the attachment matrix',
+    'Step 3 · the cofactor matrix',
+    'Step 4 · transpose of the cofactor matrix',
     'Step 5 · divide by the determinant',
     'Step 6 · check A·A⁻¹ = I'
   ];
@@ -1113,7 +1113,7 @@
   R.inversaDet = function (node) {
     return S.shell(node, 'Inverse by determinants, step by step',
       'The formula is ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + ' and it runs ' +
-      'always in the same order: determinant, check that it is not zero, matrix of attachments, ' +
+      'always in the same order: determinant, check that it is not zero, matrix of cofactors, ' +
       'transpose, divide. Type the matrix in rows: <code>1 2 3; 0 1 4; 5 6 0</code> (or a row ' +
       'per line; fractions such as <code>1/2</code> and decimals with commas such as <code>0.5</code> are valid. ' +
       'Use <b>Next</b> to advance one at a time, or <b>See all steps</b> to see them ' +
@@ -1155,7 +1155,7 @@
             set: { A: '4 6\n1 2', paso: 6 }
           },
           {
-            txt: 'Order 4', tip: 'sixteen attachments of order 3',
+            txt: 'Order 4', tip: 'sixteen cofactors of order 3',
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', paso: 6 }
           },
           {
@@ -1190,7 +1190,7 @@
           h += mal('<b>This matrix cannot have inverse: it is not square.</b> ' + S.esc(res.motivo));
           h += parrafo('The inverse must comply ' + K('A\\cdot A^{-1} = A^{-1}\\cdot A = I') +
             ', and for the two products to exist and give the same identity it takes so many ' +
-            'rows as columns. In addition, without being square it has neither determinant nor attachments.');
+            'rows as columns. In addition, without being square it has neither determinant nor cofactors.');
           h += pista('Remove a column or add a row, for example <code>1 2; 3 4</code>.');
           return h;
         }
@@ -1238,7 +1238,7 @@
         h += bien('<b>' + K('|A| = ' + FT(D) + ' \\ne 0') + '</b>: the matrix is <b>regular</b> and the ' +
           'inverse exists (and is unique). We can go on.');
         if (paso < 3) {
-          h += aviso('Press <b>Next</b> to build the attachment matrix.');
+          h += aviso('Press <b>Next</b> to build the cofactor matrix.');
           return h;
         }
 
@@ -1259,7 +1259,7 @@
         }
         h += S.tabla(['Cofactor', 'Place (base 1)', 'Sign', 'minor', 'Value'], filasAdj);
         if (paso < 4) {
-          h += aviso('Press <b>Next</b> to transpose the attachment matrix.');
+          h += aviso('Press <b>Next</b> to transpose the cofactor matrix.');
           return h;
         }
 
@@ -1357,7 +1357,7 @@
           var h0 = caja('Matrix A, of order ' + A0.f, alg().matTex(A0));
           h0 += aviso('<b>This recipe is only valid for order 2.</b> Your matrix is of order ' + A0.f +
             ', and there is no short recipe: you have to calculate the ' + (A0.f * A0.f) +
-            ' attachments, transpose and divide. Use the applet <b>Inverse by determinants, step to ' +
+            ' cofactors, transpose and divide. Use the applet <b>Inverse by determinants, step to ' +
             'step</b> for that case.');
           var rr = alg().inversaDet(A0);
           if (rr.existe) {
@@ -1365,7 +1365,7 @@
           } else {
             h0 += mal('In addition, this matrix is singular: ' + S.esc(rr.motivo));
           }
-          h0 += pista('Write an matrix of order 2, for example <code>4 6; 1 2 </code>.');
+          h0 += pista('Write a matrix of order 2, for example <code>4 6; 1 2 </code>.');
           return h0;
         }
         var A = A0;
@@ -1406,10 +1406,10 @@
         if (v.ver) {
           h += titulo('Does it match the general formula?');
           var res = alg().inversaDet(A);
-          h += caja('Matrix of attachments and their transpose',
+          h += caja('Matrix of cofactors and their transpose',
             '\\operatorname{Adj}(A) = ' + alg().matTex(res.adj) + ' \\qquad ' +
             '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(res.adjT));
-          h += parrafo('In order 2 the four attachments are loose numbers: ' +
+          h += parrafo('In order 2 the four cofactors are loose numbers: ' +
             K(texAdj(0, 0) + ' = ' + FT(res.adj.a[0][0])) + ', ' +
             K(texAdj(0, 1) + ' = ' + FT(res.adj.a[0][1])) + ', ' +
             K(texAdj(1, 0) + ' = ' + FT(res.adj.a[1][0])) + ' and ' +
@@ -1439,7 +1439,7 @@
           'inversa (2,2) = <b>' + numTxt(inv.a[1][1]) + '</b>'
         ]);
         h += parrafo('<b>Warning.</b> This recipe <b>no</b> is generalized: in order 3 it is not enough to ' +
-          'exchange and change signs. There you have to calculate the nine attachments, transpose and ' +
+          'exchange and change signs. There you have to calculate the nine cofactors, transpose and ' +
           'divide between the determinant.');
         return h;
       }, EJEMPLO));
@@ -1573,16 +1573,16 @@
         h += titulo('Three ways to say the same thing');
         h += S.tabla(['It\'s called like that...', 'Regular Matrix', 'Singular matrix'], [
           ['with the determinant', K('|A| \\ne 0'), K('|A| = 0')],
-          ['with the range', K('\\operatorname{rg}(A) = n') + ' (maximum rank)', K('\\operatorname{rg}(A) < n')],
+          ['with the rank', K('\\operatorname{rg}(A) = n') + ' (maximum rank)', K('\\operatorname{rg}(A) < n')],
           ['with the rows', 'the ' + K('n') + ' rows are <b>linearly independent</b>',
             'some row is a linear combination of the others'],
           ['with the inverse', 'exists ' + K('A^{-1}') + ' and is unique', 'there is no inverse']
         ]);
         h += parrafo('The four rows of the table are <b>itself</b> property seen from four ' +
           'sites. If one row depends on the others, when making zeros by Gauss a null row appears, ' +
-          'the Determinant Leaves ' + K('0') + ' and the low range: everything fits. In your matrix, ' +
+          'the Determinant Leaves ' + K('0') + ' and the low rank: everything fits. In your matrix, ' +
           K('\\operatorname{rg}(A) = ' + rg) + ' and the order is ' + K(String(n)) + ', ' +
-          (regular ? 'which match: maximum range.' : 'that don\'t match: Lack of range.'));
+          (regular ? 'which match: maximum rank.' : 'that don\'t match: Lack of rank.'));
         if (regular) {
           var res = alg().inversaDet(A);
           h += caja('And this is your inverse', 'A^{-1} = ' + alg().matTex(res.inv));
@@ -1662,9 +1662,9 @@
             h += mal('<b>No.</b> ' + K('|A| = ' + FT(dM)) + 'So the matrix is ' +
               (esRegular ? '<b>regular</b>: it has inverse.' : '<b>single</b>: it has no inverse.'));
             h += parrafo('<b>Why:</b> ' + (esRegular
-              ? 'sus ' + orden + ' the rows are linearly independent, the range is ' + orden +
+              ? 'sus ' + orden + ' the rows are linearly independent, the rank is ' + orden +
                 ' (the maximum) and the determinant is not nullified.'
-              : 'one row is a multiple of another, so the range is less than ' + orden +
+              : 'one row is a multiple of another, so the rank is less than ' + orden +
                 ' and the determinant is nullified. Always look for proportional rows before calculating.'));
           }
           h += caja('The Determinant, to See', '|A| = ' + alg().detTex(M) + ' = ' + FT(dM));
@@ -1689,7 +1689,7 @@
      7 · Tema 2.15 · inversa de una matriz con parámetro
      ================================================================== */
   R.inversaParam = function (node) {
-    return S.shell(node, 'Inverse of an matrix with parameter',
+    return S.shell(node, 'Inverse of a matrix with parameter',
       'Write the matrix by putting the letter of the parameter where it is needed: ' +
       '<code>1 1; 1 k 1; 1 k 1</code> (one row per line or separated by ‘;’). The elements can ' +
       'be numbers (<code>3</code>, <code>-2</code>, <code>1/2</code>) or expressions in the letter: ' +
@@ -1777,7 +1777,7 @@
           h += mal('The determinant is worth ' + K('0') + ' <b>for any value</b> of ' + K(letra) +
             ': this matrix is always singular and <b>never</b> has inverse.');
           h += parrafo('Look at the rows: some is a linear combination of the others whatever it is ' +
-            'the value of the parameter, so the range never becomes ' + K(String(n)) + '.');
+            'the value of the parameter, so the rank never becomes ' + K(String(n)) + '.');
           h += S.kvs([
             'orden = <b>' + n + '</b>',
             'parameter = <b>' + letra + '</b>',
@@ -1804,7 +1804,7 @@
               '<b class="ap-ko">has no inverse</b>'
             ];
           });
-          h += S.tabla(['Value of ' + letra, 'Determinant', 'Range', 'Reverse?'], filasR);
+          h += S.tabla(['Value of ' + letra, 'Determinant', 'Rank', 'Reverse?'], filasR);
         }
 
         h += titulo('Step 3 · for which values there is inverse');
@@ -1847,7 +1847,7 @@
         /* casos, tal como los da el motor */
         if (est.tabla && est.tabla.length) {
           h += titulo('Summary by case');
-          h += S.tabla(['Case', 'Determinant', 'Range', 'Reverse?', 'Explanation'],
+          h += S.tabla(['Case', 'Determinant', 'Rank', 'Reverse?', 'Explanation'],
             est.tabla.map(function (t) {
               var hay = (t.detTxt !== '0');
               return [
@@ -1882,7 +1882,7 @@
             var resK = alg().inversaDet(Ak);
             h += bien('To ' + K(letra + ' = ' + FT(k0)) + ' sale ' + K('|A| = ' + FT(dk) + ' \\ne 0') +
               ': the matrix is regular and yes has inverse.');
-            h += caja('Matrix of attachments and their transpose',
+            h += caja('Matrix of cofactors and their transpose',
               '\\operatorname{Adj}(A) = ' + alg().matTex(resK.adj) + ' \\qquad ' +
               '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(resK.adjT));
             h += caja('Reverse', 'A^{-1} = \\dfrac{1}{' + FT(dk) + '}' + alg().matTex(resK.adjT) +
@@ -1926,7 +1926,7 @@
     { id: 'det3', txt: 'Determinant of order 3 by Sarrus', ap: '2.3' },
     { id: 'det4', txt: 'Determinant of order 4 making zeros', ap: '2.9' },
     { id: 'rango', txt: 'Rank of a matrix', ap: '2.12' },
-    { id: 'adjunto', txt: 'Attachment of an element', ap: '2.6' },
+    { id: 'adjunto', txt: 'Cofactor of an element', ap: '2.6' },
     { id: 'inversa', txt: 'Inversely Determined', ap: '2.15' }
   ];
   function tipoTxt(id) {
@@ -1997,7 +1997,7 @@
       A = matNums(rnd, orden, orden, lim[0], lim[1]);
       i = dado(rnd, 0, orden - 1); j = dado(rnd, 0, orden - 1);
       e.A = A; e.i = i; e.j = j;
-      e.enunciado = 'Calculate the Attachment ' + K(texAdj(i, j)) + ', i.e. the attachment of the element ' +
+      e.enunciado = 'Calculate the Cofactor ' + K(texAdj(i, j)) + ', i.e. the cofactor of the element ' +
         'which is in the <b> row ' + (i + 1) + '</b> and the <b> column ' + (j + 1) + '</b>. ' +
         'Don\'t forget the sign.';
       e.tex = 'A = ' + alg().matTex(A, { marca: [[i, j]] });
@@ -2082,7 +2082,7 @@
       var res = alg().inversaDet(A);
       h += S.paso(1, 'Calculate the determinant:' + KD('|A| = ' + FT(res.det) + ' \\ne 0') +
         ' So the inverse exists.');
-      h += S.paso(2, 'Matrix of Attachments:' + KD('\\operatorname{Adj}(A) = ' + alg().matTex(res.adj)));
+      h += S.paso(2, 'Matrix of Cofactors:' + KD('\\operatorname{Adj}(A) = ' + alg().matTex(res.adj)));
       h += S.paso(3, 'We transpose it:' + KD('\\operatorname{Adj}(A)^{t} = ' + alg().matTex(res.adjT)));
       h += S.paso(4, 'And we divide by the determinant:' +
         KD('A^{-1} = \\dfrac{1}{' + FT(res.det) + '}' + alg().matTex(res.adjT) + ' = ' + alg().matTex(res.inv)));
@@ -2153,8 +2153,8 @@
           { txt: 'Order 2 easy', tip: 'for heating', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '', ver: false } },
           { txt: 'Sarrus', tip: 'determinants of Order 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '', ver: false } },
           { txt: 'Order 4 making zeros', tip: 'longest of the topic', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '', ver: false } },
-          { txt: 'Range', tip: 'rank for Minors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
-          { txt: 'Attachments', tip: 'an attachment with your sign', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
+          { txt: 'Rank', tip: 'rank for Minors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
+          { txt: 'Cofactors', tip: 'a cofactor with your sign', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
           { txt: 'Inversely Determined', tip: 'an element of inverse', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '', ver: false } },
           { txt: 'Difficult mixing', tip: 'everything and with larger numbers', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '', ver: false } },
           { txt: 'With the solution in sight', tip: 'to study the method', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '', ver: true } }
@@ -2240,15 +2240,15 @@
     { ap: '2.3', t: 'Order 3 Determinants: Sarrus' },
     { ap: '2.4', t: 'Properties of determinants' },
     { ap: '2.5', t: 'minor' },
-    { ap: '2.6', t: 'Attachment of an element' },
-    { ap: '2.7', t: 'Development by attachments of a line' },
+    { ap: '2.6', t: 'Cofactor of an element' },
+    { ap: '2.7', t: 'Development by cofactors of a line' },
     { ap: '2.8', t: 'Higher order determinants' },
     { ap: '2.9', t: 'The method of making zeros' },
     { ap: '2.10', t: 'Minors in a matrix' },
     { ap: '2.11', t: 'Rank of a matrix' },
     { ap: '2.12', t: 'Minor Ornate Rank' },
     { ap: '2.13', t: 'Determinants with parameter' },
-    { ap: '2.14', t: 'Matrix of attachments' },
+    { ap: '2.14', t: 'Matrix of cofactors' },
     { ap: '2.15', t: 'Inversely Determined' }
   ];
   var LETRAS = ['a', 'b', 'c', 'd'];
@@ -2351,21 +2351,21 @@
       c.chk = { clase: 'adjunto', A: A, i: i, j: j };
       c.explicacion = 'The cofactor is ' + K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. Here ' +
         K('(-1)^{' + (i + 1) + '+' + (j + 1) + '} = ' + (alg().signoAdj(i, j) > 0 ? '+1' : '-1')) +
-        ', so the attachment is worth ' + FT(alg().adjunto(A, i, j)) + '.';
+        ', so the cofactor is worth ' + FT(alg().adjunto(A, i, j)) + '.';
     } else if (q === 7) {
       c.tipo = 'opcion';
       c.enunciado = 'How much is the sum of the elements in the <b>first row</b> worth ' +
-        'multiplied by the attachments of the <b>second row</b>?';
+        'multiplied by the cofactors of the <b>second row</b>?';
       b = baraja(rnd, [
         'Okay ' + K('0') + ' always.',
         'Okay ' + K('|A|') + ' always.',
         'Okay ' + K('|A|') + ' if the matrix is regular.',
-        'It\'s worth the sum of the attachments from the second row.'
+        'It\'s worth the sum of the cofactors from the second row.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
-      c.explicacion = 'Multiply a line by the attachments of <b>another</b> line gives ' +
+      c.explicacion = 'Multiply a line by the cofactors of <b>another</b> line gives ' +
         'always ' + K('0') + ': equals to developing the determinant of a matrix with two rows ' +
-        'equals. Only when using the attachments of the <b>own</b> row Exit ' + K('|A|') + '. ' +
+        'equals. Only when using the cofactors of the <b>own</b> row Exit ' + K('|A|') + '. ' +
         'It\'s just what makes ' + K('A\\cdot\\operatorname{Adj}(A)^{t}') + ' it is a scalar matrix.';
       c.chk = { clase: 'opcion' };
     } else if (q === 8) {
@@ -2424,19 +2424,19 @@
         'cancels, children of order 2 are lowered; if any is not canceled, the rank is 2.';
     } else if (q === 12) {
       c.tipo = 'opcion';
-      c.enunciado = 'You\'re calculating the range for minor rows and you find a minor order ' +
+      c.enunciado = 'You\'re calculating the rank for minor rows and you find a minor order ' +
         '2 not null, but <b>all</b> its 3rd-order edges are nullified. What conclusion ' +
         'sacas?';
       b = baraja(rnd, [
-        'The range is exactly 2.',
-        'The range is 3.',
+        'The rank is exactly 2.',
+        'The rank is 3.',
         'You have to try another minor order 2.',
         'Nothing can be concluded.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
       c.explicacion = 'That is the criterion of the edges: if a minor of order ' + K('h') +
         ' it is not null and <b>all</b> minors of order ' + K('h+1') + ' and those who do have them are destroyed ' +
-        'the range is ' + K('h') + '. No need to look at the other kids.';
+        'the rank is ' + K('h') + '. No need to look at the other kids.';
       c.chk = { clase: 'opcion' };
     } else if (q === 13) {
       c.tipo = 'num';
@@ -2463,7 +2463,7 @@
       c.sol = alg().matAdjuntos(A).a[i][j];
       c.chk = { clase: 'adjM', A: A, i: i, j: j };
       c.explicacion = 'In the place (' + (i + 1) + ', ' + (j + 1) + ') of the ' +
-        K('\\operatorname{Adj}(A)') + ' go to Attachment ' + K(texAdj(i, j)) + ' of the element it occupies ' +
+        K('\\operatorname{Adj}(A)') + ' go to Cofactor ' + K(texAdj(i, j)) + ' of the element it occupies ' +
         'that same place in ' + K('A') + '. Only when <b>transpose</b> do they change places.';
     } else {
       c.tipo = 'num';
@@ -2658,7 +2658,7 @@
           'result of self-evaluation');
         if (aciertos === 15) {
           h += bien('<b>Fifteen out of fifteen.</b> You have the theme by the hand: determinants, rank, ' +
-            'attachments and inverse.');
+            'cofactors and inverse.');
         } else if (aciertos * 2 >= 15) {
           h += bien('<b>Approved</b>, but look down at the faults: everyone tells you what part ' +
             'it should be reviewed.');
@@ -2696,7 +2696,7 @@
           if (cq.chk && cq.chk.clase === 'inversa') {
             h += parrafo('You can use the applet <b>Inverse by determinants, step by step </b>.');
           } else if (cq.chk && (cq.chk.clase === 'adjunto' || cq.chk.clase === 'adjM' || cq.chk.clase === 'menor')) {
-            h += parrafo('You can use the applet <b>Building the attachment matrix </b>.');
+            h += parrafo('You can use the applet <b>Building the cofactor matrix </b>.');
           }
         }
         if (!hayFallos) {

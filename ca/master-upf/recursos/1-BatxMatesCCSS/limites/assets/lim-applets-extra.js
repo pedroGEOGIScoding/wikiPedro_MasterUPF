@@ -461,7 +461,7 @@
         vasym: polRoots(R.Q), oasym: [{ m: mExact, n: nn }],
         curves: [{ f: f }]
       });
-      h += step(note('La recta morada és la asímptota obliqua i les vermelles les verticals.'));
+      h += step(note('La recta morada és l’asímptota obliqua i les vermelles les verticals.'));
       return h;
     });
   };

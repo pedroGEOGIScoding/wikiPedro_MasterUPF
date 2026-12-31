@@ -82,28 +82,28 @@ A square matrix $A$ of order $n$ has inverse **if and only if** its rank is maxi
 $$
 A \text{ it is regular} \iff \operatorname{rg}(A) = n .
 $$
-Equivalently: $A$ has an inverse if and only if its $n$ rows are linearly independent, that is, if no null row appears when staggered.
+Equivalently: $A$ has an inverse if and only if its $n$ rows are linearly independent, that is, if no null row appears after row reduction.
 :::
 
 ::: {.callout-important}
-## Why the range has to be maximum
+## Why the rank has to be maximum
 
 **If $\operatorname{rg}(A) < n$, the inverse cannot exist.** To see it we use a product property: **the rows of a product $A\cdot B$ are linear combinations of the rows of $B$** (each row of the result is obtained by combining the rows of $B$ with the coefficients of the corresponding row of $A$). It follows that
 $$
 \operatorname{rg}(A\cdot B) \le \operatorname{rg}(A) \quad \text{and} \quad \operatorname{rg}(A\cdot B)\le \operatorname{rg}(B):
 $$
-a product cannot have more range than any of its factors. Now, yes $A$ had inverse would be fulfilled $A\cdot A^{-1} = I_n$, identity has a range $n$ (is staggered with $n$ pivots). Then
+a product cannot have more rank than any of its factors. Now, yes $A$ had inverse would be fulfilled $A\cdot A^{-1} = I_n$, identity has a rank $n$ (is in echelon form with $n$ pivots). Then
 $$
 n = \operatorname{rg}(I_n) = \operatorname{rg}(A\cdot A^{-1}) \le \operatorname{rg}(A),
 $$
-what Strength $\operatorname{rg}(A)=n$. If the range is lower, there is no inverse possible.
+what Strength $\operatorname{rg}(A)=n$. If the rank is lower, there is no inverse possible.
 
-**And if $\operatorname{rg}(A)=n$, the inverse exists.** We will see this constructively in the following section: the Gauss-Jordan method manufactures it. When the rank is maximum, staggering never produces a null row y you can always reach the identity; the matrix that appears on the other side is the inverse.
+**And if $\operatorname{rg}(A)=n$, the inverse exists.** We will see this constructively in the following section: the Gauss-Jordan method manufactures it. When the rank is maximum, row reduction never produces a null row y you can always reach the identity; the matrix that appears on the other side is the inverse.
 
-An intuitive reading: if the range is less than $n$, some row of $A$ is a linear combination of the others, so $A$ “loses information” when multiplying. And what is lost cannot be recovered: there is no matrix that undoes the operation.
+An intuitive reading: if the rank is less than $n$, some row of $A$ is a linear combination of the others, so $A$ “loses information” when multiplying. And what is lost cannot be recovered: there is no matrix that undoes the operation.
 :::
 
-### Applet · When does an matrix have an inverse? {.unnumbered}
+### Applet · When does a matrix have an inverse? {.unnumbered}
 
 Edit a square matrix and the panel calculates its rank, determinant, and verdict: regular or singular, explaining why a singular matrix cannot have inverse. Test matrix scenarios **almost unique** and see what happens when you change a single element: you will see that it is enough to modify a number so that the rank goes down and the inverse disappears, and that the rank and the determinant always give the same verdict.
 
@@ -179,7 +179,7 @@ The first is $z=0$ and $x=1$. The second: $t=\tfrac13$ and $y = -2t = -\tfrac23$
 $$
 A^{-1} = \begin{pmatrix} 1 & -\tfrac23 \\[2pt] 0 & \tfrac13 \end{pmatrix},
 $$
-the check is immediate. Notice two things: the inverse of an matrix of integers **does not have to have integer elements**, and the inverse of an upper triangular matrix returns to be upper triangular. The latter is not coincidental and can be reasoned by looking at the system: the $0$ of the position $(2,1)$ forces it $z=0$.
+the check is immediate. Notice two things: the inverse of a matrix of integers **does not have to have integer elements**, and the inverse of an upper triangular matrix returns to be upper triangular. The latter is not coincidental and can be reasoned by looking at the system: the $0$ of the position $(2,1)$ forces it $z=0$.
 
 ### Example solved 3 · When the inverse does not exist
 
@@ -196,11 +196,11 @@ $$
 $$
 and there is no solution: the second equation is twice the first on its left side, so it would require both $x+2z = 1$ and $x+2z = 0$. The system is **inconsistent** and therefore **$A$ has no inverse**: it is singular.
 
-This was predictable without any account being made. The second row of $A$ is twice the first, so $\operatorname{rg}(A) = 1 < 2$ and the rank criterion already dictated judgment. That is why it is convenient **calculate the Range First**: if it’s not maximal, the exercise ends there, and that’s the complete answer.
+This was predictable without any account being made. The second row of $A$ is twice the first, so $\operatorname{rg}(A) = 1 < 2$ and the rank criterion already dictated judgment. That is why it is convenient **calculate the Rank First**: if it’s not maximal, the exercise ends there, and that’s the complete answer.
 
 ### Applet · The inverse by definition {.unnumbered}
 
-The panel poses $A\cdot X = I$ with the unknowns of $X$ for an matrix of order $2$, shows the symbolic product, separates the system of four equations in the two systems from two unknowns, solves them step by step and then checks that as well $X\cdot A = I$. Try a singular matrix and see at what exact moment the system becomes inconsistent: there is the reason that the inverse does not exist.
+The panel poses $A\cdot X = I$ with the unknowns of $X$ for a matrix of order $2$, shows the symbolic product, separates the system of four equations in the two systems from two unknowns, solves them step by step and then checks that as well $X\cdot A = I$. Try a singular matrix and see at what exact moment the system becomes inconsistent: there is the reason that the inverse does not exist.
 
 ::: {#panel-inversaDef .applet-panel data-applet-mtx="inversaDef"}
 :::
@@ -210,7 +210,7 @@ The panel poses $A\cdot X = I$ with the unknowns of $X$ for an matrix of order $
 If the direct method is applied to a general matrix of order $2$, the result is a formula that should be memorized because it saves a lot of time.
 
 ::: {.callout-note}
-## Reverse of an matrix of order 2
+## Reverse of a matrix of order 2
 
 If $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ and $ad - bc \neq 0$ then
 $$
@@ -330,7 +330,7 @@ With this idea, very recognizable applications are built. In classical cryptogra
 
 between the matrices **there is no division**; his role is played by the **inverse Matrix**. A square matrix $A$ of order $n$ is **regular** if it exists $A^{-1}$ of the same order with $A\cdot A^{-1} = A^{-1}\cdot A = I_n$, and is **singular** if it does not exist. Only square matrices can have inverse, and not all of them have inverse. When it exists, it is **unique**, as demonstrated in three lines with the associative and the neutral.
 
-The existence criterion is expressed with the range: $A$ it has inverse if and only if $\operatorname{rg}(A) = n$, that is, if its rows are linearly independent and when staggered no null row appears. The profound reason is that a product can have no more rank than its factors, and identity has maximum rank.
+The existence criterion is expressed with the rank: $A$ it has inverse if and only if $\operatorname{rg}(A) = n$, that is, if its rows are linearly independent and after row reduction no null row appears. The profound reason is that a product can have no more rank than its factors, and identity has maximum rank.
 
 To calculate it you can use the **definition**: it is called $X$ in reverse, it is raised $A\cdot X = I$ and the $n$ systems that appear are solved, one per column; if any is inconsistent, the inverse does not exist. In the **order 2** there is a shortcut that should be memorized:
 $$
@@ -359,7 +359,7 @@ $A\cdot B = \begin{pmatrix} 6-5 & -10+10 \\ 3-3 & -5+6 \end{pmatrix} = \begin{pm
 
 The first one, $ad-bc = 8-7 = 1$, then the inverse is $\begin{pmatrix} 2 & -7 \\ -1 & 4\end{pmatrix}$.
 
-For the second, $ad-bc = 6-6 = 0$: the matrix is **singular** and has no inverse. It was seen with the naked eye, because the first row is triple the second and therefore the range is $1$.
+For the second, $ad-bc = 6-6 = 0$: the matrix is **singular** and has no inverse. It was seen with the naked eye, because the first row is triple the second and therefore the rank is $1$.
 :::
 
 **3 (basic).** Can you have inverse matrix $\begin{pmatrix} 1 & 0 & 2 \\ 3 & 1 & 4 \end{pmatrix}$? Reason the answer.

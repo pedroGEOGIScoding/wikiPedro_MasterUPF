@@ -744,20 +744,20 @@
             'i ' + (n - 1) + ' columnes',
             alfaTxt(i1, j1) + ' = ' + NT(men)
           ],
-          pie: 'en verd, la submatriz que sobreviu; en gris, la fila i la columna ratllades',
+          pie: 'en verd, la submatriu que sobreviu; en gris, la fila i la columna ratllades',
           label: 'Fila i columna ratllades per al menor complementari',
           cap: 'Fes clic a qualsevol cel·la de la figura per a canviar de posició. L\'element ' +
             K(aTex(i1, j1)) + ' <b>no</b> forma part del seu propi menor complementari.'
         });
 
         h += titulo('La submatriu que queda i el seu determinant');
-        h += caja('Submatriz d\'ordre ' + (n - 1) + ' (s\'ha suprimit la fila ' + i1 + ' i la columna ' + j1 + ')',
+        h += caja('Submatriu d\'ordre ' + (n - 1) + ' (s\'ha suprimit la fila ' + i1 + ' i la columna ' + j1 + ')',
           S.matTex(sub2));
         h += figMatriz(sub2, {
           cw: 100, ch: 68,
           titulo: 'La submatriu d\'ordre ' + (n - 1) + ', ja sola',
           notas: ['el seu determinant és', alfaTxt(i1, j1) + ' = ' + NT(men)],
-          pie: 'les files i les columnes es renumeran des d\'1 en la submatriz',
+          pie: 'les files i les columnes es renumeran des d\'1 en la submatriu',
           label: 'Submatriu del menor complementari',
           cap: 'Ull: dins de la submatriu els índexs tornen a començar en 1, però el nom del menor ' +
             'conserva la posició original ' + K(alfaTex(i1, j1)) + '.'
@@ -816,7 +816,7 @@
       'Cada element de la matriu té el seu propi menor complementari, així que una matriu d\'ordre ' +
       K('n') + ' té ' + K('n^2') + ' menors complementaris. Aquí hi ha tots, col·locats <b>a la ' +
       'posició de l\'element al qual corresponen</b>. ' + EJEMPLO + ' <b>Fes clic a una casella</b> de la ' +
-      'reixeta (o mou els deslizadores) i a dalt es ressalta la submatriz de la qual sali aquest menor. ' +
+      'reixeta (o mou els deslizadores) i a dalt es ressalta la submatriu de la qual sali aquest menor. ' +
       'Els índexs van <b>des d\'1</b>.',
       [
         {
@@ -1270,7 +1270,7 @@
             'signo = ' + signoTxt(sg),
             ATxt(i1, j1) + ' = ' + NT(adj)
           ],
-          pie: 'la submatriz verda és la mateixa en els dos casos: l\'única cosa que canvia és el signe',
+          pie: 'la submatriu verda és la mateixa en els dos casos: l\'única cosa que canvia és el signe',
           label: 'Submatriu comú al menor i a l\'adjunt',
           cap: 'Fes clic a una altra cel·la per a comparar en una altra posició.'
         });
@@ -1300,7 +1300,7 @@
         }
         h += M.tabla(['', 'Menor complementari', 'Adjunt'], [
           ['Notació', K(alfaTex(i1, j1)), K(ATex(i1, j1))],
-          ['Definició', 'determinant de la submatriz', K('(-1)^{i+j} \\cdot \\alpha_{ij}')],
+          ['Definició', 'determinant de la submatriu', K('(-1)^{i+j} \\cdot \\alpha_{ij}')],
           ['Porta signe?', 'no', 'sí, el del tauler'],
           ['Valor aquí', K(FT(men)), K(FT(adj))],
           ['Coincideixen?', sg === 1 ? 'sí, perquè ' + K('i+j') + ' és parell'

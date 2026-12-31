@@ -409,7 +409,7 @@
           { txt: 'Inverse with fractions · det = 2', tip: 'appear 1/2 y −3/2', set: { A: '4 6\n1 2' } },
           { txt: 'Almost unique · det = −1', tip: 'about to lose the inverse', set: { A: '1 2\n3 5' } },
           { txt: 'Singular · proportional rows', tip: 'F₂ = 2F₁, det = 0', set: { A: '1 2\n2 4' } },
-          { txt: 'Unique 3×3 · F₃ = F₁ + F₂', tip: 'rank 2 in an matrix of order 3', set: { A: '1 2 3\n2 1 0\n3 3 3' } },
+          { txt: 'Unique 3×3 · F₃ = F₁ + F₂', tip: 'rank 2 in a matrix of order 3', set: { A: '1 2 3\n2 1 0\n3 3 3' } },
           { txt: 'Regular 3×3', tip: 'det other than 0', set: { A: '1 2 3\n0 1 4\n5 6 0' } },
           { txt: 'Order 3 identity', tip: 'it is its own inverse', set: { A: '1 0 0\n0 1 0\n0 0 1' } },
           { txt: 'Triangular with a 0 on the diagonal', tip: 'det = 0 aunque parezca inofensiva', set: { A: '2 5 1\n0 0 7\n0 0 3' } },
@@ -452,7 +452,7 @@
         h += caja('Calculation of the determinant', DP.tex);
         h += M.resultado(K('\\det(A) = ' + FT(D)), 'determinant of the matrix');
 
-        h += titulo('Step 2 · the range');
+        h += titulo('Step 2 · the rank');
         var RP = alg().rangoPasos(A);
         h += parrafo('Stepping by Gauss ' + K(String(RP.rango)) + ' non-null row(s), ' +
           'so ' + K('\\operatorname{rg}(A) = ' + r) + '. The rank of an order matrix ' + n +
@@ -501,7 +501,7 @@
             n + ' pivots. We would have ' + K(n + ' \\le ' + r) + 'It\'s fake.', 'ap-paso-clave');
           h += M.paso(4, 'Contradiction: that ' + K('X') + ' does not exist. A matrix with rows ' +
             'the dependents “lose information” and that loss cannot be undone by multiplying.', 'ap-paso-clave');
-          h += parrafo('In other words: when staggered a row of zeros appears, and no operation ' +
+          h += parrafo('In other words: after row reduction a row of zeros appears, and no operation ' +
             'elementary can convert a row of zeros into a row of the identity.');
         }
 
@@ -542,7 +542,7 @@
         chips([
           { txt: 'Reverse whole · det = 1', tip: 'everything comes out round', set: { A: '2 1\n1 1' } },
           { txt: 'Inverse with fractions · det = 2', tip: 'appear 1/2 y −3/2', set: { A: '4 6\n1 2' } },
-          { txt: 'With a null element', tip: 'staggered output system', set: { A: '3 0\n2 1' } },
+          { txt: 'With a null element', tip: 'row-reduced output system', set: { A: '3 0\n2 1' } },
           { txt: 'With negative numbers', tip: 'beware of Signs', set: { A: '-1 2\n3 -4' } },
           { txt: 'Fractional entries', tip: 'the starting matrix already brings fractions', set: { A: '1/2 3\n0 -2' } },
           { txt: 'Singular · inconsistent systems', tip: 'F₂ = 2F₁, there is no inverse', set: { A: '1 2\n2 4' } },
@@ -567,7 +567,7 @@
           } else {
             h += mal('In addition, this matrix is singular: ' + M.texifica(iv.motivo));
           }
-          h += parrafo('Write an matrix of order 2, for example <code>2 1; 1 1</code>, to see the ' +
+          h += parrafo('Write a matrix of order 2, for example <code>2 1; 1 1</code>, to see the ' +
             'complete approach with ' + K('x,\\,y,\\,z,\\,t') + '.');
           return h;
         }
@@ -624,7 +624,7 @@
           });
           if (G.rango < 2) {
             incompatible = true;
-            h += mal('This system <b> has no single solution</b>: when staggered has remained a row of ' +
+            h += mal('This system <b> has no single solution</b>: after row reduction has remained a row of ' +
               'zeros in the coefficient part. The Matrix ' + K('A') + ' it is singular and the ' +
               'unknowns ' + K(S.inc[0]) + ' and ' + K(S.inc[1]) + ' they cannot be determined.');
             sols.push(null);
@@ -722,7 +722,7 @@
               ? caja('The right thing for this order: Gauss-Jordan', 'A^{-1} = ' + alg().matTex(iv.inv))
               : aviso(M.texifica(iv.motivo));
           }
-          h += parrafo('Write an matrix of order 2, for example <code>4 6; 1 2 </code>.');
+          h += parrafo('Write a matrix of order 2, for example <code>4 6; 1 2 </code>.');
           return h;
         }
 
@@ -762,7 +762,7 @@
         h += titulo('Step 3 · the formula matrix');
         h += parrafo('Interchange ' + K('a') + ' and ' + K('d') + ' (the main diagonal) and ' +
           'change the sign to ' + K('b') + ' y a ' + K('c') + ' (The Secondary Diagonal). This matrix is the ' +
-          '<b>transposed Attachment</b>, for now, it is enough to remember the drawing.');
+          '<b>transposed Cofactor</b>, for now, it is enough to remember the drawing.');
         h += caja('Exchange and change signs',
           '\\left(\\begin{array}{cc} d & -b \\\\ -c & a \\end{array}\\right) = ' + alg().matTex(res.adjunta));
 
@@ -860,7 +860,7 @@
           { txt: 'Order 3 · Single (F₃ = F₁ + F₂)', tip: 'a null row appears', set: { A: '1 2 3\n2 1 0\n3 3 3', modo: 'auto' }, extra: limpia },
           { txt: 'Order 2 · singular', tip: 'proportional Rows', set: { A: '1 2\n2 4', modo: 'auto' }, extra: limpia },
           { txt: 'We need to swap rows', tip: 'the first pivot is 0', set: { A: '0 1 2\n1 0 3\n4 -3 8', modo: 'auto' }, extra: limpia },
-          { txt: 'Order 4 · triangular', tip: 'longer staggered', set: { A: '1 2 0 1\n0 1 3 0\n0 0 1 2\n0 0 0 1', modo: 'auto' }, extra: limpia },
+          { txt: 'Order 4 · triangular', tip: 'longer in echelon form', set: { A: '1 2 0 1\n0 1 3 0\n0 0 1 2\n0 0 0 1', modo: 'auto' }, extra: limpia },
           { txt: 'Identity · nothing to do', tip: 'it is now in its final form', set: { A: '1 0 0\n0 1 0\n0 0 1', modo: 'auto' }, extra: limpia },
           {
             txt: 'Practice in manual', tip: 'you start the process',
@@ -872,7 +872,7 @@
         var A = leeCuadrada(v.A, 'the A matrix', 4);
         var n = A.f;
         if (n < 2) {
-          throw Error('Write an matrix of order 2, 3 or 4. An matrix of order 1 is a single number: ' +
+          throw Error('Write a matrix of order 2, 3 or 4. A matrix of order 1 is a single number: ' +
             'its inverse is its inverse and no method is needed. Try 2 1; 1 1.');
         }
         var amp0 = alg().matPegada(A, alg().matIdentidad(n));
@@ -1304,7 +1304,7 @@
       return {
         rotulo: 'You have written ' + K('A-1') + ' instead of ' + K('A-I'),
         texto: 'The "one" of the product of matrices is <b>identity Matrix</b> ' + K('I') + '. ' +
-          'You can\'t subtract the number 1 from an matrix: the correct common factor is ' + K('A - I') +
+          'You can\'t subtract the number 1 from a matrix: the correct common factor is ' + K('A - I') +
           'because ' + K('X = IX') + '.'
       };
     }

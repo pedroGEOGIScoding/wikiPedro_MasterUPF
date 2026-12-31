@@ -256,7 +256,7 @@
       ],
       seguro(function (v) {
         var I = S.parseInec(v.inec);
-        var x0 = leeNum(v.px, 'L\'abscisa del punt de prova');
+        var x0 = leeNum(v.px, 'L\'abscissa del punt de prova');
         var y0 = leeNum(v.py, 'L\'ordenada del punt de prova');
         var h = '';
 
@@ -397,7 +397,7 @@
           throw Error('Amb una sola inequació tens un semiplà, no un recinte. Escriu almenys dos ' +
             'línies, per exemple:\nx>=0\ny>=0\nx+y<=6');
         }
-        var x0 = leeNum(v.px, 'L\'abscisa del punt'), y0 = leeNum(v.py, 'L\'ordenada del punt');
+        var x0 = leeNum(v.px, 'L\'abscissa del punt'), y0 = leeNum(v.py, 'L\'ordenada del punt');
         var h = '';
 
         /* --- el sistema en LaTeX --- */

@@ -942,7 +942,7 @@
             { lab: 'P(D)', valor: fVal(pD), txt: fracTxt(pD) + ' = ' + nc(fVal(pD), 4), color: COL.azul,
               nota: 'tota la mostra: ' + tab2 + ' de ' + tot },
             { lab: 'P(D | M)', valor: ct / (chicas || 1), txt: fracTxt(razon(ct, chicas, 'les noies')) +
-              ' = ' + nc(ct / (chicas || 1), 4), color: COL.morado, nota: ct + ' de ' + chicas + ' chicas' },
+              ' = ' + nc(ct / (chicas || 1), 4), color: COL.morado, nota: ct + ' de ' + chicas + ' noies' },
             { lab: 'P(D | H)', valor: ht / (chicos || 1), txt: fracTxt(razon(ht, chicos, 'els nois')) +
               ' = ' + nc(ht / (chicos || 1), 4), color: COL.teal, nota: ht + ' de ' + chicos + ' chicos' },
             { lab: 'P(M | D)', valor: fVal(pChicaD), txt: fracTxt(pChicaD) + ' = ' + nc(fVal(pChicaD), 4),

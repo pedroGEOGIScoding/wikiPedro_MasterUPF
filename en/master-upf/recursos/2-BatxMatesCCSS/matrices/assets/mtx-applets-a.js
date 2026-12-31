@@ -479,7 +479,7 @@ return S.shell(node, 'Dimension and elements of a matrix',
           { txt: 'rectangular 5×2', set: { modo: 'posicion', f: 5, c: 2, i: 4, j: 2 } },
           { txt: 'my matrix with fractions', tit: 'The elements do not have to be whole',
             set: { modo: 'propia', txt: '1/2 3 -2; 0 -1/4 5', i: 1, j: 3 } },
-          { txt: 'sales table 3×4', tit: 'An matrix is an ordered data table',
+          { txt: 'sales table 3×4', tit: 'A matrix is an ordered data table',
             set: { modo: 'propia', txt: '12 15 9 20; 8 11 14 6; 21 17 13 19', i: 2, j: 4 } }
         ])
       ],
@@ -763,7 +763,7 @@ return S.shell(node, 'matrices defined by a formula',
     for (i = 1; i < g.length; i++) {
       if (g[i].length !== n) {
         throw Error('En ' + nombre + ' row 1 has ' + n + ' elements and row ' + (i + 1) +
-          ' tiene ' + g[i].length + '. All rows in an matrix must have the same number ' +
+          ' tiene ' + g[i].length + '. All rows in a matrix must have the same number ' +
           'of elements: write for example x 2; 3 y.');
       }
     }
@@ -1035,8 +1035,8 @@ return S.shell(node, 'Matrix Sorter',
           pie: 'Dimension ' + A.f + ' × ' + A.c + (cl.cuadrada ? ' · traza ' + llano(cl.traza) : ''),
           label: 'Matrix to be sorted',
           cap: 'Dimension $' + S.dimTex(A) + '$' + (cl.cuadrada
-            ? ', determinant $\\det(A) = ' + FT(cl.det) + '$ and range $\\operatorname{rg}(A) = ' + cl.rango + '$.'
-            : ' and range $\\operatorname{rg}(A) = ' + cl.rango + '$.')
+            ? ', determinant $\\det(A) = ' + FT(cl.det) + '$ and rank $\\operatorname{rg}(A) = ' + cl.rango + '$.'
+            : ' and rank $\\operatorname{rg}(A) = ' + cl.rango + '$.')
         });
 
         if (reto && !destapa) {
@@ -1087,7 +1087,7 @@ return S.shell(node, 'Matrix Sorter',
 
         h += rejilla2([
           tarjeta('Dimension and elements', '<p>' + cl.razones.dimension + '</p>'),
-          tarjeta('Range', '<p>' + cl.razones.rango + '</p>')
+          tarjeta('Rank', '<p>' + cl.razones.rango + '</p>')
         ]);
         if (cl.cuadrada) {
           h += rejilla2([
@@ -1273,7 +1273,7 @@ return S.shell(node, 'Transposition of matrices',
           titulo: 'The Row ' + i + ' a is the column ' + i + ' at',
           subtitulo: 'A es ' + A.f + ' × ' + A.c + ' and At is ' + At.f + ' × ' + At.c,
           pie: 'Row ' + i + ' from A: ' + A.a[i - 1].map(function (x) { return llano(x); }).join('  '),
-          label: 'An matrix and its transpose, with the corresponding row and column highlighted',
+          label: 'A matrix and its transpose, with the corresponding row and column highlighted',
           cap: 'The elements comply $(A^t)_{ji} = a_{ij}$: the one in the row $i$ and the column $j$ ' +
             'go to row $j$ and column $i$.'
         });

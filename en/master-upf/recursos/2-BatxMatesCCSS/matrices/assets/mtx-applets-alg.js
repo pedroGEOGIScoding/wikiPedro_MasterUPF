@@ -474,7 +474,7 @@
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
       throw Error('Only the square matrices have a determinant: this is ' + M.f + '×' + M.c +
-        '. To discuss a system with different number of equations and unknowns use the range (S.range).');
+        '. To discuss a system with different number of equations and unknowns use the rank.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -581,7 +581,7 @@
       return {
         tipo: 'punto', x: x, y: y, det: d,
         tex: puntoTex(x, y),
-        texto: 'The line lines are drying: they are cut in a single point.'
+        texto: 'The lines are drying: they are cut in a single point.'
       };
     }
     var e1 = A.a.por(B.c).menos(B.a.por(A.c));
@@ -1398,7 +1398,7 @@
     var tipo = opts.tipo || 'cualquiera';
     var CUAD = ['simetrica', 'antisimetrica', 'triangular', 'diagonal', 'regular', 'singular', 'escalar', 'identidad'];
     if (CUAD.indexOf(tipo) >= 0 && f !== c) {
-      throw Error('An matrix of type «' + tipo + '» is square: ask for the same number of rows ' +
+      throw Error('A matrix of type «' + tipo + '» is square: ask for the same number of rows ' +
         'and columns (you have requested ' + f + '×' + c + ').');
     }
     function num() {
@@ -1692,7 +1692,7 @@
         : 'No, its determinant is $' + fTex(r.det) + ' \\ne 0$, then it is regular and has inverse.';
       z.traza = 'The trace is the sum of the main diagonal: $\\operatorname{tr}(A) = ' + fTex(r.traza) + '$.';
     }
-    z.rango = 'The range is $\\operatorname{rg}(A) = ' + r.rango + '$: is the number of rows ' +
+    z.rango = 'The rank is $\\operatorname{rg}(A) = ' + r.rango + '$: is the number of rows ' +
       'linearly independent, and always follows $\\operatorname{rg}(A) \\le \\min(' + f + ',\\ ' + c + ') = ' +
       Math.min(f, c) + '$.';
     r.razones = z;
@@ -1993,7 +1993,7 @@
     return {
       dependiente: true, coef: coef, tex: tx,
       explicacion: 'Yes: the row $F_{' + (idx + 1) + '}$ is a linear combination of the others, with ' +
-        '$' + tx + '$. By not providing new information, it can be deleted without changing the range.'
+        '$' + tx + '$. By not providing new information, it can be deleted without changing the rank.'
     };
   }
   /* Filas independientes (por orden) y dependencias de las demás */
@@ -2038,7 +2038,7 @@
       pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango,
       filasNulas: nulas,
       cota: Math.min(A.f, A.c),
-      resumen: 'They are staggered ' + G.rango + ' row' + (G.rango === 1 ? '' : 's') +
+      resumen: 'They are in echelon form ' + G.rango + ' row' + (G.rango === 1 ? '' : 's') +
         ' non-null' + (G.rango === 1 ? '' : 's') + ' and ' + nulas.length + ' row' +
         (nulas.length === 1 ? '' : 's') + ' zero' + (nulas.length === 1 ? '' : 's') +
         ', then $\\operatorname{rg}(A) = ' + G.rango + '$.'
@@ -2082,20 +2082,20 @@
       return {
         M: A, valida: true, error: null,
         tex: 'F_{' + (i + 1) + '} \\leftrightarrow F_{' + (j + 1) + '}',
-        desc: 'Swap the rows ' + (i + 1) + ' and ' + (j + 1) + '. The range does not change.'
+        desc: 'Swap the rows ' + (i + 1) + ' and ' + (j + 1) + '. The rank does not change.'
       };
     }
     if (tipo === 'multiplicar') {
       try { k = F(op.k); } catch (e) { return malo(e.message); }
       if (cero(k)) {
         return malo('Multiplying a row by 0 is NOT an elementary operation: the row becomes ' +
-          'the null row and the range can go down. The number by which you multiply must be other than 0.');
+          'the null row and the rank can go down. The number by which you multiply must be other than 0.');
       }
       for (c2 = 0; c2 < A.c; c2++) A.a[i][c2] = A.a[i][c2].por(k);
       return {
         M: A, valida: true, error: null,
         tex: 'F_{' + (i + 1) + '} \\to ' + (igualF(k, F1()) ? '' : fTex(k)) + 'F_{' + (i + 1) + '}',
-        desc: 'Multiply the row ' + (i + 1) + ' by $' + fTex(k) + ' \\ne 0$. The range does not change.'
+        desc: 'Multiply the row ' + (i + 1) + ' by $' + fTex(k) + ' \\ne 0$. The rank does not change.'
       };
     }
     if (!existe(j)) return malo(noExiste('The row Fj that is added', op.j));
@@ -2112,7 +2112,7 @@
       M: A, valida: true, error: null,
       tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sgn + cuerpo + 'F_{' + (j + 1) + '}',
       desc: 'To the line ' + (i + 1) + ' we add ' + (cero(k) ? '0 times' : '$' + fTex(k) + '$ times') +
-        ' the row ' + (j + 1) + '. The range does not change.'
+        ' the row ' + (j + 1) + '. The rank does not change.'
     };
   }
 
@@ -2255,7 +2255,7 @@
       condicion: cond,
       rango: generico,
       explicacion: 'In the general case there is a minor ' + generico + ' other than zero, ' +
-        'so the range is the maximum possible here: $\\operatorname{rg}(A) = ' + generico + '$.'
+        'so the rank is the maximum possible here: $\\operatorname{rg}(A) = ' + generico + '$.'
     });
     var tex = criticos.length
       ? '\\operatorname{rg}(A) = ' + generico + ' \\text{ if } ' + cond + '; \\quad ' +

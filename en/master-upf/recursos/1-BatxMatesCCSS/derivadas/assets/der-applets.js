@@ -1182,7 +1182,7 @@
   reg('secantes', function (node) {
     var out = shell(node, 'Applet · From secants to tangent', [
       'Move the slider ' + T('h') + ' and watch as the secant turns until it leans on the curve.',
-      'It starts with <code>x^2</code> in <code>a = 1</code>. With ' + T('h=1') + ' the secant is pending ' +
+      'It starts with <code>x^2</code> in <code>a = 1</code>. With ' + T('h=1') + ' the secant has slope ' +
       T('3') + '; by reducing ' + T('h') + ' approaching a ' + T('2') + ', which is ' + T("f'(1)") + '.',
       'Test with <code>sin(x)</code> in <code>a = 0</code>: the slope tends to ' + T('1') + '. Surprising and true.',
       'Put him in ' + T('h') + ' negative: the secant comes from the other side and ends on the same line. That is the limit exists.',
@@ -1206,7 +1206,7 @@
       h += step('Earring of the secant ' + T('PQ') + ': ' +
         TD('m_{\\text{sec}}=\\dfrac{f(' + par(a) + '+h)-f(' + par(a) + ')}{h}=\\dfrac{' +
         nt(fb - fa) + '}{' + nt(hv) + '}=' + nt(msec)));
-      h += step(key('Pending the tangent: ') + T("f'(" + par(a) + ')=' + nt(mtan)) +
+      h += step(key('Slope of the tangent: ') + T("f'(" + par(a) + ')=' + nt(mtan)) +
         '. Current variance: ' + T(nt(Math.abs(msec - mtan), 5)) + '.');
       if (Math.abs(msec - mtan) < 0.01) {
         h += step(ok('With this ') + T('h') + ok(' the secant and the tangent are almost no longer distinguished.') +
@@ -1263,7 +1263,7 @@
 
       h += step('Tangency point: ' + T('a=' + qt(a)) + ', ' +
         key(T('f(' + par(a) + ')=' + nt(fa))) + '. It is the ' + key('altura') + '.');
-      h += step('Pending: ' + key(T("f'(" + par(a) + ')=' + nt(m))) + '. It is the ' + key('inclination') + '.');
+      h += step('Slope: ' + key(T("f'(" + par(a) + ')=' + nt(m))) + '. It is the ' + key('inclination') + '.');
       h += step('Point-slope form: ' +
         TD('y-' + par(fa) + '=' + par(m) + '\\left(x-' + par(a) + '\\right)'));
       h += step(key('Line tangent: ') + TD('y=' + lineT(m, fa - m * a)));

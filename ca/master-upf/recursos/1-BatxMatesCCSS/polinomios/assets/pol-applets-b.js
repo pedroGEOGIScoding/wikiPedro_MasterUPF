@@ -119,7 +119,7 @@
       label: 'Gràfica d\'un polinomi amb les seves arrels marcades',
       cap: cap
     }) + S.leyenda([
-      [COL.rojo, 'Multiplicitat <b>impar</b>: la gràfica <b>travessa</b> l\'eix X.'],
+      [COL.rojo, 'Multiplicitat <b>senar</b>: la gràfica <b>travessa</b> l\'eix X.'],
       [COL.morado, 'Multiplicitat <b>parell</b>: la gràfica <b>rebota</b> i no canvia de signe.']
     ]);
   }

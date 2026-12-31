@@ -679,7 +679,7 @@
       'triar <b>h files</b> i <b>h columnes</b> qualssevol. La matriu de partida <b>no s\'ha de fer ' +
       'quadrada</b>: l\'única cosa que ha de ser quadrat és el que es tria. ' + EJ_MAT + ' ' + EJ_IDX +
       ' Tria l\'ordre ' + K('h') + ' i escriu quines files i quines columnes prens: la figura ressalta la ' +
-      'submatriz dins de la matriu completa i sota apareix aquest menor amb el seu valor.',
+      'submatriu dins de la matriu completa i sota apareix aquest menor amb el seu valor.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 4,
@@ -740,7 +740,7 @@
         ]);
         h1 += parrafo('He pres les files <b>' + lista1(fil) + '</b> i les columnes <b>' + lista1(col) +
           '</b>. Amb aquestes ' + h + ' ' + plural(h, 'fila') + ' i aquestes ' + h + ' ' + plural(h, 'columna') +
-          ' es forma una submatriz quadrada d\'ordre ' + h + ', i el seu determinant és el menor.');
+          ' es forma una submatriu quadrada d\'ordre ' + h + ', i el seu determinant és el menor.');
         h1 += caja('Submatriu triada', cap().matTex(Msub));
         h1 += caja('Menor d\'ordre ' + h, cap().detTex(Msub) + ' = ' + FT(val));
         h1 += S.resultado(K(FT(val)), 'valor del menor d\'ordre ' + h);
@@ -764,7 +764,7 @@
           pie: ['Només les cel·les que estan alhora en una fila triada i en una columna triada formen el menor.'],
           label: 'Menor d\'ordre ' + h + ' ressaltat dins de la matriu',
           cap: 'Les ' + h + ' files i les ' + h + ' columnes triades es creuen en ' + (h * h) +
-            ' cel·les: són les de la submatriz que el seu determinant estem calculant.'
+            ' cel·les: són les de la submatriu que el seu determinant estem calculant.'
         });
 
         /* El menor complementario es un caso particular. */

@@ -775,7 +775,7 @@
             tarjeta('And then what can be done?',
               '<p>From a rectangular matrix they can be extracted <b>minors</b>: determinants of ' +
               'the square submatrices that are obtained by choosing the same number of rows that ' +
-              'of columns. This is what will be used to calculate the range.</p>')
+              'of columns. This is what will be used to calculate the rank.</p>')
           ]);
           h += nota('Change the matrix by a square, for example <code>3 1; 2 4</code>, ' +
             'and its determinant will appear.');
@@ -864,7 +864,7 @@
             tarjeta('Why aren\'t they listed?',
               '<p>In order ' + n + ' would have $' + n + '! = ' + nf + '$ addendum ' + n +
               ' factors each. The definition is still valid, but to calculate they are used ' +
-              'the <b>attachments</b> or the method of <b>make Zeros</b>.</p>'),
+              'the <b>cofactors</b> or the method of <b>make Zeros</b>.</p>'),
             tarjeta('How many add ups there are',
               S.expr('', n + '! = ' + nf, false) +
               '<p>From them, ' + numCom(nf / 2) + ' llewellin signo + y ' + numCom(nf / 2) +
@@ -1282,7 +1282,7 @@
             'ap-card-ok'),
           tarjeta('Important Notice',
             '<p>Sarrus\'s rule <b> only applies to order 3</b>. There is no Sarrus of ' +
-            'order 4»: from there you have to develop by the attachments or make zeros.</p>')
+            'order 4»: from there you have to develop by the cofactors or make zeros.</p>')
         ]);
         return h;
       }));
@@ -1497,7 +1497,7 @@
             ' factors and each brings at most one degree.</p>'),
           tarjeta('What it\'s for',
             '<p>Solving $|A| = 0$ is exactly locating the parameter values for the ' +
-            'that the matrix <b>has no inverse</b> and its low range. It is the central tool of ' +
+            'that the matrix <b>has no inverse</b> and its low rank. It is the central tool of ' +
             'discussion of systems with parameter.</p>')
         ]);
         return h;

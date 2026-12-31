@@ -1040,7 +1040,7 @@
   R.cuadratica = function (n) {
     shell(n,
       'Quadratic regression y = a + bx + cx²',
-      'When the cloud presents a minimum or a maximum, the line line is not enough. The applet solves the least squares system $3\\times 3$ and superimposes the parabola.',
+      'When the cloud presents a minimum or a maximum, The line is not enough. The applet solves the least squares system $3\\times 3$ and superimposes the parabola.',
       [ chipsEsc(['nolineal','ejemplo','positiva']),
         { id: 'datosX', label: 'X', value: '1 2 3 4', rows: 2 },
         { id: 'datosY', label: 'Y', value: '3.7 0.9 0.2 1.2', rows: 2 }

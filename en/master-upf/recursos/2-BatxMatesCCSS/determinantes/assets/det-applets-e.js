@@ -210,7 +210,7 @@
     'They are integers (<code>-2</code>), decimals with comma (<code>0.5</code>) and fractions (<code>1/2</code>).';
   var EJ_IDX = 'Rows and columns are numbered <b> from 1</b>: to take the first and third ' +
     '<code>1 3</code>.';
-  var EJ_PAR = 'An matrix <b> with parameter</b> is written the same, using the letter <code>k</code> in the ' +
+  var EJ_PAR = 'A matrix <b> with parameter</b> is written the same, using the letter <code>k</code> in the ' +
     'boxes that carry it. Copyable example: <code>1 1 1; 1 k 1; 1 1 k</code>. They are also ' +
     '<code>k - 1</code>, <code>2k+3</code> and <code>k^2</code>; what is not valid is the parameter in the ' +
     'no denominator (<code>1/k</code>) or two distinct parameters.';
@@ -299,7 +299,7 @@
     var tk = s.split(/[\s;,]+/).filter(function (t) { return t !== ''; });
     return tk.map(function (t) {
       if (!/^\d+$/.test(t)) {
-        throw Error('I don\'t understand."' + t + '» in ' + etiqueta + '. A range is an integer greater than or ' +
+        throw Error('I don\'t understand."' + t + '» in ' + etiqueta + '. A rank is an integer greater than or ' +
           'just like 0: write for example 2 1.');
       }
       var x = Number(t);
@@ -587,7 +587,7 @@
         { size: 21, weight: 'bold', fill: COL.rojo });
     }
     if (!n) {
-      b += S.txt(W / 2, y - 70, 'there is no critical value: the range is the same for everything ' + letra,
+      b += S.txt(W / 2, y - 70, 'there is no critical value: the rank is the same for everything ' + letra,
         { size: 21, weight: 'bold', fill: COL.gris });
     }
     if (kv !== null && kv !== undefined) {
@@ -605,7 +605,7 @@
     var H = S.altoDibujado(b) + 24;
     var bg = S.rect(2, 2, W - 4, H - 4, '#ffffff', '#e3e9ef', { r: 12, sw: 2 });
     return S.svgWrap(bg + b, W, H, 'Parameter case line ' + letra,
-      'The red dots are the critical values: in them the low range. Among them the rank is generic.');
+      'The red dots are the critical values: in them the low rank. Among them the rank is generic.');
   }
 
   /* ------------------------------------------------------------------
@@ -940,11 +940,11 @@
         var mxT = total;
         var costeOrl = 0;
         for (h = 1; h <= mx; h++) costeOrl += (m - h + 1) * (n - h + 1);
-        h1 += parrafo('To calculate the “by definition” range would force, in the worst case, to look at the ' +
+        h1 += parrafo('To calculate the “by definition” rank would force, in the worst case, to look at the ' +
           '<b>' + mxT + '</b> less than this matrix. The <b>method of cutting edges</b> it doesn\'t do that: part of ' +
           'a non-zero element (a minor of order 1) and in each step only looks at the minors that are obtained ' +
           'adding it <b>a row and a column</b>. If a minor does not have an order ' + K('h') + ' tiene ' +
-          'all its empty corners, the range is ' + K('h') + ' and if any one is not null, he rises from ' +
+          'all its empty corners, the rank is ' + K('h') + ' and if any one is not null, he rises from ' +
           'order with that.');
         h1 += S.kvs([
           'minors of the matrix: <b>' + mxT + '</b>',
@@ -962,10 +962,10 @@
      3 · Archivo 11 · rangoDef
      ================================================================== */
   R.rangoDef = function (node) {
-    return S.shell(node, 'The range by definition',
+    return S.shell(node, 'The rank by definition',
       'The <b>rank</b> a matrix is the <b>order of the minor major not null</b> you have. Apply the ' +
       'definition at the letter is to start with the highest possible order, ' +
-      K('\\min(m, n)') + ', and go down to find a non-zero minor: that order is the range, ' +
+      K('\\min(m, n)') + ', and go down to find a non-zero minor: that order is the rank, ' +
       'and that minor is the <b>minor Witness</b>. ' + EJ_MAT + ' The applet shows the children it is testing, ' +
       'why it stops, and check the two basic properties: ' +
       K('\\operatorname{rg}(A) \\le \\min(m, n)') + ' and ' + K('\\operatorname{rg}(A) = \\operatorname{rg}(A^t)') + '.',
@@ -1026,7 +1026,7 @@
             cuerpo += '<p class="detc-bien"><b>Found!</b> The smallest of the rows ' +
               niv.hallado.filas1.join(', ') + ' and the columns ' + niv.hallado.cols1.join(', ') + ' vale ' +
               K(FT(niv.hallado.valor)) + ' ≠ 0. As it is in order ' + niv.orden + ' and there is none non-zero ' +
-              'higher order, <b> here is the search </b>: the range is ' + niv.orden + '.</p>';
+              'higher order, <b> here is the search </b>: the rank is ' + niv.orden + '.</p>';
           } else {
             cuerpo += '<p class="detc-aviso"><b>All</b> the ' + niv.total + ' ' +
               plural(niv.total, 'menor', 'menores') + ' of order ' + niv.orden + ' ' +
@@ -1068,7 +1068,7 @@
         if (!D.testigo) {
           h1 += aviso('There\'s not <b>none</b> non-zero, not even of order 1: all ' +
             'elements are 0. The matrix is the null matrix y its rank is <b>0</b>. This is the only case in the ' +
-            'the range is 0.');
+            'the rank is 0.');
           h1 += S.resultado(K('\\operatorname{rg}(A) = 0'), 'null matrix');
         } else {
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'order of the minor major not null');
@@ -1076,7 +1076,7 @@
             D.testigo.cols1.join(', ') + ')',
             cap().detTex(D.testigo.mat) + ' = ' + FT(D.testigo.valor) + ' \\ne 0');
           h1 += figMat(A, {
-            titulo: 'The smallest witness in the range',
+            titulo: 'The smallest witness in the rank',
             sub: 'orden ' + rg + '   ·   value = ' + nTxt(D.testigo.valor) + ' ≠ 0',
             filasSel: D.testigo.filas, colsSel: D.testigo.cols,
             notas: A.a.map(function (_, i) {
@@ -1084,18 +1084,18 @@
             }),
             pie: ['rg(A) = ' + rg + '   ·   min(m), n) = ' + mx],
             label: 'Less witness of the highlighted rank',
-            cap: 'It suffices with <b>a</b> minor non-zero order ' + rg + ' to ensure that the range is at ' +
-              'minus ' + rg + '; and as all higher order ones are null, the range is exactly ' + rg + '.'
+            cap: 'It suffices with <b>a</b> minor non-zero order ' + rg + ' to ensure that the rank is at ' +
+              'minus ' + rg + '; and as all higher order ones are null, the rank is exactly ' + rg + '.'
           });
         }
 
         h1 += titulo('The two properties that you should always keep in mind');
-        h1 += caja('End of range', '\\operatorname{rg}(A) \\le \\min(m, n) = \\min(' + A.f + ', ' + A.c +
+        h1 += caja('End of rank', '\\operatorname{rg}(A) \\le \\min(m, n) = \\min(' + A.f + ', ' + A.c +
           ') = ' + mx);
         h1 += parrafo('Here ' + K('\\operatorname{rg}(A) = ' + rg) + ' and ' + K(rg + ' \\le ' + mx) +
-          ': the limit is met' + (rg === mx ? ' equal, so the range is <b>maximum</b>.'
+          ': the limit is met' + (rg === mx ? ' equal, so the rank is <b>maximum</b>.'
             : ', and it is also <b>strict</b>, it is a sign that one line depends on the others.'));
-        h1 += bien('Checking with the other method: staggering by Gauss exits ' +
+        h1 += bien('Checking with the other method: row reduction by Gauss exits ' +
           K('\\operatorname{rg}(A) = ' + rgGauss) + 'The same number.');
         if (v.trans) {
           var At = cap().matTrans(A);
@@ -1117,9 +1117,9 @@
           { etq: 'dimension min(m, n)', valor: mx, col: COL.naranja },
           { etq: 'rango', valor: rg, col: rg === mx ? COL.verde : COL.rojo, extra: rg === mx ? 'maximum' : 'not maximum' }
         ], {
-          titulo: 'The range in front of its height',
+          titulo: 'The rank in front of its height',
           sub: 'rg(A) ≤ mín(m, (n)',
-          pie: ['The range can never exceed the number of rows or columns.'],
+          pie: ['The rank can never exceed the number of rows or columns.'],
           label: 'Rank compared to the number of rows and columns',
           cap: 'When the rank is equal to min(m, n) the matrix is said to have <b>maximum rank</b>.'
         });
@@ -1133,9 +1133,9 @@
   R.rangoVsGauss = function (node) {
     var st = { hechas: 0, iguales: 0, fallos: [], semilla: 20260911, ultima: null };
     return S.shell(node, 'The two paths to rank are the same',
-      'The range can be calculated in two ways:<b> by scaling by Gauss</b> and by counting the rows not ' +
+      'The rank can be calculated in two ways:<b> by scaling by Gauss</b> and by counting the rows not ' +
       'null, or looking for the <b>minor non-zero of higher order</b>. The two paths always lead to the same ' +
-      'number. ' + EJ_MAT + ' On the left you will see the stagger with its steps and on the right the smallest ' +
+      'number. ' + EJ_MAT + ' On the left you will see the row-reduce with its steps and on the right the smallest ' +
       'witness. With the button <b>«Check a thousand random matrices»</b> the applet generates a thousand matrices of ' +
       'dimensions, including non-square ones, and checks that the two methods match ' +
       'all: the counter is in sight.',
@@ -1172,7 +1172,7 @@
         },
         chips([
           { txt: 'Rank 2 in one 3×4', tip: 'one row is double of another', set: { A: ESC.tres4.replace(/; /g, '\n'), pasos: true } },
-          { txt: 'Maximum rank 3', tip: 'no row is staggered', set: { A: ESC.rango3.replace(/; /g, '\n'), pasos: true } },
+          { txt: 'Maximum rank 3', tip: 'no row is in echelon form', set: { A: ESC.rango3.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Rank 1', tip: 'two rows become zeros', set: { A: ESC.rango1.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Null matrix', tip: 'rank 0 on both paths', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Square 4×4 singular', tip: 'determinant 0: the rank is not 4', set: { A: ESC.cuad4.replace(/; /g, '\n'), pasos: false } },
@@ -1190,8 +1190,8 @@
 
         h1 += '<div class="ap-grid2">';
         /* --- columna izquierda: Gauss --- */
-        var izq = titulo('Path 1 · staggered by Gauss');
-        izq += parrafo('The elementary operations of rows <b> do not change the range </b>. In the end they are counted ' +
+        var izq = titulo('Path 1 · row-reduced by Gauss');
+        izq += parrafo('The elementary operations of rows <b> do not change the rank </b>. In the end they are counted ' +
           'rows that are not zeros.');
         if (v.pasos) {
           G.pasos.forEach(function (p, i) {
@@ -1231,13 +1231,13 @@
 
         /* --- comparación --- */
         h1 += titulo('Coincid?');
-        h1 += S.tabla(['Method', 'What is counted', 'Range'], [
-          ['Gauss', 'non-zero rows of the staggered', K(String(G.rango))],
+        h1 += S.tabla(['Method', 'What is counted', 'Rank'], [
+          ['Gauss', 'non-zero rows of the row-reduced', K(String(G.rango))],
           ['Minors', 'order of the minor major not null', K(String(RM.rango))]
         ]);
         if (G.rango === RM.rango) {
-          h1 += bien('The two paths give <b>' + G.rango + '</b>. It is no coincidence: staggering does not change the ' +
-            'rank, and the number of non-null rows in a staggered matrix is just the order of ' +
+          h1 += bien('The two paths give <b>' + G.rango + '</b>. It is no coincidence: row reduction does not change the ' +
+            'rank, and the number of non-null rows in an echelon matrix is just the order of ' +
             'it has no null (which form the columns of the pivots).');
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + G.rango), 'by both methods');
         } else {
@@ -1251,11 +1251,11 @@
               '   ·   minor: minor not void of order ' + RM.rango,
             filasSel: RM.menorTestigo.filas, colsSel: RM.menorTestigo.cols,
             notas: A.a.map(function (_, i) {
-              return G.filasNulas.indexOf(i) >= 0 ? 'is cancelled when staggered' : 'survive the stagger';
+              return G.filasNulas.indexOf(i) >= 0 ? 'is cancelled after row reduction' : 'survive the row-reduce';
             }),
             pie: ['The two methods coincide: rg(A) = ' + G.rango],
-            label: 'Minor witness rank and rows surviving the stagger',
-            cap: 'The rows that are not canceled when staggered are as many as the order of the least witness.'
+            label: 'Minor witness rank and rows surviving the row-reduce',
+            cap: 'The rows that are not canceled after row reduction are as many as the order of the least witness.'
           });
         }
 
@@ -1263,7 +1263,7 @@
         h1 += titulo('Mass check: one thousand random matrices');
         h1 += parrafo('Press the button <b>«Check a thousand random matrices»</b>: the applet generates a thousand matrices ' +
           'between 1×1 and 4×5 (many of them <b> not square</b>) with integer entries from −3 to ' +
-          '3, calculate the range by Gauss and by the method of the minor, and compare the two numbers.');
+          '3, calculate the rank by Gauss and by the method of the minor, and compare the two numbers.');
         if (!st.hechas) {
           h1 += pista('You haven\'t pressed the button yet. Each tap adds a thousand more checks to the ' +
             'counter; with the other button resets.');
@@ -1298,10 +1298,10 @@
   R.rangoMenores = function (node) {
     var st = { paso: 1, firma: '' };
     return S.shell(node, 'The edge method, step by step',
-      'The edge method calculates the range without looking at all the minors. The chain is always the ' +
+      'The edge method calculates the rank without looking at all the minors. The chain is always the ' +
       '<b> Find a non-zero element</b> (less than order 1), <b>Order it</b> with a row y ' +
       'one more column, and then decide: if any of the edges is non-zero, it goes up in order ' +
-      'with him; and if <b>all</b> the edges are zero, the range is the order of the smallest we already had and ' +
+      'with him; and if <b>all</b> the edges are zero, the rank is the order of the smallest we already had and ' +
       'for. ' + EJ_MAT + ' Use the <b>Next Step</b> button to move forward one at a time.',
       [
         {
@@ -1329,7 +1329,7 @@
           { txt: 'Matrix 3×4 of rank 2', tip: 'the example of the paragraph', set: { A: ESC.tres4.replace(/; /g, '\n'), fig: true } },
           { txt: 'Maximum rank 3', tip: 'twice successfully performed', set: { A: ESC.rango3.replace(/; /g, '\n'), fig: true } },
           { txt: 'Rank 1', tip: 'all edges of the first element are null', set: { A: ESC.rango1.replace(/; /g, '\n'), fig: true } },
-          { txt: 'Square 4×4 singular', tip: 'the range stays at 3', set: { A: ESC.cuad4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Square 4×4 singular', tip: 'the rank stays at 3', set: { A: ESC.cuad4.replace(/; /g, '\n'), fig: true } },
           { txt: 'Matrix 4×5', tip: 'lots of possibilities to explore', set: { A: ESC.cuatro5.replace(/; /g, '\n'), fig: false } },
           { txt: 'First null element', tip: 'we need to find another non-zero element', set: { A: '0 0 2 1\n1 3 0 0\n2 6 0 0', fig: true } },
           { txt: 'Null matrix', tip: 'rank 0: no non-zero element', set: { A: ESC.nula.replace(/; /g, '\n'), fig: true } },
@@ -1400,11 +1400,11 @@
             h1 += caja('Minor witness, of order ' + RM.menorTestigo.orden,
               cap().detTex(RM.menorTestigo.mat) + ' = ' + FT(RM.menorTestigo.valor) + ' \\ne 0');
             h1 += bien('This minor not void of order ' + RM.menorTestigo.orden + ' with <b>all its edges ' +
-              'null</b> is the complete test: the range is exactly ' + RM.rango + '.');
+              'null</b> is the complete test: the rank is exactly ' + RM.rango + '.');
           } else {
             h1 += aviso('There is no non-zero element, so the matrix is null y its rank is 0.');
           }
-          h1 += parrafo('Check the other way: staggering by Gauss exits ' +
+          h1 += parrafo('Check the other way: row reduction by Gauss exits ' +
             K('\\operatorname{rg}(A) = ' + cap().rango(A)) + '. The two methods always coincide.');
         }
         return h1;
@@ -1615,7 +1615,7 @@
     }
     genera('3x4');
 
-    return S.shell(node, 'Self-corrected range challenge',
+    return S.shell(node, 'Self-corrected rank challenge',
       'The applet proposes a matrix and you write its <b>rank</b>. Press <b>«Check»</b> and correct the ' +
       'instant: if you fail, full reasoning appears by the edge method, step by step. ' +
       'The difficulty is marked by the size of the matrix. The hit counter is kept between challenges. ' +
@@ -1677,7 +1677,7 @@
 
         var h1 = titulo('Challenge: What is the rank of this matrix?');
         h1 += caja('Challenge matrix, of dimension ' + cap().dimTxt(A), cap().matTex(A));
-        h1 += parrafo('Type the range in the box <b>«My answer»</b> and press <b>«Check»</b>. ' +
+        h1 += parrafo('Type the rank in the box <b>«My answer»</b> and press <b>«Check»</b>. ' +
           'Remember the quote: ' + K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
             Math.min(A.f, A.c)) + 'So the answer is between 0 and ' + Math.min(A.f, A.c) + '.');
         h1 += S.kvs([
@@ -1691,15 +1691,15 @@
           h1 += aviso('First enter an integer in the box <b>“My answer”</b> (for example ' +
             '<code>2</code>) and press "Check" again.');
         } else if (st.ultima && st.ultima.acierto) {
-          h1 += bien('<b>Right!</b> The range is ' + K(String(rg)) + '. Look at the reasoning for ' +
+          h1 += bien('<b>Right!</b> The rank is ' + K(String(rg)) + '. Look at the reasoning for ' +
             'it’s to confirm that you’ve come the right way.');
         } else if (st.ultima) {
-          h1 += mal('<b>That\'s not right.</b> You have written ' + K(String(st.ultima.mio)) + ' and the range is ' +
+          h1 += mal('<b>That\'s not right.</b> You have written ' + K(String(st.ultima.mio)) + ' and the rank is ' +
             K(String(rg)) + '. ' + (st.ultima.mio > rg
-              ? 'You have passed: all the minors of order ' + (rg + 1) + ' are null, so the range is not ' +
+              ? 'You have passed: all the minors of order ' + (rg + 1) + ' are null, so the rank is not ' +
                 'you can get to ' + st.ultima.mio + '.'
               : 'You have fallen short: there is a minor of order ' + rg + ' non-zero, and that already forces ' +
-                'the range is at least ' + rg + '.'));
+                'the rank is at least ' + rg + '.'));
         } else {
           h1 += pista('Start with a non-zero element and move: it’s faster than calculating ' +
             'less than crazy. And if the matrix has one row that is a combination of the others, the rank ' +
@@ -1747,7 +1747,7 @@
      8 · Archivo 13 · rangoParam
      ================================================================== */
   R.rangoParam = function (node) {
-    return S.shell(node, 'Rank of an matrix with a parameter',
+    return S.shell(node, 'Rank of a matrix with a parameter',
       'When the matrix carries a parameter, the rank may change depending on the value it takes. The plan is ' +
       'always the same: the lowest order is calculated based on ' + K('k') + ', resolves ' +
       K('\\det = 0') + ', and the values of ' + K('k') + ' what comes out are the <b>critical Values</b>; in each ' +
@@ -1765,8 +1765,8 @@
           { txt: 'Classic 3×3 · k = 1', tip: 'a single critical value', set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: true } },
           { txt: 'Order 2 · two critical values', tip: 'k² − 1 = 0', set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Linear determinant in k', tip: 'a single critical value', set: { P: ESC_P.lineal.replace(/; /g, '\n'), letra: 'k', kv: 4, pasos: true } },
-          { txt: 'Matrix 3×3 with two cases', tip: 'the low range in different ways', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 3, pasos: true } },
-          { txt: 'Matrix 3×4 (non-square)', tip: 'the range is studied with minors of order 3', set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: false } },
+          { txt: 'Matrix 3×3 with two cases', tip: 'the low rank in different ways', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 3, pasos: true } },
+          { txt: 'Matrix 3×4 (non-square)', tip: 'the rank is studied with minors of order 3', set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: false } },
           { txt: 'No critical values', tip: 'k² + 1 never cancels', set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', kv: 0, pasos: true } },
           { txt: 'Other letter: m', tip: 'the parameter does not have to be called k', set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', kv: 3, pasos: true } }
         ])
@@ -1812,15 +1812,15 @@
           }
           h1 += parrafo('The determinant of a matrix whose inputs are polynomials in ' + K(letra) +
             ' it is another polynomial in ' + K(letra) + ', here in grade ' + K(String(D.grado)) + '. Its roots ' +
-            'are the only parameter values that can lower the range.');
+            'are the only parameter values that can lower the rank.');
           h1 += titulo('Step 2 · resolves det(A) = 0');
           h1 += caja('Equation', D.polTex + ' = 0');
           if (D.siempreNulo) {
             h1 += aviso('The determinant is <b>identically null</b>: 0 for any value of ' +
-              K(letra) + '. The range never reaches the maximum and must be studied with minors of minor order.');
+              K(letra) + '. The rank never reaches the maximum and must be studied with minors of minor order.');
           } else if (!D.raices.length) {
             h1 += parrafo('The equation <b> has no rational solutions</b>: the determinant is not nullified ' +
-              'for no (rational) value of ' + K(letra) + 'So the range is always the maximum, ' +
+              'for no (rational) value of ' + K(letra) + 'So the rank is always the maximum, ' +
               K('\\operatorname{rg}(A) = ' + E.generico) + ', and there are no cases to discuss.');
           } else {
             h1 += S.tabla(['Solution of det(A) = 0', 'Multiplication', 'Rank at that value'],
@@ -1835,7 +1835,7 @@
           h1 += titulo('Step 1 · the matrix is not square: lower order ' + E.maximo);
           h1 += parrafo('A matrix of ' + MP.f + '×' + MP.c + ' <b>it has no determinant</b>. What I know ' +
             'study is your minor order ' + K(String(E.maximo)) + 'If any is other than zero, ' +
-            'the range is ' + K(String(E.maximo)) + '; and if all are nullified for a certain value of ' + K(letra) +
+            'the rank is ' + K(String(E.maximo)) + '; and if all are nullified for a certain value of ' + K(letra) +
             'We need to get down in order. The applet has already done that study for all critical values.');
         }
 
@@ -1848,8 +1848,8 @@
           });
         }
 
-        h1 += titulo('Step 3 · the case by case range');
-        h1 += S.tabla(['Case', 'Range', 'Why'], E.tabla.map(function (t) {
+        h1 += titulo('Step 3 · the case by case rank');
+        h1 += S.tabla(['Case', 'Rank', 'Why'], E.tabla.map(function (t) {
           return { celdas: [K(t.condicion), K(String(t.rango)), t.explicacion] };
         }));
         h1 += S.resultado(K('\\operatorname{rg}(A) = ' + E.generico),
@@ -1865,14 +1865,14 @@
         var esCritico = E.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
           h1 += aviso('You\'re right on one <b>critical value</b>! To ' + K(letra + ' = ' + FT(kv)) +
-            ' the low range of ' + K(String(E.generico)) + ' to ' + K(String(rk)) + 'Some line has been ' +
-            'linear combination of the others. Move the slider a bit and the range goes up again.');
+            ' the low rank of ' + K(String(E.generico)) + ' to ' + K(String(rk)) + 'Some line has been ' +
+            'linear combination of the others. Move the slider a bit and the rank goes up again.');
         } else if (rk === E.generico) {
-          h1 += bien('To ' + K(letra + ' = ' + FT(kv)) + ' we are in the <b> general case </b>: the range ' +
+          h1 += bien('To ' + K(letra + ' = ' + FT(kv)) + ' we are in the <b> general case </b>: the rank ' +
             'vale ' + K(String(E.generico)) + '. Try putting the slider at a critical value to view ' +
             'the jump.');
         } else {
-          h1 += aviso('To ' + K(letra + ' = ' + FT(kv)) + ' the range is ' + K(String(rk)) +
+          h1 += aviso('To ' + K(letra + ' = ' + FT(kv)) + ' the rank is ' + K(String(rk)) +
             ', other than generic ' + K(String(E.generico)) + '.');
         }
         if (RMk.menorTestigo) {
@@ -1883,7 +1883,7 @@
             pie: ['Substituting the parameter leaves a current matrix, and its rank is calculated as usual.'],
             label: 'Matrix with the parameter substituted and its smallest witness',
             cap: 'The smallest witness changes according to the value of the parameter: that is exactly what makes it ' +
-              'the range jumps.'
+              'the rank jumps.'
           });
         }
 
@@ -1905,7 +1905,7 @@
         }
         h1 += parrafo('<b>How to write this on an exam.</b> First, the case with the minor ' +
           'higher order in terms of ' + K(letra) + '. Then the equation that annuls it y its solutions: ' +
-          'critical values. And finally, every critical value substituted and its range recalculated. The ' +
+          'critical values. And finally, every critical value substituted and its rank recalculated. The ' +
           'the answer is given <b> by cases </b> and always <b> justified </b>.');
         return h1;
       }));
@@ -1917,8 +1917,8 @@
   R.discuteParam = function (node) {
     return S.shell(node, 'Guided Rank Discussion with Parameter',
       'Here you decide. For the matrix with parameter that appears below you have to make four decisions: ' +
-      '<b>what a minor order</b> look first, <b>what is the range in the general case</b>, <b>what Values ' +
-      'critics</b> solve the equation, and <b>what Range</b> it remains in each of them. Write your ' +
+      '<b>what a minor order</b> look first, <b>what is the rank in the general case</b>, <b>what Values ' +
+      'critics</b> solve the equation, and <b>what Rank</b> it remains in each of them. Write your ' +
       'answers and the applet validates or corrects each one separately. ' + EJ_PAR + ' Critical values are ' +
       'are written separated by spaces (<code>1 -1</code>, and if there are none, <code>none</code>); ' +
       'they are in the same order (<code>2 1</code>).',
@@ -1929,9 +1929,9 @@
         },
         { id: 'letra', label: 'Letra of the parameter', type: 'text', value: 'k', ancho: '8rem' },
         { id: 'orden', label: '1) Order of the child I look at first', type: 'number', min: 1, max: 6, value: 3, ancho: '11rem' },
-        { id: 'rgen', label: '2) Range in the general case', type: 'number', min: 0, max: 6, value: 3, ancho: '11rem' },
+        { id: 'rgen', label: '2) Rank in the general case', type: 'number', min: 0, max: 6, value: 3, ancho: '11rem' },
         { id: 'raices', label: '3) Critical values of k', type: 'text', value: '1', ancho: '11rem' },
-        { id: 'rangos', label: '4) Range at each critical value', type: 'text', value: '1', ancho: '11rem' },
+        { id: 'rangos', label: '4) Rank at each critical value', type: 'text', value: '1', ancho: '11rem' },
         { id: 'final', label: 'See the written discussion', type: 'check', value: true },
         chips([
           {
@@ -1939,7 +1939,7 @@
             set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
-            txt: 'Classic 3×3 (with a typical flaw)', tip: 'forgetting to recalculate the range at the root',
+            txt: 'Classic 3×3 (with a typical flaw)', tip: 'forgetting to recalculate the rank at the root',
             set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
           },
           {
@@ -1983,7 +1983,7 @@
         var E = cap().rangoParamEstudio(MP, letra);
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'The order of the child you look at first');
-        var rgenEl = S.entero(v.rgen, 0, 6, 'The range in the general case');
+        var rgenEl = S.entero(v.rgen, 0, 6, 'The rank in the general case');
         var raicesEl = leeListaFrac(v.raices, 'critical Values');
         var rangosEl = leeListaEnt(v.rangos, 'the ranks of each critical value', mx);
         var aciertos = 0, deTotal = 4;
@@ -2000,9 +2000,9 @@
           aciertos++;
           h1 += bien('<b>Right.</b> The highest possible order is ' +
             K('\\min(' + MP.f + ', ' + MP.c + ') = ' + mx) + 'And that\'s where it starts: if that child doesn\'t ' +
-            'annul, the range is already maximum and there is nothing else to discuss.');
+            'annul, the rank is already maximum and there is nothing else to discuss.');
         } else if (ordEl > mx) {
-          h1 += mal('<b>It can\'t be.</b> In an matrix of ' + MP.f + '×' + MP.c + ' there are no minors of order ' +
+          h1 += mal('<b>It can\'t be.</b> In a matrix of ' + MP.f + '×' + MP.c + ' there are no minors of order ' +
             ordEl + 'The highest possible order is ' + K('\\min(' + MP.f + ', ' + MP.c + ') = ' + mx) +
             'Because there aren\'t enough ' + (MP.f < MP.c ? 'filas' : 'columns') + ' what to choose.');
         } else {
@@ -2027,11 +2027,11 @@
         if (rgenEl === E.generico) {
           aciertos++;
           h1 += bien('<b>Right.</b> For any value of ' + K(letra) + ' (None of the ' +
-            'the range is ' + K(String(E.generico)) + '.');
+            'the rank is ' + K(String(E.generico)) + '.');
         } else {
-          h1 += mal('<b>No.</b> You have written ' + K(String(rgenEl)) + ' and the generic range is ' +
+          h1 += mal('<b>No.</b> You have written ' + K(String(rgenEl)) + ' and the generic rank is ' +
             K(String(E.generico)) + '. ' + (rgenEl > mx
-              ? 'In addition, the range cannot exceed min(' + MP.f + ', ' + MP.c + ') = ' + mx + '.'
+              ? 'In addition, the rank cannot exceed min(' + MP.f + ', ' + MP.c + ') = ' + mx + '.'
               : 'Substitute any value that is not critical and check it.'));
         }
 
@@ -2050,7 +2050,7 @@
             ? 'Critical values are ' + buenas.map(function (b) { return K(letra + ' = ' + FT(b)); }).join(' and ') +
               ', and they are exactly the ones that cancel the lowest order ' + mx + '.'
             : 'There is no critical value: the lowest order ' + mx + ' does not cancel for any value of ' +
-              letra + 'So the range is always ' + E.generico + '.'));
+              letra + 'So the rank is always ' + E.generico + '.'));
         } else {
           var m3 = '<b>Not yet.</b> ';
           if (faltan.length) {
@@ -2069,27 +2069,27 @@
           h1 += mal(m3);
         }
         if (E.criticos.length) {
-          h1 += S.tabla(['Critical value', 'Substitute Matrix', 'Range'],
+          h1 += S.tabla(['Critical value', 'Substitute Matrix', 'Rank'],
             E.criticos.map(function (c) {
               return [K(letra + ' = ' + FT(c.valor)), K(cap().matTex(c.matriz)), K(String(c.rango))];
             }));
         }
 
         /* --- decisión 4: el rango en cada valor crítico --- */
-        h1 += titulo('Decision 4 · the range at each critical value');
+        h1 += titulo('Decision 4 · the rank at each critical value');
         if (!buenas.length) {
           if (!rangosEl.length) {
             aciertos++;
-            h1 += bien('<b>Right.</b> Since there are no critical values, there is no range to recalculate: ' +
+            h1 += bien('<b>Right.</b> Since there are no critical values, there is no rank to recalculate: ' +
               'the box is left empty.');
           } else {
-            h1 += mal('<b>No.</b> There are no critical values here, so there is no need to give any range apart: ' +
+            h1 += mal('<b>No.</b> There are no critical values here, so there is no need to give any rank apart: ' +
               'leave that box empty.');
           }
         } else if (rangosEl.length !== buenas.length) {
           h1 += mal('<b>Missing data.</b> There is ' + buenas.length + ' ' +
             plural(buenas.length, 'critical value', 'critical Values') + ' and you have written ' + rangosEl.length +
-            ' ' + plural(rangosEl.length, 'rango', 'rangos') + '. Write a range for each critical value, ' +
+            ' ' + plural(rangosEl.length, 'rango', 'rangos') + '. Write a rank for each critical value, ' +
             'in the same order that you put them up.');
         } else {
           var falladas = [];
@@ -2109,14 +2109,14 @@
           if (!falladas.length) {
             aciertos++;
             h1 += bien('<b>Right.</b> ' + E.criticos.map(function (c) {
-              return 'for ' + K(letra + ' = ' + FT(c.valor)) + ' the range is ' + K(String(c.rango));
+              return 'for ' + K(letra + ' = ' + FT(c.valor)) + ' the rank is ' + K(String(c.rango));
             }).join(', y ') + '.');
           } else {
             h1 += mal('<b>Almost.</b> ' + falladas.map(function (x) {
               return 'for ' + K(letra + ' = ' + FT(x.val)) + ' you have put ' + K(String(x.puesto)) +
-                ' and the range is ' + K(String(x.bueno));
+                ' and the rank is ' + K(String(x.bueno));
             }).join('; ') + '. Substitute the value in the matrix and recalculate the rank of that matrix ' +
-              'numerical: this is the most common error, to assume the generic range as good.');
+              'numerical: this is the most common error, to assume the generic rank as good.');
           }
         }
 
@@ -2166,12 +2166,12 @@
             red += '<p class="detc-txt"><b>4) Particular cases.</b></p>';
             E.criticos.forEach(function (c) {
               red += '<p class="detc-txt">To ' + K(letra + ' = ' + FT(c.valor)) + ' the matrix remains ' +
-                K(cap().matTex(c.matriz)) + 'whose range is ' + K(String(c.rango)) + '. ' +
+                K(cap().matTex(c.matriz)) + 'whose rank is ' + K(String(c.rango)) + '. ' +
                 S.esc(String(c.descripcion || '')) + '</p>';
             });
           }
           red += '<p class="detc-txt"><b>Answer.</b></p>';
-          red += S.tabla(['Case', 'Range'], E.tabla.map(function (t) {
+          red += S.tabla(['Case', 'Rank'], E.tabla.map(function (t) {
             return [K(t.condicion), K('\\operatorname{rg}(A) = ' + t.rango)];
           }));
           h1 += '<div class="detc-caja dete-redaccion">' + red + '</div>';

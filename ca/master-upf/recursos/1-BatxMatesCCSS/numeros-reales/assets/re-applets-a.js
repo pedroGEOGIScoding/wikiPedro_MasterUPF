@@ -1353,7 +1353,7 @@
           'Si un extrem coincideix en els dos intervals, només s\'inclou quan ho inclouen tots dos.', 'ap-paso-clave');
         h += S.paso(2, inter
           ? 'Aquí: esquerre $= \\max(' + kf(A.a, 4) + ', ' + kf(B.a, 4) + ')$ i dret $= \\min(' + kf(A.b, 4) + ', ' + kf(B.b, 4) +
-          ')$, després $A \\cap B = ' + intTex(inter) + '$.'
+          ')$, per tant $A \\cap B = ' + intTex(inter) + '$.'
           : 'Aquí el major dels extrems esquerres queda a la dreta del menor dels drets, així que no hi ha cap número comú: $A \\cap B = \\varnothing$.');
         h += S.paso(3, 'Per a la <b>unió</b> es comprova primer si els intervals se solapen o es toquen. ' +
           (uni ? 'Aquí sí, així que la unió és un únic interval: $' + intTex(uni) + '$.'

@@ -900,7 +900,7 @@
               K(String(A.f)) + '.'));
         }
         h += parrafo('<b>Idea clau.</b> El rang mesura la <b>informació realment diferent</b> que hi ha a la ' +
-          'matriu. Dóna igual per quin camí s\'escaloni: el nombre de files no nul·les que queden és sempre el ' +
+          'matriu. Tant és per quin camí s\'escaloni: el nombre de files no nul·les que queden és sempre el ' +
           'mateix. En el tema següent veuràs que també coincideix amb l\'ordre del major menor no nul.');
         return h;
       }));

@@ -1653,7 +1653,7 @@
         '1 € és igual a la suma de les de 2 € i les de 5 €. Quantes monedes hi ha de cada valor?',
       pista: 'Crida x, y, z al nombre de monedes d\'1 €, 2 € i 5 €.',
       vars: ['x', 'y', 'z'],
-      incognitas: 'x = monedas d\'1 €, y = monedas de 2 €, z = monedas de 5 €',
+      incognitas: 'x = monedes d\'1 €, y = monedes de 2 €, z = monedes de 5 €',
       ecus: ['x+y+z=30', 'x+2y+5z=87', 'x-y-z=0'],
       unidades: ['monedes de 1 €', 'monedes de 2 €', 'monedes de 5 €'],
       comentario: 'Una equació compta monedes i un altre compte euros: són magnituds diferents i no es poden ' +

@@ -5,7 +5,7 @@ filename: 08-sistemas-tres-incognitas
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Linear equations with three unknowns, general form of a system 3×3, the ordered triple as a solution and its check, geometric interpretation of each equation as a plane and of the solution as an intersection, the relative positions of three planes and their correspondence with consistent systems determined, indeterminate and inconsistent, staggered systems and successive backward substitution resolution, systems with more or less equations that unknowns and first look at homogeneous systems, with manipulations."
+description: "Linear equations with three unknowns, general form of a system 3×3, the ordered triple as a solution and its check, geometric interpretation of each equation as a plane and of the solution as an intersection, the relative positions of three planes and their correspondence with consistent systems determined, indeterminate and inconsistent, row-reduced systems and successive backward substitution resolution, systems with more or less equations that unknowns and first look at homogeneous systems, with manipulations."
 categories: [Systems of Equations, 1 Batx, CCSS Mathematics, three unknowns, Flat, Stepped Systems, classification of systems]
 toc: true
 number-sections: true
@@ -164,7 +164,7 @@ The case of the triangular prism is the best antidote to a tantalizing and false
 
 ### Applet · Relative positions of three planes {.unnumbered}
 
-The applet presents a diagram of the positions that can take three planes in space and links it to the corresponding system type. Choose a scenario (secant planes in a point, with common line, coincident, parallel, two parallel and one secant, or triangular prism), observe the scheme and read the system that produces it together with its classification and its set of solutions. Pay attention to what geometrically distinguishes the line line SCI from the plane SCI.
+The applet presents a diagram of the positions that can take three planes in space and links it to the corresponding system type. Choose a scenario (secant planes in a point, with common line, coincident, parallel, two parallel and one secant, or triangular prism), observe the scheme and read the system that produces it together with its classification and its set of solutions. Pay attention to what geometrically distinguishes the line SCI from the plane SCI.
 
 ::: {#panel-planos3 .applet-panel data-applet-sys="planos3"}
 :::
@@ -211,13 +211,13 @@ To the first: $x + 1 + (-2) = 0 \Rightarrow x - 1 = 0 \Rightarrow x = 1$.
 
 The solution is $(1, 1, -2)$, and the system is **consistent determined**. Check in the equation that was not used to solve for anything new, the first: $1 + 1 - 2 = 0$. Right.
 
-The last equation of the staggered system is the one that commands, and it is worth advancing what happens according to its appearance:
+The last equation of the echelon system is the one that commands, and it is worth advancing what happens according to its appearance:
 
 - If it is $C''z = D''$ with $C'' \neq 0$, there is a single value of $z$ and the system is **SCD**.
 - If it remains $0z = 0$, i.e. one **null row**, that equation does not provide information: there is enough, and the system goes on to have two useful equations with three unknowns. It is **SCI**.
 - If it remains $0z = D''$ with $D'' \neq 0$, we have one **row incompatible**: no number multiplied by zero gives a non-zero value. The system is **SI**.
 
-All the work of Gauss's method, which you will see in the next section, consists precisely in transforming any system into an equivalent staggered one to be able to read the answer in that last row.
+All the work of Gauss's method, which you will see in the next section, consists precisely in transforming any system into an equivalent echelon one to be able to read the answer in that last row.
 
 ## Resolution by successive substitution
 
@@ -355,7 +355,7 @@ In Europe the procedure was popularized from the work of Carl Friedrich Gauss at
 - The intersection can only be **a point** (SCD), **a line** or **a plane** (SCI) or **the void** (SI).
 - There are three distinct geometric configurations that produce an inconsistent system: parallel planes, two parallels with a secant, and the **triangular prism**. The fact that the planes are cut two to two is not enough for there to be a solution.
 - A **stepping System** is resolved by **backward Substitution**, start with the last equation.
-- The last row of a staggered system decides the type: non-zero coefficient $\Rightarrow$ SCD; **null row** $0=0$ $\Rightarrow$ SCI; **inconsistent row** $0 = d$ with $d\neq 0$ $\Rightarrow$ SI.
+- The last row of an echelon system decides the type: non-zero coefficient $\Rightarrow$ SCD; **null row** $0=0$ $\Rightarrow$ SCI; **inconsistent row** $0 = d$ with $d\neq 0$ $\Rightarrow$ SI.
 - The **successive substitution** resolve any system $3\times3$, but it is necessary to solve for the unknown with coefficient $1$ or $-1$ to avoid fractions.
 - A system with **fewer equations than unknowns** is never consistent with a given.
 - A **homogeneous system** ($d_1=d_2=d_3=0$) is always consistent, because it admits the **trivial Solution** $(0,0,0)$; it is only possible to decide whether there are also non-trivial solutions.
@@ -386,7 +386,7 @@ First: $2 - 1 + 1 = 2$. Right. Second: $4 + 1 - 3 = 2$. Right. Third: $2 - 3 + 1
 All three are fulfilled, then **yes** is solution.
 :::
 
-**3 (basic).** Resolve the staggered system
+**3 (basic).** Resolve the echelon system
 $$
 \left\{
 \begin{array}{rcrcrcr}
@@ -405,7 +405,7 @@ From the third, $z = 2$. In the second, $3y - 4 = -1 \Rightarrow 3y = 3 \Rightar
 Solution: $(1,1,2)$. Consistent system determined. Check: $2-1+2=3$; $3-4=-1$; $8=8$.
 :::
 
-**4 (basic).** Sort unsolved, looking only at the last equation, these three staggered systems: a) $\{x+y+z=1,\ y-z=2,\ 5z=10\}$; b) $\{x+y+z=1,\ y-z=2,\ 0z=0\}$; c) $\{x+y+z=1,\ y-z=2,\ 0z=7\}$.
+**4 (basic).** Sort unsolved, looking only at the last equation, these three row-reduced systems: a) $\{x+y+z=1,\ y-z=2,\ 5z=10\}$; b) $\{x+y+z=1,\ y-z=2,\ 0z=0\}$; c) $\{x+y+z=1,\ y-z=2,\ 0z=7\}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution

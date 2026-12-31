@@ -310,7 +310,7 @@
 
   function sarrus(A) {
     A = exigeOrden(A, 3, 'Sarrus\'s rule only applies to determinants of order 3: ' +
-      'in order 4 or more must be developed by the attachments.');
+      'in order 4 or more must be developed by the cofactors.');
     var pos = SARRUS_POS.map(function (d) { return terminoSarrus(A, d, 1); });
     var neg = SARRUS_NEG.map(function (d) { return terminoSarrus(A, d, -1); });
     var sp = pos[0].valor.mas(pos[1].valor).mas(pos[2].valor);
@@ -342,7 +342,7 @@
     i = exigeIndice(i, A.f, 'fila');
     j = exigeIndice(j, A.c, 'columna');
     if (A.f === 1 || A.c === 1) {
-      throw Error('When deleting the row ' + (i + 1) + ' and the column ' + (j + 1) + ' of an matrix of ' +
+      throw Error('When deleting the row ' + (i + 1) + ' and the column ' + (j + 1) + ' of a matrix of ' +
         A.f + '×' + A.c + ' there is no row or column left. The minor of an ' +
         'the element only makes sense from order 2; in order 1 it is taken equal to 1 by convention.');
     }
@@ -373,13 +373,13 @@
   }
 
   function adjunto(A, i, j) {
-    A = exigeCuadrada(A, 'The attachment of an element is defined within a determinant.');
+    A = exigeCuadrada(A, 'The cofactor of an element is defined within a determinant.');
     var m = menorComp(A, i, j);
     return signoAdj(i, j) === 1 ? m : m.opuesto();
   }
 
   function matAdjuntos(A) {
-    A = exigeCuadrada(A, 'The matrix of attachments only exists if the matrix is square.');
+    A = exigeCuadrada(A, 'The matrix of cofactors only exists if the matrix is square.');
     var a = [], i, j;
     for (i = 0; i < A.f; i++) {
       a.push([]);
@@ -412,7 +412,7 @@
   }
 
   function desarrollo(A, tipo, k) {
-    A = exigeCuadrada(A, 'Development by attachments only applies to one determinant.');
+    A = exigeCuadrada(A, 'Development by cofactors only applies to one determinant.');
     tipo = normTipo(tipo);
     var n = A.f;
     k = exigeIndice(k === undefined ? 0 : k, n, tipo === 'fila' ? 'fila' : 'columna');
@@ -701,7 +701,7 @@
         clave: 'noCuadrada', titulo: 'The matrix is not square', tipo: 'informativa',
         anula: false, valor: null, factor: null, lineas: [],
         descripcion: 'This matrix is of ' + A.f + '×' + A.c + ' and only square matrices ' +
-          'they have determinants. What can be calculated is its range.',
+          'they have determinants. What can be calculated is its rank.',
         tex: ''
       });
       return out;
@@ -828,7 +828,7 @@
           tipo: 'anula', anula: true, valor: F0(), factor: null, lineas: [],
           descripcion: 'The determinant is 0 even if there are no null or proportional lines: ' +
             'some row is a linear combination of the others, and that also overrides the determinant. ' +
-            'The range is ' + S.rango(A) + 'Less than the order ' + n + '.',
+            'The rank is ' + S.rango(A) + 'Less than the order ' + n + '.',
           tex: '\\det(A) = 0'
         });
       }
@@ -923,7 +923,7 @@
       pasos.push({
         tipo: 'nula', orden: 0, menor: null, valor: F0(),
         descripcion: 'All elements are 0: there is no minor of order 1 other than zero, ' +
-          'so the range is 0.',
+          'so the rank is 0.',
         tex: '\\operatorname{rg}(A) = 0'
       });
       return {
@@ -942,7 +942,7 @@
       tipo: 'primero', orden: 1, menor: testigo, valor: testigo.valor,
       descripcion: 'The element of the row ' + testigo.filas1[0] + ', column ' + testigo.cols1[0] +
         ' vale ' + numTxt(testigo.valor) + 'other than zero. We already have a minor order 1 no ' +
-        'zero, so the range is at least 1.',
+        'zero, so the rank is at least 1.',
       tex: testigo.tex
     });
     /* 2 · orlar mientras se pueda */
@@ -958,7 +958,7 @@
           descripcion: 'Let\'s say the least ' + rango + ' with the row ' + bueno.filaNueva1 +
             ' and the column ' + bueno.colNueva1 + '. The Minor of Order ' + (rango + 1) +
             ' with the rows ' + lista1(bueno.filas) + ' and the columns ' + lista1(bueno.cols) +
-            ' vale ' + numTxt(bueno.valor) + 'non-zero: the range is at least ' +
+            ' vale ' + numTxt(bueno.valor) + 'non-zero: the rank is at least ' +
             (rango + 1) + '.',
           tex: bueno.tex
         });
@@ -971,7 +971,7 @@
           descripcion: 'All minors of the minor order ' + rango + ' that we have ' +
             'encontrado (' + cand.length + ' in total) are worth 0. By the method of the edges, that ' +
             'enough to ensure that there is no under-order ' + (rango + 1) +
-            ' non-zero: the range is ' + rango + '.',
+            ' non-zero: the rank is ' + rango + '.',
           tex: '\\operatorname{rg}(A) = ' + rango
         });
         break;
@@ -981,7 +981,7 @@
       pasos.push({
         tipo: 'maximo', orden: rango, menor: testigo, valor: testigo.valor,
         descripcion: 'We have reached the maximum possible order, ' + maxi + 'With a different minor ' +
-          'from zero (' + numTxt(testigo.valor) + '), so the range is ' + rango + '.',
+          'from zero (' + numTxt(testigo.valor) + '), so the rank is ' + rango + '.',
         tex: '\\operatorname{rg}(A) = ' + rango
       });
     }
@@ -1026,13 +1026,13 @@
     }
     var adj = matAdjuntos(A);
     pasos.push({
-      descripcion: 'We build the matrix of attachments Adj(A): in place (i, j) goes the attachment ' +
+      descripcion: 'We build the matrix of cofactors Adj(A): in place (i, j) goes the cofactor ' +
         'of the element that occupies that place, i.e. the minor complementary with the sign of the board.',
       tex: '\\operatorname{Adj}(A) = ' + S.matTex(adj)
     });
     var adjT = S.matTrans(adj);
     pasos.push({
-      descripcion: 'Transpose the attachment matrix.',
+      descripcion: 'Transpose the cofactor matrix.',
       tex: '\\operatorname{Adj}(A)^{t} = ' + S.matTex(adjT)
     });
     var inv = S.matEscalar(adjT, F1().entre(d));
@@ -1297,9 +1297,9 @@
     pasos.push({
       descripcion: hayConstante
         ? 'There is a minor of order ' + generico + ' which does not depend on ' + L + ' and it\'s not zero, so ' +
-          'the range is ' + generico + ' for any value of ' + L + '.'
+          'the rank is ' + generico + ' for any value of ' + L + '.'
         : 'Let\'s match the lower order to zero ' + generico + ' and we solve: the values of ' + L +
-          ' all of them are the only ones who can lower the range.',
+          ' all of them are the only ones who can lower the rank.',
       tex: ''
     });
     /* 3 · los candidatos que de verdad bajan el rango */
@@ -1313,7 +1313,7 @@
           valor: v, tex: L + ' = ' + fTex(v), txt: L + ' = ' + numTxt(v),
           rango: RM.rango, matriz: Av, estudio: RM,
           descripcion: 'With ' + L + ' = ' + numTxt(v) + ' all Minors of Order ' + generico +
-            ' are nullified and the low range a ' + RM.rango + '.'
+            ' are nullified and the low rank a ' + RM.rango + '.'
         });
       }
     });
@@ -1326,15 +1326,15 @@
     pasos.push({
       descripcion: criticos.length
         ? 'For any other value of ' + L + ' there is a minor order ' + generico +
-          ' nonzero, so the range is ' + generico + '.'
-        : 'The range is worth ' + generico + ' for any value of ' + L + '.',
+          ' nonzero, so the rank is ' + generico + '.'
+        : 'The rank is worth ' + generico + ' for any value of ' + L + '.',
       tex: '\\operatorname{rg}(A) = ' + generico
     });
     var tabla = criticos.map(function (cr) {
       return {
         caso: '$' + cr.tex + '$', condicion: cr.tex, rango: cr.rango,
         explicacion: 'When substituting ' + L + ' = ' + numTxt(cr.valor) + ' all minors are cancelled ' +
-          'of order ' + generico + ', and range remains ' + cr.rango + ': some row happens to be ' +
+          'of order ' + generico + ', and rank remains ' + cr.rango + ': some row happens to be ' +
           'linear combination of the others.'
       };
     });
@@ -1342,7 +1342,7 @@
       caso: criticos.length ? '$' + cond + '$' : 'for any value of $' + L + '$',
       condicion: cond, rango: generico,
       explicacion: 'In the general case there is a minor ' + generico + ' non-zero, so ' +
-        'that the range is ' + generico + '.'
+        'that the rank is ' + generico + '.'
     });
     var tex = criticos.length
       ? '\\operatorname{rg}(A) = ' + generico + ' \\text{ if } ' + cond + '; \\quad ' +

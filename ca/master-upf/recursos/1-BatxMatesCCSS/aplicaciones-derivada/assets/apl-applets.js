@@ -1021,7 +1021,7 @@
       }
       paso(o.out, '<b>3. Simetria.</b> ' +
         (par ? 'Es ' + key('par') + ', simetrica respecte de l\'eix ' + T('Y') + '.'
-             : (impar ? 'Es ' + key('impar') + ', simetrica respecte de l\'origen.'
+             : (impar ? 'Es ' + key('senar') + ', simetrica respecte de l\'origen.'
                       : 'No té simetria parell ni senar.')));
 
       /* 4. Asintotas. */
@@ -1440,7 +1440,7 @@
         if (Math.abs(A - B) > 1e-7) par = false;
         if (Math.abs(A + B) > 1e-7) impar = false;
       }
-      paso(o.out, '<b>Simetria.</b> ' + (par ? key('par') : (impar ? key('impar') : 'cap')));
+      paso(o.out, '<b>Simetria.</b> ' + (par ? key('par') : (impar ? key('senar') : 'cap')));
 
       var vl = [], hl = [], rc = [], txt = [];
       for (i = 0; i < polos.length; i++) {

@@ -1,5 +1,5 @@
 ---
-title: "2.12 Calculation of the range from their minors"
+title: "2.12 Calculation of the rank from their minors"
 subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 12 of 16)"
 filename: 12-calculo-del-rango-por-menores
 author: "Pedro Martínez Durán"
@@ -112,7 +112,7 @@ As this occurs for **all** row $F_p$ outside $M$, all rows of $A$ are linear com
 
 The theorem demands two things at once, and removing any of them invalidates it:
 
-**The starting minor has to be non-zero.** If $M = 0$, its edges may all be null and the range greater than $h$. Example:
+**The starting minor has to be non-zero.** If $M = 0$, its edges may all be null and the rank greater than $h$. Example:
 
 $$
 A = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 2 \\ 1 & 3 & 0 \end{pmatrix}
@@ -120,13 +120,13 @@ $$
 
 The minor $M_{\,1\,2\,\mid\,1\,2} = \begin{vmatrix} 0 & 0 \\ 0 & 0 \end{vmatrix} = 0$ has a single edge, the complete determinant, which is also zero. If the theorem were valid for null minors we would conclude rank $2$, but in fact $\begin{vmatrix} 0 & 1 \\ 1 & 0 \end{vmatrix} = -1 \neq 0$ forces the rank to be at least $2$, and more research is needed. **Only non-zero minors are bordered.**
 
-**All borders must be cancelled, without exception.** It is enough that one does not annul for the range to be at least $h+1$, and then you have to continue the process with that new minor as a starting point. In the solved example 2 you will see a case in which three of the four edges are zero and the fourth is not: the conclusion changes completely.
+**All borders must be cancelled, without exception.** It is enough that one does not annul for the rank to be at least $h+1$, and then you have to continue the process with that new minor as a starting point. In the solved example 2 you will see a case in which three of the four edges are zero and the fourth is not: the conclusion changes completely.
 :::
 
 ## The algorithm
 
 ::: {.callout-note}
-## Calculating the range by edge, step by step
+## Calculating the rank by edge, step by step
 
 **Step 0.** If $A$ is the null matrix, $\operatorname{rg}(A) = 0$ and it has been terminated. He also writes the $\operatorname{rg}(A)\le\min\{m,n\}$.
 
@@ -149,7 +149,7 @@ This choice decides how much you are going to work, because the chosen minor wil
 
 1. **Look around for zeros.** If you choose a submatrix whose neighborhood is full of zeros, the edges will have many zeros and will be calculated almost head first.
 2. **Look for some and less ones.** A minor like $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix}$ or $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix}$ is worth $1$ and does not drag large numbers.
-3. **If there are parameters, avoid them.** When the matrix depends on $k$, it tries to make the starting minor **not contain the parameter**. Thus its non-annulment is guaranteed for all values of $k$ and the lower bound of the range does not depend on the discussion. This is the central idea of the next paragraph.
+3. **If there are parameters, avoid them.** When the matrix depends on $k$, it tries to make the starting minor **not contain the parameter**. Thus its non-annulment is guaranteed for all values of $k$ and the lower bound of the rank does not depend on the discussion. This is the central idea of the next paragraph.
 
 And a lump observation: if two equal rows appear with the naked eye, proportional or one that is the sum of two others, write it down before you start. Every such relationship knocks out entire families of minors.
 :::
@@ -313,7 +313,7 @@ Enter a matrix and follow the algorithm with the applet: you choose the smallest
 ## Typical errors in this section
 
 - **A minor null.** The theorem only applies to non-zero minors. If the starting minor is annulled, it must be changed for another, not spoken.
-- **Finish with a single zero edge.** They need **all**. In example 2, three out of four were nullified and the range was $3$, not $2$.
+- **Finish with a single zero edge.** They need **all**. In example 2, three out of four were nullified and the rank was $3$, not $2$.
 - **Change from minor to mid-process.** The edges that are calculated have to surround **to the same** minor. If minor mixtures of different order $2$, the list of determinants you examine no longer covers what the theorem demands.
 - **Count the edges badly.** They are $(m-h)(n-h)$, not $m-h$ or $n-h$. In a matrix $4\times 5$, a minor of order $2$ has $(4-2)(5-2) = 6$ edges.
 - **Undo rows or columns when writing the border.** Lists are always in increasing order; rearranging them changes the sign and confuses.
@@ -332,7 +332,7 @@ If $A$ is square in order $n$, the first thing to do **is always** to calculate 
 In the solved example 2 we have purposely made the complete route to illustrate the method, but in an examination how efficient would have been to start with $|B| = 0$, deduce $\operatorname{rg}(B)\le 3$ and look directly for a minor of order $3$ not null, which is $M_3 = 2$. Two factors instead of seven.
 :::
 
-### Applet · Range challenge {.unnumbered}
+### Applet · Rank challenge {.unnumbered}
 
 Face randomly generated matrices and decide their rank before asking for the solution; use the applet to check how many determinants you have needed and compare it to the minimum path you propose, paying attention to square matrices, where a single evaluation can suffice.
 
@@ -342,7 +342,7 @@ Face randomly generated matrices and decide their rank before asking for the sol
 ::: {.callout-tip}
 ## The method inside, in two lines
 
-The whole chapter is summed up in one idea: **the range is built from the bottom up, and at each step you just have to look at the edge**. Every time you raise an order you do it by keeping the witness you already had, and the theorem guarantees that nothing escapes you outside that edge.
+The whole chapter is summed up in one idea: **the rank is built from the bottom up, and at each step you just have to look at the edge**. Every time you raise an order you do it by keeping the witness you already had, and the theorem guarantees that nothing escapes you outside that edge.
 
 That structure reappears in many applied mathematics algorithms: maintaining a certified partial solution and scaling it minimally at each step, rather than examining all possibilities. It is the same philosophy of methods used in linear programming and in the analysis of large data sets, where examining all cases is impossible and efficiency depends on having a theorem that authorizes you to look at only a few.
 :::
@@ -376,7 +376,7 @@ $$
 
 indicating in each step how little you use and how many edges you examine.
 
-**4.** In a matrix $4\times 4$ you have found a minor of order $2$ not null and you have verified that two of its edges are zero. Can you conclude that the range is $2$? Explain what is missing.
+**4.** In a matrix $4\times 4$ you have found a minor of order $2$ not null and you have verified that two of its edges are zero. Can you conclude that the rank is $2$? Explain what is missing.
 
 **5.** Calculate the rank of
 
@@ -427,7 +427,7 @@ Second edge, columns $1$, $2$, $4$: the same relation $F_3 = F_1 + F_2$ is also 
 
 Both sides are null, then $\operatorname{rg}(B) = 2$.
 
-**4.** **No** can be concluded. In a matrix $4\times 4$, a minor of order $2$ has $(4-2)(4-2) = 4$ edges, and the theorem requires **all four** to be null. Two are still to be examined. If any of the remaining two are not nullified, the range is at least $3$ and you have to continue the process with it.
+**4.** **No** can be concluded. In a matrix $4\times 4$, a minor of order $2$ has $(4-2)(4-2) = 4$ edges, and the theorem requires **all four** to be null. Two are still to be examined. If any of the remaining two are not nullified, the rank is at least $3$ and you have to continue the process with it.
 
 **5.** *Quota:* $\operatorname{rg}(C)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
 
@@ -447,7 +447,7 @@ $$
 \operatorname{rg} = 3
 $$
 
-which is the maximum possible range for that dimension.
+which is the maximum possible rank for that dimension.
 
 **7.** The two hypotheses of the theorem are fulfilled  the minor of order $3$ is not null and all its edges, which are two, are annulled  , then $\operatorname{rg}(D) = 3$. The matrix has $5$ rows and only $3$ independent, so $5 - 3 = 2$ rows are linear combination of the others. Note that $3 = \min\{5,4\} - 1$, i.e. the matrix has no maximum rank.
 

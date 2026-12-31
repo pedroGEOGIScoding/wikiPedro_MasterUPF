@@ -3,6 +3,19 @@ format:
     include-in-header:
       - text: |
           <script>
+          // Accesibilidad: pone nombre a los campos de formulario que no lo tienen
+          document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('main input:not([type=hidden]), main select, main textarea').forEach(function (el) {
+              if ((el.labels && el.labels.length) || el.getAttribute('aria-label') || el.title) return;
+              var cell = el.closest('tr, li, p, div');
+              var name = el.placeholder || (cell ? cell.textContent.trim().replace(/\s+/g, ' ').slice(0, 100) : '') || el.name || el.id;
+              if (el.type === 'radio' || el.type === 'checkbox') name = (name + ' ' + el.value).trim();
+              if (name) el.setAttribute('aria-label', name);
+            });
+          });
+          </script>
+      - text: |
+          <script>
           /**
            * Event listener that runs when the DOM is fully loaded
            * This adds target="_blank" to external links for better user experience
@@ -48,8 +61,9 @@ format:
       light: [minty, style-assets/light-styles.scss]
       dark: [slate, style-assets/dark-styles.scss]
     linestretch: 1.5
+    canonical-url: true
     toc: true
-    toc-title: "En esta pagina encontrarás"
+    toc-title: "En esta página encontrarás"
     toc-indent: 3em
     toc-depth: 3
     number-sections: true

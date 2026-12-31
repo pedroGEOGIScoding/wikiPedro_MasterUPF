@@ -22,7 +22,7 @@ format:
 
 ## What is this paragraph about?
 
-In the previous section it was clear the diagnosis: the development by attachments works for any order, but its cost depends brutally on how many zeros have the line chosen. With a zeroless line, an order determinant $4$ forces four Sarrus rules; with three zeros, one.
+In the previous section it was clear the diagnosis: the development by cofactors works for any order, but its cost depends brutally on how many zeros have the line chosen. With a zeroless line, an order determinant $4$ forces four Sarrus rules; with three zeros, one.
 
 And the obvious question was also left open: what if the matrix does not bring zeros? The answer is as direct as it is powerful: **they are manufactured**.
 
@@ -69,7 +69,7 @@ The first summation is the original determinant. In the second, the second row i
 Therefore, the total sum coincides with the starting determinant. The transformation is free: change the numbers but not the result.
 :::
 
-This property is the same as used in Gauss's method for staggering matrices and calculating ranges. The difference is that here, in addition to staggering, you have to keep track of what happens with the value of the determinant, and therefore it is convenient to be much stricter with which operations are allowed.
+This property is the same as used in Gauss's method for row reduction matrices and calculating ranks. The difference is that here, in addition to row reduction, you have to keep track of what happens with the value of the determinant, and therefore it is convenient to be much stricter with which operations are allowed.
 
 ## What transformations can and cannot be used
 
@@ -96,7 +96,7 @@ The first three rows of the table are the tools of the method. The last three ar
 
 Here is the difference between calculating a **rank** and calculate a **determinant**.
 
-When calculating a range, multiplying a row by $3$ is harmless: the range does not vary. When a determinant is calculated, that same operation **multiplies the result by 3**, and if it is not compensated, the final number is wrong by a factor $3$.
+When calculating a rank, multiplying a row by $3$ is harmless: the rank does not vary. When a determinant is calculated, that same operation **multiplies the result by 3**, and if it is not compensated, the final number is wrong by a factor $3$.
 
 Concrete example. Be $\begin{vmatrix} 2 & 1 \\ 4 & 3\end{vmatrix} = 2$. If we do $F_1 \to 3F_1$:
 
@@ -138,7 +138,7 @@ Both are valid if done consciously. What is not worth doing $F_1 \to 2F_1 + 3F_2
 1. **Choose the line** where it is easiest to make zeros. It should contain at least one $1$ or one $-1$.
 2. **Choose the pivot:** the element $1$ or $-1$ of that line. Your row (or column) will be the one that joins the others.
 3. **Make zeros:** with transformations of type $F_i \to F_i + k F_p$, cancel all elements of the chosen line except the pivot. Each $k$ is chosen so that the subtraction is exactly zero.
-4. **Develop** on the prepared line. Only the summation of the pivot survives: the determinant remains equal to the pivot by its attachment.
+4. **Develop** on the prepared line. Only the summation of the pivot survives: the determinant remains equal to the pivot by its cofactor.
 5. **Repeat** with the order determinant $n-1$ obtained, until reaching the order $3$, which is resolved by Sarrus.
 :::
 
@@ -208,7 +208,7 @@ $$
 |B| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 3 & 4 & 2 & 0 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-It is the determinant that we already resolved by attachments in the previous section, where it came out $19$. Let's do it now by making zeros to check that the two methods match.
+It is the determinant that we already resolved by cofactors in the previous section, where it came out $19$. Let's do it now by making zeros to check that the two methods match.
 
 **Choice of line and pivot.** The second column is $(0,\ 4,\ -1,\ 0)$: it already has two zeroes and only the $4$ remains to be annulled. As a pivot we choose the $-1$ of the position $(3,2)$, not the $4$. The reason is the usual one: if we pivoted on it $4$ we would have to multiply the third row by $\frac{1}{4}$ and decimals would appear.
 
@@ -306,7 +306,7 @@ In example 3, after the first round we already had zeros under the corner $1$. C
 Which of the two variants is appropriate? It depends on the exercise:
 
 - **Preparing a line and developing** is preferable when comfortable pivots appear in scattered positions, because each round reduces the order by one unit.
-- **Triangular** is preferable when the matrix is almost staggered, because then no intermediate determinant has to be calculated.
+- **Triangular** is preferable when the matrix is almost row-reduced, because then no intermediate determinant has to be calculated.
 
 In either case, the rules on which transformations alter the determinant are exactly the same.
 :::

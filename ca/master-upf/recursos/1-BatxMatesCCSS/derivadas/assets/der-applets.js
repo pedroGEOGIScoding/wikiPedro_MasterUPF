@@ -1233,7 +1233,7 @@
 
   reg('tangente', function (node) {
     var out = shell(node, 'Applet · Recta tangent i recta normal', [
-      'Escriu la funció i l\'abscisa ' + T('a') + '. L\'applet deriva, calcula el pendent i compon les dues rectes.',
+      'Escriu la funció i l\'abscissa ' + T('a') + '. L\'applet deriva, calcula el pendent i compon les dues rectes.',
       'Comença amb <code>x-x^2</code> a <code>a = 2</code>, l\'exercici del llibre: surt ' + T('y=-3x+4') + '.',
       'Prova <code>4/(x-2)</code> a <code>a = 3</code>: surt ' + T('y=-4x+16') + '.',
       'Prova <code>x^2/(x^2+1)</code> i cerca on la tangent és horitzontal. ' +
@@ -1249,7 +1249,7 @@
       var F = readF(node, 'f', 'x-x^2');
       var a = readN(node, 'a', 2), quiere = readS(node, 'n', 't');
       var fa = F.f(a);
-      if (!isFinite(fa)) return errBox('la funció no està definida en ' + T('x=' + qt(a)) + '. Tria una altra abscisa.');
+      if (!isFinite(fa)) return errBox('la funció no està definida en ' + T('x=' + qt(a)) + '. Tria una altra abscissa.');
       var m = F.df(a);
       if (!isFinite(m)) return errBox('la derivada no existeix en ' + T('x=' + qt(a)) + '.');
 

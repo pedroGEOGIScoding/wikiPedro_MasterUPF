@@ -1014,7 +1014,7 @@
       function (v) {
         var k = entero(v.k, 2, 5, 'El nombre de monedes');
         var r = entero(v.r, 0, k, 'El nombre de cares');
-        if (r > k) throw Error('No es pot demanar ' + r + ' cares si només llances ' + k + ' monedas.');
+        if (r > k) throw Error('No es pot demanar ' + r + ' cares si només llances ' + k + ' monedes.');
         var N = entero(v.sim, 0, 200000, 'El nombre de llançaments simulats');
         var semilla = entero(v.semilla, 1, 999999, 'La llavor');
 
@@ -1050,7 +1050,7 @@
         if (k <= 3) {
           fig = arbol(ramaM(0, []), {
             cap: 'Cada branca final és igual de probable: aquest és l\'espai mostral fiable.',
-            label: 'Arbre de ' + k + ' monedas', pasoX: 210, pasoY: 58
+            label: 'Arbre de ' + k + ' monedes', pasoX: 210, pasoY: 58
           });
         }
 
@@ -1090,7 +1090,7 @@
           simu +
           nota('<b>On està l\'error.</b> El conjunt ' + K('\\{0, 1, \\ldots, ' + k + '\\}') +
                ' no és incorrecte com <i>descripció</i> de l\'experiment, però els seus elements no tenen la mateixa probabilitat: ' +
-               'amb ' + k + ' monedas, «' + r + (r === 1 ? ' cara' : ' cares') + '" s\'aconsegueix de ' + A.length +
+               'amb ' + k + ' monedes, «' + r + (r === 1 ? ' cara' : ' cares') + '" s\'aconsegueix de ' + A.length +
                ' maneres diferents i «totes cares» només d\'una.') +
           nota('La regla de Laplace ' + K('P(A) = \\dfrac{\\text{casos favorables}}{\\text{casos possibles}}') +
                ' <b>només</b> es pot aplicar quan tots els successos elementals són equiprobables. ' +
@@ -1271,7 +1271,7 @@
       'Abans de mirar el resultat, tria en el desplegable quin tipus creus que és.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1, 2, 3, 4, 5, 6' },
-        { id: 'A', label: 'No s\'ha pogut succeir (vacío = suceso', type: 'text', value: '2, 4, 6' },
+        { id: 'A', label: 'No s\'ha pogut succeir (vacío = esdeveniment', type: 'text', value: '2, 4, 6' },
         { id: 'tipo', label: 'Tu creus que A és...', type: 'select', options: [
           { value: 'elemental', label: 'Elemental (un sol element)' },
           { value: 'compuesto', label: 'Compost (dos o més elements)' },
@@ -1432,7 +1432,7 @@
             : '') +
           nota('Canvia la regió pintada i observa quins elements queden dins. Les quatre imatges clàssiques són: ' +
                'un succés i el seu contrari, dos successos incompatibles, dos successos compatibles i la inclusió. ' +
-               'Interioritza ara que «E = rectángulo» i «suceso = región interior» us estalviarà moltíssims errors després.');
+               'Interioritza ara que «E = rectángulo» i «esdeveniment = región interior» us estalviarà moltíssims errors després.');
       });
   };
 
@@ -1649,7 +1649,7 @@
       [
         { id: 'idx', label: 'Enunciat', type: 'select',
           options: TRAMPAS.map(function (t, i) { return { value: String(i), label: t.txt }; }), value: '1' },
-        { id: 'resp', label: 'El vostre conjunt (vacío = suceso impossible)', type: 'text', value: '', placeholder: '5' },
+        { id: 'resp', label: 'El vostre conjunt (vacío = esdeveniment impossible)', type: 'text', value: '', placeholder: '5' },
         { id: 'tipo', label: 'Tu creus que és...', type: 'select', options: [
           { value: 'elemental', label: 'Elemental' }, { value: 'compuesto', label: 'Compost' },
           { value: 'seguro', label: 'Assegurança' }, { value: 'imposible', label: 'Impossible' }

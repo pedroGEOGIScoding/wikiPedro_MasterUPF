@@ -885,7 +885,7 @@
     S.shell(node, 'Linear combinations of matrices',
       'One <strong>linear Combination</strong> of $A$ and $B$ is any matrix of the form ' +
       '$\\alpha A + \\beta B$. Write the two matrices in rows  for example $A$ = <code>1 0; 0 1</code> ' +
-      'and $B$ = <code>0 1; 1 0</code>— and move the two sliders: $\\\\alpha$ and $\\\\beta$ range from ' +
+      'and $B$ = <code>0 1; 1 0</code>— and move the two sliders: $\\\\alpha$ and $\\\\beta$ rank from ' +
       '<strong>0.5 to 0.5</strong> between $-4$ and $4$. In “target matrix” you can write the matrix that ' +
       'you want to reach (<code>2 3; 3 2</code>) and the applet tells you if the current combination gets it ' +
       'and in which squares it fails. Leave it empty if you don\'t want to target.',
@@ -1007,7 +1007,7 @@
           if (Obj.f !== Rm.f || Obj.c !== Rm.c) {
             h += parrafo(S.badge('impossible target', 'no') + ' The target matrix is ' +
               S.dimTxt(Obj) + ' and the combination always comes out of ' + S.dimTxt(Rm) +
-              ': no matter how many values you try, they will never match. Change the target to an matrix of ' +
+              ': no matter how many values you try, they will never match. Change the target to a matrix of ' +
               S.dimTxt(Rm) + '.');
           } else if (alcanzado) {
             h += parrafo(S.badge('target achieved', 'si') + ' With $\\alpha = ' + FT(al) + '$ and $\\beta = ' +
@@ -1252,13 +1252,13 @@
         var aviso = '';
         if (celda) {
           if (i < 1 || i > P.f) {
-            aviso += parrafo(S.badge('row out of range', 'info') + ' The result has ' + P.f +
+            aviso += parrafo(S.badge('row out of rank', 'info') + ' The result has ' + P.f +
               ' row' + (P.f === 1 ? '' : 's') + ', so $i$ must be between 1 and ' + P.f +
               '. He usado $i = ' + Math.min(Math.max(i, 1), P.f) + '$.');
             i = Math.min(Math.max(i, 1), P.f);
           }
           if (j < 1 || j > P.c) {
-            aviso += parrafo(S.badge('column out of range', 'info') + ' The result has ' + P.c +
+            aviso += parrafo(S.badge('column out of rank', 'info') + ' The result has ' + P.c +
               ' column' + (P.c === 1 ? '' : 's') + ', so $j$ must be between 1 and ' + P.c +
               '. He usado $j = ' + Math.min(Math.max(j, 1), P.c) + '$.');
             j = Math.min(Math.max(j, 1), P.c);

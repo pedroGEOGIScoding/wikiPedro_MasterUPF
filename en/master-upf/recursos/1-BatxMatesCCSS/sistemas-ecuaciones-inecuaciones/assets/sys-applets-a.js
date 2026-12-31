@@ -499,7 +499,7 @@
         { id: 'np', label: 'no. of points', type: 'number', value: 6, min: 2, max: 10, step: 1, ancho: '8rem' },
         escenarios([
           { txt: '2x+3y=12', set: { ecu: '2x+3y=12', x0: -2, np: 6 } },
-          { txt: 'x-y=1', tit: 'Pending 1', set: { ecu: 'x-y=1', x0: -2, np: 6 } },
+          { txt: 'x-y=1', tit: 'Slope 1', set: { ecu: 'x-y=1', x0: -2, np: 6 } },
           { txt: '3x=2y-1 (orden libre)', set: { ecu: '3x=2y-1', x0: -2, np: 6 } },
           { txt: '0,5x+y=3 (decimal)', set: { ecu: '0,5x+y=3', x0: -2, np: 6 } },
           { txt: 'x/2+y/3=1 (fractions)', set: { ecu: 'x/2+y/3=1', x0: -2, np: 6 } },
@@ -549,7 +549,7 @@
             S.explicitaTex(r)));
         h += S.kvs([
           'pendiente m = ' + K(FT(m)),
-          'ordered at the origin n = ' + K(FT(n)),
+          'y-intercept n = ' + K(FT(n)),
           S.badge('explicit form y = m x + n', 'info')
         ]);
 
@@ -1332,14 +1332,14 @@
           KD('a b\' - a\'b = ' + FT(pAB) + ', \\qquad a c\' - a\'c = ' + FT(pAC) + ', \\qquad b c\' - b\'c = ' + FT(pBC)) +
           (esCero(pAB)
             ? 'The first is $0$: the two lines have the <b>same address</b>.'
-            : 'The first is not $0$: the directions are <b>different</b> and therefore the line lines are cut.'));
+            : 'The first is not $0$: the directions are <b>different</b> and therefore The lines are cut.'));
 
         h += S.paso(2, 'The slopes (or verticality) confirm this.' +
           KD('\\begin{aligned}(1)\\quad & ' + S.explicitaTex(r1) + ' \\\\ (2)\\quad & ' + S.explicitaTex(r2) + '\\end{aligned}') +
           (c.tipo === 'punto'
             ? 'Different earrings: the lines cross only once.'
             : (c.tipo === 'paralelas'
-              ? 'Same pending and distinct ordered at origin: never found.'
+              ? 'Same slope and distinct ordered at origin: never found.'
               : 'Same slope and same ordered in the origin: it is a single line written in two ways.')));
 
         var conclusion;

@@ -404,7 +404,7 @@
       });
     }
     return M.svgWrap(b, W, H, 'Parameter case line ' + letra,
-      'The red dots are the critical values: in them the low range. Among them, the range is generic.');
+      'The red dots are the critical values: in them the low rank. Among them, the rank is generic.');
   }
 
   /* ------------------------------------------------------------------
@@ -605,7 +605,7 @@
         if (cero(a) && cero(b)) {
           h += aviso('With ' + K('a = b = 0') + ' come Out <b>null row</b>. It is the linear combination ' +
             '<b>trivia</b>: the null row is always a linear combination of any other rows, and so ' +
-            'a row of zeros never adds anything to the range.');
+            'a row of zeros never adds anything to the rank.');
         } else if (cero(b)) {
           h += parrafo('Being ' + K('b = 0') + ', the combination is only one <b>multiple</b> of ' + K('F_1') +
             ': all rows thus obtained are proportional to each other.');
@@ -662,7 +662,7 @@
         h += M.kvs([
           'rg of the first two rows = <b>' + r12 + '</b>',
           'rg of all three rows = <b>' + r123 + '</b>',
-          C.dependiente ? 'the Range <b>does not go up</b> adding F₃' : 'the rank <b>up </b> when adding F₃'
+          C.dependiente ? 'the Rank <b>does not go up</b> adding F₃' : 'the rank <b>up </b> when adding F₃'
         ]);
         h += figFilas([
           { etq: 'F1', vals: f1, col: COL.azul, nota: 'provides information' },
@@ -679,11 +679,11 @@
           pie: 'rank of the matriz = ' + r123,
           label: 'Dependent or independent rows',
           cap: C.dependiente
-            ? 'The red row can be written with the other two: it can be crossed out without changing the range.'
+            ? 'The red row can be written with the other two: it can be crossed out without changing the rank.'
             : 'The three rows are independent: none is obtained from the others.'
         });
-        h += parrafo('<b>Key idea.</b> Add to an matrix a row that is a linear combination of those already ' +
-          'they are <b>does not change the range</b>: that row does not provide new information. That\'s exactly what he does ' +
+        h += parrafo('<b>Key idea.</b> Add to a matrix a row that is a linear combination of those already ' +
+          'they are <b>does not change the rank</b>: that row does not provide new information. That\'s exactly what he does ' +
           'gauss\'s method by converting it into a row of zeroes.');
         return h;
       }));
@@ -762,7 +762,7 @@
           titulo: 'Independent (blue) and dependent (red) rows',
           pie: 'rank = ' + FI.rango + ' of a maximum possible ' + Math.min(A.f, A.c),
           label: 'Dependent and independent rows',
-          cap: 'Red lines can be crossed out without the range changing: they don’t say anything other than blue.'
+          cap: 'Red lines can be crossed out without the rank changing: they don’t say anything other than blue.'
         });
 
         if (v.detalle) {
@@ -779,7 +779,7 @@
 
         h += titulo('Conclusion');
         if (FI.rango === 0) {
-          h += aviso('All rows are null: the matrix is the <b>null matrix</b> and its range is ' + K('0') +
+          h += aviso('All rows are null: the matrix is the <b>null matrix</b> and its rank is ' + K('0') +
             '. It\'s the only zero-rank case.');
         } else if (FI.rango === A.f) {
           h += bien('The ' + A.f + ' rows are <b>linearly independent</b>: none can be written with ' +
@@ -791,7 +791,7 @@
             K('\\operatorname{rg}(A) = ' + FI.rango) + '.');
           h += parrafo('The rows that form the "base" chosen by the applet are ' +
             FI.indices.map(function (k) { return K(fTex(k)); }).join(', ') + '. Others could be chosen: what ' +
-            'it never changes it is <b>how many</b> there are independent rows, and that number is the range.');
+            'it never changes it is <b>how many</b> there are independent rows, and that number is the rank.');
         }
         return h;
       }));
@@ -803,8 +803,8 @@
   R.rango = function (node) {
     return M.shell(node, 'Rank of a matrix',
       'The <b>rank</b> of a matrix is the number of linearly independent rows it has, and matches ' +
-      'the number of non-zero rows left when staggered. ' + EJEMPLO + ' Integer values, decimals with commas ' +
-      '(<code>0.5</code>) and fractions (<code>3/4</code>). The staggered applet points out the rows that contribute ' +
+      'the number of non-zero rows left after row reduction. ' + EJEMPLO + ' Integer values, decimals with commas ' +
+      '(<code>0.5</code>) and fractions (<code>3/4</code>). The row-reduced applet points out the rows that contribute ' +
       'new information and those that do not, and check the ' + K('\\operatorname{rg}(A) \\le \\min(m, n)') +
       '. In the applet with parameter you can use <code>k</code>: <code>1 2; k 4</code>.',
       [
@@ -812,7 +812,7 @@
           id: 'A', label: 'Matrix (one row per line)', type: 'textarea', rows: 4,
           value: '1 2 3\n2 4 6\n1 1 1', ancho: '17rem'
         },
-        { id: 'pasos', label: 'See the staggered step by step', type: 'check', value: true },
+        { id: 'pasos', label: 'See the row-reduced step by step', type: 'check', value: true },
         chips([
           { txt: 'Maximum Rank', tip: 'rank 3 in one 3×3', set: { A: ESC.maximo.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Poor rank', tip: 'rank 2 in one 3×3', set: { A: ESC.deficiente.replace(/; /g, '\n'), pasos: true } },
@@ -820,7 +820,7 @@
           { txt: 'A row combination of two others', tip: 'rank 2', set: { A: ESC.combinacion.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Null matrix', tip: 'rank 0', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Matrix 4×4', tip: 'the height is 4', set: { A: ESC.cuatro.replace(/; /g, '\n'), pasos: true } },
-          { txt: 'Rectangular 2×4', tip: 'the range cannot go beyond 2', set: { A: '1 2 3 4\n0 1 2 3', pasos: true } }
+          { txt: 'Rectangular 2×4', tip: 'the rank cannot go beyond 2', set: { A: '1 2 3 4\n0 1 2 3', pasos: true } }
         ])
       ],
       safe(function (v) {
@@ -834,7 +834,7 @@
 
         if (v.pasos) {
           h += titulo('Stepped by Gaussian method');
-          h += parrafo('Only <b> elementary row operations</b> are used, which do not change the range: change ' +
+          h += parrafo('Only <b> elementary row operations</b> are used, which do not change the rank: change ' +
             'multiply a row by a number other than zero and add to a row a ' +
             'multiple of another (' + K('F_i \\to F_i - kF_j') + ').');
           h += pasosGauss(P.pasos ? { pasos: P.pasos } : { pasos: [] }, 0);
@@ -862,17 +862,17 @@
             };
           }));
 
-        h += titulo('Range versus number of rows and columns');
+        h += titulo('Rank versus number of rows and columns');
         h += figBarras([
           { etq: 'rows: m = ' + A.f, valor: A.f, col: COL.azul },
           { etq: 'columns: n = ' + A.c, valor: A.c, col: COL.teal },
           { etq: 'dimension min(m, n)', valor: cota, col: COL.naranja },
           { etq: 'rank of A', valor: P.rango, col: COL.verde }
         ], {
-          titulo: 'The range never exceeds min(m, n)',
+          titulo: 'The rank never exceeds min(m, n)',
           pie: 'rg(A) = ' + P.rango + '   ≤   min' + A.f + ', ' + A.c + ') = ' + cota,
           label: 'Rank, rows, columns and height',
-          cap: 'The range counts independent rows, and there can be no more than ' + K('m') + ' not more than ' +
+          cap: 'The rank counts independent rows, and there can be no more than ' + K('m') + ' not more than ' +
             K('n') + ': hence the dimension ' + K('\\operatorname{rg}(A) \\le \\min(m,n)') + '.'
         });
         h += M.kvs([
@@ -880,14 +880,14 @@
           'columns n = <b>' + A.c + '</b>',
           'min(m),n) = <b>' + cota + '</b>',
           'rg(A) = <b>' + P.rango + '</b>',
-          'null rows when staggered = <b>' + P.filasNulas.length + '</b>'
+          'null rows after row reduction = <b>' + P.filasNulas.length + '</b>'
         ]);
         if (P.rango === cota) {
-          h += bien('The range is the <b>maximum possible</b> for this dimension: ' +
+          h += bien('The rank is the <b>maximum possible</b> for this dimension: ' +
             K('\\operatorname{rg}(A) = \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
             '. The matrix is said to have <b>maximum rank</b> or full rank.');
         } else {
-          h += aviso('The range is <b> less than </b> than the dimension: ' +
+          h += aviso('The rank is <b> less than </b> than the dimension: ' +
             K('\\operatorname{rg}(A) = ' + P.rango + ' < \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
             '. That means ' + (A.f - P.rango) + ' row(s) depend on the others.');
         }
@@ -899,7 +899,7 @@
               : 'As ' + K('|A| \\ne 0') + ', the matrix is <b>regular</b> and its rank is the full order, ' +
               K(String(A.f)) + '.'));
         }
-        h += parrafo('<b>Key idea.</b> The range measures the <b>really different information</b> what\'s in the ' +
+        h += parrafo('<b>Key idea.</b> The rank measures the <b>really different information</b> what\'s in the ' +
           'matrix. It doesn’t matter which way it steps: the number of non-zero rows left is always the same ' +
           'himself. In the next topic you will see that it also matches the order of the non-zero minor major.');
         return h;
@@ -914,7 +914,7 @@
 
     function op1(hist) { hist.length = 0; }
 
-    return M.shell(node, 'Range does not change with elementary operations',
+    return M.shell(node, 'Rank does not change with elementary operations',
       'The <b>three elementary row operations</b> are: changing two rows of site, multiplying one row ' +
       'by a number ' + K('k \\ne 0') + ' and add to one row a multiple of another. None of the three changes the ' +
       'rank. There is a fourth operation, <b> prohibited</b>: multiplying a row by ' + K('0') +
@@ -955,7 +955,7 @@
         { id: 'reiniciar', label: 'Reset', type: 'button', click: function () { hist.length = 0; } },
         chips([
           {
-            txt: 'Maximum rank · sum of rows', tip: 'F₂ → F₂ − 2F₁ does not change the range',
+            txt: 'Maximum rank · sum of rows', tip: 'F₂ → F₂ − 2F₁ does not change the rank',
             set: { A: ESC.maximo.replace(/; /g, '\n'), tipo: 'sumar', i: 2, j: 1, k: '-2' }, extra: op1
           },
           {
@@ -975,11 +975,11 @@
             set: { A: ESC.maximo.replace(/; /g, '\n'), tipo: 'cambiar', i: 1, j: 3, k: '1' }, extra: op1
           },
           {
-            txt: 'Multiply by 1/2', tip: 'k ≠ 0: the range is maintained',
+            txt: 'Multiply by 1/2', tip: 'k ≠ 0: the rank is maintained',
             set: { A: ESC.maximo.replace(/; /g, '\n'), tipo: 'multiplicar', i: 3, j: 1, k: '1/2' }, extra: op1
           },
           {
-            txt: 'PROHIBITED: Multiply by 0', tip: 'the low range: that\'s why it\'s not worth',
+            txt: 'PROHIBITED: Multiply by 0', tip: 'the low rank: that\'s why it\'s not worth',
             set: { A: ESC.maximo.replace(/; /g, '\n'), tipo: 'cero', i: 2, j: 1, k: '0' }, extra: op1
           },
           {
@@ -1043,7 +1043,7 @@
             '<div class="mtxc-caja">' + KD(alg().matTex(actual)) + '</div>' +
             '<p>' + (despues === antes
               ? 'Rank before and after: ' + K(String(antes)) + ' and ' + K(String(despues)) + '. <b>It hasn\'t changed.</b>'
-              : 'Attention! The range has gone from ' + K(String(antes)) + ' to ' + K(String(despues)) +
+              : 'Attention! The rank has gone from ' + K(String(antes)) + ' to ' + K(String(despues)) +
               '. This can only happen with an operation that is not elementary.') + '</p>',
             prohibida ? 'mtxc-paso-mal' : (despues === antes ? 'mtxc-paso-ind' : 'mtxc-paso-mal'));
           filasTbl.push({
@@ -1051,7 +1051,7 @@
               String(nOk), K(texOp),
               prohibida ? M.badge('prohibida', 'no') : M.badge('permitida', 'si'),
               K(String(antes)) + ' → ' + K(String(despues)),
-              despues === antes ? M.badge('the range is maintained', 'si') : M.badge('the range changes', 'no')
+              despues === antes ? M.badge('the rank is maintained', 'si') : M.badge('the rank changes', 'no')
             ],
             clase: despues === antes ? 'mtxc-ok' : 'mtxc-ko'
           });
@@ -1074,12 +1074,12 @@
         ]);
 
         if (filasTbl.length) {
-          h += titulo('Summary: What Happened to the Range');
+          h += titulo('Summary: What Happened to the Rank');
           h += M.tabla(['Step', 'Operation', 'Type', 'Rank before → after', 'Hold on?'], filasTbl);
         }
 
         h += titulo('The three permitted and the forbidden');
-        h += M.tabla(['Operation', 'Notation', 'Does the range change?', 'Why'], [
+        h += M.tabla(['Operation', 'Notation', 'Does the rank change?', 'Why'], [
           {
             celdas: ['Change two site rows', K('F_i \\leftrightarrow F_j'), M.badge('no', 'si'),
               'the rows are the same, they are only in another order: there are the same independent rows'],
@@ -1107,21 +1107,21 @@
           h += aviso('You have used the operation <b>prohibited</b>. Look at what has happened: by multiplying one ' +
             'row by ' + K('0') + ' that row becomes the null row, and ' +
             (rF < r0
-              ? 'the range has fallen from ' + K(String(r0)) + ' to ' + K(String(rF)) + '.'
+              ? 'the rank has fallen from ' + K(String(r0)) + ' to ' + K(String(rF)) + '.'
               : 'the rank has been maintained because that row already depended on the others; but generally it goes down.') +
             ' The operation is irreversible: from a row of zeros you can not go back. In the ' +
             'definition is required ' + K('k \\ne 0') + '.');
         }
         if (rF === r0) {
-          h += bien('The range is still ' + K(String(r0)) + ': all the matrices you\'ve been getting are ' +
+          h += bien('The rank is still ' + K(String(r0)) + ': all the matrices you\'ve been getting are ' +
             '<b>equivalents per row</b> to the starting line.');
         } else {
-          h += aviso('The range has changed (from ' + K(String(r0)) + ' to ' + K(String(rF)) + '): that gives away that ' +
+          h += aviso('The rank has changed (from ' + K(String(r0)) + ' to ' + K(String(rF)) + '): that gives away that ' +
             'some of the operations applied <b> were not elementary </b>.');
         }
-        h += parrafo('<b>Key idea.</b> Since the three operations allowed do not change the range, they can be ' +
+        h += parrafo('<b>Key idea.</b> Since the three operations allowed do not change the rank, they can be ' +
           'use freely to simplify the matrix. That’s the whole secret of Gauss’s method: transform ' +
-          'the matrix in another much easier, but with the <b>same Range</b>.');
+          'the matrix in another much easier, but with the <b>same Rank</b>.');
         return h;
       }));
   };
@@ -1133,13 +1133,13 @@
     var hist = [];
     function limpia() { hist.length = 0; }
 
-    return M.shell(node, 'Gaussian Method for Range',
-      'Stepping an matrix is getting each row to start with more zeroes than the previous one. The number of ' +
+    return M.shell(node, 'Gaussian Method for Rank',
+      'Stepping a matrix is getting each row to start with more zeroes than the previous one. The number of ' +
       'the remaining non-zero rows are the <b>rank</b>. ' + EJEMPLO + ' Integer values, decimals with commas ' +
       '(<code>0.5</code>) and fractions (<code>3/4</code>). In <b>auto mode</b> you will see all the steps ' +
       'with notation ' + K('F_i \\to F_i - kF_j') + ' and the marked pivots. In <b>manual mode</b> you choose ' +
       'you the operation (type, rows and multiplier ' + K('k') + '): the applet validates it, applies it and warns you ' +
-      'if it doesn\'t bring you closer to the staggered shape. Rows are numbered from 1. In the applet with parameter you can ' +
+      'if it doesn\'t bring you closer to the row-reduced shape. Rows are numbered from 1. In the applet with parameter you can ' +
       'usar <code>k</code>: <code>1 2; k 4</code>.',
       [
         {
@@ -1200,7 +1200,7 @@
             set: { A: ESC.nula.replace(/; /g, '\n'), modo: 'auto' }, extra: limpia
           },
           {
-            txt: 'Matrix 4×4', tip: 'longer staggered',
+            txt: 'Matrix 4×4', tip: 'longer in echelon form',
             set: { A: ESC.cuatro.replace(/; /g, '\n'), modo: 'auto' }, extra: limpia
           },
           {
@@ -1217,10 +1217,10 @@
         if (v.modo === 'auto') {
           var G = alg().gauss(A, { aug: 0 });
           var nulas = filasNulas(G.fin);
-          h += titulo('Automatic staggering');
+          h += titulo('Automatic row reduction');
           h += parrafo('In each step an element below a pivot is made zero with the operation ' +
             K('F_i \\to F_i - kF_j') + ', or two rows are swapped when the pivot is null. None of these ' +
-            'operations changes the range.');
+            'operations changes the rank.');
           h += pasosGauss(G, 0);
           h += caja('Stepped shape, with pivots marked',
             alg().matTex(G.fin, { marca: G.pivotes }));
@@ -1231,9 +1231,9 @@
               return [K('a_{' + (p[0] + 1) + (p[1] + 1) + '}'), 'row ' + (p[0] + 1),
                 'column ' + (p[1] + 1), K(FT(G.fin.a[p[0]][p[1]]))];
             }))
-            : parrafo('There is no pivot: all elements are null, so the range is ' + K('0') + '.');
-          h += parrafo('A <b> pivot</b> is the first non-zero element in each row of the staggered matrix. ' +
-            'The <b>number of pivots</b> is the range.');
+            : parrafo('There is no pivot: all elements are null, so the rank is ' + K('0') + '.');
+          h += parrafo('A <b> pivot</b> is the first non-zero element in each row of the echelon matrix. ' +
+            'The <b>number of pivots</b> is the rank.');
 
           h += M.kvs([
             'rows = <b>' + A.f + '</b>',
@@ -1245,10 +1245,10 @@
           h += M.resultado(K('\\operatorname{rg}(A) = ' + G.rango), 'rank of the matrix');
           if (nulas.length) {
             h += parrafo('They have stayed ' + nulas.length + ' null row(s) (the row ' +
-              nulas.map(function (i) { return i + 1; }).join('The Row ') + ' of the staggered matrix). ' +
+              nulas.map(function (i) { return i + 1; }).join('The Row ') + ' of the echelon matrix). ' +
               'Each row of zeros yields a row that was <b>linear combination</b> of the others: it contributed nothing.');
           } else {
-            h += bien('There is no null line left: the ' + A.f + ' the rows were independent and the range is ' +
+            h += bien('There is no null line left: the ' + A.f + ' the rows were independent and the rank is ' +
               K(String(G.rango)) + '.');
           }
           h += figFilas(G.fin.a.map(function (fila, idx) {
@@ -1262,8 +1262,8 @@
           }), {
             titulo: 'The step matrix, row by row',
             pie: 'rank = number of non-zero rows = ' + G.rango,
-            label: 'Rows of the staggered matrix',
-            cap: 'The range is the number of green rows: those with pivots.'
+            label: 'Rows of the echelon matrix',
+            cap: 'The rank is the number of green rows: those with pivots.'
           });
           return h;
         }
@@ -1273,7 +1273,7 @@
         h += parrafo('Choose the type of operation, the rows and the multiplier, and press <b> Apply operation</b>. ' +
           'The applet checks that the operation is legal (for example, it does not allow multiplying by ' + K('0') +
           ' or add to a row a multiple of itself), applies it and tells you if you have approached the form ' +
-          'staggered. With <b>Undo</b> you remove the last move and with <b>Restart</b> you go back to the beginning.');
+          'row-reduced. With <b>Undo</b> you remove the last move and with <b>Restart</b> you go back to the beginning.');
 
         var actual = A.copia(), avisos = [], lista = '', nOk = 0;
         var dAnt = desorden(actual);
@@ -1300,10 +1300,10 @@
           if (esEscalonada(actual)) {
             juicio = '<span class="mtxc-bien">With this operation, the matrix is <b>stepped</b>.</span>';
           } else if (dNue < dPrev) {
-            juicio = '<span class="mtxc-bien">Good move: you have approached the staggered shape.</span>';
+            juicio = '<span class="mtxc-bien">Good move: you have approached the row-reduced shape.</span>';
           } else {
             juicio = '<span class="mtxc-mal">Note: this operation is legal, but <b> it does not bring you close</b> to the form ' +
-              'staggered (continue to be ' + dNue + ' couple(s) of poorly ordered rows). Try to make a zero ' +
+              'row-reduced (continue to be ' + dNue + ' couple(s) of poorly ordered rows). Try to make a zero ' +
               'element that is <b>below</b> of a pivot.</span>';
           }
           lista += M.paso(String(nOk),
@@ -1340,8 +1340,8 @@
           h += s ? pista(s) : pista('continues to make zeros below the pivots with ' +
             K('F_i \\to F_i - kF_j') + '.');
         }
-        h += parrafo('Compare with the result of the automatic mode: wherever you pass, when staggering you ' +
-          'they always remain ' + K(String(Gm.rango)) + ' non-zero rows. The Range <b>it does not depend on the path</b>.');
+        h += parrafo('Compare with the result of the automatic mode: wherever you pass, when row-reducing you ' +
+          'they always remain ' + K(String(Gm.rango)) + ' non-zero rows. The Rank <b>it does not depend on the path</b>.');
         h += M.resultado(K('\\operatorname{rg}(A) = ' + alg().rango(A)), 'rank of the starting matrix');
         return h;
       }));
@@ -1351,13 +1351,13 @@
      6 · Tema 1.13 · rango de una matriz con un parámetro
      ================================================================== */
   R.rangoParam = function (node) {
-    return M.shell(node, 'Rank of an matrix with a parameter',
+    return M.shell(node, 'Rank of a matrix with a parameter',
       'Write the matrix by rows using the letter <code>k</code> as a parameter: for example ' +
       '<code>1 2; k 4</code>, or <code>k 1 1; 1 k 1; 1 1 k</code> (one row per line or separated by ‘;’). ' +
       'Each element can be a number (<code>3</code>, <code>-2</code>, <code>0.5</code>, <code>3/4</code>) ' +
       'or an expression in ' + K('k') + ' (<code>k</code>, <code>k-1</code>, <code>2k+3</code>, <code>k^2</code>). ' +
       'The applet calculates the exact <b>critical values</b> of the parameter, shows the <b> case table</b> with ' +
-      'the rank of each and, with the slider, let you move ' + K('k') + ' to see <b> the range jump </b>.',
+      'the rank of each and, with the slider, let you move ' + K('k') + ' to see <b> the rank jump </b>.',
       [
         {
           id: 'A', label: 'Matrix with parameter k (one row per line)', type: 'textarea', rows: 3,
@@ -1368,7 +1368,7 @@
           { txt: 'Two critical values', tip: '1 k; k 1 → k = 1 y k = -1', set: { A: '1 k\nk 1', kv: 1 } },
           { txt: 'Maximum rank except one value', tip: 'k 1 1; 1 k 1; 1 1 k', set: { A: 'k 1 1\n1 k 1\n1 1 k', kv: 1 } },
           { txt: 'A single critical value', tip: '1 1 1; 1 k 1; 1 1 k', set: { A: '1 1 1\n1 k 1\n1 1 k', kv: 1 } },
-          { txt: 'No critical values', tip: 'the range does not depend on k', set: { A: '1 0 k\n0 1 0', kv: 2 } },
+          { txt: 'No critical values', tip: 'the rank does not depend on k', set: { A: '1 0 k\n0 1 0', kv: 2 } },
           { txt: 'Proportional rows if k = 2', tip: '1 2; k 2k', set: { A: '1 2\nk 2', kv: 2 } },
           { txt: 'Rectangular 2×3', tip: 'the height is 2', set: { A: '1 2 k\n2 4 2', kv: 1 } },
           { txt: 'Matrix 4×4 with parameter', tip: 'longer study', set: { A: 'k 1 0 0\n1 k 0 0\n0 0 1 1\n0 0 1 k', kv: 1 } }
@@ -1393,10 +1393,10 @@
         var cota = Math.min(P.f, P.c);
 
         var h = caja('Matrix with parameter, of dimension ' + P.f + ' × ' + P.c, alg().matParamTex(P));
-        h += parrafo('The matrix depends on ' + K('k') + ', and its range may also depend on ' + K('k') +
-          '. The strategy is always the same: the range in the <b>general Case</b> and then it ' +
+        h += parrafo('The matrix depends on ' + K('k') + ', and its rank may also depend on ' + K('k') +
+          '. The strategy is always the same: the rank in the <b>general Case</b> and then it ' +
           'studying them separately <b>critical Values</b>, those in which all minors of the ' +
-          'order reached and the range low.');
+          'order reached and the rank low.');
 
         h += titulo('General case and critical values');
         h += M.kvs([
@@ -1414,7 +1414,7 @@
         }
 
         h += titulo('Table of cases');
-        h += M.tabla(['Case', 'Range', 'Explanation'], Q.tabla.map(function (t) {
+        h += M.tabla(['Case', 'Rank', 'Explanation'], Q.tabla.map(function (t) {
           var suyo = (t.rango === rk) && (
             (t.condicion.indexOf('\\ne') >= 0 || t.condicion.indexOf('\\in') >= 0)
               ? !Q.criticos.some(function (c) { return igF(c.valor, kv); })
@@ -1427,7 +1427,7 @@
         }));
         h += caja('Summary of the discussion', Q.tex);
 
-        h += titulo('Move k and watch the range jump');
+        h += titulo('Move k and watch the rank jump');
         h += parrafo('The slider takes values from ' + K('-4') + ' to ' + K('4') + ' in the middle, so ' +
           'can fall exactly on a critical value or stay between two. Now it\'s worth ' +
           K('k = ' + FT(kv)) + '.');
@@ -1435,14 +1435,14 @@
         h += M.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rank for k = ' + M.nc(numF(kv), 3));
         var esCritico = Q.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
-          h += aviso('You\'re right on one <b>critical value</b>! To ' + K('k = ' + FT(kv)) + ' the low range of ' +
+          h += aviso('You\'re right on one <b>critical value</b>! To ' + K('k = ' + FT(kv)) + ' the low rank of ' +
             K(String(Q.generico)) + ' to ' + K(String(rk)) + ': some row has become linear combination of ' +
-            'the others. Move the slider a little and you will see the range rise again.');
+            'the others. Move the slider a little and you will see the rank rise again.');
         } else if (rk === Q.generico) {
-          h += bien('To ' + K('k = ' + FT(kv)) + ' we are in the <b> general case</b>: the range is worth ' +
+          h += bien('To ' + K('k = ' + FT(kv)) + ' we are in the <b> general case</b>: the rank is worth ' +
             K(String(Q.generico)) + '. Try putting the slider at a critical value to see the jump.');
         } else {
-          h += aviso('To ' + K('k = ' + FT(kv)) + ' the range is ' + K(String(rk)) +
+          h += aviso('To ' + K('k = ' + FT(kv)) + ' the rank is ' + K(String(rk)) +
             ', other than generic ' + K(String(Q.generico)) + '.');
         }
 
@@ -1466,12 +1466,12 @@
           pie: 'rank = ' + rk,
           label: 'Matrix with parameter substituted',
           cap: 'When substituting ' + K('k') + ' by a given number the matrix is a common matrix, and its ' +
-            'calculated as usual, staggered.'
+            'calculated as usual, row-reduced.'
         });
 
-        h += parrafo('<b>How to write this on an exam.</b> Range is first calculated in the general case ' +
+        h += parrafo('<b>How to write this on an exam.</b> Rank is first calculated in the general case ' +
           '(Seeking a non-zero minor). Then the equation is solved that annuls that minor: its solutions are ' +
-          'the critical values. And finally each critical value is substituted and the range is recalculated. The ' +
+          'the critical values. And finally each critical value is substituted and the rank is recalculated. The ' +
           'the answer is always given by cases, such as the table above, and there are <b>justify it</b>.');
         return h;
       }));

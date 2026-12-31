@@ -1963,9 +1963,9 @@
       ['Det-applets-det.js determinant layer', M.determinantes === true],
       ['Module det-applets-a.js (what is a determinant, order 2 and 3)', M.extraA === true],
       ['Module det-applets-b.js (properties and calculation with shortcuts)', M.extraB === true],
-      ['Module det-applets-c.js (minors, attachments and development)', M.extraC === true],
+      ['Module det-applets-c.js (minors, cofactors and development)', M.extraC === true],
       ['Module det-applets-d.js (higher order and method of making zeros)', M.extraD === true],
-      ['Module det-applets-e.js (minor of an matrix and rank)', M.extraE === true],
+      ['Module det-applets-e.js (minor of a matrix and rank)', M.extraE === true],
       ['Module det-applets-f.js (adjugate matrix, inverse and practical)', M.extraF === true],
       ['Reading matrices from text', ok(function () {
         var A = m('1 2 3; 4 5 6');
@@ -1999,11 +1999,11 @@
       ['Minor complement of an element', ok(function () {
         return M.menorComp(m('1 2 3; 4 5 6; 7 8 10'), 0, 0).val() === 2;
       })],
-      ['Attachment of an element and its sign', ok(function () {
+      ['Cofactor of an element and its sign', ok(function () {
         var A = m('1 2 3; 4 5 6; 7 8 10');
         return M.adjunto(A, 0, 1).val() === 2 && M.signoAdj(0, 1) === -1;
       })],
-      ['Development by attachments of a line', ok(function () {
+      ['Development by cofactors of a line', ok(function () {
         var A = m('1 2 3; 4 5 6; 7 8 10');
         var D = M.desarrollo(A, 'fila', 0);
         return D.total.val() === M.det(A).val() && D.terminos.length === 3;
@@ -2029,7 +2029,7 @@
         var A = m('1 2 0 1; 2 4 1 3; 3 6 1 4');
         return M.rangoMenores(A).rango === M.rango(A);
       })],
-      ['Matrix of attachments', ok(function () {
+      ['Matrix of cofactors', ok(function () {
         var Adj = M.matAdjuntos(m('1 2; 3 4'));
         return Adj.a[0][0].val() === 4 && Adj.a[0][1].val() === -3 &&
                Adj.a[1][0].val() === -2 && Adj.a[1][1].val() === 1;

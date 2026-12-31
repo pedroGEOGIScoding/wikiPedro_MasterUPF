@@ -36,7 +36,7 @@ Among the specific didactic objectives are:
 - Understand the role of Thales' theorem to divide a segment into equal parts and thus represent fractions and multiply or scale lengths accurately.
 - Differentiate between a decimal approximation (for example, measuring 3.46 cm with a ruler) and an exact geometric construction of an irrational number.
 - Identify whether a given number is rational or irrational, place it between two consecutive integers and estimate its approximate value, reinforcing the understanding of order in the real line.
-- Detect and correct frequent conceptual errors, such as confusing the new Cateto with the previous hypotenuse when stringing triangles, or not centering the compass at the origin when translating lengths.
+- Detect and correct frequent conceptual errors, such as confusing the new leg with the previous hypotenuse when stringing triangles, or not centering the compass at the origin when translating lengths.
 - Compare several real numbers on the same line to practice their ordering and visualize their relative positions.
 
 ## Instructions for use
@@ -390,7 +390,7 @@ At the top are the buttons **"Theory"**, which opens a window with the formal ex
       <h2 data-i18n="lineTitle">Comparative line</h2>
       <p class="hint" data-i18n="lineHint">Add several numbers to the same line to compare and order them.</p>
       <div class="chips">
-        <button id="add-line" class="chip" data-i18n="btnAddLine">+ Añadir to the right</button>
+        <button id="add-line" class="chip" data-i18n="btnAddLine">+ Add to the line</button>
         <button id="clr-line" class="chip" data-i18n="btnClrLine">Empty</button>
       </div>
       <div id="pool" class="pool"></div>
@@ -467,7 +467,7 @@ const STR = {
     quizTitle:'Exercise mode', quizHint:'Generate a random number to practice building in class.',
     rndEasy:'Easy √n', rndMed:'Medium a+√n', rndHard:'Challenge with Thales',
     lineTitle:'Comparative line', lineHint:'Add several numbers to the same line to compare and order them.',
-    btnAddLine:'+ Añadir to the right', btnClrLine:'Empty',
+    btnAddLine:'+ Add to the line', btnClrLine:'Empty',
     btnPrev:'Previous', btnNext:'Next', btnAll:'Show all',
     cmpTitle:'Comparative real line', zoom:'Zoom', order:'Growing order',
     step:'Step', of:'de', irr:'Irrational', rat:'Rational', integer:'Whole',
@@ -478,11 +478,11 @@ const STR = {
     sAnalysisT:'We read the number and plan the construction',
     sAnalysis:(v,plan)=>`The number to represent is <b>${v}</b>. Before drawing, it is convenient to recognize its structure: the whole or fractional part indicates <b> from where</b> we measure, and the root indicates <b> what length</b> must be built, because it cannot be measured with the graduated ruler. ${plan}`,
     sDecompT:(k)=>`We decompose ${k} as a sum of perfect squares`,
-    sDecomp:(k,txt,n)=>`To draw √${k} with rule y compass we need that ${k} is the sum of squares, since each square will become a <b>cateto</b> of full length. ${txt} With those <b>${n+1} catetos</b> ${n+1===2?'formamos':'we will form'} <b>${n} ${n===1?'right Triangle':'right triangles chained'}</b>${n===1?'.':': each new hypotenuse is supported by the previous one, so '+(n+1)+' cathetos '+n+' triangles.'}`,
+    sDecomp:(k,txt,n)=>`To draw √${k} with ruler and compass we need that ${k} is the sum of squares, since each square will become a <b>leg</b> of whole length. ${txt} With those <b>${n+1} legs</b> ${n+1===2?'we form':'we will form'} <b>${n} ${n===1?'right Triangle':'right triangles chained'}</b>${n===1?'.':': each new hypotenuse is supported by the previous one, so '+(n+1)+' cathetos '+n+' triangles.'}`,
     sTri1T:'First right triangle over the real line',
     sTri1:(a,b,r)=>`We take the first two squares: the horizontal square measures <b>${a}</b> and rests directly on the real line, from 0; the vertical leg measures <b>${b}</b> and stands perpendicularly at the point ${a}. By the Pythagorean theorem, the hypotenuse measures √(${a}²+${b}²) = <b>√${r}</b>.`,
     sTriNT:(i)=>`We chain the triangle ${i}`,
-    sTriN:(c,hp,hn)=>`The previous hypotenuse (√${hp}) it now becomes an <b>cateto</b>, and on its end we raise a footstep <b>perpendicular</b> of length <b>${c}</b>. The new hypotenuse, which is also part of the origin, measures √(${hp}+${c}²) = <b>√${hn}</b>. This is the key idea: each step reuses what has already been built.`,
+    sTriN:(c,hp,hn)=>`The previous hypotenuse (√${hp}) it now becomes a <b>leg</b>, and on its end we raise a footstep <b>perpendicular</b> of length <b>${c}</b>. The new hypotenuse, which is also part of the origin, measures √(${hp}+${c}²) = <b>√${hn}</b>. This is the key idea: each step reuses what has already been built.`,
     sArcT:(k)=>`We move √${k} to the right with the compass`,
     sArc:(k,d)=>`The length √${k} it already exists in the drawing, but it is tilted. With the compass centered on <b>0</b> and radius equal to the last hypotenuse, we draw an arc: as all points of the arc are at a distance √${k} of the origin, the point where you cut the positive part of the line is exactly <b>√${k} ≈ ${d}</b>.`,
     sMulT:(p)=>`Multiply the length by ${p}`,
@@ -496,7 +496,7 @@ const STR = {
     sStartT:(a)=>`We set the starting point ${a}`,
     sStart:(a,q,p,dir)=>`The point from which we must measure is also fractional: <b>${a}</b>. We apply Thales again: we divide the unit into <b>${q}</b> equal parts and we transport <b>${p}</b> of those parts ${dir} from 0.`,
     sTransT:'Move the length to the starting point',
-    sTrans:(a,len,dir,res)=>`The constructed length (${len}) It must be placed <b> from the ${a}</b> not from 0. With the compass we transport it ${dir} desde ${a}and so we get the point <b>${res}</b>. Add moves to the right and subtract to the left: the segment origin changes, the length does not.`,
+    sTrans:(a,len,dir,res)=>`The constructed length (${len}) It must be placed <b> from the ${a}</b> not from 0. With the compass we transport it ${dir} from ${a} and so we get the point <b>${res}</b>. Add moves to the right and subtract to the left: the segment origin changes, the length does not.`,
     sFinalT:'Result on the real line',
     sFinal:(v,d,lo,hi)=>`The red dot represents <b>${v} ≈ ${d}</b>. It is between <b>${lo}</b> and <b>${hi}</b>, which allows you to quickly check if the construction is reasonable before giving good figure.`,
     /* --- comprobación --- */
@@ -505,8 +505,8 @@ const STR = {
     /* --- preguntas --- */
     qTitle:'Question Guide', qCheck:'Check',
     q1:(a,b)=>`Before looking at the result: how much does the hypotenuse of this triangle measure? Write the radicand of √&nbsp;(i.e., ${a}²+${b}² ).`,
-    q2:'Why does the arc cut the line line exactly at the root?',
-    q2o:['Because the arc measures the same as the line line','Because all the points of the arc are at the same distance from the center','Because the measure always cuts into whole numbers'],
+    q2:'Why does the arc cut the line exactly at the root?',
+    q2o:['Because the arc measures the same as the line','Because all the points of the arc are at the same distance from the center','Because the measure always cuts into whole numbers'],
     q2ok:1,
     q3:'Between which two consecutive integers is the point?',
     q4:'Is the number rational or irrational?', q4o:['Rational','Irrational'],
@@ -537,7 +537,7 @@ const STR = {
     sRef:(len,res)=>`The negative sign indicates that the length is measured <b> to the left</b> of the origin. With the compass centered at 0 we have the same length ${len} on the other side: the points ${len} and ${res} son <b>symmetric</b> so they have the same absolute value and opposite signs.`,
     /* --- teoría --- */
     theory:`<h2>Two theorems for drawing numbers</h2>
-      <p>In 1st year of Baccalaureate the real line ceases to be an approximate drawing: each real number occupies <b>a single point</b>, and many of those points can be constructed in a <b>exact</b> with rule y compass. These are the two theorems that allow it.</p>
+      <p>In 1st year of Baccalaureate the real line ceases to be an approximate drawing: each real number occupies <b>a single point</b>, and many of those points can be constructed in a <b>exact</b> with ruler and compass. These are the two theorems that allow it.</p>
       <h3>Pythagorean theorem · generates roots</h3>
       <p>In a right triangle, <span class="formula">h² = a² + b²</span></p>
       <p>Therefore, if we take whole length cathetes we get hypotenuses of length √(a²+b²). Stringing triangles (using each hypotenuse as the next's cue) yields any √n with n integer, because every integer is a sum of at most four squares (Lagrange's theorem).</p>
@@ -548,8 +548,8 @@ const STR = {
       <h3>Frequent mistakes by students</h3>
       <ul>
         <li>Believe that √12 is drawn "by measuring 3.46 cm": that is an approximation, not a construction.</li>
-        <li>Confuse the new Cateto with the previous hypotenuse by stringing triangles together.</li>
-        <li>Forgetting that the final arc must have the center <b> at 0</b>, not at the end of the last cateto.</li>
+        <li>Confuse the new leg with the previous hypotenuse by stringing triangles together.</li>
+        <li>Forgetting that the final arc must have the center <b> at 0</b>, not at the end of the last leg.</li>
         <li>Apply Thales with unequal auxiliary marks: they must be exactly equal to each other.</li>
         <li>Move the segment from 0 when the expression indicates another starting point (by ejemplo −2 + √10).</li>
       </ul>`
@@ -581,10 +581,10 @@ const STR = {
     sTri1:(a,b,r)=>`We take the first two squares: the horizontal size <b>${a}</b> and rests directly on the real line, from 0; the vertical catalogue measures <b>${b}</b> i s\'aixeca perpendicularment al punt ${a}. By the Pythagorean theorem, the hypotenuse measure √(${a}²+${b}²) = <b>√${r}</b>.`,
     sTriNT:(i)=>`We chained the triangle ${i}`,
     sTriN:(c,hp,hn)=>`The previous hypotenuse (√${hp}) it is now a <b>catet</b>, and on its extreme we raise a catet <b>perpendicular</b> of length <b>${c}</b>. La nova hipotenusa, que també surt de l\'origen, mesura √(${hp}+${c}²) = <b>√${hn}</b>. Aquesta és la idea clau: cada pas reutilitza el que ja s\'ha construït.`,
-    sArcT:(k)=>`Transfer √${k} on the line line with the compass`,
+    sArcT:(k)=>`Transfer √${k} on the line with the compass`,
     sArc:(k,d)=>`The length √${k} it already exists in the drawing, but it is tilted. With the compass focused on the <b>0</b> i radi igual a l\'última hipotenusa, tracem un arc: com que tots els punts de l\'arc són a distància √${k} de l\'origen, el punt on talla la part positiva de la recta és exactament <b>√${k} ≈ ${d}</b>.`,
     sMulT:(p)=>`Multiply the length by ${p}`,
-    sMul:(p,len)=>`To obtain ${p}·${len} carry the length ${len} with the compass <b>${p} often followed</b> on the line line, starting at 0. It is a sum of equal segments, Thales still does not need.`,
+    sMul:(p,len)=>`To obtain ${p}·${len} carry the length ${len} with the compass <b>${p} often followed</b> on the line, starting at 0. It is a sum of equal segments, Thales still does not need.`,
     sDivT:(q)=>`Divide the segment into ${q} equal parts (Thales)`,
     sDiv:(q,len,res)=>`Aquí ja no n\'hi ha prou amb el compàs: cal <b>split</b> length, and that solves it <b>tales Theorem</b>. From 0 we draw an auxiliary ray and mark it <b>${q} equal Segments</b>. Unim l\'última marca amb l\'extrem del segment ${len} and we trace <b>paral·leles</b> to this line by the other marks: when cutting the royal line they divide it into ${q} equal parts, and each measure ${res}.`,
     sTakeT:(p,q)=>p<q?`Take ${p} of the ${q} parts`:`Portem ${p} part 1/${q}`,
@@ -601,8 +601,8 @@ const STR = {
     chkHead:['Triangle','Catet','Catet nou','Hypotenuse','Value'],
     qTitle:'Question Guide', qCheck:'Check',
     q1:(a,b)=>`Abans de mirar el resultat: quant mesura la hipotenusa d\'aquest triangle? Write down the root of √&nbsp; (i.e., ${a}²+${b}² ).`,
-    q2:'Why does the bow cut the line line exactly at the root?',
-    q2o:['Because the arc measures the same as the line line','Because all points on the arc are at the same distance from the center','Because the compass always cuts into whole numbers'],
+    q2:'Why does the bow cut the line exactly at the root?',
+    q2o:['Because the arc measures the same as the line','Because all points on the arc are at the same distance from the center','Because the compass always cuts into whole numbers'],
     q2ok:1,
     q3:'Between which two consecutive integers is the point?',
     q4:'Is the number rational or irrational?', q4o:['Rational','Irrational'],

@@ -687,7 +687,7 @@
       'Ademas comprueba si las dos ramas ' + key('empalman') +
         ', comparando los valores laterales en el punto de corte.',
       'Prueba rama izquierda <code>x^2</code>, rama derecha <code>2x-1</code> y corte <code>1</code>: ' +
-        'empalman y tambien coinciden las pendientes.',
+        'empalman y también coinciden las pendientes.',
       'Prueba <code>x^2</code> y <code>-x+3</code> con corte <code>1</code>: ' +
         'empalman en el valor pero no en la pendiente, y ahi no hay derivada.'
     ].concat(SINTAXIS));
@@ -719,7 +719,7 @@
         paso(o.out, ok('Las ramas empalman') + ': los dos valores en ' +
           T('x=' + num(c0)) + ' coinciden y valen ' + T(num(vi)) + '.');
         if (Math.abs(mi - md) < 1e-9) {
-          paso(o.out, ok('Y las pendientes tambien coinciden') + ', ' +
+          paso(o.out, ok('Y las pendientes también coinciden') + ', ' +
             T(num(mi)) + ' por los dos lados, asi que la funcion ' +
             key('es derivable') + ' en el punto de corte.');
         } else {
@@ -1317,7 +1317,7 @@
       'Escribe una funcion racional y el applet localiza las tres clases ' +
         'de asintota, explicando de donde sale cada una.',
       'Las ' + key('verticales') + ' salen de los ceros del denominador que ' +
-        'no anulan tambien el numerador.',
+        'no anulan también el numerador.',
       'La ' + key('horizontal') + ' o la ' + key('oblicua') +
         ' se deciden comparando los grados del numerador y del denominador.',
       'Prueba <code>(x^2-1)/(x-2)</code>: grado 2 sobre grado 1, sale oblicua.',

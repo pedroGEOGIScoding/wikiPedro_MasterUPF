@@ -641,8 +641,8 @@
           if (pri >= 0) ant = pri;
         }
         h += esc2
-          ? ok('Yes it is staggered: each equation starts further to the right than the previous one.')
-          : warn('This system <b> is not</b> staggered. You can stagger it with the Gauss applet from part 3. ' +
+          ? ok('Yes it is in echelon form: each equation starts further to the right than the previous one.')
+          : warn('This system <b> is not</b> row-reduced. You can row-reduce it with the Gauss applet from part 3. ' +
             'However, the applet solves it.');
         var res = analiza(p.A, p.b);
         h += '<p><b>Resolution from the bottom up:</b></p>';
@@ -661,7 +661,7 @@
         h += kd(texSolucion(res));
         h += '<p>' + etiqueta(res.tipo) + '</p>';
         h += info('Gauss\'s whole method is to come to this situation: to convert a system ' +
-          'anyone in a staggered <b>equivalent</b>, in other words, with the same solutions.');
+          'anyone in a row-reduced <b>equivalent</b>, in other words, with the same solutions.');
         return h;
       });
   });
@@ -777,7 +777,7 @@
         var n = p.n;
         var g = gauss(p.amp, n);
         var h = '<div class="mx-flex">' + kd(texSistema(p.A, p.b)) + '</div>';
-        h += '<p>We write the <b>expanded Matrix</b> and staggered:</p>';
+        h += '<p>We write the <b>expanded Matrix</b> and row-reduced:</p>';
         h += stepsView(g.steps, n);
         var res = analiza(p.A, p.b);
         h += '<p>Rank of the coefficient matrix: <b>' + res.rA + '</b>. Rank of the extended: <b>' +
@@ -796,7 +796,7 @@
         h += info('The three transformations allowed are to exchange two equations, multiply one ' +
           'equation by a non-zero number, and substitute one equation for its sum with another ' +
           'multiplied by a number. No solution changes: the resulting system is <b>equivalent</b>.');
-        h += warn('If you stagger a line <b>whole of zeros</b>, including the constant term, ' +
+        h += warn('If you row-reduce a line <b>whole of zeros</b>, including the constant term, ' +
           'that equation is trivial and can be suppressed: it was a combination of the others and contributed nothing.');
         return h;
       });
@@ -939,7 +939,7 @@
           });
           h += '</tbody></table>';
           h += ok('There are the <b>critical values</b>: the points where the ranking changes. ' +
-            'Locate them exactly by staggering by hand and seeing what overrides the pivot of the last row.');
+            'Locate them exactly by row-reducing by hand and seeing what overrides the pivot of the last row.');
         } else {
           h += info('In the scanned interval the classification does not change. Try the example of the ' +
             'instructions, which is critical in ' + k('k = 6') + '.');

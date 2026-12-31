@@ -689,7 +689,7 @@
 
   FN.simetria = function (root) {
     var out = shell(root, 'Applet · Simetria parell i senar', [
-      'Una funció és <b>parell</b> si $f(-x)=f(x)$, i llavors és simètrica respecte de l\'eix vertical. És <b>impar</b> si $f(-x)=-f(x)$, i llavors és simètrica respecte de l\'origen.',
+      'Una funció és <b>parell</b> si $f(-x)=f(x)$, i llavors és simètrica respecte de l\'eix vertical. És <b>senar</b> si $f(-x)=-f(x)$, i llavors és simètrica respecte de l\'origen.',
       'L\'applet dibuixa $f(x)$ en blau i $f(-x)$ a traços, perquè vegi si coincideixen o si són oposades.',
       'Exemples: <code>1/x</code> és senar; <code>sqrt(x^2-1)</code> és parell; <code>x-1</code> no té cap de les dues simetries.',
       'Proveu també <code>x^2-6x-7</code>, <code>3/x^2</code> i <code>2x^3-5x</code>. Fixa l\'atenció en els exponents.'
@@ -752,7 +752,7 @@
       'Les polinòmiques de primer grau s\'anomenen <b>afines</b> i són del tipus $f(x)=mx+n$. El vostre gràfic és una recta de pendent $m$ que passa per $(0,n)$.',
       'El nombre $n$ és la <b>ordenada a l\'origen</b>. Si $n=0$ la funció s\'anomena <b>lineal</b> i passa per l\'origen. Si $m=0$ s\'anomena <b>constant</b>.',
       'El pendent és el que puja o baixa $y$ quan $x$ avança una unitat. Mou $m$ i comprova el triangle de la variació.',
-      'Proveu $m=3$, $n=-1$; després $m=0$, $n=2$; després $m=-2$, $n=0$.'
+      'Proveu $m=3$, $n=-1$; per tant $m=0$, $n=2$; per tant $m=-2$, $n=0$.'
     ], range('m', 'pendiente m', -5, 5, 3, 0.25) + range('n', 'ordenada n', -5, 5, -1, 0.5));
 
     live(root, out, function () {
@@ -777,7 +777,7 @@
     var out = shell(root, 'Applet · Recta per dos punts', [
       'Donats dos punts, el pendent és $m=\\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}}$, i amb ella s\'obté l\'equació de la recta.',
       'Exemples: $(0,-1)$ i $(1,2)$ donen pendent $3$; $(-1,0)$ i $(0,2)$ donen pendent $2$.',
-      'Fes que els dos punts tinguin la mateixa abscisa. L\'applet avisa: la recta seria vertical i no és una funció.',
+      'Fes que els dos punts tinguin la mateixa abscissa. L\'applet avisa: la recta seria vertical i no és una funció.',
       'Fes que tinguin la mateixa ordenada i obtindràs una recta horitzontal, de pendent zero.'
     ],
       '<div class="ap-row">' + mini('x1', 'x\u2081', 0) + mini('y1', 'y\u2081', -1) + mini('x2', 'x\u2082', 1) + mini('y2', 'y\u2082', 2) + '</div>');
@@ -946,7 +946,7 @@
       'Una funció racional és un quocient de polinomis. El cas bàsic és la <b>proporcionalitat inversa</b>, $f(x)=\\dfrac{k}{x}$, el gràfic de la qual és una hipèrbola.',
       'El seu domini és $\\mathbb{R}-\\{0\\}$: a $x=0$ hi ha una <b>síntota vertical</b>. I en créixer $|x|$ la funció s\'apropa a $y=0$: hi ha una <b>síntota horitzontal</b>.',
       'Amb $k>0$ la gràfica ocupa el primer i el tercer quadrant; amb $k<0$, el segon i el quart. A més és una funció senar.',
-      'Amb els lliscadors $p$ i $q$ treballeu $f(x)=\\dfrac{k}{x-p}+q$: la asímptota vertical passa a $x=p$ i l\'horitzontal a $y=q$.'
+      'Amb els lliscadors $p$ i $q$ treballeu $f(x)=\\dfrac{k}{x-p}+q$: l’asímptota vertical passa a $x=p$ i l\'horitzontal a $y=q$.'
     ], range('k', 'k', -6, 6, 2, 0.5) + range('p', 'p', -5, 5, 0, 0.5) + range('q', 'q', -5, 5, 0, 0.5));
 
     live(root, out, function () {
@@ -961,7 +961,7 @@
       h += step('Monotonia: ' + (k > 0 ? bad('decreciente') + ' en cada branca' : ok('creciente') + ' en cada branca') +
         '. ' + note('Mai és creixent o decreixent en tot el domini, perquè el domini està partit.'));
       if (Math.abs(p) < 1e-12 && Math.abs(q) < 1e-12) {
-        h += step('Amb ' + T('p=q=0') + ' la funció és ' + ok('impar') + ', simètrica respecte de l\'origen, i no talla els eixos.');
+        h += step('Amb ' + T('p=q=0') + ' la funció és ' + ok('senar') + ', simètrica respecte de l\'origen, i no talla els eixos.');
       }
       h += plot([{ type: 'fn', f: f }, { type: 'vline', x: p }, { type: 'hline', y: q }], W0);
       return h;
@@ -970,13 +970,13 @@
 
   FN.radical = function (root) {
     var out = shell(root, 'Applet · Funcions amb radicals', [
-      'A $f(x)=\\sqrt[n]{g(x)}$ el domini depèn de la paritat de l\'índex: si $n$ és <b>par</b>, cal exigir $g(x)\\geq 0$; si és <b>impar</b>, el domini és el de $g$.',
+      'A $f(x)=\\sqrt[n]{g(x)}$ el domini depèn de la paritat de l\'índex: si $n$ és <b>par</b>, cal exigir $g(x)\\geq 0$; si és <b>senar</b>, el domini és el de $g$.',
       'Exemples amb índex parell: <code>x-1</code> dona domini $[1,+\\infty)$; <code>x^2-1</code> dóna $(-\\infty,-1]\\cup[1,+\\infty)$; <code>x^2+1</code> fa tot $\\mathbb{R}$.',
       'Canvia l\'índex a senar amb el mateix radicant i observa que el domini s\'eixampla a tot $\\mathbb{R}$.',
       'Recorda: amb l\'índex parell només es pren l\'arrel <b>positiva</b>. Si es prenguessin les dues, cada $x$ tindria dues imatges i no seria una funció.'
     ], rowText('g', 'radicando g(x) =', 'x^2-1') +
        '<div class="ap-row"><label class="ap-lab">índex</label><select class="ap-sel" data-role="n">' +
-       '<option value="2">2, par</option><option value="3">3, impar</option></select></div>');
+       '<option value="2">2, par</option><option value="3">3, senar</option></select></div>');
 
     live(root, out, function () {
       var src = val(root, 'g'), g = compile(src), n = parseInt(val(root, 'n'), 10);

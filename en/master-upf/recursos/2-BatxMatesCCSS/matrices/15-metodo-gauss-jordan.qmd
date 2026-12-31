@@ -22,15 +22,15 @@ format:
 
 ## A method that takes advantage of what you already know
 
-Calculating an inverse by definition works, but is only comfortable in the order $2$. For an matrix of order $3$ we would have to pose nine unknowns and solve three systems of three equations with three unknowns each; for order $4$, sixteen unknowns and four systems. The method is correct and very slow.
+Calculating an inverse by definition works, but is only comfortable in the order $2$. For a matrix of order $3$ we would have to pose nine unknowns and solve three systems of three equations with three unknowns each; for order $4$, sixteen unknowns and four systems. The method is correct and very slow.
 
-The good news is that you don’t need to invent anything new. The three systems that appear in the order $3$ have **the same matrix of coefficients**, $A$, and only differ in the constant term: the first column of the identity, the second and the third. And solving multiple systems with the same coefficient matrix is precisely what the Gaussian method does when applied to an extended matrix. The idea, then, is to write $A$ and identity **side by side** and stagger both at once.
+The good news is that you don’t need to invent anything new. The three systems that appear in the order $3$ have **the same matrix of coefficients**, $A$, and only differ in the constant term: the first column of the identity, the second and the third. And solving multiple systems with the same coefficient matrix is precisely what the Gaussian method does when applied to an extended matrix. The idea, then, is to write $A$ and identity **side by side** and row-reduce both at once.
 
 This procedure is called **gauss - Jordan method**, and is summarized in a formula that should be recorded:
 $$
 (A \mid I) \ \xrightarrow{\ \text{elementary Transformations}\ } \ (I \mid A^{-1}) .
 $$
-All work consists of **fabricating the identity in the block on the left**. When achieved, the inverse appears alone in the right block, without any extra calculation. It's the same staggering that you used for the range, taken a step further: it's not enough to make zeros below the pivots, you have to make them also above and leave the pivots worth $1$.
+All work consists of **fabricating the identity in the block on the left**. When achieved, the inverse appears alone in the right block, without any extra calculation. It's the same row reduction that you used for the rank, taken a step further: it's not enough to make zeros below the pivots, you have to make them also above and leave the pivots worth $1$.
 
 ## The algorithm
 
@@ -39,7 +39,7 @@ All work consists of **fabricating the identity in the block on the left**. When
 
 Let $A$ be a square matrix of order $n$.
 
-1. **Build the extended matrix**$(A \mid I_n)$: the matrix $A$ on the left, the identity of the same order on the right, separated by a vertical line. It is an matrix of $n$ rows and $2n$ columns.
+1. **Build the extended matrix**$(A \mid I_n)$: the matrix $A$ on the left, the identity of the same order on the right, separated by a vertical line. It is a matrix of $n$ rows and $2n$ columns.
 2. **Down.** With elementary transformations **by rows**, get zeros below the main diagonal of the left block: first column $1$, then column $2$, then column $3$... in that order. If an element on the diagonal is zero, swap that row with another one below whose element in that column is not zero.
 3. **Go up.** With the left block now triangular, repeat the process in the opposite direction: use the last row to make zeros above the last pivot, then the penultimate, and so on until the first.
 4. **Normalize.** Divide each row by its diagonal element, so that the left block is exactly $I_n$.
@@ -60,7 +60,7 @@ There are two ways to understand it, and both are instructive.
 $$
 A\cdot X_1 = e_1, \quad A\cdot X_2 = e_2, \quad \dots, \quad A\cdot X_n = e_n .
 $$
-They all have the same coefficient matrix, so the operations needed to stagger are **identical** in all of them: the only thing that changes is the constant term. By placing all the independent terms together  that is, by placing the entire identity to the right of the line  we solve the $n$ one-pass systems. When the left block becomes $I$, each system is in the form $X_j = (\text{column } j \text{ the Right Block})$, already solved.
+They all have the same coefficient matrix, so the operations needed to row-reduce are **identical** in all of them: the only thing that changes is the constant term. By placing all the independent terms together  that is, by placing the entire identity to the right of the line  we solve the $n$ one-pass systems. When the left block becomes $I$, each system is in the form $X_j = (\text{column } j \text{ the Right Block})$, already solved.
 
 **Second explanation: each operation is a multiplication.** All elementary transformation by rows can be done by multiplying by the left by a very simple matrix, obtained by applying that same transformation to the identity. If $E_1, E_2, \dots, E_r$ are the matrices that correspond to the operations we have done, the result of the whole process in the left block is
 $$
@@ -76,7 +76,7 @@ The right block keeps track of everything we've done to the left. Therefore, if 
 ::: {.callout-warning}
 ## Just rows, or just columns, but never both
 
-In the calculation of the range it was allowed to mix operations by rows with operations by columns, because the range by rows coincides with the range by columns. **Not here.**
+In the calculation of the rank it was allowed to mix operations by rows with operations by columns, because the rank by rows coincides with the rank by columns. **Not here.**
 
 When calculating an inverse, each operation by rows corresponds to multiply by the left and each operation by columns corresponds to multiply by the right. If mixed, the end result is not $A^{-1}$, but a messy product of factors that means nothing. You can work the entire exercise by rows  as usual, and recommended  or all by columns, but **they cannot be alternated within the same calculation**.
 
@@ -155,7 +155,7 @@ $$
 A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}.
 $$
 
-**Pre-test the range.** Before you start, make sure that the exercise has a solution. Stepping mentally: $F_2 \to F_2 - F_1$ da $(0,-1,1)$ and then $F_3 \to F_3 + F_2$ da $(0,0,2)$, not null. There are three pivots,$\operatorname{rg}(A)=3$ and the inverse exists.
+**Pre-test the rank.** Before you start, make sure that the exercise has a solution. Stepping mentally: $F_2 \to F_2 - F_1$ da $(0,-1,1)$ and then $F_3 \to F_3 + F_2$ da $(0,0,2)$, not null. There are three pivots,$\operatorname{rg}(A)=3$ and the inverse exists.
 
 **Step 1. Expanded matrix.**
 $$
@@ -291,9 +291,9 @@ which is again triangular superior. **The inverse of a triangular matrix is tria
 ::: {.callout-note}
 ## The alarm signal
 
-If the left block is staggered by an **integer row of zeroes to the left of the line**, the process stops. That null row indicates that $\operatorname{rg}(A) < n$, and by the criterion of the previous section the matrix is **singular**: it has no inverse.
+If the left block is in echelon form by an **integer row of zeroes to the left of the line**, the process stops. That null row indicates that $\operatorname{rg}(A) < n$, and by the criterion of the previous section the matrix is **singular**: it has no inverse.
 
-You don't have to keep operating or try to fix it with more transformations: the range doesn't change with elementary operations, so the null row can no longer be removed. The correct answer to the exercise is "$A$ has no inverse because its range is less than its order", indicating the rank obtained.
+You don't have to keep operating or try to fix it with more transformations: the rank doesn't change with elementary operations, so the null row can no longer be removed. The correct answer to the exercise is "$A$ has no inverse because its rank is less than its order", indicating the rank obtained.
 :::
 
 Let's look at it with
@@ -343,7 +343,7 @@ Write a square matrix of order $2$, $3$ or $4$ and choose the mode. In **automat
 ## Typical mistakes
 
 1. **Operate only on one block.** Each transformation must be applied to the row **complete**, on both sides of the line. It is the most frequent error and ruins the result without giving any sign.
-2. **Mix operations by rows and columns.** Allowed for range, forbidden for inverse.
+2. **Mix operations by rows and columns.** Allowed for rank, forbidden for inverse.
 3. **Stop in the triangular shape** and give the right block as an answer. You have to get to the exact identity, with zeros up and down and ones on the diagonal.
 4. **Disorder the steps** and lose zeros already achieved. First the column $1$ down, then the $2$, then the $3$; and only then, up.
 5. **Continue to operate after a null row.** When it appears, the exercise is over: the matrix is singular.
@@ -357,7 +357,7 @@ Write a square matrix of order $2$, $3$ or $4$ and choose the mode. In **automat
 
 The double surname of the method recalls its double origin: the downward elimination is associated with Gauss, and the variant that continues upwards until leaving the identity was popularized at the end of the nineteenth century in manuals of geodesy, the science of measuring the Earth, where enormous systems of equations had to be solved from triangulations. It is no coincidence that the two ideas were born in applied contexts: nobody invents algorithms for pleasure, they are invented when there are too many accounts to do.
 
-Today, interestingly enough, calculation programs **avoid** inverting matrices whenever they can. To solve $A\cdot X = B$ is faster and more stable to stagger directly than to calculate $A^{-1}$ and multiply later, because the second path does more operations and accumulates more rounding error. The inverse is still essential as **concept** —and in exams, as a tool  , but in numerical calculation it has become an object that is studied rather than calculated.
+Today, interestingly enough, calculation programs **avoid** inverting matrices whenever they can. To solve $A\cdot X = B$ is faster and more stable to row-reduce directly than to calculate $A^{-1}$ and multiply later, because the second path does more operations and accumulates more rounding error. The inverse is still essential as **concept** —and in exams, as a tool  , but in numerical calculation it has become an object that is studied rather than calculated.
 :::
 
 ## Summary of paragraph
@@ -370,7 +370,7 @@ The extended matrix is written with the identity next to it, elementary transfor
 
 It works for two equivalent reasons: the extended matrix simultaneously solves the $n$ systems $A\cdot X_j = e_j$ that define the columns of the inverse, and each operation by rows is equivalent to multiplying by the left by an elementary matrix, so that the right block accumulates the product $E_r\cdots E_1 = A^{-1}$.
 
-Two important constraints: **you cannot mix** row operations with column operations, unlike what happened with the rank; and if a **zero row** appears in the left block, the matrix is **singular** and the exercise ends there. It is advisable to calculate the range before starting so as not to work in vain.
+Two important constraints: **you cannot mix** row operations with column operations, unlike what happened with the rank; and if a **zero row** appears in the left block, the matrix is **singular** and the exercise ends there. It is advisable to calculate the rank before starting so as not to work in vain.
 
 In practice, the biggest difficulty is **fractions**: delaying splits, using operations of the type $F_i \to aF_i - bF_j$, taking common factor at the end and always working with exact fractions avoids almost all errors. And the **verification** $A\cdot A^{-1} = I$ it should never be omitted.
 
