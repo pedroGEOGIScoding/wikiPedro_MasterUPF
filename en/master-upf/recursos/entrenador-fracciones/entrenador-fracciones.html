@@ -365,7 +365,7 @@ function genSimplificar(level){
     `Factor the denominator: find two numbers that add up ${-(a+c)} and multiply ${a*c}.`,
     `Compare both factorizations: you will see a factor repeated in numerator and denominator.`
    ],
-   solucion:`Numbering: x² ${fmt(-(a+b))}x + ${a*b} = (x-${a})(x-${b})\nDenominador: x² ${fmt(-(a+c))}x + ${a*c} = (x-${a})(x-${c})\n\nFactorized fraction:\n(x-${a})(x-${b}) / [(x-${a})(x-${c})]\n\nCanceling the common factor (x-${a}):`,
+   solucion:`Numerator: x² ${fmt(-(a+b))}x + ${a*b} = (x-${a})(x-${b})\nDenominator: x² ${fmt(-(a+c))}x + ${a*c} = (x-${a})(x-${c})\n\nFactorized fraction:\n(x-${a})(x-${b}) / [(x-${a})(x-${c})]\n\nCanceling the common factor (x-${a}):`,
    final:`(x-${b}) / (x-${c})`, cat:'simplificar', tipo, level:'facil'
   };
  }
@@ -382,7 +382,7 @@ function genSimplificar(level){
     `The denominator is a trinomial: look for two numbers that add up ${c-a} and multiply ${-a*c}.`,
     `You will see that (x-${a}) appears in both: can be cancelled.`
    ],
-   solucion:`Numbering: x² - ${a*a} = (x-${a})(x+${a}) [difference of squares]\nName: x² ${fmt(c-a)}x ${fmt(-a*c)} = (x-${a})(x+${c})\n\nFactorized fraction:\n(x-${a})(x+${a}) / [(x-${a})(x+${c})]\n\nCancelando (x-${a}):`,
+   solucion:`Numerator: x² - ${a*a} = (x-${a})(x+${a}) [difference of squares]\nDenominator: x² ${fmt(c-a)}x ${fmt(-a*c)} = (x-${a})(x+${c})\n\nFactorized fraction:\n(x-${a})(x+${a}) / [(x-${a})(x+${c})]\n\nCancelling (x-${a}):`,
    final:`(x+${a}) / (x+${c})`, cat:'simplificar', tipo, level:'medio'
   };
  }
@@ -398,7 +398,7 @@ function genSimplificar(level){
     `After taking out common factor, you will recognize a difference of squares within the parenthesis.`,
     `In the denominator, take x² as a common factor.`
    ],
-   solucion:`Numbering: ${k}x³ ${fmt(-k*a*a)}x = ${k}x(x²-${a*a}) = ${k}x(x-${a})(x+${a})\nDenominador: x³ ${fmt(a)}x² = x²(x+${a})\n\nFactorized fraction:\n${k}x(x-${a})(x+${a}) / [x²(x+${a})]\n\nCancelando (x+${a}) and an x:`,
+   solucion:`Numerator: ${k}x³ ${fmt(-k*a*a)}x = ${k}x(x²-${a*a}) = ${k}x(x-${a})(x+${a})\nDenominator: x³ ${fmt(a)}x² = x²(x+${a})\n\nFactorized fraction:\n${k}x(x-${a})(x+${a}) / [x²(x+${a})]\n\nCancelling (x+${a}) and an x:`,
    final:`${k}(x-${a}) / x`, cat:'simplificar', tipo, level:'medio'
   };
  }
@@ -413,7 +413,7 @@ function genSimplificar(level){
    `The denominator is a difference of squares.`,
    `One factor (x+${a}) is cancelled.`
   ],
-  solucion:`Numbering: x²+${2*a}x+${a*a} = (x+${a})² [square of a binomial]\nName: x²-${a*a} = (x-${a})(x+${a}) [square difference]\n\nFactorized fraction:\n(x+${a})² / [(x-${a})(x+${a})]\n\n Cancelling a factor (x+${a}):`,
+  solucion:`Numerator: x²+${2*a}x+${a*a} = (x+${a})² [square of a binomial]\nDenominator: x²-${a*a} = (x-${a})(x+${a}) [square difference]\n\nFactorized fraction:\n(x+${a})² / [(x-${a})(x+${a})]\n\n Cancelling a factor (x+${a}):`,
   final:`(x+${a}) / (x-${a})`, cat:'simplificar', tipo, level:'dificil'
  };
 }
@@ -425,7 +425,7 @@ function genSumarResta(level){
   let a=rnd(2,7), b=rnd(2,7);
   while(b===a) b=rnd(2,7);
   const op=choice(['+','-']);
-  const opWord= op==='+' ? 'Suma':'Subtract';
+  const opWord= op==='+' ? 'Add':'Subtract';
   const qHtml=`<span class="op">${opWord} and simplifies the result:</span>${fracHtml('1',`x+${a}`)} <b> ${op} </b> ${fracHtml('1',`x+${b}`)}`;
   let numDesc, finalStr;
   if(op==='+'){ numDesc=`(x+${b})+(x+${a}) = 2x+${a+b}`; finalStr=`(2x+${a+b}) / [(x+${a})(x+${b})]`; }
@@ -434,11 +434,11 @@ function genSumarResta(level){
    p:{a,b,op},
    qHtml, cat:'sumarResta', tipo, level:'medio',
    hints:[
-    `The m.c.m. of the denominators is (x+${a})(x+${b}), since they do not share factors.`,
+    `The LCM of the denominators is (x+${a})(x+${b}), since they do not share factors.`,
     `Multiply each fraction so that both have that common denominator.`,
     `${opWord} the numerators obtained and simplifies if possible.`
    ],
-   solucion:`m.c.m. = (x+${a})(x+${b})\n\n1/(x+${a}) = (x+${b}) / [(x+${a})(x+${b})]\n1/(x+${b}) = (x+${a}) / [(x+${a})(x+${b})]\n\n${opWord} numeradores: ${numDesc}`,
+   solucion:`LCM = (x+${a})(x+${b})\n\n1/(x+${a}) = (x+${b}) / [(x+${a})(x+${b})]\n1/(x+${b}) = (x+${a}) / [(x+${a})(x+${b})]\n\n${opWord} numerators: ${numDesc}`,
    final:finalStr
   };
  }
@@ -482,10 +482,10 @@ function genSumarResta(level){
   qHtml, cat:'sumarResta', tipo, level:'dificil',
   hints:[
    `Factor the first denominator: it is a difference of squares: x²-${a*a} = (x-${a})(x+${a}).`,
-   `The second denominator is already factored: x(x-)${a}). How they share the factor (x-)${a}), the m.c.m. is x(x-${a})(x+${a}).`,
+   `The second denominator is already factored: x(x-)${a}). How they share the factor (x-)${a}), the LCM is x(x-${a})(x+${a}).`,
    `Convert each fraction to that common denominator and subtract the numerators carefully.`
   ],
-  solucion:`Factored denominators:\nx²-${a*a} = (x-${a})(x+${a})\nx(x-${a})\n\nm.c.m. = x(x-${a})(x+${a})\n\n1/[(x-${a})(x+${a})] = x / [x(x-${a})(x+${a})]\n1/[x(x-${a})] = (x+${a}) / [x(x-${a})(x+${a})]\n\n Subtracting numerators: x - (x+${a}) = ${-a}`,
+  solucion:`Factored denominators:\nx²-${a*a} = (x-${a})(x+${a})\nx(x-${a})\n\nLCM = x(x-${a})(x+${a})\n\n1/[(x-${a})(x+${a})] = x / [x(x-${a})(x+${a})]\n1/[x(x-${a})] = (x+${a}) / [x(x-${a})(x+${a})]\n\n Subtracting numerators: x - (x+${a}) = ${-a}`,
   final:`${-a} / [x(x-${a})(x+${a})]`
  };
 }
@@ -521,7 +521,7 @@ function genMultiplicar(level){
     `Multiply numerators and denominators.`,
     `The factor (x+${a}) is cancelled.`
    ],
-   solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a})/x · 1/(x+${a}) = (x-${a})(x+${a}) / [x(x+${a})]\n\nCancelando (x+${a}):`,
+   solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a})/x · 1/(x+${a}) = (x-${a})(x+${a}) / [x(x+${a})]\n\nCancelling (x+${a}):`,
    final:`(x-${a}) / x`
   };
  }
@@ -548,22 +548,22 @@ function genDividir(level){
   let a=rnd(2,8), b=rnd(2,8), c=rnd(2,8);
   while(b===a) b=rnd(2,8);
   while(c===a||c===b) c=rnd(2,8);
-  const qHtml=`<span class="op">Divide y simplify the result:</span>${fracHtml(`x+${a}`,`x+${b}`)} <b> : </b> ${fracHtml(`x+${a}`,`x+${c}`)}`;
+  const qHtml=`<span class="op">Divide and simplify the result:</span>${fracHtml(`x+${a}`,`x+${b}`)} <b> : </b> ${fracHtml(`x+${a}`,`x+${c}`)}`;
   return {
    p:{a,b,c},
    qHtml, cat:'dividir', tipo, level:'facil',
    hints:[
-    `Divide is multiplied by the inverse of the second fraction.`,
+    `Dividing means multiplying by the inverse of the second fraction.`,
     `Turn over the second fraction: (x+${c})/(x+${a}), and multiply by the first.`,
     `The factor (x+${a}) is cancelled.`
    ],
-   solucion:`(x+${a})/(x+${b}) : (x+${a})/(x+${c}) = (x+${a})/(x+${b}) · (x+${c})/(x+${a})\n\nCancelando (x+${a}):`,
+   solucion:`(x+${a})/(x+${b}) : (x+${a})/(x+${c}) = (x+${a})/(x+${b}) · (x+${c})/(x+${a})\n\nCancelling (x+${a}):`,
    final:`(x+${c}) / (x+${b})`
   };
  }
  if(tipo==='difcuadDividida'){
   let a=rnd(2,9);
-  const qHtml=`<span class="op">Divide y simplify the result:</span>${fracHtml(`x² - ${a*a}`,'1')} <b> : </b> ${fracHtml(`x+${a}`,'1')}`;
+  const qHtml=`<span class="op">Divide and simplify the result:</span>${fracHtml(`x² - ${a*a}`,'1')} <b> : </b> ${fracHtml(`x+${a}`,'1')}`;
   return {
    p:{a},
    qHtml, cat:'dividir', tipo, level:'medio',
@@ -572,22 +572,22 @@ function genDividir(level){
     `Write the division as a multiplication by the inverse of (x+${a}).`,
     `The factor (x+${a}) is cancelled.`
    ],
-   solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a}) : (x+${a}) = (x-${a})(x+${a}) · 1/(x+${a})\n\nCancelando (x+${a}):`,
+   solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a}) : (x+${a}) = (x-${a})(x+${a}) · 1/(x+${a})\n\nCancelling (x+${a}):`,
    final:`(x-${a})`
   };
  }
  // dividirAvanzado: (x²-a²)/x : (x+a)/x²  ->  x(x-a)
  let a=rnd(2,9);
- const qHtml=`<span class="op">Divide y simplify the result:</span>${fracHtml(`x² - ${a*a}`,'x')} <b> : </b> ${fracHtml(`x+${a}`,'x²')}`;
+ const qHtml=`<span class="op">Divide and simplify the result:</span>${fracHtml(`x² - ${a*a}`,'x')} <b> : </b> ${fracHtml(`x+${a}`,'x²')}`;
  return {
    p:{a},
   qHtml, cat:'dividir', tipo, level:'dificil',
   hints:[
    `Dividing is multiplying by the inverse of the second fraction: x²/(x+${a}).`,
    `Factorize x²-${a*a} as a difference of squares before multiplying.`,
-   `The factor (x+${a}) is cancelled y there remains a free x in the numerator.`
+   `The factor (x+${a}) is cancelled and there remains a free x in the numerator.`
   ],
-  solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a})/x : (x+${a})/x² = (x-${a})(x+${a})/x · x²/(x+${a})\n\nCancelando (x+${a}) and simplifying x²/x = x:`,
+  solucion:`x²-${a*a} = (x-${a})(x+${a})\n\n(x-${a})(x+${a})/x : (x+${a})/x² = (x-${a})(x+${a})/x · x²/(x+${a})\n\nCancelling (x+${a}) and simplifying x²/x = x:`,
   final:`x(x-${a})`
  };
 }
@@ -606,7 +606,7 @@ function genCombinadas(level){
     `To add, write the "1" as (x+${a})/(x+${a}).`,
     `Multiply the parenthetical result by the outside fraction and cancel the common factor.`
    ],
-   solucion:`Parentheses: x/(x+${a}) + 1 = x/(x+${a}) + (x+${a})/(x+${a}) = (2x+${a})/(x+${a})\n\n Multiplying by (x+${a})/x:\n(2x+${a})/(x+${a}) · (x+${a})/x\n\nCancelando (x+${a}):`,
+   solucion:`Parentheses: x/(x+${a}) + 1 = x/(x+${a}) + (x+${a})/(x+${a}) = (2x+${a})/(x+${a})\n\n Multiplying by (x+${a})/x:\n(2x+${a})/(x+${a}) · (x+${a})/x\n\nCancelling (x+${a}):`,
    final:`(2x+${a}) / x`
   };
  }
@@ -631,11 +631,11 @@ function genCombinadas(level){
    p:{a},
   qHtml, cat:'combinadas', tipo, level:'dificil',
   hints:[
-   `Solve the parentheses first: subtract the two fractions using the m.c.m. (x-${a})(x+${a}).`,
+   `Solve the parentheses first: subtract the two fractions using the LCM (x-${a})(x+${a}).`,
    `The numerator of the rest will be: (x+${a})-(x-${a}) = ${2*a}.`,
    `Multiply the result of the parentheses by (x-${a})/2 and simplify by cancelling what you can.`
   ],
-  solucion:`Parentheses: 1/(x-${a}) - 1/(x+${a})\nm.c.m. = (x-${a})(x+${a})\n= [(x+${a})-(x-${a})] / [(x-${a})(x+${a})]\n= ${2*a} / [(x-${a})(x+${a})]\n\n Multiplying by (x-${a})/2:\n${2*a}/[(x-${a})(x+${a})] · (x-${a})/2\n\nCancelando (x-${a}) and simplifying ${2*a}/2 = ${a}:`,
+  solucion:`Parentheses: 1/(x-${a}) - 1/(x+${a})\nLCM = (x-${a})(x+${a})\n= [(x+${a})-(x-${a})] / [(x-${a})(x+${a})]\n= ${2*a} / [(x-${a})(x+${a})]\n\n Multiplying by (x-${a})/2:\n${2*a}/[(x-${a})(x+${a})] · (x-${a})/2\n\nCancelling (x-${a}) and simplifying ${2*a}/2 = ${a}:`,
   final:`${a} / (x+${a})`
  };
 }
@@ -662,7 +662,7 @@ function parsear(texto){
   const re=/\s*(\d+(?:\.\d+)?|x|[+\-*\/^()\[\]])/y, tk=[];
   while(re.lastIndex<s.length){
     const m=re.exec(s);
-    if(!m) throw sintaxis('Use only numbers, x, +, -, *, /, ^ y parentheses.');
+    if(!m) throw sintaxis('Use only numbers, x, +, -, *, /, ^ and parentheses.');
     tk.push(m[1]);
   }
   let i=0;
@@ -867,7 +867,7 @@ const DIDACTICA={
   errores:[[`${a+b}/x`,'The minus sign affects the two terms of the second numerator: use parentheses.'],[`(2x+${a+b})/x`,'You have added the numerators, but you have to subtract them.']]}),
  difCuadFactorComun:({a})=>({excluidos:[0,a,-a],
   hints:['Before looking for the common denominator: is each denominator factorized?',
-   'The m.c.m. takes all the different factors, without repeating the one they share.',
+   'The LCM takes all the different factors, without repeating the one they share.',
    `First step: x² - ${a*a} = (x-${a})(x+${a}). Compare it with x(x-${a}).`],
   errores:[[`0`,'Moving to the common denominator, each numerator is multiplied by the missing factor.']]}),
  cancelaCruzado:({a,b,c})=>({excluidos:[-b,-c],
@@ -883,7 +883,7 @@ const DIDACTICA={
  cuadInverso:({a})=>({excluidos:[0,-a],
   hints:['How many equal factors does the square of the denominator hide?',
    'Factor everything and count how many times each factor appears up and down.',
-   `First step: x² - ${a*a} = (x-${a})(x+${a}) y (x+${a})² = (x+${a})(x+${a}).`],
+   `First step: x² - ${a*a} = (x-${a})(x+${a}) and (x+${a})² = (x+${a})(x+${a}).`],
   errores:[[`(x-${a})(x+${a})/x`,'Count the factors: you can cancel two up with two down.'],[`(x-${a})/(x(x+${a}))`,'You have left a factor in the denominator that still has a partner in the numerator.']]}),
  inversoDirecto:({a,b,c})=>({excluidos:[-a,-b,-c],
   hints:['How does a division of fractions become a multiplication?',
@@ -913,7 +913,7 @@ const DIDACTICA={
  restaEntreFrac:({a})=>({excluidos:[a,-a],
   hints:['What do you need to solve first and what common denominator do you need?',
    'Subtract the fractions from the parenthesis and simplify before multiplying.',
-   `First step: the m.c.m. is (x-${a})(x+${a}).`],
+   `First step: the LCM is (x-${a})(x+${a}).`],
   errores:[[`${2*a}/(x+${a})`,'It is necessary to simplify with the 2 of the denominator, or it has been lost when multiplying.'],[`0`,'The minus sign affects the entire second numerator: use parentheses.']]}),
 };
 function completar(q){
@@ -974,7 +974,7 @@ const NUEVOS={
   let a,b,c; do{ [a,b,c]=enteros(3); }while(a+b===0||a+c===0);
   const N=poli([1,-(a+b),a*b]), D=poli([1,-(a+c),a*c]);
   return {p:{a,b,c}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
-   solucion:`Numbering: ${N} = ${fac(a)}${fac(b)}\nDenominador: ${D} = ${fac(a)}${fac(c)}\nIt is simplified ${fac(a)}:`,
+   solucion:`Numerator: ${N} = ${fac(a)}${fac(b)}\nDenominator: ${D} = ${fac(a)}${fac(c)}\nIt is simplified ${fac(a)}:`,
    final:`${fac(b)}/${fac(c)}`};
  },
  opuestos(){
@@ -987,33 +987,33 @@ const NUEVOS={
   let a,k,b; do{ a=rnd(2,6); k=choice([2,3]); b=choice([1,5,7]); }while(k*a===b);
   const N=poli([k,k*a-b,-a*b]), D=poli([1,0,-a*a]);
   return {p:{a,k,b}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
-   solucion:`Numerator roots: x = -${a} y x = ${b}/${k}\n${N} = ${k}(x+${a})(x - ${b}/${k}) = (x+${a})(${k}x-${b})\nDenominador: ${D} = (x-${a})(x+${a})\nSimplified (x+${a}):`,
+   solucion:`Numerator roots: x = -${a} and x = ${b}/${k}\n${N} = ${k}(x+${a})(x - ${b}/${k}) = (x+${a})(${k}x-${b})\nDenominator: ${D} = (x-${a})(x+${a})\nSimplifying (x+${a}):`,
    final:`(${k}x-${b})/(x-${a})`};
  },
  ruffini(){
   const [r,s,t,u]=enteros(4);
   const N=poli([1,-(r+s+t),r*s+r*t+s*t,-r*s*t]), D=poli([1,-(r+u),r*u]);
   return {p:{r,s,t,u}, qHtml:enunciado(SIMP,fracHtml(N,D)), expr:`(${N})/(${D})`,
-   solucion:`Numerator: The constant term dividers are tested. x = ${r} is root, and when applying Ruffini:\n${N} = ${fac(r)}(${poli([1,-(s+t),s*t])}) = ${fac(r)}${fac(s)}${fac(t)}\nDenominador: ${D} = ${fac(r)}${fac(u)}\nIt is simplified ${fac(r)}:`,
+   solucion:`Numerator: The constant term dividers are tested. x = ${r} is root, and when applying Ruffini:\n${N} = ${fac(r)}(${poli([1,-(s+t),s*t])}) = ${fac(r)}${fac(s)}${fac(t)}\nDenominator: ${D} = ${fac(r)}${fac(u)}\nIt is simplified ${fac(r)}:`,
    final:`${fac(s)}${fac(t)}/${fac(u)}`};
  },
  tresFracciones(){
   const a=rnd(2,9);
-  return {p:{a}, qHtml:enunciado('Operates and simplifies:',`${fracHtml('1',`x-${a}`)} <b> + </b> ${fracHtml('1',`x+${a}`)} <b> - </b> ${fracHtml(2*a,`x² - ${a*a}`)}`),
+  return {p:{a}, qHtml:enunciado('Operate and simplify:',`${fracHtml('1',`x-${a}`)} <b> + </b> ${fracHtml('1',`x+${a}`)} <b> - </b> ${fracHtml(2*a,`x² - ${a*a}`)}`),
    expr:`1/(x-${a})+1/(x+${a})-${2*a}/(x^2-${a*a})`,
-   solucion:`m.c.m. = (x-${a})(x+${a})\nNumeradores: (x+${a}) + (x-${a}) - ${2*a} = 2x - ${2*a} = 2(x-${a})\nQueda 2(x-${a}) / [(x-${a})(x+${a})]. It is simplified (x-${a}):`,
+   solucion:`LCM = (x-${a})(x+${a})\nNumeradores: (x+${a}) + (x-${a}) - ${2*a} = 2x - ${2*a} = 2(x-${a})\nQueda 2(x-${a}) / [(x-${a})(x+${a})]. It is simplified (x-${a}):`,
    final:`2/(x+${a})`};
  },
  factorRepetido(){
   const a=rnd(2,9);
   return {p:{a}, qHtml:enunciado('Subtract and simplify:',`${fracHtml('x',`(x-${a})²`)} <b> - </b> ${fracHtml('1',`x-${a}`)}`),
    expr:`x/(x-${a})^2-1/(x-${a})`,
-   solucion:`m.c.m. = (x-${a})² (the repeated factor, with the highest exponent)\n1/(x-${a}) = (x-${a})/(x-${a})²\nNumeradores: x - (x-${a}) = ${a}`,
+   solucion:`LCM = (x-${a})² (the repeated factor, with the highest exponent)\n1/(x-${a}) = (x-${a})/(x-${a})²\nNumeradores: x - (x-${a}) = ${a}`,
    final:`${a}/(x-${a})^2`};
  },
  divisionReal(){
   let a=rnd(2,9), b=rnd(2,9); while(b===a) b=rnd(2,9);
-  return {p:{a,b}, qHtml:enunciado('Divide y simplifies:',`${fracHtml(`x² - ${a*a}`,`x² + ${2*b}x + ${b*b}`)} <b> : </b> ${fracHtml(`x-${a}`,`x+${b}`)}`),
+  return {p:{a,b}, qHtml:enunciado('Divide and simplify:',`${fracHtml(`x² - ${a*a}`,`x² + ${2*b}x + ${b*b}`)} <b> : </b> ${fracHtml(`x-${a}`,`x+${b}`)}`),
    expr:`((x^2-${a*a})/(x^2+${2*b}x+${b*b}))/((x-${a})/(x+${b}))`,
    solucion:`x² - ${a*a} = (x-${a})(x+${a})\nx² + ${2*b}x + ${b*b} = (x+${b})²\n The divisor is reversed: (x-${a})(x+${a})/(x+${b})² · (x+${b})/(x-${a})\n They are simplified (x-${a}) and a factor (x+${b}):`,
    final:`(x+${a})/(x+${b})`};
@@ -1029,12 +1029,12 @@ const NUEVOS={
   const a=rnd(2,9), k=rnd(2,6), R=poli([k,0,-k*a*a]);
   return {p:{a,k}, qHtml:`<span class="ctx">A shop enters R(x) = ${R} euros when selling x+${a} units (with x &gt; ${a}). Expresses and simplifies the average price per unit:</span>${fracHtml(R,`x+${a}`)}`,
    expr:`(${R})/(x+${a})`,
-   solucion:`${R} = ${k}(x² - ${a*a}) = ${k}(x-${a})(x+${a})\nSimplified (x+${a}):`,
+   solucion:`${R} = ${k}(x² - ${a*a}) = ${k}(x-${a})(x+${a})\nSimplifying (x+${a}):`,
    final:`${k}(x-${a})`};
  },
  costeMedio(){
   const F=choice([120,150,200,300,450,600]), v=rnd(3,12);
-  return {p:{F,v}, qHtml:`<span class="ctx">Make x t-shirts cost ${F} + ${v}x euros. How much does the average cost per t-shirt exceed? ${v}&nbsp;€ variable cost? Calculate:</span>${fracHtml(`${F} + ${v}x`,'x')} <b> - </b> ${v}`,
+  return {p:{F,v}, qHtml:`<span class="ctx">Making x T-shirts costs ${F} + ${v}x euros. By how much does the average cost per T-shirt exceed the ${v}&nbsp;€ variable cost? Calculate:</span>${fracHtml(`${F} + ${v}x`,'x')} <b> - </b> ${v}`,
    expr:`(${F}+${v}x)/x-${v}`,
    solucion:`${v} = ${v}x/x\n(${F} + ${v}x - ${v}x) / x\n It is the fixed cost divided between the x units:`,
    final:`${F}/x`};
@@ -1043,7 +1043,7 @@ const NUEVOS={
   const F=choice([120,180,240,360,600]), a=rnd(2,6);
   return {p:{F,a}, qHtml:`<span class="ctx">A group of x people rent a place by ${F}&nbsp;€. If they point ${a} how much does each of the initials save?</span>${fracHtml(F,'x')} <b> - </b> ${fracHtml(F,`x+${a}`)}`,
    expr:`${F}/x-${F}/(x+${a})`,
-   solucion:`m.c.m. = x(x+${a})\nNumeradores: ${F}(x+${a}) - ${F}x = ${F*a}`,
+   solucion:`LCM = x(x+${a})\nNumeradores: ${F}(x+${a}) - ${F}x = ${F*a}`,
    final:`${F*a}/(x(x+${a}))`};
  },
 };
@@ -1069,10 +1069,10 @@ Object.assign(DIDACTICA,{
   hints:['The numerator is grade 3. What numbers can be your whole roots?','Test the divisors of the constant term, with positive and negative signs, and apply Ruffini.',`First step: apply Ruffini to the numerator with x = ${r}.`],
   errores:[[`${fac(s)}${fac(t)}`,'You are missing the denominator factor that is not simplified.']]}),
  tresFracciones:({a})=>({excluidos:[a,-a],
-  hints:['Are any of the denominators a product of the other two?','The m.c.m. is the third denominator, factored.',`First step: x² - ${a*a} = (x-${a})(x+${a}).`],
+  hints:['Are any of the denominators a product of the other two?','The LCM is the third denominator, factored.',`First step: x² - ${a*a} = (x-${a})(x+${a}).`],
   errores:[[`(2x-${2*a})/(x^2-${a*a})`,'It can still be factored and simplified.']]}),
  factorRepetido:({a})=>({excluidos:[a],
-  hints:['Do we have to multiply the two denominators, or does one already contain the other?','The m.c.m. takes each factor once, with its greatest exponent.',`First step: 1/(x-${a}) = (x-${a})/(x-${a})².`],
+  hints:['Do we have to multiply the two denominators, or does one already contain the other?','The LCM takes each factor once, with its greatest exponent.',`First step: 1/(x-${a}) = (x-${a})/(x-${a})².`],
   errores:[[`(x-1)/(x-${a})^2`,'The second fraction is also transformed: multiplies numerator and denominator by the same factor.'],[`-${a}/(x-${a})^2`,'The least affects the entire numerator: x - (x - a).']]}),
  divisionReal:({a,b})=>({excluidos:[a,-b],
   hints:['What three expressions can you factor before investing?','Factor, invert the divider and simplify before multiplying.',`First step: x² + ${2*b}x + ${b*b} = (x+${b})².`],
@@ -1102,13 +1102,13 @@ const CLAVES={
  binomiosSimples:'In addition and subtraction, the denominators are never added.',
  conXfactor:'Any number can be written as a fraction with the denominator you need.',
  restaConParentesis:'In front of a subtracted numerator, put parentheses.',
- difCuadFactorComun:'Factor the denominators before calculating the m.c.m.',
+ difCuadFactorComun:'Factor the denominators before calculating the LCM',
  tresFracciones:'After adding, check if the numerator can be factored.',
- factorRepetido:'In the m.c.m., each factor goes with its greatest exponent.',
+ factorRepetido:'In the LCM, each factor goes with its greatest exponent.',
  cancelaCruzado:'In a product, simplify before multiplying.',
  difcuadPorTrinom:'A factor above can be simplified with one below, even if they are of different fractions, if they are multiplying.',
  cuadInverso:'Each factor above cancels only one from below.',
- inversoDirecto:'Divide is multiplied by the inverse of the divisor.',
+ inversoDirecto:'Dividing means multiplying by the inverse of the divisor.',
  difcuadDividida:'Factor before dividing.',
  divisionReal:'Factor, invert and simplify, in that order. The divisor also cannot be set to 0.',
  dividirAvanzado:'x² / x = x, provided that x is not 0.',
@@ -1129,14 +1129,14 @@ const M=s=>s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(m,n,d)=>fracHtml(n,d));
 const lista=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
 const bloque=(t,c)=>`<h4>${t}</h4>${c}`;
 const TEORIA={
-simplificar:bloque('What it means to simplify','<p>Divide numerator and denominator by <b>factor</b> common: {A·C|B·C} = {A|B}, con B ≠ 0 and C ≠ 0.</p>')+
+simplificar:bloque('What it means to simplify','<p>Divide numerator and denominator by <b>factor</b> common: {A·C|B·C} = {A|B}, with B ≠ 0 and C ≠ 0.</p>')+
  bloque('Procedure',lista(['Write down the values that override the original denominator.','Factor numerator and denominator.','Cancel the equal factors.','Make sure there are none left.']))+
  bloque('Factor and summing are not the same','<p>In {x(x+2)|x(x-5)} the x multiplies everything: it cancels. In {x+2|x-5} the x is added: <b>cannot be crossed out </b>.</p>')+
  bloque('Opposites','<p>a - x = -(x - a), therefore {x-3|3-x} = -1, with x ≠ 3.</p>'),
 sumarResta:bloque('Same denominator','<p>The numerators are operated and the denominator is maintained: {A|D} - {B|D} = {A - (B)|D}.</p>')+
- bloque('Different denominator',lista(['Factor each denominator.','m.c.m.: all the different factors, each with its greatest exponent.','Multiply each numerator by what is missing from its denominator to get to m.c.m.','Operate the numerators with parentheses.','Factor the numerator obtained and simplify.']))+
- bloque('Example of m.c.m.','<p>x² - 4 = (x2)(x+2) and x² + 4x + 4 = (x+2)². The m.c.m. is (x-2)(x+2)².</p>'),
-multiplicar:bloque('Rule','<p>{A|B} · {C|D} = {A·C|B·D}, con B ≠ 0 and D ≠ 0.</p>')+
+ bloque('Different denominator',lista(['Factor each denominator.','LCM: all the different factors, each with its greatest exponent.','Multiply each numerator by what is missing from its denominator to get to LCM','Operate the numerators with parentheses.','Factor the numerator obtained and simplify.']))+
+ bloque('Example of LCM','<p>x² - 4 = (x2)(x+2) and x² + 4x + 4 = (x+2)². The LCM is (x-2)(x+2)².</p>'),
+multiplicar:bloque('Rule','<p>{A|B} · {C|D} = {A·C|B·D}, with B ≠ 0 and D ≠ 0.</p>')+
  bloque('Key Council','<p>Do not develop the products. Factor everything, simplify any numerator with any denominator and multiply at the end.</p>'),
 dividir:bloque('Rule','<p>{A|B} : {C|D} = {A|B} · {D|C} = {A·D|B·C}</p>')+
  bloque('Dominance of a Division','<p>B ≠ 0, D ≠ 0 and also C ≠ 0, because it cannot be divided by zero.</p>')+
@@ -1150,12 +1150,12 @@ const EJ=(titulo,pasos)=>({titulo,pasos});
 const EJEMPLOS={
 simplificar:[EJ('Simplify {x² - 9|x² - 3x}',['<b>Factor Up</b> (difference of squares): x² - 9 = (x-3)(x+3).','<b>Factor down</b> (common factor: x² - 3x = x(x-3).','<b>Domain</b>, before simplifying: x ≠ 0, x ≠ 3.','<b>Cancel</b> (x-3): {x+3|x}']),
  EJ('With Ruffini: {x³ - 2x² - 5x + 6|x² - 1}',['Dividers of 6: ±1, ±2, ±3, ±6. It is tested x = 1: 1 - 2 - 5 + 6 = 0, it is root.','<b>Ruffini with 1</b>:<table class="ruf"><tr><td></td><td>1</td><td>-2</td><td>-5</td><td>6</td></tr><tr><td>1</td><td></td><td>1</td><td>-1</td><td>-6</td></tr><tr><td></td><td>1</td><td>-1</td><td>-6</td><td><b>0</b></td></tr></table>','x² - x - 6 = (x-3)(x+2), so the numerator is (x-1)(x-3)(x+2).','Denominator: (x-1)(x+1). Domain: x ≠ 1, x ≠ -1.','<b>Cancel</b> (x-1): {(x-3)(x+2)|x+1}'])],
-sumarResta:[EJ('Subtract {x|x² - 4} - {1|x+2}',['Factorizes: x² - 4 = (x-2)(x+2). Domain: x ≠ 2, x ≠ -2.','m.c.m. = (x-2)(x+2). The second fraction is missing (x-2).','Subtract with parentheses: x - (x-2) = 2.','Outcome: {2|(x-2)(x+2)}']),
- EJ('When at the end it is simplified: {2|x-1} - {4|x² - 1}',['m.c.m. = (x-1)(x+1). Dominio: x ≠ 1, x ≠ -1.','Numberers: 2(x+1) - 4 = 2x - 2.','Factor the result: 2x - 2 = 2(x-1).','Cancel (x-1): {2|x+1}'])],
+sumarResta:[EJ('Subtract {x|x² - 4} - {1|x+2}',['Factorizes: x² - 4 = (x-2)(x+2). Domain: x ≠ 2, x ≠ -2.','LCM = (x-2)(x+2). The second fraction is missing (x-2).','Subtract with parentheses: x - (x-2) = 2.','Outcome: {2|(x-2)(x+2)}']),
+ EJ('When at the end it is simplified: {2|x-1} - {4|x² - 1}',['LCM = (x-1)(x+1). Domain: x ≠ 1, x ≠ -1.','Numerators: 2(x+1) - 4 = 2x - 2.','Factor the result: 2x - 2 = 2(x-1).','Cancel (x-1): {2|x+1}'])],
 multiplicar:[EJ('Multiply {x² - 4|x+3} · {x² + 3x|x-2}',['Factorize: (x-2)(x+2) and x(x+3).','Domain: x ≠ -3, x ≠ 2.','Write a single undeveloped fraction: {(x-2)(x+2)·x(x+3)|(x+3)(x-2)}','Cancels (x-2) and (x+3): x(x+2)'])],
 dividir:[EJ('Divide {x² - 1|x+4} : {x+1|x}',['Factorizes: x² - 1 = (x-1)(x+1).','Domain: x ≠ -4, x ≠ 0 and, as the divisor cannot be 0, x ≠ -1.','Invert only the splitter: {(x-1)(x+1)|x+4} · {x|x+1}','Cancel (x+1): {x(x-1)|x+4}'])],
 combinadas:[EJ('Solve (1 - {1|x}) : {x-1|x+1}',['First the parenthesis: 1 - {1|x} = {x-1|x}.','Domain: x ≠ 0, x ≠ -1 and, being divisor, x ≠ 1.','Reverse the splitter: {x-1|x} · {x+1|x-1}','Cancel (x-1): {x+1|x}'])],
-contextos:[EJ('They are divided 240 € between x people and 2 more arrive. How much does each one save?',['First pay each one {240|x} and then {240|x+2}.','Savings: {240|x} - {240|x+2}, with x ≠ 0 and x ≠ -2. Also, in this problem x is a number of people: natural and greater than 0.','Numberers: 240(x+2) - 240x = 480.','Savings: {480|x(x+2)}','Check with x = 10: 24 - 20 = 4 and {480|120}  = 4.'])]
+contextos:[EJ('They are divided 240 € between x people and 2 more arrive. How much does each one save?',['First pay each one {240|x} and then {240|x+2}.','Savings: {240|x} - {240|x+2}, with x ≠ 0 and x ≠ -2. Also, in this problem x is a number of people: natural and greater than 0.','Numerators: 240(x+2) - 240x = 480.','Savings: {480|x(x+2)}','Check with x = 10: 24 - 20 = 4 and {480|120}  = 4.'])]
 };
 let ejVisto={cat:null,n:0,paso:1};
 function pintarEjemplo(){
@@ -1167,7 +1167,7 @@ function pintarEjemplo(){
 }
 
 const GUIA=[
-['🧭 Method in 5 steps','<ol><li><b>Factorize</b> all the numerators and denominators.</li><li><b>Write down the domain</b> before simplifying.</li><li><b>Opera</b>: m.c.m. to add or subtract; inverse to divide.</li><li><b>Simplify</b> factors never add up.</li><li><b>Check</b> with an allowed number.</li></ol>'],
+['🧭 Method in 5 steps','<ol><li><b>Factorize</b> all the numerators and denominators.</li><li><b>Write down the domain</b> before simplifying.</li><li><b>Operate</b>: LCM to add or subtract; inverse to divide.</li><li><b>Simplify</b> factors never add up.</li><li><b>Check</b> with an allowed number.</li></ol>'],
 ['🔍 How do I factor this?','<p>Ask yourself in this order:</p><ol><li>Is there <b>common factor</b>? 3x² - 12x = 3x(x-4).</li><li>Do two terms that are square and subtract? a² - b² = (a-b)(a+b).</li><li>Three terms? See if it is a square: a² ± 2ab + b² = (a±b)².</li><li>If not, solve ax² + bx + c = 0: <span class="nowrap">x = {-b ± √(b² - 4ac)|2a}</span> and write a(x-x1)(x-x2). If b² - 4ac &lt; 0, it cannot be factored with real numbers.</li><li>Grade 3 or higher? <b>Ruffini</b> the divisors of the constant term.</li></ol>'],
 ['⚠️ Mistakes that cost more points','<table class="ref-table"><tr><th>Mal</th><th>Okay</th></tr><tr><td>{x+6|x} = 6</td><td>It is not simplified: {x+6|x} = 1 + {6|x}</td></tr><tr><td>{1|a} + {1|b} = {2|a+b}</td><td>{1|a} + {1|b} = {a+b|ab}</td></tr><tr><td>(x+3)² = x² + 9</td><td>(x+3)² = x² + 6x + 9</td></tr><tr><td>-(x - 5) = -x - 5</td><td>-(x - 5) = -x + 5</td></tr><tr><td>{x-2|x-2} = 0</td><td>{x-2|x-2} = 1, with x ≠ 2</td></tr></table>'],
 ['✅ Before pressing Check',lista(['Have I factored in as much as possible?','Did I put parentheses when subtracting?','Did I just invert the divider?','Are there any factors that are repeated above and below?','Does the domain include the denominators of the statement and the divisor?','If I substitute an allowed value (e.g., x = 10) in the statement and in my result, does it come out the same?'])],
@@ -1181,7 +1181,7 @@ const DETECTIVE=[
 {e:'(x+5)/x-(x+2)/x',t:'{x+5|x} - {x+2|x}',mal:0,p:[['{x + 5 - x + 2|x}','(x+5-x+2)/x'],['{7|x}','7/x']],por:'Missing parenthesis: x + 5 - (x + 2). The result is {3|x}.'},
 {e:'1/(x+2)+1/(x+3)',t:'{1|x+2} + {1|x+3}',mal:0,p:[['Sum of numerators and denominators: {2|2x+5}','2/(2x+5)'],['It cannot be simplified further.','2/(2x+5)']],por:'We need the common denominator (x+2)(x+3). The result is {2x+5|(x+2)(x+3)}.'},
 {e:'(x/(x+1))/(x/(x+3))',t:'{x|x+1} : {x|x+3}',mal:0,p:[['Online Multiply: {x · x|(x+1)(x+3)}','x^2/((x+1)(x+3))'],['{x²|(x+1)(x+3)}','x^2/((x+1)(x+3))']],por:'The divider must be reversed. The result is {x+3|x+1}.'},
-{e:'1/(x-1)+2/(x+1)',t:'{1|x-1} + {2|x+1}',mal:1,p:[['The m.c.m. is (x-1)(x+1).','1/(x-1)+2/(x+1)'],['{x + 1 + 2|(x-1)(x+1)}','(x+3)/((x-1)(x+1))'],['{x+3|(x-1)(x+1)}','(x+3)/((x-1)(x+1))']],por:'The 2 is also multiplied by (x-1): the numerator is x + 1 + 2(x-1) = 3x - 1.'},
+{e:'1/(x-1)+2/(x+1)',t:'{1|x-1} + {2|x+1}',mal:1,p:[['The LCM is (x-1)(x+1).','1/(x-1)+2/(x+1)'],['{x + 1 + 2|(x-1)(x+1)}','(x+3)/((x-1)(x+1))'],['{x+3|(x-1)(x+1)}','(x+3)/((x-1)(x+1))']],por:'The 2 is also multiplied by (x-1): the numerator is x + 1 + 2(x-1) = 3x - 1.'},
 {e:'(x^2+6x+9)/(x^2-9)',t:'{x² + 6x + 9|x² - 9}',mal:2,p:[['{(x+3)²|(x-3)(x+3)}','(x+3)^2/((x-3)(x+3))'],['{x+3|x-3}','(x+3)/(x-3)'],['I cross out the x and the 3: -1','-1']],por:'In {x+3|x-3} the x and 3 are adding up: it was already finished.'},
 {e:'(x-3)/(9-x^2)',t:'{x-3|9 - x²}',mal:1,p:[['{x-3|(3-x)(3+x)}','(x-3)/((3-x)(3+x))'],['I cross out x-3 with 3-x: {1|3+x}','1/(3+x)']],por:'x - 3 3 - x and are opposites, not equal. The result is -{1|x+3}.'},
 {e:'(x+2)/x-1',t:'{x+2|x} - 1',mal:0,p:[['{x + 2 - 1|x}','(x+1)/x'],['{x+1|x}','(x+1)/x']],por:'The 1 is {x|x}. The numerator is x + 2 - x = 2: the result is {2|x}.'},
@@ -1273,7 +1273,7 @@ function printQuestionBlock(q, i, space, withHint){
 function printSolutionBlock(q, i, withSteps){
   let html=`<div class="sol-item"><b>${i+1}.</b> ${q.qHtml}<br>`+
     `<span class="ans">Solution: ${q.final}</span> · <b>Domain:</b> ${textoDominio(q.excluidos)}`;
-  if(withSteps && q.solucion) html+=`<div class="sol-steps">${q.solucion}\nResultado: ${q.final}</div>`;
+  if(withSteps && q.solucion) html+=`<div class="sol-steps">${q.solucion}\nResult: ${q.final}</div>`;
   return html+'</div>';
 }
 function printModelSheets(qs, opts, modelo){
@@ -1293,7 +1293,7 @@ function printModelSheets(qs, opts, modelo){
       <h2>Solution Sheet${modelo?' · Model '+modelo:''}</h2>
       <div class="sub">Algebraic fraction examination · Level: ${nivelTxt} · For teacher use</div>`;
     qs.forEach((q,i)=>{ h+=printSolutionBlock(q,i,opts.steps); });
-    h+=`<div style="margin-top:14px;font-size:.75rem;color:#5b6a86">Suggested criteria: ${(''+punt).replace('.',',')} punto${punt===1?'':'s'} by question; value the factorization and the procedure even if the final result is not completely simplified.</div></div>`;
+    h+=`<div style="margin-top:14px;font-size:.75rem;color:#5b6a86">Suggested criteria: ${(''+punt).replace('.',',')} point${punt===1?'':'s'} per question; value the factorization and the procedure even if the final result is not completely simplified.</div></div>`;
   }
   return h;
 }
@@ -1618,7 +1618,7 @@ function updateStatsTable(){
 
 function exportCSV(){
  if(history.length===0){ alert('There is no history to export yet.'); return; }
- let csv='Categoria;Nivel;Modo;Pregunta;ResultadoCorrecto;TuRespuesta;Acierto;TiempoSeg\n';
+ let csv='Category;Level;Mode;Question;CorrectAnswer;YourAnswer;Correct;TimeSec\n';
  history.forEach(h=>{
   const esc=s=>('"'+String(s).replace(/"/g,'""')+'"');
   csv+=[esc(catLabel[h.categoria]||h.categoria), esc(h.nivel), esc(h.modo), esc(h.pregunta), esc(h.correcta), esc(h.tuya), esc((h.acierto?'Right':'Incorrect')+(h.motivo?' ('+h.motivo+')':'')+(h.ayuda?' · with solution view':h.reintento?' · reintento':'')), esc(h.tiempo)].join(';')+'\n';

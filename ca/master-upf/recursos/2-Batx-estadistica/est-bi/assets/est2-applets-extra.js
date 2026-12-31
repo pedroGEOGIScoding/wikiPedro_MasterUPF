@@ -96,7 +96,7 @@
     pintura: {
       titulo: 'Pintura (apunts 2.7.2.1)',
       xLabel: 'Concentració (g/l)', yLabel: 'Temps d\'assecament (min)',
-      nota: 'Quatre parells de l\'exemple resolt de la recta de regressió: $y=0{,}12x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
+      nota: 'Quatre parells de l\'exemple resolt de la recta de regressió: $y=0{,}1153x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
       pts: [[5,16],[10,17],[20,18],[30,19]]
     },
     exacta: {

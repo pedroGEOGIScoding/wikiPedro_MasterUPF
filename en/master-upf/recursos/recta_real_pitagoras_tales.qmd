@@ -182,7 +182,7 @@ At the top are the buttons **"Theory"**, which opens a window with the formal ex
 #tool-recta .summary .plan b{color:var(--ink)}
 
 #tool-recta .stepbar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;box-shadow:var(--shadow);flex-wrap:wrap}
-#tool-recta .dots{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+#tool-recta .dots{display:flex;gap:6px;flex:1;min-width:90px;flex-wrap:wrap}
 #tool-recta .dots span{width:26px;height:8px;border-radius:99px;background:#dde7f0}
 #tool-recta .dots span.on{background:var(--accent)}
 
@@ -291,6 +291,12 @@ At the top are the buttons **"Theory"**, which opens a window with the formal ex
 @media (max-width:980px){
   #tool-recta .layout{grid-template-columns:1fr}
   #tool-recta .panel{position:static}
+}
+/* una sola columna según el hueco real de la página */
+#tool-recta{container-type:inline-size}
+@container (max-width:700px){
+  #tool-recta .layout{grid-template-columns:minmax(0,1fr)}
+  #tool-recta .panel{position:static;min-width:0}
 }
 #tool-recta .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:-0.45em;line-height:1.05;margin:0 .12em}
 #tool-recta .fr>span:first-child{padding:0 .25em}
@@ -492,7 +498,7 @@ const STR = {
     sTransT:'Move the length to the starting point',
     sTrans:(a,len,dir,res)=>`The constructed length (${len}) It must be placed <b> from the ${a}</b> not from 0. With the compass we transport it ${dir} desde ${a}and so we get the point <b>${res}</b>. Add moves to the right and subtract to the left: the segment origin changes, the length does not.`,
     sFinalT:'Result on the real line',
-    sFinal:(v,d,lo,hi)=>`The red dot represents <b>${v} ≈ ${d}</b>. It is between <b>${lo}</b> y <b>${hi}</b>, which allows you to quickly check if the construction is reasonable before giving good figure.`,
+    sFinal:(v,d,lo,hi)=>`The red dot represents <b>${v} ≈ ${d}</b>. It is between <b>${lo}</b> and <b>${hi}</b>, which allows you to quickly check if the construction is reasonable before giving good figure.`,
     /* --- comprobación --- */
     chkT:'Numerical check',
     chkHead:['Triangle','Known Catheto','New Catheto','Hypotenuse','Value'],
@@ -507,6 +513,8 @@ const STR = {
     q5:'Approximate value with 2 decimal places:',
     good:'Right!', bad:'Not yet. ',
     whyInt:(lo,hi)=>`Just compare with the nearest perfect squares: the point is between ${lo} and ${hi}.`,
+    sAnalysisInt:(v)=>`The number to represent is <b>${v}</b>. It is an integer, so we just count units from 0 to place it on the line.`,
+    sFinalInt:(val,n)=>`The point is exactly x = ${n}: an integer, so there is no need to place it between two others.`,
     whyRat:(irr)=>irr?'It is irrational: its decimal expression does not end or repeat periodically, although the point can be drawn exactly.':'It is rational: it can be written as the ratio of two integers.',
     whyApp:(d)=>`The value with two decimal places is ${d}.`,
     /* --- errores --- */
@@ -518,7 +526,7 @@ const STR = {
     eDiv0:'It cannot be divided by zero.',
     eBig:'Use smaller numbers (radiating less than 400) to make the figure readable in class.',
     /* --- plan --- */
-    planPyt:(k)=>`construir √${k} with right triangles (Pythagoras)`,
+    planPyt:(k)=>`construct √${k} with right triangles (Pythagoras)`,
     planMul:(p)=>`multiply the length by ${p} with the compass`,
     planDiv:(q)=>`divide into ${q} equal parts (Thales)`,
     planTrans:(a)=>`move the segment to the point ${a}`,
@@ -568,7 +576,7 @@ const STR = {
     sAnalysisT:'We read the name and plan the construction',
     sAnalysis:(v,plan)=>`The number to be represented is <b>${v}</b>. Before drawing, it is necessary to recognize its structure: the whole or fractional part indicates <b>des d\'on</b> mesurem, i l\'arrel indica <b>what length</b> it must be built, because it cannot be measured with the graduated ruler. ${plan}`,
     sDecompT:(k)=>`Decompose ${k} as a sum of perfect squares`,
-    sDecomp:(k,txt,n)=>`To draw √${k} with compass and compass we need to ${k} is the sum of squares, since each square will become a <b>catet</b> of full length. ${txt} With these <b>${n+1} catets</b> ${n+1===2?'formem':'we will be training'} <b>${n} ${n===1?'triangle Rectangle':'straight triangles chained'}</b>${n===1?'.':": each new hypotenuse is supported by the previous one, so "+(n+1)+' catets '+n+' triangles.'}`,
+    sDecomp:(k,txt,n)=>`To draw √${k} with compass and compass we need to ${k} is the sum of squares, since each square will become a <b>catet</b> of full length. ${txt} With these <b>${n+1} catets</b> ${n+1===2?'formem':'we will be training'} <b>${n} ${n===1?'triangle Rectangle':'right triangles chained'}</b>${n===1?'.':": each new hypotenuse is supported by the previous one, so "+(n+1)+' catets '+n+' triangles.'}`,
     sTri1T:'First right triangle on the real line',
     sTri1:(a,b,r)=>`We take the first two squares: the horizontal size <b>${a}</b> and rests directly on the real line, from 0; the vertical catalogue measures <b>${b}</b> i s\'aixeca perpendicularment al punt ${a}. By the Pythagorean theorem, the hypotenuse measure √(${a}²+${b}²) = <b>√${r}</b>.`,
     sTriNT:(i)=>`We chained the triangle ${i}`,
@@ -601,6 +609,8 @@ const STR = {
     q5:'Approximate value with 2 decimal places:',
     good:'Right!', bad:'Not yet. ',
     whyInt:(lo,hi)=>`Just compare to the nearest perfect squares: the point is between ${lo} i ${hi}.`,
+    sAnalysisInt:(v)=>`The number to represent is <b>${v}</b>. It is an integer, so we just count units from 0 to place it on the line.`,
+    sFinalInt:(val,n)=>`The point is exactly x = ${n}: an integer, so there is no need to place it between two others.`,
     whyRat:(irr)=>irr?'It is irrational: its decimal expression does not end or repeat itself periodically, although the dot can be drawn exactly.':'It is rational: it can be written as a quotient of two integers.',
     whyApp:(d)=>`The value with two decimal places is ${d}.`,
     eEmpty:'Write an expression, for example sqrt(12).',
@@ -610,7 +620,7 @@ const STR = {
     eRootOfRoot:'Only rational number roots are admitted (e.g. sqrt(10) or sqrt(4/9)).',
     eDiv0:'It cannot be divided by zero.',
     eBig:'Use smaller numbers (radicand less than 400) to make the figure readable in class.',
-    planPyt:(k)=>`construir √${k} with straight triangles (Pythagoras)`,
+    planPyt:(k)=>`construct √${k} with right triangles (Pythagoras)`,
     planMul:(p)=>`multiply the length by ${p} with the compass`,
     planDiv:(q)=>`divide into ${q} equal parts (Thales)`,
     planTrans:(a)=>`move the segment to the point ${a}`,
@@ -693,6 +703,7 @@ function sSqrt(x){
   if(x.m!==1) throw {code:'eRootOfRoot'};
   if(frVal(x.a)<0) throw {code:'eNeg'};
   const p=x.a.n, q=x.a.d;              // √(p/q) = √(p·q)/q
+  if(p===0) return { val:S(fr(0)), radicand:0 };   // √0 = 0, racional
   const k=p*q;
   if(k>160000) throw {code:'eBig'};
   let s=1,m=k;
@@ -977,6 +988,7 @@ function build(){
 
 function planText(data){
   const t=T(), bits=[];
+  if(!data.irr && frIsInt(data.a)) return t.planIntro + t.planNone + '.';
   const bb=frAbs(data.b);
   if(data.k!==1) bits.push(t.planPyt(data.k));
   if(bb.n>1) bits.push(t.planMul(bb.n));
@@ -994,7 +1006,7 @@ function renderSummary(d){
     <div class="big"><span>${valTxt(d.a,d.b,d.k,true)}</span><span class="approx">≈ ${dec(d.value,6)}</span></div>
     <div class="badges">
       <span class="badge ${cls}">${label}</span>
-      <span class="badge">${Math.floor(d.value)} &lt; x &lt; ${Math.floor(d.value)+1}</span>
+      <span class="badge">${cls==='int'?`x = ${frTxt(d.a)}`:`${Math.floor(d.value)} &lt; x &lt; ${Math.floor(d.value)+1}`}</span>
       <span class="badge">${t.approx}: ${dec2(d.value)}</span>
     </div>
     <div class="plan"><b>${t.planTitle}</b> ${planText(d)}</div>`;
@@ -1054,7 +1066,7 @@ function makeSteps(d){
 
   /* --- paso 0: análisis (solo si el número no es una raíz pelada) --- */
   const bare = frZero(d.a) && bb.n===1 && bb.d===1 && d.k!==1 && d.b.n>0;
-  if(!bare) steps.push({title:t.sAnalysisT, txt:t.sAnalysis(valTxt(d.a,d.b,d.k,true), planText(d)), fig:null});
+  if(!bare) steps.push({title:t.sAnalysisT, txt:!d.irr && frIsInt(d.a)?t.sAnalysisInt(valTxt(d.a,d.b,d.k,true)):t.sAnalysis(valTxt(d.a,d.b,d.k,true), planText(d)), fig:null});
 
   let curLen = 1, curTxt='1';           // longitud construida hasta ahora
   let talesShown = false;               // ¿ya se ha explicado la división de Tales?
@@ -1216,11 +1228,12 @@ function makeSteps(d){
   f.setAnim(false);
   f.axis({from:xm+0.25,to:xM-0.25,skip:[v]});
   f.setAnim(true);
-  f.seg({x:lo,y:0},{x:hi,y:0},'#ffd9d9',7);
+  const isInt=Number.isInteger(v);
+  if(!isInt) f.seg({x:lo,y:0},{x:hi,y:0},'#ffd9d9',7);
   f.dot(v,0); f.tickUp(v, valTxt(d.a,d.b,d.k));
   f.px(`≈ ${dec2(v)}`, f.X(v), f.Y(0)+58, {color:C.res,size:15});
   steps.push({
-    title:t.sFinalT, txt:t.sFinal(valTxt(d.a,d.b,d.k,true), dec2(v), lo, hi), fig:f.svg(),
+    title:t.sFinalT, txt:isInt?t.sFinalInt(valTxt(d.a,d.b,d.k,true), minus(v)):t.sFinal(valTxt(d.a,d.b,d.k,true), dec2(v), lo, hi), fig:f.svg(),
     quiz: quiz?{type:'final', lo, hi, irr:d.irr, v}:null
   });
   return steps;
@@ -1280,7 +1293,7 @@ function quizHTML(q,i){
   if(q.type==='choice') return `<div class="quiz" data-q="${i}"><h4>${t.qTitle}</h4>
     <div class="q"><p>${q.q}</p><div class="opts">${q.opts.map((o,j)=>`<button data-opt="${j}">${o}</button>`).join('')}</div><div class="fb" data-fb="choice"></div></div></div>`;
   return `<div class="quiz" data-q="${i}"><h4>${t.qTitle}</h4>
-    <div class="q"><p>${t.q3}</p><div class="row"><input type="text" data-k="lo"> &lt; x &lt; <input type="text" data-k="hi"><button class="chip" data-check="int">${t.qCheck}</button></div><div class="fb" data-fb="int"></div></div>
+    ${Number.isInteger(q.v)?'':`<div class="q"><p>${t.q3}</p><div class="row"><input type="text" data-k="lo"> &lt; x &lt; <input type="text" data-k="hi"><button class="chip" data-check="int">${t.qCheck}</button></div><div class="fb" data-fb="int"></div></div>`}
     <div class="q"><p>${t.q4}</p><div class="opts">${t.q4o.map((o,j)=>`<button data-opt="${j}" data-kind="rat">${o}</button>`).join('')}</div><div class="fb" data-fb="rat"></div></div>
     <div class="q"><p>${t.q5}</p><div class="row"><input type="text" data-k="app"><button class="chip" data-check="app">${t.qCheck}</button></div><div class="fb" data-fb="app"></div></div></div>`;
 }

@@ -96,7 +96,7 @@
     pintura: {
       titulo: 'Painting (Notes 2.7.2.1)',
       xLabel: 'Concentration (g/l)', yLabel: 'Drying time (min)',
-      nota: 'Four pairs of the solved example of the regression line: $y=0{,}12x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
+      nota: 'Four pairs of the solved example of the regression line: $y=0{,}1153x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
       pts: [[5,16],[10,17],[20,18],[30,19]]
     },
     exacta: {

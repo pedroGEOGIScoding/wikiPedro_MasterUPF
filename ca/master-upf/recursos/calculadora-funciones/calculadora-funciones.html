@@ -2569,22 +2569,77 @@ function zerosOf(node) {
   const push = (x, tol) => { x = snapNice(x); if (!res.some(o => Math.abs(o - x) < tol)) res.push(x); };
   exact.forEach(x => push(x, 1e-7));
   found.forEach(x => push(x, 3e-5));
-  res = res.filter(x => { const v = Math.abs(evalNum(node, x)); return v < 1e-5 || (v < 1e-2 && trusted.some(z => Math.abs(z - x) < 1e-7)); }).sort((a, b) => a - b);
+  /* un 0 con 0 a ambos lados es desbordamiento de e^(1/x), no una raíz */
+  const flat = (x) => { const d = 1e-6 * (1 + Math.abs(x)); return evalNum(node, x) === 0 && evalNum(node, x - d) === 0 && evalNum(node, x + d) === 0; };
+  res = res.filter(x => !flat(x)).filter(x => { const v = Math.abs(evalNum(node, x)); return v < 1e-5 || (v < 1e-2 && trusted.some(z => Math.abs(z - x) < 1e-7)); }).sort((a, b) => a - b);
   ZEROC.set(node, res); return res;
 }
 
+/* límit per regles (infinits i logaritmes convergeixen massa a poc a poc per calcular-los numèricament).
+   Retorna null si és una indeterminació o no hi ha regla segura. */
+function symLim(node, at) {
+  const inf = !Number.isFinite(at);
+  switch (node.t) {
+    case "n": return rInt(node.v);
+    case "sym": return node.n === VAR ? at : (node.n === "e" ? Math.E : (node.n === "pi" ? Math.PI : null));
+    case "neg": { const a = symLim(node.a, at); return a === null ? null : -a; }
+    case "add": case "sub": case "mul": case "div": {
+      const a = symLim(node.a, at), b = symLim(node.b, at);
+      if (a === null || b === null) return null;
+      if (node.t === "div") {
+        if (b === 0 || (!inf && Math.abs(b) < 1e-9)) return null;
+        if (!Number.isFinite(b)) return Number.isFinite(a) ? 0 : null;
+      }
+      const v = node.t === "add" ? a + b : node.t === "sub" ? a - b : node.t === "mul" ? a * b : a / b;
+      return Number.isNaN(v) ? null : v;
+    }
+    case "pow": {
+      const a = symLim(node.a, at), b = symLim(node.b, at);
+      if (a === null || b === null) return null;
+      if (Number.isFinite(a) && Number.isFinite(b)) return a > 0 || (a === 0 && b > 0) || (a < 0 && Number.isInteger(b)) ? Math.pow(a, b) : null;
+      if (Number.isFinite(b)) return a === Infinity && b !== 0 ? (b > 0 ? Infinity : 0) : null;
+      if (Number.isFinite(a) && a > 0 && a !== 1) return (b > 0) === (a > 1) ? Infinity : 0;
+      return null;
+    }
+    case "fn": {
+      const a = symLim(node.a, at);
+      if (a === null) return null;
+      if (node.n === "abs") return Math.abs(a);
+      if ((node.n === "ln" || node.n === "log") && a >= 0) return node.n === "ln" ? Math.log(a) : Math.log10(a);
+      return null;
+    }
+  }
+  return null;
+}
+function usesLog(n) { return !!n && typeof n === "object" && ((n.t === "fn" && (n.n === "ln" || n.n === "log")) || usesLog(n.a) || usesLog(n.b)); }
+
 /* límit de node quan x → at (at = ±Infinity, o punt amb side = ±1). null si no es pot determinar */
 function limitOf(node, at, side) {
+  if (usesLog(node)) {
+    const s = symLim(node, at);
+    if (s !== null) {
+      if (!Number.isFinite(at)) return Number.isFinite(s) ? snapNice(s) : s;
+      /* en un punt només s'accepta el zero que surt de dividir per un infinit */
+      if (s === 0 && node.t === "div" && !Number.isFinite(symLim(node.b, at))) return 0;
+      /* k / 0: asímptota vertical, el signe el dona un punt proper */
+    } else if (Number.isFinite(at) && node.t === "div") {
+      const num = symLim(node.a, at), den = symLim(node.b, at);
+      if (den === 0 && num !== null && Number.isFinite(num) && num !== 0) {
+        const v = evalNum(node, at + side * 1e-3);
+        if (Number.isFinite(v) && v !== 0) return v > 0 ? Infinity : -Infinity;
+      }
+    }
+  }
   const xs = !Number.isFinite(at)
     ? [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128].map(k => Math.sign(at) * Math.pow(10, k))
     : (at === 0 ? [2, 4, 8, 16, 32, 64, 128] : [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map(k => at + side * Math.pow(10, -k));
-  const vals = [], f = compileErr(node);
+  const vals = [], pairs = [], f = compileErr(node);
   for (const x of xs) {
     if (x === at) continue;
     ROUNDZERO = false;
     const p = f(x), v = p[0];
     if (Number.isNaN(v) || ROUNDZERO) continue;
-    if (!Number.isFinite(v) || p[1] <= 1e-6 * (1 + Math.abs(v))) vals.push(v);
+    if (!Number.isFinite(v) || p[1] <= 1e-6 * (1 + Math.abs(v))) { vals.push(v); pairs.push([Math.abs(Math.log10(Math.abs(x))), v]); }
   }
   if (!vals.length) return null;
   const c = vals[vals.length - 1];
@@ -2594,6 +2649,19 @@ function limitOf(node, at, side) {
   const a = vals[vals.length - 3], b = vals[vals.length - 2], d1 = b - a, d2 = c - b;
   if (!Number.isFinite(d1)) return clean(c);
   if (Math.abs(d2) <= 1e-9 * (1 + Math.abs(c))) return clean(c);
+  /* convergència lenta (tipus 1/ln x): extrapolació de Richardson en h = 1/k */
+  if (!Number.isFinite(at) && usesLog(node) && Math.abs(d2) > 1e-9 * (1 + Math.abs(c)) && Math.abs(d2) < 0.1 * (1 + Math.abs(c))) {
+    const nev = (n) => {
+      const h = [], q = [];
+      for (const [k, v] of pairs.slice(-n)) { h.push(1 / k); q.push(v); }
+      for (let m = 1; m < n; m++) for (let i = 0; i < n - m; i++) q[i] = (h[i + m] * q[i] - h[i] * q[i + 1]) / (h[i + m] - h[i]);
+      return q[0];
+    };
+    if (pairs.length >= 7) {
+      const e1 = nev(5), e2 = nev(6);
+      if (Number.isFinite(e2) && Math.abs(e1 - e2) < 1e-6 * (1 + Math.abs(e2))) return Math.abs(e2) < 1e-6 ? 0 : snapNice(Math.round(e2 * 1e7) / 1e7);
+    }
+  }
   const r = d2 / d1;
   if (Math.abs(r) < 0.7) return clean(c + d2 * r / (1 - r));
   if (Math.abs(c) > Math.abs(b)) return c > 0 ? Infinity : -Infinity;
@@ -2650,12 +2718,17 @@ function analysis(f, crit) {
       const reached = [], limits = [];
       const add = (x) => { const v = valueAt(f, x); if (Number.isFinite(v)) reached.push(v); };
       crit.forEach(x => { if (x > c.lo && x < c.hi) add(x); });
-      for (const x of probes(c.lo, c.hi)) if (Number.isFinite(evalNum(f, x))) { add(x); break; }
+      let sample = null;
+      for (const x of probes(c.lo, c.hi)) if (Number.isFinite(evalNum(f, x))) { sample = valueAt(f, x); break; }
       [[c.lo, 1, -Infinity], [c.hi, -1, Infinity]].forEach(([x, side, inf]) => {
         if (x === inf) { const L = inf < 0 ? minus : plus; if (L !== null) limits.push(L); return; }
         if (Number.isFinite(valueAt(f, x))) add(x);
         else { const L = endLim(x, side); if (L !== null) limits.push(L); }
       });
+      if (Number.isFinite(sample)) {
+        const near = (v) => Math.abs(v - sample) <= 1e-9 * (1 + Math.abs(sample));
+        if (!limits.some(near) || limits.every(near)) reached.push(sample);
+      }
       const all = reached.concat(limits); if (!all.length) return;
       const lo = Math.min(...all), hi = Math.max(...all);
       const closed = (v) => Number.isFinite(v) && reached.some(a => Math.abs(a - v) <= 1e-9 * (1 + Math.abs(v)));
@@ -3447,7 +3520,7 @@ const neg = (ml) => "<mrow><mo>−</mo>" + ml + "</mrow>";
 const frac = (a, b) => "<mfrac><mrow>" + a + "</mrow><mrow>" + b + "</mrow></mfrac>";
 
 function findExact(x) {
-  const tol = 2e-11 * Math.max(1, Math.abs(x));
+  const tol = Math.min(2e-11 * Math.max(1, Math.abs(x)), 1e-9);
   const r = ratGuess(x, 120, tol);
   if (r) {
     const a = Math.abs(r.p), ml = r.q === 1 ? mn(a) : frac(mn(a), mn(r.q));

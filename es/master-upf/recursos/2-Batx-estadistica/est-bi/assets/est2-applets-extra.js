@@ -96,7 +96,7 @@
     pintura: {
       titulo: 'Pintura (apuntes 2.7.2.1)',
       xLabel: 'Concentración (g/l)', yLabel: 'Tiempo de secado (min)',
-      nota: 'Cuatro pares del ejemplo resuelto de la recta de regresión: $y=0{,}12x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
+      nota: 'Cuatro pares del ejemplo resuelto de la recta de regresión: $y=0{,}1153x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
       pts: [[5,16],[10,17],[20,18],[30,19]]
     },
     exacta: {

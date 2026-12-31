@@ -502,12 +502,12 @@ function simplifyFull(N,k){
 /* fracción a partir de decimal (para mostrar soluciones) */
 function fracStr(x){
   if(Number.isInteger(x)) return ''+x;
-  for(let d=2;d<=200;d++){ const n=x*d; if(Math.abs(n-Math.round(n))<1e-9) return Math.round(n)+'/'+d; }
+  for(let d=2;d<=10000;d++){ const n=x*d; if(Math.abs(n-Math.round(n))<1e-9) return Math.round(n)+'/'+d; }
   return (''+parseFloat(x.toFixed(4))).replace('.',decSep());
 }
 function fracHtml(x){
   if(Number.isInteger(x)) return ''+x;
-  for(let d=2;d<=200;d++){ const n=x*d; if(Math.abs(n-Math.round(n))<1e-9){ const nn=Math.round(n); return (nn<0?'−':'')+F(Math.abs(nn),d); } }
+  for(let d=2;d<=10000;d++){ const n=x*d; if(Math.abs(n-Math.round(n))<1e-9){ const nn=Math.round(n); return (nn<0?'−':'')+F(Math.abs(nn),d); } }
   return (''+parseFloat(x.toFixed(4))).replace('.',decSep());
 }
 function coefHtml(c, radHtml){

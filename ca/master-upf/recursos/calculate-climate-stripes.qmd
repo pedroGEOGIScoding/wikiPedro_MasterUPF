@@ -930,7 +930,8 @@ Aquesta eina et permet crear visualitzacions de **franges climàtiques** (warmin
                             continue;
                         }
 
-                        const parts = line.trim().split(/[,;]/).map(p => p.trim());
+                        const row = line.trim().replace(/"(-?\d+),(\d+)"/g, '$1.$2').replace(/"/g, '');
+                        const parts = (/[;\t]/.test(row) ? row.split(/[;\t]/) : row.split(',')).map(p => p.trim().replace(',', '.'));
                         if (parts.length >= 2) {
                             const year = parseInt(parts[0]);
                             const temp = parseFloat(parts[1]);
@@ -1123,7 +1124,8 @@ Aquesta eina et permet crear visualitzacions de **franges climàtiques** (warmin
                             continue;
                         }
 
-                        const parts = line.trim().split(/[,;]/).map(p => p.trim());
+                        const row = line.trim().replace(/"(-?\d+),(\d+)"/g, '$1.$2').replace(/"/g, '');
+                        const parts = (/[;\t]/.test(row) ? row.split(/[;\t]/) : row.split(',')).map(p => p.trim().replace(',', '.'));
                         if (parts.length >= 2) {
                             const year = parseInt(parts[0]);
                             const temp = parseFloat(parts[1]);
