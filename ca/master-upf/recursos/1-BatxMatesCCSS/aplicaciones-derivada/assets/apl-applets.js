@@ -1020,8 +1020,8 @@
         if (Math.abs(v1 + v2) > 1e-7) impar = false;
       }
       paso(o.out, '<b>3. Simetria.</b> ' +
-        (par ? 'Es ' + key('par') + ', simetrica respecte de l\'eix ' + T('Y') + '.'
-             : (impar ? 'Es ' + key('senar') + ', simetrica respecte de l\'origen.'
+        (par ? 'És ' + key('par') + ', simètrica respecte de l\'eix ' + T('Y') + '.'
+             : (impar ? 'És ' + key('senar') + ', simètrica respecte de l\'origen.'
                       : 'No té simetria parell ni senar.')));
 
       /* 4. Asintotas. */
@@ -1258,7 +1258,7 @@
       'Mou els coeficients de ' + T('f(x)=ax^{3}+bx^{2}+cx+d') +
         ' i observa com canvia la forma.',
       'Puja i baixa ' + T('a') + ': el signe decideix cap a on es van les branques.',
-      'Amb ' + T('b=c=0') + ' la cubica és simetrica respecte de l\'origen.',
+      'Amb ' + T('b=c=0') + ' la cúbica és simètrica respecte de l\'origen.',
       'Cerca els valors on la cubica passi de tenir dos extrems a no tenir ' +
         'cap. Ocorre quan ' + T('b^{2}-3ac') + ' canvia de signe.'
     ]);

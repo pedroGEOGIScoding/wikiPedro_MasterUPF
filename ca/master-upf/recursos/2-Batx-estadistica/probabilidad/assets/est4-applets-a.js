@@ -1432,7 +1432,7 @@
             : '') +
           nota('Canvia la regió pintada i observa quins elements queden dins. Les quatre imatges clàssiques són: ' +
                'un succés i el seu contrari, dos successos incompatibles, dos successos compatibles i la inclusió. ' +
-               'Interioritza ara que «E = rectángulo» i «esdeveniment = región interior» us estalviarà moltíssims errors després.');
+               'Interioritza ara que «E = rectangle» i «esdeveniment = regió interior» us estalviarà moltíssims errors després.');
       });
   };
 

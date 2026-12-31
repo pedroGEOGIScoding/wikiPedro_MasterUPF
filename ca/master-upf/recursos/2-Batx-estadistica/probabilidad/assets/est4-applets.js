@@ -972,7 +972,7 @@
   /* --- tabla de contingencia con marginales -------------------------
      spec = {
        cols:  ['Ojos claros', 'Ojos oscuros'],
-       filas: [ {lab:'Chicas', celdas:[8, 4]}, {lab:'Chicos', celdas:[3, 7]} ],
+       filas: [ {lab:'Noies', celdas:[8, 4]}, {lab:'Nois', celdas:[3, 7]} ],
        capC:  'Color de ojos',        rótulo de la cabecera de columnas
        capF:  'Sexo',                 rótulo de la esquina
        totales: true,                 fila y columna de totales

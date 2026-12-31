@@ -956,8 +956,8 @@
           resultado(fracTxt(r.f) + '  =  ' + nc(fVal(r.f), 4) + '  =  ' + pct(fVal(r.f), 2), r.lab) +
           '<div class="mx-info"><b>Desenvolupament.</b> ' + r.desar + '</div>' +
           kvs([
-            ['Chicas', chicas + ' (' + pct(fVal(pChica), 1) + ')'],
-            ['Chicos', chicos + ' (' + pct(chicos / tot, 1) + ')'],
+            ['Noies', chicas + ' (' + pct(fVal(pChica), 1) + ')'],
+            ['Nois', chicos + ' (' + pct(chicos / tot, 1) + ')'],
             ['Prefereixen ordinador', ord + ' (' + pct(fVal(pO), 1) + ')'],
             ['Prefereixen tauleta', tab2 + ' (' + pct(fVal(pD), 1) + ')']
           ]) +
@@ -1605,7 +1605,7 @@
           cols: ['Tret B', 'Sense tret'],
           filas: [
             { lab: 'Grup A', celdas: [b1, n1 - b1] },
-            { lab: 'Grup A', celdas: [b2, n2 - b2] }
+            { lab: 'Grup A\u2032', celdas: [b2, n2 - b2] }
           ],
           capC: 'Tret', capF: 'Grup',
           resalta: [{ f: 0, c: 0 }],

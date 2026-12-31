@@ -1453,8 +1453,8 @@
       r: function () { return S.C(49, 6); }, f: 'C_{49,6}=\\dbinom{49}{6}', p: 'La butlleta no canvia amb l\'ordre.' },
     { e: 'De 7 amics cal triar 3 per fer una foto. Quants grups diferents hi ha?',
       r: function () { return S.C(7, 3); }, f: 'C_{7,3}=\\dbinom{7}{3}', p: 'Sense ordre i sense repetició.' },
-    { e: 'En un grup de 6 persones totes se saluden entre si una vegada. Quantes encaixades en mans hi ha?',
-      r: function () { return S.C(6, 2); }, f: 'C_{6,2}=\\dfrac{6\\cdot 5}{2}', p: 'Una atapeïtó el donen dues persones, sense ordre.' },
+    { e: 'En un grup de 6 persones totes se saluden entre si una vegada. Quantes encaixades de mans hi ha?',
+      r: function () { return S.C(6, 2); }, f: 'C_{6,2}=\\dfrac{6\\cdot 5}{2}', p: 'Cada encaixada la fan dues persones, sense ordre.' },
     { e: 'Amb 8 punts del pla, sense tres alineats, quants triangles diferents es poden formar?',
       r: function () { return S.C(8, 3); }, f: 'C_{8,3}=\\dbinom{8}{3}', p: 'Un triangle són 3 vèrtexs sense ordre.' },
     { e: 'De 6 plantes diferents, quants rams de 3 plantes es poden fer?',
@@ -1510,7 +1510,7 @@
 
       var out = n.querySelector('.mx-out');
       var inp = n.querySelector('#entResp');
-      out.innerHTML = '<div class="mx-info">Calcula el resultat i l\'escriu-lo a dalt.</div>';
+      out.innerHTML = '<div class="mx-info">Calcula el resultat i escriu-lo a dalt.</div>';
 
       n.querySelector('[data-a="comp"]').addEventListener('click', function () {
         var raw = String(inp.value).replace(/[\s.\u2009,]/g, '');
