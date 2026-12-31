@@ -920,7 +920,7 @@
       nombre: 'quantitativa discreta',
       porque: 'Procedeix de comptar: entre dos valors consecutius no hi ha valors intermedis possibles.',
       graficos: 'diagrama de barres',
-      medidas: 'totes: mitjana, mitjana, moda i dispersió'
+      medidas: 'totes: mitjana, mediana, moda i dispersió'
     },
     continua: {
       nombre: 'quantitativa contínua',
