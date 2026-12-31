@@ -1,0 +1,180 @@
+---
+title: "Tema 7.1 Estimación puntual"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 01-estimacion-puntual
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Qué es la inferencia estadística, en qué se diferencian parámetro, estimador y estimación, y cómo se estiman la media, la proporción y la varianza a partir de una muestra, con ejemplos, actividades con solución y un applet."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Para saber cuánto dura de media una batería no hace falta agotar todas las que salen de la fábrica: se ensayan unas cuantas y, a partir de ellas, se dice algo sobre **todas**.
+
+- ¿Qué número doy como estimación?
+- ¿Cambiará si tomo otra muestra?
+- ¿Puedo fiarme de él?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. En qué consiste la **inferencia estadística**.
+2. A distinguir **parámetro**, **estimador** y **estimación**.
+3. A estimar la **media**, la **proporción** y la **varianza** de una población con una muestra.
+:::
+
+## Dar la vuelta a la flecha
+
+En el tema 6 íbamos **de la población a la muestra**: conocíamos $\mu$, $\sigma$ o $p$ y calculábamos qué podía pasar en una muestra.
+
+Ahora ocurre lo contrario, que es lo habitual en la vida real: **no conocemos el parámetro** y solo tenemos una muestra. Queremos decir algo razonable sobre la población y, además, medir **con qué fiabilidad** lo decimos. Eso es la **inferencia estadística**.
+
+$$\text{Tema 6:}\quad \mu,\ p\ \longrightarrow\ \bar X,\ \hat P\qquad\qquad \text{Tema 7:}\quad \bar x,\ \hat p\ \longrightarrow\ \mu,\ p$$
+
+### Lo que necesitamos del tema anterior {.unnumbered}
+
+Todo el tema se apoya en tres resultados de la [teoría de muestras](../muestras/04-distribucion-proporcion.qmd):
+
+| Estadístico | Distribución | Cuándo vale |
+|---|---|---|
+| [Media muestral](../muestras/05-1-distribucion-media.qmd) | $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ | Población normal, o $n>30$ |
+| [Proporción muestral](../muestras/04-distribucion-proporcion.qmd) | $\hat P\sim N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$ | $n>30$, o bien $np>5$ y $nq>5$ |
+| [Diferencia de medias](../muestras/06-diferencia-medias.qmd) | $\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}\right)$ | Poblaciones normales, o $n_1,n_2>30$ |
+
+La desviación típica de cada estadístico se llama **error típico**. En los tres casos tiene $n$ en el denominador: **cuanto mayor es la muestra, menos cambia el resultado de una muestra a otra**.
+
+## Parámetro, estimador y estimación
+
+Un **estimador** es una fórmula que usa los datos de la muestra para aproximar un parámetro desconocido. Cuando el resultado es un único número, hablamos de **estimación puntual**.
+
+| Concepto | Se refiere a | Qué es | Ejemplo |
+|---|---|---|---|
+| **Parámetro** | La población | Un número fijo y desconocido | $\mu,\ \sigma,\ p$ |
+| **Estimador** | El procedimiento | Una variable aleatoria: cambia con la muestra | $\bar X,\ \hat P$ |
+| **Estimación** | Nuestra muestra | Un número ya calculado | $\bar x=24$, $\hat p=0{,}36$ |
+
+::: {.callout-warning}
+## No confundas $\bar x$ con $\mu$
+
+$\bar x$ es lo que ha salido en **tu** muestra. Con otra muestra habría salido otro valor. $\mu$, en cambio, es siempre el mismo, aunque no lo conozcas.
+:::
+
+## Los estimadores del curso
+
+**Media muestral**, estima $\mu$:
+
+$$\bar x=\frac{x_1+x_2+\cdots+x_n}{n}=\frac{\sum x_i}{n}.$$
+
+**Proporción muestral**, estima $p$:
+
+$$\hat p=\frac{\text{número de casos favorables en la muestra}}{n}.$$
+
+**Cuasivarianza**, estima la varianza $\sigma^2$ de la población:
+
+$$s^2=\frac{\sum (x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2}\ \text{(cuasidesviación típica)}.$$
+
+No la confundas con la **varianza de la muestra**, que divide entre $n$:
+
+$$\sigma_x^2=\frac{\sum (x_i-\bar x)^2}{n}.$$
+
+En el [apartado 7.2](02-propiedades-estimadores.qmd) verás por qué para estimar se divide entre $n-1$.
+
+### Applet · Estimación puntual {.unnumbered}
+
+::: {#panel-puntual .applet-panel data-applet-est7="puntual"}
+:::
+
+### Ejemplo resuelto: horas de deporte {.unnumbered}
+
+**Enunciado.** Se pregunta a 16 alumnos elegidos al azar cuántas horas de deporte hacen a la semana:
+
+3, 5, 2, 6, 4, 8, 1, 5, 7, 3, 4, 6, 2, 9, 5, 2
+
+a) Estima la media de horas de todo el alumnado. b) Estima la proporción de alumnos que hacen más de 5 horas.
+
+**Paso 1.** La **población** es todo el alumnado; la **muestra**, los 16 preguntados.
+
+**Paso 2.** Sumamos los datos: $\sum x_i=72$.
+
+**Paso 3.** $\bar x=\dfrac{72}{16}=4{,}5$ horas.
+
+**Paso 4.** «Más de 5» son los datos 6, 7, 8, 9 y el otro 6. Hay 5 casos: $\hat p=\dfrac{5}{16}=0{,}3125$.
+
+**Interpretación.** Estimamos que el alumnado hace de media unas 4,5 horas y que cerca del 31 % hace más de 5. Fíjate en que $n\hat p=5$ no pasa de 5: esta proporción es **muy poco fiable**, porque descansa en solo cinco personas.
+
+### Ejemplo resuelto: varianza y cuasivarianza {.unnumbered}
+
+**Enunciado.** Se pesan 6 paquetes de café y se obtiene, en gramos: 248, 252, 250, 247, 253 y 250. Calcula la media, la desviación típica de la muestra y la cuasidesviación típica.
+
+**Paso 1.** $\bar x=\dfrac{1500}{6}=250$ g.
+
+**Paso 2.** Desviaciones respecto de la media y sus cuadrados:
+
+| $x_i$ | 248 | 252 | 250 | 247 | 253 | 250 | Suma |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $x_i-\bar x$ | −2 | 2 | 0 | −3 | 3 | 0 | 0 |
+| $(x_i-\bar x)^2$ | 4 | 4 | 0 | 9 | 9 | 0 | 26 |
+
+Las desviaciones siempre suman 0: úsalo para comprobar la media.
+
+**Paso 3.** $\sigma_x=\sqrt{\dfrac{26}{6}}\approx 2{,}08$ g y $s=\sqrt{\dfrac{26}{5}}\approx 2{,}28$ g.
+
+**Interpretación.** La cuasidesviación es algo mayor. Es la que usaremos para estimar la dispersión de **todos** los paquetes.
+
+## Pensamiento crítico: ¿de dónde salen los datos? {.unnumbered}
+
+Las fórmulas funcionan con cualquier lista de números, pero **no saben de dónde vienen**. Si los 16 alumnos del primer ejemplo fueran los que estaban en el gimnasio, la media saldría demasiado alta y ninguna fórmula lo avisaría.
+
+Antes de calcular, pregúntate siempre si la muestra es [aleatoria y representativa](../muestras/02-muestreo-representatividad.qmd).
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Los minutos que tardan 8 personas en llegar a su trabajo son 12, 9, 15, 10, 11, 14, 8 y 17. Estima la media de la población y la proporción de trayectos de más de 12 minutos.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\bar x=\dfrac{96}{8}=12$ min. Superan los 12 minutos 15, 14 y 17: $\hat p=\dfrac{3}{8}=0{,}375$.
+:::
+
+**2.** De 640 usuarios de una biblioteca, 224 toman prestados libros digitales. Estima la proporción y comprueba si se puede aproximar por la normal.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\hat p=\dfrac{224}{640}=0{,}35$. Como $n\hat p=224$ y $n\hat q=416$ son mayores que 5, la aproximación normal es válida.
+:::
+
+**3.** «El 42 % de 900 hogares encuestados tiene bicicleta». Indica la población, la muestra, el parámetro, el estimador y la estimación.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Población: todos los hogares del lugar estudiado. Muestra: los 900 encuestados. Parámetro: $p$, proporción de **todos** los hogares con bicicleta. Estimador: la proporción muestral $\hat P$. Estimación: $\hat p=0{,}42$.
+:::
+
+**4.** Con los datos 4, 6, 8 y 10, calcula la varianza de la muestra y la cuasivarianza.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\bar x=7$ y $\sum(x_i-\bar x)^2=9+1+1+9=20$. Por tanto $\sigma_x^2=\dfrac{20}{4}=5$ y $s^2=\dfrac{20}{3}\approx 6{,}67$.
+:::
+
+## Repaso rápido
+
+- **Inferencia:** decir algo sobre la población a partir de una muestra.
+- **Parámetro** (fijo, desconocido), **estimador** (fórmula aleatoria), **estimación** (número).
+- $\bar x$ estima $\mu$; $\hat p$ estima $p$; $s^2$ estima $\sigma^2$.
+- Una estimación puntual **no dice** cuánto puede fallar. Para eso están los intervalos del [apartado 7.3](03-intervalo-confianza.qmd).

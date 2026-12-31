@@ -1,0 +1,180 @@
+---
+title: "Tema 7.1 Estimació puntual"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 01-estimacion-puntual
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què és la inferència estadística, en què es diferencien paràmetre, estimador i estimació, i com s'estimen la mitjana, la proporció i la variància a partir d'una mostra, amb exemples, activitats amb solució i un applet."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Per saber quant dura de mitjana una bateria no cal esgotar totes les que surten de la fàbrica: se n'assagen unes quantes i, a partir d'aquestes, es diu alguna cosa sobre **totes**.
+
+- Quin nombre dono com a estimació?
+- Canviarà si agafo una altra mostra?
+- Me'n puc fiar?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. En què consisteix la **inferència estadística**.
+2. A distingir **paràmetre**, **estimador** i **estimació**.
+3. A estimar la **mitjana**, la **proporció** i la **variància** d'una població amb una mostra.
+:::
+
+## Donar la volta a la fletxa
+
+Al tema 6 anàvem **de la població a la mostra**: coneixíem $\mu$, $\sigma$ o $p$ i calculàvem què podia passar en una mostra.
+
+Ara passa el contrari, que és l'habitual a la vida real: **no coneixem el paràmetre** i només tenim una mostra. Volem dir alguna cosa raonable sobre la població i, a més, mesurar **amb quina fiabilitat** ho diem. Això és la **inferència estadística**.
+
+$$\text{Tema 6:}\quad \mu,\ p\ \longrightarrow\ \bar X,\ \hat P\qquad\qquad \text{Tema 7:}\quad \bar x,\ \hat p\ \longrightarrow\ \mu,\ p$$
+
+### El que necessitem del tema anterior {.unnumbered}
+
+Tot el tema es basa en tres resultats de la [teoria de mostres](../muestras/04-distribucion-proporcion.qmd):
+
+| Estadístic | Distribució | Quan val |
+|---|---|---|
+| [Mitjana mostral](../muestras/05-1-distribucion-media.qmd) | $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ | Població normal, o $n>30$ |
+| [Proporció mostral](../muestras/04-distribucion-proporcion.qmd) | $\hat P\sim N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$ | $n>30$, o bé $np>5$ i $nq>5$ |
+| [Diferència de mitjanes](../muestras/06-diferencia-medias.qmd) | $\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}\right)$ | Poblacions normals, o $n_1,n_2>30$ |
+
+La desviació típica de cada estadístic s'anomena **error típic**. En els tres casos té $n$ al denominador: **com més gran és la mostra, menys canvia el resultat d'una mostra a una altra**.
+
+## Paràmetre, estimador i estimació
+
+Un **estimador** és una fórmula que fa servir les dades de la mostra per aproximar un paràmetre desconegut. Quan el resultat és un únic nombre, parlem d'**estimació puntual**.
+
+| Concepte | Es refereix a | Què és | Exemple |
+|---|---|---|---|
+| **Paràmetre** | La població | Un nombre fix i desconegut | $\mu,\ \sigma,\ p$ |
+| **Estimador** | El procediment | Una variable aleatòria: canvia amb la mostra | $\bar X,\ \hat P$ |
+| **Estimació** | La nostra mostra | Un nombre ja calculat | $\bar x=24$, $\hat p=0{,}36$ |
+
+::: {.callout-warning}
+## No confonguis $\bar x$ amb $\mu$
+
+$\bar x$ és el que ha sortit a la **teva** mostra. Amb una altra mostra hauria sortit un altre valor. $\mu$, en canvi, és sempre el mateix, encara que no el coneguis.
+:::
+
+## Els estimadors del curs
+
+**Mitjana mostral**, estima $\mu$:
+
+$$\bar x=\frac{x_1+x_2+\cdots+x_n}{n}=\frac{\sum x_i}{n}.$$
+
+**Proporció mostral**, estima $p$:
+
+$$\hat p=\frac{\text{nombre de casos favorables a la mostra}}{n}.$$
+
+**Quasivariància**, estima la variància $\sigma^2$ de la població:
+
+$$s^2=\frac{\sum (x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2}\ \text{(quasidesviació típica)}.$$
+
+No la confonguis amb la **variància de la mostra**, que divideix entre $n$:
+
+$$\sigma_x^2=\frac{\sum (x_i-\bar x)^2}{n}.$$
+
+A l'[apartat 7.2](02-propiedades-estimadores.qmd) veuràs per què per estimar es divideix entre $n-1$.
+
+### Applet · Estimació puntual {.unnumbered}
+
+::: {#panel-puntual .applet-panel data-applet-est7="puntual"}
+:::
+
+### Exemple resolt: hores d'esport {.unnumbered}
+
+**Enunciat.** Es pregunta a 16 alumnes triats a l'atzar quantes hores d'esport fan a la setmana:
+
+3, 5, 2, 6, 4, 8, 1, 5, 7, 3, 4, 6, 2, 9, 5, 2
+
+a) Estima la mitjana d'hores de tot l'alumnat. b) Estima la proporció d'alumnes que fan més de 5 hores.
+
+**Pas 1.** La **població** és tot l'alumnat; la **mostra**, els 16 preguntats.
+
+**Pas 2.** Sumem les dades: $\sum x_i=72$.
+
+**Pas 3.** $\bar x=\dfrac{72}{16}=4{,}5$ hores.
+
+**Pas 4.** «Més de 5» són les dades 6, 7, 8, 9 i l'altre 6. Hi ha 5 casos: $\hat p=\dfrac{5}{16}=0{,}3125$.
+
+**Interpretació.** Estimem que l'alumnat fa de mitjana unes 4,5 hores i que prop del 31 % en fa més de 5. Fixa't que $n\hat p=5$ no passa de 5: aquesta proporció és **molt poc fiable**, perquè es basa en només cinc persones.
+
+### Exemple resolt: variància i quasivariància {.unnumbered}
+
+**Enunciat.** Es pesen 6 paquets de cafè i s'obté, en grams: 248, 252, 250, 247, 253 i 250. Calcula la mitjana, la desviació típica de la mostra i la quasidesviació típica.
+
+**Pas 1.** $\bar x=\dfrac{1500}{6}=250$ g.
+
+**Pas 2.** Desviacions respecte de la mitjana i els seus quadrats:
+
+| $x_i$ | 248 | 252 | 250 | 247 | 253 | 250 | Suma |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $x_i-\bar x$ | −2 | 2 | 0 | −3 | 3 | 0 | 0 |
+| $(x_i-\bar x)^2$ | 4 | 4 | 0 | 9 | 9 | 0 | 26 |
+
+Les desviacions sempre sumen 0: fes-ho servir per comprovar la mitjana.
+
+**Pas 3.** $\sigma_x=\sqrt{\dfrac{26}{6}}\approx 2{,}08$ g i $s=\sqrt{\dfrac{26}{5}}\approx 2{,}28$ g.
+
+**Interpretació.** La quasidesviació és una mica més gran. És la que farem servir per estimar la dispersió de **tots** els paquets.
+
+## Pensament crític: d'on surten les dades? {.unnumbered}
+
+Les fórmules funcionen amb qualsevol llista de nombres, però **no saben d'on venen**. Si els 16 alumnes del primer exemple fossin els que eren al gimnàs, la mitjana sortiria massa alta i cap fórmula no ho avisaria.
+
+Abans de calcular, pregunta't sempre si la mostra és [aleatòria i representativa](../muestras/02-muestreo-representatividad.qmd).
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Els minuts que triguen 8 persones a arribar a la feina són 12, 9, 15, 10, 11, 14, 8 i 17. Estima la mitjana de la població i la proporció de trajectes de més de 12 minuts.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\bar x=\dfrac{96}{8}=12$ min. Superen els 12 minuts 15, 14 i 17: $\hat p=\dfrac{3}{8}=0{,}375$.
+:::
+
+**2.** De 640 usuaris d'una biblioteca, 224 agafen en préstec llibres digitals. Estima la proporció i comprova si es pot aproximar per la normal.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\hat p=\dfrac{224}{640}=0{,}35$. Com que $n\hat p=224$ i $n\hat q=416$ són més grans que 5, l'aproximació normal és vàlida.
+:::
+
+**3.** «El 42 % de 900 llars enquestades té bicicleta». Indica la població, la mostra, el paràmetre, l'estimador i l'estimació.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Població: totes les llars del lloc estudiat. Mostra: les 900 enquestades. Paràmetre: $p$, proporció de **totes** les llars amb bicicleta. Estimador: la proporció mostral $\hat P$. Estimació: $\hat p=0{,}42$.
+:::
+
+**4.** Amb les dades 4, 6, 8 i 10, calcula la variància de la mostra i la quasivariància.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\bar x=7$ i $\sum(x_i-\bar x)^2=9+1+1+9=20$. Per tant, $\sigma_x^2=\dfrac{20}{4}=5$ i $s^2=\dfrac{20}{3}\approx 6{,}67$.
+:::
+
+## Repàs ràpid
+
+- **Inferència:** dir alguna cosa sobre la població a partir d'una mostra.
+- **Paràmetre** (fix, desconegut), **estimador** (fórmula aleatòria), **estimació** (nombre).
+- $\bar x$ estima $\mu$; $\hat p$ estima $p$; $s^2$ estima $\sigma^2$.
+- Una estimació puntual **no diu** quant es pot equivocar. Per a això hi ha els intervals de l'[apartat 7.3](03-intervalo-confianza.qmd).

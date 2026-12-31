@@ -1,0 +1,202 @@
+---
+title: "Topic 7.2 Properties of estimators"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 02-propiedades-estimadores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What makes an estimator good: unbiased, efficient and consistent, and why the quasi-variance divides by n − 1, with examples, activities with solutions and four applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+To estimate the mean of a population we could use the sample mean, the median, the midpoint between the largest and the smallest value or even the first value in the list. All of them are possible estimators.
+
+- Why is the mean used and not another one?
+- What do we ask of a good estimator?
+- Why does $n-1$ sometimes appear?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The three properties of a good estimator: **unbiased**, **efficient** and **consistent**.
+2. What **bias** is.
+3. Why the **quasi-variance** divides by $n-1$.
+:::
+
+## The archer analogy
+
+Imagine someone shoots several times at a target. The **centre** is the unknown parameter and **each shot** is the estimate given by a different sample.
+
+| Target | Bias | Spread | Diagnosis |
+|:---:|:---:|:---:|---|
+| A | None | Small | Ideal estimator |
+| B | None | Large | Acceptable: it improves as $n$ increases |
+| C | High | Small | The most dangerous: it gives false confidence |
+| D | High | Large | Useless |
+
+### Applet · The four targets {.unnumbered}
+
+::: {#panel-dianas .applet-panel data-applet-est7="dianas"}
+:::
+
+::: {.callout-warning}
+## Consistency of results is not truth
+
+A poll carried out only among people with a landline is like target C: if it is repeated, the results are very similar to each other and all of them are off towards the same side.
+:::
+
+## Unbiased estimator
+
+An estimator $\hat\theta$ is **unbiased** if its mean, counting all possible samples, equals the parameter:
+
+$$E(\hat\theta)=\theta.$$
+
+The **bias** is the difference between what the estimator gives on average and the true value: $\text{bias}=E(\hat\theta)-\theta$. An unbiased estimator has zero bias.
+
+The sample mean and the sample proportion are unbiased: $E(\bar X)=\mu$ and $E(\hat P)=p$.
+
+### Worked example: all the samples from a small population {.unnumbered}
+
+**Problem.** A population has the values 3, 5, 7 and 9. Check that the sample mean is unbiased with samples of size 2 without replacement.
+
+**Step 1.** The true mean is $\mu=\dfrac{3+5+7+9}{4}=6$.
+
+**Step 2.** There are $\dbinom{4}{2}=6$ samples:
+
+| Sample | {3, 5} | {3, 7} | {3, 9} | {5, 7} | {5, 9} | {7, 9} |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\bar x$ | 4 | 5 | 6 | 6 | 7 | 8 |
+
+**Step 3.** The mean of the six means is $\dfrac{36}{6}=6=\mu$.
+
+**Interpretation.** Only two samples hit the value exactly. “Unbiased” does not mean always being right: it means **not being systematically wrong towards the same side**.
+
+### Applet · Is the sample mean unbiased? {.unnumbered}
+
+::: {#panel-centrado .applet-panel data-applet-est7="centrado"}
+:::
+
+## Efficient estimator
+
+Of two unbiased estimators, the more **efficient** one is the one with **smaller variance**: its values cluster closer to the parameter.
+
+In a normal population, the sample mean and median are both unbiased, but their standard errors are different:
+
+$$\text{mean: }\frac{\sigma}{\sqrt n}\qquad\qquad \text{median: }\approx\frac{1.25\,\sigma}{\sqrt n}\quad(\text{large }n).$$
+
+To reach with the median the precision that the mean reaches with 100 values you would need about 157. That is why we work with the mean.
+
+### Applet · Mean versus median {.unnumbered}
+
+::: {#panel-eficiencia .applet-panel data-applet-est7="eficiencia"}
+:::
+
+::: {.callout-note}
+## Then why is the median salary published?
+
+Because efficiency is not the only criterion. The median is **robust**: if a millionaire appears in a sample of salaries from a neighbourhood, the mean shoots up and the median hardly moves.
+:::
+
+## Consistent estimator
+
+An estimator is **consistent** if it gets closer to the parameter as the sample grows. In practice, for an unbiased estimator it is enough for its standard error to tend to zero:
+
+$$\lim_{n\to\infty}\frac{\sigma}{\sqrt n}=0,\qquad \lim_{n\to\infty}\sqrt{\frac{pq}{n}}=0.$$
+
+**Counterexample.** The estimator “I keep the first value” is unbiased, because on average it equals $\mu$, but it is **not consistent**: whether the sample has 10 values or ten million, only one is looked at.
+
+## Why we divide by n − 1
+
+The variance of the sample, dividing by $n$, **falls short**: it is a biased estimator of $\sigma^2$. Let us check it with a tiny population.
+
+### Worked example: a population with two values {.unnumbered}
+
+**Problem.** A population has the values 2 and 6. Take all the samples of size 2 with replacement and compare the two variances.
+
+**Step 1.** $\mu=4$ and $\sigma^2=\dfrac{(2-4)^2+(6-4)^2}{2}=4$.
+
+**Step 2.** The four samples:
+
+| Sample | (2, 2) | (2, 6) | (6, 2) | (6, 6) | Mean |
+|---|:---:|:---:|:---:|:---:|:---:|
+| $\bar x$ | 2 | 4 | 4 | 6 | 4 |
+| $\sigma_x^2$ (by $n$) | 0 | 4 | 4 | 0 | **2** |
+| $s^2$ (by $n-1$) | 0 | 8 | 8 | 0 | **4** |
+
+**Step 3.** The average of $\sigma_x^2$ is 2, half of $\sigma^2$. The average of $s^2$ is 4, exactly $\sigma^2$.
+
+**Why does this happen?** We measure distances to $\bar x$, not to $\mu$, and $\bar x$ is precisely the point that makes the sum of squares of that sample as small as possible. Dividing by $n-1$ makes up for that defect.
+
+### Applet · Why divide by n − 1? {.unnumbered}
+
+::: {#panel-cuasi .applet-panel data-applet-est7="cuasi"}
+:::
+
+### A very useful simplification {.unnumbered}
+
+When $\sigma$ is unknown and you are given the standard deviation of the sample $\sigma_x$:
+
+$$s=\sqrt{\frac{n}{n-1}}\,\sigma_x\qquad\Longrightarrow\qquad \frac{s}{\sqrt n}=\frac{\sigma_x}{\sqrt{n-1}}.$$
+
+In other words: **with the standard deviation of the sample you divide by $\sqrt{n-1}$**. If $n$ is large, the difference from $\sqrt n$ is very small.
+
+## Summary of properties
+
+| Property | Meaning | $\bar X$ | $\hat P$ | $\sigma_x^2$ |
+|---|---|:---:|:---:|:---:|
+| Unbiased | Its mean is the parameter | Yes | Yes | No |
+| Efficient | Small variance | Yes (better than the median) | Yes | — |
+| Consistent | Improves as $n$ grows | Yes | Yes | Yes |
+
+That is why we will estimate $\mu$ with $\bar x$, $p$ with $\hat p$ and $\sigma^2$ with $s^2$.
+
+## Activities with solutions {.unnumbered}
+
+**1.** Is “the largest value in the sample” a good estimator of $\mu$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No. It tends to give values above $\mu$, so it is biased. Besides, as $n$ increases more and more extreme values appear: it is not consistent either.
+:::
+
+**2.** With the population 1, 5, 9 and samples of size 2 without replacement, check that the sample mean is unbiased.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\mu=5$. The means of {1, 5}, {1, 9} and {5, 9} are 3, 5 and 7, and their average is $\dfrac{15}{3}=5$.
+:::
+
+**3.** A sample of 10 values has $\sigma_x=6$. Calculate the quasi-standard deviation and check that $\dfrac{s}{\sqrt{10}}=\dfrac{\sigma_x}{\sqrt 9}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$s=\sqrt{\dfrac{10}{9}}\cdot 6\approx 6.325$. Then $\dfrac{6.325}{\sqrt{10}}\approx 2$ and $\dfrac{6}{3}=2$.
+:::
+
+**4.** Two unbiased estimators of a mean have variances 4 and 9. Which is preferable?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The one with variance 4: it is more efficient, because its values spread less around $\mu$.
+:::
+
+## Quick review
+
+- **Unbiased:** $E(\hat\theta)=\theta$. **Efficient:** small variance. **Consistent:** improves as $n$ grows.
+- The variance with $n$ is biased; the **quasi-variance** ($n-1$) is not.
+- With $\sigma_x$ from the sample: divide by $\sqrt{n-1}$.

@@ -1,0 +1,150 @@
+---
+title: "Tema 7.6 Interval per a la proporció"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 06-intervalo-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Interval de confiança per a una proporció: condicions, càlcul pas a pas, resposta en percentatge i lectura crítica d'enquestes, amb exemples, activitats amb solució i un applet."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+«84 de 350 persones enquestades van a la feina amb bicicleta». És un 24 %.
+
+- Quin percentatge hi haurà a **tota** la ciutat?
+- Amb quin marge?
+- Quan es pot calcular aquest marge?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. L'interval de confiança per a una **proporció**.
+2. Les **condicions** per fer-lo servir.
+3. A llegir proporcions petites i enquestes amb sentit crític.
+:::
+
+## Deducció
+
+El raonament és el mateix que per a la mitjana; només canvia l'error típic. Partim de $\hat P\sim N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$, tipifiquem, fitem la zona central i aïllem $p$. Com que $p$ és desconeguda, dins de l'arrel s'hi posa l'estimació $\hat p$:
+
+::: {.callout-note}
+## Interval de confiança per a la proporció
+
+$$IC_{1-\alpha}(p)=\left(\hat p-z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}};\ \ \hat p+z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\right),\qquad \hat q=1-\hat p$$
+
+Condicions: $n\hat p>5$ i $n\hat q>5$, amb $n$ gran.
+:::
+
+::: {.callout-tip}
+## Un detall honest
+
+Fem servir l'estimació $\hat p$ per calcular la precisió de la mateixa estimació. És una aproximació que funciona bé amb mostres grans: d'aquí les condicions.
+:::
+
+### Applet · Interval per a la proporció {.unnumbered}
+
+::: {#panel-ic-proporcion .applet-panel data-applet-est7="icProporcion"}
+:::
+
+### Exemple resolt: anar amb bicicleta {.unnumbered}
+
+**Enunciat.** De 350 persones triades a l'atzar en una ciutat, 84 van a la feina amb bicicleta. Troba l'interval de confiança al 95 % per a la proporció.
+
+**Pas 1.** $\hat p=\dfrac{84}{350}=0{,}24$ i $\hat q=0{,}76$.
+
+**Pas 2.** $n\hat p=84>5$ i $n\hat q=266>5$.
+
+**Pas 3.** $z_{\alpha/2}=1{,}96$.
+
+**Pas 4.** Error típic: $\sqrt{\dfrac{0{,}24\cdot 0{,}76}{350}}\approx 0{,}0228$.
+
+**Pas 5.** $E=1{,}96\cdot 0{,}0228\approx 0{,}0447$.
+
+**Pas 6.** $IC=(0{,}1953;\ 0{,}2847)$.
+
+**Interpretació.** Amb un 95 % de confiança, entre el 19,5 % i el 28,5 % de la població va a la feina amb bicicleta.
+
+::: {.callout-warning}
+## Si pregunten el percentatge, respon en percentatge
+
+Fes els càlculs en tant per u i, al final, multiplica per 100 i digues-ho.
+:::
+
+### Exemple resolt: compostatge en un barri {.unnumbered}
+
+**Enunciat.** En una mostra de 480 llars, 312 separen els residus orgànics. Troba l'interval al 99 % per al percentatge de llars que ho fan.
+
+**Pas 1.** $\hat p=\dfrac{312}{480}=0{,}65$, $\hat q=0{,}35$; $n\hat p=312$, $n\hat q=168$.
+
+**Pas 2.** $z_{\alpha/2}=2{,}575$.
+
+**Pas 3.** $E=2{,}575\cdot\sqrt{\dfrac{0{,}65\cdot 0{,}35}{480}}\approx 2{,}575\cdot 0{,}0218\approx 0{,}0561$.
+
+**Pas 4.** $IC=(0{,}5939;\ 0{,}7061)$: entre el 59,4 % i el 70,6 % de les llars.
+
+## Compte amb les proporcions petites
+
+De 900 envasos revisats, 27 estan mal etiquetats: $\hat p=0{,}03$. L'interval al 90 % és $(0{,}0206;\ 0{,}0394)$.
+
+L'error, menys d'un punt, sembla petit, però l'extrem superior és **gairebé el doble** que l'inferior. Amb proporcions petites, un error absolut modest pot ser un error relatiu molt gran.
+
+## Pensament crític: «puja del 24 % al 26 %» {.unnumbered}
+
+Dos sondejos, cadascun amb unes 1 068 entrevistes i un marge de $\pm 3$ punts, donen a un partit el 24 % al gener i el 26 % al febrer. Ha pujat?
+
+**Compte amb la drecera.** Veure que els dos intervals se superposen **no és suficient** per respondre. Cal mirar el marge de la **diferència** entre dues mostres independents:
+
+$$E_{\text{dif}}=1{,}96\cdot\sqrt{\frac{0{,}24\cdot 0{,}76}{1\,068}+\frac{0{,}26\cdot 0{,}74}{1\,068}}\approx 0{,}037.$$
+
+**Conclusió.** La diferència observada (2 punts) és més petita que el seu marge (3,7 punts): el titular «puja» no està justificat. A l'[apartat 7.8](08-diferencia-medias.qmd) veuràs la mateixa idea amb mitjanes.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** De 250 llars, 90 fan compostatge. Troba l'interval al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\hat p=0{,}36$, error típic $\approx 0{,}0304$, $E\approx 0{,}0595$: $IC=(0{,}3005;\ 0{,}4195)$.
+:::
+
+**2.** En 1 200 peces, 102 tenen algun defecte. Troba l'interval al 98 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\hat p=0{,}085$, $E=2{,}33\cdot\sqrt{\dfrac{0{,}085\cdot 0{,}915}{1\,200}}\approx 0{,}0188$: $IC=(0{,}0662;\ 0{,}1038)$.
+:::
+
+**3.** Un interval per a una proporció és $(0{,}41;\ 0{,}47)$ i la mostra era de 1 000. Troba $\hat p$, $E$ i el nivell de confiança aproximat.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\hat p=0{,}44$ i $E=0{,}03$. Error típic $\approx 0{,}0157$, per tant $z_{\alpha/2}\approx 1{,}91$. $\Phi(1{,}91)=0{,}9719$ i $1-\alpha\approx 2\cdot 0{,}9719-1=0{,}9438$: un 94,4 %.
+:::
+
+**4.** En una mostra de 40 alumnes, 3 són esquerrans. Es pot calcular l'interval?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No: $n\hat p=3$ no passa de 5. L'aproximació normal no és fiable.
+:::
+
+## Repàs ràpid
+
+- $IC=\hat p\pm z_{\alpha/2}\sqrt{\hat p\hat q/n}$.
+- Condicions: $n\hat p>5$ i $n\hat q>5$.
+- Per al percentatge, multiplica per 100.

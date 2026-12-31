@@ -1,0 +1,202 @@
+---
+title: "Tema 7.2 Propiedades de los estimadores"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 02-propiedades-estimadores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Qué hace bueno a un estimador: centrado, eficiente y consistente, y por qué la cuasivarianza divide entre n − 1, con ejemplos, actividades con solución y cuatro applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Para estimar la media de una población podríamos usar la media de la muestra, la mediana, el punto medio entre el mayor y el menor dato o incluso el primer dato de la lista. Todos son estimadores posibles.
+
+- ¿Por qué se usa la media y no otro?
+- ¿Qué le pedimos a un buen estimador?
+- ¿Por qué aparece a veces $n-1$?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Las tres propiedades de un buen estimador: **centrado**, **eficiente** y **consistente**.
+2. Qué es el **sesgo**.
+3. Por qué la **cuasivarianza** divide entre $n-1$.
+:::
+
+## La analogía del tirador
+
+Imagina que alguien dispara varias veces a una diana. El **centro** es el parámetro desconocido y **cada disparo** es la estimación que da una muestra distinta.
+
+| Diana | Sesgo | Dispersión | Diagnóstico |
+|:---:|:---:|:---:|---|
+| A | Nulo | Pequeña | Estimador ideal |
+| B | Nulo | Grande | Aceptable: mejora al aumentar $n$ |
+| C | Alto | Pequeña | El más peligroso: da una confianza falsa |
+| D | Alto | Grande | Inservible |
+
+### Applet · Las cuatro dianas {.unnumbered}
+
+::: {#panel-dianas .applet-panel data-applet-est7="dianas"}
+:::
+
+::: {.callout-warning}
+## Coherencia no es verdad
+
+Un sondeo hecho solo entre quienes tienen teléfono fijo es como la diana C: si se repite, los resultados se parecen mucho entre sí y todos están desviados hacia el mismo lado.
+:::
+
+## Estimador centrado
+
+Un estimador $\hat\theta$ es **centrado** (o **insesgado**) si su media, contando todas las muestras posibles, coincide con el parámetro:
+
+$$E(\hat\theta)=\theta.$$
+
+El **sesgo** es la diferencia entre lo que el estimador da de media y el valor verdadero: $\text{sesgo}=E(\hat\theta)-\theta$. Un estimador centrado tiene sesgo cero.
+
+La media y la proporción muestrales son centradas: $E(\bar X)=\mu$ y $E(\hat P)=p$.
+
+### Ejemplo resuelto: todas las muestras de una población pequeña {.unnumbered}
+
+**Enunciado.** Una población tiene los valores 3, 5, 7 y 9. Comprueba que la media muestral es centrada con muestras de tamaño 2 sin reemplazamiento.
+
+**Paso 1.** La media verdadera es $\mu=\dfrac{3+5+7+9}{4}=6$.
+
+**Paso 2.** Hay $\dbinom{4}{2}=6$ muestras:
+
+| Muestra | {3, 5} | {3, 7} | {3, 9} | {5, 7} | {5, 9} | {7, 9} |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\bar x$ | 4 | 5 | 6 | 6 | 7 | 8 |
+
+**Paso 3.** La media de las seis medias es $\dfrac{36}{6}=6=\mu$.
+
+**Interpretación.** Solo dos muestras aciertan exactamente. «Centrado» no significa acertar siempre: significa **no equivocarse sistemáticamente hacia el mismo lado**.
+
+### Applet · ¿Es centrada la media muestral? {.unnumbered}
+
+::: {#panel-centrado .applet-panel data-applet-est7="centrado"}
+:::
+
+## Estimador eficiente
+
+Entre dos estimadores centrados, es más **eficiente** el que tiene **menor varianza**: sus valores se agrupan más cerca del parámetro.
+
+En una población normal, la media y la mediana de la muestra son centradas, pero sus errores típicos son distintos:
+
+$$\text{media: }\frac{\sigma}{\sqrt n}\qquad\qquad \text{mediana: }\approx\frac{1{,}25\,\sigma}{\sqrt n}\quad(n\text{ grande}).$$
+
+Para lograr con la mediana la precisión que la media consigue con 100 datos harían falta unos 157. Por eso trabajamos con la media.
+
+### Applet · Media contra mediana {.unnumbered}
+
+::: {#panel-eficiencia .applet-panel data-applet-est7="eficiencia"}
+:::
+
+::: {.callout-note}
+## Entonces, ¿por qué se publica la mediana de los salarios?
+
+Porque la eficiencia no es el único criterio. La mediana es **robusta**: si en una muestra de sueldos de un barrio aparece una persona millonaria, la media se dispara y la mediana casi no se mueve.
+:::
+
+## Estimador consistente
+
+Un estimador es **consistente** si se acerca al parámetro a medida que crece la muestra. En la práctica, para un estimador centrado basta con que su error típico tienda a cero:
+
+$$\lim_{n\to\infty}\frac{\sigma}{\sqrt n}=0,\qquad \lim_{n\to\infty}\sqrt{\frac{pq}{n}}=0.$$
+
+**Contraejemplo.** El estimador «me quedo con el primer dato» es centrado, porque en promedio vale $\mu$, pero **no es consistente**: da igual que la muestra tenga 10 datos o diez millones, solo se mira uno.
+
+## Por qué se divide entre n − 1
+
+La varianza de la muestra, dividiendo entre $n$, **se queda corta**: es un estimador sesgado de $\sigma^2$. Vamos a comprobarlo con una población mínima.
+
+### Ejemplo resuelto: una población de dos valores {.unnumbered}
+
+**Enunciado.** Una población tiene los valores 2 y 6. Toma todas las muestras de tamaño 2 con reemplazamiento y compara las dos varianzas.
+
+**Paso 1.** $\mu=4$ y $\sigma^2=\dfrac{(2-4)^2+(6-4)^2}{2}=4$.
+
+**Paso 2.** Las cuatro muestras:
+
+| Muestra | (2, 2) | (2, 6) | (6, 2) | (6, 6) | Media |
+|---|:---:|:---:|:---:|:---:|:---:|
+| $\bar x$ | 2 | 4 | 4 | 6 | 4 |
+| $\sigma_x^2$ (entre $n$) | 0 | 4 | 4 | 0 | **2** |
+| $s^2$ (entre $n-1$) | 0 | 8 | 8 | 0 | **4** |
+
+**Paso 3.** El promedio de $\sigma_x^2$ es 2, la mitad de $\sigma^2$. El promedio de $s^2$ es 4, exactamente $\sigma^2$.
+
+**¿Por qué ocurre?** Medimos las distancias a $\bar x$, no a $\mu$, y $\bar x$ es justo el punto que hace más pequeña la suma de cuadrados de esa muestra. Dividir entre $n-1$ compensa ese defecto.
+
+### Applet · ¿Por qué dividir entre n − 1? {.unnumbered}
+
+::: {#panel-cuasi .applet-panel data-applet-est7="cuasi"}
+:::
+
+### Una simplificación muy útil {.unnumbered}
+
+Cuando no se conoce $\sigma$ y te dan la desviación típica de la muestra $\sigma_x$:
+
+$$s=\sqrt{\frac{n}{n-1}}\,\sigma_x\qquad\Longrightarrow\qquad \frac{s}{\sqrt n}=\frac{\sigma_x}{\sqrt{n-1}}.$$
+
+Es decir: **con la desviación típica de la muestra se divide entre $\sqrt{n-1}$**. Si $n$ es grande, la diferencia con $\sqrt n$ es muy pequeña.
+
+## Resumen de propiedades
+
+| Propiedad | Significado | $\bar X$ | $\hat P$ | $\sigma_x^2$ |
+|---|---|:---:|:---:|:---:|
+| Centrado | Su media es el parámetro | Sí | Sí | No |
+| Eficiente | Poca varianza | Sí (mejor que la mediana) | Sí | — |
+| Consistente | Mejora al crecer $n$ | Sí | Sí | Sí |
+
+Por eso estimaremos $\mu$ con $\bar x$, $p$ con $\hat p$ y $\sigma^2$ con $s^2$.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** ¿Es «el mayor dato de la muestra» un buen estimador de $\mu$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+No. Tiende a dar valores por encima de $\mu$, así que está sesgado. Además, al aumentar $n$ aparecen datos cada vez más extremos: tampoco es consistente.
+:::
+
+**2.** Con la población 1, 5, 9 y muestras de tamaño 2 sin reemplazamiento, comprueba que la media muestral es centrada.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\mu=5$. Las medias de {1, 5}, {1, 9} y {5, 9} son 3, 5 y 7, y su promedio es $\dfrac{15}{3}=5$.
+:::
+
+**3.** Una muestra de 10 datos tiene $\sigma_x=6$. Calcula la cuasidesviación y comprueba que $\dfrac{s}{\sqrt{10}}=\dfrac{\sigma_x}{\sqrt 9}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$s=\sqrt{\dfrac{10}{9}}\cdot 6\approx 6{,}325$. Entonces $\dfrac{6{,}325}{\sqrt{10}}\approx 2$ y $\dfrac{6}{3}=2$.
+:::
+
+**4.** Dos estimadores centrados de una media tienen varianzas 4 y 9. ¿Cuál es preferible?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+El de varianza 4: es más eficiente, porque sus valores se dispersan menos alrededor de $\mu$.
+:::
+
+## Repaso rápido
+
+- **Centrado:** $E(\hat\theta)=\theta$. **Eficiente:** poca varianza. **Consistente:** mejora al crecer $n$.
+- La varianza con $n$ está sesgada; la **cuasivarianza** ($n-1$) no.
+- Con $\sigma_x$ de la muestra: divide entre $\sqrt{n-1}$.

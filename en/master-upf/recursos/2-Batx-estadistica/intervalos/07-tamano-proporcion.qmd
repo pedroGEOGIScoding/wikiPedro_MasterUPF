@@ -1,0 +1,135 @@
+---
+title: "Topic 7.7 Sample size for a proportion"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 07-tamano-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "How many people must be surveyed to estimate a proportion, with a previous estimate or in the worst case, and how to read the technical details of a poll, with examples, activities with solutions and two applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Almost every poll publishes something like “1,100 interviews, margin of error ±3 points”.
+
+- Where do these numbers come from?
+- How is the margin calculated before knowing the result?
+- Why not interview a million people?
+
+::: {.callout-important}
+## What you will learn here
+
+1. To calculate the **sample size** for a proportion.
+2. What to do **without a previous estimate**.
+3. To read the **technical details** of a poll.
+:::
+
+## The sample size formula
+
+We start from the maximum error and solve for $n$:
+
+$$z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\le E\quad\Longrightarrow\quad n\ge\frac{z_{\alpha/2}^2\,\hat p\,\hat q}{E^2}.$$
+
+$E$ is written as a decimal: 3 points means $E=0.03$. Round **up**.
+
+## No previous estimate: the worst case
+
+If we know nothing about the proportion, we take the value that requires the most data. The product $p(1-p)$ is a parabola with its **maximum at $p=0.5$**, where it equals $0.25$:
+
+$$n\ge\frac{z_{\alpha/2}^2}{4E^2},\qquad\text{and, the other way round,}\qquad E=\frac{z_{\alpha/2}}{2\sqrt n}.$$
+
+This guarantees the requested error whatever the real proportion is.
+
+### Applet · Sample size for a proportion {.unnumbered}
+
+::: {#panel-tam-proporcion .applet-panel data-applet-est7="tamProporcion"}
+:::
+
+### Worked example: no previous information {.unnumbered}
+
+**Problem.** We want to estimate the proportion of students at a university who use public transport, with a maximum error of 2.5 points and 95% confidence. There are no previous data.
+
+**Step 1.** $E=0.025$, $z_{\alpha/2}=1.96$, $p=0.5$.
+
+**Step 2.** $n\ge\dfrac{1.96^2}{4\cdot 0.025^2}=1536.64$.
+
+**Step 3.** $n=1537$ students.
+
+### Worked example: with a pilot poll {.unnumbered}
+
+**Problem.** A pilot poll gave a proportion of 0.24. How many people are needed for a maximum error of 2 points at 95%?
+
+**Step 1.** $\hat p=0.24$, $\hat q=0.76$, $E=0.02$.
+
+**Step 2.** $n\ge\dfrac{1.96^2\cdot 0.24\cdot 0.76}{0.02^2}\approx 1751.8$.
+
+**Step 3.** $n=1752$ people.
+
+**Comparison.** Without the pilot, 2401 people would have been needed. Previous information saves work.
+
+## How to read the technical details
+
+The published margin is usually calculated in the worst case, $p=0.5$. With 1,100 interviews and 95%:
+
+$$E=\frac{1.96}{2\sqrt{1100}}\approx 0.0295,$$
+
+that is, about **±3 points**. That margin applies to the proportion for the whole sample; if the figure is for a small group (for example, 200 people of a certain age), the margin is much larger.
+
+### Applet · The technical details of a poll {.unnumbered}
+
+::: {#panel-ficha .applet-panel data-applet-est7="fichaTecnica"}
+:::
+
+## Critical thinking: what the margin does not tell {.unnumbered}
+
+The margin of error only measures the chance in sampling. It does not measure that many people do not answer, that they answer what they think is expected of them or that the poll only reaches part of the population. A poll with a small margin can be very wrong.
+
+## Activities with solutions {.unnumbered}
+
+**1.** With no previous information, what sample guarantees a maximum error of 5 points at 90%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\dfrac{1.645^2}{4\cdot 0.05^2}\approx 270.6$, so $n=271$.
+:::
+
+**2.** A previous proportion is 0.1. What sample is needed for a maximum error of 2 points at 95%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\dfrac{1.96^2\cdot 0.1\cdot 0.9}{0.02^2}\approx 864.4$, so $n=865$.
+:::
+
+**3.** A poll announces a margin of ±2 points at 95% in the worst case. How many interviews were done at least?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\dfrac{1.96^2}{4\cdot 0.02^2}=2401$.
+:::
+
+**4.** What margin corresponds to 600 interviews, at 95% and in the worst case?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=\dfrac{1.96}{2\sqrt{600}}\approx 0.040$: about ±4 points.
+:::
+
+## Quick review
+
+- $n\ge\dfrac{z_{\alpha/2}^2\,\hat p\hat q}{E^2}$; with no information, $n\ge\dfrac{z_{\alpha/2}^2}{4E^2}$.
+- $E$ as a decimal and $n$ rounded up.
+- The published margin does not include biases.

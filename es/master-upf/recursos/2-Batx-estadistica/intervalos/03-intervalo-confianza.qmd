@@ -1,0 +1,185 @@
+---
+title: "Tema 7.3 Intervalos de confianza"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 03-intervalo-confianza
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Estimación por intervalo: nivel de confianza, nivel de significación, valor crítico, error máximo y cómo interpretar correctamente un 95 %, con ejemplos, actividades con solución y tres applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si una muestra dice que se duerme una media de 7,1 horas, casi seguro que la media de toda la población **no es exactamente** 7,1.
+
+- ¿Cuánto puede alejarse?
+- ¿Con qué seguridad podemos decirlo?
+- ¿Qué significa «con un 95 % de confianza»?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué es un **intervalo de confianza** y sus elementos.
+2. A calcular el **valor crítico** $z_{\alpha/2}$.
+3. A leer un intervalo al revés y a **interpretarlo sin errores**.
+:::
+
+## De un punto a un intervalo
+
+La media muestral es una variable continua, así que la probabilidad de que acierte exactamente es cero: $P(\bar X=\mu)=0$.
+
+La solución no es dar más decimales, sino cambiar de estrategia: dar un **intervalo** y decir **con qué fiabilidad** se ha construido. Eso es la **estimación por intervalo**.
+
+## Definiciones
+
+Un **intervalo de confianza** con nivel de confianza $1-\alpha$ es un intervalo construido con la muestra mediante un método que contiene al parámetro desconocido con probabilidad $1-\alpha$.
+
+| Símbolo | Nombre | Qué es |
+|:---:|---|---|
+| $1-\alpha$ | Nivel de confianza | Probabilidad de que el método acierte |
+| $\alpha$ | Nivel de significación | Probabilidad de que falle |
+| $z_{\alpha/2}$ | Valor crítico | Valor de la $N(0,1)$ que deja a su derecha $\alpha/2$ |
+| $E$ | Error máximo admisible | Radio del intervalo |
+| $L=2E$ | Amplitud | Longitud total del intervalo |
+
+Todos los intervalos del tema tienen la misma forma:
+
+$$IC=(\text{estimación}-E;\ \text{estimación}+E),\qquad E=z_{\alpha/2}\cdot(\text{error típico}).$$
+
+Los apartados siguientes solo cambian el **error típico**: el de la [media](04-intervalo-media.qmd), el de la [proporción](06-intervalo-proporcion.qmd) y el de la [diferencia de medias](08-diferencia-medias.qmd).
+
+## Cómo se calcula el valor crítico
+
+El intervalo es **simétrico** y puede fallar por los dos lados, así que $\alpha$ se reparte en dos colas iguales. Se busca en la tabla el valor con probabilidad acumulada $1-\alpha/2$:
+
+$$P(Z<z_{\alpha/2})=1-\frac{\alpha}{2}.$$
+
+### Ejemplo resuelto: el 95 % {.unnumbered}
+
+**Enunciado.** Calcula el valor crítico para un nivel de confianza del 95 %.
+
+**Paso 1.** $1-\alpha=0{,}95$, luego $\alpha=0{,}05$.
+
+**Paso 2.** En cada cola queda $\alpha/2=0{,}025$.
+
+**Paso 3.** Buscamos en la [tabla](09-pau-resumen-actividades.qmd#normal-estandar) la probabilidad $1-0{,}025=0{,}975$.
+
+**Paso 4.** Está en la fila 1,9 y la columna 0,06: $z_{\alpha/2}=1{,}96$.
+
+**Con el 90 %** hay que buscar 0,95, que no está. Cae entre 0,9495 ($z=1{,}64$) y 0,9505 ($z=1{,}65$), así que se toma el punto medio: $z_{\alpha/2}=1{,}645$.
+
+::: {.callout-note}
+## Los tres valores que conviene saber de memoria
+
+$$90\,\%\to 1{,}645\qquad 95\,\%\to 1{,}96\qquad 99\,\%\to 2{,}575$$
+:::
+
+### Applet · El valor crítico {.unnumbered}
+
+::: {#panel-valor-critico .applet-panel data-applet-est7="valorCritico"}
+:::
+
+## Leer un intervalo al revés
+
+Si te dan el intervalo $(a;\ b)$, con dos operaciones recuperas todo:
+
+$$\text{estimación puntual}=\frac{a+b}{2},\qquad E=\frac{b-a}{2}.$$
+
+### Ejemplo resuelto: la rentabilidad de unas inversiones {.unnumbered}
+
+**Enunciado.** Un estudio da, con un 95 % de confianza, que la rentabilidad media anual de cierto tipo de fondos está en el intervalo $(-1{,}5\,\%;\ 6{,}5\,\%)$. Halla la estimación puntual y el error máximo, e interpreta.
+
+**Paso 1.** Centro: $\dfrac{-1{,}5+6{,}5}{2}=2{,}5$, es decir, $2{,}5\,\%$.
+
+**Paso 2.** Error máximo: $E=\dfrac{6{,}5-(-1{,}5)}{2}=4$ puntos.
+
+**Paso 3.** Si tomamos 2,5 % como rentabilidad media, el error máximo, con esa confianza, es de 4 puntos.
+
+**Lectura crítica.** El intervalo **contiene el 0**: ni siquiera se puede asegurar que, de media, se gane dinero. Un intervalo puede estar bien calculado y ser demasiado ancho para decidir nada.
+
+### Applet · Leer un intervalo al revés {.unnumbered}
+
+::: {#panel-leer-intervalo .applet-panel data-applet-est7="leerIntervalo"}
+:::
+
+## Qué significa el 95 %
+
+Una vez calculado, un intervalo concreto **contiene a $\mu$ o no la contiene**. $\mu$ es un número fijo; lo que cambia al azar es la muestra, y con ella los extremos del intervalo.
+
+::: {.callout-note}
+## Interpretación correcta
+
+«He usado un método que, aplicado a muchas muestras, produce intervalos que contienen a $\mu$ en el 95 % de los casos».
+
+La confianza es una propiedad **del método**, no de este intervalo en particular.
+:::
+
+::: {.callout-warning}
+## Una frase muy habitual
+
+Muchos libros y enunciados escriben «la probabilidad de que $\mu$ esté entre $a$ y $b$ es 0,95». Es una forma abreviada de hablar: entiéndela como la frase anterior. Si te piden razonar, usa la interpretación del método.
+:::
+
+### Applet · ¿Qué significa el 95 %? {.unnumbered}
+
+::: {#panel-cobertura .applet-panel data-applet-est7="cobertura"}
+:::
+
+## Fiabilidad contra precisión
+
+¿Y si pedimos un 100 % de confianza? El valor crítico sería infinito y el intervalo, $(-\infty;\ +\infty)$: totalmente seguro y totalmente inútil.
+
+- **Más confianza** ⇒ intervalo **más ancho** (menos preciso).
+- **Más precisión** ⇒ **menos confianza**.
+- Para mejorar las dos a la vez hay que **aumentar $n$**.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Calcula el valor crítico para un nivel de confianza del 92 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\alpha=0{,}08$, $\alpha/2=0{,}04$ y buscamos $P(Z<z)=0{,}96$. El valor más próximo de la tabla es $\Phi(1{,}75)=0{,}9599$: $z_{\alpha/2}=1{,}75$.
+:::
+
+**2.** El intervalo de confianza de una media es $(23{,}6;\ 26{,}4)$. ¿Cuál es la estimación puntual y cuál el error máximo?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Centro: $\dfrac{23{,}6+26{,}4}{2}=25$. Error máximo: $E=\dfrac{26{,}4-23{,}6}{2}=1{,}4$.
+:::
+
+**3.** ¿Qué nivel de significación corresponde a una confianza del 99 %?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\alpha=1-0{,}99=0{,}01$, y en cada cola queda $0{,}005$.
+:::
+
+**4.** Alguien afirma: «hay un 95 % de probabilidad de que la media sea 45». Corrige la frase.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Tiene dos errores. Un intervalo no dice nada sobre un valor concreto como 45, y la confianza se refiere al método, no a $\mu$. Correcto: «el método usado produce intervalos que contienen a $\mu$ en el 95 % de las muestras».
+:::
+
+## Repaso rápido
+
+- $IC=\text{estimación}\pm E$, con $E=z_{\alpha/2}\cdot$ error típico.
+- Valor crítico: $P(Z<z_{\alpha/2})=1-\alpha/2$.
+- Centro $=\dfrac{a+b}{2}$; $E=\dfrac{b-a}{2}$.
+- El 95 % describe **el método**.

@@ -1,0 +1,181 @@
+---
+title: "Tema 7.4 Intervalo para la media"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 04-intervalo-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Intervalo de confianza para la media con la desviación típica de la población conocida o estimada con la muestra: deducción, ejemplos, actividades con solución y un applet."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un grupo de 144 personas tarda de media 32 minutos en llegar a su trabajo. Sabiendo que la desviación típica en la ciudad es de 12 minutos:
+
+- ¿Entre qué valores está la media de **toda** la ciudad?
+- ¿Cambia la respuesta si queremos más seguridad?
+- ¿Y si no conocemos la desviación típica de la ciudad?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. De dónde sale la fórmula del intervalo para la **media**.
+2. A usarla con $\sigma$ **conocida** y con $\sigma$ **desconocida**.
+3. A comprobar **cuándo se puede usar**.
+:::
+
+## Deducción de la fórmula
+
+Partimos de una población de media $\mu$ desconocida y desviación típica $\sigma$ conocida, normal o con muestras de $n>30$.
+
+**Paso 1.** La media muestral se distribuye así: $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$.
+
+**Paso 2.** Tipificamos: $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$.
+
+**Paso 3.** Por definición de valor crítico, la zona central tiene probabilidad $1-\alpha$:
+
+$$P\left(-z_{\alpha/2}<\frac{\bar X-\mu}{\sigma/\sqrt n}<z_{\alpha/2}\right)=1-\alpha.$$
+
+**Paso 4.** Despejamos $\mu$:
+
+$$P\left(\bar X-z_{\alpha/2}\frac{\sigma}{\sqrt n}<\mu<\bar X+z_{\alpha/2}\frac{\sigma}{\sqrt n}\right)=1-\alpha.$$
+
+::: {.callout-note}
+## Intervalo de confianza para la media, $\sigma$ conocida
+
+$$IC_{1-\alpha}(\mu)=\left(\bar x-z_{\alpha/2}\frac{\sigma}{\sqrt n};\ \ \bar x+z_{\alpha/2}\frac{\sigma}{\sqrt n}\right),\qquad E=z_{\alpha/2}\frac{\sigma}{\sqrt n}$$
+:::
+
+Es el [intervalo característico de la media muestral](../muestras/05-1-distribucion-media.qmd) leído al revés: antes conocías $\mu$ y buscabas dónde caería $\bar x$; ahora conoces $\bar x$ y buscas dónde está $\mu$.
+
+## Cuando no se conoce σ
+
+Si el enunciado da la desviación típica **de la muestra**, $\sigma_x$, se usa la cuasidesviación $s$ y, como vimos en el [apartado 7.2](02-propiedades-estimadores.qmd):
+
+$$IC_{1-\alpha}(\mu)=\left(\bar x\pm z_{\alpha/2}\frac{s}{\sqrt n}\right)=\left(\bar x\pm z_{\alpha/2}\frac{\sigma_x}{\sqrt{n-1}}\right).$$
+
+Para usarlo, la muestra tiene que ser **grande** ($n>30$).
+
+| Te dan… | Error típico |
+|---|:---:|
+| $\sigma$ de la población | $\dfrac{\sigma}{\sqrt n}$ |
+| La cuasidesviación $s$ de la muestra | $\dfrac{s}{\sqrt n}$ |
+| La desviación típica $\sigma_x$ de la muestra | $\dfrac{\sigma_x}{\sqrt{n-1}}$ |
+
+::: {.callout-tip}
+## En tu libro
+
+Algunos textos, con muestras grandes, ponen directamente la desviación típica de la muestra en lugar de $\sigma$ y dividen entre $\sqrt n$. Con $n$ grande el resultado apenas cambia. Sigue el criterio de tu clase y **escribe siempre** cuál usas.
+:::
+
+## Cómo se resuelve
+
+1. Identifica los datos: $\bar x$, $n$ y **de quién** es la desviación típica.
+2. Comprueba la condición: población normal o $n>30$.
+3. Calcula el valor crítico.
+4. Calcula el error típico y, después, $E$.
+5. Escribe el intervalo e interpreta.
+
+### Applet · Intervalo para la media {.unnumbered}
+
+::: {#panel-ic-media .applet-panel data-applet-est7="icMedia"}
+:::
+
+### Ejemplo resuelto: autonomía de un móvil {.unnumbered}
+
+**Enunciado.** El tiempo de carga completa de cierto modelo de móvil sigue una normal de desviación típica 12 minutos. En 81 cargas la media ha sido de 96 minutos. Halla el intervalo de confianza al 95 % para el tiempo medio.
+
+**Paso 1.** $\bar x=96$, $\sigma=12$ (de la población) y $n=81$.
+
+**Paso 2.** La población es normal.
+
+**Paso 3.** $z_{\alpha/2}=1{,}96$.
+
+**Paso 4.** Error típico: $\dfrac{12}{\sqrt{81}}\approx 1{,}3333$. Error máximo: $E=1{,}96\cdot 1{,}3333\approx 2{,}61$.
+
+**Paso 5.** $IC=(96-2{,}61;\ 96+2{,}61)=(93{,}39;\ 98{,}61)$.
+
+**Interpretación.** Con un 95 % de confianza, el tiempo medio de carga está entre 93,4 y 98,6 minutos.
+
+### Ejemplo resuelto: tres niveles de confianza {.unnumbered}
+
+**Enunciado.** Repite el ejemplo anterior con un 90 % y un 99 %.
+
+El error típico no cambia (1,3333). Solo cambia el valor crítico:
+
+| Confianza | $z_{\alpha/2}$ | $E$ | Intervalo | Amplitud |
+|:---:|:---:|:---:|:---:|:---:|
+| 90 % | 1,645 | 2,19 | (93,81; 98,19) | 4,39 |
+| 95 % | 1,96 | 2,61 | (93,39; 98,61) | 5,23 |
+| 99 % | 2,575 | 3,43 | (92,57; 99,43) | 6,87 |
+
+Pasar del 95 % al 99 % ensancha el intervalo un 31 %.
+
+### Ejemplo resuelto: σ desconocida {.unnumbered}
+
+**Enunciado.** Se pesan 50 mochilas escolares elegidas al azar: la media es 4,8 kg y la desviación típica **de la muestra**, 1,2 kg. Halla el intervalo al 90 % para el peso medio.
+
+**Paso 1.** $\bar x=4{,}8$, $\sigma_x=1{,}2$, $n=50>30$.
+
+**Paso 2.** Como la desviación es de la muestra, dividimos entre $\sqrt{n-1}$: $\dfrac{1{,}2}{\sqrt{49}}\approx 0{,}1714$.
+
+**Paso 3.** $E=1{,}645\cdot 0{,}1714\approx 0{,}282$.
+
+**Paso 4.** $IC=(4{,}518;\ 5{,}082)$ kg.
+
+## Pensamiento crítico: ¿muestra o conveniencia? {.unnumbered}
+
+Para estimar la antigüedad media de los coches de una ciudad se miran los primeros 150 que entran a un aparcamiento a las siete de la mañana. El intervalo saldrá estrecho y con muchos decimales, pero esos coches no representan a todos.
+
+La fórmula mide el **error muestral**, el que se debe al azar. No mide los **errores no muestrales**: una muestra mal elegida, preguntas mal hechas o gente que no responde.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** En una muestra de 100 personas, $\bar x=73$ pulsaciones por minuto y se sabe que $\sigma=5$. Halla el intervalo al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E=1{,}96\cdot\dfrac{5}{10}=0{,}98$ y $IC=(72{,}02;\ 73{,}98)$.
+:::
+
+**2.** La duración de unas lámparas tiene $\sigma=48$ h. En 64 de ellas la media es de 1250 h. Halla el intervalo al 99 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E=2{,}575\cdot\dfrac{48}{8}=15{,}45$ y $IC=(1234{,}55;\ 1265{,}45)$ h.
+:::
+
+**3.** En 101 llamadas, la duración media es 16,4 min y la desviación típica de la muestra, 3 min. Halla el intervalo al 98 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Error típico: $\dfrac{3}{\sqrt{100}}=0{,}3$. $E=2{,}33\cdot 0{,}3=0{,}699$ e $IC\approx(15{,}70;\ 17{,}10)$.
+:::
+
+**4.** Con 12 datos y sin saber nada de la población, ¿se puede aplicar la fórmula?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+No. Con $n\le 30$ hay que saber que la población es normal. Además, si no se conoce $\sigma$, se necesitaría otra distribución (la t de Student), que no entra en este curso.
+:::
+
+## Repaso rápido
+
+- $IC=\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$.
+- Con $\sigma_x$ de la muestra: $\dfrac{\sigma_x}{\sqrt{n-1}}$ y $n>30$.
+- Condición: población normal o $n>30$.
+- Siguiente paso: [cuántos datos hacen falta](05-error-tamano-muestra.qmd).

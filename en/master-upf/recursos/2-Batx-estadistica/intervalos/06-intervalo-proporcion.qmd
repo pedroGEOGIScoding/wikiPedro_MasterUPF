@@ -1,0 +1,150 @@
+---
+title: "Topic 7.6 Interval for a proportion"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 06-intervalo-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Confidence interval for a proportion: conditions, step-by-step calculation, answer as a percentage and critical reading of polls, with examples, activities with solutions and an applet."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+“84 out of 350 people surveyed cycle to work”. That is 24%.
+
+- What percentage will there be in the **whole** city?
+- With what margin?
+- When can that margin be calculated?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The confidence interval for a **proportion**.
+2. The **conditions** for using it.
+3. To read small proportions and polls critically.
+:::
+
+## Derivation
+
+The reasoning is the same as for the mean; only the standard error changes. We start from $\hat P\sim N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$, standardise, bound the central area and solve for $p$. Since $p$ is unknown, the estimate $\hat p$ is placed inside the square root:
+
+::: {.callout-note}
+## Confidence interval for a proportion
+
+$$CI_{1-\alpha}(p)=\left(\hat p-z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}};\ \ \hat p+z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\right),\qquad \hat q=1-\hat p$$
+
+Conditions: $n\hat p>5$ and $n\hat q>5$, with large $n$.
+:::
+
+::: {.callout-tip}
+## An honest detail
+
+We use the estimate $\hat p$ to calculate the precision of the estimate itself. It is an approximation that works well with large samples: hence the conditions.
+:::
+
+### Applet · Interval for a proportion {.unnumbered}
+
+::: {#panel-ic-proporcion .applet-panel data-applet-est7="icProporcion"}
+:::
+
+### Worked example: cycling to work {.unnumbered}
+
+**Problem.** Out of 350 people chosen at random in a city, 84 cycle to work. Find the 95% confidence interval for the proportion.
+
+**Step 1.** $\hat p=\dfrac{84}{350}=0.24$ and $\hat q=0.76$.
+
+**Step 2.** $n\hat p=84>5$ and $n\hat q=266>5$.
+
+**Step 3.** $z_{\alpha/2}=1.96$.
+
+**Step 4.** Standard error: $\sqrt{\dfrac{0.24\cdot 0.76}{350}}\approx 0.0228$.
+
+**Step 5.** $E=1.96\cdot 0.0228\approx 0.0447$.
+
+**Step 6.** $CI=(0.1953;\ 0.2847)$.
+
+**Interpretation.** With 95% confidence, between 19.5% and 28.5% of the population cycle to work.
+
+::: {.callout-warning}
+## If they ask for a percentage, answer with a percentage
+
+Do the calculations with decimals and, at the end, multiply by 100 and say so.
+:::
+
+### Worked example: composting in a neighbourhood {.unnumbered}
+
+**Problem.** In a sample of 480 households, 312 separate their food waste. Find the 99% interval for the percentage of households that do so.
+
+**Step 1.** $\hat p=\dfrac{312}{480}=0.65$, $\hat q=0.35$; $n\hat p=312$, $n\hat q=168$.
+
+**Step 2.** $z_{\alpha/2}=2.575$.
+
+**Step 3.** $E=2.575\cdot\sqrt{\dfrac{0.65\cdot 0.35}{480}}\approx 2.575\cdot 0.0218\approx 0.0561$.
+
+**Step 4.** $CI=(0.5939;\ 0.7061)$: between 59.4% and 70.6% of households.
+
+## Watch out for small proportions
+
+Out of 900 containers checked, 27 are wrongly labelled: $\hat p=0.03$. The 90% interval is $(0.0206;\ 0.0394)$.
+
+The error, less than one point, looks small, but the upper end is **almost twice** the lower one. With small proportions, a modest absolute error can be a very large relative error.
+
+## Critical thinking: “up from 24% to 26%” {.unnumbered}
+
+Two polls, each with about 1,068 interviews and a margin of $\pm 3$ points, give a party 24% in January and 26% in February. Has it gone up?
+
+**Beware of the shortcut.** Seeing that the two intervals overlap is **not enough** to answer. You have to look at the margin of the **difference** between two independent samples:
+
+$$E_{\text{dif}}=1.96\cdot\sqrt{\frac{0.24\cdot 0.76}{1068}+\frac{0.26\cdot 0.74}{1068}}\approx 0.037.$$
+
+**Conclusion.** The observed difference (2 points) is smaller than its margin (3.7 points): the headline “up” is not justified. In [section 7.8](08-diferencia-medias.qmd) you will see the same idea with means.
+
+## Activities with solutions {.unnumbered}
+
+**1.** Out of 250 households, 90 compost. Find the 95% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\hat p=0.36$, standard error $\approx 0.0304$, $E\approx 0.0595$: $CI=(0.3005;\ 0.4195)$.
+:::
+
+**2.** Out of 1,200 parts, 102 have some defect. Find the 98% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\hat p=0.085$, $E=2.33\cdot\sqrt{\dfrac{0.085\cdot 0.915}{1200}}\approx 0.0188$: $CI=(0.0662;\ 0.1038)$.
+:::
+
+**3.** An interval for a proportion is $(0.41;\ 0.47)$ and the sample had 1,000 people. Find $\hat p$, $E$ and the approximate confidence level.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\hat p=0.44$ and $E=0.03$. Standard error $\approx 0.0157$, so $z_{\alpha/2}\approx 1.91$. $\Phi(1.91)=0.9719$ and $1-\alpha\approx 2\cdot 0.9719-1=0.9438$: 94.4%.
+:::
+
+**4.** In a sample of 40 students, 3 are left-handed. Can the interval be calculated?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No: $n\hat p=3$ is not greater than 5. The normal approximation is not reliable.
+:::
+
+## Quick review
+
+- $CI=\hat p\pm z_{\alpha/2}\sqrt{\hat p\hat q/n}$.
+- Conditions: $n\hat p>5$ and $n\hat q>5$.
+- For the percentage, multiply by 100.

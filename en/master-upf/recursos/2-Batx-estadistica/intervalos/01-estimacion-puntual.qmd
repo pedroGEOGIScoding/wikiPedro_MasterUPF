@@ -1,0 +1,180 @@
+---
+title: "Topic 7.1 Point estimation"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 01-estimacion-puntual
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "What statistical inference is, how a parameter, an estimator and an estimate differ, and how the mean, the proportion and the variance are estimated from a sample, with examples, activities with solutions and an applet."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+To know how long a battery lasts on average there is no need to run down every battery the factory makes: you test a few and, from them, you say something about **all** of them.
+
+- Which number do I give as an estimate?
+- Will it change if I take another sample?
+- Can I trust it?
+
+::: {.callout-important}
+## What you will learn here
+
+1. What **statistical inference** consists of.
+2. To tell apart **parameter**, **estimator** and **estimate**.
+3. To estimate the **mean**, the **proportion** and the **variance** of a population from a sample.
+:::
+
+## Turning the arrow around
+
+In topic 6 we went **from the population to the sample**: we knew $\mu$, $\sigma$ or $p$ and we worked out what could happen in a sample.
+
+Now it is the other way round, which is the usual situation in real life: **we do not know the parameter** and we only have one sample. We want to say something reasonable about the population and also measure **how reliable** that statement is. That is **statistical inference**.
+
+$$\text{Topic 6:}\quad \mu,\ p\ \longrightarrow\ \bar X,\ \hat P\qquad\qquad \text{Topic 7:}\quad \bar x,\ \hat p\ \longrightarrow\ \mu,\ p$$
+
+### What we need from the previous topic {.unnumbered}
+
+The whole topic rests on three results from [sampling theory](../muestras/04-distribucion-proporcion.qmd):
+
+| Statistic | Distribution | When it holds |
+|---|---|---|
+| [Sample mean](../muestras/05-1-distribucion-media.qmd) | $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$ | Normal population, or $n>30$ |
+| [Sample proportion](../muestras/04-distribucion-proporcion.qmd) | $\hat P\sim N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$ | $n>30$, or else $np>5$ and $nq>5$ |
+| [Difference of means](../muestras/06-diferencia-medias.qmd) | $\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}\right)$ | Normal populations, or $n_1,n_2>30$ |
+
+The standard deviation of each statistic is called the **standard error**. In all three cases it has $n$ in the denominator: **the larger the sample, the less the result changes from one sample to another**.
+
+## Parameter, estimator and estimate
+
+An **estimator** is a formula that uses the sample data to approximate an unknown parameter. When the result is a single number, we speak of a **point estimate**.
+
+| Concept | Refers to | What it is | Example |
+|---|---|---|---|
+| **Parameter** | The population | A fixed, unknown number | $\mu,\ \sigma,\ p$ |
+| **Estimator** | The procedure | A random variable: it changes with the sample | $\bar X,\ \hat P$ |
+| **Estimate** | Our sample | A number already calculated | $\bar x=24$, $\hat p=0.36$ |
+
+::: {.callout-warning}
+## Do not confuse $\bar x$ with $\mu$
+
+$\bar x$ is what came out in **your** sample. With another sample a different value would have come out. $\mu$, on the other hand, is always the same, even if you do not know it.
+:::
+
+## The estimators in this course
+
+**Sample mean**, estimates $\mu$:
+
+$$\bar x=\frac{x_1+x_2+\cdots+x_n}{n}=\frac{\sum x_i}{n}.$$
+
+**Sample proportion**, estimates $p$:
+
+$$\hat p=\frac{\text{number of favourable cases in the sample}}{n}.$$
+
+**Quasi-variance**, estimates the variance $\sigma^2$ of the population:
+
+$$s^2=\frac{\sum (x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2}\ \text{(quasi-standard deviation)}.$$
+
+Do not confuse it with the **variance of the sample**, which divides by $n$:
+
+$$\sigma_x^2=\frac{\sum (x_i-\bar x)^2}{n}.$$
+
+In [section 7.2](02-propiedades-estimadores.qmd) you will see why we divide by $n-1$ when estimating.
+
+### Applet · Point estimation {.unnumbered}
+
+::: {#panel-puntual .applet-panel data-applet-est7="puntual"}
+:::
+
+### Worked example: hours of sport {.unnumbered}
+
+**Problem.** Sixteen students chosen at random are asked how many hours of sport they do each week:
+
+3, 5, 2, 6, 4, 8, 1, 5, 7, 3, 4, 6, 2, 9, 5, 2
+
+a) Estimate the mean number of hours for all the students. b) Estimate the proportion of students who do more than 5 hours.
+
+**Step 1.** The **population** is all the students; the **sample**, the 16 who were asked.
+
+**Step 2.** We add the data: $\sum x_i=72$.
+
+**Step 3.** $\bar x=\dfrac{72}{16}=4.5$ hours.
+
+**Step 4.** “More than 5” means the values 6, 7, 8, 9 and the other 6. There are 5 cases: $\hat p=\dfrac{5}{16}=0.3125$.
+
+**Interpretation.** We estimate that students do about 4.5 hours on average and that close to 31% do more than 5. Notice that $n\hat p=5$ is not greater than 5: this proportion is **very unreliable**, because it rests on only five people.
+
+### Worked example: variance and quasi-variance {.unnumbered}
+
+**Problem.** Six packets of coffee are weighed, giving, in grams: 248, 252, 250, 247, 253 and 250. Calculate the mean, the standard deviation of the sample and the quasi-standard deviation.
+
+**Step 1.** $\bar x=\dfrac{1500}{6}=250$ g.
+
+**Step 2.** Deviations from the mean and their squares:
+
+| $x_i$ | 248 | 252 | 250 | 247 | 253 | 250 | Sum |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $x_i-\bar x$ | −2 | 2 | 0 | −3 | 3 | 0 | 0 |
+| $(x_i-\bar x)^2$ | 4 | 4 | 0 | 9 | 9 | 0 | 26 |
+
+The deviations always add up to 0: use this to check the mean.
+
+**Step 3.** $\sigma_x=\sqrt{\dfrac{26}{6}}\approx 2.08$ g and $s=\sqrt{\dfrac{26}{5}}\approx 2.28$ g.
+
+**Interpretation.** The quasi-standard deviation is a little larger. It is the one we will use to estimate the spread of **all** the packets.
+
+## Critical thinking: where do the data come from? {.unnumbered}
+
+The formulas work with any list of numbers, but **they do not know where the numbers come from**. If the 16 students in the first example were the ones in the gym, the mean would come out too high and no formula would warn you.
+
+Before calculating, always ask yourself whether the sample is [random and representative](../muestras/02-muestreo-representatividad.qmd).
+
+## Activities with solutions {.unnumbered}
+
+**1.** The times, in minutes, that 8 people take to get to work are 12, 9, 15, 10, 11, 14, 8 and 17. Estimate the population mean and the proportion of journeys longer than 12 minutes.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\bar x=\dfrac{96}{8}=12$ min. The values 15, 14 and 17 exceed 12 minutes: $\hat p=\dfrac{3}{8}=0.375$.
+:::
+
+**2.** Out of 640 users of a library, 224 borrow digital books. Estimate the proportion and check whether it can be approximated by the normal distribution.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\hat p=\dfrac{224}{640}=0.35$. Since $n\hat p=224$ and $n\hat q=416$ are greater than 5, the normal approximation is valid.
+:::
+
+**3.** “42% of 900 households surveyed have a bicycle”. State the population, the sample, the parameter, the estimator and the estimate.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Population: all the households in the place studied. Sample: the 900 surveyed. Parameter: $p$, proportion of **all** households with a bicycle. Estimator: the sample proportion $\hat P$. Estimate: $\hat p=0.42$.
+:::
+
+**4.** With the data 4, 6, 8 and 10, calculate the variance of the sample and the quasi-variance.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\bar x=7$ and $\sum(x_i-\bar x)^2=9+1+1+9=20$. So $\sigma_x^2=\dfrac{20}{4}=5$ and $s^2=\dfrac{20}{3}\approx 6.67$.
+:::
+
+## Quick review
+
+- **Inference:** saying something about the population from a sample.
+- **Parameter** (fixed, unknown), **estimator** (random formula), **estimate** (number).
+- $\bar x$ estimates $\mu$; $\hat p$ estimates $p$; $s^2$ estimates $\sigma^2$.
+- A point estimate **does not say** how far off it may be. That is what the intervals in [section 7.3](03-intervalo-confianza.qmd) are for.

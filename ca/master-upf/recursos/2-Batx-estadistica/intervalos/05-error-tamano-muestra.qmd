@@ -1,0 +1,155 @@
+---
+title: "Tema 7.5 Error i mida de la mostra"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 05-error-tamano-muestra
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Error màxim admissible, mida mínima de la mostra per estimar una mitjana, problemes inversos sobre el nivell de confiança i rendiments decreixents, amb exemples, activitats amb solució i tres applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Abans de mesurar res, qui dissenya un estudi sol dir: «vull equivocar-me com a molt en 3 minuts».
+
+- A quantes persones cal mesurar?
+- Quant costa reduir l'error a la meitat?
+- Si només et donen l'interval, pots esbrinar la confiança?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. De què depèn l'**error màxim**.
+2. A calcular la **mida mínima** de la mostra.
+3. A resoldre **problemes inversos**: nivell de confiança o mida a partir de l'interval.
+:::
+
+## De què depèn l'error
+
+$$E=z_{\alpha/2}\,\frac{\sigma}{\sqrt n}$$
+
+| Si augmenta… | L'error $E$… |
+|---|---|
+| El nivell de confiança $1-\alpha$ | Augmenta |
+| La desviació típica $\sigma$ | Augmenta |
+| La mida de la mostra $n$ | Disminueix |
+
+De les tres coses, la que normalment podem controlar és $n$.
+
+## La mida mínima de la mostra
+
+Volem que l'error no passi d'un valor $E$:
+
+$$z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\le E\quad\Longrightarrow\quad \sqrt n\ge\frac{z_{\alpha/2}\,\sigma}{E}\quad\Longrightarrow\quad n\ge\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.$$
+
+::: {.callout-warning}
+## Sempre cap amunt
+
+Es pren el **primer enter** que compleix la condició. Encara que surti 24,01, la resposta és 25: amb 24 l'error seria més gran que el demanat.
+:::
+
+### Applet · Quantes dades necessito? {.unnumbered}
+
+::: {#panel-tam-media .applet-panel data-applet-est7="tamMedia"}
+:::
+
+### Exemple resolt: temps de trajecte {.unnumbered}
+
+**Enunciat.** La desviació típica del temps de trajecte és de 12 minuts. Quina mostra cal per estimar la mitjana amb un error màxim de 3 minuts i una confiança del 95 %?
+
+**Pas 1.** $\sigma=12$, $E=3$, $z_{\alpha/2}=1{,}96$.
+
+**Pas 2.** $n\ge\left(\dfrac{1{,}96\cdot 12}{3}\right)^2=(7{,}84)^2\approx 61{,}47$.
+
+**Pas 3.** $n=62$ persones com a mínim.
+
+## Problemes inversos
+
+A partir d'un interval es poden recuperar les dades que falten. Primer, $\bar x$ és el centre i $E$ és la meitat de l'amplitud. Després s'aïlla el que demanin de $E=z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$.
+
+$$z_{\alpha/2}=\frac{E\sqrt n}{\sigma},\qquad \sigma=\frac{E\sqrt n}{z_{\alpha/2}},\qquad n=\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.$$
+
+### Exemple resolt: amb quina confiança? {.unnumbered}
+
+**Enunciat.** Amb 144 dades i $\sigma=9$ s'ha donat un interval amb error màxim 1,5. Quin és el nivell de confiança?
+
+**Pas 1.** $z_{\alpha/2}=\dfrac{1{,}5\cdot\sqrt{144}}{9}=2$.
+
+**Pas 2.** A la taula, $P(Z<2)=0{,}9772$.
+
+**Pas 3.** Cada cua val $1-0{,}9772=0{,}0228$, així que $\alpha=2\cdot 0{,}0228=0{,}0456$.
+
+**Pas 4.** $1-\alpha=0{,}9544$: confiança del 95,44 %.
+
+### Applet · Amb quina confiança s'ha fet? {.unnumbered}
+
+::: {#panel-nivel .applet-panel data-applet-est7="nivelConfianza"}
+:::
+
+## Cada vegada costa més
+
+Com que $E$ és inversament proporcional a $\sqrt n$, **per dividir l'error entre 2 cal multiplicar la mostra per 4**. Amb $\sigma=12$ i 95 % de confiança:
+
+| $n$ | 25 | 100 | 400 | 1600 | 6400 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| $E$ | 4,70 | 2,35 | 1,18 | 0,59 | 0,29 |
+| Cost relatiu | ×1 | ×4 | ×16 | ×64 | ×256 |
+
+### Applet · Cada vegada costa més {.unnumbered}
+
+::: {#panel-rendimientos .applet-panel data-applet-est7="rendimientos"}
+:::
+
+## Pensament crític: més dades ho arreglen tot? {.unnumbered}
+
+Augmentar $n$ redueix l'error degut a l'atzar, però **no corregeix un biaix**. Una enquesta sobre hàbits de lectura feta a 5 000 persones a la sortida d'una biblioteca donarà un interval molt estret… al voltant d'un valor equivocat.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Amb $\sigma=35$ ml, quina mostra cal per estimar l'ompliment mitjà d'uns envasos amb error màxim 5 ml al 99 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\left(\dfrac{2{,}575\cdot 35}{5}\right)^2\approx 324{,}9$: calen 325 envasos.
+:::
+
+**2.** Es vol que l'**amplitud** de l'interval no passi de 2, amb $\sigma=7$ i 90 % de confiança. Quina mida mínima cal?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Amplitud 2 vol dir $E=1$: $n\ge(1{,}645\cdot 7)^2\approx 132{,}6$, així que $n=133$.
+:::
+
+**3.** Amb $n=100$ l'error és 3. Quin serà amb $n=900$, sense canviar res més?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+La mostra es multiplica per 9 i l'error es divideix entre $\sqrt 9=3$: $E=1$.
+:::
+
+**4.** Amb $n=49$ i $\sigma=5$ s'ha obtingut l'interval $(18{,}6;\ 21{,}4)$. Troba $\bar x$ i el nivell de confiança.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\bar x=20$ i $E=1{,}4$. $z_{\alpha/2}=\dfrac{1{,}4\cdot 7}{5}=1{,}96$: confiança del 95 %.
+:::
+
+## Repàs ràpid
+
+- $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$, arrodonint **cap amunt**.
+- $E$ és la **meitat** de l'amplitud.
+- Error a la meitat ⇒ mostra per quatre.

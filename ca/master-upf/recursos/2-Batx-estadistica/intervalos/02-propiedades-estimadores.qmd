@@ -1,0 +1,202 @@
+---
+title: "Tema 7.2 Propietats dels estimadors"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 02-propiedades-estimadores
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què fa bo un estimador: centrat, eficient i consistent, i per què la quasivariància divideix entre n − 1, amb exemples, activitats amb solució i quatre applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Per estimar la mitjana d'una població podríem fer servir la mitjana de la mostra, la mediana, el punt mitjà entre la dada més gran i la més petita o fins i tot la primera dada de la llista. Tots són estimadors possibles.
+
+- Per què es fa servir la mitjana i no un altre?
+- Què li demanem a un bon estimador?
+- Per què de vegades apareix $n-1$?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. Les tres propietats d'un bon estimador: **centrat**, **eficient** i **consistent**.
+2. Què és el **biaix**.
+3. Per què la **quasivariància** divideix entre $n-1$.
+:::
+
+## L'analogia del tirador
+
+Imagina que algú dispara diverses vegades a una diana. El **centre** és el paràmetre desconegut i **cada tret** és l'estimació que dona una mostra diferent.
+
+| Diana | Biaix | Dispersió | Diagnòstic |
+|:---:|:---:|:---:|---|
+| A | Nul | Petita | Estimador ideal |
+| B | Nul | Gran | Acceptable: millora quan augmenta $n$ |
+| C | Alt | Petita | El més perillós: dona una confiança falsa |
+| D | Alt | Gran | Inservible |
+
+### Applet · Les quatre dianes {.unnumbered}
+
+::: {#panel-dianas .applet-panel data-applet-est7="dianas"}
+:::
+
+::: {.callout-warning}
+## Coherència no és veritat
+
+Un sondeig fet només entre qui té telèfon fix és com la diana C: si es repeteix, els resultats s'assemblen molt entre si i tots estan desviats cap al mateix costat.
+:::
+
+## Estimador centrat
+
+Un estimador $\hat\theta$ és **centrat** (o **no esbiaixat**) si la seva mitjana, comptant totes les mostres possibles, coincideix amb el paràmetre:
+
+$$E(\hat\theta)=\theta.$$
+
+El **biaix** és la diferència entre el que l'estimador dona de mitjana i el valor veritable: $\text{biaix}=E(\hat\theta)-\theta$. Un estimador centrat té biaix zero.
+
+La mitjana i la proporció mostrals són centrades: $E(\bar X)=\mu$ i $E(\hat P)=p$.
+
+### Exemple resolt: totes les mostres d'una població petita {.unnumbered}
+
+**Enunciat.** Una població té els valors 3, 5, 7 i 9. Comprova que la mitjana mostral és centrada amb mostres de mida 2 sense reemplaçament.
+
+**Pas 1.** La mitjana veritable és $\mu=\dfrac{3+5+7+9}{4}=6$.
+
+**Pas 2.** Hi ha $\dbinom{4}{2}=6$ mostres:
+
+| Mostra | {3, 5} | {3, 7} | {3, 9} | {5, 7} | {5, 9} | {7, 9} |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\bar x$ | 4 | 5 | 6 | 6 | 7 | 8 |
+
+**Pas 3.** La mitjana de les sis mitjanes és $\dfrac{36}{6}=6=\mu$.
+
+**Interpretació.** Només dues mostres l'encerten exactament. «Centrat» no vol dir encertar sempre: vol dir **no equivocar-se sistemàticament cap al mateix costat**.
+
+### Applet · És centrada la mitjana mostral? {.unnumbered}
+
+::: {#panel-centrado .applet-panel data-applet-est7="centrado"}
+:::
+
+## Estimador eficient
+
+Entre dos estimadors centrats, és més **eficient** el que té **menys variància**: els seus valors s'agrupen més a prop del paràmetre.
+
+En una població normal, la mitjana i la mediana de la mostra són centrades, però els seus errors típics són diferents:
+
+$$\text{mitjana: }\frac{\sigma}{\sqrt n}\qquad\qquad \text{mediana: }\approx\frac{1{,}25\,\sigma}{\sqrt n}\quad(n\text{ gran}).$$
+
+Per aconseguir amb la mediana la precisió que la mitjana aconsegueix amb 100 dades en caldrien unes 157. Per això treballem amb la mitjana.
+
+### Applet · Mitjana contra mediana {.unnumbered}
+
+::: {#panel-eficiencia .applet-panel data-applet-est7="eficiencia"}
+:::
+
+::: {.callout-note}
+## Aleshores, per què es publica la mediana dels salaris?
+
+Perquè l'eficiència no és l'únic criteri. La mediana és **robusta**: si en una mostra de sous d'un barri apareix una persona milionària, la mitjana es dispara i la mediana gairebé no es mou.
+:::
+
+## Estimador consistent
+
+Un estimador és **consistent** si s'acosta al paràmetre a mesura que creix la mostra. A la pràctica, per a un estimador centrat n'hi ha prou que el seu error típic tendeixi a zero:
+
+$$\lim_{n\to\infty}\frac{\sigma}{\sqrt n}=0,\qquad \lim_{n\to\infty}\sqrt{\frac{pq}{n}}=0.$$
+
+**Contraexemple.** L'estimador «em quedo amb la primera dada» és centrat, perquè de mitjana val $\mu$, però **no és consistent**: tant és que la mostra tingui 10 dades o deu milions, només se'n mira una.
+
+## Per què es divideix entre n − 1
+
+La variància de la mostra, dividint entre $n$, **es queda curta**: és un estimador esbiaixat de $\sigma^2$. Ho comprovarem amb una població mínima.
+
+### Exemple resolt: una població de dos valors {.unnumbered}
+
+**Enunciat.** Una població té els valors 2 i 6. Pren totes les mostres de mida 2 amb reemplaçament i compara les dues variàncies.
+
+**Pas 1.** $\mu=4$ i $\sigma^2=\dfrac{(2-4)^2+(6-4)^2}{2}=4$.
+
+**Pas 2.** Les quatre mostres:
+
+| Mostra | (2, 2) | (2, 6) | (6, 2) | (6, 6) | Mitjana |
+|---|:---:|:---:|:---:|:---:|:---:|
+| $\bar x$ | 2 | 4 | 4 | 6 | 4 |
+| $\sigma_x^2$ (entre $n$) | 0 | 4 | 4 | 0 | **2** |
+| $s^2$ (entre $n-1$) | 0 | 8 | 8 | 0 | **4** |
+
+**Pas 3.** La mitjana de $\sigma_x^2$ és 2, la meitat de $\sigma^2$. La mitjana de $s^2$ és 4, exactament $\sigma^2$.
+
+**Per què passa?** Mesurem les distàncies a $\bar x$, no a $\mu$, i $\bar x$ és justament el punt que fa més petita la suma de quadrats d'aquella mostra. Dividir entre $n-1$ compensa aquest defecte.
+
+### Applet · Per què dividir entre n − 1? {.unnumbered}
+
+::: {#panel-cuasi .applet-panel data-applet-est7="cuasi"}
+:::
+
+### Una simplificació molt útil {.unnumbered}
+
+Quan no es coneix $\sigma$ i et donen la desviació típica de la mostra $\sigma_x$:
+
+$$s=\sqrt{\frac{n}{n-1}}\,\sigma_x\qquad\Longrightarrow\qquad \frac{s}{\sqrt n}=\frac{\sigma_x}{\sqrt{n-1}}.$$
+
+És a dir: **amb la desviació típica de la mostra es divideix entre $\sqrt{n-1}$**. Si $n$ és gran, la diferència amb $\sqrt n$ és molt petita.
+
+## Resum de propietats
+
+| Propietat | Significat | $\bar X$ | $\hat P$ | $\sigma_x^2$ |
+|---|---|:---:|:---:|:---:|
+| Centrat | La seva mitjana és el paràmetre | Sí | Sí | No |
+| Eficient | Poca variància | Sí (millor que la mediana) | Sí | — |
+| Consistent | Millora quan creix $n$ | Sí | Sí | Sí |
+
+Per això estimarem $\mu$ amb $\bar x$, $p$ amb $\hat p$ i $\sigma^2$ amb $s^2$.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** És «la dada més gran de la mostra» un bon estimador de $\mu$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No. Tendeix a donar valors per sobre de $\mu$, així que està esbiaixat. A més, quan augmenta $n$ apareixen dades cada vegada més extremes: tampoc no és consistent.
+:::
+
+**2.** Amb la població 1, 5, 9 i mostres de mida 2 sense reemplaçament, comprova que la mitjana mostral és centrada.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\mu=5$. Les mitjanes de {1, 5}, {1, 9} i {5, 9} són 3, 5 i 7, i la seva mitjana és $\dfrac{15}{3}=5$.
+:::
+
+**3.** Una mostra de 10 dades té $\sigma_x=6$. Calcula la quasidesviació i comprova que $\dfrac{s}{\sqrt{10}}=\dfrac{\sigma_x}{\sqrt 9}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$s=\sqrt{\dfrac{10}{9}}\cdot 6\approx 6{,}325$. Aleshores $\dfrac{6{,}325}{\sqrt{10}}\approx 2$ i $\dfrac{6}{3}=2$.
+:::
+
+**4.** Dos estimadors centrats d'una mitjana tenen variàncies 4 i 9. Quin és preferible?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+El de variància 4: és més eficient, perquè els seus valors es dispersen menys al voltant de $\mu$.
+:::
+
+## Repàs ràpid
+
+- **Centrat:** $E(\hat\theta)=\theta$. **Eficient:** poca variància. **Consistent:** millora quan creix $n$.
+- La variància amb $n$ està esbiaixada; la **quasivariància** ($n-1$) no.
+- Amb $\sigma_x$ de la mostra: divideix entre $\sqrt{n-1}$.

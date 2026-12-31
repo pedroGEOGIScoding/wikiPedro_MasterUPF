@@ -1,0 +1,185 @@
+---
+title: "Tema 7.3 Intervals de confiança"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 03-intervalo-confianza
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Estimació per interval: nivell de confiança, nivell de significació, valor crític, error màxim i com s'interpreta correctament un 95 %, amb exemples, activitats amb solució i tres applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si una mostra diu que es dorm una mitjana de 7,1 hores, gairebé segur que la mitjana de tota la població **no és exactament** 7,1.
+
+- Quant se'n pot allunyar?
+- Amb quina seguretat ho podem dir?
+- Què vol dir «amb un 95 % de confiança»?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. Què és un **interval de confiança** i quins elements té.
+2. A calcular el **valor crític** $z_{\alpha/2}$.
+3. A llegir un interval al revés i a **interpretar-lo sense errors**.
+:::
+
+## D'un punt a un interval
+
+La mitjana mostral és una variable contínua, així que la probabilitat que l'encerti exactament és zero: $P(\bar X=\mu)=0$.
+
+La solució no és donar més decimals, sinó canviar d'estratègia: donar un **interval** i dir **amb quina fiabilitat** s'ha construït. Això és l'**estimació per interval**.
+
+## Definicions
+
+Un **interval de confiança** amb nivell de confiança $1-\alpha$ és un interval construït amb la mostra mitjançant un mètode que conté el paràmetre desconegut amb probabilitat $1-\alpha$.
+
+| Símbol | Nom | Què és |
+|:---:|---|---|
+| $1-\alpha$ | Nivell de confiança | Probabilitat que el mètode encerti |
+| $\alpha$ | Nivell de significació | Probabilitat que falli |
+| $z_{\alpha/2}$ | Valor crític | Valor de la $N(0,1)$ que deixa a la seva dreta $\alpha/2$ |
+| $E$ | Error màxim admissible | Radi de l'interval |
+| $L=2E$ | Amplitud | Longitud total de l'interval |
+
+Tots els intervals del tema tenen la mateixa forma:
+
+$$IC=(\text{estimació}-E;\ \text{estimació}+E),\qquad E=z_{\alpha/2}\cdot(\text{error típic}).$$
+
+Als apartats següents només canvia l'**error típic**: el de la [mitjana](04-intervalo-media.qmd), el de la [proporció](06-intervalo-proporcion.qmd) i el de la [diferència de mitjanes](08-diferencia-medias.qmd).
+
+## Com es calcula el valor crític
+
+L'interval és **simètric** i pot fallar pels dos costats, així que $\alpha$ es reparteix en dues cues iguals. Es busca a la taula el valor amb probabilitat acumulada $1-\alpha/2$:
+
+$$P(Z<z_{\alpha/2})=1-\frac{\alpha}{2}.$$
+
+### Exemple resolt: el 95 % {.unnumbered}
+
+**Enunciat.** Calcula el valor crític per a un nivell de confiança del 95 %.
+
+**Pas 1.** $1-\alpha=0{,}95$, per tant $\alpha=0{,}05$.
+
+**Pas 2.** A cada cua queda $\alpha/2=0{,}025$.
+
+**Pas 3.** Busquem a la [taula](09-pau-resumen-actividades.qmd#normal-estandar) la probabilitat $1-0{,}025=0{,}975$.
+
+**Pas 4.** És a la fila 1,9 i a la columna 0,06: $z_{\alpha/2}=1{,}96$.
+
+**Amb el 90 %** cal buscar 0,95, que no hi és. Cau entre 0,9495 ($z=1{,}64$) i 0,9505 ($z=1{,}65$), així que es pren el punt mitjà: $z_{\alpha/2}=1{,}645$.
+
+::: {.callout-note}
+## Els tres valors que convé saber de memòria
+
+$$90\,\%\to 1{,}645\qquad 95\,\%\to 1{,}96\qquad 99\,\%\to 2{,}575$$
+:::
+
+### Applet · El valor crític {.unnumbered}
+
+::: {#panel-valor-critico .applet-panel data-applet-est7="valorCritico"}
+:::
+
+## Llegir un interval al revés
+
+Si et donen l'interval $(a;\ b)$, amb dues operacions ho recuperes tot:
+
+$$\text{estimació puntual}=\frac{a+b}{2},\qquad E=\frac{b-a}{2}.$$
+
+### Exemple resolt: la rendibilitat d'unes inversions {.unnumbered}
+
+**Enunciat.** Un estudi dona, amb un 95 % de confiança, que la rendibilitat mitjana anual d'un cert tipus de fons és a l'interval $(-1{,}5\,\%;\ 6{,}5\,\%)$. Troba l'estimació puntual i l'error màxim, i interpreta-ho.
+
+**Pas 1.** Centre: $\dfrac{-1{,}5+6{,}5}{2}=2{,}5$, és a dir, $2{,}5\,\%$.
+
+**Pas 2.** Error màxim: $E=\dfrac{6{,}5-(-1{,}5)}{2}=4$ punts.
+
+**Pas 3.** Si prenem 2,5 % com a rendibilitat mitjana, l'error màxim, amb aquesta confiança, és de 4 punts.
+
+**Lectura crítica.** L'interval **conté el 0**: ni tan sols es pot assegurar que, de mitjana, es guanyin diners. Un interval pot estar ben calculat i ser massa ample per decidir res.
+
+### Applet · Llegir un interval al revés {.unnumbered}
+
+::: {#panel-leer-intervalo .applet-panel data-applet-est7="leerIntervalo"}
+:::
+
+## Què vol dir el 95 %
+
+Un cop calculat, un interval concret **conté $\mu$ o no la conté**. $\mu$ és un nombre fix; el que canvia a l'atzar és la mostra, i amb ella els extrems de l'interval.
+
+::: {.callout-note}
+## Interpretació correcta
+
+«He fet servir un mètode que, aplicat a moltes mostres, produeix intervals que contenen $\mu$ en el 95 % dels casos».
+
+La confiança és una propietat **del mètode**, no d'aquest interval en particular.
+:::
+
+::: {.callout-warning}
+## Una frase molt habitual
+
+Molts llibres i enunciats escriuen «la probabilitat que $\mu$ estigui entre $a$ i $b$ és 0,95». És una manera abreujada de parlar: entén-la com la frase anterior. Si et demanen raonar, fes servir la interpretació del mètode.
+:::
+
+### Applet · Què vol dir el 95 %? {.unnumbered}
+
+::: {#panel-cobertura .applet-panel data-applet-est7="cobertura"}
+:::
+
+## Fiabilitat contra precisió
+
+I si demanem un 100 % de confiança? El valor crític seria infinit i l'interval, $(-\infty;\ +\infty)$: totalment segur i totalment inútil.
+
+- **Més confiança** ⇒ interval **més ample** (menys precís).
+- **Més precisió** ⇒ **menys confiança**.
+- Per millorar totes dues alhora cal **augmentar $n$**.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Calcula el valor crític per a un nivell de confiança del 92 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\alpha=0{,}08$, $\alpha/2=0{,}04$ i busquem $P(Z<z)=0{,}96$. El valor més proper de la taula és $\Phi(1{,}75)=0{,}9599$: $z_{\alpha/2}=1{,}75$.
+:::
+
+**2.** L'interval de confiança d'una mitjana és $(23{,}6;\ 26{,}4)$. Quina és l'estimació puntual i quin l'error màxim?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Centre: $\dfrac{23{,}6+26{,}4}{2}=25$. Error màxim: $E=\dfrac{26{,}4-23{,}6}{2}=1{,}4$.
+:::
+
+**3.** Quin nivell de significació correspon a una confiança del 99 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\alpha=1-0{,}99=0{,}01$, i a cada cua queda $0{,}005$.
+:::
+
+**4.** Algú afirma: «hi ha un 95 % de probabilitat que la mitjana sigui 45». Corregeix la frase.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Té dos errors. Un interval no diu res sobre un valor concret com 45, i la confiança es refereix al mètode, no a $\mu$. Correcte: «el mètode usat produeix intervals que contenen $\mu$ en el 95 % de les mostres».
+:::
+
+## Repàs ràpid
+
+- $IC=\text{estimació}\pm E$, amb $E=z_{\alpha/2}\cdot$ error típic.
+- Valor crític: $P(Z<z_{\alpha/2})=1-\alpha/2$.
+- Centre $=\dfrac{a+b}{2}$; $E=\dfrac{b-a}{2}$.
+- El 95 % descriu **el mètode**.

@@ -1,0 +1,150 @@
+---
+title: "Tema 7.6 Intervalo para la proporción"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 06-intervalo-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Intervalo de confianza para una proporción: condiciones, cálculo paso a paso, respuesta en porcentaje y lectura crítica de encuestas, con ejemplos, actividades con solución y un applet."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+«84 de 350 personas encuestadas van al trabajo en bicicleta». Es un 24 %.
+
+- ¿Qué porcentaje habrá en **toda** la ciudad?
+- ¿Con qué margen?
+- ¿Cuándo se puede calcular ese margen?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. El intervalo de confianza para una **proporción**.
+2. Las **condiciones** para usarlo.
+3. A leer proporciones pequeñas y encuestas con sentido crítico.
+:::
+
+## Deducción
+
+El razonamiento es el mismo que para la media; solo cambia el error típico. Partimos de $\hat P\sim N\left(p;\ \sqrt{\dfrac{pq}{n}}\right)$, tipificamos, acotamos la zona central y despejamos $p$. Como $p$ es desconocida, dentro de la raíz se pone la estimación $\hat p$:
+
+::: {.callout-note}
+## Intervalo de confianza para la proporción
+
+$$IC_{1-\alpha}(p)=\left(\hat p-z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}};\ \ \hat p+z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\right),\qquad \hat q=1-\hat p$$
+
+Condiciones: $n\hat p>5$ y $n\hat q>5$, con $n$ grande.
+:::
+
+::: {.callout-tip}
+## Un detalle honesto
+
+Usamos la estimación $\hat p$ para calcular la precisión de la propia estimación. Es una aproximación que funciona bien con muestras grandes: de ahí las condiciones.
+:::
+
+### Applet · Intervalo para la proporción {.unnumbered}
+
+::: {#panel-ic-proporcion .applet-panel data-applet-est7="icProporcion"}
+:::
+
+### Ejemplo resuelto: ir en bicicleta {.unnumbered}
+
+**Enunciado.** De 350 personas elegidas al azar en una ciudad, 84 van al trabajo en bicicleta. Halla el intervalo de confianza al 95 % para la proporción.
+
+**Paso 1.** $\hat p=\dfrac{84}{350}=0{,}24$ y $\hat q=0{,}76$.
+
+**Paso 2.** $n\hat p=84>5$ y $n\hat q=266>5$.
+
+**Paso 3.** $z_{\alpha/2}=1{,}96$.
+
+**Paso 4.** Error típico: $\sqrt{\dfrac{0{,}24\cdot 0{,}76}{350}}\approx 0{,}0228$.
+
+**Paso 5.** $E=1{,}96\cdot 0{,}0228\approx 0{,}0447$.
+
+**Paso 6.** $IC=(0{,}1953;\ 0{,}2847)$.
+
+**Interpretación.** Con un 95 % de confianza, entre el 19,5 % y el 28,5 % de la población va al trabajo en bicicleta.
+
+::: {.callout-warning}
+## Si preguntan el porcentaje, responde en porcentaje
+
+Haz los cálculos en tanto por uno y, al final, multiplica por 100 y dilo.
+:::
+
+### Ejemplo resuelto: compostaje en un barrio {.unnumbered}
+
+**Enunciado.** En una muestra de 480 hogares, 312 separan los residuos orgánicos. Halla el intervalo al 99 % para el porcentaje de hogares que lo hacen.
+
+**Paso 1.** $\hat p=\dfrac{312}{480}=0{,}65$, $\hat q=0{,}35$; $n\hat p=312$, $n\hat q=168$.
+
+**Paso 2.** $z_{\alpha/2}=2{,}575$.
+
+**Paso 3.** $E=2{,}575\cdot\sqrt{\dfrac{0{,}65\cdot 0{,}35}{480}}\approx 2{,}575\cdot 0{,}0218\approx 0{,}0561$.
+
+**Paso 4.** $IC=(0{,}5939;\ 0{,}7061)$: entre el 59,4 % y el 70,6 % de los hogares.
+
+## Cuidado con las proporciones pequeñas
+
+De 900 envases revisados, 27 están mal etiquetados: $\hat p=0{,}03$. El intervalo al 90 % es $(0{,}0206;\ 0{,}0394)$.
+
+El error, menos de un punto, parece pequeño, pero el extremo superior es **casi el doble** que el inferior. Con proporciones pequeñas, un error absoluto modesto puede ser un error relativo muy grande.
+
+## Pensamiento crítico: «sube del 24 % al 26 %» {.unnumbered}
+
+Dos sondeos, cada uno con unas 1 068 entrevistas y un margen de $\pm 3$ puntos, dan a un partido el 24 % en enero y el 26 % en febrero. ¿Ha subido?
+
+**Cuidado con el atajo.** Ver que los dos intervalos se solapan **no basta** para responder. Hay que mirar el margen de la **diferencia** entre dos muestras independientes:
+
+$$E_{\text{dif}}=1{,}96\cdot\sqrt{\frac{0{,}24\cdot 0{,}76}{1\,068}+\frac{0{,}26\cdot 0{,}74}{1\,068}}\approx 0{,}037.$$
+
+**Conclusión.** La diferencia observada (2 puntos) es menor que su margen (3,7 puntos): el titular «sube» no está justificado. En el [apartado 7.8](08-diferencia-medias.qmd) verás la misma idea con medias.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** De 250 hogares, 90 hacen compostaje. Halla el intervalo al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\hat p=0{,}36$, error típico $\approx 0{,}0304$, $E\approx 0{,}0595$: $IC=(0{,}3005;\ 0{,}4195)$.
+:::
+
+**2.** En 1 200 piezas, 102 tienen algún defecto. Halla el intervalo al 98 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\hat p=0{,}085$, $E=2{,}33\cdot\sqrt{\dfrac{0{,}085\cdot 0{,}915}{1\,200}}\approx 0{,}0188$: $IC=(0{,}0662;\ 0{,}1038)$.
+:::
+
+**3.** Un intervalo para una proporción es $(0{,}41;\ 0{,}47)$ y la muestra era de 1 000. Halla $\hat p$, $E$ y el nivel de confianza aproximado.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\hat p=0{,}44$ y $E=0{,}03$. Error típico $\approx 0{,}0157$, luego $z_{\alpha/2}\approx 1{,}91$. $\Phi(1{,}91)=0{,}9719$ y $1-\alpha\approx 2\cdot 0{,}9719-1=0{,}9438$: un 94,4 %.
+:::
+
+**4.** En una muestra de 40 alumnos, 3 son zurdos. ¿Se puede calcular el intervalo?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+No: $n\hat p=3$ no pasa de 5. La aproximación normal no es fiable.
+:::
+
+## Repaso rápido
+
+- $IC=\hat p\pm z_{\alpha/2}\sqrt{\hat p\hat q/n}$.
+- Condiciones: $n\hat p>5$ y $n\hat q>5$.
+- Para el porcentaje, multiplica por 100.

@@ -1,0 +1,155 @@
+---
+title: "Tema 7.5 Error y tamaño de la muestra"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 05-error-tamano-muestra
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Error máximo admisible, tamaño mínimo de la muestra para estimar una media, problemas inversos sobre el nivel de confianza y rendimientos decrecientes, con ejemplos, actividades con solución y tres applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Antes de medir nada, quien diseña un estudio suele decir: «quiero equivocarme como mucho en 3 minutos».
+
+- ¿A cuántas personas hay que medir?
+- ¿Cuánto cuesta reducir el error a la mitad?
+- Si solo te dan el intervalo, ¿puedes averiguar la confianza?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. De qué depende el **error máximo**.
+2. A calcular el **tamaño mínimo** de la muestra.
+3. A resolver **problemas inversos**: nivel de confianza o tamaño a partir del intervalo.
+:::
+
+## De qué depende el error
+
+$$E=z_{\alpha/2}\,\frac{\sigma}{\sqrt n}$$
+
+| Si aumenta… | El error $E$… |
+|---|---|
+| El nivel de confianza $1-\alpha$ | Aumenta |
+| La desviación típica $\sigma$ | Aumenta |
+| El tamaño de la muestra $n$ | Disminuye |
+
+De las tres cosas, la que normalmente podemos controlar es $n$.
+
+## El tamaño mínimo de la muestra
+
+Queremos que el error no pase de un valor $E$:
+
+$$z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\le E\quad\Longrightarrow\quad \sqrt n\ge\frac{z_{\alpha/2}\,\sigma}{E}\quad\Longrightarrow\quad n\ge\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.$$
+
+::: {.callout-warning}
+## Siempre hacia arriba
+
+Se toma el **primer entero** que cumple la condición. Aunque salga 24,01, la respuesta es 25: con 24 el error sería mayor que el pedido.
+:::
+
+### Applet · ¿Cuántos datos necesito? {.unnumbered}
+
+::: {#panel-tam-media .applet-panel data-applet-est7="tamMedia"}
+:::
+
+### Ejemplo resuelto: tiempo de trayecto {.unnumbered}
+
+**Enunciado.** La desviación típica del tiempo de trayecto es de 12 minutos. ¿Qué muestra hace falta para estimar la media con un error máximo de 3 minutos y una confianza del 95 %?
+
+**Paso 1.** $\sigma=12$, $E=3$, $z_{\alpha/2}=1{,}96$.
+
+**Paso 2.** $n\ge\left(\dfrac{1{,}96\cdot 12}{3}\right)^2=(7{,}84)^2\approx 61{,}47$.
+
+**Paso 3.** $n=62$ personas como mínimo.
+
+## Problemas inversos
+
+A partir de un intervalo se pueden recuperar los datos que faltan. Primero, $\bar x$ es el centro y $E$ es la mitad de la amplitud. Después se despeja lo que pidan de $E=z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$.
+
+$$z_{\alpha/2}=\frac{E\sqrt n}{\sigma},\qquad \sigma=\frac{E\sqrt n}{z_{\alpha/2}},\qquad n=\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.$$
+
+### Ejemplo resuelto: ¿con qué confianza? {.unnumbered}
+
+**Enunciado.** Con 144 datos y $\sigma=9$ se ha dado un intervalo con error máximo 1,5. ¿Cuál es el nivel de confianza?
+
+**Paso 1.** $z_{\alpha/2}=\dfrac{1{,}5\cdot\sqrt{144}}{9}=2$.
+
+**Paso 2.** En la tabla, $P(Z<2)=0{,}9772$.
+
+**Paso 3.** Cada cola vale $1-0{,}9772=0{,}0228$, así que $\alpha=2\cdot 0{,}0228=0{,}0456$.
+
+**Paso 4.** $1-\alpha=0{,}9544$: confianza del 95,44 %.
+
+### Applet · ¿Con qué confianza se ha hecho? {.unnumbered}
+
+::: {#panel-nivel .applet-panel data-applet-est7="nivelConfianza"}
+:::
+
+## Cada vez cuesta más
+
+Como $E$ es inversamente proporcional a $\sqrt n$, **para dividir el error entre 2 hay que multiplicar la muestra por 4**. Con $\sigma=12$ y 95 % de confianza:
+
+| $n$ | 25 | 100 | 400 | 1600 | 6400 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| $E$ | 4,70 | 2,35 | 1,18 | 0,59 | 0,29 |
+| Coste relativo | ×1 | ×4 | ×16 | ×64 | ×256 |
+
+### Applet · Cada vez cuesta más {.unnumbered}
+
+::: {#panel-rendimientos .applet-panel data-applet-est7="rendimientos"}
+:::
+
+## Pensamiento crítico: ¿más datos lo arreglan todo? {.unnumbered}
+
+Aumentar $n$ reduce el error debido al azar, pero **no corrige un sesgo**. Una encuesta sobre hábitos de lectura hecha a 5 000 personas a la salida de una biblioteca dará un intervalo muy estrecho… alrededor de un valor equivocado.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Con $\sigma=35$ ml, ¿qué muestra hace falta para estimar el llenado medio de unos envases con error máximo 5 ml al 99 %?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n\ge\left(\dfrac{2{,}575\cdot 35}{5}\right)^2\approx 324{,}9$: hacen falta 325 envases.
+:::
+
+**2.** Se quiere que la **amplitud** del intervalo no pase de 2, con $\sigma=7$ y 90 % de confianza. ¿Qué tamaño mínimo se necesita?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Amplitud 2 significa $E=1$: $n\ge(1{,}645\cdot 7)^2\approx 132{,}6$, así que $n=133$.
+:::
+
+**3.** Con $n=100$ el error es 3. ¿Cuál será con $n=900$, sin cambiar nada más?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+La muestra se multiplica por 9 y el error se divide entre $\sqrt 9=3$: $E=1$.
+:::
+
+**4.** Con $n=49$ y $\sigma=5$ se ha obtenido el intervalo $(18{,}6;\ 21{,}4)$. Halla $\bar x$ y el nivel de confianza.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\bar x=20$ y $E=1{,}4$. $z_{\alpha/2}=\dfrac{1{,}4\cdot 7}{5}=1{,}96$: confianza del 95 %.
+:::
+
+## Repaso rápido
+
+- $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$, redondeando **hacia arriba**.
+- $E$ es la **mitad** de la amplitud.
+- Error a la mitad ⇒ muestra por cuatro.

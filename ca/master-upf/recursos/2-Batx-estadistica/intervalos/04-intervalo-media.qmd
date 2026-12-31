@@ -1,0 +1,181 @@
+---
+title: "Tema 7.4 Interval per a la mitjana"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 04-intervalo-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Interval de confiança per a la mitjana amb la desviació típica de la població coneguda o estimada amb la mostra: deducció, exemples, activitats amb solució i un applet."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un grup de 144 persones triga de mitjana 32 minuts a arribar a la feina. Sabent que la desviació típica a la ciutat és de 12 minuts:
+
+- Entre quins valors és la mitjana de **tota** la ciutat?
+- Canvia la resposta si volem més seguretat?
+- I si no coneixem la desviació típica de la ciutat?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. D'on surt la fórmula de l'interval per a la **mitjana**.
+2. A fer-la servir amb $\sigma$ **coneguda** i amb $\sigma$ **desconeguda**.
+3. A comprovar **quan es pot fer servir**.
+:::
+
+## Deducció de la fórmula
+
+Partim d'una població de mitjana $\mu$ desconeguda i desviació típica $\sigma$ coneguda, normal o amb mostres de $n>30$.
+
+**Pas 1.** La mitjana mostral es distribueix així: $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$.
+
+**Pas 2.** Tipifiquem: $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$.
+
+**Pas 3.** Per definició de valor crític, la zona central té probabilitat $1-\alpha$:
+
+$$P\left(-z_{\alpha/2}<\frac{\bar X-\mu}{\sigma/\sqrt n}<z_{\alpha/2}\right)=1-\alpha.$$
+
+**Pas 4.** Aïllem $\mu$:
+
+$$P\left(\bar X-z_{\alpha/2}\frac{\sigma}{\sqrt n}<\mu<\bar X+z_{\alpha/2}\frac{\sigma}{\sqrt n}\right)=1-\alpha.$$
+
+::: {.callout-note}
+## Interval de confiança per a la mitjana, $\sigma$ coneguda
+
+$$IC_{1-\alpha}(\mu)=\left(\bar x-z_{\alpha/2}\frac{\sigma}{\sqrt n};\ \ \bar x+z_{\alpha/2}\frac{\sigma}{\sqrt n}\right),\qquad E=z_{\alpha/2}\frac{\sigma}{\sqrt n}$$
+:::
+
+És l'[interval característic de la mitjana mostral](../muestras/05-1-distribucion-media.qmd) llegit al revés: abans coneixies $\mu$ i buscaves on cauria $\bar x$; ara coneixes $\bar x$ i busques on és $\mu$.
+
+## Quan no es coneix σ
+
+Si l'enunciat dona la desviació típica **de la mostra**, $\sigma_x$, es fa servir la quasidesviació $s$ i, com hem vist a l'[apartat 7.2](02-propiedades-estimadores.qmd):
+
+$$IC_{1-\alpha}(\mu)=\left(\bar x\pm z_{\alpha/2}\frac{s}{\sqrt n}\right)=\left(\bar x\pm z_{\alpha/2}\frac{\sigma_x}{\sqrt{n-1}}\right).$$
+
+Per fer-ho servir, la mostra ha de ser **gran** ($n>30$).
+
+| Et donen… | Error típic |
+|---|:---:|
+| $\sigma$ de la població | $\dfrac{\sigma}{\sqrt n}$ |
+| La quasidesviació $s$ de la mostra | $\dfrac{s}{\sqrt n}$ |
+| La desviació típica $\sigma_x$ de la mostra | $\dfrac{\sigma_x}{\sqrt{n-1}}$ |
+
+::: {.callout-tip}
+## Al teu llibre
+
+Alguns textos, amb mostres grans, posen directament la desviació típica de la mostra en lloc de $\sigma$ i divideixen entre $\sqrt n$. Amb $n$ gran el resultat gairebé no canvia. Segueix el criteri de la teva classe i **escriu sempre** quin fas servir.
+:::
+
+## Com es resol
+
+1. Identifica les dades: $\bar x$, $n$ i **de qui** és la desviació típica.
+2. Comprova la condició: població normal o $n>30$.
+3. Calcula el valor crític.
+4. Calcula l'error típic i, després, $E$.
+5. Escriu l'interval i interpreta'l.
+
+### Applet · Interval per a la mitjana {.unnumbered}
+
+::: {#panel-ic-media .applet-panel data-applet-est7="icMedia"}
+:::
+
+### Exemple resolt: càrrega d'un mòbil {.unnumbered}
+
+**Enunciat.** El temps de càrrega completa d'un cert model de mòbil segueix una normal de desviació típica 12 minuts. En 81 càrregues la mitjana ha estat de 96 minuts. Troba l'interval de confiança al 95 % per al temps mitjà.
+
+**Pas 1.** $\bar x=96$, $\sigma=12$ (de la població) i $n=81$.
+
+**Pas 2.** La població és normal.
+
+**Pas 3.** $z_{\alpha/2}=1{,}96$.
+
+**Pas 4.** Error típic: $\dfrac{12}{\sqrt{81}}\approx 1{,}3333$. Error màxim: $E=1{,}96\cdot 1{,}3333\approx 2{,}61$.
+
+**Pas 5.** $IC=(96-2{,}61;\ 96+2{,}61)=(93{,}39;\ 98{,}61)$.
+
+**Interpretació.** Amb un 95 % de confiança, el temps mitjà de càrrega és entre 93,4 i 98,6 minuts.
+
+### Exemple resolt: tres nivells de confiança {.unnumbered}
+
+**Enunciat.** Repeteix l'exemple anterior amb un 90 % i un 99 %.
+
+L'error típic no canvia (1,3333). Només canvia el valor crític:
+
+| Confiança | $z_{\alpha/2}$ | $E$ | Interval | Amplitud |
+|:---:|:---:|:---:|:---:|:---:|
+| 90 % | 1,645 | 2,19 | (93,81; 98,19) | 4,39 |
+| 95 % | 1,96 | 2,61 | (93,39; 98,61) | 5,23 |
+| 99 % | 2,575 | 3,43 | (92,57; 99,43) | 6,87 |
+
+Passar del 95 % al 99 % eixampla l'interval un 31 %.
+
+### Exemple resolt: σ desconeguda {.unnumbered}
+
+**Enunciat.** Es pesen 50 motxilles escolars triades a l'atzar: la mitjana és de 4,8 kg i la desviació típica **de la mostra**, d'1,2 kg. Troba l'interval al 90 % per al pes mitjà.
+
+**Pas 1.** $\bar x=4{,}8$, $\sigma_x=1{,}2$, $n=50>30$.
+
+**Pas 2.** Com que la desviació és de la mostra, dividim entre $\sqrt{n-1}$: $\dfrac{1{,}2}{\sqrt{49}}\approx 0{,}1714$.
+
+**Pas 3.** $E=1{,}645\cdot 0{,}1714\approx 0{,}282$.
+
+**Pas 4.** $IC=(4{,}518;\ 5{,}082)$ kg.
+
+## Pensament crític: mostra o conveniència? {.unnumbered}
+
+Per estimar l'antiguitat mitjana dels cotxes d'una ciutat es miren els primers 150 que entren en un aparcament a les set del matí. L'interval sortirà estret i amb molts decimals, però aquests cotxes no els representen tots.
+
+La fórmula mesura l'**error mostral**, el que es deu a l'atzar. No mesura els **errors no mostrals**: una mostra mal triada, preguntes mal fetes o gent que no respon.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** En una mostra de 100 persones, $\bar x=73$ pulsacions per minut i se sap que $\sigma=5$. Troba l'interval al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=1{,}96\cdot\dfrac{5}{10}=0{,}98$ i $IC=(72{,}02;\ 73{,}98)$.
+:::
+
+**2.** La durada d'uns llums té $\sigma=48$ h. En 64 d'aquests la mitjana és de 1250 h. Troba l'interval al 99 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=2{,}575\cdot\dfrac{48}{8}=15{,}45$ i $IC=(1234{,}55;\ 1265{,}45)$ h.
+:::
+
+**3.** En 101 trucades, la durada mitjana és de 16,4 min i la desviació típica de la mostra, de 3 min. Troba l'interval al 98 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Error típic: $\dfrac{3}{\sqrt{100}}=0{,}3$. $E=2{,}33\cdot 0{,}3=0{,}699$ i $IC\approx(15{,}70;\ 17{,}10)$.
+:::
+
+**4.** Amb 12 dades i sense saber res de la població, es pot aplicar la fórmula?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No. Amb $n\le 30$ cal saber que la població és normal. A més, si no es coneix $\sigma$, caldria una altra distribució (la t de Student), que no entra en aquest curs.
+:::
+
+## Repàs ràpid
+
+- $IC=\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$.
+- Amb $\sigma_x$ de la mostra: $\dfrac{\sigma_x}{\sqrt{n-1}}$ i $n>30$.
+- Condició: població normal o $n>30$.
+- Pas següent: [quantes dades calen](05-error-tamano-muestra.qmd).

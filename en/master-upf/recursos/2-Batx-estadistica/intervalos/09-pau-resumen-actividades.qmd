@@ -1,0 +1,244 @@
+---
+title: "Topic 7.9 Exam, summary and activities"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 09-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Formula sheet for the topic, how to choose the formula, exam protocol, twelve exercises with solutions, critical-thinking activities and the standard normal table."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+This section brings together the formulas of the topic, a protocol for solving problems, graded exercises and the normal table.
+
+::: {.callout-important}
+## What you will find here
+
+1. The formula sheet and the critical values.
+2. How to choose the formula and a protocol for exam problems.
+3. Twelve exercises with solutions, critical-thinking activities and the $N(0,1)$ table.
+:::
+
+## Formula sheet
+
+All the intervals have the shape **estimate ± $E$**, with $E=z_{\alpha/2}\cdot$ standard error.
+
+| We estimate | Interval | Sample size |
+|---|:---:|:---:|
+| Mean, $\sigma$ known | $\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$ | $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$ |
+| Mean, with $\sigma_x$ from the sample | $\bar x\pm z_{\alpha/2}\dfrac{\sigma_x}{\sqrt{n-1}}$ | $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma_x}{E}\right)^2$ |
+| Proportion | $\hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p\hat q}{n}}$ | $n\ge\dfrac{z_{\alpha/2}^2\,\hat p\hat q}{E^2}$ |
+| Proportion, no information | — | $n\ge\dfrac{z_{\alpha/2}^2}{4E^2}$ |
+| Difference of means | $(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}$ | $n\ge\dfrac{z_{\alpha/2}^2(\sigma_1^2+\sigma_2^2)}{E^2}$ |
+
+For the sample size when $\sigma$ is unknown, $\sigma_x$ comes from a previous study or a pilot sample.
+
+**Reverse problems:** centre $=\dfrac{a+b}{2}$, $E=\dfrac{b-a}{2}$, $z_{\alpha/2}=\dfrac{E}{\text{standard error}}$.
+
+| Confidence | 80\ % | 90\ % | 95\ % | 96\ % | 97\ % | 98\ % | 99\ % |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $z_{\alpha/2}$ | 1.28 | 1.645 | 1.96 | 2.05 | 2.17 | 2.33 | 2.575 |
+
+## Which formula applies?
+
+| Question you ask yourself | Answer | What to use |
+|---|---|---|
+| Is each individual a yes or a no? | Yes | Proportion |
+| Are two groups compared? | Yes | Difference of means |
+| Is a quantity measured in a single group? | Yes | Mean |
+| Are they asking how much data is needed? | Yes | Solve $E$ for $n$ |
+| Do they give the interval and ask for something? | Yes | Reverse problem |
+
+For the mean, decide also **whose** standard deviation it is: the population's ($\sqrt n$) or the sample's ($\sqrt{n-1}$).
+
+### Applet · Which formula applies? {.unnumbered}
+
+::: {#panel-que-formula .applet-panel data-applet-est7="queFormula"}
+:::
+
+## Protocol for the exam
+
+1. Decide **what is being estimated**: mean, proportion or difference.
+2. Write down the data with their symbols: $\bar x$ or $\hat p$, $\sigma$, $\sigma_x$, $n$, $1-\alpha$, $E$.
+3. Check and **write down** the conditions: normal population, $n>30$, or $n\hat p>5$ and $n\hat q>5$.
+4. Get $z_{\alpha/2}$ from the table.
+5. Calculate the standard error and the maximum error $E$.
+6. Write the interval.
+7. **Interpret it** in context, as a percentage if asked.
+8. If $n$ is asked for, solve for it and round **up**.
+
+### Applet · Problem trainer {.unnumbered}
+
+::: {#panel-entrenador7 .applet-panel data-applet-est7="entrenadorPAU7"}
+:::
+
+## Exercises {.unnumbered}
+
+**E1.** Out of 200 people, 58 read the news on their phone. Estimate the proportion and check the conditions.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\hat p=\dfrac{58}{200}=0.29$; $n\hat p=58>5$ and $n\hat q=142>5$.
+:::
+
+**E2.** The weight of some parts has $\sigma=6$ g. For 90 parts the mean is 152 g. Find the 95% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=1.96\cdot\dfrac{6}{\sqrt{90}}\approx 1.24$: $CI=(150.76;\ 153.24)$ g.
+:::
+
+**E3.** In 65 calls the mean is 4.2 min and the standard deviation of the sample, 1.6 min. Find the 90% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Standard error: $\dfrac{1.6}{\sqrt{64}}=0.2$. $E=1.645\cdot 0.2=0.329$: $CI=(3.871;\ 4.529)$ min.
+:::
+
+**E4.** The lifetime of a light bulb has $\sigma=30$ h. How many must be tested for a maximum error of 5 h at 98%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\left(\dfrac{2.33\cdot 30}{5}\right)^2\approx 195.4$: 196 light bulbs.
+:::
+
+**E5.** With $n=100$ and $\sigma=10$ the result was $(48.04;\ 51.96)$. Find $\bar x$ and the confidence level.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\bar x=50$, $E=1.96$ and the standard error is 1: $z_{\alpha/2}=1.96$, a confidence of 95%.
+:::
+
+**E6.** A 95% interval for a mean is $(7.31;\ 8.29)$, with $\sigma=2$. How large was the sample?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=0.49$ and $n=\left(\dfrac{1.96\cdot 2}{0.49}\right)^2=8^2=64$.
+:::
+
+**E7.** Out of 700 households, 203 have a heat pump. Find the 95% interval for the proportion.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\hat p=0.29$, $E=1.96\sqrt{\dfrac{0.29\cdot 0.71}{700}}\approx 0.0336$: $CI=(0.2564;\ 0.3236)$.
+:::
+
+**E8.** With no previous information, what sample guarantees a maximum error of 3 points at 99%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\dfrac{2.575^2}{4\cdot 0.03^2}\approx 1841.8$: 1842 people.
+:::
+
+**E9.** Using the proportion from exercise E7, what sample is needed for a maximum error of 2.5 points at 95%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\dfrac{1.96^2\cdot 0.29\cdot 0.71}{0.025^2}\approx 1265.6$: 1266 households.
+:::
+
+**E10.** 100 young people who use their phone in bed sleep 402 min on average ($s=55$); 90 who do not, 428 min ($s=48$). Find the 95% interval for the difference and draw a conclusion.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Difference: $-26$ min. $E=1.96\sqrt{\dfrac{55^2}{100}+\dfrac{48^2}{90}}\approx 14.65$: $CI=(-40.65;\ -11.35)$. It does not contain 0: the first group sleeps less on average. Since it is not an experiment, it does not prove that the phone is the cause.
+:::
+
+**E11.** An interval for a proportion, with $n=400$ and $\hat p=0.5$, is $(0.455;\ 0.545)$. What confidence level was used?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=0.045$ and the standard error is 0.025: $z_{\alpha/2}=1.8$. $1-\alpha=2\cdot 0.9641-1=0.9282$: 92.82%.
+:::
+
+**E12.** With 50,000 participants, the difference in mean weight between two groups is $(0.02;\ 0.14)$ kg. Is this a relevant result?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It does not contain 0, so the difference is detectable, but it is at most 140 grams: in practice it is irrelevant. With huge samples tiny differences are detected.
+:::
+
+## Critical thinking {.unnumbered}
+
+1. **Useless precision.** An interval for a return goes from −2% to 8%. It is correctly calculated. Is it any use for making a decision?
+2. **Where do the data come from?** A transport survey of 3,000 people carried out at an underground station. What bias does it have? Does surveying 30,000 fix it?
+3. **The headline.** Find a news story with a poll and its technical details. Is the “rise” it announces larger than the margin of the difference?
+4. **The sentence.** Explain to a classmate why 95% confidence does not mean that 95% of the data lie inside the interval.
+5. **The cost.** To go from ±3 to ±1 points, by how much must the sample be multiplied? Is it worth it?
+
+## Standard normal table {#normal-estandar}
+
+Values of $\Phi(z)=P(Z\le z)$. The row gives the units and tenths of $z$; the column, the hundredths.
+
+::: {.tabla-normal}
+
+| $z$ | 0.00 | 0.01 | 0.02 | 0.03 | 0.04 | 0.05 | 0.06 | 0.07 | 0.08 | 0.09 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0.0** | 0.5000 | 0.5040 | 0.5080 | 0.5120 | 0.5160 | 0.5199 | 0.5239 | 0.5279 | 0.5319 | 0.5359 |
+| **0.1** | 0.5398 | 0.5438 | 0.5478 | 0.5517 | 0.5557 | 0.5596 | 0.5636 | 0.5675 | 0.5714 | 0.5753 |
+| **0.2** | 0.5793 | 0.5832 | 0.5871 | 0.5910 | 0.5948 | 0.5987 | 0.6026 | 0.6064 | 0.6103 | 0.6141 |
+| **0.3** | 0.6179 | 0.6217 | 0.6255 | 0.6293 | 0.6331 | 0.6368 | 0.6406 | 0.6443 | 0.6480 | 0.6517 |
+| **0.4** | 0.6554 | 0.6591 | 0.6628 | 0.6664 | 0.6700 | 0.6736 | 0.6772 | 0.6808 | 0.6844 | 0.6879 |
+| **0.5** | 0.6915 | 0.6950 | 0.6985 | 0.7019 | 0.7054 | 0.7088 | 0.7123 | 0.7157 | 0.7190 | 0.7224 |
+| **0.6** | 0.7257 | 0.7291 | 0.7324 | 0.7357 | 0.7389 | 0.7422 | 0.7454 | 0.7486 | 0.7517 | 0.7549 |
+| **0.7** | 0.7580 | 0.7611 | 0.7642 | 0.7673 | 0.7704 | 0.7734 | 0.7764 | 0.7794 | 0.7823 | 0.7852 |
+| **0.8** | 0.7881 | 0.7910 | 0.7939 | 0.7967 | 0.7995 | 0.8023 | 0.8051 | 0.8078 | 0.8106 | 0.8133 |
+| **0.9** | 0.8159 | 0.8186 | 0.8212 | 0.8238 | 0.8264 | 0.8289 | 0.8315 | 0.8340 | 0.8365 | 0.8389 |
+| **1.0** | 0.8413 | 0.8438 | 0.8461 | 0.8485 | 0.8508 | 0.8531 | 0.8554 | 0.8577 | 0.8599 | 0.8621 |
+| **1.1** | 0.8643 | 0.8665 | 0.8686 | 0.8708 | 0.8729 | 0.8749 | 0.8770 | 0.8790 | 0.8810 | 0.8830 |
+| **1.2** | 0.8849 | 0.8869 | 0.8888 | 0.8907 | 0.8925 | 0.8944 | 0.8962 | 0.8980 | 0.8997 | 0.9015 |
+| **1.3** | 0.9032 | 0.9049 | 0.9066 | 0.9082 | 0.9099 | 0.9115 | 0.9131 | 0.9147 | 0.9162 | 0.9177 |
+| **1.4** | 0.9192 | 0.9207 | 0.9222 | 0.9236 | 0.9251 | 0.9265 | 0.9279 | 0.9292 | 0.9306 | 0.9319 |
+| **1.5** | 0.9332 | 0.9345 | 0.9357 | 0.9370 | 0.9382 | 0.9394 | 0.9406 | 0.9418 | 0.9429 | 0.9441 |
+| **1.6** | 0.9452 | 0.9463 | 0.9474 | 0.9484 | 0.9495 | 0.9505 | 0.9515 | 0.9525 | 0.9535 | 0.9545 |
+| **1.7** | 0.9554 | 0.9564 | 0.9573 | 0.9582 | 0.9591 | 0.9599 | 0.9608 | 0.9616 | 0.9625 | 0.9633 |
+| **1.8** | 0.9641 | 0.9649 | 0.9656 | 0.9664 | 0.9671 | 0.9678 | 0.9686 | 0.9693 | 0.9699 | 0.9706 |
+| **1.9** | 0.9713 | 0.9719 | 0.9726 | 0.9732 | 0.9738 | 0.9744 | 0.9750 | 0.9756 | 0.9761 | 0.9767 |
+| **2.0** | 0.9772 | 0.9778 | 0.9783 | 0.9788 | 0.9793 | 0.9798 | 0.9803 | 0.9808 | 0.9812 | 0.9817 |
+| **2.1** | 0.9821 | 0.9826 | 0.9830 | 0.9834 | 0.9838 | 0.9842 | 0.9846 | 0.9850 | 0.9854 | 0.9857 |
+| **2.2** | 0.9861 | 0.9864 | 0.9868 | 0.9871 | 0.9875 | 0.9878 | 0.9881 | 0.9884 | 0.9887 | 0.9890 |
+| **2.3** | 0.9893 | 0.9896 | 0.9898 | 0.9901 | 0.9904 | 0.9906 | 0.9909 | 0.9911 | 0.9913 | 0.9916 |
+| **2.4** | 0.9918 | 0.9920 | 0.9922 | 0.9925 | 0.9927 | 0.9929 | 0.9931 | 0.9932 | 0.9934 | 0.9936 |
+| **2.5** | 0.9938 | 0.9940 | 0.9941 | 0.9943 | 0.9945 | 0.9946 | 0.9948 | 0.9949 | 0.9951 | 0.9952 |
+| **2.6** | 0.9953 | 0.9955 | 0.9956 | 0.9957 | 0.9959 | 0.9960 | 0.9961 | 0.9962 | 0.9963 | 0.9964 |
+| **2.7** | 0.9965 | 0.9966 | 0.9967 | 0.9968 | 0.9969 | 0.9970 | 0.9971 | 0.9972 | 0.9973 | 0.9974 |
+| **2.8** | 0.9974 | 0.9975 | 0.9976 | 0.9977 | 0.9977 | 0.9978 | 0.9979 | 0.9979 | 0.9980 | 0.9981 |
+| **2.9** | 0.9981 | 0.9982 | 0.9982 | 0.9983 | 0.9984 | 0.9984 | 0.9985 | 0.9985 | 0.9986 | 0.9986 |
+
+:::
+
+## Closing the topic
+
+This topic completes the round trip:
+
+$$\text{topic 6: population}\longrightarrow\text{sample}\qquad\qquad\text{topic 7: sample}\longrightarrow\text{population}$$
+
+You can now give an estimate, attach a margin to it, say with what confidence, and recognise when a well-calculated number is worthless because the sample was badly chosen.
+
+### Applet · Topic map {.unnumbered}
+
+::: {#panel-mapa-tema7 .applet-panel data-applet-est7="mapaTema7"}
+:::

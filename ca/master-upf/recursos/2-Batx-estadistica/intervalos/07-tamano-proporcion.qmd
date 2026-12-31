@@ -1,0 +1,135 @@
+---
+title: "Tema 7.7 Mida de la mostra per a la proporció"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 07-tamano-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Quantes persones cal enquestar per estimar una proporció, amb estimació prèvia o en el cas més desfavorable, i com es llegeix la fitxa tècnica d'una enquesta, amb exemples, activitats amb solució i dos applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Gairebé totes les enquestes publiquen alguna cosa com «1 100 entrevistes, marge d'error de ±3 punts».
+
+- D'on surten aquests nombres?
+- Com es calcula el marge abans de saber el resultat?
+- Per què no s'entrevista un milió de persones?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. A calcular la **mida** de la mostra per a una proporció.
+2. Què fer **sense estimació prèvia**.
+3. A llegir la **fitxa tècnica** d'una enquesta.
+:::
+
+## La fórmula de la mida
+
+Es parteix de l'error màxim i s'aïlla $n$:
+
+$$z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\le E\quad\Longrightarrow\quad n\ge\frac{z_{\alpha/2}^2\,\hat p\,\hat q}{E^2}.$$
+
+$E$ s'escriu en tant per u: 3 punts són $E=0{,}03$. S'arrodoneix **cap amunt**.
+
+## Sense estimació prèvia: el cas pitjor
+
+Si no sabem res de la proporció, prenem el valor que exigeix més dades. El producte $p(1-p)$ és una paràbola amb el **màxim en $p=0{,}5$**, on val $0{,}25$:
+
+$$n\ge\frac{z_{\alpha/2}^2}{4E^2},\qquad\text{i, al revés,}\qquad E=\frac{z_{\alpha/2}}{2\sqrt n}.$$
+
+Així es garanteix l'error demanat sigui quina sigui la proporció real.
+
+### Applet · Mida de la mostra per a una proporció {.unnumbered}
+
+::: {#panel-tam-proporcion .applet-panel data-applet-est7="tamProporcion"}
+:::
+
+### Exemple resolt: sense informació prèvia {.unnumbered}
+
+**Enunciat.** Es vol estimar la proporció d'estudiants d'una universitat que fan servir el transport públic, amb un error màxim de 2,5 punts i una confiança del 95 %. No hi ha dades prèvies.
+
+**Pas 1.** $E=0{,}025$, $z_{\alpha/2}=1{,}96$, $p=0{,}5$.
+
+**Pas 2.** $n\ge\dfrac{1{,}96^2}{4\cdot 0{,}025^2}=1536{,}64$.
+
+**Pas 3.** $n=1537$ estudiants.
+
+### Exemple resolt: amb un sondeig pilot {.unnumbered}
+
+**Enunciat.** Un sondeig pilot va donar una proporció de 0,24. Quantes persones calen per a un error màxim de 2 punts al 95 %?
+
+**Pas 1.** $\hat p=0{,}24$, $\hat q=0{,}76$, $E=0{,}02$.
+
+**Pas 2.** $n\ge\dfrac{1{,}96^2\cdot 0{,}24\cdot 0{,}76}{0{,}02^2}\approx 1751{,}8$.
+
+**Pas 3.** $n=1752$ persones.
+
+**Comparació.** Sense el pilot n'haurien calgut 2401. La informació prèvia estalvia feina.
+
+## Com llegir una fitxa tècnica
+
+El marge que es publica se sol calcular en el cas pitjor, $p=0{,}5$. Amb 1 100 entrevistes i 95 %:
+
+$$E=\frac{1{,}96}{2\sqrt{1\,100}}\approx 0{,}0295,$$
+
+és a dir, uns **±3 punts**. Aquest marge val per a la proporció de tota la mostra; si la dada és d'un grup petit (per exemple, 200 persones d'una edat), el marge és molt més gran.
+
+### Applet · La fitxa tècnica d'una enquesta {.unnumbered}
+
+::: {#panel-ficha .applet-panel data-applet-est7="fichaTecnica"}
+:::
+
+## Pensament crític: el que el marge no explica {.unnumbered}
+
+El marge d'error només mesura l'atzar del mostreig. No mesura que molta gent no contesti, que contesti el que creu que s'espera d'ella o que l'enquesta arribi només a una part de la població. Una enquesta amb un marge petit pot estar molt equivocada.
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Sense informació prèvia, quina mostra garanteix un error màxim de 5 punts al 90 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\dfrac{1{,}645^2}{4\cdot 0{,}05^2}\approx 270{,}6$, així que $n=271$.
+:::
+
+**2.** Una proporció prèvia és 0,1. Quina mostra cal per a un error màxim de 2 punts al 95 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\dfrac{1{,}96^2\cdot 0{,}1\cdot 0{,}9}{0{,}02^2}\approx 864{,}4$, així que $n=865$.
+:::
+
+**3.** Una fitxa anuncia un marge de ±2 punts al 95 % en el cas pitjor. Quantes entrevistes s'han fet com a mínim?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\dfrac{1{,}96^2}{4\cdot 0{,}02^2}=2401$.
+:::
+
+**4.** Quin marge correspon a 600 entrevistes, al 95 % i en el cas pitjor?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=\dfrac{1{,}96}{2\sqrt{600}}\approx 0{,}040$: uns ±4 punts.
+:::
+
+## Repàs ràpid
+
+- $n\ge\dfrac{z_{\alpha/2}^2\,\hat p\hat q}{E^2}$; sense informació, $n\ge\dfrac{z_{\alpha/2}^2}{4E^2}$.
+- $E$ en tant per u i $n$ cap amunt.
+- El marge publicat no inclou els biaixos.

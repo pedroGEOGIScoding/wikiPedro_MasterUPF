@@ -1,0 +1,181 @@
+---
+title: "Topic 7.4 Interval for the mean"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 04-intervalo-media
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Confidence interval for the mean with the population standard deviation known or estimated from the sample: derivation, examples, activities with solutions and an applet."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+A group of 144 people take 32 minutes on average to get to work. Knowing that the standard deviation in the city is 12 minutes:
+
+- Between which values is the mean for the **whole** city?
+- Does the answer change if we want to be surer?
+- And what if we do not know the standard deviation of the city?
+
+::: {.callout-important}
+## What you will learn here
+
+1. Where the formula for the interval for the **mean** comes from.
+2. To use it with $\sigma$ **known** and with $\sigma$ **unknown**.
+3. To check **when it can be used**.
+:::
+
+## Deriving the formula
+
+We start from a population with unknown mean $\mu$ and known standard deviation $\sigma$, either normal or with samples of $n>30$.
+
+**Step 1.** The sample mean is distributed like this: $\bar X\sim N\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)$.
+
+**Step 2.** We standardise: $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$.
+
+**Step 3.** By the definition of critical value, the central area has probability $1-\alpha$:
+
+$$P\left(-z_{\alpha/2}<\frac{\bar X-\mu}{\sigma/\sqrt n}<z_{\alpha/2}\right)=1-\alpha.$$
+
+**Step 4.** We solve for $\mu$:
+
+$$P\left(\bar X-z_{\alpha/2}\frac{\sigma}{\sqrt n}<\mu<\bar X+z_{\alpha/2}\frac{\sigma}{\sqrt n}\right)=1-\alpha.$$
+
+::: {.callout-note}
+## Confidence interval for the mean, $\sigma$ known
+
+$$CI_{1-\alpha}(\mu)=\left(\bar x-z_{\alpha/2}\frac{\sigma}{\sqrt n};\ \ \bar x+z_{\alpha/2}\frac{\sigma}{\sqrt n}\right),\qquad E=z_{\alpha/2}\frac{\sigma}{\sqrt n}$$
+:::
+
+It is the [characteristic interval of the sample mean](../muestras/05-1-distribucion-media.qmd) read backwards: before, you knew $\mu$ and looked for where $\bar x$ would fall; now you know $\bar x$ and look for where $\mu$ is.
+
+## When σ is unknown
+
+If the problem gives the standard deviation **of the sample**, $\sigma_x$, we use the quasi-standard deviation $s$ and, as we saw in [section 7.2](02-propiedades-estimadores.qmd):
+
+$$CI_{1-\alpha}(\mu)=\left(\bar x\pm z_{\alpha/2}\frac{s}{\sqrt n}\right)=\left(\bar x\pm z_{\alpha/2}\frac{\sigma_x}{\sqrt{n-1}}\right).$$
+
+To use it, the sample must be **large** ($n>30$).
+
+| You are given… | Standard error |
+|---|:---:|
+| $\sigma$ of the population | $\dfrac{\sigma}{\sqrt n}$ |
+| The quasi-standard deviation $s$ of the sample | $\dfrac{s}{\sqrt n}$ |
+| The standard deviation $\sigma_x$ of the sample | $\dfrac{\sigma_x}{\sqrt{n-1}}$ |
+
+::: {.callout-tip}
+## In your textbook
+
+Some texts, with large samples, simply put the standard deviation of the sample in place of $\sigma$ and divide by $\sqrt n$. With large $n$ the result hardly changes. Follow your class's convention and **always write** which one you use.
+:::
+
+## How to solve it
+
+1. Identify the data: $\bar x$, $n$ and **whose** standard deviation it is.
+2. Check the condition: normal population or $n>30$.
+3. Calculate the critical value.
+4. Calculate the standard error and then $E$.
+5. Write the interval and interpret it.
+
+### Applet · Interval for the mean {.unnumbered}
+
+::: {#panel-ic-media .applet-panel data-applet-est7="icMedia"}
+:::
+
+### Worked example: charging a phone {.unnumbered}
+
+**Problem.** The time to fully charge a certain phone model follows a normal distribution with standard deviation 12 minutes. Over 81 charges the mean was 96 minutes. Find the 95% confidence interval for the mean time.
+
+**Step 1.** $\bar x=96$, $\sigma=12$ (of the population) and $n=81$.
+
+**Step 2.** The population is normal.
+
+**Step 3.** $z_{\alpha/2}=1.96$.
+
+**Step 4.** Standard error: $\dfrac{12}{\sqrt{81}}\approx 1.3333$. Maximum error: $E=1.96\cdot 1.3333\approx 2.61$.
+
+**Step 5.** $CI=(96-2.61;\ 96+2.61)=(93.39;\ 98.61)$.
+
+**Interpretation.** With 95% confidence, the mean charging time is between 93.4 and 98.6 minutes.
+
+### Worked example: three confidence levels {.unnumbered}
+
+**Problem.** Repeat the previous example with 90% and 99%.
+
+The standard error does not change (1.3333). Only the critical value changes:
+
+| Confidence | $z_{\alpha/2}$ | $E$ | Interval | Width |
+|:---:|:---:|:---:|:---:|:---:|
+| 90% | 1.645 | 2.19 | (93.81; 98.19) | 4.39 |
+| 95% | 1.96 | 2.61 | (93.39; 98.61) | 5.23 |
+| 99% | 2.575 | 3.43 | (92.57; 99.43) | 6.87 |
+
+Going from 95% to 99% widens the interval by 31%.
+
+### Worked example: σ unknown {.unnumbered}
+
+**Problem.** Fifty school backpacks chosen at random are weighed: the mean is 4.8 kg and the standard deviation **of the sample**, 1.2 kg. Find the 90% interval for the mean weight.
+
+**Step 1.** $\bar x=4.8$, $\sigma_x=1.2$, $n=50>30$.
+
+**Step 2.** Since the deviation is from the sample, we divide by $\sqrt{n-1}$: $\dfrac{1.2}{\sqrt{49}}\approx 0.1714$.
+
+**Step 3.** $E=1.645\cdot 0.1714\approx 0.282$.
+
+**Step 4.** $CI=(4.518;\ 5.082)$ kg.
+
+## Critical thinking: a sample or just convenience? {.unnumbered}
+
+To estimate the mean age of the cars in a city, someone looks at the first 150 that enter a car park at seven in the morning. The interval will come out narrow and with many decimals, but those cars do not represent all of them.
+
+The formula measures the **sampling error**, the one due to chance. It does not measure **non-sampling errors**: a badly chosen sample, badly worded questions or people who do not answer.
+
+## Activities with solutions {.unnumbered}
+
+**1.** In a sample of 100 people, $\bar x=73$ heartbeats per minute and it is known that $\sigma=5$. Find the 95% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=1.96\cdot\dfrac{5}{10}=0.98$ and $CI=(72.02;\ 73.98)$.
+:::
+
+**2.** The lifetime of some lamps has $\sigma=48$ h. For 64 of them the mean is 1250 h. Find the 99% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=2.575\cdot\dfrac{48}{8}=15.45$ and $CI=(1234.55;\ 1265.45)$ h.
+:::
+
+**3.** In 101 calls, the mean duration is 16.4 min and the standard deviation of the sample, 3 min. Find the 98% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Standard error: $\dfrac{3}{\sqrt{100}}=0.3$. $E=2.33\cdot 0.3=0.699$ and $CI\approx(15.70;\ 17.10)$.
+:::
+
+**4.** With 12 values and knowing nothing about the population, can the formula be applied?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No. With $n\le 30$ we need to know that the population is normal. Also, if $\sigma$ is unknown, a different distribution (Student's t) would be needed, which is not part of this course.
+:::
+
+## Quick review
+
+- $CI=\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$.
+- With $\sigma_x$ from the sample: $\dfrac{\sigma_x}{\sqrt{n-1}}$ and $n>30$.
+- Condition: normal population or $n>30$.
+- Next step: [how much data is needed](05-error-tamano-muestra.qmd).

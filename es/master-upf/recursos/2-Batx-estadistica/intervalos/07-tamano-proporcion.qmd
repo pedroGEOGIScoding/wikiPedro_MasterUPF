@@ -1,0 +1,135 @@
+---
+title: "Tema 7.7 Tamaño de muestra para la proporción"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 07-tamano-proporcion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Cuántas personas hay que encuestar para estimar una proporción, con estimación previa o en el caso más desfavorable, y cómo se lee la ficha técnica de una encuesta, con ejemplos, actividades con solución y dos applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Casi todas las encuestas publican algo como «1 100 entrevistas, margen de error de ±3 puntos».
+
+- ¿De dónde salen esos números?
+- ¿Cómo se calcula el margen antes de saber el resultado?
+- ¿Por qué no se entrevista a un millón de personas?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A calcular el **tamaño** de la muestra para una proporción.
+2. Qué hacer **sin estimación previa**.
+3. A leer la **ficha técnica** de una encuesta.
+:::
+
+## La fórmula del tamaño
+
+Se parte del error máximo y se despeja $n$:
+
+$$z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\le E\quad\Longrightarrow\quad n\ge\frac{z_{\alpha/2}^2\,\hat p\,\hat q}{E^2}.$$
+
+$E$ se escribe en tanto por uno: 3 puntos son $E=0{,}03$. Se redondea **hacia arriba**.
+
+## Sin estimación previa: el caso peor
+
+Si no sabemos nada de la proporción, tomamos el valor que exige más datos. El producto $p(1-p)$ es una parábola con su **máximo en $p=0{,}5$**, donde vale $0{,}25$:
+
+$$n\ge\frac{z_{\alpha/2}^2}{4E^2},\qquad\text{y, al revés,}\qquad E=\frac{z_{\alpha/2}}{2\sqrt n}.$$
+
+Así se garantiza el error pedido sea cual sea la proporción real.
+
+### Applet · Tamaño de muestra para una proporción {.unnumbered}
+
+::: {#panel-tam-proporcion .applet-panel data-applet-est7="tamProporcion"}
+:::
+
+### Ejemplo resuelto: sin información previa {.unnumbered}
+
+**Enunciado.** Se quiere estimar la proporción de estudiantes de una universidad que usan el transporte público, con un error máximo de 2,5 puntos y una confianza del 95 %. No hay datos previos.
+
+**Paso 1.** $E=0{,}025$, $z_{\alpha/2}=1{,}96$, $p=0{,}5$.
+
+**Paso 2.** $n\ge\dfrac{1{,}96^2}{4\cdot 0{,}025^2}=1536{,}64$.
+
+**Paso 3.** $n=1537$ estudiantes.
+
+### Ejemplo resuelto: con un sondeo piloto {.unnumbered}
+
+**Enunciado.** Un sondeo piloto dio una proporción de 0,24. ¿Cuántas personas hacen falta para un error máximo de 2 puntos al 95 %?
+
+**Paso 1.** $\hat p=0{,}24$, $\hat q=0{,}76$, $E=0{,}02$.
+
+**Paso 2.** $n\ge\dfrac{1{,}96^2\cdot 0{,}24\cdot 0{,}76}{0{,}02^2}\approx 1751{,}8$.
+
+**Paso 3.** $n=1752$ personas.
+
+**Comparación.** Sin el piloto habrían hecho falta 2401 personas. La información previa ahorra trabajo.
+
+## Cómo leer una ficha técnica
+
+El margen que se publica suele calcularse en el caso peor, $p=0{,}5$. Con 1 100 entrevistas y 95 %:
+
+$$E=\frac{1{,}96}{2\sqrt{1\,100}}\approx 0{,}0295,$$
+
+es decir, unos **±3 puntos**. Ese margen vale para la proporción de toda la muestra; si el dato es de un grupo pequeño (por ejemplo, 200 personas de una edad), el margen es mucho mayor.
+
+### Applet · La ficha técnica de una encuesta {.unnumbered}
+
+::: {#panel-ficha .applet-panel data-applet-est7="fichaTecnica"}
+:::
+
+## Pensamiento crítico: lo que el margen no cuenta {.unnumbered}
+
+El margen de error solo mide el azar del muestreo. No mide que mucha gente no conteste, que conteste lo que cree que se espera de ella o que la encuesta llegue solo a una parte de la población. Una encuesta con margen pequeño puede estar muy equivocada.
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Sin información previa, ¿qué muestra garantiza un error máximo de 5 puntos al 90 %?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n\ge\dfrac{1{,}645^2}{4\cdot 0{,}05^2}\approx 270{,}6$, así que $n=271$.
+:::
+
+**2.** Una proporción previa es 0,1. ¿Qué muestra hace falta para un error máximo de 2 puntos al 95 %?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n\ge\dfrac{1{,}96^2\cdot 0{,}1\cdot 0{,}9}{0{,}02^2}\approx 864{,}4$, así que $n=865$.
+:::
+
+**3.** Una ficha anuncia un margen de ±2 puntos al 95 % en el caso peor. ¿Cuántas entrevistas se han hecho como mínimo?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n\ge\dfrac{1{,}96^2}{4\cdot 0{,}02^2}=2401$.
+:::
+
+**4.** ¿Qué margen corresponde a 600 entrevistas, al 95 % y en el caso peor?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E=\dfrac{1{,}96}{2\sqrt{600}}\approx 0{,}040$: unos ±4 puntos.
+:::
+
+## Repaso rápido
+
+- $n\ge\dfrac{z_{\alpha/2}^2\,\hat p\hat q}{E^2}$; sin información, $n\ge\dfrac{z_{\alpha/2}^2}{4E^2}$.
+- $E$ en tanto por uno y $n$ hacia arriba.
+- El margen publicado no incluye los sesgos.

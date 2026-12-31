@@ -1,0 +1,185 @@
+---
+title: "Topic 7.3 Confidence intervals"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 03-intervalo-confianza
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Interval estimation: confidence level, significance level, critical value, maximum error and how to interpret a 95% correctly, with examples, activities with solutions and three applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+If a sample says people sleep 7.1 hours on average, it is almost certain that the mean of the whole population is **not exactly** 7.1.
+
+- How far away can it be?
+- How sure can we be when we say it?
+- What does “with 95% confidence” mean?
+
+::: {.callout-important}
+## What you will learn here
+
+1. What a **confidence interval** is and what it is made of.
+2. To calculate the **critical value** $z_{\alpha/2}$.
+3. To read an interval backwards and to **interpret it without mistakes**.
+:::
+
+## From a point to an interval
+
+The sample mean is a continuous variable, so the probability that it hits the value exactly is zero: $P(\bar X=\mu)=0$.
+
+The solution is not to give more decimals but to change strategy: give an **interval** and say **how reliably** it has been built. That is **interval estimation**.
+
+## Definitions
+
+A **confidence interval** with confidence level $1-\alpha$ is an interval built from the sample by a method that contains the unknown parameter with probability $1-\alpha$.
+
+| Symbol | Name | What it is |
+|:---:|---|---|
+| $1-\alpha$ | Confidence level | Probability that the method succeeds |
+| $\alpha$ | Significance level | Probability that it fails |
+| $z_{\alpha/2}$ | Critical value | Value of $N(0,1)$ that leaves $\alpha/2$ to its right |
+| $E$ | Maximum admissible error | Radius of the interval |
+| $L=2E$ | Width | Total length of the interval |
+
+All the intervals in this topic have the same shape:
+
+$$CI=(\text{estimate}-E;\ \text{estimate}+E),\qquad E=z_{\alpha/2}\cdot(\text{standard error}).$$
+
+The following sections only change the **standard error**: that of the [mean](04-intervalo-media.qmd), that of the [proportion](06-intervalo-proporcion.qmd) and that of the [difference of means](08-diferencia-medias.qmd).
+
+## How to calculate the critical value
+
+The interval is **symmetric** and can fail on both sides, so $\alpha$ is shared between two equal tails. We look up in the table the value with cumulative probability $1-\alpha/2$:
+
+$$P(Z<z_{\alpha/2})=1-\frac{\alpha}{2}.$$
+
+### Worked example: 95% {.unnumbered}
+
+**Problem.** Calculate the critical value for a 95% confidence level.
+
+**Step 1.** $1-\alpha=0.95$, so $\alpha=0.05$.
+
+**Step 2.** Each tail keeps $\alpha/2=0.025$.
+
+**Step 3.** We look up in the [table](09-pau-resumen-actividades.qmd#normal-estandar) the probability $1-0.025=0.975$.
+
+**Step 4.** It is in row 1.9 and column 0.06: $z_{\alpha/2}=1.96$.
+
+**With 90%** we need to look up 0.95, which is not there. It falls between 0.9495 ($z=1.64$) and 0.9505 ($z=1.65$), so we take the midpoint: $z_{\alpha/2}=1.645$.
+
+::: {.callout-note}
+## The three values worth knowing by heart
+
+$$90\%\to 1.645\qquad 95\%\to 1.96\qquad 99\%\to 2.575$$
+:::
+
+### Applet · The critical value {.unnumbered}
+
+::: {#panel-valor-critico .applet-panel data-applet-est7="valorCritico"}
+:::
+
+## Reading an interval backwards
+
+If you are given the interval $(a;\ b)$, two operations recover everything:
+
+$$\text{point estimate}=\frac{a+b}{2},\qquad E=\frac{b-a}{2}.$$
+
+### Worked example: the return on some investments {.unnumbered}
+
+**Problem.** A study states, with 95% confidence, that the mean annual return of a certain type of fund lies in the interval $(-1.5\%;\ 6.5\%)$. Find the point estimate and the maximum error, and interpret them.
+
+**Step 1.** Centre: $\dfrac{-1.5+6.5}{2}=2.5$, that is, $2.5\%$.
+
+**Step 2.** Maximum error: $E=\dfrac{6.5-(-1.5)}{2}=4$ points.
+
+**Step 3.** If we take 2.5% as the mean return, the maximum error, with that confidence, is 4 points.
+
+**Critical reading.** The interval **contains 0**: we cannot even be sure that, on average, money is made. An interval can be correctly calculated and still be too wide to decide anything.
+
+### Applet · Reading an interval backwards {.unnumbered}
+
+::: {#panel-leer-intervalo .applet-panel data-applet-est7="leerIntervalo"}
+:::
+
+## What the 95% means
+
+Once calculated, a particular interval **either contains $\mu$ or it does not**. $\mu$ is a fixed number; what changes at random is the sample, and with it the ends of the interval.
+
+::: {.callout-note}
+## Correct interpretation
+
+“I have used a method that, applied to many samples, produces intervals that contain $\mu$ in 95% of cases”.
+
+The confidence is a property **of the method**, not of this particular interval.
+:::
+
+::: {.callout-warning}
+## A very common phrase
+
+Many books and exam questions write “the probability that $\mu$ is between $a$ and $b$ is 0.95”. It is a shorthand: understand it as the sentence above. If you are asked to give reasons, use the interpretation in terms of the method.
+:::
+
+### Applet · What does 95% mean? {.unnumbered}
+
+::: {#panel-cobertura .applet-panel data-applet-est7="cobertura"}
+:::
+
+## Reliability versus precision
+
+What if we ask for 100% confidence? The critical value would be infinite and the interval $(-\infty;\ +\infty)$: totally safe and totally useless.
+
+- **More confidence** ⇒ **wider** interval (less precise).
+- **More precision** ⇒ **less confidence**.
+- To improve both at once you must **increase $n$**.
+
+## Activities with solutions {.unnumbered}
+
+**1.** Calculate the critical value for a 92% confidence level.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\alpha=0.08$, $\alpha/2=0.04$ and we look for $P(Z<z)=0.96$. The closest value in the table is $\Phi(1.75)=0.9599$: $z_{\alpha/2}=1.75$.
+:::
+
+**2.** The confidence interval for a mean is $(23.6;\ 26.4)$. What are the point estimate and the maximum error?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Centre: $\dfrac{23.6+26.4}{2}=25$. Maximum error: $E=\dfrac{26.4-23.6}{2}=1.4$.
+:::
+
+**3.** Which significance level corresponds to 99% confidence?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\alpha=1-0.99=0.01$, and each tail keeps $0.005$.
+:::
+
+**4.** Someone claims: “there is a 95% probability that the mean is 45”. Correct the sentence.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+It has two mistakes. An interval says nothing about a particular value such as 45, and the confidence refers to the method, not to $\mu$. Correct: “the method used produces intervals that contain $\mu$ in 95% of samples”.
+:::
+
+## Quick review
+
+- $CI=\text{estimate}\pm E$, with $E=z_{\alpha/2}\cdot$ standard error.
+- Critical value: $P(Z<z_{\alpha/2})=1-\alpha/2$.
+- Centre $=\dfrac{a+b}{2}$; $E=\dfrac{b-a}{2}$.
+- The 95% describes **the method**.

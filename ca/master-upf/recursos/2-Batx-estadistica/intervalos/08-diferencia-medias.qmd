@@ -1,0 +1,184 @@
+---
+title: "Tema 7.8 Interval per a la diferència de mitjanes"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 08-diferencia-medias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Interval de confiança per a la diferència de mitjanes de dues poblacions, com s'interpreta si conté el zero, per què no n'hi ha prou de mirar si dos intervals se superposen i quina mida de mostra cal, amb exemples, activitats amb solució i tres applets."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Moltes preguntes d'investigació no són «quant val la mitjana?», sinó «són **diferents** aquests dos grups?».
+
+- Dura més una bateria que una altra?
+- S'aprèn millor amb un mètode o amb un altre?
+- Si a les mostres hi ha diferència, n'hi ha a les poblacions?
+
+::: {.callout-important}
+## Què hi aprendràs
+
+1. L'interval de confiança per a $\mu_1-\mu_2$.
+2. La **regla del zero** per treure conclusions.
+3. Per què **no** s'han de comparar dos intervals per separat.
+:::
+
+## La fórmula
+
+Amb dues mostres **independents** de mides $n_1$ i $n_2$:
+
+$$\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right).$$
+
+Fent els mateixos quatre passos que per a la mitjana:
+
+::: {.callout-note}
+## Interval de confiança per a la diferència de mitjanes
+
+$$IC_{1-\alpha}(\mu_1-\mu_2)=(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$$
+
+Val si les dues poblacions són normals o si les dues mostres superen els 30 elements.
+:::
+
+Si no es coneixen les $\sigma$ i les dues mostres són grans, se substitueixen per les quasidesviacions $s_1$ i $s_2$.
+
+::: {.callout-warning}
+## Tres errors de càlcul freqüents
+
+1. Dins de l'arrel hi van les **variàncies**: si $\sigma=3$, s'hi posa 9.
+2. Les variàncies **se sumen**, encara que les mitjanes es restin.
+3. Cada variància es divideix entre **la seva** mida de mostra.
+:::
+
+## La regla del zero
+
+Si $\mu_1=\mu_2$, la diferència $\mu_1-\mu_2$ val 0. Per això cal mirar on queda el **0** respecte de l'interval:
+
+| Cas | L'interval… | Conclusió |
+|:---:|---|---|
+| A | és tot sencer a la dreta del 0 | $\mu_1>\mu_2$ amb confiança $1-\alpha$ |
+| B | conté el 0 | No hi ha prou evidència de diferència |
+| C | és tot sencer a l'esquerra del 0 | $\mu_1<\mu_2$ amb confiança $1-\alpha$ |
+
+::: {.callout-note}
+## «No es pot afirmar» no és «són iguals»
+
+En el cas B pot passar que les mitjanes sí que siguin diferents i que la mostra sigui massa petita per detectar-ho.
+:::
+
+### Applet · Interval per a la diferència de mitjanes {.unnumbered}
+
+::: {#panel-ic-diferencia .applet-panel data-applet-est7="icDiferencia"}
+:::
+
+### Exemple resolt: dos mètodes d'estudi {.unnumbered}
+
+**Enunciat.** En un examen, 80 alumnes que van repassar amb un mètode A treuen de mitjana un 6,4; uns altres 70, amb un mètode B, un 5,9. Les desviacions típiques poblacionals són 1,6 i 1,8. Troba l'interval al 95 % per a la diferència i treu-ne una conclusió.
+
+**Pas 1.** $\bar x_1-\bar x_2=6{,}4-5{,}9=0{,}5$.
+
+**Pas 2.** Error típic: $\sqrt{\dfrac{1{,}6^2}{80}+\dfrac{1{,}8^2}{70}}\approx 0{,}2798$.
+
+**Pas 3.** $E=1{,}96\cdot 0{,}2798\approx 0{,}548$.
+
+**Pas 4.** $IC=(-0{,}048;\ 1{,}048)$.
+
+**Conclusió.** Conté el 0 (cas B): amb aquestes mostres no es pot afirmar que un mètode sigui millor.
+
+### Exemple resolt: amb mostres deu vegades més grans {.unnumbered}
+
+**Enunciat.** Repeteix l'exemple amb 800 i 700 alumnes.
+
+L'error típic baixa a $\sqrt{\dfrac{2{,}56}{800}+\dfrac{3{,}24}{700}}\approx 0{,}0885$, $E\approx 0{,}173$ i $IC=(0{,}327;\ 0{,}673)$.
+
+**Conclusió.** Ara és el cas A: el mètode A dona més bones notes.
+
+::: {.callout-tip}
+## Significatiu no és el mateix que important
+
+La mateixa diferència de 0,5 punts passa de «no detectable» a «clara» només perquè augmenta la mostra. Les matemàtiques diuen si es pot descartar l'atzar; decidir si mig punt **importa** és una altra pregunta.
+:::
+
+## No comparis dos intervals separats
+
+Una drecera molt habitual és calcular un interval per a cada grup i dir que «com que se superposen, no hi ha diferència». **És incorrecte.**
+
+El motiu: en mirar la superposició se sumen els dos errors, $E_1+E_2$, i l'error de la diferència és més petit, perquè $\sqrt{a+b}<\sqrt a+\sqrt b$.
+
+### Exemple resolt: dos tipus de bateria {.unnumbered}
+
+**Enunciat.** La bateria A dura de mitjana 252 min ($\sigma=18$, $n=60$) i la B, 244 min ($\sigma=20$, $n=60$). Hi ha diferència al 95 %?
+
+**Per separat:** A dona $(247{,}45;\ 256{,}55)$ i B dona $(238{,}94;\ 249{,}06)$. Se superposen.
+
+**La diferència:** $8\pm 1{,}96\sqrt{\dfrac{18^2}{60}+\dfrac{20^2}{60}}=8\pm 6{,}81$, és a dir, $(1{,}19;\ 14{,}81)$.
+
+**Conclusió.** No conté el 0: **sí** que hi ha diferència, encara que els intervals separats se superposin.
+
+### Applet · Comparar dos intervals o un? {.unnumbered}
+
+::: {#panel-solapamiento .applet-panel data-applet-est7="solapamiento"}
+:::
+
+## Mida de les mostres
+
+Amb dues mostres de la mateixa mida $n$:
+
+$$E=z_{\alpha/2}\sqrt{\frac{\sigma_1^2+\sigma_2^2}{n}}\quad\Longrightarrow\quad n\ge\frac{z_{\alpha/2}^2\,(\sigma_1^2+\sigma_2^2)}{E^2}.$$
+
+Per exemple, amb $\sigma_1=1{,}6$, $\sigma_2=1{,}8$, $E=0{,}3$ i 95 %: $n\ge 247{,}6$, és a dir, **248 a cada mostra**.
+
+### Applet · Mida de cada mostra {.unnumbered}
+
+::: {#panel-tam-diferencia .applet-panel data-applet-est7="tamDiferencia"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Dues mostres de 100 persones: mitjanes d'alçada 172 i 169 cm, amb $\sigma_1=10$ i $\sigma_2=11$. Troba l'interval al 95 % i treu-ne una conclusió.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=1{,}96\sqrt{1+1{,}21}\approx 2{,}91$: $IC=(0{,}09;\ 5{,}91)$. Cas A: la primera població és més alta de mitjana.
+:::
+
+**2.** El trajecte mitjà amb bus és de 22 min ($\sigma=6$, $n=40$) en un barri i de 27 min ($\sigma=7$, $n=45$) en un altre. Troba l'interval al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=1{,}96\sqrt{\dfrac{36}{40}+\dfrac{49}{45}}\approx 2{,}76$: $IC=(-7{,}76;\ -2{,}24)$. Cas C: al primer barri es triga menys.
+:::
+
+**3.** Amb $\sigma_1=\sigma_2=3$, quina mida cal a cada mostra per a un error màxim de 0,5 al 95 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\dfrac{1{,}96^2\cdot 18}{0{,}25}\approx 276{,}6$: 277 a cadascuna.
+:::
+
+**4.** Per què no n'hi ha prou de veure si dos intervals se superposen?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Perquè aquest criteri suma els dos errors i és més exigent que el correcte. Cal construir l'interval de la diferència i aplicar la regla del zero.
+:::
+
+## Repàs ràpid
+
+- $(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$.
+- Conté el 0? No hi ha evidència de diferència.
+- Un sol interval: el de la diferència.

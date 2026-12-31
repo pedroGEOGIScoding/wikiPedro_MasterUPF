@@ -1,0 +1,184 @@
+---
+title: "Topic 7.8 Interval for a difference of means"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 08-diferencia-medias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Confidence interval for the difference of the means of two populations, how to interpret whether it contains zero, why it is not enough to check whether two intervals overlap and what sample size is needed, with examples, activities with solutions and three applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Many research questions are not “what is the mean?” but “are these two groups **different**?”.
+
+- Does one battery last longer than another?
+- Do people learn better with one method or with another?
+- If there is a difference in the samples, is there one in the populations?
+
+::: {.callout-important}
+## What you will learn here
+
+1. The confidence interval for $\mu_1-\mu_2$.
+2. The **zero rule** for drawing conclusions.
+3. Why you must **not** compare two separate intervals.
+:::
+
+## The formula
+
+With two **independent** samples of sizes $n_1$ and $n_2$:
+
+$$\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right).$$
+
+Following the same four steps as for the mean:
+
+::: {.callout-note}
+## Confidence interval for a difference of means
+
+$$CI_{1-\alpha}(\mu_1-\mu_2)=(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$$
+
+It holds if both populations are normal or both samples have more than 30 elements.
+:::
+
+If the $\sigma$ values are unknown and both samples are large, they are replaced by the quasi-standard deviations $s_1$ and $s_2$.
+
+::: {.callout-warning}
+## Three frequent calculation mistakes
+
+1. The **variances** go inside the square root: if $\sigma=3$, you put 9.
+2. The variances **are added**, even though the means are subtracted.
+3. Each variance is divided by **its own** sample size.
+:::
+
+## The zero rule
+
+If $\mu_1=\mu_2$, the difference $\mu_1-\mu_2$ equals 0. That is why you must look at where **0** lies relative to the interval:
+
+| Case | The interval… | Conclusion |
+|:---:|---|---|
+| A | is entirely to the right of 0 | $\mu_1>\mu_2$ with confidence $1-\alpha$ |
+| B | contains 0 | There is not enough evidence of a difference |
+| C | is entirely to the left of 0 | $\mu_1<\mu_2$ with confidence $1-\alpha$ |
+
+::: {.callout-note}
+## “We cannot state it” is not “they are equal”
+
+In case B the means may well be different and the sample too small to detect it.
+:::
+
+### Applet · Interval for a difference of means {.unnumbered}
+
+::: {#panel-ic-diferencia .applet-panel data-applet-est7="icDiferencia"}
+:::
+
+### Worked example: two study methods {.unnumbered}
+
+**Problem.** In an exam, 80 students who revised with method A score 6.4 on average; another 70, with method B, 5.9. The population standard deviations are 1.6 and 1.8. Find the 95% interval for the difference and draw a conclusion.
+
+**Step 1.** $\bar x_1-\bar x_2=6.4-5.9=0.5$.
+
+**Step 2.** Standard error: $\sqrt{\dfrac{1.6^2}{80}+\dfrac{1.8^2}{70}}\approx 0.2798$.
+
+**Step 3.** $E=1.96\cdot 0.2798\approx 0.548$.
+
+**Step 4.** $CI=(-0.048;\ 1.048)$.
+
+**Conclusion.** It contains 0 (case B): with these samples we cannot state that one method is better.
+
+### Worked example: with samples ten times larger {.unnumbered}
+
+**Problem.** Repeat the example with 800 and 700 students.
+
+The standard error drops to $\sqrt{\dfrac{2.56}{800}+\dfrac{3.24}{700}}\approx 0.0885$, $E\approx 0.173$ and $CI=(0.327;\ 0.673)$.
+
+**Conclusion.** Now it is case A: method A gives better marks.
+
+::: {.callout-tip}
+## Significant is not the same as important
+
+The same difference of 0.5 points goes from “not detectable” to “clear” just by increasing the sample. Mathematics tells you whether chance can be ruled out; deciding whether half a point **matters** is another question.
+:::
+
+## Do not compare two separate intervals
+
+A very common shortcut is to calculate an interval for each group and say that “since they overlap, there is no difference”. **This is wrong.**
+
+The reason: when you look at the overlap the two errors are added, $E_1+E_2$, and the error of the difference is smaller, because $\sqrt{a+b}<\sqrt a+\sqrt b$.
+
+### Worked example: two types of battery {.unnumbered}
+
+**Problem.** Battery A lasts 252 min on average ($\sigma=18$, $n=60$) and battery B, 244 min ($\sigma=20$, $n=60$). Is there a difference at 95%?
+
+**Separately:** A gives $(247.45;\ 256.55)$ and B gives $(238.94;\ 249.06)$. They overlap.
+
+**The difference:** $8\pm 1.96\sqrt{\dfrac{18^2}{60}+\dfrac{20^2}{60}}=8\pm 6.81$, that is, $(1.19;\ 14.81)$.
+
+**Conclusion.** It does not contain 0: there **is** a difference, even though the separate intervals overlap.
+
+### Applet · Compare two intervals or one? {.unnumbered}
+
+::: {#panel-solapamiento .applet-panel data-applet-est7="solapamiento"}
+:::
+
+## Sample sizes
+
+With two samples of the same size $n$:
+
+$$E=z_{\alpha/2}\sqrt{\frac{\sigma_1^2+\sigma_2^2}{n}}\quad\Longrightarrow\quad n\ge\frac{z_{\alpha/2}^2\,(\sigma_1^2+\sigma_2^2)}{E^2}.$$
+
+For example, with $\sigma_1=1.6$, $\sigma_2=1.8$, $E=0.3$ and 95%: $n\ge 247.6$, that is, **248 in each sample**.
+
+### Applet · Size of each sample {.unnumbered}
+
+::: {#panel-tam-diferencia .applet-panel data-applet-est7="tamDiferencia"}
+:::
+
+## Activities with solutions {.unnumbered}
+
+**1.** Two samples of 100 people: mean heights 172 and 169 cm, with $\sigma_1=10$ and $\sigma_2=11$. Find the 95% interval and draw a conclusion.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=1.96\sqrt{1+1.21}\approx 2.91$: $CI=(0.09;\ 5.91)$. Case A: the first population is taller on average.
+:::
+
+**2.** The mean bus journey is 22 min ($\sigma=6$, $n=40$) in one neighbourhood and 27 min ($\sigma=7$, $n=45$) in another. Find the 95% interval.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$E=1.96\sqrt{\dfrac{36}{40}+\dfrac{49}{45}}\approx 2.76$: $CI=(-7.76;\ -2.24)$. Case C: journeys are shorter in the first neighbourhood.
+:::
+
+**3.** With $\sigma_1=\sigma_2=3$, what size is needed in each sample for a maximum error of 0.5 at 95%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\dfrac{1.96^2\cdot 18}{0.25}\approx 276.6$: 277 in each one.
+:::
+
+**4.** Why is it not enough to see whether two intervals overlap?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Because that criterion adds the two errors and is stricter than the correct one. You have to build the interval for the difference and apply the zero rule.
+:::
+
+## Quick review
+
+- $(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$.
+- Does it contain 0? There is no evidence of a difference.
+- Only one interval: the one for the difference.

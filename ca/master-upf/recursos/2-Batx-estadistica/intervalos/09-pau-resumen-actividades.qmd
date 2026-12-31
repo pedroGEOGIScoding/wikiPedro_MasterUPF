@@ -1,0 +1,244 @@
+---
+title: "Tema 7.9 PAU, resum i activitats"
+subtitle: "Estadística · 2n de Batxillerat — Intervals de confiança"
+filename: 09-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Formulari del tema, com triar la fórmula, protocol per a la PAU, dotze exercicis amb solució, activitats de pensament crític i taula de la normal estàndard."
+categories: [probabilitat, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Aquest apartat reuneix les fórmules del tema, un protocol per resoldre problemes, exercicis graduats i la taula de la normal.
+
+::: {.callout-important}
+## Què hi trobaràs
+
+1. El formulari i els valors crítics.
+2. Com triar la fórmula i un protocol per als problemes de la PAU.
+3. Dotze exercicis amb solució, activitats de pensament crític i la taula $N(0,1)$.
+:::
+
+## Formulari
+
+Tots els intervals tenen la forma **estimació ± $E$**, amb $E=z_{\alpha/2}\cdot$ error típic.
+
+| S'estima | Interval | Mida de la mostra |
+|---|:---:|:---:|
+| Mitjana, $\sigma$ coneguda | $\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$ | $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$ |
+| Mitjana, amb $\sigma_x$ de la mostra | $\bar x\pm z_{\alpha/2}\dfrac{\sigma_x}{\sqrt{n-1}}$ | $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma_x}{E}\right)^2$ |
+| Proporció | $\hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p\hat q}{n}}$ | $n\ge\dfrac{z_{\alpha/2}^2\,\hat p\hat q}{E^2}$ |
+| Proporció, sense informació | — | $n\ge\dfrac{z_{\alpha/2}^2}{4E^2}$ |
+| Diferència de mitjanes | $(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}$ | $n\ge\dfrac{z_{\alpha/2}^2(\sigma_1^2+\sigma_2^2)}{E^2}$ |
+
+En la mida de la mostra amb $\sigma$ desconeguda, $\sigma_x$ és la d'un estudi previ o d'una mostra pilot.
+
+**Problemes inversos:** centre $=\dfrac{a+b}{2}$, $E=\dfrac{b-a}{2}$, $z_{\alpha/2}=\dfrac{E}{\text{error típic}}$.
+
+| Confiança | 80\ % | 90\ % | 95\ % | 96\ % | 97\ % | 98\ % | 99\ % |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $z_{\alpha/2}$ | 1,28 | 1,645 | 1,96 | 2,05 | 2,17 | 2,33 | 2,575 |
+
+## Quina fórmula toca?
+
+| Pregunta que et fas | Resposta | Què fer servir |
+|---|---|---|
+| Cada individu és un sí o un no? | Sí | Proporció |
+| Es comparen dos grups? | Sí | Diferència de mitjanes |
+| Es mesura una quantitat en un sol grup? | Sí | Mitjana |
+| Demanen quantes dades calen? | Sí | Aïllar $n$ d'$E$ |
+| Donen l'interval i demanen alguna cosa? | Sí | Problema invers |
+
+Per a la mitjana, decideix a més **de qui** és la desviació típica: de la població ($\sqrt n$) o de la mostra ($\sqrt{n-1}$).
+
+### Applet · Quina fórmula toca? {.unnumbered}
+
+::: {#panel-que-formula .applet-panel data-applet-est7="queFormula"}
+:::
+
+## Protocol per a la PAU
+
+1. Decideix **què s'estima**: mitjana, proporció o diferència.
+2. Anota les dades amb el seu símbol: $\bar x$ o $\hat p$, $\sigma$, $\sigma_x$, $n$, $1-\alpha$, $E$.
+3. Comprova i **escriu** les condicions: població normal, $n>30$, o $n\hat p>5$ i $n\hat q>5$.
+4. Obtén $z_{\alpha/2}$ de la taula.
+5. Calcula l'error típic i l'error màxim $E$.
+6. Escriu l'interval.
+7. **Interpreta'l** en el context, en percentatge si ho demanen.
+8. Si demanen $n$, aïlla'l i arrodoneix **cap amunt**.
+
+### Applet · Entrenador de problemes {.unnumbered}
+
+::: {#panel-entrenador7 .applet-panel data-applet-est7="entrenadorPAU7"}
+:::
+
+## Exercicis proposats {.unnumbered}
+
+**E1.** De 200 persones, 58 llegeixen la premsa al mòbil. Estima la proporció i comprova les condicions.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\hat p=\dfrac{58}{200}=0{,}29$; $n\hat p=58>5$ i $n\hat q=142>5$.
+:::
+
+**E2.** El pes d'unes peces té $\sigma=6$ g. En 90 peces la mitjana és de 152 g. Troba l'interval al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=1{,}96\cdot\dfrac{6}{\sqrt{90}}\approx 1{,}24$: $IC=(150{,}76;\ 153{,}24)$ g.
+:::
+
+**E3.** En 65 trucades la mitjana és de 4,2 min i la desviació típica de la mostra, d'1,6 min. Troba l'interval al 90 %.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Error típic: $\dfrac{1{,}6}{\sqrt{64}}=0{,}2$. $E=1{,}645\cdot 0{,}2=0{,}329$: $IC=(3{,}871;\ 4{,}529)$ min.
+:::
+
+**E4.** La durada d'una bombeta té $\sigma=30$ h. Quantes se n'han d'assajar per a un error màxim de 5 h al 98 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\left(\dfrac{2{,}33\cdot 30}{5}\right)^2\approx 195{,}4$: 196 bombetes.
+:::
+
+**E5.** Amb $n=100$ i $\sigma=10$ es va obtenir $(48{,}04;\ 51{,}96)$. Troba $\bar x$ i el nivell de confiança.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\bar x=50$, $E=1{,}96$ i l'error típic és 1: $z_{\alpha/2}=1{,}96$, confiança del 95 %.
+:::
+
+**E6.** Un interval al 95 % per a una mitjana és $(7{,}31;\ 8{,}29)$, amb $\sigma=2$. Quina mida tenia la mostra?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=0{,}49$ i $n=\left(\dfrac{1{,}96\cdot 2}{0{,}49}\right)^2=8^2=64$.
+:::
+
+**E7.** De 700 llars, 203 tenen bomba de calor. Troba l'interval al 95 % per a la proporció.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\hat p=0{,}29$, $E=1{,}96\sqrt{\dfrac{0{,}29\cdot 0{,}71}{700}}\approx 0{,}0336$: $IC=(0{,}2564;\ 0{,}3236)$.
+:::
+
+**E8.** Sense informació prèvia, quina mostra garanteix un error màxim de 3 punts al 99 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\dfrac{2{,}575^2}{4\cdot 0{,}03^2}\approx 1841{,}8$: 1842 persones.
+:::
+
+**E9.** Fent servir la proporció de l'exercici E7, quina mostra cal per a un error màxim de 2,5 punts al 95 %?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$n\ge\dfrac{1{,}96^2\cdot 0{,}29\cdot 0{,}71}{0{,}025^2}\approx 1265{,}6$: 1266 llars.
+:::
+
+**E10.** 100 joves que fan servir el mòbil al llit dormen de mitjana 402 min ($s=55$); 90 que no el fan servir, 428 min ($s=48$). Troba l'interval al 95 % per a la diferència i treu-ne una conclusió.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Diferència: $-26$ min. $E=1{,}96\sqrt{\dfrac{55^2}{100}+\dfrac{48^2}{90}}\approx 14{,}65$: $IC=(-40{,}65;\ -11{,}35)$. No conté el 0: els primers dormen menys de mitjana. Com que no és un experiment, no demostra que el mòbil en sigui la causa.
+:::
+
+**E11.** Un interval per a una proporció, amb $n=400$ i $\hat p=0{,}5$, és $(0{,}455;\ 0{,}545)$. Amb quin nivell de confiança s'ha fet?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$E=0{,}045$ i l'error típic és 0,025: $z_{\alpha/2}=1{,}8$. $1-\alpha=2\cdot 0{,}9641-1=0{,}9282$: un 92,82 %.
+:::
+
+**E12.** Amb 50 000 participants, la diferència de pes mitjà entre dos grups és $(0{,}02;\ 0{,}14)$ kg. És un resultat rellevant?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No conté el 0, així que la diferència és detectable, però com a molt és de 140 grams: a la pràctica és irrellevant. Amb mostres enormes es detecten diferències diminutes.
+:::
+
+## Pensament crític {.unnumbered}
+
+1. **La precisió inútil.** Un interval per a la rendibilitat va de −2 % a 8 %. Està ben calculat. Serveix per decidir?
+2. **D'on surten les dades?** Una enquesta sobre transport feta en una estació de metro a 3 000 persones. Quin biaix té? L'arregla enquestar-ne 30 000?
+3. **El titular.** Busca una notícia amb una enquesta i la seva fitxa tècnica. La «pujada» que anuncia és més gran que el marge de la diferència?
+4. **La frase.** Explica a un company per què un 95 % de confiança no vol dir que el 95 % de les dades siguin dins de l'interval.
+5. **El cost.** Per passar de ±3 a ±1 punts, per quant cal multiplicar la mostra? Val la pena?
+
+## Taula de la normal estàndard {#normal-estandar}
+
+Valors de $\Phi(z)=P(Z\le z)$. La fila dona les unitats i les dècimes de $z$; la columna, les centèsimes.
+
+::: {.tabla-normal}
+
+| $z$ | 0,00 | 0,01 | 0,02 | 0,03 | 0,04 | 0,05 | 0,06 | 0,07 | 0,08 | 0,09 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0,0** | 0,5000 | 0,5040 | 0,5080 | 0,5120 | 0,5160 | 0,5199 | 0,5239 | 0,5279 | 0,5319 | 0,5359 |
+| **0,1** | 0,5398 | 0,5438 | 0,5478 | 0,5517 | 0,5557 | 0,5596 | 0,5636 | 0,5675 | 0,5714 | 0,5753 |
+| **0,2** | 0,5793 | 0,5832 | 0,5871 | 0,5910 | 0,5948 | 0,5987 | 0,6026 | 0,6064 | 0,6103 | 0,6141 |
+| **0,3** | 0,6179 | 0,6217 | 0,6255 | 0,6293 | 0,6331 | 0,6368 | 0,6406 | 0,6443 | 0,6480 | 0,6517 |
+| **0,4** | 0,6554 | 0,6591 | 0,6628 | 0,6664 | 0,6700 | 0,6736 | 0,6772 | 0,6808 | 0,6844 | 0,6879 |
+| **0,5** | 0,6915 | 0,6950 | 0,6985 | 0,7019 | 0,7054 | 0,7088 | 0,7123 | 0,7157 | 0,7190 | 0,7224 |
+| **0,6** | 0,7257 | 0,7291 | 0,7324 | 0,7357 | 0,7389 | 0,7422 | 0,7454 | 0,7486 | 0,7517 | 0,7549 |
+| **0,7** | 0,7580 | 0,7611 | 0,7642 | 0,7673 | 0,7704 | 0,7734 | 0,7764 | 0,7794 | 0,7823 | 0,7852 |
+| **0,8** | 0,7881 | 0,7910 | 0,7939 | 0,7967 | 0,7995 | 0,8023 | 0,8051 | 0,8078 | 0,8106 | 0,8133 |
+| **0,9** | 0,8159 | 0,8186 | 0,8212 | 0,8238 | 0,8264 | 0,8289 | 0,8315 | 0,8340 | 0,8365 | 0,8389 |
+| **1,0** | 0,8413 | 0,8438 | 0,8461 | 0,8485 | 0,8508 | 0,8531 | 0,8554 | 0,8577 | 0,8599 | 0,8621 |
+| **1,1** | 0,8643 | 0,8665 | 0,8686 | 0,8708 | 0,8729 | 0,8749 | 0,8770 | 0,8790 | 0,8810 | 0,8830 |
+| **1,2** | 0,8849 | 0,8869 | 0,8888 | 0,8907 | 0,8925 | 0,8944 | 0,8962 | 0,8980 | 0,8997 | 0,9015 |
+| **1,3** | 0,9032 | 0,9049 | 0,9066 | 0,9082 | 0,9099 | 0,9115 | 0,9131 | 0,9147 | 0,9162 | 0,9177 |
+| **1,4** | 0,9192 | 0,9207 | 0,9222 | 0,9236 | 0,9251 | 0,9265 | 0,9279 | 0,9292 | 0,9306 | 0,9319 |
+| **1,5** | 0,9332 | 0,9345 | 0,9357 | 0,9370 | 0,9382 | 0,9394 | 0,9406 | 0,9418 | 0,9429 | 0,9441 |
+| **1,6** | 0,9452 | 0,9463 | 0,9474 | 0,9484 | 0,9495 | 0,9505 | 0,9515 | 0,9525 | 0,9535 | 0,9545 |
+| **1,7** | 0,9554 | 0,9564 | 0,9573 | 0,9582 | 0,9591 | 0,9599 | 0,9608 | 0,9616 | 0,9625 | 0,9633 |
+| **1,8** | 0,9641 | 0,9649 | 0,9656 | 0,9664 | 0,9671 | 0,9678 | 0,9686 | 0,9693 | 0,9699 | 0,9706 |
+| **1,9** | 0,9713 | 0,9719 | 0,9726 | 0,9732 | 0,9738 | 0,9744 | 0,9750 | 0,9756 | 0,9761 | 0,9767 |
+| **2,0** | 0,9772 | 0,9778 | 0,9783 | 0,9788 | 0,9793 | 0,9798 | 0,9803 | 0,9808 | 0,9812 | 0,9817 |
+| **2,1** | 0,9821 | 0,9826 | 0,9830 | 0,9834 | 0,9838 | 0,9842 | 0,9846 | 0,9850 | 0,9854 | 0,9857 |
+| **2,2** | 0,9861 | 0,9864 | 0,9868 | 0,9871 | 0,9875 | 0,9878 | 0,9881 | 0,9884 | 0,9887 | 0,9890 |
+| **2,3** | 0,9893 | 0,9896 | 0,9898 | 0,9901 | 0,9904 | 0,9906 | 0,9909 | 0,9911 | 0,9913 | 0,9916 |
+| **2,4** | 0,9918 | 0,9920 | 0,9922 | 0,9925 | 0,9927 | 0,9929 | 0,9931 | 0,9932 | 0,9934 | 0,9936 |
+| **2,5** | 0,9938 | 0,9940 | 0,9941 | 0,9943 | 0,9945 | 0,9946 | 0,9948 | 0,9949 | 0,9951 | 0,9952 |
+| **2,6** | 0,9953 | 0,9955 | 0,9956 | 0,9957 | 0,9959 | 0,9960 | 0,9961 | 0,9962 | 0,9963 | 0,9964 |
+| **2,7** | 0,9965 | 0,9966 | 0,9967 | 0,9968 | 0,9969 | 0,9970 | 0,9971 | 0,9972 | 0,9973 | 0,9974 |
+| **2,8** | 0,9974 | 0,9975 | 0,9976 | 0,9977 | 0,9977 | 0,9978 | 0,9979 | 0,9979 | 0,9980 | 0,9981 |
+| **2,9** | 0,9981 | 0,9982 | 0,9982 | 0,9983 | 0,9984 | 0,9984 | 0,9985 | 0,9985 | 0,9986 | 0,9986 |
+
+:::
+
+## Tancament del tema
+
+Amb aquest tema es completa el viatge d'anada i tornada:
+
+$$\text{tema 6: població}\longrightarrow\text{mostra}\qquad\qquad\text{tema 7: mostra}\longrightarrow\text{població}$$
+
+Ja pots donar una estimació, posar-hi un marge, dir amb quina confiança i reconèixer quan un nombre ben calculat no val perquè la mostra està mal triada.
+
+### Applet · Mapa del tema {.unnumbered}
+
+::: {#panel-mapa-tema7 .applet-panel data-applet-est7="mapaTema7"}
+:::

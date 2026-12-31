@@ -1,0 +1,155 @@
+---
+title: "Topic 7.5 Error and sample size"
+subtitle: "Statistics · 2nd Baccalaureate — Confidence intervals"
+filename: 05-error-tamano-muestra
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Maximum admissible error, minimum sample size to estimate a mean, reverse problems about the confidence level and diminishing returns, with examples, activities with solutions and three applets."
+categories: [probability, 2 Batx, Statistics]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Before measuring anything, whoever designs a study usually says: “I want to be off by 3 minutes at most”.
+
+- How many people need to be measured?
+- How much does it cost to halve the error?
+- If you are only given the interval, can you find out the confidence?
+
+::: {.callout-important}
+## What you will learn here
+
+1. What the **maximum error** depends on.
+2. To calculate the **minimum sample size**.
+3. To solve **reverse problems**: confidence level or size from the interval.
+:::
+
+## What the error depends on
+
+$$E=z_{\alpha/2}\,\frac{\sigma}{\sqrt n}$$
+
+| If this increases… | The error $E$… |
+|---|---|
+| The confidence level $1-\alpha$ | Increases |
+| The standard deviation $\sigma$ | Increases |
+| The sample size $n$ | Decreases |
+
+Of the three, the one we can usually control is $n$.
+
+## The minimum sample size
+
+We want the error not to exceed a value $E$:
+
+$$z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\le E\quad\Longrightarrow\quad \sqrt n\ge\frac{z_{\alpha/2}\,\sigma}{E}\quad\Longrightarrow\quad n\ge\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.$$
+
+::: {.callout-warning}
+## Always round up
+
+Take the **first integer** that satisfies the condition. Even if you get 24.01, the answer is 25: with 24 the error would be larger than requested.
+:::
+
+### Applet · How much data do I need? {.unnumbered}
+
+::: {#panel-tam-media .applet-panel data-applet-est7="tamMedia"}
+:::
+
+### Worked example: journey time {.unnumbered}
+
+**Problem.** The standard deviation of the journey time is 12 minutes. What sample is needed to estimate the mean with a maximum error of 3 minutes and 95% confidence?
+
+**Step 1.** $\sigma=12$, $E=3$, $z_{\alpha/2}=1.96$.
+
+**Step 2.** $n\ge\left(\dfrac{1.96\cdot 12}{3}\right)^2=(7.84)^2\approx 61.47$.
+
+**Step 3.** $n=62$ people at least.
+
+## Reverse problems
+
+From an interval you can recover the missing data. First, $\bar x$ is the centre and $E$ is half the width. Then solve for what is asked in $E=z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$.
+
+$$z_{\alpha/2}=\frac{E\sqrt n}{\sigma},\qquad \sigma=\frac{E\sqrt n}{z_{\alpha/2}},\qquad n=\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.$$
+
+### Worked example: with what confidence? {.unnumbered}
+
+**Problem.** With 144 values and $\sigma=9$ an interval was given with maximum error 1.5. What is the confidence level?
+
+**Step 1.** $z_{\alpha/2}=\dfrac{1.5\cdot\sqrt{144}}{9}=2$.
+
+**Step 2.** In the table, $P(Z<2)=0.9772$.
+
+**Step 3.** Each tail is $1-0.9772=0.0228$, so $\alpha=2\cdot 0.0228=0.0456$.
+
+**Step 4.** $1-\alpha=0.9544$: a confidence of 95.44%.
+
+### Applet · With what confidence was it done? {.unnumbered}
+
+::: {#panel-nivel .applet-panel data-applet-est7="nivelConfianza"}
+:::
+
+## It costs more every time
+
+Since $E$ is inversely proportional to $\sqrt n$, **to divide the error by 2 you must multiply the sample by 4**. With $\sigma=12$ and 95% confidence:
+
+| $n$ | 25 | 100 | 400 | 1600 | 6400 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| $E$ | 4.70 | 2.35 | 1.18 | 0.59 | 0.29 |
+| Relative cost | ×1 | ×4 | ×16 | ×64 | ×256 |
+
+### Applet · It costs more every time {.unnumbered}
+
+::: {#panel-rendimientos .applet-panel data-applet-est7="rendimientos"}
+:::
+
+## Critical thinking: does more data fix everything? {.unnumbered}
+
+Increasing $n$ reduces the error due to chance, but **it does not correct a bias**. A survey on reading habits given to 5,000 people leaving a library will produce a very narrow interval… around a wrong value.
+
+## Activities with solutions {.unnumbered}
+
+**1.** With $\sigma=35$ ml, what sample is needed to estimate the mean filling of some containers with a maximum error of 5 ml at 99%?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$n\ge\left(\dfrac{2.575\cdot 35}{5}\right)^2\approx 324.9$: 325 containers are needed.
+:::
+
+**2.** The **width** of the interval must not exceed 2, with $\sigma=7$ and 90% confidence. What is the minimum size?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+A width of 2 means $E=1$: $n\ge(1.645\cdot 7)^2\approx 132.6$, so $n=133$.
+:::
+
+**3.** With $n=100$ the error is 3. What will it be with $n=900$, changing nothing else?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The sample is multiplied by 9 and the error is divided by $\sqrt 9=3$: $E=1$.
+:::
+
+**4.** With $n=49$ and $\sigma=5$ the interval $(18.6;\ 21.4)$ was obtained. Find $\bar x$ and the confidence level.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\bar x=20$ and $E=1.4$. $z_{\alpha/2}=\dfrac{1.4\cdot 7}{5}=1.96$: a confidence of 95%.
+:::
+
+## Quick review
+
+- $n\ge\left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$, rounding **up**.
+- $E$ is **half** the width.
+- Half the error ⇒ four times the sample.

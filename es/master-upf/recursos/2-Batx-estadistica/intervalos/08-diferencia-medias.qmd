@@ -1,0 +1,184 @@
+---
+title: "Tema 7.8 Intervalo para la diferencia de medias"
+subtitle: "Estadística · 2.º de Bachillerato — Intervalos de confianza"
+filename: 08-diferencia-medias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Intervalo de confianza para la diferencia de medias de dos poblaciones, cómo interpretar si contiene el cero, por qué no basta con mirar si dos intervalos se solapan y qué tamaño de muestra hace falta, con ejemplos, actividades con solución y tres applets."
+categories: [probabilidad, 2 Batx, estadística]
+toc: true
+number-sections: true
+lightbox:
+  match: auto
+  effect: fade
+  desc-position: bottom
+  loop: false
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Muchas preguntas de investigación no son «¿cuánto vale la media?», sino «¿son **distintos** estos dos grupos?».
+
+- ¿Dura más una batería que otra?
+- ¿Se aprende mejor con un método o con otro?
+- Si en las muestras hay diferencia, ¿la hay en las poblaciones?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. El intervalo de confianza para $\mu_1-\mu_2$.
+2. La **regla del cero** para sacar conclusiones.
+3. Por qué **no** hay que comparar dos intervalos por separado.
+:::
+
+## La fórmula
+
+Con dos muestras **independientes** de tamaños $n_1$ y $n_2$:
+
+$$\bar X_1-\bar X_2\sim N\left(\mu_1-\mu_2;\ \sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right).$$
+
+Haciendo los mismos cuatro pasos que para la media:
+
+::: {.callout-note}
+## Intervalo de confianza para la diferencia de medias
+
+$$IC_{1-\alpha}(\mu_1-\mu_2)=(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$$
+
+Vale si las dos poblaciones son normales o las dos muestras superan los 30 elementos.
+:::
+
+Si no se conocen las $\sigma$ y las dos muestras son grandes, se sustituyen por las cuasidesviaciones $s_1$ y $s_2$.
+
+::: {.callout-warning}
+## Tres errores de cálculo frecuentes
+
+1. Dentro de la raíz van las **varianzas**: si $\sigma=3$, se pone 9.
+2. Las varianzas **se suman**, aunque las medias se resten.
+3. Cada varianza se divide entre **su** tamaño de muestra.
+:::
+
+## La regla del cero
+
+Si $\mu_1=\mu_2$, la diferencia $\mu_1-\mu_2$ vale 0. Por eso hay que mirar dónde queda el **0** respecto del intervalo:
+
+| Caso | El intervalo… | Conclusión |
+|:---:|---|---|
+| A | está entero a la derecha del 0 | $\mu_1>\mu_2$ con confianza $1-\alpha$ |
+| B | contiene el 0 | No hay evidencia suficiente de diferencia |
+| C | está entero a la izquierda del 0 | $\mu_1<\mu_2$ con confianza $1-\alpha$ |
+
+::: {.callout-note}
+## «No se puede afirmar» no es «son iguales»
+
+En el caso B puede que las medias sí sean distintas y que la muestra sea demasiado pequeña para detectarlo.
+:::
+
+### Applet · Intervalo para la diferencia de medias {.unnumbered}
+
+::: {#panel-ic-diferencia .applet-panel data-applet-est7="icDiferencia"}
+:::
+
+### Ejemplo resuelto: dos métodos de estudio {.unnumbered}
+
+**Enunciado.** En un examen, 80 alumnos que repasaron con un método A obtienen de media 6,4; otros 70, con un método B, 5,9. Las desviaciones típicas poblacionales son 1,6 y 1,8. Halla el intervalo al 95 % para la diferencia y concluye.
+
+**Paso 1.** $\bar x_1-\bar x_2=6{,}4-5{,}9=0{,}5$.
+
+**Paso 2.** Error típico: $\sqrt{\dfrac{1{,}6^2}{80}+\dfrac{1{,}8^2}{70}}\approx 0{,}2798$.
+
+**Paso 3.** $E=1{,}96\cdot 0{,}2798\approx 0{,}548$.
+
+**Paso 4.** $IC=(-0{,}048;\ 1{,}048)$.
+
+**Conclusión.** Contiene el 0 (caso B): con estas muestras no se puede afirmar que un método sea mejor.
+
+### Ejemplo resuelto: con muestras diez veces mayores {.unnumbered}
+
+**Enunciado.** Repite el ejemplo con 800 y 700 alumnos.
+
+El error típico baja a $\sqrt{\dfrac{2{,}56}{800}+\dfrac{3{,}24}{700}}\approx 0{,}0885$, $E\approx 0{,}173$ e $IC=(0{,}327;\ 0{,}673)$.
+
+**Conclusión.** Ahora es el caso A: el método A da mejores notas.
+
+::: {.callout-tip}
+## Significativo no es lo mismo que importante
+
+La misma diferencia de 0,5 puntos pasa de «no detectable» a «clara» solo por aumentar la muestra. Las matemáticas dicen si se puede descartar el azar; decidir si medio punto **importa** es otra pregunta.
+:::
+
+## No compares dos intervalos separados
+
+Un atajo muy habitual es calcular un intervalo para cada grupo y decir que «como se solapan, no hay diferencia». **Es incorrecto.**
+
+El motivo: al mirar el solapamiento se suman los dos errores, $E_1+E_2$, y el error de la diferencia es menor, porque $\sqrt{a+b}<\sqrt a+\sqrt b$.
+
+### Ejemplo resuelto: dos tipos de batería {.unnumbered}
+
+**Enunciado.** La batería A dura de media 252 min ($\sigma=18$, $n=60$) y la B, 244 min ($\sigma=20$, $n=60$). ¿Hay diferencia al 95 %?
+
+**Por separado:** A da $(247{,}45;\ 256{,}55)$ y B da $(238{,}94;\ 249{,}06)$. Se solapan.
+
+**La diferencia:** $8\pm 1{,}96\sqrt{\dfrac{18^2}{60}+\dfrac{20^2}{60}}=8\pm 6{,}81$, es decir, $(1{,}19;\ 14{,}81)$.
+
+**Conclusión.** No contiene el 0: **sí** hay diferencia, aunque los intervalos separados se solapen.
+
+### Applet · ¿Comparar dos intervalos o uno? {.unnumbered}
+
+::: {#panel-solapamiento .applet-panel data-applet-est7="solapamiento"}
+:::
+
+## Tamaño de las muestras
+
+Con dos muestras del mismo tamaño $n$:
+
+$$E=z_{\alpha/2}\sqrt{\frac{\sigma_1^2+\sigma_2^2}{n}}\quad\Longrightarrow\quad n\ge\frac{z_{\alpha/2}^2\,(\sigma_1^2+\sigma_2^2)}{E^2}.$$
+
+Por ejemplo, con $\sigma_1=1{,}6$, $\sigma_2=1{,}8$, $E=0{,}3$ y 95 %: $n\ge 247{,}6$, es decir, **248 en cada muestra**.
+
+### Applet · Tamaño de cada muestra {.unnumbered}
+
+::: {#panel-tam-diferencia .applet-panel data-applet-est7="tamDiferencia"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Dos muestras de 100 personas: medias de altura 172 y 169 cm, con $\sigma_1=10$ y $\sigma_2=11$. Halla el intervalo al 95 % y concluye.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E=1{,}96\sqrt{1+1{,}21}\approx 2{,}91$: $IC=(0{,}09;\ 5{,}91)$. Caso A: la primera población es más alta de media.
+:::
+
+**2.** El trayecto medio en bus es de 22 min ($\sigma=6$, $n=40$) en un barrio y 27 min ($\sigma=7$, $n=45$) en otro. Halla el intervalo al 95 %.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$E=1{,}96\sqrt{\dfrac{36}{40}+\dfrac{49}{45}}\approx 2{,}76$: $IC=(-7{,}76;\ -2{,}24)$. Caso C: en el primer barrio se tarda menos.
+:::
+
+**3.** Con $\sigma_1=\sigma_2=3$, ¿qué tamaño hace falta en cada muestra para un error máximo de 0,5 al 95 %?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$n\ge\dfrac{1{,}96^2\cdot 18}{0{,}25}\approx 276{,}6$: 277 en cada una.
+:::
+
+**4.** ¿Por qué no basta con ver si dos intervalos se solapan?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Porque ese criterio suma los dos errores y es más exigente que el correcto. Hay que construir el intervalo de la diferencia y aplicar la regla del cero.
+:::
+
+## Repaso rápido
+
+- $(\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$.
+- ¿Contiene el 0? No hay evidencia de diferencia.
+- Un solo intervalo: el de la diferencia.
