@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Correlación y Regresión · 2.º de Bachillerato</title>
+<meta name="description" content="Herramienta didáctica interactiva para estudiar estadística bidimensional: diagramas de dispersión, covarianza, correlación de Pearson, coeficiente de determinación y recta de regresión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. TOKENS DE DISEÑO  (continuidad visual con el Entrenador de Combinatoria)
+   ===================================================================== */
+:root{
+  --navy:#152744; --navy-soft:#22375c; --blue:#2563c9; --blue-ink:#1a4a9b;
+  --orange:#b95c12; --teal:#0d7a70; --green:#1f7a3d; --red:#c02f26; --purple:#5b41b8;
+  --bg:#eef1f7; --card:#ffffff; --card-alt:#f6f8fd; --ink:#152744; --ink-soft:#4c5a72;
+  --ink-faint:#6d7b93; --line:#ccd6ea; --line-soft:#e2e8f4;
+  --hint-bg:#fff5e8; --teoria-bg:#e6f5f2; --ok-bg:#e7f6ec; --ko-bg:#fdecea; --info-bg:#eef3fd;
+  --shadow:0 3px 14px rgba(21,39,68,.10);
+  --font:'Plus Jakarta Sans','Nunito','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  /* Colores del lienzo: la pizarra matemática */
+  --plot-bg:#ffffff; --plot-grid:#e4eaf5; --plot-grid-strong:#c3cee5; --plot-axis:#4c5a72;
+  --plot-text:#4c5a72; --plot-point:#2563c9; --plot-point-ring:#ffffff;
+  --plot-line:#b95c12; --plot-mean:#0d7a70; --plot-resid:#c02f26;
+}
+html[data-theme="oscuro"]{
+  --navy:#0f1a2c; --navy-soft:#1b2b46; --blue:#78adff; --blue-ink:#9cc4ff;
+  --orange:#f2a45c; --teal:#4fc4b4; --green:#63c37f; --red:#ff8b81; --purple:#b6a2ff;
+  --bg:#101725; --card:#182134; --card-alt:#1e2941; --ink:#e6ebf5; --ink-soft:#b6c0d4;
+  --ink-faint:#8d99b0; --line:#33415c; --line-soft:#26324a;
+  --hint-bg:#2e2418; --teoria-bg:#12312e; --ok-bg:#14301f; --ko-bg:#33191a; --info-bg:#1b2740;
+  --shadow:0 3px 16px rgba(0,0,0,.45);
+  --plot-bg:#141d2e; --plot-grid:#26324a; --plot-grid-strong:#3b4a68; --plot-axis:#93a2be;
+  --plot-text:#aab6cd; --plot-point:#78adff; --plot-point-ring:#0f1a2c;
+  --plot-line:#f2a45c; --plot-mean:#4fc4b4; --plot-resid:#ff8b81;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{max-width:100%;overflow-x:hidden;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-text-size-adjust:100%;}
+h1,h2,h3,h4{letter-spacing:-.01em;}
+button,input,select{font-family:inherit;}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:10px 16px;z-index:1200;border-radius:0 0 10px 0;font-weight:700;}
+.skip:focus{left:0;}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* =====================================================================
+   2. CABECERA
+   ===================================================================== */
+header{background:var(--navy);color:#fff;padding:16px 18px;}
+html[data-theme="oscuro"] header{border-bottom:1px solid var(--line);}
+.head-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand svg{flex:none;}
+header h1{margin:0;font-size:1.32rem;font-weight:800;line-height:1.2;}
+header p{margin:2px 0 0;font-size:.82rem;color:#c9d6ee;font-weight:500;}
+.theme-btn{margin-left:auto;background:transparent;border:2px solid #7d93bd;color:#fff;border-radius:22px;padding:10px 16px;font-weight:700;font-size:.8rem;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;}
+.theme-btn:hover{background:rgba(255,255,255,.12);}
+
+/* =====================================================================
+   3. ESTRUCTURA GENERAL
+   ===================================================================== */
+.container{max-width:1400px;margin:18px auto 40px;padding:0 16px;}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px;}
+.section-title{font-size:1rem;font-weight:800;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--orange);display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.section-title .tag{margin-left:auto;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);}
+.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.bar-label{font-size:.72rem;color:var(--ink-faint);font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+.hint{font-size:.82rem;color:var(--ink-soft);}
+
+/* Botones */
+.btn{padding:11px 16px;border:2px solid transparent;border-radius:10px;font-weight:700;cursor:pointer;font-size:.84rem;color:#fff;min-height:44px;display:inline-flex;align-items:center;gap:7px;justify-content:center;}
+.btn-blue{background:var(--blue);} .btn-orange{background:var(--orange);}
+.btn-teal{background:var(--teal);} .btn-green{background:var(--green);}
+.btn-red{background:var(--red);} .btn-navy{background:var(--navy-soft);}
+.btn-ghost{background:transparent;color:var(--ink-soft);border-color:var(--line);}
+.btn[disabled]{opacity:.45;cursor:not-allowed;}
+html[data-theme="oscuro"] .btn{color:#0f1a2c;}
+html[data-theme="oscuro"] .btn-ghost{color:var(--ink-soft);}
+.chip{background:var(--card);border:2px solid var(--line);color:var(--ink-soft);cursor:pointer;font-weight:700;border-radius:24px;min-height:44px;padding:10px 15px;font-size:.82rem;display:inline-flex;align-items:center;gap:7px;}
+.chip:hover{border-color:var(--blue);}
+.chip.esc{border-color:var(--blue);color:var(--blue-ink);}
+.chip.esc[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;}
+html[data-theme="oscuro"] .chip.esc[aria-pressed="true"]{color:#0f1a2c;}
+.lvl{border-color:var(--teal);color:var(--teal);}
+.lvl[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;}
+html[data-theme="oscuro"] .lvl[aria-pressed="true"]{color:#0f1a2c;}
+
+/* =====================================================================
+   4. LAYOUT ASIMÉTRICO: LIENZO GRANDE + PANEL DE RESULTADOS
+   ===================================================================== */
+.lab{display:grid;grid-template-columns:1fr;gap:16px;align-items:start;}
+@media(min-width:1000px){
+  .lab{grid-template-columns:minmax(0,1.75fr) minmax(320px,.95fr);}
+}
+.plot-card{padding:14px 14px 12px;}
+.plot-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px;}
+.plot-head h2{margin:0;font-size:1.05rem;font-weight:800;}
+.plot-sub{font-size:.78rem;color:var(--ink-faint);font-weight:600;}
+.canvas-wrap{position:relative;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--plot-bg);overflow:hidden;}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;}
+canvas.over-point{cursor:grab;}
+canvas.dragging{cursor:grabbing;}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-soft);margin-top:9px;font-weight:600;}
+.legend i{display:inline-block;width:15px;height:0;border-top-width:3px;border-top-style:solid;vertical-align:middle;margin-right:6px;}
+.legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--plot-point);vertical-align:middle;margin-right:6px;}
+.plot-note{margin:10px 0 0;font-size:.83rem;color:var(--ink-soft);background:var(--info-bg);border-left:4px solid var(--blue);border-radius:9px;padding:9px 12px;}
+.plot-note.espuria{background:var(--hint-bg);border-left-color:var(--orange);}
+.canvas-help{font-size:.78rem;color:var(--ink-faint);margin:8px 0 0;}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;}
+.toggles label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+.toggles input{width:24px;height:24px;accent-color:var(--blue);flex:none;}
+.toggles label{padding:2px 4px;}
+
+/* Panel de resultados */
+.res-list{display:flex;flex-direction:column;gap:0;margin:0;}
+.res-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);}
+.res-row:last-child{border-bottom:0;}
+.res-row dt{font-size:.83rem;color:var(--ink-soft);font-weight:600;margin:0;}
+.res-row dd{margin:0;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums lining-nums;color:var(--ink);text-align:right;}
+.res-row.big dd{font-size:1.32rem;color:var(--blue-ink);}
+.res-row dd.undef{font-size:.85rem;color:var(--orange);font-weight:700;}
+.eq-box{margin-top:12px;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:11px;padding:12px;text-align:center;}
+.eq-box .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--ink-faint);display:block;margin-bottom:4px;}
+.eq-box .eq{font-size:1.06rem;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums;word-break:break-word;}
+.interp{margin-top:12px;border-left:4px solid var(--teal);background:var(--teoria-bg);border-radius:9px;padding:11px 13px;font-size:.86rem;}
+.interp b{color:var(--ink);}
+.interp .warn{display:block;margin-top:6px;color:var(--ink-soft);font-size:.81rem;}
+.state-msg{margin-top:12px;border-left:4px solid var(--orange);background:var(--hint-bg);border-radius:9px;padding:11px 13px;font-size:.85rem;font-weight:600;}
+.bar-r{height:9px;border-radius:6px;background:var(--line-soft);margin-top:8px;overflow:hidden;position:relative;}
+.bar-r i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:6px;transition:left .3s ease,width .3s ease,background .3s ease;}
+.bar-r.neg i{background:var(--purple);}
+.bar-scale{display:flex;justify-content:space-between;font-size:.68rem;color:var(--ink-faint);font-weight:700;margin-top:3px;}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;}
+.actions .btn{width:100%;font-size:.8rem;padding:11px 10px;}
+.estim{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px;}
+.estim h4{margin:0 0 8px;font-size:.88rem;}
+.estim-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
+input[type=number],input[type=text]{padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-size:.98rem;background:var(--card-alt);color:var(--ink);min-height:44px;width:110px;max-width:100%;font-variant-numeric:tabular-nums;}
+.estim-out{margin-top:10px;font-size:.87rem;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;min-height:44px;}
+.estim-out .tagi{display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:20px;padding:3px 9px;margin-left:6px;}
+.tagi.inter{background:var(--ok-bg);color:var(--green);}
+.tagi.extra{background:var(--hint-bg);color:var(--orange);}
+
+/* =====================================================================
+   5. FÓRMULAS EN HTML/CSS
+   ===================================================================== */
+.formula{font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 4px;line-height:1.15;}
+.frac .num{padding:0 6px;}
+.frac .den{padding:1px 6px 0;border-top:1.7px solid currentColor;}
+.fbox{background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;margin:10px 0;text-align:center;overflow-x:auto;}
+sup,sub{font-size:.68em;}
+var{font-style:italic;font-weight:700;}
+
+/* =====================================================================
+   6. TEORÍA, TABLA, RETOS
+   ===================================================================== */
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:1000px){.grid-2{grid-template-columns:1fr 1fr;}}
+details.th{border:1px solid var(--line);border-radius:12px;background:var(--card-alt);margin-bottom:10px;}
+details.th>summary{cursor:pointer;padding:13px 15px;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;color:var(--teal);}
+details.th>summary::-webkit-details-marker{display:none;}
+details.th>summary::after{content:"▾";margin-left:auto;color:var(--ink-faint);}
+details.th[open]>summary::after{content:"▴";}
+details.th .body{padding:0 15px 15px;font-size:.87rem;color:var(--ink-soft);}
+details.th .body p{margin:8px 0;}
+details.th .body b,details.th .body strong{color:var(--ink);}
+details.th .body ul{margin:8px 0;padding-left:20px;}
+details.th .body li{margin:4px 0;}
+.tablescroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;}
+th,td{border:1px solid var(--line-soft);padding:7px 8px;text-align:center;}
+th{background:var(--card-alt);font-weight:800;font-size:.78rem;}
+td.num,th.num{font-variant-numeric:tabular-nums;}
+#tablaDatos input[type=number]{width:88px;min-height:44px;padding:7px 8px;font-size:.9rem;text-align:center;}
+.row-del{background:transparent;border:2px solid var(--line);color:var(--red);border-radius:9px;width:44px;height:44px;cursor:pointer;font-weight:800;font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+.row-del:hover{border-color:var(--red);background:var(--ko-bg);}
+.table-note{font-size:.79rem;color:var(--ink-faint);margin:8px 0 0;}
+.resid-pos{color:var(--green);font-weight:700;} .resid-neg{color:var(--red);font-weight:700;}
+
+/* --- Análisis de la recta, Adivina la recta, Fiabilidad y PAU --- */
+.sub-h{margin:0 0 6px;font-size:.92rem;font-weight:800;}
+.pasos{margin:8px 0 0;padding-left:0;list-style:none;font-size:.87rem;counter-reset:paso;}
+.pasos li{margin:7px 0;padding:9px 11px;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;}
+.pasos li b{color:var(--teal);}
+.sld-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:10px 0;}
+.sld-row label{font-weight:800;font-size:.85rem;white-space:nowrap;}
+.sld-row output{font-variant-numeric:tabular-nums;font-weight:800;min-width:76px;text-align:right;font-size:.92rem;}
+input[type=range]{width:100%;min-height:34px;accent-color:var(--orange);cursor:pointer;}
+.scr-comp{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.scr-box{flex:1 1 150px;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:11px;padding:10px 12px;text-align:center;}
+.scr-box .lbl{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--ink-faint);}
+.scr-box .val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;}
+.scr-box.tuya .val{color:var(--orange);} .scr-box.opt .val{color:var(--blue-ink);}
+.adiv-msg{margin-top:10px;font-size:.86rem;font-weight:700;min-height:22px;}
+.mini-tabla th,.mini-tabla td{padding:6px 8px;font-size:.82rem;}
+.pau-q{border:1px solid var(--line-soft);border-radius:12px;background:var(--card-alt);padding:12px 13px;margin:10px 0;}
+.pau-q h4{margin:0 0 8px;font-size:.87rem;}
+.pau-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.88rem;font-weight:700;}
+.pau-row label{display:inline-flex;align-items:center;gap:7px;}
+.pau-row input{width:120px;}
+.pau-row input.ok{border-color:var(--green);background:var(--ok-bg);}
+.pau-row input.ko{border-color:var(--red);background:var(--ko-bg);}
+.pau-fb{margin-top:8px;font-size:.83rem;font-weight:600;min-height:18px;}
+.pau-fb.ok{color:var(--green);} .pau-fb.ko{color:var(--red);}
+.comp-tabla{margin-top:8px;} .comp-tabla td:first-child,.comp-tabla th:first-child{text-align:left;}
+.reto{border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;margin-bottom:12px;background:var(--card-alt);}
+.reto p.q{margin:0 0 9px;font-weight:700;font-size:.9rem;}
+.reto .opts{display:flex;gap:8px;flex-wrap:wrap;}
+.reto .opt{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 13px;font-size:.84rem;cursor:pointer;min-height:44px;color:var(--ink);font-weight:600;}
+.reto .opt:hover{border-color:var(--blue);}
+.reto .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--info-bg);}
+.reto .opt.ok{border-color:var(--green);background:var(--ok-bg);}
+.reto .opt.ko{border-color:var(--red);background:var(--ko-bg);}
+.reto .fb{margin-top:9px;font-size:.84rem;min-height:22px;font-weight:600;}
+.reto .fb.ok{color:var(--green);} .reto .fb.ko{color:var(--red);}
+.reto .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+
+/* =====================================================================
+   7. MODALES Y AVISOS
+   ===================================================================== */
+.overlay{position:fixed;inset:0;background:rgba(10,18,32,.62);display:none;align-items:center;justify-content:center;z-index:900;padding:16px;}
+.overlay.show{display:flex;}
+.modal{background:var(--card);color:var(--ink);border-radius:16px;padding:20px 22px;max-width:520px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.35);max-height:88vh;overflow-y:auto;}
+.modal h3{margin:0 0 8px;font-size:1.08rem;}
+.modal p{font-size:.9rem;margin:0 0 12px;color:var(--ink-soft);}
+.modal textarea{width:100%;min-height:170px;border:2px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:var(--card-alt);color:var(--ink);resize:vertical;}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px;}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:26px;font-weight:700;font-size:.86rem;z-index:950;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+html[data-theme="oscuro"] .toast{background:var(--card-alt);color:var(--ink);border:1px solid var(--line);}
+footer{text-align:center;font-size:.75rem;color:var(--ink-faint);padding:6px 16px 30px;}
+
+/* =====================================================================
+   8. NIVELES DE COMPLEJIDAD (ocultación progresiva)
+   ===================================================================== */
+body[data-nivel="basico"] .n-int,
+body[data-nivel="basico"] .n-adv,
+body[data-nivel="intermedio"] .n-adv{display:none !important;}
+
+/* =====================================================================
+   9. MOVIMIENTO
+   ===================================================================== */
+.fade-in{animation:fade .28s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.pulse{animation:pulse .35s ease;}
+@keyframes pulse{0%{background:var(--info-bg);}100%{background:transparent;}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+@media(max-width:520px){
+  header h1{font-size:1.1rem;}
+  .actions{grid-template-columns:1fr;}
+  .card{padding:14px 12px;}
+  .res-row dd{font-size:.95rem;}
+}
+</style>
+<style>.tablescroll{position:relative}</style>
+</head>
+<body data-nivel="basico">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <!-- Logotipo geométrico: nube de puntos con recta de ajuste -->
+      <svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Logotipo: nube de puntos con recta de regresión" fill="none">
+        <path d="M8 40V8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M8 40h32" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M11 34.5L40 12.5" stroke="#f2a45c" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="15" cy="33" r="2.7" fill="#7fb0ff"/>
+        <circle cx="22" cy="26" r="2.7" fill="#7fb0ff"/>
+        <circle cx="27" cy="24" r="2.7" fill="#ffffff"/>
+        <circle cx="33" cy="16" r="2.7" fill="#7fb0ff"/>
+        <circle cx="37" cy="19" r="2.7" fill="#ffffff"/>
+      </svg>
+      <div>
+        <h1>Laboratorio de Correlación y Regresión</h1>
+        <p>Estadística bidimensional · Diagramas de dispersión · 2.º de Bachillerato</p>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" data-testid="button-theme" aria-label="Cambiar entre tema claro y oscuro">
+      <span aria-hidden="true">◐</span><span id="themeLabel">Tema oscuro</span>
+    </button>
+  </div>
+</header>
+
+<main class="container" id="main">
+
+  <!-- ============================ CONTROLES ============================ -->
+  <div class="card">
+    <div class="bar" role="group" aria-label="Escenarios predefinidos">
+      <span class="bar-label">Escenarios</span>
+      <button class="chip esc" data-esc="ejemplo" data-testid="button-esc-ejemplo" aria-pressed="true">Ejemplo de clase</button>
+      <button class="chip esc" data-esc="positiva" data-testid="button-esc-positiva" aria-pressed="false">Positiva fuerte</button>
+      <button class="chip esc" data-esc="negativa" data-testid="button-esc-negativa" aria-pressed="false">Negativa fuerte</button>
+      <button class="chip esc" data-esc="nula" data-testid="button-esc-nula" aria-pressed="false">Correlación nula</button>
+      <button class="chip esc" data-esc="nolineal" data-testid="button-esc-nolineal" aria-pressed="false">No lineal (r ≈ 0)</button>
+      <button class="chip esc" data-esc="espuria" data-testid="button-esc-espuria" aria-pressed="false">Correlación espuria</button>
+    </div>
+    <div class="bar" role="group" aria-label="Nivel de complejidad de la interfaz">
+      <span class="bar-label">Nivel</span>
+      <button class="chip lvl" data-lvl="basico" data-testid="button-nivel-basico" aria-pressed="true">Básico</button>
+      <button class="chip lvl" data-lvl="intermedio" data-testid="button-nivel-intermedio" aria-pressed="false">Intermedio</button>
+      <button class="chip lvl" data-lvl="avanzado" data-testid="button-nivel-avanzado" aria-pressed="false">Avanzado</button>
+      <span class="hint" id="nivelHint" data-testid="text-nivel-hint">Gráfico, N, r e interpretación.</span>
+    </div>
+  </div>
+
+  <!-- ====================== LIENZO + RESULTADOS ======================== -->
+  <div class="lab">
+
+    <!-- ---------- Gráfico ---------- -->
+    <section class="card plot-card" aria-labelledby="plotTitle">
+      <div class="plot-head">
+        <h2 id="plotTitle" data-testid="text-scenario-title">Ejemplo de clase</h2>
+        <span class="plot-sub" id="plotSub" data-testid="text-scenario-axes">X (variable independiente) · Y (variable dependiente)</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="lienzo" tabindex="0" role="application"
+                data-testid="canvas-dispersion"
+                aria-label="Diagrama de dispersión interactivo. Haz clic en una zona vacía para añadir un punto; un clic breve sobre un punto lo elimina y arrastrarlo lo mueve. Con el teclado usa las flechas izquierda y derecha para seleccionar puntos y la tecla Suprimir para eliminar el punto seleccionado. Si prefieres no usar el gráfico, edita los valores en la tabla de datos situada más abajo."></canvas>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span><span class="dot"></span>Datos (x, y)</span>
+        <span><i style="border-top-color:var(--plot-line)"></i>Recta de regresión de Y sobre X</span>
+        <span class="n-int"><i style="border-top-color:var(--plot-mean);border-top-style:dashed"></i>Medias x̄, ȳ y centro de gravedad</span>
+        <span class="n-int"><i style="border-top-color:var(--green);border-top-style:dashed"></i>Recta de regresión de X sobre Y (si se activa)</span>
+        <span class="n-adv"><i style="border-top-color:var(--plot-resid);border-top-style:dotted"></i>Residuos e = y − ŷ</span>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="chkMedias" data-testid="checkbox-medias"> Mostrar medias y centro de gravedad</label>
+        <label class="n-adv"><input type="checkbox" id="chkResiduos" data-testid="checkbox-residuos"> Mostrar residuos en el gráfico</label>
+      </div>
+
+      <p class="plot-note" id="notaEscenario" data-testid="text-scenario-note">Conjunto de cinco puntos que usaremos como ejemplo guiado: (1,2), (2,3), (3,5), (4,4) y (5,6).</p>
+      <p class="canvas-help">Clic o toque en zona vacía: añade un punto. Clic breve sobre un punto: lo elimina. Arrastrar un punto: lo mueve y recalcula todo en tiempo real.</p>
+    </section>
+
+    <!-- ---------- Panel de resultados ---------- -->
+    <section class="card" aria-labelledby="resTitle">
+      <h2 class="section-title" id="resTitle">Resultados<span class="tag" id="nivelTag" data-testid="text-nivel-tag">Básico</span></h2>
+
+      <dl class="res-list">
+        <div class="res-row"><dt>N (número de pares)</dt><dd data-testid="result-n" id="rN">5</dd></div>
+        <div class="res-row big"><dt>r de Pearson</dt><dd data-testid="result-r" id="rR">0.900</dd></div>
+      </dl>
+      <div class="bar-r" id="barR" aria-hidden="true"><i id="barRfill"></i></div>
+      <div class="bar-scale" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div>
+
+      <dl class="res-list" style="margin-top:8px">
+        <div class="res-row n-int"><dt>R² = r² (determinación)</dt><dd data-testid="result-r2" id="rR2">0.810</dd></div>
+        <div class="res-row n-int"><dt>x̄ (media de X)</dt><dd data-testid="result-mediax" id="rMx">3.000</dd></div>
+        <div class="res-row n-int"><dt>ȳ (media de Y)</dt><dd data-testid="result-mediay" id="rMy">4.000</dd></div>
+        <div class="res-row n-int"><dt>σ<sub>XY</sub> (covarianza)</dt><dd data-testid="result-cov" id="rCov">1.800</dd></div>
+        <div class="res-row n-adv"><dt>σ<sub>X</sub>² (varianza de X)</dt><dd data-testid="result-varx" id="rVx">2.000</dd></div>
+        <div class="res-row n-adv"><dt>σ<sub>Y</sub>² (varianza de Y)</dt><dd data-testid="result-vary" id="rVy">2.000</dd></div>
+        <div class="res-row n-adv"><dt>σ<sub>X</sub> (desviación típica)</dt><dd data-testid="result-sdx" id="rSx">1.414</dd></div>
+        <div class="res-row n-adv"><dt>σ<sub>Y</sub> (desviación típica)</dt><dd data-testid="result-sdy" id="rSy">1.414</dd></div>
+        <div class="res-row n-adv"><dt>Σ(x<sub>i</sub>−x̄)(y<sub>i</sub>−ȳ)</dt><dd data-testid="result-sumprod" id="rSp">9.000</dd></div>
+        <div class="res-row n-adv"><dt>SCR = Σe<sub>i</sub>² (residuos)</dt><dd data-testid="result-scr" id="rScr">1.900</dd></div>
+      </dl>
+
+      <div class="eq-box n-int">
+        <span class="lbl">Recta de regresión de Y sobre X</span>
+        <span class="eq" id="rEq" data-testid="result-ecuacion">y = 0.900x + 1.300</span>
+      </div>
+
+      <div class="interp" id="interpBox" data-testid="text-interpretacion" aria-live="polite">
+        <b>Correlación positiva muy fuerte.</b> Al aumentar X, Y tiende a aumentar.
+      </div>
+
+      <div class="state-msg" id="stateMsg" data-testid="text-estado" role="status" hidden></div>
+
+      <!-- Estimación (nivel intermedio y avanzado) -->
+      <div class="estim n-int">
+        <h4>Estimar un valor de Y</h4>
+        <div class="estim-row">
+          <div class="field">
+            <label for="inpEstim">Valor de x</label>
+            <input type="number" id="inpEstim" step="any" data-testid="input-estimacion" inputmode="decimal">
+          </div>
+          <button class="btn btn-blue" id="btnEstim" data-testid="button-estimar">Calcular ŷ</button>
+        </div>
+        <div class="estim-out" id="outEstim" data-testid="text-estimacion" aria-live="polite">Introduce un valor de x para obtener la predicción ŷ con la recta de regresión.</div>
+        <p class="table-note n-int" id="pendienteTxt" data-testid="text-pendiente"></p>
+      </div>
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button class="btn btn-navy" id="btnUndo" data-testid="button-undo" disabled>Deshacer</button>
+        <button class="btn btn-red" id="btnLimpiar" data-testid="button-limpiar">Limpiar datos</button>
+        <button class="btn btn-green" id="btnCSV" data-testid="button-csv">Exportar CSV</button>
+        <button class="btn btn-teal" id="btnCopiar" data-testid="button-copiar">Copiar resultados</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- =================== ANÁLISIS DE LA RECTA ===================== -->
+  <section class="card n-int" aria-labelledby="analisisTitle">
+    <h2 class="section-title" id="analisisTitle">Análisis de la recta de regresión<span class="tag">Paso a paso</span></h2>
+    <div class="grid-2">
+      <div>
+        <h3 class="sub-h">De la forma punto-pendiente a la ecuación</h3>
+        <p class="hint" style="margin-top:0">La recta de regresión es una recta como las que conoces de funciones: tiene una pendiente y pasa por un punto seguro, el centro de gravedad (x̄, ȳ).</p>
+        <ol class="pasos" id="ppPasos" data-testid="text-punto-pendiente"></ol>
+      </div>
+      <div>
+        <h3 class="sub-h">Las dos rectas de regresión</h3>
+        <div class="toggles" style="margin-top:2px">
+          <label><input type="checkbox" id="chkRectaXY" data-testid="checkbox-recta-xy"> Dibujar también la recta de X sobre Y (verde discontinua)</label>
+        </div>
+        <div id="dosRectasTxt" class="estim-out" style="margin-top:8px" data-testid="text-dos-rectas"></div>
+      </div>
+    </div>
+    <details class="th" style="margin-top:14px" data-testid="details-tabla-calculo">
+      <summary>Tabla de cálculo manual (así se hace en el examen)</summary>
+      <div class="body" id="tablaCalcWrap"></div>
+    </details>
+  </section>
+
+  <!-- ===================== ADIVINA LA RECTA ======================= -->
+  <section class="card" aria-labelledby="adivinaTitle">
+    <h2 class="section-title" id="adivinaTitle">Adivina la recta<span class="tag">Mínimos cuadrados en acción</span></h2>
+    <p class="hint" style="margin-top:-4px">Ajusta la pendiente m y la ordenada n para que tu recta (naranja) deje la menor suma de cuadrados posible. Cada residuo se dibuja como un cuadrado literal sobre el gráfico: la recta de mínimos cuadrados es exactamente la que hace mínima la suma de sus áreas.</p>
+    <div class="bar">
+      <button class="btn btn-orange" id="btnAdivina" data-testid="button-adivina">Activar el juego</button>
+      <button class="btn btn-navy" id="btnRevelar" data-testid="button-revelar" hidden>Revelar la recta óptima</button>
+    </div>
+    <div id="adivinaPanel" hidden>
+      <div class="sld-row">
+        <label for="sldM">Pendiente m</label>
+        <input type="range" id="sldM" data-testid="slider-m">
+        <output id="outM" for="sldM">0.000</output>
+      </div>
+      <div class="sld-row">
+        <label for="sldN">Ordenada n</label>
+        <input type="range" id="sldN" data-testid="slider-n">
+        <output id="outN" for="sldN">0.000</output>
+      </div>
+      <div class="toggles"><label><input type="checkbox" id="chkCuadrados" checked data-testid="checkbox-cuadrados"> Mostrar los residuos como cuadrados</label></div>
+      <div class="scr-comp">
+        <div class="scr-box tuya"><span class="lbl">SCR de tu recta</span><span class="val" id="scrTuya" data-testid="text-scr-tuya">—</span></div>
+        <div class="scr-box opt"><span class="lbl">SCR mínima (recta de regresión)</span><span class="val" id="scrOpt" data-testid="text-scr-opt">—</span></div>
+      </div>
+      <p class="adiv-msg" id="adivinaMsg" data-testid="text-adivina-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ============= FIABILIDAD Y PUNTOS ATÍPICOS =================== -->
+  <section class="card" aria-labelledby="fiabTitle">
+    <h2 class="section-title" id="fiabTitle">Sentido crítico: fiabilidad y puntos atípicos</h2>
+    <div class="grid-2">
+      <div>
+        <h3 class="sub-h">¿Dónde es fiable la predicción?</h3>
+        <p class="hint" style="margin-top:0">La recta solo se ha «entrenado» con valores de X dentro del recorrido observado. Predecir dentro de esa zona es <b>interpolar</b>; salir de ella es <b>extrapolar</b>, y nada garantiza que la tendencia lineal continúe fuera.</p>
+        <div class="toggles" style="margin-top:2px">
+          <label><input type="checkbox" id="chkZona" data-testid="checkbox-zona"> Sombrear la zona de interpolación en el gráfico</label>
+        </div>
+        <p class="hint" id="zonaTxt" data-testid="text-zona"></p>
+      </div>
+      <div>
+        <h3 class="sub-h">Experimento: un solo punto lo cambia todo</h3>
+        <p class="hint" style="margin-top:0">Añade un punto atípico alejado de la nube y observa cuánto cambian r y la recta. Después puedes retirarlo con «Deshacer».</p>
+        <div class="bar">
+          <button class="btn btn-red" id="btnOutlier" data-testid="button-outlier">Añadir un punto atípico</button>
+        </div>
+        <div id="outOutlier" class="estim-out" style="margin-top:10px" data-testid="text-outlier" aria-live="polite">Pulsa el botón para lanzar el experimento con los datos actuales.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RETOS ============================ -->
+  <section class="card" aria-labelledby="retosTitle">
+    <h2 class="section-title" id="retosTitle">Mini-retos sobre el escenario actual</h2>
+    <p class="hint" style="margin-top:-4px">Se autocorrigen y se adaptan a los datos que hay ahora en el gráfico. Vuelve a pulsar «Nuevos retos» si cambias los datos.</p>
+    <div class="grid-2" id="retosWrap">
+      <div>
+        <div class="reto" id="reto1">
+          <p class="q" data-testid="text-reto1-q"></p>
+          <div class="opts" role="group" aria-label="Opciones del reto 1"></div>
+          <div class="fb" data-testid="text-reto1-fb" aria-live="polite"></div>
+        </div>
+        <div class="reto" id="reto2">
+          <p class="q" data-testid="text-reto2-q"></p>
+          <div class="opts" role="group" aria-label="Opciones del reto 2"></div>
+          <div class="fb" data-testid="text-reto2-fb" aria-live="polite"></div>
+        </div>
+      </div>
+      <div>
+        <div class="reto" id="reto3">
+          <p class="q" data-testid="text-reto3-q"></p>
+          <div class="opts" role="group" aria-label="Opciones del reto 3"></div>
+          <div class="fb" data-testid="text-reto3-fb" aria-live="polite"></div>
+        </div>
+        <div class="reto row" style="background:transparent;border:0;padding:0">
+          <button class="btn btn-orange" id="btnRetos" data-testid="button-nuevos-retos">Nuevos retos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ EJERCICIO TIPO EXAMEN (PAU) ================= -->
+  <section class="card" aria-labelledby="pauTitle">
+    <h2 class="section-title" id="pauTitle">Ejercicio tipo examen (PAU)<span class="tag">Con solución paso a paso</span></h2>
+    <p class="hint" style="margin-top:-4px">Genera un ejercicio con contexto real y resuélvelo en papel con tu calculadora, como en el examen. Comprueba después tus respuestas y, solo al final, consulta la solución detallada.</p>
+    <div class="bar">
+      <button class="btn btn-orange" id="btnPau" data-testid="button-pau-nuevo">Nuevo ejercicio</button>
+      <button class="btn btn-teal" id="btnPauCargar" data-testid="button-pau-cargar" hidden>Cargar estos datos en el gráfico</button>
+    </div>
+    <div id="pauWrap" hidden>
+      <p id="pauEnunciado" class="plot-note" data-testid="text-pau-enunciado" style="margin-top:12px"></p>
+      <div class="tablescroll" style="margin-top:10px"><table class="mini-tabla" id="pauTabla"><caption class="sr">Datos del ejercicio</caption><tbody></tbody></table></div>
+      <div class="pau-q">
+        <h4>a) Calcula la media de cada variable.</h4>
+        <div class="pau-row">
+          <label>x̄ = <input type="text" id="pauMx" inputmode="decimal" data-testid="input-pau-mx"></label>
+          <label>ȳ = <input type="text" id="pauMy" inputmode="decimal" data-testid="input-pau-my"></label>
+        </div>
+        <div class="pau-fb" id="fbPau1" aria-live="polite"></div>
+      </div>
+      <div class="pau-q">
+        <h4>b) Calcula la covarianza y el coeficiente de correlación de Pearson.</h4>
+        <div class="pau-row">
+          <label>σ<sub>XY</sub> = <input type="text" id="pauCov" inputmode="decimal" data-testid="input-pau-cov"></label>
+          <label>r = <input type="text" id="pauR" inputmode="decimal" data-testid="input-pau-r"></label>
+        </div>
+        <div class="pau-fb" id="fbPau2" aria-live="polite"></div>
+      </div>
+      <div class="pau-q">
+        <h4>c) Halla la recta de regresión de Y sobre X (y = mx + n).</h4>
+        <div class="pau-row">
+          <label>m = <input type="text" id="pauM" inputmode="decimal" data-testid="input-pau-m"></label>
+          <label>n = <input type="text" id="pauN" inputmode="decimal" data-testid="input-pau-n"></label>
+        </div>
+        <div class="pau-fb" id="fbPau3" aria-live="polite"></div>
+      </div>
+      <div class="pau-q">
+        <h4 id="pauQ4" data-testid="text-pau-q4"></h4>
+        <div class="pau-row">
+          <label>ŷ = <input type="text" id="pauPred" inputmode="decimal" data-testid="input-pau-pred"></label>
+        </div>
+        <div class="pau-fb" id="fbPau4" aria-live="polite"></div>
+      </div>
+      <div class="bar">
+        <button class="btn btn-green" id="btnPauCheck" data-testid="button-pau-corregir">Corregir mis respuestas</button>
+      </div>
+      <details class="th" style="margin-top:12px" id="pauSolDet" data-testid="details-pau-solucion">
+        <summary>Solución paso a paso (inténtalo antes de abrirla)</summary>
+        <div class="body" id="pauSol"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ====================== TABLA EDITABLE ======================= -->
+  <section class="card" aria-labelledby="tablaTitle">
+    <h2 class="section-title" id="tablaTitle">Tabla de datos<span class="tag">Alternativa accesible al gráfico</span></h2>
+    <div class="tablescroll">
+      <table id="tablaDatos">
+        <caption class="sr">Tabla editable de los pares de datos. Cada fila permite modificar los valores de X e Y o eliminar el par.</caption>
+        <thead>
+          <tr><th scope="col">i</th><th scope="col" id="thX">X</th><th scope="col" id="thY">Y</th>
+              <th scope="col" class="n-adv">ŷ = mx + n</th><th scope="col" class="n-adv">e = y − ŷ</th>
+              <th scope="col"><span class="sr">Eliminar fila</span><span aria-hidden="true">—</span></th></tr>
+        </thead>
+        <tbody id="tablaBody"></tbody>
+      </table>
+    </div>
+    <div class="bar" style="margin-top:12px">
+      <button class="btn btn-blue" id="btnAddRow" data-testid="button-add-row">Añadir fila</button>
+      <button class="btn btn-teal" id="btnImportar" data-testid="button-importar">Importar datos (pegar o CSV)</button>
+      <span class="hint" id="tablaAviso" data-testid="text-tabla-aviso" aria-live="polite"></span>
+    </div>
+    <p class="table-note n-adv" id="scrNota"></p>
+  </section>
+
+  <!-- ============================ TEORÍA ============================ -->
+  <section class="card" aria-labelledby="teoriaTitle">
+    <h2 class="section-title" id="teoriaTitle">Soporte teórico</h2>
+    <div class="grid-2">
+      <div>
+        <details class="th" data-testid="details-teoria-dispersion" open>
+          <summary>1. Diagrama de dispersión</summary>
+          <div class="body">
+            <p>En una <b>distribución bidimensional</b> cada individuo aporta un par de valores (x<sub>i</sub>, y<sub>i</sub>). Si representamos esos pares como puntos en unos ejes cartesianos obtenemos la <b>nube de puntos</b> o diagrama de dispersión.</p>
+            <p>La <b>forma</b> de la nube nos informa de la relación: alargada y ascendente (relación directa), alargada y descendente (relación inversa), redondeada (sin relación lineal) o curvada (relación no lineal).</p>
+          </div>
+        </details>
+
+        <details class="th" data-testid="details-teoria-covarianza">
+          <summary>2. Covarianza σ<sub>XY</sub></summary>
+          <div class="body">
+            <p>Mide si las dos variables varían «en el mismo sentido». Usamos la definición con división por <b>N</b>:</p>
+            <div class="fbox"><span class="formula">σ<sub>XY</sub> =
+              <span class="frac"><span class="num">Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</span><span class="den">N</span></span>
+              = <span class="frac"><span class="num">Σx<sub>i</sub>y<sub>i</sub></span><span class="den">N</span></span> − x̄ ȳ</span></div>
+            <p>Si σ<sub>XY</sub> &gt; 0 la relación es <b>directa</b>; si σ<sub>XY</sub> &lt; 0 es <b>inversa</b>; si σ<sub>XY</sub> = 0 no hay relación lineal. Su gran inconveniente: <b>depende de las unidades</b>, así que su valor numérico no se puede comparar entre contextos distintos.</p>
+          </div>
+        </details>
+
+        <details class="th" data-testid="details-teoria-r">
+          <summary>3. Coeficiente de correlación r</summary>
+          <div class="body">
+            <p>Para eliminar el problema de las unidades dividimos la covarianza entre el producto de las desviaciones típicas:</p>
+            <div class="fbox"><span class="formula">r =
+              <span class="frac"><span class="num">σ<sub>XY</sub></span><span class="den">σ<sub>X</sub> · σ<sub>Y</sub></span></span></span></div>
+            <p>Es <b>adimensional</b> y siempre −1 ≤ r ≤ 1. Cuanto más cerca de ±1, más se aproximan los puntos a una recta. Si r = ±1 la relación es <b>funcional</b>: todos los puntos están exactamente sobre la recta.</p>
+            <p>Escala de lectura habitual en el aula (orientativa, <b>no</b> una ley universal: en cada disciplina se interpreta de forma distinta):</p>
+            <ul>
+              <li>|r| ≥ 0,9 → muy fuerte</li>
+              <li>|r| ≥ 0,7 → fuerte</li>
+              <li>|r| ≥ 0,4 → moderada</li>
+              <li>0 &lt; |r| &lt; 0,4 → débil</li>
+              <li>r = 0 → correlación lineal nula</li>
+            </ul>
+            <p>Si σ<sub>X</sub> = 0 o σ<sub>Y</sub> = 0 (una variable es constante) el cociente no existe: <b>r no está definido</b>.</p>
+          </div>
+        </details>
+
+        <details class="th" data-testid="details-teoria-r2">
+          <summary>4. Coeficiente de determinación R²</summary>
+          <div class="body">
+            <p><b>R² = r²</b>, con 0 ≤ R² ≤ 1. Se interpreta como la <b>proporción de la variabilidad de Y explicada por la recta de regresión</b>. Suele expresarse en porcentaje.</p>
+            <p>Ejemplo: si r = 0,9 entonces R² = 0,81, es decir, el modelo lineal explica un 81 % de la variabilidad de Y; el 19 % restante se debe a otros factores.</p>
+          </div>
+        </details>
+      </div>
+
+      <div>
+        <details class="th" data-testid="details-teoria-regresion">
+          <summary>5. Recta de regresión de Y sobre X</summary>
+          <div class="body">
+            <p>Es la recta que hace mínima la suma de los cuadrados de los residuos (mínimos cuadrados). Pasa siempre por el <b>centro de gravedad</b> (x̄, ȳ):</p>
+            <div class="fbox"><span class="formula">y − ȳ =
+              <span class="frac"><span class="num">σ<sub>XY</sub></span><span class="den">σ<sub>X</sub>²</span></span>(x − x̄)</span></div>
+            <p>Desarrollando se obtiene la forma explícita <b>y = mx + n</b> con</p>
+            <div class="fbox"><span class="formula">m =
+              <span class="frac"><span class="num">σ<sub>XY</sub></span><span class="den">σ<sub>X</sub>²</span></span></span>
+              &nbsp;&nbsp;y&nbsp;&nbsp;<span class="formula">n = ȳ − m·x̄</span></div>
+            <p>La <b>pendiente m</b> indica cuánto varía Y (en sus unidades) cuando X aumenta una unidad. El <b>término n</b> es el valor predicho cuando x = 0; solo tiene sentido real si x = 0 pertenece al contexto del problema.</p>
+          </div>
+        </details>
+
+        <details class="th" data-testid="details-teoria-estimacion">
+          <summary>6. Estimación: interpolar o extrapolar</summary>
+          <div class="body">
+            <p>Sustituyendo un valor x en la recta obtenemos la predicción ŷ. Dos situaciones:</p>
+            <ul>
+              <li><b>Interpolación</b>: x está dentro del recorrido de los datos observados. La predicción es más fiable.</li>
+              <li><b>Extrapolación</b>: x cae fuera de ese recorrido. Hay que ser prudente: nada garantiza que la tendencia lineal continúe.</li>
+            </ul>
+            <p>Además, la fiabilidad de cualquier estimación depende de |r|: con |r| pequeño la recta predice mal aunque la calculemos.</p>
+          </div>
+        </details>
+
+        <details class="th" data-testid="details-teoria-causalidad">
+          <summary>7. Correlación no implica causalidad</summary>
+          <div class="body">
+            <p>Una correlación alta indica que dos variables varían de forma acompasada, <b>no</b> que una provoque la otra. Puede ocurrir que:</p>
+            <ul>
+              <li>exista una <b>tercera variable</b> que influya en ambas (correlación espuria);</li>
+              <li>la relación sea pura <b>coincidencia</b> de la muestra;</li>
+              <li>la causalidad vaya en <b>sentido contrario</b> al que suponemos.</li>
+            </ul>
+            <p>Ejemplo clásico: las ventas de helados y los casos de insolación están muy correlacionados, pero el helado no produce insolaciones; la variable oculta es la <b>temperatura</b>.</p>
+          </div>
+        </details>
+
+        <details class="th" data-testid="details-teoria-atipicos">
+          <summary>8. Valores atípicos y relaciones no lineales</summary>
+          <div class="body">
+            <p>El coeficiente r solo mide relación <b>lineal</b>. Una nube con forma de parábola perfecta puede dar r = 0 y, sin embargo, tener una relación matemática exacta entre las variables. Por eso <b>siempre hay que mirar el diagrama antes de interpretar r</b>.</p>
+            <p>Los <b>valores atípicos</b> (puntos alejados del resto) pueden cambiar mucho r, m y n aunque sean solo uno o dos. Compruébalo arrastrando un punto lejos de la nube y observa cómo gira la recta.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Herramienta didáctica offline · Funciona sin conexión, sin instalación y sin guardar datos</footer>
+
+<!-- ============================ MODALES ============================ -->
+<div class="overlay" id="ovConfirm" role="dialog" aria-modal="true" aria-labelledby="confTitle" aria-describedby="confText">
+  <div class="modal">
+    <h3 id="confTitle">¿Borrar todos los puntos?</h3>
+    <p id="confText">Se eliminarán los <b><span id="confN">0</span></b> pares de datos del gráfico y de la tabla. Podrás recuperarlos con el botón «Deshacer».</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btnConfNo" data-testid="button-confirm-no">Cancelar</button>
+      <button class="btn btn-red" id="btnConfSi" data-testid="button-confirm-si">Sí, borrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ovText" role="dialog" aria-modal="true" aria-labelledby="txtTitle">
+  <div class="modal">
+    <h3 id="txtTitle">Datos</h3>
+    <p id="txtDesc">Selecciona el texto y cópialo con Ctrl+C (o Cmd+C).</p>
+    <label class="sr" for="txtArea">Contenido de texto</label>
+    <textarea id="txtArea" readonly data-testid="textarea-export"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-green" id="btnDescargar" data-testid="button-descargar">Descargar archivo</button>
+      <button class="btn btn-ghost" id="btnTxtCerrar" data-testid="button-text-cerrar">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ovImport" role="dialog" aria-modal="true" aria-labelledby="impTitle" aria-describedby="impDesc">
+  <div class="modal">
+    <h3 id="impTitle">Importar datos propios</h3>
+    <p id="impDesc">Pega aquí tu tabla de dos columnas (X e Y) copiada desde Excel, Calc, GeoGebra, Word o cualquier texto, o carga un archivo CSV. Se reconocen automáticamente los separadores (tabulador, punto y coma, coma o espacios) y los decimales con coma o con punto. Si la primera fila contiene texto, se usará como nombre de las variables. Solo se leen las dos primeras columnas.</p>
+    <div class="bar" style="margin-bottom:10px">
+      <button class="btn btn-navy" id="btnImpArchivo" data-testid="button-imp-archivo">Cargar archivo CSV…</button>
+      <input type="file" id="inpArchivoCSV" accept=".csv,.txt,.tsv,text/csv,text/tab-separated-values,text/plain" style="display:none" aria-hidden="true" tabindex="-1">
+      <span class="hint" id="impNombreArchivo" aria-live="polite"></span>
+    </div>
+    <label class="sr" for="impArea">Datos pegados o contenido del archivo</label>
+    <textarea id="impArea" data-testid="textarea-import" placeholder="Ejemplo:&#10;Horas de estudio;Nota&#10;1;3,5&#10;2;4,8&#10;3;5,2&#10;4;6,9"></textarea>
+    <p class="hint" id="impInfo" data-testid="text-imp-info" aria-live="polite" style="margin-top:8px"></p>
+    <label class="hint" style="display:flex;align-items:center;gap:7px;margin-top:6px;cursor:pointer">
+      <input type="checkbox" id="chkImpAnadir" data-testid="checkbox-imp-anadir" style="width:18px;height:18px">
+      Añadir a los datos actuales en lugar de sustituirlos
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btnImpCancelar" data-testid="button-imp-cancelar">Cancelar</button>
+      <button class="btn btn-green" id="btnImpOk" data-testid="button-imp-ok" disabled>Importar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr" id="liveCanvas" role="status" aria-live="polite"></p>
+
+<script>
+'use strict';
+/* =====================================================================
+   BLOQUE A · MATEMÁTICAS PURAS
+   Funciones sin efectos secundarios: reciben datos y devuelven números.
+   Todas las medidas usan división por N, como en los apuntes de clase.
+   ===================================================================== */
+
+/** Media aritmética de un array de números. */
+function media(a){ let s=0; for(let i=0;i<a.length;i++) s+=a[i]; return s/a.length; }
+
+/** Varianza poblacional (división por N). */
+function varianza(a, m){ let s=0; for(let i=0;i<a.length;i++){ const d=a[i]-m; s+=d*d; } return s/a.length; }
+
+/** Suma de productos de desviaciones: Σ(xi−x̄)(yi−ȳ). */
+function sumaProductos(xs, ys, mx, my){
+  let s=0; for(let i=0;i<xs.length;i++) s+=(xs[i]-mx)*(ys[i]-my); return s;
+}
+
+/**
+ * Estadísticos completos de una nube de puntos [{x,y},...].
+ * Devuelve un objeto con banderas de validez para no mostrar nunca NaN.
+ */
+function calcular(pts){
+  const N = pts.length;
+  const res = { N:N, ok:false, rDef:false, rectaDef:false,
+    mx:NaN,my:NaN,vx:NaN,vy:NaN,sx:NaN,sy:NaN,cov:NaN,sp:NaN,r:NaN,r2:NaN,m:NaN,n:NaN,scr:NaN,
+    motivo:'' };
+  if(N === 0){ res.motivo='sin-datos'; return res; }
+  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+  res.mx = media(xs); res.my = media(ys);
+  res.vx = varianza(xs,res.mx); res.vy = varianza(ys,res.my);
+  res.sx = Math.sqrt(res.vx); res.sy = Math.sqrt(res.vy);
+  res.sp = sumaProductos(xs,ys,res.mx,res.my);
+  res.cov = res.sp / N;
+  if(N < 2){ res.motivo='pocos-datos'; return res; }
+  res.ok = true;
+  // r solo existe si ninguna desviación típica es cero.
+  const EPS = 1e-12;
+  if(res.vx > EPS && res.vy > EPS){
+    res.rDef = true;
+    res.r = res.cov/(res.sx*res.sy);
+    if(res.r > 1) res.r = 1; if(res.r < -1) res.r = -1;   // seguridad numérica
+    res.r2 = res.r*res.r;
+  } else {
+    res.motivo = (res.vx <= EPS && res.vy <= EPS) ? 'ambas-constantes'
+               : (res.vx <= EPS ? 'x-constante' : 'y-constante');
+  }
+  // Recta de Y sobre X: exige σX² ≠ 0.
+  if(res.vx > EPS){
+    res.rectaDef = true;
+    res.m = res.cov/res.vx;
+    res.n = res.my - res.m*res.mx;
+    let s=0;
+    for(let i=0;i<N;i++){ const e = ys[i]-(res.m*xs[i]+res.n); s+=e*e; }
+    res.scr = s;
+  }
+  return res;
+}
+
+/** Predicción ŷ con la recta de regresión. */
+function predecir(st, x){ return st.rectaDef ? st.m*x + st.n : NaN; }
+
+/** Clasificación pedagógica de la intensidad de r (umbrales orientativos del aula). */
+function intensidad(r){
+  // Se compara sobre el valor redondeado a 3 decimales (el que ve el alumnado),
+  // para que r = 0.900 se clasifique como «muy fuerte» y no falle por error de coma flotante.
+  const a = Math.abs(Math.round(r*1000)/1000);
+  if(a === 0) return 'nula';
+  if(a >= 0.9) return 'muy fuerte';
+  if(a >= 0.7) return 'fuerte';
+  if(a >= 0.4) return 'moderada';
+  return 'débil';
+}
+
+/* --------- Formateo numérico: 3 decimales, sin «-0.000» ------------- */
+function f3(v){
+  if(!isFinite(v)) return '—';
+  let x = v;
+  if(Math.abs(x) < 5e-4) x = 0;            // evita -0.000 y ruido numérico
+  let s = x.toFixed(3);
+  if(s === '-0.000') s = '0.000';
+  return s;
+}
+function f2(v){ if(!isFinite(v)) return '—'; let x=v; if(Math.abs(x)<5e-3) x=0; let s=x.toFixed(2); return s==='-0.00'?'0.00':s; }
+
+/* =====================================================================
+   BLOQUE B · ESCENARIOS DIDÁCTICOS (datos deterministas, reproducibles)
+   ===================================================================== */
+const ESCENARIOS = {
+  ejemplo:{
+    titulo:'Ejemplo de clase',
+    xLabel:'X', yLabel:'Y',
+    sub:'X (variable independiente) · Y (variable dependiente)',
+    dom:{x0:0,x1:8,y0:0,y1:8},
+    nota:'Conjunto de cinco puntos que usaremos como ejemplo guiado: (1,2), (2,3), (3,5), (4,4) y (5,6). Debe salir x̄ = 3, ȳ = 4, σ<sub>XY</sub> = 1,8, r = 0,9 y R² = 0,81.',
+    tipo:'normal',
+    pts:[[1,2],[2,3],[3,5],[4,4],[5,6]]
+  },
+  positiva:{
+    titulo:'Correlación positiva fuerte',
+    xLabel:'Horas de estudio semanales', yLabel:'Nota del examen (0-10)',
+    sub:'Horas de estudio (X) · Nota obtenida (Y)',
+    dom:{x0:0,x1:12,y0:0,y1:10},
+    nota:'A más horas de estudio, mejor nota: la nube se alarga hacia arriba y r se acerca a +1. Aun así, la relación no es exacta: influyen otros factores.',
+    tipo:'normal',
+    pts:[[1,3.1],[2,2.6],[3,4.4],[4,4.1],[5,6.0],[6,5.4],[7,7.3],[8,7.0],[9,8.6],[10,8.2]]
+  },
+  negativa:{
+    titulo:'Correlación negativa fuerte',
+    xLabel:'Horas diarias de videojuegos', yLabel:'Nota del examen (0-10)',
+    sub:'Horas de videojuegos (X) · Nota obtenida (Y)',
+    dom:{x0:0,x1:8,y0:0,y1:10},
+    nota:'Relación inversa: cuando X crece, Y decrece. La covarianza y r son negativos, y la recta tiene pendiente negativa.',
+    tipo:'normal',
+    pts:[[0.5,9.1],[1,7.6],[1.5,8.3],[2,6.5],[2.5,7.2],[3,5.4],[3.5,5.9],[4,4.3],[5,3.9],[6,2.4]]
+  },
+  nula:{
+    titulo:'Correlación prácticamente nula',
+    xLabel:'Número de calzado', yLabel:'Nota del examen (0-10)',
+    sub:'Número de calzado (X) · Nota obtenida (Y)',
+    dom:{x0:34,x1:46,y0:0,y1:10},
+    nota:'La nube es redondeada, sin dirección clara: r ≈ 0. El número de calzado no aporta información sobre la nota, así que la recta de regresión es casi horizontal y no sirve para predecir.',
+    tipo:'normal',
+    pts:[[36,7.2],[37,4.1],[38,8.3],[38,5.0],[39,6.4],[40,3.2],[40,8.8],[41,5.6],[42,7.0],[42,4.4],[43,6.8],[44,5.2]]
+  },
+  nolineal:{
+    titulo:'Relación no lineal: el límite de r',
+    xLabel:'Dosis de fertilizante (g/m²)', yLabel:'Cosecha (kg/m²)',
+    sub:'Dosis de fertilizante (X) · Cosecha obtenida (Y)',
+    dom:{x0:0,x1:10,y0:0,y1:10},
+    nota:'Los puntos siguen una parábola perfecta: y = 8 − 0,3(x − 5)². Existe una relación matemática exacta, pero r = 0 porque r solo detecta relaciones <b>lineales</b>. Conclusión: mira siempre el diagrama antes de interpretar r.',
+    tipo:'nolineal',
+    pts:[[1,3.2],[2,5.3],[3,6.8],[4,7.7],[5,8.0],[6,7.7],[7,6.8],[8,5.3],[9,3.2]]
+  },
+  espuria:{
+    titulo:'Correlación espuria',
+    xLabel:'Helados vendidos (cientos)', yLabel:'Insolaciones atendidas',
+    sub:'Ventas de helados (X) · Casos de insolación (Y)',
+    dom:{x0:0,x1:10,y0:0,y1:30},
+    nota:'r es muy alto, pero el helado no provoca insolaciones: existe una <b>tercera variable</b>, la temperatura, que hace crecer las dos a la vez. Correlación fuerte no significa causalidad.',
+    tipo:'espuria',
+    pts:[[1,3],[2,6],[2.5,6],[3,9],[4,10],[5,14],[6,16],[7,20],[8,22],[9,27]]
+  }
+};
+
+/* =====================================================================
+   BLOQUE C · ESTADO DE LA APLICACIÓN
+   ===================================================================== */
+const S = {
+  esc:'ejemplo',
+  nivel:'basico',
+  pts:[],                 // [{x,y,id}]
+  dom:{x0:0,x1:8,y0:0,y1:8},
+  labels:{x:'X',y:'Y'},
+  historia:[],            // pila de snapshots para Deshacer
+  sel:-1,                 // índice del punto seleccionado (teclado)
+  hover:-1,
+  medias:false,
+  residuos:false,
+  anim:{m:0,n:0,activa:false},   // parámetros animados de la recta
+  verXY:false,            // dibujar también la recta de X sobre Y
+  zona:false,             // sombrear la zona de interpolación
+  estimX:null,            // última x estimada (marcador en el gráfico)
+  adivina:{activa:false, revelada:false, m:0, n:0, cuadrados:true},
+  tema:'claro',
+  reduce:false,
+  idSeq:1
+};
+
+const $ = id => document.getElementById(id);
+const cv = $('lienzo');
+const ctx = cv.getContext('2d');
+
+/* =====================================================================
+   BLOQUE D · GESTIÓN DE DATOS E HISTORIAL
+   ===================================================================== */
+function snapshot(){
+  return { esc:S.esc, pts:S.pts.map(p=>({x:p.x,y:p.y,id:p.id})),
+           dom:Object.assign({},S.dom), labels:Object.assign({},S.labels) };
+}
+function pushHistoria(){
+  S.historia.push(snapshot());
+  if(S.historia.length > 60) S.historia.shift();
+  $('btnUndo').disabled = false;
+}
+function deshacer(){
+  const snap = S.historia.pop();
+  if(!snap){ toast('No hay nada que deshacer'); return; }
+  S.esc = snap.esc; S.pts = snap.pts; S.dom = snap.dom; S.labels = snap.labels;
+  S.sel = -1;
+  aplicarEscenarioUI();
+  render(true); toast('Última acción deshecha');
+  $('btnUndo').disabled = S.historia.length === 0;
+}
+
+function cargarEscenario(clave, guardarHistoria){
+  const e = ESCENARIOS[clave];
+  if(!e) return;
+  if(guardarHistoria) pushHistoria();
+  S.esc = clave;
+  S.dom = Object.assign({}, e.dom);
+  S.labels = { x:e.xLabel, y:e.yLabel };
+  S.pts = e.pts.map(p=>({x:p[0], y:p[1], id:S.idSeq++}));
+  S.sel = -1;
+  aplicarEscenarioUI();
+  construirRetos();
+  render(true);
+}
+
+/** Refresca títulos, notas y estado visual de los botones de escenario. */
+function aplicarEscenarioUI(){
+  const e = ESCENARIOS[S.esc];
+  document.querySelectorAll('.chip.esc').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.esc === S.esc));
+  });
+  if(e){
+    $('plotTitle').textContent = e.titulo;
+    $('plotSub').textContent = e.sub;
+    $('notaEscenario').innerHTML = e.nota;
+    $('notaEscenario').className = 'plot-note' + (e.tipo==='espuria' ? ' espuria' : '');
+  } else {
+    // Datos importados por el alumnado (no pertenecen a ningún escenario)
+    $('plotTitle').textContent = 'Datos propios';
+    $('plotSub').textContent = 'X — ' + S.labels.x + ' · Y — ' + S.labels.y;
+    $('notaEscenario').textContent = 'Datos importados por el usuario. Analiza la nube de puntos: ¿hay tendencia lineal?, ¿qué signo e intensidad esperas para r?';
+    $('notaEscenario').className = 'plot-note';
+  }
+  $('thX').textContent = 'X — ' + S.labels.x;
+  $('thY').textContent = 'Y — ' + S.labels.y;
+}
+
+/* =====================================================================
+   BLOQUE E · RENDERIZADO DEL LIENZO (HiDPI, responsive)
+   ===================================================================== */
+const PAD = { l:58, r:16, t:16, b:44 };
+let W = 600, H = 420;   // tamaño CSS actual del lienzo
+let FS = 11;            // tamaño de fuente de las escalas
+
+function ajustarLienzo(){
+  const wrap = cv.parentElement;
+  const w = Math.max(240, Math.floor(wrap.clientWidth));
+  const h = Math.round(Math.min(560, Math.max(280, w * (w < 520 ? 0.92 : 0.66))));
+  W = w; H = h;
+  // Márgenes adaptativos: en móvil se reducen para que la nube gane superficie.
+  const estrecho = w < 460;
+  PAD.l = estrecho ? 42 : 58;
+  PAD.r = estrecho ? 12 : 16;
+  PAD.t = estrecho ? 12 : 16;
+  PAD.b = estrecho ? 38 : 44;
+  FS = estrecho ? 10 : 11;
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.height = h + 'px';
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+/* Conversión de coordenadas de datos <-> píxeles CSS */
+function px(x){ const d=S.dom; return PAD.l + (x - d.x0)/(d.x1 - d.x0) * (W - PAD.l - PAD.r); }
+function py(y){ const d=S.dom; return H - PAD.b - (y - d.y0)/(d.y1 - d.y0) * (H - PAD.t - PAD.b); }
+function ux(pxv){ const d=S.dom; return d.x0 + (pxv - PAD.l)/(W - PAD.l - PAD.r) * (d.x1 - d.x0); }
+function uy(pyv){ const d=S.dom; return d.y0 + (H - PAD.b - pyv)/(H - PAD.t - PAD.b) * (d.y1 - d.y0); }
+
+/** Paso de cuadrícula «bonito» para un rango dado. */
+function paso(span){
+  const bruto = span/8;
+  const exp = Math.floor(Math.log10(bruto));
+  const base = Math.pow(10, exp);
+  const m = bruto/base;
+  const mult = m < 1.5 ? 1 : (m < 3 ? 2 : (m < 7 ? 5 : 10));
+  return mult*base;
+}
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function dibujar(st){
+  const C = {
+    bg:cssVar('--plot-bg'), grid:cssVar('--plot-grid'), gridS:cssVar('--plot-grid-strong'),
+    axis:cssVar('--plot-axis'), text:cssVar('--plot-text'), point:cssVar('--plot-point'),
+    ring:cssVar('--plot-point-ring'), line:cssVar('--plot-line'), mean:cssVar('--plot-mean'),
+    resid:cssVar('--plot-resid'), orange:cssVar('--orange'), green:cssVar('--green')
+  };
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = C.bg; ctx.fillRect(0,0,W,H);
+
+  const d = S.dom;
+  const stepX = paso(d.x1-d.x0), stepY = paso(d.y1-d.y0);
+  ctx.font = '500 ' + FS + 'px ' + (cssVar('--font') || 'sans-serif');
+  ctx.lineWidth = 1;
+
+  // --- Cuadrícula suave + rótulos de escala ---
+  ctx.strokeStyle = C.grid;
+  ctx.fillStyle = C.text;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const startX = Math.ceil(d.x0/stepX)*stepX;
+  for(let x=startX; x<=d.x1+1e-9; x+=stepX){
+    const X = px(x);
+    ctx.beginPath(); ctx.moveTo(X, PAD.t); ctx.lineTo(X, H-PAD.b); ctx.stroke();
+    ctx.fillText(formatoEje(x, stepX), X, H-PAD.b+7);
+  }
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  const startY = Math.ceil(d.y0/stepY)*stepY;
+  for(let y=startY; y<=d.y1+1e-9; y+=stepY){
+    const Y = py(y);
+    ctx.beginPath(); ctx.moveTo(PAD.l, Y); ctx.lineTo(W-PAD.r, Y); ctx.stroke();
+    ctx.fillText(formatoEje(y, stepY), PAD.l-8, Y);
+  }
+
+  // --- Ejes ---
+  ctx.strokeStyle = C.axis; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(PAD.l, PAD.t); ctx.lineTo(PAD.l, H-PAD.b); ctx.lineTo(W-PAD.r, H-PAD.b); ctx.stroke();
+
+  // --- Etiquetas de los ejes ---
+  ctx.fillStyle = C.text; ctx.font = '700 ' + (FS+1) + 'px ' + (cssVar('--font') || 'sans-serif');
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText(recortar(S.labels.x, W < 420 ? 24 : 40), W-PAD.r, H-4);
+  ctx.save();
+  ctx.translate(Math.max(11, PAD.l-30), PAD.t + 4); ctx.rotate(-Math.PI/2);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+  ctx.fillText(recortar(S.labels.y, H < 340 ? 20 : 34), 0, 0);
+  ctx.restore();
+
+  // --- Zona de interpolación (recorrido observado de X) ---
+  if(S.zona && S.pts.length >= 2){
+    const xsZ = S.pts.map(p=>p.x);
+    const zx0 = Math.max(Math.min.apply(null,xsZ), d.x0);
+    const zx1 = Math.min(Math.max.apply(null,xsZ), d.x1);
+    if(zx1 > zx0){
+      ctx.save();
+      ctx.globalAlpha = 0.10; ctx.fillStyle = C.line;
+      ctx.fillRect(px(zx0), PAD.t, px(zx1)-px(zx0), H-PAD.t-PAD.b);
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([5,4]); ctx.strokeStyle = C.line; ctx.lineWidth = 1.3;
+      [zx0,zx1].forEach(x=>{ ctx.beginPath(); ctx.moveTo(px(x),PAD.t); ctx.lineTo(px(x),H-PAD.b); ctx.stroke(); });
+      ctx.setLineDash([]);
+      ctx.font = '700 10px ' + (cssVar('--font') || 'sans-serif');
+      ctx.fillStyle = C.line; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText('zona de interpolación', (px(zx0)+px(zx1))/2, PAD.t+4);
+      ctx.restore();
+    }
+  }
+
+  // --- Medias y centro de gravedad ---
+  if(S.medias && st.N > 0){
+    ctx.save();
+    ctx.setLineDash([6,5]); ctx.strokeStyle = C.mean; ctx.lineWidth = 1.6;
+    const MX = px(st.mx), MY = py(st.my);
+    if(MX >= PAD.l && MX <= W-PAD.r){ ctx.beginPath(); ctx.moveTo(MX, PAD.t); ctx.lineTo(MX, H-PAD.b); ctx.stroke(); }
+    if(MY >= PAD.t && MY <= H-PAD.b){ ctx.beginPath(); ctx.moveTo(PAD.l, MY); ctx.lineTo(W-PAD.r, MY); ctx.stroke(); }
+    ctx.setLineDash([]);
+    ctx.fillStyle = C.mean;
+    ctx.beginPath(); ctx.arc(MX, MY, 6, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = C.ring; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = '700 11px ' + (cssVar('--font') || 'sans-serif');
+    ctx.fillStyle = C.mean; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    if(MX < W-PAD.r-70 && MY > PAD.t+14) ctx.fillText('(x̄, ȳ)', MX+9, MY-7);
+    ctx.restore();
+  }
+
+  // --- Recta de regresión de X sobre Y (verde discontinua) ---
+  if(S.verXY && st.ok && st.rDef){
+    const m2 = st.cov/st.vy, n2 = st.mx - m2*st.my;   // x = m2·y + n2
+    ctx.save();
+    ctx.setLineDash([8,6]); ctx.strokeStyle = C.green; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    if(Math.abs(m2) > 1e-12){
+      const segV = recortarRecta(1/m2, -n2/m2);
+      if(segV){ ctx.beginPath(); ctx.moveTo(px(segV.xa),py(segV.ya)); ctx.lineTo(px(segV.xb),py(segV.yb)); ctx.stroke(); }
+    } else {
+      const XV = px(st.mx);
+      if(XV >= PAD.l && XV <= W-PAD.r){ ctx.beginPath(); ctx.moveTo(XV,PAD.t); ctx.lineTo(XV,H-PAD.b); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+
+  // --- Residuos (nivel avanzado) ---
+  if(S.residuos && S.nivel==='avanzado' && st.rectaDef){
+    ctx.save();
+    ctx.setLineDash([3,3]); ctx.strokeStyle = C.resid; ctx.lineWidth = 1.5;
+    S.pts.forEach(p=>{
+      const yh = S.anim.m*p.x + S.anim.n;
+      ctx.beginPath(); ctx.moveTo(px(p.x), py(p.y)); ctx.lineTo(px(p.x), py(yh)); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // --- Modo «Adivina la recta»: tu recta y los cuadrados de los residuos ---
+  if(S.adivina.activa && S.pts.length){
+    const ma = S.adivina.m, na = S.adivina.n;
+    if(S.adivina.cuadrados){
+      ctx.save();
+      ctx.beginPath(); ctx.rect(PAD.l, PAD.t, W-PAD.l-PAD.r, H-PAD.t-PAD.b); ctx.clip();
+      S.pts.forEach(p=>{
+        const yh = ma*p.x + na;
+        const Y1 = py(p.y), Y2 = py(yh), X = px(p.x);
+        const lado = Math.abs(Y2 - Y1);
+        if(lado < 0.5) return;
+        const dir = X > (PAD.l + W - PAD.r)/2 ? -1 : 1;   // el cuadrado crece hacia dentro
+        const x0c = dir === 1 ? X : X - lado;
+        const y0c = Math.min(Y1, Y2);
+        ctx.globalAlpha = 0.14; ctx.fillStyle = C.orange;
+        ctx.fillRect(x0c, y0c, lado, lado);
+        ctx.globalAlpha = 0.85; ctx.lineWidth = 1; ctx.strokeStyle = C.orange;
+        ctx.strokeRect(x0c, y0c, lado, lado);
+      });
+      ctx.restore();
+    }
+    const segA = recortarRecta(ma, na);
+    if(segA){
+      ctx.save();
+      ctx.strokeStyle = C.orange; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.setLineDash([10,7]);
+      ctx.beginPath(); ctx.moveTo(px(segA.xa),py(segA.ya)); ctx.lineTo(px(segA.xb),py(segA.yb)); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // --- Recta de regresión (usa los parámetros animados) ---
+  if(st.rectaDef && (!S.adivina.activa || S.adivina.revelada)){
+    const m = S.anim.m, n = S.anim.n;
+    const seg = recortarRecta(m, n);
+    if(seg){
+      ctx.strokeStyle = C.line; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(px(seg.xa), py(seg.ya)); ctx.lineTo(px(seg.xb), py(seg.yb)); ctx.stroke();
+    }
+  }
+
+  // --- Puntos ---
+  S.pts.forEach((p,i)=>{
+    const X = px(p.x), Y = py(p.y);
+    const esHover = i === S.hover, esSel = i === S.sel;
+    const r = esHover ? 8 : 6.5;
+    ctx.beginPath(); ctx.arc(X, Y, r, 0, Math.PI*2);
+    ctx.fillStyle = C.point; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = C.ring; ctx.stroke();
+    if(esSel){
+      ctx.beginPath(); ctx.arc(X, Y, r+4.5, 0, Math.PI*2);
+      ctx.strokeStyle = C.orange; ctx.lineWidth = 2.4; ctx.stroke();
+    }
+  });
+
+  // --- Marcador de la última estimación ŷ ---
+  if(S.estimX != null && isFinite(S.estimX) && st.rectaDef){
+    const xe = S.estimX, ye = st.m*xe + st.n;
+    const XE = px(xe), YE = py(ye);
+    if(XE >= PAD.l && XE <= W-PAD.r && YE >= PAD.t && YE <= H-PAD.b){
+      ctx.save();
+      ctx.setLineDash([4,4]); ctx.strokeStyle = C.orange; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(XE, H-PAD.b); ctx.lineTo(XE, YE); ctx.lineTo(PAD.l, YE); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = C.orange;
+      ctx.beginPath();
+      ctx.moveTo(XE, YE-7); ctx.lineTo(XE+7, YE); ctx.lineTo(XE, YE+7); ctx.lineTo(XE-7, YE); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = C.ring; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // --- Mensaje de lienzo vacío ---
+  if(S.pts.length === 0){
+    ctx.fillStyle = C.text; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '600 13px ' + (cssVar('--font') || 'sans-serif');
+    ctx.fillText('Haz clic o toca dentro del gráfico para añadir puntos', (PAD.l + W - PAD.r)/2, (PAD.t + H - PAD.b)/2);
+  }
+}
+function formatoEje(v, step){
+  const dec = step < 0.1 ? 2 : (step < 1 ? 1 : 0);
+  return v.toFixed(dec);
+}
+function recortar(t, max){ return t.length > max ? t.slice(0, max-1) + '…' : t; }
+
+/** Recorta la recta y = mx + n al rectángulo visible del dominio. */
+function recortarRecta(m, n){
+  const d = S.dom;
+  const cand = [];
+  const yA = m*d.x0 + n, yB = m*d.x1 + n;
+  if(yA >= d.y0 && yA <= d.y1) cand.push({x:d.x0, y:yA});
+  if(yB >= d.y0 && yB <= d.y1) cand.push({x:d.x1, y:yB});
+  if(Math.abs(m) > 1e-12){
+    const xA = (d.y0 - n)/m, xB = (d.y1 - n)/m;
+    if(xA >= d.x0 && xA <= d.x1) cand.push({x:xA, y:d.y0});
+    if(xB >= d.x0 && xB <= d.x1) cand.push({x:xB, y:d.y1});
+  }
+  if(cand.length < 2) return null;
+  return { xa:cand[0].x, ya:cand[0].y, xb:cand[1].x, yb:cand[1].y };
+}
+
+/* =====================================================================
+   BLOQUE F · ANIMACIÓN SUAVE DE LA RECTA
+   ===================================================================== */
+let rafId = 0;
+function animarRecta(st, inmediato){
+  if(!st.rectaDef){ S.anim.m = 0; S.anim.n = 0; dibujar(st); return; }
+  if(inmediato || S.reduce || !isFinite(S.anim.m)){
+    S.anim.m = st.m; S.anim.n = st.n; dibujar(st); return;
+  }
+  const m0 = S.anim.m, n0 = S.anim.n, m1 = st.m, n1 = st.n;
+  if(Math.abs(m1-m0) < 1e-6 && Math.abs(n1-n0) < 1e-6){ dibujar(st); return; }
+  const t0 = performance.now(), dur = 240;
+  cancelAnimationFrame(rafId);
+  const paso1 = (t)=>{
+    const k = Math.min(1, (t-t0)/dur);
+    const e = 1 - Math.pow(1-k, 3);     // ease-out cúbico
+    S.anim.m = m0 + (m1-m0)*e;
+    S.anim.n = n0 + (n1-n0)*e;
+    dibujar(st);
+    if(k < 1) rafId = requestAnimationFrame(paso1);
+  };
+  rafId = requestAnimationFrame(paso1);
+}
+
+/* =====================================================================
+   BLOQUE G · PANEL DE RESULTADOS E INTERPRETACIÓN
+   ===================================================================== */
+function pintarResultados(st){
+  $('rN').textContent = String(st.N);
+
+  // r y R²
+  const rEl = $('rR'), r2El = $('rR2');
+  if(st.rDef){ rEl.textContent = f3(st.r); rEl.classList.remove('undef');
+               r2El.textContent = f3(st.r2); r2El.classList.remove('undef'); }
+  else { rEl.textContent = 'no definido'; rEl.classList.add('undef');
+         r2El.textContent = 'no definido'; r2El.classList.add('undef'); }
+
+  // Barra visual de r
+  const fill = $('barRfill');
+  if(st.rDef){
+    const w = Math.abs(st.r)*50;
+    fill.style.left = (st.r >= 0 ? 50 : 50 - w) + '%';
+    fill.style.width = w + '%';
+    $('barR').classList.toggle('neg', st.r < 0);
+    $('barR').style.visibility = 'visible';
+  } else { fill.style.width = '0%'; $('barR').style.visibility = 'hidden'; }
+
+  // Medias, covarianza, varianzas
+  const set = (id,val,cond)=>{ const el=$(id); if(cond){ el.textContent=val; el.classList.remove('undef'); } else { el.textContent='—'; el.classList.add('undef'); } };
+  set('rMx', f3(st.mx), st.N>0); set('rMy', f3(st.my), st.N>0);
+  set('rCov', f3(st.cov), st.N>1);
+  set('rVx', f3(st.vx), st.N>1); set('rVy', f3(st.vy), st.N>1);
+  set('rSx', f3(st.sx), st.N>1); set('rSy', f3(st.sy), st.N>1);
+  set('rSp', f3(st.sp), st.N>1);
+  set('rScr', f3(st.scr), st.rectaDef);
+
+  // Ecuación de la recta
+  const eq = $('rEq');
+  if(st.rectaDef){
+    const nAbs = Math.abs(Math.abs(st.n) < 5e-4 ? 0 : st.n);
+    eq.textContent = 'y = ' + f3(st.m) + 'x ' + (st.n < -5e-4 ? '− ' : '+ ') + f3(nAbs);
+  } else {
+    eq.textContent = 'no definida';
+  }
+
+  // Estado pedagógico
+  const msg = $('stateMsg'); let texto = '';
+  if(st.N === 0) texto = 'No hay datos. Añade puntos en el gráfico o rellena la tabla: con menos de 2 pares no se puede hablar de correlación.';
+  else if(st.N === 1) texto = 'Con un solo par de datos no hay variabilidad que comparar. Necesitas al menos N = 2 (y en la práctica bastantes más) para calcular covarianza, r y la recta.';
+  else if(st.motivo === 'x-constante') texto = 'La variable X es constante (σX = 0): la nube es una recta vertical. No se puede calcular r ni la recta de Y sobre X, porque habría que dividir entre cero.';
+  else if(st.motivo === 'y-constante') texto = 'La variable Y es constante (σY = 0): r no está definido. La recta de regresión existe y es horizontal (m = 0), pero no informa de ninguna relación.';
+  else if(st.motivo === 'ambas-constantes') texto = 'Todos los puntos coinciden en la misma posición (σX = σY = 0). No hay variabilidad, así que ni r ni la recta tienen sentido.';
+  else if(st.N < 4) texto = 'Con muy pocos puntos, r es muy poco fiable: un solo dato puede cambiarlo por completo. Añade más pares para que la conclusión sea razonable.';
+  if(texto){ msg.hidden = false; msg.innerHTML = texto; } else { msg.hidden = true; msg.textContent = ''; }
+
+  // Interpretación automática
+  const box = $('interpBox');
+  if(!st.rDef){
+    box.innerHTML = '<b>No se puede interpretar r.</b> ' + (st.N < 2
+      ? 'Hacen falta al menos dos pares de datos.'
+      : 'Alguna de las variables no varía (σ = 0), y r requiere dividir entre σ<sub>X</sub>·σ<sub>Y</sub>.');
+  } else {
+    const int = intensidad(st.r);
+    const signo = st.r > 0 ? 'positiva (directa)' : (st.r < 0 ? 'negativa (inversa)' : 'nula');
+    let frase;
+    if(int === 'nula' || Math.abs(st.r) < 0.05){
+      frase = '<b>Correlación lineal prácticamente nula (r = ' + f3(st.r) + ').</b> La nube no muestra una tendencia recta: conocer X casi no ayuda a predecir Y con un modelo lineal.';
+    } else {
+      frase = '<b>Correlación ' + signo + ' ' + int + ' (r = ' + f3(st.r) + ').</b> ' +
+        (st.r > 0 ? 'Cuando X aumenta, Y tiende a aumentar. ' : 'Cuando X aumenta, Y tiende a disminuir. ') +
+        'El modelo lineal explica un R² = ' + f3(st.r2) + ' (' + (st.r2*100).toFixed(1) + ' %) de la variabilidad de Y.';
+    }
+    let extra = 'Recuerda: r solo mide relación <b>lineal</b> y una correlación alta nunca demuestra causalidad. Los umbrales usados (0,4 · 0,7 · 0,9) son una guía de aula, no una regla universal.';
+    if(ESCENARIOS[S.esc] && ESCENARIOS[S.esc].tipo === 'nolineal'){
+      extra = 'Aquí r ≈ 0 pero <b>sí</b> hay relación: es una parábola. Es la prueba de que r solo detecta lo lineal.';
+    } else if(ESCENARIOS[S.esc] && ESCENARIOS[S.esc].tipo === 'espuria'){
+      extra = 'Ojo: aunque r sea altísimo, se trata de una <b>correlación espuria</b>; la temperatura es la variable oculta que mueve a las dos.';
+    }
+    box.innerHTML = frase + '<span class="warn">' + extra + '</span>';
+  }
+
+  // Explicación de pendiente e intercepto (nivel intermedio+)
+  const pt = $('pendienteTxt');
+  if(st.rectaDef){
+    pt.innerHTML = 'Pendiente m = σ<sub>XY</sub>/σ<sub>X</sub>² = ' + f3(st.m) + ': por cada unidad que aumenta «' +
+      escapar(S.labels.x) + '», «' + escapar(S.labels.y) + '» ' + (st.m >= 0 ? 'aumenta ' : 'disminuye ') +
+      f3(Math.abs(st.m)) + ' de media. Término n = ' + f3(st.n) + ': valor predicho cuando x = 0 (interprétalo solo si x = 0 tiene sentido aquí).';
+  } else { pt.textContent = ''; }
+
+  // Nota de SCR (avanzado)
+  $('scrNota').innerHTML = st.rectaDef
+    ? 'Suma de cuadrados de los residuos: SCR = Σe<sub>i</sub>² = ' + f3(st.scr) + '. La recta de mínimos cuadrados es precisamente la que hace mínimo este valor; además Σe<sub>i</sub> = 0 siempre.'
+    : '';
+}
+function escapar(t){ return String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* =====================================================================
+   BLOQUE H · TABLA EDITABLE (alternativa accesible)
+   ===================================================================== */
+function pintarTabla(st){
+  const tb = $('tablaBody');
+  // Guardamos qué campo tenía el foco para devolverlo tras reconstruir la tabla.
+  const act = document.activeElement;
+  const focoId = (act && act.dataset && act.dataset.testid && tb.contains(act)) ? act.dataset.testid : null;
+  tb.textContent = '';
+  S.pts.forEach((p,i)=>{
+    const tr = document.createElement('tr');
+    // índice
+    const tdI = document.createElement('td'); tdI.textContent = String(i+1); tr.appendChild(tdI);
+    // x, y editables
+    ['x','y'].forEach(k=>{
+      const td = document.createElement('td');
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.step = 'any'; inp.value = String(redondear(p[k]));
+      inp.setAttribute('aria-label', (k==='x'?'Valor de X':'Valor de Y') + ' de la fila ' + (i+1));
+      inp.dataset.testid = 'input-' + k + '-' + i;
+      // Al enfocar solo resaltamos el punto en el gráfico: NO reconstruimos la tabla
+      // (si lo hiciéramos, el campo se destruiría mientras se escribe en él).
+      inp.addEventListener('focus', ()=>{ S.sel = i; dibujar(calcular(S.pts)); });
+      inp.addEventListener('change', ()=>{
+        const v = parseFloat(inp.value.replace(',','.'));
+        if(!isFinite(v)){ inp.value = String(redondear(p[k])); aviso('Valor no numérico: se ha restaurado el anterior.'); return; }
+        pushHistoria();
+        p[k] = v;
+        expandirDominio();
+        render(false); aviso('Fila ' + (i+1) + ' actualizada.');
+      });
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    // ŷ y residuo (avanzado)
+    const tdP = document.createElement('td'); tdP.className = 'num n-adv';
+    const tdE = document.createElement('td'); tdE.className = 'num n-adv';
+    if(st.rectaDef){
+      const yh = predecir(st, p.x), e = p.y - yh;
+      tdP.textContent = f3(yh);
+      tdE.textContent = f3(e);
+      tdE.className += (e >= 0 ? ' resid-pos' : ' resid-neg');
+    } else { tdP.textContent = '—'; tdE.textContent = '—'; }
+    tr.appendChild(tdP); tr.appendChild(tdE);
+    // borrar
+    const tdD = document.createElement('td');
+    const b = document.createElement('button');
+    b.className = 'row-del'; b.type = 'button'; b.innerHTML = '<span aria-hidden="true">×</span>';
+    b.setAttribute('aria-label', 'Eliminar el par número ' + (i+1));
+    b.dataset.testid = 'button-del-' + i;
+    b.addEventListener('click', ()=>{
+      pushHistoria(); S.pts.splice(i,1); S.sel = -1; render(false);
+      aviso('Par ' + (i+1) + ' eliminado. Quedan ' + S.pts.length + '.');
+    });
+    tdD.appendChild(b); tr.appendChild(tdD);
+    tb.appendChild(tr);
+  });
+  if(S.pts.length === 0){
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 6; td.textContent = 'Sin datos. Usa «Añadir fila» o haz clic en el gráfico.';
+    td.style.color = 'var(--ink-faint)';
+    tr.appendChild(td); tb.appendChild(tr);
+  }
+  if(focoId){
+    const nuevo = tb.querySelector('[data-testid="' + focoId + '"]');
+    if(nuevo) nuevo.focus();
+  }
+}
+function redondear(v){ return Math.round(v*1000)/1000; }
+function aviso(t){ $('tablaAviso').textContent = t; }
+
+/** Amplía el dominio visible si algún punto queda fuera (con margen). */
+function expandirDominio(){
+  if(S.pts.length === 0) return;
+  const d = S.dom;
+  let x0=d.x0, x1=d.x1, y0=d.y0, y1=d.y1;
+  S.pts.forEach(p=>{
+    if(p.x < x0) x0 = p.x - (d.x1-d.x0)*0.05;
+    if(p.x > x1) x1 = p.x + (d.x1-d.x0)*0.05;
+    if(p.y < y0) y0 = p.y - (d.y1-d.y0)*0.05;
+    if(p.y > y1) y1 = p.y + (d.y1-d.y0)*0.05;
+  });
+  if(x1 - x0 < 1e-6){ x0 -= 1; x1 += 1; }
+  if(y1 - y0 < 1e-6){ y0 -= 1; y1 += 1; }
+  S.dom = {x0:x0, x1:x1, y0:y0, y1:y1};
+}
+
+/* =====================================================================
+   BLOQUE I · RENDER GLOBAL
+   ===================================================================== */
+function render(inmediato){
+  const st = calcular(S.pts);
+  pintarResultados(st);
+  pintarTabla(st);
+  pintarAnalisis(st);
+  pintarAdivina(st);
+  animarRecta(st, inmediato === true);
+  return st;
+}
+
+/* =====================================================================
+   BLOQUE J · INTERACCIÓN CON PUNTEROS (ratón, dedo, lápiz)
+   ===================================================================== */
+const UMBRAL_MOV = 5;        // px: por debajo se considera clic, no arrastre
+const UMBRAL_TIEMPO = 550;   // ms: clic «breve» para eliminar
+let drag = null;
+
+function posPuntero(ev){
+  const rect = cv.getBoundingClientRect();
+  return { x:ev.clientX - rect.left, y:ev.clientY - rect.top };
+}
+function puntoEn(pos){
+  let mejor = -1, mejorD = 15;
+  S.pts.forEach((p,i)=>{
+    const dx = px(p.x)-pos.x, dy = py(p.y)-pos.y;
+    const dist = Math.hypot(dx,dy);
+    if(dist < mejorD){ mejorD = dist; mejor = i; }
+  });
+  return mejor;
+}
+function dentroPlot(pos){
+  return pos.x >= PAD.l && pos.x <= W-PAD.r && pos.y >= PAD.t && pos.y <= H-PAD.b;
+}
+function limitar(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+cv.addEventListener('pointerdown', (ev)=>{
+  if(ev.button !== undefined && ev.button !== 0) return;
+  cv.focus({preventScroll:true});
+  const pos = posPuntero(ev);
+  const idx = puntoEn(pos);
+  drag = { idx:idx, x0:pos.x, y0:pos.y, movido:false, t0:performance.now(), pointerId:ev.pointerId, hist:false };
+  if(idx >= 0){ S.sel = idx; cv.classList.add('dragging'); }
+  try{ cv.setPointerCapture(ev.pointerId); }catch(e){}
+  ev.preventDefault();
+  render(false);
+});
+
+cv.addEventListener('pointermove', (ev)=>{
+  const pos = posPuntero(ev);
+  if(!drag){
+    // Feedback de cursor al pasar por encima de un punto
+    const h = puntoEn(pos);
+    if(h !== S.hover){ S.hover = h; cv.classList.toggle('over-point', h >= 0); dibujar(calcular(S.pts)); }
+    return;
+  }
+  if(drag.idx < 0) return;
+  const dist = Math.hypot(pos.x-drag.x0, pos.y-drag.y0);
+  if(!drag.movido && dist < UMBRAL_MOV) return;
+  if(!drag.movido){ drag.movido = true; if(!drag.hist){ pushHistoria(); drag.hist = true; } }
+  const p = S.pts[drag.idx];
+  p.x = redondear(limitar(ux(limitar(pos.x, PAD.l, W-PAD.r)), S.dom.x0, S.dom.x1));
+  p.y = redondear(limitar(uy(limitar(pos.y, PAD.t, H-PAD.b)), S.dom.y0, S.dom.y1));
+  render(true);
+});
+
+function finDrag(ev){
+  if(!drag) return;
+  const pos = posPuntero(ev);
+  const dt = performance.now() - drag.t0;
+  const dist = Math.hypot(pos.x-drag.x0, pos.y-drag.y0);
+  cv.classList.remove('dragging');
+  try{ cv.releasePointerCapture(drag.pointerId); }catch(e){}
+
+  if(drag.idx >= 0){
+    if(!drag.movido && dist < UMBRAL_MOV && dt <= UMBRAL_TIEMPO){
+      // Clic breve sobre un punto -> eliminar
+      pushHistoria();
+      S.pts.splice(drag.idx,1);
+      S.sel = -1; S.hover = -1;
+      const st = render(true);
+      anunciar('Punto eliminado. Quedan ' + st.N + ' puntos.' + (st.rDef ? ' r = ' + f3(st.r) : ''));
+    } else if(drag.movido){
+      const st = render(true);
+      anunciar('Punto movido. r = ' + (st.rDef ? f3(st.r) : 'no definido'));
+    } else {
+      anunciar('Punto ' + (drag.idx+1) + ' seleccionado. Pulsa Suprimir para eliminarlo.');
+    }
+  } else if(!drag.movido && dist < UMBRAL_MOV && dentroPlot(pos)){
+    // Clic en zona vacía -> añadir punto
+    pushHistoria();
+    S.pts.push({ x:redondear(ux(pos.x)), y:redondear(uy(pos.y)), id:S.idSeq++ });
+    S.sel = S.pts.length-1;
+    const st = render(true);
+    anunciar('Punto añadido en (' + f2(S.pts[S.pts.length-1].x) + ', ' + f2(S.pts[S.pts.length-1].y) + '). N = ' + st.N + (st.rDef ? ', r = ' + f3(st.r) : ''));
+  }
+  drag = null;
+}
+cv.addEventListener('pointerup', finDrag);
+cv.addEventListener('pointercancel', ()=>{ cv.classList.remove('dragging'); drag = null; render(false); });
+cv.addEventListener('pointerleave', ()=>{ if(!drag && S.hover !== -1){ S.hover = -1; cv.classList.remove('over-point'); dibujar(calcular(S.pts)); } });
+
+/* --- Teclado sobre el lienzo: seleccionar, mover y eliminar puntos --- */
+cv.addEventListener('keydown', (ev)=>{
+  const k = ev.key;
+  if(S.pts.length === 0) return;
+  const dx = (S.dom.x1-S.dom.x0)/50, dy = (S.dom.y1-S.dom.y0)/50;
+  if(k === 'ArrowRight' && !ev.shiftKey){ S.sel = (S.sel+1) % S.pts.length; ev.preventDefault(); anunciarSel(); render(false); }
+  else if(k === 'ArrowLeft' && !ev.shiftKey){ S.sel = (S.sel-1+S.pts.length) % S.pts.length; ev.preventDefault(); anunciarSel(); render(false); }
+  else if(S.sel >= 0 && ev.shiftKey && (k==='ArrowRight'||k==='ArrowLeft'||k==='ArrowUp'||k==='ArrowDown')){
+    pushHistoria();
+    const p = S.pts[S.sel];
+    if(k==='ArrowRight') p.x = redondear(limitar(p.x+dx, S.dom.x0, S.dom.x1));
+    if(k==='ArrowLeft')  p.x = redondear(limitar(p.x-dx, S.dom.x0, S.dom.x1));
+    if(k==='ArrowUp')    p.y = redondear(limitar(p.y+dy, S.dom.y0, S.dom.y1));
+    if(k==='ArrowDown')  p.y = redondear(limitar(p.y-dy, S.dom.y0, S.dom.y1));
+    ev.preventDefault(); render(true); anunciarSel();
+  }
+});
+function anunciarSel(){
+  if(S.sel < 0) return;
+  const p = S.pts[S.sel];
+  anunciar('Punto ' + (S.sel+1) + ' de ' + S.pts.length + ': (' + f2(p.x) + ', ' + f2(p.y) + ').');
+}
+function anunciar(t){ $('liveCanvas').textContent = t; }
+
+/* =====================================================================
+   BLOQUE K · CONTROLES: NIVELES, ESCENARIOS, TOGGLES, TEMA
+   ===================================================================== */
+const NIVEL_HINT = {
+  basico:'Gráfico, N, r e interpretación.',
+  intermedio:'Añade R², covarianza, medias, ecuación, estimación de ŷ y análisis de la recta.',
+  avanzado:'Añade varianzas, desviaciones típicas, sumas, residuos y SCR.'
+};
+const NIVEL_TAG = { basico:'Básico', intermedio:'Intermedio', avanzado:'Avanzado' };
+
+function setNivel(n){
+  S.nivel = n;
+  document.body.dataset.nivel = n;
+  document.querySelectorAll('.chip.lvl').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.lvl===n)));
+  $('nivelHint').textContent = NIVEL_HINT[n];
+  $('nivelTag').textContent = NIVEL_TAG[n];
+  if(n !== 'avanzado'){ S.residuos = false; $('chkResiduos').checked = false; }
+  render(true);
+}
+
+document.querySelectorAll('.chip.lvl').forEach(b=> b.addEventListener('click', ()=> setNivel(b.dataset.lvl)));
+document.querySelectorAll('.chip.esc').forEach(b=> b.addEventListener('click', ()=>{
+  cargarEscenario(b.dataset.esc, true);
+  toast('Escenario cargado: ' + ESCENARIOS[b.dataset.esc].titulo);
+}));
+
+$('chkMedias').addEventListener('change', e=>{ S.medias = e.target.checked; render(false); });
+$('chkResiduos').addEventListener('change', e=>{ S.residuos = e.target.checked; render(false); });
+
+/* --- Tema claro / oscuro (sin almacenamiento) --- */
+function setTema(t){
+  S.tema = t;
+  document.documentElement.dataset.theme = t;
+  $('themeLabel').textContent = t === 'claro' ? 'Tema oscuro' : 'Tema claro';
+  $('themeBtn').setAttribute('aria-label', t === 'claro' ? 'Activar tema oscuro' : 'Activar tema claro');
+  render(true);
+}
+$('themeBtn').addEventListener('click', ()=> setTema(S.tema === 'claro' ? 'oscuro' : 'claro'));
+
+/* =====================================================================
+   BLOQUE L · ESTIMACIÓN DE Y
+   ===================================================================== */
+function estimar(){
+  const raw = $('inpEstim').value.replace(',','.');
+  const out = $('outEstim');
+  const st = calcular(S.pts);
+  const x = parseFloat(raw);
+  if(raw.trim() === '' || !isFinite(x)){
+    out.innerHTML = 'Escribe un número en el campo «Valor de x».';
+    S.estimX = null; dibujar(st); return;
+  }
+  if(!st.rectaDef){
+    out.innerHTML = 'No hay recta de regresión definida, así que no se puede estimar. ' +
+      (st.N < 2 ? 'Necesitas al menos dos pares de datos.' : 'La variable X es constante (σ<sub>X</sub> = 0).');
+    S.estimX = null; dibujar(st); return;
+  }
+  const yh = predecir(st, x);
+  const xs = S.pts.map(p=>p.x);
+  const xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+  const dentro = x >= xmin && x <= xmax;
+  const fiab = st.rDef
+    ? (Math.abs(st.r) >= 0.7 ? 'La correlación es fuerte, así que la predicción es razonablemente fiable.'
+       : (Math.abs(st.r) >= 0.4 ? 'La correlación es solo moderada: toma la predicción con cautela.'
+       : 'La correlación es débil o nula: esta predicción tiene muy poco valor, aunque la recta exista.'))
+    : '';
+  out.innerHTML = '<b>ŷ = ' + f3(st.m) + ' · ' + f3(x) + ' ' + (st.n < -5e-4 ? '− ' : '+ ') + f3(Math.abs(st.n)) +
+    ' = ' + f3(yh) + '</b>' +
+    '<span class="tagi ' + (dentro ? 'inter">interpolación' : 'extra">extrapolación') + '</span><br>' +
+    (dentro
+      ? 'x = ' + f3(x) + ' está dentro del recorrido observado [' + f3(xmin) + ', ' + f3(xmax) + ']. '
+      : 'x = ' + f3(x) + ' está fuera del recorrido observado [' + f3(xmin) + ', ' + f3(xmax) + ']: nada garantiza que la tendencia lineal se mantenga ahí. ') + fiab +
+    '<br>El rombo naranja del gráfico marca el punto estimado (x, ŷ) sobre la recta.';
+  S.estimX = x; dibujar(st);
+  out.classList.remove('fade-in'); void out.offsetWidth; if(!S.reduce) out.classList.add('fade-in');
+}
+$('btnEstim').addEventListener('click', estimar);
+$('inpEstim').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); estimar(); } });
+
+/* =====================================================================
+   BLOQUE M · TABLA: AÑADIR FILA / LIMPIAR / DESHACER
+   ===================================================================== */
+$('btnAddRow').addEventListener('click', ()=>{
+  pushHistoria();
+  const st = calcular(S.pts);
+  const nx = S.pts.length ? redondear(st.mx) : redondear((S.dom.x0+S.dom.x1)/2);
+  const ny = S.pts.length ? redondear(st.my) : redondear((S.dom.y0+S.dom.y1)/2);
+  S.pts.push({x:nx, y:ny, id:S.idSeq++});
+  render(true);
+  aviso('Fila añadida con valores iniciales editables.');
+  const inp = document.querySelector('[data-testid="input-x-' + (S.pts.length-1) + '"]');
+  if(inp) inp.focus();
+});
+
+$('btnUndo').addEventListener('click', deshacer);
+
+/* --- Modal de confirmación para limpiar --- */
+let ultimoFoco = null;
+function abrirOverlay(ov){
+  ultimoFoco = document.activeElement;
+  ov.classList.add('show');
+  const f = ov.querySelector('button, textarea');
+  if(f) f.focus();
+}
+function cerrarOverlay(ov){
+  ov.classList.remove('show');
+  if(ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+$('btnLimpiar').addEventListener('click', ()=>{
+  if(S.pts.length === 0){ toast('El gráfico ya está vacío'); return; }
+  $('confN').textContent = String(S.pts.length);
+  abrirOverlay($('ovConfirm'));
+});
+$('btnConfNo').addEventListener('click', ()=> cerrarOverlay($('ovConfirm')));
+$('btnConfSi').addEventListener('click', ()=>{
+  pushHistoria();
+  S.pts = []; S.sel = -1; S.hover = -1;
+  cerrarOverlay($('ovConfirm'));
+  render(true); toast('Datos borrados'); anunciar('Todos los puntos han sido eliminados.');
+});
+$('ovConfirm').addEventListener('click', e=>{ if(e.target === $('ovConfirm')) cerrarOverlay($('ovConfirm')); });
+
+/* =====================================================================
+   BLOQUE M2 · IMPORTAR DATOS PROPIOS (pegar tabla o cargar CSV)
+   ===================================================================== */
+const MAX_PARES_IMPORT = 1000;
+
+/** Convierte una celda de texto en número. Admite coma o punto decimal. */
+function aNumero(t){
+  if(typeof t !== 'string') return NaN;
+  t = t.replace(/\u00a0/g,' ').trim();
+  t = t.replace(/^"(.*)"$/, '$1').trim();     // comillas de campos CSV
+  if(t === '') return NaN;
+  // Coma decimal española → punto (solo si hay una única coma y ningún punto)
+  if(t.indexOf(',') !== -1 && t.indexOf('.') === -1 && t.split(',').length === 2) t = t.replace(',', '.');
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)) return NaN;
+  const v = parseFloat(t);
+  return isFinite(v) ? v : NaN;
+}
+
+/** Divide una línea según el separador ('\t', ';', ',' o 'esp' = espacios). */
+function partirLinea(linea, sep){
+  if(sep === 'esp') return linea.trim().split(/\s+/);
+  return linea.split(sep).map(c=>c.trim());
+}
+
+/**
+ * Detecta el separador de columnas más plausible: se queda con el que
+ * produce más líneas con dos primeras celdas numéricas. En caso de empate
+ * gana el orden tabulador > punto y coma > coma > espacios, lo que resuelve
+ * bien casos ambiguos como «1,5 2,3» (espacios + coma decimal).
+ */
+function detectarSeparador(lineas){
+  const candidatos = ['\t', ';', ',', 'esp'];
+  let mejor = 'esp', mejorPunt = -1;
+  candidatos.forEach(sep=>{
+    let punt = 0;
+    lineas.forEach(l=>{
+      const c = partirLinea(l, sep);
+      if(c.length >= 2 && isFinite(aNumero(c[0])) && isFinite(aNumero(c[1]))) punt++;
+    });
+    if(punt > mejorPunt){ mejorPunt = punt; mejor = sep; }
+  });
+  return mejor;
+}
+
+function limpiarEtiqueta(t){
+  return String(t||'').replace(/^"(.*)"$/,'$1').replace(/\s+/g,' ').trim().slice(0,40);
+}
+
+/**
+ * Analiza el texto pegado o cargado y devuelve
+ * { pts:[{x,y}], labels:{x,y}|null, descartadas:n }.
+ * Solo usa las dos primeras columnas; si la primera fila contiene texto
+ * se interpreta como cabecera y da nombre a las variables.
+ */
+function analizarImportacion(texto){
+  const res = { pts:[], labels:null, descartadas:0 };
+  const lineas = String(texto||'').split(/\r\n|\r|\n/).map(l=>l.trim()).filter(l=>l !== '');
+  if(lineas.length === 0) return res;
+  const sep = detectarSeparador(lineas);
+  let inicio = 0;
+  const c0 = partirLinea(lineas[0], sep);
+  if(c0.length >= 2 && (!isFinite(aNumero(c0[0])) || !isFinite(aNumero(c0[1])))){
+    const lx = limpiarEtiqueta(c0[0]), ly = limpiarEtiqueta(c0[1]);
+    if(lx || ly) res.labels = { x: lx || 'X', y: ly || 'Y' };
+    inicio = 1;
+  }
+  for(let i=inicio; i<lineas.length; i++){
+    const c = partirLinea(lineas[i], sep);
+    const x = c.length ? aNumero(c[0]) : NaN;
+    const y = c.length > 1 ? aNumero(c[1]) : NaN;
+    if(isFinite(x) && isFinite(y) && res.pts.length < MAX_PARES_IMPORT) res.pts.push({x:x, y:y});
+    else res.descartadas++;
+  }
+  return res;
+}
+
+/** Encaja el dominio visible a los datos importados, con margen. */
+function encajarDominioImport(){
+  if(S.pts.length === 0) return;
+  let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+  S.pts.forEach(p=>{
+    if(p.x<x0) x0=p.x; if(p.x>x1) x1=p.x;
+    if(p.y<y0) y0=p.y; if(p.y>y1) y1=p.y;
+  });
+  const mX = (x1-x0) || Math.max(1, Math.abs(x0)), mY = (y1-y0) || Math.max(1, Math.abs(y0));
+  let nx0 = x0-mX*0.08, nx1 = x1+mX*0.08, ny0 = y0-mY*0.08, ny1 = y1+mY*0.08;
+  if(x0 >= 0 && nx0 < 0) nx0 = 0;   // no bajar de 0 si los datos son no negativos
+  if(y0 >= 0 && ny0 < 0) ny0 = 0;
+  S.dom = { x0:nx0, x1:nx1, y0:ny0, y1:ny1 };
+}
+
+/** Previsualización en vivo dentro del modal de importación. */
+function previsualizarImport(){
+  const info = $('impInfo'), ok = $('btnImpOk');
+  if($('impArea').value.trim() === ''){ info.textContent = ''; ok.disabled = true; return; }
+  const res = analizarImportacion($('impArea').value);
+  const partes = [];
+  if(res.pts.length) partes.push('Se han detectado ' + res.pts.length + ' pares válidos (x, y).');
+  else partes.push('No se ha detectado ningún par numérico válido: comprueba que cada fila tenga dos números.');
+  if(res.labels) partes.push('Variables: X = «' + res.labels.x + '», Y = «' + res.labels.y + '».');
+  if(res.descartadas) partes.push(res.descartadas + ' línea(s) descartada(s).');
+  info.textContent = partes.join(' ');
+  ok.disabled = res.pts.length === 0;
+}
+
+/** Lee un archivo CSV/TXT probando UTF-8 y, si falla, Windows-1252 (Excel ES). */
+function leerArchivoImport(f){
+  if(!f) return;
+  if(f.size > 2*1024*1024){ $('impInfo').textContent = 'El archivo supera los 2 MB; exporta solo las dos columnas de datos.'; return; }
+  const lector = new FileReader();
+  lector.onload = ()=>{
+    let texto;
+    try{ texto = new TextDecoder('utf-8', {fatal:true}).decode(lector.result); }
+    catch(err){ texto = new TextDecoder('windows-1252').decode(lector.result); }
+    $('impArea').value = texto;
+    $('impNombreArchivo').textContent = 'Archivo cargado: ' + f.name;
+    previsualizarImport();
+    $('inpArchivoCSV').value = '';   // permite volver a elegir el mismo archivo
+  };
+  lector.onerror = ()=>{ $('impInfo').textContent = 'No se ha podido leer el archivo.'; $('inpArchivoCSV').value = ''; };
+  lector.readAsArrayBuffer(f);
+}
+
+$('btnImportar').addEventListener('click', ()=>{
+  $('impNombreArchivo').textContent = '';
+  abrirOverlay($('ovImport'));
+  previsualizarImport();
+});
+$('btnImpCancelar').addEventListener('click', ()=> cerrarOverlay($('ovImport')));
+$('ovImport').addEventListener('click', e=>{ if(e.target === $('ovImport')) cerrarOverlay($('ovImport')); });
+$('impArea').addEventListener('input', previsualizarImport);
+
+$('btnImpArchivo').addEventListener('click', ()=> $('inpArchivoCSV').click());
+$('inpArchivoCSV').addEventListener('change', ()=>{
+  const f = $('inpArchivoCSV').files && $('inpArchivoCSV').files[0];
+  leerArchivoImport(f);   // el input se limpia al terminar la lectura
+});
+// Arrastrar y soltar un archivo sobre el área de texto también funciona.
+$('impArea').addEventListener('dragover', e=> e.preventDefault());
+$('impArea').addEventListener('drop', e=>{
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) leerArchivoImport(f);
+});
+
+$('btnImpOk').addEventListener('click', ()=>{
+  const res = analizarImportacion($('impArea').value);
+  if(res.pts.length === 0){ $('impInfo').textContent = 'No hay pares válidos que importar.'; return; }
+  const anadir = $('chkImpAnadir').checked && S.pts.length > 0;
+  pushHistoria();
+  const nuevos = res.pts.map(p=>({x:p.x, y:p.y, id:S.idSeq++}));
+  if(anadir){
+    S.pts = S.pts.concat(nuevos);
+  } else {
+    S.pts = nuevos;
+    S.esc = 'propio';   // clave sin escenario: la interfaz muestra «Datos propios»
+    S.labels = res.labels ? { x:res.labels.x, y:res.labels.y } : { x:'X', y:'Y' };
+  }
+  S.sel = -1; S.hover = -1;
+  encajarDominioImport();
+  aplicarEscenarioUI();
+  construirRetos();
+  render(true);
+  cerrarOverlay($('ovImport'));
+  const msg = (anadir ? 'Añadidos ' : 'Importados ') + nuevos.length + ' pares de datos' +
+    (res.descartadas ? ' · ' + (res.descartadas === 1 ? '1 línea descartada' : res.descartadas + ' líneas descartadas') : '');
+  toast(msg); aviso(msg + '. Puedes volver atrás con «Deshacer».'); anunciar(msg + '.');
+});
+
+/* =====================================================================
+   BLOQUE N · EXPORTAR CSV Y COPIAR RESULTADOS
+   ===================================================================== */
+function construirCSV(){
+  const st = calcular(S.pts);
+  const cab = ['x_' + S.labels.x.replace(/[,;\n]/g,' '), 'y_' + S.labels.y.replace(/[,;\n]/g,' ')];
+  if(st.rectaDef) cab.push('y_estimada','residuo');
+  const filas = [cab.join(',')];
+  S.pts.forEach(p=>{
+    const f = [redondear(p.x), redondear(p.y)];
+    if(st.rectaDef){ const yh = predecir(st,p.x); f.push(redondear(yh), redondear(p.y-yh)); }
+    filas.push(f.join(','));
+  });
+  return filas.join('\n') + '\n';
+}
+function construirResumen(){
+  const st = calcular(S.pts);
+  const e = ESCENARIOS[S.esc];
+  const L = [];
+  L.push('Laboratorio de Correlación y Regresión — ' + (e ? e.titulo : 'Datos propios'));
+  L.push('Variables: X = ' + S.labels.x + ' ; Y = ' + S.labels.y);
+  L.push('N = ' + st.N);
+  if(st.N > 0){ L.push('x̄ = ' + f3(st.mx)); L.push('ȳ = ' + f3(st.my)); }
+  if(st.N > 1){
+    L.push('σXY (covarianza) = ' + f3(st.cov));
+    L.push('σX² = ' + f3(st.vx) + ' ; σY² = ' + f3(st.vy));
+    L.push('σX = ' + f3(st.sx) + ' ; σY = ' + f3(st.sy));
+    L.push('Σ(xi−x̄)(yi−ȳ) = ' + f3(st.sp));
+  }
+  L.push('r de Pearson = ' + (st.rDef ? f3(st.r) : 'no definido'));
+  L.push('R² = r² = ' + (st.rDef ? f3(st.r2) : 'no definido'));
+  L.push('Recta de Y sobre X: ' + (st.rectaDef ? ('y = ' + f3(st.m) + 'x ' + (st.n < -5e-4 ? '− ' : '+ ') + f3(Math.abs(st.n))) : 'no definida'));
+  if(st.rectaDef) L.push('SCR = Σei² = ' + f3(st.scr));
+  if(st.rDef) L.push('Interpretación: correlación ' + (st.r>0?'positiva':(st.r<0?'negativa':'nula')) + ' ' + intensidad(st.r) + '. r solo mide relación lineal y no implica causalidad.');
+  L.push('');
+  L.push('Datos (x, y):');
+  S.pts.forEach((p,i)=> L.push((i+1) + '\t' + redondear(p.x) + '\t' + redondear(p.y)));
+  return L.join('\n');
+}
+let descargaActual = { nombre:'datos.csv', texto:'' };
+function abrirTexto(titulo, desc, texto, nombre){
+  $('txtTitle').textContent = titulo;
+  $('txtDesc').textContent = desc;
+  $('txtArea').value = texto;
+  descargaActual = { nombre:nombre, texto:texto };
+  abrirOverlay($('ovText'));
+  const ta = $('txtArea');
+  ta.focus(); try{ ta.setSelectionRange(0, texto.length); }catch(e){}
+}
+$('btnTxtCerrar').addEventListener('click', ()=> cerrarOverlay($('ovText')));
+$('ovText').addEventListener('click', e=>{ if(e.target === $('ovText')) cerrarOverlay($('ovText')); });
+$('btnDescargar').addEventListener('click', ()=>{
+  // Descarga mediante Blob; si el entorno la bloquea, el texto sigue visible arriba.
+  try{
+    const blob = new Blob([descargaActual.texto], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = descargaActual.nombre;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=> URL.revokeObjectURL(url), 2000);
+    toast('Archivo generado: ' + descargaActual.nombre);
+  }catch(err){
+    toast('Tu navegador no permite descargar aquí; copia el texto del cuadro');
+  }
+});
+$('btnCSV').addEventListener('click', ()=>{
+  if(S.pts.length === 0){ toast('No hay datos que exportar'); return; }
+  abrirTexto('Exportar datos en CSV',
+    'Puedes descargar el archivo o seleccionar el texto y copiarlo manualmente.',
+    construirCSV(), 'correlacion-' + S.esc + '.csv');
+});
+$('btnCopiar').addEventListener('click', ()=>{
+  const texto = construirResumen();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(
+      ()=> toast('Resultados copiados al portapapeles'),
+      ()=> abrirTexto('Copiar resultados', 'No se ha podido usar el portapapeles: selecciona el texto y cópialo con Ctrl+C.', texto, 'resultados.txt')
+    );
+  } else {
+    abrirTexto('Copiar resultados', 'Este navegador no ofrece portapapeles automático: selecciona el texto y cópialo con Ctrl+C.', texto, 'resultados.txt');
+  }
+});
+
+/* =====================================================================
+   BLOQUE O · MINI-RETOS AUTOCORREGIBLES
+   ===================================================================== */
+let retoTurno = 0;
+function construirRetos(){
+  const st = calcular(S.pts);
+  // Con datos importados no hay escenario: usamos un descriptor genérico.
+  const e = ESCENARIOS[S.esc] || { titulo:'Datos propios', tipo:'propio', xLabel:S.labels.x, yLabel:S.labels.y };
+  retoTurno++;
+
+  /* Reto 1 — identificar la dirección de la nube */
+  const dir = !st.rDef ? 'nd' : (Math.abs(st.r) < 0.15 ? 'sin' : (st.r > 0 ? 'cre' : 'dec'));
+  montarReto('reto1',
+    '1) Mirando el diagrama de dispersión de «' + e.titulo + '», ¿qué dirección tiene la nube de puntos?',
+    [
+      {k:'cre', t:'Creciente (relación directa)'},
+      {k:'dec', t:'Decreciente (relación inversa)'},
+      {k:'sin', t:'Sin tendencia lineal clara'}
+    ],
+    dir === 'nd' ? 'sin' : dir,
+    (ok, elegido)=>{
+      if(dir === 'nd') return 'Con estos datos r no está definido, así que no podemos hablar de dirección lineal.';
+      if(dir === 'cre') return 'La nube asciende de izquierda a derecha: al crecer X crece Y, y r = ' + f3(st.r) + ' > 0.';
+      if(dir === 'dec') return 'La nube desciende: al crecer X decrece Y, y r = ' + f3(st.r) + ' < 0.';
+      return e.tipo === 'nolineal'
+        ? 'No hay tendencia recta (r = ' + f3(st.r) + '), pero sí una relación curva: los puntos forman una parábola.'
+        : 'La nube es redondeada y r = ' + f3(st.r) + ', muy cerca de 0: no hay tendencia lineal.';
+    });
+
+  /* Reto 2 — estimar el signo / intensidad de r */
+  let claveR;
+  if(!st.rDef) claveR = 'cero';
+  else if(Math.abs(st.r) < 0.15) claveR = 'cero';
+  else if(st.r >= 0.7) claveR = 'posfuerte';
+  else if(st.r > 0) claveR = 'posdebil';
+  else if(st.r <= -0.7) claveR = 'negfuerte';
+  else claveR = 'negdebil';
+  montarReto('reto2',
+    '2) Sin calcular nada, ¿qué valor de r esperas para estos datos?',
+    [
+      {k:'posfuerte', t:'Cercano a +1'},
+      {k:'posdebil',  t:'Positivo pero pequeño'},
+      {k:'cero',      t:'Muy cercano a 0'},
+      {k:'negdebil',  t:'Negativo pero pequeño'},
+      {k:'negfuerte', t:'Cercano a −1'}
+    ],
+    claveR,
+    ()=> st.rDef
+      ? 'El valor real es r = ' + f3(st.r) + ' (' + intensidad(st.r) + '), con R² = ' + f3(st.r2) + '.' +
+        (e.tipo === 'espuria' ? ' Es altísimo, pero se trata de una correlación espuria: la causa común es la temperatura.' : '') +
+        (e.tipo === 'nolineal' ? ' Recuerda: r ≈ 0 no significa «sin relación», solo «sin relación lineal».' : '')
+      : 'Con estos datos r no está definido porque alguna desviación típica es 0.');
+
+  /* Reto 3 — interpolación o extrapolación */
+  const xs = S.pts.map(p=>p.x);
+  const xmin = xs.length ? Math.min.apply(null,xs) : 0;
+  const xmax = xs.length ? Math.max.apply(null,xs) : 1;
+  const fuera = (retoTurno % 2 === 1);
+  const xTest = redondear(fuera ? xmax + (xmax-xmin)*0.6 + 1 : (xmin + xmax)/2);
+  montarReto('reto3',
+    '3) Si usamos la recta para predecir «' + e.yLabel + '» cuando ' + e.xLabel.toLowerCase() + ' = ' + f2(xTest) +
+    ' (los datos observados van de ' + f2(xmin) + ' a ' + f2(xmax) + '), ¿qué estamos haciendo?',
+    [
+      {k:'inter', t:'Interpolación'},
+      {k:'extra', t:'Extrapolación'}
+    ],
+    fuera ? 'extra' : 'inter',
+    ()=> fuera
+      ? 'x = ' + f2(xTest) + ' cae fuera del intervalo [' + f2(xmin) + ', ' + f2(xmax) + ']: es una extrapolación y hay que desconfiar de ella, porque la tendencia puede cambiar fuera de lo observado.'
+      : 'x = ' + f2(xTest) + ' está dentro del intervalo [' + f2(xmin) + ', ' + f2(xmax) + ']: es una interpolación, la predicción más fiable de las dos (siempre que |r| sea alto).');
+}
+
+/**
+ * Monta un mini-reto autocorregible con feedback inline (sin alert).
+ * @param {string} id contenedor
+ * @param {string} pregunta
+ * @param {Array}  opciones [{k,t}]
+ * @param {string} clave    respuesta correcta
+ * @param {Function} explicar devuelve el texto de explicación
+ */
+function montarReto(id, pregunta, opciones, clave, explicar){
+  const box = $(id);
+  box.querySelector('.q').textContent = pregunta;
+  const opts = box.querySelector('.opts');
+  const fb = box.querySelector('.fb');
+  opts.textContent = ''; fb.textContent = ''; fb.className = 'fb';
+  let resuelto = false;
+  opciones.forEach(o=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
+    b.setAttribute('aria-pressed','false');
+    b.dataset.testid = 'opt-' + id + '-' + o.k;
+    b.addEventListener('click', ()=>{
+      if(resuelto) return;
+      resuelto = true;
+      const ok = o.k === clave;
+      b.classList.add(ok ? 'ok' : 'ko');
+      b.setAttribute('aria-pressed','true');
+      if(!ok){
+        const bc = Array.prototype.find.call(opts.children, c=> c.dataset.testid === 'opt-' + id + '-' + clave);
+        if(bc) bc.classList.add('ok');
+      }
+      fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+      fb.textContent = (ok ? 'Correcto. ' : 'No exactamente. ') + explicar(ok, o.k);
+    });
+    opts.appendChild(b);
+  });
+}
+$('btnRetos').addEventListener('click', ()=>{ construirRetos(); toast('Retos actualizados con los datos actuales'); });
+
+/* =====================================================================
+   BLOQUE O2 · ANÁLISIS DE LA RECTA (punto-pendiente, dos rectas, tabla)
+   ===================================================================== */
+
+/** Formato compacto: quita ceros sobrantes (para datos y sumas). */
+function fc(v){ if(!isFinite(v)) return '—'; return String(Math.round(v*1000)/1000); }
+
+/** Término independiente con signo tipográfico: «+ 1.300» o «− 1.300». */
+function terminoIndep(v){
+  const w = Math.abs(v) < 5e-4 ? 0 : v;
+  return (w < 0 ? '− ' : '+ ') + f3(Math.abs(w));
+}
+
+/** Tabla de sumas + cálculo completo (se reutiliza en la solución del PAU). */
+function tablaSumasHTML(pts){
+  const N = pts.length;
+  if(N === 0) return '<p>No hay datos.</p>';
+  let sx=0, sy=0, sxy=0, sx2=0, sy2=0, filas='';
+  pts.forEach(p=>{ sx+=p.x; sy+=p.y; sxy+=p.x*p.y; sx2+=p.x*p.x; sy2+=p.y*p.y; });
+  const mx=sx/N, my=sy/N;
+  const cov=sxy/N - mx*my, vx=sx2/N - mx*mx, vy=sy2/N - my*my;
+  const sxd=Math.sqrt(Math.max(0,vx)), syd=Math.sqrt(Math.max(0,vy));
+  const rr=(sxd>1e-9 && syd>1e-9) ? cov/(sxd*syd) : NaN;
+  const mm=(vx>1e-12) ? cov/vx : NaN, nn=my-mm*mx;
+  if(N<=30){
+    pts.forEach((p,i)=>{ filas += '<tr><td>'+(i+1)+'</td><td>'+fc(p.x)+'</td><td>'+fc(p.y)+'</td><td>'+fc(p.x*p.y)+'</td><td>'+fc(p.x*p.x)+'</td><td>'+fc(p.y*p.y)+'</td></tr>'; });
+  } else {
+    filas = '<tr><td colspan="6">Con ' + N + ' pares la tabla fila a fila sería demasiado larga: se muestran directamente las sumas.</td></tr>';
+  }
+  return '<div class="tablescroll"><table class="mini-tabla"><thead><tr><th>i</th><th>x<sub>i</sub></th><th>y<sub>i</sub></th><th>x<sub>i</sub>·y<sub>i</sub></th><th>x<sub>i</sub>²</th><th>y<sub>i</sub>²</th></tr></thead><tbody>' + filas +
+    '<tr style="font-weight:800"><td>Σ</td><td>'+fc(sx)+'</td><td>'+fc(sy)+'</td><td>'+fc(sxy)+'</td><td>'+fc(sx2)+'</td><td>'+fc(sy2)+'</td></tr></tbody></table></div>' +
+    '<ol class="pasos">' +
+    '<li><b>Medias.</b> x̄ = Σx/N = '+fc(sx)+'/'+N+' = <b>'+f3(mx)+'</b> &nbsp;·&nbsp; ȳ = Σy/N = '+fc(sy)+'/'+N+' = <b>'+f3(my)+'</b></li>' +
+    '<li><b>Covarianza.</b> σ<sub>XY</sub> = Σxy/N − x̄·ȳ = '+fc(sxy)+'/'+N+' − '+f3(mx)+'·'+f3(my)+' = <b>'+f3(cov)+'</b></li>' +
+    '<li><b>Varianzas y desviaciones.</b> σ<sub>X</sub>² = Σx²/N − x̄² = '+fc(sx2)+'/'+N+' − '+f3(mx)+'² = <b>'+f3(vx)+'</b> → σ<sub>X</sub> = '+f3(sxd)+' &nbsp;·&nbsp; σ<sub>Y</sub>² = '+fc(sy2)+'/'+N+' − '+f3(my)+'² = <b>'+f3(vy)+'</b> → σ<sub>Y</sub> = '+f3(syd)+'</li>' +
+    (isFinite(rr) ? '<li><b>Correlación.</b> r = σ<sub>XY</sub>/(σ<sub>X</sub>·σ<sub>Y</sub>) = '+f3(cov)+'/('+f3(sxd)+'·'+f3(syd)+') = <b>'+f3(rr)+'</b></li>' : '') +
+    (isFinite(mm) ? '<li><b>Recta de regresión.</b> m = σ<sub>XY</sub>/σ<sub>X</sub>² = '+f3(cov)+'/'+f3(vx)+' = <b>'+f3(mm)+'</b> &nbsp;·&nbsp; n = ȳ − m·x̄ = '+f3(my)+' − '+f3(mm)+'·'+f3(mx)+' = <b>'+f3(nn)+'</b> → <b>y = '+f3(mm)+'x '+terminoIndep(nn)+'</b></li>' : '') +
+    '</ol>';
+}
+
+function pintarAnalisis(st){
+  const pp = $('ppPasos'), dr = $('dosRectasTxt'), tc = $('tablaCalcWrap'), zt = $('zonaTxt');
+  if(S.pts.length >= 2){
+    const xsA = S.pts.map(p=>p.x);
+    zt.innerHTML = 'Con los datos actuales, el recorrido observado de X es [' + f3(Math.min.apply(null,xsA)) + ', ' + f3(Math.max.apply(null,xsA)) + '].';
+  } else zt.textContent = '';
+  if(!st.rectaDef){
+    pp.innerHTML = '<li>Todavía no hay recta de regresión: hacen falta al menos dos pares de datos con X no constante.</li>';
+    dr.innerHTML = 'Sin recta de regresión no hay nada que comparar todavía.';
+    tc.innerHTML = '<p>Añade datos y aquí aparecerá la tabla de cálculo completa.</p>';
+    return;
+  }
+  const sX = st.mx < -5e-4 ? '+ ' : '− ';
+  const sY = st.my < -5e-4 ? '+ ' : '− ';
+  pp.innerHTML =
+    '<li><b>Paso 1 · Pendiente.</b> m = σ<sub>XY</sub>/σ<sub>X</sub>² = ' + f3(st.cov) + ' / ' + f3(st.vx) + ' = <b>' + f3(st.m) + '</b></li>' +
+    '<li><b>Paso 2 · Punto seguro.</b> La recta de mínimos cuadrados pasa siempre por el centro de gravedad (x̄, ȳ) = (' + f3(st.mx) + ', ' + f3(st.my) + '). Actívalo en el gráfico con «Mostrar medias» para verlo.</li>' +
+    '<li><b>Paso 3 · Forma punto-pendiente.</b> y − ȳ = m·(x − x̄) &nbsp;→&nbsp; y ' + sY + f3(Math.abs(st.my)) + ' = ' + f3(st.m) + '·(x ' + sX + f3(Math.abs(st.mx)) + ')</li>' +
+    '<li><b>Paso 4 · Operamos y despejamos.</b> y = ' + f3(st.m) + 'x ' + terminoIndep(-st.m*st.mx) + ' ' + terminoIndep(st.my) + ' &nbsp;→&nbsp; <b>y = ' + f3(st.m) + 'x ' + terminoIndep(st.n) + '</b></li>';
+  if(st.rDef){
+    const m2 = st.cov/st.vy, n2 = st.mx - m2*st.my;
+    dr.innerHTML =
+      'Recta de <b>Y sobre X</b> (azul): y = ' + f3(st.m) + 'x ' + terminoIndep(st.n) + '<br>' +
+      'Recta de <b>X sobre Y</b> (verde): x = m′y + n′, con m′ = σ<sub>XY</sub>/σ<sub>Y</sub>² = ' + f3(m2) + ' y n′ = x̄ − m′·ȳ = ' + f3(n2) + '<br><br>' +
+      'Las dos rectas se cortan exactamente en el centro de gravedad (x̄, ȳ) y cumplen la comprobación <b>m·m′ = r²</b>: ' + f3(st.m) + ' · ' + f3(m2) + ' = ' + f3(st.m*m2) + ' = r². Cuanto más «pegadas» están, más fuerte es la correlación: con r = ±1 coinciden y con r = 0 quedan perpendiculares (una horizontal y otra vertical).';
+  } else {
+    dr.innerHTML = 'r no está definido (alguna variable es constante), así que solo existe una de las dos rectas.';
+  }
+  tc.innerHTML = tablaSumasHTML(S.pts);
+}
+
+$('chkRectaXY').addEventListener('change', e=>{ S.verXY = e.target.checked; render(false); });
+$('chkZona').addEventListener('change', e=>{ S.zona = e.target.checked; render(false); });
+
+/* =====================================================================
+   BLOQUE O3 · ADIVINA LA RECTA (mínimos cuadrados jugable)
+   ===================================================================== */
+function pintarAdivina(st){
+  if(!S.adivina.activa) return;
+  const a = S.adivina;
+  $('outM').textContent = f3(a.m); $('outN').textContent = f3(a.n);
+  let scr = 0; S.pts.forEach(p=>{ const e = p.y - (a.m*p.x + a.n); scr += e*e; });
+  $('scrTuya').textContent = S.pts.length ? f3(scr) : '—';
+  $('scrOpt').textContent = st.rectaDef ? f3(st.scr) : '—';
+  const msg = $('adivinaMsg');
+  if(!st.rectaDef){ msg.textContent = 'Añade al menos dos puntos (con X no constante) para poder jugar.'; return; }
+  if(a.revelada){ msg.textContent = 'Esta es la recta de mínimos cuadrados: ninguna otra recta consigue una SCR menor.'; return; }
+  const ratio = st.scr > 1e-9 ? scr/st.scr : (scr < 1e-9 ? 1 : Infinity);
+  let t;
+  if(ratio <= 1.001) t = '¡Perfecta! Has encontrado (prácticamente) la recta de mínimos cuadrados.';
+  else if(ratio <= 1.05) t = 'Excelente: tu SCR solo supera la mínima en un ' + ((ratio-1)*100).toFixed(1) + ' %.';
+  else if(ratio <= 1.5) t = 'Muy bien: todavía puedes reducir un poco más la suma de cuadrados.';
+  else if(ratio <= 3) t = 'Vas acercándote: fíjate en los cuadrados grandes y mueve la recta para encogerlos.';
+  else t = 'Los cuadrados aún son enormes: acerca tu recta a la nube de puntos.';
+  msg.textContent = t;
+}
+
+function redibujoAdivina(){
+  const st = calcular(S.pts);
+  pintarAdivina(st);
+  dibujar(st);
+}
+
+function activarAdivina(on){
+  S.adivina.activa = on;
+  S.adivina.revelada = false;
+  $('adivinaPanel').hidden = !on;
+  $('btnRevelar').hidden = !on;
+  $('btnAdivina').textContent = on ? 'Salir del juego' : 'Activar el juego';
+  if(on){
+    const st = calcular(S.pts);
+    const d = S.dom;
+    const base = (st.ok && st.rDef && st.sx > 1e-9)
+      ? Math.max(st.sy/st.sx, Math.abs(st.rectaDef ? st.m : 0))
+      : Math.max(1e-6, (d.y1-d.y0)/Math.max(1e-6, d.x1-d.x0));
+    const Am = Math.max(3*base, 0.5);
+    const nc = st.N ? st.my : (d.y0+d.y1)/2;
+    const nspan = (d.y1-d.y0) + Am*Math.max(Math.abs(d.x0), Math.abs(d.x1), 1);
+    const sm = $('sldM'), sn = $('sldN');
+    sm.min = -Am; sm.max = Am; sm.step = (2*Am)/400; sm.value = 0;
+    sn.min = nc-nspan; sn.max = nc+nspan; sn.step = (2*nspan)/400; sn.value = nc;
+    S.adivina.m = 0; S.adivina.n = nc;
+    S.adivina.cuadrados = $('chkCuadrados').checked;
+    toast('Empiezas con la recta horizontal y = ȳ: intenta reducir la SCR');
+    anunciar('Modo adivina la recta activado');
+  }
+  render(true);
+}
+
+$('btnAdivina').addEventListener('click', ()=> activarAdivina(!S.adivina.activa));
+$('btnRevelar').addEventListener('click', ()=>{
+  const st = calcular(S.pts);
+  if(!st.rectaDef){ toast('No hay recta de regresión definida'); return; }
+  S.adivina.revelada = true;
+  S.adivina.m = st.m; S.adivina.n = st.n;
+  $('sldM').value = st.m; $('sldN').value = st.n;
+  redibujoAdivina();
+});
+function moverSlider(){
+  S.adivina.m = parseFloat($('sldM').value);
+  S.adivina.n = parseFloat($('sldN').value);
+  S.adivina.revelada = false;
+  redibujoAdivina();
+}
+$('sldM').addEventListener('input', moverSlider);
+$('sldN').addEventListener('input', moverSlider);
+$('chkCuadrados').addEventListener('change', e=>{ S.adivina.cuadrados = e.target.checked; redibujoAdivina(); });
+
+/* =====================================================================
+   BLOQUE O4 · EXPERIMENTO DEL PUNTO ATÍPICO
+   ===================================================================== */
+$('btnOutlier').addEventListener('click', ()=>{
+  const antes = calcular(S.pts);
+  if(!antes.rDef || !antes.rectaDef){
+    $('outOutlier').innerHTML = 'Necesitas una nube con al menos dos puntos y variabilidad en X e Y para hacer el experimento.';
+    return;
+  }
+  pushHistoria();
+  const xs = S.pts.map(p=>p.x), ys = S.pts.map(p=>p.y);
+  const xmax = Math.max.apply(null,xs), xmin = Math.min.apply(null,xs);
+  const ymax = Math.max.apply(null,ys), ymin = Math.min.apply(null,ys);
+  const rx = (xmax-xmin) || 1, ry = (ymax-ymin) || 1;
+  const ox = Math.round((xmax + rx*0.45)*100)/100;
+  const oy = Math.round((antes.m >= 0 ? ymin - ry*0.55 : ymax + ry*0.55)*100)/100;
+  S.pts.push({x:ox, y:oy, id:S.idSeq++});
+  encajarDominioImport();
+  const despues = calcular(S.pts);
+  render(true);
+  $('outOutlier').innerHTML =
+    '<b>Punto atípico añadido: (' + fc(ox) + ', ' + fc(oy) + ')</b>' +
+    '<table class="comp-tabla"><thead><tr><th></th><th>Antes</th><th>Después</th></tr></thead><tbody>' +
+    '<tr><td>r</td><td>' + f3(antes.r) + '</td><td>' + f3(despues.r) + '</td></tr>' +
+    '<tr><td>R²</td><td>' + f3(antes.r2) + '</td><td>' + f3(despues.r2) + '</td></tr>' +
+    '<tr><td>Recta</td><td>y = ' + f3(antes.m) + 'x ' + terminoIndep(antes.n) + '</td><td>y = ' + f3(despues.m) + 'x ' + terminoIndep(despues.n) + '</td></tr>' +
+    '</tbody></table>' +
+    '<span class="warn">Un único punto ha movido r de ' + f3(antes.r) + ' a ' + f3(despues.r) + '. La media, la covarianza y r son muy sensibles a los valores atípicos: por eso hay que mirar siempre la nube de puntos, no solo el número. Pulsa «Deshacer» para retirarlo.</span>';
+  toast('Punto atípico añadido: observa cómo cambian r y la recta');
+  anunciar('Punto atípico añadido al gráfico');
+});
+
+/* =====================================================================
+   BLOQUE O5 · GENERADOR DE EJERCICIOS TIPO EXAMEN (PAU)
+   ===================================================================== */
+const PAU_CTX = [
+  { ctx:'Un profesor quiere estudiar la relación entre las horas de estudio semanales y la nota obtenida en el examen de Matemáticas por {N} estudiantes elegidos al azar. Los datos son:',
+    xl:'Horas de estudio', yl:'Nota (0-10)', uy:'puntos',
+    xmin:1, xmax:12, a:[1.2,2.6], b:[0.45,0.68], ylo:0, yhi:10, decX:0, decY:1, ruido:0.85,
+    pred:'Estima la nota de un estudiante que dedica {x0} horas semanales al estudio.' },
+  { ctx:'Una empresa ha anotado durante {N} meses su gasto en publicidad (en miles de euros) y sus ventas (en miles de euros):',
+    xl:'Publicidad (miles €)', yl:'Ventas (miles €)', uy:'miles de €',
+    xmin:2, xmax:20, a:[16,30], b:[2.2,3.8], ylo:0, yhi:120, decX:1, decY:1, ruido:6,
+    pred:'Estima las ventas de un mes en el que se gasten {x0} miles de euros en publicidad.' },
+  { ctx:'Se ha medido, durante {N} días de invierno, la temperatura media diaria (°C) y el consumo de calefacción (kWh) de una vivienda:',
+    xl:'Temperatura (°C)', yl:'Consumo (kWh)', uy:'kWh',
+    xmin:2, xmax:16, a:[26,34], b:[-1.7,-1.1], ylo:0, yhi:45, decX:1, decY:1, ruido:1.8,
+    pred:'Estima el consumo de calefacción de un día con temperatura media de {x0} °C.' },
+  { ctx:'Un concesionario estudia la relación entre la antigüedad (años) y el precio de venta (miles de euros) de {N} coches de segunda mano del mismo modelo:',
+    xl:'Antigüedad (años)', yl:'Precio (miles €)', uy:'miles de €',
+    xmin:1, xmax:10, a:[19,24], b:[-1.9,-1.2], ylo:1, yhi:30, decX:0, decY:1, ruido:1.3,
+    pred:'Estima el precio de un coche con {x0} años de antigüedad.' },
+  { ctx:'En un grupo de 2.º de Bachillerato se ha anotado el porcentaje de asistencia a clase y la calificación final (0-10) de {N} estudiantes:',
+    xl:'Asistencia (%)', yl:'Calificación (0-10)', uy:'puntos',
+    xmin:55, xmax:100, a:[-4.5,-2.5], b:[0.09,0.13], ylo:0, yhi:10, decX:0, decY:1, ruido:0.8,
+    pred:'Estima la calificación de un estudiante con una asistencia del {x0} %.' }
+];
+let PAU = null;
+function azar(a,b){ return a + Math.random()*(b-a); }
+function redondearA(v,d){ const k = Math.pow(10,d); return Math.round(v*k)/k; }
+
+function nuevoPau(){
+  const c = PAU_CTX[Math.floor(Math.random()*PAU_CTX.length)];
+  const N = 6 + Math.floor(Math.random()*3);   // 6, 7 u 8 pares
+  let pts = null, st = null;
+  for(let t=0; t<120 && !pts; t++){
+    const a = azar(c.a[0], c.a[1]), b = azar(c.b[0], c.b[1]);
+    const cand = [];
+    for(let i=0;i<N;i++){
+      let x = c.xmin + (c.xmax - c.xmin)*(i + azar(0.15,0.85))/N;
+      x = redondearA(x, c.decX);
+      let y = a + b*x + azar(-1,1)*c.ruido;
+      y = Math.min(c.yhi, Math.max(c.ylo, redondearA(y, c.decY)));
+      cand.push({x:x, y:y});
+    }
+    const s = calcular(cand);
+    if(s.rDef && s.rectaDef && Math.abs(s.r) >= 0.75 && Math.abs(s.r) <= 0.985){ pts = cand; st = s; }
+  }
+  if(!pts){ toast('No se pudo generar el ejercicio; vuelve a intentarlo'); return; }
+  const xs = pts.map(p=>p.x);
+  const xminP = Math.min.apply(null,xs), xmaxP = Math.max.apply(null,xs);
+  const x0 = redondearA(azar(xminP + (xmaxP-xminP)*0.25, xmaxP - (xmaxP-xminP)*0.25), c.decX);
+  const yh = st.m*x0 + st.n;
+  PAU = { c:c, pts:pts, st:st, x0:x0, yh:yh, N:N };
+  $('pauWrap').hidden = false;
+  $('btnPauCargar').hidden = false;
+  $('pauEnunciado').innerHTML = escapar(c.ctx.replace('{N}', N));
+  let f1 = '<tr><th>' + escapar(c.xl) + '</th>', f2 = '<tr><th>' + escapar(c.yl) + '</th>';
+  pts.forEach(p=>{ f1 += '<td>' + fc(p.x) + '</td>'; f2 += '<td>' + fc(p.y) + '</td>'; });
+  $('pauTabla').innerHTML = '<caption class="sr">Datos del ejercicio</caption><tbody>' + f1 + '</tr>' + f2 + '</tr></tbody>';
+  $('pauQ4').innerHTML = 'd) ' + escapar(c.pred.replace('{x0}', String(x0))) + ' Utiliza la recta del apartado c).';
+  ['pauMx','pauMy','pauCov','pauR','pauM','pauN','pauPred'].forEach(id=>{ const el = $(id); el.value=''; el.classList.remove('ok','ko'); });
+  ['fbPau1','fbPau2','fbPau3','fbPau4'].forEach(id=>{ const el = $(id); el.textContent=''; el.className='pau-fb'; });
+  $('pauSolDet').open = false;
+  const dentro = x0 >= xminP && x0 <= xmaxP;
+  const fuerza = intensidad(st.r);
+  $('pauSol').innerHTML =
+    tablaSumasHTML(pts) +
+    '<p><b>d) Predicción.</b> ŷ = m·x₀ + n = ' + f3(st.m) + '·' + fc(x0) + ' ' + terminoIndep(st.n) + ' = <b>' + f3(yh) + '</b> ' + escapar(c.uy) + '.</p>' +
+    '<p><b>¿Es fiable la estimación?</b> x₀ = ' + fc(x0) + ' está ' + (dentro ? 'dentro' : 'fuera') + ' del recorrido observado [' + fc(xminP) + ', ' + fc(xmaxP) + '] (' + (dentro ? 'interpolación' : 'extrapolación') + ') y |r| = ' + f3(Math.abs(st.r)) + ' indica una correlación ' + fuerza + ': ' +
+    (dentro && Math.abs(st.r) >= 0.7 ? 'la estimación es razonablemente fiable.' : 'la estimación debe tomarse con cautela.') + '</p>';
+  toast('Nuevo ejercicio generado');
+  anunciar('Nuevo ejercicio tipo examen generado');
+}
+$('btnPau').addEventListener('click', nuevoPau);
+
+$('btnPauCargar').addEventListener('click', ()=>{
+  if(!PAU) return;
+  pushHistoria();
+  S.esc = 'propio';
+  S.pts = PAU.pts.map(p=>({x:p.x, y:p.y, id:S.idSeq++}));
+  S.labels = { x:PAU.c.xl, y:PAU.c.yl };
+  S.sel = -1;
+  encajarDominioImport();
+  aplicarEscenarioUI();
+  construirRetos();
+  render(true);
+  toast('Datos del ejercicio cargados en el gráfico');
+});
+
+function corregirPau(){
+  if(!PAU) return;
+  const st = PAU.st;
+  const defs = {
+    pauMx:{v:st.mx}, pauMy:{v:st.my},
+    pauCov:{v:st.cov}, pauR:{v:st.r, abs:0.02},
+    pauM:{v:st.m}, pauN:{v:st.n, rel:0.04},
+    pauPred:{v:PAU.yh, rel:0.04}
+  };
+  const estado = {};
+  Object.keys(defs).forEach(id=>{
+    const el = $(id); el.classList.remove('ok','ko');
+    const u = parseFloat(String(el.value).trim().replace(',','.'));
+    if(el.value.trim() === '' || !isFinite(u)){ estado[id] = 'vacio'; return; }
+    const dv = defs[id];
+    const tol = Math.max(dv.abs != null ? dv.abs : 0.02, (dv.rel != null ? dv.rel : 0.02)*Math.abs(dv.v));
+    const ok = Math.abs(u - dv.v) <= tol;
+    el.classList.add(ok ? 'ok' : 'ko');
+    estado[id] = ok ? 'ok' : 'ko';
+  });
+  const grupos = {
+    fbPau1:{ids:['pauMx','pauMy'], pista:'Recuerda: x̄ = Σx/N y ȳ = Σy/N.'},
+    fbPau2:{ids:['pauCov','pauR'], pista:'σXY = Σxy/N − x̄·ȳ y r = σXY/(σX·σY).'},
+    fbPau3:{ids:['pauM','pauN'], pista:'m = σXY/σX² y n = ȳ − m·x̄.'},
+    fbPau4:{ids:['pauPred'], pista:'Sustituye x₀ en la recta: ŷ = m·x₀ + n.'}
+  };
+  Object.keys(grupos).forEach(fid=>{
+    const g = grupos[fid], fb = $(fid);
+    const est = g.ids.map(id=>estado[id]);
+    fb.className = 'pau-fb';
+    if(est.every(e=>e==='ok')){ fb.classList.add('ok'); fb.textContent = '✔ ¡Correcto!'; }
+    else if(est.some(e=>e==='ko')){ fb.classList.add('ko'); fb.textContent = '✘ Revisa el cálculo. ' + g.pista; }
+    else if(est.every(e=>e==='vacio')){ fb.textContent = 'Sin responder todavía.'; }
+    else { fb.classList.add('ko'); fb.textContent = 'Falta alguna respuesta. ' + g.pista; }
+  });
+  toast('Respuestas corregidas');
+}
+$('btnPauCheck').addEventListener('click', corregirPau);
+
+/* =====================================================================
+   BLOQUE P · TECLADO GLOBAL Y AVISOS
+   ===================================================================== */
+let toastTimer = 0;
+function toast(t){
+  const el = $('toast');
+  el.textContent = t; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 2600);
+}
+
+document.addEventListener('keydown', (ev)=>{
+  // Escape: cierra modales y paneles de teoría abiertos
+  if(ev.key === 'Escape'){
+    const abiertos = document.querySelectorAll('.overlay.show');
+    if(abiertos.length){ abiertos.forEach(o=> cerrarOverlay(o)); return; }
+    const det = document.querySelectorAll('details.th[open]');
+    if(det.length){ det.forEach(d=> d.open = false); toast('Paneles de teoría cerrados'); }
+    return;
+  }
+  // Ctrl/Cmd+Z: deshacer
+  if((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z'){
+    const t = ev.target;
+    const editando = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA');
+    if(!editando){ ev.preventDefault(); deshacer(); }
+    return;
+  }
+  // Delete / Backspace: elimina el punto seleccionado
+  if((ev.key === 'Delete' || ev.key === 'Backspace')){
+    const t = ev.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if(S.sel >= 0 && S.sel < S.pts.length){
+      ev.preventDefault();
+      pushHistoria();
+      S.pts.splice(S.sel,1); S.sel = -1; S.hover = -1;
+      const st = render(true);
+      anunciar('Punto eliminado con el teclado. Quedan ' + st.N + ' puntos.');
+      toast('Punto eliminado');
+    }
+  }
+});
+
+/* =====================================================================
+   BLOQUE Q · ARRANQUE
+   ===================================================================== */
+function iniciar(){
+  // Preferencias del sistema (sin almacenamiento de ningún tipo)
+  try{
+    if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) S.tema = 'oscuro';
+    S.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }catch(e){}
+  document.documentElement.dataset.theme = S.tema;
+  $('themeLabel').textContent = S.tema === 'claro' ? 'Tema oscuro' : 'Tema claro';
+
+  ajustarLienzo();
+  setNivel('basico');
+  cargarEscenario('ejemplo', false);
+  S.historia = []; $('btnUndo').disabled = true;
+  autotest();
+}
+
+// Redimensionado responsive del lienzo
+if('ResizeObserver' in window){
+  const ro = new ResizeObserver(()=>{ ajustarLienzo(); dibujar(calcular(S.pts)); });
+  ro.observe(cv.parentElement);
+} else {
+  window.addEventListener('resize', ()=>{ ajustarLienzo(); dibujar(calcular(S.pts)); });
+}
+// Cambios de tema del sistema mientras la página está abierta
+try{
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener) mq.addEventListener('change', e=> setTema(e.matches ? 'oscuro' : 'claro'));
+}catch(e){}
+
+/* ---------------------------------------------------------------------
+   QA interno: comprueba los casos conocidos y avisa por consola si algo
+   falla. No altera la interfaz ni molesta al alumnado.
+   --------------------------------------------------------------------- */
+function autotest(){
+  const casi = (a,b,tol)=> Math.abs(a-b) < (tol||1e-9);
+  const errores = [];
+  // Caso 1: (1,2),(2,3),(3,5),(4,4),(5,6)
+  let t = calcular([{x:1,y:2},{x:2,y:3},{x:3,y:5},{x:4,y:4},{x:5,y:6}]);
+  if(!casi(t.mx,3)) errores.push('x̄ debería ser 3, es ' + t.mx);
+  if(!casi(t.my,4)) errores.push('ȳ debería ser 4, es ' + t.my);
+  if(!casi(t.cov,1.8)) errores.push('cov debería ser 1.8, es ' + t.cov);
+  if(!casi(t.r,0.9)) errores.push('r debería ser 0.9, es ' + t.r);
+  if(!casi(t.r2,0.81)) errores.push('R² debería ser 0.81, es ' + t.r2);
+  if(!casi(t.m,0.9)) errores.push('m debería ser 0.9, es ' + t.m);
+  if(!casi(t.n,1.3,1e-9)) errores.push('n debería ser 1.3, es ' + t.n);
+  // Caso 2: y = 2x + 1 exacta
+  t = calcular([{x:1,y:3},{x:2,y:5},{x:3,y:7},{x:4,y:9}]);
+  if(!casi(t.r,1)) errores.push('r debería ser 1, es ' + t.r);
+  if(!casi(t.m,2)) errores.push('m debería ser 2, es ' + t.m);
+  if(!casi(t.n,1)) errores.push('n debería ser 1, es ' + t.n);
+  if(!casi(t.scr,0,1e-20)) errores.push('SCR debería ser 0, es ' + t.scr);
+  // Caso 3: X constante
+  t = calcular([{x:2,y:1},{x:2,y:5},{x:2,y:9}]);
+  if(t.rDef || t.rectaDef) errores.push('con X constante r y la recta deben quedar sin definir');
+  // Caso 4: parábola simétrica -> r exactamente 0
+  t = calcular(ESCENARIOS.nolineal.pts.map(p=>({x:p[0],y:p[1]})));
+  if(!casi(t.r,0,1e-12)) errores.push('la parábola debería dar r = 0, da ' + t.r);
+  // Formateo
+  if(f3(-0.0000001) !== '0.000') errores.push('f3 no evita -0.000');
+  if(errores.length) console.warn('[Laboratorio] Revisar:', errores);
+  else console.info('[Laboratorio] Comprobaciones matemáticas correctas.');
+}
+
+iniciar();
+</script>
+</body>
+</html>

@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Probabilidad y Bayes · 2.º de Bachillerato</title>
+<meta name="description" content="Herramienta didáctica interactiva (ES/CA) para resolver problemas de probabilidad condicionada, probabilidad total y teorema de Bayes mediante árboles de decisión.">
+<style>
+:root{
+  --navy:#152744; --navy-soft:#22375c; --blue:#2563c9; --blue-ink:#1a4a9b;
+  --orange:#b95c12; --teal:#0d7a70; --green:#1f7a3d; --red:#c02f26;
+  --bg:#eef1f7; --card:#ffffff; --card-alt:#f6f8fd; --ink:#152744; --ink-soft:#4c5a72;
+  --ink-faint:#5b6980; --line:#ccd6ea; --line-soft:#e2e8f4;
+  --hint-bg:#fff5e8; --teoria-bg:#e6f5f2; --ok-bg:#e7f6ec; --ko-bg:#fdecea; --info-bg:#eef3fd; --ft-bg:#fff5e8;
+  --shadow:0 3px 14px rgba(21,39,68,.10);
+  --font:'Plus Jakarta Sans','Nunito','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --nodo-causa:#2563c9; --nodo-b:#b95c12; --nodo-nob:#0d7a70;
+  --rama-causa:#8a96ad; --rama-b:#b95c12; --rama-nob:#0d7a70; --nodo-texto:#ffffff;
+}
+html[data-theme="oscuro"]{
+  --navy:#0f1a2c; --navy-soft:#1b2b46; --blue:#78adff; --blue-ink:#9cc4ff;
+  --orange:#f2a45c; --teal:#4fc4b4; --green:#63c37f; --red:#ff8b81;
+  --bg:#101725; --card:#182134; --card-alt:#1e2941; --ink:#e6ebf5; --ink-soft:#b6c0d4;
+  --ink-faint:#9aa6bd; --line:#33415c; --line-soft:#26324a;
+  --hint-bg:#2e2418; --teoria-bg:#12312e; --ok-bg:#14301f; --ko-bg:#33191a; --info-bg:#1b2740; --ft-bg:#2e2418;
+  --shadow:0 3px 16px rgba(0,0,0,.45);
+  --nodo-causa:#78adff; --nodo-b:#f2a45c; --nodo-nob:#4fc4b4;
+  --rama-causa:#78849c; --rama-b:#f2a45c; --rama-nob:#4fc4b4; --nodo-texto:#0f1a2c;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{max-width:100%;overflow-x:hidden;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;}
+h1,h2,h3,h4{letter-spacing:-.01em;}
+button,input,select,textarea{font-family:inherit;}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:10px 16px;z-index:1200;border-radius:0 0 10px 0;font-weight:700;}
+.skip:focus{left:0;}
+header{background:var(--navy);color:#fff;padding:16px 18px;}
+html[data-theme="oscuro"] header{border-bottom:1px solid var(--line);}
+.head-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand svg{flex:none;}
+header h1{margin:0;font-size:1.3rem;font-weight:800;line-height:1.2;}
+header p{margin:2px 0 0;font-size:.82rem;color:#c9d6ee;font-weight:500;}
+.head-btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.theme-btn{background:transparent;border:2px solid #7d93bd;color:#fff;border-radius:22px;padding:10px 16px;font-weight:700;font-size:.8rem;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;}
+.theme-btn:hover{background:rgba(255,255,255,.12);}
+.container{max-width:1400px;margin:18px auto 40px;padding:0 16px;}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px;}
+.section-title{font-size:1rem;font-weight:800;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--orange);display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.section-title .tag{margin-left:auto;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);}
+.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.bar-label{font-size:.74rem;color:var(--ink-faint);font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+.hint{font-size:.84rem;color:var(--ink-soft);}
+.btn{padding:11px 16px;border:2px solid transparent;border-radius:10px;font-weight:700;cursor:pointer;font-size:.84rem;color:#fff;min-height:44px;display:inline-flex;align-items:center;gap:7px;justify-content:center;}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+.btn-blue{background:var(--blue);} .btn-orange{background:var(--orange);}
+.btn-teal{background:var(--teal);} .btn-green{background:var(--green);}
+.btn-red{background:var(--red);} .btn-navy{background:var(--navy-soft);}
+.btn-ghost{background:transparent;color:var(--ink-soft);border-color:var(--line);}
+html[data-theme="oscuro"] .btn{color:#0f1a2c;}
+html[data-theme="oscuro"] .btn-ghost{color:var(--ink-soft);}
+.chip{background:var(--card);border:2px solid var(--line);color:var(--ink-soft);cursor:pointer;font-weight:700;border-radius:24px;min-height:44px;padding:10px 15px;font-size:.82rem;display:inline-flex;align-items:center;gap:7px;}
+.chip:hover{border-color:var(--blue);}
+.chip.esc{border-color:var(--blue);color:var(--blue-ink);}
+.chip.esc[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;}
+html[data-theme="oscuro"] .chip.esc[aria-pressed="true"]{color:#0f1a2c;}
+.lvl{border-color:var(--teal);color:var(--teal);}
+.lvl[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;}
+html[data-theme="oscuro"] .lvl[aria-pressed="true"]{color:#0f1a2c;}
+.enunciado{background:var(--card-alt);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:.95rem;margin-bottom:6px;}
+.enunciado .preg{margin-top:6px;font-size:.88rem;color:var(--blue-ink);font-weight:700;}
+.rand-bar{margin-top:12px;margin-bottom:0;align-items:flex-end;}
+.rand-bar .field{flex-direction:row;align-items:center;gap:8px;}
+input[type=text].seed-inp{width:120px;min-height:44px;}
+.tree-wrap{position:relative;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card-alt);overflow:hidden;padding:6px;}
+.tree-wrap svg{width:100%;height:auto;display:block;}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-top:10px;font-weight:600;}
+.legend .sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle;margin-right:6px;}
+.reglas{margin:10px 0 0;padding-left:0;list-style:none;font-size:.86rem;}
+.reglas li{margin:6px 0;padding:8px 11px;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;}
+.reglas li b{color:var(--teal);}
+input[type=text].tree-inp{width:100%;height:100%;min-height:0;padding:0;margin:0;text-align:center;font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);box-sizing:border-box;display:block;}
+input[type=text].tree-inp:focus{border-color:var(--blue);outline:none;}
+input[type=text].tree-inp.lst{height:46px;min-height:46px;font-size:16px;padding:0 8px;border-radius:10px;}
+input.res-inp{width:170px;max-width:100%;}
+input.ok,select.ok{border-color:var(--green)!important;background:var(--ok-bg)!important;}
+input.ko,select.ko{border-color:var(--red)!important;background:var(--ko-bg)!important;}
+input.ft{border-color:var(--orange)!important;background:var(--ft-bg)!important;}
+.cc{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin:8px 0;}
+.cc-head{font-weight:800;color:var(--blue-ink);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.cc-head .dot{width:12px;height:12px;border-radius:3px;background:var(--nodo-causa);display:inline-block;}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cc-out{margin:8px 0 0;font-size:.84rem;color:var(--ink-soft);line-height:1.7;}
+.cc-out b{color:var(--ink);font-variant-numeric:tabular-nums;}
+.sumpri{font-size:.84rem;font-weight:700;color:var(--ink-soft);padding:4px 2px;}
+.suc{margin-bottom:12px;}
+.suc label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px;}
+select.suc-sel{width:100%;max-width:680px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card-alt);color:var(--ink);font-size:.9rem;}
+.suc .fb{font-size:.84rem;font-weight:600;margin-top:5px;min-height:20px;}
+.suc .fb.ok{color:var(--green);} .suc .fb.ko{color:var(--red);}
+textarea.red-ta{width:100%;min-height:88px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card-alt);color:var(--ink);font-size:.9rem;line-height:1.5;resize:vertical;}
+.formula{font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 4px;line-height:1.15;}
+.frac .num{padding:0 6px;}
+.frac .den{padding:1px 6px 0;border-top:1.7px solid currentColor;}
+.fbox{background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;margin:10px 0;text-align:center;overflow-x:auto;}
+sup,sub{font-size:.68em;}
+.interp{margin-top:12px;border-left:4px solid var(--teal);background:var(--teoria-bg);border-radius:9px;padding:11px 13px;font-size:.88rem;}
+.interp b{color:var(--ink);}
+.state-msg{margin-top:12px;border-left:4px solid var(--orange);background:var(--hint-bg);border-radius:9px;padding:11px 13px;font-size:.87rem;font-weight:600;}
+.pasos{margin:8px 0 0;padding-left:0;list-style:none;font-size:.88rem;}
+.pasos li{margin:7px 0;padding:9px 11px;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;font-variant-numeric:tabular-nums;}
+.pasos li b{color:var(--teal);}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field label{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
+input[type=text],input[type=number]{padding:9px 11px;border:2px solid var(--line);border-radius:10px;font-size:.92rem;background:var(--card-alt);color:var(--ink);min-height:42px;width:100%;font-variant-numeric:tabular-nums;}
+details.th{border:1px solid var(--line);border-radius:12px;background:var(--card-alt);margin-bottom:10px;}
+details.th>summary{cursor:pointer;padding:13px 15px;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;color:var(--teal);}
+details.th>summary::-webkit-details-marker{display:none;}
+details.th>summary::after{content:"▾";margin-left:auto;color:var(--ink-faint);}
+details.th[open]>summary::after{content:"▴";}
+details.th .body{padding:0 15px 15px;font-size:.88rem;color:var(--ink-soft);}
+details.th .body p{margin:8px 0;}
+details.th .body b,details.th .body strong{color:var(--ink);}
+details.th .body ul{margin:8px 0;padding-left:20px;}
+details.th .body li{margin:4px 0;}
+.reto{border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;margin-bottom:12px;background:var(--card-alt);}
+.reto p.q{margin:0 0 9px;font-weight:700;font-size:.9rem;}
+.reto .opts{display:flex;gap:8px;flex-wrap:wrap;}
+.reto .opt{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 13px;font-size:.84rem;cursor:pointer;min-height:44px;color:var(--ink);font-weight:600;}
+.reto .opt:hover{border-color:var(--blue);}
+.reto .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--info-bg);}
+.reto .opt.ok{border-color:var(--green);background:var(--ok-bg);}
+.reto .opt.ko{border-color:var(--red);background:var(--ko-bg);}
+.reto .fb{margin-top:9px;font-size:.84rem;min-height:22px;font-weight:600;}
+.reto .fb.ok{color:var(--green);} .reto .fb.ko{color:var(--red);}
+.exer{border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;margin-bottom:12px;background:var(--card-alt);}
+.exer .src{font-size:.74rem;color:var(--ink-faint);font-weight:800;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px;}
+.exer .q{margin:0 0 9px;font-weight:700;font-size:.9rem;}
+.exer .ctx{margin:0 0 6px;font-size:.88rem;color:var(--ink-soft);}
+.exer .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;}
+.exer input[type=text]{width:180px;}
+.exer .fb{margin-top:9px;font-size:.84rem;min-height:22px;font-weight:600;}
+.exer .fb.ok{color:var(--green);} .exer .fb.ko{color:var(--red);} .exer .fb.ft{color:var(--orange);}
+.exam-bar{display:none;position:sticky;top:0;z-index:900;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow);}
+html[data-theme="oscuro"] .exam-bar{border:1px solid var(--line);}
+body.examen .exam-bar{display:flex;}
+body.examen .hide-exam{display:none !important;}
+.exam-timer{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.exam-timer.warn{color:#ffd28a;} .exam-timer.crit{color:#ff9d94;}
+.rubrica{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0;}
+.rubrica th,.rubrica td{padding:8px 10px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.rubrica td.n,.rubrica th.n{text-align:right;font-variant-numeric:tabular-nums;}
+.rubrica tr.tot td{font-weight:800;border-top:2px solid var(--orange);}
+.nota-big{font-size:2rem;font-weight:800;color:var(--teal);line-height:1.1;}
+textarea.informe{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card-alt);color:var(--ink);}
+body[data-nivel="basico"] .n-int,
+body[data-nivel="basico"] .n-adv,
+body[data-nivel="intermedio"] .n-adv{display:none !important;}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:26px;font-weight:700;font-size:.86rem;z-index:950;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+html[data-theme="oscuro"] .toast{background:var(--card-alt);color:var(--ink);border:1px solid var(--line);}
+footer{text-align:center;font-size:.78rem;color:var(--ink-faint);padding:6px 16px 30px;}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+@media(max-width:520px){header h1{font-size:1.1rem;} .card{padding:14px 12px;}}
+</style>
+</head>
+<body data-nivel="basico">
+<a class="skip" href="#main" data-i="skip">Saltar al contenido principal</a>
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Logo" fill="none">
+        <circle cx="24" cy="7" r="3" fill="#f2a45c"/>
+        <path d="M24 10v6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="13" cy="21" r="3" fill="#7fb0ff"/><circle cx="35" cy="21" r="3" fill="#7fb0ff"/>
+        <path d="M24 16c-4.2 0-8 1.7-11 5M24 16c4.2 0 8 1.7 11 5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="8" cy="34" r="3" fill="#ffffff"/><circle cx="18" cy="34" r="3" fill="#ffffff"/>
+        <circle cx="30" cy="34" r="3" fill="#ffffff"/><circle cx="40" cy="34" r="3" fill="#ffffff"/>
+        <path d="M13 24c-2 4-3.5 7-5 10M13 24c1.6 4 3 7 5 10M35 24c-1.6 4-3 7-5 10M35 24c2 4 3.5 7 5 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1 data-i="h1">Laboratorio de Probabilidad y Bayes</h1>
+        <p data-i="hsub">Probabilidad condicionada · Probabilidad total · Teorema de Bayes · 2.º de Bachillerato</p>
+      </div>
+    </div>
+    <div class="head-btns hide-exam">
+      <button class="theme-btn" id="langBtn" aria-label="Català / Castellano"><span aria-hidden="true">🌐</span><span id="langLabel">Català</span></button>
+      <button class="theme-btn" id="themeBtn" aria-label="Tema"><span aria-hidden="true">◐</span><span id="themeLabel">Tema oscuro</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="main">
+
+  <div class="exam-bar" id="examBar" role="region" aria-label="Examen">
+    <div><b data-i="exBarT">Modo examen</b> · <span id="examName"></span></div>
+    <div class="exam-timer" id="examTime" role="timer">00:00</div>
+    <button class="btn btn-red" id="btnEntregar" data-i="btnEntregar">Entregar examen</button>
+  </div>
+
+  <div class="card hide-exam">
+    <div class="bar" role="group">
+      <span class="bar-label" data-i="lblProb">Problemas</span>
+      <button class="chip esc" data-esc="dosUrnas" aria-pressed="true" data-i="c_dosUrnas">Dos urnas y una moneda</button>
+      <button class="chip esc" data-esc="threeFactories" aria-pressed="false" data-i="c_threeFactories">Tres factorías</button>
+      <button class="chip esc" data-esc="medica" aria-pressed="false" data-i="c_medica">Prueba médica</button>
+      <button class="chip esc" data-esc="cine" aria-pressed="false" data-i="c_cine">Cine (3 salas)</button>
+      <button class="chip esc" data-esc="transporte" aria-pressed="false" data-i="c_transporte">Transporte (estilo PAU)</button>
+      <button class="chip esc" data-esc="alarma" aria-pressed="false" data-i="c_alarma">Alarma antirrobo</button>
+    </div>
+    <div class="bar" role="group">
+      <span class="bar-label" data-i="lblNivel">Nivel</span>
+      <button class="chip lvl" data-lvl="basico" aria-pressed="true" data-i="lv_b">Básico</button>
+      <button class="chip lvl" data-lvl="intermedio" aria-pressed="false" data-i="lv_i">Intermedio</button>
+      <button class="chip lvl" data-lvl="avanzado" aria-pressed="false" data-i="lv_a">Avanzado</button>
+      <span class="hint" id="nivelHint"></span>
+    </div>
+  </div>
+
+  <section class="card hide-exam" aria-labelledby="examIntroTitle">
+    <h2 class="section-title" id="examIntroTitle"><span data-i="exT">Modo examen</span><span class="tag" data-i="exTag">Estilo PAU · 2,5 puntos</span></h2>
+    <p class="hint" style="margin-top:-4px" data-i="exP">Resuelve el problema actual como en un examen: <b>tiempo limitado, un solo intento, sin pistas, sin solución y sin teoría a la vista</b>. Al entregar, recibes la nota desglosada. Se usa la semilla activa; si no hay ninguna, se genera una nueva.</p>
+    <div class="bar">
+      <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+        <label for="examDur" data-i="exDurL">Duración</label>
+        <select id="examDur" class="suc-sel" style="width:auto;min-width:120px">
+          <option value="10">10 min</option><option value="15">15 min</option><option value="20" selected>20 min</option><option value="30">30 min</option>
+        </select>
+      </div>
+      <button class="btn btn-red" id="btnExamen" data-i="exStart">Iniciar examen</button>
+    </div>
+  </section>
+
+  <section class="card" id="examResult" hidden aria-labelledby="exResTitle"></section>
+
+  <section class="card" aria-labelledby="enunTitle">
+    <h2 class="section-title" id="enunTitle"><span data-i="t_prob">Problema</span><span class="tag" id="enunTag"></span></h2>
+    <div class="enunciado">
+      <p id="enunciadoText" style="margin:0"></p>
+      <p class="preg" id="enunciadoPregunta" style="margin:0"></p>
+    </div>
+    <div class="bar rand-bar hide-exam" role="group">
+      <button class="btn btn-orange" id="btnRand"><span aria-hidden="true">🎲</span> <span data-i="btnRand">Nuevos datos</span></button>
+      <div class="field">
+        <label for="seedInp" data-i="seedL">Semilla</label>
+        <input type="text" class="seed-inp" id="seedInp" inputmode="numeric" autocomplete="off" placeholder="1234" maxlength="6">
+      </div>
+      <button class="btn btn-blue" id="btnSeed" data-i="btnSeed">Cargar semilla</button>
+      <button class="btn btn-ghost" id="btnOrig" data-i="btnOrig">Datos originales</button>
+      <button class="btn btn-ghost" id="btnLink" data-i="btnLink">Copiar enlace</button>
+    </div>
+    <p class="hint hide-exam" id="seedHint" style="margin:6px 0 0" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="sucTitle">
+    <h2 class="section-title" id="sucTitle"><span data-i="t_suc">Paso 1 · Define los sucesos</span><span class="tag" data-i="tag_suc">0,25 puntos en examen</span></h2>
+    <p class="hint" style="margin-top:-4px" data-i="p_suc">Antes de calcular, identifica qué es cada cosa. En la PAU se puntúa la <b>asignación correcta de sucesos</b>.</p>
+    <div id="sucesosWrap"></div>
+  </section>
+
+  <section class="card" aria-labelledby="arbolTitle">
+    <h2 class="section-title" id="arbolTitle"><span data-i="t_arb">Paso 2 · Árbol de decisión</span><span class="tag" data-i="tag_arb">Completa las ramas</span></h2>
+    <p class="hint" style="margin-top:-4px" data-i="p_arb">Escribe en cada rama la probabilidad correspondiente: en la primera rama, P(A<sub>i</sub>); en la rama que lleva a B, P(B | A<sub>i</sub>). Puedes usar <b>decimales</b> (0,5), <b>fracciones</b> (1/2) o <b>porcentajes</b> (50 %). La rama de B̄ y las hojas se completan solas (salvo en modo examen).</p>
+    <div class="tree-wrap" id="treeWrap" role="group" aria-labelledby="arbolTitle"></div>
+    <div class="legend">
+      <span><span class="sw" aria-hidden="true" style="background:var(--nodo-causa)"></span><span data-i="leg_causa">Causa A<sub>i</sub></span></span>
+      <span><span class="sw" aria-hidden="true" style="background:var(--nodo-b)"></span><span data-i="leg_b">Suceso B</span></span>
+      <span><span class="sw" aria-hidden="true" style="background:var(--nodo-nob)"></span><span data-i="leg_nb">Contrario B̄</span></span>
+      <span id="legendB"></span>
+    </div>
+    <ol class="reglas hide-exam">
+      <li data-i="r1"><b>Multiplica</b> a lo largo de cada camino: P(camino) = P(A<sub>i</sub>) · P(B | A<sub>i</sub>).</li>
+      <li data-i="r2"><b>Suma</b> los caminos que conducen al suceso pedido (probabilidad total).</li>
+      <li data-i="r3">En cada nudo, las ramas que salen <b>suman 1</b> (sirve para detectar errores).</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="solTitle">
+    <h2 class="section-title" id="solTitle"><span data-i="t_sol">Paso 3 · Calcula y redacta</span><span class="tag" data-i="tag_sol">Resultados y justificación</span></h2>
+    <p class="hint" style="margin-top:-4px" data-i="p_sol">Calcula P(B) (probabilidad total) y cada probabilidad a posteriori P(A<sub>i</sub> | B) (Bayes). Después <b>redacta el planteamiento</b>: en la PAU hay que justificar los cálculos, no basta con el resultado.</p>
+    <div id="resWrap"></div>
+    <div class="bar hide-exam" style="margin-top:12px">
+      <button class="btn btn-green" id="btnCheck" data-i="btnCheck">Comprobar</button>
+      <button class="btn btn-navy" id="btnSol" data-i="btnSol">Ver solución</button>
+      <button class="btn btn-ghost" id="btnReset" data-i="btnReset">Reiniciar datos</button>
+    </div>
+  </section>
+
+  <section class="card hide-exam" aria-labelledby="teoriaTitle">
+    <h2 class="section-title" id="teoriaTitle"><span data-i="t_teo">Teoría</span><span class="tag" data-i="tag_teo">Las cuatro fórmulas y el árbol</span></h2>
+    <details class="th" open>
+      <summary data-i="th1s">1 · Probabilidad total: del árbol a la fórmula</summary>
+      <div class="body" data-i="th1b">
+        <p>Si {A₁, …, Aₖ} es una <b>partición</b> (causas exhaustivas y disjuntas) y B es un suceso cualquiera:</p>
+        <div class="fbox"><span class="formula">P(B) = P(A₁)·P(B|A₁) + P(A₂)·P(B|A₂) + … + P(Aₖ)·P(B|Aₖ)</span></div>
+        <p>Es una <b>media ponderada</b>: pesa cada probabilidad condicionada por la probabilidad de su causa. Se lee en el árbol como la suma de los caminos que terminan en B.</p>
+      </div>
+    </details>
+    <details class="th">
+      <summary data-i="th2s">2 · Teorema de Bayes: del efecto a la causa</summary>
+      <div class="body" data-i="th2b">
+        <p>La probabilidad total va <b>de la causa al efecto</b> («¿qué probabilidad hay de que ocurra B?»). Bayes va <b>del efecto a la causa</b> («ha ocurrido B, ¿de qué causa proviene?»):</p>
+        <div class="fbox"><span class="formula">P(A<sub>j</sub> | B) = <span class="frac"><span class="num">P(A<sub>j</sub>)·P(B|A<sub>j</sub>)</span><span class="den">P(B)</span></span></span></div>
+        <p>Donde P(B) se calcula con la probabilidad total. P(A<sub>j</sub>) es la probabilidad <b>a priori</b> y P(A<sub>j</sub>|B) la <b>a posteriori</b>. Las a posteriori de todas las causas suman 1.</p>
+      </div>
+    </details>
+    <details class="th">
+      <summary data-i="th3s">3 · Probabilidad condicionada e independencia</summary>
+      <div class="body" data-i="th3b">
+        <div class="fbox"><span class="formula">P(A | B) = <span class="frac"><span class="num">P(A ∩ B)</span><span class="den">P(B)</span></span>, &nbsp;&nbsp; P(B) &gt; 0</span></div>
+        <p><b>Regla del producto:</b> P(A ∩ B) = P(A) · P(B | A).</p>
+        <p><b>Independencia:</b> A y B son independientes si P(A ∩ B) = P(A)·P(B).</p>
+        <p><b>Atención:</b> independiente no es lo mismo que incompatible, y en general P(A|B) ≠ P(B|A).</p>
+      </div>
+    </details>
+    <details class="th">
+      <summary data-i="th4s">4 · Las cuatro fórmulas que hay que saber</summary>
+      <div class="body" data-i="th4b">
+        <ul>
+          <li><b>Unión:</b> P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li>
+          <li><b>Condicionada:</b> P(A | B) = P(A ∩ B) / P(B).</li>
+          <li><b>Probabilidad total:</b> P(B) = Σ P(A<sub>i</sub>)·P(B|A<sub>i</sub>).</li>
+          <li><b>Bayes:</b> P(A<sub>j</sub> | B) = P(A<sub>j</sub>)·P(B|A<sub>j</sub>) / P(B).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="th">
+      <summary data-i="th5s">5 · A priori y a posteriori: la prueba médica</summary>
+      <div class="body" data-i="th5b">
+        <p>Thomas Bayes (1702–1761) formuló la idea de <b>«aprender de la experiencia»</b>: una probabilidad <b>a priori</b> que se actualiza con los datos para obtener la <b>a posteriori</b>.</p>
+        <p>Una prueba con sensibilidad 99 % y falsos positivos 5 % para una enfermedad con prevalencia 1 %: un positivo <b>no</b> significa 99 % de estar enfermo. Compruébalo en «Prueba médica» y prueba a cambiar la prevalencia con «Nuevos datos».</p>
+      </div>
+    </details>
+    <details class="th">
+      <summary data-i="th6s">6 · Errores frecuentes</summary>
+      <div class="body" data-i="th6b">
+        <ul>
+          <li>Confundir P(A|B) con P(B|A) (la «falacia del fiscal»).</li>
+          <li>Creer que ser independiente equivale a ser incompatible.</li>
+          <li>Olvidar que las ramas de un nudo suman 1.</li>
+          <li>Usar Bayes sin comprobar que el denominador P(B) &gt; 0.</li>
+          <li>Sumar en lugar de multiplicar a lo largo de un camino.</li>
+          <li>Dar solo el numerador de Bayes, sin dividir por P(B).</li>
+          <li>Dar solo el resultado, sin escribir el planteamiento.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="card n-int hide-exam" aria-labelledby="pauTitle">
+    <h2 class="section-title" id="pauTitle"><span data-i="t_pau">Problemas tipo PAU</span><span class="tag" data-i="tag_pau">Cataluña · práctica</span></h2>
+    <p class="hint" style="margin-top:-4px" data-i="p_pau">Resuelve e introduce tu resultado (decimales con coma o punto, fracciones como 10/17 o porcentajes). En la PAU conviene dar la fracción exacta o al menos 3 decimales. Hay ejercicios de probabilidad, Bayes, binomial, normal (usa la tabla N(0,1)) e intervalos de confianza. Todos cambian con la semilla.</p>
+    <div id="pauWrap"></div>
+  </section>
+
+  <section class="card hide-exam" aria-labelledby="vfTitle">
+    <h2 class="section-title" id="vfTitle"><span data-i="t_vf">Verdadero o falso</span><span class="tag" data-i="tag_vf">Conceptos clave</span></h2>
+    <p class="hint" style="margin-top:-4px" data-i="p_vf">Marca verdadero o falso y comprueba tu razonamiento.</p>
+    <div id="vfWrap"></div>
+  </section>
+
+</main>
+<footer data-i="foot">Laboratorio de Probabilidad y Bayes · Matemáticas Aplicadas a las Ciencias Sociales · 2.º de Bachillerato</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set: (k,v) => { try { localStorage.setItem(k,v); } catch(e) {} }
+};
+let EX = { activo:false };
+let LANG = 'es';
+const L = (es,ca) => LANG==='ca' ? ca : es;
+
+/* ---------- Números ---------- */
+function num(v){
+  let s=String(v).trim().replace(/\s+/g,'').replace(',', '.'), pc=false;
+  if(s.endsWith('%')){ pc=true; s=s.slice(0,-1); }
+  if(s==='') return NaN;
+  const f=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  let n;
+  if(f){ const d=parseFloat(f[2]); n = d===0 ? NaN : parseFloat(f[1])/d; }
+  else if(/^-?\d*\.?\d+$/.test(s) || /^-?\d+\.$/.test(s)){ n=parseFloat(s); }
+  else n=NaN;
+  return Number.isFinite(n) ? (pc ? n/100 : n) : NaN;
+}
+function close(a,b){ return Math.abs(a-b) <= Math.max(0.0006, 0.005*Math.abs(b)); }
+function near(a,b){ return Math.abs(a-b) <= Math.max(0.01, 0.05*Math.abs(b)); }
+function estado(v,c){
+  if(v===null) return 'vacio';
+  if(Number.isNaN(v)) return 'formato';
+  if(close(v,c)) return 'ok';
+  if(near(v,c)) return 'cerca';
+  return 'ko';
+}
+function fnum(x,d){ if(!isFinite(x)) return '—'; const p=Math.pow(10,d||4); const v=Math.round(x*p)/p; let s=v.toFixed(d||4); s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('.', ','); }
+function pct(x,d){ return fnum(x*100, d==null?1:d)+' %'; }
+function pc2(x){ return fnum(x*100,2)+' %'; }
+function fraccion(x){
+  if(!isFinite(x)) return null; if(x===0) return '0';
+  let h0=0,h1=1,k0=1,k1=0,b=x;
+  for(let i=0;i<30;i++){
+    const a=Math.floor(b); const h2=a*h1+h0, k2=a*k1+k0;
+    h0=h1;h1=h2;k0=k1;k1=k2;
+    if(k1>100000) return null;
+    if(Math.abs(x-h1/k1)<1e-9) return k1===1 ? String(h1) : h1+'/'+k1;
+    const fr=b-a; if(fr<1e-12) break; b=1/fr;
+  }
+  return null;
+}
+function fnumFrac(x,d){ const f=fraccion(x); const s=fnum(x,d||4); return (f && f.indexOf('/')>0) ? f+' ≈ '+s : s; }
+function comb(n,k){ let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return Math.round(r); }
+function phi(z){
+  const t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2);
+  const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+/* ---------- PRNG con semilla ---------- */
+function mulberry32(a){
+  return function(){
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeRand(seed){
+  const r = mulberry32(seed>>>0);
+  r(); r();
+  return {
+    ri:(a,b)=> a + Math.floor(r()*(b-a+1)),
+    pick:arr=> arr[Math.floor(r()*arr.length)],
+    r5:(a,b)=> 5*(Math.ceil(a/5) + Math.floor(r()*(Math.floor(b/5)-Math.ceil(a/5)+1))),
+    sh:arr=>{ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  };
+}
+const dec = x => String(x).replace('.', ',');
+const bl = n => n===1 ? '1 bola blanca' : n+L(' bolas blancas',' boles blanques');
+const ng = n => n===1 ? '1 bola negra' : n+L(' bolas negras',' boles negres');
+const SUB = ['₁','₂','₃','₄','₅'];
+
+/* ---------- Problemas (bilingües; mismos números en ES y CA) ---------- */
+const ESC = [
+  { id:'dosUrnas', idx:1,
+    nom:()=>L('Dos urnas y una moneda','Dues urnes i una moneda'), nB:()=>'bola blanca', nota:()=>'',
+    def:()=>({ causa:[{nombre:L('Urna verde','Urna verda'),prior:0.5,cond:0.6},{nombre:L('Urna azul','Urna blava'),prior:0.5,cond:0.8}],
+      enunciado:L('La urna verde contiene 3 bolas blancas y 2 negras; la azul, 4 blancas y 1 negra. Se lanza una moneda: cara → urna verde, cruz → urna azul. Después se extrae una bola.',
+                  'La urna verda conté 3 boles blanques i 2 negres; la blava, 4 blanques i 1 negra. Es llança una moneda: cara → urna verda, creu → urna blava. Després s\'extreu una bola.') }),
+    gen:function(R){
+      let t1,b1,t2,b2;
+      do { t1=R.ri(4,8); b1=R.ri(1,t1-1); t2=R.ri(4,8); b2=R.ri(1,t2-1); } while(b1*t2===b2*t1);
+      return { causa:[{nombre:L('Urna verde','Urna verda'),prior:0.5,cond:b1/t1},{nombre:L('Urna azul','Urna blava'),prior:0.5,cond:b2/t2}],
+        enunciado:L('La urna verde contiene '+bl(b1)+' y '+ng(t1-b1)+'; la azul, '+bl(b2)+' y '+ng(t2-b2)+'. Se lanza una moneda: cara → urna verde, cruz → urna azul. Después se extrae una bola.',
+                    'La urna verda conté '+bl(b1)+' i '+ng(t1-b1)+'; la blava, '+bl(b2)+' i '+ng(t2-b2)+'. Es llança una moneda: cara → urna verda, creu → urna blava. Després s\'extreu una bola.') };
+    } },
+  { id:'threeFactories', idx:2,
+    nom:()=>L('Tres factorías','Tres fàbriques'), nB:()=>L('pieza defectuosa','peça defectuosa'),
+    nota:()=>L('La factoría 3 es la más defectuosa en proporción, pero produce pocas piezas: pesa menos en el total.','La fàbrica 3 és la més defectuosa en proporció, però produeix poc: pesa menys en el total.'),
+    def:()=>factoriasTxt([50,30,20],[1,3,4]),
+    gen:function(R){ return genFactorias(R); } },
+  { id:'medica', idx:3,
+    nom:()=>L('Prueba médica','Prova mèdica'), nB:()=>L('test positivo','test positiu'),
+    nota:()=>L('¡Sorprendente! Ante un positivo, la probabilidad de estar enfermo es mucho menor que la sensibilidad de la prueba: hay muchísimos más sanos que enfermos.','Sorprenent! Davant d\'un positiu, la probabilitat d\'estar malalt és molt menor que la sensibilitat de la prova: hi ha moltíssims més sans que malalts.'),
+    def:()=>medicaTxt(1,99,5),
+    gen:function(R){ return genMedica(R); } },
+  { id:'cine', idx:4,
+    nom:()=>L('Cine (3 salas)','Cinema (3 sales)'), nB:()=>L('comprada por internet','comprada per internet'),
+    nota:()=>L('Si la butaca se vendió por internet, la sala con más peso y más ventas online gana probabilidad a posteriori.','Si la butaca es va vendre per internet, la sala amb més pes i més vendes en línia guanya probabilitat a posteriori.'),
+    def:()=>cineTxt([40,35,25],[10,30,15]),
+    gen:function(R){
+      let s1,s2,s3,i1,i2,i3;
+      do { s1=R.r5(20,45); s2=R.r5(20,45); s3=100-s1-s2; } while(s3<15);
+      do { i1=R.r5(5,50); i2=R.r5(5,50); i3=R.r5(5,50); } while(i1===i2||i2===i3||i1===i3);
+      return cineTxt([s1,s2,s3],[i1,i2,i3]);
+    } },
+  { id:'transporte', idx:5,
+    nom:()=>L('Transporte (estilo PAU)','Transport (estil PAU)'), nB:()=>L('llegar tarde','arribar tard'),
+    nota:()=>L('Saber que ha llegado tarde cambia la probabilidad a posteriori de cada medio de transporte.','Saber que ha arribat tard canvia la probabilitat a posteriori de cada mitjà de transport.'),
+    def:()=>transTxt([50,20,30],[20,40,60]),
+    gen:function(R){
+      let p1,p2,p3,l1,l2,l3;
+      do { p1=R.r5(30,60); p2=R.r5(10,30); p3=100-p1-p2; } while(p3<10);
+      do { l1=R.r5(5,40); l2=R.r5(5,60); l3=R.r5(5,80); } while(l1===l2||l2===l3||l1===l3);
+      return transTxt([p1,p2,p3],[l1,l2,l3]);
+    } },
+  { id:'alarma', idx:6,
+    nom:()=>L('Alarma antirrobo','Alarma antirobatori'), nB:()=>L('suena la alarma','sona l\'alarma'),
+    nota:()=>L('Como un intruso es tan improbable, la mayoría de alarmas son falsas alarmas.','Com que un intrús és tan improbable, la majoria d\'alarmes són falses alarmes.'),
+    def:()=>alarmaTxt(0.001,0.98,0.02),
+    gen:function(R){ return alarmaTxt(R.pick([0.001,0.002,0.005,0.01]), R.ri(90,99)/100, R.ri(1,5)/100); } }
+];
+function factoriasTxt(p,d){
+  return { causa:[1,2,3].map((n,i)=>({nombre:L('Factoría ','Fàbrica ')+n, prior:p[i]/100, cond:d[i]/100})),
+    enunciado:L('Tres factorías fabrican piezas: la 1 produce el '+p[0]+' % ('+d[0]+' % defectuosas), la 2 el '+p[1]+' % ('+d[1]+' %) y la 3 el '+p[2]+' % ('+d[2]+' %). Se elige una pieza al azar.',
+                'Tres fàbriques fabriquen peces: la 1 produeix el '+p[0]+' % ('+d[0]+' % defectuoses), la 2 el '+p[1]+' % ('+d[1]+' %) i la 3 el '+p[2]+' % ('+d[2]+' %). Es tria una peça a l\'atzar.') };
+}
+function genFactorias(R){
+  let d1,d2,d3; const p1=R.r5(30,60), p2=R.r5(15,100-p1-10), p3=100-p1-p2;
+  do { d1=R.ri(1,8); d2=R.ri(1,8); d3=R.ri(1,8); } while(d1===d2||d2===d3||d1===d3);
+  return factoriasTxt([p1,p2,p3],[d1,d2,d3]);
+}
+function medicaTxt(prev,sens,fp){
+  return { causa:[{nombre:L('Enfermo','Malalt'),prior:prev/100,cond:sens/100},{nombre:L('Sano','Sa'),prior:(100-prev)/100,cond:fp/100}],
+    enunciado:L(dec(prev)+' % de la población padece una enfermedad. La prueba da positivo en el '+sens+' % de los enfermos y en el '+fp+' % de los sanos (falsos positivos). Se hace la prueba a una persona al azar.',
+                dec(prev)+' % de la població pateix una malaltia. La prova dona positiu en el '+sens+' % dels malalts i en el '+fp+' % dels sans (falsos positius). Es fa la prova a una persona a l\'atzar.') };
+}
+function genMedica(R){ const prev=R.pick([0.5,1,2,5,10]), sens=R.ri(90,99), fp=R.ri(1,10); return medicaTxt(prev,sens,fp); }
+function cineTxt(s,i){
+  return { causa:[1,2,3].map((n,k)=>({nombre:'Sala '+n, prior:s[k]/100, cond:i[k]/100})),
+    enunciado:L('Un cine tiene 3 salas: la 1 ocupa el '+s[0]+' % de butacas, la 2 el '+s[1]+' % y la 3 el '+s[2]+' %. Por internet se venden el '+i[0]+' %, el '+i[1]+' % y el '+i[2]+' % de sus butacas. Se elige una butaca al azar.',
+                'Un cinema té 3 sales: la 1 ocupa el '+s[0]+' % de les butaques, la 2 el '+s[1]+' % i la 3 el '+s[2]+' %. Per internet es venen el '+i[0]+' %, el '+i[1]+' % i el '+i[2]+' % de les seves butaques. Es tria una butaca a l\'atzar.') };
+}
+function transTxt(p,l){
+  return { causa:[{nombre:L('Coche','Cotxe'),prior:p[0]/100,cond:l[0]/100},{nombre:'Bici',prior:p[1]/100,cond:l[1]/100},{nombre:L('A pie','A peu'),prior:p[2]/100,cond:l[2]/100}],
+    enunciado:L('Para ir al instituto, el '+p[0]+' % va en coche, el '+p[1]+' % en bici y el '+p[2]+' % a pie. Llega tarde el '+l[0]+' % de los que van en coche, el '+l[1]+' % en bici y el '+l[2]+' % a pie. Se elige un alumno al azar.',
+                'Per anar a l\'institut, el '+p[0]+' % va en cotxe, el '+p[1]+' % en bici i el '+p[2]+' % a peu. Arriba tard el '+l[0]+' % dels que van en cotxe, el '+l[1]+' % en bici i el '+l[2]+' % a peu. Es tria un alumne a l\'atzar.') };
+}
+function alarmaTxt(pi,s,fp){
+  return { causa:[{nombre:L('Intruso','Intrús'),prior:pi,cond:s},{nombre:L('No intruso','No intrús'),prior:Math.round((1-pi)*10000)/10000,cond:fp}],
+    enunciado:L('Una alarma suena con probabilidad '+dec(s)+' si hay un intruso y con '+dec(fp)+' si no lo hay. La probabilidad de que entre un intruso una noche cualquiera es '+dec(pi)+'.',
+                'Una alarma sona amb probabilitat '+dec(s)+' si hi ha un intrús i amb '+dec(fp)+' si no n\'hi ha. La probabilitat que entri un intrús una nit qualsevol és '+dec(pi)+'.') };
+}
+const ESC_BY = {}; ESC.forEach(e=>ESC_BY[e.id]=e);
+const EST = { esc:'dosUrnas', nombreB:'', causa:[], seed:null };
+let intentado = false;
+let SUC = [];
+
+function pBCorrect(){ return EST.causa.reduce((a,c)=>a+c.prior*c.cond,0); }
+function postCorrect(i){ const pB=pBCorrect(); return pB>0 ? EST.causa[i].prior*EST.causa[i].cond/pB : 0; }
+function postNotCorrect(i){ const pB=pBCorrect(); return pB<1 ? EST.causa[i].prior*(1-EST.causa[i].cond)/(1-pB) : 0; }
+function readInput(el){ if(!el) return null; const s=el.value.trim(); if(s==='') return null; return num(s); }
+function valid(v){ return v!==null && !Number.isNaN(v); }
+function mark(el, cls){ el.classList.remove('ok','ko','ft'); if(cls) el.classList.add(cls); }
+const nivelActual = () => document.body.getAttribute('data-nivel');
+
+/* ---------- Paso 1: definir sucesos ---------- */
+function buildSucesos(e){
+  const R=makeRand((EST.seed||7)*131 + e.idx);
+  const otros=ESC.filter(x=>x.id!==e.id).map(x=>x.nB());
+  const o1=R.pick(otros); let o2=R.pick(otros), g=0; while(o2===o1 && g++<30) o2=R.pick(otros);
+  const k=EST.causa.length, nb=e.nB(), last=SUB[k-1]||k;
+  return [
+    { q:L('¿Qué representa el suceso B en este problema?','Què representa l\'esdeveniment B en aquest problema?'),
+      opts:R.sh([{t:'B = «'+nb+'»',ok:true},{t:'B = «'+o1+'»',ok:false},{t:'B = «'+o2+'»',ok:false},{t:L('B = lo contrario de «'+nb+'»','B = el contrari de «'+nb+'»'),ok:false}]),
+      expl:L('B es el suceso observado (el «efecto»): «'+nb+'». Las causas A₁, …, A'+last+' son lo que puede originarlo.','B és l\'esdeveniment observat (l\'«efecte»): «'+nb+'». Les causes A₁, …, A'+last+' són el que el pot originar.') },
+    { q:L('¿Qué forman las causas A₁, …, A'+last+'?','Què formen les causes A₁, …, A'+last+'?'),
+      opts:R.sh([{t:L('Una partición: exhaustivas y disjuntas','Una partició: exhaustives i disjuntes'),ok:true},{t:L('Sucesos independientes entre sí','Esdeveniments independents entre si'),ok:false},{t:L('Sucesos que pueden ocurrir a la vez','Esdeveniments que poden passar alhora'),ok:false}]),
+      expl:L('Son exhaustivas y disjuntas: forman una partición. Por eso sus probabilidades suman 1 y se puede aplicar la probabilidad total.','Són exhaustives i disjuntes: formen una partició. Per això les seves probabilitats sumen 1 i es pot aplicar la probabilitat total.') },
+    { q:L('¿Qué probabilidad pide el apartado b)?','Quina probabilitat demana l\'apartat b)?'),
+      opts:R.sh([{t:L('P(Aᵢ | B): de qué causa viene el efecto (Bayes)','P(Aᵢ | B): de quina causa ve l\'efecte (Bayes)'),ok:true},{t:L('P(B | Aᵢ): un dato del enunciado','P(B | Aᵢ): una dada de l\'enunciat'),ok:false},{t:L('P(Aᵢ ∩ B): que coincidan causa y efecto','P(Aᵢ ∩ B): que coincideixin causa i efecte'),ok:false}]),
+      expl:L('Ya ha ocurrido B y se busca la causa: es la probabilidad a posteriori, que se calcula con el teorema de Bayes.','Ja ha passat B i es busca la causa: és la probabilitat a posteriori, que es calcula amb el teorema de Bayes.') }
+  ];
+}
+function renderSucesos(){
+  let h='';
+  SUC.forEach((s,i)=>{
+    h+='<div class="suc"><label for="suc-'+i+'">'+(i+1)+'. '+s.q+'</label><select class="suc-sel" id="suc-'+i+'"><option value="">'+L('Elige una opción…','Tria una opció…')+'</option>'+
+       s.opts.map((o,j)=>'<option value="'+j+'">'+o.t+'</option>').join('')+'</select><div class="fb" id="sucfb-'+i+'" aria-live="polite"></div></div>';
+  });
+  $('sucesosWrap').innerHTML=h;
+  SUC.forEach((s,i)=>{ $('suc-'+i).addEventListener('change', ()=>{ if(!EX.activo) mostrarSuceso(i); else { $('sucfb-'+i).textContent=''; mark($('suc-'+i),null); } }); });
+}
+function mostrarSuceso(i){
+  const sel=$('suc-'+i), fb=$('sucfb-'+i); if(!sel||!fb) return;
+  if(sel.value===''){ fb.textContent=''; fb.className='fb'; mark(sel,null); return; }
+  const ok=SUC[i].opts[parseInt(sel.value,10)].ok;
+  mark(sel, ok?'ok':'ko');
+  fb.textContent=(ok?L('✔ Correcto. ','✔ Correcte. '):L('✘ No es esa. ','✘ No és aquesta. '))+SUC[i].expl; fb.className='fb '+(ok?'ok':'ko');
+}
+function evalSucesos(){
+  let ok=0;
+  SUC.forEach((s,i)=>{ const sel=$('suc-'+i); if(sel && sel.value!=='' && s.opts[parseInt(sel.value,10)].ok) ok++; });
+  return {ok:ok, total:SUC.length};
+}
+function mostrarSucesos(){ SUC.forEach((s,i)=>mostrarSuceso(i)); }
+
+/* ---------- Paso 3: redacción ---------- */
+const normTxt = s => String(s||'').replace(/\s+/g,' ').trim();
+function numsEn(t){
+  const m=String(t).match(/\d+\s*\/\s*\d+(?![.,]\d)|\d+(?:[.,]\d+)?\s*%?/g)||[];
+  return m.map(x=>num(x)).filter(v=>Number.isFinite(v) && v!==0 && v!==1);
+}
+function plantillas(){
+  const pb=L('Por el teorema de la probabilidad total:','Pel teorema de la probabilitat total:')+'\nP(B) = '+EST.causa.map((c,i)=>'P(A'+SUB[i]+')·P(B|A'+SUB[i]+')').join(' + ')+'\n     = '+EST.causa.map(()=>'___·___').join(' + ')+' = ___';
+  const by=L('Por el teorema de Bayes:','Pel teorema de Bayes:')+'\n'+EST.causa.map((c,i)=>'P(A'+SUB[i]+'|B) = P(A'+SUB[i]+')·P(B|A'+SUB[i]+') / P(B) = ___·___ / ___ = ___').join('\n');
+  return {pb:pb, by:by};
+}
+function evalRedaccion(){
+  const elPB=$('red-pb'), elBy=$('red-by');
+  const tPB=normTxt(elPB?elPB.value:''), tBy=normTxt(elBy?elBy.value:'');
+  const k=EST.causa.length, pBC=pBCorrect();
+  const r={pb:{vacio:tPB===''}, by:{vacio:tBy===''}};
+  if(!r.pb.vacio){
+    const prods=(tPB.match(/[·*×]/g)||[]).length;
+    r.pb.c=[
+      /probabilidad total|prob\. ?total|teorema de la probabilidad|probabilitat total|teorema de la probabilitat/i.test(tPB),
+      /P\(\s*B\s*\)/i.test(tPB) && tPB.indexOf('=')>=0 && prods>=k && (k<2 || tPB.indexOf('+')>=0),
+      numsEn(tPB).some(v=>close(v,pBC))
+    ];
+  } else r.pb.c=[false,false,false];
+  if(!r.by.vacio){
+    const nums=numsEn(tBy); let found=0;
+    EST.causa.forEach((c,i)=>{ if(nums.some(v=>close(v,postCorrect(i)))) found++; });
+    r.by.c=[
+      /bayes|posteriori/i.test(tBy),
+      /P\(\s*A[^)]*\|\s*B\s*\)/i.test(tBy) && tBy.indexOf('=')>=0 && /[\/÷]/.test(tBy),
+      found/k
+    ];
+  } else r.by.c=[false,false,0];
+  r.pb.pts = 0.25*(r.pb.c.reduce((a,b)=>a+(b?1:0),0))/3;
+  r.by.pts = 0.25*(r.by.c.reduce((a,b)=>a+Number(b),0))/3;
+  return r;
+}
+function redHTML(r){
+  if(r.pb.vacio && r.by.vacio) return '<div class="state-msg" style="border-left-color:var(--blue);background:var(--info-bg)">'+L('Recuerda <b>redactar el planteamiento</b>: en la PAU se puntúa la justificación, no solo el resultado.','Recorda <b>redactar el plantejament</b>: a la PAU es puntua la justificació, no només el resultat.')+'</div>';
+  const m=b=>b?'✔':'✘';
+  let h='<div class="interp" style="border-left-color:var(--blue);background:var(--info-bg)"><b>'+L('Redacción','Redacció')+'</b> '+L('(revisión automática orientativa)','(revisió automàtica orientativa)')+'<ul style="margin:6px 0 0;padding-left:18px">';
+  if(!r.pb.vacio) h+='<li>P(B): '+m(r.pb.c[0])+L(' nombra el teorema',' anomena el teorema')+' · '+m(r.pb.c[1])+L(' fórmula con productos y suma',' fórmula amb productes i suma')+' · '+m(r.pb.c[2])+L(' resultado correcto escrito',' resultat correcte escrit')+'</li>';
+  if(!r.by.vacio) h+='<li>Bayes: '+m(r.by.c[0])+L(' nombra el teorema',' anomena el teorema')+' · '+m(r.by.c[1])+L(' notación P(Aᵢ|B) con fracción',' notació P(Aᵢ|B) amb fracció')+' · '+(r.by.c[2]>=1?'✔':'✘')+L(' resultados correctos escritos',' resultats correctes escrits')+' ('+Math.round(r.by.c[2]*EST.causa.length)+'/'+EST.causa.length+')</li>';
+  return h+'</ul></div>';
+}
+
+/* ---------- Puntuación (examen, sobre 2,5) ---------- */
+function puntuar(res, suc, red){
+  const k=EST.causa.length;
+  const p={
+    sucesos:0.25*suc.ok/suc.total,
+    arbol:0.5*res.treeOk/res.treeTotal,
+    pb:res.pb==='ok'?0.5:(res.pb==='ft'?0.25:0),
+    bayes:res.posts.reduce((a,s)=>a+(s==='ok'?0.75/k:(s==='ft'?0.375/k:0)),0),
+    red:red.pb.pts+red.by.pts
+  };
+  p.total=p.sucesos+p.arbol+p.pb+p.bayes+p.red;
+  return p;
+}
+
+/* ---------- Ejercicios tipo PAU (23, aleatorizables) ---------- */
+const ZIC = {90:1.645, 95:1.96, 99:2.575};
+function pauDatos(seed){
+  if(seed==null){
+    return { g:{G:0.5,R:0.6,c:0.25}, fc:ESC_BY.threeFactories.def().causa, mc:ESC_BY.medica.def().causa, j:1,
+      ind:{a:0.6,b:0.5}, nin:{a:0.7,b:0.8}, tab:{a:30,b:20,c:25,d:25}, bol:{r:5,b:3},
+      bin:{n:6,p:0.3,k:2}, nor:{mu:70,s:10,z:1.5}, ic:{s:12,n:64,lv:95,e:3} };
+  }
+  const R=makeRand(seed*7919+17);
+  const g=R.r5(40,70), r=R.r5(40,70);
+  let lo=Math.ceil(Math.max(5,g+r-95)/5)*5; const hi=Math.min(g,r)-5; if(lo>hi) lo=hi;
+  const c=R.r5(lo,hi);
+  const f=genFactorias(R).causa, m=genMedica(R).causa, j=R.ri(0,2);
+  return { g:{G:g/100,R:r/100,c:c/100}, fc:f, mc:m, j:j,
+    ind:{a:R.r5(30,80)/100, b:R.r5(30,80)/100}, nin:{a:R.r5(50,90)/100, b:R.r5(50,90)/100},
+    tab:{a:R.r5(15,60), b:R.r5(15,60), c:R.r5(15,60), d:R.r5(15,60)}, bol:{r:R.ri(3,7), b:R.ri(2,6)},
+    bin:{n:R.ri(5,8), p:R.pick([0.1,0.2,0.25,0.3,0.4,0.5,0.6]), k:R.ri(2,3)},
+    nor:{mu:R.r5(50,100), s:R.ri(5,15), z:R.pick([0.5,1,1.5,2])},
+    ic:{s:R.pick([8,10,12,15,20]), n:R.pick([36,49,64,81,100,144,225]), lv:R.pick([90,95,99]), e:R.ri(2,5)} };
+}
+function buildPAU(D){
+  const G=D.g.G, Rr=D.g.R, c=D.g.c, U=G+Rr-c, fc=D.fc, mc=D.mc, j=D.j;
+  const pBf=fc.reduce((a,x)=>a+x.prior*x.cond,0);
+  const pBm=mc[0].prior*mc[0].cond+mc[1].prior*mc[1].cond;
+  const fTxt='F1 '+pc2(fc[0].prior)+' ('+pc2(fc[0].cond)+'), F2 '+pc2(fc[1].prior)+' ('+pc2(fc[1].cond)+'), F3 '+pc2(fc[2].prior)+' ('+pc2(fc[2].cond)+').';
+  const gSrc=L('Estilo PAU (adaptado) · Guiu y Roc','Estil PAU (adaptat) · Guiu i Roc');
+  const fSrc=L('Elaboración propia, estilo PAU · Tres factorías','Elaboració pròpia, estil PAU · Tres fàbriques');
+  const mSrc=L('Elaboración propia, estilo PAU · Prueba médica','Elaboració pròpia, estil PAU · Prova mèdica');
+  const e1=mc[0].prior*mc[0].cond;
+  const sP=L('Estilo PAU · Probabilidad','Estil PAU · Probabilitat'), sT=L('Estilo PAU · Tabla de contingencia','Estil PAU · Taula de contingència');
+  const sB=L('Estilo PAU · Binomial','Estil PAU · Binomial'), sN=L('Estilo PAU · Distribución normal','Estil PAU · Distribució normal');
+  const sI=L('Estilo PAU · Intervalos de confianza','Estil PAU · Intervals de confiança');
+  const I=D.ind, N=D.nin, T=D.tab, O=D.bol, B=D.bin, Z=D.nor, C=D.ic;
+  const out=[
+    {tema:'prob', src:gSrc, q:'P(G)='+fnum(G,3)+'; P(R)='+fnum(Rr,3)+'; '+L('P(ambos)=','P(tots dos)=')+fnum(c,3)+'. '+L('¿P(<b>al menos uno</b> la ha visto)?','P(<b>almenys un</b> l\'ha vista)?'), resp:U,
+     sol:'P(G∪R)='+fnum(G,3)+'+'+fnum(Rr,3)+'−'+fnum(c,3)+'=<b>'+fnumFrac(U,4)+'</b>.'},
+    {tema:'prob', src:gSrc, q:L('¿P(<b>Roc pero no Guiu</b>)?','P(<b>Roc però no Guiu</b>)?'), resp:Rr-c,
+     sol:'P(R\\G)=P(R)−P(G∩R)='+fnum(Rr,3)+'−'+fnum(c,3)+'=<b>'+fnumFrac(Rr-c,4)+'</b>.'},
+    {tema:'prob', src:gSrc, q:L('¿P(<b>Guiu</b> sabiendo que <b>al menos uno</b> la ha visto)?','P(<b>Guiu</b> sabent que <b>almenys un</b> l\'ha vista)?'), resp:G/U,
+     sol:'P(G|G∪R)=P(G)/P(G∪R)='+fnum(G,3)+'/'+fnum(U,3)+'=<b>'+fnumFrac(G/U,4)+'</b>.'},
+    {tema:'bayes', src:fSrc, q:fTxt+L(' ¿P(<b>defectuosa</b>)?',' P(<b>defectuosa</b>)?'), resp:pBf,
+     sol:fc.map(x=>fnum(x.prior,4)+'·'+fnum(x.cond,4)).join('+')+'=<b>'+fnumFrac(pBf,4)+'</b>.'},
+    {tema:'bayes', src:fSrc, q:L('Defectuosa, ¿P(proviene de la <b>factoría '+(j+1)+'</b>)?','Defectuosa, P(<b>provingui de la fàbrica '+(j+1)+'</b>)?'), resp:fc[j].prior*fc[j].cond/pBf,
+     sol:fnum(fc[j].prior,4)+'·'+fnum(fc[j].cond,4)+'/'+fnum(pBf,4)+'=<b>'+fnumFrac(fc[j].prior*fc[j].cond/pBf,4)+'</b>.'},
+    {tema:'bayes', src:mSrc, q:L('P(enfermo)=','P(malalt)=')+fnum(mc[0].prior,4)+L('; P(+|enfermo)=','; P(+|malalt)=')+fnum(mc[0].cond,4)+L('; P(+|sano)=','; P(+|sa)=')+fnum(mc[1].cond,4)+L('. ¿P(<b>enfermo</b>|+)?','. P(<b>malalt</b>|+)?'), resp:e1/pBm,
+     sol:'P(+)='+fnum(mc[0].prior,4)+'·'+fnum(mc[0].cond,4)+'+'+fnum(mc[1].prior,4)+'·'+fnum(mc[1].cond,4)+'='+fnum(pBm,5)+' → '+fnum(e1,6)+'/'+fnum(pBm,5)+'=<b>'+fnumFrac(e1/pBm,4)+'</b>.'}
+  ];
+  // Independencia
+  const ci=L('A y B son sucesos <b>independientes</b>, con P(A)='+fnum(I.a,2)+' y P(B)='+fnum(I.b,2)+'.','A i B són esdeveniments <b>independents</b>, amb P(A)='+fnum(I.a,2)+' i P(B)='+fnum(I.b,2)+'.');
+  out.push({tema:'prob', src:sP, q:ci+' P(A∩B)?', resp:I.a*I.b, sol:L('Por independencia: ','Per independència: ')+'P(A∩B)=P(A)·P(B)='+fnum(I.a,2)+'·'+fnum(I.b,2)+'=<b>'+fnumFrac(I.a*I.b,4)+'</b>.'});
+  out.push({tema:'prob', src:sP, q:ci+' P(A∪B)?', resp:I.a+I.b-I.a*I.b, sol:'P(A∪B)=P(A)+P(B)−P(A∩B)='+fnum(I.a,2)+'+'+fnum(I.b,2)+'−'+fnum(I.a*I.b,4)+'=<b>'+fnumFrac(I.a+I.b-I.a*I.b,4)+'</b>.'});
+  // Ninguno / exactamente uno
+  const cn=L('Marta y Pau se presentan, de forma independiente, a un examen. Marta aprueba con probabilidad '+fnum(N.a,2)+' y Pau con probabilidad '+fnum(N.b,2)+'.','La Marta i el Pau es presenten, de manera independent, a un examen. La Marta aprova amb probabilitat '+fnum(N.a,2)+' i el Pau amb probabilitat '+fnum(N.b,2)+'.');
+  const pn=(1-N.a)*(1-N.b), p1=N.a*(1-N.b)+(1-N.a)*N.b;
+  out.push({tema:'prob', src:sP, q:cn+L(' ¿P(<b>ninguno</b> apruebe)?',' P(<b>cap dels dos</b> aprovi)?'), resp:pn,
+    sol:'P(M̄∩P̄)=(1−'+fnum(N.a,2)+')·(1−'+fnum(N.b,2)+')=<b>'+fnumFrac(pn,4)+'</b>.'});
+  out.push({tema:'prob', src:sP, q:cn+L(' ¿P(<b>exactamente uno</b> apruebe)?',' P(<b>exactament un</b> aprovi)?'), resp:p1,
+    sol:fnum(N.a,2)+'·'+fnum(1-N.b,2)+'+'+fnum(1-N.a,2)+'·'+fnum(N.b,2)+'=<b>'+fnumFrac(p1,4)+'</b>.'});
+  // Tabla de contingencia
+  const NT=T.a+T.b+T.c+T.d;
+  const ct=L('En un grupo de '+NT+' estudiantes, '+T.a+' mujeres y '+T.c+' hombres estudian Ciencias; '+T.b+' mujeres y '+T.d+' hombres estudian Letras. Se elige un estudiante al azar.',
+             'En un grup de '+NT+' estudiants, '+T.a+' dones i '+T.c+' homes estudien Ciències; '+T.b+' dones i '+T.d+' homes estudien Lletres. Es tria un estudiant a l\'atzar.');
+  out.push({tema:'prob', src:sT, q:ct+L(' ¿P(sea <b>mujer</b>)?',' P(sigui <b>dona</b>)?'), resp:(T.a+T.b)/NT,
+    sol:'P(M)=('+T.a+'+'+T.b+')/'+NT+'=<b>'+fnumFrac((T.a+T.b)/NT,4)+'</b>.'});
+  out.push({tema:'prob', src:sT, q:ct+L(' ¿P(estudie <b>Ciencias</b> sabiendo que es <b>mujer</b>)?',' P(estudiï <b>Ciències</b> sabent que és <b>dona</b>)?'), resp:T.a/(T.a+T.b),
+    sol:'P(C|M)=P(C∩M)/P(M)='+T.a+'/('+T.a+'+'+T.b+')=<b>'+fnumFrac(T.a/(T.a+T.b),4)+'</b>.'});
+  out.push({tema:'prob', src:sT, q:ct+L(' ¿P(sea <b>mujer</b> sabiendo que estudia <b>Ciencias</b>)?',' P(sigui <b>dona</b> sabent que estudia <b>Ciències</b>)?'), resp:T.a/(T.a+T.c),
+    sol:'P(M|C)=P(M∩C)/P(C)='+T.a+'/('+T.a+'+'+T.c+')=<b>'+fnumFrac(T.a/(T.a+T.c),4)+'</b>.'});
+  // Bolsa sin reposición
+  const nB=O.r+O.b, cb=L('Una bolsa contiene '+O.r+' bolas rojas y '+O.b+' azules. Se extraen dos bolas al azar, sin reposición.','Una bossa conté '+O.r+' boles vermelles i '+O.b+' de blaves. S\'extreuen dues boles a l\'atzar, sense reposició.');
+  const p2r=O.r*(O.r-1)/(nB*(nB-1)), p2=O.r/nB, p1g=(O.r-1)/(nB-1);
+  out.push({tema:'prob', src:sP, q:cb+L(' ¿P(<b>las dos sean rojas</b>)?',' P(<b>les dues siguin vermelles</b>)?'), resp:p2r,
+    sol:O.r+'/'+nB+'·'+(O.r-1)+'/'+(nB-1)+'=<b>'+fnumFrac(p2r,4)+'</b>.'});
+  out.push({tema:'prob', src:sP, q:cb+L(' ¿P(<b>la segunda sea roja</b>)?',' P(<b>la segona sigui vermella</b>)?'), resp:p2,
+    sol:L('Probabilidad total: ','Probabilitat total: ')+O.r+'/'+nB+'·'+(O.r-1)+'/'+(nB-1)+'+'+O.b+'/'+nB+'·'+O.r+'/'+(nB-1)+'=<b>'+fnumFrac(p2,4)+'</b> (= '+O.r+'/'+nB+').'});
+  out.push({tema:'prob', src:sP, q:cb+L(' Si la segunda es roja, ¿P(<b>la primera también fuese roja</b>)?',' Si la segona és vermella, P(<b>la primera també fos vermella</b>)?'), resp:p1g,
+    sol:'Bayes: ['+O.r+'/'+nB+'·'+(O.r-1)+'/'+(nB-1)+'] / '+fnumFrac(p2,4)+' = '+(O.r-1)+'/'+(nB-1)+'=<b>'+fnumFrac(p1g,4)+'</b>.'});
+  // Binomial
+  const cbi=L('Un jugador acierta un tiro libre con probabilidad '+fnum(B.p,2)+'. Lanza '+B.n+' veces de forma independiente y X es el número de aciertos.','Un jugador encerta un tir lliure amb probabilitat '+fnum(B.p,2)+'. Llança '+B.n+' vegades de manera independent i X és el nombre d\'encerts.');
+  const pk=comb(B.n,B.k)*Math.pow(B.p,B.k)*Math.pow(1-B.p,B.n-B.k), p0=Math.pow(1-B.p,B.n);
+  out.push({tema:'bino', src:sB, q:cbi+' X ~ B('+B.n+'; '+fnum(B.p,2)+'). P(X='+B.k+')?', resp:pk,
+    sol:'C('+B.n+','+B.k+')·'+fnum(B.p,2)+'<sup>'+B.k+'</sup>·'+fnum(1-B.p,2)+'<sup>'+(B.n-B.k)+'</sup>='+comb(B.n,B.k)+'·'+fnum(Math.pow(B.p,B.k),6)+'·'+fnum(Math.pow(1-B.p,B.n-B.k),6)+'=<b>'+fnum(pk,4)+'</b>.'});
+  out.push({tema:'bino', src:sB, q:cbi+' P(X≥1)?', resp:1-p0,
+    sol:'P(X≥1)=1−P(X=0)=1−'+fnum(1-B.p,2)+'<sup>'+B.n+'</sup>=1−'+fnum(p0,6)+'=<b>'+fnum(1-p0,4)+'</b>.'});
+  out.push({tema:'bino', src:sB, q:cbi+L(' ¿Cuál es el número medio de aciertos, E(X)?',' Quin és el nombre mitjà d\'encerts, E(X)?'), resp:B.n*B.p,
+    sol:'E(X)=n·p='+B.n+'·'+fnum(B.p,2)+'=<b>'+fnum(B.n*B.p,4)+'</b>.'});
+  // Normal
+  const x=Z.mu+Z.z*Z.s, a=Z.mu-Z.z*Z.s;
+  const cno=L('El tiempo (en minutos) que un alumno tarda en llegar al instituto sigue una N('+Z.mu+', '+Z.s+').','El temps (en minuts) que un alumne triga a arribar a l\'institut segueix una N('+Z.mu+', '+Z.s+').');
+  out.push({tema:'normal', src:sN, q:cno+' P(X ≤ '+fnum(x,2)+')?', resp:phi(Z.z),
+    sol:'z=('+fnum(x,2)+'−'+Z.mu+')/'+Z.s+'='+fnum(Z.z,2)+' → P(Z≤'+fnum(Z.z,2)+')=<b>'+fnum(phi(Z.z),4)+'</b> ('+L('tabla N(0,1)','taula N(0,1)')+').'});
+  out.push({tema:'normal', src:sN, q:cno+' P('+fnum(a,2)+' ≤ X ≤ '+fnum(x,2)+')?', resp:2*phi(Z.z)-1,
+    sol:'z=±'+fnum(Z.z,2)+' → 2·P(Z≤'+fnum(Z.z,2)+')−1=2·'+fnum(phi(Z.z),4)+'−1=<b>'+fnum(2*phi(Z.z)-1,4)+'</b>.'});
+  // Intervalos de confianza
+  const zv=ZIC[C.lv], Em=zv*C.s/Math.sqrt(C.n), nmin=Math.ceil(Math.pow(zv*C.s/C.e,2)-1e-9);
+  out.push({tema:'ic', src:sI, q:L('La puntuación de un test tiene desviación típica σ='+C.s+'. Con una muestra de n='+C.n+' personas, ¿cuál es el <b>error máximo</b> E de la estimación de la media con un nivel de confianza del '+C.lv+' % (z='+fnum(zv,3)+')?',
+                                   'La puntuació d\'un test té desviació típica σ='+C.s+'. Amb una mostra de n='+C.n+' persones, quin és l\'<b>error màxim</b> E de l\'estimació de la mitjana amb un nivell de confiança del '+C.lv+' % (z='+fnum(zv,3)+')?'), resp:Em,
+     sol:'E=z·σ/√n='+fnum(zv,3)+'·'+C.s+'/√'+C.n+'=<b>'+fnum(Em,4)+'</b>.'});
+  out.push({tema:'ic', src:sI, q:L('Con σ='+C.s+' y un nivel de confianza del '+C.lv+' % (z='+fnum(zv,3)+'), ¿cuál es el <b>tamaño mínimo de muestra</b> para que el error máximo sea como mucho '+C.e+'?',
+                                   'Amb σ='+C.s+' i un nivell de confiança del '+C.lv+' % (z='+fnum(zv,3)+'), quina és la <b>mida mínima de la mostra</b> perquè l\'error màxim sigui com a màxim '+C.e+'?'), resp:nmin, int:true,
+     sol:'n ≥ (z·σ/E)² = ('+fnum(zv,3)+'·'+C.s+'/'+C.e+')² = '+fnum(Math.pow(zv*C.s/C.e,2),3)+' → <b>'+nmin+'</b> '+L('(se redondea hacia arriba)','(s\'arrodoneix cap amunt)')+'.'});
+  return out;
+}
+function crearPAU(seed){ return buildPAU(pauDatos(seed)); }
+function estadoPAU(v,item){
+  if(item.int){ if(v===null) return 'vacio'; if(Number.isNaN(v)) return 'formato'; return Math.abs(v-item.resp)<1e-9 ? 'ok' : 'ko'; }
+  return estado(v,item.resp);
+}
+let PAU = [];
+/*FIN-PURO*/
+
+const CA_STATIC = {
+  skip:'Salta al contingut principal',
+  h1:'Laboratori de Probabilitat i Bayes',
+  hsub:'Probabilitat condicionada · Probabilitat total · Teorema de Bayes · 2n de Batxillerat',
+  exBarT:'Mode examen', btnEntregar:'Lliura l\'examen',
+  lblProb:'Problemes', c_dosUrnas:'Dues urnes i una moneda', c_threeFactories:'Tres fàbriques', c_medica:'Prova mèdica',
+  c_cine:'Cinema (3 sales)', c_transporte:'Transport (estil PAU)', c_alarma:'Alarma antirobatori',
+  lblNivel:'Nivell', lv_b:'Bàsic', lv_i:'Intermedi', lv_a:'Avançat',
+  exT:'Mode examen', exTag:'Estil PAU · 2,5 punts',
+  exP:'Resol el problema actual com en un examen: <b>temps limitat, un sol intent, sense pistes, sense solució i sense teoria a la vista</b>. En lliurar, reps la nota desglossada. Es fa servir la llavor activa; si no n\'hi ha cap, se\'n genera una de nova.',
+  exDurL:'Durada', exStart:'Inicia l\'examen',
+  t_prob:'Problema', btnRand:'Dades noves', seedL:'Llavor', btnSeed:'Carrega la llavor', btnOrig:'Dades originals', btnLink:'Copia l\'enllaç',
+  t_suc:'Pas 1 · Defineix els esdeveniments', tag_suc:'0,25 punts a l\'examen',
+  p_suc:'Abans de calcular, identifica què és cada cosa. A la PAU es puntua l\'<b>assignació correcta d\'esdeveniments</b>.',
+  t_arb:'Pas 2 · Arbre de decisió', tag_arb:'Completa les branques',
+  p_arb:'Escriu a cada branca la probabilitat corresponent: a la primera branca, P(A<sub>i</sub>); a la branca que porta a B, P(B | A<sub>i</sub>). Pots fer servir <b>decimals</b> (0,5), <b>fraccions</b> (1/2) o <b>percentatges</b> (50 %). La branca de B̄ i les fulles es completen soles (tret del mode examen).',
+  leg_causa:'Causa A<sub>i</sub>', leg_b:'Esdeveniment B', leg_nb:'Contrari B̄',
+  r1:'<b>Multiplica</b> al llarg de cada camí: P(camí) = P(A<sub>i</sub>) · P(B | A<sub>i</sub>).',
+  r2:'<b>Suma</b> els camins que porten a l\'esdeveniment demanat (probabilitat total).',
+  r3:'A cada node, les branques que en surten <b>sumen 1</b> (serveix per detectar errors).',
+  t_sol:'Pas 3 · Calcula i redacta', tag_sol:'Resultats i justificació',
+  p_sol:'Calcula P(B) (probabilitat total) i cada probabilitat a posteriori P(A<sub>i</sub> | B) (Bayes). Després <b>redacta el plantejament</b>: a la PAU cal justificar els càlculs, no n\'hi ha prou amb el resultat.',
+  btnCheck:'Comprova', btnSol:'Mostra la solució', btnReset:'Reinicia les dades',
+  t_teo:'Teoria', tag_teo:'Les quatre fórmules i l\'arbre',
+  th1s:'1 · Probabilitat total: de l\'arbre a la fórmula',
+  th1b:'<p>Si {A₁, …, Aₖ} és una <b>partició</b> (causes exhaustives i disjuntes) i B és un esdeveniment qualsevol:</p><div class="fbox"><span class="formula">P(B) = P(A₁)·P(B|A₁) + P(A₂)·P(B|A₂) + … + P(Aₖ)·P(B|Aₖ)</span></div><p>És una <b>mitjana ponderada</b>: pesa cada probabilitat condicionada per la probabilitat de la seva causa. Es llegeix a l\'arbre com la suma dels camins que acaben en B.</p>',
+  th2s:'2 · Teorema de Bayes: de l\'efecte a la causa',
+  th2b:'<p>La probabilitat total va <b>de la causa a l\'efecte</b> («quina probabilitat hi ha que passi B?»). Bayes va <b>de l\'efecte a la causa</b> («ha passat B, de quina causa ve?»):</p><div class="fbox"><span class="formula">P(A<sub>j</sub> | B) = <span class="frac"><span class="num">P(A<sub>j</sub>)·P(B|A<sub>j</sub>)</span><span class="den">P(B)</span></span></span></div><p>On P(B) es calcula amb la probabilitat total. P(A<sub>j</sub>) és la probabilitat <b>a priori</b> i P(A<sub>j</sub>|B) la <b>a posteriori</b>. Les a posteriori de totes les causes sumen 1.</p>',
+  th3s:'3 · Probabilitat condicionada i independència',
+  th3b:'<div class="fbox"><span class="formula">P(A | B) = <span class="frac"><span class="num">P(A ∩ B)</span><span class="den">P(B)</span></span>, &nbsp;&nbsp; P(B) &gt; 0</span></div><p><b>Regla del producte:</b> P(A ∩ B) = P(A) · P(B | A).</p><p><b>Independència:</b> A i B són independents si P(A ∩ B) = P(A)·P(B).</p><p><b>Atenció:</b> independent no és el mateix que incompatible, i en general P(A|B) ≠ P(B|A).</p>',
+  th4s:'4 · Les quatre fórmules que cal saber',
+  th4b:'<ul><li><b>Unió:</b> P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li><li><b>Condicionada:</b> P(A | B) = P(A ∩ B) / P(B).</li><li><b>Probabilitat total:</b> P(B) = Σ P(A<sub>i</sub>)·P(B|A<sub>i</sub>).</li><li><b>Bayes:</b> P(A<sub>j</sub> | B) = P(A<sub>j</sub>)·P(B|A<sub>j</sub>) / P(B).</li></ul>',
+  th5s:'5 · A priori i a posteriori: la prova mèdica',
+  th5b:'<p>Thomas Bayes (1702–1761) va formular la idea d\'<b>«aprendre de l\'experiència»</b>: una probabilitat <b>a priori</b> que s\'actualitza amb les dades per obtenir l\'<b>a posteriori</b>.</p><p>Una prova amb sensibilitat 99 % i falsos positius 5 % per a una malaltia amb prevalença 1 %: un positiu <b>no</b> vol dir 99 % d\'estar malalt. Comprova-ho a «Prova mèdica» i prova de canviar la prevalença amb «Dades noves».</p>',
+  th6s:'6 · Errors freqüents',
+  th6b:'<ul><li>Confondre P(A|B) amb P(B|A) (la «fal·làcia del fiscal»).</li><li>Creure que ser independent equival a ser incompatible.</li><li>Oblidar que les branques d\'un node sumen 1.</li><li>Fer servir Bayes sense comprovar que el denominador P(B) &gt; 0.</li><li>Sumar en lloc de multiplicar al llarg d\'un camí.</li><li>Donar només el numerador de Bayes, sense dividir per P(B).</li><li>Donar només el resultat, sense escriure el plantejament.</li></ul>',
+  t_pau:'Problemes tipus PAU', tag_pau:'Catalunya · pràctica',
+  p_pau:'Resol i introdueix el resultat (decimals amb coma o punt, fraccions com 10/17 o percentatges). A la PAU convé donar la fracció exacta o almenys 3 decimals. Hi ha exercicis de probabilitat, Bayes, binomial, normal (fes servir la taula N(0,1)) i intervals de confiança. Tots canvien amb la llavor.',
+  t_vf:'Vertader o fals', tag_vf:'Conceptes clau', p_vf:'Marca vertader o fals i comprova el teu raonament.',
+  foot:'Laboratori de Probabilitat i Bayes · Matemàtiques Aplicades a les Ciències Socials · 2n de Batxillerat'
+};
+function applyStatic(){
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    if(el._es===undefined) el._es=el.innerHTML;
+    el.innerHTML = (LANG==='ca' && CA_STATIC[el.getAttribute('data-i')]!==undefined) ? CA_STATIC[el.getAttribute('data-i')] : el._es;
+  });
+  document.documentElement.setAttribute('lang', LANG==='ca' ? 'ca' : 'es');
+  document.title = L('Laboratorio de Probabilidad y Bayes · 2.º de Bachillerato','Laboratori de Probabilitat i Bayes · 2n de Batxillerat');
+  $('langLabel').textContent = L('Català','Castellano');
+  const dk=document.documentElement.getAttribute('data-theme')==='oscuro';
+  $('themeLabel').textContent = dk ? L('Tema claro','Tema clar') : L('Tema oscuro','Tema fosc');
+  $('themeBtn').setAttribute('aria-label', L('Cambiar entre tema claro y oscuro','Canvia entre tema clar i fosc'));
+  $('examBar').setAttribute('aria-label', L('Examen en curso','Examen en curs'));
+}
+
+/* ---------- Árbol ---------- */
+const mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : {matches:false};
+function inputFO(cx, cy, w, h, id, ariaLabel){
+  return '<foreignObject x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'">'+
+    '<input xmlns="http://www.w3.org/1999/xhtml" type="text" inputmode="decimal" autocomplete="off" id="'+id+'" class="tree-inp" placeholder="?" aria-label="'+ariaLabel+'">'+
+    '</foreignObject>';
+}
+function nodoOut(x, y, label, fillVar){
+  const w=40, h=30;
+  return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="9" style="fill:'+fillVar+'"/>'+
+         '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="fill:var(--nodo-texto);font-weight:800;font-size:13px">'+label+'</text>';
+}
+function arbolSVG(){
+  const k=EST.causa.length, W=960, H=440;
+  const rootX=480, rootY=48, causeY=190, outY=350, Lx=150, Rx=810, dx=95;
+  const xs = EST.causa.map((c,i)=> k===1 ? (Lx+Rx)/2 : Lx + (Rx-Lx)*i/(k-1));
+  let svg = '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="group" aria-label="'+L('Árbol de decisión con campos para completar','Arbre de decisió amb camps per completar')+'">';
+  svg += '<circle cx="'+rootX+'" cy="'+rootY+'" r="22" style="fill:var(--navy)"/>';
+  svg += '<text x="'+rootX+'" y="'+(rootY+5)+'" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:16px">Ω</text>';
+  EST.causa.forEach((c,i)=>{
+    const x=xs[i];
+    svg += '<line x1="'+rootX+'" y1="'+(rootY+22)+'" x2="'+x+'" y2="'+(causeY-20)+'" style="stroke:var(--rama-causa);stroke-width:1.8"/>';
+    const mxP=(rootX+x)/2, myP=(rootY+22+causeY-20)/2;
+    svg += inputFO(mxP, myP, 74, 32, 'pri-'+i, 'P(A'+(i+1)+') '+c.nombre);
+    const wC=Math.max(74, c.nombre.length*8+20);
+    svg += '<rect x="'+(x-wC/2)+'" y="'+(causeY-17)+'" width="'+wC+'" height="34" rx="9" style="fill:var(--nodo-causa)"/>';
+    svg += '<text x="'+x+'" y="'+(causeY+5)+'" text-anchor="middle" style="fill:var(--nodo-texto);font-weight:700;font-size:13px">'+c.nombre+'</text>';
+    const bx=x-dx, nx2=x+dx;
+    svg += '<line x1="'+x+'" y1="'+(causeY+17)+'" x2="'+bx+'" y2="'+(outY-18)+'" style="stroke:var(--rama-b);stroke-width:1.8"/>';
+    svg += '<line x1="'+x+'" y1="'+(causeY+17)+'" x2="'+nx2+'" y2="'+(outY-18)+'" style="stroke:var(--rama-nob);stroke-width:1.8"/>';
+    const mxB=(x+bx)/2, myB=(causeY+17+outY-18)/2;
+    svg += inputFO(mxB, myB, 74, 32, 'con-'+i, 'P(B|A'+(i+1)+') '+c.nombre);
+    const mxN=(x+nx2)/2;
+    svg += '<text x="'+mxN+'" y="'+(myB+4)+'" id="nob-'+i+'" text-anchor="middle" style="fill:var(--teal);font-weight:700;font-size:13px"></text>';
+    svg += nodoOut(bx, outY, 'B', 'var(--nodo-b)');
+    svg += nodoOut(nx2, outY, 'B̄', 'var(--nodo-nob)');
+    svg += '<text x="'+bx+'" y="'+(outY+34)+'" id="leafb-'+i+'" text-anchor="middle" style="fill:var(--orange);font-weight:700;font-size:12px"></text>';
+    svg += '<text x="'+nx2+'" y="'+(outY+34)+'" id="leafnb-'+i+'" text-anchor="middle" style="fill:var(--teal);font-weight:700;font-size:12px"></text>';
+  });
+  return svg+'</svg>';
+}
+function arbolLista(){
+  let h='<div class="sumpri" aria-live="polite">'+L('Ω → causas: la suma de las P(A<sub>i</sub>) debe ser 1. Tu suma: ','Ω → causes: la suma de les P(A<sub>i</sub>) ha de ser 1. La teva suma: ')+'<b id="sumPri">—</b></div>';
+  EST.causa.forEach((c,i)=>{
+    h+='<div class="cc"><div class="cc-head"><span class="dot" aria-hidden="true"></span>'+c.nombre+'</div>'+
+       '<div class="cc-grid">'+
+       '<div class="field"><label for="pri-'+i+'">P(A<sub>'+(i+1)+'</sub>)</label><input type="text" inputmode="decimal" autocomplete="off" id="pri-'+i+'" class="tree-inp lst" placeholder="?"></div>'+
+       '<div class="field"><label for="con-'+i+'">P(B | A<sub>'+(i+1)+'</sub>)</label><input type="text" inputmode="decimal" autocomplete="off" id="con-'+i+'" class="tree-inp lst" placeholder="?"></div>'+
+       '</div>'+
+       '<p class="cc-out">P(B̄ | A<sub>'+(i+1)+'</sub>) = <b id="nob-'+i+'"></b><br>P(A<sub>'+(i+1)+'</sub>∩B) = <b id="leafb-'+i+'"></b> · P(A<sub>'+(i+1)+'</sub>∩B̄) = <b id="leafnb-'+i+'"></b></p></div>';
+  });
+  return h;
+}
+function guardarArbol(){
+  const o={}; document.querySelectorAll('#treeWrap input, #resWrap input, #resWrap textarea, #sucesosWrap select').forEach(el=>{ if(el.id) o[el.id]=el.value; }); return o;
+}
+function restaurarArbol(o){
+  Object.keys(o).forEach(id=>{ const el=$(id); if(el){ el.value=o[id]; } });
+  EST.causa.forEach((c,i)=>updateDerived(i));
+}
+function renderArbol(){
+  $('treeWrap').innerHTML = mq.matches ? arbolLista() : arbolSVG();
+  $('legendB').innerHTML = '<b>B</b> = '+EST.nombreB+' &nbsp;·&nbsp; <b>B̄</b> = '+L('lo contrario','el contrari');
+  EST.causa.forEach((c,i)=>{
+    $('pri-'+i).addEventListener('input', ()=> updateDerived(i));
+    $('con-'+i).addEventListener('input', ()=> updateDerived(i));
+  });
+}
+function updateDerived(i){
+  const pe=$('pri-'+i), ce=$('con-'+i); if(!pe||!ce) return;
+  const nob=$('nob-'+i), lb=$('leafb-'+i), ln=$('leafnb-'+i), sp=$('sumPri');
+  if(EX.activo){ [nob,lb,ln].forEach(el=>{ if(el) el.textContent=''; }); if(sp) sp.textContent='—'; return; }
+  const p = valid(readInput(pe)) ? readInput(pe) : null;
+  const c = valid(readInput(ce)) ? readInput(ce) : null;
+  if(nob) nob.textContent = (c===null? '' : fnum(1-c,4));
+  if(lb) lb.textContent = (p===null||c===null? '' : fnum(p*c,4));
+  if(ln) ln.textContent = (p===null||c===null? '' : fnum(p*(1-c),4));
+  if(sp){ let s=0, todos=true; EST.causa.forEach((cc,j)=>{ const v=readInput($('pri-'+j)); if(valid(v)) s+=v; else todos=false; }); sp.textContent = todos ? fnum(s,4) : '—'; }
+}
+if(mq.addEventListener){
+  mq.addEventListener('change', ()=>{ const o=guardarArbol(); renderArbol(); restaurarArbol(o); });
+}
+
+/* ---------- Paso 3 ---------- */
+function renderResultados(){
+  let html='<div class="field" style="margin-bottom:12px"><label for="res-pB">P(B) = P('+EST.nombreB+') · '+L('probabilidad total','probabilitat total')+'</label><input type="text" inputmode="decimal" autocomplete="off" id="res-pB" class="res-inp" placeholder="?"></div>';
+  EST.causa.forEach((c,i)=>{
+    html += '<div class="field" style="margin-bottom:12px"><label for="res-post-'+i+'">P(A<sub>'+(i+1)+'</sub> | B) · '+c.nombre+' · Bayes</label><input type="text" inputmode="decimal" autocomplete="off" id="res-post-'+i+'" class="res-inp" placeholder="?"></div>';
+  });
+  html += '<div class="n-adv">';
+  EST.causa.forEach((c,i)=>{
+    html += '<div class="field" style="margin-bottom:12px"><label for="res-nb-'+i+'">P(A<sub>'+(i+1)+'</sub> | B̄) · '+c.nombre+' · '+L('si NO ocurre B','si NO passa B')+'</label><input type="text" inputmode="decimal" autocomplete="off" id="res-nb-'+i+'" class="res-inp" placeholder="?"></div>';
+  });
+  html += '</div>';
+  html += '<div class="field" style="margin:16px 0 12px"><label for="red-pb">'+L('Redacta el planteamiento de P(B)','Redacta el plantejament de P(B)')+'</label><textarea class="red-ta" id="red-pb" rows="3" placeholder="'+L('Nombra el teorema, escribe la fórmula, sustituye los datos y da el resultado.','Anomena el teorema, escriu la fórmula, substitueix les dades i dona el resultat.')+'"></textarea></div>';
+  html += '<div class="field" style="margin-bottom:12px"><label for="red-by">'+L('Redacta el cálculo con Bayes','Redacta el càlcul amb Bayes')+'</label><textarea class="red-ta" id="red-by" rows="3" placeholder="'+L('Nombra el teorema, escribe P(A|B) como fracción, sustituye y da cada resultado.','Anomena el teorema, escriu P(A|B) com a fracció, substitueix i dona cada resultat.')+'"></textarea></div>';
+  html += '<div class="bar hide-exam"><button class="btn btn-ghost" id="btnTpl" type="button">'+L('Insertar plantilla de redacción','Insereix plantilla de redacció')+'</button><span class="hint">'+L('Úsala solo para practicar: en modo examen no está disponible.','Fes-la servir només per practicar: al mode examen no hi és.')+'</span></div>';
+  html += '<div id="feedback" aria-live="polite"></div>';
+  $('resWrap').innerHTML = html;
+  $('btnTpl').addEventListener('click', ()=>{
+    const t=plantillas();
+    if($('red-pb').value.trim()==='') $('red-pb').value=t.pb;
+    if($('red-by').value.trim()==='') $('red-by').value=t.by;
+    toast(L('Plantilla insertada: completa los huecos «___».','Plantilla inserida: completa els buits «___».'));
+  });
+}
+
+const HINTS = {
+  formato:['No entiendo alguno de los valores. Usa decimales (0,25), fracciones (1/4) o porcentajes (25 %).','No entenc algun dels valors. Fes servir decimals (0,25), fraccions (1/4) o percentatges (25 %).'],
+  cerca:['Estás muy cerca en algún campo: afina el redondeo (3 o 4 decimales) o da la fracción exacta.','Ets molt a prop en algun camp: afina l\'arrodoniment (3 o 4 decimals) o dona la fracció exacta.'],
+  prior:['P(A<sub>i</sub>): revisa cómo reparte el enunciado la probabilidad entre las causas; entre todas deben sumar 1 (partición). — Teoría §1.','P(A<sub>i</sub>): revisa com reparteix l\'enunciat la probabilitat entre les causes; entre totes han de sumar 1 (partició). — Teoria §1.'],
+  particion:['Las causas deben ser exhaustivas y disjuntas: forman una partición y sus probabilidades a priori suman 1. — Teoría §1.','Les causes han de ser exhaustives i disjuntes: formen una partició i les seves probabilitats a priori sumen 1. — Teoria §1.'],
+  cond:['P(B|A<sub>i</sub>): es la probabilidad de B <b>dentro</b> de la causa A<sub>i</sub> (el dato condicionado del enunciado). — Teoría §3.','P(B|A<sub>i</sub>): és la probabilitat de B <b>dins</b> de la causa A<sub>i</sub> (la dada condicionada de l\'enunciat). — Teoria §3.'],
+  rango:['Toda probabilidad está entre 0 y 1. — Teoría.','Tota probabilitat és entre 0 i 1. — Teoria.'],
+  arrastre:['<b>Error arrastrado:</b> tu cálculo es coherente con los datos de TU árbol, pero alguna rama del árbol no coincide con el enunciado. Corrige primero las ramas. (En la PAU, un error arrastrado se penaliza poco si el método es correcto.)','<b>Error arrossegat:</b> el teu càlcul és coherent amb les dades del TEU arbre, però alguna branca de l\'arbre no coincideix amb l\'enunciat. Corregeix primer les branques. (A la PAU, un error arrossegat es penalitza poc si el mètode és correcte.)'],
+  arrastrePB:['<b>Error arrastrado:</b> tu aplicación de Bayes es coherente con tu P(B), pero tu P(B) no es correcto. Corrige primero la probabilidad total.','<b>Error arrossegat:</b> la teva aplicació de Bayes és coherent amb la teva P(B), però la teva P(B) no és correcta. Corregeix primer la probabilitat total.'],
+  pb:['P(B): usa la <b>probabilidad total</b>: suma de P(A<sub>i</sub>)·P(B|A<sub>i</sub>) (multiplica en cada camino y suma los caminos que terminan en B). — Teoría §1.','P(B): fes servir la <b>probabilitat total</b>: suma de P(A<sub>i</sub>)·P(B|A<sub>i</sub>) (multiplica a cada camí i suma els camins que acaben en B). — Teoria §1.'],
+  sumaCond:['Parece que has sumado las P(B|A<sub>i</sub>) sin ponderar. Antes de sumar hay que <b>multiplicar</b> cada una por P(A<sub>i</sub>).','Sembla que has sumat les P(B|A<sub>i</sub>) sense ponderar. Abans de sumar cal <b>multiplicar</b> cadascuna per P(A<sub>i</sub>).'],
+  unCamino:['Parece que solo has contado un camino. P(B) suma <b>todos</b> los caminos que terminan en B.','Sembla que només has comptat un camí. P(B) suma <b>tots</b> els camins que acaben en B.'],
+  inversa:['Has dado P(B|A<sub>i</sub>) (el dato del enunciado) en lugar de P(A<sub>i</sub>|B). Bayes <b>invierte</b> el condicionamiento: «ha ocurrido B, ¿de qué causa viene?». Es la «falacia del fiscal». — Teoría §2 y §6.','Has donat P(B|A<sub>i</sub>) (la dada de l\'enunciat) en lloc de P(A<sub>i</sub>|B). Bayes <b>inverteix</b> el condicionament: «ha passat B, de quina causa ve?». És la «fal·làcia del fiscal». — Teoria §2 i §6.'],
+  numerador:['Has calculado solo el numerador P(A<sub>i</sub>)·P(B|A<sub>i</sub>) (la probabilidad conjunta). Falta <b>dividir por P(B)</b>.','Has calculat només el numerador P(A<sub>i</sub>)·P(B|A<sub>i</sub>) (la probabilitat conjunta). Falta <b>dividir per P(B)</b>.'],
+  complementario:['Has dado 1 − P(A<sub>i</sub>|B). Revisa qué se pide: la causa A<sub>i</sub>, no «cualquier otra».','Has donat 1 − P(A<sub>i</sub>|B). Revisa què es demana: la causa A<sub>i</sub>, no «qualsevol altra».'],
+  apriori:['Has escrito la probabilidad a priori P(A<sub>i</sub>). La a posteriori se calcula con Bayes, una vez sabido que ocurrió B.','Has escrit la probabilitat a priori P(A<sub>i</sub>). La a posteriori es calcula amb Bayes, un cop sabut que ha passat B.'],
+  post:['P(A<sub>i</sub>|B): aplica el <b>teorema de Bayes</b>: P(A<sub>i</sub>)·P(B|A<sub>i</sub>) / P(B). — Teoría §2.','P(A<sub>i</sub>|B): aplica el <b>teorema de Bayes</b>: P(A<sub>i</sub>)·P(B|A<sub>i</sub>) / P(B). — Teoria §2.'],
+  sumaPost:['Las probabilidades a posteriori de todas las causas deben sumar 1. Comprueba tus resultados.','Les probabilitats a posteriori de totes les causes han de sumar 1. Comprova els resultats.'],
+  nbconf:['Has dado P(A<sub>i</sub>|B), pero aquí el suceso es B̄ (que NO ocurra B).','Has donat P(A<sub>i</sub>|B), però aquí l\'esdeveniment és B̄ (que NO passi B).'],
+  nb:['P(A<sub>i</sub>|B̄) = P(A<sub>i</sub>)·P(B̄|A<sub>i</sub>) / P(B̄), con P(B̄) = 1 − P(B).','P(A<sub>i</sub>|B̄) = P(A<sub>i</sub>)·P(B̄|A<sub>i</sub>) / P(B̄), amb P(B̄) = 1 − P(B).']
+};
+const hint = t => HINTS[t][LANG==='ca'?1:0];
+const ORDEN_HINTS = ['formato','cerca','prior','particion','cond','rango','arrastre','arrastrePB','pb','sumaCond','unCamino','inversa','numerador','complementario','apriori','post','sumaPost','nbconf','nb'];
+
+function checkar(opts){
+  const examen = !!(opts && opts.exam);
+  intentado = true;
+  const adv = nivelActual()==='avanzado';
+  const pBC = pBCorrect();
+  let n=0, ok=0; const tipos=new Set(); let sinCompletar=false;
+  const res={treeOk:0, treeTotal:2*EST.causa.length, pb:'vacio', posts:[], tipos:tipos};
+  function simple(el, c, tipoKo){
+    n++; const v=readInput(el), s=estado(v,c);
+    if(s==='vacio'){ sinCompletar=true; mark(el,null); }
+    else if(s==='ok'){ ok++; mark(el,'ok'); }
+    else { mark(el,'ko'); tipos.add(s==='formato'?'formato': s==='cerca'?'cerca': tipoKo); }
+    return {v:v, s:s};
+  }
+  const sp=[], sc=[]; let treeErr=false;
+  EST.causa.forEach((c,i)=>{
+    const r=simple($('pri-'+i), c.prior, 'prior');
+    sp[i]=valid(r.v)?r.v:null; if(r.s==='ok') res.treeOk++; else if(r.s!=='vacio') treeErr=true;
+  });
+  if(sp.every(v=>v!==null) && Math.abs(sp.reduce((a,b)=>a+b,0)-1)>0.002) tipos.add('particion');
+  EST.causa.forEach((c,i)=>{
+    const r=simple($('con-'+i), c.cond, 'cond');
+    sc[i]=valid(r.v)?r.v:null; if(r.s==='ok') res.treeOk++; else if(r.s!=='vacio') treeErr=true;
+    if(valid(r.v) && (r.v<0||r.v>1)) tipos.add('rango');
+  });
+  const treeOk = sp.every(v=>v!==null) && sc.every(v=>v!==null);
+  const studentPB = treeOk ? sp.reduce((a,p,i)=>a+p*sc[i],0) : null;
+  n++; const elB=$('res-pB'), vB=readInput(elB), sB=estado(vB,pBC);
+  if(sB==='vacio'){ sinCompletar=true; mark(elB,null); res.pb='vacio'; }
+  else if(sB==='ok'){ ok++; mark(elB,'ok'); res.pb='ok'; }
+  else if(sB==='formato'){ mark(elB,'ko'); tipos.add('formato'); res.pb='ko'; }
+  else {
+    res.pb='ko';
+    if(treeErr && studentPB!==null && close(vB,studentPB)){ mark(elB,'ft'); tipos.add('arrastre'); res.pb='ft'; }
+    else {
+      mark(elB,'ko');
+      if(sB==='cerca') tipos.add('cerca');
+      else if(treeOk && close(vB, sc.reduce((a,b)=>a+b,0))) tipos.add('sumaCond');
+      else if(treeOk && sp.some((p,i)=>close(vB,p*sc[i]))) tipos.add('unCamino');
+      else tipos.add('pb');
+    }
+  }
+  const denB = (valid(vB) && vB>0) ? vB : studentPB;
+  const posts=[];
+  EST.causa.forEach((c,i)=>{
+    n++; const el=$('res-post-'+i), v=readInput(el), corr=postCorrect(i), s=estado(v,corr);
+    posts[i]=valid(v)?v:null;
+    if(s==='vacio'){ sinCompletar=true; mark(el,null); res.posts[i]='vacio'; }
+    else if(s==='ok'){ ok++; mark(el,'ok'); res.posts[i]='ok'; }
+    else if(s==='formato'){ mark(el,'ko'); tipos.add('formato'); res.posts[i]='ko'; }
+    else {
+      const coherente = treeOk && denB>0 && close(v, sp[i]*sc[i]/denB);
+      if(coherente){ mark(el,'ft'); tipos.add(treeErr?'arrastre':'arrastrePB'); res.posts[i]='ft'; }
+      else {
+        mark(el,'ko'); res.posts[i]='ko';
+        if(close(v,c.cond)) tipos.add('inversa');
+        else if(close(v,c.prior*c.cond)) tipos.add('numerador');
+        else if(close(v,1-corr)) tipos.add('complementario');
+        else if(close(v,c.prior)) tipos.add('apriori');
+        else if(s==='cerca') tipos.add('cerca');
+        else tipos.add('post');
+      }
+    }
+  });
+  if(posts.every(v=>v!==null) && Math.abs(posts.reduce((a,b)=>a+b,0)-1)>0.002) tipos.add('sumaPost');
+  if(adv && !examen){
+    EST.causa.forEach((c,i)=>{
+      n++; const el=$('res-nb-'+i), v=readInput(el), corr=postNotCorrect(i), s=estado(v,corr);
+      if(s==='vacio'){ sinCompletar=true; mark(el,null); }
+      else if(s==='ok'){ ok++; mark(el,'ok'); }
+      else if(s==='formato'){ mark(el,'ko'); tipos.add('formato'); }
+      else { mark(el,'ko'); tipos.add(close(v,postCorrect(i)) ? 'nbconf' : (s==='cerca'?'cerca':'nb')); }
+    });
+  }
+  if(!examen){
+    renderFeedback(ok, n, tipos, sinCompletar);
+    $('feedback').insertAdjacentHTML('beforeend', redHTML(evalRedaccion()));
+    toast(ok===n ? L('¡Perfecto! Todo correcto.','Perfecte! Tot correcte.') : L('Revisa los campos marcados.','Revisa els camps marcats.'));
+  }
+  return res;
+}
+function renderFeedback(ok, n, tipos, sinCompletar){
+  const fb=$('feedback');
+  if(ok===n){
+    const esc=ESC_BY[EST.esc];
+    const top = EST.causa.map((c,i)=>({n:c.nombre,p:postCorrect(i)})).sort((a,b)=>b.p-a.p)[0];
+    fb.innerHTML='<div class="interp" style="margin-top:0"><b>'+L('¡Correcto!','Correcte!')+'</b> P(B) = '+fnumFrac(pBCorrect(),4)+'. '+L('Dado B, la causa más probable es','Donat B, la causa més probable és')+' <b>'+top.n+'</b> ('+pct(top.p)+'). '+esc.nota()+'</div>';
+    return;
+  }
+  let html='<div class="state-msg" style="margin-top:0">'+L('Acertadas '+ok+' de '+n+' respuestas. Rojo = error; naranja = error arrastrado (tu método es coherente con tus datos).','Encertades '+ok+' de '+n+' respostes. Vermell = error; taronja = error arrossegat (el teu mètode és coherent amb les teves dades).')+'</div>';
+  if(sinCompletar) html+='<div class="state-msg" style="margin-top:8px;border-left-color:var(--blue);background:var(--info-bg)">'+L('Hay campos sin completar: rellena todas las ramas del árbol y los resultados.','Hi ha camps sense completar: omple totes les branques de l\'arbre i els resultats.')+'</div>';
+  html+='<ul class="hint" style="margin:10px 0 0;padding-left:18px">';
+  ORDEN_HINTS.forEach(t=>{ if(tipos.has(t)) html+='<li style="margin:7px 0">'+hint(t)+'</li>'; });
+  html+='</ul>';
+  fb.innerHTML=html;
+}
+function solucionHTML(adv){
+  const pBC=pBCorrect();
+  let s='<div class="interp" style="margin-top:0"><b>'+L('Solución paso a paso','Solució pas a pas')+'</b><ol class="pasos">';
+  s+='<li><b>'+L('Probabilidad total.','Probabilitat total.')+'</b> P(B) = '+EST.causa.map(c=>fnum(c.prior,4)+'·'+fnum(c.cond,4)).join(' + ')+' = <b>'+fnumFrac(pBC,4)+'</b></li>';
+  EST.causa.forEach((c,i)=>{ s+='<li><b>Bayes.</b> P(A<sub>'+(i+1)+'</sub>|B) = '+fnum(c.prior,4)+'·'+fnum(c.cond,4)+' / '+fnum(pBC,4)+' = <b>'+fnumFrac(postCorrect(i),4)+'</b></li>'; });
+  if(adv){
+    EST.causa.forEach((c,i)=>{ s+='<li><b>'+L('Si no ocurre B.','Si no passa B.')+'</b> P(A<sub>'+(i+1)+'</sub>|B̄) = '+fnum(c.prior,4)+'·'+fnum(1-c.cond,4)+' / '+fnum(1-pBC,4)+' = <b>'+fnumFrac(postNotCorrect(i),4)+'</b></li>'; });
+  }
+  s+='</ol>';
+  const top = EST.causa.map((c,i)=>({n:c.nombre, p:postCorrect(i)})).sort((a,b)=>b.p-a.p)[0];
+  s+='<p style="margin:8px 0 0"><b>'+L('Interpretación:','Interpretació:')+'</b> '+L('dado B, la causa más probable es','donat B, la causa més probable és')+' <b>'+top.n+'</b> ('+pct(top.p)+'). '+ESC_BY[EST.esc].nota()+'</p></div>';
+  return s;
+}
+function verSolucion(){
+  if(nivelActual()==='avanzado' && !intentado){ toast(L('En nivel Avanzado, pulsa «Comprobar» al menos una vez antes.','Al nivell Avançat, prem «Comprova» almenys un cop abans.')); return; }
+  EST.causa.forEach((c,i)=>{
+    const pe=$('pri-'+i), ce=$('con-'+i);
+    pe.value=fnum(c.prior,4); mark(pe,'ok');
+    ce.value=fnum(c.cond,4); mark(ce,'ok');
+    updateDerived(i);
+    $('res-post-'+i).value=fnum(postCorrect(i),4); mark($('res-post-'+i),'ok');
+    const nb=$('res-nb-'+i); if(nb){ nb.value=fnum(postNotCorrect(i),4); mark(nb,'ok'); }
+  });
+  $('res-pB').value=fnum(pBCorrect(),4); mark($('res-pB'),'ok');
+  $('feedback').innerHTML=solucionHTML(nivelActual()==='avanzado');
+  toast(L('Solución mostrada.','Solució mostrada.'));
+}
+function reiniciar(){
+  intentado=false;
+  renderSucesos(); renderArbol(); renderResultados();
+  toast(L('Datos reiniciados. Inténtalo de nuevo.','Dades reiniciades. Torna-ho a provar.'));
+}
+
+/* ---------- Escenarios y semilla ---------- */
+function actualizarSemillaUI(){
+  const s=EST.seed;
+  $('enunTag').textContent = s==null ? L('Datos originales','Dades originals') : L('Semilla ','Llavor ')+s;
+  $('seedInp').value = s==null ? '' : String(s);
+  $('seedHint').textContent = s==null
+    ? L('Estás viendo los datos originales. Pulsa «Nuevos datos» para generar una versión aleatoria; anota la semilla para repetirla o compartirla.','Estàs veient les dades originals. Prem «Dades noves» per generar una versió aleatòria; anota la llavor per repetir-la o compartir-la.')
+    : L('Versión aleatoria con semilla '+s+'. Con la misma semilla se obtienen siempre los mismos datos (también en los problemas tipo PAU y en cualquier idioma).','Versió aleatòria amb llavor '+s+'. Amb la mateixa llavor s\'obtenen sempre les mateixes dades (també als problemes tipus PAU i en qualsevol idioma).');
+  try{
+    const base=location.href.split('#')[0];
+    history.replaceState(null,'', base+'#l='+LANG+(s==null ? '' : '&s='+s+'&e='+EST.esc));
+  }catch(e){}
+}
+function cargarEscenario(id, silencioso){
+  const e=ESC_BY[id]; if(!e) return;
+  const g = EST.seed==null ? e.def() : e.gen(makeRand(EST.seed*1009 + e.idx));
+  EST.esc=id; EST.nombreB=e.nB();
+  EST.causa=g.causa.map(c=>({nombre:c.nombre, prior:c.prior, cond:c.cond}));
+  document.querySelectorAll('[data-esc]').forEach(b=> b.setAttribute('aria-pressed', b.dataset.esc===id?'true':'false'));
+  $('enunciadoText').innerHTML='<b>'+e.nom()+'.</b> '+g.enunciado;
+  $('enunciadoPregunta').innerHTML=L('Calcula: a) la probabilidad de <b>'+e.nB()+'</b>, es decir P(B); y b) para cada causa, la probabilidad <b>a posteriori</b> P(A<sub>i</sub> | B).<span class="n-adv"> c) (Avanzado) Si <b>no</b> ocurre B: P(A<sub>i</sub> | B̄).</span>',
+                                     'Calcula: a) la probabilitat de <b>'+e.nB()+'</b>, és a dir P(B); i b) per a cada causa, la probabilitat <b>a posteriori</b> P(A<sub>i</sub> | B).<span class="n-adv"> c) (Avançat) Si <b>no</b> passa B: P(A<sub>i</sub> | B̄).</span>');
+  SUC=buildSucesos(e);
+  intentado=false;
+  if(!EX.activo) $('examResult').hidden=true;
+  renderSucesos(); renderArbol(); renderResultados(); actualizarSemillaUI();
+  if(!silencioso) toast(L('Problema cargado: ','Problema carregat: ')+e.nom());
+}
+function aplicarSemilla(s){
+  EST.seed = s;
+  PAU = crearPAU(s); renderPAU();
+  cargarEscenario(EST.esc, true);
+  toast(s==null ? L('Datos originales restaurados.','Dades originals restaurades.') : L('Nuevos datos · semilla ','Dades noves · llavor ')+s);
+}
+function semillaAleatoria(){
+  if(window.crypto && crypto.getRandomValues){ const a=new Uint32Array(1); crypto.getRandomValues(a); return 1+(a[0]%99999); }
+  return 1+Math.floor(Math.random()*99999);
+}
+function cargarSemillaEscrita(){
+  const t=$('seedInp').value.trim();
+  if(!/^\d{1,6}$/.test(t) || parseInt(t,10)<1){ toast(L('La semilla debe ser un número entero entre 1 y 999999.','La llavor ha de ser un nombre enter entre 1 i 999999.')); return; }
+  aplicarSemilla(parseInt(t,10));
+}
+function copiarEnlace(){
+  if(EST.seed==null){ toast(L('Genera primero unos datos aleatorios.','Genera primer unes dades aleatòries.')); return; }
+  const url=location.href.split('#')[0]+'#l='+LANG+'&s='+EST.seed+'&e='+EST.esc;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(()=>toast(L('Enlace copiado. Si no abre igual en otro equipo, comparte solo la semilla ','Enllaç copiat. Si no s\'obre igual en un altre equip, comparteix només la llavor ')+EST.seed+'.'), ()=>toast(L('No se pudo copiar. Semilla: ','No s\'ha pogut copiar. Llavor: ')+EST.seed)); return; }
+  }catch(e){}
+  toast(L('No se pudo copiar. Semilla: ','No s\'ha pogut copiar. Llavor: ')+EST.seed);
+}
+
+/* ---------- Verdadero / falso ---------- */
+const VF = [
+  {a:['Ser independiente es lo mismo que ser incompatible.','Ser independent és el mateix que ser incompatible.'], ok:false,
+   m:['Incompatibles es de conjuntos (A∩B=∅); independientes es de probabilidades (P(A∩B)=P(A)P(B)).','Incompatibles és de conjunts (A∩B=∅); independents és de probabilitats (P(A∩B)=P(A)P(B)).']},
+  {a:['P(A|B) siempre es igual a P(B|A).','P(A|B) és sempre igual a P(B|A).'], ok:false,
+   m:['No: P(A|B)=P(A∩B)/P(B) y P(B|A)=P(A∩B)/P(A). Confundirlos es la «falacia del fiscal».','No: P(A|B)=P(A∩B)/P(B) i P(B|A)=P(A∩B)/P(A). Confondre\'ls és la «fal·làcia del fiscal».']},
+  {a:['En un árbol, la suma de las ramas que salen de un mismo nudo es 1.','En un arbre, la suma de les branques que surten d\'un mateix node és 1.'], ok:true,
+   m:['Sí, y sirve para detectar errores de lectura.','Sí, i serveix per detectar errors de lectura.']},
+  {a:['La probabilidad total calcula P(A₂|B), es decir, de dónde viene.','La probabilitat total calcula P(A₂|B), és a dir, d\'on ve.'], ok:false,
+   m:['Eso es Bayes. La probabilidad total calcula P(B), el efecto.','Això és Bayes. La probabilitat total calcula P(B), l\'efecte.']},
+  {a:['Para aplicar Bayes hace falta que P(B) sea mayor que 0.','Per aplicar Bayes cal que P(B) sigui més gran que 0.'], ok:true,
+   m:['Sí: P(·|B) no está definido cuando P(B)=0.','Sí: P(·|B) no està definit quan P(B)=0.']},
+  {a:['Si una prueba detecta al 99 % de los enfermos, un positivo implica un 99 % de probabilidad de estar enfermo.','Si una prova detecta el 99 % dels malalts, un positiu implica un 99 % de probabilitat d\'estar malalt.'], ok:false,
+   m:['No: 99 % es P(+|enfermo). Lo que interesa es P(enfermo|+), que depende también de la prevalencia y de los falsos positivos.','No: 99 % és P(+|malalt). El que interessa és P(malalt|+), que depèn també de la prevalença i dels falsos positius.']},
+  {a:['Las probabilidades a posteriori P(A₁|B), …, P(Aₖ|B) de una partición suman 1.','Les probabilitats a posteriori P(A₁|B), …, P(Aₖ|B) d\'una partició sumen 1.'], ok:true,
+   m:['Sí: dado B, las causas siguen formando una partición, y la suma de los numeradores es exactamente P(B).','Sí: donat B, les causes continuen formant una partició, i la suma dels numeradors és exactament P(B).']}
+];
+function renderVF(){
+  const i2=LANG==='ca'?1:0; let html='';
+  VF.forEach((v,i)=>{ html+='<div class="reto" data-vf="'+i+'"><p class="q">'+v.a[i2]+'</p><div class="opts"><button class="opt" data-val="V">'+L('Verdadero','Vertader')+'</button><button class="opt" data-val="F">'+L('Falso','Fals')+'</button></div><div class="fb" aria-live="polite"></div></div>'; });
+  $('vfWrap').innerHTML=html;
+  $('vfWrap').querySelectorAll('.reto').forEach(rt=>{
+    const i=parseInt(rt.dataset.vf,10);
+    rt.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        const correcto = opt.dataset.val === (VF[i].ok?'V':'F');
+        rt.querySelectorAll('.opt').forEach(o=>{ o.classList.remove('ok','ko'); o.removeAttribute('aria-pressed'); });
+        opt.setAttribute('aria-pressed','true'); opt.classList.add(correcto?'ok':'ko');
+        const fb=rt.querySelector('.fb'); fb.textContent=(correcto?L('✔ Correcto. ','✔ Correcte. '):L('✘ Incorrecto. ','✘ Incorrecte. '))+VF[i].m[i2]; fb.className='fb '+(correcto?'ok':'ko');
+      });
+    });
+  });
+}
+
+/* ---------- Ejercicios PAU con filtro por tema ---------- */
+let PAU_F = 'todos';
+function renderPAU(){
+  const temas=[['todos',L('Todos','Tots')],['prob',L('Probabilidad','Probabilitat')],['bayes','Bayes'],['bino','Binomial'],['normal','Normal'],['ic',L('Inferencia','Inferència')]];
+  const visibles=PAU.map((e,i)=>i).filter(i=>PAU_F==='todos' || PAU[i].tema===PAU_F);
+  let html='<div class="bar" role="group" aria-label="'+L('Filtrar por tema','Filtra per tema')+'">'+
+    temas.map(t=>'<button class="chip esc" data-pf="'+t[0]+'" aria-pressed="'+(PAU_F===t[0])+'">'+t[1]+'</button>').join('')+
+    '<span class="hint">'+visibles.length+L(' ejercicios',' exercicis')+'</span></div>';
+  visibles.forEach(i=>{ const e=PAU[i];
+    html+='<div class="exer" data-pau="'+i+'"><span class="src">'+(i+1)+'. '+e.src+'</span><p class="q">'+e.q+'</p><div class="row"><input type="text" inputmode="decimal" autocomplete="off" placeholder="'+L('Tu respuesta','La teva resposta')+'" aria-label="'+L('Respuesta al ejercicio ','Resposta a l\'exercici ')+(i+1)+'"><button class="btn btn-blue">'+L('Comprobar','Comprova')+'</button><button class="btn btn-ghost">'+L('Ver método','Mostra el mètode')+'</button></div><div class="fb" aria-live="polite"></div></div>';
+  });
+  $('pauWrap').innerHTML=html;
+  $('pauWrap').querySelectorAll('[data-pf]').forEach(b=> b.addEventListener('click', ()=>{ PAU_F=b.dataset.pf; renderPAU(); }));
+  $('pauWrap').querySelectorAll('.exer').forEach(ex=>{
+    const i=parseInt(ex.dataset.pau,10); const inp=ex.querySelector('input'); const fb=ex.querySelector('.fb');
+    ex.querySelector('.btn-blue').addEventListener('click', ()=>{
+      const v=readInput(inp);
+      if(v===null){ fb.textContent=L('Escribe un número primero.','Escriu primer un nombre.'); fb.className='fb'; return; }
+      const s=estadoPAU(v,PAU[i]);
+      if(s==='ok'){ mark(inp,'ok'); fb.innerHTML=L('✔ Correcto. ','✔ Correcte. ')+PAU[i].sol; fb.className='fb ok'; }
+      else if(s==='formato'){ mark(inp,'ko'); fb.textContent=L('No entiendo el formato. Usa 0,25 · 1/4 · 25 %.','No entenc el format. Fes servir 0,25 · 1/4 · 25 %.'); fb.className='fb ko'; }
+      else if(s==='cerca'){ mark(inp,'ft'); fb.textContent=L('Muy cerca: afina el redondeo (3-4 decimales) o da la fracción exacta.','Molt a prop: afina l\'arrodoniment (3-4 decimals) o dona la fracció exacta.'); fb.className='fb ft'; }
+      else { mark(inp,'ko'); fb.textContent=PAU[i].int ? L('✘ Incorrecto. Recuerda redondear hacia arriba al entero siguiente.','✘ Incorrecte. Recorda arrodonir cap amunt a l\'enter següent.') : L('✘ Incorrecto. Revisa el planteamiento o pulsa «Ver método».','✘ Incorrecte. Revisa el plantejament o prem «Mostra el mètode».'); fb.className='fb ko'; }
+    });
+    ex.querySelector('.btn-ghost').addEventListener('click', ()=>{ fb.innerHTML=PAU[i].sol; fb.className='fb ok'; mark(inp,null); });
+  });
+}
+
+/* ---------- Modo examen ---------- */
+const fmtT = s => { s=Math.max(0,s); const m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; };
+function bloquear(b){
+  document.querySelectorAll('#treeWrap input, #resWrap input, #resWrap textarea, #sucesosWrap select').forEach(el=>{ el.disabled=b; });
+}
+function tickExamen(){
+  if(!EX.activo) return;
+  const rest=Math.max(0,Math.ceil((EX.fin-Date.now())/1000));
+  const t=$('examTime'); t.textContent=fmtT(rest);
+  t.className='exam-timer'+(rest<=60?' crit':(rest<=300?' warn':''));
+  if(rest<=300 && rest>60 && !EX.av5){ EX.av5=true; toast(L('Quedan 5 minutos.','Queden 5 minuts.')); }
+  if(rest<=60 && rest>0 && !EX.av1){ EX.av1=true; toast(L('Queda 1 minuto.','Queda 1 minut.')); }
+  if(rest<=0) entregarExamen(true);
+}
+function iniciarExamen(){
+  if(EX.activo) return;
+  if(EST.seed==null){ EST.seed=semillaAleatoria(); PAU=crearPAU(EST.seed); renderPAU(); }
+  const dur=parseInt($('examDur').value,10)||20;
+  EX={activo:true, dur:dur, prevNivel:nivelActual(), inicio:Date.now(), fin:Date.now()+dur*60000};
+  document.body.setAttribute('data-nivel','basico');
+  document.body.classList.add('examen');
+  $('examResult').hidden=true;
+  cargarEscenario(EST.esc, true);
+  $('examName').textContent=ESC_BY[EST.esc].nom()+' · '+L('semilla ','llavor ')+EST.seed;
+  tickExamen();
+  EX.timer=setInterval(tickExamen,500);
+  try{ window.scrollTo(0,0); }catch(e){}
+  toast(L('Examen iniciado: '+dur+' min. ¡Suerte!','Examen iniciat: '+dur+' min. Molta sort!'));
+}
+function leerRespuestas(){
+  const Lr=[];
+  EST.causa.forEach((c,i)=>{ Lr.push('  '+c.nombre+': P(A'+SUB[i]+') = '+($('pri-'+i).value||'—')+' · P(B|A'+SUB[i]+') = '+($('con-'+i).value||'—')); });
+  Lr.push('  P(B) = '+($('res-pB').value||'—'));
+  EST.causa.forEach((c,i)=>{ Lr.push('  P(A'+SUB[i]+'|B) = '+($('res-post-'+i).value||'—')); });
+  return Lr.join('\n');
+}
+function entregarExamen(auto){
+  if(!EX.activo) return;
+  clearInterval(EX.timer);
+  const usado=Math.min(EX.dur*60, Math.round((Date.now()-EX.inicio)/1000));
+  const res=checkar({exam:true});
+  const suc=evalSucesos(); mostrarSucesos();
+  const red=evalRedaccion();
+  const p=puntuar(res,suc,red);
+  const respuestas=leerRespuestas();
+  const textoPB=$('red-pb').value, textoBy=$('red-by').value;
+  const selSuc=SUC.map((s,i)=>{ const sel=$('suc-'+i); return '  '+(i+1)+'. '+(sel && sel.value!=='' ? s.opts[parseInt(sel.value,10)].t : L('(sin responder)','(sense respondre)')); }).join('\n');
+  EX.activo=false;
+  document.body.classList.remove('examen');
+  document.body.setAttribute('data-nivel',EX.prevNivel);
+  bloquear(true);
+  const nombre=ESC_BY[EST.esc].nom();
+  const f2=x=>fnum(Math.round(x*100)/100,2);
+  const total=Math.round(p.total*100)/100;
+  const sem=L('semilla ','llavor ')+EST.seed;
+  let h='<h2 class="section-title" id="exResTitle">'+L('Resultado del examen','Resultat de l\'examen')+'<span class="tag">'+nombre+' · '+sem+'</span></h2>';
+  h+='<p style="margin:0"><span class="nota-big">'+f2(total)+' / 2,5</span> <span class="hint">('+L('equivale a ','equival a ')+fnum(total*4,1)+' '+L('sobre 10','sobre 10')+')</span></p>';
+  h+='<p class="hint" style="margin:4px 0 0">'+(auto?L('Tiempo agotado: entrega automática. ','Temps esgotat: lliurament automàtic. '):'')+L('Tiempo empleado: ','Temps emprat: ')+fmtT(usado)+' / '+fmtT(EX.dur*60)+'.</p>';
+  h+='<table class="rubrica"><thead><tr><th>'+L('Apartado','Apartat')+'</th><th class="n">'+L('Puntos','Punts')+'</th><th class="n">'+L('Máximo','Màxim')+'</th></tr></thead><tbody>'+
+     '<tr><td>'+L('Definir los sucesos (','Definir els esdeveniments (')+suc.ok+'/'+suc.total+L(' correctos)',' correctes)')+'</td><td class="n">'+f2(p.sucesos)+'</td><td class="n">0,25</td></tr>'+
+     '<tr><td>'+L('Árbol: probabilidades a priori y condicionadas (','Arbre: probabilitats a priori i condicionades (')+res.treeOk+'/'+res.treeTotal+')</td><td class="n">'+f2(p.arbol)+'</td><td class="n">0,5</td></tr>'+
+     '<tr><td>'+L('Probabilidad total P(B)','Probabilitat total P(B)')+(res.pb==='ft'?L(' (error arrastrado: medio punto)',' (error arrossegat: mig punt)'):'')+'</td><td class="n">'+f2(p.pb)+'</td><td class="n">0,5</td></tr>'+
+     '<tr><td>'+L('Teorema de Bayes (probabilidades a posteriori)','Teorema de Bayes (probabilitats a posteriori)')+'</td><td class="n">'+f2(p.bayes)+'</td><td class="n">0,75</td></tr>'+
+     '<tr><td>'+L('Redacción y justificación (revisión automática orientativa)','Redacció i justificació (revisió automàtica orientativa)')+'</td><td class="n">'+f2(p.red)+'</td><td class="n">0,5</td></tr>'+
+     '<tr class="tot"><td>Total</td><td class="n">'+f2(total)+'</td><td class="n">2,5</td></tr></tbody></table>';
+  const errs=ORDEN_HINTS.filter(t=>res.tipos.has(t));
+  if(errs.length){ h+='<div class="state-msg" style="margin-top:8px">'+L('Errores detectados','Errors detectats')+'</div><ul class="hint" style="margin:8px 0 0;padding-left:18px">'+errs.map(t=>'<li style="margin:6px 0">'+hint(t)+'</li>').join('')+'</ul>'; }
+  h+='<div style="margin-top:12px">'+redHTML(red)+'</div>';
+  h+='<details class="th" style="margin-top:12px"><summary>'+L('Ver la solución completa','Mostra la solució completa')+'</summary><div class="body">'+solucionHTML(false)+'</div></details>';
+  h+='<div class="field" style="margin-top:12px"><label for="informeTxt">'+L('Informe para entregar al profesor','Informe per lliurar al professor')+'</label><textarea class="informe" id="informeTxt" readonly></textarea></div>';
+  h+='<div class="bar" style="margin-top:10px"><button class="btn btn-blue" id="btnCopiarInf">'+L('Copiar informe','Copia l\'informe')+'</button><button class="btn btn-ghost" id="btnDescInf">'+L('Descargar .txt','Descarrega .txt')+'</button><button class="btn btn-teal" id="btnOtroEx">'+L('Repetir con otros datos','Repeteix amb altres dades')+'</button></div>';
+  const rs=$('examResult'); rs.innerHTML=h; rs.hidden=false;
+  const informe=[
+    L('LABORATORIO DE PROBABILIDAD Y BAYES · INFORME DE EXAMEN','LABORATORI DE PROBABILITAT I BAYES · INFORME D\'EXAMEN'),
+    'Problema: '+nombre+' · '+sem,
+    L('Tiempo: ','Temps: ')+fmtT(usado)+' / '+fmtT(EX.dur*60)+(auto?L(' (entrega automática)',' (lliurament automàtic)'):''),
+    'NOTA: '+f2(total)+' / 2,5 ('+L('sobre 10: ','sobre 10: ')+fnum(total*4,1)+')',
+    '',
+    L('Desglose:','Desglossament:'),
+    '  '+L('Sucesos: ','Esdeveniments: ')+f2(p.sucesos)+'/0,25 · '+L('Árbol: ','Arbre: ')+f2(p.arbol)+'/0,5 · P(B): '+f2(p.pb)+'/0,5 · Bayes: '+f2(p.bayes)+'/0,75 · '+L('Redacción: ','Redacció: ')+f2(p.red)+'/0,5',
+    '',
+    L('Definición de sucesos:','Definició d\'esdeveniments:'), selSuc,
+    '',
+    L('Respuestas numéricas:','Respostes numèriques:'), respuestas,
+    '',
+    L('Redacción P(B):','Redacció P(B):'), textoPB||L('(vacío)','(buit)'),
+    '',
+    L('Redacción Bayes:','Redacció Bayes:'), textoBy||L('(vacío)','(buit)')
+  ].join('\n');
+  $('informeTxt').value=informe;
+  $('btnCopiarInf').addEventListener('click', ()=>{
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(informe).then(()=>toast(L('Informe copiado.','Informe copiat.')), ()=>{ $('informeTxt').select(); toast(L('Selecciona y copia el texto manualmente.','Selecciona i copia el text manualment.')); }); return; } }catch(e){}
+    $('informeTxt').select(); toast(L('Selecciona y copia el texto manualmente.','Selecciona i copia el text manualment.'));
+  });
+  $('btnDescInf').addEventListener('click', ()=>{
+    try{
+      const b=new Blob([informe],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
+      a.href=URL.createObjectURL(b); a.download='informe-examen-'+EST.seed+'.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    }catch(e){ toast(L('No se pudo descargar. Usa «Copiar informe».','No s\'ha pogut descarregar. Fes servir «Copia l\'informe».')); }
+  });
+  $('btnOtroEx').addEventListener('click', ()=>{ aplicarSemilla(semillaAleatoria()); $('examResult').hidden=true; try{ window.scrollTo(0,0); }catch(e){} });
+  try{ rs.scrollIntoView(); }catch(e){}
+  toast(auto ? L('Tiempo agotado: examen entregado.','Temps esgotat: examen lliurat.') : L('Examen entregado.','Examen lliurat.'));
+}
+
+/* ---------- Idioma, tema, niveles y arranque ---------- */
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2800); }
+function textoNivel(l){
+  return {
+    basico:L('Define sucesos, árbol, teoría y verdadero/falso. Si fallas, se te indica el tipo de error.','Defineix esdeveniments, arbre, teoria i vertader/fals. Si falles, se t\'indica el tipus d\'error.'),
+    intermedio:L('Se añaden los 23 ejercicios tipo PAU.','S\'afegeixen els 23 exercicis tipus PAU.'),
+    avanzado:L('Se añade P(A_i | B̄) y «Ver solución» exige intentarlo antes con «Comprobar».','S\'afegeix P(A_i | B̄) i «Mostra la solució» exigeix intentar-ho abans amb «Comprova».')
+  }[l];
+}
+function cambiarIdioma(l){
+  if(EX.activo) return;
+  const o=guardarArbol();
+  LANG=l; store.set('bayes-lang',l);
+  applyStatic();
+  $('nivelHint').textContent=textoNivel(nivelActual());
+  renderVF(); PAU=crearPAU(EST.seed); renderPAU();
+  cargarEscenario(EST.esc, true);
+  restaurarArbol(o);
+  $('examResult').hidden=true;
+  toast(l==='ca' ? 'Idioma: català' : 'Idioma: castellano');
+}
+$('themeBtn').addEventListener('click', ()=>{
+  const next=document.documentElement.getAttribute('data-theme')==='oscuro'?'claro':'oscuro';
+  document.documentElement.setAttribute('data-theme',next);
+  store.set('bayes-theme',next);
+  $('themeLabel').textContent = next==='oscuro' ? L('Tema claro','Tema clar') : L('Tema oscuro','Tema fosc');
+});
+document.documentElement.setAttribute('data-theme', store.get('bayes-theme')||'claro');
+document.querySelectorAll('.lvl').forEach(b=> b.addEventListener('click', ()=>{
+  document.querySelectorAll('.lvl').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  document.body.setAttribute('data-nivel',b.dataset.lvl);
+  $('nivelHint').textContent=textoNivel(b.dataset.lvl);
+  toast(L('Nivel: ','Nivell: ')+b.textContent);
+}));
+document.addEventListener('input', e=>{ if(e.target && e.target.tagName==='INPUT') e.target.classList.remove('ok','ko','ft'); });
+document.querySelectorAll('[data-esc]').forEach(b=> b.addEventListener('click', ()=> cargarEscenario(b.dataset.esc)));
+$('btnCheck').addEventListener('click', ()=>checkar());
+$('btnSol').addEventListener('click', verSolucion);
+$('btnReset').addEventListener('click', reiniciar);
+$('btnRand').addEventListener('click', ()=> aplicarSemilla(semillaAleatoria()));
+$('btnSeed').addEventListener('click', cargarSemillaEscrita);
+$('btnOrig').addEventListener('click', ()=> aplicarSemilla(null));
+$('btnLink').addEventListener('click', copiarEnlace);
+$('seedInp').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); cargarSemillaEscrita(); } });
+$('btnExamen').addEventListener('click', iniciarExamen);
+$('btnEntregar').addEventListener('click', ()=>{ if(window.confirm(L('¿Entregar el examen ahora? No podrás modificar tus respuestas.','Vols lliurar l\'examen ara? No podràs modificar les respostes.'))) entregarExamen(false); });
+$('langBtn').addEventListener('click', ()=> cambiarIdioma(LANG==='ca'?'es':'ca'));
+
+(function(){
+  let s=null, e='dosUrnas', l=store.get('bayes-lang');
+  try{
+    const h=location.hash||'';
+    const ms=h.match(/s=(\d{1,6})/), me=h.match(/e=(\w+)/), ml=h.match(/l=(es|ca)/);
+    if(ms && parseInt(ms[1],10)>=1) s=parseInt(ms[1],10);
+    if(me && ESC_BY[me[1]]) e=me[1];
+    if(ml) l=ml[1];
+  }catch(err){}
+  if(!l){ try{ l=((navigator.language||'es').toLowerCase().indexOf('ca')===0) ? 'ca' : 'es'; }catch(err){ l='es'; } }
+  LANG=(l==='ca')?'ca':'es';
+  EST.seed=s; EST.esc=e;
+  applyStatic();
+  $('nivelHint').textContent=textoNivel('basico');
+  renderVF();
+  PAU=crearPAU(s); renderPAU();
+  cargarEscenario(e, true);
+})();
+</script>
+</body>
+</html>

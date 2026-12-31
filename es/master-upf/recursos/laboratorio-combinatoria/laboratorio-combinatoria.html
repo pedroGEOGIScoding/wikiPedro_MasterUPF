@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Combinatoria · 2.º de Bachillerato</title>
+<meta name="description" content="Herramienta didáctica interactiva para estudiar combinatoria: diagramas de árbol, principio de multiplicación, factoriales, variaciones, permutaciones y combinaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. TOKENS DE DISEÑO
+   ===================================================================== */
+:root{
+  --navy:#152744; --navy-soft:#22375c; --blue:#2563c9; --blue-ink:#1a4a9b;
+  --orange:#b95c12; --teal:#0d7a70; --green:#1f7a3d; --red:#c02f26; --purple:#5b41b8;
+  --bg:#eef1f7; --card:#ffffff; --card-alt:#f6f8fd; --ink:#152744; --ink-soft:#4c5a72;
+  --ink-faint:#6d7b93; --line:#ccd6ea; --line-soft:#e2e8f4;
+  --hint-bg:#fff5e8; --teoria-bg:#e6f5f2; --ok-bg:#e7f6ec; --ko-bg:#fdecea; --info-bg:#eef3fd;
+  --shadow:0 3px 14px rgba(21,39,68,.10);
+  --font:'Plus Jakarta Sans','Nunito','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+html[data-theme="oscuro"]{
+  --navy:#0f1a2c; --navy-soft:#1b2b46; --blue:#78adff; --blue-ink:#9cc4ff;
+  --orange:#f2a45c; --teal:#4fc4b4; --green:#63c37f; --red:#ff8b81; --purple:#b6a2ff;
+  --bg:#101725; --card:#182134; --card-alt:#1e2941; --ink:#e6ebf5; --ink-soft:#b6c0d4;
+  --ink-faint:#8d99b0; --line:#33415c; --line-soft:#26324a;
+  --hint-bg:#2e2418; --teoria-bg:#12312e; --ok-bg:#14301f; --ko-bg:#33191a; --info-bg:#1b2740;
+  --shadow:0 3px 16px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{max-width:100%;overflow-x:hidden;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-text-size-adjust:100%;}
+h1,h2,h3,h4{letter-spacing:-.01em;}
+button,input,select{font-family:inherit;}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:10px 16px;z-index:1200;border-radius:0 0 10px 0;font-weight:700;}
+.skip:focus{left:0;}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* =====================================================================
+   2. CABECERA
+   ===================================================================== */
+header{background:var(--navy);color:#fff;padding:16px 18px;}
+html[data-theme="oscuro"] header{border-bottom:1px solid var(--line);}
+.head-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand svg{flex:none;}
+header h1{margin:0;font-size:1.32rem;font-weight:800;line-height:1.2;}
+header p{margin:2px 0 0;font-size:.82rem;color:#c9d6ee;font-weight:500;}
+.theme-btn{margin-left:auto;background:transparent;border:2px solid #7d93bd;color:#fff;border-radius:22px;padding:10px 16px;font-weight:700;font-size:.8rem;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;}
+.theme-btn:hover{background:rgba(255,255,255,.12);}
+
+/* =====================================================================
+   3. ESTRUCTURA GENERAL
+   ===================================================================== */
+.container{max-width:1400px;margin:18px auto 40px;padding:0 16px;}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px;}
+.section-title{font-size:1rem;font-weight:800;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--orange);display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.section-title .tag{margin-left:auto;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);}
+.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.bar-label{font-size:.72rem;color:var(--ink-faint);font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+.hint{font-size:.82rem;color:var(--ink-soft);}
+
+/* Botones */
+.btn{padding:11px 16px;border:2px solid transparent;border-radius:10px;font-weight:700;cursor:pointer;font-size:.84rem;color:#fff;min-height:44px;display:inline-flex;align-items:center;gap:7px;justify-content:center;}
+.btn-blue{background:var(--blue);} .btn-orange{background:var(--orange);}
+.btn-teal{background:var(--teal);} .btn-green{background:var(--green);}
+.btn-red{background:var(--red);} .btn-navy{background:var(--navy-soft);}
+.btn-ghost{background:transparent;color:var(--ink-soft);border-color:var(--line);}
+.btn[disabled]{opacity:.45;cursor:not-allowed;}
+html[data-theme="oscuro"] .btn{color:#0f1a2c;}
+html[data-theme="oscuro"] .btn-ghost{color:var(--ink-soft);}
+.chip{background:var(--card);border:2px solid var(--line);color:var(--ink-soft);cursor:pointer;font-weight:700;border-radius:24px;min-height:44px;padding:10px 15px;font-size:.82rem;display:inline-flex;align-items:center;gap:7px;}
+.chip:hover{border-color:var(--blue);}
+.chip.esc{border-color:var(--blue);color:var(--blue-ink);}
+.chip.esc[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;}
+html[data-theme="oscuro"] .chip.esc[aria-pressed="true"]{color:#0f1a2c;}
+.lvl{border-color:var(--teal);color:var(--teal);}
+.lvl[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;}
+html[data-theme="oscuro"] .lvl[aria-pressed="true"]{color:#0f1a2c;}
+
+/* =====================================================================
+   4. ESQUEMA DE DECISIÓN
+   ===================================================================== */
+.pregunta{border:1px solid var(--line-soft);border-radius:12px;background:var(--card-alt);padding:12px 14px;margin-bottom:10px;}
+.pregunta .q{font-weight:800;font-size:.92rem;margin:0 0 9px;}
+.pregunta .q .num{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:var(--navy);color:#fff;border-radius:50%;font-size:.75rem;margin-right:8px;}
+html[data-theme="oscuro"] .pregunta .q .num{background:var(--blue);color:#0f1a2c;}
+.si-no{display:flex;gap:8px;flex-wrap:wrap;}
+.si-no .opt{border:2px solid var(--line);border-radius:10px;padding:8px 18px;font-weight:700;font-size:.85rem;cursor:pointer;background:var(--card);color:var(--ink);min-height:44px;}
+.si-no .opt:hover{border-color:var(--blue);}
+.si-no .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--info-bg);color:var(--blue-ink);}
+html[data-theme="oscuro"] .si-no .opt[aria-pressed="true"]{color:var(--blue-ink);}
+.decision-out{margin-top:4px;border-left:4px solid var(--teal);background:var(--teoria-bg);border-radius:9px;padding:12px 14px;font-size:.9rem;min-height:54px;}
+.decision-out .res-big{display:block;font-size:1.2rem;font-weight:800;color:var(--orange);margin-top:2px;}
+.decision-out .espera{color:var(--ink-soft);font-weight:600;}
+
+/* =====================================================================
+   5. FÓRMULAS EN HTML/CSS
+   ===================================================================== */
+.formula{font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 4px;line-height:1.15;}
+.frac .num{padding:0 6px;}
+.frac .den{padding:1px 6px 0;border-top:1.7px solid currentColor;}
+.fbox{background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;margin:10px 0;text-align:center;overflow-x:auto;}
+sup,sub{font-size:.68em;}
+var{font-style:italic;font-weight:700;}
+
+/* =====================================================================
+   6. CALCULADORA
+   ===================================================================== */
+.tipo-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px;}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:900px){.calc-grid{grid-template-columns:1fr 1fr;}}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
+input[type=number],input[type=text]{padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-size:.98rem;background:var(--card-alt);color:var(--ink);min-height:44px;width:150px;max-width:100%;font-variant-numeric:tabular-nums;}
+.calc-out{margin-top:12px;}
+.calc-result{background:var(--card-alt);border:1px solid var(--line-soft);border-radius:11px;padding:14px;font-size:1rem;}
+.calc-result .big{display:block;font-size:1.5rem;font-weight:800;color:var(--blue-ink);margin-top:6px;font-variant-numeric:tabular-nums;word-break:break-word;}
+.calc-note{margin-top:8px;font-size:.82rem;color:var(--ink-soft);}
+.warn-note{margin-top:8px;font-size:.82rem;color:var(--orange);font-weight:700;}
+
+/* =====================================================================
+   7. TEORÍA, TABLA, RETOS
+   ===================================================================== */
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:1000px){.grid-2{grid-template-columns:1fr 1fr;}}
+details.th{border:1px solid var(--line);border-radius:12px;background:var(--card-alt);margin-bottom:10px;}
+details.th>summary{cursor:pointer;padding:13px 15px;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;color:var(--teal);}
+details.th>summary::-webkit-details-marker{display:none;}
+details.th>summary::after{content:"▾";margin-left:auto;color:var(--ink-faint);}
+details.th[open]>summary::after{content:"▴";}
+details.th .body{padding:0 15px 15px;font-size:.87rem;color:var(--ink-soft);}
+details.th .body p{margin:8px 0;}
+details.th .body b,details.th .body strong{color:var(--ink);}
+details.th .body ul{margin:8px 0;padding-left:20px;}
+details.th .body li{margin:4px 0;}
+.tablescroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;}
+th,td{border:1px solid var(--line-soft);padding:7px 8px;text-align:center;}
+th{background:var(--card-alt);font-weight:800;font-size:.78rem;}
+td.num,th.num{font-variant-numeric:tabular-nums;}
+
+/* Triángulo de Tartaglia */
+.tartaglia{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px;}
+.tart-row{display:flex;gap:6px;}
+.tart-cell{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:8px;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s ease;}
+.tart-cell:hover{border-color:var(--blue);}
+.tart-cell.uno{background:var(--teoria-bg);color:var(--teal);}
+.tart-cell.pick{background:var(--blue);color:#fff;border-color:var(--blue);}
+html[data-theme="oscuro"] .tart-cell.pick{color:#0f1a2c;}
+.tart-info{margin-top:12px;font-size:.87rem;background:var(--info-bg);border-left:4px solid var(--blue);border-radius:9px;padding:10px 13px;min-height:44px;}
+
+/* Retos */
+.reto{border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;margin-bottom:12px;background:var(--card-alt);}
+.reto p.q{margin:0 0 9px;font-weight:700;font-size:.9rem;}
+.reto .opts{display:flex;gap:8px;flex-wrap:wrap;}
+.reto .opt{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 13px;font-size:.84rem;cursor:pointer;min-height:44px;color:var(--ink);font-weight:600;}
+.reto .opt:hover{border-color:var(--blue);}
+.reto .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--info-bg);}
+.reto .opt.ok{border-color:var(--green);background:var(--ok-bg);}
+.reto .opt.ko{border-color:var(--red);background:var(--ko-bg);}
+.reto .fb{margin-top:9px;font-size:.84rem;min-height:22px;font-weight:600;}
+.reto .fb.ok{color:var(--green);} .reto .fb.ko{color:var(--red);}
+.reto .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.exer{border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;margin-bottom:12px;background:var(--card-alt);}
+.exer .q{margin:0 0 9px;font-weight:700;font-size:.9rem;}
+.exer .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;}
+.exer input[type=text]{width:200px;}
+.exer .fb{margin-top:9px;font-size:.84rem;min-height:22px;font-weight:600;}
+.exer .fb.ok{color:var(--green);} .exer .fb.ko{color:var(--red);}
+
+/* Tabla de errores */
+.err-list{counter-reset:er;}
+.err-item{display:flex;gap:12px;margin:9px 0;padding:9px 11px;background:var(--card-alt);border:1px solid var(--line-soft);border-radius:10px;}
+.err-item .n-circulo{flex:none;width:26px;height:26px;line-height:26px;text-align:center;background:var(--orange);color:#fff;border-radius:50%;font-weight:800;font-size:.8rem;}
+html[data-theme="oscuro"] .err-item .n-circulo{color:#0f1a2c;}
+.err-item .txt{font-size:.86rem;}
+
+/* =====================================================================
+   8. NIVELES, MODALES, TOAST
+   ===================================================================== */
+body[data-nivel="basico"] .n-int,
+body[data-nivel="basico"] .n-adv,
+body[data-nivel="intermedio"] .n-adv{display:none !important;}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:26px;font-weight:700;font-size:.86rem;z-index:950;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+html[data-theme="oscuro"] .toast{background:var(--card-alt);color:var(--ink);border:1px solid var(--line);}
+footer{text-align:center;font-size:.75rem;color:var(--ink-faint);padding:6px 16px 30px;}
+
+.fade-in{animation:fade .28s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+@media(max-width:520px){
+  header h1{font-size:1.1rem;}
+  .card{padding:14px 12px;}
+}
+
+/* =====================================================================
+   9. GENERADOR DE EXÁMENES (PDF) + MODAL + IMPRESIÓN
+   ===================================================================== */
+.gen-opts{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin:10px 0;}
+.gen-opts .field{flex:1 1 220px;min-width:0;}
+.gen-toggles{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px;font-size:.84rem;}
+.gen-toggles label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink-soft);cursor:pointer;flex-wrap:wrap;}
+.gen-toggles input{width:20px;height:20px;accent-color:var(--blue);flex:none;}
+
+/* Modal / overlay */
+.overlay{position:fixed;inset:0;background:rgba(10,18,32,.62);display:none;align-items:center;justify-content:center;z-index:900;padding:16px;}
+.overlay.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:840px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden;}
+.modal-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line-soft);}
+.modal-head h3{margin:0;font-size:1.05rem;font-weight:800;}
+.modal-head .close{margin-left:auto;background:transparent;border:2px solid var(--line);color:var(--ink-soft);border-radius:10px;width:42px;height:42px;cursor:pointer;font-weight:800;font-size:1.15rem;line-height:1;flex:none;}
+.modal-body{padding:18px;overflow:auto;}
+.modal-foot{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;padding:14px 18px;border-top:1px solid var(--line-soft);}
+
+/* Hoja de examen (papel, siempre claro) */
+.examen{background:#fff;color:#111;padding:20px 22px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.10);}
+.examen h1{font-size:1.15rem;text-align:center;margin:0 0 2px;color:#152744;}
+.examen .sub{text-align:center;font-size:.8rem;color:#444;margin:0 0 12px;}
+.examen .datos{display:flex;gap:18px;font-size:.85rem;margin-bottom:14px;border-bottom:1px solid #999;padding-bottom:8px;flex-wrap:wrap;}
+.examen .datos span{flex:1;min-width:160px;}
+.examen ol.preguntas{list-style:none;padding-left:0;margin:0;counter-reset:p;}
+.examen ol.preguntas>li{display:flex;gap:10px;margin:0 0 14px;break-inside:avoid;}
+.examen ol.preguntas>li::before{counter-increment:p;content:counter(p) ". ";font-weight:800;min-width:1.6em;color:#152744;}
+.examen .enun{font-weight:600;}
+.examen .pista{margin-top:6px;font-size:.8rem;color:#0d7a70;background:#e6f5f2;border-left:3px solid #0d7a70;border-radius:5px;padding:5px 8px;}
+.examen .respacio{min-height:64px;border-bottom:1px dashed #c3c3c3;margin-top:8px;}
+.examen .soluciones{margin-top:18px;border-top:2px solid #152744;padding-top:12px;}
+.examen .soluciones h2{font-size:1rem;margin:0 0 8px;color:#152744;}
+.examen .soluciones ol{list-style:none;padding-left:0;counter-reset:s;}
+.examen .soluciones li{margin:0 0 8px;font-size:.85rem;break-inside:avoid;}
+.examen .soluciones li::before{counter-increment:s;content:counter(s) ". ";font-weight:800;color:#152744;}
+
+/* Zona de impresión: oculta en pantalla, visible al imprimir */
+#printArea{display:none;}
+@media print{
+  body{background:#fff;}
+  header, main.container, footer, .toast, .overlay, .skip, #toast{display:none !important;}
+  #printArea{display:block !important;}
+  #printArea .examen{max-width:720px;margin:0 auto;box-shadow:none;border-radius:0;padding:0;}
+}
+</style>
+</head>
+<body data-nivel="basico">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <!-- Logotipo: diagrama de árbol ramificándose -->
+      <svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Logotipo: diagrama de árbol que se ramifica" fill="none">
+        <circle cx="24" cy="7" r="3" fill="#f2a45c"/>
+        <path d="M24 10v6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="12" cy="21" r="3" fill="#7fb0ff"/>
+        <circle cx="36" cy="21" r="3" fill="#7fb0ff"/>
+        <path d="M24 16c-5 0-9 2-12 5M24 16c5 0 9 2 12 5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="7" cy="34" r="3" fill="#ffffff"/>
+        <circle cx="17" cy="34" r="3" fill="#ffffff"/>
+        <circle cx="31" cy="34" r="3" fill="#ffffff"/>
+        <circle cx="41" cy="34" r="3" fill="#ffffff"/>
+        <path d="M12 24c-3 4-4.5 7-5 10M12 24c2 4 3.5 7 5 10M36 24c-2 4-3.5 7-5 10M36 24c3 4 4.5 7 5 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Laboratorio de Combinatoria</h1>
+        <p>Variaciones, permutaciones y combinaciones · 2.º de Bachillerato</p>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro">
+      <span aria-hidden="true">◐</span><span id="themeLabel">Tema oscuro</span>
+    </button>
+  </div>
+</header>
+
+<main class="container" id="main">
+
+  <!-- ============================ ESCENARIOS Y NIVEL ============================ -->
+  <div class="card">
+    <div class="bar" role="group" aria-label="Escenarios predefinidos">
+      <span class="bar-label">Escenarios</span>
+      <button class="chip esc" data-esc="podio" aria-pressed="true">Podio (8 atletas)</button>
+      <button class="chip esc" data-esc="comision" aria-pressed="false">Comisión (10 → 3)</button>
+      <button class="chip esc" data-esc="quiniela" aria-pressed="false">Quiniela (14 partidos)</button>
+      <button class="chip esc" data-esc="clave" aria-pressed="false">Clave de 4 cifras</button>
+      <button class="chip esc" data-esc="casa" aria-pressed="false">Palabra CASA</button>
+      <button class="chip esc" data-esc="libros" aria-pressed="false">Ordenar 5 libros</button>
+      <button class="chip esc" data-esc="cartas" aria-pressed="false">Mano de cartas (5/40)</button>
+      <button class="chip esc" data-esc="loteria" aria-pressed="false">Lotería Primitiva</button>
+      <button class="chip esc" data-esc="bandera" aria-pressed="false">Bandera (3 franjas)</button>
+      <button class="chip esc" data-esc="finalistas" aria-pressed="false">Final (12 → 3 medallas)</button>
+      <button class="chip esc" data-esc="password" aria-pressed="false">Contraseña de 8</button>
+      <button class="chip esc" data-esc="dado" aria-pressed="false">Dado × 4</button>
+      <button class="chip esc" data-esc="banana" aria-pressed="false">Palabra BANANA</button>
+      <button class="chip esc" data-esc="cantantes" aria-pressed="false">7 cantantes</button>
+      <button class="chip esc" data-esc="helado" aria-pressed="false">Helado (3 sabores)</button>
+      <button class="chip esc" data-esc="once" aria-pressed="false">Once (11 de 23)</button>
+      <button class="chip esc" data-esc="optativas" aria-pressed="false">3 optativas de 9</button>
+      <button class="chip esc" data-esc="matricula" aria-pressed="false">Matrícula (4 cifras + 3 letras)</button>
+    </div>
+    <div class="bar" role="group" aria-label="Nivel de complejidad de la interfaz">
+      <span class="bar-label">Nivel</span>
+      <button class="chip lvl" data-lvl="basico" aria-pressed="true">Básico</button>
+      <button class="chip lvl" data-lvl="intermedio" aria-pressed="false">Intermedio</button>
+      <button class="chip lvl" data-lvl="avanzado" aria-pressed="false">Avanzado</button>
+      <span class="hint" id="nivelHint">Esquema de decisión, calculadora y teoría esencial.</span>
+    </div>
+  </div>
+
+  <!-- ==================== ESQUEMA DE DECISIÓN ===================== -->
+  <section class="card" aria-labelledby="decisionTitle">
+    <h2 class="section-title" id="decisionTitle">Las tres preguntas que lo deciden todo<span class="tag">Esquema de decisión</span></h2>
+    <p class="hint" style="margin-top:-4px">Todo problema de combinatoria se resuelve contestando a tres preguntas. Señala SÍ o NO en cada una y la herramienta te dirá qué fórmula aplicar.</p>
+
+    <div class="pregunta">
+      <p class="q"><span class="num">1</span>¿Influye el <b>orden</b>? (¿dos grupos con los mismos elementos pero en distinto orden son diferentes?)</p>
+      <div class="si-no" role="group" aria-label="¿Influye el orden?" data-q="orden">
+        <button class="opt" data-val="si">Sí, influye</button>
+        <button class="opt" data-val="no">No influye</button>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p class="q"><span class="num">2</span>¿Se pueden <b>repetir</b> los elementos? (¿el mismo elemento puede volver a usarse?)</p>
+      <div class="si-no" role="group" aria-label="¿Se pueden repetir los elementos?" data-q="rep">
+        <button class="opt" data-val="si">Sí, se repiten</button>
+        <button class="opt" data-val="no">No se repiten</button>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <p class="q"><span class="num">3</span>¿Intervienen <b>todos</b> los elementos? (¿se eligen solo algunos o se colocan todos?)</p>
+      <div class="si-no" role="group" aria-label="¿Intervienen todos los elementos?" data-q="todos">
+        <button class="opt" data-val="si">Todos</button>
+        <button class="opt" data-val="no">Solo algunos</button>
+      </div>
+    </div>
+
+    <div class="decision-out" id="decisionOut" aria-live="polite">
+      <span class="espera">Responde a las tres preguntas para ver la fórmula que debes aplicar.</span>
+    </div>
+  </section>
+
+  <!-- ==================== CALCULADORA ==================== -->
+  <section class="card" aria-labelledby="calcTitle">
+    <h2 class="section-title" id="calcTitle">Calculadora de combinatoria<span class="tag">n = almacén · m = selección</span></h2>
+    <p class="hint" style="margin-top:-4px">Recuerda: <b>n</b> es de dónde eliges (los elementos disponibles) y <b>m</b> es cuántos eliges (el tamaño de cada grupo).</p>
+
+    <div class="tipo-row" role="group" aria-label="Elige el tipo de agrupación">
+      <button class="chip esc" data-tipo="VS" aria-pressed="true">Variaciones sin repetición</button>
+      <button class="chip esc" data-tipo="VR" aria-pressed="false">Variaciones con repetición</button>
+      <button class="chip esc" data-tipo="P" aria-pressed="false">Permutaciones</button>
+      <button class="chip esc" data-tipo="PR" aria-pressed="false" data-nivel="int">Permutaciones con repetición</button>
+      <button class="chip esc" data-tipo="C" aria-pressed="false">Combinaciones</button>
+    </div>
+
+    <div class="calc-grid">
+      <div>
+        <div class="bar" style="margin-bottom:8px">
+          <div class="field">
+            <label for="inpN">n (elementos disponibles)</label>
+            <input type="number" id="inpN" value="8" min="0" max="200">
+          </div>
+          <div class="field" id="wrapM">
+            <label for="inpM">m (elementos elegidos)</label>
+            <input type="number" id="inpM" value="3" min="0" max="200">
+          </div>
+          <div class="field" id="wrapReps" hidden>
+            <label for="inpReps">Repeticiones (a, b, …)</label>
+            <input type="text" id="inpReps" value="2" placeholder="ej. 2,2,3">
+          </div>
+        </div>
+        <p class="calc-note" id="calcDesc">Elige todos los elementos o una parte, con o sin orden.</p>
+      </div>
+
+      <div class="calc-out">
+        <div class="calc-result" id="calcResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ESCENARIO ACTUAL ==================== -->
+  <section class="card" aria-labelledby="escTitle">
+    <h2 class="section-title" id="escTitle">Escenario resuelto<span class="tag" id="escTag">Análisis guiado</span></h2>
+    <p class="hint" id="escEnunciado"></p>
+    <div class="grid-2" style="margin-top:10px">
+      <div id="escRazon"></div>
+      <div id="escFormula"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TEORÍA ==================== -->
+  <section class="card" aria-labelledby="teoriaTitle">
+    <h2 class="section-title" id="teoriaTitle">Teoría<span class="tag">Resumen del tema</span></h2>
+
+    <details class="th" open>
+      <summary>1 · Herramientas para contar</summary>
+      <div class="body">
+        <p><b>Diagrama de árbol.</b> Método gráfico de recuento: se marcan, como ramas de un árbol, los resultados de cada paso. Los resultados se leen en las ramas finales. Es insustituible cuando hay pocos casos, porque se ven todos.</p>
+        <p><b>Principio de multiplicación.</b> Si una elección tiene <var>a</var> opciones y, para cada una, otra tiene <var>b</var> opciones, en total hay <var>a</var>·<var>b</var> posibilidades.</p>
+        <ul>
+          <li><b>«Y» multiplica:</b> elegir una cosa <b>y</b> otra, en pasos sucesivos → se multiplican.</li>
+          <li><b>«O» suma:</b> el resultado es de un tipo <b>o</b> de otro (casos excluyentes) → se suman.</li>
+        </ul>
+        <p><b>Factorial.</b> <span class="formula">n! = n·(n−1)·(n−2)·…·2·1</span> &nbsp;y&nbsp; <span class="formula">0! = 1</span>. Para simplificar <span class="formula">n!/(n−m)!</span>, se desarrolla el factorial mayor hasta llegar al menor y se tacha:</p>
+        <div class="fbox"><span class="formula"><span class="frac"><span class="num">8!</span><span class="den">5!</span></span> = <span class="frac"><span class="num">8·7·6·5!</span><span class="den">5!</span></span> = 8·7·6 = 336</span></div>
+      </div>
+    </details>
+
+    <details class="th">
+      <summary>2 · Variaciones sin repetición</summary>
+      <div class="body">
+        <p><b>Definición.</b> Grupos de <var>m</var> elementos elegidos entre <var>n</var>, donde el orden <b>influye</b> y los elementos <b>no se repiten</b>.</p>
+        <div class="fbox"><span class="formula">V<sub>n</sub><sup>m</sup> = <span class="frac"><span class="num">n!</span><span class="den">(n−m)!</span></span> = n·(n−1)·(n−2)·…·(n−m+1)</span></div>
+        <p><b>Ejemplo.</b> Podio de 8 atletas (oro, plata y bronce): influye el orden, nadie repite. <span class="formula">V<sub>8</sub><sup>3</sup> = 8·7·6 = 336</span>.</p>
+        <p><b>Con condiciones</b> (pares, menores que 5000…): se llenan primero las casillas con condiciones y después el resto.</p>
+      </div>
+    </details>
+
+    <details class="th">
+      <summary>3 · Variaciones con repetición</summary>
+      <div class="body">
+        <p><b>Definición.</b> Grupos de <var>m</var> elementos elegidos entre <var>n</var>, donde el orden <b>influye</b> y los elementos <b>se pueden repetir</b>.</p>
+        <div class="fbox"><span class="formula">VR<sub>n</sub><sup>m</sup> = n<sup>m</sup></span></div>
+        <p><b>Ejemplo.</b> La quiniela de 14 partidos: 3 símbolos (1, X, 2) en 14 casillas. <span class="formula">VR<sub>3</sub><sup>14</sup> = 3<sup>14</sup> = 4 782 969</span>. Por eso acertar los 14 al azar es tan improbable.</p>
+        <p><b>Ejemplo.</b> Clave de 4 cifras: 10 dígitos. <span class="formula">VR<sub>10</sub><sup>4</sup> = 10<sup>4</sup> = 10 000</span> códigos.</p>
+      </div>
+    </details>
+
+    <details class="th">
+      <summary>4 · Permutaciones ordinarias</summary>
+      <div class="body">
+        <p><b>Definición.</b> Se <b>ordenan todos</b> los elementos de un conjunto. Intervienen todos, influye el orden y no se repiten.</p>
+        <div class="fbox"><span class="formula">P<sub>n</sub> = n!</span></div>
+        <p><b>Ejemplo.</b> 3 personas (A, B, C) en un banco: <span class="formula">P<sub>3</sub> = 3! = 6</span> → ABC, ACB, BAC, BCA, CAB, CBA.</p>
+        <p><b>Cómo reconocerlas:</b> siempre se colocan todos los elementos; no se elige quién entra, solo en qué orden.</p>
+      </div>
+    </details>
+
+    <details class="th n-int">
+      <summary>5 · Permutaciones con repetición</summary>
+      <div class="body">
+        <p><b>Definición.</b> Se ordenan todos los elementos, pero hay elementos <b>idénticos</b> que producen ordenaciones repetidas.</p>
+        <div class="fbox"><span class="formula">P<sub>n</sub><sup>a,b,…</sup> = <span class="frac"><span class="num">n!</span><span class="den">a!·b!·…</span></span></span></div>
+        <p><b>Ejemplo.</b> Las letras de CASA: 4 letras con dos A repetidas. <span class="formula">P<sub>4</sub><sup>2</sup> = 4!/2! = 12</span> palabras.</p>
+        <p><b>Idea:</b> dividir por factoriales para eliminar repeticiones es la misma idea que convierte las variaciones en combinaciones.</p>
+      </div>
+    </details>
+
+    <details class="th">
+      <summary>6 · Combinaciones sin repetición</summary>
+      <div class="body">
+        <p><b>Definición.</b> Grupos de <var>m</var> elementos elegidos entre <var>n</var>, donde el orden <b>no influye</b> y no se repiten.</p>
+        <div class="fbox"><span class="formula">C<sub>n</sub><sup>m</sup> = <span class="frac"><span class="num">n!</span><span class="den">m!·(n−m)!</span></span> = «n sobre m»</span></div>
+        <p><b>¿Por qué aparece m! en el denominador?</b> Las variaciones con orden pero sin repetición se dividen entre m!, que es el número de ordenaciones de cada grupo: así los mismos elementos en distinto orden dejan de contarse varias veces.</p>
+        <p><b>Ejemplo.</b> Comisión de 3 personas entre 10: <span class="formula">C<sub>10</sub><sup>3</sup> = 10!/(3!·7!) = 120</span>.</p>
+        <p><b>Ejemplo.</b> Lotería Primitiva: 6 números de 49. <span class="formula">C<sub>49</sub><sup>6</sup> = 13 983 816</span> casos posibles.</p>
+      </div>
+    </details>
+
+    <details class="th n-int">
+      <summary>7 · Propiedades de los números combinatorios y triángulo de Tartaglia</summary>
+      <div class="body">
+        <ul>
+          <li><b>Extremos:</b> <span class="formula">C<sub>n</sub><sup>0</sup> = C<sub>n</sub><sup>n</sup> = 1</span> (solo hay una forma de no elegir nada o de elegirlo todo).</li>
+          <li><b>Simetría:</b> <span class="formula">C<sub>n</sub><sup>m</sup> = C<sub>n</sub><sup>n−m</sup></span>.</li>
+          <li><b>Fórmula de Pascal:</b> <span class="formula">C<sub>n</sub><sup>m</sup> = C<sub>n−1</sub><sup>m−1</sup> + C<sub>n−1</sub><sup>m</sup></span>. Los extremos de cada fila valen 1 y cada número interior es la suma de los dos de arriba.</li>
+        </ul>
+        <p>Los números combinatorios aparecen también en la <b>distribución binomial</b>, que estudiarás más adelante.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== TRIÁNGULO DE TARTAGLIA ==================== -->
+  <section class="card n-int" aria-labelledby="tartaTitle">
+    <h2 class="section-title" id="tartaTitle">Triángulo de Tartaglia<span class="tag">Números combinatorios</span></h2>
+    <p class="hint" style="margin-top:-4px">Cada fila corresponde a un valor de <b>n</b>; cada celda es C<sub>n</sub><sup>k</sup> con k = 0…n. Haz clic en una celda para ver su significado.</p>
+    <div class="bar" style="margin-top:8px">
+      <label class="hint" for="rTartaFilas">Filas:</label>
+      <input type="range" id="rTartaFilas" min="3" max="10" value="6" style="width:180px">
+      <output id="tartaFilasOut" style="font-weight:800;font-size:.85rem">6</output>
+    </div>
+    <div class="tartaglia" id="tartaglia"></div>
+    <div class="tart-info" id="tartInfo"></div>
+  </section>
+
+  <!-- ==================== RETOS ==================== -->
+  <section class="card" aria-labelledby="retosTitle">
+    <h2 class="section-title" id="retosTitle">Verdadero o falso<span class="tag">¿Dominas las definiciones?</span></h2>
+    <p class="hint" style="margin-top:-4px">Contesta y comprueba si has interiorizado cuándo influye el orden en cada tipo de agrupación.</p>
+    <div id="vfWrap"></div>
+  </section>
+
+  <section class="card n-adv" aria-labelledby="autoTitle">
+    <h2 class="section-title" id="autoTitle">Autoevaluación<span class="tag">Practica como en el examen</span></h2>
+    <p class="hint" style="margin-top:-4px">Resuelve cada ejercicio e introduce tu resultado. La herramienta te dirá si es correcto y mostrará el método.</p>
+    <div id="autoWrap"></div>
+  </section>
+
+  <!-- ==================== ERRORES FRECUENTES ==================== -->
+  <section class="card" aria-labelledby="erroresTitle">
+    <h2 class="section-title" id="erroresTitle">Errores frecuentes y guía<span class="tag">Para no tropezar</span></h2>
+    <div class="grid-2">
+      <div id="erroresList"></div>
+      <div>
+        <h3 class="hint" style="font-size:.9rem;font-weight:800;margin:0 0 8px">Cómo enfocar un problema paso a paso</h3>
+        <ol class="hint" style="margin:0;padding-left:20px">
+          <li>Comprobar si influye el orden. Si no → <b>combinaciones</b>.</li>
+          <li>Si el orden influye, ¿se repiten? Si sí → <b>variaciones con repetición</b>.</li>
+          <li>Si no se repiten, ¿intervienen todos? Si sí → <b>permutaciones</b>.</li>
+          <li>Si no todos → <b>variaciones sin repetición</b>.</li>
+          <li>Identifica <b>n</b> y <b>m</b>; con condiciones, llena primero las casillas fijas. Con «al menos», usa el complementario.</li>
+          <li>Verifica por un segundo camino o con un caso pequeño.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GENERADOR DE EXÁMENES ==================== -->
+  <section class="card" aria-labelledby="genTitle">
+    <h2 class="section-title" id="genTitle">Generar examen en PDF<span class="tag">Practica y autoevalúate</span></h2>
+    <p class="hint" style="margin-top:-4px">Crea un examen de combinatoria con ejercicios variados: elige la dificultad, el número de preguntas y qué incluir, y descárgalo en PDF.</p>
+
+    <div class="bar" role="group" aria-label="Dificultad del examen" style="margin-top:10px">
+      <span class="bar-label">Dificultad</span>
+      <button class="chip esc" data-edif="basico" aria-pressed="true">Básico</button>
+      <button class="chip esc" data-edif="intermedio" aria-pressed="false">Intermedio</button>
+      <button class="chip esc" data-edif="avanzado" aria-pressed="false">Avanzado</button>
+    </div>
+
+    <div class="gen-opts">
+      <div class="field">
+        <label for="genNro">Nº de preguntas: <output id="genNroOut">5</output></label>
+        <input type="range" id="genNro" min="1" max="12" value="5" style="width:100%;accent-color:var(--orange)">
+      </div>
+    </div>
+
+    <div class="gen-toggles">
+      <label><input type="checkbox" id="genPista" checked> Incluir pistas (tips) junto a cada pregunta</label>
+      <label><input type="checkbox" id="genSol" checked> Incluir soluciones al final</label>
+      <label><input type="checkbox" id="genEspacio"> Dejar espacio para responder</label>
+    </div>
+
+    <div class="bar" style="margin-top:4px">
+      <button class="btn btn-orange" id="btnGenerar">Generar examen</button>
+      <span class="hint">Se abre una vista previa; desde ahí podrás imprimirlo como PDF.</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>Laboratorio de Combinatoria · Matemáticas Aplicadas a las Ciencias Sociales · 2.º de Bachillerato</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ==================== MODAL DEL EXAMEN + ÁREA DE IMPRESIÓN ==================== -->
+<div class="overlay" id="examOverlay" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="examModalTitle">Vista previa del examen</h3>
+      <button class="close" id="examClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="modal-body" id="examPreview"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="examRegen">↻ Regenerar</button>
+      <button class="btn btn-ghost" id="examCancel">Cerrar</button>
+      <button class="btn btn-green" id="examPrint">⤓ Guardar PDF (imprimir)</button>
+    </div>
+  </div>
+</div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* =====================================================================
+   BLOQUE A · MATEMÁTICAS (BigInt para resultados exactos)
+   ===================================================================== */
+function fact(n){ let r=1n; for(let i=2;i<=n;i++) r*=BigInt(i); return r; }
+function powBI(a,b){ let r=1n; for(let i=0;i<b;i++) r*=BigInt(a); return r; }
+function binom(n,m){ return fact(n)/(fact(m)*fact(n-m)); }
+
+/** Formatea un BigInt con separador de miles (punto) estilo español. */
+function fmtBI(x){
+  if(x===null || x===undefined) return '—';
+  if(typeof x !== 'bigint') x = BigInt(Math.round(x));
+  const neg = x<0n; let s = (neg?-x:x).toString(); let out='';
+  for(let i=s.length-1,c=0;i>=0;i--){ out=s[i]+out; c++; if(c%3===0 && i>0) out='.'+out; }
+  return (neg?'-':'')+out;
+}
+
+/** Producto descendente n·(n−1)·…·(n−m+1). */
+function descArr(n,m){ const a=[]; for(let i=0;i<m;i++) a.push(n-i); return a; }
+
+/** Devuelve {head, val, pasos:[html...], formula} para un tipo dado. */
+function resolver(tipo, n0, m0, repsArr){
+  const n = Math.max(0, parseInt(n0,10)||0);
+  const m = Math.max(0, parseInt(m0,10)||0);
+  const reps = (repsArr||[]).map(x=>Math.max(1,parseInt(x,10)||1));
+
+  function vHead(){ return 'V<sub>'+n+'</sub><sup>'+m+'</sup>'; }
+  function vrHead(){ return 'VR<sub>'+n+'</sub><sup>'+m+'</sup>'; }
+
+  if(tipo==='VS'){
+    const head=vHead();
+    if(m>n) return {head, val:0n, formula:head+' = '+n+'! / ('+n+'−'+m+')!', pasos:['No es posible: no puedes elegir '+m+' elementos de un almacén de '+n+'.'], invalido:true};
+    const val=fact(n)/fact(n-m);
+    const prod=descArr(n,m).join(' · ');
+    const pasos=[
+      head+' = '+n+'! / ('+n+'−'+m+')!  =  '+n+'! / '+Math.max(0,n-m)+'!',
+      'Simplificando el factorial: '+head+' = '+prod,
+      head+' = <b>'+fmtBI(val)+'</b>'
+    ];
+    return {head,val,pasos,formula:head+' = '+prod};
+  }
+  if(tipo==='VR'){
+    const head=vrHead();
+    const val=powBI(n,m);
+    return {head,val,pasos:[head+' = '+n+'<sup>'+m+'</sup>', head+' = <b>'+fmtBI(val)+'</b>'], formula:head+' = '+n+'^'+m};
+  }
+  if(tipo==='P'){
+    const head='P<sub>'+n+'</sub>';
+    const val=fact(n);
+    return {head,val,pasos:[head+' = '+n+'!', head+' = <b>'+fmtBI(val)+'</b>'], formula:head+' = '+n+'!'};
+  }
+  if(tipo==='PR'){
+    const suma=reps.reduce((a,b)=>a+b,0);
+    const head='P<sub>'+n+'</sub><sup>'+reps.join(',')+'</sup>';
+    if(suma>n) return {head,val:0n,formula:head+' = '+n+'! / ('+reps.map(r=>r+'!').join('·')+')', pasos:['Las repeticiones suman '+suma+', más que n = '+n+'. Revisa los datos.'], invalido:true};
+    const den=reps.reduce((a,b)=>a*fact(b),1n);
+    const val=fact(n)/den;
+    const denTxt=reps.map(r=>r+'!').join('·');
+    const pasos=[
+      head+' = '+n+'! / ('+denTxt+')',
+      '= '+fmtBI(fact(n))+' / ('+reps.map(r=>fmtBI(fact(r))).join('·')+')',
+      head+' = <b>'+fmtBI(val)+'</b>'
+    ];
+    return {head,val,pasos,formula:head+' = '+n+'! / ('+denTxt+')'};
+  }
+  if(tipo==='C'){
+    const head='C<sub>'+n+'</sub><sup>'+m+'</sup>';
+    if(m>n) return {head,val:0n,formula:head+' = '+n+'! / ('+m+'!·('+n+'−'+m+')!)', pasos:['No es posible: m = '+m+' es mayor que n = '+n+'.'], invalido:true};
+    const val=binom(n,m);
+    const prod=descArr(n,m).join('·');
+    const denProd=descArr(m,m).join('·');
+    const pasos=[
+      head+' = '+n+'! / ('+m+'!·('+n+'−'+m+')!)',
+      '= ('+prod+') / ('+denProd+')',
+      '= '+fmtBI(descArr(n,m).reduce((a,b)=>a*BigInt(b),1n))+' / '+fmtBI(fact(m)),
+      head+' = <b>'+fmtBI(val)+'</b>'
+    ];
+    return {head,val,pasos,formula:head+' = ('+prod+') / ('+denProd+')'};
+  }
+  return {head:'',val:0n,pasos:[''],formula:''};
+}
+
+/* =====================================================================
+   ESTADO Y ESCENARIOS
+   ===================================================================== */
+const ESC = [
+  { id:'podio', nombre:'Podio (8 atletas)', tipo:'VS', n:8, m:3, reps:[],
+    orden:'si', rep:'no', todos:'no',
+    enunciado:'En una carrera corren 8 atletas. ¿Cuántos podios (oro, plata y bronce) son posibles?',
+    razon:'El orden influye (no es lo mismo ser oro que bronce) y ningún atleta puede ocupar dos puestos. De los 8, se eligen 3 formando un grupo ordenado.' },
+  { id:'comision', nombre:'Comisión (10 → 3)', tipo:'C', n:10, m:3, reps:[],
+    orden:'no', rep:'no', todos:'no',
+    enunciado:'En una reunión de 10 personas se nombra una comisión de 3. ¿Cuántas comisiones distintas son posibles?',
+    razon:'El orden no importa: la comisión {Ana, Luis, Marta} es la misma en cualquier orden. No se repiten personas.' },
+  { id:'quiniela', nombre:'Quiniela (14 partidos)', tipo:'VR', n:3, m:14, reps:[],
+    orden:'si', rep:'si', todos:'no',
+    enunciado:'¿De cuántas maneras se puede rellenar una quiniela de 14 partidos? (cada partido: 1, X o 2).',
+    razon:'Hay 3 símbolos (1, X, 2) y 14 casillas. El orden importa (cada símbolo va unido a un partido concreto) y los símbolos se repiten necesariamente.' },
+  { id:'clave', nombre:'Clave de 4 cifras', tipo:'VR', n:10, m:4, reps:[],
+    orden:'si', rep:'si', todos:'no',
+    enunciado:'¿Cuántos códigos diferentes de 4 cifras se pueden formar?',
+    razon:'Hay 10 dígitos disponibles (del 0 al 9), el orden importa y se pueden repetir: un dígito puede aparecer dos veces.' },
+  { id:'casa', nombre:'Palabra CASA', tipo:'PR', n:4, m:0, reps:[2],
+    orden:'si', rep:'no', todos:'si',
+    enunciado:'¿Cuántas palabras distintas, tengan o no sentido, se pueden formar con las letras de CASA?',
+    razon:'Se ordenan las 4 letras (todas), pero la A se repite dos veces, así que hay que dividir entre 2! para no contar ordenaciones idénticas.' },
+  { id:'libros', nombre:'Ordenar 5 libros', tipo:'P', n:5, m:0, reps:[],
+    orden:'si', rep:'no', todos:'si',
+    enunciado:'¿De cuántas maneras se pueden ordenar 5 libros distintos en una estantería?',
+    razon:'Se colocan todos los elementos y solo importa el orden en que se ponen; no se elige quién entra.' },
+  { id:'cartas', nombre:'Mano de cartas (5/40)', tipo:'C', n:40, m:5, reps:[],
+    orden:'no', rep:'no', todos:'no',
+    enunciado:'¿Cuántas manos distintas de 5 cartas se pueden recibir de una baraja de 40 cartas?',
+    razon:'No importa el orden en que llegan las cartas a la mano y no se repiten cartas.' },
+  { id:'loteria', nombre:'Lotería Primitiva', tipo:'C', n:49, m:6, reps:[],
+    orden:'no', rep:'no', todos:'no',
+    enunciado:'¿Cuántos resultados posibles hay al extraer 6 números de 49 en la Lotería Primitiva? ¿Y cuál es la probabilidad de acertar los 6?',
+    razon:'Se extraen 6 bolas de 49; no influye el orden en que salen ni se repiten. Solo una combinación es la ganadora, así que la probabilidad es 1 entre el total de casos (regla de Laplace).' },
+  { id:'bandera', nombre:'Bandera (3 franjas)', tipo:'VS', n:6, m:3, reps:[],
+    orden:'si', rep:'no', todos:'no',
+    enunciado:'¿Cuántas banderas de 3 franjas horizontales distintas se pueden diseñar con 6 colores, sin repetir color?',
+    razon:'El orden importa: una franja superior roja no es lo mismo que una franja inferior roja. No se repiten colores.' },
+  { id:'finalistas', nombre:'Final (12 → 3 medallas)', tipo:'VS', n:12, m:3, reps:[],
+    orden:'si', rep:'no', todos:'no',
+    enunciado:'En una final de natación compiten 12 finalistas. ¿Cuántos repartos distintos de oro, plata y bronce son posibles?',
+    razon:'Repartir tres medallas entre 12 con orden (oro ≠ bronce) y sin repetir deportista.' },
+  { id:'password', nombre:'Contraseña de 8 letras', tipo:'VR', n:26, m:8, reps:[],
+    orden:'si', rep:'si', todos:'no',
+    enunciado:'¿Cuántas contraseñas de 8 caracteres se pueden formar usando solo letras minúsculas (26)?',
+    razon:'Cada posición admite 26 letras y las letras se pueden repetir; la secuencia (el orden) importa. Por eso las contraseñas largas son seguras.' },
+  { id:'dado', nombre:'Dado lanzado 4 veces', tipo:'VR', n:6, m:4, reps:[],
+    orden:'si', rep:'si', todos:'no',
+    enunciado:'Se lanza un dado de 6 caras 4 veces y se anota la secuencia de resultados. ¿Cuántas secuencias distintas hay?',
+    razon:'Cada lanzamiento tiene 6 resultados, las caras se repiten y la secuencia (el orden) importa.' },
+  { id:'banana', nombre:'Palabra BANANA', tipo:'PR', n:6, m:0, reps:[3,2],
+    orden:'si', rep:'no', todos:'si',
+    enunciado:'¿Cuántas ordenaciones distintas se pueden formar con las letras de BANANA (tres A y dos N)?',
+    razon:'Se ordenan las 6 letras, pero hay tres A idénticas y dos N idénticas: se divide por 3!·2!.' },
+  { id:'cantantes', nombre:'7 cantantes en concurso', tipo:'P', n:7, m:0, reps:[],
+    orden:'si', rep:'no', todos:'si',
+    enunciado:'En un concurso actúan 7 cantantes. ¿De cuántas maneras se puede establecer el orden de actuación?',
+    razon:'Se ordenan los 7 (todos), solo importa el orden y nadie actúa dos veces.' },
+  { id:'helado', nombre:'Helado de 3 sabores', tipo:'C', n:12, m:3, reps:[],
+    orden:'no', rep:'no', todos:'no',
+    enunciado:'Con 12 sabores disponibles, ¿cuántos helados de 3 bolas con sabores distintos (sin importar el orden) se pueden pedir?',
+    razon:'El orden de las bolas no importa (es el mismo helado) y no se repiten sabores.' },
+  { id:'once', nombre:'Once (11 de 23)', tipo:'C', n:23, m:11, reps:[],
+    orden:'no', rep:'no', todos:'no',
+    enunciado:'Una selección de fútbol tiene 23 jugadores. ¿Cuántos onces titulares distintos (11 jugadores) se pueden formar?',
+    razon:'No importa el orden dentro de la alineación y no se repiten jugadores.' },
+  { id:'optativas', nombre:'3 optativas de 9', tipo:'C', n:9, m:3, reps:[],
+    orden:'no', rep:'no', todos:'no',
+    enunciado:'Un estudiante debe elegir 3 asignaturas optativas entre 9. ¿De cuántas formas puede hacerlo?',
+    razon:'El orden de elección no importa y no se repiten asignaturas.' },
+  { id:'matricula', nombre:'Matrícula (4 cifras + 3 letras)', tipo:'VR', n:10, m:4, reps:[],
+    orden:'si', rep:'si', todos:'no',
+    partes:[ {tipo:'VR', n:10, m:4, label:'4 cifras (0–9)'}, {tipo:'VR', n:27, m:3, label:'3 letras (27 disponibles)'} ],
+    enunciado:'¿Cuántas matrículas distintas se pueden formar con 4 cifras seguidas de 3 letras (27 letras disponibles)?',
+    razon:'Aplicamos el principio de multiplicación: elegir las cifras y elegir las letras son pasos sucesivos («y»), así que se multiplican los dos recuentos.' }
+];
+const ESC_BY_ID = {}; ESC.forEach(e=>ESC_BY_ID[e.id]=e);
+
+const EST = { tipo:'VS', n:8, m:3, reps:[2], esc:'podio', orden:null, rep:null, todos:null };
+
+/* =====================================================================
+   RENDER CALCULADORA
+   ===================================================================== */
+function tipoLabel(tipo){
+  return {VS:'Variaciones sin repetición', VR:'Variaciones con repetición', P:'Permutaciones', PR:'Permutaciones con repetición', C:'Combinaciones'}[tipo];
+}
+function renderCalc(){
+  const t = EST.tipo;
+  // Mostrar/ocultar inputs según tipo
+  $('wrapM').hidden = (t==='P');
+  $('wrapReps').hidden = (t!=='PR');
+  const desc = {
+    VS:'El orden influye y no se repiten. Eliges m de n.',
+    VR:'El orden influye y se pueden repetir los elementos.',
+    P:'Se ordenan todos los elementos: basta con n.',
+    PR:'Se ordenan todos, pero hay elementos idénticos: indica cuántos se repiten.',
+    C:'El orden no influye y no se repiten. Eliges m de n.'
+  }[t];
+  $('calcDesc').textContent = desc;
+
+  const n = parseInt($('inpN').value,10);
+  const m = parseInt($('inpM').value,10);
+  const repsRaw = $('inpReps').value.split(/[,;\s]+/).filter(Boolean);
+  const reps = (t==='PR') ? repsRaw : [];
+
+  const r = resolver(t, isNaN(n)?0:n, isNaN(m)?0:m, reps);
+  let html = '<span class="lbl" style="display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--ink-faint)">'+tipoLabel(t)+'</span>';
+  html += '<span style="font-size:1.05rem;font-weight:800">'+r.formula+'</span>';
+  if(r.pasos && r.pasos.length){
+    html += '<div style="margin-top:10px;font-size:.88rem;color:var(--ink-soft)">';
+    r.pasos.forEach((p,i)=>{ html += (i? '<br>':'')+p; });
+    html += '</div>';
+  }
+  html += '<span class="big">'+ (r.invalido ? '—' : fmtBI(r.val)) +'</span>';
+  if(r.invalido) html += '<p class="warn-note">Comprueba que m ≤ n para variaciones y combinaciones, o que las repeticiones no sumen más que n.</p>';
+  $('calcResult').innerHTML = html;
+}
+
+/* =====================================================================
+   RENDER DECISIÓN
+   ===================================================================== */
+function resDecision(){
+  const o=EST.orden, r=EST.rep, t=EST.todos;
+  if(o===null || r===null || t===null){
+    return '<span class="espera">Responde a las tres preguntas para ver la fórmula que debes aplicar.</span>';
+  }
+  let formula, nombre, color=null, nota='';
+  if(o==='no'){
+    nombre='Combinaciones'; formula='C<sub>n</sub><sup>m</sup> = n! / (m!·(n−m)!)';
+  } else if(r==='si'){
+    nombre='Variaciones con repetición'; formula='VR<sub>n</sub><sup>m</sup> = n<sup>m</sup>';
+  } else if(t==='si'){
+    nombre='Permutaciones'; formula='P<sub>n</sub> = n!';
+    nota='Si además hay elementos idénticos, divide entre sus factoriales: permutaciones con repetición.';
+  } else {
+    nombre='Variaciones sin repetición'; formula='V<sub>n</sub><sup>m</sup> = n! / (n−m)!';
+  }
+  let html = 'Aplicas <b>'+nombre.toLowerCase()+'</b>.';
+  html += '<span class="res-big">'+formula+'</span>';
+  if(nota) html += '<span style="display:block;margin-top:6px;font-size:.8rem;color:var(--ink-soft)">'+nota+'</span>';
+  return html;
+}
+function renderDecision(){
+  $('decisionOut').innerHTML = resDecision();
+}
+
+/* =====================================================================
+   ESCENARIOS
+   ===================================================================== */
+function cargarEscenario(id){
+  const e = ESC_BY_ID[id];
+  if(!e) return;
+  EST.esc = id;
+  const base = e.partes ? e.partes[0] : null;
+  const t = base ? base.tipo : e.tipo;
+  EST.tipo = t;
+  EST.n = base ? base.n : e.n;
+  EST.m = base ? base.m : e.m;
+  EST.reps = base ? (base.reps||[]).slice() : (e.reps||[]).slice();
+  $('inpN').value = EST.n;
+  $('inpM').value = EST.m;
+  $('inpReps').value = EST.reps.join(',');
+  // actualizar tipo chips
+  document.querySelectorAll('[data-tipo]').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.tipo===t?'true':'false'); });
+  // actualizar esc chips
+  document.querySelectorAll('[data-esc]').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.esc===id?'true':'false'); });
+  // decisión
+  EST.orden=e.orden; EST.rep=e.rep; EST.todos=e.todos;
+  syncSiNo('orden', e.orden);
+  syncSiNo('rep', e.rep);
+  syncSiNo('todos', e.todos);
+
+  $('escEnunciado').innerHTML = '<b>'+e.nombre+'.</b> ' + e.enunciado;
+  $('escTag').textContent = e.partes ? 'Combinado · principio de multiplicación' : tipoLabel(t);
+  // razonamiento
+  const ordenTxt = e.orden==='si' ? 'Sí' : 'No';
+  const repTxt = e.rep==='si' ? 'Sí' : 'No';
+  const todosTxt = e.todos==='si' ? 'Sí (todos)' : 'No (solo algunos)';
+  $('escRazon').innerHTML =
+    '<h3 class="hint" style="font-size:.9rem;font-weight:800;margin:0 0 8px">Razonamiento</h3>'+
+    '<p class="hint" style="margin:0 0 8px">'+e.razon+'</p>'+
+    '<table style="font-size:.82rem"><tbody>'+
+    '<tr><th>¿Influye el orden?</th><td>'+ordenTxt+'</td></tr>'+
+    '<tr><th>¿Se repiten?</th><td>'+repTxt+'</td></tr>'+
+    '<tr><th>¿Intervienen todos?</th><td>'+todosTxt+'</td></tr>'+
+    '</tbody></table>';
+
+  if(e.partes){
+    const parts = e.partes.map(p=>{ const rr = resolver(p.tipo, p.n, p.m, p.reps||[]); return {label:p.label, formula:rr.formula, val:rr.val}; });
+    const total = parts.reduce((a,p)=>a*p.val, 1n);
+    $('escFormula').innerHTML =
+      '<h3 class="hint" style="font-size:.9rem;font-weight:800;margin:0 0 8px">Fórmula y resultado (principio de multiplicación)</h3>'+
+      '<div class="fbox" style="margin-top:0">'+
+        parts.map(p=>'<div style="margin:5px 0;font-size:.9rem">'+p.label+': <span class="formula">'+p.formula+'</span> = '+fmtBI(p.val)+'</div>').join('')+
+        '<div style="margin-top:11px;font-weight:800;font-size:1rem">Total = '+parts.map(p=>fmtBI(p.val)).join(' × ')+' = <span style="color:var(--orange);font-size:1.25rem">'+fmtBI(total)+'</span></div>'+
+      '</div>';
+  } else {
+    const r = resolver(e.tipo, e.n, e.m, e.reps);
+    $('escFormula').innerHTML =
+      '<h3 class="hint" style="font-size:.9rem;font-weight:800;margin:0 0 8px">Fórmula y resultado</h3>'+
+      '<div class="fbox" style="margin-top:0"><span class="formula" style="font-size:1.05rem">'+r.formula+'</span>'+
+      '<span style="display:block;margin-top:6px;font-size:1.2rem;font-weight:800;color:var(--orange)">'+fmtBI(r.val)+'</span></div>'+
+      '<div style="font-size:.84rem;color:var(--ink-soft)">'+r.pasos.map(p=>'<div>'+p+'</div>').join('')+'</div>';
+  }
+
+  renderCalc();
+  renderDecision();
+  renderTartaglia();
+}
+
+/* =====================================================================
+   SINCRONIZAR BOTONES SÍ/NO
+   ===================================================================== */
+function syncSiNo(q, val){
+  const g = document.querySelector('.si-no[data-q="'+q+'"]');
+  if(!g) return;
+  g.querySelectorAll('.opt').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.val===val?'true':'false'); });
+}
+
+/* =====================================================================
+   TRIÁNGULO DE TARTAGLIA
+   ===================================================================== */
+let tartaPick = null;
+function renderTartaglia(){
+  const filas = parseInt($('rTartaFilas').value,10);
+  $('tartaFilasOut').textContent = filas;
+  const cont = $('tartaglia');
+  let html='';
+  for(let n=0;n<=filas;n++){
+    html += '<div class="tart-row">';
+    for(let k=0;k<=n;k++){
+      const v = binom(n,k);
+      const cls = (k===0||k===n) ? 'tart-cell uno' : 'tart-cell';
+      const id = 't-'+n+'-'+k;
+      html += '<button class="'+cls+'" data-tn="'+n+'" data-tk="'+k+'" id="'+id+'" title="C('+n+','+k+')">'+fmtBI(v)+'</button>';
+    }
+    html += '</div>';
+  }
+  cont.innerHTML = html;
+  // eventos
+  cont.querySelectorAll('.tart-cell').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      const n=parseInt(c.dataset.tn,10), k=parseInt(c.dataset.tk,10);
+      tartaPick = {n,k};
+      cont.querySelectorAll('.tart-cell').forEach(x=>x.classList.remove('pick'));
+      c.classList.add('pick');
+      const v = binom(n,k);
+      $('tartInfo').innerHTML = '<b>C<sub>'+n+'</sub><sup>'+k+'</sup></b> = '+n+'! / ('+k+'!·'+(n-k)+'!)  =  <b>'+fmtBI(v)+'</b> &nbsp;—&nbsp; «de '+n+' elementos, elegir '+k+' sin importar el orden».';
+    });
+  });
+  if(tartaPick){
+    const sel = $('t-'+tartaPick.n+'-'+tartaPick.k);
+    if(sel){ sel.classList.add('pick'); }
+  }
+}
+
+/* =====================================================================
+   VERDADERO / FALSO
+   ===================================================================== */
+const VF = [
+  {a:'En las variaciones con repetición no influye el orden.', ok:false, motivo:'En todas las variaciones influye el orden. Lo que cambia es que los elementos pueden repetirse.'},
+  {a:'En las variaciones sin repetición sí influye el orden.', ok:true, motivo:'Grupos con los mismos elementos en otro orden son distintos (p. ej. 12 ≠ 21).'},
+  {a:'En las permutaciones con repetición influye el orden.', ok:true, motivo:'Son ordenaciones: CASA ≠ SACA.'},
+  {a:'En las permutaciones sin repetición no influye el orden.', ok:false, motivo:'Las permutaciones solo se diferencian en el orden, así que sí influye.'},
+  {a:'En las combinaciones influye el orden.', ok:false, motivo:'En las combinaciones solo importa qué elementos se eligen, no su orden.'}
+];
+function renderVF(){
+  let html='';
+  VF.forEach((v,i)=>{
+    html += '<div class="reto" data-vf="'+i+'">'+
+      '<p class="q">'+v.a+'</p>'+
+      '<div class="opts">'+
+        '<button class="opt" data-val="V">Verdadero</button>'+
+        '<button class="opt" data-val="F">Falso</button>'+
+      '</div>'+
+      '<div class="fb" aria-live="polite"></div>'+
+    '</div>';
+  });
+  $('vfWrap').innerHTML = html;
+  $('vfWrap').querySelectorAll('.reto').forEach(rt=>{
+    const i = parseInt(rt.dataset.vf,10);
+    rt.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        const val = opt.dataset.val;
+        const correcto = val === (VF[i].ok?'V':'F');
+        rt.querySelectorAll('.opt').forEach(o=>{ o.classList.remove('ok','ko'); o.removeAttribute('aria-pressed'); });
+        opt.setAttribute('aria-pressed','true');
+        opt.classList.add(correcto?'ok':'ko');
+        const fb = rt.querySelector('.fb');
+        fb.textContent = (correcto?'✔ Correcto. ':'✘ Incorrecto. ') + VF[i].motivo;
+        fb.className = 'fb ' + (correcto?'ok':'ko');
+      });
+    });
+  });
+}
+
+/* =====================================================================
+   AUTOEVALUACIÓN
+   ===================================================================== */
+function b(str){ return BigInt(String(str).replace(/[^\d]/g,'') || '0'); }
+const AUTO = [
+  {q:'Con las cifras 1, 2 y 3, ¿cuántos números de cinco cifras se pueden formar?', resp: 243n, metodo:'Hay 3 cifras y 5 posiciones, con repetición: VR<sub>3</sub><sup>5</sup> = 3⁵ = 243.'},
+  {q:'… de esos números de cinco cifras, ¿cuántos son pares?', resp: 81n, metodo:'La última cifra debe ser 2 (la única par): 3⁴ · 1 = 81.'},
+  {q:'¿Cuántos números de tres cifras significativas (del 1 al 9) se pueden escribir con todas sus cifras distintas?', resp: 504n, metodo:'V<sub>9</sub><sup>3</sup> = 9·8·7 = 504.'},
+  {q:'¿Cuántas palabras de 7 letras distintas se pueden formar con 28 letras diferentes?', resp:5967561600n, metodo:'V<sub>28</sub><sup>7</sup> = 28·27·26·25·24·23·22 = 5 967 561 600.'},
+  {q:'¿Cuántos ramilletes distintos de 4 flores se pueden formar con 7 clases (una flor de cada clase)?', resp: 35n, metodo:'C<sub>7</sub><sup>4</sup> = 35. El orden de las flores en el ramillete no importa.'},
+  {q:'Con una baraja de 52 cartas, ¿cuántas manos de 5 cartas se pueden formar?', resp: 2598960n, metodo:'C<sub>52</sub><sup>5</sup> = 2 598 960.'}
+];
+function renderAuto(){
+  let html='';
+  AUTO.forEach((e,i)=>{
+    html += '<div class="exer" data-au="'+i+'">'+
+      '<p class="q">'+e.q+'</p>'+
+      '<div class="row">'+
+        '<input type="text" inputmode="numeric" placeholder="Tu respuesta">'+
+        '<button class="btn btn-blue">Comprobar</button>'+
+        '<button class="btn btn-ghost">Ver método</button>'+
+      '</div>'+
+      '<div class="fb" aria-live="polite"></div>'+
+    '</div>';
+  });
+  $('autoWrap').innerHTML = html;
+  $('autoWrap').querySelectorAll('.exer').forEach(ex=>{
+    const i = parseInt(ex.dataset.au,10);
+    const inp = ex.querySelector('input');
+    const fb = ex.querySelector('.fb');
+    const comprobar = ex.querySelector('.btn-blue');
+    const metodo = ex.querySelector('.btn-ghost');
+    comprobar.addEventListener('click', ()=>{
+      const val = inp.value.trim();
+      if(val===''){ fb.textContent='Escribe un número primero.'; fb.className='fb'; return; }
+      const ok = b(val) === AUTO[i].resp;
+      fb.innerHTML = (ok?'✔ Correcto. ':'✘ Incorrecto. ') + AUTO[i].metodo;
+      fb.className = 'fb ' + (ok?'ok':'ko');
+    });
+    metodo.addEventListener('click', ()=>{
+      fb.innerHTML = AUTO[i].metodo;
+      fb.className = 'fb ok';
+    });
+  });
+}
+
+/* =====================================================================
+   ERRORES FRECUENTES
+   ===================================================================== */
+const ERRORES = [
+  'Confundir variaciones con combinaciones. Es el error número uno: antes de aplicar nada, haz la prueba de reordenar.',
+  'Desarrollar los factoriales enteros. 22! es un número enorme: simplifica primero.',
+  'Olvidar que 0! = 1.',
+  'Confundir n (almacén) y m (selección): n es de dónde eliges y m es cuántos eliges.',
+  'Sumar en lugar de multiplicar en problemas de varios pasos (o al revés). «Y» multiplica; «O» suma.',
+  'Olvidar el 0 inicial. Un número de 3 cifras no puede empezar por 0.',
+  'Usar combinatoria sin comprobar la equiprobabilidad para aplicar la regla de Laplace.'
+];
+function renderErrores(){
+  let html='';
+  ERRORES.forEach((t,i)=>{
+    html += '<div class="err-item"><span class="n-circulo">'+(i+1)+'</span><span class="txt">'+t+'</span></div>';
+  });
+  $('erroresList').innerHTML = html;
+}
+
+/* =====================================================================
+   EVENTOS GLOBALES
+   ===================================================================== */
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// Tema
+(function(){
+  const saved = localStorage.getItem('comb-theme') || 'claro';
+  document.documentElement.setAttribute('data-theme', saved);
+  $('themeLabel').textContent = saved==='claro' ? 'Tema oscuro' : 'Tema claro';
+  $('themeBtn').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur==='oscuro' ? 'claro' : 'oscuro';
+    document.documentElement.setAttribute('data-theme', next);
+    $('themeLabel').textContent = next==='claro' ? 'Tema oscuro' : 'Tema claro';
+    localStorage.setItem('comb-theme', next);
+  });
+})();
+
+// Nivel
+(function(){
+  const hints = {
+    basico:'Esquema de decisión, calculadora y teoría esencial.',
+    intermedio:'Se añade permutaciones con repetición, números combinatorios y el triángulo de Tartaglia.',
+    avanzado:'Vista completa con autoevaluación.'
+  };
+  document.querySelectorAll('.lvl').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('.lvl').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+      document.body.setAttribute('data-nivel', b.dataset.lvl);
+      $('nivelHint').textContent = hints[b.dataset.lvl];
+      toast('Nivel: '+b.textContent);
+    });
+  });
+})();
+
+// Escenarios
+document.querySelectorAll('[data-esc]').forEach(b=>{
+  b.addEventListener('click', ()=> cargarEscenario(b.dataset.esc));
+});
+
+// Tipo de calculadora
+document.querySelectorAll('[data-tipo]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    if(b.classList.contains('n-int')){ /* permitido */ }
+    document.querySelectorAll('[data-tipo]').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    EST.tipo = b.dataset.tipo;
+    renderCalc();
+  });
+});
+
+// Preguntas de decisión
+document.querySelectorAll('.si-no').forEach(g=>{
+  const q = g.dataset.q;
+  g.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      g.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+      opt.setAttribute('aria-pressed','true');
+      EST[q] = opt.dataset.val;
+      renderDecision();
+      if($('decisionOut').textContent.indexOf('fórmula que debes aplicar') < 0 && EST.orden && EST.rep && EST.todos){
+        // si ya hay respuesta concreta, nada extra
+      }
+    });
+  });
+});
+
+// Inputs de la calculadora
+['inpN','inpM','inpReps'].forEach(id=>{
+  $(id).addEventListener('input', renderCalc);
+});
+
+// Triángulo
+$('rTartaFilas').addEventListener('input', renderTartaglia);
+
+// Inicialización
+renderVF();
+renderAuto();
+renderErrores();
+cargarEscenario('podio');
+renderTartaglia();
+
+/* =====================================================================
+   GENERADOR DE EXÁMENES EN PDF
+   ===================================================================== */
+const BANCO = [
+  {dif:1, Q:'¿Cuántos números de tres cifras distintas se pueden formar con los dígitos 1, 2, 3 y 4?',
+   sol:'V<sub>4</sub><sup>3</sup> = 4 · 3 · 2 = <b>24</b> números.',
+   pista:'Influye el orden y no se repiten → variaciones sin repetición.'},
+  {dif:1, Q:'¿De cuántas maneras se pueden sentar 4 personas en un banco de 4 plazas?',
+   sol:'P<sub>4</sub> = 4! = <b>24</b> maneras.',
+   pista:'Se colocan todas las personas → permutación ordinaria.'},
+  {dif:1, Q:'¿Cuántas comisiones de 2 personas se pueden formar de un grupo de 8?',
+   sol:'C<sub>8</sub><sup>2</sup> = 8! / (2!·6!) = 8·7/2 = <b>28</b> comisiones.',
+   pista:'El orden no importa → combinaciones.'},
+  {dif:1, Q:'¿Cuántos códigos de dos cifras se pueden formar con los dígitos 1, 2 y 3 (se pueden repetir)?',
+   sol:'VR<sub>3</sub><sup>2</sup> = 3<sup>2</sup> = <b>9</b> códigos.',
+   pista:'Se pueden repetir → variaciones con repetición.'},
+  {dif:1, Q:'Un restaurante ofrece 2 primeros, 3 segundos y 2 postres. ¿Cuántos menús completos distintos se pueden pedir?',
+   sol:'2 · 3 · 2 = <b>12</b> menús.',
+   pista:'«Y» multiplica → principio de multiplicación.'},
+  {dif:1, Q:'Calcula y simplifica: 6! / 4!',
+   sol:'6·5·4! / 4! = 6·5 = <b>30</b>.',
+   pista:'Desarrolla el factorial mayor hasta llegar al menor.'},
+  {dif:2, Q:'¿Cuántos números de cuatro cifras distintas se pueden formar con los dígitos del 1 al 6?',
+   sol:'V<sub>6</sub><sup>4</sup> = 6 · 5 · 4 · 3 = <b>360</b>.',
+   pista:'Cuatro casillas, cifras sin repetir.'},
+  {dif:2, Q:'¿Cuántas ordenaciones distintas se pueden formar con las letras de la palabra MAMA?',
+   sol:'P<sub>4</sub><sup>2,2</sup> = 4! / (2!·2!) = 24/4 = <b>6</b>.',
+   pista:'Hay dos M y dos A idénticas → permutaciones con repetición.'},
+  {dif:2, Q:'¿Cuántas manos de 5 cartas se pueden recibir de una baraja de 40 cartas?',
+   sol:'C<sub>40</sub><sup>5</sup> = <b>658.008</b> manos.',
+   pista:'El orden de las cartas no importa.'},
+  {dif:2, Q:'Con los dígitos 1 a 7, ¿cuántos números de 3 cifras distintas y pares se pueden formar?',
+   sol:'Última cifra ∈ {2, 4, 6} (3 opciones) y luego 6·5 para las otras: 3 · 6 · 5 = <b>90</b>.',
+   pista:'Llena primero la casilla con condición (la última cifra).'},
+  {dif:2, Q:'¿De cuántas maneras se pueden repartir oro, plata y bronce en una carrera de 10 atletas?',
+   sol:'V<sub>10</sub><sup>3</sup> = 10 · 9 · 8 = <b>720</b>.',
+   pista:'Importa el orden y no se repiten.'},
+  {dif:2, Q:'¿Cuántos subconjuntos de 3 elementos tiene un conjunto de 9 elementos?',
+   sol:'C<sub>9</sub><sup>3</sup> = <b>84</b> subconjuntos.',
+   pista:'En un subconjunto no importa el orden.'},
+  {dif:3, Q:'¿Cuántas ordenaciones distintas de las letras de LÁMPARA (sin tener en cuenta la tilde) se pueden formar?',
+   sol:'7 letras con tres A idénticas: P<sub>7</sub><sup>3</sup> = 7! / 3! = <b>840</b>.',
+   pista:'Tres letras A repetidas.'},
+  {dif:3, Q:'¿Cuántos números de 3 cifras distintas (sin empezar por 0) se pueden formar con los dígitos del 0 al 9?',
+   sol:'Primera cifra ∈ 1–9 (9), segunda (9), tercera (8): 9 · 9 · 8 = <b>648</b>.',
+   pista:'La primera cifra no puede ser 0: empieza por ahí.'},
+  {dif:3, Q:'Un comité de 4 personas debe formarse de 5 hombres y 4 mujeres, con al menos 2 mujeres. ¿Cuántos comités hay?',
+   sol:'(2M,2H)+(3M,1H)+(4M) = C<sub>4</sub><sup>2</sup>·C<sub>5</sub><sup>2</sup> + C<sub>4</sub><sup>3</sup>·C<sub>5</sub><sup>1</sup> + C<sub>4</sub><sup>4</sup> = 60 + 20 + 1 = <b>81</b>.',
+   pista:'«Al menos» → suma los casos compatibles.'},
+  {dif:3, Q:'¿Cuántos códigos formados por 3 letras seguidas de 2 dígitos se pueden formar (26 letras y 10 dígitos, sin restricciones)?',
+   sol:'26<sup>3</sup> · 10<sup>2</sup> = 17.576 · 100 = <b>1.757.600</b>.',
+   pista:'Combina dos recuentos (letras y dígitos) multiplicando.'},
+  {dif:3, Q:'¿Cuál es la probabilidad de acertar los 6 números de la Lotería Primitiva (6 números de 49)?',
+   sol:'1 / C<sub>49</sub><sup>6</sup> = 1 / 13.983.816 ≈ <b>7,15·10<sup>−8</sup></b>.',
+   pista:'Un solo caso favorable entre todos los posibles (regla de Laplace).'}
+];
+
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+
+let genDif = 'basico';
+function generarExamenHTML(){
+  const maxDif = {basico:1, intermedio:2, avanzado:3}[genDif];
+  const n = parseInt($('genNro').value,10) || 5;
+  const conPista = $('genPista').checked;
+  const conSol = $('genSol').checked;
+  const conEspacio = $('genEspacio').checked;
+  const pool = BANCO.filter(b => b.dif <= maxDif);
+  const elegidas = shuffle(pool).slice(0, Math.min(n, pool.length));
+
+  let html = '<div class="examen">';
+  html += '<h1>Examen de Combinatoria</h1>';
+  html += '<p class="sub">2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales</p>';
+  html += '<div class="datos"><span>Nombre: ________________________</span><span>Fecha: __________</span></div>';
+  html += '<ol class="preguntas">';
+  elegidas.forEach(q=>{
+    html += '<li><div class="enun">'+q.Q+'</div>';
+    if(conPista) html += '<div class="pista"><b>Pista:</b> '+q.pista+'</div>';
+    if(conEspacio) html += '<div class="respacio"></div>';
+    html += '</li>';
+  });
+  html += '</ol>';
+  if(conSol){
+    html += '<div class="soluciones"><h2>Soluciones</h2><ol>';
+    elegidas.forEach(q=>{ html += '<li>'+q.sol+'</li>'; });
+    html += '</ol></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function mostrarExamen(){
+  const html = generarExamenHTML();
+  $('examPreview').innerHTML = html;
+  $('printArea').innerHTML = html;
+  $('examOverlay').classList.add('show');
+}
+function cerrarExamen(){
+  $('examOverlay').classList.remove('show');
+}
+
+document.querySelectorAll('[data-edif]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-edif]').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    genDif = b.dataset.edif;
+  });
+});
+$('genNro').addEventListener('input', ()=>{ $('genNroOut').textContent = $('genNro').value; });
+$('btnGenerar').addEventListener('click', mostrarExamen);
+$('examRegen').addEventListener('click', mostrarExamen);
+$('examPrint').addEventListener('click', ()=>{ window.print(); });
+$('examClose').addEventListener('click', cerrarExamen);
+$('examCancel').addEventListener('click', cerrarExamen);
+$('examOverlay').addEventListener('click', (e)=>{ if(e.target===e.currentTarget) cerrarExamen(); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') cerrarExamen(); });
+</script>
+</body>
+</html>
