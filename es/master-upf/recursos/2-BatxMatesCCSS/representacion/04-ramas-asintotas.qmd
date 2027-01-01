@@ -1,0 +1,158 @@
+---
+title: "Tema 7.4 Ramas infinitas y asíntotas"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Representación de funciones"
+filename: 04-ramas-asintotas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Asíntotas verticales y horizontales, huecos y ramas parabólicas, con ejemplos paso a paso, comprobaciones numéricas y un explorador interactivo."
+categories: [representación de funciones, asíntotas, límites, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+¿Qué hace la gráfica **muy lejos** o **junto a un punto prohibido**? Los límites lo dicen.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Las **asíntotas verticales** y cómo distinguirlas de un hueco.
+2. Las **asíntotas horizontales** y por qué lado se acerca la curva.
+3. Las **ramas parabólicas**, cuando no hay asíntota.
+:::
+
+## Rama infinita y asíntota
+
+Una **rama infinita** es un trozo de gráfica que se aleja sin fin, porque $x$ o $y$ crecen sin límite. Si la rama se acerca cada vez más a una recta, esa recta es una **asíntota**: vertical ($x=c$) u horizontal ($y=k$).
+
+Las asíntotas oblicuas no forman parte de esta unidad: las tienes en la [ampliación](11-ampliacion.qmd).
+
+## Asíntotas verticales
+
+La recta $x=c$ es asíntota vertical si **algún límite lateral en $c$ es infinito**.
+
+### Ejemplo resuelto: $f(x)=\dfrac{x}{x^2-1}$ {.unnumbered}
+
+**Paso 1.** $x^2-1=0\Rightarrow x=\pm1$: $\operatorname{Dom}f=\mathbb{R}-\{-1;\ 1\}$.
+
+**Paso 2.** En $x=-1$ queda $\dfrac{-1}{0}$ y en $x=1$ queda $\dfrac{1}{0}$: número distinto de cero entre cero, el límite es infinito. Hay AV en $x=-1$ y en $x=1$.
+
+**Paso 3.** Miramos el signo a cada lado:
+
+$$
+\lim_{x\to-1^-}f(x)=-\infty,\quad \lim_{x\to-1^+}f(x)=+\infty,\quad \lim_{x\to1^-}f(x)=-\infty,\quad \lim_{x\to1^+}f(x)=+\infty
+$$
+
+**Comprobación:** $f(-1{,}01)\approx-50$ (va a $-\infty$) y $f(-0{,}99)\approx50$ (va a $+\infty$).
+
+::: {.callout-tip}
+## Clave PAU
+La prueba numérica ayuda a ver el signo, pero en el examen **escribe el límite**.
+:::
+
+### ¿Asíntota o solo un hueco? {.unnumbered}
+
+Sea $f(x)=\dfrac{x^2-4}{x+2}$.
+
+**Paso 1.** $x+2=0$: la función no existe en $x=-2$.
+
+**Paso 2.** Arriba hay una diferencia de cuadrados: $f(x)=\dfrac{(x-2)(x+2)}{x+2}=x-2$, válido si $x\neq-2$.
+
+**Paso 3.** $\lim\limits_{x\to-2}f(x)=-4$, un número: **no hay asíntota vertical**, es una discontinuidad evitable. La gráfica es la recta $y=x-2$ con un **hueco** en $(-2;\ -4)$.
+
+::: {.callout-warning}
+## Error típico
+Escribir «AV en $x=-2$» solo porque el denominador se anula. AV = la curva **se dispara**; hueco = **falta un solo punto**.
+:::
+
+## Asíntotas horizontales
+
+La recta $y=k$ es asíntota horizontal si $\lim\limits_{x\to+\infty}f(x)=k$ o $\lim\limits_{x\to-\infty}f(x)=k$. Hay que mirar **los dos lados**; como máximo hay dos distintas. El signo de $f(x)-k$ dice si la rama va **por encima** ($+$) o **por debajo** ($-$).
+
+### Ejemplo resuelto: $f(x)=\dfrac{x}{x^2+1}$ {.unnumbered}
+
+**Paso 1.** El denominador nunca vale $0$: $\operatorname{Dom}f=\mathbb{R}$, sin AV.
+
+**Paso 2.** El grado de abajo es mayor: $\lim\limits_{x\to\pm\infty}\dfrac{x}{x^2+1}=0$. AH $y=0$ por los dos lados.
+
+**Paso 3.** El denominador es siempre positivo, así que manda el numerador: a la derecha va por encima y a la izquierda por debajo. Comprobación: $f(1000)\approx0{,}001$ y $f(-1000)\approx-0{,}001$.
+
+::: {.callout-warning}
+## Ojo
+La gráfica **sí puede cortar** una asíntota horizontal: aquí la corta en $(0;\ 0)$. La asíntota solo describe lo que pasa muy lejos.
+:::
+
+## Ramas parabólicas
+
+Si $f(x)\to\pm\infty$ cuando $x\to\pm\infty$ sin acercarse a ninguna recta, hay una **rama parabólica**.
+
+- En un **polinomio** manda el término de mayor grado: en $x^3-6x^2+9x$, $f\to+\infty$ por la derecha y $f\to-\infty$ por la izquierda.
+- Un **logaritmo** crece muy despacio, pero no tiene techo: $\lim\limits_{x\to+\infty}\ln x=+\infty$.
+
+::: {.callout-warning}
+## Error típico
+Dibujar el logaritmo como si tuviera una asíntota horizontal.
+:::
+
+### Ejemplo resuelto: $f(x)=\dfrac{e^x}{x}$ {.unnumbered}
+
+**Paso 1.** $\operatorname{Dom}f=\mathbb{R}-\{0\}$.
+
+**Paso 2.** En $x=0$ queda $\dfrac{1}{0}$: AV $x=0$, con $\lim\limits_{x\to0^-}f=-\infty$ y $\lim\limits_{x\to0^+}f=+\infty$.
+
+**Paso 3.** Hacia la izquierda, $e^x$ es casi $0$ y $x$ es enorme en negativo: $\lim\limits_{x\to-\infty}f=0$. AH $y=0$ solo por la izquierda, y por debajo.
+
+**Paso 4.** Hacia la derecha, la exponencial crece mucho más deprisa que $x$: $\lim\limits_{x\to+\infty}f=+\infty$, rama parabólica. Comprobación: $\dfrac{e^{10}}{10}\approx2203$.
+
+**Paso 5.** Además, $f'(x)=\dfrac{e^x(x-1)}{x^2}$ pasa de negativa a positiva en $x=1$: mínimo en $(1;\ e)$.
+
+### Applet · Explorador de asíntotas {.unnumbered}
+
+::: {#panel-ramas .applet-panel data-applet-rep7="ramas"}
+:::
+
+## Pensamiento crítico: ¿puede cruzarse una asíntota vertical? {.unnumbered}
+
+Hemos visto que una asíntota horizontal se puede cortar. ¿Y una vertical, como $x=1$ en $f(x)=\dfrac{x}{x^2-1}$?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+Aquí no: $f(1)$ no existe, así que la gráfica no tiene ningún punto sobre la recta $x=1$. Pasa lo mismo en todas las funciones de esta unidad donde el denominador se anula o el logaritmo se acerca a $0$. No dibujes la curva atravesando una AV.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Halla las asíntotas de $f(x)=\dfrac{3x-1}{x+2}$ y la posición de la curva respecto de la horizontal.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+AV $x=-2$: $\lim\limits_{x\to-2^-}f=+\infty$, $\lim\limits_{x\to-2^+}f=-\infty$. AH $y=3$: $f(x)-3=\dfrac{-7}{x+2}$, por debajo si $x\to+\infty$ y por encima si $x\to-\infty$.
+:::
+
+**2.** ¿Tiene asíntota vertical $f(x)=\dfrac{x^2-9}{x-3}$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+No: $f(x)=x+3$ si $x\neq3$, con un hueco en $(3;\ 6)$.
+:::
+
+**3.** Halla las ramas infinitas de a) $\dfrac{2x}{x^2-4}$ y b) $-x^3+x$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) AV $x=\pm2$; AH $y=0$. b) Dos ramas parabólicas: $f\to-\infty$ si $x\to+\infty$ y $f\to+\infty$ si $x\to-\infty$.
+:::
+
+## Repaso rápido
+
+- AV: límite lateral infinito. Si el límite es un número, es un hueco.
+- AH: límite finito en $\pm\infty$; mira los dos lados.
+- Siguiente paso: [monotonía y lectura de f′](05-monotonia-lectura-derivada.qmd).

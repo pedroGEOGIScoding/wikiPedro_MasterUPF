@@ -1,0 +1,158 @@
+---
+title: "Topic 7.4 Infinite branches and asymptotes"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Curve sketching"
+filename: 04-ramas-asintotas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Vertical and horizontal asymptotes, holes and parabolic branches, with step-by-step examples, numerical checks and an interactive explorer."
+categories: [curve sketching, asymptotes, limits, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+What does the graph do **far away** or **next to a forbidden point**? Limits tell us.
+
+::: {.callout-important}
+## What you will learn here
+
+1. **Vertical asymptotes** and how to tell them from a hole.
+2. **Horizontal asymptotes** and from which side the curve approaches.
+3. **Parabolic branches**, when there is no asymptote.
+:::
+
+## Infinite branch and asymptote
+
+An **infinite branch** is a part of the graph that goes off without end, because $x$ or $y$ grows without bound. If the branch gets closer and closer to a line, that line is an **asymptote**: vertical ($x=c$) or horizontal ($y=k$).
+
+Slant asymptotes are not part of this unit: see the [extension](11-ampliacion.qmd).
+
+## Vertical asymptotes
+
+The line $x=c$ is a vertical asymptote if **some one-sided limit at $c$ is infinite**.
+
+### Worked example: $f(x)=\dfrac{x}{x^2-1}$ {.unnumbered}
+
+**Step 1.** $x^2-1=0\Rightarrow x=\pm1$: $\operatorname{Dom}f=\mathbb{R}-\{-1,\ 1\}$.
+
+**Step 2.** At $x=-1$ we get $\dfrac{-1}{0}$ and at $x=1$, $\dfrac{1}{0}$: a non-zero number over zero gives an infinite limit. There are VAs at $x=-1$ and $x=1$.
+
+**Step 3.** Look at the sign on each side:
+
+$$
+\lim_{x\to-1^-}f(x)=-\infty,\quad \lim_{x\to-1^+}f(x)=+\infty,\quad \lim_{x\to1^-}f(x)=-\infty,\quad \lim_{x\to1^+}f(x)=+\infty
+$$
+
+**Check:** $f(-1.01)\approx-50$ (towards $-\infty$) and $f(-0.99)\approx50$ (towards $+\infty$).
+
+::: {.callout-tip}
+## Exam tip
+The numerical test helps you see the sign, but in the exam **write the limit**.
+:::
+
+### Asymptote or just a hole? {.unnumbered}
+
+Let $f(x)=\dfrac{x^2-4}{x+2}$.
+
+**Step 1.** $x+2=0$: the function does not exist at $x=-2$.
+
+**Step 2.** The numerator is a difference of squares: $f(x)=\dfrac{(x-2)(x+2)}{x+2}=x-2$, valid if $x\neq-2$.
+
+**Step 3.** $\lim\limits_{x\to-2}f(x)=-4$, a number: **there is no vertical asymptote**, it is a removable discontinuity. The graph is the line $y=x-2$ with a **hole** at $(-2,\ -4)$.
+
+::: {.callout-warning}
+## Common mistake
+Writing "VA at $x=-2$" just because the denominator vanishes. VA = the curve **shoots off**; hole = **a single point is missing**.
+:::
+
+## Horizontal asymptotes
+
+The line $y=k$ is a horizontal asymptote if $\lim\limits_{x\to+\infty}f(x)=k$ or $\lim\limits_{x\to-\infty}f(x)=k$. Check **both sides**; there are at most two different ones. The sign of $f(x)-k$ says whether the branch is **above** ($+$) or **below** ($-$).
+
+### Worked example: $f(x)=\dfrac{x}{x^2+1}$ {.unnumbered}
+
+**Step 1.** The denominator is never $0$: $\operatorname{Dom}f=\mathbb{R}$, no VA.
+
+**Step 2.** The denominator has higher degree: $\lim\limits_{x\to\pm\infty}\dfrac{x}{x^2+1}=0$. HA $y=0$ on both sides.
+
+**Step 3.** The denominator is always positive, so the numerator decides: above on the right, below on the left. Check: $f(1000)\approx0.001$ and $f(-1000)\approx-0.001$.
+
+::: {.callout-warning}
+## Careful
+The graph **can cross** a horizontal asymptote: here it does at $(0,\ 0)$. The asymptote only describes what happens far away.
+:::
+
+## Parabolic branches
+
+If $f(x)\to\pm\infty$ as $x\to\pm\infty$ without approaching any line, there is a **parabolic branch**.
+
+- In a **polynomial** the highest-degree term dominates: for $x^3-6x^2+9x$, $f\to+\infty$ on the right and $f\to-\infty$ on the left.
+- A **logarithm** grows very slowly but has no ceiling: $\lim\limits_{x\to+\infty}\ln x=+\infty$.
+
+::: {.callout-warning}
+## Common mistake
+Drawing the logarithm as if it had a horizontal asymptote.
+:::
+
+### Worked example: $f(x)=\dfrac{e^x}{x}$ {.unnumbered}
+
+**Step 1.** $\operatorname{Dom}f=\mathbb{R}-\{0\}$.
+
+**Step 2.** At $x=0$ we get $\dfrac{1}{0}$: VA $x=0$, with $\lim\limits_{x\to0^-}f=-\infty$ and $\lim\limits_{x\to0^+}f=+\infty$.
+
+**Step 3.** To the left, $e^x$ is almost $0$ and $x$ is hugely negative: $\lim\limits_{x\to-\infty}f=0$. HA $y=0$ on the left only, from below.
+
+**Step 4.** To the right, the exponential grows much faster than $x$: $\lim\limits_{x\to+\infty}f=+\infty$, a parabolic branch. Check: $\dfrac{e^{10}}{10}\approx2203$.
+
+**Step 5.** Also, $f'(x)=\dfrac{e^x(x-1)}{x^2}$ changes from negative to positive at $x=1$: minimum at $(1,\ e)$.
+
+### Applet · Asymptote explorer {.unnumbered}
+
+::: {#panel-ramas .applet-panel data-applet-rep7="ramas"}
+:::
+
+## Critical thinking: can a graph cross a vertical asymptote? {.unnumbered}
+
+We saw that a horizontal asymptote can be crossed. What about a vertical one, such as $x=1$ for $f(x)=\dfrac{x}{x^2-1}$?
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Not here: $f(1)$ does not exist, so the graph has no point on the line $x=1$. The same happens for every function in this unit where a denominator vanishes or a logarithm's inside approaches $0$. Do not draw the curve through a VA.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** Find the asymptotes of $f(x)=\dfrac{3x-1}{x+2}$ and the position of the curve relative to the horizontal one.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+AV $x=-2$: $\lim\limits_{x\to-2^-}f=+\infty$, $\lim\limits_{x\to-2^+}f=-\infty$. AH $y=3$: $f(x)-3=\dfrac{-7}{x+2}$, below as $x\to+\infty$ and above as $x\to-\infty$.
+:::
+
+**2.** Does $f(x)=\dfrac{x^2-9}{x-3}$ have a vertical asymptote?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No: $f(x)=x+3$ if $x\neq3$, with a hole at $(3,\ 6)$.
+:::
+
+**3.** Find the infinite branches of a) $\dfrac{2x}{x^2-4}$ and b) $-x^3+x$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) AV $x=\pm2$; AH $y=0$. b) Two parabolic branches: $f\to-\infty$ as $x\to+\infty$ and $f\to+\infty$ as $x\to-\infty$.
+:::
+
+## Quick review
+
+- VA: infinite one-sided limit. If the limit is a number, it is a hole.
+- HA: finite limit at $\pm\infty$; check both sides.
+- Next step: [monotonicity and reading f′](05-monotonia-lectura-derivada.qmd).

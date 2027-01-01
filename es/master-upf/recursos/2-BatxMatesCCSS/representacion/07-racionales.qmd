@@ -1,0 +1,125 @@
+---
+title: "Tema 7.7 Funciones racionales"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Representación de funciones"
+filename: 07-racionales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Qué asíntotas tiene una función racional según los grados y dos ejemplos completos con simetría, resueltos paso a paso, con applet."
+categories: [representación de funciones, funciones racionales, asíntotas, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una función racional es un **cociente de polinomios**: aquí aparecen las asíntotas.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A predecir las asíntotas comparando los **grados**.
+2. A representar una racional **completa**, aprovechando la simetría.
+:::
+
+## Asíntotas según los grados
+
+Para $f(x)=\dfrac{P(x)}{Q(x)}$, ya simplificada:
+
+| Asíntota | Cuándo aparece |
+|:--|:--|
+| Vertical | En los valores que anulan el denominador |
+| Horizontal: el eje $X$ | Grado de arriba menor que el de abajo |
+| Otra horizontal | Grados iguales: cociente de los coeficientes principales |
+| Ninguna horizontal | Grado de arriba mayor que el de abajo |
+
+::: {.callout-tip}
+## Clave PAU
+Los grados permiten **predecir**, pero justifica siempre AV y AH **con límites**. Por ejemplo, $\dfrac{3x^2}{x^2-1}$ tiene AH $y=\dfrac31=3$.
+:::
+
+## Ejemplo completo: $f(x)=\dfrac{-x^2}{x^2-4}$
+
+**Paso 1 · Simetría.** $f(-x)=\dfrac{-(-x)^2}{(-x)^2-4}=f(x)$: es **par**. Estudiamos $x\ge0$ y al final hacemos el espejo.
+
+**Paso 2 · Dominio y cortes.** $x^2-4=0\Rightarrow x=\pm2$: $\operatorname{Dom}f=\mathbb{R}-\{-2;\ 2\}$. Solo corta en $(0;\ 0)$.
+
+**Paso 3 · Asíntotas verticales.** En $x=2$ queda $\dfrac{-4}{0}$. Con el signo de $-x^2$ y de $x^2-4$:
+
+$$
+\lim_{x\to2^-}f=+\infty,\quad\lim_{x\to2^+}f=-\infty,\quad\lim_{x\to-2^-}f=-\infty,\quad\lim_{x\to-2^+}f=+\infty
+$$
+
+**Paso 4 · Asíntota horizontal.** Mismo grado: $\lim\limits_{x\to\pm\infty}f=-1$. Además, $f(x)-(-1)=\dfrac{-4}{x^2-4}$ es negativo lejos: las ramas exteriores van **por debajo** de $y=-1$.
+
+**Paso 5 · Derivada.** Regla del cociente:
+
+$$
+f'(x)=\frac{-2x(x^2-4)-(-x^2)\,2x}{(x^2-4)^2}=\frac{8x}{(x^2-4)^2}
+$$
+
+El denominador es un cuadrado, positivo en todo el dominio: **el signo de $f'$ es el de $x$**. Decrece en $(-\infty;\ -2)$ y $(-2;\ 0)$; crece en $(0;\ 2)$ y $(2;\ +\infty)$. Mínimo relativo en $(0;\ 0)$.
+
+**Paso 6 · Gráfica.** Dibuja primero $x\ge0$: sale del mínimo, sube junto a $x=2$; a la derecha de $2$ viene de $-\infty$, crece y se acerca a $y=-1$ por debajo. Después refleja. Recorrido: $\operatorname{Im}f=(-\infty;\ -1)\cup[0;\ +\infty)$. Comprobación: $f(3)=f(-3)=-\dfrac95$.
+
+::: {.callout-warning}
+## Error típico
+Hacer que la curva **atraviese** la asíntota vertical. Y ojo: el mínimo de $(0;\ 0)$ es **relativo**, no absoluto, porque hay valores menores que $-1$.
+:::
+
+## Otro ejemplo par: $f(x)=\dfrac{3x^2}{x^2-1}$
+
+- **Dominio:** $\mathbb{R}-\{-1;\ 1\}$. **Corte:** $(0;\ 0)$.
+- **Signo:** $f>0$ si $x<-1$ o $x>1$; $f<0$ en $(-1;\ 0)$ y $(0;\ 1)$.
+- **AV:** $x=\pm1$, con $\lim\limits_{x\to1^-}f=-\infty$ y $\lim\limits_{x\to1^+}f=+\infty$; en $-1$, al revés por ser par. **AH:** $y=3$.
+- **Derivada:** $f'(x)=\dfrac{-6x}{(x^2-1)^2}$, signo contrario al de $x$. Crece en $(-\infty;\ -1)$ y $(-1;\ 0)$; decrece en $(0;\ 1)$ y $(1;\ +\infty)$. Máximo relativo $(0;\ 0)$.
+- **Recorrido:** $\operatorname{Im}f=(-\infty;\ 0]\cup(3;\ +\infty)$.
+
+### Applet · Racionales paso a paso {.unnumbered}
+
+::: {#panel-conRac .applet-panel data-applet-rep7="conRac"}
+:::
+
+## Pensamiento crítico: ¿máximo menor que el mínimo? {.unnumbered}
+
+En $f(x)=x+\dfrac1x$ el máximo relativo vale $-2$ y el mínimo relativo vale $2$. ¿Es un error?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+No. «Relativo» significa **comparado con los puntos cercanos**. Los dos están en ramas distintas, separadas por la asíntota $x=0$.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Representa $f(x)=\dfrac{x^2}{x^2+1}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Par, $\operatorname{Dom}f=\mathbb{R}$, AH $y=1$ por debajo; $f'(x)=\dfrac{2x}{(x^2+1)^2}$: mínimo $(0;\ 0)$. Recorrido $[0;\ 1)$.
+:::
+
+**2.** Representa $f(x)=\dfrac{2x+3}{x+1}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+AV $x=-1$, AH $y=2$; $f'(x)=\dfrac{-1}{(x+1)^2}$: decrece en las dos ramas. Cortes $\left(-\dfrac32;\ 0\right)$ y $(0;\ 3)$.
+:::
+
+**3.** Representa $f(x)=\dfrac{4}{x^2-4x}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+AV $x=0$ y $x=4$, AH $y=0$. $f'(x)=\dfrac{-8(x-2)}{(x^2-4x)^2}$: máximo relativo $(2;\ -1)$. Recorrido $(-\infty;\ -1]\cup(0;\ +\infty)$.
+:::
+
+## Repaso rápido
+
+- Los grados predicen las asíntotas; los límites las justifican.
+- En una racional, el denominador de $f'$ suele ser un cuadrado: mira el numerador.
+- Siguiente paso: [exponenciales y logarítmicas](08-exponenciales-logaritmicas.qmd).

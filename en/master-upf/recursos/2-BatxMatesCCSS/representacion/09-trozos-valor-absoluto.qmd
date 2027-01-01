@@ -1,0 +1,170 @@
+---
+title: "Topic 7.9 Piecewise and absolute-value functions"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Curve sketching"
+filename: 09-trozos-valor-absoluto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "How to study a piecewise function, how to remove absolute-value bars and complete step-by-step examples, with applets."
+categories: [curve sketching, piecewise functions, absolute value, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+When the formula **changes depending on $x$**, study each piece separately and watch the boundaries.
+
+::: {.callout-important}
+## What you will learn here
+
+1. The method for **piecewise** functions.
+2. To remove **absolute-value** bars.
+3. To recognise **corners**.
+:::
+
+## The method for piecewise functions
+
+1. Study each piece **only on its interval**.
+2. At each boundary find the **value** and both **one-sided limits**.
+3. **Differentiate** piece by piece.
+
+::: {.callout-warning}
+## Careful
+When looking for intercepts or zeros of the derivative, check that the solution **lies in that piece's interval**.
+:::
+
+## A complete piecewise example
+
+$$
+f(x)=\begin{cases}x^3-6x^2+9x & x\le3\\ \ln(x^2-9) & x>3\end{cases}
+$$
+
+**Step 1 · Domain.** The polynomial always exists and $x^2-9>0$ for all $x>3$: $\operatorname{Dom}f=\mathbb{R}$.
+
+**Step 2 · Boundary $x=3$.** $f(3)=0$, $\lim\limits_{x\to3^-}f=0$ and $\lim\limits_{x\to3^+}f=-\infty$. **Infinite discontinuity**: vertical asymptote $x=3$, from the right only.
+
+**Step 3 · Intercepts.** First piece: $x(x-3)^2=0\Rightarrow x=0,\ 3$ (both valid). Second: $x^2-9=1\Rightarrow x=\pm\sqrt{10}$, only $\sqrt{10}$ is valid. Intercepts: $(0,\ 0)$, $(3,\ 0)$ and $(\sqrt{10},\ 0)$.
+
+**Step 4 · Far ends.** To the left the polynomial rules, $f\to-\infty$; to the right the logarithm, $f\to+\infty$. Parabolic branches, no HA.
+
+**Step 5 · Monotonicity.**
+
+$$
+f'(x)=\begin{cases}3x^2-12x+9 & x<3\\ \dfrac{2x}{x^2-9} & x>3\end{cases}
+$$
+
+There is no derivative at $x=3$ because $f$ is not continuous. Increasing on $(-\infty,\ 1)$ and $(3,\ +\infty)$; decreasing on $(1,\ 3)$. Local maximum $(1,\ 4)$. No extremum at $x=3$: there are far lower values to its right.
+
+**Step 6 · Graph.** Each piece in its own region, with ● at $(3,\ 0)$. **Do not join** the two pieces: there is a jump.
+
+::: {.callout-warning}
+## Common mistake
+Saying it is continuous "because $f(3)$ exists". To be continuous, both one-sided limits must equal $f(3)$.
+:::
+
+### Applet · Two pieces and one boundary {.unnumbered}
+
+::: {#panel-trozos .applet-panel data-applet-rep7="trozos"}
+:::
+
+## Absolute value is piecewise
+
+$$
+\lvert x\rvert=\begin{cases}x & x\ge0\\ -x & x<0\end{cases}
+$$
+
+If the inside is negative, change its sign. To remove the bars:
+
+1. Set **the inside** equal to zero.
+2. Find its **sign** on each interval.
+3. Write the function **piecewise**: unchanged where positive, sign reversed where negative.
+
+::: {.callout-tip}
+## Visual trick
+Whatever lies **below** the $X$ axis is reflected upwards, as in a mirror.
+:::
+
+### Bars on one part only: $f(x)=2x+\lvert x\rvert$ {.unnumbered}
+
+If the bars cover only part of the formula, only that part changes: $f(x)=3x$ if $x\ge0$ and $f(x)=x$ if $x<0$. Two half-lines, through $(1,\ 3)$ and $(-1,\ -1)$. It is continuous, always increasing, with a **corner** at $(0,\ 0)$.
+
+### Everything inside the bars: $f(x)=\lvert x^2-x-2\rvert$ {.unnumbered}
+
+**First without bars:** $g(x)=x^2-x-2$ has zeros $-1$ and $2$, $g(0)=-2$ and vertex $\left(\dfrac12,\ -\dfrac94\right)$. **Sign:** $g$ is negative on $(-1,\ 2)$.
+
+$$
+f(x)=\begin{cases}x^2-x-2 & x\le-1\\ -x^2+x+2 & -1<x<2\\ x^2-x-2 & x\ge2\end{cases}
+$$
+
+Decreasing on $(-\infty,\ -1)$ and $\left(\dfrac12,\ 2\right)$; increasing on $\left(-1,\ \dfrac12\right)$ and $(2,\ +\infty)$. Minima $(-1,\ 0)$ and $(2,\ 0)$, local maximum $\left(\dfrac12,\ \dfrac94\right)$, $\operatorname{Im}f=[0,\ +\infty)$.
+
+**Corners:** at $x=2$, $f'(2^-)=-3$ and $f'(2^+)=3$; the same at $x=-1$. There is a minimum even though the derivative does not exist.
+
+::: {.callout-warning}
+## Common mistake
+Reflecting the **whole** parabola. Only the negative part is reflected.
+:::
+
+### Applet · The absolute-value mirror {.unnumbered}
+
+::: {#panel-valorabs .applet-panel data-applet-rep7="valorabs"}
+:::
+
+## Bars in a quotient: $f(x)=\dfrac{2\lvert x\rvert}{1-x}$
+
+**Step 1 · Pieces.** The bars only affect $x$: $f(x)=\dfrac{2x}{1-x}$ if $x\ge0$ and $f(x)=\dfrac{-2x}{1-x}$ if $x<0$.
+
+**Step 2.** $\operatorname{Dom}f=\mathbb{R}-\{1\}$. At $x=0$ both pieces are $0$: it is continuous. Only intercept $(0,\ 0)$, and $f<0$ only if $x>1$.
+
+**Step 3 · VA.** $\lim\limits_{x\to1^-}f=+\infty$ and $\lim\limits_{x\to1^+}f=-\infty$.
+
+**Step 4 · HA.** Each side with its own piece: $\lim\limits_{x\to+\infty}\dfrac{2x}{1-x}=-2$ and $\lim\limits_{x\to-\infty}\dfrac{-2x}{1-x}=2$. **Two different asymptotes:** $y=-2$ (right) and $y=2$ (left).
+
+**Step 5 · Monotonicity.** $f'(x)=\dfrac{2}{(1-x)^2}$ if $x>0$ and $\dfrac{-2}{(1-x)^2}$ if $x<0$. Decreasing on $(-\infty,\ 0)$; increasing on $(0,\ 1)$ and $(1,\ +\infty)$. Minimum at $(0,\ 0)$, a corner because $f'(0^-)=-2$ and $f'(0^+)=2$.
+
+**Step 6 · Graph.** $\operatorname{Im}f=(-\infty,\ -2)\cup[0,\ +\infty)$. Check: $f(-1)=1$ and $f(2)=-4$. Despite the $\lvert x\rvert$, it is **not symmetric**.
+
+## Critical thinking: a corner without absolute value? {.unnumbered}
+
+Can a function have a corner without any bars in its formula?
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Yes: any continuous piecewise function whose one-sided derivatives differ at the boundary. For example, $f(x)=x$ if $x<1$ and $f(x)=1$ if $x\ge1$.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** Study the continuity and monotonicity of $f(x)=\begin{cases}x+3 & x<1\\ x^2-2x+5 & x\ge1\end{cases}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Continuous at $x=1$ (all three values are $4$). Always increasing. Corner at $x=1$: $f'(1^-)=1$ and $f'(1^+)=0$.
+:::
+
+**2.** Sketch $f(x)=\lvert x^2-4x\rvert$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The part on $(0,\ 4)$ is reflected. Minima $(0,\ 0)$ and $(4,\ 0)$, local maximum $(2,\ 4)$, $\operatorname{Im}f=[0,\ +\infty)$.
+:::
+
+**3.** Sketch $f(x)=x^2-4\lvert x\rvert+3$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Even. Intercepts $x=\pm1$, $x=\pm3$ and $(0,\ 3)$. Minima $(\pm2,\ -1)$, local maximum with a corner at $(0,\ 3)$.
+:::
+
+## Quick review
+
+- Each piece on its interval; at boundaries, value and one-sided limits.
+- Absolute value: write it piecewise first.
+- Next step: [exam problems and summary](10-pau-resumen-actividades.qmd).

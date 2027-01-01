@@ -1,0 +1,128 @@
+---
+title: "Tema 7.6 Funciones polinómicas"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Representación de funciones"
+filename: 06-polinomicas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Propiedades de los polinomios, una cúbica representada paso a paso y cómo hallar parámetros a partir de un extremo, con applets."
+categories: [representación de funciones, polinomios, parámetros, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Empezamos a juntar las piezas con la familia más amable: los **polinomios**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué tienen en común todos los polinomios.
+2. A representar una cúbica **paso a paso**.
+3. A hallar parámetros a partir de un extremo.
+:::
+
+## Propiedades generales
+
+- Dominio $\mathbb{R}$; continuas y derivables en todo $\mathbb{R}$.
+- Sin asíntotas si el grado es 2 o más: ramas parabólicas.
+- Solo potencias pares (y número suelto): par. Solo potencias impares: impar.
+- Un polinomio de grado $n$ tiene como mucho $n-1$ extremos relativos.
+
+::: {.callout-tip}
+## Truco visual
+Un grado 3 con $x^3$ positivo empieza abajo a la izquierda y acaba arriba a la derecha.
+:::
+
+## Una cúbica, paso a paso: $f(x)=x^3-6x^2+9x$
+
+**Paso 1 · Dominio y simetría.** $\mathbb{R}$, continua. Mezcla potencias pares e impares: ni par ni impar.
+
+**Paso 2 · Cortes y signo.** $x(x^2-6x+9)=x(x-3)^2=0$: cortes $(0;\ 0)$ y $(3;\ 0)$. $f<0$ si $x<0$; $f>0$ si $x>0$ y $x\neq3$.
+
+**Paso 3 · Ramas.** No hay asíntotas: $\lim\limits_{x\to+\infty}f=+\infty$ y $\lim\limits_{x\to-\infty}f=-\infty$.
+
+**Paso 4 · Monotonía.** $f'(x)=3x^2-12x+9=3(x-1)(x-3)$. Como $f'(0)=9>0$, $f'(2)=-3<0$ y $f'(4)=9>0$: crece en $(-\infty;\ 1)\cup(3;\ +\infty)$ y decrece en $(1;\ 3)$.
+
+**Paso 5 · Extremos.** $f(1)=4$: máximo $(1;\ 4)$. $f(3)=0$: mínimo $(3;\ 0)$. Comprobación con $f''(x)=6x-12$: $f''(1)<0$ y $f''(3)>0$.
+
+**Paso 6 · Dibujo.** Marca $(0;\ 0)$, $(1;\ 4)$ y $(3;\ 0)$ y únelos respetando la monotonía. En $(3;\ 0)$ la curva toca el eje y rebota. Como apoyo visual, la curvatura cambia en $(2;\ 2)$.
+
+::: {.callout-warning}
+## Ojo
+Los extremos se dan con sus **dos coordenadas**.
+:::
+
+### Applet · Polinomios paso a paso {.unnumbered}
+
+::: {#panel-conPol .applet-panel data-applet-rep7="conPol"}
+:::
+
+## Hallar parámetros: «extremo en P» son dos datos
+
+**Enunciado.** Representa $f(x)=x^3+ax^2-x+b$ sabiendo que tiene un extremo relativo en $P(1;\ -3)$.
+
+**Dato 1.** La gráfica pasa por $P$: $f(1)=-3\Rightarrow a+b=-3$.
+
+**Dato 2.** En un extremo, la derivada se anula: $f'(x)=3x^2+2ax-1$ y $f'(1)=0\Rightarrow 2+2a=0$.
+
+**Resolvemos:** $a=-1$, $b=-2$, así que $f(x)=x^3-x^2-x-2$. Comprobación: $f(1)=-3$.
+
+**Monotonía:** $f'(x)=3x^2-2x-1=0\Rightarrow x=-\dfrac13,\ x=1$. Máximo en $x=-\dfrac13$ con $f\left(-\dfrac13\right)=-\dfrac{49}{27}\approx-1{,}81$; mínimo en $(1;\ -3)$.
+
+**Cortes:** eje $Y$ en $(0;\ -2)$. En el eje $X$, $x=2$ es solución: $f(x)=(x-2)(x^2+x+1)$ y el segundo factor no se anula. Único corte: $(2;\ 0)$.
+
+::: {.callout-warning}
+## Error típico
+Usar solo uno de los dos datos y quedarse sin ecuaciones.
+:::
+
+### Applet · Hallar a y b {.unnumbered}
+
+::: {#panel-parametros7 .applet-panel data-applet-rep7="parametros7"}
+:::
+
+## Pensamiento crítico: ¿una cúbica sin cortes? {.unnumbered}
+
+¿Puede una cúbica no cortar el eje $X$? ¿Y no tener extremos?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+Siempre corta el eje $X$ al menos una vez: sus dos ramas van en sentidos opuestos. Sí puede no tener extremos, como $x^3+x$, cuya derivada $3x^2+1$ nunca se anula.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Representa $f(x)=x^4-2x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Par. Cortes $x=0$ y $x=\pm\sqrt2$. Máximo $(0;\ 0)$, mínimos $(\pm1;\ -1)$. Recorrido $[-1;\ +\infty)$.
+:::
+
+**2.** $f(x)=x^3+ax^2+bx$ tiene un extremo relativo en $(2;\ -4)$. Halla $a$ y $b$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f(2)=-4\Rightarrow 2a+b=-6$; $f'(2)=0\Rightarrow 4a+b=-12$. $a=-3$, $b=0$.
+:::
+
+**3.** Representa $f(x)=-x^2+4x-3$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Parábola hacia abajo, máximo $(2;\ 1)$, cortes $(1;\ 0)$, $(3;\ 0)$ y $(0;\ -3)$.
+:::
+
+## Repaso rápido
+
+- Cortes, ramas, monotonía y dibujo.
+- «Extremo en $P$» significa $f(x_0)=y_0$ y $f'(x_0)=0$.
+- Siguiente paso: [funciones racionales](07-racionales.qmd).

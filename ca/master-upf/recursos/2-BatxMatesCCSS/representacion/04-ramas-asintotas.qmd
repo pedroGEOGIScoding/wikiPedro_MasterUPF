@@ -1,0 +1,158 @@
+---
+title: "Tema 7.4 Branques infinites i asímptotes"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Representació de funcions"
+filename: 04-ramas-asintotas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Asímptotes verticals i horitzontals, forats i branques parabòliques, amb exemples pas a pas, comprovacions numèriques i un explorador interactiu."
+categories: [representació de funcions, asímptotes, límits, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Què fa la gràfica **molt lluny** o **a prop d'un punt prohibit**? Els límits ho diuen.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Les **asímptotes verticals** i com distingir-les d'un forat.
+2. Les **asímptotes horitzontals** i per quin costat s'acosta la corba.
+3. Les **branques parabòliques**, quan no hi ha asímptota.
+:::
+
+## Branca infinita i asímptota
+
+Una **branca infinita** és un tros de gràfica que s'allunya sense fi, perquè $x$ o $y$ creixen sense límit. Si la branca s'acosta cada vegada més a una recta, aquesta recta és una **asímptota**: vertical ($x=c$) o horitzontal ($y=k$).
+
+Les asímptotes obliqües no formen part d'aquesta unitat: les tens a l'[ampliació](11-ampliacion.qmd).
+
+## Asímptotes verticals
+
+La recta $x=c$ és asímptota vertical si **algun límit lateral a $c$ és infinit**.
+
+### Exemple resolt: $f(x)=\dfrac{x}{x^2-1}$ {.unnumbered}
+
+**Pas 1.** $x^2-1=0\Rightarrow x=\pm1$: $\operatorname{Dom}f=\mathbb{R}-\{-1;\ 1\}$.
+
+**Pas 2.** A $x=-1$ queda $\dfrac{-1}{0}$ i a $x=1$ queda $\dfrac{1}{0}$: un nombre diferent de zero entre zero, el límit és infinit. Hi ha AV a $x=-1$ i a $x=1$.
+
+**Pas 3.** Mirem el signe a cada costat:
+
+$$
+\lim_{x\to-1^-}f(x)=-\infty,\quad \lim_{x\to-1^+}f(x)=+\infty,\quad \lim_{x\to1^-}f(x)=-\infty,\quad \lim_{x\to1^+}f(x)=+\infty
+$$
+
+**Comprovació:** $f(-1{,}01)\approx-50$ (va a $-\infty$) i $f(-0{,}99)\approx50$ (va a $+\infty$).
+
+::: {.callout-tip}
+## Clau PAU
+La prova numèrica ajuda a veure el signe, però a l'examen **escriu el límit**.
+:::
+
+### Asímptota o només un forat? {.unnumbered}
+
+Sigui $f(x)=\dfrac{x^2-4}{x+2}$.
+
+**Pas 1.** $x+2=0$: la funció no existeix a $x=-2$.
+
+**Pas 2.** A dalt hi ha una diferència de quadrats: $f(x)=\dfrac{(x-2)(x+2)}{x+2}=x-2$, vàlid si $x\neq-2$.
+
+**Pas 3.** $\lim\limits_{x\to-2}f(x)=-4$, un nombre: **no hi ha asímptota vertical**, és una discontinuïtat evitable. La gràfica és la recta $y=x-2$ amb un **forat** a $(-2;\ -4)$.
+
+::: {.callout-warning}
+## Error típic
+Escriure «AV a $x=-2$» només perquè el denominador s'anul·la. AV = la corba **es dispara**; forat = **falta un sol punt**.
+:::
+
+## Asímptotes horitzontals
+
+La recta $y=k$ és asímptota horitzontal si $\lim\limits_{x\to+\infty}f(x)=k$ o $\lim\limits_{x\to-\infty}f(x)=k$. Cal mirar **els dos costats**; com a màxim n'hi ha dues de diferents. El signe de $f(x)-k$ diu si la branca va **per sobre** ($+$) o **per sota** ($-$).
+
+### Exemple resolt: $f(x)=\dfrac{x}{x^2+1}$ {.unnumbered}
+
+**Pas 1.** El denominador no val mai $0$: $\operatorname{Dom}f=\mathbb{R}$, sense AV.
+
+**Pas 2.** El grau de baix és més gran: $\lim\limits_{x\to\pm\infty}\dfrac{x}{x^2+1}=0$. AH $y=0$ pels dos costats.
+
+**Pas 3.** El denominador és sempre positiu, per tant mana el numerador: a la dreta va per sobre i a l'esquerra per sota. Comprovació: $f(1000)\approx0{,}001$ i $f(-1000)\approx-0{,}001$.
+
+::: {.callout-warning}
+## Compte
+La gràfica **sí que pot tallar** una asímptota horitzontal: aquí la talla a $(0;\ 0)$. L'asímptota només descriu el que passa molt lluny.
+:::
+
+## Branques parabòliques
+
+Si $f(x)\to\pm\infty$ quan $x\to\pm\infty$ sense acostar-se a cap recta, hi ha una **branca parabòlica**.
+
+- En un **polinomi** mana el terme de grau més alt: a $x^3-6x^2+9x$, $f\to+\infty$ per la dreta i $f\to-\infty$ per l'esquerra.
+- Un **logaritme** creix molt a poc a poc, però no té sostre: $\lim\limits_{x\to+\infty}\ln x=+\infty$.
+
+::: {.callout-warning}
+## Error típic
+Dibuixar el logaritme com si tingués una asímptota horitzontal.
+:::
+
+### Exemple resolt: $f(x)=\dfrac{e^x}{x}$ {.unnumbered}
+
+**Pas 1.** $\operatorname{Dom}f=\mathbb{R}-\{0\}$.
+
+**Pas 2.** A $x=0$ queda $\dfrac{1}{0}$: AV $x=0$, amb $\lim\limits_{x\to0^-}f=-\infty$ i $\lim\limits_{x\to0^+}f=+\infty$.
+
+**Pas 3.** Cap a l'esquerra, $e^x$ és gairebé $0$ i $x$ és enorme en negatiu: $\lim\limits_{x\to-\infty}f=0$. AH $y=0$ només per l'esquerra, i per sota.
+
+**Pas 4.** Cap a la dreta, l'exponencial creix molt més de pressa que $x$: $\lim\limits_{x\to+\infty}f=+\infty$, branca parabòlica. Comprovació: $\dfrac{e^{10}}{10}\approx2203$.
+
+**Pas 5.** A més, $f'(x)=\dfrac{e^x(x-1)}{x^2}$ passa de negativa a positiva a $x=1$: mínim a $(1;\ e)$.
+
+### Applet · Explorador d'asímptotes {.unnumbered}
+
+::: {#panel-ramas .applet-panel data-applet-rep7="ramas"}
+:::
+
+## Pensament crític: es pot creuar una asímptota vertical? {.unnumbered}
+
+Hem vist que una asímptota horitzontal es pot tallar. I una de vertical, com $x=1$ a $f(x)=\dfrac{x}{x^2-1}$?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+Aquí no: $f(1)$ no existeix, per tant la gràfica no té cap punt sobre la recta $x=1$. Passa el mateix en totes les funcions d'aquesta unitat on el denominador s'anul·la o el logaritme s'acosta a $0$. No dibuixis la corba travessant una AV.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Troba les asímptotes de $f(x)=\dfrac{3x-1}{x+2}$ i la posició de la corba respecte de l'horitzontal.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+AV $x=-2$: $\lim\limits_{x\to-2^-}f=+\infty$, $\lim\limits_{x\to-2^+}f=-\infty$. AH $y=3$: $f(x)-3=\dfrac{-7}{x+2}$, per sota si $x\to+\infty$ i per sobre si $x\to-\infty$.
+:::
+
+**2.** Té asímptota vertical $f(x)=\dfrac{x^2-9}{x-3}$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No: $f(x)=x+3$ si $x\neq3$, amb un forat a $(3;\ 6)$.
+:::
+
+**3.** Troba les branques infinites de a) $\dfrac{2x}{x^2-4}$ i b) $-x^3+x$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) AV $x=\pm2$; AH $y=0$. b) Dues branques parabòliques: $f\to-\infty$ si $x\to+\infty$ i $f\to+\infty$ si $x\to-\infty$.
+:::
+
+## Repàs ràpid
+
+- AV: límit lateral infinit. Si el límit és un nombre, és un forat.
+- AH: límit finit a $\pm\infty$; mira els dos costats.
+- Pas següent: [monotonia i lectura de f′](05-monotonia-lectura-derivada.qmd).

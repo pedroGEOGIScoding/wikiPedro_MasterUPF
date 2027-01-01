@@ -1,0 +1,170 @@
+---
+title: "Tema 7.9 Funcions a trossos i amb valor absolut"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Representació de funcions"
+filename: 09-trozos-valor-absoluto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Com estudiar una funció a trossos, com treure les barres d'un valor absolut i exemples complets pas a pas, amb applets."
+categories: [representació de funcions, funcions a trossos, valor absolut, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Quan la fórmula **canvia segons el valor de $x$**, s'estudia cada tros per separat i es vigilen les fronteres.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. El mètode per a les funcions **a trossos**.
+2. A treure les barres d'un **valor absolut**.
+3. A reconèixer els **punts angulosos**.
+:::
+
+## El mètode per a funcions a trossos
+
+1. Estudia cada tros **només al seu interval**.
+2. A cada frontera calcula el **valor** i els dos **límits laterals**.
+3. **Deriva** tros a tros.
+
+::: {.callout-warning}
+## Compte
+En buscar talls o zeros de la derivada, comprova que la solució **pertany a l'interval** del tros.
+:::
+
+## Exemple complet a trossos
+
+$$
+f(x)=\begin{cases}x^3-6x^2+9x & x\le3\\ \ln(x^2-9) & x>3\end{cases}
+$$
+
+**Pas 1 · Domini.** El polinomi existeix sempre i $x^2-9>0$ per a tot $x>3$: $\operatorname{Dom}f=\mathbb{R}$.
+
+**Pas 2 · Frontera $x=3$.** $f(3)=0$, $\lim\limits_{x\to3^-}f=0$ i $\lim\limits_{x\to3^+}f=-\infty$. Discontinuïtat de **salt infinit**: asímptota vertical $x=3$, només per la dreta.
+
+**Pas 3 · Talls.** Primer tros: $x(x-3)^2=0\Rightarrow x=0,\ 3$ (valen totes dues). Segon: $x^2-9=1\Rightarrow x=\pm\sqrt{10}$, només val $\sqrt{10}$. Talls: $(0;\ 0)$, $(3;\ 0)$ i $(\sqrt{10};\ 0)$.
+
+**Pas 4 · Extrems llunyans.** Cap a l'esquerra mana el polinomi, $f\to-\infty$; cap a la dreta, el logaritme, $f\to+\infty$. Branques parabòliques, sense AH.
+
+**Pas 5 · Monotonia.**
+
+$$
+f'(x)=\begin{cases}3x^2-12x+9 & x<3\\ \dfrac{2x}{x^2-9} & x>3\end{cases}
+$$
+
+A $x=3$ no hi ha derivada perquè $f$ no és contínua. Creix a $(-\infty;\ 1)$ i $(3;\ +\infty)$; decreix a $(1;\ 3)$. Màxim relatiu $(1;\ 4)$. A $x=3$ no hi ha extrem: a la seva dreta hi ha valors molt més baixos.
+
+**Pas 6 · Gràfica.** Cada tros a la seva zona, amb ● a $(3;\ 0)$. **No uneixis** els dos trossos: hi ha un salt.
+
+::: {.callout-warning}
+## Error típic
+Dir que és contínua «perquè existeix $f(3)$». Perquè sigui contínua, els dos límits laterals han de coincidir amb $f(3)$.
+:::
+
+### Applet · Dos trossos i una frontera {.unnumbered}
+
+::: {#panel-trozos .applet-panel data-applet-rep7="trozos"}
+:::
+
+## El valor absolut és un tros
+
+$$
+\lvert x\rvert=\begin{cases}x & x\ge0\\ -x & x<0\end{cases}
+$$
+
+Si l'interior és negatiu, se li canvia el signe. Per treure les barres:
+
+1. Iguala a zero **l'interior**.
+2. Estudia'n el **signe** a cada interval.
+3. Escriu la funció **a trossos**: igual on és positiu i canviada de signe on és negatiu.
+
+::: {.callout-tip}
+## Truc visual
+El que és **sota** l'eix $X$ es reflecteix cap amunt, com en un mirall.
+:::
+
+### Barres només en una part: $f(x)=2x+\lvert x\rvert$ {.unnumbered}
+
+Si les barres només agafen una part de la fórmula, només canvia aquesta part: $f(x)=3x$ si $x\ge0$ i $f(x)=x$ si $x<0$. Són dues semirectes, per $(1;\ 3)$ i per $(-1;\ -1)$. És contínua, sempre creixent, amb un **punt angulós** a $(0;\ 0)$.
+
+### Tot en valor absolut: $f(x)=\lvert x^2-x-2\rvert$ {.unnumbered}
+
+**Primer sense barres:** $g(x)=x^2-x-2$ té zeros $-1$ i $2$, $g(0)=-2$ i vèrtex $\left(\dfrac12;\ -\dfrac94\right)$. **Signe:** $g$ és negativa a $(-1;\ 2)$.
+
+$$
+f(x)=\begin{cases}x^2-x-2 & x\le-1\\ -x^2+x+2 & -1<x<2\\ x^2-x-2 & x\ge2\end{cases}
+$$
+
+Decreix a $(-\infty;\ -1)$ i $\left(\dfrac12;\ 2\right)$; creix a $\left(-1;\ \dfrac12\right)$ i $(2;\ +\infty)$. Mínims $(-1;\ 0)$ i $(2;\ 0)$, màxim relatiu $\left(\dfrac12;\ \dfrac94\right)$, $\operatorname{Im}f=[0;\ +\infty)$.
+
+**Punts angulosos:** a $x=2$, $f'(2^-)=-3$ i $f'(2^+)=3$; a $x=-1$ passa el mateix. Hi ha mínim encara que no existeixi la derivada.
+
+::: {.callout-warning}
+## Error típic
+Reflectir **tota** la paràbola. Només es reflecteix la part negativa.
+:::
+
+### Applet · El mirall del valor absolut {.unnumbered}
+
+::: {#panel-valorabs .applet-panel data-applet-rep7="valorabs"}
+:::
+
+## Barres en un quocient: $f(x)=\dfrac{2\lvert x\rvert}{1-x}$
+
+**Pas 1 · Trossos.** Les barres només afecten la $x$: $f(x)=\dfrac{2x}{1-x}$ si $x\ge0$ i $f(x)=\dfrac{-2x}{1-x}$ si $x<0$.
+
+**Pas 2.** $\operatorname{Dom}f=\mathbb{R}-\{1\}$. A $x=0$ els dos trossos valen $0$: és contínua. Només talla a $(0;\ 0)$ i $f<0$ només si $x>1$.
+
+**Pas 3 · AV.** $\lim\limits_{x\to1^-}f=+\infty$ i $\lim\limits_{x\to1^+}f=-\infty$.
+
+**Pas 4 · AH.** Cada costat, amb el seu tros: $\lim\limits_{x\to+\infty}\dfrac{2x}{1-x}=-2$ i $\lim\limits_{x\to-\infty}\dfrac{-2x}{1-x}=2$. **Dues asímptotes diferents:** $y=-2$ (dreta) i $y=2$ (esquerra).
+
+**Pas 5 · Monotonia.** $f'(x)=\dfrac{2}{(1-x)^2}$ si $x>0$ i $\dfrac{-2}{(1-x)^2}$ si $x<0$. Decreix a $(-\infty;\ 0)$; creix a $(0;\ 1)$ i $(1;\ +\infty)$. Mínim a $(0;\ 0)$, angulós perquè $f'(0^-)=-2$ i $f'(0^+)=2$.
+
+**Pas 6 · Gràfica.** $\operatorname{Im}f=(-\infty;\ -2)\cup[0;\ +\infty)$. Comprovació: $f(-1)=1$ i $f(2)=-4$. Encara que porti $\lvert x\rvert$, **no és simètrica**.
+
+## Pensament crític: punxa sense valor absolut? {.unnumbered}
+
+Pot una funció tenir un punt angulós sense que apareguin barres a la fórmula?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+Sí: qualsevol funció a trossos contínua les derivades laterals de la qual no coincideixin a la frontera. Per exemple, $f(x)=x$ si $x<1$ i $f(x)=1$ si $x\ge1$.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Estudia la continuïtat i la monotonia de $f(x)=\begin{cases}x+3 & x<1\\ x^2-2x+5 & x\ge1\end{cases}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Contínua a $x=1$ (els tres valors són $4$). Sempre creixent. Angulós a $x=1$: $f'(1^-)=1$ i $f'(1^+)=0$.
+:::
+
+**2.** Representa $f(x)=\lvert x^2-4x\rvert$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Es reflecteix el tros $(0;\ 4)$. Mínims $(0;\ 0)$ i $(4;\ 0)$, màxim relatiu $(2;\ 4)$, $\operatorname{Im}f=[0;\ +\infty)$.
+:::
+
+**3.** Representa $f(x)=x^2-4\lvert x\rvert+3$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Parella. Talls $x=\pm1$, $x=\pm3$ i $(0;\ 3)$. Mínims $(\pm2;\ -1)$, màxim relatiu angulós $(0;\ 3)$.
+:::
+
+## Repàs ràpid
+
+- Cada tros al seu interval; a les fronteres, valor i límits laterals.
+- Valor absolut: escriu-lo primer a trossos.
+- Pas següent: [problemes PAU i resum](10-pau-resumen-actividades.qmd).

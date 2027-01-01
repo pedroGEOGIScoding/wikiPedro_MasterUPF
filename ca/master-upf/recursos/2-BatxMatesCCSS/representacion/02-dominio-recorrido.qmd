@@ -1,0 +1,140 @@
+---
+title: "Tema 7.2 Domini i recorregut"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Representació de funcions"
+filename: 02-dominio-recorrido
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què pot espatllar el domini, com llegir domini i recorregut en una gràfica i un exemple a trossos resolt pas a pas, amb applets."
+categories: [representació de funcions, domini, recorregut, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Abans de dibuixar cal saber **on es pot dibuixar**. Aquest és el primer pas.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La diferència entre **domini** i **recorregut**.
+2. Les condicions que ha de complir cada família per existir.
+3. A llegir tots dos en una gràfica.
+:::
+
+## Dues preguntes diferents
+
+- **Domini**, $\operatorname{Dom}f$: els valors de $x$ per als quals la funció existeix. Es llegeix a l'**eix $X$**.
+- **Recorregut** o imatge, $\operatorname{Im}f$: els valors que pren $y=f(x)$. Es llegeix a l'**eix $Y$**.
+
+::: {.callout-tip}
+## Truc visual
+**Aixafa** la gràfica contra l'eix $X$ i veuràs el domini; aixafa-la contra l'eix $Y$ i veuràs el recorregut.
+:::
+
+::: {.callout-warning}
+## Compte
+Parèntesi $(\ )$: l'extrem **no** hi entra. Claudàtor $[\ ]$: l'extrem **sí** que hi entra.
+:::
+
+## Què pot espatllar el domini?
+
+| Tipus de funció | Condició perquè existeixi |
+|:--|:--|
+| Polinòmica | Cap: $\operatorname{Dom}f=\mathbb{R}$ |
+| Racional (un quocient) | El denominador **no** pot valer $0$ |
+| Logarítmica | L'interior del logaritme ha de ser **més gran que** $0$ |
+| Exponencial | Cap de pròpia: només les de l'exponent |
+| A trossos | La de cada tros, a l'interval on s'usa |
+
+::: {.callout-warning}
+## Error típic
+Escriure $\ge0$ en un logaritme. **El logaritme de $0$ no existeix**: la condició és $>0$.
+:::
+
+### Exemple resolt: $f(x)=\dfrac{6}{x^2-1}$ {.unnumbered}
+
+**Pas 1.** El denominador no pot ser $0$.
+
+**Pas 2.** Busquem quan ho és: $x^2-1=0\Rightarrow x=\pm1$.
+
+**Pas 3.** $\operatorname{Dom}f=\mathbb{R}-\{-1;\ 1\}$.
+
+### Exemple resolt: $f(x)=\log(x-3)$ {.unnumbered}
+
+**Pas 1.** L'interior ha de ser positiu. **Pas 2.** $x-3>0\Rightarrow x>3$. **Pas 3.** $\operatorname{Dom}f=(3;\ +\infty)$.
+
+## Domini i recorregut d'una funció a trossos
+
+$$
+f(x)=\begin{cases}x-2 & x<-1\\ x^2+1 & -1\le x\le 1\\ -2 & x>2\end{cases}
+$$
+
+El primer tros és una recta; el segon, un arc de paràbola amb els dos extrems inclosos; el tercer, una recta horitzontal.
+
+**Pas 1.** Cada tros és un polinomi: no dona problemes dins del seu interval.
+
+**Pas 2.** Ajuntem els intervals: $(-\infty;\ -1)\cup[-1;\ 1]\cup(2;\ +\infty)$.
+
+**Pas 3.** Entre $1$ i $2$ no hi ha cap fórmula (i a $x=2$ tampoc). Per tant, $\operatorname{Dom}f=(-\infty;\ 1]\cup(2;\ +\infty)$.
+
+**Pas 4.** Si $x<-1$, $x-2$ pren tots els valors de $(-\infty;\ -3)$.
+
+**Pas 5.** Si $-1\le x\le1$, $x^2+1$ va des d'$1$ (a $x=0$) fins a $2$ (a $x=\pm1$).
+
+**Pas 6.** Si $x>2$, sempre val $-2$. En total: $\operatorname{Im}f=(-\infty;\ -3)\cup\{-2\}\cup[1;\ 2]$.
+
+### Applet · Aixafa la gràfica {.unnumbered}
+
+::: {#panel-dominio .applet-panel data-applet-rep7="dominio"}
+:::
+
+### Applet · Tria el domini {.unnumbered}
+
+::: {#panel-quizDom .applet-panel data-applet-rep7="quizDom"}
+:::
+
+## Pensament crític: són la mateixa funció? {.unnumbered}
+
+$f(x)=\dfrac{x^2-1}{x-1}$ i $g(x)=x+1$. En simplificar $f$ surt $g$. Són iguals?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+No del tot. $g$ existeix a $x=1$ i $f$ no: $\operatorname{Dom}f=\mathbb{R}-\{1\}$. Les gràfiques són la mateixa recta, però la de $f$ té un **forat** a $(1;\ 2)$. El domini es calcula **abans** de simplificar.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Troba el domini de a) $\dfrac{2x}{x^2-5x+6}$, b) $\ln(4-2x)$, c) $e^{\frac{1}{x+1}}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $x^2-5x+6=0\Rightarrow x=2,\ x=3$: $\mathbb{R}-\{2;\ 3\}$. b) $4-2x>0\Rightarrow x<2$: $(-\infty;\ 2)$. c) $x+1\neq0$: $\mathbb{R}-\{-1\}$.
+:::
+
+**2.** Troba el recorregut de $f(x)=-x^2+4x$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+És una paràbola cap avall amb vèrtex $(2;\ 4)$: $\operatorname{Im}f=(-\infty;\ 4]$.
+:::
+
+**3.** Troba el domini i el recorregut de $f(x)=\begin{cases}-3 & x<0\\ x+1 & x\ge0\end{cases}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\operatorname{Dom}f=\mathbb{R}$, $\operatorname{Im}f=\{-3\}\cup[1;\ +\infty)$.
+:::
+
+## Repàs ràpid
+
+- Domini a l'eix $X$; recorregut a l'eix $Y$.
+- Denominador diferent de $0$; argument del logaritme més gran que $0$.
+- Pas següent: [talls, signe i simetria](03-cortes-signo-simetria.qmd).

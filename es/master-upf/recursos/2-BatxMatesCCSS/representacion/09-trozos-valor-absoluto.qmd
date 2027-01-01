@@ -1,0 +1,170 @@
+---
+title: "Tema 7.9 Funciones a trozos y con valor absoluto"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Representación de funciones"
+filename: 09-trozos-valor-absoluto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Cómo estudiar una función a trozos, cómo quitar las barras de un valor absoluto y ejemplos completos paso a paso, con applets."
+categories: [representación de funciones, funciones a trozos, valor absoluto, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Cuando la fórmula **cambia según el valor de $x$**, se estudia cada trozo por separado y se vigilan las fronteras.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. El método para las funciones **a trozos**.
+2. A quitar las barras de un **valor absoluto**.
+3. A reconocer los **puntos angulosos**.
+:::
+
+## El método para funciones a trozos
+
+1. Estudia cada trozo **solo en su intervalo**.
+2. En cada frontera calcula el **valor** y los dos **límites laterales**.
+3. **Deriva** trozo a trozo.
+
+::: {.callout-warning}
+## Ojo
+Al buscar cortes o ceros de la derivada, comprueba que la solución **pertenece al intervalo** del trozo.
+:::
+
+## Ejemplo completo a trozos
+
+$$
+f(x)=\begin{cases}x^3-6x^2+9x & x\le3\\ \ln(x^2-9) & x>3\end{cases}
+$$
+
+**Paso 1 · Dominio.** El polinomio existe siempre y $x^2-9>0$ para todo $x>3$: $\operatorname{Dom}f=\mathbb{R}$.
+
+**Paso 2 · Frontera $x=3$.** $f(3)=0$, $\lim\limits_{x\to3^-}f=0$ y $\lim\limits_{x\to3^+}f=-\infty$. Discontinuidad de **salto infinito**: asíntota vertical $x=3$, solo por la derecha.
+
+**Paso 3 · Cortes.** Primer trozo: $x(x-3)^2=0\Rightarrow x=0,\ 3$ (valen las dos). Segundo: $x^2-9=1\Rightarrow x=\pm\sqrt{10}$, solo vale $\sqrt{10}$. Cortes: $(0;\ 0)$, $(3;\ 0)$ y $(\sqrt{10};\ 0)$.
+
+**Paso 4 · Extremos lejanos.** Hacia la izquierda manda el polinomio, $f\to-\infty$; hacia la derecha, el logaritmo, $f\to+\infty$. Ramas parabólicas, sin AH.
+
+**Paso 5 · Monotonía.**
+
+$$
+f'(x)=\begin{cases}3x^2-12x+9 & x<3\\ \dfrac{2x}{x^2-9} & x>3\end{cases}
+$$
+
+En $x=3$ no hay derivada porque $f$ no es continua. Crece en $(-\infty;\ 1)$ y $(3;\ +\infty)$; decrece en $(1;\ 3)$. Máximo relativo $(1;\ 4)$. En $x=3$ no hay extremo: a su derecha hay valores mucho más bajos.
+
+**Paso 6 · Gráfica.** Cada trozo en su zona, con ● en $(3;\ 0)$. **No unas** los dos trozos: hay un salto.
+
+::: {.callout-warning}
+## Error típico
+Decir que es continua «porque existe $f(3)$». Para ser continua, los dos límites laterales deben coincidir con $f(3)$.
+:::
+
+### Applet · Dos trozos y una frontera {.unnumbered}
+
+::: {#panel-trozos .applet-panel data-applet-rep7="trozos"}
+:::
+
+## El valor absoluto es un trozo
+
+$$
+\lvert x\rvert=\begin{cases}x & x\ge0\\ -x & x<0\end{cases}
+$$
+
+Si lo de dentro es negativo, se le cambia el signo. Para quitar las barras:
+
+1. Iguala a cero **lo de dentro**.
+2. Estudia su **signo** en cada intervalo.
+3. Escribe la función **a trozos**: igual donde es positivo y cambiada de signo donde es negativo.
+
+::: {.callout-tip}
+## Truco visual
+Lo que está **bajo** el eje $X$ se refleja hacia arriba, como en un espejo.
+:::
+
+### Barras solo en una parte: $f(x)=2x+\lvert x\rvert$ {.unnumbered}
+
+Si las barras solo cogen una parte de la fórmula, solo cambia esa parte: $f(x)=3x$ si $x\ge0$ y $f(x)=x$ si $x<0$. Son dos semirrectas, por $(1;\ 3)$ y por $(-1;\ -1)$. Es continua, siempre creciente, con un **punto anguloso** en $(0;\ 0)$.
+
+### Todo en valor absoluto: $f(x)=\lvert x^2-x-2\rvert$ {.unnumbered}
+
+**Primero sin barras:** $g(x)=x^2-x-2$ tiene ceros $-1$ y $2$, $g(0)=-2$ y vértice $\left(\dfrac12;\ -\dfrac94\right)$. **Signo:** $g$ es negativa en $(-1;\ 2)$.
+
+$$
+f(x)=\begin{cases}x^2-x-2 & x\le-1\\ -x^2+x+2 & -1<x<2\\ x^2-x-2 & x\ge2\end{cases}
+$$
+
+Decrece en $(-\infty;\ -1)$ y $\left(\dfrac12;\ 2\right)$; crece en $\left(-1;\ \dfrac12\right)$ y $(2;\ +\infty)$. Mínimos $(-1;\ 0)$ y $(2;\ 0)$, máximo relativo $\left(\dfrac12;\ \dfrac94\right)$, $\operatorname{Im}f=[0;\ +\infty)$.
+
+**Puntos angulosos:** en $x=2$, $f'(2^-)=-3$ y $f'(2^+)=3$; en $x=-1$ pasa lo mismo. Hay mínimo aunque no exista la derivada.
+
+::: {.callout-warning}
+## Error típico
+Reflejar **toda** la parábola. Solo se refleja la parte negativa.
+:::
+
+### Applet · El espejo del valor absoluto {.unnumbered}
+
+::: {#panel-valorabs .applet-panel data-applet-rep7="valorabs"}
+:::
+
+## Barras en un cociente: $f(x)=\dfrac{2\lvert x\rvert}{1-x}$
+
+**Paso 1 · Trozos.** Las barras solo afectan a $x$: $f(x)=\dfrac{2x}{1-x}$ si $x\ge0$ y $f(x)=\dfrac{-2x}{1-x}$ si $x<0$.
+
+**Paso 2.** $\operatorname{Dom}f=\mathbb{R}-\{1\}$. En $x=0$ los dos trozos valen $0$: es continua. Solo corta en $(0;\ 0)$ y $f<0$ únicamente si $x>1$.
+
+**Paso 3 · AV.** $\lim\limits_{x\to1^-}f=+\infty$ y $\lim\limits_{x\to1^+}f=-\infty$.
+
+**Paso 4 · AH.** Cada lado, con su trozo: $\lim\limits_{x\to+\infty}\dfrac{2x}{1-x}=-2$ y $\lim\limits_{x\to-\infty}\dfrac{-2x}{1-x}=2$. **Dos asíntotas distintas:** $y=-2$ (derecha) e $y=2$ (izquierda).
+
+**Paso 5 · Monotonía.** $f'(x)=\dfrac{2}{(1-x)^2}$ si $x>0$ y $\dfrac{-2}{(1-x)^2}$ si $x<0$. Decrece en $(-\infty;\ 0)$; crece en $(0;\ 1)$ y $(1;\ +\infty)$. Mínimo en $(0;\ 0)$, anguloso porque $f'(0^-)=-2$ y $f'(0^+)=2$.
+
+**Paso 6 · Gráfica.** $\operatorname{Im}f=(-\infty;\ -2)\cup[0;\ +\infty)$. Comprobación: $f(-1)=1$ y $f(2)=-4$. Aunque lleve $\lvert x\rvert$, **no es simétrica**.
+
+## Pensamiento crítico: ¿pico sin valor absoluto? {.unnumbered}
+
+¿Puede una función tener un punto anguloso sin que aparezcan barras en su fórmula?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+Sí: cualquier función a trozos continua cuyas derivadas laterales no coincidan en la frontera. Por ejemplo, $f(x)=x$ si $x<1$ y $f(x)=1$ si $x\ge1$.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Estudia la continuidad y la monotonía de $f(x)=\begin{cases}x+3 & x<1\\ x^2-2x+5 & x\ge1\end{cases}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Continua en $x=1$ (los tres valores son $4$). Siempre creciente. Anguloso en $x=1$: $f'(1^-)=1$ y $f'(1^+)=0$.
+:::
+
+**2.** Representa $f(x)=\lvert x^2-4x\rvert$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Se refleja el trozo $(0;\ 4)$. Mínimos $(0;\ 0)$ y $(4;\ 0)$, máximo relativo $(2;\ 4)$, $\operatorname{Im}f=[0;\ +\infty)$.
+:::
+
+**3.** Representa $f(x)=x^2-4\lvert x\rvert+3$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Par. Cortes $x=\pm1$, $x=\pm3$ y $(0;\ 3)$. Mínimos $(\pm2;\ -1)$, máximo relativo anguloso $(0;\ 3)$.
+:::
+
+## Repaso rápido
+
+- Cada trozo en su intervalo; en las fronteras, valor y límites laterales.
+- Valor absoluto: escríbelo primero a trozos.
+- Siguiente paso: [problemas PAU y resumen](10-pau-resumen-actividades.qmd).

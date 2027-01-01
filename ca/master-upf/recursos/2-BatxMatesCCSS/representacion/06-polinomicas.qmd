@@ -1,0 +1,128 @@
+---
+title: "Tema 7.6 Funcions polinòmiques"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Representació de funcions"
+filename: 06-polinomicas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Propietats dels polinomis, una cúbica representada pas a pas i com trobar paràmetres a partir d'un extrem, amb applets."
+categories: [representació de funcions, polinomis, paràmetres, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Comencem a ajuntar les peces amb la família més amable: els **polinomis**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què tenen en comú tots els polinomis.
+2. A representar una cúbica **pas a pas**.
+3. A trobar paràmetres a partir d'un extrem.
+:::
+
+## Propietats generals
+
+- Domini $\mathbb{R}$; contínues i derivables a tot $\mathbb{R}$.
+- Sense asímptotes si el grau és 2 o més: branques parabòliques.
+- Només potències parelles (i terme independent): parella. Només potències senars: senar.
+- Un polinomi de grau $n$ té com a màxim $n-1$ extrems relatius.
+
+::: {.callout-tip}
+## Truc visual
+Un grau 3 amb $x^3$ positiu comença a baix a l'esquerra i acaba a dalt a la dreta.
+:::
+
+## Una cúbica, pas a pas: $f(x)=x^3-6x^2+9x$
+
+**Pas 1 · Domini i simetria.** $\mathbb{R}$, contínua. Barreja potències parelles i senars: ni parella ni senar.
+
+**Pas 2 · Talls i signe.** $x(x^2-6x+9)=x(x-3)^2=0$: talls $(0;\ 0)$ i $(3;\ 0)$. $f<0$ si $x<0$; $f>0$ si $x>0$ i $x\neq3$.
+
+**Pas 3 · Branques.** No hi ha asímptotes: $\lim\limits_{x\to+\infty}f=+\infty$ i $\lim\limits_{x\to-\infty}f=-\infty$.
+
+**Pas 4 · Monotonia.** $f'(x)=3x^2-12x+9=3(x-1)(x-3)$. Com que $f'(0)=9>0$, $f'(2)=-3<0$ i $f'(4)=9>0$: creix a $(-\infty;\ 1)\cup(3;\ +\infty)$ i decreix a $(1;\ 3)$.
+
+**Pas 5 · Extrems.** $f(1)=4$: màxim $(1;\ 4)$. $f(3)=0$: mínim $(3;\ 0)$. Comprovació amb $f''(x)=6x-12$: $f''(1)<0$ i $f''(3)>0$.
+
+**Pas 6 · Dibuix.** Marca $(0;\ 0)$, $(1;\ 4)$ i $(3;\ 0)$ i uneix-los respectant la monotonia. A $(3;\ 0)$ la corba toca l'eix i rebota. Com a suport visual, la curvatura canvia a $(2;\ 2)$.
+
+::: {.callout-warning}
+## Compte
+Els extrems es donen amb les **dues coordenades**.
+:::
+
+### Applet · Polinomis pas a pas {.unnumbered}
+
+::: {#panel-conPol .applet-panel data-applet-rep7="conPol"}
+:::
+
+## Trobar paràmetres: «extrem a P» són dues dades
+
+**Enunciat.** Representa $f(x)=x^3+ax^2-x+b$ sabent que té un extrem relatiu a $P(1;\ -3)$.
+
+**Dada 1.** La gràfica passa per $P$: $f(1)=-3\Rightarrow a+b=-3$.
+
+**Dada 2.** En un extrem, la derivada s'anul·la: $f'(x)=3x^2+2ax-1$ i $f'(1)=0\Rightarrow 2+2a=0$.
+
+**Resolem:** $a=-1$, $b=-2$, per tant $f(x)=x^3-x^2-x-2$. Comprovació: $f(1)=-3$.
+
+**Monotonia:** $f'(x)=3x^2-2x-1=0\Rightarrow x=-\dfrac13,\ x=1$. Màxim a $x=-\dfrac13$ amb $f\left(-\dfrac13\right)=-\dfrac{49}{27}\approx-1{,}81$; mínim a $(1;\ -3)$.
+
+**Talls:** eix $Y$ a $(0;\ -2)$. A l'eix $X$, $x=2$ és solució: $f(x)=(x-2)(x^2+x+1)$ i el segon factor no s'anul·la. Únic tall: $(2;\ 0)$.
+
+::: {.callout-warning}
+## Error típic
+Fer servir només una de les dues dades i quedar-se sense equacions.
+:::
+
+### Applet · Trobar a i b {.unnumbered}
+
+::: {#panel-parametros7 .applet-panel data-applet-rep7="parametros7"}
+:::
+
+## Pensament crític: una cúbica sense talls? {.unnumbered}
+
+Pot una cúbica no tallar l'eix $X$? I no tenir extrems?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+Sempre talla l'eix $X$ almenys una vegada: les seves dues branques van en sentits oposats. Sí que pot no tenir extrems, com $x^3+x$, la derivada $3x^2+1$ de la qual no s'anul·la mai.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Representa $f(x)=x^4-2x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Parella. Talls $x=0$ i $x=\pm\sqrt2$. Màxim $(0;\ 0)$, mínims $(\pm1;\ -1)$. Recorregut $[-1;\ +\infty)$.
+:::
+
+**2.** $f(x)=x^3+ax^2+bx$ té un extrem relatiu a $(2;\ -4)$. Troba $a$ i $b$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f(2)=-4\Rightarrow 2a+b=-6$; $f'(2)=0\Rightarrow 4a+b=-12$. $a=-3$, $b=0$.
+:::
+
+**3.** Representa $f(x)=-x^2+4x-3$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Paràbola cap avall, màxim $(2;\ 1)$, talls $(1;\ 0)$, $(3;\ 0)$ i $(0;\ -3)$.
+:::
+
+## Repàs ràpid
+
+- Talls, branques, monotonia i dibuix.
+- «Extrem a $P$» vol dir $f(x_0)=y_0$ i $f'(x_0)=0$.
+- Pas següent: [funcions racionals](07-racionales.qmd).

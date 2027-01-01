@@ -1,0 +1,125 @@
+---
+title: "Tema 7.7 Funcions racionals"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Representació de funcions"
+filename: 07-racionales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Quines asímptotes té una funció racional segons els graus i dos exemples complets amb simetria, resolts pas a pas, amb applet."
+categories: [representació de funcions, funcions racionals, asímptotes, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una funció racional és un **quocient de polinomis**: aquí apareixen les asímptotes.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A predir les asímptotes comparant els **graus**.
+2. A representar una racional **completa**, aprofitant la simetria.
+:::
+
+## Asímptotes segons els graus
+
+Per a $f(x)=\dfrac{P(x)}{Q(x)}$, ja simplificada:
+
+| Asímptota | Quan apareix |
+|:--|:--|
+| Vertical | Als valors que anul·len el denominador |
+| Horitzontal: l'eix $X$ | Grau de dalt més petit que el de baix |
+| Una altra horitzontal | Graus iguals: quocient dels coeficients principals |
+| Cap horitzontal | Grau de dalt més gran que el de baix |
+
+::: {.callout-tip}
+## Clau PAU
+Els graus permeten **predir**, però justifica sempre AV i AH **amb límits**. Per exemple, $\dfrac{3x^2}{x^2-1}$ té AH $y=\dfrac31=3$.
+:::
+
+## Exemple complet: $f(x)=\dfrac{-x^2}{x^2-4}$
+
+**Pas 1 · Simetria.** $f(-x)=\dfrac{-(-x)^2}{(-x)^2-4}=f(x)$: és **parella**. Estudiem $x\ge0$ i al final fem el mirall.
+
+**Pas 2 · Domini i talls.** $x^2-4=0\Rightarrow x=\pm2$: $\operatorname{Dom}f=\mathbb{R}-\{-2;\ 2\}$. Només talla a $(0;\ 0)$.
+
+**Pas 3 · Asímptotes verticals.** A $x=2$ queda $\dfrac{-4}{0}$. Amb el signe de $-x^2$ i de $x^2-4$:
+
+$$
+\lim_{x\to2^-}f=+\infty,\quad\lim_{x\to2^+}f=-\infty,\quad\lim_{x\to-2^-}f=-\infty,\quad\lim_{x\to-2^+}f=+\infty
+$$
+
+**Pas 4 · Asímptota horitzontal.** Mateix grau: $\lim\limits_{x\to\pm\infty}f=-1$. A més, $f(x)-(-1)=\dfrac{-4}{x^2-4}$ és negatiu lluny: les branques exteriors van **per sota** de $y=-1$.
+
+**Pas 5 · Derivada.** Regla del quocient:
+
+$$
+f'(x)=\frac{-2x(x^2-4)-(-x^2)\,2x}{(x^2-4)^2}=\frac{8x}{(x^2-4)^2}
+$$
+
+El denominador és un quadrat, positiu a tot el domini: **el signe de $f'$ és el de $x$**. Decreix a $(-\infty;\ -2)$ i $(-2;\ 0)$; creix a $(0;\ 2)$ i $(2;\ +\infty)$. Mínim relatiu a $(0;\ 0)$.
+
+**Pas 6 · Gràfica.** Dibuixa primer $x\ge0$: surt del mínim, puja al costat de $x=2$; a la dreta de $2$ ve de $-\infty$, creix i s'acosta a $y=-1$ per sota. Després reflecteix. Recorregut: $\operatorname{Im}f=(-\infty;\ -1)\cup[0;\ +\infty)$. Comprovació: $f(3)=f(-3)=-\dfrac95$.
+
+::: {.callout-warning}
+## Error típic
+Fer que la corba **travessi** l'asímptota vertical. I compte: el mínim de $(0;\ 0)$ és **relatiu**, no absolut, perquè hi ha valors més petits que $-1$.
+:::
+
+## Un altre exemple parell: $f(x)=\dfrac{3x^2}{x^2-1}$
+
+- **Domini:** $\mathbb{R}-\{-1;\ 1\}$. **Tall:** $(0;\ 0)$.
+- **Signe:** $f>0$ si $x<-1$ o $x>1$; $f<0$ a $(-1;\ 0)$ i $(0;\ 1)$.
+- **AV:** $x=\pm1$, amb $\lim\limits_{x\to1^-}f=-\infty$ i $\lim\limits_{x\to1^+}f=+\infty$; a $-1$, al revés perquè és parella. **AH:** $y=3$.
+- **Derivada:** $f'(x)=\dfrac{-6x}{(x^2-1)^2}$, signe contrari al de $x$. Creix a $(-\infty;\ -1)$ i $(-1;\ 0)$; decreix a $(0;\ 1)$ i $(1;\ +\infty)$. Màxim relatiu $(0;\ 0)$.
+- **Recorregut:** $\operatorname{Im}f=(-\infty;\ 0]\cup(3;\ +\infty)$.
+
+### Applet · Racionals pas a pas {.unnumbered}
+
+::: {#panel-conRac .applet-panel data-applet-rep7="conRac"}
+:::
+
+## Pensament crític: un màxim més petit que el mínim? {.unnumbered}
+
+A $f(x)=x+\dfrac1x$ el màxim relatiu val $-2$ i el mínim relatiu val $2$. És un error?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+No. «Relatiu» vol dir **comparat amb els punts propers**. Tots dos són en branques diferents, separades per l'asímptota $x=0$.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Representa $f(x)=\dfrac{x^2}{x^2+1}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Parella, $\operatorname{Dom}f=\mathbb{R}$, AH $y=1$ per sota; $f'(x)=\dfrac{2x}{(x^2+1)^2}$: mínim $(0;\ 0)$. Recorregut $[0;\ 1)$.
+:::
+
+**2.** Representa $f(x)=\dfrac{2x+3}{x+1}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+AV $x=-1$, AH $y=2$; $f'(x)=\dfrac{-1}{(x+1)^2}$: decreix a les dues branques. Talls $\left(-\dfrac32;\ 0\right)$ i $(0;\ 3)$.
+:::
+
+**3.** Representa $f(x)=\dfrac{4}{x^2-4x}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+AV $x=0$ i $x=4$, AH $y=0$. $f'(x)=\dfrac{-8(x-2)}{(x^2-4x)^2}$: màxim relatiu $(2;\ -1)$. Recorregut $(-\infty;\ -1]\cup(0;\ +\infty)$.
+:::
+
+## Repàs ràpid
+
+- Els graus prediuen les asímptotes; els límits les justifiquen.
+- En una racional, el denominador de $f'$ sol ser un quadrat: mira el numerador.
+- Pas següent: [exponencials i logarítmiques](08-exponenciales-logaritmicas.qmd).

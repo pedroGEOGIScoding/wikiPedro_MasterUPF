@@ -1,0 +1,140 @@
+---
+title: "Tema 7.2 Dominio y recorrido"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Representación de funciones"
+filename: 02-dominio-recorrido
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Qué puede estropear el dominio, cómo leer dominio y recorrido en una gráfica y un ejemplo a trozos resuelto paso a paso, con applets."
+categories: [representación de funciones, dominio, recorrido, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Antes de dibujar hay que saber **dónde se puede dibujar**. Ese es el primer paso.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La diferencia entre **dominio** y **recorrido**.
+2. Las condiciones que debe cumplir cada familia para existir.
+3. A leer los dos en una gráfica.
+:::
+
+## Dos preguntas distintas
+
+- **Dominio**, $\operatorname{Dom}f$: los valores de $x$ para los que la función existe. Se lee en el **eje $X$**.
+- **Recorrido** o imagen, $\operatorname{Im}f$: los valores que toma $y=f(x)$. Se lee en el **eje $Y$**.
+
+::: {.callout-tip}
+## Truco visual
+**Aplasta** la gráfica contra el eje $X$ y verás el dominio; aplástala contra el eje $Y$ y verás el recorrido.
+:::
+
+::: {.callout-warning}
+## Ojo
+Paréntesis $(\ )$: el extremo **no** entra. Corchete $[\ ]$: el extremo **sí** entra.
+:::
+
+## ¿Qué puede estropear el dominio?
+
+| Tipo de función | Condición para que exista |
+|:--|:--|
+| Polinómica | Ninguna: $\operatorname{Dom}f=\mathbb{R}$ |
+| Racional (un cociente) | El denominador **no** puede valer $0$ |
+| Logarítmica | Lo de dentro del logaritmo debe ser **mayor que** $0$ |
+| Exponencial | Ninguna propia: solo las del exponente |
+| A trozos | La de cada trozo, en el intervalo donde se usa |
+
+::: {.callout-warning}
+## Error típico
+Escribir $\ge0$ en un logaritmo. **El logaritmo de $0$ no existe**: la condición es $>0$.
+:::
+
+### Ejemplo resuelto: $f(x)=\dfrac{6}{x^2-1}$ {.unnumbered}
+
+**Paso 1.** El denominador no puede ser $0$.
+
+**Paso 2.** Buscamos cuándo lo es: $x^2-1=0\Rightarrow x=\pm1$.
+
+**Paso 3.** $\operatorname{Dom}f=\mathbb{R}-\{-1;\ 1\}$.
+
+### Ejemplo resuelto: $f(x)=\log(x-3)$ {.unnumbered}
+
+**Paso 1.** Lo de dentro debe ser positivo. **Paso 2.** $x-3>0\Rightarrow x>3$. **Paso 3.** $\operatorname{Dom}f=(3;\ +\infty)$.
+
+## Dominio y recorrido de una función a trozos
+
+$$
+f(x)=\begin{cases}x-2 & x<-1\\ x^2+1 & -1\le x\le 1\\ -2 & x>2\end{cases}
+$$
+
+El primer trozo es una recta; el segundo, un arco de parábola con los dos extremos incluidos; el tercero, una recta horizontal.
+
+**Paso 1.** Cada trozo es un polinomio: no da problemas dentro de su intervalo.
+
+**Paso 2.** Juntamos los intervalos: $(-\infty;\ -1)\cup[-1;\ 1]\cup(2;\ +\infty)$.
+
+**Paso 3.** Entre $1$ y $2$ no hay ninguna fórmula (y en $x=2$ tampoco). Por tanto, $\operatorname{Dom}f=(-\infty;\ 1]\cup(2;\ +\infty)$.
+
+**Paso 4.** Si $x<-1$, $x-2$ toma todos los valores de $(-\infty;\ -3)$.
+
+**Paso 5.** Si $-1\le x\le1$, $x^2+1$ va desde $1$ (en $x=0$) hasta $2$ (en $x=\pm1$).
+
+**Paso 6.** Si $x>2$, siempre vale $-2$. En total: $\operatorname{Im}f=(-\infty;\ -3)\cup\{-2\}\cup[1;\ 2]$.
+
+### Applet · Aplasta la gráfica {.unnumbered}
+
+::: {#panel-dominio .applet-panel data-applet-rep7="dominio"}
+:::
+
+### Applet · Elige el dominio {.unnumbered}
+
+::: {#panel-quizDom .applet-panel data-applet-rep7="quizDom"}
+:::
+
+## Pensamiento crítico: ¿son la misma función? {.unnumbered}
+
+$f(x)=\dfrac{x^2-1}{x-1}$ y $g(x)=x+1$. Al simplificar $f$ sale $g$. ¿Son iguales?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+No del todo. $g$ existe en $x=1$ y $f$ no: $\operatorname{Dom}f=\mathbb{R}-\{1\}$. Sus gráficas son la misma recta, pero la de $f$ tiene un **hueco** en $(1;\ 2)$. El dominio se calcula **antes** de simplificar.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Halla el dominio de a) $\dfrac{2x}{x^2-5x+6}$, b) $\ln(4-2x)$, c) $e^{\frac{1}{x+1}}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $x^2-5x+6=0\Rightarrow x=2,\ x=3$: $\mathbb{R}-\{2;\ 3\}$. b) $4-2x>0\Rightarrow x<2$: $(-\infty;\ 2)$. c) $x+1\neq0$: $\mathbb{R}-\{-1\}$.
+:::
+
+**2.** Halla el recorrido de $f(x)=-x^2+4x$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Es una parábola hacia abajo con vértice $(2;\ 4)$: $\operatorname{Im}f=(-\infty;\ 4]$.
+:::
+
+**3.** Halla dominio y recorrido de $f(x)=\begin{cases}-3 & x<0\\ x+1 & x\ge0\end{cases}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\operatorname{Dom}f=\mathbb{R}$, $\operatorname{Im}f=\{-3\}\cup[1;\ +\infty)$.
+:::
+
+## Repaso rápido
+
+- Dominio en el eje $X$; recorrido en el eje $Y$.
+- Denominador distinto de $0$; argumento del logaritmo mayor que $0$.
+- Siguiente paso: [cortes, signo y simetría](03-cortes-signo-simetria.qmd).
