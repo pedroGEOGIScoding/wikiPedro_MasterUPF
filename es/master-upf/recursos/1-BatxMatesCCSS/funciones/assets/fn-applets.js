@@ -468,7 +468,7 @@
       if (it.type === 'seg') g.segs.push({ x1: it.x1, y1: it.y1, x2: it.x2, y2: it.y2, color: c || '#2a9d8f', w: it.width || 9,
         op: it.opacity === undefined ? 0.6 : it.opacity, dash: it.dash ? '5 4' : null });
       if (it.type === 'points') (it.pts || []).forEach(function (q) {
-        g.pts.push({ x: q[0], y: q[1], color: it.fill, label: it.labels ? '(' + nice(q[0]) + (MX.COMA ? '; ' : ', ') + nice(q[1]) + ')' : null });
+        g.pts.push({ x: q[0], y: q[1], color: it.fill, open: !!it.open, label: it.labels ? '(' + nice(q[0]) + (MX.COMA ? '; ' : ', ') + nice(q[1]) + ')' : null });
       });
     });
     g.W = MX.ancho(ZONA);
@@ -1178,7 +1178,14 @@
         '<tr><td>' + T('f(x)') + '</td>' + xs.map(function (x) {
           var y = F(x); return '<td>' + (isNaN(y) ? bad('\u2014') : T(nt(y))) + '</td>';
         }).join('') + '</tr></table>';
-      h += plot([{ type: 'fn', f: F }, { type: 'vline', x: c1, color: '#cbd5e1' }, { type: 'vline', x: c2, color: '#cbd5e1' }],
+      /* extremos de cada tramo: relleno si pertenece a la función, hueco si no */
+      var marcas = [];
+      [[c1, f1, f2], [c2, f2, f3]].forEach(function (p) {
+        var izq = safe(p[1], p[0]), der = safe(p[2], p[0]);
+        if (isFinite(izq)) marcas.push({ type: 'points', pts: [[p[0], izq]], fill: '#1a6fc4' });
+        if (isFinite(der) && !(Math.abs(izq - der) < 1e-6)) marcas.push({ type: 'points', pts: [[p[0], der]], fill: '#1a6fc4', open: true });
+      });
+      h += plot([{ type: 'fn', f: F }, { type: 'vline', x: c1, color: '#cbd5e1' }, { type: 'vline', x: c2, color: '#cbd5e1' }].concat(marcas),
         { xmin: -6, xmax: 10, ymin: -6, ymax: 8 });
       return h;
     });
