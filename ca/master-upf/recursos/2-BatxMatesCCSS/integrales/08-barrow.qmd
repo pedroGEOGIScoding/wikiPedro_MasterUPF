@@ -1,0 +1,169 @@
+---
+title: "Tema 8.8 La regla de Barrow"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 08-barrow
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Calcular integrals definides amb una primitiva, amb valor absolut i amb una constant desconeguda."
+categories: [integrals, regla de Barrow, valor absolut, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La **regla de Barrow** uneix les dues parts del tema: per calcular una àrea (integral definida) n'hi ha prou amb una primitiva (integral indefinida).
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Aplicar la **regla de Barrow** pas a pas.
+2. Integrar funcions amb **valor absolut**.
+3. Trobar una **constant** sabent quant val la integral.
+:::
+
+## La regla
+
+::: {.callout-note}
+## Regla de Barrow
+Si $f(x)$ és **contínua** a $[a;\ b]$ i $F(x)$ és una primitiva de $f(x)$, aleshores:
+
+$$\int_a^b f(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a)$$
+:::
+
+La constant d'integració **desapareix** en restar, així que no cal escriure-la:
+
+$$\big(F(b)+k\big)-\big(F(a)+k\big)=F(b)-F(a)$$
+
+### Exemple resolt: $\displaystyle\int_1^5(-2x^2+x-1)\,dx$ {.unnumbered}
+
+**Pas 1. Continuïtat.** És un polinomi: és contínua a $[1;\ 5]$.
+
+**Pas 2. Una primitiva.** $F(x)=-\dfrac{2x^3}{3}+\dfrac{x^2}{2}-x$.
+
+**Pas 3. Valors als límits.** $F(5)=-\dfrac{455}{6}$ i $F(1)=-\dfrac76$.
+
+**Pas 4. Restar.** Primer el límit **de dalt**:
+
+$$F(5)-F(1)=-\frac{455}{6}-\Big(-\frac76\Big)=-\frac{448}{6}=-\frac{224}{3}$$
+
+::: {.callout-tip}
+## Truc
+Escriu $F(a)$ **entre parèntesis** en restar. La majoria dels errors són de signes.
+:::
+
+### Applet · Barrow pas a pas {.unnumbered}
+
+::: {#panel-barrow .applet-panel data-applet-int8="barrow"}
+:::
+
+## Comprovació amb la geometria
+
+$$\int_3^8 5\,dx=\big[5x\big]_3^8=40-15=25\qquad\int_2^5(x-2)\,dx=\Big[\frac{x^2}{2}-2x\Big]_2^5=\frac52-(-2)=\frac92$$
+
+Per a $f(x)=6-2x$ entre $x=-1$ i $x=2$ la regió és un **trapezi** de bases $f(-1)=8$ i $f(2)=2$, i alçada $3$:
+
+$$\int_{-1}^2(6-2x)\,dx=\big[6x-x^2\big]_{-1}^2=8-(-7)=15=\frac{(8+2)\cdot3}{2}$$
+
+## Integrals de diferents tipus
+
+| Tipus | Càlcul |
+|:---|:---|
+| Exponencial | $\displaystyle\int_0^1e^x\,dx=\big[e^x\big]_0^1=e-1$ |
+| Logarítmica | $\displaystyle\int_1^e\frac1x\,dx=\big[\ln x\big]_1^e=1-0=1$ |
+| Falta un factor | $\displaystyle\int_0^2\frac{x}{x^2+1}\,dx=\Big[\frac12\ln(x^2+1)\Big]_0^2=\frac{\ln5}{2}$ |
+| Trigonomètrica | $\displaystyle\int_0^\pi \sin x\,dx=\big[-\cos x\big]_0^\pi=1-(-1)=2$ |
+
+::: {.callout-warning}
+## La continuïtat importa
+Barrow exigeix que $f$ sigui contínua a $[a;\ b]$. Per exemple, **no** es pot aplicar a $\dfrac{1}{x^2}$ a $[-1;\ 1]$, perquè no és contínua a $x=0$.
+:::
+
+## Amb valor absolut
+
+Calcula $\displaystyle\int_1^4\big(2x-\lvert x-2\rvert\big)\,dx$.
+
+**Pas 1. Treure el valor absolut.** El de dins s'anul·la a $x=2$:
+
+$$2x-\lvert x-2\rvert=\begin{cases}3x-2&\text{si }1\leq x<2\\x+2&\text{si }2\leq x\leq4\end{cases}$$
+
+**Pas 2. Partir la integral** al punt $x=2$ i **pas 3. aplicar Barrow** a cada tros:
+
+$$\int_1^2(3x-2)\,dx+\int_2^4(x+2)\,dx=\Big[\frac{3x^2}{2}-2x\Big]_1^2+\Big[\frac{x^2}{2}+2x\Big]_2^4=\frac52+10=\frac{25}{2}$$
+
+**Més exemples:**
+
+$$\int_0^3\lvert x-1\rvert\,dx=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx=\frac12+2=\frac52$$
+
+$$\int_0^3\lvert x^2-4\rvert\,dx=\int_0^2(4-x^2)\,dx+\int_2^3(x^2-4)\,dx=\frac{16}{3}+\frac73=\frac{23}{3}$$
+
+### Applet · Barrow amb valor absolut {.unnumbered}
+
+::: {#panel-vabs .applet-panel data-applet-int8="vabs"}
+:::
+
+## Trobar una constant
+
+Calcula $k$ perquè $\displaystyle\int_0^1k\,(x^2+2)\,dx=1$.
+
+**Pas 1.** La constant surt fora i s'aplica Barrow:
+
+$$k\Big[\frac{x^3}{3}+2x\Big]_0^1=k\Big(\frac13+2\Big)=\frac{7k}{3}$$
+
+**Pas 2.** S'iguala al valor donat: $\dfrac{7k}{3}=1\Rightarrow k=\dfrac37$.
+
+### Applet · Calcula la constant {.unnumbered}
+
+::: {#panel-constante .applet-panel data-applet-int8="constante"}
+:::
+
+## Activitats amb solució
+
+**1.** $\displaystyle\int_1^3(x^2-4x+3)\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$-\dfrac43$
+:::
+
+**2.** $\displaystyle\int_0^1\frac{3x}{x^2+1}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac32\ln2$
+:::
+
+**3.** $\displaystyle\int_0^2e^{2x}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac{e^4-1}{2}$
+:::
+
+**4.** $\displaystyle\int_1^4\sqrt{x}\,dx$ i $\displaystyle\int_{-1}^2\lvert x\rvert\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac{14}{3}$ i $\dfrac52$
+:::
+
+**5.** Troba $a>0$ tal que $\displaystyle\int_0^a(2x+1)\,dx=6$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$a^2+a=6$ té les solucions $a=2$ i $a=-3$; com que $a>0$, és $a=2$.
+:::
+
+## Repàs ràpid
+
+- Continuïtat, primitiva, valors als límits i resta: $F(b)-F(a)$.
+- Amb valor absolut: partir on s'anul·la el de dins.
+- Pas següent: [àrea entre una corba i l'eix X](09-area-eje-x.qmd).

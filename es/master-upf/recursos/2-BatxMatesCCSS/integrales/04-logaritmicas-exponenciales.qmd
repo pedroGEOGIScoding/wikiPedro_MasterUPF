@@ -1,0 +1,167 @@
+---
+title: "Tema 8.4 Integrales logarítmicas y exponenciales"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 04-logaritmicas-exponenciales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Los tipos f'/f, e^f·f' y a^f·f', cómo reconocerlos y completar el factor, con un ejercicio de PAU."
+categories: [integrales, logaritmos, exponenciales, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+¿Qué pasa con la regla de las potencias cuando el exponente es $-1$? Aparece el **logaritmo**. Y la **exponencial** es la función más cómoda de integrar: se queda como está.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Reconocer el tipo **logarítmico** $\dfrac{f'}{f}$.
+2. Integrar **exponenciales** de base $e$ y de base $a$.
+3. Calcular la primitiva que **pasa por un punto**.
+:::
+
+## Tipo logarítmico
+
+::: {.callout-note}
+## Reglas
+Si **arriba está la derivada de abajo**, la integral es el logaritmo del valor absoluto del denominador:
+
+$$\int\frac1x\,dx=\ln\lvert x\rvert+k\qquad\qquad\int\frac{f'(x)}{f(x)}\,dx=\ln\lvert f(x)\rvert+k$$
+:::
+
+El **valor absoluto** aparece porque no existen logaritmos de números negativos, y la función $\dfrac1x$ sí está definida para $x<0$.
+
+### Ejemplos resueltos {.unnumbered}
+
+**a)** La derivada de $2x+3$ es $2$, que ya está arriba:
+
+$$\int\frac{2}{2x+3}\,dx=\ln\lvert 2x+3\rvert+k$$
+
+**b)** La derivada de $1-2x^2$ es $-4x$. Arriba hay $5x$: sacamos el $5$ y completamos con $-4$:
+
+$$\int\frac{5x}{1-2x^2}\,dx=-\frac54\int\frac{-4x}{1-2x^2}\,dx=-\frac54\ln\lvert 1-2x^2\rvert+k$$
+
+**c)** La derivada de $x^3+1$ es $3x^2$: falta el $3$.
+
+$$\int\frac{x^2}{x^3+1}\,dx=\frac13\int\frac{3x^2}{x^3+1}\,dx=\frac13\ln\lvert x^3+1\rvert+k$$
+
+**d)** Aquí el «denominador» es $\ln x$ y su derivada es $\dfrac1x$:
+
+$$\int\frac{1}{x\ln x}\,dx=\int\frac{1/x}{\ln x}\,dx=\ln\lvert\ln x\rvert+k$$
+
+### Applet · Integrales logarítmicas {.unnumbered}
+
+::: {#panel-logaritmo .applet-panel data-applet-int8="logaritmo"}
+:::
+
+::: {.callout-warning}
+## Se parecen, pero no son iguales
+
+| Integral | Qué se ve | Resultado |
+|:---|:---|:---|
+| $\displaystyle\int\frac{2x}{x^2+1}dx$ | arriba, la derivada de abajo: logaritmo | $\ln(x^2+1)+k$ |
+| $\displaystyle\int\frac{2x}{(x^2+1)^2}dx$ | denominador elevado a $2$: potencial | $-\dfrac{1}{x^2+1}+k$ |
+| $\displaystyle\int\frac{1}{x^2+1}dx$ | falta $2x$: arco tangente | $\operatorname{arctg}\,x+k$ |
+:::
+
+## Exponenciales
+
+::: {.callout-note}
+## Reglas
+
+$$\int e^x\,dx=e^x+k\qquad\qquad\int e^{f(x)}f'(x)\,dx=e^{f(x)}+k$$
+
+$$\int a^x\,dx=\frac{a^x}{\ln a}+k\qquad\qquad\int a^{f(x)}f'(x)\,dx=\frac{a^{f(x)}}{\ln a}+k$$
+:::
+
+Con base $a$ se **divide por $\ln a$**. Con base $e$ no hace falta, porque $\ln e=1$.
+
+### Ejemplos resueltos {.unnumbered}
+
+$$\int 2^x\,dx=\frac{2^x}{\ln2}+k\qquad\qquad\int 2^{3x^2-2}\cdot6x\,dx=\frac{2^{3x^2-2}}{\ln2}+k$$
+
+**a)** Falta un $3$:
+
+$$\int e^{3x}\,dx=\frac13\int e^{3x}\cdot3\,dx=\frac{e^{3x}}{3}+k$$
+
+**b)** Falta un $3$ y sobra un $5$:
+
+$$\int 5x^2e^{x^3}\,dx=\frac53\int e^{x^3}\cdot3x^2\,dx=\frac53e^{x^3}+k$$
+
+**c)** Base $7$: falta un $-\dfrac12$, que es la derivada del exponente.
+
+$$\int 7^{-x/2}\,dx=-2\int 7^{-x/2}\cdot\Big(-\frac12\Big)dx=-\frac{2\cdot7^{-x/2}}{\ln7}+k$$
+
+::: {.callout-warning}
+## Atención
+$\displaystyle\int e^{x^2}dx$ **no es inmediata**: faltaría el factor $2x$, que lleva $x$ y no se puede introducir.
+:::
+
+### Applet · Integrales exponenciales {.unnumbered}
+
+::: {#panel-expo .applet-panel data-applet-int8="expo"}
+:::
+
+## PAU: la primitiva que pasa por un punto
+
+::: {.callout-note}
+## PAU Cataluña · septiembre 2000 (modelo antiguo)
+Encuentra la primitiva de $f(x)=e^{-x/2}$ cuya gráfica pasa por el punto $(0;\ 3)$.
+:::
+
+**Paso 1. Todas las primitivas.** La derivada del exponente es $-\dfrac12$:
+
+$$F(x)=\int e^{-x/2}dx=-2\int e^{-x/2}\Big(-\frac12\Big)dx=-2e^{-x/2}+k$$
+
+**Paso 2. Imponer el punto.** La gráfica pasa por $(0;\ 3)$, es decir, $F(0)=3$:
+
+$$-2e^0+k=3\;\Rightarrow\;-2+k=3\;\Rightarrow\;k=5$$
+
+**Paso 3. Respuesta.**
+
+$$F(x)=-2e^{-x/2}+5$$
+
+## Actividades con solución
+
+**1.** $\displaystyle\int e^{x+1}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$e^{x+1}+k$
+:::
+
+**2.** $\displaystyle\int\frac{7}{x+3}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$7\ln\lvert x+3\rvert+k$
+:::
+
+**3.** $\displaystyle\int\frac{x}{x^2+5}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac12\ln(x^2+5)+k$
+:::
+
+**4.** $\displaystyle\int x\,e^{x^2}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac12\displaystyle\int e^{x^2}\cdot2x\,dx=\dfrac12e^{x^2}+k$
+:::
+
+## Repaso rápido
+
+- $\dfrac{f'}{f}$ → $\ln\lvert f\rvert$.
+- $e^f f'$ → $e^f$; $a^f f'$ → $\dfrac{a^f}{\ln a}$.
+- Siguiente paso: [trigonométricas y tipo arco](05-trigonometricas-arco.qmd).

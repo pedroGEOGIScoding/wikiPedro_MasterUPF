@@ -1,0 +1,108 @@
+---
+title: "Tema 8.7 La integral definida: el problema de l'àrea"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 07-integral-definida
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Dels rectangles a la integral definida, les seves propietats i exemples amb figures geomètriques."
+categories: [integrals, integral definida, àrees, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Sabem calcular àrees de rectangles i triangles. Però, com es calcula l'àrea que queda **sota una corba**?
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La idea d'aproximar una àrea amb **rectangles**.
+2. Què és la **integral definida**.
+3. Les seves **propietats**.
+:::
+
+## El problema de l'àrea
+
+Quant mesura l'àrea entre la gràfica de $f(x)=\dfrac{x^2}{2}+1$, l'eix $X$ i les rectes $x=0$ i $x=2$?
+
+**Pas 1.** Partim l'interval $[0;\ 2]$ en $4$ trossos d'amplada $0{,}5$.
+
+**Pas 2.** Amb rectangles **per sota** de la corba, la suma és $2{,}875$: és més petita que l'àrea.
+
+**Pas 3.** Amb rectangles **per sobre**, la suma és $3{,}875$: és més gran que l'àrea.
+
+**Pas 4.** Com més estrets són els rectangles, més s'acosten les dues sumes a un mateix nombre: $\dfrac{10}{3}\approx3{,}3333$.
+
+### Applet · Rectangles cada vegada més estrets {.unnumbered}
+
+::: {#panel-riemann .applet-panel data-applet-int8="riemann"}
+:::
+
+## Definició
+
+::: {.callout-note}
+## Integral definida
+Sigui $f(x)$ contínua i **positiva** a $[a;\ b]$. La **integral definida** de $f$ entre $a$ i $b$ és l'àrea de la regió limitada per la gràfica, l'eix $X$ i les rectes $x=a$ i $x=b$:
+
+$$\text{Àrea}=\int_a^b f(x)\,dx$$
+
+$a$ és el **límit inferior** i $b$ el **límit superior** d'integració.
+:::
+
+Si la funció pren valors negatius, la integral definida **resta** les parts que queden sota l'eix. És una àrea «amb signe».
+
+::: {.callout-warning}
+## No ho confonguis
+La integral **indefinida** és una família de funcions, $F(x)+k$. La integral **definida** és un **nombre**.
+:::
+
+## Integrals que es calculen amb geometria
+
+**a) Un rectangle.** Alçada $5$ i base $8-3=5$:
+
+$$\int_3^8 5\,dx=5\cdot5=25$$
+
+**b) Un triangle.** La recta $y=x-2$ entre $x=2$ i $x=5$ forma un triangle de base $3$ i alçada $3$:
+
+$$\int_2^5(x-2)\,dx=\frac{3\cdot3}{2}=\frac92$$
+
+## Propietats
+
+| Propietat | Fórmula |
+|:---|:---|
+| 1. Límits iguals: no hi ha àrea | $\displaystyle\int_a^a f=0$ |
+| 2. Signe: si $f\geq0$ la integral és $\geq0$; si $f\leq0$, és $\leq0$ (amb $a<b$) |  |
+| 3. Additivitat: es pot partir l'interval | $\displaystyle\int_a^b f=\int_a^c f+\int_c^b f$ |
+| 4. Intercanviar els límits canvia el signe | $\displaystyle\int_b^a f=-\int_a^b f$ |
+| 5. Suma i resta | $\displaystyle\int_a^b(f\pm g)=\int_a^b f\pm\int_a^b g$ |
+| 6. Producte per un nombre | $\displaystyle\int_a^b kf=k\int_a^b f$ |
+| 7. Comparació: si $f\leq g$ a $[a;\ b]$ | $\displaystyle\int_a^b f\leq\int_a^b g$ |
+
+### Exemple resolt {.unnumbered}
+
+Sabem que $\displaystyle\int_0^2 f=5$, $\displaystyle\int_2^6 f=-3$ i $\displaystyle\int_0^2 g=4$.
+
+**a) Additivitat:** $\displaystyle\int_0^6 f=\int_0^2 f+\int_2^6 f=5+(-3)=2$.
+
+**b) Intercanvi de límits:** $\displaystyle\int_6^2 f=-(-3)=3$.
+
+**c) Combinació:** $\displaystyle\int_0^2(3f-2g)=3\cdot5-2\cdot4=7$.
+
+**d) Límits iguals:** $\displaystyle\int_2^2 f=0$.
+
+Com que la integral entre $2$ i $6$ és negativa, $f$ queda per sota de l'eix $X$ almenys en una part d'aquest interval.
+
+### Applet · Fes servir les propietats {.unnumbered}
+
+::: {#panel-quizProp .applet-panel data-applet-int8="quizProp"}
+:::
+
+## Repàs ràpid
+
+- La integral definida és un nombre: una àrea amb signe.
+- Es pot partir l'interval i treure els nombres a fora.
+- Pas següent: [la regla de Barrow](08-barrow.qmd).

@@ -1,0 +1,169 @@
+---
+title: "Topic 8.8 Barrow's rule"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Integrals"
+filename: 08-barrow
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Evaluating definite integrals with an antiderivative, with absolute values and with an unknown constant."
+categories: [integrals, Barrow's rule, absolute value, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+**Barrow's rule** (the fundamental theorem of calculus) joins the two halves of the topic: to find an area (definite integral) all we need is an antiderivative (indefinite integral).
+
+::: {.callout-important}
+## What you will learn here
+
+1. To apply **Barrow's rule** step by step.
+2. To integrate functions with **absolute values**.
+3. To find a **constant** when the value of the integral is known.
+:::
+
+## The rule
+
+::: {.callout-note}
+## Barrow's rule
+If $f(x)$ is **continuous** on $[a,\ b]$ and $F(x)$ is an antiderivative of $f(x)$, then:
+
+$$\int_a^b f(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a)$$
+:::
+
+The constant of integration **cancels out** when subtracting, so there is no need to write it:
+
+$$\big(F(b)+k\big)-\big(F(a)+k\big)=F(b)-F(a)$$
+
+### Worked example: $\displaystyle\int_1^5(-2x^2+x-1)\,dx$ {.unnumbered}
+
+**Step 1. Continuity.** It is a polynomial: it is continuous on $[1,\ 5]$.
+
+**Step 2. An antiderivative.** $F(x)=-\dfrac{2x^3}{3}+\dfrac{x^2}{2}-x$.
+
+**Step 3. Values at the limits.** $F(5)=-\dfrac{455}{6}$ and $F(1)=-\dfrac76$.
+
+**Step 4. Subtract.** The **upper** limit first:
+
+$$F(5)-F(1)=-\frac{455}{6}-\Big(-\frac76\Big)=-\frac{448}{6}=-\frac{224}{3}$$
+
+::: {.callout-tip}
+## Tip
+Write $F(a)$ **in brackets** when subtracting. Most mistakes are sign mistakes.
+:::
+
+### Applet · Barrow step by step {.unnumbered}
+
+::: {#panel-barrow .applet-panel data-applet-int8="barrow"}
+:::
+
+## Checking with geometry
+
+$$\int_3^8 5\,dx=\big[5x\big]_3^8=40-15=25\qquad\int_2^5(x-2)\,dx=\Big[\frac{x^2}{2}-2x\Big]_2^5=\frac52-(-2)=\frac92$$
+
+For $f(x)=6-2x$ between $x=-1$ and $x=2$ the region is a **trapezium** with parallel sides $f(-1)=8$ and $f(2)=2$, and width $3$:
+
+$$\int_{-1}^2(6-2x)\,dx=\big[6x-x^2\big]_{-1}^2=8-(-7)=15=\frac{(8+2)\cdot3}{2}$$
+
+## Integrals of different types
+
+| Type | Calculation |
+|:---|:---|
+| Exponential | $\displaystyle\int_0^1e^x\,dx=\big[e^x\big]_0^1=e-1$ |
+| Logarithmic | $\displaystyle\int_1^e\frac1x\,dx=\big[\ln x\big]_1^e=1-0=1$ |
+| Missing factor | $\displaystyle\int_0^2\frac{x}{x^2+1}\,dx=\Big[\frac12\ln(x^2+1)\Big]_0^2=\frac{\ln5}{2}$ |
+| Trigonometric | $\displaystyle\int_0^\pi \sin x\,dx=\big[-\cos x\big]_0^\pi=1-(-1)=2$ |
+
+::: {.callout-warning}
+## Continuity matters
+Barrow's rule requires $f$ to be continuous on $[a,\ b]$. For example, it **cannot** be applied to $\dfrac{1}{x^2}$ on $[-1,\ 1]$, because it is not continuous at $x=0$.
+:::
+
+## With absolute values
+
+Find $\displaystyle\int_1^4\big(2x-\lvert x-2\rvert\big)\,dx$.
+
+**Step 1. Remove the absolute value.** The inside is zero at $x=2$:
+
+$$2x-\lvert x-2\rvert=\begin{cases}3x-2&\text{if }1\leq x<2\\x+2&\text{if }2\leq x\leq4\end{cases}$$
+
+**Step 2. Split the integral** at $x=2$ and **step 3. apply Barrow** to each part:
+
+$$\int_1^2(3x-2)\,dx+\int_2^4(x+2)\,dx=\Big[\frac{3x^2}{2}-2x\Big]_1^2+\Big[\frac{x^2}{2}+2x\Big]_2^4=\frac52+10=\frac{25}{2}$$
+
+**More examples:**
+
+$$\int_0^3\lvert x-1\rvert\,dx=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx=\frac12+2=\frac52$$
+
+$$\int_0^3\lvert x^2-4\rvert\,dx=\int_0^2(4-x^2)\,dx+\int_2^3(x^2-4)\,dx=\frac{16}{3}+\frac73=\frac{23}{3}$$
+
+### Applet · Barrow with absolute values {.unnumbered}
+
+::: {#panel-vabs .applet-panel data-applet-int8="vabs"}
+:::
+
+## Finding a constant
+
+Find $k$ so that $\displaystyle\int_0^1k\,(x^2+2)\,dx=1$.
+
+**Step 1.** Take the constant out and apply Barrow:
+
+$$k\Big[\frac{x^3}{3}+2x\Big]_0^1=k\Big(\frac13+2\Big)=\frac{7k}{3}$$
+
+**Step 2.** Set it equal to the given value: $\dfrac{7k}{3}=1\Rightarrow k=\dfrac37$.
+
+### Applet · Find the constant {.unnumbered}
+
+::: {#panel-constante .applet-panel data-applet-int8="constante"}
+:::
+
+## Exercises with solutions
+
+**1.** $\displaystyle\int_1^3(x^2-4x+3)\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$-\dfrac43$
+:::
+
+**2.** $\displaystyle\int_0^1\frac{3x}{x^2+1}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac32\ln2$
+:::
+
+**3.** $\displaystyle\int_0^2e^{2x}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac{e^4-1}{2}$
+:::
+
+**4.** $\displaystyle\int_1^4\sqrt{x}\,dx$ and $\displaystyle\int_{-1}^2\lvert x\rvert\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac{14}{3}$ and $\dfrac52$
+:::
+
+**5.** Find $a>0$ such that $\displaystyle\int_0^a(2x+1)\,dx=6$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$a^2+a=6$ has the solutions $a=2$ and $a=-3$; since $a>0$, $a=2$.
+:::
+
+## Quick review
+
+- Continuity, antiderivative, values at the limits and subtract: $F(b)-F(a)$.
+- With absolute values: split where the inside is zero.
+- Next step: [area between a curve and the X axis](09-area-eje-x.qmd).

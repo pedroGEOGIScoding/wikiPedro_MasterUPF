@@ -1,0 +1,169 @@
+---
+title: "Topic 8.5 Trigonometric and inverse trigonometric integrals"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Integrals"
+filename: 05-trigonometricas-arco
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Sine, cosine, tangent, arc sine and arc tangent, with the “1+” and “1−” trick, and how to decide the type."
+categories: [integrals, trigonometry, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+With trigonometric functions the idea is the same: read the table of derivatives **backwards** and supply the missing derivative.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To integrate **sines, cosines** and $1/\cos^2$.
+2. To recognise **arc sine** and **arc tangent** integrals.
+3. To **decide the type** of an integral before starting.
+:::
+
+## Trigonometric integrals
+
+::: {.callout-note}
+## Rules
+
+$$\int \sin f\cdot f'\,dx=-\cos f+k\qquad\int\cos f\cdot f'\,dx=\sin f+k$$
+
+$$\int\frac{f'}{\cos^2 f}\,dx=\int(1+\tan^2 f)\,f'\,dx=\tan f+k$$
+:::
+
+### Worked examples {.unnumbered}
+
+**a)** $\displaystyle\int \sin(x+2)\,dx$. The derivative of $x+2$ is $1$: nothing is missing.
+
+$$=-\cos(x+2)+k$$
+
+**b)** $\displaystyle\int\cos 2x\,dx$. A $2$ is missing:
+
+$$=\frac12\int\cos2x\cdot2\,dx=\frac{\sin\,2x}{2}+k$$
+
+$$\int 3\,\sin(2x+1)\,dx=-\frac32\cos(2x+1)+k\qquad\int x\cos x^2\,dx=\frac{\sin\,x^2}{2}+k$$
+
+$$\int\frac{\cos(\ln 3x)}{x}\,dx=\sin(\ln 3x)+k$$
+
+$$\int\big[1+\tan^2(2-x)\big]dx=-\tan(2-x)+k$$
+
+### Applet · Trigonometric integrals {.unnumbered}
+
+::: {#panel-trig .applet-panel data-applet-int8="trig"}
+:::
+
+## Arc sine type
+
+::: {.callout-note}
+## Rule
+
+$$\int\frac{f'(x)}{\sqrt{1-f(x)^2}}\,dx=\arcsin\,f(x)+k$$
+:::
+
+**a)** Since $25x^2=(5x)^2$, we have $f(x)=5x$ and $f'(x)=5$:
+
+$$\int\frac{5}{\sqrt{1-(5x)^2}}\,dx=\arcsin\,5x+k$$
+
+**b)** Here $f(x)=2x$: keep inside the $2$ we need.
+
+$$\int\frac{3}{\sqrt{1-4x^2}}\,dx=\frac32\int\frac{2}{\sqrt{1-(2x)^2}}\,dx=\frac32\,\arcsin\,2x+k$$
+
+### When there is no $1$: the type with $a^2$ {.unnumbered}
+
+Find $\displaystyle\int\frac{dx}{\sqrt{9-(x-1)^2}}$.
+
+**Step 1.** Take $9$ out as a common factor inside the root to get a "$1-$":
+
+$$\int\frac{dx}{\sqrt{9\Big(1-\dfrac{(x-1)^2}{9}\Big)}}=\frac13\int\frac{dx}{\sqrt{1-\Big(\dfrac{x-1}{3}\Big)^2}}$$
+
+**Step 2.** $f(x)=\dfrac{x-1}{3}$ and $f'(x)=\dfrac13$: it is an arc sine integral.
+
+**Step 3.** The $\dfrac13$ outside is exactly the derivative we need:
+
+$$\int\frac{1/3}{\sqrt{1-\Big(\dfrac{x-1}{3}\Big)^2}}\,dx=\arcsin\,\frac{x-1}{3}+k$$
+
+::: {.callout-tip}
+## General formula
+
+$$\int\frac{f'(x)}{\sqrt{a^2-f(x)^2}}\,dx=\arcsin\,\frac{f(x)}{a}+k$$
+:::
+
+For example, with $a=2$ and $f(x)=2x+1$:
+
+$$\int\frac{dx}{\sqrt{4-(2x+1)^2}}=\frac12\,\arcsin\,\frac{2x+1}{2}+k$$
+
+## Arc tangent type
+
+::: {.callout-note}
+## Rule
+
+$$\int\frac{f'(x)}{1+f(x)^2}\,dx=\arctan\,f(x)+k$$
+:::
+
+$$\int\frac{dx}{1+(x-3)^2}=\arctan(x-3)+k$$
+
+$$\int\frac{x}{1+x^4}\,dx=\frac12\int\frac{2x}{1+(x^2)^2}\,dx=\frac12\,\arctan\,x^2+k$$
+
+If the denominator is $a^2+f(x)^2$, take out $a^2$ as a common factor to get the "$1+$":
+
+$$\int\frac{dx}{4+x^2}=\frac14\int\frac{dx}{1+\big(\frac x2\big)^2}=\frac12\int\frac{1/2}{1+\big(\frac x2\big)^2}\,dx=\frac12\,\arctan\,\frac x2+k$$
+
+$$\int\frac{dx}{1+9x^2}=\frac13\int\frac{3}{1+(3x)^2}\,dx=\frac13\,\arctan\,3x+k$$
+
+### Applet · Arc tangent and arc sine {.unnumbered}
+
+::: {#panel-arco .applet-panel data-applet-int8="arco"}
+:::
+
+## Strategy: which type is it?
+
+| If you see… | Try… | Example |
+|:---|:---|:---|
+| A power of $f$ and something like $f'$ | Power | $\int x(x^2+1)^3dx$ |
+| The top is almost the derivative of the bottom | Logarithmic | $\int\dfrac{x}{x^2+5}dx$ |
+| A power in the denominator | Power | $\int\dfrac{x}{(x^2+5)^3}dx$ |
+| A polynomial over a power of $x$ | Divide term by term | $\int\dfrac{x^2+1}{x}dx$ |
+| $e$ or $a$ to the power of a function | Exponential | $\int x\,e^{x^2}dx$ |
+| Sine or cosine of a function | Trigonometric | $\int\cos 3x\,dx$ |
+| "$1+$ square" or root of "$1-$ square" | Inverse trigonometric | $\int\dfrac{dx}{1+9x^2}$ |
+
+### Applet · Recognise the type {.unnumbered}
+
+::: {#panel-quizTipo .applet-panel data-applet-int8="quizTipo"}
+:::
+
+## Exercises with solutions
+
+**1.** $\displaystyle\int \sin\,2x\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$-\dfrac{\cos 2x}{2}+k$
+:::
+
+**2.** $\displaystyle\int\frac{x}{1+9x^4}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$f(x)=3x^2,\ f'(x)=6x$: $\dfrac16\,\arctan\,3x^2+k$
+:::
+
+**3.** Find the antiderivative of $f(x)=\dfrac{1}{\sqrt{1-x^2}}$ that is zero at $x=0$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$F(x)=\arcsin\,x+k,\quad F(0)=0\Rightarrow k=0.$
+:::
+
+## Quick review
+
+- $\sin\to-\cos$ and $\cos\to\sin$ (always with $f'$).
+- In inverse trigonometric types, first get the "$1+$" or "$1-$".
+- Next step: [antiderivatives with conditions](06-condiciones.qmd).

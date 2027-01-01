@@ -1,0 +1,169 @@
+---
+title: "Tema 8.5 Integrales trigonométricas y de tipo arco"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 05-trigonometricas-arco
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Seno, coseno, tangente, arco seno y arco tangente, con el truco del «1+» y el «1−», y cómo decidir el tipo."
+categories: [integrales, trigonometría, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Con las funciones trigonométricas se sigue la misma idea: leer la tabla de derivadas **al revés** y completar la derivada que falte.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Integrar **senos, cosenos** y $1/\cos^2$.
+2. Reconocer las integrales de **arco seno** y **arco tangente**.
+3. **Decidir de qué tipo** es una integral antes de empezar.
+:::
+
+## Trigonométricas
+
+::: {.callout-note}
+## Reglas
+
+$$\int \operatorname{sen} f\cdot f'\,dx=-\cos f+k\qquad\int\cos f\cdot f'\,dx=\operatorname{sen} f+k$$
+
+$$\int\frac{f'}{\cos^2 f}\,dx=\int(1+\operatorname{tg}^2 f)\,f'\,dx=\operatorname{tg} f+k$$
+:::
+
+### Ejemplos resueltos {.unnumbered}
+
+**a)** $\displaystyle\int \operatorname{sen}(x+2)\,dx$. La derivada de $x+2$ es $1$: ya está completa.
+
+$$=-\cos(x+2)+k$$
+
+**b)** $\displaystyle\int\cos 2x\,dx$. Falta un $2$:
+
+$$=\frac12\int\cos2x\cdot2\,dx=\frac{\operatorname{sen}\,2x}{2}+k$$
+
+$$\int 3\,\operatorname{sen}(2x+1)\,dx=-\frac32\cos(2x+1)+k\qquad\int x\cos x^2\,dx=\frac{\operatorname{sen}\,x^2}{2}+k$$
+
+$$\int\frac{\cos(\ln 3x)}{x}\,dx=\operatorname{sen}(\ln 3x)+k$$
+
+$$\int\big[1+\operatorname{tg}^2(2-x)\big]dx=-\operatorname{tg}(2-x)+k$$
+
+### Applet · Integrales trigonométricas {.unnumbered}
+
+::: {#panel-trig .applet-panel data-applet-int8="trig"}
+:::
+
+## Tipo arco seno
+
+::: {.callout-note}
+## Regla
+
+$$\int\frac{f'(x)}{\sqrt{1-f(x)^2}}\,dx=\operatorname{arcsen}\,f(x)+k$$
+:::
+
+**a)** Como $25x^2=(5x)^2$, tenemos $f(x)=5x$ y $f'(x)=5$:
+
+$$\int\frac{5}{\sqrt{1-(5x)^2}}\,dx=\operatorname{arcsen}\,5x+k$$
+
+**b)** Aquí $f(x)=2x$: dejamos dentro el $2$ que necesitamos.
+
+$$\int\frac{3}{\sqrt{1-4x^2}}\,dx=\frac32\int\frac{2}{\sqrt{1-(2x)^2}}\,dx=\frac32\,\operatorname{arcsen}\,2x+k$$
+
+### Cuando no hay un $1$: el tipo con $a^2$ {.unnumbered}
+
+Calcula $\displaystyle\int\frac{dx}{\sqrt{9-(x-1)^2}}$.
+
+**Paso 1.** Sacamos factor común $9$ dentro de la raíz para conseguir un «$1-$»:
+
+$$\int\frac{dx}{\sqrt{9\Big(1-\dfrac{(x-1)^2}{9}\Big)}}=\frac13\int\frac{dx}{\sqrt{1-\Big(\dfrac{x-1}{3}\Big)^2}}$$
+
+**Paso 2.** $f(x)=\dfrac{x-1}{3}$ y $f'(x)=\dfrac13$: es de tipo arco seno.
+
+**Paso 3.** El $\dfrac13$ que está fuera es justo la derivada que hace falta:
+
+$$\int\frac{1/3}{\sqrt{1-\Big(\dfrac{x-1}{3}\Big)^2}}\,dx=\operatorname{arcsen}\,\frac{x-1}{3}+k$$
+
+::: {.callout-tip}
+## Fórmula general
+
+$$\int\frac{f'(x)}{\sqrt{a^2-f(x)^2}}\,dx=\operatorname{arcsen}\,\frac{f(x)}{a}+k$$
+:::
+
+Por ejemplo, con $a=2$ y $f(x)=2x+1$:
+
+$$\int\frac{dx}{\sqrt{4-(2x+1)^2}}=\frac12\,\operatorname{arcsen}\,\frac{2x+1}{2}+k$$
+
+## Tipo arco tangente
+
+::: {.callout-note}
+## Regla
+
+$$\int\frac{f'(x)}{1+f(x)^2}\,dx=\operatorname{arctg}\,f(x)+k$$
+:::
+
+$$\int\frac{dx}{1+(x-3)^2}=\operatorname{arctg}(x-3)+k$$
+
+$$\int\frac{x}{1+x^4}\,dx=\frac12\int\frac{2x}{1+(x^2)^2}\,dx=\frac12\,\operatorname{arctg}\,x^2+k$$
+
+Si el denominador es $a^2+f(x)^2$, se saca $a^2$ como factor común para conseguir el «$1+$»:
+
+$$\int\frac{dx}{4+x^2}=\frac14\int\frac{dx}{1+\big(\frac x2\big)^2}=\frac12\int\frac{1/2}{1+\big(\frac x2\big)^2}\,dx=\frac12\,\operatorname{arctg}\,\frac x2+k$$
+
+$$\int\frac{dx}{1+9x^2}=\frac13\int\frac{3}{1+(3x)^2}\,dx=\frac13\,\operatorname{arctg}\,3x+k$$
+
+### Applet · Arco tangente y arco seno {.unnumbered}
+
+::: {#panel-arco .applet-panel data-applet-int8="arco"}
+:::
+
+## Estrategia: ¿de qué tipo es?
+
+| Si ves… | Prueba con… | Ejemplo |
+|:---|:---|:---|
+| Una potencia de $f$ y algo parecido a $f'$ | Potencial | $\int x(x^2+1)^3dx$ |
+| Arriba, casi la derivada de abajo | Logarítmica | $\int\dfrac{x}{x^2+5}dx$ |
+| Denominador elevado a una potencia | Potencial | $\int\dfrac{x}{(x^2+5)^3}dx$ |
+| Un polinomio entre una potencia de $x$ | Dividir término a término | $\int\dfrac{x^2+1}{x}dx$ |
+| $e$ o $a$ elevado a una función | Exponencial | $\int x\,e^{x^2}dx$ |
+| Seno o coseno de una función | Trigonométrica | $\int\cos 3x\,dx$ |
+| «$1+$ cuadrado» o raíz de «$1-$ cuadrado» | Tipo arco | $\int\dfrac{dx}{1+9x^2}$ |
+
+### Applet · Reconoce el tipo {.unnumbered}
+
+::: {#panel-quizTipo .applet-panel data-applet-int8="quizTipo"}
+:::
+
+## Actividades con solución
+
+**1.** $\displaystyle\int \operatorname{sen}\,2x\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$-\dfrac{\cos 2x}{2}+k$
+:::
+
+**2.** $\displaystyle\int\frac{x}{1+9x^4}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f(x)=3x^2,\ f'(x)=6x$: $\dfrac16\,\operatorname{arctg}\,3x^2+k$
+:::
+
+**3.** Calcula la primitiva de $f(x)=\dfrac{1}{\sqrt{1-x^2}}$ que se anula en $x=0$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$F(x)=\operatorname{arcsen}\,x+k,\quad F(0)=0\Rightarrow k=0.$
+:::
+
+## Repaso rápido
+
+- $\operatorname{sen}\to-\cos$ y $\cos\to\operatorname{sen}$ (siempre con $f'$).
+- En las de tipo arco, primero hay que conseguir el «$1+$» o el «$1-$».
+- Siguiente paso: [primitivas con condiciones](06-condiciones.qmd).

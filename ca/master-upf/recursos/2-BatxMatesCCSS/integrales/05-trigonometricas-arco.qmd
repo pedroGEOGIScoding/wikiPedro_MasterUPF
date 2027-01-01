@@ -1,0 +1,169 @@
+---
+title: "Tema 8.5 Integrals trigonomètriques i de tipus arc"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 05-trigonometricas-arco
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Sinus, cosinus, tangent, arc sinus i arc tangent, amb el truc de l'«1+» i l'«1−», i com decidir el tipus."
+categories: [integrals, trigonometria, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Amb les funcions trigonomètriques se segueix la mateixa idea: llegir la taula de derivades **a l'inrevés** i completar la derivada que falti.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Integrar **sinus, cosinus** i $1/\cos^2$.
+2. Reconèixer les integrals d'**arc sinus** i **arc tangent**.
+3. **Decidir de quin tipus** és una integral abans de començar.
+:::
+
+## Trigonomètriques
+
+::: {.callout-note}
+## Regles
+
+$$\int \sin f\cdot f'\,dx=-\cos f+k\qquad\int\cos f\cdot f'\,dx=\sin f+k$$
+
+$$\int\frac{f'}{\cos^2 f}\,dx=\int(1+\operatorname{tg}^2 f)\,f'\,dx=\operatorname{tg} f+k$$
+:::
+
+### Exemples resolts {.unnumbered}
+
+**a)** $\displaystyle\int \sin(x+2)\,dx$. La derivada de $x+2$ és $1$: ja està completa.
+
+$$=-\cos(x+2)+k$$
+
+**b)** $\displaystyle\int\cos 2x\,dx$. Falta un $2$:
+
+$$=\frac12\int\cos2x\cdot2\,dx=\frac{\sin\,2x}{2}+k$$
+
+$$\int 3\,\sin(2x+1)\,dx=-\frac32\cos(2x+1)+k\qquad\int x\cos x^2\,dx=\frac{\sin\,x^2}{2}+k$$
+
+$$\int\frac{\cos(\ln 3x)}{x}\,dx=\sin(\ln 3x)+k$$
+
+$$\int\big[1+\operatorname{tg}^2(2-x)\big]dx=-\operatorname{tg}(2-x)+k$$
+
+### Applet · Integrals trigonomètriques {.unnumbered}
+
+::: {#panel-trig .applet-panel data-applet-int8="trig"}
+:::
+
+## Tipus arc sinus
+
+::: {.callout-note}
+## Regla
+
+$$\int\frac{f'(x)}{\sqrt{1-f(x)^2}}\,dx=\arcsin\,f(x)+k$$
+:::
+
+**a)** Com que $25x^2=(5x)^2$, tenim $f(x)=5x$ i $f'(x)=5$:
+
+$$\int\frac{5}{\sqrt{1-(5x)^2}}\,dx=\arcsin\,5x+k$$
+
+**b)** Aquí $f(x)=2x$: deixem a dins el $2$ que necessitem.
+
+$$\int\frac{3}{\sqrt{1-4x^2}}\,dx=\frac32\int\frac{2}{\sqrt{1-(2x)^2}}\,dx=\frac32\,\arcsin\,2x+k$$
+
+### Quan no hi ha un $1$: el tipus amb $a^2$ {.unnumbered}
+
+Calcula $\displaystyle\int\frac{dx}{\sqrt{9-(x-1)^2}}$.
+
+**Pas 1.** Traiem factor comú $9$ dins de l'arrel per aconseguir un «$1-$»:
+
+$$\int\frac{dx}{\sqrt{9\Big(1-\dfrac{(x-1)^2}{9}\Big)}}=\frac13\int\frac{dx}{\sqrt{1-\Big(\dfrac{x-1}{3}\Big)^2}}$$
+
+**Pas 2.** $f(x)=\dfrac{x-1}{3}$ i $f'(x)=\dfrac13$: és de tipus arc sinus.
+
+**Pas 3.** L'$\dfrac13$ que és a fora és justament la derivada que cal:
+
+$$\int\frac{1/3}{\sqrt{1-\Big(\dfrac{x-1}{3}\Big)^2}}\,dx=\arcsin\,\frac{x-1}{3}+k$$
+
+::: {.callout-tip}
+## Fórmula general
+
+$$\int\frac{f'(x)}{\sqrt{a^2-f(x)^2}}\,dx=\arcsin\,\frac{f(x)}{a}+k$$
+:::
+
+Per exemple, amb $a=2$ i $f(x)=2x+1$:
+
+$$\int\frac{dx}{\sqrt{4-(2x+1)^2}}=\frac12\,\arcsin\,\frac{2x+1}{2}+k$$
+
+## Tipus arc tangent
+
+::: {.callout-note}
+## Regla
+
+$$\int\frac{f'(x)}{1+f(x)^2}\,dx=\operatorname{arctg}\,f(x)+k$$
+:::
+
+$$\int\frac{dx}{1+(x-3)^2}=\operatorname{arctg}(x-3)+k$$
+
+$$\int\frac{x}{1+x^4}\,dx=\frac12\int\frac{2x}{1+(x^2)^2}\,dx=\frac12\,\operatorname{arctg}\,x^2+k$$
+
+Si el denominador és $a^2+f(x)^2$, es treu $a^2$ com a factor comú per aconseguir l'«$1+$»:
+
+$$\int\frac{dx}{4+x^2}=\frac14\int\frac{dx}{1+\big(\frac x2\big)^2}=\frac12\int\frac{1/2}{1+\big(\frac x2\big)^2}\,dx=\frac12\,\operatorname{arctg}\,\frac x2+k$$
+
+$$\int\frac{dx}{1+9x^2}=\frac13\int\frac{3}{1+(3x)^2}\,dx=\frac13\,\operatorname{arctg}\,3x+k$$
+
+### Applet · Arc tangent i arc sinus {.unnumbered}
+
+::: {#panel-arco .applet-panel data-applet-int8="arco"}
+:::
+
+## Estratègia: de quin tipus és?
+
+| Si veus… | Prova amb… | Exemple |
+|:---|:---|:---|
+| Una potència de $f$ i alguna cosa semblant a $f'$ | Potencial | $\int x(x^2+1)^3dx$ |
+| A dalt, gairebé la derivada de sota | Logarítmica | $\int\dfrac{x}{x^2+5}dx$ |
+| Denominador elevat a una potència | Potencial | $\int\dfrac{x}{(x^2+5)^3}dx$ |
+| Un polinomi entre una potència de $x$ | Dividir terme a terme | $\int\dfrac{x^2+1}{x}dx$ |
+| $e$ o $a$ elevat a una funció | Exponencial | $\int x\,e^{x^2}dx$ |
+| Sinus o cosinus d'una funció | Trigonomètrica | $\int\cos 3x\,dx$ |
+| «$1+$ quadrat» o arrel de «$1-$ quadrat» | Tipus arc | $\int\dfrac{dx}{1+9x^2}$ |
+
+### Applet · Reconeix el tipus {.unnumbered}
+
+::: {#panel-quizTipo .applet-panel data-applet-int8="quizTipo"}
+:::
+
+## Activitats amb solució
+
+**1.** $\displaystyle\int \sin\,2x\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$-\dfrac{\cos 2x}{2}+k$
+:::
+
+**2.** $\displaystyle\int\frac{x}{1+9x^4}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f(x)=3x^2,\ f'(x)=6x$: $\dfrac16\,\operatorname{arctg}\,3x^2+k$
+:::
+
+**3.** Calcula la primitiva de $f(x)=\dfrac{1}{\sqrt{1-x^2}}$ que s'anul·la a $x=0$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$F(x)=\arcsin\,x+k,\quad F(0)=0\Rightarrow k=0.$
+:::
+
+## Repàs ràpid
+
+- $\sin\to-\cos$ i $\cos\to\sin$ (sempre amb $f'$).
+- En les de tipus arc, primer cal aconseguir l'«$1+$» o l'«$1-$».
+- Pas següent: [primitives amb condicions](06-condiciones.qmd).

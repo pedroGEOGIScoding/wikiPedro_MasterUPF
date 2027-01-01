@@ -1,0 +1,153 @@
+---
+title: "Tema 8.10 Área comprendida entre dos curvas"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 10-area-entre-curvas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La función diferencia, varios recintos, valor absoluto, cuatro ejercicios de PAU y una ampliación sobre excedentes."
+categories: [integrales, áreas, PAU, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Para el área entre **dos** curvas no hace falta una técnica nueva: se calcula el área entre la **resta** de las dos funciones y el eje $X$.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Usar la **función diferencia** $f-g$.
+2. Separar los **recintos** cuando las curvas se cortan varias veces.
+3. Resolver los problemas de **PAU** de áreas.
+:::
+
+## La fórmula
+
+::: {.callout-note}
+## Método
+1. **Cortes** entre las curvas: resolver $f(x)=g(x)$.
+2. Escribir la **diferencia** $h(x)=f(x)-g(x)$ y una primitiva $H(x)$.
+3. Integrar entre **cada dos cortes consecutivos**.
+4. **Sumar los valores absolutos**.
+
+$$A=\Big\lvert\int_a^b\big[f(x)-g(x)\big]\,dx\Big\rvert\qquad\text{si no se cortan dentro de }(a;\ b)$$
+:::
+
+### Ejemplo resuelto: $f(x)=-x^2+9$ y $g(x)=(x+1)^2-4$ {.unnumbered}
+
+**Paso 1. Cortes:** $-x^2+9=x^2+2x-3\Rightarrow x^2+x-6=0\Rightarrow x=-3,\ x=2$.
+
+**Paso 2. Diferencia y primitiva:** $h(x)=-2x^2-2x+12$, $H(x)=-\dfrac{2x^3}{3}-x^2+12x$.
+
+**Paso 3.** $H(-3)=-27$ y $H(2)=\dfrac{44}{3}$.
+
+**Paso 4.**
+
+$$A=\big\lvert H(2)-H(-3)\big\rvert=\Big\lvert\frac{44}{3}+27\Big\rvert=\frac{125}{3}\text{ u}^2$$
+
+### Tres puntos de corte: dos recintos {.unnumbered}
+
+$f(x)=x^3-9x$ y $g(x)=12x-20$. Cortes: $x^3-21x+20=(x-1)(x^2+x-20)=0\Rightarrow x=-5,\ 1,\ 4$.
+
+$$H(x)=\frac{x^4}{4}-\frac{21x^2}{2}+20x,\qquad H(-5)=-\frac{825}{4},\quad H(1)=\frac{39}{4},\quad H(4)=-24$$
+
+$$A=\big\lvert H(1)-H(-5)\big\rvert+\big\lvert H(4)-H(1)\big\rvert=216+\Big\lvert-\frac{135}{4}\Big\rvert=\frac{999}{4}\text{ u}^2$$
+
+### Con funciones trigonométricas {.unnumbered}
+
+Área de uno de los recintos limitados por $y=\operatorname{sen} x$ e $y=\cos x$. Dos cortes consecutivos: $x=\dfrac{\pi}{4}$ y $x=\dfrac{5\pi}{4}$, y entre ellos el seno está por encima.
+
+$$A=\int_{\pi/4}^{5\pi/4}(\operatorname{sen} x-\cos x)\,dx=\big[-\cos x-\operatorname{sen} x\big]_{\pi/4}^{5\pi/4}=2\sqrt2\text{ u}^2$$
+
+### Applet · Área entre dos curvas {.unnumbered}
+
+::: {#panel-areaDos .applet-panel data-applet-int8="areaDos"}
+:::
+
+## Una curva con valor absoluto y una recta
+
+Calcula el área del recinto limitado por $f(x)=\lvert x(x-2)\rvert$ y la recta $x-y+4=0$.
+
+**Paso 1.** Quitar el valor absoluto:
+
+$$f(x)=\begin{cases}x^2-2x&\text{si }x\leq0\\-x^2+2x&\text{si }0<x<2\\x^2-2x&\text{si }x\geq2\end{cases}$$
+
+**Paso 2.** La recta es $y=x+4$. **Paso 3.** Cortes con cada trozo: en el primero, $x=-1$; en el segundo no hay; en el tercero, $x=4$.
+
+**Paso 4.** La recta queda por encima. Se integra «recta − curva» en cada trozo:
+
+$$\begin{aligned}A&=\int_{-1}^{0}(-x^2+3x+4)\,dx+\int_0^2(x^2-x+4)\,dx+\int_2^4(-x^2+3x+4)\,dx\\&=\frac{13}{6}+\frac{26}{3}+\frac{22}{3}=\frac{109}{6}\text{ u}^2\end{aligned}$$
+
+## PAU resueltas
+
+::: {.callout-note}
+## PAU Cataluña · junio 2000 (modelo antiguo)
+Calcula el área del único recinto cerrado limitado por las gráficas de $y=8x$ e $y=x^4$.
+:::
+
+Cortes: $x^4=8x\Rightarrow x(x^3-8)=0\Rightarrow x=0,\ 2$. En $(0;\ 2)$ la recta está por encima.
+
+$$A=\int_0^2(8x-x^4)\,dx=\Big[4x^2-\frac{x^5}{5}\Big]_0^2=16-\frac{32}{5}=\frac{48}{5}\text{ u}^2$$
+
+::: {.callout-note}
+## PAU Cataluña · junio 2002 (modelo antiguo)
+Considera la parábola $y=x^2$ y la recta $y=mx$, con $m>0$. a) Calcula el área de la región cerrada entre ambas en función de $m$. b) ¿Qué valor tiene $m$ si el área es $288$?
+:::
+
+**a)** Cortes: $x^2=mx\Rightarrow x=0,\ x=m$.
+
+$$S=\int_0^m(mx-x^2)\,dx=\Big[\frac{mx^2}{2}-\frac{x^3}{3}\Big]_0^m=\frac{m^3}{6}$$
+
+**b)** $\dfrac{m^3}{6}=288\Rightarrow m^3=1728\Rightarrow m=12$.
+
+::: {.callout-note}
+## PAU Cataluña · junio 2003 (modelo antiguo)
+Determina el área finita de la región comprendida entre las parábolas $y=-x^2+4x+1$ e $y=x^2-6x+9$.
+:::
+
+Cortes: $2x^2-10x+8=0\Rightarrow x=1,\ 4$. En $(1;\ 4)$ está por encima la primera.
+
+$$A=\int_1^4(-2x^2+10x-8)\,dx=\Big[-\frac{2x^3}{3}+5x^2-8x\Big]_1^4=\frac{16}{3}-\Big(-\frac{11}{3}\Big)=9\text{ u}^2$$
+
+## Ampliación: excedentes en economía
+
+La **demanda** $D(q)$ es el precio que los compradores están dispuestos a pagar por la unidad número $q$; la **oferta** $O(q)$, el precio al que los productores están dispuestos a venderla. Las dos curvas se cortan en el **equilibrio** $(q^*;\ p^*)$.
+
+$$\text{Excedente del consumidor}=\int_0^{q^*}\big(D(q)-p^*\big)\,dq$$
+
+$$\text{Excedente del productor}=\int_0^{q^*}\big(p^*-O(q)\big)\,dq$$
+
+Por ejemplo, con $D(q)=20-q$ y $O(q)=4+q$: $20-q=4+q\Rightarrow q^*=8$ y $p^*=12$. Los dos excedentes son $\displaystyle\int_0^8(8-q)\,dq=32$ €.
+
+### Applet · Excedentes {.unnumbered}
+
+::: {#panel-excedentes .applet-panel data-applet-int8="excedentes"}
+:::
+
+## Actividades con solución
+
+**1.** Área entre $f(x)=5x+3x^2$ y $g(x)=x^2+x+6$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Cortes: $x=-3,\ 1$. $A=\dfrac{64}{3}$ u²
+:::
+
+**2.** Área entre $f(x)=6x-x^2$ y $g(x)=x^2-2x$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Cortes: $x=0,\ 4$. $A=\dfrac{64}{3}$ u²
+:::
+
+## Repaso rápido
+
+- Cortes, función diferencia, primitiva y suma de valores absolutos.
+- Haz un esbozo antes de calcular.
+- Siguiente paso: [resumen y actividades](11-pau-resumen-actividades.qmd).

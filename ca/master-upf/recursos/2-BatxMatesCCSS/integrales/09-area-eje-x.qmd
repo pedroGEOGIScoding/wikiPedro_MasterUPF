@@ -1,0 +1,204 @@
+---
+title: "Tema 8.9 Àrea entre una corba i l'eix X"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 09-area-eje-x
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Mètode en quatre passos, paràmetres, funcions a trossos i intervals infinits, amb exercicis de PAU resolts."
+categories: [integrals, àrees, PAU, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una integral pot sortir **negativa**, però una àrea **mai**. Aquest apartat explica com passar de la integral a l'àrea sense equivocar-se.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Calcular l'àrea entre una corba i l'eix $X$.
+2. Trobar un **paràmetre** coneguda l'àrea.
+3. Treballar amb funcions **a trossos** i intervals **infinits**.
+:::
+
+## Àrea i signe de la funció
+
+| Cas | Àrea |
+|:---|:---|
+| La gràfica és **per sobre** de l'eix | $A=\displaystyle\int_a^b f(x)\,dx$ |
+| La gràfica és **per sota** de l'eix | $A=\Big\lvert\displaystyle\int_a^b f(x)\,dx\Big\rvert$ |
+| La gràfica **travessa** l'eix a $x=c$ | $A=\Big\lvert\displaystyle\int_a^c f\Big\rvert+\Big\lvert\displaystyle\int_c^b f\Big\rvert$ |
+
+::: {.callout-note}
+## Mètode en quatre passos
+1. **Talls** amb l'eix $X$: resoldre $f(x)=0$ i quedar-se amb els que són dins de l'interval.
+2. Calcular una **primitiva** $F(x)$.
+3. **Avaluar** $F$ als extrems i als talls.
+4. Calcular la integral de **cada tram** i **sumar els valors absoluts**.
+:::
+
+## Exemples a $[-3;\ 1]$
+
+**a)** $f(x)=x^2+4$. L'equació $x^2+4=0$ no té solució i $f>0$:
+
+$$A=\int_{-3}^{1}(x^2+4)\,dx=\Big[\frac{x^3}{3}+4x\Big]_{-3}^{1}=\frac{13}{3}-(-21)=\frac{76}{3}\text{ u}^2$$
+
+**b)** $h(x)=-x^2-4$. Tampoc talla l'eix, però $h<0$: la integral val $-\dfrac{76}{3}$ i l'àrea és el seu valor absolut, $\dfrac{76}{3}$ u². És la corba anterior reflectida respecte de l'eix $X$.
+
+**c)** $g(x)=-x^2+4$. Ara $g(x)=0$ dona $x=\pm2$; només $x=-2$ és a $[-3;\ 1]$. Amb $G(x)=-\dfrac{x^3}{3}+4x$:
+
+$$A=\Big\lvert\int_{-3}^{-2}g\Big\rvert+\Big\lvert\int_{-2}^{1}g\Big\rvert=\Big\lvert-\frac73\Big\rvert+\lvert9\rvert=\frac{34}{3}\text{ u}^2$$
+
+::: {.callout-warning}
+## Error freqüent
+Integrar de cop a $[-3;\ 1]$ dona $\dfrac{20}{3}$: la part de sota **resta**. Això no és l'àrea.
+:::
+
+## Quan no donen l'interval
+
+Els talls amb l'eix $X$ són els límits d'integració.
+
+**Un recinte:** $f(x)=x^4+4x^3=x^3(x+4)=0\Rightarrow x=-4,\ x=0$.
+
+$$\int_{-4}^{0}(x^4+4x^3)\,dx=\Big[\frac{x^5}{5}+x^4\Big]_{-4}^{0}=-\frac{256}{5}\qquad\Rightarrow\qquad A=\frac{256}{5}\text{ u}^2$$
+
+**Dos recintes:** $y=x^3-9x=x(x-3)(x+3)=0\Rightarrow x=-3,\ 0,\ 3$.
+
+$$\int_{-3}^{0}=\frac{81}{4},\qquad\int_0^3=-\frac{81}{4},\qquad A=\frac{81}{4}+\Big\lvert-\frac{81}{4}\Big\rvert=\frac{81}{2}\text{ u}^2$$
+
+### Applet · Àrea amb l'eix X {.unnumbered}
+
+::: {#panel-areaX .applet-panel data-applet-int8="areaX"}
+:::
+
+::: {.callout-note}
+## PAU Catalunya · setembre 2002 (model antic)
+Considera la corba $f(x)=x^3-x$. a) Calcula els talls amb l'eix $X$ i explica on és positiva i on negativa. b) Troba l'àrea del recinte limitat per la part positiva de la gràfica i el semieix negatiu d'abscisses.
+:::
+
+**a)** $x^3-x=x(x-1)(x+1)=0\Rightarrow x=-1,\ 0,\ 1$. És positiva a $(-1;\ 0)\cup(1;\ +\infty)$ i negativa a $(-\infty;\ -1)\cup(0;\ 1)$.
+
+**b)** La part positiva sobre el semieix negatiu és a $[-1;\ 0]$:
+
+$$A=\int_{-1}^{0}(x^3-x)\,dx=\Big[\frac{x^4}{4}-\frac{x^2}{2}\Big]_{-1}^{0}=0-\Big(\frac14-\frac12\Big)=\frac14\text{ u}^2$$
+
+## Trobar un paràmetre coneguda l'àrea
+
+L'àrea limitada per $y=a^2-x^2$ (amb $a>0$) i l'eix $X$ és $\dfrac{32}{3}$. Troba $a$.
+
+**Pas 1.** Talls: $a^2-x^2=0\Rightarrow x=\pm a$.
+
+**Pas 2.** L'àrea en funció d'$a$:
+
+$$A=\int_{-a}^{a}(a^2-x^2)\,dx=\Big[a^2x-\frac{x^3}{3}\Big]_{-a}^{a}=\frac{4a^3}{3}$$
+
+**Pas 3.** $\dfrac{4a^3}{3}=\dfrac{32}{3}\Rightarrow a^3=8\Rightarrow a=2$.
+
+### Applet · Ajusta el paràmetre {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-int8="parametro"}
+:::
+
+::: {.callout-note}
+## PAU Catalunya · juny 2000 (model antic)
+Donada $f(x)=x^2+a$, amb $a>0$, calcula $a$ perquè l'àrea determinada per la gràfica, l'eix d'abscisses i les rectes $x=0$ i $x=3$ valgui $27$.
+:::
+
+Com que $a>0$, és $f(x)>0$: no hi ha talls i l'àrea és directament la integral.
+
+$$\int_0^3(x^2+a)\,dx=\Big[\frac{x^3}{3}+ax\Big]_0^3=9+3a=27\;\Rightarrow\; a=6$$
+
+## Funcions a trossos
+
+Calcula l'àrea limitada per $f$, l'eix $X$ i les rectes $x=-3$ i $x=2$, on
+
+$$f(x)=\begin{cases}4x+12&\text{si }x\leq-1\\x^2-4x+3&\text{si }x>-1\end{cases}$$
+
+**Pas 1.** Talls: $4x+12=0\Rightarrow x=-3$; $x^2-4x+3=0\Rightarrow x=1$ (i $x=3$, fora de l'interval).
+
+**Pas 2.** Cada tros en el seu interval, amb valors absoluts:
+
+$$A=\Big\lvert\int_{-3}^{-1}(4x+12)\,dx\Big\rvert+\Big\lvert\int_{-1}^{1}(x^2-4x+3)\,dx\Big\rvert+\Big\lvert\int_{1}^{2}(x^2-4x+3)\,dx\Big\rvert=8+\frac{20}{3}+\frac23=\frac{46}{3}\text{ u}^2$$
+
+## Una figura delimitada per una corba i una horitzontal
+
+Calcula l'àrea de la regió limitada per $f(x)=x^2-4x+3$, la recta $y=3$ i l'eix $X$ (per sobre de l'eix).
+
+**Pas 1.** $f(x)=3\Rightarrow x=0,\ 4$. $f(x)=0\Rightarrow x=1,\ 3$.
+
+**Pas 2.** $A_1$ és tot el que queda entre $y=3$ i la paràbola; $A_2$ és la part que queda sota l'eix, que cal **treure**:
+
+$$A_1=\int_0^4(-x^2+4x)\,dx=\frac{32}{3},\qquad A_2=\Big\lvert\int_1^3(x^2-4x+3)\,dx\Big\rvert=\frac43$$
+
+$$A=A_1-A_2=\frac{32}{3}-\frac43=\frac{28}{3}\text{ u}^2$$
+
+## Intervals infinits
+
+Pot una regió que **no s'acaba mai** tenir una àrea finita? Calculem l'àrea entre $f(x)=\dfrac{1+x^2}{x^4}$, l'eix $X$ i l'interval $[1;\ +\infty)$.
+
+**Pas 1.** $f(x)>0$: no talla l'eix. **Pas 2.** Es canvia $+\infty$ per un nombre $c$:
+
+$$\int_1^c\big(x^{-4}+x^{-2}\big)\,dx=\Big[-\frac{1}{3x^3}-\frac1x\Big]_1^c=-\frac{1}{3c^3}-\frac1c+\frac43$$
+
+**Pas 3.** Es calcula el límit quan $c\to+\infty$:
+
+$$A=\lim_{c\to+\infty}\Big(-\frac{1}{3c^3}-\frac1c+\frac43\Big)=\frac43\text{ u}^2$$
+
+| Integral | Límit | Àrea |
+|:---|:---|:---|
+| $\displaystyle\int_4^{+\infty}\frac{dx}{(x-1)^2}$ | $\lim\Big[-\dfrac{1}{x-1}\Big]_4^c$ | $\dfrac13$ |
+| $\displaystyle\int_1^{+\infty}\frac{dx}{x}$ | $\lim\,\ln c$ | infinita |
+| $\displaystyle\int_0^{+\infty}e^{-x}\,dx$ | $\lim\,(1-e^{-c})$ | $1$ |
+
+Si el límit és un nombre, aquest nombre és l'àrea, encara que la regió no estigui tancada.
+
+### Applet · Àrea finita o infinita? {.unnumbered}
+
+::: {#panel-impropia .applet-panel data-applet-int8="impropia"}
+:::
+
+## Activitats amb solució
+
+**1.** Àrea entre $f(x)=4-x^2$, l'eix $X$, $x=-1$ i $x=3$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$9+\dfrac73=\dfrac{34}{3}$ u²
+:::
+
+**2.** Àrea entre $f(x)=x^2-2x-8$, l'eix $X$, $x=-1$ i $x=3$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac{92}{3}$ u²
+:::
+
+**3.** Àrea entre $f(x)=3x^2-5x$, l'eix $X$, $x=-2$ i $x=1$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$18+\dfrac32=\dfrac{39}{2}$ u²
+:::
+
+**4.** L'àrea limitada per $f(x)=-x^2+4$, l'eix $X$ i l'interval $[a;\ 2]$, amb $a\in(-2;\ 2)$, és $9$. Troba $a$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac{16}{3}-4a+\dfrac{a^3}{3}=9\Rightarrow a^3-12a-11=0\Rightarrow(a+1)(a^2-a-11)=0$.
+
+L'única solució a $(-2;\ 2)$ és $a=-1$.
+:::
+
+## Repàs ràpid
+
+- Primer els talls; després un valor absolut per cada recinte.
+- Amb $+\infty$: canviar per $c$ i calcular el límit.
+- Pas següent: [àrea entre dues corbes](10-area-entre-curvas.qmd).

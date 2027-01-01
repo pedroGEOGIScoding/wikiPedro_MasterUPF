@@ -1,0 +1,153 @@
+---
+title: "Tema 8.10 Àrea compresa entre dues corbes"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 10-area-entre-curvas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La funció diferència, diversos recintes, valor absolut, quatre exercicis de PAU i una ampliació sobre excedents."
+categories: [integrals, àrees, PAU, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Per a l'àrea entre **dues** corbes no cal una tècnica nova: es calcula l'àrea entre la **resta** de les dues funcions i l'eix $X$.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Fer servir la **funció diferència** $f-g$.
+2. Separar els **recintes** quan les corbes es tallen diverses vegades.
+3. Resoldre els problemes d'àrees de les **PAU**.
+:::
+
+## La fórmula
+
+::: {.callout-note}
+## Mètode
+1. **Talls** entre les corbes: resoldre $f(x)=g(x)$.
+2. Escriure la **diferència** $h(x)=f(x)-g(x)$ i una primitiva $H(x)$.
+3. Integrar entre **cada dos talls consecutius**.
+4. **Sumar els valors absoluts**.
+
+$$A=\Big\lvert\int_a^b\big[f(x)-g(x)\big]\,dx\Big\rvert\qquad\text{si no es tallen dins de }(a;\ b)$$
+:::
+
+### Exemple resolt: $f(x)=-x^2+9$ i $g(x)=(x+1)^2-4$ {.unnumbered}
+
+**Pas 1. Talls:** $-x^2+9=x^2+2x-3\Rightarrow x^2+x-6=0\Rightarrow x=-3,\ x=2$.
+
+**Pas 2. Diferència i primitiva:** $h(x)=-2x^2-2x+12$, $H(x)=-\dfrac{2x^3}{3}-x^2+12x$.
+
+**Pas 3.** $H(-3)=-27$ i $H(2)=\dfrac{44}{3}$.
+
+**Pas 4.**
+
+$$A=\big\lvert H(2)-H(-3)\big\rvert=\Big\lvert\frac{44}{3}+27\Big\rvert=\frac{125}{3}\text{ u}^2$$
+
+### Tres punts de tall: dos recintes {.unnumbered}
+
+$f(x)=x^3-9x$ i $g(x)=12x-20$. Talls: $x^3-21x+20=(x-1)(x^2+x-20)=0\Rightarrow x=-5,\ 1,\ 4$.
+
+$$H(x)=\frac{x^4}{4}-\frac{21x^2}{2}+20x,\qquad H(-5)=-\frac{825}{4},\quad H(1)=\frac{39}{4},\quad H(4)=-24$$
+
+$$A=\big\lvert H(1)-H(-5)\big\rvert+\big\lvert H(4)-H(1)\big\rvert=216+\Big\lvert-\frac{135}{4}\Big\rvert=\frac{999}{4}\text{ u}^2$$
+
+### Amb funcions trigonomètriques {.unnumbered}
+
+Àrea d'un dels recintes limitats per $y=\sin x$ i $y=\cos x$. Dos talls consecutius: $x=\dfrac{\pi}{4}$ i $x=\dfrac{5\pi}{4}$, i entre ells el sinus és per sobre.
+
+$$A=\int_{\pi/4}^{5\pi/4}(\sin x-\cos x)\,dx=\big[-\cos x-\sin x\big]_{\pi/4}^{5\pi/4}=2\sqrt2\text{ u}^2$$
+
+### Applet · Àrea entre dues corbes {.unnumbered}
+
+::: {#panel-areaDos .applet-panel data-applet-int8="areaDos"}
+:::
+
+## Una corba amb valor absolut i una recta
+
+Calcula l'àrea del recinte limitat per $f(x)=\lvert x(x-2)\rvert$ i la recta $x-y+4=0$.
+
+**Pas 1.** Treure el valor absolut:
+
+$$f(x)=\begin{cases}x^2-2x&\text{si }x\leq0\\-x^2+2x&\text{si }0<x<2\\x^2-2x&\text{si }x\geq2\end{cases}$$
+
+**Pas 2.** La recta és $y=x+4$. **Pas 3.** Talls amb cada tros: al primer, $x=-1$; al segon no n'hi ha; al tercer, $x=4$.
+
+**Pas 4.** La recta queda per sobre. S'integra «recta − corba» a cada tros:
+
+$$\begin{aligned}A&=\int_{-1}^{0}(-x^2+3x+4)\,dx+\int_0^2(x^2-x+4)\,dx+\int_2^4(-x^2+3x+4)\,dx\\&=\frac{13}{6}+\frac{26}{3}+\frac{22}{3}=\frac{109}{6}\text{ u}^2\end{aligned}$$
+
+## PAU resoltes
+
+::: {.callout-note}
+## PAU Catalunya · juny 2000 (model antic)
+Calcula l'àrea de l'únic recinte tancat limitat per les gràfiques de $y=8x$ i $y=x^4$.
+:::
+
+Talls: $x^4=8x\Rightarrow x(x^3-8)=0\Rightarrow x=0,\ 2$. A $(0;\ 2)$ la recta és per sobre.
+
+$$A=\int_0^2(8x-x^4)\,dx=\Big[4x^2-\frac{x^5}{5}\Big]_0^2=16-\frac{32}{5}=\frac{48}{5}\text{ u}^2$$
+
+::: {.callout-note}
+## PAU Catalunya · juny 2002 (model antic)
+Considera la paràbola $y=x^2$ i la recta $y=mx$, amb $m>0$. a) Calcula l'àrea de la regió tancada entre totes dues en funció de $m$. b) Quin valor té $m$ si l'àrea és $288$?
+:::
+
+**a)** Talls: $x^2=mx\Rightarrow x=0,\ x=m$.
+
+$$S=\int_0^m(mx-x^2)\,dx=\Big[\frac{mx^2}{2}-\frac{x^3}{3}\Big]_0^m=\frac{m^3}{6}$$
+
+**b)** $\dfrac{m^3}{6}=288\Rightarrow m^3=1728\Rightarrow m=12$.
+
+::: {.callout-note}
+## PAU Catalunya · juny 2003 (model antic)
+Determina l'àrea finita de la regió compresa entre les paràboles $y=-x^2+4x+1$ i $y=x^2-6x+9$.
+:::
+
+Talls: $2x^2-10x+8=0\Rightarrow x=1,\ 4$. A $(1;\ 4)$ la primera és per sobre.
+
+$$A=\int_1^4(-2x^2+10x-8)\,dx=\Big[-\frac{2x^3}{3}+5x^2-8x\Big]_1^4=\frac{16}{3}-\Big(-\frac{11}{3}\Big)=9\text{ u}^2$$
+
+## Ampliació: excedents en economia
+
+La **demanda** $D(q)$ és el preu que els compradors estan disposats a pagar per la unitat número $q$; l'**oferta** $O(q)$, el preu al qual els productors estan disposats a vendre-la. Les dues corbes es tallen a l'**equilibri** $(q^*;\ p^*)$.
+
+$$\text{Excedent del consumidor}=\int_0^{q^*}\big(D(q)-p^*\big)\,dq$$
+
+$$\text{Excedent del productor}=\int_0^{q^*}\big(p^*-O(q)\big)\,dq$$
+
+Per exemple, amb $D(q)=20-q$ i $O(q)=4+q$: $20-q=4+q\Rightarrow q^*=8$ i $p^*=12$. Els dos excedents són $\displaystyle\int_0^8(8-q)\,dq=32$ €.
+
+### Applet · Excedents {.unnumbered}
+
+::: {#panel-excedentes .applet-panel data-applet-int8="excedentes"}
+:::
+
+## Activitats amb solució
+
+**1.** Àrea entre $f(x)=5x+3x^2$ i $g(x)=x^2+x+6$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Talls: $x=-3,\ 1$. $A=\dfrac{64}{3}$ u²
+:::
+
+**2.** Àrea entre $f(x)=6x-x^2$ i $g(x)=x^2-2x$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Talls: $x=0,\ 4$. $A=\dfrac{64}{3}$ u²
+:::
+
+## Repàs ràpid
+
+- Talls, funció diferència, primitiva i suma de valors absoluts.
+- Fes un esbós abans de calcular.
+- Pas següent: [resum i activitats](11-pau-resumen-actividades.qmd).

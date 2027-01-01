@@ -1,0 +1,130 @@
+---
+title: "Tema 8.6 Calcular una función conocida su derivada"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 06-condiciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Primitivas que cumplen una condición, una aplicación al beneficio y dos ejercicios de PAU resueltos."
+categories: [integrales, condición inicial, beneficio, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Integrar da **infinitas** funciones. Para quedarnos con **una sola** hace falta un dato más: un punto de la gráfica o un valor conocido.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Hallar $f(x)$ a partir de $f'(x)$ y **un punto**.
+2. Calcular el valor de la constante $k$.
+3. Usarlo con una función de **beneficio**.
+:::
+
+## El método en tres pasos
+
+1. **Integrar**: se obtienen todas las primitivas, con $+\,k$.
+2. **Sustituir** el punto conocido y despejar $k$.
+3. **Escribir** la función con el valor de $k$.
+
+### Ejemplo resuelto 1 {.unnumbered}
+
+Encuentra la función $f$ cuya gráfica pasa por $P(e;\ 3)$ y cuya derivada es $f'(x)=\dfrac{1}{x\sqrt{\ln x}}$.
+
+**Paso 1.** Es potencial, con $g(x)=\ln x$ y $g'(x)=\dfrac1x$:
+
+$$f(x)=\int(\ln x)^{-1/2}\cdot\frac1x\,dx=\frac{(\ln x)^{1/2}}{1/2}+k=2\sqrt{\ln x}+k$$
+
+**Paso 2.** $f(e)=2\sqrt{\ln e}+k=2+k=3$, luego $k=1$.
+
+**Paso 3.** $f(x)=2\sqrt{\ln x}+1$.
+
+### Ejemplo resuelto 2 {.unnumbered}
+
+Calcula la primitiva de $f(x)=\dfrac{1-\operatorname{sen} x}{x+\cos x}$ que pasa por el punto $(0;\ 2)$.
+
+**Paso 1.** El numerador es la derivada del denominador: $(x+\cos x)'=1-\operatorname{sen} x$. Es de tipo logarítmico:
+
+$$F(x)=\ln\lvert x+\cos x\rvert+k$$
+
+**Paso 2.** $F(0)=\ln\lvert0+\cos0\rvert+k=\ln1+k=k=2$.
+
+**Paso 3.** $F(x)=\ln\lvert x+\cos x\rvert+2$.
+
+### Applet · De la derivada a la función {.unnumbered}
+
+::: {#panel-condicion .applet-panel data-applet-int8="condicion"}
+:::
+
+## Aplicación: del beneficio marginal al beneficio
+
+En economía, la derivada del beneficio, $R'(x)$, se llama **beneficio marginal**: indica cuánto cambia el beneficio al vender una unidad más. Integrando se recupera el beneficio $R(x)$.
+
+::: {.callout-note}
+## Problema
+El beneficio marginal de una zapatería es $R'(x)=100-2x$ (euros por par), donde $x$ son los pares vendidos. Con $10$ pares el beneficio es de $700$ €. ¿Cuál es el beneficio máximo?
+:::
+
+**Paso 1.** $R(x)=\displaystyle\int(100-2x)\,dx=100x-x^2+k$.
+
+**Paso 2.** $R(10)=1000-100+k=700$, luego $k=-200$.
+
+**Paso 3.** Máximo: $R'(x)=0\Rightarrow x=50$. Como $R''(x)=-2<0$, es un máximo.
+
+**Paso 4.** $R(50)=5000-2500-200=2300$. El beneficio máximo es de **2300 €**, vendiendo $50$ pares. En forma de vértice, $R(x)=2300-(x-50)^2$.
+
+### Applet · Beneficio marginal y beneficio {.unnumbered}
+
+::: {#panel-beneficio .applet-panel data-applet-int8="beneficio"}
+:::
+
+## PAU resuelta
+
+::: {.callout-note}
+## PAU Cataluña · junio 2002 (modelo antiguo)
+Encuentra la expresión general de todas las primitivas de $f(x)=5\sqrt[3]{x^2}$. ¿Cuál es la que pasa por el punto $(8;\ 0)$?
+:::
+
+**Paso 1. Primitiva general.** Escribimos la raíz como potencia:
+
+$$F(x)=\int 5x^{2/3}\,dx=5\cdot\frac{x^{5/3}}{5/3}+k=3\sqrt[3]{x^5}+k$$
+
+**Paso 2. Primitiva particular.** $F(8)=3\cdot 8^{5/3}+k=3\cdot32+k=96+k=0$, luego $k=-96$.
+
+$$F(x)=3\sqrt[3]{x^5}-96$$
+
+## Actividades con solución
+
+**1.** Calcula la primitiva de $f(x)=x^3-3x^2+2x+1$ que pasa por $(0;\ 4)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$F(x)=\dfrac{x^4}{4}-x^3+x^2+x+4$
+:::
+
+**2.** Halla $f$ sabiendo que $f'(x)=\dfrac{2x}{x^2+1}$ y $f(0)=1$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f(x)=\ln(x^2+1)+1$
+:::
+
+**3.** El coste marginal de una empresa es $C'(x)=4x+10$ y los costes fijos, $C(0)$, son $50$ €. Halla $C(x)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$C(x)=2x^2+10x+50$
+:::
+
+## Repaso rápido
+
+- Integrar, sustituir el dato y despejar $k$.
+- Con el beneficio o el coste marginal se recupera la función total.
+- Siguiente paso: [la integral definida](07-integral-definida.qmd).

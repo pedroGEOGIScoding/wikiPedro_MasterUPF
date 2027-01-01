@@ -1,0 +1,143 @@
+---
+title: "Topic 8.1 Antiderivatives: integrating is differentiating backwards"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Integrals"
+filename: 01-primitivas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "From speed to distance, what an antiderivative is and why there are infinitely many, with step-by-step examples and applets."
+categories: [integrals, antiderivatives, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+If a car travels at **90 km/h** for **4 hours**, it covers $90\cdot 4=360$ km. But what if the speed **changes** all the time? The tool that solves this problem is the **integral**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. That a distance can be seen as **an area** under a graph.
+2. What an **antiderivative** (or primitive) of a function is.
+3. Why a function has **infinitely many** antiderivatives and how they differ.
+:::
+
+::: {.callout-note}
+## Integrals and the Catalan entrance exam
+The current guidelines for the entrance exam (PAU) in Mathematics for the Social Sciences end the Calculus block with derivatives and optimisation: **integrals are not in the current exam**. They did appear in older papers (2000–2003), which we will solve along the topic. You can check the [official guidelines](https://universitats.gencat.cat/web/.content/01_acces_i_admissio/proves-acces-PAU-PAP/ambits/matematiques-cs/02_Pau25_MACS_orientacions.pdf).
+:::
+
+## From speed to distance
+
+Plot **speed** (vertical axis) against **time** (horizontal axis). If the speed is constant, the graph is a horizontal line and the distance is
+
+$$d=v\cdot t=90\cdot 4=360\text{ km},$$
+
+which is exactly the **area of the rectangle** under the graph: base $4$ and height $90$. If the speed is not constant, the distance **is still the area** under the graph, even though it is no longer a rectangle.
+
+### Applet · Distance is an area {.unnumbered}
+
+::: {#panel-coche .applet-panel data-applet-int8="coche"}
+:::
+
+## What an antiderivative is
+
+::: {.callout-note}
+## Definition
+A function $F(x)$ is an **antiderivative** (primitive) of $f(x)$ if its derivative is $f(x)$:
+
+$$F'(x)=f(x)$$
+:::
+
+To find an antiderivative we ask the question **backwards**: which function has $f(x)$ as its derivative?
+
+| Differentiate (forwards) | Integrate (backwards) |
+|:---:|:---:|
+| $x^2 \rightarrow 2x$ | $2x \rightarrow x^2$ |
+| $x^3 \rightarrow 3x^2$ | $3x^2 \rightarrow x^3$ |
+| $\sin x \rightarrow \cos x$ | $\cos x \rightarrow \sin x$ |
+| $e^x \rightarrow e^x$ | $e^x \rightarrow e^x$ |
+
+### Worked example: checking an antiderivative {.unnumbered}
+
+Check that $F(x)=x^3$ is an antiderivative of $f(x)=3x^2$.
+
+**Step 1.** Differentiate the candidate: $F'(x)=3x^2$.
+
+**Step 2.** Compare with $f(x)$: they are equal. So $F$ is an antiderivative of $f$.
+
+::: {.callout-tip}
+## Tip
+To know whether an integral is right, **there is no need to redo it**: differentiate your result and you must get the original function.
+:::
+
+## A function has infinitely many antiderivatives
+
+The functions $G(x)=x^3-3$ and $H(x)=x^3+2$ are also antiderivatives of $3x^2$, because the derivative of a number is zero:
+
+$$G'(x)=3x^2-0=3x^2,\qquad H'(x)=3x^2+0=3x^2.$$
+
+::: {.callout-note}
+## Property
+If $F(x)$ is an antiderivative of $f(x)$, **all** the antiderivatives of $f(x)$ have the form
+
+$$F(x)+k,\qquad k\in\mathbb{R}.$$
+:::
+
+### Why two antiderivatives differ only by a number {.unnumbered}
+
+**Step 1.** Suppose $F$ and $G$ are antiderivatives of the same function: $F'(x)=f(x)$ and $G'(x)=f(x)$.
+
+**Step 2.** Differentiate their difference:
+
+$$\big(F(x)-G(x)\big)'=F'(x)-G'(x)=f(x)-f(x)=0.$$
+
+**Step 3.** On an interval, the only function whose derivative is $0$ everywhere is a **constant**. So $F(x)-G(x)=k$, that is, $F(x)=G(x)+k$.
+
+The graphs of all the antiderivatives are the **same curve shifted** up or down. That is why, for the same value of $x$, they all have parallel tangents.
+
+### Applet · The family of antiderivatives {.unnumbered}
+
+::: {#panel-familia .applet-panel data-applet-int8="familia"}
+:::
+
+::: {.callout-warning}
+## Careful
+The antiderivative of a function **is not unique**. That is why we always write the constant $+\,k$ when integrating.
+:::
+
+## Exercises with solutions
+
+**1.** Is $F(x)=x^4$ an antiderivative of $f(x)=4x^3$? Write two other antiderivatives.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Yes, because $F'(x)=4x^3$. For example, $x^4+1$ and $x^4-7$.
+:::
+
+**2.** Is $F(x)=4x^3+2x^2-x+5$ an antiderivative of $f(x)=12x^2+4x+3$? If it is not, explain why.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+No: $F'(x)=12x^2+4x-1\neq f(x)$. A correct antiderivative is $4x^3+2x^2+3x$.
+:::
+
+**3.** Write an antiderivative of $6x$ whose graph goes through the point $(1,\ 5)$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The antiderivatives are $3x^2+k$. Since $F(1)=5$: $3+k=5$, $k=2$. $F(x)=3x^2+2$.
+:::
+
+## Quick review
+
+- $F$ is an antiderivative of $f$ if $F'=f$.
+- If there is one, there are infinitely many: $F(x)+k$.
+- To check a result, **differentiate** it.
+- Next step: [the indefinite integral](02-integral-indefinida.qmd).

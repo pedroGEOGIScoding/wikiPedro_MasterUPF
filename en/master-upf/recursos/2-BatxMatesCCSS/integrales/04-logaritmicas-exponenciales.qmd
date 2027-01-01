@@ -1,0 +1,167 @@
+---
+title: "Topic 8.4 Logarithmic and exponential integrals"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Integrals"
+filename: 04-logaritmicas-exponenciales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The types f'/f, e^f·f' and a^f·f', how to recognise them and supply the factor, with an exam question."
+categories: [integrals, logarithms, exponentials, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+What happens to the power rule when the exponent is $-1$? The **logarithm** appears. And the **exponential** is the easiest function to integrate: it stays as it is.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To recognise the **logarithmic** type $\dfrac{f'}{f}$.
+2. To integrate **exponentials** with base $e$ and base $a$.
+3. To find the antiderivative that **goes through a point**.
+:::
+
+## Logarithmic type
+
+::: {.callout-note}
+## Rules
+If **the top is the derivative of the bottom**, the integral is the logarithm of the absolute value of the denominator:
+
+$$\int\frac1x\,dx=\ln\lvert x\rvert+k\qquad\qquad\int\frac{f'(x)}{f(x)}\,dx=\ln\lvert f(x)\rvert+k$$
+:::
+
+The **absolute value** appears because negative numbers have no logarithm, while the function $\dfrac1x$ is defined for $x<0$.
+
+### Worked examples {.unnumbered}
+
+**a)** The derivative of $2x+3$ is $2$, which is already on top:
+
+$$\int\frac{2}{2x+3}\,dx=\ln\lvert 2x+3\rvert+k$$
+
+**b)** The derivative of $1-2x^2$ is $-4x$. The top is $5x$: take the $5$ out and complete with $-4$:
+
+$$\int\frac{5x}{1-2x^2}\,dx=-\frac54\int\frac{-4x}{1-2x^2}\,dx=-\frac54\ln\lvert 1-2x^2\rvert+k$$
+
+**c)** The derivative of $x^3+1$ is $3x^2$: the $3$ is missing.
+
+$$\int\frac{x^2}{x^3+1}\,dx=\frac13\int\frac{3x^2}{x^3+1}\,dx=\frac13\ln\lvert x^3+1\rvert+k$$
+
+**d)** Here the "denominator" is $\ln x$ and its derivative is $\dfrac1x$:
+
+$$\int\frac{1}{x\ln x}\,dx=\int\frac{1/x}{\ln x}\,dx=\ln\lvert\ln x\rvert+k$$
+
+### Applet · Logarithmic integrals {.unnumbered}
+
+::: {#panel-logaritmo .applet-panel data-applet-int8="logaritmo"}
+:::
+
+::: {.callout-warning}
+## They look alike, but they are not
+
+| Integral | What you see | Result |
+|:---|:---|:---|
+| $\displaystyle\int\frac{2x}{x^2+1}dx$ | the derivative of the bottom is on top: logarithm | $\ln(x^2+1)+k$ |
+| $\displaystyle\int\frac{2x}{(x^2+1)^2}dx$ | denominator squared: power | $-\dfrac{1}{x^2+1}+k$ |
+| $\displaystyle\int\frac{1}{x^2+1}dx$ | $2x$ is missing: arc tangent | $\arctan\,x+k$ |
+:::
+
+## Exponentials
+
+::: {.callout-note}
+## Rules
+
+$$\int e^x\,dx=e^x+k\qquad\qquad\int e^{f(x)}f'(x)\,dx=e^{f(x)}+k$$
+
+$$\int a^x\,dx=\frac{a^x}{\ln a}+k\qquad\qquad\int a^{f(x)}f'(x)\,dx=\frac{a^{f(x)}}{\ln a}+k$$
+:::
+
+With base $a$ we **divide by $\ln a$**. With base $e$ there is no need, because $\ln e=1$.
+
+### Worked examples {.unnumbered}
+
+$$\int 2^x\,dx=\frac{2^x}{\ln2}+k\qquad\qquad\int 2^{3x^2-2}\cdot6x\,dx=\frac{2^{3x^2-2}}{\ln2}+k$$
+
+**a)** A $3$ is missing:
+
+$$\int e^{3x}\,dx=\frac13\int e^{3x}\cdot3\,dx=\frac{e^{3x}}{3}+k$$
+
+**b)** A $3$ is missing and there is an extra $5$:
+
+$$\int 5x^2e^{x^3}\,dx=\frac53\int e^{x^3}\cdot3x^2\,dx=\frac53e^{x^3}+k$$
+
+**c)** Base $7$: the factor $-\dfrac12$, the derivative of the exponent, is missing.
+
+$$\int 7^{-x/2}\,dx=-2\int 7^{-x/2}\cdot\Big(-\frac12\Big)dx=-\frac{2\cdot7^{-x/2}}{\ln7}+k$$
+
+::: {.callout-warning}
+## Warning
+$\displaystyle\int e^{x^2}dx$ is **not a standard integral**: the factor $2x$ is missing, and it contains $x$, so you cannot supply it.
+:::
+
+### Applet · Exponential integrals {.unnumbered}
+
+::: {#panel-expo .applet-panel data-applet-int8="expo"}
+:::
+
+## Exam question: the antiderivative through a point
+
+::: {.callout-note}
+## Catalan exam · September 2000 (old format)
+Find the antiderivative of $f(x)=e^{-x/2}$ whose graph goes through the point $(0,\ 3)$.
+:::
+
+**Step 1. All the antiderivatives.** The derivative of the exponent is $-\dfrac12$:
+
+$$F(x)=\int e^{-x/2}dx=-2\int e^{-x/2}\Big(-\frac12\Big)dx=-2e^{-x/2}+k$$
+
+**Step 2. Use the point.** The graph goes through $(0,\ 3)$, that is, $F(0)=3$:
+
+$$-2e^0+k=3\;\Rightarrow\;-2+k=3\;\Rightarrow\;k=5$$
+
+**Step 3. Answer.**
+
+$$F(x)=-2e^{-x/2}+5$$
+
+## Exercises with solutions
+
+**1.** $\displaystyle\int e^{x+1}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$e^{x+1}+k$
+:::
+
+**2.** $\displaystyle\int\frac{7}{x+3}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$7\ln\lvert x+3\rvert+k$
+:::
+
+**3.** $\displaystyle\int\frac{x}{x^2+5}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac12\ln(x^2+5)+k$
+:::
+
+**4.** $\displaystyle\int x\,e^{x^2}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac12\displaystyle\int e^{x^2}\cdot2x\,dx=\dfrac12e^{x^2}+k$
+:::
+
+## Quick review
+
+- $\dfrac{f'}{f}$ → $\ln\lvert f\rvert$.
+- $e^f f'$ → $e^f$; $a^f f'$ → $\dfrac{a^f}{\ln a}$.
+- Next step: [trigonometric and inverse trigonometric types](05-trigonometricas-arco.qmd).

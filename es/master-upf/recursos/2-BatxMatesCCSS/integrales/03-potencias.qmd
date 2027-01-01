@@ -1,0 +1,183 @@
+---
+title: "Tema 8.3 Potencias y raíces: completar la derivada"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 03-potencias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Integrales de constantes y potencias, potencias compuestas y el factor numérico que falta, paso a paso."
+categories: [integrales, potenciales, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La regla más usada de todo el tema es la de las **potencias**. Casi todo lo demás consiste en preparar la expresión para poder aplicarla.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Integrar **constantes** y **potencias** (también raíces y fracciones).
+2. Reconocer una **potencia compuesta** $f^n\cdot f'$.
+3. Completar el **factor numérico** que falta.
+4. Integrar fracciones del tipo $\dfrac{P(x)}{x^n}$.
+:::
+
+## Constantes
+
+La integral de una constante es la constante multiplicada por $x$:
+
+$$\int c\,dx=cx+k$$
+
+$$\int 5\,dx=5x+k,\qquad\int(-5)\,dx=-5x+k,\qquad\int\frac34\,dx=\frac34x+k,\qquad\int dx=x+k$$
+
+## Potencias
+
+::: {.callout-note}
+## Regla
+Se **suma 1 al exponente** y se **divide por el nuevo exponente**:
+
+$$\int x^n\,dx=\frac{x^{n+1}}{n+1}+k\qquad(n\neq-1)$$
+:::
+
+Si $n=-1$ habría que dividir por $0$: ese caso es distinto y da un [logaritmo](04-logaritmicas-exponenciales.qmd).
+
+### Ejemplos resueltos {.unnumbered}
+
+Antes de integrar, escribe las raíces y los denominadores **como potencias**.
+
+| Integral | Como potencia | Resultado |
+|:---|:---|:---|
+| $\displaystyle\int x^6\,dx$ | $x^6$ | $\dfrac{x^7}{7}+k$ |
+| $\displaystyle\int\frac{1}{x^2}\,dx$ | $x^{-2}$ | $\dfrac{x^{-1}}{-1}+k=-\dfrac1x+k$ |
+| $\displaystyle\int\sqrt{x}\,dx$ | $x^{1/2}$ | $\dfrac{x^{3/2}}{3/2}+k=\dfrac{2\sqrt{x^3}}{3}+k$ |
+| $\displaystyle\int\sqrt[3]{x^2}\,dx$ | $x^{2/3}$ | $\dfrac{3\sqrt[3]{x^5}}{5}+k$ |
+
+Y una suma de potencias, término a término:
+
+$$\int\Big(x-\frac{2}{x^3}\Big)dx=\int x\,dx-2\int x^{-3}\,dx=\frac{x^2}{2}-2\cdot\frac{x^{-2}}{-2}+k=\frac{x^2}{2}+\frac{1}{x^2}+k$$
+
+## Potencias compuestas
+
+Si aparece **una potencia de una función multiplicada por su derivada**, se integra como una potencia:
+
+$$\int f(x)^n\cdot f'(x)\,dx=\frac{f(x)^{n+1}}{n+1}+k$$
+
+**a)** Aquí $f(x)=3x^2-7$ y su derivada $f'(x)=6x$ ya está:
+
+$$\int(3x^2-7)^4\cdot6x\,dx=\frac{(3x^2-7)^5}{5}+k$$
+
+**b)** Con la potencia en el denominador, primero se pasa arriba con exponente negativo:
+
+$$\int\frac{6x}{(3x^2-7)^4}\,dx=\int(3x^2-7)^{-4}\cdot6x\,dx=\frac{(3x^2-7)^{-3}}{-3}+k=-\frac{1}{3(3x^2-7)^3}+k$$
+
+## El factor numérico que falta
+
+Muchas veces la derivada $f'$ está **casi**: solo le falta un número. Como los números pueden entrar y salir de la integral, **multiplicamos dentro y dividimos fuera**.
+
+### Ejemplo resuelto: $\displaystyle\int(2-3x^2)^5\,x\,dx$ {.unnumbered}
+
+**Paso 1. Identificar el tipo.** Hay una potencia: $f(x)=2-3x^2$. Su derivada es $f'(x)=-6x$.
+
+**Paso 2. Ver qué falta.** Tenemos $x$ y necesitamos $-6x$: falta el factor $-6$.
+
+**Paso 3. Completar.** Multiplicamos dentro por $-6$ y dividimos fuera por $-6$:
+
+$$\int(2-3x^2)^5\,x\,dx=-\frac16\int(2-3x^2)^5\cdot(-6x)\,dx$$
+
+**Paso 4. Integrar.**
+
+$$=-\frac16\cdot\frac{(2-3x^2)^6}{6}+k=-\frac{(2-3x^2)^6}{36}+k$$
+
+::: {.callout-tip}
+## Regla de oro
+Un **número** se puede introducir o sacar de una integral; una **expresión con $x$**, nunca.
+:::
+
+### Más ejemplos {.unnumbered}
+
+$$\int\sqrt{5x-1}\,dx=\frac15\int(5x-1)^{1/2}\cdot5\,dx=\frac15\cdot\frac{(5x-1)^{3/2}}{3/2}+k=\frac{2\sqrt{(5x-1)^3}}{15}+k$$
+
+$$\int x\,(1+2x^2)^3\,dx=\frac14\int(1+2x^2)^3\cdot4x\,dx=\frac{(1+2x^2)^4}{16}+k$$
+
+$$\int x^2(2-2x^3)^4\,dx=-\frac16\int(2-2x^3)^4\cdot(-6x^2)\,dx=-\frac{(2-2x^3)^5}{30}+k$$
+
+### Applet · Completa la derivada {.unnumbered}
+
+::: {#panel-potencia .applet-panel data-applet-int8="potencia"}
+:::
+
+## Cuando no se puede completar
+
+Si lo que falta **contiene $x$**, el truco no sirve. Entonces se **desarrolla** la potencia y se integra término a término.
+
+**a)** En $(x^2+1)^2$ faltaría $2x$:
+
+$$\int(x^2+1)^2\,dx=\int(x^4+2x^2+1)\,dx=\frac{x^5}{5}+\frac{2x^3}{3}+x+k$$
+
+**b)** En $(\sqrt{x}+1)^2$ faltaría la derivada de $\sqrt{x}+1$:
+
+$$\int(\sqrt{x}+1)^2\,dx=\int\big(x+2x^{1/2}+1\big)dx=\frac{x^2}{2}+\frac{4\sqrt{x^3}}{3}+x+k$$
+
+En cambio, en $\displaystyle\int(3x+1)^2dx$ solo falta un número ($3$): se completa y da $\dfrac{(3x+1)^3}{9}+k$.
+
+## Integrales del tipo $f'/f^{\,n}$
+
+Si $n\neq1$, la potencia del denominador sube con exponente negativo y la integral es **potencial**:
+
+$$\int\frac{f'(x)}{f(x)^n}\,dx=\int f(x)^{-n}\cdot f'(x)\,dx=\frac{f(x)^{-n+1}}{-n+1}+k$$
+
+### Ejemplo resuelto: $\displaystyle\int\frac{5x}{(1-2x^2)^3}\,dx$ {.unnumbered}
+
+**Paso 1.** $f(x)=1-2x^2$, $f'(x)=-4x$. **Paso 2.** Sacamos el $5$ fuera y completamos con $-4$:
+
+$$\int\frac{5x}{(1-2x^2)^3}\,dx=-\frac54\int(1-2x^2)^{-3}\cdot(-4x)\,dx=-\frac54\cdot\frac{(1-2x^2)^{-2}}{-2}+k=\frac{5}{8(1-2x^2)^2}+k$$
+
+## Polinomio entre $x^n$
+
+Si el denominador es solo una potencia de $x$, se **divide cada término** del numerador entre ella y se integra término a término. Del término $\dfrac1x$ sale un logaritmo.
+
+$$\int\frac{x^3+2x^2+1}{x^2}\,dx=\int\Big(x+2+\frac{1}{x^2}\Big)dx=\frac{x^2}{2}+2x-\frac1x+k$$
+
+$$\int\frac{x^3-2x^2+1}{x}\,dx=\int\Big(x^2-2x+\frac1x\Big)dx=\frac{x^3}{3}-x^2+\ln\lvert x\rvert+k$$
+
+### Applet · Dividir antes de integrar {.unnumbered}
+
+::: {#panel-dividir .applet-panel data-applet-int8="dividir"}
+:::
+
+## Actividades con solución
+
+**1.** $\displaystyle\int(4x+3)^5\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac14\displaystyle\int(4x+3)^5\cdot4\,dx=\dfrac{(4x+3)^6}{24}+k$
+:::
+
+**2.** $\displaystyle\int\frac{x^2}{(x^3-5)^2}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac13\displaystyle\int(x^3-5)^{-2}\cdot3x^2\,dx=-\dfrac{1}{3(x^3-5)}+k$
+:::
+
+**3.** $\displaystyle\int\frac{x}{\sqrt{x^2+4}}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac12\displaystyle\int(x^2+4)^{-1/2}\cdot2x\,dx=\sqrt{x^2+4}+k$
+:::
+
+## Repaso rápido
+
+- Potencia: sumar 1 al exponente y dividir por él ($n\neq-1$).
+- Compuesta: hace falta $f'$. Si solo falta un número, se completa.
+- Si falta algo con $x$: desarrollar o dividir.
+- Siguiente paso: [logaritmos y exponenciales](04-logaritmicas-exponenciales.qmd).

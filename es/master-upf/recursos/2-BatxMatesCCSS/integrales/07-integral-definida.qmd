@@ -1,0 +1,108 @@
+---
+title: "Tema 8.7 La integral definida: el problema del área"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 07-integral-definida
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "De los rectángulos a la integral definida, sus propiedades y ejemplos con figuras geométricas."
+categories: [integrales, integral definida, áreas, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Sabemos calcular áreas de rectángulos y triángulos. Pero, ¿cómo se calcula el área que queda **bajo una curva**?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La idea de aproximar un área con **rectángulos**.
+2. Qué es la **integral definida**.
+3. Sus **propiedades**.
+:::
+
+## El problema del área
+
+¿Cuánto mide el área entre la gráfica de $f(x)=\dfrac{x^2}{2}+1$, el eje $X$ y las rectas $x=0$ y $x=2$?
+
+**Paso 1.** Partimos el intervalo $[0;\ 2]$ en $4$ trozos de anchura $0{,}5$.
+
+**Paso 2.** Con rectángulos **por debajo** de la curva, la suma es $2{,}875$: es menor que el área.
+
+**Paso 3.** Con rectángulos **por encima**, la suma es $3{,}875$: es mayor que el área.
+
+**Paso 4.** Cuanto más estrechos son los rectángulos, más se acercan las dos sumas a un mismo número: $\dfrac{10}{3}\approx3{,}3333$.
+
+### Applet · Rectángulos cada vez más estrechos {.unnumbered}
+
+::: {#panel-riemann .applet-panel data-applet-int8="riemann"}
+:::
+
+## Definición
+
+::: {.callout-note}
+## Integral definida
+Sea $f(x)$ continua y **positiva** en $[a;\ b]$. La **integral definida** de $f$ entre $a$ y $b$ es el área de la región limitada por la gráfica, el eje $X$ y las rectas $x=a$ y $x=b$:
+
+$$\text{Área}=\int_a^b f(x)\,dx$$
+
+$a$ es el **límite inferior** y $b$ el **límite superior** de integración.
+:::
+
+Si la función toma valores negativos, la integral definida **resta** las partes que quedan debajo del eje. Es un área «con signo».
+
+::: {.callout-warning}
+## No confundir
+La integral **indefinida** es una familia de funciones, $F(x)+k$. La integral **definida** es un **número**.
+:::
+
+## Integrales que se calculan con geometría
+
+**a) Un rectángulo.** Altura $5$ y base $8-3=5$:
+
+$$\int_3^8 5\,dx=5\cdot5=25$$
+
+**b) Un triángulo.** La recta $y=x-2$ entre $x=2$ y $x=5$ forma un triángulo de base $3$ y altura $3$:
+
+$$\int_2^5(x-2)\,dx=\frac{3\cdot3}{2}=\frac92$$
+
+## Propiedades
+
+| Propiedad | Fórmula |
+|:---|:---|
+| 1. Límites iguales: no hay área | $\displaystyle\int_a^a f=0$ |
+| 2. Signo: si $f\geq0$ la integral es $\geq0$; si $f\leq0$, es $\leq0$ (con $a<b$) |  |
+| 3. Aditividad: se puede partir el intervalo | $\displaystyle\int_a^b f=\int_a^c f+\int_c^b f$ |
+| 4. Intercambiar los límites cambia el signo | $\displaystyle\int_b^a f=-\int_a^b f$ |
+| 5. Suma y resta | $\displaystyle\int_a^b(f\pm g)=\int_a^b f\pm\int_a^b g$ |
+| 6. Producto por un número | $\displaystyle\int_a^b kf=k\int_a^b f$ |
+| 7. Comparación: si $f\leq g$ en $[a;\ b]$ | $\displaystyle\int_a^b f\leq\int_a^b g$ |
+
+### Ejemplo resuelto {.unnumbered}
+
+Sabemos que $\displaystyle\int_0^2 f=5$, $\displaystyle\int_2^6 f=-3$ y $\displaystyle\int_0^2 g=4$.
+
+**a) Aditividad:** $\displaystyle\int_0^6 f=\int_0^2 f+\int_2^6 f=5+(-3)=2$.
+
+**b) Intercambio de límites:** $\displaystyle\int_6^2 f=-(-3)=3$.
+
+**c) Combinación:** $\displaystyle\int_0^2(3f-2g)=3\cdot5-2\cdot4=7$.
+
+**d) Límites iguales:** $\displaystyle\int_2^2 f=0$.
+
+Como la integral entre $2$ y $6$ es negativa, $f$ queda por debajo del eje $X$ al menos en una parte de ese intervalo.
+
+### Applet · Usa las propiedades {.unnumbered}
+
+::: {#panel-quizProp .applet-panel data-applet-int8="quizProp"}
+:::
+
+## Repaso rápido
+
+- La integral definida es un número: un área con signo.
+- Se puede partir el intervalo y sacar los números fuera.
+- Siguiente paso: [la regla de Barrow](08-barrow.qmd).

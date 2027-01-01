@@ -1,0 +1,204 @@
+---
+title: "Topic 8.9 Area between a curve and the X axis"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Integrals"
+filename: 09-area-eje-x
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "A four-step method, parameters, piecewise functions and infinite intervals, with solved exam questions."
+categories: [integrals, areas, exam, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+An integral can be **negative**, but an area **never** is. This section explains how to go from the integral to the area without mistakes.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To find the area between a curve and the $X$ axis.
+2. To find a **parameter** when the area is known.
+3. To deal with **piecewise** functions and **infinite** intervals.
+:::
+
+## Area and sign of the function
+
+| Case | Area |
+|:---|:---|
+| The graph is **above** the axis | $A=\displaystyle\int_a^b f(x)\,dx$ |
+| The graph is **below** the axis | $A=\Big\lvert\displaystyle\int_a^b f(x)\,dx\Big\rvert$ |
+| The graph **crosses** the axis at $x=c$ | $A=\Big\lvert\displaystyle\int_a^c f\Big\rvert+\Big\lvert\displaystyle\int_c^b f\Big\rvert$ |
+
+::: {.callout-note}
+## Four-step method
+1. **Intercepts** with the $X$ axis: solve $f(x)=0$ and keep those inside the interval.
+2. Find an **antiderivative** $F(x)$.
+3. **Evaluate** $F$ at the ends and at the intercepts.
+4. Find the integral on **each part** and **add the absolute values**.
+:::
+
+## Examples on $[-3,\ 1]$
+
+**a)** $f(x)=x^2+4$. The equation $x^2+4=0$ has no solution and $f>0$:
+
+$$A=\int_{-3}^{1}(x^2+4)\,dx=\Big[\frac{x^3}{3}+4x\Big]_{-3}^{1}=\frac{13}{3}-(-21)=\frac{76}{3}\text{ u}^2$$
+
+**b)** $h(x)=-x^2-4$. It does not meet the axis either, but $h<0$: the integral is $-\dfrac{76}{3}$ and the area is its absolute value, $\dfrac{76}{3}$ u². It is the previous curve reflected in the $X$ axis.
+
+**c)** $g(x)=-x^2+4$. Now $g(x)=0$ gives $x=\pm2$; only $x=-2$ is in $[-3,\ 1]$. With $G(x)=-\dfrac{x^3}{3}+4x$:
+
+$$A=\Big\lvert\int_{-3}^{-2}g\Big\rvert+\Big\lvert\int_{-2}^{1}g\Big\rvert=\Big\lvert-\frac73\Big\rvert+\lvert9\rvert=\frac{34}{3}\text{ u}^2$$
+
+::: {.callout-warning}
+## Common mistake
+Integrating in one go over $[-3,\ 1]$ gives $\dfrac{20}{3}$: the part below **subtracts**. That is not the area.
+:::
+
+## When no interval is given
+
+The intercepts with the $X$ axis are the limits of integration.
+
+**One region:** $f(x)=x^4+4x^3=x^3(x+4)=0\Rightarrow x=-4,\ x=0$.
+
+$$\int_{-4}^{0}(x^4+4x^3)\,dx=\Big[\frac{x^5}{5}+x^4\Big]_{-4}^{0}=-\frac{256}{5}\qquad\Rightarrow\qquad A=\frac{256}{5}\text{ u}^2$$
+
+**Two regions:** $y=x^3-9x=x(x-3)(x+3)=0\Rightarrow x=-3,\ 0,\ 3$.
+
+$$\int_{-3}^{0}=\frac{81}{4},\qquad\int_0^3=-\frac{81}{4},\qquad A=\frac{81}{4}+\Big\lvert-\frac{81}{4}\Big\rvert=\frac{81}{2}\text{ u}^2$$
+
+### Applet · Area with the X axis {.unnumbered}
+
+::: {#panel-areaX .applet-panel data-applet-int8="areaX"}
+:::
+
+::: {.callout-note}
+## Catalan exam · September 2002 (old format)
+Consider the curve $f(x)=x^3-x$. a) Find its intercepts with the $X$ axis and say where it is positive and negative. b) Find the area of the region bounded by the positive part of the graph and the negative $X$ semi-axis.
+:::
+
+**a)** $x^3-x=x(x-1)(x+1)=0\Rightarrow x=-1,\ 0,\ 1$. It is positive on $(-1,\ 0)\cup(1,\ +\infty)$ and negative on $(-\infty,\ -1)\cup(0,\ 1)$.
+
+**b)** The positive part over the negative semi-axis is on $[-1,\ 0]$:
+
+$$A=\int_{-1}^{0}(x^3-x)\,dx=\Big[\frac{x^4}{4}-\frac{x^2}{2}\Big]_{-1}^{0}=0-\Big(\frac14-\frac12\Big)=\frac14\text{ u}^2$$
+
+## Finding a parameter from the area
+
+The area bounded by $y=a^2-x^2$ (with $a>0$) and the $X$ axis is $\dfrac{32}{3}$. Find $a$.
+
+**Step 1.** Intercepts: $a^2-x^2=0\Rightarrow x=\pm a$.
+
+**Step 2.** The area in terms of $a$:
+
+$$A=\int_{-a}^{a}(a^2-x^2)\,dx=\Big[a^2x-\frac{x^3}{3}\Big]_{-a}^{a}=\frac{4a^3}{3}$$
+
+**Step 3.** $\dfrac{4a^3}{3}=\dfrac{32}{3}\Rightarrow a^3=8\Rightarrow a=2$.
+
+### Applet · Adjust the parameter {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-int8="parametro"}
+:::
+
+::: {.callout-note}
+## Catalan exam · June 2000 (old format)
+Given $f(x)=x^2+a$, with $a>0$, find $a$ so that the area bounded by the graph, the $X$ axis and the lines $x=0$ and $x=3$ is $27$.
+:::
+
+Since $a>0$, $f(x)>0$: there are no intercepts and the area is simply the integral.
+
+$$\int_0^3(x^2+a)\,dx=\Big[\frac{x^3}{3}+ax\Big]_0^3=9+3a=27\;\Rightarrow\; a=6$$
+
+## Piecewise functions
+
+Find the area bounded by $f$, the $X$ axis and the lines $x=-3$ and $x=2$, where
+
+$$f(x)=\begin{cases}4x+12&\text{if }x\leq-1\\x^2-4x+3&\text{if }x>-1\end{cases}$$
+
+**Step 1.** Intercepts: $4x+12=0\Rightarrow x=-3$; $x^2-4x+3=0\Rightarrow x=1$ (and $x=3$, outside the interval).
+
+**Step 2.** Each piece on its interval, with absolute values:
+
+$$A=\Big\lvert\int_{-3}^{-1}(4x+12)\,dx\Big\rvert+\Big\lvert\int_{-1}^{1}(x^2-4x+3)\,dx\Big\rvert+\Big\lvert\int_{1}^{2}(x^2-4x+3)\,dx\Big\rvert=8+\frac{20}{3}+\frac23=\frac{46}{3}\text{ u}^2$$
+
+## A shape bounded by a curve and a horizontal line
+
+Find the area of the region bounded by $f(x)=x^2-4x+3$, the line $y=3$ and the $X$ axis (above the axis).
+
+**Step 1.** $f(x)=3\Rightarrow x=0,\ 4$. $f(x)=0\Rightarrow x=1,\ 3$.
+
+**Step 2.** $A_1$ is everything between $y=3$ and the parabola; $A_2$ is the part below the axis, which must be **removed**:
+
+$$A_1=\int_0^4(-x^2+4x)\,dx=\frac{32}{3},\qquad A_2=\Big\lvert\int_1^3(x^2-4x+3)\,dx\Big\rvert=\frac43$$
+
+$$A=A_1-A_2=\frac{32}{3}-\frac43=\frac{28}{3}\text{ u}^2$$
+
+## Infinite intervals
+
+Can a region that **never ends** have a finite area? Let us find the area between $f(x)=\dfrac{1+x^2}{x^4}$, the $X$ axis and the interval $[1,\ +\infty)$.
+
+**Step 1.** $f(x)>0$: it does not meet the axis. **Step 2.** Replace $+\infty$ with a number $c$:
+
+$$\int_1^c\big(x^{-4}+x^{-2}\big)\,dx=\Big[-\frac{1}{3x^3}-\frac1x\Big]_1^c=-\frac{1}{3c^3}-\frac1c+\frac43$$
+
+**Step 3.** Take the limit as $c\to+\infty$:
+
+$$A=\lim_{c\to+\infty}\Big(-\frac{1}{3c^3}-\frac1c+\frac43\Big)=\frac43\text{ u}^2$$
+
+| Integral | Limit | Area |
+|:---|:---|:---|
+| $\displaystyle\int_4^{+\infty}\frac{dx}{(x-1)^2}$ | $\lim\Big[-\dfrac{1}{x-1}\Big]_4^c$ | $\dfrac13$ |
+| $\displaystyle\int_1^{+\infty}\frac{dx}{x}$ | $\lim\,\ln c$ | infinite |
+| $\displaystyle\int_0^{+\infty}e^{-x}\,dx$ | $\lim\,(1-e^{-c})$ | $1$ |
+
+If the limit is a number, that number is the area, even though the region is unbounded.
+
+### Applet · Finite or infinite area? {.unnumbered}
+
+::: {#panel-impropia .applet-panel data-applet-int8="impropia"}
+:::
+
+## Exercises with solutions
+
+**1.** Area between $f(x)=4-x^2$, the $X$ axis, $x=-1$ and $x=3$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$9+\dfrac73=\dfrac{34}{3}$ u²
+:::
+
+**2.** Area between $f(x)=x^2-2x-8$, the $X$ axis, $x=-1$ and $x=3$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac{92}{3}$ u²
+:::
+
+**3.** Area between $f(x)=3x^2-5x$, the $X$ axis, $x=-2$ and $x=1$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$18+\dfrac32=\dfrac{39}{2}$ u²
+:::
+
+**4.** The area bounded by $f(x)=-x^2+4$, the $X$ axis and the interval $[a,\ 2]$, with $a\in(-2,\ 2)$, is $9$. Find $a$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\dfrac{16}{3}-4a+\dfrac{a^3}{3}=9\Rightarrow a^3-12a-11=0\Rightarrow(a+1)(a^2-a-11)=0$.
+
+The only solution in $(-2,\ 2)$ is $a=-1$.
+:::
+
+## Quick review
+
+- Intercepts first; then one absolute value for each region.
+- With $+\infty$: replace with $c$ and take the limit.
+- Next step: [area between two curves](10-area-entre-curvas.qmd).

@@ -1,0 +1,169 @@
+---
+title: "Tema 8.8 La regla de Barrow"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 08-barrow
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Calcular integrales definidas con una primitiva, con valor absoluto y con una constante desconocida."
+categories: [integrales, regla de Barrow, valor absoluto, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La **regla de Barrow** une las dos partes del tema: para calcular un área (integral definida) basta con una primitiva (integral indefinida).
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Aplicar la **regla de Barrow** paso a paso.
+2. Integrar funciones con **valor absoluto**.
+3. Hallar una **constante** sabiendo cuánto vale la integral.
+:::
+
+## La regla
+
+::: {.callout-note}
+## Regla de Barrow
+Si $f(x)$ es **continua** en $[a;\ b]$ y $F(x)$ es una primitiva de $f(x)$, entonces:
+
+$$\int_a^b f(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a)$$
+:::
+
+La constante de integración **desaparece** al restar, así que no hace falta escribirla:
+
+$$\big(F(b)+k\big)-\big(F(a)+k\big)=F(b)-F(a)$$
+
+### Ejemplo resuelto: $\displaystyle\int_1^5(-2x^2+x-1)\,dx$ {.unnumbered}
+
+**Paso 1. Continuidad.** Es un polinomio: es continua en $[1;\ 5]$.
+
+**Paso 2. Una primitiva.** $F(x)=-\dfrac{2x^3}{3}+\dfrac{x^2}{2}-x$.
+
+**Paso 3. Valores en los límites.** $F(5)=-\dfrac{455}{6}$ y $F(1)=-\dfrac76$.
+
+**Paso 4. Restar.** Primero el límite **de arriba**:
+
+$$F(5)-F(1)=-\frac{455}{6}-\Big(-\frac76\Big)=-\frac{448}{6}=-\frac{224}{3}$$
+
+::: {.callout-tip}
+## Truco
+Escribe $F(a)$ **entre paréntesis** al restar. La mayoría de los errores son de signos.
+:::
+
+### Applet · Barrow paso a paso {.unnumbered}
+
+::: {#panel-barrow .applet-panel data-applet-int8="barrow"}
+:::
+
+## Comprobación con la geometría
+
+$$\int_3^8 5\,dx=\big[5x\big]_3^8=40-15=25\qquad\int_2^5(x-2)\,dx=\Big[\frac{x^2}{2}-2x\Big]_2^5=\frac52-(-2)=\frac92$$
+
+Para $f(x)=6-2x$ entre $x=-1$ y $x=2$ la región es un **trapecio** de bases $f(-1)=8$ y $f(2)=2$, y altura $3$:
+
+$$\int_{-1}^2(6-2x)\,dx=\big[6x-x^2\big]_{-1}^2=8-(-7)=15=\frac{(8+2)\cdot3}{2}$$
+
+## Integrales de distintos tipos
+
+| Tipo | Cálculo |
+|:---|:---|
+| Exponencial | $\displaystyle\int_0^1e^x\,dx=\big[e^x\big]_0^1=e-1$ |
+| Logarítmica | $\displaystyle\int_1^e\frac1x\,dx=\big[\ln x\big]_1^e=1-0=1$ |
+| Falta un factor | $\displaystyle\int_0^2\frac{x}{x^2+1}\,dx=\Big[\frac12\ln(x^2+1)\Big]_0^2=\frac{\ln5}{2}$ |
+| Trigonométrica | $\displaystyle\int_0^\pi \operatorname{sen} x\,dx=\big[-\cos x\big]_0^\pi=1-(-1)=2$ |
+
+::: {.callout-warning}
+## La continuidad importa
+Barrow exige que $f$ sea continua en $[a;\ b]$. Por ejemplo, **no** se puede aplicar a $\dfrac{1}{x^2}$ en $[-1;\ 1]$, porque no es continua en $x=0$.
+:::
+
+## Con valor absoluto
+
+Calcula $\displaystyle\int_1^4\big(2x-\lvert x-2\rvert\big)\,dx$.
+
+**Paso 1. Quitar el valor absoluto.** Lo de dentro se anula en $x=2$:
+
+$$2x-\lvert x-2\rvert=\begin{cases}3x-2&\text{si }1\leq x<2\\x+2&\text{si }2\leq x\leq4\end{cases}$$
+
+**Paso 2. Partir la integral** en el punto $x=2$ y **paso 3. aplicar Barrow** en cada trozo:
+
+$$\int_1^2(3x-2)\,dx+\int_2^4(x+2)\,dx=\Big[\frac{3x^2}{2}-2x\Big]_1^2+\Big[\frac{x^2}{2}+2x\Big]_2^4=\frac52+10=\frac{25}{2}$$
+
+**Más ejemplos:**
+
+$$\int_0^3\lvert x-1\rvert\,dx=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx=\frac12+2=\frac52$$
+
+$$\int_0^3\lvert x^2-4\rvert\,dx=\int_0^2(4-x^2)\,dx+\int_2^3(x^2-4)\,dx=\frac{16}{3}+\frac73=\frac{23}{3}$$
+
+### Applet · Barrow con valor absoluto {.unnumbered}
+
+::: {#panel-vabs .applet-panel data-applet-int8="vabs"}
+:::
+
+## Hallar una constante
+
+Calcula $k$ para que $\displaystyle\int_0^1k\,(x^2+2)\,dx=1$.
+
+**Paso 1.** La constante sale fuera y se aplica Barrow:
+
+$$k\Big[\frac{x^3}{3}+2x\Big]_0^1=k\Big(\frac13+2\Big)=\frac{7k}{3}$$
+
+**Paso 2.** Se iguala al valor dado: $\dfrac{7k}{3}=1\Rightarrow k=\dfrac37$.
+
+### Applet · Calcula la constante {.unnumbered}
+
+::: {#panel-constante .applet-panel data-applet-int8="constante"}
+:::
+
+## Actividades con solución
+
+**1.** $\displaystyle\int_1^3(x^2-4x+3)\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$-\dfrac43$
+:::
+
+**2.** $\displaystyle\int_0^1\frac{3x}{x^2+1}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac32\ln2$
+:::
+
+**3.** $\displaystyle\int_0^2e^{2x}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac{e^4-1}{2}$
+:::
+
+**4.** $\displaystyle\int_1^4\sqrt{x}\,dx$ y $\displaystyle\int_{-1}^2\lvert x\rvert\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac{14}{3}$ y $\dfrac52$
+:::
+
+**5.** Halla $a>0$ tal que $\displaystyle\int_0^a(2x+1)\,dx=6$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$a^2+a=6$ tiene las soluciones $a=2$ y $a=-3$; como $a>0$, es $a=2$.
+:::
+
+## Repaso rápido
+
+- Continuidad, primitiva, valores en los límites y resta: $F(b)-F(a)$.
+- Con valor absoluto: partir donde se anula lo de dentro.
+- Siguiente paso: [área entre una curva y el eje X](09-area-eje-x.qmd).

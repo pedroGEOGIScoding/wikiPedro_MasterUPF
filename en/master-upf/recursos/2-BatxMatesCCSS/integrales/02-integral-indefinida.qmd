@@ -1,0 +1,151 @@
+---
+title: "Topic 8.2 The indefinite integral: properties and table"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Integrals"
+filename: 02-integral-indefinida
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Notation, properties of the integral, table of standard integrals and a checker that differentiates your answer."
+categories: [integrals, indefinite integral, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You already know that a function has infinitely many antiderivatives. Now we give them a **name** and a **symbol**, and learn the rules to find them.
+
+::: {.callout-important}
+## What you will learn here
+
+1. What the **indefinite integral** is and how to read it.
+2. The two **properties** you will always use.
+3. The **table of standard integrals**.
+:::
+
+## The indefinite integral
+
+::: {.callout-note}
+## Definition
+The **indefinite integral** of $f(x)$ is the set of **all** its antiderivatives. If $F(x)$ is one of them:
+
+$$\int f(x)\,dx=F(x)+k,\qquad k\in\mathbb{R}$$
+:::
+
+| Symbol | Name |
+|:---:|:---|
+| $\int$ | integral sign |
+| $f(x)$ | integrand: the function being integrated |
+| $dx$ | it shows that the variable is $x$ |
+| $k$ | constant of integration |
+
+It reads "the integral of $f(x)$ with respect to $x$". **Differentiating** and **integrating** are inverse operations:
+
+$$\int 3x^2\,dx=x^3+k\qquad\Longleftrightarrow\qquad \big(x^3+k\big)'=3x^2.$$
+
+## Properties
+
+**Sum and difference.** The integral of a sum is the sum of the integrals:
+
+$$\int \big[f(x)\pm g(x)\big]\,dx=\int f(x)\,dx\pm\int g(x)\,dx$$
+
+**Constant multiple.** A number can be taken out of the integral:
+
+$$\int c\cdot f(x)\,dx=c\int f(x)\,dx$$
+
+### Worked example 1 {.unnumbered}
+
+Find $\displaystyle\int\big(4x^3+2x\big)\,dx$.
+
+**Step 1.** Split the sum: $\displaystyle\int 4x^3\,dx+\int 2x\,dx$.
+
+**Step 2.** Which function has derivative $4x^3$? $x^4$. And $2x$? $x^2$.
+
+**Step 3.** Add them and write **a single** constant: $x^4+x^2+k$.
+
+### Worked example 2 {.unnumbered}
+
+$$\int 5\cos x\,dx=5\int\cos x\,dx=5\,\sin\,x+k$$
+
+::: {.callout-warning}
+## Careful
+The integral of a **product** is not the product of the integrals. A **number** can move in or out of the integral, but **never** an expression containing $x$.
+:::
+
+### Worked example 3: using the properties without knowing the functions {.unnumbered}
+
+We know that $\displaystyle\int f(x)\,dx=F(x)+a$ and $\displaystyle\int g(x)\,dx=G(x)+b$.
+
+| Integral | Result |
+|:---|:---|
+| $\displaystyle\int\big[f(x)+g(x)\big]dx$ | $F(x)+G(x)+k$ |
+| $\displaystyle\int\big[2f(x)-g(x)\big]dx$ | $2F(x)-G(x)+k$ |
+| $\displaystyle\int\big[3+f(x)\big]dx$ | $3x+F(x)+k$ |
+
+The constants $a$ and $b$ are merged into a single constant $k$.
+
+## Table of standard integrals
+
+Each formula has a **simple form** (with $x$) and a **composite form** (with a function $f=f(x)$). The composite form is the chain rule backwards: **you need the derivative $f'$ as a factor**.
+
+| Type | Simple form | Composite form |
+|:---|:---|:---|
+| Constant | $\int c\,dx=cx+k$ |  |
+| Power ($n\neq-1$) | $\int x^n dx=\dfrac{x^{n+1}}{n+1}+k$ | $\int f^n f'\,dx=\dfrac{f^{n+1}}{n+1}+k$ |
+| Logarithmic | $\int\dfrac{1}{x}dx=\ln\lvert x\rvert+k$ | $\int\dfrac{f'}{f}dx=\ln\lvert f\rvert+k$ |
+| Exponential, base $e$ | $\int e^x dx=e^x+k$ | $\int e^{f}f'\,dx=e^{f}+k$ |
+| Exponential, base $a$ | $\int a^x dx=\dfrac{a^x}{\ln a}+k$ | $\int a^{f}f'\,dx=\dfrac{a^{f}}{\ln a}+k$ |
+| Sine | $\int \sin x\,dx=-\cos x+k$ | $\int \sin f\cdot f'\,dx=-\cos f+k$ |
+| Cosine | $\int\cos x\,dx=\sin x+k$ | $\int\cos f\cdot f'\,dx=\sin f+k$ |
+| Tangent | $\int\dfrac{dx}{\cos^2 x}=\tan x+k$ | $\int\dfrac{f'}{\cos^2 f}dx=\tan f+k$ |
+| Arc sine | $\int\dfrac{dx}{\sqrt{1-x^2}}=\arcsin x+k$ | $\int\dfrac{f'}{\sqrt{1-f^2}}dx=\arcsin f+k$ |
+| Arc cosine | $\int\dfrac{-dx}{\sqrt{1-x^2}}=\arccos x+k$ | $\int\dfrac{-f'}{\sqrt{1-f^2}}dx=\arccos f+k$ |
+| Arc tangent | $\int\dfrac{dx}{1+x^2}=\arctan x+k$ | $\int\dfrac{f'}{1+f^2}dx=\arctan f+k$ |
+
+Every row can be checked by **differentiating the result**. We will study each type, with examples, in the next three sections.
+
+## Check your antiderivative
+
+### Applet · The checker that differentiates your answer {.unnumbered}
+
+::: {#panel-comprueba .applet-panel data-applet-int8="comprueba"}
+:::
+
+### Applet · Pick the right antiderivative {.unnumbered}
+
+::: {#panel-quizPrim .applet-panel data-applet-int8="quizPrim"}
+:::
+
+## Exercises with solutions
+
+**1.** Find $\displaystyle\int\big(6x^2-4x+5\big)\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$2x^3-2x^2+5x+k$
+:::
+
+**2.** Find $\displaystyle\int\big(e^x+3\cos x\big)\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$e^x+3\,\sin\,x+k$
+:::
+
+**3.** If $\displaystyle\int f(x)\,dx=x^3-x+k$, what is $f(x)$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Differentiate the result: $f(x)=3x^2-1$.
+:::
+
+## Quick review
+
+- $\int f(x)\,dx$ means **all** the antiderivatives: $F(x)+k$.
+- Sums are integrated term by term and numbers come out.
+- Next step: [powers and roots](03-potencias.qmd).

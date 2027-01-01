@@ -1,0 +1,143 @@
+---
+title: "Tema 8.1 Funcions primitives: integrar és derivar a l'inrevés"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 01-primitivas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "De la velocitat a la distància, què és una primitiva i per què n'hi ha infinites, amb exemples pas a pas i applets."
+categories: [integrals, primitives, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si un cotxe circula a **90 km/h** durant **4 hores**, recorre $90\cdot 4=360$ km. Però, i si la velocitat **canvia** a cada moment? L'eina que resol aquest problema és la **integral**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Que una distància es pot veure com **una àrea** sota una gràfica.
+2. Què és una **primitiva** d'una funció.
+3. Per què una funció té **infinites** primitives i en què es diferencien.
+:::
+
+::: {.callout-note}
+## Les integrals i les PAU de Catalunya
+Les orientacions actuals de les PAU de Matemàtiques aplicades a les CCSS acaben el bloc de Càlcul en les derivades i l'optimització: **les integrals no entren a l'examen actual**. Sí que sortien als exàmens antics (2000–2003), que resoldrem al llarg del tema. Ho pots comprovar a les [orientacions oficials](https://universitats.gencat.cat/web/.content/01_acces_i_admissio/proves-acces-PAU-PAP/ambits/matematiques-cs/02_Pau25_MACS_orientacions.pdf).
+:::
+
+## De la velocitat a la distància
+
+Dibuixa la **velocitat** (eix vertical) respecte del **temps** (eix horitzontal). Si la velocitat és constant, la gràfica és una recta horitzontal i la distància és
+
+$$d=v\cdot t=90\cdot 4=360\text{ km},$$
+
+que és justament l'**àrea del rectangle** que queda sota la gràfica: base $4$ i altura $90$. Si la velocitat no és constant, la distància **continua sent l'àrea** sota la gràfica, encara que ja no sigui un rectangle.
+
+### Applet · La distància és una àrea {.unnumbered}
+
+::: {#panel-coche .applet-panel data-applet-int8="coche"}
+:::
+
+## Què és una funció primitiva
+
+::: {.callout-note}
+## Definició
+Una funció $F(x)$ és una **primitiva** de $f(x)$ si la seva derivada és $f(x)$:
+
+$$F'(x)=f(x)$$
+:::
+
+Per calcular una primitiva fem la pregunta **a l'inrevés**: quina funció té per derivada $f(x)$?
+
+| Derivar (anada) | Integrar (tornada) |
+|:---:|:---:|
+| $x^2 \rightarrow 2x$ | $2x \rightarrow x^2$ |
+| $x^3 \rightarrow 3x^2$ | $3x^2 \rightarrow x^3$ |
+| $\sin x \rightarrow \cos x$ | $\cos x \rightarrow \sin x$ |
+| $e^x \rightarrow e^x$ | $e^x \rightarrow e^x$ |
+
+### Exemple resolt: comprovar una primitiva {.unnumbered}
+
+Comprova que $F(x)=x^3$ és una primitiva de $f(x)=3x^2$.
+
+**Pas 1.** Derivem la candidata: $F'(x)=3x^2$.
+
+**Pas 2.** Comparem amb $f(x)$: són iguals. Per tant, $F$ és una primitiva de $f$.
+
+::: {.callout-tip}
+## Truc
+Per saber si una integral està bé, **no cal repetir-la**: deriva el resultat i ha de sortir la funció de partida.
+:::
+
+## Una funció té infinites primitives
+
+Les funcions $G(x)=x^3-3$ i $H(x)=x^3+2$ també són primitives de $3x^2$, perquè la derivada d'un nombre és zero:
+
+$$G'(x)=3x^2-0=3x^2,\qquad H'(x)=3x^2+0=3x^2.$$
+
+::: {.callout-note}
+## Propietat
+Si $F(x)$ és una primitiva de $f(x)$, **totes** les primitives de $f(x)$ són de la forma
+
+$$F(x)+k,\qquad k\in\mathbb{R}.$$
+:::
+
+### Per què dues primitives només es diferencien en un nombre {.unnumbered}
+
+**Pas 1.** Suposem que $F$ i $G$ són primitives de la mateixa funció: $F'(x)=f(x)$ i $G'(x)=f(x)$.
+
+**Pas 2.** Derivem la seva resta:
+
+$$\big(F(x)-G(x)\big)'=F'(x)-G'(x)=f(x)-f(x)=0.$$
+
+**Pas 3.** En un interval, l'única funció que té derivada $0$ a tots els punts és una **constant**. Per tant $F(x)-G(x)=k$, és a dir, $F(x)=G(x)+k$.
+
+Les gràfiques de totes les primitives són la **mateixa corba desplaçada** cap amunt o cap avall. Per això, per a un mateix valor de $x$, totes tenen tangents paral·leles.
+
+### Applet · La família de primitives {.unnumbered}
+
+::: {#panel-familia .applet-panel data-applet-int8="familia"}
+:::
+
+::: {.callout-warning}
+## Compte
+La primitiva d'una funció **no és única**. Per això en integrar s'escriu sempre la constant $+\,k$.
+:::
+
+## Activitats amb solució
+
+**1.** És $F(x)=x^4$ una primitiva de $f(x)=4x^3$? Escriu dues primitives més.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Sí, perquè $F'(x)=4x^3$. Per exemple, $x^4+1$ i $x^4-7$.
+:::
+
+**2.** És $F(x)=4x^3+2x^2-x+5$ una primitiva de $f(x)=12x^2+4x+3$? Si no ho és, explica per què.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+No: $F'(x)=12x^2+4x-1\neq f(x)$. Una primitiva correcta és $4x^3+2x^2+3x$.
+:::
+
+**3.** Escriu una primitiva de $6x$ la gràfica de la qual passi pel punt $(1;\ 5)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Les primitives són $3x^2+k$. Com que $F(1)=5$: $3+k=5$, $k=2$. $F(x)=3x^2+2$.
+:::
+
+## Repàs ràpid
+
+- $F$ és primitiva de $f$ si $F'=f$.
+- Si n'hi ha una, n'hi ha infinites: $F(x)+k$.
+- Per comprovar un resultat, es **deriva**.
+- Pas següent: [la integral indefinida](02-integral-indefinida.qmd).

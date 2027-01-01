@@ -1,0 +1,167 @@
+---
+title: "Tema 8.4 Integrals logarítmiques i exponencials"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 04-logaritmicas-exponenciales
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Els tipus f'/f, e^f·f' i a^f·f', com reconèixer-los i completar el factor, amb un exercici de PAU."
+categories: [integrals, logaritmes, exponencials, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Què passa amb la regla de les potències quan l'exponent és $-1$? Apareix el **logaritme**. I l'**exponencial** és la funció més còmoda d'integrar: es queda tal com és.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Reconèixer el tipus **logarítmic** $\dfrac{f'}{f}$.
+2. Integrar **exponencials** de base $e$ i de base $a$.
+3. Calcular la primitiva que **passa per un punt**.
+:::
+
+## Tipus logarítmic
+
+::: {.callout-note}
+## Regles
+Si **a dalt hi ha la derivada de sota**, la integral és el logaritme del valor absolut del denominador:
+
+$$\int\frac1x\,dx=\ln\lvert x\rvert+k\qquad\qquad\int\frac{f'(x)}{f(x)}\,dx=\ln\lvert f(x)\rvert+k$$
+:::
+
+El **valor absolut** apareix perquè no existeixen logaritmes de nombres negatius, i la funció $\dfrac1x$ sí que està definida per a $x<0$.
+
+### Exemples resolts {.unnumbered}
+
+**a)** La derivada de $2x+3$ és $2$, que ja és a dalt:
+
+$$\int\frac{2}{2x+3}\,dx=\ln\lvert 2x+3\rvert+k$$
+
+**b)** La derivada de $1-2x^2$ és $-4x$. A dalt hi ha $5x$: traiem el $5$ i completem amb $-4$:
+
+$$\int\frac{5x}{1-2x^2}\,dx=-\frac54\int\frac{-4x}{1-2x^2}\,dx=-\frac54\ln\lvert 1-2x^2\rvert+k$$
+
+**c)** La derivada de $x^3+1$ és $3x^2$: falta el $3$.
+
+$$\int\frac{x^2}{x^3+1}\,dx=\frac13\int\frac{3x^2}{x^3+1}\,dx=\frac13\ln\lvert x^3+1\rvert+k$$
+
+**d)** Aquí el «denominador» és $\ln x$ i la seva derivada és $\dfrac1x$:
+
+$$\int\frac{1}{x\ln x}\,dx=\int\frac{1/x}{\ln x}\,dx=\ln\lvert\ln x\rvert+k$$
+
+### Applet · Integrals logarítmiques {.unnumbered}
+
+::: {#panel-logaritmo .applet-panel data-applet-int8="logaritmo"}
+:::
+
+::: {.callout-warning}
+## S'assemblen, però no són iguals
+
+| Integral | Què es veu | Resultat |
+|:---|:---|:---|
+| $\displaystyle\int\frac{2x}{x^2+1}dx$ | a dalt, la derivada de sota: logaritme | $\ln(x^2+1)+k$ |
+| $\displaystyle\int\frac{2x}{(x^2+1)^2}dx$ | denominador elevat a $2$: potencial | $-\dfrac{1}{x^2+1}+k$ |
+| $\displaystyle\int\frac{1}{x^2+1}dx$ | falta $2x$: arc tangent | $\operatorname{arctg}\,x+k$ |
+:::
+
+## Exponencials
+
+::: {.callout-note}
+## Regles
+
+$$\int e^x\,dx=e^x+k\qquad\qquad\int e^{f(x)}f'(x)\,dx=e^{f(x)}+k$$
+
+$$\int a^x\,dx=\frac{a^x}{\ln a}+k\qquad\qquad\int a^{f(x)}f'(x)\,dx=\frac{a^{f(x)}}{\ln a}+k$$
+:::
+
+Amb base $a$ es **divideix per $\ln a$**. Amb base $e$ no cal, perquè $\ln e=1$.
+
+### Exemples resolts {.unnumbered}
+
+$$\int 2^x\,dx=\frac{2^x}{\ln2}+k\qquad\qquad\int 2^{3x^2-2}\cdot6x\,dx=\frac{2^{3x^2-2}}{\ln2}+k$$
+
+**a)** Falta un $3$:
+
+$$\int e^{3x}\,dx=\frac13\int e^{3x}\cdot3\,dx=\frac{e^{3x}}{3}+k$$
+
+**b)** Falta un $3$ i sobra un $5$:
+
+$$\int 5x^2e^{x^3}\,dx=\frac53\int e^{x^3}\cdot3x^2\,dx=\frac53e^{x^3}+k$$
+
+**c)** Base $7$: falta un $-\dfrac12$, que és la derivada de l'exponent.
+
+$$\int 7^{-x/2}\,dx=-2\int 7^{-x/2}\cdot\Big(-\frac12\Big)dx=-\frac{2\cdot7^{-x/2}}{\ln7}+k$$
+
+::: {.callout-warning}
+## Atenció
+$\displaystyle\int e^{x^2}dx$ **no és immediata**: faltaria el factor $2x$, que porta $x$ i no es pot introduir.
+:::
+
+### Applet · Integrals exponencials {.unnumbered}
+
+::: {#panel-expo .applet-panel data-applet-int8="expo"}
+:::
+
+## PAU: la primitiva que passa per un punt
+
+::: {.callout-note}
+## PAU Catalunya · setembre 2000 (model antic)
+Troba la primitiva de $f(x)=e^{-x/2}$ la gràfica de la qual passa pel punt $(0;\ 3)$.
+:::
+
+**Pas 1. Totes les primitives.** La derivada de l'exponent és $-\dfrac12$:
+
+$$F(x)=\int e^{-x/2}dx=-2\int e^{-x/2}\Big(-\frac12\Big)dx=-2e^{-x/2}+k$$
+
+**Pas 2. Imposar el punt.** La gràfica passa per $(0;\ 3)$, és a dir, $F(0)=3$:
+
+$$-2e^0+k=3\;\Rightarrow\;-2+k=3\;\Rightarrow\;k=5$$
+
+**Pas 3. Resposta.**
+
+$$F(x)=-2e^{-x/2}+5$$
+
+## Activitats amb solució
+
+**1.** $\displaystyle\int e^{x+1}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$e^{x+1}+k$
+:::
+
+**2.** $\displaystyle\int\frac{7}{x+3}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$7\ln\lvert x+3\rvert+k$
+:::
+
+**3.** $\displaystyle\int\frac{x}{x^2+5}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac12\ln(x^2+5)+k$
+:::
+
+**4.** $\displaystyle\int x\,e^{x^2}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac12\displaystyle\int e^{x^2}\cdot2x\,dx=\dfrac12e^{x^2}+k$
+:::
+
+## Repàs ràpid
+
+- $\dfrac{f'}{f}$ → $\ln\lvert f\rvert$.
+- $e^f f'$ → $e^f$; $a^f f'$ → $\dfrac{a^f}{\ln a}$.
+- Pas següent: [trigonomètriques i tipus arc](05-trigonometricas-arco.qmd).

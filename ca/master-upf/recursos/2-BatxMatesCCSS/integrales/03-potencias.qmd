@@ -1,0 +1,183 @@
+---
+title: "Tema 8.3 Potències i arrels: completar la derivada"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 03-potencias
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Integrals de constants i potències, potències compostes i el factor numèric que falta, pas a pas."
+categories: [integrals, potencials, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La regla més utilitzada de tot el tema és la de les **potències**. Gairebé tota la resta consisteix a preparar l'expressió per poder-la aplicar.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Integrar **constants** i **potències** (també arrels i fraccions).
+2. Reconèixer una **potència composta** $f^n\cdot f'$.
+3. Completar el **factor numèric** que falta.
+4. Integrar fraccions del tipus $\dfrac{P(x)}{x^n}$.
+:::
+
+## Constants
+
+La integral d'una constant és la constant multiplicada per $x$:
+
+$$\int c\,dx=cx+k$$
+
+$$\int 5\,dx=5x+k,\qquad\int(-5)\,dx=-5x+k,\qquad\int\frac34\,dx=\frac34x+k,\qquad\int dx=x+k$$
+
+## Potències
+
+::: {.callout-note}
+## Regla
+Se **suma 1 a l'exponent** i es **divideix pel nou exponent**:
+
+$$\int x^n\,dx=\frac{x^{n+1}}{n+1}+k\qquad(n\neq-1)$$
+:::
+
+Si $n=-1$ caldria dividir per $0$: aquest cas és diferent i dona un [logaritme](04-logaritmicas-exponenciales.qmd).
+
+### Exemples resolts {.unnumbered}
+
+Abans d'integrar, escriu les arrels i els denominadors **com a potències**.
+
+| Integral | Com a potència | Resultat |
+|:---|:---|:---|
+| $\displaystyle\int x^6\,dx$ | $x^6$ | $\dfrac{x^7}{7}+k$ |
+| $\displaystyle\int\frac{1}{x^2}\,dx$ | $x^{-2}$ | $\dfrac{x^{-1}}{-1}+k=-\dfrac1x+k$ |
+| $\displaystyle\int\sqrt{x}\,dx$ | $x^{1/2}$ | $\dfrac{x^{3/2}}{3/2}+k=\dfrac{2\sqrt{x^3}}{3}+k$ |
+| $\displaystyle\int\sqrt[3]{x^2}\,dx$ | $x^{2/3}$ | $\dfrac{3\sqrt[3]{x^5}}{5}+k$ |
+
+I una suma de potències, terme a terme:
+
+$$\int\Big(x-\frac{2}{x^3}\Big)dx=\int x\,dx-2\int x^{-3}\,dx=\frac{x^2}{2}-2\cdot\frac{x^{-2}}{-2}+k=\frac{x^2}{2}+\frac{1}{x^2}+k$$
+
+## Potències compostes
+
+Si apareix **una potència d'una funció multiplicada per la seva derivada**, s'integra com una potència:
+
+$$\int f(x)^n\cdot f'(x)\,dx=\frac{f(x)^{n+1}}{n+1}+k$$
+
+**a)** Aquí $f(x)=3x^2-7$ i la seva derivada $f'(x)=6x$ ja hi és:
+
+$$\int(3x^2-7)^4\cdot6x\,dx=\frac{(3x^2-7)^5}{5}+k$$
+
+**b)** Amb la potència al denominador, primer es passa a dalt amb exponent negatiu:
+
+$$\int\frac{6x}{(3x^2-7)^4}\,dx=\int(3x^2-7)^{-4}\cdot6x\,dx=\frac{(3x^2-7)^{-3}}{-3}+k=-\frac{1}{3(3x^2-7)^3}+k$$
+
+## El factor numèric que falta
+
+Moltes vegades la derivada $f'$ **gairebé** hi és: només hi falta un nombre. Com que els nombres poden entrar i sortir de la integral, **multipliquem a dins i dividim a fora**.
+
+### Exemple resolt: $\displaystyle\int(2-3x^2)^5\,x\,dx$ {.unnumbered}
+
+**Pas 1. Identificar el tipus.** Hi ha una potència: $f(x)=2-3x^2$. La seva derivada és $f'(x)=-6x$.
+
+**Pas 2. Veure què falta.** Tenim $x$ i necessitem $-6x$: falta el factor $-6$.
+
+**Pas 3. Completar.** Multipliquem a dins per $-6$ i dividim a fora per $-6$:
+
+$$\int(2-3x^2)^5\,x\,dx=-\frac16\int(2-3x^2)^5\cdot(-6x)\,dx$$
+
+**Pas 4. Integrar.**
+
+$$=-\frac16\cdot\frac{(2-3x^2)^6}{6}+k=-\frac{(2-3x^2)^6}{36}+k$$
+
+::: {.callout-tip}
+## Regla d'or
+Un **nombre** es pot introduir o treure d'una integral; una **expressió amb $x$**, mai.
+:::
+
+### Més exemples {.unnumbered}
+
+$$\int\sqrt{5x-1}\,dx=\frac15\int(5x-1)^{1/2}\cdot5\,dx=\frac15\cdot\frac{(5x-1)^{3/2}}{3/2}+k=\frac{2\sqrt{(5x-1)^3}}{15}+k$$
+
+$$\int x\,(1+2x^2)^3\,dx=\frac14\int(1+2x^2)^3\cdot4x\,dx=\frac{(1+2x^2)^4}{16}+k$$
+
+$$\int x^2(2-2x^3)^4\,dx=-\frac16\int(2-2x^3)^4\cdot(-6x^2)\,dx=-\frac{(2-2x^3)^5}{30}+k$$
+
+### Applet · Completa la derivada {.unnumbered}
+
+::: {#panel-potencia .applet-panel data-applet-int8="potencia"}
+:::
+
+## Quan no es pot completar
+
+Si el que falta **conté $x$**, el truc no serveix. Llavors es **desenvolupa** la potència i s'integra terme a terme.
+
+**a)** A $(x^2+1)^2$ faltaria $2x$:
+
+$$\int(x^2+1)^2\,dx=\int(x^4+2x^2+1)\,dx=\frac{x^5}{5}+\frac{2x^3}{3}+x+k$$
+
+**b)** A $(\sqrt{x}+1)^2$ faltaria la derivada de $\sqrt{x}+1$:
+
+$$\int(\sqrt{x}+1)^2\,dx=\int\big(x+2x^{1/2}+1\big)dx=\frac{x^2}{2}+\frac{4\sqrt{x^3}}{3}+x+k$$
+
+En canvi, a $\displaystyle\int(3x+1)^2dx$ només falta un nombre ($3$): es completa i dona $\dfrac{(3x+1)^3}{9}+k$.
+
+## Integrals del tipus $f'/f^{\,n}$
+
+Si $n\neq1$, la potència del denominador puja amb exponent negatiu i la integral és **potencial**:
+
+$$\int\frac{f'(x)}{f(x)^n}\,dx=\int f(x)^{-n}\cdot f'(x)\,dx=\frac{f(x)^{-n+1}}{-n+1}+k$$
+
+### Exemple resolt: $\displaystyle\int\frac{5x}{(1-2x^2)^3}\,dx$ {.unnumbered}
+
+**Pas 1.** $f(x)=1-2x^2$, $f'(x)=-4x$. **Pas 2.** Traiem el $5$ a fora i completem amb $-4$:
+
+$$\int\frac{5x}{(1-2x^2)^3}\,dx=-\frac54\int(1-2x^2)^{-3}\cdot(-4x)\,dx=-\frac54\cdot\frac{(1-2x^2)^{-2}}{-2}+k=\frac{5}{8(1-2x^2)^2}+k$$
+
+## Polinomi entre $x^n$
+
+Si el denominador és només una potència de $x$, es **divideix cada terme** del numerador per aquesta potència i s'integra terme a terme. Del terme $\dfrac1x$ en surt un logaritme.
+
+$$\int\frac{x^3+2x^2+1}{x^2}\,dx=\int\Big(x+2+\frac{1}{x^2}\Big)dx=\frac{x^2}{2}+2x-\frac1x+k$$
+
+$$\int\frac{x^3-2x^2+1}{x}\,dx=\int\Big(x^2-2x+\frac1x\Big)dx=\frac{x^3}{3}-x^2+\ln\lvert x\rvert+k$$
+
+### Applet · Dividir abans d'integrar {.unnumbered}
+
+::: {#panel-dividir .applet-panel data-applet-int8="dividir"}
+:::
+
+## Activitats amb solució
+
+**1.** $\displaystyle\int(4x+3)^5\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac14\displaystyle\int(4x+3)^5\cdot4\,dx=\dfrac{(4x+3)^6}{24}+k$
+:::
+
+**2.** $\displaystyle\int\frac{x^2}{(x^3-5)^2}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac13\displaystyle\int(x^3-5)^{-2}\cdot3x^2\,dx=-\dfrac{1}{3(x^3-5)}+k$
+:::
+
+**3.** $\displaystyle\int\frac{x}{\sqrt{x^2+4}}\,dx$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac12\displaystyle\int(x^2+4)^{-1/2}\cdot2x\,dx=\sqrt{x^2+4}+k$
+:::
+
+## Repàs ràpid
+
+- Potència: sumar 1 a l'exponent i dividir per ell ($n\neq-1$).
+- Composta: cal $f'$. Si només falta un nombre, es completa.
+- Si falta alguna cosa amb $x$: desenvolupar o dividir.
+- Pas següent: [logaritmes i exponencials](04-logaritmicas-exponenciales.qmd).

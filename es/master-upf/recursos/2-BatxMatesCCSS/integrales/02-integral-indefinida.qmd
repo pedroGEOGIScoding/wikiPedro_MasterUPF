@@ -1,0 +1,151 @@
+---
+title: "Tema 8.2 La integral indefinida: propiedades y tabla"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Integrales"
+filename: 02-integral-indefinida
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Notación, propiedades de la integral, tabla de integrales inmediatas y un corrector que deriva tu respuesta."
+categories: [integrales, integral indefinida, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ya sabes que una función tiene infinitas primitivas. Ahora les ponemos un **nombre** y un **símbolo**, y vemos las reglas para calcularlas.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué es la **integral indefinida** y cómo se lee.
+2. Las dos **propiedades** que usarás siempre.
+3. La **tabla de integrales inmediatas**.
+:::
+
+## La integral indefinida
+
+::: {.callout-note}
+## Definición
+La **integral indefinida** de $f(x)$ es el conjunto de **todas** sus primitivas. Si $F(x)$ es una de ellas:
+
+$$\int f(x)\,dx=F(x)+k,\qquad k\in\mathbb{R}$$
+:::
+
+| Símbolo | Nombre |
+|:---:|:---|
+| $\int$ | signo integral |
+| $f(x)$ | integrando: la función que se integra |
+| $dx$ | indica que la variable es $x$ |
+| $k$ | constante de integración |
+
+Se lee «integral de $f(x)$ diferencial de $x$». **Derivar** e **integrar** son operaciones inversas:
+
+$$\int 3x^2\,dx=x^3+k\qquad\Longleftrightarrow\qquad \big(x^3+k\big)'=3x^2.$$
+
+## Propiedades
+
+**Suma y resta.** La integral de una suma es la suma de las integrales:
+
+$$\int \big[f(x)\pm g(x)\big]\,dx=\int f(x)\,dx\pm\int g(x)\,dx$$
+
+**Producto por un número.** Un número sale fuera de la integral:
+
+$$\int c\cdot f(x)\,dx=c\int f(x)\,dx$$
+
+### Ejemplo resuelto 1 {.unnumbered}
+
+Calcula $\displaystyle\int\big(4x^3+2x\big)\,dx$.
+
+**Paso 1.** Separamos la suma: $\displaystyle\int 4x^3\,dx+\int 2x\,dx$.
+
+**Paso 2.** ¿Qué función tiene derivada $4x^3$? $x^4$. ¿Y $2x$? $x^2$.
+
+**Paso 3.** Sumamos y añadimos **una sola** constante: $x^4+x^2+k$.
+
+### Ejemplo resuelto 2 {.unnumbered}
+
+$$\int 5\cos x\,dx=5\int\cos x\,dx=5\,\operatorname{sen}\,x+k$$
+
+::: {.callout-warning}
+## Cuidado
+La integral de un **producto** no es el producto de las integrales. Y un **número** puede entrar o salir de la integral, pero **nunca** una expresión que contenga $x$.
+:::
+
+### Ejemplo resuelto 3: usar las propiedades sin saber las funciones {.unnumbered}
+
+Sabemos que $\displaystyle\int f(x)\,dx=F(x)+a$ y $\displaystyle\int g(x)\,dx=G(x)+b$.
+
+| Integral | Resultado |
+|:---|:---|
+| $\displaystyle\int\big[f(x)+g(x)\big]dx$ | $F(x)+G(x)+k$ |
+| $\displaystyle\int\big[2f(x)-g(x)\big]dx$ | $2F(x)-G(x)+k$ |
+| $\displaystyle\int\big[3+f(x)\big]dx$ | $3x+F(x)+k$ |
+
+Las constantes $a$ y $b$ se juntan en una sola constante $k$.
+
+## Tabla de integrales inmediatas
+
+Cada fórmula tiene una **forma simple** (con $x$) y una **forma compuesta** (con una función $f=f(x)$). La forma compuesta es la regla de la cadena al revés: **hace falta la derivada $f'$ multiplicando**.
+
+| Tipo | Forma simple | Forma compuesta |
+|:---|:---|:---|
+| Constante | $\int c\,dx=cx+k$ |  |
+| Potencial ($n\neq-1$) | $\int x^n dx=\dfrac{x^{n+1}}{n+1}+k$ | $\int f^n f'\,dx=\dfrac{f^{n+1}}{n+1}+k$ |
+| Logarítmica | $\int\dfrac{1}{x}dx=\ln\lvert x\rvert+k$ | $\int\dfrac{f'}{f}dx=\ln\lvert f\rvert+k$ |
+| Exponencial de base $e$ | $\int e^x dx=e^x+k$ | $\int e^{f}f'\,dx=e^{f}+k$ |
+| Exponencial de base $a$ | $\int a^x dx=\dfrac{a^x}{\ln a}+k$ | $\int a^{f}f'\,dx=\dfrac{a^{f}}{\ln a}+k$ |
+| Seno | $\int \operatorname{sen} x\,dx=-\cos x+k$ | $\int \operatorname{sen} f\cdot f'\,dx=-\cos f+k$ |
+| Coseno | $\int\cos x\,dx=\operatorname{sen} x+k$ | $\int\cos f\cdot f'\,dx=\operatorname{sen} f+k$ |
+| Tangente | $\int\dfrac{dx}{\cos^2 x}=\operatorname{tg} x+k$ | $\int\dfrac{f'}{\cos^2 f}dx=\operatorname{tg} f+k$ |
+| Arco seno | $\int\dfrac{dx}{\sqrt{1-x^2}}=\operatorname{arcsen} x+k$ | $\int\dfrac{f'}{\sqrt{1-f^2}}dx=\operatorname{arcsen} f+k$ |
+| Arco coseno | $\int\dfrac{-dx}{\sqrt{1-x^2}}=\arccos x+k$ | $\int\dfrac{-f'}{\sqrt{1-f^2}}dx=\arccos f+k$ |
+| Arco tangente | $\int\dfrac{dx}{1+x^2}=\operatorname{arctg} x+k$ | $\int\dfrac{f'}{1+f^2}dx=\operatorname{arctg} f+k$ |
+
+Cada fila se comprueba **derivando el resultado**. Iremos viendo cada tipo, con ejemplos, en los tres apartados siguientes.
+
+## Comprueba tu primitiva
+
+### Applet · El corrector que deriva tu respuesta {.unnumbered}
+
+::: {#panel-comprueba .applet-panel data-applet-int8="comprueba"}
+:::
+
+### Applet · Elige la primitiva correcta {.unnumbered}
+
+::: {#panel-quizPrim .applet-panel data-applet-int8="quizPrim"}
+:::
+
+## Actividades con solución
+
+**1.** Calcula $\displaystyle\int\big(6x^2-4x+5\big)\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$2x^3-2x^2+5x+k$
+:::
+
+**2.** Calcula $\displaystyle\int\big(e^x+3\cos x\big)\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$e^x+3\,\operatorname{sen}\,x+k$
+:::
+
+**3.** Si $\displaystyle\int f(x)\,dx=x^3-x+k$, ¿cuánto vale $f(x)$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Se deriva el resultado: $f(x)=3x^2-1$.
+:::
+
+## Repaso rápido
+
+- $\int f(x)\,dx$ son **todas** las primitivas: $F(x)+k$.
+- Las sumas se integran término a término y los números salen fuera.
+- Siguiente paso: [potencias y raíces](03-potencias.qmd).

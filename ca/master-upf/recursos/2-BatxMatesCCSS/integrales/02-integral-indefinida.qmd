@@ -1,0 +1,151 @@
+---
+title: "Tema 8.2 La integral indefinida: propietats i taula"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Integrals"
+filename: 02-integral-indefinida
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Notació, propietats de la integral, taula d'integrals immediates i un corrector que deriva la teva resposta."
+categories: [integrals, integral indefinida, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Ja saps que una funció té infinites primitives. Ara els posem un **nom** i un **símbol**, i veiem les regles per calcular-les.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és la **integral indefinida** i com es llegeix.
+2. Les dues **propietats** que faràs servir sempre.
+3. La **taula d'integrals immediates**.
+:::
+
+## La integral indefinida
+
+::: {.callout-note}
+## Definició
+La **integral indefinida** de $f(x)$ és el conjunt de **totes** les seves primitives. Si $F(x)$ n'és una:
+
+$$\int f(x)\,dx=F(x)+k,\qquad k\in\mathbb{R}$$
+:::
+
+| Símbol | Nom |
+|:---:|:---|
+| $\int$ | signe integral |
+| $f(x)$ | integrand: la funció que s'integra |
+| $dx$ | indica que la variable és $x$ |
+| $k$ | constant d'integració |
+
+Es llegeix «integral de $f(x)$ diferencial de $x$». **Derivar** i **integrar** són operacions inverses:
+
+$$\int 3x^2\,dx=x^3+k\qquad\Longleftrightarrow\qquad \big(x^3+k\big)'=3x^2.$$
+
+## Propietats
+
+**Suma i resta.** La integral d'una suma és la suma de les integrals:
+
+$$\int \big[f(x)\pm g(x)\big]\,dx=\int f(x)\,dx\pm\int g(x)\,dx$$
+
+**Producte per un nombre.** Un nombre surt fora de la integral:
+
+$$\int c\cdot f(x)\,dx=c\int f(x)\,dx$$
+
+### Exemple resolt 1 {.unnumbered}
+
+Calcula $\displaystyle\int\big(4x^3+2x\big)\,dx$.
+
+**Pas 1.** Separem la suma: $\displaystyle\int 4x^3\,dx+\int 2x\,dx$.
+
+**Pas 2.** Quina funció té derivada $4x^3$? $x^4$. I $2x$? $x^2$.
+
+**Pas 3.** Sumem i hi afegim **una sola** constant: $x^4+x^2+k$.
+
+### Exemple resolt 2 {.unnumbered}
+
+$$\int 5\cos x\,dx=5\int\cos x\,dx=5\,\sin\,x+k$$
+
+::: {.callout-warning}
+## Compte
+La integral d'un **producte** no és el producte de les integrals. I un **nombre** pot entrar o sortir de la integral, però **mai** una expressió que contingui $x$.
+:::
+
+### Exemple resolt 3: fer servir les propietats sense saber les funcions {.unnumbered}
+
+Sabem que $\displaystyle\int f(x)\,dx=F(x)+a$ i $\displaystyle\int g(x)\,dx=G(x)+b$.
+
+| Integral | Resultat |
+|:---|:---|
+| $\displaystyle\int\big[f(x)+g(x)\big]dx$ | $F(x)+G(x)+k$ |
+| $\displaystyle\int\big[2f(x)-g(x)\big]dx$ | $2F(x)-G(x)+k$ |
+| $\displaystyle\int\big[3+f(x)\big]dx$ | $3x+F(x)+k$ |
+
+Les constants $a$ i $b$ s'ajunten en una sola constant $k$.
+
+## Taula d'integrals immediates
+
+Cada fórmula té una **forma simple** (amb $x$) i una **forma composta** (amb una funció $f=f(x)$). La forma composta és la regla de la cadena a l'inrevés: **cal la derivada $f'$ multiplicant**.
+
+| Tipus | Forma simple | Forma composta |
+|:---|:---|:---|
+| Constant | $\int c\,dx=cx+k$ |  |
+| Potencial ($n\neq-1$) | $\int x^n dx=\dfrac{x^{n+1}}{n+1}+k$ | $\int f^n f'\,dx=\dfrac{f^{n+1}}{n+1}+k$ |
+| Logarítmica | $\int\dfrac{1}{x}dx=\ln\lvert x\rvert+k$ | $\int\dfrac{f'}{f}dx=\ln\lvert f\rvert+k$ |
+| Exponencial de base $e$ | $\int e^x dx=e^x+k$ | $\int e^{f}f'\,dx=e^{f}+k$ |
+| Exponencial de base $a$ | $\int a^x dx=\dfrac{a^x}{\ln a}+k$ | $\int a^{f}f'\,dx=\dfrac{a^{f}}{\ln a}+k$ |
+| Sinus | $\int \sin x\,dx=-\cos x+k$ | $\int \sin f\cdot f'\,dx=-\cos f+k$ |
+| Cosinus | $\int\cos x\,dx=\sin x+k$ | $\int\cos f\cdot f'\,dx=\sin f+k$ |
+| Tangent | $\int\dfrac{dx}{\cos^2 x}=\operatorname{tg} x+k$ | $\int\dfrac{f'}{\cos^2 f}dx=\operatorname{tg} f+k$ |
+| Arc sinus | $\int\dfrac{dx}{\sqrt{1-x^2}}=\arcsin x+k$ | $\int\dfrac{f'}{\sqrt{1-f^2}}dx=\arcsin f+k$ |
+| Arc cosinus | $\int\dfrac{-dx}{\sqrt{1-x^2}}=\arccos x+k$ | $\int\dfrac{-f'}{\sqrt{1-f^2}}dx=\arccos f+k$ |
+| Arc tangent | $\int\dfrac{dx}{1+x^2}=\operatorname{arctg} x+k$ | $\int\dfrac{f'}{1+f^2}dx=\operatorname{arctg} f+k$ |
+
+Cada fila es comprova **derivant el resultat**. Anirem veient cada tipus, amb exemples, en els tres apartats següents.
+
+## Comprova la teva primitiva
+
+### Applet · El corrector que deriva la teva resposta {.unnumbered}
+
+::: {#panel-comprueba .applet-panel data-applet-int8="comprueba"}
+:::
+
+### Applet · Tria la primitiva correcta {.unnumbered}
+
+::: {#panel-quizPrim .applet-panel data-applet-int8="quizPrim"}
+:::
+
+## Activitats amb solució
+
+**1.** Calcula $\displaystyle\int\big(6x^2-4x+5\big)\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$2x^3-2x^2+5x+k$
+:::
+
+**2.** Calcula $\displaystyle\int\big(e^x+3\cos x\big)\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$e^x+3\,\sin\,x+k$
+:::
+
+**3.** Si $\displaystyle\int f(x)\,dx=x^3-x+k$, quant val $f(x)$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Es deriva el resultat: $f(x)=3x^2-1$.
+:::
+
+## Repàs ràpid
+
+- $\int f(x)\,dx$ són **totes** les primitives: $F(x)+k$.
+- Les sumes s'integren terme a terme i els nombres surten fora.
+- Pas següent: [potències i arrels](03-potencias.qmd).
