@@ -1,0 +1,145 @@
+---
+title: "Tema 5.1 Funciones, dominios y notación"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Límites y continuidad"
+filename: 01-funciones-dominios
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Reto inicial de Zenón, la notación de los límites, cómo se calcula el dominio y las cinco familias de funciones de la PAU, con ejemplos, actividades con solución y applets."
+categories: [límites, dominios, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En una carrera de 100 m, una atleta recorre primero la mitad del camino. Después, la mitad de lo que le queda. Y después, otra vez la mitad de lo que le queda…
+
+- Si siempre queda una mitad por recorrer, ¿llegará alguna vez a la meta?
+
+Guarda tu respuesta: la contestaremos [al final del tema](10-pau-resumen-actividades.qmd) con un límite.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A leer la **notación** de los límites.
+2. A calcular el **dominio** de una función.
+3. A reconocer las **cinco familias** de funciones de la PAU.
+:::
+
+## Los símbolos que usaremos
+
+| Símbolo | Se lee | Qué significa |
+|---|---|---|
+| $x\to 3$ | «$x$ tiende a 3» | $x$ se acerca a 3 todo lo que queramos, sin necesidad de llegar |
+| $x\to+\infty$ | «$x$ tiende a más infinito» | $x$ crece sin parar |
+| $x\to-\infty$ | «$x$ tiende a menos infinito» | $x$ decrece sin parar: $-10$, $-100$, $-1000$… |
+| $\displaystyle\lim_{x\to c}f(x)=L$ | «el límite de $f$ en $c$ es $L$» | cuando $x$ se acerca a $c$, $f(x)$ se acerca a $L$ |
+| $x\to c^-$ | «por la izquierda» | valores menores que $c$ |
+| $x\to c^+$ | «por la derecha» | valores mayores que $c$ |
+| $\exists,\ \nexists$ | «existe», «no existe» | |
+
+::: {.callout-warning}
+## Ojo
+$+\infty$ y $-\infty$ **no son números**: indican que algo crece o decrece sin límite. Y $f(c)$ es el valor **en** el punto, mientras que $f(c^-)$ y $f(c^+)$ dicen hacia dónde va la función **cerca** del punto.
+:::
+
+## Repaso exprés de dominios
+
+El **dominio**, $\operatorname{Dom}f$, son los valores de $x$ para los que se puede calcular $f(x)$.
+
+| Función | Condición |
+|---|---|
+| Polinómica y exponencial $a^x$ | Ninguna: todo $\mathbb R$ |
+| Racional $\dfrac{P(x)}{Q(x)}$ | $Q(x)\neq 0$ |
+| Raíz cuadrada $\sqrt{P(x)}$ | $P(x)\ge 0$ |
+| Logaritmo $\log P(x)$ | $P(x)>0$ |
+
+### Applet · Calcula el dominio {.unnumbered}
+
+::: {#panel-dominio .applet-panel data-applet-lim5="dominio"}
+:::
+
+### Ejemplo resuelto: dos dominios {.unnumbered}
+
+**a)** $f(x)=\dfrac{x+1}{x^2+x}$
+
+**Paso 1.** Es racional: el denominador no puede valer 0.
+
+**Paso 2.** $x^2+x=0\ \Rightarrow\ x(x+1)=0\ \Rightarrow\ x=0$ o $x=-1$.
+
+**Paso 3.** $\operatorname{Dom}f=\mathbb R-\{-1;\ 0\}$.
+
+**b)** $g(x)=\ln(x-1)$
+
+**Paso 1.** El argumento del logaritmo debe ser positivo: $x-1>0$.
+
+**Paso 2.** $x>1$, así que $\operatorname{Dom}g=(1;\ +\infty)$.
+
+## Las cinco familias de la PAU
+
+| Familia | Ejemplo | Lo que hay que recordar |
+|---|---|---|
+| Polinómicas | $x^2-2x-1$ | Sin cortes ni saltos. Dominio $\mathbb R$ |
+| Racionales | $\dfrac{1}{x-1}$ | Se rompen donde el denominador vale 0 |
+| Exponenciales y logarítmicas | $2^x,\ \ln x$ | $2^x$ es siempre positiva; $\ln x$ solo existe si $x>0$ |
+| Definidas a trozos | $\begin{cases}x+1 & x<1\\ 3 & x\ge1\end{cases}$ | Cada trozo vale en su intervalo |
+| Valor absoluto | $\lvert x-1\rvert$ | Es una función a trozos «disfrazada» |
+
+En las gráficas, **●** indica que el punto pertenece a la función y **○** que no pertenece.
+
+### Applet · Las familias de funciones {.unnumbered}
+
+::: {#panel-familias .applet-panel data-applet-lim5="familias"}
+:::
+
+## Pensamiento crítico: ¿la misma función? {.unnumbered}
+
+Una compañera dice que $f(x)=\dfrac{x^2-1}{x-1}$ y $g(x)=x+1$ son la misma función, porque $x^2-1=(x-1)(x+1)$. ¿Tiene razón?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+No del todo. Valen lo mismo para $x\neq 1$, pero $f$ **no existe** en $x=1$ y $g$ sí ($g(1)=2$). La gráfica de $f$ es la recta $y=x+1$ con un agujero en $(1;\ 2)$. Aun así, las dos tienen el mismo límite en 1, porque el límite no mira el punto.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Calcula el dominio de $f(x)=\dfrac{3x}{x^2-16}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$x^2-16=0\ \Rightarrow\ x=\pm4$. $\operatorname{Dom}f=\mathbb R-\{-4;\ 4\}$.
+:::
+
+**2.** Calcula el dominio de $g(x)=\sqrt{2x+8}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$2x+8\ge0\ \Rightarrow\ x\ge-4$. $\operatorname{Dom}g=[-4;\ +\infty)$.
+:::
+
+**3.** Calcula el dominio de $h(x)=\ln(9-x^2)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$9-x^2>0\ \Rightarrow\ -3<x<3$. $\operatorname{Dom}h=(-3;\ 3)$.
+:::
+
+**4.** Calcula el dominio de $i(x)=e^{1/x}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+La exponencial existe siempre, pero el exponente necesita $x\neq0$. $\operatorname{Dom}i=\mathbb R-\{0\}$.
+:::
+
+## Repaso rápido
+
+- $f(c)$ es el valor en el punto; el límite mira lo que pasa alrededor.
+- Dominio: denominador $\neq0$, radicando $\ge0$, argumento del logaritmo $>0$.
+- Siguiente paso: [el límite en el infinito](02-limite-infinito.qmd).

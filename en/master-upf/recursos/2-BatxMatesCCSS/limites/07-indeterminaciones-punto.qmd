@@ -1,0 +1,131 @@
+---
+title: "Topic 5.7 The 0/0 form and parameters"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Limits and continuity"
+filename: 07-indeterminaciones-punto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "How to solve the zero over zero form by factorising or using the conjugate, and how to find a parameter that makes a limit finite, with examples, solved activities and applets."
+categories: [limits, indeterminate forms, parameters, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+You substitute and get $\dfrac00$. Is it 0, is it 1, does it not exist? None of the three can be answered yet: the expression is hiding the result, and we have to uncover it.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To **factorise and cancel** to remove $\dfrac00$.
+2. To use the **conjugate** when there are roots.
+3. To find a **parameter** that makes the limit finite.
+:::
+
+## Factorise and cancel
+
+If substituting $x=c$ gives $\dfrac00$ with polynomials, numerator and denominator both vanish at $c$: both have the factor $(x-c)$.
+
+1. Check that we get $\dfrac00$.
+2. Factorise: the identity $x^2-a^2=(x-a)(x+a)$, the quadratic formula or Ruffini's rule (degree 3 or more).
+3. Cancel $(x-c)$.
+4. Substitute again.
+
+To solve $ax^2+bx+c=0$: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$. In the exam this is done **without L'Hôpital's rule**.
+
+### Worked example {.unnumbered}
+
+$$\lim_{x\to2}\frac{x^2-4}{x^3-7x+6}$$
+
+**Step 1.** $\dfrac{4-4}{8-14+6}=\dfrac00$.
+
+**Step 2.** Numerator: $x^2-4=(x-2)(x+2)$.
+
+**Step 3.** Denominator, Ruffini with the root 2:
+
+$$\begin{array}{r|rrrr} & 1 & 0 & -7 & 6\\ 2 & & 2 & 4 & -6\\ \hline & 1 & 2 & -3 & 0\end{array}$$
+
+**Step 4.** The roots of $x^2+2x-3$ are $\dfrac{-2\pm\sqrt{4+12}}{2}$, that is, $1$ and $-3$. So $x^3-7x+6=(x-2)(x-1)(x+3)$.
+
+**Step 5.** Cancel $(x-2)$, since $x\neq2$ as we approach, and substitute:
+
+$$\lim_{x\to2}\frac{x+2}{(x-1)(x+3)}=\frac{4}{1\cdot5}=\frac45.$$
+
+### Applet · Solve 0/0 by factorising {.unnumbered}
+
+::: {#panel-cero-cero .applet-panel data-applet-lim5="ceroCero"}
+:::
+
+## 0/0 with roots: the conjugate
+
+With roots we cannot factorise directly: multiply and divide by the **conjugate** so that the root disappears.
+
+### Worked example {.unnumbered}
+
+$$\lim_{x\to1}\frac{\sqrt{x}-1}{x-1}$$
+
+**Step 1.** We get $\dfrac00$. **Step 2.** Multiply and divide by $\sqrt x+1$:
+
+$$\frac{(\sqrt x-1)(\sqrt x+1)}{(x-1)(\sqrt x+1)}=\frac{x-1}{(x-1)(\sqrt x+1)}=\frac{1}{\sqrt x+1}.$$
+
+**Step 3.** Substitute: the limit is $\dfrac12$.
+
+### Applet · 0/0 with roots {.unnumbered}
+
+::: {#panel-raices00 .applet-panel data-applet-lim5="raices00"}
+:::
+
+## A parameter that makes the limit finite
+
+### Worked example {.unnumbered}
+
+**Question.** Find $a$ so that this limit is finite, and evaluate it:
+
+$$\lim_{x\to-1}\frac{ax^3+3x^2-2x-3}{x^2+3x+2}$$
+
+**Step 1.** The denominator at $-1$ is $1-3+2=0$.
+
+**Step 2.** The numerator at $-1$ is $-a+3+2-3=2-a$.
+
+**Step 3.** If $a\neq2$ we get $\dfrac{2-a}{0}$: infinite one-sided limits of opposite signs, no finite limit. The only option is to force $\dfrac00$: $2-a=0\Rightarrow a=2$.
+
+**Step 4.** Factorise using the root $-1$: $2x^3+3x^2-2x-3=(x+1)(2x^2+x-3)$ and $x^2+3x+2=(x+1)(x+2)$.
+
+**Step 5.** Cancel and substitute:
+
+$$\lim_{x\to-1}\frac{2x^2+x-3}{x+2}=\frac{-2}{1}=-2.$$
+
+::: {.callout-tip}
+## Exam key
+"Finite limit with zero denominator" forces the numerator to be 0 as well. That is the equation for the parameter.
+:::
+
+### Applet · Find the parameter {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-lim5="parametro"}
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}$  **2.** $\displaystyle\lim_{x\to1}\frac{x^2+2x-3}{x^2-1}$  **3.** $\displaystyle\lim_{x\to2}\frac{x^3-8}{x-2}$
+
+**4.** $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}{x}$  **5.** Find $k$ so that the limit is finite, and evaluate it: $\displaystyle\lim_{x\to2}\frac{x^2+kx-6}{x-2}$
+
+::: {.callout-tip collapse="true"}
+## Solutions
+
+1. $x+3\to6$.
+2. $\dfrac{(x-1)(x+3)}{(x-1)(x+1)}\to\dfrac42=2$.
+3. $x^2+2x+4\to12$.
+4. $\dfrac{1}{\sqrt{x+4}+2}\to\dfrac14$.
+5. $4+2k-6=0\Rightarrow k=1$; $\dfrac{(x-2)(x+3)}{x-2}\to5$.
+:::
+
+## Quick review
+
+- $\dfrac00$ with polynomials: factorise and cancel.
+- $\dfrac00$ with roots: conjugate.
+- Next step: [asymptotes](08-asintotas.qmd).

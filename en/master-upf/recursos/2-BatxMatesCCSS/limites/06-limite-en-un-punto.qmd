@@ -1,0 +1,164 @@
+---
+title: "Topic 5.6 Limit at a point and one-sided limits"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Limits and continuity"
+filename: 06-limite-en-un-punto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "One-sided limits, when the limit at a point exists, piecewise functions and the case of a number over zero, with examples, solved activities and applets."
+categories: [limits, one-sided limits, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+A car park charges 2 € for up to one hour and 3.50 € after that. Right around 60 minutes, how much do you pay? It depends on whether you approach **from below** or **from above**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To find **one-sided limits**.
+2. When the limit at a point **exists**.
+3. What to do when we get $\dfrac{k}{0}$.
+:::
+
+## Approaching from each side
+
+| From the left ($x<c$) | From the right ($x>c$) |
+|:-:|:-:|
+| $\displaystyle\lim_{x\to c^-}f(x)=L$ | $\displaystyle\lim_{x\to c^+}f(x)=L$ |
+
+**Method:** substitute. If no indeterminate form or $\dfrac{k}{0}$ appears, that is the one-sided limit.
+
+## When does the limit exist?
+
+$$\lim_{x\to c}f(x)=L\iff\lim_{x\to c^-}f(x)=\lim_{x\to c^+}f(x)=L$$
+
+- It **exists** if both sides go to the same value.
+- It **does not exist** if they go to different values.
+- The value $f(c)$ **does not affect** the limit: it may be different, or not exist.
+- If both one-sided limits are infinite with the same sign, we write $\displaystyle\lim_{x\to c}f(x)=+\infty$ (or $-\infty$).
+
+### Worked example: a piecewise function with a jump {.unnumbered}
+
+$$f(x)=\begin{cases}2x-1 & x\le1\\ -x^2+1 & x>1\end{cases}$$
+
+**Step 1.** From the left use $2x-1$: $\displaystyle\lim_{x\to1^-}(2x-1)=1$.
+
+**Step 2.** From the right use $-x^2+1$: $\displaystyle\lim_{x\to1^+}(-x^2+1)=0$.
+
+**Step 3.** $1\neq0$: $\displaystyle\lim_{x\to1}f(x)$ **does not exist**.
+
+### Applet · One-sided limits {.unnumbered}
+
+::: {#panel-laterales .applet-panel data-applet-lim5="laterales"}
+:::
+
+## Infinite one-sided limits
+
+### Worked example: $f(x)=\dfrac{1}{x-2}$ at $x=2$ {.unnumbered}
+
+**Step 1.** Substituting gives $\dfrac10$. We must look at each side.
+
+| $x$ | $1.9$ | $1.99$ | $2.01$ | $2.1$ |
+|---|:-:|:-:|:-:|:-:|
+| $f(x)$ | $-10$ | $-100$ | $100$ | $10$ |
+
+**Step 2.** $\displaystyle\lim_{x\to2^-}f(x)=-\infty$ and $\displaystyle\lim_{x\to2^+}f(x)=+\infty$. So $\displaystyle\lim_{x\to2}f(x)$ does not exist.
+
+### Worked example: the sign of $\dfrac{k}{0}$ {.unnumbered}
+
+$$\lim_{x\to3}\frac{x^2+1}{x-3}$$
+
+**Step 1.** Substitute: $\dfrac{10}{0}$. The numerator is not 0, so the result is infinite; we need the sign on each side.
+
+**Step 2.** From the right ($x=3.01$): $\dfrac{3.01^2+1}{3.01-3}=1006.01>0$.
+
+**Step 3.** From the left ($x=2.99$): $\dfrac{2.99^2+1}{2.99-3}=-994.01<0$.
+
+**Conclusion:** $+\infty$ on the right and $-\infty$ on the left: the limit does not exist.
+
+::: {.callout-tip}
+## Exam key
+Justify the sign: positive numerator and denominator $0^+$ or $0^-$. A calculator is not enough.
+:::
+
+### Worked example: an exponential with a "broken" exponent {.unnumbered}
+
+$$\lim_{x\to-3/2}2^{\frac{1}{2x+3}}$$
+
+**Step 1.** The exponent becomes $\dfrac10$: it grows without bound, but we do not know the sign. Separate the two sides.
+
+**Step 2.** From the right $2x+3>0$, the exponent tends to $+\infty$ and $2^{+\infty}=+\infty$.
+
+**Step 3.** From the left $2x+3<0$, the exponent tends to $-\infty$ and $2^{-\infty}=0$.
+
+**Step 4.** They differ: the limit **does not exist**.
+
+## Direct substitution: the first step
+
+Depending on what substitution gives, you decide:
+
+| You get… | What to do |
+|:-:|---|
+| a number | it is solved |
+| $\dfrac{k}{0}$ with $k\neq0$ | find the one-sided limits |
+| $\dfrac{0}{0}$ | [factorise and cancel](07-indeterminaciones-punto.qmd) |
+
+**Example:** $\displaystyle\lim_{x\to3}2\sqrt{x+1}=2\cdot2=4$.
+
+### Logarithms at a point and at the edge of the domain {.unnumbered}
+
+$f(x)=\log_2(x-3)+1$, $\operatorname{Dom}f=(3;\ +\infty)$.
+
+$$\lim_{x\to4}f(x)=1,\quad\lim_{x\to11}f(x)=4,\quad\lim_{x\to7/2}f(x)=0,\quad\lim_{x\to3^+}f(x)=-\infty.$$
+
+At the edge of the domain, $x=3$, only the right-hand limit can be studied.
+
+### Applet · Approach the point {.unnumbered}
+
+::: {#panel-acercarse .applet-panel data-applet-lim5="acercarse"}
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** Let $f(x)=\begin{cases}x^2 & x<2\\ 3x-2 & x\ge2\end{cases}$. Does $\displaystyle\lim_{x\to2}f(x)$ exist?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+From the left, $4$; from the right, $4$. It exists and equals 4.
+:::
+
+**2.** $\displaystyle\lim_{x\to-1}\frac{2x}{x+1}$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+We get $\dfrac{-2}{0}$. From the right, $-\infty$; from the left, $+\infty$. It does not exist.
+:::
+
+**3.** $\displaystyle\lim_{x\to0}\frac{5}{x^2}$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$x^2>0$ on both sides: $\displaystyle\lim=+\infty$.
+:::
+
+**4.** $\displaystyle\lim_{x\to0}3^{1/x}$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+From the right, $+\infty$; from the left, $0$. It does not exist.
+:::
+
+## Quick review
+
+- The limit exists if both one-sided limits agree.
+- $\dfrac{k}{0}$: infinite, with the sign on each side.
+- Next step: [the 0/0 form and parameters](07-indeterminaciones-punto.qmd).

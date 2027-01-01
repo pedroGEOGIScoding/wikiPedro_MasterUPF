@@ -1,0 +1,131 @@
+---
+title: "Tema 5.7 La indeterminació 0/0 i els paràmetres"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 07-indeterminaciones-punto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Com resoldre la indeterminació zero entre zero factoritzant o fent servir el conjugat, i com trobar un paràmetre perquè un límit sigui finit, amb exemples, activitats amb solució i applets."
+categories: [límits, indeterminacions, paràmetres, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Substitueixes i surt $\dfrac00$. Val 0, val 1, no existeix? Cap de les tres respostes es pot donar encara: l'expressió amaga el resultat, i cal destapar-lo.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A **factoritzar i simplificar** per eliminar el $\dfrac00$.
+2. A fer servir el **conjugat** quan hi ha arrels.
+3. A trobar un **paràmetre** perquè el límit sigui finit.
+:::
+
+## Factoritzar i simplificar
+
+Si en substituir $x=c$ surt $\dfrac00$ amb polinomis, numerador i denominador s'anul·len a $c$: tots dos tenen el factor $(x-c)$.
+
+1. Comprovar que surt $\dfrac00$.
+2. Factoritzar: identitat notable $x^2-a^2=(x-a)(x+a)$, equació de segon grau o Ruffini (grau 3 o més).
+3. Simplificar $(x-c)$.
+4. Substituir de nou.
+
+Per resoldre $ax^2+bx+c=0$: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$. A les PAU es fa **sense la regla de L'Hôpital**.
+
+### Exemple resolt {.unnumbered}
+
+$$\lim_{x\to2}\frac{x^2-4}{x^3-7x+6}$$
+
+**Pas 1.** $\dfrac{4-4}{8-14+6}=\dfrac00$.
+
+**Pas 2.** Numerador: $x^2-4=(x-2)(x+2)$.
+
+**Pas 3.** Denominador, Ruffini amb l'arrel 2:
+
+$$\begin{array}{r|rrrr} & 1 & 0 & -7 & 6\\ 2 & & 2 & 4 & -6\\ \hline & 1 & 2 & -3 & 0\end{array}$$
+
+**Pas 4.** Les arrels de $x^2+2x-3$ són $\dfrac{-2\pm\sqrt{4+12}}{2}$, és a dir, $1$ i $-3$. Així, $x^3-7x+6=(x-2)(x-1)(x+3)$.
+
+**Pas 5.** Simplifiquem $(x-2)$, perquè en acostar-nos $x\neq2$, i substituïm:
+
+$$\lim_{x\to2}\frac{x+2}{(x-1)(x+3)}=\frac{4}{1\cdot5}=\frac45.$$
+
+### Applet · Resol 0/0 factoritzant {.unnumbered}
+
+::: {#panel-cero-cero .applet-panel data-applet-lim5="ceroCero"}
+:::
+
+## 0/0 amb arrels: el conjugat
+
+Amb arrels no es pot factoritzar directament: es multiplica i es divideix pel **conjugat** perquè l'arrel desaparegui.
+
+### Exemple resolt {.unnumbered}
+
+$$\lim_{x\to1}\frac{\sqrt{x}-1}{x-1}$$
+
+**Pas 1.** Surt $\dfrac00$. **Pas 2.** Multipliquem i dividim per $\sqrt x+1$:
+
+$$\frac{(\sqrt x-1)(\sqrt x+1)}{(x-1)(\sqrt x+1)}=\frac{x-1}{(x-1)(\sqrt x+1)}=\frac{1}{\sqrt x+1}.$$
+
+**Pas 3.** Substituïm: el límit és $\dfrac12$.
+
+### Applet · 0/0 amb arrels {.unnumbered}
+
+::: {#panel-raices00 .applet-panel data-applet-lim5="raices00"}
+:::
+
+## Un paràmetre perquè el límit sigui finit
+
+### Exemple resolt {.unnumbered}
+
+**Enunciat.** Troba $a$ perquè aquest límit sigui finit i calcula'l:
+
+$$\lim_{x\to-1}\frac{ax^3+3x^2-2x-3}{x^2+3x+2}$$
+
+**Pas 1.** El denominador a $-1$ val $1-3+2=0$.
+
+**Pas 2.** El numerador a $-1$ val $-a+3+2-3=2-a$.
+
+**Pas 3.** Si $a\neq2$, surt $\dfrac{2-a}{0}$: laterals infinits de signe contrari, no hi ha límit finit. L'única possibilitat és forçar $\dfrac00$: $2-a=0\Rightarrow a=2$.
+
+**Pas 4.** Factoritzem amb l'arrel $-1$: $2x^3+3x^2-2x-3=(x+1)(2x^2+x-3)$ i $x^2+3x+2=(x+1)(x+2)$.
+
+**Pas 5.** Simplifiquem i substituïm:
+
+$$\lim_{x\to-1}\frac{2x^2+x-3}{x+2}=\frac{-2}{1}=-2.$$
+
+::: {.callout-tip}
+## Clau PAU
+«Límit finit amb denominador 0» obliga el numerador a valdre també 0. Aquesta és l'equació del paràmetre.
+:::
+
+### Applet · Busca el paràmetre {.unnumbered}
+
+::: {#panel-parametro .applet-panel data-applet-lim5="parametro"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}$  **2.** $\displaystyle\lim_{x\to1}\frac{x^2+2x-3}{x^2-1}$  **3.** $\displaystyle\lim_{x\to2}\frac{x^3-8}{x-2}$
+
+**4.** $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}{x}$  **5.** Troba $k$ perquè el límit sigui finit i calcula'l: $\displaystyle\lim_{x\to2}\frac{x^2+kx-6}{x-2}$
+
+::: {.callout-tip collapse="true"}
+## Solucions
+
+1. $x+3\to6$.
+2. $\dfrac{(x-1)(x+3)}{(x-1)(x+1)}\to\dfrac42=2$.
+3. $x^2+2x+4\to12$.
+4. $\dfrac{1}{\sqrt{x+4}+2}\to\dfrac14$.
+5. $4+2k-6=0\Rightarrow k=1$; $\dfrac{(x-2)(x+3)}{x-2}\to5$.
+:::
+
+## Repàs ràpid
+
+- $\dfrac00$ amb polinomis: factoritzar i simplificar.
+- $\dfrac00$ amb arrels: conjugat.
+- Pas següent: [asímptotes](08-asintotas.qmd).

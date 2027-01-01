@@ -1,0 +1,230 @@
+---
+title: "Tema 5.9 Continuidad de una función"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Límites y continuidad"
+filename: 09-continuidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Continuidad en un punto y en un intervalo, tipos de discontinuidad, valor absoluto y parámetros, con ejemplos resueltos tipo PAU, actividades con solución y applets."
+categories: [continuidad, límites, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La tarifa del taxi, el precio de un paquete según su peso, los tramos de un impuesto: algunas funciones crecen suavemente y otras **saltan**. En un impuesto, un salto significaría que ganar un euro más te deja con bastante menos dinero.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Las **tres condiciones** de la continuidad.
+2. Los **tipos de discontinuidad**.
+3. A tratar el **valor absoluto**.
+4. A hallar **parámetros** para que una función sea continua.
+:::
+
+## Continuidad en un punto: las tres condiciones
+
+$f$ es **continua en $x=c$** si se cumplen las tres:
+
+1. Existe $f(c)$.
+2. Existe $\displaystyle\lim_{x\to c}f(x)$ (laterales iguales y finitos).
+3. Los dos coinciden: $\displaystyle\lim_{x\to c}f(x)=f(c)$.
+
+**Truco visual:** se dibuja sin levantar el lápiz del papel.
+
+::: {.callout-tip}
+## Clave PAU
+Escribe las tres cosas por separado, $f(c)$, $f(c^-)$ y $f(c^+)$. Es continua en $c$ cuando $f(c^-)=f(c^+)=f(c)$.
+:::
+
+### Ejemplo resuelto: $f(x)=\dfrac{x+5}{x-1}$ {.unnumbered}
+
+**En $x=0$.** $f(0)=-5$ y $\displaystyle\lim_{x\to0}f(x)=-5$: coinciden, es continua.
+
+**En $x=1$.** $f(1)=\dfrac60$ no existe: no es continua (salto infinito).
+
+## Continuidad en un intervalo
+
+$f$ es continua en $(a;\ b)$ si lo es en todos sus puntos. Las funciones elementales son continuas **en su dominio**:
+
+| Función | Dónde es continua |
+|---|---|
+| Polinómicas y exponenciales | en todo $\mathbb R$ |
+| Racionales | salvo en los ceros del denominador |
+| Raíces de índice par | donde el radicando es $\ge0$ |
+| Logaritmos | donde el argumento es $>0$ |
+
+La suma, resta, producto y cociente (con denominador distinto de 0) de funciones continuas es continua. **En una función a trozos**, estudia (1) cada trozo y (2) los puntos donde cambia la fórmula.
+
+## Tipos de discontinuidad
+
+| Tipo | Qué pasa |
+|---|---|
+| **Evitable** | Existe el límite (finito), pero $f(c)$ no existe o es distinto. Bastaría redefinir un punto |
+| **Salto finito** | Los límites laterales son finitos, pero distintos |
+| **Salto infinito** | Algún límite lateral es infinito |
+
+### Applet · Los tres tipos {.unnumbered}
+
+::: {#panel-tipos .applet-panel data-applet-lim5="tiposDisc"}
+:::
+
+### Ejemplo resuelto: los tres tipos en una función {.unnumbered}
+
+$$f(x)=\begin{cases}\dfrac{x+1}{x^2+x} & x\le3\\[6pt] \sqrt{x+1} & x>3\end{cases}$$
+
+**Paso 1.** Si $x\le3$ (racional): $x^2+x=0\Rightarrow x=0$ o $x=-1$.
+
+**Paso 2.** Si $x>3$ (raíz): $x+1>0$ siempre, así que es continua en $(3;\ +\infty)$. Quedan tres puntos: $-1$, $0$ y $3$.
+
+**Paso 3. En $x=-1$:** $f(-1)$ no existe y $\displaystyle\lim_{x\to-1}\frac{1}{x}=-1$: **evitable**.
+
+**Paso 4. En $x=0$:** $f(0)$ no existe, $f(0^-)=-\infty$ y $f(0^+)=+\infty$: **salto infinito**.
+
+**Paso 5. En $x=3$:** $f(3)=\dfrac{4}{12}=\dfrac13$, $f(3^-)=\dfrac13$ y $f(3^+)=2$: **salto finito**.
+
+**Conclusión:** $f$ es continua en $\mathbb R-\{-1;\ 0;\ 3\}$. Acaba siempre con una frase que clasifique cada punto.
+
+### Ejemplo resuelto: el punto tiene que estar en el trozo {.unnumbered}
+
+$$f(x)=\begin{cases}\dfrac3x+\dfrac x3 & x\in(-6;\ -1)\\[6pt] x-1 & x\in[-1;\ 4]\end{cases}$$
+
+**En $x=-1$:** $f(-1)=-2$, $f(-1^-)=-3-\dfrac13=-\dfrac{10}{3}$ y $f(-1^+)=-2$. Como $-\dfrac{10}{3}\neq-2$, hay **salto finito**.
+
+**En $x=-4$:** no cambia la fórmula; basta la primera: $f(-4)=-\dfrac{25}{12}=\displaystyle\lim_{x\to-4}f(x)$. Es continua.
+
+**Ojo:** $x=0$ anula el denominador de $\dfrac3x$, pero no está en $(-6;\ -1)$: no da problemas.
+
+### Applet · Estudia una función a trozos {.unnumbered}
+
+::: {#panel-trozos .applet-panel data-applet-lim5="trozos"}
+:::
+
+## Valor absoluto
+
+$$\lvert u\rvert=\begin{cases}u & u\ge0\\ -u & u<0\end{cases}$$
+
+1. Iguala a 0 lo de dentro del valor absoluto.
+2. Estudia el signo en cada intervalo.
+3. Escribe la función a trozos.
+4. Estudia límites laterales y continuidad en los puntos de cambio.
+
+::: {.callout-warning}
+## Clave PAU
+Nunca calcules límites ni continuidad «con las barras puestas»: reescribe primero.
+:::
+
+### Ejemplo resuelto: $f(x)=\lvert x-3\rvert$ {.unnumbered}
+
+$$f(x)=\begin{cases}-x+3 & x<3\\ x-3 & x\ge3\end{cases}$$
+
+En $x=3$: $f(3^-)=0$, $f(3^+)=0$ y $f(3)=0$. Es continua. Además, $f(-3)=6$ y $f(0)=3$.
+
+### Ejemplo resuelto: dos valores absolutos {.unnumbered}
+
+$f(x)=\lvert x+2\rvert-\lvert x-2\rvert$. Los puntos de cambio son $-2$ y $2$.
+
+$$f(x)=\begin{cases}-4 & x<-2\\ 2x & -2\le x<2\\ 4 & x\ge2\end{cases}$$
+
+Como $f(-2^-)=-4=f(-2)$ y $f(2^-)=4=f(2)$, es continua en todo $\mathbb R$. Además, $\displaystyle\lim_{x\to-\infty}f=-4$ y $\displaystyle\lim_{x\to+\infty}f=4$: hay AH $y=-4$ e $y=4$.
+
+### Ejemplo resuelto: valor absoluto de un cociente {.unnumbered}
+
+$$f(x)=\left\lvert\frac{2x+3}{x-2}\right\rvert$$
+
+**Paso 1.** Ceros: numerador $x=-\tfrac32$; denominador $x=2$. **Paso 2.** El cociente es $+$ antes de $-\tfrac32$, $-$ entre $-\tfrac32$ y $2$, y $+$ después de $2$. **Paso 3.**
+
+$$f(x)=\begin{cases}\dfrac{2x+3}{x-2} & x\le-\tfrac32\\[6pt] -\dfrac{2x+3}{x-2} & -\tfrac32<x<2\\[6pt] \dfrac{2x+3}{x-2} & x>2\end{cases}$$
+
+**Paso 4.** En $x=-\tfrac32$ los laterales y $f$ valen 0: continua. En $x=2$ (fuera del dominio), $f(2^-)=f(2^+)=+\infty$: salto infinito y AV $x=2$. En el infinito, $\displaystyle\lim_{x\to\pm\infty}f=\lvert2\rvert=2$: AH $y=2$. **Truco visual:** la parte negativa se «refleja» hacia arriba.
+
+### Applet · Quita las barras {.unnumbered}
+
+::: {#panel-valor-abs .applet-panel data-applet-lim5="valorAbsoluto"}
+:::
+
+## Parámetros: que no haya saltos
+
+### Ejemplo resuelto: dos parámetros {.unnumbered}
+
+**Enunciado.** Halla $a$ y $b$ para que $f$ sea continua en todo $\mathbb R$:
+
+$$f(x)=\begin{cases}-x^2+6a & x\le-2\\ bx-2a & -2<x<1\\[2pt] \dfrac{5b}{x+2} & x\ge1\end{cases}$$
+
+**Paso 1.** Cada trozo es continuo en su intervalo: el denominador $x+2$ se anula en $-2$, que no está en $x\ge1$.
+
+**Paso 2.** Solo pueden fallar $x=-2$ y $x=1$.
+
+**Paso 3.** Para que sea continua en $x=-2$: $-4+6a=-2b-2a$, es decir, $4a+b=2$ **(1)**.
+
+**Paso 4.** Para que sea continua en $x=1$: $b-2a=\dfrac{5b}{3}$, es decir, $3a+b=0$ **(2)**.
+
+**Paso 5.** Restando (2) a (1): $a=2$; sustituyendo en (2): $b=-6$.
+
+**Comprobación:** en $-2$ los dos lados dan 8; en $1$ los dos dan $-10$.
+
+### Applet · Empalma las ramas {.unnumbered}
+
+::: {#panel-parametros .applet-panel data-applet-lim5="parametros"}
+:::
+
+### Ejemplo resuelto: con un logaritmo {.unnumbered}
+
+$$f(x)=\begin{cases}3x-2 & x<-1\\ x^2+4x-1 & -1\le x\le2\\ 11+\ln(x-1) & x>2\end{cases}$$
+
+En $x=-1$: $f(-1^-)=-5$ y $f(-1)=-4$: salto finito. En $x=2$: $f(2)=11$ y $f(2^+)=11+\ln1=11$: continua. **Variación:** con $ax-2$ en la primera rama sería continua en $-1$ si $-a-2=-4$, es decir, $a=2$.
+
+### Ejemplo resuelto: con una exponencial {.unnumbered}
+
+$$f(x)=\begin{cases}x-1 & x<0\\ e^x & 0\le x<2\\[2pt] \dfrac{2}{3-x} & x\ge2\end{cases}$$
+
+En $x=0$: $-1\neq1$, salto finito. En $x=2$: $e^2\approx7{,}39$ y $f(2)=2$, salto finito. En $x=3$ la tercera rama tiene denominador 0: salto infinito.
+
+::: {.callout-warning}
+## Error típico
+Mirar solo los puntos de cambio y olvidar $x=3$.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Estudia la continuidad de $f(x)=\dfrac{x-2}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+En $x=2$, discontinuidad evitable (límite $\tfrac14$). En $x=-2$, salto infinito.
+:::
+
+**2.** Halla $k$ para que $f(x)=\begin{cases}x^2+k & x<1\\ 3x+1 & x\ge1\end{cases}$ sea continua.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$1+k=4\Rightarrow k=3$.
+:::
+
+**3.** Escribe $f(x)=\lvert 2x-4\rvert$ a trozos y estudia su continuidad.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f(x)=\begin{cases}4-2x & x<2\\ 2x-4 & x\ge2\end{cases}$. En $x=2$ las dos ramas valen 0: es continua en $\mathbb R$.
+:::
+
+**4.** Halla $a$ y $b$ para que $f(x)=\begin{cases}ax+b & x<0\\ x^2+1 & 0\le x\le2\\ bx+a & x>2\end{cases}$ sea continua.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$x=0$: $b=1$. $x=2$: $5=2b+a\Rightarrow a=3$.
+:::
+
+## Repaso rápido
+
+- Continua en $c$: $f(c^-)=f(c^+)=f(c)$.
+- Evitable, salto finito o salto infinito.
+- Siguiente paso: [problemas PAU y resumen](10-pau-resumen-actividades.qmd).

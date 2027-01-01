@@ -1,0 +1,132 @@
+---
+title: "Tema 5.3 Operacions amb límits i indeterminacions"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 03-operaciones-indeterminaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Propietats dels límits, resultats que són clars encara que hi intervingui l'infinit i les indeterminacions de les PAU, amb exemples, activitats amb solució i applets."
+categories: [límits, indeterminacions, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si una empresa ingressa cada vegada més i gasta cada vegada més, el benefici creix, s'estanca o s'enfonsa? «Molt menys molt» pot donar qualsevol cosa: depèn de **com** creix cada part.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Les **propietats** dels límits.
+2. Quins resultats amb infinit **són clars**.
+3. A reconèixer les **indeterminacions**.
+:::
+
+## Propietats dels límits
+
+Si $\lim f(x)=A$ i $\lim g(x)=B$, amb $A$ i $B$ nombres reals:
+
+| Operació | Límit |
+|---|:-:|
+| Suma i resta | $\lim[f(x)\pm g(x)]=A\pm B$ |
+| Producte | $\lim[f(x)\cdot g(x)]=A\cdot B$ |
+| Quocient, si $B\neq0$ | $\lim\dfrac{f(x)}{g(x)}=\dfrac AB$ |
+| Arrel | $\lim\sqrt[p]{f(x)}=\sqrt[p]{A}$ |
+| Logaritme, si $A>0$ | $\lim\log_a f(x)=\log_a A$ |
+| Potència | $\lim[f(x)]^p=A^p$ |
+| Funció elevada a funció, si $A>0$ | $\lim f(x)^{g(x)}=A^B$ |
+
+El límit «es reparteix»: calculem cada part per separat i després operem. Les fórmules valen quan cada operació té sentit (per exemple, una arrel d'índex parell d'un nombre no negatiu).
+
+### Exemple resolt: operar amb límits coneguts {.unnumbered}
+
+**Enunciat.** Se sap que:
+
+$$\lim_{x\to+\infty}f=1,\quad \lim_{x\to-\infty}f=-\infty,\quad \lim_{x\to+\infty}g=+\infty,\quad \lim_{x\to-\infty}g=-1.$$
+
+| Apartat | Càlcul |
+|---|---|
+| a) $\displaystyle\lim_{x\to+\infty}(f+g)$ | $1+(+\infty)=+\infty$ |
+| b) $\displaystyle\lim_{x\to-\infty}(f-g)$ | $-\infty-(-1)=-\infty$ |
+| c) $\displaystyle\lim_{x\to-\infty}(f\cdot g)$ | $(-\infty)\cdot(-1)=+\infty$ |
+| d) $\displaystyle\lim_{x\to+\infty}\dfrac fg$ | $\dfrac{1}{+\infty}=0$ |
+| e) $\displaystyle\lim_{x\to-\infty}\dfrac fg$ | $\dfrac{-\infty}{-1}=+\infty$ |
+| f) $\displaystyle\lim_{x\to+\infty}\sqrt f$ | $\sqrt1=1$ |
+| g) $\displaystyle\lim_{x\to+\infty}g^3$ | $(+\infty)^3=+\infty$ |
+| h) $\displaystyle\lim_{x\to+\infty}g^{-4}$ | $\dfrac{1}{(+\infty)^4}=0$ |
+| i) $\displaystyle\lim_{x\to+\infty}\log f$ | $\log 1=0$ |
+
+**No te n'oblidis:** abans de triar la dada, mira si el límit és a $+\infty$ o a $-\infty$.
+
+## El que NO és indeterminació
+
+Aquí el resultat és clar ($k$ és un nombre):
+
+| Sumes i productes | Quocients i potències |
+|---|---|
+| $(+\infty)+k=+\infty$ | $\dfrac{k}{\pm\infty}=0,\qquad \dfrac{0}{\pm\infty}=0$ |
+| $(+\infty)+(+\infty)=+\infty$ | $\dfrac{\pm\infty}{k}=\pm\infty$ ($k\neq0$, regla dels signes) |
+| $(-\infty)+(-\infty)=-\infty$ | $\dfrac{k}{0}\ (k\neq0),\ \dfrac{\pm\infty}{0}$: infinit; cal mirar el signe de cada costat |
+| $k\cdot(+\infty)=+\infty$ si $k>0$; $-\infty$ si $k<0$ | $(+\infty)^k=+\infty$ si $k>0$; $0$ si $k<0$ |
+| $(-\infty)\cdot(-\infty)=+\infty$ | $k^{+\infty}=+\infty$ si $k>1$; $0$ si $0<k<1$ |
+| $(+\infty)\cdot(-\infty)=-\infty$ | $k^{-\infty}=0$ si $k>1$; $+\infty$ si $0<k<1$ |
+
+### Applet · Opera amb límits {.unnumbered}
+
+::: {#panel-operaciones .applet-panel data-applet-lim5="operaciones"}
+:::
+
+## Les indeterminacions
+
+Una **indeterminació** és un resultat que no permet saber el límit sense transformar l'expressió.
+
+| A les PAU | On apareix |
+|:-:|---|
+| $\dfrac{\infty}{\infty}$ | Quocients a l'infinit ([5.5](05-cocientes-diferencias.qmd)) |
+| $\infty-\infty$ | Restes de fraccions algebraiques i d'arrels ([5.5](05-cocientes-diferencias.qmd)) |
+| $\dfrac00$ | Límit en un punt ([5.7](07-indeterminaciones-punto.qmd)) |
+
+El llibre recull a més $0\cdot\infty$, $1^\infty$, $\infty^0$ i $0^0$. La indeterminació $1^\infty$ **no entra a les PAU 2026**.
+
+### Per què $\infty-\infty$ no val sempre 0 {.unnumbered}
+
+Les tres restes són del tipus $\infty-\infty$ quan $x\to+\infty$, i cadascuna dona un resultat diferent:
+
+$$\lim_{x\to+\infty}(x^2-x)=+\infty,\qquad \lim_{x\to+\infty}\big[(x+5)-x\big]=5,\qquad \lim_{x\to+\infty}(x-x^2)=-\infty.$$
+
+::: {.callout-warning}
+## Error típic
+Escriure $\infty-\infty=0$ o $\dfrac{\infty}{\infty}=1$. L'infinit no és un nombre: no es pot restar ni simplificar. **Primer anomena la indeterminació i després transforma l'expressió.**
+:::
+
+### Applet · Indeterminació o no? {.unnumbered}
+
+::: {#panel-clasifica .applet-panel data-applet-lim5="clasifica"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+Se sap que, quan $x\to+\infty$, $f\to3$, $g\to+\infty$ i $h\to-2$. Calcula, si es pot:
+
+**1.** $f\cdot h$  **2.** $g+h$  **3.** $\dfrac hg$  **4.** $g\cdot h$  **5.** $f-g$  **6.** $2^{g}$  **7.** $g-g\cdot g$
+
+::: {.callout-tip collapse="true"}
+## Solucions
+
+1. $3\cdot(-2)=-6$
+2. $+\infty$
+3. $\dfrac{-2}{+\infty}=0$
+4. $(+\infty)\cdot(-2)=-\infty$
+5. $3-\infty=-\infty$
+6. $2^{+\infty}=+\infty$
+7. És $\infty-\infty$. Traient factor comú, $g(1-g)\to(+\infty)\cdot(-\infty)=-\infty$.
+:::
+
+## Repàs ràpid
+
+- Primer substitueix; si el resultat és clar, ja has acabat.
+- A les PAU: $\dfrac{\infty}{\infty}$, $\infty-\infty$ i $\dfrac00$.
+- Pas següent: [potències, polinomis, exponencials i logaritmes](04-polinomios-exponenciales-logaritmos.qmd).

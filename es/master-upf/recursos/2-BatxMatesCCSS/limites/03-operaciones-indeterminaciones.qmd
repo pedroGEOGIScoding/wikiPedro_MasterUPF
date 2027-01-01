@@ -1,0 +1,132 @@
+---
+title: "Tema 5.3 Operaciones con límites e indeterminaciones"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Límites y continuidad"
+filename: 03-operaciones-indeterminaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Propiedades de los límites, resultados que están claros aunque intervenga el infinito y las indeterminaciones de la PAU, con ejemplos, actividades con solución y applets."
+categories: [límites, indeterminaciones, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Si una empresa gana cada vez más y gasta cada vez más, ¿el beneficio crece, se estanca o se hunde? «Mucho menos mucho» puede dar cualquier cosa: depende de **cómo** crece cada parte.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Las **propiedades** de los límites.
+2. Qué resultados con infinito **están claros**.
+3. A reconocer las **indeterminaciones**.
+:::
+
+## Propiedades de los límites
+
+Si $\lim f(x)=A$ y $\lim g(x)=B$, con $A$ y $B$ números reales:
+
+| Operación | Límite |
+|---|:-:|
+| Suma y resta | $\lim[f(x)\pm g(x)]=A\pm B$ |
+| Producto | $\lim[f(x)\cdot g(x)]=A\cdot B$ |
+| Cociente, si $B\neq0$ | $\lim\dfrac{f(x)}{g(x)}=\dfrac AB$ |
+| Raíz | $\lim\sqrt[p]{f(x)}=\sqrt[p]{A}$ |
+| Logaritmo, si $A>0$ | $\lim\log_a f(x)=\log_a A$ |
+| Potencia | $\lim[f(x)]^p=A^p$ |
+| Función elevada a función, si $A>0$ | $\lim f(x)^{g(x)}=A^B$ |
+
+El límite «se reparte»: calculamos cada parte por separado y después operamos. Las fórmulas valen cuando cada operación tiene sentido (por ejemplo, una raíz de índice par de un número no negativo).
+
+### Ejemplo resuelto: operar con límites conocidos {.unnumbered}
+
+**Enunciado.** Se sabe que:
+
+$$\lim_{x\to+\infty}f=1,\quad \lim_{x\to-\infty}f=-\infty,\quad \lim_{x\to+\infty}g=+\infty,\quad \lim_{x\to-\infty}g=-1.$$
+
+| Apartado | Cálculo |
+|---|---|
+| a) $\displaystyle\lim_{x\to+\infty}(f+g)$ | $1+(+\infty)=+\infty$ |
+| b) $\displaystyle\lim_{x\to-\infty}(f-g)$ | $-\infty-(-1)=-\infty$ |
+| c) $\displaystyle\lim_{x\to-\infty}(f\cdot g)$ | $(-\infty)\cdot(-1)=+\infty$ |
+| d) $\displaystyle\lim_{x\to+\infty}\dfrac fg$ | $\dfrac{1}{+\infty}=0$ |
+| e) $\displaystyle\lim_{x\to-\infty}\dfrac fg$ | $\dfrac{-\infty}{-1}=+\infty$ |
+| f) $\displaystyle\lim_{x\to+\infty}\sqrt f$ | $\sqrt1=1$ |
+| g) $\displaystyle\lim_{x\to+\infty}g^3$ | $(+\infty)^3=+\infty$ |
+| h) $\displaystyle\lim_{x\to+\infty}g^{-4}$ | $\dfrac{1}{(+\infty)^4}=0$ |
+| i) $\displaystyle\lim_{x\to+\infty}\log f$ | $\log 1=0$ |
+
+**No te olvides:** antes de elegir el dato, mira si el límite es en $+\infty$ o en $-\infty$.
+
+## Lo que NO es indeterminación
+
+Aquí el resultado está claro ($k$ es un número):
+
+| Sumas y productos | Cocientes y potencias |
+|---|---|
+| $(+\infty)+k=+\infty$ | $\dfrac{k}{\pm\infty}=0,\qquad \dfrac{0}{\pm\infty}=0$ |
+| $(+\infty)+(+\infty)=+\infty$ | $\dfrac{\pm\infty}{k}=\pm\infty$ ($k\neq0$, regla de signos) |
+| $(-\infty)+(-\infty)=-\infty$ | $\dfrac{k}{0}\ (k\neq0),\ \dfrac{\pm\infty}{0}$: infinito; mirar el signo de cada lado |
+| $k\cdot(+\infty)=+\infty$ si $k>0$; $-\infty$ si $k<0$ | $(+\infty)^k=+\infty$ si $k>0$; $0$ si $k<0$ |
+| $(-\infty)\cdot(-\infty)=+\infty$ | $k^{+\infty}=+\infty$ si $k>1$; $0$ si $0<k<1$ |
+| $(+\infty)\cdot(-\infty)=-\infty$ | $k^{-\infty}=0$ si $k>1$; $+\infty$ si $0<k<1$ |
+
+### Applet · Opera con límites {.unnumbered}
+
+::: {#panel-operaciones .applet-panel data-applet-lim5="operaciones"}
+:::
+
+## Las indeterminaciones
+
+Una **indeterminación** es un resultado que no permite saber el límite sin transformar la expresión.
+
+| En la PAU | Dónde aparece |
+|:-:|---|
+| $\dfrac{\infty}{\infty}$ | Cocientes en el infinito ([5.5](05-cocientes-diferencias.qmd)) |
+| $\infty-\infty$ | Restas de fracciones algebraicas y de raíces ([5.5](05-cocientes-diferencias.qmd)) |
+| $\dfrac00$ | Límite en un punto ([5.7](07-indeterminaciones-punto.qmd)) |
+
+El libro recoge además $0\cdot\infty$, $1^\infty$, $\infty^0$ y $0^0$. La indeterminación $1^\infty$ **no entra en la PAU 2026**.
+
+### Por qué $\infty-\infty$ no vale siempre 0 {.unnumbered}
+
+Las tres restas son del tipo $\infty-\infty$ cuando $x\to+\infty$, y cada una da un resultado distinto:
+
+$$\lim_{x\to+\infty}(x^2-x)=+\infty,\qquad \lim_{x\to+\infty}\big[(x+5)-x\big]=5,\qquad \lim_{x\to+\infty}(x-x^2)=-\infty.$$
+
+::: {.callout-warning}
+## Error típico
+Escribir $\infty-\infty=0$ o $\dfrac{\infty}{\infty}=1$. El infinito no es un número: no se puede restar ni simplificar. **Primero nombra la indeterminación y después transforma la expresión.**
+:::
+
+### Applet · ¿Indeterminación o no? {.unnumbered}
+
+::: {#panel-clasifica .applet-panel data-applet-lim5="clasifica"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+Se sabe que, cuando $x\to+\infty$, $f\to3$, $g\to+\infty$ y $h\to-2$. Calcula, si se puede:
+
+**1.** $f\cdot h$  **2.** $g+h$  **3.** $\dfrac hg$  **4.** $g\cdot h$  **5.** $f-g$  **6.** $2^{g}$  **7.** $g-g\cdot g$
+
+::: {.callout-tip collapse="true"}
+## Soluciones
+
+1. $3\cdot(-2)=-6$
+2. $+\infty$
+3. $\dfrac{-2}{+\infty}=0$
+4. $(+\infty)\cdot(-2)=-\infty$
+5. $3-\infty=-\infty$
+6. $2^{+\infty}=+\infty$
+7. Es $\infty-\infty$. Sacando factor común, $g(1-g)\to(+\infty)\cdot(-\infty)=-\infty$.
+:::
+
+## Repaso rápido
+
+- Primero sustituye; si el resultado está claro, ya has terminado.
+- En la PAU: $\dfrac{\infty}{\infty}$, $\infty-\infty$ y $\dfrac00$.
+- Siguiente paso: [potencias, polinomios, exponenciales y logaritmos](04-polinomios-exponenciales-logaritmos.qmd).

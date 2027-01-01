@@ -1,0 +1,145 @@
+---
+title: "Tema 5.1 Funcions, dominis i notació"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 01-funciones-dominios
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Repte inicial de Zenó, la notació dels límits, com es calcula el domini i les cinc famílies de funcions de les PAU, amb exemples, activitats amb solució i applets."
+categories: [límits, dominis, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En una cursa de 100 m, una atleta recorre primer la meitat del camí. Després, la meitat del que li queda. I després, un altre cop la meitat del que li queda…
+
+- Si sempre queda una meitat per recórrer, arribarà mai a la meta?
+
+Guarda la resposta: la contestarem [al final del tema](10-pau-resumen-actividades.qmd) amb un límit.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A llegir la **notació** dels límits.
+2. A calcular el **domini** d'una funció.
+3. A reconèixer les **cinc famílies** de funcions de les PAU.
+:::
+
+## Els símbols que farem servir
+
+| Símbol | Es llegeix | Què vol dir |
+|---|---|---|
+| $x\to 3$ | «$x$ tendeix a 3» | $x$ s'acosta a 3 tant com vulguem, sense necessitat d'arribar-hi |
+| $x\to+\infty$ | «$x$ tendeix a més infinit» | $x$ creix sense parar |
+| $x\to-\infty$ | «$x$ tendeix a menys infinit» | $x$ decreix sense parar: $-10$, $-100$, $-1000$… |
+| $\displaystyle\lim_{x\to c}f(x)=L$ | «el límit de $f$ en $c$ és $L$» | quan $x$ s'acosta a $c$, $f(x)$ s'acosta a $L$ |
+| $x\to c^-$ | «per l'esquerra» | valors més petits que $c$ |
+| $x\to c^+$ | «per la dreta» | valors més grans que $c$ |
+| $\exists,\ \nexists$ | «existeix», «no existeix» | |
+
+::: {.callout-warning}
+## Compte
+$+\infty$ i $-\infty$ **no són nombres**: indiquen que alguna cosa creix o decreix sense límit. I $f(c)$ és el valor **en** el punt, mentre que $f(c^-)$ i $f(c^+)$ diuen cap on va la funció **a prop** del punt.
+:::
+
+## Repàs exprés de dominis
+
+El **domini**, $\operatorname{Dom}f$, són els valors de $x$ per als quals es pot calcular $f(x)$.
+
+| Funció | Condició |
+|---|---|
+| Polinòmica i exponencial $a^x$ | Cap: tot $\mathbb R$ |
+| Racional $\dfrac{P(x)}{Q(x)}$ | $Q(x)\neq 0$ |
+| Arrel quadrada $\sqrt{P(x)}$ | $P(x)\ge 0$ |
+| Logaritme $\log P(x)$ | $P(x)>0$ |
+
+### Applet · Calcula el domini {.unnumbered}
+
+::: {#panel-dominio .applet-panel data-applet-lim5="dominio"}
+:::
+
+### Exemple resolt: dos dominis {.unnumbered}
+
+**a)** $f(x)=\dfrac{x+1}{x^2+x}$
+
+**Pas 1.** És racional: el denominador no pot valer 0.
+
+**Pas 2.** $x^2+x=0\ \Rightarrow\ x(x+1)=0\ \Rightarrow\ x=0$ o $x=-1$.
+
+**Pas 3.** $\operatorname{Dom}f=\mathbb R-\{-1;\ 0\}$.
+
+**b)** $g(x)=\ln(x-1)$
+
+**Pas 1.** L'argument del logaritme ha de ser positiu: $x-1>0$.
+
+**Pas 2.** $x>1$, per tant $\operatorname{Dom}g=(1;\ +\infty)$.
+
+## Les cinc famílies de les PAU
+
+| Família | Exemple | El que cal recordar |
+|---|---|---|
+| Polinòmiques | $x^2-2x-1$ | Sense talls ni salts. Domini $\mathbb R$ |
+| Racionals | $\dfrac{1}{x-1}$ | Es trenquen on el denominador val 0 |
+| Exponencials i logarítmiques | $2^x,\ \ln x$ | $2^x$ és sempre positiva; $\ln x$ només existeix si $x>0$ |
+| Definides a trossos | $\begin{cases}x+1 & x<1\\ 3 & x\ge1\end{cases}$ | Cada tros val al seu interval |
+| Valor absolut | $\lvert x-1\rvert$ | És una funció a trossos «disfressada» |
+
+A les gràfiques, **●** indica que el punt pertany a la funció i **○** que no hi pertany.
+
+### Applet · Les famílies de funcions {.unnumbered}
+
+::: {#panel-familias .applet-panel data-applet-lim5="familias"}
+:::
+
+## Pensament crític: la mateixa funció? {.unnumbered}
+
+Una companya diu que $f(x)=\dfrac{x^2-1}{x-1}$ i $g(x)=x+1$ són la mateixa funció, perquè $x^2-1=(x-1)(x+1)$. Té raó?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+No del tot. Valen el mateix per a $x\neq 1$, però $f$ **no existeix** a $x=1$ i $g$ sí ($g(1)=2$). La gràfica de $f$ és la recta $y=x+1$ amb un forat a $(1;\ 2)$. Tot i això, totes dues tenen el mateix límit a 1, perquè el límit no mira el punt.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Calcula el domini de $f(x)=\dfrac{3x}{x^2-16}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$x^2-16=0\ \Rightarrow\ x=\pm4$. $\operatorname{Dom}f=\mathbb R-\{-4;\ 4\}$.
+:::
+
+**2.** Calcula el domini de $g(x)=\sqrt{2x+8}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$2x+8\ge0\ \Rightarrow\ x\ge-4$. $\operatorname{Dom}g=[-4;\ +\infty)$.
+:::
+
+**3.** Calcula el domini de $h(x)=\ln(9-x^2)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$9-x^2>0\ \Rightarrow\ -3<x<3$. $\operatorname{Dom}h=(-3;\ 3)$.
+:::
+
+**4.** Calcula el domini de $i(x)=e^{1/x}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+L'exponencial existeix sempre, però l'exponent necessita $x\neq0$. $\operatorname{Dom}i=\mathbb R-\{0\}$.
+:::
+
+## Repàs ràpid
+
+- $f(c)$ és el valor en el punt; el límit mira què passa al voltant.
+- Domini: denominador $\neq0$, radicand $\ge0$, argument del logaritme $>0$.
+- Pas següent: [el límit a l'infinit](02-limite-infinito.qmd).

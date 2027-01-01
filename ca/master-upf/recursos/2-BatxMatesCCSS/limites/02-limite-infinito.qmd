@@ -1,0 +1,145 @@
+---
+title: "Tema 5.2 Límit d'una funció a l'infinit"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 02-limite-infinito
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Què vol dir que una funció tendeixi a un nombre o a infinit quan x creix o decreix, i com llegir-ho en una taula i en una gràfica, amb exemples, activitats amb solució i applets."
+categories: [límits, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un treballador aprèn a muntar un moble: cada setmana ho fa una mica més de pressa. Arribarà a muntar-lo en zero minuts? Gairebé segur que no: el temps s'acosta a un valor i s'hi queda a prop.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és un límit **finit** a l'infinit.
+2. Els quatre casos de límit **infinit**.
+3. A **llegir** límits en una gràfica.
+:::
+
+## Límit finit a l'infinit
+
+$$\lim_{x\to+\infty}f(x)=L$$ vol dir que, en **augmentar** $x$, els valors $f(x)$ s'acosten cada vegada més al nombre $L$. $$\lim_{x\to-\infty}f(x)=L$$ vol dir el mateix quan $x$ **disminueix**.
+
+::: {.callout-note}
+## Truc visual
+La corba «s'enganxa» a la recta horitzontal $y=L$.
+:::
+
+### Exemple resolt: $f(x)=\dfrac{x+2}{x}$ {.unnumbered}
+
+**Pas 1.** Separem la fracció:
+
+$$f(x)=\frac{x}{x}+\frac{2}{x}=1+\frac{2}{x}.$$
+
+**Pas 2.** Provem amb valors cada vegada més grans, positius i negatius:
+
+| $x$ | 10 | 100 | 1000 | 10 000 |
+|---|:-:|:-:|:-:|:-:|
+| $f(x)$ | $1{,}2$ | $1{,}02$ | $1{,}002$ | $1{,}0002$ |
+
+| $x$ | −10 | −100 | −1000 | −10 000 |
+|---|:-:|:-:|:-:|:-:|
+| $f(x)$ | $0{,}8$ | $0{,}98$ | $0{,}998$ | $0{,}9998$ |
+
+**Pas 3.** El terme $\dfrac{2}{x}$ s'acosta a 0, per tant
+
+$$\lim_{x\to+\infty}\frac{x+2}{x}=1,\qquad \lim_{x\to-\infty}\frac{x+2}{x}=1.$$
+
+Les dues branques s'acosten a la recta $y=1$: per la dreta des de dalt i per l'esquerra des de baix. Aquesta recta serà una [asímptota horitzontal](08-asintotas.qmd).
+
+::: {.callout-tip}
+## Clau PAU
+Escriu sempre el límit a $+\infty$ **i** a $-\infty$: no cal que coincideixin.
+:::
+
+## Límit infinit a l'infinit
+
+| Límit | Costat | Què fa la corba |
+|---|---|---|
+| $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ | dreta | puja |
+| $\displaystyle\lim_{x\to+\infty}f(x)=-\infty$ | dreta | baixa |
+| $\displaystyle\lim_{x\to-\infty}f(x)=+\infty$ | esquerra | puja |
+| $\displaystyle\lim_{x\to-\infty}f(x)=-\infty$ | esquerra | baixa |
+
+$+\infty$ vol dir que $f(x)$ supera qualsevol nombre que fixem; $-\infty$, que queda per sota de qualsevol nombre. La $x$ indica **el costat**; el resultat, si la corba **puja o baixa**.
+
+### Applet · Acosta't a l'infinit {.unnumbered}
+
+::: {#panel-tabla-inf .applet-panel data-applet-lim5="tablaInf"}
+:::
+
+### Exemple resolt: $f(x)=1-x^3$ {.unnumbered}
+
+**Pas 1.** Si $x\to+\infty$, $x^3$ és enorme i positiu: $\displaystyle\lim_{x\to+\infty}(1-x^3)=-\infty$.
+
+**Pas 2.** Si $x\to-\infty$, $x^3$ és enorme i negatiu: $\displaystyle\lim_{x\to-\infty}(1-x^3)=+\infty$.
+
+**Comprovació:** $f(10)=-999$ i $f(-10)=1001$.
+
+## Llegir límits en una gràfica
+
+Mira els extrems del dibuix. A la dreta del tot, la corba s'estabilitza en una alçada, puja o baixa? Repeteix la pregunta a l'esquerra. Un límit a l'infinit pot ser un nombre, $+\infty$, $-\infty$ o no existir (per exemple, si la corba oscil·la sense parar, com $\sin x$).
+
+### Applet · Llegeix els límits {.unnumbered}
+
+::: {#panel-lee-grafica .applet-panel data-applet-lim5="leeGrafica"}
+:::
+
+## Pensament crític: una taula no és una demostració {.unnumbered}
+
+Per a $f(x)=x-0{,}001x^2$ s'obté $f(10)=9{,}9$ i $f(100)=90$. Podem assegurar que $f(x)\to+\infty$?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+No. Si continuem, $f(1000)=0$ i $f(10\,000)=-90\,000$: el límit és $-\infty$. La taula serveix per sospitar; per assegurar-ho cal raonar amb l'expressió.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** $\displaystyle\lim_{x\to\pm\infty}\frac{3x-1}{x}$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac{3x-1}{x}=3-\dfrac1x$: tots dos límits valen 3.
+:::
+
+**2.** $\displaystyle\lim_{x\to\pm\infty}\left(5-x^2\right)$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$x^2$ és enorme i positiu als dos costats: tots dos límits són $-\infty$.
+:::
+
+**3.** $\displaystyle\lim_{x\to\pm\infty}\left(x^3+1\right)$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$+\infty$ a $+\infty$ i $-\infty$ a $-\infty$.
+:::
+
+**4.** $\displaystyle\lim_{x\to\pm\infty}\left(2+\frac{1}{x^2}\right)$. Per on s'hi acosta?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Tots dos valen 2. Com que $\dfrac{1}{x^2}>0$, la corba s'hi acosta per sobre als dos costats.
+:::
+
+## Repàs ràpid
+
+- Límit finit $L$: la corba s'enganxa a $y=L$.
+- Límit infinit: la corba puja o baixa sense parar.
+- Pas següent: [operacions i indeterminacions](03-operaciones-indeterminaciones.qmd).

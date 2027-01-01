@@ -1,0 +1,132 @@
+---
+title: "Topic 5.3 Operations with limits and indeterminate forms"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Limits and continuity"
+filename: 03-operaciones-indeterminaciones
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Limit laws, results that are clear even when infinity is involved and the indeterminate forms of the exam, with examples, solved activities and applets."
+categories: [limits, indeterminate forms, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+If a company earns more and more and spends more and more, does the profit grow, level off or collapse? "Huge minus huge" can be anything: it depends on **how** each part grows.
+
+::: {.callout-important}
+## What you will learn here
+
+1. The **limit laws**.
+2. Which results involving infinity **are clear**.
+3. To recognise **indeterminate forms**.
+:::
+
+## Limit laws
+
+If $\lim f(x)=A$ and $\lim g(x)=B$, with $A$ and $B$ real numbers:
+
+| Operation | Limit |
+|---|:-:|
+| Sum and difference | $\lim[f(x)\pm g(x)]=A\pm B$ |
+| Product | $\lim[f(x)\cdot g(x)]=A\cdot B$ |
+| Quotient, if $B\neq0$ | $\lim\dfrac{f(x)}{g(x)}=\dfrac AB$ |
+| Root | $\lim\sqrt[p]{f(x)}=\sqrt[p]{A}$ |
+| Logarithm, if $A>0$ | $\lim\log_a f(x)=\log_a A$ |
+| Power | $\lim[f(x)]^p=A^p$ |
+| Function to a function, if $A>0$ | $\lim f(x)^{g(x)}=A^B$ |
+
+The limit "distributes": work out each part separately and then operate. The formulas hold when each operation makes sense (for example, an even root of a non-negative number).
+
+### Worked example: operating with known limits {.unnumbered}
+
+**Question.** We know that:
+
+$$\lim_{x\to+\infty}f=1,\quad \lim_{x\to-\infty}f=-\infty,\quad \lim_{x\to+\infty}g=+\infty,\quad \lim_{x\to-\infty}g=-1.$$
+
+| Part | Working |
+|---|---|
+| a) $\displaystyle\lim_{x\to+\infty}(f+g)$ | $1+(+\infty)=+\infty$ |
+| b) $\displaystyle\lim_{x\to-\infty}(f-g)$ | $-\infty-(-1)=-\infty$ |
+| c) $\displaystyle\lim_{x\to-\infty}(f\cdot g)$ | $(-\infty)\cdot(-1)=+\infty$ |
+| d) $\displaystyle\lim_{x\to+\infty}\dfrac fg$ | $\dfrac{1}{+\infty}=0$ |
+| e) $\displaystyle\lim_{x\to-\infty}\dfrac fg$ | $\dfrac{-\infty}{-1}=+\infty$ |
+| f) $\displaystyle\lim_{x\to+\infty}\sqrt f$ | $\sqrt1=1$ |
+| g) $\displaystyle\lim_{x\to+\infty}g^3$ | $(+\infty)^3=+\infty$ |
+| h) $\displaystyle\lim_{x\to+\infty}g^{-4}$ | $\dfrac{1}{(+\infty)^4}=0$ |
+| i) $\displaystyle\lim_{x\to+\infty}\log f$ | $\log 1=0$ |
+
+**Do not forget:** before picking a value, check whether the limit is at $+\infty$ or at $-\infty$.
+
+## What is NOT indeterminate
+
+Here the result is clear ($k$ is a number):
+
+| Sums and products | Quotients and powers |
+|---|---|
+| $(+\infty)+k=+\infty$ | $\dfrac{k}{\pm\infty}=0,\qquad \dfrac{0}{\pm\infty}=0$ |
+| $(+\infty)+(+\infty)=+\infty$ | $\dfrac{\pm\infty}{k}=\pm\infty$ ($k\neq0$, sign rule) |
+| $(-\infty)+(-\infty)=-\infty$ | $\dfrac{k}{0}\ (k\neq0),\ \dfrac{\pm\infty}{0}$: infinite; check the sign on each side |
+| $k\cdot(+\infty)=+\infty$ if $k>0$; $-\infty$ if $k<0$ | $(+\infty)^k=+\infty$ if $k>0$; $0$ if $k<0$ |
+| $(-\infty)\cdot(-\infty)=+\infty$ | $k^{+\infty}=+\infty$ if $k>1$; $0$ if $0<k<1$ |
+| $(+\infty)\cdot(-\infty)=-\infty$ | $k^{-\infty}=0$ if $k>1$; $+\infty$ if $0<k<1$ |
+
+### Applet · Operate with limits {.unnumbered}
+
+::: {#panel-operaciones .applet-panel data-applet-lim5="operaciones"}
+:::
+
+## Indeterminate forms
+
+An **indeterminate form** is a result that does not let us know the limit without transforming the expression.
+
+| In the exam | Where it appears |
+|:-:|---|
+| $\dfrac{\infty}{\infty}$ | Quotients at infinity ([5.5](05-cocientes-diferencias.qmd)) |
+| $\infty-\infty$ | Differences of algebraic fractions and roots ([5.5](05-cocientes-diferencias.qmd)) |
+| $\dfrac00$ | Limit at a point ([5.7](07-indeterminaciones-punto.qmd)) |
+
+The textbook also lists $0\cdot\infty$, $1^\infty$, $\infty^0$ and $0^0$. The form $1^\infty$ is **not part of the 2026 exam**.
+
+### Why $\infty-\infty$ is not always 0 {.unnumbered}
+
+All three differences are of type $\infty-\infty$ as $x\to+\infty$, and each gives a different result:
+
+$$\lim_{x\to+\infty}(x^2-x)=+\infty,\qquad \lim_{x\to+\infty}\big[(x+5)-x\big]=5,\qquad \lim_{x\to+\infty}(x-x^2)=-\infty.$$
+
+::: {.callout-warning}
+## Common mistake
+Writing $\infty-\infty=0$ or $\dfrac{\infty}{\infty}=1$. Infinity is not a number: it cannot be subtracted or cancelled. **First name the indeterminate form, then transform the expression.**
+:::
+
+### Applet · Indeterminate or not? {.unnumbered}
+
+::: {#panel-clasifica .applet-panel data-applet-lim5="clasifica"}
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+We know that, as $x\to+\infty$, $f\to3$, $g\to+\infty$ and $h\to-2$. Find, if possible:
+
+**1.** $f\cdot h$  **2.** $g+h$  **3.** $\dfrac hg$  **4.** $g\cdot h$  **5.** $f-g$  **6.** $2^{g}$  **7.** $g-g\cdot g$
+
+::: {.callout-tip collapse="true"}
+## Solutions
+
+1. $3\cdot(-2)=-6$
+2. $+\infty$
+3. $\dfrac{-2}{+\infty}=0$
+4. $(+\infty)\cdot(-2)=-\infty$
+5. $3-\infty=-\infty$
+6. $2^{+\infty}=+\infty$
+7. It is $\infty-\infty$. Factorising, $g(1-g)\to(+\infty)\cdot(-\infty)=-\infty$.
+:::
+
+## Quick review
+
+- Substitute first; if the result is clear, you are done.
+- In the exam: $\dfrac{\infty}{\infty}$, $\infty-\infty$ and $\dfrac00$.
+- Next step: [powers, polynomials, exponentials and logarithms](04-polinomios-exponenciales-logaritmos.qmd).

@@ -1,0 +1,230 @@
+---
+title: "Tema 5.9 Continuïtat d'una funció"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 09-continuidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Continuïtat en un punt i en un interval, tipus de discontinuïtat, valor absolut i paràmetres, amb exemples resolts tipus PAU, activitats amb solució i applets."
+categories: [continuïtat, límits, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+La tarifa del taxi, el preu d'un paquet segons el pes, els trams d'un impost: algunes funcions creixen suaument i d'altres **salten**. En un impost, un salt voldria dir que guanyar un euro més et deixa amb força menys diners.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Les **tres condicions** de la continuïtat.
+2. Els **tipus de discontinuïtat**.
+3. A tractar el **valor absolut**.
+4. A trobar **paràmetres** perquè una funció sigui contínua.
+:::
+
+## Continuïtat en un punt: les tres condicions
+
+$f$ és **contínua a $x=c$** si es compleixen les tres:
+
+1. Existeix $f(c)$.
+2. Existeix $\displaystyle\lim_{x\to c}f(x)$ (laterals iguals i finits).
+3. Tots dos coincideixen: $\displaystyle\lim_{x\to c}f(x)=f(c)$.
+
+**Truc visual:** es dibuixa sense aixecar el llapis del paper.
+
+::: {.callout-tip}
+## Clau PAU
+Escriu les tres coses per separat, $f(c)$, $f(c^-)$ i $f(c^+)$. És contínua a $c$ quan $f(c^-)=f(c^+)=f(c)$.
+:::
+
+### Exemple resolt: $f(x)=\dfrac{x+5}{x-1}$ {.unnumbered}
+
+**A $x=0$.** $f(0)=-5$ i $\displaystyle\lim_{x\to0}f(x)=-5$: coincideixen, és contínua.
+
+**A $x=1$.** $f(1)=\dfrac60$ no existeix: no és contínua (salt infinit).
+
+## Continuïtat en un interval
+
+$f$ és contínua a $(a;\ b)$ si ho és en tots els seus punts. Les funcions elementals són contínues **al seu domini**:
+
+| Funció | On és contínua |
+|---|---|
+| Polinòmiques i exponencials | a tot $\mathbb R$ |
+| Racionals | excepte als zeros del denominador |
+| Arrels d'índex parell | on el radicand és $\ge0$ |
+| Logaritmes | on l'argument és $>0$ |
+
+La suma, resta, producte i quocient (amb denominador diferent de 0) de funcions contínues és contínua. **En una funció a trossos**, estudia (1) cada tros i (2) els punts on canvia la fórmula.
+
+## Tipus de discontinuïtat
+
+| Tipus | Què passa |
+|---|---|
+| **Evitable** | Existeix el límit (finit), però $f(c)$ no existeix o és diferent. N'hi hauria prou de redefinir un punt |
+| **Salt finit** | Els límits laterals són finits, però diferents |
+| **Salt infinit** | Algun límit lateral és infinit |
+
+### Applet · Els tres tipus {.unnumbered}
+
+::: {#panel-tipos .applet-panel data-applet-lim5="tiposDisc"}
+:::
+
+### Exemple resolt: els tres tipus en una funció {.unnumbered}
+
+$$f(x)=\begin{cases}\dfrac{x+1}{x^2+x} & x\le3\\[6pt] \sqrt{x+1} & x>3\end{cases}$$
+
+**Pas 1.** Si $x\le3$ (racional): $x^2+x=0\Rightarrow x=0$ o $x=-1$.
+
+**Pas 2.** Si $x>3$ (arrel): $x+1>0$ sempre, per tant és contínua a $(3;\ +\infty)$. Queden tres punts: $-1$, $0$ i $3$.
+
+**Pas 3. A $x=-1$:** $f(-1)$ no existeix i $\displaystyle\lim_{x\to-1}\frac{1}{x}=-1$: **evitable**.
+
+**Pas 4. A $x=0$:** $f(0)$ no existeix, $f(0^-)=-\infty$ i $f(0^+)=+\infty$: **salt infinit**.
+
+**Pas 5. A $x=3$:** $f(3)=\dfrac{4}{12}=\dfrac13$, $f(3^-)=\dfrac13$ i $f(3^+)=2$: **salt finit**.
+
+**Conclusió:** $f$ és contínua a $\mathbb R-\{-1;\ 0;\ 3\}$. Acaba sempre amb una frase que classifiqui cada punt.
+
+### Exemple resolt: el punt ha de ser del tros {.unnumbered}
+
+$$f(x)=\begin{cases}\dfrac3x+\dfrac x3 & x\in(-6;\ -1)\\[6pt] x-1 & x\in[-1;\ 4]\end{cases}$$
+
+**A $x=-1$:** $f(-1)=-2$, $f(-1^-)=-3-\dfrac13=-\dfrac{10}{3}$ i $f(-1^+)=-2$. Com que $-\dfrac{10}{3}\neq-2$, hi ha **salt finit**.
+
+**A $x=-4$:** no canvia la fórmula; n'hi ha prou amb la primera: $f(-4)=-\dfrac{25}{12}=\displaystyle\lim_{x\to-4}f(x)$. És contínua.
+
+**Compte:** $x=0$ anul·la el denominador de $\dfrac3x$, però no és a $(-6;\ -1)$: no dona problemes.
+
+### Applet · Estudia una funció a trossos {.unnumbered}
+
+::: {#panel-trozos .applet-panel data-applet-lim5="trozos"}
+:::
+
+## Valor absolut
+
+$$\lvert u\rvert=\begin{cases}u & u\ge0\\ -u & u<0\end{cases}$$
+
+1. Iguala a 0 el que hi ha dins del valor absolut.
+2. Estudia el signe a cada interval.
+3. Escriu la funció a trossos.
+4. Estudia límits laterals i continuïtat als punts de canvi.
+
+::: {.callout-warning}
+## Clau PAU
+No calculis mai límits ni continuïtat «amb les barres posades»: reescriu primer.
+:::
+
+### Exemple resolt: $f(x)=\lvert x-3\rvert$ {.unnumbered}
+
+$$f(x)=\begin{cases}-x+3 & x<3\\ x-3 & x\ge3\end{cases}$$
+
+A $x=3$: $f(3^-)=0$, $f(3^+)=0$ i $f(3)=0$. És contínua. A més, $f(-3)=6$ i $f(0)=3$.
+
+### Exemple resolt: dos valors absoluts {.unnumbered}
+
+$f(x)=\lvert x+2\rvert-\lvert x-2\rvert$. Els punts de canvi són $-2$ i $2$.
+
+$$f(x)=\begin{cases}-4 & x<-2\\ 2x & -2\le x<2\\ 4 & x\ge2\end{cases}$$
+
+Com que $f(-2^-)=-4=f(-2)$ i $f(2^-)=4=f(2)$, és contínua a tot $\mathbb R$. A més, $\displaystyle\lim_{x\to-\infty}f=-4$ i $\displaystyle\lim_{x\to+\infty}f=4$: hi ha AH $y=-4$ i $y=4$.
+
+### Exemple resolt: valor absolut d'un quocient {.unnumbered}
+
+$$f(x)=\left\lvert\frac{2x+3}{x-2}\right\rvert$$
+
+**Pas 1.** Zeros: numerador $x=-\tfrac32$; denominador $x=2$. **Pas 2.** El quocient és $+$ abans de $-\tfrac32$, $-$ entre $-\tfrac32$ i $2$, i $+$ després de $2$. **Pas 3.**
+
+$$f(x)=\begin{cases}\dfrac{2x+3}{x-2} & x\le-\tfrac32\\[6pt] -\dfrac{2x+3}{x-2} & -\tfrac32<x<2\\[6pt] \dfrac{2x+3}{x-2} & x>2\end{cases}$$
+
+**Pas 4.** A $x=-\tfrac32$ els laterals i $f$ valen 0: contínua. A $x=2$ (fora del domini), $f(2^-)=f(2^+)=+\infty$: salt infinit i AV $x=2$. A l'infinit, $\displaystyle\lim_{x\to\pm\infty}f=\lvert2\rvert=2$: AH $y=2$. **Truc visual:** la part negativa es «reflecteix» cap amunt.
+
+### Applet · Treu les barres {.unnumbered}
+
+::: {#panel-valor-abs .applet-panel data-applet-lim5="valorAbsoluto"}
+:::
+
+## Paràmetres: que no hi hagi salts
+
+### Exemple resolt: dos paràmetres {.unnumbered}
+
+**Enunciat.** Troba $a$ i $b$ perquè $f$ sigui contínua a tot $\mathbb R$:
+
+$$f(x)=\begin{cases}-x^2+6a & x\le-2\\ bx-2a & -2<x<1\\[2pt] \dfrac{5b}{x+2} & x\ge1\end{cases}$$
+
+**Pas 1.** Cada tros és continu al seu interval: el denominador $x+2$ s'anul·la a $-2$, que no és a $x\ge1$.
+
+**Pas 2.** Només poden fallar $x=-2$ i $x=1$.
+
+**Pas 3.** Perquè sigui contínua a $x=-2$: $-4+6a=-2b-2a$, és a dir, $4a+b=2$ **(1)**.
+
+**Pas 4.** Perquè sigui contínua a $x=1$: $b-2a=\dfrac{5b}{3}$, és a dir, $3a+b=0$ **(2)**.
+
+**Pas 5.** Restant (2) de (1): $a=2$; substituint a (2): $b=-6$.
+
+**Comprovació:** a $-2$ tots dos costats donen 8; a $1$ tots dos donen $-10$.
+
+### Applet · Enllaça les branques {.unnumbered}
+
+::: {#panel-parametros .applet-panel data-applet-lim5="parametros"}
+:::
+
+### Exemple resolt: amb un logaritme {.unnumbered}
+
+$$f(x)=\begin{cases}3x-2 & x<-1\\ x^2+4x-1 & -1\le x\le2\\ 11+\ln(x-1) & x>2\end{cases}$$
+
+A $x=-1$: $f(-1^-)=-5$ i $f(-1)=-4$: salt finit. A $x=2$: $f(2)=11$ i $f(2^+)=11+\ln1=11$: contínua. **Variació:** amb $ax-2$ a la primera branca seria contínua a $-1$ si $-a-2=-4$, és a dir, $a=2$.
+
+### Exemple resolt: amb una exponencial {.unnumbered}
+
+$$f(x)=\begin{cases}x-1 & x<0\\ e^x & 0\le x<2\\[2pt] \dfrac{2}{3-x} & x\ge2\end{cases}$$
+
+A $x=0$: $-1\neq1$, salt finit. A $x=2$: $e^2\approx7{,}39$ i $f(2)=2$, salt finit. A $x=3$ la tercera branca té denominador 0: salt infinit.
+
+::: {.callout-warning}
+## Error típic
+Mirar només els punts de canvi i oblidar $x=3$.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Estudia la continuïtat de $f(x)=\dfrac{x-2}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+A $x=2$, discontinuïtat evitable (límit $\tfrac14$). A $x=-2$, salt infinit.
+:::
+
+**2.** Troba $k$ perquè $f(x)=\begin{cases}x^2+k & x<1\\ 3x+1 & x\ge1\end{cases}$ sigui contínua.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$1+k=4\Rightarrow k=3$.
+:::
+
+**3.** Escriu $f(x)=\lvert 2x-4\rvert$ a trossos i estudia'n la continuïtat.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f(x)=\begin{cases}4-2x & x<2\\ 2x-4 & x\ge2\end{cases}$. A $x=2$ totes dues branques valen 0: és contínua a $\mathbb R$.
+:::
+
+**4.** Troba $a$ i $b$ perquè $f(x)=\begin{cases}ax+b & x<0\\ x^2+1 & 0\le x\le2\\ bx+a & x>2\end{cases}$ sigui contínua.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$x=0$: $b=1$. $x=2$: $5=2b+a\Rightarrow a=3$.
+:::
+
+## Repàs ràpid
+
+- Contínua a $c$: $f(c^-)=f(c^+)=f(c)$.
+- Evitable, salt finit o salt infinit.
+- Pas següent: [problemes PAU i resum](10-pau-resumen-actividades.qmd).

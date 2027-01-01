@@ -1,0 +1,161 @@
+---
+title: "Tema 5.10 Problemes PAU, resum i activitats finals"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 10-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Problemes de context tipus PAU resolts, tancament del repte de Zenó, checklist de la unitat, activitats finals amb solució i un entrenador de límits."
+categories: [límits, continuïtat, PAU, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Als problemes de les PAU els límits arriben disfressats: la sorra d'una platja, el valor d'una empresa, el ritme d'un treballador. La idea és sempre la mateixa: **què passa en un canvi de tram** i **què passa a llarg termini**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A interpretar límits i continuïtat **en context**.
+2. A respondre amb **frases i unitats**.
+3. A **repassar** tota la unitat.
+:::
+
+## Problema 1: la sorra d'una platja
+
+**Enunciat.** La profunditat de la capa de sorra, en metres, $t$ anys després d'una construcció és:
+
+$$P(t)=\begin{cases}2+t^2 & 0\le t\le1\\[2pt] \dfrac{8t^2-t-1}{2t^2} & t>1\end{cases}$$
+
+És una funció contínua del temps? Què passa a llarg termini?
+
+**Pas 1.** Cada tros és continu: un polinomi i un quocient amb $t>1$ (denominador diferent de 0).
+
+**Pas 2.** $P(1)=P(1^-)=3$ i $P(1^+)=\dfrac{8-1-1}{2}=3$. És contínua a $[0;\ +\infty)$: la sorra no canvia de cop.
+
+**Pas 3.** Mateix grau: $\displaystyle\lim_{t\to+\infty}\frac{8t^2-t-1}{2t^2}=\frac82=4$.
+
+**Pas 4.** $P(t)-4=-\dfrac{t+1}{2t^2}<0$. **Resposta:** la profunditat creix i s'acosta a 4 m, sense arribar-hi.
+
+## Problema 2: el valor d'una empresa
+
+**Enunciat.** El valor, en milers d'euros, en funció del temps $t$ en anys, és:
+
+$$f(t)=\begin{cases}-4t^2+60t-16 & 0\le t\le6\\[2pt] 250-\dfrac{25}{3}t & t>6\end{cases}$$
+
+a) Quin és el valor just en acabar el sisè any? I just en començar el següent? b) Si res no canvia, haurà de tancar?
+
+**a)** $f(6^-)=-144+360-16=200$ i $f(6^+)=250-50=200$. **Resposta:** 200 000 € en tots dos casos; no hi ha salt a $t=6$.
+
+**b)** El valor arriba a 0 quan $250-\dfrac{25}{3}t=0$, és a dir, $t=30$. **Resposta:** si res no canvia, al cap de 30 anys l'empresa no tindrà valor i previsiblement tancarà. (Si el model continués sempre, $\displaystyle\lim_{t\to+\infty}f=-\infty$, que ja no té sentit com a valor.)
+
+**Per pensar:** $f(0)=-16$, així que el model comença amb un valor negatiu.
+
+## Problema 3: muntatges diaris
+
+**Enunciat.** El nombre de muntatges diaris d'un treballador depèn dels dies treballats, $t\ge1$:
+
+$$M(t)=\frac{11t+17}{2t+12}$$
+
+a) Quants muntatges fa en acabar el primer dia? b) Quants dies necessita per fer-ne 5? c) Què passarà amb el temps?
+
+**a)** $M(1)=\dfrac{28}{14}=2$ muntatges.
+
+**b)** $11t+17=5(2t+12)\Rightarrow t=43$ dies.
+
+**c)** $\displaystyle\lim_{t\to+\infty}M(t)=\frac{11}{2}=5{,}5$. **Resposta:** amb l'experiència farà cada vegada més muntatges, acostant-se a 5,5 al dia sense arribar a aquesta xifra: $y=5{,}5$ és l'asímptota horitzontal, el «sostre» del model.
+
+### Applet · Explora els models {.unnumbered}
+
+::: {#panel-modelos .applet-panel data-applet-lim5="modelos"}
+:::
+
+## Tancament del repte: l'atleta sí que arriba
+
+| Tram | Queda | Recorregut |
+|:-:|:-:|:-:|
+| 1 | 50 m | 50 m |
+| 2 | 25 m | 75 m |
+| 3 | $12{,}5$ m | $87{,}5$ m |
+| 4 | $6{,}25$ m | $93{,}75$ m |
+
+Després de $n$ trams ha recorregut $S_n=100\,(1-0{,}5^n)$ metres, i
+
+$$\lim_{n\to+\infty}S_n=100\,(1-0)=100\text{ m}.$$
+
+**Infinits sumands poden donar un resultat finit:** $50+25+12{,}5+6{,}25+\cdots=100$. La distància s'acosta a 100 m sempre des de sota, com un límit lateral per l'esquerra. **Compte:** no sempre passa; $1+1+1+\cdots$ creix sense límit.
+
+### Applet · La cursa de Zenó {.unnumbered}
+
+::: {#panel-zenon .applet-panel data-applet-lim5="zenon"}
+:::
+
+## Resum de la unitat: checklist PAU
+
+| En substituir surt… | Què cal fer |
+|:-:|---|
+| un nombre | És el límit |
+| $\dfrac00$ | Factoritzar (o conjugat), simplificar i substituir |
+| $\dfrac k0,\ k\neq0$ | Límits laterals i estudi del signe |
+| $\dfrac{\infty}{\infty}$ | Comparar graus o dividir pel terme dominant |
+| $\infty-\infty$ | Denominador comú o conjugat; en polinomis mana el grau més gran |
+| a trossos | Calcular $f(c^-)$ i $f(c^+)$ |
+
+**Asímptotes d'una funció racional.** Abans de res, el domini. AV: zeros del denominador amb límit lateral infinit ($\tfrac00$ amb límit finit és un forat). AH: límit a $\pm\infty$; la posició, amb el signe de $f(x)-k$. Les obliqües no entren. **Esbós:** talls, asímptotes en discontinu, fletxes de tendència i corba.
+
+**Continuïtat.** $f(c^-)=f(c^+)=f(c)$. Classifica: evitable, salt finit o salt infinit. **Paràmetres:** estudia cada tros, iguala a cada punt de canvi, resol el sistema i comprova. **Valor absolut:** reescriu sempre a trossos.
+
+::: {.callout-tip}
+## Clau PAU
+Anomena la indeterminació, justifica cada pas, no facis servir L'Hôpital i respon amb una frase (i unitats als problemes).
+:::
+
+## Activitats finals amb solució {.unnumbered}
+
+**1.** Calcula: a) $\displaystyle\lim_{x\to+\infty}\frac{4x^2-x}{2x^2+5}$; b) $\displaystyle\lim_{x\to-2}\frac{x^2+5x+6}{x^2-4}$; c) $\displaystyle\lim_{x\to1}\frac{x}{(x-1)^2}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $2$. b) $\dfrac{(x+2)(x+3)}{(x+2)(x-2)}\to-\dfrac14$. c) $\dfrac10$ amb denominador positiu als dos costats: $+\infty$.
+:::
+
+**2.** El nombre de socis d'un club, en centenars, $t$ anys després de fundar-se és $N(t)=\dfrac{12t+4}{t+2}$. Quants n'hi havia al principi? Cap a quants tendeix?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$N(0)=2$: 200 socis. $\lim N=12$: tendeix a 1200 socis sense arribar-hi.
+:::
+
+**3.** Una tarifa d'enviament, en euros, segons el pes $w$ en kg, és $T(w)=\begin{cases}4+w & 0<w\le5\\ a+0{,}5w & w>5\end{cases}$. Troba $a$ perquè no hi hagi salt.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$9=a+2{,}5\Rightarrow a=6{,}5$.
+:::
+
+**4.** Estudia les asímptotes i la continuïtat de $f(x)=\dfrac{x^2-x-2}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f(x)=\dfrac{(x-2)(x+1)}{(x-2)(x+2)}$. A $x=2$, forat (discontinuïtat evitable, límit $\tfrac34$). A $x=-2$, AV i salt infinit. AH $y=1$.
+:::
+
+## Entrenador de límits {.unnumbered}
+
+### Applet · Practica sense parar {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-lim5="entrenadorLim"}
+:::
+
+## Repàs ràpid
+
+- Canvi de tram: continuïtat. Llarg termini: límit a l'infinit.
+- Torna a l'[inici del tema](01-funciones-dominios.qmd).

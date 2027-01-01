@@ -1,0 +1,161 @@
+---
+title: "Tema 5.10 Problemas PAU, resumen y actividades finales"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Límites y continuidad"
+filename: 10-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Problemas de contexto tipo PAU resueltos, cierre del reto de Zenón, checklist de la unidad, actividades finales con solución y un entrenador de límites."
+categories: [límites, continuidad, PAU, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+En los problemas de la PAU los límites llegan disfrazados: la arena de una playa, el valor de una empresa, el ritmo de un trabajador. La idea es siempre la misma: **qué pasa en un cambio de tramo** y **qué pasa a largo plazo**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A interpretar límites y continuidad **en contexto**.
+2. A responder con **frases y unidades**.
+3. A **repasar** toda la unidad.
+:::
+
+## Problema 1: la arena de una playa
+
+**Enunciado.** La profundidad de la capa de arena, en metros, $t$ años después de una construcción es:
+
+$$P(t)=\begin{cases}2+t^2 & 0\le t\le1\\[2pt] \dfrac{8t^2-t-1}{2t^2} & t>1\end{cases}$$
+
+¿Es una función continua del tiempo? ¿Qué pasa a largo plazo?
+
+**Paso 1.** Cada trozo es continuo: un polinomio y un cociente con $t>1$ (denominador distinto de 0).
+
+**Paso 2.** $P(1)=P(1^-)=3$ y $P(1^+)=\dfrac{8-1-1}{2}=3$. Es continua en $[0;\ +\infty)$: la arena no cambia de golpe.
+
+**Paso 3.** Mismo grado: $\displaystyle\lim_{t\to+\infty}\frac{8t^2-t-1}{2t^2}=\frac82=4$.
+
+**Paso 4.** $P(t)-4=-\dfrac{t+1}{2t^2}<0$. **Respuesta:** la profundidad crece y se acerca a 4 m, sin llegar a alcanzarlos.
+
+## Problema 2: el valor de una empresa
+
+**Enunciado.** El valor, en miles de euros, en función del tiempo $t$ en años, es:
+
+$$f(t)=\begin{cases}-4t^2+60t-16 & 0\le t\le6\\[2pt] 250-\dfrac{25}{3}t & t>6\end{cases}$$
+
+a) ¿Cuál es el valor justo al acabar el sexto año? ¿Y justo al empezar el siguiente? b) Si nada cambia, ¿tendrá que cerrar?
+
+**a)** $f(6^-)=-144+360-16=200$ y $f(6^+)=250-50=200$. **Respuesta:** 200 000 € en ambos casos; no hay salto en $t=6$.
+
+**b)** El valor llega a 0 cuando $250-\dfrac{25}{3}t=0$, es decir, $t=30$. **Respuesta:** si nada cambia, a los 30 años la empresa no tendrá valor y previsiblemente cerrará. (Si el modelo siguiera siempre, $\displaystyle\lim_{t\to+\infty}f=-\infty$, que ya no tiene sentido como valor.)
+
+**Para pensar:** $f(0)=-16$, así que el modelo empieza con un valor negativo.
+
+## Problema 3: montajes diarios
+
+**Enunciado.** El número de montajes diarios de un trabajador depende de los días trabajados, $t\ge1$:
+
+$$M(t)=\frac{11t+17}{2t+12}$$
+
+a) ¿Cuántos montajes hace al acabar el primer día? b) ¿Cuántos días necesita para hacer 5? c) ¿Qué pasará con el tiempo?
+
+**a)** $M(1)=\dfrac{28}{14}=2$ montajes.
+
+**b)** $11t+17=5(2t+12)\Rightarrow t=43$ días.
+
+**c)** $\displaystyle\lim_{t\to+\infty}M(t)=\frac{11}{2}=5{,}5$. **Respuesta:** con la experiencia hará cada vez más montajes, acercándose a 5,5 al día sin llegar a esa cifra: $y=5{,}5$ es la asíntota horizontal, el «techo» del modelo.
+
+### Applet · Explora los modelos {.unnumbered}
+
+::: {#panel-modelos .applet-panel data-applet-lim5="modelos"}
+:::
+
+## Cierre del reto: la atleta sí llega
+
+| Tramo | Queda | Recorrido |
+|:-:|:-:|:-:|
+| 1 | 50 m | 50 m |
+| 2 | 25 m | 75 m |
+| 3 | $12{,}5$ m | $87{,}5$ m |
+| 4 | $6{,}25$ m | $93{,}75$ m |
+
+Tras $n$ tramos ha recorrido $S_n=100\,(1-0{,}5^n)$ metros, y
+
+$$\lim_{n\to+\infty}S_n=100\,(1-0)=100\text{ m}.$$
+
+**Infinitos sumandos pueden dar un resultado finito:** $50+25+12{,}5+6{,}25+\cdots=100$. La distancia se acerca a 100 m siempre desde abajo, como un límite lateral por la izquierda. **Ojo:** no siempre pasa; $1+1+1+\cdots$ crece sin límite.
+
+### Applet · La carrera de Zenón {.unnumbered}
+
+::: {#panel-zenon .applet-panel data-applet-lim5="zenon"}
+:::
+
+## Resumen de la unidad: checklist PAU
+
+| Al sustituir sale… | Qué hacer |
+|:-:|---|
+| un número | Es el límite |
+| $\dfrac00$ | Factorizar (o conjugado), simplificar y sustituir |
+| $\dfrac k0,\ k\neq0$ | Límites laterales y estudio del signo |
+| $\dfrac{\infty}{\infty}$ | Comparar grados o dividir por el término dominante |
+| $\infty-\infty$ | Denominador común o conjugado; en polinomios manda el mayor grado |
+| a trozos | Calcular $f(c^-)$ y $f(c^+)$ |
+
+**Asíntotas de una función racional.** Antes de nada, el dominio. AV: ceros del denominador con límite lateral infinito ($\tfrac00$ con límite finito es un agujero). AH: límite en $\pm\infty$; la posición, con el signo de $f(x)-k$. Las oblicuas no entran. **Esbozo:** cortes, asíntotas en discontinuo, flechas de tendencia y curva.
+
+**Continuidad.** $f(c^-)=f(c^+)=f(c)$. Clasifica: evitable, salto finito o salto infinito. **Parámetros:** estudia cada trozo, iguala en cada punto de cambio, resuelve el sistema y comprueba. **Valor absoluto:** reescribe siempre a trozos.
+
+::: {.callout-tip}
+## Clave PAU
+Nombra la indeterminación, justifica cada paso, no uses L'Hôpital y responde con una frase (y unidades en los problemas).
+:::
+
+## Actividades finales con solución {.unnumbered}
+
+**1.** Calcula: a) $\displaystyle\lim_{x\to+\infty}\frac{4x^2-x}{2x^2+5}$; b) $\displaystyle\lim_{x\to-2}\frac{x^2+5x+6}{x^2-4}$; c) $\displaystyle\lim_{x\to1}\frac{x}{(x-1)^2}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $2$. b) $\dfrac{(x+2)(x+3)}{(x+2)(x-2)}\to-\dfrac14$. c) $\dfrac10$ con denominador positivo a los dos lados: $+\infty$.
+:::
+
+**2.** El número de socios de un club, en cientos, $t$ años después de fundarse es $N(t)=\dfrac{12t+4}{t+2}$. ¿Cuántos había al principio? ¿Hacia cuántos tiende?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$N(0)=2$: 200 socios. $\lim N=12$: tiende a 1200 socios sin llegar.
+:::
+
+**3.** Una tarifa de envío, en euros, según el peso $w$ en kg, es $T(w)=\begin{cases}4+w & 0<w\le5\\ a+0{,}5w & w>5\end{cases}$. Halla $a$ para que no haya salto.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$9=a+2{,}5\Rightarrow a=6{,}5$.
+:::
+
+**4.** Estudia las asíntotas y la continuidad de $f(x)=\dfrac{x^2-x-2}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f(x)=\dfrac{(x-2)(x+1)}{(x-2)(x+2)}$. En $x=2$, agujero (discontinuidad evitable, límite $\tfrac34$). En $x=-2$, AV y salto infinito. AH $y=1$.
+:::
+
+## Entrenador de límites {.unnumbered}
+
+### Applet · Practica sin parar {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-lim5="entrenadorLim"}
+:::
+
+## Repaso rápido
+
+- Cambio de tramo: continuidad. Largo plazo: límite en el infinito.
+- Vuelve al [inicio del tema](01-funciones-dominios.qmd).

@@ -1,0 +1,164 @@
+---
+title: "Tema 5.6 Límite en un punto y límites laterales"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Límites y continuidad"
+filename: 06-limite-en-un-punto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Límites laterales, cuándo existe el límite en un punto, funciones a trozos y el caso de un número entre cero, con ejemplos, actividades con solución y applets."
+categories: [límites, límites laterales, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un aparcamiento cobra 2 € hasta una hora y 3,50 € a partir de ahí. Justo alrededor de los 60 minutos, ¿cuánto se paga? Depende de si te acercas **por debajo** o **por encima**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A calcular **límites laterales**.
+2. Cuándo **existe** el límite en un punto.
+3. Qué hacer cuando sale $\dfrac{k}{0}$.
+:::
+
+## Acercarse por cada lado
+
+| Por la izquierda ($x<c$) | Por la derecha ($x>c$) |
+|:-:|:-:|
+| $\displaystyle\lim_{x\to c^-}f(x)=L$ | $\displaystyle\lim_{x\to c^+}f(x)=L$ |
+
+**Método:** sustituye. Si no aparece una indeterminación ni $\dfrac{k}{0}$, ese es el límite lateral.
+
+## ¿Cuándo existe el límite?
+
+$$\lim_{x\to c}f(x)=L\iff\lim_{x\to c^-}f(x)=\lim_{x\to c^+}f(x)=L$$
+
+- **Existe** si los dos lados van al mismo valor.
+- **No existe** si van a valores distintos.
+- El valor $f(c)$ **no influye** en el límite: puede ser otro, o no existir.
+- Si los dos laterales son infinitos del mismo signo, se escribe $\displaystyle\lim_{x\to c}f(x)=+\infty$ (o $-\infty$).
+
+### Ejemplo resuelto: función a trozos con salto {.unnumbered}
+
+$$f(x)=\begin{cases}2x-1 & x\le1\\ -x^2+1 & x>1\end{cases}$$
+
+**Paso 1.** Por la izquierda usamos $2x-1$: $\displaystyle\lim_{x\to1^-}(2x-1)=1$.
+
+**Paso 2.** Por la derecha usamos $-x^2+1$: $\displaystyle\lim_{x\to1^+}(-x^2+1)=0$.
+
+**Paso 3.** $1\neq0$: **no existe** $\displaystyle\lim_{x\to1}f(x)$.
+
+### Applet · Límites laterales {.unnumbered}
+
+::: {#panel-laterales .applet-panel data-applet-lim5="laterales"}
+:::
+
+## Límites laterales infinitos
+
+### Ejemplo resuelto: $f(x)=\dfrac{1}{x-2}$ en $x=2$ {.unnumbered}
+
+**Paso 1.** Al sustituir sale $\dfrac10$. Hay que mirar cada lado.
+
+| $x$ | $1{,}9$ | $1{,}99$ | $2{,}01$ | $2{,}1$ |
+|---|:-:|:-:|:-:|:-:|
+| $f(x)$ | $-10$ | $-100$ | $100$ | $10$ |
+
+**Paso 2.** $\displaystyle\lim_{x\to2^-}f(x)=-\infty$ y $\displaystyle\lim_{x\to2^+}f(x)=+\infty$. Por tanto, no existe $\displaystyle\lim_{x\to2}f(x)$.
+
+### Ejemplo resuelto: el signo de $\dfrac{k}{0}$ {.unnumbered}
+
+$$\lim_{x\to3}\frac{x^2+1}{x-3}$$
+
+**Paso 1.** Sustituimos: $\dfrac{10}{0}$. El numerador no es 0, así que el resultado es infinito; falta el signo de cada lado.
+
+**Paso 2.** Por la derecha ($x=3{,}01$): $\dfrac{3{,}01^2+1}{3{,}01-3}=1006{,}01>0$.
+
+**Paso 3.** Por la izquierda ($x=2{,}99$): $\dfrac{2{,}99^2+1}{2{,}99-3}=-994{,}01<0$.
+
+**Conclusión:** $+\infty$ por la derecha y $-\infty$ por la izquierda: no existe el límite.
+
+::: {.callout-tip}
+## Clave PAU
+Justifica el signo: numerador positivo y denominador $0^+$ o $0^-$. No basta con la calculadora.
+:::
+
+### Ejemplo resuelto: una exponencial con exponente «roto» {.unnumbered}
+
+$$\lim_{x\to-3/2}2^{\frac{1}{2x+3}}$$
+
+**Paso 1.** El exponente queda $\dfrac10$: se hace infinito, pero no sabemos el signo. Hay que separar los lados.
+
+**Paso 2.** Por la derecha $2x+3>0$, el exponente tiende a $+\infty$ y $2^{+\infty}=+\infty$.
+
+**Paso 3.** Por la izquierda $2x+3<0$, el exponente tiende a $-\infty$ y $2^{-\infty}=0$.
+
+**Paso 4.** Son distintos: el límite **no existe**.
+
+## Sustitución directa: el primer paso
+
+Según lo que salga al sustituir, decides:
+
+| Sale… | Qué hacer |
+|:-:|---|
+| un número | ya está resuelto |
+| $\dfrac{k}{0}$ con $k\neq0$ | calcular los límites laterales |
+| $\dfrac{0}{0}$ | [factorizar y simplificar](07-indeterminaciones-punto.qmd) |
+
+**Ejemplo:** $\displaystyle\lim_{x\to3}2\sqrt{x+1}=2\cdot2=4$.
+
+### Logaritmos en un punto y en el borde del dominio {.unnumbered}
+
+$f(x)=\log_2(x-3)+1$, $\operatorname{Dom}f=(3;\ +\infty)$.
+
+$$\lim_{x\to4}f(x)=1,\quad\lim_{x\to11}f(x)=4,\quad\lim_{x\to7/2}f(x)=0,\quad\lim_{x\to3^+}f(x)=-\infty.$$
+
+En el borde del dominio, $x=3$, solo se puede estudiar el límite por la derecha.
+
+### Applet · Acércate al punto {.unnumbered}
+
+::: {#panel-acercarse .applet-panel data-applet-lim5="acercarse"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Sea $f(x)=\begin{cases}x^2 & x<2\\ 3x-2 & x\ge2\end{cases}$. ¿Existe $\displaystyle\lim_{x\to2}f(x)$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Por la izquierda, $4$; por la derecha, $4$. Sí existe y vale 4.
+:::
+
+**2.** $\displaystyle\lim_{x\to-1}\frac{2x}{x+1}$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Sale $\dfrac{-2}{0}$. Por la derecha, $-\infty$; por la izquierda, $+\infty$. No existe.
+:::
+
+**3.** $\displaystyle\lim_{x\to0}\frac{5}{x^2}$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$x^2>0$ a los dos lados: $\displaystyle\lim=+\infty$.
+:::
+
+**4.** $\displaystyle\lim_{x\to0}3^{1/x}$
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Por la derecha, $+\infty$; por la izquierda, $0$. No existe.
+:::
+
+## Repaso rápido
+
+- El límite existe si los dos laterales coinciden.
+- $\dfrac{k}{0}$: infinito, con el signo de cada lado.
+- Siguiente paso: [la indeterminación 0/0 y los parámetros](07-indeterminaciones-punto.qmd).

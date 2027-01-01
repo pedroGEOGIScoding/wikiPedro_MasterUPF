@@ -1,0 +1,164 @@
+---
+title: "Tema 5.6 Límit en un punt i límits laterals"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Límits i continuïtat"
+filename: 06-limite-en-un-punto
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Límits laterals, quan existeix el límit en un punt, funcions a trossos i el cas d'un nombre entre zero, amb exemples, activitats amb solució i applets."
+categories: [límits, límits laterals, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un aparcament cobra 2 € fins a una hora i 3,50 € a partir d'aleshores. Just al voltant dels 60 minuts, quant es paga? Depèn de si t'hi acostes **per sota** o **per sobre**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A calcular **límits laterals**.
+2. Quan **existeix** el límit en un punt.
+3. Què cal fer quan surt $\dfrac{k}{0}$.
+:::
+
+## Acostar-se per cada costat
+
+| Per l'esquerra ($x<c$) | Per la dreta ($x>c$) |
+|:-:|:-:|
+| $\displaystyle\lim_{x\to c^-}f(x)=L$ | $\displaystyle\lim_{x\to c^+}f(x)=L$ |
+
+**Mètode:** substitueix. Si no apareix una indeterminació ni $\dfrac{k}{0}$, aquest és el límit lateral.
+
+## Quan existeix el límit?
+
+$$\lim_{x\to c}f(x)=L\iff\lim_{x\to c^-}f(x)=\lim_{x\to c^+}f(x)=L$$
+
+- **Existeix** si els dos costats van al mateix valor.
+- **No existeix** si van a valors diferents.
+- El valor $f(c)$ **no influeix** en el límit: pot ser un altre, o no existir.
+- Si els dos laterals són infinits del mateix signe, s'escriu $\displaystyle\lim_{x\to c}f(x)=+\infty$ (o $-\infty$).
+
+### Exemple resolt: funció a trossos amb salt {.unnumbered}
+
+$$f(x)=\begin{cases}2x-1 & x\le1\\ -x^2+1 & x>1\end{cases}$$
+
+**Pas 1.** Per l'esquerra fem servir $2x-1$: $\displaystyle\lim_{x\to1^-}(2x-1)=1$.
+
+**Pas 2.** Per la dreta fem servir $-x^2+1$: $\displaystyle\lim_{x\to1^+}(-x^2+1)=0$.
+
+**Pas 3.** $1\neq0$: **no existeix** $\displaystyle\lim_{x\to1}f(x)$.
+
+### Applet · Límits laterals {.unnumbered}
+
+::: {#panel-laterales .applet-panel data-applet-lim5="laterales"}
+:::
+
+## Límits laterals infinits
+
+### Exemple resolt: $f(x)=\dfrac{1}{x-2}$ a $x=2$ {.unnumbered}
+
+**Pas 1.** En substituir surt $\dfrac10$. Cal mirar cada costat.
+
+| $x$ | $1{,}9$ | $1{,}99$ | $2{,}01$ | $2{,}1$ |
+|---|:-:|:-:|:-:|:-:|
+| $f(x)$ | $-10$ | $-100$ | $100$ | $10$ |
+
+**Pas 2.** $\displaystyle\lim_{x\to2^-}f(x)=-\infty$ i $\displaystyle\lim_{x\to2^+}f(x)=+\infty$. Per tant, no existeix $\displaystyle\lim_{x\to2}f(x)$.
+
+### Exemple resolt: el signe de $\dfrac{k}{0}$ {.unnumbered}
+
+$$\lim_{x\to3}\frac{x^2+1}{x-3}$$
+
+**Pas 1.** Substituïm: $\dfrac{10}{0}$. El numerador no és 0, per tant el resultat és infinit; falta el signe de cada costat.
+
+**Pas 2.** Per la dreta ($x=3{,}01$): $\dfrac{3{,}01^2+1}{3{,}01-3}=1006{,}01>0$.
+
+**Pas 3.** Per l'esquerra ($x=2{,}99$): $\dfrac{2{,}99^2+1}{2{,}99-3}=-994{,}01<0$.
+
+**Conclusió:** $+\infty$ per la dreta i $-\infty$ per l'esquerra: no existeix el límit.
+
+::: {.callout-tip}
+## Clau PAU
+Justifica el signe: numerador positiu i denominador $0^+$ o $0^-$. No n'hi ha prou amb la calculadora.
+:::
+
+### Exemple resolt: una exponencial amb exponent «trencat» {.unnumbered}
+
+$$\lim_{x\to-3/2}2^{\frac{1}{2x+3}}$$
+
+**Pas 1.** L'exponent queda $\dfrac10$: es fa infinit, però no en sabem el signe. Cal separar els costats.
+
+**Pas 2.** Per la dreta $2x+3>0$, l'exponent tendeix a $+\infty$ i $2^{+\infty}=+\infty$.
+
+**Pas 3.** Per l'esquerra $2x+3<0$, l'exponent tendeix a $-\infty$ i $2^{-\infty}=0$.
+
+**Pas 4.** Són diferents: el límit **no existeix**.
+
+## Substitució directa: el primer pas
+
+Segons el que surti en substituir, decideixes:
+
+| Surt… | Què cal fer |
+|:-:|---|
+| un nombre | ja està resolt |
+| $\dfrac{k}{0}$ amb $k\neq0$ | calcular els límits laterals |
+| $\dfrac{0}{0}$ | [factoritzar i simplificar](07-indeterminaciones-punto.qmd) |
+
+**Exemple:** $\displaystyle\lim_{x\to3}2\sqrt{x+1}=2\cdot2=4$.
+
+### Logaritmes en un punt i a la vora del domini {.unnumbered}
+
+$f(x)=\log_2(x-3)+1$, $\operatorname{Dom}f=(3;\ +\infty)$.
+
+$$\lim_{x\to4}f(x)=1,\quad\lim_{x\to11}f(x)=4,\quad\lim_{x\to7/2}f(x)=0,\quad\lim_{x\to3^+}f(x)=-\infty.$$
+
+A la vora del domini, $x=3$, només es pot estudiar el límit per la dreta.
+
+### Applet · Acosta't al punt {.unnumbered}
+
+::: {#panel-acercarse .applet-panel data-applet-lim5="acercarse"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Sigui $f(x)=\begin{cases}x^2 & x<2\\ 3x-2 & x\ge2\end{cases}$. Existeix $\displaystyle\lim_{x\to2}f(x)$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Per l'esquerra, $4$; per la dreta, $4$. Sí que existeix i val 4.
+:::
+
+**2.** $\displaystyle\lim_{x\to-1}\frac{2x}{x+1}$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Surt $\dfrac{-2}{0}$. Per la dreta, $-\infty$; per l'esquerra, $+\infty$. No existeix.
+:::
+
+**3.** $\displaystyle\lim_{x\to0}\frac{5}{x^2}$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$x^2>0$ als dos costats: $\displaystyle\lim=+\infty$.
+:::
+
+**4.** $\displaystyle\lim_{x\to0}3^{1/x}$
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Per la dreta, $+\infty$; per l'esquerra, $0$. No existeix.
+:::
+
+## Repàs ràpid
+
+- El límit existeix si els dos laterals coincideixen.
+- $\dfrac{k}{0}$: infinit, amb el signe de cada costat.
+- Pas següent: [la indeterminació 0/0 i els paràmetres](07-indeterminaciones-punto.qmd).

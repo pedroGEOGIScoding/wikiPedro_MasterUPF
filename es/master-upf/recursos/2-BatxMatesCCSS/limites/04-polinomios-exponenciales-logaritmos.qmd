@@ -1,0 +1,154 @@
+---
+title: "Tema 5.4 Potencias, polinomios, exponenciales y logaritmos"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Límites y continuidad"
+filename: 04-polinomios-exponenciales-logaritmos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Límites en el infinito de potencias, polinomios, exponenciales y logaritmos, y quién crece más deprisa, con ejemplos, actividades con solución y applets."
+categories: [límites, polinomios, exponenciales, logaritmos, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un vídeo se comparte: el primer día lo ven 2 personas, el segundo 4, el tercero 8… Otro gana 1000 visitas cada día. ¿Cuál tendrá más visitas dentro de un mes?
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Los límites de las **potencias** y los **polinomios**.
+2. Los límites de las **exponenciales** y los **logaritmos**.
+3. Qué función **crece más deprisa**.
+:::
+
+## Potencias
+
+Con $n$ entero (para que la potencia exista también con $x$ negativa):
+
+| $x^n$ | $x\to+\infty$ | $x\to-\infty$ |
+|---|:-:|:-:|
+| $n>0$ par | $+\infty$ | $+\infty$ |
+| $n>0$ impar | $+\infty$ | $-\infty$ |
+| $n=0$ | $1$ | $1$ |
+| $n<0$ | $0$ | $0$ |
+
+**Truco visual:** con exponente positivo, la potencia crece en valor absoluto; con exponente negativo es $\dfrac{1}{\text{algo enorme}}$, o sea, 0.
+
+### Ejemplo resuelto: seis potencias {.unnumbered}
+
+| | |
+|---|---|
+| a) $\displaystyle\lim_{x\to+\infty}x^5=+\infty$ | d) $\displaystyle\lim_{x\to-\infty}x^4=+\infty$ |
+| b) $\displaystyle\lim_{x\to+\infty}\dfrac{1}{x^3}=0$ | e) $\displaystyle\lim_{x\to-\infty}x^3=-\infty$ |
+| c) $\displaystyle\lim_{x\to+\infty}\sqrt[5]{x^7}=+\infty$ | f) $\displaystyle\lim_{x\to-\infty}\dfrac{1}{x^2}=0$ |
+
+En c) el exponente es $\tfrac75>0$; en b) y f) el exponente es negativo.
+
+## Polinomios: manda el término de mayor grado
+
+El límite de un polinomio en el infinito es el de su **término de mayor grado**: los demás, comparados con él, no cuentan.
+
+### Ejemplo resuelto {.unnumbered}
+
+**a)** $\displaystyle\lim_{x\to+\infty}(2x-0{,}01x^2)$
+
+**Paso 1.** Es del tipo $\infty-\infty$. **Paso 2.** Manda $-0{,}01x^2$ (grado 2):
+
+$$\lim_{x\to+\infty}(-0{,}01x^2)=-\infty.$$
+
+**b)** $\displaystyle\lim_{x\to+\infty}\big[(x-2)^2-x^2\big]$
+
+**Paso 1.** Desarrollamos: $(x-2)^2-x^2=-4x+4$. **Paso 2.** Manda $-4x$, así que el límite es $-\infty$.
+
+::: {.callout-warning}
+## Error típico
+Pensar que $2x$ gana a $-0{,}01x^2$ porque $0{,}01$ es pequeño. **Gana siempre el grado mayor.**
+:::
+
+### Applet · El término que manda {.unnumbered}
+
+::: {#panel-polinomio .applet-panel data-applet-lim5="polinomio"}
+:::
+
+## Exponenciales
+
+Con $a>0$ y $a\neq1$:
+
+| $a^x$ | $x\to+\infty$ | $x\to-\infty$ |
+|---|:-:|:-:|
+| $a>1$ (crece) | $+\infty$ | $0$ |
+| $0<a<1$ (decrece) | $0$ | $+\infty$ |
+
+**Truco visual:** $e\approx2{,}718>1$, así que $e^x$ se comporta como $2^x$.
+
+### Ejemplo resuelto {.unnumbered}
+
+| | |
+|---|---|
+| a) $\displaystyle\lim_{x\to+\infty}2^x=+\infty$ | d) $\displaystyle\lim_{x\to-\infty}2^x=0$ |
+| b) $\displaystyle\lim_{x\to+\infty}\left(\tfrac12\right)^x=0$ | e) $\displaystyle\lim_{x\to-\infty}\left(\tfrac12\right)^x=+\infty$ |
+
+$(-2)^x$ **no es** una función exponencial (la base debe ser positiva): sus límites en el infinito no existen.
+
+## Logaritmos
+
+| $\log_a x$ | $x\to0^+$ | $x\to+\infty$ |
+|---|:-:|:-:|
+| $a>1$ (como $\ln x$) | $-\infty$ | $+\infty$ |
+| $0<a<1$ | $+\infty$ | $-\infty$ |
+
+**Ojo:** no tiene sentido $x\to-\infty$, porque queda fuera del dominio.
+
+## Cociente de exponenciales
+
+### Ejemplo resuelto: $f(x)=\dfrac{e^{2x}-5e^{-x}}{3e^{2x}-e^{-x}}$ {.unnumbered}
+
+**Paso 1.** Si $x\to+\infty$, $e^{2x}\to+\infty$ y $e^{-x}\to0$: tipo $\dfrac{\infty}{\infty}$.
+
+**Paso 2.** Dividimos por la exponencial que domina, $e^{2x}$:
+
+$$f(x)=\frac{1-5e^{-3x}}{3-e^{-3x}}\ \xrightarrow[x\to+\infty]{}\ \frac13.$$
+
+**Paso 3.** Si $x\to-\infty$, ahora domina $e^{-x}$. Dividimos por $e^{-x}$:
+
+$$f(x)=\frac{e^{3x}-5}{3e^{3x}-1}\ \xrightarrow[x\to-\infty]{}\ \frac{-5}{-1}=5.$$
+
+En las exponenciales, los límites en $+\infty$ y en $-\infty$ suelen ser distintos.
+
+## ¿Quién crece más deprisa?
+
+Cuando $x\to+\infty$, **logaritmo < potencia < exponencial** (con base mayor que 1). Por ejemplo:
+
+$$\lim_{x\to+\infty}\frac{\ln x}{x}=0,\qquad \lim_{x\to+\infty}\frac{x^{10}}{2^x}=0.$$
+
+### Applet · ¿Quién crece más? {.unnumbered}
+
+::: {#panel-crecimiento .applet-panel data-applet-lim5="crecimiento"}
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** $\displaystyle\lim_{x\to-\infty}\left(-3x^5+x^2\right)$  **2.** $\displaystyle\lim_{x\to+\infty}\left(x^3-100x^2\right)$  **3.** $\displaystyle\lim_{x\to-\infty}\left(4+3^x\right)$
+
+**4.** $\displaystyle\lim_{x\to+\infty}\left(7-\left(\tfrac13\right)^x\right)$  **5.** $\displaystyle\lim_{x\to+\infty}\left(2x-\ln x\right)$  **6.** $\displaystyle\lim_{x\to+\infty}\frac{2e^x+1}{e^x-4}$
+
+::: {.callout-tip collapse="true"}
+## Soluciones
+
+1. Manda $-3x^5$: $+\infty$.
+2. Manda $x^3$: $+\infty$.
+3. $3^x\to0$: $4$.
+4. $\left(\tfrac13\right)^x\to0$: $7$.
+5. La potencia gana al logaritmo: $+\infty$.
+6. Dividiendo por $e^x$: $\dfrac{2+e^{-x}}{1-4e^{-x}}\to2$.
+:::
+
+## Repaso rápido
+
+- En un polinomio manda el término de mayor grado.
+- $a^x$ con $a>1$: 0 a la izquierda, $+\infty$ a la derecha.
+- Siguiente paso: [cocientes y diferencias](05-cocientes-diferencias.qmd).
