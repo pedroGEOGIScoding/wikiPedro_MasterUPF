@@ -1,0 +1,166 @@
+---
+title: "Topic 6.4 The derivative function and the rules"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Derivatives and applications"
+filename: 04-funcion-derivada-reglas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The derivative function, sum, product and quotient rules, the chain rule and the second derivative, with examples, solved activities and applets."
+categories: [derivatives, differentiation rules, chain rule, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Computing a limit at every point would take forever. It is better to compute it **once** for a general point and get a **"slope machine"**: give it an $x$ and it tells you how steep the graph is there.
+
+::: {.callout-important}
+## What you will learn here
+
+1. What the **derivative function** is.
+2. The **sum**, **product** and **quotient** rules.
+3. The **chain rule** and the **second derivative**.
+:::
+
+## From a number to a function
+
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$
+
+Do not confuse $f'(2)$, which is **a number**, with $f'(x)$, which is **a function**.
+
+### Worked example: the derivative of $f(x)=8x^3$ {.unnumbered}
+
+**Step 1.** $f(x+h)=8(x+h)^3=8x^3+24x^2h+24xh^2+8h^3$.
+
+**Step 2.** Subtract $f(x)$: $f(x+h)-f(x)=24x^2h+24xh^2+8h^3$.
+
+**Step 3.** Divide by $h$: $24x^2+24xh+8h^2$.
+
+**Step 4.** As $h\to0$: $f'(x)=24x^2$. So $f'(2)=96$ and $f'(-1)=24$.
+
+::: {.callout-warning}
+## Common mistake
+Writing $(x+h)^3=x^3+h^3$. The terms $3x^2h+3xh^2$ are missing.
+:::
+
+## Rules for operations
+
+| Operation | Derivative |
+|:--|:-:|
+| Sum | $(f+g)'=f'+g'$ |
+| Constant times function | $(k\cdot f)'=k\cdot f'$ |
+| Product | $(f\cdot g)'=f'\cdot g+f\cdot g'$ |
+| Quotient | $\left(\dfrac fg\right)'=\dfrac{f'\cdot g-f\cdot g'}{g^2}$ |
+
+::: {.callout-warning}
+## Common mistake
+$(f\cdot g)'$ is **not** $f'\cdot g'$. And in the quotient the order in the numerator matters: differentiate the top first.
+:::
+
+### Worked example: product and quotient {.unnumbered}
+
+$$\big[(x^2+1)(3x-2)\big]'=2x(3x-2)+(x^2+1)\cdot3=9x^2-4x+3$$
+
+$$\left(\frac{x^2+1}{3x-2}\right)'=\frac{2x(3x-2)-3(x^2+1)}{(3x-2)^2}=\frac{3x^2-4x-3}{(3x-2)^2}$$
+
+### Worked example: $i(x)=2x+\dfrac1x$ {.unnumbered}
+
+**Step 1.** It is a sum: differentiate each term.
+
+**Step 2.** $\dfrac1x=x^{-1}$, so $\left(x^{-1}\right)'=-x^{-2}=-\dfrac{1}{x^2}$.
+
+**Step 3.** $i'(x)=2-\dfrac1{x^2}$.
+
+### Applet · Product and quotient, step by step {.unnumbered}
+
+::: {#panel-reglas .applet-panel data-applet-der6="reglas"}
+:::
+
+## The chain rule
+
+When one function sits **inside** another:
+
+$$\big(g(f(x))\big)'=g'(f(x))\cdot f'(x)$$
+
+::: {.callout-tip}
+## Visual trick
+Think of peeling an onion: first differentiate the outer layer (leaving the inside alone), then **multiply by the derivative of the inside**.
+:::
+
+### Worked example: $h(x)=(3x^2-2)^5$ {.unnumbered}
+
+**Outside:** a fifth power. **Inside:** $3x^2-2$, with derivative $6x$.
+
+$$h'(x)=5(3x^2-2)^4\cdot6x=30x\,(3x^2-2)^4$$
+
+### Applet · Outer and inner layer {.unnumbered}
+
+::: {#panel-cadena .applet-panel data-applet-der6="cadena"}
+:::
+
+## The second derivative
+
+$f''(x)$ is the derivative of $f'(x)$. You will mainly use it to tell whether a point is a maximum or a minimum.
+
+| $f(x)$ | $f'(x)$ | $f''(x)$ |
+|:-:|:-:|:-:|
+| $-28x^3$ | $-84x^2$ | $-168x$ |
+| $x^3+x^2$ | $3x^2+2x$ | $6x+2$ |
+
+### Applet · Which derivative is right? {.unnumbered}
+
+::: {#panel-quizReglas .applet-panel data-applet-der6="quizReglas"}
+:::
+
+## Critical thinking: what is marginal cost? {.unnumbered}
+
+Making $x$ units costs $C(x)=350+2x+\dfrac{x^2}{2000}$ euros. Compare $C'(1000)$ with the real cost of making unit 1001.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+$C'(x)=2+\dfrac{x}{1000}$, so $C'(1000)=3$ €. And $C(1001)-C(1000)=3.0005$ €. The derivative estimates very well what **one more unit** costs: economists call it **marginal cost**.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** Differentiate $f(x)=5x^4+3x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$f'(x)=20x^3+6x$.
+:::
+
+**2.** Differentiate $f(x)=\left(\dfrac{x-2}{x^5}\right)^4$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$f'(x)=4\left(\dfrac{x-2}{x^5}\right)^3\cdot\dfrac{10-4x}{x^6}=\dfrac{8(x-2)^3(5-2x)}{x^{21}}$.
+:::
+
+**3.** Differentiate $y=\dfrac{8}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$y'=\dfrac{0\cdot(x^2-4)-8\cdot2x}{(x^2-4)^2}=\dfrac{-16x}{(x^2-4)^2}$.
+:::
+
+**4.** Find the second derivative of $f(x)=x^4-6x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$f'(x)=4x^3-12x$, $f''(x)=12x^2-12$.
+:::
+
+## Quick review
+
+- Products and quotients have their own formulas: do not differentiate "separately".
+- Chain rule: outside times inside.
+- Next step: [the table of derivatives](05-tabla-derivadas.qmd).

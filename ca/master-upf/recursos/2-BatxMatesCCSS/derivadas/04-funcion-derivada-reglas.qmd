@@ -1,0 +1,166 @@
+---
+title: "Tema 6.4 Funció derivada i regles de derivació"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 04-funcion-derivada-reglas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La funció derivada, les regles de la suma, el producte i el quocient, la regla de la cadena i la derivada segona, amb exemples, activitats amb solució i applets."
+categories: [derivades, regles de derivació, regla de la cadena, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Calcular un límit per a cada punt seria etern. És millor calcular-lo **una vegada** per a un punt qualsevol i obtenir una **«màquina de pendents»**: li dones una $x$ i et diu quant s'inclina la gràfica en aquell punt.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què és la **funció derivada**.
+2. Les regles de la **suma**, el **producte** i el **quocient**.
+3. La **regla de la cadena** i la **derivada segona**.
+:::
+
+## D'un nombre a una funció
+
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$
+
+No confonguis $f'(2)$, que és **un nombre**, amb $f'(x)$, que és **una funció**.
+
+### Exemple resolt: la derivada de $f(x)=8x^3$ {.unnumbered}
+
+**Pas 1.** $f(x+h)=8(x+h)^3=8x^3+24x^2h+24xh^2+8h^3$.
+
+**Pas 2.** Restem $f(x)$: $f(x+h)-f(x)=24x^2h+24xh^2+8h^3$.
+
+**Pas 3.** Dividim entre $h$: $24x^2+24xh+8h^2$.
+
+**Pas 4.** Amb $h\to0$: $f'(x)=24x^2$. Així, $f'(2)=96$ i $f'(-1)=24$.
+
+::: {.callout-warning}
+## Error típic
+Escriure $(x+h)^3=x^3+h^3$. Hi falten els termes $3x^2h+3xh^2$.
+:::
+
+## Regles de les operacions
+
+| Operació | Derivada |
+|:--|:-:|
+| Suma | $(f+g)'=f'+g'$ |
+| Nombre per funció | $(k\cdot f)'=k\cdot f'$ |
+| Producte | $(f\cdot g)'=f'\cdot g+f\cdot g'$ |
+| Quocient | $\left(\dfrac fg\right)'=\dfrac{f'\cdot g-f\cdot g'}{g^2}$ |
+
+::: {.callout-warning}
+## Error típic
+$(f\cdot g)'$ **no** és $f'\cdot g'$. I en el quocient l'ordre del numerador importa: primer es deriva el de dalt.
+:::
+
+### Exemple resolt: producte i quocient {.unnumbered}
+
+$$\big[(x^2+1)(3x-2)\big]'=2x(3x-2)+(x^2+1)\cdot3=9x^2-4x+3$$
+
+$$\left(\frac{x^2+1}{3x-2}\right)'=\frac{2x(3x-2)-3(x^2+1)}{(3x-2)^2}=\frac{3x^2-4x-3}{(3x-2)^2}$$
+
+### Exemple resolt: $i(x)=2x+\dfrac1x$ {.unnumbered}
+
+**Pas 1.** És una suma: derivem cada sumand.
+
+**Pas 2.** $\dfrac1x=x^{-1}$, per tant $\left(x^{-1}\right)'=-x^{-2}=-\dfrac{1}{x^2}$.
+
+**Pas 3.** $i'(x)=2-\dfrac1{x^2}$.
+
+### Applet · Producte i quocient, pas a pas {.unnumbered}
+
+::: {#panel-reglas .applet-panel data-applet-der6="reglas"}
+:::
+
+## La regla de la cadena
+
+Quan hi ha una funció **dins** d'una altra:
+
+$$\big(g(f(x))\big)'=g'(f(x))\cdot f'(x)$$
+
+::: {.callout-tip}
+## Truc visual
+Pensa a pelar una ceba: primer derives la capa de fora (sense tocar el que hi ha dins) i després **multipliques per la derivada del que hi ha dins**.
+:::
+
+### Exemple resolt: $h(x)=(3x^2-2)^5$ {.unnumbered}
+
+**Fora:** potència cinquena. **Dins:** $3x^2-2$, amb derivada $6x$.
+
+$$h'(x)=5(3x^2-2)^4\cdot6x=30x\,(3x^2-2)^4$$
+
+### Applet · La capa de fora i la de dins {.unnumbered}
+
+::: {#panel-cadena .applet-panel data-applet-der6="cadena"}
+:::
+
+## La derivada segona
+
+$f''(x)$ és la derivada de $f'(x)$. La faràs servir sobretot per saber si un punt és un màxim o un mínim.
+
+| $f(x)$ | $f'(x)$ | $f''(x)$ |
+|:-:|:-:|:-:|
+| $-28x^3$ | $-84x^2$ | $-168x$ |
+| $x^3+x^2$ | $3x^2+2x$ | $6x+2$ |
+
+### Applet · Quina és la derivada correcta? {.unnumbered}
+
+::: {#panel-quizReglas .applet-panel data-applet-der6="quizReglas"}
+:::
+
+## Pensament crític: què és el cost marginal? {.unnumbered}
+
+Fabricar $x$ unitats costa $C(x)=350+2x+\dfrac{x^2}{2000}$ euros. Compara $C'(1000)$ amb el que costa de debò fabricar la unitat 1001.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+$C'(x)=2+\dfrac{x}{1000}$, per tant $C'(1000)=3$ €. I $C(1001)-C(1000)=3{,}0005$ €. La derivada estima molt bé el que costa **una unitat més**: en economia s'anomena **cost marginal**.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Deriva $f(x)=5x^4+3x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f'(x)=20x^3+6x$.
+:::
+
+**2.** Deriva $f(x)=\left(\dfrac{x-2}{x^5}\right)^4$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f'(x)=4\left(\dfrac{x-2}{x^5}\right)^3\cdot\dfrac{10-4x}{x^6}=\dfrac{8(x-2)^3(5-2x)}{x^{21}}$.
+:::
+
+**3.** Deriva $y=\dfrac{8}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$y'=\dfrac{0\cdot(x^2-4)-8\cdot2x}{(x^2-4)^2}=\dfrac{-16x}{(x^2-4)^2}$.
+:::
+
+**4.** Troba la derivada segona de $f(x)=x^4-6x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f'(x)=4x^3-12x$, $f''(x)=12x^2-12$.
+:::
+
+## Repàs ràpid
+
+- Producte i quocient tenen fórmula pròpia: no es deriva «per separat».
+- Cadena: fora i, multiplicant, dins.
+- Pas següent: [la taula de derivades](05-tabla-derivadas.qmd).

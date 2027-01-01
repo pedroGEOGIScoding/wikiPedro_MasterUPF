@@ -1,0 +1,162 @@
+---
+title: "Topic 6.5 Table of derivatives"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Derivatives and applications"
+filename: 05-tabla-derivadas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The table of derivatives of powers, roots, exponentials and logarithms, simple and composite, with worked examples, a trigonometry extension, solved activities and applets."
+categories: [derivatives, table of derivatives, logarithms, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+A cook does not invent every recipe from scratch. It is the same here: a few formulas, combined with the [rules](04-funcion-derivada-reglas.qmd), let you differentiate almost any exam function.
+
+::: {.callout-important}
+## What you will learn here
+
+1. The **table** for powers, roots, exponentials and logarithms.
+2. Its **composite** version (with the chain rule).
+3. To **simplify before** differentiating.
+:::
+
+In the tables, $g$ is any simple function, such as $g(x)=3x^2-4$.
+
+## Powers and roots
+
+| Simple | Composite |
+|:-:|:-:|
+| $(k)'=0\qquad(x)'=1$ |  |
+| $(x^n)'=n\,x^{n-1}$ | $(g^n)'=n\,g^{n-1}\cdot g'$ |
+| $(\sqrt x)'=\dfrac{1}{2\sqrt x}$ | $(\sqrt g)'=\dfrac{g'}{2\sqrt g}$ |
+| $(\sqrt[n]{x})'=\dfrac{1}{n\sqrt[n]{x^{n-1}}}$ | $(\sqrt[n]{g})'=\dfrac{g'}{n\sqrt[n]{g^{n-1}}}$ |
+
+::: {.callout-tip}
+## Visual trick
+A root is a power: $\sqrt[n]{x}=x^{1/n}$. And $\dfrac{1}{x^n}=x^{-n}$. Then the power rule is all you need.
+:::
+
+## Exponentials and logarithms
+
+| Simple | Composite |
+|:-:|:-:|
+| $(e^x)'=e^x$ | $(e^g)'=e^g\cdot g'$ |
+| $(a^x)'=a^x\ln a$ | $(a^g)'=a^g\ln a\cdot g'$ |
+| $(\ln x)'=\dfrac1x$ | $(\ln g)'=\dfrac{g'}{g}$ |
+| $(\log_a x)'=\dfrac{1}{x\ln a}$ | $(\log_a g)'=\dfrac{g'}{g\ln a}$ |
+
+::: {.callout-warning}
+## Careful
+$a^x$ ($x$ **on top**) is an exponential; $x^n$ ($x$ **below**) is a power. They are differentiated differently.
+:::
+
+**Simplify first.** Using the laws of logarithms: $\ln(kx)=\ln k+\ln x$, so its derivative is $\dfrac1x$; and $\ln x^k=k\ln x$, with derivative $\dfrac kx$. For example, $\left(\ln\sqrt x\right)'=\dfrac{1}{2x}$.
+
+::: {.callout-note collapse="true"}
+## Extension (not usually in the social sciences exam): trigonometry
+
+| $f(x)$ | $f'(x)$ |
+|:-:|:-:|
+| $\sin x$ | $\cos x$ |
+| $\cos x$ | $-\sin x$ |
+| $\tan x$ | $\dfrac{1}{\cos^2x}$ |
+| $\arctan x$ | $\dfrac{1}{1+x^2}$ |
+:::
+
+### Applet · Function and derivative together {.unnumbered}
+
+::: {#panel-tablaGraf .applet-panel data-applet-der6="tablaGraf"}
+:::
+
+## Worked examples
+
+### Worked example: a power minus a fourth root {.unnumbered}
+
+$$f(x)=5x^3-\sqrt[4]{x}=5x^3-x^{1/4}\ \Rightarrow\ f'(x)=15x^2-\tfrac14x^{-3/4}=15x^2-\frac{1}{4\sqrt[4]{x^3}}$$
+
+### Worked example: a quotient {.unnumbered}
+
+$$\left(\frac{3+2x}{x^2}\right)'=\frac{2x^2-(3+2x)\cdot2x}{x^4}=\frac{-2x^2-6x}{x^4}=-\frac{2(x+3)}{x^3}$$
+
+### Worked example: a composite exponential {.unnumbered}
+
+$$\left(7^{3x^2-4}\right)'=7^{3x^2-4}\cdot\ln7\cdot6x$$
+
+### Worked example: composite logarithms {.unnumbered}
+
+$$\big(\ln(5x^3)\big)'=\frac{15x^2}{5x^3}=\frac3x,\qquad\big(\log_3x^2\big)'=\frac{2x}{x^2\ln3}=\frac{2}{x\ln3}$$
+
+### Worked example: the logarithm of a power {.unnumbered}
+
+**Step 1.** Bring the exponent down: $\ln\left[(3x^2-x)^{-7}\right]=-7\ln(3x^2-x)$.
+
+**Step 2.** Differentiate: $-7\cdot\dfrac{6x-1}{3x^2-x}$.
+
+### Worked example: a product with an exponential {.unnumbered}
+
+$$\big(x^2e^{-x}\big)'=2x\,e^{-x}+x^2\cdot(-e^{-x})=x(2-x)\,e^{-x}$$
+
+::: {.callout-tip}
+## Exam key
+Take out the **common factor** at the end: then solving $f'(x)=0$ is immediate.
+:::
+
+### Applet · Train with the table {.unnumbered}
+
+::: {#panel-quizTabla .applet-panel data-applet-der6="quizTabla"}
+:::
+
+## Critical thinking: the tangent to $e^x$ {.unnumbered}
+
+Write the tangent to $y=e^x$ at $x=a$ and see where it meets the $X$ axis. What do you notice?
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+$y=e^a+e^a(x-a)$. Setting $y=0$ gives $x=a-1$: it always meets the axis **one unit to the left** of the point, whatever $a$ is.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** Differentiate: a) $y=3\sqrt x+\dfrac1x$; b) $y=2\ln x-\dfrac5x+6$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) $y'=\dfrac{3}{2\sqrt x}-\dfrac1{x^2}$. b) $y'=\dfrac2x+\dfrac5{x^2}$.
+:::
+
+**2.** Differentiate: a) $y=5\ln x+e^{4x}$; b) $y=e^{x^2-7}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) $y'=\dfrac5x+4e^{4x}$. b) $y'=2x\,e^{x^2-7}$.
+:::
+
+**3.** Differentiate and simplify: $y=\dfrac{x^2+1}{e^x}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$y'=\dfrac{2x\,e^x-(x^2+1)e^x}{e^{2x}}=-\dfrac{(x-1)^2}{e^x}$.
+:::
+
+**4.** Differentiate: a) $y=\ln(x^4-3x^3)$; b) $y=x^2e^{x+2}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) $y'=\dfrac{4x^3-9x^2}{x^4-3x^3}=\dfrac{4x-9}{x(x-3)}$. b) $y'=x(x+2)\,e^{x+2}$.
+:::
+
+## Quick review
+
+- Composite: the simple formula times $g'$.
+- Before differentiating, simplify roots, fractions and logarithms.
+- Next step: [piecewise functions with parameters](06-funciones-trozos-parametros.qmd).

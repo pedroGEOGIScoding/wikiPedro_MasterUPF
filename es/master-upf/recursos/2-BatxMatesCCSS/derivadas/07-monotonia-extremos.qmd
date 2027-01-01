@@ -1,0 +1,200 @@
+---
+title: "Tema 6.7 Crecimiento, decrecimiento y extremos"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Derivadas y aplicaciones"
+filename: 07-monotonia-extremos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El signo de la derivada, la monotonía en cuatro pasos, máximos y mínimos relativos, el criterio de la derivada segunda y la relación entre las gráficas de f y f prima, con ejemplos, actividades con solución y applets."
+categories: [derivadas, monotonía, máximos y mínimos, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Las ventas de una empresa suben, llegan a un punto máximo y luego bajan. ¿Cómo saber **exactamente cuándo** cambia la tendencia sin mirar miles de valores? Con el **signo de la derivada**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A estudiar la **monotonía** en 4 pasos.
+2. A hallar **máximos y mínimos** relativos.
+3. A relacionar las gráficas de $f$ y $f'$.
+:::
+
+## El signo de la derivada manda
+
+| Si… | la función es… |
+|:-:|:-:|
+| $f'(x_0)>0$ | creciente ↗ en $x_0$ |
+| $f'(x_0)<0$ | decreciente ↘ en $x_0$ |
+
+**Método en 4 pasos:**
+
+1. Dominio y continuidad de $f$.
+2. Calcula $f'(x)$ y **factorízala**.
+3. Resuelve $f'(x)=0$ y marca en la recta esas soluciones y los puntos fuera del dominio.
+4. Prueba un valor en cada intervalo y mira el signo de $f'$.
+
+::: {.callout-tip}
+## Clave PAU
+No basta con dar los intervalos: hay que mostrar el **signo de $f'$** que los justifica.
+:::
+
+### Ejemplo resuelto: $f(x)=x^2e^x$ {.unnumbered}
+
+**Paso 1.** Continua y derivable en $\mathbb{R}$.
+
+**Paso 2.** $f'(x)=2x\,e^x+x^2e^x=x(x+2)\,e^x$.
+
+**Paso 3.** Como $e^x>0$ siempre, $f'(x)=0$ solo si $x=-2$ o $x=0$.
+
+**Paso 4.** Creciente en $(-\infty;\ -2)$ y en $(0;\ +\infty)$; decreciente en $(-2;\ 0)$.
+
+**Extremos:** máximo relativo en $(-2;\ 4e^{-2}\approx0{,}54)$ y mínimo relativo en $(0;\ 0)$.
+
+::: {.callout-warning}
+## Ojo
+No dividas entre $x$ para resolver $x(x+2)e^x=0$: perderías la solución $x=0$.
+:::
+
+## Máximos y mínimos relativos
+
+Si $f$ es derivable y tiene un extremo en $x_0$, entonces $f'(x_0)=0$. Los puntos con $f'(x_0)=0$ se llaman **puntos críticos**.
+
+- $f'$ pasa de $+$ a $-$: **máximo**.
+- $f'$ pasa de $-$ a $+$: **mínimo**.
+- Revisa también los puntos angulosos: $|x|$ tiene un mínimo en 0 sin que exista $f'(0)$.
+
+### Ejemplo resuelto: $f(x)=\dfrac{3x^2-1}{x^3}$ {.unnumbered}
+
+**Paso 1.** $\operatorname{Dom}f=\mathbb{R}-\{0\}$.
+
+**Paso 2.** $f'(x)=\dfrac{6x\cdot x^3-(3x^2-1)\cdot3x^2}{x^6}=\dfrac{3(1-x^2)}{x^4}$.
+
+**Paso 3.** $f'(x)=0\Rightarrow x=\pm1$; además, cortamos en $x=0$.
+
+**Paso 4.** Decrece en $(-\infty;\ -1)$ y $(1;\ +\infty)$; crece en $(-1;\ 0)$ y $(0;\ 1)$.
+
+**Extremos:** mínimo relativo $(-1;\ -2)$ y máximo relativo $(1;\ 2)$. «Relativo» quiere decir **solo en su entorno**.
+
+### Applet · Crecimiento, decrecimiento y extremos {.unnumbered}
+
+::: {#panel-monotonia .applet-panel data-applet-der6="monotonia"}
+:::
+
+## El criterio de la derivada segunda
+
+Si $f'(x_0)=0$:
+
+| $f''(x_0)$ | En $x_0$ hay… |
+|:-:|:-:|
+| $<0$ | un **máximo** (forma ∩) |
+| $>0$ | un **mínimo** (forma ∪) |
+| $=0$ | no decide: mira el signo de $f'$ |
+
+### Ejemplo resuelto: $f(x)=\dfrac{x^2-1}{x^3}$ {.unnumbered}
+
+**Paso 1.** $f'(x)=\dfrac{3-x^2}{x^4}=0\Rightarrow x=\pm\sqrt3$.
+
+**Paso 2.** $f''(x)=\dfrac{2(x^2-6)}{x^5}$.
+
+**Paso 3.** $f''(\sqrt3)<0$: máximo, con $f(\sqrt3)=\dfrac{2}{3\sqrt3}\approx0{,}38$. $f''(-\sqrt3)>0$: mínimo, con $f(-\sqrt3)\approx-0{,}38$.
+
+### Dos casos cortos {.unnumbered}
+
+- $y=\ln(x^2+1)$: $y'=\dfrac{2x}{x^2+1}=0\Rightarrow x=0$, y $y''(0)=2>0$: mínimo en $(0;\ 0)$.
+- $y=(x^2+4)e^x$: $y'=(x^2+2x+4)e^x$. El discriminante de $x^2+2x+4$ es $-12<0$, así que $y'>0$ siempre: **no hay extremos**.
+
+::: {.callout-warning}
+## Error típico
+«$f'=0$, luego hay extremo». En $f(x)=x^3$ es $f'(0)=0$, pero la función crece antes y después: **no hay** máximo ni mínimo.
+:::
+
+## Hallar parámetros con extremos
+
+### Ejemplo resuelto: hallar $a$, $b$ y $c$ {.unnumbered}
+
+$f(x)=ax^3+bx^2+c$ pasa por el origen y tiene un extremo en $P(1;\ 2)$.
+
+**Paso 1.** $f(0)=0\Rightarrow c=0$; $f(1)=2\Rightarrow a+b=2$; $f'(1)=0\Rightarrow 3a+2b=0$.
+
+**Paso 2.** $a=-4$, $b=6$: $f(x)=-4x^3+6x^2$.
+
+**Paso 3.** $f''(1)=-12<0$: es un máximo.
+
+«Tiene un extremo en $P(1;\ 2)$» da **dos** ecuaciones: $f(1)=2$ y $f'(1)=0$.
+
+### Applet · Encuentra $a$, $b$ y $c$ {.unnumbered}
+
+::: {#panel-abc .applet-panel data-applet-der6="abc"}
+:::
+
+## De la gráfica de $f$ a la de $f'$
+
+Una función en $(-3;\ 3)$ tiene un máximo en $A(-1;\ 2)$ y un mínimo en $B(1;\ -2)$:
+
+| | $(-3;\ -1)$ | $x=-1$ | $(-1;\ 1)$ | $x=1$ | $(1;\ 3)$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f$ | ↗ | máx. | ↘ | mín. | ↗ |
+| $f'$ | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+Donde $f$ sube, $f'$ está **por encima** del eje; donde baja, **por debajo**; en los extremos, $f'$ **corta** el eje.
+
+### Applet · De la gráfica de $f$ a la de $f'$ {.unnumbered}
+
+::: {#panel-fprima .applet-panel data-applet-der6="fprima"}
+:::
+
+## Pensamiento crítico: ¿un mínimo mayor que un máximo? {.unnumbered}
+
+¿Puede el valor de un mínimo relativo ser **mayor** que el de un máximo relativo? Prueba con $f(x)=x+\dfrac1x$.
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+Sí. Hay un máximo en $x=-1$ con valor $-2$ y un mínimo en $x=1$ con valor $2$. Son extremos **locales**: cada uno solo manda en su zona.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** $y=x^3+ax$ tiene un extremo relativo en $x=2$. Halla $a$ y estudia la monotonía.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$a=-12$. Crece en $(-\infty;\ -2)$ y $(2;\ +\infty)$, decrece en $(-2;\ 2)$. Máximo $(-2;\ 16)$, mínimo $(2;\ -16)$.
+:::
+
+**2.** El número de bacterias es $N(t)=-t^2+at-b$, $0\le t\le30$. El máximo se alcanza a las 10 horas y a las 30 horas no queda ninguna. Halla $a$ y $b$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$N'(10)=0\Rightarrow a=20$. $N(30)=0\Rightarrow b=-300$. $N(t)=-t^2+20t+300$, con máximo $N(10)=400$.
+:::
+
+**3.** La función $y=x\,e^{ax}$ tiene un máximo relativo en $x=1$. Halla $a$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$y'=(1+ax)e^{ax}$, $y'(1)=0\Rightarrow a=-1$. $y'=(1-x)e^{-x}$ pasa de $+$ a $-$: máximo.
+:::
+
+**4.** Demuestra que $y=2x^3+x^2+x-1$ corta el eje $X$ en un solo punto.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$y'=6x^2+2x+1$, $\Delta=-20<0$: $y'>0$, siempre crece. Como es continua, $f(0)=-1<0$ y $f(1)=3>0$, corta exactamente una vez.
+:::
+
+## Repaso rápido
+
+- $f'>0$ crece; $f'<0$ decrece.
+- Extremo: $f'=0$ **y** cambio de signo (o signo de $f''$).
+- Siguiente paso: [curvatura y esbozo de gráficas](08-curvatura-esbozo.qmd).

@@ -1,0 +1,163 @@
+---
+title: "Tema 6.1 Taxa de variació i derivada en un punt"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 01-tasa-variacion-derivada
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El repte de la llauna de refresc, la taxa de variació mitjana, la secant que esdevé tangent i la definició de derivada en un punt, amb exemples, activitats amb solució i applets."
+categories: [derivades, taxa de variació, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una llauna de refresc té forma de cilindre i una capacitat de **333 cm³**. Fabricar-la gasta alumini, i produir alumini consumeix molta energia.
+
+- **Quin radi $r$ i quina altura $h$ gasten menys alumini?**
+- Fes una aposta: alta i prima, o baixa i ampla?
+
+L'alumini és a la superfície: dues tapes i un lateral que, desplegat, és un rectangle.
+
+$$A=2\pi r^2+2\pi r h\qquad\text{amb}\qquad \pi r^2h=333.$$
+
+Per trobar el valor més petit necessitem una eina nova: **la derivada**. Contestarem al [final del tema](10-pau-resumen-actividades.qmd).
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. Què mesura la derivada i com s'escriu.
+2. A calcular la **taxa de variació mitjana** (TVM).
+3. A calcular la **derivada en un punt** amb la definició.
+:::
+
+## Abans de començar
+
+La derivada mesura **com de ràpid canvia una funció en un punt concret**.
+
+::: {.callout-tip}
+## Truc visual
+Imagina que camines per la gràfica d'esquerra a dreta. La derivada és la inclinació del terra sota els teus peus: si **puges**, és positiva; si **baixes**, negativa; si el terra és **horitzontal**, és zero.
+:::
+
+| S'escriu | Què és |
+|:-:|---|
+| $f'(x_0)$ | la derivada en el punt $x_0$: **un nombre** |
+| $f'(x)$ | la funció derivada: dona la derivada a cada $x$ |
+| $f''(x)$ | la derivada segona: la derivada de $f'(x)$ |
+| $f'(x_0^-),\ f'(x_0^+)$ | derivades per l'esquerra i per la dreta de $x_0$ |
+
+Les funcions de les PAU s'agrupen en cinc famílies: polinòmiques, racionals, exponencials i logarítmiques, definides a trossos i amb valor absolut.
+
+## Taxa de variació mitjana
+
+Si recorres 120 km en 1,5 hores, la teva velocitat mitjana és de 80 km/h, encara que el velocímetre hagi marcat altres coses pel camí. Amb una funció es fa igual: quant canvia $f$ dividit entre quant canvia $x$.
+
+$$\text{TVM}\,[a,b]=\frac{f(b)-f(a)}{b-a}$$
+
+És el **pendent de la recta secant**, la que uneix els punts $(a;\ f(a))$ i $(b;\ f(b))$.
+
+### Exemple resolt: TVM de $f(x)=-x^2+2x$ a $[0;\ 1]$ {.unnumbered}
+
+**Pas 1.** Valors als extrems: $f(0)=0$ i $f(1)=-1+2=1$.
+
+**Pas 2.** $\text{TVM}\,[0;\ 1]=\dfrac{1-0}{1-0}=1$.
+
+**Lectura:** de mitjana, la funció puja 1 unitat per cada unitat de $x$.
+
+### Applet · Taxa de variació mitjana {.unnumbered}
+
+::: {#panel-tvm .applet-panel data-applet-der6="tvm"}
+:::
+
+## De la secant a la tangent
+
+La velocitat del velocímetre és la mitjana en un interval **molt i molt petit**. Agafem els punts $x_0$ i $x_0+h$ i fem $h$ cada cop més petit: la recta secant es va convertint en la **recta tangent**.
+
+### Applet · De la secant a la tangent {.unnumbered}
+
+::: {#panel-secante .applet-panel data-applet-der6="secante"}
+:::
+
+## La derivada en un punt
+
+La derivada de $f$ a $x_0$ és aquest límit, **si existeix i és finit**. Es pot escriure de dues maneres (amb $x=x_0+h$):
+
+$$f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}$$
+
+::: {.callout-warning}
+## Compte
+Si poses $h=0$ directament, surt $\dfrac00$. **Primer se simplifica la $h$** i després es calcula el límit.
+:::
+
+### Exemple resolt: $f(x)=\dfrac{1}{3x^2-2}$ a $x=1$ {.unnumbered}
+
+**Pas 1.** Valor en el punt: $f(1)=\dfrac{1}{3-2}=1$.
+
+**Pas 2.** Valor un pas més enllà: $f(1+h)=\dfrac{1}{3(1+h)^2-2}=\dfrac{1}{3h^2+6h+1}$.
+
+**Pas 3.** Restem amb denominador comú: $f(1+h)-f(1)=\dfrac{-3h^2-6h}{3h^2+6h+1}$.
+
+**Pas 4.** Dividim entre $h$ i simplifiquem (es pot perquè $h\neq0$): $\dfrac{-3(h+2)}{3h^2+6h+1}$.
+
+**Pas 5.** Ara sí, $h\to0$: $f'(1)=-6$.
+
+Que sigui negativa indica que a $x=1$ la funció està **baixant**.
+
+### Applet · La derivada amb la definició, pas a pas {.unnumbered}
+
+::: {#panel-definicion .applet-panel data-applet-der6="definicion"}
+:::
+
+## Pensament crític: valor o pendent? {.unnumbered}
+
+Un company afirma: «si $f(2)=0$, llavors $f'(2)=0$». Té raó?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+No. $f(2)$ diu **a quina altura** és la gràfica i $f'(2)$, **quant s'inclina**. Per a $f(x)=3x-6$ és $f(2)=0$ però $f'(2)=3$.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Calcula la TVM de $g(x)=x^2+1$ i de $k(x)=x^3+7$ a $[0;\ 1]$ i a $[-2;\ -1]$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$g$: $1$ i $-3$. $k$: $1$ i $7$.
+:::
+
+**2.** Un mòbil recorre $s(t)=3t^2+t+2$ metres en $t$ segons. Quina és la seva velocitat mitjana en els 6 primers segons?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$\dfrac{s(6)-s(0)}{6}=\dfrac{116-2}{6}=19$ m/s.
+:::
+
+**3.** Amb la definició, troba la derivada a $x=2$ de: a) $7x+1$; b) $x^2$; c) $\sqrt{x}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $7$. b) $4$. c) $\dfrac{1}{2\sqrt2}$ (multiplicant pel conjugat).
+:::
+
+**4.** Per a $f(x)=\dfrac{3}{x+2}$, calcula la TVM a $[1;\ 6]$ i a $[1;\ 4]$, i després $f'(1)$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+TVM: $-\dfrac18$ i $-\dfrac16$; $f'(1)=-\dfrac13$. Com més curt és l'interval, més s'acosta la TVM a la derivada.
+:::
+
+## Repàs ràpid
+
+- TVM: pendent de la secant.
+- $f'(x_0)$: límit de la TVM quan l'interval es fa minúscul.
+- Pas següent: [la recta tangent i la recta normal](02-recta-tangente-normal.qmd).

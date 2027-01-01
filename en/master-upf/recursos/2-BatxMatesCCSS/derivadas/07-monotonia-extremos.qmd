@@ -1,0 +1,200 @@
+---
+title: "Topic 6.7 Increasing, decreasing and extrema"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Derivatives and applications"
+filename: 07-monotonia-extremos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The sign of the derivative, monotonicity in four steps, local maxima and minima, the second derivative test and the link between the graphs of f and f prime, with examples, solved activities and applets."
+categories: [derivatives, monotonicity, maxima and minima, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+A company's sales rise, reach a peak and then fall. How can we know **exactly when** the trend changes without checking thousands of values? With the **sign of the derivative**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To study **monotonicity** in 4 steps.
+2. To find local **maxima and minima**.
+3. To link the graphs of $f$ and $f'$.
+:::
+
+## The sign of the derivative rules
+
+| If… | the function is… |
+|:-:|:-:|
+| $f'(x_0)>0$ | increasing ↗ at $x_0$ |
+| $f'(x_0)<0$ | decreasing ↘ at $x_0$ |
+
+**Four-step method:**
+
+1. Domain and continuity of $f$.
+2. Find $f'(x)$ and **factorise** it.
+3. Solve $f'(x)=0$ and mark those solutions, and the points outside the domain, on a number line.
+4. Test one value in each interval and check the sign of $f'$.
+
+::: {.callout-tip}
+## Exam key
+Giving the intervals is not enough: show the **sign of $f'$** that justifies them.
+:::
+
+### Worked example: $f(x)=x^2e^x$ {.unnumbered}
+
+**Step 1.** Continuous and differentiable on $\mathbb{R}$.
+
+**Step 2.** $f'(x)=2x\,e^x+x^2e^x=x(x+2)\,e^x$.
+
+**Step 3.** Since $e^x>0$ always, $f'(x)=0$ only if $x=-2$ or $x=0$.
+
+**Step 4.** Increasing on $(-\infty,\ -2)$ and $(0,\ +\infty)$; decreasing on $(-2,\ 0)$.
+
+**Extrema:** local maximum at $(-2,\ 4e^{-2}\approx0.54)$ and local minimum at $(0,\ 0)$.
+
+::: {.callout-warning}
+## Careful
+Do not divide by $x$ to solve $x(x+2)e^x=0$: you would lose the solution $x=0$.
+:::
+
+## Local maxima and minima
+
+If $f$ is differentiable and has an extremum at $x_0$, then $f'(x_0)=0$. Points with $f'(x_0)=0$ are called **critical points**.
+
+- $f'$ goes from $+$ to $-$: **maximum**.
+- $f'$ goes from $-$ to $+$: **minimum**.
+- Check corner points too: $|x|$ has a minimum at 0 although $f'(0)$ does not exist.
+
+### Worked example: $f(x)=\dfrac{3x^2-1}{x^3}$ {.unnumbered}
+
+**Step 1.** $\operatorname{Dom}f=\mathbb{R}-\{0\}$.
+
+**Step 2.** $f'(x)=\dfrac{6x\cdot x^3-(3x^2-1)\cdot3x^2}{x^6}=\dfrac{3(1-x^2)}{x^4}$.
+
+**Step 3.** $f'(x)=0\Rightarrow x=\pm1$; we also cut at $x=0$.
+
+**Step 4.** Decreasing on $(-\infty,\ -1)$ and $(1,\ +\infty)$; increasing on $(-1,\ 0)$ and $(0,\ 1)$.
+
+**Extrema:** local minimum $(-1,\ -2)$ and local maximum $(1,\ 2)$. "Local" means **only nearby**.
+
+### Applet · Increasing, decreasing and extrema {.unnumbered}
+
+::: {#panel-monotonia .applet-panel data-applet-der6="monotonia"}
+:::
+
+## The second derivative test
+
+If $f'(x_0)=0$:
+
+| $f''(x_0)$ | At $x_0$ there is… |
+|:-:|:-:|
+| $<0$ | a **maximum** (∩ shape) |
+| $>0$ | a **minimum** (∪ shape) |
+| $=0$ | no decision: check the sign of $f'$ |
+
+### Worked example: $f(x)=\dfrac{x^2-1}{x^3}$ {.unnumbered}
+
+**Step 1.** $f'(x)=\dfrac{3-x^2}{x^4}=0\Rightarrow x=\pm\sqrt3$.
+
+**Step 2.** $f''(x)=\dfrac{2(x^2-6)}{x^5}$.
+
+**Step 3.** $f''(\sqrt3)<0$: maximum, with $f(\sqrt3)=\dfrac{2}{3\sqrt3}\approx0.38$. $f''(-\sqrt3)>0$: minimum, with $f(-\sqrt3)\approx-0.38$.
+
+### Two short cases {.unnumbered}
+
+- $y=\ln(x^2+1)$: $y'=\dfrac{2x}{x^2+1}=0\Rightarrow x=0$, and $y''(0)=2>0$: minimum at $(0,\ 0)$.
+- $y=(x^2+4)e^x$: $y'=(x^2+2x+4)e^x$. The discriminant of $x^2+2x+4$ is $-12<0$, so $y'>0$ always: **no extrema**.
+
+::: {.callout-warning}
+## Common mistake
+"$f'=0$, so there is an extremum". For $f(x)=x^3$, $f'(0)=0$, but the function rises before and after: there is **no** maximum or minimum.
+:::
+
+## Finding parameters from extrema
+
+### Worked example: find $a$, $b$ and $c$ {.unnumbered}
+
+$f(x)=ax^3+bx^2+c$ passes through the origin and has an extremum at $P(1,\ 2)$.
+
+**Step 1.** $f(0)=0\Rightarrow c=0$; $f(1)=2\Rightarrow a+b=2$; $f'(1)=0\Rightarrow 3a+2b=0$.
+
+**Step 2.** $a=-4$, $b=6$: $f(x)=-4x^3+6x^2$.
+
+**Step 3.** $f''(1)=-12<0$: it is a maximum.
+
+"It has an extremum at $P(1,\ 2)$" gives **two** equations: $f(1)=2$ and $f'(1)=0$.
+
+### Applet · Find $a$, $b$ and $c$ {.unnumbered}
+
+::: {#panel-abc .applet-panel data-applet-der6="abc"}
+:::
+
+## From the graph of $f$ to that of $f'$
+
+A function on $(-3,\ 3)$ has a maximum at $A(-1,\ 2)$ and a minimum at $B(1,\ -2)$:
+
+| | $(-3,\ -1)$ | $x=-1$ | $(-1,\ 1)$ | $x=1$ | $(1,\ 3)$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f$ | ↗ | max. | ↘ | min. | ↗ |
+| $f'$ | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+Where $f$ rises, $f'$ is **above** the axis; where it falls, **below**; at the extrema, $f'$ **crosses** the axis.
+
+### Applet · From the graph of $f$ to that of $f'$ {.unnumbered}
+
+::: {#panel-fprima .applet-panel data-applet-der6="fprima"}
+:::
+
+## Critical thinking: a minimum above a maximum? {.unnumbered}
+
+Can a local minimum value be **larger** than a local maximum value? Try $f(x)=x+\dfrac1x$.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Yes. There is a maximum at $x=-1$ with value $-2$ and a minimum at $x=1$ with value $2$. They are **local** extrema: each one only rules its own neighbourhood.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** $y=x^3+ax$ has a local extremum at $x=2$. Find $a$ and study the monotonicity.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$a=-12$. Increasing on $(-\infty,\ -2)$ and $(2,\ +\infty)$, decreasing on $(-2,\ 2)$. Maximum $(-2,\ 16)$, minimum $(2,\ -16)$.
+:::
+
+**2.** The number of bacteria is $N(t)=-t^2+at-b$, $0\le t\le30$. The maximum is reached at 10 hours and none are left at 30 hours. Find $a$ and $b$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$N'(10)=0\Rightarrow a=20$. $N(30)=0\Rightarrow b=-300$. $N(t)=-t^2+20t+300$, with maximum $N(10)=400$.
+:::
+
+**3.** The function $y=x\,e^{ax}$ has a local maximum at $x=1$. Find $a$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$y'=(1+ax)e^{ax}$, $y'(1)=0\Rightarrow a=-1$. $y'=(1-x)e^{-x}$ goes from $+$ to $-$: maximum.
+:::
+
+**4.** Show that $y=2x^3+x^2+x-1$ meets the $X$ axis at exactly one point.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$y'=6x^2+2x+1$, $\Delta=-20<0$: $y'>0$, always increasing. Since it is continuous, $f(0)=-1<0$ and $f(1)=3>0$, it crosses exactly once.
+:::
+
+## Quick review
+
+- $f'>0$ increasing; $f'<0$ decreasing.
+- Extremum: $f'=0$ **and** a sign change (or the sign of $f''$).
+- Next step: [concavity and curve sketching](08-curvatura-esbozo.qmd).

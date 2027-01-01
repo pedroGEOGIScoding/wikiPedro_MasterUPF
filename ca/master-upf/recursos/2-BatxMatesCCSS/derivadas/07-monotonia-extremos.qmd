@@ -1,0 +1,200 @@
+---
+title: "Tema 6.7 Creixement, decreixement i extrems"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 07-monotonia-extremos
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El signe de la derivada, la monotonia en quatre passos, màxims i mínims relatius, el criteri de la derivada segona i la relació entre les gràfiques de f i f prima, amb exemples, activitats amb solució i applets."
+categories: [derivades, monotonia, màxims i mínims, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Les vendes d'una empresa pugen, arriben a un punt màxim i després baixen. Com saber **exactament quan** canvia la tendència sense mirar milers de valors? Amb el **signe de la derivada**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A estudiar la **monotonia** en 4 passos.
+2. A trobar **màxims i mínims** relatius.
+3. A relacionar les gràfiques de $f$ i $f'$.
+:::
+
+## El signe de la derivada mana
+
+| Si… | la funció és… |
+|:-:|:-:|
+| $f'(x_0)>0$ | creixent ↗ a $x_0$ |
+| $f'(x_0)<0$ | decreixent ↘ a $x_0$ |
+
+**Mètode en 4 passos:**
+
+1. Domini i continuïtat de $f$.
+2. Calcula $f'(x)$ i **factoritza-la**.
+3. Resol $f'(x)=0$ i marca a la recta aquestes solucions i els punts fora del domini.
+4. Prova un valor a cada interval i mira el signe de $f'$.
+
+::: {.callout-tip}
+## Clau PAU
+No n'hi ha prou amb donar els intervals: cal mostrar el **signe de $f'$** que els justifica.
+:::
+
+### Exemple resolt: $f(x)=x^2e^x$ {.unnumbered}
+
+**Pas 1.** Contínua i derivable a $\mathbb{R}$.
+
+**Pas 2.** $f'(x)=2x\,e^x+x^2e^x=x(x+2)\,e^x$.
+
+**Pas 3.** Com que $e^x>0$ sempre, $f'(x)=0$ només si $x=-2$ o $x=0$.
+
+**Pas 4.** Creixent a $(-\infty;\ -2)$ i a $(0;\ +\infty)$; decreixent a $(-2;\ 0)$.
+
+**Extrems:** màxim relatiu a $(-2;\ 4e^{-2}\approx0{,}54)$ i mínim relatiu a $(0;\ 0)$.
+
+::: {.callout-warning}
+## Compte
+No divideixis entre $x$ per resoldre $x(x+2)e^x=0$: perdries la solució $x=0$.
+:::
+
+## Màxims i mínims relatius
+
+Si $f$ és derivable i té un extrem a $x_0$, llavors $f'(x_0)=0$. Els punts amb $f'(x_0)=0$ s'anomenen **punts crítics**.
+
+- $f'$ passa de $+$ a $-$: **màxim**.
+- $f'$ passa de $-$ a $+$: **mínim**.
+- Revisa també els punts angulosos: $|x|$ té un mínim a 0 sense que existeixi $f'(0)$.
+
+### Exemple resolt: $f(x)=\dfrac{3x^2-1}{x^3}$ {.unnumbered}
+
+**Pas 1.** $\operatorname{Dom}f=\mathbb{R}-\{0\}$.
+
+**Pas 2.** $f'(x)=\dfrac{6x\cdot x^3-(3x^2-1)\cdot3x^2}{x^6}=\dfrac{3(1-x^2)}{x^4}$.
+
+**Pas 3.** $f'(x)=0\Rightarrow x=\pm1$; a més, tallem a $x=0$.
+
+**Pas 4.** Decreix a $(-\infty;\ -1)$ i $(1;\ +\infty)$; creix a $(-1;\ 0)$ i $(0;\ 1)$.
+
+**Extrems:** mínim relatiu $(-1;\ -2)$ i màxim relatiu $(1;\ 2)$. «Relatiu» vol dir **només al seu entorn**.
+
+### Applet · Creixement, decreixement i extrems {.unnumbered}
+
+::: {#panel-monotonia .applet-panel data-applet-der6="monotonia"}
+:::
+
+## El criteri de la derivada segona
+
+Si $f'(x_0)=0$:
+
+| $f''(x_0)$ | A $x_0$ hi ha… |
+|:-:|:-:|
+| $<0$ | un **màxim** (forma ∩) |
+| $>0$ | un **mínim** (forma ∪) |
+| $=0$ | no decideix: mira el signe de $f'$ |
+
+### Exemple resolt: $f(x)=\dfrac{x^2-1}{x^3}$ {.unnumbered}
+
+**Pas 1.** $f'(x)=\dfrac{3-x^2}{x^4}=0\Rightarrow x=\pm\sqrt3$.
+
+**Pas 2.** $f''(x)=\dfrac{2(x^2-6)}{x^5}$.
+
+**Pas 3.** $f''(\sqrt3)<0$: màxim, amb $f(\sqrt3)=\dfrac{2}{3\sqrt3}\approx0{,}38$. $f''(-\sqrt3)>0$: mínim, amb $f(-\sqrt3)\approx-0{,}38$.
+
+### Dos casos curts {.unnumbered}
+
+- $y=\ln(x^2+1)$: $y'=\dfrac{2x}{x^2+1}=0\Rightarrow x=0$, i $y''(0)=2>0$: mínim a $(0;\ 0)$.
+- $y=(x^2+4)e^x$: $y'=(x^2+2x+4)e^x$. El discriminant de $x^2+2x+4$ és $-12<0$, per tant $y'>0$ sempre: **no hi ha extrems**.
+
+::: {.callout-warning}
+## Error típic
+«$f'=0$, per tant hi ha extrem». A $f(x)=x^3$ és $f'(0)=0$, però la funció creix abans i després: **no hi ha** màxim ni mínim.
+:::
+
+## Trobar paràmetres amb extrems
+
+### Exemple resolt: trobar $a$, $b$ i $c$ {.unnumbered}
+
+$f(x)=ax^3+bx^2+c$ passa per l'origen i té un extrem a $P(1;\ 2)$.
+
+**Pas 1.** $f(0)=0\Rightarrow c=0$; $f(1)=2\Rightarrow a+b=2$; $f'(1)=0\Rightarrow 3a+2b=0$.
+
+**Pas 2.** $a=-4$, $b=6$: $f(x)=-4x^3+6x^2$.
+
+**Pas 3.** $f''(1)=-12<0$: és un màxim.
+
+«Té un extrem a $P(1;\ 2)$» dona **dues** equacions: $f(1)=2$ i $f'(1)=0$.
+
+### Applet · Troba $a$, $b$ i $c$ {.unnumbered}
+
+::: {#panel-abc .applet-panel data-applet-der6="abc"}
+:::
+
+## De la gràfica de $f$ a la de $f'$
+
+Una funció a $(-3;\ 3)$ té un màxim a $A(-1;\ 2)$ i un mínim a $B(1;\ -2)$:
+
+| | $(-3;\ -1)$ | $x=-1$ | $(-1;\ 1)$ | $x=1$ | $(1;\ 3)$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f$ | ↗ | màx. | ↘ | mín. | ↗ |
+| $f'$ | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+On $f$ puja, $f'$ és **per sobre** de l'eix; on baixa, **per sota**; als extrems, $f'$ **talla** l'eix.
+
+### Applet · De la gràfica de $f$ a la de $f'$ {.unnumbered}
+
+::: {#panel-fprima .applet-panel data-applet-der6="fprima"}
+:::
+
+## Pensament crític: un mínim més gran que un màxim? {.unnumbered}
+
+Pot el valor d'un mínim relatiu ser **més gran** que el d'un màxim relatiu? Prova-ho amb $f(x)=x+\dfrac1x$.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+Sí. Hi ha un màxim a $x=-1$ amb valor $-2$ i un mínim a $x=1$ amb valor $2$. Són extrems **locals**: cadascun només mana a la seva zona.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** $y=x^3+ax$ té un extrem relatiu a $x=2$. Troba $a$ i estudia la monotonia.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$a=-12$. Creix a $(-\infty;\ -2)$ i $(2;\ +\infty)$, decreix a $(-2;\ 2)$. Màxim $(-2;\ 16)$, mínim $(2;\ -16)$.
+:::
+
+**2.** El nombre de bacteris és $N(t)=-t^2+at-b$, $0\le t\le30$. El màxim s'assoleix a les 10 hores i a les 30 hores no en queda cap. Troba $a$ i $b$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$N'(10)=0\Rightarrow a=20$. $N(30)=0\Rightarrow b=-300$. $N(t)=-t^2+20t+300$, amb màxim $N(10)=400$.
+:::
+
+**3.** La funció $y=x\,e^{ax}$ té un màxim relatiu a $x=1$. Troba $a$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$y'=(1+ax)e^{ax}$, $y'(1)=0\Rightarrow a=-1$. $y'=(1-x)e^{-x}$ passa de $+$ a $-$: màxim.
+:::
+
+**4.** Demostra que $y=2x^3+x^2+x-1$ talla l'eix $X$ en un sol punt.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$y'=6x^2+2x+1$, $\Delta=-20<0$: $y'>0$, sempre creix. Com que és contínua, $f(0)=-1<0$ i $f(1)=3>0$, talla exactament una vegada.
+:::
+
+## Repàs ràpid
+
+- $f'>0$ creix; $f'<0$ decreix.
+- Extrem: $f'=0$ **i** canvi de signe (o signe de $f''$).
+- Pas següent: [curvatura i esbós de gràfiques](08-curvatura-esbozo.qmd).

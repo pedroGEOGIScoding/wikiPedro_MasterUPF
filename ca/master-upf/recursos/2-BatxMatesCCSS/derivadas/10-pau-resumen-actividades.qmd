@@ -1,0 +1,200 @@
+---
+title: "Tema 6.10 Problemes de les PAU, resum i activitats finals"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 10-pau-resumen-actividades
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Problemes de tipus PAU resolts pas a pas, la llauna de refresc, la llista de comprovació, un entrenador interactiu i activitats finals amb solució."
+categories: [derivades, PAU, optimització, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+És hora d'ajuntar-ho tot: **plantejar**, **derivar**, **justificar** i **respondre** amb una frase.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A resoldre **problemes de tipus PAU**.
+2. A repassar el tema amb una **llista de comprovació**.
+3. A practicar amb l'**entrenador** i les activitats finals.
+:::
+
+## Problemes de tipus PAU
+
+### Exemple resolt: l'empresa de transport {.unnumbered}
+
+El benefici és $B(x)=ax^2+bx+c$, amb $x$ el preu del viatge. A 40 € es guanyen 19 000 €. Apujant el preu un 25 % s'aconsegueix el benefici màxim, 20 000 €. Troba $a$, $b$ i $c$.
+
+**Pas 1.** Preu òptim: $40\cdot1{,}25=50$.
+
+**Pas 2.** Tres condicions: $B(40)=19000$, $B(50)=20000$ i $B'(50)=0$.
+
+**Pas 3.** De $B'(x)=2ax+b$ surt $b=-100a$.
+
+**Pas 4.** Restant les dues primeres: $900a+10b=1000$, per tant $-100a=1000$.
+
+**Resposta:** $a=-10$, $b=1000$, $c=-5000$, és a dir, $B(x)=-10x^2+1000x-5000$. Com que $B''=-20<0$, és un màxim.
+
+::: {.callout-tip}
+## Clau PAU
+La paraula «màxim» aporta una equació més: $B'=0$.
+:::
+
+### Applet · L'empresa de transport {.unnumbered}
+
+::: {#panel-transporte .applet-panel data-applet-der6="transporte"}
+:::
+
+### Exemple resolt: productivitat a l'oficina {.unnumbered}
+
+La jornada va de les 8:00 a les 17:00. La productivitat, $x$ hores després de començar, és $P(x)=0{,}02x^3-0{,}37x^2+1{,}57x+2{,}31$. Les reunions informatives es fan quan $P$ és mínima i les de treball, quan és màxima.
+
+**Pas 1.** El domini surt del context: $0\le x\le9$.
+
+**Pas 2.** $P'(x)=0{,}06x^2-0{,}74x+1{,}57=0\Rightarrow x_1\approx2{,}72$, $x_2\approx9{,}61$. El segon queda fora de la jornada.
+
+**Pas 3.** $P'$ passa de $+$ a $-$ a $x_1$: màxim. Comparem: $P(0)=2{,}31$, $P(2{,}72)\approx4{,}25$, $P(9)=1{,}05$.
+
+**Resposta:** reunions de treball cap a les **10:43** i informatives a les **17:00**.
+
+### Exemple resolt: un hort de pomeres {.unnumbered}
+
+Hi ha 50 pomeres i cadascuna dona 800 pomes. Per cada arbre que s'hi afegeix, cada arbre dona 10 pomes menys. Quants arbres cal afegir per produir el màxim?
+
+**Pas 1.** $x$ = arbres afegits: hi ha $50+x$ arbres i cadascun en dona $800-10x$.
+
+**Pas 2.** $P(x)=(50+x)(800-10x)=-10x^2+300x+40000$, amb $0\le x\le80$.
+
+**Pas 3.** $P'(x)=-20x+300=0\Rightarrow x=15$, i $P''=-20<0$: màxim.
+
+**Resposta:** cal plantar **15 arbres més**; s'obtenen **42 250 pomes**.
+
+## La llauna de refresc
+
+Quina llauna de 333 cm³ gasta menys alumini?
+
+**Pas 1.** Objectiu: $A=2\pi rh+2\pi r^2$. Lligadura: $\pi r^2h=333$.
+
+**Pas 2.** $f(r)=\dfrac{666}{r}+2\pi r^2$, amb $r>0$.
+
+**Pas 3.** $f'(r)=-\dfrac{666}{r^2}+4\pi r=0\Rightarrow r=\sqrt[3]{\dfrac{333}{2\pi}}\approx3{,}76$, i $f''(r)>0$: mínim.
+
+**Resposta:** radi **3,76 cm** i altura **7,51 cm**, amb uns **266 cm²** d'alumini. Una llauna comercial de radi 3,25 cm i el mateix volum fa uns 10 cm d'alt i gasta uns 271 cm², un 2 % més.
+
+### Applet · Dissenya la llauna {.unnumbered}
+
+::: {#panel-lata .applet-panel data-applet-der6="lata"}
+:::
+
+## Pensament crític: per què no és la llauna òptima? {.unnumbered}
+
+Si la llauna de radi 3,76 cm gasta menys alumini, per què les llaunes reals solen ser més altes i estretes?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+El model només compta la quantitat d'alumini i suposa que tota la planxa té el mateix gruix. A la realitat també hi influeixen la comoditat en agafar-la, l'apilament, el gruix de les tapes o la imatge comercial. Un òptim matemàtic ho és **per al model plantejat**.
+:::
+
+## Llista de comprovació PAU
+
+### Derivades ($g$ és una funció) {.unnumbered}
+
+| Funció | Derivada |
+|:-:|:-:|
+| $g^n$ | $n\,g^{n-1}g'$ |
+| $\sqrt g$ | $\dfrac{g'}{2\sqrt g}$ |
+| $e^g$ | $e^g\,g'$ |
+| $a^g$ | $a^g\ln a\;g'$ |
+| $\ln g$ | $\dfrac{g'}{g}$ |
+| $\log_a g$ | $\dfrac{g'}{g\ln a}$ |
+| $f\cdot g$ | $f'g+fg'$ |
+| $\dfrac{f}{g}$ | $\dfrac{f'g-fg'}{g^2}$ |
+
+### Abans de lliurar {.unnumbered}
+
+- **Derivable a $x_0$?** Primer, continuïtat; després, derivades laterals iguals i finites.
+- **Paràmetres:** continuïtat i derivades laterals a **totes** les unions.
+- **Valor absolut:** primer, escriu-lo a trossos.
+- He inclòs el **domini**?
+- He **justificat** que és màxim o mínim i he donat **les dues coordenades**?
+- En optimització, he revisat els extrems i he respost amb **unitats**?
+
+::: {.callout-warning}
+## Compte
+Un resultat de calculadora sense justificació no és suficient.
+:::
+
+### Applet · Entrenador {.unnumbered}
+
+::: {#panel-entrenador .applet-panel data-applet-der6="entrenador"}
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Troba $k$ perquè les tangents a $y=kx^3-x^2+7kx-18$ a $x=1$ i a $x=2$ siguin paral·leles.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$y'(1)=10k-2$, $y'(2)=19k-4$. $10k-2=19k-4\Rightarrow k=\dfrac29$.
+:::
+
+**2.** La tangent a $y=x^2+bx+c$ a $(1;\ 1)$ és paral·lela a $y=x$. Troba $b$ i $c$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f(1)=1\Rightarrow b+c=0$; $f'(1)=1\Rightarrow 2+b=1$. $b=-1$, $c=1$.
+:::
+
+**3.** Quina és derivable a 0: $f(x)=|x|^3+x+1$ o $g(x)=|x|^3+|x|+1$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f$ sí: $|x|^3$ és derivable a 0. $g$ no: les derivades laterals valen $-1$ i $1$.
+:::
+
+**4.** $y=ax^2+bx+c$ passa per $(1;\ 2)$ i per $(2;\ 6)$, i la seva tangent a $(2;\ 6)$ és $7x-y-8=0$. Troba $a$, $b$, $c$ i el seu mínim.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$a=3$, $b=-5$, $c=4$. Mínim $\left(\dfrac56;\ \dfrac{23}{12}\right)$.
+:::
+
+**5.** El nombre de mosquits, en centenars, és $M(t)=-(t-2)^2+9$, amb $t$ en setmanes. Quan n'hi ha més i quants són?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+La segona setmana, amb 900 mosquits.
+:::
+
+**6.** Un pastor té 1000 m de tanca per tancar un camp rectangular que toca una paret. Quines dimensions donen l'àrea més gran?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$A(x)=x(1000-2x)$, $A'(x)=0\Rightarrow x=250$. Dos costats de 250 m i el costat paral·lel a la paret de 500 m.
+:::
+
+**7.** Una finestra rectangular ha de tenir 2 m². Quines dimensions gasten menys marc?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$P(x)=2x+\dfrac4x$, $P'(x)=0\Rightarrow x=\sqrt2\approx1{,}41$. Un quadrat d'uns 1,41 m de costat.
+:::
+
+## Repàs ràpid
+
+- Llegeix, planteja, deriva, justifica i respon.
+- Torna al principi del tema: [taxa de variació i derivada](01-tasa-variacion-derivada.qmd).

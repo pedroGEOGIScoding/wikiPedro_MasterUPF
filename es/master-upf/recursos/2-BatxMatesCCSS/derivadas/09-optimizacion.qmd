@@ -1,0 +1,218 @@
+---
+title: "Tema 6.9 Optimización de funciones"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Derivadas y aplicaciones"
+filename: 09-optimizacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El método de optimización en seis pasos, con problemas de una variable, de dos variables y de funciones a trozos, actividades resueltas y applets."
+categories: [derivadas, optimización, máximos y mínimos, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Con la misma chapa se pueden fabricar latas de formas muy distintas. ¿Cuál gasta **menos material**? ¿Qué precio da **más beneficio**? Eso es **optimizar**: conseguir que una cantidad sea lo más grande o lo más pequeña posible.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. El método en **6 pasos**.
+2. A usar una **ligadura** cuando hay dos variables.
+3. A revisar los **extremos del dominio** y los puntos de unión.
+:::
+
+## El método en 6 pasos
+
+1. Escribe la **función objetivo**: lo que quieres maximizar o minimizar.
+2. Si hay dos variables, usa la **ligadura** (la condición que las relaciona) para despejar una.
+3. Fija el **dominio** que tiene sentido en el problema.
+4. Deriva y resuelve $f'(x)=0$.
+5. **Justifica** que es máximo o mínimo ($f'$ o $f''$) y revisa los extremos del dominio.
+6. **Responde** con una frase y con unidades.
+
+::: {.callout-tip}
+## Clave PAU: fórmulas que conviene saber
+Rectángulo de lados $x$, $y$: $A=xy$, $P=2x+2y$. Círculo de radio $r$: $A=\pi r^2$, $L=2\pi r$. Cilindro: $V=\pi r^2h$, $A=2\pi r^2+2\pi rh$.
+:::
+
+## Problemas de una variable
+
+### Ejemplo resuelto: el beneficio de una editorial {.unnumbered}
+
+En los seis primeros meses, el beneficio en miles de euros es $f(t)=10t-t^2$ ($t$ en meses). ¿Cuándo es máximo y cuánto vale?
+
+**Paso 1.** Dominio: $0\le t\le6$.
+
+**Paso 2.** $f'(t)=10-2t=0\Rightarrow t=5$.
+
+**Paso 3.** $f''(t)=-2<0$: es un máximo.
+
+**Paso 4.** Comparamos con los extremos: $f(0)=0$, $f(5)=25$, $f(6)=24$.
+
+**Respuesta:** el beneficio máximo se obtiene en el quinto mes y es de **25 000 €** (la función está en miles de euros).
+
+### Applet · Máximo y mínimo en un intervalo {.unnumbered}
+
+::: {#panel-intervalo .applet-panel data-applet-der6="intervalo"}
+:::
+
+### Ejemplo resuelto: el consumo de un barco {.unnumbered}
+
+El consumo a $x$ nudos es $C(x)=\dfrac{x^2}{60}+\dfrac{450}{x}$. ¿Qué velocidad es la más económica?
+
+**Paso 1.** Dominio: $x>0$.
+
+**Paso 2.** $C'(x)=\dfrac{x}{30}-\dfrac{450}{x^2}=\dfrac{x^3-13500}{30x^2}$.
+
+**Paso 3.** $C'(x)=0\Rightarrow x=\sqrt[3]{13500}\approx23{,}81$.
+
+**Paso 4.** $C''(x)=\dfrac1{30}+\dfrac{900}{x^3}>0$: es un mínimo. Es el único punto crítico del dominio, así que es el mínimo absoluto.
+
+**Respuesta:** la velocidad más económica es de **23,81 nudos**, con un consumo de **28,35**.
+
+## Problemas de dos variables
+
+### Ejemplo resuelto: dos números con producto 125 {.unnumbered}
+
+El producto de dos números **positivos** es 125. Hállalos para que el cuadrado del primero más el doble del segundo sea mínimo.
+
+**Paso 1.** Objetivo: $S=x^2+2y$.
+
+**Paso 2.** Ligadura: $xy=125\Rightarrow y=\dfrac{125}{x}$.
+
+**Paso 3.** $f(x)=x^2+\dfrac{250}{x}$, con $x>0$.
+
+**Paso 4.** $f'(x)=2x-\dfrac{250}{x^2}=0\Rightarrow x^3=125\Rightarrow x=5$.
+
+**Paso 5.** $f''(x)=2+\dfrac{500}{x^3}$ y $f''(5)=6>0$: mínimo.
+
+**Respuesta:** los números son **5 y 25**. Comprobación: $5\cdot25=125$.
+
+### Applet · Del barco al producto 125 {.unnumbered}
+
+::: {#panel-barco .applet-panel data-applet-der6="barco"}
+:::
+
+### Ejemplo resuelto: dos corrales con 96 m de valla {.unnumbered}
+
+Un terreno rectangular se divide en dos corrales iguales con una valla paralela a un lado. Hay 96 m de valla. ¿Qué dimensiones dan el área máxima?
+
+**Paso 1.** Hay 3 lados de medida $x$ y 2 de medida $y$: $3x+2y=96$.
+
+**Paso 2.** $y=48-\dfrac32x$ y $A(x)=48x-\dfrac32x^2$, con $0<x<32$.
+
+**Paso 3.** $A'(x)=48-3x=0\Rightarrow x=16$, y $A''(x)=-3<0$: máximo.
+
+**Respuesta:** $x=16$ m e $y=24$ m, con un área máxima de **384 m²**.
+
+::: {.callout-warning}
+## Error típico
+No contar la valla del medio: se escribiría $2x+2y=96$ y saldría un corral que no se puede construir con el material disponible.
+:::
+
+### Applet · Vallar corrales {.unnumbered}
+
+::: {#panel-corral .applet-panel data-applet-der6="corral"}
+:::
+
+### Ejemplo resuelto: la lata de 500 ml {.unnumbered}
+
+Hay que fabricar una lata cilíndrica de 500 ml con la mínima cantidad de chapa. Radio $x$, altura $h$.
+
+**Paso 1.** Objetivo: $S=2\pi x^2+2\pi xh$ (dos tapas y la pared).
+
+**Paso 2.** Ligadura (500 ml = 500 cm³): $\pi x^2h=500\Rightarrow h=\dfrac{500}{\pi x^2}$.
+
+**Paso 3.** $S(x)=2\pi x^2+\dfrac{1000}{x}$, con $x>0$.
+
+**Paso 4.** $S'(x)=4\pi x-\dfrac{1000}{x^2}=0\Rightarrow x=\sqrt[3]{\dfrac{250}{\pi}}\approx4{,}30$.
+
+**Paso 5.** $S''(x)=4\pi+\dfrac{2000}{x^3}>0$: mínimo. Y $h=\dfrac{500}{\pi x^2}\approx8{,}60$ (con $x$ sin redondear).
+
+**Respuesta:** radio **4,30 cm** y altura **8,60 cm**.
+
+::: {.callout-tip}
+## Truco visual
+La altura sale igual al diámetro: vista de lado, la lata es un cuadrado.
+:::
+
+## Optimizar funciones a trozos
+
+### Ejemplo resuelto: un parque de atracciones {.unnumbered}
+
+El beneficio, en centenares de miles de euros, con $x$ en meses, es:
+
+$$f(x)=\begin{cases}\dfrac{x+3}{2} & 0\le x\le5\\ -x^2+14x-41 & 5<x\le9\\ 4 & 9<x<12\end{cases}$$
+
+**Paso 1.** Es continua: en $x=5$ los dos trozos valen 4, y en $x=9$ también.
+
+**Paso 2.** $f'(x)$ vale $\dfrac12$ en $(0;\ 5)$, $-2x+14$ en $(5;\ 9)$ y $0$ en $(9;\ 12)$.
+
+**Paso 3.** Crece hasta $x=7$, decrece en $(7;\ 9)$ y después es constante. En $x=5$ y $x=9$ las derivadas laterales no coinciden: ahí $f$ no es derivable.
+
+**Paso 4.** Comparamos todos los candidatos:
+
+| $x$ | 0 | 5 | 7 | 9 | →12 |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f(x)$ | 1{,}5 | 4 | 8 | 4 | 4 |
+
+**Respuesta:** máximo absoluto $f(7)=8$, es decir, **800 000 €**, al terminar el séptimo mes (julio). Mínimo absoluto $f(0)=1{,}5$, es decir, **150 000 €**, al comenzar el año.
+
+::: {.callout-warning}
+## Ojo
+El mínimo está en un extremo del intervalo, donde $f'$ no se anula. Si solo miras $f'(x)=0$, no lo verás.
+:::
+
+## Pensamiento crítico: ¿máximo relativo o absoluto? {.unnumbered}
+
+Una función derivable en $[0;\ 10]$ solo tiene un punto con $f'=0$, y es un máximo relativo. ¿Seguro que es el máximo absoluto? ¿Y el mínimo dónde está?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+Sí es el máximo absoluto: si es el único punto crítico, la función sube antes y baja después. El mínimo absoluto está en un extremo, $x=0$ o $x=10$: hay que comparar $f(0)$ con $f(10)$.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Los catetos de un triángulo rectángulo suman 20 cm. ¿Cuánto deben medir para que el área sea máxima?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$A(x)=\dfrac{x(20-x)}{2}$, $A'(x)=10-x=0\Rightarrow x=10$. Los dos miden 10 cm y el área es 50 cm².
+:::
+
+**2.** Una hoja debe tener 18 cm² de texto, con márgenes de 2 cm arriba y abajo y de 1 cm a los lados. ¿Qué dimensiones gastan menos papel?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Texto de ancho $x$ y alto $\frac{18}{x}$: $S(x)=(x+2)\left(\dfrac{18}{x}+4\right)=26+4x+\dfrac{36}{x}$. $S'(x)=0\Rightarrow x=3$. La hoja mide 5 cm de ancho y 10 cm de alto.
+:::
+
+**3.** Un depósito abierto de base cuadrada debe tener 20 m³. El material de las paredes cuesta 1 € por m² y el de la base, 2 € por m². Halla las dimensiones más baratas.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$C(x)=2x^2+4x\cdot\dfrac{20}{x^2}=2x^2+\dfrac{80}{x}$, $C'(x)=0\Rightarrow x=\sqrt[3]{20}\approx2{,}71$. Lado de la base y altura de unos 2,71 m; coste aproximado 44,21 €.
+:::
+
+**4.** ¿Qué escenario rectangular de 100 m² tiene el menor perímetro?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$P(x)=2x+\dfrac{200}{x}$, $P'(x)=0\Rightarrow x=10$. Un cuadrado de 10 × 10 m.
+:::
+
+## Repaso rápido
+
+- Función objetivo, ligadura, dominio, derivada, justificación y respuesta.
+- En un intervalo, compara también los extremos y los puntos donde no es derivable.
+- Siguiente paso: [problemas PAU, resumen y actividades finales](10-pau-resumen-actividades.qmd).

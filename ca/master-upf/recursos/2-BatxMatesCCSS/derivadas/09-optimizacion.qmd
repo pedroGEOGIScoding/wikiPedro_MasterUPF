@@ -1,0 +1,218 @@
+---
+title: "Tema 6.9 Optimització de funcions"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 09-optimizacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El mètode d'optimització en sis passos, amb problemes d'una variable, de dues variables i de funcions a trossos, activitats resoltes i applets."
+categories: [derivades, optimització, màxims i mínims, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Amb la mateixa planxa es poden fabricar llaunes de formes molt diferents. Quina gasta **menys material**? Quin preu dona **més benefici**? Això és **optimitzar**: aconseguir que una quantitat sigui tan gran o tan petita com sigui possible.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. El mètode en **6 passos**.
+2. A fer servir una **lligadura** quan hi ha dues variables.
+3. A revisar els **extrems del domini** i els punts d'unió.
+:::
+
+## El mètode en 6 passos
+
+1. Escriu la **funció objectiu**: allò que vols maximitzar o minimitzar.
+2. Si hi ha dues variables, fes servir la **lligadura** (la condició que les relaciona) per aïllar-ne una.
+3. Fixa el **domini** que té sentit al problema.
+4. Deriva i resol $f'(x)=0$.
+5. **Justifica** que és màxim o mínim ($f'$ o $f''$) i revisa els extrems del domini.
+6. **Respon** amb una frase i amb unitats.
+
+::: {.callout-tip}
+## Clau PAU: fórmules que convé saber
+Rectangle de costats $x$, $y$: $A=xy$, $P=2x+2y$. Cercle de radi $r$: $A=\pi r^2$, $L=2\pi r$. Cilindre: $V=\pi r^2h$, $A=2\pi r^2+2\pi rh$.
+:::
+
+## Problemes d'una variable
+
+### Exemple resolt: el benefici d'una editorial {.unnumbered}
+
+En els sis primers mesos, el benefici en milers d'euros és $f(t)=10t-t^2$ ($t$ en mesos). Quan és màxim i quant val?
+
+**Pas 1.** Domini: $0\le t\le6$.
+
+**Pas 2.** $f'(t)=10-2t=0\Rightarrow t=5$.
+
+**Pas 3.** $f''(t)=-2<0$: és un màxim.
+
+**Pas 4.** Comparem amb els extrems: $f(0)=0$, $f(5)=25$, $f(6)=24$.
+
+**Resposta:** el benefici màxim s'obté el cinquè mes i és de **25 000 €** (la funció està en milers d'euros).
+
+### Applet · Màxim i mínim en un interval {.unnumbered}
+
+::: {#panel-intervalo .applet-panel data-applet-der6="intervalo"}
+:::
+
+### Exemple resolt: el consum d'un vaixell {.unnumbered}
+
+El consum a $x$ nusos és $C(x)=\dfrac{x^2}{60}+\dfrac{450}{x}$. Quina velocitat és la més econòmica?
+
+**Pas 1.** Domini: $x>0$.
+
+**Pas 2.** $C'(x)=\dfrac{x}{30}-\dfrac{450}{x^2}=\dfrac{x^3-13500}{30x^2}$.
+
+**Pas 3.** $C'(x)=0\Rightarrow x=\sqrt[3]{13500}\approx23{,}81$.
+
+**Pas 4.** $C''(x)=\dfrac1{30}+\dfrac{900}{x^3}>0$: és un mínim. És l'únic punt crític del domini, per tant és el mínim absolut.
+
+**Resposta:** la velocitat més econòmica és de **23,81 nusos**, amb un consum de **28,35**.
+
+## Problemes de dues variables
+
+### Exemple resolt: dos nombres amb producte 125 {.unnumbered}
+
+El producte de dos nombres **positius** és 125. Troba'ls perquè el quadrat del primer més el doble del segon sigui mínim.
+
+**Pas 1.** Objectiu: $S=x^2+2y$.
+
+**Pas 2.** Lligadura: $xy=125\Rightarrow y=\dfrac{125}{x}$.
+
+**Pas 3.** $f(x)=x^2+\dfrac{250}{x}$, amb $x>0$.
+
+**Pas 4.** $f'(x)=2x-\dfrac{250}{x^2}=0\Rightarrow x^3=125\Rightarrow x=5$.
+
+**Pas 5.** $f''(x)=2+\dfrac{500}{x^3}$ i $f''(5)=6>0$: mínim.
+
+**Resposta:** els nombres són **5 i 25**. Comprovació: $5\cdot25=125$.
+
+### Applet · Del vaixell al producte 125 {.unnumbered}
+
+::: {#panel-barco .applet-panel data-applet-der6="barco"}
+:::
+
+### Exemple resolt: dos corrals amb 96 m de tanca {.unnumbered}
+
+Un terreny rectangular es divideix en dos corrals iguals amb una tanca paral·lela a un costat. Hi ha 96 m de tanca. Quines dimensions donen l'àrea màxima?
+
+**Pas 1.** Hi ha 3 costats de mida $x$ i 2 de mida $y$: $3x+2y=96$.
+
+**Pas 2.** $y=48-\dfrac32x$ i $A(x)=48x-\dfrac32x^2$, amb $0<x<32$.
+
+**Pas 3.** $A'(x)=48-3x=0\Rightarrow x=16$, i $A''(x)=-3<0$: màxim.
+
+**Resposta:** $x=16$ m i $y=24$ m, amb una àrea màxima de **384 m²**.
+
+::: {.callout-warning}
+## Error típic
+No comptar la tanca del mig: s'escriuria $2x+2y=96$ i sortiria un corral que no es pot construir amb el material disponible.
+:::
+
+### Applet · Tancar corrals {.unnumbered}
+
+::: {#panel-corral .applet-panel data-applet-der6="corral"}
+:::
+
+### Exemple resolt: la llauna de 500 ml {.unnumbered}
+
+Cal fabricar una llauna cilíndrica de 500 ml amb la mínima quantitat de planxa. Radi $x$, altura $h$.
+
+**Pas 1.** Objectiu: $S=2\pi x^2+2\pi xh$ (dues tapes i la paret).
+
+**Pas 2.** Lligadura (500 ml = 500 cm³): $\pi x^2h=500\Rightarrow h=\dfrac{500}{\pi x^2}$.
+
+**Pas 3.** $S(x)=2\pi x^2+\dfrac{1000}{x}$, amb $x>0$.
+
+**Pas 4.** $S'(x)=4\pi x-\dfrac{1000}{x^2}=0\Rightarrow x=\sqrt[3]{\dfrac{250}{\pi}}\approx4{,}30$.
+
+**Pas 5.** $S''(x)=4\pi+\dfrac{2000}{x^3}>0$: mínim. I $h=\dfrac{500}{\pi x^2}\approx8{,}60$ (amb $x$ sense arrodonir).
+
+**Resposta:** radi **4,30 cm** i altura **8,60 cm**.
+
+::: {.callout-tip}
+## Truc visual
+L'altura surt igual al diàmetre: vista de costat, la llauna és un quadrat.
+:::
+
+## Optimitzar funcions a trossos
+
+### Exemple resolt: un parc d'atraccions {.unnumbered}
+
+El benefici, en centenars de milers d'euros, amb $x$ en mesos, és:
+
+$$f(x)=\begin{cases}\dfrac{x+3}{2} & 0\le x\le5\\ -x^2+14x-41 & 5<x\le9\\ 4 & 9<x<12\end{cases}$$
+
+**Pas 1.** És contínua: a $x=5$ els dos trossos valen 4, i a $x=9$ també.
+
+**Pas 2.** $f'(x)$ val $\dfrac12$ a $(0;\ 5)$, $-2x+14$ a $(5;\ 9)$ i $0$ a $(9;\ 12)$.
+
+**Pas 3.** Creix fins a $x=7$, decreix a $(7;\ 9)$ i després és constant. A $x=5$ i $x=9$ les derivades laterals no coincideixen: allà $f$ no és derivable.
+
+**Pas 4.** Comparem tots els candidats:
+
+| $x$ | 0 | 5 | 7 | 9 | →12 |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f(x)$ | 1{,}5 | 4 | 8 | 4 | 4 |
+
+**Resposta:** màxim absolut $f(7)=8$, és a dir, **800 000 €**, en acabar el setè mes (juliol). Mínim absolut $f(0)=1{,}5$, és a dir, **150 000 €**, en començar l'any.
+
+::: {.callout-warning}
+## Compte
+El mínim és en un extrem de l'interval, on $f'$ no s'anul·la. Si només mires $f'(x)=0$, no el veuràs.
+:::
+
+## Pensament crític: màxim relatiu o absolut? {.unnumbered}
+
+Una funció derivable a $[0;\ 10]$ només té un punt amb $f'=0$, i és un màxim relatiu. Segur que és el màxim absolut? I el mínim on és?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+Sí que és el màxim absolut: si és l'únic punt crític, la funció puja abans i baixa després. El mínim absolut és en un extrem, $x=0$ o $x=10$: cal comparar $f(0)$ amb $f(10)$.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Els catets d'un triangle rectangle sumen 20 cm. Quant han de mesurar perquè l'àrea sigui màxima?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$A(x)=\dfrac{x(20-x)}{2}$, $A'(x)=10-x=0\Rightarrow x=10$. Tots dos mesuren 10 cm i l'àrea és 50 cm².
+:::
+
+**2.** Un full ha de tenir 18 cm² de text, amb marges de 2 cm a dalt i a baix i d'1 cm als costats. Quines dimensions gasten menys paper?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Text d'amplada $x$ i alçada $\frac{18}{x}$: $S(x)=(x+2)\left(\dfrac{18}{x}+4\right)=26+4x+\dfrac{36}{x}$. $S'(x)=0\Rightarrow x=3$. El full fa 5 cm d'amplada i 10 cm d'alçada.
+:::
+
+**3.** Un dipòsit obert de base quadrada ha de tenir 20 m³. El material de les parets costa 1 € per m² i el de la base, 2 € per m². Troba les dimensions més barates.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$C(x)=2x^2+4x\cdot\dfrac{20}{x^2}=2x^2+\dfrac{80}{x}$, $C'(x)=0\Rightarrow x=\sqrt[3]{20}\approx2{,}71$. Costat de la base i altura d'uns 2,71 m; cost aproximat 44,21 €.
+:::
+
+**4.** Quin escenari rectangular de 100 m² té el perímetre més petit?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$P(x)=2x+\dfrac{200}{x}$, $P'(x)=0\Rightarrow x=10$. Un quadrat de 10 × 10 m.
+:::
+
+## Repàs ràpid
+
+- Funció objectiu, lligadura, domini, derivada, justificació i resposta.
+- En un interval, compara també els extrems i els punts on no és derivable.
+- Pas següent: [problemes PAU, resum i activitats finals](10-pau-resumen-actividades.qmd).

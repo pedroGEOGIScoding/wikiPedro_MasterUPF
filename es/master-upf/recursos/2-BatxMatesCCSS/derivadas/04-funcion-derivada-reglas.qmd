@@ -1,0 +1,166 @@
+---
+title: "Tema 6.4 Función derivada y reglas de derivación"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Derivadas y aplicaciones"
+filename: 04-funcion-derivada-reglas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La función derivada, las reglas de la suma, el producto y el cociente, la regla de la cadena y la derivada segunda, con ejemplos, actividades con solución y applets."
+categories: [derivadas, reglas de derivación, regla de la cadena, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Calcular un límite para cada punto sería eterno. Es mejor calcularlo **una vez** para un punto cualquiera y obtener una **«máquina de pendientes»**: le das una $x$ y te dice cuánto se inclina la gráfica ahí.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué es la **función derivada**.
+2. Las reglas de la **suma**, el **producto** y el **cociente**.
+3. La **regla de la cadena** y la **derivada segunda**.
+:::
+
+## De un número a una función
+
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$
+
+No confundas $f'(2)$, que es **un número**, con $f'(x)$, que es **una función**.
+
+### Ejemplo resuelto: la derivada de $f(x)=8x^3$ {.unnumbered}
+
+**Paso 1.** $f(x+h)=8(x+h)^3=8x^3+24x^2h+24xh^2+8h^3$.
+
+**Paso 2.** Restamos $f(x)$: $f(x+h)-f(x)=24x^2h+24xh^2+8h^3$.
+
+**Paso 3.** Dividimos entre $h$: $24x^2+24xh+8h^2$.
+
+**Paso 4.** Con $h\to0$: $f'(x)=24x^2$. Así, $f'(2)=96$ y $f'(-1)=24$.
+
+::: {.callout-warning}
+## Error típico
+Escribir $(x+h)^3=x^3+h^3$. Faltan los términos $3x^2h+3xh^2$.
+:::
+
+## Reglas de las operaciones
+
+| Operación | Derivada |
+|:--|:-:|
+| Suma | $(f+g)'=f'+g'$ |
+| Número por función | $(k\cdot f)'=k\cdot f'$ |
+| Producto | $(f\cdot g)'=f'\cdot g+f\cdot g'$ |
+| Cociente | $\left(\dfrac fg\right)'=\dfrac{f'\cdot g-f\cdot g'}{g^2}$ |
+
+::: {.callout-warning}
+## Error típico
+$(f\cdot g)'$ **no** es $f'\cdot g'$. Y en el cociente el orden del numerador importa: primero se deriva el de arriba.
+:::
+
+### Ejemplo resuelto: producto y cociente {.unnumbered}
+
+$$\big[(x^2+1)(3x-2)\big]'=2x(3x-2)+(x^2+1)\cdot3=9x^2-4x+3$$
+
+$$\left(\frac{x^2+1}{3x-2}\right)'=\frac{2x(3x-2)-3(x^2+1)}{(3x-2)^2}=\frac{3x^2-4x-3}{(3x-2)^2}$$
+
+### Ejemplo resuelto: $i(x)=2x+\dfrac1x$ {.unnumbered}
+
+**Paso 1.** Es una suma: derivamos cada sumando.
+
+**Paso 2.** $\dfrac1x=x^{-1}$, así que $\left(x^{-1}\right)'=-x^{-2}=-\dfrac{1}{x^2}$.
+
+**Paso 3.** $i'(x)=2-\dfrac1{x^2}$.
+
+### Applet · Producto y cociente, paso a paso {.unnumbered}
+
+::: {#panel-reglas .applet-panel data-applet-der6="reglas"}
+:::
+
+## La regla de la cadena
+
+Cuando hay una función **dentro** de otra:
+
+$$\big(g(f(x))\big)'=g'(f(x))\cdot f'(x)$$
+
+::: {.callout-tip}
+## Truco visual
+Piensa en pelar una cebolla: primero derivas la capa de fuera (sin tocar lo de dentro) y después **multiplicas por la derivada de lo de dentro**.
+:::
+
+### Ejemplo resuelto: $h(x)=(3x^2-2)^5$ {.unnumbered}
+
+**Fuera:** potencia quinta. **Dentro:** $3x^2-2$, con derivada $6x$.
+
+$$h'(x)=5(3x^2-2)^4\cdot6x=30x\,(3x^2-2)^4$$
+
+### Applet · La capa de fuera y la de dentro {.unnumbered}
+
+::: {#panel-cadena .applet-panel data-applet-der6="cadena"}
+:::
+
+## La derivada segunda
+
+$f''(x)$ es la derivada de $f'(x)$. La usarás sobre todo para saber si un punto es un máximo o un mínimo.
+
+| $f(x)$ | $f'(x)$ | $f''(x)$ |
+|:-:|:-:|:-:|
+| $-28x^3$ | $-84x^2$ | $-168x$ |
+| $x^3+x^2$ | $3x^2+2x$ | $6x+2$ |
+
+### Applet · ¿Cuál es la derivada correcta? {.unnumbered}
+
+::: {#panel-quizReglas .applet-panel data-applet-der6="quizReglas"}
+:::
+
+## Pensamiento crítico: ¿qué es el coste marginal? {.unnumbered}
+
+Fabricar $x$ unidades cuesta $C(x)=350+2x+\dfrac{x^2}{2000}$ euros. Compara $C'(1000)$ con lo que cuesta de verdad fabricar la unidad 1001.
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+$C'(x)=2+\dfrac{x}{1000}$, así que $C'(1000)=3$ €. Y $C(1001)-C(1000)=3{,}0005$ €. La derivada estima muy bien lo que cuesta **una unidad más**: en economía se llama **coste marginal**.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Deriva $f(x)=5x^4+3x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f'(x)=20x^3+6x$.
+:::
+
+**2.** Deriva $f(x)=\left(\dfrac{x-2}{x^5}\right)^4$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f'(x)=4\left(\dfrac{x-2}{x^5}\right)^3\cdot\dfrac{10-4x}{x^6}=\dfrac{8(x-2)^3(5-2x)}{x^{21}}$.
+:::
+
+**3.** Deriva $y=\dfrac{8}{x^2-4}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$y'=\dfrac{0\cdot(x^2-4)-8\cdot2x}{(x^2-4)^2}=\dfrac{-16x}{(x^2-4)^2}$.
+:::
+
+**4.** Halla la derivada segunda de $f(x)=x^4-6x^2$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f'(x)=4x^3-12x$, $f''(x)=12x^2-12$.
+:::
+
+## Repaso rápido
+
+- Producto y cociente tienen fórmula propia: no se deriva «por separado».
+- Cadena: fuera y, multiplicando, dentro.
+- Siguiente paso: [la tabla de derivadas](05-tabla-derivadas.qmd).

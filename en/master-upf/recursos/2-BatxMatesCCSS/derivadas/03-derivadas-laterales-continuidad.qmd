@@ -1,0 +1,174 @@
+---
+title: "Topic 6.3 One-sided derivatives, continuity and absolute value"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Derivatives and applications"
+filename: 03-derivadas-laterales-continuidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "When a function is differentiable, why differentiable implies continuous, corner points and the four-step method for absolute values, with examples, solved activities and applets."
+categories: [derivatives, differentiability, absolute value, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+A roller-coaster designer joins different pieces of track. A **jump** would derail the car. With no jump but a **corner**, riders get a jolt. The joint has to be **continuous and smooth**.
+
+::: {.callout-important}
+## What you will learn here
+
+1. To find **one-sided derivatives**.
+2. That **differentiable implies continuous**, but not the other way round.
+3. To handle **absolute values** in 4 steps.
+:::
+
+## Looking from both sides
+
+$$f'(x_0^-)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h},\qquad f'(x_0^+)=\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}$$
+
+If $f$ is **continuous** at $x_0$, it is differentiable there when both one-sided derivatives exist, are finite and **equal**. They are needed mainly when the function **changes formula** at the point.
+
+## Differentiable implies continuous
+
+$$\text{differentiable at }x_0\ \Rightarrow\ \text{continuous at }x_0$$
+
+**Why:** $f(x_0+h)-f(x_0)=h\cdot\dfrac{f(x_0+h)-f(x_0)}{h}$. As $h\to0$ we get $0\cdot f'(x_0)=0$.
+
+- So, **if it is not continuous, it is not differentiable**.
+- The converse is false: $|x|$ is continuous at 0 but not differentiable.
+
+### Worked example: with a jump there is no derivative {.unnumbered}
+
+$$f(x)=\begin{cases}x & x\ge1\\ -x & x<1\end{cases}$$
+
+**Step 1.** One-sided limits: $f(1^-)=-1$ and $f(1^+)=1$.
+
+**Step 2.** They differ: $f$ is not continuous at $x=1$ and therefore **not differentiable**.
+
+::: {.callout-warning}
+## Common mistake
+Differentiating each piece without checking continuity first. Here the slopes are $-1$ and $1$, but even if they matched, a jump would rule out a derivative.
+:::
+
+### Worked example: a smooth joint {.unnumbered}
+
+$$f(x)=\begin{cases}4x & x\ge2\\ x^2+4 & x<2\end{cases}$$
+
+**Step 1.** Continuity: $f(2^-)=8$ and $f(2^+)=f(2)=8$.
+
+**Step 2.** From the right: $\displaystyle\lim_{h\to0^+}\frac{4(2+h)-8}{h}=4$.
+
+**Step 3.** From the left: $\displaystyle\lim_{h\to0^-}\frac{(2+h)^2+4-8}{h}=\lim_{h\to0^-}(4+h)=4$.
+
+**Step 4.** They agree: $f$ is differentiable at 2 and $f'(2)=4$. The pieces join with no corner.
+
+### Applet · Is it differentiable at the joint? {.unnumbered}
+
+::: {#panel-laterales .applet-panel data-applet-der6="laterales"}
+:::
+
+## Two functions to remember
+
+**The corner of $|x|$.** It is continuous at 0. From the right $g'(0^+)=1$; from the left $g'(0^-)=-1$. Since $1\neq-1$ it is **not differentiable**: there is a **corner point**.
+
+**The root $\sqrt{x}$ at 0.** It only exists from the right and $\displaystyle\lim_{h\to0^+}\frac{\sqrt h}{h}=\lim_{h\to0^+}\frac{1}{\sqrt h}=+\infty$. The limit is not finite: **not differentiable at 0** (the tangent would be vertical).
+
+## Absolute value: a 4-step method
+
+An absolute value is a piecewise function in disguise. **Never differentiate it directly.**
+
+1. Set the expression **inside** the absolute value equal to zero.
+2. Check its sign on each interval and write the function **piecewise**.
+3. Check **continuity** at the joints.
+4. Compare the **one-sided derivatives**: if they differ, there is a corner point.
+
+### Worked example: $f(x)=|x-1|$ {.unnumbered}
+
+**Step 1.** $x-1=0\Rightarrow x=1$.
+
+**Step 2.** $f(x)=\begin{cases}-x+1 & x<1\\ x-1 & x\ge1\end{cases}$
+
+**Step 3.** $f(1^-)=f(1^+)=f(1)=0$: continuous.
+
+**Step 4.** $f'(1^-)=-1\neq f'(1^+)=1$: **not differentiable at 1**. At any other point, such as $x=3$, it is: $f'(3)=1$.
+
+### Worked example: $f(x)=x-|9-x^2|$ at $x=3$ {.unnumbered}
+
+**Step 1.** $9-x^2\ge0$ when $-3\le x\le3$.
+
+**Step 2.** $f(x)=\begin{cases}x^2+x-9 & |x|\le3\\ -x^2+x+9 & |x|>3\end{cases}$
+
+**Step 3.** $f(3^-)=f(3^+)=3$: continuous.
+
+**Step 4.** $f'(3^-)=2\cdot3+1=7$ and $f'(3^+)=-2\cdot3+1=-5$. **Not differentiable at 3.** Something similar happens at $x=-3$.
+
+### Worked example: with a parameter, $f(x)=a-|2x-6|$ {.unnumbered}
+
+**Step 1.** The change is at $x=3$: $f(x)=\begin{cases}2x+a-6 & x<3\\ a+6-2x & x\ge3\end{cases}$
+
+**Step 2.** $f(3^-)=f(3^+)=a$: continuous for every $a$.
+
+**Step 3.** $f'(3^-)=2\neq f'(3^+)=-2$: differentiable on $\mathbb{R}-\{3\}$ whatever $a$ is. The parameter only moves the graph up or down.
+
+### Applet · Absolute value in 4 steps {.unnumbered}
+
+::: {#panel-valorAbs .applet-panel data-applet-der6="valorAbs"}
+:::
+
+### Applet · Continuous, differentiable or neither? {.unnumbered}
+
+::: {#panel-quizDerivable .applet-panel data-applet-der6="quizDerivable"}
+:::
+
+## Critical thinking: does an absolute value always make a corner? {.unnumbered}
+
+Study $f(x)=x\,|x|$ at $x=0$.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Piecewise it is $x^2$ for $x\ge0$ and $-x^2$ for $x<0$. Both one-sided derivatives at 0 are 0: **it is differentiable**. That is why you must always check instead of assuming.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** Study differentiability at $x=1$ for: a) $\sqrt{x+1}$; b) $\sqrt{x-1}$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+a) Differentiable: both one-sided derivatives are $\dfrac{1}{2\sqrt2}$. b) Not differentiable: there is only a right side and the limit is $+\infty$.
+:::
+
+**2.** Let $f(x)=\begin{cases}4-x-x^2 & x\le-2\\ 3x+4 & x>-2\end{cases}$. Is it differentiable at $x=-2$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$f(-2)=2$, but the right-hand limit is $-2$. It is not continuous, so it is not differentiable (even though both pieces have slope 3 there).
+:::
+
+**3.** Write a continuous function that is not differentiable at $x=5$.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+For example, $f(x)=|x-5|$.
+:::
+
+**4.** Is $f(x)=|x^2-4|$ differentiable at $x=2$?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Near 2: $4-x^2$ on the left and $x^2-4$ on the right. One-sided derivatives $-4$ and $4$: not differentiable.
+:::
+
+## Quick review
+
+- Continuity first, then one-sided derivatives.
+- Absolute value: always piecewise.
+- Next step: [the derivative function and the rules](04-funcion-derivada-reglas.qmd).

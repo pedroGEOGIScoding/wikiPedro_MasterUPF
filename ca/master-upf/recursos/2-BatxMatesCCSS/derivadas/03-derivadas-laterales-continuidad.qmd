@@ -1,0 +1,174 @@
+---
+title: "Tema 6.3 Derivades laterals, continuïtat i valor absolut"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 03-derivadas-laterales-continuidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Quan una funció és derivable, per què derivable implica contínua, punts angulosos i el mètode de quatre passos per al valor absolut, amb exemples, activitats amb solució i applets."
+categories: [derivades, derivabilitat, valor absolut, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Qui dissenya una muntanya russa uneix trams de via diferents. Si hi queda un **salt**, el vagó descarrila. Si no hi ha salt però hi queda una **punxa**, els passatgers reben un cop. L'enllaç ha de ser **continu i suau**.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. A calcular **derivades laterals**.
+2. Que **derivable implica contínua**, però no a l'inrevés.
+3. A tractar el **valor absolut** en 4 passos.
+:::
+
+## Mirar pels dos costats
+
+$$f'(x_0^-)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h},\qquad f'(x_0^+)=\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}$$
+
+Si $f$ és **contínua** a $x_0$, hi és derivable quan les dues laterals existeixen, són finites i **iguals**. Calen sobretot quan la funció **canvia de fórmula** en el punt.
+
+## Derivable implica contínua
+
+$$\text{derivable a }x_0\ \Rightarrow\ \text{contínua a }x_0$$
+
+**Per què:** $f(x_0+h)-f(x_0)=h\cdot\dfrac{f(x_0+h)-f(x_0)}{h}$. Si $h\to0$, queda $0\cdot f'(x_0)=0$.
+
+- Per tant, **si no és contínua, no és derivable**.
+- A l'inrevés és fals: $|x|$ és contínua a 0 però no és derivable.
+
+### Exemple resolt: si hi ha salt, no hi ha derivada {.unnumbered}
+
+$$f(x)=\begin{cases}x & x\ge1\\ -x & x<1\end{cases}$$
+
+**Pas 1.** Límits laterals: $f(1^-)=-1$ i $f(1^+)=1$.
+
+**Pas 2.** Són diferents: $f$ no és contínua a $x=1$ i, per tant, **no és derivable**.
+
+::: {.callout-warning}
+## Error típic
+Derivar cada tros sense mirar abans la continuïtat. Aquí els pendents dels trossos són $-1$ i $1$, però encara que coincidissin, amb un salt no hi hauria derivada.
+:::
+
+### Exemple resolt: un enllaç suau {.unnumbered}
+
+$$f(x)=\begin{cases}4x & x\ge2\\ x^2+4 & x<2\end{cases}$$
+
+**Pas 1.** Continuïtat: $f(2^-)=8$ i $f(2^+)=f(2)=8$.
+
+**Pas 2.** Per la dreta: $\displaystyle\lim_{h\to0^+}\frac{4(2+h)-8}{h}=4$.
+
+**Pas 3.** Per l'esquerra: $\displaystyle\lim_{h\to0^-}\frac{(2+h)^2+4-8}{h}=\lim_{h\to0^-}(4+h)=4$.
+
+**Pas 4.** Coincideixen: $f$ és derivable a 2 i $f'(2)=4$. Els trossos enllacen sense punxa.
+
+### Applet · És derivable en el punt d'unió? {.unnumbered}
+
+::: {#panel-laterales .applet-panel data-applet-der6="laterales"}
+:::
+
+## Dues funcions que cal recordar
+
+**La punxa de $|x|$.** És contínua a 0. Per la dreta, $g'(0^+)=1$; per l'esquerra, $g'(0^-)=-1$. Com que $1\neq-1$, **no és derivable**: hi ha un **punt angulós**.
+
+**L'arrel $\sqrt{x}$ a 0.** Només existeix per la dreta i $\displaystyle\lim_{h\to0^+}\frac{\sqrt h}{h}=\lim_{h\to0^+}\frac{1}{\sqrt h}=+\infty$. El límit no és finit: **no és derivable a 0** (la tangent seria vertical).
+
+## Valor absolut: mètode en 4 passos
+
+Un valor absolut és una funció a trossos disfressada. **Mai no es deriva directament.**
+
+1. Iguala a zero el que hi ha **dins** del valor absolut.
+2. Mira'n el signe a cada interval i escriu la funció **a trossos**.
+3. Comprova la **continuïtat** en els punts d'unió.
+4. Compara les **derivades laterals**: si són diferents, hi ha un punt angulós.
+
+### Exemple resolt: $f(x)=|x-1|$ {.unnumbered}
+
+**Pas 1.** $x-1=0\Rightarrow x=1$.
+
+**Pas 2.** $f(x)=\begin{cases}-x+1 & x<1\\ x-1 & x\ge1\end{cases}$
+
+**Pas 3.** $f(1^-)=f(1^+)=f(1)=0$: contínua.
+
+**Pas 4.** $f'(1^-)=-1\neq f'(1^+)=1$: **no és derivable a 1**. En qualsevol altre punt, com $x=3$, sí: $f'(3)=1$.
+
+### Exemple resolt: $f(x)=x-|9-x^2|$ a $x=3$ {.unnumbered}
+
+**Pas 1.** $9-x^2\ge0$ quan $-3\le x\le3$.
+
+**Pas 2.** $f(x)=\begin{cases}x^2+x-9 & |x|\le3\\ -x^2+x+9 & |x|>3\end{cases}$
+
+**Pas 3.** $f(3^-)=f(3^+)=3$: contínua.
+
+**Pas 4.** $f'(3^-)=2\cdot3+1=7$ i $f'(3^+)=-2\cdot3+1=-5$. **No és derivable a 3.** A $x=-3$ passa una cosa semblant.
+
+### Exemple resolt: amb un paràmetre, $f(x)=a-|2x-6|$ {.unnumbered}
+
+**Pas 1.** Canvia a $x=3$: $f(x)=\begin{cases}2x+a-6 & x<3\\ a+6-2x & x\ge3\end{cases}$
+
+**Pas 2.** $f(3^-)=f(3^+)=a$: contínua per a tot $a$.
+
+**Pas 3.** $f'(3^-)=2\neq f'(3^+)=-2$: derivable a $\mathbb{R}-\{3\}$, sigui quin sigui $a$. El paràmetre només puja o baixa la gràfica.
+
+### Applet · Valor absolut en 4 passos {.unnumbered}
+
+::: {#panel-valorAbs .applet-panel data-applet-der6="valorAbs"}
+:::
+
+### Applet · Contínua, derivable o cap de les dues? {.unnumbered}
+
+::: {#panel-quizDerivable .applet-panel data-applet-der6="quizDerivable"}
+:::
+
+## Pensament crític: el valor absolut sempre fa punxa? {.unnumbered}
+
+Estudia $f(x)=x\,|x|$ a $x=0$.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+A trossos és $x^2$ si $x\ge0$ i $-x^2$ si $x<0$. Les dues derivades laterals a 0 valen 0: **és derivable**. Per això cal comprovar-ho sempre i no suposar-ho.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Estudia la derivabilitat a $x=1$ de: a) $\sqrt{x+1}$; b) $\sqrt{x-1}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) Derivable: les dues laterals valen $\dfrac{1}{2\sqrt2}$. b) No és derivable: només hi ha costat dret i el límit és $+\infty$.
+:::
+
+**2.** Sigui $f(x)=\begin{cases}4-x-x^2 & x\le-2\\ 3x+4 & x>-2\end{cases}$. És derivable a $x=-2$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$f(-2)=2$, però el límit per la dreta és $-2$. No és contínua, per tant no és derivable (encara que els pendents dels trossos coincideixin: tots dos valen 3).
+:::
+
+**3.** Escriu una funció contínua que no sigui derivable a $x=5$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Per exemple, $f(x)=|x-5|$.
+:::
+
+**4.** És derivable $f(x)=|x^2-4|$ a $x=2$?
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+A prop de 2: $4-x^2$ per l'esquerra i $x^2-4$ per la dreta. Laterals $-4$ i $4$: no és derivable.
+:::
+
+## Repàs ràpid
+
+- Primer continuïtat, després derivades laterals.
+- Valor absolut: sempre a trossos.
+- Pas següent: [la funció derivada i les regles](04-funcion-derivada-reglas.qmd).

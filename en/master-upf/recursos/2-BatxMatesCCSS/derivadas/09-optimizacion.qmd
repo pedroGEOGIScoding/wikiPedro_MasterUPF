@@ -1,0 +1,218 @@
+---
+title: "Topic 6.9 Optimisation"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Derivatives and applications"
+filename: 09-optimizacion
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "The six-step optimisation method, with problems in one variable, two variables and piecewise functions, solved activities and applets."
+categories: [derivatives, optimisation, maxima and minima, 2 Batx, mathematics]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+The same sheet metal can make cans of very different shapes. Which one uses **less material**? Which price gives **more profit**? That is **optimisation**: making a quantity as large or as small as possible.
+
+::: {.callout-important}
+## What you will learn here
+
+1. The **six-step** method.
+2. To use a **constraint** when there are two variables.
+3. To check the **endpoints of the domain** and the joints.
+:::
+
+## The six-step method
+
+1. Write the **objective function**: what you want to maximise or minimise.
+2. If there are two variables, use the **constraint** (the condition linking them) to solve for one.
+3. Set the **domain** that makes sense in the problem.
+4. Differentiate and solve $f'(x)=0$.
+5. **Justify** that it is a maximum or a minimum ($f'$ or $f''$) and check the endpoints.
+6. **Answer** in a sentence and with units.
+
+::: {.callout-tip}
+## Exam key: formulas worth knowing
+Rectangle with sides $x$, $y$: $A=xy$, $P=2x+2y$. Circle of radius $r$: $A=\pi r^2$, $L=2\pi r$. Cylinder: $V=\pi r^2h$, $A=2\pi r^2+2\pi rh$.
+:::
+
+## Problems in one variable
+
+### Worked example: a publisher's profit {.unnumbered}
+
+In the first six months the profit in thousands of euros is $f(t)=10t-t^2$ ($t$ in months). When is it greatest and how much is it?
+
+**Step 1.** Domain: $0\le t\le6$.
+
+**Step 2.** $f'(t)=10-2t=0\Rightarrow t=5$.
+
+**Step 3.** $f''(t)=-2<0$: it is a maximum.
+
+**Step 4.** Compare with the endpoints: $f(0)=0$, $f(5)=25$, $f(6)=24$.
+
+**Answer:** the greatest profit is reached in the fifth month and is **€25,000** (the function is in thousands of euros).
+
+### Applet · Maximum and minimum on an interval {.unnumbered}
+
+::: {#panel-intervalo .applet-panel data-applet-der6="intervalo"}
+:::
+
+### Worked example: a ship's fuel use {.unnumbered}
+
+The fuel use at $x$ knots is $C(x)=\dfrac{x^2}{60}+\dfrac{450}{x}$. Which speed is the most economical?
+
+**Step 1.** Domain: $x>0$.
+
+**Step 2.** $C'(x)=\dfrac{x}{30}-\dfrac{450}{x^2}=\dfrac{x^3-13500}{30x^2}$.
+
+**Step 3.** $C'(x)=0\Rightarrow x=\sqrt[3]{13500}\approx23.81$.
+
+**Step 4.** $C''(x)=\dfrac1{30}+\dfrac{900}{x^3}>0$: it is a minimum. It is the only critical point in the domain, so it is the absolute minimum.
+
+**Answer:** the most economical speed is **23.81 knots**, with a fuel use of **28.35**.
+
+## Problems in two variables
+
+### Worked example: two numbers with product 125 {.unnumbered}
+
+The product of two **positive** numbers is 125. Find them so that the square of the first plus twice the second is as small as possible.
+
+**Step 1.** Objective: $S=x^2+2y$.
+
+**Step 2.** Constraint: $xy=125\Rightarrow y=\dfrac{125}{x}$.
+
+**Step 3.** $f(x)=x^2+\dfrac{250}{x}$, with $x>0$.
+
+**Step 4.** $f'(x)=2x-\dfrac{250}{x^2}=0\Rightarrow x^3=125\Rightarrow x=5$.
+
+**Step 5.** $f''(x)=2+\dfrac{500}{x^3}$ and $f''(5)=6>0$: minimum.
+
+**Answer:** the numbers are **5 and 25**. Check: $5\cdot25=125$.
+
+### Applet · From the ship to the product 125 {.unnumbered}
+
+::: {#panel-barco .applet-panel data-applet-der6="barco"}
+:::
+
+### Worked example: two pens with 96 m of fencing {.unnumbered}
+
+A rectangular plot is split into two equal pens by a fence parallel to one side. There are 96 m of fencing. Which dimensions give the largest area?
+
+**Step 1.** There are 3 sides of length $x$ and 2 of length $y$: $3x+2y=96$.
+
+**Step 2.** $y=48-\dfrac32x$ and $A(x)=48x-\dfrac32x^2$, with $0<x<32$.
+
+**Step 3.** $A'(x)=48-3x=0\Rightarrow x=16$, and $A''(x)=-3<0$: maximum.
+
+**Answer:** $x=16$ m and $y=24$ m, with a maximum area of **384 m²**.
+
+::: {.callout-warning}
+## Common mistake
+Forgetting the middle fence: you would write $2x+2y=96$ and get a pen that cannot be built with the material available.
+:::
+
+### Applet · Fencing pens {.unnumbered}
+
+::: {#panel-corral .applet-panel data-applet-der6="corral"}
+:::
+
+### Worked example: the 500 ml can {.unnumbered}
+
+A cylindrical 500 ml can must be made with as little metal as possible. Radius $x$, height $h$.
+
+**Step 1.** Objective: $S=2\pi x^2+2\pi xh$ (two lids and the side).
+
+**Step 2.** Constraint (500 ml = 500 cm³): $\pi x^2h=500\Rightarrow h=\dfrac{500}{\pi x^2}$.
+
+**Step 3.** $S(x)=2\pi x^2+\dfrac{1000}{x}$, with $x>0$.
+
+**Step 4.** $S'(x)=4\pi x-\dfrac{1000}{x^2}=0\Rightarrow x=\sqrt[3]{\dfrac{250}{\pi}}\approx4.30$.
+
+**Step 5.** $S''(x)=4\pi+\dfrac{2000}{x^3}>0$: minimum. And $h=\dfrac{500}{\pi x^2}\approx8.60$ (with $x$ unrounded).
+
+**Answer:** radius **4.30 cm** and height **8.60 cm**.
+
+::: {.callout-tip}
+## Visual trick
+The height equals the diameter: seen from the side, the can is a square.
+:::
+
+## Optimising piecewise functions
+
+### Worked example: a theme park {.unnumbered}
+
+The profit, in hundreds of thousands of euros, with $x$ in months, is:
+
+$$f(x)=\begin{cases}\dfrac{x+3}{2} & 0\le x\le5\\ -x^2+14x-41 & 5<x\le9\\ 4 & 9<x<12\end{cases}$$
+
+**Step 1.** It is continuous: at $x=5$ both pieces equal 4, and so they do at $x=9$.
+
+**Step 2.** $f'(x)$ equals $\dfrac12$ on $(0,\ 5)$, $-2x+14$ on $(5,\ 9)$ and $0$ on $(9,\ 12)$.
+
+**Step 3.** It increases up to $x=7$, decreases on $(7,\ 9)$ and is then constant. At $x=5$ and $x=9$ the one-sided derivatives differ: $f$ is not differentiable there.
+
+**Step 4.** Compare all the candidates:
+
+| $x$ | 0 | 5 | 7 | 9 | →12 |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f(x)$ | 1.5 | 4 | 8 | 4 | 4 |
+
+**Answer:** absolute maximum $f(7)=8$, that is, **€800,000**, at the end of the seventh month (July). Absolute minimum $f(0)=1.5$, that is, **€150,000**, at the start of the year.
+
+::: {.callout-warning}
+## Careful
+The minimum is at an endpoint of the interval, where $f'$ is not zero. If you only look at $f'(x)=0$, you will miss it.
+:::
+
+## Critical thinking: local or absolute maximum? {.unnumbered}
+
+A function differentiable on $[0,\ 10]$ has only one point with $f'=0$, and it is a local maximum. Is it surely the absolute maximum? And where is the minimum?
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Yes, it is the absolute maximum: being the only critical point, the function rises before it and falls after it. The absolute minimum is at an endpoint, $x=0$ or $x=10$: compare $f(0)$ with $f(10)$.
+:::
+
+## Practice activities with solutions {.unnumbered}
+
+**1.** The legs of a right-angled triangle add up to 20 cm. How long should they be for the area to be greatest?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$A(x)=\dfrac{x(20-x)}{2}$, $A'(x)=10-x=0\Rightarrow x=10$. Both are 10 cm and the area is 50 cm².
+:::
+
+**2.** A sheet must hold 18 cm² of text, with margins of 2 cm at the top and bottom and 1 cm at the sides. Which dimensions use the least paper?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Text of width $x$ and height $\frac{18}{x}$: $S(x)=(x+2)\left(\dfrac{18}{x}+4\right)=26+4x+\dfrac{36}{x}$. $S'(x)=0\Rightarrow x=3$. The sheet is 5 cm wide and 10 cm tall.
+:::
+
+**3.** An open tank with a square base must hold 20 m³. The wall material costs €1 per m² and the base material €2 per m². Find the cheapest dimensions.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$C(x)=2x^2+4x\cdot\dfrac{20}{x^2}=2x^2+\dfrac{80}{x}$, $C'(x)=0\Rightarrow x=\sqrt[3]{20}\approx2.71$. Base side and height about 2.71 m; cost about €44.21.
+:::
+
+**4.** Which rectangular stage of 100 m² has the smallest perimeter?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$P(x)=2x+\dfrac{200}{x}$, $P'(x)=0\Rightarrow x=10$. A 10 × 10 m square.
+:::
+
+## Quick review
+
+- Objective, constraint, domain, derivative, justification and answer.
+- On an interval, compare the endpoints and non-differentiable points too.
+- Next step: [exam problems, summary and final activities](10-pau-resumen-actividades.qmd).

@@ -1,0 +1,174 @@
+---
+title: "Tema 6.3 Derivadas laterales, continuidad y valor absoluto"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Derivadas y aplicaciones"
+filename: 03-derivadas-laterales-continuidad
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "Cuándo una función es derivable, por qué derivable implica continua, puntos angulosos y el método de cuatro pasos para el valor absoluto, con ejemplos, actividades con solución y applets."
+categories: [derivadas, derivabilidad, valor absoluto, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Quien diseña una montaña rusa une tramos de vía distintos. Si queda un **salto**, el vagón descarrila. Si no hay salto pero queda un **pico**, los pasajeros reciben un golpe. El empalme tiene que ser **continuo y suave**.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. A calcular **derivadas laterales**.
+2. Que **derivable implica continua**, pero no al revés.
+3. A tratar el **valor absoluto** en 4 pasos.
+:::
+
+## Mirar por los dos lados
+
+$$f'(x_0^-)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h},\qquad f'(x_0^+)=\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}$$
+
+Si $f$ es **continua** en $x_0$, es derivable allí cuando las dos laterales existen, son finitas e **iguales**. Hacen falta sobre todo cuando la función **cambia de fórmula** en el punto.
+
+## Derivable implica continua
+
+$$\text{derivable en }x_0\ \Rightarrow\ \text{continua en }x_0$$
+
+**Por qué:** $f(x_0+h)-f(x_0)=h\cdot\dfrac{f(x_0+h)-f(x_0)}{h}$. Si $h\to0$, queda $0\cdot f'(x_0)=0$.
+
+- Por tanto, **si no es continua, no es derivable**.
+- Al revés es falso: $|x|$ es continua en 0 pero no es derivable.
+
+### Ejemplo resuelto: si hay salto, no hay derivada {.unnumbered}
+
+$$f(x)=\begin{cases}x & x\ge1\\ -x & x<1\end{cases}$$
+
+**Paso 1.** Límites laterales: $f(1^-)=-1$ y $f(1^+)=1$.
+
+**Paso 2.** Son distintos: $f$ no es continua en $x=1$ y, por tanto, **no es derivable**.
+
+::: {.callout-warning}
+## Error típico
+Derivar cada trozo sin mirar antes la continuidad. Aquí las pendientes de los trozos son $-1$ y $1$, pero aunque coincidieran, con un salto no habría derivada.
+:::
+
+### Ejemplo resuelto: un empalme suave {.unnumbered}
+
+$$f(x)=\begin{cases}4x & x\ge2\\ x^2+4 & x<2\end{cases}$$
+
+**Paso 1.** Continuidad: $f(2^-)=8$ y $f(2^+)=f(2)=8$.
+
+**Paso 2.** Por la derecha: $\displaystyle\lim_{h\to0^+}\frac{4(2+h)-8}{h}=4$.
+
+**Paso 3.** Por la izquierda: $\displaystyle\lim_{h\to0^-}\frac{(2+h)^2+4-8}{h}=\lim_{h\to0^-}(4+h)=4$.
+
+**Paso 4.** Coinciden: $f$ es derivable en 2 y $f'(2)=4$. Los trozos empalman sin pico.
+
+### Applet · ¿Es derivable en el punto de unión? {.unnumbered}
+
+::: {#panel-laterales .applet-panel data-applet-der6="laterales"}
+:::
+
+## Dos funciones que hay que recordar
+
+**El pico de $|x|$.** Es continua en 0. Por la derecha, $g'(0^+)=1$; por la izquierda, $g'(0^-)=-1$. Como $1\neq-1$, **no es derivable**: hay un **punto anguloso**.
+
+**La raíz $\sqrt{x}$ en 0.** Solo existe por la derecha y $\displaystyle\lim_{h\to0^+}\frac{\sqrt h}{h}=\lim_{h\to0^+}\frac{1}{\sqrt h}=+\infty$. El límite no es finito: **no es derivable en 0** (la tangente sería vertical).
+
+## Valor absoluto: método en 4 pasos
+
+Un valor absoluto es una función a trozos disfrazada. **Nunca se deriva directamente.**
+
+1. Iguala a cero lo de **dentro** del valor absoluto.
+2. Mira su signo en cada intervalo y escribe la función **a trozos**.
+3. Comprueba la **continuidad** en los puntos de unión.
+4. Compara las **derivadas laterales**: si son distintas, hay un punto anguloso.
+
+### Ejemplo resuelto: $f(x)=|x-1|$ {.unnumbered}
+
+**Paso 1.** $x-1=0\Rightarrow x=1$.
+
+**Paso 2.** $f(x)=\begin{cases}-x+1 & x<1\\ x-1 & x\ge1\end{cases}$
+
+**Paso 3.** $f(1^-)=f(1^+)=f(1)=0$: continua.
+
+**Paso 4.** $f'(1^-)=-1\neq f'(1^+)=1$: **no es derivable en 1**. En cualquier otro punto, como $x=3$, sí: $f'(3)=1$.
+
+### Ejemplo resuelto: $f(x)=x-|9-x^2|$ en $x=3$ {.unnumbered}
+
+**Paso 1.** $9-x^2\ge0$ cuando $-3\le x\le3$.
+
+**Paso 2.** $f(x)=\begin{cases}x^2+x-9 & |x|\le3\\ -x^2+x+9 & |x|>3\end{cases}$
+
+**Paso 3.** $f(3^-)=f(3^+)=3$: continua.
+
+**Paso 4.** $f'(3^-)=2\cdot3+1=7$ y $f'(3^+)=-2\cdot3+1=-5$. **No es derivable en 3.** En $x=-3$ pasa algo parecido.
+
+### Ejemplo resuelto: con un parámetro, $f(x)=a-|2x-6|$ {.unnumbered}
+
+**Paso 1.** Cambia en $x=3$: $f(x)=\begin{cases}2x+a-6 & x<3\\ a+6-2x & x\ge3\end{cases}$
+
+**Paso 2.** $f(3^-)=f(3^+)=a$: continua para todo $a$.
+
+**Paso 3.** $f'(3^-)=2\neq f'(3^+)=-2$: derivable en $\mathbb{R}-\{3\}$, sea cual sea $a$. El parámetro solo sube o baja la gráfica.
+
+### Applet · Valor absoluto en 4 pasos {.unnumbered}
+
+::: {#panel-valorAbs .applet-panel data-applet-der6="valorAbs"}
+:::
+
+### Applet · ¿Continua, derivable o ninguna? {.unnumbered}
+
+::: {#panel-quizDerivable .applet-panel data-applet-der6="quizDerivable"}
+:::
+
+## Pensamiento crítico: ¿el valor absoluto siempre hace un pico? {.unnumbered}
+
+Estudia $f(x)=x\,|x|$ en $x=0$.
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+A trozos es $x^2$ si $x\ge0$ y $-x^2$ si $x<0$. Las dos derivadas laterales en 0 valen 0: **es derivable**. Por eso hay que comprobarlo siempre y no suponerlo.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Estudia la derivabilidad en $x=1$ de: a) $\sqrt{x+1}$; b) $\sqrt{x-1}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) Derivable: las dos laterales valen $\dfrac{1}{2\sqrt2}$. b) No es derivable: solo hay lado derecho y el límite es $+\infty$.
+:::
+
+**2.** Sea $f(x)=\begin{cases}4-x-x^2 & x\le-2\\ 3x+4 & x>-2\end{cases}$. ¿Es derivable en $x=-2$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$f(-2)=2$, pero el límite por la derecha es $-2$. No es continua, así que no es derivable (aunque las pendientes de los trozos coincidan: ambas valen 3).
+:::
+
+**3.** Escribe una función continua que no sea derivable en $x=5$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Por ejemplo, $f(x)=|x-5|$.
+:::
+
+**4.** ¿Es derivable $f(x)=|x^2-4|$ en $x=2$?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Cerca de 2: $4-x^2$ por la izquierda y $x^2-4$ por la derecha. Laterales $-4$ y $4$: no es derivable.
+:::
+
+## Repaso rápido
+
+- Primero continuidad, después derivadas laterales.
+- Valor absoluto: siempre a trozos.
+- Siguiente paso: [la función derivada y las reglas](04-funcion-derivada-reglas.qmd).

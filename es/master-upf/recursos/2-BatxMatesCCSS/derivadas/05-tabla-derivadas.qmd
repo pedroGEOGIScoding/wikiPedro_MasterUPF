@@ -1,0 +1,162 @@
+---
+title: "Tema 6.5 Tabla de derivadas"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Derivadas y aplicaciones"
+filename: 05-tabla-derivadas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La tabla de derivadas de potencias, raíces, exponenciales y logaritmos, simples y compuestas, con ejemplos resueltos, ampliación de trigonométricas, actividades con solución y applets."
+categories: [derivadas, tabla de derivadas, logaritmos, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un cocinero no inventa cada receta desde cero. Aquí pasa igual: unas pocas fórmulas, combinadas con las [reglas](04-funcion-derivada-reglas.qmd), permiten derivar casi cualquier función de la PAU.
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. La **tabla** de potencias, raíces, exponenciales y logaritmos.
+2. Su versión **compuesta** (con regla de la cadena).
+3. A **simplificar antes** de derivar.
+:::
+
+En las tablas, $g$ es cualquier función sencilla, como $g(x)=3x^2-4$.
+
+## Potencias y raíces
+
+| Simple | Compuesta |
+|:-:|:-:|
+| $(k)'=0\qquad(x)'=1$ |  |
+| $(x^n)'=n\,x^{n-1}$ | $(g^n)'=n\,g^{n-1}\cdot g'$ |
+| $(\sqrt x)'=\dfrac{1}{2\sqrt x}$ | $(\sqrt g)'=\dfrac{g'}{2\sqrt g}$ |
+| $(\sqrt[n]{x})'=\dfrac{1}{n\sqrt[n]{x^{n-1}}}$ | $(\sqrt[n]{g})'=\dfrac{g'}{n\sqrt[n]{g^{n-1}}}$ |
+
+::: {.callout-tip}
+## Truco visual
+Una raíz es una potencia: $\sqrt[n]{x}=x^{1/n}$. Y $\dfrac{1}{x^n}=x^{-n}$. Con eso basta la regla de la potencia.
+:::
+
+## Exponenciales y logaritmos
+
+| Simple | Compuesta |
+|:-:|:-:|
+| $(e^x)'=e^x$ | $(e^g)'=e^g\cdot g'$ |
+| $(a^x)'=a^x\ln a$ | $(a^g)'=a^g\ln a\cdot g'$ |
+| $(\ln x)'=\dfrac1x$ | $(\ln g)'=\dfrac{g'}{g}$ |
+| $(\log_a x)'=\dfrac{1}{x\ln a}$ | $(\log_a g)'=\dfrac{g'}{g\ln a}$ |
+
+::: {.callout-warning}
+## Ojo
+$a^x$ (la $x$ **arriba**) es una exponencial; $x^n$ (la $x$ **abajo**) es una potencia. Se derivan de forma distinta.
+:::
+
+**Simplificar primero.** Con las propiedades de los logaritmos: $\ln(kx)=\ln k+\ln x$, así que su derivada es $\dfrac1x$; y $\ln x^k=k\ln x$, cuya derivada es $\dfrac kx$. Por ejemplo, $\left(\ln\sqrt x\right)'=\dfrac{1}{2x}$.
+
+::: {.callout-note collapse="true"}
+## Ampliación (no suele entrar en la PAU de CCSS): trigonométricas
+
+| $f(x)$ | $f'(x)$ |
+|:-:|:-:|
+| $\sin x$ | $\cos x$ |
+| $\cos x$ | $-\sin x$ |
+| $\tan x$ | $\dfrac{1}{\cos^2x}$ |
+| $\arctan x$ | $\dfrac{1}{1+x^2}$ |
+:::
+
+### Applet · Función y derivada, juntas {.unnumbered}
+
+::: {#panel-tablaGraf .applet-panel data-applet-der6="tablaGraf"}
+:::
+
+## Ejemplos resueltos
+
+### Ejemplo resuelto: potencia menos raíz cuarta {.unnumbered}
+
+$$f(x)=5x^3-\sqrt[4]{x}=5x^3-x^{1/4}\ \Rightarrow\ f'(x)=15x^2-\tfrac14x^{-3/4}=15x^2-\frac{1}{4\sqrt[4]{x^3}}$$
+
+### Ejemplo resuelto: un cociente {.unnumbered}
+
+$$\left(\frac{3+2x}{x^2}\right)'=\frac{2x^2-(3+2x)\cdot2x}{x^4}=\frac{-2x^2-6x}{x^4}=-\frac{2(x+3)}{x^3}$$
+
+### Ejemplo resuelto: exponencial compuesta {.unnumbered}
+
+$$\left(7^{3x^2-4}\right)'=7^{3x^2-4}\cdot\ln7\cdot6x$$
+
+### Ejemplo resuelto: logaritmos compuestos {.unnumbered}
+
+$$\big(\ln(5x^3)\big)'=\frac{15x^2}{5x^3}=\frac3x,\qquad\big(\log_3x^2\big)'=\frac{2x}{x^2\ln3}=\frac{2}{x\ln3}$$
+
+### Ejemplo resuelto: logaritmo de una potencia {.unnumbered}
+
+**Paso 1.** Bajamos el exponente: $\ln\left[(3x^2-x)^{-7}\right]=-7\ln(3x^2-x)$.
+
+**Paso 2.** Derivamos: $-7\cdot\dfrac{6x-1}{3x^2-x}$.
+
+### Ejemplo resuelto: producto con exponencial {.unnumbered}
+
+$$\big(x^2e^{-x}\big)'=2x\,e^{-x}+x^2\cdot(-e^{-x})=x(2-x)\,e^{-x}$$
+
+::: {.callout-tip}
+## Clave PAU
+Saca **factor común** al final: así resolver $f'(x)=0$ es inmediato.
+:::
+
+### Applet · Entrena la tabla {.unnumbered}
+
+::: {#panel-quizTabla .applet-panel data-applet-der6="quizTabla"}
+:::
+
+## Pensamiento crítico: la tangente de $e^x$ {.unnumbered}
+
+Escribe la tangente a $y=e^x$ en $x=a$ y mira dónde corta al eje $X$. ¿Qué observas?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+$y=e^a+e^a(x-a)$. Con $y=0$ sale $x=a-1$: siempre corta al eje **una unidad a la izquierda** del punto, sea cual sea $a$.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Deriva: a) $y=3\sqrt x+\dfrac1x$; b) $y=2\ln x-\dfrac5x+6$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $y'=\dfrac{3}{2\sqrt x}-\dfrac1{x^2}$. b) $y'=\dfrac2x+\dfrac5{x^2}$.
+:::
+
+**2.** Deriva: a) $y=5\ln x+e^{4x}$; b) $y=e^{x^2-7}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $y'=\dfrac5x+4e^{4x}$. b) $y'=2x\,e^{x^2-7}$.
+:::
+
+**3.** Deriva y simplifica: $y=\dfrac{x^2+1}{e^x}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$y'=\dfrac{2x\,e^x-(x^2+1)e^x}{e^{2x}}=-\dfrac{(x-1)^2}{e^x}$.
+:::
+
+**4.** Deriva: a) $y=\ln(x^4-3x^3)$; b) $y=x^2e^{x+2}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $y'=\dfrac{4x^3-9x^2}{x^4-3x^3}=\dfrac{4x-9}{x(x-3)}$. b) $y'=x(x+2)\,e^{x+2}$.
+:::
+
+## Repaso rápido
+
+- Compuesta: fórmula simple por $g'$.
+- Antes de derivar, simplifica raíces, fracciones y logaritmos.
+- Siguiente paso: [funciones a trozos con parámetros](06-funciones-trozos-parametros.qmd).

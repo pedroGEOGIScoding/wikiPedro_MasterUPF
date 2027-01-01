@@ -1,0 +1,162 @@
+---
+title: "Tema 6.5 Taula de derivades"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 05-tabla-derivadas
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "La taula de derivades de potències, arrels, exponencials i logaritmes, simples i compostes, amb exemples resolts, ampliació de trigonomètriques, activitats amb solució i applets."
+categories: [derivades, taula de derivades, logaritmes, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Un cuiner no s'inventa cada recepta des de zero. Aquí passa igual: unes quantes fórmules, combinades amb les [regles](04-funcion-derivada-reglas.qmd), permeten derivar gairebé qualsevol funció de les PAU.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. La **taula** de potències, arrels, exponencials i logaritmes.
+2. La seva versió **composta** (amb regla de la cadena).
+3. A **simplificar abans** de derivar.
+:::
+
+A les taules, $g$ és qualsevol funció senzilla, com $g(x)=3x^2-4$.
+
+## Potències i arrels
+
+| Simple | Composta |
+|:-:|:-:|
+| $(k)'=0\qquad(x)'=1$ |  |
+| $(x^n)'=n\,x^{n-1}$ | $(g^n)'=n\,g^{n-1}\cdot g'$ |
+| $(\sqrt x)'=\dfrac{1}{2\sqrt x}$ | $(\sqrt g)'=\dfrac{g'}{2\sqrt g}$ |
+| $(\sqrt[n]{x})'=\dfrac{1}{n\sqrt[n]{x^{n-1}}}$ | $(\sqrt[n]{g})'=\dfrac{g'}{n\sqrt[n]{g^{n-1}}}$ |
+
+::: {.callout-tip}
+## Truc visual
+Una arrel és una potència: $\sqrt[n]{x}=x^{1/n}$. I $\dfrac{1}{x^n}=x^{-n}$. Amb això n'hi ha prou amb la regla de la potència.
+:::
+
+## Exponencials i logaritmes
+
+| Simple | Composta |
+|:-:|:-:|
+| $(e^x)'=e^x$ | $(e^g)'=e^g\cdot g'$ |
+| $(a^x)'=a^x\ln a$ | $(a^g)'=a^g\ln a\cdot g'$ |
+| $(\ln x)'=\dfrac1x$ | $(\ln g)'=\dfrac{g'}{g}$ |
+| $(\log_a x)'=\dfrac{1}{x\ln a}$ | $(\log_a g)'=\dfrac{g'}{g\ln a}$ |
+
+::: {.callout-warning}
+## Compte
+$a^x$ (la $x$ **a dalt**) és una exponencial; $x^n$ (la $x$ **a baix**) és una potència. Es deriven de manera diferent.
+:::
+
+**Simplificar primer.** Amb les propietats dels logaritmes: $\ln(kx)=\ln k+\ln x$, de manera que la derivada és $\dfrac1x$; i $\ln x^k=k\ln x$, amb derivada $\dfrac kx$. Per exemple, $\left(\ln\sqrt x\right)'=\dfrac{1}{2x}$.
+
+::: {.callout-note collapse="true"}
+## Ampliació (no acostuma a entrar a les PAU de CCSS): trigonomètriques
+
+| $f(x)$ | $f'(x)$ |
+|:-:|:-:|
+| $\sin x$ | $\cos x$ |
+| $\cos x$ | $-\sin x$ |
+| $\tan x$ | $\dfrac{1}{\cos^2x}$ |
+| $\arctan x$ | $\dfrac{1}{1+x^2}$ |
+:::
+
+### Applet · Funció i derivada, juntes {.unnumbered}
+
+::: {#panel-tablaGraf .applet-panel data-applet-der6="tablaGraf"}
+:::
+
+## Exemples resolts
+
+### Exemple resolt: potència menys arrel quarta {.unnumbered}
+
+$$f(x)=5x^3-\sqrt[4]{x}=5x^3-x^{1/4}\ \Rightarrow\ f'(x)=15x^2-\tfrac14x^{-3/4}=15x^2-\frac{1}{4\sqrt[4]{x^3}}$$
+
+### Exemple resolt: un quocient {.unnumbered}
+
+$$\left(\frac{3+2x}{x^2}\right)'=\frac{2x^2-(3+2x)\cdot2x}{x^4}=\frac{-2x^2-6x}{x^4}=-\frac{2(x+3)}{x^3}$$
+
+### Exemple resolt: exponencial composta {.unnumbered}
+
+$$\left(7^{3x^2-4}\right)'=7^{3x^2-4}\cdot\ln7\cdot6x$$
+
+### Exemple resolt: logaritmes compostos {.unnumbered}
+
+$$\big(\ln(5x^3)\big)'=\frac{15x^2}{5x^3}=\frac3x,\qquad\big(\log_3x^2\big)'=\frac{2x}{x^2\ln3}=\frac{2}{x\ln3}$$
+
+### Exemple resolt: logaritme d'una potència {.unnumbered}
+
+**Pas 1.** Baixem l'exponent: $\ln\left[(3x^2-x)^{-7}\right]=-7\ln(3x^2-x)$.
+
+**Pas 2.** Derivem: $-7\cdot\dfrac{6x-1}{3x^2-x}$.
+
+### Exemple resolt: producte amb exponencial {.unnumbered}
+
+$$\big(x^2e^{-x}\big)'=2x\,e^{-x}+x^2\cdot(-e^{-x})=x(2-x)\,e^{-x}$$
+
+::: {.callout-tip}
+## Clau PAU
+Treu **factor comú** al final: així resoldre $f'(x)=0$ és immediat.
+:::
+
+### Applet · Entrena la taula {.unnumbered}
+
+::: {#panel-quizTabla .applet-panel data-applet-der6="quizTabla"}
+:::
+
+## Pensament crític: la tangent de $e^x$ {.unnumbered}
+
+Escriu la tangent a $y=e^x$ a $x=a$ i mira on talla l'eix $X$. Què observes?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+$y=e^a+e^a(x-a)$. Amb $y=0$ surt $x=a-1$: sempre talla l'eix **una unitat a l'esquerra** del punt, sigui quin sigui $a$.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Deriva: a) $y=3\sqrt x+\dfrac1x$; b) $y=2\ln x-\dfrac5x+6$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $y'=\dfrac{3}{2\sqrt x}-\dfrac1{x^2}$. b) $y'=\dfrac2x+\dfrac5{x^2}$.
+:::
+
+**2.** Deriva: a) $y=5\ln x+e^{4x}$; b) $y=e^{x^2-7}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $y'=\dfrac5x+4e^{4x}$. b) $y'=2x\,e^{x^2-7}$.
+:::
+
+**3.** Deriva i simplifica: $y=\dfrac{x^2+1}{e^x}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$y'=\dfrac{2x\,e^x-(x^2+1)e^x}{e^{2x}}=-\dfrac{(x-1)^2}{e^x}$.
+:::
+
+**4.** Deriva: a) $y=\ln(x^4-3x^3)$; b) $y=x^2e^{x+2}$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+a) $y'=\dfrac{4x^3-9x^2}{x^4-3x^3}=\dfrac{4x-9}{x(x-3)}$. b) $y'=x(x+2)\,e^{x+2}$.
+:::
+
+## Repàs ràpid
+
+- Composta: fórmula simple per $g'$.
+- Abans de derivar, simplifica arrels, fraccions i logaritmes.
+- Pas següent: [funcions a trossos amb paràmetres](06-funciones-trozos-parametros.qmd).

@@ -1,0 +1,163 @@
+---
+title: "Tema 6.1 Tasa de variación y derivada en un punto"
+subtitle: "Matemáticas Aplicadas a las CCSS · 2.º de Bachillerato — Derivadas y aplicaciones"
+filename: 01-tasa-variacion-derivada
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El reto de la lata de refresco, la tasa de variación media, la secante que se convierte en tangente y la definición de derivada en un punto, con ejemplos, actividades con solución y applets."
+categories: [derivadas, tasa de variación, 2 Batx, matemáticas CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Una lata de refresco tiene forma de cilindro y una capacidad de **333 cm³**. Fabricarla gasta aluminio, y producir aluminio consume mucha energía.
+
+- **¿Qué radio $r$ y qué altura $h$ gastan menos aluminio?**
+- Haz una apuesta: ¿alta y delgada, o baja y ancha?
+
+El aluminio está en la superficie: dos tapas y un lateral que, desplegado, es un rectángulo.
+
+$$A=2\pi r^2+2\pi r h\qquad\text{con}\qquad \pi r^2h=333.$$
+
+Para encontrar el valor más pequeño necesitamos una herramienta nueva: **la derivada**. Contestaremos al [final del tema](10-pau-resumen-actividades.qmd).
+
+::: {.callout-important}
+## Qué vas a aprender aquí
+
+1. Qué mide la derivada y cómo se escribe.
+2. A calcular la **tasa de variación media** (TVM).
+3. A calcular la **derivada en un punto** con la definición.
+:::
+
+## Antes de empezar
+
+La derivada mide **cómo de rápido cambia una función en un punto concreto**.
+
+::: {.callout-tip}
+## Truco visual
+Imagina que caminas por la gráfica de izquierda a derecha. La derivada es la inclinación del suelo bajo tus pies: si **subes**, es positiva; si **bajas**, negativa; si el suelo está **horizontal**, es cero.
+:::
+
+| Se escribe | Qué es |
+|:-:|---|
+| $f'(x_0)$ | la derivada en el punto $x_0$: **un número** |
+| $f'(x)$ | la función derivada: da la derivada en cada $x$ |
+| $f''(x)$ | la derivada segunda: la derivada de $f'(x)$ |
+| $f'(x_0^-),\ f'(x_0^+)$ | derivadas por la izquierda y por la derecha de $x_0$ |
+
+Las funciones de la PAU se agrupan en cinco familias: polinómicas, racionales, exponenciales y logarítmicas, definidas a trozos y con valor absoluto.
+
+## Tasa de variación media
+
+Si recorres 120 km en 1,5 horas, tu velocidad media es 80 km/h, aunque el velocímetro haya marcado otras cosas por el camino. Con una función se hace igual: cuánto cambia $f$ dividido entre cuánto cambia $x$.
+
+$$\text{TVM}\,[a,b]=\frac{f(b)-f(a)}{b-a}$$
+
+Es la **pendiente de la recta secante**, la que une los puntos $(a;\ f(a))$ y $(b;\ f(b))$.
+
+### Ejemplo resuelto: TVM de $f(x)=-x^2+2x$ en $[0;\ 1]$ {.unnumbered}
+
+**Paso 1.** Valores en los extremos: $f(0)=0$ y $f(1)=-1+2=1$.
+
+**Paso 2.** $\text{TVM}\,[0;\ 1]=\dfrac{1-0}{1-0}=1$.
+
+**Lectura:** de media, la función sube 1 unidad por cada unidad de $x$.
+
+### Applet · Tasa de variación media {.unnumbered}
+
+::: {#panel-tvm .applet-panel data-applet-der6="tvm"}
+:::
+
+## De la secante a la tangente
+
+La velocidad del velocímetro es la media en un intervalo **pequeñísimo**. Tomamos los puntos $x_0$ y $x_0+h$ y hacemos $h$ cada vez más pequeño: la recta secante se va convirtiendo en la **recta tangente**.
+
+### Applet · De la secante a la tangente {.unnumbered}
+
+::: {#panel-secante .applet-panel data-applet-der6="secante"}
+:::
+
+## La derivada en un punto
+
+La derivada de $f$ en $x_0$ es este límite, **si existe y es finito**. Se puede escribir de dos maneras (con $x=x_0+h$):
+
+$$f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}$$
+
+::: {.callout-warning}
+## Ojo
+Si pones $h=0$ directamente, sale $\dfrac00$. **Primero se simplifica la $h$** y después se calcula el límite.
+:::
+
+### Ejemplo resuelto: $f(x)=\dfrac{1}{3x^2-2}$ en $x=1$ {.unnumbered}
+
+**Paso 1.** Valor en el punto: $f(1)=\dfrac{1}{3-2}=1$.
+
+**Paso 2.** Valor un paso más allá: $f(1+h)=\dfrac{1}{3(1+h)^2-2}=\dfrac{1}{3h^2+6h+1}$.
+
+**Paso 3.** Restamos con denominador común: $f(1+h)-f(1)=\dfrac{-3h^2-6h}{3h^2+6h+1}$.
+
+**Paso 4.** Dividimos entre $h$ y simplificamos (se puede porque $h\neq0$): $\dfrac{-3(h+2)}{3h^2+6h+1}$.
+
+**Paso 5.** Ahora sí, $h\to0$: $f'(1)=-6$.
+
+Que sea negativa indica que en $x=1$ la función está **bajando**.
+
+### Applet · La derivada con la definición, paso a paso {.unnumbered}
+
+::: {#panel-definicion .applet-panel data-applet-der6="definicion"}
+:::
+
+## Pensamiento crítico: ¿valor o pendiente? {.unnumbered}
+
+Un compañero afirma: «si $f(2)=0$, entonces $f'(2)=0$». ¿Tiene razón?
+
+::: {.callout-tip collapse="true"}
+## Respuesta
+
+No. $f(2)$ dice **a qué altura** está la gráfica y $f'(2)$, **cuánto se inclina**. Para $f(x)=3x-6$ es $f(2)=0$ pero $f'(2)=3$.
+:::
+
+## Actividades propuestas con solución {.unnumbered}
+
+**1.** Calcula la TVM de $g(x)=x^2+1$ y de $k(x)=x^3+7$ en $[0;\ 1]$ y en $[-2;\ -1]$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$g$: $1$ y $-3$. $k$: $1$ y $7$.
+:::
+
+**2.** Un móvil recorre $s(t)=3t^2+t+2$ metros en $t$ segundos. ¿Cuál es su velocidad media en los 6 primeros segundos?
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+$\dfrac{s(6)-s(0)}{6}=\dfrac{116-2}{6}=19$ m/s.
+:::
+
+**3.** Con la definición, halla la derivada en $x=2$ de: a) $7x+1$; b) $x^2$; c) $\sqrt{x}$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+a) $7$. b) $4$. c) $\dfrac{1}{2\sqrt2}$ (multiplicando por el conjugado).
+:::
+
+**4.** Para $f(x)=\dfrac{3}{x+2}$, calcula la TVM en $[1;\ 6]$ y en $[1;\ 4]$, y después $f'(1)$.
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+TVM: $-\dfrac18$ y $-\dfrac16$; $f'(1)=-\dfrac13$. Cuanto más corto es el intervalo, más se acerca la TVM a la derivada.
+:::
+
+## Repaso rápido
+
+- TVM: pendiente de la secante.
+- $f'(x_0)$: límite de la TVM cuando el intervalo se hace diminuto.
+- Siguiente paso: [la recta tangente y la recta normal](02-recta-tangente-normal.qmd).

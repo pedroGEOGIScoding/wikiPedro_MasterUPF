@@ -1,0 +1,145 @@
+---
+title: "Tema 6.8 Esbós de gràfiques i curvatura"
+subtitle: "Matemàtiques aplicades a les CCSS · 2n de Batxillerat — Derivades i aplicacions"
+filename: 08-curvatura-esbozo
+author: "Pedro Martínez Durán"
+date-modified: last-modified
+date-format: full
+description: "El protocol en cinc passos per esbossar una gràfica, amb una exponencial i una racional, i una ampliació sobre curvatura i punts d'inflexió, amb activitats resoltes i applets."
+categories: [derivades, representació gràfica, curvatura, 2 Batx, matemàtiques CCSS]
+toc: true
+number-sections: true
+format:
+  html:
+    include-after-body: assets/_scripts.html
+    html-math-method: katex
+---
+
+Amb uns quants càlculs pots dibuixar una funció **sense fer una taula enorme de valors**. Només cal ajuntar les peces en ordre.
+
+::: {.callout-important}
+## Què aprendràs aquí
+
+1. El **protocol en 5 passos** per esbossar una gràfica.
+2. A comprovar que el dibuix concorda amb els càlculs.
+3. Com a ampliació, la **curvatura** i els punts d'inflexió.
+:::
+
+## El protocol en 5 passos
+
+1. **Domini** i punts de discontinuïtat.
+2. **Talls amb els eixos:** $f(0)$ i solucions de $f(x)=0$.
+3. **Asímptotes** verticals i horitzontals (límits).
+4. **Monotonia i extrems:** signe de $f'$.
+5. **Dibuixa:** marca els punts calculats i uneix-los respectant tot l'anterior.
+
+::: {.callout-tip}
+## Truc visual
+Dibuixa primer les asímptotes amb línia discontínua i els punts clau. La resta del traç quasi es dibuixa sola.
+:::
+
+### Exemple resolt: $f(x)=x^2e^x$ {.unnumbered}
+
+**Pas 1.** Domini: $\mathbb{R}$, sense discontinuïtats.
+
+**Pas 2.** $x^2e^x=0\Rightarrow x=0$: només talla a $(0;\ 0)$. A més, $f(x)\ge0$ sempre.
+
+**Pas 3.** $\lim\limits_{x\to-\infty}x^2e^x=0$, per tant $y=0$ és asímptota horitzontal **només cap a $-\infty$**. En canvi, $\lim\limits_{x\to+\infty}x^2e^x=+\infty$.
+
+**Pas 4.** Creix fins a $x=-2$, decreix fins a $x=0$ i torna a créixer. Màxim $(-2;\ 0{,}54)$ i mínim $(0;\ 0)$.
+
+**Pas 5.** Dibuixa i comprova un punt extra: $f(1)=e\approx2{,}72$.
+
+### Exemple resolt: $f(x)=\dfrac{3x^2-1}{x^3}$ {.unnumbered}
+
+**Pas 1.** Domini: $\mathbb{R}-\{0\}$.
+
+**Pas 2.** $3x^2-1=0\Rightarrow x=\pm\dfrac{1}{\sqrt3}\approx\pm0{,}58$. No talla l'eix $Y$.
+
+**Pas 3.** Asímptota vertical $x=0$: $\lim\limits_{x\to0^-}f(x)=+\infty$ i $\lim\limits_{x\to0^+}f(x)=-\infty$. Asímptota horitzontal $y=0$.
+
+**Pas 4.** Mínim $(-1;\ -2)$ i màxim $(1;\ 2)$.
+
+**Pas 5.** Dibuixa. Comprovació: la funció és senar, $f(-x)=-f(x)$, per tant la gràfica és simètrica respecte de l'origen.
+
+::: {.callout-warning}
+## Compte
+A $0^-$ queda $\dfrac{-1}{0^-}$, que és $+\infty$: vigila **els dos signes**, el del numerador i el del denominador.
+:::
+
+### Applet · Esbós pas a pas {.unnumbered}
+
+::: {#panel-esbozo .applet-panel data-applet-der6="esbozo"}
+:::
+
+## Ampliació
+
+:::: {.callout-note collapse="true"}
+## Curvatura i punts d'inflexió (suport per dibuixar)
+
+El signe de $f''$ indica cap on es corba la gràfica. No se sol demanar de manera explícita a les PAU, però afina el dibuix.
+
+| Si… | la gràfica és… |
+|:-:|:-:|
+| $f''(x)>0$ | **convexa** (forma ∪) |
+| $f''(x)<0$ | **còncava** (forma ∩) |
+
+Un **punt d'inflexió** és un punt de la gràfica on la curvatura canvia. Allà $f''=0$ (si existeix), però a més $f''$ ha de **canviar de signe**.
+
+**Atenció:** alguns llibres fan servir «còncava» i «convexa» al revés. Escriu sempre el signe de $f''$ o la forma (∪ o ∩).
+
+**Exemple 1.** $f(x)=x^3-3x^2+x+1$: $f''(x)=6x-6$. Còncava per a $x<1$, convexa per a $x>1$; inflexió a $(1;\ 0)$.
+
+**Exemple 2.** $f(x)=\ln(x^2+1)$: $f''(x)=\dfrac{2(1-x^2)}{(x^2+1)^2}$. Convexa a $(-1;\ 1)$; inflexions a $(\pm1;\ \ln2)$.
+
+**Exemple 3.** $f(x)=\dfrac{x-1}{3x^2}$: $f''(x)=\dfrac{2x-6}{3x^4}$. Inflexió a $\left(3;\ \dfrac{2}{27}\right)$.
+
+**Contraexemple.** A $f(x)=x^4$ és $f''(0)=0$, però $f''$ no canvia de signe: **no hi ha inflexió**.
+
+### Applet · Curvatura {.unnumbered}
+
+::: {#panel-curvatura .applet-panel data-applet-der6="curvatura"}
+:::
+
+**A.** Estudia la curvatura de $y=x^4-6x^2$.
+
+$y''=12x^2-12$: convexa a $(-\infty;\ -1)$ i $(1;\ +\infty)$, còncava a $(-1;\ 1)$; inflexions a $(\pm1;\ -5)$.
+
+**B.** $y=x^3+ax^2-3x$ té un punt d'inflexió a $x=1$. Troba $a$.
+
+$y''=6x+2a$, i $y''(1)=0\Rightarrow a=-3$.
+::::
+
+## Pensament crític: es pot creuar una asímptota? {.unnumbered}
+
+«Una asímptota és una recta que la gràfica no toca mai». És cert per a $f(x)=\dfrac{3x^2-1}{x^3}$ i la recta $y=0$?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+
+No. La gràfica talla $y=0$ a $x=\pm\frac{1}{\sqrt3}$. Una asímptota horitzontal descriu el que passa **molt lluny** ($x\to\pm\infty$), no a prop.
+:::
+
+## Activitats proposades amb solució {.unnumbered}
+
+**1.** Esbossa la gràfica de $y=x^3-3x$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+Domini $\mathbb{R}$; talls a $x=0$ i $x=\pm\sqrt3$; sense asímptotes; màxim $(-1;\ 2)$, mínim $(1;\ -2)$; és senar.
+:::
+
+**2.** $y=x^3+ax^2+bx+c$ passa per l'origen, té un punt d'inflexió a $x=-1$ i el seu pendent a $x=1$ és 3. Troba $a$, $b$ i $c$.
+
+::: {.callout-tip collapse="true"}
+## Solució
+
+$c=0$; $y''(-1)=0\Rightarrow a=3$; $y'(1)=3\Rightarrow 3+2a+b=3$, $b=-6$.
+:::
+
+## Repàs ràpid
+
+- Domini, talls, asímptotes, monotonia i dibuix, **en aquest ordre**.
+- Si el dibuix no concorda amb els càlculs, revisa.
+- Pas següent: [optimització](09-optimizacion.qmd).
