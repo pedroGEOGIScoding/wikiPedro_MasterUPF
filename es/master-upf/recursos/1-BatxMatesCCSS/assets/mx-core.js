@@ -446,7 +446,7 @@
       else if (!tabla) { s.classList.add('mx-paso'); n++; }
     });
     /* si los pasos ya vienen numerados en el texto, no se duplica */
-    var numerados = pasos.some(function (s) { return /^\s*\d+\.\s/.test(s.textContent); });
+    var numerados = pasos.some(function (s) { return /^\s*(\d+\.\s|(Paso|Pas|Step)\s*\d)/.test(s.textContent); });
     if (n < 2 || numerados) pasos.forEach(function (s) { s.classList.remove('mx-paso'); });
     Array.prototype.forEach.call(out.querySelectorAll('table.ap-tbl, table.ap-tabla'), function (tb) {
       if (tb.parentNode.classList.contains('ap-tblwrap')) return;

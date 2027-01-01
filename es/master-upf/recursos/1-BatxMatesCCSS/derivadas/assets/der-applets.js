@@ -36,20 +36,7 @@
      1. KATEX
      =================================================================== */
 
-  var KATEX_OPTS = {
-    delimiters: [
-      { left: '$$', right: '$$', display: true },
-      { left: '$', right: '$', display: false }
-    ],
-    throwOnError: false,
-    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option']
-  };
-
-  function kt(node) {
-    if (window.renderMathInElement) {
-      try { window.renderMathInElement(node, KATEX_OPTS); } catch (e) { }
-    }
-  }
+  function kt(node) { window.MX.kt(node); }
 
   function T(t) { return '$' + t + '$'; }
   function TD(t) { return '$$' + t + '$$'; }
@@ -68,8 +55,7 @@
   /* Texto plano, con coma decimal. Para HTML y para SVG. */
   function num(x, d) {
     if (x === undefined || x === null || (typeof x === 'number' && isNaN(x))) return 'no definido';
-    if (!isFinite(x)) return x > 0 ? 'infinito' : '-infinito';
-    return String(nz(rd(x, d))).replace('.', ',');
+    return window.MX.nu(x, d === undefined ? 4 : d);
   }
 
   /* Sintaxis KaTeX, con la coma entre llaves. Solo dentro de T() o TD(). */
@@ -79,14 +65,16 @@
     return String(nz(rd(x, d))).replace('.', '{,}');
   }
 
-  /* Fraccion exacta si el decimal es racional de denominador pequeno. */
+  /* Valor exacto: fraccion sencilla (1/2, 2/3, 1/8…) o decimal corto (0,1 · 118,8). */
   function qt(x) {
     var y = nz(x);
     if (!isFinite(y)) return nt(y);
-    if (Number.isInteger(y)) return String(y);
+    if (Math.abs(y - Math.round(y)) < 1e-9) return String(Math.round(y));
+    var corto = Math.abs(y * 100 - Math.round(y * 100)) < 1e-9;
     for (var d = 2; d <= 48; d++) {
       var p = y * d;
       if (Math.abs(p - Math.round(p)) < 1e-9) {
+        if (corto && d !== 2 && d !== 4) return nt(y);
         p = Math.round(p);
         return (p < 0 ? '-' : '') + '\\dfrac{' + Math.abs(p) + '}{' + d + '}';
       }
@@ -118,7 +106,6 @@
     return qt(c) + (k > 0 ? '+' : '-') + coefV(Math.abs(k), v);
   }
 
-  /* Limpia notación KaTeX en las etiquetas de los SVG. */
   /* Recta y=mx+n con el termino en x DELANTE, como en la teoria del tema. */
   function lineT(m, n) {
     m = nz(m); n = nz(n);
@@ -127,43 +114,49 @@
     return coefV(m, 'x') + (n > 0 ? '+' : '-') + qt(Math.abs(n));
   }
 
+  /* Limpia notación KaTeX en las etiquetas de los SVG. */
   function plain(s) {
     return String(s)
-      .replace(/\\dfrac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+      .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
       .replace(/\\left|\\right/g, '')
       .replace(/\{,\}/g, ',')
-      .replace(/\\cdot/g, '.')
+      .replace(/\\cdot/g, '·')
+      .replace(/\\circ/g, '∘')
+      .replace(/\\sin/g, 'sin ').replace(/\\cos/g, 'cos ').replace(/\\ln/g, 'ln ')
       .replace(/\\[a-zA-Z]+/g, '')
       .replace(/[{}$^_]/g, '');
   }
 
   /* ===================================================================
      3. ARBOL DE EXPRESIONES
-     Nodos: {k:'n',v} {k:'x'} {k:'neg',a} {k:'+',a,b} {k:'-',a,b}
+     Nodos: {k:'n',v[,s]} {k:'x'} {k:'neg',a} {k:'+',a,b} {k:'-',a,b}
             {k:'*',a,b} {k:'/',a,b} {k:'^',a,b} {k:'f',n,a}
+     Las constantes e y pi son {k:'n'} con simbolo s: se calculan como
+     numeros, pero se escriben como e y \pi.
      =================================================================== */
 
   function N(v) { return { k: 'n', v: v }; }
   function XV() { return { k: 'x' }; }
+  function esNum(a) { return a.k === 'n' && !a.s; }
   function isN(a, v) {
-    return a && a.k === 'n' && (v === undefined || Math.abs(a.v - v) < 1e-12);
+    return !!a && esNum(a) && (v === undefined || Math.abs(a.v - v) < 1e-12);
   }
 
   function neg(a) {
-    if (a.k === 'n') return N(-a.v);
+    if (esNum(a)) return N(-a.v);
     if (a.k === 'neg') return a.a;
     return { k: 'neg', a: a };
   }
   function add(a, b) {
     if (isN(a, 0)) return b;
     if (isN(b, 0)) return a;
-    if (a.k === 'n' && b.k === 'n') return N(a.v + b.v);
+    if (esNum(a) && esNum(b)) return N(a.v + b.v);
     if (b.k === 'neg') return sub(a, b.a);
     return { k: '+', a: a, b: b };
   }
   function sub(a, b) {
     if (isN(b, 0)) return a;
-    if (a.k === 'n' && b.k === 'n') return N(a.v - b.v);
+    if (esNum(a) && esNum(b)) return N(a.v - b.v);
     if (isN(a, 0)) return neg(b);
     if (b.k === 'neg') return add(a, b.a);
     return { k: '-', a: a, b: b };
@@ -172,22 +165,22 @@
     if (isN(a, 0) || isN(b, 0)) return N(0);
     if (isN(a, 1)) return b;
     if (isN(b, 1)) return a;
-    if (a.k === 'n' && b.k === 'n') return N(a.v * b.v);
+    if (esNum(a) && esNum(b)) return N(a.v * b.v);
     if (isN(a, -1)) return neg(b);
     if (isN(b, -1)) return neg(a);
-    if (b.k === 'n' && a.k !== 'n') return { k: '*', a: b, b: a };
+    if ((esNum(b) && !esNum(a)) || (b.s && !a.s && a.k !== 'n')) return { k: '*', a: b, b: a };
     return { k: '*', a: a, b: b };
   }
   function dv(a, b) {
-    if (isN(a, 0)) return N(0);
+    if (isN(a, 0) && !isN(b, 0)) return N(0);
     if (isN(b, 1)) return a;
-    if (a.k === 'n' && b.k === 'n' && Math.abs(b.v) > 1e-12) return N(a.v / b.v);
+    if (esNum(a) && esNum(b) && Math.abs(b.v) > 1e-12) return N(a.v / b.v);
     return { k: '/', a: a, b: b };
   }
   function pw(a, b) {
     if (isN(b, 0)) return N(1);
     if (isN(b, 1)) return a;
-    if (a.k === 'n' && b.k === 'n') return N(Math.pow(a.v, b.v));
+    if (esNum(a) && esNum(b) && isFinite(Math.pow(a.v, b.v))) return N(Math.pow(a.v, b.v));
     return { k: '^', a: a, b: b };
   }
   function fnode(n, a) { return { k: 'f', n: n, a: a }; }
@@ -226,7 +219,8 @@
   /* ---------- analizador lexico ---------- */
 
   function tokenize(src) {
-    var s = String(src).replace(/\s+/g, '');
+    var s = String(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*')
+      .replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/√\(/g, 'sqrt(');
     /* La coma decimal se admite, pero solo entre digitos. */
     s = s.replace(/(\d),(\d)/g, '$1.$2');
     var toks = [], i = 0, c, j;
@@ -246,7 +240,7 @@
         toks.push({ t: c });
         i++;
       } else {
-        throw new Error('el caracter "' + c + '" no se admite. Usa solo cifras, x, + - * / ^ ( ) y nombres de función.');
+        throw new Error('el carácter «' + c + '» no se admite. Usa solo cifras, x, + − * / ^ ( ) y nombres de función.');
       }
     }
     return toks;
@@ -263,7 +257,7 @@
       return false;
     }
     function need(t) {
-      if (!eat(t)) throw new Error('falta "' + t + '" en la expresión.');
+      if (!eat(t)) throw new Error('falta «' + t + '» en la expresión.');
     }
     function startsAtom() {
       var q = peek();
@@ -305,17 +299,17 @@
       if (q.t === 'id') {
         p++;
         if (q.v === 'x') return XV();
-        if (q.v === 'pi') return N(Math.PI);
-        if (q.v === 'e') return N(Math.E);
+        if (q.v === 'pi') return { k: 'n', v: Math.PI, s: '\\pi' };
+        if (q.v === 'e') return { k: 'n', v: Math.E, s: 'e' };
         if (FUNCS[q.v]) {
           need('(');
           var arg = expr();
           need(')');
           return fnode(q.v, arg);
         }
-        throw new Error('no reconozco "' + q.v + '". Escribe la variable como x y usa * para multiplicar, por ejemplo x*sin(x).');
+        throw new Error('no reconozco «' + q.v + '». Escribe la variable como x y usa * para multiplicar, por ejemplo x*sin(x).');
       }
-      throw new Error('no esperaba "' + q.t + '" aqui.');
+      throw new Error('no esperaba «' + q.t + '» aquí.');
     }
 
     var out = expr();
@@ -372,9 +366,9 @@
       case 'acos': return neg(dv(N(1), fnode('sqrt', sub(N(1), pw(u, N(2))))));
       case 'atan': case 'arctg': return dv(N(1), add(N(1), pw(u, N(2))));
       case 'abs':
-        throw new Error('el valor absoluto no es derivable en el punto donde cambia de signo. Este applet no lo deriva.');
+        throw new Error('este applet no aplica reglas de derivación al valor absoluto.');
     }
-    throw new Error('no se sabe derivar "' + n + '".');
+    throw new Error('no se sabe derivar «' + n + '».');
   }
 
   function D(a) {
@@ -390,11 +384,12 @@
       case '^':
         if (a.b.k === 'n') {
           /* potencial: n * u^(n-1) * u' */
-          return mul(mul(N(a.b.v), pw(a.a, N(a.b.v - 1))), D(a.a));
+          return mul(mul(a.b.s ? a.b : N(a.b.v), pw(a.a, a.b.s ? sub(a.b, N(1)) : N(a.b.v - 1))), D(a.a));
         }
         if (a.a.k === 'n') {
-          /* exponencial: a^u * ln a * u' */
-          return mul(mul(pw(a.a, a.b), fnode('ln', N(a.a.v))), D(a.b));
+          /* exponencial: a^u * ln a * u'  (con base e no aparece ln e) */
+          if (a.a.s === 'e') return mul(a, D(a.b));
+          return mul(mul(a, fnode('ln', a.a.s ? a.a : N(a.a.v))), D(a.b));
         }
         /* general: u^v * (v' ln u + v u'/u) */
         return mul(pw(a.a, a.b),
@@ -426,6 +421,211 @@
     return a;
   }
 
+  /* ---------- forma reducida (para ESCRIBIR derivadas) ----------
+     Agrupa coeficientes numéricos, junta potencias de la misma base,
+     simplifica fracciones y reúne términos semejantes. Así la derivada
+     de 3x² se escribe 6x (y no «3·2x»), y la de √(3x+1), 3/(2√(3x+1)). */
+
+  function mcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+  function rango(b) { return b.s ? 0 : b.k === 'x' ? 1 : 2; }
+
+  function factores(a, lado, acc) {
+    if (a.k === 'neg') { acc.c = -acc.c; factores(a.a, lado, acc); return; }
+    if (a.k === '*') { factores(a.a, lado, acc); factores(a.b, lado, acc); return; }
+    if (a.k === '/') { factores(a.a, lado, acc); factores(a.b, -lado, acc); return; }
+    if (esNum(a)) { if (lado > 0) acc.c *= a.v; else acc.d *= a.v; return; }
+    var base = a, e = 1;
+    if (a.k === '^' && esNum(a.b)) { base = a.a; e = a.b.v; }
+    base = bonito(base);
+    if (e === 1 && (base.k === '*' || base.k === '/' || base.k === 'neg')) { factores(base, lado, acc); return; }
+    if (Number.isInteger(e) && (base.k === '*' || base.k === '/' || base.k === 'neg')) {
+      var sub2 = { c: 1, d: 1, f: {}, orden: [] };      /* (2x)^2 = 4x^2 */
+      factores(base, 1, sub2);
+      var cc = Math.pow(sub2.c, e), cd = Math.pow(sub2.d, e);
+      if (lado > 0) { acc.c *= cc; acc.d *= cd; } else { acc.c *= cd; acc.d *= cc; }
+      sub2.orden.forEach(function (k2) {
+        if (!acc.f[k2]) { acc.f[k2] = { b: sub2.f[k2].b, e: 0 }; acc.orden.push(k2); }
+        acc.f[k2].e += lado * e * sub2.f[k2].e;
+      });
+      return;
+    }
+    if (base.k === '^' && esNum(base.b) && Number.isInteger(e)) { e *= base.b.v; base = base.a; }
+    if (base.k === 'f' && (base.n === 'sqrt' || base.n === 'raiz') && Number.isInteger(e)) { e *= 0.5; base = base.a; }
+    if (esNum(base)) {
+      var v = Math.pow(base.v, e);
+      if (lado > 0) acc.c *= v; else acc.d *= v;
+      return;
+    }
+    var k = tex(base);
+    if (!acc.f[k]) { acc.f[k] = { b: base, e: 0 }; acc.orden.push(k); }
+    acc.f[k].e += lado * e;
+  }
+  function potFactor(base, e) {
+    if (e === 1) return base;
+    if (e === 0.5) return fnode('sqrt', base);
+    return { k: '^', a: base, b: N(e) };
+  }
+  function encadena(lista) {
+    var r = lista[0];
+    for (var i = 1; i < lista.length; i++) r = { k: '*', a: r, b: lista[i] };
+    return r;
+  }
+  function producto(a) {
+    var acc = { c: 1, d: 1, f: {}, orden: [] };
+    factores(a, 1, acc);
+    if (acc.c === 0) return N(0);
+    var c = acc.c, d = acc.d, num = [], den = [];
+    acc.orden.slice().sort(function (p, q) { return rango(acc.f[p].b) - rango(acc.f[q].b); })
+      .forEach(function (k) {
+        var it = acc.f[k];
+        if (Math.abs(it.e) < 1e-12) return;
+        (it.e > 0 ? num : den).push(potFactor(it.b, Math.abs(it.e)));
+      });
+    /* coeficiente como fracción irreducible si hay denominador */
+    if ((den.length || d !== 1) && !Number.isInteger(c)) {
+      for (var q = 2; q <= 48; q++) {
+        if (Math.abs(c * q - Math.round(c * q)) < 1e-9) { c = Math.round(c * q); d *= q; break; }
+      }
+    }
+    if (Number.isInteger(c) && Number.isInteger(d)) { var g = mcd(c, d); c /= g; d /= g; }
+    else { c = c / d; d = 1; }
+    if (d < 0) { c = -c; d = -d; }
+    var signo = c < 0 ? -1 : 1; c = Math.abs(c);
+    var np = num.length ? encadena(num) : null;
+    var arriba = np ? (c === 1 ? np : { k: '*', a: N(c), b: np }) : N(c);
+    var r = arriba;
+    if (den.length || d !== 1) {
+      var dp = den.length ? encadena(den) : null;
+      r = { k: '/', a: arriba, b: dp ? (d === 1 ? dp : { k: '*', a: N(d), b: dp }) : N(d) };
+    }
+    return signo < 0 ? { k: 'neg', a: r } : r;
+  }
+  function terminos(a, s, out) {
+    if (a.k === '+') { terminos(a.a, s, out); terminos(a.b, s, out); return; }
+    if (a.k === '-') { terminos(a.a, s, out); terminos(a.b, -s, out); return; }
+    if (a.k === 'neg') { terminos(a.a, -s, out); return; }
+    var t = bonito(a);
+    if (t.k === 'neg') { s = -s; t = t.a; }
+    if (t.k === '+' || t.k === '-') { terminos(t, s, out); return; }
+    var c = s, nodo = t;
+    if (esNum(t)) { c = s * t.v; nodo = N(1); }
+    else if (t.k === '*' && esNum(t.a)) { c = s * t.a.v; nodo = t.b; }
+    else if (t.k === '/' && esNum(t.a)) { c = s * t.a.v; nodo = { k: '/', a: N(1), b: t.b }; }
+    else if (t.k === '/' && t.a.k === '*' && esNum(t.a.a)) { c = s * t.a.a.v; nodo = { k: '/', a: t.a.b, b: t.b }; }
+    var k = esNum(nodo) ? '' : tex(nodo);
+    var it = out.mapa[k];
+    if (!it) { it = out.mapa[k] = { c: 0, nodo: nodo }; out.lista.push(it); }
+    it.c += c;
+  }
+  function suma(a) {
+    var out = { mapa: {}, lista: [] };
+    terminos(a, 1, out);
+    var r = null;
+    out.lista.forEach(function (it) {
+      var c = nz(it.c);
+      if (!c) return;
+      var m = Math.abs(c), t;
+      if (esNum(it.nodo)) t = N(m);
+      else if (m === 1) t = it.nodo;
+      else if (it.nodo.k === '/') t = { k: '/', a: isN(it.nodo.a, 1) ? N(m) : { k: '*', a: N(m), b: it.nodo.a }, b: it.nodo.b };
+      else t = { k: '*', a: N(m), b: it.nodo };
+      if (!r) r = c < 0 ? { k: 'neg', a: t } : t;
+      else r = { k: c < 0 ? '-' : '+', a: r, b: t };
+    });
+    return r || N(0);
+  }
+  function bonito(a) {
+    switch (a.k) {
+      case '+': case '-': return suma(a);
+      case 'neg': case '*': case '/': return producto(a);
+      case '^':
+        var b = bonito(a.a), e = bonito(a.b);
+        if (esNum(e)) return producto({ k: '^', a: b, b: e });
+        return { k: '^', a: b, b: e };
+      case 'f': return fnode(a.n, bonito(a.a));
+    }
+    return a;
+  }
+
+  /* polinomios: se desarrollan para escribir la derivada como en clase */
+  function conv(p, q) {
+    var r = [], i, j;
+    for (i = 0; i < p.length + q.length - 1; i++) r.push(0);
+    for (i = 0; i < p.length; i++) for (j = 0; j < q.length; j++) r[i + j] += p[i] * q[j];
+    return r;
+  }
+  function poli(a) {
+    var p, q, r, i, s;
+    switch (a.k) {
+      case 'n': return a.s ? null : [a.v];
+      case 'x': return [0, 1];
+      case 'neg': p = poli(a.a); return p && p.map(function (v) { return -v; });
+      case '+': case '-':
+        p = poli(a.a); q = poli(a.b);
+        if (!p || !q) return null;
+        s = a.k === '+' ? 1 : -1; r = [];
+        for (i = 0; i < Math.max(p.length, q.length); i++) r.push((p[i] || 0) + s * (q[i] || 0));
+        return r;
+      case '*':
+        p = poli(a.a); q = poli(a.b);
+        return p && q && p.length + q.length < 16 ? conv(p, q) : null;
+      case '/':
+        p = poli(a.a); q = poli(a.b);
+        return p && q && q.length === 1 && q[0] ? p.map(function (v) { return v / q[0]; }) : null;
+      case '^':
+        if (!esNum(a.b) || !Number.isInteger(a.b.v) || a.b.v < 0 || a.b.v > 8) return null;
+        p = poli(a.a); r = [1];
+        for (i = 0; p && i < a.b.v && r.length < 16; i++) r = conv(r, p);
+        return p && r.length < 16 ? r : null;
+    }
+    return null;
+  }
+  function dePoli(c) {
+    var r = null, grados = [];
+    for (var g = c.length - 1; g >= 0; g--) if (nz(Math.round(c[g] * 1e10) / 1e10)) grados.push(g);
+    /* «1 − x²» mejor que «−x² + 1» */
+    if (grados.length === 2 && c[grados[0]] < 0 && c[grados[1]] > 0) grados.reverse();
+    for (var j = 0; j < grados.length; j++) {
+      var i = grados[j], v = Math.round(c[i] * 1e10) / 1e10;
+      var m = Math.abs(v), mon = i === 0 ? null : i === 1 ? XV() : { k: '^', a: XV(), b: N(i) };
+      var t = !mon ? N(m) : m === 1 ? mon : { k: '*', a: N(m), b: mon };
+      if (!r) r = v < 0 ? { k: 'neg', a: t } : t;
+      else r = { k: v < 0 ? '-' : '+', a: r, b: t };
+    }
+    return r || N(0);
+  }
+  /* ¿hay productos o potencias de sumas que desarrollar? Si no, se respeta
+     el orden de los sumandos de la función original. */
+  function porDesarrollar(a) {
+    var suma = function (t) { return t.k === '+' || t.k === '-'; };
+    switch (a.k) {
+      case '*': return suma(a.a) || suma(a.b) || porDesarrollar(a.a) || porDesarrollar(a.b);
+      case '^': return suma(a.a) || porDesarrollar(a.a);
+      case '+': case '-': return porDesarrollar(a.a) || porDesarrollar(a.b);
+      case '/': return porDesarrollar(a.a);
+      case 'neg': return porDesarrollar(a.a);
+    }
+    return false;
+  }
+  function desarrolla(a) {
+    var p;
+    if (a.k === '+' || a.k === '-') { p = porDesarrollar(a) && poli(a); return p ? dePoli(p) : a; }
+    if (a.k === 'neg') { var d = desarrolla(a.a); return d.k === 'neg' ? d.a : { k: 'neg', a: d }; }
+    if (a.k === '/' && (a.a.k === '+' || a.a.k === '-' || a.a.k === '*')) {
+      p = poli(a.a);
+      if (p) {
+        var n = dePoli(p);
+        if (isN(n, 0)) return N(0);
+        return n.k === 'neg' ? { k: 'neg', a: { k: '/', a: n.a, b: a.b } } : { k: '/', a: n, b: a.b };
+      }
+    }
+    return a;
+  }
+
   /* ---------- salida en LaTeX ---------- */
 
   function pr(a) {
@@ -443,41 +643,61 @@
 
   function baseTex(a) {
     if (a.k === 'x') return 'x';
-    if (a.k === 'n' && a.v >= 0) return qt(a.v);
-    if (a.k === 'f' && (a.n === 'sqrt' || a.n === 'raiz')) return tex(a);
+    if (a.k === 'n' && a.s) return a.s;
+    if (a.k === 'n' && a.v >= 0 && qt(a.v).indexOf('frac') < 0) return qt(a.v);
     return '\\left(' + tex(a) + '\\right)';
   }
 
   function mulTex(a) {
     var L = a.a, R = a.b;
-    if (L.k === 'n' && R.k !== 'n') {
-      if (R.k === 'x') return coefV(L.v, 'x');
-      return qt(L.v) + wrap(R, 2);
+    if (esNum(L) && R.k === '/') return tex({ k: '/', a: mul(L, R.a), b: R.b });
+    var r = wrap(R, 2);
+    if (isN(L, -1)) return '-' + r;
+    var l = wrap(L, 2);
+    var potX = L.k === 'x' || (L.k === '^' && L.a.k === 'x');
+    var expo = (L.k === '^' && L.a.s === 'e') || (L.k === 'f' && L.n === 'exp');
+    var izq = esNum(L) || !!L.s || potX || (expo && R.k === 'f') || (L.k === '^' && R.k === 'f' && R.n === 'ln' && R.a.k === 'n');
+    var bien = /^(x|e\^|e(?![a-z])|\\pi|\\sqrt|\\left\(|\\sin|\\cos|\\tan|\\ln|\\log|\\arc|\\operatorname)/.test(r);
+    if (izq && bien && !(potX && r.charAt(0) === 'x')) {
+      return l + (/\\[a-zA-Z]+$/.test(l) ? ' ' : '') + r;
     }
-    return wrap(L, 2) + '\\cdot ' + wrap(R, 2);
+    return l + '\\cdot ' + r;
   }
 
   function fTex(a) {
     var n = a.n, inner = tex(a.a);
     if (n === 'sqrt' || n === 'raiz') return '\\sqrt{' + inner + '}';
     if (n === 'exp') return 'e^{' + inner + '}';
+    if (n === 'abs') return '\\left|' + inner + '\\right|';
+    if (a.a.k === 'x') return FTEX[n] + ' x';
+    if (a.a.k === 'n' && (a.a.s || a.a.v > 0) && tex(a.a).indexOf('frac') < 0) return FTEX[n] + ' ' + tex(a.a);
     return FTEX[n] + '\\left(' + inner + '\\right)';
   }
 
   function tex(a) {
     switch (a.k) {
-      case 'n': return qt(a.v);
+      case 'n': return a.s ? a.s : qt(a.v);
       case 'x': return 'x';
       case 'neg': return '-' + wrap(a.a, 2);
-      case '+': return tex(a.a) + '+' + wrap(a.b, 1);
-      case '-': return tex(a.a) + '-' + wrap(a.b, 2);
+      case '+':
+        if (esNum(a.b) && a.b.v < 0) return tex(a.a) + '-' + qt(-a.b.v);
+        return tex(a.a) + '+' + wrap(a.b, 1);
+      case '-':
+        if (esNum(a.b) && a.b.v < 0) return tex(a.a) + '+' + qt(-a.b.v);
+        return tex(a.a) + '-' + wrap(a.b, 2);
       case '*': return mulTex(a);
       case '/': return '\\dfrac{' + tex(a.a) + '}{' + tex(a.b) + '}';
-      case '^': return baseTex(a.a) + '^{' + tex(a.b) + '}';
+      case '^':
+        if (a.a.k === 'f' && /^(sin|sen|cos|tan|tg)$/.test(a.a.n) && esNum(a.b) && Number.isInteger(a.b.v) && a.b.v > 1) {
+          return FTEX[a.a.n] + '^{' + a.b.v + '}' + (a.a.a.k === 'x' ? ' x' : '\\left(' + tex(a.a.a) + '\\right)');
+        }
+        return baseTex(a.a) + '^{' + tex(a.b).replace(/\\dfrac/g, '\\tfrac') + '}';
       case 'f': return fTex(a);
     }
     return '?';
   }
+  /* derivadas y funciones compuestas: primero se reducen */
+  function dtex(a) { return tex(desarrolla(bonito(a))); }
 
   /* ---------- utilidades de analisis numerico ---------- */
 
@@ -491,13 +711,17 @@
   /* Lee una función del campo y devuelve {ast, f, tx, dast, df, dtx}. */
   function readF(root, role, def) {
     var src = readS(root, role, def);
-    if (!String(src).replace(/\s/g, '')) throw new Error('escribe una función en el campo.');
+    var el = root.querySelector('[data-role="' + role + '"]');
+    var nombre = el && el.getAttribute('data-nombre');
+    if (!String(src).replace(/\s/g, '')) {
+      throw new Error('escribe una función en el campo' + (nombre ? ' «' + nombre + '»' : '') + '.');
+    }
     var ast = simpN(parse(src));
     var out = { src: src, ast: ast, f: fnOf(ast), tx: tex(ast) };
     try {
       out.dast = simpN(D(ast));
       out.df = fnOf(out.dast);
-      out.dtx = tex(out.dast);
+      out.dtx = dtex(out.dast);
     } catch (e) {
       out.dast = null;
       out.df = function (x) { return dnum(out.f, x); };
@@ -507,126 +731,151 @@
     return out;
   }
 
-  /* ===================================================================
-     4. FIGURAS SVG
-     =================================================================== */
-
-  function nice(span) {
-    var raw = span / 8, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
-    var n = raw / mag;
-    if (n < 1.5) n = 1; else if (n < 3) n = 2; else if (n < 7) n = 5; else n = 10;
-    return n * mag;
+  /* ---------- derivabilidad en un punto ----------
+     Devuelve {ok, fa, m, izq, der, motivo}. motivo: 'nodef', 'salto',
+     'borde', 'vertical' o 'pico'. */
+  function analizaPunto(F, a) {
+    var fa = F.f(a);
+    if (!isFinite(fa)) return { ok: false, fa: fa, motivo: 'nodef' };
+    /* a 10^-12: así una tangente vertical (raíz cúbica) no parece un salto */
+    var fi = F.f(a - 1e-12), fd = F.f(a + 1e-12), tol = 1e-3 * (1 + Math.abs(fa));
+    if ((isFinite(fi) && Math.abs(fi - fa) > tol) || (isFinite(fd) && Math.abs(fd - fa) > tol)) {
+      return { ok: false, fa: fa, motivo: 'salto' };
+    }
+    function lateral(s) {
+      function q(h) { var v = F.f(a + s * h); return isFinite(v) ? (v - fa) / (s * h) : NaN; }
+      var v1 = q(1e-4), v2 = q(1e-6), v3 = q(1e-8);
+      if (isNaN(v2)) return NaN;
+      if (Math.abs(v3) > 50 && Math.abs(v3) > 2 * Math.abs(v2) && Math.abs(v2) > 2 * Math.abs(v1)) {
+        return v3 > 0 ? Infinity : -Infinity;
+      }
+      return v2;
+    }
+    var izq = lateral(-1), der = lateral(1);
+    var r = { ok: false, fa: fa, izq: izq, der: der };
+    if (isNaN(izq) || isNaN(der)) { r.motivo = 'borde'; return r; }
+    if (!isFinite(izq) || !isFinite(der)) { r.motivo = 'vertical'; return r; }
+    if (Math.abs(izq - der) > 1e-3 * (1 + Math.abs(der))) { r.motivo = 'pico'; return r; }
+    var m = F.dast ? F.df(a) : NaN;
+    r.ok = true;
+    r.m = isFinite(m) && Math.abs(m - der) < 1e-2 * (1 + Math.abs(m)) ? m : Math.round((izq + der) / 2 * 1e4) / 1e4;
+    r.exacta = isFinite(m);
+    return r;
+  }
+  function porQueNo(P, a) {
+    var x = T('x=' + qt(a));
+    switch (P.motivo) {
+      case 'nodef': return T('f') + ' no está definida en ' + x + ', así que no se puede derivar ahí.';
+      case 'salto': return T('f') + ' no es continua en ' + x + ', así que no es derivable.';
+      case 'borde': return x + ' está en el borde del dominio (la función solo existe por un lado): ' +
+        T('f') + ' no es derivable ahí.';
+      case 'vertical': return 'la pendiente se hace infinita en ' + x + ' (tangente vertical): ' +
+        T('f') + ' no es derivable ahí.';
+      default: return 'las pendientes laterales no coinciden en ' + x + ' (por la izquierda ' +
+        T(nt(P.izq, 3)) + ', por la derecha ' + T(nt(P.der, 3)) + '): hay un pico y ' + T('f') + ' no es derivable.';
+    }
   }
 
-  /* plot({w,h,xmin,xmax,ymin,ymax,curves,segs,pts,vlines,areas,caption}) */
+  /* Puntos de (a,b) donde la función se rompe: polos, huecos y bordes del dominio. */
+  function cortesDominio(f, a, b) {
+    var xs = [], i, d, q;
+    for (i = 0; i <= 2000; i++) xs.push(a + (b - a) * i / 2000);
+    for (d = 1; d <= 10; d++) {
+      if ((b - a) * d > 400) break;
+      for (q = Math.ceil(a * d); q <= b * d; q++) xs.push(q / d);
+    }
+    xs.sort(function (u, v) { return u - v; });
+    var ys = xs.map(f), cortes = [];
+    function mete(c) {
+      var r = Math.round(c * 1e6) / 1e6;
+      if (Math.abs(r - c) < 2e-6) c = r === 0 ? 0 : r;
+      if (c > a + 1e-9 && c < b - 1e-9 && !cortes.some(function (z) { return Math.abs(z - c) < (b - a) / 900; })) cortes.push(c);
+    }
+    for (i = 0; i < xs.length; i++) {
+      if (!isFinite(ys[i]) && i > 0 && i < xs.length - 1 && isFinite(ys[i - 1]) && isFinite(ys[i + 1])) mete(xs[i]);
+    }
+    for (i = 1; i < xs.length; i++) {
+      var u = xs[i - 1], v = xs[i], fu = ys[i - 1], fv = ys[i], j, m;
+      if (v - u < 1e-12) continue;
+      if (isFinite(fu) !== isFinite(fv)) {
+        var dentro = isFinite(fu) ? u : v, fuera = isFinite(fu) ? v : u;
+        for (j = 0; j < 60; j++) { m = (dentro + fuera) / 2; if (isFinite(f(m))) dentro = m; else fuera = m; }
+        mete((dentro + fuera) / 2);
+      } else if (isFinite(fu) && fu * fv < 0) {
+        var lo = u, hi = v;
+        for (j = 0; j < 60; j++) {
+          m = (lo + hi) / 2;
+          var fm = f(m);
+          if (!isFinite(fm)) break;
+          if (fm * f(lo) <= 0) hi = m; else lo = m;
+        }
+        m = (lo + hi) / 2;
+        if (!isFinite(f(m)) || Math.abs(f(m)) > 1e6) mete(m);
+      }
+    }
+    return cortes.sort(function (u, v) { return u - v; });
+  }
+
+  /* ===================================================================
+     4. FIGURAS SVG (núcleo común MX.grafica)
+     =================================================================== */
+
+  var COLORES = { '#059669': '#2e7d32', '#b45309': '#e07b00', '#7c3aed': '#7b3fa0', '#93c5fd': '#90b8e8' };
+  function color(c) { return c && COLORES[c] ? COLORES[c] : c; }
+
+  /* plot({h,xmin,xmax,ymin,ymax,curves,segs,pts,caption,cero,iguales,nx,ny}) */
   function plot(o) {
-    var w = o.w || 470, h = o.h || 310, m = 34;
     var xmin = o.xmin, xmax = o.xmax;
     var curves = o.curves || [], segs = o.segs || [], pts = o.pts || [];
     var ymin = o.ymin, ymax = o.ymax, i, c, t, v;
 
     if (ymin === undefined || ymax === undefined) {
-      var lo = Infinity, hi = -Infinity;
+      var vals = [];
       for (i = 0; i <= 240; i++) {
         t = xmin + (xmax - xmin) * i / 240;
         for (c = 0; c < curves.length; c++) {
           v = curves[c].f(t);
-          if (isFinite(v) && Math.abs(v) < 1e6) { if (v < lo) lo = v; if (v > hi) hi = v; }
+          if (isFinite(v) && Math.abs(v) < 1e6) vals.push(v);
         }
       }
+      vals.sort(function (u, w) { return u - w; });
+      var lo = vals.length ? vals[0] : Infinity, hi = vals.length ? vals[vals.length - 1] : -Infinity;
+      if (vals.length > 20) {
+        /* si hay una asíntota, los valores enormes no deben aplastar la figura */
+        var q1 = vals[Math.floor(0.1 * (vals.length - 1))], q9 = vals[Math.floor(0.9 * (vals.length - 1))], r = q9 - q1;
+        if (r > 0 && hi - lo > 5 * r) { lo = Math.max(lo, q1 - r); hi = Math.min(hi, q9 + r); }
+      }
       pts.forEach(function (p) {
-        if (isFinite(p.y)) { if (p.y < lo) lo = p.y; if (p.y > hi) hi = p.y; }
+        if (isFinite(p.y) && Math.abs(p.y) < 1e6) { if (p.y < lo) lo = p.y; if (p.y > hi) hi = p.y; }
+      });
+      segs.forEach(function (g) {
+        [g.y1, g.y2].forEach(function (y) {
+          if (isFinite(y) && Math.abs(y) < 1e6 && vals.length === 0) { if (y < lo) lo = y; if (y > hi) hi = y; }
+        });
       });
       if (!isFinite(lo) || !isFinite(hi)) { lo = -1; hi = 1; }
+      if (o.cero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
       if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
-      var pad = (hi - lo) * 0.18;
+      var pad = (hi - lo) * 0.12;
       ymin = lo - pad; ymax = hi + pad;
     }
 
-    function X(x) { return m + (x - xmin) / (xmax - xmin) * (w - 2 * m); }
-    function Y(y) { return h - m - (y - ymin) / (ymax - ymin) * (h - 2 * m); }
-
-    var s = '<svg class="ap-fig" viewBox="0 0 ' + w + ' ' + h + '" width="100%" ' +
-      'role="img" aria-label="' + plain(o.caption || 'figura del applet') + '">';
-    s += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#ffffff"/>';
-
-    /* rejilla y ticks */
-    var dx = nice(xmax - xmin), dy = nice(ymax - ymin), k;
-    for (k = Math.ceil(xmin / dx) * dx; k <= xmax + 1e-9; k += dx) {
-      s += '<line x1="' + X(k).toFixed(1) + '" y1="' + m + '" x2="' + X(k).toFixed(1) +
-        '" y2="' + (h - m) + '" stroke="#eef1f5" stroke-width="1"/>';
-      s += '<text x="' + X(k).toFixed(1) + '" y="' + (h - m + 14) +
-        '" font-size="10" fill="#6b7280" text-anchor="middle">' + num(k, 2) + '</text>';
-    }
-    for (k = Math.ceil(ymin / dy) * dy; k <= ymax + 1e-9; k += dy) {
-      s += '<line x1="' + m + '" y1="' + Y(k).toFixed(1) + '" x2="' + (w - m) +
-        '" y2="' + Y(k).toFixed(1) + '" stroke="#eef1f5" stroke-width="1"/>';
-      s += '<text x="' + (m - 5) + '" y="' + (Y(k) + 3).toFixed(1) +
-        '" font-size="10" fill="#6b7280" text-anchor="end">' + num(k, 2) + '</text>';
-    }
-
-    /* ejes */
-    var y0 = (ymin <= 0 && ymax >= 0) ? Y(0) : (h - m);
-    var x0 = (xmin <= 0 && xmax >= 0) ? X(0) : m;
-    s += '<line x1="' + m + '" y1="' + y0.toFixed(1) + '" x2="' + (w - m) + '" y2="' + y0.toFixed(1) +
-      '" stroke="#374151" stroke-width="1.4"/>';
-    s += '<line x1="' + x0.toFixed(1) + '" y1="' + m + '" x2="' + x0.toFixed(1) + '" y2="' + (h - m) +
-      '" stroke="#374151" stroke-width="1.4"/>';
-
-    /* curvas */
-    curves.forEach(function (cu) {
-      var d = '', on = false, prev = null, xx, yy;
-      var Nn = cu.n || 460;
-      for (i = 0; i <= Nn; i++) {
-        xx = xmin + (xmax - xmin) * i / Nn;
-        yy = cu.f(xx);
-        if (!isFinite(yy) || yy > ymax + (ymax - ymin) * 3 || yy < ymin - (ymax - ymin) * 3) {
-          on = false; prev = null; continue;
-        }
-        if (prev !== null && Math.abs(yy - prev) > (ymax - ymin) * 0.9) { on = false; }
-        d += (on ? 'L' : 'M') + X(xx).toFixed(1) + ' ' + Y(yy).toFixed(1) + ' ';
-        on = true; prev = yy;
-      }
-      s += '<path d="' + d + '" fill="none" stroke="' + (cu.color || '#2563eb') +
-        '" stroke-width="' + (cu.width || 2) + '"' +
-        (cu.dash ? ' stroke-dasharray="' + cu.dash + '"' : '') + '/>';
+    return window.MX.grafica({
+      H: o.h, x0: xmin, x1: xmax, y0: ymin, y1: ymax, iguales: o.iguales, nx: o.nx, ny: o.ny,
+      curvas: curves.map(function (cu) { return { f: cu.f, color: color(cu.color), w: cu.width, dash: cu.dash }; }),
+      segs: segs.map(function (g) { return { x1: g.x1, y1: g.y1, x2: g.x2, y2: g.y2, color: color(g.color), w: g.width, dash: g.dash }; }),
+      vlines: (o.vlines || []).map(function (v) { return { x: v.x, color: color(v.color) }; }),
+      pts: pts.map(function (p) {
+        return { x: p.x, y: p.y, color: color(p.color), r: p.r, open: p.open, label: p.label ? plain(p.label) : null };
+      }),
+      pie: o.caption, alt: plain(o.caption || 'figura del applet')
     });
-
-    /* segmentos */
-    segs.forEach(function (g) {
-      s += '<line x1="' + X(g.x1).toFixed(1) + '" y1="' + Y(g.y1).toFixed(1) +
-        '" x2="' + X(g.x2).toFixed(1) + '" y2="' + Y(g.y2).toFixed(1) +
-        '" stroke="' + (g.color || '#6b7280') + '" stroke-width="' + (g.width || 1.4) + '"' +
-        (g.dash ? ' stroke-dasharray="' + g.dash + '"' : '') + '/>';
-    });
-
-    /* puntos */
-    pts.forEach(function (p) {
-      if (!isFinite(p.x) || !isFinite(p.y)) return;
-      s += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) +
-        '" r="' + (p.r || 4) + '" fill="' + (p.color || '#dc2626') + '"/>';
-      if (p.label) {
-        s += '<text x="' + (X(p.x) + 7).toFixed(1) + '" y="' + (Y(p.y) - 7).toFixed(1) +
-          '" font-size="11" fill="#111827">' + plain(p.label) + '</text>';
-      }
-    });
-
-    s += '</svg>';
-    if (o.caption) {
-      s += '<p class="ap-note" style="text-align:center;">' + o.caption + '</p>';
-    }
-    return s;
   }
 
   /* ===================================================================
      5. ESQUELETO DE APPLET
      =================================================================== */
 
-  function head(title, bullets) {
-    var li = bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('');
-    return '<div class="ap-head"><h4 class="ap-title">' + title + '</h4>' +
-      '<ul class="ap-help">' + li + '</ul></div>';
-  }
   function errBox(m) { return '<div class="ap-err">Aviso: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
@@ -660,49 +909,39 @@
   function row(inner) { return '<div class="ap-row">' + inner + '</div>'; }
 
   function shell(node, title, bullets, controls) {
-    node.className = (node.className ? node.className + ' ' : '') + 'applet';
-    node.innerHTML = head(title, bullets) + (controls || '') + '<div class="ap-out"></div>';
-    /* La cabecera y las etiquetas de los controles se componen UNA vez, aqui.
-       El cuerpo lo compone live() en cada actualizacion. Sin esta llamada,
-       la notacion del titulo y de las vinetas se veria como texto con dolares. */
-    kt(node);
-    return node.querySelector('.ap-out');
+    return window.MX.shell(node, { title: title, bullets: bullets, controls: controls });
   }
 
   function live(root, out, render) {
-    function run() {
-      try {
-        out.innerHTML = render();
-      } catch (e) {
-        out.innerHTML = errBox(e.message || 'revisa los datos introducidos.');
-      }
-      kt(out);
-    }
-    Array.prototype.forEach.call(root.querySelectorAll('input,select'), function (el) {
-      el.addEventListener('input', run);
-      el.addEventListener('change', run);
+    var run = window.MX.live(root, out, render, function (m) {
+      return errBox(m || 'revisa los datos introducidos.');
     });
-    Array.prototype.forEach.call(root.querySelectorAll('button'), function (el) {
+    /* los botones de acción (no los ejemplos) vuelven a calcular */
+    Array.prototype.forEach.call(root.querySelectorAll('button.ap-chip-accion'), function (el) {
       el.addEventListener('click', function (e) { e.preventDefault(); run(); });
     });
-    run();
+    return run;
   }
 
   function readS(root, role, def) {
     var el = root.querySelector('[data-role="' + role + '"]');
     return el ? String(el.value) : def;
   }
+  /* un campo vacío o mal escrito da un aviso claro, nunca NaN */
   function readN(root, role, def) {
     var el = root.querySelector('[data-role="' + role + '"]');
-    if (!el) return def;
-    var v = parseFloat(String(el.value).replace(',', '.'));
-    return isFinite(v) ? v : def;
+    return el ? window.MX.lee(el) : def;
   }
+  function readInt(root, role, min, max) {
+    return window.MX.leeEntero(root.querySelector('[data-role="' + role + '"]'), min, max);
+  }
+  /* lista de datos: separados por «;», por coma y espacio, o solo por comas */
   function readList(root, role, def) {
-    var s = readS(root, role, def);
-    return s.split(/[;\s]*[,;]\s*|\s+/).map(function (t) {
-      return parseFloat(String(t).replace(',', '.'));
-    }).filter(function (v) { return isFinite(v); });
+    var s = readS(root, role, def).trim();
+    var sep = s.indexOf(';') >= 0 ? /\s*;\s*/ : /\s/.test(s) ? /,?\s+/ : /,/;
+    return s.split(sep).filter(function (t) { return t !== ''; }).map(function (t) {
+      return window.MX.num(t.replace(/,$/, ''), 'dato «' + t + '»');
+    });
   }
 
   function tbl(headers, rows) {
@@ -744,16 +983,30 @@
     'Escribe la función con la variable ' + T('x') + '. El producto se puede omitir: ' +
     '<code>2x</code> y <code>3(x+1)</code> se entienden bien.',
     'Potencias con <code>^</code>: <code>x^2</code>, <code>x^3-2x</code>. ' +
-    'Raices con <code>sqrt(x)</code>. Cocientes con <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
+    'Raíces con <code>sqrt(x)</code>. Cocientes con <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
     'También admite <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
-    '<code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>, y las constantes <code>pi</code> y <code>e</code>.',
+    '<code>sin(x)</code> (o <code>sen(x)</code>), <code>cos(x)</code>, <code>tan(x)</code>, y las constantes <code>pi</code> y <code>e</code>.',
     'Si mezclas una letra con una función, pon el asterisco: <code>x*sin(x)</code>, no <code>xsin(x)</code>.'
   ];
+
+  function intervalo(u, v) { return '(' + nt(u) + ',\\ ' + nt(v) + ')'; }
+  function valor(y, d) { return isFinite(y) ? T(nt(y, d)) : bad('no existe'); }
+
+  /* ¿es una recta en [a,b]? */
+  function esAfin(f, a, b) {
+    var ya = f(a), yb = f(b), i;
+    if (!isFinite(ya) || !isFinite(yb)) return false;
+    for (i = 1; i < 12; i++) {
+      var y = f(a + (b - a) * i / 12), r = ya + (yb - ya) * i / 12;
+      if (!isFinite(y) || Math.abs(y - r) > 1e-9 * (1 + Math.abs(r))) return false;
+    }
+    return true;
+  }
 
   /* ---------- Applet · Tasa de variación media ---------- */
 
   reg('tvm', function (node) {
-    var out = shell(node, 'Applet \u00b7 Tasa de variaci\u00f3n media', [
+    var out = shell(node, 'Applet \u00b7 Tasa de variación media', [
       'Escribe una función y un intervalo ' + T('[a,b]') + '. El applet calcula ' +
       T('\\mathrm{TVM}([a,b])') + ' y dibuja la recta secante.',
       'Prueba primero ' + T('f(x)=3x^{2}-2') + ' en ' + T('[-1,2]') +
@@ -761,7 +1014,7 @@
       'Prueba luego ' + T('f(x)=x^{2}+3x') + ' en ' + T('[1,3]') + ': sale ' + T('7') +
       ', y la secante es ' + T('y=7x-3') + '.',
       'Con una recta como <code>3x-4</code> la TVM sale igual en todos los intervalos. ' +
-      'Compruebalo: es la propiedad que distingue a las funciones de primer grado.'
+      'Compruébalo: es la propiedad que distingue a las funciones de primer grado.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', '3x^2-2') +
       row(mini('a', 'a', -1, 0.5) + mini('b', 'b', 2, 0.5))
@@ -771,6 +1024,7 @@
       var F = readF(node, 'f', '3x^2-2');
       var a = readN(node, 'a', -1), b = readN(node, 'b', 2);
       if (Math.abs(b - a) < 1e-12) return errBox('el intervalo no puede ser un solo punto: pon ' + T('a\\neq b') + '.');
+      if (a > b) return errBox('en el intervalo ' + T('[a,b]') + ' tiene que ser ' + T('a\\lt b') + '.');
 
       var fa = F.f(a), fb = F.f(b);
       if (!isFinite(fa) || !isFinite(fb)) {
@@ -779,32 +1033,37 @@
       var tvm = (fb - fa) / (b - a);
 
       var h = step('Función: ' + TD('f(x)=' + F.tx));
-      h += step('Imagenes de los extremos: ' + T('f(' + par(a) + ')=' + nt(fa)) +
-        ' y ' + T('f(' + par(b) + ')=' + nt(fb)));
-      h += step('Variacion total, o tasa de variación: ' +
-        TD('\\mathrm{TV}(' + qt(a) + ',' + qt(b) + ')=f(' + par(b) + ')-f(' + par(a) + ')=' +
+      h += step('Valores en los extremos: ' + T('f(' + qt(a) + ')=' + nt(fa)) +
+        ' y ' + T('f(' + qt(b) + ')=' + nt(fb)) + '.');
+      h += step('Variación total (tasa de variación): ' +
+        TD('\\mathrm{TV}([' + qt(a) + ',' + qt(b) + '])=f(' + qt(b) + ')-f(' + qt(a) + ')=' +
         nt(fb) + '-' + par(fa) + '=' + nt(fb - fa)));
       h += step('Tasa de variación media: ' +
-        TD('\\mathrm{TVM}([' + qt(a) + ',' + qt(b) + '])=\\dfrac{f(' + par(b) + ')-f(' + par(a) + ')}{' +
+        TD('\\mathrm{TVM}([' + qt(a) + ',' + qt(b) + '])=\\dfrac{f(' + qt(b) + ')-f(' + qt(a) + ')}{' +
         qt(b) + '-' + par(a) + '}=\\dfrac{' + nt(fb - fa) + '}{' + nt(b - a) + '}=' + nt(tvm)));
 
       var n0 = fa - tvm * a;
       h += step(key('Recta secante: ') + T('y=' + lineT(tvm, n0)) +
         '. Su pendiente es exactamente la TVM.');
       h += step(note('Lectura: entre ' + T('x=' + qt(a)) + ' y ' + T('x=' + qt(b)) +
-        ' la función varia, en promedio, ' + num(tvm) + ' unidades de ' + T('y') +
-        ' por cada unidad de ' + T('x') + '.'));
+        (Math.abs(tvm) < 1e-9 ? ' la función, en promedio, no varía (la secante es horizontal).'
+          : ' la función ' + (tvm > 0 ? 'aumenta' : 'disminuye') + ', en promedio, ' + num(Math.abs(tvm)) +
+          (Math.abs(Math.abs(tvm) - 1) < 1e-9 ? ' unidad de ' : ' unidades de ') + T('y') + ' por cada unidad de ' + T('x') + '.')));
+      if (cortesDominio(F.f, a, b).length) {
+        h += warnStep('Cuidado: la función no está definida en todo ' + T('[a,b]') +
+          '. La TVM solo compara los extremos y aquí no describe cómo cambia la función.');
+      }
 
-      var lo = Math.min(a, b), hi = Math.max(a, b), sp = (hi - lo) || 1;
+      var sp = (b - a) || 1;
       h += plot({
-        xmin: lo - sp * 0.6, xmax: hi + sp * 0.6,
+        xmin: a - sp * 0.6, xmax: b + sp * 0.6,
         curves: [{ f: F.f, color: '#2563eb' }],
         segs: [{ x1: a, y1: fa, x2: b, y2: fb, color: '#dc2626', width: 2 },
         { x1: a, y1: fa, x2: b, y2: fa, color: '#059669', dash: '4 3' },
         { x1: b, y1: fa, x2: b, y2: fb, color: '#059669', dash: '4 3' }],
         pts: [{ x: a, y: fa, label: 'A' }, { x: b, y: fb, label: 'B' }],
         caption: 'En azul la función; en rojo la secante por ' + T('A') + ' y ' + T('B') +
-          '; en verde el avance horizontal ' + T(nt(b - a)) + ' y el ascenso vertical ' + T(nt(fb - fa)) + '.'
+          '; en verde el avance horizontal ' + T(nt(b - a)) + ' y la variación vertical ' + T(nt(fb - fa)) + '.'
       });
       return h;
     });
@@ -818,7 +1077,8 @@
       'Con una recta, <code>3x-4</code>, todas las filas dan el mismo valor. ' +
       'Con <code>x^2-1</code> cada tramo da un valor distinto: la TVM depende del tramo.',
       'Valores de partida sugeridos: <code>x^2-1</code>, <code>a = -3</code>, <code>b = 2</code>, <code>n = 5</code>.',
-      'Fijate en la última columna: cuando los tramos son estrechos, la TVM se parece cada vez mas a la pendiente de la tangente en el centro del tramo.'
+      'Fíjate en la última columna: en una parábola la TVM de cada tramo coincide con la pendiente de la tangente ' +
+      'en su punto medio. Con <code>x^3</code> no coinciden, pero se parecen cada vez más al aumentar ' + T('n') + '.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2-1') +
       row(mini('a', 'a', -3, 0.5) + mini('b', 'b', 2, 0.5) + mini('n', 'tramos n', 5, 1))
@@ -827,45 +1087,54 @@
     live(node, out, function () {
       var F = readF(node, 'f', 'x^2-1');
       var a = readN(node, 'a', -3), b = readN(node, 'b', 2);
-      var n = Math.max(1, Math.min(24, Math.round(readN(node, 'n', 5))));
-      if (Math.abs(b - a) < 1e-12) return errBox('el intervalo no puede ser un solo punto.');
+      var n = readInt(node, 'n', 1, 24);
+      if (a >= b) return errBox('en el intervalo ' + T('[a,b]') + ' tiene que ser ' + T('a\\lt b') + '.');
 
-      var dxv = (b - a) / n, rows = [], vals = [], i, x1, x2, y1, y2, t;
+      var dxv = (b - a) / n, rows = [], vals = [], centro = true, i, x1, x2, y1, y2, t, md;
       for (i = 0; i < n; i++) {
-        x1 = a + i * dxv; x2 = x1 + dxv;
+        x1 = a + i * dxv; x2 = i === n - 1 ? b : x1 + dxv;
         y1 = F.f(x1); y2 = F.f(x2);
-        t = (y2 - y1) / dxv;
-        vals.push(t);
-        rows.push([T('[' + nt(x1) + ',' + nt(x2) + ']'), T(nt(y1)), T(nt(y2)),
-          key(T(nt(t))), T(nt(F.df((x1 + x2) / 2)))]);
+        t = (y2 - y1) / (x2 - x1);
+        md = F.df((x1 + x2) / 2);
+        if (isFinite(t)) vals.push(t);
+        if (!isFinite(t) || !isFinite(md) || Math.abs(t - md) > 1e-6 * (1 + Math.abs(t))) centro = false;
+        rows.push([T('[' + nt(x1) + ',\\ ' + nt(x2) + ']'), valor(y1), valor(y2),
+          isFinite(t) ? key(T(nt(t))) : bad('no existe'), valor(md)]);
       }
+      if (!vals.length) return errBox('la función no está definida en los extremos de ningún tramo.');
 
       var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
       var h = step('Función: ' + TD('f(x)=' + F.tx));
-      h += step('Cada tramo mide ' + T('h=' + nt(dxv)) + '.');
+      h += step('Cada tramo mide ' + T('h=\\dfrac{b-a}{n}=' + nt(dxv)) + '.');
       h += tbl(['Tramo', T('f') + ' al empezar', T('f') + ' al acabar',
-        T('\\mathrm{TVM}'), T("f'") + ' en el centro'], rows);
+        T('\\mathrm{TVM}'), T("f'") + ' en el punto medio'], rows);
 
-      if (mx - mn < 1e-9) {
+      if (cortesDominio(F.f, a, b).length) {
+        h += warnStep('La función no está definida en todo ' + T('[a,b]') + ': los tramos que la atraviesan no tienen sentido.');
+      } else if (esAfin(F.f, a, b)) {
         h += step(ok('Todas las TVM coinciden: ' + T(nt(mn)) + '.') +
-          ' Eso ocurre exactamente cuando la función es de primer grado, porque su gráfica es una recta y su pendiente no cambia.');
+          ' Ocurre siempre en las rectas (funciones de primer grado o constantes): su pendiente no cambia.');
+      } else if (mx - mn < 1e-9) {
+        h += step('En este reparto las TVM coinciden (' + T(nt(mn)) + '), pero la función no es una recta: ' +
+          'cambia ' + T('n') + ' y verás valores distintos.');
       } else {
         h += warnStep('Las TVM van de ' + T(nt(mn)) + ' a ' + T(nt(mx)) +
-          '. No son constantes, asi que un solo numero no describe bien como varia la función en todo el intervalo. ' +
-          'Esa es la limitacion que obliga a inventar la derivada.');
+          '. No son constantes, así que un solo número no describe bien cómo varía la función en todo el intervalo. ' +
+          'Esa es la limitación que obliga a inventar la derivada.');
       }
+      h += step(note(centro ? 'Aquí la TVM de cada tramo coincide exactamente con la derivada en su punto medio.'
+        : 'Cuanto más estrechos son los tramos, más se parece cada TVM a la derivada en el punto medio.'));
 
-      var sp = Math.abs(b - a) || 1;
-      var segs = [];
+      var sp = (b - a) || 1, segs = [];
       for (i = 0; i < n; i++) {
         x1 = a + i * dxv; x2 = x1 + dxv;
         segs.push({ x1: x1, y1: F.f(x1), x2: x2, y2: F.f(x2), color: '#dc2626', width: 1.8 });
       }
       h += plot({
-        xmin: Math.min(a, b) - sp * 0.15, xmax: Math.max(a, b) + sp * 0.15,
+        xmin: a - sp * 0.15, xmax: b + sp * 0.15,
         curves: [{ f: F.f, color: '#2563eb' }],
         segs: segs,
-        caption: 'La poligonal roja es la cadena de secantes. Cuanto mas tramos, mas se pega a la curva azul.'
+        caption: 'La poligonal roja es la cadena de secantes. Cuantos más tramos, más se pega a la curva azul.'
       });
       return h;
     });
@@ -875,68 +1144,77 @@
 
   reg('velocidad', function (node) {
     var out = shell(node, 'Applet \u00b7 Velocidad media a partir de una tabla', [
-      'Aqui no hay formula: solo una tabla de medidas, como las que toma un radar o una caja negra.',
-      'Escribe los tiempos y las distancias separados por comas, con el mismo numero de datos en las dos filas.',
-      'Datos de partida: el aterrizaje de un avion, con el tiempo en segundos y la distancia recorrida en metros.',
+      'Aquí no hay fórmula: solo una tabla de medidas, como las que toma un radar o una caja negra.',
+      'Escribe los tiempos (en orden creciente) y las distancias separados por comas, con el mismo número de datos ' +
+      'en las dos filas. Si usas coma decimal, separa los datos con «;».',
+      'Datos de partida: el aterrizaje de un avión, con el tiempo en segundos y la distancia recorrida en metros.',
       'Cambia los extremos ' + T('t_{1}') + ' y ' + T('t_{2}') +
       ' para ver la velocidad media en cada tramo. Deben ser valores que aparezcan en la fila de tiempos.',
       'Pregunta guiada: la velocidad media entre ' + T('0') + ' y ' + T('14') +
-      ' segundos, ¿coincide con la velocidad media entre ' + T('0') + ' y ' + T('6') + '? ¿Por que no?'
+      ' segundos, ¿coincide con la velocidad media entre ' + T('0') + ' y ' + T('6') + '? ¿Por qué no?'
     ],
       rowText('t', 'tiempos', '0, 2, 4, 6, 8, 10, 12, 14') +
       rowText('d', 'distancias', '0, 100, 175, 230, 270, 300, 325, 340') +
       row(mini('t1', 't\u2081', 0, 1) + mini('t2', 't\u2082', 14, 1) +
-        sel('u', 'unidades', [['m/s', 'metros y segundos'], ['km/min', 'kilometros y minutos']], 'm/s'))
+        sel('u', 'unidades', [['m/s', 'metros y segundos'], ['km/min', 'kilómetros y minutos']], 'm/s'))
     );
 
     live(node, out, function () {
-      var ts = readList(node, 't', '0'), ds = readList(node, 'd', '0');
+      var ts = readList(node, 't', '0'), ds = readList(node, 'd', '0'), i;
       if (ts.length < 2) return errBox('hacen falta al menos dos tiempos.');
       if (ts.length !== ds.length) {
         return errBox('hay ' + ts.length + ' tiempos y ' + ds.length +
-          ' distancias. Las dos filas deben tener el mismo numero de datos.');
+          ' distancias. Las dos filas deben tener el mismo número de datos.');
       }
-      var u = readS(node, 'u', 'm/s');
-      var un = u === 'm/s' ? 'm/s' : 'km/min';
+      for (i = 1; i < ts.length; i++) {
+        if (!(ts[i] > ts[i - 1])) return errBox('los tiempos tienen que estar en orden creciente y sin repetirse.');
+      }
+      var un = readS(node, 'u', 'm/s') === 'm/s' ? 'm/s' : 'km/min';
       var t1 = readN(node, 't1', ts[0]), t2 = readN(node, 't2', ts[ts.length - 1]);
 
       function idx(t) {
-        var best = -1, bd = Infinity;
-        for (var i = 0; i < ts.length; i++) {
-          if (Math.abs(ts[i] - t) < bd) { bd = Math.abs(ts[i] - t); best = i; }
-        }
+        var best = 0;
+        for (var i = 1; i < ts.length; i++) if (Math.abs(ts[i] - t) < Math.abs(ts[best] - t)) best = i;
         return best;
       }
-      var i1 = idx(t1), i2 = idx(t2);
-      if (i1 === i2) return errBox('los dos extremos caen en el mismo dato. Separalos.');
+      var i1 = idx(t1), i2 = idx(t2), aviso = [];
+      [[t1, i1, 't_{1}'], [t2, i2, 't_{2}']].forEach(function (p) {
+        if (Math.abs(ts[p[1]] - p[0]) > 1e-9) {
+          aviso.push(T(p[2] + '=' + nt(p[0])) + ' no está en la tabla: uso el dato más cercano, ' + T(nt(ts[p[1]])) + '.');
+        }
+      });
+      if (i1 === i2) return errBox('los dos extremos caen en el mismo dato. Sepáralos.');
       if (i1 > i2) { var tmp = i1; i1 = i2; i2 = tmp; }
 
-      var hrow = ['Tiempo'], drow = ['Distancia'], i;
+      var hrow = ['Tiempo'], drow = ['Distancia'];
       for (i = 0; i < ts.length; i++) {
         hrow.push((i >= i1 && i <= i2) ? key(T(nt(ts[i]))) : T(nt(ts[i])));
         drow.push((i >= i1 && i <= i2) ? key(T(nt(ds[i]))) : T(nt(ds[i])));
       }
 
       var dt = ts[i2] - ts[i1], dd = ds[i2] - ds[i1], vm = dd / dt;
-      var h = tbl(hrow, [drow]);
+      var h = aviso.length ? warnStep(aviso.join(' ')) : '';
+      h += tbl(hrow, [drow]);
       h += step('Tramo elegido: de ' + T('t=' + nt(ts[i1])) + ' a ' + T('t=' + nt(ts[i2])) + '.');
       h += step('Velocidad media: ' +
         TD('v_{m}=\\dfrac{d(' + nt(ts[i2]) + ')-d(' + nt(ts[i1]) + ')}{' + nt(ts[i2]) + '-' + par(ts[i1]) +
-        '}=\\dfrac{' + nt(dd) + '}{' + nt(dt) + '}=' + nt(vm) + '\\ \\mathrm{' + un + '}'));
+          '}=\\dfrac{' + nt(dd) + '}{' + nt(dt) + '}=' + nt(vm) + '\\ \\mathrm{' + un + '}'));
 
-      var tramos = [], j;
+      var tramos = [], vs = [], j;
       for (j = 0; j + 1 < ts.length; j++) {
-        tramos.push([T('[' + nt(ts[j]) + ',' + nt(ts[j + 1]) + ']'),
-        T(nt(ds[j + 1] - ds[j])), key(T(nt((ds[j + 1] - ds[j]) / (ts[j + 1] - ts[j]))))]);
+        var v = (ds[j + 1] - ds[j]) / (ts[j + 1] - ts[j]);
+        vs.push(v);
+        tramos.push([T('[' + nt(ts[j]) + ',\\ ' + nt(ts[j + 1]) + ']'), T(nt(ds[j + 1] - ds[j])), key(T(nt(v)))]);
       }
       h += step('Velocidad media en cada tramo consecutivo:');
       h += tbl(['Tramo', 'Distancia recorrida', 'Velocidad media (' + un + ')'], tramos);
 
-      var vs = tramos.map(function (r) { return parseFloat(plain(r[2]).replace(',', '.')); });
       var vmin = Math.min.apply(null, vs), vmax = Math.max.apply(null, vs);
-      h += warnStep('La velocidad media de los tramos va de ' + num(vmin) + ' a ' + num(vmax) + ' ' + un +
-        '. Una sola velocidad media esconde toda esa variación: por eso la ' + key('TVM') +
-        ' informa del promedio, pero no de lo que pasa en un instante concreto.');
+      h += vmax - vmin < 1e-9
+        ? step('En todos los tramos la velocidad media es ' + num(vmin) + ' ' + un + ': el movimiento es uniforme.')
+        : warnStep('La velocidad media de los tramos va de ' + num(vmin) + ' a ' + num(vmax) + ' ' + un +
+          '. Una sola velocidad media esconde toda esa variación: por eso la ' + key('TVM') +
+          ' informa del promedio, pero no de lo que pasa en un instante concreto.');
 
       var pts = [], segs = [];
       for (i = 0; i < ts.length; i++) {
@@ -949,7 +1227,7 @@
       var spx = ts[ts.length - 1] - ts[0];
       h += plot({
         xmin: ts[0] - spx * 0.08, xmax: ts[ts.length - 1] + spx * 0.08,
-        curves: [], segs: segs, pts: pts,
+        curves: [], segs: segs, pts: pts, nx: 't', ny: 'd',
         caption: 'Los puntos azules son las medidas. La recta roja une los dos extremos del tramo elegido: su pendiente es la velocidad media.'
       });
       return h;
@@ -965,14 +1243,14 @@
   reg('cociente', function (node) {
     var out = shell(node, 'Applet \u00b7 El cociente incremental cuando ' + T('h\\to 0'), [
       'Este applet calcula ' + T('\\dfrac{f(a+h)-f(a)}{h}') + ' para valores de ' + T('h') +
-      ' cada vez mas pequenos, por los dos lados.',
+      ' cada vez más pequeños, por los dos lados.',
       'Empieza con ' + T('f(x)=0{,}1x^{2}+118x-143{,}3') + ' en ' + T('a=4') +
       ', el coche multado de los apuntes. Escribe <code>0.1x^2+118x-143.3</code> y <code>a = 4</code>. ' +
       'Los valores se acercan a ' + T('118{,}8') + '.',
       'Prueba también <code>x^2</code> en <code>a = 3</code>: el cociente tiende a ' + T('6') + '.',
-      'Y prueba <code>abs(x)</code>... no lo admite. Piensa por que: en ' + T('x=0') +
-      ' esa función tiene un pico y los dos lados no se ponen de acuerdo.',
-      'Los decimales se escriben con punto: <code>0.1</code>. La coma también vale entre cifras.'
+      'Prueba <code>abs(x)</code> en <code>a = 0</code>: por la izquierda sale ' + T('-1') + ' y por la derecha ' +
+      T('+1') + '. Piensa por qué: en ' + T('x=0') + ' la función tiene un pico y los dos lados no se ponen de acuerdo.',
+      'Los decimales se pueden escribir con coma o con punto.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', '0.1x^2+118x-143.3') +
       row(mini('a', 'a', 4, 0.5))
@@ -985,37 +1263,28 @@
       if (!isFinite(fa)) return errBox('la función no está definida en ' + T('x=' + qt(a)) + '.');
 
       var hs = [1, 0.5, 0.1, 0.01, 0.001, 0.0001];
-      var rows = [], i, hv, dpos, dneg;
+      var rows = [], i, hv;
       for (i = 0; i < hs.length; i++) {
         hv = hs[i];
-        dpos = (F.f(a + hv) - fa) / hv;
-        dneg = (F.f(a - hv) - fa) / (-hv);
         rows.push([T(nt(hv, 6)),
-          T(nt(dneg, 6)),
-          T(nt(dpos, 6))]);
+          valor((F.f(a - hv) - fa) / (-hv), 6),
+          valor((F.f(a + hv) - fa) / hv, 6)]);
       }
 
       var h = step('Función: ' + TD('f(x)=' + F.tx) + ' y punto ' + T('a=' + qt(a)) +
-        ', con ' + T('f(' + par(a) + ')=' + nt(fa)) + '.');
+        ', con ' + T('f(' + qt(a) + ')=' + nt(fa)) + '.');
       h += step('Cociente incremental: ' +
-        TD('\\dfrac{f(' + par(a) + '+h)-f(' + par(a) + ')}{h}'));
+        TD('\\dfrac{f(' + qt(a) + '+h)-f(' + qt(a) + ')}{h}'));
       h += tbl([T('h'), 'por la izquierda (' + T('-h') + ')', 'por la derecha (' + T('+h') + ')'], rows);
 
-      if (F.dast) {
-        var m = F.df(a);
-        h += step(key('Limite exacto: ') + TD("f'(" + par(a) + ')=' + nt(m)) +
-          ' calculado con las reglas de derivación, no con la tabla.');
-        h += step(note('La tabla se acerca a ese numero, pero nunca lo alcanza. La derivada no es un valor de la tabla: es el limite al que la tabla apunta.'));
+      var P = analizaPunto(F, a);
+      if (P.ok) {
+        h += step(P.exacta
+          ? key('Límite exacto: ') + TD("f'(" + qt(a) + ')=' + nt(P.m)) + ' calculado con las reglas de derivación, no con la tabla.'
+          : key('Límite: ') + TD("f'(" + qt(a) + ')\\approx ' + nt(P.m)) + ' según la tabla.');
+        h += step(note('La tabla se acerca a ese número, pero nunca lo alcanza. La derivada no es un valor de la tabla: es el límite al que la tabla apunta.'));
       } else {
-        h += warnStep('No puedo derivar está función con reglas: ' + (F.derr || 'expresión no admitida') +
-          ' Fijate igualmente en la tabla, que es la que decide.');
-      }
-
-      var izq = (F.f(a - 1e-6) - fa) / (-1e-6), der = (F.f(a + 1e-6) - fa) / 1e-6;
-      if (isFinite(izq) && isFinite(der) && Math.abs(izq - der) > 1e-3 * (1 + Math.abs(der))) {
-        h += warnStep(bad('Los dos lados no coinciden') + ': por la izquierda tiende a ' + num(izq, 3) +
-          ' y por la derecha a ' + num(der, 3) + '. Entonces el limite no existe y ' +
-          T('f') + ' no es derivable en ' + T('x=' + qt(a)) + '. Graficamente, ahi hay un pico.');
+        h += warnStep(bad('No existe la derivada: ') + porQueNo(P, a));
       }
 
       var sp = Math.max(1, Math.abs(a) * 0.5);
@@ -1030,7 +1299,7 @@
         segs: segs,
         pts: [{ x: a, y: fa, label: 'P' }],
         caption: 'Tres secantes desde ' + T('P') + ' con ' + T('h') +
-          ' cada vez menor. Se van girando hasta apoyarse en la curva.'
+          ' cada vez menor. Van girando alrededor de ' + T('P') + ' hacia la tangente.'
       });
       return h;
     });
@@ -1039,13 +1308,13 @@
   /* ---------- Applet · Derivada por definicion, paso a paso ---------- */
 
   reg('definicion', function (node) {
-    var out = shell(node, 'Applet \u00b7 Derivada por definici\u00f3n, paso a paso', [
-      'Sigue el esquema de cuatro pasos de los apuntes: ' + T('f(a+h)') + ', el incremento, el cociente y el limite.',
+    var out = shell(node, 'Applet \u00b7 Derivada por definición, paso a paso', [
+      'Sigue el esquema de cuatro pasos de los apuntes: ' + T('f(a+h)') + ', el incremento, el cociente y el límite.',
       'Empieza con <code>x^2+x</code> en <code>a = 3</code>: sale ' + T("f'(3)=7") + '.',
       'Prueba <code>sqrt(x)</code> en <code>a = 4</code>: sale ' + T('\\tfrac{1}{4}') +
       '. Ese es el caso que se resuelve multiplicando por el conjugado.',
       'Prueba <code>2/(x-1)</code> en <code>a = -1</code> y en <code>a = 0</code>, los dos ejemplos del libro de texto.',
-      'El paso 4 muestra el resultado exacto obtenido con reglas, para que compruebes que tu limite a mano coincide.'
+      'El paso 4 muestra el resultado exacto obtenido con reglas, para que compruebes que tu límite a mano coincide.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2+x') +
       row(mini('a', 'a', 3, 0.5))
@@ -1057,50 +1326,56 @@
       var fa = F.f(a);
       if (!isFinite(fa)) {
         return errBox('la función no está definida en ' + T('x=' + qt(a)) +
-          ', asi que no se puede hablar de su derivada ahi. Antes de derivar hay que comprobar la continuidad.');
+          ', así que no se puede hablar de su derivada ahí. Antes de derivar hay que comprobar la continuidad.');
       }
 
       /* f(a+h) se compone sustituyendo x por (a+h) en el arbol. */
-      var H = { k: 'x' };                     /* reusamos el nodo x como si fuese h */
-      var ahead = simpN(subst(F.ast, add(N(a), H)));
-      var texAH = tex(ahead).replace(/x/g, 'h');
+      var H = { k: 'n', v: NaN, s: 'h' };     /* h como símbolo, sin valor */
+      var texAH = tex(subst(F.ast, add(N(a), H)));
 
       var h = step(key('Paso 0. ') + 'Comprobamos que la función existe en el punto: ' +
-        T('f(' + par(a) + ')=' + nt(fa)) + '. ' +
+        T('f(' + qt(a) + ')=' + nt(fa)) + '. ' +
         note('Sin continuidad en el punto no hay derivada.'));
-      h += step(key('Paso 1. ') + 'Sustituimos ' + T('x') + ' por ' + T(par(a) + '+h') + ': ' +
-        TD('f(' + par(a) + '+h)=' + texAH));
+      h += step(key('Paso 1. ') + 'Sustituimos ' + T('x') + ' por ' + T(qt(a) + '+h') + ': ' +
+        TD('f(' + qt(a) + '+h)=' + texAH));
+      /* f(a) exacto (e^{-2}) si no es un decimal corto */
+      var faTx = Math.abs(fa * 1e4 - Math.round(fa * 1e4)) < 1e-6 ? par(fa) : tex(subst(F.ast, N(a)));
       h += step(key('Paso 2. ') + 'Restamos el valor en el punto: ' +
-        TD('f(' + par(a) + '+h)-f(' + par(a) + ')=' + texAH + '-' + par(fa)));
+        TD('f(' + qt(a) + '+h)-f(' + qt(a) + ')=' + texAH + '-' + faTx));
       h += step(key('Paso 3. ') + 'Dividimos entre ' + T('h') + ': ' +
-        TD('\\dfrac{f(' + par(a) + '+h)-f(' + par(a) + ')}{h}'));
+        TD('\\dfrac{f(' + qt(a) + '+h)-f(' + qt(a) + ')}{h}'));
 
       var hs = [0.1, 0.01, 0.001, 0.0001, 0.00001], rows = [], i, hv;
       for (i = 0; i < hs.length; i++) {
         hv = hs[i];
-        rows.push([T(nt(hv, 7)), T(nt((F.f(a + hv) - fa) / hv, 7)), T(nt((F.f(a - hv) - fa) / (-hv), 7))]);
+        rows.push([T(nt(hv, 7)), valor((F.f(a + hv) - fa) / hv, 6), valor((F.f(a - hv) - fa) / (-hv), 6)]);
       }
-      h += step(key('Paso 4. ') + 'Hacemos ' + T('h\\to 0') + '. Aparece la indeterminacion ' +
-        T('\\tfrac{0}{0}') + ', que hay que resolver simplificando. Numericamente:');
+      h += step(key('Paso 4. ') + 'Hacemos ' + T('h\\to 0') + '. Aparece la indeterminación ' +
+        T('\\tfrac{0}{0}') + ', que hay que resolver simplificando. Numéricamente:');
       h += tbl([T('h'), 'cociente con ' + T('+h'), 'cociente con ' + T('-h')], rows);
 
-      if (F.dast) {
+      var P = analizaPunto(F, a);
+      if (!P.ok) {
+        h += warnStep(bad('El límite no existe: ') + porQueNo(P, a));
+      } else if (P.exacta) {
         h += step('Con reglas de derivación: ' + TD("f'(x)=" + F.dtx) +
-          ' y por tanto ' + TD("f'(" + par(a) + ')=' + nt(F.df(a))));
-        h += step(ok('Los dos caminos coinciden.') + ' El limite de la definicion y la sustitución en ' +
-          T("f'(x)") + ' dan el mismo numero, como tenia que ser.');
+          ' y por tanto ' + TD("f'(" + qt(a) + ')=' + nt(P.m)));
+        h += step(ok('Los dos caminos coinciden.') + ' El límite de la definición y la sustitución en ' +
+          T("f'(x)") + ' dan el mismo número, como tenía que ser.');
       }
 
-      h += step(note('Truco de calculo segun el tipo de función: si es polinómica, saca ' + T('h') +
-        ' factor comun; si es una fraccion, haz denominador comun; si hay una raiz, multiplica arriba y abajo por el conjugado.'));
+      h += step(note('Truco de cálculo según el tipo de función: si es polinómica, saca ' + T('h') +
+        ' factor común; si es una fracción, haz denominador común; si hay una raíz, multiplica arriba y abajo por el conjugado.'));
 
       var sp = Math.max(1, Math.abs(a) * 0.6);
+      var curvas = [{ f: F.f, color: '#2563eb' }];
+      if (P.ok) curvas.push({ f: function (x) { return fa + P.m * (x - a); }, color: '#dc2626', dash: '6 4' });
       h += plot({
         xmin: a - sp * 1.5, xmax: a + sp * 1.5,
-        curves: [{ f: F.f, color: '#2563eb' },
-        { f: function (x) { return fa + F.df(a) * (x - a); }, color: '#dc2626', dash: '6 4' }],
+        curves: curvas,
         pts: [{ x: a, y: fa, label: 'P' }],
-        caption: 'En rojo discontinuo, la recta cuya pendiente es el limite calculado.'
+        caption: P.ok ? 'En rojo discontinuo, la recta tangente: su pendiente es el límite calculado.'
+          : 'En azul la función. En ' + T('P') + ' no hay tangente con pendiente finita.'
       });
       return h;
     });
@@ -1110,12 +1385,12 @@
 
   reg('derivabilidad', function (node) {
     var out = shell(node, 'Applet \u00b7 ¿Continua? ¿Derivable?', [
-      'Una función definida a trozos. El applet comprueba primero la continuidad en el punto de cambio y despues las dos derivadas laterales.',
+      'Una función definida a trozos. El applet comprueba primero la continuidad en el punto de cambio y después las dos derivadas laterales.',
       'Valores de partida: ' + T('f(x)=4x-4') + ' si ' + T('x<2') + ' y ' + T('f(x)=x^{2}') +
       ' si ' + T('x\\ge 2') + '. Es continua y derivable: el caso ' + T('a=-4') + ', ' + T('b=1') + ' del libro.',
       'Cambia el trozo izquierdo a <code>4x</code>: sigue teniendo la misma pendiente lateral, pero ya no es continua. Sin continuidad no hay derivada.',
       'Cambia el trozo izquierdo a <code>x^2-4x+8</code>: es continua en ' + T('x=2') +
-      ' pero las pendientes laterales no coinciden. Ahi hay un ' + key('pico') + '.',
+      ' pero las pendientes laterales no coinciden. Ahí hay un ' + key('pico') + '.',
       'Prueba también <code>x^2</code> y <code>sqrt(x)</code> con <code>c = 1</code>, o cualquier pareja que se te ocurra.'
     ].concat(SINTAXIS),
       rowText('f1', 'si x < c, f(x) =', '4x-4') +
@@ -1123,36 +1398,62 @@
       row(mini('c', 'punto de cambio c', 2, 0.5))
     );
 
+    function texLim(v) { return !isFinite(v) ? (v > 0 ? '+\\infty' : '-\\infty') : nt(v, 4); }
+
+    /* límite lateral de un trozo en c (s = -1 izquierda, +1 derecha) */
+    function limLat(G, c, s) {
+      var v0 = G.f(c), v1 = G.f(c + s * 1e-6), v2 = G.f(c + s * 1e-9), v3 = G.f(c + s * 1e-12);
+      if (!isFinite(v2)) return NaN;
+      var d12 = Math.abs(v2 - v1), d23 = Math.abs(v3 - v2);
+      if ((Math.abs(v2) > 1e7 || (d12 > 1e-2 && d23 > 0.5 * d12)) && Math.abs(v2) > Math.abs(v1)) {
+        return v2 > 0 ? Infinity : -Infinity;
+      }
+      if (isFinite(v0) && Math.abs(v3 - v0) < 1e-3 * (1 + Math.abs(v0))) return v0;
+      return Math.round(v2 * 1e5) / 1e5;
+    }
+
     live(node, out, function () {
       var A = readF(node, 'f1', '4x-4'), B = readF(node, 'f2', 'x^2');
       var c = readN(node, 'c', 2);
 
-      var li = A.f(c - 1e-7), ld = B.f(c + 1e-7), fc = B.f(c);
+      var li = limLat(A, c, -1), ld = limLat(B, c, 1), fc = B.f(c);
       var h = step('Función a trozos: ' +
-        TD('f(x)=\\left\\{\\begin{array}{ll}' + A.tx + ' & \\text{si } x<' + qt(c) +
-        ' \\\\ ' + B.tx + ' & \\text{si } x\\ge ' + qt(c) + '\\end{array}\\right.'));
+        TD('f(x)=\\left\\{\\begin{array}{ll}' + A.tx + ' & \\text{si } x\\lt ' + qt(c) +
+          ' \\\\ ' + B.tx + ' & \\text{si } x\\ge ' + qt(c) + '\\end{array}\\right.'));
 
       h += step(key('Primero, la continuidad. ') +
-        'Limite por la izquierda ' + T(nt(li, 5)) + ', limite por la derecha ' + T(nt(ld, 5)) +
-        ', valor en el punto ' + T('f(' + par(c) + ')=' + nt(fc, 5)) + '.');
+        (!isNaN(li) ? 'Límite por la izquierda ' + T(texLim(li)) : 'Por la izquierda la función no existe') +
+        (!isNaN(ld) ? ', límite por la derecha ' + T(texLim(ld)) : ', por la derecha no existe') +
+        ', valor en el punto ' + (isFinite(fc) ? T('f(' + qt(c) + ')=' + nt(fc, 4)) : T('f(' + qt(c) + ')') + ' no definido') + '.');
 
-      var cont = isFinite(li) && isFinite(ld) && Math.abs(li - ld) < 1e-4 && Math.abs(ld - fc) < 1e-4;
+      var tol = 1e-4 * (1 + Math.abs(fc));
+      var cont = isFinite(li) && isFinite(ld) && isFinite(fc) && Math.abs(li - fc) < tol && Math.abs(ld - fc) < tol;
+      var mi, md;
       if (!cont) {
         h += warnStep(bad('No es continua en ') + T('x=' + qt(c)) +
-          ', asi que ' + bad('no es derivable') + ' ahi. Y no hace falta mirar las pendientes: ' +
-          'la continuidad es condicion necesaria. Un salto no admite recta tangente.');
+          ', así que ' + bad('no es derivable') + ' ahí. Y no hace falta mirar las pendientes: ' +
+          'la continuidad es condición necesaria. Una función discontinua no tiene recta tangente en ese punto.');
       } else {
         h += step(ok('Es continua en ') + T('x=' + qt(c)) + '. Podemos seguir.');
-        var mi = A.df(c - 1e-6), md = B.df(c + 1e-6);
+        var lateral = function (F, s) {
+          function q(e) { return (F.f(c + s * e) - fc) / (s * e); }
+          var q1 = q(1e-6), q2 = q(1e-8);
+          if (Math.abs(q2) > 50 && Math.abs(q2) > 2 * Math.abs(q1)) return q2 > 0 ? Infinity : -Infinity;
+          var ex = F.dast ? F.df(c) : NaN;
+          return isFinite(ex) && Math.abs(ex - q1) < 1e-2 * (1 + Math.abs(ex)) ? ex : Math.round(q1 * 1e4) / 1e4;
+        };
+        mi = lateral(A, -1); md = lateral(B, 1);
         h += step(key('Ahora, las derivadas laterales. ') +
-          (A.dtx ? T("f'(x)=" + A.dtx) + ' a la izquierda' : 'a la izquierda, numéricamente') +
-          ' da ' + T(nt(mi, 5)) + '; ' +
-          (B.dtx ? T("f'(x)=" + B.dtx) + ' a la derecha' : 'a la derecha, numéricamente') +
-          ' da ' + T(nt(md, 5)) + '.');
-        if (Math.abs(mi - md) < 1e-3 * (1 + Math.abs(md))) {
-          h += step(ok('Las dos pendientes coinciden') + ': ' + T("f'(" + par(c) + ')=' + nt(md, 4)) +
+          (A.dtx ? 'A la izquierda ' + T("f'(x)=" + A.dtx) + ', que en ' + T('x=' + qt(c)) + ' vale ' : 'A la izquierda, numéricamente, ') +
+          T(nt(mi, 4)) + '. ' +
+          (B.dtx ? 'A la derecha ' + T("f'(x)=" + B.dtx) + ', que vale ' : 'A la derecha, numéricamente, ') +
+          T(nt(md, 4)) + '.');
+        if (isFinite(mi) && isFinite(md) && Math.abs(mi - md) < 1e-3 * (1 + Math.abs(md))) {
+          h += step(ok('Las dos pendientes coinciden') + ': ' + T("f'(" + qt(c) + ')=' + nt(md, 4)) +
             '. La función es ' + ok('derivable') + ' en ' + T('x=' + qt(c)) +
-            ' y la gráfica pasa por ahi sin pico.');
+            ' y la gráfica pasa por ahí sin pico.');
+        } else if (!isFinite(mi) || !isFinite(md)) {
+          h += warnStep('Es continua pero ' + bad('no derivable') + ': una de las pendientes laterales es infinita (tangente vertical).');
         } else {
           h += warnStep('Es continua pero ' + bad('no derivable') + ': la pendiente por la izquierda es ' +
             num(mi, 4) + ' y por la derecha ' + num(md, 4) + '. Hay un ' + key('pico') +
@@ -1161,12 +1462,14 @@
       }
 
       var sp = Math.max(1.5, Math.abs(c));
+      var pts = [];
+      if (isFinite(li) && !cont) pts.push({ x: c, y: li, color: '#2563eb', open: true });
+      if (isFinite(fc)) pts.push({ x: c, y: fc, label: 'x=' + num(c), color: cont ? '#dc2626' : '#059669' });
       h += plot({
         xmin: c - sp, xmax: c + sp,
         curves: [{ f: function (x) { return x < c ? A.f(x) : NaN; }, color: '#2563eb' },
         { f: function (x) { return x >= c ? B.f(x) : NaN; }, color: '#059669' }],
-        segs: [],
-        pts: [{ x: c, y: fc, label: 'x=' + num(c) }],
+        pts: pts,
         caption: 'En azul el trozo izquierdo, en verde el derecho. Mira si se juntan y si lo hacen con la misma inclinación.'
       });
       return h;
@@ -1181,12 +1484,13 @@
 
   reg('secantes', function (node) {
     var out = shell(node, 'Applet \u00b7 De las secantes a la tangente', [
-      'Mueve el deslizador de ' + T('h') + ' y observa como la secante gira hasta apoyarse en la curva.',
+      'Mueve el deslizador de ' + T('h') + ' y observa cómo la secante gira hasta apoyarse en la curva.',
       'Empieza con <code>x^2</code> en <code>a = 1</code>. Con ' + T('h=1') + ' la secante tiene pendiente ' +
       T('3') + '; al reducir ' + T('h') + ' se acerca a ' + T('2') + ', que es ' + T("f'(1)") + '.',
       'Prueba con <code>sin(x)</code> en <code>a = 0</code>: la pendiente tiende a ' + T('1') + '. Sorprendente y cierto.',
-      'Ponle ' + T('h') + ' negativo: la secante llega desde el otro lado y acaba en la misma recta. Eso es que el limite existe.',
-      'Pregunta: ¿puede la tangente cortar la curva en otro punto lejano? Prueba <code>x^3-3x</code> en <code>a = 1</code> y mira la gráfica completa.'
+      'Ponle a ' + T('h') + ' un valor negativo: la secante llega desde el otro lado y acaba en la misma recta. Eso es que el límite existe.',
+      'Pregunta: ¿puede la tangente volver a cortar la curva? Prueba <code>x^3-3x</code> en <code>a = 1</code>: la tangente es ' +
+      T('y=-2') + ' y corta otra vez a la curva en ' + T('x=-2') + ' (compruébalo: ' + T('f(-2)=-2') + ').'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2') +
       row(mini('a', 'a', 1, 0.25)) +
@@ -1198,32 +1502,52 @@
       var a = readN(node, 'a', 1), hv = readN(node, 'h', 1);
       var fa = F.f(a);
       if (!isFinite(fa)) return errBox('la función no está definida en ' + T('x=' + qt(a)) + '.');
-      if (Math.abs(hv) < 1e-9) hv = 0.01;
+      var P = analizaPunto(F, a), fb = NaN, msec = NaN, h = '';
 
-      var fb = F.f(a + hv), msec = (fb - fa) / hv, mtan = F.df(a);
-      var h = step('Punto fijo ' + T('P(' + qt(a) + ',' + nt(fa) + ')') +
-        ' y punto movil ' + T('Q(' + nt(a + hv) + ',' + nt(fb) + ')') + ', con ' + T('h=' + nt(hv)) + '.');
-      h += step('Pendiente de la secante ' + T('PQ') + ': ' +
-        TD('m_{\\text{sec}}=\\dfrac{f(' + par(a) + '+h)-f(' + par(a) + ')}{h}=\\dfrac{' +
-        nt(fb - fa) + '}{' + nt(hv) + '}=' + nt(msec)));
-      h += step(key('Pendiente de la tangente: ') + T("f'(" + par(a) + ')=' + nt(mtan)) +
-        '. Diferencia actual: ' + T(nt(Math.abs(msec - mtan), 5)) + '.');
-      if (Math.abs(msec - mtan) < 0.01) {
-        h += step(ok('Con este ') + T('h') + ok(' la secante y la tangente ya casi no se distinguen.') +
-          ' Pero ojo: ' + T('h') + ' no vale cero. Si ' + T('h=0') + ', ' + T('Q') + ' y ' + T('P') +
-          ' son el mismo punto y por un solo punto pasan infinitas rectas.');
+      if (Math.abs(hv) < 1e-9) {
+        h += warnStep('Con ' + T('h=0') + ' el punto ' + T('Q') + ' coincide con ' + T('P') +
+          ' y no hay secante: por un solo punto pasan infinitas rectas. Mueve el deslizador.');
+        hv = 0;
+      } else {
+        fb = F.f(a + hv);
+        if (!isFinite(fb)) {
+          h += warnStep('Con este ' + T('h') + ' el punto ' + T('Q') + ' queda fuera del dominio de la función.');
+        } else {
+          msec = (fb - fa) / hv;
+          h += step('Punto fijo ' + T('P(' + nt(a) + ',\\ ' + nt(fa) + ')') +
+            ' y punto móvil ' + T('Q(' + nt(a + hv) + ',\\ ' + nt(fb) + ')') + ', con ' + T('h=' + nt(hv)) + '.');
+          h += step('Pendiente de la secante ' + T('PQ') + ': ' +
+            TD('m_{\\text{sec}}=\\dfrac{f(' + qt(a) + '+h)-f(' + qt(a) + ')}{h}=\\dfrac{' +
+              nt(fb - fa) + '}{' + nt(hv) + '}=' + nt(msec)));
+        }
       }
-      h += step(note('Ecuación de la tangente: ') + T('y=' + lineT(mtan, fa - mtan * a)) +
-        ', o en la forma punto-pendiente ' + T('y-' + par(fa) + '=' + par(mtan) + '(x-' + par(a) + ')') + '.');
+      if (P.ok) {
+        h += step(key('Pendiente de la tangente: ') + T("f'(" + qt(a) + ')=' + nt(P.m)) +
+          (isFinite(msec) ? '. Diferencia actual: ' + T(nt(Math.abs(msec - P.m), 5)) : '') + '.');
+        if (isFinite(msec) && Math.abs(msec - P.m) < 0.01) {
+          h += step(ok('Con este ') + T('h') + ok(' la secante y la tangente ya casi no se distinguen.') +
+            ' Pero ojo: ' + T('h') + ' no vale cero. Si ' + T('h=0') + ', ' + T('Q') + ' y ' + T('P') +
+            ' son el mismo punto y por un solo punto pasan infinitas rectas.');
+        }
+        h += step(note('Ecuación de la tangente: ') + T('y=' + lineT(P.m, fa - P.m * a)) +
+          ', o en la forma punto-pendiente ' + T('y-' + par(fa) + '=' + par(P.m) + '\\,(x-' + par(a) + ')') + '.');
+      } else {
+        h += warnStep(bad('No hay recta tangente con pendiente finita: ') + porQueNo(P, a));
+      }
 
       var sp = Math.max(2, Math.abs(hv) * 1.8, Math.abs(a) * 0.8);
+      var curvas = [{ f: F.f, color: '#2563eb' }], pts = [{ x: a, y: fa, label: 'P' }];
+      if (P.ok) curvas.push({ f: function (x) { return fa + P.m * (x - a); }, color: '#059669', width: 2 });
+      if (isFinite(msec)) {
+        curvas.push({ f: function (x) { return fa + msec * (x - a); }, color: '#dc2626', dash: '6 4' });
+        pts.push({ x: a + hv, y: fb, label: 'Q', color: '#b45309' });
+      }
       h += plot({
         xmin: a - sp, xmax: a + sp,
-        curves: [{ f: F.f, color: '#2563eb' },
-        { f: function (x) { return fa + mtan * (x - a); }, color: '#059669', width: 2 },
-        { f: function (x) { return fa + msec * (x - a); }, color: '#dc2626', dash: '6 4' }],
-        pts: [{ x: a, y: fa, label: 'P' }, { x: a + hv, y: fb, label: 'Q', color: '#b45309' }],
-        caption: 'Azul: la función. Verde: la tangente en ' + T('P') + '. Rojo discontinuo: la secante ' + T('PQ') + '.'
+        curves: curvas,
+        pts: pts,
+        caption: 'Azul: la función' + (P.ok ? '. Verde: la tangente en ' + T('P') : '') +
+          (isFinite(msec) ? '. Rojo discontinuo: la secante ' + T('PQ') : '') + '.'
       });
       return h;
     });
@@ -1236,10 +1560,10 @@
       'Escribe la función y la abscisa ' + T('a') + '. El applet deriva, calcula la pendiente y compone las dos rectas.',
       'Empieza con <code>x-x^2</code> en <code>a = 2</code>, el ejercicio del libro: sale ' + T('y=-3x+4') + '.',
       'Prueba <code>4/(x-2)</code> en <code>a = 3</code>: sale ' + T('y=-4x+16') + '.',
-      'Prueba <code>x^2/(x^2+1)</code> y busca donde la tangente es horizontal. ' +
+      'Prueba <code>x^2/(x^2+1)</code> y busca dónde la tangente es horizontal. ' +
       'Pista: pon ' + T('a=0') + ' y mira el valor de ' + T("f'(a)") + '.',
-      'El error mas repetido es confundir ' + T('f(a)') + ' con ' + T("f'(a)") +
-      '. El primero es la altura del punto; el segundo, la inclinación. Aqui los ves separados.'
+      'El error más repetido es confundir ' + T('f(a)') + ' con ' + T("f'(a)") +
+      '. El primero es la altura del punto; el segundo, la inclinación. Aquí los ves separados.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x-x^2') +
       row(mini('a', 'a', 2, 0.5) + sel('n', 'dibujar', [['t', 'solo la tangente'], ['tn', 'tangente y normal']], 't'))
@@ -1250,52 +1574,60 @@
       var a = readN(node, 'a', 2), quiere = readS(node, 'n', 't');
       var fa = F.f(a);
       if (!isFinite(fa)) return errBox('la función no está definida en ' + T('x=' + qt(a)) + '. Elige otra abscisa.');
-      var m = F.df(a);
-      if (!isFinite(m)) return errBox('la derivada no existe en ' + T('x=' + qt(a)) + '.');
+      var P = analizaPunto(F, a);
+      if (!P.ok) {
+        var av = warnStep(bad('No se puede derivar: ') + porQueNo(P, a));
+        var sp0 = Math.max(2.5, Math.abs(a) * 1.2);
+        return av + plot({
+          xmin: a - sp0, xmax: a + sp0, curves: [{ f: F.f, color: '#2563eb' }],
+          pts: [{ x: a, y: fa, label: 'P(' + num(a) + '; ' + num(fa) + ')' }],
+          vlines: P.motivo === 'vertical' ? [{ x: a, color: '#dc2626' }] : [],
+          caption: P.motivo === 'vertical' ? 'La tangente existe, pero es vertical: ' + T('x=' + qt(a)) + '.' : 'Azul: la función.'
+        });
+      }
+      var m = P.m;
 
       var h = step('Función: ' + TD('f(x)=' + F.tx));
-      if (F.dtx) h += step('Función derivada: ' + TD("f'(x)=" + F.dtx) +
-        note('La derivada conserva el orden de los términos de ') + T('f') +
-        note(': cada sumando de arriba tiene su derivada en la misma posición. ') +
-        'La recta tangente, en cambio, se escribe en la forma canónica ' + T('y=mx+n') +
-        ', con la pendiente delante.');
-      else h += warnStep('No puedo derivar con reglas está expresión; uso una aproximación numerica de ' + T("f'(a)") + '.');
+      if (F.dtx) h += step('Función derivada: ' + TD("f'(x)=" + F.dtx));
+      else h += warnStep('No aplico reglas a esta expresión; uso una aproximación numérica de ' + T("f'(a)") + '.');
 
       h += step('Punto de tangencia: ' + T('a=' + qt(a)) + ', ' +
-        key(T('f(' + par(a) + ')=' + nt(fa))) + '. Es la ' + key('altura') + '.');
-      h += step('Pendiente: ' + key(T("f'(" + par(a) + ')=' + nt(m))) + '. Es la ' + key('inclinación') + '.');
+        key(T('f(' + qt(a) + ')=' + nt(fa))) + '. Es la ' + key('altura') + '.');
+      h += step('Pendiente: ' + key(T("f'(" + qt(a) + ')=' + nt(m))) + '. Es la ' + key('inclinación') + '.');
       h += step('Forma punto-pendiente: ' +
         TD('y-' + par(fa) + '=' + par(m) + '\\left(x-' + par(a) + '\\right)'));
-      h += step(key('Recta tangente: ') + TD('y=' + lineT(m, fa - m * a)));
-
-      var comp = fa - m * a + m * a;
+      h += step(key('Recta tangente: ') + TD('y=' + lineT(m, fa - m * a)) +
+        note('Se escribe en la forma ' + T('y=mx+n') + ', con la pendiente delante.'));
       h += step(note('Comprobación: sustituye ' + T('x=' + qt(a)) + ' en la tangente y debe salir ' +
-        T(nt(comp)) + ', que es ' + T('f(' + par(a) + ')') + '. Si no sale, hay un error de signo.'));
+        T(nt(fa)) + ', que es ' + T('f(' + qt(a) + ')') + '. Si no sale, hay un error de signo.'));
 
       if (Math.abs(m) < 1e-9) {
-        h += step(ok('La pendiente es cero') + ', asi que la tangente es la recta horizontal ' +
-          T('y=' + qt(fa)) + ', paralela al eje ' + T('x') + '. Esos puntos son los candidatos a maximo o minimo.');
+        h += step(ok('La pendiente es cero') + ', así que la tangente es la recta horizontal ' +
+          T('y=' + qt(fa)) + ', paralela al eje ' + T('x') + '. Esos puntos son los candidatos a máximo o mínimo.');
       }
 
       var curves = [{ f: F.f, color: '#2563eb' },
       { f: function (x) { return fa + m * (x - a); }, color: '#dc2626', width: 2 }];
+      var vl = [];
       if (quiere === 'tn') {
         if (Math.abs(m) < 1e-9) {
-          h += step('Recta normal: es vertical, ' + T('x=' + qt(a)) +
-            ', porque es perpendicular a una tangente horizontal.');
+          h += step(key('Recta normal: ') + T('x=' + qt(a)) +
+            ', vertical, porque es perpendicular a una tangente horizontal.');
+          vl.push({ x: a, color: '#7c3aed' });
         } else {
           var mn = -1 / m;
-          h += step(key('Recta normal: ') + TD('y=' + lineT(mn, fa - mn * a)) +
-            ' con pendiente ' + T('-\\dfrac{1}{f\'(' + par(a) + ')}=' + nt(mn)) + '.');
+          h += step(key('Recta normal: ') + 'su pendiente es ' + T('m_{n}=-\\dfrac{1}{f\'(' + qt(a) + ')}=' + qt(mn)) + '. ' +
+            TD('y=' + lineT(mn, fa - mn * a)));
           curves.push({ f: function (x) { return fa + mn * (x - a); }, color: '#7c3aed', dash: '5 4' });
         }
       }
 
       var sp = Math.max(2.5, Math.abs(a) * 1.2);
       h += plot({
-        xmin: a - sp, xmax: a + sp, curves: curves,
-        pts: [{ x: a, y: fa, label: 'P(' + num(a) + ', ' + num(fa) + ')' }],
-        caption: 'Azul: la función. Rojo: la tangente' + (quiere === 'tn' ? '. Violeta: la normal' : '') + '.'
+        xmin: a - sp, xmax: a + sp, curves: curves, vlines: vl, iguales: quiere === 'tn',
+        pts: [{ x: a, y: fa, label: 'P(' + num(a) + '; ' + num(fa) + ')' }],
+        caption: 'Azul: la función. Rojo: la tangente' +
+          (quiere === 'tn' ? '. Violeta: la normal (ejes a la misma escala para que se vea el ángulo recto)' : '') + '.'
       });
       return h;
     });
@@ -1305,14 +1637,14 @@
 
   reg('signo', function (node) {
     var out = shell(node, 'Applet \u00b7 El signo de ' + T("f'") + ' y el crecimiento', [
-      'Dos graficas alineadas: arriba ' + T('f') + ', abajo ' + T("f'") +
-      '. Compara donde ' + T("f'") + ' está por encima del eje y donde ' + T('f') + ' sube.',
+      'Dos gráficas alineadas: arriba ' + T('f') + ', abajo ' + T("f'") +
+      '. Compara dónde ' + T("f'") + ' está por encima del eje y dónde ' + T('f') + ' sube.',
       'Empieza con <code>x^3-3x</code> en ' + T('[-3,3]') + '. La derivada se anula en ' +
       T('x=-1') + ' y ' + T('x=1') + ', justo donde ' + T('f') + ' cambia de sentido.',
       'Prueba <code>x^2-4x+3</code>: la derivada es una recta y solo cambia de signo una vez.',
       'Prueba <code>1/x</code> en ' + T('[-3,3]') + ': la derivada es siempre negativa, y sin embargo la función no es decreciente en todo el conjunto. ' +
-      'Piensa por que: el intervalo se rompe en ' + T('x=0') + '.',
-      'Las raices de ' + T("f'") + ' se buscan numéricamente, asi que pueden salir con decimales aunque sean exactas.'
+      'Piensa por qué: el intervalo se rompe en ' + T('x=0') + '.',
+      'Las raíces de ' + T("f'") + ' se buscan numéricamente, así que pueden salir con decimales aunque sean exactas.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^3-3x') +
       row(mini('a', 'desde', -3, 0.5) + mini('b', 'hasta', 3, 0.5))
@@ -1326,57 +1658,104 @@
       var h = step('Función: ' + TD('f(x)=' + F.tx));
       if (F.dtx) h += step('Derivada: ' + TD("f'(x)=" + F.dtx));
 
-      /* raices de f' por cambio de signo, con biseccion */
-      var Nn = 800, raices = [], i, x1, x2, y1, y2, lo, hi, mid;
-      for (i = 0; i < Nn; i++) {
-        x1 = a + (b - a) * i / Nn; x2 = a + (b - a) * (i + 1) / Nn;
-        y1 = F.df(x1); y2 = F.df(x2);
-        if (!isFinite(y1) || !isFinite(y2)) continue;
-        if (y1 === 0) { raices.push(x1); continue; }
-        if (y1 * y2 < 0 && Math.abs(y1) < 1e6 && Math.abs(y2) < 1e6) {
-          lo = x1; hi = x2;
-          for (var j = 0; j < 60; j++) {
-            mid = (lo + hi) / 2;
-            if (F.df(lo) * F.df(mid) <= 0) hi = mid; else lo = mid;
-          }
-          raices.push((lo + hi) / 2);
-        }
+      /* puntos donde la función se rompe y raíces de f' */
+      var cortes = cortesDominio(F.f, a, b), picos = [], raices = [];
+      var Nn = 1200, xs = [], i, d;
+      for (i = 0; i <= Nn; i++) xs.push(a + (b - a) * i / Nn);
+      for (d = 1; d <= 4; d++) {
+        if ((b - a) * d > 300) break;
+        for (var q = Math.ceil(a * d); q <= b * d; q++) xs.push(q / d);
       }
-      raices = raices.filter(function (r, k) { return k === 0 || Math.abs(r - raices[k - 1]) > 1e-4; });
-
-      var cortes = [a].concat(raices).concat([b]), rows = [];
-      for (i = 0; i + 1 < cortes.length; i++) {
-        var xm = (cortes[i] + cortes[i + 1]) / 2, s = F.df(xm);
-        if (!isFinite(s)) {
-          rows.push([T('(' + nt(cortes[i]) + ',' + nt(cortes[i + 1]) + ')'), 'no definida', 'no se puede decidir']);
+      xs.sort(function (u, v) { return u - v; });
+      var ys = xs.map(function (x) { return isFinite(F.f(x)) ? F.df(x) : NaN; });
+      var rompe = function (u, v) { return cortes.some(function (c) { return c > u - 1e-12 && c < v + 1e-12; }); };
+      var mete = function (L, r) {
+        r = Math.round(r * 1e8) / 1e8;
+        if (r > a + 1e-9 && r < b - 1e-9 && !L.some(function (z) { return Math.abs(z - r) < (b - a) / 600; })) L.push(r);
+      };
+      var motivos = [];
+      var candidato = function (r) {
+        r = Math.round(r * 1e8) / 1e8;
+        var P = analizaPunto(F, r);
+        if (P.ok) mete(raices, r);
+        else if (P.motivo === 'pico' || P.motivo === 'vertical') {
+          var n0 = picos.length;
+          mete(picos, r);
+          if (picos.length > n0) motivos.push(P.motivo === 'pico' ? 'pico' : 'tangente vertical');
+        }
+      };
+      var definidos = ys.filter(isFinite);
+      var constante = definidos.length && definidos.every(function (v) { return Math.abs(v) < 1e-12; });
+      for (i = 0; !constante && i < xs.length; i++) {
+        if (isFinite(ys[i]) && Math.abs(ys[i]) < 1e-12 && !cortes.some(function (c) { return Math.abs(c - xs[i]) < 1e-9; })) {
+          if (!(i > 0 && Math.abs(ys[i - 1]) < 1e-12) || !(i < xs.length - 1 && Math.abs(ys[i + 1]) < 1e-12)) candidato(xs[i]);
           continue;
         }
-        rows.push([T('(' + nt(cortes[i]) + ',' + nt(cortes[i + 1]) + ')'),
-          s > 0 ? ok('positiva') : bad('negativa'),
-          s > 0 ? ok('f crece') : bad('f decrece')]);
+        if (i === 0 || !isFinite(ys[i - 1]) || !isFinite(ys[i]) || ys[i - 1] * ys[i] >= 0 || rompe(xs[i - 1], xs[i])) continue;
+        var lo = xs[i - 1], hi = xs[i], mid;
+        for (var j = 0; j < 60; j++) {
+          mid = (lo + hi) / 2;
+          if (F.df(lo) * F.df(mid) <= 0) hi = mid; else lo = mid;
+        }
+        mid = Math.round((lo + hi) / 2 * 1e8) / 1e8;
+        if (!analizaPunto(F, mid).ok || Math.abs(F.df(mid)) < 1e-3 * (1 + Math.abs(ys[i]))) candidato(mid);
+      }
+      raices.sort(function (u, v) { return u - v; });
+
+      var marcas = [a].concat(raices, cortes, picos, [b]).sort(function (u, v) { return u - v; });
+      var rows = [], signos = [];
+      for (i = 0; i + 1 < marcas.length; i++) {
+        if (marcas[i + 1] - marcas[i] < 1e-7) continue;
+        var xm = (marcas[i] + marcas[i + 1]) / 2, s = isFinite(F.f(xm)) ? F.df(xm) : NaN;
+        var I = T(intervalo(marcas[i], marcas[i + 1]));
+        if (!isFinite(s)) { rows.push([I, 'no existe', 'fuera del dominio']); signos.push(null); continue; }
+        signos.push(Math.abs(s) < 1e-12 ? 0 : s > 0 ? 1 : -1);
+        rows.push([I,
+          Math.abs(s) < 1e-12 ? 'nula' : s > 0 ? ok('positiva') : bad('negativa'),
+          Math.abs(s) < 1e-12 ? 'f constante' : s > 0 ? ok('f crece') : bad('f decrece')]);
       }
 
-      if (raices.length) {
+      if (constante) h += step('La derivada es cero en todo el intervalo: la función es constante.');
+      else if (raices.length) {
         h += step('La derivada se anula en: ' + raices.map(function (r) { return T('x=' + nt(r, 4)); }).join(', ') +
-          '. ' + note('Esos son los puntos donde la tangente es horizontal.'));
+          '. ' + note('Ahí la tangente es horizontal.'));
       } else {
-        h += step('La derivada no se anula en este intervalo, asi que no cambia de signo por esa via.');
+        h += step('La derivada no se anula en este intervalo.');
+      }
+      if (cortes.length) {
+        h += step('La función no está definida o se rompe en ' + cortes.map(function (c) { return T('x=' + nt(c, 4)); }).join(', ') +
+          ': ahí se parte el intervalo.');
+      }
+      if (picos.length) {
+        h += step('No es derivable en ' + picos.map(function (c, i) { return T('x=' + nt(c, 4)) + ' (' + motivos[i] + ')'; }).join(', ') +
+          ': también ahí puede cambiar el crecimiento.');
       }
       h += tbl(['Intervalo', 'Signo de ' + T("f'"), 'Comportamiento de ' + T('f')], rows);
 
-      h += step(note('Regla: el signo de ') + T("f'") + note(' no dice si la función es grande o pequena, sino si sube o baja. ') +
+      raices.forEach(function (r) {
+        var izq = F.df(r - 1e-4), der = F.df(r + 1e-4);
+        if (izq * der > 0) {
+          h += step(note('En ') + T('x=' + nt(r, 4)) + note(' la derivada se anula sin cambiar de signo: la tangente es horizontal, pero no hay máximo ni mínimo.'));
+        }
+      });
+      h += step(note('Regla: el signo de ') + T("f'") + note(' no dice si la función es grande o pequeña, sino si sube o baja. ') +
         'Una función puede tomar valores enormes y estar decreciendo.');
 
+      var vl = cortes.filter(function (c) { return Math.abs(F.f(c + 1e-7)) > 1e4 || Math.abs(F.f(c - 1e-7)) > 1e4; })
+        .map(function (c) { return { x: c, color: '#6b7280' }; });
       h += plot({
-        h: 250, xmin: a, xmax: b,
+        h: 260, xmin: a, xmax: b,
         curves: [{ f: F.f, color: '#2563eb' }],
         pts: raices.map(function (r) { return { x: r, y: F.f(r), color: '#dc2626' }; }),
+        vlines: vl,
         caption: 'Arriba, ' + T('f') + '. Los puntos rojos son los de tangente horizontal.'
       });
       h += plot({
-        h: 250, xmin: a, xmax: b,
-        curves: [{ f: F.df, color: '#059669' }],
+        h: 260, xmin: a, xmax: b, cero: true,
+        curves: [{ f: function (x) { return isFinite(F.f(x)) ? F.df(x) : NaN; }, color: '#059669' }],
         pts: raices.map(function (r) { return { x: r, y: 0, color: '#dc2626' }; }),
+        vlines: vl,
+        ny: "f'",
         caption: 'Abajo, ' + T("f'") + '. Donde está por encima del eje, la de arriba sube.'
       });
       return h;
@@ -1386,15 +1765,15 @@
   /* ---------- Applet · Aproximación lineal ---------- */
 
   reg('aproxima', function (node) {
-    var out = shell(node, 'Applet \u00b7 La tangente como aproximaci\u00f3n', [
-      'La tangente sirve para estimar valores de la función cerca del punto. Aqui se mide el error de esa estimación.',
+    var out = shell(node, 'Applet \u00b7 La tangente como aproximación', [
+      'La tangente sirve para estimar valores de la función cerca del punto. Aquí se mide el error de esa estimación.',
       'Empieza con <code>sqrt(x)</code>, <code>a = 4</code> y <code>x = 4.2</code>: la tangente da ' +
       T('2{,}05') + ' y el valor real es casi el mismo.',
-      'Aleja ' + T('x') + ' del punto, por ejemplo <code>x = 9</code>, y mira como el error crece. ' +
+      'Aleja ' + T('x') + ' del punto, por ejemplo <code>x = 9</code>, y mira cómo el error crece. ' +
       'La aproximación solo es buena ' + key('cerca') + '.',
       'Prueba con <code>exp(x)</code> en <code>a = 0</code>: la tangente es ' + T('y=1+x') +
-      ', la aproximación mas usada en economia para intereses pequenos.',
-      'Pensamiento critico: si tu modelo de ventas es lineal porque has usado una tangente, ¿hasta donde puedes extrapolar sin decir tonterias?'
+      ', la aproximación más usada en economía para intereses pequeños.',
+      'Pensamiento crítico: si tu modelo de ventas es lineal porque has usado una tangente, ¿hasta dónde puedes extrapolar sin decir tonterías?'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'sqrt(x)') +
       row(mini('a', 'punto a', 4, 0.5) + mini('x', 'estimar en x', 4.2, 0.1))
@@ -1403,31 +1782,37 @@
     live(node, out, function () {
       var F = readF(node, 'f', 'sqrt(x)');
       var a = readN(node, 'a', 4), x = readN(node, 'x', 4.2);
-      var fa = F.f(a), m = F.df(a);
+      var fa = F.f(a);
       if (!isFinite(fa)) return errBox('la función no está definida en ' + T('x=' + qt(a)) + '.');
+      var P = analizaPunto(F, a);
+      if (!P.ok) return errBox('no hay tangente en la que apoyarse: ' + porQueNo(P, a));
+      var m = P.m;
 
       var apr = fa + m * (x - a), real = F.f(x);
       var err = real - apr;
       var rel = Math.abs(real) > 1e-12 ? Math.abs(err / real) * 100 : NaN;
 
       var h = step('Tangente en ' + T('a=' + qt(a)) + ': ' + TD('y=' + lineT(m, fa - m * a)));
-      h += step('Estimacion en ' + T('x=' + nt(x)) + ': ' +
-        TD('y=' + nt(fa) + par(m) + '\\cdot\\left(' + nt(x) + '-' + par(a) + '\\right)=' + nt(apr, 6)));
-      h += step('Valor verdadero: ' + T('f(' + par(x) + ')=' + nt(real, 6)) +
-        '. Error absoluto ' + key(T(nt(Math.abs(err), 6))) +
-        (isFinite(rel) ? ', error relativo ' + key(num(rel, 3) + ' %') : '') + '.');
-
-      if (Math.abs(err) < 1e-3 * (1 + Math.abs(real))) {
-        h += step(ok('La aproximación es excelente.') + ' Estas muy cerca del punto de tangencia.');
-      } else if (isFinite(rel) && rel > 10) {
-        h += warnStep(bad('Error superior al 10 %.') + ' Te has alejado demasiado de ' +
-          T('x=' + qt(a)) + '. La tangente es una recta y la función no lo es: la distancia entre las dos crece.');
+      h += step('Aproximación lineal ' + T('f(x)\\approx f(a)+f\'(a)\\,(x-a)') + ' en ' + T('x=' + nt(x)) + ': ' +
+        TD('f(' + nt(x) + ')\\approx ' + nt(fa) + '+' + par(m) + '\\cdot\\left(' + nt(x) + '-' + par(a) + '\\right)=' + nt(apr, 6)));
+      if (!isFinite(real)) {
+        h += warnStep('La función no está definida en ' + T('x=' + nt(x)) + ': no hay valor real con el que comparar.');
+      } else {
+        h += step('Valor verdadero: ' + T('f(' + qt(x) + ')=' + nt(real, 6)) +
+          '. Error absoluto ' + key(T(nt(Math.abs(err), 6))) +
+          (isFinite(rel) ? ', error relativo ' + key(num(rel, 3) + ' %') : '') + '.');
+        if (Math.abs(err) < 1e-3 * (1 + Math.abs(real))) {
+          h += step(ok('La aproximación es excelente.') + ' Estás muy cerca del punto de tangencia.');
+        } else if (isFinite(rel) && rel > 10) {
+          h += warnStep(bad('Error superior al 10 %.') + ' Te has alejado demasiado de ' +
+            T('x=' + qt(a)) + '. La tangente es una recta y la función no lo es: la distancia entre las dos crece.');
+        }
       }
 
       h += tbl(['Distancia ' + T('x-a'), 'Aproximación', 'Valor real', 'Error'],
         [0.1, 0.5, 1, 2, 5].map(function (d) {
-          var xx = a + d, ap = fa + m * d, rr = F.f(xx);
-          return [T(nt(d)), T(nt(ap, 5)), T(nt(rr, 5)), T(nt(rr - ap, 5))];
+          var ap = fa + m * d, rr = F.f(a + d);
+          return [T(nt(d)), T(nt(ap, 5)), valor(rr, 5), valor(rr - ap, 5)];
         }));
 
       var sp = Math.max(Math.abs(x - a) * 2, 2);
@@ -1447,7 +1832,7 @@
   /* ---------- Applet de diagnostico ---------- */
 
   reg('diagnostico', function (node) {
-    var out = shell(node, 'Applet \u00b7 Diagn\u00f3stico t\u00e9cnico', [
+    var out = shell(node, 'Applet \u00b7 Diagnóstico técnico', [
       'Este applet no enseña matemáticas: comprueba que la página ha cargado bien lo que necesitan los demás.',
       'Si algo sale en rojo, revisa las rutas de <code>assets/_scripts.html</code> antes de seguir.'
     ], '');
@@ -1476,6 +1861,7 @@
     out.innerHTML = tbl(['Comprobación', 'Resultado'], rows) +
       step(note('Notación de prueba: ') + TD('\\dfrac{d}{dx}\\left(x^{2}+x\\right)=2x+1'));
     kt(out);
+    window.MX.decora(out);
   });
 
   /* ===================================================================
@@ -1491,9 +1877,11 @@
       coefV: coefV, binT: binT, lineT: lineT, plain: plain,
       parse: parse, ev: ev, D: D, simp: simp, simpN: simpN, tex: tex, subst: subst,
       N: N, XV: XV, add: add, sub: sub, mul: mul, dv: dv, pw: pw, neg: neg, fnode: fnode,
-      dnum: dnum, fnOf: fnOf, readF: readF,
+      bonito: bonito, dtex: dtex, poli: poli, esNum: esNum,
+      dnum: dnum, fnOf: fnOf, readF: readF, analizaPunto: analizaPunto, porQueNo: porQueNo,
+      cortesDominio: cortesDominio, readInt: readInt,
       plot: plot, tbl: tbl,
-      head: head, errBox: errBox, step: step, warnStep: warnStep,
+      errBox: errBox, step: step, warnStep: warnStep,
       key: key, ok: ok, bad: bad, note: note, chip: chip,
       rowText: rowText, mini: mini, rng: rng, sel: sel, row: row,
       shell: shell, live: live, readS: readS, readN: readN, readList: readList,
@@ -1501,9 +1889,8 @@
     }
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    setTimeout(boot, 0);
-  }
+  /* DOMContentLoaded llega después de TODOS los scripts diferidos, así que
+     el motor 2 ya ha registrado sus applets cuando se montan. */
+  if (document.readyState === 'complete') setTimeout(boot, 0);
+  else document.addEventListener('DOMContentLoaded', boot);
 })();
