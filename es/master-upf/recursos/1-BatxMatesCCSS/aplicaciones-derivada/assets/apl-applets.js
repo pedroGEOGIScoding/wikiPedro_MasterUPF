@@ -47,6 +47,7 @@
   function T(tex) {
     if (typeof window.katex === 'undefined') return '<code>' + tex + '</code>';
     try {
+      if (window.MX) tex = window.MX.limpiaTex(tex);
       return window.katex.renderToString(tex, { throwOnError: false });
     } catch (e) {
       return '<code>' + tex + '</code>';
@@ -71,8 +72,15 @@
   /*    el indice es el exponente: [2,0,1] representa x^2 + 2.        */
   /* ---------------------------------------------------------------- */
 
+  /* 2 · 0.5 · 3/4 (y nada más) */
+  function numero(t) {
+    var m = /^(\d+(?:\.\d*)?|\.\d+)(?:\/(\d+(?:\.\d*)?))?$/.exec(t);
+    return m ? parseFloat(m[1]) / (m[2] ? parseFloat(m[2]) : 1) : NaN;
+  }
+
   function parsePoly(s) {
-    s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-').replace(/\*/g, '');
+    s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-').replace(/\*/g, '').replace(/,/g, '.')
+      .replace(/²/g, '^2').replace(/³/g, '^3');
     if (!s) return null;
     if (s.charAt(0) !== '-' && s.charAt(0) !== '+') s = '+' + s;
     var re = /([+-])([^+-]+)/g, m, c = [], usado = 0;
@@ -81,12 +89,12 @@
       var sg = (m[1] === '-') ? -1 : 1, t = m[2], coef, pw;
       var i = t.indexOf('x');
       if (i < 0) {
-        coef = parseFloat(t); pw = 0;
+        coef = numero(t); pw = 0;
       } else {
         var a = t.slice(0, i), b = t.slice(i + 1);
-        coef = (a === '') ? 1 : parseFloat(a);
+        coef = (a === '') ? 1 : numero(a);
         if (b === '') pw = 1;
-        else if (b.charAt(0) === '^') pw = parseInt(b.slice(1), 10);
+        else if (/^\^\d+$/.test(b)) pw = parseInt(b.slice(1), 10);
         else return null;
       }
       if (!isFinite(coef) || !isFinite(pw) || pw < 0 || pw > 12) return null;
@@ -142,37 +150,88 @@
     return { q: q.length ? q : [0], r: r };
   }
 
-  /* Raices reales por muestreo y biseccion. Robusto y suficiente. */
+  /* Raíces reales, incluidas las múltiples: entre dos puntos críticos
+     consecutivos un polinomio es monótono, así que basta mirar esos
+     intervalos y los propios puntos críticos. */
+  function escala(p, x) {
+    var t = 0, i;
+    for (i = 0; i < p.length; i++) t += Math.abs(p[i] * Math.pow(x, i));
+    return Math.max(1, t);
+  }
+  function anula(p, x) { return Math.abs(polyEval(p, x)) <= 1e-9 * escala(p, x); }
+
   function polyRaices(c, xmin, xmax) {
     if (polyGrado(c) < 1) return [];
     xmin = (xmin === undefined) ? -40 : xmin;
     xmax = (xmax === undefined) ? 40 : xmax;
-    var paso = (xmax - xmin) / 8000, res = [], x, y0, y1, a, b, ym, j;
-    y0 = polyEval(c, xmin);
-    if (Math.abs(y0) < 1e-12) res.push(xmin);
-    for (x = xmin; x < xmax; x += paso) {
-      y1 = polyEval(c, x + paso);
-      if (Math.abs(y1) < 1e-12) { res.push(x + paso); y0 = y1; continue; }
-      if (y0 * y1 < 0) {
-        a = x; b = x + paso;
-        for (j = 0; j < 80; j++) {
-          ym = (a + b) / 2;
-          if (polyEval(c, a) * polyEval(c, ym) <= 0) b = ym; else a = ym;
+    var n = polyGrado(c), B = 0, i;
+    for (i = 0; i < n; i++) B = Math.max(B, Math.abs(c[i] / c[n]));
+    B += 1;
+    function todas(p) {
+      var g = polyGrado(p), res = [], j, k, a, b, m;
+      if (g < 1) return res;
+      if (g === 1) return [-p[0] / p[1]];
+      var pts = [-B].concat(todas(polyDeriv(p)).filter(function (x) { return x > -B && x < B; })).concat([B]);
+      for (j = 0; j < pts.length; j++) if (anula(p, pts[j])) res.push(pts[j]);
+      for (j = 0; j < pts.length - 1; j++) {
+        a = pts[j]; b = pts[j + 1];
+        if (anula(p, a) || anula(p, b) || polyEval(p, a) * polyEval(p, b) > 0) continue;
+        for (k = 0; k < 90; k++) {
+          m = (a + b) / 2;
+          if (polyEval(p, a) * polyEval(p, m) <= 0) b = m; else a = m;
         }
         res.push((a + b) / 2);
       }
-      y0 = y1;
+      res.sort(function (u, v) { return u - v; });
+      return res.filter(function (v, q) { return !q || v - res[q - 1] > 1e-6; });
     }
-    /* Redondeo suave y eliminacion de duplicados. */
-    var lim = [], i;
-    res.sort(function (p, q2) { return p - q2; });
-    for (i = 0; i < res.length; i++) {
-      var v = res[i];
-      var rr = Math.round(v);
-      if (Math.abs(v - rr) < 1e-6) v = rr;
-      if (!lim.length || Math.abs(v - lim[lim.length - 1]) > 1e-6) lim.push(v);
+    return todas(c).map(function (v) {
+      var r = Math.round(v * 1e6) / 1e6;
+      if (Math.abs(v - r) < 1e-7) v = r;
+      return v === 0 ? 0 : v;
+    }).filter(function (v) { return v >= xmin - 1e-9 && v <= xmax + 1e-9; });
+  }
+
+  function multiplicidad(c, r) {
+    var m = 0, p = c;
+    while (m < 12 && anula(p, r)) {
+      m++;
+      if (p.length === 1) break;
+      p = polyDeriv(p);
     }
-    return lim;
+    return m;
+  }
+
+  /* Una función solo puede ser par o impar si su dominio es simétrico. */
+  function dominioSimetrico(polos) {
+    return polos.every(function (r) { return polos.some(function (q) { return Math.abs(q + r) < 1e-6; }); });
+  }
+
+  /* Cancela los factores (x − r) comunes a numerador y denominador. */
+  function simplifica(f) {
+    var n = f.n.slice(), d = f.d.slice(), cambia = false;
+    polyRaices(f.d, -40, 40).forEach(function (r) {
+      while (polyGrado(d) > 0 && anula(n, r) && anula(d, r)) {
+        n = polyDiv(n, [-r, 1]).q; d = polyDiv(d, [-r, 1]).q; cambia = true;
+      }
+    });
+    function limpio(v) { var q = Math.round(v); return Math.abs(v - q) < 1e-9 ? q : v; }
+    if (cambia && polyGrado(d) === 0) { var k0 = d[0]; n = n.map(function (v) { return v / k0; }); d = [1]; }
+    return { n: n.map(limpio), d: d.map(limpio), cambia: cambia };
+  }
+
+  /* Qué ocurre en un cero del denominador: hueco o asíntota vertical. */
+  function enPolo(f, r) {
+    var mn = multiplicidad(f.n, r), md = multiplicidad(f.d, r);
+    if (mn >= md) {
+      var y = 0, n = f.n, d = f.d, k;
+      if (mn === md) {
+        for (k = 0; k < md; k++) { n = polyDeriv(n); d = polyDeriv(d); }
+        y = polyEval(n, r) / polyEval(d, r);
+      }
+      return { hueco: true, y: y, mn: mn, md: md };
+    }
+    return { hueco: false, mn: mn, md: md, izq: racEval(f, r - 1e-4) > 0, der: racEval(f, r + 1e-4) > 0 };
   }
 
   /* ---------------------------------------------------------------- */
@@ -250,30 +309,22 @@
   }
 
   function shell(node, titulo, ayudas) {
-    node.innerHTML = '';
-    var caja = el('div', 'applet');
-    var cab = el('div', 'ap-head');
-    cab.appendChild(el('div', 'ap-title', titulo));
-    if (ayudas && ayudas.length) {
-      var ul = el('ul', 'ap-help'), i;
-      for (i = 0; i < ayudas.length; i++) ul.appendChild(el('li', null, ayudas[i]));
-      cab.appendChild(ul);
-    }
-    caja.appendChild(cab);
-    var ctr = el('div', null);
-    var salida = el('div', 'ap-out');
-    caja.appendChild(ctr);
-    caja.appendChild(salida);
-    node.appendChild(caja);
-    return { caja: caja, ctr: ctr, out: salida };
+    var out = MX.shell(node, { title: titulo, bullets: ayudas });
+    return { caja: node, ctr: node.querySelector('.mx-controls'), out: out };
   }
 
   function fila(padre, etiqueta, control) {
-    var f = el('div', 'ap-row');
-    f.appendChild(el('span', 'ap-lab', etiqueta));
-    f.appendChild(control);
-    padre.appendChild(f);
-    return f;
+    if (control.tagName === 'BUTTON') {
+      control.classList.add('ap-chip', 'ap-chip-accion');
+      padre.parentNode.querySelector('.mx-presets').appendChild(control);
+      return control;
+    }
+    var g = padre.querySelector('.mx-inputs');
+    if (!g) { g = el('div', 'mx-inputs'); padre.appendChild(g); }
+    var campo = MX.campo(etiqueta, control);
+    g.appendChild(campo);
+    MX.kt(campo);
+    return campo;
   }
 
   function entrada(valor, mini) {
@@ -306,118 +357,54 @@
 
   /* Ejecuta fn cada vez que el usuario cambia algo. */
   function vivo(controles, fn) {
+    var root = controles[0].closest('.mx-applet');
+    var out = root.querySelector('.mx-out');
+    var lienzos = Array.prototype.filter.call(root.children, function (c) { return c.classList.contains('mx-lienzo'); });
+    function run() {
+      lienzos.forEach(function (c) { c.innerHTML = ''; root.appendChild(c); });
+      try { fn(); }
+      catch (e) {
+        out.innerHTML = '';
+        paso(out, MX.esc(e && e.message ? e.message : String(e)), true);
+      }
+      lienzos.forEach(function (c) { if (c.parentNode === root) out.appendChild(c); });
+      MX.kt(out);
+      MX.decora(out);
+    }
     var i;
     for (i = 0; i < controles.length; i++) {
-      controles[i].addEventListener('input', fn);
-      controles[i].addEventListener('change', fn);
+      controles[i].addEventListener('input', run);
+      controles[i].addEventListener('change', run);
     }
-    fn();
+    run();
+    MX.observa(out, run);
   }
 
   /* ---------------------------------------------------------------- */
   /* 6. GRAFICA sobre canvas                                          */
   /* ---------------------------------------------------------------- */
 
+  /* Las gráficas se dibujan en SVG con el núcleo común (MX.grafica). */
   function lienzo(ancho, alto) {
-    var c = el('canvas');
-    c.width = ancho; c.height = alto;
-    c.style.maxWidth = '100%';
-    c.style.height = 'auto';
-    c.style.display = 'block';
-    c.style.margin = '0.6rem auto';
+    var c = el('div', 'mx-lienzo');
+    c._alto = alto / ancho;
     return c;
   }
 
   /* opts: {xmin,xmax,ymin,ymax, curvas:[{f,color,grosor}], puntos:[{x,y,color,etiqueta}],
             vlineas:[{x,color}], hlineas:[{y,color}], rectas:[{m,b,color}] } */
-  function dibuja(cv, opts) {
-    var g = cv.getContext('2d');
-    var W = cv.width, H = cv.height;
-    var xmin = opts.xmin, xmax = opts.xmax, ymin = opts.ymin, ymax = opts.ymax;
-    var X = function (x) { return (x - xmin) / (xmax - xmin) * W; };
-    var Y = function (y) { return H - (y - ymin) / (ymax - ymin) * H; };
-
-    g.clearRect(0, 0, W, H);
-    g.fillStyle = '#fff';
-    g.fillRect(0, 0, W, H);
-
-    /* Rejilla en pasos enteros. */
-    g.strokeStyle = '#eee'; g.lineWidth = 1;
-    var i;
-    for (i = Math.ceil(xmin); i <= Math.floor(xmax); i++) {
-      g.beginPath(); g.moveTo(X(i), 0); g.lineTo(X(i), H); g.stroke();
-    }
-    for (i = Math.ceil(ymin); i <= Math.floor(ymax); i++) {
-      g.beginPath(); g.moveTo(0, Y(i)); g.lineTo(W, Y(i)); g.stroke();
-    }
-
-    /* Ejes. */
-    g.strokeStyle = '#666'; g.lineWidth = 1.5;
-    if (ymin < 0 && ymax > 0) { g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(W, Y(0)); g.stroke(); }
-    if (xmin < 0 && xmax > 0) { g.beginPath(); g.moveTo(X(0), 0); g.lineTo(X(0), H); g.stroke(); }
-
-    /* Asintotas verticales. */
-    var j;
-    if (opts.vlineas) for (j = 0; j < opts.vlineas.length; j++) {
-      g.strokeStyle = opts.vlineas[j].color || '#c0392b';
-      g.lineWidth = 1.5;
-      g.setLineDash([6, 4]);
-      g.beginPath(); g.moveTo(X(opts.vlineas[j].x), 0); g.lineTo(X(opts.vlineas[j].x), H); g.stroke();
-      g.setLineDash([]);
-    }
-    if (opts.hlineas) for (j = 0; j < opts.hlineas.length; j++) {
-      g.strokeStyle = opts.hlineas[j].color || '#2980b9';
-      g.lineWidth = 1.5;
-      g.setLineDash([6, 4]);
-      g.beginPath(); g.moveTo(0, Y(opts.hlineas[j].y)); g.lineTo(W, Y(opts.hlineas[j].y)); g.stroke();
-      g.setLineDash([]);
-    }
-    if (opts.rectas) for (j = 0; j < opts.rectas.length; j++) {
-      var R = opts.rectas[j];
-      g.strokeStyle = R.color || '#8e44ad';
-      g.lineWidth = 1.5;
-      g.setLineDash([6, 4]);
-      g.beginPath();
-      g.moveTo(X(xmin), Y(R.m * xmin + R.b));
-      g.lineTo(X(xmax), Y(R.m * xmax + R.b));
-      g.stroke();
-      g.setLineDash([]);
-    }
-
-    /* Curvas, con corte del trazo en los saltos grandes. */
-    var N = 1400;
-    if (opts.curvas) for (j = 0; j < opts.curvas.length; j++) {
-      var C = opts.curvas[j];
-      g.strokeStyle = C.color || '#1f6feb';
-      g.lineWidth = C.grosor || 2.2;
-      g.beginPath();
-      var arranca = true, xp = 0, yp = 0, k, x, y;
-      for (k = 0; k <= N; k++) {
-        x = xmin + (xmax - xmin) * k / N;
-        y = C.f(x);
-        if (!isFinite(y) || y < ymin - (ymax - ymin) * 4 || y > ymax + (ymax - ymin) * 4) {
-          arranca = true; continue;
-        }
-        if (!arranca && Math.abs(Y(y) - yp) > H * 0.6) arranca = true;
-        if (arranca) { g.moveTo(X(x), Y(y)); arranca = false; }
-        else g.lineTo(X(x), Y(y));
-        xp = X(x); yp = Y(y);
-      }
-      g.stroke();
-    }
-
-    /* Puntos destacados. */
-    if (opts.puntos) for (j = 0; j < opts.puntos.length; j++) {
-      var P = opts.puntos[j];
-      if (!isFinite(P.y)) continue;
-      g.fillStyle = P.color || '#c0392b';
-      g.beginPath(); g.arc(X(P.x), Y(P.y), 4.5, 0, Math.PI * 2); g.fill();
-      if (P.etiqueta) {
-        g.fillStyle = '#333';
-        g.font = '12px sans-serif';
-        g.fillText(P.etiqueta, X(P.x) + 7, Y(P.y) - 7);
-      }
-    }
+  function dibuja(cv, o) {
+    var W = MX.ancho(cv.parentNode);
+    cv.innerHTML = MX.grafica({
+      W: W, H: Math.max(cv._alto < 0.3 ? 170 : 240, Math.min(400, Math.round(W * cv._alto * 1.15))),
+      x0: o.xmin, x1: o.xmax, y0: o.ymin, y1: o.ymax,
+      curvas: (o.curvas || []).map(function (c) { return { f: c.f, color: c.color, w: c.grosor }; }),
+      pts: (o.puntos || []).map(function (q) {
+        return { x: q.x, y: q.y, color: q.color, open: q.abierto, label: q.etiqueta ? MX.escribe(q.etiqueta).replace(/-(?=\d)/g, '−') : null };
+      }),
+      vlines: o.vlineas, hlines: o.hlineas,
+      rectas: (o.rectas || []).map(function (r) { return { m: r.m, n: r.b, color: r.color }; })
+    });
   }
 
   /* Rango vertical automatico a partir de una muestra. */
@@ -471,10 +458,10 @@
 
   var SINTAXIS = [
     'Escribe la potencia con el acento circunflejo: <code>x^3</code> es ' + T('x^{3}') + '.',
-    'El producto por un numero va pegado: <code>3x^2</code>, <code>-2x</code>, <code>5</code>.',
-    'Suma y resta los terminos sin espacios ni parentesis: <code>x^3-3x^2+2</code>.',
-    'Para una funcion racional usa la barra: <code>(x^2-1)/(x-2)</code>.',
-    'Si escribes algo que no entiende, el applet te avisa y no cambia la grafica.'
+    'El producto por un número va pegado: <code>3x^2</code>, <code>-2x</code>, <code>5</code>.',
+    'Suma y resta los términos sin espacios ni paréntesis: <code>x^3-3x^2+2</code>.',
+    'Para una función racional usa la barra: <code>(x^2-1)/(x-2)</code>.',
+    'Si escribes algo que no entiende, el applet te avisa y no cambia la gráfica.'
   ];
 
   function leePoly(campo, salida) {
@@ -500,15 +487,15 @@
   /* ================================================================ */
 
   reg('monotonia', function (node) {
-    var o = shell(node, 'Applet \u00b7 Monotonia y signo de la derivada', [
-      'Escribe una funcion polinomica y el applet calcula ' + T("f'(x)") +
-        ', busca donde se anula y construye la ' + key('tabla de signos') + '.',
-      'La grafica pinta en ' + ok('verde') + ' los tramos crecientes y en ' +
-        bad('rojo') + ' los decrecientes, para que veas la relacion de un golpe.',
+    var o = shell(node, 'Applet \u00b7 Monotonía y signo de la derivada', [
+      'Escribe una función polinómica y el applet calcula ' + T("f'(x)") +
+        ', busca dónde se anula y construye la ' + key('tabla de signos') + '.',
+      'La gráfica pinta en ' + ok('verde') + ' los tramos crecientes y en ' +
+        bad('rojo') + ' los decrecientes, para que veas la relación de un golpe.',
       'Empieza con <code>x^3-3x</code>: la derivada es ' + T("3x^{2}-3") +
         ', que se anula en ' + T('x=-1') + ' y ' + T('x=1') + '.',
       'Prueba <code>x^3</code>: la derivada se anula en ' + T('x=0') +
-        ' pero la funcion no deja de crecer. Ese caso importa.',
+        ' pero la función no deja de crecer. Ese caso importa.',
       'Prueba <code>x^2</code>, <code>-x^2+4x</code> y <code>x^4-2x^2</code>.'
     ].concat(SINTAXIS));
 
@@ -524,16 +511,16 @@
       var d = polyDeriv(c);
       var raices = polyRaices(d, -20, 20);
 
-      paso(o.out, 'Funcion: ' + T('f(x)=' + polyTex(c)));
+      paso(o.out, 'Función: ' + T('f(x)=' + polyTex(c)));
       paso(o.out, 'Derivada: ' + T("f'(x)=" + polyTex(d)));
 
       if (!raices.length) {
-        paso(o.out, 'La derivada no se anula en ningun punto, asi que ' +
+        paso(o.out, 'La derivada no se anula en ningún punto, así que ' +
           'mantiene el signo en todo ' + T('\\mathbb{R}') + '.');
       } else {
         var lista = raices.map(function (r) { return T('x=' + num(r)); }).join(', ');
         paso(o.out, 'La derivada se anula en ' + lista +
-          '. Estos son los ' + key('puntos criticos') + '.');
+          '. Estos son los ' + key('puntos críticos') + '.');
       }
 
       paso(o.out, tablaSignos(raices, function (x) { return polyEval(d, x); },
@@ -545,8 +532,8 @@
         var r = raices[i];
         var iz = polyEval(d, r - 0.01), de = polyEval(d, r + 0.01);
         var tipo;
-        if (iz > 0 && de < 0) tipo = 'maximo relativo';
-        else if (iz < 0 && de > 0) tipo = 'minimo relativo';
+        if (iz > 0 && de < 0) tipo = 'máximo relativo';
+        else if (iz < 0 && de > 0) tipo = 'mínimo relativo';
         else tipo = 'no es extremo, solo tangente horizontal';
         cls.push(T('x=' + num(r)) + ': ' + key(tipo) +
           ', con ' + T('f(' + num(r) + ')=' + num(polyEval(c, r))));
@@ -581,12 +568,12 @@
   reg('extremos2', function (node) {
     var o = shell(node, 'Applet \u00b7 Extremos con la segunda derivada', [
       'El criterio de la segunda derivada evita construir la tabla de signos: ' +
-        'basta evaluar ' + T("f''") + ' en cada punto critico.',
-      'Si ' + T("f''(a)>0") + ' hay ' + key('minimo') + '. Si ' + T("f''(a)<0") +
-        ' hay ' + key('maximo') + '. Si ' + T("f''(a)=0") + ' el criterio no decide.',
+        'basta evaluar ' + T("f''") + ' en cada punto crítico.',
+      'Si ' + T("f''(a)>0") + ' hay ' + key('mínimo') + '. Si ' + T("f''(a)<0") +
+        ' hay ' + key('máximo') + '. Si ' + T("f''(a)=0") + ' el criterio no decide.',
       'Prueba <code>x^3-3x</code> y compara con el applet anterior.',
-      'Prueba <code>x^4</code>: aqui ' + T("f''(0)=0") + ' y el criterio falla, ' +
-        'aunque hay minimo. Es el caso que hay que conocer.',
+      'Prueba <code>x^4</code>: aquí ' + T("f''(0)=0") + ' y el criterio falla, ' +
+        'aunque hay mínimo. Es el caso que hay que conocer.',
       'Prueba <code>x^3-6x^2+9x</code> y <code>-x^3+3x^2</code>.'
     ].concat(SINTAXIS));
 
@@ -606,7 +593,7 @@
         T("f'(x)=" + polyTex(d1)) + '<br>' + T("f''(x)=" + polyTex(d2)));
 
       if (!crit.length) {
-        paso(o.out, 'Sin puntos criticos: la funcion es monotona y no tiene extremos relativos.');
+        paso(o.out, 'Sin puntos críticos: la función es monótona y no tiene extremos relativos.');
       }
       var i, pts = [];
       for (i = 0; i < crit.length; i++) {
@@ -616,11 +603,11 @@
         if (Math.abs(v2) < 1e-9) {
           var iz = polyEval(d1, a - 0.01), de = polyEval(d1, a + 0.01);
           txt += 'el criterio ' + bad('no decide') + '. Volviendo al signo de ' + T("f'") + ': ';
-          if (iz > 0 && de < 0) txt += key('maximo');
-          else if (iz < 0 && de > 0) txt += key('minimo');
+          if (iz > 0 && de < 0) txt += key('máximo');
+          else if (iz < 0 && de > 0) txt += key('mínimo');
           else txt += key('no hay extremo');
-        } else if (v2 > 0) { txt += key('minimo relativo'); color = '#1e8449'; }
-        else { txt += key('maximo relativo'); }
+        } else if (v2 > 0) { txt += key('mínimo relativo'); color = '#1e8449'; }
+        else { txt += key('máximo relativo'); }
         txt += ' en ' + T('(' + num(a) + ',\\ ' + num(y) + ')');
         paso(o.out, txt);
         pts.push({ x: a, y: y, color: color, etiqueta: 'x=' + num(a) });
@@ -637,9 +624,9 @@
 
   reg('trescurvas', function (node) {
     var o = shell(node, 'Applet \u00b7 Comparador de f, f prima y f segunda', [
-      'Las tres graficas comparten el eje horizontal, asi que puedes leer ' +
+      'Las tres gráficas comparten el eje horizontal, así que puedes leer ' +
         'en vertical que le pasa a cada una en el mismo valor de ' + T('x') + '.',
-      'Fijate en la regla clave: donde ' + T("f'") + ' cruza el cero, ' + T('f') +
+      'Fíjate en la regla clave: donde ' + T("f'") + ' cruza el cero, ' + T('f') +
         ' tiene un pico o un valle.',
       'Y en la segunda: donde ' + T("f''") + ' cruza el cero, ' + T('f') +
         ' cambia de curvatura.',
@@ -662,6 +649,8 @@
 
       var pinta = function (cv, coef, color, etiqueta) {
         var rg = rangoY(function (x) { return polyEval(coef, x); }, -xr, xr);
+        o.out.appendChild(el('div', 'mx-rotulo', etiqueta));
+        o.out.appendChild(cv);
         dibuja(cv, {
           xmin: -xr, xmax: xr, ymin: rg.ymin, ymax: rg.ymax,
           curvas: [{ f: function (x) { return polyEval(coef, x); }, color: color }],
@@ -669,11 +658,10 @@
             return { x: r, y: 0, color: color, etiqueta: '' };
           })
         });
-        paso(o.out, etiqueta);
       };
 
-      paso(o.out, 'Arriba ' + chip('f') + ', en medio ' + chip("f'") +
-        ', abajo ' + chip("f''") + '. Los puntos marcan los ceros de cada una.');
+      o.out.appendChild(el('p', 'ap-note', 'Arriba ' + chip('f') + ', en medio ' + chip("f'") +
+        ', abajo ' + chip("f''") + '. Los puntos marcan los ceros de cada una.'));
       pinta(c1, c, '#1f6feb', T('f(x)=' + polyTex(c)));
       pinta(c2, d1, '#1e8449', T("f'(x)=" + polyTex(d1)));
       pinta(c3, d2, '#8e44ad', T("f''(x)=" + polyTex(d2)));
@@ -681,15 +669,15 @@
   });
 
   reg('partes', function (node) {
-    var o = shell(node, 'Applet \u00b7 Monotonia de una funcion definida por partes', [
-      'Escribe dos ramas polinomicas y el punto donde se separan. El applet ' +
-        'estudia la monotonia en cada trozo por separado.',
-      'Ademas comprueba si las dos ramas ' + key('empalman') +
+    var o = shell(node, 'Applet \u00b7 Monotonía de una función definida por partes', [
+      'Escribe dos ramas polinómicas y el punto donde se separan. El applet ' +
+        'estudia la monotonía en cada trozo por separado.',
+      'Además comprueba si las dos ramas ' + key('empalman') +
         ', comparando los valores laterales en el punto de corte.',
       'Prueba rama izquierda <code>x^2</code>, rama derecha <code>2x-1</code> y corte <code>1</code>: ' +
         'empalman y también coinciden las pendientes.',
-      'Prueba <code>x^2</code> y <code>-x+3</code> con corte <code>1</code>: ' +
-        'empalman en el valor pero no en la pendiente, y ahi no hay derivada.'
+      'Prueba <code>x^2</code> y <code>-x+2</code> con corte <code>1</code>: ' +
+        'empalman en el valor pero no en la pendiente, y ahí no hay derivada.'
     ].concat(SINTAXIS));
 
     var ci = entrada('x^2', true), cd = entrada('2x-1', true), cc = entrada('1', true);
@@ -703,8 +691,8 @@
       o.out.innerHTML = '';
       var pi = leePoly(ci, o.out); if (!pi) return;
       var pd = leePoly(cd, o.out); if (!pd) return;
-      var c0 = parseFloat(cc.value);
-      if (!isFinite(c0)) { paso(o.out, 'El punto de corte debe ser un numero.', true); return; }
+      var c0 = MX.lee(cc);
+      if (!isFinite(c0)) { paso(o.out, 'El punto de corte debe ser un número.', true); return; }
 
       var vi = polyEval(pi, c0), vd = polyEval(pd, c0);
       var di = polyDeriv(pi), dd = polyDeriv(pd);
@@ -720,25 +708,30 @@
           T('x=' + num(c0)) + ' coinciden y valen ' + T(num(vi)) + '.');
         if (Math.abs(mi - md) < 1e-9) {
           paso(o.out, ok('Y las pendientes también coinciden') + ', ' +
-            T(num(mi)) + ' por los dos lados, asi que la funcion ' +
+            T(num(mi)) + ' por los dos lados, así que la función ' +
             key('es derivable') + ' en el punto de corte.');
         } else {
           paso(o.out, bad('Pero las pendientes no coinciden') + ': ' +
             T(num(mi)) + ' por la izquierda y ' + T(num(md)) + ' por la derecha. ' +
-            'La funcion es continua pero ' + key('no derivable') +
-            ' ahi: hay un pico.', true);
+            'La función es continua pero ' + key('no derivable') +
+            ' ahí: hay un pico.', true);
         }
       } else {
         paso(o.out, bad('Las ramas no empalman') + ': ' + T(num(vi)) +
           ' por la izquierda y ' + T(num(vd)) + ' por la derecha. ' +
-          'Hay un ' + key('salto') + ', asi que no es continua ni derivable.', true);
+          'Hay un ' + key('salto') + ', así que no es continua ni derivable.', true);
       }
 
-      var rzi = polyRaices(di, -8, c0), rzd = polyRaices(dd, c0, 8);
-      paso(o.out, 'En la rama izquierda, ' + T("f'") + ' se anula en ' +
-        (rzi.length ? rzi.map(function (r) { return T('x=' + num(r)); }).join(', ') : 'ningun punto del tramo') + '.');
-      paso(o.out, 'En la rama derecha, ' + T("f'") + ' se anula en ' +
-        (rzd.length ? rzd.map(function (r) { return T('x=' + num(r)); }).join(', ') : 'ningun punto del tramo') + '.');
+      [['izquierda', di, function (r) { return r < c0 - 1e-9; }],
+       ['derecha', dd, function (r) { return r > c0 - 1e-9; }]].forEach(function (rama) {
+        var d = rama[1];
+        var nula = d.every(function (v) { return Math.abs(v) < 1e-12; });
+        var rz = nula ? [] : polyRaices(d, -40, 40).filter(rama[2]);
+        paso(o.out, 'En la rama ' + rama[0] + ', ' + T("f'") +
+          (nula ? ' vale siempre ' + T('0') + ': la función es constante en ese tramo.'
+            : rz.length ? ' se anula en ' + rz.map(function (r) { return T('x=' + num(r)); }).join(', ') + '.'
+              : ' no se anula en ningún punto del tramo.'));
+      });
 
       var F = function (x) { return x < c0 ? polyEval(pi, x) : polyEval(pd, x); };
       var rg = rangoY(F, -4, 4);
@@ -749,26 +742,27 @@
           { f: function (x) { return x >= c0 ? polyEval(pd, x) : NaN; }, color: '#e67e22' }
         ],
         vlineas: [{ x: c0, color: '#999' }],
-        puntos: [{ x: c0, y: vd, etiqueta: 'corte' }]
+        puntos: Math.abs(vi - vd) < 1e-9 ? [{ x: c0, y: vd, etiqueta: 'corte' }]
+          : [{ x: c0, y: vd, color: '#e67e22', etiqueta: 'corte' }, { x: c0, y: vi, color: '#1f6feb', abierto: true, etiqueta: '' }]
       });
     });
   });
 
   reg('optimiza', function (node) {
-    var o = shell(node, 'Applet \u00b7 Problemas de optimizacion', [
-      'Un problema de optimizacion se resuelve en tres pasos: escribir la ' +
-        key('funcion objetivo') + ', derivar, y buscar donde se anula.',
+    var o = shell(node, 'Applet \u00b7 Problemas de optimización', [
+      'Un problema de optimización se resuelve en tres pasos: escribir la ' +
+        key('función objetivo') + ', derivar, y buscar dónde se anula.',
       'Elige un problema y mueve el dato del enunciado. El applet plantea la ' +
-        'funcion, la deriva y localiza el optimo.',
+        'función, la deriva y localiza el óptimo.',
       'Observa que el punto donde la derivada se anula es siempre el mismo ' +
-        'tipo de punto: el maximo o el minimo que pide el enunciado.'
+        'tipo de punto: el máximo o el mínimo que pide el enunciado.'
     ]);
 
     var sel = selector([
-      ['cerca', 'Rectangulo de area maxima con perimetro fijo'],
-      ['caja', 'Caja sin tapa de volumen maximo a partir de una carton cuadrado'],
-      ['coste', 'Coste minimo de produccion'],
-      ['suma', 'Dos numeros de suma fija y producto maximo']
+      ['cerca', 'Rectángulo de área máxima con perímetro fijo'],
+      ['caja', 'Caja sin tapa de volumen máximo a partir de un cartón cuadrado'],
+      ['coste', 'Coste mínimo de producción'],
+      ['suma', 'Dos números de suma fija y producto máximo']
     ]);
     var dato = entrada('20', true);
     fila(o.ctr, 'problema', sel);
@@ -778,61 +772,62 @@
 
     vivo([sel, dato], function () {
       o.out.innerHTML = '';
-      var p = parseFloat(dato.value);
-      if (!isFinite(p) || p <= 0) { paso(o.out, 'El dato debe ser un numero positivo.', true); return; }
+      var p = MX.lee(dato);
+      if (!isFinite(p) || p <= 0) { paso(o.out, 'El dato debe ser un número positivo.', true); return; }
       var tipo = sel.value, coef, enun, varn, xmin = 0, xmax = p, extra = '';
 
       if (tipo === 'cerca') {
-        enun = 'Un rectangulo tiene perimetro ' + T('P=' + num(p)) +
+        enun = 'Un rectángulo tiene perímetro ' + T('P=' + num(p)) +
           '. Si un lado mide ' + T('x') + ', el otro mide ' + T('\\dfrac{' + num(p) + '}{2}-x') + '.';
         coef = [0, p / 2, -1];
         varn = 'A(x)';
         xmax = p / 2;
-        extra = 'El optimo sale siempre en el cuadrado: cuando los dos lados son iguales.';
+        extra = 'El óptimo sale siempre en el cuadrado: cuando los dos lados son iguales.';
       } else if (tipo === 'caja') {
-        enun = 'De un carton cuadrado de lado ' + T(num(p)) +
+        enun = 'De un cartón cuadrado de lado ' + T(num(p)) +
           ' se recortan esquinas de lado ' + T('x') + ' y se dobla. La base mide ' +
           T(num(p) + '-2x') + ' y la altura ' + T('x') + '.';
         coef = [0, p * p, -4 * p, 4];
         varn = 'V(x)';
         xmax = p / 2;
-        extra = 'El optimo esta siempre en ' + T('x=\\dfrac{L}{6}') + ', un sexto del lado.';
+        extra = 'El óptimo está siempre en ' + T('x=\\dfrac{L}{6}') + ', un sexto del lado. La derivada también se anula en ' +
+          T('x=\\dfrac{L}{2}') + ', pero ahí la caja no tendría base: queda fuera del dominio del problema.';
       } else if (tipo === 'coste') {
         enun = 'El coste de fabricar ' + T('x') + ' unidades es ' +
-          T('C(x)=x^{2}-' + num(p) + 'x+' + num(p * p / 2)) + '. Buscamos el minimo.';
+          T('C(x)=x^{2}-' + num(p) + 'x+' + num(p * p / 2)) + '. Buscamos el mínimo.';
         coef = [p * p / 2, -p, 1];
         varn = 'C(x)';
         xmax = p * 1.5;
-        extra = 'Aqui buscamos un minimo, no un maximo, pero el metodo es identico.';
+        extra = 'Aquí buscamos un mínimo, no un máximo, pero el método es idéntico.';
       } else {
-        enun = 'Dos numeros suman ' + T(num(p)) + '. Si uno es ' + T('x') +
+        enun = 'Dos números suman ' + T(num(p)) + '. Si uno es ' + T('x') +
           ', el otro es ' + T(num(p) + '-x') + ' y su producto es ' + T('x(' + num(p) + '-x)') + '.';
         coef = [0, p, -1];
         varn = 'P(x)';
-        extra = 'El producto maximo se da siempre cuando los dos numeros son iguales.';
+        extra = 'El producto máximo se da siempre cuando los dos números son iguales.';
       }
 
       var d1 = polyDeriv(coef), d2 = polyDeriv(d1);
       var crit = polyRaices(d1, xmin - 1, xmax + 1).filter(function (r) {
-        return r > xmin - 1e-9 && r < xmax + 1e-9;
+        return r > xmin + 1e-6 && r < xmax - 1e-6;
       });
 
       paso(o.out, enun);
-      paso(o.out, 'Funcion objetivo: ' + T(varn + '=' + polyTex(coef)));
+      paso(o.out, 'Función objetivo: ' + T(varn + '=' + polyTex(coef)));
       paso(o.out, 'Derivamos: ' + T(varn.charAt(0) + "'(x)=" + polyTex(d1)));
 
       var pts = [];
       if (!crit.length) {
-        paso(o.out, 'La derivada no se anula dentro del intervalo con sentido fisico.', true);
+        paso(o.out, 'La derivada no se anula dentro del intervalo con sentido físico.', true);
       } else {
         var i;
         for (i = 0; i < crit.length; i++) {
           var a = crit[i], y = polyEval(coef, a), v2 = polyEval(d2, a);
           paso(o.out, 'Se anula en ' + T('x=' + num(a)) + '. Como ' +
             T(varn.charAt(0) + "''=" + num(v2)) + ', se trata de un ' +
-            key(v2 < 0 ? 'maximo' : 'minimo') + ', con valor optimo ' +
+            key(v2 < 0 ? 'máximo' : 'mínimo') + ', con valor óptimo ' +
             T(num(y)) + '.');
-          pts.push({ x: a, y: y, etiqueta: 'optimo' });
+          pts.push({ x: a, y: y, etiqueta: 'óptimo' });
         }
       }
       paso(o.out, '<span class="ap-note">' + extra + '</span>');
@@ -851,15 +846,15 @@
   /* ================================================================ */
 
   reg('curvatura', function (node) {
-    var o = shell(node, 'Applet \u00b7 Curvatura y puntos de inflexion', [
+    var o = shell(node, 'Applet \u00b7 Curvatura y puntos de inflexión', [
       'La segunda derivada mide como gira la tangente. Si ' + T("f''>0") +
         ' la curva es ' + key('convexa') + ', con forma de valle. Si ' + T("f''<0") +
-        ' es ' + key('concava') + ', con forma de loma.',
-      'Donde ' + T("f''") + ' cambia de signo hay un ' + key('punto de inflexion') + '.',
-      'Prueba <code>x^3</code>: inflexion en ' + T('x=0') + ', el caso mas limpio.',
-      'Prueba <code>x^4-6x^2</code>: dos puntos de inflexion.',
-      'Prueba <code>x^4</code>: aqui ' + T("f''(0)=0") + ' pero ' + bad('no') +
-        ' hay inflexion, porque no cambia de signo. Anular la segunda derivada no basta.'
+        ' es ' + key('cóncava') + ', con forma de loma.',
+      'Donde ' + T("f''") + ' cambia de signo hay un ' + key('punto de inflexión') + '.',
+      'Prueba <code>x^3</code>: inflexión en ' + T('x=0') + ', el caso más limpio.',
+      'Prueba <code>x^4-6x^2</code>: dos puntos de inflexión.',
+      'Prueba <code>x^4</code>: aquí ' + T("f''(0)=0") + ' pero ' + bad('no') +
+        ' hay inflexión, porque no cambia de signo. Anular la segunda derivada no basta.'
     ].concat(SINTAXIS));
 
     var cf = entrada('x^4-6x^2');
@@ -881,22 +876,22 @@
           T('\\mathbb{R}') + '.');
       }
       paso(o.out, tablaSignos(cand, function (x) { return polyEval(d2, x); },
-        T("f''(x)"), ['forma', ok('convexa'), bad('concava')]));
+        T("f''(x)"), ['forma', ok('convexa'), bad('cóncava')]));
 
       var i, pts = [];
       for (i = 0; i < cand.length; i++) {
         var a = cand[i];
         var iz = polyEval(d2, a - 0.01), de = polyEval(d2, a + 0.01);
         if (iz * de < 0) {
-          paso(o.out, T('x=' + num(a)) + ' es ' + key('punto de inflexion') +
+          paso(o.out, T('x=' + num(a)) + ' es ' + key('punto de inflexión') +
             ', porque la segunda derivada cambia de signo. El punto es ' +
             T('(' + num(a) + ',\\ ' + num(polyEval(c, a)) + ')') +
-            ' y la pendiente ahi vale ' + T(num(polyEval(d1, a))) + '.');
-          pts.push({ x: a, y: polyEval(c, a), color: '#8e44ad', etiqueta: 'inflexion' });
+            ' y la pendiente ahí vale ' + T(num(polyEval(d1, a))) + '.');
+          pts.push({ x: a, y: polyEval(c, a), color: '#8e44ad', etiqueta: 'inflexión' });
         } else {
           paso(o.out, 'En ' + T('x=' + num(a)) + ' la segunda derivada se anula ' +
-            'pero ' + bad('no cambia de signo') + ', asi que ' + key('no') +
-            ' es punto de inflexion.', true);
+            'pero ' + bad('no cambia de signo') + ', así que ' + key('no') +
+            ' es punto de inflexión.', true);
         }
       }
 
@@ -911,11 +906,11 @@
 
   reg('tangentecurva', function (node) {
     var o = shell(node, 'Applet \u00b7 La tangente por encima o por debajo', [
-      'Aqui se ve por que las palabras concava y convexa significan lo que ' +
-        'significan. Mueve el punto y observa donde queda la recta tangente.',
+      'Aquí se ve por qué las palabras cóncava y convexa significan lo que ' +
+        'significan. Mueve el punto y observa dónde queda la recta tangente.',
       'Si la curva es ' + key('convexa') + ', la tangente queda ' + ok('por debajo') + '.',
-      'Si es ' + key('concava') + ', la tangente queda ' + bad('por encima') + '.',
-      'En un punto de inflexion la tangente ' + key('atraviesa') + ' la curva.',
+      'Si es ' + key('cóncava') + ', la tangente queda ' + bad('por encima') + '.',
+      'En un punto de inflexión la tangente ' + key('atraviesa') + ' la curva.',
       'Prueba <code>x^3</code> con el punto en <code>0</code>: es el caso de la tangente que cruza.'
     ].concat(SINTAXIS));
 
@@ -928,24 +923,28 @@
     vivo([cf, ca], function () {
       o.out.innerHTML = '';
       var c = leePoly(cf, o.out); if (!c) return;
-      var a = parseFloat(ca.value);
-      if (!isFinite(a)) { paso(o.out, 'El punto debe ser un numero.', true); return; }
+      var a = MX.lee(ca);
+      if (!isFinite(a)) { paso(o.out, 'El punto debe ser un número.', true); return; }
       var d1 = polyDeriv(c), d2 = polyDeriv(d1);
       var y0 = polyEval(c, a), m = polyEval(d1, a), v2 = polyEval(d2, a);
 
       paso(o.out, 'Punto de tangencia: ' + T('(' + num(a) + ',\\ ' + num(y0) + ')') +
         ', pendiente ' + T("f'(" + num(a) + ')=' + num(m)) + '.');
-      paso(o.out, 'Recta tangente: ' + T('y=' + num(y0) + (m >= 0 ? '+' : '') + num(m) +
-        '(x-' + num(a) + ')'));
+      var factor = Math.abs(a) < 1e-9 ? 'x' : '(x-' + num(a) + ')';
+      var pend = Math.abs(m - 1) < 1e-9 ? '' : Math.abs(m + 1) < 1e-9 ? '-' : num(m);
+      var punto = Math.abs(m) < 1e-9 ? num(y0)
+        : (Math.abs(y0) < 1e-9 ? '' : num(y0) + (m > 0 ? '+' : '')) + pend + factor;
+      var reducida = polyTex([y0 - m * a, m]);
+      paso(o.out, 'Recta tangente: ' + T('y=' + punto + (punto === reducida ? '' : '=' + reducida)));
       if (Math.abs(v2) < 1e-9) {
-        paso(o.out, T("f''(" + num(a) + ')=0') + '. Si ademas cambia de signo, ' +
-          'estas en un ' + key('punto de inflexion') + ' y la tangente cruza la curva.');
+        paso(o.out, T("f''(" + num(a) + ')=0') + '. Si además cambia de signo, ' +
+          'estás en un ' + key('punto de inflexión') + ' y la tangente cruza la curva.');
       } else if (v2 > 0) {
         paso(o.out, T("f''(" + num(a) + ')=' + num(v2)) + ' es positiva: la curva es ' +
-          key('convexa') + ' aqui y la tangente queda ' + ok('por debajo') + '.');
+          key('convexa') + ' aquí y la tangente queda ' + ok('por debajo') + '.');
       } else {
         paso(o.out, T("f''(" + num(a) + ')=' + num(v2)) + ' es negativa: la curva es ' +
-          key('concava') + ' aqui y la tangente queda ' + bad('por encima') + '.');
+          key('cóncava') + ' aquí y la tangente queda ' + bad('por encima') + '.');
       }
 
       var rg = rangoY(function (x) { return polyEval(c, x); }, -4, 4);
@@ -963,13 +962,13 @@
   /* ================================================================ */
 
   reg('guion', function (node) {
-    var o = shell(node, 'Applet \u00b7 El guion completo de representacion', [
-      'Este applet recorre el guion entero sobre la funcion que escribas, ' +
+    var o = shell(node, 'Applet \u00b7 El guion completo de representación', [
+      'Este applet recorre el guion entero sobre la función que escribas, ' +
         'en el mismo orden que debes seguir en el examen.',
       'Acepta polinomios y funciones racionales: <code>x^3-3x</code> o ' +
         '<code>(x^2+1)/(x-1)</code>.',
-      'Ve marcando los apartados y comparalos con lo que habias deducido tu.',
-      'Prueba <code>(x^2)/(x^2-1)</code>, que tiene simetria par, dos asintotas ' +
+      'Ve marcando los apartados y compáralos con lo que habías deducido tú.',
+      'Prueba <code>(x^2)/(x^2-1)</code>, que tiene simetría par, dos asíntotas ' +
         'verticales y una horizontal.'
     ].concat(SINTAXIS));
 
@@ -985,11 +984,13 @@
       var polos = polyRaices(f.d, -30, 30);
       var esPoli = (f.d.length === 1);
 
-      paso(o.out, '<b>Funcion.</b> ' + T('f(x)=' + racTex(f)));
+      var sf = simplifica(f);
+      paso(o.out, '<b>Función.</b> ' + T('f(x)=' + racTex(f)) +
+        (sf.cambia ? '. Simplificando, ' + T('f(x)=' + racTex(sf)) + ' en todos los puntos del dominio.' : ''));
 
       /* 1. Dominio. */
       if (esPoli) {
-        paso(o.out, '<b>1. Dominio.</b> Es un polinomio, asi que ' +
+        paso(o.out, '<b>1. Dominio.</b> Es un polinomio, así que ' +
           T('\\mathrm{Dom}(f)=\\mathbb{R}') + '.');
       } else if (!polos.length) {
         paso(o.out, '<b>1. Dominio.</b> El denominador no se anula nunca, luego ' +
@@ -997,7 +998,7 @@
       } else {
         paso(o.out, '<b>1. Dominio.</b> El denominador se anula en ' +
           polos.map(function (r) { return T('x=' + num(r)); }).join(', ') +
-          ', asi que hay que excluir esos valores.');
+          ', así que hay que excluir esos valores.');
       }
 
       /* 2. Cortes con los ejes. */
@@ -1006,31 +1007,35 @@
       });
       var y0 = F(0);
       paso(o.out, '<b>2. Cortes.</b> Con el eje ' + T('X') + ': ' +
-        (ceros.length ? ceros.map(function (r) { return T('(' + num(r) + ',0)'); }).join(', ')
+        (ceros.length ? ceros.map(function (r) { return T('(' + num(r) + ',\\ 0)'); }).join(', ')
                       : 'no corta') +
         '. Con el eje ' + T('Y') + ': ' +
-        (isFinite(y0) ? T('(0,\\ ' + num(y0) + ')') : 'no corta, porque 0 no esta en el dominio') + '.');
+        (isFinite(y0) ? T('(0,\\ ' + num(y0) + ')') : 'no corta, porque 0 no está en el dominio') + '.');
 
       /* 3. Simetria. */
-      var par = true, impar = true, i, xs = [0.7, 1.3, 2.1, 3.4];
+      var par = dominioSimetrico(polos), impar = par, i, xs = [0.7, 1.3, 2.1, 3.4];
       for (i = 0; i < xs.length; i++) {
         var v1 = F(xs[i]), v2 = F(-xs[i]);
         if (!isFinite(v1) || !isFinite(v2)) continue;
         if (Math.abs(v1 - v2) > 1e-7) par = false;
         if (Math.abs(v1 + v2) > 1e-7) impar = false;
       }
-      paso(o.out, '<b>3. Simetria.</b> ' +
-        (par ? 'Es ' + key('par') + ', simetrica respecto del eje ' + T('Y') + '.'
-             : (impar ? 'Es ' + key('impar') + ', simetrica respecto del origen.'
-                      : 'No tiene simetria par ni impar.')));
+      paso(o.out, '<b>3. Simetría.</b> ' +
+        (par ? 'Es ' + key('par') + ', simétrica respecto del eje ' + T('Y') + '.'
+             : (impar ? 'Es ' + key('impar') + ', simétrica respecto del origen.'
+                      : 'No tiene simetría par ni impar.')));
 
       /* 4. Asintotas. */
-      var asin = [], vl = [], hl = [], rc = [];
+      var asin = [], vl = [], hl = [], rc = [], huecos = [];
       if (!esPoli) {
         for (i = 0; i < polos.length; i++) {
-          if (Math.abs(polyEval(f.n, polos[i])) > 1e-9) {
+          var h = enPolo(f, polos[i]);
+          if (!h.hueco) {
             asin.push('vertical en ' + T('x=' + num(polos[i])));
             vl.push({ x: polos[i] });
+          } else {
+            huecos.push({ x: polos[i], y: h.y, color: '#8e44ad', abierto: true, etiqueta: 'hueco' });
+            asin.push('en ' + T('x=' + num(polos[i])) + ' no hay asíntota sino un ' + key('hueco') + ' de altura ' + T(num(h.y)));
           }
         }
         var gn = polyGrado(f.n), gd = polyGrado(f.d);
@@ -1044,24 +1049,30 @@
         } else if (gn === gd + 1) {
           var dv = polyDiv(f.n, f.d);
           var m = dv.q[1] || 0, b = dv.q[0] || 0;
-          asin.push('oblicua ' + T('y=' + num(m) + 'x' + (b >= 0 ? '+' : '') + num(b)));
+          asin.push('oblicua ' + T('y=' + polyTex([b, m])));
           rc.push({ m: m, b: b });
         } else {
-          asin.push('sin asintota horizontal ni oblicua, porque el numerador ' +
-            'supera al denominador en mas de un grado');
+          asin.push('sin asíntota horizontal ni oblicua, porque el numerador ' +
+            'supera al denominador en más de un grado');
         }
       }
-      paso(o.out, '<b>4. Asintotas.</b> ' + (asin.length ? asin.join('; ') + '.'
-        : 'Un polinomio no tiene asintotas.'));
+      if (!esPoli && sf.d.length === 1) {
+        hl = []; rc = [];
+        asin = ['Ninguna. Salvo en ' + (huecos.length > 1 ? 'los huecos' : 'el hueco') + ' ' +
+          huecos.map(function (q) { return T('(' + num(q.x) + ',\\ ' + num(q.y) + ')'); }).join(', ') +
+          ', la gráfica es la misma que la de ' + T('y=' + polyTex(sf.n))];
+      }
+      paso(o.out, '<b>4. Asíntotas.</b> ' + (asin.length ? asin.join('; ') + '.'
+        : 'Un polinomio no tiene asíntotas.'));
 
       /* 5. Monotonia. */
-      var df = racDeriv(f);
+      var df = racDeriv(sf);
       var crit = polyRaices(df.n, -30, 30).filter(function (r) {
         return Math.abs(polyEval(f.d, r)) > 1e-9;
       });
-      paso(o.out, '<b>5. Monotonia.</b> ' + T("f'(x)=" + racTex(df)) +
-        '. Se anula en ' + (crit.length ? crit.map(function (r) { return T('x=' + num(r)); }).join(', ')
-                                        : 'ningun punto') + '.');
+      paso(o.out, '<b>5. Monotonía.</b> ' + T("f'(x)=" + racTex(df)) +
+        (crit.length ? '. Se anula en ' + crit.map(function (r) { return T('x=' + num(r)); }).join(', ') + '.'
+                     : '. No se anula en ningún punto.'));
       var partes1 = crit.concat(polos);
       paso(o.out, tablaSignos(partes1, function (x) {
         var dd = polyEval(df.d, x);
@@ -1073,9 +1084,10 @@
         var a2 = crit[i];
         var iz = polyEval(df.n, a2 - 0.01) / polyEval(df.d, a2 - 0.01);
         var de = polyEval(df.n, a2 + 0.01) / polyEval(df.d, a2 + 0.01);
-        var tp = (iz > 0 && de < 0) ? 'maximo' : ((iz < 0 && de > 0) ? 'minimo' : 'ni maximo ni minimo');
-        paso(o.out, '&nbsp;&nbsp;En ' + T('x=' + num(a2)) + ' hay ' + key(tp) +
-          ', con ' + T('f(' + num(a2) + ')=' + num(F(a2))));
+        var tp = (iz > 0 && de < 0) ? 'máximo' : ((iz < 0 && de > 0) ? 'mínimo' : 'ni máximo ni mínimo');
+        paso(o.out, '&nbsp;&nbsp;En ' + T('x=' + num(a2)) +
+          (tp === 'ni máximo ni mínimo' ? ' no hay ni máximo ni mínimo' : ' hay un ' + key(tp)) +
+          ', con ' + T('f(' + num(a2) + ')=' + num(F(a2))) + '.');
         pts.push({ x: a2, y: F(a2), etiqueta: tp });
       }
 
@@ -1086,14 +1098,15 @@
           return polyEval(d2, r - 0.01) * polyEval(d2, r + 0.01) < 0;
         });
         paso(o.out, '<b>6. Curvatura.</b> ' + T("f''(x)=" + polyTex(d2)) +
-          '. Puntos de inflexion: ' +
+          '. Puntos de inflexión: ' +
           (infl.length ? infl.map(function (r) { return T('x=' + num(r)); }).join(', ') : 'ninguno') + '.');
         for (i = 0; i < infl.length; i++) {
-          pts.push({ x: infl[i], y: F(infl[i]), color: '#8e44ad', etiqueta: 'inflexion' });
+          pts.push({ x: infl[i], y: F(infl[i]), color: '#8e44ad', etiqueta: 'inflexión' });
         }
       }
 
-      paso(o.out, '<b>7. Grafica.</b> Con todo lo anterior ya se puede dibujar. ' +
+      pts = pts.concat(huecos);
+      paso(o.out, '<b>' + (esPoli ? '7' : '6') + '. Gráfica.</b> Con todo lo anterior ya se puede dibujar. ' +
         'Compara tu esbozo con el de abajo.');
 
       var xr = 5;
@@ -1107,13 +1120,13 @@
   });
 
   reg('reconstruye', function (node) {
-    var o = shell(node, 'Applet \u00b7 Dibujar a partir de las caracteristicas', [
-      'Aqui se invierte el ejercicio: no partes de la formula, sino de una ' +
-        'lista de condiciones, y tienes que imaginar la grafica.',
+    var o = shell(node, 'Applet \u00b7 Dibujar a partir de las características', [
+      'Aquí se invierte el ejercicio: no partes de la fórmula, sino de una ' +
+        'lista de condiciones, y tienes que imaginar la gráfica.',
       'Elige un reto, piensa tu esbozo en papel, y solo entonces pulsa ' +
         chip('mostrar') + ' para comparar.',
-      'Es el ejercicio que mas aparece en los examenes con el enunciado ' +
-        '«dibuja una funcion que cumpla...».'
+      'Es el ejercicio que más aparece en los exámenes con el enunciado ' +
+        '«dibuja una función que cumpla...».'
     ]);
 
     var retos = [
@@ -1121,26 +1134,26 @@
         c: ['El dominio es todo ' + T('\\mathbb{R}'),
             T("f'(x)>0") + ' para todo ' + T('x'),
             'Corta a los ejes en el origen'] },
-      { n: 'Un maximo y un minimo', f: 'x^3-3x',
-        c: ['Maximo relativo en ' + T('x=-1'),
-            'Minimo relativo en ' + T('x=1'),
-            'Punto de inflexion en ' + T('x=0'),
-            'Simetrica respecto del origen'] },
-      { n: 'Dos asintotas verticales y una horizontal', f: '(x^2)/(x^2-4)',
-        c: ['Asintotas verticales en ' + T('x=-2') + ' y ' + T('x=2'),
-            'Asintota horizontal ' + T('y=1'),
-            'Minimo en el origen',
-            'Simetrica respecto del eje ' + T('Y')] },
-      { n: 'Con asintota oblicua', f: '(x^2+1)/x',
+      { n: 'Un máximo y un mínimo', f: 'x^3-3x',
+        c: ['Máximo relativo en ' + T('x=-1'),
+            'Mínimo relativo en ' + T('x=1'),
+            'Punto de inflexión en ' + T('x=0'),
+            'Simétrica respecto del origen'] },
+      { n: 'Dos asíntotas verticales y una horizontal', f: '(x^2)/(x^2-4)',
+        c: ['Asíntotas verticales en ' + T('x=-2') + ' y ' + T('x=2'),
+            'Asíntota horizontal ' + T('y=1'),
+            'Máximo relativo en el origen',
+            'Simétrica respecto del eje ' + T('Y')], h: 1 },
+      { n: 'Con asíntota oblicua', f: '(x^2+1)/x',
         c: ['Dominio ' + T('\\mathbb{R}-\\{0\\}'),
-            'Asintota vertical ' + T('x=0'),
-            'Asintota oblicua ' + T('y=x'),
-            'Minimo en ' + T('x=1') + ' y maximo en ' + T('x=-1'),
-            'No corta a los ejes'] }
+            'Asíntota vertical ' + T('x=0'),
+            'Asíntota oblicua ' + T('y=x'),
+            'Mínimo en ' + T('x=1') + ' y máximo en ' + T('x=-1'),
+            'No corta a los ejes'], r: { m: 1, b: 0 } }
     ];
 
     var sel = selector(retos.map(function (r, i) { return [String(i), r.n]; }));
-    var btn = boton('mostrar la grafica');
+    var btn = boton('mostrar la gráfica');
     fila(o.ctr, 'reto', sel);
     fila(o.ctr, '', btn);
     var cv = lienzo(720, 380);
@@ -1155,7 +1168,7 @@
       for (i = 0; i < R.c.length; i++) paso(o.out, '&nbsp;&nbsp;\u2022 ' + R.c[i]);
       if (!mostrar) {
         cv.style.display = 'none';
-        paso(o.out, '<span class="ap-note">Dibuja tu esbozo en papel antes de pulsar el boton.</span>');
+        paso(o.out, '<span class="ap-note">Dibuja tu esbozo en papel antes de pulsar el botón.</span>');
         return;
       }
       var f = parseRac(R.f);
@@ -1166,10 +1179,11 @@
       dibuja(cv, {
         xmin: -5, xmax: 5, ymin: rg.ymin, ymax: rg.ymax,
         curvas: [{ f: F, color: '#1f6feb' }],
-        vlineas: polos.map(function (p) { return { x: p }; })
+        vlineas: polos.map(function (p) { return { x: p }; }),
+        hlineas: R.h !== undefined ? [{ y: R.h }] : [], rectas: R.r ? [R.r] : []
       });
-      paso(o.out, 'Una funcion que las cumple es ' + T('f(x)=' + racTex(f)) +
-        '. No es la unica: cualquier grafica con esas caracteristicas vale.');
+      paso(o.out, 'Una función que las cumple es ' + T('f(x)=' + racTex(f)) +
+        '. No es la única: cualquier gráfica con esas características vale.');
     };
 
     sel.addEventListener('change', function () { pinta(false); });
@@ -1182,14 +1196,14 @@
   /* ================================================================ */
 
   reg('repoli', function (node) {
-    var o = shell(node, 'Applet \u00b7 Representacion de funciones polinomicas', [
-      'Un polinomio no tiene asintotas ni puntos excluidos del dominio, ' +
-        'asi que el guion se reduce a cuatro cosas: cortes, ramas infinitas, ' +
+    var o = shell(node, 'Applet \u00b7 Representación de funciones polinómicas', [
+      'Un polinomio no tiene asíntotas ni puntos excluidos del dominio, ' +
+        'así que el guion se reduce a cuatro cosas: cortes, ramas infinitas, ' +
         'extremos y curvatura.',
       'El applet resuelve las cuatro y las explica en orden.',
       'Prueba <code>x^3-3x^2+2</code>, <code>x^4-2x^2</code>, <code>-x^3+3x</code>.',
-      'Fijate en como el ' + key('grado') + ' y el ' + key('signo del coeficiente principal') +
-        ' deciden por si solos hacia donde se van las ramas.'
+      'Fíjate en como el ' + key('grado') + ' y el ' + key('signo del coeficiente principal') +
+        ' deciden por sí solos hacia dónde se van las ramas.'
     ].concat(SINTAXIS));
 
     var cf = entrada('x^3-3x^2+2');
@@ -1208,7 +1222,7 @@
 
       var ceros = polyRaices(c, -30, 30);
       paso(o.out, '<b>Cortes con los ejes.</b> Con ' + T('X') + ': ' +
-        (ceros.length ? ceros.map(function (r) { return T('(' + num(r) + ',0)'); }).join(', ')
+        (ceros.length ? ceros.map(function (r) { return T('(' + num(r) + ',\\ 0)'); }).join(', ')
                       : 'no corta') + '. Con ' + T('Y') + ': ' + T('(0,\\ ' + num(c[0]) + ')') + '.');
 
       var izq, der;
@@ -1225,23 +1239,24 @@
       var pts = [], i;
       for (i = 0; i < crit.length; i++) {
         var a = crit[i], v2 = polyEval(d2, a);
+        var iz1 = polyEval(d1, a - 1e-3), de1 = polyEval(d1, a + 1e-3);
         var tp = Math.abs(v2) < 1e-9
-          ? (polyEval(d1, a - 0.01) * polyEval(d1, a + 0.01) < 0 ? 'extremo' : 'tangente horizontal sin extremo')
-          : (v2 > 0 ? 'minimo' : 'maximo');
+          ? (iz1 > 0 && de1 < 0 ? 'máximo' : iz1 < 0 && de1 > 0 ? 'mínimo' : 'tangente horizontal sin extremo')
+          : (v2 > 0 ? 'mínimo' : 'máximo');
         paso(o.out, '&nbsp;&nbsp;' + T('x=' + num(a)) + ': ' + key(tp) + ', ' +
           T('f(' + num(a) + ')=' + num(polyEval(c, a))));
         pts.push({ x: a, y: polyEval(c, a), etiqueta: tp });
       }
-      if (!crit.length) paso(o.out, '&nbsp;&nbsp;No hay extremos: la funcion es monotona.');
+      if (!crit.length) paso(o.out, '&nbsp;&nbsp;No hay extremos: la función es monótona.');
 
       var infl = polyRaices(d2, -30, 30).filter(function (r) {
         return polyEval(d2, r - 0.01) * polyEval(d2, r + 0.01) < 0;
       });
       paso(o.out, '<b>Curvatura.</b> ' + T("f''(x)=" + polyTex(d2)) + '.');
       paso(o.out, tablaSignos(infl, function (x) { return polyEval(d2, x); },
-        T("f''(x)"), ['forma', ok('convexa'), bad('concava')]));
+        T("f''(x)"), ['forma', ok('convexa'), bad('cóncava')]));
       for (i = 0; i < infl.length; i++) {
-        pts.push({ x: infl[i], y: polyEval(c, infl[i]), color: '#8e44ad', etiqueta: 'inflexion' });
+        pts.push({ x: infl[i], y: polyEval(c, infl[i]), color: '#8e44ad', etiqueta: 'inflexión' });
       }
 
       var rg = rangoY(function (x) { return polyEval(c, x); }, -4, 4);
@@ -1254,12 +1269,12 @@
   });
 
   reg('familia', function (node) {
-    var o = shell(node, 'Applet \u00b7 Familia de cubicas', [
+    var o = shell(node, 'Applet \u00b7 Familia de cúbicas', [
       'Mueve los coeficientes de ' + T('f(x)=ax^{3}+bx^{2}+cx+d') +
-        ' y observa como cambia la forma.',
-      'Sube y baja ' + T('a') + ': el signo decide hacia donde se van las ramas.',
-      'Con ' + T('b=c=0') + ' la cubica es simetrica respecto del origen.',
-      'Busca valores donde la cubica pase de tener dos extremos a no tener ' +
+        ' y observa cómo cambia la forma.',
+      'Sube y baja ' + T('a') + ': el signo decide hacia dónde se van las ramas.',
+      'Con ' + T('b=0') + ' y ' + T('d=0') + ' la cúbica es una función impar: simétrica respecto del origen.',
+      'Busca valores donde la cúbica pase de tener dos extremos a no tener ' +
         'ninguno. Ocurre cuando ' + T('b^{2}-3ac') + ' cambia de signo.'
     ]);
 
@@ -1274,10 +1289,10 @@
 
     vivo([ca, cb, cc, cd], function () {
       o.out.innerHTML = '';
-      var a = parseFloat(ca.value), b = parseFloat(cb.value),
-          c2 = parseFloat(cc.value), d = parseFloat(cd.value);
+      var a = MX.lee(ca), b = MX.lee(cb),
+          c2 = MX.lee(cc), d = MX.lee(cd);
       if (!isFinite(a) || !isFinite(b) || !isFinite(c2) || !isFinite(d)) {
-        paso(o.out, 'Los cuatro coeficientes deben ser numeros.', true); return;
+        paso(o.out, 'Los cuatro coeficientes deben ser números.', true); return;
       }
       var P = [d, c2, b, a];
       while (P.length > 1 && P[P.length - 1] === 0) P.pop();
@@ -1287,16 +1302,16 @@
       paso(o.out, T('f(x)=' + polyTex(P)));
       paso(o.out, T("f'(x)=" + polyTex(d1)));
       if (a === 0) {
-        paso(o.out, 'Con ' + T('a=0') + ' ya no es una cubica.', true);
+        paso(o.out, 'Con ' + T('a=0') + ' ya no es una cúbica.', true);
       } else if (disc > 1e-9) {
         paso(o.out, T('b^{2}-3ac=' + num(disc)) + ' es positivo: hay ' +
-          key('dos extremos') + ', un maximo y un minimo.');
+          key('dos extremos') + ', un máximo y un mínimo.');
       } else if (Math.abs(disc) < 1e-9) {
         paso(o.out, T('b^{2}-3ac=0') + ': los dos extremos se juntan en uno solo, ' +
           'con ' + key('tangente horizontal') + ' pero sin cambio de crecimiento.');
       } else {
         paso(o.out, T('b^{2}-3ac=' + num(disc)) + ' es negativo: ' +
-          key('no hay extremos') + ' y la funcion es monotona.');
+          key('no hay extremos') + ' y la función es monótona.');
       }
       var crit = polyRaices(d1, -20, 20);
       var rg = rangoY(function (x) { return polyEval(P, x); }, -4, 4);
@@ -1313,9 +1328,9 @@
   /* ================================================================ */
 
   reg('asintotas', function (node) {
-    var o = shell(node, 'Applet \u00b7 Buscador de asintotas', [
-      'Escribe una funcion racional y el applet localiza las tres clases ' +
-        'de asintota, explicando de donde sale cada una.',
+    var o = shell(node, 'Applet \u00b7 Buscador de asíntotas', [
+      'Escribe una función racional y el applet localiza las tres clases ' +
+        'de asíntota, explicando de dónde sale cada una.',
       'Las ' + key('verticales') + ' salen de los ceros del denominador que ' +
         'no anulan también el numerador.',
       'La ' + key('horizontal') + ' o la ' + key('oblicua') +
@@ -1324,7 +1339,7 @@
       'Prueba <code>(2x+1)/(x-3)</code>: grados iguales, horizontal en el cociente ' +
         'de los coeficientes principales.',
       'Prueba <code>(x-1)/(x^2-1)</code>: cuidado, en ' + T('x=1') +
-        ' se anulan los dos y ' + bad('no') + ' hay asintota, solo un hueco.'
+        ' se anulan los dos y ' + bad('no') + ' hay asíntota, solo un hueco.'
     ].concat(SINTAXIS));
 
     var cf = entrada('(x^2-1)/(x-2)');
@@ -1347,42 +1362,44 @@
         paso(o.out, '<b>Verticales.</b> El denominador no se anula nunca, luego no hay.');
       } else {
         for (i = 0; i < polos.length; i++) {
-          var p = polos[i];
-          if (Math.abs(polyEval(f.n, p)) > 1e-9) {
-            var izq = F(p - 0.001), der = F(p + 0.001);
+          var p = polos[i], h = enPolo(f, p);
+          if (!h.hueco) {
             paso(o.out, '<b>Vertical</b> en ' + T('x=' + num(p)) +
-              '. Por la izquierda la funcion se va a ' +
-              T(izq > 0 ? '+\\infty' : '-\\infty') + ' y por la derecha a ' +
-              T(der > 0 ? '+\\infty' : '-\\infty') + '.');
+              (h.mn ? '. Aunque el numerador también se anula, después de simplificar el factor sigue en el denominador' : '') +
+              '. Por la izquierda la función se va a ' +
+              T(h.izq ? '+\\infty' : '-\\infty') + ' y por la derecha a ' +
+              T(h.der ? '+\\infty' : '-\\infty') + '.');
             vl.push({ x: p });
           } else {
             paso(o.out, 'En ' + T('x=' + num(p)) + ' se anulan numerador y ' +
-              'denominador a la vez: no hay asintota, solo un ' + key('hueco') +
-              ' en la grafica.', true);
+              'denominador a la vez y el factor se simplifica del todo: no hay asíntota, solo un ' + key('hueco') +
+              ' en ' + T('(' + num(p) + ',\\ ' + num(h.y) + ')') + '.', true);
           }
         }
       }
 
       if (gn < gd) {
-        paso(o.out, '<b>Horizontal.</b> El grado de arriba es menor, asi que la ' +
-          'funcion tiende a cero: ' + T('y=0') + '.');
+        paso(o.out, '<b>Horizontal.</b> El grado de arriba es menor, así que la ' +
+          'función tiende a cero: ' + T('y=0') + '.');
         hl.push({ y: 0 });
       } else if (gn === gd) {
         var L = f.n[gn] / f.d[gd];
-        paso(o.out, '<b>Horizontal.</b> Los grados son iguales, asi que la asintota ' +
+        paso(o.out, '<b>Horizontal.</b> Los grados son iguales, así que la asíntota ' +
           'es el cociente de los coeficientes principales: ' + T('y=' + num(L)) + '.');
         hl.push({ y: L });
       } else if (gn === gd + 1) {
         var dv = polyDiv(f.n, f.d);
         var m = dv.q[1] || 0, b2 = dv.q[0] || 0;
         paso(o.out, '<b>Oblicua.</b> El numerador supera al denominador en un grado. ' +
-          'Dividiendo se obtiene ' + T('y=' + num(m) + 'x' + (b2 >= 0 ? '+' : '') + num(b2)) +
-          ', y el resto ' + T(polyTex(dv.r)) + ' se hace despreciable al alejarse.');
+          'Dividiendo se obtiene ' + T('y=' + polyTex([b2, m])) +
+          (dv.r.every(function (v) { return Math.abs(v) < 1e-9; })
+            ? ' con resto ' + T('0') + ': la función coincide con esa recta salvo en los huecos.'
+            : ', y el término del resto, ' + T('\\dfrac{' + polyTex(dv.r) + '}{' + polyTex(f.d) + '}') + ', tiende a ' + T('0') + ' al alejarse.'));
         rc.push({ m: m, b: b2 });
       } else {
         paso(o.out, '<b>Ni horizontal ni oblicua.</b> El numerador supera al ' +
           'denominador en ' + key(String(gn - gd)) + ' grados, y las ramas crecen ' +
-          'mas rapido que cualquier recta.');
+          'más rápido que cualquier recta.');
       }
 
       var rg = rangoY(F, -6, 6);
@@ -1395,12 +1412,12 @@
   });
 
   reg('reprac', function (node) {
-    var o = shell(node, 'Applet \u00b7 Representacion de funciones racionales', [
+    var o = shell(node, 'Applet \u00b7 Representación de funciones racionales', [
       'El guion completo aplicado a un cociente de polinomios, que es el tipo ' +
-        'de funcion que mas aparece en los examenes de este tema.',
-      'Sigue el orden: dominio, cortes, simetria, asintotas, monotonia y grafica.',
-      'Prueba <code>(x^2+1)/x</code>, la mas clasica: asintota vertical en cero, ' +
-        'oblicua ' + T('y=x') + ', un maximo y un minimo.',
+        'de función que más aparece en los exámenes de este tema.',
+      'Sigue el orden: dominio, cortes, simetría, asíntotas, monotonía y gráfica.',
+      'Prueba <code>(x^2+1)/x</code>, la más clásica: asíntota vertical en cero, ' +
+        'oblicua ' + T('y=x') + ', un máximo y un mínimo.',
       'Prueba <code>1/(x^2-4)</code>, <code>(x)/(x^2+1)</code> y ' +
         '<code>(x^2-4)/(x^2-1)</code>.'
     ].concat(SINTAXIS));
@@ -1414,10 +1431,11 @@
       o.out.innerHTML = '';
       var f = leeRac(cf, o.out); if (!f) return;
       if (f.d.length === 1) {
-        paso(o.out, 'Eso es un polinomio, no una funcion racional. Usa una barra, ' +
+        paso(o.out, 'Eso es un polinomio, no una función racional. Usa una barra, ' +
           'por ejemplo <code>(x^2+1)/x</code>.', true);
       }
       var F = function (x) { return racEval(f, x); };
+      var sf = simplifica(f);
       var polos = polyRaices(f.d, -30, 30);
       var gn = polyGrado(f.n), gd = polyGrado(f.d);
 
@@ -1430,23 +1448,30 @@
       });
       var v0 = F(0);
       paso(o.out, '<b>Cortes.</b> Eje ' + T('X') + ': ' +
-        (ceros.length ? ceros.map(function (r) { return T('(' + num(r) + ',0)'); }).join(', ') : 'ninguno') +
+        (ceros.length ? ceros.map(function (r) { return T('(' + num(r) + ',\\ 0)'); }).join(', ') : 'ninguno') +
         '. Eje ' + T('Y') + ': ' + (isFinite(v0) ? T('(0,\\ ' + num(v0) + ')') : 'ninguno') + '.');
 
-      var par = true, impar = true, i, xs = [0.6, 1.7, 2.9];
+      var par = dominioSimetrico(polos), impar = par, i, xs = [0.6, 1.7, 2.9, 3.35];
       for (i = 0; i < xs.length; i++) {
         var A = F(xs[i]), B = F(-xs[i]);
         if (!isFinite(A) || !isFinite(B)) continue;
         if (Math.abs(A - B) > 1e-7) par = false;
         if (Math.abs(A + B) > 1e-7) impar = false;
       }
-      paso(o.out, '<b>Simetria.</b> ' + (par ? key('par') : (impar ? key('impar') : 'ninguna')));
+      paso(o.out, '<b>Simetría.</b> ' + (par ? key('par') : (impar ? key('impar') : 'ninguna')));
 
-      var vl = [], hl = [], rc = [], txt = [];
+      if (sf.cambia) paso(o.out, '<b>Simplificación.</b> En el dominio, ' + T('f(x)=' + racTex(sf)) + '.');
+
+      var vl = [], hl = [], rc = [], txt = [], huecos = [];
       for (i = 0; i < polos.length; i++) {
-        if (Math.abs(polyEval(f.n, polos[i])) > 1e-9) {
+        var h = enPolo(f, polos[i]);
+        if (!h.hueco) {
           txt.push('vertical ' + T('x=' + num(polos[i])));
           vl.push({ x: polos[i] });
+        } else {
+          paso(o.out, '<b>Hueco</b> en ' + T('(' + num(polos[i]) + ',\\ ' + num(h.y) + ')') +
+            ': el factor se simplifica y no hay asíntota.', true);
+          huecos.push({ x: polos[i], y: h.y, color: '#8e44ad', abierto: true, etiqueta: 'hueco' });
         }
       }
       if (gn < gd) { txt.push('horizontal ' + T('y=0')); hl.push({ y: 0 }); }
@@ -1457,18 +1482,19 @@
       } else if (gn === gd + 1) {
         var dv = polyDiv(f.n, f.d);
         var m = dv.q[1] || 0, b2 = dv.q[0] || 0;
-        txt.push('oblicua ' + T('y=' + num(m) + 'x' + (b2 >= 0 ? '+' : '') + num(b2)));
+        txt.push('oblicua ' + T('y=' + polyTex([b2, m])));
         rc.push({ m: m, b: b2 });
       }
-      paso(o.out, '<b>Asintotas.</b> ' + (txt.length ? txt.join('; ') : 'ninguna'));
+      if (f.d.length > 1 && sf.d.length === 1) { txt = []; hl = []; rc = []; }
+      paso(o.out, '<b>Asíntotas.</b> ' + (txt.length ? txt.join('; ') : 'ninguna'));
 
-      var df = racDeriv(f);
+      var df = racDeriv(sf);
       var crit = polyRaices(df.n, -30, 30).filter(function (r) {
         return Math.abs(polyEval(f.d, r)) > 1e-9;
       });
-      paso(o.out, '<b>Monotonia.</b> ' + T("f'(x)=" + racTex(df)) +
-        '. Como el denominador esta al cuadrado, ' + key('nunca es negativo') +
-        ', asi que el signo de la derivada lo decide solo el numerador.');
+      paso(o.out, '<b>Monotonía.</b> ' + T("f'(x)=" + racTex(df)) +
+        (df.d.length > 1 ? '. Como el denominador está al cuadrado, ' + key('nunca es negativo') +
+        ', así que el signo de la derivada lo decide solo el numerador.' : '.'));
       paso(o.out, tablaSignos(crit.concat(polos), function (x) {
         var dd = polyEval(df.d, x);
         return Math.abs(dd) < 1e-14 ? 0 : polyEval(df.n, x) / dd;
@@ -1479,11 +1505,12 @@
         var a = crit[i];
         var iz = polyEval(df.n, a - 0.01) / polyEval(df.d, a - 0.01);
         var de = polyEval(df.n, a + 0.01) / polyEval(df.d, a + 0.01);
-        var tp = (iz > 0 && de < 0) ? 'maximo' : ((iz < 0 && de > 0) ? 'minimo' : 'sin extremo');
+        var tp = (iz > 0 && de < 0) ? 'máximo' : ((iz < 0 && de > 0) ? 'mínimo' : 'sin extremo');
         paso(o.out, '&nbsp;&nbsp;' + T('x=' + num(a)) + ': ' + key(tp) + ', ' +
           T('f(' + num(a) + ')=' + num(F(a))));
         pts.push({ x: a, y: F(a), etiqueta: tp });
       }
+      pts = pts.concat(huecos);
 
       var rg = rangoY(F, -6, 6);
       dibuja(cv, {
@@ -1495,13 +1522,13 @@
   });
 
   reg('huecos', function (node) {
-    var o = shell(node, 'Applet \u00b7 Asintota o hueco', [
-      'Un cero del denominador no siempre produce una asintota. Si el ' +
+    var o = shell(node, 'Applet \u00b7 Asíntota o hueco', [
+      'Un cero del denominador no siempre produce una asíntota. Si el ' +
         'numerador se anula en el mismo punto, lo que hay es un ' + key('hueco') + '.',
       'Cambia el numerador y observa la diferencia entre ' +
         '<code>(x-1)/(x^2-1)</code> y <code>(x+1)/(x^2-1)</code>.',
-      'En el primero, ' + T('x=1') + ' da hueco y ' + T('x=-1') + ' da asintota.',
-      'Es el error mas frecuente del tema: dar por asintota todo cero del denominador.'
+      'En el primero, ' + T('x=1') + ' da hueco y ' + T('x=-1') + ' da asíntota.',
+      'Es el error más frecuente del tema: dar por asíntota todo cero del denominador.'
     ].concat(SINTAXIS));
 
     var cf = entrada('(x-1)/(x^2-1)');
@@ -1514,21 +1541,24 @@
       var f = leeRac(cf, o.out); if (!f) return;
       var polos = polyRaices(f.d, -20, 20), i;
       if (!polos.length) {
-        paso(o.out, 'El denominador no se anula: ni asintotas verticales ni huecos.');
+        paso(o.out, 'El denominador no se anula: ni asíntotas verticales ni huecos.');
       }
       var vl = [], pts = [];
       for (i = 0; i < polos.length; i++) {
-        var p = polos[i], vn = polyEval(f.n, p);
-        if (Math.abs(vn) > 1e-9) {
+        var p = polos[i], vn = polyEval(f.n, p), h = enPolo(f, p);
+        if (!h.mn) {
           paso(o.out, T('x=' + num(p)) + ': el numerador vale ' + T(num(vn)) +
-            ', distinto de cero, luego hay ' + key('asintota vertical') + '.');
+            ', distinto de cero, luego hay ' + key('asíntota vertical') + '.');
+          vl.push({ x: p });
+        } else if (!h.hueco) {
+          paso(o.out, T('x=' + num(p)) + ': se anulan los dos, pero el factor aparece más veces abajo que arriba; ' +
+            'al simplificar sigue quedando en el denominador, así que hay ' + key('asíntota vertical') + '.', true);
           vl.push({ x: p });
         } else {
-          var lim = racEval(f, p + 1e-6);
-          paso(o.out, T('x=' + num(p)) + ': se anulan los dos, luego hay ' +
-            key('hueco') + '. La funcion se acerca al valor ' + T(num(lim)) +
-            ' pero no esta definida ahi.');
-          pts.push({ x: p, y: lim, color: '#8e44ad', etiqueta: 'hueco' });
+          paso(o.out, T('x=' + num(p)) + ': se anulan los dos y el factor se simplifica del todo, luego hay ' +
+            key('hueco') + '. La función se acerca al valor ' + T(num(h.y)) +
+            ' pero no está definida ahí.');
+          pts.push({ x: p, y: h.y, color: '#8e44ad', abierto: true, etiqueta: 'hueco' });
         }
       }
       var F = function (x) { return racEval(f, x); };
@@ -1571,7 +1601,7 @@
         node.setAttribute('data-apl-listo', '1');
       }
     });
-    console.info('[aplicaciones] applets en la pagina: ' + total + ', montados: ' + montados + '.');
+    console.info('[aplicaciones] applets en la página: ' + total + ', montados: ' + montados + '.');
   }
 
   window.APL = {
