@@ -84,7 +84,7 @@ $$
 \qquad
 \operatorname{Adj}(A)^t = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
 $$
-Fíjate bien en la transpuesta de la derecha: los elementos de la **diagonal principal se han intercambiado** ($a$ y $d$ cambian de sitio) y los de la **diagonal secundaria han cambiado de signo** ($b$ y $c$ se quedan donde están, pero con el signo contrario). Esa es exactamente la receta que verás en el apartado siguiente para la inversa de orden $2$, y aquí queda demostrada de dónde sale.
+Fíjate bien en la transpuesta de la derecha: los elementos de la **diagonal principal se han intercambiado** ($a$ y $d$ cambian de sitio) y los de la **diagonal secundaria han cambiado de signo** ($b$ y $c$ se quedan donde están, pero con el signo contrario). Esa es exactamente la receta que verás en el apartado siguiente para la inversa de orden $2$, y aquí queda demostrado de dónde sale.
 
 ### Ejemplo resuelto · Orden 2 con números
 
@@ -173,7 +173,7 @@ $$
 $$
 |A| = 2\cdot 7 + 1\cdot(-2) + 1\cdot 3 = 14 - 2 + 3 = 15 .
 $$
-Los tres resultados coinciden, así que es muy improbable que haya un error en los adjuntos. Hazlo siempre: cuesta treinta segundos y evita arrastrar un signo equivocado hasta el final del ejercicio.
+Los tres resultados coinciden: buena señal. Pero atención: un adjunto que va multiplicado por un $0$ (aquí $A_{21}$, porque $a_{21}=0$) **no queda comprobado** por estos desarrollos. Para revisarlo, multiplica la primera fila por los adjuntos de la segunda; debe dar cero: $1\cdot(-3) + 2\cdot 3 + (-1)\cdot 3 = 0$. Hazlo siempre: cuesta treinta segundos y evita arrastrar un signo equivocado hasta el final del ejercicio.
 :::
 
 ::: {.callout-caution}
@@ -300,7 +300,7 @@ Cada uno de los ceros es una fila de $A$ multiplicada por los adjuntos de otra f
 
 ### Applet · La identidad fundamental {.unnumbered}
 
-El panel toma tu matriz, calcula $|A|$, construye $\operatorname{Adj}(A)$ y su transpuesta, efectúa el producto casilla por casilla y **etiqueta cada casilla** con su significado: las de la diagonal aparecen marcadas como «desarrollo por la fila $i$» y las de fuera como «fila $i$ por adjuntos de la fila $j$, que vale $0$». Prueba una matriz con determinante nulo y observa el caso límite: el producto sale la matriz nula, porque $|A|\cdot I = 0\cdot I$. Ahí es donde se romperá la fórmula de la inversa del apartado siguiente.
+El panel toma tu matriz, calcula $|A|$, construye $\operatorname{Adj}(A)$ y su transpuesta, efectúa el producto casilla por casilla y **colorea cada casilla** según su significado: las de la diagonal son el desarrollo del determinante por la fila $i$, y las de fuera, la fila $i$ por los adjuntos de la fila $j$, que vale $0$. Al elegir una casilla, escribe su suma completa. Prueba una matriz con determinante nulo y observa el caso límite: el producto sale la matriz nula, porque $|A|\cdot I = 0\cdot I$. Ahí es donde se romperá la fórmula de la inversa del apartado siguiente.
 
 ::: {#panel-identidadAdj .applet-panel data-applet-det="identidadAdj"}
 :::
@@ -362,7 +362,7 @@ En cálculo con ordenador hoy casi nunca se usa: para una matriz de orden $n$ ex
 - La **matriz de los adjuntos** $\operatorname{Adj}(A)$ de una matriz cuadrada de orden $n$ es la matriz del mismo orden que tiene en la posición $(i,j)$ el adjunto $A_{ij} = (-1)^{i+j}\alpha_{ij}$.
 - Solo se define para matrices **cuadradas**, y en cada posición va **solo el adjunto**, nunca multiplicado por el elemento $a_{ij}$.
 - En el orden $2$: $\operatorname{Adj}\begin{pmatrix} a & b \\ c & d\end{pmatrix} = \begin{pmatrix} d & -c \\ -b & a\end{pmatrix}$ y $\operatorname{Adj}(A)^t = \begin{pmatrix} d & -b \\ -c & a\end{pmatrix}$: se intercambia la diagonal principal y se cambia de signo la secundaria.
-- En el orden $3$ hay que calcular **nueve** determinantes de orden $2$ con su signo del tablero. Los tres desarrollos por cada fila sirven de comprobación.
+- En el orden $3$ hay que calcular **nueve** determinantes de orden $2$ con su signo del tablero. Los tres desarrollos por filas sirven de comprobación, pero no revisan los adjuntos que van multiplicados por un $0$.
 - Cuidado con la **notación**: hay textos que llaman «matriz adjunta» a $\operatorname{Adj}(A)$ y otros a su transpuesta. Aquí $\operatorname{Adj}(A)$ va **sin transponer**, y la transposición se escribe siempre.
 - Identidad fundamental: $A\cdot \operatorname{Adj}(A)^t = \operatorname{Adj}(A)^t\cdot A = |A|\cdot I_n$. La diagonal sale $|A|$ por el desarrollo por adjuntos de cada línea; los ceros de fuera, por la propiedad de la línea ajena.
 - Si $|A| \neq 0$, dividiendo la identidad por $|A|$ aparece la inversa: $A^{-1} = \dfrac{1}{|A|}\operatorname{Adj}(A)^t$, que es el apartado siguiente. Si $|A| = 0$, el producto es la matriz nula y no hay inversa.
@@ -421,7 +421,7 @@ $$
 \operatorname{Adj}(B)^t = \begin{pmatrix} 1 & 4 & -6 \\ 1 & 1 & -3 \\ -2 & -2 & 3\end{pmatrix}.
 $$
 
-**3.** Por la primera fila: $1\cdot 1 + 0\cdot 1 + 2\cdot(-2) = 1 - 4 = -3$. Por la segunda: $(-1)\cdot 4 + 3\cdot 1 + 1\cdot(-2) = -4 + 3 - 2 = -3$. Por la tercera: $0\cdot(-6) + 2\cdot(-3) + 1\cdot 3 = -6 + 3 = -3$. Así que $|B| = -3$ y los adjuntos están bien calculados.
+**3.** Por la primera fila: $1\cdot 1 + 0\cdot 1 + 2\cdot(-2) = 1 - 4 = -3$. Por la segunda: $(-1)\cdot 4 + 3\cdot 1 + 1\cdot(-2) = -4 + 3 - 2 = -3$. Por la tercera: $0\cdot(-6) + 2\cdot(-3) + 1\cdot 3 = -6 + 3 = -3$. Así que $|B| = -3$. Como $B_{12}$ y $B_{31}$ van multiplicados por ceros, se revisan aparte con una fila por los adjuntos de otra, que debe dar $0$: $(-1)\cdot 1 + 3\cdot 1 + 1\cdot(-2) = 0$ y $1\cdot(-6) + 0\cdot(-3) + 2\cdot 3 = 0$.
 
 **4.** $\operatorname{Adj}(C) = \begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix}$ y $\operatorname{Adj}(C)^t = \begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix}$, que coincide con ella porque $C$ es simétrica. El producto es
 $$

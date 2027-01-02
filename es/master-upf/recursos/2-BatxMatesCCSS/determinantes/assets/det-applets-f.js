@@ -760,7 +760,7 @@
       [
         {
           id: 'A', label: 'Matriz A (una fila por línea)', type: 'textarea', rows: 4,
-          value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
+          value: '1 2 -1\n0 3 2\n2 1 1', ancho: '17rem'
         },
         { id: 'llenas', label: 'Casillas rellenas', type: 'number', min: 0, max: 16, value: 0, ancho: '9rem' },
         { id: 'fi', label: 'Fila de la casilla (desde 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
@@ -787,8 +787,8 @@
         },
         chips([
           {
-            txt: 'Orden 3 clásica', tip: 'la matriz de los ejemplos del apartado',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', llenas: 0, fi: 1, cj: 1 }
+            txt: 'Ejemplo del apartado', tip: 'la matriz del ejemplo resuelto de orden 3',
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', llenas: 0, fi: 1, cj: 1 }
           },
           {
             txt: 'Orden 2 · cuatro adjuntos', tip: 'los adjuntos son números sueltos',
@@ -796,7 +796,7 @@
           },
           {
             txt: 'Orden 3 completa', tip: 'las nueve casillas rellenas',
-            set: { A: '2 0 1\n1 3 2\n1 1 1', llenas: 9, fi: 2, cj: 3 }
+            set: { A: '2 0 1\n1 3 2\n1 1 2', llenas: 9, fi: 2, cj: 3 }
           },
           {
             txt: 'Orden 4 · rejilla de 16', tip: 'cada adjunto es un determinante de orden 3',
@@ -809,6 +809,10 @@
           {
             txt: 'Singular · det = 0', tip: 'la matriz de los adjuntos existe igual',
             set: { A: '1 2 3\n2 4 6\n1 0 1', llenas: 9, fi: 1, cj: 1 }
+          },
+          {
+            txt: 'Fila de ceros', tip: 'det = 0, pero no todos los adjuntos son nulos',
+            set: { A: '1 2 3\n0 0 0\n4 5 6', llenas: 9, fi: 2, cj: 1 }
           },
           {
             txt: 'Con fracciones', tip: 'aritmética exacta, sin decimales aproximados',
@@ -898,7 +902,7 @@
           h += aviso('<b>Dos convenios en circulaci\u00F3n.</b> Algunos libros llaman ' +
             K('\\operatorname{Adj}(A)') + ' directamente a la <b>transpuesta</b> de la matriz de los ' +
             'adjuntos, y entonces escriben ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)') +
-            ' sin la t. Aqu\u00ED se usa el convenio del enunciado: ' + K('\\operatorname{Adj}(A)') +
+            ' sin la t. Aqu\u00ED se usa el convenio de estos apuntes: ' + K('\\operatorname{Adj}(A)') +
             ' es la matriz que en el lugar (i, j) lleva ' + K('A_{ij}') + ', y en la f\u00F3rmula de la ' +
             'inversa aparece transpuesta. Mira siempre qu\u00E9 convenio usa el enunciado.');
         } else {
@@ -936,7 +940,7 @@
       [
         {
           id: 'A', label: 'Matriz A (una fila por línea)', type: 'textarea', rows: 4,
-          value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
+          value: '1 2 -1\n0 3 2\n2 1 1', ancho: '17rem'
         },
         { id: 'fi', label: 'Fila del resultado (desde 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
         { id: 'cj', label: 'Columna del resultado (desde 1)', type: 'number', min: 1, max: 4, value: 2, ancho: '11rem' },
@@ -944,11 +948,11 @@
         chips([
           {
             txt: 'Orden 3 · elemento de fuera', tip: 'un cero: fila por adjuntos de otra fila',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 1, cj: 2, ver: true }
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', fi: 1, cj: 2, ver: true }
           },
           {
             txt: 'Orden 3 · elemento de la diagonal', tip: 'sale el determinante',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 2, cj: 2, ver: true }
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', fi: 2, cj: 2, ver: true }
           },
           {
             txt: 'Orden 2', tip: 'la identidad se ve de un golpe de vista',
@@ -972,7 +976,7 @@
           },
           {
             txt: 'Sin desarrollo', tip: 'solo el producto y la conclusión',
-            set: { A: '2 0 1\n1 3 2\n1 1 1', fi: 1, cj: 1, ver: false }
+            set: { A: '2 0 1\n1 3 2\n1 1 2', fi: 1, cj: 1, ver: false }
           }
         ])
       ],

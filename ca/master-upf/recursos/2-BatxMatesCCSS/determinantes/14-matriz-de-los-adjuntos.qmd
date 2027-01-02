@@ -59,22 +59,22 @@ Cada element de $A$ se substitueix **pel seu adjunt**, en la mateixa posició qu
 
 Tres observacions immediates, i les tres importen:
 
-**Només té sentit per a matrius quadrades.** Els menors complementaris exigeixen que el que queda en suprimir una fila i una columna torni a ser quadrat. En una matriu rectangular això no ocorre, així que ni hi ha adjunts ni hi ha matriu d'adjunts.
+**Només té sentit per a matrius quadrades.** Els menors complementaris exigeixen que el que queda en suprimir una fila i una columna torni a ser quadrat. En una matriu rectangular això no passa, així que ni hi ha adjunts ni hi ha matriu d'adjunts.
 
-**$\operatorname{Adj}(A)$ té el mateix ordre que $A$**, perquè se substitueixen números per números, posició a posició.
+**$\operatorname{Adj}(A)$ té el mateix ordre que $A$**, perquè se substitueixen nombres per nombres, posició a posició.
 
-**Els elements de $A$ desapareixen del resultat.** A la posició $(1,1)$ de $\operatorname{Adj}(A)$ no hi ha $a_{11}$, ni $a_{11}$ multiplicat per res: està $A_{11}$, que s'ha calculat precisament **sense usar** la fila $1$ ni la columna $1$. Aquest és el punt on es concentra la meitat dels errors de l'apartat, i tornarem sobre ell.
+**Els elements de $A$ desapareixen del resultat.** A la posició $(1,1)$ de $\operatorname{Adj}(A)$ no hi ha $a_{11}$, ni $a_{11}$ multiplicat per res: hi ha $A_{11}$, que s'ha calculat precisament **sense usar** la fila $1$ ni la columna $1$. Aquest és el punt on es concentra la meitat dels errors de l'apartat, i hi tornarem.
 
 ### La matriu dels adjunts d'ordre 2
 
-Convé fer el cas general d'ordre $2$ una vegada, perquè s'usarà constantment. Sigui
+Convé fer el cas general d'ordre $2$ una vegada, perquè es farà servir constantment. Sigui
 $$
 A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}.
 $$
-Els menors complementaris d'una matriu d'ordre $2$ són determinants d'ordre $1$, és a dir, el mateix element que sobreviu:
+Els menors complementaris d'una matriu d'ordre $2$ són determinants d'ordre $1$, és a dir, l'element que sobreviu:
 
-- $\alpha_{11} = |d| = d$, i com $(-1)^{1+1} = +1$, resulta $A_{11} = d$.
-- $\alpha_{12} = |c| = c$, i com $(-1)^{1+2} = -1$, resulta $A_{12} = -c$.
+- $\alpha_{11} = |d| = d$, i com que $(-1)^{1+1} = +1$, resulta $A_{11} = d$.
+- $\alpha_{12} = |c| = c$, i com que $(-1)^{1+2} = -1$, resulta $A_{12} = -c$.
 - $\alpha_{21} = |b| = b$, amb signe $-$, per tant $A_{21} = -b$.
 - $\alpha_{22} = |a| = a$, amb signe $+$, per tant $A_{22} = a$.
 
@@ -84,9 +84,9 @@ $$
 \qquad
 \operatorname{Adj}(A)^t = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
 $$
-Fixa-te bé en la transposada de la dreta: els elements de la **diagonal principal s'han intercanviat** ($a$ i $d$ canvien de lloc) i els de la **diagonal secundària han canviat de signe** ($b$ i $c$ es queden on estan, però amb el signe contrari). Aquesta és exactament la recepta que veuràs en l'apartat següent per a la inversa d'ordre $2$, i aquí queda demostrada d'on surt.
+Fixa't bé en la transposada de la dreta: els elements de la **diagonal principal s'han intercanviat** ($a$ i $d$ canvien de lloc) i els de la **diagonal secundària han canviat de signe** ($b$ i $c$ es queden on són, però amb el signe contrari). Aquesta és exactament la recepta que veuràs en l'apartat següent per a la inversa d'ordre $2$, i aquí queda demostrat d'on surt.
 
-### Exemple resolt · Ordre 2 amb números
+### Exemple resolt · Ordre 2 amb nombres
 
 Calculem $\operatorname{Adj}(A)$ i $\operatorname{Adj}(A)^t$ per a
 $$
@@ -108,7 +108,7 @@ $$
 \qquad
 \operatorname{Adj}(A)^t = \begin{pmatrix} 5 & -3 \\ -2 & 4 \end{pmatrix}.
 $$
-I ja podem fer una comprovació que anticipa el que ve. El determinant és $|A| = 4\cdot 5 - 3\cdot 2 = 14$, i
+I ja podem fer una comprovació que anticipa el que vindrà. El determinant és $|A| = 4\cdot 5 - 3\cdot 2 = 14$, i
 $$
 A\cdot \operatorname{Adj}(A)^t = \begin{pmatrix} 4 & 3 \\ 2 & 5 \end{pmatrix}\begin{pmatrix} 5 & -3 \\ -2 & 4 \end{pmatrix} = \begin{pmatrix} 20 - 6 & -12 + 12 \\ 10 - 10 & -6 + 20 \end{pmatrix} = \begin{pmatrix} 14 & 0 \\ 0 & 14 \end{pmatrix} = 14\cdot I_2 .
 $$
@@ -153,7 +153,7 @@ $$
 A_{33} = +\begin{vmatrix} 1 & 2 \\ 0 & 3 \end{vmatrix} = 3 - 0 = 3 .
 $$
 
-Ja només queda col·locar els nou números en el seu lloc:
+Ja només queda col·locar els nou nombres en el seu lloc:
 $$
 \operatorname{Adj}(A) = \begin{pmatrix} 1 & 4 & -6 \\ -3 & 3 & 3 \\ 7 & -2 & 3 \end{pmatrix},
 \qquad
@@ -163,7 +163,7 @@ $$
 ::: {.callout-tip}
 ## Un control de qualitat gratis
 
-Quan hagis acabat els nou adjunts tens, sense més feina, **tres formes diferents de calcular $|A|$**: desenvolupa per la primera fila, per la segona o per la tercera. Amb els números de dalt:
+Quan hagis acabat els nou adjunts tens, sense més feina, **tres formes diferents de calcular $|A|$**: desenvolupant per la primera fila, per la segona o per la tercera. Amb els nombres de dalt:
 $$
 |A| = 1\cdot 1 + 2\cdot 4 + (-1)\cdot(-6) = 1 + 8 + 6 = 15 ,
 $$
@@ -173,50 +173,50 @@ $$
 $$
 |A| = 2\cdot 7 + 1\cdot(-2) + 1\cdot 3 = 14 - 2 + 3 = 15 .
 $$
-Els tres resultats coincideixen, així que és molt improbable que hi hagi un error en els adjunts. Fes-ho sempre: costa trenta segons i evita arrossegar un signe equivocat fins al final de l'exercici.
+Els tres resultats coincideixen: bon senyal. Però compte: un adjunt que es multiplica per un $0$ (aquí $A_{21}$, perquè $a_{21}=0$) **no queda comprovat** amb aquests desenvolupaments. Per revisar-lo, multiplica la primera fila pels adjunts de la segona; ha de donar zero: $1\cdot(-3) + 2\cdot 3 + (-1)\cdot 3 = 0$. Fes-ho sempre: costa trenta segons i evita arrossegar un signe equivocat fins al final de l'exercici.
 :::
 
 ::: {.callout-caution}
 ## Els quatre errors clàssics en construir $\operatorname{Adj}(A)$
 
 1. **Multiplicar l'adjunt per l'element.** A la posició $(i,j)$ de $\operatorname{Adj}(A)$ va $A_{ij}$, **no** $a_{ij}\cdot A_{ij}$. Aquest producte apareix en el desenvolupament del determinant, que és una altra cosa: allí se sumen els productes, aquí només es col·loquen els adjunts.
-2. **Aplicar el signe a l'element en comptes del menor.** El signe $(-1)^{i+j}$ multiplica al **menor complementari**, no al número $a_{ij}$. Si el menor surt $-4$ i el signe és $-$, l'adjunt és $+4$.
+2. **Aplicar el signe a l'element en comptes del menor.** El signe $(-1)^{i+j}$ multiplica el **menor complementari**, no el nombre $a_{ij}$. Si el menor surt $-4$ i el signe és $-$, l'adjunt és $+4$.
 3. **Oblidar el signe de les posicions «senars».** Els adjunts de les posicions $(1,2)$, $(2,1)$, $(2,3)$ i $(3,2)$ porten signe $-$ en l'ordre $3$. És còmode dibuixar al marge el tauler $\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}$ abans de començar.
 4. **Confondre posicions en transposar.** $\operatorname{Adj}(A)^t$ té a la posició $(i,j)$ l'adjunt $A_{ji}$, amb els índexs al revés. Transposar al final, en un pas separat i escrivint la matriu completa, evita el desastre.
 :::
 
 ### Applet · Matriu dels adjunts {.unnumbered}
 
-Escriu una matriu quadrada i l'acoblador construeix $\operatorname{Adj}(A)$ **element a element**: per a cada posició mostra quina fila i quina columna se suprimeixen, el menor complementari que queda, el signe $(-1)^{i+j}$ i l'adjunt resultant, i va emplenant la matriu d'adjunts casella a casella. Al final mostra també la seva transposada, perquè vegi exactament què es mou en transposar. Prova els escenaris preparats d'ordre $2$ i $3$, i fixa't en el cas de la matriu amb una fila de zeros: els adjunts **no** són tots nuls, encara que el determinant sí que ho sigui.
+Escriu una matriu quadrada i el panell construeix $\operatorname{Adj}(A)$ **element a element**: per a cada posició mostra quina fila i quina columna se suprimeixen, el menor complementari que queda, el signe $(-1)^{i+j}$ i l'adjunt resultant, i va omplint la matriu d'adjunts casella a casella. Al final mostra també la seva transposada, perquè vegis exactament què es mou en transposar. Prova els escenaris preparats d'ordre $2$ i $3$, i fixa't en el cas de la matriu amb una fila de zeros: els adjunts **no** són tots nuls, encara que el determinant sí que ho sigui.
 
 ::: {#panel-matAdjuntos .applet-panel data-applet-det="matAdjuntos"}
 :::
 
 ## Avís important: dues convencions amb el mateix nom
 
-Aquí cal detenir-se, perquè és una font real de confusió en consultar diferents llibres o apunts.
+Aquí cal aturar-se, perquè és una font real de confusió en consultar diferents llibres o apunts.
 
 ::: {.callout-warning}
 ## «Matriu adjunta» significa dues coses diferents segons el text
 
 Circulen dues convencions:
 
-- **Convenció A** (la qual usem aquí). S'anomena **matriu dels adjunts** de $A$, i s'escriu $\operatorname{Adj}(A)$, a la matriu que té l'adjunt $A_{ij}$ a la posició $(i,j)$. La fórmula inversa llavors porta **transposada**:
+- **Convenció A** (la que fem servir aquí). S'anomena **matriu dels adjunts** de $A$, i s'escriu $\operatorname{Adj}(A)$, a la matriu que té l'adjunt $A_{ij}$ a la posició $(i,j)$. La fórmula de la inversa porta llavors **transposada**:
 $$
 A^{-1} = \frac{1}{|A|}\cdot \operatorname{Adj}(A)^t .
 $$
-- **Convenció B.** Altres textos anomenen **matriu adjunta** directament a la **transposada** de l'anterior, és a dir, a la qual té $A_{ji}$ en la posició $(i,j)$. Amb aquest nom la fórmula de la inversa s'escriu sense transposar, perquè la transposició ja està inclosa en la definició.
+- **Convenció B.** Altres textos anomenen **matriu adjunta** directament a la **transposada** de l'anterior, és a dir, a la que té $A_{ji}$ a la posició $(i,j)$. Amb aquest nom la fórmula de la inversa s'escriu sense transposar, perquè la transposició ja està inclosa en la definició.
 
 Les dues convencions donen **la mateixa inversa**: l'única cosa que canvia és en quin moment es transposa. El que no es pot fer és barrejar-les, perquè llavors es transposa dues vegades o cap, i el resultat és incorrecte.
 
-**En aquestes anotacions, i en tot el que segueix, $\operatorname{Adj}(A)$ és la matriu dels adjunts sense transposar**, tal com s'ha definit a dalt, i la transposició s'escriu sempre explícitament amb el símbol $t$. Si en un enunciat ves «matriu adjunta» sense més precisió, mira la fórmula de la inversa que utilitza aquest text: si porta $t$, usa la convenció A.
+**En aquests apunts, i en tot el que segueix, $\operatorname{Adj}(A)$ és la matriu dels adjunts sense transposar**, tal com s'ha definit a dalt, i la transposició s'escriu sempre explícitament amb el símbol $t$. Si en un enunciat veus «matriu adjunta» sense més precisió, mira la fórmula de la inversa que utilitza aquest text: si porta $t$, usa la convenció A.
 :::
 
 Hi ha un cas en el qual la distinció és invisible: si $A$ és **simètrica**, la seva matriu d'adjunts també ho és, i llavors $\operatorname{Adj}(A)^t = \operatorname{Adj}(A)$. Convé, per tant, no comprovar mai una fórmula només amb matrius simètriques: no distingeixen les dues convencions.
 
 ## La identitat fonamental
 
-Ja hem vist en l'exemple d'ordre $2$ que $A\cdot \operatorname{Adj}(A)^t$ donava una matriu escalar amb el determinant en la diagonal. Ho enunciarem en general i a justificar-ho.
+Ja hem vist en l'exemple d'ordre $2$ que $A\cdot \operatorname{Adj}(A)^t$ donava una matriu escalar amb el determinant en la diagonal. Ara l'enunciarem en general i el justificarem.
 
 ::: {.callout-note}
 ## Identitat de la matriu dels adjunts
@@ -264,7 +264,7 @@ Ajuntant les dues lectures: diagonal $|A|$, zeros fora, és a dir $P = |A|\cdot 
 
 ### Exemple resolt · La identitat en ordre 3
 
-Comprova-la amb la matriu de l'exemple anterior, $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1 \end{pmatrix}$, el determinant de la qual és $|A| = 15$ i la transposada d'adjunts és $\operatorname{Adj}(A)^t = \begin{pmatrix} 1 & -3 & 7 \\ 4 & 3 & -2 \\ -6 & 3 & 3 \end{pmatrix}$.
+Comprovem-la amb la matriu de l'exemple anterior, $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1 \end{pmatrix}$, el determinant de la qual és $|A| = 15$ i la transposada d'adjunts és $\operatorname{Adj}(A)^t = \begin{pmatrix} 1 & -3 & 7 \\ 4 & 3 & -2 \\ -6 & 3 & 3 \end{pmatrix}$.
 
 Multipliquem fila per columna. Primera fila de $A$ per les tres columnes:
 $$
@@ -300,7 +300,7 @@ Cadascun dels zeros és una fila de $A$ multiplicada pels adjunts d'una altra fi
 
 ### Applet · La identitat fonamental {.unnumbered}
 
-El panell pren la matriu, calcula $|A|$, construeix $\operatorname{Adj}(A)$ i la seva transposada, efectua el producte casella per casella i **etiqueta cada casella** amb el seu significat: les de la diagonal apareixen marcades com «desenvolupament per la fila $i$» i les de fora com «fila $i$ per adjunts de la fila $j$, que val $0$». Prova una matriu amb determinant nul i observa el cas límit: el producte dona la matriu nul·la, perquè $|A|\cdot I = 0\cdot I$. Aquí és on es trencarà la fórmula de la inversa de l'apartat següent.
+El panell pren la matriu, calcula $|A|$, construeix $\operatorname{Adj}(A)$ i la seva transposada, efectua el producte casella per casella i **acoloreix cada casella** segons el seu significat: les de la diagonal són el desenvolupament del determinant per la fila $i$, i les de fora, la fila $i$ pels adjunts de la fila $j$, que val $0$. En triar una casella, n'escriu la suma completa. Prova una matriu amb determinant nul i observa el cas límit: el producte dona la matriu nul·la, perquè $|A|\cdot I = 0\cdot I$. Aquí és on es trencarà la fórmula de la inversa de l'apartat següent.
 
 ::: {#panel-identidadAdj .applet-panel data-applet-det="identidadAdj"}
 :::
@@ -309,12 +309,12 @@ El panell pren la matriu, calcula $|A|$, construeix $\operatorname{Adj}(A)$ i la
 
 La identitat anterior és el motor de l'apartat següent, però d'ella i de la mateixa definició es dedueixen ja algunes coses útils.
 
-**El pas a la inversa.** Si $|A| \neq 0$ podem dividir la identitat per aquest número:
+**El pas a la inversa.** Si $|A| \neq 0$ podem dividir la identitat per aquest nombre:
 
 $$
 A\cdot \left(\frac{1}{|A|}\operatorname{Adj}(A)^t\right) = I_n .
 $$
-La matriu del parèntesi es comporta com la inversa de $A$: multiplicada per $A$ dona la identitat, i per l'altra banda també, perquè la identitat vàlua en els dos ordres. Aquesta és tota la demostració de la fórmula que estudiarem en l'apartat 2.15; convé veure-la ara, mentre la identitat està fresca.
+La matriu del parèntesi es comporta com la inversa de $A$: multiplicada per $A$ dona la identitat, i per l'altra banda també, perquè la identitat val en els dos ordres. Aquesta és tota la demostració de la fórmula que estudiarem en l'apartat 2.15; convé veure-la ara, mentre la identitat està fresca.
 
 **La matriu d'adjunts de la identitat és la identitat.** A $I_n$, el menor complementari d'un element de la diagonal és $|I_{n-1}| = 1$ amb signe $+$, i els menors complementaris dels elements de fora tenen una fila de zeros i valen $0$. Així que $\operatorname{Adj}(I_n) = I_n$.
 
@@ -346,15 +346,15 @@ I $225 = 15^2$. No és coincidència: per a una matriu d'ordre $n$ es compleix
 $$
 |\operatorname{Adj}(A)| = |A|^{\,n-1} .
 $$
-En l'ordre $2$ això significa $|\operatorname{Adj}(A)| = |A|$, cosa que pots comprovar d'un cop d'ull amb la fórmula general: $\begin{vmatrix} d & -c \\ -b & a\end{vmatrix} = ad - bc$. La justificació general és curta si es prenen determinants en la identitat fonamental: $|A|\cdot|\operatorname{Adj}(A)^t| = \big||A|\cdot I_n\big| = |A|^n$, i com transposar no altera el determinant, en dividir entre $|A|$ (quan no és zero) queda el resultat.
+En l'ordre $2$ això significa $|\operatorname{Adj}(A)| = |A|$, cosa que pots comprovar d'un cop d'ull amb la fórmula general: $\begin{vmatrix} d & -c \\ -b & a\end{vmatrix} = ad - bc$. La justificació general és curta si es prenen determinants en la identitat fonamental: $|A|\cdot|\operatorname{Adj}(A)^t| = \big||A|\cdot I_n\big| = |A|^n$, i com que transposar no altera el determinant, en dividir entre $|A|$ (quan no és zero) queda el resultat.
 :::
 
 ::: {.callout-tip}
 ## D'on ve tot això
 
-La matriu dels adjunts no va néixer com a objecte interessant en si mateix, sinó com a subproducte d'un càlcul concret: resoldre sistemes d'equacions lineals amb fórmules tancades, sense eliminar incògnites una a una. Els determinants van aparèixer en aquest context més d'un segle abans que les matrius, i la combinació «adjunts en taula, transposats i dividits pel determinant» permetia escriure d'una estirada la solució d'un sistema.
+La matriu dels adjunts no va néixer com a objecte interessant en si mateix, sinó com a subproducte d'un càlcul concret: resoldre sistemes d'equacions lineals amb fórmules tancades, sense eliminar incògnites una a una. Els determinants van aparèixer en aquest context més d'un segle abans que les matrius, i la combinació «adjunts en taula, transposats i dividits pel determinant» permetia escriure d'una tirada la solució d'un sistema.
 
-En càlcul amb ordinador avui gairebé mai s'usa: per a una matriu d'ordre $n$ exigeix calcular $n^2$ determinants d'ordre $n-1$, un cost que creix de forma explosiva, mentre que el mètode de Gauss-Jordan es manté manejable. El seu valor és teòric i didàctic: dona una **fórmula explícita**, i una fórmula permet raonar —per exemple, discutir per a quins valors d'un paràmetre existeix la inversa— mentre que un algorisme només permet calcular.
+En càlcul amb ordinador avui gairebé no es fa servir mai: per a una matriu d'ordre $n$ exigeix calcular $n^2$ determinants d'ordre $n-1$, un cost que creix de forma explosiva, mentre que el mètode de Gauss-Jordan es manté manejable. El seu valor és teòric i didàctic: dona una **fórmula explícita**, i una fórmula permet raonar —per exemple, discutir per a quins valors d'un paràmetre existeix la inversa— mentre que un algorisme només permet calcular.
 :::
 
 ## Resum de l'apartat
@@ -362,7 +362,7 @@ En càlcul amb ordinador avui gairebé mai s'usa: per a una matriu d'ordre $n$ e
 - La **matriu dels adjunts** $\operatorname{Adj}(A)$ d'una matriu quadrada d'ordre $n$ és la matriu del mateix ordre que té a la posició $(i,j)$ l'adjunt $A_{ij} = (-1)^{i+j}\alpha_{ij}$.
 - Només es defineix per a matrius **quadrades**, i en cada posició va **només l'adjunt**, mai multiplicat per l'element $a_{ij}$.
 - En l'ordre $2$: $\operatorname{Adj}\begin{pmatrix} a & b \\ c & d\end{pmatrix} = \begin{pmatrix} d & -c \\ -b & a\end{pmatrix}$ i $\operatorname{Adj}(A)^t = \begin{pmatrix} d & -b \\ -c & a\end{pmatrix}$: s'intercanvia la diagonal principal i es canvia de signe la secundària.
-- A l'ordre $3$ cal calcular **nou** determinants d'ordre $2$ amb el signe del tauler. Els tres desenvolupaments per cada fila serveixen de comprovació.
+- A l'ordre $3$ cal calcular **nou** determinants d'ordre $2$ amb el signe del tauler. Els tres desenvolupaments per files serveixen de comprovació, però no revisen els adjunts que es multipliquen per un $0$.
 - Compte amb la **notació**: hi ha textos que anomenen «matriu adjunta» a $\operatorname{Adj}(A)$ i altres a la seva transposada. Aquí $\operatorname{Adj}(A)$ va **sense transposar**, i la transposició s'escriu sempre.
 - Identitat fonamental: $A\cdot \operatorname{Adj}(A)^t = \operatorname{Adj}(A)^t\cdot A = |A|\cdot I_n$. La diagonal surt $|A|$ pel desenvolupament per adjunts de cada línia; els zeros de fora, per la propietat de la línia aliena.
 - Si $|A| \neq 0$, dividint la identitat per $|A|$ apareix la inversa: $A^{-1} = \dfrac{1}{|A|}\operatorname{Adj}(A)^t$, que és l'apartat següent. Si $|A| = 0$, el producte és la matriu nul·la i no hi ha inversa.
@@ -376,9 +376,9 @@ En càlcul amb ordinador avui gairebé mai s'usa: per a una matriu d'ordre $n$ e
 
 **3.** Amb la matriu $B$ de l'exercici anterior, calcula $|B|$ de tres maneres diferents usant els adjunts ja obtinguts.
 
-**4.** Sigui $C = \begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$. Calcula $\operatorname{Adj}(C)^t$ i el producte $C\cdot \operatorname{Adj}(C)^t$. Què ocorre i per què?
+**4.** Sigui $C = \begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$. Calcula $\operatorname{Adj}(C)^t$ i el producte $C\cdot \operatorname{Adj}(C)^t$. Què passa i per què?
 
-**5.** Comprova que $\operatorname{Adj}(A)^t\cdot A = |A|\cdot I_3$ per a $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1\end{pmatrix}$, usant la matriu d'adjuncions calculada a l'apartat.
+**5.** Comprova que $\operatorname{Adj}(A)^t\cdot A = |A|\cdot I_3$ per a $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 2 & 1 & 1\end{pmatrix}$, usant la matriu d'adjunts calculada a l'apartat.
 
 **6.** Sigui $T = \begin{pmatrix} 2 & 5 & -1 \\ 0 & 3 & 4 \\ 0 & 0 & -2 \end{pmatrix}$, triangular superior. Calcula $\operatorname{Adj}(T)$ i observa quina forma té $\operatorname{Adj}(T)^t$.
 
@@ -421,13 +421,13 @@ $$
 \operatorname{Adj}(B)^t = \begin{pmatrix} 1 & 4 & -6 \\ 1 & 1 & -3 \\ -2 & -2 & 3\end{pmatrix}.
 $$
 
-**3.** Per la primera fila: $1\cdot 1 + 0\cdot 1 + 2\cdot(-2) = 1 - 4 = -3$. Per la segona: $(-1)\cdot 4 + 3\cdot 1 + 1\cdot(-2) = -4 + 3 - 2 = -3$. Per la tercera: $0\cdot(-6) + 2\cdot(-3) + 1\cdot 3 = -6 + 3 = -3$. Així que $|B| = -3$ i els adjunts estan ben calculats.
+**3.** Per la primera fila: $1\cdot 1 + 0\cdot 1 + 2\cdot(-2) = 1 - 4 = -3$. Per la segona: $(-1)\cdot 4 + 3\cdot 1 + 1\cdot(-2) = -4 + 3 - 2 = -3$. Per la tercera: $0\cdot(-6) + 2\cdot(-3) + 1\cdot 3 = -6 + 3 = -3$. Així que $|B| = -3$. Com que $B_{12}$ i $B_{31}$ es multipliquen per zeros, es revisen a part amb una fila pels adjunts d'una altra, que ha de donar $0$: $(-1)\cdot 1 + 3\cdot 1 + 1\cdot(-2) = 0$ i $1\cdot(-6) + 0\cdot(-3) + 2\cdot 3 = 0$.
 
 **4.** $\operatorname{Adj}(C) = \begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix}$ i $\operatorname{Adj}(C)^t = \begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix}$, que coincideix amb ella perquè $C$ és simètrica. El producte és
 $$
 C\cdot \operatorname{Adj}(C)^t = \begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}\begin{pmatrix} 4 & -2 \\ -2 & 1\end{pmatrix} = \begin{pmatrix} 4 - 4 & -2 + 2 \\ 8 - 8 & -4 + 4\end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0\end{pmatrix}.
 $$
-Surt de la matriu nul·la perquè $|C| = 4 - 4 = 0$ i la identitat diu que el producte és $|C|\cdot I_2 = 0\cdot I_2$. Cap de les dues matrius és nul·la: són divisors de zero. Conseqüència pràctica: $C$ no tindrà inversa.
+Surt la matriu nul·la perquè $|C| = 4 - 4 = 0$ i la identitat diu que el producte és $|C|\cdot I_2 = 0\cdot I_2$. Cap de les dues matrius és nul·la: són divisors de zero. Conseqüència pràctica: $C$ no tindrà inversa.
 
 **5.** Amb $\operatorname{Adj}(A)^t = \begin{pmatrix} 1 & -3 & 7 \\ 4 & 3 & -2 \\ -6 & 3 & 3\end{pmatrix}$, la primera fila d'aquest producte és
 $$

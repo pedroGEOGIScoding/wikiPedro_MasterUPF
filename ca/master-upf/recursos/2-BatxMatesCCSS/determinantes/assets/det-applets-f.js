@@ -462,7 +462,7 @@
     b += S.line(x0 + j * cw + cw / 2, y0 - 4, x0 + j * cw + cw / 2, y0 + n * ch + 4, COL.rojo, 2.6, '7 5');
 
     var yb = y0 + n * ch + 46;
-    b += S.txt(x0, yb, 'es ratlla la fila ' + (i + 1) + ' i la columna ' + (j + 1) +
+    b += S.txt(x0, yb, 'es ratllen la fila ' + (i + 1) + ' i la columna ' + (j + 1) +
       ': queda el menor complementari (en verd)',
       { size: 18, weight: '700', fill: COL.texto, anchor: 'start' });
     yb += 36;
@@ -474,7 +474,7 @@
     yb += 34;
     b += S.txt(x0, yb, 'adjunt ' + nomAdj(i, j) + ' = ' + (sg > 0 ? '+' : '\u2212') + '1 \u00B7 ' +
       parTxt(men) + ' = ' + numTxt(adj), { size: 21, weight: '700', fill: COL.azulOsc, anchor: 'start' });
-    return fig(b, 'Menor complementari i adjunt de l\'element de fila ' + (i + 1) +
+    return fig(b, 'Menor complementari i adjunt de l\'element de la fila ' + (i + 1) +
       ' i la columna ' + (j + 1),
       'El signe s\'aplica al <b>menor</b>, mai a l\'element: ' +
       K(texAdj(i, j) + ' = (-1)^{' + (i + 1) + '+' + (j + 1) + '}\\cdot' + texMen(i, j)) + '.');
@@ -517,7 +517,7 @@
     var yb = y0 + n * ch + 46;
     var etq = [];
     for (i = 0; i < n; i++) for (j = 0; j < n; j++) etq.push(nomAdj(i, j));
-    b += S.txt(x0, yb, 'ordre de farciment: ' + etq.join(', '),
+    b += S.txt(x0, yb, 'ordre d\'ompliment: ' + etq.join(', '),
       { size: 17, weight: '700', fill: COL.gris, anchor: 'start' });
     if (sel) {
       yb += 34;
@@ -751,7 +751,7 @@
     return S.shell(node, 'Construcció de la matriu dels adjunts',
       'Escriu una matriu <b>quadrada</b> d\'ordre 2, 3 o 4 per files: <code>1 2 3; 0 1 4; 5 6 0</code> ' +
       '(o una fila per línia). Valen enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) i ' +
-      'fraccions (<code>1/2</code>). L\'applet va emplenant la quadrícula dels ' + K('n^2') +
+      'fraccions (<code>1/2</code>). L\'applet va omplint la graella dels ' + K('n^2') +
       ' adjunts <b>d\'una en una</b>: usa <b>Omple una casella més</b> o <b>Omple-les totes</b>. ' +
       'Tria una fila i una columna (comptant des d\'<b>1</b>) per a veure d\'on surt aquest adjunt: ' +
       'quin menor complementari queda en ratllar la seva fila i la seva columna i quin signe se li aplica. ' +
@@ -760,7 +760,7 @@
       [
         {
           id: 'A', label: 'Matriu A (una fila per línia)', type: 'textarea', rows: 4,
-          value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
+          value: '1 2 -1\n0 3 2\n2 1 1', ancho: '17rem'
         },
         { id: 'llenas', label: 'Caselles omplertes', type: 'number', min: 0, max: 16, value: 0, ancho: '9rem' },
         { id: 'fi', label: 'Fila de la casella (des d\'1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
@@ -787,19 +787,19 @@
         },
         chips([
           {
-            txt: 'Ordre 3 clàssica', tip: 'la matriu dels exemples de l\'apartat',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', llenas: 0, fi: 1, cj: 1 }
+            txt: 'Exemple de l\'apartat', tip: 'la matriu de l\'exemple resolt d\'ordre 3',
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', llenas: 0, fi: 1, cj: 1 }
           },
           {
-            txt: 'Ordre 2 · quatre adjunts', tip: 'els adjunts són números solts',
+            txt: 'Ordre 2 · quatre adjunts', tip: 'els adjunts són nombres solts',
             set: { A: '2 1\n1 1', llenas: 4, fi: 1, cj: 2 }
           },
           {
-            txt: 'Ordre 3 completa', tip: 'les nou caselles farcides',
-            set: { A: '2 0 1\n1 3 2\n1 1 1', llenas: 9, fi: 2, cj: 3 }
+            txt: 'Ordre 3 complet', tip: 'les nou caselles omplertes',
+            set: { A: '2 0 1\n1 3 2\n1 1 2', llenas: 9, fi: 2, cj: 3 }
           },
           {
-            txt: 'Ordre 4 · reixeta de 16', tip: 'cada adjunt és un determinant d\'ordre 3',
+            txt: 'Ordre 4 · graella de 16', tip: 'cada adjunt és un determinant d\'ordre 3',
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', llenas: 16, fi: 3, cj: 2 }
           },
           {
@@ -811,11 +811,15 @@
             set: { A: '1 2 3\n2 4 6\n1 0 1', llenas: 9, fi: 1, cj: 1 }
           },
           {
+            txt: 'Fila de zeros', tip: 'det = 0, però no tots els adjunts són nuls',
+            set: { A: '1 2 3\n0 0 0\n4 5 6', llenas: 9, fi: 2, cj: 1 }
+          },
+          {
             txt: 'Amb fraccions', tip: 'aritmètica exacta, sense decimals aproximats',
             set: { A: '1/2 1\n3 -2', llenas: 4, fi: 2, cj: 1 }
           },
           {
-            txt: 'Amb negatius', tip: 'ull al signe del tauler',
+            txt: 'Amb negatius', tip: 'compte amb el signe del tauler',
             set: { A: '-1 2 0\n3 -4 1\n2 1 -2', llenas: 9, fi: 2, cj: 2 }
           },
           {
@@ -852,7 +856,7 @@
 
         /* Tabla de las casillas ya rellenadas, con su menor y su signo. */
         if (llenas > 0) {
-          h += titulo('Les caselles farcides, una a una');
+          h += titulo('Les caselles omplertes, una a una');
           var filas = [], p, q, k;
           for (k = 0; k < llenas; k++) {
             p = Math.floor(k / n); q = k % n;
@@ -872,7 +876,7 @@
         h += titulo('D\'on surt la casella triada');
         h += parrafo('Has triat la casella de la <b>fila ' + (i + 1) + '</b> i la <b>columna ' +
           (j + 1) + '</b>, és a dir l\'adjunt de l\'element ' + K(texA(i, j) + ' = ' + FT(A.a[i][j])) +
-          '. Es ratlla la seva fila i la seva columna, es calcula el determinant del que queda (el menor ' +
+          '. Es ratllen la seva fila i la seva columna, es calcula el determinant del que queda (el menor ' +
           'complementari ' + K(texMen(i, j)) + ') i se li aplica el signe del tauler.');
         h += figMenor(A, i, j);
         h += caja('Menor complementari del lloc (' + (i + 1) + ', ' + (j + 1) + ')',
@@ -884,7 +888,7 @@
           FT(alg().adjunto(A, i, j)));
         h += parrafo('<b>Error típic.</b> El signe s\'aplica al <b>menor</b>, no a l\'element ' +
           K(texA(i, j)) + ': l\'adjunt no es calcula a partir del mateix element, sinó de tot ' +
-          'que queda en ratllar-lo.');
+          'el que queda en ratllar-lo.');
 
         if (llenas >= n * n) {
           h += titulo('La matriu dels adjunts i la seva transposada, costat a costat');
@@ -895,12 +899,12 @@
             'l\'adjunt ' + K(texAdj(0, 1)) + ' de ' + K('\\operatorname{Adj}(A)') + ' passa al lloc ' +
             '(2, 1) de ' + K('\\operatorname{Adj}(A)^{t}') + '. Aquesta transposada és la que apareix en la ' +
             'f\u00F3rmula de la inversa, ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + '.');
-          h += aviso('<b>Dos convenis en circulació.</b> Alguns llibres anomenen ' +
+          h += aviso('<b>Dues convencions en circulació.</b> Alguns llibres anomenen ' +
             K('\\operatorname{Adj}(A)') + ' directament a la <b>transposada</b> de la matriu dels ' +
             'adjunts, i llavors escriuen ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)') +
-            ' sense la t. Aquí s\'usa el conveni de l\'enunciat: ' + K('\\operatorname{Adj}(A)') +
+            ' sense la t. Aquí fem servir la convenció d\'aquests apunts: ' + K('\\operatorname{Adj}(A)') +
             ' és la matriu que en el lloc (i, j) porta ' + K('A_{ij}') + ', i en la fórmula de la ' +
-            'inversa apareix transposada. Mira sempre quin conveni usa l\'enunciat.');
+            'inversa apareix transposada. Mira sempre quina convenció fa servir l\'enunciat.');
         } else {
           h += aviso('Falten <b>' + (n * n - llenas) + '</b> caselles per emplenar. Quan la quadrícula ' +
             'estigui completa apareixeran ' + K('\\operatorname{Adj}(A)') + ' i la seva transposada.');
@@ -917,7 +921,7 @@
           'ja aplicat; si et deixes els signes per al final, és gairebé segur que se\'t perd algun. ' +
           'I recorda que el determinant surt gratis: ' +
           K('|A| = ' + texA(0, 0) + texAdj(0, 0) + ' + ' + texA(0, 1) + texAdj(0, 1) + ' + \\ldots') +
-          ' és el desenvolupament per la primera fila, que amb aquesta reixeta ja està calculat.');
+          ' és el desenvolupament per la primera fila, que amb aquesta graella ja està calculat.');
         return h;
       }, EJEMPLO));
   };
@@ -936,7 +940,7 @@
       [
         {
           id: 'A', label: 'Matriu A (una fila per línia)', type: 'textarea', rows: 4,
-          value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
+          value: '1 2 -1\n0 3 2\n2 1 1', ancho: '17rem'
         },
         { id: 'fi', label: 'Fila del resultat (des d\'1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
         { id: 'cj', label: 'Columna del resultat (des d\'1)', type: 'number', min: 1, max: 4, value: 2, ancho: '11rem' },
@@ -944,11 +948,11 @@
         chips([
           {
             txt: 'Ordre 3 · element de fora', tip: 'un zero: fila per adjunts d\'una altra fila',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 1, cj: 2, ver: true }
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', fi: 1, cj: 2, ver: true }
           },
           {
             txt: 'Ordre 3 · element de la diagonal', tip: 'surt el determinant',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 2, cj: 2, ver: true }
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', fi: 2, cj: 2, ver: true }
           },
           {
             txt: 'Ordre 2', tip: 'la identitat es veu d\'un cop de vista',
@@ -959,7 +963,7 @@
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', fi: 3, cj: 1, ver: true }
           },
           {
-            txt: 'Singular · det = 0', tip: 'el producte surt la matriu nul·la',
+            txt: 'Singular · det = 0', tip: 'el producte és la matriu nul·la',
             set: { A: '1 2 3\n2 4 6\n1 0 1', fi: 1, cj: 1, ver: true }
           },
           {
@@ -967,12 +971,12 @@
             set: { A: '1 0 0\n0 1 0\n0 0 1', fi: 1, cj: 1, ver: true }
           },
           {
-            txt: 'Amb fraccions', tip: 'la identitat no depèn del tipus de números',
+            txt: 'Amb fraccions', tip: 'la identitat no depèn del tipus de nombres',
             set: { A: '1/2 1\n3 -2', fi: 2, cj: 1, ver: true }
           },
           {
             txt: 'Sense desenvolupament', tip: 'només el producte i la conclusió',
-            set: { A: '2 0 1\n1 3 2\n1 1 1', fi: 1, cj: 1, ver: false }
+            set: { A: '2 0 1\n1 3 2\n1 1 2', fi: 1, cj: 1, ver: false }
           }
         ])
       ],
@@ -1056,11 +1060,11 @@
             h += bien('En estar fora de la diagonal, s\'han usat els adjunts de la fila ' + (j + 1) +
               ' (una fila <b>aliena</b>) amb els elements de la fila ' + (i + 1) + ': el resultat és ' +
               K('0') + '. És el desenvolupament del determinant de la matriu que s\'obté posant ' +
-              'fila ' + (i + 1) + ' de ' + K('A') + ' també en el lloc de la fila ' + (j + 1) +
+              'la fila ' + (i + 1) + ' de ' + K('A') + ' també en el lloc de la fila ' + (j + 1) +
               ', que tindria <b>dues files iguals</b> i per tant determinant nul.');
           }
         } else {
-          h += aviso('Marca la casella <b>Visualitza el desenvolupament de l\'element seleccionat</b> per a veure la suma ' +
+          h += aviso('Marca la casella <b>Visualitza el desenvolupament de l\'element escollit</b> per a veure la suma ' +
             'completa que produeix aquest element del producte.');
         }
 
@@ -1069,7 +1073,7 @@
           KD('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I'));
         if (!cero(D)) {
           h += S.paso(2, 'Com que ' + K('|A| = ' + FT(D) + ' \\ne 0') + ', podem dividir els dos ' +
-            'membres entre aquest número:' +
+            'membres entre aquest nombre:' +
             KD('A\\cdot\\left(\\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}\\right) = I'));
           h += S.paso(3, 'I aquesta és justament la definició d\'inversa: la matriu que multiplicada ' +
             'per ' + K('A') + ' dona la identitat.' +
@@ -1079,7 +1083,7 @@
             'A\\cdot A^{-1} = ' + alg().matTex(alg().matProd(A, alg().matEscalar(adjT, F1().entre(D)))) +
             ' = I \\quad \\checkmark');
         } else {
-          h += S.paso(2, 'Però aquí ' + K('|A| = 0') + ', així que el producte surt la ' +
+          h += S.paso(2, 'Però aquí ' + K('|A| = 0') + ', així que el producte és la ' +
             '<b>matriu nul·la</b> i no es pot dividir entre ' + K('|A|') + ': la matriu és ' +
             '<b>singular</b> i no té inversa.', 'ap-paso-clave');
           h += mal('Amb ' + K('|A| = 0') + ' la identitat continua sent certa (' +

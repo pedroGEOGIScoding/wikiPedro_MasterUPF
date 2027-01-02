@@ -1845,7 +1845,7 @@
           }
         }
         } // fin i ≠ k
-        h += M.tabla(['Case', 'What is added', 'How much it is'], [
+        h += M.tabla(['Case', 'What is added', 'Value'], [
           [K('i = k'), K('a_{i1}A_{i1} + \\dots + a_{in}A_{in}'), K('|A| = ' + FT(det))],
           [K('i \\ne k'), K('a_{i1}A_{k1} + \\dots + a_{in}A_{kn}'), K('0')]
         ]);

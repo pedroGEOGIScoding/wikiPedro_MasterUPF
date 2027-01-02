@@ -760,7 +760,7 @@
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
-          value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
+          value: '1 2 -1\n0 3 2\n2 1 1', ancho: '17rem'
         },
         { id: 'llenas', label: 'Cells filled in', type: 'number', min: 0, max: 16, value: 0, ancho: '9rem' },
         { id: 'fi', label: 'Cell row (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
@@ -787,8 +787,8 @@
         },
         chips([
           {
-            txt: 'Classic of order 3', tip: 'the matrix from the examples in this section',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', llenas: 0, fi: 1, cj: 1 }
+            txt: 'Example from this section', tip: 'the matrix of the order 3 worked example',
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', llenas: 0, fi: 1, cj: 1 }
           },
           {
             txt: 'Order 2 · four cofactors', tip: 'the cofactors are single numbers',
@@ -796,7 +796,7 @@
           },
           {
             txt: 'Full order 3', tip: 'all nine cells filled in',
-            set: { A: '2 0 1\n1 3 2\n1 1 1', llenas: 9, fi: 2, cj: 3 }
+            set: { A: '2 0 1\n1 3 2\n1 1 2', llenas: 9, fi: 2, cj: 3 }
           },
           {
             txt: 'Order 4 · grid of 16', tip: 'each cofactor is a determinant of order 3',
@@ -809,6 +809,10 @@
           {
             txt: 'Singular · det = 0', tip: 'the cofactor matrix still exists',
             set: { A: '1 2 3\n2 4 6\n1 0 1', llenas: 9, fi: 1, cj: 1 }
+          },
+          {
+            txt: 'Row of zeros', tip: 'det = 0, but not all cofactors are zero',
+            set: { A: '1 2 3\n0 0 0\n4 5 6', llenas: 9, fi: 2, cj: 1 }
           },
           {
             txt: 'With fractions', tip: 'exact arithmetic, no approximate decimals',
@@ -936,7 +940,7 @@
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
-          value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
+          value: '1 2 -1\n0 3 2\n2 1 1', ancho: '17rem'
         },
         { id: 'fi', label: 'Result row (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
         { id: 'cj', label: 'Result column (from 1)', type: 'number', min: 1, max: 4, value: 2, ancho: '11rem' },
@@ -944,11 +948,11 @@
         chips([
           {
             txt: 'Order 3 · off-diagonal element', tip: 'a zero: one row times the cofactors of another',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 1, cj: 2, ver: true }
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', fi: 1, cj: 2, ver: true }
           },
           {
             txt: 'Order 3 · diagonal element', tip: 'the determinant appears',
-            set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 2, cj: 2, ver: true }
+            set: { A: '1 2 -1\n0 3 2\n2 1 1', fi: 2, cj: 2, ver: true }
           },
           {
             txt: 'Order 2', tip: 'the identity is visible at a glance',
@@ -972,7 +976,7 @@
           },
           {
             txt: 'Without the expansion', tip: 'only the product and the conclusion',
-            set: { A: '2 0 1\n1 3 2\n1 1 1', fi: 1, cj: 1, ver: false }
+            set: { A: '2 0 1\n1 3 2\n1 1 2', fi: 1, cj: 1, ver: false }
           }
         ])
       ],
@@ -1017,12 +1021,12 @@
           '<b>row i of A times the cofactors of row j</b>:');
         h += op('\\left(A\\cdot\\operatorname{Adj}(A)^{t}\\right)_{ij} = ' +
           'a_{i1}A_{j1} + a_{i2}A_{j2} + \\cdots + a_{in}A_{jn}');
-        h += S.tabla(['Case', 'What is being added', 'How much it is', 'Part'], [
+        h += S.tabla(['Case', 'What is being added', 'Value', 'Section'], [
           [K('i = j') + ' (diagonal)', 'the elements of a row times <b>their own</b> cofactors: ' +
             'that is the expansion of the determinant along that row', K('|A| = ' + FT(D)),
             'cofactor expansion (2.7)'],
           [K('i \\ne j') + ' (off the diagonal)', 'the elements of a row times the cofactors of <b>another</b> row',
-            K('0'), 'a different row (2.7, “Cofactors of a different line” applet)']
+            K('0'), 'the alien row (2.7, “Cofactors of a different line” applet)']
         ]);
         h += parrafo('The off-diagonal case is exactly what you see in the applet ' +
           '<b>“Cofactors of a different line”</b> in section 2.7: multiplying the elements of a line by ' +
