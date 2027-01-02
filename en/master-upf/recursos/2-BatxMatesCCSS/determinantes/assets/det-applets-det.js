@@ -967,7 +967,7 @@
       if (bueno) {
         pasos.push({
           tipo: 'orla', orden: rango + 1, menor: bueno, valor: bueno.valor,
-          probados: cand.length,
+          probados: cand.indexOf(bueno) + 1, totalOrlados: cand.length,
           descripcion: 'We border the minor of order ' + rango + ' with row ' + bueno.filaNueva1 +
             ' and column ' + bueno.colNueva1 + '. The minor of order ' + (rango + 1) +
             ' with rows ' + lista1(bueno.filas) + ' and columns ' + lista1(bueno.cols) +

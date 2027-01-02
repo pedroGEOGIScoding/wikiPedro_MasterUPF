@@ -669,7 +669,9 @@
     cuatro5: '1 2 0 1 3; 2 4 1 0 1; 0 0 1 -2 -5; 1 2 1 -1 -2',
     cuad4: '1 2 3 4; 2 4 6 8; 1 0 1 0; 0 1 1 1',
     frac: '1/2 1 3/2; 1 2 3; 0 1 -1',
-    dosTres: '1 -1 2; 2 -2 4'
+    dosTres: '1 -1 2; 2 -2 4',
+    ejemplo1: '1 2 -1 3; 2 4 1 0; 3 6 0 3',
+    ejemplo2: '1 0 2 1; 2 1 3 0; 0 1 -1 -2; 1 1 1 1'
   };
   var ESC_P = {
     clasico: '1 1 1; 1 k 1; 1 1 k',
@@ -1310,7 +1312,7 @@
       [
         {
           id: 'A', label: 'Matriz (una fila por línea)', type: 'textarea', rows: 4,
-          value: '1 2 3 4\n2 4 6 8\n1 0 1 0', ancho: '17rem'
+          value: '1 2 -1 3\n2 4 1 0\n3 6 0 3', ancho: '17rem'
         },
         { id: 'fig', label: 'Ver la figura de cada paso', type: 'check', value: true },
         {
@@ -1330,10 +1332,10 @@
           click: function () { st.paso = 1; }
         },
         chips([
-          { txt: 'Matriz 3×4 de rango 2', tip: 'el ejemplo del apartado', set: { A: ESC.tres4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Matriz 3×4 de rango 2', tip: 'el ejemplo resuelto 1', set: { A: ESC.ejemplo1.replace(/; /g, '\n'), fig: true } },
           { txt: 'Rango máximo 3', tip: 'se orla dos veces con éxito', set: { A: ESC.rango3.replace(/; /g, '\n'), fig: true } },
           { txt: 'Rango 1', tip: 'todos los orlados del primer elemento son nulos', set: { A: ESC.rango1.replace(/; /g, '\n'), fig: true } },
-          { txt: 'Cuadrada 4×4 singular', tip: 'el rango se queda en 3', set: { A: ESC.cuad4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Cuadrada 4×4 singular', tip: 'el ejemplo resuelto 2: rango 3', set: { A: ESC.ejemplo2.replace(/; /g, '\n'), fig: true } },
           { txt: 'Matriz 4×5', tip: 'muchas posibilidades de orlar', set: { A: ESC.cuatro5.replace(/; /g, '\n'), fig: false } },
           { txt: 'Primer elemento nulo', tip: 'hay que buscar otro elemento no nulo', set: { A: '0 0 2 1\n1 3 0 0\n2 6 0 0', fig: true } },
           { txt: 'Matriz nula', tip: 'rango 0: no hay elemento no nulo', set: { A: ESC.nula.replace(/; /g, '\n'), fig: true } },
@@ -1367,19 +1369,19 @@
           var cuerpo = '<p>' + p.descripcion + '</p>';
           if (p.tex) cuerpo += '<div class="detc-caja">' + KD(p.tex) + '</div>';
           if (p.menor) {
-            cuerpo += '<p class="detc-txt">Menor de orden <b>' + p.menor.orden + '</b>: filas <b>' +
-              p.menor.filas1.join(', ') + '</b>, columnas <b>' + p.menor.cols1.join(', ') + '</b>, valor ' +
+            cuerpo += '<p class="detc-txt">Menor de orden <b>' + p.menor.orden + '</b>: ' + (p.menor.orden === 1 ? 'fila' : 'filas') + ' <b>' +
+              p.menor.filas1.join(', ') + '</b>, ' + (p.menor.orden === 1 ? 'columna' : 'columnas') + ' <b>' + p.menor.cols1.join(', ') + '</b>, valor ' +
               K(FT(p.menor.valor)) + '.</p>';
           }
           if (p.probados !== undefined) {
-            cuerpo += '<p class="detc-txt">Orlados probados en este paso: <b>' + p.probados + '</b>.</p>';
+            cuerpo += '<p class="detc-txt">Orlados probados en este paso: <b>' + p.probados + '</b>' + (p.totalOrlados > p.probados ? ' de ' + p.totalOrlados + ' (con el primero no nulo basta)' : '') + '.</p>';
           }
           var clase = p.tipo === 'todosNulos' ? 'detc-paso-dep'
             : (p.tipo === 'inicio' ? 'detc-paso0' : 'detc-paso-ind');
           h1 += S.paso(p.tipo === 'inicio' ? 'inicio' : String(q), cuerpo, clase);
         }
         if (vis < n) {
-          h1 += pista('Quedan <b>' + (n - vis) + '</b> ' + plural(n - vis, 'paso') +
+          h1 += pista((n - vis === 1 ? 'Queda' : 'Quedan') + ' <b>' + (n - vis) + '</b> ' + plural(n - vis, 'paso') +
             '. Pulsa «Paso siguiente» para continuar la cadena.');
         }
 
@@ -1387,14 +1389,13 @@
           var mm = ultimoConMenor.menor;
           h1 += figMat(A, {
             titulo: 'El menor de este paso, de orden ' + mm.orden,
-            sub: 'filas ' + mm.filas1.join(', ') + '   ·   columnas ' + mm.cols1.join(', ') +
+            sub: (mm.orden === 1 ? 'fila ' : 'filas ') + mm.filas1.join(', ') + (mm.orden === 1 ? '   ·   columna ' : '   ·   columnas ') + mm.cols1.join(', ') +
               '   ·   valor = ' + nTxt(mm.valor),
             filasSel: mm.filas, colsSel: mm.cols,
             notas: A.a.map(function (_, i) { return mm.filas.indexOf(i) >= 0 ? 'fila del menor' : ''; }),
-            pie: ['Orlar consiste en añadir a este recuadro una fila y una columna de las que quedan fuera.'],
+            pie: [mm.orden === RM.maximo ? 'Es del orden máximo posible: no queda nada que orlar.' : 'Orlar consiste en añadir a este recuadro una fila y una columna de las que quedan fuera.'],
             label: 'Menor del paso actual del método de los orlados',
-            cap: 'En rojo, el menor no nulo con el que se trabaja. Los orlados se forman añadiéndole una de ' +
-              'las filas y una de las columnas que están fuera.'
+            cap: mm.orden === RM.maximo ? 'En rojo, el menor no nulo encontrado: ya es del orden más alto posible.' : 'En rojo, el menor no nulo con el que se trabaja. Los orlados se forman añadiéndole una de las filas y una de las columnas que están fuera.'
           });
         }
 
@@ -1403,8 +1404,9 @@
           if (RM.menorTestigo) {
             h1 += caja('Menor testigo, de orden ' + RM.menorTestigo.orden,
               cap().detTex(RM.menorTestigo.mat) + ' = ' + FT(RM.menorTestigo.valor) + ' \\ne 0');
-            h1 += bien('Este menor no nulo de orden ' + RM.menorTestigo.orden + ' con <b>todos sus orlados ' +
-              'nulos</b> es la prueba completa: el rango es exactamente ' + RM.rango + '.');
+            h1 += bien(RM.rango === RM.maximo
+              ? 'Este menor no nulo es del orden más alto posible (' + RM.maximo + '), así que no hay nada que orlar: el rango es exactamente ' + RM.rango + '.'
+              : 'Este menor no nulo de orden ' + RM.menorTestigo.orden + ' con <b>todos sus orlados nulos</b> es la prueba completa: el rango es exactamente ' + RM.rango + '.');
           } else {
             h1 += aviso('No hay ningún elemento distinto de cero, así que la matriz es nula y su rango es 0.');
           }
@@ -1447,8 +1449,8 @@
             set: { A: ESC.rango1.replace(/; /g, '\n'), filas: '1', cols: '1', cual: 1 }
           },
           {
-            txt: 'Un orlado no nulo entre varios', tip: 'basta con uno para subir de orden',
-            set: { A: ESC.rango3.replace(/; /g, '\n'), filas: '1 2', cols: '1 2', cual: 2 }
+            txt: 'Un orlado no nulo entre varios', tip: 'el del apartado: tres son nulos y uno no',
+            set: { A: ESC.ejemplo2.replace(/; /g, '\n'), filas: '1 2', cols: '1 2', cual: 4 }
           },
           {
             txt: 'Matriz 4×5, menor de orden 2', tip: '(4−2)·(5−2) = 6 orlados',
@@ -1505,11 +1507,10 @@
           'columnas libres: <b>' + (A.c - h) + '</b>',
           'orlados posibles (m − h)·(n − h) = <b>' + (A.f - h) + ' · ' + (A.c - h) + ' = ' + cuantos + '</b>'
         ]);
-        h1 += parrafo('Cada orlado se obtiene añadiendo <b>una</b> de las ' + (A.f - h) + ' ' +
-          plural(A.f - h, 'fila libre', 'filas libres') + ' y <b>una</b> de las ' + (A.c - h) + ' ' +
-          plural(A.c - h, 'columna libre', 'columnas libres') + ', y sale un menor de orden ' + (h + 1) +
-          '. En total hay ' + K('(' + A.f + ' - ' + h + ')(' + A.c + ' - ' + h + ') = ' + cuantos) +
-          ', y el applet los tiene todos calculados.');
+        h1 += parrafo('Cada orlado se obtiene añadiendo ' + (A.f - h === 1 ? 'la <b>única</b> fila libre'
+          : '<b>una</b> de las ' + (A.f - h) + ' filas libres') + ' y ' + (A.c - h === 1 ? 'la <b>única</b> columna libre'
+          : '<b>una</b> de las ' + (A.c - h) + ' columnas libres') + ', y sale un menor de orden ' + (h + 1) +
+          '. En total hay ' + K('(' + A.f + ' - ' + h + ')(' + A.c + ' - ' + h + ') = ' + cuantos) + ', y el applet los calcula todos.');
 
         h1 += titulo('Orlado ' + cual + ' de ' + L.length + ', uno a uno');
         h1 += parrafo('Este orlado añade la <b>fila ' + el.filaNueva1 + '</b> y la <b>columna ' +
@@ -1517,7 +1518,7 @@
           el.filas1.join(', ') + ' y las columnas ' + el.cols1.join(', ') + '.');
         h1 += caja('Orlado ' + cual, cap().detTex(el.mat) + ' = ' + FT(el.valor));
         h1 += (el.nulo
-          ? aviso('Este orlado <b>vale 0</b>: por sí solo no permite subir de orden. Hay que mirar los demás.')
+          ? aviso(L.length === 1 ? 'Este orlado <b>vale 0</b> y es el único que hay: con este menor de partida no se puede subir de orden.' : 'Este orlado <b>vale 0</b>: por sí solo no permite subir de orden. Hay que mirar los demás.')
           : bien('Este orlado es <b>distinto de cero</b>: ya se puede afirmar que ' +
             K('\\operatorname{rg}(A) \\ge ' + el.orden) + ', y el método sigue con él como nuevo menor de ' +
             'partida.'));
@@ -1538,7 +1539,7 @@
             'esquinas juntas forman el menor de orden ' + el.orden + '.'
         });
 
-        h1 += titulo('Los ' + L.length + ' orlados de golpe');
+        h1 += titulo(L.length === 1 ? 'El único orlado' : 'Los ' + L.length + ' orlados de golpe');
         var nulos = 0;
         var tbl = L.map(function (o, q) {
           if (o.nulo) nulos++;
@@ -1565,16 +1566,18 @@
           label: 'Recuento de orlados nulos y no nulos',
           cap: 'Para subir de orden basta un orlado no nulo; para parar hacen falta <b>todos</b> nulos.'
         });
-        if (nulos === L.length) {
-          h1 += parrafo('<b>Todos</b> los orlados valen 0. Si el menor de partida era no nulo, el método de ' +
-            'los orlados termina aquí: ' + K('\\operatorname{rg}(A) = ' + h) + '. No hay que calcular ningún ' +
-            'otro menor de orden ' + (h + 1) + ', ni de orden mayor.');
+        if (cero(val)) {
+          h1 += parrafo(nulos === L.length
+            ? 'Como el menor de partida vale 0, que ' + (L.length === 1 ? 'su orlado sea nulo' : 'sus orlados sean nulos') + ' <b>no permite concluir nada</b>: hay que partir de un menor distinto de cero.'
+            : 'Con un menor de partida nulo no se puede aplicar el teorema de los orlados, aunque un orlado no nulo sí demuestra que ' + K('\\operatorname{rg}(A) \\ge ' + (h + 1)) + '.');
+        } else if (nulos === L.length) {
+          h1 += parrafo((L.length === 1 ? 'El único orlado vale 0' : '<b>Todos</b> los orlados valen 0') + '. Como el menor de partida no es nulo, el método de los orlados termina aquí: ' +
+            K('\\operatorname{rg}(A) = ' + h) + '. No hay que calcular ningún otro menor de orden ' + (h + 1) + ', ni de orden mayor.');
         } else {
-          h1 += parrafo('Hay <b>' + (L.length - nulos) + '</b> ' +
-            plural(L.length - nulos, 'orlado', 'orlados') + ' distintos de cero. Con <b>uno</b> basta: se ' +
-            'toma como nuevo menor de partida y se vuelve a orlar. Por eso el método no necesita calcular ' +
-            'los ' + cap().cuentaMenores(A.f, A.c, h + 1) + ' menores de orden ' + (h + 1) +
-            ' que tiene la matriz.');
+          var total = cap().cuentaMenores(A.f, A.c, h + 1);
+          h1 += parrafo('Hay <b>' + (L.length - nulos) + '</b> ' + (L.length - nulos === 1 ? 'orlado distinto' : 'orlados distintos') +
+            ' de cero. Con <b>uno</b> basta: se toma como nuevo menor de partida y, si queda sitio, se vuelve a orlar. ' +
+            (total === 1 ? 'La matriz solo tiene un menor de orden ' + (h + 1) + '.' : 'Así no hace falta calcular los ' + total + ' menores de orden ' + (h + 1) + ' que tiene la matriz.'));
         }
         return h1;
       }));
@@ -1700,8 +1703,8 @@
         } else if (st.ultima) {
           h1 += mal('<b>No es correcto.</b> Has escrito ' + K(String(st.ultima.mio)) + ' y el rango es ' +
             K(String(rg)) + '. ' + (st.ultima.mio > rg
-              ? 'Te has pasado: todos los menores de orden ' + (rg + 1) + ' son nulos, así que el rango no ' +
-                'puede llegar a ' + st.ultima.mio + '.'
+              ? (rg === Math.min(A.f, A.c) ? 'Te has pasado: el rango nunca puede superar mín(m, n) = ' + rg + '.'
+                : 'Te has pasado: todos los menores de orden ' + (rg + 1) + ' son nulos, así que el rango no puede llegar a ' + st.ultima.mio + '.')
               : 'Te has quedado corto: hay un menor de orden ' + rg + ' distinto de cero, y eso ya obliga a ' +
                 'que el rango sea al menos ' + rg + '.'));
         } else {
@@ -1716,7 +1719,7 @@
             var cuerpo = '<p>' + p.descripcion + '</p>' +
               (p.tex ? '<div class="detc-caja">' + KD(p.tex) + '</div>' : '');
             if (p.menor) {
-              cuerpo += '<p class="detc-txt">Filas <b>' + p.menor.filas1.join(', ') + '</b>, columnas <b>' +
+              cuerpo += '<p class="detc-txt">' + (p.menor.orden === 1 ? 'Fila' : 'Filas') + ' <b>' + p.menor.filas1.join(', ') + '</b>, ' + (p.menor.orden === 1 ? 'columna' : 'columnas') + ' <b>' +
                 p.menor.cols1.join(', ') + '</b>, valor ' + K(FT(p.menor.valor)) + '.</p>';
             }
             h1 += S.paso(p.tipo === 'inicio' ? 'inicio' : String(q), cuerpo,

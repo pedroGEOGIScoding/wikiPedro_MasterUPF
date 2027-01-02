@@ -482,7 +482,7 @@
       if (desde && i < desde) return;
       var cuerpo = (p.op ? '<div class="mtxc-op">' + KD(p.op) + '</div>' : '') +
         '<div class="mtxc-caja">' + KD(alg().matTex(p.M)) + '</div>';
-      h += M.paso(i === 0 ? 'inicio' : String(i), '<p>' + p.desc + '</p>' + cuerpo,
+      h += M.paso(i === 0 ? 'start' : String(i), '<p>' + p.desc + '</p>' + cuerpo,
         i === 0 ? 'mtxc-paso0' : '');
     });
     return h;

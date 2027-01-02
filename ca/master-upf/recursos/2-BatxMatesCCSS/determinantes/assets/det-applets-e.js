@@ -669,7 +669,9 @@
     cuatro5: '1 2 0 1 3; 2 4 1 0 1; 0 0 1 -2 -5; 1 2 1 -1 -2',
     cuad4: '1 2 3 4; 2 4 6 8; 1 0 1 0; 0 1 1 1',
     frac: '1/2 1 3/2; 1 2 3; 0 1 -1',
-    dosTres: '1 -1 2; 2 -2 4'
+    dosTres: '1 -1 2; 2 -2 4',
+    ejemplo1: '1 2 -1 3; 2 4 1 0; 3 6 0 3',
+    ejemplo2: '1 0 2 1; 2 1 3 0; 0 1 -1 -2; 1 1 1 1'
   };
   var ESC_P = {
     clasico: '1 1 1; 1 k 1; 1 1 k',
@@ -1199,7 +1201,7 @@
           'les files que no són de zeros.');
         if (v.pasos) {
           G.pasos.forEach(function (p, i) {
-            izq += S.paso(i === 0 ? 'inicio' : String(i),
+            izq += S.paso(i === 0 ? 'inici' : String(i),
               '<p>' + p.desc + '</p>' + (p.op ? '<div class="detc-op">' + KD(p.op) + '</div>' : '') +
               '<div class="detc-caja">' + KD(cap().matTex(p.M)) + '</div>',
               i === 0 ? 'detc-paso0' : '');
@@ -1310,7 +1312,7 @@
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 4,
-          value: '1 2 3 4\n2 4 6 8\n1 0 1 0', ancho: '17rem'
+          value: '1 2 -1 3\n2 4 1 0\n3 6 0 3', ancho: '17rem'
         },
         { id: 'fig', label: 'Mostra la figura de cada pas', type: 'check', value: true },
         {
@@ -1330,10 +1332,10 @@
           click: function () { st.paso = 1; }
         },
         chips([
-          { txt: 'Matriu 3×4 de rang 2', tip: 'l\'exemple de l\'apartat', set: { A: ESC.tres4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Matriu 3×4 de rang 2', tip: 'l\'exemple resolt 1', set: { A: ESC.ejemplo1.replace(/; /g, '\n'), fig: true } },
           { txt: 'Rang màxim 3', tip: 's\'orla dues vegades amb èxit', set: { A: ESC.rango3.replace(/; /g, '\n'), fig: true } },
           { txt: 'Rang 1', tip: 'tots els orlats del primer element són nuls', set: { A: ESC.rango1.replace(/; /g, '\n'), fig: true } },
-          { txt: 'Quadrada 4×4 singular', tip: 'el rang es queda en 3', set: { A: ESC.cuad4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Quadrada 4×4 singular', tip: 'l\'exemple resolt 2: rang 3', set: { A: ESC.ejemplo2.replace(/; /g, '\n'), fig: true } },
           { txt: 'Matriu 4×5', tip: 'moltes possibilitats d\'orlar', set: { A: ESC.cuatro5.replace(/; /g, '\n'), fig: false } },
           { txt: 'Primer element nul', tip: 'cal buscar un altre element no nul', set: { A: '0 0 2 1\n1 3 0 0\n2 6 0 0', fig: true } },
           { txt: 'Matriu nul·la', tip: 'rang 0: no hi ha element no nul', set: { A: ESC.nula.replace(/; /g, '\n'), fig: true } },
@@ -1367,16 +1369,16 @@
           var cuerpo = '<p>' + p.descripcion + '</p>';
           if (p.tex) cuerpo += '<div class="detc-caja">' + KD(p.tex) + '</div>';
           if (p.menor) {
-            cuerpo += '<p class="detc-txt">Menor d\'ordre <b>' + p.menor.orden + '</b>: files <b>' +
-              p.menor.filas1.join(', ') + '</b>, columnes <b>' + p.menor.cols1.join(', ') + '</b>, valor ' +
+            cuerpo += '<p class="detc-txt">Menor d\'ordre <b>' + p.menor.orden + '</b>: ' + (p.menor.orden === 1 ? 'fila' : 'files') + ' <b>' +
+              p.menor.filas1.join(', ') + '</b>, ' + (p.menor.orden === 1 ? 'columna' : 'columnes') + ' <b>' + p.menor.cols1.join(', ') + '</b>, valor ' +
               K(FT(p.menor.valor)) + '.</p>';
           }
           if (p.probados !== undefined) {
-            cuerpo += '<p class="detc-txt">Orlats provats en aquest pas: <b>' + p.probados + '</b>.</p>';
+            cuerpo += '<p class="detc-txt">Orlats provats en aquest pas: <b>' + p.probados + '</b>' + (p.totalOrlados > p.probados ? ' de ' + p.totalOrlados + ' (n\'hi ha prou amb el primer no nul)' : '') + '.</p>';
           }
           var clase = p.tipo === 'todosNulos' ? 'detc-paso-dep'
             : (p.tipo === 'inicio' ? 'detc-paso0' : 'detc-paso-ind');
-          h1 += S.paso(p.tipo === 'inicio' ? 'inicio' : String(q), cuerpo, clase);
+          h1 += S.paso(p.tipo === 'inicio' ? 'inici' : String(q), cuerpo, clase);
         }
         if (vis < n) {
           h1 += pista((n - vis === 1 ? 'Queda' : 'Queden') + ' <b>' + (n - vis) + '</b> ' + plural(n - vis, 'pas', 'passos') +
@@ -1387,14 +1389,13 @@
           var mm = ultimoConMenor.menor;
           h1 += figMat(A, {
             titulo: 'El menor d\'aquest pas, d\'ordre ' + mm.orden,
-            sub: 'files ' + mm.filas1.join(', ') + '   ·   columnes ' + mm.cols1.join(', ') +
+            sub: (mm.orden === 1 ? 'fila ' : 'files ') + mm.filas1.join(', ') + (mm.orden === 1 ? '   ·   columna ' : '   ·   columnes ') + mm.cols1.join(', ') +
               '   ·   valor = ' + nTxt(mm.valor),
             filasSel: mm.filas, colsSel: mm.cols,
             notas: A.a.map(function (_, i) { return mm.filas.indexOf(i) >= 0 ? 'fila del menor' : ''; }),
-            pie: ['Orlar consisteix a afegir a aquest requadre una fila i una columna de les que queden fora.'],
+            pie: [mm.orden === RM.maximo ? 'És de l\'ordre màxim possible: no queda res a orlar.' : 'Orlar consisteix a afegir a aquest requadre una fila i una columna de les que queden fora.'],
             label: 'Menor del pas actual del mètode dels orlats',
-            cap: 'En vermell, el menor no nul amb el qual es treballa. Els orlats es formen afegint-li una de ' +
-              'les files i una de les columnes que estan fora.'
+            cap: mm.orden === RM.maximo ? 'En vermell, el menor no nul trobat: ja és de l\'ordre més alt possible.' : 'En vermell, el menor no nul amb el qual es treballa. Els orlats es formen afegint-li una de les files i una de les columnes que estan fora.'
           });
         }
 
@@ -1403,8 +1404,9 @@
           if (RM.menorTestigo) {
             h1 += caja('Menor testimoni, d\'ordre ' + RM.menorTestigo.orden,
               cap().detTex(RM.menorTestigo.mat) + ' = ' + FT(RM.menorTestigo.valor) + ' \\ne 0');
-            h1 += bien('Aquest menor no nul d\'ordre ' + RM.menorTestigo.orden + ' amb <b>tots els seus orlats ' +
-              'nuls</b> és la prova completa: el rang és exactament ' + RM.rango + '.');
+            h1 += bien(RM.rango === RM.maximo
+              ? 'Aquest menor no nul és de l\'ordre més alt possible (' + RM.maximo + '), de manera que no hi ha res a orlar: el rang és exactament ' + RM.rango + '.'
+              : 'Aquest menor no nul d\'ordre ' + RM.menorTestigo.orden + ' amb <b>tots els seus orlats nuls</b> és la prova completa: el rang és exactament ' + RM.rango + '.');
           } else {
             h1 += aviso('No hi ha cap element diferent de zero, així que la matriu és nul·la i el seu rang és 0.');
           }
@@ -1447,8 +1449,8 @@
             set: { A: ESC.rango1.replace(/; /g, '\n'), filas: '1', cols: '1', cual: 1 }
           },
           {
-            txt: 'Un orlat no nul entre diversos', tip: 'n\'hi ha prou amb un per a pujar d\'ordre',
-            set: { A: ESC.rango3.replace(/; /g, '\n'), filas: '1 2', cols: '1 2', cual: 2 }
+            txt: 'Un orlat no nul entre diversos', tip: 'el de l\'apartat: tres són nuls i un no',
+            set: { A: ESC.ejemplo2.replace(/; /g, '\n'), filas: '1 2', cols: '1 2', cual: 4 }
           },
           {
             txt: 'Matriu 4×5, menor d\'ordre 2', tip: '(4−2)·(5−2) = 6 orlats',
@@ -1505,11 +1507,10 @@
           'columnes lliures: <b>' + (A.c - h) + '</b>',
           'orlats possibles (m − h)·(n − h) = <b>' + (A.f - h) + ' · ' + (A.c - h) + ' = ' + cuantos + '</b>'
         ]);
-        h1 += parrafo('Cada orlat s\'obté afegint <b>una</b> de les dues ' + (A.f - h) + ' ' +
-          plural(A.f - h, 'fila lliure', 'files lliures') + ' i <b>una</b> de les ' + (A.c - h) + ' ' +
-          plural(A.c - h, 'columna lliure', 'columnes lliures') + ', i surt un menor d\'ordre ' + (h + 1) +
-          '. En total hi ha ' + K('(' + A.f + ' - ' + h + ')(' + A.c + ' - ' + h + ') = ' + cuantos) +
-          ', i l\'applet els té tots calculats.');
+        h1 += parrafo('Cada orlat s\'obté afegint ' + (A.f - h === 1 ? 'l\'<b>única</b> fila lliure'
+          : '<b>una</b> de les ' + (A.f - h) + ' files lliures') + ' i ' + (A.c - h === 1 ? 'l\'<b>única</b> columna lliure'
+          : '<b>una</b> de les ' + (A.c - h) + ' columnes lliures') + ', i surt un menor d\'ordre ' + (h + 1) +
+          '. En total hi ha ' + K('(' + A.f + ' - ' + h + ')(' + A.c + ' - ' + h + ') = ' + cuantos) + ', i l\'applet els calcula tots.');
 
         h1 += titulo('Orlat ' + cual + ' de ' + L.length + ', un a un');
         h1 += parrafo('Aquest orlat afegeix la <b>fila ' + el.filaNueva1 + '</b> i la <b>columna ' +
@@ -1517,7 +1518,7 @@
           el.filas1.join(', ') + ' i les columnes ' + el.cols1.join(', ') + '.');
         h1 += caja('Orlat ' + cual, cap().detTex(el.mat) + ' = ' + FT(el.valor));
         h1 += (el.nulo
-          ? aviso('Aquest orlat <b>val 0</b>: per si sol no permet pujar d\'ordre. Cal mirar els altres.')
+          ? aviso(L.length === 1 ? 'Aquest orlat <b>val 0</b> i és l\'únic que hi ha: amb aquest menor de partida no es pot pujar d\'ordre.' : 'Aquest orlat <b>val 0</b>: per si sol no permet pujar d\'ordre. Cal mirar els altres.')
           : bien('Aquest orlat és <b>diferent de zero</b>: ja es pot afirmar que ' +
             K('\\operatorname{rg}(A) \\ge ' + el.orden) + ', i el mètode segueix amb ell com a nou menor de ' +
             'partida.'));
@@ -1538,7 +1539,7 @@
             'cantonades juntes formen el menor d\'ordre ' + el.orden + '.'
         });
 
-        h1 += titulo('Els ' + L.length + ' orlats de cop');
+        h1 += titulo(L.length === 1 ? 'L\'únic orlat' : 'Els ' + L.length + ' orlats de cop');
         var nulos = 0;
         var tbl = L.map(function (o, q) {
           if (o.nulo) nulos++;
@@ -1565,16 +1566,18 @@
           label: 'Recompte d\'orlats nuls i no nuls',
           cap: 'Per a pujar d\'ordre, n\'hi ha prou amb un orlat no nul; per a aturar-se cal que <b>tots</b> siguin nuls.'
         });
-        if (nulos === L.length) {
-          h1 += parrafo('<b>Tots</b> els orlats valen 0. Si el menor de partida era no nul, el mètode ' +
-            'dels orlats acaba aquí: ' + K('\\operatorname{rg}(A) = ' + h) + '. No cal calcular cap ' +
-            'altre menor d\'ordre ' + (h + 1) + ', ni d\'ordre major.');
+        if (cero(val)) {
+          h1 += parrafo(nulos === L.length
+            ? 'Com que el menor de partida val 0, que ' + (L.length === 1 ? 'el seu orlat sigui nul' : 'els seus orlats siguin nuls') + ' <b>no permet concloure res</b>: cal partir d\'un menor diferent de zero.'
+            : 'Amb un menor de partida nul no es pot aplicar el teorema dels orlats, tot i que un orlat no nul sí que demostra que ' + K('\\operatorname{rg}(A) \\ge ' + (h + 1)) + '.');
+        } else if (nulos === L.length) {
+          h1 += parrafo((L.length === 1 ? 'L\'únic orlat val 0' : '<b>Tots</b> els orlats valen 0') + '. Com que el menor de partida no és nul, el mètode dels orlats acaba aquí: ' +
+            K('\\operatorname{rg}(A) = ' + h) + '. No cal calcular cap altre menor d\'ordre ' + (h + 1) + ', ni d\'ordre major.');
         } else {
-          h1 += parrafo('Hi ha <b>' + (L.length - nulos) + '</b> ' +
-            plural(L.length - nulos, 'orlat', 'orlats') + ' diferents de zero. Amb <b>un</b> n\'hi ha prou: es ' +
-            'pren com a nou menor de partida i es torna a orlar. Per això el mètode no necessita calcular ' +
-            'els ' + cap().cuentaMenores(A.f, A.c, h + 1) + ' menors d\'ordre ' + (h + 1) +
-            ' que té la matriu.');
+          var total = cap().cuentaMenores(A.f, A.c, h + 1);
+          h1 += parrafo('Hi ha <b>' + (L.length - nulos) + '</b> ' + (L.length - nulos === 1 ? 'orlat diferent' : 'orlats diferents') +
+            ' de zero. Amb <b>un</b> n\'hi ha prou: es pren com a nou menor de partida i, si queda lloc, es torna a orlar. ' +
+            (total === 1 ? 'La matriu només té un menor d\'ordre ' + (h + 1) + '.' : 'Així no cal calcular els ' + total + ' menors d\'ordre ' + (h + 1) + ' que té la matriu.'));
         }
         return h1;
       }));
@@ -1700,8 +1703,8 @@
         } else if (st.ultima) {
           h1 += mal('<b>No és correcte.</b> Has escrit ' + K(String(st.ultima.mio)) + ' i el rang és ' +
             K(String(rg)) + '. ' + (st.ultima.mio > rg
-              ? 'T\'has passat: tots els menors d\'ordre ' + (rg + 1) + ' són nuls, així que el rang no ' +
-                'pot arribar a ' + st.ultima.mio + '.'
+              ? (rg === Math.min(A.f, A.c) ? 'T\'has passat: el rang no pot superar mai mín(m, n) = ' + rg + '.'
+                : 'T\'has passat: tots els menors d\'ordre ' + (rg + 1) + ' són nuls, així que el rang no pot arribar a ' + st.ultima.mio + '.')
               : 'T\'has quedat curt: hi ha un menor d\'ordre ' + rg + ' diferent de zero, i això ja obliga ' +
                 'que el rang sigui almenys ' + rg + '.'));
         } else {
@@ -1716,10 +1719,10 @@
             var cuerpo = '<p>' + p.descripcion + '</p>' +
               (p.tex ? '<div class="detc-caja">' + KD(p.tex) + '</div>' : '');
             if (p.menor) {
-              cuerpo += '<p class="detc-txt">Files <b>' + p.menor.filas1.join(', ') + '</b>, columnes <b>' +
+              cuerpo += '<p class="detc-txt">' + (p.menor.orden === 1 ? 'Fila' : 'Files') + ' <b>' + p.menor.filas1.join(', ') + '</b>, ' + (p.menor.orden === 1 ? 'columna' : 'columnes') + ' <b>' +
                 p.menor.cols1.join(', ') + '</b>, valor ' + K(FT(p.menor.valor)) + '.</p>';
             }
-            h1 += S.paso(p.tipo === 'inicio' ? 'inicio' : String(q), cuerpo,
+            h1 += S.paso(p.tipo === 'inicio' ? 'inici' : String(q), cuerpo,
               p.tipo === 'todosNulos' ? 'detc-paso-dep' : '');
           });
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'solució del repte');
@@ -1848,7 +1851,7 @@
         if (v.pasos) {
           h1 += titulo('La discussió, pas a pas');
           E.pasos.forEach(function (p, q) {
-            h1 += S.paso(q === 0 ? 'inicio' : String(q),
+            h1 += S.paso(q === 0 ? 'inici' : String(q),
               '<p>' + p.descripcion + '</p>' + (p.tex ? '<div class="detc-caja">' + KD(p.tex) + '</div>' : ''),
               q === 0 ? 'detc-paso0' : '');
           });

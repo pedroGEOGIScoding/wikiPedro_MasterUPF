@@ -967,7 +967,7 @@
       if (bueno) {
         pasos.push({
           tipo: 'orla', orden: rango + 1, menor: bueno, valor: bueno.valor,
-          probados: cand.length,
+          probados: cand.indexOf(bueno) + 1, totalOrlados: cand.length,
           descripcion: 'Orlem el menor d\'ordre ' + rango + ' amb la fila ' + bueno.filaNueva1 +
             ' i la columna ' + bueno.colNueva1 + '. El menor d\'ordre ' + (rango + 1) +
             ' amb les files ' + lista1(bueno.filas) + ' i les columnes ' + lista1(bueno.cols) +

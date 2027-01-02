@@ -5,8 +5,8 @@ filename: 12-calculo-del-rango-por-menores
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "The bordered-minors method for calculating the rank of a matrix without examining all its minors: definition of a bordered minor, statement and justification of the bordered-minors theorem, algorithm ordered step by step and complete solved examples in matrices of dimension 3 by 4 and 4 by 4."
-categories: [Determinants, Rank, bordered minors, algorithms, 2 Batx, CCSS Mathematics]
+description: The bordered-minors method for calculating the rank of a matrix without examining all its minors, the definition of a bordered minor, the statement and justification of the bordered-minors theorem, a step-by-step algorithm and complete worked examples with 3 by 4 and 4 by 4 matrices.
+categories: [Determinants, Rank, Bordered minors, Algorithms, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,18 +20,18 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-The definition of rank as a non-zero minor major order is theoretically impeccable and practically disastrous. Remember the count: a matrix $3\times 4$ has $34$ minors, one $4\times 4$ has $69$ and one $4\times 5$ has $125$. Applying the definition to the letter would mean starting with the minors of the highest order, calculating them all, and if they are canceled down an order and recalculating them all. Nobody does that.
+Defining the rank as the order of the largest non-zero minor is impeccable from a theoretical point of view and disastrous from a practical one. Remember the count: a $3\times 4$ matrix has $34$ minors, a $4\times 4$ one has $69$ and a $4\times 5$ one has $125$. Applying the definition literally would mean starting with the minors of the highest order, calculating all of them, and if they all vanish going down one order and calculating all of those too. Nobody does that.
 
-What is done is the opposite: **start at the bottom and go up**, and at each step up examine only a very small handful of minors. The tool that allows it is called **bordering**, and the result that guarantees that the shortcut is legitimate is known as the **bordered-minors theorem**. With it, the rank of a matrix $4\times 4$ is decided with six or seven determinants instead of sixty-nine.
+What we actually do is the opposite: **start at the bottom and climb**, and at each step up examine only a very small handful of minors. The tool that makes this possible is called **bordering**, and the result that guarantees that the shortcut is legitimate is known as the **bordered-minors theorem**. With it, the rank of a $4\times 4$ matrix is decided with six or seven determinants instead of sixty-nine.
 
 ::: {.callout-tip}
-## Where does the word come from
+## Where the word comes from
 
-“To border” means to surround something with a rim or edge. A bordered minor is a minor to which a border has been added: one more row and one more column from the original matrix. The image is accurate, because the starting minor remains **inside** the new one, in its corner, and the added lines surround it.
+To “border” something means to surround it with a border or a frame. A bordered minor is a minor to which a border has been added: one more row and one more column of the original matrix. The image is exact, because the starting minor stays **inside** the new one, occupying its corner, and the added lines surround it.
 
-That containment relationship is the key to everything. We are not going to examine minors of order $h+1$ any: let's examine only those who **contain** to a minor of order $h$ we already know that it is not zero. And the theorem says that those are enough.
+This containment relation is the key to everything. We are not going to examine just any minors of order $h+1$: we are going to examine only those that **contain** a minor of order $h$ which we already know is not zero. And the theorem says that those are enough.
 :::
 
 ## Bordered minors
@@ -39,10 +39,10 @@ That containment relationship is the key to everything. We are not going to exam
 ::: {.callout-note}
 ## Definition: bordered minor
 
-Let $M$ be a minor of order $h$ of a matrix $A$ of dimension $m\times n$, formed with certain $h$ rows and certain $h$ columns. A **bordered minor** of $M$ is any minor of order $h+1$ obtained by adding to $M$:
+Let $M$ be a minor of order $h$ of a matrix $A$ of size $m\times n$, formed with certain $h$ rows and certain $h$ columns. A **bordered minor** of $M$ is any minor of order $h+1$ obtained by adding to $M$:
 
-- one of the $m-h$ rows of $A$ who do not intervene in $M$, and
-- one of the $n-h$ columns of $A$ who do not intervene in $M$.
+- one of the $m-h$ rows of $A$ that do not take part in $M$, and
+- one of the $n-h$ columns of $A$ that do not take part in $M$.
 
 Therefore, a minor of order $h$ has exactly
 
@@ -50,26 +50,26 @@ $$
 (m-h)\cdot(n-h)
 $$
 
-minor edges: you have to choose a row between the $m-h$ leftovers and a column between the $n-h$ leftovers.
+bordered minors: we have to choose one row among the $m-h$ remaining ones and one column among the $n-h$ remaining ones.
 :::
 
-Compare that number to the total number of minors in the order $h+1$, which is $\dbinom{m}{h+1}\dbinom{n}{h+1}$. In a matrix $4\times 4$, a minor of order $2$ has $(4-2)(4-2) = 4$ ears, while minors of order $3$ are $\dbinom{4}{3}^2 = 16$. We went from sixteen determinants to four, and in larger matrices the savings are much more spectacular.
+Compare this number with the total number of minors of order $h+1$, which is $\dbinom{m}{h+1}\dbinom{n}{h+1}$. In a $4\times 4$ matrix, a minor of order $2$ has $(4-2)(4-2) = 4$ bordered minors, whereas there are $\dbinom{4}{3}^2 = 16$ minors of order $3$. We go from sixteen determinants to four, and in larger matrices the saving is far more spectacular.
 
-### Example: Identifying the edges of a minor
+### Example: identifying the bordered minors of a minor
 
-Be
+Let
 
 $$
 A = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{pmatrix}
 $$
 
-and be $M$ the smallest formed with the rows $1$, $2$ and the columns $1$, $2$:
+and let $M$ be the minor formed with rows $1$, $2$ and columns $1$, $2$:
 
 $$
 M = \begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1
 $$
 
-The remaining lines are the $3$ and the $4$; the leftover columns, the $3$ and the $4$. The $(4-2)(4-2) = 4$ bordered minors of $M$ are therefore the minors of order $3$ with lists
+The remaining rows are $3$ and $4$; the remaining columns, $3$ and $4$. The $(4-2)(4-2) = 4$ bordered minors of $M$ are therefore the minors of order $3$ with lists
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,2\,3}, \quad
@@ -78,11 +78,11 @@ M_{\,1\,2\,4\;\mid\;1\,2\,3}, \quad
 M_{\,1\,2\,4\;\mid\;1\,2\,4}
 $$
 
-They all contain the rows $1$, $2$ and columns $1$, $2$, i.e. they contain $M$. The other twelve minors of order $3$ of the matrix **are not** bordered minors of $M$: for example, $M_{\,1\,3\,4\,\mid\,2\,3\,4}$ contains neither row $2$ nor column $1$.
+All of them contain rows $1$, $2$ and columns $1$, $2$, that is, they contain $M$. The other twelve minors of order $3$ of the matrix are **not** bordered minors of $M$: for example, $M_{\,1\,3\,4\,\mid\,2\,3\,4}$ contains neither row $2$ nor column $1$.
 
-### Applet · Praying a minor {.unnumbered}
+### Applet · Bordering a minor {.unnumbered}
 
-Select a small minor in the matrix and ask the applet to show its edges one by one: check that in each edge the starting minor appears complete inside the new one, count how many edges there are and verify that that number matches the product of the rows left over by the leftover columns.
+Select a minor of small order in the matrix and ask the applet to show its bordered minors one by one: check that in each of them the starting minor appears complete inside the new one, count how many bordered minors there are and verify that this number matches the product of the number of remaining rows and the number of remaining columns.
 
 ::: {#panel-orlado .applet-panel data-applet-det="orlado"}
 :::
@@ -90,73 +90,73 @@ Select a small minor in the matrix and ask the applet to show its edges one by o
 ## The bordered-minors theorem
 
 ::: {.callout-important}
-## Theorem of the Ornates
+## Bordered-minors theorem
 
-Let $A$ be an $m\times n$ matrix and $M$ a minor of order $h$ of $A$ with $M \neq 0$. If **all** the bordered minors of $M$ are zero, then
+Let $A$ be a matrix of size $m\times n$ and let $M$ be a minor of order $h$ of $A$ with $M \neq 0$. If **all** the bordered minors of $M$ are zero, then
 
 $$
 \operatorname{rg}(A) = h
 $$
 
-**What exactly does it say.** In order to get rid of the rank $h+1$, it is not necessary to check the $\dbinom{m}{h+1}\dbinom{n}{h+1}$ minors of that order: it is enough to check the $(m-h)(n-h)$ that surround a non-zero specific minor. If those are annulled, all others are annulled as well, and the rank stays at $h$.
+**What it states exactly.** That to rule out rank $h+1$ there is no need to check the $\dbinom{m}{h+1}\dbinom{n}{h+1}$ minors of that order: it is enough to check the $(m-h)(n-h)$ that surround one particular non-zero minor. If those vanish, all the others vanish too, and the rank stays at $h$.
 
-**The idea of justification.** Call us $F_{i_1},\ldots,F_{i_h}$ to the ranks of $M$ and $C_{j_1},\ldots,C_{j_h}$ to his columns. Like $M \neq 0$, those $h$ rows are linearly independent and $\operatorname{rg}(A)\ge h$.
+**Idea of the justification.** Denote by $F_{i_1},\ldots,F_{i_h}$ the rows of $M$ and by $C_{j_1},\ldots,C_{j_h}$ its columns. Since $M \neq 0$, those $h$ rows are linearly independent and $\operatorname{rg}(A)\ge h$.
 
-Let us now take any other row $F_p$ of $A$, with $p$ other than all $i_k$. The hypothesis says that, when adding $F_p$ and any remaining column $C_q$, the resulting determinant is zero. Those $n-h$ null determinants form a system of conditions on $F_p$, and it follows that $F_p$ is a linear combination of $F_{i_1},\ldots,F_{i_h}$. The reason, in terms you already handle: if $F_p$ provided new information regarding those $h$ rows, some of the edges would have their $h+1$ independent rows and its determinant would not be zero.
+Now take any other row $F_p$ of $A$, with $p$ different from all the $i_k$. The hypothesis says that, when we add $F_p$ and any remaining column $C_q$, the resulting determinant is zero. Those $n-h$ zero determinants form a system of conditions on $F_p$, and it follows from them that $F_p$ is a linear combination of $F_{i_1},\ldots,F_{i_h}$. The reason, in terms you already know: if $F_p$ brought new information with respect to those $h$ rows, the submatrix formed by the rows of $M$ and $F_p$ would have rank $h+1$, and therefore also $h+1$ independent columns. The $h$ columns of $M$ already are independent, so they could be completed with one more of the remaining columns, and that bordered minor would not be zero, contradicting the hypothesis.
 
-As this occurs for **all** row $F_p$ outside $M$, all rows of $A$ are linear combination of the $h$ rows of $M$. The maximum number of independent rows is then exactly $h$, and by the equivalence of the previous section, $\operatorname{rg}(A) = h$.
+Since this happens for **every** row $F_p$ outside $M$, all the rows of $A$ are linear combinations of the $h$ rows of $M$. The maximum number of independent rows is then exactly $h$, and by the equivalence seen in the previous section, $\operatorname{rg}(A) = h$.
 :::
 
 ::: {.callout-warning}
 ## The two conditions are inseparable
 
-The theorem demands two things at once, and removing any of them invalidates it:
+The theorem requires two things at once, and removing either of them makes it invalid:
 
-**The starting minor must be non-zero.** If $M = 0$, all its bordered minors may vanish while the rank is larger. Example:
+**The starting minor must be non-zero.** If $M = 0$, its bordered minors may all be zero and the rank may still be higher. Example:
 
 $$
 A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
 $$
 
-Take $M = a_{11} = 0$. Its two bordered minors, $\begin{vmatrix} 0 & 1 \\ 0 & 0 \end{vmatrix}$ and $\begin{vmatrix} 0 & 0 \\ 0 & 1 \end{vmatrix}$, are both zero. If the theorem held for zero minors we would conclude rank $1$, but columns $2$ and $3$ give $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0$: the rank is $2$. **Only non-zero minors can be bordered.**
+Take $M = a_{11} = 0$. Its two bordered minors, $\begin{vmatrix} 0 & 1 \\ 0 & 0 \end{vmatrix}$ and $\begin{vmatrix} 0 & 0 \\ 0 & 1 \end{vmatrix}$, are zero. If the theorem held for zero minors we would conclude rank $1$, but columns $2$ and $3$ form $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0$: the rank is $2$. **Only non-zero minors are bordered.**
 
-**All borders must be cancelled, without exception.** It is enough that one does not annul for the rank to be at least $h+1$, and then you have to continue the process with that new minor as a starting point. In the solved example 2 you will see a case in which three of the four edges are zero and the fourth is not: the conclusion changes completely.
+**All the bordered minors must vanish, without exception.** A single one that does not vanish is enough for the rank to be at least $h+1$, and then we must continue the process with that new minor as the starting point. In worked example 2 you will see a case in which three of the four bordered minors are zero and the fourth is not: the conclusion changes completely.
 :::
 
 ## The algorithm
 
 ::: {.callout-note}
-## Calculating the rank by edge, step by step
+## Calculating the rank with bordered minors, step by step
 
-**Step 0.** If $A$ is the null matrix, $\operatorname{rg}(A) = 0$ and it has been terminated. He also writes the $\operatorname{rg}(A)\le\min\{m,n\}$.
+**Step 0.** If $A$ is the zero matrix, $\operatorname{rg}(A) = 0$ and we are done. Also write down the bound $\operatorname{rg}(A)\le\min\{m,n\}$.
 
-**Step 1.** Look for a non-zero element. It is a minor of order $1$ not null, then $\operatorname{rg}(A)\ge 1$. It is best to choose one $1$ or one $-1$ if there are any.
+**Step 1.** Look for a non-zero entry. It is a non-zero minor of order $1$, so $\operatorname{rg}(A)\ge 1$. It is a good idea to choose a $1$ or a $-1$ if there is one.
 
-**Step 2.** Orb that element: look for a minor of order $2$ other than zero among its edges. If you find it, $\operatorname{rg}(A)\ge 2$ and move on to the next step with it. If **all** of its edges are zero, the theorem closes the problem: $\operatorname{rg}(A) = 1$.
+**Step 2.** Border that entry: look among its bordered minors for a non-zero minor of order $2$. If you find one, $\operatorname{rg}(A)\ge 2$ and you move on to the next step with it. If **all** its bordered minors are zero, the theorem settles the problem: $\operatorname{rg}(A) = 1$.
 
-**Step 3.** With the lowest order $2$ not found, he repeats: he calculates his $3$. If any one does not annul, you have $\operatorname{rg}(A)\ge 3$ and continue with it. If they all fall away, $\operatorname{rg}(A) = 2$.
+**Step 3.** With the non-zero minor of order $2$ you have found, repeat: calculate its bordered minors of order $3$. If one of them is non-zero, you have $\operatorname{rg}(A)\ge 3$ and you continue with it. If they all vanish, $\operatorname{rg}(A) = 2$.
 
-**Step $k$** The process is repeated ascending in order. It ends in one of two ways:
+**Step $k$.** The process is repeated, going up in order. It ends in one of these two ways:
 
-- all edges of a minor not void of order $h$ they cancel, and then $\operatorname{rg}(A) = h$;
-- the highest order is reached $\min\{m,n\}$ with a non-zero minor, and then $\operatorname{rg}(A) = \min\{m,n\}$, because there is no higher order to investigate.
+- all the bordered minors of a non-zero minor of order $h$ vanish, and then $\operatorname{rg}(A) = h$;
+- the maximum order $\min\{m,n\}$ is reached with a non-zero minor, and then $\operatorname{rg}(A) = \min\{m,n\}$, because there is no higher order left to investigate.
 :::
 
 ::: {.callout-tip}
-## How to choose the right starting minor
+## How to choose the starting minor well
 
-This choice decides how much you are going to work, because the chosen minor will appear within **all** the subsequent determinants. Three criteria:
+This choice decides how much work you will do, because the chosen minor will appear inside **all** the later determinants. Three criteria:
 
-1. **Look around for zeros.** If you choose a submatrix whose neighborhood is full of zeros, the edges will have many zeros and will be calculated almost head first.
-2. **Look for some and less ones.** A minor like $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix}$ or $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix}$ is worth $1$ and does not drag large numbers.
-3. **If there are parameters, avoid them.** When the matrix depends on $k$, it tries to make the starting minor **not contain the parameter**. Thus its non-annulment is guaranteed for all values of $k$ and the lower bound of the rank does not depend on the discussion. This is the central idea of the next paragraph.
+1. **Look for zeros around it.** If you choose a submatrix surrounded by zeros, the bordered minors will have many zeros and can be calculated almost mentally.
+2. **Look for ones and minus ones.** A minor such as $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix}$ or $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix}$ equals $1$ and does not drag large numbers along.
+3. **If there are parameters, avoid them.** When the matrix depends on $k$, try to make the starting minor **not contain the parameter**. Then it is guaranteed to be non-zero for every value of $k$ and the lower bound of the rank does not depend on the case analysis. This is the central idea of the next section.
 
-And a lump observation: if two equal rows appear with the naked eye, proportional or one that is the sum of two others, write it down before you start. Every such relationship knocks out entire families of minors.
+And one important remark: if the matrix shows at a glance two equal or proportional rows, or one row that is the sum of two others, write it down before you start. Each relation of this kind cancels whole families of minors at once.
 :::
 
-## Complete solved examples
+## Complete worked examples
 
-### Resolved Example 1: Matrix $3\times 4$
+### Worked example 1: a $3\times 4$ matrix
 
 Calculate the rank of
 
@@ -164,65 +164,65 @@ $$
 A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}
 $$
 
-**Step 0: height.** $\operatorname{rg}(A)\le\min\{3,4\} = 3$. The matrix is not null, then the rank is $1$, $2$ or $3$.
+**Step 0: bound.** $\operatorname{rg}(A)\le\min\{3,4\} = 3$. The matrix is not zero, so the rank is $1$, $2$ or $3$.
 
-**Step 1: Minor order $1$.** We take $a_{11} = 1 \neq 0$. Then $\operatorname{rg}(A)\ge 1$. We chose this element because it is worth $1$ and it is in a corner, which makes the edges easier.
+**Step 1: minor of order $1$.** We take $a_{11} = 1 \neq 0$. Therefore $\operatorname{rg}(A)\ge 1$. We choose this entry because it equals $1$ and is in a corner, which makes bordering easier.
 
-**Step 2: Walk to order $2$.** Our minor is in row $1$ and column $1$. He has enough lines $2$, $3$ and the columns $2$, $3$, $4$: it has $(3-1)(4-1) = 6$ orbs. Let's try the row $2$ and column $2$:
+**Step 2: border up to order $2$.** Our minor is in row $1$ and column $1$. The remaining rows are $2$, $3$ and the remaining columns $2$, $3$, $4$: it has $(3-1)(4-1) = 6$ bordered minors. We try row $2$ and column $2$:
 
 $$
 \begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 4 - 4 = 0
 $$
 
-It cancels. Do not give up: it is enough **one** of the six is not annulled. Let's try the row $2$ and column $3$:
+It vanishes. Do not give up: it is enough that **one** of the six does not vanish. We try row $2$ and column $3$:
 
 $$
 M_{\,1\,2\;\mid\;1\,3} = \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
 $$
 
-Therefore $\operatorname{rg}(A)\ge 2$ and we continue with this minor, which we will call $M_2$. Leftover row: the $3$. The remaining columns are: $2$ and $4$.
+Therefore $\operatorname{rg}(A)\ge 2$ and we continue with this minor, which we will call $M_2$. Remaining row: $3$. Remaining columns: $2$ and $4$.
 
-**Step 3: Move to order $3$.** The minor $M_2$ has $(3-2)(4-2) = 1\cdot 2 = 2$ edges. Only two determinants of order $3$ decide the whole problem, compared to the four minor ones of order $3$ that the matrix has.
+**Step 3: border up to order $3$.** The minor $M_2$ has $(3-2)(4-2) = 1\cdot 2 = 2$ bordered minors. Just two determinants of order $3$ decide the whole problem, compared with the four minors of order $3$ that the matrix has.
 
-*First edge:* add row $3$ and column $2$. The rows remain $1$, $2$, $3$ and the columns $1$, $2$, $3$ increasingly ordered:
+*First bordered minor:* we add row $3$ and column $2$. The rows are $1$, $2$, $3$ and the columns $1$, $2$, $3$, listed in increasing order:
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & 2 & -1 \\ 2 & 4 & 1 \\ 3 & 6 & 0 \end{vmatrix}
 $$
 
-Here neither Sarrus is needed: the second column is twice the first, $C_2 = 2C_1$, and a determinant with two proportional columns is zero. First null border.
+Here we do not even need Sarrus' rule: the second column is twice the first one, $C_2 = 2C_1$, and a determinant with two proportional columns equals zero. First bordered minor: zero.
 
-*Second edge:* add row $3$ and column $4$. Rows $1$, $2$, $3$ and columns $1$, $3$, $4$:
+*Second bordered minor:* we add row $3$ and column $4$. Rows $1$, $2$, $3$ and columns $1$, $3$, $4$:
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,3\,4} = \begin{vmatrix} 1 & -1 & 3 \\ 2 & 1 & 0 \\ 3 & 0 & 3 \end{vmatrix}
 $$
 
-By Sarrus, positive products add up
+By Sarrus' rule, the positive products add up to
 
 $$
 1\cdot 1\cdot 3 + (-1)\cdot 0\cdot 3 + 3\cdot 2\cdot 0 = 3
 $$
 
-and the negatives
+and the negative ones to
 
 $$
 3\cdot 1\cdot 3 + 1\cdot 0\cdot 0 + (-1)\cdot 2\cdot 3 = 9 - 6 = 3
 $$
 
-then the determinant is $3 - 3 = 0$. Second border null.
+so the determinant equals $3 - 3 = 0$. Second bordered minor: zero.
 
-**Conclusion.** The two sides of $M_2$ are null and $M_2 \neq 0$. By the theorem of the edges,
+**Conclusion.** Both bordered minors of $M_2$ are zero and $M_2 \neq 0$. By the bordered-minors theorem,
 
 $$
 \operatorname{rg}(A) = 2
 $$
 
-**Independent check.** In $A$ is met $F_3 = F_1 + F_2$: $3 = 1+2$, $6 = 2+4$, $0 = -1+1$ and $3 = 3+0$. There are therefore two independent rows and the third is deduced from them, which confirms the rank of the group $2$.
+**Independent check.** In $A$ we have $F_3 = F_1 + F_2$: $3 = 1+2$, $6 = 2+4$, $0 = -1+1$ and $3 = 3+0$. So there are two independent rows and the third one follows from them, which confirms that the rank is $2$.
 
-**Cost.** We have calculated a minor of order $1$, two of order $2$ and two of order $3$: five assessments. The direct method would have required, in the worst case, examining the four minors of order $3$ and the eighteen of order $2$.
+**Cost.** We have calculated one minor of order $1$, two of order $2$ and two of order $3$: five evaluations. The direct method would have required, in the worst case, examining the four minors of order $3$ and the eighteen of order $2$.
 
-### Resolved Example 2: Matrix $4\times 4$
+### Worked example 2: a $4\times 4$ matrix
 
 Calculate the rank of
 
@@ -230,139 +230,139 @@ $$
 B = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{pmatrix}
 $$
 
-**Step 0: height.** $\operatorname{rg}(B)\le 4$. Being square, the fastest thing would be to calculate $|B|$; we will, but in the end, to see the full algorithm in action.
+**Step 0: bound.** $\operatorname{rg}(B)\le 4$. Since the matrix is square, the quickest way would be to calculate $|B|$; we will do so, but at the end, so that we can see the complete algorithm in action.
 
-**Step 1: Minor order $1$.** We take $b_{11} = 1 \neq 0$, then $\operatorname{rg}(B)\ge 1$.
+**Step 1: minor of order $1$.** We take $b_{11} = 1 \neq 0$, so $\operatorname{rg}(B)\ge 1$.
 
-**Step 2: Walk to order $2$.** Add row $2$ and column $2$:
+**Step 2: border up to order $2$.** We add row $2$ and column $2$:
 
 $$
 M_2 = M_{\,1\,2\;\mid\;1\,2} = \begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1 - 0 = 1 \neq 0
 $$
 
-He's out the first time. It is also worth $1$, which is comfortable. Then $\operatorname{rg}(B)\ge 2$. Leftover rows: $3$ and $4$. Leftover columns: $3$ and $4$.
+We got it at the first attempt. Moreover, it equals $1$, which is convenient. So $\operatorname{rg}(B)\ge 2$. Remaining rows: $3$ and $4$. Remaining columns: $3$ and $4$.
 
-**Step 3: Move to order $3$.** There are $(4-2)(4-2) = 4$ pierced, compared to the $16$ minor order $3$ of the matrix. We're walking them.
+**Step 3: border up to order $3$.** There are $(4-2)(4-2) = 4$ bordered minors, compared with the $16$ minors of order $3$ of the matrix. Let us go through them.
 
-*Edged with row $3$ and column $3$:*
+*Bordering with row $3$ and column $3$:*
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & 1 & -1 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 1\cdot(-1) + 0\cdot 3\cdot 0 + 2\cdot 2\cdot 1 = -1 + 0 + 4 = 3$. Negative products: $0\cdot 1\cdot 2 + 1\cdot 3\cdot 1 + 0\cdot 2\cdot(-1) = 0 + 3 + 0 = 3$. Value: $3 - 3 = 0$. **Null.**
+Positive products: $1\cdot 1\cdot(-1) + 0\cdot 3\cdot 0 + 2\cdot 2\cdot 1 = -1 + 0 + 4 = 3$. Negative products: $0\cdot 1\cdot 2 + 1\cdot 3\cdot 1 + 0\cdot 2\cdot(-1) = 0 + 3 + 0 = 3$. Value: $3 - 3 = 0$. **Zero.**
 
-*Edged with row $3$ and column $4$:*
+*Bordering with row $3$ and column $4$:*
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,2\,4} = \begin{vmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \\ 0 & 1 & -2 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 1\cdot(-2) + 0\cdot 0\cdot 0 + 1\cdot 2\cdot 1 = -2 + 0 + 2 = 0$. Negative products: $0\cdot 1\cdot 1 + 1\cdot 0\cdot 1 + 0\cdot 2\cdot(-2) = 0$. Value: $0 - 0 = 0$. **Null.**
+Positive products: $1\cdot 1\cdot(-2) + 0\cdot 0\cdot 0 + 1\cdot 2\cdot 1 = -2 + 0 + 2 = 0$. Negative products: $0\cdot 1\cdot 1 + 1\cdot 0\cdot 1 + 0\cdot 2\cdot(-2) = 0$. Value: $0 - 0 = 0$. **Zero.**
 
-*Edged with row $4$ and column $3$:*
+*Bordering with row $4$ and column $3$:*
 
 $$
 M_{\,1\,2\,4\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 1 & 1 & 1 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 1\cdot 1 + 0\cdot 3\cdot 1 + 2\cdot 2\cdot 1 = 1 + 0 + 4 = 5$. Negative products: $1\cdot 1\cdot 2 + 1\cdot 3\cdot 1 + 0\cdot 2\cdot 1 = 2 + 3 + 0 = 5$. Value: $5 - 5 = 0$. **Null.**
+Positive products: $1\cdot 1\cdot 1 + 0\cdot 3\cdot 1 + 2\cdot 2\cdot 1 = 1 + 0 + 4 = 5$. Negative products: $1\cdot 1\cdot 2 + 1\cdot 3\cdot 1 + 0\cdot 2\cdot 1 = 2 + 3 + 0 = 5$. Value: $5 - 5 = 0$. **Zero.**
 
-*Edged with row $4$ and column $4$:*
+*Bordering with row $4$ and column $4$:*
 
 $$
 M_3 = M_{\,1\,2\,4\;\mid\;1\,2\,4} = \begin{vmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \\ 1 & 1 & 1 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 1\cdot 1 + 0\cdot 0\cdot 1 + 1\cdot 2\cdot 1 = 1 + 0 + 2 = 3$. Negative products: $1\cdot 1\cdot 1 + 1\cdot 0\cdot 1 + 0\cdot 2\cdot 1 = 1 + 0 + 0 = 1$. Value: $3 - 1 = 2 \neq 0$. **It's not null.**
+Positive products: $1\cdot 1\cdot 1 + 0\cdot 0\cdot 1 + 1\cdot 2\cdot 1 = 1 + 0 + 2 = 3$. Negative products: $1\cdot 1\cdot 1 + 1\cdot 0\cdot 1 + 0\cdot 2\cdot 1 = 1 + 0 + 0 = 1$. Value: $3 - 1 = 2 \neq 0$. **Non-zero.**
 
-**Didactic moment.** If after the third null border we had concluded “rank $2$”, the exercise would be wrong. Three of the four edges are annulled and the fourth is not: **The theorem demands the four nulls**, and here it does not hold. What there is is $\operatorname{rg}(B)\ge 3$, and we continue with $M_3$.
+**Teaching moment.** If after the third zero bordered minor we had concluded “rank $2$”, the exercise would be wrong. Three of the four bordered minors vanish and the fourth does not: **the theorem requires all four to be zero**, and that is not the case here. What we do have is $\operatorname{rg}(B)\ge 3$, and we continue with $M_3$.
 
-**Step 4: border up to order $4$.** The minor $M_3$ uses rows $1$, $2$, $4$ and columns $1$, $2$, $4$. Only row $3$ and column $3$ are left over, so it has $(4-3)(4-3) = 1$ bordered minor, which is necessarily the whole determinant of $B$:
+**Step 4: border up to order $4$.** The minor $M_3$ uses rows $1$, $2$, $4$ and columns $1$, $2$, $4$. The remaining row is $3$ and the remaining column is $3$, so it has $(4-3)(4-3) = 1$ bordered minor, which is necessarily the full determinant of $B$:
 
 $$
 |B| = \begin{vmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{vmatrix}
 $$
 
-We calculate it by making zeros in the first column with the property that does not alter the determinant, taking $F_1$ as pivot. We apply $F_2 \to F_2 - 2F_1$ and $F_4 \to F_4 - F_1$ (row $3$ already has a zero):
+We calculate it by creating zeros in the first column with the property that does not change the determinant, taking $F_1$ as the pivot row. We apply $F_2 \to F_2 - 2F_1$ and $F_4 \to F_4 - F_1$ (row $3$ already has a zero):
 
 $$
 |B| = \begin{vmatrix} 1 & 0 & 2 & 1 \\ 0 & 1 & -1 & -2 \\ 0 & 1 & -1 & -2 \\ 0 & 1 & -1 & 0 \end{vmatrix}
 $$
 
-The second and third rows of this matrix are **identical**, and a determinant with two equal rows is zero. Therefore $|B| = 0$.
+The second and third rows of this matrix are **identical**, and a determinant with two equal rows equals zero. Therefore $|B| = 0$.
 
-**Conclusion.** The only border of $M_3$ is null and $M_3 = 2 \neq 0$. By the theorem of the edges,
+**Conclusion.** The only bordered minor of $M_3$ is zero and $M_3 = 2 \neq 0$. By the bordered-minors theorem,
 
 $$
 \operatorname{rg}(B) = 3
 $$
 
-**Independent check.** The determinant was nullified because, in the original matrix, $F_3 = F_2 - 2F_1$: indeed, $2 - 2\cdot 1 = 0$, $1 - 2\cdot 0 = 1$, $3 - 2\cdot 2 = -1$ and $0 - 2\cdot 1 = -2$. There are then three independent rows – for example $F_1$, $F_2$, $F_4$, precisely those that form $M_3$ – and the fourth is deduced from them.
+**Independent check.** The determinant vanished because, in the original matrix, $F_3 = F_2 - 2F_1$: indeed, $2 - 2\cdot 1 = 0$, $1 - 2\cdot 0 = 1$, $3 - 2\cdot 2 = -1$ and $0 - 2\cdot 1 = -2$. So there are three independent rows —for example $F_1$, $F_2$, $F_4$, precisely the ones that form $M_3$— and the fourth one follows from them.
 
-**Cost.** One minor of order $1$, one of order $2$, four of order $3$ and one of order $4$: seven evaluations against the $69$ minors the matrix has. Moreover, the last one needed no Sarrus: creating zeros revealed two equal rows.
+**Cost.** One minor of order $1$, one of order $2$, four of order $3$ and one of order $4$: seven evaluations against the $69$ minors that the matrix has. Moreover, the last one was solved without Sarrus' rule: it was enough to create zeros and spot two equal rows.
 
-### Applet · Rank by Minors {.unnumbered}
+### Applet · Rank by minors {.unnumbered}
 
-Enter a matrix and follow the bordered-minors method step by step with the applet: it looks for a non-zero element, borders it and moves up an order while it finds a bordered minor different from zero. At each step, count how many bordered minors it had to check and compare matrices whose first element is $0$ with others where it is not: the route changes, but the final rank is the same.
+Enter a matrix and follow the bordered-minors method step by step with the applet: it looks for a non-zero entry, borders it and goes up one order as long as it finds some non-zero bordered minor. At each step, count how many bordered minors it had to examine, and compare matrices whose first entry is $0$ with others where it is not, to see that the path changes but the final rank is the same.
 
 ::: {#panel-rangoMenores .applet-panel data-applet-det="rangoMenores"}
 :::
 
 ::: {.callout-caution}
-## Typical errors in this section
+## Typical mistakes in this section
 
-- **A minor null.** The theorem only applies to non-zero minors. If the starting minor is annulled, it must be changed for another, not spoken.
-- **Finish with a single zero edge.** They need **all**. In example 2, three out of four were nullified and the rank was $3$, not $2$.
-- **Change from minor to mid-process.** The edges that are calculated have to surround **to the same** minor. If minor mixtures of different order $2$, the list of determinants you examine no longer covers what the theorem demands.
-- **Count the edges badly.** They are $(m-h)(n-h)$, not $m-h$ or $n-h$. In a matrix $4\times 5$, a minor of order $2$ has $(4-2)(5-2) = 6$ edges.
-- **Undo rows or columns when writing the border.** Lists are always in increasing order; rearranging them changes the sign and confuses.
-- **Forget the top.** When there is a minor not null of order $\min\{m,n\}$ the process **ends**: there is no higher order. Don't look for edges that don't exist.
-- **Ignore visible relationships.** If one row is the sum of two others, all minors using all three are nullified. Detecting it saves calculation pages.
+- **Bordering a zero minor.** The theorem only applies to non-zero minors. If the starting minor vanishes, replace it with another one instead of bordering it.
+- **Drawing a conclusion from a single zero bordered minor.** They must **all** be zero. In example 2, three out of four vanished and the rank was $3$, not $2$.
+- **Changing minor halfway through.** The bordered minors you calculate must surround **the same** minor. If you mix different minors of order $2$, the list of determinants you examine no longer covers what the theorem requires.
+- **Miscounting the bordered minors.** There are $(m-h)(n-h)$ of them, not $m-h$ or $n-h$. In a $4\times 5$ matrix, a minor of order $2$ has $(4-2)(5-2) = 6$ bordered minors.
+- **Mixing up the order of rows or columns when writing a bordered minor.** The lists are always written in increasing order; reordering them changes the sign and causes confusion.
+- **Forgetting the upper bound.** When you reach a non-zero minor of order $\min\{m,n\}$ the process **ends**: there is no higher order. Do not look for bordered minors that do not exist.
+- **Ignoring visible relations.** If one row is the sum of two others, all the minors that use the three of them vanish. Spotting it saves pages of calculation.
 :::
 
 ::: {.callout-warning}
-## An Observation on Square Matrices
+## A remark about square matrices
 
-If $A$ is square in order $n$, the first thing to do **is always** to calculate $|A|$:
+If $A$ is square of order $n$, the first thing you should **always** do is calculate $|A|$:
 
 - if $|A| \neq 0$, then $\operatorname{rg}(A) = n$ and the problem is solved with a single determinant;
-- if $|A| = 0$, you know that $\operatorname{rg}(A) \le n-1$ and then it is convenient to start the algorithm from below.
+- if $|A| = 0$, you know that $\operatorname{rg}(A) \le n-1$, and then it is worth starting the bordered-minors algorithm from the bottom.
 
-In worked example 2 we went through every step on purpose to illustrate the method, but in an exam it is more efficient to start with $|B| = 0$, deduce $\operatorname{rg}(B)\le 3$ and look directly for a non-zero minor of order $3$, such as $M_3 = 2$: with luck, two or three determinants instead of seven.
+In worked example 2 we deliberately went through the whole procedure to illustrate the method, but in an exam the efficient approach would have been to start with $|B| = 0$, deduce $\operatorname{rg}(B)\le 3$ and look directly for a non-zero minor of order $3$, such as $M_3 = 2$: with luck, two or three determinants instead of seven.
 :::
 
 ### Applet · Rank challenge {.unnumbered}
 
-Face randomly generated matrices and decide their rank before asking for the solution; use the applet to check how many determinants you have needed and compare it to the minimum path you propose, paying attention to square matrices, where a single evaluation can suffice.
+Take on randomly generated matrices and decide their rank before asking for the solution; note down how many determinants you needed and compare it with the bordering path shown by the applet, paying attention to square matrices, where a single evaluation may be enough.
 
 ::: {#panel-retoRango .applet-panel data-applet-det="retoRango"}
 :::
 
 ::: {.callout-tip}
-## The method inside, in two lines
+## The method from the inside, in two lines
 
-The whole chapter is summed up in one idea: **the rank is built from the bottom up, and at each step you just have to look at the edge**. Every time you raise an order you do it by keeping the witness you already had, and the theorem guarantees that nothing escapes you outside that edge.
+The whole chapter can be summed up in one idea: **the rank is built from the bottom up, and at each step you only need to look at the border**. Each time you go up one order you do so keeping the witness you already had, and the theorem guarantees that nothing escapes you outside that border.
 
-That structure reappears in many applied mathematics algorithms: maintaining a certified partial solution and scaling it minimally at each step, rather than examining all possibilities. It is the same philosophy of methods used in linear programming and in the analysis of large data sets, where examining all cases is impossible and efficiency depends on having a theorem that authorizes you to look at only a few.
+This structure reappears in many algorithms of applied mathematics: keep a certified partial solution and extend it minimally at each step, instead of examining every possibility. It is the same philosophy as the methods used in linear programming and in the analysis of large data sets, where examining every case is impossible and efficiency depends on having a theorem that allows us to look at only a few of them.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- A **bordered minor** of a minor $M$ of order $h$ is a minor of order $h+1$ obtained by adding to $M$ one row and one column that are not part of it. A minor of order $h$ of an $m\times n$ matrix has $(m-h)(n-h)$ bordered minors.
-- **Theorem of Edges:** if $M$ is a minor **not null** of order $h$ and **all** its edges are null, then $\operatorname{rg}(A) = h$.
-- The two hypotheses are necessary: the starting minor cannot be zero, and it is not enough for some borders to be nullified.
-- **Algorithm:** starting from a non-zero element and successively curling. If at any step all edges are nullified, the rank is the order reached; if a non-zero minor of order $\min\{m,n\}$ is reached, the rank is that minimum.
-- It is convenient to choose the smallest starting **with zeros around**, with value $1$ or $-1$ and, if there are parameters, **without the parameter inside**.
-- Any visible dependency relationship between lines overrides entire families of minors and saves calculations.
-- If the matrix is **square**, start with $|A|$: if it is not zero, the rank is maximum and you have finished.
-- The savings are real: in a matrix $4\times 4$ the algorithm decides the rank with about seven evaluations instead of the $69$ minors that the matrix has.
+- A **bordered minor** of a minor $M$ of order $h$ is a minor of order $h+1$ obtained by adding to $M$ a row and a column that do not take part in it. A minor of order $h$ of a $m\times n$ matrix has $(m-h)(n-h)$ bordered minors.
+- **Bordered-minors theorem:** if $M$ is a **non-zero** minor of order $h$ and **all** its bordered minors are zero, then $\operatorname{rg}(A) = h$.
+- Both hypotheses are necessary: the starting minor cannot be zero, and it is not enough for some bordered minors to vanish.
+- **Algorithm:** start from a non-zero entry and border successively. If at some step all the bordered minors vanish, the rank is the order reached; if a non-zero minor of order $\min\{m,n\}$ is reached, the rank is that minimum.
+- It is a good idea to choose a starting minor **with zeros around it**, with value $1$ or $-1$ and, if there are parameters, **without the parameter inside**.
+- Every visible dependence relation between lines cancels whole families of minors and saves calculations.
+- If the matrix is **square**, start with $|A|$: if it is not zero, the rank is maximal and you are done.
+- The saving is real: in a $4\times 4$ matrix the algorithm decides the rank with about seven evaluations against the $69$ minors the matrix has.
 
-## Proposed exercises
+## Practice exercises
 
-**1.** How many of them have a lower order $2$ in a dimension matrix $3\times 5$? And a minor of order $3$ in a matrix $4\times 6$?
+**1.** How many bordered minors does a minor of order $2$ have in a matrix of size $3\times 5$? And a minor of order $3$ in a $4\times 6$ matrix?
 
-**2.** Calculate the rank of
+**2.** Use bordered minors to calculate the rank of
 
 $$
 A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 4 & 1 \\ 3 & 6 & 1 \end{pmatrix}
@@ -374,9 +374,9 @@ $$
 B = \begin{pmatrix} 1 & -1 & 0 & 2 \\ 2 & 1 & 3 & 1 \\ 3 & 0 & 3 & 3 \end{pmatrix}
 $$
 
-indicating in each step how little you use and how many edges you examine.
+stating at each step which minor you use and how many bordered minors you examine.
 
-**4.** In a matrix $4\times 4$ you have found a minor of order $2$ not null and you have verified that two of its edges are zero. Can you conclude that the rank is $2$? Explain what is missing.
+**4.** In a $4\times 4$ matrix you have found a non-zero minor of order $2$ and checked that two of its bordered minors are zero. Can you conclude that the rank is $2$? Explain what is missing.
 
 **5.** Calculate the rank of
 
@@ -384,9 +384,9 @@ $$
 C = \begin{pmatrix} 2 & 1 & 1 & 0 \\ 1 & 0 & 2 & 1 \\ 3 & 1 & 3 & 1 \end{pmatrix}
 $$
 
-**6.** It justifies that if a dimension matrix $3\times 5$ has a non-zero lower order $3$, no more crying. How much is your rank worth?
+**6.** Justify that if a matrix of size $3\times 5$ has a non-zero minor of order $3$, there is no need to border any further. What is its rank?
 
-**7.** Let $D$ be a $5\times 4$ matrix known to have a non-zero minor of order $3$ whose $(5-3)(4-3) = 2$ bordered minors are zero. What is the rank of $D$? How many rows can be deleted without changing the rank?
+**7.** Let $D$ be a $5\times 4$ matrix which is known to have a non-zero minor of order $3$ whose $(5-3)(4-3) = 2$ bordered minors are zero. What is the rank of $D$? How many rows can be removed without changing the rank?
 
 **8.** Calculate the rank of
 
@@ -394,76 +394,76 @@ $$
 E = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 5 \end{pmatrix}
 $$
 
-using the fact that $F_3 = F_1 + F_2$ to discard minor orders $3$ without calculating them.
+using the fact that $F_3 = F_1 + F_2$ to discard the minors of order $3$ without calculating them.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** In a matrix $3\times 5$, a minor of order $2$ has $(3-2)(5-2) = 1\cdot 3 = 3$ edges. In one $4\times 6$, a minor $3$ has $(4-3)(6-3) = 1\cdot 3 = 3$ ears.
+**1.** In a $3\times 5$ matrix, a minor of order $2$ has $(3-2)(5-2) = 1\cdot 3 = 3$ bordered minors. In a $4\times 6$ one, a minor of order $3$ has $(4-3)(6-3) = 1\cdot 3 = 3$ bordered minors.
 
-**2.** *Quota:* $\operatorname{rg}(A)\le 3$. *Order 1:* $a_{11} = 1\neq 0$. *Order 2:* row $2$ and column $2$ comes out $\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 0$; we try row $2$ and column $3$:
+**2.** *Bound:* $\operatorname{rg}(A)\le 3$. *Order 1:* $a_{11} = 1\neq 0$. *Order 2:* bordering with row $2$ and column $2$ gives $\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 0$; we try row $2$ and column $3$:
 
 $$
 \begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1 \neq 0
 $$
 
-then $\operatorname{rg}(A)\ge 2$. *Order 3:* the minor uses rows $1$, $2$ and columns $1$, $3$; he has left over row $3$ and column $2$, so he has $(3-2)(3-2) = 1$ edged, the complete determinant. As $C_2 = 2C_1$, that determinant is zero. By the theorem,
+so $\operatorname{rg}(A)\ge 2$. *Order 3:* the minor uses rows $1$, $2$ and columns $1$, $3$; the remaining row is $3$ and the remaining column $2$, so it has $(3-2)(3-2) = 1$ bordered minor, the full determinant. Since $C_2 = 2C_1$, that determinant is zero. By the theorem,
 
 $$
 \operatorname{rg}(A) = 2
 $$
 
-**3.** *Quota:* $\operatorname{rg}(B)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
+**3.** *Bound:* $\operatorname{rg}(B)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
 
 $$
 \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
 $$
 
-then $\operatorname{rg}(B)\ge 2$. *Order 3:* He has the row $3$ left over and the columns $3$ and $4$ left over, so there are $(3-2)(4-2) = 2$ edges.
+so $\operatorname{rg}(B)\ge 2$. *Order 3:* the remaining row is $3$ and the remaining columns are $3$ and $4$, so there are $(3-2)(4-2) = 2$ bordered minors.
 
-First edge, columns $1$, $2$, $3$: it is a determinant in which $F_3 = F_1 + F_2$, since $3 = 1+2$, $0 = -1+1$ and $3 = 0+3$. It's worth zero.
+First bordered minor, columns $1$, $2$, $3$: it is a determinant in which $F_3 = F_1 + F_2$, since $3 = 1+2$, $0 = -1+1$ and $3 = 0+3$. It equals zero.
 
-Second edge, columns $1$, $2$, $4$: the same relation $F_3 = F_1 + F_2$ is also fulfilled in the fourth column, $3 = 2+1$. It's worth zero.
+Second bordered minor, columns $1$, $2$, $4$: the same relation $F_3 = F_1 + F_2$ also holds in the fourth column, $3 = 2+1$. It equals zero.
 
-Both sides are null, then $\operatorname{rg}(B) = 2$.
+Both bordered minors are zero, so $\operatorname{rg}(B) = 2$.
 
-**4.** **No** can be concluded. In a matrix $4\times 4$, a minor of order $2$ has $(4-2)(4-2) = 4$ edges, and the theorem requires **all four** to be null. Two are still to be examined. If any of the remaining two are not nullified, the rank is at least $3$ and you have to continue the process with it.
+**4.** We **cannot** conclude it. In a $4\times 4$ matrix, a minor of order $2$ has $(4-2)(4-2) = 4$ bordered minors, and the theorem requires **all four** of them to be zero. Two remain to be examined. If either of the two remaining ones does not vanish, the rank is at least $3$ and the process must continue with it.
 
-**5.** *Quota:* $\operatorname{rg}(C)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
+**5.** *Bound:* $\operatorname{rg}(C)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
 
 $$
 \begin{vmatrix} 2 & 1 \\ 1 & 0 \end{vmatrix} = 0 - 1 = -1 \neq 0
 $$
 
-then $\operatorname{rg}(C)\ge 2$. *Order 3:* the row is over $3$ and the columns are left over $3$ and $4$: there is $2$ orbs. Before you calculate them, observe that $F_3 = F_1 + F_2$, since $3 = 2+1$, $1 = 1+0$, $3 = 1+2$ and $1 = 0+1$. Every minor of order $3$ uses the three rows and inherits that linear combination, then **the two edges are zero** without needing to calculate anything:
+so $\operatorname{rg}(C)\ge 2$. *Order 3:* the remaining row is $3$ and the remaining columns are $3$ and $4$: there are $2$ bordered minors. Before calculating them, notice that $F_3 = F_1 + F_2$, since $3 = 2+1$, $1 = 1+0$, $3 = 1+2$ and $1 = 0+1$. Every minor of order $3$ uses the three rows and inherits this linear combination, so **both bordered minors are zero** without calculating anything:
 
 $$
 \operatorname{rg}(C) = 2
 $$
 
-**6.** For in a matrix $3\times 5$ the maximum order of a minor is $\min\{3,5\} = 3$. A minor of order $3$ not null does not admit edged, since there is no fourth row left to add: $(3-3)(5-3) = 0$. The process ends at the top and the rank of that matrix is
+**6.** Because in a $3\times 5$ matrix the maximum order of a minor is $\min\{3,5\} = 3$. A non-zero minor of order $3$ has no bordered minors, since there is no fourth row left to add: $(3-3)(5-3) = 0$. The process ends at the top, and the rank of that matrix is
 
 $$
 \operatorname{rg} = 3
 $$
 
-which is the maximum possible rank for that dimension.
+which is the maximum possible rank for that size.
 
-**7.** Both hypotheses of the theorem hold (the minor of order $3$ is non-zero and all its bordered minors, two of them, vanish), so $\operatorname{rg}(D) = 3$. The matrix has $5$ rows and only $3$ independent ones, so $5 - 3 = 2$ rows (those that are linear combinations of the three independent ones chosen) can be deleted without changing the rank. Note that $3 = \min\{5,4\} - 1$, that is, the matrix does not have maximal rank.
+**7.** Both hypotheses of the theorem hold —the minor of order $3$ is non-zero and all its bordered minors, two of them, vanish—, so $\operatorname{rg}(D) = 3$. The matrix has $5$ rows and only $3$ independent ones, so $5 - 3 = 2$ rows can be removed (those that are linear combinations of the three independent ones chosen) without changing the rank. Note that $3 = \min\{5,4\} - 1$, that is, the matrix does not have full rank.
 
-**8.** *Quota:* $\operatorname{rg}(E)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
+**8.** *Bound:* $\operatorname{rg}(E)\le 3$. *Order 2:* with rows $1$, $2$ and columns $1$, $2$,
 
 $$
 \begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} = 2 - 1 = 1 \neq 0
 $$
 
-then $\operatorname{rg}(E)\ge 2$. *Order 3:* we first check the announced relationship. $F_1 + F_2 = (1+1,\; 1+2,\; 1+3,\; 1+4) = (2,3,4,5) = F_3$. Right.
+so $\operatorname{rg}(E)\ge 2$. *Order 3:* we first check the announced relation. $F_1 + F_2 = (1+1,\; 1+2,\; 1+3,\; 1+4) = (2,3,4,5) = F_3$. Correct.
 
-Any minor order $3$ of $E$ obligatorily uses the three rows, and when restricted to three columns the relationship is preserved: the third row of the subarray remains the sum of the other two. A determinant with a linear combination row of the others is zero, then **the four** minor of order $3$ are null, and in particular the two edges of our minor. Therefore
+Any minor of order $3$ of $E$ necessarily uses the three rows, and restricting to three columns preserves the relation: the third row of the submatrix is still the sum of the other two. A determinant with one row that is a linear combination of the others equals zero, so **all four** minors of order $3$ are zero, and in particular the two bordered minors of our minor. Therefore
 
 $$
 \operatorname{rg}(E) = 2
 $$
 
-This exercise shows the best use of the method: a well-detected relationship eliminates several hit determinants.
+This exercise shows the best use of the method: a well-spotted relation removes several determinants at once.
 :::

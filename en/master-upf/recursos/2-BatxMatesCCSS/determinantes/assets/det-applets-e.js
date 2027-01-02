@@ -669,7 +669,9 @@
     cuatro5: '1 2 0 1 3; 2 4 1 0 1; 0 0 1 -2 -5; 1 2 1 -1 -2',
     cuad4: '1 2 3 4; 2 4 6 8; 1 0 1 0; 0 1 1 1',
     frac: '1/2 1 3/2; 1 2 3; 0 1 -1',
-    dosTres: '1 -1 2; 2 -2 4'
+    dosTres: '1 -1 2; 2 -2 4',
+    ejemplo1: '1 2 -1 3; 2 4 1 0; 3 6 0 3',
+    ejemplo2: '1 0 2 1; 2 1 3 0; 0 1 -1 -2; 1 1 1 1'
   };
   var ESC_P = {
     clasico: '1 1 1; 1 k 1; 1 1 k',
@@ -1199,7 +1201,7 @@
           'rows that are not all zeros.');
         if (v.pasos) {
           G.pasos.forEach(function (p, i) {
-            izq += S.paso(i === 0 ? 'inicio' : String(i),
+            izq += S.paso(i === 0 ? 'start' : String(i),
               '<p>' + p.desc + '</p>' + (p.op ? '<div class="detc-op">' + KD(p.op) + '</div>' : '') +
               '<div class="detc-caja">' + KD(cap().matTex(p.M)) + '</div>',
               i === 0 ? 'detc-paso0' : '');
@@ -1310,7 +1312,7 @@
       [
         {
           id: 'A', label: 'Matrix (one row per line)', type: 'textarea', rows: 4,
-          value: '1 2 3 4\n2 4 6 8\n1 0 1 0', ancho: '17rem'
+          value: '1 2 -1 3\n2 4 1 0\n3 6 0 3', ancho: '17rem'
         },
         { id: 'fig', label: 'Show the figure of each step', type: 'check', value: true },
         {
@@ -1330,10 +1332,10 @@
           click: function () { st.paso = 1; }
         },
         chips([
-          { txt: 'Matrix 3×4 of rank 2', tip: 'the example in the section', set: { A: ESC.tres4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Matrix 3×4 of rank 2', tip: 'worked example 1', set: { A: ESC.ejemplo1.replace(/; /g, '\n'), fig: true } },
           { txt: 'Maximum rank 3', tip: 'bordered successfully twice', set: { A: ESC.rango3.replace(/; /g, '\n'), fig: true } },
           { txt: 'Rank 1', tip: 'all bordered minors of the first element are zero', set: { A: ESC.rango1.replace(/; /g, '\n'), fig: true } },
-          { txt: 'Singular 4×4 square', tip: 'the rank stays at 3', set: { A: ESC.cuad4.replace(/; /g, '\n'), fig: true } },
+          { txt: 'Singular 4×4 square', tip: 'worked example 2: rank 3', set: { A: ESC.ejemplo2.replace(/; /g, '\n'), fig: true } },
           { txt: 'Matrix 4×5', tip: 'many ways to border', set: { A: ESC.cuatro5.replace(/; /g, '\n'), fig: false } },
           { txt: 'First element zero', tip: 'we need to find another non-zero element', set: { A: '0 0 2 1\n1 3 0 0\n2 6 0 0', fig: true } },
           { txt: 'Zero matrix', tip: 'rank 0: there is no non-zero element', set: { A: ESC.nula.replace(/; /g, '\n'), fig: true } },
@@ -1367,16 +1369,16 @@
           var cuerpo = '<p>' + p.descripcion + '</p>';
           if (p.tex) cuerpo += '<div class="detc-caja">' + KD(p.tex) + '</div>';
           if (p.menor) {
-            cuerpo += '<p class="detc-txt">Minor of order <b>' + p.menor.orden + '</b>: rows <b>' +
-              p.menor.filas1.join(', ') + '</b>, columns <b>' + p.menor.cols1.join(', ') + '</b>, value ' +
+            cuerpo += '<p class="detc-txt">Minor of order <b>' + p.menor.orden + '</b>: ' + (p.menor.orden === 1 ? 'row' : 'rows') + ' <b>' +
+              p.menor.filas1.join(', ') + '</b>, ' + (p.menor.orden === 1 ? 'column' : 'columns') + ' <b>' + p.menor.cols1.join(', ') + '</b>, value ' +
               K(FT(p.menor.valor)) + '.</p>';
           }
           if (p.probados !== undefined) {
-            cuerpo += '<p class=\"detc-txt\">Bordered minors tested in this step: <b>' + p.probados + '</b>.</p>';
+            cuerpo += '<p class=\"detc-txt\">Bordered minors tested in this step: <b>' + p.probados + '</b>' + (p.totalOrlados > p.probados ? ' of ' + p.totalOrlados + ' (the first non-zero one is enough)' : '') + '.</p>';
           }
           var clase = p.tipo === 'todosNulos' ? 'detc-paso-dep'
             : (p.tipo === 'inicio' ? 'detc-paso0' : 'detc-paso-ind');
-          h1 += S.paso(p.tipo === 'inicio' ? 'inicio' : String(q), cuerpo, clase);
+          h1 += S.paso(p.tipo === 'inicio' ? 'start' : String(q), cuerpo, clase);
         }
         if (vis < n) {
           h1 += pista('Still to go: <b>' + (n - vis) + '</b> ' + plural(n - vis, 'step') +
@@ -1387,14 +1389,13 @@
           var mm = ultimoConMenor.menor;
           h1 += figMat(A, {
             titulo: 'The minor of this step, of order ' + mm.orden,
-            sub: 'rows ' + mm.filas1.join(', ') + '   ·   columns ' + mm.cols1.join(', ') +
+            sub: (mm.orden === 1 ? 'row ' : 'rows ') + mm.filas1.join(', ') + (mm.orden === 1 ? '   ·   column ' : '   ·   columns ') + mm.cols1.join(', ') +
               '   ·   value = ' + nTxt(mm.valor),
             filasSel: mm.filas, colsSel: mm.cols,
             notas: A.a.map(function (_, i) { return mm.filas.indexOf(i) >= 0 ? 'row of the minor' : ''; }),
-            pie: ['Bordering means adding to this box one of the rows and one of the columns left outside.'],
+            pie: [mm.orden === RM.maximo ? 'It has the highest possible order: nothing is left to border.' : 'Bordering means adding to this box one of the rows and one of the columns left outside.'],
             label: 'Minor of the current step of the bordered-minor method',
-            cap: 'In red, the non-zero minor we are working with. The bordered minors are formed by adding to it one of the ' +
-              'rows and one of the columns left outside.'
+            cap: mm.orden === RM.maximo ? 'In red, the non-zero minor found: it already has the highest possible order.' : 'In red, the non-zero minor we are working with. The bordered minors are formed by adding to it one of the rows and one of the columns left outside.'
           });
         }
 
@@ -1403,8 +1404,9 @@
           if (RM.menorTestigo) {
             h1 += caja('Witness minor, of order ' + RM.menorTestigo.orden,
               cap().detTex(RM.menorTestigo.mat) + ' = ' + FT(RM.menorTestigo.valor) + ' \\ne 0');
-            h1 += bien('This non-zero minor of order ' + RM.menorTestigo.orden + ' with <b>all its bordered minors ' +
-              'zero</b> is the complete proof: the rank is exactly ' + RM.rango + '.');
+            h1 += bien(RM.rango === RM.maximo
+              ? 'This non-zero minor has the highest possible order (' + RM.maximo + '), so there is nothing to border: the rank is exactly ' + RM.rango + '.'
+              : 'This non-zero minor of order ' + RM.menorTestigo.orden + ' with <b>all its bordered minors zero</b> is the complete proof: the rank is exactly ' + RM.rango + '.');
           } else {
             h1 += aviso('There is no non-zero element, so the matrix is zero and its rank is 0.');
           }
@@ -1447,8 +1449,8 @@
             set: { A: ESC.rango1.replace(/; /g, '\n'), filas: '1', cols: '1', cual: 1 }
           },
           {
-            txt: 'One non-zero bordered minor among several', tip: 'one is enough to go up an order',
-            set: { A: ESC.rango3.replace(/; /g, '\n'), filas: '1 2', cols: '1 2', cual: 2 }
+            txt: 'One non-zero bordered minor among several', tip: 'the section example: three are zero, one is not',
+            set: { A: ESC.ejemplo2.replace(/; /g, '\n'), filas: '1 2', cols: '1 2', cual: 4 }
           },
           {
             txt: 'Matrix 4×5, minor of order 2', tip: '(4−2)·(5−2) = 6 bordered minors',
@@ -1505,11 +1507,10 @@
           'free columns: <b>' + (A.c - h) + '</b>',
           'possible bordered minors (m − h)·(n − h) = <b>' + (A.f - h) + ' · ' + (A.c - h) + ' = ' + cuantos + '</b>'
         ]);
-        h1 += parrafo('Each bordered minor is obtained by adding <b>one</b> of the ' + (A.f - h) + ' ' +
-          plural(A.f - h, 'free row', 'free rows') + ' and <b>one</b> of the ' + (A.c - h) + ' ' +
-          plural(A.c - h, 'free column', 'free columns') + ', and we get a minor of order ' + (h + 1) +
-          '. In total there are ' + K('(' + A.f + ' - ' + h + ')(' + A.c + ' - ' + h + ') = ' + cuantos) +
-          ', and the applet has them all calculated.');
+        h1 += parrafo('Each bordered minor is obtained by adding ' + (A.f - h === 1 ? 'the <b>only</b> free row'
+          : '<b>one</b> of the ' + (A.f - h) + ' free rows') + ' and ' + (A.c - h === 1 ? 'the <b>only</b> free column'
+          : '<b>one</b> of the ' + (A.c - h) + ' free columns') + ', and we get a minor of order ' + (h + 1) +
+          '. In total there are ' + K('(' + A.f + ' - ' + h + ')(' + A.c + ' - ' + h + ') = ' + cuantos) + ', and the applet calculates them all.');
 
         h1 += titulo('Bordered minor ' + cual + ' of ' + L.length + ', one by one');
         h1 += parrafo('This bordered minor adds <b>row ' + el.filaNueva1 + '</b> and <b>column ' +
@@ -1517,7 +1518,7 @@
           el.filas1.join(', ') + ' and columns ' + el.cols1.join(', ') + '.');
         h1 += caja('Bordered minor ' + cual, cap().detTex(el.mat) + ' = ' + FT(el.valor));
         h1 += (el.nulo
-          ? aviso('This bordered minor <b>equals 0</b>: on its own it does not let us go up an order. We have to look at the others.')
+          ? aviso(L.length === 1 ? 'This bordered minor <b>equals 0</b> and it is the only one: with this starting minor we cannot go up an order.' : 'This bordered minor <b>equals 0</b>: on its own it does not let us go up an order. We have to look at the others.')
           : bien('This bordered minor is <b>non-zero</b>: we can already state that ' +
             K('\\operatorname{rg}(A) \\ge ' + el.orden) + ', and the method continues with it as the new minor of ' +
             'partida.'));
@@ -1538,7 +1539,7 @@
             'parts together form the minor of order ' + el.orden + '.'
         });
 
-        h1 += titulo('The ' + L.length + ' bordered minors at once');
+        h1 += titulo(L.length === 1 ? 'The only bordered minor' : 'The ' + L.length + ' bordered minors at once');
         var nulos = 0;
         var tbl = L.map(function (o, q) {
           if (o.nulo) nulos++;
@@ -1565,16 +1566,18 @@
           label: 'Count of zero and non-zero bordered minors',
           cap: 'To go up an order one non-zero bordered minor is enough; to stop, <b>all</b> of them must be zero.'
         });
-        if (nulos === L.length) {
-          h1 += parrafo('<b>All</b> the bordered minors are 0. If the starting minor was non-zero, the method of ' +
-            'bordered minors ends here: ' + K('\\operatorname{rg}(A) = ' + h) + '. There is no need to calculate any ' +
-            'other minor of order ' + (h + 1) + ', nor of any higher order.');
+        if (cero(val)) {
+          h1 += parrafo(nulos === L.length
+            ? 'Since the starting minor is 0, ' + (L.length === 1 ? 'its bordered minor being zero' : 'its bordered minors being zero') + ' <b>proves nothing</b>: we must start from a non-zero minor.'
+            : 'With a zero starting minor the bordered-minors theorem cannot be applied, although a non-zero bordered minor does prove that ' + K('\\operatorname{rg}(A) \\ge ' + (h + 1)) + '.');
+        } else if (nulos === L.length) {
+          h1 += parrafo((L.length === 1 ? 'The only bordered minor is 0' : '<b>All</b> the bordered minors are 0') + '. Since the starting minor is non-zero, the method of bordered minors ends here: ' +
+            K('\\operatorname{rg}(A) = ' + h) + '. There is no need to calculate any other minor of order ' + (h + 1) + ', nor of any higher order.');
         } else {
-          h1 += parrafo('There are <b>' + (L.length - nulos) + '</b> ' +
-            plural(L.length - nulos, 'bordered minor', 'bordered minors') + ' non-zero ones. <b>One</b> is enough: it is ' +
-            'taken as the new starting minor and bordered again. That is why the method does not need to calculate ' +
-            'the ' + cap().cuentaMenores(A.f, A.c, h + 1) + ' minors of order ' + (h + 1) +
-            ' that the matrix has.');
+          var total = cap().cuentaMenores(A.f, A.c, h + 1);
+          h1 += parrafo('There ' + (L.length - nulos === 1 ? 'is' : 'are') + ' <b>' + (L.length - nulos) + '</b> non-zero ' + (L.length - nulos === 1 ? 'bordered minor' : 'bordered minors') +
+            '. <b>One</b> is enough: it becomes the new starting minor and, if there is room, it is bordered again. ' +
+            (total === 1 ? 'The matrix has only one minor of order ' + (h + 1) + '.' : 'So there is no need to calculate all ' + total + ' minors of order ' + (h + 1) + ' of the matrix.'));
         }
         return h1;
       }));
@@ -1700,8 +1703,8 @@
         } else if (st.ultima) {
           h1 += mal('<b>That is not right.</b> You wrote ' + K(String(st.ultima.mio)) + ' and the rank is ' +
             K(String(rg)) + '. ' + (st.ultima.mio > rg
-              ? 'You went too far: all the minors of order ' + (rg + 1) + ' are zero, so the rank cannot ' +
-                'reach ' + st.ultima.mio + '.'
+              ? (rg === Math.min(A.f, A.c) ? 'You went too far: the rank can never exceed min(m, n) = ' + rg + '.'
+                : 'You went too far: all the minors of order ' + (rg + 1) + ' are zero, so the rank cannot reach ' + st.ultima.mio + '.')
               : 'You fell short: there is a minor of order ' + rg + ' that is non-zero, and that already forces ' +
                 'the rank to be at least ' + rg + '.'));
         } else {
@@ -1716,10 +1719,10 @@
             var cuerpo = '<p>' + p.descripcion + '</p>' +
               (p.tex ? '<div class="detc-caja">' + KD(p.tex) + '</div>' : '');
             if (p.menor) {
-              cuerpo += '<p class="detc-txt">Rows <b>' + p.menor.filas1.join(', ') + '</b>, columns <b>' +
+              cuerpo += '<p class="detc-txt">' + (p.menor.orden === 1 ? 'Row' : 'Rows') + ' <b>' + p.menor.filas1.join(', ') + '</b>, ' + (p.menor.orden === 1 ? 'column' : 'columns') + ' <b>' +
                 p.menor.cols1.join(', ') + '</b>, value ' + K(FT(p.menor.valor)) + '.</p>';
             }
-            h1 += S.paso(p.tipo === 'inicio' ? 'inicio' : String(q), cuerpo,
+            h1 += S.paso(p.tipo === 'inicio' ? 'start' : String(q), cuerpo,
               p.tipo === 'todosNulos' ? 'detc-paso-dep' : '');
           });
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'solution of the challenge');
@@ -1848,7 +1851,7 @@
         if (v.pasos) {
           h1 += titulo('The discussion, step by step');
           E.pasos.forEach(function (p, q) {
-            h1 += S.paso(q === 0 ? 'inicio' : String(q),
+            h1 += S.paso(q === 0 ? 'start' : String(q),
               '<p>' + p.descripcion + '</p>' + (p.tex ? '<div class="detc-caja">' + KD(p.tex) + '</div>' : ''),
               q === 0 ? 'detc-paso0' : '');
           });
