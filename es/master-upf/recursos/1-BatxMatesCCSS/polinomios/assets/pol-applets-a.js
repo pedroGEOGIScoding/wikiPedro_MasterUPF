@@ -364,16 +364,16 @@
           'El término $8x$ es el coste variable proporcional y el término $0{,}5x^2$ recoge que producir más encarece cada unidad extra.'
       },
       ingreso: {
-        txt: '25x-0,1x^2', nombre: 'Ingreso al vender x unidades',
+        txt: '30x-0,1x^2', nombre: 'Ingreso al vender x unidades',
         ud: '€', min: 0, max: 40,
         expl: 'Si el precio bajara al vender más unidades, el ingreso ya no es proporcional: aparece el término $-0{,}1x^2$. ' +
           'Como $I(0) = 0$, el polinomio no tiene término independiente.'
       },
       beneficio: {
-        txt: '25x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Beneficio = ingreso − coste',
+        txt: '30x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Beneficio = ingreso − coste',
         ud: '€', min: 0, max: 40,
-        expl: 'El beneficio se obtiene <b>restando polinomios</b>: $B(x) = I(x) - C(x)$. Con pocas unidades es negativo (no se cubren los costes fijos) ' +
-          'y a partir de cierto punto se vuelve positivo.'
+        expl: 'El beneficio se obtiene <b>restando polinomios</b>: $B(x) = I(x) - C(x)$. Con pocas unidades es negativo (no se cubren los costes fijos), ' +
+          'entre unas $7$ y $30$ unidades es positivo y, si se produce demasiado, vuelve a ser negativo porque el coste crece más deprisa que el ingreso.'
       },
       area: {
         txt: '(x+4)(x+2)', nombre: 'Área de un rectángulo de lados x+4 y x+2',

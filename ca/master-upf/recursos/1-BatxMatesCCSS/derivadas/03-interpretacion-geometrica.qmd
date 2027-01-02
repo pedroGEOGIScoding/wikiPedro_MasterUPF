@@ -1,12 +1,12 @@
 ---
 title: "Tema 7.3 Interpretació geomètrica de la derivada"
-subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 3 de 7)"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 3 de 8)"
 filename: 03-interpretacion-geometrica
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "La derivada en un punt és el pendent de la recta tangent a la gràfica en aquest punt. Equació de la tangent i de la normal, tangents amb condicions, signe de la derivada i creixement, i la tangent com aproximació lineal."
-categories: [derivades de, recta tangent, recta normal, pendent, creixement, 1 Batx, matemàtiques CCSS]
+description: "La derivada en un punt és el pendent de la recta tangent a la gràfica en aquest punt. Equació de la tangent i de la normal, tangents amb condicions, signe de la derivada i creixement, i la tangent com a aproximació lineal."
+categories: [derivades, recta tangent, recta normal, pendent, creixement, 1 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -22,57 +22,57 @@ format:
 
 <!-- <div data-applet-der="diagnostico"></div> -->
 
-## El problema de la recta tangent ("La derivada és el pendent de la recta tangent)
+## El problema de la recta tangent («La derivada és el pendent de la recta tangent»)
 
 Històricament, la derivada no va néixer d'un problema de velocitats sinó d'un de geometria: **traçar la recta tangent a una corba en un dels seus punts**. És el mateix concepte, i aquí veurem per què.
 
-Comencem per precisar què és una tangent, perquè la idea de batxillerat elemental —«la recta que toca la corba en un sol punt»— és incorrecta.
+Comencem per precisar què és una tangent, perquè la idea del batxillerat elemental —«la recta que toca la corba en un sol punt»— és incorrecta.
 
 ::: {.callout-important}
 ## Què és realment la recta tangent
 
-La recta tangent a una corba en un punt $P$ és aquella que, **en els voltants de $P$**, talla la corba només en $P$ i deixa la corba sempre per sobre o sempre per sota d'ella.
+La recta tangent a una corba en un punt $P$ és la **recta límit de les secants** que passen per $P$ i per un altre punt $Q$ de la corba quan $Q$ s'acosta a $P$. Dit d'una altra manera: si amplies molt la gràfica al voltant de $P$, la corba i la tangent es confonen.
 
-Les dues precisions importen:
+Dues conseqüències importants:
 
-- «En els voltants»: la tangent pot tornar a tallar la corba **lleis** del punt. Això no la desqualifica.
-- «Sempre per damunt o sempre per sota»: una recta que creui la corba en $P$, deixant-la a un costat i a l'altre, no és tangent encara que passi per $P$.
+- És una propietat **local**: la tangent pot tornar a tallar la corba **lluny** de $P$, i això no la desqualifica.
+- Pot fins i tot **travessar** la corba en $P$: a $f(x)=x^{3}$ la tangent en $x=0$ és l'eix $y=0$, i la gràfica passa d'un costat a l'altre. És un punt d'inflexió, que estudiaràs a les aplicacions de la derivada.
 :::
 
 ::: {.callout-note}
 ## Un exemple que trenca la intuïció
 
-Pren $f(x)=x^{5}-3x^{2}-5x+3$ en el punt $(-1,4)$. La seva recta tangent aquí és $y=6x+10$, i aquesta recta **torna a tallar la corba** en un altre punt allunyat.
+Agafa $f(x)=x^{5}-3x^{2}-5x+3$ al punt $(-1,4)$. La seva recta tangent allà és $y=6x+10$, i aquesta recta **torna a tallar la corba** en un altre punt allunyat.
 
-Continua sent la tangent en $(-1,4)$. La condició és local, no global. Comproveu-ho a l'applet de tangents amb `x^3-3x` i `a = 1`, que és un cas més manejable.
+Continua sent la tangent en $(-1,4)$. La condició és local, no global. Comprova-ho a l'applet de tangents amb `x^3-3x` i `a = 1`, que és un cas més manejable.
 :::
 
 ## De les secants a la tangent
 
-Aquí està la connexió amb l'apartat anterior, i és l'argument central del tema.
+Aquí hi ha la connexió amb l'apartat anterior, i és l'argument central del tema.
 
-Prenguem un punt fix $P\left(a,f(a)\right)$ i un punt mòbil $Q\left(a+h,f(a+h)\right)$. La recta que els uneix és una **secant**, i ja sabem quin és el seu pendent: és la taxa de variació mitjana.
+Agafem un punt fix $P\left(a,f(a)\right)$ i un punt mòbil $Q\left(a+h,f(a+h)\right)$. La recta que els uneix és una **secant**, i ja sabem quin és el seu pendent: és la taxa de variació mitjana.
 
 $$m_{\text{sec}}=\dfrac{f(a+h)-f(a)}{h}$$
 
-Ara acostem $Q$ cap a $P$, és a dir, fem $h\to 0$. La secant va girant al voltant de $P$, i en el límit es recolza sobre la corba. Aquesta recta límit és la tangent.
+Ara acostem $Q$ cap a $P$, és a dir, fem $h\to 0$. La secant va girant al voltant de $P$, i al límit es recolza sobre la corba. Aquesta recta límit és la tangent.
 
-$$\underbrace{\dfrac{f(a+h)-f(a)}{h}}_{\text{pendent de l'assecant}}\quad\xrightarrow[h\to 0]{}\quad\underbrace{f'(a)}_{\text{pendent de la tangent}}$$
+$$\underbrace{\dfrac{f(a+h)-f(a)}{h}}_{\text{pendent de la secant}}\quad\xrightarrow[h\to 0]{}\quad\underbrace{f'(a)}_{\text{pendent de la tangent}}$$
 
 ::: {.callout-important}
 ## Interpretació geomètrica de la derivada
 
-Geomètricament, $f'(a)$ és la **pendent de la recta tangent** al gràfic de $f$ en el punt $P\left(a,f(a)\right)$.
+Geomètricament, $f'(a)$ és el **pendent de la recta tangent** a la gràfica de $f$ en el punt $P\left(a,f(a)\right)$.
 :::
 
-Aquesta és la frase que cal saber dir de memòria, i la que dóna sentit a tot el que ve després. La derivada, que definim amb un límit abstracte, resulta ser un objecte visible: una inclinació.
+Aquesta és la frase que cal saber dir de memòria, i la que dona sentit a tot el que ve després. La derivada, que vam definir amb un límit abstracte, resulta ser un objecte visible: una inclinació.
 
 ::: {.callout-warning}
 ## Per què el límit no es pot substituir per $h=0$
 
-Si poséssim directament $h=0$, els punts $P$ i $Q$ serien el mateix, i **per un sol punt passen infinites rectes**. No hi hauria manera de triar una.
+Si poséssim directament $h=0$, els punts $P$ i $Q$ serien el mateix, i **per un sol punt passen infinites rectes**. No hi hauria manera de triar-ne una.
 
-El límit és justament el mecanisme que permet parlar de «la recta per dos punts infinitament pròxims» sense caure en l'absurd de dos punts iguals. Newton i Leibniz van trigar anys a aclarir això, i el rigor definitiu va arribar segle i mig més tard.
+El límit és justament el mecanisme que permet parlar de «la recta per dos punts infinitament pròxims» sense caure en l'absurd de dos punts iguals. Newton i Leibniz van fer servir aquesta idea sense arribar a fonamentar-la amb rigor; això va arribar al segle XIX, amb Cauchy i Weierstrass.
 :::
 
 ### Applet · De les secants a la tangent {.unnumbered}
@@ -81,12 +81,12 @@ El límit és justament el mecanisme que permet parlar de «la recta per dos pun
 
 ## Equació de la recta tangent
 
-Per a escriure una recta necessitem dues dades: **un punt** pel qual passa i **el seu pendent**. La derivada ens dóna el segon, i la pròpia funció el primer.
+Per escriure una recta necessitem dues dades: **un punt** per on passa i **el seu pendent**. La derivada ens dona la segona, i la mateixa funció la primera.
 
 ::: {.callout-important}
 ## Equació de la recta tangent
 
-L'equació de la recta tangent al gràfic $f$ en el punt $P\left(a,f(a)\right)$ és
+L'equació de la recta tangent a la gràfica de $f$ en el punt $P\left(a,f(a)\right)$ és
 
 $$y-f(a)=f'(a)\cdot\left(x-a\right)$$
 :::
@@ -96,10 +96,10 @@ $$y-f(a)=f'(a)\cdot\left(x-a\right)$$
 
 No confonguis $f(a)$ amb $f'(a)$.
 
-- $f(a)$ és la **altura** del punt. Va a la banda esquerra de la fórmula.
-- $f'(a)$ és la **inclinació** de la recta. Multiplica al parèntesi.
+- $f(a)$ és l'**altura** del punt. Va al membre esquerre de la fórmula.
+- $f'(a)$ és la **inclinació** de la recta. Multiplica el parèntesi.
 
-Si els intercanvies, obtingues una recta que ni passa pel punt ni té el pendent correcte. I hi ha una comprovació de tres segons que el detecta: **substitueix $x=a$ a la recta que heu obtingut i haureu de sortir $f(a)$**. Fes-la sempre.
+Si els intercanvies, obtens una recta que ni passa pel punt ni té el pendent correcte. I hi ha una comprovació de tres segons que ho detecta: **substitueix $x=a$ a la recta que has obtingut i ha de sortir $f(a)$**. Fes-la sempre.
 :::
 
 ### Exemple resolt 1 · Amb la definició
@@ -124,17 +124,17 @@ $$y-4=-4\left(x-3\right)\ \Longrightarrow\ y-4=-4x+12\ \Longrightarrow\ y=-4x+16
 
 Calcula l'equació de la recta tangent a $f(x)=x-x^{2}$ en els punts d'abscissa $x=2$ i $x=-3$.
 
-La funció derivada és $f'(x)=1-2x$, com es veurà a l'àrea següent.
+La funció derivada és $f'(x)=1-2x$, com es veurà a l'apartat següent.
 
-**A $x=2$:** $f(2)=2-4=-2$ i $f'(2)=1-4=-3$.
+**En $x=2$:** $f(2)=2-4=-2$ i $f'(2)=1-4=-3$.
 
 $$y-\left(-2\right)=-3\left(x-2\right)\ \Longrightarrow\ y+2=-3x+6\ \Longrightarrow\ y=-3x+4$$
 
-**A $x=-3$:** $f(-3)=-3-9=-12$ i $f'(-3)=1+6=7$.
+**En $x=-3$:** $f(-3)=-3-9=-12$ i $f'(-3)=1+6=7$.
 
 $$y-\left(-12\right)=7\left(x+3\right)\ \Longrightarrow\ y+12=7x+21\ \Longrightarrow\ y=7x+9$$
 
-Observa la cura amb els signes: $f(-3)=-12$ és negatiu, de manera que $y-\left(-12\right)$ es converteix en $y+12$. I $x-\left(-3\right)$ es converteix en $x+3$. Els parèntesis no són adorn.
+Observa la cura amb els signes: $f(-3)=-12$ és negatiu, així que $y-\left(-12\right)$ es converteix en $y+12$. I $x-\left(-3\right)$ es converteix en $x+3$. Els parèntesis no són un ornament.
 
 ### Applet · Recta tangent i recta normal {.unnumbered}
 
@@ -156,14 +156,14 @@ La raó és la relació entre pendents de rectes perpendiculars: si una té pend
 
 Els dos casos extrems mereixen atenció:
 
-| Si... | La tangent és... | La normal és... |
+| Si… | La tangent és… | La normal és… |
 |---|---|---|
 | $f'(a)=0$ | horitzontal, $y=f(a)$ | vertical, $x=a$ |
-| $f'(a)$ no existeix per ser infinita | vertical, $x=a$ | horitzontal, $y=f(a)$ |
+| $f'(a)$ no existeix perquè és infinita | vertical, $x=a$ | horitzontal, $y=f(a)$ |
 
 ## Quatre tipus de problema de tangents
 
-En els exàmens les tangents es demanen de quatre maneres diferents. L'estratègia canvia segons quina dada falti.
+Als exàmens les tangents es demanen de quatre maneres diferents. L'estratègia canvia segons quina dada falti.
 
 ### Tipus 1 · Tangent en una abscissa coneguda
 
@@ -171,13 +171,13 @@ En els exàmens les tangents es demanen de quatre maneres diferents. L'estratèg
 
 ### Tipus 2 · Tangent en una ordenada coneguda
 
-Troba els tangents a $f(x)=x^{2}-3$ en els punts d'ordenada $y=1$.
+Troba les tangents a $f(x)=x^{2}-3$ en els punts d'ordenada $y=1$.
 
-**Pas 1 · Cerca els punts.** Ara ens donen la $y$, així que resolem:
+**Pas 1 · Buscar els punts.** Ara ens donen la $y$, així que resolem:
 
 $$1=x^{2}-3\ \Longrightarrow\ x^{2}=4\ \Longrightarrow\ x=\pm 2$$
 
-Hi ha **dos** punts: $\left(-2,1\right)$ i $\left(2,1\right)$. Per tant hi haurà dos tangents.
+Hi ha **dos** punts: $\left(-2,1\right)$ i $\left(2,1\right)$. Per tant, hi haurà dues tangents.
 
 **Pas 2 · Els pendents.** Amb $f'(x)=2x$:
 
@@ -190,22 +190,22 @@ $$y-1=-4\left(x+2\right)\ \Longrightarrow\ y=-4x-7$$
 $$y-1=4\left(x-2\right)\ \Longrightarrow\ y=4x-7$$
 
 ::: {.callout-tip}
-## lliçó del tipus 2
+## Lliçó del tipus 2
 
 Quan la dada és l'ordenada, cal **resoldre una equació** i poden sortir diverses solucions. Un alumne que doni una sola tangent ha perdut la meitat de l'exercici.
 :::
 
 ### Tipus 3 · Tangents amb un pendent donat
 
-Determina les tangents a $f(x)=\dfrac{x}{x^{2}+1}$ que siguin paral·leles a l'eix d'abscises.
+Determina les tangents a $f(x)=\dfrac{x}{x^{2}+1}$ que siguin paral·leles a l'eix d'abscisses.
 
-Ser paral·lela a l'eix $x$ significa tenir pendent $0$, de manera que la condició és $f'(x)=0$.
+Ser paral·lela a l'eix $x$ significa tenir pendent $0$, així que la condició és $f'(x)=0$.
 
 **Pas 1 · La derivada,** per la regla del quocient de l'apartat 6:
 
 $$f'(x)=\dfrac{1\cdot\left(x^{2}+1\right)-x\cdot 2x}{\left(x^{2}+1\right)^{2}}=\dfrac{-x^{2}+1}{\left(x^{2}+1\right)^{2}}$$
 
-**Pas 2 · Igualar al pendent.** Una fracció és zero quan el seu numerador ho és:
+**Pas 2 · Igualar al pendent.** Una fracció és zero quan ho és el numerador:
 
 $$-x^{2}+1=0\ \Longrightarrow\ x=\pm 1$$
 
@@ -213,21 +213,21 @@ $$-x^{2}+1=0\ \Longrightarrow\ x=\pm 1$$
 
 $$f(1)=\dfrac{1}{2}\ \Longrightarrow\ A\left(1,\tfrac{1}{2}\right)\qquad f(-1)=-\dfrac{1}{2}\ \Longrightarrow\ B\left(-1,-\tfrac{1}{2}\right)$$
 
-**Pas 4 · Les tangents.** Com el pendent és $0$, són rectes horitzontals:
+**Pas 4 · Les tangents.** Com que el pendent és $0$, són rectes horitzontals:
 
 $$y=\dfrac{1}{2}\qquad\text{i}\qquad y=-\dfrac{1}{2}$$
 
 ::: {.callout-note}
 ## Per què aquest tipus és el més important
 
-Els punts on $f'(x)=0$ són els **candidats a màxim i mínim**. Aquest exercici, que aquí sembla un problema de geometria, és en realitat el motor de tots els problemes d'optimització que veuràs en el pròxim tema: quant cobrar per a maximitzar ingressos, quines dimensions donen el menor cost, quantes unitats produir.
+Els punts on $f'(x)=0$ són els **candidats a màxim i mínim**. Aquest exercici, que aquí sembla un problema de geometria, és en realitat el motor de tots els problemes d'optimització que veuràs al tema següent: quant cobrar per maximitzar els ingressos, quines dimensions donen el cost més baix, quantes unitats produir.
 :::
 
-### Tipus 4 · Pendents en els talls amb els eixos
+### Tipus 4 · Pendents als talls amb els eixos
 
 Troba el pendent de la recta tangent a $f(x)=x^{2}+4x+3$ en els punts on talla els eixos $x$ i $y$.
 
-**Corts amb l'eix $x$:** resolem $x^{2}+4x+3=0$, que dóna $x=-1$ i $x=-3$.
+**Talls amb l'eix $x$:** resolem $x^{2}+4x+3=0$, que dona $x=-1$ i $x=-3$.
 
 **Tall amb l'eix $y$:** és $x=0$, amb $f(0)=3$.
 
@@ -235,20 +235,20 @@ Amb $f'(x)=2x+4$:
 
 $$f'(-1)=2\qquad f'(-3)=-2\qquad f'(0)=4$$
 
-Els pendents són $2$, $-2$ i $4$ respectivament. Fixa't en què en els dos talls amb l'eix $x$ els pendents són oposats: és la simetria de la paràbola respecte del seu vèrtex, que està a $x=-2$.
+Els pendents són $2$, $-2$ i $4$, respectivament. Fixa't que en els dos talls amb l'eix $x$ els pendents són oposats: és la simetria de la paràbola respecte del seu vèrtex, que és a $x=-2$.
 
 ## El signe de la derivada i el creixement
 
-Aquesta és l'aplicació que més rendiment dóna, i es dedueix directament de la interpretació geomètrica.
+Aquesta és l'aplicació que més rendiment dona, i es dedueix directament de la interpretació geomètrica.
 
-Si $f'(a)>0$, la tangent a $a$ puja. Si $f'(a)<0$, baix. I com la tangent es recolza en la corba, la corba fa el mateix.
+Si $f'(a)>0$, la tangent en $a$ puja. Si $f'(a)<0$, baixa. I com que la tangent es recolza en la corba, la corba fa el mateix.
 
 ::: {.callout-important}
 ## Criteri de creixement
 
 En un interval on $f'(x)>0$, la funció $f$ és **creixent**.
 
-En un interval on $f'(x)<0$, la funció $f$ és **decrecent**.
+En un interval on $f'(x)<0$, la funció $f$ és **decreixent**.
 
 On $f'(x)=0$, la tangent és horitzontal: és un candidat a màxim o mínim.
 :::
@@ -256,11 +256,11 @@ On $f'(x)=0$, la tangent és horitzontal: és un candidat a màxim o mínim.
 ::: {.callout-warning}
 ## Dues confusions freqüents
 
-**Confusió 1 · Gran no és el mateix que creixent.** Una funció pot valer un milió i estar decreixent. El signe $f'$ no informa de la mida de $f$, només de la tendència.
+**Confusió 1 · Gran no és el mateix que creixent.** Una funció pot valer un milió i estar decreixent. El signe de $f'$ no informa de la mida de $f$, només de la seva tendència.
 
-**Confusió 2 · L'interval ha de ser un interval.** La funció $f(x)=\dfrac{1}{x}$ té $f'(x)=-\dfrac{1}{x^{2}}$, que és negativa **sempre**. No obstant això, $f$ no és decreixent en tot el seu domini: $f(-1)=-1$ és menor que $f(1)=1$, amb $-1<1$.
+**Confusió 2 · L'interval ha de ser un interval.** La funció $f(x)=\dfrac{1}{x}$ té $f'(x)=-\dfrac{1}{x^{2}}$, que és negativa **sempre**. I tanmateix $f$ no és decreixent en tot el seu domini: $f(-1)=-1$ és més petit que $f(1)=1$, amb $-1<1$.
 
-La raó és que el domini està **rot** a $x=0$. El criteri s'aplica en cada interval per separat: $f$ decreix a $\left(-\infty,0\right)$ i decreueu a $\left(0,+\infty\right)$, però no a la unió. Comproveu-ho en l'applet següent amb `1/x`.
+La raó és que el domini està **trencat** a $x=0$. El criteri s'aplica a cada interval per separat: $f$ decreix a $\left(-\infty,0\right)$ i decreix a $\left(0,+\infty\right)$, però no a la unió. Comprova-ho a l'applet següent amb `1/x`.
 :::
 
 ### Applet · El signe de $f'$ i el creixement {.unnumbered}
@@ -269,42 +269,42 @@ La raó és que el domini està **rot** a $x=0$. El criteri s'aplica en cada int
 
 ## La tangent com aproximació
 
-Si la tangent s'enganxa a la corba prop del punt, llavors podeu **substituir-la** per a fer estimacions ràpides. Aquesta idea és la base d'una quantitat enorme de matemàtica aplicada.
+Si la tangent s'enganxa a la corba a prop del punt, llavors pot **substituir-la** per fer estimacions ràpides. Aquesta idea és la base d'una quantitat enorme de matemàtica aplicada.
 
 ::: {.callout-important}
 ## Aproximació lineal
 
-Per a valors de $x$ propers a $a$,
+Per a valors de $x$ pròxims a $a$,
 
 $$f(x)\approx f(a)+f'(a)\cdot\left(x-a\right)$$
 :::
 
 ### Exemple resolt · Estimar una arrel sense calculadora
 
-Estimem $\sqrt{4{,}2}$. Prenem $f(x)=\sqrt{x}$ i $a=4$, perquè de $4$ sí que sabem l'arrel.
+Estimem $\sqrt{4{,}2}$. Agafem $f(x)=\sqrt{x}$ i $a=4$, perquè de $4$ sí que sabem l'arrel.
 
 $$f(4)=2\qquad f'(4)=\dfrac{1}{2\sqrt{4}}=\dfrac{1}{4}$$
 
 $$\sqrt{4{,}2}\approx 2+\dfrac{1}{4}\cdot\left(4{,}2-4\right)=2+\dfrac{0{,}2}{4}=2+0{,}05=2{,}05$$
 
-El valor real és $2{,}0493\ldots$, de manera que l'error és d'unes quatre delmil·lèsimes. Res malament per a un càlcul mental.
+El valor real és $2{,}0493\ldots$, així que l'error és d'unes sis deumil·lèsimes. Gens malament per a un càlcul mental.
 
 ### Exemple resolt · L'aproximació de l'economia
 
-Prenguem $f(x)=e^{x}$ a $a=0$. Com $f(0)=1$ i $f'(0)=1$:
+Agafem $f(x)=e^{x}$ a $a=0$. Com que $f(0)=1$ i $f'(0)=1$:
 
 $$e^{x}\approx 1+x\qquad\text{per a }x\text{ petit}$$
 
-Aquesta aproximació és la que justifica que, per a interessos petits, l'interès compost continu i el simple donin gairebé el mateix. Amb un $2\%$, $e^{0{,}02}=1{,}0202$ davant de $1{,}02$: dues delmil·lèsimes de diferència. Amb un $50\%$, en canvi, $e^{0{,}5}=1{,}6487$ enfront de $1{,}5$, i l'aproximació ja és dolenta.
+Aquesta aproximació és la que justifica que, per a interessos petits, l'interès compost continu i el simple donin gairebé el mateix. Amb un $2\%$, $e^{0{,}02}=1{,}0202$ davant de $1{,}02$: dues deumil·lèsimes de diferència. Amb un $50\%$, en canvi, $e^{0{,}5}=1{,}6487$ davant de $1{,}5$, i l'aproximació ja és dolenta.
 
 ::: {.callout-tip}
-## Pensament crític · Fins a on es pot extrapolar
+## Pensament crític · Fins on es pot extrapolar
 
-Molts models econòmics i socials que es presenten com lineals són, en realitat, la **tangent** a un fenomen que no ho és. Això està bé mentre no t'allunyis del punt on es va ajustar el model.
+Molts models econòmics i socials que es presenten com a lineals són, en realitat, la **tangent** a un fenomen que no ho és. Això està bé mentre no t'allunyis del punt on es va ajustar el model.
 
-El problema apareix quan s'extrapola: «si les vendes creixen $300$ unitats al mes, en cinc anys vendrem $18\,000$ més». Aquesta frase suposa que la tangent val per sempre, i gairebé mai és cert. Hi ha saturació de mercat, competència, canvis de cicle.
+El problema apareix quan s'extrapola: «si les vendes creixen $300$ unitats al mes, d'aquí a cinc anys en vendrem $18\,000$ més». Aquesta frase suposa que la tangent val per sempre, i gairebé mai no és cert. Hi ha saturació del mercat, competència, canvis de cicle.
 
-Quan vegis una previsió lineal a llarg termini, pregunta **en quin punt es va calcular el pendent** i **quant t'has allunyat d'ell**. L'applet següent et deixa mesurar exactament aquest error.
+Quan vegis una previsió lineal a llarg termini, pregunta't **en quin punt es va calcular el pendent** i **quant t'has allunyat d'aquest punt**. L'applet següent et deixa mesurar exactament aquest error.
 :::
 
 ### Applet · La tangent com aproximació {.unnumbered}
@@ -318,21 +318,21 @@ Quan vegis una previsió lineal a llarg termini, pregunta **en quin punt es va c
 ::: {.callout-note collapse="true"}
 ## Solució
 
-$y=-3x+4$ i $y=7x+9$. Està resolt en l'exemple 2 de l'apartat 3.
+$y=-3x+4$ i $y=7x+9$. Està resolt a l'exemple 2 de l'apartat 3.
 :::
 
-**2.** Troba el punt on la tangent a $f(x)=x^{2}-x$ talla a l'eix d'abscises, i escriu les tangents en aquests punts.
+**2.** Troba els punts on la gràfica de $f(x)=x^{2}-x$ talla l'eix d'abscisses i escriu les rectes tangents en aquests punts.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Els talls amb l'eix $x$ s'obtenen de $x^{2}-x=0$, és a dir $x\left(x-1\right)=0$, per tant $x=0$ i $x=1$.
+Els talls amb l'eix $x$ s'obtenen de $x^{2}-x=0$, és a dir, $x\left(x-1\right)=0$; per tant, $x=0$ i $x=1$.
 
 Amb $f'(x)=2x-1$: $f'(0)=-1$ i $f'(1)=1$.
 
-Tangent a $\left(0,0\right)$: $y=-x$.
+Tangent en $\left(0,0\right)$: $y=-x$.
 
-Tangent a $\left(1,0\right)$: $y-0=1\cdot\left(x-1\right)$, és a dir $y=x-1$.
+Tangent en $\left(1,0\right)$: $y-0=1\cdot\left(x-1\right)$, és a dir, $y=x-1$.
 :::
 
 **3.** Determina les tangents a $f(x)=x^{3}-3x$ que tinguin pendent $m=0$.
@@ -340,13 +340,13 @@ Tangent a $\left(1,0\right)$: $y-0=1\cdot\left(x-1\right)$, és a dir $y=x-1$.
 ::: {.callout-note collapse="true"}
 ## Solució
 
-$f'(x)=3x^{2}-3$. Igualant a zero: $3x^{2}=3$, per tant $x=\pm 1$.
+$f'(x)=3x^{2}-3$. Igualant a zero: $3x^{2}=3$; per tant, $x=\pm 1$.
 
 $f(1)=1-3=-2$ i $f(-1)=-1+3=2$.
 
 Les tangents són $y=-2$ i $y=2$, dues rectes horitzontals.
 
-Aquests dos punts són el mínim relatiu en $\left(1,-2\right)$ i el màxim relatiu en $\left(-1,2\right)$. Comproveu-ho a l'applet del signe $f'$ amb `x^3-3x`.
+Aquests dos punts són el mínim relatiu en $\left(1,-2\right)$ i el màxim relatiu en $\left(-1,2\right)$. Comprova-ho a l'applet del signe de $f'$ amb `x^3-3x`.
 :::
 
 **4.** Troba l'equació de la recta tangent a $f(x)=\sin x+2\cos x$ en el punt d'abscissa $x=\dfrac{\pi}{2}$.
@@ -360,7 +360,7 @@ $f\left(\dfrac{\pi}{2}\right)=1+0=1$ i $f'\left(\dfrac{\pi}{2}\right)=0-2=-2$.
 
 $$y-1=-2\left(x-\dfrac{\pi}{2}\right)\ \Longrightarrow\ y=-2x+\pi+1$$
 
-A l'applet de tangents, escriviu `sin(x)+2cos(x)` i `a = 1.5708`.
+A l'applet de tangents escriu `sin(x)+2cos(x)` i `a = 1.5708`.
 :::
 
 **5.** Determina l'equació de la recta tangent a $f(x)=\sin 2x-\cos x$ en el punt d'abscissa $x=\dfrac{\pi}{2}$.
@@ -377,7 +377,7 @@ $f'\left(\dfrac{\pi}{2}\right)=2\cos\pi+\sin\dfrac{\pi}{2}=-2+1=-1$.
 $$y-0=-1\left(x-\dfrac{\pi}{2}\right)\ \Longrightarrow\ y=-x+\dfrac{\pi}{2}$$
 :::
 
-**6.** Estima $\sqrt{101}$ usant l'aproximació lineal a $a=100$, i calcula l'error comès.
+**6.** Estima $\sqrt{101}$ fent servir l'aproximació lineal en $a=100$ i calcula l'error comès.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -386,35 +386,35 @@ $f(100)=10$ i $f'(100)=\dfrac{1}{2\cdot 10}=0{,}05$.
 
 $$\sqrt{101}\approx 10+0{,}05\cdot 1=10{,}05$$
 
-El valor real és $10{,}049875\ldots$, després l'error absolut és d'unes $1{,}2$ centmil·lèsimes i l'error relatiu, del $0{,}0012\%$.
+El valor real és $10{,}049875\ldots$; per tant, l'error absolut és d'unes $1{,}2$ deumil·lèsimes i l'error relatiu, del $0{,}0012\%$.
 
-L'aproximació és tan bona perquè $1$ és una distància diminuta comparada amb $100$. Proveu en l'applet amb `x = 121` i veureu com empitjora.
+L'aproximació és tan bona perquè $1$ és una distància diminuta comparada amb $100$. Prova-ho a l'applet amb `x = 121` i veuràs com empitjora.
 :::
 
-**7.** Raona si són veritables o falses aquestes afirmacions, i corregeix les falses.
+**7.** Raona si aquestes afirmacions són certes o falses, i corregeix les falses.
 
-a) Si $f'(a)=0$, llavors $f$ té un màxim o un mínim a $a$.
+a) Si $f'(a)=0$, llavors $f$ té un màxim o un mínim en $a$.
 b) Si $f'(a)>0$, llavors $f(a)>0$.
 c) La recta tangent a una corba en un punt no pot tornar a tallar la corba.
-d) Si $f$ és creixent en un interval, la seva derivada és positiva en ell.
+d) Si $f$ és creixent en un interval, la seva derivada hi és positiva.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-a) **Falsa.** És candidat, no segur. Contraexemple: $f(x)=x^{3}$ té $f'(0)=0$ i en $x=0$ no hi ha ni màxim ni mínim, perquè la funció segueix creixent. Correcció: si $f'(a)=0$, llavors $a$ és un **candidat** a extrem relatiu, i cal estudiar el signe de $f'$ a ambdós costats.
+a) **Falsa.** És candidat, no segur. Contraexemple: $f(x)=x^{3}$ té $f'(0)=0$ i en $x=0$ no hi ha ni màxim ni mínim, perquè la funció continua creixent. Correcció: si $f'(a)=0$, llavors $a$ és un **candidat** a extrem relatiu, i cal estudiar el signe de $f'$ a banda i banda.
 
-b) **Falsa.** Confon tendència amb valor. Contraexemple: $f(x)=x-100$ a $a=0$ té $f'(0)=1>0$ i $f(0)=-100<0$. La funció puja, però està molt a baix.
+b) **Falsa.** Confon la tendència amb el valor. Contraexemple: $f(x)=x-100$ en $a=0$ té $f'(0)=1>0$ i $f(0)=-100<0$. La funció puja, però és molt avall.
 
-c) **Falsa.** La condició de tangència és **local**. La tangent a $y=x^{3}-3x$ a $x=1$ torna a tallar la corba en un altre punt.
+c) **Falsa.** La condició de tangència és **local**. La tangent a $y=x^{3}-3x$ en $x=1$ torna a tallar la corba en un altre punt.
 
-d) **Gairebé veritable, però imprecisa.** Pot ser positiva o anul·lar-se en punts aïllats. Contraexemple: $f(x)=x^{3}$ és creixent a $\mathbb{R}$ i no obstant això $f'(0)=0$. Correcció: si $f$ és creixent, llavors $f'(x)\ge 0$.
+d) **Gairebé certa, però imprecisa.** Pot ser positiva o anul·lar-se en punts aïllats. Contraexemple: $f(x)=x^{3}$ és creixent a $\mathbb{R}$ i tanmateix $f'(0)=0$. Correcció: si $f$ és creixent, llavors $f'(x)\ge 0$.
 :::
 
-## El que cal portar-se d'aquest apartat
+## El que cal emportar-se d'aquest apartat
 
-- $f'(a)$ és la **pendent de la recta tangent** en $P\left(a,f(a)\right)$. És la mateixa derivada de l'apartat 2, vista amb ulls de geòmetra.
-- La tangent és el **límit de secants**, i aquesta és la raó que el límit no es pugui substituir per $h=0$.
-- Equació de la tangent: $y-f(a)=f'(a)\left(x-a\right)$. Comprova sempre substituint $x=a$.
+- $f'(a)$ és el **pendent de la recta tangent** en $P\left(a,f(a)\right)$. És la mateixa derivada de l'apartat 2, vista amb ulls de geòmetra.
+- La tangent és el **límit de les secants**, i aquesta és la raó per la qual el límit no es pot substituir per $h=0$.
+- Equació de la tangent: $y-f(a)=f'(a)\left(x-a\right)$. Comprova-ho sempre substituint $x=a$.
 - Els quatre tipus de problema: abscissa donada, ordenada donada, pendent donat i talls amb els eixos. En els tipus 2 i 3 sol haver-hi **més d'una solució**.
-- $f'>0$ significa creixent i $f'<0$ decreixent, **interval per interval**, no en la unió d'intervals separats.
-- La tangent aproxima la funció prop del punt, i l'error creix en allunyar-se. Tota extrapolació lineal a llarg termini mereix desconfiança.
+- $f'>0$ significa creixent i $f'<0$ decreixent, **interval per interval**, no a la unió d'intervals separats.
+- La tangent aproxima la funció a prop del punt, i l'error creix quan ens n'allunyem. Qualsevol extrapolació lineal a llarg termini mereix desconfiança.

@@ -1,12 +1,12 @@
 ---
-title: "4.9 Resolution by the Gaussian method"
-subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Systems of Equations and Inequations"
+title: "Topic 4.9 Solving by Gaussian elimination"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Systems of equations and inequalities"
 filename: 09-metodo-gauss
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Sistemas equivalentes y operaciones elementales por filas con la notación F_i → F_i − kF_j, gaussian method for systems 3×3, choice of pivot and the order of equations, row reduction and backward substitution, solved examples of the three types of system, appearance of null rows and inconsistent rows, echelon form and pivots, Gauss-Jordan variant and simplification strategies, with manipulable applets."
-categories: [Systems of Equations, 1 Batx, CCSS Mathematics, Gauss's method, Stepped Systems, elementary operations, Pivot]
+description: "Equivalent systems and elementary row operations with the notation F_i → F_i − kF_j, the complete Gaussian elimination algorithm for 3×3 systems, choosing the pivot and the order of the equations, row echelon form and back substitution, solved examples of all three types of system, zero rows and inconsistent rows, echelon form and pivots, the Gauss–Jordan variant and simplification strategies, with interactive applets."
+categories: [systems of equations, 1 Batx, mathematics CCSS, Gaussian elimination, echelon systems, elementary operations, pivots]
 toc: true
 number-sections: true
 lightbox:
@@ -22,92 +22,92 @@ format:
 
 ## Why you need a method, not just ingenuity
 
-A system $3\times3$ can be solved by solving for and substituting, as you saw in the previous section. The problem is that this path depends on your ability to choose well: which unknown you clear, in which equation, in which order. Hopefully whole numbers come out; with bad luck, fractions get complicated until a lost sign ruins half a page.
+A $3\times3$ system can be solved by isolating and substituting, as you saw in the previous section. The problem is that this route depends on your skill at choosing well: which unknown you isolate, from which equation, in what order. With luck you get integers; with bad luck, fractions that grow more and more complicated until one lost sign ruins half a page.
 
-In addition, substitution does not clearly answer the most important question: **how many solutions does it have?** When something strange appears midway  an identity, a contradiction  you have to stop and interpret it, and it’s not always obvious.
+Moreover, substitution does not give a clear answer to the most important question: **how many solutions are there?** When something odd turns up halfway —an identity, a contradiction— you have to stop and interpret it, and the meaning is not always obvious.
 
-The **gauss's method** solve both things at the same time. It is a **algorithm**: a fixed sequence of steps that, applied without thinking, always comes to an end. And its result is an echelon system whose last row says, at a glance, whether the system has a solution, infinite or none. It works with three unknowns and thirty, and it’s exactly what a computer does when you ask it to solve a linear system.
+**Gaussian elimination** settles both things at once. It is an **algorithm**: a fixed sequence of steps that, applied mechanically, always reaches the end. And its result is a system in echelon form whose last row tells you, at a glance, whether the system has one solution, infinitely many or none. It works with three unknowns and with thirty, and it is essentially what a computer does when you ask it to solve a linear system.
 
 ::: {.callout-note}
-## The idea in a sentence
+## The idea in one sentence
 
-Gauss's method is to transform the system by means of operations that **do not change their solutions**, in another **equivalent** and **stepped**, where each equation has at least one less unknown than the previous one; that system is solved from the bottom up by backward substitution.
+Gaussian elimination consists of transforming the system, through operations that **do not change its solutions**, into another **equivalent** one in **echelon form**, in which each equation has at least one unknown fewer than the previous one; that system is solved from the bottom up by back substitution.
 :::
 
-It is a generalization of the method of reduction you already know: there you added or subtracted equations to eliminate an unknown; here you do the same thing, but in an orderly and systematic way, removing first $x$ from all equations except the first, and then $y$ from all except the first two.
+It generalizes the elimination method you already know: there you added or subtracted equations to eliminate an unknown; here you do the same, but in an orderly, systematic way, eliminating $x$ first from all the equations except the first one, and then $y$ from all except the first two.
 
-## Equivalent systems and permitted transformations
+## Equivalent systems and allowed transformations
 
 ::: {.callout-note}
 ## Equivalent systems
 
-Two systems are **equivalents** when they have **exactly the same solutions**. They don’t have to have the same equations, or even the same number of equations: all that matters is the solution set.
+Two systems are **equivalent** when they have **exactly the same solutions**. They need not have the same equations, not even the same number of equations: the only thing that matters is the solution set.
 :::
 
-The whole method is based on the fact that there are transformations that convert one system into another equivalent. There are three of them, and it is worth understanding why each one is licit.
+The whole method rests on the existence of transformations that turn a system into an equivalent one. There are three, and it is worth understanding why each one is legitimate.
 
 ::: {.callout-important}
-## Elementary operations by rows
+## Elementary row operations
 
-Let it be a system whose equations (or **rows**) we call $F_1$, $F_2$, $F_3$.
+Consider a system whose equations (or **rows**) we call $F_1$, $F_2$, $F_3$.
 
-1. **Exchange two rows**: $F_i \leftrightarrow F_j$. The order in which you write the conditions of a problem does not change the problem.
-2. **Multiply a row by a non-zero number**:$F_i \to k\,F_i$ with $k \neq 0$. Multiplying the two members of an equality by the same number does not alter which values meet it; it is required $k\neq0$ because multiplying by zero would lose all the information in that equation.
-3. **Add to a row a multiple of another**: $F_i \to F_i + k\,F_j$, with $i \neq j$. If a triple meets $F_i$ and meets $F_j$, it also meets any combination of both; and since $F_j$ is preserved intact, the step can be undone by subtracting the same. That is why the operation is reversible and does not win or lose solutions.
+1. **Swapping two rows**: $F_i \leftrightarrow F_j$. The order in which you write the conditions of a problem does not change the problem.
+2. **Multiplying a row by a nonzero number**: $F_i \to k\,F_i$ with $k \neq 0$. Multiplying both sides of an equality by the same number does not change which values satisfy it; we require $k\neq0$ because multiplying by zero would lose all the information in that equation.
+3. **Adding to a row a multiple of another**: $F_i \to F_i + k\,F_j$, with $i \neq j$. If a triple satisfies $F_i$ and satisfies $F_j$, it also satisfies any combination of the two; and since $F_j$ is kept intact, the step can be undone by subtracting the same amount. That is why the operation is reversible and neither gains nor loses solutions.
 :::
 
-The third is the working operation of the method, and its most commonly used form is
+The third one is the workhorse of the method, and its most common form is
 $$
 F_i \to F_i - k\,F_j ,
 $$
-where $k$ is chosen just to nullify a coefficient of $F_i$.
+where $k$ is chosen precisely so that a coefficient of $F_i$ becomes zero.
 
 ::: {.callout-caution}
-## Two Forbidden Transformations
+## Two forbidden transformations
 
-- **Multiplying a row by zero.**$F_2 \to 0\cdot F_2$ converts the equation into $0=0$ and deletes information: the resulting system may have more solutions than the original.
-- **Substitute two rows at a time with their combinations**, of type $F_1 \to F_1+F_2$ and $F_2 \to F_1 - F_2$ made **simultaneously** with the already modified rows. If you mix the two equations and lose the originals, you can end up with a system that is not equivalent. The golden rule is: **in each step a single row is modified, and the row used as an auxiliary is left intact**.
+- **Multiplying a row by zero.** $F_2 \to 0\cdot F_2$ turns the equation into $0=0$ and erases information: the resulting system may have more solutions than the original.
+- **Replacing two rows at once with combinations of them**, for example $F_1 \to F_1-F_2$ and $F_2 \to F_2 - F_1$ computed **simultaneously** from the original rows. The two new equations are opposites, so information is lost and the system is no longer equivalent. The golden rule is: **at each step only one row changes, and the row used as auxiliary is left intact**.
 :::
 
 ::: {.callout-note}
-## How each step is written
+## How to write each step
 
-Notation is mandatory in any exam, because it is what allows the reader (and yourself, when reviewing) to follow the reasoning:
+The notation is compulsory in any exam, because it is what lets the reader (and you, when checking your work) follow the reasoning:
 
-- $F_1 \leftrightarrow F_2$: the first and second equations are exchanged.
-- $F_2 \to F_2 - 2F_1$: the new second equation is the old second minus twice the first.
-- $F_3 \to 3F_3 + 2F_2$: the new third is three times the old third plus twice the second.
+- $F_1 \leftrightarrow F_2$: the first and second equations are swapped.
+- $F_2 \to F_2 - 2F_1$: the new second equation is the old second one minus twice the first one.
+- $F_3 \to 3F_3 + 2F_2$: the new third one is three times the old third one plus twice the second one.
 
-Write the operation **next to the changing row**, never next to the one used as an auxiliary.
+Write the operation **next to the row that changes**, never next to the one used as auxiliary.
 :::
 
 ## The algorithm, step by step
 
 ::: {.callout-note}
-## Gaussian method for a system $3\times3$
+## Gaussian elimination for a $3\times3$ system
 
-**Step 0. Prepare.** Write the three equations with the unknowns **in the same order y aligned in columns**, and the independent terms alone on the second member. If an unknown is missing, leave the gap: its coefficient is $0$.
+**Step 0. Prepare.** Write the three equations with the unknowns **in the same order and lined up in columns**, and the constant terms on their own on the right-hand side. If an unknown is missing, leave the gap: its coefficient is $0$.
 
-**Step 1. Choose the first equation.** Place above an equation whose coefficient of $x$ is $1$ or $-1$, or at least a divisor of the other coefficients in that column. That coefficient is the **first pivot**. If necessary, use $F_1 \leftrightarrow F_2$ or $F_1 \leftrightarrow F_3$.
+**Step 1. Choose the first equation.** Put on top an equation whose coefficient of $x$ is $1$ or $-1$, or at least a divisor of the other coefficients in that column. That coefficient is the **first pivot**. If necessary, use $F_1 \leftrightarrow F_2$ or $F_1 \leftrightarrow F_3$.
 
-**Step 2. Make zeros in the first column.** With $F_2 \to F_2 - k_2F_1$ and $F_3 \to F_3 - k_3F_1$, choosing $k_2$ and $k_3$ so that the $x$ of the second and third equations disappear.
+**Step 2. Make zeros in the first column.** Use $F_2 \to F_2 - k_2F_1$ and $F_3 \to F_3 - k_3F_1$, choosing $k_2$ and $k_3$ so that $x$ disappears from the second and third equations.
 
-**Step 3. Make a zero in the second column.** Working with only the second and third rows, apply $F_3 \to F_3 - k\,F_2$ to remove $y$ from the third equation. **Do not touch the first row again**: if you do, the $x$ that cost you so much to eliminate will reappear.
+**Step 3. Make a zero in the second column.** Working only with the second and third rows now, apply $F_3 \to F_3 - k\,F_2$ to eliminate $y$ from the third equation. **Do not touch the first row again**: if you do, the $x$ you worked so hard to eliminate will reappear.
 
-**Step 4. Read the last row y conclude.** You already have an echelon system. If the coefficient of $z$ is not zero, it solves for $z$ and rises by substitution backwards. If the row is $0=0$ or $0=d$ with $d \neq 0$, interpret the case as explained below.
+**Step 4. Read the last row and conclude.** You now have a system in echelon form. If the coefficient of $z$ is not zero, isolate $z$ and work upwards by back substitution. If the row is $0=0$ or $0=d$ with $d \neq 0$, interpret the case as explained below.
 
-**Step 5. Check.** Substitute the solution in the **original system**, not on the stairs.
+**Step 5. Check.** Substitute the solution into the **original system**, not into the echelon one.
 :::
 
 ::: {.callout-tip}
 ## Simplify whenever you can
 
-If at some point an equation is left with all the coefficients multiples of the same number, divide it: $F_2 \to \dfrac{1}{2}F_2$ convert $-4y+6z=10$ into $-2y+3z=5$ and save accounts in everything that follows. Similarly, if an equation has denominators, multiply it by the least common multiple before you start. Working with small numbers is not a matter of elegance: it is the best prevention against errors.
+If at any point all the coefficients of an equation are multiples of the same number, divide it: $F_2 \to \dfrac{1}{2}F_2$ turns $-4y+6z=10$ into $-2y+3z=5$ and saves work in everything that follows. Likewise, if an equation has denominators, multiply it by the least common multiple before starting. Working with small numbers is not a matter of elegance: it is the best protection against mistakes.
 :::
 
-## Full Example 1: Supported system determined
+## Worked example 1: consistent determinate system
 
-**Example 1.** Solve for Gauss
+**Example 1.** Solve by Gaussian elimination
 $$
 \left\{
 \begin{array}{rcrcrcr}
@@ -118,7 +118,7 @@ x & + & y & + & z & = & 0 \\
 \right.
 $$
 
-**Step 1.** The second equation has coefficient $1$ in $x$: I raise it to the first place with $F_1 \leftrightarrow F_2$.
+**Step 1.** The second equation has coefficient $1$ for $x$: I move it to first place with $F_1 \leftrightarrow F_2$.
 $$
 \left\{
 \begin{array}{rcrcrcr}
@@ -129,7 +129,7 @@ x & + & y & + & z & = & 0 \\
 \right.
 $$
 
-**Step 2.** I remove the $x$ from the second and third rows:
+**Step 2.** I eliminate $x$ from the second and third rows:
 $$
 F_2 \to F_2 - 2F_1, \qquad F_3 \to F_3 - 3F_1 .
 $$
@@ -145,7 +145,7 @@ x & + & y & + & z & = & 0 \\
 \right.
 $$
 
-**Step 3.** I remove the $y$ from the third with $F_3 \to F_3 - F_2$:
+**Step 3.** I eliminate $y$ from the third one with $F_3 \to F_3 - F_2$:
 $$
 (-1+1)y + (-1+4)z = 1 - 7 \;\Longrightarrow\; 3z = -6 .
 $$
@@ -159,7 +159,7 @@ x & + & y & + & z & = & 0 \\
 \right.
 $$
 
-**Step 4. Substitution back.**
+**Step 4. Back substitution.**
 $$
 3z = -6 \Rightarrow z = -2; \qquad -y - 4(-2) = 7 \Rightarrow -y + 8 = 7 \Rightarrow y = 1; \qquad x + 1 + (-2) = 0 \Rightarrow x = 1 .
 $$
@@ -168,9 +168,9 @@ $$
 $$
 2\cdot1 + 1 - 2\cdot(-2) = 2+1+4 = 7; \qquad 1+1-2 = 0; \qquad 3\cdot1 + 2\cdot1 + 2\cdot(-2) = 3+2-4 = 1 .
 $$
-Everything's fine. The solution is $(1, 1, -2)$ and the system is **consistent determined**: the three planes are cut at that single point.
+Everything fits. The solution is $(1, 1, -2)$ and the system is **consistent determinate**: the three planes meet at that single point.
 
-**Example 2 (when the pivot does not split).** Solve
+**Example 2 (when the pivot is not a divisor).** Solve
 $$
 \left\{
 \begin{array}{rcrcrcr}
@@ -181,10 +181,10 @@ x & + & 4y & + & 3z & = & -1 \\
 \right.
 $$
 
-The first equation already has pivot $1$, so it can be started directly. With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 + F_1$:
+The first equation already has pivot $1$, so we can start straight away. With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 + F_1$:
 
-- $F_2$: $(2-2)x + (-3-8)y + (-2-6)z = 1 - (-2)$, i.e $-11y - 8z = 3$.
-- $F_3$: $(-1+1)x + (2+4)y + (4+3)z = 2 + (-1)$, i.e $6y + 7z = 1$.
+- $F_2$: $(2-2)x + (-3-8)y + (-2-6)z = 1 - (-2)$, that is, $-11y - 8z = 3$.
+- $F_3$: $(-1+1)x + (2+4)y + (4+3)z = 2 + (-1)$, that is, $6y + 7z = 1$.
 
 $$
 \left\{
@@ -196,7 +196,7 @@ x & + & 4y & + & 3z & = & -1 \\
 \right.
 $$
 
-Now we have to eliminate the $y$ the third row, but $-11$ does not divide a $6$ not the other way around. Instead of introducing fractions, it is done as in the reduction method: each row is multiplied by what is necessary so that the coefficients of $y$ are opposite. With $F_3 \to 11F_3 + 6F_2$:
+Now we have to eliminate $y$ from the third row, but $-11$ does not divide $6$, nor the other way round. Instead of introducing fractions, we do as in the elimination method: multiply each row by whatever is needed so that the coefficients of $y$ are opposites. With $F_3 \to 11F_3 + 6F_2$:
 $$
 11\cdot 6y + 6\cdot(-11y) = 0; \qquad 11\cdot7z + 6\cdot(-8z) = 77z - 48z = 29z; \qquad 11\cdot1 + 6\cdot3 = 11 + 18 = 29 .
 $$
@@ -210,46 +210,46 @@ x & + & 4y & + & 3z & = & -1 \\
 \right.
 $$
 
-Then, they will be substituted with the following: $z = 1$; $-11y - 8 = 3 \Rightarrow -11y = 11 \Rightarrow y = -1$; and $x + 4(-1) + 3 = -1 \Rightarrow x - 1 = -1 \Rightarrow x = 0$.
+Back substitution: $z = 1$; then $-11y - 8 = 3 \Rightarrow -11y = 11 \Rightarrow y = -1$; and finally $x + 4(-1) + 3 = -1 \Rightarrow x - 1 = -1 \Rightarrow x = 0$.
 
-Solution: $(0,-1,1)$. Check in the original system: $0 - 4 + 3 = -1$; $0 + 3 - 2 = 1$; $0 - 2 + 4 = 2$. Right.
+Solution: $(0,-1,1)$. Check in the original system: $0 - 4 + 3 = -1$; $0 + 3 - 2 = 1$; $0 - 2 + 4 = 2$. Correct.
 
 ::: {.callout-tip}
 ## Multiplying a row is also allowed
 
-In the pass $F_3 \to 11F_3 + 6F_2$ has multiplied the row that changes by $11$. It is a combination of two elementary operations (multiply by $11\neq0$ and add a multiple of another row), so it is perfectly licit and avoids working with fractions from the beginning. What **no** you can multiply by $11$ the Auxiliary Row $F_2$ and leave it modified.
+In step $F_3 \to 11F_3 + 6F_2$ the row that changes has been multiplied by $11$. It is a combination of two elementary operations (multiplying by $11\neq0$ and adding a multiple of another row), so it is perfectly legitimate and avoids working with fractions from the start. What you had better **not** do is use the same step to multiply the auxiliary row $F_2$ by $11$: although on its own that would be a valid operation, changing two rows at once is the easiest way to make mistakes.
 :::
 
-### Applet · Gauss method step by step {.unnumbered}
+### Applet · Gaussian elimination step by step {.unnumbered}
 
-Enter the system (one equation per line, with the format `2x+y-2z=7`; fractions like `3/4`, decimals with comma and equations with unknowns absent are allowed) and choose the working mode. In **automatic mode** the applet performs full staging and displays the extended matrix after each step along with the operation used, written in notation $F_i \to F_i - kF_j$. In **manual mode** it is you who decide at any given moment which operation to apply – swap two rows, multiply a row by a number or add a multiple of another – and the applet executes it and warns you if the operation is not valid or if it does not approach the target.
+Enter the system (one equation per line, in the format `2x+y-2z=7`; fractions such as `3/4`, decimals with a point and equations with missing unknowns are allowed) and choose the working mode. In **automatic mode** the applet carries out the whole reduction to echelon form and shows the augmented matrix after each step together with the operation used, written in the notation $F_i \to F_i - kF_j$. In **manual mode** you decide at each moment which operation to apply —swap two rows, multiply a row by a number or add a multiple of another row to it— and the applet performs it and warns you if the operation is not valid or if it does not bring you closer to the goal.
 
 ::: {#panel-gauss .applet-panel data-applet-sys="gauss"}
 :::
 
-Start in automatic mode with a simple system to see the whole script, and then go into manual mode: that’s where you really learn, because you have to decide which coefficient you want to cancel and calculate the multiplier yourself $k$. A good exercise is to try to row-reduce a system in as few operations as possible.
+Start in automatic mode with a simple system to see the whole procedure, and then move on to manual mode: that is where you really learn, because you have to decide which coefficient you want to cancel and work out the multiplier $k$ yourself. A good exercise is to try to bring a system to echelon form with as few operations as possible.
 
-## Null rows and incompatible rows
+## Zero rows and inconsistent rows
 
-Stepping does not always lead to a third equation of the type $C''z = D''$ with $C''\neq0$. There are two more outcomes, and they are as important as the first.
+When reducing to echelon form you do not always reach a third equation of the type $C''z = D''$ with $C''\neq0$. There are two more outcomes, and they are just as important as the first.
 
 ::: {.callout-important}
 ## Reading the last row
 
-- **Row with pivot**: $C''z = D''$ with $C''\neq 0$. There is a single value of $z$ and, going up, a single value of $y$ and $x$. The system is **consistent determined**.
-- **Null row**: $0x + 0y + 0z = 0$, i mean $0 = 0$. It is a certain but empty equality: that equation was **consequence** of the others and does not provide information. There are two useful equations left with three unknowns, so the system is **indeterminate consistent**, with infinite solutions.
-- **Incompatible row**: $0x+0y+0z = d$ with $d \neq 0$, that is $0 = d$. It is an equality **fake**: no threesome can fulfill it. The system is **inconsistent** and has no solution.
+- **Row with a pivot**: $C''z = D''$ with $C''\neq 0$. There is a unique value of $z$ and, working upwards, a unique value of $y$ and of $x$. The system is **consistent determinate**.
+- **Zero row**: $0x + 0y + 0z = 0$, that is, $0 = 0$. It is a true but empty equality: that equation was a **consequence** of the others and gives no information. Two useful equations in three unknowns remain, so the system is **consistent indeterminate**, with infinitely many solutions.
+- **Inconsistent row**: $0x+0y+0z = d$ with $d \neq 0$, that is, $0 = d$. It is a **false** equality: no triple can satisfy it. The system is **inconsistent** and has no solution.
 :::
 
-Behind this reading is a very concrete interpretation. A null row means that one of the equations in the statement was **redundant**: he repeated, perhaps in disguise, something that the others already said. An incompatible row means that the equations **contradict each other**: the statement asks for something impossible. In a real problem, the first usually indicates that a data was left over and the second that a data is wrongly taken.
+Behind this reading there is a very concrete interpretation. A zero row means that one of the equations in the statement was **redundant**: it repeated, perhaps in disguise, something the others already said. An inconsistent row means that the equations **contradict** each other: the statement asks for something impossible. In a real problem, the former usually indicates that one piece of data was superfluous and the latter that a piece of data was recorded wrongly.
 
 ::: {.callout-caution}
-## $0=0$ it’s not a mistake, and $0=5$ it’s not
+## $0=0$ is not a mistake, and neither is $0=5$
 
-When $0=0$ appears many students believe they have made a mistake and go back to look for the fault. There is no such thing: it is a legitimate result that means “infinite solutions”. And $0=5$ it is also not a calculation error: it is the way in which the method communicates to you that the system has no solution. The only thing to do in both cases is to **interpret** and write the conclusion.
+When $0=0$ appears, many students think they have made a mistake and go back to look for it. There is none: it is a legitimate result meaning “infinitely many solutions”. And $0=5$ is not a calculation error either: it is how the method tells you that the system has no solution. All you have to do in both cases is **interpret** it and write the conclusion.
 :::
 
-## Complete Example 2: Indeterminate consistent system
+## Worked example 2: consistent indeterminate system
 
 **Example 3.** Solve
 $$
@@ -283,13 +283,13 @@ x & + & 2y & + & 3z & = & 4 \\
 \right.
 $$
 
-**Null row: Indeterminate consistent system.** The third equation was the sum of the first two conveniently multiplied, and so it has disappeared. There are two equations with three unknowns left: leave one unknown free.
+**Zero row: consistent indeterminate system.** The third equation was a sum of suitable multiples of the first two, which is why it has disappeared. Two equations in three unknowns remain: one unknown has to be left free.
 
-**Writing the parametric solution.** The unknown that has no pivot is taken as parameter, in this case $z$, and is written $z = k$ with $k \in \mathbb{R}$. From the second equation:
+**Writing the parametric solution.** We take as parameter the unknown with no pivot, in this case $z$, and write $z = k$ with $k \in \mathbb{R}$. From the second equation:
 $$
 5y = 2 - 2k \;\Longrightarrow\; y = \dfrac{2-2k}{5} .
 $$
-From the first:
+From the first one:
 $$
 x = 4 - 3k - 2\cdot\dfrac{2-2k}{5} = \dfrac{20 - 15k - 4 + 4k}{5} = \dfrac{16 - 11k}{5} .
 $$
@@ -298,11 +298,11 @@ $$
 x = \dfrac{16-11k}{5}, \qquad y = \dfrac{2-2k}{5}, \qquad z = k, \qquad k \in \mathbb{R}.
 $$
 
-**Check with a specific value.** With $k = 1$: $x = 1$, $y = 0$, $z = 1$. In the original system: $1 + 0 + 3 = 4$; $-1 + 0 - 1 = -2$; $2 - 0 + 4 = 6$. Right. With $k = -2$: $x = \dfrac{38}{5}$, $y = \dfrac{6}{5}$, $z = -2$, which also meets the three equations.
+**Check with a specific value.** With $k = 1$: $x = 1$, $y = 0$, $z = 1$. In the original system: $1 + 0 + 3 = 4$; $-1 + 0 - 1 = -2$; $2 - 0 + 4 = 6$. Correct. With $k = -2$: $x = \dfrac{38}{5}$, $y = \dfrac{6}{5}$, $z = -2$, which also satisfies all three equations.
 
-Geometrically, the three planes share a line: all points of that line, and only they, are solutions.
+Geometrically, the three planes share a line: all the points of that line, and only those, are solutions.
 
-## Example 3: Inconsistent system
+## Worked example 3: inconsistent system
 
 **Example 4.** Solve and classify
 $$
@@ -315,7 +315,7 @@ $$
 \right.
 $$
 
-The third equation has coefficient $-1$ at $x$ and is also missing the $z$: it is the ideal candidate to head. Applico $F_1 \leftrightarrow F_3$:
+The third equation has coefficient $-1$ for $x$ and, besides, $z$ is missing from it: it is the ideal candidate to go on top. I apply $F_1 \leftrightarrow F_3$:
 $$
 \left\{
 \begin{array}{rcrcrcr}
@@ -346,55 +346,55 @@ $$
 0 = 5 .
 $$
 
-**Inconsistent row: the system has no solution.** And the reading is transparent: the last two equations say that the same expression $-5y+z$ is valid at once $-1$ and $4$, which is impossible. Geometrically, the three planes are cut two by two but have no common point.
+**Inconsistent row: the system has no solution.** And the reading is transparent: the last two equations say that the same expression $-5y+z$ equals both $-1$ and $4$, which is impossible. Geometrically, the three planes meet in pairs but have no common point.
 
 ::: {.callout-warning}
-## As soon as the contradiction appears, it ends
+## As soon as the contradiction appears, you are done
 
-If in the middle of the row-reduce you get $0 = 5$, do not continue to calculate or try to “clear $z$». The system is inconsistent and the answer is “no solution”. Write that conclusion and, if the statement asks for it, interpret it geometrically.
+If $0 = 5$ turns up in the middle of the reduction, do not carry on calculating or try to “isolate $z$”. The system is inconsistent and the answer is “it has no solution”. Write that conclusion and, if the question asks for it, interpret it geometrically.
 :::
 
-## Stepped shape and pivots
+## Echelon form and pivots
 
-It is worth naming what you get at the end of the process, because in the next section that vocabulary will be the basis of the discussion.
+It is worth naming what we obtain at the end of the process, because in the next section that vocabulary will be the basis of the discussion.
 
 ::: {.callout-note}
-## Pivot and row-reduced shape
+## Pivot and echelon form
 
-In an echelon system, the **pivot** of a row is the **first non-zero coefficient** from that row, reading from left to right.
+In a system in echelon form, the **pivot** of a row is the **first nonzero coefficient** of that row, reading from left to right.
 
-A system is in **stepped Shape** when:
+A system is in **echelon form** when:
 
-- the null rows, if any, are all at the end;
-- the pivot of each row is **narrowly more to the right** than that of the previous row.
+- zero rows, if any, are all at the bottom;
+- the pivot of each row is **strictly further to the right** than that of the previous row.
 
-The number of pivots coincides with the number of **truly independent** equations of the system, i.e. with the amount of non-redundant information it contains.
+In a consistent system, the number of pivots equals the number of **truly independent** equations in the system, that is, the amount of non-redundant information it contains.
 :::
 
-In Example 1, the echelon form had pivots at $x$, $y$ and $z$: three pivots and three unknowns, and so the solution was unique. In example 3 there were pivots in $x$ and $y$, but not in $z$: two pivots and three unknowns, and the unpivoted unknown, $z$, became the parameter. This correspondence is not accidental:
+In example 1, the echelon form had pivots for $x$, $y$ and $z$: three pivots and three unknowns, which is why the solution was unique. In example 3 there were pivots for $x$ and $y$, but not for $z$: two pivots and three unknowns, and the unknown without a pivot, $z$, became the parameter. This correspondence is no coincidence:
 
 ::: {.callout-important}
 ## Pivot unknowns and free unknowns
 
-In a consistent system, each unknown **with pivot** is determined; each unknown **without pivot** is **free** and is taken as a parameter. The number of parameters is
+In a consistent system, each unknown **with a pivot** is determined; each unknown **without a pivot** is **free** and is taken as a parameter. The number of parameters is
 $$
 \text{(number of unknowns)} - \text{(number of pivots)} ,
 $$
-and it's called **degrees of freedom** of the system.
+and is called the **degrees of freedom** of the system.
 :::
 
-### Applet · Stepped shape, pivots and special rows {.unnumbered}
+### Applet · Echelon form, pivots and special rows {.unnumbered}
 
-Write a system or an extended matrix and applet the step by marking in each step the **pivots** found, counting how many there are and pointing out prominently the **null rows** ($0=0$) and the **inconsistent rows** ($0=d$ with $d\neq0$) that appear. At the end it indicates how many unknowns have pivot, how many remain free and what conclusion is followed on the number of solutions.
+Enter a system or an augmented matrix and the applet reduces it to echelon form, marking at each step the **pivots** found, counting how many there are and highlighting the **zero rows** ($0=0$) and **inconsistent rows** ($0=d$ with $d\neq0$) as they appear. At the end it states how many unknowns have a pivot, how many are free and what conclusion follows about the number of solutions.
 
 ::: {#panel-escalonada .applet-panel data-applet-sys="escalonada"}
 :::
 
-A very revealing experiment: part of a system with a single solution and modifies **only the constant term** of the third equation. You will see that the system becomes inconsistent without changing any pivots. Then, in an indeterminate system, do the same: you will verify that there it is enough to touch a separate term to turn the null row into an inconsistent row. It is the difference between what the coefficients contribute and what the independent terms contribute.
+A very revealing experiment: start from a system with a unique solution and change **only the constant term** of the third equation. You will see that no pivot changes and the system is still consistent determinate: only the solution changes. Then do the same with an indeterminate system: you will find that there, changing one constant term is indeed enough to turn the zero row into an inconsistent row. That is the difference between what the coefficients contribute and what the constant terms contribute.
 
-## A variant: the Gauss-Jordan method
+## A variant: Gauss-Jordan elimination
 
-The Gaussian method leaves zeros **below** the pivots and ends with a backward substitution. If you continue the process by making zeros also **above** the pivots and divide each row by its pivot, you arrive at a system of the type
+Gaussian elimination leaves zeros **below** the pivots and ends with back substitution. If we carry on, also making zeros **above** the pivots and dividing each row by its pivot, we reach a system of the form
 $$
 \left\{
 \begin{array}{rcl}
@@ -404,60 +404,60 @@ z & = & r
 \end{array}
 \right.
 $$
-where the solution is read directly, without substituting anything. This variant is known as **gauss - Jordan method**.
+in which the solution is read off directly, without substituting anything. This variant is known as **Gauss-Jordan elimination**.
 
-Which one is best? By hand, for systems $3\times3$, the pure Gauss method is usually faster: backward substitution costs very little and avoids intermediate fractions. Gauss-Jordan is preferable when you have to solve many systems with the same coefficients or when working with a computer, where systematicity matters more than the number of accounts.
+Which one is better? By hand, for $3\times3$ systems, plain Gaussian elimination is usually faster: back substitution costs very little and avoids intermediate fractions. Gauss-Jordan is convenient when you want to read the solution off directly and, later on, for computing the inverse of a matrix. Computer programs, on the other hand, usually solve systems with versions of Gaussian elimination, because it needs fewer operations.
 
 ::: {.callout-tip}
 ## A method with two thousand years of history
 
-The orderly removal of unknowns is described in a Chinese treatise more than two millennia ago, where coefficients were placed with rods on a board in columns and columns were subtracted from each other exactly as rows are subtracted here. In Europe, the procedure spread at the beginning of the 19th century linked to astronomical and geodetic calculations, where large systems had to be adjusted from observations with error, and hence took the name with which it is studied today.
+The orderly elimination of unknowns is described in a Chinese treatise more than two thousand years old, where the coefficients were laid out in columns with rods on a board and columns were subtracted from one another exactly as rows are subtracted here. In Europe, elimination was already known in the eighteenth century; in the early nineteenth it gained prominence in astronomical and geodetic calculations, where large systems had to be fitted to observations containing errors, and from that use, through Gauss’s notation, it took the name under which it is studied today.
 
-The striking thing is that the algorithm has not changed: the routine that solves linear systems within a spreadsheet, a statistical program or the recommendation engine of a digital platform is, with technical optimizations, this same row reduction. To learn it by hand with three unknowns is to learn what then runs with thousands.
+The remarkable thing is that the idea is still very much alive: many programs that solve linear systems, from a spreadsheet to an engineering simulator, use refined versions of this very reduction to echelon form. Learning it by hand with three unknowns means learning what is later run with thousands.
 :::
 
-## Frequent errors
+## Common mistakes
 
-1. **Do not align unknowns in columns.** If an equation comes as $3x = 2y - 1$, rewrite it as $3x - 2y + 0z = -1$ before you start. Escalating with messy columns guarantees disaster.
-2. **Forget the null coefficients.** In $-x - y = 1$ the coefficient of $z$ is $0$, and that column exists. Skipping it displaces all accounts.
-3. **Apply the operation to the wrong row.**$F_3 \to F_3 - 2F_1$ modifies $F_3$; $F_1$ remains **equal**. Modifying the auxiliary also breaks the equivalence.
-4. **Touch the first row again in the third step.** Removing the $y$ from the third equation can only use the second and third rows; if you mix the first, the $x$ reappears.
-5. **Sign errors when subtracting.** $F_3 \to F_3 - F_2$ rest **all** the terms, including the independent and with their sign: $1 - 7 = -6$, no $1 + 7$.
-6. **Multiply by zero.**$F_2 \to 0\cdot F_2$ is forbidden: it is not a valid transformation.
-7. **Interpreting $0=0$ as error.** It is a null row y means infinite solutions.
-8. **Interpret $0=d$ as "$z=0$".** No: $0z = 5$ has no solution, does not give $z=0$. That confusion turns an inconsistent system into an invented answer.
-9. **Give the SCI solution as if it were unique.** The solution must be written **parametric** complete, with the parameter and its path, not a loose point.
-10. **Check on the echelon system instead of the original.** If you have been wrong to row-reduce, the echelon system will be consistent with itself and you will not detect anything. The check is valid only in the starting equations.
+1. **Not lining up the unknowns in columns.** If an equation comes as $3x = 2y - 1$, rewrite it as $3x - 2y + 0z = -1$ before starting. Reducing with the columns out of order guarantees disaster.
+2. **Forgetting the zero coefficients.** In $-x - y = 1$ the coefficient of $z$ is $0$, and that column exists. Skipping it shifts all the calculations.
+3. **Applying the operation to the wrong row.** $F_3 \to F_3 - 2F_1$ changes $F_3$; $F_1$ stays **the same**. Changing the auxiliary row too in the same step can break the equivalence.
+4. **Touching the first row again in the third step.** When eliminating $y$ from the third equation, only the second and third rows may be used; if the first one is mixed in, $x$ reappears.
+5. **Sign errors when subtracting.** $F_3 \to F_3 - F_2$ subtracts **all** the terms, including the constant one, with its sign: $1 - 7 = -6$, not $1 + 7$.
+6. **Multiplying by zero.** $F_2 \to 0\cdot F_2$ is forbidden: it is not a valid transformation.
+7. **Reading $0=0$ as an error.** It is a zero row and means infinitely many solutions.
+8. **Reading $0=d$ as “$z=0$”.** No: $0z = 5$ has no solution; it does not give $z=0$. That confusion turns an inconsistent system into an invented answer.
+9. **Giving the solution of an SCI as if it were unique.** Write the complete **parametric** solution, with the parameter and its range of values, not an isolated point.
+10. **Checking in the echelon system instead of the original one.** If you made a mistake while reducing, the echelon system will agree with itself and you will not detect anything. The check only counts in the starting equations.
 
-## Summary of paragraph
+## Section summary
 
-- Two systems are **equivalents** if they have the same solutions. The Gaussian method produces increasingly simple equivalent systems.
-- The **elementary operations by rows** there are three: $F_i \leftrightarrow F_j$, $F_i \to k F_i$ with $k \neq 0$, and $F_i \to F_i + kF_j$ with $i \neq j$. Only the indicated row is modified; the auxiliary row is retained.
-- It is forbidden to multiply one row by $0$ and it is forbidden to substitute two rows at a time for mutual combinations.
-- **Algorithm** consists of placing a comfortable pivot equation above, making zeros in the first column, making a zero in the second column without touching the first row again y to solve for **backward substitution**.
-- If the multipliers come out fractional, you can use $F_3 \to a F_3 + b F_2$ with the least common multiple, just like in the reduction method.
-- The **last Row** decides: non-zero pivot $\Rightarrow$ **SCD**; **null row** $0=0$ $\Rightarrow$ **SCI**; **row incompatible** $0=d$ with $d\neq0$ $\Rightarrow$ **YES**.
-- A null row indicates a **redundant** equation; an incompatible row indicates **contradictory** equations.
-- The **pivot** of a row is its first nonzero coefficient. Pivot unknowns are determined; the **free unknowns** are taken as parameters, and their number is the **degrees of freedom**.
-- In one **SCI** the solution is written in **parametric shape**, with $z = k$ (or the free unknown that corresponds) and the others depending on $k$.
-- The **gauss - Jordan method** it extends the process until it leaves the written solution directly, making zeros also above the pivots.
-- The final check is always done on the **original system**.
+- Two systems are **equivalent** if they have the same solutions. Gaussian elimination produces equivalent systems that get simpler and simpler.
+- There are three **elementary row operations**: $F_i \leftrightarrow F_j$, $F_i \to k F_i$ with $k \neq 0$, and $F_i \to F_i + kF_j$ with $i \neq j$. Only the indicated row changes; the auxiliary one is kept.
+- It is forbidden to multiply a row by $0$, and it is forbidden to replace two rows at once with combinations of each other.
+- The **algorithm** consists of putting on top an equation with a convenient pivot, making zeros in the first column, making a zero in the second column without touching the first row again, and solving by **back substitution**.
+- If the multipliers come out as fractions, you can use $F_3 \to a F_3 + b F_2$ with the least common multiple, just as in the elimination method.
+- The **last row** decides: nonzero pivot $\Rightarrow$ **SCD**; **zero row** $0=0$ $\Rightarrow$ **SCI**; **inconsistent row** $0=d$ with $d\neq0$ $\Rightarrow$ **SI**.
+- A zero row indicates a **redundant** equation; an inconsistent row indicates **contradictory** equations.
+- The **pivot** of a row is its first nonzero coefficient. Unknowns with a pivot are determined; the **free unknowns** are taken as parameters, and their number is the number of **degrees of freedom**.
+- In an **SCI** the solution is written in **parametric form**, with $z = k$ (or whichever unknown is free) and the others in terms of $k$.
+- **Gauss-Jordan elimination** extends the process until the solution is written out directly, also making zeros above the pivots.
+- The final check is always made in the **original system**.
 
 ## Proposed exercises
 
-**1 (basic).** Write what elementary operation has been applied in each case and say if it is valid: a) go from $F_2: 2x+4y=6$ to $F_2: x+2y=3$; b) go from $F_2: 2x+y=5$ to $F_2: 0=0$ multiplying by $0$; c) exchange $F_1$ and $F_3$.
+**1 (basic).** Write down which elementary operation has been applied in each case and say whether it is valid: a) going from $F_2: 2x+4y=6$ to $F_2: x+2y=3$; b) going from $F_2: 2x+y=5$ to $F_2: 0=0$ by multiplying by $0$; c) swapping $F_1$ and $F_3$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-a) $F_2 \to \dfrac{1}{2}F_2$. **Valid**: has been multiplied by $\dfrac{1}{2} \neq 0$.
+a) $F_2 \to \dfrac{1}{2}F_2$. **Valid**: it has been multiplied by $\dfrac{1}{2} \neq 0$.
 
-b) $F_2 \to 0\cdot F_2$. **Invalid**: multiply by zero destroys the equation and can add solutions.
+b) $F_2 \to 0\cdot F_2$. **Not valid**: multiplying by zero destroys the equation and can add solutions.
 
-c) $F_1 \leftrightarrow F_3$. **Valid**: The order of the equations is irrelevant.
+c) $F_1 \leftrightarrow F_3$. **Valid**: the order of the equations is irrelevant.
 :::
 
-**2 (basic).** Solve for Gauss $\{x+y+z=2,\ 3x-y=1,\ 5x+7y-3z=3\}$, writing each elementary operation you apply.
+**2 (basic).** Solve by Gaussian elimination $\{x+y+z=2,\ 3x-y=1,\ 5x+7y-3z=3\}$, writing down each elementary operation you apply.
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -472,26 +472,26 @@ x & + & y & + & z & = & 2 \\
 \end{array}
 \right.
 $$
-Now $F_3 \to 2F_3 + F_2$: $4y - 4y = 0$; $-16z - 3z = -19z$; $-14 - 5 = -19$. It is $-19z = -19$, then $z = 1$.
+Now $F_3 \to 2F_3 + F_2$: $4y - 4y = 0$; $-16z - 3z = -19z$; $-14 - 5 = -19$. We are left with $-19z = -19$, so $z = 1$.
 
-Substituting: $-4y - 3 = -5 \Rightarrow -4y = -2 \Rightarrow y = \dfrac{1}{2}$. Y $x = 2 - \dfrac{1}{2} - 1 = \dfrac{1}{2}$.
+Substituting: $-4y - 3 = -5 \Rightarrow -4y = -2 \Rightarrow y = \dfrac{1}{2}$. And $x = 2 - \dfrac{1}{2} - 1 = \dfrac{1}{2}$.
 
-Solution: $\left(\dfrac{1}{2}, \dfrac{1}{2}, 1\right)$. Check: $\dfrac{1}{2}+\dfrac{1}{2}+1=2$; $\dfrac{3}{2}-\dfrac{1}{2}=1$; $\dfrac{5}{2}+\dfrac{7}{2}-3=3$. Right.
+Solution: $\left(\dfrac{1}{2}, \dfrac{1}{2}, 1\right)$. Check: $\dfrac{1}{2}+\dfrac{1}{2}+1=2$; $\dfrac{3}{2}-\dfrac{1}{2}=1$; $\dfrac{5}{2}+\dfrac{7}{2}-3=3$. Correct.
 :::
 
-**3 (basic).** Unsolved classification: row reduction three systems has reached the third rows $7z = 14$, $0 = 0$ and $0 = -3$. What kind is each one?
+**3 (basic).** Classify without finishing the solution: reducing three systems whose first two rows have pivots for $x$ and $y$, we reached the third rows $7z = 14$, $0 = 0$ and $0 = -3$. What type is each one?
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-$7z = 14$: non-zero pivot, **determined consistent**.
+$7z = 14$: nonzero pivot, **consistent determinate**.
 
-$0 = 0$: null row, **indeterminate consistent** with a parameter.
+$0 = 0$: zero row, **consistent indeterminate** with one parameter.
 
-$0 = -3$: incompatible row, **incompatible**, unsolved.
+$0 = -3$: inconsistent row, **inconsistent**, no solution.
 :::
 
-**4 (medium).** Solve $\{x - y - 4z = -1,\ 2x + y - 3z = 0,\ x + 2y + 3z = 1\}$.
+**4 (intermediate).** Solve $\{x - y - 4z = -1,\ 2x + y - 3z = 0,\ x + 2y + 3z = 1\}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -502,49 +502,49 @@ $F_3 \to F_3 - F_2$: $2z = 0 \Rightarrow z = 0$.
 
 Then $3y = 2 \Rightarrow y = \dfrac{2}{3}$, and $x = -1 + y + 4z = -1 + \dfrac{2}{3} = -\dfrac{1}{3}$.
 
-Solution: $\left(-\dfrac{1}{3}, \dfrac{2}{3}, 0\right)$. Check in the third original equation: $-\dfrac{1}{3} + \dfrac{4}{3} + 0 = 1$. Right.
+Solution: $\left(-\dfrac{1}{3}, \dfrac{2}{3}, 0\right)$. Check in the original third equation: $-\dfrac{1}{3} + \dfrac{4}{3} + 0 = 1$. Correct.
 :::
 
-**5 (medium).** Solve and classify $\{x + y - z = 1,\ 2x + 3y - z = 4,\ 3x + 4y - 2z = 6\}$.
+**5 (intermediate).** Solve and classify $\{x + y - z = 1,\ 2x + 3y - z = 4,\ 3x + 4y - 2z = 6\}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
 $F_2 \to F_2 - 2F_1$: $y + z = 2$. $F_3 \to F_3 - 3F_1$: $y + z = 3$.
 
-$F_3 \to F_3 - F_2$: $0 = 1$. **Incompatible row**.
+$F_3 \to F_3 - F_2$: $0 = 1$. **Inconsistent row**.
 
-The system is **inconsistent**: it has no solution. The second and third planes require that $y+z$ be valid at the same time $2$ and $3$.
+The system is **inconsistent**: it has no solution. The second and third rows, once transformed, require $y+z$ to equal both $2$ and $3$.
 :::
 
-**6 (medium).** Solve the homogeneous system $\{x + y + 2z = 0,\ 2x + 5y - 6z = 0,\ 3x + 4y + z = 0\}$ and say whether it has solutions other than trivial.
+**6 (intermediate).** Solve the homogeneous system $\{x + y + 2z = 0,\ 2x + 5y - 6z = 0,\ 3x + 4y + z = 0\}$ and say whether it has solutions other than the trivial one.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
 $F_2 \to F_2 - 2F_1$: $3y - 10z = 0$. $F_3 \to F_3 - 3F_1$: $y - 5z = 0$.
 
-Exchange $F_2 \leftrightarrow F_3$ to have pivot $1$: the second row is $y - 5z = 0$ and the third $3y - 10z = 0$. With $F_3 \to F_3 - 3F_2$: $5z = 0 \Rightarrow z = 0$.
+I swap $F_2 \leftrightarrow F_3$ to get pivot $1$: the second row is $y - 5z = 0$ and the third one $3y - 10z = 0$. With $F_3 \to F_3 - 3F_2$: $5z = 0 \Rightarrow z = 0$.
 
-Then $y = 0$ and $x = 0$. The **single** the solution is trivial $(0,0,0)$: the system is **determined consistent**.
+Then $y = 0$ and $x = 0$. The **only** solution is the trivial one $(0,0,0)$: the system is **consistent determinate**.
 
-Note that in a homogeneous system the independent terms are zero and **remain zero** after any elementary operation: an inconsistent row can never appear.
+Notice that in a homogeneous system the constant terms are zero and **remain zero** after any elementary operation: an inconsistent row can never appear.
 :::
 
-**7 (medium).** Solve $\{x + 4y - z = 2,\ 3x - y + z = 1,\ -2x + y - z = 0\}$.
+**7 (intermediate).** Solve $\{x + 4y - z = 2,\ 3x - y + z = 1,\ -2x + y - z = 0\}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
 $F_2 \to F_2 - 3F_1$: $-13y + 4z = -5$. $F_3 \to F_3 + 2F_1$: $9y - 3z = 4$.
 
-The coefficients $9$, $-3$ and $4$ have no common factor, so the third row cannot be simplified; I turn to the least common multiple with $F_3 \to 13F_3 + 9F_2$: $117y - 117y = 0$; $-39z + 36z = -3z$; $52 - 45 = 7$. Remains $-3z = 7 \Rightarrow z = -\dfrac{7}{3}$.
+The coefficients $9$, $-3$ and $4$ have no common factor, so the third row cannot be simplified; I use the least common multiple with $F_3 \to 13F_3 + 9F_2$: $117y - 117y = 0$; $-39z + 36z = -3z$; $52 - 45 = 7$. We are left with $-3z = 7 \Rightarrow z = -\dfrac{7}{3}$.
 
-From the second: $-13y = -5 - 4z = -5 + \dfrac{28}{3} = \dfrac{13}{3} \Rightarrow y = -\dfrac{1}{3}$.
+From the second one: $-13y = -5 - 4z = -5 + \dfrac{28}{3} = \dfrac{13}{3} \Rightarrow y = -\dfrac{1}{3}$.
 
-From the first: $x = 2 - 4y + z = 2 + \dfrac{4}{3} - \dfrac{7}{3} = 1$.
+From the first one: $x = 2 - 4y + z = 2 + \dfrac{4}{3} - \dfrac{7}{3} = 1$.
 
-Solution: $\left(1, -\dfrac{1}{3}, -\dfrac{7}{3}\right)$. Consistent system determined.
+Solution: $\left(1, -\dfrac{1}{3}, -\dfrac{7}{3}\right)$. Consistent determinate system.
 :::
 
 **8 (advanced).** Solve and express the solution in parametric form: $\{x + y + z = 3,\ 2x - y + z = 3,\ 3x + 0y + 2z = 6\}$.
@@ -554,55 +554,55 @@ Solution: $\left(1, -\dfrac{1}{3}, -\dfrac{7}{3}\right)$. Consistent system dete
 
 $F_2 \to F_2 - 2F_1$: $-3y - z = -3$. $F_3 \to F_3 - 3F_1$: $-3y - z = -3$.
 
-$F_3 \to F_3 - F_2$: $0 = 0$. **Null row: Indeterminate consistent system.**
+$F_3 \to F_3 - F_2$: $0 = 0$. **Zero row: consistent indeterminate system.**
 
-There are pivots in $x$ and $y$; the free unknown is $z$. Tomo $z = k$.
+There are pivots for $x$ and $y$; the free unknown is $z$. I take $z = k$.
 
-From the second: $-3y = -3 + k \Rightarrow y = \dfrac{3-k}{3} = 1 - \dfrac{k}{3}$.
+From the second one: $-3y = -3 + k \Rightarrow y = \dfrac{3-k}{3} = 1 - \dfrac{k}{3}$.
 
-From the first: $x = 3 - y - z = 3 - 1 + \dfrac{k}{3} - k = 2 - \dfrac{2k}{3}$.
+From the first one: $x = 3 - y - z = 3 - 1 + \dfrac{k}{3} - k = 2 - \dfrac{2k}{3}$.
 
-General solution: $x = 2 - \dfrac{2k}{3}$, $y = 1 - \dfrac{k}{3}$, $z = k$, with $k \in \mathbb{R}$. One degree of freedom: the three planes share a straight line.
+General solution: $x = 2 - \dfrac{2k}{3}$, $y = 1 - \dfrac{k}{3}$, $z = k$, with $k \in \mathbb{R}$. One degree of freedom: the three planes share a line.
 
-Check with $k=3$: $(0,0,3)$, that meets $0+0+3=3$, $0-0+3=3$ and $0+0+6=6$.
+Check with $k=3$: $(0,0,3)$, which satisfies $0+0+3=3$, $0-0+3=3$ and $0+0+6=6$.
 :::
 
-**9 (advanced).** When you solve for Gauss a system $3\times3$ you get to the echelon form with rows $x - 2y + z = 1$, $3y - 2z = 0$ and $0 = 0$. How many pivots are there? How many degrees of freedom? Write the general solution.
+**9 (advanced).** Solving a $3\times3$ system by Gaussian elimination, we reach the echelon form with rows $x - 2y + z = 1$, $3y - 2z = 0$ and $0 = 0$. How many pivots are there? How many degrees of freedom? Write the general solution.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-There is **two pivots**: the $1$ of the $x$ in the first row and the $3$ of the $y$ in the second. The third row is null.
+There are **two pivots**: the $1$ of $x$ in the first row and the $3$ of $y$ in the second one. The third row is zero.
 
 Degrees of freedom $= 3 - 2 = 1$. The free unknown is $z$.
 
-With $z = k$: of the second, $y = \dfrac{2k}{3}$; of the first, $x = 1 + 2y - z = 1 + \dfrac{4k}{3} - k = 1 + \dfrac{k}{3}$.
+With $z = k$: from the second one, $y = \dfrac{2k}{3}$; from the first one, $x = 1 + 2y - z = 1 + \dfrac{4k}{3} - k = 1 + \dfrac{k}{3}$.
 
 Solution: $x = 1 + \dfrac{k}{3}$, $y = \dfrac{2k}{3}$, $z = k$, $k \in \mathbb{R}$.
 :::
 
-**10 (advanced).** Find the value of $a$ to make the system $\{x + y + z = 1,\ 2x + 3y + z = 4,\ 3x + 4y + az = 5\}$ inconsistent.
+**10 (advanced).** Is there any value of $a$ for which the system $\{x + y + z = 1,\ 2x + 3y + z = 4,\ 3x + 4y + az = 5\}$ is inconsistent? Justify your answer.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
 $F_2 \to F_2 - 2F_1$: $y - z = 2$. $F_3 \to F_3 - 3F_1$: $y + (a-3)z = 2$.
 
-$F_3 \to F_3 - F_2$: $(a-3+1)z = 0$, i.e $(a-2)z = 0$.
+$F_3 \to F_3 - F_2$: $(a-3+1)z = 0$, that is, $(a-2)z = 0$.
 
-If $a \neq 2$, there is pivot and the system is consistent determined ($z=0$, $y=2$, $x=-1$).
+If $a \neq 2$, there is a pivot and the system is consistent determinate ($z=0$, $y=2$, $x=-1$).
 
-If $a = 2$, the last row is $0 = 0$: row **null**, system **consistent indeterminate**.
+If $a = 2$, the last row is $0 = 0$: **zero** row, **consistent indeterminate** system.
 
-Conclusion: **There is no value of $a$** that makes the system inconsistent. The constant term of the third row is always nullified, so an incompatible row can never appear. If instead of $5$ the third constant term were $6$, the last row would be $(a-2)z = 1$ and the system would be inconsistent for $a = 2$.
+Conclusion: **there is no value of $a$** that makes the system inconsistent. The constant term of the third row always vanishes, so an inconsistent row can never appear. If the third constant term were $6$ instead of $5$, the last row would be $(a-2)z = 1$ and the system would indeed be inconsistent for $a = 2$.
 :::
 
-**11 (advanced).** Design a system $3\times3$ it is an inconsistent equation in which the three equations are distinct and neither is a multiple of another. Explain how you built it.
+**11 (advanced).** Design your own inconsistent $3\times3$ system in which the three equations are different and none is a multiple of another. Explain how you built it.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-It is sufficient that the first member of the third equation is the sum of the first two and the constant term **is not** the sum of its own. For example:
+It is enough for the left-hand side of the third equation to be the sum of the first two left-hand sides while its constant term is **not** the sum of theirs. For example:
 $$
 \left\{
 \begin{array}{rcrcrcr}
@@ -612,7 +612,7 @@ x & - & y & + & 2z & = & 3 \\
 \end{array}
 \right.
 $$
-Here $F_3$ has for coefficients the sum of those of $F_1$ and $F_2$ ($2$, $0$, $3$), but the constant term should be $1+3=4$ and is worth $7$.
+Here the coefficients of $F_3$ are the sum of those of $F_1$ and $F_2$ ($2$, $0$, $3$), but its constant term should be $1+3=4$ and it is $7$.
 
-After row reduction, $F_3 \to F_3 - F_1 - F_2$ leaves $0 = 3$: row incompatible. No equation is a multiple of another, and yet the system has no solution. Geometrically, the three planes form a triangular prism.
+When reducing, $F_3 \to F_3 - F_1 - F_2$ leaves $0 = 3$: an inconsistent row. No equation is a multiple of another and yet the system has no solution. Geometrically, the three planes form a triangular prism.
 :::

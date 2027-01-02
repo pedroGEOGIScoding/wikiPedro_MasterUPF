@@ -2206,8 +2206,8 @@
         C.radio2 = r2;
         C.radio = Math.sqrt(Math.max(0, numF(r2)));
         C.param = { cx: numF(cx), cy: numF(cy), r: C.radio };
-        C.tex = '\\left(x' + (pos(cx) ? ' - ' + fTex(cx) : (cero(cx) ? '' : ' + ' + fTex(absF(cx)))) + '\\right)^{2} + ' +
-          '\\left(y' + (pos(cy) ? ' - ' + fTex(cy) : (cero(cy) ? '' : ' + ' + fTex(absF(cy)))) + '\\right)^{2} = ' + fTex(r2);
+        C.tex = (cero(cx) ? 'x^{2}' : '\\left(x' + (pos(cx) ? ' - ' + fTex(cx) : ' + ' + fTex(absF(cx))) + '\\right)^{2}') + ' + ' +
+          (cero(cy) ? 'y^{2}' : '\\left(y' + (pos(cy) ? ' - ' + fTex(cy) : ' + ' + fTex(absF(cy))) + '\\right)^{2}') + ' = ' + fTex(r2);
       } else if (pos(razon)) {
         C.tipo = 'elipse';
       } else {
@@ -2215,6 +2215,7 @@
       }
     } else if (!cero(B2) && cero(A2) && cero(C2)) {
       C.tipo = 'hiperbola';
+      if (cero(D1) && cero(E1)) C.tex = 'xy = ' + fTex(Ff.opuesto().entre(B2));
       C.f = function (x) {
         var den = numF(B2) * x + numF(E1);
         if (Math.abs(den) < 1e-12) return NaN;
@@ -2341,6 +2342,15 @@
       }
       if (sirve) {
         var Pl = mpSub(c1.poly, mpScale(c2.poly, k));
+        if (mpEsCero(Pl)) return coincidentes(c1, c2, pasos);
+        if (mpGrado(Pl) === 0) {
+          pasos.push({
+            desc: 'Las dos ecuaciones tienen la misma parte cuadrática y, al restarlas, queda una igualdad ' +
+              'numérica falsa: el sistema no tiene solución.',
+            tex: mpTex(Pl, ['x', 'y']) + ' \\neq 0'
+          });
+          return remata([], c1, c2, pasos, null);
+        }
         if (mpGrado(Pl) <= 1 && !mpEsCero(Pl)) {
           lin = curvaDePoly(Pl, 'ecuación obtenida al restar');
           otra = c2; cual = 0;
@@ -2362,13 +2372,19 @@
           });
           return remataIgualacion(P, f1, c1, c2, pasos);
         }
-        throw Error('No sé resolver a mano este sistema no lineal. En este tema se combinan: una recta con una ' +
-          'parábola, una recta con una circunferencia, una recta con una hipérbola xy = k, dos circunferencias, ' +
-          'o dos funciones del tipo y = f(x). Escribe las ecuaciones así: «y=x^2-1» y «y=2x+2».');
+        var especial = conHiperbolaXY(c1, c2, pasos) || conReduccion(c1, c2, pasos);
+        if (especial) return especial;
+        throw Error('No sé resolver este sistema no lineal. El applet combina: una recta con una parábola, una ' +
+          'circunferencia o una hipérbola; dos circunferencias; dos funciones y = f(x); dos curvas en las que se ' +
+          'pueda eliminar un cuadrado, como x^2+y^2=13 y x^2-y^2=5; y la hipérbola xy = k con una circunferencia ' +
+          'centrada en el origen. Escribe las ecuaciones así: «y=x^2-1» y «y=2x+2».');
       }
     }
 
     var la = lin.coef.x, lb = lin.coef.y, lk = lin.coef.k;
+    if (cero(la) && cero(lb)) {
+      throw Error('Una de las ecuaciones se queda sin incógnitas. Escribe dos ecuaciones que contengan x o y.');
+    }
     var soluciones = [], sol, tipoSis = 'finitas';
     if (!cero(lb)) {
       /* y = (-k - a x)/b */
@@ -2430,6 +2446,129 @@
       pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: sol,
       sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
     };
+  }
+  /* Las dos ecuaciones describen la misma curva */
+  function coincidentes(c1, c2, pasos) {
+    pasos.push({ desc: textoSoluciones([], 'infinitas'), tex: c1.tex });
+    return {
+      pasos: pasos, soluciones: [], tipo: 'infinitas', curvas: [c1, c2], uni: null,
+      sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
+    };
+  }
+  function remata(soluciones, c1, c2, pasos, uni) {
+    var tipoSis = soluciones.length ? 'finitas' : 'ninguna';
+    pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
+    return {
+      pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: uni,
+      sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
+    };
+  }
+  /* ±√w para un número racional w ≥ 0 */
+  function raicesDe(w) {
+    if (cero(w)) return [numRac(w)];
+    var n = Number(w.n), d = Number(w.d);
+    return [numIrr(new S.Irr(0, -1, n * d, d)), numIrr(new S.Irr(0, 1, n * d, d))];
+  }
+  /* k/x, exacto si x es racional o de la forma (p + q√r)/s */
+  function cocienteK(K, N) {
+    if (N.frac) return numRac(K.entre(N.frac));
+    if (N.irr) {
+      var ir = N.irr, kn = Number(K.n), kd = Number(K.d);
+      return numIrr(new S.Irr(kn * ir.s * ir.p, -kn * ir.s * ir.q, ir.r, kd * (ir.p * ir.p - ir.q * ir.q * ir.r)));
+    }
+    return numAprox(numF(K) / N.val);
+  }
+  /* Hipérbola xy = K con una curva sin término xy: se sustituye y = K/x */
+  function conHiperbolaXY(c1, c2, pasos) {
+    function esXY(C) {
+      var q = C.coef;
+      return cero(q.x2) && cero(q.y2) && cero(q.x) && cero(q.y) && !cero(q.xy) && !cero(q.k);
+    }
+    var H = esXY(c1) ? c1 : (esXY(c2) ? c2 : null);
+    if (!H) return null;
+    var Q = H === c1 ? c2 : c1, q = Q.coef;
+    if (!cero(q.xy)) return null;
+    var K = H.coef.k.opuesto().entre(H.coef.xy);
+    var P = S.pRecorta([q.y2.por(K).por(K), q.y.por(K), q.k, q.x, q.x2]);
+    while (P.length > 1 && cero(P[0])) P = P.slice(1);          /* x = 0 no vale */
+    var par = P.every(function (c, i) { return i % 2 === 0 || cero(c); });
+    var xs = [], uni = null;
+    var PZ = par && S.pGrado(P) === 4 ? [P[0], P[2], P[4]] : null;
+    if (!PZ && S.pGrado(P) > 2 && S.pGrado(S.raicesRacionales(P).resto) > 2) return null;
+    pasos.push({
+      desc: 'Despejamos $y$ en la hipérbola (con $x \\neq 0$).',
+      tex: 'y = \\dfrac{' + fTex(K) + '}{x}'
+    });
+    pasos.push({
+      desc: 'Sustituimos en la otra ecuación y quitamos denominadores: queda una ecuación con una sola incógnita.',
+      tex: S.pTex(P, 'x') + ' = 0'
+    });
+    if (PZ) {
+      var sz = solUni(PZ);
+      pasos.push({
+        desc: 'Es una ecuación bicuadrada: con el cambio $z = x^2$ queda una ecuación de segundo grado, ' +
+          'y solo sirven los valores $z > 0$.',
+        tex: S.pTex(PZ, 'z') + ' = 0'
+      });
+      sz.raices.forEach(function (z) {
+        if (!(z.val > 0)) return;
+        if (z.frac) xs = xs.concat(raicesDe(z.frac));
+        else xs.push(numAprox(-Math.sqrt(z.val)), numAprox(Math.sqrt(z.val)));
+      });
+      xs.sort(function (u, v) { return u.val - v.val; });
+    } else {
+      uni = solUni(P);
+      xs = uni.raices.filter(function (r, i, a) { return !i || Math.abs(r.val - a[i - 1].val) > 1e-12; });
+    }
+    return remata(xs.map(function (x) { return parSol(x, cocienteK(K, x)); }), c1, c2, pasos, uni);
+  }
+  /* Dos curvas sin término xy y sin término lineal en una incógnita: se elimina su cuadrado */
+  function conReduccion(c1, c2, pasos) {
+    var a = c1.coef, b = c2.coef;
+    if (!cero(a.xy) || !cero(b.xy)) return null;
+    var v, u;
+    if (cero(a.y) && cero(b.y) && (!cero(a.y2) || !cero(b.y2))) { u = 'y'; v = 'x'; }
+    else if (cero(a.x) && cero(b.x) && (!cero(a.x2) || !cero(b.x2))) { u = 'x'; v = 'y'; }
+    else return null;
+    var cu = u + '2', cv = v + '2';
+    var P = S.pRecorta([
+      b[cu].por(a.k).menos(a[cu].por(b.k)),
+      b[cu].por(a[v]).menos(a[cu].por(b[v])),
+      b[cu].por(a[cv]).menos(a[cu].por(b[cv]))
+    ]);
+    if (S.pEsCero(P)) return coincidentes(c1, c2, pasos);
+    if (negat(P[P.length - 1])) P = P.map(function (c) { return c.opuesto(); });
+    pasos.push({
+      desc: 'Combinamos las dos ecuaciones por reducción para eliminar $' + u + '^2$.',
+      tex: S.pTex(P, v) + ' = 0'
+    });
+    var C = !cero(a[cu]) && cero(a[cv]) ? a
+      : (!cero(b[cu]) && cero(b[cv]) ? b : (!cero(a[cu]) ? a : b));
+    var sol = solUni(P), soluciones = [];
+    pasos.push({
+      desc: 'Para cada valor de $' + v + '$ despejamos $' + u + '^2$ en una ecuación; ' +
+        'solo hay solución si sale un número mayor o igual que $0$.',
+      tex: u + '^2 = ' + S.pTex(S.pRecorta([C.k, C[v], C[cv]].map(function (c) {
+        return c.opuesto().entre(C[cu]);
+      })), v)
+    });
+    sol.raices.forEach(function (t, i) {
+      if (i && Math.abs(t.val - sol.raices[i - 1].val) < 1e-12) return;
+      var us = [];
+      if (t.frac || (t.irr && t.irr.p === 0 && cero(C[v]))) {
+        var t2 = t.frac ? t.frac.por(t.frac)
+          : new Frac(BigInt(t.irr.q * t.irr.q * t.irr.r), BigInt(t.irr.s * t.irr.s));
+        var lineal = t.frac ? C[v].por(t.frac) : F0();
+        var w = C[cv].por(t2).mas(lineal).mas(C.k).opuesto().entre(C[cu]);
+        if (!negat(w)) us = raicesDe(w);
+      } else {
+        var wn = -(numF(C[cv]) * t.val * t.val + numF(C[v]) * t.val + numF(C.k)) / numF(C[cu]);
+        if (Math.abs(wn) < 1e-12) us = [numAprox(0)];
+        else if (wn > 0) us = [numAprox(-Math.sqrt(wn)), numAprox(Math.sqrt(wn))];
+      }
+      us.forEach(function (w1) { soluciones.push(v === 'x' ? parSol(t, w1) : parSol(w1, t)); });
+    });
+    return remata(soluciones, c1, c2, pasos, sol);
   }
   function evalNumFlot(p, x) {
     var v = 0, i;

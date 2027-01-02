@@ -750,7 +750,7 @@
       var items = [{ type: 'fn', f: f, color: '#2a76dd' }];
 
       runs.forEach(function (r) {
-        if (verD) items.push({ type: 'seg', x1: r.a, y1: 0, x2: r.b, y2: 0, color: '#2a9d8f', width: 10 });
+        if (verD) items.push({ type: 'seg', x1: r.a, y1: 0, x2: r.b, y2: 0, color: '#2e7d32', width: 10 });
         if (verR) items.push({ type: 'seg', x1: 0, y1: r.min, x2: 0, y2: r.max, color: '#8e44ad', width: 10 });
         if (verG) {
           [[r.a, safe(f, r.a)], [r.b, safe(f, r.b)]].forEach(function (p) {
@@ -764,7 +764,7 @@
       /* Extremos del dominio marcados sobre el eje horizontal. */
       var marcas = [];
       runs.forEach(function (r) { marcas.push([r.a, 0], [r.b, 0]); });
-      items.push({ type: 'points', pts: marcas, fill: '#2a9d8f' });
+      items.push({ type: 'points', pts: marcas, fill: '#2e7d32' });
 
       h += plot(items, w, { alt: 'proyecciones del dominio y del recorrido' });
 
@@ -1082,7 +1082,7 @@
       var r = rangeOf(pts);
       if (r) h += step(key('Recorrido observado: ') + T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]'));
       h += plot([{ type: 'fn', f: f, color: '#2a9d8f' },
-                 { type: 'fn', f: g, color: '#cbd5e1', dash: true }], w);
+                 { type: 'fn', f: g, color: '#78909c', dash: true }], w);
       h += step(note('En gris discontinuo, el radicando. Donde queda por debajo del eje y el \u00edndice es par, la funci\u00f3n desaparece.'));
       return h;
     });
@@ -1137,8 +1137,8 @@
       h += step(dom);
       h += step('Comprobaci\u00f3n en un punto: ' + T('f(2)=' + nt(safe(f, 2))) + ' y ' +
         T('f^{-1}\\left(' + nt(safe(f, 2)) + '\\right)=' + nt(safe(fi, safe(f, 2)))) + ' ' + ok('(volvemos al 2)'));
-      h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2a9d8f' },
-                 { type: 'fn', f: function (x) { return x; }, color: '#cbd5e1', dash: true }],
+      h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2e7d32' },
+                 { type: 'fn', f: function (x) { return x; }, color: '#78909c', dash: true }],
         { xmin: -6, xmax: 8, ymin: -6, ymax: 8 }, { iguales: true });
       h += step(note('En azul $f$, en verde su inversa y en gris la recta $y=x$, que act\u00faa como espejo.'));
       return h;
@@ -1282,8 +1282,8 @@
         h += step('Ceros de ' + T('g') + ' detectados: ' + (zg.length
           ? zg.map(function (v) { return chip(T(nt(v)), true); }).join('') : 'ninguno en la ventana'));
       }
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
-                 { type: 'fn', f: g, color: '#94a3b8', dash: true },
+      h += plot([{ type: 'fn', f: f, color: '#90a4ae', dash: true },
+                 { type: 'fn', f: g, color: '#607d8b', dash: true },
                  { type: 'fn', f: H, color: '#2a76dd' },
                  isNaN(y0) ? null : { type: 'points', pts: [[x0, y0]], labels: true }], W0);
       h += step(note('En gris, las dos funciones de partida; en azul, el resultado de la operaci\u00f3n.'));
@@ -1317,8 +1317,8 @@
         (isNaN(c1) && isNaN(c2) ? note('(ninguna existe en ' + T('x=' + nt(x0)) + ')')
           : Math.abs(c1 - c2) < 1e-9 ? note('(coinciden en este punto, pero no tiene por qu\u00e9 ocurrir siempre)')
           : ok('(distintas: el orden importa)')));
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
-                 { type: 'fn', f: g, color: '#94a3b8', dash: true },
+      h += plot([{ type: 'fn', f: f, color: '#90a4ae', dash: true },
+                 { type: 'fn', f: g, color: '#607d8b', dash: true },
                  { type: 'fn', f: gf, color: '#2a76dd' },
                  { type: 'fn', f: fg, color: '#e63946' }], W0);
       h += step(note('En azul ' + T('g\\circ f') + ' y en rojo ' + T('f\\circ g') + '. En gris, las funciones originales.'));
@@ -1357,7 +1357,7 @@
       if (rx < 0) desc.push('reflexi\u00f3n respecto del eje vertical');
       h += step(key('Lectura: ') + (desc.length ? desc.join('; ') + '.' : 'ninguna transformaci\u00f3n, ' + T('g=f') + '.'));
       h += step('Control en un punto: ' + T('f(1)=' + nt(safe(f, 1))) + ' y ' + T('g(' + nt(hh + rx) + ')=' + nt(G(hh + rx))));
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
+      h += plot([{ type: 'fn', f: f, color: '#78909c', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
       h += step(note('En gris discontinuo la funci\u00f3n original, en azul la transformada.'));
       return h;
     });

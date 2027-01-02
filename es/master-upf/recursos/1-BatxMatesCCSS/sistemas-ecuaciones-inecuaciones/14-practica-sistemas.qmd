@@ -48,7 +48,7 @@ Antes de calcular, conviene ver el tema entero de un vistazo. Todo gira alrededo
 | Discusión con parámetro | para qué valores del parámetro hay solución | Gauss dejando el parámetro sin dividir | clasificación por casos |
 | Problemas contextualizados | magnitudes del enunciado | traducción a sistema y resolución | cantidades con unidades |
 | Inecuaciones y recintos | zona del plano que cumple todo | semiplanos, punto de prueba, vértices | una región |
-| Sistemas no lineales | cortes de dos curvas | sustitución y comprobación | de $0$ a $4$ pares $(x,y)$ |
+| Sistemas no lineales | cortes de dos curvas | sustitución y comprobación | normalmente de $0$ a $4$ pares $(x,y)$ |
 
 ::: {.callout-important}
 ## La idea que une el tema
@@ -69,8 +69,8 @@ Ante un sistema, la primera decisión —y la que ahorra más tiempo— es **qu�
 | lleva un parámetro | **Gauss sin dividir por el parámetro** | dividir por algo que puede ser $0$ pierde casos |
 | lleva denominadores numéricos | **quitar denominadores primero** | se reduce a un sistema de coeficientes enteros |
 | es de desigualdades | **dibujar semiplanos** | la solución es una región, no un punto |
-| tiene $x^2$, $xy$, $\sqrt{x}$, $2^x$ o $\log x$ | **sustitución y comprobación** | Gauss y reducción no valen aquí |
-| pide el máximo o el mínimo de $F=px+qy$ | **vértices del recinto** | el óptimo se alcanza en una esquina |
+| tiene $x^2$, $xy$, $\sqrt{x}$, $2^x$ o $\log x$ | **sustitución y comprobación** | Gauss no vale aquí y la reducción solo en casos especiales |
+| pide el máximo o el mínimo de $F=px+qy$ | **vértices del recinto** | si existe, el óptimo se alcanza en un vértice |
 
 ::: {.callout-note}
 ## Los cuatro pasos de un problema contextualizado
@@ -89,7 +89,7 @@ Este catálogo reúne los fallos que más puntos cuestan. Léelo antes de empeza
 2. **Multiplicar solo una parte** de la ecuación al quitar denominadores: hay que multiplicar **todos** los términos, incluido el término independiente.
 3. **Sustituir en la misma ecuación** de la que se ha despejado: se obtiene una identidad del tipo $0=0$ que no informa de nada.
 4. En Gauss, **usar como pivote una fila ya escalonada** y deshacer el trabajo hecho.
-5. Interpretar mal la última fila de Gauss: $0 = c$ con $c \neq 0$ significa **incompatible**, y $0 = 0$ significa **compatible indeterminado**, no «sin solución».
+5. Interpretar mal la última fila de Gauss: $0 = c$ con $c \neq 0$ significa **incompatible**. Una fila $0 = 0$ no significa «sin solución»: esa ecuación sobra, y si quedan menos ecuaciones útiles que incógnitas (sin contradicciones), el sistema es **compatible indeterminado**.
 6. Al discutir con parámetro, **dividir entre el parámetro** sin analizar antes qué ocurre si vale cero.
 7. Dar la solución de un sistema indeterminado como un punto concreto en vez de con un **parámetro libre**.
 8. En las inecuaciones, **olvidar girar el sentido** de la desigualdad al multiplicar o dividir por un número negativo.
@@ -272,7 +272,7 @@ El recinto es acotado y no vacío, luego el máximo y el mínimo existen y se al
 ::: {.callout-note collapse="true"}
 ## Solución
 
-Las dos rectas frontera, $x+y=5$ y $x+y=2$, son **paralelas**. La primera condición pide los puntos que están por encima de la recta más alta y la segunda, los que están por debajo de la más baja: los dos semiplanos apuntan en direcciones opuestas y no se solapan. El recinto es **vacío**, $\varnothing$, y el sistema es incompatible. Basta con observar que $x+y$ no puede ser a la vez $\geq 5$ y $\leq 2$.
+Las dos rectas frontera, $x+y=5$ y $x+y=2$, son **paralelas**. La primera condición pide los puntos que están por encima de la recta más alta y la segunda, los que están por debajo de la más baja: cada semiplano se aleja del otro y no se solapan. El recinto es **vacío**, $\varnothing$, y el sistema es incompatible. Basta con observar que $x+y$ no puede ser a la vez $\geq 5$ y $\leq 2$.
 :::
 
 ## Bloque 6 · Sistemas no lineales
@@ -290,7 +290,7 @@ Igualando: $x^2 = x + 6$, es decir $x^2 - x - 6 = 0$, con raíces $x = 3$ y $x =
 ::: {.callout-note collapse="true"}
 ## Solución
 
-Despejamos $y = 3 - x$ y sustituimos: $x^2 + (3-x)^2 = 9$, es decir $2x^2 - 6x + 9 = 9$, luego $2x^2 - 6x = 0$ y $2x(x-3) = 0$. Las raíces son $x = 0$ y $x = 3$, que dan $y = 3$ e $y = 0$. Las soluciones son $(0,3)$ y $(3,0)$: la recta corta a la circunferencia justo en sus dos intersecciones con los ejes.
+Despejamos $y = 3 - x$ y sustituimos: $x^2 + (3-x)^2 = 9$, es decir $2x^2 - 6x + 9 = 9$, luego $2x^2 - 6x = 0$ y $2x(x-3) = 0$. Las raíces son $x = 0$ y $x = 3$, que dan $y = 3$ e $y = 0$. Las soluciones son $(0,3)$ y $(3,0)$: la recta corta a la circunferencia justo en los dos puntos en los que la propia recta corta a los ejes.
 :::
 
 **21 (avanzado).** Resuelve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ xy & = & 12 \end{array}\right.$
@@ -315,7 +315,7 @@ Responde sin calculadora y sin mirar los apartados anteriores; después compara 
 
 **T1.** Un sistema lineal $2\times 2$ cuyas rectas son paralelas y distintas es: (a) compatible determinado; (b) compatible indeterminado; (c) incompatible.
 
-**T2.** Si la última fila de un sistema escalonado queda $0 = 0$, el sistema es: (a) incompatible; (b) compatible indeterminado; (c) compatible determinado.
+**T2.** Si al escalonar un sistema con tantas ecuaciones como incógnitas aparece una fila $0 = 0$ y ninguna fila contradictoria, el sistema es: (a) incompatible; (b) compatible indeterminado; (c) compatible determinado.
 
 **T3.** Al resolver $-3y > 12$ se obtiene: (a) $y > -4$; (b) $y < -4$; (c) $y > 4$.
 
@@ -339,17 +339,19 @@ Si has fallado T1 o T2, repasa la clasificación de sistemas; si has fallado T3 
 
 ### Applet · Autoevaluación del tema {.unnumbered}
 
-Elige el bloque que quieras entrenar —sistemas lineales, Gauss, discusión con parámetro, recintos o sistemas no lineales— y el número de preguntas; el panel genera enunciados nuevos cada vez, con coeficientes elegidos para que las soluciones sean manejables. Escribe tu respuesta en el formato que indica cada pregunta: los pares se introducen como `(3,4)`, las fracciones como `7/2` y los sistemas sin solución como `incompatible`. Al corregir verás, para cada fallo, el paso concreto en el que se separa tu resultado del correcto, y el resumen final te dice qué bloque conviene repasar.
+Elige el tipo de cuestión —clasificar un sistema, resolver un $2\times2$, Gauss $3\times3$, rango de una matriz, recintos, semiplanos, sistemas no lineales o problemas contextualizados—, uno de los repasos (sistemas lineales o inecuaciones) o el modo aleatorio. La semilla fija la tanda: con la misma semilla, el mismo tipo y el mismo número de cuestión, toda la clase recibe el mismo enunciado. Escribe la respuesta en la casilla: los números separados por espacios, como `3 -2`, o como par, `(3, -2)`; las clasificaciones, como `SCD`, `SCI` o `SI`; y las preguntas de sí o no, con `sí` o `no`. Se corrige al instante y, si fallas, aparece una pista. Pulsa **Ver la solución** solo después de intentarlo y **Siguiente cuestión** para continuar; el marcador lleva la cuenta de tus aciertos.
 
 ::: {#panel-autoevaluacion .applet-panel data-applet-sys="autoevaluacion"}
 :::
 
+<!-- Herramienta interna de diagnóstico: oculta al alumnado.
 ### Applet · Diagnóstico del motor {.unnumbered}
 
 Este panel no plantea ejercicios: comprueba que los applets de la página funcionan correctamente en tu navegador. Muestra qué módulos de cálculo y de dibujo se han cargado, si la representación de fórmulas está activa y si el motor gráfico responde. Úsalo solo si algún applet aparece en blanco o no reacciona: si algún módulo aparece marcado como no disponible, recarga la página antes de seguir practicando.
 
 ::: {#panel-diagnostico .applet-panel data-applet-sys="diagnostico"}
 :::
+-->
 
 ## Qué debes saber hacer
 
@@ -371,7 +373,7 @@ Repasa esta lista y márcate cada punto solo si podrías hacerlo en un examen, s
 
 Todo el tema responde a la misma pregunta con distintos ropajes: **qué valores cumplen varias condiciones simultáneamente**. Cuando las condiciones son ecuaciones lineales, la respuesta es un punto, ninguno o infinitos, y las herramientas son la sustitución, la igualación, la reducción y el método de Gauss, que se generaliza a cualquier número de incógnitas. La lectura geométrica —rectas que se cortan, que son paralelas o que coinciden— permite anticipar el resultado y detectar errores de cálculo.
 
-Cuando aparece un **parámetro**, el trabajo consiste en escalonar sin dividir por expresiones que puedan anularse y en clasificar por casos. Cuando las condiciones son **desigualdades**, la respuesta pasa a ser una región del plano: se dibuja cada semiplano con su frontera continua o discontinua, se toma la intersección y se calculan los vértices, que son la clave para hallar los valores extremos de una función lineal. Y cuando alguna ecuación deja de ser lineal, el método pasa a ser la **sustitución** seguida de una **comprobación obligatoria**, porque los sistemas no lineales admiten de cero a cuatro soluciones y generan con facilidad soluciones falsas.
+Cuando aparece un **parámetro**, el trabajo consiste en escalonar sin dividir por expresiones que puedan anularse y en clasificar por casos. Cuando las condiciones son **desigualdades**, la respuesta pasa a ser una región del plano: se dibuja cada semiplano con su frontera continua o discontinua, se toma la intersección y se calculan los vértices, que son la clave para hallar los valores extremos de una función lineal. Y cuando alguna ecuación deja de ser lineal, el método pasa a ser la **sustitución** seguida de una **comprobación obligatoria**, porque los sistemas no lineales de este tema suelen tener de cero a cuatro soluciones y generan con facilidad soluciones falsas.
 
 En los problemas contextualizados, que son los que más aparecen en Ciencias Sociales, la parte difícil casi nunca es el cálculo: es **nombrar bien las incógnitas**, traducir cada frase del enunciado y comprobar que el resultado tiene sentido en la situación descrita.
 

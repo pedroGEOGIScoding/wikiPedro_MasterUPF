@@ -325,7 +325,7 @@ Introduce el sistema o directamente su matriz ampliada. El applet escalona, marc
 ::: {#panel-rangoDiscusion .applet-panel data-applet-sys="rangoDiscusion"}
 :::
 
-Un experimento que aclara mucho: parte de un sistema compatible indeterminado y cambia **solo** el término independiente de la última ecuación. Verás que $\operatorname{rg}(A)$ no se mueve —los coeficientes no han cambiado— pero $\operatorname{rg}(A|B)$ sube una unidad y el sistema pasa a ser incompatible. Los coeficientes deciden la «forma» del sistema; los términos independientes deciden si esa forma es compatible con lo que se pide.
+Un experimento que aclara mucho: parte de un sistema compatible indeterminado cuya última ecuación sea combinación de las otras dos (por ejemplo, $x-y=3$, $x-z=2$, $y-z=-1$) y cambia **solo** su término independiente. Verás que $\operatorname{rg}(A)$ no se mueve —los coeficientes no han cambiado— pero $\operatorname{rg}(A|B)$ sube una unidad y el sistema pasa a ser incompatible. Los coeficientes deciden la «forma» del sistema; los términos independientes deciden si esa forma es compatible con lo que se pide.
 
 ## La solución de un sistema compatible indeterminado
 
@@ -419,10 +419,10 @@ El uso más exigente del criterio del rango aparece cuando alguno de los coefici
 ## Estrategia
 
 1. Escalona **como si el parámetro fuera un número**, pero **sin dividir nunca por una expresión que contenga el parámetro** ni multiplicar por ella, porque podría valer cero.
-2. Llegarás a una última fila del tipo $p(m)\,z = q(m)$, donde $p$ y $q$ son expresiones con el parámetro.
-3. Halla los **valores críticos**: los que anulan el pivote, es decir, las soluciones de $p(m) = 0$.
-4. **Caso general** ($p(m)\neq 0$): hay pivote, el sistema es SCD.
-5. **Casos críticos**: sustituye cada valor crítico y mira qué queda en la última fila. Si es $0=0$, SCI; si es $0=q$ con $q\neq0$, SI.
+2. Normalmente llegarás a una última fila del tipo $p(m)\,z = q(m)$, donde $p$ y $q$ son expresiones con el parámetro (a veces el parámetro aparece también en otro pivote).
+3. Halla los **valores críticos**: los que anulan algún pivote, por ejemplo las soluciones de $p(m) = 0$.
+4. **Caso general** ($p(m)\neq 0$ y los demás pivotes no nulos): hay tres pivotes, el sistema es SCD.
+5. **Casos críticos**: sustituye cada valor crítico, termina de escalonar si hace falta y mira qué queda. Si aparece $0=q$ con $q\neq0$, SI; si no, y queda alguna fila $0=0$, SCI; si siguen saliendo tres pivotes, SCD.
 6. Presenta el resultado en una **tabla de discusión** y resuelve los casos que pida el enunciado.
 :::
 
@@ -550,7 +550,7 @@ Mueve el deslizador acercándote a un **valor crítico** y observa la solución:
 - Los **grados de libertad** de un SCI son $n - r$, y coinciden con el número de incógnitas **sin pivote**, que son las que se toman como parámetros.
 - La solución de un SCI se escribe en **forma paramétrica**, nombrando el parámetro y señalando que recorre $\mathbb{R}$; conviene comprobarla con un valor concreto.
 - Un **sistema homogéneo** cumple siempre $\operatorname{rg}(A) = \operatorname{rg}(A|B)$: nunca es incompatible. O tiene solo la solución trivial ($r = n$) o infinitas soluciones ($r < n$).
-- Para **discutir con parámetro** se escalona sin dividir nunca por expresiones que lo contengan, se hallan los **valores críticos** que anulan el último pivote y se estudia por separado el caso general y cada caso crítico, resumiendo en una **tabla de discusión**.
+- Para **discutir con parámetro** se escalona sin dividir nunca por expresiones que lo contengan, se hallan los **valores críticos** que anulan algún pivote y se estudia por separado el caso general y cada caso crítico, resumiendo en una **tabla de discusión**.
 
 ## Ejercicios propuestos
 
@@ -827,14 +827,14 @@ $$
 \end{array}\right)
 $$
 
-La segunda columna se ha vaciado por completo: la incógnita $y$ **nunca** tiene pivote, así que el rango no podrá pasar de $2$ y el sistema no puede ser compatible determinado en ningún caso.
+En las filas segunda y tercera, la columna de $y$ se ha quedado a cero: la incógnita $y$ **nunca** tiene pivote, así que el rango no podrá pasar de $2$ y el sistema no puede ser compatible determinado en ningún caso.
 
 Intercambiando las dos últimas filas para tener el pivote $4$ arriba y aplicando después $F_3 \to 4F_3 - (m+2)F_2$, la última fila queda $0 = -(m+2)(n-3)$.
 
 - **Si $(m+2)(n-3) = 0$**, es decir, si $m = -2$ o $n = 3$: la última fila es $0=0$ y $\operatorname{rg}(A) = \operatorname{rg}(A|B) = 2 < 3$. **SCI con un parámetro**, la incógnita libre es $y$. Por ejemplo, con $n = 3$: $z = 0$ y $x = 1 - 2y + z = 1 - 2k$ tomando $y = k$; solución $x = 1-2k$, $y=k$, $z=0$.
 - **Si $m \neq -2$ y $n \neq 3$:** la última fila es $0 = d$ con $d \neq 0$, luego $\operatorname{rg}(A) = 2 \neq 3 = \operatorname{rg}(A|B)$. **SI**.
 
-Este ejercicio muestra un caso en que el sistema **nunca** es compatible determinado, porque dos de las ecuaciones tienen proporcionales los coeficientes de $x$ y de $y$.
+Este ejercicio muestra un caso en que el sistema **nunca** es compatible determinado, porque las tres ecuaciones tienen proporcionales los coeficientes de $x$ y de $y$.
 :::
 
 **12 (avanzado).** Explica por qué, si al escalonar una matriz ampliada aparece una fila nula en la parte de coeficientes, el rango de la ampliada solo puede ser igual o una unidad mayor que el de $A$, nunca dos unidades mayor.

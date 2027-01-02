@@ -309,7 +309,7 @@
           { txt: '6/x + (x+1)/(x−2) = 6', tip: 'el m.c.m. és el producte', set: { n1: '6', d1: 'x', n2: 'x+1', d2: 'x-2', n3: '6', d3: '1' } },
           { txt: '1/x + 1/(x+1) = 1/2', tip: 'treballs conjunts', set: { n1: '1', d1: 'x', n2: '1', d2: 'x+1', n3: '1', d3: '2' } },
           { txt: '1/(x−1) + 1/(x+1) = 2/(x²−1)', tip: 'm.c.m. amb factors repetits', set: { n1: '1', d1: 'x-1', n2: '1', d2: 'x+1', n3: '2', d3: 'x^2-1' } },
-          { txt: 'x/(x−2) − 4/(x²−4) = 1', tip: 'apareix una solució estranya', set: { n1: 'x', d1: 'x-2', n2: '-4', d2: 'x^2-4', n3: '1', d3: '1' } },
+          { txt: 'x/(x−2) + 1/(x+2) = 8/(x²−4)', tip: 'apareix una solució estranya', set: { n1: 'x', d1: 'x-2', n2: '1', d2: 'x+2', n3: '8', d3: 'x^2-4' } },
           { txt: '3/(x+2) + 0 = 1/(x−1)', tip: 'dues fraccions simples', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
           { txt: '1/x + 1/(x−3) = 0', tip: 'segon membre nul', set: { n1: '1', d1: 'x', n2: '1', d2: 'x-3', n3: '0', d3: '1' } }
         ])

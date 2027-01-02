@@ -215,7 +215,7 @@
           if (F.xk) piezas.push('el factor ' + K(S.potTex('x', F.xk)) + ' (el término independiente es 0)');
           t1 = 'Sacamos factor común: ' + piezas.join(' y ') + '.';
         } else {
-          t1 = 'No hay factor común: el coeficiente principal ya es entero y el término independiente no es 0.';
+          t1 = 'No hay factor común: los coeficientes no tienen divisores comunes (distintos de 1) y el término independiente no es 0.';
         }
         h += S.paso(n, t1);
 
@@ -561,7 +561,7 @@
         h += S.paso(2, 'Propiedad del producto nulo: un producto es cero si y solo si alguno de sus factores es cero. ' +
           'Cada factor de grado 1 da una solución; el factor numérico nunca se anula.');
         var filas = [];
-        if (F.xk) filas.push([K('x^{' + F.xk + '} = 0'), K('x = 0'), String(F.xk)]);
+        if (F.xk) filas.push([K(S.potTex('x', F.xk) + ' = 0'), K('x = 0'), String(F.xk)]);
         F.lineales.forEach(function (L) {
           filas.push([K(S.factorLinTex(L.raiz) + ' = 0'), K('x = ' + L.raiz.tex(true)), String(L.mult)]);
         });
@@ -691,7 +691,7 @@
             'Tachar el sumando ' + K(termino) + ' arriba y abajo: ' +
             (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(el denominador se anularía)}')) +
             'Los sumandos <b>no</b> se cancelan. Solo se cancelan los factores de un producto, porque cancelar es ' +
-            'dividir numerador y denominador entre el mismo polinomio, y una suma no se puede dividir término a término.</div>';
+            'dividir numerador y denominador entre el mismo polinomio, y al dividir una suma hay que dividir <b>todos</b> sus términos, no borrar solo uno.</div>';
           var vn = S.pEvalNum(n, x0), vd = S.pEvalNum(d, x0);
           var filas = [];
           if (vd !== 0) {
@@ -736,7 +736,7 @@
           { label: '(x+3)/(x²−1) + (2x−5)/(x+1)', title: 'El m.c.m. es x²−1', apply: function (c) { c.n1.value = 'x+3'; c.d1.value = 'x^2-1'; c.n2.value = '2x-5'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '1/(x−1) + 1/(x+1)', title: 'Denominadores primos entre sí', apply: function (c) { c.n1.value = '1'; c.d1.value = 'x-1'; c.n2.value = '1'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '(x²−4x+4)/(x²−4) − 6x/(x+2)', title: 'Resta con factorización', apply: function (c) { c.n1.value = 'x^2-4x+4'; c.d1.value = 'x^2-4'; c.n2.value = '6x'; c.d2.value = 'x+2'; c.op.value = '-'; } },
-          { label: '(3x−2)/(x²+x) + 4/(x²+x−2)', title: 'm.c.m. con tres factores', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2+x-2'; c.op.value = '+'; } },
+          { label: '(3x−2)/(x²+x) + 4/(x²−1)', title: 'm.c.m. con tres factores', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2-1'; c.op.value = '+'; } },
           { label: '2x/(x+1) − 3/x', title: 'Denominadores sencillos', apply: function (c) { c.n1.value = '2x'; c.d1.value = 'x+1'; c.n2.value = '3'; c.d2.value = 'x'; c.op.value = '-'; } }
         ]
       }],
@@ -883,6 +883,21 @@
   /* ==================================================================
      12 · ENTRENADOR DE FACTORIZACIÓN   (clave entrenaFactoriza)
      ================================================================== */
+  /* ¿La respuesta está escrita como producto de factores de grado 1?
+     (solo se llama después de que S.parsePol haya entendido la expresión) */
+  function estaFactorizada(txt) {
+    var t = String(txt).toLowerCase().replace(/\s+/g, '').replace(/[−–—]/g, '-')
+      .replace(/[\[{]/g, '(').replace(/[\]}]/g, ')');
+    var nivel = 0, grupos = [], ini = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i);
+      if (c === '(') { if (nivel === 0) ini = i; nivel++; }
+      else if (c === ')') { nivel--; if (nivel === 0) grupos.push(t.slice(ini + 1, i)); }
+      else if (nivel === 0 && i > 0 && (c === '+' || c === '-') && t.charAt(i - 1) !== '*') return false;
+    }
+    return grupos.every(function (g) { return S.pGrado(S.parsePol(g, 'x', 'un factor')) <= 1; });
+  }
+
   R.entrenaFactoriza = function (node) {
     var est = { ej: null, nivel: null };
     function ale(n) { return Math.floor(Math.random() * n); }
@@ -923,8 +938,8 @@
     S.shell(node, 'Entrenador de factorización',
       'Elige el nivel, factoriza el polinomio que aparece y escribe tu respuesta como producto: ' +
       '<code>(x-1)(x+2)</code>, <code>2(x-1)^2(x+3)</code> o <code>(2x-1)(x+1)</code>. ' +
-      'El applet multiplica tu producto y lo compara con el polinomio original, así que cualquier escritura ' +
-      'equivalente se acepta. El botón «Otro polinomio» genera uno nuevo.',
+      'El applet multiplica tu producto y lo compara con el polinomio original, así que se acepta cualquier factorización ' +
+      'equivalente en factores de grado 1. El botón «Otro polinomio» genera uno nuevo.',
       [{
         id: 'nivel', type: 'select', label: 'Nivel', value: 'medio',
         options: [{ value: 'basico', label: 'básico (grado 2)' }, { value: 'medio', label: 'medio (grado 3, raíces enteras)' },
@@ -958,6 +973,8 @@
           try { dado = S.parsePol(txt, 'x', 'tu factorización'); }
           catch (x) { msg = x.message; }
           if (!dado) h += '<div class="ap-ko">No entiendo la respuesta. ' + S.esc(msg) + '</div>';
+          else if (S.pIgual(dado, e.p) && !estaFactorizada(txt)) h += '<div class="ap-ko">' + S.badge('casi', 'info') +
+            ' Tu expresión vale lo mismo que el polinomio, pero todavía no está factorizada del todo: escríbela como producto de factores de grado 1, como <code>(x-1)(x+2)</code>. Pista: ' + e.pista + '</div>';
           else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correcto', 'si') +
             ' Al multiplicar tu producto sale exactamente ' + K(T(e.p)) + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('todavía no', 'no') + ' Tu producto vale ' + K(T(dado)) +
@@ -1051,6 +1068,9 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">No entiendo la respuesta. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">El denominador de una fracción algebraica no puede ser 0.</div>';
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.pGrado(S.mcdPol(n2, d2)) > 0)
+            h += '<div class="ap-ko">' + S.badge('casi', 'info') +
+              ' Tu fracción es equivalente, pero todavía se puede simplificar: numerador y denominador tienen un factor común. Pista: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
             h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' Tu fracción es equivalente a la esperada: ' +
               K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';

@@ -309,8 +309,8 @@
           { txt: '6/x + (x+1)/(x−2) = 6', tip: 'el m.c.m. es el producto', set: { n1: '6', d1: 'x', n2: 'x+1', d2: 'x-2', n3: '6', d3: '1' } },
           { txt: '1/x + 1/(x+1) = 1/2', tip: 'trabajos conjuntos', set: { n1: '1', d1: 'x', n2: '1', d2: 'x+1', n3: '1', d3: '2' } },
           { txt: '1/(x−1) + 1/(x+1) = 2/(x²−1)', tip: 'm.c.m. con factores repetidos', set: { n1: '1', d1: 'x-1', n2: '1', d2: 'x+1', n3: '2', d3: 'x^2-1' } },
-          { txt: 'x/(x−2) − 4/(x²−4) = 1', tip: 'aparece una solución extraña', set: { n1: 'x', d1: 'x-2', n2: '-4', d2: 'x^2-4', n3: '1', d3: '1' } },
-          { txt: '3/(x+2) + 0 = 1/(x−1)', tip: 'dos fracciones simples', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
+          { txt: 'x/(x−2) + 1/(x+2) = 8/(x²−4)', tip: 'aparece una solución extraña', set: { n1: 'x', d1: 'x-2', n2: '1', d2: 'x+2', n3: '8', d3: 'x^2-4' } },
+          { txt: '3/(x+2) = 1/(x−1)', tip: 'dos fracciones simples', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
           { txt: '1/x + 1/(x−3) = 0', tip: 'segundo miembro nulo', set: { n1: '1', d1: 'x', n2: '1', d2: 'x-3', n3: '0', d3: '1' } }
         ])
       ],
@@ -503,7 +503,7 @@
             }),
             label: 'Gráfica del radicando y del cuadrado del segundo miembro',
             cap: 'Ecuación elevada: los cortes de ' + K('A(x)') + ' con ' + K('B(x)^2') +
-              ' son más numerosos. Los puntos rojos son cortes de esta segunda gráfica que no lo son de la primera: soluciones falsas.'
+              ' pueden ser más numerosos. Los puntos rojos, si los hay, son cortes de esta segunda gráfica que no lo son de la primera: soluciones falsas.'
           });
         }
         return h;
@@ -525,6 +525,7 @@
           { txt: '√(x²−x+1) = 2x+1', tip: 'una válida, una falsa', set: { a: 'x^2-x+1', b: '2x+1' } },
           { txt: '√(2x−3) = x−1', tip: 'solución doble', set: { a: '2x-3', b: 'x-1' } },
           { txt: '√(x+7) = x+1', tip: 'la clásica con solución falsa', set: { a: 'x+7', b: 'x+1' } },
+          { txt: '√(3x−2) = x', tip: 'las dos raíces son válidas', set: { a: '3x-2', b: 'x' } },
           { txt: '√(2x+3) = x', tip: 'x = 3', set: { a: '2x+3', b: 'x' } },
           { txt: '√(x−1) = −2', tip: 'imposible: la raíz no es negativa', set: { a: 'x-1', b: '-2' } },
           { txt: '√(3x+1) = 4', tip: 'inmediata', set: { a: '3x+1', b: '4' } },
@@ -1012,7 +1013,7 @@
         { id: 'modo', label: 'Escritura de los factores', type: 'select', value: 'normal',
           options: [{ value: 'normal', label: 'mónica: (x − p/q)' }, { value: 'entera', label: 'entera: (qx − p)' }] },
         chips([
-          { txt: 'x⁴−x³−7x²+13x−6', tip: 'raíz doble y factor cuadrático', set: { p: 'x^4-x^3-7x^2+13x-6' } },
+          { txt: 'x⁴−x³−7x²+13x−6', tip: 'incluye una raíz doble', set: { p: 'x^4-x^3-7x^2+13x-6' } },
           { txt: '2x³−3x²−3x+2', tip: 'raíz fraccionaria', set: { p: '2x^3-3x^2-3x+2' } },
           { txt: 'x⁵−x³', tip: 'factor común x³', set: { p: 'x^5-x^3' } },
           { txt: 'x⁴−16', tip: 'suma por diferencia dos veces', set: { p: 'x^4-16' } },
@@ -1115,7 +1116,7 @@
           { txt: 'base 10 · x = 1000', tip: 'logaritmos decimales', set: { b: '10', x: '1000', y: '100', p: '2' } },
           { txt: 'base e · x = 7,389', tip: 'logaritmos neperianos', set: { b: '2,718281828', x: '7,389056', y: '2,718282', p: '2' } },
           { txt: 'base 3 · x = 81 · y = 9', tip: 'cociente exacto', set: { b: '3', x: '81', y: '9', p: '-2' } },
-          { txt: 'base 0,5 · x = 8', tip: 'base menor que 1: logaritmos negativos', set: { b: '0,5', x: '8', y: '2', p: '3' } },
+          { txt: 'base 0,5 · x = 8', tip: 'base menor que 1: aquí salen negativos', set: { b: '0,5', x: '8', y: '2', p: '3' } },
           { txt: 'base 2 · x = 5 · y = 7', tip: 'valores no exactos', set: { b: '2', x: '5', y: '7', p: '0,5' } }
         ])
       ],
@@ -1182,21 +1183,23 @@
      ================================================================== */
   R.logResolutor = function (node) {
     S.shell(node, 'Ecuación logarítmica: dominio y soluciones descartadas',
-      'Dos modos. En <b>definición</b> resuelve ' + K('\\log_a A(x) = c') + '; en <b>igualdad</b> resuelve ' +
+      'Tres modos. En <b>definición</b> resuelve ' + K('\\log_a A(x) = c') + '; en <b>suma</b> resuelve ' +
+      K('\\log_a A(x) + \\log_a B(x) = c') + '; en <b>igualdad</b> resuelve ' +
       K('\\log_a A(x) = \\log_a B(x)') + '. Escribe los argumentos sin espacios: <code>x-3</code>, ' +
-      '<code>x(x-3)</code>, <code>x^2-1</code>, <code>3x+3</code>. La base y el valor son enteros.',
+      '<code>x^2-3x</code>, <code>x^2-1</code>, <code>3x+3</code>. La base y el valor son enteros.',
       [
         { id: 'modo', label: 'Técnica', type: 'select', value: 'def',
           options: [{ value: 'def', label: 'definición: log_a A(x) = c' },
+            { value: 'suma', label: 'suma de logaritmos: log_a A(x) + log_a B(x) = c' },
             { value: 'igual', label: 'igualar argumentos: log_a A(x) = log_a B(x)' }] },
         { id: 'b', label: 'Base a', type: 'number', value: 10, min: 2, max: 20, step: 1, ancho: '7rem' },
         { id: 'a1', label: 'Argumento A(x)', type: 'text', value: 'x-3', ancho: '13rem' },
-        { id: 'c', label: 'Valor c (modo definición)', type: 'number', value: 2, min: -6, max: 8, step: 1, ancho: '9rem' },
-        { id: 'a2', label: 'Argumento B(x) (modo igualdad)', type: 'text', value: '3x+3', ancho: '13rem' },
+        { id: 'c', label: 'Valor c (modos definición y suma)', type: 'number', value: 2, min: -6, max: 8, step: 1, ancho: '9rem' },
+        { id: 'a2', label: 'Argumento B(x) (modos suma e igualdad)', type: 'text', value: '3x+3', ancho: '13rem' },
         chips([
           { txt: 'log(x−3) = 2', tip: 'definición, base 10', set: { modo: 'def', b: 10, a1: 'x-3', c: 2 } },
           { txt: 'log₂(x²−3x) = 2', tip: 'dos soluciones válidas', set: { modo: 'def', b: 2, a1: 'x^2-3x', c: 2 } },
-          { txt: 'log x + log(x−3) = 1', tip: 'reducido a log(x(x−3)) = 1', set: { modo: 'def', b: 10, a1: 'x(x-3)', c: 1 } },
+          { txt: 'log x + log(x−3) = 1', tip: 'suma de logaritmos: hacen falta x > 0 y x − 3 > 0', set: { modo: 'suma', b: 10, a1: 'x', a2: 'x-3', c: 1 } },
           { txt: 'log₃(x+2) = −1', tip: 'valor negativo del logaritmo', set: { modo: 'def', b: 3, a1: 'x+2', c: -1 } },
           { txt: 'log(x²−1) = log(3x+3)', tip: 'una solución se descarta', set: { modo: 'igual', b: 10, a1: 'x^2-1', a2: '3x+3' } },
           { txt: 'log₂(x²) = log₂(4x)', tip: 'x = 0 queda fuera del dominio', set: { modo: 'igual', b: 2, a1: 'x^2', a2: '4x' } },
@@ -1253,6 +1256,57 @@
           return h;
         }
 
+        if (v.modo === 'suma') {
+          var B2 = S.parsePol(v.a2, 'x', 'el argumento B(x)');
+          var c2 = S.entero(v.c, -6, 8, 'El valor c');
+          var pot2 = BigInt(b) ** BigInt(Math.abs(c2));
+          var val2 = c2 < 0 ? new F(1n, pot2) : new F(pot2);
+          var P2 = S.pResta(S.pMult(A, B2), S.pDe([val2]));
+          var par = function (p) {
+            var t = T(p);
+            return /^-|.[+\-]/.test(t) ? '\\left(' + t + '\\right)' : t;
+          };
+          var prod = par(A) + ' \\cdot ' + par(B2);
+          h += S.expr('Ecuación', '\\log_{' + b + '}\\left(' + T(A) + '\\right) + \\log_{' + b + '}\\left(' + T(B2) + '\\right) = ' + c2);
+          h += cadena([
+            ['Dominio: los dos argumentos han de ser positivos', T(A) + ' > 0 \\;\\text{ y }\\; ' + T(B2) + ' > 0', 'eq-clave'],
+            ['Propiedad del producto: un solo logaritmo', '\\log_{' + b + '}\\left(' + prod + '\\right) = ' + c2],
+            ['Aplico la definición de logaritmo', prod + ' = ' + b + '^{' + c2 + '} = ' + val2.tex()],
+            ['Ecuación polinómica', T(P2) + ' = 0']
+          ]);
+          if (S.pGrado(P2) < 1) {
+            h += '<p class="ap-warn">Queda una igualdad sin incógnita: revisa los argumentos.</p>';
+            return h;
+          }
+          var Sp2 = S.solPolinomica(P2);
+          var val3 = [], des3 = [];
+          var filas3 = Sp2.raices.map(function (r) {
+            var x = vr(r);
+            var av = S.pEvalNum(A, x), bv = S.pEvalNum(B2, x);
+            var ok = av > 1e-9 && bv > 1e-9;
+            (ok ? val3 : des3).push(r);
+            return {
+              celdas: [K('x = ' + tr(r)), K('A = ' + num(av, 3)), K('B = ' + num(bv, 3)),
+                ok ? S.badge('válida', 'si') : S.badge('descartada: argumento no positivo', 'no')],
+              clase: ok ? 'ap-ok-row' : ''
+            };
+          });
+          h += '<h5>Comprobación obligatoria del dominio</h5>';
+          h += filas3.length ? S.tabla(['Candidato', 'Argumento A(x)', 'Argumento B(x)', 'Veredicto'], filas3)
+            : '<p class="ap-warn">La ecuación polinómica no tiene raíces reales: no hay solución.</p>';
+          h += S.resultado(K(val3.length ? '\\{' + val3.map(function (r) { return tr(r); }).join(',\\; ') + '\\}' : '\\varnothing'),
+            'conjunto solución');
+          if (des3.length) {
+            h += '<p class="ap-warn">Se descarta ' + des3.map(function (r) { return K('x = ' + tr(r)); }).join(', ') +
+              ': cumple la ecuación polinómica, pero en la ecuación original deja algún argumento negativo o nulo. ' +
+              'Reducir a un solo logaritmo puede ampliar el dominio.</p>';
+          }
+          h += rectaPuntos(val3.map(function (r) { return { x: vr(r), tex: tr(r), col: COL.verde }; })
+            .concat(des3.map(function (r) { return { x: vr(r), tex: tr(r), col: COL.rojo, arriba: false }; })),
+            'Soluciones y descartes', 'En verde las válidas; en rojo las que se salen del dominio.');
+          return h;
+        }
+
         /* modo definición */
         var c = S.entero(v.c, -6, 8, 'El valor c');
         var Lg = S.solLogaritmica(b, A, c);
@@ -1261,13 +1315,12 @@
         h += cadena([
           ['Dominio: el argumento ha de ser positivo', T(A) + ' > 0', 'eq-clave'],
           ['Aplico la definición de logaritmo', T(A) + ' = ' + b + '^{' + c + '}'],
-          ['Calculo la potencia', T(A) + ' = ' + S.kf(obj, 6)],
+          ['Calculo la potencia', T(A) + ' = ' + (c < 0 ? '\\dfrac{1}{' + Math.pow(b, -c) + '}' : S.kf(obj, 6))],
           ['Ecuación polinómica', T(Lg.reducida) + ' = 0']
         ]);
-        if (Math.abs(obj - Math.round(obj)) > 1e-9) {
-          h += '<p class="ap-note">Con este valor de ' + K('c') + ' la potencia ' + K(b + '^{' + c + '}') +
-            ' no es entera; el applet trabaja con su valor aproximado ' + K(S.kf(obj, 6)) +
-            ', así que las soluciones son también aproximadas.</p>';
+        if (c < 0) {
+          h += '<p class="ap-note">Con un exponente negativo, la potencia ' + K(b + '^{' + c + '}') +
+            ' es una fracción, y el cálculo sigue siendo exacto.</p>';
         }
         var filas2 = Lg.validas.concat(Lg.descartadas).map(function (cc) {
           var ok = cc.arg > 1e-9;

@@ -5,7 +5,7 @@ filename: 05-metodo-reduccion
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Idea i justificació del mètode de reducció, combinació lineal d'equacions, elecció de la incògnita a eliminar, càlcul dels multiplicadors amb el mínim comú múltiple, multiplicació creuada, preparació prèvia de sistemes amb parèntesi, fraccions i decimals, detecció dels casos degenerats 0=0 i 0=k, comparació raonada dels tres mètodes elementals i problemes resolts, amb applets manipulables."
+description: "Idea i justificació del mètode de reducció, combinació lineal d'equacions, elecció de la incògnita a eliminar, càlcul dels multiplicadors amb el mínim comú múltiple, multiplicació creuada, preparació prèvia de sistemes amb parèntesi, fraccions i decimals, detecció dels casos degenerats 0=0 i 0=c, comparació raonada dels tres mètodes elementals i problemes resolts, amb applets manipulables."
 categories: [sistemes d'equacions, 1 Batx, matemàtiques CCSS, mètode de reducció, combinació lineal, mínim comú múltiple]
 toc: true
 number-sections: true
@@ -20,9 +20,9 @@ format:
     html-math-method: katex
 ---
 
-## Suma dues equacions perquè desaparegui una incògnita
+## Sumar dues equacions perquè desaparegui una incògnita
 
-Els dos mètodes anteriors atacaven el problema de la mateixa manera: aïllar una incògnita i arrossegar-la fins a l'altra equació. Funcionen sempre, però obliguen a manejar fraccions quan els coeficients no són $1$ o $-1$. El mètode de reducció canvia d'estratègia i, quan el sistema ve ben posat, és amb diferència el més ràpid dels tres.
+Els dos mètodes anteriors atacaven el problema de la mateixa manera: aïllar una incògnita i arrossegar-la fins a l'altra equació. Funcionen sempre, però obliguen a treballar amb fraccions quan els coeficients no són $1$ o $-1$. El mètode de reducció canvia d'estratègia i, quan el sistema ve ben posat, és amb diferència el més ràpid dels tres.
 
 La idea es veu millor amb un cas extrem. Observa aquest sistema:
 
@@ -42,7 +42,7 @@ Tot el mètode consisteix a provocar aquesta cancel·lació quan no ve regalada.
 ::: {.callout-important}
 ## Per què es poden sumar dues equacions
 
-Supon que el parell $(x_0,y_0)$ és solució del sistema. Llavors compleix les dues igualtats alhora:
+Suposa que el parell $(x_0,y_0)$ és solució del sistema. Llavors compleix les dues igualtats alhora:
 
 $$
 ax_0 + by_0 = c \qquad \text{i} \qquad a'x_0 + b'y_0 = c'
@@ -56,7 +56,7 @@ $$
 
 És a dir: **tota solució del sistema és també solució de l'equació suma**. El mateix val si abans multipliquem cada equació per un nombre: si $ax_0+by_0=c$ és certa, també ho és $\lambda(ax_0+by_0)=\lambda c$ per a qualsevol $\lambda$.
 
-L'equació que s'obté en multiplicar les equacions per sengles números i sumar-les es diu **combinació lineal** de les equacions del sistema, i acabem de demostrar que qualsevol combinació lineal és conseqüència del sistema. Reduir és triar la combinació lineal en la qual una incògnita desapareix.
+L'equació que s'obté en multiplicar les equacions per sengles nombres i sumar-les es diu **combinació lineal** de les equacions del sistema, i acabem de demostrar que qualsevol combinació lineal és conseqüència del sistema. Reduir és triar la combinació lineal en la qual una incògnita desapareix.
 
 Un detall important: la combinació lineal s'ha de fer amb multiplicadors **diferents de zero**. Multiplicar una equació per $0$ la converteix en $0=0$, que és certa però no diu res, i així es perd informació.
 :::
@@ -66,23 +66,23 @@ Un detall important: la combinació lineal s'ha de fer amb multiplicadors **dife
 ::: {.callout-note}
 ## Mètode de reducció
 
-Per a resoldre un sistema lineal de dues equacions amb dues incògnites:
+Per resoldre un sistema lineal de dues equacions amb dues incògnites:
 
-1. **Prepara el sistema.** Quita parèntesi, denominadors i decimals i deixa les dues equacions en la forma ordenada $ax+by=c$, amb les incògnites en el mateix ordre i en el primer membre.
+1. **Prepara el sistema.** Treu parèntesis, denominadors i decimals i deixa les dues equacions en la forma ordenada $ax+by=c$, amb les incògnites en el mateix ordre i en el primer membre.
 2. **Tria la incògnita que eliminaràs.** Convé la que tingui coeficients iguals, oposats, múltiples un de l'altre o simplement més petits.
 3. **Calcula els multiplicadors.** Si els coeficients d'aquesta incògnita són $b$ i $b'$, es busca el mínim comú múltiple $m = \operatorname{mcm}(|b|,|b'|)$ i es multiplica cada equació pel factor que porta el seu coeficient a $m$: la primera per $m/|b|$ i la segona per $m/|b'|$.
-4. **Suma o resta les equacions així obtingudes.** Se sumen si els coeficients van quedar oposats i es resten si van quedar iguals. Una altra opció equivalent: canviar de signe un dels multiplicadors i sumar sempre.
-5. **Torna l'equació de primer grau amb una sola incògnita ** que resulta.
+4. **Suma o resta les equacions així obtingudes.** Es sumen si els coeficients han quedat oposats i es resten si han quedat iguals. Una altra opció equivalent: canviar de signe un dels multiplicadors i sumar sempre.
+5. **Resol l'equació de primer grau amb una sola incògnita** que resulta.
 6. **Calcula l'altra incògnita** substituint el valor trobat en qualsevol de les **equacions originals** —preferiblement la de coeficients més senzills—, o repetint la reducció amb l'altra incògnita.
 7. **Comprova** la solució en les dues equacions inicials.
 :::
 
-El pas 6 admet dues variants i les dues són correctes. La substitució és més curta; la doble reducció té l'avantatge que, si t'equivoquen en una de les dues, la comprovació final el detecta, mentre que un error arrossegat per substitució pot passar desapercebut.
+El pas 6 admet dues variants i les dues són correctes. La substitució és més curta; la doble reducció té l'avantatge que, si t'equivoques en una de les dues, la comprovació final ho detecta, mentre que un error arrossegat per substitució només es descobreix si comproves en l'altra equació.
 
 ::: {.callout-warning}
 ## Substitueix en una equació original, no en una transformada
 
-En calcular la segona incògnita és fàcil anar a buscar el valor a una de les equacions que hem multiplicat. No és un error matemàtic —aquestes equacions també són certes—, però sí que és una imprudència: si el multiplicador es va aplicar malament en algun terme, la fallada es propaga i la comprovació final aparenta quadrar. Torna sempre a l'enunciat.
+En calcular la segona incògnita és fàcil anar a buscar el valor a una de les equacions que hem multiplicat. No és un error matemàtic —aquestes equacions també són certes—, però sí que és una imprudència: si el multiplicador es va aplicar malament en algun terme, l'error es propaga i, si comproves en aquella mateixa equació, tot sembla quadrar. Torna sempre a l'enunciat.
 :::
 
 ## Quan els coeficients ja encaixen
@@ -98,7 +98,7 @@ x & + & y & = & 1 \\
 \right.
 $$
 
-El coeficient de la $x$ en la primera equació és $1$ i en la segona és $2$: són múltiples, així que n'hi ha prou multiplicar la primera per $-2$ perquè apareguin $-2x$ i $+2x$.
+El coeficient de la $x$ en la primera equació és $1$ i en la segona és $2$: són múltiples, així que n'hi ha prou amb multiplicar la primera per $-2$ perquè apareguin $-2x$ i $+2x$.
 
 $$
 \left\{
@@ -143,12 +143,12 @@ $$
 x = 7
 $$
 
-I $x - y = 8$ amb $x=7$ se segueix $7 - y = 8$, és a dir $-y = 1$ i $y = -1$. Solució: $(7,-1)$. Comprovació en la primera: $2\cdot 7 + 3\cdot(-1) = 14 - 3 = 11$.
+I de $x - y = 8$ amb $x=7$ se segueix $7 - y = 8$, és a dir $-y = 1$ i $y = -1$. Solució: $(7,-1)$. Comprovació en la primera: $2\cdot 7 + 3\cdot(-1) = 14 - 3 = 11$.
 
 ::: {.callout-tip}
-## El signe del multiplicador és el teu
+## El signe del multiplicador el tries tu
 
-Multiplicar la segona equació per $3$ i **restar**, o multiplicar-la per $-3$ i **sumar**, és exactament el mateix. Molts errors d'aquest tema són restes mal fetes: en restar cal canviar el signe de **tots** els termes de l'equació, inclòs el terme independent. Si us ocorre sovint, proveu el costum de triar sempre el multiplicador amb el signe que permeti **sumar**. Sumar és més difícil d'equivocar que restar.
+Multiplicar la segona equació per $3$ i **restar**, o multiplicar-la per $-3$ i **sumar**, és exactament el mateix. Molts errors d'aquest tema són restes mal fetes: en restar cal canviar el signe de **tots** els termes de l'equació, inclòs el terme independent. Si et passa sovint, agafa el costum de triar sempre el multiplicador amb el signe que permeti **sumar**. Sumant és més difícil equivocar-se que restant.
 :::
 
 ## Quan no encaixen: el mínim comú múltiple
@@ -198,12 +198,12 @@ $$
 
 Les dues reduccions són independents i juntes donen la solució completa $(2,4)$ sense necessitat de substituir. La comprovació és immediata: $3\cdot2-2\cdot4=6-8=-2$ i $4\cdot2+3\cdot4=8+12=20$.
 
-Observa que el coeficient que apareix al final, $-17$ i $17$, és el mateix tret del signe en les dues reduccions. No és casualitat: com veurem en l'apartat dedicat a la discussió, aquest número és $ab'-a'b$, la quantitat que decideix si el sistema té solució única.
+Observa que el coeficient que apareix al final, $-17$ i $17$, és el mateix tret del signe en les dues reduccions. No és casualitat: com veurem en l'apartat dedicat a la discussió, aquest nombre és $ab'-a'b$, la quantitat que decideix si el sistema té solució única.
 
 ::: {.callout-note}
-## Multiplicació creuada: la recepta que mai falla
+## Multiplicació creuada: la recepta que mai no falla
 
-Si no us apeteix calcular mínims comuns múltiples, sempre podeu eliminar la $x$ multiplicant la primera equació per $a'$ i la segona per $-a$:
+Si no et ve de gust calcular mínims comuns múltiples, sempre pots eliminar la $x$ multiplicant la primera equació per $a'$ i la segona per $-a$:
 
 $$
 \left\{
@@ -219,11 +219,11 @@ $$
 Funciona sempre, però produeix nombres més grans del necessari quan els coeficients tenen factors comuns. El mínim comú múltiple és la versió econòmica d'aquesta mateixa idea.
 :::
 
-## Preparar el sistema: parèntesi, fraccions i decimals
+## Preparar el sistema: parèntesis, fraccions i decimals
 
-El mètode exigeix que les equacions estiguin en la forma $ax+by=c$. Aquest treball previ és el mateix que ja feien amb les equacions d'una incògnita.
+El mètode exigeix que les equacions estiguin en la forma $ax+by=c$. Aquest treball previ és el mateix que ja feies amb les equacions d'una incògnita.
 
-**Exemple 4 (parèntesi).** Resol
+**Exemple 4 (parèntesis).** Resol
 
 $$
 \left\{
@@ -234,7 +234,7 @@ $$
 \right.
 $$
 
-Desenvolupant la primera: $3x - 3 + 2y + 4 = 11$, és a dir $3x + 2y = 10$. Desenvolupant la segona: $2x + 2y - x + y = 8$, és a dir $x + 3y = 8$. Cura amb el signe menys davant del parèntesi: canvia els dos termes de dins.
+Desenvolupant la primera: $3x - 3 + 2y + 4 = 11$, és a dir $3x + 2y = 10$. Desenvolupant la segona: $2x + 2y - x + y = 8$, és a dir $x + 3y = 8$. Compte amb el signe menys davant del parèntesi: canvia els dos termes de dins.
 
 $$
 \left\{
@@ -258,7 +258,7 @@ $$
 \right.
 $$
 
-Es multiplica cada equació completa pel mínim comú múltiple dels seus denominadors. La primera per $6$: $3x + 2y = 24$. La segona per $12$: $3x - 2y = 12$. Ara els coeficients de la $y$ són oposats i n'hi ha prou:
+Es multiplica cada equació completa pel mínim comú múltiple dels seus denominadors. La primera per $6$: $3x + 2y = 24$. La segona per $12$: $3x - 2y = 12$. Ara els coeficients de la $y$ són oposats i n'hi ha prou amb sumar:
 
 $$
 6x = 36 \;\Longrightarrow\; x = 6, \qquad 2y = 24 - 18 = 6 \;\Longrightarrow\; y = 3
@@ -287,7 +287,7 @@ L'error més repetit d'aquest bloc consisteix a multiplicar només els termes qu
 
 ### Applet · Mètode de reducció {.unnumbered}
 
-Escriu les dues equacions, tria quina incògnita vols eliminar i observa com es calculen els multiplicadors a partir del mínim comú múltiple, com queda el sistema equivalent i quina equació d'una sola incògnita resulta en sumar. Primer podeu eliminar la $x$ i després la $y$ per a comparar quina elecció dóna nombres més còmodes. Els coeficients es poden escriure com enters, com decimals amb coma —per exemple $0{,}5$— o com fraccions amb barra —per exemple $3/4$—; també s'accepten parèntesis i les incògnites en qualsevol ordre.
+Escriu les dues equacions, tria quina incògnita vols eliminar i observa com es calculen els multiplicadors a partir del mínim comú múltiple, com queda el sistema equivalent i quina equació d'una sola incògnita resulta en sumar. Prova d'eliminar primer la $x$ i després la $y$ per comparar quina elecció dona nombres més còmodes. Els coeficients es poden escriure com a enters, com a decimals amb coma —per exemple $0{,}5$— o com a fraccions amb barra —per exemple $3/4$—; també s'accepten parèntesis i les incògnites en qualsevol ordre.
 
 ::: {#panel-reduccion .applet-panel data-applet-sys="reduccion"}
 :::
@@ -296,7 +296,7 @@ Fixa't especialment en els sistemes on els coeficients d'una incògnita ja són 
 
 ## Els casos degenerats: quan desapareixen les dues incògnites
 
-En reduir pot ocórrer una cosa inesperada: que es vagi la incògnita que buscàvem eliminar i, amb ella, també l'altra. Lluny de ser un problema, aquesta situació és la resposta.
+En reduir pot passar una cosa inesperada: que desaparegui la incògnita que volíem eliminar i, amb ella, també l'altra. Lluny de ser un problema, aquesta situació és la resposta.
 
 **Exemple 7.** Resol
 
@@ -309,9 +309,9 @@ $$
 \right.
 $$
 
-Multiplicant la primera per $-2$ i sumant: $-4x-6y=-10$ més $4x+6y=10$ dóna $0 = 0$.
+Multiplicant la primera per $-2$ i sumant: $-4x-6y=-10$ més $4x+6y=10$ dona $0 = 0$.
 
-No hi ha equació que resoldre, perquè la igualtat obtinguda és certa però buida de contingut. El que ha passat és que la segona equació és la primera multiplicada per $2$: les dues diuen exactament el mateix. El sistema té **infinites solucions**: tots els parells que compleixen $2x+3y=5$. S'expressen prenent una incògnita com a paràmetre:
+No hi ha cap equació per resoldre, perquè la igualtat obtinguda és certa però buida de contingut. El que ha passat és que la segona equació és la primera multiplicada per $2$: les dues diuen exactament el mateix. El sistema té **infinites solucions**: tots els parells que compleixen $2x+3y=5$. S'expressen prenent una incògnita com a paràmetre:
 
 $$
 y = \lambda, \qquad x = \dfrac{5-3\lambda}{2}, \qquad \lambda \in \mathbb{R}
@@ -330,7 +330,7 @@ $$
 \right.
 $$
 
-Amb la mateixa reducció s'obté $0 = -3$, que és **fals**. Cap parella de nombres pot complir alhora les dues equacions: si $2x+3y$ val $5$, llavors $4x+6y$ ha de valer $10$, i la segona equació exigeix $7$. El sistema **no té solució**.
+Amb la mateixa reducció s'obté $0 = -3$, que és **fals**. Cap parella de nombres no pot complir alhora les dues equacions: si $2x+3y$ val $5$, llavors $4x+6y$ ha de valer $10$, i la segona equació exigeix $7$. El sistema **no té solució**.
 
 ::: {.callout-note}
 ## Com llegir el resultat de la reducció
@@ -339,14 +339,14 @@ Després de reduir pots trobar-te amb tres finals diferents:
 
 - Una **equació de primer grau** del tipus $ky = k'$ amb $k \neq 0$: el sistema té una única solució. És **compatible determinat**.
 - Una **igualtat numèrica certa**, $0=0$: les dues equacions són proporcionals i hi ha infinites solucions. És **compatible indeterminat**.
-- Una **igualtat numèrica falsa**, $0 = k$ amb $k \neq 0$: no hi ha solució. És **incompatible**.
+- Una **igualtat numèrica falsa**, $0 = c$ amb $c \neq 0$: no hi ha solució. És **incompatible**.
 
 Aquesta lectura és el germen de la discussió de sistemes i del mètode de Gauss, i funciona igual amb tres o més incògnites.
 :::
 
 ## Els tres mètodes, un al costat de l'altre
 
-Substitució, igualació i reducció resolen el mateix problema i donen sempre la mateixa resposta. La diferència està en la comoditat, i triar bé estalvia la meitat del treball.
+Substitució, igualació i reducció resolen el mateix problema i donen sempre la mateixa resposta. La diferència està en la comoditat, i triar bé estalvia la meitat de la feina.
 
 Prenguem el sistema
 
@@ -361,18 +361,18 @@ $$
 
 **Per substitució.** La $y$ de la primera equació té coeficient $-1$: s'aïlla sense fraccions, $y = 5x-3$. Substituint en la segona, $2x + 3(5x-3) = 8$, és a dir $2x + 15x - 9 = 8$, per tant $17x = 17$ i $x = 1$. Llavors $y = 5\cdot 1 - 3 = 2$.
 
-**Per igualació.** Desplaçant la $y$ en les dues equacions: $y = 5x-3$ i $y = \dfrac{8-2x}{3}$. Igualant, $5x-3 = \dfrac{8-2x}{3}$, i multiplicant per $3$, $15x - 9 = 8 - 2x$, d'on $17x = 17$ i $x=1$; la $y$ surt sense més de qualsevol dels dos aïllaments.
+**Per igualació.** Aïllant la $y$ en les dues equacions: $y = 5x-3$ i $y = \dfrac{8-2x}{3}$. Igualant, $5x-3 = \dfrac{8-2x}{3}$, i multiplicant per $3$, $15x - 9 = 8 - 2x$, d'on $17x = 17$ i $x=1$; la $y$ surt directament de qualsevol dels dos aïllaments.
 
-**Per reducció.** Multiplicant la primera equació per $3$: $15x - 3y = 9$. Sumada a la segona, $17x = 17$ i $x=1$; per tant $y = 5-3 = 2$.
+**Per reducció.** Multiplicant la primera equació per $3$: $15x - 3y = 9$. Sumada a la segona, $17x = 17$ i $x=1$; després $y = 5-3 = 2$.
 
 Els tres camins desemboquen en la mateixa equació $17x=17$, la qual cosa no és casualitat: els tres mètodes són, en el fons, formes diferents d'escriure la mateixa combinació lineal. La solució és $(1,2)$.
 
 ::: {.callout-tip}
 ## Quin mètode triar
 
-- **Reducció**, si els coeficients d'una incògnita són iguals, oposats o múltiples un de l'altre. És el més ràpid i l'únic que evita fraccions intermèdies.
-- **Substitució**, si alguna incògnita té coeficient $1$ o $-1$, perquè es buida sense denominadors. És també el mètode que es generalitza millor a tres o més incògnites.
-- **Igualació **, si la **misma** incògnita s'aïlla amb facilitat en les dues equacions, o quan el sistema ja ve donat en la forma $y = \ldots$, $y = \ldots$, típica dels problemes de tarifes i de punts d'equilibri.
+- **Reducció**, si els coeficients d'una incògnita són iguals, oposats o múltiples un de l'altre. Sol ser el més ràpid i el que millor evita les fraccions intermèdies.
+- **Substitució**, si alguna incògnita té coeficient $1$ o $-1$, perquè s'aïlla sense denominadors. És també el mètode que es generalitza millor a tres o més incògnites.
+- **Igualació**, si la **mateixa** incògnita s'aïlla amb facilitat en les dues equacions, o quan el sistema ja ve donat en la forma $y = \ldots$, $y = \ldots$, típica dels problemes de tarifes i de punts d'equilibri.
 
 I una regla general: mira el sistema uns segons abans de començar a escriure. Aquests segons valen més que qualsevol drecera.
 :::
@@ -388,7 +388,7 @@ Introdueix un sistema i observa com es resol simultàniament per substitució, p
 
 **Problema 1 · Taquilla.** En una sessió de cinema s'han venut $120$ entrades i s'han recaptat $810$ euros. L'entrada d'adult costa $8$ euros i la infantil, $5$ euros. Quantes entrades de cada tipus s'han venut?
 
-Anomenem $x$ al nombre d'entrades d'adult i $y$ al d'entrades infantils.
+Anomenem $x$ el nombre d'entrades d'adult i $y$ el d'entrades infantils.
 
 $$
 \left\{
@@ -399,9 +399,9 @@ x & + & y & = & 120 \\
 \right.
 $$
 
-Multiplicant la primera equació per $-5$ i sumant: $-5x-5y=-600$ més $8x+5y=810$ dóna $3x = 210$, per tant $x = 70$ i $y = 50$. Es van vendre $70$ entrades d'adult i $50$ infantils, i la recaptació quadra: $70\cdot 8 + 50\cdot 5 = 560 + 250 = 810$ euros.
+Multiplicant la primera equació per $-5$ i sumant: $-5x-5y=-600$ més $8x+5y=810$ dona $3x = 210$, per tant $x = 70$ i $y = 50$. Es van vendre $70$ entrades d'adult i $50$ infantils, i la recaptació quadra: $70\cdot 8 + 50\cdot 5 = 560 + 250 = 810$ euros.
 
-**Problema 2 · Mescla de cafès.** Es volen preparar $30$ quilos d'una barreja de cafè que es vendrà a $10$ euros el quilo, combinant un cafè de $12$ euros el quilo amb un altre de $9$ euros el quilo. Quants quilos de cadascun fan falta?
+**Problema 2 · Mescla de cafès.** Es volen preparar $30$ quilos d'una barreja de cafè que es vendrà a $10$ euros el quilo, combinant un cafè de $12$ euros el quilo amb un altre de $9$ euros el quilo. Quants quilos de cadascun calen?
 
 Amb $x$ quilos del primer i $y$ del segon:
 
@@ -414,7 +414,7 @@ x & + & y & = & 30 \\
 \right.
 $$
 
-La segona equació expressa que el valor total de la mescla és $30\cdot 10 = 300$ euros. Multiplicant la primera per $-9$: $-9x-9y=-270$, i sumant, $3x = 30$, és a dir $x = 10$ i $y = 20$. Es necessiten $10$ quilos del cafè car i $20$ de l' barat.
+La segona equació expressa que el valor total de la mescla és $30\cdot 10 = 300$ euros. Multiplicant la primera per $-9$: $-9x-9y=-270$, i sumant, $3x = 30$, és a dir $x = 10$ i $y = 20$. Es necessiten $10$ quilos del cafè car i $20$ del barat.
 
 Val la pena mirar la resposta amb ulls crítics: el preu de la mescla, $10$ euros, està més prop de $9$ que de $12$, i en conseqüència hi ha més quilos del cafè de $9$ euros. Si el resultat hagués sortit al contrari, sabríem sense comprovar res que hi ha un error.
 
@@ -455,19 +455,19 @@ Aquest enunciat és un parany clàssic: la resposta intuïtiva «l'ampolla pesa 
 2. Restar malament: canviar el signe del primer terme i oblidar la resta.
 3. Triar els multiplicadors amb el mateix signe quan els coeficients ja el tenen, i acabar duplicant la incògnita en comptes d'eliminar-la.
 4. Reduir sense haver ordenat abans les equacions, sumant la $x$ d'una amb la $y$ de l'altra.
-5. Usa el multiplicador $0$ en una de les equacions: això destrueix la informació d'aquesta equació.
+5. Fer servir el multiplicador $0$ en una de les equacions: això destrueix la informació d'aquesta equació.
 6. Substituir el valor trobat en una equació ja transformada en lloc d'una original.
 7. Interpretar $0=0$ com «no té solució» i $0=5$ com a «infinites solucions». És exactament a l'inrevés.
 8. Donar per acabat l'exercici amb una sola incògnita calculada.
-9. No comprovar. Una comprovació en les dues equacions costa vint segons i detecta gairebé totes les fallades.
+9. No comprovar. Una comprovació en les dues equacions costa vint segons i detecta gairebé tots els errors.
 :::
 
 ::: {.callout-tip}
 ## D'on ve aquesta idea
 
-Eliminar una incògnita combinant equacions és una de les tècniques més antigues de l'àlgebra. En un text matemàtic xinès de fa més de dos mil anys, dedicat a repartiments de gra i a problemes de rendiment agrícola, es resolen sistemes de diverses equacions col·locant els coeficients en columnes sobre un tauler de càlcul i restant columnes entre si fins a deixar una sola incògnita. El procediment és, excepte la notació, idèntic al qual acaben d'aprendre.
+Eliminar una incògnita combinant equacions és una de les tècniques més antigues de l'àlgebra. En un text matemàtic xinès de fa més de dos mil anys, dedicat a repartiments de gra i a problemes de rendiment agrícola, es resolen sistemes de diverses equacions col·locant els coeficients en columnes sobre un tauler de càlcul i restant columnes entre si fins a deixar una sola incògnita. El procediment és, excepte la notació, idèntic al que acabes d'aprendre.
 
-Gairebé dos mil·lennis després, aquesta mateixa idea es va sistematitzar en el que avui anomenem mètode de Gauss, que estudiaran més endavant en aquest tema: no és una altra cosa que la reducció aplicada de forma ordenada a sistemes de tres, quatre o cent incògnites. Per això val la pena fer-se amb ella ara, amb dues.
+Gairebé dos mil·lennis després, aquesta mateixa idea es va sistematitzar en el que avui anomenem mètode de Gauss, que estudiaràs més endavant en aquest tema: no és una altra cosa que la reducció aplicada de forma ordenada a sistemes de tres, quatre o cent incògnites. Per això val la pena dominar-la ara, amb dues.
 :::
 
 ## Resum de l'apartat
@@ -480,24 +480,24 @@ Gairebé dos mil·lennis després, aquesta mateixa idea es va sistematitzar en e
 - Abans de reduir, cal **preparar** el sistema: eliminar parèntesis, denominadors i decimals i ordenar les equacions en la forma $ax+by=c$.
 - En eliminar els denominadors o decimals es multiplica l'equació **completa**, terme independent inclòs.
 - Es pot calcular la segona incògnita per substitució en una equació original o repetint la reducció amb l'altra incògnita.
-- El resultat de la reducció classifica el sistema: una equació de primer grau indica **solució única**; $0=0$ indica **infinites solucions**; $0=k$ amb $k\neq0$ indica que **no hi ha solució**.
-- Les infinites solucions s'expressen amb un **paràmetre**: es pren una incògnita igual a $\lambda$ i es buida l'altra en funció de $\lambda$.
+- El resultat de la reducció classifica el sistema: una equació de primer grau indica **solució única**; $0=0$ indica **infinites solucions**; $0=c$ amb $c\neq0$ indica que **no hi ha solució**.
+- Les infinites solucions s'expressen amb un **paràmetre**: es pren una incògnita igual a $\lambda$ i s'aïlla l'altra en funció de $\lambda$.
 - Reducció, substitució i igualació condueixen a la mateixa equació final; l'elecció és una qüestió de comoditat i es decideix mirant els coeficients.
 - La reducció és l'antecedent directe del mètode de Gauss per a sistemes amb més incògnites.
 
 ## Exercicis proposats
 
-1. Torna per reducció, eliminant primer la $x$ i després la $y$, i comprova que obtens el mateix:
+1. Resol per reducció, eliminant primer la $x$ i després la $y$, i comprova que obtens el mateix:
    a) $\left\{\begin{array}{l} 3x-2y=4 \\ 2x-3y=2 \end{array}\right.$
    b) $\left\{\begin{array}{l} x-3y=1 \\ 4x+5y=-2 \end{array}\right.$
-2. Torna per reducció $\left\{\begin{array}{l} 3x+4y=10 \\ 5x-2y=8 \end{array}\right.$ i indica quins multiplicadors has usat i per què.
+2. Resol per reducció $\left\{\begin{array}{l} 3x+4y=10 \\ 5x-2y=8 \end{array}\right.$ i indica quins multiplicadors has fet servir i per què.
 3. Suprimeix els denominadors i resol $\left\{\begin{array}{l} \dfrac{x}{2}+\dfrac{y}{5}=4 \\[4pt] \dfrac{x}{3}-\dfrac{y}{2}=-\dfrac{1}{2} \end{array}\right.$
 4. Desenvolupa els parèntesis i resol $\left\{\begin{array}{l} 2(x-y)+3y=9 \\ 3(x+2y)-2(x-y)=12 \end{array}\right.$
-5. Torna $\left\{\begin{array}{l} 0{,}3x+0{,}4y=2{,}5 \\ 0{,}5x-0{,}2y=0{,}7 \end{array}\right.$ multiplicant prèviament per $10$.
+5. Resol $\left\{\begin{array}{l} 0{,}3x+0{,}4y=2{,}5 \\ 0{,}5x-0{,}2y=0{,}7 \end{array}\right.$ multiplicant prèviament per $10$.
 6. Redueix i classifica segons el que obtinguis:
    a) $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=-3 \end{array}\right.$
    b) $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=1 \end{array}\right.$
-   En el cas d'infinites solucions, escríbeles amb un paràmetre $\lambda$ i dóna tres solucions concretes.
+   En el cas d'infinites solucions, escriu-les amb un paràmetre $\lambda$ i dona tres solucions concretes.
 7. Un espectacle ven dos tipus d'entrada. Tres entrades d'adult i dos infantils costen $61$ euros; dos d'adult i cinc infantils costen $70$ euros. Troba els dos preus.
 8. Troba dos nombres la suma dels quals sigui $45$ i la diferència dels quals sigui $11$, plantejant i reduint el sistema corresponent.
 9. Resol el mateix sistema $\left\{\begin{array}{l} 4x+y=9 \\ 3x-2y=4 \end{array}\right.$ pels tres mètodes i decideix, argumentant, quin ha estat el més còmode.
@@ -507,15 +507,15 @@ Gairebé dos mil·lennis després, aquesta mateixa idea es va sistematitzar en e
 ## Solucions
 
 1. a) Eliminant la $x$ amb multiplicadors $2$ i $-3$: $5y=2$, per tant $y=\dfrac{2}{5}$; eliminant la $y$ amb multiplicadors $3$ i $-2$: $5x=8$, per tant $x=\dfrac{8}{5}$. Solució $\left(\dfrac{8}{5},\dfrac{2}{5}\right)$. Comprovació: $2\cdot\dfrac{8}{5}-3\cdot\dfrac{2}{5}=\dfrac{16-6}{5}=2$.
-   b) Multiplicant la primera per $-4$: $-17y=6$, per tant $y=-\dfrac{6}{17}$ i $x=1+3y=-\dfrac{1}{17}$. Solució $\left(-\dfrac{1}{17},-\dfrac{6}{17}\right)$.
+   b) Multiplicant la primera per $-4$ i sumant: $17y=-6$, per tant $y=-\dfrac{6}{17}$ i $x=1+3y=-\dfrac{1}{17}$. Solució $\left(-\dfrac{1}{17},-\dfrac{6}{17}\right)$.
 2. Multiplicant la segona equació per $2$ els coeficients de la $y$ queden $+4$ i $-4$: $3x+4y=10$ i $10x-4y=16$ donen $13x=26$, $x=2$, i d'aquí $y=\dfrac{10-6}{4}=1$. Solució $(2,1)$. S'ha triat la $y$ perquè $4$ és múltiple de $2$ i no cal tocar la primera equació.
-3. Multiplicant per $10$ i per $6$: $5x+2y=40$ i $2x-3y=-3$. Amb multiplicadors $3$ i $2$ se suprimirà la $y$: $19x=114$, per tant $x=6$ i $y=5$. Solució $(6,5)$.
+3. Multiplicant per $10$ i per $6$: $5x+2y=40$ i $2x-3y=-3$. Amb multiplicadors $3$ i $2$ s'elimina la $y$: $19x=114$, per tant $x=6$ i $y=5$. Solució $(6,5)$.
 4. Les equacions es redueixen a $2x+y=9$ i $x+8y=12$. Multiplicant la segona per $-2$: $-15y=-15$, per tant $y=1$ i $x=4$. Solució $(4,1)$.
 5. Queda $3x+4y=25$ i $5x-2y=7$. Multiplicant la segona per $2$: $13x=39$, per tant $x=3$ i $y=4$. Solució $(3,4)$.
 6. a) Multiplicant la segona per $3$ i sumant resulta $0=0$: sistema compatible indeterminat. Totes les solucions compleixen $x-2y=3$, és a dir $y=\lambda$, $x=3+2\lambda$. Amb $\lambda=0,1,-1$ s'obtenen $(3,0)$, $(5,1)$ i $(1,-1)$.
-   b) La mateixa operació dóna $0=12$, fals: sistema incompatible, sense solució.
+   b) La mateixa operació dona $0=12$, fals: sistema incompatible, sense solució.
 7. Amb $a$ el preu d'adult i $n$ l'infantil, $3a+2n=61$ i $2a+5n=70$. Multiplicant per $5$ i $-2$: $11a=165$, per tant $a=15$ euros i $n=8$ euros.
 8. $x+y=45$ i $x-y=11$. Sumant, $2x=56$ i $x=28$; restant, $2y=34$ i $y=17$. Els nombres són $28$ i $17$.
-9. Solució $(2,1)$. Per reemplaçament convé aïllar $y=9-4x$ en la primera, perquè el seu coeficient és $1$; per reducció basta multiplicar la primera per $2$ i sumar, el que dóna $11x=22$; la igualació obliga a aïllar $x$ o $y$ dues vegades i arrossega denominadors. El més còmode és la reducció, seguit de prop per la substitució.
+9. Solució $(2,1)$. Per substitució convé aïllar $y=9-4x$ en la primera, perquè el seu coeficient és $1$; per reducció n'hi ha prou amb multiplicar la primera per $2$ i sumar, cosa que dona $11x=22$; la igualació obliga a aïllar $x$ o $y$ dues vegades i arrossega denominadors. El més còmode és la reducció, seguida de prop per la substitució.
 10. A $\left\{\begin{array}{l} x+y=3 \\ x-y=1 \end{array}\right.$, la solució del qual és $(2,1)$, multiplicar la segona equació per $0$ la converteix en $0=0$ i deixa només $x+y=3$, que té infinites solucions. En multiplicar per zero s'ha perdut informació i el sistema resultant ja no és equivalent al de partida.
 :::

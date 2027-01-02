@@ -26,7 +26,7 @@ Un sistema $3\times3$ se puede resolver despejando y sustituyendo, como viste en
 
 Además, la sustitución no responde con claridad a la pregunta más importante: **¿cuántas soluciones tiene?** Cuando aparece algo raro a mitad de camino —una identidad, una contradicción— hay que pararse a interpretarla, y no siempre resulta evidente.
 
-El **método de Gauss** resuelve las dos cosas a la vez. Es un **algoritmo**: una secuencia fija de pasos que, aplicada sin pensar, siempre llega al final. Y su resultado es un sistema escalonado cuya última fila dice, de un vistazo, si el sistema tiene una solución, infinitas o ninguna. Funciona con tres incógnitas y con treinta, y es exactamente lo que hace un ordenador cuando le pides resolver un sistema lineal.
+El **método de Gauss** resuelve las dos cosas a la vez. Es un **algoritmo**: una secuencia fija de pasos que, aplicada sin pensar, siempre llega al final. Y su resultado es un sistema escalonado cuya última fila dice, de un vistazo, si el sistema tiene una solución, infinitas o ninguna. Funciona con tres incógnitas y con treinta, y es, en esencia, lo que hace un ordenador cuando le pides resolver un sistema lineal.
 
 ::: {.callout-note}
 ## La idea en una frase
@@ -66,7 +66,7 @@ donde $k$ se elige justamente para que se anule un coeficiente de $F_i$.
 ## Dos transformaciones prohibidas
 
 - **Multiplicar una fila por cero.** $F_2 \to 0\cdot F_2$ convierte la ecuación en $0=0$ y borra información: el sistema resultante puede tener más soluciones que el original.
-- **Sustituir dos filas a la vez por combinaciones suyas**, del tipo $F_1 \to F_1+F_2$ y $F_2 \to F_1 - F_2$ hechas **simultáneamente** con las filas ya modificadas. Si mezclas las dos ecuaciones y pierdes las originales, puedes acabar con un sistema que no es equivalente. La regla de oro es: **en cada paso se modifica una sola fila, y la fila que se usa como auxiliar se deja intacta**.
+- **Sustituir dos filas a la vez por combinaciones suyas**, por ejemplo $F_1 \to F_1-F_2$ y $F_2 \to F_2 - F_1$ calculadas **simultáneamente** con las filas originales. Las dos ecuaciones nuevas son opuestas, así que se pierde información y el sistema deja de ser equivalente. La regla de oro es: **en cada paso se modifica una sola fila, y la fila que se usa como auxiliar se deja intacta**.
 :::
 
 ::: {.callout-note}
@@ -217,7 +217,7 @@ Solución: $(0,-1,1)$. Comprobación en el sistema original: $0 - 4 + 3 = -1$; $
 ::: {.callout-tip}
 ## Multiplicar una fila también está permitido
 
-En el paso $F_3 \to 11F_3 + 6F_2$ se ha multiplicado la fila que cambia por $11$. Es una combinación de dos operaciones elementales (multiplicar por $11\neq0$ y sumar un múltiplo de otra fila), así que es perfectamente lícita y evita trabajar con fracciones desde el principio. Lo que **no** puedes hacer es multiplicar por $11$ la fila auxiliar $F_2$ y dejarla modificada.
+En el paso $F_3 \to 11F_3 + 6F_2$ se ha multiplicado la fila que cambia por $11$. Es una combinación de dos operaciones elementales (multiplicar por $11\neq0$ y sumar un múltiplo de otra fila), así que es perfectamente lícita y evita trabajar con fracciones desde el principio. Lo que conviene **no** hacer es aprovechar el mismo paso para multiplicar por $11$ la fila auxiliar $F_2$: aunque por separado sería una operación válida, modificar dos filas a la vez es la forma más fácil de equivocarse.
 :::
 
 ### Applet · Método de Gauss paso a paso {.unnumbered}
@@ -368,7 +368,7 @@ Un sistema está en **forma escalonada** cuando:
 - las filas nulas, si las hay, están todas al final;
 - el pivote de cada fila está **estrictamente más a la derecha** que el de la fila anterior.
 
-El número de pivotes coincide con el número de ecuaciones **realmente independientes** del sistema, es decir, con la cantidad de información no redundante que contiene.
+En un sistema compatible, el número de pivotes coincide con el número de ecuaciones **realmente independientes** del sistema, es decir, con la cantidad de información no redundante que contiene.
 :::
 
 En el ejemplo 1, la forma escalonada tenía pivotes en $x$, en $y$ y en $z$: tres pivotes y tres incógnitas, y por eso la solución era única. En el ejemplo 3 había pivotes en $x$ y en $y$, pero no en $z$: dos pivotes y tres incógnitas, y la incógnita sin pivote, $z$, se convirtió en el parámetro. Esta correspondencia no es casual:
@@ -390,7 +390,7 @@ Escribe un sistema o una matriz ampliada y el applet la escalona marcando en cad
 ::: {#panel-escalonada .applet-panel data-applet-sys="escalonada"}
 :::
 
-Un experimento muy revelador: parte de un sistema con solución única y modifica **solo el término independiente** de la tercera ecuación. Verás que el sistema pasa a ser incompatible sin que cambie ningún pivote. Después, en un sistema indeterminado, haz lo mismo: comprobarás que ahí sí basta tocar un término independiente para convertir la fila nula en fila incompatible. Es la diferencia entre lo que aportan los coeficientes y lo que aportan los términos independientes.
+Un experimento muy revelador: parte de un sistema con solución única y modifica **solo el término independiente** de la tercera ecuación. Verás que no cambia ningún pivote y que el sistema sigue siendo compatible determinado: solo varía la solución. Después, en un sistema indeterminado, haz lo mismo: comprobarás que ahí sí basta tocar un término independiente para convertir la fila nula en fila incompatible. Es la diferencia entre lo que aportan los coeficientes y lo que aportan los términos independientes.
 
 ## Una variante: el método de Gauss-Jordan
 
@@ -406,21 +406,21 @@ z & = & r
 $$
 en el que la solución se lee directamente, sin sustituir nada. Esa variante se conoce como **método de Gauss-Jordan**.
 
-¿Cuál conviene? A mano, para sistemas $3\times3$, el método de Gauss puro suele ser más rápido: la sustitución hacia atrás cuesta muy poco y evita fracciones intermedias. Gauss-Jordan resulta preferible cuando hay que resolver muchos sistemas con los mismos coeficientes o cuando se trabaja con un ordenador, donde la sistematicidad importa más que el número de cuentas.
+¿Cuál conviene? A mano, para sistemas $3\times3$, el método de Gauss puro suele ser más rápido: la sustitución hacia atrás cuesta muy poco y evita fracciones intermedias. Gauss-Jordan resulta cómodo cuando interesa leer la solución directamente y, más adelante, para calcular la inversa de una matriz. Los programas de ordenador, en cambio, suelen resolver sistemas con versiones del método de Gauss, porque necesita menos operaciones.
 
 ::: {.callout-tip}
 ## Un método con dos mil años de historia
 
-La eliminación ordenada de incógnitas aparece descrita en un tratado chino de hace más de dos milenios, donde los coeficientes se colocaban con varillas sobre un tablero en columnas y se restaban columnas entre sí exactamente como aquí se restan filas. En Europa, el procedimiento se difundió a comienzos del siglo XIX ligado a los cálculos astronómicos y geodésicos, donde había que ajustar sistemas grandes a partir de observaciones con error, y de ahí tomó el nombre con el que hoy se estudia.
+La eliminación ordenada de incógnitas aparece descrita en un tratado chino de hace más de dos milenios, donde los coeficientes se colocaban con varillas sobre un tablero en columnas y se restaban columnas entre sí exactamente como aquí se restan filas. En Europa, la eliminación ya se conocía en el siglo XVIII; a comienzos del XIX ganó protagonismo en los cálculos astronómicos y geodésicos, donde había que ajustar sistemas grandes a partir de observaciones con error, y de ese uso, a través de la notación de Gauss, tomó el nombre con el que hoy se estudia.
 
-Lo llamativo es que el algoritmo no ha cambiado: la rutina que resuelve sistemas lineales dentro de una hoja de cálculo, de un programa de estadística o del motor de recomendaciones de una plataforma digital es, con optimizaciones técnicas, este mismo escalonamiento. Aprenderlo a mano con tres incógnitas es aprender lo que después se ejecuta con miles.
+Lo llamativo es que la idea sigue viva: muchos programas que resuelven sistemas lineales, desde una hoja de cálculo hasta un simulador de ingeniería, usan versiones refinadas de este mismo escalonamiento. Aprenderlo a mano con tres incógnitas es aprender lo que después se ejecuta con miles.
 :::
 
 ## Errores frecuentes
 
 1. **No alinear las incógnitas en columnas.** Si una ecuación viene como $3x = 2y - 1$, hay que reescribirla como $3x - 2y + 0z = -1$ antes de empezar. Escalonar con las columnas desordenadas garantiza el desastre.
 2. **Olvidar los coeficientes nulos.** En $-x - y = 1$ el coeficiente de $z$ es $0$, y esa columna existe. Saltársela desplaza todas las cuentas.
-3. **Aplicar la operación a la fila equivocada.** $F_3 \to F_3 - 2F_1$ modifica $F_3$; $F_1$ queda **igual**. Modificar también la auxiliar rompe la equivalencia.
+3. **Aplicar la operación a la fila equivocada.** $F_3 \to F_3 - 2F_1$ modifica $F_3$; $F_1$ queda **igual**. Modificar además la auxiliar en el mismo paso puede romper la equivalencia.
 4. **Volver a tocar la primera fila en el tercer paso.** Al eliminar la $y$ de la tercera ecuación solo se pueden usar las filas segunda y tercera; si se mezcla la primera, reaparece la $x$.
 5. **Errores de signo al restar.** $F_3 \to F_3 - F_2$ resta **todos** los términos, incluido el independiente y con su signo: $1 - 7 = -6$, no $1 + 7$.
 6. **Multiplicar por cero.** $F_2 \to 0\cdot F_2$ está prohibido: no es una transformación válida.
@@ -479,7 +479,7 @@ Sustituyendo: $-4y - 3 = -5 \Rightarrow -4y = -2 \Rightarrow y = \dfrac{1}{2}$. 
 Solución: $\left(\dfrac{1}{2}, \dfrac{1}{2}, 1\right)$. Comprobación: $\dfrac{1}{2}+\dfrac{1}{2}+1=2$; $\dfrac{3}{2}-\dfrac{1}{2}=1$; $\dfrac{5}{2}+\dfrac{7}{2}-3=3$. Correcto.
 :::
 
-**3 (básico).** Clasifica sin terminar de resolver: al escalonar tres sistemas se ha llegado a las terceras filas $7z = 14$, $0 = 0$ y $0 = -3$. ¿De qué tipo es cada uno?
+**3 (básico).** Clasifica sin terminar de resolver: al escalonar tres sistemas cuyas dos primeras filas tienen pivote en $x$ y en $y$ se ha llegado a las terceras filas $7z = 14$, $0 = 0$ y $0 = -3$. ¿De qué tipo es cada uno?
 
 ::: {.callout-note collapse="true"}
 ## Solución
@@ -514,7 +514,7 @@ $F_2 \to F_2 - 2F_1$: $y + z = 2$. $F_3 \to F_3 - 3F_1$: $y + z = 3$.
 
 $F_3 \to F_3 - F_2$: $0 = 1$. **Fila incompatible**.
 
-El sistema es **incompatible**: no tiene solución. Los planos segundo y tercero exigen que $y+z$ valga a la vez $2$ y $3$.
+El sistema es **incompatible**: no tiene solución. Las filas segunda y tercera, ya transformadas, exigen que $y+z$ valga a la vez $2$ y $3$.
 :::
 
 **6 (medio).** Resuelve el sistema homogéneo $\{x + y + 2z = 0,\ 2x + 5y - 6z = 0,\ 3x + 4y + z = 0\}$ y di si tiene soluciones distintas de la trivial.
@@ -581,7 +581,7 @@ Con $z = k$: de la segunda, $y = \dfrac{2k}{3}$; de la primera, $x = 1 + 2y - z 
 Solución: $x = 1 + \dfrac{k}{3}$, $y = \dfrac{2k}{3}$, $z = k$, $k \in \mathbb{R}$.
 :::
 
-**10 (avanzado).** Encuentra el valor de $a$ para que el sistema $\{x + y + z = 1,\ 2x + 3y + z = 4,\ 3x + 4y + az = 5\}$ sea incompatible.
+**10 (avanzado).** ¿Existe algún valor de $a$ para el que el sistema $\{x + y + z = 1,\ 2x + 3y + z = 4,\ 3x + 4y + az = 5\}$ sea incompatible? Justifica la respuesta.
 
 ::: {.callout-note collapse="true"}
 ## Solución

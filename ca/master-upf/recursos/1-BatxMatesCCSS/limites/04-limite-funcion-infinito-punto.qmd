@@ -24,7 +24,7 @@ format:
 
 ## Idea intuïtiva de límit
 
-Un límit es pot definir com aquell lloc al qual, si no arribem, serem capaços de **acostar-nos tot el que vulguem**.
+Intuïtivament, un límit és el valor al qual ens podem acostar **tant com vulguem**, tant si l'arribem a assolir com si no.
 
 En sentit matemàtic, el límit d'una funció en un punt té el sentit de «lloc» cap al qual es dirigeix el valor de $f(x)$ quan la variable independent s'aproxima a un valor determinat.
 
@@ -40,7 +40,7 @@ Estimem $\lim_{x \to 2}\left(x^{2}-3\right)$ donant valors propers a $2$.
 |---|---|---|---|---|---|
 | $f(x)$ | $-2$ | $-0{,}75$ | $0{,}61$ | $0{,}9601$ | $0{,}996001$ |
 
-En aproximar-nos a $2$ amb valors **majors**, la funció s'apropa a $1$ des de dalt. En aproximar-nos amb valors **menors**, s'apropa a $1$ des de baix. Concloem que
+En aproximar-nos a $2$ amb valors **més grans**, la funció s'acosta a $1$ des de dalt. En aproximar-nos-hi amb valors **més petits**, s'acosta a $1$ des de baix. Concloem que
 
 $$
 \lim_{x \to 2}\left(x^{2}-3\right)=1.
@@ -49,10 +49,10 @@ $$
 <div data-applet-limx="definicion"></div>
 
 ::: {.callout-tip title="Activitat guiada amb l'aproximació"}
-1. Reprodueix l'exemple amb `x^2-3` en el punt $2$ i compara amb les dues taules.
-2. Prova `(x^2-1)/(x-1)` a $x=1$. La funció **no existeix** aquí, però el límit és $2$.
-3. Prova `sin(x)/x` a $x=0$. El resultat és $1$, un dels límits més famosos de les matemàtiques.
-4. Prova `abs(x)/x` a $x=0$. Aquí els dos costats discrepen: no hi ha límit.
+1. Reprodueix l'exemple amb `x^2-3` en el punt $2$ i compara'l amb les dues taules.
+2. Prova `(x^2-1)/(x-1)` en $x=1$. La funció **no hi existeix**, i tanmateix el límit és $2$.
+3. Prova `sin(x)/x` en $x=0$. El resultat és $1$, un dels límits més famosos de les matemàtiques.
+4. Prova `abs(x)/x` en $x=0$. Aquí els dos costats discrepen: no hi ha límit.
 5. Compara sempre les dues últimes línies de l'applet: el límit i el valor de la funció són coses diferents.
 :::
 
@@ -64,13 +64,13 @@ Donada una funció $f(x)$ i un punt $x=a$, es diu que el límit de $f(x)$ quan $
 per a tot $\varepsilon>0$ existeix un $\delta>0$ tal que, sempre que $0<\left|x-a\right|<\delta$, es compleix $\left|f(x)-L\right|<\varepsilon$.
 :::
 
-És una definició amb un alt nivell d'abstracció, i no és la que usarem per calcular. Però convé entendre la seva mecànica almenys una vegada, perquè explica **què** estem afirmant quan escrivim un límit.
+És una definició amb un alt nivell d'abstracció, i no és la que farem servir per calcular. Però convé entendre'n el mecanisme almenys una vegada, perquè explica **què** estem afirmant quan escrivim un límit.
 
-### Traducció a llenguatge pla
+### Traducció a llenguatge planer
 
-Dibuixa una banda horitzontal d'alçada $\varepsilon$ centrada en $L$. La definició diu que, per estreta que sigui aquesta banda, sempre podeu trobar una banda vertical d'amplada $\delta$ centrada en $a$ on la funció **no s'escapa** de la banda horitzontal.
+Dibuixa la franja horitzontal $(L-\varepsilon,\ L+\varepsilon)$, centrada en $L$. La definició diu que, per estreta que sigui aquesta franja, sempre pots trobar una franja vertical $(a-\delta,\ a+\delta)$ tal que, per a tot $x$ d'ella **diferent de $a$**, la gràfica **no s'escapa** de la franja horitzontal.
 
-I com això es pot fer per a qualsevol $\varepsilon$, es conclou que $L$ és el límit.
+I com que això es pot fer per a qualsevol $\varepsilon$, es conclou que $L$ és el límit.
 
 ### Exemple d'ús
 
@@ -80,40 +80,40 @@ $$
 \left|f(x)-L\right|<\varepsilon\ \Longleftrightarrow\ \left|2x+3-5\right|<\varepsilon\ \Longleftrightarrow\ 2\left|x-1\right|<\varepsilon\ \Longleftrightarrow\ \left|x-1\right|<\frac{\varepsilon}{2}.
 $$
 
-N'hi ha prou amb $\delta=\dfrac{\varepsilon}{2}$ perquè es verifiqui la definició.
+N'hi ha prou de prendre $\delta=\dfrac{\varepsilon}{2}$ perquè es verifiqui la definició.
 
 ::: {.callout-note title="Per què la desigualtat és estricta per l'esquerra"}
-En la definició apareix $0<\left|x-a\right|$, i aquest zero no està per casualitat. Serveix per a **excloure el mateix punt** $x=a$ de l'estudi.
+A la definició apareix $0<\left|x-a\right|$, i aquest zero no hi és per casualitat. Serveix per **excloure el mateix punt** $x=a$ de l'estudi.
 
-Aquesta exclusió és el que permet parlar del límit d'una funció en un punt on la funció no existeix. I és, en el fons, la raó que els límits siguin útils.
+Aquesta exclusió és la que permet parlar del límit d'una funció en un punt on la funció no existeix. I és, en el fons, la raó per la qual els límits són útils.
 :::
 
 <div data-applet-limx="epsilondelta"></div>
 
 ::: {.callout-tip title="Activitat guiada amb èpsilon i delta"}
-1. Reprodueix l'exemple amb `2*x+3` a $x=1$ i $\varepsilon=0{,}4$. El delta ha de rondar $0{,}2$.
-2. Divideix $\varepsilon$ entre deu i observa què passa a $\delta$. La relació $\delta=\varepsilon/2$ es manté.
-3. Prova `x^2` a $x=1$. Ara la relació entre $\delta$ i $\varepsilon$ no és tan senzilla.
-4. Usa la definició per a provar que $\lim_{x \to 1} x=1$. Què delta serveix?
+1. Reprodueix l'exemple amb `2*x+3` en $x=1$ i $\varepsilon=0{,}4$. La delta ha de ser al voltant de $0{,}2$.
+2. Divideix $\varepsilon$ entre deu i observa què li passa a $\delta$. La relació $\delta=\varepsilon/2$ es manté.
+3. Prova `x^2` en $x=1$. Ara la relació entre $\delta$ i $\varepsilon$ no és tan senzilla.
+4. Fes servir la definició per provar que $\lim_{x \to 1} x=1$. Quina delta serveix?
 :::
 
-## Límit d'una funció en l'infinit
+## Límit d'una funció a l'infinit
 
-Si considerem l'expressió algebraica d'una funció $f(x)$ com el terme general d'una successió, el límit de la funció quan $x$ tendeix a infinit **coincideix** amb el límit de la successió.
+Si una funció $f(x)$ té límit quan $x \to +\infty$, la successió $a_{n}=f(n)$ té **el mateix** límit; per això es calculen igual. El recíproc no és cert: la successió $a_{n}=\sin(2\pi n)=0$ tendeix a zero, però $f(x)=\sin(2\pi x)$ no té límit.
 
 ::: {.callout-note title="Definicions"}
 $$
 \lim_{x \to +\infty}f(x)=L
 $$
 
-quan, per a valors molt grans de $x$, els valors de la funció s'aproximen al número $L$. I anàlogament cap a $-\infty$.
+quan, per a valors molt grans de $x$, els valors de la funció s'aproximen al nombre $L$. I anàlogament cap a $-\infty$.
 
-També podeu ocórrer que els valors de la funció creixin indefinidament, i llavors $\lim_{x \to +\infty}f(x)=+\infty$, o que decreixin indefinidament, i aleshores val $-\infty$.
+També pot passar que els valors de la funció creixin indefinidament, i llavors $\lim_{x \to +\infty}f(x)=+\infty$, o que decreixin indefinidament, i llavors val $-\infty$.
 :::
 
 ### Exemples de càlcul
 
-Amb $f(x)=\dfrac{2}{x}$, quan $x$ pren valors molt grans la funció s'apropa a zero, i el mateix amb valors molt petits:
+Amb $f(x)=\dfrac{2}{x}$, quan $x$ pren valors molt grans la funció s'acosta a zero, i el mateix passa amb valors negatius molt grans en valor absolut:
 
 $$
 \lim_{x \to +\infty}\frac{2}{x}=0,\qquad \lim_{x \to -\infty}\frac{2}{x}=0.
@@ -125,10 +125,10 @@ $$
 \lim_{x \to +\infty}\frac{4x^{3}+2x}{x^{3}-7}=\frac{4}{1}=4,\qquad \lim_{x \to -\infty}\frac{4x^{3}+2x}{x^{3}-7}=\lim_{n \to \infty}\frac{-4n^{3}-2n}{-n^{3}-7}=4.
 $$
 
-::: {.callout-note title="En la pràctica no se substitueix"}
-El grau dels polinomis decideix el límit, així que la substitució de $x$ per $\pm n$ **no es fa** i es dóna directament el resultat. Basta comparar graus, exactament igual que amb successions.
+::: {.callout-note title="A la pràctica no se substitueix"}
+El grau dels polinomis decideix el límit, així que la substitució de $x$ per $\pm n$ **no es fa** i es dona directament el resultat. N'hi ha prou de comparar graus, exactament igual que amb les successions.
 
-L'única precaució nova apareix amb graus **senars**: aquí el signe sí que canvia en anar cap a $-\infty$. Comprova-ho amb $x^{3}$.
+L'única precaució nova apareix en anar cap a $-\infty$: si el grau del numerador supera el del denominador en un nombre **senar** (en un polinomi, si el grau és senar), el signe canvia respecte del de $+\infty$. Comprova-ho amb $x^{3}$.
 :::
 
 <div data-applet-limx="liminf"></div>
@@ -136,14 +136,14 @@ L'única precaució nova apareix amb graus **senars**: aquí el signe sí que ca
 ::: {.callout-tip title="Activitat guiada amb el límit a l'infinit"}
 1. Reprodueix els dos exemples amb `2/x` i `(4*x^3+2*x)/(x^3-7)`.
 2. Calcula $\lim_{x \to +\infty}\dfrac{3x^{2}+2x-1}{x-2-6x^{2}}$ i comprova que els dos costats coincideixen.
-3. Prova `x^3`. Els dos límits són diferents, i aquesta és la novetat respecte a les successions.
-4. Prova `exp(x)`. Molt asimètrica: cap a $+\infty$ creix sense límit i cap a $-\infty$ tendeix a zero.
-5. Prova `(2*x^2+1)/(x^2-3*x)` i anota el valor: reapareixerà a la pàgina d'hontotes.
+3. Prova `x^3`. Els dos límits són diferents, i aquesta és la novetat respecte de les successions.
+4. Prova `exp(x)`. Molt asimètrica: cap a $+\infty$ creix sense sostre i cap a $-\infty$ tendeix a zero.
+5. Prova `(2*x^2+1)/(x^2-3*x)` i anota el valor: reapareixerà a la pàgina d'asímptotes.
 :::
 
 ## Límits laterals
 
-Per estudiar com s'aproxima una funció a un punt cal considerar l'aproximació **per l'esquerra**, amb valors menors que ell, i **per la dreta**, amb valors majors.
+Per estudiar com s'aproxima una funció a un punt cal considerar l'aproximació **per l'esquerra**, amb valors més petits que ell, i **per la dreta**, amb valors més grans.
 
 ::: {.callout-note title="Notació"}
 $$
@@ -164,26 +164,26 @@ $$
 \lim_{x \to a}f(x)=L\ \Longleftrightarrow\ \lim_{x \to a^{-}}f(x)=L=\lim_{x \to a^{+}}f(x).
 $$
 
-Si els dos laterals existeixen però són diferents, **no** es pot dir que la funció tingui límit en aquest punt, encara que sapiguem perfectament el que fa a cada costat.
+Si els dos laterals existeixen però són diferents, **no** es pot dir que la funció tingui límit en aquell punt, encara que sapiguem perfectament el que fa a cada costat.
 :::
 
 ### Exemple de càlcul
 
-Amb $f(x)=\dfrac{3}{x+1}$ a $x=-1$:
+Amb $f(x)=\dfrac{3}{x+1}$ en $x=-1$:
 
 $$
 \lim_{x \to -1^{-}}\frac{3}{x+1}=-\infty,\qquad \lim_{x \to -1^{+}}\frac{3}{x+1}=+\infty.
 $$
 
-Els dos laterals són infinits de signe contrari, després no existeix el límit. Però coneixem exactament el comportament, i aquesta informació serà la que usi l'apartat d'antotas.
+Els dos laterals són infinits de signe contrari, per tant no existeix el límit. Però coneixem exactament el comportament, i aquesta informació és la que farà servir l'apartat d'asímptotes.
 
 <div data-applet-limx="laterales"></div>
 
-::: {.callout-tip title="Activitat guiada amb els laterals"}
-1. Reprodueix l'exemple amb `3/(x+1)` a $x=-1$.
-2. Prova `abs(x)/x` a $x=0$. Els laterals valen $-1$ i $1$: hi ha un salt de dues unitats.
-3. Prova `1/x^2` a $x=0$. Aquí els dos laterals sí que coincideixen, i valen $+\infty$.
-4. Proveu `(-2*x+1)/(x-1)` a $x=1$, del llibre.
+::: {.callout-tip title="Activitat guiada amb els límits laterals"}
+1. Reprodueix l'exemple amb `3/(x+1)` en $x=-1$.
+2. Prova `abs(x)/x` en $x=0$. Els laterals valen $-1$ i $1$: hi ha un salt de dues unitats.
+3. Prova `1/x^2` en $x=0$. Aquí els dos laterals sí que coincideixen, i valen $+\infty$.
+4. Prova `(-2*x+1)/(x-1)` en $x=1$, del llibre.
 5. Repte: construeix una funció els laterals de la qual a $x=0$ siguin $+\infty$ i un nombre finit.
 :::
 
@@ -191,21 +191,21 @@ Els dos laterals són infinits de signe contrari, després no existeix el límit
 
 El procediment del llibre té dos passos, i convé aplicar-lo sempre en aquest ordre.
 
-**Primer.** Se substitueix en la funció el valor del qual es vol calcular el límit. Si s'obté un nombre, aquest és el resultat.
+**Primer.** Se substitueix $x$ pel valor on es calcula el límit. En les funcions elementals, si el punt és al domini, el nombre obtingut és el límit (en una funció a trossos cal mirar a més els laterals en els punts on canvia l'expressió).
 
-**Segon.** Si s'obté infinit, cal calcular els **límits laterals** per a conèixer el comportament a cada costat.
+**Segon.** Si surt $\dfrac{k}{0}$ amb $k\neq 0$, es calculen els **límits laterals** per saber el signe de l'infinit a cada costat. Si surt $\dfrac{0}{0}$, se simplifica (factoritzant o multiplicant pel conjugat) abans de tornar a substituir.
 
 ### Exemple complet
 
 Sigui $f(x)=\dfrac{x+2}{x-2}$.
 
-A $x=-1$ la substitució funciona:
+En $x=-1$ la substitució funciona:
 
 $$
 \lim_{x \to -1}\frac{x+2}{x-2}=\frac{-1+2}{-1-2}=-\frac{1}{3}.
 $$
 
-A $x=2$ el denominador s'anul·la i el numerador no, després surt infinit i cal estudiar els laterals. Per a decidir el signe se substitueix un valor molt pròxim:
+En $x=2$ el denominador s'anul·la i el numerador no; per tant, surt infinit i cal estudiar els laterals. Per decidir el signe se substitueix un valor molt proper:
 
 $$
 x=1{,}99\ \Longrightarrow\ \frac{1{,}99+2}{1{,}99-2}<0\ \Longrightarrow\ \lim_{x \to 2^{-}}\frac{x+2}{x-2}=-\infty,
@@ -215,31 +215,31 @@ $$
 x=2{,}01\ \Longrightarrow\ \frac{2{,}01+2}{2{,}01-2}>0\ \Longrightarrow\ \lim_{x \to 2^{+}}\frac{x+2}{x-2}=+\infty.
 $$
 
-Els laterals són diferents, després **no existeix** $\lim_{x \to 2}f(x)$.
+Els laterals són diferents; per tant, **no existeix** $\lim_{x \to 2}f(x)$.
 
 ::: {.callout-note title="El truc del signe, sense calculadora"}
-No fa falta fer la divisió. Basta mirar el signe del numerador i del denominador per separat.
+No cal fer la divisió. N'hi ha prou de mirar el signe del numerador i del denominador per separat.
 
-Amb $x$ lleugerament menor que $2$, el numerador és positiu, proper a $4$, i el denominador és negatiu, molt petit. Positiu entre negatiu petit dóna un negatiu enorme, és a dir $-\infty$.
+Amb $x$ lleugerament més petit que $2$, el numerador és positiu, proper a $4$, i el denominador és negatiu, molt petit. Positiu entre negatiu petit dona un negatiu enorme, és a dir, $-\infty$.
 
-Aquest raonament de signes és el que s'avalua en l'examen, no l'ús de la calculadora.
+Aquest raonament de signes és el que s'avalua a l'examen, no l'ús de la calculadora.
 :::
 
 <div data-applet-limx="limpunto"></div>
 
 ::: {.callout-tip title="Activitat guiada amb el límit en un punt"}
-1. Reprodueix l'exemple amb `(x+2)/(x-2)` a $x=-1$ i després a $x=2$.
-2. Calcula $\lim_{x \to 1}\dfrac{3x-1}{x^{2}-2x+3}$ amb `(3*x-1)/(x^2-2*x+3)` a $x=1$.
-3. Prova `(x^2-1)/(x+1)` a $x=-1$. Aquí surt $\tfrac{0}{0}$: cal factoritzar.
-4. Raona si existeix el límit de $\dfrac{x-2}{x+3}+\dfrac{x+3}{x-2}$ a $x=2$, $x=3$, $x=-3$ i $x=4$.
+1. Reprodueix l'exemple amb `(x+2)/(x-2)` en $x=-1$ i després en $x=2$.
+2. Calcula $\lim_{x \to 1}\dfrac{3x-1}{x^{2}-2x+3}$ amb `(3*x-1)/(x^2-2*x+3)` en $x=1$.
+3. Prova `(x^2-1)/(x+1)` en $x=-1$. Aquí surt $\tfrac{0}{0}$: cal factoritzar.
+4. Raona si existeix el límit de $\dfrac{x-2}{x+3}+\dfrac{x+3}{x-2}$ en $x=2$, $x=3$, $x=-3$ i $x=4$.
 5. En cada cas, decideix **a mà** el signe de cada lateral abans de llegir el resultat de l'applet.
 :::
 
 ## Funcions definides a trossos
 
-En una funció definida a trossos s'ha de preguntar sempre el mateix: **en aquest punt canvia l'expressió algebraica?**
+En una funció definida a trossos cal preguntar-se sempre el mateix: **en aquest punt canvia l'expressió algebraica?**
 
-Si canvia, es calculen els dos laterals usant la branca que correspon a cada costat. Si no canvia, basta substituir.
+Si canvia, es calculen els dos laterals fent servir la branca que correspon a cada costat. Si no canvia, n'hi ha prou de substituir.
 
 ### Exemple de càlcul
 
@@ -252,7 +252,7 @@ x^{3}-2x+3 & \text{si } x<1\\
 \right.
 $$
 
-A $x=1$ l'expressió sí que canvia. Per l'esquerra usem la primera branca:
+En $x=1$ l'expressió sí que canvia. Per l'esquerra fem servir la primera branca:
 
 $$
 \lim_{x \to 1^{-}}\left(x^{3}-2x+3\right)=1-2+3=2.
@@ -264,9 +264,9 @@ $$
 \lim_{x \to 1^{+}}\left(3x-2\right)=3-2=1.
 $$
 
-Els dos laterals són diferents, després **no existeix** el límit a $x=1$.
+Els dos laterals són diferents; per tant, **no existeix** el límit en $x=1$.
 
-En canvi, en $x=0$ l'expressió no canvia, de manera que se substitueix directament en la branca que correspon.
+En canvi, en $x=0$ l'expressió no canvia, així que se substitueix directament a la branca que correspon.
 
 ::: {.callout-caution title="Pensament crític"}
 Considera aquesta variant, també del llibre:
@@ -280,7 +280,7 @@ x^{3} & \text{si } x<1\\
 \right.
 $$
 
-Aquí els dos laterals valen $1$, després el límit **sí existeix** i val $1$. No obstant això, la funció **no està definida** a $x=1$: Estableix que cap de les dues condicions no inclou l'igual.
+Aquí els dos laterals valen $1$; per tant, el límit **sí que existeix** i val $1$. I tanmateix la funció **no està definida** en $x=1$: fixa't que cap de les dues condicions no inclou l'igual.
 
 Tenir límit i estar definida són propietats independents. La pàgina següent, dedicada a la continuïtat, es construeix precisament sobre aquesta distinció.
 :::
@@ -288,11 +288,11 @@ Tenir límit i estar definida són propietats independents. La pàgina següent,
 <div data-applet-limx="trozos"></div>
 
 ::: {.callout-tip title="Activitat guiada amb funcions a trossos"}
-1. Reprodueix l'exemple amb `x^3-2*x+3` i `3*x-2` a $c=1$. Els laterals han de ser $2$ i $1$.
+1. Reprodueix l'exemple amb `x^3-2*x+3` i `3*x-2` en $c=1$. Els laterals han de ser $2$ i $1$.
 2. Canvia la primera branca a `x^3`. Ara els laterals coincideixen i valen $1$.
-3. Proveu `x-1` i `-2*x^2+4` a $c=-1$, del llibre. Després consulta el punt $0$, on no hi ha canvi de branca.
-4. Proveu `3*x+4` i `1-x^2` a $c=-2$ i calcula els laterals.
-5. Cerca els valors que fan que els dos laterals coincideixin modificant una branca. És l'exercici típic de continuïtat.
+3. Prova `x-1` i `-2*x^2+4` en $c=-1$, del llibre. Després consulta el punt $0$, on no hi ha canvi de branca.
+4. Prova `3*x+4` i `1-x^2` en $c=-2$ i calcula els laterals.
+5. Busca els valors que fan que els dos laterals coincideixin modificant una branca. És l'exercici típic de continuïtat.
 :::
 
 ## Tipus de límits segons els valors
@@ -304,11 +304,13 @@ Combinant el que pot fer la variable independent amb el que pot fer la funció s
 | **Límit finit** | $\lim_{x \to a}f(x)=L$ | $\lim_{x \to \infty}f(x)=L$ |
 | **Límit infinit** | $\lim_{x \to a}f(x)=\infty$ | $\lim_{x \to \infty}f(x)=\infty$ |
 
-Amb $f(x)=\dfrac{1}{x}$ es poden veure tres dels quatre casos:
+Amb $f(x)=\dfrac{1}{x^{2}}$ es poden veure tres dels quatre casos:
 
 $$
-\lim_{x \to 1}\frac{1}{x}=1,\qquad \lim_{x \to \infty}\frac{1}{x}=0,\qquad \lim_{x \to 0}\frac{1}{x}=\infty.
+\lim_{x \to 1}\frac{1}{x^{2}}=1,\qquad \lim_{x \to \infty}\frac{1}{x^{2}}=0,\qquad \lim_{x \to 0}\frac{1}{x^{2}}=+\infty.
 $$
+
+(Amb $\dfrac{1}{x}$, en canvi, el límit en $0$ no existiria, perquè els laterals valen $-\infty$ i $+\infty$.)
 
 I amb $f(x)=x^{2}$ es veu el quart:
 
@@ -316,17 +318,17 @@ $$
 \lim_{x \to \infty}x^{2}=+\infty.
 $$
 
-## Errors freqüents en aquesta part
+## Errors freqüents d'aquesta part
 
-1. Creu que per calcular un límit en un punt cal avaluar la funció en aquest punt.
-2. Dir que el límit no existeix perquè la funció no està definida aquí.
-3. Afirma que existeix el límit quan els laterals són $-\infty$ i $+\infty$.
-4. En anar cap a $-\infty$, oblidar que en els graus senars canvia el signe.
-5. En una funció a trossos, usar la branca equivocada per a un lateral.
+1. Creure que per calcular un límit en un punt cal avaluar la funció en aquest punt.
+2. Dir que el límit no existeix perquè la funció no hi està definida.
+3. Afirmar que existeix el límit quan els laterals són $-\infty$ i $+\infty$.
+4. En anar cap a $-\infty$, oblidar que el signe canvia quan la diferència de graus és senar.
+5. En una funció a trossos, fer servir la branca equivocada per a un lateral.
 6. En una funció a trossos, calcular els laterals en un punt on l'expressió **no** canvia.
-7. Decidir el signe d'un lateral sense comprovar els signes de numerador i denominador.
-8. Confon $\lim_{x \to a}f(x)$ amb $f(a)$ quan la funció és discontínua.
+7. Decidir el signe d'un lateral sense comprovar els signes del numerador i del denominador.
+8. Confondre $\lim_{x \to a}f(x)$ amb $f(a)$ quan la funció és discontínua.
 
-## Continua el tema
+## El tema continua
 
-La pàgina següent tanca el tema amb les **rames infinites, les asímptotes i la continuïtat**. Tot el que has calculat aquí es convertirà allí en informació gràfica, i els límits laterals passaran a ser l'eina per a classificar discontinuïtats.
+La pàgina següent tanca el tema amb les **branques infinites, les asímptotes i la continuïtat**. Tot el que has calculat aquí es convertirà allà en informació gràfica, i els límits laterals passaran a ser l'eina per classificar discontinuïtats.

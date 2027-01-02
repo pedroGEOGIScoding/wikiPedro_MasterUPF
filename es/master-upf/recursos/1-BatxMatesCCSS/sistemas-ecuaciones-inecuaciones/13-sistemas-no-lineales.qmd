@@ -24,7 +24,7 @@ format:
 
 Todos los sistemas que has resuelto hasta ahora tenían una propiedad común: cada ecuación representaba una **recta**. Por eso las posibilidades eran solo tres, y muy fáciles de imaginar: las rectas se cortan en un punto, son paralelas y no se cortan, o son la misma recta y comparten infinitos puntos.
 
-En cuanto una de las ecuaciones deja de ser lineal, ese panorama tan ordenado se rompe. Una parábola y una recta pueden cortarse en dos puntos, en uno o en ninguno. Una circunferencia y una recta, lo mismo. Dos curvas cualesquiera pueden cortarse en cuatro puntos. La pregunta «¿cuántas soluciones tiene el sistema?» pasa a tener una respuesta que depende del caso, y la única forma de contestarla con seguridad es **resolver** y **comprobar**.
+En cuanto una de las ecuaciones deja de ser lineal, ese panorama tan ordenado se rompe. Una parábola y una recta pueden cortarse en dos puntos, en uno o en ninguno. Una circunferencia y una recta, lo mismo. Una circunferencia y una hipérbola pueden cortarse hasta en cuatro puntos. La pregunta «¿cuántas soluciones tiene el sistema?» pasa a tener una respuesta que depende del caso, y la única forma de contestarla con seguridad es **resolver** y **comprobar**.
 
 Este apartado te va a dar dos cosas: un método de trabajo que funciona en casi todos los sistemas no lineales de este curso, y la costumbre de verificar el resultado. Esa costumbre no es un adorno pedagógico: en los sistemas no lineales aparecen con normalidad **soluciones falsas**, pares de números que salen impecables del álgebra y que no cumplen el sistema original.
 
@@ -47,11 +47,11 @@ Basta con que una sola ecuación se salga de la forma lineal para que todo el si
 Así, $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 7 \end{array}\right.$ es no lineal por su primera ecuación, aunque la segunda sea de lo más lineal que hay.
 
 ::: {.callout-important}
-## Por qué no valen Gauss ni la reducción
+## Por qué no bastan Gauss ni la reducción
 
-El método de Gauss y el de reducción se apoyan en una propiedad que **solo tienen las ecuaciones lineales**: si sumas dos ecuaciones lineales o multiplicas una por un número, obtienes otra ecuación lineal equivalente y el sistema no cambia de soluciones. Con $x^2$ o con $xy$ por medio eso deja de cumplirse: sumar $x^2 + y^2 = 25$ con $x + y = 7$ no simplifica absolutamente nada, porque los términos no son semejantes y no se cancelan.
+El método de Gauss y el de reducción se apoyan en que, al sumar ecuaciones multiplicadas por números, siempre se puede eliminar una incógnita. Eso **solo está garantizado en las ecuaciones lineales**. Con $x^2$ o con $xy$ por medio, sumar $x^2 + y^2 = 25$ con $x + y = 7$ no elimina nada, porque los términos no son semejantes y no se cancelan. La reducción solo ayuda en casos especiales, cuando las dos ecuaciones comparten un término que se puede cancelar, como en $x^2+y^2=13$ y $x^2-y^2=5$: sumándolas queda $2x^2=18$.
 
-La consecuencia práctica es clara: en los sistemas no lineales, el método casi universal es la **sustitución**. Se despeja una incógnita en la ecuación más sencilla y se lleva a la otra.
+La consecuencia práctica es clara: en los sistemas no lineales, el método que casi siempre funciona es la **sustitución**. Se despeja una incógnita en la ecuación más sencilla y se lleva a la otra.
 :::
 
 ## El método de sustitución paso a paso
@@ -98,7 +98,7 @@ Al sustituir en una ecuación de segundo grado casi siempre hay que elevar un bi
 
 ### Applet · Sistemas no lineales en el plano {.unnumbered}
 
-Elige el tipo de sistema (recta y parábola, recta y circunferencia, o hipérbola $xy=k$ con una recta) y ajusta los coeficientes con los deslizadores; las entradas se escriben como en `y=x^2-2x-3` y `y=x+1`, con `^` para las potencias y `sqrt(...)` para las raíces. Observa cómo las dos curvas se dibujan por separado y cómo el applet marca los puntos de corte con sus coordenadas. Mueve la recta poco a poco y busca la posición en la que los dos cortes se juntan en uno solo: ese es el caso tangente, y verás que justo después no queda ningún corte.
+Escribe las dos ecuaciones en los dos cuadros de texto (por ejemplo, `y=x^2-2x-3` e `y=x+1`) o pulsa uno de los botones de ejemplo. Usa `^` para las potencias; el applet solo admite ecuaciones polinómicas de grado $2$ como máximo (sin raíces). Observa cómo se dibujan las dos curvas y cómo se marcan sus puntos de corte con las coordenadas. Después cambia poco a poco el término independiente de la recta y busca el valor para el que los dos cortes se juntan en uno solo: ese es el caso tangente. Calcúlalo con el discriminante y compruébalo en el applet.
 
 ::: {#panel-noLinealGraf .applet-panel data-applet-sys="noLinealGraf"}
 :::
@@ -170,7 +170,7 @@ Las cuatro soluciones son $(3,2)$, $(-3,-2)$, $(2,3)$ y $(-2,-3)$. Este es el ej
 
 ### Applet · Resolución de sistemas no lineales {.unnumbered}
 
-Introduce las dos ecuaciones tal como aparecen en los ejemplos, una por línea (por ejemplo `x^2+y^2=13` y `x*y=6`), y pulsa para avanzar. El panel muestra qué incógnita conviene despejar, la sustitución completa, la ecuación de una sola incógnita que resulta, sus raíces y el emparejamiento de cada $x$ con su $y$. Presta especial atención a la última etapa: el applet sustituye cada par candidato en las dos ecuaciones originales y **tacha en rojo** los que no las cumplen. Prueba con el sistema del radical del ejemplo siguiente para ver una solución falsa siendo descartada.
+Introduce las dos ecuaciones en sus dos cuadros (por ejemplo, `x^2+y^2=13` y `x*y=6`) o pulsa un botón de ejemplo: el resultado se actualiza mientras escribes. El panel muestra qué incógnita se despeja o cómo se combinan las ecuaciones, la ecuación con una sola incógnita, sus raíces y el emparejamiento de cada $x$ con su $y$. Presta especial atención a la última etapa: el applet comprueba cada par en las dos ecuaciones originales y, si eliges una restricción de contexto (por ejemplo, $x>0$ e $y>0$ para longitudes), **descarta** los pares que no tienen sentido en el problema. El applet no admite radicales: en los sistemas del apartado siguiente tendrás que detectar las soluciones falsas a mano.
 
 ::: {#panel-noLinealPaso .applet-panel data-applet-sys="noLinealPaso"}
 :::
@@ -195,7 +195,7 @@ La única solución del sistema es $(3,2)$. Gráficamente, la rama de raíz cuad
 
 **Ejemplo resuelto 11.** Resuelve $\left\{\begin{array}{rcl} \sqrt{x+y} & = & 3 \\ x - y & = & 1 \end{array}\right.$
 
-Elevando al cuadrado la primera, $x + y = 9$. Junto con $x - y = 1$ queda un sistema lineal sencillo: sumando las dos, $2x = 10$, luego $x = 5$ e $y = 4$. Comprobamos: $\sqrt{5+4} = 3$, correcto, y $5 - 4 = 1$, correcto. La solución es $(5,4)$. Aquí no ha aparecido ninguna solución falsa porque el miembro que hemos elevado, $3$, era positivo; pero la comprobación se hace igualmente, porque de antemano no se sabe.
+Elevando al cuadrado la primera, $x + y = 9$. Junto con $x - y = 1$ queda un sistema lineal sencillo: sumando las dos, $2x = 10$, luego $x = 5$ e $y = 4$. Comprobamos: $\sqrt{5+4} = 3$, correcto, y $5 - 4 = 1$, correcto. La solución es $(5,4)$. Aquí no podía aparecer ninguna solución falsa: los dos miembros son no negativos ($\sqrt{x+y} \geq 0$ y $3 > 0$), así que elevar al cuadrado da una ecuación equivalente. Aun así, comprobar sirve para cazar errores de cálculo.
 
 ## Sistemas exponenciales y logarítmicos sencillos
 
@@ -211,7 +211,7 @@ Por la propiedad del producto, $\log(xy) = 2$, luego $xy = 10^2 = 100$. Con $x =
 $$
 y = \frac{-15 \pm \sqrt{225 + 400}}{2} = \frac{-15 \pm 25}{2}
 $$
-o sea $y = 5$ e $y = -10$. El valor $y = -10$ **debe descartarse**: no existe $\log(-10)$. Queda $y = 5$ y por tanto $x = 20$. Comprobación: $\log 20 + \log 5 = \log 100 = 2$, y $20 - 5 = 15$. La única solución es $(20,5)$.
+o sea $y = 5$ e $y = -20$. El valor $y = -20$ **debe descartarse**: no existe $\log(-20)$. Queda $y = 5$ y por tanto $x = 20$. Comprobación: $\log 20 + \log 5 = \log 100 = 2$, y $20 - 5 = 15$. La única solución es $(20,5)$.
 
 ::: {.callout-caution}
 ## El dominio manda por encima del álgebra
@@ -230,7 +230,7 @@ En un sistema lineal de dos ecuaciones, el número de soluciones es $0$, $1$ o i
 
 | Sistema | Curvas | Soluciones posibles |
 |---|---|---|
-| Recta y parábola | recta, parábola | $0$, $1$ (tangente) o $2$ |
+| Recta y parábola | recta, parábola | $0$, $1$ (tangente o paralela al eje) o $2$ |
 | Recta y circunferencia | recta, circunferencia | $0$, $1$ (tangente) o $2$ |
 | Recta e hipérbola $xy=k$ | recta, dos ramas | $0$, $1$ o $2$ |
 | Circunferencia e hipérbola | circunferencia, dos ramas | hasta $4$ |
@@ -246,7 +246,7 @@ Las parábolas, elipses e hipérbolas que aparecen en estos sistemas son las **s
 
 ## Errores frecuentes
 
-1. Intentar aplicar **reducción o Gauss** a un sistema no lineal: los términos $x^2$, $xy$ o $\sqrt{x}$ no se cancelan al sumar ecuaciones.
+1. Aplicar **Gauss** a un sistema no lineal como si fuera lineal: $x^2$, $xy$ o $\sqrt{x}$ no son términos semejantes a $x$ o a $y$. La **reducción** solo ayuda cuando las dos ecuaciones comparten un término que se cancela.
 2. Desarrollar mal el **cuadrado de un binomio** al sustituir: $(7-x)^2$ no es $49 - x^2$.
 3. **Emparejar mal** los valores: cada $x$ va con la $y$ que se obtiene al sustituirlo, y no con todas.
 4. Dar como soluciones **listas de números** ($x=3$, $x=4$, $y=3$, $y=4$) en lugar de **pares ordenados**.
@@ -257,7 +257,7 @@ Las parábolas, elipses e hipérbolas que aparecen en estos sistemas son las **s
 
 ## Resumen del apartado
 
-Un sistema es **no lineal** cuando al menos una de sus ecuaciones no es de primer grado, ya sea por potencias, productos de incógnitas, radicales, denominadores, exponenciales o logaritmos. Los métodos de reducción y de Gauss dejan de servir, y el camino habitual es la **sustitución**: despejar una incógnita en la ecuación más sencilla, llevarla a la otra, resolver la ecuación de una incógnita que resulte y emparejar cada valor con el que le corresponde.
+Un sistema es **no lineal** cuando al menos una de sus ecuaciones no es de primer grado, ya sea por potencias, productos de incógnitas, radicales, incógnitas en denominadores, exponenciales o logaritmos. El método de Gauss deja de servir, la reducción solo ayuda en casos especiales, y el camino habitual es la **sustitución**: despejar una incógnita en la ecuación más sencilla, llevarla a la otra, resolver la ecuación de una incógnita que resulte y emparejar cada valor con el que le corresponde.
 
 Los tipos que debes reconocer al primer vistazo son **recta-parábola**, **recta-circunferencia**, sistemas con **producto $xy = k$** —que a menudo conducen a una bicuadrada—, sistemas con **radicales** y sistemas **exponenciales o logarítmicos** resolubles con un cambio de variable. Cada solución del sistema es un **punto de corte** de dos curvas del plano, de modo que el número de soluciones va de ninguna a cuatro según los casos, y el discriminante de la ecuación final distingue las situaciones secante, tangente y sin corte.
 

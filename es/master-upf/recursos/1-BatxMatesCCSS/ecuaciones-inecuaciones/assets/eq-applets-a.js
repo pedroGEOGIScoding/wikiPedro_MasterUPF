@@ -1032,7 +1032,7 @@
     S.shell(node, 'Los coeficientes a, b y c en la parábola',
       'Mueve los tres deslizadores y observa qué cambia en la gráfica de <code>y = ax² + bx + c</code>: ' +
       '<code>a</code> abre o cierra la parábola y decide si mira hacia arriba o hacia abajo, <code>c</code> es la altura del ' +
-      'corte con el eje OY, y <code>b</code> desplaza el vértice en diagonal. Marca la casilla para ver también la tabla de ' +
+      'corte con el eje OY, y <code>b</code> desplaza el vértice en horizontal y en vertical a la vez. Marca la casilla para ver también la tabla de ' +
       'elementos característicos.',
       [
         { id: 'a', label: 'a', type: 'range', min: -3, max: 3, step: 0.5, value: 1 },

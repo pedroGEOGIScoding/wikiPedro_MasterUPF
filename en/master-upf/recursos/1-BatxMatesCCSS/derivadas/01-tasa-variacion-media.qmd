@@ -1,12 +1,12 @@
 ---
-title: "Topic 7.1 Average variation rate"
-subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Derived from a Function (Part 1 of 7)"
+title: "Topic 7.1 Average rate of change"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Derivative of a function (Part 1 of 8)"
 filename: 01-tasa-variacion-media
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "The average rate of variation measures how much a function grows or decreases between two values, and coincides with the slope of the secant line that joins the two points on the graph. This is the first step to the derivative."
-categories: [derived, rate of change, secant, Slope, 1 Batx, CCSS Mathematics]
+description: "The average rate of change measures how much a function increases or decreases between two values, and equals the slope of the secant line joining the two points on the graph. It is the first step towards the derivative."
+categories: [derivatives, 1 Batx, mathematics CCSS, rate of change, secant, slope]
 toc: true
 number-sections: true
 lightbox:
@@ -22,367 +22,369 @@ format:
 
 <!-- <div data-applet-der="diagnostico"></div> -->
 
-## Where does this topic come from (How do we measure what changes between two moments)
+## Where this topic comes from (How we measure what changes between two moments)
 
-In the 17th century, and at about the same time, Newton and Leibniz arrived at the concept of derivative and with it the concept of derivative **differential Calculus**. That was so powerful that for decades it was thought that everything could be known through functions and their derivatives: it is what was called the *scientific determinism*.
+In the seventeenth century, almost at the same time, Newton and Leibniz arrived at the concept of derivative and with it **differential calculus**. It was so powerful that for decades people thought everything could be known through functions and their derivatives: this was called *scientific determinism*.
 
-The underlying idea is simple y very practical: we are almost never interested only in the value of a magnitude, but **how it is changing**.
+The underlying idea is simple and very practical: we are rarely interested only in the value of a quantity, but in **how it is changing**.
 
 ::: {.callout-note}
-## The example of the meteorological part
+## The weather report example
 
-To predict the weather it is not enough to know the atmospheric pressure of this moment. What announces good or bad weather are the **abrupt variations** of that pressure.
+To forecast the weather it is not enough to know the air pressure right now. What announces good or bad weather is **sudden changes** in that pressure.
 
-A drop of $12$ mm of pressure has no consequence if it occurs over five days, but it does occur if it occurs in only $8$ hours. In fact, the operating criterion is this: a pressure drop that lasts more than three hours and that is, on average, greater than $1{,}3$ mm per hour announces bad weather.
+A fall of $12$ mm in pressure has no consequences if it happens over five days, but it does if it happens in only $8$ hours. In fact, the working rule is this: a pressure fall lasting more than three hours and averaging more than $1.3$ mm per hour announces bad weather.
 
-Look at the shape of that criterion: *millimetres per hour*. A variation divided by a time. That is exactly what we are going to define now.
+Notice the form of that rule: *millimeters per hour*. A change divided by a time. That is exactly what we are going to define now.
 :::
 
-The same goes for a cost, profit or selling price function of a company. The value of this year’s profit says one thing; knowing if the profit **is going up or down**, and at what rate, says another rather more useful to decide.
+The same happens with a company's cost, profit or selling-price function. This year's profit tells you one thing; knowing whether profit **is rising or falling**, and how fast, tells you something far more useful for making decisions.
 
-## Rate of change and average rate of change
+## Change and average rate of change
 
-Let’s start with the simplest magnitude: how much the function has changed between two values of the variable.
+Let us start with the simplest quantity: how much the function has changed between two values of the variable.
 
 ::: {.callout-important}
-## Definition · Rate of variation
+## Definition · Change
 
-The **variation rate** of a function $f$ between the values $a$ and $b$ is defined as
+The **change** in a function $f$ between the values $a$ and $b$ is defined as
 
-$$\mathrm{TV}(a,b)=f(b)-f(a)$$
+$$\Delta f=f(b)-f(a)$$
 :::
 
-This number has a problem: it says nothing about the **time or the route** where the change has taken place. Returning to the meteorological part, a drop of $12$ mm of pressure is the same rate of variation whether it occurs in five days or if it occurs in eight hours, and yet its meaning is radically different.
+This number has a problem: it says nothing about the **time or interval** over which the change happened. Back to the weather report: a fall of $12$ mm in pressure is the same change whether it happens in five days or in eight hours, and yet its meaning is radically different.
 
-The correction is to divide by the interval traveled.
+The fix is to divide by the length of the interval.
 
 ::: {.callout-important}
-## Definition · Average variation rate
+## Definition · Average rate of change
 
-It defines the **average rate of change** of a function $f$ between the values $a$ and $b$ as the quotient
+The **average rate of change** of a function $f$ between the values $a$ and $b$ is defined as the quotient
 
-$$\mathrm{TVM}([a,b])=\dfrac{f(b)-f(a)}{b-a}$$
+$$\mathrm{ARC}([a,b])=\dfrac{f(b)-f(a)}{b-a}$$
 
-The numerator is the **increment of the function** and the denominator is the **increment of the variable**.
+The numerator is the **change in the function** and the denominator is the **change in the variable**.
 :::
 
-With this definition, the reading is always the same: * how many units of $y$ for each unit of $x$*, on average, over the interval.
+With this definition the reading is always the same: *how many units of $y$ per unit of $x$*, on average, over the interval.
 
-### What does the sign mean
+### What the sign means
 
-As in the interval $[a,b]$ it holds $b-a>0$, the sign of the average rate of variation is the sign of the numerator:
+Since on the interval $[a,b]$ we have $b-a>0$, the sign of the average rate of change is the sign of the numerator:
 
-- If $\mathrm{TVM}([a,b])>0$, then $f(b)>f(a)$: the function ends higher than where it started.
-- If $\mathrm{TVM}([a,b])<0$, then $f(b)<f(a)$: the function ends lower.
-- If $\mathrm{TVM}([a,b])=0$, the function ends at exactly the same height.
+- If $\mathrm{ARC}([a,b])>0$, then $f(b)>f(a)$: the function ends higher than where it started.
+- If $\mathrm{ARC}([a,b])<0$, then $f(b)<f(a)$: the function ends lower.
+- If $\mathrm{ARC}([a,b])=0$, the function ends at exactly the same height.
 
 ::: {.callout-warning}
-## Beware of the Null Case
+## Watch out for the zero case
 
-The fact that the average variation rate is zero **does not mean that the function has not changed**. It means that he has returned to the same courage.
+An average rate of change of zero **does not mean the function has not changed**. It means it has returned to the same value.
 
-The function $f(x)=x^{2}$ in the interval $[-2,2]$ has
+The function $f(x)=x^{2}$ on the interval $[-2,2]$ has
 
-$$\mathrm{TVM}([-2,2])=\dfrac{f(2)-f(-2)}{2-(-2)}=\dfrac{4-4}{4}=0$$
+$$\mathrm{ARC}([-2,2])=\dfrac{f(2)-f(-2)}{2-(-2)}=\dfrac{4-4}{4}=0$$
 
-and yet that function goes down to $0$ and goes up again to $4$. The average rate of variation only looks at the two extremes: it is blind to everything that happens along the way. Remember this limitation, because it is the one that will force us to invent the derivative.
+and yet that function falls to $0$ and rises again to $4$. The average rate of change only looks at the two endpoints: it is blind to everything that happens along the way. Remember this limitation, because it is what will force us to invent the derivative.
 :::
 
-## Geometric interpretation: it is a slope
+## The geometric meaning: it is a slope
 
-Here’s the idea that makes the whole subject fit.
+Here is the idea that makes the whole topic fit together.
 
 ::: {.callout-important}
 ## Fundamental property
 
-The average rate of variation of a function $f$ in the interval $[a,b]$ exactly matches the **slope of the secant line** to the graph that passes through the points $A\left(a,f(a)\right)$ and $B\left(b,f(b)\right)$.
+The average rate of change of a function $f$ on the interval $[a,b]$ is exactly the **slope of the secant line** of the graph through the points $A\left(a,f(a)\right)$ and $B\left(b,f(b)\right)$.
 :::
 
-The reason is that the slope of the line passing through two points $(x_{0},y_{0})$ and $(x_{1},y_{1})$ is calculated as follows:
+The reason is that the slope of the line through two points $(x_{0},y_{0})$ and $(x_{1},y_{1})$ is calculated like this:
 
 $$m=\dfrac{y_{1}-y_{0}}{x_{1}-x_{0}}$$
 
-and if we take $y_{0}=f(a)$ and $y_{1}=f(b)$, we literally get the formula for the average rate of variation. They are not two similar concepts: **they are the same number seen in two ways**.
+and if we take $y_{0}=f(a)$ and $y_{1}=f(b)$, we get literally the formula for the average rate of change. They are not two similar concepts: **they are the same number seen in two ways**.
 
-This double reading is what makes the derivatives serve at the same time for problems of economics, physics and geometry.
+This double reading is why derivatives serve problems in economics, physics and geometry alike.
 
-### Resolved example 1
+### Worked example 1
 
-Let's calculate the average rate of variation of $f(x)=3x^{2}-2$ in the interval $[-1,2]$.
+Let us calculate the average rate of change of $f(x)=3x^{2}-2$ on the interval $[-1,2]$.
 
-$$\mathrm{TVM}([-1,2])=\dfrac{f(2)-f(-1)}{2-(-1)}=\dfrac{\left(3\cdot 2^{2}-2\right)-\left(3\cdot\left(-1\right)^{2}-2\right)}{2+1}=\dfrac{10-1}{3}=3$$
+$$\mathrm{ARC}([-1,2])=\dfrac{f(2)-f(-1)}{2-(-1)}=\dfrac{\left(3\cdot 2^{2}-2\right)-\left(3\cdot\left(-1\right)^{2}-2\right)}{2+1}=\dfrac{10-1}{3}=3$$
 
-Look at the parentheses on $\left(-1\right)^{2}$. Without it, $-1^{2}$ it is worth $-1$ and all the exercise goes to the ground.
+Notice the parentheses in $\left(-1\right)^{2}$. Without them, $-1^{2}$ equals $-1$ and the whole exercise falls apart.
 
-### Resolved Example 2
+### Worked example 2
 
-Let's calculate the average rate of variation of $y=x^{2}+3x$ in the interval $[1,3]$.
+Let us calculate the average rate of change of $y=x^{2}+3x$ on the interval $[1,3]$.
 
-$$\mathrm{TVM}([1,3])=\dfrac{f(3)-f(1)}{3-1}=\dfrac{\left(9+9\right)-\left(1+3\right)}{2}=\dfrac{18-4}{2}=7$$
+$$\mathrm{ARC}([1,3])=\dfrac{f(3)-f(1)}{3-1}=\dfrac{\left(9+9\right)-\left(1+3\right)}{2}=\dfrac{18-4}{2}=7$$
 
-Let’s look at the geometric interpretation. The line passing through the points $(1,4)$ and $(3,18)$ has an equation
+Let us check the geometric meaning. The line through the points $(1,4)$ and $(3,18)$ has equation
 
 $$y=7x-3$$
 
-and its slope is, indeed, $7$. The two paths give the same number.
+and its slope is indeed $7$. Both routes give the same number.
 
-### Resolved example 3
+### Worked example 3
 
-The same function $y=x^{2}+3x$, now in the interval $[-2,0]$:
+The same function $y=x^{2}+3x$, now on the interval $[-2,0]$:
 
-$$\mathrm{TVM}([-2,0])=\dfrac{f(0)-f(-2)}{0-(-2)}=\dfrac{0-\left(4-6\right)}{2}=\dfrac{0-\left(-2\right)}{2}=\dfrac{2}{2}=1$$
+$$\mathrm{ARC}([-2,0])=\dfrac{f(0)-f(-2)}{0-(-2)}=\dfrac{0-\left(4-6\right)}{2}=\dfrac{0-\left(-2\right)}{2}=\dfrac{2}{2}=1$$
 
-The line that passes through $(-2,-2)$ and $(0,0)$ is $y=x$, slope $1$. They match again.
+The line through $(-2,-2)$ and $(0,0)$ is $y=x$, with slope $1$. They agree again.
 
 ::: {.callout-tip}
-## What We Just Discovered Without Realizing It
+## What we have just discovered without noticing
 
-The same function has given $\mathrm{TVM}=7$ in one interval and $\mathrm{TVM}=1$ in another. For a nonlinear function, **the average rate of variation depends on the interval you choose**. It is not a function property: it is a function property * and * of the interval.
+The same function gave $\mathrm{ARC}=7$ on one interval and $\mathrm{ARC}=1$ on another. For a non-linear function, **the average rate of change depends on the interval you choose**. It is not a property of the function: it is a property of the function *and* the interval.
 :::
 
-### Applet · Average variation rate {.unnumbered}
+### Applet · Average rate of change {.unnumbered}
 
 <div data-applet-der="tvm"></div>
 
-### Applet · The TVM stretch by stretch {.unnumbered}
+### Applet · The ARC interval by interval {.unnumbered}
 
 <div data-applet-der="tvmtramos"></div>
 
 ## The case of first-degree functions
 
-There is a family of functions for which the average rate of variation does not depend on the interval: those of the first degree, $f(x)=mx+n$, whose graph is a line.
+There is a family of functions whose average rate of change does not depend on the interval: first-degree functions, $f(x)=mx+n$, whose graph is a straight line.
 
-Check it out with algebra:
+Check it with algebra:
 
-$$\mathrm{TVM}([a,b])=\dfrac{\left(mb+n\right)-\left(ma+n\right)}{b-a}=\dfrac{m\left(b-a\right)}{b-a}=m$$
+$$\mathrm{ARC}([a,b])=\dfrac{\left(mb+n\right)-\left(ma+n\right)}{b-a}=\dfrac{m\left(b-a\right)}{b-a}=m$$
 
-The result is $m$, the slope of the line, **for any interval**. It makes sense: if the graph is a straight line, the secant between any two points on that straight line is the line itself.
+The result is $m$, the slope of the line, **for any interval**. It makes sense: if the graph is a line, the secant between any two of its points is the line itself.
 
 ::: {.callout-note}
 ## Why this matters so much
 
-This property is what characterizes the linear functions among all others. And it is also the reason that in real life linear models are used so much: they are the only ones in which * a single figure of growth * honestly describes the entire journey.
+This property is what singles out linear functions among all others. It is also why linear models are used so much in real life: they are the only ones where *a single growth figure* honestly describes the whole path.
 
-As soon as the model ceases to be linear, any headline like “the economy grows at $2\%$” is summarizing with a single number something that actually changes from month to month. It is not a lie, but it is an average, and it is worth knowing.
+As soon as the model stops being linear, any headline such as "the economy is growing by $2\%$" sums up with one number something that actually changes from month to month. It is not a lie, but it is an average, and that is worth knowing.
 :::
 
 ## Average speed and average acceleration
 
-The average variation rate takes different names depending on the measure of the function.
+The average rate of change takes different names depending on what the function measures.
 
-| If the function relates... | Your TVM is called... | Usual units |
+| If the function relates… | Its ARC is called… | Usual units |
 |---|---|---|
-| time with space traveled | average Speed | km/h, m/s |
-| time with Speed | average acceleration | m/s² |
-| units produced at cost | marginal average cost | €/unit |
-| time with population | medium growth | inhabitants/year |
+| time and distance traveled | average speed | km/h, m/s |
+| time and velocity | average acceleration | m/s² |
+| units produced and cost | average marginal cost | €/unit |
+| time and population | average growth | inhabitants/year |
 
-The most intuitive case is the first. A car that takes $5$ hours to travel $550$ km has an average speed of
+The first case is the most intuitive. A car that takes $5$ hours to cover $550$ km has an average speed of
 
 $$v_{m}=\dfrac{550}{5}=110\ \mathrm{km/h}$$
 
-### Example solved · The plane
+### Worked example · The plane
 
-A small plane makes a journey between two cities changing its speed. From its time  distance graph, these data are read: at $15$ minutes it has traveled $150$ km, at $30$ minutes it has traveled $300$ km and at $90$ minutes it has traveled $600$ km.
+A plane flies between two cities, changing its speed. From its time–distance graph we read these data: after $15$ minutes it has covered $150$ km, after $30$ minutes $300$ km and after $90$ minutes $600$ km.
 
-$$\mathrm{TVM}([15,30])=\dfrac{300-150}{30-15}=\dfrac{150}{15}=10$$
+$$\mathrm{ARC}([15,30])=\dfrac{300-150}{30-15}=\dfrac{150}{15}=10$$
 
-$$\mathrm{TVM}([30,90])=\dfrac{600-300}{90-30}=\dfrac{300}{60}=5$$
+$$\mathrm{ARC}([30,90])=\dfrac{600-300}{90-30}=\dfrac{300}{60}=5$$
 
-Interpretation: in the first section the distance varies at the rate of $10$ km per minute, and in the second at the rate of $5$ km per minute. The plane has cut its speed in half.
+Interpretation: on the first stretch the distance changes at $10$ km per minute, and on the second at $5$ km per minute. The plane has halved its speed.
 
-### Example solved · Cost function
+### Worked example · Cost function
 
-Let $C(x)=x^{2}+7x$ be the cost function, where $C(x)$ indicates the cost of manufacturing $x$ units.
+Let $C(x)=x^{2}+7x$ be the cost function, where $C(x)$ is the cost of producing $x$ units.
 
 Between $0$ and $1\,000$ units:
 
-$$\mathrm{TVM}([0,1000])=\dfrac{C(1000)-C(0)}{1000-0}=\dfrac{\left(1\,000\,000+7\,000\right)-0}{1\,000}=\dfrac{1\,007\,000}{1\,000}=1\,007$$
+$$\mathrm{ARC}([0,1000])=\dfrac{C(1000)-C(0)}{1000-0}=\dfrac{\left(1\,000\,000+7\,000\right)-0}{1\,000}=\dfrac{1\,007\,000}{1\,000}=1\,007$$
 
 Between $100$ and $500$ units:
 
-$$\mathrm{TVM}([100,500])=\dfrac{C(500)-C(100)}{500-100}=\dfrac{\left(250\,000+3\,500\right)-\left(10\,000+700\right)}{400}=\dfrac{242\,800}{400}=607$$
+$$\mathrm{ARC}([100,500])=\dfrac{C(500)-C(100)}{500-100}=\dfrac{\left(250\,000+3\,500\right)-\left(10\,000+700\right)}{400}=\dfrac{242\,800}{400}=607$$
 
 ::: {.callout-tip}
-## Think for a moment about this result
+## Think about this result for a moment
 
-Manufacture units leaves **more expensive per unit** when you already manufacture many: $1\,007$ € per unit on average in the first tranche against $607$ € in the second. That is because the term $x^{2}$ causes the cost to accelerate.
+Calculate the next stretch, between $500$ and $1\,000$ units: $\mathrm{ARC}([500,1000])=\dfrac{1\,007\,000-253\,500}{500}=1\,507$. Each additional unit costs on average €$607$ between $100$ and $500$ units, and €$1\,507$ between $500$ and $1\,000$: the more you make, the **more expensive** it is to produce one more unit. That is because the term $x^{2}$ makes the cost accelerate.
 
-Such a model describes a factory that is becoming saturated: overtime, more breakdowns, more expensive raw material by exhausting cheap suppliers. The form of the function tells an economic story.
+A model like this describes a factory reaching saturation: overtime, more breakdowns, more expensive raw materials once the cheap suppliers run out. The shape of the function tells an economic story.
 :::
 
 ### Applet · Average speed from a table {.unnumbered}
 
 <div data-applet-der="velocidad"></div>
 
-## The version with increment: the interval $[a,a+h]$
+## The increment version: the interval $[a,a+h]$
 
-Often it is convenient to write the interval not with its two ends, but with the left end and its end **length**. If we call $h$ that length, the interval is $[a,a+h]$ and the definition looks like this:
+It is often convenient to write the interval not with its two endpoints but with the left endpoint and its **length**. If we call that length $h$, the interval is $[a,a+h]$ and the definition becomes:
 
-$$\mathrm{TVM}([a,a+h])=\dfrac{f(a+h)-f(a)}{\left(a+h\right)-a}=\dfrac{f(a+h)-f(a)}{h}$$
+$$\mathrm{ARC}([a,a+h])=\dfrac{f(a+h)-f(a)}{\left(a+h\right)-a}=\dfrac{f(a+h)-f(a)}{h}$$
 
-It’s the same formula, but written in a way that is enormously more useful, because now **everything depends on a single parameter**, $h$. We can ask ourselves what happens to that quotient when $h$ it becomes small, and that is where the derivative is born, in the next section.
+It is the same formula, written in a far more useful way, because now **everything depends on a single parameter**, $h$. We can ask what happens to this quotient when $h$ becomes small, and that is where the derivative is born, in the next section.
 
 ::: {.callout-note}
-## Leibniz's Notation
+## Leibniz's notation
 
-Gottfried Wilhelm Leibniz (1646  1716) realized by 1673 that determining the tangent to a curve depends on the ratio between the differences of ordinates and abscissas when those differences become infinitely small. He needed a language for that, and the one he chose was especially fortunate: he wrote
+Around 1673, Gottfried Wilhelm Leibniz (1646–1716) realized that finding the tangent to a curve depends on the ratio between the differences of ordinates and of abscissas when those differences become infinitely small. He needed a language for this, and the one he chose was especially fortunate: he wrote
 
 $$\dfrac{dy}{dx}$$
 
-where $dy$ and $dx$ **they are not numerator and denominator**, but an inseparable whole. It reads "derived from $y$ to $x$".
+where $dy$ and $dx$ are **not a numerator and a denominator** but an inseparable whole. It is read "the derivative of $y$ with respect to $x$".
 
-Leibniz was also the first to use the term *derivative*, meaning “to deduce”, in a letter addressed to Newton.
+The name has its own history: Leibniz used the Latin *derivata* ("derived", in the sense of "obtained from another") around 1677, but the expression "derived function" and the notation $f'$ are due to Joseph-Louis Lagrange, in the eighteenth century.
 :::
 
-### Example solved · TVM with increment
+### Worked example · ARC with an increment
 
-Let's calculate $\mathrm{TVM}([2,2+h])$ for $f(x)=x^{2}-x+3$.
+Let us calculate $\mathrm{ARC}([2,2+h])$ for $f(x)=x^{2}-x+3$.
 
 $$f(2+h)=\left(2+h\right)^{2}-\left(2+h\right)+3=4+4h+h^{2}-2-h+3=h^{2}+3h+5$$
 
 $$f(2)=4-2+3=5$$
 
-$$\mathrm{TVM}([2,2+h])=\dfrac{\left(h^{2}+3h+5\right)-5}{h}=\dfrac{h^{2}+3h}{h}=\dfrac{h\left(h+3\right)}{h}=h+3$$
+$$\mathrm{ARC}([2,2+h])=\dfrac{\left(h^{2}+3h+5\right)-5}{h}=\dfrac{h^{2}+3h}{h}=\dfrac{h\left(h+3\right)}{h}=h+3$$
 
-Look at what has happened: we have obtained a **formula** for the average rate of change of all intervals beginning at $2$. With $h=1$ da $4$; with $h=0{,}1$ da $3{,}1$; with $h=0{,}01$ da $3{,}01$.
+Notice what has happened: we have obtained a **formula** for the average rate of change on every interval that starts at $2$. With $h=1$ it gives $4$; with $h=0.1$ it gives $3.1$; with $h=0.01$ it gives $3.01$.
 
-And with $h$ getting smaller? He seems to be approaching $3$. Save that number: in the following section it will be $f'(2)$.
+And with $h$ smaller and smaller? It seems to approach $3$. Keep that number in mind: in the next section it will turn out to be $f'(2)$.
 
-## When the average rate of change deceives
+## When the average rate of change misleads
 
-This section is not in all the books, but it is the most important to not misuse the tool.
+This section is not in every textbook, but it is the most important one for not misusing the tool.
 
 ::: {.callout-warning}
-## Three usual traps
+## Three common traps
 
-**Trap 1 · The average that no one has ever lived.** A car travels $40$ km in the first hour and $200$ km in the second. Its average speed is $120$ km/h, a figure that the speedometer may never have marked in a sustained manner.
+**Trap 1 · The average nobody experienced.** A car covers $40$ km in the first hour and $200$ km in the second. Its average speed is $120$ km/h, a figure the speedometer may never have shown for any length of time.
 
-**Trap 2 · Choose the appropriate interval.** Look at these earnings of a company, in thousands of euros:
+**Trap 2 · Choosing the convenient interval.** Look at these profits of a company, in thousands of euros:
 
 | Year | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 |
 |---|---|---|---|---|---|---|
-| Earnings | 427 | 503 | 432 | 570 | 470 | 515 |
+| Profits | 427 | 503 | 432 | 570 | 470 | 515 |
 
-Between 2009 and 2014 the average rate of change is $\dfrac{515-427}{5}=17{,}6$ thousand euros per year. Between 2011 and 2014, it is $\dfrac{515-432}{3}\approx 27{,}6$. The second figure sounds much better, and both are correct. Choosing the starting point is a decision, not a calculation.
+Between 2009 and 2014 the average rate of change is $\dfrac{515-427}{5}=17.6$ thousand euros per year. Between 2011 and 2014, however, it is $\dfrac{515-432}{3}\approx 27.7$. The second figure sounds much better, and both are correct. Choosing the starting point is a decision, not a calculation.
 
-**Trap 3 · Confusing the maximum with growth.** In that same table, the maximum gains were given in **2012**. But the average rate of change between 2012 and 2013 is negative. Being the best year and growing up are different things.
+**Trap 3 · Confusing the maximum with growth.** In the same table, the highest profits were in **2012**. But the average rate of change between 2012 and 2013 is negative. Being the best year and growing are different things.
 :::
 
 ::: {.callout-tip}
 ## Critical thinking
 
-When you read in the press a figure like “X has grown by Y% on average”, always ask yourself three questions: **between which two dates**, **why those two dates** and **what has happened along the way**. The three answers are hidden in the definition of average rate of variation, and the first is usually in the fine print.
+When you read in the press a figure like "X has grown by Y % on average", always ask three questions: **between which two dates**, **why those two dates** and **what happened along the way**. All three answers are hidden in the definition of average rate of change, and the first is usually in the small print.
 :::
 
-## Proposed activities
+## Suggested activities
 
-**1.** Find the average rate of variation in the ranges $[-3,2]$, $[1,5]$, and $[0,3]$ of the following functions.
+**1.** Find the average rate of change on the intervals $[-3,2]$, $[1,5]$ and $[0,3]$ of the following functions.
 
-a) $y=3x-4$ · b) $y=-2x-3$ · c) $y=0{,}5x+2$ · d) $y=x-1$
+a) $y=3x-4$ · b) $y=-2x-3$ · c) $y=0.5x+2$ · d) $y=x-1$
 
-In view of what you get, do you think that the average rate of variation of polynomial functions of the first degree is always constant and equal to the slope of the line that represents them?
+From your results, do you think the average rate of change of first-degree polynomial functions is always constant and equal to the slope of their line?
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-The rates are, respectively, $3$, $-2$, $0{,}5$ and $1$ **in the three ranges**. Yes: for a first-degree function $f(x)=mx+n$ the average variation rate is valid $m$ in any range, as demonstrated in paragraph 3.
+The rates are, respectively, $3$, $-2$, $0.5$ and $1$ **on all three intervals**. Yes: for a first-degree function $f(x)=mx+n$ the average rate of change is $m$ on any interval, as shown in "The case of first-degree functions".
 :::
 
-**2.** Find the average rate of variation of $y=x^{2}-1$ in the intervals $[-3,2]$, $[1,5]$ and $[0,3]$. Is it constant now?
+**2.** Find the average rate of change of $y=x^{2}-1$ on the intervals $[-3,2]$, $[1,5]$ and $[0,3]$. Is it constant now?
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-$\mathrm{TVM}([-3,2])=\dfrac{3-8}{5}=-1$, $\quad\mathrm{TVM}([1,5])=\dfrac{24-0}{4}=6$, $\quad\mathrm{TVM}([0,3])=\dfrac{8-(-1)}{3}=3$.
+$\mathrm{ARC}([-3,2])=\dfrac{3-8}{5}=-1$, $\quad\mathrm{ARC}([1,5])=\dfrac{24-0}{4}=6$, $\quad\mathrm{ARC}([0,3])=\dfrac{8-(-1)}{3}=3$.
 
-It's not constant. The function is not first degree, so its slope changes from point to point.
+It is not constant. The function is not of first degree, so its slope changes from point to point.
 :::
 
-**3.** Find the average rate of variation of $y=x^{3}+1$ in the intervals $[-3,2]$, $[1,5]$ and $[0,3]$.
+**3.** Find the average rate of change of $y=x^{3}+1$ on the intervals $[-3,2]$, $[1,5]$ and $[0,3]$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-$\mathrm{TVM}([-3,2])=\dfrac{9-(-26)}{5}=7$, $\quad\mathrm{TVM}([1,5])=\dfrac{126-2}{4}=31$, $\quad\mathrm{TVM}([0,3])=\dfrac{28-1}{3}=9$.
+$\mathrm{ARC}([-3,2])=\dfrac{9-(-26)}{5}=7$, $\quad\mathrm{ARC}([1,5])=\dfrac{126-2}{4}=31$, $\quad\mathrm{ARC}([0,3])=\dfrac{28-1}{3}=9$.
 
-Nor is it constant, and the differences are even greater than in the quadratic case.
+It is not constant either, and the differences are even larger than in the quadratic case.
 :::
 
-**4.** Studying the landing of airplanes records a film from when the plane touches ground until it stops, and times and distances are measured.
+**4.** To study aircraft landings, a film is recorded from the moment the plane touches down, and times and distances are measured during the first $14$ seconds of braking.
 
-| Time(s) | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 |
+| Time (s) | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 |
 |---|---|---|---|---|---|---|---|---|
 | Distance (m) | 0 | 100 | 175 | 230 | 270 | 300 | 325 | 340 |
 
-a) Calculate the average speed of the aircraft during the entire landing.
-b) Calculate the average speed in the intervals $[0,6]$, $[2,10]$ and $[6,14]$.
+a) Calculate the plane's average speed during those $14$ seconds.
+b) Calculate the average speed on the intervals $[0,6]$, $[2,10]$ and $[6,14]$.
 c) Is it constant?
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-a) $\dfrac{340-0}{14-0}\approx 24{,}29$ m/s.
+a) $\dfrac{340-0}{14-0}\approx 24.29$ m/s.
 
-b) $\dfrac{230}{6}\approx 38{,}33$; $\quad\dfrac{300-100}{8}=25$; $\quad\dfrac{340-230}{8}=13{,}75$ m/s.
+b) $\dfrac{230}{6}\approx 38.33$; $\quad\dfrac{300-100}{8}=25$; $\quad\dfrac{340-230}{8}=13.75$ m/s.
 
-c) It's not, and it's going **decreasing**, which is exactly what you would expect from a braking aircraft. Enter this data into the average speed applet to view the curve.
+c) It is not, and it keeps **decreasing**, which is exactly what you expect from a braking plane. Enter these data into the average speed applet to see the curve.
 :::
 
-**5.** The position of a car with respect to the exit of a tunnel is studied.
+**5.** We study the position of a car relative to the exit of a tunnel.
 
-| Time(s) | 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 |
+| Time (s) | 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 |
 |---|---|---|---|---|---|---|---|---|---|
 | Distance (m) | 0 | 100 | 200 | 290 | 370 | 430 | 510 | 610 | 720 |
 
-a) Calculate the average speed in $[0,40]$.
-b) Calculate the average speed in $[15,25]$ and $[20,30]$. Is it constant?
-c) If the maximum allowed speed is $120$ km/h, do you consider that it has been able to exceed it at any time? What if the limit is $80$ km/h?
+a) Calculate the average speed on $[0,40]$.
+b) Calculate the average speed on $[15,25]$ and on $[20,30]$. Is it constant?
+c) If the speed limit is $120$ km/h, do you think it may have been exceeded at some point? What if the limit were $80$ km/h?
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-a) $\dfrac{720}{40}=18$ m/s, that is $18\cdot 3{,}6=64{,}8$ km/h.
+a) $\dfrac{720}{40}=18$ m/s, that is, $18\cdot 3.6=64.8$ km/h.
 
-b) $\dfrac{430-290}{10}=14$ m/s and $\dfrac{510-370}{10}=14$ m/s. They coincide by chance in these two sections, but not in all: in $[35,40]$ the average speed is $22$ m/s, or $79{,}2$ km/h.
+b) $\dfrac{430-290}{10}=14$ m/s and $\dfrac{510-370}{10}=14$ m/s. They happen to agree on these two stretches, but not on all of them: on $[35,40]$ the average speed is $22$ m/s, or $79.2$ km/h.
 
-c) With a limit of $120$ km/h there is no indication of infringement: no stretch is approaching. With a limit of $80$ km/h, on the other hand, the last section gives $79{,}2$ km/h **on average**, and an average of $79{,}2$ is perfectly consistent with having passed $80$ during part of the section. Here the average rate of change is no longer enough: instantaneous speed is needed, and that is why there is the following section.
+c) With a limit of $120$ km/h there is no sign of an offense: no stretch comes close. With a limit of $80$ km/h, however, the last stretch gives $79.2$ km/h **on average**, and an average of $79.2$ is perfectly compatible with having exceeded $80$ during part of the stretch. Here the average rate of change is no longer enough: we need the instantaneous speed, which is why the next section exists.
 :::
 
-**6.** The AVE leaves the station and increases its speed until it reaches $250$ km/h in $10$ minutes, maintains that constant speed for an hour and a half, and begins to decrease it until it stops in another $10$ minutes.
+**6.** The AVE high-speed train leaves the station and speeds up until it reaches $250$ km/h in $10$ minutes, keeps that speed for an hour and a half, and then slows down until it stops in another $10$ minutes.
 
-a) It represents the time  speed function.
-b) Indicates the average acceleration in the first $10$ minutes.
-c) It indicates the average acceleration between minute $10$ and minute $100$.
-d) Determine the average acceleration in the last $10$ minutes.
+a) Graph velocity against time.
+b) Give the average acceleration in the first $10$ minutes.
+c) Give the average acceleration between minute $10$ and minute $100$.
+d) Find the average acceleration in the last $10$ minutes.
 
 ::: {.callout-note collapse="true"}
 ## Solution
+
+a) The graph is a **trapezoid**: it rises in a straight line from $(0,0)$ to $(10,250)$, stays flat until $(100,250)$ and falls in a straight line to $(110,0)$.
 
 b) $\dfrac{250-0}{10}=25$ km/h per minute.
 
-c) $\dfrac{250-250}{90}=0$: the speed does not change, the average acceleration is zero.
+c) $\dfrac{250-250}{90}=0$: the velocity does not change, so the average acceleration is zero.
 
 d) $\dfrac{0-250}{10}=-25$ km/h per minute. The negative sign indicates braking.
 
-Note that the average acceleration is the average rate of change of **velocity**, not of distance.
+Note that average acceleration is the average rate of change of **velocity**, not of distance.
 :::
 
-**7.** The profit function of a company is $B(x)=x^{2}+7x+\sqrt{x}$, where $B(x)$ is the profit when manufacturing $x$ units. Calculate the average rate of change in profits between $0$ and $100$ units, and between $25$ and $100$ units.
+**7.** A company's profit function is $B(x)=x^{2}+7x+\sqrt{x}$, where $B(x)$ is the profit from producing $x$ units. Calculate the average rate of change of profit between $0$ and $100$ units, and between $25$ and $100$ units.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
 $B(0)=0$, $\quad B(25)=625+175+5=805$, $\quad B(100)=10\,000+700+10=10\,710$.
 
-$\mathrm{TVM}([0,100])=\dfrac{10\,710}{100}=107{,}1$
+$\mathrm{ARC}([0,100])=\dfrac{10\,710}{100}=107.1$
 
-$\mathrm{TVM}([25,100])=\dfrac{10\,710-805}{75}=\dfrac{9\,905}{75}\approx 132{,}07$
+$\mathrm{ARC}([25,100])=\dfrac{10\,710-805}{75}=\dfrac{9\,905}{75}\approx 132.07$
 
-Unit profit grows with volume: it’s the opposite of what happened with the cost function in the previous example.
+Profit per unit grows with volume: here producing more is **more profitable** per unit. With the cost function, by contrast, each additional unit became more and more expensive.
 :::
 
-**8.** An enterprise determines that the production costs per hired worker are $C(x)=x+\sqrt{x}$ and that sales revenue, also per worker, is $I(x)=2x+x^{2}$. The benefits are $B(x)=I(x)-C(x)$. It determines the average rate of change of $B$ if between $100$ and $2\,500$ workers are hired.
+**8.** A company finds that its production costs, as a function of the number $x$ of workers hired, are $C(x)=x+\sqrt{x}$, and its sales revenue is $I(x)=2x+x^{2}$. Profit is $B(x)=I(x)-C(x)$. Find the average rate of change of $B$ when between $100$ and $2\,500$ workers are hired.
 
 ::: {.callout-note collapse="true"}
 ## Solution
@@ -393,44 +395,44 @@ $B(100)=10\,000+100-10=10\,090$
 
 $B(2\,500)=6\,250\,000+2\,500-50=6\,252\,450$
 
-$\mathrm{TVM}([100,2500])=\dfrac{6\,252\,450-10\,090}{2\,400}=\dfrac{6\,242\,360}{2\,400}\approx 2\,600{,}98$
+$\mathrm{ARC}([100,2500])=\dfrac{6\,252\,450-10\,090}{2\,400}=\dfrac{6\,242\,360}{2\,400}\approx 2\,600.98$
 
 ::: {.callout-warning}
-## Critical note on this model
+## A critical note on this model
 
-These functions **are not continuous** in reality: you cannot hire $3{,}7$ workers. It is strictly about step functions, and we treat them as continuous because the error that is made is small compared to the figures handled.
+These functions are **not continuous** in reality: you cannot hire $3.7$ workers. Strictly speaking they are **discrete** functions (they only make sense for a natural number $x$), and we treat them as continuous because the error is small compared with the figures involved.
 
-In addition, the model says profits grow indefinitely by hiring more people. That’s false from a certain point on, and it’s part of your job as a social science student to know where a model is no longer worth.
+Moreover, the model says that profit grows without bound as more people are hired. That is false beyond a certain point, and part of your job as a social science student is to know where a model stops being valid.
 :::
 :::
 
-**9.** It calculates the average variation rate of $f(x)=x^{2}-x+3$ in the intervals $[2,3]$, $[2,4]$, $[2,5]$, $[2,6]$, $[3,5]$ and $[3,6]$.
+**9.** Calculate the average rate of change of $f(x)=x^{2}-x+3$ on the intervals $[2,3]$, $[2,4]$, $[2,5]$, $[2,6]$, $[3,5]$ and $[3,6]$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
 $f(2)=5$, $f(3)=9$, $f(4)=15$, $f(5)=23$, $f(6)=33$.
 
-$\mathrm{TVM}([2,3])=4$; $\quad\mathrm{TVM}([2,4])=5$; $\quad\mathrm{TVM}([2,5])=6$; $\quad\mathrm{TVM}([2,6])=7$; $\quad\mathrm{TVM}([3,5])=7$; $\quad\mathrm{TVM}([3,6])=8$.
+$\mathrm{ARC}([2,3])=4$; $\quad\mathrm{ARC}([2,4])=5$; $\quad\mathrm{ARC}([2,5])=6$; $\quad\mathrm{ARC}([2,6])=7$; $\quad\mathrm{ARC}([3,5])=7$; $\quad\mathrm{ARC}([3,6])=8$.
 
-Notice the pattern of the first four: $4$, $5$, $6$, $7$. Each time the interval lengthens by one unit, the rate goes up by one unit. This is no coincidence, and you will understand it when you calculate $\mathrm{TVM}([2,2+h])=h+3$.
+Notice the pattern in the first four: $4$, $5$, $6$, $7$. Every time the interval gets one unit longer, the rate goes up by one. That is no coincidence, and you will understand it fully when you calculate $\mathrm{ARC}([2,2+h])=h+3$.
 :::
 
-**10.** Calculate $\mathrm{TVM}([a,a+h])$ from $f(x)=x^{2}-x+3$ for a) $a=2$ and b) $a=3$.
+**10.** Calculate $\mathrm{ARC}([a,a+h])$ for $f(x)=x^{2}-x+3$ with a) $a=2$ and b) $a=3$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-a) $f(2+h)=h^{2}+3h+5$ and then $f(2)=5$, then $\mathrm{TVM}=\dfrac{h^{2}+3h}{h}=h+3$.
+a) $f(2+h)=h^{2}+3h+5$ and $f(2)=5$, so $\mathrm{ARC}=\dfrac{h^{2}+3h}{h}=h+3$.
 
-b) $f(3+h)=\left(3+h\right)^{2}-\left(3+h\right)+3=h^{2}+5h+9$ and then $f(3)=9$, then $\mathrm{TVM}=\dfrac{h^{2}+5h}{h}=h+5$.
+b) $f(3+h)=\left(3+h\right)^{2}-\left(3+h\right)+3=h^{2}+5h+9$ and $f(3)=9$, so $\mathrm{ARC}=\dfrac{h^{2}+5h}{h}=h+5$.
 
-With $h$ very small, the first approaches $3$ and the second approaches $5$. Those two numbers will be $f'(2)$ and $f'(3)$.
+With $h$ very small, the first approaches $3$ and the second $5$. Those two numbers will be $f'(2)$ and $f'(3)$.
 :::
 
 ## What to take away from this section
 
-- The rate of variation, $f(b)-f(a)$, measures the change; the average rate of variation is measured **per unit of variable**.
-- $\mathrm{TVM}([a,b])$ is the **slope of the secant line** which unites $\left(a,f(a)\right)$ with $\left(b,f(b)\right)$. One number, two readings.
-- It is only constant for first-degree functions. For the others, it depends on the chosen interval.
-- Written as $\dfrac{f(a+h)-f(a)}{h}$, everything depends on a single parameter. Reducing that $h$ to the limit is literally the next paragraph.
+- The change, $f(b)-f(a)$, measures how much; the average rate of change measures it **per unit of the variable**.
+- $\mathrm{ARC}([a,b])$ is the **slope of the secant line** joining $\left(a,f(a)\right)$ and $\left(b,f(b)\right)$. One number, two readings.
+- It is constant only for first-degree functions. For the others, it depends on the chosen interval.
+- Written as $\dfrac{f(a+h)-f(a)}{h}$, everything depends on a single parameter. Shrinking that $h$ to the limit is, literally, the next section.

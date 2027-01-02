@@ -750,6 +750,25 @@
     });
   };
 
+  /* Dibujo del triángulo de Sierpinski (como máximo 7 iteraciones: más ya no se distingue) */
+  function sierpSVG(k) {
+    var d = '', R3 = Math.sqrt(3) / 2;
+    function r(v) { return v.toFixed(2); }
+    (function tri(x, y, l, n) {
+      if (!n) { d += 'M' + r(x) + ' ' + r(y) + 'h' + r(l) + 'L' + r(x + l / 2) + ' ' + r(y - l * R3) + 'z'; return; }
+      var m = l / 2;
+      tri(x, y, m, n - 1);
+      tri(x + m, y, m, n - 1);
+      tri(x + m / 2, y - m * R3, m, n - 1);
+    })(8, 408, 464, Math.min(k, 7));
+    return '<figure class="ap-fig mx-fig" style="max-width:28rem;margin-inline:auto">' +
+      '<svg viewBox="0 0 480 416" role="img" aria-label="' + 'triángulo de Sierpinski' + '">' +
+      '<path d="' + d + '" fill="#2e7d32"/></svg><figcaption class="ap-figcap">' +
+      'En verde, lo que queda del triángulo en la iteración ' + Math.min(k, 7) + '.' +
+      (k > 7 ? ' El dibujo se detiene en la 7.ª: a partir de ahí los triángulos son tan pequeños que no se distinguen.' : '') +
+      '</figcaption></figure>';
+  }
+
   LI.sierpinski = function (root) {
     var out = shell(root, 'Applet · Triángulos infinitos de Sierpinski', [
       'El triángulo de Sierpinski se construye partiendo de un triángulo equilátero, uniendo los puntos medios de sus lados y quitando el color al triángulo central. El proceso se repite en cada triángulo coloreado.',
@@ -769,6 +788,7 @@
       var A = Math.pow(0.75, k);
       var h = step(key('Modelo: ') + 'si el área inicial es 1, tras $n$ iteraciones el área coloreada es ' +
         T('A_{n}=\\left(\\dfrac{3}{4}\\right)^{n}') + '.');
+      h += sierpSVG(k);
       h += tbl(['Iteración', 'Triángulos', 'Área coloreada', 'Área blanca'], rows);
       h += step('Con ' + key(String(k)) + ' iteraciones el área coloreada es ' + chip(num(A, 8)) +
         ', es decir un ' + chip(num(A * 100, 4) + ' %') + ' del triángulo inicial.');

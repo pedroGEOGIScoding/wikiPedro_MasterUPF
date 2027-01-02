@@ -1,12 +1,12 @@
 ---
 title: "Topic 2.5 Roots of a polynomial. Properties"
-subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Polynomials and algebraic fractions"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Polynomials and algebraic fractions"
 filename: 05-raices-propiedades
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definition of root of a polynomial, equivalence between root, factor and cut with the X axis, maximum number of roots, fundamental theorem of algebra, rational root criterion with justification, multiplicity and its effect on the graph, Cardano-Viète relations and reconstruction of a polynomial from its roots, with manipulable applets."
-categories: [Polynomials, 1 Batx, CCSS Mathematics, Roots, Factoring, multiplicity]
+description: "Definition of a root of a polynomial, equivalence between root, factor and x-intercept, maximum number of roots, the fundamental theorem of algebra, the rational root test with its justification, multiplicity and its effect on the graph, Cardano–Viète relations and rebuilding a polynomial from its roots, with interactive applets."
+categories: [polynomials, 1 Batx, mathematics CCSS, roots, factorization, multiplicity]
 toc: true
 number-sections: true
 lightbox:
@@ -20,127 +20,127 @@ format:
     html-math-method: katex
 ---
 
-## What is a Root
+## What a root is
 
 ::: {.callout-note}
-## Definition of root or zero of a polynomial
+## Definition of a root or zero of a polynomial
 
-A number $\alpha$ is **root** (or **zero**) of the polynomial $P(x)$ when its numerical value at that point is zero:
+A number $\alpha$ is a **root** (or **zero**) of the polynomial $P(x)$ when the value of the polynomial at that number is zero:
 
 $$
-\alpha \text{ is the root of } P(x) \iff P(\alpha) = 0 .
+\alpha \text{ is a root of } P(x) \iff P(\alpha) = 0 .
 $$
 :::
 
-Checking whether a number is root is therefore a simple numerical value calculation. To $P(x) = x^3 - x^2 - 8x + 12$:
+Checking whether a number is a root is therefore a simple evaluation. For $P(x) = x^3 - x^2 - 8x + 12$:
 
 $$
 P(2) = 8 - 4 - 16 + 12 = 0, \qquad P(1) = 1 - 1 - 8 + 12 = 4 \neq 0 .
 $$
 
-So $2$ is root of $P(x)$ and $1$ is not. Naturally, if the polynomial is high grade it is convenient to use the Ruffini table: its last box is precisely $P(\alpha)$.
+So $2$ is a root of $P(x)$ and $1$ is not. Of course, if the polynomial has a high degree it is best to use Ruffini’s table: its last box is precisely $P(\alpha)$.
 
 ::: {.callout-important}
-## Three ways to say the same thing
+## Three ways of saying the same thing
 
 For a polynomial $P(x)$ and a number $\alpha$, these three statements are equivalent:
 
 $$
 P(\alpha) = 0
 \quad\Longleftrightarrow\quad
-(x-\alpha) \text{ it is factor of } P(x)
+(x-\alpha) \text{ is a factor of } P(x)
 \quad\Longleftrightarrow\quad
-\text{the Graph of } y = P(x) \text{ cut or touch the X-axis in } x=\alpha .
+\text{the graph of } y = P(x) \text{ crosses or touches the x-axis at } x=\alpha .
 $$
 
-The first equivalence is the factor theorem. The second is the very definition of cutting with the X axis: the points on the X axis are those that have $y=0$, and $y = P(\alpha)$.
+The first equivalence is the factor theorem. The second is the very definition of an X-intercept: the points on the X-axis are those with $y=0$, and $y = P(\alpha)$.
 :::
 
-This triple reading is the central idea of the section: **looking for roots, factoring and drawing cuts with the X axis are three versions of the same problem**. Depending on what suits you, you jump from one to the other.
+This triple reading is the central idea of the section: **finding roots, factorizing and drawing X-intercepts are three versions of the same problem**. Depending on what suits you, you jump from one to another.
 
-**Example 1.** The polynomial $P(x) = x^3 - x^2 - 8x + 12$ is annulled in $x=2$ and $x=-3$. Applying Ruffini twice gets
+**Example 1.** The polynomial $P(x) = x^3 - x^2 - 8x + 12$ vanishes at $x=2$ and at $x=-3$. Applying Ruffini twice we get
 
 $$
 P(x) = (x-2)^2 (x+3),
 $$
 
-and its graph touches the X axis at $x=2$ and traverses it at $x=-3$. Later you will see why that difference in behavior is not accidental.
+and its graph touches the X-axis at $x=2$ and crosses it at $x=-3$. Later on you will see why that difference in behavior is no accident.
 
-## How many roots can a polynomial have?
+## How many roots a polynomial can have
 
 ::: {.callout-note}
 ## Maximum number of roots
 
-A polynomial of degree $n$ (not null) has **at most $n$ distinct real roots**.
+A (nonzero) polynomial of degree $n$ has **at most $n$ distinct real roots**.
 :::
 
-**Proof.** Assume that $\alpha_1, \alpha_2, \ldots, \alpha_k$ are roots other than $P(x)$. By the factor theorem, $x-\alpha_1$ divides to $P(x)$, so $P(x) = (x-\alpha_1)C_1(x)$. Substituting $x=\alpha_2$:
+**Proof.** Suppose that $\alpha_1, \alpha_2, \ldots, \alpha_k$ are distinct roots of $P(x)$. By the factor theorem, $x-\alpha_1$ divides $P(x)$, so $P(x) = (x-\alpha_1)C_1(x)$. Substituting $x=\alpha_2$:
 
 $$
 0 = P(\alpha_2) = (\alpha_2 - \alpha_1)\, C_1(\alpha_2),
 $$
 
-and as $\alpha_2 \neq \alpha_1$ the first factor is not zero, then $C_1(\alpha_2)=0$ and therefore $x-\alpha_2$ divides to $C_1(x)$. Repeating the argument with all its roots leads to
+and since $\alpha_2 \neq \alpha_1$, the first factor is not zero, so $C_1(\alpha_2)=0$ and therefore $x-\alpha_2$ divides $C_1(x)$. Repeating the argument with all the roots we arrive at
 
 $$
 P(x) = (x-\alpha_1)(x-\alpha_2)\cdots(x-\alpha_k)\, C_k(x).
 $$
 
-The grade of the right member is at least $k$, because the grade of a product is the sum of the grades. As the degree of $P(x)$ is $n$, it is concluded that $k \le n$. $\blacksquare$
+The degree of the right-hand side is at least $k$, because the degree of a product is the sum of the degrees. Since the degree of $P(x)$ is $n$, we conclude that $k \le n$. $\blacksquare$
 
 ::: {.callout-caution}
 ## Critical thinking: “at most” is not “exactly”
 
-The theorem sets a ceiling, not a floor. A grade 4 polynomial can have 4 real roots ($x^4-5x^2+4$), 2 ($x^4-1$), 1 or none ($x^4+1$). What it can **not** have is 5. And there is one curious exception: the null polynomial, $P(x)=0$, is nullified in all numbers, and therefore left without a degree.
+The theorem sets a ceiling, not a floor. A polynomial of degree 4 can have 4 distinct real roots ($x^4-5x^2+4$), 3 ($x^4-x^2$), 2 ($x^4-1$), 1 ($x^4$) or none ($x^4+1$). What it **cannot** have is 5. And there is a curious exception: the zero polynomial, $P(x)=0$, vanishes at every number, which is why it is not given a degree.
 :::
 
 ::: {.callout-note}
-## Fundamental theorem of algebra (dissemination version)
+## Fundamental theorem of algebra (informal version)
 
-If the **complex numbers** are admitted, every polynomial of degree $n \ge 1$ has exactly $n$ roots, each counting as many times as its multiplicity indicates. Consequently, every polynomial is decomposed into $n$ grade 1 factors with complex coefficients.
+If **complex numbers** are allowed, every polynomial of degree $n \ge 1$ has exactly $n$ roots, counting each one as many times as its multiplicity indicates. Consequently, every polynomial factorizes into $n$ factors of degree 1 with complex coefficients.
 :::
 
-This result, demonstrated by **Gauss** in the late 18th century, explains why in the set of real numbers the counts “do not square”: $x^2+4$ it has no real root, but two complex roots, $2i$ and $-2i$. In this course we work with real roots, so the phrase you will use is that of the ceiling: **at most as many roots as the degree**.
+This result, proved by **Gauss** at the end of the 18th century, explains why in the real numbers the counts “do not add up”: $x^2+4$ has no real root, but it does have two complex roots, $2i$ and $-2i$. In this course we work with real roots, so the statement you will use is the one about the ceiling: **at most as many roots as the degree**.
 
-## The rational root criterion
+## The rational root test
 
-Finding roots by trying random numbers would be desperate: there are infinites. Fortunately, when the coefficients are integers, the list of rational candidates is **finite** and very short.
+Looking for roots by trying numbers at random would be hopeless: there are infinitely many. Fortunately, when the coefficients are integers, the list of rational candidates is **finite** and very short.
 
 ::: {.callout-note}
-## Rational Root Criteria
+## Rational root test
 
-Be $P(x) = a_n x^n + \cdots + a_1 x + a_0$ a polynomial with **integer coefficients** and $a_0 \neq 0$. If the irreducible fraction $\dfrac{p}{q}$ is root of $P(x)$, then
+Let $P(x) = a_n x^n + \cdots + a_1 x + a_0$ be a polynomial with **integer coefficients** and $a_0 \neq 0$. If the irreducible fraction $\dfrac{p}{q}$ is a root of $P(x)$, then
 
 $$
-p \text{ divides a } a_0 \qquad\text{and}\qquad q \text{ divides a } a_n .
+p \text{ divides } a_0 \qquad\text{and}\qquad q \text{ divides } a_n .
 $$
 
 In particular:
 
-- The Roots **whole** of $P(x)$ are divisors of the constant term $a_0$.
-- If the main coefficient is $a_n = \pm 1$, all rational roots are necessarily **entire**.
+- The **integer** roots of $P(x)$ are divisors of the constant term $a_0$.
+- If the leading coefficient is $a_n = \pm 1$, all rational roots are necessarily **integers**.
 :::
 
-**Proof.** If $\dfrac{p}{q}$ (irreducible) is root, then
+**Proof.** If $\dfrac{p}{q}$ (irreducible) is a root, then
 
 $$
 a_n \dfrac{p^n}{q^n} + a_{n-1}\dfrac{p^{n-1}}{q^{n-1}} + \cdots + a_1 \dfrac{p}{q} + a_0 = 0 .
 $$
 
-Multiplying everything by $q^n$ gives an equality between integers:
+Multiplying everything by $q^n$ we obtain an equality between integers:
 
 $$
 a_n p^n + a_{n-1}p^{n-1}q + \cdots + a_1 p\, q^{n-1} + a_0 q^n = 0 .
 $$
 
-Now we read twice that equality:
+Now that equality is read twice:
 
-- Solving for the last term, $a_0 q^n = -p\left(a_n p^{n-1} + \cdots + a_1 q^{n-1}\right)$. The right member is a multiple of $p$, so $p$ divides $a_0 q^n$; and since $p$ and $q$ have no common factors, $p$ divides $a_0$.
-- Solving for the first, $a_n p^n = -q\left(a_{n-1}p^{n-1} + \cdots + a_0 q^{n-1}\right)$, it is a multiple of $q$; with the same argument, $q$ divides a $a_n$. $\blacksquare$
+- Isolating the last term, $a_0 q^n = -p\left(a_n p^{n-1} + \cdots + a_1 q^{n-1}\right)$. The right-hand side is a multiple of $p$, so $p$ divides $a_0 q^n$; and since $p$ and $q$ have no common factors, $p$ divides $a_0$.
+- Isolating the first one, $a_n p^n = -q\left(a_{n-1}p^{n-1} + \cdots + a_0 q^{n-1}\right)$, which is a multiple of $q$; by the same argument, $q$ divides $a_n$. $\blacksquare$
 
 **Example 2.** Find the rational roots of $P(x) = x^3 - 7x + 6$.
 
-Here $a_n = 1$ and $a_0 = 6$: the candidates are the dividers of 6 with the two signs, $\pm1, \pm2, \pm3, \pm6$. Testing: $P(1)=0$, $P(2)=0$, $P(-3)=0$. There are already three, and the grade is 3, so there's no more:
+Here $a_n = 1$ and $a_0 = 6$: the candidates are the divisors of 6 with both signs, $\pm1, \pm2, \pm3, \pm6$. Testing: $P(1)=0$, $P(2)=0$, $P(-3)=0$. That is already three, and the degree is 3, so there are no more:
 
 $$
 x^3 - 7x + 6 = (x-1)(x-2)(x+3).
@@ -148,125 +148,125 @@ $$
 
 **Example 3.** Find the rational roots of $P(x) = 2x^3 - 3x^2 - 11x + 6$.
 
-Now $a_n = 2$ and $a_0 = 6$, so $p \in \{1,2,3,6\}$ and $q \in \{1,2\}$. Candidates are
+Now $a_n = 2$ and $a_0 = 6$, so $p \in \{1,2,3,6\}$ and $q \in \{1,2\}$. The candidates are
 
 $$
 \pm 1,\; \pm 2,\; \pm 3,\; \pm 6,\; \pm\dfrac{1}{2},\; \pm\dfrac{3}{2} .
 $$
 
-Testing are found $x=-2$, $x=\dfrac{1}{2}$ and $x=3$, and with them
+Testing them we find $x=-2$, $x=\dfrac{1}{2}$ and $x=3$, and with them
 
 $$
 2x^3 - 3x^2 - 11x + 6 = 2(x+2)\left(x-\dfrac{1}{2}\right)(x-3) = (x+2)(2x-1)(x-3).
 $$
 
-Look at the last scripture: when the root is $\dfrac{p}{q}$, the corresponding integer factor is $qx - p$.
+Notice the last way of writing it: when the root is $\dfrac{p}{q}$, the corresponding factor with integer coefficients is $qx - p$.
 
-**Example 4.** The polynomial $P(x) = 7x^3 - 23x^2 + 2x + 6$ has candidates $\pm1, \pm2, \pm3, \pm6, \pm\frac{1}{7}, \pm\frac{2}{7}, \pm\frac{3}{7}, \pm\frac{6}{7}$, and **none** overrides it: it has no rational roots. It does have real roots (its graph cuts the X axis), but they are irrational and with the tools of the course they can only be approximated.
+**Example 4.** The polynomial $P(x) = 7x^3 - 23x^2 + 2x + 6$ has candidates $\pm1, \pm2, \pm3, \pm6, \pm\frac{1}{7}, \pm\frac{2}{7}, \pm\frac{3}{7}, \pm\frac{6}{7}$, and **none** of them makes it zero: it has no rational roots. It does have real roots (its graph crosses the X-axis), but they are irrational and, with the tools of this course, they can only be approximated.
 
 ::: {.callout-warning}
-## The criterion requires integer coefficients
+## The test requires integer coefficients
 
-If the polynomial has fractional coefficients, the criterion does not apply as is: the denominator must first be taken out as a common factor. For example, in $\dfrac{1}{2}x^2 - \dfrac{5}{2}x + 3 = \dfrac{1}{2}\left(x^2-5x+6\right)$ we look for the roots of the parentheses, which are $2$ and $3$.
+If the polynomial has fractional coefficients, the test does not apply as it stands: you first have to factor out the denominator. For example, in $\dfrac{1}{2}x^2 - \dfrac{5}{2}x + 3 = \dfrac{1}{2}\left(x^2-5x+6\right)$ we look for the roots of the expression in parentheses, which are $2$ and $3$.
 :::
 
-### Applet · Whole roots and divisors of the constant term {.unnumbered}
+### Applet · Integer roots and divisors of the constant term {.unnumbered}
 
-This applet constructs the list of integer candidates from the constant term divisors and evaluates the polynomial in each of them.
+This applet builds the list of integer candidates from the divisors of the constant term and evaluates the polynomial at each of them.
 
 ::: {#panel-raicesEnteras .applet-panel data-applet-pol="raicesEnteras"}
 :::
 
-Note the case where the constant term is 0: then $x=0$ is already root, common factor $x$ is derived, and candidates exit from the next non-zero coefficient. Why was this arrangement necessary? Because all numbers divide to 0 and the list of candidates would cease to be finite.
+Look at the case where the constant term is 0: then $x=0$ is already a root, $x$ is factored out and the candidates come from the next nonzero coefficient. Why was that adjustment necessary? Because every number divides 0 and the list of candidates would no longer be finite.
 
-### Applet · P/Q candidates and main coefficient {.unnumbered}
+### Applet · p/q candidates and the leading coefficient {.unnumbered}
 
-Here the complete list of rational candidates is generated, crossing the divisors of the constant term with those of the main coefficient.
+Here the complete list of rational candidates is generated by combining the divisors of the constant term with those of the leading coefficient.
 
 ::: {#panel-raizRacionalPQ .applet-panel data-applet-pol="raizRacionalPQ"}
 :::
 
-Compare one polynomial with $a_n=1$ and another with $a_n=6$: in the first there are only integer candidates; in the second the list is multiplied. It also proves $x^3-2$: it has no rational root, and yet $\sqrt[3]{2}$ it is a perfectly legitimate real root.
+Compare a polynomial with $a_n=1$ and another with $a_n=6$: in the first there are only integer candidates; in the second the list multiplies. Try $x^3-2$ too: it has no rational root, and yet $\sqrt[3]{2}$ is a perfectly legitimate real root.
 
-## Multiplicity of a Root
+## Multiplicity of a root
 
 ::: {.callout-note}
-## Definition of Multiplicity
+## Definition of multiplicity
 
-The Root $\alpha$ of $P(x)$ it has **multiplicity $m$** when $(x-\alpha)^m$ divides a $P(x)$ but $(x-\alpha)^{m+1}$ not anymore. I mean,
+The root $\alpha$ of $P(x)$ has **multiplicity $m$** when $(x-\alpha)^m$ divides $P(x)$ but $(x-\alpha)^{m+1}$ no longer does. That is,
 
 $$
 P(x) = (x-\alpha)^m\, Q(x) \qquad \text{with } Q(\alpha) \neq 0 .
 $$
 
-If $m=1$ the root is said to be **simple**; if $m=2$, **double**; if $m=3$, **triple**.
+If $m=1$ the root is called **simple**; if $m=2$, **double**; if $m=3$, **triple**.
 :::
 
-In practice, multiplicity is the number of times Ruffini “works” followed by the same root. In Example 1, $P(x) = (x-2)^2(x+3)$: the root $2$ is double and the root $-3$ is simple.
+In practice, the multiplicity is the number of times Ruffini “works” in a row with the same root. In Example 1, $P(x) = (x-2)^2(x+3)$: the root $2$ is double and the root $-3$ is simple.
 
 ::: {.callout-important}
 ## The effect of multiplicity on the graph
 
-- If the multiplicity is **odd**, the graph **traverses** the X-axis at that root: the polynomial changes sign.
-- If the multiplicity is **par**, the graph **bounces**: it touches the axis y returns to the same side, without changing sign.
+- If the multiplicity is **odd**, the graph **crosses** the X-axis at that root: the polynomial changes sign.
+- If the multiplicity is **even**, the graph **bounces**: it touches the axis and goes back to the same side, without changing sign.
 :::
 
-**Justification.** Near the root is written $P(x) = (x-\alpha)^m Q(x)$ with $Q(\alpha)\neq 0$. If $x$ is close enough to $\alpha$, the Factor $Q(x)$ keep the sign of $Q(\alpha)$, so the sign of $P(x)$ it decides $(x-\alpha)^m$. And a power $(x-\alpha)^m$ changes sign when passing by $\alpha$ only if $m$ is odd; if $m$ is even it is always positive (or null at the point), so the sign of $P$ does not change. $\blacksquare$
+**Justification.** Near the root we write $P(x) = (x-\alpha)^m Q(x)$ with $Q(\alpha)\neq 0$. If $x$ is close enough to $\alpha$, the factor $Q(x)$ keeps the sign of $Q(\alpha)$, so the sign of $P(x)$ is decided by $(x-\alpha)^m$. And a power $(x-\alpha)^m$ changes sign when passing through $\alpha$ only if $m$ is odd; if $m$ is even it is always positive (or zero at the point), so the sign of $P$ does not change. $\blacksquare$
 
-**Example 5.** Compare the three graphs of $y=x$, $y=x^2$ and $y=x^3$ in the origin: the first crosses, the second bounces, the third crosses again but “flattened”. All three have the same single root, $x=0$, with multiplicities 1, 2, and 3.
+**Example 5.** Compare the three graphs of $y=x$, $y=x^2$ and $y=x^3$ at the origin: the first crosses, the second bounces, the third crosses again but “flattened”. All three have the same single root, $x=0$, with multiplicities 1, 2 and 3.
 
-**Example 6.** The polynomial $P(x) = x^2(x-2)^2$ is grade 4 and has only two distinct roots, $0$ and $2$, both double. As $2+2=4$, there is no other root; and as the two multiplicities are even, $P(x) \ge 0$ for all $x$: the graph never goes down from the X axis.
+**Example 6.** The polynomial $P(x) = x^2(x-2)^2$ has degree 4 and only two distinct roots, $0$ and $2$, both double. Since $2+2=4$, there is no other root; and since both multiplicities are even, $P(x) \ge 0$ for every $x$: the graph never goes below the X-axis.
 
 ### Applet · Multiplicity and shape of the graph {.unnumbered}
 
-The applet factors the polynomial, indicates the multiplicity of each root and draws the curve with the roots marked, distinguishing the cuts from the rebounds.
+The applet factorizes the polynomial, gives the multiplicity of each root and draws the curve with the roots marked, distinguishing crossings from bounces.
 
 ::: {#panel-multiplicidadGrafica .applet-panel data-applet-pol="multiplicidadGrafica"}
 :::
 
-Try to compare $(x-1)^2(x+2)$ with $(x-1)^3(x+2)$: point $x=1$ goes from rebound to cut just by changing the exponent parity. And observe when the sum of the multiplicities coincides with the degree: it is the signal that the polynomial breaks down completely into factors of degree 1.
+Try comparing $(x-1)^2(x+2)$ with $(x-1)^3(x+2)$: the point $x=1$ goes from a bounce to a crossing just by changing the parity of the exponent. And notice when the sum of the multiplicities equals the degree: it is the sign that the polynomial factorizes completely into factors of degree 1.
 
-## Whole, rational, irrational roots and no
+## Integer, rational, irrational and no roots
 
-The map of possibilities should be clear, because the techniques of the course only reach a part of it.
+It is worth having a clear map of the possibilities, because the techniques of the course only reach part of it.
 
-| Type of root | Example | How it is |
+| Type of root | Example | How it is found |
 |---|---|---|
-| Whole | $x^2-5x+6$ it has $2$ and $3$ | Dividers of the constant term |
-| Rational not whole | $2x-1$ it has $\dfrac{1}{2}$ | Candidates $\dfrac{p}{q}$ |
-| Irrational | $x^2-2$ it has $\pm\sqrt{2}$ | Formula of the second degree equation |
-| None real | $x^2+4$, $x^4+1$ | The discriminant is negative |
+| Integer | $x^2-5x+6$ has $2$ and $3$ | Divisors of the constant term |
+| Non-integer rational | $2x-1$ has $\dfrac{1}{2}$ | Candidates $\dfrac{p}{q}$ |
+| Irrational | $x^2-2$ has $\pm\sqrt{2}$ | Quadratic formula |
+| No real root | $x^2+4$, $x^4+1$ | We check that they are never zero: negative discriminant or an expression that is always positive |
 
-**Example 7.** Decompose $P(x) = x^4-2x^3-x^2+4x-2$ as much as you can within the real numbers.
+**Example 7.** Factorize $P(x) = x^4-2x^3-x^2+4x-2$ as far as you can over the real numbers.
 
-With Ruffini you get $P(x) = (x-1)^2\left(x^2-2\right)$. The factor $x^2-2$ has no rational roots, but it does have real ones: solving $x^2-2=0$ comes out $\pm\sqrt{2}$, so in the real ones the complete decomposition is
+With Ruffini we get $P(x) = (x-1)^2\left(x^2-2\right)$. The factor $x^2-2$ has no rational roots, but it does have real ones: solving $x^2-2=0$ gives $\pm\sqrt{2}$, so over the reals the complete factorization is
 
 $$
 P(x) = (x-1)^2\left(x-\sqrt{2}\right)\left(x+\sqrt{2}\right).
 $$
 
-**Example 8.** On the other hand, $Q(x) = (x-1)^2\left(x^2+1\right)$ it can no longer be decomposed with real coefficients: $x^2+1$ it is never nullified, because $x^2 \ge 0$ implies $x^2+1 \ge 1$.
+**Example 8.** In contrast, $Q(x) = (x-1)^2\left(x^2+1\right)$ cannot be factorized any further with real coefficients: $x^2+1$ is never zero, because $x^2 \ge 0$ implies $x^2+1 \ge 1$.
 
 ::: {.callout-warning}
-## Just because Ruffini stops doesn’t mean there are no roots
+## Ruffini stopping does not mean there are no roots
 
-Ruffini with rational candidates only detects rational roots. When the process stops, you have to look at the factor that remains: if it is grade 2, it is solved with the usual formula and irrational or no real roots can appear.
+Ruffini with rational candidates only detects rational roots. When the process stops, you have to look at the remaining factor: if it has degree 2, solve it with the usual formula, and irrational roots or no real roots may appear.
 :::
 
 ::: {.callout-tip}
-## A grade 2 factor without real roots is irreducible
+## A degree-2 factor without real roots is irreducible
 
-A discriminant second-degree polynomial $b^2-4ac<0$ cannot be factored into the reals. Therefore, in the actual factorization of any polynomial two types of pieces can appear: grade 1 factors and irreducible grade 2 factors.
+A quadratic polynomial with discriminant $b^2-4ac<0$ cannot be factorized over the reals. Therefore, two types of pieces can appear in the real factorization of any polynomial: factors of degree 1 and irreducible factors of degree 2.
 :::
 
 ## Cardano-Viète relations
 
-The coefficients of a polynomial keep information about its roots even before calculating them.
+The coefficients of a polynomial hold information about its roots even before you calculate them.
 
 ::: {.callout-note}
 ## Sum and product of the roots
 
-If $P(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_0$ has the roots $x_1, x_2, \ldots, x_n$ (counted with their multiplicity and admitting the complex ones), then
+If $P(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_0$ has the roots $x_1, x_2, \ldots, x_n$ (counted with their multiplicity and including complex ones), then
 
 $$
 x_1 + x_2 + \cdots + x_n = -\dfrac{a_{n-1}}{a_n},
@@ -275,15 +275,15 @@ x_1 \cdot x_2 \cdots x_n = (-1)^n \dfrac{a_0}{a_n}.
 $$
 :::
 
-**Justification.** By the fundamental theorem of algebra one can write
+**Justification.** By the fundamental theorem of algebra we can write
 
 $$
 P(x) = a_n (x-x_1)(x-x_2)\cdots(x-x_n).
 $$
 
-When developing the product, the coefficient of $x^{n-1}$ turns out to be $-a_n\left(x_1+\cdots+x_n\right)$, because each grade term $n-1$ is obtained by taking $x$ from all parentheses except one. Matching $a_{n-1}$ gives the first formula. The second one is sufficient to do $x=0$: on the one hand $P(0)=a_0$, and on the other $a_n(-x_1)(-x_2)\cdots(-x_n) = a_n(-1)^n x_1\cdots x_n$. $\blacksquare$
+When the product is expanded, the coefficient of $x^{n-1}$ turns out to be $-a_n\left(x_1+\cdots+x_n\right)$, because each term of degree $n-1$ is obtained by taking $x$ from all the parentheses except one. Equating it with $a_{n-1}$ gives the first formula. For the second, just set $x=0$: on the one hand $P(0)=a_0$, and on the other $a_n(-x_1)(-x_2)\cdots(-x_n) = a_n(-1)^n x_1\cdots x_n$. $\blacksquare$
 
-**Example 9.** In $x^2-5x+6$: the sum of the roots is $-\dfrac{-5}{1}=5$ and the product is $(-1)^2\dfrac{6}{1}=6$. Looking for two numbers that add up to 5 and multiply 6 will arrive in a second at $2$ and $3$, without using the general formula.
+**Example 9.** In $x^2-5x+6$: the sum of the roots is $-\dfrac{-5}{1}=5$ and the product is $(-1)^2\dfrac{6}{1}=6$. Looking for two numbers that add up to 5 and multiply to 6, you get $2$ and $3$ in a second, without using the general formula.
 
 **Example 10.** In $2x^3-3x^2-11x+6$, whose roots are $-2$, $\dfrac{1}{2}$ and $3$:
 
@@ -292,108 +292,108 @@ $$
 (-2)\cdot\dfrac{1}{2}\cdot 3 = -3 = (-1)^3\dfrac{6}{2}.
 $$
 
-The two relationships are fulfilled, which confirms that the roots found are correct and that none is missing.
+Both relations hold, which is a good sign that the roots found are correct. Beware: this check is for detecting mistakes, but on its own it does not prove that there are none; the definitive test is that each root makes the polynomial zero.
 
 ::: {.callout-tip}
-## Use them as error control
+## Use them as an error check
 
-If you have factored a polynomial and the sum or product of your roots does not match what the coefficients announce, there is a sure error: either a miscalculated root, or one that has escaped you, or a miscounted multiplicity.
+If you have factorized a polynomial and the sum or the product of your roots does not match what the coefficients say, there is certainly a mistake: either a root calculated wrongly, or one that has slipped past you, or a multiplicity counted wrongly.
 :::
 
-### Applet · Cardano-Viète numeric {.unnumbered}
+### Applet · Numerical Cardano-Viète {.unnumbered}
 
-The applet calculates the sum and product of the roots in two ways  from the roots and from the coefficients  and compares them.
+The applet calculates the sum and the product of the roots in two ways —from the roots and from the coefficients— and compares them.
 
 ::: {#panel-vieteNumerico .applet-panel data-applet-pol="vieteNumerico"}
 :::
 
-Try $x^2+x+1$, which has no real roots: the relationships are still valid, because they also apply to the two complex conjugated roots of that factor. It is a good clue that the fundamental theorem of algebra is not a theoretical embellishment.
+Try $x^2+x+1$, which has no real roots: the relations still hold, because they also apply to the two complex conjugate roots of that polynomial. It is a good sign that the fundamental theorem of algebra is not a theoretical ornament.
 
-## Rebuild a polynomial from its roots
+## Rebuilding a polynomial from its roots
 
-The process also works the other way around. If you know the roots and their multiplicities, you can write the polynomial.
+The process also works the other way round. If you know the roots and their multiplicities, you can write the polynomial.
 
 ::: {.callout-note}
 ## Polynomial with given roots
 
-The minimum degree polynomial with roots $\alpha_1, \ldots, \alpha_k$ and multiplicities $m_1, \ldots, m_k$ is
+The polynomial of minimum degree with roots $\alpha_1, \ldots, \alpha_k$ and multiplicities $m_1, \ldots, m_k$ is
 
 $$
 P(x) = k_0 \left(x-\alpha_1\right)^{m_1} \cdots \left(x-\alpha_k\right)^{m_k},
 $$
 
-where $k_0 \neq 0$ is any constant. His degree is $m_1 + \cdots + m_k$.
+where $k_0 \neq 0$ is any constant. Its degree is $m_1 + \cdots + m_k$.
 :::
 
-The constant $k_0$ cannot be determined by roots alone: there are infinite polynomials with the same zeros and they are all multiples of each other. To fix it, one more data is needed, for example the value of the polynomial at a point other than the root.
+The constant $k_0$ cannot be determined from the roots alone: there are infinitely many polynomials with the same zeros, and they are all multiples of one another. To fix it one more piece of information is needed, for example the value of the polynomial at a point that is not a root.
 
-**Example 11.** Write a grade 3 polynomial with double root in $x=1$ and single root in $x=-2$.
+**Example 11.** Write a polynomial of degree 3 with a double root at $x=1$ and a simple root at $x=-2$.
 
 $$
 P(x) = (x-1)^2(x+2) = x^3 - 3x + 2 .
 $$
 
-If it is also required $P(0)=4$, as the value obtained is $P(0)=2$, multiply by 2: $P(x)=2\left(x^3-3x+2\right)$.
+If we also require $P(0)=4$, since the value obtained is $P(0)=2$, we have to multiply by 2: $P(x)=2\left(x^3-3x+2\right)$.
 
 **Example 12.** Write a polynomial with **integer coefficients** whose roots are $\dfrac{1}{2}$ (double) and $-3$.
 
-$k_0 = 4$ The following are denominators:
+Taking $k_0 = 4$ clears the denominators:
 
 $$
 P(x) = 4\left(x-\dfrac{1}{2}\right)^2 (x+3) = (2x-1)^2(x+3) = 4x^3 + 8x^2 - 11x + 3 .
 $$
 
-Check the rational root criterion: here $a_n=4$ and $a_0=3$, and indeed $\dfrac{1}{2}$ comply with $1$ divides a $3$ and $2$ divides a $4$.
+In passing, check the rational root test: here $a_n=4$ and $a_0=3$, and indeed $\dfrac{1}{2}$ satisfies that $1$ divides $3$ and $2$ divides $4$.
 
-### Applet · Polynomial constructor from roots {.unnumbered}
+### Applet · Polynomial builder from roots {.unnumbered}
 
-Write the roots you want, with repetitions for the multiplicities, choose the constant and the applet returns the factorized form, the developed one and the graph.
+Type whatever roots you like, repeating them for the multiplicities, choose the constant, and the applet returns the factorized form, the expanded form and the graph.
 
 ::: {#panel-constructorRaices .applet-panel data-applet-pol="constructorRaices"}
 :::
 
-Change only the constant $k_0$ and notice that the curve is stretched or reflected, but the X-axis cut points do not move. Repeat a root three times and see what happens to the graph at that point.
+Change only the constant $k_0$ and notice that the curve stretches or flips, but the points where it meets the X-axis do not move. Repeat a root three times and see what happens to the graph at that point.
 
 ## Historical note: the formula that does not exist
 
-For second-degree equations there has been a formula since antiquity; the methods of **al-Juarismi** in the 9th century already contain it in geometric language. In Renaissance Italy the following leap was made: **Tartaglia** found a procedure for cubics and **Cardano** published it in 1545 along with the solution of fourth-degree ones. The letter notation we use today, and the relationships between coefficients and roots in this section, are largely due to **Viète**, at the end of the 16th century.
+There has been a formula for quadratic equations since antiquity; the methods of **al-Khwarizmi** in the 9th century already contain it in geometric language. Renaissance Italy made the next leap: **Tartaglia** found a procedure for cubics and **Cardano** published it in 1545 together with the solution of quartics, the work of his pupil **Ferrari**. The letter notation we use today, and the relations between coefficients and roots in this section, are owed largely to **Viète**, at the end of the 16th century.
 
-With two cases resolved, the math community expected grade five to fall soon. He didn't fall. **Ruffini** published an attempt to demonstrate that it was not possible, and in 1824 **Abel**, who died at the age of just 26, definitively demonstrated that **there is no general formula with radicals that solves the fifth-degree equation**. Shortly after **Galois**, also very young deceased, explained *why*: he associated to each equation a group of symmetries of its roots, and showed that the solubility by radicals depends on the structure of that group. Hence the theory of groups, now essential in cryptography and physics.
+With two cases solved, the mathematical community expected the fifth degree to fall soon. It did not. **Ruffini** published an attempted proof that it was impossible, and in 1824 **Abel**, who died aged only 26, proved definitively that **there is no general formula with radicals that solves the quintic equation**. Shortly afterwards **Galois**, who also died very young, explained *why*: he associated with each equation a group of symmetries of its roots, and showed that solvability by radicals depends on the structure of that group. That was the birth of group theory, now essential in cryptography and physics.
 
 ::: {.callout-caution}
-## Critical thinking: no formula, but solutions
+## Critical thinking: there is no formula, but there are solutions
 
-Abel's result does not say that equations of degree 5 have no solutions: the fundamental theorem of algebra guarantees that they do. It says you can’t write with a closed formula made up of additions, products and radicals. In practice they are calculated by approximate methods, and that is enough for any real application. It is a good example that in mathematics “impossible” always means “impossible with these tools”, and it is convenient to read the complete statement before drawing conclusions.
+Abel’s result does not say that degree-5 equations have no solutions: the fundamental theorem of algebra guarantees that they do. It says there is no general formula —made of sums, products, quotients and radicals— that gives them from the coefficients. In practice they are calculated with approximate methods, and that is enough for any real application. It is a good example of how in mathematics “impossible” always means “impossible with these tools”, and it is worth reading the full statement before drawing conclusions.
 :::
 
 ::: {.callout-tip}
-## Practice with trainers
+## Practice with the trainers
 
-- [Factoring coach, m.c.d. and m.c.m.](../../factorizacion_mcd_mcm.html): look for roots, factor and check at the moment.
-- [Radical Coach](../../entrenador_radicales.html): useful when irrational roots of the type appear $\pm\sqrt{2}$.
+- [Factorization, GCD and LCM Trainer](../../factorizacion_mcd_mcm.html): find roots, factorize and check instantly.
+- [Radicals Coach](../../entrenador_radicales.html): useful when irrational roots such as $\pm\sqrt{2}$ appear.
 :::
 
-## Frequent errors
+## Common mistakes
 
-1. **Confusing root with factor.** If the root is $\alpha$, the factor is $x-\alpha$: for the root $-3$ the factor is $x+3$, not $x-3$.
-2. **Forget the negative candidates.** The divisors of the constant term must be tested with both signs.
-3. **Look only for integer candidates when the main coefficient is not $\pm1$.** In $2x^3-3x^2-11x+6$ the root would escape $\dfrac{1}{2}$.
-4. **Apply the rational root criterion to polynomials with fractional coefficients.** The denominator must first be taken out as a common factor.
-5. **Miscounting Multiplicities.** In $(x-1)^2(x+2)$ there are two distinct roots but three roots counted with multiplicity, as many as degree.
-6. **Believing that every root is rational.**$x^2-2$ has two real roots and none is a fraction.
-7. **To say that a polynomial without rational roots has no roots.** It can have them irrational, and in complexes it always has them.
-8. **Misunderstand the sign of the product of the roots.** The factor $(-1)^n$ depends on the grade: for odd grade the product is $-\dfrac{a_0}{a_n}$.
-9. **Think that the roots determine a single polynomial.** They determine a family: any multiple by a nonzero constant has exactly the same roots.
+1. **Confusing a root with a factor.** If the root is $\alpha$, the factor is $x-\alpha$: for the root $-3$ the factor is $x+3$, not $x-3$.
+2. **Forgetting the negative candidates.** The divisors of the constant term have to be tried with both signs.
+3. **Looking only for integer candidates when the leading coefficient is not $\pm1$.** In $2x^3-3x^2-11x+6$ you would miss the root $\dfrac{1}{2}$.
+4. **Applying the rational root test to polynomials with fractional coefficients.** First you have to factor out the denominator.
+5. **Counting multiplicities wrongly.** $(x-1)^2(x+2)$ has two distinct roots but three roots counted with multiplicity, as many as the degree.
+6. **Believing that every root is rational.** $x^2-2$ has two real roots and neither is a fraction.
+7. **Saying that a polynomial without rational roots has no roots.** It may have irrational ones, and in the complex numbers it always has roots.
+8. **Getting the sign of the product of the roots wrong.** The factor $(-1)^n$ depends on the degree: for odd degree the product is $-\dfrac{a_0}{a_n}$.
+9. **Thinking that the roots determine a single polynomial.** They determine a family: any multiple by a nonzero constant has exactly the same roots.
 
-## What you should know how to do
+## What you should be able to do
 
-- Check if a number is the root of a polynomial, by direct substitution or with the last Ruffini box.
-- Pass smoothly between the three readings of a root: value that cancels, factor of degree 1 and cut with the X axis.
-- Justify why a degree polynomial $n$ cannot have more than $n$ distinct real roots.
-- State the fundamental theorem of algebra in its informative version and explain why there are polynomials without real roots.
-- Write the complete list of candidates following a rational polynomial with integer coefficients and justify the criterion.
-- Find all the rational roots of a polynomial and write its factorization, including the case of factors of the type $qx-p$.
-- Determine the multiplicity of a root and predict whether the graph cuts or bounces at that point.
-- Distinguish whole, rational, irrational roots and the absence of real roots, and know which tool to use in each case.
-- Use Cardano-Viète relationships to check a factorization and to find simple roots from memory.
-- Build a polynomial with given roots and multiplicities, adjusting the constant to meet an additional condition or to obtain integer coefficients.
+- Check whether a number is a root of a polynomial, by direct substitution or with Ruffini’s last box.
+- Move fluently between the three readings of a root: value that makes the polynomial zero, factor of degree 1 and X-intercept.
+- Justify why a polynomial of degree $n$ cannot have more than $n$ distinct real roots.
+- State the fundamental theorem of algebra in its informal version and explain why some polynomials have no real roots.
+- Write the complete list of rational root candidates of a polynomial with integer coefficients and justify the test.
+- Find all the rational roots of a polynomial and write its factorization, including factors of the type $qx-p$.
+- Determine the multiplicity of a root and predict whether the graph crosses or bounces at that point.
+- Distinguish integer, rational and irrational roots and the absence of real roots, and know which tool to use in each case.
+- Use the Cardano-Viète relations to check a factorization and to find simple roots mentally.
+- Build a polynomial with given roots and multiplicities, adjusting the constant to meet an extra condition or to obtain integer coefficients.
