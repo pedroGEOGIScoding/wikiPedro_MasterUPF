@@ -1704,7 +1704,7 @@
         h += '<h5>Pas 2 · discussió per casos</h5>';
         var filas = [];
         var fila = function (etq, caso) {
-          return [K(etq), K(caso.M ? lin().matTex(lin().Mat(caso.M), { aug: 1 }) : '\\text{s’anul·la un pivot}'),
+          return [K(etq), K(caso.M ? lin().matTex(lin().Mat(caso.M), { aug: 1 }) : '\\text{s’anul}{\\cdot}\\text{la un pivot}'),
             'rg(A) = ' + caso.rA + ' · rg(A|B) = ' + caso.rAb, insignia(caso.tipo)];
         };
         var etq = todas.length

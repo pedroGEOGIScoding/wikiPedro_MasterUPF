@@ -1309,10 +1309,15 @@
     var den = 1;
     n2.concat(d2).forEach(function (c) { den = mcm(den, Number(c.d)); });
     if (den !== 1) { n2 = pEscala(n2, new Frac(den)); d2 = pEscala(d2, new Frac(den)); }
+    /* cancelar también el factor numérico común: (2x+4)/(4x) = (x+2)/(2x) */
+    var gn = 0;
+    n2.concat(d2).forEach(function (c) { gn = mcd(gn, Number(c.n)); });
+    if (gn > 1) { n2 = pEscala(n2, new Frac(1, gn)); d2 = pEscala(d2, new Frac(1, gn)); }
+    else gn = 1;
     return {
-      frax: new Frax(n2, d2), comun: g,
+      frax: new Frax(n2, d2), comun: pEscala(g, new Frac(gn, den)),
       restricciones: raicesDe(F.d),
-      simplificable: pGrado(g) > 0
+      simplificable: pGrado(g) > 0 || gn > 1
     };
   }
   function raicesDe(P) {
@@ -1321,9 +1326,27 @@
       .sort(function (a, b) { return a.val() - b.val(); });
   }
 
+  /* mcmPol multiplica factores mónicos; con denominadores como 2x o 3 falta el
+     coeficiente numérico del m.c.m. que se usa en clase */
+  function conCoeficientes(M, dens) {
+    var C = 1n, primos = {};
+    function mcmB(a, b) { a = babs(a); b = babs(b); return a / bmcd(a, b) * b; }
+    dens.forEach(function (d) {
+      var L = factoresLista(d), c = L.k;
+      L.factores.forEach(function (f) {
+        var s = f.poly.reduce(function (a, q) { return mcmB(a, q.d); }, 1n);
+        for (var i = 0; i < f.mult; i++) c = c.entre(new Frac(s, 1n));
+        var p = primos[f.clave] || (primos[f.clave] = { s: s, m: 0 });
+        p.m = Math.max(p.m, f.mult);
+      });
+      C = mcmB(C, c.n);
+    });
+    Object.keys(primos).forEach(function (k) { for (var i = 0; i < primos[k].m; i++) C *= primos[k].s; });
+    return pEscala(M, new Frac(C, 1n));
+  }
   function fraxSuma(A, B, signo) {
     signo = signo === undefined ? 1 : signo;
-    var comun = mcmPol(A.d, B.d);
+    var comun = conCoeficientes(mcmPol(A.d, B.d), [A.d, B.d]);
     var fa = pDiv(comun, A.d).q, fb = pDiv(comun, B.d).q;
     var na = pMult(A.n, fa), nb = pMult(B.n, fb);
     var num = signo > 0 ? pSuma(na, nb) : pResta(na, nb);

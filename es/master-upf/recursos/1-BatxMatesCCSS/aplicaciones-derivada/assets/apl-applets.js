@@ -1363,7 +1363,7 @@
       var F = function (x) { return racEval(f, x); };
       var gn = polyGrado(f.n), gd = polyGrado(f.d);
       var polos = polyRaices(f.d, -30, 30);
-      var vl = [], hl = [], rc = [], i;
+      var vl = [], hl = [], rc = [], vacios = [], i;
 
       paso(o.out, T('f(x)=' + racTex(f)) + ', con numerador de grado ' + key(String(gn)) +
         ' y denominador de grado ' + key(String(gd)) + '.');
@@ -1384,6 +1384,7 @@
             paso(o.out, 'En ' + T('x=' + num(p)) + ' se anulan numerador y ' +
               'denominador a la vez y el factor se simplifica del todo: no hay asíntota, solo un ' + key('hueco') +
               ' en ' + T('(' + num(p) + ',\\ ' + num(h.y) + ')') + '.', true);
+            vacios.push({ x: p, y: h.y, color: '#8e44ad', abierto: true, etiqueta: 'hueco' });
           }
         }
       }
@@ -1422,7 +1423,7 @@
       dibuja(cv, {
         xmin: -6, xmax: 6, ymin: rg.ymin, ymax: rg.ymax,
         curvas: [{ f: F, color: '#1f6feb' }],
-        vlineas: vl, hlineas: hl, rectas: rc
+        puntos: vacios, vlineas: vl, hlineas: hl, rectas: rc
       });
     });
   });

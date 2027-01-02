@@ -990,7 +990,9 @@
       if (malo !== null) {
         h += step(bad('It cannot be applied') + ': the function is not continuous (not even defined) at ' + T('x=' + nt(malo, 4)) +
           ', which belongs to the interval. ' + note('Continuity is an essential hypothesis of the theorem.'));
-        h += plotSVG({ x0: a - 1, x1: b + 1, y0: -10, y1: 10, curves: [{ f: f }], hasym: [0], vasym: [malo] });
+        /* solo hay asíntota si la función se dispara; un hueco evitable se marca con un punto vacío */
+        var polo = Math.abs(f(malo - 1e-6)) > 1e3 || Math.abs(f(malo + 1e-6)) > 1e3;
+        h += plotSVG({ x0: a - 1, x1: b + 1, y0: -10, y1: 10, curves: [{ f: f }], hasym: [0], vasym: polo ? [malo] : [] });
         return h;
       }
       if (fa === 0 || fb === 0) {

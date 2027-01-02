@@ -1363,7 +1363,7 @@
       var F = function (x) { return racEval(f, x); };
       var gn = polyGrado(f.n), gd = polyGrado(f.d);
       var polos = polyRaices(f.d, -30, 30);
-      var vl = [], hl = [], rc = [], i;
+      var vl = [], hl = [], rc = [], vacios = [], i;
 
       paso(o.out, T('f(x)=' + racTex(f)) + ', with a numerator of degree ' + key(String(gn)) +
         ' and a denominator of degree ' + key(String(gd)) + '.');
@@ -1384,6 +1384,7 @@
             paso(o.out, 'At ' + T('x=' + num(p)) + ' vanish: numerator and ' +
               'denominator at the same time and the factor cancels completely: there is no asymptote, only a ' + key('hole') +
               ' at ' + T('(' + num(p) + ',\\ ' + num(h.y) + ')') + '.', true);
+            vacios.push({ x: p, y: h.y, color: '#8e44ad', abierto: true, etiqueta: 'hole' });
           }
         }
       }
@@ -1422,7 +1423,7 @@
       dibuja(cv, {
         xmin: -6, xmax: 6, ymin: rg.ymin, ymax: rg.ymax,
         curvas: [{ f: F, color: '#1f6feb' }],
-        vlineas: vl, hlineas: hl, rectas: rc
+        puntos: vacios, vlineas: vl, hlineas: hl, rectas: rc
       });
     });
   });

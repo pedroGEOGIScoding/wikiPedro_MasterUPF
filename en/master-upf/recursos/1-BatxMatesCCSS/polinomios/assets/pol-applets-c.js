@@ -745,10 +745,10 @@
         var op = signo > 0 ? ' + ' : ' - ';
         var h = S.expr('Operation', A.tex() + op + B.tex());
         h += S.paso(1, 'We factorize the denominators:' +
-          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d)) + ' \\qquad ' +
-            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d))));
+          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d), 'x', 'entera') + ' \\qquad ' +
+            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d), 'x', 'entera')));
         h += S.paso(2, 'The common denominator is the LCM of the two: ' +
-          KD('\\text{LCM} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun)) + ' = ' + T(SU.comun)));
+          KD('\\text{LCM} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun), 'x', 'entera') + ' = ' + T(SU.comun)));
         h += S.paso(3, 'Each fraction is expanded by multiplying the numerator and denominator by what it is missing: the first by ' +
           K(S.pTexPar(SU.fa)) + ' and the second by ' + K(S.pTexPar(SU.fb)) + '.' +
           KD('\\dfrac{' + T(SU.na) + '}{' + T(SU.comun) + '}' + op + '\\dfrac{' + T(SU.nb) + '}{' + T(SU.comun) + '}'));
@@ -1065,12 +1065,12 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">I don\'t understand the answer. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">The denominator of an algebraic fraction cannot be 0.</div>';
-          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.pGrado(S.mcdPol(n2, d2)) > 0)
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.fraxSimplifica(new S.Frax(n2, d2)).simplificable)
             h += '<div class="ap-ko">' + S.badge('almost', 'info') +
               ' Your fraction is equivalent, but it can still be simplified: numerator and denominator have a common factor. Hint: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
             h += '<div class="ap-ok">' + S.badge('correct', 'si') + ' Your fraction is equivalent to the expected one: ' +
-              K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
+              K(S.pTexPar(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + S.pTexPar(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('not yet', 'no') +
             ' The cross products do not match. Hint: ' + e.pista + '</div>';
         } else {

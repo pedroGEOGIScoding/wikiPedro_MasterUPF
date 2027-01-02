@@ -288,9 +288,11 @@
           : 'Aparece el factor primo ' + otros.join(' y ') + ', que no divide a ninguna potencia de $10$. Por eso la división nunca termina: la expresión decimal es <b>periódica</b>.',
           'ap-paso-clave');
         if (d.per) {
+          var expr = '$' + S.decimalTex(d) + '$.';
+          if (d.per.length > 12) expr = '<span class="re-largo">' + expr + '</span>';
           h += S.paso(4, d.tipo === 'puro'
-            ? 'El periodo empieza justo detrás de la coma, así que es <b>periódico puro</b>: $' + S.decimalTex(d) + '$.'
-            : 'Delante del periodo quedan las cifras $' + d.antip + '$ (el <b>anteperiodo</b>), así que es <b>periódico mixto</b>: $' + S.decimalTex(d) + '$.');
+            ? 'El periodo empieza justo detrás de la coma, así que es <b>periódico puro</b>: ' + expr
+            : 'Delante del periodo quedan las cifras $' + d.antip + '$ (el <b>anteperiodo</b>), así que es <b>periódico mixto</b>: ' + expr);
           h += S.paso(5, 'El periodo tiene como máximo $' + (den - 1) + '$ cifras: los restos posibles al dividir entre $' + den +
             '$ son $1, 2, \\ldots, ' + (den - 1) + '$, y en cuanto se repite un resto se repite todo el bloque de cifras.');
         }

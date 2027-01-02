@@ -348,6 +348,10 @@
     });
     return h;
   }
+  /* denominadores de funciones construidas a partir de otras (composición, traslación…) */
+  function densDe(dens, u) {
+    return (dens || []).map(function (d) { return function (x) { var v = u(x); return isNaN(v) ? NaN : d(v); }; });
+  }
   function tramos(f, a, b, N) {
     N = N || 4000;
     var xs = [], y = [], k, j, m, cortes = {}, ex = f.ex || f, huecos = huecosDe(f, a, b);
@@ -470,24 +474,38 @@
           else if (Math.abs(v - max) < 2e-2 && r.ys.every(function (y) { return y <= v + 1e-6; })) { max = v; maxI = false; }
         }
       });
-      return { min: min, max: max, minI: minI && isFinite(min), maxI: maxI && isFinite(max) };
+      /* un valor minúsculo pero no nulo en el borde de la ventana (colas de e^x, e^{-x²}…) no es 0 */
+      var minT = null, maxT = null, n = r.ys.length;
+      [[r.lo, 0, 1], [r.hi, n - 1, n - 2]].forEach(function (e) {
+        var v = r.ys[e[1]], w = r.ys[e[2]];
+        if (!e[0].borde || !v || !w || Math.abs(v) >= 5e-5 || v * w < 0 || Math.abs(w / v) > 1e3) return;
+        if (v === min) minT = v;
+        if (v === max) maxT = v;
+      });
+      return { min: min, max: max, minI: minI && isFinite(min), maxI: maxI && isFinite(max), minT: minT, maxT: maxT };
     }).sort(function (p, q) { return p.min - q.min; });
     var u = [];
     I.forEach(function (r) {
       var t = u[u.length - 1];
       if (t && (r.min < t.max - 1e-6 || (Math.abs(r.min - t.max) <= 1e-6 && (r.minI || t.maxI)))) {
-        if (r.max > t.max) { t.max = r.max; t.maxI = r.maxI; }
+        if (r.max > t.max) { t.max = r.max; t.maxI = r.maxI; t.maxT = r.maxT; }
         if (Math.abs(r.min - t.min) <= 1e-6) t.minI = t.minI || r.minI;
-      } else u.push({ min: r.min, max: r.max, minI: r.minI, maxI: r.maxI });
+      } else u.push({ min: r.min, max: r.max, minI: r.minI, maxI: r.maxI, minT: r.minT, maxT: r.maxT });
     });
     return u;
+  }
+  function cientifica(v) {
+    var e = Math.floor(Math.log10(Math.abs(v))), m = Math.round(v / Math.pow(10, e) * 10) / 10;
+    if (Math.abs(m) === 10) { m /= 10; e += 1; }
+    var pot = '10^{' + e + '}';
+    return m === 1 ? pot : m === -1 ? '-' + pot : String(m).replace('.', '{,}') + '\\cdot ' + pot;
   }
   function texRec(R) {
     if (R.length === 1 && R[0].min === -Infinity && R[0].max === Infinity) return '\\mathbb{R}';
     return R.map(function (r) {
-      if (r.min !== -Infinity && Math.abs(r.max - r.min) < 1e-9) return '\\left\\{' + nt(afina(r.min)) + '\\right\\}';
-      return (r.minI ? '\\left[' : '\\left(') + (r.min === -Infinity ? '-\\infty' : nt(afina(r.min))) + ',\\ ' +
-        (r.max === Infinity ? '+\\infty' : nt(afina(r.max))) + (r.maxI ? '\\right]' : '\\right)');
+      if (!r.minT && !r.maxT && r.min !== -Infinity && Math.abs(r.max - r.min) < 1e-9) return '\\left\\{' + nt(afina(r.min)) + '\\right\\}';
+      return (r.minI ? '\\left[' : '\\left(') + (r.min === -Infinity ? '-\\infty' : r.minT ? cientifica(r.minT) : nt(afina(r.min))) + ',\\ ' +
+        (r.max === Infinity ? '+\\infty' : r.maxT ? cientifica(r.maxT) : nt(afina(r.max))) + (r.maxI ? '\\right]' : '\\right)');
     }).join('\\cup ');
   }
   /* ventana vertical legible aunque la función se dispare */
@@ -533,7 +551,14 @@
     items.forEach(function (it) {
       if (!it) return;
       var c = it.color === '#cbd5e1' ? '#a3afbd' : it.color;
-      if (it.type === 'fn') g.curvas.push({ f: function (x) { return safe(it.f, x); }, color: c, w: it.width, dash: it.dash ? '7 5' : null });
+      if (it.type === 'fn') {
+        g.curvas.push({ f: function (x) { return safe(it.f, x); }, color: c, w: it.width, dash: it.dash ? '7 5' : null });
+        /* huecos evitables (p. ej. x²·(1/x) en 0): el punto no pertenece y se dibuja hueco */
+        huecosDe(it.f, w.xmin, w.xmax).forEach(function (h) {
+          var l = safe(it.f, h - 1e-6), r = safe(it.f, h + 1e-6);
+          if (Math.abs(l) < 1e5 && Math.abs(l - r) < 1e-3 * (1 + Math.abs(l))) g.pts.push({ x: h, y: (l + r) / 2, color: c, open: true });
+        });
+      }
       if (it.type === 'vline') g.vlines.push({ x: it.x, color: c });
       if (it.type === 'hline') g.hlines.push({ y: it.y, color: c });
       if (it.type === 'seg') g.segs.push({ x1: it.x1, y1: it.y1, x2: it.x2, y2: it.y2, color: c || '#2a9d8f', w: it.width || 9,
@@ -893,8 +918,10 @@
         : s === 'nula' ? note('la funció és idènticament nul·la: compleix les dues condicions alhora.')
         : bad('cap de les dues') + '. Ni ' + T('f(-x)=f(x)') + ' ni ' + T('f(-x)=-f(x)') + '.'));
       h += step(note('Moltes funcions no són parelles ni senars. No és un defecte: la majoria no té simetria.'));
+      var fop = function (x) { return safe(f, -x); };
+      fop.dens = densDe(f.dens, function (x) { return -x; });
       h += plot([{ type: 'fn', f: f, color: '#2a76dd' },
-                 { type: 'fn', f: function (x) { return safe(f, -x); }, color: '#e63946', dash: true }], W0);
+                 { type: 'fn', f: fop, color: '#e63946', dash: true }], W0);
       return h;
     });
   };
@@ -1364,7 +1391,8 @@
         return op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b
           : (Math.abs(b) < 1e-12 ? NaN : a / b);
       };
-      var simb = op === '+' ? '+' : op === '-' ? '-' : op === '*' ? '\\cdot' : '/';
+      H.dens = (f.dens || []).concat(g.dens || [], op === '/' ? [g] : []);
+      var simb = op === '+' ? '+' : op === '-' ? '-' : op === '*' ? '\\cdot ' : '/';
       var h = step('Funcions: ' + T('f(x)=' + toTex(val(root, 'f'))) + ' i ' + T('g(x)=' + toTex(val(root, 'g'))));
       h += step(key('Operació: ') + T('\\left(f' + simb + 'g\\right)(x)=f(x)' + simb + 'g(x)'));
       var a0 = safe(f, x0), b0 = safe(g, x0), y0 = H(x0);
@@ -1399,6 +1427,8 @@
       var f = compile(val(root, 'f')), g = compile(val(root, 'g')), x0 = nv(root, 'x0');
       var gf = function (x) { var v = safe(f, x); return isNaN(v) ? NaN : safe(g, v); };
       var fg = function (x) { var v = safe(g, x); return isNaN(v) ? NaN : safe(f, v); };
+      gf.dens = (f.dens || []).concat(densDe(g.dens, function (x) { return safe(f, x); }));
+      fg.dens = (g.dens || []).concat(densDe(f.dens, function (x) { return safe(g, x); }));
       var a = safe(f, x0), b = isNaN(a) ? NaN : safe(g, a);
       var h = step('Funcions: ' + T('f(x)=' + toTex(val(root, 'f'))) + ' i ' + T('g(x)=' + toTex(val(root, 'g'))));
       h += step(key('Recorregut del valor: ') + T(nt(x0)) + ' ' + T('\\xrightarrow{\\ f\\ }') + ' ' +
@@ -1438,6 +1468,7 @@
       var f = compile(val(root, 'f')), a = nv(root, 'a'), hh = nv(root, 'h'), k = nv(root, 'k');
       var rx = parseFloat(val(root, 'rx'));
       var G = function (x) { var v = safe(f, rx * (x - hh)); return isNaN(v) ? NaN : a * v + k; };
+      G.dens = densDe(f.dens, function (x) { return rx * (x - hh); });
       var h = step(key('Base: ') + T('f(x)=' + toTex(val(root, 'f'))));
       var arg = Math.abs(hh) < 1e-9 ? (rx < 0 ? '-x' : 'x')
         : (rx < 0 ? '-\\left(x-' + nt(hh) + '\\right)' : 'x-' + nt(hh));

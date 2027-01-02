@@ -860,14 +860,30 @@
       ymin = lo - pad; ymax = hi + pad;
     }
 
+    /* huecos evitables: la función no existe pero el límite sí; se marcan con un punto vacío */
+    var vacios = [];
+    curves.forEach(function (cu) {
+      var k, x, l, r;
+      for (k = Math.ceil(xmin * 12); k <= xmax * 12; k++) {
+        x = k / 12;
+        if (isFinite(cu.f(x))) continue;
+        l = cu.f(x - 1e-6); r = cu.f(x + 1e-6);
+        if (isFinite(l) && isFinite(r) && Math.abs(l) < 1e5 && Math.abs(l - r) < 1e-3 * (1 + Math.abs(l)) &&
+            Math.abs(l - cu.f(x - 1e-4)) < 1e-2 * (1 + Math.abs(l)) &&
+            !pts.some(function (p) { return Math.abs(p.x - x) < 1e-6 && Math.abs(p.y - (l + r) / 2) < 1e-3; })) {
+          vacios.push({ x: x, y: (l + r) / 2, color: color(cu.color), open: true });
+        }
+      }
+    });
+
     return window.MX.grafica({
       H: o.h, x0: xmin, x1: xmax, y0: ymin, y1: ymax, iguales: o.iguales, nx: o.nx, ny: o.ny,
       curvas: curves.map(function (cu) { return { f: cu.f, color: color(cu.color), w: cu.width, dash: cu.dash }; }),
       segs: segs.map(function (g) { return { x1: g.x1, y1: g.y1, x2: g.x2, y2: g.y2, color: color(g.color), w: g.width, dash: g.dash }; }),
       vlines: (o.vlines || []).map(function (v) { return { x: v.x, color: color(v.color) }; }),
-      pts: pts.map(function (p) {
+      pts: vacios.concat(pts.map(function (p) {
         return { x: p.x, y: p.y, color: color(p.color), r: p.r, open: p.open, label: p.label ? plain(p.label) : null };
-      }),
+      })),
       pie: o.caption, alt: plain(o.caption || 'figura de l\'applet')
     });
   }

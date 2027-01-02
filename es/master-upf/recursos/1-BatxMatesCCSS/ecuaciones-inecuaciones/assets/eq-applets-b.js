@@ -173,7 +173,38 @@
   function logb(x, b) { return S.casi(Math.log(x) / Math.log(b)); }
 
   /* Texto de una fracción algebraica */
-  function fracTex(n, d) { return '\\dfrac{' + T(n) + '}{' + T(d) + '}'; }
+  function fracTex(n, d) {                       /* con denominador 1 basta el numerador */
+    if (S.pGrado(d) <= 0 && d[0] && d[0].n === 1n && d[0].d === 1n) return T(n);
+    return '\\dfrac{' + T(n) + '}{' + T(d) + '}';
+  }
+  /* factor de un producto: entre paréntesis si tiene varios términos o es negativo */
+  function par(p) {
+    var t = T(p), varios = p.filter(function (c) { return c.n !== 0n; }).length > 1;
+    return varios || t.charAt(0) === '-' ? '\\left(' + t + '\\right)' : t;
+  }
+
+  /* mcmPol multiplica factores mónicos; con denominadores como 2 o 2x−1 falta el
+     coeficiente numérico del m.c.m. que se usa en clase */
+  function conCoeficientes(M, dens) {
+    var C = 1n, primos = {};
+    function mcmB(a, b) {
+      a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+      var x = a, y = b; while (y) { var t = x % y; x = y; y = t; }
+      return a / x * b;
+    }
+    dens.forEach(function (d) {
+      var L = S.factoresLista(d), c = L.k;
+      L.factores.forEach(function (f) {
+        var s = f.poly.reduce(function (a, q) { return mcmB(a, q.d); }, 1n);
+        for (var i = 0; i < f.mult; i++) c = c.entre(new S.Frac(s, 1n));
+        var p = primos[f.clave] || (primos[f.clave] = { s: s, m: 0 });
+        p.m = Math.max(p.m, f.mult);
+      });
+      C = mcmB(C, c.n);
+    });
+    Object.keys(primos).forEach(function (k) { for (var i = 0; i < primos[k].m; i++) C *= primos[k].s; });
+    return S.pEscala(M, new S.Frac(C, 1n));
+  }
 
   /* ==================================================================
      1 · Tema 3.4 · laboratorio de ecuación racional
@@ -226,7 +257,7 @@
 
         /* transformación */
         var filas = [
-          ['Ecuación de partida', T(n1) + ' \\cdot \\left(' + T(d2) + '\\right) = ' + T(n2) + ' \\cdot \\left(' + T(d1) + '\\right)', 'eq-clave'],
+          ['Ecuación de partida', par(n1) + ' \\cdot ' + par(d2) + ' = ' + par(n2) + ' \\cdot ' + par(d1), 'eq-clave'],
           ['Productos cruzados, ya sin fracciones', T(S.pMult(n1, d2)) + ' = ' + T(S.pMult(n2, d1))],
           ['Todo al primer miembro', T(Rr.cruzada) + ' = 0']
         ];
@@ -324,14 +355,21 @@
           if (S.pEsCero(d)) throw Error('Ningún denominador puede ser 0. Escribe 1 si ese término no es una fracción.');
         });
 
-        var M = S.mcmPol(S.mcmPol(d1, d2), d3);
+        /* un término 0/1 sobra: no se escribe ni en el enunciado ni en los pasos */
+        var nulo = [[n1, d1], [n2, d2], [n3, d3]].map(function (t) { return S.pEsCero(t[0]) && S.pGrado(t[1]) <= 0; });
+        var M = conCoeficientes(S.mcmPol(S.mcmPol(d1, d2), d3), [d1, d2, d3].filter(function (d, i) { return !nulo[i]; }));
         var f1 = S.pDiv(M, d1).q, f2 = S.pDiv(M, d2).q, f3 = S.pDiv(M, d3).q;
         var izq = S.pSuma(S.pMult(n1, f1), S.pMult(n2, f2));
         var der = S.pMult(n3, f3);
         var P = S.pResta(izq, der);
 
+        var suma = function (a, b) {
+          return [a, b].filter(function (t, i) { return !nulo[i]; })
+            .reduce(function (s, t) { return s ? s + (t.charAt(0) === '-' ? ' ' : ' + ') + t : t; }, '') || '0';
+        };
+
         var h = S.expr('Ecuación de partida',
-          fracTex(n1, d1) + ' + ' + fracTex(n2, d2) + ' = ' + fracTex(n3, d3));
+          suma(fracTex(n1, d1), fracTex(n2, d2)) + ' = ' + (nulo[2] ? '0' : fracTex(n3, d3)));
 
         /* dominio */
         var prohib = [];
@@ -348,11 +386,11 @@
 
         h += cadena([
           ['Denominadores factorizados',
-            [d1, d2, d3].map(function (d) { return S.factorizaTexPol(S.factorizaPol(d), 'x'); }).join(', \\quad ')],
-          ['m.c.m. de los denominadores', 'm = ' + T(M) + ' = ' + S.factorizaTexPol(S.factorizaPol(M), 'x'), 'eq-clave'],
+            [d1, d2, d3].filter(function (d, i) { return !nulo[i]; }).map(function (d) { return S.factorizaTexPol(S.factorizaPol(d), 'x', 'entera'); }).join(', \\quad ')],
+          ['m.c.m. de los denominadores', 'm = ' + T(M) + ' = ' + S.factorizaTexPol(S.factorizaPol(M), 'x', 'entera'), 'eq-clave'],
           ['Dominio', 'D = ' + domTex],
           ['Multiplico los dos miembros por el m.c.m.',
-            T(n1) + '\\cdot' + S.pTexPar(f1) + ' + ' + T(n2) + '\\cdot' + S.pTexPar(f2) + ' = ' + T(n3) + '\\cdot' + S.pTexPar(f3)],
+            suma(par(n1) + ' \\cdot ' + par(f1), par(n2) + ' \\cdot ' + par(f2)) + ' = ' + (nulo[2] ? '0' : par(n3) + ' \\cdot ' + par(f3))],
           ['Desarrollo', T(izq) + ' = ' + T(der)],
           ['Ecuación polinómica equivalente', T(P) + ' = 0', 'eq-clave']
         ]);

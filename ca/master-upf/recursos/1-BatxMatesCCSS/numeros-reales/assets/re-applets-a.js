@@ -288,9 +288,11 @@
           : 'Apareix el factor primer ' + otros.join(' i ') + ', que no divideix cap potència de $10$. Per això la divisió mai no acaba: l\'expressió decimal és <b>periòdica</b>.',
           'ap-paso-clave');
         if (d.per) {
+          var expr = '$' + S.decimalTex(d) + '$.';
+          if (d.per.length > 12) expr = '<span class="re-largo">' + expr + '</span>';
           h += S.paso(4, d.tipo === 'puro'
-            ? 'El període comença just darrere de la coma, així que és <b>periòdic pur</b>: $' + S.decimalTex(d) + '$.'
-            : 'Davant del període queden les xifres $' + d.antip + '$ (el <b>anteperíode</b>), així que és <b>periòdic mixt</b>: $' + S.decimalTex(d) + '$.');
+            ? 'El període comença just darrere de la coma, així que és <b>periòdic pur</b>: ' + expr
+            : 'Davant del període queden les xifres $' + d.antip + '$ (l\'<b>anteperíode</b>), així que és <b>periòdic mixt</b>: ' + expr);
           h += S.paso(5, 'El període té com a màxim $' + (den - 1) + '$ xifres: els residus possibles en dividir entre $' + den +
             '$ són $1, 2, \\ldots, ' + (den - 1) + '$, i quan es repeteix un residu es repeteix tot el bloc de xifres.');
         }

@@ -748,12 +748,12 @@
           texto = 'Multiplicamos los dos miembros de la ecuación (2) por $k = ' + FT(k) + '$.';
         } else if (op === 'suma') {
           g1 = f1.slice(); g2 = sum(f2, esc1(f1, k));
-          texto = 'Sustituimos la ecuación (2) por $(2) + ' + FT(k) + '\\cdot(1)$. ' +
+          texto = 'Sustituimos la ecuación (2) por $(2) ' + (k.n < 0n ? '- ' + FT(k.opuesto()) : '+ ' + FT(k)) + '\\cdot(1)$. ' +
             'Si un punto cumple (1) y (2), también cumple esa suma; y se puede volver atrás restando, ' +
             'así que el sistema nuevo tiene las mismas soluciones.';
         } else if (op === 'resta') {
           g1 = f1.slice(); g2 = sum(f2, esc1(f1, k.opuesto()));
-          texto = 'Sustituimos la ecuación (2) por $(2) - ' + FT(k) + '\\cdot(1)$. Es la misma idea que sumar, ' +
+          texto = 'Sustituimos la ecuación (2) por $(2) ' + (k.n < 0n ? '+ ' + FT(k.opuesto()) : '- ' + FT(k)) + '\\cdot(1)$. Es la misma idea que sumar, ' +
             'con el signo cambiado: sigue siendo reversible.';
         } else if (op === 'inter') {
           g1 = f2.slice(); g2 = f1.slice();

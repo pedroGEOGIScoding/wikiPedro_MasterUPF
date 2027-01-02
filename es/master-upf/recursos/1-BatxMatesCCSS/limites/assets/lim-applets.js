@@ -526,8 +526,33 @@
 
   /* Las figuras usan el núcleo común (MX.grafica), como en 2.º. */
   var ZONA = null;
+  /* Huecos evitables de una curva: la función no existe pero el límite sí; se marcan con un punto vacío. */
+  function huecosCurva(f, x0, x1) {
+    var xs = [], k;
+    if (f.rac) xs = polRoots(f.rac.Q);
+    else for (k = Math.ceil(x0 * 12); k <= x1 * 12; k++) if (!isFinite(f(k / 12))) xs.push(k / 12);
+    return xs.filter(function (h) { return h > x0 && h < x1; }).reduce(function (res, h) {
+      if (f.rac) {
+        var A = limRacAt(f.rac, h, '-'), B = limRacAt(f.rac, h, '+');
+        if (A.kind === 'fin' && B.kind === 'fin') res.push({ x: h, y: A.v });
+      } else {
+        var l = f(h - 1e-6), r = f(h + 1e-6);
+        if (isFinite(l) && isFinite(r) && Math.abs(l) < 1e5 && Math.abs(l - r) < 1e-3 * (1 + Math.abs(l)) &&
+            Math.abs(l - f(h - 1e-4)) < 1e-2 * (1 + Math.abs(l))) res.push({ x: h, y: (l + r) / 2 });
+      }
+      return res;
+    }, []);
+  }
   function plotSVG(o) {
     var W = MX.ancho(ZONA);
+    var propios = (o.points || []).filter(function (q) { return q; });
+    var vacios = [];
+    (o.curves || []).forEach(function (c) {
+      huecosCurva(c.f, o.x0, o.x1).forEach(function (h) {
+        if (propios.some(function (q) { return Math.abs(q.x - h.x) < 1e-6 && Math.abs(q.y - h.y) < 1e-4; })) return;
+        vacios.push({ x: h.x, y: h.y, open: true, color: c.color || '#1a6fc4' });
+      });
+    });
     return MX.grafica({
       W: W, H: Math.max(230, Math.min(o.H ? o.H + 40 : 360, Math.round(W * 0.62))),
       x0: o.x0, x1: o.x1, y0: o.y0, y1: o.y1,
@@ -535,9 +560,9 @@
       vlines: (o.vasym || []).map(function (x) { return { x: x, color: '#e63946' }; }),
       hlines: (o.hasym || []).map(function (y) { return { y: y, color: '#2e7d32' }; }),
       rectas: (o.oasym || []).map(function (r) { return { m: r.m, n: r.n, color: '#8e44ad' }; }),
-      pts: (o.points || []).filter(function (q) { return q; }).map(function (q) {
+      pts: vacios.concat(propios.map(function (q) {
         return { x: q.x, y: q.y, open: q.open, color: q.color, label: q.lbl ? plain(q.lbl) : null };
-      }),
+      })),
       pie: o.pie
     });
   }

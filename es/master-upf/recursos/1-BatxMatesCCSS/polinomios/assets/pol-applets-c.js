@@ -745,10 +745,10 @@
         var op = signo > 0 ? ' + ' : ' - ';
         var h = S.expr('Operación', A.tex() + op + B.tex());
         h += S.paso(1, 'Se factorizan los denominadores:' +
-          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d)) + ' \\qquad ' +
-            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d))));
+          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d), 'x', 'entera') + ' \\qquad ' +
+            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d), 'x', 'entera')));
         h += S.paso(2, 'El denominador común es el m.c.m. de los dos: ' +
-          KD('\\text{m.c.m.} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun)) + ' = ' + T(SU.comun)));
+          KD('\\text{m.c.m.} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun), 'x', 'entera') + ' = ' + T(SU.comun)));
         h += S.paso(3, 'Cada fracción se amplía multiplicando arriba y abajo por lo que le falta: la primera por ' +
           K(S.pTexPar(SU.fa)) + ' y la segunda por ' + K(S.pTexPar(SU.fb)) + '.' +
           KD('\\dfrac{' + T(SU.na) + '}{' + T(SU.comun) + '}' + op + '\\dfrac{' + T(SU.nb) + '}{' + T(SU.comun) + '}'));
@@ -1065,12 +1065,12 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">No entiendo la respuesta. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">El denominador de una fracción algebraica no puede ser 0.</div>';
-          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.pGrado(S.mcdPol(n2, d2)) > 0)
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.fraxSimplifica(new S.Frax(n2, d2)).simplificable)
             h += '<div class="ap-ko">' + S.badge('casi', 'info') +
               ' Tu fracción es equivalente, pero todavía se puede simplificar: numerador y denominador tienen un factor común. Pista: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
             h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' Tu fracción es equivalente a la esperada: ' +
-              K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
+              K(S.pTexPar(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + S.pTexPar(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('todavía no', 'no') +
             ' Los productos cruzados no coinciden. Pista: ' + e.pista + '</div>';
         } else {

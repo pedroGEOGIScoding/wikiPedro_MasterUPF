@@ -288,9 +288,11 @@
           : 'The prime factor appears ' + otros.join(' and ') + ', which does not divide any power of $10$. That is why the division never ends: the decimal expression is <b>periodic</b>.',
           'ap-paso-clave');
         if (d.per) {
+          var expr = '$' + S.decimalTex(d) + '$.';
+          if (d.per.length > 12) expr = '<span class="re-largo">' + expr + '</span>';
           h += S.paso(4, d.tipo === 'puro'
-            ? 'The period starts right after the decimal point, so it is <b>pure periodic</b>: $' + S.decimalTex(d) + '$.'
-            : 'Before the period we have the digits $' + d.antip + '$ (the <b>pre-period</b>), so it is <b>mixed periodic</b>: $' + S.decimalTex(d) + '$.');
+            ? 'The period starts right after the decimal point, so it is <b>pure periodic</b>: ' + expr
+            : 'Before the period we have the digits $' + d.antip + '$ (the <b>pre-period</b>), so it is <b>mixed periodic</b>: ' + expr);
           h += S.paso(5, 'The period has at most $' + (den - 1) + '$ digits: the possible remainders when dividing by $' + den +
             '$ are $1, 2, \\ldots, ' + (den - 1) + '$, and as soon as a remainder repeats, the whole block of digits repeats.');
         }
@@ -301,7 +303,7 @@
           });
           h += '<div class="mx-info">Long division: in each row a zero is appended to the remainder, it is divided by ' + den +
             ' and the new remainder goes to the next row. When a remainder repeats, the period repeats.</div>';
-          h += S.tabla(['Step', 'Remainder', 'A zero is brought down', 'Decimal digit', 'New remainder'], filas);
+          h += S.tabla(['Step', 'Remainder', 'Bring down 0', 'Digit', 'New rem.'], filas);
           if (d.pasos.length > 14) h += '<div class="mx-info">The first 14 rows of ' + d.pasos.length + '.</div>';
         }
         return h;

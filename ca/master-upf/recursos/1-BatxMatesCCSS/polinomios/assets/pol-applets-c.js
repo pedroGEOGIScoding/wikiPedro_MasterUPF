@@ -686,7 +686,7 @@
           var malTex = S.pEsCero(d2) ? null : '\\dfrac{' + T(n2) + '}{' + T(d2) + '}';
           h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">El que NO es pot fer</span>' +
             'Ratllar el sumand ' + K(termino) + ' a dalt i a baix: ' +
-            (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(el denominador s\'anul·laria)}')) +
+            (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(el denominador s\'anul}{\\cdot}\\text{laria)}')) +
             'Els sumands <b>no</b> es cancel·len. Només es cancel·len els factors d\'un producte, perquè cancel·lar és ' +
             'dividir numerador i denominador entre el mateix polinomi, i en dividir una suma s\'han de dividir <b>tots</b> els termes, no esborrar-ne només un.</div>';
           var vn = S.pEvalNum(n, x0), vd = S.pEvalNum(d, x0);
@@ -745,10 +745,10 @@
         var op = signo > 0 ? ' + ' : ' - ';
         var h = S.expr('Operació', A.tex() + op + B.tex());
         h += S.paso(1, 'Es factoritzen els denominadors:' +
-          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d)) + ' \\qquad ' +
-            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d))));
+          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d), 'x', 'entera') + ' \\qquad ' +
+            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d), 'x', 'entera')));
         h += S.paso(2, 'El denominador comú és el m.c.m. dels dos: ' +
-          KD('\\text{m.c.m.} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun)) + ' = ' + T(SU.comun)));
+          KD('\\text{m.c.m.} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun), 'x', 'entera') + ' = ' + T(SU.comun)));
         h += S.paso(3, 'Cada fracció s\'amplia multiplicant a dalt i a baix pel que li falta: la primera per ' +
           K(S.pTexPar(SU.fa)) + ' i la segona per ' + K(S.pTexPar(SU.fb)) + '.' +
           KD('\\dfrac{' + T(SU.na) + '}{' + T(SU.comun) + '}' + op + '\\dfrac{' + T(SU.nb) + '}{' + T(SU.comun) + '}'));
@@ -1065,12 +1065,12 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">No entenc la resposta. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">El denominador d\'una fracció algebraica no pot ser 0.</div>';
-          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.pGrado(S.mcdPol(n2, d2)) > 0)
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.fraxSimplifica(new S.Frax(n2, d2)).simplificable)
             h += '<div class="ap-ko">' + S.badge('gairebé', 'info') +
               ' La teva fracció és equivalent, però encara es pot simplificar: numerador i denominador tenen un factor comú. Pista: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
             h += '<div class="ap-ok">' + S.badge('correcte', 'si') + ' La teva fracció és equivalent a l\'esperada: ' +
-              K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
+              K(S.pTexPar(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + S.pTexPar(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('encara no', 'no') +
             ' Els productes creuats no coincideixen. Pista: ' + e.pista + '</div>';
         } else {
