@@ -101,6 +101,14 @@ $$
 \bigl(\sqrt{u}\bigr)' = \frac{u'}{2\sqrt{u}}
 $$
 
+### Las otras compuestas habituales
+
+La misma regla sirve para las demás funciones elementales:
+
+$$
+\bigl(e^{u}\bigr)' = e^{u}\cdot u', \qquad \bigl(\ln u\bigr)' = \frac{u'}{u}, \qquad \bigl(\sin u\bigr)' = \cos u\cdot u', \qquad \bigl(\cos u\bigr)' = -\sin u\cdot u'
+$$
+
 ## Ejemplos resueltos
 
 ### Ejemplo 1
@@ -135,6 +143,20 @@ $$
 f'(x) = 3\bigl(\sqrt{x}+1\bigr)^2 \cdot \frac{1}{2\sqrt{x}}
 $$
 
+### Ejemplo 4, con logaritmo y exponencial
+
+Para $f(x)=\ln(x^2+1)$, la interior es $u=x^2+1$, con $u'=2x$:
+
+$$
+f'(x)=\frac{2x}{x^2+1}
+$$
+
+Para $g(x)=e^{-x^2}$, la interior es $u=-x^2$, con $u'=-2x$:
+
+$$
+g'(x)=-2x\,e^{-x^2}
+$$
+
 ::: {.callout-tip}
 ## La imagen de la cebolla
 
@@ -162,6 +184,30 @@ Este es el punto donde más se pierden los alumnos: confundir un producto con un
 :::
 
 ::: {data-applet-der="productovscadena"}
+:::
+
+## Derivación logarítmica (ampliación)
+
+¿Cómo se deriva $x^{x}$? No es una potencia, porque el exponente no es constante, ni una exponencial, porque la base tampoco lo es. La solución es **tomar logaritmos antes de derivar**:
+
+1. Se escribe $y=x^{x}$, con $x>0$.
+2. Se toman logaritmos neperianos en los dos miembros: $\ln y = x\ln x$.
+3. Se derivan los dos miembros. A la izquierda actúa la regla de la cadena: $\dfrac{y'}{y}=\ln x+1$.
+4. Se despeja: $y'=y\,(\ln x+1)=x^{x}(\ln x+1)$.
+
+En general, para $y=u(x)^{v(x)}$ con $u>0$:
+
+$$
+y'=u^{v}\left(v'\ln u+v\,\frac{u'}{u}\right)
+$$
+
+::: {data-applet-der="logaritmica"}
+:::
+
+::: {.callout-tip title="Actividad guiada con la derivación logarítmica"}
+1. Con base `x` y exponente `x` en $x=1$, comprueba que $y'=1$.
+2. Prueba base `x` y exponente `3`: debe coincidir con la regla de la potencia.
+3. Prueba base `2` y exponente `x`: compáralo con la derivada de la exponencial $2^{x}$.
 :::
 
 ## Ejercicios

@@ -390,7 +390,7 @@
 
   function bloqueCuadEnT(a, b, c, fn, cabecera) {
     var Q = S.solCuadratica(a, b, c);
-    var vt = fn === 'sen' ? 'sin x' : (fn === 'cos' ? '\\cos x' : '\\operatorname{tan} x');
+    var vt = TXT[fn] + ' x';
     var h = cadena(cabecera.concat([
       { rot: 'Canvi de variable', tex: 't = ' + TXT[fn] + ' x \\;\\Longrightarrow\\; ' + S.pTex(S.pDe([c, b, a]), 't') + ' = 0' },
       {

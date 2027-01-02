@@ -24,7 +24,7 @@ format:
 
 ## Idea intuitiva de límite
 
-Un límite se puede definir como aquel lugar al que, si no llegamos, seremos capaces de **acercarnos todo lo que queramos**.
+Intuitivamente, un límite es el valor al que podemos acercarnos **tanto como queramos**, lleguemos o no a alcanzarlo.
 
 En sentido matemático, el límite de una función en un punto tiene el sentido de «lugar» hacia el que se dirige el valor de $f(x)$ cuando la variable independiente se aproxima a un valor determinado.
 
@@ -68,7 +68,7 @@ Es una definición con un alto nivel de abstracción, y no es la que usaremos pa
 
 ### Traducción a lenguaje llano
 
-Dibuja una banda horizontal de altura $\varepsilon$ centrada en $L$. La definición dice que, por estrecha que sea esa banda, siempre puedes encontrar una banda vertical de anchura $\delta$ centrada en $a$ donde la función **no se escapa** de la banda horizontal.
+Dibuja la banda horizontal $(L-\varepsilon,\ L+\varepsilon)$, centrada en $L$. La definición dice que, por estrecha que sea esa banda, siempre puedes encontrar una banda vertical $(a-\delta,\ a+\delta)$ tal que, para todo $x$ de ella **distinto de $a$**, la gráfica **no se escapa** de la banda horizontal.
 
 Y como esto se puede hacer para cualquier $\varepsilon$, se concluye que $L$ es el límite.
 
@@ -99,7 +99,7 @@ Esa exclusión es lo que permite hablar del límite de una función en un punto 
 
 ## Límite de una función en el infinito
 
-Si consideramos la expresión algebraica de una función $f(x)$ como el término general de una sucesión, el límite de la función cuando $x$ tiende a infinito **coincide** con el límite de la sucesión.
+Si una función $f(x)$ tiene límite cuando $x \to +\infty$, la sucesión $a_{n}=f(n)$ tiene **el mismo** límite; por eso se calculan igual. El recíproco no es cierto: la sucesión $a_{n}=\sin(2\pi n)=0$ tiende a cero, pero $f(x)=\sin(2\pi x)$ no tiene límite.
 
 ::: {.callout-note title="Definiciones"}
 $$
@@ -113,7 +113,7 @@ También puede ocurrir que los valores de la función crezcan indefinidamente, y
 
 ### Ejemplos de cálculo
 
-Con $f(x)=\dfrac{2}{x}$, cuando $x$ toma valores muy grandes la función se acerca a cero, y lo mismo con valores muy pequeños:
+Con $f(x)=\dfrac{2}{x}$, cuando $x$ toma valores muy grandes la función se acerca a cero, y lo mismo con valores negativos muy grandes en valor absoluto:
 
 $$
 \lim_{x \to +\infty}\frac{2}{x}=0,\qquad \lim_{x \to -\infty}\frac{2}{x}=0.
@@ -128,7 +128,7 @@ $$
 ::: {.callout-note title="En la práctica no se sustituye"}
 El grado de los polinomios decide el límite, así que la sustitución de $x$ por $\pm n$ **no se hace** y se da directamente el resultado. Basta comparar grados, exactamente igual que con sucesiones.
 
-La única precaución nueva aparece con grados **impares**: ahí el signo sí cambia al ir hacia $-\infty$. Compruébalo con $x^{3}$.
+La única precaución nueva aparece al ir hacia $-\infty$: si el grado del numerador supera al del denominador en un número **impar** (en un polinomio, si el grado es impar), el signo cambia respecto al de $+\infty$. Compruébalo con $x^{3}$.
 :::
 
 <div data-applet-limx="liminf"></div>
@@ -191,9 +191,9 @@ Los dos laterales son infinitos de signo contrario, luego no existe el límite. 
 
 El procedimiento del libro tiene dos pasos, y conviene aplicarlo siempre en ese orden.
 
-**Primero.** Se sustituye en la función el valor del que se quiere calcular el límite. Si se obtiene un número, ese es el resultado.
+**Primero.** Se sustituye $x$ por el valor en el que se calcula el límite. En las funciones elementales, si el punto está en el dominio, el número obtenido es el límite (en una función a trozos hay que mirar además los laterales en los puntos donde cambia la expresión).
 
-**Segundo.** Si se obtiene infinito, hay que calcular los **límites laterales** para conocer el comportamiento a cada lado.
+**Segundo.** Si sale $\dfrac{k}{0}$ con $k\neq 0$, se calculan los **límites laterales** para saber el signo del infinito a cada lado. Si sale $\dfrac{0}{0}$, se simplifica (factorizando o multiplicando por el conjugado) antes de volver a sustituir.
 
 ### Ejemplo completo
 
@@ -304,11 +304,13 @@ Combinando lo que puede hacer la variable independiente con lo que puede hacer l
 | **Límite finito** | $\lim_{x \to a}f(x)=L$ | $\lim_{x \to \infty}f(x)=L$ |
 | **Límite infinito** | $\lim_{x \to a}f(x)=\infty$ | $\lim_{x \to \infty}f(x)=\infty$ |
 
-Con $f(x)=\dfrac{1}{x}$ se pueden ver tres de los cuatro casos:
+Con $f(x)=\dfrac{1}{x^{2}}$ se pueden ver tres de los cuatro casos:
 
 $$
-\lim_{x \to 1}\frac{1}{x}=1,\qquad \lim_{x \to \infty}\frac{1}{x}=0,\qquad \lim_{x \to 0}\frac{1}{x}=\infty.
+\lim_{x \to 1}\frac{1}{x^{2}}=1,\qquad \lim_{x \to \infty}\frac{1}{x^{2}}=0,\qquad \lim_{x \to 0}\frac{1}{x^{2}}=+\infty.
 $$
+
+(Con $\dfrac{1}{x}$, en cambio, el límite en $0$ no existiría, porque los laterales valen $-\infty$ y $+\infty$.)
 
 Y con $f(x)=x^{2}$ se ve el cuarto:
 
@@ -321,7 +323,7 @@ $$
 1. Creer que para calcular un límite en un punto hay que evaluar la función en ese punto.
 2. Decir que el límite no existe porque la función no está definida ahí.
 3. Afirmar que existe el límite cuando los laterales son $-\infty$ y $+\infty$.
-4. Al ir hacia $-\infty$, olvidar que en los grados impares cambia el signo.
+4. Al ir hacia $-\infty$, olvidar que el signo cambia cuando la diferencia de grados es impar.
 5. En una función a trozos, usar la rama equivocada para un lateral.
 6. En una función a trozos, calcular los laterales en un punto donde la expresión **no** cambia.
 7. Decidir el signo de un lateral sin comprobar los signos de numerador y denominador.

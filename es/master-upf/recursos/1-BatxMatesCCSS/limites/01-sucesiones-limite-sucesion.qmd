@@ -28,7 +28,7 @@ El **triángulo de Sierpinski** se construye de forma recurrente. Se parte de un
 
 Las demás iteraciones se obtienen repitiendo el mismo proceso en cada uno de los triángulos con color. Repitiendo el proceso **infinitas veces** se obtiene el triángulo de Sierpinski.
 
-¿Cuántas veces es mayor la zona verde que la zona blanca al repetir el patrón infinitas veces?
+En la primera iteración la zona verde es **tres veces** mayor que la blanca. ¿Qué ocurre con esa proporción al repetir el patrón infinitas veces?
 
 La respuesta desafía la intuición, y por eso este reto abre el tema. Vas a descubrir que trabajar con el infinito obliga a revisar propiedades que parecían evidentes.
 
@@ -44,7 +44,7 @@ La respuesta desafía la intuición, y por eso este reto abre el tema. Vas a des
 ## Sucesiones
 
 ::: {.callout-note title="Definición"}
-Una **sucesión** es un conjunto de números reales que se pueden numerar:
+Una **sucesión** es una lista ordenada e infinita de números reales, uno para cada número natural $n\geq 1$:
 
 $$
 a_{1},\ a_{2},\ a_{3},\ \ldots,\ a_{n},\ \ldots\qquad \text{con } n\in\mathbb{N}.
@@ -72,7 +72,7 @@ Esta idea es la razón de que el tema empiece por sucesiones. Todo lo que aprend
 <div data-applet-lim="sucesion"></div>
 
 ::: {.callout-tip title="Actividad guiada con los términos"}
-1. Halla el término general y calcula $a_{5}$ y $a_{10}$ de: $1,3,5,7,\ldots$; $\dfrac{3}{5},\dfrac{7}{15},\dfrac{11}{45},\ldots$; $1,\dfrac{-1}{4},\dfrac{1}{9},\dfrac{-3}{16},\ldots$; $0,2,6,12,20,\ldots$
+1. Halla el término general y calcula $a_{5}$ y $a_{10}$ de: $1,3,5,7,\ldots$; $\dfrac{3}{5},\dfrac{7}{15},\dfrac{11}{45},\ldots$; $1,\dfrac{-1}{4},\dfrac{1}{9},\dfrac{-1}{16},\ldots$; $0,2,6,12,20,\ldots$
 2. Escribe `3*n` y comprueba los valores $a_{10}=30$ y $a_{62}=186$ del ejemplo.
 3. Prueba `(-1)^n*n` y observa cómo alternan los signos según la paridad.
 4. Escribe `(1+1/n)^n` y fíjate en los valores: volverás a encontrarte esta sucesión en el apartado de indeterminaciones.
@@ -92,18 +92,18 @@ Conviene distinguir las dos cotas por separado. Si $a_{n}<k$ para todo $n$, la s
 
 | Sucesión | Monotonía | Acotación |
 |---|---|---|
-| $1,2,3,4,5,6,\ldots$ | Creciente | Acotada inferiormente |
+| $1,2,3,4,5,6,\ldots$ | Creciente | Acotada inferiormente, no superiormente |
 | $a_{n}=(-1)^{n}$ | No es monótona | Acotada |
 | $a_{n}=\dfrac{1}{n}$ | Decreciente | Acotada |
-| $a_{n}=n^{2}$ | Creciente | No acotada |
+| $a_{n}=n^{2}$ | Creciente | Acotada inferiormente, no superiormente |
 
 <div data-applet-lim="monotonia"></div>
 
 ::: {.callout-tip title="Actividad guiada con monotonía y acotación"}
 1. Escribe una sucesión decreciente y acotada inferiormente, y compruébala.
 2. Escribe una sucesión acotada superior e inferiormente que **no** sea monótona.
-3. Escribe una sucesión no acotada. ¿Puede ser acotada y no monótona a la vez?
-4. Prueba `(-1)^n*3/n`. No es monótona, está acotada y además tiene límite. Los tres conceptos son independientes.
+3. Escribe una sucesión no acotada. ¿Puede una sucesión no acotada ser además no monótona?
+4. Prueba `(-1)^n*3/n`. No es monótona, está acotada y además tiene límite: una sucesión puede tener límite sin ser monótona. Eso sí, las tres ideas están relacionadas: toda sucesión con límite finito está acotada, y toda sucesión monótona y acotada tiene límite finito.
 :::
 
 ::: {.callout-caution title="Pensamiento crítico"}
@@ -117,7 +117,7 @@ Comprobar casos particulares sirve para **conjeturar**, nunca para demostrar. Es
 ## Límite de una sucesión
 
 ::: {.callout-note title="Definición"}
-El **límite** de una sucesión de números reales de término general $a_{n}$ es un número real $a$ cuando, para valores muy grandes de $n$, los términos correspondientes de la sucesión se aproximan a él. Se escribe
+El **límite** de una sucesión de números reales de término general $a_{n}$ es un número real $a$ al que los términos se acercan **tanto como queramos** con tal de tomar $n$ suficientemente grande. Se escribe
 
 $$
 \lim_{n \to \infty} a_{n} = a,
@@ -130,7 +130,7 @@ El límite de una sucesión, **si existe, es único**.
 
 ### Los cuatro comportamientos posibles
 
-Con $a_{n}=\dfrac{1}{n}$ los términos son $1;\ 0{,}5;\ 0{,}3;\ 0{,}25;\ 0{,}2;\ \ldots$ y se hacen cada vez más pequeños y próximos a cero:
+Con $a_{n}=\dfrac{1}{n}$ los términos son $1;\ 0{,}5;\ 0{,}\overline{3};\ 0{,}25;\ 0{,}2;\ \ldots$ y se hacen cada vez más pequeños y próximos a cero:
 
 $$
 \lim_{n \to \infty}\frac{1}{n}=0.
@@ -169,7 +169,7 @@ Y observa un detalle de notación: al trabajar con sucesiones no se escribe el s
 :::
 
 ::: {.callout-note title="Una tabla no es una demostración, pero enseña mucho"}
-Fíjate en la columna de valores del applet cuando calculas $\lim \dfrac{3n-1}{2n+5}$. Con $n=10$ vale aproximadamente $1{,}16$, y con $n=1000$ vale $1{,}497$. La convergencia es **lenta**.
+Fíjate en la columna de valores del applet cuando calculas $\lim \dfrac{3n-1}{2n+5}$. Con $n=10$ vale aproximadamente $1{,}16$, y con $n=1000$ vale $1{,}496$. La convergencia es **lenta**.
 
 Eso tiene una consecuencia práctica importante: que un límite valga cero no significa que los términos sean pequeños desde el principio. Confundir el comportamiento asintótico con el comportamiento inicial es un error frecuente en interpretación de datos.
 :::
@@ -187,7 +187,7 @@ Este apartado puede parecer un preámbulo, pero es el corazón del tema. Las tre
 ## Errores frecuentes en esta parte
 
 1. Confundir el término general con un término concreto.
-2. Creer que una sucesión acotada tiene siempre límite, como muestra $(-1)^{n}$.
+2. Creer que una sucesión acotada tiene siempre límite (contraejemplo: $(-1)^{n}$).
 3. Creer que una sucesión con límite tiene que ser monótona.
 4. Escribir $+\infty$ como si fuese un número real y operar con él sin cuidado.
 5. Deducir la monotonía de los primeros términos sin justificarla.

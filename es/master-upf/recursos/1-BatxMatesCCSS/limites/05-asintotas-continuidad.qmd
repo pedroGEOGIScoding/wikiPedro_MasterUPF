@@ -35,21 +35,21 @@ Todo el trabajo de las páginas anteriores encuentra aquí su recompensa: cada l
 ## Asíntotas verticales
 
 ::: {.callout-note title="Definición"}
-Una función $f(x)$ tiene una **asíntota vertical** en $x=c$ si
+Una función $f(x)$ tiene una **asíntota vertical** en $x=c$ si al menos uno de los límites laterales en $c$ es infinito:
 
 $$
-\lim_{x \to c}f(x)=\pm\infty.
+\lim_{x \to c^{-}}f(x)=\pm\infty\quad\text{o}\quad\lim_{x \to c^{+}}f(x)=\pm\infty.
 $$
 :::
 
-En una función racional se buscan las **raíces del denominador** que no anulen también el numerador. Después se calculan los límites laterales para conocer la posición de la rama.
+En una función racional, las candidatas son las **raíces del denominador**. Si alguna anula también el numerador, primero se simplifica: solo hay asíntota si el factor sigue en el denominador. Después se calculan los límites laterales para conocer la posición de la rama.
 
 ### Ejemplo de cálculo
 
-Sea $f(x)=\dfrac{1-x}{x-2}$. El denominador se anula en $x=2$, y ahí el numerador vale $-1\neq 0$, luego
+Sea $f(x)=\dfrac{1-x}{x-2}$. El denominador se anula en $x=2$, y ahí el numerador vale $-1\neq 0$. Al sustituir queda $\dfrac{-1}{0}$, que no es un número: cerca de $2$ el cociente crece sin límite en valor absoluto, es decir,
 
 $$
-\lim_{x \to 2}\frac{1-x}{x-2}=\frac{-1}{0}=\infty,
+\lim_{x \to 2}\left|\frac{1-x}{x-2}\right|=+\infty,
 $$
 
 y hay asíntota vertical en $x=2$. Para los signos, con $x$ ligeramente menor que $2$ el numerador es negativo y el denominador negativo, luego el cociente es positivo:
@@ -102,7 +102,7 @@ $$
 f(x)-2=\frac{2x^{2}+1}{x^{2}-3x}-2=\frac{6x+1}{x^{2}-3x}.
 $$
 
-Con $x \to +\infty$ ese cociente es positivo, luego la curva queda **por encima** de la asíntota. Con $x \to -\infty$ es negativo, luego queda **por debajo**.
+Con $x \to +\infty$ ese cociente es positivo, luego la curva queda **por encima** de la asíntota. Con $x \to -\infty$ es negativo, luego queda **por debajo**. Además, $f(x)-2=0$ en $x=-\dfrac{1}{6}$: ahí la curva **corta** su asíntota horizontal, y eso está permitido.
 
 ::: {.callout-note title="Cuántas asíntotas horizontales puede haber"}
 ¿Puede una función tener dos asíntotas horizontales distintas? **Sí**, una hacia cada infinito. Por ejemplo $f(x)=\dfrac{x}{\sqrt{x^{2}+1}}$ tiende a $1$ y a $-1$.
@@ -157,7 +157,7 @@ $$
 
 y el resto $\dfrac{1}{x+1}$ tiende a cero. Por tanto la función se parece cada vez más al **cociente** $2x-2$, que es precisamente la asíntota.
 
-Esta interpretación es la más útil de todas: la asíntota oblicua es el cociente de la división, y el resto mide la distancia entre la curva y la recta.
+Esta interpretación es la más útil de todas: la asíntota oblicua es el cociente de la división, y la fracción $\dfrac{\text{resto}}{\text{divisor}}$ mide la distancia vertical, con signo, entre la curva y la recta.
 :::
 
 <div data-applet-limx="asoblicua"></div>
@@ -166,7 +166,7 @@ Esta interpretación es la más útil de todas: la asíntota oblicua es el cocie
 1. Reproduce el ejemplo con `2,0,-1` entre `1,1`. Debe salir $y=2x-2$.
 2. Prueba `1,0,0` entre `1,-1`, es decir $\dfrac{x^{2}}{x-1}$.
 3. Prueba `3,0,2,0` entre `1,0,-9`, del libro.
-4. Prueba `1,0,0,0` entre `1,1`. La diferencia de grados es tres: no hay oblicua, sino rama parabólica.
+4. Prueba `1,0,0,0` entre `1,1`. La diferencia de grados es dos: no hay oblicua, sino rama parabólica.
 5. Comprueba con la división de polinomios que el cociente coincide con la asíntota en cada caso.
 :::
 
@@ -214,8 +214,8 @@ Y puede fallar solo la **tercera**, si la función está definida y el límite e
 ::: {.callout-tip title="Actividad guiada con las tres condiciones"}
 1. Prueba `x^2` en $x=2$. Las tres condiciones se cumplen: es continua.
 2. Prueba `(x^2-1)/(x-1)` en $x=1$. Falla la primera condición.
-3. Prueba `1/x` en $x=0$. Falla la segunda, y de forma dramática.
-4. Prueba `abs(x)/x` en $x=0$. También falla la segunda, pero por otro motivo.
+3. Prueba `1/x` en $x=0$. No existe $f(0)$ (falla la primera) y, además, no existe el límite (falla la segunda), de forma dramática.
+4. Prueba `abs(x)/x` en $x=0$. Tampoco existe $f(0)$ y los límites laterales son distintos: la segunda falla por otro motivo.
 5. En cada caso, lee la tabla de las tres condiciones y localiza exactamente cuál se rompe.
 :::
 
@@ -228,8 +228,8 @@ Cada familia tiene su regla, y conocerlas ahorra muchísimo trabajo.
 | Polinómicas | En todo $\mathbb{R}$ |
 | Racionales | Salvo donde se anula el denominador |
 | Radicales de índice par | Donde el radicando es mayor o igual que cero |
-| Radicales de índice impar | En todo $\mathbb{R}$ |
-| Exponenciales | En todo $\mathbb{R}$ |
+| Radicales de índice impar (radicando polinómico) | En todo $\mathbb{R}$ |
+| Exponenciales (exponente polinómico) | En todo $\mathbb{R}$ |
 | Logarítmicas | Donde el argumento es estrictamente positivo |
 | Trigonométricas | Todas salvo la tangente, que falla en $x=\dfrac{\pi}{2}+k\pi$ |
 
@@ -315,7 +315,7 @@ Su utilidad práctica es enorme: permite **localizar soluciones** de ecuaciones 
 
 ### Ejemplo de cálculo
 
-La ecuación $x^{3}-x-1=0$ no tiene solución racional sencilla. Pero la función $f(x)=x^{3}-x-1$ es continua, y
+La ecuación $x^{3}-x-1=0$ no tiene soluciones racionales. Pero la función $f(x)=x^{3}-x-1$ es continua, y
 
 $$
 f(1)=-1<0,\qquad f(2)=5>0.
@@ -363,7 +363,7 @@ Este es el orden de trabajo que se espera en una pregunta de estudio de función
 
 1. **Dominio.** Resolver la ecuación del denominador igual a cero, o la inecuación del radicando o del argumento del logaritmo.
 2. **Límites en el infinito.** Comparar grados y obtener el comportamiento a cada lado.
-3. **Asíntotas verticales.** Raíces del denominador que no anulen el numerador, con los dos laterales y su signo.
+3. **Asíntotas verticales.** Raíces del denominador (si anulan el numerador, simplificar antes), con los dos laterales y su signo.
 4. **Asíntota horizontal.** Si el grado de arriba es menor o igual que el de abajo.
 5. **Asíntota oblicua.** Solo si el grado de arriba es una unidad mayor. Se obtiene dividiendo.
 6. **Continuidad.** Continua en todo su dominio, indicando el conjunto.

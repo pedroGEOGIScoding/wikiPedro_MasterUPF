@@ -26,7 +26,7 @@ format:
 
 En el apartado anterior aprendimos a medir el cambio promedio de una función en un intervalo. Es una herramienta útil, pero tiene un límite que aparece en cuanto la pregunta se vuelve precisa.
 
-Volvamos al viaje del apartado 1. Sabemos la velocidad media entre la hora $1$ y la hora $2$, pero **no sabemos a qué velocidad iba el coche exactamente a las 2 horas**. Y hay situaciones en las que esa distinción lo es todo:
+Piensa en un coche que viaja por carretera: aunque sepamos su velocidad media entre la hora $1$ y la hora $2$, **no sabemos a qué velocidad iba exactamente a las 2 horas**. Y hay situaciones en las que esa distinción lo es todo:
 
 - Si un avión sufre un accidente, los peritos no quieren la velocidad media del vuelo: quieren la velocidad **en el instante** del impacto.
 - Los bomberos que fabrican una lona de rescate necesitan saber la velocidad de la persona **en el momento** de caer sobre ella, no su velocidad media de caída.
@@ -42,11 +42,11 @@ Esa idea, sustituir el instante por un intervalo cada vez más corto, es exactam
 
 ## El experimento del coche multado
 
-Este es el ejemplo que hace clic en la mayoría de los alumnos. La última rama del viaje se ajusta a la función
+Este es el ejemplo que hace clic en la mayoría de los alumnos. En el último tramo de un viaje, la distancia recorrida (en km) a las $x$ horas de salir se ajusta a la función
 
 $$f(x)=0{,}1x^{2}+118x-143{,}3$$
 
-y nos han multado en el instante $t=4$. Queremos saber a qué velocidad íbamos exactamente ahí.
+En ese tramo la velocidad está limitada a $100$ km/h y nos han multado en el instante $t=4$ h. Queremos saber a qué velocidad íbamos exactamente ahí.
 
 Calculamos velocidades medias en intervalos cada vez más cortos que empiezan en $4$:
 
@@ -77,7 +77,7 @@ La tabla sugiere el resultado; no lo prueba. Para asegurarnos hay que calcular e
 ::: {.callout-important}
 ## Definición · Derivada de una función en un punto
 
-Sea $f$ una función continua en un punto $x=a$. Se llama **derivada de $f$ en el punto $a$**, y se representa por $f'(a)$, al límite
+Sea $f$ una función definida en un entorno de $x=a$. Se llama **derivada de $f$ en el punto $a$**, y se representa por $f'(a)$, al límite
 
 $$f'(a)=\lim_{h\to 0}\dfrac{f(a+h)-f(a)}{h}$$
 
@@ -232,7 +232,7 @@ Dicho de otro modo: la continuidad es condición **necesaria pero no suficiente*
 
 ### Por qué es necesaria
 
-Si la función tiene un salto en $a$, entonces $f(a+h)-f(a)$ no tiende a cero cuando $h\to 0$. El numerador se queda en un valor fijo distinto de cero y el denominador tiende a cero, así que el cociente se va a infinito. El límite no es finito, y por tanto no hay derivada.
+Si la función tiene un salto en $a$, al menos por uno de los lados $f(a+h)-f(a)$ no tiende a cero cuando $h\to 0$. Por ese lado el numerador se acerca a un número distinto de cero y el denominador a cero, así que el cociente se va a infinito. El límite no es finito, y por tanto no hay derivada.
 
 Geométricamente: **en un salto no se puede apoyar ninguna recta tangente**.
 
@@ -376,7 +376,7 @@ Las dos condiciones piden valores **incompatibles**: $k=0$ y $k=-3$. Por tanto *
 Con $k=0$ es continua pero tiene un pico; con cualquier otro valor ni siquiera es continua.
 :::
 
-**5.** Un ejercicio de interpretación. Una empresa determina que los costes de producción por trabajador contratado son $C(x)=x+\sqrt{x}$. Calcula $C'(100)$ y explica qué significa ese número en el contexto del problema.
+**5.** Un ejercicio de interpretación. Una empresa determina que su coste total de producción, en miles de euros, en función del número $x$ de trabajadores contratados es $C(x)=x+\sqrt{x}$. Calcula $C'(100)$ y explica qué significa ese número en el contexto del problema.
 
 ::: {.callout-note collapse="true"}
 ## Solución
@@ -385,9 +385,9 @@ Usando las derivadas ya conocidas, $C'(x)=1+\dfrac{1}{2\sqrt{x}}$, luego
 
 $$C'(100)=1+\dfrac{1}{2\cdot 10}=1+0{,}05=1{,}05$$
 
-**Significado:** cuando la empresa tiene ya $100$ trabajadores, contratar uno más incrementa el coste por trabajador en aproximadamente $1{,}05$ unidades. En economía ese valor se llama **coste marginal**, y es una de las aplicaciones más directas de la derivada en ciencias sociales.
+**Significado:** cuando la empresa tiene ya $100$ trabajadores, contratar uno más incrementa el coste total en aproximadamente $1{,}05$ miles de euros, unos $1\,050$ €. En economía ese valor se llama **coste marginal**, y es una de las aplicaciones más directas de la derivada en ciencias sociales.
 
-Observa que $C'(x)$ decrece al aumentar $x$: cuanto mayor es la empresa, menos crece el coste unitario al añadir un trabajador. El modelo describe una economía de escala.
+Observa que $C'(x)$ decrece al aumentar $x$: cuanto mayor es la plantilla, menos cuesta añadir un trabajador más. El modelo describe una economía de escala.
 :::
 
 **6.** Explica con tus palabras, y sin fórmulas, la diferencia entre estas tres afirmaciones sobre una función $f$ en un punto $a$:
@@ -411,5 +411,5 @@ Cada condición es más exigente que la anterior: derivable implica continua, y 
 - La derivada en un punto es el **límite** de la tasa de variación media cuando el intervalo tiende a cero: $f'(a)=\lim\limits_{h\to 0}\dfrac{f(a+h)-f(a)}{h}$.
 - Siempre aparece la indeterminación $\dfrac{0}{0}$, y siempre hay que simplificar antes de sustituir. Tres trucos: **factor común** para polinomios, **conjugado** para raíces, **denominador común** para fracciones.
 - La derivada existe solo si las dos derivadas **laterales** existen, son finitas y coinciden.
-- **Continuidad es condición necesaria, no suficiente.** Hay tres motivos de no derivabilidad: salto, pico y tangente vertical.
+- **Continuidad es condición necesaria, no suficiente.** Hay tres motivos habituales de no derivabilidad: salto, pico y tangente vertical.
 - En los problemas con parámetros, la continuidad se impone **antes** que la derivabilidad, y las dos condiciones forman un sistema.

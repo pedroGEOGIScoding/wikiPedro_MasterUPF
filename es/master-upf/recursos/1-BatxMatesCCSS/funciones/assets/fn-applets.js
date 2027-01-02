@@ -1225,21 +1225,22 @@
       'La parte entera asigna a cada n\u00famero el mayor entero menor o igual que \u00e9l. Es una funci\u00f3n a trozos con infinitos tramos constantes.',
       'Aparece en tarifas por tramos. Ejemplo del libro: un supermercado da un vale de $5$ euros por cada $40$ de compra, lo que se modela con $f(x)=5\\left[\\dfrac{x}{40}\\right]$.',
       'Cambia el vale y el tramo y comprueba cu\u00e1nto recibe un cliente seg\u00fan su compra.',
-      'La parte decimal se obtiene como $x-[x]$, y es una funci\u00f3n peri\u00f3dica de periodo $1$.'
+      'La parte decimal se obtiene como $x-[x]$, y es una funci\u00f3n peri\u00f3dica de periodo $1$.',
+      'Con una <b>cuota fija</b> se modelan tarifas como la de correos: $f(x)=c+v\\left[\\dfrac{x}{t}\\right]$.'
     ],
-      '<div class="ap-row">' + mini('v', 'vale', 5) + mini('t', 'por cada', 40) + mini('x', 'compra', 95) + '</div>');
+      '<div class="ap-row">' + mini('v', 'por tramo', 5) + mini('t', 'cada', 40) + mini('c', 'cuota fija', 0) + mini('x', 'x =', 95) + '</div>');
 
     live(root, out, function () {
-      var v = nv(root, 'v'), t = nv(root, 't'), x = nv(root, 'x');
+      var v = nv(root, 'v'), t = nv(root, 't'), c = nv(root, 'c'), x = nv(root, 'x');
       if (!(t > 0)) throw new Error('el tramo debe ser positivo.');
-      var f = function (u) { return v * Math.floor(u / t); };
-      var h = step('Modelo: ' + T('f(x)=' + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
-      h += step('Con una compra de ' + T(nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
-        nt(Math.floor(x / t))) + ', luego recibe ' + chip(T(nt(f(x)))));
-      h += step(note('Fíjate en el salto: hasta ' + T(nt(Math.ceil(x / t) * t)) +
-        ' no aumenta el vale. Comprar un euro m\u00e1s puede no cambiar nada, o cambiarlo todo.'));
+      var f = function (u) { return c + v * Math.floor(u / t); };
+      var h = step('Modelo: ' + T('f(x)=' + (c ? nt(c) + '+' : '') + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
+      h += step('Para ' + T('x=' + nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
+        nt(Math.floor(x / t))) + ', luego ' + chip(T('f(' + nt(x) + ')=' + nt(f(x)))));
+      h += step(note('Fíjate en el salto: el valor no cambia hasta ' + T('x=' + nt((Math.floor(x / t) + 1) * t)) +
+        '. Aumentar un poco la variable puede no cambiar nada, o cambiarlo todo.'));
       h += plot([{ type: 'fn', f: f, color: '#8e44ad' }],
-        { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: -v, ymax: f(Math.max(4 * t, x * 1.3)) + 2 * v });
+        { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: Math.min(0, c) - Math.abs(v), ymax: Math.max(c, f(Math.max(4 * t, x * 1.3))) + 2 * Math.abs(v) });
       return h;
     });
   };
@@ -1310,10 +1311,10 @@
         (isNaN(b) ? bad('no existe') : chip(T(nt(b)))));
       h += step(key('Condici\u00f3n de existencia: ') + 'para que exista ' + T('\\left(g\\circ f\\right)(x)') +
         ', el valor ' + T('f(x)') + ' debe pertenecer al dominio de ' + T('g') + '.');
-      var c1 = gf(2), c2 = fg(2);
-      h += step('Comparaci\u00f3n del orden en ' + T('x=2') + ': ' + T('\\left(g\\circ f\\right)(2)=' + nt(c1)) +
-        ' frente a ' + T('\\left(f\\circ g\\right)(2)=' + nt(c2)) + ' ' +
-        (isNaN(c1) && isNaN(c2) ? note('(ninguna existe en ' + T('x=2') + ')')
+      var c1 = gf(x0), c2 = fg(x0);
+      h += step('Comparaci\u00f3n del orden en ' + T('x=' + nt(x0)) + ': ' + T('\\left(g\\circ f\\right)(' + nt(x0) + ')=' + nt(c1)) +
+        ' frente a ' + T('\\left(f\\circ g\\right)(' + nt(x0) + ')=' + nt(c2)) + ' ' +
+        (isNaN(c1) && isNaN(c2) ? note('(ninguna existe en ' + T('x=' + nt(x0)) + ')')
           : Math.abs(c1 - c2) < 1e-9 ? note('(coinciden en este punto, pero no tiene por qu\u00e9 ocurrir siempre)')
           : ok('(distintas: el orden importa)')));
       h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
