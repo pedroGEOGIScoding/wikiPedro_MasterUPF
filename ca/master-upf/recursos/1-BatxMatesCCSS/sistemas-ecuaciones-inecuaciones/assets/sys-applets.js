@@ -1721,7 +1721,7 @@
   var TRIG_NOT = {
     sen: { tex: '\\operatorname{sin}', f: Math.sin, per: 2 },
     cos: { tex: '\\cos', f: Math.cos, per: 2 },
-    tg: { tex: '\\operatorname{tan}', f: Math.tan, per: 1 }
+    tg: { tex: '\\operatorname{tg}', f: Math.tan, per: 1 }
   };
   /* ángulos notables: valor -> {tex, rad} */
   var NOTABLES = [

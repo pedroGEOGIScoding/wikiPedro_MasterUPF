@@ -165,11 +165,13 @@
     return '\\dfrac{' + S.factorizaTexPol(fn) + '}{' + S.factorizaTexPol(fd) + '}';
   }
 
+  function enMayuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
   /* Lista de restricciones del dominio en TeX */
   function restrTex(lista) {
     if (!lista.length) return 'cap valor real anul·la el denominador: el domini és tot $\\mathbb{R}$.';
-    return 'cal excloure ' + lista.map(function (r) {
-      return K('x \\neq ' + r.tex(true));
+    return 'cal excloure ' + lista.slice().sort(function (a, b) { return a.val() - b.val(); }).map(function (r) {
+      return K('x = ' + r.tex(true));
     }).join(', ') + '.';
   }
 
@@ -246,7 +248,10 @@
 
         /* paso 5 · lo que queda */
         n++;
-        if (F.cuads.length) {
+        if (F.cuads.length > 1 || (F.cuads.length && F.cuads[0].mult > 1)) {
+          h += S.paso(n, 'Queda un factor de grau 4 sense arrels racionals, però és biquadrat: amb el canvi $z=x^{2}$ es descompon en ' +
+            K(F.cuads.map(function (C) { return S.potTex('(' + T(C.poly) + ')', C.mult); }).join('')) + '.');
+        } else if (F.cuads.length) {
           var q = F.cuads[0].poly;
           if (S.pGrado(q) === 2) {
             var D = discri(q);
@@ -474,21 +479,11 @@
         if (S.pEsCero(p) || S.pGrado(p) === 0)
           return '<div class="mx-info">Escriu un polinomi de grau 1 o superior: una constant té el mateix signe en tota la recta.</div>';
         var F = S.factorizaPol(p);
-        var pendiente = false;
-        F.cuads.forEach(function (C) { if (S.pGrado(C.poly) > 2) pendiente = true; });
-        var raices = [];
-        if (F.xk) raices.push({ x: 0, tex: '0', mult: F.xk });
-        F.lineales.forEach(function (L) { raices.push({ x: L.raiz.val(), tex: L.raiz.tex(true), mult: L.mult }); });
-        F.cuads.forEach(function (C) {
-          if (S.pGrado(C.poly) === 2) raicesCuad(C.poly).forEach(function (r) {
-            raices.push({ x: r, tex: S.kf(r, 3), mult: 1, aprox: true });
-          });
+        var raices = S.raicesDe(p).map(function (r) {
+          return { x: r.val(), tex: r.tex(true), mult: S.multiplicidad(p, r.val()) };
         });
-        raices.sort(function (a, b) { return a.x - b.x; });
 
         var h = S.expr('Factorització', T(p) + ' = ' + S.factorizaTexPol(F));
-        if (pendiente) h += '<div class="mx-info">Queda un factor de grau superior a 2 sense arrels racionals: ' +
-          'l\'estudi del signe que segueix només té en compte les arrels que l\'applet sap calcular.</div>';
 
         var min, max;
         if (!raices.length) { min = -3; max = 3; }
@@ -506,7 +501,7 @@
           var pos = val > 0;
           tramos.push({ a: a, b: b, col: pos ? 'rgba(46,125,50,.26)' : 'rgba(198,40,40,.24)', alto: 22 });
           filas.push([
-            K('\\left(' + (i === 0 ? '-\\infty' : S.kf(a, 3)) + ',\\; ' + (i === cortes.length - 2 ? '+\\infty' : S.kf(b, 3)) + '\\right)'),
+            K('\\left(' + (i === 0 ? '-\\infty' : raices[i - 1].tex) + ',\\; ' + (i === cortes.length - 2 ? '+\\infty' : raices[i].tex) + '\\right)'),
             K('P\\left(' + S.kf(med, 2) + '\\right) = ' + S.kf(val, 3)),
             pos ? S.badge('P(x) > 0', 'si') : S.badge('P(x) < 0', 'no')
           ]);
@@ -517,7 +512,7 @@
           dec: 0,
           titulo: 'Signe de P(x) sobre la recta real',
           tramos: tramos,
-          puntos: raices.map(function (r) { return { x: r.x, tex: 'x = ' + (r.aprox ? r.tex : r.tex), hueco: false, col: COL.azulOsc }; }),
+          puntos: raices.map(function (r) { return { x: r.x, tex: 'x = ' + r.tex, hueco: false, col: COL.azulOsc }; }),
           label: 'Recta real amb les arrels i el signe de cada interval',
           cap: 'Verd: el polinomi és positiu. Vermell: és negatiu. Els punts blaus són les arrels, on val 0.'
         });
@@ -572,7 +567,7 @@
             else {
               var rr = raicesCuad(C.poly);
               filas.push([K(T(C.poly) + ' = 0'),
-              rr.map(function (r) { return K('x \\approx ' + S.kf(r, 4)); }).join(' i '), '—']);
+              rr.map(function (r) { return K('x \\approx ' + S.kf(r, 4)); }).join(' i '), String(C.mult)]);
             }
           } else {
             filas.push([K(T(C.poly) + ' = 0'), 'no es resol amb les tècniques del curs', '—']);
@@ -633,11 +628,13 @@
           : 'El m.c.d. de numerador i denominador és una constant: la fracció ja està simplificada al màxim.');
         h += S.expr('Fracció simplificada', Fx.tex() + ' = ' + res.frax.tex());
         var nuevas = S.raicesDe(res.frax.d);
-        h += '<div class="ap-card"><b>Domini.</b> La fracció inicial està definida excepte en ' +
-          (res.restricciones.length ? res.restricciones.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'cap punt') +
-          '. La fracció simplificada només perd sentit en ' +
-          (nuevas.length ? nuevas.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'cap punt') +
-          ', però les dues expressions són iguals <b>només</b> on ambdues tenen sentit: els valors cancel·lats segueixen fora del domini.</div>';
+        var lista = function (rs) { return rs.map(function (r) { return K('x = ' + r.tex(true)); }).join(', '); };
+        h += '<div class="ap-card"><b>Domini.</b> ' + (!res.restricciones.length
+          ? 'Cap valor real no anul·la el denominador: les dues fraccions estan definides en tot $\\mathbb{R}$.'
+          : 'La fracció inicial no està definida en ' + lista(res.restricciones) + '. ' +
+            (nuevas.length ? 'La fracció simplificada només perd sentit en ' + lista(nuevas)
+              : 'La fracció simplificada té sentit en tot $\\mathbb{R}$') +
+            ', però les dues expressions són iguals <b>només</b> on ambdues tenen sentit: els valors cancel·lats segueixen fora del domini.') + '</div>';
         if (S.pGrado(res.frax.d) === 0) h += '<div class="mx-info">Després de simplificar el denominador és una constant: la fracció és en realitat un polinomi (excepte en els punts exclosos).</div>';
         return h;
       }));
@@ -821,7 +818,7 @@
         var lista = {};
         S.raicesDe(A.d).concat(S.raicesDe(B.d)).forEach(function (r) { lista[r.txt()] = r; });
         if (divide) S.raicesDe(B.n).forEach(function (r) { lista[r.txt()] = r; });
-        h += '<div class="ap-card"><b>Domini.</b> ' + restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; })) +
+        h += '<div class="ap-card"><b>Domini.</b> ' + enMayuscula(restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; }))) +
           (divide ? ' En una divisió també cal excloure els valors que anul·len el <b>numerador</b> de la segona fracció, perquè aquest numerador passa al denominador.' : '') +
           '</div>';
         return h;
@@ -871,7 +868,7 @@
         [A.d, B2.d, C2.d, C2.n, arriba.comun].forEach(function (p2) {
           S.raicesDe(p2).forEach(function (r) { lista[r.txt()] = r; });
         });
-        h += '<div class="ap-card"><b>Domini.</b> ' + restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; })) +
+        h += '<div class="ap-card"><b>Domini.</b> ' + enMayuscula(restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; }))) +
           ' En una fracció de dos pisos cal vigilar els denominadors dels tres nivells, inclòs el numerador ' +
           'del pis de baix, que acaba sota de tot.</div>';
         h += '<p class="ap-note">Truc: també pots multiplicar numerador i denominador de la fracció gran pel ' +

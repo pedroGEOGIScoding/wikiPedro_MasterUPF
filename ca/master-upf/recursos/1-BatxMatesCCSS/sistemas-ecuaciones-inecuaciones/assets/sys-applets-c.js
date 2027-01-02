@@ -676,9 +676,9 @@
           rectas: L.map(function (I) { return frontera(I, COL.azul); }).concat([
             /* rectas paralelas: cada rótulo en un punto distinto de su
                recta, para que no se pisen cuando los niveles se juntan */
-            { a: p, b: q, c: kNivel, color: COL.naranja || COL.rojo, ancho: 4, dash: '12 8', pos: 0.80, etiqueta: 'F = ' + S.etq(num(kNivel), 2) },
-            { a: p, b: q, c: E.max.valor, color: COL.rojo, ancho: 2.4, dash: '4 6', pos: 0.30, etiqueta: 'F màx' },
-            { a: p, b: q, c: E.min.valor, color: COL.verde, ancho: 2.4, dash: '4 6', pos: 0.55, etiqueta: 'F mín' }
+            { a: p, b: q, c: kNivel, color: COL.naranja || COL.rojo, ancho: 4, dash: '12 8', pos: 0.80, etiqueta: 'F = ' + S.etq(num(kNivel), 2), noAjusta: true },
+            { a: p, b: q, c: E.max.valor, color: COL.rojo, ancho: 2.4, dash: '4 6', pos: 0.30, etiqueta: 'F màx', noAjusta: true },
+            { a: p, b: q, c: E.min.valor, color: COL.verde, ancho: 2.4, dash: '4 6', pos: 0.55, etiqueta: 'F mín', noAjusta: true }
           ]),
           puntos: puntos,
           leyenda: [

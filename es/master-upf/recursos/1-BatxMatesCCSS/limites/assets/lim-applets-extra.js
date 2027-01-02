@@ -85,7 +85,7 @@
     var out = shell(root, 'Applet · Idea intuitiva de límite', [
       'Un límite es aquel lugar al que, si no llegamos, seremos capaces de acercarnos todo lo que queramos.',
       'El applet construye las dos tablas del libro: acercándose al punto por la <b>derecha</b> y por la <b>izquierda</b>.',
-      'Escribe la función con <code>x</code>. Ejemplos: <code>x^2-3</code> en $x=2$; <code>(x^2-1)/(x-1)</code> en $x=1$; <code>sin(x)/x</code> en $x=0$.',
+      'Escribe la función con <code>x</code>. Ejemplos: <code>x^2-3</code> en $x=2$; <code>(x^2-1)/(x-1)</code> en $x=1$; <code>sen(x)/x</code> en $x=0$.',
       'Fundamental: el límite habla de los <b>alrededores</b> del punto. La función puede no existir ahí y tener límite perfectamente.'
     ],
       rowText('f', 'f(x)', '(x^2-1)/(x-1)') +
@@ -203,7 +203,7 @@
     var out = shell(root, 'Applet · Límite de una función en el infinito', [
       'Si $f(x)$ tiene límite cuando $x$ tiende a infinito, ese límite coincide con el de la sucesión $a_n=f(n)$ que se obtiene al sustituir $x$ por $n$.',
       'Por eso todo lo aprendido con sucesiones se reutiliza aquí, con una novedad: ahora también podemos ir hacia $-\\infty$.',
-      'Cuidado con el recíproco: la sucesión $\\sin(\\pi n)$ vale siempre $0$, pero la función $\\sin(\\pi x)$ oscila y <b>no tiene límite</b>. Pruébalo con <code>sin(pi*x)</code>.',
+      'Cuidado con el recíproco: la sucesión $\\sin(\\pi n)$ vale siempre $0$, pero la función $\\sin(\\pi x)$ oscila y <b>no tiene límite</b>. Pruébalo con <code>sen(pi*x)</code>.',
       'Ejemplos del libro: <code>2/x</code> tiende a $0$ por los dos lados; <code>(4*x^3+2*x)/(x^3-7)</code> tiende a $4$ por los dos lados.',
       'Prueba también <code>x^3</code>, donde los dos límites son distintos, <code>exp(x)</code>, muy asimétrica, y <code>2*x/sqrt(x^2+1)</code>, con dos asíntotas horizontales.'
     ], rowText('f', 'f(x)', '(4*x^3+2*x)/(x^3-7)'));
@@ -214,7 +214,7 @@
         var hay = [1e3, 1e5, 1e6].some(function (x) { return !isNaN(f(sg * x)); });
         return hay ? limitInf(f, sg) : { v: NaN, kind: 'dom' };
       };
-      var Lp = enInf(1), Lm = enInf(-1), trig = /sin|sen|cos|tan/.test(src);
+      var Lp = enInf(1), Lm = enInf(-1), trig = /sin|cos|tan/.test(window.mxAlias(src));
       var h = step(key('Función: ') + T('f(x)=' + texify(src)));
       h += tbl(['x', 'f(x)'], [-100000, -1000, -10, 10, 1000, 100000].map(function (x) {
         var y = f(x);
@@ -735,7 +735,7 @@
 
   /* argumentos de las llamadas a una función: tan(...) */
   function argumentos(src, nombre) {
-    var s = src.replace(/\s/g, ''), res = [], re = new RegExp(nombre + '\\(', 'g'), m;
+    var s = window.mxAlias(src).replace(/\s/g, ''), res = [], re = new RegExp(nombre + '\\(', 'g'), m;
     while ((m = re.exec(s))) {
       var d = 1, j = m.index + m[0].length, ini = j;
       for (; j < s.length && d; j++) { if (s[j] === '(') d++; else if (s[j] === ')') d--; }
@@ -848,7 +848,7 @@
         log: ['Las logarítmicas solo existen donde el argumento es positivo.',
               'Resuelve la inecuación «argumento mayor que cero», con desigualdad estricta.']
       }[t];
-      var s = src.replace(/\s/g, '');
+      var s = window.mxAlias(src).replace(/\s/g, '');
       var ok1 = { pol: !/sqrt|cbrt|ln|log|exp|abs|sin|sen|cos|tan|\/\(?[^\d]*x/.test(s), rac: !!(f.rac), raiz: /sqrt/.test(s),
         exp: /exp|e\^|\d\^\(?[^\d]*x/.test(s), log: /ln|log/.test(s) }[t];
       if (!ok1) h += warnStep('La función escrita no parece de la familia elegida: la regla que se muestra es la de esa familia, pero el dominio se calcula para tu función.');

@@ -71,8 +71,10 @@
     var h = '<div class="eq-cadena">';
     filas.forEach(function (f) {
       if (!f) return;
+      /* si el rótulo lleva una fórmula (empieza en la primera barra invertida), se compone con KaTeX */
+      var m = String(f[0]).match(/^([^\\]*)(\\.*)$/);
       h += '<div class="eq-fila ' + (f[2] || '') + '">' +
-        '<span class="eq-rot">' + S.esc(f[0]) + '</span>' +
+        '<span class="eq-rot">' + (m ? S.esc(m[1]) + K(m[2]) : S.esc(f[0])) + '</span>' +
         '<span class="eq-mat">' + K(f[1]) + '</span></div>';
     });
     return h + '</div>';
@@ -763,7 +765,7 @@
         });
         Fz.cuads.forEach(function (C) {
           var t = '\\left(' + T(C.poly) + '\\right)';
-          var info = { tex: C.mult === 1 ? t : t + '^{' + C.mult + '}', eq: T(C.poly) + ' = 0', grado: 2 * C.mult };
+          var info = { tex: C.mult === 1 ? t : t + '^{' + C.mult + '}', eq: T(C.poly) + ' = 0', grado: S.pGrado(C.poly) * C.mult };
           if (S.pGrado(C.poly) === 2) {
             var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
             if (Q.tipo === 'cap') {
@@ -774,7 +776,7 @@
               info.nota = Q.tipo === 'doble' ? 'una arrel doble' : 'dues arrels (discriminant ' + S.nc(Q.disc, 0) + ')';
             }
           } else {
-            info.sol = [];
+            info.sol = S.raicesDe(C.poly).map(function (r) { return 'x = ' + r.tex(true); });
             info.nota = 'factor de grau ' + S.pGrado(C.poly) + ' sense arrels racionals';
           }
           fac.push(info);
@@ -810,8 +812,8 @@
           ? '\\{' + Sol.raices.map(function (r) { return tr(r); }).join(',\\; ') + '\\}'
           : '\\varnothing'), 'conjunt solució de l\'equació completa');
         var sumaMult = Sol.raices.reduce(function (s, r) { return s + r.mult; }, 0);
-        h += '<p class="ap-note">Grau ' + S.pGrado(p) + ' i ' + sumaMult +
-          ' arrels reals comptant multiplicitats. El grau és el nombre màxim de solucions: ' +
+        h += '<p class="ap-note">Grau ' + S.pGrado(p) + '. Arrels reals comptant multiplicitats: ' + sumaMult +
+          '. El grau és el nombre màxim de solucions: ' +
           'cada factor quadràtic sense arrels reals «s\'emporta» dues unitats de grau sense aportar cap solució.</p>';
         return h;
       }));
@@ -1053,7 +1055,12 @@
         }
         Fz.cuads.forEach(function (C) {
           if (S.pGrado(C.poly) !== 2) {
-            filas.push(['Factor que no es deixa factoritzar', T(C.poly), 'eq-mal']);
+            filas.push(['Factor sense arrels racionals: no es descompon més amb les tècniques del curs', T(C.poly), 'eq-mal']);
+            var rr = S.raicesDe(C.poly);
+            if (rr.length) {
+              filas.push(['Les seves arrels reals',
+                rr.map(function (r) { return 'x = ' + r.tex(true); }).join(', \\quad '), 'eq-bien']);
+            }
             return;
           }
           var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
@@ -1079,15 +1086,15 @@
           h += S.tabla(['Arrel', 'Multiplicitat', 'Tipus'],
             Sol.raices.map(function (r) {
               return [K('x = ' + tr(r)), String(r.mult),
-                r.tipo === 'racional' ? 'racional' : 'irracional (d\'un factor de segon grau)'];
+                r.tipo === 'racional' ? 'racional' : 'irracional'];
             }));
         }
         h += S.resultado(K(Sol.raices.length
           ? '\\{' + Sol.raices.map(function (r) { return tr(r); }).join(',\\; ') + '\\}'
           : '\\varnothing'), 'conjunt solució de ' + 'P(x) = 0');
         var suma = Sol.raices.reduce(function (s, r) { return s + r.mult; }, 0);
-        h += '<p class="ap-note">Grau ' + S.pGrado(p) + ', i ' + suma +
-          ' arrels reals comptant multiplicitats. Un polinomi de grau ' + S.pGrado(p) +
+        h += '<p class="ap-note">Grau ' + S.pGrado(p) + '. Arrels reals comptant multiplicitats: ' + suma +
+          '. Un polinomi de grau ' + S.pGrado(p) +
           ' no pot tenir més de ' + S.pGrado(p) + ' arrels.</p>';
         h += rectaPuntos(Sol.raices.map(function (r) {
           return { x: vr(r), tex: tr(r), col: COL.verde };

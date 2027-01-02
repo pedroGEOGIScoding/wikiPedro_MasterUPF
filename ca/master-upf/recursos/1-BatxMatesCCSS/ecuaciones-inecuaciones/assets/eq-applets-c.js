@@ -21,7 +21,7 @@
   if (!window.RE) window.RE = { log: [] };
 
   var COL = S.COL, Conj = S.Conj, RELS = S.RELS, PI = Math.PI;
-  var TXT = { sen: '\\operatorname{sin}', cos: '\\cos', tg: '\\operatorname{tan}' };
+  var TXT = { sen: '\\operatorname{sin}', cos: '\\cos', tg: '\\operatorname{tg}' };
   var FUN = { sen: Math.sin, cos: Math.cos, tg: Math.tan };
 
   /* ==================================================================
@@ -230,7 +230,7 @@
     b += S.line(cx - Rr - 96, cy, cx + Rr + 96, cy, '#607d8b', 2);
     b += S.line(cx, cy + Rr + 74, cx, cy - Rr - 74, '#607d8b', 2);
     b += T(cx + Rr + 78, chico ? cy - 30 : cy - 14, 'eix del cosinus', { size: 17, fill: '#78909c', anchor: 'middle' });
-    b += T(cx + 104, cy - Rr - 56, 'eix del sinus', { size: 17, fill: '#78909c' });
+    b += T(cx + 104, cy - Rr - 62, 'eix del sinus', { size: 17, fill: '#78909c' });
     b += S.circle(cx, cy, Rr, 'none', '#90a4ae', 2.2);
     b += T(cx + Rr + 4, cy + 26, '1', { size: 17, fill: '#78909c' });
     b += T(cx - Rr - 4, cy + 26, '−1', { size: 17, fill: '#78909c' });
@@ -284,7 +284,7 @@
           var yt = cy - Rr * tv;
           b += S.line(cx, cy, cx + Rr, yt, col, 1.8, '4 4');
           b += S.circle(cx + Rr, yt, 8, COL.morado, '#fff', 2.4);
-          b += T(cx + Rr + 78, yt + 6, 'tan = ' + S.etq(tv, 3), { size: 17, fill: COL.morado, weight: '700' });
+          b += T(cx + Rr + 78, yt + 6, 'tg = ' + S.etq(tv, 3), { size: 17, fill: COL.morado, weight: '700' });
         }
       }
       b += S.line(cx, cy, px, py, col, 3.4);
@@ -335,7 +335,7 @@
     var base = Tr.base[0];
     var pasos = [{ rot: 'Equació elemental', tex: TXT[fn] + ' x = ' + valorTex }];
     if (fn === 'tg') {
-      pasos.push({ rot: 'Angle base (arctangent)', tex: '\\alpha = \\operatorname{arctan}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
+      pasos.push({ rot: 'Angle base (arctangent)', tex: '\\alpha = \\operatorname{arctg}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
       pasos.push({ rot: 'La tangent es repeteix cada mitja volta', tex: 'x = ' + S.anguloTex(base) + ' + k\\pi, \\quad k \\in \\mathbb{Z}', clase: 'eq-clave' });
     } else if (fn === 'sen') {
       pasos.push({ rot: 'Angle base (arcsinus)', tex: '\\alpha = \\operatorname{arcsin}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
@@ -355,7 +355,7 @@
     h += '<p><b>Famílies (totes les solucions):</b></p>' + famHTML(Tr);
     h += solsTabla(Tr, fn);
     h += circulo(Tr.enRango.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: i === 0 ? COL.azul : COL.rojo };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: i === 0 ? COL.azul : COL.rojo };
     }), {
       proy: opts.proy !== false, tg: fn === 'tg',
       cap: 'Les solucions del primer gir, marcades sobre la circumferència. Cadascuna n\'arrossega infinites més, ' +
@@ -441,7 +441,7 @@
     h += S.expr('Totes les solucions del primer gir',
       todas.map(function (a) { return S.anguloTex(a); }).join(', \\quad ') || '\\varnothing');
     h += circulo(todas.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
     }), { proy: false, cap: 'Les ' + todas.length + ' solucions de l\'interval $[0,2\\pi)$ sobre la circumferència.' });
     return h;
   }
@@ -534,8 +534,8 @@
             { label: 'cos x = √3/2', apply: function (c) { c.fn.value = 'cos'; c.k.value = 'sqrt3/2'; } },
             { label: 'sin x = −1', apply: function (c) { c.fn.value = 'sen'; c.k.value = '-1'; } },
             { label: 'cos x = 0', apply: function (c) { c.fn.value = 'cos'; c.k.value = '0'; } },
-            { label: 'tan x = 1', apply: function (c) { c.fn.value = 'tg'; c.k.value = '1'; } },
-            { label: 'tan x = −√3', apply: function (c) { c.fn.value = 'tg'; c.k.value = '-sqrt3'; } },
+            { label: 'tg x = 1', apply: function (c) { c.fn.value = 'tg'; c.k.value = '1'; } },
+            { label: 'tg x = −√3', apply: function (c) { c.fn.value = 'tg'; c.k.value = '-sqrt3'; } },
             { label: 'sin x = 2 (impossible)', apply: function (c) { c.fn.value = 'sen'; c.k.value = '2'; } },
             { label: 'cos x = 0,4', apply: function (c) { c.fn.value = 'cos'; c.k.value = '0,4'; } }
           ]
@@ -692,7 +692,7 @@
         h += S.expr('Totes les solucions del primer gir',
           todas.map(function (x) { return S.anguloTex(x); }).join(', \\quad ') || '\\varnothing');
         h += circulo(todas.map(function (x, i) {
-          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
+          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
         }), { proy: false, cap: 'Reunió de les solucions dels dos factors.' });
         return h;
       });
@@ -1171,8 +1171,7 @@
         } else {
           h += S.tabla(['Arrel', 'Multiplicitat', 'Canvia el signe en passar?'],
             T.ceros.map(function (z) {
-              var m = 1;
-              Fz.lineales.forEach(function (L) { if (Math.abs(L.raiz.val() - z.v) < 1e-9) m = L.mult; });
+              var m = S.multiplicidad(p, z.v);
               return [K('x = ' + z.tex), String(m),
                 m % 2 === 1 ? S.badge('sí, canvia', 'si') : S.badge('no, es manté', 'no')];
             }));

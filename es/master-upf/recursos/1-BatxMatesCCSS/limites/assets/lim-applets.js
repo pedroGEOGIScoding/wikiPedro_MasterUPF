@@ -237,7 +237,7 @@
      ================================================================= */
 
   function tokenize(s) {
-    s = String(s).replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3');
+    s = window.mxAlias(s).replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3');
     var t = [], i = 0;
     var names = ['sqrt', 'cbrt', 'abs', 'ln', 'log', 'exp', 'sin', 'sen', 'cos', 'tan', 'pi'];
     while (i < s.length) {
@@ -1415,7 +1415,7 @@
       var src = val(root, 'an'), modo = val(root, 'modo');
       var c = modo === 'pt' ? nv(root, 'c') : 0;
       var f = parse(src);
-      var conN = /n/.test(String(src).replace(/sqrt|cbrt|ln|log|exp|abs|sin|sen|cos|tan|pi/g, ''));
+      var conN = /n/.test(window.mxAlias(src).replace(/sqrt|cbrt|ln|log|exp|abs|sin|sen|cos|tan|pi/g, ''));
       var v = conN ? 'n' : 'x';
       var lim = function (g) {
         if (modo === 'inf') return conN ? limitSeq(g) : limitInf(g, 1);

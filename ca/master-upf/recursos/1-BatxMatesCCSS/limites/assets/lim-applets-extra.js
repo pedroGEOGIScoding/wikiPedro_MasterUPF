@@ -214,7 +214,7 @@
         var hay = [1e3, 1e5, 1e6].some(function (x) { return !isNaN(f(sg * x)); });
         return hay ? limitInf(f, sg) : { v: NaN, kind: 'dom' };
       };
-      var Lp = enInf(1), Lm = enInf(-1), trig = /sin|sen|cos|tan/.test(src);
+      var Lp = enInf(1), Lm = enInf(-1), trig = /sin|cos|tan/.test(window.mxAlias(src));
       var h = step(key('Funció: ') + T('f(x)=' + texify(src)));
       h += tbl(['x', 'f(x)'], [-100000, -1000, -10, 10, 1000, 100000].map(function (x) {
         var y = f(x);
@@ -735,7 +735,7 @@
 
   /* argumentos de las llamadas a una función: tan(...) */
   function argumentos(src, nombre) {
-    var s = src.replace(/\s/g, ''), res = [], re = new RegExp(nombre + '\\(', 'g'), m;
+    var s = window.mxAlias(src).replace(/\s/g, ''), res = [], re = new RegExp(nombre + '\\(', 'g'), m;
     while ((m = re.exec(s))) {
       var d = 1, j = m.index + m[0].length, ini = j;
       for (; j < s.length && d; j++) { if (s[j] === '(') d++; else if (s[j] === ')') d--; }
@@ -848,7 +848,7 @@
         log: ['Les logarítmiques només existeixen on l’argument és positiu.',
               'Resol la inequació «argument més gran que zero», amb desigualtat estricta.']
       }[t];
-      var s = src.replace(/\s/g, '');
+      var s = window.mxAlias(src).replace(/\s/g, '');
       var ok1 = { pol: !/sqrt|cbrt|ln|log|exp|abs|sin|sen|cos|tan|\/\(?[^\d]*x/.test(s), rac: !!(f.rac), raiz: /sqrt/.test(s),
         exp: /exp|e\^|\d\^\(?[^\d]*x/.test(s), log: /ln|log/.test(s) }[t];
       if (!ok1) h += warnStep('La funció escrita no sembla de la família triada: la regla que es mostra és la d’aquella família, però el domini es calcula per a la teva funció.');

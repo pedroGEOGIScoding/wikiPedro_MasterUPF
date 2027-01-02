@@ -1610,7 +1610,7 @@
       if (pGrado(q.poly) !== 2) { irreducibles.push(q); return; }
       var Q = solCuadratica(q.poly[2], q.poly[1], q.poly[0]);
       extra.push({ p: q.poly, mult: q.mult, cuad: Q });
-      Q.raices.forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irracional' }); });
+      Q.raices.forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irrational' }); });
     });
     raices.sort(function (u, v) { return (u.raiz ? u.raiz.val() : u.irr.val()) - (v.raiz ? v.raiz.val() : v.irr.val()); });
     return {

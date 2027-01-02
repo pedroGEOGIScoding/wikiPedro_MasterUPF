@@ -19,6 +19,31 @@
   var LANG = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
   function t(es, ca, en) { return LANG === 'ca' ? ca : LANG === 'en' ? en : es; }
   var COMA = LANG !== 'en';
+
+  /* Notación trigonométrica como en 2.º de Bachillerato:
+     castellano sen, tg, arcsen, arctg · catalán sin, tg, arctg · inglés sin, tan, arctan. */
+  var NOTA = LANG === 'en' ? [] : [[/\\arctan(?![a-zA-Z])/g, '\\operatorname{arctg}'], [/\\tan(?![a-zA-Z])/g, '\\operatorname{tg}']];
+  if (LANG === 'es') NOTA.push([/\\arcsin(?![a-zA-Z])/g, '\\operatorname{arcsen}'], [/\\sin(?![a-zA-Z])/g, '\\operatorname{sen}']);
+  window.mxNota = function (s) {
+    s = String(s);
+    for (var i = 0; i < NOTA.length; i++) s = s.replace(NOTA[i][0], NOTA[i][1]);
+    return s;
+  };
+  if (window.katex && NOTA.length) {
+    ['render', 'renderToString'].forEach(function (k) {
+      var f = window.katex[k];
+      window.katex[k] = function () {
+        var a = Array.prototype.slice.call(arguments);
+        a[0] = window.mxNota(a[0]);
+        return f.apply(window.katex, a);
+      };
+    });
+  }
+  /* Al escribir se admiten las dos notaciones: sen = sin, tg = tan, arctg = atan… */
+  window.mxAlias = function (s) {
+    return String(s).replace(/arcsen|arcsin/gi, 'asin').replace(/arccos/gi, 'acos')
+      .replace(/arctg|arctan/gi, 'atan').replace(/tg/gi, 'tan').replace(/sen/gi, 'sin');
+  };
   var ANCHO = 640;
   var CLIP = 0;
 
@@ -154,7 +179,7 @@
   var NOMBRES = ['asin', 'acos', 'atan', 'sqrt', 'cbrt', 'log2', 'floor', 'round', 'sign',
     'abs', 'exp', 'sin', 'cos', 'tan', 'sen', 'log', 'ln', 'pi', 'e', 'x', 't', 'n'];
   function analiza(src) {
-    var s = String(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/(\d),(\d)/g, '$1.$2'), i = 0;
+    var s = window.mxAlias(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/(\d),(\d)/g, '$1.$2'), i = 0;
     function fin() { throw new Error('expr'); }
     function expr() {
       var v = term();
@@ -527,6 +552,12 @@
       if (w / vb.width >= 0.45) return;
       svg.style.minWidth = Math.ceil(vb.width * 0.45) + 'px';
       svg.parentNode.style.overflowX = 'auto';
+      /* el pie de figura se saca de la zona que se desliza: si no, se movería con el dibujo y se vería cortado */
+      var pie = svg.parentNode.querySelector('.ap-figcap');
+      if (pie && pie.parentNode === svg.parentNode) {
+        pie.classList.add('mx-pie-fuera');
+        svg.parentNode.parentNode.insertBefore(pie, svg.parentNode.nextSibling);
+      }
       svg.parentNode.scrollLeft = (svg.parentNode.scrollWidth - svg.parentNode.clientWidth) / 2;
     });
     Array.prototype.forEach.call((root || document).querySelectorAll('.ap-fig > svg'), despeja);

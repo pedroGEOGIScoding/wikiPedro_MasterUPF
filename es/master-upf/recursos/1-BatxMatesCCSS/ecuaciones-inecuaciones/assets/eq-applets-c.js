@@ -230,7 +230,7 @@
     b += S.line(cx - Rr - 96, cy, cx + Rr + 96, cy, '#607d8b', 2);
     b += S.line(cx, cy + Rr + 74, cx, cy - Rr - 74, '#607d8b', 2);
     b += T(cx + Rr + 78, chico ? cy - 30 : cy - 14, 'eje del coseno', { size: 17, fill: '#78909c', anchor: 'middle' });
-    b += T(cx + 104, cy - Rr - 56, 'eje del seno', { size: 17, fill: '#78909c' });
+    b += T(cx + 104, cy - Rr - 62, 'eje del seno', { size: 17, fill: '#78909c' });
     b += S.circle(cx, cy, Rr, 'none', '#90a4ae', 2.2);
     b += T(cx + Rr + 4, cy + 26, '1', { size: 17, fill: '#78909c' });
     b += T(cx - Rr - 4, cy + 26, '−1', { size: 17, fill: '#78909c' });
@@ -355,7 +355,7 @@
     h += '<p><b>Familias (todas las soluciones):</b></p>' + famHTML(Tr);
     h += solsTabla(Tr, fn);
     h += circulo(Tr.enRango.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: i === 0 ? COL.azul : COL.rojo };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: i === 0 ? COL.azul : COL.rojo };
     }), {
       proy: opts.proy !== false, tg: fn === 'tg',
       cap: 'Las soluciones del primer giro, marcadas sobre la circunferencia. Cada una arrastra infinitas más, ' +
@@ -441,7 +441,7 @@
     h += S.expr('Todas las soluciones del primer giro',
       todas.map(function (a) { return S.anguloTex(a); }).join(', \\quad ') || '\\varnothing');
     h += circulo(todas.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
     }), { proy: false, cap: 'Las ' + todas.length + ' soluciones del intervalo $[0,2\\pi)$ sobre la circunferencia.' });
     return h;
   }
@@ -692,7 +692,7 @@
         h += S.expr('Todas las soluciones del primer giro',
           todas.map(function (x) { return S.anguloTex(x); }).join(', \\quad ') || '\\varnothing');
         h += circulo(todas.map(function (x, i) {
-          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
+          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
         }), { proy: false, cap: 'Reunión de las soluciones de los dos factores.' });
         return h;
       });
@@ -1171,8 +1171,7 @@
         } else {
           h += S.tabla(['Raíz', 'Multiplicidad', '¿Cambia el signo al pasar?'],
             T.ceros.map(function (z) {
-              var m = 1;
-              Fz.lineales.forEach(function (L) { if (Math.abs(L.raiz.val() - z.v) < 1e-9) m = L.mult; });
+              var m = S.multiplicidad(p, z.v);
               return [K('x = ' + z.tex), String(m),
                 m % 2 === 1 ? S.badge('sí, cambia', 'si') : S.badge('no, se mantiene', 'no')];
             }));

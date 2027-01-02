@@ -259,6 +259,7 @@
   };
   Frac.prototype.opuesto = function () { return new Frac(-this.n, this.d); };
   Frac.prototype.cmp = function (o) {
+    if (!(o instanceof Frac)) return -o.cmp(this);
     var a = this.n * o.d, b = o.n * this.d;
     return a < b ? -1 : (a > b ? 1 : 0);
   };
@@ -306,6 +307,12 @@
     return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
   }
   function svgWrap(body, W, H, label, cap) {
+    /* en móvil, un rótulo largo dibujado dentro de la figura queda ilegible: pasa a pie de figura */
+    if (estrecho()) {
+      var pies = [];
+      body = body.replace(/<text [^>]*font-size="1[0-8]"[^>]*>([^<]{36,})<\/text>/g, function (m, s) { pies.push(s); return ''; });
+      if (pies.length) cap = pies.join('<br>') + (cap ? '<br>' + cap : '');
+    }
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
       '<title>' + esc(label) + '</title>' + body + '</svg>' +
@@ -556,7 +563,8 @@
       var lab = document.createElement('label');
       lab.className = 'mx-field';
       var cap = document.createElement('span');
-      cap.textContent = f.label;
+      /* las etiquetas son texto plano: los exponentes se escriben con superíndices */
+      cap.textContent = String(f.label).replace(/\^\{2x\}/g, '²ˣ').replace(/\^\{x\}/g, 'ˣ');
       lab.appendChild(cap);
       var el;
       if (f.type === 'range') {
@@ -994,6 +1002,132 @@
     return { raices: res, resto: q };
   }
 
+  /* ------------------------------------------------------------------
+     Raíces reales que no son racionales. Se dan en forma exacta cuando
+     salen de una ecuación de segundo grado, de xⁿ = c o de una
+     bicuadrada; en los demás casos, aproximadas (terminan en …).
+     ------------------------------------------------------------------ */
+  function Raiz(v, tex) { this.v = v; this.t = tex || null; }
+  Raiz.prototype.val = function () { return this.v; };
+  Raiz.prototype.tex = function () { return this.t || kf(this.v, 4) + '\\ldots'; };
+  Raiz.prototype.txt = function () { return nc(this.v, 4); };
+  Raiz.prototype.aprox = function (d) { return kf(this.v, d == null ? 3 : d); };
+  Raiz.prototype.esRacional = function () { return false; };
+  Raiz.prototype.cmp = function (o) {
+    var w = o.val();
+    return Math.abs(this.v - w) < 1e-9 ? 0 : (this.v < w ? -1 : 1);
+  };
+
+  /* (p + q·√r)/s con enteros: simplifica y escribe la forma exacta */
+  function surd(p, q, r, s) {
+    var f = 1, k;
+    for (k = 2; k * k <= r; k++) while (r % (k * k) === 0) { r /= k * k; f *= k; }
+    q *= f;
+    if (r === 0) q = 0;
+    if (r === 1) { p += q; q = 0; }
+    if (s < 0) { p = -p; q = -q; s = -s; }
+    var g = mcd(p, q, s) || 1;
+    p /= g; q /= g; s /= g;
+    if (q === 0) return new Frac(p, s);
+    var num = (p === 0 ? '' : String(p)) + (q < 0 ? (p === 0 ? '-' : ' - ') : (p === 0 ? '' : ' + ')) +
+      (Math.abs(q) === 1 ? '' : Math.abs(q)) + '\\sqrt{' + r + '}';
+    return new Raiz((p + q * Math.sqrt(r)) / s, s === 1 ? num : '\\dfrac{' + num + '}{' + s + '}');
+  }
+
+  /* Aproximación numérica: entre dos puntos críticos consecutivos el
+     polinomio es monótono y basta con bisecar. c[i] = coeficiente de xⁱ. */
+  function raicesNum(c) {
+    var n = c.length - 1;
+    if (n < 1) return [];
+    if (n === 1) return [-c[0] / c[1]];
+    function ev(x) {
+      var y = 0, e = 0, i;
+      for (i = n; i >= 0; i--) { y = y * x + c[i]; e = e * Math.abs(x) + Math.abs(c[i]); }
+      return Math.abs(y) <= 1e-12 * e ? 0 : y;
+    }
+    var crit = raicesNum(c.slice(1).map(function (a, i) { return a * (i + 1); }));
+    var M = 1 + Math.max.apply(null, c.slice(0, n).map(function (a) { return Math.abs(a / c[n]); }));
+    var pts = [-M].concat(crit.filter(function (t) { return t > -M && t < M; }), [M]);
+    var out = [];
+    function mete(x) { if (!out.length || x - out[out.length - 1] > 1e-7) out.push(x); }
+    for (var j = 0; j + 1 < pts.length; j++) {
+      var a = pts[j], b = pts[j + 1], fa = ev(a), fb = ev(b);
+      if (fa === 0) { mete(a); continue; }
+      if (fa * fb < 0) {
+        for (var k = 0; k < 100; k++) {
+          var m = (a + b) / 2, fm = ev(m);
+          if (fm === 0) { a = b = m; break; }
+          if (fa * fm < 0) b = m; else { a = m; fa = fm; }
+        }
+        mete((a + b) / 2);
+      } else if (fb === 0) mete(b);
+    }
+    return out;
+  }
+
+  /* Raíces reales de un polinomio sin raíces racionales (lo que queda tras Ruffini) */
+  function raicesResto(P) {
+    var g = pGrado(P);
+    if (g < 2) return [];
+    var den = 1n;
+    P.forEach(function (c) { den = den * c.d / bmcd(den, c.d); });
+    var E = pRecorta(P).map(function (c) { return Number(c.n * (den / c.d)); });
+    var soloExtremos = E.slice(1, g).every(function (a) { return a === 0; });
+    var out = [], D;
+    if (g === 2) {
+      D = E[1] * E[1] - 4 * E[2] * E[0];
+      if (D > 0) out = [surd(-E[1], -1, D, 2 * E[2]), surd(-E[1], 1, D, 2 * E[2])];
+    } else if (soloExtremos) {                              /* xⁿ = w */
+      var w = new Frac(-E[0], E[g]), neg = w.n < 0n;
+      if (neg) w = w.opuesto();
+      var r = Math.pow(w.val(), 1 / g), tx = '\\sqrt[' + g + ']{' + w.tex(true) + '}';
+      if (g % 2) out = [new Raiz(neg ? -r : r, (neg ? '-' : '') + tx)];
+      else if (!neg) out = [new Raiz(-r, '-' + tx), new Raiz(r, tx)];
+    } else if (g === 4 && E[1] === 0 && E[3] === 0) {       /* bicuadrada: z = x² */
+      D = E[2] * E[2] - 4 * E[4] * E[0];
+      var zs = D < 0 ? [] : [surd(-E[2], -1, D, 2 * E[4])].concat(D > 0 ? [surd(-E[2], 1, D, 2 * E[4])] : []);
+      zs.forEach(function (z) {
+        if (!(z.val() > 0)) return;
+        if (z instanceof Frac) {
+          out.push(surd(0, -1, Number(z.n * z.d), Number(z.d)), surd(0, 1, Number(z.n * z.d), Number(z.d)));
+        } else {
+          var s = '\\sqrt{' + z.tex() + '}';
+          out.push(new Raiz(-Math.sqrt(z.val()), '-' + s), new Raiz(Math.sqrt(z.val()), s));
+        }
+      });
+    } else {
+      out = raicesNum(E).map(function (v) { return new Raiz(v); });
+    }
+    return out.sort(function (a, b) { return a.val() - b.val(); });
+  }
+
+  /* x⁴ + b·x² + c = (x² − z₁)(x² − z₂) cuando z₁ y z₂ son racionales */
+  function bicuadrada(q) {
+    if (pGrado(q) !== 4 || q[1].n !== 0n || q[3].n !== 0n) return null;
+    var D = q[2].por(q[2]).menos(q[0].por(new Frac(4)));
+    if (D.n < 0n) return null;
+    var rn = BigInt(Math.round(Math.sqrt(Number(D.n)))), rd = BigInt(Math.round(Math.sqrt(Number(D.d))));
+    if (rn * rn !== D.n || rd * rd !== D.d) return null;
+    var s = new Frac(rn, rd), dos = new Frac(2);
+    var z1 = q[2].opuesto().menos(s).entre(dos), z2 = q[2].opuesto().mas(s).entre(dos);
+    function factor(z) { return [z.opuesto(), new Frac(0), new Frac(1)]; }
+    if (z1.cmp(z2) === 0) return [{ poly: factor(z1), mult: 2 }];
+    return [{ poly: factor(z1), mult: 1 }, { poly: factor(z2), mult: 1 }];
+  }
+
+  /* Multiplicidad de la raíz x: cuántas derivadas sucesivas se anulan en ella */
+  function multiplicidad(P, x) {
+    var m = 0, q = P;
+    while (!pEsCero(q)) {
+      var e = 0, i;
+      for (i = q.length - 1; i >= 0; i--) e = e * Math.abs(x) + Math.abs(q[i].val());
+      if (Math.abs(pEvalNum(q, x)) > 1e-9 * e) break;
+      m++;
+      q = pDeriva(q);
+    }
+    return m;
+  }
+
   /* ==================================================================
      6 · factorización completa sobre los racionales
      Devuelve { k, lineales:[{raiz,mult}], cuads:[{poly,mult}], xk, tex }
@@ -1040,7 +1174,7 @@
     if (pGrado(q) >= 2) {
       var l = pLider(q);
       if (!(l.n === 1n && l.d === 1n)) { k = k.por(l); q = pEscala(q, new Frac(l.d, l.n)); }
-      cuads.push({ poly: q, mult: 1 });
+      cuads = bicuadrada(q) || [{ poly: q, mult: 1 }];
       q = UNO();
     } else if (pGrado(q) === 0) {
       k = k.por(q[0]);
@@ -1174,7 +1308,8 @@
   }
   function raicesDe(P) {
     var R2 = raicesRacionales(P);
-    return R2.raices.map(function (r) { return r.raiz; });
+    return R2.raices.map(function (r) { return r.raiz; }).concat(raicesResto(R2.resto))
+      .sort(function (a, b) { return a.val() - b.val(); });
   }
 
   function fraxSuma(A, B, signo) {
@@ -1414,7 +1549,7 @@
   Conj.prototype.tex = function (etqs) {
     if (this.esVacio()) return '\\varnothing';
     if (this.esTodo()) return '\\mathbb{R}';
-    var E = etqs || {};
+    var E = etqs || this.etqs || {};
     function nom(x) { return E[x] != null ? E[x] : numTex(x); }
     return this.t.map(function (i) {
       if (i.a === i.b) return '\\{' + nom(i.a) + '\\}';
@@ -1423,13 +1558,15 @@
   };
   Conj.prototype.desig = function (v) {              /* con desigualdades */
     v = v || 'x';
+    var E = this.etqs || {};
+    function nom(x) { return E[x] != null ? E[x] : numTex(x); }
     if (this.esVacio()) return '\\text{sense solució}';
     if (this.esTodo()) return v + ' \\in \\mathbb{R}';
     return this.t.map(function (i) {
-      if (i.a === i.b) return v + ' = ' + numTex(i.a);
-      if (i.a === -Infinity) return v + (i.bi ? ' \\leq ' : ' < ') + numTex(i.b);
-      if (i.b === Infinity) return v + (i.ai ? ' \\geq ' : ' > ') + numTex(i.a);
-      return numTex(i.a) + (i.ai ? ' \\leq ' : ' < ') + v + (i.bi ? ' \\leq ' : ' < ') + numTex(i.b);
+      if (i.a === i.b) return v + ' = ' + nom(i.a);
+      if (i.a === -Infinity) return v + (i.bi ? ' \\leq ' : ' < ') + nom(i.b);
+      if (i.b === Infinity) return v + (i.ai ? ' \\geq ' : ' > ') + nom(i.a);
+      return nom(i.a) + (i.ai ? ' \\leq ' : ' < ') + v + (i.bi ? ' \\leq ' : ' < ') + nom(i.b);
     }).join(' \\quad\\text{o}\\quad ');
   };
 
@@ -1607,7 +1744,11 @@
     var extra = [];
     var irreducibles = [];
     (F.cuads || []).forEach(function (q) {
-      if (pGrado(q.poly) !== 2) { irreducibles.push(q); return; }
+      if (pGrado(q.poly) !== 2) {
+        irreducibles.push(q);
+        raicesResto(q.poly).forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irracional' }); });
+        return;
+      }
       var Q = solCuadratica(q.poly[2], q.poly[1], q.poly[0]);
       extra.push({ p: q.poly, mult: q.mult, cuad: Q });
       Q.raices.forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irracional' }); });
@@ -1638,7 +1779,7 @@
     var validas = [], descartadas = [];
     S.raices.forEach(function (r) {
       var v = r.raiz ? r.raiz.val() : r.irr.val();
-      var anula = prohibidos.some(function (q) { return Math.abs(q.val() - v) < 1e-12; });
+      var anula = prohibidos.some(function (q) { return Math.abs(q.val() - v) < 1e-9; });
       (anula ? descartadas : validas).push(r);
     });
     return {
@@ -1723,7 +1864,7 @@
   var TRIG_NOT = {
     sen: { tex: '\\operatorname{sin}', f: Math.sin, per: 2 },
     cos: { tex: '\\cos', f: Math.cos, per: 2 },
-    tg: { tex: '\\operatorname{tan}', f: Math.tan, per: 1 }
+    tg: { tex: '\\operatorname{tg}', f: Math.tan, per: 1 }
   };
   /* ángulos notables: valor -> {tex, rad} */
   var NOTABLES = [
@@ -1832,10 +1973,12 @@
         Q.raices.forEach(function (r) { ceros.push({ v: r.val(), tex: r.tex(), tipo: 'cero' }); });
       }
     }
-    (opts.polos || []).forEach(function (q) { ceros.push({ v: q.v, tex: q.tex, tipo: 'polo' }); });
-    ceros = ceros.filter(function (c, i, A) {
-      return A.findIndex(function (d) { return Math.abs(d.v - c.v) < 1e-12; }) === i;
-    }).sort(function (u, v) { return u.v - v.v; });
+    /* un cero del numerador que también anula el denominador es un polo: queda excluido */
+    (opts.polos || []).forEach(function (q) {
+      ceros = ceros.filter(function (c) { return Math.abs(c.v - q.v) > 1e-9; });
+      ceros.push({ v: q.v, tex: q.tex, tipo: 'polo' });
+    });
+    ceros.sort(function (u, v) { return u.v - v.v; });
     var f = opts.f || function (x) { return pEvalNum(p, x); };
     var trozos = [], conj = Conj.vacio();
     for (var i = 0; i <= ceros.length; i++) {
@@ -1844,13 +1987,15 @@
       var m = !isFinite(a) && !isFinite(b) ? 0 : (!isFinite(a) ? b - 1 : (!isFinite(b) ? a + 1 : (a + b) / 2));
       var s = f(m);
       var pos = s > 0;
-      trozos.push({ a: a, b: b, muestra: m, valor: s, signo: pos ? '+' : '−', cumple: Rl.ok(s) });
+      trozos.push({ a: a, b: b, aTex: i === 0 ? null : ceros[i - 1].tex, bTex: i === ceros.length ? null : ceros[i].tex, muestra: m, valor: s, signo: pos ? '+' : '−', cumple: Rl.ok(s) });
       if (Rl.ok(s)) conj = conj.union(Conj.intervalo(a, b, false, false));
     }
     if (Rl.cerrada) {
       ceros.forEach(function (c) { if (c.tipo === 'cero') conj = conj.union(Conj.punto(c.v)); });
     }
     conj = conj.quita(ceros.filter(function (c) { return c.tipo === 'polo'; }).map(function (c) { return c.v; }));
+    conj.etqs = {};
+    ceros.forEach(function (c) { conj.etqs[c.v] = c.tex; });
     return { ceros: ceros, trozos: trozos, conj: conj, rel: rel, grado: g };
   }
   function inecRacional(n, d, rel) {
@@ -1877,8 +2022,8 @@
     return h + '</tr></tbody></table>';
   }
   function intervTex(t) {
-    var a = t.a === -Infinity ? '-\\infty' : numTex(t.a);
-    var b = t.b === Infinity ? '+\\infty' : numTex(t.b);
+    var a = t.a === -Infinity ? '-\\infty' : t.aTex || numTex(t.a);
+    var b = t.b === Infinity ? '+\\infty' : t.bTex || numTex(t.b);
     return '\\left(' + a + ',\\, ' + b + '\\right)';
   }
 
@@ -1979,7 +2124,7 @@
     factorRehacer: factorRehacer, factoresLista: factoresLista,
     factorLinTex: factorLinTex, potTex: potTex, mcdPol: mcdPol, mcmPol: mcmPol,
     Frax: Frax, fraxSimplifica: fraxSimplifica, fraxSuma: fraxSuma,
-    fraxMult: fraxMult, fraxDiv: fraxDiv, raicesDe: raicesDe, notable: notable,
+    fraxMult: fraxMult, fraxDiv: fraxDiv, raicesDe: raicesDe, multiplicidad: multiplicidad, notable: notable,
 
     /* --- capa propia del tema: ecuaciones e inecuaciones --- */
     simplRaiz: simplRaiz, raizTex: raizTex, Irr: Irr, numTex: numTex,

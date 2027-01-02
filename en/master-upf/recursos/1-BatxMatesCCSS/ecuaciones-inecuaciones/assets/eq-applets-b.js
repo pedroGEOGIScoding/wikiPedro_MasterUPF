@@ -71,8 +71,10 @@
     var h = '<div class="eq-cadena">';
     filas.forEach(function (f) {
       if (!f) return;
+      /* si el rótulo lleva una fórmula (empieza en la primera barra invertida), se compone con KaTeX */
+      var m = String(f[0]).match(/^([^\\]*)(\\.*)$/);
       h += '<div class="eq-fila ' + (f[2] || '') + '">' +
-        '<span class="eq-rot">' + S.esc(f[0]) + '</span>' +
+        '<span class="eq-rot">' + (m ? S.esc(m[1]) + K(m[2]) : S.esc(f[0])) + '</span>' +
         '<span class="eq-mat">' + K(f[1]) + '</span></div>';
     });
     return h + '</div>';
@@ -728,7 +730,7 @@
           { txt: '(x²+1)(x−2) = 0', tip: 'a factor with no real roots', set: { p: '(x^2+1)(x-2)', k: 1 } },
           { txt: '3x³−12x = 0', tip: 'common factor and difference of squares', set: { p: '3x^3-12x', k: 1 } },
           { txt: 'x⁴−5x²+4 = 0', tip: 'four linear factors', set: { p: 'x^4-5x^2+4', k: 1 } },
-          { txt: 'x²−3 = 0', tip: 'irrational Factors', set: { p: 'x^2-3', k: 1 } }
+          { txt: 'x²−3 = 0', tip: 'irrational factors', set: { p: 'x^2-3', k: 1 } }
         ])
       ],
       safe(function (v) {
@@ -763,7 +765,7 @@
         });
         Fz.cuads.forEach(function (C) {
           var t = '\\left(' + T(C.poly) + '\\right)';
-          var info = { tex: C.mult === 1 ? t : t + '^{' + C.mult + '}', eq: T(C.poly) + ' = 0', grado: 2 * C.mult };
+          var info = { tex: C.mult === 1 ? t : t + '^{' + C.mult + '}', eq: T(C.poly) + ' = 0', grado: S.pGrado(C.poly) * C.mult };
           if (S.pGrado(C.poly) === 2) {
             var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
             if (Q.tipo === 'none') {
@@ -774,8 +776,8 @@
               info.nota = Q.tipo === 'doble' ? 'a double root' : 'two roots (discriminant ' + S.nc(Q.disc, 0) + ')';
             }
           } else {
-            info.sol = [];
-            info.nota = 'factor of degree ' + S.pGrado(C.poly) + ' no rational roots';
+            info.sol = S.raicesDe(C.poly).map(function (r) { return 'x = ' + r.tex(true); });
+            info.nota = 'factor of degree ' + S.pGrado(C.poly) + ' with no rational roots';
           }
           fac.push(info);
         });
@@ -810,8 +812,8 @@
           ? '\\{' + Sol.raices.map(function (r) { return tr(r); }).join(',\\; ') + '\\}'
           : '\\varnothing'), 'solution set of the whole equation');
         var sumaMult = Sol.raices.reduce(function (s, r) { return s + r.mult; }, 0);
-        h += '<p class="ap-note">Degree ' + S.pGrado(p) + ' and ' + sumaMult +
-          ' real roots counting multiplicity. The degree is the maximum number of solutions: ' +
+        h += '<p class="ap-note">Degree ' + S.pGrado(p) + '. Real roots counting multiplicity: ' + sumaMult +
+          '. The degree is the maximum number of solutions: ' +
           'each quadratic factor without real roots “takes away” two degrees without providing any solution.</p>';
         return h;
       }));
@@ -1053,7 +1055,12 @@
         }
         Fz.cuads.forEach(function (C) {
           if (S.pGrado(C.poly) !== 2) {
-            filas.push(['A factor that cannot be factored', T(C.poly), 'eq-mal']);
+            filas.push(['Factor with no rational roots: it cannot be factorized further with the techniques of this course', T(C.poly), 'eq-mal']);
+            var rr = S.raicesDe(C.poly);
+            if (rr.length) {
+              filas.push(['Its real roots',
+                rr.map(function (r) { return 'x = ' + r.tex(true); }).join(', \\quad '), 'eq-bien']);
+            }
             return;
           }
           var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
@@ -1079,15 +1086,15 @@
           h += S.tabla(['Root', 'Multiplicity', 'Type'],
             Sol.raices.map(function (r) {
               return [K('x = ' + tr(r)), String(r.mult),
-                r.tipo === 'racional' ? 'rational' : 'irrational (from a quadratic factor)'];
+                r.tipo === 'racional' ? 'rational' : 'irrational'];
             }));
         }
         h += S.resultado(K(Sol.raices.length
           ? '\\{' + Sol.raices.map(function (r) { return tr(r); }).join(',\\; ') + '\\}'
           : '\\varnothing'), 'solution set of ' + 'P(x) = 0');
         var suma = Sol.raices.reduce(function (s, r) { return s + r.mult; }, 0);
-        h += '<p class="ap-note">Degree ' + S.pGrado(p) + ', and ' + suma +
-          ' real roots counting multiplicity. A polynomial of degree ' + S.pGrado(p) +
+        h += '<p class="ap-note">Degree ' + S.pGrado(p) + '. Real roots counting multiplicity: ' + suma +
+          '. A polynomial of degree ' + S.pGrado(p) +
           ' cannot have more than ' + S.pGrado(p) + ' roots.</p>';
         h += rectaPuntos(Sol.raices.map(function (r) {
           return { x: vr(r), tex: tr(r), col: COL.verde };

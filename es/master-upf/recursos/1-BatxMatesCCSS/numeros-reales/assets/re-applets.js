@@ -602,6 +602,12 @@
     return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
   }
   function svgWrap(body, W, H, label, cap) {
+    /* en móvil, un rótulo largo dibujado dentro de la figura queda ilegible: pasa a pie de figura */
+    if (estrecho()) {
+      var pies = [];
+      body = body.replace(/<text [^>]*font-size="1[0-8]"[^>]*>([^<]{36,})<\/text>/g, function (m, s) { pies.push(s); return ''; });
+      if (pies.length) cap = pies.join('<br>') + (cap ? '<br>' + cap : '');
+    }
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
       '<title>' + esc(label) + '</title>' + body + '</svg>' +

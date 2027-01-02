@@ -124,12 +124,12 @@
     log: function (v) { return v <= 0 ? NaN : Math.log10(v); },
     log2: function (v) { return v <= 0 ? NaN : Math.log2(v); },
     exp: Math.exp,
-    sin: Math.sin, cos: Math.cos, tan: Math.tan,
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
     floor: Math.floor, round: Math.round, sign: Math.sign
   };
 
   function compile(src) {
-    var s = String(src).replace(/\s+/g, '').replace(/,/g, '.');
+    var s = window.mxAlias(src).replace(/\s+/g, '').replace(/,/g, '.');
     if (!s) throw new Error('the expression is empty.');
     var i = 0;
 

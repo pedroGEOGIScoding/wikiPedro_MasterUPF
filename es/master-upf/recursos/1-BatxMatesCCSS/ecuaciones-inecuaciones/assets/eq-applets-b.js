@@ -71,8 +71,10 @@
     var h = '<div class="eq-cadena">';
     filas.forEach(function (f) {
       if (!f) return;
+      /* si el rótulo lleva una fórmula (empieza en la primera barra invertida), se compone con KaTeX */
+      var m = String(f[0]).match(/^([^\\]*)(\\.*)$/);
       h += '<div class="eq-fila ' + (f[2] || '') + '">' +
-        '<span class="eq-rot">' + S.esc(f[0]) + '</span>' +
+        '<span class="eq-rot">' + (m ? S.esc(m[1]) + K(m[2]) : S.esc(f[0])) + '</span>' +
         '<span class="eq-mat">' + K(f[1]) + '</span></div>';
     });
     return h + '</div>';
@@ -763,7 +765,7 @@
         });
         Fz.cuads.forEach(function (C) {
           var t = '\\left(' + T(C.poly) + '\\right)';
-          var info = { tex: C.mult === 1 ? t : t + '^{' + C.mult + '}', eq: T(C.poly) + ' = 0', grado: 2 * C.mult };
+          var info = { tex: C.mult === 1 ? t : t + '^{' + C.mult + '}', eq: T(C.poly) + ' = 0', grado: S.pGrado(C.poly) * C.mult };
           if (S.pGrado(C.poly) === 2) {
             var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
             if (Q.tipo === 'ninguna') {
@@ -774,7 +776,7 @@
               info.nota = Q.tipo === 'doble' ? 'una raíz doble' : 'dos raíces (discriminante ' + S.nc(Q.disc, 0) + ')';
             }
           } else {
-            info.sol = [];
+            info.sol = S.raicesDe(C.poly).map(function (r) { return 'x = ' + r.tex(true); });
             info.nota = 'factor de grado ' + S.pGrado(C.poly) + ' sin raíces racionales';
           }
           fac.push(info);
@@ -810,8 +812,8 @@
           ? '\\{' + Sol.raices.map(function (r) { return tr(r); }).join(',\\; ') + '\\}'
           : '\\varnothing'), 'conjunto solución de la ecuación completa');
         var sumaMult = Sol.raices.reduce(function (s, r) { return s + r.mult; }, 0);
-        h += '<p class="ap-note">Grado ' + S.pGrado(p) + ' y ' + sumaMult +
-          ' raíces reales contando multiplicidades. El grado es el número máximo de soluciones: ' +
+        h += '<p class="ap-note">Grado ' + S.pGrado(p) + '. Raíces reales contando multiplicidades: ' + sumaMult +
+          '. El grado es el número máximo de soluciones: ' +
           'cada factor cuadrático sin raíces reales «se lleva» dos unidades de grado sin aportar ninguna solución.</p>';
         return h;
       }));
@@ -1053,7 +1055,12 @@
         }
         Fz.cuads.forEach(function (C) {
           if (S.pGrado(C.poly) !== 2) {
-            filas.push(['Factor que no se deja factorizar', T(C.poly), 'eq-mal']);
+            filas.push(['Factor sin raíces racionales: no se descompone más con las técnicas del curso', T(C.poly), 'eq-mal']);
+            var rr = S.raicesDe(C.poly);
+            if (rr.length) {
+              filas.push(['Sus raíces reales',
+                rr.map(function (r) { return 'x = ' + r.tex(true); }).join(', \\quad '), 'eq-bien']);
+            }
             return;
           }
           var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
@@ -1079,15 +1086,15 @@
           h += S.tabla(['Raíz', 'Multiplicidad', 'Tipo'],
             Sol.raices.map(function (r) {
               return [K('x = ' + tr(r)), String(r.mult),
-                r.tipo === 'racional' ? 'racional' : 'irracional (de un factor de segundo grado)'];
+                r.tipo === 'racional' ? 'racional' : 'irracional'];
             }));
         }
         h += S.resultado(K(Sol.raices.length
           ? '\\{' + Sol.raices.map(function (r) { return tr(r); }).join(',\\; ') + '\\}'
           : '\\varnothing'), 'conjunto solución de ' + 'P(x) = 0');
         var suma = Sol.raices.reduce(function (s, r) { return s + r.mult; }, 0);
-        h += '<p class="ap-note">Grado ' + S.pGrado(p) + ', y ' + suma +
-          ' raíces reales contando multiplicidades. Un polinomio de grado ' + S.pGrado(p) +
+        h += '<p class="ap-note">Grado ' + S.pGrado(p) + '. Raíces reales contando multiplicidades: ' + suma +
+          '. Un polinomio de grado ' + S.pGrado(p) +
           ' no puede tener más de ' + S.pGrado(p) + ' raíces.</p>';
         h += rectaPuntos(Sol.raices.map(function (r) {
           return { x: vr(r), tex: tr(r), col: COL.verde };

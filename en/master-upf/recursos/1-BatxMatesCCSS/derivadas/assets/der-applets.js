@@ -116,7 +116,7 @@
 
   /* Limpia notación KaTeX en las etiquetas de los SVG. */
   function plain(s) {
-    return String(s)
+    return window.mxNota(s)
       .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
       .replace(/\\left|\\right/g, '')
       .replace(/\{,\}/g, ',')
@@ -219,7 +219,7 @@
   /* ---------- analizador lexico ---------- */
 
   function tokenize(src) {
-    var s = String(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*')
+    var s = window.mxAlias(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*')
       .replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/√\(/g, 'sqrt(');
     /* La coma decimal se admite, pero solo entre digitos. */
     s = s.replace(/(\d),(\d)/g, '$1.$2');
@@ -985,7 +985,7 @@
     'Powers with <code>^</code>: <code>x^2</code>, <code>x^3-2x</code>. ' +
     'Roots with <code>sqrt(x)</code>. Quotients with <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
     'It also accepts <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
-    '<code>sin(x)</code> (or <code>sen(x)</code>), <code>cos(x)</code>, <code>tan(x)</code>, and the constants <code>pi</code> and <code>e</code>.',
+    '<code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>, and the constants <code>pi</code> and <code>e</code>.',
     'If you mix a letter with a function, enter the asterisk: <code>x*sin(x)</code>, not <code>xsin(x)</code>.'
   ];
 

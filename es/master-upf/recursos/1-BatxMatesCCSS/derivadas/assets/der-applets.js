@@ -116,7 +116,7 @@
 
   /* Limpia notación KaTeX en las etiquetas de los SVG. */
   function plain(s) {
-    return String(s)
+    return window.mxNota(s)
       .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
       .replace(/\\left|\\right/g, '')
       .replace(/\{,\}/g, ',')
@@ -219,7 +219,7 @@
   /* ---------- analizador lexico ---------- */
 
   function tokenize(src) {
-    var s = String(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*')
+    var s = window.mxAlias(src).replace(/\s+/g, '').replace(/−/g, '-').replace(/[·×]/g, '*')
       .replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/√\(/g, 'sqrt(');
     /* La coma decimal se admite, pero solo entre digitos. */
     s = s.replace(/(\d),(\d)/g, '$1.$2');
@@ -307,7 +307,7 @@
           need(')');
           return fnode(q.v, arg);
         }
-        throw new Error('no reconozco «' + q.v + '». Escribe la variable como x y usa * para multiplicar, por ejemplo x*sin(x).');
+        throw new Error('no reconozco «' + q.v + '». Escribe la variable como x y usa * para multiplicar, por ejemplo x*sen(x).');
       }
       throw new Error('no esperaba «' + q.t + '» aquí.');
     }
@@ -985,8 +985,8 @@
     'Potencias con <code>^</code>: <code>x^2</code>, <code>x^3-2x</code>. ' +
     'Raíces con <code>sqrt(x)</code>. Cocientes con <code>/</code>: <code>1/x</code>, <code>(x+1)/(x-2)</code>.',
     'También admite <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, ' +
-    '<code>sin(x)</code> (o <code>sen(x)</code>), <code>cos(x)</code>, <code>tan(x)</code>, y las constantes <code>pi</code> y <code>e</code>.',
-    'Si mezclas una letra con una función, pon el asterisco: <code>x*sin(x)</code>, no <code>xsin(x)</code>.'
+    '<code>sen(x)</code> (o <code>sin(x)</code>), <code>cos(x)</code>, <code>tg(x)</code> (o <code>tan(x)</code>), y las constantes <code>pi</code> y <code>e</code>.',
+    'Si mezclas una letra con una función, pon el asterisco: <code>x*sen(x)</code>, no <code>xsen(x)</code>.'
   ];
 
   function intervalo(u, v) { return '(' + nt(u) + ',\\ ' + nt(v) + ')'; }
@@ -1487,7 +1487,7 @@
       'Mueve el deslizador de ' + T('h') + ' y observa cómo la secante gira hasta apoyarse en la curva.',
       'Empieza con <code>x^2</code> en <code>a = 1</code>. Con ' + T('h=1') + ' la secante tiene pendiente ' +
       T('3') + '; al reducir ' + T('h') + ' se acerca a ' + T('2') + ', que es ' + T("f'(1)") + '.',
-      'Prueba con <code>sin(x)</code> en <code>a = 0</code>: la pendiente tiende a ' + T('1') + '. Sorprendente y cierto.',
+      'Prueba con <code>sen(x)</code> en <code>a = 0</code>: la pendiente tiende a ' + T('1') + '. Sorprendente y cierto.',
       'Ponle a ' + T('h') + ' un valor negativo: la secante llega desde el otro lado y acaba en la misma recta. Eso es que el límite existe.',
       'Pregunta: ¿puede la tangente volver a cortar la curva? Prueba <code>x^3-3x</code> en <code>a = 1</code>: la tangente es ' +
       T('y=-2') + ' y corta otra vez a la curva en ' + T('x=-2') + ' (compruébalo: ' + T('f(-2)=-2') + ').'

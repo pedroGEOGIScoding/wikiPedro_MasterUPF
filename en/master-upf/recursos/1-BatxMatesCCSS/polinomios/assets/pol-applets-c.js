@@ -165,11 +165,13 @@
     return '\\dfrac{' + S.factorizaTexPol(fn) + '}{' + S.factorizaTexPol(fd) + '}';
   }
 
+  function enMayuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
   /* Lista de restricciones del dominio en TeX */
   function restrTex(lista) {
     if (!lista.length) return 'no real value makes the denominator zero: the domain is all of $\\mathbb{R}$.';
-    return 'we must exclude ' + lista.map(function (r) {
-      return K('x \\neq ' + r.tex(true));
+    return 'we must exclude ' + lista.slice().sort(function (a, b) { return a.val() - b.val(); }).map(function (r) {
+      return K('x = ' + r.tex(true));
     }).join(', ') + '.';
   }
 
@@ -246,7 +248,10 @@
 
         /* paso 5 · lo que queda */
         n++;
-        if (F.cuads.length) {
+        if (F.cuads.length > 1 || (F.cuads.length && F.cuads[0].mult > 1)) {
+          h += S.paso(n, 'A degree-4 factor with no rational roots remains, but it is biquadratic: the substitution $z=x^{2}$ splits it into ' +
+            K(F.cuads.map(function (C) { return S.potTex('(' + T(C.poly) + ')', C.mult); }).join('')) + '.');
+        } else if (F.cuads.length) {
           var q = F.cuads[0].poly;
           if (S.pGrado(q) === 2) {
             var D = discri(q);
@@ -474,21 +479,11 @@
         if (S.pEsCero(p) || S.pGrado(p) === 0)
           return '<div class="mx-info">Write a polynomial of degree 1 or higher: a constant has the same sign throughout the line.</div>';
         var F = S.factorizaPol(p);
-        var pendiente = false;
-        F.cuads.forEach(function (C) { if (S.pGrado(C.poly) > 2) pendiente = true; });
-        var raices = [];
-        if (F.xk) raices.push({ x: 0, tex: '0', mult: F.xk });
-        F.lineales.forEach(function (L) { raices.push({ x: L.raiz.val(), tex: L.raiz.tex(true), mult: L.mult }); });
-        F.cuads.forEach(function (C) {
-          if (S.pGrado(C.poly) === 2) raicesCuad(C.poly).forEach(function (r) {
-            raices.push({ x: r, tex: S.kf(r, 3), mult: 1, aprox: true });
-          });
+        var raices = S.raicesDe(p).map(function (r) {
+          return { x: r.val(), tex: r.tex(true), mult: S.multiplicidad(p, r.val()) };
         });
-        raices.sort(function (a, b) { return a.x - b.x; });
 
         var h = S.expr('Factorization', T(p) + ' = ' + S.factorizaTexPol(F));
-        if (pendiente) h += '<div class="mx-info">A factor of degree greater than 2 with no rational roots remains: ' +
-          'the study of the sign that follows only takes into account the roots that the applet knows how to calculate.</div>';
 
         var min, max;
         if (!raices.length) { min = -3; max = 3; }
@@ -506,7 +501,7 @@
           var pos = val > 0;
           tramos.push({ a: a, b: b, col: pos ? 'rgba(46,125,50,.26)' : 'rgba(198,40,40,.24)', alto: 22 });
           filas.push([
-            K('\\left(' + (i === 0 ? '-\\infty' : S.kf(a, 3)) + ',\\; ' + (i === cortes.length - 2 ? '+\\infty' : S.kf(b, 3)) + '\\right)'),
+            K('\\left(' + (i === 0 ? '-\\infty' : raices[i - 1].tex) + ',\\; ' + (i === cortes.length - 2 ? '+\\infty' : raices[i].tex) + '\\right)'),
             K('P\\left(' + S.kf(med, 2) + '\\right) = ' + S.kf(val, 3)),
             pos ? S.badge('P(x) > 0', 'si') : S.badge('P(x) < 0', 'no')
           ]);
@@ -517,7 +512,7 @@
           dec: 0,
           titulo: 'Sign of P(x) on the number line',
           tramos: tramos,
-          puntos: raices.map(function (r) { return { x: r.x, tex: 'x = ' + (r.aprox ? r.tex : r.tex), hueco: false, col: COL.azulOsc }; }),
+          puntos: raices.map(function (r) { return { x: r.x, tex: 'x = ' + r.tex, hueco: false, col: COL.azulOsc }; }),
           label: 'Number line with the roots and the sign of each interval',
           cap: 'Green: the polynomial is positive. Red: it is negative. The blue dots are the roots, where it equals 0.'
         });
@@ -572,7 +567,7 @@
             else {
               var rr = raicesCuad(C.poly);
               filas.push([K(T(C.poly) + ' = 0'),
-              rr.map(function (r) { return K('x \\approx ' + S.kf(r, 4)); }).join(' and '), '—']);
+              rr.map(function (r) { return K('x \\approx ' + S.kf(r, 4)); }).join(' and '), String(C.mult)]);
             }
           } else {
             filas.push([K(T(C.poly) + ' = 0'), 'it cannot be solved with the techniques of this course', '—']);
@@ -633,11 +628,13 @@
           : 'The GCD of numerator and denominator is a constant: the fraction is already fully simplified.');
         h += S.expr('Simplified fraction', Fx.tex() + ' = ' + res.frax.tex());
         var nuevas = S.raicesDe(res.frax.d);
-        h += '<div class="ap-card"><b>Domain.</b> The initial fraction is defined except at ' +
-          (res.restricciones.length ? res.restricciones.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'no point') +
-          '. The simplified fraction is only undefined at ' +
-          (nuevas.length ? nuevas.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'no point') +
-          ', but the two expressions are equal <b>only</b> where both are defined: the canceled values remain outside the domain.</div>';
+        var lista = function (rs) { return rs.map(function (r) { return K('x = ' + r.tex(true)); }).join(', '); };
+        h += '<div class="ap-card"><b>Domain.</b> ' + (!res.restricciones.length
+          ? 'No real value makes the denominator zero: both fractions are defined on all of $\\mathbb{R}$.'
+          : 'The original fraction is not defined at ' + lista(res.restricciones) + '. ' +
+            (nuevas.length ? 'The simplified fraction is only undefined at ' + lista(nuevas)
+              : 'The simplified fraction is defined on all of $\\mathbb{R}$') +
+            ', but the two expressions are equal <b>only</b> where both are defined: the canceled values remain outside the domain.') + '</div>';
         if (S.pGrado(res.frax.d) === 0) h += '<div class="mx-info">After simplifying, the denominator is a constant: the fraction is actually a polynomial (except at the excluded points).</div>';
         return h;
       }));
@@ -821,7 +818,7 @@
         var lista = {};
         S.raicesDe(A.d).concat(S.raicesDe(B.d)).forEach(function (r) { lista[r.txt()] = r; });
         if (divide) S.raicesDe(B.n).forEach(function (r) { lista[r.txt()] = r; });
-        h += '<div class="ap-card"><b>Domain.</b> ' + restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; })) +
+        h += '<div class="ap-card"><b>Domain.</b> ' + enMayuscula(restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; }))) +
           (divide ? ' In a division we must also exclude the values that make the <b>numerator</b> of the second fraction zero, because that numerator moves to the denominator.' : '') +
           '</div>';
         return h;
@@ -871,7 +868,7 @@
         [A.d, B2.d, C2.d, C2.n, arriba.comun].forEach(function (p2) {
           S.raicesDe(p2).forEach(function (r) { lista[r.txt()] = r; });
         });
-        h += '<div class="ap-card"><b>Domain.</b> ' + restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; })) +
+        h += '<div class="ap-card"><b>Domain.</b> ' + enMayuscula(restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; }))) +
           ' In a two-story fraction you have to watch the denominators at all three levels, including the numerator ' +
           'of the bottom fraction, which ends up at the very bottom.</div>';
         h += '<p class="ap-note">Trick: you can also multiply the numerator and denominator of the large fraction by the ' +

@@ -229,7 +229,7 @@
       'no se acaban nunca, solo cambian de exponente.',
       'Prueba <code>exp(x)</code> y <code>3exp(x)</code>: las funciones ' + T('k\\,e^{x}') + ' son las únicas que no cambian al derivar, ' +
       'por eso es tan importante en matemáticas financieras.',
-      'Prueba <code>sin(x)</code>: las derivadas se repiten con periodo cuatro.'
+      'Prueba <code>sen(x)</code>: las derivadas se repiten con periodo cuatro.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^3') +
       row(mini('a', 'evaluar en x =', 2, 0.5) + mini('k', 'cuántas derivadas', 4, 1))
@@ -392,7 +392,7 @@
 
       /* comprobacion numerica cuando la familia se puede escribir en el parser */
       var src = { 0: '5', 1: 'x', 2: 'x^5', 3: 'sqrt(x)', 4: '1/x', 5: '5^x', 6: 'exp(x)',
-        7: 'log(x)', 8: 'ln(x)', 9: 'sin(x)', 10: 'cos(x)', 11: 'tan(x)',
+        7: 'log(x)', 8: 'ln(x)', 9: 'sen(x)', 10: 'cos(x)', 11: 'tg(x)',
         12: 'asin(x)', 13: 'acos(x)', 14: 'atan(x)' }[k];
       if (src) {
         try {
@@ -617,8 +617,8 @@
 
   var BANCO = [
     'x^7', '4x^3', 'x^2-5x+2', 'sqrt(x)', '1/x', '3/x^2', 'x^5-x', '2x^4+3x^2-7',
-    'exp(x)', '5^x', 'ln(x)', 'log(x)', 'sin(x)', 'cos(x)', 'tan(x)',
-    '3sin(x)', 'x+cos(x)', '2exp(x)-x^2', 'sqrt(x)+1/x', 'x^3-3x+ln(x)'
+    'exp(x)', '5^x', 'ln(x)', 'log(x)', 'sen(x)', 'cos(x)', 'tg(x)',
+    '3sen(x)', 'x+cos(x)', '2exp(x)-x^2', 'sqrt(x)+1/x', 'x^3-3x+ln(x)'
   ];
 
   reg('entrenador', function (node) {
@@ -722,7 +722,7 @@
       'Empieza con <code>x</code> y <code>cos(x)</code>: sale ' + T('\\cos x-x\\sin x') +
       '. Es el ejemplo resuelto 12a del libro.',
       'Prueba <code>x^2+1</code> y <code>ln(x)</code>: sale ' + T('2x\\ln x+x+\\dfrac{1}{x}') + '.',
-      'Prueba <code>exp(x)</code> y <code>sin(x)</code>, y luego <code>sin(x)</code> y <code>cos(x)</code>.'
+      'Prueba <code>exp(x)</code> y <code>sen(x)</code>, y luego <code>sen(x)</code> y <code>cos(x)</code>.'
     ].concat(SINTAXIS),
       rowText('f', 'primer factor f(x) =', 'x') +
       rowText('g', 'segundo factor g(x) =', 'cos(x)') +
@@ -1013,18 +1013,18 @@
       'Antes de derivar hay que ' + key('leer') + ' la función: saber cuál es la principal y cuál su argumento. ' +
       'Este applet la desmonta por ti.',
       'Empieza con <code>cos(x^2)</code>: dos capas, coseno por fuera y cuadrado por dentro.',
-      'Prueba <code>sqrt(sin(x))</code>: raíz por fuera, seno por dentro.',
-      'Prueba <code>ln(sin(x)^2)</code>: ' + key('tres') + ' capas. Es el ejemplo 6.16 de los apuntes de teoría.',
+      'Prueba <code>sqrt(sen(x))</code>: raíz por fuera, seno por dentro.',
+      'Prueba <code>ln(sen(x)^2)</code>: ' + key('tres') + ' capas. Es el ejemplo 6.16 de los apuntes de teoría.',
       'Prueba <code>(x^3-2x)^4</code>: la capa externa es una potencia, no una función con nombre.',
       'Ojo con la diferencia: <code>cos(x)*ln(x)</code> es un ' + key('producto') +
       ', y <code>cos(ln(x))</code> es una ' + key('composición') + '. No se derivan igual.'
     ].concat(SINTAXIS),
-      rowText('f', 'f(x) =', 'ln(sin(x)^2)') +
+      rowText('f', 'f(x) =', 'ln(sen(x)^2)') +
       row(mini('a', 'evaluar en x =', 1, 0.25))
     );
 
     live(node, out, function () {
-      var F = readF(node, 'f', 'ln(sin(x)^2)');
+      var F = readF(node, 'f', 'ln(sen(x)^2)');
       var a = readN(node, 'a', 1);
       var K = capas(F.ast);
 
@@ -1072,7 +1072,7 @@
       ' en el exponente. No hay regla directa que merezca memorizarse: se toman logaritmos.',
       'El procedimiento tiene cinco pasos, y el applet los muestra todos con tus funciones.',
       'Empieza con base <code>2x</code> y exponente <code>x+5</code>: es el ejemplo 6.18 de los apuntes.',
-      'Prueba base <code>sin(x)</code> y exponente <code>x^3-2</code>, el ejemplo 6.19.',
+      'Prueba base <code>sen(x)</code> y exponente <code>x^3-2</code>, el ejemplo 6.19.',
       'Prueba base <code>x</code> y exponente <code>x</code>: la famosa ' + T('x^{x}') +
       ', cuya derivada es ' + T('x^{x}\\left(\\ln x+1\\right)') + '.',
       'La ventaja no es la fórmula: es que convierte una potencia complicada en un ' + key('producto') +
@@ -1136,7 +1136,7 @@
       'Con las mismas dos funciones se pueden formar cosas muy distintas. Este applet las pone lado a lado.',
       'Empieza con <code>cos(x)</code> y <code>ln(x)</code>. El producto es ' + T('\\cos x\\cdot\\ln x') +
       '; la composición es ' + T('\\cos\\left(\\ln x\\right)') + '. Ni las funciones ni las derivadas se parecen.',
-      'Prueba <code>x^2</code> y <code>sin(x)</code>: producto ' + T('x^{2}\\sin x') +
+      'Prueba <code>x^2</code> y <code>sen(x)</code>: producto ' + T('x^{2}\\sin x') +
       ', composición ' + T('\\sin^{2}x') + ' en un orden y ' + T('\\sin x^{2}') + ' en el otro. Tres cosas distintas.',
       'Fíjate en la fila de valores numéricos: es la prueba más difícil de discutir.',
       'La confusión entre producto y composición es, con diferencia, el error más caro de este tema, ' +
