@@ -310,7 +310,7 @@
           { txt: '1/x + 1/(x+1) = 1/2', tip: 'joint work', set: { n1: '1', d1: 'x', n2: '1', d2: 'x+1', n3: '1', d3: '2' } },
           { txt: '1/(x−1) + 1/(x+1) = 2/(x²−1)', tip: 'LCM with repeated factors', set: { n1: '1', d1: 'x-1', n2: '1', d2: 'x+1', n3: '2', d3: 'x^2-1' } },
           { txt: 'x/(x−2) + 1/(x+2) = 8/(x²−4)', tip: 'an extraneous solution appears', set: { n1: 'x', d1: 'x-2', n2: '1', d2: 'x+2', n3: '8', d3: 'x^2-4' } },
-          { txt: '3/(x+2) + 0 = 1/(x−1)', tip: 'two simple fractions', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
+          { txt: '3/(x+2) = 1/(x−1)', tip: 'two simple fractions', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
           { txt: '1/x + 1/(x−3) = 0', tip: 'zero right-hand side', set: { n1: '1', d1: 'x', n2: '1', d2: 'x-3', n3: '0', d3: '1' } }
         ])
       ],
@@ -503,7 +503,7 @@
             }),
             label: 'Graph of the radicand and of the square of the right-hand side',
             cap: 'Squared equation: the intersections of ' + K('A(x)') + ' with ' + K('B(x)^2') +
-              ' are more numerous. The red points are intersections in this second graph that are not in the first one: false solutions.'
+              ' may be more numerous. The red points, if there are any, are intersections of this second graph that are not intersections of the first one: false solutions.'
           });
         }
         return h;
@@ -525,9 +525,10 @@
           { txt: '√(x²−x+1) = 2x+1', tip: 'one valid, one false', set: { a: 'x^2-x+1', b: '2x+1' } },
           { txt: '√(2x−3) = x−1', tip: 'double solution', set: { a: '2x-3', b: 'x-1' } },
           { txt: '√(x+7) = x+1', tip: 'the classic one with a false solution', set: { a: 'x+7', b: 'x+1' } },
+          { txt: '√(3x−2) = x', tip: 'both roots are valid', set: { a: '3x-2', b: 'x' } },
           { txt: '√(2x+3) = x', tip: 'x = 3', set: { a: '2x+3', b: 'x' } },
           { txt: '√(x−1) = −2', tip: 'impossible: a root is never negative', set: { a: 'x-1', b: '-2' } },
-          { txt: '√(3x+1) = 4', tip: 'inmediata', set: { a: '3x+1', b: '4' } },
+          { txt: '√(3x+1) = 4', tip: 'immediate', set: { a: '3x+1', b: '4' } },
           { txt: '√(x²+9) = x+1', tip: 'degree 2 that cancels out', set: { a: 'x^2+9', b: 'x+1' } }
         ])
       ],
@@ -1012,7 +1013,7 @@
         { id: 'modo', label: 'How the factors are written', type: 'select', value: 'normal',
           options: [{ value: 'normal', label: 'monic: (x − p/q)' }, { value: 'entera', label: 'integer: (qx − p)' }] },
         chips([
-          { txt: 'x⁴−x³−7x²+13x−6', tip: 'double root and quadratic factor', set: { p: 'x^4-x^3-7x^2+13x-6' } },
+          { txt: 'x⁴−x³−7x²+13x−6', tip: 'includes a double root', set: { p: 'x^4-x^3-7x^2+13x-6' } },
           { txt: '2x³−3x²−3x+2', tip: 'fractional root', set: { p: '2x^3-3x^2-3x+2' } },
           { txt: 'x⁵−x³', tip: 'common factor x³', set: { p: 'x^5-x^3' } },
           { txt: 'x⁴−16', tip: 'difference of squares twice', set: { p: 'x^4-16' } },
@@ -1115,7 +1116,7 @@
           { txt: 'base 10 · x = 1000', tip: 'common logarithms', set: { b: '10', x: '1000', y: '100', p: '2' } },
           { txt: 'base e · x = 7.389', tip: 'natural logarithms', set: { b: '2.718281828', x: '7.389056', y: '2.718282', p: '2' } },
           { txt: 'base 3 · x = 81 · y = 9', tip: 'exact quotient', set: { b: '3', x: '81', y: '9', p: '-2' } },
-          { txt: 'base 0.5 · x = 8', tip: 'base less than 1: negative logarithms', set: { b: '0.5', x: '8', y: '2', p: '3' } },
+          { txt: 'base 0.5 · x = 8', tip: 'base below 1: both come out negative', set: { b: '0.5', x: '8', y: '2', p: '3' } },
           { txt: 'base 2 · x = 5 · y = 7', tip: 'inexact values', set: { b: '2', x: '5', y: '7', p: '0.5' } }
         ])
       ],
@@ -1182,21 +1183,23 @@
      ================================================================== */
   R.logResolutor = function (node) {
     S.shell(node, 'Logarithmic equation: domain and discarded solutions',
-      'Two modes. In <b>definition</b> mode it solves ' + K('\\log_a A(x) = c') + '; in <b>equality</b> mode it solves ' +
+      'Three modes. In <b>definition</b> mode it solves ' + K('\\log_a A(x) = c') + '; in <b>sum</b> mode it solves ' +
+      K('\\log_a A(x) + \\log_a B(x) = c') + '; in <b>equality</b> mode it solves ' +
       K('\\log_a A(x) = \\log_a B(x)') + '. Write the arguments without spaces: <code>x-3</code>, ' +
-      '<code>x(x-3)</code>, <code>x^2-1</code>, <code>3x+3</code>. The base and the value are integers.',
+      '<code>x^2-3x</code>, <code>x^2-1</code>, <code>3x+3</code>. The base and the value are integers.',
       [
         { id: 'modo', label: 'Method', type: 'select', value: 'def',
           options: [{ value: 'def', label: 'definition: log_a A(x) = c' },
+            { value: 'suma', label: 'sum of logarithms: log_a A(x) + log_a B(x) = c' },
             { value: 'igual', label: 'equate arguments: log_a A(x) = log_a B(x)' }] },
         { id: 'b', label: 'Base a', type: 'number', value: 10, min: 2, max: 20, step: 1, ancho: '7rem' },
         { id: 'a1', label: 'Argument A(x)', type: 'text', value: 'x-3', ancho: '13rem' },
-        { id: 'c', label: 'Value c (definition mode)', type: 'number', value: 2, min: -6, max: 8, step: 1, ancho: '9rem' },
-        { id: 'a2', label: 'Argument B(x) (equality mode)', type: 'text', value: '3x+3', ancho: '13rem' },
+        { id: 'c', label: 'Value c (definition and sum modes)', type: 'number', value: 2, min: -6, max: 8, step: 1, ancho: '9rem' },
+        { id: 'a2', label: 'Argument B(x) (sum and equality modes)', type: 'text', value: '3x+3', ancho: '13rem' },
         chips([
           { txt: 'log(x−3) = 2', tip: 'definition, base 10', set: { modo: 'def', b: 10, a1: 'x-3', c: 2 } },
           { txt: 'log₂(x²−3x) = 2', tip: 'two valid solutions', set: { modo: 'def', b: 2, a1: 'x^2-3x', c: 2 } },
-          { txt: 'log x + log(x−3) = 1', tip: 'reduced to log(x(x−3)) = 1', set: { modo: 'def', b: 10, a1: 'x(x-3)', c: 1 } },
+          { txt: 'log x + log(x−3) = 1', tip: 'sum of logarithms: we need x > 0 and x − 3 > 0', set: { modo: 'suma', b: 10, a1: 'x', a2: 'x-3', c: 1 } },
           { txt: 'log₃(x+2) = −1', tip: 'negative value of logarithm', set: { modo: 'def', b: 3, a1: 'x+2', c: -1 } },
           { txt: 'log(x²−1) = log(3x+3)', tip: 'one solution is discarded', set: { modo: 'igual', b: 10, a1: 'x^2-1', a2: '3x+3' } },
           { txt: 'log₂(x²) = log₂(4x)', tip: 'x = 0 is outside the domain', set: { modo: 'igual', b: 2, a1: 'x^2', a2: '4x' } },
@@ -1253,6 +1256,57 @@
           return h;
         }
 
+        if (v.modo === 'suma') {
+          var B2 = S.parsePol(v.a2, 'x', 'the argument B(x)');
+          var c2 = S.entero(v.c, -6, 8, 'The value c');
+          var pot2 = BigInt(b) ** BigInt(Math.abs(c2));
+          var val2 = c2 < 0 ? new F(1n, pot2) : new F(pot2);
+          var P2 = S.pResta(S.pMult(A, B2), S.pDe([val2]));
+          var par = function (p) {
+            var t = T(p);
+            return /^-|.[+\-]/.test(t) ? '\\left(' + t + '\\right)' : t;
+          };
+          var prod = par(A) + ' \\cdot ' + par(B2);
+          h += S.expr('Equation', '\\log_{' + b + '}\\left(' + T(A) + '\\right) + \\log_{' + b + '}\\left(' + T(B2) + '\\right) = ' + c2);
+          h += cadena([
+            ['Domain: both arguments must be positive', T(A) + ' > 0 \\;\\text{ and }\\; ' + T(B2) + ' > 0', 'eq-clave'],
+            ['Product rule: a single logarithm', '\\log_{' + b + '}\\left(' + prod + '\\right) = ' + c2],
+            ['I apply the definition of logarithm', prod + ' = ' + b + '^{' + c2 + '} = ' + val2.tex()],
+            ['Polynomial equation', T(P2) + ' = 0']
+          ]);
+          if (S.pGrado(P2) < 1) {
+            h += '<p class="ap-warn">We get an equality with no unknown: check the arguments.</p>';
+            return h;
+          }
+          var Sp2 = S.solPolinomica(P2);
+          var val3 = [], des3 = [];
+          var filas3 = Sp2.raices.map(function (r) {
+            var x = vr(r);
+            var av = S.pEvalNum(A, x), bv = S.pEvalNum(B2, x);
+            var ok = av > 1e-9 && bv > 1e-9;
+            (ok ? val3 : des3).push(r);
+            return {
+              celdas: [K('x = ' + tr(r)), K('A = ' + num(av, 3)), K('B = ' + num(bv, 3)),
+                ok ? S.badge('valid', 'si') : S.badge('discarded: non-positive argument', 'no')],
+              clase: ok ? 'ap-ok-row' : ''
+            };
+          });
+          h += '<h5>Mandatory domain check</h5>';
+          h += filas3.length ? S.tabla(['Candidate', 'Argument A(x)', 'Argument B(x)', 'Verdict'], filas3)
+            : '<p class="ap-warn">The polynomial equation has no real roots: there is no solution.</p>';
+          h += S.resultado(K(val3.length ? '\\{' + val3.map(function (r) { return tr(r); }).join(',\\; ') + '\\}' : '\\varnothing'),
+            'solution set');
+          if (des3.length) {
+            h += '<p class="ap-warn">We discard ' + des3.map(function (r) { return K('x = ' + tr(r)); }).join(', ') +
+              ': it satisfies the polynomial equation, but in the original equation it makes some argument negative or zero. ' +
+              'Combining into a single logarithm can enlarge the domain.</p>';
+          }
+          h += rectaPuntos(val3.map(function (r) { return { x: vr(r), tex: tr(r), col: COL.verde }; })
+            .concat(des3.map(function (r) { return { x: vr(r), tex: tr(r), col: COL.rojo, arriba: false }; })),
+            'Solutions and discarded values', 'In green the valid ones; in red those outside the domain.');
+          return h;
+        }
+
         /* modo definición */
         var c = S.entero(v.c, -6, 8, 'The value c');
         var Lg = S.solLogaritmica(b, A, c);
@@ -1261,13 +1315,12 @@
         h += cadena([
           ['Domain: the argument must be positive', T(A) + ' > 0', 'eq-clave'],
           ['I apply the definition of logarithm', T(A) + ' = ' + b + '^{' + c + '}'],
-          ['I calculate the power', T(A) + ' = ' + S.kf(obj, 6)],
+          ['I calculate the power', T(A) + ' = ' + (c < 0 ? '\\dfrac{1}{' + Math.pow(b, -c) + '}' : S.kf(obj, 6))],
           ['Polynomial equation', T(Lg.reducida) + ' = 0']
         ]);
-        if (Math.abs(obj - Math.round(obj)) > 1e-9) {
-          h += '<p class="ap-note">With this value of ' + K('c') + ' the power ' + K(b + '^{' + c + '}') +
-            ' is not an integer; the applet works with its approximate value ' + K(S.kf(obj, 6)) +
-            ', so the solutions are also approximate.</p>';
+        if (c < 0) {
+          h += '<p class="ap-note">With a negative exponent, the power ' + K(b + '^{' + c + '}') +
+            ' is a fraction, and the calculation remains exact.</p>';
         }
         var filas2 = Lg.validas.concat(Lg.descartadas).map(function (cc) {
           var ok = cc.arg > 1e-9;
@@ -1581,7 +1634,7 @@
           h += S.kvs([
             'initial amount ' + K('N_0 = ' + num(c0, 3)),
             'final amount ' + K('N = ' + num(cf, 3)),
-            'semivida ' + K('T = ' + num(TT, 3)),
+            'half-life ' + K('T = ' + num(TT, 3)),
             'fraction remaining ' + K('\\dfrac{N}{N_0} = ' + num(razon, 6))
           ]);
           ecTex = num(cf, 3) + ' = ' + num(c0, 3) + '\\cdot\\left(\\dfrac{1}{2}\\right)^{t/' + num(TT, 3) + '}';
@@ -1648,7 +1701,7 @@
             paso: Math.max(1, Math.round((tmax - Math.min(0, t * 1.3)) / 10)),
             pasoY: Math.max(1, Math.round(ymax / 8)),
             curvas: [
-              { f: f, col: COL.azul, label: 'modelo', lx: 640, ly: 70 },
+              { f: f, col: COL.azul, label: 'model', lx: 640, ly: 70 },
               { f: g, col: COL.naranja, label: 'final amount', lx: 640, ly: 120, dash: true }
             ],
             puntos: [{ x: t, y: cf, col: COL.verde, tex: 't = ' + num(t, 2) }],

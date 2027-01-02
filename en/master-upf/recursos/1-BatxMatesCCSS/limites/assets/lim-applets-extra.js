@@ -202,7 +202,7 @@
   LX.liminf = function (root) {
     var out = shell(root, 'Applet · Limit of a function at infinity', [
       'If $f(x)$ has a limit as $x$ tends to infinity, that limit is the same as the limit of the sequence $a_n=f(n)$ obtained by replacing $x$ with $n$.',
-      'So everything learned about sequences is reused here, with one novelty: now we can also go towards $-\\infty$.',
+      'So everything learned about sequences is reused here, with one novelty: now we can also go toward $-\\infty$.',
       'Beware of the converse: the sequence $\\sin(\\pi n)$ is always $0$, but the function $\\sin(\\pi x)$ oscillates and <b>has no limit</b>. Try it with <code>sin(pi*x)</code>.',
       'Examples from the book: <code>2/x</code> tends to $0$ on both sides; <code>(4*x^3+2*x)/(x^3-7)</code> tends to $4$ on both sides.',
       'Also try <code>x^3</code>, where the two limits are different, <code>exp(x)</code>, very asymmetric, and <code>2*x/sqrt(x^2+1)</code>, with two horizontal asymptotes.'
@@ -221,15 +221,15 @@
         if (trig && Math.abs(y) < 1e-9) y = 0;   /* sen(1000π) es 0 */
         return { cells: [num(x), T(vt(y, 8))], mark: Math.abs(x) === 100000 };
       }));
-      h += step(key('Towards plus infinity: ') + T(LIMT('x', '+' + INF, 'f(x)') + '=' + tx(Lp)) + ' ' + chip(txt(Lp)));
-      h += step(key('Towards minus infinity: ') + T(LIMT('x', '-' + INF, 'f(x)') + '=' + tx(Lm)) + ' ' + chip(txt(Lm)));
+      h += step(key('Toward plus infinity: ') + T(LIMT('x', '+' + INF, 'f(x)') + '=' + tx(Lp)) + ' ' + chip(txt(Lp)));
+      h += step(key('Toward minus infinity: ') + T(LIMT('x', '-' + INF, 'f(x)') + '=' + tx(Lm)) + ' ' + chip(txt(Lm)));
       var fp = Lp.kind === 'fin', fm = Lm.kind === 'fin';
       h += step(fp && fm && Math.abs(Lp.v - Lm.v) < 1e-4
         ? ok('The two limits coincide') + ', so there is only one horizontal asymptote, ' + T('y=' + nt(Lp.v, 6)) + '.'
         : fp && fm
-          ? ok('There are two different horizontal asymptotes: ') + T('y=' + nt(Lp.v, 6)) + ' towards ' + T('+' + INF) + ' and ' + T('y=' + nt(Lm.v, 6)) + ' towards ' + T('-' + INF) + '.'
+          ? ok('There are two different horizontal asymptotes: ') + T('y=' + nt(Lp.v, 6)) + ' toward ' + T('+' + INF) + ' and ' + T('y=' + nt(Lm.v, 6)) + ' toward ' + T('-' + INF) + '.'
           : fp || fm
-            ? note('There is a horizontal asymptote only towards ') + T(fp ? '+' + INF : '-' + INF) + ': ' + T('y=' + nt(fp ? Lp.v : Lm.v, 6)) + '.'
+            ? note('There is a horizontal asymptote only toward ') + T(fp ? '+' + INF : '-' + INF) + ': ' + T('y=' + nt(fp ? Lp.v : Lm.v, 6)) + '.'
             : note('There is no horizontal asymptote: neither limit is finite.'));
       h += step(key('Practical tip: ') + 'for quotients of polynomials there is no need to substitute. Just compare the degrees, exactly as with sequences.');
       var v = [fp ? Lp.v : null, fm ? Lm.v : null].filter(function (q) { return q !== null; });
@@ -517,10 +517,10 @@
       var pos = posicion(r, R.Q);
       h += step(pos.mas === 0
         ? key('Position: ') + 'the function coincides with the line ' + T('y=' + nt(kk, 6)) + ' on its whole domain.'
-        : key('Position of the branches: ') + 'towards ' + T('+' + INF) + ' the curve stays ' + ok(donde(pos.mas)) +
-          ' and towards ' + T('-' + INF) + ' gives ' + ok(donde(pos.menos)) + ' of the asymptote.');
+        : key('Position of the branches: ') + 'toward ' + T('+' + INF) + ' the curve stays ' + ok(donde(pos.mas)) +
+          ' and toward ' + T('-' + INF) + ' gives ' + ok(donde(pos.menos)) + ' of the asymptote.');
       h += step(key('Question from the book: ') + 'Can a function have two different horizontal asymptotes? ' +
-        ok('Yes') + ', one towards each infinity (a rational function cannot, because its two limits agree). And three? ' + bad('No') +
+        ok('Yes') + ', one toward each infinity (a rational function cannot, because its two limits agree). And three? ' + bad('No') +
         ', because there are only two infinites to tend to.');
       h += plotSVG({
         x0: -12, x1: 12, y0: kk - 8, y1: kk + 8,
@@ -565,8 +565,8 @@
         h += step(key('A very useful alternative: ') + 'by dividing, ' +
           T('f(x)=' + recta + '+\\dfrac{' + polTex(dv.r) + '}{' + polTex(R.Q) + '}') +
           '. The remainder fraction tends to zero, so the function gets closer and closer to the line.');
-        h += step(key('Position: ') + 'towards ' + T('+' + INF) + ' the curve stays ' + donde(pos.mas) +
-          ' and towards ' + T('-' + INF) + ' gives ' + donde(pos.menos) + '.');
+        h += step(key('Position: ') + 'toward ' + T('+' + INF) + ' the curve stays ' + donde(pos.mas) +
+          ' and toward ' + T('-' + INF) + ' gives ' + donde(pos.menos) + '.');
       }
       h += plotSVG({
         x0: -12, x1: 12, y0: -25, y1: 25,
@@ -680,7 +680,7 @@
       'Choose the type and the applet builds an example, draws it and explains why it belongs to that category.',
       'Challenge: for the removable one, say which value should be assigned to fix it. It is the typical exam question.'
     ],
-      '<div class="ap-row">' + sel('t', 'tipo', [['ev', 'removable'], ['sf', 'finite jump'], ['si', 'infinite jump']], 'ev') +
+      '<div class="ap-row">' + sel('t', 'type', [['ev', 'removable'], ['sf', 'finite jump'], ['si', 'infinite jump']], 'ev') +
       mini('a', 'point a', 1, 0.5) + '</div>');
 
     live(root, out, function () {
@@ -824,7 +824,7 @@
     ],
       '<div class="ap-row">' + sel('t', 'family', [
         ['pol', 'polynomial'], ['rac', 'rational'], ['raiz', 'square root'],
-        ['exp', 'exponencial'], ['log', 'logarithmic']
+        ['exp', 'exponential'], ['log', 'logarithmic']
       ], 'rac') + '</div>' +
       rowText('f', 'function', '(1-x)/(x-2)'));
 

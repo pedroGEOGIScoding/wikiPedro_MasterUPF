@@ -188,7 +188,7 @@
     var a = lineas.map(function (l, i) {
       var trozos = l.split(/\s+/).filter(function (t) { return t !== ''; });
       if (cols && trozos.length !== cols) {
-        throw Error('La fila ' + (i + 1) + ' té ' + trozos.length + ' números i hauria de tenir ' + cols +
+        throw Error('La fila ' + (i + 1) + ' té ' + trozos.length + ' nombres i hauria de tenir ' + cols +
           '. Separa els nombres amb espais i escriu un 0 on falti un coeficient. ' +
           'Els nombres poden ser enters (3, -2), decimals amb coma (0,5) o fraccions (3/4).');
       }
@@ -306,7 +306,7 @@
   function polK(txt, etiqueta) {
     var s = String(txt === undefined || txt === null ? '' : txt).trim();
     if (s === '') {
-      throw Error('Falta ' + (etiqueta || 'un coeficient') + '. Escriu un número (3, -2, 0,5, 3/4) ' +
+      throw Error('Falta ' + (etiqueta || 'un coeficient') + '. Escriu un nombre (3, -2, 0,5, 3/4) ' +
         'o una expressió amb el paràmetre (k, k-1, 2k+3).');
     }
     return S.parsePol(s, 'k', etiqueta || 'el coeficient');
@@ -670,7 +670,7 @@
     S.shell(node, 'Sistemes amb un paràmetre',
       'Els sis coeficients del sistema ' +
       K('\\left\\{\\begin{array}{l} a x + b y = c \\\\ a\'x + b\'y = c\' \\end{array}\\right.') +
-      ' poden ser números o expressions amb el paràmetre ' + K('k') + '. ' +
+      ' poden ser nombres o expressions amb el paràmetre ' + K('k') + '. ' +
       'Escriu enters (<code>3</code>, <code>-2</code>), decimals amb coma (<code>0,5</code>), ' +
       'fraccions (<code>3/4</code>) o expressions en <code>k</code> (<code>k</code>, <code>k-1</code>, ' +
       '<code>2k+3</code>, <code>k^2</code>). Mou el lliscador per a veure què passa a les rectes; ' +
@@ -1162,7 +1162,7 @@
     var hist = [];
     S.shell(node, 'Mètode de Gauss pas a pas',
       'Escriu la <b>matriu ampliada</b> ' + K('(A|B)') + ' del sistema: <b>una fila per línia</b> i ' +
-      '<b>quatre números separats per espais</b> en cada fila (els tres coeficients i el terme ' +
+      '<b>quatre nombres separats per espais</b> en cada fila (els tres coeficients i el terme ' +
       'independent). Admet enters (<code>1 -2 3 5</code>), decimals amb coma (<code>0,5</code>) i ' +
       'fraccions (<code>3/4</code>); escriu <code>0</code> on falti una incògnita. ' +
       'En el <b>mode automàtic</b> veuràs tots els passos en la notació ' +
@@ -1785,7 +1785,7 @@
       vars: ['x', 'y'],
       incognitas: 'x = gallines, y = conills',
       ecus: ['x+y=30', '2x+4y=84'],
-      unidades: ['gallinas', 'conejos'],
+      unidades: ['gallines', 'conills'],
       comentario: 'L\'equació de les potes se simplifica dividint entre 2: x + 2y = 42. Simplificar abans de ' +
         'resoldre estalvia càlculs.'
     },

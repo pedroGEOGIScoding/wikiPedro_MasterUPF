@@ -515,7 +515,7 @@
           label: 'Recinte definit pel sistema d\'inequacions',
           cap: 'La regió acolorida és el conjunt solució del sistema: la intersecció de tots els semiplans.'
         };
-        if (fact.hay) opts.regiones = [{ inecs: L, color: COL.verde, alfa: 0.24, etiqueta: 'recinto' }];
+        if (fact.hay) opts.regiones = [{ inecs: L, color: COL.verde, alfa: 0.24, etiqueta: 'recinte' }];
         h += S.plano(opts);
 
         h += S.kvs([
@@ -672,7 +672,7 @@
         h += S.plano({
           W: 780, H: 560,
           titulo: 'Recinte, vèrtexs i recta de nivell F = ' + S.etq(num(kNivel), 2),
-          regiones: [{ inecs: L, color: COL.azul, alfa: 0.20, etiqueta: 'recinto' }],
+          regiones: [{ inecs: L, color: COL.azul, alfa: 0.20, etiqueta: 'recinte' }],
           rectas: L.map(function (I) { return frontera(I, COL.azul); }).concat([
             /* rectas paralelas: cada rótulo en un punto distinto de su
                recta, para que no se pisen cuando los niveles se juntan */
@@ -713,7 +713,8 @@
     { label: 'Circumferència i eix', e1: 'x^2+y^2=25', e2: 'x=3', title: 'L\'equació lineal dóna directament x' },
     { label: 'Hipèrbola xy = 6', e1: 'xy=6', e2: 'x+y=5', title: 'Producte constant: apareix la hipèrbola' },
     { label: 'Dues circumferències', e1: 'x^2+y^2=25', e2: 'x^2+y^2-6x-8y=-21', title: 'En restar desapareixen els quadrats' },
-    { label: 'Amb solució a descartar', e1: 'xy=12', e2: 'x+y=-8', title: 'Les dues solucions són negatives: en un problema de mesures no valen' }
+    { label: 'Amb solució a descartar', e1: 'xy=12', e2: 'x+y=-8', title: 'Les dues solucions són negatives: en un problema de mesures no valen' },
+    { label: 'Circumferència i hipèrbola', e1: 'x^2+y^2=13', e2: 'xy=6', title: 'Quatre solucions: la circumferència talla les dues branques' }
   ];
 
   function curvaColor(i) { return i === 0 ? COL.azulOsc : COL.rojo; }
@@ -818,8 +819,10 @@
 
         h += S.paso(1,
           'Identifiquem les dues corbes: ' + nombreCurva(c1) + ' i ' + nombreCurva(c2) + '. ' +
-          'Abans de resoldre, convé imaginar quants talls pot haver-hi: una recta i una circumferència ' +
-          'es tallen com a molt en dos punts; una recta i una paràbola, també.');
+          'Abans de resoldre, convé imaginar quants talls hi pot haver: ' +
+          (c1.tipo === 'recta' || c2.tipo === 'recta'
+            ? 'una recta i una circumferència es tallen com a màxim en dos punts; una recta i una paràbola, també.'
+            : 'dues corbes de segon grau diferents es poden tallar en fins a quatre punts.'));
         h += S.paso(2,
           N.tipo === 'infinitas'
             ? 'Les dues equacions descriuen la mateixa corba: hi ha <strong>infinites solucions</strong>.'
@@ -843,9 +846,11 @@
           'Corba 2: ' + nombreCurva(c2),
           'Solucions: ' + (N.tipo === 'infinitas' ? 'infinites' : n)
         ]);
-        h += nota('Prova a moure la recta canviant el seu terme independent (p. ex. <code>y=2x+2</code> ' +
-          '→ <code>y=2x-3</code>) i observa com els dos talls s\'acosten, s\'ajunten en un de sol (tangència) ' +
-          'i acaben desapareixent.');
+        if (c1.tipo === 'recta' || c2.tipo === 'recta') {
+          h += nota('Prova a moure la recta canviant el seu terme independent (p. ex. <code>y=2x+2</code> ' +
+            '→ <code>y=2x-3</code>) i observa com els dos talls s\'acosten, s\'ajunten en un de sol (tangència) ' +
+            'i acaben desapareixent.');
+        }
         return h;
       }, AYUDA_CURVA));
   };
@@ -891,7 +896,8 @@
       'Escriu les dues equacions com en el quadern: <code>y=x^2-1</code>, <code>x^2+y^2=25</code>, ' +
       '<code>xy=6</code>, <code>2x-y=1</code>. L\'applet aplica el <b>mètode de substitució</b>: aïlla una ' +
       'incògnita en l\'equació més senzilla, la porta a l\'altra, resol l\'equació d\'una sola incògnita ' +
-      'que queda i recupera l\'altra coordenada. Després <b>comprova</b> cada parell en les dues equacions ' +
+      'que queda i recupera l\'altra coordenada. Si totes dues són de segon grau i es pot eliminar un ' +
+      'quadrat restant-les, aplica la reducció. Després <b>comprova</b> cada parell en les dues equacions ' +
       'inicials i, si tries una restricció de context, <b>descarta</b> les solucions que no tenen sentit ' +
       '(una longitud negativa, un nombre d\'objectes fraccionari...).',
       [
@@ -925,6 +931,16 @@
           h += S.paso(i + 1, p.desc + (p.tex ? KD(p.tex) : ''),
             i === N.pasos.length - 1 ? 'ap-paso-clave' : '');
         });
+
+        if (N.tipo === 'infinitas') {
+          h += cajas([{
+            clase: 'eq-ok',
+            html: '<b>El sistema té infinites solucions</b><br>' +
+              'Les dues equacions descriuen la mateixa corba: tots els seus punts compleixen totes dues.'
+          }]);
+          if (v.verFig) h += figuraNoLineal(N, {});
+          return h;
+        }
 
         if (!N.soluciones.length) {
           h += cajas([{
@@ -971,7 +987,7 @@
         h += sub('Solucions vàlides en el context');
         if (modo === 'no') {
           h += aviso('No has posat cap restricció: <b>les ' + N.soluciones.length + ' solucions són ' +
-            'vàlides</b> com a parells de números. Tria una restricció al desplegable per veure com es ' +
+            'vàlides</b> com a parells de nombres. Tria una restricció al desplegable per veure com es ' +
             'descarten les que no encaixarien en un problema real.');
         } else {
           var lista = N.soluciones.map(function (s, i) {
@@ -1040,8 +1056,18 @@
     { value: 'problema', label: 'Problema contextualitzat' }
   ];
   var CLAVES_Q = TIPOS_Q.map(function (t) { return t.value; });
+  /* Repasos que alternan varios tipos de cuestión */
+  var GRUPOS_Q = [
+    { value: 'lineales', label: 'Repàs de sistemes lineals', tipos: ['clasifica', 'resolver2', 'gauss3'] },
+    { value: 'inecuaciones', label: 'Repàs d\'inequacions', tipos: ['recinto', 'semiplano'] }
+  ];
+  function grupoQ(tipo) {
+    var g = GRUPOS_Q.filter(function (x) { return x.value === tipo; });
+    return g.length ? g[0] : null;
+  }
   function nombreTipo(tipo) {
     if (tipo === 'aleatorio') return 'aleatori (tot el tema)';
+    if (grupoQ(tipo)) return grupoQ(tipo).label;
     var f = TIPOS_Q.filter(function (t) { return t.value === tipo; });
     return f.length ? f[0].label : 'aleatori (tot el tema)';
   }
@@ -1221,7 +1247,7 @@
         }), { thPrimera: false });
         hh += S.plano({
           W: 720, H: 520,
-          regiones: [{ inecs: L, color: COL.verde, alfa: 0.22, etiqueta: 'recinto' }],
+          regiones: [{ inecs: L, color: COL.verde, alfa: 0.22, etiqueta: 'recinte' }],
           rectas: L.map(function (I) { return frontera(I, COL.azul); }),
           puntos: V.map(function (p, i) { return { x: p.xv, y: p.yv, etiqueta: 'V' + (i + 1), color: COL.azulOsc }; }),
           label: 'Recinte factible de la qüestió',
@@ -1265,7 +1291,7 @@
           rectas: [frontera(I, COL.azulOsc, S.rectaTex({ a: I.a, b: I.b, c: I.c }))],
           puntos: [{ x: x0, y: y0, etiqueta: 'P(' + x0 + ', ' + y0 + ')', color: ok ? COL.verde : COL.rojo }],
           label: 'Semiplà i punt de prova',
-          cap: 'El punt està ' + (ok ? 'dentro' : 'fuera') + ' de la zona ombrejada.'
+          cap: 'El punt està ' + (ok ? 'dins' : 'fora') + ' de la zona ombrejada.'
         });
         return hh;
       }
@@ -1334,7 +1360,7 @@
         return {
           txt: 'En un corral hi ha gallines i conills. Es compten ' + (gall + con) + ' caps i ' +
             (2 * gall + 4 * con) + ' potes. Quantes gallines i quants conills hi ha?',
-          incog: 'x = número de gallines, y = número de conills',
+          incog: 'x = nombre de gallines, y = nombre de conills',
           sisA: [[1, 1], [2, 4]], sisB: [gall + con, 2 * gall + 4 * con],
           val: [gall, con],
           orden: 'primer les gallines i després els conills'
@@ -1344,7 +1370,7 @@
         var a = dado(rnd, 5, 30), b = dado(rnd, 1, 20);
         return {
           txt: 'La suma de dos nombres és ' + (a + b) + ' i la seva diferència és ' + (a - b) + '. ' +
-            'Quins són aquests dos números?',
+            'Quins són aquests dos nombres?',
           incog: 'x = nombre més gran, y = nombre més petit',
           sisA: [[1, 1], [1, -1]], sisB: [a + b, a - b],
           val: [a, b],
@@ -1378,7 +1404,8 @@
   function generaCuestion(tipo, semilla, indice) {
     var rnd = mulberry32((semilla * 7919 + indice * 104729) | 0);
     var t = tipo;
-    if (t === 'aleatorio') t = CLAVES_Q[Math.floor(rnd() * CLAVES_Q.length) % CLAVES_Q.length];
+    var lista = t === 'aleatorio' ? CLAVES_Q : (grupoQ(t) ? grupoQ(t).tipos : null);
+    if (lista) t = lista[Math.floor(rnd() * lista.length) % lista.length];
     var Q;
     switch (t) {
       case 'clasifica': Q = qClasifica(rnd); break;
@@ -1410,7 +1437,11 @@
       }
       return { ok: clave === Q.clave, leido: clave };
     }
-    var trozos = s.split(/[\s;]+/).filter(function (u) { return u !== ''; });
+    /* Se aceptan «3 -2», «3; -2», «3, -2» y el par entre paréntesis «(3,-2)» */
+    var trozos = s.replace(/^\((.*)\)$/, '$1').split(/\s*;\s*|,\s+|\s+/).filter(function (u) { return u !== ''; });
+    if (trozos.length === 1 && Q.valores.length > 1 && trozos[0].indexOf(',') >= 0) {
+      trozos = trozos[0].split(',').filter(function (u) { return u !== ''; });
+    }
     var nums;
     try {
       nums = trozos.map(function (u) { return num(S.fracDe(u)); });
@@ -1446,13 +1477,13 @@
       'rang d\'una matriu, recintes d\'inequacions, semiplans, sistemes no lineals i problemes ' +
       'contextualitzats. La <b>llavor</b> fixa les qüestions: amb la mateixa llavor i el mateix nombre de ' +
       'qüestió sempre surt el mateix, així que tota la classe pot treballar amb la llavor que digui el ' +
-      'professor. Escriu la resposta a la casella (els números, separats per espais; les classificacions, ' +
+      'professor. Escriu la resposta a la casella (els nombres, separats per espais; les classificacions, ' +
       'com <code>SCD</code>, <code>SCI</code> o <code>SI</code>) i es corregeix a l\'instant. ' +
       'Fes clic a <b>Següent qüestió</b> per avançar i <b>Mostra la solució</b> només després d\'intentar-ho.',
       [
         {
           id: 'tipo', label: 'Tipus de qüestió', type: 'select', value: 'aleatorio',
-          options: [{ value: 'aleatorio', label: 'Aleatori (tot el tema)' }].concat(TIPOS_Q)
+          options: [{ value: 'aleatorio', label: 'Aleatori (tot el tema)' }].concat(TIPOS_Q, GRUPOS_Q)
         },
         { id: 'semilla', label: 'Llavor', type: 'number', value: 2026, min: 1, max: 9999, step: 1 },
         { id: 'resp', label: 'La teva resposta', type: 'text', value: '', place: 'escriu aquí', ancho: '11rem' },
@@ -1477,11 +1508,11 @@
             },
             {
               label: 'Repàs de sistemes lineals', title: 'Només classificació, 2×2 i Gauss',
-              apply: function (c) { c.tipo.value = 'resolver2'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'lineales'; indice = 1; reinicia(c); }
             },
             {
               label: 'Repàs d\'inequacions', title: 'Només recintes i semiplans',
-              apply: function (c) { c.tipo.value = 'recinto'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'inecuaciones'; indice = 1; reinicia(c); }
             },
             {
               label: 'Repàs de sistemes no lineals', title: 'Només sistemes no lineals',
@@ -1768,7 +1799,7 @@
         grupos.forEach(function (g) {
           var filas = P.filter(function (p) { return p.g === g && (!v.soloFallos || !p.v); })
             .map(function (p) {
-              var estado = p.v ? S.badge('correcto', 'si')
+              var estado = p.v ? S.badge('correcte', 'si')
                 : (p.opc ? S.badge('opcional: no carregat', 'info') : S.badge('falla', 'no'));
               return {
                 clase: p.v ? '' : (p.opc ? '' : 'ap-card-ko'),

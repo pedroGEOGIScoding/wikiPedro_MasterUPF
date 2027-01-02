@@ -742,8 +742,8 @@
           { f: function (x) { return x >= c0 ? polyEval(pd, x) : NaN; }, color: '#e67e22' }
         ],
         vlineas: [{ x: c0, color: '#999' }],
-        puntos: Math.abs(vi - vd) < 1e-9 ? [{ x: c0, y: vd, etiqueta: 'corte' }]
-          : [{ x: c0, y: vd, color: '#e67e22', etiqueta: 'corte' }, { x: c0, y: vi, color: '#1f6feb', abierto: true, etiqueta: '' }]
+        puntos: Math.abs(vi - vd) < 1e-9 ? [{ x: c0, y: vd, etiqueta: 'tall' }]
+          : [{ x: c0, y: vd, color: '#e67e22', etiqueta: 'tall' }, { x: c0, y: vi, color: '#1f6feb', abierto: true, etiqueta: '' }]
       });
     });
   });
@@ -1154,7 +1154,7 @@
 
     var sel = selector(retos.map(function (r, i) { return [String(i), r.n]; }));
     var btn = boton('mostrar la gràfica');
-    fila(o.ctr, 'reto', sel);
+    fila(o.ctr, 'repte', sel);
     fila(o.ctr, '', btn);
     var cv = lienzo(720, 380);
     cv.style.display = 'none';

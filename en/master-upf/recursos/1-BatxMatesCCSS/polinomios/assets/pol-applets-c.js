@@ -215,7 +215,7 @@
           if (F.xk) piezas.push('the factor ' + K(S.potTex('x', F.xk)) + ' (the constant term is 0)');
           t1 = 'We take out the common factor: ' + piezas.join(' and ') + '.';
         } else {
-          t1 = 'There is no common factor: the leading coefficient is already an integer and the constant term is not 0.';
+          t1 = 'There is no common factor: the coefficients have no common divisor (other than 1) and the constant term is not 0.';
         }
         h += S.paso(n, t1);
 
@@ -285,7 +285,7 @@
      2 · DETECTOR DE IDENTIDADES NOTABLES   (clave detectaNotable)
      ================================================================== */
   R.detectaNotable = function (node) {
-    S.shell(node, 'Notable identity detector',
+    S.shell(node, 'Algebraic identity detector',
       'Write an expanded polynomial, with <code>^</code> for exponents: <code>4x^2+12x+9</code>. ' +
       'The applet checks whether it is the expansion of a square, a cube or a sum times difference ' +
       'or whether it is biquadratic, and verifies the equality by multiplying.',
@@ -377,7 +377,7 @@
         h += S.paso(3, 'We divide each term by the common factor ' + K(T(comun)) + '.');
         h += S.expr('Result', T(p) + ' = ' + S.pTexPar(comun) + '\\left(' + T(resto) + '\\right)');
         var ok = S.pIgual(S.pMult(comun, resto), p);
-        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'comprobado' : 'revisa', ok ? 'si' : 'no') +
+        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'checked' : 'check it', ok ? 'si' : 'no') +
           ' Expanding the brackets gives back ' + K(T(S.pMult(comun, resto))) + '.</div>';
         return h;
       }));
@@ -440,7 +440,7 @@
         var izq = S.pMult(D, M), der = S.pMult(A, B);
         var kk = S.pLider(der).entre(S.pLider(izq));
         var ok = S.pIgual(S.pEscala(izq, kk), der);
-        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'relation verified' : 'revisa', ok ? 'si' : 'no') +
+        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'relation verified' : 'check it', ok ? 'si' : 'no') +
           ' The following holds ' + K('\\text{GCD} \\cdot \\text{LCM} = ' + (kk.n === 1n && kk.d === 1n ? '' : kk.tex(true) + '\\,') +
           '\\text{ times } P \\cdot Q') +
           ' (the constant appears because the GCD and LCM of polynomials are only defined up to a numerical factor).</div>';
@@ -561,7 +561,7 @@
         h += S.paso(2, 'Zero product property: a product is zero if and only if at least one of its factors is zero. ' +
           'Each factor of degree 1 gives one solution; the numerical factor is never zero.');
         var filas = [];
-        if (F.xk) filas.push([K('x^{' + F.xk + '} = 0'), K('x = 0'), String(F.xk)]);
+        if (F.xk) filas.push([K(S.potTex('x', F.xk) + ' = 0'), K('x = 0'), String(F.xk)]);
         F.lineales.forEach(function (L) {
           filas.push([K(S.factorLinTex(L.raiz) + ' = 0'), K('x = ' + L.raiz.tex(true)), String(L.mult)]);
         });
@@ -610,7 +610,7 @@
       { id: 'd', type: 'text', label: 'Denominator', value: 'x^3-2x^2-5x+6', ancho: '20rem' },
       {
         type: 'presets', list: [
-          { label: '(x³−5x²+7x−3)/(x³−2x²−5x+6)', title: 'Two factors are cancelled', apply: function (c) { c.n.value = 'x^3-5x^2+7x-3'; c.d.value = 'x^3-2x^2-5x+6'; } },
+          { label: '(x³−5x²+7x−3)/(x³−2x²−5x+6)', title: 'Two factors are canceled', apply: function (c) { c.n.value = 'x^3-5x^2+7x-3'; c.d.value = 'x^3-2x^2-5x+6'; } },
           { label: '(x²−1)/(x²+2x+1)', title: 'Classic', apply: function (c) { c.n.value = 'x^2-1'; c.d.value = 'x^2+2x+1'; } },
           { label: '(x²−4)/(x²−4x+4)', title: 'Difference of squares', apply: function (c) { c.n.value = 'x^2-4'; c.d.value = 'x^2-4x+4'; } },
           { label: '(2x²+4x)/(2x−4)', title: 'Common factor', apply: function (c) { c.n.value = '2x^2+4x'; c.d.value = '2x-4'; } },
@@ -637,7 +637,7 @@
           (res.restricciones.length ? res.restricciones.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'no point') +
           '. The simplified fraction is only undefined at ' +
           (nuevas.length ? nuevas.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'no point') +
-          ', but the two expressions are equal <b>only</b> where both are defined: the cancelled values remain outside the domain.</div>';
+          ', but the two expressions are equal <b>only</b> where both are defined: the canceled values remain outside the domain.</div>';
         if (S.pGrado(res.frax.d) === 0) h += '<div class="mx-info">After simplifying, the denominator is a constant: the fraction is actually a polynomial (except at the excluded points).</div>';
         return h;
       }));
@@ -647,7 +647,7 @@
      8 · TACHAR MAL FRENTE A SIMPLIFICAR BIEN   (clave tacharMal)
      ================================================================== */
   R.tacharMal = function (node) {
-    S.shell(node, 'Wrong cancelling versus correct simplification',
+    S.shell(node, 'Wrong canceling versus correct simplification',
       'The most common error with algebraic fractions is to cross out <b>terms of a sum</b> instead of <b>factors</b>. ' +
       'Write numerator and denominator (e.g. <code>x^2+3</code> and <code>x+3</code>) and a test value; ' +
       'the applet does the wrong cancellation and the correct simplification, and compares the numerical results.',
@@ -656,9 +656,9 @@
       { id: 'x0', type: 'number', label: 'Test value x', value: 2, min: -20, max: 20 },
       {
         type: 'presets', list: [
-          { label: '(x²+3)/(x+3)', title: 'Cancelling the 3 is a mistake', apply: function (c) { c.n.value = 'x^2+3'; c.d.value = 'x+3'; c.x0.value = 2; } },
+          { label: '(x²+3)/(x+3)', title: 'Canceling the 3 is a mistake', apply: function (c) { c.n.value = 'x^2+3'; c.d.value = 'x+3'; c.x0.value = 2; } },
           { label: '(x²+2x)/(x²−4)', title: 'There are common factors here', apply: function (c) { c.n.value = 'x^2+2x'; c.d.value = 'x^2-4'; c.x0.value = 3; } },
-          { label: '(2x+6)/(x+6)', title: 'The 6 cannot be cancelled', apply: function (c) { c.n.value = '2x+6'; c.d.value = 'x+6'; c.x0.value = 1; } },
+          { label: '(2x+6)/(x+6)', title: 'The 6 cannot be canceled', apply: function (c) { c.n.value = '2x+6'; c.d.value = 'x+6'; c.x0.value = 1; } },
           { label: '(x²−1)/(x−1)', title: 'Correct simplification', apply: function (c) { c.n.value = 'x^2-1'; c.d.value = 'x-1'; c.x0.value = 4; } },
           { label: '(x³+x)/(x²+x)', title: 'Common factor x', apply: function (c) { c.n.value = 'x^3+x'; c.d.value = 'x^2+x'; c.x0.value = 2; } }
         ]
@@ -688,10 +688,10 @@
           var termino = T(S.pMono(n[grado], grado));
           var malTex = S.pEsCero(d2) ? null : '\\dfrac{' + T(n2) + '}{' + T(d2) + '}';
           h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">What can\'t be done</span>' +
-            'Cancelling the term ' + K(termino) + ' top and bottom: ' +
+            'Canceling the term ' + K(termino) + ' top and bottom: ' +
             (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(the denominator would be zero)}')) +
-            'The terms of a sum are <b>not</b> cancelled. Only the factors of a product are cancelled, because cancelling means ' +
-            'divide numerator and denominator by the same polynomial, and a sum cannot be divided term by term.</div>';
+            'The terms of a sum are <b>not</b> canceled. Only the factors of a product are canceled, because canceling means ' +
+            'dividing the numerator and denominator by the same polynomial, and when you divide a sum you must divide <b>all</b> its terms, not delete just one.</div>';
           var vn = S.pEvalNum(n, x0), vd = S.pEvalNum(d, x0);
           var filas = [];
           if (vd !== 0) {
@@ -710,7 +710,7 @@
         h += '<div class="ap-card ap-card-ok"><span class="ap-card-tit">What can be done</span>' +
           'Factorize and cancel common factors:' + KD(Fx.tex() + ' = ' + fraxFactTex(Fx) + ' = ' + res.frax.tex()) +
           (res.simplificable
-            ? 'The cancelled common factor is ' + K(S.pTexPar(res.comun)) + '.'
+            ? 'The canceled common factor is ' + K(S.pTexPar(res.comun)) + '.'
             : 'Here numerator and denominator have no common factor: the fraction was already simplified, ' +
             'and so any “crossing out” would have been a mistake.') +
           '<br>Domain restrictions: ' + restrTex(res.restricciones) + '</div>';
@@ -736,7 +736,7 @@
           { label: '(x+3)/(x²−1) + (2x−5)/(x+1)', title: 'The m.c.m. is x²−1', apply: function (c) { c.n1.value = 'x+3'; c.d1.value = 'x^2-1'; c.n2.value = '2x-5'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '1/(x−1) + 1/(x+1)', title: 'Coprime denominators', apply: function (c) { c.n1.value = '1'; c.d1.value = 'x-1'; c.n2.value = '1'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '(x²−4x+4)/(x²−4) − 6x/(x+2)', title: 'Subtraction with factorization', apply: function (c) { c.n1.value = 'x^2-4x+4'; c.d1.value = 'x^2-4'; c.n2.value = '6x'; c.d2.value = 'x+2'; c.op.value = '-'; } },
-          { label: '(3x−2)/(x²+x) + 4/(x²+x−2)', title: 'LCM with three factors', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2+x-2'; c.op.value = '+'; } },
+          { label: '(3x−2)/(x²+x) + 4/(x²−1)', title: 'LCM with three factors', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2-1'; c.op.value = '+'; } },
           { label: '2x/(x+1) − 3/x', title: 'Simple denominators', apply: function (c) { c.n1.value = '2x'; c.d1.value = 'x+1'; c.n2.value = '3'; c.d2.value = 'x'; c.op.value = '-'; } }
         ]
       }],
@@ -759,7 +759,7 @@
           KD('\\dfrac{\\left(' + T(SU.na) + '\\right)' + op + '\\left(' + T(SU.nb) + '\\right)}{' + T(SU.comun) + '} = ' + SU.bruto.tex()));
         var res = S.fraxSimplifica(SU.bruto);
         h += S.paso(5, res.simplificable
-          ? 'The result can still be simplified: the common factor is cancelled ' + K(S.pTexPar(res.comun)) + '.'
+          ? 'The result can still be simplified: the common factor is canceled ' + K(S.pTexPar(res.comun)) + '.'
           : 'The result is already simplified: numerator and denominator do not have common factors.');
         h += S.expr('Result', A.tex() + op + B.tex() + ' = ' + res.frax.tex());
         h += S.expr('With the denominator factorized', res.frax.tex() + ' = \\dfrac{' + T(res.frax.n) + '}{' +
@@ -783,7 +783,7 @@
       'in the division the first is multiplied by the <b>inverse</b> of the second.',
       [{ id: 'n1', type: 'text', label: 'Numerator 1', value: 'x^2-1', ancho: '14rem' },
       { id: 'd1', type: 'text', label: 'Denominator 1', value: 'x^2+x', ancho: '14rem' },
-      { id: 'op', type: 'select', label: 'Operation', value: '*', options: [{ value: '*', label: 'multiplicar' }, { value: ':', label: 'dividir' }] },
+      { id: 'op', type: 'select', label: 'Operation', value: '*', options: [{ value: '*', label: 'multiply' }, { value: ':', label: 'divide' }] },
       { id: 'n2', type: 'text', label: 'Numerator 2', value: 'x+1', ancho: '14rem' },
       { id: 'd2', type: 'text', label: 'Denominator 2', value: 'x-1', ancho: '14rem' },
       {
@@ -815,7 +815,7 @@
           KD('\\dfrac{' + S.factorizaTexPol(S.factorizaPol(bruto.n)) + '}{' + S.factorizaTexPol(S.factorizaPol(bruto.d)) + '}'));
         var res = S.fraxSimplifica(bruto);
         h += S.paso(divide ? 4 : 3, res.simplificable
-          ? 'The common factor is cancelled ' + K(S.pTexPar(res.comun)) + '.'
+          ? 'The common factor is canceled ' + K(S.pTexPar(res.comun)) + '.'
           : 'There are no common factors to cancel.');
         h += S.expr('Result', A.tex() + (divide ? ' : ' : ' \\cdot ') + B.tex() + ' = ' + res.frax.tex());
         var lista = {};
@@ -861,7 +861,7 @@
         h += S.paso(1, 'We work out the top using the LCM of its denominators, ' + K(T(arriba.comun)) + ':' +
           KD(A.tex() + ' + ' + B2.tex() + ' = ' + arriba.bruto.tex()));
         var arribaS = S.fraxSimplifica(arriba.bruto);
-        if (arribaS.simplificable) h += S.paso(2, 'That result is simplified by cancelling ' + K(S.pTexPar(arribaS.comun)) + ':' +
+        if (arribaS.simplificable) h += S.paso(2, 'That result is simplified by canceling ' + K(S.pTexPar(arribaS.comun)) + ':' +
           KD(arriba.bruto.tex() + ' = ' + arribaS.frax.tex()));
         h += S.paso(arribaS.simplificable ? 3 : 2, 'A two-story fraction is a division: we multiply the top by the inverse of the bottom.' +
           KD('\\dfrac{\\;' + arribaS.frax.tex() + '\\;}{\\;' + C2.tex() + '\\;} = ' + arribaS.frax.tex() + ' \\cdot \\dfrac{' + T(C2.d) + '}{' + T(C2.n) + '}'));
@@ -883,6 +883,21 @@
   /* ==================================================================
      12 · ENTRENADOR DE FACTORIZACIÓN   (clave entrenaFactoriza)
      ================================================================== */
+  /* ¿La respuesta está escrita como producto de factores de grado 1?
+     (solo se llama después de que S.parsePol haya entendido la expresión) */
+  function estaFactorizada(txt) {
+    var t = String(txt).toLowerCase().replace(/\s+/g, '').replace(/[−–—]/g, '-')
+      .replace(/[\[{]/g, '(').replace(/[\]}]/g, ')');
+    var nivel = 0, grupos = [], ini = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i);
+      if (c === '(') { if (nivel === 0) ini = i; nivel++; }
+      else if (c === ')') { nivel--; if (nivel === 0) grupos.push(t.slice(ini + 1, i)); }
+      else if (nivel === 0 && i > 0 && (c === '+' || c === '-') && t.charAt(i - 1) !== '*') return false;
+    }
+    return grupos.every(function (g) { return S.pGrado(S.parsePol(g, 'x', 'a factor')) <= 1; });
+  }
+
   R.entrenaFactoriza = function (node) {
     var est = { ej: null, nivel: null };
     function ale(n) { return Math.floor(Math.random() * n); }
@@ -920,11 +935,11 @@
       return e;
     }
 
-    S.shell(node, 'Factoring Trainer',
+    S.shell(node, 'Factoring trainer',
       'Choose the level, factor the polynomial that appears and write your answer as a product: ' +
       '<code>(x-1)(x+2)</code>, <code>2(x-1)^2(x+3)</code> or <code>(2x-1)(x+1)</code>. ' +
-      'The applet multiplies out your product and compares it with the original polynomial, so any ' +
-      'equivalent form is accepted. The “Another polynomial” button generates a new one.',
+      'The applet multiplies out your product and compares it with the original polynomial, so any equivalent factorization ' +
+      'into degree-1 factors is accepted. The “Another polynomial” button generates a new one.',
       [{
         id: 'nivel', type: 'select', label: 'Level', value: 'medio',
         options: [{ value: 'basico', label: 'basic (degree 2)' }, { value: 'medio', label: 'intermediate (degree 3, integer roots)' },
@@ -958,7 +973,9 @@
           try { dado = S.parsePol(txt, 'x', 'your factorization'); }
           catch (x) { msg = x.message; }
           if (!dado) h += '<div class="ap-ko">I don\'t understand the answer. ' + S.esc(msg) + '</div>';
-          else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correcto', 'si') +
+          else if (S.pIgual(dado, e.p) && !estaFactorizada(txt)) h += '<div class="ap-ko">' + S.badge('almost', 'info') +
+            ' Your expression is equal to the polynomial, but it is not fully factorized yet: write it as a product of degree-1 factors, such as <code>(x-1)(x+2)</code>. Hint: ' + e.pista + '</div>';
+          else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correct', 'si') +
             ' When you multiply your product, it comes out exactly ' + K(T(e.p)) + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('not yet', 'no') + ' Your product equals ' + K(T(dado)) +
             ', but it should equal ' + K(T(e.p)) + '. Hint: ' + e.pista + '</div>';
@@ -1051,8 +1068,11 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">I don\'t understand the answer. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">The denominator of an algebraic fraction cannot be 0.</div>';
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.pGrado(S.mcdPol(n2, d2)) > 0)
+            h += '<div class="ap-ko">' + S.badge('almost', 'info') +
+              ' Your fraction is equivalent, but it can still be simplified: numerator and denominator have a common factor. Hint: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
-            h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' Your fraction is equivalent to the expected one: ' +
+            h += '<div class="ap-ok">' + S.badge('correct', 'si') + ' Your fraction is equivalent to the expected one: ' +
               K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('not yet', 'no') +
             ' The cross products do not match. Hint: ' + e.pista + '</div>';

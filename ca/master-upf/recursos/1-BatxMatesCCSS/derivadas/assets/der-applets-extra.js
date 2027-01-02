@@ -173,7 +173,7 @@
     var out = shell(node, 'Applet · La definició amb ' + T('x') + ' genèrica', [
       'Aquest applet munta l\'esquema de la definició sense fixar el punt. En lloc de ' +
       T('a') + ' deixa la ' + T('x') + ' lliure, que és el que produeix una ' + key('f\u00f3rmula') +
-      ' en comptes d\'un número.',
+      ' en comptes d\'un nombre.',
       'Comença amb <code>x^2</code>: veuràs ' + T('f(x+h)=\\left(x+h\\right)^{2}') +
       ' i el resultat ' + T("f'(x)=2x") + '.',
       'Prova <code>2x^3</code>, que és l\'exemple 6 del llibre: surt ' + T("f'(x)=6x^{2}") + '.',
@@ -285,7 +285,7 @@
       if (d2) curvas.push({ f: fnOf(d2), color: '#b45309', dash: '5 4' });
       h += plot({
         xmin: a - sp, xmax: a + sp, curves: curvas,
-        caption: 'Blau ' + T('f') + ', verde ' + T("f'") + ', taronja discontinu ' + T("f''") + '.'
+        caption: 'Blau ' + T('f') + ', verd ' + T("f'") + ', taronja discontinu ' + T("f''") + '.'
       });
       return h;
     });
@@ -500,7 +500,7 @@
       TD("\\left(a^{x}\\right)'=a^{x}\\ln a\\qquad\\left(\\log_{a}x\\right)'=\\dfrac{1}{x\\ln a}"),
       'Posa ' + T('a=5') + ': la derivada de ' + T('5^{x}') + ' és ' + T('5^{x}\\ln 5') + '.',
       'Posa ' + T('a=8') + ' i mira la fila del logaritme: surt ' + T('\\dfrac{1}{x\\ln 8}') + '.',
-      'Posa ' + T('a=2{,}71828') + ', pràcticament el número ' + T('e') + ': el ' + T('\\ln a') +
+      'Posa ' + T('a=2{,}71828') + ', pràcticament el nombre ' + T('e') + ': el ' + T('\\ln a') +
       ' val gairebé ' + T('1') + ' i les dues regles se simplifiquen. Aquesta és tota la màgia de ' + T('e') + '.',
       'Fixa\'t on va el ' + T('\\ln a') + ': ' + key('multiplicant') + ' en l\'exponencial, ' +
       key('dividint') + ' en el logaritme.'
@@ -841,7 +841,7 @@
   reg('errorcomun', function (node) {
     var out = shell(node, 'Applet · Per què no es deriva factor a factor', [
       'La suma sí que es deriva tros a tros. El producte i el quocient ' + key('no') +
-      '. Aquest applet ho demostra amb números, que és l\'única forma que es quedi gravat.',
+      '. Aquest applet ho demostra amb nombres, que és l\'única forma que es quedi gravat.',
       'Comença amb <code>x^2</code> i <code>x^3</code>: el producte és ' + T('x^{5}') +
       ', la derivada del qual és ' + T('5x^{4}') + '. Però ' + T("f'\\cdot g'=2x\\cdot 3x^{2}=6x^{3}") +
       ', que no s\'assembla en res.',

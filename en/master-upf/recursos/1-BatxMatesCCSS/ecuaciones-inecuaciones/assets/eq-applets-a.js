@@ -588,7 +588,7 @@
           { txt: 'body temperature', set: { caso: '4', d1: '98.6', d2: '1', d3: '1' } },
           { txt: 'simple interest', set: { caso: '5', d1: '300', d2: '5000', d3: '0.03' } },
           { txt: 'total cost', set: { caso: '6', d1: '2100', d2: '1200', d3: '18' } },
-          { txt: 'cilindro', set: { caso: '9', d1: '500', d2: '4', d3: '1' } }
+          { txt: 'cylinder', set: { caso: '9', d1: '500', d2: '4', d3: '1' } }
         ])
       ],
       guarda(function (v) {
@@ -674,7 +674,7 @@
       txt: 'Two moving objects that meet',
       pars: [['D', '300'], ['v_1', '90'], ['v_2', '110']],
       enun: function (p) {
-        return 'Two cities are <b>' + nc(fv(p[0]), 4) + ' km</b> apart. A car leaves each city at the same time, heading towards each other, ' +
+        return 'Two cities are <b>' + nc(fv(p[0]), 4) + ' km</b> apart. A car leaves each city at the same time, heading toward each other, ' +
           'a <b>' + nc(fv(p[1]), 4) + ' km/h</b> and <b>' + nc(fv(p[2]), 4) + ' km/h</b>. How long does it take them to meet?';
       },
       trad: function () {
@@ -1032,7 +1032,7 @@
     S.shell(node, 'The coefficients a, b and c in the parabola',
       'Move the three sliders and see what changes in the graph of <code>y = ax² + bx + c</code>: ' +
       '<code>a</code> widens or narrows the parabola and decides whether it points up or down, <code>c</code> is the height of the ' +
-      'intercept with the OY axis, and <code>b</code> moves the vertex diagonally. Tick the box to also see the table of ' +
+      'intercept with the OY axis, and <code>b</code> moves the vertex horizontally and vertically at the same time. Tick the box to also see the table of ' +
       'key features.',
       [
         { id: 'a', label: 'a', type: 'range', min: -3, max: 3, step: 0.5, value: 1 },

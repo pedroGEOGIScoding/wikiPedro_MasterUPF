@@ -843,7 +843,7 @@
           { label: '(x⁶−2x⁴+3x³−2x+6) : (x−1)', apply: function (c) { c.a.value = 'x^6-2x^4+3x^3-2x+6'; c.b.value = 'x-1'; } },
           { label: 'División exacta', title: 'El resto sale 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
           { label: 'Coeficientes fraccionarios', apply: function (c) { c.a.value = '2x^3+x-1'; c.b.value = '2x-1'; } },
-          { label: 'Divisor de grado mayor', title: 'No se puede dividir', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
+          { label: 'Divisor de grado mayor', title: 'El cociente es 0', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
         ]
       }],
       function (v) {

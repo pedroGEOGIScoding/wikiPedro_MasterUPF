@@ -45,7 +45,7 @@
   /* Lee una casilla que debe contener un número: 3, -2, 0,5 o 3/4. */
   function fr(txt, nombre) {
     var p = S.parsePol(String(txt), 'x', nombre);
-    if (S.pGrado(p) > 0) throw Error(nombre + ' ha de ser un número, no una expressió amb x. Val un enter (3), un decimal (0,5) o una fracció (3/4).');
+    if (S.pGrado(p) > 0) throw Error(nombre + ' ha de ser un nombre, no una expressió amb x. Val un enter (3), un decimal (0,5) o una fracció (3/4).');
     return p[0];
   }
   function ft(f) { return f.tex(true); }
@@ -588,7 +588,7 @@
           { txt: 'temperatura corporal', set: { caso: '4', d1: '98,6', d2: '1', d3: '1' } },
           { txt: 'interès simple', set: { caso: '5', d1: '300', d2: '5000', d3: '0,03' } },
           { txt: 'cost total', set: { caso: '6', d1: '2100', d2: '1200', d3: '18' } },
-          { txt: 'cilindro', set: { caso: '9', d1: '500', d2: '4', d3: '1' } }
+          { txt: 'cilindre', set: { caso: '9', d1: '500', d2: '4', d3: '1' } }
         ])
       ],
       guarda(function (v) {
@@ -618,7 +618,7 @@
       txt: 'Tres nombres consecutius',
       pars: [['S', '84']],
       enun: function (p) {
-        return 'La suma de tres nombres enters consecutius és <b>' + nc(fv(p[0]), 4) + '</b>. Quins són aquests números?';
+        return 'La suma de tres nombres enters consecutius és <b>' + nc(fv(p[0]), 4) + '</b>. Quins són aquests nombres?';
       },
       trad: function () {
         return [['El primer nombre', 'x'], ['El següent', 'x + 1'], ['El tercer', 'x + 2'], ['La suma val S', 'x + (x+1) + (x+2) = S']];
@@ -1032,7 +1032,7 @@
     S.shell(node, 'Els coeficients a, b i c en la paràbola',
       'Mou els tres lliscadors i observa què canvia a la gràfica de <code>y = ax² + bx + c</code>: ' +
       '<code>a</code> obre o tanca la paràbola i decideix si mira cap amunt o cap avall, <code>c</code> és l\'altura del ' +
-      'tall amb l\'eix OY, i <code>b</code> desplaça el vèrtex en diagonal. Marca la casella per veure també la taula dels ' +
+      'tall amb l\'eix OY, i <code>b</code> desplaça el vèrtex en horitzontal i en vertical alhora. Marca la casella per veure també la taula dels ' +
       'elements característics.',
       [
         { id: 'a', label: 'a', type: 'range', min: -3, max: 3, step: 0.5, value: 1 },

@@ -214,7 +214,7 @@
     if (s === 'pi' || s === 'π') { v = Math.PI; tx = '\\pi'; }
     else if (s === 'e') { v = Math.E; tx = 'e'; }
     else if (s === 'phi' || s === 'aureo' || s === 'φ') { v = (1 + Math.sqrt(5)) / 2; tx = '\\varphi'; }
-    else if ((m = s.match(/^(?:sqrt|raiz|raíz|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
+    else if ((m = s.match(/^(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
       var a = Number(m[1].replace(',', '.'));
       v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '.') + '}';
     } else {

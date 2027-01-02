@@ -750,6 +750,25 @@
     });
   };
 
+  /* Dibujo del triángulo de Sierpinski (como máximo 7 iteraciones: más ya no se distingue) */
+  function sierpSVG(k) {
+    var d = '', R3 = Math.sqrt(3) / 2;
+    function r(v) { return v.toFixed(2); }
+    (function tri(x, y, l, n) {
+      if (!n) { d += 'M' + r(x) + ' ' + r(y) + 'h' + r(l) + 'L' + r(x + l / 2) + ' ' + r(y - l * R3) + 'z'; return; }
+      var m = l / 2;
+      tri(x, y, m, n - 1);
+      tri(x + m, y, m, n - 1);
+      tri(x + m / 2, y - m * R3, m, n - 1);
+    })(8, 408, 464, Math.min(k, 7));
+    return '<figure class="ap-fig mx-fig" style="max-width:28rem;margin-inline:auto">' +
+      '<svg viewBox="0 0 480 416" role="img" aria-label="' + 'Sierpinski triangle' + '">' +
+      '<path d="' + d + '" fill="#2e7d32"/></svg><figcaption class="ap-figcap">' +
+      'In green, what remains of the triangle at iteration ' + Math.min(k, 7) + '.' +
+      (k > 7 ? ' The drawing stops at the 7th: beyond that the triangles are too small to tell apart.' : '') +
+      '</figcaption></figure>';
+  }
+
   LI.sierpinski = function (root) {
     var out = shell(root, 'Applet · Sierpinski\'s Infinite Triangles', [
       'The Sierpinski triangle is built from an equilateral triangle by joining the midpoints of its sides and removing the color from the central triangle. The process is repeated in each colored triangle.',
@@ -769,6 +788,7 @@
       var A = Math.pow(0.75, k);
       var h = step(key('Model: ') + 'if the initial area is 1, after $n$ iterations the colored area is ' +
         T('A_{n}=\\left(\\dfrac{3}{4}\\right)^{n}') + '.');
+      h += sierpSVG(k);
       h += tbl(['Iteration', 'Triangles', 'Coloured area', 'White area'], rows);
       h += step('With ' + key(String(k)) + ' iterations the colored area is ' + chip(num(A, 8)) +
         ', that is, ' + chip(num(A * 100, 4) + ' %') + ' of the initial triangle.');
@@ -799,7 +819,7 @@
       'Try $n^{2}$, $n^{-2}$, $2^{n}$, $\\left(\\tfrac{1}{2}\\right)^{n}$ and $(-2)^{n}$.',
       'The case $k\\leq-1$ is the most interesting: the terms alternate in sign and there is no limit.'
     ],
-      '<div class="ap-row">' + sel('t', 'tipo', [['nk', 'n to the power k'], ['kn', 'k to the power n']], 'kn') +
+      '<div class="ap-row">' + sel('t', 'type', [['nk', 'n to the power k'], ['kn', 'k to the power n']], 'kn') +
       mini('k', 'value of k', 2, 0.5) + '</div>');
 
     live(root, out, function () {
@@ -1375,7 +1395,7 @@
       h += tbl(['x', 'value'], [c - 0.1, c - 0.01, c - 0.001, c + 0.001, c + 0.01, c + 0.1].map(function (x) {
         return { cells: [num(x, 4), T(vt(f(x), 8))], mark: Math.abs(x - c) < 0.002 };
       }));
-      h += step(note('Key point: the function <b>does not exist</b> at ' + T('x=' + nt(c)) + ', but the limit is about the neighborhood of the point, never the point itself. That is why the common factor can be cancelled.'));
+      h += step(note('Key point: the function <b>does not exist</b> at ' + T('x=' + nt(c)) + ', but the limit is about the neighborhood of the point, never the point itself. That is why the common factor can be canceled.'));
       return h;
     });
   };
@@ -1385,7 +1405,7 @@
       'It usually appears in products $f(x)\\cdot g(x)$ where one factor tends to zero and the other to infinity. It is solved by <b>rearranging and simplifying</b> until it becomes another known indeterminate form.',
       'Type the product with <code>x</code> or with <code>n</code>. Textbook example: <code>(x^2+6*x+9)*(1/(3*x+9))</code> as $x$ tends to $-3$.',
       'Another common case: <code>(1/2)^n*(2*n+1)</code> when $n$ tends to infinity, which equals $0$.',
-      'The strategy is always the same: write it as a quotient and see which wins, the factor pulling towards zero or the one pulling towards infinity.'
+      'The strategy is always the same: write it as a quotient and see which wins, the factor pulling toward zero or the one pulling toward infinity.'
     ],
       rowText('an', 'expression', '(x^2+6*x+9)*(1/(3*x+9))') +
       '<div class="ap-row">' + sel('modo', 'tends to', [['pt', 'a point'], ['inf', 'infinity']], 'pt') +
@@ -1425,7 +1445,7 @@
         return h + tabla + step(key('Estimated limit: ') + desc(L));
       }
       var A = parse(p.a), B = parse(p.b), tA = tipo(A), tB = tipo(B);
-      var dice = function (t) { return t === '∞' ? 'infinity' : t === '0' ? 'cero' : t === 'num' ? 'a non-zero number' : 'something that cannot be decided'; };
+      var dice = function (t) { return t === '∞' ? 'infinity' : t === '0' ? 'zero' : t === 'num' ? 'a non-zero number' : 'something that cannot be decided'; };
       h += step(key('Step 1. ') + 'Factor by factor: ' + T(texify(p.a)) + ' tends to ' + dice(tA) + ' and ' + T(texify(p.b)) + ' to ' + dice(tB) + '.');
       if (!((tA === '0' && tB === '∞') || (tA === '∞' && tB === '0'))) {
         h += step(ok('It is not of the zero times infinity type') + ', so nothing needs to be transformed.');
@@ -1474,7 +1494,7 @@
       'Look at the table: the base approaches one and the exponent grows, and the result is neither one nor infinity, but a very specific irrational number.',
       'Also check that $\\lim_{n \\to \\infty}\\left(1-\\dfrac{1}{n}\\right)^{n}=e^{-1}$, and that changing the $1$ in the numerator to $k$ gives $e^{k}$.'
     ],
-      '<div class="ap-row">' + mini('k', 'numerator k', 1, 0.5) + sel('s', 'signo', [['1', '+'], ['-1', '\u2212']], '1') + '</div>');
+      '<div class="ap-row">' + mini('k', 'numerator k', 1, 0.5) + sel('s', 'sign', [['1', '+'], ['-1', '\u2212']], '1') + '</div>');
 
     live(root, out, function () {
       var k = nv(root, 'k'), s = parseInt(val(root, 's'), 10), a = s * k;

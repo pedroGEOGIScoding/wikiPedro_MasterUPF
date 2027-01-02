@@ -776,7 +776,7 @@
             'you cannot cross-multiply.');
         }
         h += rectaMulti([
-          { C: Conj.puntos([lo, hi]), rot: 'antes', col: COL.gris },
+          { C: Conj.puntos([lo, hi]), rot: 'before', col: COL.gris },
           { C: Conj.puntos([A, B]), rot: 'after', col: A < B ? COL.verde : COL.rojo }
         ], {
           marcas: [0], titulo: 'Position of the two numbers before and after the operation',
@@ -792,7 +792,7 @@
      6 · resolutor de inecuaciones de primer grado
      ================================================================== */
   R.inecPrimerGrado = function (node) {
-    S.shell(node, 'First-degree inequality step by step',
+    S.shell(node, 'Linear inequality step by step',
       'Write the whole inequality in a single box, with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> ' +
       'or <code>&lt;=</code>. Parentheses and denominators are allowed: <code>3x-5&gt;x+7</code>, ' +
       '<code>2(x-1)&lt;=5x+4</code>, <code>x/2-1&gt;=x/3</code>.',
@@ -1013,7 +1013,7 @@
           lista.push({ C: C, rot: 'condition ' + (i + 1), col: [COL.azul, COL.naranja, COL.morado, COL.teal][i % 4] });
         });
         var h = S.tabla(['Inequality', 'Simplified', 'Does the sign flip?', 'Solution set'], filas);
-        lista.push({ C: CF, rot: 'sistema', col: CF.esVacio() ? COL.rojo : COL.verde });
+        lista.push({ C: CF, rot: 'system', col: CF.esVacio() ? COL.rojo : COL.verde });
         h += rectaMulti(lista, {
           titulo: 'Every condition and the final intersection',
           cap: 'The solution of the system is the part common to all the bands. It only takes one condition to fail ' +
@@ -1131,7 +1131,7 @@
      10 · tabla de signos de grado cualquiera
      ================================================================== */
   R.tablaSignosPol = function (node) {
-    S.shell(node, 'Sign table and higher-degree inequalities',
+    S.shell(node, 'Sign charts and higher-degree inequalities',
       'Enter the polynomial, expanded or factored, and choose the relation. Valid examples: ' +
       '<code>x^3-x</code>, <code>(x-1)(x+2)(x-3)</code>, <code>x^4-5x^2+4</code>, <code>(x-2)^2(x+1)</code>. ' +
       'The comparison is always with 0: if your inequality does not have zero on one side, move everything to one side first.',
@@ -1949,7 +1949,7 @@
               return String.fromCharCode(97 + j) + ') ' + S.esc(t);
             }).join(' &nbsp;·&nbsp; ') + '</div>';
           var estado = elegida === null ? S.badge('unanswered', 'info')
-            : acierto ? S.badge('correcta', 'si') : S.badge('incorrecta', 'no');
+            : acierto ? S.badge('correct', 'si') : S.badge('incorrect', 'no');
           var coment = (verTodo || (elegida !== null && !acierto))
             ? '<div class="ap-nota">' + (elegida !== null && !acierto
               ? 'The correct answer is <b>' + String.fromCharCode(97 + q.ok) + '</b>. ' : '') + q.expl + '</div>'

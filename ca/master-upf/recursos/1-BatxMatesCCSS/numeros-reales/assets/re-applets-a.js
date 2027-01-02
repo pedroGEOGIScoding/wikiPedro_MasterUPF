@@ -224,7 +224,7 @@
           });
         }
 
-        return S.tabla(['Número', 'Conjunt mínim', 'Cadena d\'inclusions', 'Valor aproximat', 'Per què'], filas) +
+        return S.tabla(['Nombre', 'Conjunt mínim', 'Cadena d\'inclusions', 'Valor aproximat', 'Per què'], filas) +
           S.kvs(['Naturals: <b>' + cuenta.N + '</b>', 'Enters no naturals: <b>' + cuenta.Z + '</b>',
             'Racionals no enters: <b>' + cuenta.Q + '</b>', 'Irracionals: <b>' + cuenta.I + '</b>']) +
           fig +
@@ -404,7 +404,7 @@
   /* ---------------- 1.4 densidad ---------------------------------- */
   R.densidad = function (node) {
     S.shell(node, 'Densitat dels racionals',
-      'Tria dos números i l\'applet fabrica quants nombres vulguis entre ells, primer amb el punt mitjà i després amb la mitjana aritmètica repetida. ' +
+      'Tria dos nombres i l\'applet fabrica quants nombres vulguis entre ells, primer amb el punt mitjà i després amb la mitjana aritmètica repetida. ' +
       'Format d\'entrada: a cada casella, un enter, un decimal amb coma o una fracció amb barra. També valen <code>pi</code>, <code>e</code>, <code>sqrt2</code>. ' +
       'Exemple: <code>1/3</code> i <code>2/5</code>.',
       [{ id: 'a', label: 'Primer nombre', type: 'text', value: '1/3', ancho: '150px' },
@@ -577,7 +577,7 @@
           h += S.paso(1, 'Regla usada: ' + TEXTOREGLA[v.regla] + '.');
           h += S.paso(2, 'Les xifres segueixen per sempre i <b>mai</b> es repeteix un bloc fix, perquè els nombres que es van escrivint són cada vegada més llargs.', 'ap-paso-clave');
           h += S.paso(3, 'En no haver-hi període, el nombre no pot escriure\'s com a fracció: és irracional.');
-          h += S.tabla(['Regla', 'Número', 'Primeres xifres'],
+          h += S.tabla(['Regla', 'Nombre', 'Primeres xifres'],
             Object.keys(TEXTOREGLA).map(function (k2) {
               return [k2, K('0{,}' + cifrasRegla(k2, 18) + '\\ldots'), TEXTOREGLA[k2]];
             }));
@@ -772,7 +772,7 @@
         var hR = 190, wR = hR * phi, xR = (W - wR) / 2, yR = 210;
         bd += S.rect(xR, yR, wR, hR, 'rgba(25,118,210,.08)', COL.azul, { r: 0, sw: 2.4 });
         bd += S.rect(xR, yR, hR, hR, 'rgba(46,125,50,.10)', COL.verde, { r: 0, sw: 2.2 });
-        bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'cuadrado', { size: 18, fill: COL.verde, weight: '700' });
+        bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'quadrat', { size: 18, fill: COL.verde, weight: '700' });
         bd += S.txt(xR + hR + (wR - hR) / 2, yR + hR / 2 + 8, 'auri', { size: 17, fill: COL.azul, weight: '700' });
         bd += S.txt(xR + wR / 2, yR + hR + 34, 'Rectangle auri: en treure-li un quadrat queda un altre rectangle auri', { size: 17, fill: COL.gris });
         h += S.svgWrap(bd, W, H, 'Segment dividit en proporció àuria i rectangle auri',

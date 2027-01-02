@@ -123,7 +123,7 @@
     if (!parts.length) throw new Error('escriu els coeficients separats per comes, per exemple <code>3,-5,3</code>.');
     var c = parts.map(function (t) {
       var v = parseFloat(t.replace(',', '.'));
-      if (!isFinite(v)) throw new Error('el coeficient <code>' + t + '</code> no és un número.');
+      if (!isFinite(v)) throw new Error('el coeficient <code>' + t + '</code> no és un nombre.');
       return v;
     });
     while (c.length > 1 && Math.abs(c[0]) < 1e-12) c.shift();
@@ -750,6 +750,25 @@
     });
   };
 
+  /* Dibujo del triángulo de Sierpinski (como máximo 7 iteraciones: más ya no se distingue) */
+  function sierpSVG(k) {
+    var d = '', R3 = Math.sqrt(3) / 2;
+    function r(v) { return v.toFixed(2); }
+    (function tri(x, y, l, n) {
+      if (!n) { d += 'M' + r(x) + ' ' + r(y) + 'h' + r(l) + 'L' + r(x + l / 2) + ' ' + r(y - l * R3) + 'z'; return; }
+      var m = l / 2;
+      tri(x, y, m, n - 1);
+      tri(x + m, y, m, n - 1);
+      tri(x + m / 2, y - m * R3, m, n - 1);
+    })(8, 408, 464, Math.min(k, 7));
+    return '<figure class="ap-fig mx-fig" style="max-width:28rem;margin-inline:auto">' +
+      '<svg viewBox="0 0 480 416" role="img" aria-label="' + 'triangle de Sierpinski' + '">' +
+      '<path d="' + d + '" fill="#2e7d32"/></svg><figcaption class="ap-figcap">' +
+      'En verd, el que queda del triangle a la iteració ' + Math.min(k, 7) + '.' +
+      (k > 7 ? ' El dibuix s’atura a la 7a: a partir d’aquí els triangles són tan petits que no es distingeixen.' : '') +
+      '</figcaption></figure>';
+  }
+
   LI.sierpinski = function (root) {
     var out = shell(root, 'Applet · Triangles infinits de Sierpinski', [
       'El triangle de Sierpinski es construeix partint d\'un triangle equilàter, unint els punts mitjans dels seus costats i traient el color al triangle central. El procés es repeteix en cada triangle acolorit.',
@@ -769,6 +788,7 @@
       var A = Math.pow(0.75, k);
       var h = step(key('Model: ') + 'si l\'àrea inicial és 1, després de $n$ iteracions l\'àrea acolorida és ' +
         T('A_{n}=\\left(\\dfrac{3}{4}\\right)^{n}') + '.');
+      h += sierpSVG(k);
       h += tbl(['Iteració', 'Triangles', 'Àrea acolorida', 'Àrea blanca'], rows);
       h += step('Amb ' + key(String(k)) + ' iteracions l\'àrea acolorida és ' + chip(num(A, 8)) +
         ', és a dir, un ' + chip(num(A * 100, 4) + ' %') + ' del triangle inicial.');
@@ -799,7 +819,7 @@
       'Prova $n^{2}$, $n^{-2}$, $2^{n}$, $\\left(\\tfrac{1}{2}\\right)^{n}$ i $(-2)^{n}$.',
       'El cas $k\\leq-1$ és el més interessant: els termes alternen de signe i no hi ha límit.'
     ],
-      '<div class="ap-row">' + sel('t', 'tipo', [['nk', 'n elevat a k'], ['kn', 'k elevat a n']], 'kn') +
+      '<div class="ap-row">' + sel('t', 'tipus', [['nk', 'n elevat a k'], ['kn', 'k elevat a n']], 'kn') +
       mini('k', 'valor de k', 2, 0.5) + '</div>');
 
     live(root, out, function () {
@@ -1425,7 +1445,7 @@
         return h + tabla + step(key('Límit estimat: ') + desc(L));
       }
       var A = parse(p.a), B = parse(p.b), tA = tipo(A), tB = tipo(B);
-      var dice = function (t) { return t === '∞' ? 'infinito' : t === '0' ? 'cero' : t === 'num' ? 'un nombre diferent de zero' : 'alguna cosa que no es pot decidir'; };
+      var dice = function (t) { return t === '∞' ? 'infinito' : t === '0' ? 'zero' : t === 'num' ? 'un nombre diferent de zero' : 'alguna cosa que no es pot decidir'; };
       h += step(key('Pas 1. ') + 'Factor per factor: ' + T(texify(p.a)) + ' tendeix a ' + dice(tA) + ' i ' + T(texify(p.b)) + ' a ' + dice(tB) + '.');
       if (!((tA === '0' && tB === '∞') || (tA === '∞' && tB === '0'))) {
         h += step(ok('No és del tipus zero per infinit') + ', així que no cal transformar res.');
@@ -1474,7 +1494,7 @@
       'Observa la taula: la base s\'acosta a u i l\'exponent creix, i el resultat no és ni u ni infinit, sinó un nombre irracional molt concret.',
       'Comprova també que $\\lim_{n \\to \\infty}\\left(1-\\dfrac{1}{n}\\right)^{n}=e^{-1}$, i que canviar l\'$1$ del numerador per una $k$ dona $e^{k}$.'
     ],
-      '<div class="ap-row">' + mini('k', 'numerador k', 1, 0.5) + sel('s', 'signo', [['1', '+'], ['-1', '\u2212']], '1') + '</div>');
+      '<div class="ap-row">' + mini('k', 'numerador k', 1, 0.5) + sel('s', 'signe', [['1', '+'], ['-1', '\u2212']], '1') + '</div>');
 
     live(root, out, function () {
       var k = nv(root, 'k'), s = parseInt(val(root, 's'), 10), a = s * k;

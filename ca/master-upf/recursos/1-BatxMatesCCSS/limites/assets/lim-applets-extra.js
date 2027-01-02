@@ -146,7 +146,7 @@
 
     live(root, out, function () {
       var src = val(root, 'f'), a = nv(root, 'a'), eps = nv(root, 'eps'), f = parse(src);
-      if (!(eps > 0)) throw new Error('epsilon ha de ser un número positiu.');
+      if (!(eps > 0)) throw new Error('epsilon ha de ser un nombre positiu.');
       var S = lados(f, a), unLado = S.i.kind === 'dom' || S.d.kind === 'dom';
       entorno(S, a);
       var U = S.i.kind === 'dom' ? S.d : S.i;
@@ -680,7 +680,7 @@
       'Tria el tipus i l\'applet construeix un exemple, el dibuixa i explica per què pertany a aquesta categoria.',
       'Repte: en l\'evitable, digues quin valor caldria assignar per arreglar-la. És la pregunta típica d\'examen.'
     ],
-      '<div class="ap-row">' + sel('t', 'tipo', [['ev', 'evitable'], ['sf', 'salt finit'], ['si', 'salt infinit']], 'ev') +
+      '<div class="ap-row">' + sel('t', 'tipus', [['ev', 'evitable'], ['sf', 'salt finit'], ['si', 'salt infinit']], 'ev') +
       mini('a', 'punt a', 1, 0.5) + '</div>');
 
     live(root, out, function () {

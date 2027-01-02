@@ -588,7 +588,7 @@
       [ { id: 'a', label: 'Approximation', type: 'text', value: '3.14', place: '3.14', ancho: '140px' },
         { id: 'd', label: 'Order of approximation', type: 'select', value: '2', options: [
           { value: '-3', label: 'thousands' }, { value: '-2', label: 'hundreds' }, { value: '-1', label: 'tens' },
-          { value: '0', label: 'unidades' }, { value: '1', label: 'tenths' }, { value: '2', label: 'hundredths' },
+          { value: '0', label: 'units' }, { value: '1', label: 'tenths' }, { value: '2', label: 'hundredths' },
           { value: '3', label: 'thousandths' }, { value: '4', label: 'ten-thousandths' }, { value: '5', label: 'hundred-thousandths' } ] },
         { id: 'modo', label: 'Method', type: 'select', value: 'redondea', options: [
           { value: 'redondea', label: 'rounding' }, { value: 'trunca', label: 'truncation' } ] },

@@ -550,7 +550,7 @@
     /* Si el numerador y el denominador comparten factor, se simplifica */
     var gk = mcd(Math.round(numK), Math.round(dEnt)) || 1;
     var kNum = numK / gk, kDen = dEnt / gk;
-    if (gk > 1) pasos.push('The numerator and denominator share the factor $' + gk + '$, so it is cancelled.');
+    if (gk > 1) pasos.push('The numerator and denominator share the factor $' + gk + '$, so it is canceled.');
     var interior = radTex(conjA, 2, ra) + (conjB < 0 ? ' - ' + radTex(-conjB, 2, rb) : ' + ' + radTex(conjB, 2, rb));
     var numTex = (kNum === 1 ? '' : (kNum === -1 ? '-' : kNum)) +
       (kNum === 1 ? interior : '\\left(' + interior + '\\right)');
@@ -709,17 +709,20 @@
 
     /* puntos destacados */
     (opts.puntos || []).forEach(function (p) {
-      var x = X(p.x);
+      /* un punto fuera de la ventana se marca en el borde, con una flecha en el rótulo */
+      var fuera = p.x < min ? -1 : (p.x > max ? 1 : 0);
+      var x = fuera ? (fuera < 0 ? mx - 14 : W - mx + 14) : X(p.x);
       var arriba = p.arriba !== false;
       var col = p.col || COL.rojo;
       b += line(x, yy - (arriba ? 46 : -46), x, yy, col, 1.6, '5 4');
       if (p.hueco) b += circle(x, yy, 8, '#fff', col, 3);
       else b += circle(x, yy, 8, col, '#fff', 2.4);
       if (p.tex) {
-        var wf = estrecho() ? 220 : 380;
-        b += '<foreignObject x="' + (estrecho() ? Math.max(0, Math.min(W - wf, x - wf / 2)) : x - wf / 2) + '" y="' + (arriba ? yy - 84 : yy + 44) + '" width="' + wf + '" height="40">' +
+        var wf = fuera ? 160 : (estrecho() ? 220 : 380);
+        var tx = !fuera ? p.tex : (fuera < 0 ? '\\leftarrow ' + p.tex : p.tex + ' \\rightarrow');
+        b += '<foreignObject x="' + (estrecho() || fuera ? Math.max(0, Math.min(W - wf, x - wf / 2)) : x - wf / 2) + '" y="' + (arriba ? yy - 84 : yy + 44) + '" width="' + wf + '" height="40">' +
           '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:19px;color:' + col + '">' +
-          '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
+          '<span data-tex="' + esc(tx) + '"></span></div></foreignObject>';
       }
     });
     b += rotulos;

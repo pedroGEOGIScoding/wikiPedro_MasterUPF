@@ -1153,10 +1153,10 @@
       'Pregunta guiada: la velocitat mitjana entre ' + T('0') + ' i ' + T('14') +
       ' segons, coincideix amb la velocitat mitjana entre ' + T('0') + ' i ' + T('6') + '? Per què no?'
     ],
-      rowText('t', 'tiempos', '0, 2, 4, 6, 8, 10, 12, 14') +
-      rowText('d', 'distancias', '0, 100, 175, 230, 270, 300, 325, 340') +
+      rowText('t', 'temps', '0, 2, 4, 6, 8, 10, 12, 14') +
+      rowText('d', 'distàncies', '0, 100, 175, 230, 270, 300, 325, 340') +
       row(mini('t1', 't\u2081', 0, 1) + mini('t2', 't\u2082', 14, 1) +
-        sel('u', 'unidades', [['m/s', 'metres i segons'], ['km/min', 'quilòmetres i minuts']], 'm/s'))
+        sel('u', 'unitats', [['m/s', 'metres i segons'], ['km/min', 'quilòmetres i minuts']], 'm/s'))
     );
 
     live(node, out, function () {
@@ -1561,12 +1561,12 @@
       'Comença amb <code>x-x^2</code> a <code>a = 2</code>, l\'exercici del llibre: surt ' + T('y=-3x+4') + '.',
       'Prova <code>4/(x-2)</code> a <code>a = 3</code>: surt ' + T('y=-4x+16') + '.',
       'Prova <code>x^2/(x^2+1)</code> i cerca on la tangent és horitzontal. ' +
-      'Pista: pon ' + T('a=0') + ' i mira el valor de ' + T("f'(a)") + '.',
+      'Pista: posa ' + T('a=0') + ' i mira el valor de ' + T("f'(a)") + '.',
       'L\'error més repetit és confondre ' + T('f(a)') + ' amb ' + T("f'(a)") +
       '. El primer és l\'altura del punt; el segon, la inclinació. Aquí els veus separats.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x-x^2') +
-      row(mini('a', 'a', 2, 0.5) + sel('n', 'dibujar', [['t', 'només la tangent'], ['tn', 'tangent i normal']], 't'))
+      row(mini('a', 'a', 2, 0.5) + sel('n', 'dibuixa', [['t', 'només la tangent'], ['tn', 'tangent i normal']], 't'))
     );
 
     live(node, out, function () {

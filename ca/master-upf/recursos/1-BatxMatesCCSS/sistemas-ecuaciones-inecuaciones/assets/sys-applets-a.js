@@ -994,7 +994,7 @@
     S.shell(node, 'Mètode de reducció',
       COMO_ECU + '<br>' +
       'Tria quina incògnita vols <b>fer desaparèixer</b>. L\'applet calcula el m.c.m. dels seus dos ' +
-      'coeficients, multiplica cada equació pel número necessari perquè quedin oposats i suma ' +
+      'coeficients, multiplica cada equació pel nombre necessari perquè quedin oposats i suma ' +
       'les dues equacions. És el mètode més ràpid quan els coeficients d\'una incògnita ja són ' +
       'iguals o oposats, com en $3x+2y=7$ i $3x-2y=1$.',
       [

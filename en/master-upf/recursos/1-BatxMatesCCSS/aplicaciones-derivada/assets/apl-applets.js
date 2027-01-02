@@ -742,8 +742,8 @@
           { f: function (x) { return x >= c0 ? polyEval(pd, x) : NaN; }, color: '#e67e22' }
         ],
         vlineas: [{ x: c0, color: '#999' }],
-        puntos: Math.abs(vi - vd) < 1e-9 ? [{ x: c0, y: vd, etiqueta: 'corte' }]
-          : [{ x: c0, y: vd, color: '#e67e22', etiqueta: 'corte' }, { x: c0, y: vi, color: '#1f6feb', abierto: true, etiqueta: '' }]
+        puntos: Math.abs(vi - vd) < 1e-9 ? [{ x: c0, y: vd, etiqueta: 'intersection' }]
+          : [{ x: c0, y: vd, color: '#e67e22', etiqueta: 'intersection' }, { x: c0, y: vi, color: '#1f6feb', abierto: true, etiqueta: '' }]
       });
     });
   });
@@ -765,7 +765,7 @@
       ['suma', 'Two numbers with a fixed sum and maximum product']
     ]);
     var dato = entrada('20', true);
-    fila(o.ctr, 'problema', sel);
+    fila(o.ctr, 'problem', sel);
     fila(o.ctr, 'value from the statement', dato);
     var cv = lienzo(720, 360);
     o.caja.insertBefore(cv, o.out);
@@ -876,7 +876,7 @@
           T('\\mathbb{R}') + '.');
       }
       paso(o.out, tablaSignos(cand, function (x) { return polyEval(d2, x); },
-        T("f''(x)"), ['forma', ok('convex'), bad('concave')]));
+        T("f''(x)"), ['shape', ok('convex'), bad('concave')]));
 
       var i, pts = [];
       for (i = 0; i < cand.length; i++) {
@@ -1154,7 +1154,7 @@
 
     var sel = selector(retos.map(function (r, i) { return [String(i), r.n]; }));
     var btn = boton('show the graph');
-    fila(o.ctr, 'reto', sel);
+    fila(o.ctr, 'challenge', sel);
     fila(o.ctr, '', btn);
     var cv = lienzo(720, 380);
     cv.style.display = 'none';
@@ -1254,7 +1254,7 @@
       });
       paso(o.out, '<b>Curvature.</b> ' + T("f''(x)=" + polyTex(d2)) + '.');
       paso(o.out, tablaSignos(infl, function (x) { return polyEval(d2, x); },
-        T("f''(x)"), ['forma', ok('convex'), bad('concave')]));
+        T("f''(x)"), ['shape', ok('convex'), bad('concave')]));
       for (i = 0; i < infl.length; i++) {
         pts.push({ x: infl[i], y: polyEval(c, infl[i]), color: '#8e44ad', etiqueta: 'inflection' });
       }
@@ -1365,7 +1365,7 @@
           var p = polos[i], h = enPolo(f, p);
           if (!h.hueco) {
             paso(o.out, '<b>Vertical</b> at ' + T('x=' + num(p)) +
-              (h.mn ? '. Although the numerator also vanishes, after cancelling the factor is still in the denominator' : '') +
+              (h.mn ? '. Although the numerator also vanishes, after canceling the factor is still in the denominator' : '') +
               '. From the left the function tends to ' +
               T(h.izq ? '+\\infty' : '-\\infty') + ' and from the right to ' +
               T(h.der ? '+\\infty' : '-\\infty') + '.');
@@ -1552,7 +1552,7 @@
           vl.push({ x: p });
         } else if (!h.hueco) {
           paso(o.out, T('x=' + num(p)) + ': both vanish, but the factor appears more times in the denominator than in the numerator; ' +
-            'after cancelling it still remains in the denominator, so there is a ' + key('vertical asymptote') + '.', true);
+            'after canceling it still remains in the denominator, so there is a ' + key('vertical asymptote') + '.', true);
           vl.push({ x: p });
         } else {
           paso(o.out, T('x=' + num(p)) + ': both vanish and the factor cancels completely, so there is a ' +

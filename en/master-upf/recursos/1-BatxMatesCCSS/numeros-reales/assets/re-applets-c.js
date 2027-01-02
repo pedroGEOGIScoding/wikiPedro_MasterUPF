@@ -828,7 +828,7 @@
      12 · ECUACIONES LOGARÍTMICAS  (clave ecuacionesLog)
      ================================================================== */
   R.ecuacionesLog = function (node) {
-    S.shell(node, 'Logarithmic Equations',
+    S.shell(node, 'Logarithmic equations',
       'Two types are solved. Type A: $\\log_b(ax+c) = m$, which is rewritten in exponential form. ' +
       'Type B: $\\log_b x + \\log_b(x+k) = m$, where the sum is first gathered into a single logarithm. ' +
       'Enter the data as integers. Example of type A: base <code>2</code>, $a=1$, $c=6$, $m=3$, that is, $\\log_2(x+6) = 3$.',
@@ -891,8 +891,8 @@
             buenas.length ? 'ap-paso-clave' : 'ap-paso-avi');
           var col = function (L) { return k === 0 ? L.filter(function (_, z) { return z !== 2; }) : L; };
           h += S.tabla(col(['Root', 'Value of $x$', 'Value of $x' + mas(k) + '$', 'Domain']), [
-            col([K('x_1'), K(kf(r1, 6)), K(kf(r1 + k, 6)), valida(r1) ? S.badge('valid', 'si') : S.badge('rechazada', 'no')]),
-            col([K('x_2'), K(kf(r2, 6)), K(kf(r2 + k, 6)), valida(r2) ? S.badge('valid', 'si') : S.badge('rechazada', 'no')])
+            col([K('x_1'), K(kf(r1, 6)), K(kf(r1 + k, 6)), valida(r1) ? S.badge('valid', 'si') : S.badge('rejected', 'no')]),
+            col([K('x_2'), K(kf(r2, 6)), K(kf(r2 + k, 6)), valida(r2) ? S.badge('valid', 'si') : S.badge('rejected', 'no')])
           ], {thPrimera:false});
           h += S.resultado(buenas.length ? K(buenas.map(function (x) { return 'x = ' + kf(x, 6); }).join(',\\; ')) : K('\\text{no solution}'),
             'solution of the equation');
@@ -972,8 +972,8 @@
           options:[
             {value:'racionales', label:'rationals and fractions'},
             {value:'notacion', label:'scientific notation'},
-            {value:'radicales', label:'radicales'},
-            {value:'logaritmos', label:'logaritmos'},
+            {value:'radicales', label:'radicals'},
+            {value:'logaritmos', label:'logarithms'},
             {value:'errores', label:'approximations and errors'}
           ]},
         {id:'resp', label:'Your answer', type:'text', value:'', ancho:'200px', place:'for example 3/4 or 0.75'},
@@ -997,7 +997,7 @@
           try { dado = S.valorSimbolico(txt).v; }
           catch (x) { msg = x.message; }
           if (dado === null) h += '<div class="ap-ko">I don\'t understand the answer: ' + S.esc(msg) + '</div>';
-          else if (casiIgual(dado, e.val, 1e-3)) h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' Your answer matches the expected result.</div>';
+          else if (casiIgual(dado, e.val, 1e-3)) h += '<div class="ap-ok">' + S.badge('correct', 'si') + ' Your answer matches the expected result.</div>';
           else h += '<div class="ap-ko">' + S.badge('not yet', 'no') + ' Check your calculation. Hint: ' + e.pista + '</div>';
         } else {
           h += '<div class="mx-info">Hint available: ' + e.pista + '</div>';

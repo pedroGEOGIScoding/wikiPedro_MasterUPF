@@ -411,7 +411,7 @@
         h += '<p>Per què funciona: de $P(x) = C(x)\\left(' + T(d) + '\\right) + R$ se\'n dedueix ' +
           '$\\dfrac{P(x)}{' + A.tex(true) + '} = C(x)\\left(' + divisorTex(raiz) + '\\right) + \\dfrac{R}{' + A.tex(true) + '}$. ' +
           'En aplicar Ruffini a l\'esquerra, obtens $C(x)$ intacte i el residu reduït a la ' +
-          (A.txt() === '2' ? 'mitad' : 'fracció $\\dfrac{R}{' + A.tex(true) + '}$') + '.</p>';
+          (A.txt() === '2' ? 'meitat' : 'fracció $\\dfrac{R}{' + A.tex(true) + '}$') + '.</p>';
         h += '<p>Per a saber si ' + K(T(d)) + ' és factor de $P(x)$ n\'hi ha prou amb el valor numèric: ' +
           K('P\\left(' + raiz.tex(true) + '\\right) = ' + S.pEval(p, raiz).valor.tex(true)) +
           '. ' + (restoReal.n === 0n ? 'Val 0, així que la divisió és exacta.' : 'No val 0, així que la divisió no és exacta.') + '</p>';
@@ -549,7 +549,7 @@
           var esRaiz = val.n === 0n;
           if (esRaiz) raices.push(c);
           filas.push([K(c.tex(true)),
-            c.esEntero() ? 'enter' : 'fraccionario',
+            c.esEntero() ? 'enter' : 'fraccionari',
             K('P\\left(' + c.tex(true) + '\\right) = ' + val.tex(true)),
             S.badge(esRaiz ? 'arrel' : 'no', esRaiz ? 'si' : 'no')]);
         });
@@ -677,7 +677,7 @@
         var filas = mapa.map(function (m) {
           return [K('x = ' + m.raiz.tex(true)), String(m.mult),
             K('P\\left(' + m.raiz.tex(true) + '\\right) = ' + S.pEval(p, m.raiz).valor.tex(true)),
-            m.mult % 2 === 0 ? 'rebote' : 'corte'];
+            m.mult % 2 === 0 ? 'rebot' : 'tall'];
         });
         h += S.tabla(['Arrel', 'Multiplicitat', 'Comprovació', 'A la gràfica'], filas);
 

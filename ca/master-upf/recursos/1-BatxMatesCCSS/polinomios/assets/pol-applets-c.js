@@ -215,7 +215,7 @@
           if (F.xk) piezas.push('el factor ' + K(S.potTex('x', F.xk)) + ' (el terme independent és 0)');
           t1 = 'Traiem factor comú: ' + piezas.join(' i ') + '.';
         } else {
-          t1 = 'No hi ha factor comú: el coeficient principal ja és enter i el terme independent no és 0.';
+          t1 = 'No hi ha factor comú: els coeficients no tenen divisors comuns (diferents d\'1) i el terme independent no és 0.';
         }
         h += S.paso(n, t1);
 
@@ -377,7 +377,7 @@
         h += S.paso(3, 'Es divideix cada terme entre el factor comú ' + K(T(comun)) + '.');
         h += S.expr('Resultat', T(p) + ' = ' + S.pTexPar(comun) + '\\left(' + T(resto) + '\\right)');
         var ok = S.pIgual(S.pMult(comun, resto), p);
-        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'comprobado' : 'revisa', ok ? 'si' : 'no') +
+        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'comprovat' : 'revisa', ok ? 'si' : 'no') +
           ' En desfer el parèntesi es recupera ' + K(T(S.pMult(comun, resto))) + '.</div>';
         return h;
       }));
@@ -561,7 +561,7 @@
         h += S.paso(2, 'Propietat del producte nul: un producte és zero si i només si algun dels seus factors és zero. ' +
           'Cada factor de grau 1 dona una solució; el factor numèric mai no s\'anul·la.');
         var filas = [];
-        if (F.xk) filas.push([K('x^{' + F.xk + '} = 0'), K('x = 0'), String(F.xk)]);
+        if (F.xk) filas.push([K(S.potTex('x', F.xk) + ' = 0'), K('x = 0'), String(F.xk)]);
         F.lineales.forEach(function (L) {
           filas.push([K(S.factorLinTex(L.raiz) + ' = 0'), K('x = ' + L.raiz.tex(true)), String(L.mult)]);
         });
@@ -691,7 +691,7 @@
             'Ratllar el sumand ' + K(termino) + ' a dalt i a baix: ' +
             (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(el denominador s\'anul·laria)}')) +
             'Els sumands <b>no</b> es cancel·len. Només es cancel·len els factors d\'un producte, perquè cancel·lar és ' +
-            'dividir numerador i denominador entre el mateix polinomi, i una suma no es pot dividir terme a terme.</div>';
+            'dividir numerador i denominador entre el mateix polinomi, i en dividir una suma s\'han de dividir <b>tots</b> els termes, no esborrar-ne només un.</div>';
           var vn = S.pEvalNum(n, x0), vd = S.pEvalNum(d, x0);
           var filas = [];
           if (vd !== 0) {
@@ -736,7 +736,7 @@
           { label: '(x+3)/(x²−1) + (2x−5)/(x+1)', title: 'El m.c.m. és x²−1', apply: function (c) { c.n1.value = 'x+3'; c.d1.value = 'x^2-1'; c.n2.value = '2x-5'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '1/(x−1) + 1/(x+1)', title: 'Denominadors primers entre si', apply: function (c) { c.n1.value = '1'; c.d1.value = 'x-1'; c.n2.value = '1'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '(x²−4x+4)/(x²−4) − 6x/(x+2)', title: 'Resta amb factorització', apply: function (c) { c.n1.value = 'x^2-4x+4'; c.d1.value = 'x^2-4'; c.n2.value = '6x'; c.d2.value = 'x+2'; c.op.value = '-'; } },
-          { label: '(3x−2)/(x²+x) + 4/(x²+x−2)', title: 'm.c.m. amb tres factors', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2+x-2'; c.op.value = '+'; } },
+          { label: '(3x−2)/(x²+x) + 4/(x²−1)', title: 'm.c.m. amb tres factors', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2-1'; c.op.value = '+'; } },
           { label: '2x/(x+1) − 3/x', title: 'Denominadors senzills', apply: function (c) { c.n1.value = '2x'; c.d1.value = 'x+1'; c.n2.value = '3'; c.d2.value = 'x'; c.op.value = '-'; } }
         ]
       }],
@@ -883,6 +883,21 @@
   /* ==================================================================
      12 · ENTRENADOR DE FACTORIZACIÓN   (clave entrenaFactoriza)
      ================================================================== */
+  /* ¿La respuesta está escrita como producto de factores de grado 1?
+     (solo se llama después de que S.parsePol haya entendido la expresión) */
+  function estaFactorizada(txt) {
+    var t = String(txt).toLowerCase().replace(/\s+/g, '').replace(/[−–—]/g, '-')
+      .replace(/[\[{]/g, '(').replace(/[\]}]/g, ')');
+    var nivel = 0, grupos = [], ini = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i);
+      if (c === '(') { if (nivel === 0) ini = i; nivel++; }
+      else if (c === ')') { nivel--; if (nivel === 0) grupos.push(t.slice(ini + 1, i)); }
+      else if (nivel === 0 && i > 0 && (c === '+' || c === '-') && t.charAt(i - 1) !== '*') return false;
+    }
+    return grupos.every(function (g) { return S.pGrado(S.parsePol(g, 'x', 'un factor')) <= 1; });
+  }
+
   R.entrenaFactoriza = function (node) {
     var est = { ej: null, nivel: null };
     function ale(n) { return Math.floor(Math.random() * n); }
@@ -923,8 +938,8 @@
     S.shell(node, 'Entrenador de factorització',
       'Tria el nivell, factoritza el polinomi que apareix i escriu la resposta com a producte: ' +
       '<code>(x-1)(x+2)</code>, <code>2(x-1)^2(x+3)</code> o <code>(2x-1)(x+1)</code>. ' +
-      'L\'applet multiplica el teu producte i el compara amb el polinomi original, així que qualsevol escriptura ' +
-      'equivalent s\'accepta. El botó «Un altre polinomi» en genera un de nou.',
+      'L\'applet multiplica el teu producte i el compara amb el polinomi original, així que s\'accepta qualsevol factorització ' +
+      'equivalent en factors de grau 1. El botó «Un altre polinomi» en genera un de nou.',
       [{
         id: 'nivel', type: 'select', label: 'Nivell', value: 'medio',
         options: [{ value: 'basico', label: 'bàsic (grau 2)' }, { value: 'medio', label: 'mitjà (grau 3, arrels enteres)' },
@@ -958,7 +973,9 @@
           try { dado = S.parsePol(txt, 'x', 'la teva factorització'); }
           catch (x) { msg = x.message; }
           if (!dado) h += '<div class="ap-ko">No entenc la resposta. ' + S.esc(msg) + '</div>';
-          else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correcto', 'si') +
+          else if (S.pIgual(dado, e.p) && !estaFactorizada(txt)) h += '<div class="ap-ko">' + S.badge('gairebé', 'info') +
+            ' La teva expressió val el mateix que el polinomi, però encara no està factoritzada del tot: escriu-la com a producte de factors de grau 1, com <code>(x-1)(x+2)</code>. Pista: ' + e.pista + '</div>';
+          else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correcte', 'si') +
             ' En multiplicar el teu producte surt exactament ' + K(T(e.p)) + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('encara no', 'no') + ' El teu producte val ' + K(T(dado)) +
             ', i hauria de valer ' + K(T(e.p)) + '. Pista: ' + e.pista + '</div>';
@@ -1051,8 +1068,11 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">No entenc la resposta. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">El denominador d\'una fracció algebraica no pot ser 0.</div>';
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.pGrado(S.mcdPol(n2, d2)) > 0)
+            h += '<div class="ap-ko">' + S.badge('gairebé', 'info') +
+              ' La teva fracció és equivalent, però encara es pot simplificar: numerador i denominador tenen un factor comú. Pista: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
-            h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' La teva fracció és equivalent a l\'esperada: ' +
+            h += '<div class="ap-ok">' + S.badge('correcte', 'si') + ' La teva fracció és equivalent a l\'esperada: ' +
               K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('encara no', 'no') +
             ' Els productes creuats no coincideixen. Pista: ' + e.pista + '</div>';

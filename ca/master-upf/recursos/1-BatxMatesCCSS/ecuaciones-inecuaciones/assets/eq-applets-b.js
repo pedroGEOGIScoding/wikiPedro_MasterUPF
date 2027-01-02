@@ -232,7 +232,7 @@
 
         if (S.pEsCero(Rr.cruzada)) {
           h += '<p class="ap-ok">L\'equació polinòmica que queda és ' + K('0 = 0') +
-            ': es compleix per a qualsevol número. L\'equació és una <b>identitat</b> i la seva solució és tot el domini ' +
+            ': es compleix per a qualsevol nombre. L\'equació és una <b>identitat</b> i la seva solució és tot el domini ' +
             K('D = ' + domTex) + '. Els valors prohibits continuen estant fora.</p>';
           h += rectaPuntos(prohib.map(function (p) {
             return { x: p.val(), tex: p.tex(true), col: COL.rojo, hueco: true };
@@ -310,7 +310,7 @@
           { txt: '1/x + 1/(x+1) = 1/2', tip: 'treballs conjunts', set: { n1: '1', d1: 'x', n2: '1', d2: 'x+1', n3: '1', d3: '2' } },
           { txt: '1/(x−1) + 1/(x+1) = 2/(x²−1)', tip: 'm.c.m. amb factors repetits', set: { n1: '1', d1: 'x-1', n2: '1', d2: 'x+1', n3: '2', d3: 'x^2-1' } },
           { txt: 'x/(x−2) + 1/(x+2) = 8/(x²−4)', tip: 'apareix una solució estranya', set: { n1: 'x', d1: 'x-2', n2: '1', d2: 'x+2', n3: '8', d3: 'x^2-4' } },
-          { txt: '3/(x+2) + 0 = 1/(x−1)', tip: 'dues fraccions simples', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
+          { txt: '3/(x+2) = 1/(x−1)', tip: 'dues fraccions simples', set: { n1: '3', d1: 'x+2', n2: '0', d2: '1', n3: '1', d3: 'x-1' } },
           { txt: '1/x + 1/(x−3) = 0', tip: 'segon membre nul', set: { n1: '1', d1: 'x', n2: '1', d2: 'x-3', n3: '0', d3: '1' } }
         ])
       ],
@@ -503,7 +503,7 @@
             }),
             label: 'Gràfica del radicand i del quadrat del segon membre',
             cap: 'Equació elevada al quadrat: els talls de ' + K('A(x)') + ' amb ' + K('B(x)^2') +
-              ' són més nombrosos. Els punts vermells són talls d\'aquesta segona gràfica que no ho són de la primera: solucions falses.'
+              ' poden ser més nombrosos. Els punts vermells, si n’hi ha, són talls d’aquesta segona gràfica que no ho són de la primera: solucions falses.'
           });
         }
         return h;
@@ -525,9 +525,10 @@
           { txt: '√(x²−x+1) = 2x+1', tip: 'una vàlida, una falsa', set: { a: 'x^2-x+1', b: '2x+1' } },
           { txt: '√(2x−3) = x−1', tip: 'solució doble', set: { a: '2x-3', b: 'x-1' } },
           { txt: '√(x+7) = x+1', tip: 'la clàssica amb solució falsa', set: { a: 'x+7', b: 'x+1' } },
+          { txt: '√(3x−2) = x', tip: 'les dues arrels són vàlides', set: { a: '3x-2', b: 'x' } },
           { txt: '√(2x+3) = x', tip: 'x = 3', set: { a: '2x+3', b: 'x' } },
           { txt: '√(x−1) = −2', tip: 'impossible: l\'arrel no és negativa', set: { a: 'x-1', b: '-2' } },
-          { txt: '√(3x+1) = 4', tip: 'inmediata', set: { a: '3x+1', b: '4' } },
+          { txt: '√(3x+1) = 4', tip: 'immediata', set: { a: '3x+1', b: '4' } },
           { txt: '√(x²+9) = x+1', tip: 'grau 2 que es cancel·la', set: { a: 'x^2+9', b: 'x+1' } }
         ])
       ],
@@ -767,7 +768,7 @@
             var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
             if (Q.tipo === 'cap') {
               info.sol = [];
-              info.nota = 'discriminante ' + S.nc(Q.disc, 0) + ' < 0: cap nombre real anul·la aquest factor';
+              info.nota = 'discriminant ' + S.nc(Q.disc, 0) + ' < 0: cap nombre real anul·la aquest factor';
             } else {
               info.sol = Q.raices.map(function (r) { return 'x = ' + r.tex(); });
               info.nota = Q.tipo === 'doble' ? 'una arrel doble' : 'dues arrels (discriminant ' + S.nc(Q.disc, 0) + ')';
@@ -1010,9 +1011,9 @@
       [
         { id: 'p', label: 'Polinomi P(x)', type: 'text', value: 'x^4-x^3-7x^2+13x-6', ancho: '20rem' },
         { id: 'modo', label: 'Escriptura dels factors', type: 'select', value: 'normal',
-          options: [{ value: 'normal', label: 'mónica: (x − p/q)' }, { value: 'entera', label: 'entera: (qx − p)' }] },
+          options: [{ value: 'normal', label: 'mònica: (x − p/q)' }, { value: 'entera', label: 'entera: (qx − p)' }] },
         chips([
-          { txt: 'x⁴−x³−7x²+13x−6', tip: 'arrel doble i factor quadràtic', set: { p: 'x^4-x^3-7x^2+13x-6' } },
+          { txt: 'x⁴−x³−7x²+13x−6', tip: 'inclou una arrel doble', set: { p: 'x^4-x^3-7x^2+13x-6' } },
           { txt: '2x³−3x²−3x+2', tip: 'arrel fraccionària', set: { p: '2x^3-3x^2-3x+2' } },
           { txt: 'x⁵−x³', tip: 'factor comú x³', set: { p: 'x^5-x^3' } },
           { txt: 'x⁴−16', tip: 'suma per diferència dues vegades', set: { p: 'x^4-16' } },
@@ -1058,7 +1059,7 @@
           var Q = S.solCuadratica(C.poly[2], C.poly[1], C.poly[0]);
           if (Q.tipo === 'cap') {
             filas.push(['Factor quadràtic irreductible: ' +
-              'discriminante ' + S.nc(Q.disc, 0) + ' < 0',
+              'discriminant ' + S.nc(Q.disc, 0) + ' < 0',
               T(C.poly) + ' \\neq 0 \\;\\;\\forall x \\in \\mathbb{R}', 'eq-mal']);
           } else {
             filas.push(['Resolc el factor quadràtic que queda',
@@ -1101,7 +1102,7 @@
      ================================================================== */
   R.logPropiedades = function (node) {
     S.shell(node, 'Verificador de les propietats del logaritme',
-      'Tria una base i dos números positius i comprova, amb valors concrets, cada propietat dels logaritmes. ' +
+      'Tria una base i dos nombres positius i comprova, amb valors concrets, cada propietat dels logaritmes. ' +
       'Els decimals s\'escriuen amb coma o amb punt: <code>2</code>, <code>0,5</code>, <code>10</code>. ' +
       'L\'exponent ' + K('p') + ' pot ser negatiu o fraccionari.',
       [
@@ -1115,7 +1116,7 @@
           { txt: 'base 10 · x = 1000', tip: 'logaritmes decimals', set: { b: '10', x: '1000', y: '100', p: '2' } },
           { txt: 'base e · x = 7,389', tip: 'logaritmes neperians', set: { b: '2,718281828', x: '7,389056', y: '2,718282', p: '2' } },
           { txt: 'base 3 · x = 81 · y = 9', tip: 'quocient exacte', set: { b: '3', x: '81', y: '9', p: '-2' } },
-          { txt: 'base 0,5 · x = 8', tip: 'base menor que 1: logaritmes negatius', set: { b: '0,5', x: '8', y: '2', p: '3' } },
+          { txt: 'base 0,5 · x = 8', tip: 'base menor que 1: aquí surten negatius', set: { b: '0,5', x: '8', y: '2', p: '3' } },
           { txt: 'base 2 · x = 5 · y = 7', tip: 'valors no exactes', set: { b: '2', x: '5', y: '7', p: '0,5' } }
         ])
       ],
@@ -1182,21 +1183,23 @@
      ================================================================== */
   R.logResolutor = function (node) {
     S.shell(node, 'Equació logarítmica: domini i solucions descartades',
-      'Dos modes. Amb <b>definició</b> resol ' + K('\\log_a A(x) = c') + '; amb <b>igualtat</b> resol ' +
+      'Tres modes. Amb <b>definició</b> resol ' + K('\\log_a A(x) = c') + '; amb <b>suma</b> resol ' +
+      K('\\log_a A(x) + \\log_a B(x) = c') + '; amb <b>igualtat</b> resol ' +
       K('\\log_a A(x) = \\log_a B(x)') + '. Escriu els arguments sense espais: <code>x-3</code>, ' +
-      '<code>x(x-3)</code>, <code>x^2-1</code>, <code>3x+3</code>. La base i el valor són enters.',
+      '<code>x^2-3x</code>, <code>x^2-1</code>, <code>3x+3</code>. La base i el valor són enters.',
       [
         { id: 'modo', label: 'Tècnica', type: 'select', value: 'def',
           options: [{ value: 'def', label: 'definició: log_a A(x) = c' },
+            { value: 'suma', label: 'suma de logaritmes: log_a A(x) + log_a B(x) = c' },
             { value: 'igual', label: 'igualar arguments: log_a A(x) = log_a B(x)' }] },
         { id: 'b', label: 'Base a', type: 'number', value: 10, min: 2, max: 20, step: 1, ancho: '7rem' },
         { id: 'a1', label: 'Argument A(x)', type: 'text', value: 'x-3', ancho: '13rem' },
-        { id: 'c', label: 'Valor c (mode definició)', type: 'number', value: 2, min: -6, max: 8, step: 1, ancho: '9rem' },
-        { id: 'a2', label: 'Argument B(x) (mode igualtat)', type: 'text', value: '3x+3', ancho: '13rem' },
+        { id: 'c', label: 'Valor c (modes definició i suma)', type: 'number', value: 2, min: -6, max: 8, step: 1, ancho: '9rem' },
+        { id: 'a2', label: 'Argument B(x) (modes suma i igualtat)', type: 'text', value: '3x+3', ancho: '13rem' },
         chips([
           { txt: 'log(x−3) = 2', tip: 'definició, base 10', set: { modo: 'def', b: 10, a1: 'x-3', c: 2 } },
           { txt: 'log₂(x²−3x) = 2', tip: 'dues solucions vàlides', set: { modo: 'def', b: 2, a1: 'x^2-3x', c: 2 } },
-          { txt: 'log x + log(x−3) = 1', tip: 'reduït a log(x(x−3)) = 1', set: { modo: 'def', b: 10, a1: 'x(x-3)', c: 1 } },
+          { txt: 'log x + log(x−3) = 1', tip: 'suma de logaritmes: cal que x > 0 i x − 3 > 0', set: { modo: 'suma', b: 10, a1: 'x', a2: 'x-3', c: 1 } },
           { txt: 'log₃(x+2) = −1', tip: 'valor negatiu del logaritme', set: { modo: 'def', b: 3, a1: 'x+2', c: -1 } },
           { txt: 'log(x²−1) = log(3x+3)', tip: 'una solució es descarta', set: { modo: 'igual', b: 10, a1: 'x^2-1', a2: '3x+3' } },
           { txt: 'log₂(x²) = log₂(4x)', tip: 'x = 0 queda fora del domini', set: { modo: 'igual', b: 2, a1: 'x^2', a2: '4x' } },
@@ -1253,6 +1256,57 @@
           return h;
         }
 
+        if (v.modo === 'suma') {
+          var B2 = S.parsePol(v.a2, 'x', 'l\'argument B(x)');
+          var c2 = S.entero(v.c, -6, 8, 'El valor c');
+          var pot2 = BigInt(b) ** BigInt(Math.abs(c2));
+          var val2 = c2 < 0 ? new F(1n, pot2) : new F(pot2);
+          var P2 = S.pResta(S.pMult(A, B2), S.pDe([val2]));
+          var par = function (p) {
+            var t = T(p);
+            return /^-|.[+\-]/.test(t) ? '\\left(' + t + '\\right)' : t;
+          };
+          var prod = par(A) + ' \\cdot ' + par(B2);
+          h += S.expr('Equació', '\\log_{' + b + '}\\left(' + T(A) + '\\right) + \\log_{' + b + '}\\left(' + T(B2) + '\\right) = ' + c2);
+          h += cadena([
+            ['Domini: els dos arguments han de ser positius', T(A) + ' > 0 \\;\\text{ i }\\; ' + T(B2) + ' > 0', 'eq-clave'],
+            ['Propietat del producte: un sol logaritme', '\\log_{' + b + '}\\left(' + prod + '\\right) = ' + c2],
+            ['Aplico la definició de logaritme', prod + ' = ' + b + '^{' + c2 + '} = ' + val2.tex()],
+            ['Equació polinòmica', T(P2) + ' = 0']
+          ]);
+          if (S.pGrado(P2) < 1) {
+            h += '<p class="ap-warn">Queda una igualtat sense incògnita: revisa els arguments.</p>';
+            return h;
+          }
+          var Sp2 = S.solPolinomica(P2);
+          var val3 = [], des3 = [];
+          var filas3 = Sp2.raices.map(function (r) {
+            var x = vr(r);
+            var av = S.pEvalNum(A, x), bv = S.pEvalNum(B2, x);
+            var ok = av > 1e-9 && bv > 1e-9;
+            (ok ? val3 : des3).push(r);
+            return {
+              celdas: [K('x = ' + tr(r)), K('A = ' + num(av, 3)), K('B = ' + num(bv, 3)),
+                ok ? S.badge('vàlida', 'si') : S.badge('descartada: argument no positiu', 'no')],
+              clase: ok ? 'ap-ok-row' : ''
+            };
+          });
+          h += '<h5>Comprovació obligatòria del domini</h5>';
+          h += filas3.length ? S.tabla(['Candidat', 'Argument A(x)', 'Argument B(x)', 'Veredicte'], filas3)
+            : '<p class="ap-warn">L\'equació polinòmica no té arrels reals: no hi ha solució.</p>';
+          h += S.resultado(K(val3.length ? '\\{' + val3.map(function (r) { return tr(r); }).join(',\\; ') + '\\}' : '\\varnothing'),
+            'conjunt solució');
+          if (des3.length) {
+            h += '<p class="ap-warn">Es descarta ' + des3.map(function (r) { return K('x = ' + tr(r)); }).join(', ') +
+              ': compleix l\'equació polinòmica, però en l\'equació original deixa algun argument negatiu o nul. ' +
+              'Reduir a un sol logaritme pot ampliar el domini.</p>';
+          }
+          h += rectaPuntos(val3.map(function (r) { return { x: vr(r), tex: tr(r), col: COL.verde }; })
+            .concat(des3.map(function (r) { return { x: vr(r), tex: tr(r), col: COL.rojo, arriba: false }; })),
+            'Solucions i descartades', 'En verd les vàlides; en vermell les que surten del domini.');
+          return h;
+        }
+
         /* modo definición */
         var c = S.entero(v.c, -6, 8, 'El valor c');
         var Lg = S.solLogaritmica(b, A, c);
@@ -1261,13 +1315,12 @@
         h += cadena([
           ['Domini: l\'argument ha de ser positiu', T(A) + ' > 0', 'eq-clave'],
           ['Aplico la definició de logaritme', T(A) + ' = ' + b + '^{' + c + '}'],
-          ['Calculo la potència', T(A) + ' = ' + S.kf(obj, 6)],
+          ['Calculo la potència', T(A) + ' = ' + (c < 0 ? '\\dfrac{1}{' + Math.pow(b, -c) + '}' : S.kf(obj, 6))],
           ['Equació polinòmica', T(Lg.reducida) + ' = 0']
         ]);
-        if (Math.abs(obj - Math.round(obj)) > 1e-9) {
-          h += '<p class="ap-note">Amb aquest valor de ' + K('c') + ' la potència ' + K(b + '^{' + c + '}') +
-            ' no és entera; l\'applet treballa amb el seu valor aproximat ' + K(S.kf(obj, 6)) +
-            ', així que les solucions són també aproximades.</p>';
+        if (c < 0) {
+          h += '<p class="ap-note">Amb un exponent negatiu, la potència ' + K(b + '^{' + c + '}') +
+            ' és una fracció, i el càlcul continua sent exacte.</p>';
         }
         var filas2 = Lg.validas.concat(Lg.descartadas).map(function (cc) {
           var ok = cc.arg > 1e-9;
@@ -1437,7 +1490,7 @@
         var Q = S.solCuadratica(new F(p), new F(q), new F(r));
         if (p !== 0) {
           h += S.kvs([
-            'discriminante ' + K('\\Delta = ' + S.nc(Q.disc, 0)),
+            'discriminant ' + K('\\Delta = ' + S.nc(Q.disc, 0)),
             Q.tipo === 'dos' ? 'dos valors de t' : (Q.tipo === 'doble' ? 'un valor doble de t' : 'cap valor real de t')
           ]);
         }
@@ -1648,7 +1701,7 @@
             paso: Math.max(1, Math.round((tmax - Math.min(0, t * 1.3)) / 10)),
             pasoY: Math.max(1, Math.round(ymax / 8)),
             curvas: [
-              { f: f, col: COL.azul, label: 'modelo', lx: 640, ly: 70 },
+              { f: f, col: COL.azul, label: 'model', lx: 640, ly: 70 },
               { f: g, col: COL.naranja, label: 'quantitat final', lx: 640, ly: 120, dash: true }
             ],
             puntos: [{ x: t, y: cf, col: COL.verde, tex: 't = ' + num(t, 2) }],

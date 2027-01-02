@@ -750,7 +750,7 @@
       var items = [{ type: 'fn', f: f, color: '#2a76dd' }];
 
       runs.forEach(function (r) {
-        if (verD) items.push({ type: 'seg', x1: r.a, y1: 0, x2: r.b, y2: 0, color: '#2a9d8f', width: 10 });
+        if (verD) items.push({ type: 'seg', x1: r.a, y1: 0, x2: r.b, y2: 0, color: '#2e7d32', width: 10 });
         if (verR) items.push({ type: 'seg', x1: 0, y1: r.min, x2: 0, y2: r.max, color: '#8e44ad', width: 10 });
         if (verG) {
           [[r.a, safe(f, r.a)], [r.b, safe(f, r.b)]].forEach(function (p) {
@@ -764,7 +764,7 @@
       /* Extremos del dominio marcados sobre el eje horizontal. */
       var marcas = [];
       runs.forEach(function (r) { marcas.push([r.a, 0], [r.b, 0]); });
-      items.push({ type: 'points', pts: marcas, fill: '#2a9d8f' });
+      items.push({ type: 'points', pts: marcas, fill: '#2e7d32' });
 
       h += plot(items, w, { alt: 'projeccions del domini i del recorregut' });
 
@@ -1082,7 +1082,7 @@
       var r = rangeOf(pts);
       if (r) h += step(key('Recorregut observat: ') + T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]'));
       h += plot([{ type: 'fn', f: f, color: '#2a9d8f' },
-                 { type: 'fn', f: g, color: '#cbd5e1', dash: true }], w);
+                 { type: 'fn', f: g, color: '#78909c', dash: true }], w);
       h += step(note('En gris discontinu, el radicand. On queda per sota de l\'eix i l\'índex és parell, la funció desapareix.'));
       return h;
     });
@@ -1137,8 +1137,8 @@
       h += step(dom);
       h += step('Comprovació en un punt: ' + T('f(2)=' + nt(safe(f, 2))) + ' i ' +
         T('f^{-1}\\left(' + nt(safe(f, 2)) + '\\right)=' + nt(safe(fi, safe(f, 2)))) + ' ' + ok('(tornem al 2)'));
-      h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2a9d8f' },
-                 { type: 'fn', f: function (x) { return x; }, color: '#cbd5e1', dash: true }],
+      h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2e7d32' },
+                 { type: 'fn', f: function (x) { return x; }, color: '#78909c', dash: true }],
         { xmin: -6, xmax: 8, ymin: -6, ymax: 8 }, { iguales: true });
       h += step(note('En blau $f$, en verd la seva inversa i en gris la recta $y=x$, que actua com a mirall.'));
       return h;
@@ -1225,21 +1225,22 @@
       'La part entera assigna a cada nombre el major enter menor o igual que ell. És una funció a trossos amb infinits trams constants.',
       'Apareix en tarifes per trams. Exemple del llibre: un supermercat dona un val de $5$ euros per cada $40$ euros de compra, cosa que es modela amb $f(x)=5\\left[\\dfrac{x}{40}\\right]$.',
       'Canvia el val i el tram i comprova quant rep un client segons la seva compra.',
-      'La part decimal s\'obté com a $x-[x]$, i és una funció periòdica de període $1$.'
+      'La part decimal s\'obté com a $x-[x]$, i és una funció periòdica de període $1$.',
+      'Amb una <b>quota fixa</b> es modelen tarifes com la de correus: $f(x)=c+v\\left[\\dfrac{x}{t}\\right]$.'
     ],
-      '<div class="ap-row">' + mini('v', 'val', 5) + mini('t', 'per cada', 40) + mini('x', 'compra', 95) + '</div>');
+      '<div class="ap-row">' + mini('v', 'per tram', 5) + mini('t', 'cada', 40) + mini('c', 'quota fixa', 0) + mini('x', 'x =', 95) + '</div>');
 
     live(root, out, function () {
-      var v = nv(root, 'v'), t = nv(root, 't'), x = nv(root, 'x');
+      var v = nv(root, 'v'), t = nv(root, 't'), c = nv(root, 'c'), x = nv(root, 'x');
       if (!(t > 0)) throw new Error('el tram ha de ser positiu.');
-      var f = function (u) { return v * Math.floor(u / t); };
-      var h = step('Model: ' + T('f(x)=' + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
-      h += step('Amb una compra de ' + T(nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
-        nt(Math.floor(x / t))) + ', així que rep ' + chip(T(nt(f(x)))));
-      h += step(note('Fixa\'t en el salt: fins ' + T(nt(Math.ceil(x / t) * t)) +
-        ' no augmenta el val. Comprar un euro més pot no canviar res, o canviar-ho tot.'));
+      var f = function (u) { return c + v * Math.floor(u / t); };
+      var h = step('Model: ' + T('f(x)=' + (c ? nt(c) + '+' : '') + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
+      h += step('Per a ' + T('x=' + nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
+        nt(Math.floor(x / t))) + ', així que ' + chip(T('f(' + nt(x) + ')=' + nt(f(x)))));
+      h += step(note('Fixa\'t en el salt: el valor no canvia fins a ' + T('x=' + nt((Math.floor(x / t) + 1) * t)) +
+        '. Augmentar una mica la variable pot no canviar res, o canviar-ho tot.'));
       h += plot([{ type: 'fn', f: f, color: '#8e44ad' }],
-        { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: -v, ymax: f(Math.max(4 * t, x * 1.3)) + 2 * v });
+        { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: Math.min(0, c) - Math.abs(v), ymax: Math.max(c, f(Math.max(4 * t, x * 1.3))) + 2 * Math.abs(v) });
       return h;
     });
   };
@@ -1281,8 +1282,8 @@
         h += step('Zeros de ' + T('g') + ' detectats: ' + (zg.length
           ? zg.map(function (v) { return chip(T(nt(v)), true); }).join('') : 'cap en la finestra'));
       }
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
-                 { type: 'fn', f: g, color: '#94a3b8', dash: true },
+      h += plot([{ type: 'fn', f: f, color: '#90a4ae', dash: true },
+                 { type: 'fn', f: g, color: '#607d8b', dash: true },
                  { type: 'fn', f: H, color: '#2a76dd' },
                  isNaN(y0) ? null : { type: 'points', pts: [[x0, y0]], labels: true }], W0);
       h += step(note('En gris, les dues funcions de partida; en blau, el resultat de l\'operació.'));
@@ -1310,14 +1311,14 @@
         (isNaN(b) ? bad('no existeix') : chip(T(nt(b)))));
       h += step(key('Condició d\'existència: ') + 'perquè existeixi ' + T('\\left(g\\circ f\\right)(x)') +
         ', el valor ' + T('f(x)') + ' ha de pertànyer al domini de ' + T('g') + '.');
-      var c1 = gf(2), c2 = fg(2);
-      h += step('Comparació de l\'ordre en ' + T('x=2') + ': ' + T('\\left(g\\circ f\\right)(2)=' + nt(c1)) +
-        ' enfront de ' + T('\\left(f\\circ g\\right)(2)=' + nt(c2)) + ' ' +
-        (isNaN(c1) && isNaN(c2) ? note('(cap no existeix a ' + T('x=2') + ')')
+      var c1 = gf(x0), c2 = fg(x0);
+      h += step('Comparació de l\'ordre en ' + T('x=' + nt(x0)) + ': ' + T('\\left(g\\circ f\\right)(' + nt(x0) + ')=' + nt(c1)) +
+        ' enfront de ' + T('\\left(f\\circ g\\right)(' + nt(x0) + ')=' + nt(c2)) + ' ' +
+        (isNaN(c1) && isNaN(c2) ? note('(cap no existeix a ' + T('x=' + nt(x0)) + ')')
           : Math.abs(c1 - c2) < 1e-9 ? note('(coincideixen en aquest punt, però no té per què ocórrer sempre)')
           : ok('(diferents: l\'ordre importa)')));
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
-                 { type: 'fn', f: g, color: '#94a3b8', dash: true },
+      h += plot([{ type: 'fn', f: f, color: '#90a4ae', dash: true },
+                 { type: 'fn', f: g, color: '#607d8b', dash: true },
                  { type: 'fn', f: gf, color: '#2a76dd' },
                  { type: 'fn', f: fg, color: '#e63946' }], W0);
       h += step(note('En blau ' + T('g\\circ f') + ' i en vermell ' + T('f\\circ g') + '. En gris, les funcions originals.'));
@@ -1356,7 +1357,7 @@
       if (rx < 0) desc.push('reflexió respecte de l\'eix vertical');
       h += step(key('Lectura: ') + (desc.length ? desc.join('; ') + '.' : 'cap transformació, ' + T('g=f') + '.'));
       h += step('Control en un punt: ' + T('f(1)=' + nt(safe(f, 1))) + ' i ' + T('g(' + nt(hh + rx) + ')=' + nt(G(hh + rx))));
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
+      h += plot([{ type: 'fn', f: f, color: '#78909c', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
       h += step(note('En gris discontinu la funció original, en blau la transformada.'));
       return h;
     });

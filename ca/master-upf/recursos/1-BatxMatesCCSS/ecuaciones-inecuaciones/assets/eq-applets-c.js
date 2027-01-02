@@ -776,10 +776,10 @@
             'no es pot multiplicar en creu.');
         }
         h += rectaMulti([
-          { C: Conj.puntos([lo, hi]), rot: 'antes', col: COL.gris },
+          { C: Conj.puntos([lo, hi]), rot: 'abans', col: COL.gris },
           { C: Conj.puntos([A, B]), rot: 'després', col: A < B ? COL.verde : COL.rojo }
         ], {
-          marcas: [0], titulo: 'Posició dels dos números abans i després de l\'operació',
+          marcas: [0], titulo: 'Posició dels dos nombres abans i després de l\'operació',
           cap: 'Si el punt que estava a l\'esquerra passa a estar a la dreta, el sentit de la desigualtat ha girat.'
         });
         h += S.expr('Justificació de la regla del signe negatiu',

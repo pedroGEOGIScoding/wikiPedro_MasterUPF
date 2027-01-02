@@ -515,7 +515,7 @@
           label: 'Region defined by the system of inequalities',
           cap: 'The shaded region is the solution set of the system: the intersection of all the half-planes.'
         };
-        if (fact.hay) opts.regiones = [{ inecs: L, color: COL.verde, alfa: 0.24, etiqueta: 'recinto' }];
+        if (fact.hay) opts.regiones = [{ inecs: L, color: COL.verde, alfa: 0.24, etiqueta: 'region' }];
         h += S.plano(opts);
 
         h += S.kvs([
@@ -672,7 +672,7 @@
         h += S.plano({
           W: 780, H: 560,
           titulo: 'Region, vertices and level line F = ' + S.etq(num(kNivel), 2),
-          regiones: [{ inecs: L, color: COL.azul, alfa: 0.20, etiqueta: 'recinto' }],
+          regiones: [{ inecs: L, color: COL.azul, alfa: 0.20, etiqueta: 'region' }],
           rectas: L.map(function (I) { return frontera(I, COL.azul); }).concat([
             /* rectas paralelas: cada rótulo en un punto distinto de su
                recta, para que no se pisen cuando los niveles se juntan */
@@ -713,7 +713,8 @@
     { label: 'Circle and axis', e1: 'x^2+y^2=25', e2: 'x=3', title: 'The linear equation gives x directly' },
     { label: 'Hyperbola xy = 6', e1: 'xy=6', e2: 'x+y=5', title: 'Constant product: a hyperbola appears' },
     { label: 'Two circles', e1: 'x^2+y^2=25', e2: 'x^2+y^2-6x-8y=-21', title: 'Subtracting them makes the squares disappear' },
-    { label: 'With a solution to reject', e1: 'xy=12', e2: 'x+y=-8', title: 'Both solutions are negative: in a measurement problem they are not valid' }
+    { label: 'With a solution to reject', e1: 'xy=12', e2: 'x+y=-8', title: 'Both solutions are negative: in a measurement problem they are not valid' },
+    { label: 'Circle and hyperbola', e1: 'x^2+y^2=13', e2: 'xy=6', title: 'Four solutions: the circle crosses both branches' }
   ];
 
   function curvaColor(i) { return i === 0 ? COL.azulOsc : COL.rojo; }
@@ -818,8 +819,10 @@
 
         h += S.paso(1,
           'We identify the two curves: ' + nombreCurva(c1) + ' and ' + nombreCurva(c2) + '. ' +
-          'Before solving, it helps to picture how many intersections there can be: a line and a circle ' +
-          'meet in at most two points; so do a line and a parabola.');
+          'Before solving, it helps to picture how many intersections there can be: ' +
+          (c1.tipo === 'recta' || c2.tipo === 'recta'
+            ? 'a line and a circle meet in at most two points; so do a line and a parabola.'
+            : 'two different second-degree curves can meet in up to four points.'));
         h += S.paso(2,
           N.tipo === 'infinitas'
             ? 'Both equations describe the same curve: there are <strong>infinitely many solutions</strong>.'
@@ -843,9 +846,11 @@
           'Curve 2: ' + nombreCurva(c2),
           'Solutions: ' + (N.tipo === 'infinitas' ? 'infinitely many' : n)
         ]);
-        h += nota('Try moving the line by changing its constant term (for example <code>y=2x+2</code> ' +
-          '→ <code>y=2x-3</code>) and watch how the two intersections get closer, merge into one (tangency) ' +
-          'and finally disappear.');
+        if (c1.tipo === 'recta' || c2.tipo === 'recta') {
+          h += nota('Try moving the line by changing its constant term (for example <code>y=2x+2</code> ' +
+            '→ <code>y=2x-3</code>) and watch how the two intersections get closer, merge into one (tangency) ' +
+            'and finally disappear.');
+        }
         return h;
       }, AYUDA_CURVA));
   };
@@ -891,7 +896,8 @@
       'Type the two equations as in your notebook: <code>y=x^2-1</code>, <code>x^2+y^2=25</code>, ' +
       '<code>xy=6</code>, <code>2x-y=1</code>. The applet uses the <b>substitution method</b>: it isolates one ' +
       'unknown in the simpler equation, substitutes it into the other, solves the equation in a single unknown ' +
-      'that is left and recovers the other coordinate. It then <b>checks</b> each pair in the two original ' +
+      'that is left and recovers the other coordinate. If both are second-degree and subtracting them eliminates a ' +
+      'square, it uses elimination. It then <b>checks</b> each pair in the two original ' +
       'equations and, if you choose a context restriction, <b>rejects</b> the solutions that make no sense ' +
       '(a negative length, a fractional number of objects...).',
       [
@@ -925,6 +931,16 @@
           h += S.paso(i + 1, p.desc + (p.tex ? KD(p.tex) : ''),
             i === N.pasos.length - 1 ? 'ap-paso-clave' : '');
         });
+
+        if (N.tipo === 'infinitas') {
+          h += cajas([{
+            clase: 'eq-ok',
+            html: '<b>The system has infinitely many solutions</b><br>' +
+              'Both equations describe the same curve: all of its points satisfy both.'
+          }]);
+          if (v.verFig) h += figuraNoLineal(N, {});
+          return h;
+        }
 
         if (!N.soluciones.length) {
           h += cajas([{
@@ -1036,12 +1052,22 @@
     { value: 'rango', label: 'Rank of a matrix' },
     { value: 'recinto', label: 'Region of inequalities' },
     { value: 'semiplano', label: 'Half-plane: does the point satisfy it?' },
-    { value: 'nolineal', label: 'Non-linear system' },
+    { value: 'nolineal', label: 'Nonlinear system' },
     { value: 'problema', label: 'Word problem' }
   ];
   var CLAVES_Q = TIPOS_Q.map(function (t) { return t.value; });
+  /* Repasos que alternan varios tipos de cuestión */
+  var GRUPOS_Q = [
+    { value: 'lineales', label: 'Review of linear systems', tipos: ['clasifica', 'resolver2', 'gauss3'] },
+    { value: 'inecuaciones', label: 'Review of inequalities', tipos: ['recinto', 'semiplano'] }
+  ];
+  function grupoQ(tipo) {
+    var g = GRUPOS_Q.filter(function (x) { return x.value === tipo; });
+    return g.length ? g[0] : null;
+  }
   function nombreTipo(tipo) {
     if (tipo === 'aleatorio') return 'random (whole topic)';
+    if (grupoQ(tipo)) return grupoQ(tipo).label;
     var f = TIPOS_Q.filter(function (t) { return t.value === tipo; });
     return f.length ? f[0].label : 'random (whole topic)';
   }
@@ -1221,7 +1247,7 @@
         }), { thPrimera: false });
         hh += S.plano({
           W: 720, H: 520,
-          regiones: [{ inecs: L, color: COL.verde, alfa: 0.22, etiqueta: 'recinto' }],
+          regiones: [{ inecs: L, color: COL.verde, alfa: 0.22, etiqueta: 'region' }],
           rectas: L.map(function (I) { return frontera(I, COL.azul); }),
           puntos: V.map(function (p, i) { return { x: p.xv, y: p.yv, etiqueta: 'V' + (i + 1), color: COL.azulOsc }; }),
           label: 'Feasible region of the question',
@@ -1265,7 +1291,7 @@
           rectas: [frontera(I, COL.azulOsc, S.rectaTex({ a: I.a, b: I.b, c: I.c }))],
           puntos: [{ x: x0, y: y0, etiqueta: 'P(' + x0 + ', ' + y0 + ')', color: ok ? COL.verde : COL.rojo }],
           label: 'Half-plane and test point',
-          cap: 'The point is ' + (ok ? 'dentro' : 'fuera') + ' the shaded region.'
+          cap: 'The point is ' + (ok ? 'inside' : 'outside') + ' the shaded region.'
         });
         return hh;
       }
@@ -1297,7 +1323,7 @@
     var N = S.noLineal(caso.e1, caso.e2);
     return {
       tipo: 'nolineal',
-      titulo: 'Non-linear system',
+      titulo: 'Nonlinear system',
       enun: 'How many real solutions does this system have?' + KD(N.sistemaTex),
       pide: 'Write a whole number: 0, 1 or 2.',
       modo: 'lista',
@@ -1378,7 +1404,8 @@
   function generaCuestion(tipo, semilla, indice) {
     var rnd = mulberry32((semilla * 7919 + indice * 104729) | 0);
     var t = tipo;
-    if (t === 'aleatorio') t = CLAVES_Q[Math.floor(rnd() * CLAVES_Q.length) % CLAVES_Q.length];
+    var lista = t === 'aleatorio' ? CLAVES_Q : (grupoQ(t) ? grupoQ(t).tipos : null);
+    if (lista) t = lista[Math.floor(rnd() * lista.length) % lista.length];
     var Q;
     switch (t) {
       case 'clasifica': Q = qClasifica(rnd); break;
@@ -1410,7 +1437,11 @@
       }
       return { ok: clave === Q.clave, leido: clave };
     }
-    var trozos = s.split(/[\s;]+/).filter(function (u) { return u !== ''; });
+    /* Se aceptan «3 -2», «3; -2», «3, -2» y el par entre paréntesis «(3,-2)» */
+    var trozos = s.replace(/^\((.*)\)$/, '$1').split(/\s*;\s*|,\s+|\s+/).filter(function (u) { return u !== ''; });
+    if (trozos.length === 1 && Q.valores.length > 1 && trozos[0].indexOf(',') >= 0) {
+      trozos = trozos[0].split(',').filter(function (u) { return u !== ''; });
+    }
     var nums;
     try {
       nums = trozos.map(function (u) { return num(S.fracDe(u)); });
@@ -1452,7 +1483,7 @@
       [
         {
           id: 'tipo', label: 'Question type', type: 'select', value: 'aleatorio',
-          options: [{ value: 'aleatorio', label: 'Random (whole topic)' }].concat(TIPOS_Q)
+          options: [{ value: 'aleatorio', label: 'Random (whole topic)' }].concat(TIPOS_Q, GRUPOS_Q)
         },
         { id: 'semilla', label: 'Seed', type: 'number', value: 2026, min: 1, max: 9999, step: 1 },
         { id: 'resp', label: 'Your answer', type: 'text', value: '', place: 'type here', ancho: '11rem' },
@@ -1477,11 +1508,11 @@
             },
             {
               label: 'Review of linear systems', title: 'Only classification, 2×2 and Gauss',
-              apply: function (c) { c.tipo.value = 'resolver2'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'lineales'; indice = 1; reinicia(c); }
             },
             {
-              label: 'Review of Inequalities', title: 'Only regions and half-planes',
-              apply: function (c) { c.tipo.value = 'recinto'; indice = 1; reinicia(c); }
+              label: 'Review of inequalities', title: 'Only regions and half-planes',
+              apply: function (c) { c.tipo.value = 'inecuaciones'; indice = 1; reinicia(c); }
             },
             {
               label: 'Review of nonlinear systems', title: 'Only nonlinear systems',
@@ -1668,26 +1699,26 @@
         v: ok(function () { return S.cumple(S.parseInec('2x-3y<=6'), 0, 0) === true; })
       },
       {
-        g: 'Non-linear', n: 'Recognizing a circle', esperado: 'center (0,0), radius 5',
+        g: 'Nonlinear', n: 'Recognizing a circle', esperado: 'center (0,0), radius 5',
         v: ok(function () {
           var C = S.curva('x^2+y^2=25');
           return C.tipo === 'circunferencia' && Math.abs(C.radio - 5) < 1e-9;
         })
       },
       {
-        g: 'Non-linear', n: 'Line and parabola', esperado: '2 solutions',
+        g: 'Nonlinear', n: 'Line and parabola', esperado: '2 solutions',
         v: ok(function () { return S.noLineal('y=x^2-1', 'y=2x+2').soluciones.length === 2; })
       },
       {
-        g: 'Non-linear', n: 'Tangent line to a parabola', esperado: '1 solution',
+        g: 'Nonlinear', n: 'Tangent line to a parabola', esperado: '1 solution',
         v: ok(function () { return S.noLineal('y=x^2', 'y=2x-1').soluciones.length === 1; })
       },
       {
-        g: 'Non-linear', n: 'System with no real solution', esperado: '0 solutions',
+        g: 'Nonlinear', n: 'System with no real solution', esperado: '0 solutions',
         v: ok(function () { return S.noLineal('y=x^2+2', 'y=x-1').soluciones.length === 0; })
       },
       {
-        g: 'Non-linear', n: 'Hyperbola xy = 6 with a line', esperado: '2 solutions',
+        g: 'Nonlinear', n: 'Hyperbola xy = 6 with a line', esperado: '2 solutions',
         v: ok(function () { return S.noLineal('xy=6', 'x+y=5').soluciones.length === 2; })
       },
       {
@@ -1768,7 +1799,7 @@
         grupos.forEach(function (g) {
           var filas = P.filter(function (p) { return p.g === g && (!v.soloFallos || !p.v); })
             .map(function (p) {
-              var estado = p.v ? S.badge('correcto', 'si')
+              var estado = p.v ? S.badge('correct', 'si')
                 : (p.opc ? S.badge('optional: not loaded', 'info') : S.badge('falla', 'no'));
               return {
                 clase: p.v ? '' : (p.opc ? '' : 'ap-card-ko'),

@@ -766,11 +766,11 @@
      11 · LOGARITMOS NEPERIANOS Y CRECIMIENTO  (clave neperiano)
      ================================================================== */
   R.neperiano = function (node) {
-    S.shell(node, 'Logaritmes neperians i el número e',
+    S.shell(node, 'Logaritmes neperians i el nombre e',
       'El nombre $e = 2{,}718281828\\ldots$ és irracional i és la base dels logaritmes neperians, que s\'escriuen $\\ln$. ' +
       'Escriu un nombre positiu per a calcular el logaritme neperià i les dades d\'un creixement continu $P = P_0e^{rt}$. ' +
       'Exemple: $x = 20$, població inicial <code>30</code> milions, taxa <code>2</code> % i <code>20</code> anys.',
-      [ {id:'x', label:'Número x', type:'number', value:20, min:0.0001, max:1000000, step:0.0001},
+      [ {id:'x', label:'Nombre x', type:'number', value:20, min:0.0001, max:1000000, step:0.0001},
         {id:'P0', label:'Valor inicial P₀', type:'number', value:30, min:0.01, max:1000000, step:0.01},
         {id:'r', label:'Taxa anual r (%)', type:'number', value:2, min:-50, max:200, step:0.1},
         {id:'t', label:'Temps t (anys)', type:'number', value:20, min:0, max:500, step:0.5},
@@ -891,8 +891,8 @@
             buenas.length ? 'ap-paso-clave' : 'ap-paso-avi');
           var col = function (L) { return k === 0 ? L.filter(function (_, z) { return z !== 2; }) : L; };
           h += S.tabla(col(['Arrel', 'Valor de $x$', 'Valor de $x' + mas(k) + '$', 'Domini']), [
-            col([K('x_1'), K(kf(r1, 6)), K(kf(r1 + k, 6)), valida(r1) ? S.badge('vàlida', 'si') : S.badge('rechazada', 'no')]),
-            col([K('x_2'), K(kf(r2, 6)), K(kf(r2 + k, 6)), valida(r2) ? S.badge('vàlida', 'si') : S.badge('rechazada', 'no')])
+            col([K('x_1'), K(kf(r1, 6)), K(kf(r1 + k, 6)), valida(r1) ? S.badge('vàlida', 'si') : S.badge('rebutjada', 'no')]),
+            col([K('x_2'), K(kf(r2, 6)), K(kf(r2 + k, 6)), valida(r2) ? S.badge('vàlida', 'si') : S.badge('rebutjada', 'no')])
           ], {thPrimera:false});
           h += S.resultado(buenas.length ? K(buenas.map(function (x) { return 'x = ' + kf(x, 6); }).join(',\\; ')) : K('\\text{sense solució}'),
             'solució de l\'equació');
@@ -972,8 +972,8 @@
           options:[
             {value:'racionales', label:'racionals i fraccions'},
             {value:'notacion', label:'notació científica'},
-            {value:'radicales', label:'radicales'},
-            {value:'logaritmos', label:'logaritmos'},
+            {value:'radicales', label:'radicals'},
+            {value:'logaritmos', label:'logaritmes'},
             {value:'errores', label:'aproximacions i errors'}
           ]},
         {id:'resp', label:'La teva resposta', type:'text', value:'', ancho:'200px', place:'per exemple 3/4 o 0,75'},
@@ -997,7 +997,7 @@
           try { dado = S.valorSimbolico(txt).v; }
           catch (x) { msg = x.message; }
           if (dado === null) h += '<div class="ap-ko">No entenc la resposta: ' + S.esc(msg) + '</div>';
-          else if (casiIgual(dado, e.val, 1e-3)) h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' La teva resposta coincideix amb el resultat esperat.</div>';
+          else if (casiIgual(dado, e.val, 1e-3)) h += '<div class="ap-ok">' + S.badge('correcte', 'si') + ' La teva resposta coincideix amb el resultat esperat.</div>';
           else h += '<div class="ap-ko">' + S.badge('encara no', 'no') + ' Revisa el càlcul. Pista: ' + e.pista + '</div>';
         } else {
           h += '<div class="mx-info">Pista disponible: ' + e.pista + '</div>';

@@ -1785,7 +1785,7 @@
       vars: ['x', 'y'],
       incognitas: 'x = chickens, y = rabbits',
       ecus: ['x+y=30', '2x+4y=84'],
-      unidades: ['gallinas', 'conejos'],
+      unidades: ['chickens', 'rabbits'],
       comentario: 'The legs equation is simplified by dividing by 2: x + 2y = 42. Simplifying before ' +
         'solving saves calculations.'
     },

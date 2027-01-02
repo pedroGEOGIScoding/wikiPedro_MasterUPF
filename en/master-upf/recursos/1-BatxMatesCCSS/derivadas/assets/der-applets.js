@@ -1008,12 +1008,12 @@
   reg('tvm', function (node) {
     var out = shell(node, 'Applet · Average rate of change', [
       'Write a function and an interval ' + T('[a,b]') + '. The applet calculates ' +
-      T('\\mathrm{TVM}([a,b])') + ' and draws the secant line.',
+      T('\\mathrm{ARC}([a,b])') + ' and draws the secant line.',
       'Try first ' + T('f(x)=3x^{2}-2') + ' on ' + T('[-1,2]') +
       ': you should get ' + T('3') + '. Type <code>3x^2-2</code>, <code>a = -1</code>, <code>b = 2</code>.',
       'Then try ' + T('f(x)=x^{2}+3x') + ' on ' + T('[1,3]') + ': gives ' + T('7') +
       'and the secant is ' + T('y=7x-3') + '.',
-      'With a straight line such as <code>3x-4</code> the TVM is the same on every interval. ' +
+      'With a straight line such as <code>3x-4</code> the ARC is the same on every interval. ' +
       'Check it: it is the property that distinguishes first-degree functions.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', '3x^2-2') +
@@ -1039,12 +1039,12 @@
         TD('\\mathrm{TV}([' + qt(a) + ',' + qt(b) + '])=f(' + qt(b) + ')-f(' + qt(a) + ')=' +
         nt(fb) + '-' + par(fa) + '=' + nt(fb - fa)));
       h += step('Average variation rate: ' +
-        TD('\\mathrm{TVM}([' + qt(a) + ',' + qt(b) + '])=\\dfrac{f(' + qt(b) + ')-f(' + qt(a) + ')}{' +
+        TD('\\mathrm{ARC}([' + qt(a) + ',' + qt(b) + '])=\\dfrac{f(' + qt(b) + ')-f(' + qt(a) + ')}{' +
         qt(b) + '-' + par(a) + '}=\\dfrac{' + nt(fb - fa) + '}{' + nt(b - a) + '}=' + nt(tvm)));
 
       var n0 = fa - tvm * a;
       h += step(key('Secant line: ') + T('y=' + lineT(tvm, n0)) +
-        '. Its slope is exactly the TVM.');
+        '. Its slope is exactly the ARC.');
       h += step(note('Reading: between ' + T('x=' + qt(a)) + ' and ' + T('x=' + qt(b)) +
         (Math.abs(tvm) < 1e-9 ? ' the function, on average, does not change (the secant is horizontal).'
           : ' the function ' + (tvm > 0 ? 'increases' : 'decreases') + ', on average, ' + num(Math.abs(tvm)) +
@@ -1072,10 +1072,10 @@
   /* ---------- Applet · La TVM no es constante ---------- */
 
   reg('tvmtramos', function (node) {
-    var out = shell(node, 'Applet · The TVM interval by interval', [
-      'Split the interval ' + T('[a,b]') + ' into ' + T('n') + ' equal subintervals and compare the TVM on each one.',
+    var out = shell(node, 'Applet · The ARC interval by interval', [
+      'Split the interval ' + T('[a,b]') + ' into ' + T('n') + ' equal subintervals and compare the ARC on each one.',
       'With a straight line, <code>3x-4</code>, every row gives the same value. ' +
-      'With <code>x^2-1</code> each subinterval gives a different value: the TVM depends on the subinterval.',
+      'With <code>x^2-1</code> each subinterval gives a different value: the ARC depends on the subinterval.',
       'Suggested starting values: <code>x^2-1</code>, <code>a = -3</code>, <code>b = 2</code>, <code>n = 5</code>.',
       'Look at the last column: on a parabola the average rate of change of each piece equals the slope of the tangent ' +
       'at its midpoint. With <code>x^3</code> they do not coincide, but they get closer as we increase ' + T('n') + '.'
@@ -1107,18 +1107,18 @@
       var h = step('Function: ' + TD('f(x)=' + F.tx));
       h += step('Each subinterval has length ' + T('h=\\dfrac{b-a}{n}=' + nt(dxv)) + '.');
       h += tbl(['Subinterval', T('f') + ' at the start', T('f') + ' at the end',
-        T('\\mathrm{TVM}'), T("f'") + ' at the midpoint'], rows);
+        T('\\mathrm{ARC}'), T("f'") + ' at the midpoint'], rows);
 
       if (cortesDominio(F.f, a, b).length) {
         h += warnStep('The function is not defined on the whole of ' + T('[a,b]') + ': the pieces that cross the gap make no sense.');
       } else if (esAfin(F.f, a, b)) {
-        h += step(ok('All the TVM values are equal: ' + T(nt(mn)) + '.') +
+        h += step(ok('All the ARC values are equal: ' + T(nt(mn)) + '.') +
           ' This always happens with straight lines (linear or constant functions): their slope does not change.');
       } else if (mx - mn < 1e-9) {
         h += step('In this partition the average rates coincide (' + T(nt(mn)) + '), but the function is not a straight line: ' +
           'change ' + T('n') + ' and you will see different values.');
       } else {
-        h += warnStep('The TVM values range from ' + T(nt(mn)) + ' to ' + T(nt(mx)) +
+        h += warnStep('The ARC values range from ' + T(nt(mn)) + ' to ' + T(nt(mx)) +
           '. They are not constant, so a single number does not describe how the function varies over the whole interval. ' +
           'That is the limitation that forces us to invent the derivative.');
       }
@@ -1153,10 +1153,10 @@
       'Guided question: the average speed between ' + T('0') + ' and ' + T('14') +
       ' seconds, does it match the average speed between ' + T('0') + ' and ' + T('6') + '? Why not?'
     ],
-      rowText('t', 'tiempos', '0, 2, 4, 6, 8, 10, 12, 14') +
-      rowText('d', 'distancias', '0, 100, 175, 230, 270, 300, 325, 340') +
+      rowText('t', 'times', '0, 2, 4, 6, 8, 10, 12, 14') +
+      rowText('d', 'distances', '0, 100, 175, 230, 270, 300, 325, 340') +
       row(mini('t1', 't\u2081', 0, 1) + mini('t2', 't\u2082', 14, 1) +
-        sel('u', 'unidades', [['m/s', 'meters and seconds'], ['km/min', 'kilometers and minutes']], 'm/s'))
+        sel('u', 'units', [['m/s', 'meters and seconds'], ['km/min', 'kilometers and minutes']], 'm/s'))
     );
 
     live(node, out, function () {
@@ -1213,7 +1213,7 @@
       h += vmax - vmin < 1e-9
         ? step('In every piece the average velocity is ' + num(vmin) + ' ' + un + ': the motion is uniform.')
         : warnStep('The average speed over the subintervals ranges from ' + num(vmin) + ' to ' + num(vmax) + ' ' + un +
-          '. A single average speed hides all that variation: that is why the ' + key('TVM') +
+          '. A single average speed hides all that variation: that is why the ' + key('ARC') +
           ' tells you the average, but not what happens at a particular instant.');
 
       var pts = [], segs = [];
@@ -1299,7 +1299,7 @@
         segs: segs,
         pts: [{ x: a, y: fa, label: 'P' }],
         caption: 'Three secants from ' + T('P') + ' with ' + T('h') +
-          ' smaller and smaller. They rotate around ' + T('P') + ' towards the tangent.'
+          ' smaller and smaller. They rotate around ' + T('P') + ' toward the tangent.'
       });
       return h;
     });
@@ -1566,7 +1566,7 @@
       '. The first is the height of the point; the second, its steepness. Here you see them separately.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x-x^2') +
-      row(mini('a', 'a', 2, 0.5) + sel('n', 'dibujar', [['t', 'only the tangent'], ['tn', 'tangent and normal']], 't'))
+      row(mini('a', 'a', 2, 0.5) + sel('n', 'draw', [['t', 'only the tangent'], ['tn', 'tangent and normal']], 't'))
     );
 
     live(node, out, function () {

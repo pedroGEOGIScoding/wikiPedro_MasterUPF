@@ -609,7 +609,7 @@
     var a = mpCoef(D, [1, 0]), bb = mpCoef(D, [0, 1]);
     var c = mpCoef(D, [0, 0]).opuesto();
     if (cero(a) && cero(bb)) {
-      throw Error('In “' + txt + '” both unknowns have cancelled out. An inequality of the region must contain x or y, ' +
+      throw Error('In “' + txt + '” both unknowns have canceled out. An inequality of the region must contain x or y, ' +
         'for example, x>=0, y>=0 or 2x+y<=8.');
     }
     return { a: a, b: bb, c: c, rel: rel, txt: String(txt) };
@@ -1455,7 +1455,7 @@
     }
     var a = F(q.a), b = F(q.b), c = F(q.c === undefined ? 0 : q.c);
     if (cero(a) && cero(b)) {
-      throw Error('Both unknowns have cancelled out in the inequality (a = b = 0). ' +
+      throw Error('Both unknowns have canceled out in the inequality (a = b = 0). ' +
         'Write something like x>=0, y>=0 or 2x+3y<=12.');
     }
     return { a: a, b: b, c: c, rel: rel, txt: q.txt };
@@ -2170,7 +2170,7 @@
     var D1 = mpCoef(P, [1, 0]), E1 = mpCoef(P, [0, 1]), Ff = mpCoef(P, [0, 0]);
     var g = mpGrado(P);
     if (g > 2) {
-      throw Error('The equation “' + texto + '” has degree ' + g + '. In this topic non-linear systems ' +
+      throw Error('The equation “' + texto + '” has degree ' + g + '. In this topic nonlinear systems ' +
         'combine lines with parabolas, circles or hyperbolas: the maximum degree is 2.');
     }
     var C = {
@@ -2206,8 +2206,8 @@
         C.radio2 = r2;
         C.radio = Math.sqrt(Math.max(0, numF(r2)));
         C.param = { cx: numF(cx), cy: numF(cy), r: C.radio };
-        C.tex = '\\left(x' + (pos(cx) ? ' - ' + fTex(cx) : (cero(cx) ? '' : ' + ' + fTex(absF(cx)))) + '\\right)^{2} + ' +
-          '\\left(y' + (pos(cy) ? ' - ' + fTex(cy) : (cero(cy) ? '' : ' + ' + fTex(absF(cy)))) + '\\right)^{2} = ' + fTex(r2);
+        C.tex = (cero(cx) ? 'x^{2}' : '\\left(x' + (pos(cx) ? ' - ' + fTex(cx) : ' + ' + fTex(absF(cx))) + '\\right)^{2}') + ' + ' +
+          (cero(cy) ? 'y^{2}' : '\\left(y' + (pos(cy) ? ' - ' + fTex(cy) : ' + ' + fTex(absF(cy))) + '\\right)^{2}') + ' = ' + fTex(r2);
       } else if (pos(razon)) {
         C.tipo = 'elipse';
       } else {
@@ -2215,6 +2215,7 @@
       }
     } else if (!cero(B2) && cero(A2) && cero(C2)) {
       C.tipo = 'hiperbola';
+      if (cero(D1) && cero(E1)) C.tex = 'xy = ' + fTex(Ff.opuesto().entre(B2));
       C.f = function (x) {
         var den = numF(B2) * x + numF(E1);
         if (Math.abs(den) < 1e-12) return NaN;
@@ -2341,6 +2342,15 @@
       }
       if (sirve) {
         var Pl = mpSub(c1.poly, mpScale(c2.poly, k));
+        if (mpEsCero(Pl)) return coincidentes(c1, c2, pasos);
+        if (mpGrado(Pl) === 0) {
+          pasos.push({
+            desc: 'The two equations have the same quadratic part, and subtracting them leaves a false numerical ' +
+              'equality: the system has no solution.',
+            tex: mpTex(Pl, ['x', 'y']) + ' \\neq 0'
+          });
+          return remata([], c1, c2, pasos, null);
+        }
         if (mpGrado(Pl) <= 1 && !mpEsCero(Pl)) {
           lin = curvaDePoly(Pl, 'equation obtained by subtracting');
           otra = c2; cual = 0;
@@ -2362,13 +2372,19 @@
           });
           return remataIgualacion(P, f1, c1, c2, pasos);
         }
-        throw Error('I cannot solve this non-linear system by hand. This topic combines: a line with a ' +
-          'parabola, a line with a circle, a line with a hyperbola xy = k, two circles, ' +
-          'or two functions of the type y = f(x). Write the equations like this: "y=x^2-1" and "y=2x+2".');
+        var especial = conHiperbolaXY(c1, c2, pasos) || conReduccion(c1, c2, pasos);
+        if (especial) return especial;
+        throw Error('I cannot solve this nonlinear system. The applet handles: a line with a parabola, a ' +
+          'circle or a hyperbola; two circles; two functions y = f(x); two curves from which a square ' +
+          'can be eliminated, such as x^2+y^2=13 and x^2-y^2=5; and the hyperbola xy = k with a circle ' +
+          'centered at the origin. Type the equations like this: “y=x^2-1” and “y=2x+2”.');
       }
     }
 
     var la = lin.coef.x, lb = lin.coef.y, lk = lin.coef.k;
+    if (cero(la) && cero(lb)) {
+      throw Error('One of the equations is left with no unknowns. Type two equations that contain x or y.');
+    }
     var soluciones = [], sol, tipoSis = 'finitas';
     if (!cero(lb)) {
       /* y = (-k - a x)/b */
@@ -2430,6 +2446,129 @@
       pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: sol,
       sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
     };
+  }
+  /* Las dos ecuaciones describen la misma curva */
+  function coincidentes(c1, c2, pasos) {
+    pasos.push({ desc: textoSoluciones([], 'infinitas'), tex: c1.tex });
+    return {
+      pasos: pasos, soluciones: [], tipo: 'infinitas', curvas: [c1, c2], uni: null,
+      sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
+    };
+  }
+  function remata(soluciones, c1, c2, pasos, uni) {
+    var tipoSis = soluciones.length ? 'finitas' : 'none';
+    pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
+    return {
+      pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: uni,
+      sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
+    };
+  }
+  /* ±√w para un número racional w ≥ 0 */
+  function raicesDe(w) {
+    if (cero(w)) return [numRac(w)];
+    var n = Number(w.n), d = Number(w.d);
+    return [numIrr(new S.Irr(0, -1, n * d, d)), numIrr(new S.Irr(0, 1, n * d, d))];
+  }
+  /* k/x, exacto si x es racional o de la forma (p + q√r)/s */
+  function cocienteK(K, N) {
+    if (N.frac) return numRac(K.entre(N.frac));
+    if (N.irr) {
+      var ir = N.irr, kn = Number(K.n), kd = Number(K.d);
+      return numIrr(new S.Irr(kn * ir.s * ir.p, -kn * ir.s * ir.q, ir.r, kd * (ir.p * ir.p - ir.q * ir.q * ir.r)));
+    }
+    return numAprox(numF(K) / N.val);
+  }
+  /* Hipérbola xy = K con una curva sin término xy: se sustituye y = K/x */
+  function conHiperbolaXY(c1, c2, pasos) {
+    function esXY(C) {
+      var q = C.coef;
+      return cero(q.x2) && cero(q.y2) && cero(q.x) && cero(q.y) && !cero(q.xy) && !cero(q.k);
+    }
+    var H = esXY(c1) ? c1 : (esXY(c2) ? c2 : null);
+    if (!H) return null;
+    var Q = H === c1 ? c2 : c1, q = Q.coef;
+    if (!cero(q.xy)) return null;
+    var K = H.coef.k.opuesto().entre(H.coef.xy);
+    var P = S.pRecorta([q.y2.por(K).por(K), q.y.por(K), q.k, q.x, q.x2]);
+    while (P.length > 1 && cero(P[0])) P = P.slice(1);          /* x = 0 no vale */
+    var par = P.every(function (c, i) { return i % 2 === 0 || cero(c); });
+    var xs = [], uni = null;
+    var PZ = par && S.pGrado(P) === 4 ? [P[0], P[2], P[4]] : null;
+    if (!PZ && S.pGrado(P) > 2 && S.pGrado(S.raicesRacionales(P).resto) > 2) return null;
+    pasos.push({
+      desc: 'We isolate $y$ in the hyperbola (with $x \\neq 0$).',
+      tex: 'y = \\dfrac{' + fTex(K) + '}{x}'
+    });
+    pasos.push({
+      desc: 'We substitute into the other equation and clear the denominators: we get an equation with a single unknown.',
+      tex: S.pTex(P, 'x') + ' = 0'
+    });
+    if (PZ) {
+      var sz = solUni(PZ);
+      pasos.push({
+        desc: 'It is a biquadratic equation: the substitution $z = x^2$ gives a quadratic equation, ' +
+          'and only the values $z > 0$ are valid.',
+        tex: S.pTex(PZ, 'z') + ' = 0'
+      });
+      sz.raices.forEach(function (z) {
+        if (!(z.val > 0)) return;
+        if (z.frac) xs = xs.concat(raicesDe(z.frac));
+        else xs.push(numAprox(-Math.sqrt(z.val)), numAprox(Math.sqrt(z.val)));
+      });
+      xs.sort(function (u, v) { return u.val - v.val; });
+    } else {
+      uni = solUni(P);
+      xs = uni.raices.filter(function (r, i, a) { return !i || Math.abs(r.val - a[i - 1].val) > 1e-12; });
+    }
+    return remata(xs.map(function (x) { return parSol(x, cocienteK(K, x)); }), c1, c2, pasos, uni);
+  }
+  /* Dos curvas sin término xy y sin término lineal en una incógnita: se elimina su cuadrado */
+  function conReduccion(c1, c2, pasos) {
+    var a = c1.coef, b = c2.coef;
+    if (!cero(a.xy) || !cero(b.xy)) return null;
+    var v, u;
+    if (cero(a.y) && cero(b.y) && (!cero(a.y2) || !cero(b.y2))) { u = 'y'; v = 'x'; }
+    else if (cero(a.x) && cero(b.x) && (!cero(a.x2) || !cero(b.x2))) { u = 'x'; v = 'y'; }
+    else return null;
+    var cu = u + '2', cv = v + '2';
+    var P = S.pRecorta([
+      b[cu].por(a.k).menos(a[cu].por(b.k)),
+      b[cu].por(a[v]).menos(a[cu].por(b[v])),
+      b[cu].por(a[cv]).menos(a[cu].por(b[cv]))
+    ]);
+    if (S.pEsCero(P)) return coincidentes(c1, c2, pasos);
+    if (negat(P[P.length - 1])) P = P.map(function (c) { return c.opuesto(); });
+    pasos.push({
+      desc: 'We combine the two equations by elimination to remove $' + u + '^2$.',
+      tex: S.pTex(P, v) + ' = 0'
+    });
+    var C = !cero(a[cu]) && cero(a[cv]) ? a
+      : (!cero(b[cu]) && cero(b[cv]) ? b : (!cero(a[cu]) ? a : b));
+    var sol = solUni(P), soluciones = [];
+    pasos.push({
+      desc: 'For each value of $' + v + '$ we isolate $' + u + '^2$ in one equation; ' +
+        'there is a solution only if we get a number greater than or equal to $0$.',
+      tex: u + '^2 = ' + S.pTex(S.pRecorta([C.k, C[v], C[cv]].map(function (c) {
+        return c.opuesto().entre(C[cu]);
+      })), v)
+    });
+    sol.raices.forEach(function (t, i) {
+      if (i && Math.abs(t.val - sol.raices[i - 1].val) < 1e-12) return;
+      var us = [];
+      if (t.frac || (t.irr && t.irr.p === 0 && cero(C[v]))) {
+        var t2 = t.frac ? t.frac.por(t.frac)
+          : new Frac(BigInt(t.irr.q * t.irr.q * t.irr.r), BigInt(t.irr.s * t.irr.s));
+        var lineal = t.frac ? C[v].por(t.frac) : F0();
+        var w = C[cv].por(t2).mas(lineal).mas(C.k).opuesto().entre(C[cu]);
+        if (!negat(w)) us = raicesDe(w);
+      } else {
+        var wn = -(numF(C[cv]) * t.val * t.val + numF(C[v]) * t.val + numF(C.k)) / numF(C[cu]);
+        if (Math.abs(wn) < 1e-12) us = [numAprox(0)];
+        else if (wn > 0) us = [numAprox(-Math.sqrt(wn)), numAprox(Math.sqrt(wn))];
+      }
+      us.forEach(function (w1) { soluciones.push(v === 'x' ? parSol(t, w1) : parSol(w1, t)); });
+    });
+    return remata(soluciones, c1, c2, pasos, sol);
   }
   function evalNumFlot(p, x) {
     var v = 0, i;

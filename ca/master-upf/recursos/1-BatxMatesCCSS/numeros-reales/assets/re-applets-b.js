@@ -178,7 +178,7 @@
       'potència (<code>6,022*10^23</code>). L\'applet localitza la mantissa i l\'exponent, compta ' +
       'els llocs que es desplaça la coma i retorna el desenvolupament decimal complet. ' +
       'Exemple d\'entrada: <code>0,000000091</code>.',
-      [ { id: 'x', label: 'Número', type: 'text', value: '384400000', place: '384400000 · 0,00072 · 6,022e23', ancho: '260px' },
+      [ { id: 'x', label: 'Nombre', type: 'text', value: '384400000', place: '384400000 · 0,00072 · 6,022e23', ancho: '260px' },
         { id: 'dec', label: 'Decimals de la mantissa', type: 'number', value: 4, min: 0, max: 8 },
         { type: 'presets', list: [
           { label: 'Distància a la Lluna (m)', title: '384 400 000 m', apply: function (c) { c.x.value = '384400000'; } },
@@ -186,7 +186,7 @@
           { label: 'PIB d\'Espanya (€)', title: '1 460 000 000 000 €', apply: function (c) { c.x.value = '1460000000000'; } },
           { label: 'Massa de l\'electró (kg)', title: '0,000…9109 kg', apply: function (c) { c.x.value = '9,109e-31'; } },
           { label: 'Mida d\'un àtom (m)', title: '0,0000000001 m', apply: function (c) { c.x.value = '0,0000000001'; } },
-          { label: 'Número d\'Avogadro', title: '6,022·10^23', apply: function (c) { c.x.value = '6,022e23'; } }
+          { label: 'Nombre d\'Avogadro', title: '6,022·10^23', apply: function (c) { c.x.value = '6,022e23'; } }
         ] } ],
       function (v) {
         var dec = S.entero(v.dec, 0, 8, 'El nombre de decimals de la mantissa');
@@ -211,7 +211,7 @@
           'la mantissa ha de complir ' + K('1 \\le |m| < 10') + '. Aquí la mantissa és ' + K(tFix(n.m, dec)) + '.');
         h += S.paso(2, 'Es compta quants llocs s\'ha mogut la coma: <b>' + lugares + '</b> ' +
           (lugares === 1 ? 'lloc' : 'llocs') + ' cap a la <b>' + (grande ? 'esquerra' : 'dreta') + '</b>. ' +
-          'Aquest número és l\'exponent, ' + (grande ? 'positiu' : 'negatiu') + ': ' + K('10^{' + n.e + '}') + '.');
+          'Aquest nombre és l\'exponent, ' + (grande ? 'positiu' : 'negatiu') + ': ' + K('10^{' + n.e + '}') + '.');
         h += S.paso(3, 'S\'escriu el producte de la mantissa per la potència de deu: ' + KD(ncTex(x, dec)));
 
         var des = expande(x);
@@ -228,11 +228,11 @@
           var e2 = n.e + k;
           filas.push({
             celdas: [K('10^{' + e2 + '}'), K(tFix(n.m, dec) + ' \\cdot 10^{' + e2 + '}'),
-              (k === 0 ? '<b>el teu número</b>' : (k < 0 ? Math.pow(10, -k) + ' vegades menor' : Math.pow(10, k) + ' vegades major'))],
+              (k === 0 ? '<b>el teu nombre</b>' : (k < 0 ? Math.pow(10, -k) + ' vegades menor' : Math.pow(10, k) + ' vegades major'))],
             clase: k === 0 ? 'ap-hi' : ''
           });
         });
-        h += S.tabla(['Ordre', 'Número', 'Comparació'], filas, { thPrimera: true });
+        h += S.tabla(['Ordre', 'Nombre', 'Comparació'], filas, { thPrimera: true });
         return h;
       });
   };
@@ -240,7 +240,7 @@
   /* ---------- 1.2 · operaciones en notación científica ---------- */
   R.operaNotacion = function (node) {
     return S.shell(node, 'Operacions en notació científica',
-      'Escriu els dos números amb la lletra e: mantissa, <code>e</code>, exponent. ' +
+      'Escriu els dos nombres amb la lletra e: mantissa, <code>e</code>, exponent. ' +
       'Per exemple <code>5,24e6</code> significa ' + K('5{,}24 \\cdot 10^{6}') + '. ' +
       'També s\'admet <code>6,3*10^8</code> o l\'escriptura decimal <code>0,00072</code>. ' +
       'Tria l\'operació i observa els passos: en el producte i el quocient s\'opera amb mantises i exponents ' +
@@ -296,14 +296,14 @@
   /* ---------- 1.3 · orden de magnitud y comparación ---------- */
   R.ordenMagnitud = function (node) {
     return S.shell(node, 'Ordre de magnitud i comparació de quantitats',
-      'Escriu un número per línia, amb etiqueta opcional davant d\'un signe igual. ' +
+      'Escriu un nombre per línia, amb etiqueta opcional davant d\'un signe igual. ' +
       'Format: <code>Població mundial = 8,1e9</code>. També val escriure només el nombre, ' +
       'com <code>9,109e-31</code> o <code>0,00072</code>. Màxim 8 línies. ' +
       'L\'applet ordena les quantitats, calcula l\'ordre de magnitud i les col·loca en una escala ' +
       'logarítmica, on cada pas equival a multiplicar per 10.',
       [ { id: 'lista', label: 'Quantitats', type: 'textarea', rows: 6, ancho: '100%',
-          value: 'Població de España = 4,85e7\nPoblació mundial = 8,1e9\nPIB d\'Espanya (€) = 1,46e12\nDeute públic mundial (€) = 8,7e13\nMassa de l\'electró (kg) = 9,109e-31\nMida d\'un àtom (m) = 1e-10',
-          place: 'Etiqueta = valor, un número per línia' },
+          value: 'Població d\'Espanya = 4,85e7\nPoblació mundial = 8,1e9\nPIB d\'Espanya (€) = 1,46e12\nDeute públic mundial (€) = 8,7e13\nMassa de l\'electró (kg) = 9,109e-31\nMida d\'un àtom (m) = 1e-10',
+          place: 'Etiqueta = valor, un nombre per línia' },
         { type: 'presets', list: [
           { label: 'Economia', apply: function (c) { c.lista.value =
             'Salari mitjà anual (€) = 2,7e4\nPressupost d\'un ajuntament (€) = 3,5e8\nPIB d\'Espanya (€) = 1,46e12\nPIB mundial (€) = 9,8e13'; } },
@@ -363,7 +363,7 @@
       'fraccions (<code>7/3</code>), la constant <code>pi</code> i arrels com <code>sqrt2</code> o ' +
       '<code>arrel(3)</code>. Tria després quants decimals vols conservar. ' +
       'Veuràs en paral·lel l\'arrodoniment i el truncament, amb els seus errors. Exemple: escriu <code>pi</code> amb 4 decimals.',
-      [ { id: 'x', label: 'Número', type: 'text', value: 'pi', place: 'pi · 3,14159265 · 7/3 · sqrt2', ancho: '190px' },
+      [ { id: 'x', label: 'Nombre', type: 'text', value: 'pi', place: 'pi · 3,14159265 · 7/3 · sqrt2', ancho: '190px' },
         { id: 'd', label: 'Decimals', type: 'range', value: 2, min: 0, max: 6, step: 1 },
         { type: 'presets', list: [
           { label: 'π amb 4 decimals', apply: function (c) { c.x.value = 'pi'; c.d.value = 4; } },
@@ -376,7 +376,7 @@
         var d = S.entero(v.d, 0, 6, 'El nombre de decimals');
         var sv = S.valorSimbolico(String(v.x).trim());
         var x = sv.v;
-        if (!Number.isFinite(x)) throw Error('No entenc aquest número. Escriu per exemple 3,14159265, 7/3, pi o sqrt2.');
+        if (!Number.isFinite(x)) throw Error('No entenc aquest nombre. Escriu per exemple 3,14159265, 7/3, pi o sqrt2.');
         if (Math.abs(x) > 1e9) throw Error('Usa un nombre menor de mil milions perquè la figura es llegeixi.');
 
         var u = Math.pow(10, -d);
@@ -397,7 +397,7 @@
         h += S.paso(2, '<b>Truncar</b> és tallar: s’esborren totes les xifres ' +
           (d === 0 ? 'decimals' : 'que hi ha darrere del decimal número ' + d) + ', ' +
           'sense mirar res més. S\'obté ' + K(tFix(xt, d)) + ', que no supera mai el valor exacte ' +
-          '(en els números positius).');
+          '(en els nombres positius).');
         h += S.paso(3, '<b>Arrodonir</b> és triar el veí més pròxim: es mira <b>només</b> la xifra següent; ' +
           'si és menor que 5 es deixa igual, i si és 5 o major se suma una unitat a l\'última xifra conservada. ' +
           'Aquí surt ' + K(tFix(xr, d)) + '.', eaR <= eaT ? 'ap-paso-clave' : '');
@@ -521,7 +521,7 @@
       'Escriu el nombre tal com apareix escrit, amb coma decimal i sense separador de milers: ' +
       '<code>0,004070</code>, <code>65,00</code>, <code>30000</code> o <code>7,42</code>. ' +
       'L\'applet marca en color les xifres significatives i arrodoneix al nombre de xifres significatives que triïs.',
-      [ { id: 'n', label: 'Número escrit', type: 'text', value: '0,004070', place: '0,004070', ancho: '190px' },
+      [ { id: 'n', label: 'Nombre escrit', type: 'text', value: '0,004070', place: '0,004070', ancho: '190px' },
         { id: 'k', label: 'Arrodoneix a ... xifres significatives', type: 'number', value: 2, min: 1, max: 8 },
         { type: 'presets', list: [
           { label: '7,42', apply: function (c) { c.n.value = '7,42'; c.k.value = 2; } },
@@ -588,7 +588,7 @@
       [ { id: 'a', label: 'Aproximació', type: 'text', value: '3,14', place: '3,14', ancho: '140px' },
         { id: 'd', label: 'Ordre d\'aproximació', type: 'select', value: '2', options: [
           { value: '-3', label: 'milers' }, { value: '-2', label: 'centenes' }, { value: '-1', label: 'desenes' },
-          { value: '0', label: 'unidades' }, { value: '1', label: 'dècimes' }, { value: '2', label: 'centèsimes' },
+          { value: '0', label: 'unitats' }, { value: '1', label: 'dècimes' }, { value: '2', label: 'centèsimes' },
           { value: '3', label: 'mil·lèsimes' }, { value: '4', label: 'deumil·lèsimes' }, { value: '5', label: 'centmil·lèsimes' } ] },
         { id: 'modo', label: 'Mètode', type: 'select', value: 'redondea', options: [
           { value: 'redondea', label: 'arrodoniment' }, { value: 'trunca', label: 'truncament' } ] },

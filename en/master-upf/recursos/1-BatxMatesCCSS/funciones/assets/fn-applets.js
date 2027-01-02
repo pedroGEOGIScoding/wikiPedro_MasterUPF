@@ -750,7 +750,7 @@
       var items = [{ type: 'fn', f: f, color: '#2a76dd' }];
 
       runs.forEach(function (r) {
-        if (verD) items.push({ type: 'seg', x1: r.a, y1: 0, x2: r.b, y2: 0, color: '#2a9d8f', width: 10 });
+        if (verD) items.push({ type: 'seg', x1: r.a, y1: 0, x2: r.b, y2: 0, color: '#2e7d32', width: 10 });
         if (verR) items.push({ type: 'seg', x1: 0, y1: r.min, x2: 0, y2: r.max, color: '#8e44ad', width: 10 });
         if (verG) {
           [[r.a, safe(f, r.a)], [r.b, safe(f, r.b)]].forEach(function (p) {
@@ -764,7 +764,7 @@
       /* Extremos del dominio marcados sobre el eje horizontal. */
       var marcas = [];
       runs.forEach(function (r) { marcas.push([r.a, 0], [r.b, 0]); });
-      items.push({ type: 'points', pts: marcas, fill: '#2a9d8f' });
+      items.push({ type: 'points', pts: marcas, fill: '#2e7d32' });
 
       h += plot(items, w, { alt: 'projections of the domain and range' });
 
@@ -1082,7 +1082,7 @@
       var r = rangeOf(pts);
       if (r) h += step(key('Observed range: ') + T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]'));
       h += plot([{ type: 'fn', f: f, color: '#2a9d8f' },
-                 { type: 'fn', f: g, color: '#cbd5e1', dash: true }], w);
+                 { type: 'fn', f: g, color: '#78909c', dash: true }], w);
       h += step(note('In dashed gray, the radicand. Where it lies below the axis and the index is even, the function disappears.'));
       return h;
     });
@@ -1137,8 +1137,8 @@
       h += step(dom);
       h += step('Check at a point: ' + T('f(2)=' + nt(safe(f, 2))) + ' and ' +
         T('f^{-1}\\left(' + nt(safe(f, 2)) + '\\right)=' + nt(safe(fi, safe(f, 2)))) + ' ' + ok('(back to 2)'));
-      h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2a9d8f' },
-                 { type: 'fn', f: function (x) { return x; }, color: '#cbd5e1', dash: true }],
+      h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2e7d32' },
+                 { type: 'fn', f: function (x) { return x; }, color: '#78909c', dash: true }],
         { xmin: -6, xmax: 8, ymin: -6, ymax: 8 }, { iguales: true });
       h += step(note('In blue $f$, in green its inverse and in gray the line $y=x$, which acts as a mirror.'));
       return h;
@@ -1225,21 +1225,22 @@
       'The integer part assigns to each number the greatest integer less than or equal to it. It is a piecewise function with infinitely many constant pieces.',
       'It appears in tiered pricing. Example from the book: a supermarket gives a $5$-euro voucher for every $40$ euros spent, which is modeled by $f(x)=5\\left[\\dfrac{x}{40}\\right]$.',
       'Change the voucher and the tier and check how much a customer gets depending on the purchase.',
-      'The fractional part is obtained as $x-[x]$, and it is a periodic function with period $1$.'
+      'The fractional part is obtained as $x-[x]$, and it is a periodic function with period $1$.',
+      'A <b>fixed fee</b> models pricing schemes such as postage: $f(x)=c+v\\left[\\dfrac{x}{t}\\right]$.'
     ],
-      '<div class="ap-row">' + mini('v', 'price', 5) + mini('t', 'for each', 40) + mini('x', 'purchase', 95) + '</div>');
+      '<div class="ap-row">' + mini('v', 'per step', 5) + mini('t', 'every', 40) + mini('c', 'fixed fee', 0) + mini('x', 'x =', 95) + '</div>');
 
     live(root, out, function () {
-      var v = nv(root, 'v'), t = nv(root, 't'), x = nv(root, 'x');
+      var v = nv(root, 'v'), t = nv(root, 't'), c = nv(root, 'c'), x = nv(root, 'x');
       if (!(t > 0)) throw new Error('the tier must be positive.');
-      var f = function (u) { return v * Math.floor(u / t); };
-      var h = step('Model: ' + T('f(x)=' + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
-      h += step('With a purchase of ' + T(nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
-        nt(Math.floor(x / t))) + ', so you get ' + chip(T(nt(f(x)))));
-      h += step(note('Notice the jump: up to ' + T(nt(Math.ceil(x / t) * t)) +
-        ' the voucher does not increase. Spending one more euro may change nothing, or change everything.'));
+      var f = function (u) { return c + v * Math.floor(u / t); };
+      var h = step('Model: ' + T('f(x)=' + (c ? nt(c) + '+' : '') + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
+      h += step('For ' + T('x=' + nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
+        nt(Math.floor(x / t))) + ', so ' + chip(T('f(' + nt(x) + ')=' + nt(f(x)))));
+      h += step(note('Notice the jump: the value does not change until ' + T('x=' + nt((Math.floor(x / t) + 1) * t)) +
+        '. Increasing the variable a little may change nothing, or change everything.'));
       h += plot([{ type: 'fn', f: f, color: '#8e44ad' }],
-        { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: -v, ymax: f(Math.max(4 * t, x * 1.3)) + 2 * v });
+        { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: Math.min(0, c) - Math.abs(v), ymax: Math.max(c, f(Math.max(4 * t, x * 1.3))) + 2 * Math.abs(v) });
       return h;
     });
   };
@@ -1281,8 +1282,8 @@
         h += step('Zeros of ' + T('g') + ' detected: ' + (zg.length
           ? zg.map(function (v) { return chip(T(nt(v)), true); }).join('') : 'none in the window'));
       }
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
-                 { type: 'fn', f: g, color: '#94a3b8', dash: true },
+      h += plot([{ type: 'fn', f: f, color: '#90a4ae', dash: true },
+                 { type: 'fn', f: g, color: '#607d8b', dash: true },
                  { type: 'fn', f: H, color: '#2a76dd' },
                  isNaN(y0) ? null : { type: 'points', pts: [[x0, y0]], labels: true }], W0);
       h += step(note('In gray, the two starting functions; in blue, the result of the operation.'));
@@ -1310,14 +1311,14 @@
         (isNaN(b) ? bad('does not exist') : chip(T(nt(b)))));
       h += step(key('Existence condition: ') + 'for it to exist ' + T('\\left(g\\circ f\\right)(x)') +
         ', the value ' + T('f(x)') + ' must belong to the domain of ' + T('g') + '.');
-      var c1 = gf(2), c2 = fg(2);
-      h += step('Comparing the order at ' + T('x=2') + ': ' + T('\\left(g\\circ f\\right)(2)=' + nt(c1)) +
-        ' versus ' + T('\\left(f\\circ g\\right)(2)=' + nt(c2)) + ' ' +
-        (isNaN(c1) && isNaN(c2) ? note('(none of them exists at ' + T('x=2') + ')')
+      var c1 = gf(x0), c2 = fg(x0);
+      h += step('Comparing the order at ' + T('x=' + nt(x0)) + ': ' + T('\\left(g\\circ f\\right)(' + nt(x0) + ')=' + nt(c1)) +
+        ' versus ' + T('\\left(f\\circ g\\right)(' + nt(x0) + ')=' + nt(c2)) + ' ' +
+        (isNaN(c1) && isNaN(c2) ? note('(none of them exists at ' + T('x=' + nt(x0)) + ')')
           : Math.abs(c1 - c2) < 1e-9 ? note('(they coincide at this point, but this need not always happen)')
           : ok('(different: order matters)')));
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
-                 { type: 'fn', f: g, color: '#94a3b8', dash: true },
+      h += plot([{ type: 'fn', f: f, color: '#90a4ae', dash: true },
+                 { type: 'fn', f: g, color: '#607d8b', dash: true },
                  { type: 'fn', f: gf, color: '#2a76dd' },
                  { type: 'fn', f: fg, color: '#e63946' }], W0);
       h += step(note('In blue ' + T('g\\circ f') + ' and in red ' + T('f\\circ g') + '. In gray, the original functions.'));
@@ -1356,7 +1357,7 @@
       if (rx < 0) desc.push('reflection in the vertical axis');
       h += step(key('Reading: ') + (desc.length ? desc.join('; ') + '.' : 'no transformation, ' + T('g=f') + '.'));
       h += step('Check at a point: ' + T('f(1)=' + nt(safe(f, 1))) + ' and ' + T('g(' + nt(hh + rx) + ')=' + nt(G(hh + rx))));
-      h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
+      h += plot([{ type: 'fn', f: f, color: '#78909c', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
       h += step(note('In dashed gray, the original function; in blue, the transformed one.'));
       return h;
     });

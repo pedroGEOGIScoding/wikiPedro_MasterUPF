@@ -720,7 +720,7 @@
 
   /* ---------------- 2.3 aureo ------------------------------------- */
   R.aureo = function (node) {
-    S.shell(node, 'The golden number',
+    S.shell(node, 'The golden ratio',
       'Divide a segment in the golden ratio and see how the ratios of the Fibonacci sequence approach $\\varphi$. ' +
       'Input format: the <b>segment length</b> is a positive number (a decimal is fine: <code>12.5</code>) and the <b>Fibonacci terms</b> are chosen with the slider. ' +
       'Example: length <code>10</code> and <code>12</code> terms.',
@@ -772,7 +772,7 @@
         var hR = 190, wR = hR * phi, xR = (W - wR) / 2, yR = 210;
         bd += S.rect(xR, yR, wR, hR, 'rgba(25,118,210,.08)', COL.azul, { r: 0, sw: 2.4 });
         bd += S.rect(xR, yR, hR, hR, 'rgba(46,125,50,.10)', COL.verde, { r: 0, sw: 2.2 });
-        bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'cuadrado', { size: 18, fill: COL.verde, weight: '700' });
+        bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'square', { size: 18, fill: COL.verde, weight: '700' });
         bd += S.txt(xR + hR + (wR - hR) / 2, yR + hR / 2 + 8, 'golden', { size: 17, fill: COL.azul, weight: '700' });
         bd += S.txt(xR + wR / 2, yR + hR + 34, 'Golden rectangle: removing a square from it leaves another golden rectangle', { size: 17, fill: COL.gris });
         h += S.svgWrap(bd, W, H, 'Segment divided into golden ratio and golden rectangle',

@@ -198,7 +198,7 @@
     if (s === 'pi' || s === 'π') { v = Math.PI; tx = '\\pi'; }
     else if (s === 'e') { v = Math.E; tx = 'e'; }
     else if (s === 'phi' || s === 'aureo' || s === 'φ') { v = (1 + Math.sqrt(5)) / 2; tx = '\\varphi'; }
-    else if ((m = s.match(/^(?:sqrt|raiz|raíz|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
+    else if ((m = s.match(/^(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
       var a = Number(m[1].replace(',', '.'));
       v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '.') + '}';
     } else {
@@ -1700,7 +1700,9 @@
   function solLogaritmica(base, arg, valor) {
     /* log_base(arg(x)) = valor  ->  arg(x) = base^valor, con arg > 0 */
     var objetivo = Math.pow(base, valor);
-    var D = pResta(arg, pDe([new Frac(BigInt(Math.round(objetivo)))]));
+    /* potencia exacta: con exponente negativo es la fracción 1/base^|valor| */
+    var pot = BigInt(base) ** BigInt(Math.abs(valor));
+    var D = pResta(arg, pDe([valor < 0 ? new Frac(1n, pot) : new Frac(pot)]));
     var S = solPolinomica(D);
     var validas = [], descartadas = [];
     S.raices.forEach(function (r) {

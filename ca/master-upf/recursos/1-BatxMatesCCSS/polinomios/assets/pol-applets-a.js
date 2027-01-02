@@ -52,10 +52,10 @@
   /* Nombre según el número de términos */
   function nombrePorTerminos(n) {
     if (n === 0) return 'polinomi nul';
-    if (n === 1) return 'monomio';
-    if (n === 2) return 'binomio';
-    if (n === 3) return 'trinomio';
-    if (n === 4) return 'cuatrinomio';
+    if (n === 1) return 'monomi';
+    if (n === 2) return 'binomi';
+    if (n === 3) return 'trinomi';
+    if (n === 4) return 'quadrinomi';
     return 'polinomi de ' + n + ' termes';
   }
 
@@ -218,7 +218,7 @@
         }
 
         /* Horner */
-        var cab = ['Coeficients'], filaC = ['de $P$'], filaH = ['acumulado'];
+        var cab = ['Coeficients'], filaC = ['de $P$'], filaH = ['acumulat'];
         for (var j = g; j >= 0; j--) { cab.push(K('a_{' + j + '}')); filaC.push(K(coef(p, j).tex(true))); }
         E.pasos.forEach(function (x) { filaH.push(K(x.tex(true))); });
         h += S.tabla(cab, [filaC, filaH]);
@@ -241,7 +241,7 @@
           'Grau: <b>' + g + '</b>',
           'Substitució directa: <b>' + (2 * g - 1 > 0 ? 2 * g - 1 : g) + '</b> productes aprox. i <b>' + g + '</b> sumes',
           'Horner: <b>' + g + '</b> productes i <b>' + g + '</b> sumes',
-          E.valor.n === 0n ? 'Com que $P(' + at + ') = 0$, el número ' + K(at) + ' és <b>arrel</b> de $P$' : 'No és arrel: el valor no és zero'
+          E.valor.n === 0n ? 'Com que $P(' + at + ') = 0$, el nombre ' + K(at) + ' és <b>arrel</b> de $P$' : 'No és arrel: el valor no és zero'
         ]);
         h += '<div class="mx-info">Els dos camins donen el mateix nombre, i així ha de ser: el valor numèric no depèn del mètode. ' +
           'L\'avantatge d\'Horner és que mai no cal calcular potències grans, així que es cometen menys errors i el càlcul és més curt.</div>';
@@ -251,7 +251,7 @@
 
   /* ---------------- 3 · graficaValor ------------------------------ */
   R.graficaValor = function (node) {
-    S.shell(node, 'El valor numèric en el gràfic',
+    S.shell(node, 'El valor numèric en la gràfica',
       'Escriu el polinomi (p. ex. <code>x^3-4x^2+5x-2</code>) i mou el lliscador de $a$. ' +
       'L\'applet dibuixa la corba $y = P(x)$ i marca el punt $\\left(a, P(a)\\right)$: l\'alçada del punt <b>és</b> el valor numèric.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^3-4x^2+5x-2', ancho: '22rem' },
@@ -364,16 +364,16 @@
           'El terme $8x$ és el cost variable proporcional i el terme $0{,}5x^2$ recull que produir més encareix cada unitat extra.'
       },
       ingreso: {
-        txt: '25x-0,1x^2', nombre: 'Ingrés en vendre x unitats',
+        txt: '30x-0,1x^2', nombre: 'Ingrés en vendre x unitats',
         ud: '€', min: 0, max: 40,
         expl: 'Si el preu baixés en vendre més unitats, l\'ingrés ja no és proporcional: apareix el terme $-0{,}1x^2$. ' +
           'Com que $I(0) = 0$, el polinomi no té terme independent.'
       },
       beneficio: {
-        txt: '25x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Benefici = ingrés − cost',
+        txt: '30x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Benefici = ingrés − cost',
         ud: '€', min: 0, max: 40,
-        expl: 'El benefici s\'obté <b>restant polinomis</b>: $B(x) = I(x) - C(x)$. Amb poques unitats és negatiu (no es cobreixen els costos fixos) ' +
-          'i a partir de cert punt passa a ser positiu.'
+        expl: 'El benefici s\'obté <b>restant polinomis</b>: $B(x) = I(x) - C(x)$. Amb poques unitats és negatiu (no es cobreixen els costos fixos), ' +
+          'entre unes $7$ i $30$ unitats és positiu i, si es produeix massa, torna a ser negatiu perquè el cost creix més de pressa que l\'ingrés.'
       },
       area: {
         txt: '(x+4)(x+2)', nombre: 'Àrea d\'un rectangle de costats x+4 i x+2',
@@ -818,7 +818,7 @@
           neg ? 'Els signes alternen: $+,-,+,-\\ldots$' : 'Tots els signes són $+$'
         ]);
         h += S.paso(1, 'En cada terme els exponents de $a$ i $b$ sumen sempre $' + n + '$: per això el grau del desenvolupament és $n$ vegades el grau del binomi.', 'ap-paso-clave');
-        h += S.paso(2, 'La fila $n$ es construeix sumant els dos números de sobre, o amb els nombres combinatoris ' +
+        h += S.paso(2, 'La fila $n$ es construeix sumant els dos nombres de sobre, o amb els nombres combinatoris ' +
           '$\\binom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$. Per a $n = 2$ i $n = 3$ s\'obtenen les identitats notables de sempre.');
         h += S.paso(3, 'Si el binomi és una diferència, escriu $A - B = A + (-B)$: les potències senars de $-B$ són negatives i per això els signes van alternant.');
         return h;
@@ -843,7 +843,7 @@
           { label: '(x⁶−2x⁴+3x³−2x+6) : (x−1)', apply: function (c) { c.a.value = 'x^6-2x^4+3x^3-2x+6'; c.b.value = 'x-1'; } },
           { label: 'Divisió exacta', title: 'El residu surt 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
           { label: 'Coeficients fraccionaris', apply: function (c) { c.a.value = '2x^3+x-1'; c.b.value = '2x-1'; } },
-          { label: 'Divisor de grau més alt', title: 'No es pot dividir', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
+          { label: 'Divisor de grau més alt', title: 'El quocient és 0', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
         ]
       }],
       function (v) {

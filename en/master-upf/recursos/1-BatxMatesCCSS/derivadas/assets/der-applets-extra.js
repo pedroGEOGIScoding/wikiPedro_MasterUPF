@@ -988,7 +988,7 @@
   /* ---------- Applet · Identificar las capas de una funcion ---------- */
 
   var NOMBRE = { sin: 'sine', sen: 'sine', cos: 'cosine', tan: 'tangent', tg: 'tangent', ln: 'natural logarithm',
-    log: 'common logarithm', log10: 'common logarithm', sqrt: 'square root', raiz: 'square root', exp: 'exponencial',
+    log: 'common logarithm', log10: 'common logarithm', sqrt: 'square root', raiz: 'square root', exp: 'exponential',
     abs: 'absolute value', asin: 'arcsine', acos: 'arccosine', atan: 'arctangent', arctg: 'arctangent' };
 
   function capas(ast) {

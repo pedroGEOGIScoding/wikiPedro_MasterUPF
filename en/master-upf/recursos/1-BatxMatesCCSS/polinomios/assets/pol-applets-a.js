@@ -52,10 +52,10 @@
   /* Nombre según el número de términos */
   function nombrePorTerminos(n) {
     if (n === 0) return 'zero polynomial';
-    if (n === 1) return 'monomio';
-    if (n === 2) return 'binomio';
-    if (n === 3) return 'trinomio';
-    if (n === 4) return 'cuatrinomio';
+    if (n === 1) return 'monomial';
+    if (n === 2) return 'binomial';
+    if (n === 3) return 'trinomial';
+    if (n === 4) return 'four-term polynomial';
     return 'polynomial of ' + n + ' terms';
   }
 
@@ -104,7 +104,7 @@
 
   /* ---------------- 1 · anatomiaPol ------------------------------- */
   R.anatomiaPol = function (node) {
-    S.shell(node, 'Anatomy of a Polynomial',
+    S.shell(node, 'Anatomy of a polynomial',
       'Write the polynomial with <code>^</code> for exponents and without spaces: <code>1-7x^3+4x+8x^4+6x^5</code>. ' +
       'It also accepts products such as <code>2x(x-1)^2</code>, fractional coefficients (<code>x/2+3</code>) and decimals (<code>0.5x^2</code>). ' +
       'The applet sorts the polynomial, combines like terms and analyzes each part.',
@@ -218,7 +218,7 @@
         }
 
         /* Horner */
-        var cab = ['Coefficients'], filaC = ['of $P$'], filaH = ['acumulado'];
+        var cab = ['Coefficients'], filaC = ['of $P$'], filaH = ['running total'];
         for (var j = g; j >= 0; j--) { cab.push(K('a_{' + j + '}')); filaC.push(K(coef(p, j).tex(true))); }
         E.pasos.forEach(function (x) { filaH.push(K(x.tex(true))); });
         h += S.tabla(cab, [filaC, filaH]);
@@ -251,7 +251,7 @@
 
   /* ---------------- 3 · graficaValor ------------------------------ */
   R.graficaValor = function (node) {
-    S.shell(node, 'The numerical value in the graph',
+    S.shell(node, 'The value of a polynomial on the graph',
       'Enter the polynomial (e.g. <code>x^3-4x^2+5x-2</code>) and move the slider for $a$. ' +
       'The applet draws the curve $y = P(x)$ and marks the point $\\left(a, P(a)\\right)$: the height of the point <b>is</b> the value of the polynomial.',
       [{ id: 'p', type: 'text', label: 'Polynomial P(x)', value: 'x^3-4x^2+5x-2', ancho: '22rem' },
@@ -364,16 +364,16 @@
           'The term $8x$ is the proportional variable cost and the term $0.5x^2$ reflects that producing more makes each extra unit more expensive.'
       },
       ingreso: {
-        txt: '25x-0.1x^2', nombre: 'Revenue when selling x units',
+        txt: '30x-0.1x^2', nombre: 'Revenue when selling x units',
         ud: '€', min: 0, max: 40,
         expl: 'If the price drops as more units are sold, revenue is no longer proportional: the term $-0.1x^2$ appears. ' +
           'Since $I(0) = 0$, the polynomial has no constant term.'
       },
       beneficio: {
-        txt: '25x-0.1x^2-(0.5x^2+8x+120)', nombre: 'Profit = revenue − cost',
+        txt: '30x-0.1x^2-(0.5x^2+8x+120)', nombre: 'Profit = revenue − cost',
         ud: '€', min: 0, max: 40,
-        expl: 'The profit is obtained by <b>subtracting polynomials</b>: $B(x) = I(x) - C(x)$. With few units it is negative (fixed costs are not covered) ' +
-          'and from a certain point on it becomes positive.'
+        expl: 'Profit is obtained by <b>subtracting polynomials</b>: $B(x) = I(x) - C(x)$. With few units it is negative (the fixed costs are not covered), ' +
+          'between about $7$ and $30$ units it is positive and, if too much is produced, it becomes negative again because the cost grows faster than the income.'
       },
       area: {
         txt: '(x+4)(x+2)', nombre: 'Area of a rectangle of sides x+4 and x+2',
@@ -511,8 +511,8 @@
         if (resta) h += S.paso(2, 'Subtracting means adding the <b>opposite</b>: $P - Q = P + (-Q)$, and $-Q$ is obtained by changing the sign of <b>all</b> the coefficients of $Q$. ' +
           'This is where most mistakes happen: only the first sign gets changed.', 'ap-paso-avi');
         h += S.paso(resta ? 3 : 2, gr === g
-          ? 'The degree of the sum is the higher of the two degrees, because the leading coefficients have not cancelled out.'
-          : 'The coefficients of degree $' + g + '$ were opposites and have cancelled out: the degree has <b>dropped</b>. ' +
+          ? 'The degree of the sum is the higher of the two degrees, because the leading coefficients have not canceled out.'
+          : 'The coefficients of degree $' + g + '$ were opposites and have canceled out: the degree has <b>dropped</b>. ' +
           'The degree of the sum never exceeds the larger of the two, but it can be smaller.', 'ap-paso-clave');
         return h;
       });
@@ -843,7 +843,7 @@
           { label: '(x⁶−2x⁴+3x³−2x+6) : (x−1)', apply: function (c) { c.a.value = 'x^6-2x^4+3x^3-2x+6'; c.b.value = 'x-1'; } },
           { label: 'Exact division', title: 'The remainder comes out 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
           { label: 'Fractional coefficients', apply: function (c) { c.a.value = '2x^3+x-1'; c.b.value = '2x-1'; } },
-          { label: 'Divisor of higher degree', title: 'It cannot be divided', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
+          { label: 'Divisor of higher degree', title: 'The quotient is 0', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
         ]
       }],
       function (v) {

@@ -411,7 +411,7 @@
         h += '<p>Why it works: from $P(x) = C(x)\\left(' + T(d) + '\\right) + R$ it follows that ' +
           '$\\dfrac{P(x)}{' + A.tex(true) + '} = C(x)\\left(' + divisorTex(raiz) + '\\right) + \\dfrac{R}{' + A.tex(true) + '}$. ' +
           'Applying Ruffini on the left you get $C(x)$ intact and the remainder reduced to the ' +
-          (A.txt() === '2' ? 'mitad' : 'fraction $\\dfrac{R}{' + A.tex(true) + '}$') + '.</p>';
+          (A.txt() === '2' ? 'half' : 'fraction $\\dfrac{R}{' + A.tex(true) + '}$') + '.</p>';
         h += '<p>To find out whether ' + K(T(d)) + ' is a factor of $P(x)$ the value of the polynomial is all you need: ' +
           K('P\\left(' + raiz.tex(true) + '\\right) = ' + S.pEval(p, raiz).valor.tex(true)) +
           '. ' + (restoReal.n === 0n ? 'It is 0, so the division is exact.' : 'It is not 0, so the division is not exact.') + '</p>';
@@ -549,7 +549,7 @@
           var esRaiz = val.n === 0n;
           if (esRaiz) raices.push(c);
           filas.push([K(c.tex(true)),
-            c.esEntero() ? 'integer' : 'fraccionario',
+            c.esEntero() ? 'integer' : 'fractional',
             K('P\\left(' + c.tex(true) + '\\right) = ' + val.tex(true)),
             S.badge(esRaiz ? 'root' : 'no', esRaiz ? 'si' : 'no')]);
         });
@@ -677,7 +677,7 @@
         var filas = mapa.map(function (m) {
           return [K('x = ' + m.raiz.tex(true)), String(m.mult),
             K('P\\left(' + m.raiz.tex(true) + '\\right) = ' + S.pEval(p, m.raiz).valor.tex(true)),
-            m.mult % 2 === 0 ? 'rebote' : 'corte'];
+            m.mult % 2 === 0 ? 'bounces' : 'crosses'];
         });
         h += S.tabla(['Root', 'Multiplicity', 'Check', 'On the graph'], filas);
 
