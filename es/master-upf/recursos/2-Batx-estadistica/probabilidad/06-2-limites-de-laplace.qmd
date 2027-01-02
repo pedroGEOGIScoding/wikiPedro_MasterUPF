@@ -158,13 +158,15 @@ donde $n_A$ es el número de veces que ha ocurrido $A$ y $N$ el número de repet
 A las probabilidades obtenidas por **experimentación** se las llama probabilidades **a posteriori**.
 
 A las que se calculan **sin experimentar**, mediante fórmulas y razonamientos, se las llama probabilidades **a priori**.
+
+Ojo con los nombres: en el teorema de Bayes (tema 4.10), «a priori» y «a posteriori» significan otra cosa, la probabilidad **antes** y **después** de conocer un dato.
 :::
 
 | Criterio | A priori | A posteriori |
 |---|---|---|
 | ¿Hay que experimentar? | No | Sí, muchas veces |
 | Cómo se obtiene | Laplace, combinatoria, árbol | Frecuencia relativa |
-| Precisión | Valor exacto | Aproximado, con error de truncamiento |
+| Precisión | Valor exacto | Aproximado, con error de muestreo |
 | Cuándo se usa | Hay simetría reconocible | No hay simetría, o el experimento es destructivo |
 
 : Probabilidades a priori frente a probabilidades a posteriori
@@ -180,11 +182,11 @@ Dicho de otro modo: cuando puedes calcular a priori, la experimentación te sirv
 Fíjate en la última fila de la tabla: «o el experimento es destructivo». Es un caso que se pasa por alto y aparece en la industria constantemente. Para saber la probabilidad de que un fusible aguante una sobrecarga hay que quemar fusibles; para saber la probabilidad de que un airbag se dispare bien hay que estrellar coches. No hay simetría que ayude y cada medición cuesta dinero. Ahí la estadística no es un lujo teórico: es la única herramienta disponible.
 
 ::: {.callout-warning}
-## Cuidado con el error de truncamiento
+## Cuidado con el error de muestreo
 
 Una probabilidad a posteriori es siempre **aproximada**. Si lanzas una moneda equilibrada 10 veces y salen 7 caras, la frecuencia relativa es $0{,}7$ y la probabilidad real es $0{,}5$. No hay contradicción: 10 tiradas son pocas.
 
-La ley de los grandes números garantiza la convergencia, pero **no dice a qué velocidad**. Como norma práctica de aula: con centenares de repeticiones se estabiliza la primera cifra decimal; con millares, la segunda.
+La ley de los grandes números garantiza la convergencia, pero **no dice a qué velocidad**. Como orientación: con unos centenares de repeticiones suele quedar fijada la primera cifra decimal, pero para fijar la segunda hacen falta decenas de millares. El error disminuye como $1/\sqrt{N}$, así que ganar una cifra exige multiplicar las repeticiones por $100$.
 :::
 
 ### Applet · Sin simetría: hay que experimentar {.unnumbered}
@@ -207,14 +209,14 @@ Antes de Laplace, Jacob Bernoulli propuso el **principio de razón insuficiente*
 Suena razonable. Suena, de hecho, a sentido común: si no tengo motivo para preferir un resultado, los reparto por igual. Pero **conduce al absurdo**. Aplicándolo sin cautela:
 
 - «No sé si Marte está habitado, así que $P(\text{habitado}) = 1/2$.»
-- «Si lo está, no sé si lo está solo por mujeres, así que $P = 1/2$.»
+- «No sé si está habitado solo por mujeres, así que $P = 1/2$.»
 - «Ni solo por hombres: $P = 1/2$.»
 - «Ni solo por niños: $P = 1/2$.»
 
 Pero entonces, sumando las tres últimas afirmaciones, que se refieren a situaciones incompatibles entre sí:
 
 $$
-\frac{1}{2} + \frac{1}{2} + \frac{1}{2} \neq \frac{1}{2}
+\frac{1}{2} + \frac{1}{2} + \frac{1}{2} = \frac{3}{2} > 1
 $$
 
 lo cual es manifiestamente absurdo: hemos obtenido que la probabilidad de «estar habitado solo por mujeres, solo por hombres o solo por niños» vale $3/2$, mayor que 1, y además debería ser menor o igual que la de «estar habitado», que era $1/2$.
@@ -421,7 +423,7 @@ $$
 P = \frac{1}{36}
 $$
 
-El espacio $\{2, 3, \dots, 12\}$ **no es equiprobable**: es el mismo error de D'Alembert con otro disfraz, y explica por qué en el parchís el 7 es la suma más frecuente. Aquí has aplicado la maniobra de rescate: trabajar en el espacio fino de las 36 parejas y agrupar después.
+El espacio $\{2, 3, \dots, 12\}$ **no es equiprobable**: es el mismo error de D'Alembert con otro disfraz, y explica por qué en los juegos con dos dados, como el Catan, el 7 es la suma que más sale. Aquí has aplicado la maniobra de rescate: trabajar en el espacio fino de las 36 parejas y agrupar después.
 :::
 
 **7.** En una clase de 30 alumnos, 18 son chicas. Se elige un delegado al azar. ¿Es un experimento regular? Calcula la probabilidad de que sea chico.

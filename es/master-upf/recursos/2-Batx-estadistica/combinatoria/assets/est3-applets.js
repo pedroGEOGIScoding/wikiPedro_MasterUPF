@@ -204,7 +204,8 @@
 
   /* Letras de una palabra, en mayúsculas y sin espacios: "casa" -> [C,A,S,A] */
   function letras(txt) {
-    var s = String(txt || '').replace(/[\s,;.\-_]/g, '').toUpperCase();
+    var s = String(txt || '').replace(/[\s,;.\-_]/g, '').toUpperCase()
+      .normalize('NFD').replace(/[\u0300\u0301\u0308]/g, '').normalize('NFC'); /* À = A; Ñ y Ç se conservan */
     if (!s) throw Error('Escribe una palabra. Ejemplo: CASA');
     if (s.length > 20) throw Error('Máximo 20 letras.');
     return s.split('');

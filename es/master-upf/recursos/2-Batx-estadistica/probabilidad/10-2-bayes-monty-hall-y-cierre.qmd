@@ -181,7 +181,7 @@ Preguntas para el debate, sin cerrarlo:
 ::: {.callout-tip collapse="true"}
 ## Pistas razonadas
 
-**1.** Con cien mil personas, la a priori del culpable pasa a ser $10^{-5}$ y los inocentes son $\approx 10^5$. Productos: $1\cdot10^{-5}$ y $10^5 \cdot 10^{-6} \cdot 10^{-5}$… conviene hacerlo con recuentos: se espera $0{,}1$ coincidencias falsas frente a $1$ verdadera, luego
+**1.** Con cien mil personas, la a priori del culpable pasa a ser $10^{-5}$ y la de un inocente sigue siendo casi $1$. Productos: $1\cdot10^{-5}$ para el culpable y $\approx 1\cdot10^{-6}$ para los inocentes. Con recuentos se ve igual: se esperan $10^{5}\cdot10^{-6} = 0{,}1$ coincidencias falsas frente a $1$ verdadera, luego
 
 $$
 P(\text{culpable} \mid \text{coincidencia}) \approx \frac{1}{1{,}1} \approx 0{,}91 .
@@ -189,7 +189,7 @@ $$
 
 Cuanto menor es la base de datos, más informativa es la coincidencia. Buscar en bases enormes debilita cada hallazgo.
 
-**2.** El testigo multiplica la a priori antes de aplicar la prueba de ADN, y por eso los dos indicios juntos valen mucho más que la suma de sus partes. La técnica está en 4.10.6.2.1: las ventajas se multiplican.
+**2.** El testigo mejora la ventaja inicial del acusado (antes de aplicar la prueba de ADN), y por eso los dos indicios juntos pesan mucho más que por separado. La técnica está en la ampliación «Bayes como actualización de creencias»: cada factor de evidencia multiplica las ventajas.
 
 **3.** No es lo mismo. «No hay pruebas suficientes» dice que la a posteriori no llega al umbral exigido; «es inocente» afirmaría que la a posteriori de culpabilidad es casi nula. La presunción de inocencia es, en lenguaje bayesiano, una regla sobre **el umbral de decisión**, no sobre la probabilidad.
 
@@ -205,7 +205,7 @@ Nuestra intuición se fija en lo llamativo (¡la prueba acierta el $99\ \%$!) e 
 ::: {.callout-note}
 ## La prueba de diagnóstico que puedes hacerte a ti mismo
 
-Vuelve al ejemplo de la prueba médica del apartado 4.10.3.3 y recuerda tu estimación inicial. La respuesta mayoritaria es «un $99\ \%$» o «un $95\ \%$». El valor correcto es el $16{,}7\ \%$.
+Vuelve al ejemplo de la prueba médica del apartado 4.10 y recuerda tu estimación inicial. La respuesta mayoritaria es «un $99\ \%$» o «un $95\ \%$». El valor correcto es el $16{,}7\ \%$.
 
 Esa distancia entre lo que crees y lo que es no se corrige con más intuición, sino con la tabla. Y el impacto de la sorpresa es precisamente lo que hace que ya no se te olvide.
 :::
@@ -299,7 +299,7 @@ Introduce la ventaja inicial y el factor de evidencia y aplica evidencias sucesi
 ::: {#panel-actualiza-creencias .applet-panel data-applet-est4="actualizaCreencias"}
 :::
 
-Comprueba las dos propiedades importantes: una evidencia contraria (factor menor que 1) desplaza la creencia en sentido inverso, y ninguna cantidad finita de evidencias consigue llegar exactamente a $0$ o a $1$. Bayes nunca alcanza la certeza absoluta, solo se acerca; y quien parte de una creencia de $0$ jamás la actualizará, porque $0 \times$ cualquier cosa sigue siendo $0$. Eso también es una lección sobre el dogmatismo.
+Comprueba las dos propiedades importantes: una evidencia contraria (factor menor que 1) desplaza la creencia en sentido inverso, y, mientras los factores sean positivos y finitos, ninguna cantidad finita de evidencias consigue llegar exactamente a $0$ o a $1$. Bayes nunca alcanza la certeza absoluta, solo se acerca; y quien parte de una creencia de $0$ jamás la actualizará, porque $0 \times$ cualquier cosa sigue siendo $0$. Eso también es una lección sobre el dogmatismo.
 
 ## Actividades propuestas con solución
 
@@ -374,7 +374,7 @@ $$
 P(\text{spam} \mid \text{«gratis»}) = \frac{0{,}24}{0{,}258} \approx 0{,}930
 $$
 
-El $93\ \%$. Este es el algoritmo que usa realmente tu gestor de correo, y se llama **clasificador bayesiano ingenuo**: para cada palabra sospechosa calcula un factor de evidencia y los multiplica todos, exactamente como en el apartado de ampliación.
+El $93\ \%$. Esta es la base de muchos filtros de correo no deseado, y se llama **clasificador bayesiano ingenuo**: para cada palabra sospechosa calcula un factor de evidencia y los multiplica todos, exactamente como en el apartado de ampliación.
 
 Aquí el factor de evidencia de «gratis» es $\tfrac{0{,}60}{0{,}03} = 20$, y la ventaja inicial era $\tfrac{0{,}40}{0{,}60} = \tfrac23$. Ventaja final: $\tfrac23 \cdot 20 = 13{,}\overline{3}$, es decir, $P = \tfrac{13{,}33}{14{,}33} \approx 0{,}930$ $\checkmark$. Se llama «ingenuo» porque supone que las palabras aparecen de forma independiente, lo que no es cierto, pero funciona sorprendentemente bien.
 :::
@@ -414,50 +414,50 @@ Con Bayes se cierra el recorrido. Merece la pena reconstruir el camino entero, p
 Lee este mapa de arriba abajo y comprueba que puedes justificar cada flecha:
 
 ```
-                    EXPERIMENTO ALEATORIO  (4.1)
-                             |
-                             v
-              ESPACIO MUESTRAL E: ¿qué puede pasar?  (4.2)
-                             |
-                             v
-                 SUCESOS: subconjuntos de E  (4.3)
-                             |
-             +---------------+----------------+
-             |                                |
-             v                                v
-   OPERACIONES  (4.4)                EXPERIMENTOS COMPUESTOS  (4.5)
-   union, interseccion,               arboles ponderados,
-   contrario, De Morgan               con y sin devolucion
-             |                                |
-             +---------------+----------------+
-                             |
-                             v
-              ¿QUE NUMERO LE PONGO?  (4.6 y 4.1.1)
-              Laplace si hay simetria
-              frecuencia relativa si no la hay
-                             |
-                             v
+                  EXPERIMENTO ALEATORIO  (4.1)
+                               |
+                               v
+          ESPACIO MUESTRAL E: ¿qué puede pasar?  (4.2)
+                               |
+                               v
+                SUCESOS: subconjuntos de E  (4.3)
+                               |
+               +---------------+----------------+
+               |                                |
+               v                                v
+    OPERACIONES  (4.4)                 EXPERIMENTOS COMPUESTOS  (4.5)
+    unión, intersección,               árboles ponderados,
+    contrario, De Morgan               con y sin devolución
+               |                                |
+               +---------------+----------------+
+                               |
+                               v
+              ¿QUÉ NÚMERO LE PONGO?  (4.6 y 4.1)
+                     Laplace si hay simetría
+                frecuencia relativa si no la hay
+                               |
+                               v
               PROPIEDADES DE LA PROBABILIDAD  (4.7)
-              rango, contrario, regla de la suma
-                             |
-                             v
-              PROBABILIDAD CONDICIONADA  (4.8)
-              reduce el espacio muestral,
-              regla del producto, independencia
-                             |
-             +---------------+----------------+
-             |                                |
-             v                                v
-   PROBABILIDAD TOTAL  (4.9)          TEOREMA DE BAYES  (4.10)
-   causas ---> efecto                 efecto ---> causa
-   media ponderada                    fraccion de caminos
-             |                                |
-             +---------------+----------------+
-                             |
-                             v
-              DECISIONES CON INFORMACION INCOMPLETA
-              medicina, justicia, control de calidad,
-              filtros de spam, concursos de television
+               rango, contrario, regla de la suma
+                               |
+                               v
+                PROBABILIDAD CONDICIONADA  (4.8)
+                   reduce el espacio muestral,
+                regla del producto, independencia
+                               |
+               +---------------+----------------+
+               |                                |
+               v                                v
+    PROBABILIDAD TOTAL  (4.9)          TEOREMA DE BAYES  (4.10)
+    causas ---> efecto                 efecto ---> causa
+    media ponderada                    fracción de caminos
+               |                                |
+               +---------------+----------------+
+                               |
+                               v
+              DECISIONES CON INFORMACIÓN INCOMPLETA
+             medicina, justicia, control de calidad,
+            filtros de spam, concursos de televisión
 ```
 
 Las dos ramas finales no son dos temas: son **el mismo árbol leído en las dos direcciones**, y el denominador de la de la derecha es literalmente la fórmula de la izquierda.
@@ -479,7 +479,7 @@ Las dos ramas finales no son dos temas: son **el mismo árbol leído en las dos 
 
 ### Tabla de referencia rápida de fórmulas {.unnumbered}
 
-Las cuatro primeras hay que saberlas **de memoria**; las tres últimas se deducen de ellas más el diagrama de árbol.
+Las cuatro primeras hay que saberlas **de memoria**; las cuatro últimas se deducen de ellas más el diagrama de árbol.
 
 | Idea | Fórmula | Cuándo se usa |
 |---|---|---|

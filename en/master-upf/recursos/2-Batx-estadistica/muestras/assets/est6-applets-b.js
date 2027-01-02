@@ -20,6 +20,11 @@
       nota = S.nota, aviso = S.aviso, bien = S.bien, kvs = S.kvs, tabla = S.tabla, preset = S.preset,
       pasos = S.pasos, quiz = S.quiz, azar = S.azar, media = S.media, desv = S.desv,
       histograma = S.histograma, esc = S.esc;
+  /* «=» si el valor mostrado es exacto; «≈» solo si está redondeado */
+  function ig(x, d) {
+    var p = Math.pow(10, d === undefined ? 4 : d);
+    return Math.abs(x * p - Math.round(x * p)) < 1e-7 * Math.max(1, Math.abs(x)) ? '=' : '\\approx ';
+  }
 
   function positivo(txt, nombre) {
     var v = num(txt, nombre);
@@ -47,7 +52,7 @@
   function normal(V, mu, s, tipo, a, b) {
     if (tipo === 'entre' && !(b > a)) throw Error(t('El segundo valor debe ser mayor que el primero.', 'El segon valor ha de ser més gran que el primer.', 'The second value must be greater than the first.'));
     var z = function (x) { var v = red((x - mu) / s, 2); return v === 0 ? 0 : v; };
-    var tip = function (x) { return '\\dfrac{' + k(x, 4) + '-' + (mu < 0 ? '(' + k(mu, 4) + ')' : k(mu, 4)) + '}{' + sig(s) + '}\\approx ' + zk(z(x)); };
+    var tip = function (x) { return '\\dfrac{' + k(x, 4) + '-' + (mu < 0 ? '(' + k(mu, 4) + ')' : k(mu, 4)) + '}{' + sig(s) + '}' + ig(z(x), 2) + zk(z(x)); };
     var fiT = function (c) { return c >= 0 ? '\\Phi(' + zk(c) + ')' : '1-\\Phi(' + zk(-c) + ')'; };
     var fiN = function (c) { return c >= 0 ? kf(tabZ(c), 4) : '1-' + kf(tabZ(-c), 4); };
     var z1 = z(a), z2, val, L = [], ini;
@@ -203,7 +208,7 @@
         h += tabla([t('Para dividir el error entre', 'Per dividir l’error entre', 'To divide the error by'), t('hay que usar', 'cal usar', 'you need'), t('error típico', 'error típic', 'standard error')],
           [1, 2, 3, 5, 10].map(function (c) { return [String(c), 'n = ' + (n * c * c), corto(f(n * c * c))]; }));
         var lim = Math.pow(s / e, 2), min = Math.floor(lim + 1e-7) + 1;
-        h += KD('\\dfrac{' + k(s, 4) + '}{\\sqrt n}<' + k(e, 4) + '\\iff n>\\left(\\dfrac{' + k(s, 4) + '}{' + k(e, 4) + '}\\right)^2\\approx ' + k(lim, 2));
+        h += KD('\\dfrac{' + k(s, 4) + '}{\\sqrt n}<' + k(e, 4) + '\\iff n>\\left(\\dfrac{' + k(s, 4) + '}{' + k(e, 4) + '}\\right)^2' + ig(lim, 2) + k(lim, 2));
         h += bien(t('El tamaño mínimo es ', 'La mida mínima és ', 'The minimum size is ') + '<b>n = ' + min + '</b>.');
         return h;
       });
@@ -239,8 +244,8 @@
           tarjeta(t('Camino A: la suma', 'Camí A: la suma', 'Way A: the sum'),
             KD('E(S_n)=n\\mu=' + n + '\\cdot ' + k(mu, 4) + '=' + k(es, 4)) + KD('\\sigma_{S_n}=\\sqrt n\\,\\sigma=\\sqrt{' + n + '}\\cdot ' + k(s, 4) + (Number.isInteger(red(ss, 8)) ? '=' : '\\approx ') + sig(ss)) + A.tex) +
           tarjeta(t('Camino B: la media', 'Camí B: la mitjana', 'Way B: the mean'),
-            KD('\\dfrac{K}{n}=\\dfrac{' + k(T, 4) + '}{' + n + '}\\approx ' + k(T / n, 2)) + KD('\\bar X\\sim N(' + k(mu, 4) + ';\\ ' + sig(se) + ')') +
-            KD('z=\\dfrac{' + k(T / n, 4) + '-' + k(mu, 4) + '}{' + sig(se) + '}\\approx ' + zk(z)) +
+            KD('\\dfrac{K}{n}=\\dfrac{' + k(T, 4) + '}{' + n + '}' + ig(T / n, 2) + k(T / n, 2)) + KD('\\bar X\\sim N(' + k(mu, 4) + ';\\ ' + sig(se) + ')') +
+            KD('z=\\dfrac{' + k(T / n, 4) + '-' + k(mu, 4) + '}{' + sig(se) + '}' + ig(z, 2) + zk(z)) +
             KD((v.tipo === 'mayor' ? 'P(Z>' : 'P(Z<') + zk(z) + ')=' + kf(A.val, 4))) + '</div>';
         h += campanaDe(es, ss, A.area, [T], null, t('Distribución del total.', 'Distribució del total.', 'Distribution of the total.'));
         return h + condicion(n, false);
@@ -274,7 +279,7 @@
         var r = normal('D', mu, s, v.tipo, d);
         var h = resultado(nf(r.val, 4), K(r.ini) + ' · ' + enPct(r.val));
         h += KD('\\mu_D=\\mu_1-\\mu_2=' + k(m1, 4) + '-' + k(m2, 4) + '=' + k(mu, 4)) +
-          KD('\\sigma_D=\\sqrt{\\dfrac{\\sigma_1^2}{n_1}+\\dfrac{\\sigma_2^2}{n_2}}=\\sqrt{\\dfrac{' + k(s1, 4) + '^2}{' + n1 + '}+\\dfrac{' + k(s2, 4) + '^2}{' + n2 + '}}\\approx\\sqrt{' + sig(v1) + '+' + sig(v2) + '}\\approx ' + sig(s)) + r.tex;
+          KD('\\sigma_D=\\sqrt{\\dfrac{\\sigma_1^2}{n_1}+\\dfrac{\\sigma_2^2}{n_2}}=\\sqrt{\\dfrac{' + k(s1, 4) + '^2}{' + n1 + '}+\\dfrac{' + k(s2, 4) + '^2}{' + n2 + '}}\\approx\\sqrt{' + sig(v1) + '+' + sig(v2) + '}' + ig(s, Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(Math.abs(s) || 1))))) + sig(s)) + r.tex;
         h += campanaDe(mu, s, r.area, [d], null, t('Distribución de la diferencia de medias.', 'Distribució de la diferència de mitjanes.', 'Distribution of the difference of means.'));
         h += (n1 > 30 && n2 > 30)
           ? bien(t('Las dos muestras tienen más de 30 individuos (y deben ser independientes).', 'Les dues mostres tenen més de 30 individus (i han de ser independents).', 'Both samples have more than 30 individuals (and they must be independent).'))
@@ -375,9 +380,9 @@
         var lo = c - z * se, hi = c + z * se;
         var h = resultado('(' + nu(lo, 4) + '; ' + nu(hi, 4) + ')', nu(100 * Number(v.niv), 0) + PCT);
         h += pasos([
-          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K((m ? '\\sigma/\\sqrt n' : '\\sqrt{pq/n}') + '\\approx ' + sig(se)),
+          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K((m ? '\\sigma/\\sqrt n' : '\\sqrt{pq/n}') + '' + ig(se, Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(Math.abs(se) || 1))))) + sig(se)),
           t('Valor crítico: ', 'Valor crític: ', 'Critical value: ') + K('z_{\\alpha/2}=' + k(z, 3)),
-          t('Margen: ', 'Marge: ', 'Margin: ') + K('z_{\\alpha/2}\\cdot ' + sig(se) + '\\approx ' + sig(z * se)),
+          t('Margen: ', 'Marge: ', 'Margin: ') + K('z_{\\alpha/2}\\cdot ' + sig(se) + '' + ig(z * se, Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(Math.abs(z * se) || 1))))) + sig(z * se)),
           t('Intervalo: ', 'Interval: ', 'Interval: ') + K('(' + k(c, 4) + '-' + sig(z * se) + ';\\ ' + k(c, 4) + '+' + sig(z * se) + ')')
         ]);
         return h + campanaDe(c, se, [lo, hi], [lo, hi]);
@@ -515,7 +520,7 @@
         preg: t('¿Me puedo fiar de la muestra?', 'Em puc refiar de la mostra?', 'Can I trust the sample?'),
         idea: t('El error muestral disminuye con n; el sesgo no.', 'L’error mostral disminueix amb n; el biaix no.', 'Sampling error decreases with n; bias does not.'),
         form: '\\text{error}=\\text{error muestral}+\\text{sesgo}',
-        ej: t('2 millones de respuestas sesgadas fallaron en 1936.', '2 milions de respostes esbiaixades van fallar el 1936.', '2 million biased answers got it wrong in 1936.') },
+        ej: t('2,4 millones de respuestas sesgadas fallaron en 1936.', '2,4 milions de respostes esbiaixades van fallar el 1936.', '2.4 million biased answers got it wrong in 1936.') },
       { id: '6.3', pag: '03-1-muestreo-simple-sistematico', col: '#e07b00',
         tit: t('Tipos de muestreo', 'Tipus de mostreig', 'Types of sampling'),
         preg: t('¿Cómo elijo la muestra?', 'Com trio la mostra?', 'How do I choose the sample?'),

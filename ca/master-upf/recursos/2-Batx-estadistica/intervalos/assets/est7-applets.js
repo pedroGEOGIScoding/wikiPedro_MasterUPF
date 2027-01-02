@@ -34,6 +34,11 @@
     var y = Math.round(x * p + (x >= 0 ? 1e-7 : -1e-7)) / p;
     return Object.is(y, -0) ? 0 : y;
   }
+  /* «=» si el valor mostrado es exacto; «≈» solo si está redondeado */
+  function ig(x, d) {
+    var p = Math.pow(10, d === undefined ? 4 : d);
+    return Math.abs(x * p - Math.round(x * p)) < 1e-7 * Math.max(1, Math.abs(x)) ? '=' : '\\approx ';
+  }
   /* número con d decimales como máximo (sin ceros sobrantes) */
   function nu(x, d) {
     if (!Number.isFinite(x)) return '—';
@@ -703,8 +708,8 @@
             KD('\\hat p=\\dfrac{' + fav + '}{' + n + '}' + (red(p, 4) === p ? '=' : '\\approx ') + k(p, 4)) + resultado(enPct(p), t('mayores que ', 'més grans que ', 'greater than ') + nu(c, 4))) +
           '</div>';
         h += tarjeta(t('Dispersión', 'Dispersió', 'Spread'),
-          KD('\\sigma_x^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n}=\\dfrac{' + k(sc, 4) + '}{' + n + '}\\approx ' + k(sc / n, 4) + '\\qquad \\sigma_x\\approx ' + k(Math.sqrt(sc / n), 4)) +
-          KD('s^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n-1}=\\dfrac{' + k(sc, 4) + '}{' + (n - 1) + '}\\approx ' + k(sc / (n - 1), 4) + '\\qquad s\\approx ' + k(Math.sqrt(sc / (n - 1)), 4)) +
+          KD('\\sigma_x^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n}=\\dfrac{' + k(sc, 4) + '}{' + n + '}' + ig(sc / n, 4) + k(sc / n, 4) + '\\qquad \\sigma_x' + ig(Math.sqrt(sc / n), 4) + k(Math.sqrt(sc / n), 4)) +
+          KD('s^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n-1}=\\dfrac{' + k(sc, 4) + '}{' + (n - 1) + '}' + ig(sc / (n - 1), 4) + k(sc / (n - 1), 4) + '\\qquad s' + ig(Math.sqrt(sc / (n - 1)), 4) + k(Math.sqrt(sc / (n - 1)), 4)) +
           '<p>' + t('La cuasivarianza $s^2$ siempre es algo mayor que la varianza $\\sigma_x^2$.', 'La quasivariància $s^2$ sempre és una mica més gran que la variància $\\sigma_x^2$.', 'The quasi-variance $s^2$ is always slightly larger than the variance $\\sigma_x^2$.') + '</p>');
         var ok = n * p > 5 && n * (1 - p) > 5;
         h += (ok ? bien : aviso)(K('n\\hat p=' + fav + ',\\quad n\\hat q=' + (n - fav)) + '. ' +
@@ -856,7 +861,7 @@
         h += '<div class="ap-grid2">' +
           tarjeta(t('Varianza muestral (entre n)', 'Variància mostral (entre n)', 'Sample variance (divide by n)'),
             resultado(nu(a, 4), t('promedio: se queda corta', 'mitjana: es queda curta', 'average: it falls short')) +
-            KD('E(\\sigma_x^2)=\\dfrac{n-1}{n}\\,\\sigma^2=\\dfrac{' + (n - 1) + '}{' + n + '}\\cdot ' + k(var_, 4) + '\\approx ' + k(var_ * (n - 1) / n, 4)), 'ap-card-ko') +
+            KD('E(\\sigma_x^2)=\\dfrac{n-1}{n}\\,\\sigma^2=\\dfrac{' + (n - 1) + '}{' + n + '}\\cdot ' + k(var_, 4) + '' + ig(var_ * (n - 1) / n, 4) + k(var_ * (n - 1) / n, 4)), 'ap-card-ko') +
           tarjeta(t('Cuasivarianza (entre n − 1)', 'Quasivariància (entre n − 1)', 'Quasi-variance (divide by n − 1)'),
             resultado(nu(b, 4), t('promedio: coincide con σ²', 'mitjana: coincideix amb σ²', 'average: it equals σ²')) +
             KD('E(s^2)=\\sigma^2=' + k(var_, 4)), 'ap-card-ok') + '</div>';
@@ -892,7 +897,7 @@
         var sm = desv(M), sd = desv(D);
         h += tabla([t('Estimador', 'Estimador', 'Estimator'), t('Promedio', 'Valor mitjà', 'Average'), t('Desviación típica observada', 'Desviació típica observada', 'Observed standard deviation')],
           [[t('Media', 'Mitjana', 'Mean'), nf(media(M), 3), nf(sm, 3)], [t('Mediana', 'Mediana', 'Median'), nf(media(D), 3), nf(sd, 3)]]);
-        h += nota(t('Teoría para la media: ', 'Teoria per a la mitjana: ', 'Theory for the mean: ') + K('\\sigma/\\sqrt n=10/\\sqrt{' + n + '}\\approx ' + k(10 / Math.sqrt(n), 3)) + '. ' +
+        h += nota(t('Teoría para la media: ', 'Teoria per a la mitjana: ', 'Theory for the mean: ') + K('\\sigma/\\sqrt n=10/\\sqrt{' + n + '}' + ig(10 / Math.sqrt(n), 3) + k(10 / Math.sqrt(n), 3)) + '. ' +
           t('Las dos se centran en 50, pero la mediana se dispersa ', 'Totes dues se centren en 50, però la mediana es dispersa ', 'Both centre on 50, but the median is spread ') + nf(sd / sm, 2) + t(' veces más. Al crecer n, las dos se concentran (son consistentes).', ' vegades més. Quan n creix, totes dues es concentren (són consistents).', ' times as much. As n grows, both concentrate (they are consistent).'));
         return h;
       });
@@ -959,7 +964,7 @@
           var conf = 2 * red(Phi(z2), 4) - 1;
           if (z2 === 1.645) conf = 0.9; else if (z2 === 2.575) conf = 0.99; else if (z2 === 1.96) conf = 0.95;
           h += tarjeta(t('Nivel de confianza', 'Nivell de confiança', 'Confidence level'),
-            KD('z_{\\alpha/2}=\\dfrac{E}{\\text{' + t('error típico', 'error típic', 'standard error') + '}}=\\dfrac{' + k(E, 4) + '}{' + k(et, 4) + '}\\approx ' + k(z2, 3)) +
+            KD('z_{\\alpha/2}=\\dfrac{E}{\\text{' + t('error típico', 'error típic', 'standard error') + '}}=\\dfrac{' + k(E, 4) + '}{' + k(et, 4) + '}' + ig(z2, 3) + k(z2, 3)) +
             resultado(enPct(conf), '1 − α'));
         }
         if (a < 0 && b > 0) h += aviso(t('El intervalo contiene el 0: con estos datos no se puede asegurar ni el signo del parámetro.', 'L’interval conté el 0: amb aquestes dades no es pot assegurar ni el signe del paràmetre.', 'The interval contains 0: with these data not even the sign of the parameter can be asserted.'));
@@ -1009,7 +1014,7 @@
                      [t('Acumulado', 'Acumulat', 'Running total'), ac + ' / ' + tot + ' (' + enPct(ac / tot, 1) + ')']]);
         h += figura(g, W, H, t('Cincuenta intervalos de confianza', 'Cinquanta intervals de confiança', 'Fifty confidence intervals'),
           t('Todos tienen la misma amplitud; lo que cambia de muestra a muestra es el centro.', 'Tots tenen la mateixa amplitud; el que canvia de mostra a mostra és el centre.', 'They all have the same width; what changes from sample to sample is the centre.'));
-        h += nota(K('E=z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}=' + k(z, 3) + '\\cdot\\dfrac{15}{\\sqrt{' + n + '}}\\approx ' + k(E, 3)) + '. ' +
+        h += nota(K('E=z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}=' + k(z, 3) + '\\cdot\\dfrac{15}{\\sqrt{' + n + '}}' + ig(E, 3) + k(E, 3)) + '. ' +
           t('A la larga, la proporción de aciertos se acerca a ', 'A la llarga, la proporció d’encerts s’acosta a ', 'In the long run the proportion of hits approaches ') + enPct(conf) + '.');
         return h;
       });
@@ -1043,8 +1048,8 @@
         var h = pasos([
           t('Datos: ', 'Dades: ', 'Data: ') + K('\\bar x=' + k(x, 4) + ',\\quad ' + (pob ? '\\sigma' : '\\sigma_x') + '=' + k(s, 4) + ',\\quad n=' + n),
           t('Valor crítico: ', 'Valor crític: ', 'Critical value: ') + K('z_{\\alpha/2}=' + k(z, 3)),
-          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K(pob ? '\\dfrac{\\sigma}{\\sqrt n}=\\dfrac{' + k(s, 4) + '}{\\sqrt{' + n + '}}\\approx ' + sig(et) : '\\dfrac{\\sigma_x}{\\sqrt{n-1}}=\\dfrac{' + k(s, 4) + '}{\\sqrt{' + (n - 1) + '}}\\approx ' + sig(et)),
-          t('Error máximo: ', 'Error màxim: ', 'Maximum error: ') + K('E=' + k(z, 3) + '\\cdot ' + sig(et) + '\\approx ' + k(E, d)),
+          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K(pob ? '\\dfrac{\\sigma}{\\sqrt n}=\\dfrac{' + k(s, 4) + '}{\\sqrt{' + n + '}}' + ig(et, Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(Math.abs(et) || 1))))) + sig(et) : '\\dfrac{\\sigma_x}{\\sqrt{n-1}}=\\dfrac{' + k(s, 4) + '}{\\sqrt{' + (n - 1) + '}}' + ig(et, Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(Math.abs(et) || 1))))) + sig(et)),
+          t('Error máximo: ', 'Error màxim: ', 'Maximum error: ') + K('E=' + k(z, 3) + '\\cdot ' + sig(et) + '' + ig(E, d) + k(E, d)),
           t('Intervalo: ', 'Interval: ', 'Interval: ') + K('(\\bar x-E;\\ \\bar x+E)=' + parT(x - E, x + E, d))
         ]);
         h += resultado(par(x - E, x + E, d), t('intervalo de confianza al ', 'interval de confiança al ', 'confidence interval at ') + enPct(conf));
@@ -1083,7 +1088,7 @@
         var Ede = function (m) { return z * s / Math.sqrt(m); };
         var h = pasos([
           t('Condición: ', 'Condició: ', 'Condition: ') + K('z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\le E'),
-          t('Se despeja $n$: ', 'S’aïlla $n$: ', 'Solve for $n$: ') + K('n\\ge\\left(\\dfrac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2=\\left(\\dfrac{' + k(z, 3) + '\\cdot ' + k(s, 4) + '}{' + k(e, 4) + '}\\right)^2\\approx ' + k(lim, 2)),
+          t('Se despeja $n$: ', 'S’aïlla $n$: ', 'Solve for $n$: ') + K('n\\ge\\left(\\dfrac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2=\\left(\\dfrac{' + k(z, 3) + '\\cdot ' + k(s, 4) + '}{' + k(e, 4) + '}\\right)^2' + ig(lim, 2) + k(lim, 2)),
           t('Se redondea <b>siempre hacia arriba</b>.', 'S’arrodoneix <b>sempre cap amunt</b>.', 'Always round <b>up</b>.')
         ]);
         h += resultado(String(n), t('tamaño mínimo de la muestra', 'mida mínima de la mostra', 'minimum sample size'));
@@ -1136,7 +1141,7 @@
         var p = z === 1.645 ? 0.95 : z === 2.575 ? 0.995 : tabZ(z);
         var conf = red(2 * p - 1, 4);
         var h = pasos([
-          K('z_{\\alpha/2}=\\dfrac{E\\sqrt n}{\\sigma}=\\dfrac{' + k(e, 4) + '\\cdot\\sqrt{' + n + '}}{' + k(s, 4) + '}\\approx ' + k(z, 3)),
+          K('z_{\\alpha/2}=\\dfrac{E\\sqrt n}{\\sigma}=\\dfrac{' + k(e, 4) + '\\cdot\\sqrt{' + n + '}}{' + k(s, 4) + '}' + ig(z, 3) + k(z, 3)),
           t('Tabla: ', 'Taula: ', 'Table: ') + K('P(Z<' + k(z, 3) + ')=' + k(p, 4)),
           K('\\alpha/2=1-' + k(p, 4) + '=' + k(1 - p, 4) + '\\quad\\Rightarrow\\quad \\alpha=' + k(2 * (1 - p), 4)),
           K('1-\\alpha=1-' + k(2 * (1 - p), 4) + '=' + k(conf, 4))

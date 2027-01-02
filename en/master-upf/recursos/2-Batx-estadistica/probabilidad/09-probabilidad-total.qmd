@@ -1,11 +1,11 @@
 ---
-title: "Topic 4.9 Total Probability Theorem"
+title: "Topic 4.9 The law of total probability"
 subtitle: "Statistics · 2nd Baccalaureate   Probability part 2"
 filename: 09-probabilidad-total
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Complete system of events, statement and proof of the total probability theorem, its reading as a tree written on a line, four solved examples step by step (three factories, two urns and a coin, urns of different size and medical test), method of resolution in five steps, the interpretation of the theorem as weighted average and the bridge to Bayes' theorem."
+description: "Complete system of events, statement and proof of the law of total probability, its reading as a tree written in one line, four solved examples step by step (three factories, two urns and a coin, urns of different size and medical test), method of resolution in five steps, the theorem seen as a weighted average and the bridge to Bayes' theorem."
 categories: [probability, 2 Batx, Statistics]
 toc: true
 number-sections: true
@@ -20,40 +20,40 @@ format:
     html-math-method: katex
 ---
 
-In section 4.5 you calculated the probability of drawing a white ball when a coin decided which urn to draw from, and you did so by adding "by eye" the two favorable paths of the tree. It worked because there were only two urns and the drawing fit into a notebook.
+In section 4.5 you calculated the probability of drawing a white ball when a coin decided which urn to draw from, and you did so by adding "by eye" the two favorable paths of the tree. It worked because there were only two urns and the drawing fitted in a notebook.
 
-But imagine now a company that manufactures parts in three different factories, each with its percentage of production and its percentage of defects. Or a hospital with five groups of patients. Or an urn chosen from ten. Adding “in the eye” is no longer a strategy: you have to organize the sum systematically so as not to forget any path and not to count twice the same.
+But imagine now a company that manufactures parts in three different factories, each with its share of production and its percentage of defects. Or a hospital with five groups of patients. Or an urn chosen from ten. Adding “by eye” is no longer a strategy: you have to organize the sum systematically so as not to forget any path and not to count anything twice.
 
-That organization is the **total Probability Theorem**, and always answer the same question:
+That organization is the **law of total probability**, and it always answers the same question:
 
 ::: {.callout-note}
-## The Question of the Paragraph
+## The question of this section
 
-What is the probability of an event $B$ occurring that can come by **several different and exclusive ways**?
+What is the probability of an event $B$ occurring that that can come about in **several different, mutually exclusive ways**?
 :::
 
 Look at the two keywords of the statement: **different** (the paths do not overlap) and **exclusive** (it comes by one and only one). The whole section consists of formalizing these two words and extracting their consequences.
 
 ## Complete system of events
 
-Before the theorem we need to define precisely what is meant by “several distinct and exclusive pathways”. That is the role of the whole system concept.
+Before the theorem we need to define precisely what is meant by “several distinct and exclusive pathways”. That is the role of a complete system of events.
 
 ::: {.callout-important}
 ## Definition
 
-A series of events $A_1, A_2, \dots, A_n$ forms a complete **system of events** (or a **partition of the sample space**) if it meets both of the following conditions:
+A family of events $A_1, A_2, \dots, A_n$ forms a **complete system of events** (or a **partition of the sample space**) if it satisfies both of the following conditions:
 
-1. They are **inconsistent two to two**: $A_i \cap A_j = \varnothing$ whenever $i \neq j$.
-2. Its **union is the sample space**: $A_1 \cup A_2 \cup \dots \cup A_n = E$.
+1. They are **pairwise mutually exclusive**: $A_i \cap A_j = \varnothing$ whenever $i \neq j$.
+2. Their **union is the sample space**: $A_1 \cup A_2 \cup \dots \cup A_n = E$.
 :::
 
 In plain language: events $A_i$ **cover all possibilities without overlapping**. Each result of the experiment falls into one and only one of them. If you draw the sample space as a rectangle, the partition slices it up just like a puzzle: no gaps and no overlapping pieces.
 
-And here's the idea that makes the concept useful: when the partition breaks down $E$, it also cuts down **whatever event**$B$ you draw inside. Each piece of $B$ belongs to a single $A_i$, so the event $B$ is divided between the pieces of the puzzle without losing or repeating anything.
+And here's the idea that makes the concept useful: when the partition splits $E$, it also splits **any event** $B$ you draw inside. Each piece of $B$ belongs to a single $A_i$, so the event $B$ is divided between the pieces of the puzzle without losing or repeating anything.
 
 ### The immediate consequence: weights add up to one {.unnumbered}
 
-Since the $A_i$ are incompatible two by two and their union is all $E$, their odds add up without subtracting anything and the result has to be $P(E) = 1$:
+Since the $A_i$ are pairwise mutually exclusive and their union is all of $E$, their probabilities add up without subtracting anything and the result has to be $P(E) = 1$:
 
 $$
 \sum_{i=1}^{n} P(A_i) = P(A_1) + P(A_2) + \dots + P(A_n) = 1
@@ -62,40 +62,40 @@ $$
 ::: {.callout-warning}
 ## Your first error check
 
-This equality is the cheapest error control of the whole section. If the starting percentages **do not add up to 100%**, then either the statement is miscopied, or you have misunderstood it, or a cause is missing. Check it **before** writing the theorem formula, not after.
+This equality is the cheapest error check in the whole section. If the starting percentages **do not add up to 100%**, then either the statement is miscopied, or you have misunderstood it, or a cause is missing. Check it **before** writing the theorem formula, not after.
 :::
 
 ### The simplest complete system of all {.unnumbered}
 
-To find mutually exclusive events whose union is the total, it is not necessary to look for much: it is enough to take a step forward **an event and its opposite**.
+To find mutually exclusive events whose union is the total, it is not necessary to look for much: it is enough to take **an event and its complement**.
 
 $$
 A \cup \overline{A} = E, \qquad A \cap \overline{A} = \varnothing
 $$
 
-This partition of two elements is the one that appears in most exam problems: smoker or non-smoker, sick or healthy, part of the old or new machine, student of science or letters. It is convenient that you recognize it instantly, because as soon as you identify it you already have $P(\overline{A}) = 1 - P(A)$ and half a problem solved.
+This partition of two elements is the one that appears in most exam problems: smoker or non-smoker, sick or healthy, from the old or the new machine, science or humanities student. Learn to recognize it instantly, because as soon as you identify it you already have $P(\overline{A}) = 1 - P(A)$ and half a problem solved.
 
 ::: {.callout-caution}
-## Three fake partitions that you have to know how to discard
+## Three false partitions you must learn to reject
 
-- $\{$«takes white ball», «takes ball from $U_1$»$\}$: **not** is partition, because the two events can occur at once.
-- $\{$“the student studies English”, “the student studies French”$\}$: **is not** partition, because there are students who study the two and students who do not study either. Incompatibility fails and coating fails.
-- $\{$«the piece comes from factory 1», «the piece comes from factory 2»$\}$ when there are **three** factories: events are mutually exclusive, but their union is not $E$. One piece of the puzzle is missing and the odds will not add up to 1.
+- $\{$“draws a white ball”, “draws a ball from $U_1$”$\}$: **not** a partition, because both events can occur at once.
+- $\{$“the student studies English”, “the student studies French”$\}$: **not** a partition, because some students study both and some study neither. Both exclusivity and covering fail.
+- $\{$“the part comes from factory 1”, “the part comes from factory 2”$\}$ when there are **three** factories: the events are mutually exclusive, but their union is not $E$. A piece of the puzzle is missing and the probabilities will not add up to 1.
 :::
 
 ### Applet · Complete system of events {.unnumbered}
 
-Enter several event lists and check if they are partitioned: the applet tells you which of the two conditions fails y shows you the sum of the probabilities.
+Enter several event lists and check whether they form a partition: the applet tells you which of the two conditions fails and shows you the sum of the probabilities.
 
 ::: {#panel-sistema-completo .applet-panel data-applet-est4="sistemaCompleto"}
 :::
 
-It works mainly in cases where the sum gives $0{,}98$ or $1{,}03$: they are typical transcription errors of a statement, and whoever detects that sum saves the whole problem.
+Work mainly with cases where the sum is $0.98$ or $1.03$: they are typical errors when copying a problem, and spotting that sum saves the whole problem.
 
-## Enunciation and demonstration
+## Statement and proof
 
 ::: {.callout-important}
-## Total probability theorem
+## Law of total probability
 
 If $A_1, A_2, \dots, A_n$ form a complete system of events with $P(A_i) > 0$, then the probability of any event $B$ can be calculated as
 
@@ -104,103 +104,103 @@ P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)
 $$
 :::
 
-Developed for $n$ causes, without the summation symbol:
+Written out for $n$ causes, without the summation sign:
 
 $$
 P(B) = P(A_1)P(B \mid A_1) + P(A_2)P(B \mid A_2) + \dots + P(A_n)P(B \mid A_n)
 $$
 
-Read the formula slowly and you will see that each addition has the same shape: **weight of cause** multiplied by **probability of effect within that cause**. Not a single summing goes out of the pattern.
+Read the formula slowly and you will see that every term has the same shape: **weight of cause** multiplied by **probability of effect within that cause**. Not a single term breaks the pattern.
 
-### Demonstration in three lines
+### Proof in three lines
 
-**Step 1.** As the $A_i$ cover everything $E$, the Event $B$ is broken down like this:
+**Step 1.** As the $A_i$ cover all of $E$, the event $B$ splits like this:
 
 $$
 B = (B \cap A_1) \cup (B \cap A_2) \cup \dots \cup (B \cap A_n)
 $$
 
-**Step 2.** Those pieces are incompatible two by two (because the $A_i$ so your odds add up without subtracting anything:
+**Step 2.** Those pieces are pairwise mutually exclusive (because the $A_i$) so their probabilities add up without subtracting anything:
 
 $$
 P(B) = P(B \cap A_1) + P(B \cap A_2) + \dots + P(B \cap A_n)
 $$
 
-**Step 3.** Applying the product rule to each addition, $P(B \cap A_i) = P(A_i) \cdot P(B \mid A_i)$, gives the formula of the statement. $\blacksquare$
+**Step 3.** Applying the product rule to each term, $P(B \cap A_i) = P(A_i) \cdot P(B \mid A_i)$, gives the formula in the statement. $\blacksquare$
 
 ::: {.callout-note}
 ## This theorem contains no new ideas
 
-And that’s good news, not a disappointment. It is the **sum of mutually exclusive events** (paragraph 4.7) plus the **product rule** (paragraph 4.8), applied at the same time. Everything you’ve built on the theme converges here:
+And that’s good news, not a disappointment. It is the **sum of mutually exclusive events** (section 4.7) plus the **product rule** (section 4.8), applied at the same time. Everything you have built in this topic comes together here:
 
-- from paragraph 4.3 comes the idea of breaking an event into parts;
-- of 4.4, operations $\cap$ and $\cup$;
-- 4.7, which the incompatible parties add up;
-- of 4.8, that a two-stage path multiplies.
+- from section 4.3, the idea of splitting an event into parts;
+- from 4.4, the operations $\cap$ and $\cup$;
+- from 4.7, that mutually exclusive pieces add;
+- from 4.8, that along a two-stage path we multiply.
 
-If you ever forget the formula on an exam, you can **rebuild it** with these three lines. It is worth making them once by hand without looking.
+If you ever forget the formula on an exam, you can **rebuild it** from these three lines. It is worth writing them out once by hand without looking.
 :::
 
 ::: {.callout-warning}
 ## Where each hypothesis is used
 
-In step 1 it is used that the union of the $A_i$ is $E$; if a cause was missing, the decomposition of $B$ would lose a chunk and the result would be **too small**. In step 2 it is used that they are incompatible; if two causes overlapped, there would be a piece counted **twice** and the result would be too big. The condition $P(A_i) > 0$ it only serves to $P(B \mid A_i)$ it makes sense: it cannot be conditioned by an impossible event.
+Step 1 uses that the union of the $A_i$ is $E$; if a cause were missing, the decomposition of $B$ would lose a chunk and the result would be **too small**. Step 2 uses that they are mutually exclusive; if two causes overlapped, there would be a piece counted **twice** and the result would be too big. The condition $P(A_i) > 0$ only serves to make $P(B \mid A_i)$ meaningful: you cannot condition on an impossible event.
 :::
 
-### Applet · Total probability theorem {.unnumbered}
+### Applet · Law of total probability {.unnumbered}
 
-Write the weights of the causes separated by commas, for example `0,60; 0,25; 0,15`, and the corresponding conditionals, for example `0,01; 0,04; 0,02`. The applet first checks that the weights add up to 1 and then develops the sum by adding by adding.
+Write the weights of the causes separated by commas, for example `0.60; 0.25; 0.15`, and the corresponding conditionals, for example `0.01; 0.04; 0.02`. The applet first checks that the weights add up to 1 and then works out the sum term by term.
 
 ::: {#panel-total .applet-panel data-applet-est4="total"}
 :::
 
-## The theorem is a tree written in a line
+## The theorem is a tree written in one line
 
-This is the visual translation of the theorem, and it is the one that really needs to be internalized. If you stick to the formula, you will forget it; if you stick to the tree, the formula rebuilds itself.
+This is the visual translation of the theorem, and it is the one you really need to internalize. If you stick to the formula, you will forget it; if you stick to the tree, the formula rebuilds itself.
 
-- **First level of the tree**: the partition $A_1, A_2, \dots, A_n$. Your odds are 1.
+- **First level of the tree**: the partition $A_1, A_2, \dots, A_n$. Their probabilities add up to 1.
 - **Second level**: conditional probabilities $P(B \mid A_i)$. In each node, the two branches ($B$ and $\overline{B}$) add up to 1.
-- **calculus**: multiply along each path and sum the paths that end in $B$.
+- **Calculation**: multiply along each path and sum the paths that end in $B$.
 
-Exactly the three rules of the weighted tree you already knew, now with first and last names. The summation $\sum_i P(A_i)P(B \mid A_i)$ is the compressed writing of “trace the favorable branches, multiply within each one and add between them.”
+Exactly the three rules of the weighted tree you already knew, now with a proper name. The summation $\sum_i P(A_i)P(B \mid A_i)$ is the compact way of writing “trace the favorable branches, multiply within each one and add between them.”
 
 ::: {.callout-tip}
 ## When the tree should be used and when the formula
 
-With two or three causes, draw the tree: it sees everything and protects you from forgetting a path. With five or ten causes, the drawing does not fit and the formula (or, better, a four-column table like the one you will see in 4.10) is essential. The tree is understanding; the formula is the working tool.
+With two or three causes, draw the tree: it shows everything and stops you forgetting a path. With five or ten causes, the drawing does not fit and the formula (or, better, a four-column table like the one you will see in 4.10) is essential. The tree is understanding; the formula is the working tool.
 :::
 
-### The Three Factories
+### The three factories
 
-A company manufactures its parts in three factories. The percentage of production and defective parts of each factory are shown in the table:
+A company manufactures its parts in three factories. The share of production and the percentage of defective parts of each factory are shown in the table:
 
 | Concept | Factory 1 | Factory 2 | Factory 3 |
 |---|---|---|---|
 | Production | 60 % | 25 % | 15 % |
 | Defective | 1 % | 4 % | 2 % |
 
-A random piece is chosen from the entire production. What is the probability that it is defective?
+A part is chosen at random from the whole production. What is the probability that it is defective?
 
 **Step 1: Define the events.**
 
 $$
-F_i = \text{part manufactured in the factory } i; \qquad D = \text{defective part}
+F_i = \text{part made in factory } i; \qquad D = \text{defective part}
 $$
 
-**Step 2: Check that it is a complete system.** A piece is made in one factory, then $F_i \cap F_j = \varnothing$; and every piece is made in one of the three, then $F_1 \cup F_2 \cup F_3 = E$. In addition:
+**Step 2: Check that it is a complete system.** A part is made in only one factory, so $F_i \cap F_j = \varnothing$; and every part is made in one of the three, so $F_1 \cup F_2 \cup F_3 = E$. In addition:
 
 $$
-0{,}60 + 0{,}25 + 0{,}15 = 1 \ \checkmark
+0.60 + 0.25 + 0.15 = 1 \ \checkmark
 $$
 
-**Step 3: Identify the data.** The percentages of production are **weights** and the percentages of defects are **conditions**:
+**Step 3: Identify the data.** The production shares are **weights** and the defect percentages are **conditional probabilities**:
 
 $$
-P(F_1) = 0{,}60, \qquad P(F_2) = 0{,}25, \qquad P(F_3) = 0{,}15
+P(F_1) = 0.60, \qquad P(F_2) = 0.25, \qquad P(F_3) = 0.15
 $$
 
 $$
-P(D \mid F_1) = 0{,}01, \qquad P(D \mid F_2) = 0{,}04, \qquad P(D \mid F_3) = 0{,}02
+P(D \mid F_1) = 0.01, \qquad P(D \mid F_2) = 0.04, \qquad P(D \mid F_3) = 0.02
 $$
 
 **Step 4: Apply the theorem.**
@@ -210,214 +210,214 @@ P(D) = P(F_1)P(D \mid F_1) + P(F_2)P(D \mid F_2) + P(F_3)P(D \mid F_3)
 $$
 
 $$
-P(D) = 0{,}60 \cdot 0{,}01 + 0{,}25 \cdot 0{,}04 + 0{,}15 \cdot 0{,}02
+P(D) = 0.60 \cdot 0.01 + 0.25 \cdot 0.04 + 0.15 \cdot 0.02
 $$
 
 $$
-P(D) = 0{,}006 + 0{,}010 + 0{,}003 = 0{,}019
+P(D) = 0.006 + 0.010 + 0.003 = 0.019
 $$
 
-The probability of choosing a defective part is $1{,}9\ \%$.
+The probability of choosing a defective part is $1.9\ \%$.
 
-**Step 5: Verify.** The result $1{,}9$ is between the minimum ($1$) and maximum ($4$) defect rates. This should **always** be the case, and in the critical thinking section you will see why.
+**Step 5: Verify.** The result $1.9$ is between the minimum ($1$) and maximum ($4$) defect rates. This should **always** be the case, and in the critical thinking section you will see why.
 
-**Final comment.** Look at a detail that almost no one looks at the first time: the factory with **more defects per piece** is the 2, but the one that brings more defects to the total is also the 2 ($0{,}010$ of $0{,}019$) for very little about 1 ($0{,}006$), and that's even though the 1 makes more than twice as many parts. Volume y quality compete in each sumando, and who wins depends on the specific numbers.
+**Final comment.** In this data, factory 2 has the highest defect rate ($4\ \%$) and it also contributes the most defective parts to the total ($0.010$ out of $0.019$), even though factory 1 makes more than twice as many parts (and contributes $0.006$). This need not happen: in each term, volume and quality compete, and which one wins depends on the actual numbers.
 
-### Applet · The Three Factories {.unnumbered}
+### Applet · The three factories {.unnumbered}
 
-It changes the percentages of production and defects and observes how the contribution of each factory is distributed to the total.
+Change the production shares and defect rates and see how each factory's contribution to the total changes.
 
 ::: {#panel-tres-factorias .applet-panel data-applet-est4="tresFactorias"}
 :::
 
-Try this experiment: Maintain defect rates and change production to $90\ \%$, $5\ \%$, and $5\ \%$. You will see that the largest contributor of defective parts happens to be the factory of **best** quality, simply because it manufactures almost everything.
+Try this experiment: keep the defect rates and change production to $90\ \%$, $5\ \%$, and $5\ \%$. You will see that the largest source of defective parts becomes the **best** quality factory, simply because it manufactures almost everything.
 
-### The two ballot boxes and the coin
+### The two urns and the coin
 
-There are two ballot boxes. The green urn contains 3 white and 2 black balls; the red urn contains 4 white and 1 black. A coin is tossed: if it comes face a ball is extracted from the green urn, and if it comes cross, from the red urn. What is the probability that the ball is white?
+There are two urns. The green urn contains 3 white and 2 black balls; the red urn contains 4 white balls and 1 black one. A coin is tossed: if it comes up heads a ball is drawn from the green urn, and if it comes up tails, from the red urn. What is the probability that the ball is white?
 
 **Step 1.** Events: $V =$ draw from the green urn, $R =$ draw from the red urn, $B =$ white ball.
 
-**Step 2.**$V$ and $R$ form a complete system: $V \cap R = \varnothing$ and $V \cup R = E$, with
+**Step 2.** $V$ and $R$ form a complete system: $V \cap R = \varnothing$ and $V \cup R = E$, with
 
 $$
-P(V) = P(R) = 0{,}5 \ \Rightarrow \ 0{,}5 + 0{,}5 = 1 \ \checkmark
+P(V) = P(R) = 0.5 \ \Rightarrow \ 0.5 + 0.5 = 1 \ \checkmark
 $$
 
-**Step 3.** The conditions are read directly in the composition of each urn:
+**Step 3.** The conditional probabilities are read directly from the composition of each urn:
 
 $$
-P(B \mid V) = \frac{3}{5} = 0{,}6, \qquad P(B \mid R) = \frac{4}{5} = 0{,}8
+P(B \mid V) = \frac{3}{5} = 0.6, \qquad P(B \mid R) = \frac{4}{5} = 0.8
 $$
 
-**Step 4.** We apply the theorem:
+**Step 4.** Apply the theorem:
 
 $$
-P(B) = P(V)P(B \mid V) + P(R)P(B \mid R) = 0{,}5 \cdot \frac{3}{5} + 0{,}5 \cdot \frac{4}{5} = 0{,}30 + 0{,}40 = 0{,}70
+P(B) = P(V)P(B \mid V) + P(R)P(B \mid R) = 0.5 \cdot \frac{3}{5} + 0.5 \cdot \frac{4}{5} = 0.30 + 0.40 = 0.70
 $$
 
-**Step 5.** Double check. On the one hand, $0{,}6 \le 0{,}7 \le 0{,}8$ $\checkmark$. On the other hand, the probability of black has to complete the unit:
+**Step 5.** Double check. On the one hand, $0.6 \le 0.7 \le 0.8$ $\checkmark$. On the other hand, the probability of black must make up the rest to 1:
 
 $$
-P(N) = 0{,}5 \cdot \frac{2}{5} + 0{,}5 \cdot \frac{1}{5} = 0{,}20 + 0{,}10 = 0{,}30, \qquad 0{,}70 + 0{,}30 = 1 \ \checkmark
+P(N) = 0.5 \cdot \frac{2}{5} + 0.5 \cdot \frac{1}{5} = 0.20 + 0.10 = 0.30, \qquad 0.70 + 0.30 = 1 \ \checkmark
 $$
 
-**Final comment.** It's the same calculation you did with the tree in section 4.5. The only thing that has changed is that it now **has a name and demonstration**. Here the two urns have the same number of balls, and that is why it would also work the short cut to put them all together: $7$ white of $10$ balls give $0{,}7$. In the following example that shortcut bursts.
+**Final comment.** It is the same calculation you did with the tree in section 4.5. The only change is that it now **has a name and a proof**. Here the two urns have the same number of balls, which is why the shortcut of putting them all together also works: $7$ white of $10$ balls give $0.7$. In the next example that shortcut breaks down.
 
 ### Two urns of different sizes
 
-Two ballot boxes are available: $U_1$ contains 2 white and 12 black balls, and $U_2$ contains 3 white and 10 black balls. A random urn is chosen and a ball is removed. Find the probability that it is black and the probability that it is white.
+Two urns are available: $U_1$ contains 2 white and 12 black balls, and $U_2$ contains 3 white and 10 black balls. An urn is chosen at random and a ball is drawn. Find the probability that it is black and the probability that it is white.
 
 **Step 1.** Data. Now $U_1$ has $14$ balls and $U_2$ has $13$:
 
 $$
-P(U_1) = P(U_2) = 0{,}5, \qquad P(N \mid U_1) = \frac{12}{14}, \qquad P(N \mid U_2) = \frac{10}{13}
+P(U_1) = P(U_2) = 0.5, \qquad P(N \mid U_1) = \frac{12}{14}, \qquad P(N \mid U_2) = \frac{10}{13}
 $$
 
-**Step 2.** Total Chance of Black Ball:
+**Step 2.** Total probability of a black ball:
 
 $$
-P(N) = 0{,}5 \cdot \frac{12}{14} + 0{,}5 \cdot \frac{10}{13} = \frac{6}{14} + \frac{5}{13} = \frac{3}{7} + \frac{5}{13} = \frac{39 + 35}{91} = \frac{74}{91}
+P(N) = 0.5 \cdot \frac{12}{14} + 0.5 \cdot \frac{10}{13} = \frac{6}{14} + \frac{5}{13} = \frac{3}{7} + \frac{5}{13} = \frac{39 + 35}{91} = \frac{74}{91}
 $$
 
 $$
-P(N) \approx 0{,}4286 + 0{,}3846 = 0{,}8132
+P(N) \approx 0.4286 + 0.3846 = 0.8132
 $$
 
-**Step 3.** On the contrary:
+**Step 3.** By the complement:
 
 $$
-P(\text{white}) = 1 - 0{,}8132 = 0{,}1868
+P(\text{white}) = 1 - 0.8132 = 0.1868
 $$
 
-**Step 4.** Check by the direct route, which is the control you should never skip:
+**Step 4.** Check by the direct route, a check you should never skip:
 
 $$
-P(\text{white}) = 0{,}5 \cdot \frac{2}{14} + 0{,}5 \cdot \frac{3}{13} = \frac{1}{14} + \frac{3}{26} = \frac{13 + 21}{182} = \frac{34}{182} = \frac{17}{91} \approx 0{,}1868 \ \checkmark
+P(\text{white}) = 0.5 \cdot \frac{2}{14} + 0.5 \cdot \frac{3}{13} = \frac{1}{14} + \frac{3}{26} = \frac{13 + 21}{182} = \frac{34}{182} = \frac{17}{91} \approx 0.1868 \ \checkmark
 $$
 
 ::: {.callout-caution}
-## The classic error of this example
+## The classic mistake in this example
 
-Here **no** you can add everything up and say “there are 5 whites among 27 balls”, that is, $\frac{5}{27} \approx 0{,}185$.
+Here you can**not** pool everything and say “there are 5 white balls out of 27”, that is, $\frac{5}{27} \approx 0.185$.
 
-Even if the number resembles the correct one ($0{,}1868$), the reasoning is **false**. The ballot boxes are different in size, but the **itself** probability of being chosen, so the balls of $U_2$ are overrepresented: each ball of $U_2$ has probability $\tfrac{1}{2}\cdot\tfrac{1}{13} = \tfrac{1}{26}$ each ball of $U_1$ it only has $\tfrac{1}{2}\cdot\tfrac{1}{14} = \tfrac{1}{28}$. There are 27 equiprobable balls, and therefore Laplace does not apply to the whole pile.
+Even if the number looks like the correct one ($0.1868$), the reasoning is **false**. The urns are different in size, but **have the same** probability of being chosen, so the balls of $U_2$ are overrepresented:, while each ball of $U_2$ has probability $\tfrac{1}{2}\cdot\tfrac{1}{13} = \tfrac{1}{26}$, while each ball of $U_1$ only has $\tfrac{1}{2}\cdot\tfrac{1}{14} = \tfrac{1}{28}$. The 27 balls are **not** equally likely, so Laplace does not apply to the pooled balls.
 :::
 
-**Final comment.** That the two values are so close is a coincidence of these data: $14$ and $13$ are similar sizes. Change $U_2$ for an urn with 3 white and 1 black and you will see that the shortcut collapses: the theorem would give $0{,}5\cdot\tfrac{2}{14} + 0{,}5\cdot\tfrac{3}{4} \approx 0{,}446$, while the joint count would give $\tfrac{5}{18} \approx 0{,}278$. An error in the order of $60\ \%$.
+**Final comment.** That the two values are so close is a coincidence of these data: $14$ and $13$ are similar sizes. Change $U_2$ for an urn with 3 white balls and 1 black one and you will see the shortcut collapse: the theorem gives $0.5\cdot\tfrac{2}{14} + 0.5\cdot\tfrac{3}{4} \approx 0.446$, while pooling gives $\tfrac{5}{18} \approx 0.278$. The shortcut falls almost $38\ \%$ short of the correct value.
 
 ### Applet · Two urns and a coin {.unnumbered}
 
-It changes the composition of the two urns and compares the correct value given by the theorem with which it would give the set count of all the balls.
+Change the composition of the two urns and compare the correct value from the theorem with what pooling all the balls would give.
 
 ::: {#panel-urnas-moneda .applet-panel data-applet-est4="urnasMoneda"}
 :::
 
-Look for a setting in which the two values match exactly and another one in which they differ more than $0{,}2$. Then try to state the condition: the two match only when the ballots have the same number of balls.
+Find a setting where the two values match exactly and another where they differ by more than $0.2$. Then try to state the condition: with the coin, the two match only when the urns have the same number of balls **or** the same proportion of balls of the chosen colour.
 
-### Medical test: the one that prepares Bayes
+### Medical test: preparing for Bayes
 
-A disease affects the $1\ \%$ population. There is a test that detects the disease in the $99\ \%$ of the sick, but also tests positive in the $5\ \%$ of healthy people. A person is chosen at random and tested. What is the probability that it will be positive?
+A disease affects $1\ \%$ of the population. A test detects the disease in $99\ \%$ of sick people, but is also positive in $5\ \%$ of healthy people. A person is chosen at random and tested. What is the probability that it will be positive?
 
 **Step 1.** Events:
 
 $$
-Enf = \text{being sick}, \qquad San = \text{be healthy}, \qquad Pos = \text{the test is positive}
+Enf = \text{being sick}, \qquad San = \text{being healthy}, \qquad Pos = \text{the test is positive}
 $$
 
-**Step 2.** The partition is $\{Enf, San\}$, the simplest of all (an event and its opposite), with
+**Step 2.** The partition is $\{Enf, San\}$, the simplest of all (an event and its complement), with
 
 $$
-P(Enf) = 0{,}01, \qquad P(San) = 0{,}99, \qquad 0{,}01 + 0{,}99 = 1 \ \checkmark
+P(Enf) = 0.01, \qquad P(San) = 0.99, \qquad 0.01 + 0.99 = 1 \ \checkmark
 $$
 
-**Step 3.** Conditioned. The first is the **sensitivity** of the test; the second, his **false positive rate**:
+**Step 3.** Conditional probabilities. The first is the **sensitivity** of the test; the second, its **false positive rate**:
 
 $$
-P(Pos \mid Enf) = 0{,}99, \qquad P(Pos \mid San) = 0{,}05
+P(Pos \mid Enf) = 0.99, \qquad P(Pos \mid San) = 0.05
 $$
 
-**Step 4.** We apply the theorem:
+**Step 4.** Apply the theorem:
 
 $$
 P(Pos) = P(Enf)P(Pos \mid Enf) + P(San)P(Pos \mid San)
 $$
 
 $$
-P(Pos) = 0{,}01 \cdot 0{,}99 + 0{,}99 \cdot 0{,}05 = 0{,}0099 + 0{,}0495 = 0{,}0594
+P(Pos) = 0.01 \cdot 0.99 + 0.99 \cdot 0.05 = 0.0099 + 0.0495 = 0.0594
 $$
 
-**Step 5.** Verification: $0{,}05 \le 0{,}0594 \le 0{,}99$ $\checkmark$, and the value is very close to the lower end because the weight of the “healthy” group is huge.
+**Step 5.** Verification: $0.05 \le 0.0594 \le 0.99$ $\checkmark$, and the value is very close to the lower end because the weight of the “healthy” group is huge.
 
-Almost $6\ \%$ of the population would be positive, but only $1\ \%$ is sick. This alone you know that **most of the positive ones are not sick**, although we have not yet calculated how many.
+Almost $6\ \%$ of the population would test positive, but only $1\ \%$ is sick. This alone tells you that **most positives are not sick**, although we have not yet calculated how many.
 
 ::: {.callout-important}
-## The question we still can’t answer
+## The question we cannot answer yet
 
-If you have been tested positive, what is the probability that you are really sick?
+If you test positive, what is the probability that you are really sick?
 
-Notice where the revealing fact is: of those $0{,}0594$, only $0{,}0099$ corresponds to real patients. That is, the “good” part of the total is about one-sixth. It leaves the question open: it is answered with Bayes' theorem, in section 4.10.
+Notice the revealing fact: of those $0.0594$, only $0.0099$ corresponds to real patients. That is, the “true” part of the total is about one sixth. Leave the question open: Bayes' theorem answers it in section 4.10.
 :::
 
 ::: {.callout-tip}
 ## The same calculation with natural frequencies
 
-Translating to specific people makes the result transparent. About $10\ 000$ people:
+Translating into actual people makes the result transparent. Out of $10\ 000$ people:
 
-- Sickness: $100$. Of these, they test positive $99$.
-- Healthy: $9\ 900$. Of these, they test positive $495$.
-- Total positives: $99 + 495 = 594$, i.e. $\frac{594}{10\ 000} = 0{,}0594$ $\checkmark$.
+- Sick: $100$. Of these, test positive: $99$.
+- Healthy: $9\ 900$. Of these, test positive: $495$.
+- Total positives: $99 + 495 = 594$, that is, $\frac{594}{10\ 000} = 0.0594$ $\checkmark$.
 
-When a Bayes or total probability problem is resisted, translate it to “every $10\ 000$ people...”. It is the same calculation with whole numbers and no decimal commas.
+When a Bayes or total probability problem resists you, translate it into “out of every $10\ 000$ people...”. It is the same calculation with whole numbers and no decimal commas.
 :::
 
-## Five-step resolution method
+## Five-step method
 
-| Step | Action | Control |
+| Step | Action | Check |
 |---|---|---|
-| 1 | Identify the event $B$ for which the statement is asked | It’s usually the “effect.” |
+| 1 | Identify the event $B$ the problem asks about | Usually the “effect” |
 | 2 | Identify the partition $A_1, \dots, A_n$ | These are the “causes” or the first level of the tree |
-| 3 | Check that $\sum P(A_i) = 1$ | If it doesn't add up to 1, there's a mistake |
-| 4 | Writing the Conditionals $P(B \mid A_i)$ | Eye: they are not $P(A_i \mid B)$ |
+| 3 | Check that $\sum P(A_i) = 1$ | If it does not add up to 1, there is a mistake |
+| 4 | Write the conditional probabilities $P(B \mid A_i)$ | Careful: they are not $P(A_i \mid B)$ |
 | 5 | Multiply and add | The result should be between the smallest and the largest of the $P(B \mid A_i)$ |
 
 ::: {.callout-tip}
-## How to distinguish the partition from the event $B$ when the statement is confusing
+## How to distinguish the partition from the event $B$ when the problem is confusing
 
 - The **partition** answers the question “where does it come from?”: which factory, what urn, what machine, what supplier, what population group.
-- **The event $B$** responds to “what’s wrong with him?”: it is defective, white, positive, approves, fails.
+- **The event $B$** answers “what happens to it?”: it is defective, white, positive, passes, fails.
 
-If in doubt, look at the percentages of the statement. Those who **sum 100 %** they are part of each other. Those who **do not add up anything in particular** are the conditioned ones: in the example of factories, $1 + 4 + 2 = 7$, and that $7$ means absolutely nothing.
+If in doubt, look at the percentages in the problem. Those that **add up to 100%** belong to the partition. Those that **do not add up to anything in particular** are the conditional probabilities: in the example of factories, $1 + 4 + 2 = 7$, and that $7$ means absolutely nothing.
 :::
 
 ::: {.callout-caution}
-## The most frequent error of the section: invert the bar
+## The most common mistake in this section: inverting the bar
 
-The data in the statement are almost always of the type "the $4\ \%$ of the parts of factory 2 are defective", that is, $P(D \mid F_2) = 0{,}04$. It is not the same as “the $4\ \%$ of the defective parts are from factory 2”, which would be $P(F_2 \mid D) = 0{,}04$.
+The data in the statement are almost always of the type “$4\ \%$ of the parts from factory 2 are defective”, that is, $P(D \mid F_2) = 0.04$. It is not the same as “the $4\ \%$ of the defective parts are from factory 2”, which would be $P(F_2 \mid D) = 0.04$.
 
-Practical rule: in the expression $P(B \mid A)$, the Event $A$ is the **the collective within which you are looking**. “Of the sick, 99% test positive” describes the group of the sick, then it is $P(Pos \mid Enf)$. Mark the word "of" in the statement and you'll see the bar.
+Practical rule: in the expression $P(B \mid A)$, the event $A$ is the **group you are looking inside**. “Of the sick, 99% test positive” describes the group of sick people, so it is $P(Pos \mid Enf)$. Underline the word “of” in the problem and you will see the bar.
 :::
 
-### Applet · Five-step resolution method {.unnumbered}
+### Applet · Five-step method {.unnumbered}
 
-The applet proposes a statement and forces you to go through the five steps in order: first you point out the effect, then the partition, then you check the sum, then you place the conditioned ones and only then it lets you calculate.
+The applet sets a problem and makes you to go through the five steps in order: first identify the effect, then the partition, then check the sum, then enter the conditional probabilities, and only then it lets you calculate.
 
 ::: {#panel-cinco-pasos .applet-panel data-applet-est4="cincoPasos"}
 :::
 
-Use it until step 3 (check that the weights add up 1) comes out automatically, without thinking about it.
+Use it until step 3 (check that the weights add up to 1) comes out automatically, without thinking about it.
 
 ## Critical thinking: the theorem is a weighted average
 
-This interpretation is the most useful of all, and the one that will avoid you the most mistakes. As $\sum_i P(A_i) = 1$, the expression
+This interpretation is the most useful of all, and the one that will save you the most mistakes. As $\sum_i P(A_i) = 1$, the expression
 
 $$
 P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)
 $$
 
-is exactly one **weighted arithmetic mean** of the conditional probabilities $P(B \mid A_i)$, where are the odds? $P(A_i)$. It is the same structure as the weighted average of a course's grades: final grade equals sum of (test weight per exam grade), with weights adding up to 1.
+is exactly a **weighted arithmetic mean** of the conditional probabilities $P(B \mid A_i)$, with weights $P(A_i)$. It has the same structure as a weighted course grade: the final mark is the sum of (weight of each test times its mark), with weights adding up to 1.
 
-Three consequences that should be extracted in detail.
+Three consequences worth spelling out.
 
 **1. The result is always between the minimum and maximum.**
 
@@ -425,49 +425,49 @@ $$
 \min_i P(B \mid A_i) \ \le \ P(B) \ \le \ \max_i P(B \mid A_i)
 $$
 
-In the example of factories, $0{,}01 \le 0{,}019 \le 0{,}04$ $\checkmark$. If you get $P(D) = 0{,}07$, you know instantly that you have made a mistake **without reviewing a single calculation**. It is the most cost-effective quality control on the subject: it costs five seconds and detects the majority of bulk errors.
+In the example of factories, $0.01 \le 0.019 \le 0.04$ $\checkmark$. If you get $P(D) = 0.07$, you know instantly that you have made a mistake **without reviewing a single calculation**. It is the most cost-effective check in this topic: it takes five seconds and catches most big errors.
 
-**2. They weigh more the most frequent causes.** Factory 2 is the most sloppy ($4\ \%$ of defects), but since it only produces the $25\ \%$, it contributes $0{,}010$ to the total, little more than factory 1, which with a $1\ \%$ of defects contributes $0{,}006$ to manufacture the $60\ \%$ of the pieces. A mediocre and very frequent cause can bring more problems than a disastrous and rare cause.
+**2. The most frequent causes weigh more.** Factory 2 is the sloppiest ($4\ \%$ of defects), but since it only produces the $25\ \%$, it contributes $0.010$ to the total, little more than factory 1, which with a $1\ \%$ of defects contributes $0.006$ to manufacture the $60\ \%$ of the pieces. A mediocre but very frequent cause can bring more problems than a disastrous but rare one.
 
-**3. Intuition fails when the weights are very unequal.** This is what happens in the medical test: the false positive rate seems small ($5\ \%$), but it applies to $99\ \%$ of the population, while the very high sensitivity ($99\ \%$) applies only to $1\ \%$. The result: most of the positives are false. And he observes that the weighted average $0{,}0594$ is much closer to $0{,}05$ than to $0{,}99$, precisely because the weight of the healthy crushes that of the sick group.
+**3. Intuition fails when the weights are very unequal.** This happens with the medical test: the false positive rate seems small ($5\ \%$), but it applies to $99\ \%$ of the population, while the very high sensitivity ($99\ \%$) applies only to $1\ \%$. The result: most of the positives are false. Notice that the weighted average $0.0594$ is much closer to $0.05$ than to $0.99$, precisely because the healthy group's weight crushes that of the sick group.
 
 ::: {.callout-note}
-## A limit case that clarifies the formula
+## A limiting case that clarifies the formula
 
-What if all conditions are the same, $P(B \mid A_i) = p$ for everything $i$? Then
+What if all the conditional probabilities are equal, $P(B \mid A_i) = p$ for every $i$? Then
 
 $$
 P(B) = \sum_i P(A_i)\cdot p = p \sum_i P(A_i) = p \cdot 1 = p
 $$
 
-That is, if the effect is equally probable in all causes, partition **does not provide information** and the distribution is irrelevant. Translated: if all three factories had the same $2\ \%$ defects, closing one or expanding another would not change the overall quality. This case is the definition that $B$ is **independent** of the partition.
+That is, if the effect is equally probable in all causes, the partition **gives no information** and the shares are irrelevant. In other words: if all three factories had the same $2\ \%$ defects, closing one or expanding another would not change the overall quality. This case says that $B$ is **independent** of the partition.
 :::
 
 ### One more question to discuss
 
-If in the example of the factories factory 2 were closed and its production was distributed equally between the other two, would the rate of defects decrease?
+In the factory example, if factory 2 closed and its production were split equally between the other two, would the defect rate fall?
 
-Think before you look: the factory that closes is the worst of the three, so it seems that it does. But how much? Would you go down to $1\ \%$, which is the best rate available?
+Think before you look: the factory that closes is the worst of the three, so it seems so. But by how much? Would it fall to $1\ \%$, which is the best rate available?
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-The new weights are $P(F_1) = 0{,}60 + 0{,}125 = 0{,}725$ and $P(F_3) = 0{,}15 + 0{,}125 = 0{,}275$, which add up to 1 $\checkmark$. The defect rates do not change, because closing one factory does not improve the machines of the others:
+The new weights are $P(F_1) = 0.60 + 0.125 = 0.725$ and $P(F_3) = 0.15 + 0.125 = 0.275$, which add up to 1 $\checkmark$. The defect rates do not change, because closing one factory does not improve the others' machines:
 
 $$
-P(D) = 0{,}725 \cdot 0{,}01 + 0{,}275 \cdot 0{,}02 = 0{,}00725 + 0{,}0055 = 0{,}01275
+P(D) = 0.725 \cdot 0.01 + 0.275 \cdot 0.02 = 0.00725 + 0.0055 = 0.01275
 $$
 
-I would go down from $1{,}9\ \%$ to the $1{,}275\ \%$: a considerable improvement, but **no** to the $1\ \%$, because factory 3 continues to double the rate of 1 and now loads more production. The new value is, as always, between $0{,}01$ and $0{,}02$ $\checkmark$.
+It would fall from $1.9\ \%$ to $1.275\ \%$: a considerable improvement, but **not** down to $1\ \%$, because factory 3 still has twice the rate of factory 1 and now makes more of the production. The new value is, as always, between $0.01$ and $0.02$ $\checkmark$.
 
-An excellent exercise to see that the theorem not only describes: it allows **to simulate decisions** before making them. Chained questions to follow the debate: which would be more effective, closing factory 2 or getting its rate down from $4\ \%$ to $2\ \%$? What if dividing the production of the 2 forced to force the machines and raised the other two rates half a point?
+A great exercise to see that the theorem does more than describe: it lets us **simulate decisions** before taking them. Follow-up questions for the debate: which would work better, closing factory 2 or lowering its rate from $4\ \%$ to $2\ \%$? And what if sharing out factory 2's production strained the machines and raised the other two rates by half a point?
 :::
 
-## Proposed activities with solution
+## Proposed activities with solutions
 
-Try each activity before opening the solution. It always starts by checking that the weights add up to 1 and ends by checking that the result is between the lowest and the highest of the weights $P(B \mid A_i)$.
+Try each activity before opening the solution. Always start by checking that the weights add up to 1 and end by checking that the result lies between the smallest and largest of the $P(B \mid A_i)$.
 
-**1.** The table shows the percentage of production and defective screws manufactured by three machines. Find the probability that a randomly chosen screw is defective.
+**1.** The table shows the share of production and the percentage of defective screws of three machines. Find the probability that a randomly chosen screw is defective.
 
 | Concept | Machine 1 | Machine 2 | Machine 3 |
 |---|---|---|---|
@@ -477,70 +477,70 @@ Try each activity before opening the solution. It always starts by checking that
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-First the control: $0{,}35 + 0{,}40 + 0{,}25 = 1$ $\checkmark$.
+First the check: $0.35 + 0.40 + 0.25 = 1$ $\checkmark$.
 
 $$
-P(D) = 0{,}35 \cdot 0{,}03 + 0{,}40 \cdot 0{,}02 + 0{,}25 \cdot 0{,}04 = 0{,}0105 + 0{,}0080 + 0{,}0100 = 0{,}0285
+P(D) = 0.35 \cdot 0.03 + 0.40 \cdot 0.02 + 0.25 \cdot 0.04 = 0.0105 + 0.0080 + 0.0100 = 0.0285
 $$
 
-That is, the $2{,}85\ \%$, value comprised between $2\ \%$ and $4\ \%$ $\checkmark$. Keep these three products: you will reuse them in the activities of section 4.10.
+That is, the $2.85\ \%$, a value between $2\ \%$ and $4\ \%$ $\checkmark$. Keep these three products: you will reuse them in the activities of section 4.10.
 :::
 
-**2.** In a high school, the $45\ \%$ of the students are science and the rest are letters. Passing mathematics on $80\ \%$ the Department of Science and Technology $60\ \%$ of the letters. When a student is chosen at random, what is the probability that he or she will pass mathematics?
+**2.** In a high school, $45\ \%$ of the students study science and the rest study humanities. Mathematics is passed by $80\ \%$ of the science students and by $60\ \%$ of the humanities students. A student is chosen at random; what is the probability that they pass mathematics?
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-The partition is $\{C, L\}$ with $P(C) = 0{,}45$ and $P(L) = 1 - 0{,}45 = 0{,}55$:
+The partition is $\{C, L\}$ with $P(C) = 0.45$ and $P(L) = 1 - 0.45 = 0.55$:
 
 $$
-P(Ap) = 0{,}45 \cdot 0{,}80 + 0{,}55 \cdot 0{,}60 = 0{,}36 + 0{,}33 = 0{,}69
+P(Ap) = 0.45 \cdot 0.80 + 0.55 \cdot 0.60 = 0.36 + 0.33 = 0.69
 $$
 
-That is, the $69\ \%$, between the $60\ \%$ and the $80\ \%$ $\checkmark$, and closer to $60\ \%$ because the group of letters is greater. Observe the detail of the statement: “the rest” forces you to calculate $0{,}55$; that is the step that is most forgotten.
+That is, the $69\ \%$, between the $60\ \%$ and the $80\ \%$ $\checkmark$, and closer to $60\ \%$ because the humanities group is larger. Notice the detail in the problem: “the rest” forces you to calculate $0.55$; that is the step that is most forgotten.
 :::
 
-**3.** An urn contains 4 red balls and 6 blue balls. One ball is removed, not returned, and a second ball is removed. What is the probability that the second is red?
+**3.** An urn contains 4 red balls and 6 blue balls. One ball is drawn and not replaced, and then a second ball is drawn. What is the probability that the second is red?
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-The partition is not “of which urn,” but **the color of the first ball**: $\{R_1, A_1\}$.
+The partition is not “which urn”, but **the color of the first ball**: $\{R_1, A_1\}$.
 
 $$
-P(R_2) = \frac{4}{10}\cdot\frac{3}{9} + \frac{6}{10}\cdot\frac{4}{9} = \frac{12}{90} + \frac{24}{90} = \frac{36}{90} = 0{,}4
+P(R_2) = \frac{4}{10}\cdot\frac{3}{9} + \frac{6}{10}\cdot\frac{4}{9} = \frac{12}{90} + \frac{24}{90} = \frac{36}{90} = 0.4
 $$
 
-Remarkable result: matches $P(R_1) = \tfrac{4}{10} = 0{,}4$. It's no coincidence. Without information on the first draw, the second ball has exactly the same odds as the first; it is the property of **interchangeability**, and explains why in a draw it doesn’t matter which order you choose.
+A remarkable result: it equals $P(R_1) = \tfrac{4}{10} = 0.4$. It is no coincidence. With no information about the first draw, the second ball has exactly the same probabilities as the first; it is the property of **interchangeability**, and it explains why in a raffle it does not matter in which order you pick.
 
-This example further teaches that the partition does not have to be a “place of provenance”: it can be the result of an earlier stage of the experiment itself.
+This example also shows that the partition does not have to be a “place of provenance”: it can be the result of an earlier stage of the experiment itself.
 :::
 
-**4.** Three suppliers supply components to a factory: $A$ the $50\ \%$, $B$ the $30\ \%$ and $C$ the $20\ \%$. The proportion of components that fail is from $2\ \%$, $3\ \%$ and $5\ \%$ respectively. What percentage of the total fails?
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-$$
-P(F) = 0{,}50 \cdot 0{,}02 + 0{,}30 \cdot 0{,}03 + 0{,}20 \cdot 0{,}05 = 0{,}010 + 0{,}009 + 0{,}010 = 0{,}029
-$$
-
-The $2{,}9\ \%$, between the $2\ \%$ and the $5\ \%$ $\checkmark$. Look at something striking: the provider $A$ (the largest and the best) and the provider $C$ (the smallest and the worst **exactly the same**, $0{,}010$ each one. Volume y quality is compensated to the millimeter with this data.
-:::
-
-**5.** In one population, the $30\ \%$ are smokers. The likelihood of having a certain respiratory condition is $25\ \%$ among smokers and $7\ \%$ among nonsmokers. Calculate the chance that a randomly chosen person will have the condition.
+**4.** Three suppliers provide components to a factory: $A$ the $50\ \%$, $B$ the $30\ \%$ and $C$ the $20\ \%$. The proportions of faulty components are $2\ \%$, $3\ \%$ and $5\ \%$ respectively. What percentage of all components is faulty?
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 $$
-P = 0{,}30 \cdot 0{,}25 + 0{,}70 \cdot 0{,}07 = 0{,}075 + 0{,}049 = 0{,}124
+P(F) = 0.50 \cdot 0.02 + 0.30 \cdot 0.03 + 0.20 \cdot 0.05 = 0.010 + 0.009 + 0.010 = 0.029
 $$
 
-The $12{,}4\ \%$, between the $7\ \%$ and the $25\ \%$ $\checkmark$. And an interesting reading: smokers are only $30\ \%$ of the population, but they contribute $0{,}075$ of the $0{,}124$ cases, that is $60{,}5\ \%$ of those affected. That percentage is precisely the answer that Bayes will give in the next section.
+The $2.9\ \%$, between the $2\ \%$ and the $5\ \%$ $\checkmark$. Notice something striking: supplier $A$ (the largest and best) and supplier $C$ (the smallest and worst) contribute **exactly the same**, $0.010$  each. With these data, volume and quality balance out exactly.
 :::
 
-**6.** A dice is thrown. If 1 or 2 comes out, a ball is extracted from an urn with 3 white and 2 black; otherwise, from an urn with 1 white and 4 black. Find the probability of getting a white ball.
+**5.** In one population, the $30\ \%$ are smokers. The probability of having a certain respiratory condition is $25\ \%$ among smokers and $7\ \%$ among nonsmokers. Find the probability that a person chosen at random has the condition.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+P = 0.30 \cdot 0.25 + 0.70 \cdot 0.07 = 0.075 + 0.049 = 0.124
+$$
+
+The $12.4\ \%$, between the $7\ \%$ and the $25\ \%$ $\checkmark$. And an interesting reading: smokers are only $30\ \%$ of the population, but they contribute $0.075$ of the $0.124$ cases, that is, $60.5\ \%$ of those affected. That percentage is precisely the answer that Bayes will give in the next section.
+:::
+
+**6.** A die is rolled. If a 1 or 2 comes up, a ball is drawn from an urn with 3 white and 2 black; otherwise, from an urn with 1 white and 4 black. Find the probability of getting a white ball.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
@@ -552,10 +552,10 @@ P(U_1) = \frac{2}{6} = \frac{1}{3}, \qquad P(U_2) = \frac{4}{6} = \frac{2}{3}, \
 $$
 
 $$
-P(B) = \frac{1}{3}\cdot\frac{3}{5} + \frac{2}{3}\cdot\frac{1}{5} = \frac{3}{15} + \frac{2}{15} = \frac{5}{15} = \frac{1}{3} \approx 0{,}333
+P(B) = \frac{1}{3}\cdot\frac{3}{5} + \frac{2}{3}\cdot\frac{1}{5} = \frac{3}{15} + \frac{2}{15} = \frac{5}{15} = \frac{1}{3} \approx 0.333
 $$
 
-Between $\tfrac{1}{5} = 0{,}2$ and $\tfrac{3}{5} = 0{,}6$ $\checkmark$. To group the six sides of the die into two branches is perfectly legitimate: the only thing that the theorem needs is that the causes are mutually exclusive and cover everything $E$, not that they are elementary events.
+Between $\tfrac{1}{5} = 0.2$ and $\tfrac{3}{5} = 0.6$ $\checkmark$. Grouping the six faces into two branches is perfectly legitimate: all the theorem needs is that the causes are mutually exclusive and cover all of $E$, not that they are elementary events.
 :::
 
 **7.** (To think.) In the example of factories, which of the three contributes more defective parts to the total? Which has the worst quality?
@@ -563,20 +563,20 @@ Between $\tfrac{1}{5} = 0{,}2$ and $\tfrac{3}{5} = 0{,}6$ $\checkmark$. To group
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-It contributes more **factory 2** ($0{,}010$ of the $0{,}019$, i.e the $53\ \%$ of all faults), and it is also the **worse quality** ($4\ \%$). Here the two questions have the same answer, but that is a coincidence of these data.
+**Factory 2** contributes most ($0.010$ of the $0.019$, that is, $53\ \%$ of all faults), and it also has the **worst quality** ($4\ \%$). Here the two questions have the same answer, but that is a coincidence of these data.
 
-Change production to $90\ \%$, $5\ \%$, $5\ \%$ maintaining defect rates:
+Change production to $90\ \%$, $5\ \%$, $5\ \%$ keeping the defect rates:
 
 $$
-P(D) = 0{,}90\cdot0{,}01 + 0{,}05\cdot0{,}04 + 0{,}05\cdot0{,}02 = 0{,}009 + 0{,}002 + 0{,}001 = 0{,}012
+P(D) = 0.90\cdot0.01 + 0.05\cdot0.04 + 0.05\cdot0.02 = 0.009 + 0.002 + 0.001 = 0.012
 $$
 
-Now the biggest contributor is factory 1 ($0{,}009$ of $0{,}012$, the $75\ \%$), which is precisely **the best quality**. Responsibility for a problem doesn’t necessarily match the failure rate, and that distinction is just what Bayes will solve: “How much blame does each cause have for what has happened?” is a different question from “Which cause is more botch?”
+Now the biggest contributor is factory 1 ($0.009$ of $0.012$, the $75\ \%$), which is precisely **the best quality**. Responsibility for a problem does not necessarily match the failure rate, and that distinction is just what Bayes will solve: “How much blame does each cause have for what has happened?” is a different question from “Which cause is the sloppiest?”
 :::
 
 ## Bridge to Bayes' theorem
 
-The total probability theorem runs the tree **from top to bottom**: known causes, calculates the probability of the effect.
+The law of total probability goes down the tree **from top to bottom**: from known causes it computes the probability of the effect.
 
 $$
 \text{Causes} \longrightarrow \text{Effect}: \qquad P(B) = \sum_{i=1}^{n} P(A_i)P(B \mid A_i)
@@ -584,7 +584,7 @@ $$
 
 But in practice we are almost always interested in the opposite direction. Quality control does not ask “what is the probability of a defective part coming out?” but: **I have found a defective part, from which factory is it most likely to come?** The doctor does not ask for the probability of a positive, but for that of being sick given a positive. The jury does not ask for the probability of finding evidence, but that the defendant is guilty given the evidence.
 
-In paragraph 4.10, Bayes' theorem **reverses the arrow**:
+In section 4.10, Bayes' theorem **reverses the arrow**:
 
 $$
 \text{Effect} \longrightarrow \text{Causes}: \qquad P(A_j \mid B) = \frac{P(A_j) \cdot P(B \mid A_j)}{\displaystyle\sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)}
@@ -593,19 +593,19 @@ $$
 ::: {.callout-important}
 ## Look at the denominator
 
-It **exactly** the total probability theorem you just learned. That is why this section was essential: without it, Bayes cannot even write.
+It is **exactly** the law of total probability you just learned. That is why this section was essential: without it, Bayes' theorem cannot even be written.
 
-And look at the numerator: it's **one** the sum of the denominator. Bayes is, at bottom, Laplace's rule applied to the set of paths ending in $B$: "of all that comes to $B$, what fraction passes through $A_j$". Bayes calculates odds **after** experiment; it deals with the study of the call **probability after**.
+And look at the numerator: it is **one** of the terms in the denominator's sum. Bayes is, at bottom, Laplace's rule applied to the set of paths ending in $B$: "of all that comes to $B$, what fraction passes through $A_j$". Bayes computes probabilities **after** the experiment; it studies so-called **a posteriori probability**.
 :::
 
 ## Quick Review
 
-- A **complete system of events** it is a partition of $E$: mutually exclusive events two to two whose union is the entire sample space. Your odds add up to 1, and that sum is your first error check.
-- The most frequent division in exams is $\{A, \overline{A}\}$.
-- **Total probability theorem**: $P(B) = \sum_i P(A_i)P(B \mid A_i)$. It is demonstrated in three lines: chop $B$, add incompatible pieces and apply the product rule.
-- It is a **tree written on a line**: the first level is partition, the second level is conditioned, multiply by paths and add the favorable ones.
-- Five-step method: effect, partition, check that the weights add up to 1, conditioned in the correct sense, multiply and add.
-- Do not reverse the bar: the statement data is $P(B \mid A_i)$, never $P(A_i \mid B)$.
-- The theorem is one **weighted average** of the conditioned ones, so the result is always between the least and the greatest of them.
-- With different sized urns chosen with the same probability, **no** all balls can be put together: each ball in the small urn weighs more.
-- The Bayes denominator is this theorem. You already have half of the next section.
+- A **complete system of events** is a partition of $E$: pairwise mutually exclusive events whose union is the entire sample space. Their probabilities add up to 1, and that sum is your first error check.
+- The most common partition in exams is $\{A, \overline{A}\}$.
+- **Law of total probability**: $P(B) = \sum_i P(A_i)P(B \mid A_i)$. It is proved in three lines: split $B$, add mutually exclusive pieces and apply the product rule.
+- It is a **tree written on a line**: the first level is the partition, the second the conditional probabilities; multiply along paths and add the favorable ones.
+- Five-step method: effect, partition, check that the weights add up to 1, conditionals in the right direction, multiply and add.
+- Do not reverse the bar: the data given are $P(B \mid A_i)$, never $P(A_i \mid B)$.
+- The theorem is a **weighted average** of the conditional probabilities, so the result always lies between the smallest and the largest.
+- With urns of different sizes chosen with the same probability, the balls can**not** all be put together: each ball in the small urn weighs more.
+- The denominator of Bayes' theorem is this theorem. You already have half of the next section.

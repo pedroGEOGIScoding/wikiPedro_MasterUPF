@@ -34,7 +34,7 @@ Hi ha **dues rectes de regressió**:
 - La $Y$ sobre $X$ (o $Y|X$), que serveix per a predir $Y$ conegut $X$.
 - La $X$ sobre $Y$ (o $X|Y$), que serveix per a predir $X$ conegut $Y$.
 
-Coincideixen només quan $r = \pm 1$ (tots els punts alineats). En general es tallen en $(\bar{x}, \bar{y})$ i formen un petit angle. Mai s’aïlla una per a obtenir l'altra.
+Coincideixen només quan $r = \pm 1$ (tots els punts alineats). En general es tallen en $(\bar{x}, \bar{y})$ formant un angle, tant més petit com més forta és la correlació. Mai s’aïlla una per a obtenir l'altra.
 :::
 
 ## Recta de regressió $Y$ sobre $X$
@@ -131,9 +131,9 @@ $$
 
 Es compleix la comprovació $b_{YX}\cdot b_{XY} = 0{,}9\cdot 0{,}9 = 0{,}81 = r^2$.
 
-## Un altre exemple: pintura i temps d'assecat
+## Un altre exemple: pintura i temps d'assecatge
 
-Un assaig industrial dóna els següents parells de concentració de dissolvent ($X$, en g/l) i temps d'assecat ($Y$, en minuts):
+Un assaig industrial dona els següents parells de concentració de dissolvent ($X$, en g/l) i temps d'assecatge ($Y$, en minuts):
 
 | $x_i$ | $y_i$ |
 |---|---|
@@ -181,7 +181,7 @@ $$
 **Pas 5 · Correlació.**
 
 $$
-r = \dfrac{10{,}625}{\sqrt{92{,}1875}\cdot \sqrt{1{,}25}} \approx \dfrac{10{,}625}{10{,}736} \approx 0{,}99.
+r = \dfrac{10{,}625}{\sqrt{92{,}1875}\cdot \sqrt{1{,}25}} \approx \dfrac{10{,}625}{10{,}735} \approx 0{,}99.
 $$
 
 Es tracta d'una correlació **molt fort** i positiva. Les rectes són gairebé coincidents.
@@ -202,7 +202,7 @@ es diu **residu** de $y_i$. Les seves propietats:
 
 Els residus són la millor eina per a **auditar** una recta de regressió: quan presenten un patró clar (per exemple, tots positius en el centre i negatius en els extrems), la relació real no és lineal i una paràbola serà molt més adequada.
 
-### Miniaplicació · Residus de la recta I|X {.unnumbered}
+### Miniaplicació · Residus de la recta Y|X {.unnumbered}
 
 ::: {#panel-residuos .applet-panel data-applet-est2="residuos"}
 :::
@@ -211,16 +211,16 @@ Els residus són la millor eina per a **auditar** una recta de regressió: quan 
 
 Amb les rectes ja conegudes, predir és directe: se substitueix el valor conegut en la recta adequada.
 
-- Per a estimar $\hat{y}$ conegut $x$, s'usa **I|X**.
-- Per a estimar $\hat{x}$ conegut $y$, s'usa **X|I**.
+- Per a estimar $\hat{y}$ conegut $x$, s'usa **Y|X**.
+- Per a estimar $\hat{x}$ conegut $y$, s'usa **X|Y**.
 
 ::: {.callout-warning}
 ## No desplaceu la recta contrària
 
-Si teniu $Y|X: \hat{y} = a + bx$ i desitgeu predir $x$ a $y$, **no** haureu de aïllar $x$ en aquesta recta. El resultat seria tractar tots els residus com si fossin verticals, quan el problema demana residus horitzontals. Usa sempre la recta $X|Y$.
+Si teniu $Y|X: \hat{y} = a + bx$ i desitgeu predir $x$ a $y$, **no** heu d'aïllar $x$ en aquesta recta. El resultat seria tractar tots els residus com si fossin verticals, quan el problema demana residus horitzontals. Usa sempre la recta $X|Y$.
 :::
 
-A més del **cura amb la recta**, cal distingir dos escenaris de predicció:
+A més de la **cura amb la recta**, cal distingir dos escenaris de predicció:
 
 - **Interpolació**: el nou valor està **dins** de l'interval observat $[\min X, \max X]$. La predicció sol ser fiable si a més $|r|$ és alt.
 - **Extrapolació**: el nou valor està **fora** de l'interval observat. Molt delicat: la recta pot no ser vàlida en aquesta zona.
@@ -240,14 +240,15 @@ A més del **cura amb la recta**, cal distingir dos escenaris de predicció:
 En molts exercicis d'examen ens donen les dues rectes de regressió i ens demanen calcular $\bar{x}$, $\bar{y}$ i $r$. El procediment és sempre el mateix:
 
 1. Resol el sistema format per les dues rectes: la solució és el punt $(\bar{x}, \bar{y})$.
-2. Identificar $b_{YX}$ com el pendent de la recta $Y|X$ i $b_{XY}$ com el pendent de la recta $X|Y$.
+2. Escriure la recta $Y|X$ en la forma $y = a + b_{YX}\, x$ i la recta $X|Y$ en la forma $x = a' + b_{XY}\, y$. Atenció: $b_{XY}$ és el coeficient de $y$, no el pendent amb què es veu aquesta recta als eixos (que és $1/b_{XY}$).
 3. Calcular $r^2 = b_{YX}\cdot b_{XY}$ i escollir el signe de $r$ igual al signe comú dels coeficients.
 
 ::: {.callout-note}
 ## Test de compatibilitat
 
-- Si el producte de pendents és **negatiu**, les dades són incompatibles: els dos coeficients han de tenir el mateix signe.
+- Si el producte $b_{YX}\cdot b_{XY}$ és **negatiu**, les dades són incompatibles: els dos coeficients han de tenir el mateix signe.
 - Si és **major que $1$**, tampoc són vàlids: sempre $|r| \le 1$.
+- Si l'enunciat no diu quina és cada recta, prova una assignació: la correcta dona un producte entre $0$ i $1$.
 :::
 
 ### Applet · Problema invers {.unnumbered}
@@ -280,6 +281,7 @@ La seva presentació en profunditat excedeix aquest curs; ens n'hi ha prou amb r
 ::: {#panel-cuadratica .applet-panel data-applet-est2="cuadratica"}
 :::
 
+<!-- Oculto (panel técnico de comprobación, sin interés para el alumnado)
 ## Diagnòstic tècnic
 
 Abans d'acabar el tema comprovem que tot el motor d'applets s'ha carregat correctament.
@@ -288,6 +290,7 @@ Abans d'acabar el tema comprovem que tot el motor d'applets s'ha carregat correc
 
 ::: {#panel-diagnostico .applet-panel data-applet-est2="diagnostico"}
 :::
+-->
 
 ## Repàs ràpid
 
@@ -296,5 +299,5 @@ Abans d'acabar el tema comprovem que tot el motor d'applets s'ha carregat correc
 - Ambdues rectes es tallen en $(\bar{x}, \bar{y})$.
 - Es compleix $r^2 = b_{YX}\cdot b_{XY}$.
 - Per a predir $Y$ usa $Y|X$; per a predir $X$ utilitza $X|Y$. Mai enlairats una a l'altra.
-- **Interpolació** és segura dins de l'interval observat; **extrapolació** ha de ser interpretada amb precaució.
+- La **interpolació** (dins de l'interval observat) sol ser fiable si $|r|$ és alt; l'**extrapolació** s'ha d'interpretar amb molta precaució.
 - Quan el núvol no és lineal, la recta no basta i cal provar amb una paràbola.

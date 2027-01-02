@@ -17,9 +17,29 @@ format:
 
 ## Posicions, no mitjanes
 
-Els quantils ordenen la població. $Q_1$, $Q_2$ i $Q_3$ deixen per sota el 25%, el 50% i el 75% de les dades. $Q_2$ és la mitjana.
+Els quantils ordenen la població. $Q_1$, $Q_2$ i $Q_3$ deixen per sota el 25%, el 50% i el 75% de les dades. $Q_2$ és la mediana.
 
 Els decils $D_k$ divideixen en deu parts; els percentils $P_k$, en cent. Es compleix $Q_1=P_{25}$, $Q_2=P_{50}$, $Q_3=P_{75}$, i $D_k=P_{10k}$.
+
+## Dades sense agrupar: la regla pas a pas
+
+Per trobar el percentil $P_k$ de $N$ dades soltes:
+
+1. Ordena les dades de menor a major.
+2. Calcula la posició $\dfrac{k\,N}{100}$ (per a $Q_1$ és $k=25$; per a $D_3$ és $k=30$).
+3. Si el resultat **no és enter**, arrodoneix cap amunt: el quantil és la dada que ocupa aquesta posició.
+4. Si el resultat **és enter**, el quantil és la mitjana de la dada d'aquesta posició i de la següent.
+
+**Exemple resolt.** Amb les $N=12$ dades ordenades $3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 10$:
+
+| Quantil | Posició | Què es fa | Valor |
+|:---:|:---|:---|:---:|
+| $Q_1=P_{25}$ | $3$ (entera) | mitjana de les dades 3a i 4a: $\frac{4+5}{2}$ | $4{,}5$ |
+| $Q_2=P_{50}$ | $6$ (entera) | mitjana de les dades 6a i 7a: $\frac{7+7}{2}$ | $7$ |
+| $P_{40}$ | $4{,}8$ (no entera) | es pren la 5a dada | $6$ |
+| $Q_3=P_{75}$ | $9$ (entera) | mitjana de les dades 9a i 10a: $\frac{9+9}{2}$ | $9$ |
+
+Altres llibres i calculadores fan servir regles una mica diferents: a l'examen, escriu la que apliques.
 
 ### Applet · Quantils discrets {.unnumbered}
 
@@ -38,14 +58,14 @@ on $L_i$ és el límit inferior de la classe, $F_{i-1}$ l'acumulada anterior, $f
 ::: {.callout-important}
 ## Primer localitza la classe
 
-Cerca la primera freqüència acumulada que assoleixi la posició demanada. Només després interpoles. Utilitzar la freqüència d'una classe equivocada dóna un resultat numèricament raonable i completament fals.
+Cerca la primera freqüència acumulada que assoleixi la posició demanada. Només després interpoles. Utilitzar la freqüència d'una classe equivocada dona un resultat numèricament raonable i completament fals.
 :::
 
 ### Applet · Interpolació lineal {.unnumbered}
 
 <div data-applet-est1="interpolacion"></div>
 
-## Rango intercuartílico
+## Rang interquartílic
 
 $$
 \text{RIC}=Q_3-Q_1
@@ -55,8 +75,33 @@ El $\text{RIC}$ mesura l'amplitud del 50% central i resisteix millor els valors 
 
 ## Activitats
 
-**1.** Amb les vendes de pastissos 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, calcula $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ i $P_{36}$.
+**1.** Amb les vendes de pastissos 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, calcula $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ i $P_{36}$.
 
-**2.** En una prova de 80 preguntes amb 600 persones, calcula interval modal, mitjà, $D_8$ i $P_{73}$ a partir de les classes i freqüències donades en el quadern d'exercicis.
+**2.** Una prova de 80 preguntes es passa a 600 persones, amb aquests resultats:
+
+| Puntuació | [0, 10) | [10, 20) | [20, 30) | [30, 40) | [40, 50) | [50, 60) | [60, 70) | [70, 80] |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Persones | 18 | 42 | 78 | 126 | 150 | 102 | 60 | 24 |
+
+Calcula l'interval modal, la mediana, $D_8$ i $P_{73}$.
 
 **3.** Explica què significa que una nota sigui $P_{90}$.
+
+::: {.callout-tip collapse="true"}
+## Solucions
+
+**1.** $N=30$.
+
+| | $Q_1$ | $Q_2$ | $Q_3$ | $D_3$ | $D_9$ | $P_{36}$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Posició | $7{,}5$ | $15$ | $22{,}5$ | $9$ | $27$ | $10{,}8$ |
+| Valor | $6$ | $7{,}5$ | $9$ | $7$ | $9$ | $7$ |
+
+**2.** Les freqüències acumulades són 18, 60, 138, 264, 414, 516, 576 i 600. L'interval modal és $[40, 50)$.
+
+- Mediana, posició $300$: $\text{Me}=40+\dfrac{300-264}{150}\cdot 10=42{,}4$.
+- $D_8$, posició $480$: $D_8=50+\dfrac{480-414}{102}\cdot 10\approx 56{,}47$.
+- $P_{73}$, posició $438$: $P_{73}=50+\dfrac{438-414}{102}\cdot 10\approx 52{,}35$.
+
+**3.** Que aproximadament el 90 % de les notes són iguals o inferiors a aquesta i només un 10 % la superen.
+:::

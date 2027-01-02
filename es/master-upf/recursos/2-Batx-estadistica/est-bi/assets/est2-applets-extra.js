@@ -167,7 +167,7 @@
     if (norm < 1.5) step = mag; else if (norm < 3) step = 2 * mag;
     else if (norm < 7) step = 5 * mag; else step = 10 * mag;
     var t = [], first = Math.ceil(d0 / step) * step;
-    for (var x = first; x <= d1 + step * 1e-9; x += step) t.push(Math.round(x / step * 1e6) / 1e6);
+    for (var x = first; x <= d1 + step * 1e-9; x += step) t.push(Math.round(Math.round(x / step) * step * 1e10) / 1e10);
     return t;
   }
 
@@ -626,7 +626,7 @@
         h += '<tr><th>Rel. condicionada</th>';
         hji.forEach(function(f){ h += '<td>' + nc(f, 3) + '</td>'; });
         h += '<td class="ap-mg">1</td></tr></tbody></table>';
-        return '<div>Fijamos ' + K(T.xLab + ' = ' + xVal) + ' y miramos solo esa columna:</div>' + h +
+        return '<div>Fijamos ' + '<b>' + esc(T.xLab) + ' = ' + xVal + '</b>' + ' y miramos solo esa columna:</div>' + h +
                '<div class="mx-info">Media condicionada ' + K('\\bar{y}\\mid_{X=' + xVal + '} = ' + kf(mcond, 3)) + '. Comparando las tres columnas de todos los valores de X se ve claramente si la media de Y depende o no de X.</div>';
       });
   };
@@ -671,7 +671,7 @@
             var col = diff > 0.5 ? '#e8f5e9' : diff < -0.5 ? '#ffebee' : '#f5f5f5';
             h += '<td style="background:' + col + '">' +
                  '<div><b>' + fmt(mez, 1) + '</b></div>' +
-                 '<div style="font-size:.72rem;color:#546e7a">obs ' + obs + ' · esp ' + fmt(exp, 1) + '</div></td>';
+                 '<div style="font-size:.72rem;color:#546e7a">observada ' + obs + ' · esperada ' + fmt(exp, 1) + '</div></td>';
           });
           h += '<td class="ap-mg">' + er.fil[i] + '</td></tr>';
         });
@@ -959,7 +959,7 @@
           title: 'Residuos verticales', xLabel: 'X', yLabel: 'Y',
           rectaYX: { a: c.aYX, b: c.bYX }, showResiduos: true, showCentro: true
         }) + filas +
-        '<div class="mx-info">Individuo con mayor residuo positivo/negativo: <b>i = ' + (iMax+1) + '</b>, e = ' + nc(eMax, 3) + '. Los residuos positivos son «por encima de lo esperado» y los negativos «por debajo».</div>';
+        '<div class="mx-info">Individuo con el residuo mayor en valor absoluto: <b>i = ' + (iMax+1) + '</b>, e = ' + nc(eMax, 3) + '. Los residuos positivos son «por encima de lo esperado» y los negativos «por debajo».</div>';
       });
   };
 
@@ -1099,8 +1099,8 @@
           var yp = c.aYX + c.bYX * val;
           var fuera = val < c.minX || val > c.maxX;
           mensaje = 'Para ' + K('x = ' + kf(val,3)) + ', la recta Y|X predice ' + K('\\hat{y} = ' + kf(yp,3)) + '. ' +
-                    (fuera ? '<b>Extrapolación</b>: el valor queda fuera del intervalo observado ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. La estimación es arriesgada.'
-                           : '<b>Interpolación</b>: el valor está dentro del intervalo observado ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. Con $|r| = ' + nc(Math.abs(c.r),3) + '$ la fiabilidad es ' + (Math.abs(c.r) >= 0.9 ? 'muy alta.' : Math.abs(c.r) >= 0.7 ? 'alta.' : 'moderada o baja.'));
+                    (fuera ? '<b>Extrapolación</b>: el valor queda fuera del intervalo observado ['+nc(c.minX,2)+'; '+nc(c.maxX,2)+']. La estimación es arriesgada.'
+                           : '<b>Interpolación</b>: el valor está dentro del intervalo observado ['+nc(c.minX,2)+'; '+nc(c.maxX,2)+']. Con $|r| = ' + nc(Math.abs(c.r),3) + '$ la fiabilidad es ' + (Math.abs(c.r) >= 0.9 ? 'muy alta.' : Math.abs(c.r) >= 0.7 ? 'alta.' : 'moderada o baja.'));
         } else {
           opt.rectaXY = { a: c.aXY, b: c.bXY };
           opt.yPred = val;
@@ -1144,7 +1144,7 @@
           rectaYX: { a: c.aYX, b: c.bYX }, xPred: xE, zonaInterp: true, showCentro: true
         }) +
         '<div class="ap-kvs">' +
-          '<div class="ap-kv"><b>Intervalo observado</b><span>[' + nc(c.minX,2) + ', ' + nc(c.maxX,2) + ']</span></div>' +
+          '<div class="ap-kv"><b>Intervalo observado</b><span>[' + nc(c.minX,2) + '; ' + nc(c.maxX,2) + ']</span></div>' +
           '<div class="ap-kv"><b>Nuevo x</b><span>' + nc(xE,2) + '</span></div>' +
           '<div class="ap-kv"><b>Predicción ŷ</b><span>' + nc(yp,3) + '</span></div>' +
           '<div class="ap-kv"><b>Situación</b><span>' + etiqueta + '</span></div>' +
@@ -1203,7 +1203,7 @@
         var h = '<table class="ap-tbl ap-2d"><thead><tr><th>Pregunta</th><th>Escribe tu respuesta</th><th>Corrección</th></tr></thead><tbody>';
         e.preguntas.forEach(function (pr, idx) {
           h += '<tr><td>' + pr.q + '</td>' +
-               '<td><input class="ap-cell" data-ej="' + idx + '" style="width:5rem"></td>' +
+               '<td><input class="ap-cell" data-ej="' + idx + '" aria-label="Tu respuesta a ' + pr.q + '" inputmode="decimal" style="width:5rem"></td>' +
                '<td data-out="' + idx + '">—</td></tr>';
         });
         h += '</tbody></table>' +
@@ -1217,7 +1217,8 @@
               e.preguntas.forEach(function (pr, idx) {
                 var inp = node.querySelector('[data-ej="' + idx + '"]');
                 var out = node.querySelector('[data-out="' + idx + '"]');
-                var val = Number(String(inp.value || '').replace(',','.'));
+                var raw = String(inp.value || '').trim();
+                var val = raw === '' ? NaN : Number(raw.replace(',','.'));
                 var truth = respuestas[pr.q];
                 if (!Number.isFinite(val)) { out.innerHTML = '<span class="mx-warn">?</span>'; return; }
                 var ok = pr.esSigno ? Math.sign(val) === truth
@@ -1237,7 +1238,7 @@
             };
           });
         }, 30);
-        return h + '<div class="mx-info">Escribe cada respuesta con coma o punto decimal. La tolerancia por defecto es de $\\pm 0{,}05$.</div>';
+        return h + '<div class="mx-info">Escribe cada respuesta con coma o punto decimal. La tolerancia depende de cada pregunta.</div>';
       });
   };
 

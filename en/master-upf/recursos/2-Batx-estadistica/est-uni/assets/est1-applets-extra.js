@@ -42,9 +42,9 @@
     return String(Object.is(y, -0) ? 0 : y);
   };
   /* coma decimal para todo el texto visible en español */
-  var nc = function (x, d) { return fmt(x, d).replace('.', ','); };
+  var nc = function (x, d) { return fmt(x, d); };
   /* coma decimal dentro de KaTeX */
-  var kf = function (x, d) { return fmt(x, d).replace('.', '{,}'); };
+  var kf = function (x, d) { return fmt(x, d); };
 
   var ok = function (m) { return '<div class="mx-ok">' + m + '</div>'; };
   var info = function (m) { return '<div class="mx-info">' + m + '</div>'; };
@@ -121,7 +121,7 @@
         el = document.createElement('select');
         f.options.forEach(function (o) {
           var op = document.createElement('option');
-          op.value = o; op.textContent = o; el.appendChild(op);
+          op.value = o; op.textContent = ETQ[o] || o; el.appendChild(op);
         });
         el.value = f.value || f.options[0];
         el.className = 'mx-in';
@@ -133,9 +133,9 @@
         var live = document.createElement('span');
         live.className = 'mx-mono';
         live.style.fontSize = '.8rem';
-        live.textContent = String(el.value).replace('.', ',');
+        live.textContent = String(el.value);
         el.addEventListener('input', function () {
-          live.textContent = String(el.value).replace('.', ',');
+          live.textContent = String(el.value);
         });
         el.className = 'mx-in';
         lab.appendChild(el); lab.appendChild(live);
@@ -360,7 +360,7 @@
     });
 
     body += (opts.extra || '');
-    return fig(body, W, H, opts.title || 'Point diagram', opts.caption) +
+    return fig(body, W, H, opts.title || 'Dot plot', opts.caption) +
       legend([{ kind: 'dot', color: COL.dato, text: 'every observed data' }].concat(
         marks.map(function (m) { return { kind: m.kind, color: m.color, text: m.legend || m.text }; }),
         bands.map(function (b) { return { kind: 'band', color: b.color, text: b.legend || b.text || 'intervalo' }; })
@@ -397,7 +397,7 @@
       body += txt(ml + (i + 0.5) * bw, H - mb + 16, esc(String(cat)), { size: 10.5 });
     });
     body += txt(ml + iw / 2, H - 8, esc(opts.xlab || 'values of the variable'), { size: 10.5, fill: '#546e7a' });
-    body += txt(14, mt + ih / 2, esc(opts.ylab || 'frecuencia'), {
+    body += txt(14, mt + ih / 2, esc(opts.ylab || 'frequency'), {
       size: 10.5, fill: '#546e7a'
     }).replace('<text', '<text transform="rotate(-90 14 ' + (mt + ih / 2) + ')"');
     return fig(body, W, H, opts.title || 'Bar Chart', opts.caption);
@@ -463,7 +463,7 @@
     var total = vals.reduce(function (s, x) { return s + x; }, 0) || 1;
     var colors = ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'];
     var W = 520, H = 300, cx = 165, cy = 165, r = 108, ang = -Math.PI / 2;
-    var body = head(W, opts.title || 'Diagram of sectors');
+    var body = head(W, opts.title || 'Pie chart');
     cats.forEach(function (cat, i) {
       var da = 2 * Math.PI * vals[i] / total, a2 = ang + da, large = da > Math.PI ? 1 : 0;
       var col = colors[i % colors.length];
@@ -488,7 +488,7 @@
           { size: 10.5, anchor: 'start' });
       ang = a2;
     });
-    return fig(body, W, H, opts.title || 'Diagram of sectors', opts.caption);
+    return fig(body, W, H, opts.title || 'Pie chart', opts.caption);
   }
 
   /* ---- diagrama de caja con nube de puntos ----------------------- */
@@ -505,7 +505,7 @@
     var span = (d1 - d0) || 1;
     d0 -= span * 0.06; d1 += span * 0.06;
     var sc = function (x) { return ml + (x - d0) / (d1 - d0) * (W - ml - mr); };
-    var body = head(W, opts.title || 'Box and mustache diagram');
+    var body = head(W, opts.title || 'Box plot');
 
     body += '<line x1="' + sc(lo) + '" y1="' + yBox + '" x2="' + sc(hi) + '" y2="' + yBox +
       '" stroke="' + COL.eje + '" stroke-width="1.6"/>' +
@@ -555,11 +555,11 @@
           COL.dato + '" opacity=".8"/>';
       });
     }
-    return fig(body, W, H, 'Box and mustache diagram', opts.caption) +
+    return fig(body, W, H, 'Box plot', opts.caption) +
       legend([
-        { kind: 'band', color: '#00695c', text: 'box: 50% Central (RIC)' },
-        { kind: 'sq', color: COL.mediana, text: 'mediana' },
-        { kind: 'tri', color: COL.media, text: 'media' },
+        { kind: 'band', color: '#00695c', text: 'box: central 50% (IQR)' },
+        { kind: 'sq', color: COL.mediana, text: 'median' },
+        { kind: 'tri', color: COL.media, text: 'mean' },
         { kind: 'dot', color: COL.dato, text: 'individual data' }
       ]);
   }
@@ -588,7 +588,12 @@
       body += '<line x1="' + sx(t) + '" y1="' + (H - mb) + '" x2="' + sx(t) + '" y2="' + (H - mb + 5) +
         '" stroke="' + COL.eje + '"/>' + txt(sx(t), H - mb + 17, nc(t, 2), { size: 10, fill: '#546e7a' });
     });
-    body += '<polyline points="' + pts.map(function (p) { return sx(p.x) + ',' + sy(p.F); }).join(' ') +
+    var camino = pts;
+    if (opts.step) {
+      camino = [pts[0]];
+      for (var s = 1; s < pts.length; s++) camino.push({ x: pts[s].x, F: pts[s - 1].F }, pts[s]);
+    }
+    body += '<polyline points="' + camino.map(function (p) { return sx(p.x) + ',' + sy(p.F); }).join(' ') +
       '" fill="none" stroke="' + COL.dato + '" stroke-width="2.4"/>';
     pts.forEach(function (p) {
       body += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.F) + '" r="3.4" fill="' + COL.dato + '"/>';
@@ -615,7 +620,7 @@
     var span = (hi - lo) || 1;
     var d0 = lo - span * 0.05, d1 = hi + span * 0.05;
     var sc = function (v) { return ml + (v - d0) / (d1 - d0) * (W - ml - mr); };
-    var body = head(W, 'Original scale and typified scale');
+    var body = head(W, 'Original scale and standardised scale');
     /* bandas de una, dos y tres desviaciones típicas */
     [3, 2, 1].forEach(function (j, idx) {
       var op = [0.1, 0.16, 0.24][idx];
@@ -650,11 +655,11 @@
       txt(Math.max(60, Math.min(sc(x), W - 60)), 176,
         'value x = ' + nc(x, 2) + '   →   z = ' + nc((x - c.m) / c.sd, 2),
         { size: 11, weight: '700', fill: COL.moda });
-    return fig(body, W, H, 'Original scale and typified scale') +
+    return fig(body, W, H, 'Original scale and standardised scale') +
       legend([
-        { kind: 'band', color: COL.banda, text: 'one, two and three standard deviations' },
-        { kind: 'dia', color: COL.moda, text: 'typified value' },
-        { kind: 'bar', color: COL.media, text: 'media ' + K('\\bar x = ' + kf(c.m, 3)) }
+        { kind: 'band', color: COL.banda, text: 'bands of one, two and three standard deviations' },
+        { kind: 'dia', color: COL.moda, text: 'standardised value' },
+        { kind: 'bar', color: COL.media, text: 'mean ' + K('\\bar x = ' + kf(c.m, 3)) }
       ]);
   }
 
@@ -667,7 +672,7 @@
     var sc = function (v) { return ml + (v - d0) / (d1 - d0) * (W - ml - mr); };
     var rows = a.length, ih = H - mt - mb;
     var step = Math.max(4, Math.min(16, ih / rows));
-    var body = head(W, 'Deviations of each data from the average');
+    var body = head(W, 'Deviation of each data value from the mean');
     body += '<rect x="' + sc(c.m - c.sd) + '" y="' + mt + '" width="' +
       Math.max(1, sc(c.m + c.sd) - sc(c.m - c.sd)) + '" height="' + ih +
       '" fill="' + COL.banda + '" opacity=".18"/>';
@@ -687,10 +692,10 @@
       body += '<line x1="' + sc(t) + '" y1="' + axisY + '" x2="' + sc(t) + '" y2="' + (axisY + 5) +
         '" stroke="' + COL.eje + '"/>' + txt(sc(t), axisY + 17, nc(t, 2), { size: 10, fill: '#546e7a' });
     });
-    return fig(body, W, H, 'Deviations from the average') +
+    return fig(body, W, H, 'Deviations from the mean') +
       legend([
         { kind: 'dot', color: COL.dato, text: 'each data' },
-        { kind: 'tri', color: COL.media, text: 'media ' + K('\\bar x = ' + kf(c.m, 3)) },
+        { kind: 'tri', color: COL.media, text: 'mean ' + K('\\bar x = ' + kf(c.m, 3)) },
         { kind: 'bar', color: '#7b1fa2', text: 'negative deviation' },
         { kind: 'bar', color: '#00695c', text: 'positive deviation' },
         { kind: 'band', color: COL.banda, text: 'range of a standard deviation' }
@@ -739,7 +744,7 @@
   function groupedTable(g, hl) {
     if (hl == null) hl = -1;
     var N = g.bins.reduce(function (s, b) { return s + b.f; }, 0), ac = 0;
-    var h = '<table class="ap-tbl"><thead><tr><th>Class</th><th>Brand ' + SUB('x') +
+    var h = '<table class="ap-tbl"><thead><tr><th>Class</th><th>Class mark ' + SUB('x') +
       '</th><th>' + SUB('f') + '</th><th>' + SUB('h') + '</th><th>' + SUB('F') + '</th></tr></thead><tbody>';
     g.bins.forEach(function (b, i) {
       ac += b.f;
@@ -783,7 +788,7 @@
 
   var DEMO = '2, 0, 3, 4, 0, 1, 2, 3, 0, 2, 4, 0';
   var PRESETS = [
-    { label: 'Brothers (discreet)', data: '2, 0, 3, 4, 0, 1, 2, 3, 0, 2, 4, 0, 1, 1, 2' },
+    { label: 'Siblings (discrete)', data: '2, 0, 3, 4, 0, 1, 2, 3, 0, 2, 4, 0, 1, 1, 2' },
     { label: 'Class Notes', data: '3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 9, 10, 2' },
     { label: 'With extreme value', data: '4, 5, 5, 6, 6, 6, 7, 7, 8, 42' },
     { label: 'Height (continuous)', data: '158, 161, 163, 165, 166, 168, 168, 170, 171, 173, 175, 176, 178, 181, 184' }
@@ -804,14 +809,14 @@
     var cv = c.m ? nc(100 * c.sd / c.m, 2) + ' %' : 'undefined';
     return '<table class="ap-tbl"><tbody>' +
       '<tr><td>' + K('N') + '</td><td>' + c.n + '</td></tr>' +
-      '<tr><td>media ' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
+      '<tr><td>mean ' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
       '<tr><td>median (Me)</td><td>' + nc(c.med, 3) + '</td></tr>' +
       '<tr><td>mode (Mo)</td><td>' +
-        (c.mo.length ? c.mo.map(function (x) { return nc(x, 3); }).join('; ') : '—') + '</td></tr>' +
+        (c.mo.length ? c.mo.map(function (x) { return nc(x, 3); }).join('; ') : 'none (all values are equally frequent)') + '</td></tr>' +
       '<tr><td>' + K('Q_1') + ' and ' + K('Q_3') + '</td><td>' + nc(c.q1, 3) + ' and ' + nc(c.q3, 3) + '</td></tr>' +
-      '<tr><td>' + K('RIC = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
-      '<tr><td>recorrido</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
-      '<tr><td>varianza ' + K('\\sigma^2') + '</td><td>' + nc(c.v, 3) + '</td></tr>' +
+      '<tr><td>' + K('IQR = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
+      '<tr><td>range</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
+      '<tr><td>variance ' + K('\\sigma^2') + '</td><td>' + nc(c.v, 3) + '</td></tr>' +
       '<tr><td>standard deviation ' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
       '<tr><td>' + K('CV = \\sigma / \\bar x') + '</td><td>' + cv + '</td></tr>' +
       '</tbody></table>';
@@ -855,18 +860,18 @@
     var m = [
       {
         value: c.m, kind: 'tri', color: COL.media, mean: true,
-        legend: 'media ' + K('\\bar x = ' + kf(c.m, 2))
+        legend: 'mean ' + K('\\bar x = ' + kf(c.m, 2))
       },
       {
         value: c.med, kind: 'sq', color: COL.mediana,
-        legend: 'mediana Me = ' + nc(c.med, 2)
+        legend: 'median Me = ' + nc(c.med, 2)
       }
     ];
     if (c.mo.length <= 2) {
       c.mo.forEach(function (mo) {
         m.push({
           value: mo, kind: 'dia', color: COL.moda,
-          legend: 'moda Mo = ' + nc(mo, 2)
+          legend: 'mode Mo = ' + nc(mo, 2)
         });
       });
     }
@@ -911,19 +916,19 @@
       medidas: 'only the mode'
     },
     ordinal: {
-      nombre: 'qualitative Ordinal',
+      nombre: 'qualitative ordinal',
       porque: 'Categories can be sorted, but the distances between them are not measurable.',
       graficos: 'sorted bars',
-      medidas: 'mode and Medium'
+      medidas: 'mode and median'
     },
     discreta: {
-      nombre: 'quantitative Discrete',
+      nombre: 'quantitative discrete',
       porque: 'It proceeds from counting: between two consecutive values there are no possible intermediate values.',
       graficos: 'bar diagram',
-      medidas: 'all: medium, medium, mode and dispersion'
+      medidas: 'all: mean, median, mode and spread'
     },
     continua: {
-      nombre: 'quantitatively Continued',
+      nombre: 'quantitative continuous',
       porque: 'It comes from measuring: between two measures there can always be intermediate values.',
       graficos: 'histogram and frequency polygon',
       medidas: 'all, usually with data grouped in intervals'
@@ -936,7 +941,7 @@
       { k: 'nominal', x: 40, y: 128, w: 220, h: 46, t: 'Nominal', s: 'color of eyes' },
       { k: 'ordinal', x: 40, y: 184, w: 220, h: 46, t: 'Ordinal', s: 'low · medium · high' },
       { k: 'discreta', x: 300, y: 128, w: 220, h: 46, t: 'Discrete', s: 'it counts' },
-      { k: 'continua', x: 300, y: 184, w: 220, h: 46, t: 'Continue', s: 'it is measured' }
+      { k: 'continua', x: 300, y: 184, w: 220, h: 46, t: 'Continuous', s: 'it is measured' }
     ];
     var body = head(W, 'Classification of the variable');
     var cuali = activa === 'nominal' || activa === 'ordinal';
@@ -971,6 +976,8 @@
     return fig(body, W, H, 'Variable classification scheme');
   }
 
+  var ETQ = {'fᵢ absoluta': 'fᵢ absolute', 'hᵢ relativa': 'hᵢ relative', 'Fᵢ acumulada': 'Fᵢ cumulative', 'Hᵢ acumulada relativa': 'Hᵢ cumulative relative', 'Desviaciones': 'Deviations', 'Puntos y franjas': 'Dots and bands', 'Comparar medidas': 'Compare measures', 'Barras': 'Bar chart', 'Sectores': 'Pie chart', 'Histograma': 'Histogram', 'Histograma y polígono': 'Histogram and polygon', 'Caja y bigotes': 'Box plot', 'Puntos': 'Dot plot', 'Acumulada': 'Cumulative'};
+
   R.clasificador = function (node) {
     shell(node, 'Variable classifier',
       'Choose a description, decide on the type first and then compare it to the outline. Look at the keyword: <b>count</b> leads to discrete and <b>measure</b> leads to continuous.',
@@ -981,33 +988,33 @@
         return tipoDiagram(e.k) +
           ok('<b>' + t.nombre + '</b>. ' + t.porque) +
           '<table class="ap-tbl"><tbody>' +
-          '<tr><td>Suitable graphic</td><td>' + t.graficos + '</td></tr>' +
+          '<tr><td>Suitable graph</td><td>' + t.graficos + '</td></tr>' +
           '<tr><td>Measures that make sense</td><td>' + t.medidas + '</td></tr>' +
           '</tbody></table>' +
-          info('The classification depends on how the data is recorded, not the concept. The age is continuous if measured with decimals and discreet if it is scored in years completed.');
+          info('The classification depends on how the data is recorded, not the concept. The age is continuous if measured with decimals and discrete if it is recorded in completed years.');
       });
   };
 
   /* 6.2 tabla de frecuencias --------------------------------------- */
   R.tabla = function (node) {
     shell(node, 'Frequency table',
-      'Write individual values. Choose which column you want to represent and observe the difference between simple and accumulated frequencies.',
+      'Write individual values. Choose which column you want to represent and observe the difference between simple and cumulative frequencies.',
       [dataField('d', 'Data', '2, 0, 3, 4, 0, 1, 2, 3, 0, 2, 4, 0, 1, 2, 2, 3', 3),
-       { id: 'col', label: 'Column represented', type: 'select', options: ['fᵢ absoluta', 'hᵢ relativa', 'Fᵢ acumulada', 'Hᵢ relative Cumulative'] }],
+       { id: 'col', label: 'Column represented', type: 'select', options: ['fᵢ absoluta', 'hᵢ relativa', 'Fᵢ acumulada', 'Hᵢ acumulada relativa'] }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a);
         var P = freqParts(c), xs = P.xs;
-        var idx = ['fᵢ absoluta', 'hᵢ relativa', 'Fᵢ acumulada', 'Hᵢ relative Cumulative'].indexOf(v.col);
+        var idx = ['fᵢ absoluta', 'hᵢ relativa', 'Fᵢ acumulada', 'Hᵢ acumulada relativa'].indexOf(v.col);
         var series = [P.fi, P.hi, P.Fi, P.Hi][idx];
         var acum = idx >= 2;
         var Hi = P.Hi;
         var h = freqTable(c, idx);
 
         var graf = acum
-          ? ogive(xs.map(function (x, i) { return { x: x, F: 100 * Hi[i] }; }),
-              { title: 'Cumulative frequencies', xlab: 'valores ' + 'xi' })
+          ? ogive([{ x: xs[0], F: 0 }].concat(xs.map(function (x, i) { return { x: x, F: 100 * Hi[i] }; })),
+              { step: true, title: 'Cumulative frequencies', xlab: 'values xi' })
           : barChart(xs, series, {
-              title: v.col, ylab: idx === 0 ? 'absolute frequency' : 'relative Frequency',
+              title: ETQ[v.col] || v.col, ylab: idx === 0 ? 'absolute frequency' : 'relative Frequency',
               xlab: 'values of the variable'
             });
 
@@ -1029,16 +1036,16 @@
       function (v) {
         var a = S.datos(v.d), g = grouped(a, +v.k);
         return histogram(g, !!v.pol) + groupedTable(g) +
-          info('Amplitude of class: ' + K(kf(g.width, 3)) + '. When grouping, each data is substituted by its classmark ' +
-            K('x_i') + 'So the summary is approximate.') +
+          info('Class width: ' + K(kf(g.width, 3)) + '. When grouping, each value is replaced by the class midpoint ' +
+            K('x_i') + ', so the summary is approximate.') +
           warn('There is no single correct grouping. Try 2 classes and then 12: with very few the form is hidden and with too many nothing is summarized anymore.');
       });
   };
 
   /* 6.4 media, moda y mediana -------------------------------------- */
   R.centralizacion = function (node) {
-    shell(node, 'Medium, mode and medium',
-      'Every blue dot is a data point. Activate the extra data and move it: you will see that the average chases him and the median barely moves.',
+    shell(node, 'Mean, mode and median',
+      'Each blue dot is one value. Activate the extra data and move it: you will see that the mean follows it and the median barely moves.',
       [dataField('d', 'Data', '4, 5, 5, 6, 6, 6, 7, 7, 8, 9', 3),
        { id: 'on', label: 'Add an extra data', type: 'check', value: false },
        { id: 'x', label: 'Value of extra data', type: 'range', min: 0, max: 60, value: 40,
@@ -1047,16 +1054,16 @@
       function (v) {
         var a = S.datos(v.d);
         var base = S.calc(a);
-        var a2 = v.on ? S.datos(v.d + ',' + v.x) : a;
+        var a2 = v.on ? a.concat(Number(v.x)).sort(function (p, q) { return p - q; }) : a;
         var c = S.calc(a2);
         /* con la casilla desactivada la segunda columna queda vacía: así se
            distingue el estado inicial del contraste real */
         var vc = function (t) { return v.on ? t : '—'; };
         var tabla = '<table class="ap-tbl"><thead><tr><th>Measure</th><th>No extra data</th><th>With extra data</th></tr></thead><tbody>' +
-          '<tr><td>media ' + K('\\bar x') + '</td><td>' + nc(base.m, 3) + '</td><td>' + vc(nc(c.m, 3)) + '</td></tr>' +
+          '<tr><td>mean ' + K('\\bar x') + '</td><td>' + nc(base.m, 3) + '</td><td>' + vc(nc(c.m, 3)) + '</td></tr>' +
           '<tr><td>median (Me)</td><td>' + nc(base.med, 3) + '</td><td>' + vc(nc(c.med, 3)) + '</td></tr>' +
-          '<tr><td>mode (Mo)</td><td>' + base.mo.map(function (x) { return nc(x, 2); }).join('; ') +
-          '</td><td>' + vc(c.mo.map(function (x) { return nc(x, 2); }).join('; ')) + '</td></tr>' +
+          '<tr><td>mode (Mo)</td><td>' + (base.mo.map(function (x) { return nc(x, 2); }).join('; ') || '—') +
+          '</td><td>' + vc(c.mo.map(function (x) { return nc(x, 2); }).join('; ') || '—') + '</td></tr>' +
           '<tr><td>' + K('\\sigma') + '</td><td>' + nc(base.sd, 3) + '</td><td>' + vc(nc(c.sd, 3)) + '</td></tr>' +
           '<tr><td>' + K('N') + '</td><td>' + base.n + '</td><td>' + vc(String(c.n)) + '</td></tr>' +
           '</tbody></table>';
@@ -1067,20 +1074,20 @@
           caption: 'The dashed lines indicate each measurement on the number line.'
         }) +
           split(tabla, compareBars([
-            { label: 'Media', value: dm, color: COL.media },
-            { label: 'Mediana', value: dme, color: COL.mediana }
+            { label: 'Mean', value: dm, color: COL.media },
+            { label: 'Median', value: dme, color: COL.mediana }
           ], { title: 'Effect of extra data' })) +
           (v.on
-            ? ok('With the extra data the average has moved ' + K(kf(dm, 3)) + ' units and the median only ' + K(kf(dme, 3)) + '.')
+            ? ok('With the extra data the mean has moved ' + K(kf(dm, 3)) + ' units and the median only ' + K(kf(dme, 3)) + '.')
             : info('Check the box for the extra data to see the contrast between mean and median.')) +
-          info('The average uses all the data, which is why it is sensitive to extremes. The median only depends on the central position, so it is resistant.');
+          info('The mean uses all the data, which is why it is sensitive to extremes. The median only depends on the central position, so it is resistant.');
       });
   };
 
   /* 6.5 valores atípicos ------------------------------------------- */
   R.atipicos = function (node) {
     shell(node, 'Effect of outliers',
-      'The slider moves the larger datum of the set. Look at the point diagram, box, and measurements at once.',
+      'The slider moves the larger datum of the set. Watch the dot plot, the box plot and the measures at the same time.',
       [dataField('d', 'Data', '4, 5, 5, 6, 6, 6, 7, 7, 8, 9', 3),
        { id: 'des', label: 'Displacement of major data', type: 'range', min: 0, max: 60, value: 0 }],
       function (v) {
@@ -1093,57 +1100,68 @@
         var atip = a2.filter(function (x) { return x < f1 || x > f2; });
         var tabla = '<table class="ap-tbl"><thead><tr><th>Measure</th><th>Original</th><th>Modified</th><th>Variation</th></tr></thead><tbody>' +
           [['\\bar x', base.m, c.m], ['Me', base.med, c.med], ['\\sigma', base.sd, c.sd],
-           ['RIC', base.ric, c.ric], ['\\text{tour}', base.max - base.min, c.max - c.min]]
+           ['IQR', base.ric, c.ric], ['\\text{range}', base.max - base.min, c.max - c.min]]
             .map(function (r) {
               return '<tr><td>' + K(r[0]) + '</td><td>' + nc(r[1], 2) + '</td><td>' + nc(r[2], 2) +
                 '</td><td>' + (r[2] - r[1] >= 0 ? '+' : '') + nc(r[2] - r[1], 2) + '</td></tr>';
             }).join('') + '</tbody></table>';
         return dotPlot(a2, {
           marks: marksFor(c),
-          title: 'Data with the highest value shifted ' + nc(d, 0) + ' unidades'
+          title: 'Data with the highest value shifted ' + nc(d, 0) + ' units'
         }) +
           split(tabla, compareBars([
-            { label: 'Media', value: c.m - base.m, color: COL.media },
-            { label: 'Mediana', value: c.med - base.med, color: COL.mediana },
+            { label: 'Mean', value: c.m - base.m, color: COL.media },
+            { label: 'Median', value: c.med - base.med, color: COL.mediana },
             { label: 'σ', value: c.sd - base.sd, color: '#00695c' },
-            { label: 'RIC', value: c.ric - base.ric, color: COL.banda }
+            { label: 'IQR', value: c.ric - base.ric, color: COL.banda }
           ], { title: 'Sensitivity of each measure' })) +
           boxSvg(c, { dots: true }) +
           (atip.length
             ? warn('With this displacement, there are ' + atip.length + ' possible outlier: ' +
                 atip.map(function (x) { return nc(x, 2); }).join(', ') + '. The criterion used is ' +
-                K('Q_1-1{,}5\\,RIC') + ' and ' + K('Q_3+1{,}5\\,RIC') + '.')
-            : info('There are still no outliers based on the 1.5·RIC criterion. Keep going up the slider.')) +
-          info('Mean, standard deviation and travel are triggered; median and RIC are maintained. That is why they are called robust measures.');
+                K('Q_1-1.5\\,IQR') + ' and ' + K('Q_3+1.5\\,IQR') + '.')
+            : info('There are still no outliers based on the 1.5·IQR criterion. Keep going up the slider.')) +
+          info('The mean, standard deviation and range shoot up; the median and IQR stay the same. That is why they are called robust measures.');
       });
   };
 
   /* 6.6 cuantiles -------------------------------------------------- */
   R.cuantiles = function (node) {
     shell(node, 'Quartiles, deciles and percentiles',
-      'It moves the percentile and follows its position on the number line, the cumulative curve, and the box diagram.',
+      'Move the percentile and follow its position on the number line, the cumulative curve, and the box plot.',
       [dataField('d', 'Data', '3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 9, 10, 2', 3),
        { id: 'p', label: 'Percentile Pk', type: 'range', min: 1, max: 99, value: 25 }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a), p = +v.p;
-        var pos = (c.n - 1) * p / 100, i = Math.floor(pos);
-        var val = a[i] + (pos - i) * (a[Math.min(i + 1, c.n - 1)] - a[i]);
+        var pos = c.n * p / 100, entero = (c.n * p) % 100 === 0;
+        var val = c.q(p / 100);
+        var usados = entero ? [pos - 1, pos] : [Math.ceil(pos) - 1];
+        var lista = '<p class="mx-info"><b>Ordered data:</b> ' + a.map(function (x, j) {
+          var t = nc(x, 3);
+          return usados.indexOf(j) >= 0 ? '<mark class="ap-dato-sel">' + t + '</mark>' : t;
+        }).join(' · ') + '</p>';
+        var calculo = '<div class="mx-info"><b>How it is calculated.</b> Position ' +
+          K('\\dfrac{kN}{100}=\\dfrac{' + p + '\\cdot ' + c.n + '}{100}=' + kf(pos, 2)) + '. ' +
+          (entero ? 'It is a whole number: take the mean of the values in positions ' + pos + ' and ' + (pos + 1) + '.'
+                  : 'It is not a whole number: take the value in the next position, ' + Math.ceil(pos) + '.') +
+          ' ' + K('P_{' + p + '}=' + kf(val, 3)) + '</div>';
         var dentro = a.filter(function (x) { return x <= val; }).length;
         var tabla = '<table class="ap-tbl"><tbody>' +
           '<tr><td>' + K('P_{' + p + '}') + '</td><td><b>' + nc(val, 3) + '</b></td></tr>' +
           '<tr><td>' + K('Q_1 = P_{25}') + '</td><td>' + nc(c.q1, 3) + '</td></tr>' +
           '<tr><td>' + K('Q_2 = Me = P_{50}') + '</td><td>' + nc(c.med, 3) + '</td></tr>' +
           '<tr><td>' + K('Q_3 = P_{75}') + '</td><td>' + nc(c.q3, 3) + '</td></tr>' +
-          '<tr><td>' + K('RIC = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
+          '<tr><td>' + K('IQR = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
           '<tr><td>Data not greater than ' + K('P_{' + p + '}') + '</td><td>' + dentro + ' of ' + c.n + '</td></tr>' +
           '</tbody></table>';
-        return dotPlot(a, {
+        return calculo + lista + dotPlot(a, {
           marks: [{ value: val, kind: 'dia', color: COL.pk, legend: 'percentile chosen ' + K('P_{' + p + '} = ' + kf(val, 2)) }]
             .concat(marksFor(c)),
-          bands: [{ from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: '50 % centre (Q1 to Q3)' }],
+          bands: [{ from: c.q1, to: c.q3, color: COL.banda, text: 'IQR', legend: '50 % centre (Q1 to Q3)' }],
           title: 'Percentile position ' + p + ' on the data'
         }) +
           ogive(ogivePoints(c), {
+            step: true,
             mark: { x: val, pct: p, label: 'P' + p },
             title: 'Graphic reading of the percentile'
           }) +
@@ -1152,10 +1170,10 @@
             { label: 'Q₁', value: c.q1, color: COL.banda },
             { label: 'Me = Q₂', value: c.med, color: COL.mediana },
             { label: 'Q₃', value: c.q3, color: COL.banda },
-            { label: 'RIC', value: c.ric, color: '#90a4ae' }
+            { label: 'IQR', value: c.ric, color: '#90a4ae' }
           ], { title: 'Position values' })) +
           boxSvg(c, { dots: false }) +
-          info('In the cumulative curve you enter along the vertical axis with the percentage and exit along the horizontal axis with the value. The RIC contains 50% of the central data.');
+          info('In the cumulative curve you enter along the vertical axis with the percentage and exit along the horizontal axis with the value. The IQR contains 50% of the central data.');
       });
   };
 
@@ -1180,53 +1198,53 @@
           nc(q.bin.lo, 2) + ', ' + nc(q.bin.hi, 2) + ')</b>.</p>' +
           KD('P_{' + v.p + '}=' + kf(q.bin.lo, 3) + '+\\frac{' + kf(q.pos, 3) + '-' + kf(q.prev, 3) +
             '}{' + q.bin.f + '}\\cdot' + kf(q.bin.hi - q.bin.lo, 3) + '=' + kf(q.value, 3)) +
-          info('Interpolation is equivalent to traversing in a straight line the length of the curve accumulated within that class: it assumes that the data are evenly distributed. The result is an estimate.');
+          info('Interpolating means moving along the straight segment of the cumulative curve inside that class: it assumes that the data are evenly distributed. The result is an estimate.');
       });
   };
 
   /* 6.8 dispersión ------------------------------------------------- */
   R.dispersion = function (node) {
-    shell(node, 'Dispersion laboratory',
-      'Each segment measures the distance from a data point to the mean. Changes data and compares path, RIC and standard deviation.',
+    shell(node, 'Spread lab',
+      'Each segment measures the distance from a data point to the mean. Change the data and compare range, IQR and standard deviation.',
       [dataField('d', 'Data', '4, 5, 5, 6, 6, 6, 7, 7, 8, 9', 3),
-       { id: 'vista', label: 'View', type: 'select', options: ['Desviaciones', 'Dots and stripes', 'Compare measures'] }],
+       { id: 'vista', label: 'View', type: 'select', options: ['Desviaciones', 'Puntos y franjas', 'Comparar medidas'] }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a);
         var graf;
         if (v.vista === 'Desviaciones') graf = deviationPlot(a, c);
-        else if (v.vista === 'Dots and stripes') {
+        else if (v.vista === 'Puntos y franjas') {
           graf = dotPlot(a, {
             marks: marksFor(c),
             bands: [
-              { from: c.min, to: c.max, color: '#90a4ae', text: 'recorrido', legend: 'total Tour' },
-              { from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: '50 % central' },
-              { from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'media ± σ', legend: 'a standard deviation' }
+              { from: c.min, to: c.max, color: '#90a4ae', text: 'range', legend: 'total range' },
+              { from: c.q1, to: c.q3, color: COL.banda, text: 'IQR', legend: 'central 50%' },
+              { from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'mean ± σ', legend: 'a standard deviation' }
             ],
             title: 'Three Ways to Measure Dispersion'
           });
         } else {
           graf = compareBars([
-            { label: 'Recorrido', value: c.max - c.min, color: '#90a4ae' },
-            { label: 'RIC', value: c.ric, color: COL.banda },
+            { label: 'Range', value: c.max - c.min, color: '#90a4ae' },
+            { label: 'IQR', value: c.ric, color: COL.banda },
             { label: 'σ', value: c.sd, color: COL.media },
             { label: 'σ²', value: c.v, color: '#7b1fa2' }
-          ], { title: 'Magnitude of each scattering measure' });
+          ], { title: 'Size of each measure of spread' });
         }
         var tabla = '<table class="ap-tbl"><tbody>' +
-          '<tr><td>Tour</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
-          '<tr><td>' + K('RIC') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
+          '<tr><td>Range</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
+          '<tr><td>' + K('IQR') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
           '<tr><td>' + K('\\sigma^2') + '</td><td>' + nc(c.v, 3) + '</td></tr>' +
           '<tr><td>' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
           '<tr><td>' + K('CV') + '</td><td>' + (c.m ? nc(100 * c.sd / c.m, 2) + ' %' : 'undefined') + '</td></tr>' +
           '</tbody></table>';
         return graf +
-          (v.vista === 'Compare measures' ? tabla : split(tabla, compareBars([
-            { label: 'Recorrido', value: c.max - c.min, color: '#90a4ae' },
-            { label: 'RIC', value: c.ric, color: COL.banda },
+          (v.vista === 'Comparar medidas' ? tabla : split(tabla, compareBars([
+            { label: 'Range', value: c.max - c.min, color: '#90a4ae' },
+            { label: 'IQR', value: c.ric, color: COL.banda },
             { label: 'σ', value: c.sd, color: COL.media },
             { label: 'σ²', value: c.v, color: '#7b1fa2' }
-          ], { title: 'Magnitude of each measure' }))) +
-          info('The path uses only the extremes; the RIC ignores the outer half; the variance and standard deviation use all data, weighing more the far ones because the deviations are squared.');
+          ], { title: 'Size of each measure' }))) +
+          info('The range uses only the extremes; the IQR ignores the outer half; the variance and standard deviation use all data, weighing more the far ones because the deviations are squared.');
       });
   };
 
@@ -1235,7 +1253,7 @@
     shell(node, 'Central Interval',
       'Move the number of standard deviations and count how much data falls within the range.',
       [dataField('d', 'Data', '43,47,48,49,50,50,51,52,52,53,54,55,55,56,57', 3),
-       { id: 'k', label: 'Typical deviations k', type: 'range', min: 0.5, max: 3, step: 0.5, value: 1 }],
+       { id: 'k', label: 'Standard deviations k', type: 'range', min: 0.5, max: 3, step: 0.5, value: 1 }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a), k = +v.k;
         if (c.sd === 0) throw Error('The standard deviation is zero: all data are equal.');
@@ -1244,7 +1262,7 @@
         var ref = { '1': 68, '2': 95, '3': 99.7 }[String(k)];
         return dotPlot(a, {
           marks: marksFor(c),
-          bands: [{ from: lo, to: hi, color: COL.banda, text: 'media ± ' + nc(k, 1) + 'σ', legend: 'central Interval' }],
+          bands: [{ from: lo, to: hi, color: COL.banda, text: 'mean ± ' + nc(k, 1) + 'σ', legend: 'central interval' }],
           title: 'Data within the central range'
         }) +
           KD('[\\bar x-' + kf(k, 1) + '\\sigma,\\;\\bar x+' + kf(k, 1) + '\\sigma]=[' + kf(lo, 2) + ',\\;' + kf(hi, 2) + ']') +
@@ -1261,7 +1279,7 @@
 
   /* 6.10 regla empírica -------------------------------------------- */
   R.empirica = function (node) {
-    shell(node, 'Empirical Rule 68  95  99,7',
+    shell(node, 'Empirical Rule 68–95–99.7',
       'Compare the actual percentage of your data within one, two, and three standard deviations to that of a roughly normal distribution.',
       [dataField('d', 'Data', '43,47,48,49,50,50,51,52,52,53,54,55,55,56,57', 4)],
       function (v) {
@@ -1281,11 +1299,11 @@
         var bandas = [3, 2, 1].map(function (j) {
           return {
             from: c.m - j * c.sd, to: c.m + j * c.sd, color: COL.banda,
-            text: j + 'σ', legend: 'strip of ' + j + ' deviation' + (j > 1 ? 'es' : '') + ' typical' + (j > 1 ? 's' : '')
+            text: j + 'σ', legend: 'band of ' + j + (j > 1 ? ' standard deviations' : ' standard deviation')
           };
         });
         return dotPlot(a, {
-          marks: [{ value: c.m, kind: 'tri', color: COL.media, mean: true, legend: 'media ' + K('\\bar x = ' + kf(c.m, 3)) }],
+          marks: [{ value: c.m, kind: 'tri', color: COL.media, mean: true, legend: 'mean ' + K('\\bar x = ' + kf(c.m, 3)) }],
           bands: bandas,
           title: 'One, two and three standard deviations'
         }) +
@@ -1297,20 +1315,20 @@
             { label: '±3σ real', value: reales[2], color: COL.dato },
             { label: '±3σ normal', value: 99.7, color: COL.media }
           ], { title: 'Real versus normal', unit: ' %' })) +
-          warn('The differences do not involve miscalculation. Rule 68  95  99.7 is only expected in approximately normal distributions with sufficient data.');
+          warn('The differences do not involve miscalculation. Rule 68–95–99.7 is only expected in approximately normal distributions with sufficient data.');
       });
   };
 
   /* 6.11 tipificación --------------------------------------------- */
   R.tipificacion = function (node) {
-    shell(node, 'Score typifier',
-      'Enter data and a value. The applet places that value on both the original scale and the typified scale.',
+    shell(node, 'Score standardiser',
+      'Enter data and a value. The applet places that value on both the original scale and the standardised scale.',
       [dataField('d', 'Data', '58,62,65,67,70,70,71,73,75,78,82', 3),
-       { id: 'x', label: 'Value that is typified', type: 'text', value: '82' }],
+       { id: 'x', label: 'Value to standardise', type: 'text', value: '82' }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a), x = Number(String(v.x).replace(',', '.'));
-        if (!Number.isFinite(x)) throw Error('Enter a numeric value in the field of the typified value.');
-        if (c.sd === 0) throw Error('The standard deviation is zero: all data are equal and cannot be typed.');
+        if (!Number.isFinite(x)) throw Error('Enter a numeric value in the field for the value to standardise.');
+        if (c.sd === 0) throw Error('The standard deviation is zero: all data are equal and cannot be standardised.');
         var z = (x - c.m) / c.sd;
         var zs = a.map(function (q) { return (q - c.m) / c.sd; });
         var cz = S.calc(zs.slice().sort(function (p, q) { return p - q; }));
@@ -1318,31 +1336,31 @@
         return zScale(c, x) +
           KD('z=\\frac{x-\\bar x}{\\sigma}=\\frac{' + kf(x, 3) + '-' + kf(c.m, 3) + '}{' + kf(c.sd, 3) + '}=' + kf(z, 3)) +
           ok('The value is ' + K(kf(Math.abs(z), 3)) + ' standard deviations <b>' +
-            (z > 0 ? 'above' : z < 0 ? 'below' : 'exactly in') + '</b> of the average. ' +
-            'Exceed or equal to ' + por + ' of the ' + c.n + ' data points.') +
+            (z > 0 ? 'above' : z < 0 ? 'below' : 'exactly in') + '</b> of the mean. ' +
+            'Greater than or equal to ' + por + ' of the ' + c.n + ' data points.') +
           dotPlot(zs.slice().sort(function (p, q) { return p - q; }), {
-            marks: [{ value: z, kind: 'dia', color: COL.moda, legend: 'typified value ' + K('z = ' + kf(z, 2)) }],
-            title: 'Typed distribution', height: 170
+            marks: [{ value: z, kind: 'dia', color: COL.moda, legend: 'standardised value ' + K('z = ' + kf(z, 2)) }],
+            title: 'Standardised distribution', height: 170
           }) +
           ('<table class="ap-tbl"><tbody>' +
             '<tr><td>' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
             '<tr><td>' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
             '<tr><td>' + K('x') + '</td><td>' + nc(x, 3) + '</td></tr>' +
             '<tr><td>' + K('z') + '</td><td><b>' + nc(z, 3) + '</b></td></tr>' +
-            '<tr><td>The average of z</td><td>' + nc(cz.m, 6) + '</td></tr>' +
+            '<tr><td>Mean of the z-scores</td><td>' + nc(cz.m, 6) + '</td></tr>' +
             '<tr><td>Standard deviation of z</td><td>' + nc(cz.sd, 6) + '</td></tr>' +
             '</tbody></table>') +
-          info('Type shift and rescale: the distribution retains its shape, but its mean becomes 0 and its standard deviation becomes 1. Thus, values of different variables can be compared.');
+          info('Standardising shifts and rescales: the distribution retains its shape, but its mean becomes 0 and its standard deviation becomes 1. Thus, values of different variables can be compared.');
       });
   };
 
   /* 6.12 galería de gráficos --------------------------------------- */
   R.graficas = function (node) {
-    shell(node, 'Graphics Gallery',
-      'Change the chart type for the same data. Bars and sectors use the values as is; histogram and polygon group them into classes, and only then does the slider intervene.',
+    shell(node, 'Graph gallery',
+      'Change the chart type for the same data. Bar and pie charts use the values as is; histogram and polygon group them into classes, and only then does the slider intervene.',
       [dataField('d', 'Data', '0,2,8,5,3,9,1,4,0,2,0,6,2,5,4,0,1,2,3,2,3,4,2,3,2,7,2,1,2,0', 4),
        { id: 'tipo', label: 'Graphic', type: 'select', value: 'Barras',
-         options: ['Barras', 'Sectores', 'Histograma', 'Histogram and polygon', 'Box and mustaches', 'Puntos'] },
+         options: ['Barras', 'Sectores', 'Histograma', 'Histograma y polígono', 'Caja y bigotes', 'Puntos'] },
        { id: 'k', label: 'Classes (histogram only)', type: 'range', min: 2, max: 12, value: 6,
          enabledWhen: function (v) { return v.tipo.indexOf('Histograma') === 0; },
          offNote: 'The number of classes only intervenes in histograms.' }],
@@ -1355,17 +1373,17 @@
           graf = barChart(xs, vals, { title: 'Bar Chart', ylab: 'absolute frequency' });
           nota = 'In a bar chart the columns are separated because each value is isolated.';
         } else if (v.tipo === 'Sectores') {
-          graf = pie(xs, vals, { title: 'Diagram of sectors' });
+          graf = pie(xs, vals, { title: 'Pie chart' });
           nota = 'The sectors show the percentage distribution. Many categories are no longer legible.';
-        } else if (v.tipo === 'Box and mustaches') {
+        } else if (v.tipo === 'Caja y bigotes') {
           graf = boxSvg(c, { dots: true });
-          nota = 'The box diagram summarizes position and dispersion, and points out possible outliers.';
+          nota = 'The box plot summarizes position and dispersion, and points out possible outliers.';
         } else if (v.tipo === 'Puntos') {
-          graf = dotPlot(a, { marks: marksFor(c), title: 'Point diagram' });
-          nota = 'The dot diagram preserves all the data: useful with few values.';
+          graf = dotPlot(a, { marks: marksFor(c), title: 'Dot plot' });
+          nota = 'The dot plot preserves all the data: useful with few values.';
         } else {
           graf = histogram(grouped(a, +v.k), v.tipo.indexOf('polígono') >= 0);
-          nota = 'Height represents frequency density: if the amplitudes were different, the areas  not the heights  would be proportional to the frequencies.';
+          nota = 'Height represents frequency density: if the class widths were different, the areas — not the heights — would be proportional to the frequencies.';
         }
         return graf + info(nota) +
           split(freqTable(c, -1), '<table class="ap-tbl"><tbody>' +
@@ -1379,8 +1397,8 @@
 
   /* 6.13 diagrama de caja ------------------------------------------ */
   R.boxplot = function (node) {
-    shell(node, 'Box and mustache diagram',
-      'The box contains 50% center, the red line is the median and the orange triangle the mean. Activate the point cloud to see where each piece comes from.',
+    shell(node, 'Box plot',
+      'The box contains the central 50%, the red line is the median and the orange triangle the mean. Activate the point cloud to see where each piece comes from.',
       [dataField('d', 'Data', '37,38,38,39,39,39,39,40,40,40,40,40,40,41,41,41,41,41,41,41,41,41,42,42,42,42,42,42,43,43,43,43,44,44', 4),
        { id: 'dots', label: 'Show data', type: 'check', value: true }],
       function (v) {
@@ -1392,17 +1410,17 @@
           '<tr><td>' + K('Me = Q_2') + '</td><td>' + nc(c.med, 2) + '</td></tr>' +
           '<tr><td>' + K('Q_3') + '</td><td>' + nc(c.q3, 2) + '</td></tr>' +
           '<tr><td>Maximum</td><td>' + nc(c.max, 2) + '</td></tr>' +
-          '<tr><td>' + K('RIC') + '</td><td>' + nc(c.ric, 2) + '</td></tr>' +
+          '<tr><td>' + K('IQR') + '</td><td>' + nc(c.ric, 2) + '</td></tr>' +
           '<tr><td>' + K('\\bar x') + '</td><td>' + nc(c.m, 2) + '</td></tr>' +
           '</tbody></table>';
         return boxSvg(c, { dots: !!v.dots }) +
           split(tabla, compareBars([
-            { label: 'Recorrido', value: c.max - c.min, color: '#90a4ae' },
-            { label: 'RIC', value: c.ric, color: COL.banda },
+            { label: 'Range', value: c.max - c.min, color: '#90a4ae' },
+            { label: 'IQR', value: c.ric, color: COL.banda },
             { label: 'σ', value: c.sd, color: COL.media }
           ], { title: 'Dispersion' })) +
-          info('Atypical criteria: less than ' + K('Q_1-1{,}5\\,RIC=' + kf(f1, 2)) +
-            ' or greater than ' + K('Q_3+1{,}5\\,RIC=' + kf(f2, 2)) + '.') +
+          info('Outlier criterion: less than ' + K('Q_1-1.5\\,IQR=' + kf(f1, 2)) +
+            ' or greater than ' + K('Q_3+1.5\\,IQR=' + kf(f2, 2)) + '.') +
           warn('“Possible outlier” does not mean false data. It can be a mistake, an exceptional case or the most interesting observation of the study. It has to be investigated, not erased.');
       });
   };
@@ -1413,7 +1431,7 @@
       'All parameters at once, with the representation you choose. Use it to check work done on paper.',
       [dataField('d', 'Data', '2, 0, 3, 4, 0, 1, 2, 3, 0, 2, 4, 0', 4),
        { id: 'vista', label: 'Representation', type: 'select',
-         options: ['Puntos', 'Barras', 'Box and mustaches', 'Acumulada', 'Histograma'] },
+         options: ['Puntos', 'Barras', 'Caja y bigotes', 'Acumulada', 'Histograma'] },
        { id: 'k', label: 'Classes (histogram only)', type: 'range', min: 2, max: 12, value: 5,
          enabledWhen: function (v) { return v.vista === 'Histograma'; },
          offNote: 'The number of classes only intervenes in the histogram.' }],
@@ -1421,11 +1439,11 @@
         var a = S.datos(v.d), c = S.calc(a);
         var xs = Object.keys(c.f).map(Number).sort(function (p, q) { return p - q; });
         var graf;
-        if (v.vista === 'Puntos') graf = dotPlot(a, { marks: marksFor(c), title: 'Point diagram' });
+        if (v.vista === 'Puntos') graf = dotPlot(a, { marks: marksFor(c), title: 'Dot plot' });
         else if (v.vista === 'Barras') graf = barChart(xs, xs.map(function (x) { return c.f[x]; }),
-          { title: 'Absolute frequencies', ylab: 'frecuencia' });
-        else if (v.vista === 'Box and mustaches') graf = boxSvg(c, { dots: true });
-        else if (v.vista === 'Acumulada') graf = ogive(ogivePoints(c), { title: 'Cumulative frequencies' });
+          { title: 'Absolute frequencies', ylab: 'frequency' });
+        else if (v.vista === 'Caja y bigotes') graf = boxSvg(c, { dots: true });
+        else if (v.vista === 'Acumulada') graf = ogive(ogivePoints(c), { step: true, title: 'Cumulative frequencies' });
         else graf = histogram(grouped(a, +v.k), true);
         return graf + split(freqTable(c, -1), resumenTabla(c)) +
           info('Change the representation with the same data set: each graph answers a different question about the same distribution.');
@@ -1435,18 +1453,17 @@
   /* 6.15 entrenador ----------------------------------------------- */
   R.entrenador = function (node) {
     node.classList.add('applet');
-    node.innerHTML = '<h4 class="mx-title">Applet · Statistics Coach</h4>' +
+    node.innerHTML = '<h4 class="mx-title">Applet · Statistics trainer</h4>' +
       '<div class="mx-instr">Calculate the requested measure on paper and write the result. A rounding error of 0.01 is allowed. When checking, the representation with the solution appears.</div>' +
       '<div class="mx-inputs">' +
       '<label class="mx-field"><span>Measure</span><select class="mx-in">' +
-      '<option>Mean</option><option>Median</option><option>Mode</option>' +
-      '<option>Standard deviation</option><option>RIC</option><option>Tour</option></select></label>' +
+      '<option value="Media">Mean</option><option value="Mediana">Median</option><option value="Moda">Mode</option><option value="Desviación típica">Standard deviation</option><option value="RIC">IQR</option><option value="Recorrido">Range</option></select></label>' +
       '<label class="mx-field"><span>Set size</span>' +
       '<select class="mx-in" data-n><option>7</option><option>9</option><option>12</option></select></label>' +
       '<label class="mx-field"><span>Response</span><input class="mx-in" type="text" inputmode="decimal"></label>' +
       '<button class="mx-btn" type="button">Check</button>' +
       '<button class="mx-btn mx-sec" type="button">Other exercise</button>' +
-      '<span class="ap-score" data-score>Hits: 0 of 0</span>' +
+      '<span class="ap-score" data-score>Correct answers: 0 of 0</span>' +
       '</div><div class="mx-out ap-out"></div>';
 
     var sel = node.querySelector('select');
@@ -1455,7 +1472,12 @@
     var btn = node.querySelectorAll('button');
     var out = node.querySelector('.mx-out');
     var score = node.querySelector('[data-score]');
-    var actual, bien = 0, total = 0;
+    var actual, bien = 0, total = 0, corregido = false;
+
+    function nombreMedida() {
+      var t = sel.options[sel.selectedIndex].text;
+      return /^(RIC|IQR)$/.test(t) ? t : t.toLowerCase();
+    }
 
     function objetivo(c) {
       return sel.value === 'Media' ? c.m
@@ -1467,50 +1489,58 @@
     }
 
     function nuevo() {
-      var n = +selN.value, a = [];
-      for (var i = 0; i < n; i++) a.push(Math.floor(Math.random() * 11));
-      a.sort(function (x, y) { return x - y; });
-      actual = { a: a, c: S.calc(a) };
+      var n = +selN.value, a, c, modaPedida = sel.selectedIndex === 2;
+      do {
+        a = [];
+        for (var i = 0; i < n; i++) a.push(Math.floor(Math.random() * 11));
+        a.sort(function (x, y) { return x - y; });
+        c = S.calc(a);
+      } while (modaPedida && c.mo.length !== 1);
+      actual = { a: a, c: c };
+      corregido = false;
       inp.value = '';
       out.innerHTML = '<p><b>Data:</b> <span class="mx-mono">' + a.join(', ') + '</span></p>' +
-        info('Calculate ' + sel.value.toLowerCase() + ' and write the result. An error of 0.01 is allowed.');
+        info('Calculate the ' + nombreMedida() + ' and write the result. An error of 0.01 is allowed.');
       S.tex(out);
     }
 
     function comprobar() {
       if (!actual) return;
-      var x = Number(String(inp.value).replace(',', '.'));
+      var x = String(inp.value).trim() === '' ? NaN : Number(String(inp.value).replace(',', '.'));
+      if (!Number.isFinite(x)) {
+        out.innerHTML = '<p><b>Data:</b> <span class="mx-mono">' + actual.a.join(', ') + '</span></p>' +
+          bad('Type your result first (for example 6.5), then press Check.');
+        S.tex(out);
+        return;
+      }
       var target = objetivo(actual.c);
-      total++;
       var acierto = Number.isFinite(x) && Math.abs(x - target) <= 0.01;
-      if (acierto) bien++;
-      score.textContent = 'Hits: ' + bien + ' of ' + total;
+      if (!corregido && Number.isFinite(x)) { total++; if (acierto) bien++; corregido = true; }
+      score.textContent = 'Correct answers: ' + bien + ' of ' + total;
       var c = actual.c;
       out.innerHTML = '<p><b>Data:</b> <span class="mx-mono">' + actual.a.join(', ') + '</span></p>' +
-        (!Number.isFinite(x)
-          ? bad('Write a number. The right value was ' + nc(target, 3) + '.')
-          : acierto
-            ? ok('That\'s right: ' + sel.value.toLowerCase() + ' = ' + nc(target, 3) + '.')
+        (acierto
+            ? ok('That\'s right: ' + nombreMedida() + ' = ' + nc(target, 3) + '.')
             : bad('It doesn\'t match. Your answer: ' + nc(x, 3) + '. The right value is ' + nc(target, 3) + '.')) +
         dotPlot(actual.a, {
           marks: marksFor(c).concat(
             sel.value === 'RIC' || sel.value === 'Recorrido' ? [] : []),
           bands: sel.value === 'RIC'
-            ? [{ from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: 'from Q1 to Q3' }]
+            ? [{ from: c.q1, to: c.q3, color: COL.banda, text: 'IQR', legend: 'from Q1 to Q3' }]
             : sel.value === 'Recorrido'
-              ? [{ from: c.min, to: c.max, color: '#90a4ae', text: 'recorrido', legend: 'from minimum to maximum' }]
-              : sel.value === 'Standard deviation'
-                ? [{ from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'media ± σ', legend: 'a standard deviation' }]
+              ? [{ from: c.min, to: c.max, color: '#90a4ae', text: 'range', legend: 'from minimum to maximum' }]
+              : sel.value === 'Desviación típica'
+                ? [{ from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'mean ± σ', legend: 'a standard deviation' }]
                 : [],
           title: 'Represented solution'
         }) +
         '<table class="ap-tbl"><tbody>' +
         '<tr><td>' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
         '<tr><td>Me</td><td>' + nc(c.med, 3) + '</td></tr>' +
-        '<tr><td>Mo</td><td>' + c.mo.map(function (z) { return nc(z, 2); }).join('; ') + '</td></tr>' +
+        '<tr><td>Mo</td><td>' + (c.mo.map(function (z) { return nc(z, 2); }).join('; ') || '—') + '</td></tr>' +
         '<tr><td>' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
-        '<tr><td>' + K('RIC') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
-        '<tr><td>Tour</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
+        '<tr><td>' + K('IQR') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
+        '<tr><td>Range</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
         '</tbody></table>';
       S.tex(out);
     }
@@ -1539,10 +1569,10 @@
       row('Core <code>window.EST1</code>', 'activo', !!window.EST1) +
       row('Display module', S.extra ? 'cargado' : 'ausente', !!S.extra) +
       row('KaTeX Local', window.katex ? 'cargado' : 'ausente', !!window.katex) +
-      row('Applets', Object.keys(R).length + (missing.length ? ' · faltan: ' + missing.join(', ') : ''), !missing.length) +
-      row('Average of 0, 1, 2, 3', nc(c.m, 1), Math.abs(c.m - 1.5) < 1e-12) +
+      row('Registered applets', Object.keys(R).length + (missing.length ? ' · missing: ' + missing.join(', ') : ''), !missing.length) +
+      row('Mean of 0, 1, 2, 3', nc(c.m, 1), Math.abs(c.m - 1.5) < 1e-12) +
       row('Standard deviation', nc(c.sd, 6), Math.abs(c.sd - Math.sqrt(1.25)) < 1e-9) +
-      row('Quartile', 'Q1 = ' + nc(c.q1, 2) + ', Q3 = ' + nc(c.q3, 2), Number.isFinite(c.q1) && Number.isFinite(c.q3)) +
+      row('Quartiles', 'Q1 = ' + nc(c.q1, 2) + ', Q3 = ' + nc(c.q3, 2), Number.isFinite(c.q1) && Number.isFinite(c.q3)) +
       '</tbody></table><p class="mx-mono" data-est-count>counting applets...</p>';
     setTimeout(function () {
       var a = document.querySelectorAll('[data-applet-est1]').length;
@@ -1550,7 +1580,7 @@
       var g = document.querySelectorAll('.ap-fig svg').length;
       var e = node.querySelector('[data-est-count]');
       if (!e) return;
-      e.textContent = 'applets on the page: ' + a + ', montados: ' + b + (a === b ? ' ✓' : ' ✗') +
+      e.textContent = 'applets on the page: ' + a + ', mounted: ' + b + (a === b ? ' ✓' : ' ✗') +
         ' · drawn graphics: ' + g;
       e.style.color = a === b ? '#1b5e20' : '#b71c1c';
       e.style.fontWeight = '600';

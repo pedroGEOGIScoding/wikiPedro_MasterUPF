@@ -22,6 +22,11 @@
       PCT = S.PCT, enPct = S.enPct, positivo = S.positivo, sig = S.sig, cifras = S.cifras,
       par = S.par, parT = S.parT, zNivel = S.zNivel, campoNivel = S.campoNivel,
       recta = S.recta, ver = S.ver;
+  /* «=» si el valor mostrado es exacto; «≈» solo si está redondeado */
+  function ig(x, d) {
+    var p = Math.pow(10, d === undefined ? 4 : d);
+    return Math.abs(x * p - Math.round(x * p)) < 1e-7 * Math.max(1, Math.abs(x)) ? '=' : '\\approx ';
+  }
 
   var COLN = ['#2e7d32', '#1a6fc4', '#8e24aa'];
 
@@ -57,8 +62,8 @@
         var et = Math.sqrt(p * q / n), E = z * et;
         var h = pasos(L.concat([
           t('Valor crítico: ', 'Valor crític: ', 'Critical value: ') + K('z_{\\alpha/2}=' + k(z, 3)),
-          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K('\\sqrt{\\dfrac{\\hat p\\,\\hat q}{n}}=\\sqrt{\\dfrac{' + P + '\\cdot ' + Q + '}{' + n + '}}\\approx ' + k(et, 4)),
-          t('Error máximo: ', 'Error màxim: ', 'Maximum error: ') + K('E=' + k(z, 3) + '\\cdot ' + k(et, 4) + '\\approx ' + k(E, 4)),
+          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K('\\sqrt{\\dfrac{\\hat p\\,\\hat q}{n}}=\\sqrt{\\dfrac{' + P + '\\cdot ' + Q + '}{' + n + '}}' + ig(et, 4) + k(et, 4)),
+          t('Error máximo: ', 'Error màxim: ', 'Maximum error: ') + K('E=' + k(z, 3) + '\\cdot ' + k(et, 4) + '' + ig(E, 4) + k(E, 4)),
           t('Intervalo: ', 'Interval: ', 'Interval: ') + K('(\\hat p-E;\\ \\hat p+E)\\approx ' + parT(p - E, p + E, 4))
         ]));
         h += resultado(par(p - E, p + E, 4), t('entre el ', 'entre el ', 'between ') + nu(100 * (p - E), 2) + PCT + t(' y el ', ' i el ', ' and ') + nu(100 * (p + E), 2) + PCT);
@@ -95,7 +100,7 @@
         if (!(p > 0 && p < 1)) throw Error(t('La proporción previa debe estar entre 0 y 1.', 'La proporció prèvia ha d’estar entre 0 i 1.', 'The previous proportion must be between 0 and 1.'));
         var lim = z * z * p * (1 - p) / (e * e), n = Math.ceil(lim - 1e-9);
         var h = pasos([
-          K('n\\ge\\dfrac{z_{\\alpha/2}^2\\,\\hat p\\,\\hat q}{E^2}=\\dfrac{' + k(z, 3) + '^2\\cdot ' + k(p, 4) + '\\cdot ' + k(1 - p, 4) + '}{' + k(e, 4) + '^2}\\approx ' + k(lim, 2)),
+          K('n\\ge\\dfrac{z_{\\alpha/2}^2\\,\\hat p\\,\\hat q}{E^2}=\\dfrac{' + k(z, 3) + '^2\\cdot ' + k(p, 4) + '\\cdot ' + k(1 - p, 4) + '}{' + k(e, 4) + '^2}' + ig(lim, 2) + k(lim, 2)),
           t('Se redondea hacia arriba.', 'S’arrodoneix cap amunt.', 'Round up.')
         ]);
         h += resultado(String(n), t('personas como mínimo', 'persones com a mínim', 'people at least'));
@@ -122,7 +127,7 @@
         var n = Number(v.n), z = zNivel(Number(v.niv));
         var f = function (m) { return 100 * z * 0.5 / Math.sqrt(m); };
         var h = resultado('±' + nu(f(n), 2), t('puntos porcentuales como máximo', 'punts percentuals com a màxim', 'percentage points at most'));
-        h += KD('E=\\dfrac{z_{\\alpha/2}}{2\\sqrt n}=\\dfrac{' + k(z, 3) + '}{2\\sqrt{' + n + '}}\\approx ' + k(f(n) / 100, 4));
+        h += KD('E=\\dfrac{z_{\\alpha/2}}{2\\sqrt n}=\\dfrac{' + k(z, 3) + '}{2\\sqrt{' + n + '}}' + ig(f(n) / 100, 4) + k(f(n) / 100, 4));
         h += curva({ f: f, x0: 100, x1: 5000, H: 240, ticks: [{ x: n, l: 'n = ' + n, linea: true, w: 700 }].concat([100, 1000, 2500, 5000].filter(function (m) { return Math.abs(m - n) > 350; }).map(function (m) { return { x: m, l: String(m) }; })),
           alt: t('Margen de error según el tamaño de la muestra', 'Marge d’error segons la mida de la mostra', 'Margin of error against sample size') });
         h += tabla(['$n$', t('Margen (puntos)', 'Marge (punts)', 'Margin (points)')], [100, 400, 1000, 2500, 10000].map(function (m) { return [String(m), '±' + nu(f(m), 2)]; }));
@@ -165,8 +170,8 @@
         var o = datosDos(v), d = Math.max(2, cifras(o.E) + 1), lo = o.d - o.E, hi = o.d + o.E;
         var h = pasos([
           K('\\bar x_1-\\bar x_2=' + k(o.x1, 4) + '-' + k(o.x2, 4) + '=' + k(o.d, 4)),
-          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K('\\sqrt{\\dfrac{\\sigma_1^2}{n_1}+\\dfrac{\\sigma_2^2}{n_2}}=\\sqrt{\\dfrac{' + k(o.s1, 4) + '^2}{' + o.n1 + '}+\\dfrac{' + k(o.s2, 4) + '^2}{' + o.n2 + '}}\\approx ' + sig(o.et)),
-          t('Error máximo: ', 'Error màxim: ', 'Maximum error: ') + K('E=' + k(o.z, 3) + '\\cdot ' + sig(o.et) + '\\approx ' + k(o.E, d)),
+          t('Error típico: ', 'Error típic: ', 'Standard error: ') + K('\\sqrt{\\dfrac{\\sigma_1^2}{n_1}+\\dfrac{\\sigma_2^2}{n_2}}=\\sqrt{\\dfrac{' + k(o.s1, 4) + '^2}{' + o.n1 + '}+\\dfrac{' + k(o.s2, 4) + '^2}{' + o.n2 + '}}' + ig(o.et, Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(Math.abs(o.et) || 1))))) + sig(o.et)),
+          t('Error máximo: ', 'Error màxim: ', 'Maximum error: ') + K('E=' + k(o.z, 3) + '\\cdot ' + sig(o.et) + '' + ig(o.E, d) + k(o.E, d)),
           t('Intervalo: ', 'Interval: ', 'Interval: ') + K(parT(lo, hi, d))
         ]);
         h += resultado(par(lo, hi, d), t('intervalo para μ1 − μ2 al ', 'interval per a μ1 − μ2 al ', 'interval for μ1 − μ2 at ') + enPct(o.conf));
@@ -205,7 +210,7 @@
         h += tabla([t('Pregunta', 'Pregunta', 'Question'), t('Respuesta', 'Resposta', 'Answer')], [
           [t('¿Se solapan los dos intervalos?', 'Se superposen els dos intervals?', 'Do the two intervals overlap?'), solapan ? t('Sí', 'Sí', 'Yes') : t('No', 'No', 'No')],
           [t('¿Contiene el 0 el intervalo de la diferencia?', 'L’interval de la diferència conté el 0?', 'Does the difference interval contain 0?'), cero ? t('Sí', 'Sí', 'Yes') : t('No', 'No', 'No')]]);
-        h += KD('E_1+E_2\\approx ' + k(E1 + E2, d) + '\\qquad\\text{' + t('frente a', 'davant de', 'versus') + '}\\qquad E\\approx ' + k(o.E, d));
+        h += KD('E_1+E_2' + ig(E1 + E2, d) + k(E1 + E2, d) + '\\qquad\\text{' + t('frente a', 'davant de', 'versus') + '}\\qquad E' + ig(o.E, d) + k(o.E, d));
         h += (solapan && !cero)
           ? aviso(t('Mirando el solapamiento dirías que no hay diferencia, y te equivocarías: el intervalo de la diferencia no contiene el 0.', 'Mirant la superposició diries que no hi ha diferència, i t’equivocaries: l’interval de la diferència no conté el 0.', 'Looking at the overlap you would say there is no difference, and you would be wrong: the difference interval does not contain 0.'))
           : nota(t('La conclusión se toma siempre con el intervalo de la diferencia.', 'La conclusió es treu sempre amb l’interval de la diferència.', 'The conclusion is always drawn from the difference interval.'));
@@ -225,7 +230,7 @@
         var lim = z * z * (s1 * s1 + s2 * s2) / (e * e);
         if (lim > 1e9) throw Error(t('El tamaño sale desorbitado: revisa los datos.', 'La mida surt desorbitada: revisa les dades.', 'The size is huge: check the data.'));
         var n = Math.max(1, Math.ceil(lim - 1e-9));
-        return KD('n\\ge\\dfrac{z_{\\alpha/2}^2\\left(\\sigma_1^2+\\sigma_2^2\\right)}{E^2}=\\dfrac{' + k(z, 3) + '^2\\left(' + k(s1, 4) + '^2+' + k(s2, 4) + '^2\\right)}{' + k(e, 4) + '^2}\\approx ' + k(lim, 2)) +
+        return KD('n\\ge\\dfrac{z_{\\alpha/2}^2\\left(\\sigma_1^2+\\sigma_2^2\\right)}{E^2}=\\dfrac{' + k(z, 3) + '^2\\left(' + k(s1, 4) + '^2+' + k(s2, 4) + '^2\\right)}{' + k(e, 4) + '^2}' + ig(lim, 2) + k(lim, 2)) +
           resultado(String(n), t('individuos en cada muestra', 'individus a cada mostra', 'individuals in each sample'));
       });
   };
@@ -271,7 +276,7 @@
         return { enun: t('La desviación típica de ' + C[3] + ' es ' + s + ' ' + C[1] + '. En una muestra aleatoria de ' + n + ' casos la media es ' + xm + ' ' + C[1] + '. Halla el intervalo de confianza al ' + lbl(c) + ' para la media.',
                          'La desviació típica de ' + C[3] + ' és ' + s + ' ' + C[1] + '. En una mostra aleatòria de ' + n + ' casos la mitjana és ' + xm + ' ' + C[1] + '. Troba l’interval de confiança al ' + lbl(c) + ' per a la mitjana.',
                          'The standard deviation of ' + C[3] + ' is ' + s + ' ' + C[1] + '. In a random sample of ' + n + ' cases the mean is ' + xm + ' ' + C[1] + '. Find the ' + lbl(c) + ' confidence interval for the mean.'),
-          pas: [K('z_{\\alpha/2}=' + k(z, 3)), K('E=' + k(z, 3) + '\\cdot\\dfrac{' + s + '}{\\sqrt{' + n + '}}\\approx ' + k(E, d)), K('IC=' + parT(xm - E, xm + E, d))],
+          pas: [K('z_{\\alpha/2}=' + k(z, 3)), K('E=' + k(z, 3) + '\\cdot\\dfrac{' + s + '}{\\sqrt{' + n + '}}' + ig(E, d) + k(E, d)), K('IC=' + parT(xm - E, xm + E, d))],
           res: par(xm - E, xm + E, d), lab: t('intervalo', 'interval', 'interval') };
       },
       prop: function (r) {
@@ -281,8 +286,8 @@
         return { enun: t('De ' + n + ' personas elegidas al azar, ' + x + ' declaran que ' + que + '. Halla el intervalo de confianza al ' + lbl(c) + ' para la proporción.',
                          'De ' + n + ' persones triades a l’atzar, ' + x + ' declaren que ' + que + '. Troba l’interval de confiança al ' + lbl(c) + ' per a la proporció.',
                          'Out of ' + n + ' people chosen at random, ' + x + ' say they ' + que + '. Find the ' + lbl(c) + ' confidence interval for the proportion.'),
-          pas: [K('\\hat p=\\dfrac{' + x + '}{' + n + '}\\approx ' + k(p, 4)), t('Condiciones: ', 'Condicions: ', 'Conditions: ') + K('n\\hat p=' + x + '>5,\\ n\\hat q=' + (n - x) + '>5'),
-                K('E=' + k(z, 3) + '\\sqrt{\\dfrac{' + k(p, 4) + '\\cdot ' + k(1 - p, 4) + '}{' + n + '}}\\approx ' + k(E, 4)), K('IC=' + parT(p - E, p + E, 4))],
+          pas: [K('\\hat p=\\dfrac{' + x + '}{' + n + '}' + ig(p, 4) + k(p, 4)), t('Condiciones: ', 'Condicions: ', 'Conditions: ') + K('n\\hat p=' + x + '>5,\\ n\\hat q=' + (n - x) + '>5'),
+                K('E=' + k(z, 3) + '\\sqrt{\\dfrac{' + k(p, 4) + '\\cdot ' + k(1 - p, 4) + '}{' + n + '}}' + ig(E, 4) + k(E, 4)), K('IC=' + parT(p - E, p + E, 4))],
           res: par(p - E, p + E, 4), lab: t('intervalo', 'interval', 'interval') };
       },
       tmed: function (r) {
@@ -290,7 +295,7 @@
         return { enun: t('Una variable tiene σ = ' + s + '. ¿Qué tamaño mínimo de muestra garantiza un error máximo de ' + nu(e, 2) + ' al ' + lbl(c) + '?',
                          'Una variable té σ = ' + s + '. Quina mida mínima de mostra garanteix un error màxim de ' + nu(e, 2) + ' al ' + lbl(c) + '?',
                          'A variable has σ = ' + s + '. What minimum sample size guarantees a maximum error of ' + nu(e, 2) + ' at ' + lbl(c) + '?'),
-          pas: [K('z_{\\alpha/2}=' + k(z, 3)), K('n\\ge\\left(\\dfrac{' + k(z, 3) + '\\cdot ' + s + '}{' + k(e, 2) + '}\\right)^2\\approx ' + k(lim, 2)), t('Se redondea hacia arriba.', 'S’arrodoneix cap amunt.', 'Round up.')],
+          pas: [K('z_{\\alpha/2}=' + k(z, 3)), K('n\\ge\\left(\\dfrac{' + k(z, 3) + '\\cdot ' + s + '}{' + k(e, 2) + '}\\right)^2' + ig(lim, 2) + k(lim, 2)), t('Se redondea hacia arriba.', 'S’arrodoneix cap amunt.', 'Round up.')],
           res: String(n), lab: t('tamaño mínimo', 'mida mínima', 'minimum size') };
       },
       tpro: function (r) {
@@ -298,7 +303,7 @@
         var prev = p === 0.5 ? t('No hay ninguna estimación previa.', 'No hi ha cap estimació prèvia.', 'There is no previous estimate.')
           : t('Un estudio previo dio una proporción de ' + nu(p, 2) + '.', 'Un estudi previ va donar una proporció de ' + nu(p, 2) + '.', 'A previous study gave a proportion of ' + nu(p, 2) + '.');
         return { enun: t('Se quiere estimar una proporción con un error máximo de ' + nu(100 * e, 0) + ' puntos y una confianza del ' + lbl(c) + '. ', 'Es vol estimar una proporció amb un error màxim de ' + nu(100 * e, 0) + ' punts i una confiança del ' + lbl(c) + '. ', 'A proportion is to be estimated with a maximum error of ' + nu(100 * e, 0) + ' points and ' + lbl(c) + ' confidence. ') + prev + ' ' + t('¿Cuál es el tamaño mínimo?', 'Quina és la mida mínima?', 'What is the minimum size?'),
-          pas: [K('z_{\\alpha/2}=' + k(z, 3)), K('n\\ge\\dfrac{' + k(z, 3) + '^2\\cdot ' + k(p, 2) + '\\cdot ' + k(1 - p, 2) + '}{' + k(e, 2) + '^2}\\approx ' + k(lim, 2)), t('Se redondea hacia arriba.', 'S’arrodoneix cap amunt.', 'Round up.')],
+          pas: [K('z_{\\alpha/2}=' + k(z, 3)), K('n\\ge\\dfrac{' + k(z, 3) + '^2\\cdot ' + k(p, 2) + '\\cdot ' + k(1 - p, 2) + '}{' + k(e, 2) + '^2}' + ig(lim, 2) + k(lim, 2)), t('Se redondea hacia arriba.', 'S’arrodoneix cap amunt.', 'Round up.')],
           res: String(n), lab: t('tamaño mínimo', 'mida mínima', 'minimum size') };
       },
       dif: function (r) {
@@ -309,7 +314,7 @@
         return { enun: t('Dos grupos: media ' + x1 + ', σ = ' + s1 + ', n = ' + n1 + '; y media ' + x2 + ', σ = ' + s2 + ', n = ' + n2 + '. Halla el intervalo al ' + lbl(c) + ' para la diferencia de medias y concluye.',
                          'Dos grups: mitjana ' + x1 + ', σ = ' + s1 + ', n = ' + n1 + '; i mitjana ' + x2 + ', σ = ' + s2 + ', n = ' + n2 + '. Troba l’interval al ' + lbl(c) + ' per a la diferència de mitjanes i conclou.',
                          'Two groups: mean ' + x1 + ', σ = ' + s1 + ', n = ' + n1 + '; and mean ' + x2 + ', σ = ' + s2 + ', n = ' + n2 + '. Find the ' + lbl(c) + ' interval for the difference of means and draw a conclusion.'),
-          pas: [K('\\bar x_1-\\bar x_2=' + d), K('E=' + k(z, 3) + '\\sqrt{\\dfrac{' + s1 + '^2}{' + n1 + '}+\\dfrac{' + s2 + '^2}{' + n2 + '}}\\approx ' + k(E, 2)), K('IC=' + parT(lo, hi, 2)), concl],
+          pas: [K('\\bar x_1-\\bar x_2=' + d), K('E=' + k(z, 3) + '\\sqrt{\\dfrac{' + s1 + '^2}{' + n1 + '}+\\dfrac{' + s2 + '^2}{' + n2 + '}}' + ig(E, 2) + k(E, 2)), K('IC=' + parT(lo, hi, 2)), concl],
           res: par(lo, hi, 2), lab: t('intervalo', 'interval', 'interval') };
       },
       niv: function (r) {
@@ -318,7 +323,7 @@
         return { enun: t('Con σ = ' + s + ' y una muestra de ' + n + ' datos se ha dado el intervalo ' + par(xm - E, xm + E, 4) + '. ¿Con qué nivel de confianza?',
                          'Amb σ = ' + s + ' i una mostra de ' + n + ' dades s’ha donat l’interval ' + par(xm - E, xm + E, 4) + '. Amb quin nivell de confiança?',
                          'With σ = ' + s + ' and a sample of ' + n + ' values the interval ' + par(xm - E, xm + E, 4) + ' was given. At what confidence level?'),
-          pas: [K('E=\\dfrac{b-a}{2}=' + k(E, 4)), K('z_{\\alpha/2}=\\dfrac{E\\sqrt n}{\\sigma}\\approx ' + k(z, 2)), K('1-\\alpha=2\\cdot ' + kf(p, 4) + '-1=' + k(conf, 4))],
+          pas: [K('E=\\dfrac{b-a}{2}=' + k(E, 4)), K('z_{\\alpha/2}=\\dfrac{E\\sqrt n}{\\sigma}' + ig(z, 2) + k(z, 2)), K('1-\\alpha=2\\cdot ' + kf(p, 4) + '-1=' + k(conf, 4))],
           res: enPct(conf), lab: t('nivel de confianza', 'nivell de confiança', 'confidence level') };
       }
     };

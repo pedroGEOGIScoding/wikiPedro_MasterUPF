@@ -34,6 +34,11 @@
     var y = Math.round(x * p + (x >= 0 ? 1e-7 : -1e-7)) / p;
     return Object.is(y, -0) ? 0 : y;
   }
+  /* «=» si el valor mostrado es exacto; «≈» solo si está redondeado */
+  function ig(x, d) {
+    var p = Math.pow(10, d === undefined ? 4 : d);
+    return Math.abs(x * p - Math.round(x * p)) < 1e-7 * Math.max(1, Math.abs(x)) ? '=' : '\\approx ';
+  }
   /* número con d decimales como máximo (sin ceros sobrantes) */
   function nu(x, d) {
     if (!Number.isFinite(x)) return '—';
@@ -789,7 +794,7 @@
           if (n <= 16 || i < 8 || i >= n - 3) ver.push('<span class="ap-tup' + (i === 0 ? ' ap-in' : '') + '">' + T(i) + '</span>');
           else if (i === 8) ver.push('<span class="ap-tup ap-vacio">…</span>');
         }
-        var out = resultado('h = ' + h, K('N/n=' + N + '/' + n + (N % n ? '\\approx ' + k(N / n, 2) : '=' + h)));
+        var out = resultado('h = ' + h, K('N/n=' + N + '/' + n + (N % n ? '' + ig(N / n, 2) + k(N / n, 2) : '=' + h)));
         out += pasos([
           t('Se numeran los individuos de 1 a ', 'Es numeren els individus de l’1 al ', 'Number the individuals from 1 to ') + N + '.',
           t('Se toma $h=$ ', 'Es pren $h=$ ', 'Take $h=$ ') + h + t(' (parte entera de $N/n$).', ' (part entera de $N/n$).', ' (integer part of $N/n$).'),
@@ -897,8 +902,8 @@
           return [t('Estrato ', 'Estrat ', 'Stratum ') + (i + 1), String(x), nf(cuota[i], 2), '<b>' + ni[i] + '</b>' + (extra[i] ? ' (+1)' : '')];
         });
         filas.push({ celdas: ['Total', String(N), String(n), String(n)], clase: 'ap-tot' });
-        var h = (prop ? KD('n_i=\\dfrac{N_i}{N}\\cdot n\\qquad \\dfrac{n}{N}=\\dfrac{' + n + '}{' + N + '}\\approx ' + k(n / N, 4))
-                      : KD('n_i=\\dfrac{n}{k}=\\dfrac{' + n + '}{' + Ni.length + '}' + (n % Ni.length ? '\\approx ' + k(n / Ni.length, 2) : '=' + n / Ni.length))) +
+        var h = (prop ? KD('n_i=\\dfrac{N_i}{N}\\cdot n\\qquad \\dfrac{n}{N}=\\dfrac{' + n + '}{' + N + '}' + ig(n / N, 4) + k(n / N, 4))
+                      : KD('n_i=\\dfrac{n}{k}=\\dfrac{' + n + '}{' + Ni.length + '}' + (n % Ni.length ? '' + ig(n / Ni.length, 2) + k(n / Ni.length, 2) : '=' + n / Ni.length))) +
           tabla([t('Estrato', 'Estrat', 'Stratum'), '$N_i$', t('Cuota exacta', 'Quota exacta', 'Exact share'), '$n_i$'], filas);
         if (faltan) h += nota(t('Las partes enteras suman ', 'Les parts enteres sumen ', 'The integer parts add up to ') + (n - faltan) + t('; los ', '; els ', '; the other ') + faltan +
           t(' que faltan van a las cuotas con mayor parte decimal (+1).', ' que falten van a les quotes amb més part decimal (+1).', ' go to the shares with the largest decimal part (+1).'));

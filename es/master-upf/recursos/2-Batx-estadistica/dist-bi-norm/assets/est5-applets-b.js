@@ -19,6 +19,11 @@
       dens = S.dens, COL = S.COL, sx = S.sx, sl = S.sl, figura = S.figura, barras = S.barras,
       curva = S.curva, shell = S.shell, resultado = S.resultado, tarjeta = S.tarjeta, nota = S.nota,
       aviso = S.aviso, bien = S.bien, kvs = S.kvs, tabla = S.tabla, preset = S.preset, pasos = S.pasos;
+  /* «=» si el valor mostrado es exacto; «≈» solo si está redondeado */
+  function ig(x, d) {
+    var p = Math.pow(10, d === undefined ? 4 : d);
+    return Math.abs(x * p - Math.round(x * p)) < 1e-7 * Math.max(1, Math.abs(x)) ? '=' : '\\approx ';
+  }
 
   function positivo(txt, nombre) {
     var v = num(txt, nombre);
@@ -211,8 +216,8 @@
           formula = 'P(' + k(a) + '\\le X\\le ' + k(b) + ')=P(' + zk(za) + '\\le Z\\le ' + zk(zb) + ')=' + fiNum(zb) + '-' + fiNum(za) + '=' + kf(p, 4);
         }
         var alt = t('Área pedida bajo la curva', 'Àrea demanada sota la corba', 'Required area under the curve');
-        var paso1 = K('z=\\dfrac{' + k(a) + (mu < 0 ? '+' + k(-mu) : '-' + k(mu)) + '}{' + k(s) + '}\\approx ' + zk(za));
-        if (dos) paso1 += ' · ' + K('\\dfrac{' + k(b) + (mu < 0 ? '+' + k(-mu) : '-' + k(mu)) + '}{' + k(s) + '}\\approx ' + zk(zb));
+        var paso1 = K('z=\\dfrac{' + k(a) + (mu < 0 ? '+' + k(-mu) : '-' + k(mu)) + '}{' + k(s) + '}' + ig(za, 2) + zk(za));
+        if (dos) paso1 += ' · ' + K('\\dfrac{' + k(b) + (mu < 0 ? '+' + k(-mu) : '-' + k(mu)) + '}{' + k(s) + '}' + ig(zb, 2) + zk(zb));
         return curva({ H: 220, f: function (x) { return dens(x, mu, s); }, x0: mu - 4 * s, x1: mu + 4 * s, a: zonaX[0], b: zonaX[1], ticks: tx, alt: alt, pie: 'X ~ N(' + nu(mu) + (COMA ? '; ' : ', ') + nu(s) + ')' }) +
           curva({ H: 220, f: function (x) { return dens(x, 0, 1); }, x0: -4, x1: 4, a: zona[0], b: zona[1], ticks: tz, alt: alt, pie: 'Z ~ N(0, 1)' }) +
           pasos([t('Tipifica: ', 'Tipifica: ', 'Standardise: ') + paso1,
@@ -312,7 +317,7 @@
         var igual = Math.abs(z1 - z2) < 1e-9;
         return figura(g, W, H, t('Las dos puntuaciones tipificadas sobre N(0, 1)', 'Les dues puntuacions tipificades sobre N(0, 1)', 'Both standardised scores on N(0, 1)'),
             t('Azul: A. Naranja: B. El eje está en desviaciones típicas.', 'Blau: A. Taronja: B. L’eix està en desviacions típiques.', 'Blue: A. Orange: B. The axis is in standard deviations.')) +
-          KD('z_A=\\dfrac{' + k(x1) + '-' + k(m1) + '}{' + k(s1) + '}\\approx ' + k(z1, 2) + '\\qquad z_B=\\dfrac{' + k(x2) + '-' + k(m2) + '}{' + k(s2) + '}\\approx ' + k(z2, 2)) +
+          KD('z_A=\\dfrac{' + k(x1) + '-' + k(m1) + '}{' + k(s1) + '}' + ig(z1, 2) + k(z1, 2) + '\\qquad z_B=\\dfrac{' + k(x2) + '-' + k(m2) + '}{' + k(s2) + '}' + ig(z2, 2) + k(z2, 2)) +
           bien(igual ? t('Las dos están igual de bien situadas en su grupo.', 'Totes dues estan igual de ben situades dins del seu grup.', 'Both rank equally within their groups.')
             : z1 > z2 ? t('<b>A</b> está mejor situado respecto de su grupo.', '<b>A</b> està més ben situada respecte del seu grup.', '<b>A</b> ranks higher within its group.')
             : t('<b>B</b> está mejor situado respecto de su grupo.', '<b>B</b> està més ben situada respecte del seu grup.', '<b>B</b> ranks higher within its group.'));
@@ -365,7 +370,7 @@
           h += (dentro ? bien : aviso)('<b>' + nu(x) + '</b> ' +
             (dentro ? t('está dentro del intervalo', 'és dins de l’interval', 'is inside the interval')
                     : t('queda fuera del intervalo: es poco habitual según este criterio', 'queda fora de l’interval: és poc habitual segons aquest criteri', 'falls outside the interval: unusual by this criterion')) +
-            ' ($z\\approx ' + k(zx, 2) + '$).');
+            ' ($z' + ig(zx, 2) + k(zx, 2) + '$).');
         }
         return h;
       });
@@ -425,7 +430,7 @@
         var h = (vale ? bien : aviso)(cond + (vale
           ? t('Se cumplen las dos condiciones: se puede aproximar.', 'Es compleixen les dues condicions: es pot aproximar.', 'Both conditions hold: the approximation can be used.')
           : t('No se cumplen: <b>no</b> conviene aproximar. Los resultados normales se muestran solo para comparar.', 'No es compleixen: <b>no</b> convé aproximar. Els resultats normals es mostren només per comparar.', 'They do not hold: you should <b>not</b> approximate. The normal results are shown only for comparison.')));
-        h += kvs([['Y', 'N(' + nu(mu, 2) + (COMA ? '; ' : ', ') + nf(s, 2) + ')']]) + KD(suceso(cc) + '\\approx ' + kf(con, 4));
+        h += kvs([['Y', 'N(' + nu(mu, 2) + (COMA ? '; ' : ', ') + nf(s, 2) + ')']]) + KD(suceso(cc) + '' + ig(con, 4) + kf(con, 4));
         h += tabla([t('Método', 'Mètode', 'Method'), t('Probabilidad', 'Probabilitat', 'Probability'), t('Error', 'Error', 'Error')], [
           [t('Binomial exacta', 'Binomial exacta', 'Exact binomial'), nf(exacto, 4), '—'],
           [t('Normal con corrección', 'Normal amb correcció', 'Normal with correction'), nf(con, 4), nf(Math.abs(red(exacto, 4) - con), 4)],

@@ -67,7 +67,7 @@
     var A = S.conjunto(txt, 24, nombre);
     A.forEach(function (x) {
       if (E.indexOf(x) < 0)
-        throw Error('El elemento ' + x + ' de ' + nombre + ' no está en E = ' + setTxt(E, E) +
+        throw Error('El elemento ' + x + (nombre.indexOf('el ') === 0 ? ' d' : ' de ') + nombre + ' no está en E = ' + setTxt(E, E) +
                     '. Un suceso solo puede contener resultados del espacio muestral.');
     });
     return ordena(A, E);
@@ -704,6 +704,7 @@
         var ex = String(v.ex || '').trim();
         if (!ex) throw Error('Escribe una expresión. Por ejemplo: (A u B)\u2032');
 
+        if (n === 2 && /C/.test(ex)) throw Error('La expresión usa el suceso C: elige «3 sucesos: A, B y C».');
         var sets = n === 3 ? { A: A, B: B, C: C } : { A: A, B: B };
         var res, regs;
         try { res = ordena(evalua(ex, sets, E), E); }
@@ -848,7 +849,7 @@
           { label: 'Última cifra de la lotería',
             apply: function (c) { c.E.value = '0 1 2 3 4 5 6 7 8 9'; c.A.value = '0 1 2 3'; c.B.value = '0 2 4 6 8'; c.C.value = '6 7 8 9'; } },
           { label: 'Ver la trampa de De Morgan',
-            apply: function (c) { c.prop.value = 'trampa2'; c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3'; c.B.value = '1 3 5'; } },
+            apply: function (c) { c.prop.value = 'trampa2'; c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3'; c.B.value = '1 3 5'; c.C.value = '2 4 6'; } },
           { label: 'A y B incompatibles',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 3 5'; c.B.value = '2 4 6'; c.C.value = '1 2'; } }
         ] }
@@ -2079,8 +2080,8 @@
   R.fermatRoberval = function (node) {
     shell(node,
       'La paradoja de las partidas que no se juegan',
-      'Dos jugadores necesitan una victoria más. Se acuerda jugar <b>a lo sumo dos partidas</b> y gana quien ' +
-      'venza alguna. Una forma de contar dice 3/4 y la otra dice 2/3, y las dos parecen razonables. ' +
+      'Al jugador 1 le basta una victoria y el jugador 2 necesita dos. Se juegan <b>a lo sumo dos partidas</b>: el jugador 1 gana ' +
+      'si vence en alguna. Una forma de contar dice 3/4 y la otra dice 2/3, y las dos parecen razonables. ' +
       'Elige la versión y mira el árbol: solo una de las dos respeta la equiprobabilidad. ' +
       'Puedes cambiar la probabilidad de que el primer jugador gane una partida suelta ' +
       '(<code>1/2</code>, <code>0,5</code>, <code>60%</code>).',
@@ -2267,8 +2268,8 @@
       r: function () { return frac(2, 6); },
       f: 'P\\big((A \\cup B)\\,\\!\'\\big) = 1 - P(A \\cup B) = 1 - \\tfrac{4}{6}',
       p: 'A = {2, 4, 6} y B = {5, 6}, luego A unión B = {2, 4, 5, 6}. Fuera quedan el 1 y el 3.' },
-    { e: 'Dos jugadores necesitan una victoria y acuerdan jugar como máximo dos partidas, con la misma ' +
-         'fuerza los dos. ¿Probabilidad de que gane el primero?',
+    { e: 'Al jugador A le basta una victoria y el jugador B necesita dos; juegan como máximo dos partidas y ' +
+         'tienen la misma fuerza. ¿Probabilidad de que gane A?',
       r: function () { return fSuma(frac(1, 2), fProd(frac(1, 2), frac(1, 2))); },
       f: '\\tfrac{1}{2} + \\tfrac{1}{2} \\cdot \\tfrac{1}{2}',
       p: 'Gana en la primera partida, o pierde la primera y gana la segunda. No es 2/3: las tres ramas del ' +

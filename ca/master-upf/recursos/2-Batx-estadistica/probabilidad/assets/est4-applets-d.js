@@ -71,8 +71,8 @@
     var A = S.conjunto(txt, 24, nombre);
     A.forEach(function (x) {
       if (E.indexOf(x) < 0)
-        throw Error('L\'element ' + x + ' de ' + nombre + ' no està en E = ' + setTxt(E, E) +
-                    '. Un esdeveniment només pot contenir resultats de l\'espai mostral.');
+        throw Error('L\'element ' + x + (nombre.indexOf('el ') === 0 ? ' d' : ' de ') + nombre + ' no està en E = ' + setTxt(E, E) +
+                    '. Un succés només pot contenir resultats de l\'espai mostral.');
     });
     return ordena(A, E);
   }
@@ -113,7 +113,7 @@
   /* Instrucciones de sintaxis reutilizadas */
   var FORMATO_SET =
     'Escriu els elements separats per espais o comes; les claus són opcionals. ' +
-    'Exemples vàlids: <code>1 2 3 4 5 6</code>, <code>{2, 4, 6}</code>, <code>NN NÑ ÑN ÑÑ</code>.';
+    'Exemples vàlids: <code>1 2 3 4 5 6</code>, <code>{2, 4, 6}</code>, <code>MM MF FM FF</code>.';
   var FORMATO_P =
     'Les probabilitats es poden escriure de tres maneres: decimal <code>0,25</code>, ' +
     'fracció <code>1/4</code> o percentatge <code>25%</code>.';
@@ -132,7 +132,7 @@
       var p = s.split(';');
       if (p.length < 3)
         throw Error('Cada línia necessita tres dades separades per punt i coma, així: ' +
-                    'Factoria 1; 60%; 1%. La línia «' + s + '" no els té.');
+                    'Factoria 1; 60%; 1%. La línia «' + s + '» no els té.');
       var nom = p[0].trim() || ('Causa ' + (out.length + 1));
       out.push({
         lab: nom,
@@ -160,7 +160,7 @@
     return { prods: prods, total: sumaF(prods) };
   }
 
-  /* Tabla canónica de Bayes: a priori · verosimilitud · producto · a posteriori */
+  /* Tabla canónica de Bayes: a priori · versemblança · producto · a posteriori */
   function tablaBayes(causas, efecto, resalta) {
     var ap = aportaciones(causas);
     var filas = [];
@@ -184,7 +184,7 @@
       clase: 'ap-tot'
     });
     return {
-      html: tabla(['Causa', 'A priori $P(A_i)$', 'Verosimilitud $P(' + efecto + '\\mid A_i)$',
+      html: tabla(['Causa', 'A priori $P(A_i)$', 'Versemblança $P(' + efecto + '\\mid A_i)$',
                    'Producte', 'A posteriori $P(A_i \\mid ' + efecto + ')$'], filas),
       prods: ap.prods, total: ap.total
     };
@@ -259,16 +259,16 @@
       'Canvia $E$, $A$ i $B$ i compara $P(B)$ amb $P(B \\mid A)$.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A (el que ja saps)', type: 'text', value: '2 4 6' },
-        { id: 'B', label: 'Successiu B (el que preguntes)', type: 'text', value: '4 5 6' },
+        { id: 'A', label: 'Succés A (el que ja saps)', type: 'text', value: '2 4 6' },
+        { id: 'B', label: 'Succés B (el que preguntes)', type: 'text', value: '4 5 6' },
         { type: 'presets', list: [
-          { label: 'Atès: major que 3 sabent que és parell',
-            title: 'A = par, B = mayor que 3',
+          { label: 'Dau: major que 3 sabent que és parell',
+            title: 'A = parell, B = major que 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '4 5 6'; } },
           { label: 'Família amb dos fills: almenys una nena',
-            title: 'E = NN NÑ ÑN ÑÑ; A = al menys una nena; B = las dues nenes',
-            apply: function (c) { c.E.value = 'NN NÑ ÑN ÑÑ'; c.A.value = 'NÑ ÑN ÑÑ'; c.B.value = 'ÑÑ'; } },
-          { label: 'Dau: cosí sabent que és senar',
+            title: 'E = MM MF FM FF; A = almenys una nena (F); B = les dues nenes',
+            apply: function (c) { c.E.value = 'MM MF FM FF'; c.A.value = 'MF FM FF'; c.B.value = 'FF'; } },
+          { label: 'Dau: primer sabent que és senar',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 3 5'; c.B.value = '2 3 5'; } },
           { label: 'Boles de l\'1 al 10: múltiple de 3 sabent que és parell',
             apply: function (c) { c.E.value = '1 2 3 4 5 6 7 8 9 10'; c.A.value = '2 4 6 8 10'; c.B.value = '3 6 9'; } },
@@ -305,7 +305,7 @@
           label: 'Diagrama de Venn després de condicionar a A'
         });
 
-        var tab = tabla(['Succes', 'Elements', 'Casos', 'Probabilitat'], [
+        var tab = tabla(['Succés', 'Elements', 'Casos', 'Probabilitat'], [
           [K('E'), K(setTex(E, E)), String(E.length), K('1')],
           [K('A'), K(setTex(A, E)), String(A.length), K(fracTex(pA))],
           [K('B'), K(setTex(B, E)), String(B.length), K(fracTex(pB))],
@@ -326,13 +326,13 @@
 
         var sube = fVal(pBA) - fVal(pB);
         var lectura = Math.abs(sube) < 1e-12
-          ? bien('Aquí ' + K('P(B \\mid A) = P(B)') + ': saber que heu passat $A$ <b>no aporta informació</b> ' +
+          ? bien('Aquí ' + K('P(B \\mid A) = P(B)') + ': saber que ha passat $A$ <b>no aporta informació</b> ' +
                  'sobre $B$. Aquests dos successos són <b>independents</b>.')
           : (sube > 0
-            ? nota('La probabilitat <b>súvol</b>: de ' + K(fracTex(pB)) + ' a ' + K(fracTex(pBA)) +
-                   '. Saber que ha passat $A$ fa més creïble $B$, de manera que els esdeveniments són <b>dependents</b>.')
+            ? nota('La probabilitat <b>puja</b>: de ' + K(fracTex(pB)) + ' a ' + K(fracTex(pBA)) +
+                   '. Saber que ha passat $A$ fa més creïble $B$, de manera que els successos són <b>dependents</b>.')
             : nota('La probabilitat <b>baixa</b>: de ' + K(fracTex(pB)) + ' a ' + K(fracTex(pBA)) +
-                   '. Saber que ha passat $A$ fa menys creïble $B$, de manera que els esdeveniments són <b>dependents</b>.'));
+                   '. Saber que ha passat $A$ fa menys creïble $B$, de manera que els successos són <b>dependents</b>.'));
 
         return figIni + figCond + tab + comp +
           resultado(fracTxt(pBA) + '  =  ' + nc(fVal(pBA), 4), 'P(B | A), la probabilitat de B sabent que ha ocorregut A') +
@@ -351,7 +351,7 @@
                    K('P(A \\mid B) = ' + fracTex(pAB)) + '. Mateix numerador ' + K('n(A \\cap B) = ' + In.length) +
                    ', diferent denominador: el condicionament <b>no és simètric</b>.')
             : '') +
-          aviso('<b>El denominador mana.</b> Condicionar a un esdeveniment de probabilitat zero no té sentit, ' +
+          aviso('<b>El denominador mana.</b> Condicionar a un succés de probabilitat zero no té sentit, ' +
                 'igual que no té sentit preguntar «sabent que ha ocorregut una cosa impossible». ' +
                 'Per això la fórmula exigeix ' + K('P(A) > 0') + '.');
       });
@@ -367,11 +367,11 @@
       'La convenció matemàtica és que <b>els 7 inclouen els 6</b>: si es llegeixen com «7 només de bàsquet», ' +
       'surt $7 + 12 + 6 = 25 > 22$ i el problema es bloqueja. ' +
       'Escriu les quatre dades com a nombres sencers, per exemple <code>22</code>, <code>7</code>, ' +
-      '<code>12</code> i <code>6</code>, i la miniaplicació construeix la taula de contingència per diferències.',
+      '<code>12</code> i <code>6</code>, i l\'applet construeix la taula de contingència per diferències.',
       [
         { id: 'tot', label: 'Total de persones', type: 'number', min: 2, max: 500, value: 22 },
-        { id: 'nA', label: 'Compleixen A (baloncesto)', type: 'number', min: 0, max: 500, value: 7 },
-        { id: 'nB', label: 'Compleixen B (fútbol)', type: 'number', min: 0, max: 500, value: 12 },
+        { id: 'nA', label: 'Compleixen A (bàsquet)', type: 'number', min: 0, max: 500, value: 7 },
+        { id: 'nB', label: 'Compleixen B (futbol)', type: 'number', min: 0, max: 500, value: 12 },
         { id: 'nAB', label: 'Compleixen les dues coses', type: 'number', min: 0, max: 500, value: 6 },
         { id: 'labA', label: 'Nom de l\'A', type: 'text', value: 'Bàsquet' },
         { id: 'labB', label: 'Nom de B', type: 'text', value: 'Futbol' },
@@ -393,7 +393,7 @@
               c.tot.value = 30; c.nA.value = 8; c.nB.value = 17; c.nAB.value = 5;
               c.labA.value = 'Muntanya'; c.labB.value = 'Platja';
             } },
-          { label: 'Quadre de 16 boles',
+          { label: 'Caixa de 16 boles',
             title: '6 vermelles, 8 numerades amb 1, 3 vermelles numerades amb 1',
             apply: function (c) {
               c.tot.value = 16; c.nA.value = 6; c.nB.value = 8; c.nAB.value = 3;
@@ -414,17 +414,17 @@
         var nAB = cuenta(v.nAB, 'El nombre de persones que compleixen les dues coses', 500);
         var labA = String(v.labA || 'A').trim() || 'A';
         var labB = String(v.labB || 'B').trim() || 'B';
-        if (tot < 2) throw Error('Fan falta almenys 2 persones per a poder triar una a l\'atzar.');
+        if (tot < 2) throw Error('Calen almenys 2 persones per a poder triar-ne una a l\'atzar.');
         if (nAB > nA || nAB > nB)
           throw Error('Els que compleixen les dues coses (' + nAB + ') no poden ser més que els de A (' + nA +
-                      ') ni que els de B (' + nB + '): recorda que els recomptes d\'A i de B ja inclouen als de la intersecció.');
+                      ') ni que els de B (' + nB + '): recorda que els recomptes d\'A i de B ja inclouen els de la intersecció.');
         if (nA > tot || nB > tot)
           throw Error('Ni A ni B poden tenir més casos que el total (' + tot + ').');
         var n11 = nAB, n12 = nA - nAB, n21 = nB - nAB, n22 = tot - nA - nB + nAB;
         if (n22 < 0)
-          throw Error('Amb aquestes dades farien falta almenys ' + (nA + nB - nAB) + ' persones i només hi ha ' + tot +
-                      '. Si heu llegit «' + nA + ' només de A», recorda que la convenció és que els ' + nA +
-                      ' inclouen a els ' + nAB + ' que compleixen les dues coses.');
+          throw Error('Amb aquestes dades caldrien almenys ' + (nA + nB - nAB) + ' persones i només hi ha ' + tot +
+                      '. Si has llegit «' + nA + ' només de A», recorda que la convenció és que els ' + nA +
+                      ' inclouen els ' + nAB + ' que compleixen les dues coses.');
 
         var tab = contingencia({
           cols: [labB + ' sí', labB + ' no'],
@@ -454,7 +454,7 @@
               color: COL.rojo, nota: 'segona fila: ' + n21 + ' de ' + (tot - nA) }
           ],
           max: 1,
-          cap: 'Tres probabilitats del mateix esdeveniment $B$, calculades en tres universos diferents.'
+          cap: 'Tres probabilitats del mateix succés $B$, calculades en tres universos diferents.'
         });
 
         return tab + comp +
@@ -466,7 +466,7 @@
           'Condicionar a $A\'$ és mirar <b>només la segona fila</b>, el total de la qual és ' + (tot - nA) + ':' +
           KD('P(B \\mid A\') = \\frac{n(A\' \\cap B)}{n(A\')} = \\frac{' + n21 + '}{' + (tot - nA) +
              '} = ' + fracFull(pBnoA)) + '</div>' +
-          resultado(fracTxt(pBA) + '  i  ' + fracTxt(pBnoA), 'P(B | A) y P(B | A\u2032)') +
+          resultado(fracTxt(pBA) + '  i  ' + fracTxt(pBnoA), 'P(B | A) i P(B | A\u2032)') +
           (indep
             ? bien('<b>Comprovació de la dependència.</b> ' +
                    K('P(A) \\cdot P(B) = ' + fracTex(pA) + ' \\cdot ' + fracTex(pB) + ' = ' + fracTex(fProd(pA, pB))) +
@@ -476,10 +476,10 @@
                   K('P(A) \\cdot P(B) = ' + fracTex(pA) + ' \\cdot ' + fracTex(pB) + ' = ' +
                     S.kf(fVal(fProd(pA, pB)), 4)) + ' enfront de ' +
                   K('P(A \\cap B) = ' + fracTex(pIn) + ' = ' + S.kf(fVal(pIn), 4)) +
-                  '. No coincideixen, després els esdeveniments són <b>dependents</b>: la informació sí que modifica el resultat.')) +
-          nota('<b>Per què la taula és un pas previ obligatori.</b> Amb la taula davant l\'enunciat deixa de deixar de ' +
+                  '. No coincideixen, per tant els successos són <b>dependents</b>: la informació sí que modifica el resultat.')) +
+          nota('<b>Per què la taula és un pas previ obligatori.</b> Amb la taula davant l\'enunciat deixa de ' +
                'ser ambigu: es veu que els ' + nA + ' de A es reparteixen en ' + n11 + ' i ' + n12 + ', i cada ' +
-               'apartat es llegeix triant una fila o una columna. Sense taula, la majoria dels errors vénen de ' +
+               'apartat es llegeix triant una fila o una columna. Sense taula, la majoria dels errors venen de ' +
                'dividir pel total general (' + tot + ') en lloc de pel total de la banda elegida.');
       });
   };
@@ -490,8 +490,8 @@
   R.condProb = function (node) {
     shell(node,
       'La fórmula general amb probabilitats',
-      'S\'està dividint el numerador i el denominador de la versió del Laplace entre $n(E)$ s\'obté la fórmula ' +
-      'que val <b>sempre</b>, hi hagi o no equiprobabilidad: ' +
+      'Dividint el numerador i el denominador de la versió de Laplace entre $n(E)$ s\'obté la fórmula ' +
+      'que val <b>sempre</b>, hi hagi o no equiprobabilitat: ' +
       '$P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)}$ amb $P(A) > 0$. ' + FORMATO_P + ' ' +
       'Escriu <code>0,2</code> a $P(A)$ i <code>0,05</code> a $P(A \\cap B)$.',
       [
@@ -500,7 +500,7 @@
         { id: 'pAB', label: 'P(A \u2229 B)', type: 'text', value: '0,05' },
         { type: 'presets', list: [
           { label: 'Hipertensió i malaltia cardíaca',
-            title: 'P(A) = 0,2 y P(A ∩ B) = 0,05',
+            title: 'P(A) = 0,2 i P(A ∩ B) = 0,05',
             apply: function (c) { c.pA.value = '0,2'; c.pB.value = '0,15'; c.pAB.value = '0,05'; } },
           { label: 'Classe de 22: bàsquet i futbol',
             apply: function (c) { c.pA.value = '7/22'; c.pB.value = '12/22'; c.pAB.value = '6/22'; } },
@@ -520,8 +520,8 @@
         var pB = leeP(v.pB, 'P(B)');
         var pAB = leeP(v.pAB, 'P(A \u2229 B)');
         if (fVal(pAB) > fVal(pA) + 1e-12 || fVal(pAB) > fVal(pB) + 1e-12)
-          throw Error('La intersecció no pot ser més probable que els successos que la formen: fa falta ' +
-                      'P(A \u2229 B) \u2264 P(A) y P(A \u2229 B) \u2264 P(B). ' +
+          throw Error('La intersecció no pot ser més probable que els successos que la formen: cal ' +
+                      'P(A \u2229 B) \u2264 P(A) i P(A \u2229 B) \u2264 P(B). ' +
                       'Baixa P(A ∩ B) o puja P(A) i P(B).');
         if (fIgual(pA, CERO))
           throw Error('Amb P(A) = 0 no es pot condicionar a A: no té sentit preguntar «sabent que ha ' +
@@ -549,7 +549,7 @@
         });
 
         var deriv =
-          '<div class="mx-info"><b>De Laplace a la fórmula general.</b> Es divideix un numerador i denominador entre $n(E)$:' +
+          '<div class="mx-info"><b>De Laplace a la fórmula general.</b> Es divideixen numerador i denominador entre $n(E)$:' +
           KD('P(B \\mid A) = \\frac{n(A \\cap B)}{n(A)} = \\frac{n(A \\cap B)/n(E)}{n(A)/n(E)} = ' +
              '\\frac{P(A \\cap B)}{P(A)}') +
           'La versió de Laplace només val si els resultats són equiprobables; aquesta segona val sempre. ' +
@@ -558,7 +558,7 @@
         return fig + tab +
           resultado(fracTxt(pBA) + '  =  ' + nc(fVal(pBA), 4) + '  =  ' + pct(fVal(pBA), 2), 'P(B | A)') +
           deriv +
-          '<div class="mx-info"><b>Càlcul amb les vostres dades.</b>' +
+          '<div class="mx-info"><b>Càlcul amb les teves dades.</b>' +
           KD('P(B \\mid A) = \\frac{P(A \\cap B)}{P(A)} = \\frac{' + S.kf(fVal(pAB), 4) + '}{' +
              S.kf(fVal(pA), 4) + '} = ' + fracFull(pBA)) + '</div>' +
           (pAcondB
@@ -570,16 +570,16 @@
             : aviso('Amb ' + K('P(B) = 0') + ' no es pot calcular ' + K('P(A \\mid B)') + '.')) +
           (fIgual(pAB, fProd(pA, pB))
             ? bien('A més ' + K('P(A \\cap B) = P(A) \\cdot P(B)') + ', així que ' +
-                   K('P(B \\mid A) = P(B)') + ': els esdeveniments són <b>independents</b> ' +
+                   K('P(B \\mid A) = P(B)') + ': els successos són <b>independents</b> ' +
                    insignia('independientes', 'si') + '.')
             : '') +
           (fIgual(pAB, CERO)
             ? aviso('Amb ' + K('P(A \\cap B) = 0') + ' els successos són <b>incompatibles</b>, i llavors ' +
-                    K('P(B \\mid A) = 0') + ': saber que heu ocorregut $A$ garanteix que $B$ no ha passat. ' +
+                    K('P(B \\mid A) = 0') + ': saber que ha ocorregut $A$ garanteix que $B$ no ha passat. ' +
                     'És la màxima dependència possible, just el contrari de la independència.')
             : '') +
           aviso('<b>Condició imprescindible.</b> La fórmula exigeix ' + K('P(A) > 0') + '. ' +
-                'El denominador d\'una condicionada és la probabilitat de l\'esdeveniment que ja saps que ha ocorregut, ' +
+                'El denominador d\'una condicionada és la probabilitat del succés que ja saps que ha ocorregut, ' +
                 'i no pot ser nul·la.');
       });
   };
@@ -591,7 +591,7 @@
     shell(node,
       'Laboratori de taules de contingència',
       'Els quatre recomptes de l\'interior de la taula són editables: escriu sencers, per exemple ' +
-      '<code>21</code>, <code>84</code>, <code>38</code> y <code>57</code>. ' +
+      '<code>21</code>, <code>84</code>, <code>38</code> i <code>57</code>. ' +
       'L\'applet calcula els totals, les quatre probabilitats condicionades i, sobretot, enfronta ' +
       '$P(A \\mid B)$ amb $P(B \\mid A)$: comparteixen numerador, però <b>gairebé mai coincideixen</b>. ' +
       'Canvia també els noms de les dues característiques per adaptar-lo a qualsevol enunciat.',
@@ -612,7 +612,7 @@
           { label: 'Tecnologies: 100 joves',
             apply: function (c) {
               c.n11.value = 30; c.n12.value = 13; c.n21.value = 45; c.n22.value = 12;
-              c.labA.value = 'Chico'; c.labB.value = 'Ordinador';
+              c.labA.value = 'Noi'; c.labB.value = 'Ordinador';
             } },
           { label: 'Classe de 22 estudiants',
             apply: function (c) {
@@ -657,8 +657,8 @@
           ],
           capC: labB, capF: labA,
           resalta: [{ f: 0, c: 0 }],
-          cap: 'La cel·la groga és ' + K('n(A \\cap B) = ' + n11) + ', el numerador <b>comun</b> a ' +
-               K('P(A \\mid B)') + ' y a ' + K('P(B \\mid A)') + '.'
+          cap: 'La cel·la groga és ' + K('n(A \\cap B) = ' + n11) + ', el numerador <b>comú</b> a ' +
+               K('P(A \\mid B)') + ' i a ' + K('P(B \\mid A)') + '.'
         });
 
         var pA = frac(fA, tot), pB = frac(cB, tot), pAB = frac(n11, tot);
@@ -714,11 +714,11 @@
               nc(100 * difer, 2) + ' punts percentuals.') + '</div>' +
           (indep
             ? bien('<b>Independència.</b> ' + K('P(A) \\cdot P(B) = ' + fracTex(fProd(pA, pB))) + ' coincideix amb ' +
-                   K('P(A \\cap B) = ' + fracTex(pAB)) + ', després les dues característiques són <b>independents</b>: ' +
-                   'fixa\'t en què ' + K('P(B \\mid A) = P(B \\mid A\') = P(B)') + '.')
+                   K('P(A \\cap B) = ' + fracTex(pAB)) + ', per tant les dues característiques són <b>independents</b>: ' +
+                   'fixa\'t que ' + K('P(B \\mid A) = P(B \\mid A\') = P(B)') + '.')
             : nota('<b>Dependència.</b> ' + K('P(A) \\cdot P(B) = ' + S.kf(fVal(fProd(pA, pB)), 4)) +
-                   ' enfront de ' + K('P(A \\cap B) = ' + S.kf(fVal(pAB), 4)) + ': no coincideixen, després les dues ' +
-                   'característiques són <b>dependents</b>. Es veu també en què ' +
+                   ' enfront de ' + K('P(A \\cap B) = ' + S.kf(fVal(pAB), 4)) + ': no coincideixen, per tant les dues ' +
+                   'característiques són <b>dependents</b>. També es veu en el fet que ' +
                    K('P(B \\mid A) = ' + S.kf(fVal(pBdA), 4)) + ' i ' +
                    K('P(B \\mid A\') = ' + S.kf(fVal(pBdnoA), 4)) + ' són diferents.')) +
           aviso('<b>L\'error més car del tema.</b> Confundir ' + K('P(A \\mid B)') + ' amb ' + K('P(B \\mid A)') +
@@ -753,7 +753,7 @@
           { label: 'Dades de l\'hospital: 200 naixements',
             apply: function (c) { c.nn.value = 105; c.na.value = 21; c.mn.value = 95; c.ma.value = 38; c.preg.value = 'noazul'; } },
           { label: 'La inversa: nena sabent ulls blaus',
-            title: 'Missones dades, pregunta d)',
+            title: 'Mateixes dades, pregunta d)',
             apply: function (c) { c.nn.value = 105; c.na.value = 21; c.mn.value = 95; c.ma.value = 38; c.preg.value = 'ninaazul'; } },
           { label: 'Si el color és independent del sexe',
             title: 'Mateixa proporció d\'ulls blaus en els dos grups',
@@ -772,14 +772,14 @@
         if (na > nn) throw Error('Els nens amb ulls blaus (' + na + ') no poden ser més que els nens (' + nn + ').');
         if (ma > mn) throw Error('Les nenes amb ulls blaus (' + ma + ') no poden ser més que les nenes (' + mn + ').');
         var tot = nn + mn;
-        if (tot < 2) throw Error('Fan falta almenys 2 naixements per triar un a l\'atzar.');
+        if (tot < 2) throw Error('Calen almenys 2 naixements per triar-ne un a l\'atzar.');
         var azul = na + ma, otro = tot - azul;
 
         var tab = contingencia({
-          cols: ['Ulls blaus (B)', 'Un altre color (B)'],
+          cols: ['Ulls blaus (B)', 'Un altre color (B′)'],
           filas: [
             { lab: 'Nen (A)', celdas: [na, nn - na] },
-            { lab: 'Nena (A)', celdas: [ma, mn - ma] }
+            { lab: 'Nena (A′)', celdas: [ma, mn - ma] }
           ],
           capC: 'Color d\'ulls', capF: 'Sexe',
           resalta: [{ f: 0, c: 0 }],
@@ -805,7 +805,7 @@
           ] }
         ] }, {
           cap: 'La mateixa taula llegida com a arbre: primer el sexe, després el color d\'ulls condicionat al sexe. ' +
-               'Els quatre fulls són les quatre cel·les de l\'interior de la taula.',
+               'Les quatre fulles són les quatre cel·les de l\'interior de la taula.',
           label: 'Arbre de l\'hospital', pasoY: 70
         });
 
@@ -825,7 +825,7 @@
             desar: 'La dada és ara el color d\'ulls, de manera que l\'univers és la <b>primera columna</b>, ' +
               'amb ' + azul + ' casos:' +
               KD('P(A\' \\mid B) = \\frac{' + ma + '}{' + azul + '} = ' + fracFull(pNinaAzul)) +
-              'Fixa\'t en el gir: es pregunta per la <b>causa</b> (el sexe) a partir del <b>Inici</b> ' +
+              'Fixa\'t en el gir: es pregunta per la <b>causa</b> (el sexe) a partir de l\'<b>indici</b> ' +
               '(el color dels ulls). Aquest gir és exactament el que formalitza el teorema de Bayes.' }
         };
         var r = respuestas[v.preg] || respuestas.noazul;
@@ -876,7 +876,7 @@
         { id: 'co', label: 'Noies amb ordinador', type: 'number', min: 0, max: 5000, value: 45 },
         { id: 'ct', label: 'Noies amb tauleta', type: 'number', min: 0, max: 5000, value: 12 },
         { id: 'ho', label: 'Nois amb ordinador', type: 'number', min: 0, max: 5000, value: 30 },
-        { id: 'ht', label: 'Xics amb tauleta', type: 'number', min: 0, max: 5000, value: 13 },
+        { id: 'ht', label: 'Nois amb tauleta', type: 'number', min: 0, max: 5000, value: 13 },
         { id: 'preg', label: 'Pregunta', type: 'select', value: 'tableta', options: [
           { value: 'tableta', label: 'a) Preferir la tauleta' },
           { value: 'chicaTab', label: 'b) Ser noia sabent que prefereix la tauleta' },
@@ -889,7 +889,7 @@
             apply: function (c) { c.co.value = 45; c.ct.value = 12; c.ho.value = 30; c.ht.value = 13; c.preg.value = 'chicaTab'; } },
           { label: 'Apartat c): ordinador sabent noi',
             apply: function (c) { c.co.value = 45; c.ct.value = 12; c.ho.value = 30; c.ht.value = 13; c.preg.value = 'ordChico'; } },
-          { label: 'Arranjament idèntic als dos grups',
+          { label: 'Preferències idèntiques en els dos grups',
             title: 'Cas independent',
             apply: function (c) { c.co.value = 45; c.ct.value = 15; c.ho.value = 30; c.ht.value = 10; c.preg.value = 'ordChico'; } },
           { label: 'Mostra petita: 24 persones',
@@ -903,16 +903,16 @@
         var ht = cuenta(v.ht, 'Els nois amb tauleta', 5000);
         var chicas = co + ct, chicos = ho + ht;
         var ord = co + ho, tab2 = ct + ht, tot = chicas + chicos;
-        if (tot < 2) throw Error('Fan falta almenys 2 persones enquestades. Puja algun dels quatre recomptes.');
+        if (tot < 2) throw Error('Calen almenys 2 persones enquestades. Puja algun dels quatre recomptes.');
 
         var marca = v.preg === 'tableta' ? [{ col: 1 }]
                   : v.preg === 'chicaTab' ? [{ col: 1 }]
                   : [{ fila: 1 }];
         var tabla2 = contingencia({
-          cols: ['Ordinador (O)', 'Tableta (D)'],
+          cols: ['Ordinador (O)', 'Tauleta (D)'],
           filas: [
             { lab: 'Noia (M)', celdas: [co, ct] },
-            { lab: 'Chico (H)', celdas: [ho, ht] }
+            { lab: 'Noi (H)', celdas: [ho, ht] }
           ],
           capC: 'Dispositiu preferit', capF: 'Sexe',
           resalta: marca,
@@ -926,7 +926,7 @@
 
         var respuestas = {
           tableta: { f: pD, lab: 'Prefereix la tauleta',
-            desar: 'No hi ha condició: l\'univers són les ' + tot + ' personas.' +
+            desar: 'No hi ha condició: l\'univers són les ' + tot + ' persones.' +
               KD('P(D) = \\frac{n(D)}{n(E)} = \\frac{' + tab2 + '}{' + tot + '} = ' + fracFull(pD)) },
           chicaTab: { f: pChicaD, lab: 'Ser noia sabent que prefereix la tauleta',
             desar: 'La dada redueix l\'univers a la columna de la tauleta, amb ' + tab2 + ' casos:' +
@@ -944,7 +944,7 @@
             { lab: 'P(D | M)', valor: ct / (chicas || 1), txt: fracTxt(razon(ct, chicas, 'les noies')) +
               ' = ' + nc(ct / (chicas || 1), 4), color: COL.morado, nota: ct + ' de ' + chicas + ' noies' },
             { lab: 'P(D | H)', valor: ht / (chicos || 1), txt: fracTxt(razon(ht, chicos, 'els nois')) +
-              ' = ' + nc(ht / (chicos || 1), 4), color: COL.teal, nota: ht + ' de ' + chicos + ' chicos' },
+              ' = ' + nc(ht / (chicos || 1), 4), color: COL.teal, nota: ht + ' de ' + chicos + ' nois' },
             { lab: 'P(M | D)', valor: fVal(pChicaD), txt: fracTxt(pChicaD) + ' = ' + nc(fVal(pChicaD), 4),
               color: COL.naranja, nota: ct + ' de ' + tab2 + ' (columna)' }
           ],
@@ -976,30 +976,30 @@
   R.reglaProducto = function (node) {
     shell(node,
       'La regla del producte',
-      'Desplaçant la intersecció en la definició de probabilitat condicionada s\'obté l\'eina ' +
+      'Aïllant la intersecció en la definició de probabilitat condicionada s\'obté l\'eina ' +
       'més útil del tema: $P(A \\cap B) = P(A) \\cdot P(B \\mid A)$. ' +
       'Multiplicar al llarg d\'un camí de l\'arbre és aplicar aquesta regla. ' + FORMATO_P + ' ' +
       'Escriu <code>14/24</code> a $P(A)$ i <code>8/14</code> a $P(B \\mid A)$; ' +
       'marca la tercera etapa per a veure la versió encadenada.',
       [
-        { id: 'pA', label: 'P ( A), primera etapa', type: 'text', value: '14/24' },
+        { id: 'pA', label: 'P(A), primera etapa', type: 'text', value: '14/24' },
         { id: 'pBA', label: 'P(B | A), segona etapa', type: 'text', value: '8/14' },
         { id: 'tres', label: 'Afegir una tercera etapa', type: 'check', value: false },
         { id: 'pCAB', label: 'P(C | A \u2229 B), tercera etapa', type: 'text', value: '1/2' },
-        { id: 'nomA', label: 'Nom de la primera etapa', type: 'text', value: 'mujer' },
-        { id: 'nomB', label: 'Nom de la segona etapa', type: 'text', value: 'leyendo' },
+        { id: 'nomA', label: 'Nom de la primera etapa', type: 'text', value: 'dona' },
+        { id: 'nomB', label: 'Nom de la segona etapa', type: 'text', value: 'llegint' },
         { type: 'presets', list: [
           { label: 'Biblioteca: dona i llegint',
-            title: 'P(A) = 14/24 y P(B | A) = 8/14',
+            title: 'P(A) = 14/24 i P(B | A) = 8/14',
             apply: function (c) {
               c.pA.value = '14/24'; c.pBA.value = '8/14'; c.tres.checked = false;
-              c.nomA.value = 'mujer'; c.nomB.value = 'leyendo';
+              c.nomA.value = 'dona'; c.nomB.value = 'llegint';
             } },
           { label: 'Cafeteria: dona i amb cafè',
-            title: 'P(A) = 10/22 y P(B | A) = 4/10',
+            title: 'P(A) = 10/22 i P(B | A) = 4/10',
             apply: function (c) {
               c.pA.value = '10/22'; c.pBA.value = '4/10'; c.tres.checked = false;
-              c.nomA.value = 'mujer'; c.nomB.value = 'amb cafè';
+              c.nomA.value = 'dona'; c.nomB.value = 'amb cafè';
             } },
           { label: 'Urna 2 blanques i 2 blaves, sense devolució',
             apply: function (c) {
@@ -1019,7 +1019,7 @@
           { label: 'Idiomes: dona i parla dos idiomes',
             apply: function (c) {
               c.pA.value = '18/33'; c.pBA.value = '4/18'; c.tres.checked = false;
-              c.nomA.value = 'mujer'; c.nomB.value = 'dos idiomes';
+              c.nomA.value = 'dona'; c.nomB.value = 'dos idiomes';
             } }
         ] }
       ],
@@ -1037,10 +1037,10 @@
 
         var hijosA = tres
           ? [{ lab: 'B', p: pBA, color: COL.verde, hijos: [
-                { lab: 'C', p: pCAB, color: COL.teal, camino: 'A y B y C' },
-                { lab: 'C\u2032', p: fResta(UNO, pCAB), color: COL.gris, camino: 'A i B i núm. C' }
+                { lab: 'C', p: pCAB, color: COL.teal, camino: 'A i B i C' },
+                { lab: 'C\u2032', p: fResta(UNO, pCAB), color: COL.gris, camino: 'A i B i no C' }
               ] },
-              { lab: 'B\u2032', p: fResta(UNO, pBA), color: COL.gris, camino: 'A i núm. B' }]
+              { lab: 'B\u2032', p: fResta(UNO, pBA), color: COL.gris, camino: 'A i no B' }]
           : [{ lab: 'B', p: pBA, color: COL.verde, camino: nomA + ' i ' + nomB },
              { lab: 'B\u2032', p: fResta(UNO, pBA), color: COL.gris, camino: nomA + ' i no ' + nomB }];
 
@@ -1072,8 +1072,8 @@
             'Amb les vostres dades: ' + desar
           ]) + '</div>' +
           tabla(['Camí', 'Producte', 'Valor exacte', 'Decimal'], [
-            { celdas: ['A y B', K(fracTex(pA) + ' \\cdot ' + fracTex(pBA)), K(fracTex(pAB)), nc(fVal(pAB), 4)], clase: 'ap-hi' },
-            ['A i núm. B', K(fracTex(pA) + ' \\cdot ' + fracTex(fResta(UNO, pBA))),
+            { celdas: ['A i B', K(fracTex(pA) + ' \\cdot ' + fracTex(pBA)), K(fracTex(pAB)), nc(fVal(pAB), 4)], clase: 'ap-hi' },
+            ['A i no B', K(fracTex(pA) + ' \\cdot ' + fracTex(fResta(UNO, pBA))),
               K(fracTex(fProd(pA, fResta(UNO, pBA)))), nc(fVal(fProd(pA, fResta(UNO, pBA))), 4)],
             ['no A', K(fracTex(fResta(UNO, pA))), K(fracTex(fResta(UNO, pA))), nc(1 - fVal(pA), 4)]
           ]) +
@@ -1082,9 +1082,9 @@
             : '') +
           nota('<b>La versió simètrica.</b> També val ' + K('P(A \\cap B) = P(B) \\cdot P(A \\mid B)') +
                ': es tria la que doni menys treball amb les dades de l\'enunciat. ' +
-               'I si els esdeveniments són <b>independents</b>, ' + K('P(B \\mid A) = P(B)') + ' i la regla es ' +
+               'I si els successos són <b>independents</b>, ' + K('P(B \\mid A) = P(B)') + ' i la regla es ' +
                'converteix en el producte directe ' + K('P(A \\cap B) = P(A) \\cdot P(B)') + '.') +
-          aviso('<b>L\'error típic.</b> Multiplica ' + K('P(A) \\cdot P(B)') + ' quan les etapes són ' +
+          aviso('<b>L\'error típic.</b> Multiplicar ' + K('P(A) \\cdot P(B)') + ' quan les etapes són ' +
                 'dependents. En una extracció sense devolució la segona probabilitat <b>canvia</b>, i cal ' +
                 'usar la condicionada, no la de partida.');
       });
@@ -1106,11 +1106,11 @@
         { id: 'nML', label: 'Dones que compleixen la condició', type: 'number', min: 0, max: 2000, value: 8 },
         { id: 'nH', label: 'Homes', type: 'number', min: 0, max: 2000, value: 10 },
         { id: 'nHL', label: 'Homes que compleixen la condició', type: 'number', min: 0, max: 2000, value: 5 },
-        { id: 'cond', label: 'Nom de la condició', type: 'text', value: 'leyendo' },
+        { id: 'cond', label: 'Nom de la condició', type: 'text', value: 'llegint' },
         { type: 'presets', list: [
           { label: 'Biblioteca: 14 dones i 10 homes',
             title: '8 dones i 5 homes llegint',
-            apply: function (c) { c.nM.value = 14; c.nML.value = 8; c.nH.value = 10; c.nHL.value = 5; c.cond.value = 'leyendo'; } },
+            apply: function (c) { c.nM.value = 14; c.nML.value = 8; c.nH.value = 10; c.nHL.value = 5; c.cond.value = 'llegint'; } },
           { label: 'Cafeteria: 12 homes i 10 dones',
             title: '7 homes i 4 dones prenen cafè',
             apply: function (c) { c.nM.value = 10; c.nML.value = 4; c.nH.value = 12; c.nHL.value = 7; c.cond.value = 'amb cafè'; } },
@@ -1120,7 +1120,7 @@
             apply: function (c) { c.nM.value = 13; c.nML.value = 8; c.nH.value = 19; c.nHL.value = 10; c.cond.value = 'treballarà'; } },
           { label: 'Mateixa proporció en els dos grups',
             title: 'Cas independent',
-            apply: function (c) { c.nM.value = 14; c.nML.value = 7; c.nH.value = 10; c.nHL.value = 5; c.cond.value = 'leyendo'; } }
+            apply: function (c) { c.nM.value = 14; c.nML.value = 7; c.nH.value = 10; c.nHL.value = 5; c.cond.value = 'llegint'; } }
         ] }
       ],
       function (v) {
@@ -1132,19 +1132,19 @@
         if (nML > nM) throw Error('Les dones que compleixen la condició (' + nML + ') no poden ser més que les dones (' + nM + ').');
         if (nHL > nH) throw Error('Els homes que compleixen la condició (' + nHL + ') no poden ser més que els homes (' + nH + ').');
         var tot = nM + nH;
-        if (tot < 2) throw Error('Fan falta almenys 2 persones per a triar una a l\'atzar.');
+        if (tot < 2) throw Error('Calen almenys 2 persones per a triar-ne una a l\'atzar.');
         var nL = nML + nHL;
 
         var tab = contingencia({
-          cols: [cond.charAt(0).toUpperCase() + cond.slice(1) + ' (B)', 'Núm. (B)'],
+          cols: [cond.charAt(0).toUpperCase() + cond.slice(1) + ' (B)', 'No (B′)'],
           filas: [
             { lab: 'Dona (A)', celdas: [nML, nM - nML] },
-            { lab: 'Home (A)', celdas: [nHL, nH - nHL] }
+            { lab: 'Home (A′)', celdas: [nHL, nH - nHL] }
           ],
           capC: 'Condició', capF: 'Sexe',
           resalta: [{ f: 0, c: 0 }],
           cap: 'La cel·la ressaltada és ' + K('n(A \\cap B) = ' + nML) +
-               ': el nombre de casos que compleixen les <b>dos</b> coses alhora.'
+               ': el nombre de casos que compleixen les <b>dues</b> coses alhora.'
         });
 
         var pA = frac(nM, tot);
@@ -1165,7 +1165,7 @@
           ] }
         ] }, {
           cap: 'La primera branca és ' + K('P(A) = ' + fracTex(pA)) + ' i la segona, ja condicionada, ' +
-               K('P(B \\mid A) = ' + fracTex(pBA)) + '. El seu producte és el full de dalt.',
+               K('P(B \\mid A) = ' + fracTex(pBA)) + '. El seu producte és la fulla de dalt.',
           label: 'Arbre de la biblioteca', pasoY: 70
         });
 
@@ -1181,21 +1181,21 @@
             '<p>Se simplifica el ' + nM + ' i queda directament ' + fracTxt(pAB) + '.</p>', 'ap-card-ok') +
           tarjeta('Camí 2: comptar la cel·la',
             KD('P(A \\cap B) = \\frac{n(A \\cap B)}{n(E)} = \\frac{' + nML + '}{' + tot + '} = ' + fracFull(directa)) +
-            '<p>Els ' + nML + ' casos de la cel·la entre les ' + tot + ' personas.</p>', 'ap-card-ok') +
+            '<p>Els ' + nML + ' casos de la cel·la entre les ' + tot + ' persones.</p>', 'ap-card-ok') +
           '</div>' +
           (coincide
-            ? bien('<b>Els dos camins coincideixen.</b> I això no és casualitat: la regla del producte ' +
+            ? bien('<b>Els dos camins coincideixen.</b> I això no és casualitat: la regla del producte no és més ' +
                    'que la definició de condicionada aïllada, així que sempre porta al mateix lloc que comptar.')
             : mal('Alguna cosa falla en els recomptes: revisa les dades.')) +
           kvs([
-            ['P ( A), ser dona', fracTxt(pA) + ' = ' + nc(fVal(pA), 4)],
+            ['P(A), ser dona', fracTxt(pA) + ' = ' + nc(fVal(pA), 4)],
             ['P(B | A), complir la condició sent dona', fracTxt(pBA) + ' = ' + nc(fVal(pBA), 4)],
             ['P(A \u2229 B)', fracTxt(pAB) + ' = ' + nc(fVal(pAB), 4)],
             ['P(B), complir la condició', fracTxt(pB) + ' = ' + nc(fVal(pB), 4)],
             ['P(A | B), ser dona complint la condició', fracTxt(pAdB) + ' = ' + nc(fVal(pAdB), 4)]
           ]) +
-          nota('<b>Quan convé cada camí.</b> Si l\'enunciat dóna una taula completa, comptar la cel·la és ' +
-               'immediat. Si l\'enunciat dóna probabilitats per etapes (primer el grup, després la condició ' +
+          nota('<b>Quan convé cada camí.</b> Si l\'enunciat dona una taula completa, comptar la cel·la és ' +
+               'immediat. Si l\'enunciat dona probabilitats per etapes (primer el grup, després la condició ' +
                'dins del grup), la regla del producte és l\'únic camí: no hi ha cel·les que comptar.') +
           aviso('<b>I i O no són el mateix.</b> Aquí es demana «dona <b>i</b> ' + esc(cond) + '», que és una ' +
                 'intersecció i es resol multiplicant. Si l\'enunciat demanés «dona <b>o</b> ' + esc(cond) +
@@ -1231,8 +1231,8 @@
             apply: function (c) { c.N.value = 40; c.F.value = 12; c.dev.checked = false; c.nom.value = 'figura'; } },
           { label: 'Urna: 2 blanques i 2 blaves, sense devolució',
             apply: function (c) { c.N.value = 4; c.F.value = 2; c.dev.checked = false; c.nom.value = 'blanca'; } },
-          { label: 'Urna: 4 vermelles i 6 blaus, sense devolució',
-            apply: function (c) { c.N.value = 10; c.F.value = 4; c.dev.checked = false; c.nom.value = 'roja'; } },
+          { label: 'Urna: 4 vermelles i 6 blaves, sense devolució',
+            apply: function (c) { c.N.value = 10; c.F.value = 4; c.dev.checked = false; c.nom.value = 'vermella'; } },
           { label: 'Dos llançaments d\'una moneda',
             title: 'Sempre independents: la moneda no té memòria',
             apply: function (c) { c.N.value = 2; c.F.value = 1; c.dev.checked = true; c.nom.value = 'cara'; } }
@@ -1244,7 +1244,7 @@
         var dev = v.dev === true || v.dev === 'true';
         var nom = String(v.nom || 'favorable').trim() || 'favorable';
         if (F > N) throw Error('Els favorables (' + F + ') no poden ser més que el total (' + N + ').');
-        if (!dev && N < 2) throw Error('Sense devolució fan falta almenys 2 objectes per fer dues extraccions.');
+        if (!dev && N < 2) throw Error('Sense devolució calen almenys 2 objectes per fer dues extraccions.');
 
         var p1 = frac(F, N);
         var p2si = dev ? frac(F, N) : (F >= 1 ? frac(F - 1, N - 1) : frac(0, N - 1));
@@ -1255,7 +1255,7 @@
 
         var arb = arbol({ lab: '', hijos: [
           { lab: 'F', p: p1, color: COL.azul, hijos: [
-            { lab: 'F', p: p2si, color: COL.azulOsc, camino: 'les dues ' + nom },
+            { lab: 'F', p: p2si, color: COL.azulOsc, camino: 'totes dues: ' + nom },
             { lab: 'F\u2032', p: fResta(UNO, p2si), color: COL.gris, camino: 'primera sí, segona no' }
           ] },
           { lab: 'F\u2032', p: fResta(UNO, p1), color: COL.rojo, hijos: [
@@ -1290,18 +1290,18 @@
 
         return arb + comp +
           resultado(fracTxt(pAmbas) + '  =  ' + nc(fVal(pAmbas), 4) + '  =  ' + pct(fVal(pAmbas), 2),
-            'P(les dues ' + esc(nom) + ')') +
+            'P(totes dues: ' + esc(nom) + ')') +
           '<div class="mx-info"><b>Càlcul del camí favorable.</b>' +
           KD('P(A_1 \\cap A_2) = P(A_1) \\cdot P(A_2 \\mid A_1) = ' + fracTex(p1) + ' \\cdot ' + fracTex(p2si) +
              ' = ' + fracFull(pAmbas)) +
           (dev
             ? 'Com a ' + K('P(A_2 \\mid A_1) = P(A_2) = ' + fracTex(p1)) + ', el producte es pot escriure ' +
               'directament com ' + K('P(A_1) \\cdot P(A_2)') + '.'
-            : 'Aquí <b>no</b> es pot substituir la condicionada per ' + K('P(A_2)') + ': si ho fessin ' +
-              'obtingues ' + K(fracTex(pIndep) + ' = ' + S.kf(fVal(pIndep), 4)) + ' en lloc de ' +
+            : 'Aquí <b>no</b> es pot substituir la condicionada per ' + K('P(A_2)') + ': si ho fessis ' +
+              'obtindries ' + K(fracTex(pIndep) + ' = ' + S.kf(fVal(pIndep), 4)) + ' en lloc de ' +
               K(S.kf(fVal(pAmbas), 4)) + '.') + '</div>' +
           tabla(['Camí', 'Producte', 'Probabilitat', 'Decimal'], [
-            { celdas: ['Les dues ' + esc(nom), K(fracTex(p1) + ' \\cdot ' + fracTex(p2si)), K(fracTex(pAmbas)),
+            { celdas: ['Totes dues: ' + esc(nom), K(fracTex(p1) + ' \\cdot ' + fracTex(p2si)), K(fracTex(pAmbas)),
               nc(fVal(pAmbas), 4)], clase: 'ap-hi' },
             ['Primera sí, segona no', K(fracTex(p1) + ' \\cdot ' + fracTex(fResta(UNO, p2si))),
               K(fracTex(fProd(p1, fResta(UNO, p2si)))), nc(fVal(fProd(p1, fResta(UNO, p2si))), 4)],
@@ -1312,10 +1312,10 @@
               nc(fVal(fProd(fResta(UNO, p1), fResta(UNO, p2no))), 4)]
           ]) +
           (iguales
-            ? bien('<b>Independents</b> ' + insignia('independientes', 'si') + '. ' +
+            ? bien('<b>Independents.</b> ' +
                    K('P(A_2 \\mid A_1) = P(A_2) = ' + fracTex(p1)) +
                    ': el resultat de la primera extracció no canvia la probabilitat de la segona.')
-            : mal('<b>Dependents</b> ' + insignia('dependientes', 'no') + '. ' +
+            : mal('<b>Dependents.</b> ' +
                   K('P(A_2 \\mid A_1) = ' + fracTex(p2si)) + ' però ' +
                   K('P(A_2) = ' + fracTex(p2marginal)) +
                   ': la informació de la primera extracció sí que canvia la probabilitat de la segona.')) +
@@ -1324,7 +1324,7 @@
                ', exactament el mateix que la de la primera. El que canvia amb la devolució no és la ' +
                'probabilitat marginal, sinó la <b>relació</b> entre les dues extraccions.') +
           aviso('<b>Com decidir en un examen.</b> Amb devolució (o amb llançaments repetits), independents. ' +
-                'Sense devolució, dependents. Si l\'enunciat dóna una taula, l\'única prova vàlida és ' +
+                'Sense devolució, dependents. Si l\'enunciat dona una taula, l\'única prova vàlida és ' +
                 'comprovar si ' + K('P(A \\cap B) = P(A) \\cdot P(B)') + '.');
       });
   };
@@ -1352,7 +1352,7 @@
           { label: 'Caixa de 16 boles: vermella i numerada amb 1',
             title: 'Independents: 6/16 · 8 /16 = 3/16',
             apply: function (c) { c.pA.value = '6/16'; c.pB.value = '8/16'; c.pAB.value = '3/16'; } },
-          { label: 'Atès: A = menor que 5, B = par',
+          { label: 'Dau: A = menor que 5, B = parell',
             title: 'Independents: 2/3 · 1/2 = 1/3',
             apply: function (c) { c.pA.value = '4/6'; c.pB.value = '3/6'; c.pAB.value = '2/6'; } },
           { label: 'Dues figures amb devolució',
@@ -1366,8 +1366,8 @@
         var pB = leeP(v.pB, 'P(B)');
         var pAB = leeP(v.pAB, 'P(A \u2229 B)');
         if (fVal(pAB) > fVal(pA) + 1e-12 || fVal(pAB) > fVal(pB) + 1e-12)
-          throw Error('La intersecció no pot superar a cap dels dos successos: fa falta ' +
-                      'P(A \u2229 B) \u2264 P(A) y P(A \u2229 B) \u2264 P(B).');
+          throw Error('La intersecció no pot superar cap dels dos successos: cal ' +
+                      'P(A \u2229 B) \u2264 P(A) i P(A \u2229 B) \u2264 P(B).');
         if (fVal(fResta(fSuma(pA, pB), pAB)) > 1 + 1e-12)
           throw Error('Aquestes tres dades són impossibles: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) sortiria ' +
                       'major que 1. Baixa P(A) o P(B), o puja la intersecció.');
@@ -1422,13 +1422,13 @@
             'Veredicte: ' + todas + ' de ' + definidas + ' condicions comprovables es compleixen') +
           (c1
             ? bien('<b>Les tres condicions són equivalents.</b> Comprovada una, les altres es dedueixen: ' +
-                   'basta dividir la primera entre ' + K('P(A)') + ' o entri ' + K('P(B)') + '. ' +
+                   'n\'hi ha prou de dividir la primera entre ' + K('P(A)') + ' o entre ' + K('P(B)') + '. ' +
                    'Per això en un examen es comprova <b>només la primera</b>, que no necessita denominadors.')
             : mal('<b>Dependents.</b> I si falla una condició, fallen les tres: són equivalents. ' +
                   'La diferència ' + K('P(A \\cap B) - P(A)P(B) = ' + S.kf(fVal(pAB) - fVal(prod), 6)) +
                   ' mesura quanta informació aporta un succés sobre l\'altre.')) +
           (fIgual(pAB, CERO) && !fIgual(pA, CERO) && !fIgual(pB, CERO)
-            ? aviso('<b>Cas especial importantíssim.</b> Aquí els esdeveniments són <b>incompatibles</b> i cap és ' +
+            ? aviso('<b>Cas especial importantíssim.</b> Aquí els successos són <b>incompatibles</b> i cap és ' +
                     'impossible. Llavors ' + K('P(A \\cap B) = 0') + ' però ' + K('P(A)P(B) > 0') + ': ' +
                     'dos successos incompatibles de probabilitat no nul·la són <b>sempre dependents</b>.')
             : '') +
@@ -1445,22 +1445,22 @@
     shell(node,
       'Incompatible no és independent',
       'Són les dues paraules que més es confonen del tema. <b>Incompatibles</b> significa que no poden ' +
-      'ocórrer alhora: $A \\cap B = \\varnothing$. <b>Independents</b> significa que un no informa del ' +
-      'otro: $P(A \\cap B) = P(A) \\cdot P(B)$. ' + FORMATO_SET + ' ' +
+      'ocórrer alhora: $A \\cap B = \\varnothing$. <b>Independents</b> significa que un no informa de ' +
+      'l\'altre: $P(A \\cap B) = P(A) \\cdot P(B)$. ' + FORMATO_SET + ' ' +
       'Escriu per exemple $E =$ <code>1 2 3 4 5 6</code>, $A =$ <code>1 3 5</code> i $B =$ <code>2 4 6</code>: ' +
       'veuràs que són incompatibles i, precisament per això, dependents.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '1 3 5' },
-        { id: 'B', label: 'Success B', type: 'text', value: '2 4 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '1 3 5' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '2 4 6' },
         { type: 'presets', list: [
-          { label: 'Donat: senar i parell',
+          { label: 'Dau: senar i parell',
             title: 'Incompatibles i dependents',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 3 5'; c.B.value = '2 4 6'; } },
-          { label: 'Donat: menor que 5 i parell',
+          { label: 'Dau: menor que 5 i parell',
             title: 'Compatibles i independents',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3 4'; c.B.value = '2 4 6'; } },
-          { label: 'Donat: parell i major que 3',
+          { label: 'Dau: parell i major que 3',
             title: 'Compatibles i dependents',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '4 5 6'; } },
           { label: 'Dues monedes: primera cara i les dues iguals',
@@ -1522,22 +1522,22 @@
             '<p>Es tallen i a més un informa de l\'altre.</p>',
             (!inc && !ind) ? 'ap-card-ok' : '') +
           tarjeta('Incompatibles i independents',
-            '<p>Només és possible si algun dels dos esdeveniments té probabilitat <b>zero</b>. ' +
-            'Amb esdeveniments de probabilitat no nul·la, aquesta casella està <b>buida</b>.</p>',
+            '<p>Només és possible si algun dels dos successos té probabilitat <b>zero</b>. ' +
+            'Amb successos de probabilitat no nul·la, aquesta casella està <b>buida</b>.</p>',
             (inc && ind) ? 'ap-card-avi' : '') +
           '</div>';
 
         var veredicto = inc
           ? (ind
-            ? aviso('Són incompatibles i, formalment, independents: això només pot passar perquè ' +
+            ? aviso('Són incompatibles i, formalment, independents: això només pot passar perquè algun dels ' +
                     'dos successos té probabilitat 0. És un cas degenerat sense interès pràctic.')
             : mal('<b>Incompatibles però dependents.</b> I no és casualitat: si ' + K('P(A) > 0') + ', ' +
-                  K('P(B) > 0') + ' i ' + K('P(A \\cap B) = 0') + ', entonces ' +
+                  K('P(B) > 0') + ' i ' + K('P(A \\cap B) = 0') + ', aleshores ' +
                   K('P(A)P(B) > 0 = P(A \\cap B)') + ', així que la independència és <b>impossible</b>. ' +
                   'Dos successos incompatibles de probabilitat no nul·la són sempre dependents.'))
           : (ind
-            ? bien('<b>Compatibles i independents.</b> Es tallen (comparteixen ' + In.length + ' resultado(s)) ' +
-                   'i així i tot ' + K('P(B \\mid A) = P(B)') + ': la intersecció té just la mida que li correspon ' +
+            ? bien('<b>Compatibles i independents.</b> Es tallen (comparteixen ' + In.length + ' resultat(s)) ' +
+                   'i així i tot ' + K('P(B \\mid A) = P(B)') + ': la intersecció té just la mida que li ' +
                    'correspon per atzar.')
             : nota('<b>Compatibles i dependents.</b> És el cas més habitual en els problemes del tema: ' +
                    'els successos es tallen i a més un informa de l\'altre.'));
@@ -1555,7 +1555,7 @@
           ]) + '</div>' +
           aviso('<b>Un truc de vocabulari.</b> «Incompatible» parla de <b>coexistència</b> (poden passar a la ' +
                 'vegada?) i es resol mirant el dibuix. «Independent» parla de <b>informació</b> ' +
-                '(sabreu un canvieu l\'altre?) i es resol calculant.');
+                '(saber-ne un canvia l\'altre?) i es resol calculant.');
       });
   };
 
@@ -1571,9 +1571,9 @@
       '<code>20</code>% i <code>40</code>%, i observa com se separen $P(A \\mid B)$ i $P(B \\mid A)$.',
       [
         { id: 'n1', label: 'Mida del grup A', type: 'range', min: 10, max: 400, step: 5, value: 105 },
-        { id: 'n2', label: 'Mida del grup A', type: 'range', min: 10, max: 400, step: 5, value: 95 },
+        { id: 'n2', label: 'Mida del grup A′', type: 'range', min: 10, max: 400, step: 5, value: 95 },
         { id: 'r1', label: 'Tret B en el grup A (%)', type: 'range', min: 0, max: 100, step: 1, value: 20 },
-        { id: 'r2', label: 'Tret B en el grup A (%)', type: 'range', min: 0, max: 100, step: 1, value: 40 },
+        { id: 'r2', label: 'Tret B en el grup A′ (%)', type: 'range', min: 0, max: 100, step: 1, value: 40 },
         { type: 'presets', list: [
           { label: 'Hospital: nens i nenes d\'ulls blaus',
             title: '105 nens al 20 % i 95 nenes al 40 %',
@@ -1592,9 +1592,9 @@
       ],
       function (v) {
         var n1 = entero(v.n1, 1, 400, 'La mida del grup A');
-        var n2 = entero(v.n2, 1, 400, 'La mida del grup A');
+        var n2 = entero(v.n2, 1, 400, 'La mida del grup A′');
         var r1 = numero(v.r1, 0, 100, 'El percentatge del tret a A');
-        var r2 = numero(v.r2, 0, 100, 'El percentatge del tret en A');
+        var r2 = numero(v.r2, 0, 100, 'El percentatge del tret en A′');
         var b1 = Math.round(n1 * r1 / 100), b2 = Math.round(n2 * r2 / 100);
         var tot = n1 + n2, colB = b1 + b2;
         if (colB === 0)
@@ -1610,7 +1610,7 @@
           capC: 'Tret', capF: 'Grup',
           resalta: [{ f: 0, c: 0 }],
           cap: 'La cel·la comuna val ' + b1 + '. Per a ' + K('P(B \\mid A)') + ' es divideix entre el total de la ' +
-               'fila (' + n1 + '); per a ' + K('P(A \\mid B)') + 'entre el total de la columna (' + colB + ').'
+               'fila (' + n1 + '); per a ' + K('P(A \\mid B)') + ', entre el total de la columna (' + colB + ').'
         });
 
         var pBA = razon(b1, n1, 'el grup A');
@@ -1622,7 +1622,7 @@
             { lab: 'P(B | A)', valor: fVal(pBA), txt: fracTxt(pBA) + ' = ' + pct(fVal(pBA), 1), color: COL.verde,
               nota: 'del grup A, quants tenen el tret: ' + b1 + ' de ' + n1 },
             { lab: 'P(A | B)', valor: fVal(pAB), txt: fracTxt(pAB) + ' = ' + pct(fVal(pAB), 1), color: COL.naranja,
-              nota: 'dels quals tenen el tret, quants són de A: ' + b1 + ' de ' + colB }
+              nota: 'dels qui tenen el tret, quants són de A: ' + b1 + ' de ' + colB }
           ],
           max: 1,
           cap: 'Dues preguntes diferents sobre la mateixa cel·la. Només coincideixen si els totals de fila i de ' +
@@ -1641,7 +1641,7 @@
           resultado(pct(fVal(pBA), 1) + '   enfront de   ' + pct(fVal(pAB), 1),
             'P(B | A) i P(A | B): mateixa cel·la, universos diferents') +
           '<div class="mx-info"><b>La relació exacta entre les dues.</b> De ' +
-          K('P(A \\cap B) = P(A)P(B \\mid A) = P(B)P(A \\mid B)') + ' es buida' +
+          K('P(A \\cap B) = P(A)P(B \\mid A) = P(B)P(A \\mid B)') + ' s\'aïlla' +
           KD('P(A \\mid B) = P(B \\mid A) \\cdot \\frac{P(A)}{P(B)} = ' + S.kf(fVal(pBA), 4) +
              ' \\cdot \\frac{' + S.kf(fVal(pA), 4) + '}{' + S.kf(fVal(pB), 4) + '} = ' + S.kf(fVal(pAB), 4)) +
           'El factor de correcció és el quocient de probabilitats <b>a priori</b>. ' +
@@ -1650,7 +1650,7 @@
             ? bien('Aquí les dues condicionades coincideixen, i això passa exactament quan ' + K('P(A) = P(B)') +
                    ', és a dir, quan el total de la fila i el de la columna són iguals. És l\'excepció.')
             : nota('Les dues condicionades es diferencien en ' + nc(100 * dif, 1) + ' punts percentuals. ' +
-                   'Com més diferents són ' + K('P(A)') + ' i ' + K('P(B)') + ', major és la separació.')) +
+                   'Com més diferents són ' + K('P(A)') + ' i ' + K('P(B)') + ', més gran és la separació.')) +
           aviso('<b>Com es diu malament i com es diu bé.</b> «El 40% dels d\'ulls blaus són nenes» i ' +
                 '«el 40% de les nenes té ulls blaus» són afirmacions <b>diferents</b>. Abans de calcular, ' +
                 'localitza en l\'enunciat quin és el conjunt de referència: aquest és el denominador.');
@@ -1665,7 +1665,7 @@
       'La fal·làcia del fiscal',
       'Un tret apareix en 1 de cada milió de persones i coincideix amb el del sospitós. ' +
       'El fiscal diu: «la probabilitat d\'aquesta coincidència sent innocent és d\'una entre un milió, ' +
-      'després és culpable». Confon $P(\\text{prova} \\mid \\text{innocent})$ amb ' +
+      'per tant és culpable». Confon $P(\\text{prova} \\mid \\text{innocent})$ amb ' +
       '$P(\\text{innocent} \\mid \\text{prova})$. ' +
       'Escriu la mida de la població i la freqüència del tret, per exemple <code>1000000</code> ' +
       'i <code>1000000</code> (una entre un milió), i compara les dues probabilitats.',
@@ -1675,7 +1675,7 @@
         { id: 'cul', label: 'Culpables (sempre coincideixen)', type: 'number', min: 1, max: 10, value: 1 },
         { type: 'presets', list: [
           { label: 'Tret d\'1 entre un milió, població d\'un milió',
-            title: 'P(culpable | coincidencia) ≈ 0,5',
+            title: 'P(culpable | coincidència) ≈ 0,5',
             apply: function (c) { c.N.value = 1000000; c.M.value = 1000000; c.cul.value = 1; } },
           { label: 'Ciutat de 100 000 habitants',
             apply: function (c) { c.N.value = 100000; c.M.value = 1000000; c.cul.value = 1; } },
@@ -1715,9 +1715,9 @@
           ],
           cols: 30,
           cap: 'Cada casella és una persona <b>compatible amb la prova</b>' +
-               (escP < 1 ? ' (dibuix a escala: cada casella representa ' + nc(1 / escP, 1) + ' personas)' : '') +
-               '. La pregunta del judici no és quants innocents hi ha al país, sinó quina part de ' +
-               '<b>aquestes</b> caselles és el culpable.'
+               (escP < 1 ? ' (dibuix a escala: cada casella representa ' + nc(1 / escP, 1) + ' persones)' : '') +
+               '. La pregunta del judici no és quants innocents hi ha al país, sinó quina part ' +
+               'd\'<b>aquestes</b> caselles és el culpable.'
         });
 
         var comp = barras({
@@ -1729,15 +1729,15 @@
               color: COL.rojo, nota: 'el que de debò importa en el judici' }
           ],
           max: 1,
-          cap: 'Dos números que el discurs del fiscal presenta com si fossin el mateix. No ho són.'
+          cap: 'Dos nombres que el discurs del fiscal presenta com si fossin el mateix. No ho són.'
         });
 
         return tab + pic + comp +
-          resultado(pct(pCulpable, 2), 'P(culpable | coincidencia del rasgo)') +
+          resultado(pct(pCulpable, 2), 'P(culpable | coincidència del tret)') +
           '<div class="mx-info"><b>Els comptes.</b>' +
           pasos([
             'Innocents: ' + nc(inocentes, 0) + '. D\'ells coincideixen per atzar ' +
-              K('\\frac{' + nc(inocentes, 0) + '}{' + nc(M, 0) + '} \\approx ' + nc(coincIn, 2)) + ' personas.',
+              K('\\frac{' + nc(inocentes, 0) + '}{' + nc(M, 0) + '} \\approx ' + nc(coincIn, 2)) + ' persones.',
             'Culpables que coincideixen: ' + nc(cul, 0) + ' (coincideixen amb seguretat).',
             'Total de persones compatibles amb la prova: ' + nc(coincTot, 2) + '.',
             'Per tant ' + K('P(\\text{culpable} \\mid \\text{coincidència}) = \\frac{' + nc(cul, 0) + '}{' +
@@ -1750,15 +1750,15 @@
                   'aquí ' + K('P(\\text{innocent} \\mid \\text{coincidència}) = ' + S.kf(1 - pCulpable, 4)) +
                   ' = ' + pct(1 - pCulpable, 2) + '.')
             : bien('Amb una població tan petita enfront de la raresa del tret, la prova sí que és molt ' +
-                   'concluyente: ' + pct(pCulpable, 2) + '. Prova a augmentar la població i veuràs com cau.')) +
-          nota('<b>On està el truc.</b> Si el tret apareix en 1 de cada ' + nc(M, 0) + ' persones i la ' +
+                   'concloent: ' + pct(pCulpable, 2) + '. Prova d\'augmentar la població i veuràs com cau.')) +
+          nota('<b>On és el truc.</b> Si el tret apareix en 1 de cada ' + nc(M, 0) + ' persones i la ' +
                'població té ' + nc(N, 0) + ', el nombre esperat d\'innocents que coincideixen ' +
                nc(coincIn, 2) + '. El fiscal calcula sobre <b>una</b> persona; el jurat ha de calcular ' +
                'sobre <b>tots</b> els que podrien haver coincidit.') +
-          aviso('<b>El mateix error, tres disfresses.</b> «Casi ningú dóna positiu estant sa, després si has donat ' +
-                'positiu estàs malalt»; «gairebé cap innocent coincideix, després el que coincideix és culpable»; ' +
-                '«gairebé cap correu legítim diu gratis, després el que ho diu és spam». En els tres casos falta ' +
-                'la <b>taxa basi</b>, i per això fa falta el teorema de Bayes.');
+          aviso('<b>El mateix error, tres disfresses.</b> «Gairebé ningú dona positiu estant sa, per tant si has donat ' +
+                'positiu estàs malalt»; «gairebé cap innocent coincideix, per tant qui coincideix és culpable»; ' +
+                '«gairebé cap correu legítim diu «gratis», per tant el que ho diu és correu brossa». En els tres casos falta ' +
+                'la <b>taxa base</b>, i per això cal el teorema de Bayes.');
       });
   };
 
@@ -1768,7 +1768,7 @@
   R.sistemaCompleto = function (node) {
     shell(node,
       'Què és un sistema complet de successos',
-      'Un sistema complet (o partició) és una llista d\'esdeveniments que <b>esgoten</b> totes les possibilitats ' +
+      'Un sistema complet (o partició) és una llista de successos que <b>esgoten</b> totes les possibilitats ' +
       'sense <b>solapar-se</b>: incompatibles dos a dos i amb unió igual a $E$. La conseqüència immediata és ' +
       'que les seves probabilitats sumen 1. ' +
       'Escriu les probabilitats separades per punt i coma, per exemple <code>60%; 25%; 15%</code>, ' +
@@ -1828,10 +1828,10 @@
         filas.push({ celdas: ['Suma', K(fracTex(suma)), nc(fVal(suma), 4), pct(fVal(suma), 2)],
           clase: ok ? 'ap-tot' : 'ap-tot ap-mark' });
 
-        var falla = fVal(suma) > 1 ? 'es passen de 1' : 'no arriben a 1';
+        var falla = fVal(suma) > 1 ? 'passen d\'1' : 'no arriben a 1';
 
         return fig +
-          tabla(['Succes', 'Probabilitat exacta', 'Decimal', 'Percentatge'], filas) +
+          tabla(['Succés', 'Probabilitat exacta', 'Decimal', 'Percentatge'], filas) +
           resultado(fracTxt(suma) + '  =  ' + nc(fVal(suma), 4),
             'Suma de probabilitats ' + (ok ? '(correcte: val 1)' : '(hauria de valer 1)')) +
           '<div class="mx-info"><b>Les tres condicions de la definició.</b>' +
@@ -1849,7 +1849,7 @@
           (ok
             ? bien('<b>És un sistema complet.</b> Les probabilitats sumen exactament 1, així que la llista ' +
                    'pot usar-se com a partició en el teorema de la probabilitat total.')
-            : mal('<b>No és un sistema complet.</b> Les probabilitats ' + falla + ': suman ' +
+            : mal('<b>No és un sistema complet.</b> Les probabilitats ' + falla + ': sumen ' +
                   fracTxt(suma) + ' = ' + nc(fVal(suma), 4) + '. ' +
                   (fVal(suma) < 1
                     ? 'Falta almenys un cas per cobrir; sovint el que falta és «cap de les anteriors», ' +
@@ -1857,7 +1857,7 @@
                     : 'Els successos se solapen, i llavors els casos comuns es compten dues vegades.'))) +
           nota('<b>El sistema complet més útil de tots.</b> El més petit possible: ' + K('\\{A, A\'\\}') +
                ' amb ' + K('P(A) + P(A\') = 1') + '. Gairebé tots els problemes de probabilitat total amb dos ' +
-               'branques (malalt o sa, defectuós o correcte, fumador o no fumador) usen justament est.') +
+               'branques (malalt o sa, defectuós o correcte, fumador o no fumador) usen justament aquest.') +
           aviso('<b>Per què importa tant.</b> Sense partició no hi ha teorema de la probabilitat total ni teorema ' +
                 'de Bayes: els dos es demostren descomponent el succés $B$ en trossos que no es trepitgen. ' +
                 'Abans d\'aplicar qualsevol dels dos, escriu la partició i comprova que suma 1.');
@@ -1870,10 +1870,10 @@
   R.total = function (node) {
     shell(node,
       'El teorema de probabilitat total',
-      'Quan un esdeveniment $B$ pot arribar per diversos camins incompatibles, la seva probabilitat és la ' +
+      'Quan un succés $B$ pot arribar per diversos camins incompatibles, la seva probabilitat és la ' +
       '<b>suma ponderada</b> del que aporta cada camí: ' +
       '$P(B) = \\sum_i P(A_i) \\cdot P(B \\mid A_i)$. ' + FORMATO_CAUSAS + ' ' +
-      'Canvia el nom de l\'efecte i afegeix o suprimiu línies: l\'arbre i la taula es refanen.',
+      'Canvia el nom de l\'efecte i afegeix o suprimeix línies: l\'arbre i la taula es refan.',
       [
         { id: 'causas', label: 'Sistema complet de causes', type: 'area', rows: 5,
           value: 'Factoria 1; 60%; 1%\nFactoria 2; 25%; 4%\nFactoria 3; 15%; 2%' },
@@ -1885,32 +1885,32 @@
               c.causas.value = 'Factoria 1; 60%; 1%\nFactoria 2; 25%; 4%\nFactoria 3; 15%; 2%';
               c.efecto.value = 'D';
             } },
-          { label: 'Tres màquines de caragols',
-            title: 'P(defectuoso) = 0,0285',
+          { label: 'Tres màquines de cargols',
+            title: 'P(defectuós) = 0,0285',
             apply: function (c) {
               c.causas.value = 'Màquina A; 35%; 3%\nMàquina B; 40%; 2%\nMàquina C; 25%; 4%';
               c.efecto.value = 'D';
             } },
           { label: 'Institut: ciències i lletres',
-            title: 'P(aprueba) = 0,69',
+            title: 'P(aprova) = 0,69',
             apply: function (c) {
-              c.causas.value = 'Ciencias; 45%; 80%\nLetras; 55%; 60%';
+              c.causas.value = 'Ciències; 45%; 80%\nLletres; 55%; 60%';
               c.efecto.value = 'A';
             } },
           { label: 'Dues urnes triades amb una moneda',
             title: 'P(blanca) = 0,70',
             apply: function (c) {
-              c.causas.value = 'Urna verde; 1/2; 3/5\nUrna roja; 1/2; 4/5';
+              c.causas.value = 'Urna verda; 1/2; 3/5\nUrna vermella; 1/2; 4/5';
               c.efecto.value = 'B';
             } },
           { label: 'Tres proveïdors',
-            title: 'P(defectuoso) = 0,029',
+            title: 'P(defectuós) = 0,029',
             apply: function (c) {
-              c.causas.value = 'Proveedor 1; 50%; 2%\nProveedor 2; 30%; 3%\nProveedor 3; 20%; 5%';
+              c.causas.value = 'Proveïdor 1; 50%; 2%\nProveïdor 2; 30%; 3%\nProveïdor 3; 20%; 5%';
               c.efecto.value = 'D';
             } },
           { label: 'Fumadors i malaltia respiratòria',
-            title: 'P(enfermedad) = 0,124',
+            title: 'P(malaltia) = 0,124',
             apply: function (c) {
               c.causas.value = 'Fumador; 30%; 25%\nNo fumador; 70%; 7%';
               c.efecto.value = 'R';
@@ -1924,7 +1924,7 @@
 
         var arb = arbolCausas(causas, efecto, {
           cap: 'Les branques del primer nivell són les causes i sumen 1. Les del segon són les condicionades. ' +
-               'Els fulls marcats amb ' + esc(efecto) + ' són les que cal <b>sumar</b>.'
+               'Les fulles marcades amb ' + esc(efecto) + ' són les que cal <b>sumar</b>.'
         });
 
         var filas = causas.map(function (c, i) {
@@ -1942,7 +1942,7 @@
             return { lab: c.lab, prior: c.prior, cond: c.cond, color: PALETA[i % PALETA.length] };
           }),
           efecto: efecto,
-          cap: 'Cada barra és la aportació ' + K('P(A_i) \\cdot P(' + efecto + ' \\mid A_i)') +
+          cap: 'Cada barra és l\'aportació ' + K('P(A_i) \\cdot P(' + efecto + ' \\mid A_i)') +
                '. La suma de totes és ' + K('P(' + efecto + ')') + '.'
         });
 
@@ -1966,8 +1966,8 @@
           ]) + '</div>' +
           controlMedia(causas, ap.total, efecto) +
           nota('<b>Lectura del resultat com a mitjana ponderada.</b> ' + K('P(' + efecto + ')') + ' és la mitjana de ' +
-               'les condicionades, pesada per la grandària de cada causa. Per això una causa molt dolenta però molt ' +
-               'petita a penes mou el total, i una causa mitjana però enorme el domina.') +
+               'les condicionades, ponderada per la mida de cada causa. Per això una causa molt dolenta però molt ' +
+               'petita gairebé no mou el total, i una causa mitjana però enorme el domina.') +
           aviso('<b>Abans d\'aplicar el teorema, dues comprovacions.</b> Que les causes formin un sistema ' +
                 'complet (les seves probabilitats sumen 1) i que cada condicionada estigui escrita en el sentit ' +
                 'correcte: ' + K('P(' + efecto + ' \\mid A_i)') + ', mai a l\'inrevés.');
@@ -2076,11 +2076,11 @@
         var cincoPasosHtml =
           '<div class="mx-info"><b>Els cinc passos del mètode.</b>' +
           pasos([
-            '<b>Identifico l\'esdeveniment B</b>: la peça és defectuosa, ' + K('D') + '.',
+            '<b>Identifico el succés B</b>: la peça és defectuosa, ' + K('D') + '.',
             '<b>Identifico la partició</b>: ' + causas.map(function (c) { return esc(c.lab); }).join(', ') +
               '. Cada peça ve d\'una sola factoria, així que són incompatibles, i no n\'hi ha d\'altres: ' +
-              'la seva unió és tot. Les vostres probabilitats sumen ' + fracTxt(sumaF(causas.map(function (c) { return c.prior; }))) + '.',
-            '<b>Escric les dades en el lloc</b>: els percentatges de producció són les ' +
+              'la seva unió és tot. Les seves probabilitats sumen ' + fracTxt(sumaF(causas.map(function (c) { return c.prior; }))) + '.',
+            '<b>Col·loco les dades al seu lloc</b>: els percentatges de producció són les ' +
               K('P(A_i)') + ' i els de defectuoses són les ' + K('P(D \\mid A_i)') + '.',
             '<b>Aplico la fórmula</b>: ' + K('P(D) = \\sum_i P(A_i) \\cdot P(D \\mid A_i)') + '.',
             '<b>Interpreto</b>: ' + pct(fVal(ap.total), 3) + ' de la producció total surt defectuosa, ' +
@@ -2100,11 +2100,11 @@
                    'entre les altres dues <b>en proporció</b> al que ja produïen: ara fabriquen el ' +
                    pct(prod[0] / 100, 2) + ' i el ' + pct(prod[2] / 100, 2) + '. ' +
                    'La probabilitat de defectuosa passa a ' + pct(fVal(ap.total), 3) +
-                   ': llevar del sistema la factoria amb més fallades millora la qualitat global.')
-            : nota('<b>Prova a marcar la casella de tancament.</b> Veràs que en repartir el ' + pct(q2 / 100, 0) +
+                   ': treure del sistema la factoria amb més fallades millora la qualitat global.')
+            : nota('<b>Prova de marcar la casella de tancament.</b> Veuràs que en repartir el ' + pct(q2 / 100, 0) +
                    ' de la factoria 2 entre les altres dues, la probabilitat de defectuosa baixa: la pitjor branca ' +
-                   'desapareix i el seu pes li ho queden les millors.')) +
-          aviso('<b>Ull amb els percentatges.</b> El 60%, el 25% i el 15% són <b>pesos</b> del sistema ' +
+                   'desapareix i el seu pes se\'l queden les millors.')) +
+          aviso('<b>Compte amb els percentatges.</b> El 60%, el 25% i el 15% són <b>pesos</b> del sistema ' +
                 'complet i sumen 100%. L\'1%, el 4% i el 2% són <b>condicionades dins de cada factoria</b> ' +
                 'i no tenen per què sumar res. Confondre els dos papers és l\'error més habitual del tema.');
       });
@@ -2120,7 +2120,7 @@
       'Escriu les boles de cada urna com a enters, per exemple <code>3</code> blanques i <code>2</code> ' +
       'negres en la primera i <code>4</code> i <code>1</code> en la segona. ' +
       'El mecanisme d\'elecció d\'urna també es pot canviar. ' +
-      'Al final l\'applet compara el resultat correcte amb l\'<b>error clàssic</b> de sumar totes les opcions ' +
+      'Al final l\'applet compara el resultat correcte amb l\'<b>error clàssic</b> de sumar totes les ' +
       'boles com si estiguessin en una sola urna.',
       [
         { id: 'b1', label: 'Boles blanques a l\'urna 1', type: 'number', min: 0, max: 60, value: 3 },
@@ -2145,13 +2145,13 @@
               c.mec.value = 'moneda'; c.color.value = 'blanca';
             } },
           { label: 'Urna 1 amb 2B i 12N, urna 2 amb 3B i 10N',
-            title: 'P(negra) ≈ 0,8132; l\'error clàssic dóna 22/27',
+            title: 'P(negra) ≈ 0,8132; l\'error clàssic dona 22/27',
             apply: function (c) {
               c.b1.value = 2; c.n1.value = 12; c.b2.value = 3; c.n2.value = 10;
               c.mec.value = 'moneda'; c.color.value = 'negra';
             } },
           { label: 'La mateixa pregunta per la bola blanca',
-            title: 'P(blanca) ≈ 0,1868; l\'error clàssic dóna 5/27 ≈ 0,185',
+            title: 'P(blanca) ≈ 0,1868; l\'error clàssic dona 5/27 ≈ 0,185',
             apply: function (c) {
               c.b1.value = 2; c.n1.value = 12; c.b2.value = 3; c.n2.value = 10;
               c.mec.value = 'moneda'; c.color.value = 'blanca';
@@ -2203,12 +2203,12 @@
           { lab: 'U1', p: causas[0].prior, color: COL.verde, hijos: [
             { lab: color.charAt(0).toUpperCase(), p: causas[0].cond, color: COL.azul,
               camino: 'urna 1 i ' + color },
-            { lab: 'otra', p: fResta(UNO, causas[0].cond), color: COL.gris, camino: 'urna 1, un altre color' }
+            { lab: 'altra', p: fResta(UNO, causas[0].cond), color: COL.gris, camino: 'urna 1, un altre color' }
           ] },
           { lab: 'U2', p: causas[1].prior, color: COL.rojo, hijos: [
             { lab: color.charAt(0).toUpperCase(), p: causas[1].cond, color: COL.azul,
               camino: 'urna 2 i ' + color },
-            { lab: 'otra', p: fResta(UNO, causas[1].cond), color: COL.gris, camino: 'urna 2, un altre color' }
+            { lab: 'altra', p: fResta(UNO, causas[1].cond), color: COL.gris, camino: 'urna 2, un altre color' }
           ] }
         ] }, {
           cap: 'Primera etapa: el mecanisme (' + esc(mec.txt) + '). Segona etapa: l\'extracció, amb la ' +
@@ -2228,8 +2228,8 @@
               nota: 'sumar totes les boles: ' + (f1 + f2) + ' de ' + (t1 + t2) }
           ],
           max: 1,
-          cap: 'Ajuntar les boles de les dues urnes només donaria el resultat correcte si les urnes tinguessin el ' +
-               'mateix nombre de boles i es triessin amb la mateixa probabilitat.'
+          cap: 'Ajuntar les boles de les dues urnes només dona el resultat correcte si la probabilitat de triar cada ' +
+               'urna és proporcional al seu nombre de boles, o si totes dues tenen la mateixa proporció de boles d\'aquest color.'
         });
 
         return arb +
@@ -2249,9 +2249,9 @@
              fracTex(causas[1].prior) + ' \\cdot ' + fracTex(causas[1].cond) + ' = ' + fracFull(ap.total)) +
           '</div>' +
           (iguales
-            ? bien('Amb aquestes dades concretes l\'error clàssic dóna <b>per casualitat</b> el mateix nombre, ' +
-                   'perquè les urnes estan equilibrades. Canvia el nombre de boles d\'una urna i veureu que ' +
-                   'els dos resultats se separen.')
+            ? bien('Amb aquestes dades l\'error clàssic dona el mateix nombre, perquè les dues urnes tenen la mateixa ' +
+                   'proporció de boles d\'aquest color o perquè cadascuna es tria amb probabilitat proporcional al seu ' +
+                   'nombre de boles. Trenca les dues condicions alhora i els resultats se separen.')
             : mal('<b>L\'error clàssic.</b> Sumar totes les boles i calcular ' +
                   K('\\frac{' + (f1 + f2) + '}{' + (t1 + t2) + '} = ' + fracTex(errClasico)) +
                   ' està <b>mal</b>: això respondria a un altre experiment, el de bolcar les dues urnes en una ' +
@@ -2260,11 +2260,11 @@
           nota('<b>Quan pesa més una bola.</b> L\'urna 1 té ' + t1 + ' boles i es tria amb probabilitat ' +
                fracTxt(causas[0].prior) + ', així que cadascuna de les seves boles té probabilitat ' +
                fracTxt(fDiv(causas[0].prior, frac(t1, 1))) + ' de sortir; en l\'urna 2, ' +
-               fracTxt(fDiv(causas[1].prior, frac(t2, 1))) + '. Només si aquests dos nombres coincideixen es pot trobar ' +
-               'ajuntar tot en una urna única.') +
+               fracTxt(fDiv(causas[1].prior, frac(t2, 1))) + '. Només si aquests dos nombres coincideixen es pot ' +
+               'ajuntar tot en una única urna.') +
           aviso('<b>Comprovació ràpida.</b> El resultat ha de caure entre ' +
                 K(fracTex(causas[0].cond)) + ' i ' + K(fracTex(causas[1].cond)) +
-                ', les dues proporcions de cada urna. Si us sortiu fora d\'aquest interval, hi ha un error de comptes.');
+                ', les dues proporcions de cada urna. Si surts fora d\'aquest interval, hi ha un error de càlcul.');
       });
   };
 
@@ -2276,20 +2276,20 @@
       'El mètode dels cinc passos',
       'Gairebé tots els problemes de probabilitat total i de Bayes es resolen amb el mateix guió de cinc ' +
       'passos. Escriu el sistema de causes i el nom de l\'efecte i l\'applet omple el guió amb tu. ' +
-      FORMATO_CAUSAS + ' Trieu a més si la pregunta és <b>directa</b> (probabilitat total) o ' +
+      FORMATO_CAUSAS + ' Tria, a més, si la pregunta és <b>directa</b> (probabilitat total) o ' +
       '<b>inversa</b> (Bayes): el pas 4 canvia de fórmula, però els altres quatre són idèntics.',
       [
         { id: 'causas', label: 'Sistema complet de causes', type: 'area', rows: 5,
           value: 'Màquina A; 35%; 3%\nMàquina B; 40%; 2%\nMàquina C; 25%; 4%' },
-        { id: 'efecto', label: 'Nom curt de l\'efecte (succès B)', type: 'text', value: 'D' },
+        { id: 'efecto', label: 'Nom curt de l\'efecte (succés B)', type: 'text', value: 'D' },
         { id: 'exp', label: 'Experiment', type: 'text', value: 'Es tria un cargol a l\'atzar de la producció' },
         { id: 'tipo', label: 'Tipus de pregunta', type: 'select', value: 'directa', options: [
-          { value: 'directa', label: 'Directa: quin és P(B)?' },
+          { value: 'directa', label: 'Directa: quina és P(B)?' },
           { value: 'inversa', label: 'Inversa: de quina causa ve, sabent B?' }
         ] },
         { id: 'cual', label: 'Causa d\'interès (per a la pregunta inversa)', type: 'number', min: 1, max: 6, value: 1 },
         { type: 'presets', list: [
-          { label: 'Tres màquines de caragols',
+          { label: 'Tres màquines de cargols',
             title: 'P(D) = 0,0285',
             apply: function (c) {
               c.causas.value = 'Màquina A; 35%; 3%\nMàquina B; 40%; 2%\nMàquina C; 25%; 4%';
@@ -2310,16 +2310,16 @@
               c.exp.value = 'Es tria una peça defectuosa i es pregunta d\'on ve';
             } },
           { label: 'Institut: ciències i lletres',
-            title: 'P(aprueba) = 0,69',
+            title: 'P(aprova) = 0,69',
             apply: function (c) {
-              c.causas.value = 'Ciencias; 45%; 80%\nLetras; 55%; 60%';
+              c.causas.value = 'Ciències; 45%; 80%\nLletres; 55%; 60%';
               c.efecto.value = 'A'; c.tipo.value = 'directa'; c.cual.value = 1;
               c.exp.value = 'Es tria un estudiant a l\'atzar de l\'institut';
             } },
           { label: 'Urna sense devolució: la segona bola',
-            title: 'P(segona roja) = 0,4',
+            title: 'P(segona vermella) = 0,4',
             apply: function (c) {
-              c.causas.value = 'Primera roja; 4/10; 3/9\nPrimera azul; 6/10; 4/9';
+              c.causas.value = 'Primera vermella; 4/10; 3/9\nPrimera blava; 6/10; 4/9';
               c.efecto.value = 'R'; c.tipo.value = 'directa'; c.cual.value = 1;
               c.exp.value = 'Urna amb 4 vermelles i 6 blaus; s\'extreuen dues boles sense devolució';
             } },
@@ -2366,7 +2366,7 @@
 
         var arb = arbolCausas(causas, efecto, {
           cap: inversa
-            ? 'La pregunta inversa recorre l\'arbre <b>cap enrere</b>: es coneix el full i cerca la branca.'
+            ? 'La pregunta inversa recorre l\'arbre <b>cap enrere</b>: es coneix la fulla i es busca la branca.'
             : 'La pregunta directa recorre l\'arbre cap endavant: es multipliquen els camins i se sumen.'
         });
 
@@ -2381,15 +2381,15 @@
                  efecto + ' \\mid A_' + (idx + 1) + ')}{P(' + efecto + ')} = \\frac{' +
                  fracTex(ap.prods[idx]) + '}{' + fracTex(ap.total) + '} = ' + fracFull(post))
             : KD('P(' + efecto + ') = ' + sumaTex + ' = ' + fracFull(ap.total))) +
-          'Fixa\'t en què, en els dos casos, el <b>denominador</b> del problema és la probabilitat total: ' +
+          'Fixa\'t que, en els dos casos, el <b>denominador</b> del problema és la probabilitat total: ' +
           'cal calcular-la sempre, fins i tot quan la pregunta és inversa.</div>' +
           tablaBayes(causas, efecto, inversa ? idx : -1).html +
-          nota('<b>L\'script no canvia.</b> Els passos 1 a 4 són idèntics per a la pregunta directa i ' +
+          nota('<b>El guió no canvia.</b> Els passos 1 a 4 són idèntics per a la pregunta directa i ' +
                'inversa; només el pas 5 tria fórmula. Per això convé automatitzar els quatre primers: ' +
                'qui identifica bé la partició i col·loca bé les dades ja té el problema resolt.') +
           aviso('<b>Senyals que la pregunta és inversa.</b> «Sabent que ha sortit defectuosa», ' +
                 '«ha donat positiu, quina és la probabilitat d\'estar malalt?», «s\'observa l\'efecte, ' +
-                'De quina causa ve?». Si la dada és el <b>efecte</b> i la pregunta és per la <b>causa</b>, ' +
+                'de quina causa ve?». Si la dada és l\'<b>efecte</b> i la pregunta és per la <b>causa</b>, ' +
                 'és Bayes.');
       });
   };
@@ -2400,7 +2400,7 @@
   R.bayes = function (node) {
     shell(node,
       'El teorema de Bayes pas a pas',
-      'Bayes li dóna la volta a l\'arbre: s\'observa l\'efecte i es pregunta per la causa. ' +
+      'Bayes li dona la volta a l\'arbre: s\'observa l\'efecte i es pregunta per la causa. ' +
       'La fórmula és un quocient on el numerador és <b>un sol camí</b> i el denominador és la ' +
       '<b>suma de tots</b>: $P(A_i \\mid B) = \\dfrac{P(A_i)P(B \\mid A_i)}{\\sum_j P(A_j)P(B \\mid A_j)}$. ' +
       FORMATO_CAUSAS + ' Tria la causa d\'interès amb el selector i compara la probabilitat ' +
@@ -2411,7 +2411,7 @@
         { id: 'efecto', label: 'Nom curt de l\'efecte', type: 'text', value: 'D' },
         { id: 'cual', label: 'Causa d\'interès (nombre de línia)', type: 'number', min: 1, max: 6, value: 2 },
         { type: 'presets', list: [
-          { label: 'Tres factories: vé de la 2?',
+          { label: 'Tres factories: ve de la 2?',
             title: 'P(F2 | D) = 0,5263',
             apply: function (c) {
               c.causas.value = 'Factoria 1; 60%; 1%\nFactoria 2; 25%; 4%\nFactoria 3; 15%; 2%';
@@ -2424,7 +2424,7 @@
               c.efecto.value = 'N'; c.cual.value = 1;
             } },
           { label: 'Prova mèdica: positiu',
-            title: 'P(enfermo | positivo) = 1/6 ≈ 0,1667',
+            title: 'P(malalt | positiu) = 1/6 ≈ 0,1667',
             apply: function (c) {
               c.causas.value = 'Malalt; 1%; 99%\nSa; 99%; 5%';
               c.efecto.value = 'P'; c.cual.value = 1;
@@ -2432,16 +2432,16 @@
           { label: 'Correu amb la paraula gratis',
             title: 'P(spam | gratis) ≈ 0,930',
             apply: function (c) {
-              c.causas.value = 'Spam; 40%; 60%\nLegítimo; 60%; 3%';
+              c.causas.value = 'Spam; 40%; 60%\nLegítim; 60%; 3%';
               c.efecto.value = 'G'; c.cual.value = 1;
             } },
-          { label: 'Tres màquines de caragols',
+          { label: 'Tres màquines de cargols',
             apply: function (c) {
               c.causas.value = 'Màquina A; 35%; 3%\nMàquina B; 40%; 2%\nMàquina C; 25%; 4%';
               c.efecto.value = 'D'; c.cual.value = 3;
             } },
           { label: 'Fumador amb malaltia respiratòria',
-            title: 'P(fumador | enfermedad) ≈ 0,605',
+            title: 'P(fumador | malaltia) ≈ 0,605',
             apply: function (c) {
               c.causas.value = 'Fumador; 30%; 25%\nNo fumador; 70%; 7%';
               c.efecto.value = 'R'; c.cual.value = 1;
@@ -2505,11 +2505,11 @@
             : nota('<b>Com ha actualitzat l\'evidència.</b> La causa "' + esc(elegida.lab) + '" passa de ' +
                    pct(fVal(elegida.prior), 2) + ' a ' + pct(fVal(post[idx]), 2) + '. ' +
                    (subeBaja > 0
-                     ? 'Puja perquè la vostra versemblança ' + K('P(' + efecto + ' \\mid A_' + (idx + 1) + ') = ' +
+                     ? 'Puja perquè la seva versemblança ' + K('P(' + efecto + ' \\mid A_' + (idx + 1) + ') = ' +
                        S.kf(fVal(elegida.cond), 4) + '') + ' és major que la mitjana ' +
                        K(S.kf(fVal(ap.total), 4)) + ': l\'efecte és més propi d\'aquesta causa.'
-                     : 'Baixa perquè la vostra versemblança ' + K(S.kf(fVal(elegida.cond), 4)) +
-                       ' és menor que la mitjana ' + K(S.kf(fVal(ap.total), 4)) + ': efecte és poc propi ' +
+                     : 'Baixa perquè la seva versemblança ' + K(S.kf(fVal(elegida.cond), 4)) +
+                       ' és menor que la mitjana ' + K(S.kf(fVal(ap.total), 4)) + ': l\'efecte és poc propi ' +
                        'd\'aquesta causa.'))) +
           bien('<b>Control obligatori.</b> Les probabilitats a posteriori sumen ' +
                K(fracTex(sumaF(post))) + ' = 1. Si no sumen 1, hi ha un error en el denominador.') +
@@ -2585,8 +2585,8 @@
             cond: fDiv(S.decFrac(ds[i]), frac(100, 1)) });
         }
         if (causas.length < 2)
-          throw Error('Fan falta almenys dues factories amb producció positiva per a poder preguntar de ' +
-                      'quin ve la peça. Puja els lliscadors de producció.');
+          throw Error('Calen almenys dues factories amb producció positiva per a poder preguntar de ' +
+                      'quina ve la peça. Puja els lliscadors de producció.');
         var ap = aportaciones(causas);
         if (fIgual(ap.total, CERO))
           throw Error('Si cap factoria produeix peces defectuoses, no pot haver arribat una peça ' +
@@ -2631,7 +2631,7 @@
               color: PALETA[i % PALETA.length] };
           }),
           cols: 20,
-          cap: 'De cada 100 peces defectuoses que arriben a control, aquest és el ' +
+          cap: 'De cada 100 peces defectuoses que arriben a control, aquest és el repartiment aproximat per ' +
                'factoria de procedència.'
         });
 
@@ -2665,17 +2665,17 @@
     shell(node,
       'La prova mèdica i la seva interpretació',
       'Una malaltia afecta a l\'1% de la població. La prova detecta al 99% dels malalts ' +
-      '(sensibilitat) i dóna un 5% de falsos positius, és a dir, té un 95% d\'especificitat. ' +
+      '(sensibilitat) i dona un 5% de falsos positius, és a dir, té un 95% d\'especificitat. ' +
       'Has donat positiu: quina és la probabilitat d\'estar malalt? ' +
       'Mou els tres lliscadors, per exemple prevalença <code>1</code>, sensibilitat <code>99</code> ' +
-      'i especificitat <code>95</code>, i observa el pictograma de la taxa basi.',
+      'i especificitat <code>95</code>, i observa el pictograma de la taxa base.',
       [
-        { id: 'prev', label: 'Prevalència de la malaltia (%)', type: 'range', min: 0.1, max: 60, step: 0.1, value: 1 },
+        { id: 'prev', label: 'Prevalença de la malaltia (%)', type: 'range', min: 0.1, max: 60, step: 0.1, value: 1 },
         { id: 'sens', label: 'Sensibilitat: positius entre malalts (%)', type: 'range', min: 50, max: 100, step: 0.5, value: 99 },
         { id: 'espe', label: 'Especificitat: negatius entre sans (%)', type: 'range', min: 50, max: 100, step: 0.5, value: 95 },
         { type: 'presets', list: [
           { label: 'Dades de l\'enunciat: prevalença de l\'1 %',
-            title: 'P(enfermo | positivo) = 1/6 ≈ 16,7 %',
+            title: 'P(malalt | positiu) = 1/6 ≈ 16,7 %',
             apply: function (c) { c.prev.value = 1; c.sens.value = 99; c.espe.value = 95; } },
           { label: 'Malaltia molt rara: 0,1 %',
             title: 'P(malalt | positiu) ≈ 1,9 %',
@@ -2687,9 +2687,9 @@
             title: 'P(malalt | positiu) ≈ 95,2 %',
             apply: function (c) { c.prev.value = 50; c.sens.value = 99; c.espe.value = 95; } },
           { label: 'Millorar la prova: només 1% de falsos positius',
-            title: 'Amb prevalença de l\'1%, P(enfermo | positivo) = 50 %',
+            title: 'Amb prevalença de l\'1%, P(malalt | positiu) = 50 %',
             apply: function (c) { c.prev.value = 1; c.sens.value = 99; c.espe.value = 99; } },
-          { label: 'Prova de garbellat poc específica',
+          { label: 'Prova de cribratge poc específica',
             apply: function (c) { c.prev.value = 1; c.sens.value = 99; c.espe.value = 80; } }
         ] }
       ],
@@ -2729,10 +2729,10 @@
             { lab: 'Malalt', celdas: [nc(vp, 1), nc(fn, 1)], total: nc(enf, 1) },
             { lab: 'Sa', celdas: [nc(fpos, 1), nc(vn, 1)], total: nc(san, 1) }
           ],
-          capC: 'Freqüències naturals sobre ' + nc(N, 0) + ' personas', capF: 'Estat real',
+          capC: 'Freqüències naturals sobre ' + nc(N, 0) + ' persones', capF: 'Estat real',
           resalta: { f: 0, c: 0 },
           cap: 'Dels ' + nc(vp + fpos, 1) + ' positius, només ' + nc(vp, 1) + ' estan realment malalts. ' +
-               'Els falsos positius vénen d\'un grup enorme (' + nc(san, 1) + ' persones sanes), ' +
+               'Els falsos positius venen d\'un grup enorme (' + nc(san, 1) + ' persones sanes), ' +
                'i per això són tants.'
         });
 
@@ -2750,19 +2750,19 @@
           ],
           cols: 50,
           cap: 'Mil persones de la població. Les caselles vermelles i morades són <b>tots</b> els positius: ' +
-               'la probabilitat que cerques és la proporció de vermelles entre vermelles i estatges.'
+               'la probabilitat que busques és la proporció de vermelles entre vermelles i morades.'
         });
 
         var comp = barras({
           items: [
             { lab: 'Sensibilitat', valor: fVal(s), txt: pct(fVal(s), 1), color: COL.verde,
-              nota: 'P(positivo | enfermo): dada de la prova' },
-            { lab: 'P(enfermo | +)', valor: fVal(vpp), txt: fracTxt(vpp) + ' = ' + pct(fVal(vpp), 2),
+              nota: 'P(positiu | malalt): dada de la prova' },
+            { lab: 'P(malalt | +)', valor: fVal(vpp), txt: fracTxt(vpp) + ' = ' + pct(fVal(vpp), 2),
               color: COL.rojo, nota: 'el que de debò t\'interessa' },
-            { lab: 'P(sano | \u2212)', valor: fVal(vpn), txt: pct(fVal(vpn), 3), color: COL.teal,
+            { lab: 'P(sa | \u2212)', valor: fVal(vpn), txt: pct(fVal(vpn), 3), color: COL.teal,
               nota: 'fiabilitat d\'un resultat negatiu' },
             { lab: 'Prevalença', valor: fVal(p), txt: pct(fVal(p), 2), color: COL.azul,
-              nota: 'la taxa basi, la dada que la intuïció oblida' }
+              nota: 'la taxa base, la dada que la intuïció oblida' }
           ],
           max: 1,
           cap: 'La sensibilitat i ' + K('P(\\text{malalt} \\mid +)') + ' són dos números completament ' +
@@ -2779,7 +2779,7 @@
 
         return arb + tabFrec + pic + comp +
           resultado(fracTxt(vpp) + '  =  ' + nc(fVal(vpp), 4) + '  =  ' + pct(fVal(vpp), 2),
-            'P(enfermo | positivo), el valor predictiu positiu') +
+            'P(malalt | positiu), el valor predictiu positiu') +
           '<div class="mx-info"><b>Els comptes complets.</b>' +
           pasos([
             'Probabilitat total de donar positiu: ' +
@@ -2787,21 +2787,21 @@
                  ' + ' + fracTex(noP) + ' \\cdot ' + fracTex(fp) + ' = ' + fracFull(ap.total)),
             'Bayes: ' + KD('P(E \\mid +) = \\frac{P(E)P(+ \\mid E)}{P(+)} = \\frac{' + fracTex(ap.prods[0]) +
               '}{' + fracTex(ap.total) + '} = ' + fracFull(vpp)),
-            'Interpretació amb freqüències: de cada ' + nc(N, 0) + ' personas, ' + nc(vp + fpos, 1) +
+            'Interpretació amb freqüències: de cada ' + nc(N, 0) + ' persones, ' + nc(vp + fpos, 1) +
               ' donen positiu i només ' + nc(vp, 1) + ' estan malaltes.'
           ]) + '</div>' +
-          tabla(['Prevalença', 'P(positivo)', 'P(malalt | positiu)'], barrido) +
+          tabla(['Prevalença', 'P(positiu)', 'P(malalt | positiu)'], barrido) +
           (fVal(vpp) < 0.5
             ? mal('<b>Un positiu no és un diagnòstic.</b> Amb aquesta prevalença, més de la meitat dels ' +
                   'positius són <b>falsos</b>: ' + pct(1 - fVal(vpp), 2) + ' dels qui donen positiu estan ' +
-                  'sans. Per això les proves de garbellat es repeteixen o es confirmen amb una altra prova diferent.')
+                  'sans. Per això les proves de cribratge es repeteixen o es confirmen amb una altra prova diferent.')
             : bien('<b>Aquí el positiu sí que és informatiu.</b> ' + pct(fVal(vpp), 2) +
-                   ' dels positius corresponen a persones realment malaltes. Fixa\'t en què heu canviat ' +
-                   'per a arribar aquí: pujar la prevalença o pujar l\'especificitat.')) +
+                   ' dels positius corresponen a persones realment malaltes. Fixa\'t què has canviat ' +
+                   'per arribar fins aquí: apujar la prevalença o apujar l\'especificitat.')) +
           nota('<b>Els dos camins cap a un positiu.</b> Malalts que donen positiu: ' + nc(vp, 1) +
                ' persones. Sans que donen positiu: ' + nc(fpos, 1) + '. ' +
                'El segon grup és gran no perquè la prova sigui dolenta, sinó perquè el grup de sans és ' +
-               'gigantesco: ' + pct(1 - fVal(vpp), 1) + ' enfront de ' + pct(fVal(vpp), 1) + '.') +
+               'gegantí: ' + pct(1 - fVal(vpp), 1) + ' enfront de ' + pct(fVal(vpp), 1) + '.') +
           aviso('<b>Què cal preguntar sempre.</b> La sensibilitat i l\'especificitat descriuen la prova; ' +
                 'el valor predictiu descriu <b>el teu cas</b>, i depèn a més de la prevalença. ' +
                 'Sense la taxa base, la fiabilitat de la prova no diu res sobre el que t\'està passant.');
@@ -2814,15 +2814,15 @@
   R.tasaBase = function (node) {
     shell(node,
       'L\'oblit de la taxa base',
-      'La intuïció sol respondre amb la <b>fiabilitat de la prova</b> quan us pregunten per la ' +
-      '<b>probabilitat de la causa</b>. Escriu primer la teva aposta al lliscador «tu intuición» ' +
-      '(p. ex. <code>90</code>%), i després compareu-la amb el resultat exacte de Bayes. ' +
+      'La intuïció sol respondre amb la <b>fiabilitat de la prova</b> quan et pregunten per la ' +
+      '<b>probabilitat de la causa</b>. Escriu primer la teva aposta al lliscador «la teva intuïció» ' +
+      '(p. ex. <code>90</code>%), i després compara-la amb el resultat exacte de Bayes. ' +
       'La taxa base és la prevalença: com més rara és la causa, més s\'equivoca la intuïció.',
       [
         { id: 'base', label: 'Taxa base de la causa (%)', type: 'range', min: 0.1, max: 60, step: 0.1, value: 1 },
         { id: 'acierto', label: 'Encert de l\'indici sobre la causa (%)', type: 'range', min: 50, max: 100, step: 0.5, value: 99 },
         { id: 'falso', label: 'Falses alarmes sobre la resta (%)', type: 'range', min: 0, max: 50, step: 0.5, value: 5 },
-        { id: 'intu', label: 'La teva intuïció: P(causa | indicio) (%)', type: 'range', min: 0, max: 100, step: 1, value: 90 },
+        { id: 'intu', label: 'La teva intuïció: P(causa | indici) (%)', type: 'range', min: 0, max: 100, step: 1, value: 90 },
         { type: 'presets', list: [
           { label: 'Prova mèdica de l\'1 %',
             title: 'La intuïció diu 99%; Bayes diu 16,7%',
@@ -2883,7 +2883,7 @@
             { lab: 'Bayes', valor: fVal(real), txt: fracTxt(real) + ' = ' + pct(fVal(real), 2),
               color: COL.verde, nota: 'el valor exacte' },
             { lab: 'Fiabilitat de l\'indici', valor: fVal(s), txt: pct(fVal(s), 1), color: COL.gris,
-              nota: 'P(indicio | causa): el número que enganya' },
+              nota: 'P(indici | causa): el nombre que enganya' },
             { lab: 'Taxa base', valor: fVal(p), txt: pct(fVal(p), 2), color: COL.azul,
               nota: 'la dada que s\'oblida' }
           ],
@@ -2894,17 +2894,17 @@
         var error = Math.abs(intu / 100 - fVal(real));
         var veredicto = error < 0.05
           ? bien('<b>Molt bé.</b> La teva intuïció s\'ha quedat a ' + nc(100 * error, 1) +
-                 ' punts percentuals del valor exacte: has tingut en compte la taxa basi.')
+                 ' punts percentuals del valor exacte: has tingut en compte la taxa base.')
           : (intu / 100 > fVal(real)
-            ? mal('<b>Has caigut en l\'oblit de la taxa base.</b> La teva aposta es passa en ' +
-                  nc(100 * error, 1) + ' punts percentuals. Fes raonat amb la fiabilitat de l\'indici ' +
+            ? mal('<b>Oblit de la taxa base.</b> Aquesta aposta es passa en ' +
+                  nc(100 * error, 1) + ' punts percentuals: és el que passa quan es raona amb la fiabilitat de l\'indici ' +
                   '(' + pct(fVal(s), 1) + ') en lloc d\'amb la mescla de causes.')
             : nota('La teva aposta es queda ' + nc(100 * error, 1) + ' punts percentuals per sota. ' +
                    'És l\'error contrari, menys freqüent: has infravalorat el pes de l\'indici.'));
 
         return pic + comp +
           resultado(pct(fVal(real), 2) + '   enfront del teu   ' + pct(intu / 100, 0),
-            'P(causa | indicio): valor exacte enfront d\'intuïció') +
+            'P(causa | indici): valor exacte enfront d\'intuïció') +
           veredicto +
           '<div class="mx-info"><b>Els comptes.</b>' +
           pasos([
@@ -2926,11 +2926,11 @@
               fracTxt(real) + ' = ' + pct(fVal(real), 2)], clase: 'ap-hi' }
           ]) +
           nota('<b>La regla d\'or.</b> ' + K('P(A \\mid B)') + ' depèn de tres coses, no d\'una: ' +
-               'la fiabilitat de l\'indici, les falses alarmes i la <b>taxa basi</b>. ' +
-               'Si la causa és molt rara, fan falta indicis extraordinàriament específics perquè ' +
+               'la fiabilitat de l\'indici, les falses alarmes i la <b>taxa base</b>. ' +
+               'Si la causa és molt rara, calen indicis extraordinàriament específics perquè ' +
                K('P(A \\mid B)') + ' sigui alta.') +
           aviso('<b>Prova aquest experiment.</b> Deixa l\'encert en ' + pct(fVal(s), 0) +
-                ' i baixa la taxa basi al 0,1%: veuràs que ' + K('P(A \\mid B)') +
+                ' i baixa la taxa base al 0,1%: veuràs que ' + K('P(A \\mid B)') +
                 ' s\'enfonsa sense que la prova hagi empitjorat ni una mica. La prova és la mateixa; ' +
                 'el que ha canviat és el món al qual s\'aplica.');
       });
@@ -2970,10 +2970,10 @@
   R.montyHall = function (node) {
     shell(node,
       'El problema de les tres portes',
-      'Eleges una de tres portes; el presentador, que sap on està el premi, obre una altra amb una cabra ' +
-      'i t\'ofereix canviar. Convé? Jugueu primer a mà: trieu porta, premeu <b>Jugeu una partida</b> ' +
-      'i després <b>Em quedo</b> o <b>Canvi de porta</b>. Quan tinguis una intuïció, escriu un nombre ' +
-      'de partides (per exemple <code>5000</code>) i prem <b>Simular</b>: la miniaplicació juga milers de partides ' +
+      'Tries una de tres portes; el presentador, que sap on és el premi, n\'obre una altra amb una cabra ' +
+      'i t\'ofereix canviar. Convé? Juga primer a mà: tria porta, prem <b>Juga una partida</b> ' +
+      'i després <b>Em quedo</b> o <b>Canvio de porta</b>. Quan tinguis una intuïció, escriu un nombre ' +
+      'de partides (per exemple <code>5000</code>) i prem <b>Simular</b>: l\'applet juga milers de partides ' +
       'amb les dues estratègies i compara les freqüències amb les probabilitats exactes.',
       [
         { id: 'puerta', label: 'Porta que tries', type: 'select', value: '1', options: [
@@ -2994,7 +2994,7 @@
           } },
         { id: 'bQuedo', type: 'boton', label: 'Em quedo',
           onClick: function (ctl, extra) { resuelveRonda(extra, false); } },
-        { id: 'bCambio', type: 'boton', label: 'Canvi de porta',
+        { id: 'bCambio', type: 'boton', label: 'Canvio de porta',
           onClick: function (ctl, extra) { resuelveRonda(extra, true); } },
         { id: 'bSim', type: 'boton', label: 'Simular les partides',
           onClick: function (ctl, extra) {
@@ -3046,14 +3046,14 @@
                      '. El premi estava a la porta ' + r.premio + '.')
               : mal('<b>Has perdut.</b> Estratègia: ' + (r.decision === 'cambio' ? 'cambiar' : 'quedarse') +
                     '. El premi estava a la porta ' + r.premio + '.'))
-            : nota('Heu triat la porta ' + r.eleg + ' i el presentador ha obert la ' + r.abierta +
-                   ', que tenia una cabra. Ara decideix: <b>Em quedo</b> o <b>Canvi de porta</b>.'))
-          : nota('Trieu una porta al selector i premeu <b>Jugeu una partida</b> per a començar.');
+            : nota('Has triat la porta ' + r.eleg + ' i el presentador ha obert la ' + r.abierta +
+                   ', que tenia una cabra. Ara decideix: <b>Em quedo</b> o <b>Canvio de porta</b>.'))
+          : nota('Tria una porta al selector i prem <b>Juga una partida</b> per començar.');
 
         var marcador = tabla(['Estratègia', 'Partides jugades', 'Guanyades', 'Freqüència relativa', 'Probabilitat exacta'], [
-          ['Quedar', String(h.qJug), String(h.qGan),
+          ['Quedar-se', String(h.qJug), String(h.qGan),
             h.qJug ? nc(h.qGan / h.qJug, 4) : '\u2014', K('\\frac{1}{3} \\approx 0{,}3333')],
-          ['Canvia', String(h.cJug), String(h.cGan),
+          ['Canviar', String(h.cJug), String(h.cGan),
             h.cJug ? nc(h.cGan / h.cJug, 4) : '\u2014', K('\\frac{2}{3} \\approx 0{,}6667')]
         ]);
 
@@ -3063,17 +3063,17 @@
           var fQ = sm.ganaQ / sm.n, fC = sm.ganaC / sm.n;
           simHtml = barras({
             items: [
-              { lab: 'Quedar', valor: fQ, txt: nc(fQ, 4) + ' (' + nc(sm.ganaQ, 0) + ' de ' + nc(sm.n, 0) + ')',
-                color: COL.rojo, nota: 'probabilidad exacta 1/3 = 0,3333' },
-              { lab: 'Canvia', valor: fC, txt: nc(fC, 4) + ' (' + nc(sm.ganaC, 0) + ' de ' + nc(sm.n, 0) + ')',
-                color: COL.verde, nota: 'probabilidad exacta 2/3 = 0,6667' }
+              { lab: 'Quedar-se', valor: fQ, txt: nc(fQ, 4) + ' (' + nc(sm.ganaQ, 0) + ' de ' + nc(sm.n, 0) + ')',
+                color: COL.rojo, nota: 'probabilitat exacta 1/3 = 0,3333' },
+              { lab: 'Canviar', valor: fC, txt: nc(fC, 4) + ' (' + nc(sm.ganaC, 0) + ' de ' + nc(sm.n, 0) + ')',
+                color: COL.verde, nota: 'probabilitat exacta 2/3 = 0,6667' }
             ],
             max: 1,
             cap: 'Freqüències relatives de victòria en ' + nc(sm.n, 0) + ' partides simulades amb la llavor ' +
                  esc(String(v.semilla)) + '. S\'acosten a 1/3 i 2/3 com anuncia la llei dels grans nombres.'
           }) +
           resultado(nc(fC, 4) + '   enfront de   ' + nc(fQ, 4),
-            'Freqüència de victòria canviant i quedant-se en ' + nc(sm.n, 0) + ' partidas') +
+            'Freqüència de victòria canviant i quedant-se en ' + nc(sm.n, 0) + ' partides') +
           kvs([
             ['Partides simulades', nc(sm.n, 0)],
             ['Victòries quedant', nc(sm.ganaQ, 0) + ' (' + pct(fQ, 2) + ')'],
@@ -3082,17 +3082,17 @@
             ['Desviació respecte a 2/3', nc(Math.abs(fC - 2 / 3), 4)]
           ]);
         } else {
-          simHtml = aviso('Escriu el nombre de partides i premeu <b>Simular les partides</b>: Veureu la partida ' +
+          simHtml = aviso('Escriu el nombre de partides i prem <b>Simular les partides</b>: veuràs la ' +
                           'freqüència relativa de victòria amb cada estratègia.');
         }
 
         var bayes =
-          '<div class="mx-info"><b>Bayes explica la paradoxa.</b> Cridem ' + K('C_i') +
+          '<div class="mx-info"><b>Bayes explica la paradoxa.</b> Anomenem ' + K('C_i') +
           ' a «el premi està darrere de la porta $i$» i ' + K('B') +
           ' a «el presentador obre la porta 3» (havent triat tu la 1).' +
           pasos([
             'A priori: ' + K('P(C_1) = P(C_2) = P(C_3) = \\frac{1}{3}') + '.',
-            'Verosimilituds: ' + K('P(B \\mid C_1) = \\frac{1}{2}') + ' (pot obrir la 2 o la 3), ' +
+            'Versemblances: ' + K('P(B \\mid C_1) = \\frac{1}{2}') + ' (pot obrir la 2 o la 3), ' +
               K('P(B \\mid C_2) = 1') + ' (només pot obrir la 3) i ' + K('P(B \\mid C_3) = 0') +
               ' (no obre la porta del premi).',
             'Probabilitat total: ' +
@@ -3100,15 +3100,15 @@
             'Bayes: ' + KD('P(C_1 \\mid B) = \\frac{\\frac{1}{3} \\cdot \\frac{1}{2}}{\\frac{1}{2}} = \\frac{1}{3}' +
               ' \\qquad P(C_2 \\mid B) = \\frac{\\frac{1}{3} \\cdot 1}{\\frac{1}{2}} = \\frac{2}{3}')
           ]) +
-          'Canvia <b>duplica</b> la probabilitat de guanyar. La clau és que el presentador ' +
-          '<b>sap</b> on està el premi: la seva elecció no és atzarosa i per això transporta informació ' +
+          'Canviar <b>duplica</b> la probabilitat de guanyar. La clau és que el presentador ' +
+          '<b>sap</b> on és el premi: la seva elecció no és a l\'atzar i per això transporta informació ' +
           'cap a la porta que no ha obert.</div>';
 
         var bb = barrasBayes({
           causas: [
             { lab: 'Premi a la teva', prior: frac(1, 3), cond: frac(1, 2), color: COL.rojo },
-            { lab: 'Premi en l\'altra', prior: frac(1, 3), cond: frac(1, 1), color: COL.verde },
-            { lab: 'Premi en l\'obert', prior: frac(1, 3), cond: frac(0, 1), color: COL.gris }
+            { lab: 'Premi a l\'altra', prior: frac(1, 3), cond: frac(1, 1), color: COL.verde },
+            { lab: 'Premi a l\'oberta', prior: frac(1, 3), cond: frac(0, 1), color: COL.gris }
           ],
           efecto: 'B',
           cap: 'Aportació de cada hipòtesi al succés «el presentador obre aquesta porta». ' +
@@ -3120,8 +3120,8 @@
                'probabilitat 1/2, però això només valdria si la porta oberta s\'hagués triat a l\'atzar. ' +
                'El presentador evita sempre el premi, així que la informació que aporta no és simètrica.') +
           aviso('<b>Una variant que ho aclareix tot.</b> Amb 100 portes: tries una (probabilitat 1/100), ' +
-                'el presentador obre 98 amb cabres i queden la teva i una altra. Canvia la gana amb probabilitat ' +
-                '99/100. Ningú dubte en aquest cas, i el raonament és exactament el mateix.');
+                'el presentador n\'obre 98 amb cabres i queden la teva i una altra. Canviar guanya amb probabilitat ' +
+                '99/100. Ningú no dubta en aquest cas, i el raonament és exactament el mateix.');
       });
   };
 
@@ -3152,7 +3152,7 @@
          '\\underbrace{\\frac{P(B \\mid A_1)}{P(B \\mid A_2)}}_{\\text{factor de Bayes}}') +
       'Escriu les quatre probabilitats com a fracció o decimal, per exemple ' +
       '<code>0,01</code> i <code>1/100</code> són el mateix. Si les dues hipòtesis són complementàries, ' +
-      'la miniaplicació també converteix la raó final en probabilitat.',
+      'l\'applet també converteix la raó final en probabilitat.',
       [
         { id: 'p1', label: 'P(A₁): probabilitat inicial de la primera hipòtesi', type: 'text', value: '0,01' },
         { id: 'p2', label: 'P(A₂): probabilitat inicial de la segona hipòtesi', type: 'text', value: '0,99' },
@@ -3183,10 +3183,10 @@
             title: 'Factor de Bayes moderat',
             apply: function (c) {
               c.p1.value = '0,4'; c.p2.value = '0,6'; c.v1.value = '0,6'; c.v2.value = '0,03';
-              c.n1.value = 'Correu escombraries'; c.n2.value = 'Correu legítim';
+              c.n1.value = 'Correu brossa'; c.n2.value = 'Correu legítim';
             } },
           { label: 'Coincidència forense molt rara',
-            title: 'Verosimilitud 1 enfront d\'una entre un milió',
+            title: 'Versemblança 1 enfront d\'una entre un milió',
             apply: function (c) {
               c.p1.value = '1/1000000'; c.p2.value = '999999/1000000'; c.v1.value = '1'; c.v2.value = '1/1000000';
               c.n1.value = 'És la persona'; c.n2.value = 'No és la persona';
@@ -3214,7 +3214,7 @@
                       'el factor de Bayes es faria infinit. Usa un valor petit, com 1/1000000, ' +
                       'o torna a la forma clàssica de Bayes.');
         if (fIgual(fSuma(fProd(p1, q1), fProd(p2, q2)), CERO))
-          throw Error('Amb aquestes versemblatures la dada B mai ocorreria, així que no es pot condicionar a ell.');
+          throw Error('Amb aquestes versemblances la dada B no ocorreria mai, així que no es pot condicionar a ella.');
 
         var razIni = fDiv(p1, p2);
         var factor = fDiv(q1, q2);
@@ -3226,12 +3226,12 @@
         var comp = barras({
           items: [
             { lab: 'Raó inicial', valor: Math.min(1, fVal(razIni)), txt: fracTxt(razIni) + ' = ' + nc(fVal(razIni), 5),
-              color: COL.azul, nota: 'quantes vegades és més probable ' + esc(n1) + ' que ' + esc(n2) + ' abans de la dada' },
+              color: COL.azul, nota: 'quantes vegades és més probable ' + n1 + ' que ' + n2 + ' abans de la dada' },
             { lab: 'Raó final', valor: Math.min(1, fVal(razFin)), txt: fracTxt(razFin) + ' = ' + nc(fVal(razFin), 5),
               color: COL.verde, nota: 'la mateixa comparació després de la dada' }
           ],
           max: 1,
-          cap: 'Les barres s\'han retallat en 1 per a poder comparar-les; els valors exactes estan en les etiquetes. ' +
+          cap: 'Les barres s\'han retallat a 1 per poder-les comparar; els valors exactes són a les etiquetes. ' +
                'El pas d\'una a una altra és una simple multiplicació pel factor de Bayes.'
         });
 
@@ -3247,17 +3247,17 @@
 
         var fuerza = fVal(factor);
         var lectura = fuerza >= 10
-          ? bien('<b>La dada secunda amb força la primera hipòtesi:</b> factor de Bayes ' +
+          ? bien('<b>La dada dona un suport fort a la primera hipòtesi:</b> factor de Bayes ' +
                  nc(fuerza, 3) + ', és a dir, és unes ' + nc(fuerza, 1) + ' vegades més esperable si ' +
                  esc(n1) + ' que si ' + esc(n2) + '.')
           : (fuerza > 1.0001
-            ? nota('<b>La dada secunda moderadament la primera hipòtesi:</b> factor de Bayes ' +
+            ? nota('<b>La dada dona un suport moderat a la primera hipòtesi:</b> factor de Bayes ' +
                    nc(fuerza, 3) + '. La creença es mou, però sense fer un salt.')
             : (fuerza < 0.9999
-              ? mal('<b>La dada dóna suport a la segona hipòtesi:</b> factor de Bayes ' + nc(fuerza, 4) +
+              ? mal('<b>La dada dona suport a la segona hipòtesi:</b> factor de Bayes ' + nc(fuerza, 4) +
                     ', menor que 1, així que la raó inicial es redueix.')
               : aviso('<b>Factor de Bayes igual a 1:</b> la dada és igual d\'esperable amb les dues ' +
-                      'hipòtesi, no aporta informació i la raó no canvia.')));
+                      'hipòtesis, no aporta informació i la raó no canvia.')));
 
         return comp + bb +
           resultado(fracTxt(razIni) + '  \u00b7  ' + fracTxt(factor) + '  =  ' + fracTxt(razFin),
@@ -3275,8 +3275,8 @@
           tabla(['Quantitat', 'Valor exacte', 'Valor decimal'], [
             ['Probabilitat inicial de ' + esc(n1), fracTxt(p1), nc(fVal(p1), 6)],
             ['Probabilitat inicial de ' + esc(n2), fracTxt(p2), nc(fVal(p2), 6)],
-            ['Verosimilitud amb ' + esc(n1), fracTxt(q1), nc(fVal(q1), 6)],
-            ['Verosimilitud amb ' + esc(n2), fracTxt(q2), nc(fVal(q2), 6)],
+            ['Versemblança amb ' + esc(n1), fracTxt(q1), nc(fVal(q1), 6)],
+            ['Versemblança amb ' + esc(n2), fracTxt(q2), nc(fVal(q2), 6)],
             { celdas: ['Factor de Bayes', fracTxt(factor), nc(fVal(factor), 6)], clase: 'ap-hi' },
             { celdas: ['Raó final', fracTxt(razFin), nc(fVal(razFin), 6)], clase: 'ap-hi' }
           ]) +
@@ -3286,8 +3286,8 @@
                       fracTex(razFin) + '}{1 + ' + fracTex(razFin) + '} = ' + fracFull(post1)) +
                    'i per tant ' + K('P(A_2 \\mid B) = ' + fracTex(post2) + ' = ' + S.kf(fVal(post2), 4)) +
                    '. Comprova que coincideix amb el resultat de la forma clàssica de Bayes.')
-            : aviso('<b>Ull:</b> les dues probabilitats inicials sumen ' + fracTxt(fSuma(p1, p2)) +
-                    ', núm. 1, així que les hipòtesis no són complementàries. La raó final continua sent ' +
+            : aviso('<b>Compte:</b> les dues probabilitats inicials sumen ' + fracTxt(fSuma(p1, p2)) +
+                    ', no 1, així que les hipòtesis no són complementàries. La raó final continua sent ' +
                     'vàlida com a comparació entre elles, però no es pot convertir en probabilitat ' +
                     'sense conèixer la resta del sistema complet.')) +
           nota('<b>Per què aquesta forma és tan còmoda.</b> No cal calcular ' + K('P(B)') + ': ' +
@@ -3310,12 +3310,12 @@
       col: COL.azul },
     { id: '4.3', tit: 'Successos',
       preg: 'Quines preguntes puc fer?',
-      idea: 'Un esdeveniment és un subconjunt de ' + K('E') + '. N\'hi ha elementals, compostos, ' +
-            'l\'assegurança, l\'impossible i el contrari.',
+      idea: 'Un succés és un subconjunt de ' + K('E') + '. N\'hi ha elementals, compostos, ' +
+            'el segur, l\'impossible i el contrari.',
       form: 'A \\subset E, \\qquad A\' = E \\setminus A',
-      ej: 'Surt de parells ' + K('A = \\{2,4,6\\}') + ' i el seu contrari ' + K('A\' = \\{1,3,5\\}') + '.',
+      ej: 'Sortir parell ' + K('A = \\{2,4,6\\}') + ' i el seu contrari ' + K('A\' = \\{1,3,5\\}') + '.',
       col: COL.azulOsc },
-    { id: '4.4', tit: 'Operacions amb esdeveniments',
+    { id: '4.4', tit: 'Operacions amb successos',
       preg: 'Com combino successos?',
       idea: 'Unió («o»), intersecció («i») i contrari («no»), amb les lleis de De Morgan com ' +
             'eina de traducció.',
@@ -3341,17 +3341,17 @@
       idea: 'Probabilitat del contrari i probabilitat de la unió. Amb aquestes dues es resol ' +
             'gairebé qualsevol exercici d\'una sola etapa.',
       form: 'P(A\') = 1 - P(A), \\qquad P(A \\cup B) = P(A) + P(B) - P(A \\cap B)',
-      ej: 'Si ' + K('P(A) = 0{,}6') + ', entonces ' + K('P(A\') = 0{,}4') + '.',
+      ej: 'Si ' + K('P(A) = 0{,}6') + ', aleshores ' + K('P(A\') = 0{,}4') + '.',
       col: COL.naranja },
     { id: '4.8', tit: 'Probabilitat condicionada',
       preg: 'Com canvia en rebre informació?',
-      idea: 'Condicionar és reduir l\'espai mostral a l\'esdeveniment que ja sabem que ha ocorregut. ' +
+      idea: 'Condicionar és reduir l\'espai mostral al succés que ja sabem que ha ocorregut. ' +
             'D\'aquí surt la regla del producte i la definició d\'independència.',
       form: 'P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}, \\qquad P(A \\cap B) = P(B) \\cdot P(A \\mid B)',
       ej: 'En una classe, saber que la persona triada porta ulleres canvia la probabilitat que estudiï música.',
       col: COL.rojo },
     { id: '4.9', tit: 'Probabilitat total',
-      preg: 'Com juntament amb diversos camins?',
+      preg: 'Com ajunto diversos camins?',
       idea: 'Amb un sistema complet de successos, la probabilitat d\'un efecte és la suma ponderada ' +
             'de les aportacions de totes les causes.',
       form: 'P(B) = \\sum_{i} P(A_i) \\cdot P(B \\mid A_i)',
@@ -3402,14 +3402,14 @@
     shell(node,
       'Mapa-resum del tema',
       'Tot el tema en un sol esquema: cada apartat respon a <b>una</b> pregunta i aporta ' +
-      '<b>una</b> eina. Trieu un apartat al selector, per exemple <code>4.8</code>, ' +
+      '<b>una</b> eina. Tria un apartat al selector, per exemple <code>4.8</code>, ' +
       'per a veure la seva pregunta, la seva idea clau, la seva fórmula i un exemple; els presets et porten a les ' +
       'quatre fórmules que cal portar memoritzades a l\'examen.',
       [
         { id: 'ap', label: 'Apartat del tema', type: 'select', value: '6', options: MAPA.map(function (m, i) {
           return { value: String(i), label: m.id + ' \u00b7 ' + m.tit };
         }) },
-        { id: 'todo', label: 'Veure a més el resum complet en la taula', type: 'check', value: true },
+        { id: 'todo', label: 'Veure també el resum complet a la taula', type: 'check', value: true },
         { type: 'presets', list: [
           { label: 'Fórmula 1: regla de Laplace',
             title: 'P(A) = n(A)/n(E)',
@@ -3453,7 +3453,7 @@
           '<div class="mx-info"><b>Les quatre fórmules que cal portar memoritzades.</b>' +
           pasos([
             'Regla de Laplace, només amb resultats equiprobables: ' + K('P(A) = \\dfrac{n(A)}{n(E)}'),
-            'Succes contrari, la drecera de «almenys un»: ' + K('P(A\') = 1 - P(A)'),
+            'Succés contrari, la drecera de «almenys un»: ' + K('P(A\') = 1 - P(A)'),
             'Unió de dos successos, sense comptar dues vegades la intersecció: ' +
               K('P(A \\cup B) = P(A) + P(B) - P(A \\cap B)'),
             'Regla del producte, la porta de la condicionada: ' + K('P(A \\cap B) = P(A) \\cdot P(B \\mid A)')
@@ -3464,7 +3464,7 @@
                K('E') + ' i successos), després aprenem a mesurar-ho (Laplace i propietats), ' +
                'després a corregir la mesura quan arriba informació nova (condicionada), ' +
                'després a sumar camins (probabilitat total) i finalment a recórrer-los a l\'inrevés (Bayes).') +
-          aviso('<b>Preguntes d\'autocomprobación.</b> Sabries dir, sense mirar, què distingeix ' +
+          aviso('<b>Preguntes d\'autocomprovació.</b> Sabries dir, sense mirar, què distingeix ' +
                 'successos incompatibles de successos independents? Per què ' + K('P(A \\mid B)') +
                 ' i ' + K('P(B \\mid A)') + ' són diferents? Quines tres condicions compleix un sistema ' +
                 'complet de successos? Si dubtes en alguna, torna a l\'apartat corresponent del mapa.');

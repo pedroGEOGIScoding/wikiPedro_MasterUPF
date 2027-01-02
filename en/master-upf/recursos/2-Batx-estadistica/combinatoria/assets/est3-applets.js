@@ -42,9 +42,9 @@
     return String(Object.is(y, -0) ? 0 : y);
   }
   /* coma decimal en texto visible (español) */
-  function nc(x, d) { return fmt(x, d).replace('.', ','); }
-  /* coma decimal dentro de KaTeX: 1{,}5 evita separación tipográfica */
-  function kf(x, d) { return fmt(x, d).replace('.', '{,}'); }
+  function nc(x, d) { return fmt(x, d); }
+  /* coma decimal dentro de KaTeX: 1.5 evita separación tipográfica */
+  function kf(x, d) { return fmt(x, d); }
 
   function tex(root) {
     if (!window.katex) return;
@@ -68,7 +68,7 @@
   function fact(n) {
     n = Number(n);
     if (!Number.isInteger(n) || n < 0) throw Error('The factorial is only defined for natural numbers (0, 1, 2, ...).');
-    if (n > 2000) throw Error('applet limit: Use n ≤ 2000 to make the calculation instantaneous.');
+    if (n > 2000) throw Error('Applet limit: use n ≤ 2000 so that the calculation is instant.');
     for (var i = FCACHE.length; i <= n; i++) FCACHE[i] = FCACHE[i - 1] * BigInt(i);
     return FCACHE[n];
   }
@@ -94,7 +94,7 @@
     n = Number(n); m = Number(m);
     if (!Number.isInteger(n) || !Number.isInteger(m) || n < 0 || m < 0)
       throw Error('n and m must be natural numbers.');
-    if (m > 4000) throw Error('applet limit: use m ≤ 4000.');
+    if (m > 4000) throw Error('Applet limit: use m ≤ 4000.');
     return BigInt(n) ** BigInt(m);
   }
 
@@ -174,7 +174,7 @@
   function bigAprox(b) {
     var s = b.toString();
     if (s.length <= 12) return null;
-    var mant = s.charAt(0) + '{,}' + s.slice(1, 4);
+    var mant = s.charAt(0) + '.' + s.slice(1, 4);
     return mant + ' \\cdot 10^{' + (s.length - 1) + '}';
   }
 
@@ -184,7 +184,7 @@
     if (!Number.isFinite(v) || v === 0) return '—';
     var p = 1 / v;
     if (p >= 1e-4) return nc(p, 6);
-    return p.toExponential(3).replace('.', ',').replace('e', ' \u00b7 10^');
+    return p.toExponential(3).replace('e', ' \u00b7 10^');
   }
 
   /* ------------------------------------------------------------------
@@ -192,7 +192,7 @@
      ------------------------------------------------------------------ */
 
   /* Lista de elementos separados por espacios, comas o punto y coma.
-     "A B C D"  ·  "1,2,3"  ·  "oro; plata; bronce"                     */
+     "A B C D"  ·  "1,2,3"  ·  "gold; silver; bronze"                     */
   function elementos(txt) {
     var s = String(txt || '').trim();
     if (!s) throw Error('Write the elements separated by spaces or commas. Example: A B C D');
@@ -204,7 +204,8 @@
 
   /* Letras de una palabra, en mayúsculas y sin espacios: "casa" -> [C,A,S,A] */
   function letras(txt) {
-    var s = String(txt || '').replace(/[\s,;.\-_]/g, '').toUpperCase();
+    var s = String(txt || '').replace(/[\s,;.\-_]/g, '').toUpperCase()
+      .normalize('NFD').replace(/[\u0300\u0301\u0308]/g, '').normalize('NFC'); /* À = A; Ñ y Ç se conservan */
     if (!s) throw Error('Write a word. Example: CASA');
     if (s.length > 20) throw Error('Maximum 20 letters.');
     return s.split('');
@@ -215,9 +216,9 @@
     var s = String(v).trim().replace(',', '.');
     var x = Number(s);
     if (!Number.isFinite(x) || !Number.isInteger(x))
-      throw Error((nombre || 'The Value') + ' it must be a whole number.');
-    if (min !== undefined && x < min) throw Error((nombre || 'The Value') + ' it must be at least ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'The Value') + ' cannot pass from ' + max + ' in this applet.');
+      throw Error((nombre || 'The value') + ' it must be a whole number.');
+    if (min !== undefined && x < min) throw Error((nombre || 'The value') + ' it must be at least ' + min + '.');
+    if (max !== undefined && x > max) throw Error((nombre || 'The value') + ' cannot exceed ' + max + ' in this applet.');
     return x;
   }
 
@@ -466,9 +467,9 @@
         live.className = 'mx-mono';
         live.style.fontSize = '.85rem';
         live.style.fontWeight = '700';
-        live.textContent = String(el.value).replace('.', ',');
+        live.textContent = String(el.value);
         el.addEventListener('input', function () {
-          live.textContent = String(el.value).replace('.', ',');
+          live.textContent = String(el.value);
         });
         lab.appendChild(el); lab.appendChild(live);
       } else if (f.type === 'number') {
@@ -549,7 +550,7 @@
     });
     h += '</div>';
     if (t.truncada) {
-      h += '<div class="mx-info" style="font-size:.82rem">The list has been cut in ' +
+      h += '<div class="mx-info" style="font-size:.82rem">The list has been cut off at ' +
            t.lista.length + ' groupings to fit on the screen. ' +
            'The total remains <b>' + (t.total !== null ? bigTxt(t.total) : '—') + '</b>. ' +
            'Reduce $n$ or $m$ if you want to see them all.</div>';
@@ -600,20 +601,20 @@
           celda('Variations without repetition',
                 'V_{' + n + ',' + m + '} = \\dfrac{' + n + '!}{(' + n + '-' + m + ')!}',
                 function () { return V(n, m); },
-                'Import the order y is not repeated.') +
+                'Order matters and there is no repetition.') +
           celda('Variations with repetition',
                 'VR_{' + n + ',' + m + '} = ' + n + '^{' + m + '}',
                 function () { return VR(n, m); },
-                'The order y is imported if repeated. She is the only one who admits ' +
+                'Order matters and repetition is allowed. It is the only one that allows ' +
                 '<span data-tex="m>n"></span>.') +
           celda('Permutations',
                 'P_{' + n + '} = ' + n + '!',
                 function () { return P(n); },
-                'All the elements, just change the order.') +
+                'All the elements are used; only the order changes.') +
           celda('Combinations',
                 'C_{' + n + ',' + m + '} = \\dbinom{' + n + '}{' + m + '}',
                 function () { return C(n, m); },
-                'No matter the order y is not repeated.') +
+                'Order does not matter and there is no repetition.') +
         '</div>';
 
         /* Comprobación de la relación V = C · m! */
@@ -626,8 +627,8 @@
                bigTex(vv) + ' = ' + bigTex(cc) + ' \\cdot ' + bigTex(pm)) +
             '<span class="ap-badge ' + (ok ? 'si">is met' : 'no">revisar') + '</span></div>';
         } else {
-          comp = '<div class="mx-info">$m>n$ It only makes sense ' + K('VR_{n,m}') +
-                 '. The other three formulas call for ' + K('m \\le n') + '.</div>';
+          comp = '<div class="mx-info">$m>n$ only makes sense ' + K('VR_{n,m}') +
+                 '. The other three formulas require ' + K('m \\le n') + '.</div>';
         }
 
         out.innerHTML = h + comp;
@@ -651,7 +652,7 @@
       ['Module est3-applets-a.js', window.EST3 && window.EST3.extraA === true],
       ['Module est3-applets-b.js', window.EST3 && window.EST3.extraB === true],
       ['Arithmetic BigInt', (function () { try { return fact(20) === 2432902008176640000n; } catch (e) { return false; } })()],
-      ['C(49,6) exacto', (function () { try { return C(49, 6) === 13983816n; } catch (e) { return false; } })()]
+      ['exact C(49,6)', (function () { try { return C(49, 6) === 13983816n; } catch (e) { return false; } })()]
     ];
     var h = '<h4 class="mx-title">Applet · Technical diagnosis</h4>' +
       '<div class="mx-instr">Check that the theme has loaded correctly. If any rows come out red, check the order of charge in <code>assets/_scripts.html</code>.</div>' +

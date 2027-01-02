@@ -1,12 +1,12 @@
 ---
 title: "Topic 3.7 Pascal's Triangle and Newton's binomial"
-subtitle: "Statistics · 2nd Baccalaureate  Combinatory (Part 7 of 9)"
+subtitle: "Statistics · 2nd Baccalaureate  Combinatorics (Part 7 of 9)"
 filename: 07-pascal-newton
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Properties of combinatorial numbers, construction of Pascal's triangle with the Stifel relation, the sum of each row and the development of Newton's binomial, with manipulable applets."
-categories: [Combinatorics, Pascal's Triangle, Newton's binomial, combinatory numbers, 2 Batx]
+description: "Properties of binomial coefficients, building Pascal's triangle with Stifel's rule, the sum of each row and the binomial expansion, with manipulable applets."
+categories: [Combinatorics, Pascal's Triangle, Newton's binomial, binomial coefficients, 2 Batx]
 toc: true
 number-sections: true
 lightbox:
@@ -22,9 +22,9 @@ format:
 
 ## Why this section
 
-The combinatorial number $\dbinom{n}{m}$ is not just a counting tool: it has a very rich internal structure. Knowing it serves to calculate faster, to check results and, above all, to understand why the binomial distribution  which we will study later   has the shape it has.
+The binomial coefficient $\dbinom{n}{m}$ is not just a counting tool: it has a very rich internal structure. Knowing it helps you calculate faster, to check results and, above all, to understand why the binomial distribution  which we will study later   has the shape it has.
 
-## Properties of Combinatorial Numbers
+## Properties of binomial coefficients
 
 ### Elementary cases
 
@@ -36,7 +36,7 @@ Combinatorial interpretation, which is the best way to remember them:
 
 - $\dbinom{n}{0} = 1$: there is only one way to choose nothing (the empty set).
 - $\dbinom{n}{n} = 1$: there is only one way to choose everything.
-- $\dbinom{n}{1} = n$: to choose an element is to choose which of the $n$.
+- $\dbinom{n}{1} = n$: choosing one element means choosing which of the $n$.
 
 ### Symmetry
 
@@ -50,29 +50,29 @@ $$
 \binom{n}{n-m} = \frac{n!}{(n-m)!\,\bigl(n - (n-m)\bigr)!} = \frac{n!}{(n-m)!\;m!} = \binom{n}{m}.
 $$
 
-**Combinatorial demonstration (much more beautiful).** Choosing $m$ items to take with you is exactly the same as choosing the $n-m$ items you leave behind. Each choice of one group automatically determines that of the other, so there are as many of one type as there are of the other.
+**Combinatorial proof (much more beautiful).** Choosing $m$ items to take with you is exactly the same as choosing the $n-m$ items you leave behind. Each choice of one group automatically determines the other, so there are as many of one kind as of the other.
 
 **Example.** $\dbinom{10}{7} = \dbinom{10}{3} = 120$.
 
-### Relationship of Stifel
+### Stifel's rule
 
 $$
 \binom{n}{m} = \binom{n-1}{m-1} + \binom{n-1}{m}
 $$
 
-**Combinatorial demonstration.** We want to form groups of $m$ people among $n$. He fixes a person, let us call her Anne, and separates the groups into two incompatible classes:
+**Combinatorial proof.** We want to form groups of $m$ people from among $n$. We single out one person, call her Ana, and split the groups into two mutually exclusive classes:
 
-- The groups **containing Ana**: it is missing to choose $m-1$ people from the remaining $n-1$, i.e. $\dbinom{n-1}{m-1}$.
+- The groups **containing Ana**: we still have to choose $m-1$ people from the remaining $n-1$, i.e. $\dbinom{n-1}{m-1}$.
 - The groups **that do not contain Ana**: the $m$ people must be chosen from among the $n-1$ remaining ones, i.e. $\dbinom{n-1}{m}$.
 
-As all selection falls into exactly one of two classes, by the principle of addition they add up. And that is identity.
+Since every selection falls into exactly one of the two classes, the addition principle says we add them. And that is the identity.
 
 **Example.** $\dbinom{5}{2} = \dbinom{4}{1} + \dbinom{4}{2} = 4 + 6 = 10$.
 
 ::: {.callout-important}
-## This identity is the motor of the triangle
+## This identity is the engine of the triangle
 
-Stifel's ratio says that **each combinatorial number is the sum of the two numbers above it**. Without it, Pascal’s triangle would not exist as a method of calculation.
+Stifel's rule says that **each binomial coefficient is the sum of the two numbers above it**. Without it, Pascal’s triangle would not exist as a method of calculation.
 :::
 
 ### Sum of a full row
@@ -81,20 +81,20 @@ $$
 \binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \ldots + \binom{n}{n} = 2^n
 $$
 
-We already saw it counting subsets in two ways. With $n = 6$:
+We already saw it when counting subsets in two ways. With $n = 6$:
 
 $$
 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64 = 2^6 . \checkmark
 $$
 
-### Applet · Properties of combinatorial numbers {.unnumbered}
+### Applet · Properties of binomial coefficients {.unnumbered}
 
 ::: {#panel-propiedades .applet-panel data-applet-est3="propiedades"}
 :::
 
 ## Pascal's Triangle
 
-Placing combinatorial numbers in rows  the row $n$ contains $\dbinom{n}{0}, \dbinom{n}{1}, \ldots, \dbinom{n}{n}$— is obtained **pascal's Triangle** (also called Tartaglia.
+Arranging the binomial coefficients in rows  the row $n$ containing $\dbinom{n}{0}, \dbinom{n}{1}, \ldots, \dbinom{n}{n}$— we obtain **Pascal's triangle** (also called Tartaglia's triangle).
 
 ```
 n = 0                    1
@@ -108,10 +108,10 @@ n = 7      1   7  21  35  35  21   7   1
 n = 8    1   8  28  56  70  56  28   8   1
 ```
 
-It is constructed without calculating any factorial:
+It is built without computing any factorial:
 
 1. Each row begins and ends in $1$.
-2. Each inner number is the **the sum of the two above** (stifel's relationship.
+2. Each inner number is **the sum of the two above it** (Stifel's rule).
 
 ### Visible properties in the triangle
 
@@ -123,10 +123,10 @@ It is constructed without calculating any factorial:
 ::: {.callout-tip}
 ## When to use the triangle and when the formula
 
-The triangle is comfortable for $n$ small (up to 8 or 10) and for **see** relationships. For $n$ large  as $\dbinom{49}{6}$  it is impracticable and you have to use the formula. The two ways are valid; choose according to size.
+The triangle is convenient for $n$ small (up to 8 or 10) and for **seeing** the relationships. For $n$ large  as $\dbinom{49}{6}$  it is impracticable and you have to use the formula. Both methods are valid; choose according to the size.
 :::
 
-### Applet · Pascal Triangle {.unnumbered}
+### Applet · Pascal's triangle {.unnumbered}
 
 ::: {#panel-pascal .applet-panel data-applet-est3="pascal"}
 :::
@@ -135,7 +135,7 @@ The triangle is comfortable for $n$ small (up to 8 or 10) and for **see** relati
 
 ### The idea
 
-Developing $(a+b)^n$ by hand is tedious from $n = 3$. But there is a pattern. Notes:
+Expanding $(a+b)^n$ by hand is tedious from $n = 3$. But there is a pattern. Look:
 
 $$
 (a+b)^2 = a^2 + 2ab + b^2
@@ -151,7 +151,7 @@ $$
 
 The coefficients are $1\ 2\ 1$, $1\ 3\ 3\ 1$, $1\ 4\ 6\ 4\ 1$: exactly the rows of Pascal's triangle.
 
-**Why is that?** When developing $(a+b)^n = (a+b)(a+b)\ldots(a+b)$ with $n$ parentheses, each term of the result is obtained by choosing in each parentheses either $a$ or $b$. The term $a^{n-m}b^{m}$ appears as many times as ways to **choose in which $m$ parentheses we take the $b$**, that is, $\dbinom{n}{m}$ times. Combinatorics explains algebra.
+**Why?** When expanding $(a+b)^n = (a+b)(a+b)\ldots(a+b)$ with $n$ brackets, each term of the result is obtained by choosing in each bracket either $a$ or $b$. The term $a^{n-m}b^{m}$ appears as many times as there are ways to **choose from which $m$ brackets we take the $b$**, that is, $\dbinom{n}{m}$ times. Combinatorics explains algebra.
 
 ::: {.callout-note}
 ## Newton's binomial
@@ -160,7 +160,7 @@ $$
 (a+b)^n = \sum_{m=0}^{n} \binom{n}{m} a^{\,n-m} b^{\,m}
 $$
 
-i.e
+that is,
 
 $$
 (a+b)^n = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \ldots + \binom{n}{n}b^n .
@@ -169,7 +169,7 @@ $$
 In each term, the exponents of $a$ and $b$ **always add up $n$**, and the exponent of $b$ matches the index of the combinatorial number.
 :::
 
-It is enough for the difference to substitute $b$ with $-b$, which causes the signs to alternate:
+For a difference it is enough to replace $b$ with $-b$, which makes the signs alternate:
 
 $$
 (a-b)^n = \binom{n}{0}a^n - \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 - \ldots
@@ -177,7 +177,7 @@ $$
 
 ### Full Example
 
-Develop $(3 + 2x)^5$.
+Expand $(3 + 2x)^5$.
 
 Here $a = 3$, $b = 2x$, $n = 5$, and the coefficients of row 5 are $1, 5, 10, 10, 5, 1$:
 
@@ -192,15 +192,15 @@ $$
 $$
 
 ::: {.callout-warning}
-## The two classic errors of binomial
+## The two classic mistakes with the binomial
 
 1. **Forgetting to raise the coefficient inside.** The term with $x^2$ is not $10 \cdot 3^3 \cdot 2x^2$ but $10 \cdot 3^3 \cdot (2x)^2 = 10 \cdot 27 \cdot 4x^2 = 1080x^2$. The whole parenthesis goes up.
-2. **Losing the signs in $(a-b)^n$.** The terms with power **odd** of $b$ are negative. Write $b = -2x$ explicitly and let the signs come out on their own.
+2. **Losing the signs in $(a-b)^n$.** The terms with an **odd** power of $b$ are negative. Write $b = -2x$ explicitly and let the signs take care of themselves.
 :::
 
 ### The General Term
 
-Sometimes you just ask **a** term, not the whole development. The term of place $k$ (starting to count in $k=1$) is
+Sometimes you are asked for just **one** term, not the whole expansion. The term in position $k$ (counting from $k=1$) is
 
 $$
 T_k = \binom{n}{k-1} a^{\,n-k+1} b^{\,k-1} .
@@ -212,7 +212,7 @@ $$
 \binom{7}{3} \cdot 2^{4} \cdot x^3 = 35 \cdot 16 \cdot x^3 = 560x^3 .
 $$
 
-The coefficient requested is $560$.
+The coefficient asked for is $560$.
 
 ### Applet · Newton's binomial {.unnumbered}
 
@@ -221,39 +221,59 @@ The coefficient requested is $560$.
 
 ## Connection with probability
 
-This section is not an algebraic ornament. When you study the **binomial Distribution** you will find the formula
+This section is not mere algebraic decoration. When you study the **binomial distribution** you will find the formula
 
 $$
 P(X = k) = \binom{n}{k} p^{k} (1-p)^{\,n-k},
 $$
 
-which is literally a term for the development of $\bigl(p + (1-p)\bigr)^n$. And as $p + (1-p) = 1$, the sum of all probabilities is valid $1^n = 1$: Newton's binomial **proves** that the binomial distribution is well defined.
+which is literally a term of the expansion of $\bigl(p + (1-p)\bigr)^n$. And as $p + (1-p) = 1$, the sum of all the probabilities equals $1^n = 1$: Newton's binomial **proves** that the binomial distribution is well defined.
 
 ::: {.callout-tip}
 ## Critical thinking
 
-Look at the chain of ideas: counting subsets $\rightarrow$ combinatorial number $\rightarrow$ Pascal triangle $\rightarrow$ Newton binomial $\rightarrow$ binomial distribution. Five seemingly distinct themes that are the same idea seen from five angles. This is what makes mathematics economical: you learn one thing and it serves five.
+Look at the chain of ideas: counting subsets $\rightarrow$ binomial coefficient $\rightarrow$ Pascal triangle $\rightarrow$ Newton binomial $\rightarrow$ binomial distribution. Five seemingly different topics that are the same idea seen from five angles. This is what makes mathematics economical: you learn one thing and it serves five.
 :::
 
 ## Proposed exercises
 
-**1.** Write rows 9 and 10 of Pascal's triangle starting at 8.
+**1.** Write rows 9 and 10 of Pascal's triangle starting from row 8.
 
 **2.** Check that $\dbinom{12}{5} = \dbinom{11}{4} + \dbinom{11}{5}$ by calculating the three numbers.
 
-**3.** It develops $(x + 3)^4$, $(2a - b)^5$ and $\left(x - \dfrac{1}{x}\right)^6$.
+**3.** Expand $(x + 3)^4$, $(2a - b)^5$ and $\left(x - \dfrac{1}{x}\right)^6$.
 
 **4.** Find the coefficient of $x^4$ in $(1 + 2x)^{10}$.
 
-**5.** In the development of $\left(x^2 + \dfrac{1}{x}\right)^9$, is there an constant term for $x$? If it exists, calculate it.
+**5.** In the expansion of $\left(x^2 + \dfrac{1}{x}\right)^9$, is there a term independent of $x$? If it exists, calculate it.
 
-**6.** Using the binomial, calculate $1{,}02^5$ roughly by taking $a = 1$ and $b = 0{,}02$ and keeping the first three terms. Compare with the exact value.
+**6.** Using the binomial theorem, approximate $1.02^5$ by taking $a = 1$ and $b = 0.02$ and keeping the first three terms. Compare with the exact value.
+
+::: {.callout-tip collapse="true"}
+## Solutions
+
+**1.** Row 9: $1, 9, 36, 84, 126, 126, 84, 36, 9, 1$. Row 10: $1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1$.
+
+**2.** $\dbinom{12}{5}=792$, $\dbinom{11}{4}=330$, $\dbinom{11}{5}=462$ and $330+462=792$.
+
+**3.** $(x+3)^4=x^4+12x^3+54x^2+108x+81$
+
+$(2a-b)^5=32a^5-80a^4b+80a^3b^2-40a^2b^3+10ab^4-b^5$
+
+$\left(x-\dfrac1x\right)^6=x^6-6x^4+15x^2-20+\dfrac{15}{x^2}-\dfrac{6}{x^4}+\dfrac{1}{x^6}$
+
+**4.** $\dbinom{10}{4}\cdot 2^4=210\cdot 16=3\,360$.
+
+**5.** The general term is $\dbinom{9}{m}x^{2(9-m)}x^{-m}=\dbinom{9}{m}x^{18-3m}$. It is independent of $x$ when $m=6$: $\dbinom{9}{6}=84$.
+
+**6.** $1.02^5\approx 1+5\cdot 0.02+10\cdot 0.02^2=1.104$. Exact value: $1.104\,080\,803\,2$.
+:::
 
 ## Quick Review
 
-- $\dbinom{n}{m} = \dbinom{n}{n-m}$ (Symmetry) and $\dbinom{n}{m} = \dbinom{n-1}{m-1} + \dbinom{n-1}{m}$ (Stifel).
+- $\dbinom{n}{m} = \dbinom{n}{n-m}$ (symmetry) and $\dbinom{n}{m} = \dbinom{n-1}{m-1} + \dbinom{n-1}{m}$ (Stifel).
 - The sum of the row $n$ of the triangle is $2^n$, the number of subsets.
 - Pascal's triangle is constructed by adding the two numbers above.
 - $(a+b)^n = \sum_{m=0}^{n} \dbinom{n}{m} a^{n-m} b^{m}$; exponents always add $n$.
-- Raises **all** parentheses, coefficient included.
+- Raise the **whole** bracket to the power, coefficient included.
 - Binomial is the algebraic skeleton of the binomial distribution.

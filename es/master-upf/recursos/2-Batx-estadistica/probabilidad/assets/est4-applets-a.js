@@ -232,7 +232,7 @@
   /* ==================================================================
      2) clasificador — clasifica tus propios experimentos (4.1.2)
      ================================================================== */
-  var PISTAS_AZAR = ['dado', 'moneda', 'urna', 'bola', 'carta', 'baraja', 'sorteo',
+  var PISTAS_AZAR = ['bombilla', 'dado', 'moneda', 'urna', 'bola', 'carta', 'baraja', 'sorteo',
     'loter', 'ruleta', 'azar', 'aleatori', 'elegi', 'elige', 'quiniela', 'encuesta',
     'lluv', 'tiempo', 'nacer', 'aver', 'ganar', 'partido'];
   var PISTAS_DET = ['calcul', 'suma', 'divid', 'resto', 'ebullici', 'fusi', 'gravedad',
@@ -1709,9 +1709,8 @@
   /* Redacción natural del enunciado en los experimentos de monedas:
      «Salen al menos 2 caras», «No sale ninguna cara». */
   function fraseMonedas(cond, k) {
-    if (cond.value === 'ningu') return 'No sale ninguna cara';
-    if (cond.value === 'exact' && k === 0) return 'No sale ninguna cara';
-    return 'Salen ' + cond.label + ' ' + k + (k === 1 ? ' cara' : ' caras');
+    if (cond.value === 'ningu' || (cond.value === 'exact' && k === 0)) return 'No sale ninguna cara';
+    return (k === 1 ? 'Sale ' : 'Salen ') + cond.label + ' ' + k + (k === 1 ? ' cara' : ' caras');
   }
 
   var EXPS_TRAD = {
@@ -1781,7 +1780,7 @@
   R.traductor = function (n) {
     shell(n,
       'Del lenguaje natural al lenguaje de conjuntos',
-      'Los problemas de examen están redactados en castellano, pero se resuelven en teoría de conjuntos. ' +
+      'Los problemas de examen están redactados en lenguaje corriente, pero se resuelven con teoría de conjuntos. ' +
       'Elige el experimento y construye el enunciado con el desplegable de la condición y el número. ' +
       'Por ejemplo, «al menos» + <code>1</code> en el experimento de tres monedas produce el enunciado ' +
       '«sale al menos una cara». Escribe primero cuántos elementos crees que tendrá el suceso ' +
@@ -1853,18 +1852,18 @@
                  'Probablemente sea la fórmula que más ejercicios resuelve por sí sola.')
           : '';
 
-        return tarjeta('Enunciado en castellano', '<p><b>«' + esc(enunciado) + '»</b></p>') +
+        return tarjeta('Enunciado en lenguaje corriente', '<p><b>«' + esc(enunciado) + '»</b></p>') +
           fichas(E.map(function (x) { return x; }), 'ap-in') +
           fichas(A, 'ap-in2') +
           KD('E = ' + (E.length > 12 ? '\\{\\ldots\\},\\ |E| = ' + E.length : setTex(E, E)) +
              ' \\qquad A = ' + (A.length > 12 ? '\\{\\ldots\\}' : setTex(A, E))) +
           comparacion +
-          kvs([['Condición matemática', cond.tex.replace('k', String(k))],
+          kvs([['Condición matemática', K(cond.tex.replace('k', String(k)))],
                ['Elementos de A', A.length + ' de ' + E.length],
                ['P(A)', fracTxt(pA)],
                ['Contrario', setTxt(Ac, E).length > 40 ? '(' + Ac.length + ' resultados)' : setTxt(Ac, E)],
                ['P(contrario)', fracTxt(pAc)]]) +
-          (v.tablaCompleta ? tabla(['Enunciado en castellano', 'Suceso como conjunto', 'Número de elementos', 'Probabilidad'], filas) : '') +
+          (v.tablaCompleta ? tabla(['Enunciado en lenguaje corriente', 'Suceso como conjunto', 'Número de elementos', 'Probabilidad'], filas) : '') +
           consejo +
           (A.length === 0 ? aviso('Este enunciado describe el <b>suceso imposible</b>: ningún resultado lo cumple, así que ' +
             K('A = \\varnothing') + ' y ' + K('P(A) = 0') + '.') : '') +

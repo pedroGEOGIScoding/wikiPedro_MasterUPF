@@ -26,7 +26,7 @@ El teorema de la probabilitat total recorre l'arbre de dalt a baix: conegudes le
 - El pacient rep un positiu i pregunta **si està realment malalt**.
 - El jurat veu una prova i pregunta **si l'acusat és culpable**.
 
-En els tres casos coneixem el **efecte** i volem remuntar-nos fins a la **causa**. Aquesta inversió és el teorema de Bayes, publicat pòstumament al segle XVIII i considerat avui una de les eines més potents de tota l'estadística: està darrere del filtre de spam del teu correu, dels sistemes de diagnòstic mèdic assistit i de bona part de la intel·ligència artificial moderna.
+En els tres casos coneixem l'**efecte** i volem remuntar-nos fins a la **causa**. Aquesta inversió és el teorema de Bayes, publicat pòstumament al segle XVIII i considerat avui una de les eines més potents de tota l'estadística: està darrere del filtre de spam del teu correu, dels sistemes de diagnòstic mèdic assistit i de bona part de la intel·ligència artificial moderna.
 
 ::: {.callout-note}
 ## Les dues adreces de l'arbre
@@ -65,14 +65,14 @@ El notable és que aquest procés, que sembla qualitatiu i fins a subjectiu, té
 
 Hi ha un tercer nom tècnic que et convé conèixer perquè ordena la resolució dels problemes:
 
-- La **verosimilitud** és $P(B \mid A_i)$: la probabilitat de la dada observada **suposant** cada causa. És el que dóna l'enunciat.
+- La **versemblança** és $P(B \mid A_i)$: la probabilitat de la dada observada **suposant** cada causa. És el que dona l'enunciat.
 
-Amb aquests tres noms, l'estructura de tot problema de Bayes és sempre la mateixa: tens les **a priori** i les **verosimilituds**, i et demanen una **a posteriori**.
+Amb aquests tres noms, l'estructura de tot problema de Bayes és sempre la mateixa: tens les **a priori** i les **versemblances**, i et demanen una **a posteriori**.
 
 ::: {.callout-caution}
 ## El vocabulari també és un control d'errors
 
-Fixa't en què a priori i a posteriori es refereixen **al mateix esdeveniment** $A_j$: la causa. L'única cosa que canvia és si has vist ja la dada o no. Si el teu «a posteriori» és la probabilitat d'un altre succés diferent, has plantejat malament el problema.
+Fixa't que a priori i a posteriori es refereixen **al mateix esdeveniment** $A_j$: la causa. L'única cosa que canvia és si has vist ja la dada o no. Si el teu «a posteriori» és la probabilitat d'un altre succés diferent, has plantejat malament el problema.
 
 I ull amb el parany de llenguatge: «a posteriori» no significa «després en el temps». La causa ocorre abans que l'efecte (la peça es fabrica abans d'estar defectuosa); el que va després és **la teva observació**. Bayes no inverteix el temps, inverteix el flux d'informació.
 :::
@@ -140,7 +140,7 @@ $P(A_j \mid B)$ **no** mesura si $A_j$ ha causat $B$ en sentit físic. Mesura qu
 
 ### Applet · Teorema de Bayes pas a pas {.unnumbered}
 
-Introdueix les probabilitats a priori separades per comes, per exemple `0,60; 0,25; 0,15`, i les versemblatures, per exemple `0,01; 0,04; 0,02`. L'applet construeix la taula de quatre columnes, marca el camí del numerador i comprova que les a posteriori sumen 1.
+Introdueix les probabilitats a priori separades per comes, per exemple `0,60; 0,25; 0,15`, i les versemblances, per exemple `0,01; 0,04; 0,02`. L'applet construeix la taula de quatre columnes, marca el camí del numerador i comprova que les a posteriori sumen 1.
 
 ::: {#panel-bayes .applet-panel data-applet-est4="bayes"}
 :::
@@ -149,7 +149,7 @@ Fixa't a la barra de cada causa: la seva longitud és l'aportació $P(A_i)P(B \m
 
 ## Exemples resolts
 
-Els tres exemples que segueixen són els mateixos de l'apartat 4.9, ara recorreguts a l'inrevés. Que siguin els mateixos és intencionat: et permet comparar directament les columnes de a priori i de a posteriori i veure com la informació reordena les creences.
+Els tres exemples que segueixen són els mateixos de l'apartat 4.9, ara recorreguts a l'inrevés. Que siguin els mateixos és intencionat: et permet comparar directament les columnes d'a priori i d'a posteriori i veure com la informació reordena les creences.
 
 ### Les tres factories, ara a l'inrevés
 
@@ -194,7 +194,7 @@ La probabilitat que la peça defectuosa procedeixi de la factoria 2 és $52{,}63
 
 **Pas 4: la taula completa**, que és el que de veritat cal aprendre a construir:
 
-| Factoria | A priori | Verosimilitud | Producte | A posteriori |
+| Factoria | A priori | Versemblança | Producte | A posteriori |
 |---|---|---|---|---|
 | Factoria 1 | 0,60 | 0,01 | 0,006 | 0,006 / 0,019 = 0,3158 |
 | Factoria 2 | 0,25 | 0,04 | 0,010 | 0,010 / 0,019 = 0,5263 |
@@ -203,7 +203,7 @@ La probabilitat que la peça defectuosa procedeixi de la factoria 2 és $52{,}63
 
 La segona columna és $P(F_i)$; la tercera, $P(D \mid F_i)$; l'última, $P(F_i \mid D)$.
 
-**Comentari final.** L'anàlisi crítica està a comparar la **primera** i la **última** columna:
+**Comentari final.** L'anàlisi crítica està a comparar la **primera** i l'**última** columna:
 
 - Abans de saber res, la factoria 2 era la menys probable de les dues grans ($25\ \%$).
 - Sabent que la peça és defectuosa, passa a ser **la més probable** ($52{,}63\ \%$).
@@ -272,7 +272,7 @@ $$
 
 **Pas 5: comprovació.** $0{,}527 + 0{,}473 = 1$ $\checkmark$, o bé $\tfrac{39}{74} + \tfrac{35}{74} = \tfrac{74}{74} = 1$ $\checkmark$.
 
-**Comentari final.** És lleugerament més probable que vingui de la primera urna, perquè allí la proporció de negres és major: $\tfrac{12}{14} \approx 0{,}857$ enfront de $\tfrac{10}{13} \approx 0{,}769$. Fixa't en la lògica: les dues urnes partien empatades al $50\ \%$, i l'única cosa que trenca l'empat és la **verosimilitud**. Quan les a priori són iguals, Bayes es redueix a comparar versemblatures; quan són diferents, cal barallar els dos factors.
+**Comentari final.** És lleugerament més probable que vingui de la primera urna, perquè allí la proporció de negres és major: $\tfrac{12}{14} \approx 0{,}857$ enfront de $\tfrac{10}{13} \approx 0{,}769$. Fixa't en la lògica: les dues urnes partien empatades al $50\ \%$, i l'única cosa que trenca l'empat és la **versemblança**. Quan les a priori són iguals, Bayes es redueix a comparar versemblances; quan són diferents, cal barallar els dos factors.
 
 ::: {.callout-note}
 ## I si la bola hagués sortit blanca
@@ -305,13 +305,13 @@ Cerca un joc de dades en el qual la factoria **més gran** també sigui la més 
 
 ### La prova mèdica: la resposta que sorprèn
 
-Reprenguem l'exemple de la malaltia que afecta el $1\ \%$ de la població. La prova detecta la malaltia en el $99\ \%$ dels malalts i dóna positiu en el $5\ \%$ de les persones sanes. Si a una persona la prova li dóna positiu, quina és la probabilitat que estigui realment malalta?
+Reprenguem l'exemple de la malaltia que afecta el $1\ \%$ de la població. La prova detecta la malaltia en el $99\ \%$ dels malalts i dona positiu en el $5\ \%$ de les persones sanes. Si a una persona la prova li dona positiu, quina és la probabilitat que estigui realment malalta?
 
-Abans de calcular, **apunta la teva estimació** a mà alçada. Guarda-la i comparera-la amb el resultat.
+Abans de calcular, **apunta la teva estimació** a mà alçada. Guarda-la i compara-la amb el resultat.
 
 **Pas 1: la taula.**
 
-| Grup | A priori | Verosimilitud del positiu | Producte |
+| Grup | A priori | Versemblança del positiu | Producte |
 |---|---|---|---|
 | Malalts | 0,01 | 0,99 | 0,0099 |
 | Sanos | 0,99 | 0,05 | 0,0495 |
@@ -332,7 +332,7 @@ Només el $16{,}7\ \%$. Dit d'una altra manera: **més de 5 de cada 6 positius s
 ::: {.callout-important}
 ## En números absoluts, sobre 10 000 persones
 
-- $100$ estan malaltes; d'elles, $99$ donen positiu (i $1$ dóna negatiu: un fals negatiu).
+- $100$ estan malaltes; d'elles, $99$ donen positiu (i $1$ dona negatiu: un fals negatiu).
 - $9\,900$ estan sanes; d'elles, $495$ donen positiu (falsos positius) i $9\,405$ donen negatiu.
 - Positius totals: $99 + 495 = 594$. D'ells, malalts: $99$.
 
@@ -365,7 +365,7 @@ $$
 ::: {.callout-important}
 ## Conclusió sanitària de primer ordre
 
-La **misma** prova és gairebé inútil com a garbellat poblacional i molt fiable aplicada a un grup de risc. La seva qualitat tècnica no ha canviat ni un decimal entre la primera fila i l'última: l'única cosa que canvia és **a qui la hi fas**.
+La **mateixa** prova és gairebé inútil com a garbellat poblacional i molt fiable aplicada a un grup de risc. La seva qualitat tècnica no ha canviat ni un decimal entre la primera fila i l'última: l'única cosa que canvia és **a qui la hi fas**.
 
 Per això les proves mèdiques s'administren a poblacions seleccionades (per edat, per símptomes, per antecedents) i no indiscriminadament, i per això un positiu en un garbellat massiu es confirma sempre amb una segona prova. La segona prova ja no s'aplica al $1\ \%$ de prevalença, sinó a un grup amb prevalença del $16{,}7\ \%$: l'a posteriori de la primera prova es converteix en la a priori de la segona.
 :::
@@ -374,14 +374,14 @@ Per això les proves mèdiques s'administren a poblacions seleccionades (per eda
 
 ### Applet · La prova mèdica {.unnumbered}
 
-Mou els tres paràmetres (prevalència, sensibilitat i taxa de falsos positius) i observa com es mou la probabilitat d'estar malalt donat un positiu.
+Mou els tres paràmetres (prevalença, sensibilitat i taxa de falsos positius) i observa com es mou la probabilitat d'estar malalt donat un positiu.
 
 ::: {#panel-test-medico .applet-panel data-applet-est4="testMedico"}
 :::
 
 Dos experiments que convé fer amb l'applet:
 
-1. Deixa la prevalença a $0{,}01$ i puja la sensibilitat del $99\ \%$ al $100\ \%$. Veràs que la resposta a penes es mou.
+1. Deixa la prevalença a $0{,}01$ i puja la sensibilitat del $99\ \%$ al $100\ \%$. Veuràs que la resposta a penes es mou.
 2. Deixa la sensibilitat a $99\ \%$ i baixa la taxa de falsos positius del $5\ \%$ al $1\ \%$. La resposta es dispara.
 
 Amb això ja pots contestar només a la pregunta «què caldria millorar d'aquesta prova?».
@@ -412,7 +412,7 @@ I un avís d'examen: les dues preguntes apareixen gairebé sempre en el mateix p
 ::: {.callout-caution}
 ## Els quatre errors que més cars surten
 
-1. **Sumar malament la columna de productes.** És el denominador de totes les respostes: un error aquí contamina el problema sencer. Comprova que la suma estigui entre la menor i la major de les versemblatures.
+1. **Sumar malament la columna de productes.** És el denominador de totes les respostes: un error aquí contamina el problema sencer. Comprova que la suma estigui entre la menor i la major de les versemblances.
 2. **Posar en el numerador la a priori sola** ($0{,}25$) en lloc del producte ($0{,}010$). El numerador és un camí complet, no mitja branca.
 3. **Confondre versemblança amb a posteriori.** $P(D \mid F_2) = 0{,}04$ i $P(F_2 \mid D) = 0{,}5263$ són nombres completament diferents del mateix problema.
 4. **Donar la resposta sense interpretar-la.** Un $0{,}5263$ sense la frase «és més probable que la peça defectuosa vingui de la factoria 2 que de les altres dues juntes» està a mig acabar.
@@ -427,18 +427,18 @@ $$
 P(A \mid B) = \frac{P(A)P(B \mid A)}{P(A)P(B \mid A) + P(\overline{A})P(B \mid \overline{A})}
 $$
 
-Memoritza aquesta versió i la general la reconstruïs afegint sumants. Tota la prova mèdica, la fal·làcia del fiscal i el filtre de spam es resolen amb aquestes dues línies.
+Memoritza aquesta versió i la general la reconstrueixes afegint sumants. Tota la prova mèdica, la fal·làcia del fiscal i el filtre de spam es resolen amb aquestes dues línies.
 :::
 
 ## Repàs ràpid
 
-- **A priori** és el que sabies abans de la dada; **a posteriori**, el que saps després; **verosimilitud**, la probabilitat de la dada sota cada causa.
+- **A priori** és el que sabies abans de la dada; **a posteriori**, el que saps després; **versemblança**, la probabilitat de la dada sota cada causa.
 - **Teorema de Bayes**: l'a posteriori d'una causa és el seu camí dividit entre la suma de tots els camins que arriben a aquest efecte.
 - Es demostra en dues línies: definició de condicionada més probabilitat total en el denominador.
 - El denominador de Bayes **és** el teorema de la probabilitat total. Si ja ho has calculat, no ho repeteixin.
 - La taula de quatre columnes (a priori, versemblança, producte, a posteriori) resol qualsevol problema de l'apartat.
 - Control obligatori: les a posteriori sumen 1.
-- Una causa **súvol** de a priori a a posteriori si la seva versemblança supera la mitjana ponderada, i baixa en cas contrari.
+- Una causa **puja** de l'a priori a l'a posteriori si la seva versemblança supera la mitjana ponderada, i baixa en cas contrari.
 - En la prova mèdica, un positiu amb prevalença del $1\ \%$ només significa un $16{,}7\ \%$ de probabilitat d'estar malalt: els falsos positius del grup majoritari aixafen als veritables.
 - La qualitat d'una prova diagnòstica no basta: importa **a qui** se li aplica.
 - Quan un problema es resisteixi, tradueix a «de cada 10 000...».

@@ -71,7 +71,7 @@
     var A = S.conjunto(txt, 24, nombre);
     A.forEach(function (x) {
       if (E.indexOf(x) < 0)
-        throw Error('El elemento ' + x + ' de ' + nombre + ' no está en E = ' + setTxt(E, E) +
+        throw Error('El elemento ' + x + (nombre.indexOf('el ') === 0 ? ' d' : ' de ') + nombre + ' no está en E = ' + setTxt(E, E) +
                     '. Un suceso solo puede contener resultados del espacio muestral.');
     });
     return ordena(A, E);
@@ -1255,7 +1255,7 @@
 
         var arb = arbol({ lab: '', hijos: [
           { lab: 'F', p: p1, color: COL.azul, hijos: [
-            { lab: 'F', p: p2si, color: COL.azulOsc, camino: 'las dos ' + nom },
+            { lab: 'F', p: p2si, color: COL.azulOsc, camino: 'ambas: ' + nom },
             { lab: 'F\u2032', p: fResta(UNO, p2si), color: COL.gris, camino: 'primera sí, segunda no' }
           ] },
           { lab: 'F\u2032', p: fResta(UNO, p1), color: COL.rojo, hijos: [
@@ -1290,7 +1290,7 @@
 
         return arb + comp +
           resultado(fracTxt(pAmbas) + '  =  ' + nc(fVal(pAmbas), 4) + '  =  ' + pct(fVal(pAmbas), 2),
-            'P(las dos ' + esc(nom) + ')') +
+            'P(ambas: ' + esc(nom) + ')') +
           '<div class="mx-info"><b>Cálculo del camino favorable.</b>' +
           KD('P(A_1 \\cap A_2) = P(A_1) \\cdot P(A_2 \\mid A_1) = ' + fracTex(p1) + ' \\cdot ' + fracTex(p2si) +
              ' = ' + fracFull(pAmbas)) +
@@ -1301,7 +1301,7 @@
               'obtendrías ' + K(fracTex(pIndep) + ' = ' + S.kf(fVal(pIndep), 4)) + ' en lugar de ' +
               K(S.kf(fVal(pAmbas), 4)) + '.') + '</div>' +
           tabla(['Camino', 'Producto', 'Probabilidad', 'Decimal'], [
-            { celdas: ['Las dos ' + esc(nom), K(fracTex(p1) + ' \\cdot ' + fracTex(p2si)), K(fracTex(pAmbas)),
+            { celdas: ['Ambas: ' + esc(nom), K(fracTex(p1) + ' \\cdot ' + fracTex(p2si)), K(fracTex(pAmbas)),
               nc(fVal(pAmbas), 4)], clase: 'ap-hi' },
             ['Primera sí, segunda no', K(fracTex(p1) + ' \\cdot ' + fracTex(fResta(UNO, p2si))),
               K(fracTex(fProd(p1, fResta(UNO, p2si)))), nc(fVal(fProd(p1, fResta(UNO, p2si))), 4)],
@@ -1312,10 +1312,10 @@
               nc(fVal(fProd(fResta(UNO, p1), fResta(UNO, p2no))), 4)]
           ]) +
           (iguales
-            ? bien('<b>Independientes</b> ' + insignia('independientes', 'si') + '. ' +
+            ? bien('<b>Independientes.</b> ' +
                    K('P(A_2 \\mid A_1) = P(A_2) = ' + fracTex(p1)) +
                    ': el resultado de la primera extracción no cambia la probabilidad de la segunda.')
-            : mal('<b>Dependientes</b> ' + insignia('dependientes', 'no') + '. ' +
+            : mal('<b>Dependientes.</b> ' +
                   K('P(A_2 \\mid A_1) = ' + fracTex(p2si)) + ' pero ' +
                   K('P(A_2) = ' + fracTex(p2marginal)) +
                   ': la información de la primera extracción sí cambia la probabilidad de la segunda.')) +
@@ -2228,8 +2228,8 @@
               nota: 'sumar todas las bolas: ' + (f1 + f2) + ' de ' + (t1 + t2) }
           ],
           max: 1,
-          cap: 'Juntar las bolas de las dos urnas solo daría el resultado correcto si las urnas tuvieran el ' +
-               'mismo número de bolas y se eligieran con la misma probabilidad.'
+          cap: 'Juntar las bolas de las dos urnas solo da el resultado correcto si la probabilidad de elegir cada ' +
+               'urna es proporcional a su número de bolas, o si las dos tienen la misma proporción de bolas de ese color.'
         });
 
         return arb +
@@ -2249,9 +2249,9 @@
              fracTex(causas[1].prior) + ' \\cdot ' + fracTex(causas[1].cond) + ' = ' + fracFull(ap.total)) +
           '</div>' +
           (iguales
-            ? bien('Con estos datos concretos el error clásico da <b>por casualidad</b> el mismo número, ' +
-                   'porque las urnas están equilibradas. Cambia el número de bolas de una urna y verás que ' +
-                   'los dos resultados se separan.')
+            ? bien('Con estos datos el error clásico da el mismo número, porque las dos urnas tienen la misma ' +
+                   'proporción de bolas de ese color o porque cada una se elige con probabilidad proporcional a su ' +
+                   'número de bolas. Rompe las dos condiciones a la vez y los resultados se separan.')
             : mal('<b>El error clásico.</b> Sumar todas las bolas y calcular ' +
                   K('\\frac{' + (f1 + f2) + '}{' + (t1 + t2) + '} = ' + fracTex(errClasico)) +
                   ' está <b>mal</b>: eso respondería a otro experimento, el de volcar las dos urnas en una ' +
@@ -2896,8 +2896,8 @@
           ? bien('<b>Muy bien.</b> Tu intuición se ha quedado a ' + nc(100 * error, 1) +
                  ' puntos porcentuales del valor exacto: has tenido en cuenta la tasa base.')
           : (intu / 100 > fVal(real)
-            ? mal('<b>Has caído en el olvido de la tasa base.</b> Tu apuesta se pasa en ' +
-                  nc(100 * error, 1) + ' puntos porcentuales. Has razonado con la fiabilidad del indicio ' +
+            ? mal('<b>Olvido de la tasa base.</b> Esta apuesta se pasa en ' +
+                  nc(100 * error, 1) + ' puntos porcentuales: es lo que ocurre al razonar con la fiabilidad del indicio ' +
                   '(' + pct(fVal(s), 1) + ') en lugar de con la mezcla de causas.')
             : nota('Tu apuesta se queda ' + nc(100 * error, 1) + ' puntos porcentuales por debajo. ' +
                    'Es el error contrario, menos frecuente: has infravalorado el peso del indicio.'));
@@ -3226,7 +3226,7 @@
         var comp = barras({
           items: [
             { lab: 'Razón inicial', valor: Math.min(1, fVal(razIni)), txt: fracTxt(razIni) + ' = ' + nc(fVal(razIni), 5),
-              color: COL.azul, nota: 'cuántas veces es más probable ' + esc(n1) + ' que ' + esc(n2) + ' antes del dato' },
+              color: COL.azul, nota: 'cuántas veces es más probable ' + n1 + ' que ' + n2 + ' antes del dato' },
             { lab: 'Razón final', valor: Math.min(1, fVal(razFin)), txt: fracTxt(razFin) + ' = ' + nc(fVal(razFin), 5),
               color: COL.verde, nota: 'la misma comparación después del dato' }
           ],

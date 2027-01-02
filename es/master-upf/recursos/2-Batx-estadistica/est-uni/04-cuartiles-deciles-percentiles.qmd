@@ -21,6 +21,26 @@ Los cuantiles ordenan la población. $Q_1$, $Q_2$ y $Q_3$ dejan por debajo el 25
 
 Los deciles $D_k$ dividen en diez partes; los percentiles $P_k$, en cien. Se cumple $Q_1=P_{25}$, $Q_2=P_{50}$, $Q_3=P_{75}$, y $D_k=P_{10k}$.
 
+## Datos sin agrupar: la regla paso a paso
+
+Para hallar el percentil $P_k$ de $N$ datos sueltos:
+
+1. Ordena los datos de menor a mayor.
+2. Calcula la posición $\dfrac{k\,N}{100}$ (para $Q_1$ es $k=25$; para $D_3$ es $k=30$).
+3. Si el resultado **no es entero**, redondea hacia arriba: el cuantil es el dato que ocupa esa posición.
+4. Si el resultado **es entero**, el cuantil es la media del dato de esa posición y del siguiente.
+
+**Ejemplo resuelto.** Con los $N=12$ datos ordenados $3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 10$:
+
+| Cuantil | Posición | Qué se hace | Valor |
+|:---:|:---|:---|:---:|
+| $Q_1=P_{25}$ | $3$ (entera) | media de los datos 3.º y 4.º: $\frac{4+5}{2}$ | $4{,}5$ |
+| $Q_2=P_{50}$ | $6$ (entera) | media de los datos 6.º y 7.º: $\frac{7+7}{2}$ | $7$ |
+| $P_{40}$ | $4{,}8$ (no entera) | se toma el dato 5.º | $6$ |
+| $Q_3=P_{75}$ | $9$ (entera) | media de los datos 9.º y 10.º: $\frac{9+9}{2}$ | $9$ |
+
+Otros libros y calculadoras usan reglas un poco distintas: en el examen, escribe la que aplicas.
+
 ### Applet · Cuantiles discretos {.unnumbered}
 
 <div data-applet-est1="cuantiles"></div>
@@ -57,6 +77,31 @@ El $\text{RIC}$ mide la amplitud del 50 % central y resiste mejor los valores ex
 
 **1.** Con las ventas de tartas 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, calcula $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ y $P_{36}$.
 
-**2.** En una prueba de 80 preguntas con 600 personas, calcula intervalo modal, mediano, $D_8$ y $P_{73}$ a partir de las clases y frecuencias dadas en el cuaderno de ejercicios.
+**2.** Una prueba de 80 preguntas se pasa a 600 personas, con estos resultados:
+
+| Puntuación | [0, 10) | [10, 20) | [20, 30) | [30, 40) | [40, 50) | [50, 60) | [60, 70) | [70, 80] |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Personas | 18 | 42 | 78 | 126 | 150 | 102 | 60 | 24 |
+
+Calcula el intervalo modal, la mediana, $D_8$ y $P_{73}$.
 
 **3.** Explica qué significa que una nota sea $P_{90}$.
+
+::: {.callout-tip collapse="true"}
+## Soluciones
+
+**1.** $N=30$.
+
+| | $Q_1$ | $Q_2$ | $Q_3$ | $D_3$ | $D_9$ | $P_{36}$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Posición | $7{,}5$ | $15$ | $22{,}5$ | $9$ | $27$ | $10{,}8$ |
+| Valor | $6$ | $7{,}5$ | $9$ | $7$ | $9$ | $7$ |
+
+**2.** Las frecuencias acumuladas son 18, 60, 138, 264, 414, 516, 576 y 600. El intervalo modal es $[40, 50)$.
+
+- Mediana, posición $300$: $\text{Me}=40+\dfrac{300-264}{150}\cdot 10=42{,}4$.
+- $D_8$, posición $480$: $D_8=50+\dfrac{480-414}{102}\cdot 10\approx 56{,}47$.
+- $P_{73}$, posición $438$: $P_{73}=50+\dfrac{438-414}{102}\cdot 10\approx 52{,}35$.
+
+**3.** Que aproximadamente el 90 % de las notas son iguales o inferiores a esa y solo un 10 % la superan.
+:::

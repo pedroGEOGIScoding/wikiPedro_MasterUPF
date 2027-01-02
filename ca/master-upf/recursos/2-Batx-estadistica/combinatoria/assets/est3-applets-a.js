@@ -64,15 +64,15 @@
     },
     ruta: {
       etapas: '3 2 2',
-      nombres: 'Casa→Plaza | Plaza→Parc | Parc→Escola',
+      nombres: 'Casa→Plaça | Plaça→Parc | Parc→Escola',
       ops: 'a, b, c | d, e | f, g',
       cap: 'Camins encadenats: 3 · 2 · 2 = 12 rutes diferents.'
     },
     dado: {
       etapas: '2 6',
-      nombres: 'Moneda | Donat',
+      nombres: 'Moneda | Dau',
       ops: 'C, X | 1, 2, 3, 4, 5, 6',
-      cap: 'Moneda i donat alhora: 2 · 6 = 12 resultats equiprobables.'
+      cap: 'Moneda i dau alhora: 2 · 6 = 12 resultats equiprobables.'
     }
   };
 
@@ -81,21 +81,21 @@
       'Diagrama d\'arbre',
       'El diagrama d\'arbre és l\'eina que hi ha <b>abans</b> de qualsevol fórmula: dibuixa tots els casos i en compta un a un. ' +
       'Escriu quantes opcions té cada etapa separades per <b>espais</b>. ' +
-      'Exemples vàlids: <code>2 3</code> (dos primers i tres segons), <code>2 2 2</code> (tres llançaments de moneda), <code>3 2</code>. ' +
+      'Exemples vàlids: <code>2 3</code> (dos primers i tres segons), <code>2 2 2</code> (tres llançaments de moneda), <code>3 2 2</code>. ' +
       'En «Noms» i «Opcions» separa les etapes amb la barra <code>|</code> i les opcions de cada etapa amb <b>comes</b>: ' +
       '<code>Amanida, Sopa | Pollastre, Peix, Pasta</code>. ' +
       'Observa com el nombre de branques finals és sempre el <b>producte</b> de les opcions de cada etapa.',
       [
         { id: 'et',  label: 'Opcions per etapa', type: 'text', value: '2 3' },
-        { id: 'nom', label: 'Noms de les etapes (separadas por |)', type: 'text', value: 'Primer plat | Segon plat' },
-        { id: 'ops', label: 'Opcions (etapas con |, opciones con comas)', type: 'text', value: 'Amanida, Sopa | Pollastre, Peix, Pasta' },
+        { id: 'nom', label: 'Noms de les etapes (separades per |)', type: 'text', value: 'Primer plat | Segon plat' },
+        { id: 'ops', label: 'Opcions (etapes amb |, opcions amb comes)', type: 'text', value: 'Amanida, Sopa | Pollastre, Peix, Pasta' },
         { id: 'hojas', label: 'Mostra la llista de resultats finals', type: 'check', value: true },
         { type: 'presets', list: [
           { label: 'Menú del dia',       apply: function (c) { pon(c, 'menu'); } },
           { label: 'Tres monedes',       apply: function (c) { pon(c, 'monedas'); } },
-          { label: 'Camiseta i pantalons',apply: function (c) { pon(c, 'ropa'); } },
+          { label: 'Samarreta i pantalons',apply: function (c) { pon(c, 'ropa'); } },
           { label: 'Camins encadenats',  apply: function (c) { pon(c, 'ruta'); } },
-          { label: 'Moneda i donat',      apply: function (c) { pon(c, 'dado'); } }
+          { label: 'Moneda i dau',      apply: function (c) { pon(c, 'dado'); } }
         ] }
       ],
       function (v) {
@@ -141,7 +141,7 @@
       var cx = ml + anchoNivel * (i + 0.5);
       var nom = nombres[i] && nombres[i].length ? nombres[i] : 'Etapa ' + (i + 1);
       body += txt(cx, 21, esc(nom), { size: 16, weight: '700', fill: COL.azulOsc });
-      body += txt(cx, 38, L[i] + (L[i] === 1 ? ' opció' : ' opciones'), { size: 13.5, fill: '#546e7a' });
+      body += txt(cx, 38, L[i] + (L[i] === 1 ? ' opció' : ' opcions'), { size: 13.5, fill: '#546e7a' });
       if (i > 0) body += line(ml + anchoNivel * i, 0, ml + anchoNivel * i, H - mb, '#e3ecf5', 1);
     }
 
@@ -221,7 +221,7 @@
         { type: 'presets', list: [
           { label: 'PIN de 4 dígits',   apply: function (c) { c.et.value = '10 10 10 10'; } },
           { label: 'Matrícula espanyola', apply: function (c) { c.et.value = '10 10 10 10 20 20 20'; } },
-          { label: 'Moneda i donat',      apply: function (c) { c.et.value = '2 6'; } },
+          { label: 'Moneda i dau',      apply: function (c) { c.et.value = '2 6'; } },
           { label: 'Menú de 3 plats',   apply: function (c) { c.et.value = '2 3 4'; } },
           { label: 'Contrasenya de 8',    apply: function (c) { c.et.value = '62 62 62 62 62 62 62 62'; } }
         ] }
@@ -229,7 +229,7 @@
       function (v) {
         var L = String(v.et || '').trim().split(/[\s,;x·*]+/).filter(Boolean).map(Number);
         if (!L.length || L.some(function (x) { return !Number.isInteger(x) || x < 1; }))
-          throw Error('Escriu enters positius separats per espais. Exemple: 26 26 10 10 10 10');
+          throw Error('Escriu enters positius separats per espais. Exemple: 26 26 10 10');
         if (L.length > 20) throw Error('Màxim 20 caselles.');
 
         var tot = 1n;
@@ -257,7 +257,7 @@
           if (q > 24 && u === 'horas') { q /= 24; u = 'días'; }
           if (q > 365 && u === 'días') { q /= 365; u = 'anys'; }
           tiempo = '<div class="mx-info"><b>Pensament crític.</b> Si una màquina prova 1 000 combinacions per segon, ' +
-                   'trigaria uns <b>' + nc(q, 2) + ' ' + u + '</b> a esgotar-les totes. ' +
+                   'trigaria uns <b>' + nc(q, 2) + ' ' + ({ segundos: 'segons', minutos: 'minuts', horas: 'hores', 'días': 'dies' }[u] || u) + '</b> a esgotar-les totes. ' +
                    'Aquesta és exactament la idea sobre la qual se sosté la seguretat d\'una contrasenya.</div>';
         }
 
@@ -265,7 +265,7 @@
           resultado(bigTxt(tot), 'casos possibles diferents') +
           '<div class="mx-info">' + KD('N = ' + L.join(' \\cdot ') + ' = ' + bigTex(tot)) + '</div>' +
           nota + tiempo +
-          '<div class="mx-info">La clau per a reconèixer-lo és la conjunció: <b>«y»</b> encadena etapes i es tradueix en <b>multiplicar</b>. ' +
+          '<div class="mx-info">La clau per a reconèixer-lo és la conjunció: <b>«i»</b> encadena etapes i es tradueix en <b>multiplicar</b>. ' +
           'Si en l\'enunciat apareix <b>«o»</b> entre opcions excloents, llavors cal <b>sumar</b>: mira l\'applet següent.</div>';
       });
   };
@@ -278,7 +278,7 @@
       op: 'x', a: 4, b: 5, expl: 'Les dues etapes es fan les dues: s\'encadenen. Es multiplica.' },
     { txt: 'A la carta hi ha 4 primers i 5 segons. Demano <b>un sol</b> plat, primer <b>o</b> segon.',
       op: '+', a: 4, b: 5, expl: 'És una sola elecció entre dos grups que no se solapen. Se suma.' },
-    { txt: 'Un tren surt a les 9 amb 3 vagons lliures i un altre a les 11 amb 5 vagons lliures. Cojo <b>un</b> tren.',
+    { txt: 'Un tren surt a les 9 amb 3 vagons lliures i un altre a les 11 amb 5 vagons lliures. Agafo <b>un</b> tren.',
       op: '+', a: 3, b: 5, expl: 'O un o l\'altre: casos excloents. Se suma.' },
     { txt: 'Trieu samarreta entre 3 <b>i</b> pantalons entre 5.',
       op: 'x', a: 3, b: 5, expl: 'Em poso les dues peces: etapes encadenades. Es multiplica.' },
@@ -299,7 +299,7 @@
         '<h4 class="mx-title">Applet · Sumar o multiplicar</h4>' +
         '<div class="mx-instr">Llegeix l\'enunciat i decideix si s\'ha de <b>sumar</b> o <b>multiplicar</b>. ' +
         'La pista està en la conjunció: <b>«i»</b> (es fan les dues coses) porta a multiplicar; ' +
-        '<b>«o»</b> entre casos excloents porta a sumar. Fes clic a la vostra resposta i després passa al següent.</div>' +
+        '<b>«o»</b> entre casos excloents porta a sumar. Prem la teva resposta i després passa al següent.</div>' +
         '<div class="ap-enun">' + c.txt + '</div>' +
         '<div class="ap-btns">' +
           '<button type="button" class="ap-chip" data-r="+">Se sumen: ' + c.a + ' + ' + c.b + '</button>' +
@@ -345,14 +345,14 @@
   R.codigos = function (n) {
     shell(n,
       'Constructor de codis',
-      'Construeix un codi triant quants caràcters té i de quins alfabet surten. ' +
+      'Construeix un codi triant quants caràcters té i de quin alfabet surten. ' +
       'Marca la casella si <b>no</b> es pot repetir cap caràcter. ' +
       'Exemple per a començar: alfabet de 10 (les xifres), longitud 4, amb repetició → ' +
-      'els 10 000 PIN possibles. Suprimiu la repetició i baixen a 5 040.',
+      'els 10 000 PIN possibles. Treu la repetició i baixen a 5 040.',
       [
         { id: 'nn',  label: 'Mida de l\'alfabet (n)', type: 'number', min: 1, max: 200, value: 10 },
         { id: 'mm',  label: 'Longitud del codi (m)',  type: 'number', min: 0, max: 40,  value: 4 },
-        { id: 'rep', label: 'Pronuncia la repetició de caràcters', type: 'check', value: false },
+        { id: 'rep', label: 'Prohibeix repetir caràcters', type: 'check', value: false },
         { type: 'presets', list: [
           { label: 'PIN de 4 xifres',        apply: function (c) { c.nn.value = 10; c.mm.value = 4;  c.rep.checked = false; } },
           { label: 'Lletres de l\'alfabet',    apply: function (c) { c.nn.value = 26; c.mm.value = 3;  c.rep.checked = false; } },
@@ -368,7 +368,7 @@
 
         var tot, formula, nombre;
         if (sinRep) {
-          if (mm > nn) throw Error('Sense repetició no pots formar un codi de ' + mm + ' caràcters amb solo ' + nn + ' símbols diferents. Puja n, baixa m o permet repetir.');
+          if (mm > nn) throw Error('Sense repetició no pots formar un codi de ' + mm + ' caràcters amb només ' + nn + ' símbols diferents. Puja n, baixa m o permet repetir.');
           tot = S.V(nn, mm);
           nombre = 'Variacions sense repetició';
           formula = 'V_{' + nn + ',' + mm + '} = \\dfrac{' + nn + '!}{(' + nn + '-' + mm + ')!} = ' +
@@ -407,7 +407,7 @@
           var elems = [];
           for (var j = 0; j < nn; j++) elems.push(nn <= 10 ? String(j) : String.fromCharCode(65 + j));
           var t = S.tuplas(elems, mm, sinRep ? 'V' : 'VR', 200);
-          muestra = '<div class="mx-info">Els ' + (t.truncada ? 'primeros ' : '') +
+          muestra = '<div class="mx-info">Els ' + (t.truncada ? 'primers ' : '') +
                     'codis, un a un:</div>' + pintaTuplas(t, '');
         }
 
@@ -434,7 +434,7 @@
   R.factorial = function (n) {
     shell(n,
       'El factorial pas a pas',
-      'El factorial d\'un nombre natural és el producte de tots els naturals des d\'1 fins ell: ' +
+      'El factorial d\'un nombre natural és el producte de tots els naturals des d\'1 fins a ell: ' +
       '$n! = n\\cdot(n-1)\\cdot(n-2)\\cdots 2\\cdot 1$. ' +
       'Mou el control lliscant o escriu un nombre entre 0 i 100. ' +
       'Fixa\'t en dues coses: en el desenvolupament complet, i en la velocitat brutal a la qual creix el resultat.',
@@ -491,14 +491,14 @@
           esc2 = '<div class="mx-info"><b>Per a fer-se una idea.</b> S\'estima que l\'univers observable té de l\'ordre de ' +
                  K('10^{80}') + ' àtoms. ' +
                  (cifras > 80
-                   ? 'Tu ' + nn + ' ja supera aquesta xifra: hi ha més ordenacions possibles que àtoms.'
-                   : 'Tu ' + nn + ' té ' + cifras + ' xifres, encara per sota.') +
+                   ? 'El teu ' + nn + '! ja supera aquesta xifra: hi ha més ordenacions possibles que àtoms.'
+                   : 'El teu ' + nn + '! té ' + cifras + ' xifres, encara per sota.') +
                  ' Amb 52 cartes, remenar bé una baralla produeix una ordenació que probablement mai abans ha existit.</div>';
         }
 
-        return resultado(bigTxt(val), nn + ' · el nombre de formes d\'ordenació ' + nn + ' objectes diferents') +
+        return resultado(bigTxt(val), nn + '! · el nombre de maneres d\'ordenar ' + nn + ' objectes diferents') +
           '<div class="mx-info">' + KD(des) + '</div>' + rec + nota0 + tam + esc2 +
-          '<div class="mx-info"><b>Cura amb un error molt comú:</b> $n!$ <u>no</u> és el mateix que $n\\cdot n$, ' +
+          '<div class="mx-info"><b>Compte amb un error molt comú:</b> $n!$ <u>no</u> és el mateix que $n\\cdot n$, ' +
           'ni $(a+b)! = a! + b!$, ni $(a\\cdot b)! = a!\\cdot b!$. ' +
           'Comprova-ho: $3! + 4! = 6 + 24 = 30$, mentre que $7! = 5\\,040$.</div>';
       });
@@ -511,10 +511,10 @@
     shell(n,
       'Simplificar quocients de factorials',
       'Gairebé mai cal desenvolupar un factorial sencer. En un quocient, la part de sota <b>es cancel·la</b> amb la de dalt ' +
-      'i només sobreviuen uns pocs factors. Trieu $n$ i $m$ i observeu la cancel·lació en color. ' +
+      'i només sobreviuen uns pocs factors. Tria $n$ i $k$ i observa la cancel·lació en color. ' +
       'Exemple clàssic: $\\dfrac{8!}{5!}$ no obliga a calcular $8!=40\\,320$; n\'hi ha prou amb $8\\cdot 7\\cdot 6 = 336$.',
       [
-        { id: 'nn', label: 'n (arriba)', type: 'number', min: 0, max: 60, value: 8 },
+        { id: 'nn', label: 'n (a dalt)', type: 'number', min: 0, max: 60, value: 8 },
         { id: 'mm', label: 'k (a baix, es cancel·la fins aquí)', type: 'number', min: 0, max: 60, value: 5 },
         { type: 'presets', list: [
           { label: '8! / 5!',   apply: function (c) { c.nn.value = 8;  c.mm.value = 5; } },
@@ -572,16 +572,16 @@
           comparo = '<div class="ap-kvs">' +
             '<span class="ap-kv">' + nn + '! = <b>' + bigTxt(S.fact(nn)) + '</b></span>' +
             '<span class="ap-kv">' + kk + '! = <b>' + bigTxt(S.fact(kk)) + '</b></span>' +
-            '<span class="ap-kv">Cociente = <b>' + bigTxt(q) + '</b></span></div>';
+            '<span class="ap-kv">Quocient = <b>' + bigTxt(q) + '</b></span></div>';
         } else {
           comparo = '<div class="mx-info">Aquí ni tan sols val la pena escriure ' + nn +
-                    ': té ' + S.fact(nn).toString().length + ' xifres. Amb la cancel·lació n\'hi ha prou amb ' + cuenta + ' multiplicaciones.</div>';
+                    '!: té ' + S.fact(nn).toString().length + ' xifres. Amb la cancel·lació n\'hi ha prou amb ' + cuenta + ' multiplicaciones.</div>';
         }
 
         return resultado(bigTxt(q), 'valor del quocient') +
           '<div class="mx-info">' + KD(tex1) + '</div>' + nota + comparo + faltaCancel +
           '<div class="mx-info"><b>Truc d\'examen.</b> Davant $\\dfrac{n!}{(n-m)!}$, no calculis cap factorial: ' +
-          'escriu directament $m$ factors decreixents començant per $n$. És més ràpid i no et panses de la calculadora.</div>';
+          'escriu directament $m$ factors decreixents començant per $n$. És més ràpid i no et passes de la calculadora.</div>';
       });
   };
 
@@ -593,7 +593,7 @@
       'La velocitat del factorial',
       'Compara com creixen quatre funcions en augmentar $n$: la lineal $n$, la quadràtica $n^2$, l\'exponencial $2^n$ i el factorial $n!$. ' +
       'L\'eix vertical està a <b> logarítmica</b> (cada marca multiplica per 10) perquè d\'altra manera el factorial es sortiria del paper immediatament. ' +
-      'Mou el lliscador fins a 20 i observa com el factorial avança a tots.',
+      'Mou el control lliscant fins a 20 i observa com el factorial avança tots els altres.',
       [
         { id: 'nn', label: 'n màxim', type: 'range', min: 4, max: 25, step: 1, value: 14 },
         { id: 'ver2n', label: 'Mostra 2 elevat a n', type: 'check', value: true },
@@ -669,7 +669,7 @@
         h += '</tbody></table>';
 
         return fig + h +
-          '<div class="mx-info"><b>Lectura crítica.</b> Fins a $n=3$ el factorial va per darrere de $2^n$; a partir de $n=4$ l\'avança i ja no ho solta. ' +
+          '<div class="mx-info"><b>Lectura crítica.</b> Fins a $n=3$ el factorial va per darrere de $2^n$; a partir de $n=4$ l\'avança i ja no el deixa anar. ' +
           'Amb $n=20$ el factorial ja és uns $2{,}3$ bilions de vegades més gran que $2^{20}$, ' +
           'és a dir, més de $2\\cdot 10^{12}$ vegades. ' +
           'Per això els problemes que exigeixen «provar totes les ordenacions» es tornen impossibles de seguida, fins i tot per a un ordinador.</div>';
@@ -688,11 +688,11 @@
       n: 5, m: 3, dn: 'les 5 lletres C, A, L, O, R', dm: 'les 3 posicions de la clau' },
     { t: 'A la <b>Loteria Primitiva</b> es trien <b>6 nombres</b> de l\'1 al <b>49</b>.',
       n: 49, m: 6, dn: 'els 49 números del bombo', dm: 'els 6 números que marques' },
-    { t: 'Una <b>quinela</b> de <b>14 partits</b> s\'omple amb els signes <b>1, X, 2</b>.',
+    { t: 'Una <b>travessa</b> de <b>14 partits</b> s\'omple amb els signes <b>1, X, 2</b>.',
       n: 3, m: 14, dn: 'els 3 signes disponibles', dm: 'els 14 partits que cal emplenar' },
     { t: 'D\'un grup de <b>7 amics</b> cal triar <b>3</b> per a fer una fotografia, sense importar l\'ordre.',
-      n: 7, m: 3, dn: 'els 7 amics', dm: 'els 3 que salin a la foto' },
-    { t: 'Formem nombres de <b>dos xifres</b> amb els dígits <b>1, 2 i 3</b>, podent repetir.',
+      n: 7, m: 3, dn: 'els 7 amics', dm: 'els 3 que surtin a la foto' },
+    { t: 'Formem nombres de <b>dues xifres</b> amb els dígits <b>1, 2 i 3</b>, podent repetir.',
       n: 3, m: 2, dn: 'els dígits 1, 2 i 3', dm: 'les 2 xifres del número' },
     { t: 'Es col·loquen <b>5 persones</b> en un banc, <b>totes</b> elles.',
       n: 5, m: 5, dn: 'les 5 persones', dm: 'les 5 posicions: aquí m = n' }
@@ -707,9 +707,9 @@
       n.innerHTML =
         '<h4 class="mx-title">Applet · Identificar la n i la m</h4>' +
         '<div class="mx-instr">Abans de tocar cap fórmula cal respondre a dues preguntes: ' +
-        'Quants elements hi ha <b>en el magatzem</b>? (aquesta és la <b>n</b>) i  quants <b>cull o coloc</b>? (aquesta és la <b>m</b>). ' +
-        'Frase per a recordar-ho: <b>«la n és d\'on trieu i la m és quants tries»</b>. ' +
-        'Escriu la vostra resposta a les caselles i premeu Comprovació.</div>' +
+        'Quants elements hi ha <b>al magatzem</b>? (aquesta és la <b>n</b>) i quants <b>agafo o col·loco</b>? (aquesta és la <b>m</b>). ' +
+        'Frase per a recordar-ho: <b>«la n és d\'on tries i la m és quants tries»</b>. ' +
+        'Escriu la teva resposta a les caselles i prem Comprova.</div>' +
         '<div class="ap-enun">' + c.t + '</div>' +
         '<div class="mx-inputs">' +
           '<label class="mx-field"><span>n · elements disponibles</span>' +
@@ -731,8 +731,8 @@
         var okN = a === c.n, okM = b === c.m;
         out.innerHTML =
           '<div class="ap-kvs">' +
-            '<span class="ap-kv">n: <span class="ap-badge ' + (okN ? 'si">correcto' : 'no">es ' + c.n) + '</span></span>' +
-            '<span class="ap-kv">m: <span class="ap-badge ' + (okM ? 'si">correcto' : 'no">es ' + c.m) + '</span></span>' +
+            '<span class="ap-kv">n: <span class="ap-badge ' + (okN ? 'si">correcte' : 'no">és ' + c.n) + '</span></span>' +
+            '<span class="ap-kv">m: <span class="ap-badge ' + (okM ? 'si">correcte' : 'no">és ' + c.m) + '</span></span>' +
           '</div>' +
           '<div class="mx-info"><b>n = ' + c.n + '</b>: ' + c.dn + '.<br>' +
           '<b>m = ' + c.m + '</b>: ' + c.dm + '.</div>' +
@@ -756,15 +756,15 @@
   R.tresPreguntas = function (n) {
     shell(n,
       'Les tres preguntes que trien la fórmula',
-      'Tota la combinatòria es decideix amb tres preguntes. Contactales amb els desplegables i l\'applet et diu quina fórmula toca, ' +
-      'per què, i quant val amb els $n$ i $m$ que escribes. Pruèbales totes: són només cinc combinacions útils.',
+      'Tota la combinatòria es decideix amb tres preguntes. Contesta-les amb els desplegables i l\'applet et diu quina fórmula toca, ' +
+      'per què, i quant val amb els $n$ i $m$ que escriguis. Prova-les totes: són només cinc combinacions útils.',
       [
         { id: 'todos', label: '1) Entren tots els elements?', type: 'select', value: 'no', options: [
           { value: 'no', label: 'No, només trieu uns quants (m < n)' },
           { value: 'si', label: 'Sí, useu-ho tot (m = n)' }
         ] },
         { id: 'orden', label: '2) Importa l\'ORDRE?', type: 'select', value: 'si', options: [
-          { value: 'si', label: 'Sí, canvia l\'ordre dóna un cas diferent' },
+          { value: 'si', label: 'Sí, canviar l\'ordre dona un cas diferent' },
           { value: 'no', label: 'No, només importa qui són' }
         ] },
         { id: 'repite', label: '3) Es poden REPETIR elements?', type: 'select', value: 'no', options: [
@@ -795,7 +795,7 @@
             formula = 'P_{' + nn + '} = ' + nn + '! = ' + bigTex(S.fact(nn));
             calc = S.fact(nn);
             expl = 'Es col·loquen els ' + nn + ' elements, tots diferents, i només canvia l\'ordre.';
-            if (mm !== nn) aviso = 'Heu dit que tots entren, de manera que aquí $m$ no intervé: el resultat només depèn de $n$.';
+            if (mm !== nn) aviso = 'Has dit que hi entren tots, de manera que aquí $m$ no intervé: el resultat només depèn de $n$.';
           }
         } else if (orden) {
           if (rep) {
@@ -804,7 +804,7 @@
             try { calc = S.VR(nn, mm); formula = 'VR_{' + nn + ',' + mm + '} = ' + nn + '^{' + mm + '} = ' + bigTex(calc); }
             catch (e) { calc = null; formula = 'VR_{n,m} = n^m'; }
             expl = 'Importa l\'ordre i els elements es poden repetir. Cadascuna de les ' + mm +
-                   ' posicions té sempre les mateixes ' + nn + ' opciones.';
+                   ' posicions té sempre les mateixes ' + nn + ' opcions.';
             aviso = 'És el <b>únic</b> cas en què $m$ pot ser més gran que $n$.';
           } else {
             nombre = 'Variacions sense repetició';
@@ -864,7 +864,7 @@
           (calc !== null ? resultado(bigTxt(calc), 'agrupacions diferents') : '') +
           '<div class="mx-info">' + KD(formula) + '</div>' +
           '<div class="mx-info">' + expl + '</div>' +
-          (aviso ? '<div class="mx-info"><b>Ojo:</b> ' + aviso + '</div>' : '');
+          (aviso ? '<div class="mx-info"><b>Alerta:</b> ' + aviso + '</div>' : '');
       });
   };
 
@@ -879,14 +879,14 @@
     { t: 'De quantes formes poden asseure\'s 5 persones en un banc de 5 places?',
       k: 'P', n: 5, m: 5, why: 'Entren totes les persones i només canvia l\'ordre.' },
     { t: 'De 7 amics cal triar 3 per a un equip. Quants equips diferents hi ha?',
-      k: 'C', n: 7, m: 3, why: 'Un equip no canvia si els noms de l\'ordre dius: no importa l\'ordre.' },
-    { t: 'Quantes quinieles diferents de 14 partits es poden emplenar amb 1, X i 2?',
+      k: 'C', n: 7, m: 3, why: 'Un equip no canvia segons l\'ordre en què diguis els noms: no importa l\'ordre.' },
+    { t: 'Quantes travesses diferents de 14 partits es poden emplenar amb 1, X i 2?',
       k: 'VR', n: 3, m: 14, why: 'Cada partit té 3 signes i l\'ordre dels partits està fixat. Els signes es repeteixen.' },
     { t: 'Quantes apostes diferents hi ha en la Primitiva triant 6 números de l\'1 al 49?',
-      k: 'C', n: 49, m: 6, why: 'El butllet és el mateix encara que marques els números en un altre ordre, i no es repeteix cap.' },
+      k: 'C', n: 49, m: 6, why: 'La butlleta és la mateixa encara que marques els números en un altre ordre, i no es repeteix cap.' },
     { t: 'Amb les lletres de CALOR, quantes claus de 3 lletres diferents es poden formar?',
-      k: 'V', n: 5, m: 3, why: 'CALÇ i LAC són claus diferents, i no es repeteix lletra.' },
-    { t: 'De quantes maneres es poden ordenar els 6 llibres d\'una balda?',
+      k: 'V', n: 5, m: 3, why: 'CAL i LAC són claus diferents, i no es repeteix cap lletra.' },
+    { t: 'De quantes maneres es poden ordenar els 6 llibres d\'un prestatge?',
       k: 'P', n: 6, m: 6, why: 'Es col·loquen tots i només canvia l\'ordre.' },
     { t: 'En una classe de 22 alumnes es trien delegat, subdelegat i tresorer.',
       k: 'V', n: 22, m: 3, why: 'Els tres càrrecs són diferents: importa qui ocupa cadascun. Ningú ocupa dos càrrecs.' },
@@ -921,9 +921,9 @@
       var c = BANCO_TIPO[orden[pos]];
       var h =
         '<h4 class="mx-title">Applet · Classificador de problemes</h4>' +
-        '<div class="mx-instr">Aquest és el pas que més punts costa en un examen: <b>elegir bé la fórmula</b>. ' +
-        'Llegeix l\'enunciat, decideix el tipus i prem el botó. El applet et dirà si has encertat i t\'explicarà per què, ' +
-        'amb el càlcul complet. Porta el compte dels vostres encerts.</div>' +
+        '<div class="mx-instr">Aquest és el pas que més punts costa en un examen: <b>triar bé la fórmula</b>. ' +
+        'Llegeix l\'enunciat, decideix el tipus i prem el botó. L\'applet et dirà si has encertat i t\'explicarà per què, ' +
+        'amb el càlcul complet. Porta el compte dels teus encerts.</div>' +
         '<div class="ap-kvs"><span class="ap-kv">Encerts: <b>' + aciertos + '</b> de <b>' + intentos + '</b></span>' +
         '<span class="ap-kv">Enunciat <b>' + (pos + 1) + '</b> de <b>' + BANCO_TIPO.length + '</b></span></div>' +
         '<div class="ap-enun">' + c.t + '</div>' +
@@ -980,10 +980,10 @@
   R.variaciones = function (n) {
     shell(n,
       'Variacions sense repetició',
-      'Trieu $m$ elements d\'un conjunt de $n$, <b>important l\'ordre</b> i <b>sense repetir</b>. ' +
+      'Tria $m$ elements d\'un conjunt de $n$, <b>importa l\'ordre</b> i <b>sense repetir</b>. ' +
       'Escriu els elements separats per espais o comes. Exemples vàlids: <code>A B C D</code>, ' +
-      '<code>1, 2, 3, 4, 5</code>, <code>oro plata bronze cobri</code>. ' +
-      'Si hi ha pocs, l\'applet els llista tots perquè vegis que la fórmula no menteixi.',
+      '<code>1, 2, 3, 4, 5</code>, <code>or plata bronze coure</code>. ' +
+      'Si n\'hi ha pocs, l\'applet els llista tots perquè vegis que la fórmula no menteix.',
       [
         { id: 'els', label: 'Elements disponibles', type: 'text', value: 'A B C D' },
         { id: 'mm',  label: 'm · quants es trien', type: 'number', min: 0, max: 12, value: 2 },
@@ -1006,7 +1006,7 @@
         var slots = '<div class="ap-slots">';
         for (var i = 0; i < Math.min(mm, 12); i++) {
           if (i) slots += '<span class="ap-mul">×</span>';
-          slots += '<span class="ap-slot">' + (nn - i) + '<small>puesto ' + (i + 1) + '</small></span>';
+          slots += '<span class="ap-slot">' + (nn - i) + '<small>lloc ' + (i + 1) + '</small></span>';
         }
         slots += (mm > 0 ? '<span class="ap-mul">=</span><span class="ap-slot" style="border-color:#e07b00;background:#fff7e6;color:#7a4b00">' +
                   bigTxt(val) + '<small>total</small></span>' : '') + '</div>';
@@ -1018,12 +1018,12 @@
              desarrolloDesc(nn, mm) + ' = ' + bigTex(val)) + '</div>' +
           (mm >= 1 && t.lista.length ? '<div class="mx-info">Totes les variacions, escrites una a una:</div>' + pintaTuplas(t, '') : '') +
           '<div class="mx-info"><b>Fixa\'t:</b> en la llista apareixen tant ' +
-          (nn >= 2 && mm >= 2 ? '<code>' + esc(E[0] + E[1]) + '</code> como <code>' + esc(E[1] + E[0]) + '</code>' : 'els dues ordres') +
+          (nn >= 2 && mm >= 2 ? '<code>' + esc(E[0] + E[1]) + '</code> com <code>' + esc(E[1] + E[0]) + '</code>' : 'els dos ordres') +
           '. Són variacions <b>diferents</b> perquè l\'ordre importa. ' +
           'Si no importés, aquestes dues serien la mateixa i estaríem en combinacions.</div>' +
-          '<div class="mx-info"><b>Regla mnemotècnica.</b> Escriu $m$ caselles i omplen les caselles: ' +
+          '<div class="mx-info"><b>Regla mnemotècnica.</b> Escriu $m$ caselles i omple-les: ' +
           'la primera té $n$ candidats, la següent $n-1$ perquè un ja està col·locat, i així successivament. ' +
-          'El producte d\'aquestes $m$ caselles <b>és</b>la fórmula; el quocient de factorials només és la forma compacta d\'escriure\'l.</div>';
+          'El producte d\'aquestes $m$ caselles <b>és</b> la fórmula; el quocient de factorials només és la forma compacta d\'escriure-la.</div>';
       });
   };
 
@@ -1076,7 +1076,7 @@
             bigTxt(val - sinR) + ' que sobren són precisament les que tenen algun element repetit.</div>';
         } else if (mm > nn) {
           comparativa = '<div class="mx-info">Amb $m = ' + mm + ' > n = ' + nn + '$ la repetició no és opcional: ' +
-            'per força hi ha elements que salin més d\'una vegada. És el <b>principi del palomar</b>. ' +
+            'per força hi ha elements que surten més d\'una vegada. És el <b>principi del colomar</b>. ' +
             'Cap altra fórmula del tema admet aquesta situació.</div>';
         }
 
@@ -1164,7 +1164,7 @@
         var OPC  = [];
         for (var i = 0; i < mm; i++) OPC.push(nn - i);
 
-        body += txt(W / 2, 34, 'Podi de ' + mm + ' puesto' + (mm === 1 ? '' : 's') + ' amb ' + nn + ' atletas',
+        body += txt(W / 2, 34, 'Podi de ' + mm + ' lloc' + (mm === 1 ? '' : 's') + ' amb ' + nn + ' atletes',
                     { size: 20, weight: '700', fill: '#37474f' });
 
         /* Cajones del podio, el más alto en el centro */
@@ -1180,7 +1180,7 @@
           var y = baseY - alto;
           body += rect(x, y, anchoC, alto, META[i], '#5d4037', { sw: 2.2, op: 0.9 });
           body += txt(x + anchoC / 2, y + 34, NOM[i], { size: 19, weight: '800', fill: '#fff' });
-          body += txt(x + anchoC / 2, y + 66, OPC[i] + ' opciones', { size: 16, weight: '700', fill: '#fff' });
+          body += txt(x + anchoC / 2, y + 66, OPC[i] + ' opcions', { size: 16, weight: '700', fill: '#fff' });
           body += txt(x + anchoC / 2, y + alto / 2 + 38, '#' + (i + 1), { size: 40, weight: '800', fill: 'rgba(255,255,255,.42)' });
         }
         body += line(x0 - 26, baseY, x0 + totalW + 26, baseY, '#455a64', 3.4);
@@ -1206,7 +1206,7 @@
           KD('V_{' + nn + ',' + mm + '} = \\dfrac{' + nn + '!}{(' + nn + '-' + mm + ')!} = ' +
              desarrolloDesc(nn, mm) + ' = ' + bigTex(val)) + '</div>' +
           muestra +
-          '<div class="mx-info"><b>El detall que decideix el tipus.</b> Si en lloc d\'un podi volguéssim triar a ' + mm +
+          '<div class="mx-info"><b>El detall que decideix el tipus.</b> Si en lloc d\'un podi volguéssim triar ' + mm +
           ' atletes per a fer-los una foto, l\'ordre deixaria d\'importar i hi hauria només ' +
           K('C_{' + nn + ',' + mm + '} = ' + bigTex(S.C(nn, mm))) + ' grups, que és ' +
           bigTxt(val) + ' dividit entre ' + bigTxt(S.fact(mm)) + ' = ' + mm + '!. ' +
@@ -1219,14 +1219,14 @@
      ================================================================== */
   R.quiniela = function (n) {
     shell(n,
-      'La quiniela',
-      'Una quiniela té $m$ partits i en cadascun es marca un de $n$ signes: 1, X o 2. ' +
-      'Tots els partits s\'emplenen i l\'ordre està fixat per la butlleta, així que cada quiniela és una llista ordenada de $m$ signes amb repetició. ' +
+      'La travessa',
+      'Una travessa té $m$ partits i en cadascun es marca un de $n$ signes: 1, X o 2. ' +
+      'Tots els partits s\'emplenen i l\'ordre està fixat per la butlleta, així que cada travessa és una llista ordenada de $m$ signes amb repetició. ' +
       'Prova amb 14 partits, després amb 15 i amb 12, i compara.',
       [
         { id: 'mm', label: 'm · nombre de partits', type: 'range', min: 1, max: 15, step: 1, value: 14 },
         { id: 'nn', label: 'n · signes per partit',  type: 'range', min: 2, max: 4, step: 1, value: 3 },
-        { id: 'ap', label: 'Apostes que farcides',   type: 'number', min: 1, max: 1000000, value: 1 }
+        { id: 'ap', label: 'Apostes que omples',   type: 'number', min: 1, max: 1000000, value: 1 }
       ],
       function (v) {
         var mm = entero(v.mm, 1, 15, 'm'), nn = entero(v.nn, 2, 4, 'n');
@@ -1238,7 +1238,7 @@
         var H = 78 + filas * filaH + 40;
         var body = '';
         body += rect(0, 0, W, H, '#fff', '#cfd8dc', { r: 0, sw: 0 });
-        body += txt(W / 2, 32, 'Bolet de ' + mm + ' partidos · ' + nn + ' signes per partit',
+        body += txt(W / 2, 32, 'Butlleta de ' + mm + ' partits · ' + nn + ' signes per partit',
                     { size: 19, weight: '700', fill: '#37474f' });
         var SIG = ['1', 'X', '2', 'M'].slice(0, nn);
         var xIni = 300, celW = 74;
@@ -1253,7 +1253,7 @@
             var cx = xIni + celW * (j + 0.5), cy = y + filaH / 2;
             body += rect(cx - 13, cy - 11, 26, 22, '#fff', '#90a4ae', { r: 4, sw: 1.4 });
           });
-          body += txt(xIni + celW * nn + 40, y + 21, nn + ' opciones',
+          body += txt(xIni + celW * nn + 40, y + 21, nn + ' opcions',
                       { anchor: 'start', size: 14, fill: '#78909c' });
         }
         /* Dentro del SVG no hay KaTeX: el exponente se escribe con
@@ -1264,7 +1264,7 @@
         body += txt(W / 2, H - 14, esc(nn + expo + ' = ' + bigTxt(val) + ' travesses diferents'),
                     { size: 19, weight: '800', fill: COL.azulOsc });
 
-        var fig = svgWrap(body, W, H, 'Bolet de quiniela amb ' + mm + ' partidos');
+        var fig = svgWrap(body, W, H, 'Butlleta de travessa amb ' + mm + ' partits');
 
         var p = ap / Number(val);
         var prob = '<div class="mx-info">Si s\'omplen <b>' + bigTxt(BigInt(ap)) + '</b> ' +
@@ -1276,8 +1276,8 @@
         var comparo = '';
         if (mm >= 2) {
           var menos = S.VR(nn, mm - 1);
-          comparo = '<div class="mx-info">Cada partit que afegeix <b>multiplica</b> per ' + nn +
-            ': amb ' + (mm - 1) + ' partits hi hauria ' + bigTxt(menos) + ' i amb ' + mm + ' hay ' + bigTxt(val) + '. ' +
+          comparo = '<div class="mx-info">Cada partit que s\'afegeix <b>multiplica</b> per ' + nn +
+            ': amb ' + (mm - 1) + ' partits hi hauria ' + bigTxt(menos) + ' i amb ' + mm + ' hi ha ' + bigTxt(val) + '. ' +
             'Això és creixement exponencial, no lineal.</div>';
         }
 
@@ -1285,7 +1285,7 @@
           resultado(bigTxt(val), 'travesses diferents possibles') +
           '<div class="mx-info">' + KD('VR_{' + nn + ',' + mm + '} = ' + nn + '^{' + mm + '} = ' + bigTex(val)) + '</div>' +
           comparo + prob +
-          '<div class="mx-info"><b>Pensament crític.</b> Omplenar «totes» les quinielas de 14 partits costaria ' +
+          '<div class="mx-info"><b>Pensament crític.</b> Emplenar «totes» les travesses de 14 partits costaria ' +
           bigTxt(val) + ' apostes. A 0,75 € cadascuna serien més de ' +
           nc(Number(val) * 0.75 / 1e6, 1).replace('.', ',') + ' milions d\'euros, molt per sobre de gairebé qualsevol pot. ' +
           'La combinatòria explica per què l\'estratègia de «jugar-ho tot» mai és rendible.</div>';
@@ -1340,7 +1340,7 @@
         return svgWrap(body, W, H, 'Complementari: casos amb almenys un símbol exigit') +
           resultado(bigTxt(conAlMenosUno), kk === 1
             ? 'codis que contenen almenys una vegada el símbol exigit'
-            : 'codis que contenen almenys un de els ' + kk + ' símbols exigits') +
+            : 'codis que contenen almenys un dels ' + kk + ' símbols exigits') +
           '<div class="mx-info">' +
           KD('\\text{total} = ' + nn + '^{' + mm + '} = ' + bigTex(total)) +
           KD('\\text{sense cap} = (' + nn + '-' + kk + ')^{' + mm + '} = ' + (nn - kk) + '^{' + mm + '} = ' + bigTex(sin)) +
@@ -1351,7 +1351,7 @@
           '«cap», «tots», «exactament zero».</div>' +
           '<div class="mx-info"><b>Error freqüent.</b> Molta gent raona així: «elegeixo una posició per al 7 (' + mm +
           ' formes) i empleno les altres com vulgui ($' + nn + '^{' + (mm - 1) + '}$ formes), després són ' +
-          bigTxt(BigInt(mm) * S.VR(nn, mm - 1)) + '». Està <b>mal</b>: els codis amb dos o més set s\'expliquen diverses vegades. ' +
+          bigTxt(BigInt(mm) * S.VR(nn, mm - 1)) + '». Està <b>malament</b>: els codis amb dos o més sets es compten diverses vegades. ' +
           'Compara aquest nombre amb el correcte (' + bigTxt(conAlMenosUno) + ') i veuràs la diferència.</div>';
       });
   };

@@ -1,0 +1,360 @@
+/* =====================================================================
+   applets-armonia.css · 2.º Batx Estadística
+   Iguala los applets de los temas 1 a 4 (estadística, combinatoria y
+   probabilidad) con el estilo de los temas 5 a 7 y de Mates CCSS.
+   Se carga DESPUÉS de la hoja propia de cada tema.
+   ===================================================================== */
+
+/* 1 · Cabecera, instrucciones y controles */
+.applet .mx-title {
+  margin: 0 0 .55rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #1a3554;
+  line-height: 1.3;
+}
+.applet .mx-instr {
+  margin: 0 0 .8rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: .96rem;
+  line-height: 1.6;
+  color: #33414f;
+}
+.applet .mx-instr code {
+  background: #eef3fa;
+  color: #1a3554;
+  border: 0;
+  border-radius: 4px;
+  padding: .05rem .3rem;
+  font-size: .9em;
+}
+.applet .mx-instr b { color: #123b63; }
+
+.applet .mx-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem .9rem;
+  align-items: flex-end;
+  margin: 0 0 .7rem;
+}
+.applet .mx-inputs .mx-field {
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+  flex: 1 1 13rem;
+  min-width: 9rem;
+  max-width: 100%;
+  font-size: .87rem;
+  font-weight: 600;
+  color: #33414f;
+}
+.applet .mx-inputs .mx-field > span { line-height: 1.25; }
+.applet .mx-inputs .mx-field .mx-in {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: .36rem .5rem;
+  font: inherit;
+  font-weight: 500;
+  font-size: .95rem;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #b6c2cf;
+  border-radius: 7px;
+}
+/* Los campos de una línea usan la letra de la página (temas 5 a 8);
+   solo las cajas de varias líneas, donde se escriben matrices, usan
+   letra de ancho fijo para alinear las columnas. */
+.applet .mx-inputs .mx-field input[type="text"].mx-in,
+.applet .mx-inputs .mx-field input[type="number"].mx-in { font-family: inherit; }
+.applet .mx-inputs .mx-field textarea.mx-in {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.applet .mx-inputs .mx-field .mx-in:focus {
+  outline: none;
+  border-color: #1a6fc4;
+  box-shadow: 0 0 0 3px rgba(26, 111, 196, .16);
+}
+.applet .mx-inputs .mx-field input[type="range"].mx-in {
+  padding: 0;
+  border: 0;
+  accent-color: #1a6fc4;
+}
+.applet .mx-inputs .mx-field input[type="checkbox"].mx-in {
+  width: 1.1rem;
+  height: 1.1rem;
+  align-self: flex-start;
+  accent-color: #1a6fc4;
+}
+.applet .mx-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #1a6fc4;
+}
+
+/* 2 · Chips de ejemplos y botones de acción */
+.applet .ap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .45rem;
+  margin: .45rem 0 .55rem;
+}
+.applet .ap-chips .ap-chip,
+.applet .mx-btn,
+.applet .mx-btn.mx-sec {
+  margin: 0;
+  border: 1px solid #b8c9dd;
+  background: #fff;
+  color: #1a3554;
+  border-radius: 999px;
+  padding: .26rem .75rem;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.applet .ap-chips .ap-chip:hover,
+.applet .mx-btn.mx-sec:hover {
+  background: #eaf2fb;
+  border-color: #7fa8d4;
+}
+.applet .ap-chips .ap-chip.ap-chip-accion,
+.applet .ap-chips .ap-chip.ap-chip-act,
+.applet .mx-btn {
+  background: #0d47a1;
+  border-color: #0d47a1;
+  color: #fff;
+}
+.applet .ap-chips .ap-chip.ap-chip-accion:hover,
+.applet .ap-chips .ap-chip.ap-chip-act:hover,
+.applet .mx-btn:hover { background: #123b63; border-color: #123b63; color: #fff; }
+.applet .mx-btn.mx-sec { background: #fff; color: #1a3554; border-color: #b8c9dd; }
+.applet .mx-btn.mx-sec:hover { background: #eaf2fb; color: #1a3554; border-color: #7fa8d4; }
+.applet .mx-flex > .mx-btn { flex: 0 0 auto; }
+
+/* 3 · Salida y mensajes (mismas cajas que en los temas 5 a 8) */
+.applet .mx-out { font-size: .96rem; line-height: 1.65; color: #26313d; }
+.applet .mx-out > *:first-child { margin-top: 0; }
+.applet .mx-out > *:last-child { margin-bottom: 0; }
+
+/* El texto informativo va sin caja, igual que en los temas 5 a 8:
+   las cajas de color quedan para aciertos, errores y avisos. */
+.applet .mx-info {
+  margin: .55rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+  line-height: 1.65;
+  color: #26313d;
+}
+.applet .mx-ok,
+.applet div.ap-ok,
+.applet p.ap-ok,
+.applet p.mtxc-bien, .applet p.mtxd-bien,
+.applet p.detc-bien, .applet p.detd-bien, .applet p.detf-bien,
+.applet .detb-coment.detb-ok {
+  margin: .55rem 0;
+  padding: .5rem .7rem;
+  border: 0;
+  border-left: 4px solid #2e7d32;
+  border-radius: 0 7px 7px 0;
+  background: #ecf7ed;
+  color: #1b5e20;
+  font-size: inherit;
+  font-weight: 500;
+}
+.applet .mx-bad,
+.applet p.mtxc-mal, .applet p.mtxd-mal,
+.applet p.detc-mal, .applet p.detd-mal, .applet p.detf-mal,
+.applet .detb-coment.detb-ko {
+  margin: .55rem 0;
+  padding: .5rem .7rem;
+  border: 0;
+  border-left: 4px solid #c0392b;
+  border-radius: 0 7px 7px 0;
+  background: #fdecee;
+  color: #8d2018;
+  font-size: inherit;
+  font-weight: 500;
+}
+.applet .mx-warn,
+.applet .ap-warn,
+.applet p.mtxc-aviso, .applet p.mtxd-aviso,
+.applet p.detc-aviso, .applet p.detd-aviso {
+  margin: .55rem 0;
+  padding: .5rem .7rem;
+  border: 0;
+  border-left: 4px solid #e07b00;
+  border-radius: 0 7px 7px 0;
+  background: #fff8ec;
+  color: #7a4b00;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+/* Expresiones destacadas de matrices y determinantes: una sola caja (no
+   caja dentro de caja) y letra del mismo tamaño que en los temas 5 a 8. */
+.applet [class*="-caja"]:has(> .eq-expr) {
+  margin: .6rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.applet [class*="-caja"]:has(> .eq-expr) > .eq-expr { margin: 0; }
+.applet [class*="-caja"]:has(> .eq-expr) .eq-expr .katex { font-size: 1.22em; }
+.applet [class*="-caja"]:has(> .eq-expr) .eq-expr-lab {
+  margin: 0 0 .25rem;
+  font-size: .8rem;
+  color: #4a5b6d;
+}
+
+/* Figuras: mismo marco redondeado que las gráficas de los temas 5 a 8 */
+.applet .ap-fig > svg,
+.applet .plot-box { border-radius: 8px; }
+/* En el móvil, las figuras anchas se desplazan de lado en vez de
+   encogerse hasta que el texto no se puede leer. */
+@media (max-width: 640px) {
+  .applet .ap-fig { overflow-x: auto; }
+  .applet .ap-fig > svg { min-width: 560px; }
+}
+
+/* 4 · Insignias y móvil */
+.applet .mx-badge {
+  display: inline-block;
+  margin-right: .3rem;
+  padding: .14rem .62rem;
+  border: 1px solid #a3c9ee;
+  border-radius: 999px;
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.applet .katex-display { overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+.applet button .katex { pointer-events: none; }
+main .katex { position: relative; }
+@media (max-width: 640px) {
+  .applet .mx-inputs .mx-field { flex: 1 1 100%; }
+}
+@media print {
+  .applet .mx-inputs, .applet .ap-chips, .applet .mx-btn { display: none; }
+}
+
+/* 5 · Tarjetas y contadores (mismo aspecto que en integrales) */
+.applet .ap-card {
+  margin: .5rem 0;
+  padding: .6rem .7rem;
+  border: 1px solid #dbe3ea;
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+.applet .ap-card .ap-card-tit {
+  margin: 0 0 .35rem;
+  color: #0d47a1;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.applet .ap-card p { margin: .2rem 0; }
+.applet .ap-kvs { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: .45rem 0; }
+.applet .ap-kvs .ap-kv {
+  padding: .24rem .58rem;
+  border: 1px solid #dbe3ea;
+  border-radius: 6px;
+  background: #f5f7fa;
+  color: #263238;
+  font-size: .86rem;
+}
+.applet .ap-kvs .ap-kv b { color: #0d47a1; }
+
+/* 6 · Pasos numerados (mismo aspecto que en integrales) */
+.applet .ap-pasos { counter-reset: paso; list-style: none; padding: 0; margin: .6rem 0; }
+.applet .ap-pasos > li {
+  counter-increment: paso;
+  position: relative;
+  padding: .45rem .6rem .45rem 2.4rem;
+  margin: 0 0 .35rem;
+  background: #f7fafd;
+  border: 1px solid #e0e8f0;
+  border-radius: 7px;
+  color: #26313d;
+  line-height: 1.6;
+}
+.applet .ap-pasos > li::before {
+  content: counter(paso);
+  position: absolute;
+  left: .55rem;
+  top: .48rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #0d47a1;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.applet .ap-pasos .mx-flex, .applet .ap-pasos .mx-grid { margin: .35rem 0 .1rem; }
+.applet .ap-pasos .ap-tbl { margin: .45rem 0 .2rem; }
+.applet .ap-pasos .ap-tbl th, .applet .ap-pasos .ap-tbl td { padding-inline: .6rem; }
+.applet .ap-tbl td:first-child .katex { white-space: nowrap; }
+@media (max-width: 560px) {
+  .applet .ap-pasos > li { padding-left: 2rem; }
+  .applet .ap-pasos > li::before { left: .3rem; }
+}
+
+/* 7 · Propio de Estadística: mismas tablas que en los temas 5 a 7 */
+.applet .ap-tbl:not(.ap-prob):not(.ap-cont):not(.ap-cmb) thead th {
+  background: #334155;
+  color: #fff;
+  font-weight: 700;
+  border: 1px solid #cfd8dc;
+  text-align: center;
+  vertical-align: middle;
+}
+.applet .ap-tbl:not(.ap-prob):not(.ap-cont):not(.ap-cmb) thead th .katex { color: inherit; }
+.applet .ap-tbl:not(.ap-prob):not(.ap-cont):not(.ap-cmb):not(.ap-2d) td,
+.applet .ap-tbl:not(.ap-prob):not(.ap-cont):not(.ap-cmb):not(.ap-2d) tbody th {
+  border: 1px solid #dbe3ea;
+  padding: .36rem .6rem;
+  text-align: center;
+}
+.applet .ap-tbl tr.ap-hl td { background: #fff7e6; color: #7a4b00; font-weight: 600; }
+.applet .ap-tbl td.ap-dato-sel,
+.applet .ap-dato-sel { background: #e3f2fd; color: #0d47a1; font-weight: 700; }
+.applet .ap-hint {
+  margin: -.2rem 0 .55rem;
+  font-size: .84rem;
+  font-weight: 500;
+  color: #5b6b7c;
+}
+.applet .ap-tbl { max-width: 100%; }
+.applet .mx-out { overflow-x: auto; max-width: 100%; }
+.applet .mx-inputs .mx-field select.mx-in { font-family: inherit; }
+
+/* Barras horizontales (probabilidad): en HTML para que el texto no se encoja */
+.applet .ap-barras { padding: .5rem .6rem; border: 1px solid #dfe6ee; border-radius: 8px; background: #fff; text-align: left; }
+.applet .ap-bar-titulo { margin-bottom: .45rem; font-weight: 700; }
+.applet .ap-bar-fila { margin: 0 0 .6rem; }
+.applet .ap-bar-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .8rem; font-weight: 700; font-size: .92rem; }
+.applet .ap-bar-pista { height: 1.05rem; margin: .18rem 0; border: 1px solid #dfe6ee; border-radius: 6px; background: #f4f7f9; overflow: hidden; }
+.applet .ap-bar { height: 100%; border-radius: 5px; }
+.applet .ap-bar-nota { font-size: .82rem; color: #52606d; line-height: 1.35; }
+.applet .ap-bar-total { padding-top: .4rem; border-top: 1px solid #dfe6ee; font-weight: 700; color: #2e7d32; }

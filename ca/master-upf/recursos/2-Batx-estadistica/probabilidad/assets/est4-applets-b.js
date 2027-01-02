@@ -24,7 +24,7 @@
   'use strict';
 
   var S = window.EST4;
-  if (!S) { console.error('est4-miniaplicacions-b.js: falta el nucli est4-miniaplicacions.js'); return; }
+  if (!S) { console.error('est4-applets-b.js: falta el nucli est4-applets.js'); return; }
   var R = S.registry;
 
   /* atajos del núcleo */
@@ -67,8 +67,8 @@
     var A = S.conjunto(txt, 24, nombre);
     A.forEach(function (x) {
       if (E.indexOf(x) < 0)
-        throw Error('L\'element ' + x + ' de ' + nombre + ' no està en E = ' + setTxt(E, E) +
-                    '. Un esdeveniment només pot contenir resultats de l\'espai mostral.');
+        throw Error('L\'element ' + x + (nombre.indexOf('el ') === 0 ? ' d' : ' de ') + nombre + ' no està en E = ' + setTxt(E, E) +
+                    '. Un succés només pot contenir resultats de l\'espai mostral.');
     });
     return ordena(A, E);
   }
@@ -80,7 +80,7 @@
   function filaSuceso(nombreTex, A, E) {
     return [K(nombreTex), K(setTex(A, E)), String(A.length), K(fracTex(pLap(A, E)))];
   }
-  var CAB_SUC = ['Succes', 'Elements', 'Casos', 'Probabilitat'];
+  var CAB_SUC = ['Succés', 'Elements', 'Casos', 'Probabilitat'];
 
   /* Lista numerada de pasos */
   function pasos(items) {
@@ -113,17 +113,17 @@
   /* Nombre legible de las regiones atómicas, para la comprobación
      paso a paso de vennLab y morgan. */
   var NOMBRE_REG2 = {
-    a: 'només A', b: 'solo B', ab: 'A i B alhora', out: 'ni A ni B'
+    a: 'només A', b: 'només B', ab: 'A i B alhora', out: 'ni A ni B'
   };
   var NOMBRE_REG3 = {
-    a: 'només A', b: 'solo B', c: 'solo C',
-    ab: 'A y B (sin C)', ac: 'A y C (sin B)', bc: 'B y C (sin A)',
+    a: 'només A', b: 'només B', c: 'només C',
+    ab: 'A i B (sense C)', ac: 'A i C (sense B)', bc: 'B i C (sense A)',
     abc: 'els tres alhora', out: 'cap dels tres'
   };
   function nombreRegion(r, n) { return (n === 3 ? NOMBRE_REG3 : NOMBRE_REG2)[r] || r; }
 
   function listaRegiones(regs, n) {
-    if (!regs.length) return '<b>cap regió</b>: l\'expressió dóna el succés impossible $\\varnothing$';
+    if (!regs.length) return '<b>cap regió</b>: l\'expressió dona el succés impossible $\\varnothing$';
     return regs.map(function (r) {
       return '<code>' + esc(r) + '</code> (' + nombreRegion(r, n) + ')';
     }).join(', ');
@@ -137,7 +137,7 @@
     'Sintaxi de les expressions: <code>u</code> per a la unió, <code>n</code> per a la intersecció, ' +
     '<code>′</code> (apòstrof) per al contrari, <code>-</code> per a la diferència, ' +
     '<code>^</code> per a la diferència simètrica i parèntesi. ' +
-    'Exemples: <code>A o B</code>, <code>(A u B)</code>, <code>A n B</code>, <code>A n B</code>.';
+    'Exemples: <code>A u B</code>, <code>(A u B)′</code>, <code>A′ n B′</code>, <code>A n B′</code>.';
 
   /* ==================================================================
      1) union — la unión de sucesos (4.4.1)
@@ -145,17 +145,17 @@
   R.union = function (node) {
     shell(node,
       'Unió de successos',
-      'La unió $A \\cup B$ és l\'esdeveniment format pels resultats que hi ha <b>a $A$ o a $B$</b> ' +
+      'La unió $A \\cup B$ és el succés format pels resultats que hi ha <b>a $A$ o a $B$</b> ' +
       '(o en els dos): passa sempre que es verifiqui <b>almenys un</b> dels dos. ' + FORMATO + ' ' +
       'Canvia $E$, $A$ i $B$ i observa com es recol·loca el diagrama i com canvia el recompte.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '2 4 6' },
-        { id: 'B', label: 'Success B', type: 'text', value: '4 5 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '2 4 6' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '4 5 6' },
         { type: 'presets', list: [
-          { label: 'Donat: parell o major que 3', title: 'A = par, B = mayor que 3',
+          { label: 'Dau: parell o major que 3', title: 'A = parell, B = major que 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '4 5 6'; } },
-          { label: 'Atès: múltiple de 2 o divisor de 4', title: 'A = múltiplos de 2, B = divisores de 4',
+          { label: 'Dau: múltiple de 2 o divisor de 4', title: 'A = múltiples de 2, B = divisors de 4',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '1 2 4'; } },
           { label: 'Borsa de l\'1 al 10: parell o múltiple de 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6 7 8 9 10'; c.A.value = '2 4 6 8 10'; c.B.value = '3 6 9'; } },
@@ -192,7 +192,7 @@
              ' - ' + comunes + ' = ' + Un.length);
 
         var repes = comunes
-          ? 'Els ' + comunes + ' element' + (comunes === 1 ? '' : 's') + ' comunes ' +
+          ? 'Els ' + comunes + ' element' + (comunes === 1 ? '' : 's') + ' comuns ' +
             K(setTex(In, E)) + ' apareixen en $A$ i en $B$, però en la unió <b>s\'escriuen una sola vegada</b>. ' +
             'Per això cal restar ' + K('|A \\cap B|') + ': si no, es comptarien dues vegades.'
           : 'Aquí ' + K('A \\cap B = \\varnothing') + ': els successos són <b>incompatibles</b> i no hi ha res a restar, ' +
@@ -208,7 +208,7 @@
           nota('<b>Probabilitat.</b> Si els ' + E.length + ' resultats de $E$ són equiprobables, ' +
                K('P(A \\cup B) = ' + fracFull(pLap(Un, E))) + '.') +
           aviso('<b>El parany de la «o».</b> En matemàtiques la «o» és <b>inclusiva</b>: ' +
-                '«que sigui parell o major que 3» inclou al 4 i al 6, que compleixen les dues coses alhora. ' +
+                '«que sigui parell o major que 3» inclou el 4 i el 6, que compleixen les dues coses alhora. ' +
                 'Si l\'enunciat volgués dir «una cosa o una altra, però no les dues», estaria parlant de la ' +
                 'diferència simètrica $A \\,\\triangle\\, B$.');
       });
@@ -219,26 +219,26 @@
      ================================================================== */
   R.oExclusivo = function (node) {
     shell(node,
-      'La parella ∨ / ∧ i el «o» inclusiu',
+      'La parella ∨ / ∧ i la «o» inclusiva',
       'Dos connectors lògics que sempre van junts: $\\lor$ («o», disjunció) defineix la <b>unió</b> i ' +
-      '$\\land$ («y», conjunció) defineix la <b>intersecció</b>. ' +
+      '$\\land$ («i», conjunció) defineix la <b>intersecció</b>. ' +
       'Tria un resultat concret de l\'espai mostral i comprova la fila a la taula de veritat. ' +
       'Escriu el resultat tal com apareix a $E$, per exemple <code>4</code>. ' + FORMATO,
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A (proposició p)', type: 'text', value: '2 4 6' },
-        { id: 'B', label: 'Succes B (proposició q)', type: 'text', value: '4 5 6' },
+        { id: 'A', label: 'Succés A (proposició p)', type: 'text', value: '2 4 6' },
+        { id: 'B', label: 'Succés B (proposició q)', type: 'text', value: '4 5 6' },
         { id: 'x', label: 'Resultat que examines', type: 'text', value: '4' },
         { id: 'con', label: 'Connector', type: 'select', value: 'o', options: [
           { value: 'o',  label: 'p \u2228 q  ·  «o» inclusiva  ·  A \u222A B' },
-          { value: 'y',  label: 'p \u2227 q  ·  «y»  ·  A \u2229 B' },
+          { value: 'y',  label: 'p \u2227 q  ·  «i»  ·  A \u2229 B' },
           { value: 'ox', label: 'o exclusiva  ·  «o un o l\'altre, però no tots dos»  ·  A △ B' }
         ] },
         { type: 'presets', list: [
           { label: 'Idiomes: anglès o francès',
             apply: function (c) {
               c.E.value = 'Ana Bruno Clara David Elena Hugo';
-              c.A.value = 'Anna Bruno Clara'; c.B.value = 'Clara David';
+              c.A.value = 'Ana Bruno Clara'; c.B.value = 'Clara David';
               c.x.value = 'Clara';
             } },
           { label: 'Fila V-V del dau', apply: function (c) {
@@ -256,7 +256,7 @@
         var A = leeSub(v.A, E, 'el succés A');
         var B = leeSub(v.B, E, 'el succés B');
         var x = String(v.x || '').trim().replace(/[{},;]/g, '');
-        if (!x) throw Error('Escriu el resultat que voleu examinar, per exemple 4.');
+        if (!x) throw Error('Escriu el resultat que vols examinar, per exemple 4.');
         if (E.indexOf(x) < 0)
           throw Error('El resultat ' + x + ' no està en E = ' + setTxt(E, E) + '. Escriu un dels resultats de E.');
 
@@ -303,7 +303,7 @@
             ? 'L\'única fila en la qual $p \\land q$ és <b>veritable</b> és la primera: calen les dues coses. ' +
               'Per això la intersecció pot quedar buida amb facilitat.'
             : 'La «o exclusiva» és vertadera en les files segona i tercera, i <b>falsa quan es compleixen les dues</b>. ' +
-              'És el cafè o te del castellà col·loquial, que en conjunts és la diferència simètrica ' +
+              'És el «cafè o te» del llenguatge col·loquial, que en conjunts és la diferència simètrica ' +
               '$A \\,\\triangle\\, B = (A \\cup B) - (A \\cap B)$.';
 
         return estado + tv + fig +
@@ -312,14 +312,14 @@
           K(esc(x) + (pertenece ? ' \\in ' : ' \\notin ') + conjTex) + '.</div>' +
           tabla(['Símbol', 'Nom', 'Es llegeix', 'Operació'], [
             ['\u2228', 'Disjunció', '«o»', K('A \\cup B')],
-            ['\u2227', 'Conjunció', '«y»', K('A \\cap B')]
+            ['\u2227', 'Conjunció', '«i»', K('A \\cap B')]
           ]) +
-          nota('<b>Truc per no confondre\'ls.</b> El símbol $\\land$ té la forma de la <b>A</b> de «Anvers» ' +
+          nota('<b>Truc per no confondre\'ls.</b> El símbol $\\land$ té la forma de la <b>A</b> de «Ambdós» ' +
                'i s\'assembla a la $\\cap$ de la intersecció; $\\lor$ és el seu reflex i es correspon amb la ' +
                '$\\cup$ de la unió. La forma del símbol lògic imita la del símbol de conjunts.') +
-          '<div class="mx-info"><b>Moraleja.</b> ' + moraleja + '</div>' +
+          '<div class="mx-info"><b>Moralitat.</b> ' + moraleja + '</div>' +
           aviso('En matemàtiques, excepte avís explícit, la «o» és <b>sempre inclusiva</b>. ' +
-                '«Que estudiï anglès o francès» inclou als qui estudien els dos idiomes.');
+                '«Que estudiï anglès o francès» inclou els qui estudien els dos idiomes.');
       });
   };
 
@@ -329,20 +329,20 @@
   R.interseccion = function (node) {
     shell(node,
       'Intersecció de successos',
-      'La intersecció $A \\cap B$ és l\'esdeveniment format pels resultats que hi ha <b>al mateix temps</b> ' +
+      'La intersecció $A \\cap B$ és el succés format pels resultats que hi ha <b>al mateix temps</b> ' +
       'en $A$ i en $B$: només es verifica si ocorren <b>els dos</b>. Pot quedar-se buida. ' + FORMATO,
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '2 4 6' },
-        { id: 'B', label: 'Success B', type: 'text', value: '4 5 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '2 4 6' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '4 5 6' },
         { type: 'presets', list: [
-          { label: 'Donat: parell i major que 3',
+          { label: 'Dau: parell i major que 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '4 5 6'; } },
-          { label: 'Atès: múltiple de 2 i divisor de 4',
+          { label: 'Dau: múltiple de 2 i divisor de 4',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '1 2 4'; } },
           { label: 'Ruleta de 12: divisor de 6 i de 8',
             apply: function (c) { c.E.value = '1 2 3 4 5 6 7 8 9 10 11 12'; c.A.value = '1 2 3 6'; c.B.value = '1 2 4 8'; } },
-          { label: 'Fruites: vermella i illa',
+          { label: 'Fruites: vermella i poma',
             apply: function (c) { c.E.value = 'MR MV CR PV PA PL'; c.A.value = 'MR CR'; c.B.value = 'MR MV'; } },
           { label: 'Intersecció buida',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 3 5'; c.B.value = '2 4 6'; } }
@@ -384,16 +384,16 @@
           '<div class="mx-info"><b>Definició formal.</b> ' +
           KD('A \\cap B = \\{\\, x \\in E : x \\in A \\;\\land\\; x \\in B \\,\\}') + '</div>' +
           (vacia
-            ? bien('Aquí ' + K('A \\cap B = \\varnothing') + ': els esdeveniments són <b>incompatibles</b> ' +
+            ? bien('Aquí ' + K('A \\cap B = \\varnothing') + ': els successos són <b>incompatibles</b> ' +
                    insignia('incompatibles', 'avi') + '. No poden ocórrer alhora, i això no diu res sobre la seva ' +
                    'grandària: {1, 3, 5} i {2, 4, 6} són grans i disjunts.')
-            : nota('Els esdeveniments són <b>compatibles</b> ' + insignia('compatibles', 'si') + ': comparten ' +
-                   In.length + ' resultado' + (In.length === 1 ? '' : 's') + ', i per Laplace ' +
+            : nota('Els successos són <b>compatibles</b> ' + insignia('compatibles', 'si') + ': comparteixen ' +
+                   In.length + ' resultat' + (In.length === 1 ? '' : 's') + ', i per Laplace ' +
                    K('P(A \\cap B) = ' + fracFull(pLap(In, E))) + '.')) +
           barajaEj +
           aviso('<b>No confonguis.</b> «Par <b>i</b> major que 3» és la intersecció {4, 6}; ' +
                 '«parell <b>o</b> major que 3» és la unió {2, 4, 5, 6}. Una paraula de l\'enunciat canvia per ' +
-                'completo el conjunt i la probabilitat.');
+                'complet el conjunt i la probabilitat.');
       });
   };
 
@@ -402,16 +402,16 @@
      ================================================================== */
   R.contrario = function (node) {
     shell(node,
-      'L\'esdeveniment contrari com a operació',
+      'El succés contrari com a operació',
       'El contrari $\\overline{A} = E - A$ reuneix tots els resultats de $E$ que <b>no</b> són a $A$. ' +
-      'És una operació <b>unaria</b>: a diferència de la unió o la intersecció, només necessita un esdeveniment. ' +
+      'És una operació <b>unària</b>: a diferència de la unió o la intersecció, només necessita un succés. ' +
       FORMATO + ' Marca la casella per a veure el contrari del contrari.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '2 4 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '2 4 6' },
         { id: 'doble', label: 'Mostra el contrari del contrari', type: 'check', value: false },
         { type: 'presets', list: [
-          { label: 'Donat: parell / senar',
+          { label: 'Dau: parell / senar',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; } },
           { label: 'Urna de 8: major que 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6 7 8'; c.A.value = '4 5 6 7 8'; } },
@@ -448,7 +448,7 @@
         var comp =
           pasos([
             'Part de $E$ = ' + K(setTex(E, E)) + ' i de $A$ = ' + K(setTex(A, E)) + '.',
-            'Taxo de $E$ els elements de $A$ i em quedo amb la resta: $\\overline{A}$ = ' + K(setTex(noA, E)) + '.',
+            'Ratllo de $E$ els elements de $A$ i em quedo amb la resta: $\\overline{A}$ = ' + K(setTex(noA, E)) + '.',
             'Comproveu que no se solapen: ' + K('A \\cap \\overline{A} = \\varnothing') + ' ' +
               insignia(igual(I(A, noA), []) ? 'correcte' : 'falla', igual(I(A, noA), []) ? 'si' : 'no') + '.',
             'Comproveu que entre els dos omplen $E$: ' + K('A \\cup \\overline{A} = E') + ' ' +
@@ -461,7 +461,7 @@
               n: 2, pinta: ['a', 'ab'], color: COL.azulClaro,
               A: A, B: [], E: E.length <= 12 ? E : null, nombres: ['A', ''],
               cap: 'Zona ombrejada: $\\overline{\\overline{A}}$, que torna a ser exactament $A$.',
-              label: 'Diagrama de Venn al contrari del contrari'
+              label: 'Diagrama de Venn del contrari del contrari'
             }) +
             (igual(doble, A)
               ? bien('<b>Contrari del contrari.</b> ' + K('\\overline{\\overline{A}} = ' + setTex(doble, E) + ' = A') +
@@ -470,10 +470,10 @@
           : '';
 
         return fig + tab +
-          resultado(setTxt(noA, E), '" no passa a "') +
+          resultado(setTxt(noA, E), '« no ocorre A »') +
           '<div class="mx-info"><b>Definició.</b> ' + KD('\\overline{A} = E - A') +
           'Si en llançar un dau $A = \\{2, 4, 6\\}$ és «obtenir parell», llavors $\\overline{A} = \\{1, 3, 5\\}$ ' +
-          'és «obtenir imparell».</div>' +
+          'és «obtenir senar».</div>' +
           '<div class="mx-info"><b>Comprovació pas a pas.</b>' + comp + '</div>' +
           extraDoble +
           nota('<b>Per a què serveix en probabilitat.</b> Moltes vegades és molt més curt explicar el que <b>no</b> passa. ' +
@@ -489,12 +489,12 @@
     shell(node,
       'Diferència de successos',
       'La diferència $A - B$ està formada pels elements de $A$ que <b>no</b> són a $B$: ' +
-      '«Ocorre $A$ però no $B$». La identitat més útil de l\'apartat $A - B = A \\cap \\overline{B}$, ' +
+      '«Ocorre $A$ però no $B$». La identitat més útil de l\'apartat és $A - B = A \\cap \\overline{B}$, ' +
       'perquè redueix l\'operació nova a dues que ja coneixes. ' + FORMATO,
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '2 4 5 6' },
-        { id: 'B', label: 'Success B', type: 'text', value: '1 3 4' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '2 4 5 6' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '1 3 4' },
         { type: 'presets', list: [
           { label: 'Bateria del dau: A - B',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 5 6'; c.B.value = '1 3 4'; } },
@@ -544,7 +544,7 @@
         return figAB + figBA + tab +
           '<div class="mx-info"><b>Definició.</b> ' +
           KD('A - B = \\{\\, x \\in E : x \\in A \\;\\land\\; x \\notin B \\,\\} = A \\cap \\overline{B}') +
-          'Per a calcular-la s\'escriuen tots els elements de $A$ i es lleven els que a més estan en $B$.</div>' +
+          'Per a calcular-la s\'escriuen tots els elements de $A$ i es treuen els que, a més, estan en $B$.</div>' +
           bien('<b>La identitat clau.</b> ' + K('A - B = ' + setTex(AmB, E)) + ' i ' +
                K('A \\cap \\overline{B} = ' + setTex(viaInt, E)) + '. ' +
                (igual(AmB, viaInt) ? 'Coincideixen ✓ ' : '') +
@@ -559,13 +559,13 @@
                    ', i llavors ambdues són $\\varnothing$: és l\'única situació en què $A - B = B - A$.')
             : aviso('<b>La diferència no és commutativa.</b> ' + K('A - B \\ne B - A') + '. ' +
                     'La unió i la intersecció són simètriques en la seva definició («$x$ està en l\'un o l\'altre»), ' +
-                    'però en la diferència els papers són diferents: un aporta els elements i l\'altre els lleva.')) +
+                    'però en la diferència els papers són diferents: un aporta els elements i l\'altre els treu.')) +
           (incl
-            ? bien('A més ' + K('A \\subset B') + 'i per això ' + K('A - B = \\varnothing') + '. ' +
+            ? bien('A més ' + K('A \\subset B') + ' i per això ' + K('A - B = \\varnothing') + '. ' +
                    'En general ' + K('C \\subset A \\iff C - A = \\varnothing') + '.')
             : '') +
           (incompatibles(A, B)
-            ? nota('Els successos són incompatibles, i restar un conjunt disjunt no lleva res: ' +
+            ? nota('Els successos són incompatibles, i restar un conjunt disjunt no treu res: ' +
                    K('A \\cap B = \\varnothing \\Rightarrow A - B = A') + '.')
             : '');
       });
@@ -576,26 +576,26 @@
      ================================================================== */
   R.simetrica = function (node) {
     shell(node,
-      'Diferència simètrica: el «o» exclusiu',
-      'Quan en castellà diem «o cafè o te» volem dir <b>un o un altre, però no els dos</b>. ' +
-      'Aquest és el «o» exclusiu, i en conjunts es diu diferència simètrica: ' +
+      'Diferència simètrica: la «o» exclusiva',
+      'Quan diem «o cafè o te» volem dir <b>un o l\'altre, però no tots dos</b>. ' +
+      'Aquesta és la «o» exclusiva, i en conjunts es diu diferència simètrica: ' +
       '$A \\,\\triangle\\, B = (A - B) \\cup (B - A) = (A \\cup B) - (A \\cap B)$. ' + FORMATO + ' ' +
       'Tria en el desplegable per quin dels dos camins vols veure-la construïda.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '2 4 6' },
-        { id: 'B', label: 'Success B', type: 'text', value: '4 5 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '2 4 6' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '4 5 6' },
         { id: 'via', label: 'Camí de construcció', type: 'select', value: 'restas', options: [
           { value: 'restas', label: '(A - B) ∪ (B - A): ajunto els dos trossos exclusius' },
-          { value: 'union',  label: '(A ∪ B) - (A ∩ B): a la unió us treu el comú' }
+          { value: 'union',  label: '(A ∪ B) - (A ∩ B): a la unió li trec la part comuna' }
         ] },
         { type: 'presets', list: [
           { label: 'Cafè o te',
             apply: function (c) {
               c.E.value = 'Ana Bruno Clara David Elena';
-              c.A.value = 'Anna Bruno Clara'; c.B.value = 'Clara David';
+              c.A.value = 'Ana Bruno Clara'; c.B.value = 'Clara David';
             } },
-          { label: 'Donat: parell o major que 3',
+          { label: 'Dau: parell o major que 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '4 5 6'; } },
           { label: 'Sense part comuna: coincideix amb la unió',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 3'; c.B.value = '2 4'; } },
@@ -615,24 +615,24 @@
           n: 2, pinta: ['a', 'b'],
           color: { a: COL.azulClaro, b: COL.rojoClaro },
           A: A, B: B, E: E.length <= 12 ? E : null,
-          cap: 'Zona ombrejada: $A \\,\\triangle\\, B$. La part comuna <b>queda en blanc</b>: Això és el que ' +
-               'distingeix l\'«o» exclusiu del «o» inclusiu.',
+          cap: 'Zona ombrejada: $A \\,\\triangle\\, B$. La part comuna <b>queda en blanc</b>: això és el que ' +
+               'distingeix la «o» exclusiva de la «o» inclusiva.',
           label: 'Diagrama de Venn de la diferència simètrica'
         });
 
         var cuenta = v.via === 'restas'
           ? pasos([
-              'Calcul $A - B$ = ' + K(setTex(AmB, E)) + ': el que ocorre només en $A$.',
-              'Calcul $B - A$ = ' + K(setTex(BmA, E)) + ': el que ocorre només en $B$.',
-              'Un els dos trossos, que són incompatibles entre si: ' +
+              'Calculo $A - B$ = ' + K(setTex(AmB, E)) + ': el que ocorre només en $A$.',
+              'Calculo $B - A$ = ' + K(setTex(BmA, E)) + ': el que ocorre només en $B$.',
+              'Uneixo els dos trossos, que són incompatibles entre si: ' +
                 K('A \\,\\triangle\\, B = ' + setTex(Sim, E)) + '.',
               'En ser incompatibles, els cardinals se sumen sense restar res: ' +
                 K('|A \\,\\triangle\\, B| = ' + AmB.length + ' + ' + BmA.length + ' = ' + Sim.length) + '.'
             ])
           : pasos([
-              'Calcul $A \\cup B$ = ' + K(setTex(Un, E)) + ': tot el que ocorre en algun dels dos.',
-              'Calcul $A \\cap B$ = ' + K(setTex(In, E)) + ': el que ocorre en els dos alhora.',
-              'Li quito a la unió la part comuna: ' + K('A \\,\\triangle\\, B = ' + setTex(Sim, E)) + '.',
+              'Calculo $A \\cup B$ = ' + K(setTex(Un, E)) + ': tot el que ocorre en algun dels dos.',
+              'Calculo $A \\cap B$ = ' + K(setTex(In, E)) + ': el que ocorre en els dos alhora.',
+              'Li trec a la unió la part comuna: ' + K('A \\,\\triangle\\, B = ' + setTex(Sim, E)) + '.',
               'En cardinals: ' + K('|A \\,\\triangle\\, B| = ' + Un.length + ' - ' + In.length + ' = ' + Sim.length) + '.'
             ]);
 
@@ -655,8 +655,8 @@
           nota('<b>Probabilitat.</b> ' + K('P(A \\,\\triangle\\, B) = ' + fracFull(pLap(Sim, E))) + ', enfront de ' +
                K('P(A \\cup B) = ' + fracTex(pLap(Un, E))) + '. La diferència entre les dues és exactament ' +
                K('P(A \\cap B) = ' + fracTex(pLap(In, E))) + '.') +
-          aviso('<b>Cura en els exàmens.</b> «Ocorre $A$ o $B$» és la unió, i inclou que ocorrin els dos. ' +
-                'Només quan l\'enunciat diu «exactament un», «un però no l\'altre» o «o... o» ' +
+          aviso('<b>Compte als exàmens.</b> «Ocorre $A$ o $B$» és la unió, i inclou que ocorrin els dos. ' +
+                'Només quan l\'enunciat diu «exactament un», «un però no l\'altre» o «o... o...» amb ' +
                 'intenció excloent cal usar $A \\,\\triangle\\, B = (A \\cap \\overline{B}) \\cup (\\overline{A} \\cap B)$.');
       });
   };
@@ -667,9 +667,9 @@
   R.vennLab = function (node) {
     shell(node,
       'Laboratori de Venn: escriu tu l\'expressió',
-      'Escriu <b>qualsevol</b> expressió d\'esdeveniments i l\'applet acoloreix les regions que li corresponen, ' +
+      'Escriu <b>qualsevol</b> expressió de successos i l\'applet acoloreix les regions que li corresponen, ' +
       'calcula els elements i et mostra la comprovació pas a pas. ' + FORMATO_EXPR + ' ' +
-      'Amb dos esdeveniments les regions atòmiques són <code>a</code> (només A), <code>b</code> (només B), ' +
+      'Amb dos successos les regions atòmiques són <code>a</code> (només A), <code>b</code> (només B), ' +
       '<code>ab</code> (els dos) i <code>out</code> (cap).',
       [
         { id: 'n', label: 'Nombre de successos', type: 'select', value: '2', options: [
@@ -677,9 +677,9 @@
           { value: '3', label: '3 successos: A, B i C' }
         ] },
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '1 2 3' },
-        { id: 'B', label: 'Success B', type: 'text', value: '1 3 5' },
-        { id: 'C', label: 'Succès C (només si trieu 3 esdeveniments)', type: 'text', value: '2 4 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '1 2 3' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '1 3 5' },
+        { id: 'C', label: 'Succés C (només si tries 3 successos)', type: 'text', value: '2 4 6' },
         { id: 'ex', label: 'Expressió', type: 'text', value: '(A u B)\u2032',
           placeholder: '(A u B)\u2032   ·   A\u2032 n B\u2032   ·   A n B\u2032' },
         { type: 'presets', list: [
@@ -689,7 +689,7 @@
           { label: 'A\u2032 n B\u2032', apply: function (c) { c.n.value = '2'; c.ex.value = 'A\u2032 n B\u2032'; } },
           { label: '(A n B)\u2032', apply: function (c) { c.n.value = '2'; c.ex.value = '(A n B)\u2032'; } },
           { label: 'A\u2032 u B\u2032', apply: function (c) { c.n.value = '2'; c.ex.value = 'A\u2032 u B\u2032'; } },
-          { label: 'A n B (A però no B)', apply: function (c) { c.n.value = '2'; c.ex.value = 'A n B\u2032'; } },
+          { label: 'A n B′ (A però no B)', apply: function (c) { c.n.value = '2'; c.ex.value = 'A n B\u2032'; } },
           { label: 'A ^ B (exactament un)', apply: function (c) { c.n.value = '2'; c.ex.value = 'A ^ B'; } },
           { label: 'A n (B u C)', apply: function (c) { c.n.value = '3'; c.ex.value = 'A n (B u C)'; } },
           { label: '(A n B) u (A n C)', apply: function (c) { c.n.value = '3'; c.ex.value = '(A n B) u (A n C)'; } }
@@ -702,19 +702,20 @@
         var B = leeSub(v.B, E, 'el succés B');
         var C = n === 3 ? leeSub(v.C, E, 'el succés C') : null;
         var ex = String(v.ex || '').trim();
-        if (!ex) throw Error('Escriu una expressió. Per exemple: (A o B)');
+        if (!ex) throw Error('Escriu una expressió. Per exemple: (A u B)′');
 
+        if (n === 2 && /C/.test(ex)) throw Error('L’expressió usa el succés C: tria «3 successos: A, B i C».');
         var sets = n === 3 ? { A: A, B: B, C: C } : { A: A, B: B };
         var res, regs;
         try { res = ordena(evalua(ex, sets, E), E); }
-        catch (e) { throw Error('En l\'expressió "' + ex + '»: ' + e.message); }
+        catch (e) { throw Error('En l\'expressió «' + ex + '»: ' + e.message); }
         try { regs = regiones(ex, n); }
-        catch (e) { throw Error('En l\'expressió "' + ex + '»: ' + e.message); }
+        catch (e) { throw Error('En l\'expressió «' + ex + '»: ' + e.message); }
 
         var spec = {
           n: n, pinta: regs, color: COL.moradoClaro,
           nombres: n === 3 ? ['A', 'B', 'C'] : ['A', 'B'],
-          cap: 'Zona ombrejada: ' + esc(ex) + '. Es decoloreixen ' + regs.length +
+          cap: 'Zona ombrejada: ' + esc(ex) + '. S\'acoloreixen ' + regs.length +
                ' de les ' + (n === 3 ? 8 : 4) + ' regions atòmiques.',
           label: 'Diagrama de Venn de l\'expressió ' + ex
         };
@@ -746,19 +747,19 @@
           '<div class="mx-info"><b>Comprovació pas a pas.</b>' +
           pasos([
             'Tradueixo l\'expressió a regions del diagrama: ' + listaRegiones(regs, n) + '.',
-            'Acoloreix aquestes regions i només aquestes.',
-            'Recull els elements que cauen dins: ' + K(setTex(res, E)) + ', en total ' + res.length +
+            'Acoloreixo aquestes regions i només aquestes.',
+            'Recullo els elements que cauen dins: ' + K(setTex(res, E)) + ', en total ' + res.length +
               ' de ' + E.length + '.',
             'Per la regla de Laplace, ' + K('P = ' + fracFull(pLap(res, E))) + '.'
           ]) + '</div>' +
           tab +
           nota('<b>Com llegir la taula.</b> Cada fila és un resultat de l\'espai mostral. Les files ressaltades ' +
                'són les que compleixen l\'expressió: són exactament els elements que estan dins de la zona ' +
-               'ombrejada del diagrama. Proveu d\'escriure <code>(A o B)</code> i després ' +
-               '<code>A n B</code>: veuràs que acoloreixen el mateix.') +
-          aviso('<b>Errors d\'escriptura freqüents.</b> L\'apòstrof va <b>després</b> de l\'esdeveniment o del ' +
-                'parèntesi: <code>A′</code>, <code>(A o B)′</code>. I el parèntesi importa: ' +
-                '<code>(A u B) </code> no és el mateix que <code>A o B</code>.');
+               'ombrejada del diagrama. Prova d\'escriure <code>(A u B)′</code> i després ' +
+               '<code>A′ n B′</code>: veuràs que acoloreixen el mateix.') +
+          aviso('<b>Errors d\'escriptura freqüents.</b> L\'apòstrof va <b>després</b> del succés o del ' +
+                'parèntesi: <code>A′</code>, <code>(A u B)′</code>. I el parèntesi importa: ' +
+                '<code>(A u B)′</code> no és el mateix que <code>A′ u B′</code>.');
       });
   };
 
@@ -768,14 +769,14 @@
   var PROPS = [
     { id: 'conm-u', nom: 'Commutativa de la unió', izq: 'A u B', der: 'B u A',
       tex: 'A \\cup B = B \\cup A', cierta: true,
-      com: 'La definició de la unió és simètrica: dóna igual l\'ordre en què noms els successos.' },
+      com: 'La definició de la unió és simètrica: és igual l\'ordre en què anomenis els successos.' },
     { id: 'conm-n', nom: 'Commutativa de la intersecció', izq: 'A n B', der: 'B n A',
       tex: 'A \\cap B = B \\cap A', cierta: true,
       com: 'També és simètrica: «$A$ i $B$» és el mateix que «$B$ i $A$».' },
-    { id: 'asoc-u', nom: 'Associacions de la unió', izq: 'A u (B u C)', der: '(A u B) u C',
+    { id: 'asoc-u', nom: 'Associativa de la unió', izq: 'A u (B u C)', der: '(A u B) u C',
       tex: 'A \\cup (B \\cup C) = (A \\cup B) \\cup C', cierta: true,
       com: 'En unir tres successos, els parèntesis no canvien res; per això es pot escriure $A \\cup B \\cup C$.' },
-    { id: 'asoc-n', nom: 'Asociativa de la intersecció', izq: 'A n (B n C)', der: '(A n B) n C',
+    { id: 'asoc-n', nom: 'Associativa de la intersecció', izq: 'A n (B n C)', der: '(A n B) n C',
       tex: 'A \\cap (B \\cap C) = (A \\cap B) \\cap C', cierta: true,
       com: 'El mateix amb la intersecció.' },
     { id: 'dist-n', nom: 'Distributiva ∩ respecte de ∪', izq: 'A n (B u C)', der: '(A n B) u (A n C)',
@@ -783,10 +784,10 @@
       com: 'Es reparteix la intersecció, igual que el producte es reparteix sobre la suma en els nombres.' },
     { id: 'dist-u', nom: 'Distributiva ∪ respecte de ∩', izq: 'A u (B n C)', der: '(A u B) n (A u C)',
       tex: 'A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)', cierta: true,
-      com: 'Aquesta és la que sorprèn: en els números no hi ha res semblant, aquí sí que es compleix.' },
+      com: 'Aquesta és la que sorprèn: en els nombres no hi ha res semblant, aquí sí que es compleix.' },
     { id: 'neutro-n', nom: 'Element neutre de la intersecció', izq: 'A n E', der: 'A',
       tex: 'A \\cap E = A', cierta: true,
-      com: 'Intersecar amb el succés segur no lleva res.' },
+      com: 'Intersecar amb el succés segur no treu res.' },
     { id: 'compl-n', nom: 'Element complementari (intersecció)', izq: 'A n A\u2032', der: 'A - A',
       tex: 'A \\cap \\overline{A} = \\varnothing', cierta: true,
       com: 'Un resultat no pot estar dins i fora de $A$ alhora.' },
@@ -801,7 +802,7 @@
       com: 'Com $A \\subset A \\cup B$, en intersecar només sobreviu $A$.' },
     { id: 'simpl-u', nom: 'Simplificativa (unió)', izq: 'A u (A n B)', der: 'A',
       tex: 'A \\cup (A \\cap B) = A', cierta: true,
-      com: 'Com $A \\cap B \\subset A$, s\'uneix a $A$ no afegeix res.' },
+      com: 'Com $A \\cap B \\subset A$, unir-lo a $A$ no afegeix res.' },
     { id: 'doble', nom: 'Contrari del contrari', izq: 'A\u2032\u2032', der: 'A',
       tex: '\\overline{\\overline{A}} = A', cierta: true,
       com: 'Negar dues vegades retorna el punt de partida.' },
@@ -810,7 +811,7 @@
       com: 'El contrari de la unió és la intersecció dels contraris: «ni l\'un ni l\'altre».' },
     { id: 'morgan2', nom: 'Segona llei de De Morgan', izq: '(A n B)\u2032', der: 'A\u2032 u B\u2032',
       tex: '\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}', cierta: true,
-      com: 'El contrari de la intersecció és la unió dels contraris: «almenys a un li falla».' },
+      com: 'El contrari de la intersecció és la unió dels contraris: «almenys a un dels dos li falla».' },
     { id: 'absorbe', nom: 'Exercici de demostració', izq: 'A u (A\u2032 n B)', der: 'A u B',
       tex: 'A \\cup (\\overline{A} \\cap B) = A \\cup B', cierta: true,
       com: 'Per la distributiva, $A \\cup (\\overline{A} \\cap B) = (A \\cup \\overline{A}) \\cap (A \\cup B) = ' +
@@ -818,28 +819,28 @@
     { id: 'trampa1', nom: 'TRAMPA: la diferència és commutativa?', izq: 'A - B', der: 'B - A',
       tex: 'A - B \\overset{?}{=} B - A', cierta: false,
       com: 'És falsa excepte si $A = B$. En la diferència els dos successos tenen papers diferents: ' +
-           'un aporta els elements i l\'altre els lleva.' },
+           'un aporta els elements i l\'altre els treu.' },
     { id: 'trampa2', nom: 'TRAMPA: contrari de la intersecció', izq: '(A n B)\u2032', der: 'A\u2032 n B\u2032',
       tex: '\\overline{A \\cap B} \\overset{?}{=} \\overline{A} \\cap \\overline{B}', cierta: false,
-      com: 'Aquest és <b>l\'error més repetit del tema</b>. El contrari dels dos aproven no és ' +
+      com: 'Aquest és <b>l\'error més repetit del tema</b>. El contrari de «els dos aproven» no és ' +
            '«els dos suspenen», sinó «almenys un suspèn»: $\\overline{A} \\cup \\overline{B}$.' }
   ];
 
   R.propiedades = function (node) {
     shell(node,
-      'Comprovador de propietats de l\'àlgebra d\'esdeveniment',
+      'Comprovador de propietats de l\'àlgebra de succés',
       'Els successos amb la unió, la intersecció i el contrari formen un <b>àlgebra de Boole</b>: ' +
       'aquestes són les regles del joc per a simplificar expressions. ' +
-      'Trieu una propietat i l\'applet avalua els <b>dos membres</b> amb els vostres successos, els compara i dibuixa ' +
+      'Tria una propietat i l\'applet avalua els <b>dos membres</b> amb els teus successos, els compara i dibuixa ' +
       'els dos diagrames perquè vegis si acoloreixen el mateix. ' +
       'Dues de les fitxes són <b>trampes</b>: propietats falses que es colen en els exàmens. ' + FORMATO,
       [
         { id: 'prop', label: 'Propietat', type: 'select', value: 'dist-n',
           options: PROPS.map(function (p) { return { value: p.id, label: p.nom }; }) },
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '1 2 3' },
-        { id: 'B', label: 'Success B', type: 'text', value: '1 3 5' },
-        { id: 'C', label: 'Succes C', type: 'text', value: '2 4 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '1 2 3' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '1 3 5' },
+        { id: 'C', label: 'Succés C', type: 'text', value: '2 4 6' },
         { type: 'presets', list: [
           { label: 'Bateria del dau',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3'; c.B.value = '1 3 5'; c.C.value = '2 4 6'; } },
@@ -848,7 +849,7 @@
           { label: 'Darrera xifra de la loteria',
             apply: function (c) { c.E.value = '0 1 2 3 4 5 6 7 8 9'; c.A.value = '0 1 2 3'; c.B.value = '0 2 4 6 8'; c.C.value = '6 7 8 9'; } },
           { label: 'Veure el parany de De Morgan',
-            apply: function (c) { c.prop.value = 'trampa2'; c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3'; c.B.value = '1 3 5'; } },
+            apply: function (c) { c.prop.value = 'trampa2'; c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3'; c.B.value = '1 3 5'; c.C.value = '2 4 6'; } },
           { label: 'A i B incompatibles',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 3 5'; c.B.value = '2 4 6'; c.C.value = '1 2'; } }
         ] }
@@ -883,17 +884,17 @@
 
         var veredicto = coincide
           ? (p.cierta
-              ? bien('<b>Es compleix</b> ' + insignia('correcto', 'si') + '. Els dos membres donen el mateix succés: ' +
+              ? bien('<b>Es compleix</b> ' + insignia('correcte', 'si') + '. Els dos membres donen el mateix succés: ' +
                      K(setTex(izq, E)) + '. I no és casualitat: la propietat és certa per a <b>qualsevol</b> ' +
-                     'successos, no sols per a aquests.')
+                     'successos, no només per a aquests.')
               : aviso('Amb <b>aquests</b> successos concrets els dos membres coincideixen, però la propietat ' +
                       '<b>és falsa en general</b> ' + insignia('falsa', 'no') + '. Canvia $A$ i $B$ i trobaràs ' +
                       'un contraexemple: una igualtat no es demostra comprovant un cas.'))
-          : S.mal('<b>No es compleix</b> ' + insignia('contraejemplo', 'no') + '. El membre esquerre val ' +
+          : S.mal('<b>No es compleix</b> ' + insignia('contraexemple', 'no') + '. El membre esquerre val ' +
                   K(setTex(izq, E)) + ' i el dret ' + K(setTex(der, E)) + '. ' +
                   (p.cierta
-                    ? 'Si aquesta propietat és vertadera i aquí falla, reviseu que $A$, $B$ i $C$ siguin subconjunts de $E$.'
-                    : 'Acabeu de construir un <b>contraexemple</b>: amb un sol cas en contra de la igualtat queda ' +
+                    ? 'Si aquesta propietat és vertadera i aquí falla, revisa que $A$, $B$ i $C$ siguin subconjunts de $E$.'
+                    : 'Acabes de construir un <b>contraexemple</b>: amb un sol cas en contra de la igualtat queda ' +
                       'descartada per sempre.'));
 
         return '<div class="mx-info"><b>Propietat triada.</b> ' + KD(p.tex) + '</div>' +
@@ -924,17 +925,17 @@
       'Lleis de De Morgan pas a pas',
       'Les dues lleis: $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ i ' +
       '$\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$. ' +
-      'Podeu triar una llei del desplegable o <b>escriure l\'expressió</b> i la vostra suposada igual: ' +
-      'la miniaplicació acoloreix les dues, les compara regió a regió i et diu si són la mateixa. ' + FORMATO_EXPR,
+      'Pots triar una llei del desplegable o <b>escriure tu l\'expressió</b> i la seva suposada igual: ' +
+      'l\'applet acoloreix les dues, les compara regió a regió i et diu si són la mateixa. ' + FORMATO_EXPR,
       [
         { id: 'ley', label: 'Què vols comprovar', type: 'select', value: 'l1', options: [
-          { value: 'l1', label: 'Primera llei: (A o B) = A n B' },
-          { value: 'l2', label: 'Segona llei: (A n B) = A o B' },
+          { value: 'l1', label: 'Primera llei: (A u B)′ = A′ n B′' },
+          { value: 'l2', label: 'Segona llei: (A n B)′ = A′ u B′' },
           { value: 'mia', label: 'Escric jo les dues expressions' }
         ] },
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6 7 8' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '4 5 6 7 8' },
-        { id: 'B', label: 'Success B', type: 'text', value: '2 4 6 8' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '4 5 6 7 8' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '2 4 6 8' },
         { id: 'ex1', label: 'Expressió 1 (si tries «escric jo»)', type: 'text', value: '(A u B)\u2032',
           placeholder: '(A u B)\u2032' },
         { id: 'ex2', label: 'Expressió 2 (si tries «escric jo»)', type: 'text', value: 'A\u2032 n B\u2032',
@@ -942,13 +943,13 @@
         { type: 'presets', list: [
           { label: 'Urna de 8: major que 3 i parell',
             apply: function (c) { c.E.value = '1 2 3 4 5 6 7 8'; c.A.value = '4 5 6 7 8'; c.B.value = '2 4 6 8'; } },
-          { label: 'Atès: A = {1,2,3}, B = {1,3,5}',
+          { label: 'Dau: A = {1,2,3}, B = {1,3,5}',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '1 2 3'; c.B.value = '1 3 5'; } },
           { label: 'Loteria: 10 xifres',
             apply: function (c) { c.E.value = '0 1 2 3 4 5 6 7 8 9'; c.A.value = '0 1 2 3'; c.B.value = '0 2 4 6 8'; } },
-          { label: 'Fruites de la postres',
+          { label: 'Fruites de les postres',
             apply: function (c) { c.E.value = 'MR MV CR PV PA PL'; c.A.value = 'MR CR'; c.B.value = 'MR MV'; } },
-          { label: 'El parany: (A n B) enfront d\'A n B',
+          { label: 'El parany: (A n B)′ enfront de A′ n B′',
             apply: function (c) { c.ley.value = 'mia'; c.ex1.value = '(A n B)\u2032'; c.ex2.value = 'A\u2032 n B\u2032'; } }
         ] }
       ],
@@ -961,8 +962,8 @@
         else if (v.ley === 'l2') { e1 = '(A n B)\u2032'; e2 = 'A\u2032 u B\u2032'; tit = 'Segona llei de De Morgan'; }
         else {
           e1 = String(v.ex1 || '').trim(); e2 = String(v.ex2 || '').trim();
-          if (!e1 || !e2) throw Error('Escriu les dues expressions que voleu comparar, per exemple (A o B) i A n B.');
-          tit = 'Comparació escrita per ti';
+          if (!e1 || !e2) throw Error('Escriu les dues expressions que vols comparar, per exemple (A u B)′ i A′ n B′.');
+          tit = 'Comparació escrita per tu';
         }
 
         var sets = { A: A, B: B };
@@ -987,27 +988,27 @@
 
         var detalle = v.ley === 'l1'
           ? pasos([
-              'Un dels dos successos: $A \\cup B$ = ' + K(setTex(Un, E)) + '.',
+              'Uneixo els dos successos: $A \\cup B$ = ' + K(setTex(Un, E)) + '.',
               'Prenc el contrari d\'aquesta unió, és a dir, el que <b>no</b> està en ella: ' +
                 K('\\overline{A \\cup B} = ' + setTex(s1, E)) + '.',
-              'Per l\'altre camí: $\\overline{A}$ = ' + K(setTex(noA, E)) + ' y $\\overline{B}$ = ' + K(setTex(noB, E)) + '.',
+              'Per l\'altre camí: $\\overline{A}$ = ' + K(setTex(noA, E)) + ' i $\\overline{B}$ = ' + K(setTex(noB, E)) + '.',
               'Interseco els dos contraris: ' + K('\\overline{A} \\cap \\overline{B} = ' + setTex(s2, E)) + '.',
               'Comparo: ' + (mismo ? 'són el mateix succés ✓' : 'no coincideixen ✗') + '.'
             ])
           : v.ley === 'l2'
             ? pasos([
-                'Interseca els dos esdeveniments: $A \\cap B$ = ' + K(setTex(In, E)) + '.',
+                'Interseco els dos successos: $A \\cap B$ = ' + K(setTex(In, E)) + '.',
                 'Prenc el contrari: ' + K('\\overline{A \\cap B} = ' + setTex(s1, E)) +
                   '. N\'hi ha prou que falli <b>una</b> de les dues condicions.',
-                'Per l\'altre camí: $\\overline{A}$ = ' + K(setTex(noA, E)) + ' y $\\overline{B}$ = ' + K(setTex(noB, E)) + '.',
-                'Un els dos contraris: ' + K('\\overline{A} \\cup \\overline{B} = ' + setTex(s2, E)) + '.',
+                'Per l\'altre camí: $\\overline{A}$ = ' + K(setTex(noA, E)) + ' i $\\overline{B}$ = ' + K(setTex(noB, E)) + '.',
+                'Uneixo els dos contraris: ' + K('\\overline{A} \\cup \\overline{B} = ' + setTex(s2, E)) + '.',
                 'Comparo: ' + (mismo ? 'són el mateix succés ✓' : 'no coincideixen ✗') + '.'
               ])
             : pasos([
                 'Avaluo la primera expressió: ' + esc(e1) + ' = ' + K(setTex(s1, E)) +
-                  ', regiones ' + listaRegiones(r1, 2) + '.',
+                  ', regions ' + listaRegiones(r1, 2) + '.',
                 'Avaluo la segona: ' + esc(e2) + ' = ' + K(setTex(s2, E)) +
-                  ', regiones ' + listaRegiones(r2, 2) + '.',
+                  ', regions ' + listaRegiones(r2, 2) + '.',
                 'Comparo element a element: ' + (mismo ? 'coinciden \u2713' : 'no coincideixen ✗') + '.'
               ]);
 
@@ -1028,12 +1029,12 @@
           (mismo
             ? bien('<b>Són el mateix succés.</b> ' + K(esc(e1).replace(/\u2032/g, "'")) + ' i ' +
                    K(esc(e2).replace(/\u2032/g, "'")) + ' acoloreixen exactament les mateixes regions ' +
-                   'i contenen els mateixos ' + s1.length + ' resultados \u2713')
+                   'i contenen els mateixos ' + s1.length + ' resultats \u2713')
             : S.mal('<b>No són el mateix succés.</b> Es diferencien en ' + setTxt(ordena(difer, E), E) +
                     '. Fixa\'t en quines regions del diagrama estan pintades en una figura i no en l\'altra: ' +
                     'aquí està l\'error.')) +
           '<div class="mx-info"><b>El raonament que no s\'oblida.</b> Sigui $A$ = «porta ulleres» i ' +
-          '$B$ = «Tenir els ulls clars».' +
+          '$B$ = «tenir els ulls clars».' +
           '<ul><li>$\\overline{A \\cup B}$ = «no és cert que porti ulleres o tingui ulls clars», és a dir, ' +
           '<b>ni</b> porta ulleres <b>ni</b> té ulls clars: $\\overline{A} \\cap \\overline{B}$.</li>' +
           '<li>$\\overline{A \\cap B}$ = «no és cert que porti ulleres i tingui ulls clars»: n\'hi ha prou que li ' +
@@ -1053,13 +1054,13 @@
       'Bateria completa sobre el dau',
       'L\'exemple resolt del tema: es llança un dau i es prenen quatre successos. ' +
       'L\'applet calcula <b>totes</b> les operacions de cop i comenta les tres lectures importants. ' +
-      'Podeu canviar els quatre esdeveniments i veure com es refà la bateria sencera. ' + FORMATO,
+      'Pots canviar els quatre successos i veure com es refà la bateria sencera. ' + FORMATO,
       [
-        { id: 'A', label: 'Succes A', type: 'text', value: '1 2 3' },
-        { id: 'B', label: 'Success B', type: 'text', value: '1 3 5' },
-        { id: 'C', label: 'Succes C', type: 'text', value: '2 4 6' },
-        { id: 'Dd', label: 'Succes D', type: 'text', value: '1 3' },
-        { id: 'foco', label: 'Diagrama que voleu veure', type: 'select', value: 'A n B', options: [
+        { id: 'A', label: 'Succés A', type: 'text', value: '1 2 3' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '1 3 5' },
+        { id: 'C', label: 'Succés C', type: 'text', value: '2 4 6' },
+        { id: 'Dd', label: 'Succés D', type: 'text', value: '1 3' },
+        { id: 'foco', label: 'Diagrama que vols veure', type: 'select', value: 'A n B', options: [
           { value: 'A n B', label: 'A \u2229 B' },
           { value: 'A u B', label: 'A \u222A B' },
           { value: 'A - B', label: 'A - B' },
@@ -1070,7 +1071,7 @@
         { type: 'presets', list: [
           { label: 'Bateria del llibre',
             apply: function (c) { c.A.value = '1 2 3'; c.B.value = '1 3 5'; c.C.value = '2 4 6'; c.Dd.value = '1 3'; } },
-          { label: 'Parell, senar, cosí, major que 4',
+          { label: 'Parell, senar, primer, major que 4',
             apply: function (c) { c.A.value = '2 4 6'; c.B.value = '1 3 5'; c.C.value = '2 3 5'; c.Dd.value = '5 6'; } },
           { label: 'Múltiples i divisors',
             apply: function (c) { c.A.value = '2 4 6'; c.B.value = '1 2 4'; c.C.value = '3 6'; c.Dd.value = '2'; } },
@@ -1106,9 +1107,9 @@
         var lecturas = [];
         if (incompatibles(B, C))
           lecturas.push('$B \\cap C = \\varnothing$: $B$ i $C$ són <b>incompatibles</b>' +
-            (igual(U(B, C), E) ? ', i a més $B \\cup C = E$, després són <b>complementaris</b>: $\\overline{B} = C$.' : '.'));
+            (igual(U(B, C), E) ? ', i a més $B \\cup C = E$, per tant són <b>complementaris</b>: $\\overline{B} = C$.' : '.'));
         if (igual(D(B, C), B))
-          lecturas.push('$B - C = B$: restar un conjunt disjunt no lleva res. En general, ' +
+          lecturas.push('$B - C = B$: restar un conjunt disjunt no treu res. En general, ' +
             '$B \\cap C = \\varnothing \\Rightarrow B - C = B$.');
         if (subset(Dd, B))
           lecturas.push('$D - B = \\varnothing$ perquè $D \\subset B$. Recorda: $C \\subset A \\iff C - A = \\varnothing$.');
@@ -1117,13 +1118,13 @@
           (igual(Co(E, U(A, B)), I(Co(E, A), Co(E, B))) ? '\u2713' : '\u2717'));
 
         return '<div class="mx-info"><b>Experiment.</b> Es llança un dau, $E$ = ' + ss(E) + ', i es consideren ' +
-          '$A$ = ' + ss(A) + ', $B$ = ' + ss(B) + ', $C$ = ' + ss(C) + ' y $D$ = ' + ss(Dd) + '.</div>' +
+          '$A$ = ' + ss(A) + ', $B$ = ' + ss(B) + ', $C$ = ' + ss(C) + ' i $D$ = ' + ss(Dd) + '.</div>' +
           fig +
           tabla(['Operació', 'Resultat', 'Casos', 'Probabilitat'], filas) +
           '<div class="mx-info"><b>Tres lectures que convé dir en veu alta.</b><ul><li>' +
           lecturas.join('</li><li>') + '</li></ul></div>' +
-          nota('<b>Com estudiar aquesta taula.</b> Tàpala i reconstrueix tu cada fila amb el diagrama davant. ' +
-               'Si una fila et costa, escriu primer els elements de cada esdeveniment i opera després: ' +
+          nota('<b>Com estudiar aquesta taula.</b> Tapa-la i reconstrueix tu cada fila amb el diagrama davant. ' +
+               'Si una fila et costa, escriu primer els elements de cada succés i opera després: ' +
                'mai a l\'inrevés.');
       });
   };
@@ -1139,10 +1140,10 @@
       'Amb tres successos es comprova De Morgan sobre un espai de 10 elements i es veuen les ' +
       'combinacions amb parèntesis. ' + FORMATO,
       [
-        { id: 'A', label: 'Succes A', type: 'text', value: '0 1 2 3' },
-        { id: 'B', label: 'Success B', type: 'text', value: '0 2 4 6 8' },
-        { id: 'C', label: 'Succes C', type: 'text', value: '6 7 8 9' },
-        { id: 'foco', label: 'Diagrama que voleu veure', type: 'select', value: '(A u B) n C', options: [
+        { id: 'A', label: 'Succés A', type: 'text', value: '0 1 2 3' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '0 2 4 6 8' },
+        { id: 'C', label: 'Succés C', type: 'text', value: '6 7 8 9' },
+        { id: 'foco', label: 'Diagrama que vols veure', type: 'select', value: '(A u B) n C', options: [
           { value: '(A u B) n C', label: '(A \u222A B) \u2229 C' },
           { value: '(A n B) u C', label: '(A \u2229 B) \u222A C' },
           { value: '(A u B)\u2032', label: '(A \u222A B)\u2032' },
@@ -1153,7 +1154,7 @@
         { type: 'presets', list: [
           { label: 'Exemple del tema',
             apply: function (c) { c.A.value = '0 1 2 3'; c.B.value = '0 2 4 6 8'; c.C.value = '6 7 8 9'; } },
-          { label: 'Xifres baixes, parells i primes',
+          { label: 'Xifres baixes, parells i primers',
             apply: function (c) { c.A.value = '0 1 2 3 4'; c.B.value = '0 2 4 6 8'; c.C.value = '2 3 5 7'; } },
           { label: 'Múltiples de 3, senars, majors que 5',
             apply: function (c) { c.A.value = '0 3 6 9'; c.B.value = '1 3 5 7 9'; c.C.value = '6 7 8 9'; } },
@@ -1194,7 +1195,7 @@
           (igual(noUn, inter)
             ? bien('<b>De Morgan confirmat</b> sobre un espai de 10 elements: ' +
                    K('\\overline{A \\cup B} = ' + setTex(ordena(noUn, E), E) + ' = \\overline{A} \\cap \\overline{B}') + ' \u2713')
-            : S.mal('Una mica no quadra: revisa que $A$ i $B$ siguin subconjunts de $E$.')) +
+            : S.mal('Alguna cosa no quadra: revisa que $A$ i $B$ siguin subconjunts de $E$.')) +
           (incompatibles(A, C)
             ? nota('$A \\cap C = \\varnothing$: els successos «xifra de 0 a 3» i el teu són <b>incompatibles</b>. ' +
                    'Si et toca un, segur que no et toca l\'altre.')
@@ -1202,8 +1203,8 @@
           '<div class="mx-info"><b>Fixa\'t en els parèntesis.</b> ' +
           K('(A \\cup B) \\cap C = ' + setTex(ordena(UnC, E), E)) + ' però ' +
           K('(A \\cap B) \\cup C = ' + setTex(ordena(InC, E), E)) + '. ' +
-          'Mou un parèntesi canvia l\'esdeveniment i canvia la probabilitat: en un enunciat, els parèntesis ' +
-          'els posa la coma o la conjunció del castellà, així que llegeix molt a poc a poc.</div>' +
+          'Moure un parèntesi canvia el succés i canvia la probabilitat: en un enunciat, els parèntesis ' +
+          'els posa la coma o la conjunció de la frase, així que llegeix molt a poc a poc.</div>' +
           nota('<b>Traducció al llenguatge del sorteig.</b> ' + K('P(A \\cup B) = ' + fracFull(pLap(Un, E))) +
                ' és la probabilitat que l\'última xifra premiada compleixi almenys una de les dues condicions.');
       });
@@ -1216,7 +1217,7 @@
     { nat: 'Ocorre A o B (o inclusiva)', expr: 'A u B', tex: 'A \\cup B',
       truco: 'Inclou el cas que ocorrin ambdós' },
     { nat: 'Ocorren A i B', expr: 'A n B', tex: 'A \\cap B', truco: 'Zona comuna' },
-    { nat: 'No ocorre A', expr: 'A\u2032', tex: '\\overline{A}', truco: 'Usa $1 - P(A)$' },
+    { nat: 'No ocorre A', expr: 'A\u2032', tex: '\\overline{A}', truco: 'Fes servir $1 - P(A)$' },
     { nat: 'Ocorre A però no B', expr: 'A n B\u2032', tex: 'A \\cap \\overline{B}',
       truco: 'Mai ho deixis escrit com $A - B$' },
     { nat: 'No ocorre cap dels dos', expr: 'A\u2032 n B\u2032', tex: '\\overline{A} \\cap \\overline{B} = \\overline{A \\cup B}',
@@ -1231,17 +1232,17 @@
   R.tablaMaestra = function (node) {
     shell(node,
       'Taula mestra de traducció',
-      'Aquest és el resum operatiu de l\'apartat: vuit frases del castellà i la seva traducció exacta al ' +
-      'llenguatge de conjunts. Tria una fila i veureu el diagrama acolorit, els elements concrets i la ' +
-      'probabilitat amb els teus successos. Còpia-la a mà en la primera pàgina de les teves anotacions. ' + FORMATO,
+      'Aquest és el resum operatiu de l\'apartat: vuit frases del llenguatge quotidià i la seva traducció exacta al ' +
+      'llenguatge de conjunts. Tria una fila i veuràs el diagrama acolorit, els elements concrets i la ' +
+      'probabilitat amb els teus successos. Copia-la a mà a la primera pàgina dels teus apunts. ' + FORMATO,
       [
         { id: 'fila', label: 'Frase que vols traduir', type: 'select', value: '0',
           options: MAESTRA.map(function (m, i) { return { value: String(i), label: m.nat }; }) },
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1 2 3 4 5 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '2 4 6' },
-        { id: 'B', label: 'Success B', type: 'text', value: '4 5 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '2 4 6' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '4 5 6' },
         { type: 'presets', list: [
-          { label: 'Donat: parell / major que 3',
+          { label: 'Dau: parell / major que 3',
             apply: function (c) { c.E.value = '1 2 3 4 5 6'; c.A.value = '2 4 6'; c.B.value = '4 5 6'; } },
           { label: 'Aprovar mates / aprovar física',
             apply: function (c) {
@@ -1281,16 +1282,16 @@
           '</div>' +
           fig +
           resultado(setTxt(res, E), 'elements que compleixen la frase triada') +
-          '<div class="mx-info"><b>Probabilitat amb les vostres dades.</b> ' +
+          '<div class="mx-info"><b>Probabilitat amb les teves dades.</b> ' +
           KD('P = \\dfrac{' + res.length + '}{' + E.length + '} = ' + fracFull(pLap(res, E))) + '</div>' +
           '<div class="ap-tbl-wrap">' +
-          tabla(['Enunciat', 'Succes', 'Elements', 'Probabilitat', 'Truc'], filas) +
+          tabla(['Enunciat', 'Succés', 'Elements', 'Probabilitat', 'Truc'], filas) +
           '</div>' +
           aviso('<b>Les dues files de De Morgan són les que més es confonen.</b> ' +
                 '«No ocorre cap dels dos» és $\\overline{A} \\cap \\overline{B}$; ' +
                 '«no ocorren els dos alhora» és $\\overline{A} \\cup \\overline{B}$, que és molt més gran. ' +
-                'Compara les dues files a la taula i veureu la diferència amb els vostres propis números.') +
-          nota('<b>Consell d\'examen.</b> Abans de calcular res, escriu la frase de l\'enunciat i sota el seu ' +
+                'Compara les dues files a la taula i veuràs la diferència amb els teus propis números.') +
+          nota('<b>Consell d\'examen.</b> Abans de calcular res, escriu la frase de l\'enunciat i a sota la seva ' +
                'traducció en símbols. La meitat dels errors d\'aquest tema són errors de traducció, no de càlcul.');
       });
   };
@@ -1378,7 +1379,7 @@
       f: function (c) { return c.indexOf('B') >= 0; }, tex: 'P(\\text{almenys una del color 1})' },
     { id: 'ninguna1', lab: 'Cap del color 1',
       f: function (c) { return c.indexOf('B') < 0; }, tex: 'P(\\text{cap del color 1})' },
-    { id: 'todas1', lab: 'Totes les del color 1',
+    { id: 'todas1', lab: 'Totes del color 1',
       f: function (c) { return cuenta(c, 'B') === c.length; }, tex: 'P(\\text{totes del color 1})' }
   ];
   function buscaPregunta(id) {
@@ -1401,14 +1402,14 @@
         { id: 'b', label: 'Boles del color 1 (B)', type: 'number', min: 0, max: 12, value: 2 },
         { id: 'a', label: 'Boles del color 2 (A)', type: 'number', min: 0, max: 12, value: 2 },
         { id: 'k', label: 'Extraccions', type: 'select', value: '2', options: [
-          { value: '2', label: '2 extracciones' },
-          { value: '3', label: '3 extracciones' }
+          { value: '2', label: '2 extraccions' },
+          { value: '3', label: '3 extraccions' }
         ] },
         { id: 'dev', label: 'Amb devolució', type: 'check', value: false },
         { id: 'preg', label: 'Pregunta que vols respondre', type: 'select', value: 'distintos',
           options: PREGUNTAS.map(function (p) { return { value: p.id, label: p.lab }; }) },
         { type: 'presets', list: [
-          { label: 'Urna del tema: 2 blanques i 2 blaus, sense devolució',
+          { label: 'Urna del tema: 2 blanques i 2 blaves, sense devolució',
             apply: function (c) { c.b.value = 2; c.a.value = 2; c.k.value = '2'; c.dev.checked = false; } },
           { label: 'La mateixa amb devolució',
             apply: function (c) { c.b.value = 2; c.a.value = 2; c.k.value = '2'; c.dev.checked = true; } },
@@ -1428,7 +1429,7 @@
         var tot = b + a;
         if (tot < 2) throw Error('L\'urna necessita almenys 2 boles en total. Augmenta algun dels dos colors.');
         if (!dev && tot < k)
-          throw Error('No s\'ha pogut extreure la devolució ' + k + ' boles d\'una urna que només té ' + tot +
+          throw Error('Sense devolució no pots extreure ' + k + ' boles d\'una urna que només té ' + tot +
                       '. Afegeix boles o marca la casella de retorn.');
 
         var cnt = [b, a], nom = ['B', 'A'], col = [COL.azul, COL.rojo];
@@ -1439,8 +1440,8 @@
         var favorables = cam.filter(function (c) { return preg.f(c.camino); });
 
         var fig = arbol(raiz, {
-          cap: 'Urna amb ' + b + ' boles B i ' + a + ' boles A, ' + k + ' extracciones ' +
-               (dev ? '<b>amb</b>' : '<b>sin</b>') + ' devolució. En cada branca, la probabilitat d\'aquesta etapa; ' +
+          cap: 'Urna amb ' + b + ' boles B i ' + a + ' boles A, ' + k + ' extraccions ' +
+               (dev ? '<b>amb</b>' : '<b>sense</b>') + ' devolució. En cada branca, la probabilitat d\'aquesta etapa; ' +
                'en cada fulla, el producte de tot el camí.',
           label: 'Arbre ponderat de l\'urna'
         });
@@ -1450,7 +1451,7 @@
         }).join(' \u00B7 ');
 
         return fig +
-          tablaCaminos(cam, 'Camí (' + k + ' extracciones)') +
+          tablaCaminos(cam, 'Camí (' + k + ' extraccions)') +
           resultado(fracTxt(pRes) + '  =  ' + nc(fVal(pRes), 4), preg.lab) +
           '<div class="mx-info"><b>Càlcul.</b> Els camins favorables són incompatibles entre si, així que ' +
           'les seves probabilitats <b>se sumen</b> sense restar res:' +
@@ -1459,18 +1460,18 @@
               KD(preg.tex + ' = ' + favorables.map(function (c) { return fracTex(c.p); }).join(' + ') +
                  ' = ' + fracFull(pRes))
             : KD(preg.tex + ' = 0')) + '</div>' +
-          '<div class="mx-info"><b>Les dues regles que heu usat.</b>' +
+          '<div class="mx-info"><b>Les dues regles que has fet servir.</b>' +
           pasos([
             'Al llarg d\'un camí es <b>multiplica</b>: ' +
               K('P(A_1 \\cap A_2) = P(A_1) \\cdot P(A_2 \\mid A_1)') + '.',
-            'Entre camins diferents es <b>suma</b>, perquè dos camins complets mai ocorren alhora.'
+            'Entre camins diferents es <b>suma</b>, perquè dos camins complets no ocorren mai alhora.'
           ]) + '</div>' +
           (dev
             ? nota('<b>Amb devolució</b> la composició no canvia: les probabilitats de la segona etapa són ' +
                    'idèntiques a les de la primera i les etapes són <b>independents</b>. Per això tots els ' +
                    'camins amb el mateix nombre de boles de cada color valen el mateix.')
             : nota('<b>Sense devolució</b> la composició canvia, i canvia de manera diferent segons el que hi hagi ' +
-                   'sortit abans: les etapes són <b>dependents</b>. Fixa\'t en què els denominadors de la ' +
+                   'sortit abans: les etapes són <b>dependents</b>. Fixa\'t que els denominadors de la ' +
                    'segona etapa són ' + (tot - 1) + ' i no ' + tot + '.')) +
           aviso('<b>Observació de màxima importància.</b> Els ' + cam.length + ' camins d\'aquest arbre ' +
                 (dev ? 'sí que són equiprobables quan els dos colors tenen les mateixes boles, però en general no ho són'
@@ -1488,15 +1489,15 @@
       'Les tres regles de l\'arbre, comprovades',
       'Escriu tu les probabilitats de les quatre branques d\'un arbre de dues etapes i l\'applet comprova les ' +
       'tres regles. Accepta fraccions, decimals amb coma i percentatges: <code>1/3</code>, <code>0,25</code>, ' +
-      '<code>25%</code>. Proveu primer un arbre correcte i després un amb un error a propòsit: veureu que la ' +
+      '<code>25%</code>. Prova primer un arbre correcte i després un amb un error a propòsit: veuràs que la ' +
       '<b>regla 3</b> ho detecta en tres segons.',
       [
         { id: 'p1', label: 'Primera etapa · branca 1 (B)', type: 'text', value: '2/4' },
         { id: 'p2', label: 'Primera etapa · branca 2 (A)', type: 'text', value: '2/4' },
         { id: 'q11', label: 'Després de B · branca B', type: 'text', value: '1/3' },
         { id: 'q12', label: 'Després de B · branca A', type: 'text', value: '2/3' },
-        { id: 'q21', label: 'Després de · branca B', type: 'text', value: '2/3' },
-        { id: 'q22', label: 'Després de · branca A', type: 'text', value: '1/3' },
+        { id: 'q21', label: 'Després d\'A · branca B', type: 'text', value: '2/3' },
+        { id: 'q22', label: 'Després d\'A · branca A', type: 'text', value: '1/3' },
         { type: 'presets', list: [
           { label: 'Urna 2B i 2A sense devolució (correcte)',
             apply: function (c) {
@@ -1530,8 +1531,8 @@
         var p2 = leeProb(v.p2, 'La branca 2 de la primera etapa');
         var q11 = leeProb(v.q11, 'La branca B després de B');
         var q12 = leeProb(v.q12, 'La branca A després de B');
-        var q21 = leeProb(v.q21, 'La branca B després de A');
-        var q22 = leeProb(v.q22, 'La branca A després de');
+        var q21 = leeProb(v.q21, 'La branca B després d\'A');
+        var q22 = leeProb(v.q22, 'La branca A després d\'A');
 
         var uno = frac(1, 1);
         var s0 = fSuma(p1, p2), s1 = fSuma(q11, q12), s2 = fSuma(q21, q22);
@@ -1553,7 +1554,7 @@
         var okTot = fIgual(total, uno);
 
         var fig = arbol(raiz, {
-          cap: 'Arbre construït amb <b>tus</b> probabilitats. Si algun node no suma 1, el total tampoc ho farà.',
+          cap: 'Arbre construït amb les <b>teves</b> probabilitats. Si algun node no suma 1, el total tampoc ho farà.',
           label: 'Arbre ponderat amb probabilitats escrites per l\'alumne'
         });
 
@@ -1562,7 +1563,7 @@
         var tabNodos = tabla(['Node', 'Branques que surten', 'Suma', 'Regla 3?'], [
           ['Node inicial', K(fracTex(p1) + ' + ' + fracTex(p2)), K(fracTex(s0)), marca(ok0)],
           ['Després de B', K(fracTex(q11) + ' + ' + fracTex(q12)), K(fracTex(s1)), marca(ok1)],
-          ['Després de A', K(fracTex(q21) + ' + ' + fracTex(q22)), K(fracTex(s2)), marca(ok2)]
+          ['Després d\'A', K(fracTex(q21) + ' + ' + fracTex(q22)), K(fracTex(s2)), marca(ok2)]
         ]);
 
         var tabCam = tabla(['Camí', 'Producte', 'Probabilitat', 'Valor'], [
@@ -1579,7 +1580,7 @@
           : S.mal('<b>Hi ha un error de construcció.</b> ' +
                   (!ok0 ? 'El node inicial suma ' + fracTxt(s0) + ' en lloc de 1. ' : '') +
                   (!ok1 ? 'El node «després de B» suma ' + fracTxt(s1) + '. ' : '') +
-                  (!ok2 ? 'El node «després de» suma ' + fracTxt(s2) + '. ' : '') +
+                  (!ok2 ? 'El node «després d\'A» suma ' + fracTxt(s2) + '. ' : '') +
                   'Per això el total dels camins val ' + fracTxt(total) + ' i no 1. ' +
                   'La regla 3 no serveix per a calcular: serveix per a <b>detectar errors en tres segons</b>.');
 
@@ -1606,7 +1607,7 @@
   R.dosUrnas = function (node) {
     shell(node,
       'Dues urnes triades amb una moneda',
-      'Es llança una moneda: si surt cara s\'extreu una bola de la <b>urna 1</b> i si surt creu, de la ' +
+      'Es llança una moneda: si surt cara s\'extreu una bola de l\'<b>urna 1</b> i si surt creu, de la ' +
       '<b>urna 2</b>. La primera etapa tria l\'urna i la segona extreu la bola. ' +
       'Canvia la composició de les urnes i la probabilitat d\'escollir l\'urna 1 ' +
       '(accepta <code>1/2</code>, <code>0,5</code> o <code>50%</code>) i observa com es reparteix el resultat.',
@@ -1621,7 +1622,7 @@
             apply: function (c) { c.b1.value = 3; c.n1.value = 2; c.b2.value = 4; c.n2.value = 1; c.pu.value = '1/2'; } },
           { label: 'Activitat: 2B-12N i 3B-10N',
             apply: function (c) { c.b1.value = 2; c.n1.value = 12; c.b2.value = 3; c.n2.value = 10; c.pu.value = '1/2'; } },
-          { label: 'Donat en comptes de moneda: urna 1 amb probabilitat 1/6',
+          { label: 'Dau en comptes de moneda: urna 1 amb probabilitat 1/6',
             apply: function (c) { c.b1.value = 3; c.n1.value = 2; c.b2.value = 4; c.n2.value = 1; c.pu.value = '1/6'; } },
           { label: 'Urna 1 sense blanques',
             apply: function (c) { c.b1.value = 0; c.n1.value = 5; c.b2.value = 4; c.n2.value = 1; c.pu.value = '1/2'; } },
@@ -1659,13 +1660,13 @@
 
         var fig = arbol(raiz, {
           cap: 'Primera etapa: quina urna es tria. Segona etapa: quina bola surt de <b>aquesta</b> urna. ' +
-               'Urna 1: ' + b1 + ' blanques i ' + n1 + ' negres. Urna 2: ' + b2 + ' blanques i ' + n2 + ' negras.',
+               'Urna 1: ' + b1 + ' blanques i ' + n1 + ' negres. Urna 2: ' + b2 + ' blanques i ' + n2 + ' negres.',
           label: 'Arbre ponderat de les dues urnes'
         });
 
         return '<div class="mx-info"><b>Successos que es defineixen abans de dibuixar res.</b> ' +
-          '$U_1$ = «extreu de l\'urna 1», $U_2$ = «extreu de l\'urna 2», ' +
-          '$B$ = «obtener bola blanca», $N$ = «obtener bola negra».</div>' +
+          '$U_1$ = «s\'extreu de l\'urna 1», $U_2$ = «s\'extreu de l\'urna 2», ' +
+          '$B$ = «obtenir bola blanca», $N$ = «obtenir bola negra».</div>' +
           fig +
           tabla(['Camí', 'Producte', 'Probabilitat', 'Valor'], [
             ['U1 i blanca', K(fracTex(p1) + ' \\cdot ' + fracTex(pB1)), K(fracTex(c1)), nc(fVal(c1), 4)],
@@ -1692,7 +1693,7 @@
                'concreta cal passar abans per la seva urna. L\'arbre pondera cada bola amb la probabilitat de la seva ' +
                'urna, i això és just el que fa la fórmula anterior.') +
           aviso('<b>Pregunta per a pensar.</b> Si les dues urnes tinguessin la mateixa proporció de blanques, ' +
-                'importaria la probabilitat de triar cada urna? Proveu-ho amb l\'escenari «les dues urnes ' +
+                'importaria la probabilitat de triar cada urna? Prova-ho amb l\'escenari «les dues urnes ' +
                 'iguals»: el resultat no depèn de la moneda.');
       });
   };
@@ -1702,8 +1703,8 @@
      ================================================================== */
   R.reemplazamiento = function (node) {
     shell(node,
-      'Amb i sense reemplaçament: els dos arbres alhora',
-      'L\'enunciat canvia dues paraules i la resposta canvia. Aquí veieu els <b>dos arbres alhora</b> amb la ' +
+      'Amb i sense devolució: els dos arbres alhora',
+      'L\'enunciat canvia dues paraules i la resposta canvia. Aquí veus els <b>dos arbres alhora</b> amb la ' +
       'mateixa urna: amb devolució les etapes són <b>independents</b>; sense devolució són <b>dependents</b>, ' +
       'perquè la primera extracció modifica l\'urna. Canvia la composició i compara les dues columnes.',
       [
@@ -1718,7 +1719,7 @@
             apply: function (c) { c.b.value = 3; c.a.value = 5; c.preg.value = 'distintos'; } },
           { label: '5 vermelles i 5 blaves',
             apply: function (c) { c.b.value = 5; c.a.value = 5; c.preg.value = 'iguales'; } },
-          { label: '4 negres i 6 blaus (el calc de mitjons)',
+          { label: '4 negres i 6 blaus (el calaix de mitjons)',
             apply: function (c) { c.b.value = 4; c.a.value = 6; c.preg.value = 'iguales'; } },
           { label: 'Urna molt gran: 12 i 12',
             apply: function (c) { c.b.value = 12; c.a.value = 12; } }
@@ -1776,7 +1777,7 @@
           '</div>' +
           '<div class="mx-info"><b>Comparació.</b> ' + comentario +
           ' La diferència exacta és ' + K(fracTex(pSin) + ' - ' + fracTex(pCon) + ' = ' + fracTex(difer)) + '.</div>' +
-          nota('<b>La regla que es compleix sempre.</b> Sense devolució, trau dos elements <b>del mateix tipus</b> ' +
+          nota('<b>La regla que es compleix sempre.</b> Sense devolució, treure dos elements <b>del mateix tipus</b> ' +
                'és menys probable que amb devolució, perquè el primer «gasta» un dels favorables. ' +
                'I per això mateix treure dos <b>de tipus diferents</b> és més probable sense devolució.') +
           aviso('<b>Quan l\'urna és enorme.</b> Puja les dues quantitats al màxim i compara: les dues columnes ' +
@@ -1794,7 +1795,7 @@
       'D\'una baralla espanyola de 40 cartes hi ha 12 figures (sota, cavall i rei de cada pal), 10 cartes de ' +
       'cada pal i 4 asos. S\'extreuen <b>dues cartes</b> i es compara el cas amb reemplaçament (etapes ' +
       'independents) amb el cas sense reemplaçament (etapes dependents). ' +
-      'En la manera mixta pots exigir que la primera compleixi una propietat i la segona altra diferent.',
+      'En la manera mixta pots exigir que la primera compleixi una propietat i la segona una altra de diferent.',
       [
         { id: 'modo', label: 'Què es demana', type: 'select', value: 'mismo', options: [
           { value: 'mismo', label: 'Les dues cartes compleixen la propietat A' },
@@ -1828,7 +1829,7 @@
 
           var raizSin = { lab: '', hijos: [
             { lab: 'A', p: frac(nA, n), color: COL.verde, hijos: [
-              { lab: 'A', p: frac(Math.max(nA - 1, 0), n - 1), color: COL.verde, camino: 'A y A' },
+              { lab: 'A', p: frac(Math.max(nA - 1, 0), n - 1), color: COL.verde, camino: 'A i A' },
               { lab: 'no A', p: frac(n - nA, n - 1), color: COL.gris, camino: 'A i no A' }
             ] },
             { lab: 'no A', p: frac(n - nA, n), color: COL.gris, hijos: [
@@ -1838,7 +1839,7 @@
           ] };
           var raizCon = { lab: '', hijos: [
             { lab: 'A', p: frac(nA, n), color: COL.verde, hijos: [
-              { lab: 'A', p: frac(nA, n), color: COL.verde, camino: 'A y A' },
+              { lab: 'A', p: frac(nA, n), color: COL.verde, camino: 'A i A' },
               { lab: 'no A', p: frac(n - nA, n), color: COL.gris, camino: 'A i no A' }
             ] },
             { lab: 'no A', p: frac(n - nA, n), color: COL.gris, hijos: [
@@ -1849,22 +1850,22 @@
 
           return '<div class="ap-grid2">' +
             arbol(raizSin, { cap: '<b>Sense</b> reemplaçament: la segona extracció es fa sobre ' + (n - 1) +
-                                  ' cartas.', label: 'Arbre sense reemplaçament' }) +
-            arbol(raizCon, { cap: '<b>Amb</b> reemplaçament: la baralla torna a tenir ' + n + ' cartas.',
+                                  ' cartes.', label: 'Arbre sense reemplaçament' }) +
+            arbol(raizCon, { cap: '<b>Amb</b> reemplaçament: la baralla torna a tenir ' + n + ' cartes.',
                              label: 'Arbre amb reemplaçament' }) +
             '</div>' +
-            '<div class="mx-info"><b>Connexió</b> (etapes independents):' +
+            '<div class="mx-info"><b>Amb reemplaçament</b> (etapes independents):' +
             KD('P = \\dfrac{' + nA + '}{' + n + '} \\cdot \\dfrac{' + nA + '}{' + n + '} = ' + fracFull(pCon)) +
             '<b>Sense reemplaçament</b> (etapes dependents):' +
             KD('P = \\dfrac{' + nA + '}{' + n + '} \\cdot \\dfrac{' + (nA - 1) + '}{' + (n - 1) + '} = ' + fracFull(pSin)) +
             '</div>' +
             '<div class="ap-grid2">' +
-              tarjeta('Connexió', resultado(fracTxt(pCon), S.pct(fVal(pCon), 2)), 'ap-card-ok') +
+              tarjeta('Amb reemplaçament', resultado(fracTxt(pCon), S.pct(fVal(pCon), 2)), 'ap-card-ok') +
               tarjeta('Sense reemplaçament', resultado(fracTxt(pSin), S.pct(fVal(pSin), 2)), 'ap-card-avi') +
             '</div>' +
             nota('<b>Lectura del resultat.</b> Amb 12 figures de 40 cartes la diferència és ' +
                  '9% enfront de 8,46%: sembla petita, però és <b>sistemàtica</b>. Sense devolució, treure dos ' +
-                 'elements del mateix tipus sempre és menys probable, perquè el primer gasta un de els ' +
+                 'elements del mateix tipus sempre és menys probable, perquè el primer gasta un dels ' +
                  'favorables.') +
             aviso('<b>Comprova amb l\'applet.</b> Baixa el nombre de cartes favorables a 4 (els asos): la ' +
                   'diferència relativa entre els dos casos creix. Com més escàs és el que cerques, més ' +
@@ -1884,7 +1885,7 @@
             { lab: 'B', p: frac(Math.max(nB - 1, 0), n - 1), color: COL.azul, camino: 'A∩B, després B' },
             { lab: 'no B', p: frac(n - nB, n - 1), color: COL.gris, camino: 'A∩B, després no B' }
           ] },
-          { lab: 'A sin B', p: pAnoB, color: COL.verde, hijos: [
+          { lab: 'A sense B', p: pAnoB, color: COL.verde, hijos: [
             { lab: 'B', p: frac(nB, n - 1), color: COL.azul, camino: 'A sense B, després B' },
             { lab: 'no B', p: frac(Math.max(n - nB - 1, 0), n - 1), color: COL.gris, camino: 'A sense B, després no B' }
           ] },
@@ -1905,7 +1906,7 @@
                'pot complir A i B alhora, només A, o cap de les dues.',
           label: 'Arbre de les dues cartes en el mode mixt'
         }) +
-          '<div class="mx-info"><b>Connexió</b> és immediat, per independència:' +
+          '<div class="mx-info"><b>Amb reemplaçament</b> és immediat, per independència:' +
           KD('P = \\dfrac{' + nA + '}{' + n + '} \\cdot \\dfrac{' + nB + '}{' + n + '} = ' + fracFull(pConM)) +
           '<b>Sense reemplaçament</b> cal separar en dos camins favorables, segons si la primera carta ' +
           'complia també B:' +
@@ -1914,7 +1915,7 @@
              '} \\cdot \\dfrac{' + nB + '}{' + (n - 1) + '}}_{\\text{la primera no complia B}} = ' + fracFull(pSinM)) +
           '</div>' +
           '<div class="ap-grid2">' +
-            tarjeta('Connexió', resultado(fracTxt(pConM), S.pct(fVal(pConM), 3)), 'ap-card-ok') +
+            tarjeta('Amb reemplaçament', resultado(fracTxt(pConM), S.pct(fVal(pConM), 3)), 'ap-card-ok') +
             tarjeta('Sense reemplaçament', resultado(fracTxt(pSinM), S.pct(fVal(pSinM), 3)), 'ap-card-avi') +
           '</div>' +
           (fIgual(pSinM, pConM)
@@ -1934,7 +1935,7 @@
           (indep
             ? nota('A la baralla espanyola «ser as» i «ser d\'ors» són independents, perquè la baralla és una ' +
                    'quadrícula perfecta de 4 pals per 10 números: ' + K('\\tfrac{1}{40} = \\tfrac{4}{40} \\cdot \\tfrac{10}{40}') + '.')
-            : aviso('Canvia el nombre de cartes que compleixen A i B fins que la igualtat es compleixi: veureu que hi ha ' +
+            : aviso('Canvia el nombre de cartes que compleixen A i B fins que la igualtat es compleixi: veuràs que hi ha ' +
                     'un únic valor que fa coincidir els dos resultats.'));
       });
   };
@@ -1945,14 +1946,14 @@
   R.arbolNoUniforme = function (node) {
     shell(node,
       'Arbres amb branques desiguals',
-      'Es llança un dau. Si sortiu <b>parell</b> es llança una moneda; si sortiu <b>senar</b> s\'extreu una bola d\'una ' +
+      'Es llança un dau. Si surt <b>parell</b> es llança una moneda; si surt <b>senar</b> s\'extreu una bola d\'una ' +
       'urna amb <i>k</i> boles numerades. La segona etapa <b>no és la mateixa</b> en les dues branques: ni té el ' +
       'mateix nombre de resultats ni les mateixes probabilitats. Canvia <i>k</i> i compara la versió agrupada ' +
       '(parell / senar) amb la versió detallada cara a cara.',
       [
         { id: 'k', label: 'Boles de l\'urna (k)', type: 'number', min: 2, max: 6, value: 3 },
         { id: 'det', label: 'Mostra les 6 cares del dau', type: 'check', value: false },
-        { id: 'preg', label: 'Successió que voleu calcular', type: 'select', value: 'parCara', options: [
+        { id: 'preg', label: 'Succés que vols calcular', type: 'select', value: 'parCara', options: [
           { value: 'parCara', label: 'Surt parell i després cara' },
           { value: 'par', label: 'Surt parell (qualsevol cosa després)' },
           { value: 'imparBola1', label: 'Surt senar i després la bola número 1' },
@@ -2016,7 +2017,7 @@
           res = frac(3, 6); etq = v.preg === 'par' ? 'P(par)' : 'P(es llança la moneda)';
           calculo = 'P(\\text{parell}) = \\tfrac{3}{6} = ' + fracFull(res);
         } else if (v.preg === 'imparBola1') {
-          res = pImparBola; etq = 'P(impar i bola 1)';
+          res = pImparBola; etq = 'P(senar i bola 1)';
           calculo = 'P(\\text{senar}) \\cdot P(b_1 \\mid \\text{senar}) = \\tfrac{3}{6} \\cdot \\tfrac{1}{' + k +
                     '} = ' + fracFull(res);
         } else {
@@ -2032,7 +2033,7 @@
         var fig = arbol(raiz, {
           cap: det
             ? 'Versió detallada: les 6 cares, cadascuna amb probabilitat 1/6. Els tres parells obren la moneda ' +
-              'i les tres imparells obren l\'urna de ' + k + ' bolas.'
+              'i les tres senars obren l\'urna de ' + k + ' boles.'
             : 'Versió agrupada: només importa si el dau és parell o senar, i cada grup té probabilitat 3/6.',
           label: 'Arbre amb branques desiguals',
           pasoY: det ? 46 : 62
@@ -2041,8 +2042,8 @@
         return fig +
           resultado(fracTxt(res) + '  =  ' + nc(fVal(res), 4), etq) +
           '<div class="mx-info"><b>Càlcul.</b>' + KD(calculo) + '</div>' +
-          tabla(['Tipus de full', 'Quantes hi ha', 'Probabilitat de cadascuna', 'Aporten en total'], [
-            ['Finalitza en la moneda', det ? '6' : '2', K(fracTex(pHojaPar)),
+          tabla(['Tipus de fulla', 'Quantes hi ha', 'Probabilitat de cadascuna', 'Aporten en total'], [
+            ['Acaba en la moneda', det ? '6' : '2', K(fracTex(pHojaPar)),
               K(fracTex(fProd(frac(det ? 6 : 2, 1), pHojaPar)))],
             ['Acaba en l\'urna', det ? String(3 * k) : String(k), K(fracTex(pHojaImp)),
               K(fracTex(fProd(frac(det ? 3 * k : k, 1), pHojaImp)))],
@@ -2053,8 +2054,8 @@
                    K(fracTex(pHojaPar)) + ', així que aquí (i només aquí) podries aplicar la regla de Laplace ' +
                    'sobre les ' + nRes + ' fulles. Cambia ' + K('k') + ' i la coincidència desapareix.')
             : S.mal('<b>Les fulles no són equiprobables.</b> Unes valen ' + fracTxt(pHojaPar) + ' i unes altres ' +
-                    fracTxt(pHojaImp) + '. Si comptés «casos favorables entre ' + nRes + '" obtindries un ' +
-                    'resultat <b>fals</b>: la regla de Laplace exigeix equiprobabilidad i aquí no n\'hi ha.')) +
+                    fracTxt(pHojaImp) + '. Si comptessis «casos favorables entre ' + nRes + '» obtindries un ' +
+                    'resultat <b>fals</b>: la regla de Laplace exigeix equiprobabilitat i aquí no n\'hi ha.')) +
           '<div class="mx-info"><b>L\'error clàssic i el seu antídot.</b>' +
           pasos([
             'Error: escriure l\'espai mostral, comptar els elements i dividir. Només val si els elements ' +
@@ -2064,11 +2065,11 @@
             'Comprovació: la suma de totes les fulles ha de donar 1, i l\'arbre t\'ho confirma al peu.'
           ]) + '</div>' +
           nota('<b>Per què les dues versions donen el mateix.</b> En la versió agrupada ajuntem les tres cares ' +
-               'pareixes en una sola branca de probabilitat 3/6, perquè les tres obren exactament la mateixa segona ' +
+               'parelles en una sola branca de probabilitat 3/6, perquè les tres obren exactament la mateixa segona ' +
                'etapa. Agrupar branques equivalents és legítim i estalvia la meitat del dibuix: el que no és ' +
                'legítim és agrupar branques que obren experiments diferents.') +
-          aviso('<b>Prova això.</b> Pon ' + K('k = 2') + ' amb les 6 cares visibles: l\'arbre té 12 fulles ' +
-                'iguals de 1/12 i Laplace funciona. Pon ' + K('k = 5') + ': hi ha fulles de 1/12 i fulles de 1/30, ' +
+          aviso('<b>Prova això.</b> Posa ' + K('k = 2') + ' amb les 6 cares visibles: l\'arbre té 12 fulles ' +
+                'iguals de 1/12 i Laplace funciona. Posa ' + K('k = 5') + ': hi ha fulles de 1/12 i fulles de 1/30, ' +
                 'i qualsevol recompte «a pèl» falla.');
       });
   };
@@ -2079,15 +2080,15 @@
   R.fermatRoberval = function (node) {
     shell(node,
       'La paradoxa de les partides que no es juguen',
-      'Dos jugadors necessiten una victòria més. S\'acorda jugar <b>com a màxim dues partides</b> i guanya qui ' +
-      'venci alguna. Una forma de comptar diu 3/4 i l\'altra diu 2/3, i les dues semblen raonables. ' +
+      'Al jugador 1 li n\'hi ha prou amb una victòria i el jugador 2 en necessita dues. Es juguen <b>com a màxim dues partides</b>: el jugador 1 guanya ' +
+      'si en venç alguna. Una forma de comptar diu 3/4 i l\'altra diu 2/3, i totes dues semblen raonables. ' +
       'Tria la versió i mira l\'arbre: només una de les dues respecta l\'equiprobabilitat. ' +
-      'Podeu canviar la probabilitat que el primer jugador guanyi una partida solta ' +
+      'Pots canviar la probabilitat que el primer jugador guanyi una partida solta ' +
       '(<code>1/2</code>, <code>0,5</code>, <code>60%</code>).',
       [
         { id: 'ver', label: 'Versió', type: 'select', value: 'comparar', options: [
           { value: 'completo', label: 'Es juguen sempre les dues partides' },
-          { value: 'truncado', label: 'Es para quan algú guanya' },
+          { value: 'truncado', label: 'S\'atura quan algú guanya' },
           { value: 'comparar', label: 'Compara les dues versions' }
         ] },
         { id: 'p', label: 'Probabilitat que guanyi el jugador 1 una partida', type: 'text', value: '1/2' },
@@ -2111,20 +2112,20 @@
         var pPierde = fProd(q, q);
 
         var raizC = { lab: '', hijos: [
-          { lab: 'gana 1', p: p, color: COL.verde, hijos: [
-            { lab: 'gana 1', p: p, color: COL.verde, camino: 'GG' },
-            { lab: 'gana 2', p: q, color: COL.rojo, camino: 'GP' }
+          { lab: 'guanya 1', p: p, color: COL.verde, hijos: [
+            { lab: 'guanya 1', p: p, color: COL.verde, camino: 'GG' },
+            { lab: 'guanya 2', p: q, color: COL.rojo, camino: 'GP' }
           ] },
-          { lab: 'gana 2', p: q, color: COL.rojo, hijos: [
-            { lab: 'gana 1', p: p, color: COL.verde, camino: 'PG' },
-            { lab: 'gana 2', p: q, color: COL.rojo, camino: 'PP' }
+          { lab: 'guanya 2', p: q, color: COL.rojo, hijos: [
+            { lab: 'guanya 1', p: p, color: COL.verde, camino: 'PG' },
+            { lab: 'guanya 2', p: q, color: COL.rojo, camino: 'PP' }
           ] }
         ] };
         var raizT = { lab: '', hijos: [
-          { lab: 'gana 1', p: p, color: COL.verde, camino: 'G (es per a)' },
-          { lab: 'gana 2', p: q, color: COL.rojo, hijos: [
-            { lab: 'gana 1', p: p, color: COL.verde, camino: 'PG' },
-            { lab: 'gana 2', p: q, color: COL.rojo, camino: 'PP' }
+          { lab: 'guanya 1', p: p, color: COL.verde, camino: 'G (s\'atura)' },
+          { lab: 'guanya 2', p: q, color: COL.rojo, hijos: [
+            { lab: 'guanya 1', p: p, color: COL.verde, camino: 'PG' },
+            { lab: 'guanya 2', p: q, color: COL.rojo, camino: 'PP' }
           ] }
         ] };
 
@@ -2146,7 +2147,7 @@
           ['PP', K(fracTex(pPierde)), nc(fVal(pPierde), 4), insignia('no', 'no')]
         ]);
         var tabT = tabla(['Resultat', 'Probabilitat real', 'Valor', 'Si es comptés equiprobable'], [
-          ['G (es per a)', K(fracTex(p)), nc(fVal(p), 4), K('\\tfrac{1}{3}')],
+          ['G (s\'atura)', K(fracTex(p)), nc(fVal(p), 4), K('\\tfrac{1}{3}')],
           ['PG', K(fracTex(fProd(q, p))), nc(fVal(fProd(q, p)), 4), K('\\tfrac{1}{3}')],
           ['PP', K(fracTex(pPierde)), nc(fVal(pPierde), 4), K('\\tfrac{1}{3}')]
         ]);
@@ -2154,8 +2155,8 @@
         var out = '';
         if (v.ver === 'completo' || v.ver === 'comparar') {
           out += '<div class="mx-info"><b>Versió completa.</b> L\'espai mostral és ' +
-            K('E = \\{GG,\\; GP,\\; PG,\\; PP\\}') + ' i el jugador 1 gana en els tres primers casos:' +
-            KD('P(\\text{gana el 1}) = ' + fracTex(fProd(p, p)) + ' + ' + fracTex(fProd(p, q)) + ' + ' +
+            K('E = \\{GG,\\; GP,\\; PG,\\; PP\\}') + ' i el jugador 1 guanya en els tres primers casos:' +
+            KD('P(\\text{guanya el jugador 1}) = ' + fracTex(fProd(p, p)) + ' + ' + fracTex(fProd(p, q)) + ' + ' +
                fracTex(fProd(q, p)) + ' = ' + fracFull(pGana)) + '</div>' + figC + tabC;
         }
         if (v.ver === 'truncado' || v.ver === 'comparar') {
@@ -2178,7 +2179,7 @@
         out += '<div class="mx-info"><b>La moralitat, en tres passos.</b>' +
           pasos([
             'Abans d\'explicar, <b>defineix l\'experiment complet</b>: quantes etapes hi ha i quan es para.',
-            'No podes branques per a «estalviar»: en truncar, les fulles que queden deixen de tenir el mateix pes.',
+            'No podis branques per a «estalviar»: en truncar, les fulles que queden deixen de tenir el mateix pes.',
             'Si dubtes, pondera: multiplica per les probabilitats de cada branca i suma. El resultat és ' +
               'mateix amb qualsevol arbre ben ponderat, i això és exactament la garantia que busquem.'
           ]) + '</div>' +
@@ -2204,17 +2205,17 @@
       p: 'Hi ha dos camins favorables (vermell-negre i negre-vermell) i se sumen. Sense devolució, el denominador de ' +
          'la segona etapa és 7.' },
     { e: 'La mateixa urna de 3 vermelles i 5 negres, però ara amb devolució. ' +
-         'Proveïbilitat que les dues boles siguin de diferent color?',
+         'Probabilitat que les dues boles siguin de diferent color?',
       r: function () { return fSuma(fProd(frac(3, 8), frac(5, 8)), fProd(frac(5, 8), frac(3, 8))); },
       f: '\\tfrac{3}{8} \\cdot \\tfrac{5}{8} + \\tfrac{5}{8} \\cdot \\tfrac{3}{8}',
       p: 'Amb devolució les dues etapes són independents: el denominador torna a ser 8.' },
-    { e: 'En un calaix hi ha 4 mitjons negres i 6 blaus. Cotges dos sense mirar. ' +
+    { e: 'En un calaix hi ha 4 mitjons negres i 6 blaus. N\'agafes dos sense mirar. ' +
          'Probabilitat que formin parella, és a dir, que siguin del mateix color?',
       r: function () { return fSuma(fProd(frac(4, 10), frac(3, 9)), fProd(frac(6, 10), frac(5, 9))); },
       f: '\\tfrac{4}{10} \\cdot \\tfrac{3}{9} + \\tfrac{6}{10} \\cdot \\tfrac{5}{9}',
-      p: 'Dos camins: negre-negre i blau-blau. En agafar el primer ja no ho retornes.' },
+      p: 'Dos camins: negre-negre i blau-blau. En agafar el primer ja no el retornes.' },
     { e: 'Es llança una moneda: amb cara s\'extreu una bola d\'una urna amb 3 blanques i 2 negres, ' +
-         'i amb creu d\'una altra urna amb 4 blanques i 1 negra. Proveïbilitat d\'obtenir bola blanca?',
+         'i amb creu d\'una altra urna amb 4 blanques i 1 negra. Probabilitat d\'obtenir bola blanca?',
       r: function () { return fSuma(fProd(frac(1, 2), frac(3, 5)), fProd(frac(1, 2), frac(4, 5))); },
       f: '\\tfrac{1}{2} \\cdot \\tfrac{3}{5} + \\tfrac{1}{2} \\cdot \\tfrac{4}{5}',
       p: 'La primera etapa tria l\'urna i la segona extreu la bola. Se sumen els dos camins que acaben en blanca.' },
@@ -2222,7 +2223,7 @@
          'Es tria una a l\'atzar amb una moneda i s\'extreu una bola. Probabilitat que sigui negra?',
       r: function () { return fSuma(fProd(frac(1, 2), frac(12, 14)), fProd(frac(1, 2), frac(10, 13))); },
       f: '\\tfrac{1}{2} \\cdot \\tfrac{12}{14} + \\tfrac{1}{2} \\cdot \\tfrac{10}{13}',
-      p: 'Cura amb els totals: 14 boles en la primera urna i 13 en la segona.' },
+      p: 'Compte amb els totals: 14 boles a la primera urna i 13 a la segona.' },
     { e: 'D\'una baralla espanyola de 40 cartes s\'extreuen dues cartes sense reemplaçament. ' +
          'Probabilitat que les dues siguin figures (hi ha 12 figures)?',
       r: function () { return fProd(frac(12, 40), frac(11, 39)); },
@@ -2239,21 +2240,21 @@
         return fSuma(fProd(frac(1, 40), frac(9, 39)), fProd(frac(3, 40), frac(10, 39)));
       },
       f: '\\tfrac{1}{40} \\cdot \\tfrac{9}{39} + \\tfrac{3}{40} \\cdot \\tfrac{10}{39}',
-      p: 'Separa segons si l\'as era l\'as d\'or (1 carta) o no (3 cartes): els ors que queden canvien.' },
+      p: 'Separa segons si l\'as era l\'as d\'ors (1 carta) o no (3 cartes): els ors que queden canvien.' },
     { e: 'Una urna té 2 boles blanques i 2 blaves. S\'extreuen dues boles sense devolució. ' +
          'Probabilitat que les dues siguin blanques?',
       r: function () { return fProd(frac(2, 4), frac(1, 3)); },
       f: '\\tfrac{2}{4} \\cdot \\tfrac{1}{3}',
       p: 'Després de treure una blanca només queda una blanca entre 3 boles.' },
     { e: 'Urna amb 3 boles vermelles i 3 blaves. S\'extreuen tres boles sense devolució. ' +
-         'Proveïbilitat que les tres siguin del mateix color?',
+         'Probabilitat que les tres siguin del mateix color?',
       r: function () {
         var t = fProd(fProd(frac(3, 6), frac(2, 5)), frac(1, 4));
         return fSuma(t, t);
       },
       f: '2 \\cdot \\tfrac{3}{6} \\cdot \\tfrac{2}{5} \\cdot \\tfrac{1}{4}',
       p: 'Dos camins complets: vermell-vermell-vermell i blau-blau-blau, i cadascun multiplica tres fraccions.' },
-    { e: 'Es llança un dau i després una moneda. Proveïbilitat d\'obtenir número parell i cara?',
+    { e: 'Es llança un dau i després una moneda. Probabilitat d\'obtenir número parell i cara?',
       r: function () { return fProd(frac(3, 6), frac(1, 2)); },
       f: '\\tfrac{3}{6} \\cdot \\tfrac{1}{2}',
       p: 'Les dues etapes són independents: es multipliquen al llarg del camí.' },
@@ -2262,13 +2263,13 @@
       r: function () { return fResta(fSuma(frac(4, 10), frac(2, 10)), frac(1, 10)); },
       f: 'P(A) + P(B) - P(A \\cap B) = \\tfrac{4}{10} + \\tfrac{2}{10} - \\tfrac{1}{10}',
       p: 'A = {0, 3, 6, 9} i B = {8, 9}. El 9 està en els dos, així que cal restar-ho una vegada.' },
-    { e: 'Es llança un dau. Sigui A = «surt parell» i B = «salt major que 4». ' +
+    { e: 'Es llança un dau. Sigui A = «surt parell» i B = «surt major que 4». ' +
          'Quant val P((A unió B) complementari)?',
       r: function () { return frac(2, 6); },
       f: 'P\\big((A \\cup B)\\,\\!\'\\big) = 1 - P(A \\cup B) = 1 - \\tfrac{4}{6}',
-      p: 'A = {2, 4, 6} i B = {5, 6}, després A unió B = {2, 4, 5, 6}. Fora queden l\'1 i el 3.' },
-    { e: 'Dos jugadors necessiten una victòria i acorden jugar com a màxim dues partides, amb ' +
-         'força els dos. Probabilitat que guanyi el primer?',
+      p: 'A = {2, 4, 6} i B = {5, 6}, per tant A unió B = {2, 4, 5, 6}. Fora queden l\'1 i el 3.' },
+    { e: 'Al jugador A li n\'hi ha prou amb una victòria i el jugador B en necessita dues; juguen com a màxim dues partides i ' +
+         'tenen la mateixa força. Quina és la probabilitat que guanyi A?',
       r: function () { return fSuma(frac(1, 2), fProd(frac(1, 2), frac(1, 2))); },
       f: '\\tfrac{1}{2} + \\tfrac{1}{2} \\cdot \\tfrac{1}{2}',
       p: 'Guanya en la primera partida, o perd la primera i guanya la segona. No és 2/3: les tres branques del ' +
@@ -2298,13 +2299,13 @@
       n.innerHTML =
         '<h4 class="mx-title">Applet · Entrenador de problemes de probabilitat</h4>' +
         '<div class="mx-instr">' + BANCO.length + ' problemes del tema, en ordre aleatori. ' +
-        'Escriu el vostre resultat com a <b>fracció</b>, com <b>decimal amb coma</b> o <b>percentatge</b>: ' +
+        'Escriu el teu resultat com a <b>fracció</b>, com a <b>decimal amb coma</b> o com a <b>percentatge</b>: ' +
         '<code>15/28</code>, <code>0,5357</code>, <code>53,57%</code>. S\'admet qualsevol fracció ' +
-        'equivalent, així que no fa falta simplificar. Si t\'equivoquen veuràs la fórmula correcta i la pista.</div>' +
+        'equivalent, així que no cal simplificar. Si t\'equivoques veuràs la fórmula correcta i la pista.</div>' +
         '<div class="ap-kvs">' + marcador() + '</div>' +
         '<div class="ap-enun">' + esc(c.e) + '</div>' +
         '<div class="mx-inputs">' +
-          '<label class="mx-field"><span>La resposta (fracció, decimal o percentatge)</span>' +
+          '<label class="mx-field"><span>La teva resposta (fracció, decimal o percentatge)</span>' +
             '<input class="mx-in" type="text" id="entResp" value="' + esc(ultima) + '"></label>' +
         '</div>' +
         '<div class="ap-btns">' +
@@ -2316,13 +2317,13 @@
 
       var out = n.querySelector('.mx-out');
       var inp = n.querySelector('#entResp');
-      out.innerHTML = '<div class="mx-info">Dibuixa l\'arbre al vostre quadern, calcula i escriu el resultat a dalt.</div>';
+      out.innerHTML = '<div class="mx-info">Dibuixa l\'arbre al teu quadern, calcula i escriu el resultat a dalt.</div>';
 
       n.querySelector('[data-a="comp"]').addEventListener('click', function () {
         var correcto = c.r();
         var dada;
         try {
-          dada = leeProb(inp.value, 'La vostra resposta');
+          dada = leeProb(inp.value, 'La teva resposta');
         } catch (err) {
           out.innerHTML = '<div class="mx-bad ap-err">' + esc(err.message) +
             ' Escriu una probabilitat entre 0 i 1, per exemple 15/28, 0,5357 o 53,57%.</div>';

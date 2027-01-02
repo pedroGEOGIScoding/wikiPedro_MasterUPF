@@ -57,7 +57,7 @@ L'entrenador et proposa exercicis complets i comprova les vostres respostes al v
 
 ## Problema resolt tipus examen: pintura
 
-En un assaig industrial es mesura la concentració de dissolvent $X$ (en g/l) i el temps d'assecat $Y$ (en minuts):
+En un assaig industrial es mesura la concentració de dissolvent $X$ (en g/l) i el temps d'assecatge $Y$ (en minuts):
 
 | $x_i$ | $5$ | $10$ | $20$ | $30$ |
 |---|---|---|---|---|
@@ -65,9 +65,9 @@ En un assaig industrial es mesura la concentració de dissolvent $X$ (en g/l) i 
 
 **a)** Calcula les mitjanes marginals, la covariància, el coeficient de correlació i les dues rectes de regressió.
 
-**b)** Estima el temps d'assecat per a $X = 25$ g/l i indica si és interpolació o extrapolació.
+**b)** Estima el temps d'assecatge per a $X = 25$ g/l i indica si és interpolació o extrapolació.
 
-**c)** Estima la concentració necessària perquè el temps d'assecat sigui $Y = 17{,}8$ min.
+**c)** Estima la concentració necessària perquè el temps d'assecatge sigui $Y = 17{,}8$ min.
 
 **Solució.**
 
@@ -93,7 +93,7 @@ $$
 \hat{y}(25) = 0{,}1153\cdot 25 + 15{,}63 \approx 18{,}51\ \text{min}.
 $$
 
-Com $25 \in [5, 30]$, es tracta de **interpolació**: el valor estimat és fiable.
+Com $25 \in [5, 30]$, es tracta d'**interpolació**: el valor estimat és fiable.
 
 **c)** Ara volem estimar $X$ conegut $Y$, de manera que utilitzem $X|Y$:
 
@@ -124,7 +124,7 @@ Reprenguem la taula de doble entrada del tema:
 
 **Solució.**
 
-Summem els totals marginals:
+Sumem els totals marginals:
 
 - Columnes ($X$): $14, 18, 18$.
 - Files ($Y$): $8, 14, 15, 13$.
@@ -167,22 +167,22 @@ $$
 \sigma_X \approx 1{,}59,\quad \sigma_Y \approx 2{,}06,\qquad r = \dfrac{1{,}87}{1{,}59\cdot 2{,}06} \approx 0{,}57,\qquad r^2 \approx 0{,}32.
 $$
 
-Correlació **positiva moderada**: hi ha una relació directa entre hores d'estudi i nota, encara que un $32\ \%$ de la variabilitat de la nota s'explica linealment per les hores.
+Correlació **positiva moderada**: hi ha una relació directa entre hores d'estudi i nota, encara que només un $32\ \%$ de la variabilitat de la nota s'explica linealment per les hores.
 
 **d)** Recta $Y|X$:
 
 $$
-b_{YX} = \dfrac{1{,}87}{2{,}53} \approx 0{,}738,\qquad a_{YX} = 7{,}32 - 0{,}738\cdot 4{,}16 \approx 4{,}25.
+b_{YX} = \dfrac{1{,}87}{2{,}53} \approx 0{,}737,\qquad a_{YX} = 7{,}32 - 0{,}737\cdot 4{,}16 \approx 4{,}25.
 $$
 
 $$
-\hat{y} = 0{,}738\, x + 4{,}25.
+\hat{y} = 0{,}737\, x + 4{,}25.
 $$
 
 Per a $X = 5$:
 
 $$
-\hat{y}(5) = 0{,}738\cdot 5 + 4{,}25 = 7{,}94.
+\hat{y}(5) = 0{,}737\cdot 5 + 4{,}25 = 7{,}94.
 $$
 
 Com $5$ està dins de l'interval observat, és una interpolació; s'estimaria una nota mitjana propera a $8$.
@@ -240,14 +240,28 @@ c. Considera després si una paràbola $y = a + bx + cx^2$ millora l'ajust. Inte
 
 a. «Els països amb més televisors per habitant tenen major esperança de vida.»
 b. «Els estudiants que desdejunen treuen millors notes.»
-c. «Quants més gelats es venen, més ofegaments es produeixen.»
+c. «Com més gelats es venen, més ofegaments es produeixen.»
+
+::: {.callout-tip collapse="true"}
+## Solucions
+
+**1.** $\bar{x}=6{,}5$, $\bar{y}=16{,}5$, $\sigma_X=1{,}5$, $\sigma_Y\approx 7{,}54$, $\sigma_{XY}=-10{,}65$, $r\approx -0{,}94$, $r^2\approx 0{,}89$: associació lineal inversa i forta (com més son, menys retard). Rectes: $Y|X:\ \hat{y}=47{,}27-4{,}733\,x$ i $X|Y:\ \hat{x}=9{,}59-0{,}187\,y$. Per a $x=6{,}5$, que és la mitjana, $\hat{y}=16{,}5$ minuts.
+
+**2.** Totals de fila: $4, 8, 9, 9$; totals de columna: $10, 10, 10$; $N=30$. $\bar{x}=3$ persones, $\bar{y}\approx 376{,}67$ €, $\sigma_X^2\approx 0{,}667$, $\sigma_Y^2\approx 10\,455{,}6$, $\sigma_{XY}\approx 46{,}67$, $r\approx 0{,}56$: relació directa moderada. Recta $Y|X:\ \hat{y}=166{,}67+70\,x$; per tant, $\hat{y}(5)\approx 516{,}67$ €. És una **extrapolació** (les dades van de 2 a 4 persones).
+
+**3.** El sistema format per les dues rectes dona $(\bar{x},\bar{y})=(6{,}4;\ 6{,}8)$. $r^2=0{,}75\cdot 0{,}5=0{,}375$ i $r\approx +0{,}61$: associació directa.
+
+**4.** El núvol baixa cada vegada més a poc a poc (forma corba). Recta: $\hat{y}=106-1{,}68\,x$, amb $r\approx -0{,}97$ i $r^2\approx 0{,}93$. Paràbola: $\hat{y}\approx 158-4{,}65\,x+0{,}0371\,x^2$, que explica aproximadament el $99{,}8\ \%$ de la variabilitat: l'ajust millora clarament.
+
+**5.** a) La riquesa del país: permet tenir més televisors i també millor sanitat i alimentació. b) L'entorn familiar (nivell socioeconòmic, horaris, descans): influeix tant a esmorzar com en les notes. c) La temperatura: a l'estiu es venen més gelats i es banya més gent, cosa que augmenta els ofegaments.
+:::
 
 ## Autoavaluació final
 
 Sense mirar la teoria, respon a aquestes preguntes ràpides:
 
 - En què es diferencien la fórmula conceptual i la fórmula operativa de la covariància?
-- Podeu $r$ valer $-1{,}2$? Y $0$? Què significa cada cas?
+- Pot $r$ valer $-1{,}2$? I $0$? Què significa cada cas?
 - Per què les dues rectes de regressió es tallen en $(\bar{x}, \bar{y})$?
 - Quina és la diferència entre interpolar i extrapolar?
 - Què distingeix una correlació **forta** d'una **causal**?

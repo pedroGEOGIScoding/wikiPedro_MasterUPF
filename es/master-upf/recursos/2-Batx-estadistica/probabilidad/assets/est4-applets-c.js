@@ -1143,7 +1143,7 @@
             apply: function (c) { c.pesos.value = '1, 1, 1, 1, 1, 1'; c.suc.value = 'par'; } },
           { label: 'P(6) = 0,25 y el resto igual',
             apply: function (c) { c.pesos.value = '15, 15, 15, 15, 15, 25'; c.suc.value = 'par'; } },
-          { label: 'P(par) = 0,6 reparto uniforme',
+          { label: 'Pares más pesados: P(par) = 0,6',
             apply: function (c) { c.pesos.value = '4, 6, 4, 6, 4, 6'; c.suc.value = 'd23'; } },
           { label: 'Cargado hacia el seis',
             apply: function (c) { c.pesos.value = '1, 1, 1, 1, 1, 5'; c.suc.value = 'seis'; } },
@@ -1197,11 +1197,14 @@
         });
 
         var difer = fResta(pA, pLap);
+        var absDif = fVal(difer) < 0 ? fResta(frac(0, 1), difer) : difer;
         var veredicto = eq
           ? bien('Los seis pesos son iguales, así que este dado <b>no está cargado</b>: coincide con Laplace.')
-          : mal('<b>Este dado está cargado.</b> Aplicar Laplace daría ' + K(fracTex(pLap)) +
-                ' y el valor correcto es ' + K(fracTex(pA)) + ': un error de ' +
-                K(fracTex(difer) + ' \\approx ' + kf(Math.abs(fVal(difer)), 4)) + '.');
+          : mal('<b>Este dado está cargado.</b> Las seis caras no son equiprobables, así que no se puede aplicar Laplace. ' +
+                (fVal(difer) === 0
+                  ? 'En este suceso concreto Laplace acierta por casualidad (' + K(fracTex(pA)) + '), pero el razonamiento no es válido.'
+                  : 'Aplicarlo daría ' + K(fracTex(pLap)) + ' y el valor correcto es ' + K(fracTex(pA)) + ': un error de ' +
+                    K(fracTex(absDif) + ' \\approx ' + kf(fVal(absDif), 4)) + ' en valor absoluto.'));
 
         return fig + tabla(['Cara', 'Peso', 'Probabilidad real', 'Decimal', 'Si fuera legal'], filas) +
           '<div class="mx-info"><b>Cálculo del suceso.</b> Los sucesos elementales son incompatibles, así que ' +
@@ -2076,8 +2079,15 @@
             apply: function (c) { c.pa.value = '0,3'; c.pb.value = '0,45'; c.modo.value = 'int'; c.p3.value = '0'; } }
         ] }
       ],
-      function (v) {
+      function (v, ctl, extra) {
         var pA = leeP(v.pa, 'P(A)'), pB = leeP(v.pb, 'P(B)');
+        /* Si solo cambia el desplegable, se traduce el tercer dato: P(A∪B) = P(A) + P(B) − P(A∩B) */
+        var ant = extra.ant;
+        if (ant && ant.modo !== v.modo && ant.p3 === v.p3 && ant.pa === v.pa && ant.pb === v.pb) {
+          var otro = fResta(fSuma(pA, pB), leeP(v.p3, 'P'));
+          if (fVal(otro) >= 0 && fVal(otro) <= 1) v.p3 = ctl.p3.value = pTxt(otro);
+        }
+        extra.ant = { modo: v.modo, p3: v.p3, pa: v.pa, pb: v.pb };
         var dato = leeP(v.p3, 'El tercer dato');
         var pI, pU;
         if (v.modo === 'int') {
@@ -2310,7 +2320,7 @@
         { id: 'foco', label: 'Consecuencia destacada', type: 'select', value: 'todas', options: [
           { value: 'todas', label: 'Todas: solo la tabla resumen' },
           { value: 'contrario', label: 'Suceso contrario' },
-          { value: 'monotonia', label: 'Monotonía: si A esta dentro de B' },
+          { value: 'monotonia', label: 'Monotonía: si A está dentro de B' },
           { value: 'diferencia', label: 'Diferencia: P(A - B)' },
           { value: 'morgan', label: 'De Morgan probabilístico' }
         ] },

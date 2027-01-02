@@ -60,7 +60,7 @@
   /* coma decimal dentro de KaTeX: 0{,}25 evita separación tipográfica */
   function kf(x, d) { return fmt(x, d).replace('.', '{,}'); }
   /* porcentaje legible */
-  function pct(x, d) { return nc(100 * x, d === undefined ? 2 : d) + ' %'; }
+  function pct(x, d) { return nc(100 * x, d === undefined ? 2 : d) + '\u00a0%'; }
 
   function tex(root) {
     if (!window.katex) return;
@@ -245,7 +245,7 @@
     if (!Number.isFinite(x) || !Number.isInteger(x))
       throw Error((nombre || 'El valor') + ' ha de ser un nombre enter.');
     if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser almenys ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquesta miniaplicació.');
+    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquest applet.');
     return x;
   }
   function numero(v, min, max, nombre) {
@@ -322,12 +322,12 @@
      ------------------------------------------------------------------ */
   function evalua(expr, sets, E) {
     var s = String(expr || '').trim();
-    if (!s) throw Error('Escriu una expressió, per exemple A o B, A n B\' o (A o B)\'.');
+    if (!s) throw Error('Escriu una expressió, per exemple A u B, A n B\' o (A u B)\'.');
     var i = 0;
     var src = s
       .replace(/\u222A/g, 'u').replace(/\u222B/g, 'n').replace(/\u2229/g, 'n')
       .replace(/\u2216/g, '-').replace(/\u0394/g, '^').replace(/\u2206/g, '^')
-      .replace(/\bno\s*/gi, '')                     /* "no A" se marca abajo */
+      .replace(/\bnot?\b\s*|\bnot?(?=[A-E(])/gi, '~')  /* "no A" = contrario de A */
       .replace(/\s+/g, '');
 
     function peek() { return src.charAt(i); }
@@ -343,6 +343,7 @@
       }
     }
     function atomo() {
+      if (eat('~')) return Co(E, atomo());
       if (eat('(')) {
         var v = expresion();
         if (!eat(')')) throw Error('Falta un parèntesi de tancament en l\'expressió.');
@@ -356,7 +357,7 @@
         if (!sets[nom]) throw Error('No sé què és el succés ' + nom + '. Defineix A, B (i C si ho uses).');
         return postfijos(sets[nom].slice());
       }
-      throw Error('No entenc el símbol «' + ch + '». Usa A, B, C, u (unió), n (intersecció),  (contrari), - (diferencia) i parèntesi.');
+      throw Error('No entenc el símbol «' + ch + '». Usa A, B, C, u (unió), n (intersecció), ′ (contrari), - (diferència) i parèntesis.');
     }
     function expresion() {
       var v = atomo();
@@ -1062,73 +1063,47 @@
      Cada barra mide prior*cond; su etiqueta es la probabilidad a
      posteriori, es decir, la parte del total que le corresponde.
      ------------------------------------------------------------------ */
+  /* Fila de una barra en HTML: el texto no se encoge con la pantalla y
+     se lee igual en el móvil que en el ordenador */
+  function filaBarra(lab, etq, pctAncho, col, nota) {
+    return '<div class="ap-bar-fila"><div class="ap-bar-cab"><span>' + esc(lab) + '</span>' +
+      '<span style="color:' + col + '">' + esc(etq) + '</span></div>' +
+      '<div class="ap-bar-pista"><div class="ap-bar" style="width:' + Math.max(0.6, Math.min(100, pctAncho)).toFixed(2) +
+      '%;background:' + col + '"></div></div>' +
+      (nota ? '<div class="ap-bar-nota">' + esc(nota) + '</div>' : '') + '</div>';
+  }
+  function cajaBarras(cuerpo, label, cap) {
+    return '<div class="ap-fig"><div class="ap-barras" role="group" aria-label="' + esc(label) + '">' + cuerpo +
+      '</div>' + (cap ? '<p class="ap-figcap">' + cap + '</p>' : '') + '</div>';
+  }
+
   function barrasBayes(spec) {
     spec = spec || {};
     var cs = spec.causas || [], efecto = spec.efecto || 'B';
     var apo = cs.map(function (c) { return fProd(c.prior, c.cond); });
     var total = apo.reduce(function (a, p) { return fSuma(a, p); }, frac(0, 1));
-    var filaH = 92, H = 90 + cs.length * filaH + 66;
-    var ancho = 560, x0 = 230;
-    cs.forEach(function (c) { x0 = Math.max(x0, anchoTxt(c.lab, 21) + 30); });
-    /* el lienzo se ensancha hasta que quepa la etiqueta más larga: así
-       ningún texto queda cortado por el borde del SVG */
-    var largo = 0;
-    cs.forEach(function (c, i) {
-      var post = fIgual(total, frac(0, 1)) ? frac(0, 1) : fDiv(apo[i], total);
-      largo = Math.max(largo,
-        fracTxt(apo[i]).length * 11,
-        ('a posteriori ' + fracTxt(post) + ' = ' + pct(fVal(post), 1)).length * 9);
-    });
-    var W = Math.max(1000, x0 + ancho + 24 + largo + 16);
-    var body = txt(x0 - 12, 44, 'Aportació de cada causa ' + esc(efecto),
-      { size: 20, weight: 700, anchor: 'start', fill: COL.texto });
     var paleta = [COL.azul, COL.naranja, COL.morado, COL.teal, COL.verde, COL.rojo];
     var maxV = 0;
     apo.forEach(function (p) { maxV = Math.max(maxV, fVal(p)); });
     if (maxV <= 0) maxV = 1;
-
+    var h = '<div class="ap-bar-titulo">' + esc('Aportació de cada causa ' + efecto) + '</div>';
     cs.forEach(function (c, i) {
-      var y = 76 + i * filaH;
-      var v = fVal(apo[i]);
-      var w = Math.max(4, ancho * v / maxV);
-      var col = c.color || paleta[i % paleta.length];
-      body += txt(x0 - 18, y + 34, esc(c.lab), { size: 21, weight: 700, anchor: 'end', fill: COL.texto });
-      body += rect(x0, y, w, 50, col, 'none', { r: 6, op: 0.9 });
-      body += rect(x0, y, ancho, 50, 'none', COL.guia, { r: 6, sw: 1 });
-      body += txt(x0 + w + 14, y + 22, fracTxt(apo[i]),
-        { size: 19, weight: 700, anchor: 'start', fill: col });
       var post = fIgual(total, frac(0, 1)) ? frac(0, 1) : fDiv(apo[i], total);
-      body += txt(x0 + w + 14, y + 44, 'a posteriori ' + fracTxt(post) + ' = ' + pct(fVal(post), 1),
-        { size: 17, weight: 600, anchor: 'start', fill: COL.gris });
+      h += filaBarra(c.lab, fracTxt(apo[i]), 100 * fVal(apo[i]) / maxV, c.color || paleta[i % paleta.length],
+        'a posteriori ' + fracTxt(post) + ' = ' + pct(fVal(post), 1));
     });
-    var yF = 76 + cs.length * filaH + 18;
-    body += line(x0, yF - 8, x0 + ancho, yF - 8, COL.guia, 1.4);
-    body += txt(x0 - 18, yF + 22, 'P(' + esc(efecto) + ')',
-      { size: 21, weight: 700, anchor: 'end', fill: COL.verde });
-    body += txt(x0, yF + 22, fracTxt(total) + '  =  ' + nc(fVal(total), 4) + '  =  ' + pct(fVal(total), 2),
-      { size: 20, weight: 700, anchor: 'start', fill: COL.verde });
-    return svgWrap(body, W, H, 'Aportació de cada causa', spec.cap);
+    h += '<div class="ap-bar-total">P(' + esc(efecto) + ') = ' + esc(fracTxt(total)) + ' = ' + nc(fVal(total), 4) +
+      ' = ' + pct(fVal(total), 2) + '</div>';
+    return cajaBarras(h, 'Aportació de cada causa', spec.cap);
   }
 
   /* --- barras horizontales genéricas --------------------------------
      spec = { items:[{lab, valor, color, nota}], max, unidad, cap, label }
+     Rótulo y valor encima de cada barra y la nota debajo.
      ------------------------------------------------------------------ */
   function barras(spec) {
     spec = spec || {};
     var it = spec.items || [];
-    var filaH = 74, H = 46 + it.length * filaH + 26;
-    var ancho = 600, x0 = 210;
-    /* margen izquierdo a medida del rótulo más largo: con etiquetas de
-       más de ~15 caracteres se salían por la izquierda del lienzo */
-    it.forEach(function (o) { x0 = Math.max(x0, anchoTxt(o.lab, 21) + 30); });
-    /* lienzo ancho a medida de la etiqueta más larga, para que las notas
-       de la derecha no se corten */
-    var largo = 0;
-    it.forEach(function (o) {
-      var etq = (o.txt !== undefined) ? String(o.txt) : (nc(Number(o.valor) || 0, 4) + (spec.unidad ? ' ' + spec.unidad : ''));
-      largo = Math.max(largo, etq.length * 12, (o.nota ? String(o.nota).length * 9 : 0));
-    });
-    var W = Math.max(1000, x0 + ancho + 24 + largo + 16);
     var maxV = spec.max;
     if (maxV === undefined) {
       maxV = 0;
@@ -1136,24 +1111,12 @@
     }
     if (!(maxV > 0)) maxV = 1;
     var paleta = [COL.azul, COL.naranja, COL.morado, COL.teal, COL.verde, COL.rojo];
-    var body = '';
-    it.forEach(function (o, i) {
-      var y = 30 + i * filaH;
+    var h = it.map(function (o, i) {
       var v = Number(o.valor) || 0;
-      var w = Math.max(3, ancho * v / maxV);
-      var col = o.color || paleta[i % paleta.length];
-      body += txt(x0 - 18, y + 32, esc(o.lab), { size: 21, weight: 700, anchor: 'end', fill: COL.texto });
-      body += rect(x0, y, ancho, 46, '#f4f7f9', COL.guia, { r: 6, sw: 1 });
-      body += rect(x0, y, w, 46, col, 'none', { r: 6, op: 0.92 });
-      var etq = (o.txt !== undefined) ? o.txt : nc(v, 4) + (spec.unidad ? ' ' + spec.unidad : '');
-      body += txt(x0 + ancho + 16, y + 24, esc(etq),
-        { size: 20, weight: 700, anchor: 'start', fill: col });
-      if (o.nota) {
-        body += txt(x0 + ancho + 16, y + 44, esc(o.nota),
-          { size: 16, weight: 600, anchor: 'start', fill: COL.gris });
-      }
-    });
-    return svgWrap(body, W, H, spec.label || 'Diagrama de barres', spec.cap);
+      var etq = (o.txt !== undefined) ? String(o.txt) : nc(v, 4) + (spec.unidad ? ' ' + spec.unidad : '');
+      return filaBarra(o.lab, etq, 100 * v / maxV, o.color || paleta[i % paleta.length], o.nota);
+    }).join('');
+    return cajaBarras(h, spec.label || 'Diagrama de barres', spec.cap);
   }
 
   /* --- pictograma de 100 (o n) casillas: la tasa base a la vista ----
@@ -1260,7 +1223,7 @@
       '<table class="ap-tbl ap-prob"><thead><tr><th>Comprovació</th><th>Estat</th></tr></thead><tbody>';
     filas.forEach(function (f) {
       h += '<tr><th>' + esc(f[0]) + '</th><td><span class="ap-badge ' +
-           (f[1] ? 'si">correcto' : 'no">falla') + '</span></td></tr>';
+           (f[1] ? 'si">correcte' : 'no">falla') + '</span></td></tr>';
     });
     h += '</tbody></table>' +
       kvs([['Applets registrats', claves.length],

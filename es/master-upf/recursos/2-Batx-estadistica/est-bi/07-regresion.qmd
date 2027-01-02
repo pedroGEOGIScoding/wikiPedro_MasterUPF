@@ -34,7 +34,7 @@ Existen **dos rectas de regresión**:
 - La de $Y$ sobre $X$ (o $Y|X$), que sirve para predecir $Y$ conocido $X$.
 - La de $X$ sobre $Y$ (o $X|Y$), que sirve para predecir $X$ conocido $Y$.
 
-Coinciden únicamente cuando $r = \pm 1$ (todos los puntos alineados). En general se cortan en $(\bar{x}, \bar{y})$ y forman un pequeño ángulo. Nunca se despeja una para obtener la otra.
+Coinciden únicamente cuando $r = \pm 1$ (todos los puntos alineados). En general se cortan en $(\bar{x}, \bar{y})$ formando un ángulo, tanto más pequeño cuanto más fuerte es la correlación. Nunca se despeja una para obtener la otra.
 :::
 
 ## Recta de regresión de $Y$ sobre $X$
@@ -181,7 +181,7 @@ $$
 **Paso 5 · Correlación.**
 
 $$
-r = \dfrac{10{,}625}{\sqrt{92{,}1875}\cdot \sqrt{1{,}25}} \approx \dfrac{10{,}625}{10{,}736} \approx 0{,}99.
+r = \dfrac{10{,}625}{\sqrt{92{,}1875}\cdot \sqrt{1{,}25}} \approx \dfrac{10{,}625}{10{,}735} \approx 0{,}99.
 $$
 
 Se trata de una correlación **muy fuerte** y positiva. Las rectas son casi coincidentes.
@@ -240,14 +240,15 @@ Además del **cuidado con la recta**, hay que distinguir dos escenarios de predi
 En muchos ejercicios de examen nos dan las dos rectas de regresión y nos piden calcular $\bar{x}$, $\bar{y}$ y $r$. El procedimiento es siempre el mismo:
 
 1. Resolver el sistema formado por las dos rectas: la solución es el punto $(\bar{x}, \bar{y})$.
-2. Identificar $b_{YX}$ como la pendiente de la recta $Y|X$ y $b_{XY}$ como la pendiente de la recta $X|Y$.
+2. Escribir la recta $Y|X$ en la forma $y = a + b_{YX}\, x$ y la recta $X|Y$ en la forma $x = a' + b_{XY}\, y$. Atención: $b_{XY}$ es el coeficiente de $y$, no la pendiente con la que se ve esa recta en los ejes (que es $1/b_{XY}$).
 3. Calcular $r^2 = b_{YX}\cdot b_{XY}$ y elegir el signo de $r$ igual al signo común de los coeficientes.
 
 ::: {.callout-note}
 ## Test de compatibilidad
 
-- Si el producto de pendientes es **negativo**, los datos son incompatibles: los dos coeficientes deben tener el mismo signo.
+- Si el producto $b_{YX}\cdot b_{XY}$ es **negativo**, los datos son incompatibles: los dos coeficientes deben tener el mismo signo.
 - Si es **mayor que $1$**, tampoco son válidos: siempre $|r| \le 1$.
+- Si el enunciado no dice cuál es cada recta, prueba una asignación: la correcta da un producto entre $0$ y $1$.
 :::
 
 ### Applet · Problema inverso {.unnumbered}
@@ -280,6 +281,7 @@ Su presentación en profundidad excede este curso; nos basta con reconocer cuán
 ::: {#panel-cuadratica .applet-panel data-applet-est2="cuadratica"}
 :::
 
+<!-- Oculto (panel técnico de comprobación, sin interés para el alumnado)
 ## Diagnóstico técnico
 
 Antes de terminar el tema comprobamos que todo el motor de applets se ha cargado correctamente.
@@ -288,6 +290,7 @@ Antes de terminar el tema comprobamos que todo el motor de applets se ha cargado
 
 ::: {#panel-diagnostico .applet-panel data-applet-est2="diagnostico"}
 :::
+-->
 
 ## Repaso rápido
 
@@ -296,5 +299,5 @@ Antes de terminar el tema comprobamos que todo el motor de applets se ha cargado
 - Ambas rectas se cortan en $(\bar{x}, \bar{y})$.
 - Se cumple $r^2 = b_{YX}\cdot b_{XY}$.
 - Para predecir $Y$ usa $Y|X$; para predecir $X$ usa $X|Y$. Nunca despejes una en la otra.
-- **Interpolación** es segura dentro del rango observado; **extrapolación** debe ser interpretada con precaución.
+- La **interpolación** (dentro del rango observado) suele ser fiable si $|r|$ es alto; la **extrapolación** debe interpretarse con mucha precaución.
 - Cuando la nube no es lineal, la recta no basta y hay que probar con una parábola.

@@ -5,7 +5,7 @@ filename: 06-combinaciones
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Combinacions i nombre combinatori. Per què es divideix per m, les lletres de MIQUEL, la Loteria Primitiva, l'elecció de comissions, el principi de comptar de dues maneres i les combinacions amb repetició."
+description: "Combinacions i nombre combinatori. Per què es divideix per m!, les lletres de MIQUEL, la Loteria Primitiva, l'elecció de comissions, el principi de comptar de dues maneres i les combinacions amb repetició."
 categories: [combinatòria, combinacions, número combinatori, primitiva, 2 Batx]
 toc: true
 number-sections: true
@@ -30,7 +30,7 @@ Exemples: una comissió d'alumnes, una aposta de la Primitiva, una mà de cartes
 
 ### El raonament clau
 
-Supó que volem formar comissions de 3 alumnes elegits entre 7. Si l'ordre importa, la resposta seria
+Suposa que volem formar comissions de 3 alumnes elegits entre 7. Si l'ordre importa, la resposta seria
 
 $$
 V_{7,3} = 7 \cdot 6 \cdot 5 = 210 .
@@ -76,7 +76,7 @@ Dividir per $m!$ és exactament «oblidar l'ordre». Aquesta operació —compta
 
 ## Càlcul pràctic del nombre combinatori
 
-Mai calcules $\dbinom{49}{6}$ trobant $49!$: són 63 xifres. Usa la forma abreujada
+Mai no calculis $\dbinom{49}{6}$ trobant $49!$: són 63 xifres. Usa la forma abreujada
 
 $$
 \binom{n}{m} = \frac{n \cdot (n-1) \cdot \ldots \cdot (n-m+1)}{m!},
@@ -141,7 +141,7 @@ $$
 ::: {.callout-warning}
 ## Pensament crític sobre l'atzar
 
-Gairebé 14 milions de combinacions. Per a fer-se una idea: si omplerteu una butlleta per segon, sense dormir, trigaries més de **quatre mesos i mig** a escriure-ne totes. I així i tot hi ha qui diu que «el 1-2-3-4-5-6 no pot sortir». Sí que pot: té exactament la mateixa probabilitat que qualsevol altra aposta, perquè la fórmula $C_{49,6}$ tracta totes les combinacions per igual. El que sí que canvia si jugues aquesta aposta és que, en cas d'encertar, **compartiries el premi amb moltes més persones**, perquè és una combinació popular. La matemàtica és neutral; la psicologia dels jugadors no ho és.
+Gairebé 14 milions de combinacions. Per a fer-se una idea: si omplissis una butlleta per segon, sense dormir, trigaries més de **cinc mesos** a escriure-ne totes. I així i tot hi ha qui diu que «l'1-2-3-4-5-6 no pot sortir». Sí que pot: té exactament la mateixa probabilitat que qualsevol altra aposta, perquè la fórmula $C_{49,6}$ tracta totes les combinacions per igual. El que sí que canvia si jugues aquesta aposta és que, en cas d'encertar, **compartiries el premi amb moltes més persones**, perquè és una combinació popular. La matemàtica és neutral; la psicologia dels jugadors no ho és.
 :::
 
 ### Comissions i grups
@@ -189,7 +189,7 @@ Una de les idees més elegants de la combinatòria: si comptem **el mateix conju
 **Exemple 1: les encaixades.** En una reunió de $n$ persones tots es donen la mà una vegada. Quantes encaixades hi ha?
 
 - *Primer conte.* Cada encaixada és una parella no ordenada: $\dbinom{n}{2}$.
-- *Segon compte.* Cada persona dóna $n-1$ encaixades, i hi ha $n$ persones; però així cada encaixada es compta dues vegades (una per cada participant): $\dfrac{n(n-1)}{2}$.
+- *Segon compte.* Cada persona dona $n-1$ encaixades, i hi ha $n$ persones; però així cada encaixada es compta dues vegades (una per cada participant): $\dfrac{n(n-1)}{2}$.
 
 D'aquí surt la identitat $\dbinom{n}{2} = \dfrac{n(n-1)}{2}$, que és justament la fórmula.
 
@@ -226,7 +226,7 @@ Comptar de dues maneres és un argument **combinatori**, no algebraic: no manipu
 
 És el cas menys freqüent en 2n de Batxillerat, però convé conèixer-ho. Es trien $m$ elements d'entre $n$, **sense importar l'ordre** i **podent repetir**.
 
-Exemple típic: en una gelateria amb 7 sabors es demanen 3 boles, i es poden repetir sabors. Com que no importa en quina ordre es posen en el cucurut i sí que es pot repetir sabor, no val ni $C_{7,3}$ ni $VR_{7,3}$.
+Exemple típic: en una gelateria amb 7 sabors es demanen 3 boles, i es poden repetir sabors. Com que no importa en quina ordre es posen en el cucurutxo i sí que es pot repetir sabor, no val ni $C_{7,3}$ ni $VR_{7,3}$.
 
 ::: {.callout-note}
 ## Combinacions amb repetició
@@ -269,13 +269,29 @@ Cada selecció correspon a una fila amb $m$ estrelles i $n-1$ barres, és a dir,
 
 **2.** Quantes mans de 5 cartes es poden formar amb una baralla espanyola de 40 cartes? Quantes contenen exactament 3 ors?
 
-**3.** Quantes diagonals tenen un polígon de $n$ costats? Ajut: compte tots els segments entre vèrtexs i resta els costats.
+**3.** Quantes diagonals té un polígon de $n$ costats? Ajut: compta tots els segments entre vèrtexs i resta els costats.
 
-**4.** Un equip de bàsquet té 12 jugadors. Quants quintets inicials diferents hi ha? I si el pivot ha de ser un dels 2 jugadors alts?
+**4.** Un equip de bàsquet té 12 jugadors. Quants quintets diferents es poden formar? I si al quintet hi ha d'haver exactament un dels 2 jugadors alts?
 
 **5.** En una bossa hi ha 6 boles vermelles i 4 blaves. S'extreuen 3 sense reemplaçament. De quantes maneres es poden obtenir exactament 2 vermelles?
 
 **6.** De quantes maneres es poden repartir 5 pastissos idèntics entre 3 persones?
+
+::: {.callout-tip collapse="true"}
+## Solucions
+
+**1.** $C_{25,4}=12\,650$. Amb quatre papers diferents importa l'ordre: $V_{25,4}=303\,600$.
+
+**2.** $C_{40,5}=658\,008$. Amb exactament 3 ors (hi ha 10 ors i 30 cartes d'altres colls): $C_{10,3}\cdot C_{30,2}=120\cdot 435=52\,200$.
+
+**3.** $\dbinom{n}{2}-n=\dfrac{n(n-3)}{2}$.
+
+**4.** $C_{12,5}=792$. Amb exactament un dels dos jugadors alts: $2\cdot C_{10,4}=420$.
+
+**5.** $C_{6,2}\cdot C_{4,1}=15\cdot 4=60$.
+
+**6.** $CR_{3,5}=\dbinom{7}{5}=21$.
+:::
 
 ## Repàs ràpid
 

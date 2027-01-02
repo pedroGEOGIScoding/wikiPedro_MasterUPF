@@ -5,7 +5,7 @@ filename: 07-1-propiedades-basicas
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "How the properties of probability are obtained by dividing those of the count, the range between 0 and 1 on its three scales, the safe and the impossible event, the sum of elementary events such as error control and the property of the opposite event with the strategy of “at least”, with manipulable applets."
+description: "How the properties of probability come from dividing those of counting, the range from 0 to 1 on its three scales, the certain and impossible events, the sum of the elementary probabilities as an error check and the complement property with the strategy of “at least”, with manipulable applets."
 categories: [probability, 2 Batx, Statistics]
 toc: true
 number-sections: true
@@ -27,7 +27,7 @@ In the previous sections you have seen how to count the elements of an event and
 
 **All probability properties are obtained by dividing by $\operatorname{card}(E)$ the count properties you already know.**
 
-There is no need to learn a new block of formulas. We have to **recognise the usual on another scale**.
+There is no need to learn a new block of formulas. We only have to **recognise the familiar ones on another scale**.
 :::
 
 Let’s look at it with the most important property of all. We had, from the operations with events section, the union counting formula:
@@ -36,33 +36,33 @@ $$
 \operatorname{card}(A \cup B) = \operatorname{card}(A) + \operatorname{card}(B) - \operatorname{card}(A \cap B)
 $$
 
-We divide the two members by $\operatorname{card}(E)$, which is a fixed and positive number:
+We divide both sides by $\operatorname{card}(E)$, which is a fixed and positive number:
 
 $$
 \frac{\operatorname{card}(A \cup B)}{\operatorname{card}(E)} = \frac{\operatorname{card}(A)}{\operatorname{card}(E)} + \frac{\operatorname{card}(B)}{\operatorname{card}(E)} - \frac{\operatorname{card}(A \cap B)}{\operatorname{card}(E)}
 $$
 
-and, by Laplace's rule, each of those ratios **is** a probability. I mean, this is exactly
+and, by Laplace's rule, each of those ratios **is** a probability. That is, this is exactly
 
 $$
 P(A \cup B) = P(A) + P(B) - P(A \cap B)
 $$
 
-We have just demonstrated the most important property of the section in three lines and without any new ideas. We will study it in detail in the following document; here we start with the elementary properties, which set the framework for everything else.
+We have just proved the most important property of the section in three lines and without any new ideas. We will study it in detail on the next page; here we start with the elementary properties, which set the framework for everything else.
 
 ::: {.callout-note}
-## An honest nuance about the demonstrations of this section
+## An honest remark about the proofs in this section
 
-All the justifications you’ll see here use Laplace’s rule, so they’re strictly valid for regular experiments. But the end result is **much more general**: the properties remain true in the loaded die of the previous section, where Laplace cannot be applied.
+All the justifications you’ll see here use Laplace’s rule, so they’re strictly valid for regular experiments. But the end result is **much more general**: the properties still hold for the loaded die of the previous section, where Laplace cannot be applied.
 
-The reason is that, in the modern construction of the theory, some of these properties **are taken as axioms** and the rest are deduced. Laplace is here a didactic scaffolding: it allows you to see why the formulas are reasonable. That they are true in general is a deeper result, and you will see it in practice every time you solve an exercise with a trick dice.
+The reason is that, in the modern construction of the theory, some of these properties **are taken as axioms** and the rest are deduced. Here Laplace is a teaching scaffold: it allows you to see why the formulas are reasonable. That they are true in general is a deeper result, and you will see it in practice every time you solve an exercise with a loaded die.
 :::
 
 ## Basic Properties
 
-The first three properties are so elementary that they almost seem obvious. Do not despise them: they are the ones that allow you to detect that a result is wrong before reviewing the entire reasoning.
+The first three properties are so elementary that they almost seem obvious. Do not underestimate them: they are the ones that allow you to detect that a result is wrong before reviewing the entire reasoning.
 
-### The Rank of Probability
+### The range of probability
 
 ::: {.callout-note}
 ## Property: Range
@@ -74,66 +74,66 @@ $$
 $$
 :::
 
-**Justification with Laplace.** As $A \subseteq E$, it is fulfilled
+**Justification with Laplace.** As $A \subseteq E$, we have
 
 $$
 0 \leq \operatorname{card}(A) \leq \operatorname{card}(E)
 $$
 
-and dividing the three members by $\operatorname{card}(E) > 0$ gives the result directly. The lower end corresponds to the empty event and the upper to $A = E$.
+and dividing all three terms by $\operatorname{card}(E) > 0$ gives the result directly. The lower end corresponds to the empty event and the upper one to $A = E$.
 
-It is important that you handle them with ease **three Scales** in which a probability is expressed, because the statements change from one to another without warning:
+It is important that you handle them with ease the **three scales** on which a probability is expressed, because the statements change from one to another without warning:
 
 | Fraction | Decimal | Percentage | Meaning |
 |---|---|---|---|
 | $0$ | $0$ | $0$ | Impossible |
-| $1/4$ | $0{,}25$ | $25$ | Unlikely |
-| $1/2$ | $0{,}5$ | $50$ | As likely as not |
-| $3/4$ | $0{,}75$ | $75$ | Pretty likely |
-| $1$ | $1$ | $100$ | Sure |
+| $1/4$ | $0.25$ | $25$ | Unlikely |
+| $1/2$ | $0.5$ | $50$ | As likely as not |
+| $3/4$ | $0.75$ | $75$ | Pretty likely |
+| $1$ | $1$ | $100$ | Certain |
 
-: Probability ranks and their reading
+: Reading probability values
 
 ::: {.callout-tip}
 ## Immediate practical consequence
 
-If you get a problem $P = 1{,}4$ or $P = -0{,}2$, **there is no need to revise the entire reasoning**: error is guaranteed. And it’s usually one of two:
+If you get a problem $P = 1.4$ or $P = -0.2$, **there is no need to revise the entire reasoning**: error is guaranteed. And it’s usually one of two:
 
-- a **count Badly Done** (you have counted more favorable than possible);
-- a **undue amount of consistent events** (you have applied $P(A) + P(B)$ without subtracting the intersection).
+- a **miscount** (you have counted more favorable cases than possible ones);
+- an **improper sum of compatible events** (you have applied $P(A) + P(B)$ without subtracting the intersection).
 
 Get used to looking at the result before handing it over. It’s the fastest quality control there is.
 :::
 
-A vocabulary detail that should be fixed: probability **has no units**. It's a ratio between two counts, so the units cancel out. That is why it can be expressed interchangeably as fraction, decimal or percentage: they are three ways of writing the same pure number.
+A point of vocabulary worth fixing: probability **has no units**. It's a ratio between two counts, so the units cancel out. That is why it can be expressed interchangeably as fraction, decimal or percentage: they are three ways of writing the same pure number.
 
-### Example Resolved: Detect Error by Range Only {.unnumbered}
+### Worked example: Detect Error by Range Only {.unnumbered}
 
-**Enunciated.** One student solves an exercise like this: "In a deck of 40 cards, $A$ = sacar figure and $B$ = sacar cups. The probability of drawing a figure or cups is $P(A) + P(B) = 0{,}30 + 0{,}25 = 0{,}55$». Is that correct?
+**Question.** One student solves an exercise like this: "In a deck of 40 cards, $A$ = draw a face card and $B$ = draw cups. The probability of drawing a face card or cups is $P(A) + P(B) = 0.30 + 0.25 = 0.55$». Is that correct?
 
-**Step 1.** The range gives nothing away: $0{,}55$ is between 0 and 1. So fast control is not enough here, and you have to look at the structure.
+**Step 1.** The range gives nothing away: $0.55$ is between 0 and 1. So fast control is not enough here, and you have to look at the structure.
 
-**Step 2.** The events $A$ and $B$ **are consistent**: there are figures of cups. Add without subtracting counts those three cards twice.
+**Step 2.** The events $A$ and $B$ **are compatible**: there are face cards of cups. Adding without subtracting counts those three cards twice.
 
 **Step 3.** The right value is
 
 $$
-P(A \cup B) = 0{,}30 + 0{,}25 - \frac{3}{40} = 0{,}30 + 0{,}25 - 0{,}075 = 0{,}475
+P(A \cup B) = 0.30 + 0.25 - \frac{3}{40} = 0.30 + 0.25 - 0.075 = 0.475
 $$
 
-**Final comment.** Two lessons. The first: rank control detects many errors, but **not all**; an error can produce a perfectly presentable number. The second: if in the same problem they had asked him for “figures of gold or cups or swords”, the naive sum would give $0{,}30 + 0{,}25 \cdot 3 = 1{,}05 > 1$, and there the rank would have sung the error.
+**Final comment.** Two lessons. The first: range check detects many errors, but **not all**; an error can produce a perfectly presentable number. The second: if the same problem had asked for “face cards or coins or cups or swords”, the naive sum would give $0.30 + 0.25 \cdot 3 = 1.05 > 1$, and there the range check would have exposed the error.
 
-### Applet · The rank of probability {.unnumbered}
+### Applet · The range of probability {.unnumbered}
 
-It enters a probability on any of the three scales (e.g. `0,25`, `1/4` or `25%`) and the applet translates it to the other two, places it on the line $[0,1]$ and rejects with an explanatory message the impossible values such as `1,4` or `-0,2`.
+Enter a probability on any of the three scales (e.g. `0.25`, `1/4` or `25%`) and the applet translates it to the other two, places it on the line $[0.1]$ and rejects with an explanatory message the impossible values such as `1.4` or `-0.2`.
 
 ::: {#panel-rango .applet-panel data-applet-est4="rango"}
 :::
 
-### Safe event and impossible event
+### Certain event and impossible event
 
 ::: {.callout-note}
-## Property: safe and impossible event
+## Property: certain and impossible events
 
 $$
 P(E) = 1, \qquad P(\varnothing) = 0
@@ -146,12 +146,12 @@ $$
 P(E) = \frac{\operatorname{card}(E)}{\operatorname{card}(E)} = 1, \qquad P(\varnothing) = \frac{0}{\operatorname{card}(E)} = 0
 $$
 
-These two equalities are the extremes of the range, and they have a verbal reading that should be said aloud: the sure event is the one that occurs **always**, because it contains all possible results; the impossible is that which does not occur **never**, because it contains none.
+These two equalities are the extremes of the range, and they have a verbal reading that should be said aloud: the certain event is the one that occurs **always**, because it contains all possible results; the impossible is the one that **never** occurs, because it contains none.
 
 ::: {.callout-warning}
 ## A warning we’ll expand on later
 
-The implications "$A = E \Rightarrow P(A) = 1$" and "$A = \varnothing \Rightarrow P(A) = 0$" are always true. And the two of them reciprocated **they are not in general**: there may be non-empty events with probability 0.
+The implications "$A = E \Rightarrow P(A) = 1$" and "$A = \varnothing \Rightarrow P(A) = 0$" are always true. Their converses are **not true in general**: there may be non-empty events with probability 0.
 
 In the sample spaces **finite** of this course, if all elementary events have positive probability, then $P(A) = 0$ does force $A = \varnothing$. But as soon as there are continuous variables, things change. We will return to this in the following document.
 :::
@@ -159,7 +159,7 @@ In the sample spaces **finite** of this course, if all elementary events have po
 ### The Sum of Elementary Events
 
 ::: {.callout-note}
-## Property: the sum of the elementary elements is worth 1
+## Property: the elementary probabilities add up to 1
 
 If $E = \{e_1, e_2, \dots, e_n\}$, then
 
@@ -168,54 +168,54 @@ $$
 $$
 :::
 
-This is the property we already used as **error control in weighted trees**, when we checked that the probabilities of all the final branches totaled 1. Now you know where it comes from: elementary events are two-to-two mutually exclusive and their union is $E$, whose probability is worth 1.
+This is the property we already used as **error control in weighted trees**, when we checked that the probabilities of all the final branches added up to 1. Now you know where it comes from: elementary events are pairwise mutually exclusive and their union is $E$, whose probability is worth 1.
 
 In an experiment **regular** with $n$ elementary events, in addition:
 
 $$
-P(e_i) = \frac{1}{n} \quad \text{for everything } i
+P(e_i) = \frac{1}{n} \quad \text{for every } i
 $$
 
-But look closely at the logical order: the first equality is worth **always**; the second only in regular experiments. It is the same distribution of papers as in the previous section.
+But look closely at the logical order: the first equality holds **always**; the second only in regular experiments. It is the same division of roles as in the previous section.
 
 ::: {.callout-tip}
 ## How this property is used to solve problems
 
 It is used **in both directions**:
 
-1. **As a check.** You calculate all the elementary probabilities, sums and verifies that gives 1. If you don't give 1, there's a mistake and you know it's in the deal.
-2. **As an equation.** If you know all the probabilities except one, the missing one is **clears**. It is what you did with the trick dice in which $P(6) = 0{,}25$ and the five remaining faces are divided $0{,}75$.
+1. **As a check.** Calculate all the elementary probabilities, add them and check that you get 1. If not, there is a mistake and you know it is in the assignment.
+2. **As an equation.** If you know all the probabilities except one, you **solve for** the missing one. It is what you did with the loaded die in which $P(6) = 0.25$ and the five remaining faces share $0.75$.
 
-The second direction is the one that solves the most exercises, and almost nobody sees it the first time.
+The second direction is the one that solves most exercises, and almost nobody sees it the first time.
 :::
 
-### Example solved: Solve for unknown probability {.unnumbered}
+### Worked example: solving for an unknown probability {.unnumbered}
 
-**Enunciated.** An urn contains balls of three colors. It is known that $P(\text{red}) = 0{,}45$ and $P(\text{blue}) = 0{,}30$. How much is it worth $P(\text{green})$?
+**Question.** An urn contains balls of three colors. It is known that $P(\text{red}) = 0.45$ and $P(\text{blue}) = 0.30$. How much is it worth $P(\text{green})$?
 
-**Step 1.** The three colors are the elementary events of the "extract a ball y score the color" experiment and are mutually exclusive with each other: a ball cannot be red and blue.
+**Step 1.** The three colors are the elementary events of the “draw a ball and note its color” experiment and are mutually exclusive with each other: a ball cannot be red and blue.
 
-**Step 2.** By the property of the sum of the elementals,
+**Step 2.** By the property that the elementary probabilities add up to 1,
 
 $$
 P(\text{red}) + P(\text{blue}) + P(\text{green}) = 1
 $$
 
-**Step 3.** Let's clear:
+**Step 3.** Solve:
 
 $$
-P(\text{green}) = 1 - 0{,}45 - 0{,}30 = 0{,}25
+P(\text{green}) = 1 - 0.45 - 0.30 = 0.25
 $$
 
-**Final comment.** Notice that **we did not need to know how many balls there are**. The property of addition acts as an equation with an unknown, and that makes it very useful when the statement gives percentages instead of counts. This is the pattern of almost all craps and survey problems.
+**Final comment.** Notice that **we did not need to know how many balls there are**. The property of addition acts as an equation with an unknown, and that makes it very useful when the statement gives percentages instead of counts. This is the pattern of almost all loaded-die and survey problems.
 
-### Example solved: a proportional split {.unnumbered}
+### Worked example: a proportional split {.unnumbered}
 
-**Enunciated.** A dice is tricked so that the probability of each face is proportional to its value. Find the probability of each face.
+**Question.** A die is loaded so that the probability of each face is proportional to its value. Find the probability of each face.
 
 **Step 1.** "Proportional to value" means that there is a constant $k$ such that $P(i) = k \cdot i$ for $i = 1, \dots, 6$.
 
-**Step 2.** We apply the property of the sum of the elementals:
+**Step 2.** We apply the property that the elementary probabilities add up to 1:
 
 $$
 k \cdot 1 + k \cdot 2 + k \cdot 3 + k \cdot 4 + k \cdot 5 + k \cdot 6 = 1
@@ -235,17 +235,17 @@ $$
 
 ### Applet · The sum of elementary events {.unnumbered}
 
-Spread probabilities among elementary events and the applet alerts you in red if the sum is not worth 1, indicating how much is missing or how much is left over. Write comma-separated values, for example `0,45; 0,30` and leave a blank box for clearing.
+Share probabilities among the elementary events; the applet warns you in red if the sum is not 1, showing how much is missing or left over. Write comma-separated values, for example `0.45; 0.30` and leave one box blank to solve for it.
 
 ::: {#panel-suma-elementales .applet-panel data-applet-est4="sumaElementales"}
 :::
 
-## The property of the opposite event
+## The complement property
 
 ::: {.callout-note}
-## Property: opposite event
+## Property: complementary event
 
-This is, in practice, the most profitable property **of the whole subject**. The probability of any event is equal to 1 minus the probability of its opposite:
+This is, in practice, the most profitable property **of the whole subject**. The probability of any event is equal to 1 minus the probability of its complement:
 
 $$
 P(\overline{A}) = 1 - P(A) \iff P(A) = 1 - P(\overline{A})
@@ -258,27 +258,27 @@ $$
 A \cup \overline{A} = E \qquad \text{and} \qquad A \cap \overline{A} = \varnothing
 $$
 
-As $A$ and $\overline{A}$ son **inconsistent** and your union is the total, your probabilities add up and the result is that of the sure event:
+As $A$ and $\overline{A}$ are **incompatible** and their union is the whole space, their probabilities add up to that of the certain event:
 
 $$
 P(A) + P(\overline{A}) = P(E) = 1
 $$
 
-from where the formula is cleared. Notice that the demo uses the two previous properties and no new ideas.
+from which the formula follows. Notice that the proof uses the two previous properties and no new ideas.
 
 ::: {.callout-tip}
 ## Why it is so profitable
 
-Because it turns a difficult problem into an easy one **without changing the result**. Many times the event they ask you gathers a lot of cases and its opposite gathers only one. In those cases, calculating the opposite is literally ten times less work.
+Because it turns a difficult problem into an easy one **without changing the result**. Often the event you are asked about contains many cases and its complement only one. Then calculating the complement is literally ten times less work.
 
-The question that must always be asked is: **is it easier to tell what I am asked for or tell what I am not asked for?**
+The question that must always be asked is: **is it easier to count what I am asked for, or what I am not asked for?**
 :::
 
 ### The “at least” strategy
 
-When a problem asks for “at least once”, it is almost always convenient to calculate 1 minus the probability of the opposite. The reason is a translation of Spanish that must be automated:
+When a problem asks for “at least once”, it is almost always convenient to calculate 1 minus the probability of the complement. The reason is a translation you must make automatic:
 
-| Question | Opposite |
+| Statement | Complement |
 |---|---|
 | “At least one” | ‘None’ |
 | “At least two” | “None or exactly one.” |
@@ -286,37 +286,37 @@ When a problem asks for “at least once”, it is almost always convenient to c
 | “At most one” | ‘Two or more’ |
 | ‘All’ | “At least not one.” |
 
-The opposite of the most frequent expressions
+The complement of the most common expressions
 
-The first row is the one that appears in 90% of the exercises, and it is the one that saves the most work: the opposite of “at least one” is a **unique** case, “none”.
+The first row is the one that appears in 90% of the exercises, and it is the one that saves the most work: the complement of “at least one” is a **single** case, “none”.
 
-### Example solved: at least one six in three spins {.unnumbered}
+### Worked example: at least one six in three rolls {.unnumbered}
 
-**Enunciated.** A dice is thrown three times. What is the probability of getting at least a six?
+**Question.** A die is rolled three times. What is the probability of getting at least one six?
 
-**Direct (long) route.** Add the cases of exactly one six, exactly two sixes and exactly three sixes. There are three accounts, each with its own count of positions, and you have to be careful not to overlap cases.
+**Direct (long) route.** Add the cases of exactly one six, exactly two sixes and exactly three sixes. That is three calculations, each with its own count of positions, and you have to be careful not to overlap cases.
 
-**The opposite way (immediately).** The opposite of “at least one six” is “no six”, that is to say, that in the three rolls something other than 6 comes out. On each roll there are 5 favorable results out of 6:
+**Through the complement (immediate).** The complement of “at least one six” is “no six”, that is, something other than 6 on all three rolls. On each roll there are 5 favorable results out of 6:
 
 $$
 \overline{A} = \text{"None of Six"} \Rightarrow P(\overline{A}) = \left( \frac{5}{6} \right)^{3} = \frac{125}{216}
 $$
 
-And for the property of the opposite:
+And by the complement property:
 
 $$
-P(A) = 1 - \frac{125}{216} = \frac{91}{216} \approx 0{,}421
+P(A) = 1 - \frac{125}{216} = \frac{91}{216} \approx 0.421
 $$
 
-**Final comment.** Compare the effort: one power and one subtraction versus three combinatorial counts. And check the consistency of the result with the range: $0{,}421$ is between 0 and 1, and is also somewhat less than $1/2$, which is reasonable, because in three rolls the six is far from expected.
+**Final comment.** Compare the effort: one power and one subtraction against three combinatorial counts. And check the consistency of the result with the range: $0.421$ is between 0 and 1, and is also somewhat less than $1/2$, which is reasonable, because in three rolls a six is far from certain.
 
-You can also check it with Laplace over fine space: there are $6^3 = 216$ threes equiprobable, and those that do not contain any six are $5^3 = 125$. The favorable ones are $216 - 125 = 91$. Same result, and now you see where each number comes from.
+You can also check it with Laplace on the fine space: there are $6^3 = 216$ equally likely triples, and those that do not contain any six are $5^3 = 125$. The favorable ones are $216 - 125 = 91$. Same result, and now you see where each number comes from.
 
-### Example solved: at least one face in five pitches {.unnumbered}
+### Worked example: at least one head in five tosses {.unnumbered}
 
-**Enunciated.** A coin is tossed 5 times. Calculate the probability of getting at least one face.
+**Question.** A coin is tossed 5 times. Calculate the probability of getting at least one head.
 
-**Step 1.** Opposite: “no face”, that is, five crosses in a row. It is a single result of fine sample space.
+**Step 1.** Complement: “no heads”, that is, five tails in a row. It is a single outcome of the fine sample space.
 
 **Step 2.**
 
@@ -327,56 +327,56 @@ $$
 **Step 3.**
 
 $$
-P(A) = 1 - \frac{1}{32} = \frac{31}{32} \approx 0{,}969
+P(A) = 1 - \frac{1}{32} = \frac{31}{32} \approx 0.969
 $$
 
-**Final comment.** Without the property of the opposite, it would have to be added **five** cases (exactly one face, exactly two, ..., exactly five). With it, only one power. And the result has a clear reading: in five pitches it is very rare not to see any faces, just once out of every 32 attempts.
+**Final comment.** Without the complement property we would have to add **five** cases (exactly one head, exactly two, ..., exactly five). With it, only one power. And the result has a clear reading: in five tosses it is very rare to see no heads at all: only once in every 32 attempts.
 
-### Example solved: when the opposite saves nothing {.unnumbered}
+### Worked example: when the complement saves nothing {.unnumbered}
 
-**Enunciated.** A dice is thrown. Calculate the probability of getting an even number.
+**Question.** A die is rolled. Calculate the probability of getting an even number.
 
 **Direct route.** $A = \{2, 4, 6\}$, then $P(A) = 3/6 = 1/2$.
 
-**On the contrary.** $\overline{A} = \{1, 3, 5\}$, then $P(\overline{A}) = 3/6 = 1/2$ and $P(A) = 1 - 1/2 = 1/2$.
+**Through the complement.** $\overline{A} = \{1, 3, 5\}$, then $P(\overline{A}) = 3/6 = 1/2$ and $P(A) = 1 - 1/2 = 1/2$.
 
-**Final comment.** Here the two ways cost exactly the same, because the event and its opposite are the same size. The contrarian strategy **is not a mandatory rule, it is a saving tool**: use it when the contrarian is clearly simpler, and in particular whenever you see the words “at least”.
+**Final comment.** Here the two ways cost exactly the same, because the event and its complement are the same size. The complement strategy **is not a compulsory rule, it is a labor-saving tool**: use it when the complement is clearly simpler, and in particular whenever you see the words “at least”.
 
 ::: {.callout-important}
 ## Classroom rule
 
-As soon as you see the words **“at least”** in a sentence, write on the margin
+As soon as you see the words **“at least”** in a sentence, write in the margin
 
 $$
 1 - P(\overline{A})
 $$
 
-**before doing anything else**. Then you will decide what the exact opposite is. This reflex avoids the most expensive mistake of the subject, which is to throw yourself to add cases and get lost along the way.
+**before doing anything else**. Then you will decide what the exact opposite is. This reflex avoids the most costly mistake in this topic: rushing to add cases and getting lost along the way.
 :::
 
 ::: {.callout-warning}
-## The two typical mistakes with the opposite
+## The two typical mistakes with the complement
 
-1. **Denying inequality badly.** The opposite of "at least 2" is not "at least 1", nor "at most 2": it is "less than 2", i.e. "0 or 1". Write the set and check that $A \cup \overline{A} = E$ and $A \cap \overline{A} = \varnothing$.
-2. **Forgetting the 1.** A classic: calculate correctly $P(\overline{A}) = 125/216$ and give that as an answer. The opposite is the way, not the destination.
+1. **Negating the inequality wrongly.** The complement of “at least 2” is not “at least 1”, nor “at most 2”: it is “fewer than 2”, that is, “0 or 1”. Write the set and check that $A \cup \overline{A} = E$ and $A \cap \overline{A} = \varnothing$.
+2. **Forgetting the 1.** A classic: correctly calculating $P(\overline{A}) = 125/216$  and giving it as the answer. The complement is the route, not the destination.
 :::
 
 ### Applet · The “at least” strategy {.unnumbered}
 
-Choose the experiment, the number of repetitions and the event of interest, and the applet solves the problem in two ways, the direct and the opposite, so that you compare the number of accounts that each demands. Enter the number of repetitions as an integer, for example `3` for the die example.
+Choose the experiment, the number of repetitions and the event of interest, and the applet solves the problem in two ways, directly and through the complement, so that you can compare how much work each requires. Enter the number of repetitions as an integer, for example `3` for the die example.
 
 ::: {#panel-al-menos .applet-panel data-applet-est4="alMenos"}
 :::
 
 ## Quick Review {.unnumbered}
 
-- All probability properties come out of **divide between $\operatorname{card}(E)$** the properties of the count that you already knew. There are no new formulas to memorize.
-- **Rank**: $0 \leq P(A) \leq 1$. If you get $1{,}4$ or $-0{,}2$, the error is guaranteed and is usually a miscount or a sum of consistent events.
-- You can go from fraction to decimal and percentage without thinking about it: $1/4 = 0{,}25 = 25\ \%$.
-- **It is a sure and impossible event**: $P(E) = 1$ and $P(\varnothing) = 0$.
-- **Sum of the elementals**:$P(e_1) + \cdots + P(e_n) = 1$ always; and $P(e_i) = 1/n$ only if the experiment is regular. It is used as a check **and** as an equation to solve for the missing probability.
-- **Opposite event**: $P(\overline{A}) = 1 - P(A)$. It is demonstrated from $A \cup \overline{A} = E$ and $A \cap \overline{A} = \varnothing$.
-- **The strategy of “at least”**: the opposite of “at least one” is “none”, a single case. Saved examples: three dice, $1 - (5/6)^3 = 91/216$; five coins, $1 - (1/2)^5 = 31/32$.
-- Question to always ask yourself: **is it easier to tell what they ask or what they don’t ask?**
+- All probability properties come out of **dividing by $\operatorname{card}(E)$**  the counting properties you already knew. There are no new formulas to memorize.
+- **Range**: $0 \leq P(A) \leq 1$. If you get $1.4$ or $-0.2$, an error is guaranteed and is usually a miscount or a sum of compatible events.
+- You should be able to go from fraction to decimal and percentage without thinking about it: $1/4 = 0.25 = 25\ \%$.
+- **Certain and impossible events**: $P(E) = 1$ and $P(\varnothing) = 0$.
+- **Sum of the elementary probabilities**:$P(e_1) + \cdots + P(e_n) = 1$ always; and $P(e_i) = 1/n$ only if the experiment is regular. It is used as a check **and** as an equation to solve for the missing probability.
+- **Complementary event**: $P(\overline{A}) = 1 - P(A)$. It is proved from $A \cup \overline{A} = E$ and $A \cap \overline{A} = \varnothing$.
+- **The strategy of “at least”**: the complement of “at least one” is “none”, a single case. Worked examples: three dice, $1 - (5/6)^3 = 91/216$; five coins, $1 - (1/2)^5 = 31/32$.
+- Question to always ask yourself: **is it easier to count what is asked, or what is not asked?**
 
-In the following document comes the star property of the section, the **rule of addition**, with the four regions of the Venn diagram, the table $2 \times 2$ that functions as a sudoku of probabilities and the technique of working backwards to solve for the intersection from the junction.
+The next page brings the star property of the section, the **addition rule**, with the four regions of the Venn diagram, the table $2 \times 2$ that works like a probability sudoku and the technique of working backwards to find the intersection from the union.

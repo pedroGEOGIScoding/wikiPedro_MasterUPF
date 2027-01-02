@@ -60,7 +60,7 @@
     ejemplo: {
       titulo: 'Exemple de classe',
       xLabel: 'X', yLabel: 'Y',
-      nota: 'Cinc punts guiats de les anotacions: dóna $\\bar{x}=3$, $\\bar{y}=4$, $\\sigma_{XY}=1{,}8$, $r=0{,}9$ i $r^2=0{,}81$.',
+      nota: 'Cinc punts guiats dels apunts: dona $\\bar{x}=3$, $\\bar{y}=4$, $\\sigma_{XY}=1{,}8$, $r=0{,}9$ i $r^2=0{,}81$.',
       pts: [[1,2],[2,3],[3,5],[4,4],[5,6]]
     },
     positiva: {
@@ -102,7 +102,7 @@
     exacta: {
       titulo: 'Lineal exacta negativa',
       xLabel: 'X', yLabel: 'Y',
-      nota: 'Tots els punts estan sobre $y=-2x+12$. Da $r=-1$.',
+      nota: 'Tots els punts estan sobre $y=-2x+12$. Dona $r=-1$.',
       pts: [[1,10],[2,8],[3,6],[4,4],[5,2]]
     }
   };
@@ -110,7 +110,7 @@
   /* Tablas de doble entrada (formato: xs, ys, n[i][j] con i=fila Y, j=col X) */
   var TABLAS = {
     estudio: {
-      titulo: 'Hores de estudio × nota',
+      titulo: 'Hores d\'estudi × nota',
       xLab: 'Hores d\'estudi', yLab: 'Nota',
       xs: [2, 4, 6], ys: [4, 6, 8, 10],
       n: [[6,2,0],[5,6,3],[2,7,6],[1,3,9]]
@@ -167,7 +167,7 @@
     if (norm < 1.5) step = mag; else if (norm < 3) step = 2 * mag;
     else if (norm < 7) step = 5 * mag; else step = 10 * mag;
     var t = [], first = Math.ceil(d0 / step) * step;
-    for (var x = first; x <= d1 + step * 1e-9; x += step) t.push(Math.round(x / step * 1e6) / 1e6);
+    for (var x = first; x <= d1 + step * 1e-9; x += step) t.push(Math.round(Math.round(x / step) * step * 1e10) / 1e10);
     return t;
   }
 
@@ -473,7 +473,7 @@
   R.presentacion = function (n) {
     shell(n,
       'Estadística bidimensional en un cop d\'ull',
-      'Tria un dels escenaris de classe. Veràs el núvol i els cinc graons (taula, dispersió, covariància, correlació, regressió) resumits.',
+      'Tria un dels escenaris de classe. Veuràs el núvol i els cinc graons (taula, dispersió, covariància, correlació, regressió) resumits.',
       [ chipsEsc(['ejemplo','positiva','negativa','nula','espuria','pintura']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 }
@@ -540,9 +540,9 @@
         }
         var hij = maxN / r.N;
         return r.html +
-          '<div class="mx-info">Comprovació:  totals de fila = ' + r.fil.reduce(function(a,b){return a+b;},0) +
+          '<div class="mx-info">Comprovació: Σ totals de fila = ' + r.fil.reduce(function(a,b){return a+b;},0) +
           ' i Σ totals de columna = ' + r.col.reduce(function(a,b){return a+b;},0) + '. Han de coincidir amb $N = ' + r.N + '$.</div>' +
-          '<div class="mx-info">La casella més freqüent (' + T.xLab + '=' + T.xs[maxJ] + ', ' + T.yLab + '=' + T.ys[maxI] + ') vale ' +
+          '<div class="mx-info">La casella més freqüent (' + T.xLab + '=' + T.xs[maxJ] + ', ' + T.yLab + '=' + T.ys[maxI] + ') val ' +
           K('n_{' + (maxI+1) + (maxJ+1) + '} = ' + maxN) + '; la seva freqüència relativa conjunta és ' +
           K('h_{' + (maxI+1) + (maxJ+1) + '} = \\dfrac{' + maxN + '}{' + r.N + '} = ' + kf(hij, 3)) + '.</div>';
       });
@@ -626,7 +626,7 @@
         h += '<tr><th>Rel. condicionat</th>';
         hji.forEach(function(f){ h += '<td>' + nc(f, 3) + '</td>'; });
         h += '<td class="ap-mg">1</td></tr></tbody></table>';
-        return '<div>Fixem ' + K(T.xLab + ' = ' + xVal) + ' i mirem només aquesta columna:</div>' + h +
+        return '<div>Fixem ' + '<b>' + esc(T.xLab) + ' = ' + xVal + '</b>' + ' i mirem només aquesta columna:</div>' + h +
                '<div class="mx-info">Mitjana condicionada ' + K('\\bar{y}\\mid_{X=' + xVal + '} = ' + kf(mcond, 3)) + '. Comparant les tres columnes de tots els valors de X es veu clarament si la mitjana de Y depèn o no de X.</div>';
       });
   };
@@ -650,7 +650,7 @@
       [ { id: 'tabla', label: 'Taula', type: 'select',
           options: Object.keys(TABLAS).map(function(k){ return {value:k,label:TABLAS[k].titulo}; }),
           value: 'estudio' },
-        { id: 'mezcla', label: 'Fusiona cap a independència (0 a 100%)', type: 'range', min: 0, max: 100, step: 1, value: 0 }
+        { id: 'mezcla', label: 'Barreja cap a la independència (0 a 100 %)', type: 'range', min: 0, max: 100, step: 1, value: 0 }
       ],
       function (v) {
         var T = TABLAS[v.tabla];
@@ -671,7 +671,7 @@
             var col = diff > 0.5 ? '#e8f5e9' : diff < -0.5 ? '#ffebee' : '#f5f5f5';
             h += '<td style="background:' + col + '">' +
                  '<div><b>' + fmt(mez, 1) + '</b></div>' +
-                 '<div style="font-size:.72rem;color:#546e7a">obs ' + obs + ' · esp ' + fmt(exp, 1) + '</div></td>';
+                 '<div style="font-size:.72rem;color:#546e7a">observada ' + obs + ' · esperada ' + fmt(exp, 1) + '</div></td>';
           });
           h += '<td class="ap-mg">' + er.fil[i] + '</td></tr>';
         });
@@ -708,7 +708,7 @@
           showMedias: true, showCentro: true, quadrants: true
         }) +
         '<div class="mx-info">Suma de productes: ' + K('\\sum(x_i-\\bar{x})(y_i-\\bar{y}) = ' + kf(c.cov * c.N, 3)) +
-        '; covarianza ' + K('\\sigma_{XY} = ' + kf(c.cov, 3)) + '.</div>';
+        '; covariància ' + K('\\sigma_{XY} = ' + kf(c.cov, 3)) + '.</div>';
       });
   };
 
@@ -756,9 +756,9 @@
   R.covarianzaTabla = function (n) {
     shell(n,
       'Covariància amb taula de doble entrada',
-      'Aplica la fórmula ' + KD('\\sigma_{XY} = \\dfrac{\\sum\\sum n_{ij}x_i y_j}{N} - \\bar{x}\\bar{y}') + ' sobre les taules de les anotacions.',
+      'Aplica la fórmula ' + KD('\\sigma_{XY} = \\dfrac{\\sum\\sum n_{ij}x_i y_j}{N} - \\bar{x}\\bar{y}') + ' sobre les taules dels apunts.',
       [ { id: 'tabla', label: 'Taula', type: 'select',
-          options: [{value:'estudio',label:'Hores de estudio × nota'},{value:'bus',label:'Autobusos × minutos de viatge'}],
+          options: [{value:'estudio',label:'Hores d\'estudi × nota'},{value:'bus',label:'Autobusos × minutos de viatge'}],
           value: 'estudio' } ],
       function (v) {
         var T = TABLAS[v.tabla];
@@ -816,7 +816,7 @@
           xLabel: 'X', yLabel: 'Y',
           showMedias: !!v.medias, showCentro: !!v.centro
         }) +
-        '<div class="mx-info">Aspecte: <b>' + forma + '</b>. Recorda mirar el núvol abans de calcular $r$: la paràbola perfecta també dóna $r\\approx 0$.</div>';
+        '<div class="mx-info">Aspecte: <b>' + forma + '</b>. Recorda mirar el núvol abans de calcular $r$: la paràbola perfecta també dona $r\\approx 0$.</div>';
       });
   };
 
@@ -826,7 +826,7 @@
   R.correlacion = function (n) {
     shell(n,
       'Coeficient de correlació de Pearson',
-      'Tria un escenari o enganxa els vostres propis parells. La miniaplicació calcula $r$ i el classifica en l\'escala d\'intensitat.',
+      'Tria un escenari o enganxa els vostres propis parells. L\'applet calcula $r$ i el classifica en l\'escala d\'intensitat.',
       [ chipsEsc(['ejemplo','positiva','negativa','nula','nolineal','espuria','pintura','exacta']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 }
@@ -908,8 +908,8 @@
       [ chipsEsc(['ejemplo','positiva','negativa','pintura','exacta']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 },
-        { id: 'yx', label: 'Recta I|X', type: 'check', value: true },
-        { id: 'xy', label: 'Recta X|I', type: 'check', value: true }
+        { id: 'yx', label: 'Recta Y|X', type: 'check', value: true },
+        { id: 'xy', label: 'Recta X|Y', type: 'check', value: true }
       ],
       function (v, ctl) {
         var p = parseXY(ctl);
@@ -922,7 +922,7 @@
           K('Y|X:\\ y - \\bar{y} = \\dfrac{\\sigma_{XY}}{\\sigma_X^2}(x - \\bar{x})') + ' &rarr; ' +
           K('y = ' + kf(c.bYX, 3) + 'x ' + (c.aYX >= 0 ? '+ ' : '- ') + kf(Math.abs(c.aYX), 3)) + '<br>' +
           K('X|Y:\\ x - \\bar{x} = \\dfrac{\\sigma_{XY}}{\\sigma_Y^2}(y - \\bar{y})') + ' &rarr; ' +
-          K('x = ' + kf(c.bXY, 3) + 'i ' + (c.aXY >= 0 ? '+ ' : '- ') + kf(Math.abs(c.aXY), 3)) +
+          K('x = ' + kf(c.bXY, 3) + 'y ' + (c.aXY >= 0 ? '+ ' : '- ') + kf(Math.abs(c.aXY), 3)) +
           '</div>';
         var prod = c.bYX * c.bXY;
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), opts) + eq +
@@ -936,7 +936,7 @@
      ================================================================== */
   R.residuos = function (n) {
     shell(n,
-      'Residus de la recta I|X',
+      'Residus de la recta Y|X',
       'Els segments morats verticals són els residus $e_i = y_i - \\hat{y}_i$. La recta de mínims quadrats fa mínima la suma dels seus quadrats.',
       [ chipsEsc(['ejemplo','positiva','negativa','pintura']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
@@ -959,7 +959,7 @@
           title: 'Residus verticals', xLabel: 'X', yLabel: 'Y',
           rectaYX: { a: c.aYX, b: c.bYX }, showResiduos: true, showCentro: true
         }) + filas +
-        '<div class="mx-info">Individu amb major residu positiu/negatiu: <b>i = ' + (iMax+1) + '</b>, e = ' + nc(eMax, 3) + '. Els residus positius són «per sobre de l\'esperat» i els negatius «per sota».</div>';
+        '<div class="mx-info">Individu amb el residu més gran en valor absolut: <b>i = ' + (iMax+1) + '</b>, e = ' + nc(eMax, 3) + '. Els residus positius són «per sobre de l\'esperat» i els negatius «per sota».</div>';
       });
   };
 
@@ -970,10 +970,10 @@
     shell(n,
       'Problema invers',
       'Es donen les dues rectes de regressió i cal trobar el centre de gravetat i el coeficient de correlació. Modifica els quatre coeficients i observa la resolució.',
-      [ { id: 'byx', label: 'b (recta Y|X, pendiente)', type: 'text', value: '0.6' },
-        { id: 'ayx', label: 'a (recta Y|X, ordenada)', type: 'text', value: '2' },
-        { id: 'bxy', label: 'b (recta X|Y, pendiente)', type: 'text', value: '1.2' },
-        { id: 'axy', label: 'a (recta X|Y, ordenada)', type: 'text', value: '-1' }
+      [ { id: 'byx', label: 'b (recta Y|X, pendent)', type: 'text', value: '0.6' },
+        { id: 'ayx', label: 'a (recta Y|X, ordenada a l\'origen)', type: 'text', value: '2' },
+        { id: 'bxy', label: 'b (recta X|Y, pendent)', type: 'text', value: '1.2' },
+        { id: 'axy', label: 'a (recta X|Y, ordenada a l\'origen)', type: 'text', value: '-1' }
       ],
       function (v) {
         var byx = Number(String(v.byx).replace(',','.')),
@@ -992,7 +992,7 @@
         if (r2 > 1) return '<div class="mx-bad ap-err">Producte de pendents = ' + nc(r2, 4) + ' &gt; 1. Impossible: sempre $|r|\\le 1$. Revisa les dades.</div>';
         var r = Math.sign(byx) * Math.sqrt(r2);
         return '<div class="mx-info">Sistema:' +
-          KD('\\left\\{\\begin{array}{l} y = ' + kf(byx,3) + 'x ' + (ayx>=0?'+ ':'- ') + kf(Math.abs(ayx),3) + ' \\\\ x = ' + kf(bxy,3) + 'i ' + (axy>=0?'+ ':'- ') + kf(Math.abs(axy),3) + '\\end{array}\\right.') +
+          KD('\\left\\{\\begin{array}{l} y = ' + kf(byx,3) + 'x ' + (ayx>=0?'+ ':'- ') + kf(Math.abs(ayx),3) + ' \\\\ x = ' + kf(bxy,3) + 'y ' + (axy>=0?'+ ':'- ') + kf(Math.abs(axy),3) + '\\end{array}\\right.') +
           'Substituint la primera en la segona: ' +
           KD('x = ' + kf(bxy,3) + '(' + kf(byx,3) + 'x ' + (ayx>=0?'+ ':'- ') + kf(Math.abs(ayx),3) + ') ' + (axy>=0?'+ ':'- ') + kf(Math.abs(axy),3)) +
           '</div>' +
@@ -1080,8 +1080,8 @@
         { id: 'datosX', label: 'X', value: '5 10 20 30', rows: 2 },
         { id: 'datosY', label: 'Y', value: '16 17 18 19', rows: 2 },
         { id: 'dir', label: 'Vull estimar', type: 'select', options: [
-          {value:'y', label:'i a partir de x (Y|X)'},
-          {value:'x', label:'x a partir d\'i (X|Y)'}
+          {value:'y', label:'y a partir de x (Y|X)'},
+          {value:'x', label:'x a partir de y (X|Y)'}
         ], value: 'y' },
         { id: 'val', label: 'Valor conegut', type: 'text', value: '16' }
       ],
@@ -1098,20 +1098,20 @@
           opt.xPred = val;
           var yp = c.aYX + c.bYX * val;
           var fuera = val < c.minX || val > c.maxX;
-          mensaje = 'Per a ' + K('x = ' + kf(val,3)) + ', la recta I|X prediu ' + K('\\hat{y} = ' + kf(yp,3)) + '. ' +
-                    (fuera ? '<b>Extrapolació</b>: el valor queda fora de l\'interval observat ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. L\'estimació és arriscada.'
-                           : '<b>Interpolació</b>: el valor està dins de l\'interval observat ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. Amb $|r| = ' + nc(Math.abs(c.r),3) + '$ la fiabilitat és ' + (Math.abs(c.r) >= 0.9 ? 'molt alta.' : Math.abs(c.r) >= 0.7 ? 'alta.' : 'moderada o baixa.'));
+          mensaje = 'Per a ' + K('x = ' + kf(val,3)) + ', la recta Y|X prediu ' + K('\\hat{y} = ' + kf(yp,3)) + '. ' +
+                    (fuera ? '<b>Extrapolació</b>: el valor queda fora de l\'interval observat ['+nc(c.minX,2)+'; '+nc(c.maxX,2)+']. L\'estimació és arriscada.'
+                           : '<b>Interpolació</b>: el valor està dins de l\'interval observat ['+nc(c.minX,2)+'; '+nc(c.maxX,2)+']. Amb $|r| = ' + nc(Math.abs(c.r),3) + '$ la fiabilitat és ' + (Math.abs(c.r) >= 0.9 ? 'molt alta.' : Math.abs(c.r) >= 0.7 ? 'alta.' : 'moderada o baixa.'));
         } else {
           opt.rectaXY = { a: c.aXY, b: c.bXY };
           opt.yPred = val;
           var xp = c.aXY + c.bXY * val;
           var fueraY = val < c.minY || val > c.maxY;
-          mensaje = 'Per a ' + K('y = ' + kf(val,3)) + ', la recta X|I prediu ' + K('\\hat{x} = ' + kf(xp,3)) + '. ' +
+          mensaje = 'Per a ' + K('y = ' + kf(val,3)) + ', la recta X|Y prediu ' + K('\\hat{x} = ' + kf(xp,3)) + '. ' +
                     (fueraY ? '<b>Extrapolació</b>: el valor de $y$ queda fora de l\'interval observat.' : '<b>Interpolació</b>: el valor està dins de l\'interval observat.');
         }
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), opt) +
                '<div class="mx-info">' + mensaje + '</div>' +
-               '<div class="mx-warn">Regla d\'or: per a estimar $y$ dau $x$, usa I|X; per a estimar $x$ dau $y$, usa X|I. NO enlairats.</div>';
+               '<div class="mx-warn">Regla d\'or: per a estimar $y$ donat $x$, usa Y|X; per a estimar $x$ donat $y$, usa X|Y. NO aïllis.</div>';
       });
   };
 
@@ -1121,7 +1121,7 @@
   R.interpolacion = function (n) {
     shell(n,
       'Interpolació vs. extrapolació',
-      'El grup verd marca l\'interval de $X$ observat. Mou el lliscador per a veure com canvia la fiabilitat de la predicció quan el nou $x$ entra o surt d\'aquesta banda.',
+      'La banda verda marca l\'interval de $X$ observat. Mou el lliscador per a veure com canvia la fiabilitat de la predicció quan el nou $x$ entra o surt d\'aquesta banda.',
       [ chipsEsc(['pintura','ejemplo','positiva','negativa','nolineal']),
         { id: 'datosX', label: 'X', value: '5 10 20 30', rows: 2 },
         { id: 'datosY', label: 'Y', value: '16 17 18 19', rows: 2 },
@@ -1144,7 +1144,7 @@
           rectaYX: { a: c.aYX, b: c.bYX }, xPred: xE, zonaInterp: true, showCentro: true
         }) +
         '<div class="ap-kvs">' +
-          '<div class="ap-kv"><b>Interval observat</b><span>[' + nc(c.minX,2) + ', ' + nc(c.maxX,2) + ']</span></div>' +
+          '<div class="ap-kv"><b>Interval observat</b><span>[' + nc(c.minX,2) + '; ' + nc(c.maxX,2) + ']</span></div>' +
           '<div class="ap-kv"><b>X nou</b><span>' + nc(xE,2) + '</span></div>' +
           '<div class="ap-kv"><b>Predicció </b><span>' + nc(yp,3) + '</span></div>' +
           '<div class="ap-kv"><b>Situació</b><span>' + etiqueta + '</span></div>' +
@@ -1159,7 +1159,7 @@
   R.entrenador = function (n) {
     var ejercicios = [
       {
-        titulo: 'Exemple guiat de les anotacions',
+        titulo: 'Exemple guiat dels apunts',
         x: [1,2,3,4,5], y: [2,3,5,4,6],
         preguntas: [
           { q: 'x̄',   ans: 3,   tol: 0.05 },
@@ -1203,7 +1203,7 @@
         var h = '<table class="ap-tbl ap-2d"><thead><tr><th>Pregunta</th><th>Escriu la vostra resposta</th><th>Correcció</th></tr></thead><tbody>';
         e.preguntas.forEach(function (pr, idx) {
           h += '<tr><td>' + pr.q + '</td>' +
-               '<td><input class="ap-cell" data-ej="' + idx + '" style="width:5rem"></td>' +
+               '<td><input class="ap-cell" data-ej="' + idx + '" aria-label="La teva resposta a ' + pr.q + '" inputmode="decimal" style="width:5rem"></td>' +
                '<td data-out="' + idx + '">—</td></tr>';
         });
         h += '</tbody></table>' +
@@ -1217,7 +1217,8 @@
               e.preguntas.forEach(function (pr, idx) {
                 var inp = node.querySelector('[data-ej="' + idx + '"]');
                 var out = node.querySelector('[data-out="' + idx + '"]');
-                var val = Number(String(inp.value || '').replace(',','.'));
+                var raw = String(inp.value || '').trim();
+                var val = raw === '' ? NaN : Number(raw.replace(',','.'));
                 var truth = respuestas[pr.q];
                 if (!Number.isFinite(val)) { out.innerHTML = '<span class="mx-warn">?</span>'; return; }
                 var ok = pr.esSigno ? Math.sign(val) === truth
@@ -1237,7 +1238,7 @@
             };
           });
         }, 30);
-        return h + '<div class="mx-info">Escriu cada resposta amb coma o punt decimal. La tolerància per defecte és $\\pm 0{,}05$.</div>';
+        return h + '<div class="mx-info">Escriu cada resposta amb coma o punt decimal. La tolerància depèn de cada pregunta.</div>';
       });
   };
 

@@ -5,7 +5,7 @@ filename: 04-2-propiedades-de-morgan
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Algebra of events, properties of the union, intersection and complementary, the two laws of De Morgan with solved examples of the die and lottery, master table of translation of statements and critical thinking zone."
+description: "Algebra of events, properties of union, intersection and complement, De Morgan's two laws with worked examples using a die and a lottery, a master table for translating statements and a critical-thinking section."
 categories: [probability, 2 Batx, Statistics]
 toc: true
 number-sections: true
@@ -20,11 +20,11 @@ format:
     html-math-method: katex
 ---
 
-You know how to operate with events. Now it is time to know **simplify**: recognize when two expressions that seem different describe the same event. This is not decorative algebra. In a probability problem, knowing that “none of the two happens” is the same as “the opposite of the union” turns an impossible calculation into one of a line.
+You know how to operate with events. Now it is time to learn to **simplify**: recognize when two expressions that seem different describe the same event. This is not decorative algebra. In a probability problem, knowing that “neither of the two happens” is the same as “the complement of the union” turns an impossible calculation into a one-line one.
 
 ## Properties of operations
 
-The events of a random experiment, with the union, intersection, and complementary, form what in higher mathematics is called a **boolean Algebra**. These are the rules of the game to simplify expressions.
+The events of a random experiment, with the union, intersection and complement, form what in higher mathematics is called a **Boolean algebra**. These are the rules of the game to simplify expressions.
 
 **Commutative**
 
@@ -32,13 +32,13 @@ $$
 A \cap B = B \cap A, \qquad A \cup B = B \cup A
 $$
 
-**Associativa**
+**Associative**
 
 $$
 A \cap (B \cap C) = (A \cap B) \cap C, \qquad A \cup (B \cup C) = (A \cup B) \cup C
 $$
 
-**Distributiva**
+**Distributive**
 
 $$
 A \cap (B \cup C) = (A \cap B) \cup (A \cap C)
@@ -54,7 +54,7 @@ $$
 A \cap E = A, \qquad A \cup \varnothing = A
 $$
 
-**Supplementary element**
+**Complement law**
 
 $$
 A \cap \overline{A} = \varnothing, \qquad A \cup \overline{A} = E
@@ -66,83 +66,83 @@ $$
 A \cap A = A \cup A = A
 $$
 
-**Simplified**
+**Absorption**
 
 $$
 A \cap (A \cup B) = A, \qquad A \cup (A \cap B) = A
 $$
 
-**Contrary to the contrary**
+**Complement of the complement**
 
 $$
 \overline{\overline{A}} = A
 $$
 
 ::: {.callout-note}
-## The double distribution is what surprises
+## The surprising part: two distributive laws
 
-In numbers, multiplication is distributed over addition, but addition is not distributed over multiplication: $2 + (3 \cdot 4) \neq (2+3)\cdot(2+4)$. In events, however, **the two distributives are valid**. The union is distributed over the intersection and the intersection over the union. It is a symmetry that numbers do not have y it is convenient not to drag arithmetic intuitions here.
+In numbers, multiplication distributes over addition, but addition does not distribute over multiplication: $2 + (3 \cdot 4) \neq (2+3)\cdot(2+4)$. In events, however, **both distributive laws hold**: union distributes over intersection and intersection distributes over union. It is a symmetry that numbers do not have and you should not carry arithmetic intuitions over to events.
 :::
 
 ::: {.callout-tip}
-## The idempotent and the simplistic, in one sentence
+## Idempotence and absorption in one sentence
 
-- Idempotent: repeating an event does not add information. "Exit even or out even" is "exit even".
-- Simplified: Yes $A$ is already inside $A \cup B$, intersecting them leaves $A$. It is the same reasoning as always: $A \subset A\cup B$ and $A \cap B \subset A$.
+- Idempotent: repeating an event does not add information. "An even number or an even number comes up" is just "an even number comes up".
+- Absorption: if $A$ is already inside $A \cup B$, intersecting them leaves $A$. It is the same reasoning as always: $A \subset A\cup B$ and $A \cap B \subset A$.
 :::
 
-### Example solved: check the distributive with the die {.unnumbered}
+### Worked example: checking the distributive law with a die {.unnumbered}
 
 Let $A = \{1,2,3\}$, $B = \{1,3,5\}$ and $C = \{2,4,6\}$ in $E = \{1,2,3,4,5,6\}$. Check that $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.
 
-First member:
+Left-hand side:
 
 $$
 B \cup C = \{1,2,3,4,5,6\} = E \Rightarrow A \cap E = \{1,2,3\}
 $$
 
-Second member:
+Right-hand side:
 
 $$
 A \cap B = \{1,3\}, \quad A \cap C = \{2\} \Rightarrow \{1,3\} \cup \{2\} = \{1,2,3\} \ \checkmark
 $$
 
-**Final comment.** The two paths give $A$, as it had to be: being $B \cup C = E$, the first member is $A \cap E = A$ by the neutral element. When you can, look for shortcuts like this before calculating everything.
+**Final comment.** The two paths give $A$, as it had to be: being $B \cup C = E$, the left-hand side is $A \cap E = A$ by the neutral element. When you can, look for shortcuts like this before calculating everything.
 
-### Example solved: an algebraic simplification {.unnumbered}
+### Worked example: an algebraic simplification {.unnumbered}
 
-It shows that $A \cup (\overline{A} \cap B) = A \cup B$.
+Show that $A \cup (\overline{A} \cap B) = A \cup B$.
 
-Step 1. I apply the distributive of the junction over the intersection:
+Step 1. Apply the distributive law of union over intersection:
 
 $$
 A \cup (\overline{A} \cap B) = (A \cup \overline{A}) \cap (A \cup B)
 $$
 
-Step 2. I use the complementary element, $A \cup \overline{A} = E$:
+Step 2. Use the complement law, $A \cup \overline{A} = E$:
 
 $$
 = E \cap (A \cup B)
 $$
 
-Step 3. I use the neutral element of the intersection:
+Step 3. Use the neutral element of the intersection:
 
 $$
 = A \cup B
 $$
 
-**Final comment.** Read it in words so that you will not forget: “$A$, or $B$ without $A$” is exactly “$A$ or $B$”. The expression $A \cup (\overline{A}\cap B)$ is the way of writing the union as a sum of **two disjoint pieces**, and that is why it is used both in probability: when they are incompatible, their probabilities are added without subtracting anything.
+**Final comment.** Read it in words so that you do not forget it: “$A$, or $B$ without $A$” is exactly “$A$ or $B$”. The expression $A \cup (\overline{A}\cap B)$ is the way to write the union as **two disjoint pieces**, which is why it is so useful in probability: since they are mutually exclusive, their probabilities add without subtracting anything.
 
 ### Applet · Property checker {.unnumbered}
 
 ::: {#panel-propiedades .applet-panel data-applet-est4="propiedades"}
 :::
 
-Choose a property, enter your own events and check if the two members match. Try also to force a counterexample of the commutative of the difference: you will see that it appears almost always.
+Choose a property, enter your own events and check whether both sides match. Also try to find a counterexample to commutativity of the difference: you will see that it appears almost always.
 
 ### De Morgan's Laws
 
-Of all the above properties there are **three of compulsory learning**: the opposite of the opposite and these two, known as De Morgan's laws:
+Of all the above properties there are **three you must know**: the complement of the complement and these two, known as De Morgan's laws:
 
 $$
 \overline{A \cup B} = \overline{A} \cap \overline{B}
@@ -152,24 +152,24 @@ $$
 \overline{A \cap B} = \overline{A} \cup \overline{B}
 $$
 
-In words: **the opposite of the union is the intersection of opposites**, and **the opposite of the intersection is the union of opposites**.
+In words: **the complement of the union is the intersection of the complements**, and **the complement of the intersection is the union of the complements**.
 
 ::: {.callout-important}
 ## How to make them intuitive (and never forget them)
 
-Be $A =$ “wearing glasses” and $B =$ “having clear eyes”.
+Let $A =$ “wearing glasses” and $B =$ “having light-colored eyes”.
 
-- $\overline{A \cup B}$ it is not true that he wears glasses or has clear eyes. If this is true, the person **nor** wears glasses **nor** has clear eyes: no glasses **and** he has no clear eyes. I mean, $\overline{A} \cap \overline{B}$.
-- $\overline{A \cap B}$ it is not true that he wears glasses and has clear eyes. Suffice it to fail you **a** both conditions, not necessarily both. I mean, $\overline{A} \cup \overline{B}$.
+- $\overline{A \cup B}$  means it is not true that they wear glasses or have light eyes. If so, the person **neither** wears glasses **nor** has light eyes: no glasses **and** no light eyes. That is, $\overline{A} \cap \overline{B}$.
+- $\overline{A \cap B}$  means it is not true that they wear glasses and have light eyes. It is enough for **one** of the two conditions to fail, not necessarily both. That is, $\overline{A} \cup \overline{B}$.
 
-The mechanical rule (“changes $\cup$ by $\cap$ and scratches each one”) is forgotten in a month; the reasoning of “neither...” is not forgotten.
+The mechanical rule  (“change $\cup$ into $\cap$ and put a bar on each one”) is forgotten in a month; the “neither... nor...” reasoning is not.
 :::
 
-### Example Solved: De Morgan Numerical Verification {.unnumbered}
+### Worked example: checking De Morgan numerically {.unnumbered}
 
-In an urn there are 8 balls numbered from 1 to 8. A ball is drawn at random and they are considered to $A =$ “exit number greater than 3” and $B =$ “exit even number”. Check the three mandatory properties.
+In an urn there are 8 balls numbered from 1 to 8. A ball is drawn at random and we consider $A =$ “a number greater than 3 comes up” and $B =$ “an even number comes up”. Check the three essential properties.
 
-Starting details:
+Starting data:
 
 $$
 A = \{4,5,6,7,8\} \Rightarrow \overline{A} = \{1,2,3\}
@@ -195,24 +195,24 @@ $$
 \overline{A \cap B} = \{1,2,3,5,7\}; \qquad \overline{A} \cup \overline{B} = \{1,2,3\} \cup \{1,3,5,7\} = \{1,2,3,5,7\} \ \checkmark
 $$
 
-**c)** On the contrary:
+**c)** Complement of the complement:
 
 $$
 \overline{\overline{A}} = \overline{\{1,2,3\}} = \{4,5,6,7,8\} = A \ \checkmark
 $$
 
-**Final comment.** Look at the size of the two results: the opposite of the junction has only 2 elements and the opposite of the intersection has 5. It is consistent with intuition: it is difficult to **none occur** of the two events and it is easy to **they don’t both happen at the same time**.
+**Final comment.** Look at the size of the two results: the complement of the union has only 2 elements, while the complement of the intersection has 5. This matches intuition: it is hard for **neither** event to occur and easy for them **not both** to occur.
 
 ### Applet · De Morgan's Laws step by step {.unnumbered}
 
 ::: {#panel-morgan .applet-panel data-applet-est4="morgan"}
 :::
 
-Enter $A$, $B$ and sample space, and follow region-by-region verification. Notice that the applet paints first the opposite of the union and then the intersection of opposites: they are the same outer area of the diagram.
+Enter $A$, $B$ and sample space, and follow the verification region by region. Notice that the applet first shades the complement of the union and then the intersection of the complements: they are the same outer region of the diagram.
 
-#### Example solved: full battery over die
+#### Worked example: a full set with a die
 
-We cast a dice, $E = \{1,2,3,4,5,6\}$ and we consider
+A die is rolled, $E = \{1,2,3,4,5,6\}$ and we consider
 
 $$
 A = \{1,2,3\}, \quad B = \{1,3,5\}, \quad C = \{2,4,6\}, \quad D = \{1,3\}.
@@ -230,7 +230,7 @@ $$
 A \cup B = \{1,2,3,5\}; \qquad A \cup C = \{1,2,3,4,6\}; \qquad B \cup C = \{1,2,3,4,5,6\} = E
 $$
 
-Opposite:
+Complements:
 
 $$
 \overline{A} = \{4,5,6\}; \qquad \overline{B} = \{2,4,6\}; \qquad \overline{C} = \{1,3,5\}
@@ -244,22 +244,22 @@ $$
 
 **Final comment: three readings that should be said out loud.**
 
-1. $B \cap C = \varnothing$: son **inconsistent**, and in addition $B \cup C = E$, then they are **supplementary**, i.e $\overline{B} = C$. Check the list of contraries that $\overline{B} = \{2,4,6\} = C$.
+1. $B \cap C = \varnothing$: they are **incompatible**, and in addition $B \cup C = E$, so they are **complementary**, that is, $\overline{B} = C$. Check in the list of complements that $\overline{B} = \{2,4,6\} = C$.
 2. $B - C = B$: subtracting a disjoint set takes nothing away. In general, $B \cap C = \varnothing \Rightarrow B - C = B$.
 3. $D - B = \varnothing$ because $D \subset B$.
 
-And tip, a check from De Morgan with these data: $\overline{A \cap B} = \overline{\{1,3\}} = \{2,4,5,6\}$, while $\overline{A} \cup \overline{B} = \{4,5,6\} \cup \{2,4,6\} = \{2,4,5,6\}$ $\checkmark$.
+And finally, a De Morgan check with these data: $\overline{A \cap B} = \overline{\{1,3\}} = \{2,4,5,6\}$, while $\overline{A} \cup \overline{B} = \{4,5,6\} \cup \{2,4,6\} = \{2,4,5,6\}$ $\checkmark$.
 
-### Applet · Battery over die {.unnumbered}
+### Applet · A set of operations with a die {.unnumbered}
 
 ::: {#panel-morgan-dado .applet-panel data-applet-est4="morganDado"}
 :::
 
-The applet plays this battery and lets you change the four events. Pay special attention to which couples are incompatible and which are complementary: they are two different things.
+The applet reproduces this set and lets you change the four events. Pay special attention to which pairs are incompatible and which are complementary: they are two different things.
 
-#### Example Resolved: The Latest Lottery Number
+#### Worked example: the last digit of a lottery number
 
-In a lottery draw we look only at the last prized figure, so
+In a lottery draw we look only at the last digit of the winning number, so
 
 $$
 E = \{0,1,2,3,4,5,6,7,8,9\}
@@ -271,14 +271,14 @@ $$
 A = \{0,1,2,3\}, \qquad B = \{0,2,4,6,8\}, \qquad C = \{6,7,8,9\}.
 $$
 
-Step 1. Basic junctions and intersections:
+Step 1. Basic unions and intersections:
 
 $$
-A \cup B = \{0,1,2,3,4,6,8\}; \qquad A \cap B = \{0,2\}
+A \cup B = \{0,1,2,3,4,6,8\}; \qquad A \cap B = \{0.2\}
 $$
 
 $$
-A \cap C = \varnothing \ \text{(inconsistent)}; \qquad B \cap C = \{6,8\}
+A \cap C = \varnothing \ \text{(incompatible)}; \qquad B \cap C = \{6,8\}
 $$
 
 Step 2. Expressions with parentheses, respecting the order of operations:
@@ -288,10 +288,10 @@ $$
 $$
 
 $$
-(A \cap B) \cup C = \{0,2\} \cup \{6,7,8,9\} = \{0,2,6,7,8,9\}
+(A \cap B) \cup C = \{0.2\} \cup \{6,7,8,9\} = \{0,2,6,7,8,9\}
 $$
 
-Step 3. De Morgan verification over a 10-item space:
+Step 3. De Morgan verification on a space with 10 elements:
 
 $$
 \overline{A \cup B} = \{5,7,9\}
@@ -301,18 +301,18 @@ $$
 \overline{A} = \{4,5,6,7,8,9\}, \quad \overline{B} = \{1,3,5,7,9\} \Rightarrow \overline{A} \cap \overline{B} = \{5,7,9\} \ \checkmark
 $$
 
-**Final comment.** The three remaining elements, $5$, $7$ and $9$, are the figures that are neither in $A$ nor $B$: odd and greater than 3. It is the reading of “neither... nor...” in action. Note further that the parentheses in step 2 completely change the result: $(A\cup B)\cap C$ it has 2 elements and $(A \cap B) \cup C$ it has 6. In events, as in arithmetic, the parenthesis commands.
+**Final comment.** The three remaining elements, $5$, $7$ and $9$, are the digits that are neither in $A$ nor $B$: odd and greater than 3. That is the “neither... nor...” reading in action. Note also that the brackets in step 2 completely change the result: $(A\cup B)\cap C$ it has 2 elements and $(A \cap B) \cup C$ it has 6. With events, as in arithmetic, brackets rule.
 
-### Applet · The latest lottery figure {.unnumbered}
+### Applet · The last digit of the lottery {.unnumbered}
 
 ::: {#panel-morgan-loteria .applet-panel data-applet-est4="morganLoteria"}
 :::
 
-Change all three events and see if you still find mutually exclusive partners. Also try to build a case where $(A\cup B)\cap C = (A\cap B)\cup C$ and explain why it happens.
+Change all three events and see if you still find mutually exclusive pairs. Also try to build a case where $(A\cup B)\cap C = (A\cap B)\cup C$ and explain why it happens.
 
-#### Proposed activities with solution
+#### Proposed activities with solutions
 
-**1.** In the extraction of a ball from a bag with 10 balls numbered from 1 to 10 are considered $A =$ “even number” and $B =$ “multiple of 3”. Calculate $A \cup B$, $A \cap B$, $\overline{A \cup B}$ and $\overline{A} \cap B$.
+**1.** A ball is drawn from a bag with 10 balls numbered 1 to 10. Consider $A =$ “even number” and $B =$ “multiple of 3”. Calculate $A \cup B$, $A \cap B$, $\overline{A \cup B}$ and $\overline{A} \cap B$.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
@@ -331,10 +331,10 @@ $$
 \overline{A} \cap B = \{1,3,5,7,9\} \cap \{3,6,9\} = \{3,9\}
 $$
 
-The last result is read “multiple of 3 odd”. And check De Morgan: $\overline{A} \cap \overline{B} = \{1,3,5,7,9\} \cap \{1,2,4,5,7,8,10\} = \{1,5,7\} = \overline{A\cup B}$ $\checkmark$.
+The last result reads “an odd multiple of 3”. And check De Morgan: $\overline{A} \cap \overline{B} = \{1,3,5,7,9\} \cap \{1,2,4,5,7,8,10\} = \{1,5,7\} = \overline{A\cup B}$ $\checkmark$.
 :::
 
-**2.** For dessert you can choose red or green apple, red plum, green or yellow pear, or banana. Be $A =$ “choose red fruit”, $B =$ “choose apple” and $C =$ “choose banana or pear”. Find $A \cap B$ and check that $\overline{A \cup B} = \overline{A} \cap \overline{B}$.
+**2.** For dessert you can choose a red or green apple, a red plum, a green or yellow pear, or a banana. Let $A =$ “choose red fruit”, $B =$ “choose apple” and $C =$ “choose banana or pear”. Find $A \cap B$ and check that $\overline{A \cup B} = \overline{A} \cap \overline{B}$.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
@@ -349,16 +349,16 @@ $$
 A \cap B = \{MR\}; \qquad A \cup B = \{MR, MV, CR\}; \qquad \overline{A \cup B} = \{PV, PA, PL\} = C
 $$
 
-On the other hand, $\overline{A} = \{MV, PV, PA, PL\}$ and $\overline{B} = \{CR, PV, PA, PL\}$, then
+On the other hand, $\overline{A} = \{MV, PV, PA, PL\}$ and $\overline{B} = \{CR, PV, PA, PL\}$, so
 
 $$
 \overline{A} \cap \overline{B} = \{PV, PA, PL\} \ \checkmark
 $$
 
-Beautiful detail: the opposite of “red or apple” turns out to be exactly $C$, “banana or pear”. It makes sense: what is not red or apple is precisely the rest of the menu.
+Beautiful detail: the complement of “red or apple” turns out to be exactly $C$, “banana or pear”. It makes sense: what is not red or apple is precisely the rest of the menu.
 :::
 
-**3.** Spin a roulette wheel divided into 12 sectors numbered from 1 to 12. Express as union or intersection: $A =$ “multiple of 3 or 7”; $B =$ “multiple of 2 and 3”; $C =$ “divider of 6 and 8”.
+**3.** Spin a roulette wheel divided into 12 sectors numbered from 1 to 12. Express as a union or intersection: $A =$ “multiple of 3 or 7”; $B =$ “multiple of 2 and 3”; $C =$ “divisor of 6 and 8”.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
@@ -375,67 +375,67 @@ $$
 C = \{1,2,3,6\} \cap \{1,2,4,8\} = \{1,2\}
 $$
 
-Notice that $B$ are the multiples of 6 and $C$ are the common divisors of 6 and 8, i.e. the divisors of its greatest common divisor, which is 2.
+Notice that $B$ are the multiples of 6 and $C$ are the common divisors of 6 and 8, that is, the divisors of its greatest common divisor, which is 2.
 :::
 
-**4.** It shows that $A \cup (\overline{A} \cap B) = A \cup B$ using only the properties.
+**4.** Show that $A \cup (\overline{A} \cap B) = A \cup B$ using only the properties.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-By the distributive,
+By the distributive law,
 
 $$
 A \cup (\overline{A} \cap B) = (A \cup \overline{A}) \cap (A \cup B) = E \cap (A \cup B) = A \cup B,
 $$
 
-where in the last step the neutral element of the intersection has been used.
+where the last step uses the neutral element of the intersection.
 :::
 
-**5.** In a swimming competition, 65% are under 30, 53% are girls and 88% are boys or under 30. Calculate the percentage of girls under 30.
+**5.** In a swimming competition, 65% are under 30, 53% are female and 88% are male or under 30. Calculate the percentage of women under 30.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-Be $A =$ “be under 30” and $B =$ “be a girl”, with
+Let $A =$ “be under 30” and $B =$ “be female”, with
 
 $$
-|A| = 0{,}65, \qquad |B| = 0{,}53, \qquad |\overline{B} \cup A| = 0{,}88 .
+|A| = 0.65, \qquad |B| = 0.53, \qquad |\overline{B} \cup A| = 0.88 .
 $$
 
-By De Morgan, $\overline{\overline{B} \cup A} = B \cap \overline{A}$, then girls 30 or older are
+By De Morgan, $\overline{\overline{B} \cup A} = B \cap \overline{A}$, so women aged 30 or over make up
 
 $$
-1 - 0{,}88 = 0{,}12 .
+1 - 0.88 = 0.12 .
 $$
 
-And since every girl is either under 30 or not, $|B| = |B \cap A| + |B \cap \overline{A}|$, so
+And since every woman is either under 30 or not, $|B| = |B \cap A| + |B \cap \overline{A}|$, so
 
 $$
-|B \cap A| = 0{,}53 - 0{,}12 = 0{,}41 .
+|B \cap A| = 0.53 - 0.12 = 0.41 .
 $$
 
-That is, **41%**. The key step is to recognize that the rare datum, “boys or under 30,” is the opposite of “girls 30 or over.”
+That is, **41%**. The key step is to recognize that the unusual piece of data, “male or under 30”, is the complement of “female aged 30 or over”.
 :::
 
-**6.** Writes with operations of events, being $A$, $B$ and $C$ any three events: a) “exactly one of the three occurs”; b) “none occurs”; c) “at least two occur”.
+**6.** Write with event operations, given $A$, $B$ and $C$ any three events: a) “exactly one of the three occurs”; b) “none occurs”; c) “at least two occur”.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-**a)** We must demand one and deny the other two, and add the three possibilities:
+**a)** We require one, negate the other two, and join the three possibilities:
 
 $$
 (A \cap \overline{B} \cap \overline{C}) \cup (\overline{A} \cap B \cap \overline{C}) \cup (\overline{A} \cap \overline{B} \cap C)
 $$
 
-**b)** By De Morgan generalized:
+**b)** By the generalized De Morgan law:
 
 $$
 \overline{A} \cap \overline{B} \cap \overline{C} = \overline{A \cup B \cup C}
 $$
 
-**c)** “At least two” are the three pairs, without requiring anything from the third:
+**c)** “At least two” are the three pairs, with no condition on the third:
 
 $$
 (A \cap B) \cup (A \cap C) \cup (B \cap C)
@@ -446,46 +446,46 @@ The three overlaps already include the case that all three occur, so it should n
 
 ## Master translation table
 
-This table is the operational summary of the section. Copy it by hand on the first page of your topic notes and refer to it every time you start a problem.
+This table is the operational summary of the section. Copy it by hand on the first page of your topic notes and look at it every time you start a problem.
 
-| Question | Event | Trick |
+| Statement | Event | Tip |
 |---|---|---|
-| ‘ Occurs $A$ or $B$’ (‘or’ inclusive) | $A \cup B$ | Include the case that both occur |
-| ‘They occur $A$ and $B$’ | $A \cap B$ | Common area |
-| ‘It does not happen $A$» | $\overline{A}$ | Use $1 - P(A)$ |
-| ‘It happens $A$ but not $B$’ | $A \cap \overline{B}$ | Never leave it as $A - B$ |
-| “Neither of us is happening.” | $\overline{A} \cap \overline{B} = \overline{A \cup B}$ | De Morgan |
-| “They don’t happen both at the same time.” | $\overline{A} \cup \overline{B} = \overline{A \cap B}$ | De Morgan |
-| ‘At least one happens’ | $A \cup B$ | Opposite of “None” |
-| “Exactly one happens.” | $(A \cap \overline{B}) \cup (\overline{A} \cap B)$ | Symmetrical difference |
+| “$A$” or “$B$” happens (inclusive “or”) | $A \cup B$ | Includes the case where both happen |
+| “$A$” and “$B$” happen | $A \cap B$ | Common area |
+| “$A$ does not happen” | $\overline{A}$ | Use $1 - P(A)$ |
+| “$A$” happens but not “$B$” | $A \cap \overline{B}$ | Never leave it as $A - B$ |
+| “Neither happens” | $\overline{A} \cap \overline{B} = \overline{A \cup B}$ | De Morgan |
+| “Not both happen” | $\overline{A} \cup \overline{B} = \overline{A \cap B}$ | De Morgan |
+| “At least one happens” | $A \cup B$ | Complement of “none” |
+| “Exactly one happens.” | $(A \cap \overline{B}) \cup (\overline{A} \cap B)$ | Symmetric difference |
 
-: Operational summary of sentence translation
+: Summary of statement translation
 
 ::: {.callout-caution}
-## The trap that falls the most on the exam
+## The most common exam trap
 
-De Morgan’s two ranks are the most confused. Quick diagnosis: **what is the opposite of “both approve”?**
+De Morgan's two laws are very often confused. Quick diagnosis: **what is the opposite of “both pass”?**
 
-The usual wrong answer is “both suspend.” The correct one is "**at least one suspends**", because
+The usual wrong answer is “both fail.” The correct one is "**at least one fails**", because
 
 $$
 \overline{A \cap B} = \overline{A} \cup \overline{B} .
 $$
 
-“The two suspend” is $\overline{A} \cap \overline{B}$, which is the opposite of “at least one approves”. If you are wrong here, you will be wrong in all the problems of “at least.”
+“Both fail” is $\overline{A} \cap \overline{B}$, which is the opposite of “at least one passes”. If you get this wrong, you will get every “at least” problem wrong.
 :::
 
-### Example Resolved: Passing the Master Table through a Real Statement {.unnumbered}
+### Worked example: using the master table on a real problem {.unnumbered}
 
-One company makes lamps. Be $A =$ “the lamp has a paint defect” and $B =$ “the lamp has an electrical defect”. Translate and simplify:
+One company makes lamps. Let $A =$ “the lamp has a paint defect” and $B =$ “the lamp has an electrical defect”. Translate and simplify:
 
-**a)** “The lamp goes on sale”, that is, it has no defect:
+**a)** “The lamp goes on sale”, that is, it has no defects:
 
 $$
 \overline{A} \cap \overline{B} = \overline{A \cup B}
 $$
 
-**b)** “The lamp can be repaired in the workshop”, that is, it does not accumulate the two defects:
+**b)** “The lamp can be repaired in the workshop”, that is, it does not have both defects:
 
 $$
 \overline{A \cap B} = \overline{A} \cup \overline{B}
@@ -503,69 +503,69 @@ $$
 (A \cap \overline{B}) \cup (\overline{A} \cap B)
 $$
 
-**Final comment.** Notice how subparagraphs (a) and (b) look alike in the statement and are very different events in size: (b) contains a) and much more. In probability this will result in $P(\overline{A\cup B}) \le P(\overline{A \cap B})$, always.
+**Final comment.** Notice how (a) and (b) sound alike but are events of very different sizes: (b) contains (a) and much more. In probability this will result in $P(\overline{A\cup B}) \le P(\overline{A \cap B})$, always.
 
 ### Applet · Master translation table {.unnumbered}
 
 ::: {#panel-tabla-maestra .applet-panel data-applet-est4="tablaMaestra"}
 :::
 
-The applet gives you a statement in Spanish and you have to choose the correct expression of events, or vice versa. Work it up to ten hits in a row in De Morgan’s two rows.
+The applet gives you a statement and you choose the correct event expression, or the other way round. Practise until you get ten right in a row on both De Morgan rows.
 
 ## Critical thinking
 
-Four questions to discuss in class. Think about your answer before you open the track.
+Four questions to discuss in class. Think about your answer before you open the hint.
 
-**1. Why $A - B$ is not commutative and $A \cup B$ yeah?**
+**1. Why is $A - B$ not commutative while $A \cup B$ is?**
 
 ::: {.callout-tip collapse="true"}
-## Reasoned Track
+## Reasoned hint
 
-Because the union and the intersection are **symmetrical in definition**: «$x$ it is in one or the other” does not distinguish roles. The difference, on the other hand, establishes an asymmetrical role: one brings the elements and the other removes them.
+Because the union and the intersection are **symmetrical in definition**: «$x$ it is in one or the other” does not distinguish roles. The difference, on the other hand, gives them asymmetric roles: one provides the elements and the other removes them.
 
-Rebound question: what relationship must be met for $A - B = B - A$? Only if $A = B$, and in that case both are $\varnothing$.
+Follow-up question: what relationship is needed for $A - B = B - A$? Only if $A = B$, and in that case both are $\varnothing$.
 :::
 
-**2. How should they be $A$ and $B$ for that $\overline{A \cap B} = \overline{A} \cap \overline{B}$?**
+**2. What must $A$ and $B$ be for $\overline{A \cap B} = \overline{A} \cap \overline{B}$?**
 
 ::: {.callout-tip collapse="true"}
-## Reasoned Track
+## Reasoned hint
 
-By De Morgan we know that the first member is $\overline{A} \cup \overline{B}$. So the question is equivalent to demanding
+By De Morgan we know that the left-hand side is $\overline{A} \cup \overline{B}$. So the question amounts to requiring
 
 $$
 \overline{A} \cup \overline{B} = \overline{A} \cap \overline{B},
 $$
 
-this is only true if $\overline{A} = \overline{B}$, i.e., if $A = B$. Moral: The equality that many write carelessly is only true in a degenerate case.
+this is only true if $\overline{A} = \overline{B}$, i.e., if $A = B$. Moral: the equality many people write carelessly is only true in a degenerate case.
 :::
 
-**3. What relationship they must fulfill $A$ and $B$ for which $P(A \cup B) = P(A)$ and $P(A \cap B) = P(B)$?**
+**3. What relationship must $A$ and $B$ satisfy so that $P(A \cup B) = P(A)$ and $P(A \cap B) = P(B)$?**
 
 ::: {.callout-tip collapse="true"}
-## Reasoned Track
+## Reasoned hint
 
-Both conditions say the same thing: that $B \subset A$. If $B$ is within $A$, joining them adds nothing and intersecting them leaves exactly $B$. Draw it: The Venn diagram with one circle inside the other solves the question in a swipe.
+Both conditions say the same thing: that $B \subset A$. If $B$ is within $A$, joining them adds nothing and intersecting them leaves exactly $B$. Draw it: A Venn diagram with one circle inside the other settles the question at a glance.
 :::
 
 **4. Can you have $A \cap B = \varnothing$ being $A$ and $B$ not empty and very large?**
 
 ::: {.callout-tip collapse="true"}
-## Reasoned Track
+## Reasoned hint
 
-Yeah, and that's normal. In the die, $\{1,3,5\}$ and $\{2,4,6\}$ are large, not empty and disjoint: between the two they exhaust the entire sample space. Let two events be **inconsistent** it doesn’t say anything about their size or probability; it just says they don’t share results.
+Yes, and that is normal. In the die, $\{1,3,5\}$ and $\{2,4,6\}$ are large, not empty and disjoint: between the two they exhaust the entire sample space. Being **mutually exclusive** says nothing about the size or probability of two events; only that they share no outcomes.
 
-Bounce: Can there be three non-empty, two-to-two mutually exclusive events in the die? Yes: $\{1,2\}$, $\{3,4\}$ and $\{5,6\}$. And four? Also, but some will have to be elementary.
+Follow-up: can there be three non-empty, pairwise mutually exclusive events with a die? Yes: $\{1,2\}$, $\{3,4\}$ and $\{5,6\}$. And four? Yes, but at least two of them would have to be elementary.
 :::
 
 ## Quick Review
 
-- The union, intersection and complementary meet commutative, associative, **the two distributive**, neutral, complementary, idempotent and simplistic.
-- Three properties are required memorization: $\overline{\overline{A}} = A$ and De Morgan's two laws.
+- Union, intersection and complement satisfy the commutative, associative, **both distributive**, neutral, complement, idempotent and absorption laws.
+- Three properties must be memorized: $\overline{\overline{A}} = A$ and De Morgan's two laws.
 - $\overline{A \cup B} = \overline{A} \cap \overline{B}$ is the "**ni...ni...**": none occurs.
-- $\overline{A \cap B} = \overline{A} \cup \overline{B}$ it is the "**not both at once**": at least one fails.
-- The opposite of “both approve” is “at least one suspends,” never “both suspend.”
-- $A - B$ is always written as $A \cap \overline{B}$, because we only know how to calculate probabilities of junctions, intersections and opposites.
-- The master table translates eight typical statements; copy y use it before calculating anything.
+- $\overline{A \cap B} = \overline{A} \cup \overline{B}$ is “**not both at once**”: at least one fails.
+- The complement of “both pass” is “at least one fails”, never “both fail”.
+- $A - B$ is always written as $A \cap \overline{B}$, because we only know how to calculate probabilities of unions, intersections and complements.
+- The master table translates eight typical statements; copy it and use it before calculating anything.
 
-In the next section we change scene: we go from a single experiment to **compound experiments** by several stages, and the most profitable tool of the whole topic appears, the weighted tree.
+In the next section we change scene: we go from a single experiment to **compound experiments** with several stages, and the most profitable tool of the whole topic appears, the weighted tree.

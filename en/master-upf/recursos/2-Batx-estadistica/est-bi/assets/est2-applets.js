@@ -37,9 +37,9 @@
     return String(Object.is(y, -0) ? 0 : y);
   }
   /* coma decimal en texto visible (español) */
-  function nc(x, d) { return fmt(x, d).replace('.', ','); }
-  /* coma decimal dentro de KaTeX: 1{,}5 evita separación tipográfica */
-  function kf(x, d) { return fmt(x, d).replace('.', '{,}'); }
+  function nc(x, d) { return fmt(x, d); }
+  /* coma decimal dentro de KaTeX: 1.5 evita separación tipográfica */
+  function kf(x, d) { return fmt(x, d); }
 
   function tex(root) {
     if (!window.katex) return;

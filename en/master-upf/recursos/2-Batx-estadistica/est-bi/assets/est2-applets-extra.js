@@ -60,49 +60,49 @@
     ejemplo: {
       titulo: 'Example of class',
       xLabel: 'X', yLabel: 'Y',
-      nota: 'Five points of guidance from the notes: gives $\\bar{x}=3$, $\\bar{y}=4$, $\\sigma_{XY}=1{,}8$, $r=0{,}9$ and $r^2=0{,}81$.',
+      nota: 'Five points of guidance from the notes: gives $\\bar{x}=3$, $\\bar{y}=4$, $\\sigma_{XY}=1.8$, $r=0.9$ and $r^2=0.81$.',
       pts: [[1,2],[2,3],[3,5],[4,4],[5,6]]
     },
     positiva: {
-      titulo: 'Positive strong',
-      xLabel: 'Hours of study', yLabel: 'Note',
-      nota: 'The more hours of study, the better note. The cloud is extended upward and $r$ approaches $+1$.',
+      titulo: 'Strong positive',
+      xLabel: 'Hours of study', yLabel: 'Mark',
+      nota: 'The more hours of study, the better the mark. The cloud slopes upwards and $r$ approaches $+1$.',
       pts: [[1,3.1],[2,2.6],[3,4.4],[4,4.1],[5,6.0],[6,5.4],[7,7.3],[8,7.0],[9,8.6],[10,8.2]]
     },
     negativa: {
       titulo: 'Strong negative',
-      xLabel: 'Hours of video games', yLabel: 'Note',
+      xLabel: 'Hours of video games', yLabel: 'Mark',
       nota: 'Inverse relationship: when $X$ grows, $Y$ decreases. $\\sigma_{XY}$ and $r$ are negative.',
       pts: [[0.5,9.1],[1,7.6],[1.5,8.3],[2,6.5],[2.5,7.2],[3,5.4],[3.5,5.9],[4,4.3],[5,3.9],[6,2.4]]
     },
     nula: {
       titulo: 'Null correlation',
-      xLabel: 'Number of shoes', yLabel: 'Note',
-      nota: 'Without clear direction: $r\\approx 0$. The number of shoes does not give information about the note.',
+      xLabel: 'Shoe size', yLabel: 'Mark',
+      nota: 'No clear direction: $r\\approx 0$. Shoe size gives no information about the mark.',
       pts: [[36,7.2],[37,4.1],[38,8.3],[38,5.0],[39,6.4],[40,3.2],[40,8.8],[41,5.6],[42,7.0],[42,4.4],[43,6.8],[44,5.2]]
     },
     nolineal: {
       titulo: 'Nonlinear (r ≈ 0)',
-      xLabel: 'Dose (g/m)²)', yLabel: 'Harvest (kg/m²)',
-      nota: 'The points follow a perfect parable $y=8-0{,}3(x-5)^2$. There is an exact relationship, but $r$ only detects linear relationships.',
+      xLabel: 'Dose (g/m²)', yLabel: 'Harvest (kg/m²)',
+      nota: 'The points follow a perfect parable $y=8-0.3(x-5)^2$. There is an exact relationship, but $r$ only detects linear relationships.',
       pts: [[1,3.2],[2,5.3],[3,6.8],[4,7.7],[5,8.0],[6,7.7],[7,6.8],[8,5.3],[9,3.2]]
     },
     espuria: {
       titulo: 'Spurious correlation',
-      xLabel: 'Ice cream (hundreds)', yLabel: 'Insolations',
-      nota: '$r$ it is very high, but the ice cream does not cause sunstroke: a third variable, the temperature, makes it grow both at once.',
+      xLabel: 'Ice cream (hundreds)', yLabel: 'Sunstroke cases',
+      nota: '$r$ is very high, but ice cream does not cause sunstroke: a third variable, temperature, makes both grow at once.',
       pts: [[1,3],[2,6],[2.5,6],[3,9],[4,10],[5,14],[6,16],[7,20],[8,22],[9,27]]
     },
     pintura: {
-      titulo: 'Painting (Notes 2.7.2.1)',
+      titulo: 'Paint (Notes 2.7.2.1)',
       xLabel: 'Concentration (g/l)', yLabel: 'Drying time (min)',
-      nota: 'Four pairs of the solved example of the regression line: $y=0{,}1153x+15{,}63$; $x=8{,}5y-132{,}5$; $r\\approx 0{,}99$.',
+      nota: 'Four pairs of the solved example of the regression line: $y=0.1153x+15.63$; $x=8.5y-132.5$; $r\\approx 0.99$.',
       pts: [[5,16],[10,17],[20,18],[30,19]]
     },
     exacta: {
       titulo: 'Linear exact negative',
       xLabel: 'X', yLabel: 'Y',
-      nota: 'All points are above $y=-2x+12$. Da $r=-1$.',
+      nota: 'All the points lie on $y=-2x+12$. It gives $r=-1$.',
       pts: [[1,10],[2,8],[3,6],[4,4],[5,2]]
     }
   };
@@ -110,20 +110,20 @@
   /* Tablas de doble entrada (formato: xs, ys, n[i][j] con i=fila Y, j=col X) */
   var TABLAS = {
     estudio: {
-      titulo: 'Hours of estudio × nota',
-      xLab: 'Hours of study', yLab: 'Note',
+      titulo: 'Study hours × mark',
+      xLab: 'Hours of study', yLab: 'Mark',
       xs: [2, 4, 6], ys: [4, 6, 8, 10],
       n: [[6,2,0],[5,6,3],[2,7,6],[1,3,9]]
     },
     bus: {
-      titulo: 'Travel buses × minutos',
+      titulo: 'Buses × minutes',
       xLab: 'Buses per day', yLab: 'Minutes of travel',
       xs: [1, 2, 3], ys: [10, 20, 30, 40],
       n: [[8,3,1],[5,9,4],[2,6,8],[1,2,6]]
     },
     indep: {
       titulo: 'Almost independent',
-      xLab: 'Hours of study', yLab: 'Note',
+      xLab: 'Hours of study', yLab: 'Mark',
       xs: [2, 4, 6], ys: [4, 6, 8, 10],
       n: [[4,5,5],[5,6,7],[4,5,5],[3,4,4]]
     }
@@ -167,7 +167,7 @@
     if (norm < 1.5) step = mag; else if (norm < 3) step = 2 * mag;
     else if (norm < 7) step = 5 * mag; else step = 10 * mag;
     var t = [], first = Math.ceil(d0 / step) * step;
-    for (var x = first; x <= d1 + step * 1e-9; x += step) t.push(Math.round(x / step * 1e6) / 1e6);
+    for (var x = first; x <= d1 + step * 1e-9; x += step) t.push(Math.round(Math.round(x / step) * step * 1e10) / 1e10);
     return t;
   }
 
@@ -379,8 +379,8 @@
         el.type = 'range'; el.min = f.min; el.max = f.max; el.step = f.step || 1; el.value = f.value;
         var live = document.createElement('span');
         live.className = 'mx-mono'; live.style.fontSize = '.82rem';
-        live.textContent = String(el.value).replace('.', ',');
-        el.addEventListener('input', function(){ live.textContent = String(el.value).replace('.', ','); });
+        live.textContent = String(el.value);
+        el.addEventListener('input', function(){ live.textContent = String(el.value); });
         el.className = 'mx-in';
         lab.appendChild(el); lab.appendChild(live);
       } else if (f.type === 'check') {
@@ -520,8 +520,8 @@
 
   R.tabla2d = function (n) {
     shell(n,
-      'Double entry table',
-      'Choose an example of class. You will see the table with the marginal row and column totals and the $N$.',
+      'Two-way table',
+      'Choose a class example. You will see the table with the row and column marginal totals and $N$.',
       [ { type: 'presets', list: Object.keys(TABLAS).map(function (k) {
             return { label: TABLAS[k].titulo, apply: function (ctl) { ctl.tabla.value = k; } };
           })
@@ -542,8 +542,8 @@
         return r.html +
           '<div class="mx-info">Check: Σ row totals = ' + r.fil.reduce(function(a,b){return a+b;},0) +
           ' and Σ column totals = ' + r.col.reduce(function(a,b){return a+b;},0) + '. Must match $N = ' + r.N + '$.</div>' +
-          '<div class="mx-info">The most frequent box (' + T.xLab + '=' + T.xs[maxJ] + ', ' + T.yLab + '=' + T.ys[maxI] + ') vale ' +
-          K('n_{' + (maxI+1) + (maxJ+1) + '} = ' + maxN) + 'Its relative frequency is ' +
+          '<div class="mx-info">The most frequent cell (' + T.xLab + '=' + T.xs[maxJ] + ', ' + T.yLab + '=' + T.ys[maxI] + ') is ' +
+          K('n_{' + (maxI+1) + (maxJ+1) + '} = ' + maxN) + '; its joint relative frequency is ' +
           K('h_{' + (maxI+1) + (maxJ+1) + '} = \\dfrac{' + maxN + '}{' + r.N + '} = ' + kf(hij, 3)) + '.</div>';
       });
   };
@@ -582,10 +582,10 @@
         var mx = xs.reduce(function(s,x,j){return s + x * r.col[j];},0) / r.N;
         var my = ys.reduce(function(s,y,i){return s + y * r.fil[i];},0) / r.N;
         return '<div class="ap-split"><div class="ap-pane">' +
-                 barChart(r.col, xs, {title:'Marginal of X'+T.xLab+')', color:'#1976d2', xLabel: T.xLab}) +
+                 barChart(r.col, xs, {title:'Marginal of X ('+T.xLab+')', color:'#1976d2', xLabel: T.xLab}) +
                  '<div class="mx-info">' + K('\\bar{x} = \\dfrac{\\sum f_{i\\bullet}\\, x_i}{N} = ' + kf(mx, 3)) + '</div>' +
                '</div><div class="ap-pane">' +
-                 barChart(r.fil, ys, {title:'Marginal of Y'+T.yLab+')', color:'#c62828', xLabel: T.yLab}) +
+                 barChart(r.fil, ys, {title:'Marginal of Y ('+T.yLab+')', color:'#c62828', xLabel: T.yLab}) +
                  '<div class="mx-info">' + K('\\bar{y} = \\dfrac{\\sum f_{\\bullet j}\\, y_j}{N} = ' + kf(my, 3)) + '</div>' +
                '</div></div>' +
                '<div class="mx-info">Margins describe each variable separately; the inside of the table relates both.</div>';
@@ -597,8 +597,8 @@
      ================================================================== */
   R.condicionadas = function (n) {
     shell(n,
-      'Distributions of Y conditioned to X',
-      'Select a value from X. The column becomes a percentage distribution and we calculate the conditioned mean.',
+      'Distributions of Y conditional on X',
+      'Select a value of X. The column becomes a percentage distribution and we calculate the conditional mean.',
       [ { id: 'tabla', label: 'Table', type: 'select',
           options: Object.keys(TABLAS).map(function(k){ return {value:k,label:TABLAS[k].titulo}; }),
           value: 'estudio' },
@@ -623,11 +623,11 @@
         h += '<tr><th>Frequency</th>';
         col.forEach(function(f){ h += '<td>' + f + '</td>'; });
         h += '<td class="ap-mg">' + tot + '</td></tr>';
-        h += '<tr><th>Rel. conditioned</th>';
+        h += '<tr><th>Conditional rel. freq.</th>';
         hji.forEach(function(f){ h += '<td>' + nc(f, 3) + '</td>'; });
         h += '<td class="ap-mg">1</td></tr></tbody></table>';
-        return '<div>Fix ' + K(T.xLab + ' = ' + xVal) + ' and we just look at that column:</div>' + h +
-               '<div class="mx-info">Medium Conditioned ' + K('\\bar{y}\\mid_{X=' + xVal + '} = ' + kf(mcond, 3)) + '. Comparing the three columns of all values of X clearly shows whether or not the mean of Y depends on X.</div>';
+        return '<div>Fix ' + '<b>' + esc(T.xLab) + ' = ' + xVal + '</b>' + ' and we just look at that column:</div>' + h +
+               '<div class="mx-info">Conditional mean ' + K('\\bar{y}\\mid_{X=' + xVal + '} = ' + kf(mcond, 3)) + '. Comparing the three columns of all values of X clearly shows whether or not the mean of Y depends on X.</div>';
       });
   };
 
@@ -650,7 +650,7 @@
       [ { id: 'tabla', label: 'Table', type: 'select',
           options: Object.keys(TABLAS).map(function(k){ return {value:k,label:TABLAS[k].titulo}; }),
           value: 'estudio' },
-        { id: 'mezcla', label: 'Mixing towards independence (0 to 100%)', type: 'range', min: 0, max: 100, step: 1, value: 0 }
+        { id: 'mezcla', label: 'Mix towards independence (0 to 100%)', type: 'range', min: 0, max: 100, step: 1, value: 0 }
       ],
       function (v) {
         var T = TABLAS[v.tabla];
@@ -671,7 +671,7 @@
             var col = diff > 0.5 ? '#e8f5e9' : diff < -0.5 ? '#ffebee' : '#f5f5f5';
             h += '<td style="background:' + col + '">' +
                  '<div><b>' + fmt(mez, 1) + '</b></div>' +
-                 '<div style="font-size:.72rem;color:#546e7a">obs ' + obs + ' · esp ' + fmt(exp, 1) + '</div></td>';
+                 '<div style="font-size:.72rem;color:#546e7a">observed ' + obs + ' · expected ' + fmt(exp, 1) + '</div></td>';
           });
           h += '<td class="ap-mg">' + er.fil[i] + '</td></tr>';
         });
@@ -708,7 +708,7 @@
           showMedias: true, showCentro: true, quadrants: true
         }) +
         '<div class="mx-info">Sum of products: ' + K('\\sum(x_i-\\bar{x})(y_i-\\bar{y}) = ' + kf(c.cov * c.N, 3)) +
-        '; covarianza ' + K('\\sigma_{XY} = ' + kf(c.cov, 3)) + '.</div>';
+        '; covariance ' + K('\\sigma_{XY} = ' + kf(c.cov, 3)) + '.</div>';
       });
   };
 
@@ -718,7 +718,7 @@
   R.covarianza = function (n) {
     shell(n,
       'Covariance step by step',
-      'Enter two X and Y series of the same size. The applet displays the deviation table and applies the conceptual and operational formula.',
+      'Enter two series X and Y of the same size. The applet displays the table of deviations and applies the definition formula and the computational formula.',
       [ chipsEsc(['ejemplo','positiva','negativa','pintura','exacta']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 }
@@ -738,13 +738,13 @@
                '</td><td>' + nc(dx,3) + '</td><td>' + nc(dy,3) + '</td>' +
                '<td>' + nc(pr,3) + '</td><td>' + nc(xy,3) + '</td></tr>';
         }
-        h += '<tr><th colspan="5" class="ap-total">Sums</th>' +
+        h += '<tr><th colspan="5" class="ap-total">Totals</th>' +
              '<td class="ap-mg">' + nc(sumD,3) + '</td><td class="ap-mg">' + nc(sumXY,3) + '</td></tr></tbody></table>';
         var badge = '<span class="ap-badge ' + (c.cov > 0 ? 'pos' : c.cov < 0 ? 'neg' : 'zero') + '">σXY = ' + nc(c.cov, 3) + '</span>';
         return h +
-          '<div class="mx-info">Conceptual formula: ' +
+          '<div class="mx-info">Definition formula: ' +
           KD('\\sigma_{XY} = \\dfrac{1}{N}\\sum(x_i-\\bar{x})(y_i-\\bar{y}) = \\dfrac{' + kf(sumD,3) + '}{' + c.N + '} = ' + kf(c.cov,3)) +
-          'Operating formula: ' +
+          'Computational formula: ' +
           KD('\\sigma_{XY} = \\dfrac{\\sum x_i y_i}{N} - \\bar{x}\\bar{y} = \\dfrac{' + kf(sumXY,3) + '}{' + c.N + '} - ' + kf(c.mx,3) + '\\cdot ' + kf(c.my,3) + ' = ' + kf(c.cov,3)) +
           '</div>' + badge;
       });
@@ -758,7 +758,7 @@
       'Covariance with double entry table',
       'Apply the formula ' + KD('\\sigma_{XY} = \\dfrac{\\sum\\sum n_{ij}x_i y_j}{N} - \\bar{x}\\bar{y}') + ' on the tables of the notes.',
       [ { id: 'tabla', label: 'Table', type: 'select',
-          options: [{value:'estudio',label:'Hours of estudio × nota'},{value:'bus',label:'Travel buses × minutos'}],
+          options: [{value:'estudio',label:'Study hours × mark'},{value:'bus',label:'Buses × minutes'}],
           value: 'estudio' } ],
       function (v) {
         var T = TABLAS[v.tabla];
@@ -771,7 +771,7 @@
         }
         var cov = sumn / r.N - mx * my;
         // detalle por columnas
-        var det = '<table class="ap-tbl ap-2d"><thead><tr><th>Col X</th><th>Calculation</th><th>Suma</th></tr></thead><tbody>';
+        var det = '<table class="ap-tbl ap-2d"><thead><tr><th>Column X</th><th>Calculation</th><th>Sum</th></tr></thead><tbody>';
         T.xs.forEach(function(x, j){
           var partes = [], suma = 0;
           for (var i = 0; i < T.ys.length; i++) {
@@ -801,16 +801,16 @@
       [ chipsEsc(['ejemplo','positiva','negativa','nula','nolineal','espuria','pintura','exacta']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 },
-        { id: 'medias', label: 'Show stockings', type: 'check', value: true },
+        { id: 'medias', label: 'Show means', type: 'check', value: true },
         { id: 'centro', label: 'Show center of gravity (x̄, ȳ)', type: 'check', value: true }
       ],
       function (v, ctl) {
         var p = parseXY(ctl);
         var c = S.calc2d(p);
-        var forma = c.r > 0.75 ? 'linear Positive Strong' :
-                    c.r > 0.35 ? 'linear Positive Moderate' :
-                    c.r > -0.35 ? 'without clear linear dependence' :
-                    c.r > -0.75 ? 'negative Linear Moderate' : 'linear Negative Strong';
+        var forma = c.r > 0.75 ? 'Strong positive linear' :
+                    c.r > 0.35 ? 'Moderate positive linear' :
+                    c.r > -0.35 ? 'No clear linear dependence' :
+                    c.r > -0.75 ? 'Moderate negative linear' : 'Strong negative linear';
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), {
           title: 'Scatter diagram (point cloud)',
           xLabel: 'X', yLabel: 'Y',
@@ -826,7 +826,7 @@
   R.correlacion = function (n) {
     shell(n,
       'Pearson correlation coefficient',
-      'Choose a stage or paste your own pairs. The applet calculates $r$ and classifies it on the intensity scale.',
+      'Choose a scenario or paste your own pairs. The applet calculates $r$ and classifies it on the strength scale.',
       [ chipsEsc(['ejemplo','positiva','negativa','nula','nolineal','espuria','pintura','exacta']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 }
@@ -856,7 +856,7 @@
           '<div class="ap-kv"><b>σXY</b><span>' + nc(c.cov, 3) + '</span></div>' +
           '<div class="ap-kv"><b>σX · σY</b><span>' + nc(c.sdx * c.sdy, 3) + '</span></div>' +
           '<div class="ap-kv"><b>r</b><span>' + nc(c.r, 4) + '</span></div>' +
-          '<div class="ap-kv"><b>Intensity</b><span>' + etq + '</span></div>' +
+          '<div class="ap-kv"><b>Strength</b><span>' + etq + '</span></div>' +
         '</div>' +
         '<div class="mx-info">' + KD('r = \\dfrac{\\sigma_{XY}}{\\sigma_X\\,\\sigma_Y} = \\dfrac{' + kf(c.cov,3) + '}{' + kf(c.sdx,3) + '\\cdot ' + kf(c.sdy,3) + '} = ' + kf(c.r,4)) + '</div>' +
         '<span class="ap-badge ' + col + '">r = ' + nc(c.r, 4) + '</span>';
@@ -868,8 +868,8 @@
      ================================================================== */
   R.determinacion = function (n) {
     shell(n,
-      'Determination coefficient r²',
-      'The square of the correlation coefficient measures the ratio of the variability of Y explained linearly by X.',
+      'Coefficient of determination r²',
+      'The square of the correlation coefficient measures the proportion of the variability of Y explained linearly by X.',
       [ chipsEsc(['ejemplo','positiva','negativa','pintura','nula','nolineal']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 }
@@ -892,7 +892,7 @@
           180, 180, 'Donut R²');
         return '<div class="ap-split"><div class="ap-pane">' + donut + '</div><div class="ap-pane">' +
           '<div class="mx-info">' + KD('r^2 = \\dfrac{\\sigma_{XY}^2}{\\sigma_X^2\\,\\sigma_Y^2} = ' + kf(c.r2, 4)) + '</div>' +
-          '<div class="mx-info">Approximately the <b>' + nc(pct, 1) + '&nbsp;%</b> the variability of $Y$ it is linearly associated with $X$.</div>' +
+          '<div class="mx-info">Approximately <b>' + nc(pct, 1) + '&nbsp;%</b> of the variability of $Y$ is linearly associated with $X$.</div>' +
           '<div class="mx-info">The rest is due to other nonlinear or uncaptured factors: remember that $r^2$ does NOT demonstrate causation.</div>' +
           '</div></div>';
       });
@@ -904,12 +904,12 @@
   R.rectas = function (n) {
     shell(n,
       'The two regression lines',
-      'The line $Y|X$ minimizes vertical distances; the line $X|Y$ minimizes horizontal distances. They are always cut in $(\\bar{x},\\bar{y})$.',
+      'The line $Y|X$ minimises vertical distances; the line $X|Y$ minimises horizontal distances. They always intersect at $(\\bar{x},\\bar{y})$.',
       [ chipsEsc(['ejemplo','positiva','negativa','pintura','exacta']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 },
-        { id: 'yx', label: 'Recta Y|X', type: 'check', value: true },
-        { id: 'xy', label: 'Recta X|Y', type: 'check', value: true }
+        { id: 'yx', label: 'Line Y|X', type: 'check', value: true },
+        { id: 'xy', label: 'Line X|Y', type: 'check', value: true }
       ],
       function (v, ctl) {
         var p = parseXY(ctl);
@@ -922,11 +922,11 @@
           K('Y|X:\\ y - \\bar{y} = \\dfrac{\\sigma_{XY}}{\\sigma_X^2}(x - \\bar{x})') + ' &rarr; ' +
           K('y = ' + kf(c.bYX, 3) + 'x ' + (c.aYX >= 0 ? '+ ' : '- ') + kf(Math.abs(c.aYX), 3)) + '<br>' +
           K('X|Y:\\ x - \\bar{x} = \\dfrac{\\sigma_{XY}}{\\sigma_Y^2}(y - \\bar{y})') + ' &rarr; ' +
-          K('x = ' + kf(c.bXY, 3) + 'and ' + (c.aXY >= 0 ? '+ ' : '- ') + kf(Math.abs(c.aXY), 3)) +
+          K('x = ' + kf(c.bXY, 3) + 'y ' + (c.aXY >= 0 ? '+ ' : '- ') + kf(Math.abs(c.aXY), 3)) +
           '</div>';
         var prod = c.bYX * c.bXY;
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), opts) + eq +
-               '<div class="mx-info">Checking the product of earrings: ' +
+               '<div class="mx-info">Checking the product of the slopes: ' +
                K('b_{YX}\\cdot b_{XY} = ' + kf(c.bYX,3) + '\\cdot ' + kf(c.bXY,3) + ' = ' + kf(prod,4) + ' = r^2') + '.</div>';
       });
   };
@@ -937,7 +937,7 @@
   R.residuos = function (n) {
     shell(n,
       'Residuals of the Y|X line',
-      'The vertical purple segments are the waste $e_i = y_i - \\hat{y}_i$. The line of least squares makes the sum of its squares minimum.',
+      'The vertical purple segments are the residuals $e_i = y_i - \\hat{y}_i$. The least squares line makes the sum of their squares minimal.',
       [ chipsEsc(['ejemplo','positiva','negativa','pintura']),
         { id: 'datosX', label: 'X', value: '1 2 3 4 5', rows: 2 },
         { id: 'datosY', label: 'Y', value: '2 3 5 4 6', rows: 2 }
@@ -956,10 +956,10 @@
         }
         filas += '<tr><th colspan="5" class="ap-total">Σ e²</th><td class="ap-mg">' + nc(sce,3) + '</td></tr></tbody></table>';
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), {
-          title: 'Vertical waste', xLabel: 'X', yLabel: 'Y',
+          title: 'Vertical residuals', xLabel: 'X', yLabel: 'Y',
           rectaYX: { a: c.aYX, b: c.bYX }, showResiduos: true, showCentro: true
         }) + filas +
-        '<div class="mx-info">Individuals with higher positive/negative residue: <b>i = ' + (iMax+1) + '</b>, e = ' + nc(eMax, 3) + '. Positive waste is “above expected” and negative waste is “below”.</div>';
+        '<div class="mx-info">Individual with the largest residual in absolute value: <b>i = ' + (iMax+1) + '</b>, e = ' + nc(eMax, 3) + '. A positive residual means “above the prediction” and a negative one “below”.</div>';
       });
   };
 
@@ -969,11 +969,11 @@
   R.inverso = function (n) {
     shell(n,
       'Reverse problem',
-      'The two regression lines are given and the center of gravity and correlation coefficient must be found. Modify the four coefficients and observe the resolution.',
-      [ { id: 'byx', label: 'b (recta Y|X, pendiente)', type: 'text', value: '0.6' },
-        { id: 'ayx', label: 'a (recta Y|X, ordenada)', type: 'text', value: '2' },
-        { id: 'bxy', label: 'b (recta X|Y, pendiente)', type: 'text', value: '1.2' },
-        { id: 'axy', label: 'a (recta X|Y, ordenada)', type: 'text', value: '-1' }
+      'The two regression lines are given and you must find the centre of gravity and the correlation coefficient. Change the four coefficients and watch the solution.',
+      [ { id: 'byx', label: 'b (line Y|X, slope)', type: 'text', value: '0.6' },
+        { id: 'ayx', label: 'a (line Y|X, intercept)', type: 'text', value: '2' },
+        { id: 'bxy', label: 'b (line X|Y, slope)', type: 'text', value: '1.2' },
+        { id: 'axy', label: 'a (line X|Y, intercept)', type: 'text', value: '-1' }
       ],
       function (v) {
         var byx = Number(String(v.byx).replace(',','.')),
@@ -988,11 +988,11 @@
         var xb = (bxy * ayx + axy) / denom;
         var yb = byx * xb + ayx;
         var r2 = byx * bxy;
-        if (r2 < 0) return '<div class="mx-bad ap-err">Product of earrings = ' + nc(r2, 4) + ' &lt; 0. Impossible: the two lines always have the same sign. Check the data.</div>';
-        if (r2 > 1) return '<div class="mx-bad ap-err">Product of earrings = ' + nc(r2, 4) + ' &gt; 1. Impossible: always $|r|\\le 1$. Check the data.</div>';
+        if (r2 < 0) return '<div class="mx-bad ap-err">Product of the slopes = ' + nc(r2, 4) + ' &lt; 0. Impossible: the two slopes always have the same sign. Check the data.</div>';
+        if (r2 > 1) return '<div class="mx-bad ap-err">Product of the slopes = ' + nc(r2, 4) + ' &gt; 1. Impossible: always $|r|\\le 1$. Check the data.</div>';
         var r = Math.sign(byx) * Math.sqrt(r2);
         return '<div class="mx-info">System:' +
-          KD('\\left\\{\\begin{array}{l} y = ' + kf(byx,3) + 'x ' + (ayx>=0?'+ ':'- ') + kf(Math.abs(ayx),3) + ' \\\\ x = ' + kf(bxy,3) + 'and ' + (axy>=0?'+ ':'- ') + kf(Math.abs(axy),3) + '\\end{array}\\right.') +
+          KD('\\left\\{\\begin{array}{l} y = ' + kf(byx,3) + 'x ' + (ayx>=0?'+ ':'- ') + kf(Math.abs(ayx),3) + ' \\\\ x = ' + kf(bxy,3) + 'y ' + (axy>=0?'+ ':'- ') + kf(Math.abs(axy),3) + '\\end{array}\\right.') +
           'Substituting the first in the second: ' +
           KD('x = ' + kf(bxy,3) + '(' + kf(byx,3) + 'x ' + (ayx>=0?'+ ':'- ') + kf(Math.abs(ayx),3) + ') ' + (axy>=0?'+ ':'- ') + kf(Math.abs(axy),3)) +
           '</div>' +
@@ -1003,7 +1003,7 @@
           '<div class="ap-kv"><b>r</b><span>' + nc(r, 4) + '</span></div>' +
           '</div>' +
           scatter([[xb,yb]], {
-            title: 'The two straight lines are cut into (x̄, ȳ)', xLabel: 'X', yLabel: 'Y',
+            title: 'The two lines intersect at (x̄, ȳ)', xLabel: 'X', yLabel: 'Y',
             xMin: xb - 5, xMax: xb + 5, yMin: yb - 5, yMax: yb + 5,
             rectaYX: {a: ayx, b: byx}, rectaXY: {a: axy, b: bxy}, showCentro: true
           });
@@ -1022,7 +1022,7 @@
       var mx = i;
       for (var k = i + 1; k < 3; k++) if (Math.abs(M[k][i]) > Math.abs(M[mx][i])) mx = k;
       var tmp = M[i]; M[i] = M[mx]; M[mx] = tmp;
-      if (Math.abs(M[i][i]) < 1e-12) throw Error('Poorly conditioned system for quadratic adjustment.');
+      if (Math.abs(M[i][i]) < 1e-12) throw Error('Ill-conditioned system for the quadratic fit.');
       for (var j = i + 1; j < 3; j++) {
         var f = M[j][i] / M[i][i];
         for (var l = i; l < 4; l++) M[j][l] -= f * M[i][l];
@@ -1040,14 +1040,14 @@
   R.cuadratica = function (n) {
     shell(n,
       'Quadratic regression y = a + bx + cx²',
-      'When the cloud presents a minimum or a maximum, The line is not enough. The applet solves the least squares system $3\\times 3$ and superimposes the parabola.',
+      'When the cloud has a minimum or a maximum, a straight line is not enough. The applet solves the least squares system $3\\times 3$ and superimposes the parabola.',
       [ chipsEsc(['nolineal','ejemplo','positiva']),
         { id: 'datosX', label: 'X', value: '1 2 3 4', rows: 2 },
         { id: 'datosY', label: 'Y', value: '3.7 0.9 0.2 1.2', rows: 2 }
       ],
       function (v, ctl) {
         var p = parseXY(ctl);
-        if (p.x.length < 3) throw Error('The quadratic adjustment needs at least 3 pairs.');
+        if (p.x.length < 3) throw Error('The quadratic fit needs at least 3 pairs.');
         var N = p.x.length;
         var sx=0, sx2=0, sx3=0, sx4=0, sy=0, sxy=0, sx2y=0;
         for (var i = 0; i < N; i++) {
@@ -1058,12 +1058,12 @@
         var abc = resolve3x3([[N,sx,sx2],[sx,sx2,sx3],[sx2,sx3,sx4]], [sy,sxy,sx2y]);
         var a = abc[0], b = abc[1], c2 = abc[2];
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), {
-          title: 'Cloud and Parable of Regression', xLabel: 'X', yLabel: 'Y',
+          title: 'Cloud and regression parabola', xLabel: 'X', yLabel: 'Y',
           parab: { a: a, b: b, c: c2 }, showCentro: true
         }) +
         '<div class="mx-info">System solved:' +
           KD('\\left\\{\\begin{array}{l} aN + b\\sum x_i + c\\sum x_i^2 = \\sum y_i \\\\ a\\sum x_i + b\\sum x_i^2 + c\\sum x_i^3 = \\sum x_i y_i \\\\ a\\sum x_i^2 + b\\sum x_i^3 + c\\sum x_i^4 = \\sum x_i^2 y_i \\end{array}\\right.') +
-          'Solution: ' + K('a = ' + kf(a,3) + ',\\ b = ' + kf(b,3) + ',\\ c = ' + kf(c2,3)) + '. Parable: ' +
+          'Solution: ' + K('a = ' + kf(a,3) + ',\\ b = ' + kf(b,3) + ',\\ c = ' + kf(c2,3)) + '. Parabola: ' +
           K('y = ' + kf(a,3) + (b>=0?' + ':' - ') + kf(Math.abs(b),3) + 'x ' + (c2>=0?'+ ':'- ') + kf(Math.abs(c2),3) + 'x^2') +
           '</div>';
       });
@@ -1080,7 +1080,7 @@
         { id: 'datosX', label: 'X', value: '5 10 20 30', rows: 2 },
         { id: 'datosY', label: 'Y', value: '16 17 18 19', rows: 2 },
         { id: 'dir', label: 'I want to estimate', type: 'select', options: [
-          {value:'y', label:'and from x (Y|X)'},
+          {value:'y', label:'y from x (Y|X)'},
           {value:'x', label:'x from y (X|Y)'}
         ], value: 'y' },
         { id: 'val', label: 'Known value', type: 'text', value: '16' }
@@ -1098,16 +1098,16 @@
           opt.xPred = val;
           var yp = c.aYX + c.bYX * val;
           var fuera = val < c.minX || val > c.maxX;
-          mensaje = 'To ' + K('x = ' + kf(val,3)) + ', la recta Y|X predice ' + K('\\hat{y} = ' + kf(yp,3)) + '. ' +
+          mensaje = 'To ' + K('x = ' + kf(val,3)) + ', the line Y|X predicts ' + K('\\hat{y} = ' + kf(yp,3)) + '. ' +
                     (fuera ? '<b>Extrapolation</b>: the value is outside the observed range ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. Estimation is risky.'
-                           : '<b>Interpolation</b>: the value is within the observed range ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. With $|r| = ' + nc(Math.abs(c.r),3) + '$ reliability is ' + (Math.abs(c.r) >= 0.9 ? 'very high.' : Math.abs(c.r) >= 0.7 ? 'alta.' : 'moderate or low.'));
+                           : '<b>Interpolation</b>: the value is within the observed range ['+nc(c.minX,2)+', '+nc(c.maxX,2)+']. With $|r| = ' + nc(Math.abs(c.r),3) + '$ the reliability is ' + (Math.abs(c.r) >= 0.9 ? 'very high.' : Math.abs(c.r) >= 0.7 ? 'alta.' : 'moderate or low.'));
         } else {
           opt.rectaXY = { a: c.aXY, b: c.bXY };
           opt.yPred = val;
           var xp = c.aXY + c.bXY * val;
           var fueraY = val < c.minY || val > c.maxY;
-          mensaje = 'To ' + K('y = ' + kf(val,3)) + ', la recta X|Y predice ' + K('\\hat{x} = ' + kf(xp,3)) + '. ' +
-                    (fueraY ? '<b>Extrapolation</b>: the value of $y$ it is outside the observed range.' : '<b>Interpolation</b>: the value is within the observed range.');
+          mensaje = 'To ' + K('y = ' + kf(val,3)) + ', the line X|Y predicts ' + K('\\hat{x} = ' + kf(xp,3)) + '. ' +
+                    (fueraY ? '<b>Extrapolation</b>: the value of $y$ is outside the observed range.' : '<b>Interpolation</b>: the value is within the observed range.');
         }
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), opt) +
                '<div class="mx-info">' + mensaje + '</div>' +
@@ -1121,7 +1121,7 @@
   R.interpolacion = function (n) {
     shell(n,
       'Interpolation vs. extrapolation',
-      'The green band marks the rank of $X$ observed. Move the slider to see how the reliability of the prediction changes when the new $x$ enters or leaves that band.',
+      'The green band marks the observed range of $X$. Move the slider to see how the reliability of the prediction changes when the new $x$ enters or leaves that band.',
       [ chipsEsc(['pintura','ejemplo','positiva','negativa','nolineal']),
         { id: 'datosX', label: 'X', value: '5 10 20 30', rows: 2 },
         { id: 'datosY', label: 'Y', value: '16 17 18 19', rows: 2 },
@@ -1135,9 +1135,9 @@
         var dentro = xE >= c.minX && xE <= c.maxX;
         var margen = dentro ? 0 : Math.min(Math.abs(xE - c.minX), Math.abs(xE - c.maxX));
         var etiqueta = dentro ?
-          '<span class="ap-badge pos">Safe Interpolation</span>' :
+          '<span class="ap-badge pos">Safe interpolation</span>' :
           (margen < (c.maxX - c.minX) * 0.25 ?
-           '<span class="ap-badge zero">Extrapolation nearby</span>' :
+           '<span class="ap-badge zero">Nearby extrapolation</span>' :
            '<span class="ap-badge neg">Risky extrapolation</span>');
         return scatter(p.x.map(function(x,i){return [x,p.y[i]];}), {
           title: 'Interpolation vs. extrapolation', xLabel: 'X', yLabel: 'Y',
@@ -1170,7 +1170,7 @@
         ]
       },
       {
-        titulo: 'Painting (Notes 2.7.2.1)',
+        titulo: 'Paint (Notes 2.7.2.1)',
         x: [5,10,20,30], y: [16,17,18,19],
         preguntas: [
           { q: 'x̄',   ans: 16.25, tol: 0.1 },
@@ -1185,25 +1185,25 @@
         y: [9.1,7.6,8.3,6.5,7.2,5.4,5.9,4.3,3.9,2.4],
         preguntas: [
           { q: 'σXY (sign)', ans: -1, tol: 0.5, esSigno: true },
-          { q: 'r (approx 2 dec)', ans: -0.95, tol: 0.05 }
+          { q: 'r (approx. 2 d.p.)', ans: -0.95, tol: 0.05 }
         ]
       }
     ];
     shell(n,
       'Two-dimensional trainer',
       'Choose an exercise, calculate by hand and check. The applet accepts up to the indicated tolerance.',
-      [ { id: 'ej', label: 'Financial year', type: 'select',
+      [ { id: 'ej', label: 'Exercise', type: 'select',
           options: ejercicios.map(function(e,i){ return {value:String(i), label:e.titulo}; }),
           value: '0' } ],
       function (v) {
         var e = ejercicios[Number(v.ej)];
         var c = S.calc2d({x:e.x, y:e.y});
         var respuestas = { 'x̄': c.mx, 'ȳ': c.my, 'σXY': c.cov, 'r': c.r, 'r²': c.r2,
-                           'σXY (sign)': Math.sign(c.cov), 'r (approx 2 dec)': c.r };
-        var h = '<table class="ap-tbl ap-2d"><thead><tr><th>Question</th><th>Write your answer</th><th>Correctness</th></tr></thead><tbody>';
+                           'σXY (sign)': Math.sign(c.cov), 'r (approx. 2 d.p.)': c.r };
+        var h = '<table class="ap-tbl ap-2d"><thead><tr><th>Question</th><th>Write your answer</th><th>Result</th></tr></thead><tbody>';
         e.preguntas.forEach(function (pr, idx) {
           h += '<tr><td>' + pr.q + '</td>' +
-               '<td><input class="ap-cell" data-ej="' + idx + '" style="width:5rem"></td>' +
+               '<td><input class="ap-cell" data-ej="' + idx + '" aria-label="Your answer for ' + pr.q + '" inputmode="decimal" style="width:5rem"></td>' +
                '<td data-out="' + idx + '">—</td></tr>';
         });
         h += '</tbody></table>' +
@@ -1217,7 +1217,8 @@
               e.preguntas.forEach(function (pr, idx) {
                 var inp = node.querySelector('[data-ej="' + idx + '"]');
                 var out = node.querySelector('[data-out="' + idx + '"]');
-                var val = Number(String(inp.value || '').replace(',','.'));
+                var raw = String(inp.value || '').trim();
+                var val = raw === '' ? NaN : Number(raw.replace(',','.'));
                 var truth = respuestas[pr.q];
                 if (!Number.isFinite(val)) { out.innerHTML = '<span class="mx-warn">?</span>'; return; }
                 var ok = pr.esSigno ? Math.sign(val) === truth
@@ -1237,7 +1238,7 @@
             };
           });
         }, 30);
-        return h + '<div class="mx-info">Write each answer with a comma or decimal point. The default tolerance is $\\pm 0{,}05$.</div>';
+        return h + '<div class="mx-info">Write each answer with a decimal point. The tolerance depends on each question.</div>';
       });
   };
 
@@ -1260,7 +1261,7 @@
         'window.EST2 available: ' + (window.EST2 ? '✓' : '✗') + '<br>' +
         'window.EST2.extra = true: ' + (extra ? '✓' : '✗') + '<br>' +
         'Applets in the registry: ' + keys + '<br>' +
-        'Applets on the page: ' + a + ', montados: ' + b + (a === b ? ' ✓' : ' ✗') + '<br>' +
+        'Applets on the page: ' + a + ', mounted: ' + b + (a === b ? ' ✓' : ' ✗') + '<br>' +
         'SVG graphics drawn: ' + g + '<br>' +
         'Errors registered: ' + (window.EST2 ? window.EST2.log.length : '—');
       el.style.color = (extra && a === b) ? '#1b5e20' : '#b71c1c';

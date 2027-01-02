@@ -36,7 +36,7 @@
     if (L.length > 6) throw Error('Maximum 6 stages so that the tree can be drawn.');
     var prod = L.reduce(function (a, b) { return a * b; }, 1);
     if (prod > (maxHojas || 64))
-      throw Error('The tree would have ' + prod + ' end branches and does not fit on screen. Try one product at most ' + (maxHojas || 64) + '.');
+      throw Error('The tree would have ' + prod + ' final branches and would not fit on the screen. Try a product of at most ' + (maxHojas || 64) + '.');
     return L;
   }
 
@@ -46,56 +46,56 @@
   var ESCEN_ARBOL = {
     menu: {
       etapas: '2 3',
-      nombres: 'Primer plato | Segundo plato',
-      ops: 'Ensalada, Sopa | Pollo, Pescado, Pasta',
-      cap: 'A menu with 2 first and 3 second: 2 · 3 = 6 different menus.'
+      nombres: 'First course | Second course',
+      ops: 'Salad, Soup | Chicken, Fish, Pasta',
+      cap: 'A menu with 2 starters and 3 main courses: 2 · 3 = 6 different menus.'
     },
     monedas: {
       etapas: '2 2 2',
-      nombres: 'Tirada 1 | Tirada 2 | Tirada 3',
+      nombres: 'Toss 1 | Toss 2 | Toss 3',
       ops: 'C, X | C, X | C, X',
       cap: 'Three coin tosses: 2 · 2 · 2 = 2³ = 8 results.'
     },
     ropa: {
       etapas: '3 2',
-      nombres: 'Camiseta | Pantalón',
+      nombres: 'T-shirt | Trousers',
       ops: 'Red, Green, Blue | Jeans, Tracksuit',
-      cap: 'Three T-shirts and two pants: 3 · 2 = 6 sets.'
+      cap: 'Three T-shirts and two pairs of trousers: 3 · 2 = 6 outfits.'
     },
     ruta: {
       etapas: '3 2 2',
-      nombres: 'Home→Plaza | Plaza→Parque | Parque→School',
+      nombres: 'Home→Square | Square→Park | Park→School',
       ops: 'a, b, c | d, e | f, g',
-      cap: 'Chained roads: 3 · 2 · 2 = 12 different routes.'
+      cap: 'Linked roads: 3 · 2 · 2 = 12 different routes.'
     },
     dado: {
       etapas: '2 6',
-      nombres: 'Moneda | Dado',
+      nombres: 'Coin | Die',
       ops: 'C, X | 1, 2, 3, 4, 5, 6',
-      cap: 'Currency and given at the same time: 2 · 6 = 12 equiprobable results.'
+      cap: 'Coin and die at the same time: 2 · 6 = 12 equally likely outcomes.'
     }
   };
 
   R.arbol = function (n) {
     shell(n,
       'Tree diagram',
-      'The tree diagram is the tool that exists <b> before</b> any formula: draw all cases and count them one by one. ' +
+      'The tree diagram is the tool that comes <b>before</b> any formula: draw all the cases and count them one by one. ' +
       'Write how many options each stage has separated by <b>spaces</b>. ' +
-      'Valid examples: <code>2 3</code> (first two and three seconds), <code>2 2 2</code> (three coin tosses), <code>3 2 2</code>. ' +
+      'Valid examples: <code>2 3</code> (two first and three second options), <code>2 2 2</code> (three coin tosses), <code>3 2 2</code>. ' +
       'In “Names” and “Options” separate the stages with the bar <code>|</code> and the options of each stage with <b>commas</b>: ' +
-      '<code>Ensalada, Sopa | Pollo, Pescado, Pasta</code>. ' +
+      '<code>Salad, Soup | Chicken, Fish, Pasta</code>. ' +
       'Notice how the number of final branches is always the same <b>product</b> of the options at each stage.',
       [
         { id: 'et',  label: 'Options by stage', type: 'text', value: '2 3' },
-        { id: 'nom', label: 'Names of the stages (separated by |)', type: 'text', value: 'Primer plato | Segundo plato' },
-        { id: 'ops', label: 'Options (stages with |, options with commas)', type: 'text', value: 'Ensalada, Sopa | Pollo, Pescado, Pasta' },
+        { id: 'nom', label: 'Names of the stages (separated by |)', type: 'text', value: 'First course | Second course' },
+        { id: 'ops', label: 'Options (stages with |, options with commas)', type: 'text', value: 'Salad, Soup | Chicken, Fish, Pasta' },
         { id: 'hojas', label: 'Display the list of final results', type: 'check', value: true },
         { type: 'presets', list: [
           { label: 'Menu of the day',       apply: function (c) { pon(c, 'menu'); } },
           { label: 'Three Coins',       apply: function (c) { pon(c, 'monedas'); } },
           { label: 'T-shirt and trousers',apply: function (c) { pon(c, 'ropa'); } },
-          { label: 'Chained routes',  apply: function (c) { pon(c, 'ruta'); } },
-          { label: 'Currency and Dice',      apply: function (c) { pon(c, 'dado'); } }
+          { label: 'Linked routes',  apply: function (c) { pon(c, 'ruta'); } },
+          { label: 'Coin and die',      apply: function (c) { pon(c, 'dado'); } }
         ] }
       ],
       function (v) {
@@ -141,7 +141,7 @@
       var cx = ml + anchoNivel * (i + 0.5);
       var nom = nombres[i] && nombres[i].length ? nombres[i] : 'Stage ' + (i + 1);
       body += txt(cx, 21, esc(nom), { size: 16, weight: '700', fill: COL.azulOsc });
-      body += txt(cx, 38, L[i] + (L[i] === 1 ? ' option' : ' opciones'), { size: 13.5, fill: '#546e7a' });
+      body += txt(cx, 38, L[i] + (L[i] === 1 ? ' option' : ' options'), { size: 13.5, fill: '#546e7a' });
       if (i > 0) body += line(ml + anchoNivel * i, 0, ml + anchoNivel * i, H - mb, '#e3ecf5', 1);
     }
 
@@ -190,10 +190,10 @@
     }
 
     /* Pie con la cuenta */
-    body += txt(W / 2, H - 6, esc(L.join(' · ') + ' = ' + hojas + ' final Branches'),
+    body += txt(W / 2, H - 6, esc(L.join(' · ') + ' = ' + hojas + ' final branches'),
                 { size: 16, weight: '700', fill: COL.azulOsc });
 
-    var fig = svgWrap(body, W, H, 'Tree diagram with ' + hojas + ' final Branches');
+    var fig = svgWrap(body, W, H, 'Tree diagram with ' + hojas + ' final branches');
 
     var prodTex = L.join(' \\cdot ') + ' = ' + hojas;
     return fig +
@@ -212,25 +212,25 @@
   R.multiplicacion = function (n) {
     shell(n,
       'Principle of multiplication',
-      'When a task is done by <b> chained steps</b> and all are performed (one <b> and </b> another <b> and</b> another), the total is the <b>product</b>. ' +
-      'Type the options for each box separated by spaces. Examples: <code>26 26 10 10</code> (two letters and two figures), ' +
-      '<code>10 10 10 10</code> (a 4-digit PIN), <code>2 6</code> (currency and dice). ' +
+      'When a task is done in <b>linked stages</b> and all of them are carried out (one <b>and</b> another <b>and</b> another), the total is the <b>product</b>. ' +
+      'Type the number of options for each position separated by spaces. Examples: <code>26 26 10 10</code> (two letters and two digits), ' +
+      '<code>10 10 10 10</code> (a 4-digit PIN), <code>2 6</code> (coin and die). ' +
       'There is no size limit here: test with large numbers and observe the combinatorial explosion.',
       [
-        { id: 'et', label: 'Options by box', type: 'text', value: '26 26 10 10' },
+        { id: 'et', label: 'Options per position', type: 'text', value: '26 26 10 10' },
         { type: 'presets', list: [
           { label: '4-digit PIN',   apply: function (c) { c.et.value = '10 10 10 10'; } },
-          { label: 'Spanish Tuition', apply: function (c) { c.et.value = '10 10 10 10 20 20 20'; } },
-          { label: 'Currency and Dice',      apply: function (c) { c.et.value = '2 6'; } },
+          { label: 'Spanish number plate', apply: function (c) { c.et.value = '10 10 10 10 20 20 20'; } },
+          { label: 'Coin and die',      apply: function (c) { c.et.value = '2 6'; } },
           { label: '3-course menu',   apply: function (c) { c.et.value = '2 3 4'; } },
-          { label: 'Password of 8',    apply: function (c) { c.et.value = '62 62 62 62 62 62 62 62'; } }
+          { label: '8-character password',    apply: function (c) { c.et.value = '62 62 62 62 62 62 62 62'; } }
         ] }
       ],
       function (v) {
         var L = String(v.et || '').trim().split(/[\s,;x·*]+/).filter(Boolean).map(Number);
         if (!L.length || L.some(function (x) { return !Number.isInteger(x) || x < 1; }))
           throw Error('Write positive integers separated by spaces. Example: 26 26 10 10');
-        if (L.length > 20) throw Error('Maximum 20 squares.');
+        if (L.length > 20) throw Error('Maximum 20 positions.');
 
         var tot = 1n;
         L.forEach(function (x) { tot *= BigInt(x); });
@@ -245,7 +245,7 @@
 
         var apr = bigAprox(tot);
         var nota = apr ? '<div class="mx-info">It is approximately ' + K(apr) +
-                   '. With numbers like this no one draws the tree anymore: it multiplies and point.</div>' : '';
+                   '. With numbers like this nobody draws the tree any more: you just multiply.</div>' : '';
 
         /* Comparación: cuánto tiempo llevaría probarlas todas a 1000 por segundo */
         var seg = Number(tot) / 1000;
@@ -257,16 +257,16 @@
           if (q > 24 && u === 'horas') { q /= 24; u = 'días'; }
           if (q > 365 && u === 'días') { q /= 365; u = 'years'; }
           tiempo = '<div class="mx-info"><b>Critical thinking.</b> If a machine tried 1,000 combinations per second, ' +
-                   'it would take some <b>' + nc(q, 2) + ' ' + u + '</b> to exhaust them all. ' +
-                   'This is exactly the idea on which the security of a password is held.</div>';
+                   'it would take some <b>' + nc(q, 2) + ' ' + ({ segundos: 'seconds', minutos: 'minutes', horas: 'hours', 'días': 'days' }[u] || u) + '</b> to try them all. ' +
+                   'This is exactly the idea behind the security of a password.</div>';
         }
 
         return slots +
           resultado(bigTxt(tot), 'different possible cases') +
           '<div class="mx-info">' + KD('N = ' + L.join(' \\cdot ') + ' = ' + bigTex(tot)) + '</div>' +
           nota + tiempo +
-          '<div class="mx-info">The key to recognizing it is the conjunction: <b>“and”</b> chains stages and translates into <b>multiply</b>. ' +
-          'If in the statement appears <b>‘o’</b> between exclusive options, then there are <b>add</b>: see the following applet.</div>';
+          '<div class="mx-info">The key to recognising it is the conjunction: <b>“and”</b> links stages and translates into <b>multiply</b>. ' +
+          'If the statement has an <b>“or”</b> between mutually exclusive options, then you have to <b>add</b>: see the next applet.</div>';
       });
   };
 
@@ -274,18 +274,18 @@
      3) adicion — sumar o multiplicar, esa es la cuestión
      ================================================================== */
   var CASOS_SUMA = [
-    { txt: 'On the card there are 4 first and 5 seconds. I ask for a first <b> and a second </b>.',
-      op: 'x', a: 4, b: 5, expl: 'The two stages are done both: they are chained. It multiplies.' },
-    { txt: 'On the card there are 4 first and 5 seconds. I ask <b>a Single</b> plate, first <b>or</b> second.',
-      op: '+', a: 4, b: 5, expl: 'It is a single choice between two groups that do not overlap. It adds up.' },
-    { txt: 'A train leaves at 9 with 3 free cars and another at 11 with 5 free cars. I take <b>a</b> train.',
-      op: '+', a: 3, b: 5, expl: 'Or one or the other: exclusionary cases. It adds up.' },
-    { txt: 'I choose t-shirt between 3 <b> and</b> pants between 5.',
-      op: 'x', a: 3, b: 5, expl: 'I wear the two garments: chained stages. It multiplies.' },
-    { txt: 'A code starts with a vowel (5 options)<b> or</b> with a number (10 options).',
-      op: '+', a: 5, b: 10, expl: 'The first character is one or the other, never both. It adds up.' },
-    { txt: 'A key has a vowel (5) followed by a figure (10).',
-      op: 'x', a: 5, b: 10, expl: 'There are two positions and both are filled. It multiplies.' }
+    { txt: 'The menu has 4 first courses and 5 second courses. I order a first course <b>and</b> a second course.',
+      op: 'x', a: 4, b: 5, expl: 'Both stages are carried out: they are linked. Multiply.' },
+    { txt: 'The menu has 4 first courses and 5 second courses. I order <b>just one</b> dish, a first course <b>or</b> a second course.',
+      op: '+', a: 4, b: 5, expl: 'It is a single choice between two groups that do not overlap. Add.' },
+    { txt: 'A train leaves at 9 with 3 free carriages and another at 11 with 5 free carriages. I get into <b>one</b> carriage.',
+      op: '+', a: 3, b: 5, expl: 'Either one or the other: mutually exclusive cases. Add.' },
+    { txt: 'I choose a T-shirt out of 3 <b>and</b> a pair of trousers out of 5.',
+      op: 'x', a: 3, b: 5, expl: 'I wear both garments: linked stages. Multiply.' },
+    { txt: 'A code begins with a vowel (5 options)<b> or</b> with a digit (10 options).',
+      op: '+', a: 5, b: 10, expl: 'The first character is one or the other, never both. Add.' },
+    { txt: 'A password has a vowel (5) followed by a digit (10).',
+      op: 'x', a: 5, b: 10, expl: 'There are two positions and both are filled. Multiply.' }
   ];
 
   R.adicion = function (n) {
@@ -298,13 +298,13 @@
       var h =
         '<h4 class="mx-title">Applet · Add or multiply</h4>' +
         '<div class="mx-instr">Read the statement and decide whether to <b>add</b> or <b>multiply</b>. ' +
-        'The track is in conjunction: <b>‘and’</b> (the two things are multiplied ' +
-        '<b>‘o’</b> between exclusionary cases leads to addition. Tap your answer and then move on to the next one.</div>' +
+        'The clue is in the conjunction: <b>“and”</b> (both things are done) means you multiply; ' +
+        '<b>“or”</b> between mutually exclusive cases means you add. Tap your answer and then move on to the next one.</div>' +
         '<div class="ap-enun">' + c.txt + '</div>' +
         '<div class="ap-btns">' +
-          '<button type="button" class="ap-chip" data-r="+">They add: ' + c.a + ' + ' + c.b + '</button>' +
-          '<button type="button" class="ap-chip" data-r="x">They multiply: ' + c.a + ' · ' + c.b + '</button>' +
-          '<button type="button" class="ap-chip" data-n="1">The following statement</button>' +
+          '<button type="button" class="ap-chip" data-r="+">Add: ' + c.a + ' + ' + c.b + '</button>' +
+          '<button type="button" class="ap-chip" data-r="x">Multiply: ' + c.a + ' · ' + c.b + '</button>' +
+          '<button type="button" class="ap-chip" data-n="1">Next statement</button>' +
         '</div>' +
         '<div class="mx-out ap-out"></div>';
       host.innerHTML = h;
@@ -315,12 +315,12 @@
         var val = c.op === '+' ? (c.a + c.b) : (c.a * c.b);
         var mal = c.op === '+' ? (c.a * c.b) : (c.a + c.b);
         out.innerHTML =
-          '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + (ok ? 'Right.' : 'It\'s not that.') + '</div>' +
+          '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + (ok ? 'Correct.' : 'Not quite.') + '</div>' +
           '<div class="mx-info">' + c.expl + ' The result is <b>' + val + '</b>' +
-          (c.op === '+' ? ' (' + c.a + ' + ' + c.b + '), no ' + mal + '.' : ' (' + c.a + ' · ' + c.b + '), no ' + mal + '.') +
+          (c.op === '+' ? ' (' + c.a + ' + ' + c.b + '), not ' + mal + '.' : ' (' + c.a + ' · ' + c.b + '), not ' + mal + '.') +
           '</div>' +
           '<div class="mx-info">General rule: ' +
-          KD('\\text{excluding Cases} \\Rightarrow n_1 + n_2 \\qquad \\text{chained Stages} \\Rightarrow n_1 \\cdot n_2') +
+          KD('\\text{exclusive cases} \\Rightarrow n_1 + n_2 \\qquad \\text{linked stages} \\Rightarrow n_1 \\cdot n_2') +
           '</div>';
         S.tex(out);
       } else {
@@ -346,9 +346,9 @@
     shell(n,
       'Code Builder',
       'Build a code by choosing how many characters it has and which alphabet it comes from. ' +
-      'Check the box if <b>no</b> any characters can be repeated. ' +
+      'Tick the box if <b>no</b> character can be repeated. ' +
       'Example to start with: alphabet of 10 (the digits), length 4, with repetition → ' +
-      '10 000 possible PINs. Remove the repetition and go down to 5 040.',
+      '10 000 possible PINs. Remove repetition and it drops to 5 040.',
       [
         { id: 'nn',  label: 'Alphabet size (n)', type: 'number', min: 1, max: 200, value: 10 },
         { id: 'mm',  label: 'Code length (m)',  type: 'number', min: 0, max: 40,  value: 4 },
@@ -357,8 +357,8 @@
           { label: '4-digit PIN',        apply: function (c) { c.nn.value = 10; c.mm.value = 4;  c.rep.checked = false; } },
           { label: 'Alphabet letters',    apply: function (c) { c.nn.value = 26; c.mm.value = 3;  c.rep.checked = false; } },
           { label: '14-match football pool',         apply: function (c) { c.nn.value = 3;  c.mm.value = 14; c.rep.checked = false; } },
-          { label: 'Stand of 8 athletes',     apply: function (c) { c.nn.value = 8;  c.mm.value = 3;  c.rep.checked = true; } },
-          { label: 'Password of 8',        apply: function (c) { c.nn.value = 62; c.mm.value = 8;  c.rep.checked = false; } }
+          { label: 'Podium of 8 athletes',     apply: function (c) { c.nn.value = 8;  c.mm.value = 3;  c.rep.checked = true; } },
+          { label: '8-character password',        apply: function (c) { c.nn.value = 62; c.mm.value = 8;  c.rep.checked = false; } }
         ] }
       ],
       function (v) {
@@ -407,7 +407,7 @@
           var elems = [];
           for (var j = 0; j < nn; j++) elems.push(nn <= 10 ? String(j) : String.fromCharCode(65 + j));
           var t = S.tuplas(elems, mm, sinRep ? 'V' : 'VR', 200);
-          muestra = '<div class="mx-info">The ' + (t.truncada ? 'primeros ' : '') +
+          muestra = '<div class="mx-info">The ' + (t.truncada ? 'first ' : '') +
                     'codes, one by one:</div>' + pintaTuplas(t, '');
         }
 
@@ -472,16 +472,16 @@
 
         /* Nota sobre 0! */
         var nota0 = nn === 0
-          ? '<div class="mx-info"><b>Why $0!=1$?</b> It\'s not a whim. If we put in $n! = n\\cdot(n-1)!$ we put $n=1$ ' +
-            '   $1! = 1\\cdot 0!$, and how $1!=1$, forcefully $0!=1$. ' +
-            'In addition, there is exactly <b>a</b> how to order the empty set: do nothing. ' +
-            'Without this convention, formula $C_{n,n} = \\dfrac{n!}{n!\\,0!}$ would not give 1 and all tables would be broken.</div>'
+          ? '<div class="mx-info"><b>Why is $0!=1$?</b> It is not a whim. If we put $n=1$ in $n! = n\\cdot(n-1)!$ ' +
+            '   we get $1! = 1\\cdot 0!$, and since $1!=1$, necessarily $0!=1$. ' +
+            'In addition, there is exactly <b>one</b> way to order the empty set: do nothing. ' +
+            'Without this convention, the formula $C_{n,n} = \\dfrac{n!}{n!\\,0!}$ would not give 1 and all the tables would break.</div>'
           : '';
 
         var cifras = val.toString().length;
         var apr = bigAprox(val);
         var tam = '<div class="ap-kvs">' +
-          '<span class="ap-kv">Result figures: <b>' + cifras + '</b></span>' +
+          '<span class="ap-kv">Digits of the result: <b>' + cifras + '</b></span>' +
           (apr ? '<span class="ap-kv">Approximately ' + K(apr) + '</span>' : '') +
           '</div>';
 
@@ -491,15 +491,15 @@
           esc2 = '<div class="mx-info"><b>To get an idea.</b> It is estimated that the observable universe has the order ' +
                  K('10^{80}') + ' atoms. ' +
                  (cifras > 80
-                   ? 'Tu ' + nn + '! already exceeds that figure: there are more possible ordinations than atoms.'
-                   : 'Tu ' + nn + 'He has! ' + cifras + ' figures are still below.') +
+                   ? 'Your ' + nn + '! already exceeds that number: there are more possible orderings than atoms.'
+                   : 'Your ' + nn + '! has ' + cifras + ' digits, still below it.') +
                  ' With 52 cards, shuffling a deck well produces an order that has probably never existed before.</div>';
         }
 
         return resultado(bigTxt(val), nn + '! · the number of ways to order ' + nn + ' different objects') +
           '<div class="mx-info">' + KD(des) + '</div>' + rec + nota0 + tam + esc2 +
-          '<div class="mx-info"><b>Beware of a common mistake:</b> $n!$ <u>no</u> is the same as $n\\cdot n$, ' +
-          'neither $(a+b)! = a! + b!$, nor $(a\\cdot b)! = a!\\cdot b!$. ' +
+          '<div class="mx-info"><b>Beware of a common mistake:</b> $n!$ is <u>not</u> the same as $n\\cdot n$, ' +
+          'nor is $(a+b)! = a! + b!$, nor $(a\\cdot b)! = a!\\cdot b!$. ' +
           'Check it out: $3! + 4! = 6 + 24 = 30$, while $7! = 5\\,040$.</div>';
       });
   };
@@ -509,13 +509,13 @@
      ================================================================== */
   R.simplifica = function (n) {
     shell(n,
-      'Simplify defactorial ratios',
-      'You almost never have to develop an entire factorial. In a quotient, the bottom <b> cancels out</b> with the top ' +
-      'only a few factors survive. Choose $n$ and $m$ and observe the cancellation in color. ' +
-      'Classic example: $\\dfrac{8!}{5!}$ does not require calculation $8!=40\\,320$; enough with $8\\cdot 7\\cdot 6 = 336$.',
+      'Simplifying quotients of factorials',
+      'You almost never need to expand a whole factorial. In a quotient, the denominator <b>cancels out</b> with part of the numerator ' +
+      'and only a few factors survive. Choose $n$ and $k$ and watch the cancellation in colour. ' +
+      'Classic example: $\\dfrac{8!}{5!}$ does not require computing $8!=40\\,320$; $8\\cdot 7\\cdot 6 = 336$ is enough.',
       [
-        { id: 'nn', label: 'n (arriba)', type: 'number', min: 0, max: 60, value: 8 },
-        { id: 'mm', label: 'k (below, cancels up to here)', type: 'number', min: 0, max: 60, value: 5 },
+        { id: 'nn', label: 'n (top)', type: 'number', min: 0, max: 60, value: 8 },
+        { id: 'mm', label: 'k (denominator; cancels up to here)', type: 'number', min: 0, max: 60, value: 5 },
         { type: 'presets', list: [
           { label: '8! / 5!',   apply: function (c) { c.nn.value = 8;  c.mm.value = 5; } },
           { label: '10! / 7!',  apply: function (c) { c.nn.value = 10; c.mm.value = 7; } },
@@ -527,7 +527,7 @@
       function (v) {
         var nn = entero(v.nn, 0, 60, 'n');
         var kk = entero(v.mm, 0, 60, 'k');
-        if (kk > nn) throw Error('For simplification to be clean, it is necessary k ≤ n. Try with k = ' + nn + ' or less.');
+        if (kk > nn) throw Error('For the simplification to be clean you need k ≤ n. Try k = ' + nn + ' or less.');
 
         var q = S.descendente(nn, nn - kk);
 
@@ -561,10 +561,10 @@
 
         var cuenta = nn - kk;
         var nota = cuenta === 0
-          ? '<div class="mx-info">When $n = k$ it cancels absolutely everything and the quotient is <b>1</b>. That\'s why $C_{n,n}=1$.</div>'
-          : '<div class="mx-info">They survive exactly <b>' + cuenta + '</b> factor' + (cuenta === 1 ? '' : 'es') +
-            ', the ' + cuenta + ' first counting down from ' + nn + '. ' +
-            'This is just the definition of $V_{' + nn + ',' + cuenta + '}$: ' +
+          ? '<div class="mx-info">When $n = k$ absolutely everything cancels and the quotient is <b>1</b>. That\'s why $C_{n,n}=1$.</div>'
+          : '<div class="mx-info">Exactly <b>' + cuenta + '</b> factor' + (cuenta === 1 ? ' survives' : 's survive') +
+            '</b>: the ' + cuenta + ' first ones counting down from ' + nn + '. ' +
+            'This is precisely the definition of $V_{' + nn + ',' + cuenta + '}$: ' +
             K('V_{' + nn + ',' + cuenta + '} = \\dfrac{' + nn + '!}{' + kk + '!} = ' + bigTex(q)) + '</div>';
 
         var comparo = '';
@@ -572,16 +572,16 @@
           comparo = '<div class="ap-kvs">' +
             '<span class="ap-kv">' + nn + '! = <b>' + bigTxt(S.fact(nn)) + '</b></span>' +
             '<span class="ap-kv">' + kk + '! = <b>' + bigTxt(S.fact(kk)) + '</b></span>' +
-            '<span class="ap-kv">Cociente = <b>' + bigTxt(q) + '</b></span></div>';
+            '<span class="ap-kv">Quotient = <b>' + bigTxt(q) + '</b></span></div>';
         } else {
-          comparo = '<div class="mx-info">It’s not even worth writing here ' + nn +
-                    '!: has ' + S.fact(nn).toString().length + ' figures. Cancellation is enough ' + cuenta + ' multiplicaciones.</div>';
+          comparo = '<div class="mx-info">Here it is not even worth writing ' + nn +
+                    '!: it has ' + S.fact(nn).toString().length + ' digits. By cancelling, we only need ' + cuenta + ' multiplications.</div>';
         }
 
         return resultado(bigTxt(q), 'value of the quotient') +
           '<div class="mx-info">' + KD(tex1) + '</div>' + nota + comparo + faltaCancel +
           '<div class="mx-info"><b>Exam trick.</b> For $\\dfrac{n!}{(n-m)!}$, do not calculate any factorial: ' +
-          'write directly $m$ decreasing factors starting with $n$. It\'s faster and you don\'t get over the calculator.</div>';
+          'write directly $m$ decreasing factors starting at $n$. It is faster and the calculator will not overflow.</div>';
       });
   };
 
@@ -592,22 +592,22 @@
     shell(n,
       'The speed of the factorial',
       'Compare how four functions grow by increasing $n$: linear $n$, quadratic $n^2$, exponential $2^n$, and factorial $n!$. ' +
-      'The vertical axis is in <b> logarithmic scale</b> (each mark multiplied by 10) because otherwise the factorial would leave the paper immediately. ' +
-      'Move the slider to 20 and watch as the factorial overtakes everyone.',
+      'The vertical axis uses a <b>logarithmic scale</b> (each mark multiplies by 10), because otherwise the factorial would go off the page straight away. ' +
+      'Move the slider to 20 and watch the factorial overtake all the others.',
       [
-        { id: 'nn', label: 'n maximum', type: 'range', min: 4, max: 25, step: 1, value: 14 },
-        { id: 'ver2n', label: 'Show 2 raised to n', type: 'check', value: true },
+        { id: 'nn', label: 'Maximum n', type: 'range', min: 4, max: 25, step: 1, value: 14 },
+        { id: 'ver2n', label: 'Show 2 to the power n', type: 'check', value: true },
         { id: 'vern2', label: 'Show n squared', type: 'check', value: true }
       ],
       function (v) {
-        var N = entero(v.nn, 4, 25, 'n maximum');
+        var N = entero(v.nn, 4, 25, 'Maximum n');
         var W = 980, H = 480, ml = 88, mr = 210, mt = 34, mb = 62;
 
         var series = [];
         series.push({ nom: 'n! (factorial)', col: COL.rojo, f: function (k) { return Number(S.fact(k)); } });
-        if (v.ver2n) series.push({ nom: '2 raised to n', col: COL.morado, f: function (k) { return Math.pow(2, k); } });
+        if (v.ver2n) series.push({ nom: '2 to the power n', col: COL.morado, f: function (k) { return Math.pow(2, k); } });
         if (v.vern2) series.push({ nom: 'n squared', col: COL.teal, f: function (k) { return k * k || 1; } });
-        series.push({ nom: 'n (lineal)', col: COL.gris, f: function (k) { return k || 1; } });
+        series.push({ nom: 'n (linear)', col: COL.gris, f: function (k) { return k || 1; } });
 
         var maxLog = Math.log10(Number(S.fact(N))) || 1;
         var topDec = Math.ceil(maxLog);
@@ -655,7 +655,7 @@
                       { anchor: 'start', size: 14.5, weight: '700', fill: s.col });
         });
 
-        var fig = svgWrap(body, W, H, 'Comparison of growth of n, n squared, 2 raised to n and n factorial');
+        var fig = svgWrap(body, W, H, 'Comparison of the growth of n, n squared, 2 to the power n and n factorial');
 
         /* Tabla numérica */
         var h = '<table class="ap-tbl ap-cmb"><thead><tr><th>n</th><th>n²</th><th>2ⁿ</th><th>n!</th></tr></thead><tbody>';
@@ -669,10 +669,10 @@
         h += '</tbody></table>';
 
         return fig + h +
-          '<div class="mx-info"><b>Critical reading.</b> Up to $n=3$ factorial is behind $2^n$; from $n=4$ he advances it and no longer lets go. ' +
-          'With $n=20$ the factorial is already about $2{,}3$ billion times greater than $2^{20}$, ' +
+          '<div class="mx-info"><b>Critical reading.</b> Up to $n=3$ the factorial stays behind $2^n$; from $n=4$ on it overtakes it and never lets go. ' +
+          'With $n=20$ the factorial is already about $2.3$ trillion times larger than $2^{20}$, ' +
           'that is, more than $2\\cdot 10^{12}$ times. ' +
-          'That’s why problems that require “testing all sorting” become impossible right away, even for a computer.</div>';
+          'That is why problems that require “trying every ordering” become impossible very soon, even for a computer.</div>';
       });
   };
 
@@ -680,21 +680,21 @@
      8) nym — quién es n y quién es m
      ================================================================== */
   var CASOS_NYM = [
-    { t: 'In a race they participate <b>8 athletes</b> and we want to know how many ways the <b>podium</b> (gold, silver and bronze) can be left.',
-      n: 8, m: 3, dn: 'the 8 athletes that can be chosen', dm: 'the 3 podium positions that are distributed' },
-    { t: 'In a class of <b>22 students</b> are chosen <b>delegate, subdelegate and treasurer</b>.',
-      n: 22, m: 3, dn: '22 students available', dm: 'the three charges that are covered' },
-    { t: 'With the letters of the word <b>HEAT</b> we form keys of <b>3 letters</b> different.',
+    { t: 'In a race <b>8 athletes</b> take part and we want to know in how many ways the <b>podium</b> (gold, silver and bronze) can be filled.',
+      n: 8, m: 3, dn: 'the 8 athletes who can be chosen', dm: 'the 3 podium places to be awarded' },
+    { t: 'In a class of <b>22 students</b> a <b>class rep, deputy rep and treasurer</b> are chosen.',
+      n: 22, m: 3, dn: '22 students available', dm: 'the three posts to be filled' },
+    { t: 'With the letters of the word <b>CALOR</b> we form <b>3-letter</b> codes with different letters.',
       n: 5, m: 3, dn: 'the 5 letters C, A, L, O, R', dm: 'the 3 key positions' },
     { t: 'In the <b>Primitive Lottery</b>, <b>6 numbers</b> are chosen from 1 to <b>49</b>.',
-      n: 49, m: 6, dn: 'the 49 numbers of the hype', dm: 'the 6 numbers you mark' },
-    { t: 'One <b>quiniela</b> of <b>14 matches</b> it is filled with signs <b>1, X, 2</b>.',
-      n: 3, m: 14, dn: 'the 3 signs available', dm: 'the 14 games to be filled' },
-    { t: 'From a group of <b>7 friends</b> you have to choose <b>3</b> to take a photo, no matter the order.',
-      n: 7, m: 3, dn: 'the 7 Friends', dm: 'the three in the photo' },
-    { t: 'We form numbers of <b>two digits</b> with the digits <b>1, 2 and 3</b>, being able to repeat.',
-      n: 3, m: 2, dn: 'digits 1, 2 and 3', dm: 'the 2 figures of the number' },
-    { t: 'They are placed <b>5 people</b> on a bench, <b>all</b> them.',
+      n: 49, m: 6, dn: 'the 49 numbers in the drum', dm: 'the 6 numbers you mark' },
+    { t: 'A <b>football pool ticket</b> of <b>14 matches</b> is filled in with the signs <b>1, X, 2</b>.',
+      n: 3, m: 14, dn: 'the 3 signs available', dm: 'the 14 matches to be filled in' },
+    { t: 'From a group of <b>7 friends</b> you have to choose <b>3</b> for a photo; order does not matter.',
+      n: 7, m: 3, dn: 'the 7 friends', dm: 'the three in the photo' },
+    { t: 'We form <b>two-digit</b> numbers with the digits <b>1, 2 and 3</b>, repetition allowed.',
+      n: 3, m: 2, dn: 'digits 1, 2 and 3', dm: 'the 2 digits of the number' },
+    { t: '<b>5 people</b> sit on a bench, <b>all</b> of them.',
       n: 5, m: 5, dn: 'the 5 people', dm: '5 positions: here m = n' }
   ];
 
@@ -707,8 +707,8 @@
       n.innerHTML =
         '<h4 class="mx-title">Applet · Identify the n and m</h4>' +
         '<div class="mx-instr">Before you touch any formula you have to answer two questions: ' +
-        'how many elements are there <b>in the warehouse</b>? (that\'s the <b>n</b>) and how many <b>lame or Lay</b>? (that\'s the <b>m</b>). ' +
-        'Phrase to remember: <b>“The n is where you choose from and the m is how many you choose.”</b>. ' +
+        'how many elements are <b>available</b>? (that is <b>n</b>) and how many are <b>chosen or placed</b>? (that is <b>m</b>). ' +
+        'Phrase to remember: <b>“n is where you choose from and m is how many you choose”</b>. ' +
         'Type your answer in the boxes and tap Check.</div>' +
         '<div class="ap-enun">' + c.t + '</div>' +
         '<div class="mx-inputs">' +
@@ -731,8 +731,8 @@
         var okN = a === c.n, okM = b === c.m;
         out.innerHTML =
           '<div class="ap-kvs">' +
-            '<span class="ap-kv">n: <span class="ap-badge ' + (okN ? 'si">correcto' : 'no">es ' + c.n) + '</span></span>' +
-            '<span class="ap-kv">m: <span class="ap-badge ' + (okM ? 'si">correcto' : 'no">es ' + c.m) + '</span></span>' +
+            '<span class="ap-kv">n: <span class="ap-badge ' + (okN ? 'si">correct' : 'no">it is ' + c.n) + '</span></span>' +
+            '<span class="ap-kv">m: <span class="ap-badge ' + (okM ? 'si">correct' : 'no">it is ' + c.m) + '</span></span>' +
           '</div>' +
           '<div class="mx-info"><b>n = ' + c.n + '</b>: ' + c.dn + '.<br>' +
           '<b>m = ' + c.m + '</b>: ' + c.dm + '.</div>' +
@@ -756,20 +756,20 @@
   R.tresPreguntas = function (n) {
     shell(n,
       'The three questions that choose the formula',
-      'The whole combinatorics is decided by three questions. Answer them with the dropdowns and the applet tells you which formula it plays, ' +
-      'why, and how much it is worth to them $n$ and $m$ that you write. Try them all: they are just five useful combinations.',
+      'All of combinatorics is decided by three questions. Answer them with the drop-downs and the applet tells you which formula applies, ' +
+      'why, and what it is worth for the $n$ and $m$ that you type. Try them all: there are just five useful combinations.',
       [
-        { id: 'todos', label: '1) Do all the elements come in?', type: 'select', value: 'no', options: [
-          { value: 'no', label: 'No, I just pick a few (m < n)' },
-          { value: 'si', label: 'Yes, I use all (m = n)' }
+        { id: 'todos', label: '1) Are all the elements used?', type: 'select', value: 'no', options: [
+          { value: 'no', label: 'No, I only choose some (m < n)' },
+          { value: 'si', label: 'Yes, I use all of them (m = n)' }
         ] },
-        { id: 'orden', label: '2) Does the order matter?', type: 'select', value: 'si', options: [
+        { id: 'orden', label: '2) Does order matter?', type: 'select', value: 'si', options: [
           { value: 'si', label: 'Yes, changing the order gives a different case' },
-          { value: 'no', label: 'No, it only matters who they are' }
+          { value: 'no', label: 'No, it only matters which ones they are' }
         ] },
         { id: 'repite', label: '3) Can elements be repeated?', type: 'select', value: 'no', options: [
           { value: 'no', label: 'No, each item appears at most once' },
-          { value: 'si', label: 'Yes, an item can come out multiple times' }
+          { value: 'si', label: 'Yes, an item can appear several times' }
         ] },
         { id: 'nn', label: 'n', type: 'number', min: 0, max: 60, value: 8 },
         { id: 'mm', label: 'm', type: 'number', min: 0, max: 30, value: 3 }
@@ -787,15 +787,15 @@
             formula = 'P_n^{a,b,\\dots} = \\dfrac{n!}{a!\\,b!\\cdots}';
             calc = null;
             expl = 'All elements are placed, but some are identical to each other. ' +
-                   'It is divided by the factorial of each repetition because swapping two equal copies does not create a new case. ' +
+                   'We divide by the factorial of each repetition because swapping two identical copies does not create a new case. ' +
                    'I need to know how many times each element is repeated: use the specific applet.';
           } else {
             nombre = 'Permutations (ordinary)';
             sim = 'P_n';
             formula = 'P_{' + nn + '} = ' + nn + '! = ' + bigTex(S.fact(nn));
             calc = S.fact(nn);
-            expl = 'They are placed ' + nn + ' elements, all different, and just change the order.';
-            if (mm !== nn) aviso = 'You have said that everyone enters, so here $m$ does not intervene: the result only depends on $n$.';
+            expl = 'They are placed ' + nn + ' elements, all different, and only the order changes.';
+            if (mm !== nn) aviso = 'You have said that all of them are used, so $m$ plays no part here: the result depends only on $n$.';
           }
         } else if (orden) {
           if (rep) {
@@ -803,40 +803,40 @@
             sim = 'VR_{n,m}';
             try { calc = S.VR(nn, mm); formula = 'VR_{' + nn + ',' + mm + '} = ' + nn + '^{' + mm + '} = ' + bigTex(calc); }
             catch (e) { calc = null; formula = 'VR_{n,m} = n^m'; }
-            expl = 'Import order and items can be repeated. One of the ' + mm +
-                   ' positions always have the same ' + nn + ' opciones.';
-            aviso = 'It is the <b>single</b> case in which $m$ it may be greater than $n$.';
+            expl = 'Order matters and items can be repeated. Each of the ' + mm +
+                   ' positions always has the same ' + nn + ' options.';
+            aviso = 'It is the <b>only</b> case in which $m$ can be greater than $n$.';
           } else {
             nombre = 'Variations without repetition';
             sim = 'V_{n,m}';
             try { calc = S.V(nn, mm); formula = 'V_{' + nn + ',' + mm + '} = \\dfrac{' + nn + '!}{(' + nn + '-' + mm + ')!} = ' + bigTex(calc); }
             catch (e) { calc = null; formula = 'V_{n,m} = \\dfrac{n!}{(n-m)!}'; aviso = e.message; }
-            expl = 'Import the order y is not repeated. The first position has ' + nn +
+            expl = 'Order matters and there is no repetition. The first position has ' + nn +
                    ' options, the second ' + (nn - 1) + ', and so on ' + mm + ' times.';
           }
         } else {
           if (rep) {
-            nombre = 'Combinations with repetition (enlargement)';
+            nombre = 'Combinations with repetition (extension)';
             sim = 'CR_{n,m}';
             try { calc = S.CR(nn, mm); formula = 'CR_{' + nn + ',' + mm + '} = \\dbinom{' + (nn + mm - 1) + '}{' + mm + '} = ' + bigTex(calc); }
             catch (e) { calc = null; formula = 'CR_{n,m} = \\dbinom{n+m-1}{m}'; }
-            expl = 'No matter the order and can be repeated: it is the case of “three balls of ice cream of seven flavors, you can repeat flavor”.';
-            aviso = 'This case is outside the basic agenda, but it is worth knowing that it exists.';
+            expl = 'Order does not matter and repetition is allowed: it is the case of “three scoops of ice cream from seven flavours, flavours can be repeated”.';
+            aviso = 'This case is outside the core syllabus, but it is worth knowing that it exists.';
           } else {
             nombre = 'Combinations';
             sim = 'C_{n,m}';
             try { calc = S.C(nn, mm); formula = 'C_{' + nn + ',' + mm + '} = \\dbinom{' + nn + '}{' + mm + '} = \\dfrac{' + nn + '!}{' + mm + '!\\,(' + nn + '-' + mm + ')!} = ' + bigTex(calc); }
             catch (e) { calc = null; formula = 'C_{n,m} = \\dfrac{n!}{m!\\,(n-m)!}'; aviso = e.message; }
-            expl = 'No matter the order y is not repeated: only count <b>who</b> make up the group, not in what order they came out.';
+            expl = 'Order does not matter and there is no repetition: all that counts is <b>who</b> is in the group, not the order in which they were picked.';
           }
         }
 
         /* Esquema visual del recorrido */
         var W = 1020, H = 250, body = '';
         var pasos = [
-          { p: 'Everybody?',    r: todos ? 'Sí' : 'No' },
-          { p: 'Order?',    r: todos ? '—' : (orden ? 'Sí' : 'No') },
-          { p: 'Repeat?',  r: rep ? 'Sí' : 'No' }
+          { p: 'All of them?',    r: todos ? 'Yes' : 'No' },
+          { p: 'Order?',    r: todos ? '—' : (orden ? 'Yes' : 'No') },
+          { p: 'Repeat?',  r: rep ? 'Yes' : 'No' }
         ];
         var bw = 190, gap = 46, x0 = 40;
         pasos.forEach(function (p, i) {
@@ -856,15 +856,15 @@
         body += txt(xr + 121, 96, esc(nombre.split(' ')[0]), { size: 19, weight: '800', fill: '#7a4b00' });
         body += txt(xr + 121, 124, esc(nombre.split(' ').slice(1).join(' ') || '—'), { size: 15, fill: '#7a4b00' });
         body += txt(W / 2, 32, 'Decision path', { size: 17, weight: '700', fill: '#37474f' });
-        body += txt(W / 2, 196, 'The answer to all three questions determines the formula unambiguously',
+        body += txt(W / 2, 196, 'The answers to the three questions determine the formula unambiguously',
                     { size: 14.5, fill: '#546e7a' });
 
-        return svgWrap(body, W, H, 'Decision scheme of the combinatorial formula') +
+        return svgWrap(body, W, H, 'Decision diagram for the combinatorial formula') +
           '<div class="mx-info"><b>' + esc(nombre) + '</b> · symbol ' + K(sim) + '</div>' +
           (calc !== null ? resultado(bigTxt(calc), 'different groupings') : '') +
           '<div class="mx-info">' + KD(formula) + '</div>' +
           '<div class="mx-info">' + expl + '</div>' +
-          (aviso ? '<div class="mx-info"><b>Ojo:</b> ' + aviso + '</div>' : '');
+          (aviso ? '<div class="mx-info"><b>Careful:</b> ' + aviso + '</div>' : '');
       });
   };
 
@@ -872,29 +872,29 @@
      10) clasificador — reconocer el tipo en enunciados reales
      ================================================================== */
   var BANCO_TIPO = [
-    { t: 'Out of 8 athletes, in how many ways can the gold, silver and bronze podium be formed?',
-      k: 'V', n: 8, m: 3, why: 'Order matters (gold is not the same as bronze) and no one repeats on.' },
-    { t: 'How many 2-digit numbers can be formed with digits 1, 2 and 3, being able to repeat?',
-      k: 'VR', n: 3, m: 2, why: '12 and 21 are different (imports the order) and 22 is valid (repeats).' },
+    { t: 'In how many ways can the gold, silver and bronze podium be filled with 8 athletes?',
+      k: 'V', n: 8, m: 3, why: 'Order matters (gold is not the same as bronze) and nobody appears twice.' },
+    { t: 'How many 2-digit numbers can be formed with the digits 1, 2 and 3, repetition allowed?',
+      k: 'VR', n: 3, m: 2, why: '12 and 21 are different (order matters) and 22 is valid (repetition).' },
     { t: 'How many ways can 5 people sit on a 5-seater bench?',
-      k: 'P', n: 5, m: 5, why: 'All people come in and just change the order.' },
+      k: 'P', n: 5, m: 5, why: 'Everybody takes part and only the order changes.' },
     { t: 'Out of 7 friends you have to choose 3 for a team. How many different teams are there?',
-      k: 'C', n: 7, m: 3, why: 'A team doesn’t change if you say the names in another order: it doesn’t matter the order.' },
-    { t: 'How many different sets of 14 games can be filled with 1, X and 2?',
-      k: 'VR', n: 3, m: 14, why: 'Each party has 3 signs and the order of the parties is set. The signs repeat.' },
-    { t: 'How many different bets are there in the Primitiva choosing 6 numbers from 1 to 49?',
-      k: 'C', n: 49, m: 6, why: 'The ticket is the same even if you mark the numbers in another order, and none are repeated.' },
-    { t: 'With the letters of HEAT, how many keys of 3 different letters can be formed?',
-      k: 'V', n: 5, m: 3, why: 'CAL and LAC are distinct keys, and no letter is repeated.' },
+      k: 'C', n: 7, m: 3, why: 'A team does not change if you say the names in another order: order does not matter.' },
+    { t: 'In how many different ways can a 14-match pool ticket be filled in with 1, X and 2?',
+      k: 'VR', n: 3, m: 14, why: 'Each match has 3 signs and the order of the matches is fixed. Signs are repeated.' },
+    { t: 'How many different entries are there in the Primitiva lottery choosing 6 numbers from 1 to 49?',
+      k: 'C', n: 49, m: 6, why: 'The entry is the same even if you mark the numbers in another order, and none are repeated.' },
+    { t: 'With the letters of CALOR, how many 3-letter codes with different letters can be formed?',
+      k: 'V', n: 5, m: 3, why: 'CAL and LAC are different codes, and no letter is repeated.' },
     { t: 'How many ways can you order the 6 books on a shelf?',
       k: 'P', n: 6, m: 6, why: 'They are all placed and only change the order.' },
-    { t: 'In a class of 22 students are elected delegate, subdelegate and treasurer.',
-      k: 'V', n: 22, m: 3, why: 'The three positions are different: it matters who occupies each one. No one holds two positions.' },
+    { t: 'A class of 22 students elects a representative, a deputy and a treasurer.',
+      k: 'V', n: 22, m: 3, why: 'The three posts are different: it matters who holds each one. Nobody holds two posts.' },
     { t: 'From 6 different plants, how many bouquets of 3 plants can be made?',
       k: 'C', n: 6, m: 3, why: 'A bouquet is a set: there is no first or last plant.' },
     { t: 'How many 4-digit codes does a keypad safe have from 0 to 9?',
-      k: 'VR', n: 10, m: 4, why: '1123 is worth (repeats) and 1123 is not 3211 (imports order).' },
-    { t: 'How many different triangles can be formed with 8 points, without three aligned?',
+      k: 'VR', n: 10, m: 4, why: '1123 is valid (repetition) and 1123 is not 3211 (order matters).' },
+    { t: 'How many different triangles can be formed with 8 points, no three of them collinear?',
       k: 'C', n: 8, m: 3, why: 'A triangle is determined by its three vertices, without order.' }
   ];
   var NOMBRE_TIPO = {
@@ -921,8 +921,8 @@
       var c = BANCO_TIPO[orden[pos]];
       var h =
         '<h4 class="mx-title">Applet · Problem classifier</h4>' +
-        '<div class="mx-instr">This is the step that costs the most points in an exam: <b>choose the formula well</b>. ' +
-        'Read the statement, decide the type and press the button. The applet will tell you if you are right and explain why, ' +
+        '<div class="mx-instr">This is the step that costs most marks in an exam: <b>choosing the right formula</b>. ' +
+        'Read the statement, decide the type and press the button. The applet tells you whether you are right and explains why, ' +
         'with the full calculation. Keep track of your successes.</div>' +
         '<div class="ap-kvs"><span class="ap-kv">Hits: <b>' + aciertos + '</b> of <b>' + intentos + '</b></span>' +
         '<span class="ap-kv">Question <b>' + (pos + 1) + '</b> of <b>' + BANCO_TIPO.length + '</b></span></div>' +
@@ -933,7 +933,7 @@
           '<button type="button" class="ap-chip" data-k="P">Permutations</button>' +
           '<button type="button" class="ap-chip" data-k="C">Combinations</button>' +
         '</div>' +
-        '<div class="ap-btns"><button type="button" class="ap-chip" data-sig="1">The following statement</button></div>' +
+        '<div class="ap-btns"><button type="button" class="ap-chip" data-sig="1">Next statement</button></div>' +
         '<div class="mx-out ap-out"></div>';
       n.innerHTML = h;
       var out = n.querySelector('.mx-out');
@@ -947,7 +947,7 @@
         if (c.k === 'C')  { val = S.C(c.n, c.m);  form = 'C_{' + c.n + ',' + c.m + '} = \\dbinom{' + c.n + '}{' + c.m + '} = ' + bigTex(val); }
         out.innerHTML =
           '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' +
-          (ok ? 'That\'s right: ' : 'No. The answer is: ') + NOMBRE_TIPO[c.k] + '.</div>' +
+          (ok ? 'Correct: ' : 'No. The answer is: ') + NOMBRE_TIPO[c.k] + '.</div>' +
           '<div class="mx-info">' + c.why + '</div>' +
           '<div class="mx-info">' + KD(form) + '</div>' +
           resultado(bigTxt(val), 'agrupaciones');
@@ -980,18 +980,18 @@
   R.variaciones = function (n) {
     shell(n,
       'Variations without repetition',
-      'Choose $m$ from a set of $n$, <b> importing the order</b> and <b> without repeating</b>. ' +
+      'Choose $m$ from a set of $n$, where <b>order matters</b> and there is <b>no repetition</b>. ' +
       'Write the elements separated by spaces or commas. Valid examples: <code>A B C D</code>, ' +
-      '<code>1, 2, 3, 4, 5</code>, <code>gold Silver Bronze Copper</code>. ' +
-      'If there are few, the applet lists them all so that you see that the formula does not lie.',
+      '<code>1, 2, 3, 4, 5</code>, <code>gold silver bronze copper</code>. ' +
+      'If there are few, the applet lists them all so that you can see that the formula does not lie.',
       [
         { id: 'els', label: 'Available items', type: 'text', value: 'A B C D' },
-        { id: 'mm',  label: '· How many are chosen?', type: 'number', min: 0, max: 12, value: 2 },
+        { id: 'mm',  label: 'm · how many are chosen', type: 'number', min: 0, max: 12, value: 2 },
         { type: 'presets', list: [
-          { label: 'Four letters, 2 in 2', apply: function (c) { c.els.value = 'A B C D'; c.mm.value = 2; } },
-          { label: 'Heat, keys of 3',       apply: function (c) { c.els.value = 'C A L O R'; c.mm.value = 3; } },
-          { label: 'Five figures, from 3 to 3',  apply: function (c) { c.els.value = '1 2 3 4 5'; c.mm.value = 3; } },
-          { label: 'Six flags, 2 in 2', apply: function (c) { c.els.value = 'red green blue white black yellow'; c.mm.value = 2; } }
+          { label: 'Four letters, 2 at a time', apply: function (c) { c.els.value = 'A B C D'; c.mm.value = 2; } },
+          { label: 'CALOR, 3-letter codes',       apply: function (c) { c.els.value = 'C A L O R'; c.mm.value = 3; } },
+          { label: 'Five digits, 3 at a time',  apply: function (c) { c.els.value = '1 2 3 4 5'; c.mm.value = 3; } },
+          { label: 'Six flags, 2 at a time', apply: function (c) { c.els.value = 'red green blue white black yellow'; c.mm.value = 2; } }
         ] }
       ],
       function (v) {
@@ -1012,18 +1012,18 @@
                   bigTxt(val) + '<small>total</small></span>' : '') + '</div>';
 
         return slots +
-          resultado(bigTxt(val), 'variations of ' + nn + ' elements taken from ' + mm + ' en ' + mm) +
+          resultado(bigTxt(val), 'variations of ' + nn + ' elements taken ' + mm + ' at a time') +
           '<div class="mx-info">' +
           KD('V_{' + nn + ',' + mm + '} = \\dfrac{' + nn + '!}{(' + nn + '-' + mm + ')!} = \\dfrac{' + nn + '!}{' + (nn - mm) + '!} = ' +
              desarrolloDesc(nn, mm) + ' = ' + bigTex(val)) + '</div>' +
           (mm >= 1 && t.lista.length ? '<div class="mx-info">All variations, written one by one:</div>' + pintaTuplas(t, '') : '') +
-          '<div class="mx-info"><b>Look at this:</b> in the list there are so many ' +
-          (nn >= 2 && mm >= 2 ? '<code>' + esc(E[0] + E[1]) + '</code> como <code>' + esc(E[1] + E[0]) + '</code>' : 'the two orders') +
-          '. They are variations <b>different</b> because order matters. ' +
-          'If it didn\'t matter, those two would be the same and we\'d be in combinations.</div>' +
-          '<div class="mx-info"><b>Mnemonic rule.</b> Type $m$ and fill in the following: ' +
+          '<div class="mx-info"><b>Look at this:</b> the list contains both ' +
+          (nn >= 2 && mm >= 2 ? '<code>' + esc(E[0] + E[1]) + '</code> and <code>' + esc(E[1] + E[0]) + '</code>' : 'both orders') +
+          '. They are <b>different</b> variations because order matters. ' +
+          'If it did not matter, those two would be the same and we would be in combinations.</div>' +
+          '<div class="mx-info"><b>Mnemonic rule.</b> Write $m$ boxes and fill them in one by one: ' +
           'the first one has $n$ candidates, the next one $n-1$ because one is already placed, and so on. ' +
-          'The product of those $m$ boxes <b> is</b> the formula; the defactorial quotient is only the compact way to write it.</div>';
+          'The product of those $m$ boxes <b>is</b> the formula; the ratio of factorials is only the compact way to write it.</div>';
       });
   };
 
@@ -1033,13 +1033,13 @@
   R.variacionesRep = function (n) {
     shell(n,
       'Variations with repetition',
-      'The elements <b> can now be repeated</b>, and the order still matters. ' +
+      'Elements <b>can now be repeated</b>, and order still matters. ' +
       'Each of the $m$ positions again has the same $n$ options, so the result is $n^m$. ' +
       'Write the elements separated by spaces: <code>1 2 3</code>, <code>1 X 2</code>, <code>C X</code>. ' +
-      'This is the <b>single</b> case in which $m$ it may be greater than $n$.',
+      'This is the <b>only</b> case in which $m$ can be greater than $n$.',
       [
         { id: 'els', label: 'Available items', type: 'text', value: '1 2 3' },
-        { id: 'mm',  label: 'm · length of cluster', type: 'number', min: 0, max: 20, value: 2 },
+        { id: 'mm',  label: 'm · length of the group', type: 'number', min: 0, max: 20, value: 2 },
         { type: 'presets', list: [
           { label: '2-digit numbers with 1,2,3', apply: function (c) { c.els.value = '1 2 3'; c.mm.value = 2; } },
           { label: 'Three Coins',                  apply: function (c) { c.els.value = 'C X';   c.mm.value = 3; } },
@@ -1073,11 +1073,11 @@
           var sinR = S.V(nn, mm);
           comparativa = '<div class="mx-info">For the same $n$ and $m$, without repetition they would come out alone ' +
             K('V_{' + nn + ',' + mm + '} = ' + bigTex(sinR)) + '. The ' +
-            bigTxt(val - sinR) + ' what is left over are precisely those that have some element repeated.</div>';
+            bigTxt(val - sinR) + ' left over are precisely those with some repeated element.</div>';
         } else if (mm > nn) {
           comparativa = '<div class="mx-info">With $m = ' + mm + ' > n = ' + nn + '$ repeating is not optional: ' +
-            'there are elements that come out more than once. It is the <b>the beginning of the loft</b>. ' +
-            'No other formula on the subject supports this situation.</div>';
+            'there are elements that appear more than once. This is the <b>pigeonhole principle</b>. ' +
+            'No other formula in this topic allows this situation.</div>';
         }
 
         return slots +
@@ -1094,11 +1094,11 @@
     shell(n,
       'With or without repetition',
       'The same question with and without repetition, side by side. Choose $n$ and $m$ and observe the difference. ' +
-      'The groupings crossed out in red are those that the version <b> without repetition</b> discards: exactly those that repeat some element. ' +
+      'The groupings crossed out in red are those that the version <b>without repetition</b> discards: exactly the ones that repeat some element. ' +
       'Try n = 3 and m = 2 to see everything on screen.',
       [
         { id: 'nn', label: 'n · elements (A, B, C will be used...)', type: 'range', min: 2, max: 6, step: 1, value: 3 },
-        { id: 'mm', label: 'm · grouping size',        type: 'range', min: 1, max: 4, step: 1, value: 2 }
+        { id: 'mm', label: 'm · group size',        type: 'range', min: 1, max: 4, step: 1, value: 2 }
       ],
       function (v) {
         var nn = entero(v.nn, 2, 6, 'n'), mm = entero(v.mm, 1, 4, 'm');
@@ -1125,17 +1125,17 @@
             '<div class="ap-card"><div class="ap-card-tit">No repetition</div>' +
               '<div style="text-align:center">' + K('V_{' + nn + ',' + mm + '} = \\dfrac{' + nn + '!}{' + (nn - mm) + '!}') + '</div>' +
               (sinRep !== null ? resultado(bigTxt(sinRep), 'agrupaciones')
-                               : '<div class="mx-bad ap-err">Impossible: it would be necessary m ≤ n.</div>') + '</div>' +
+                               : '<div class="mx-bad ap-err">Impossible: we need m ≤ n.</div>') + '</div>' +
           '</div>' +
           leyenda([[ '#e8f5e9', 'in green: also valid without repetition' ],
-                   [ '#fdecea', 'crossed out: they repeat some element, they only apply with repetition' ]]) +
+                   [ '#fdecea', 'crossed out: they repeat some element, only valid with repetition' ]]) +
           h +
           '<div class="mx-info">From the <b>' + bigTxt(conRep) + '</b> groupings with repetition, ' +
-          '<b>' + cuentaRep + '</b> it has a repeated element and <b>' + (t.lista.length - cuentaRep) +
-          '</b> no. That second amount coincides with ' +
+          '<b>' + cuentaRep + '</b> have a repeated element and <b>' + (t.lista.length - cuentaRep) +
+          '</b> do not. That second number matches ' +
           (sinRep !== null ? K('V_{' + nn + ',' + mm + '} = ' + bigTex(sinRep)) : 'variations without repetition') + '.</div>' +
           '<div class="mx-info"><b>Question to think about.</b> When are the two quantities the same? ' +
-          'Only if $m = 1$: with a single position there is nothing to repeat. Check it by moving the slider from $m$ to 1.</div>';
+          'Only if $m = 1$: with a single position there is nothing to repeat. Check it by moving the $m$ slider to 1.</div>';
       });
   };
 
@@ -1146,7 +1146,7 @@
     shell(n,
       'The podium',
       'In a race there are $n$ athletes and only three climb the podium: gold, silver and bronze. ' +
-      'The order is decisive (gold is not the same as bronze) and no one occupies two places. ' +
+      'Order is decisive (gold is not the same as bronze) and nobody occupies two places. ' +
       'Move the slider and see how the number of possible podiums changes. ' +
       'With 8 athletes there are <b>336</b> distinct podiums.',
       [
@@ -1155,7 +1155,7 @@
       ],
       function (v) {
         var nn = entero(v.nn, 3, 30, 'n'), mm = entero(v.mm, 1, 5, 'm');
-        if (mm > nn) throw Error('There can be no more award-winning positions than athletes.');
+        if (mm > nn) throw Error('There cannot be more prize places than athletes.');
         var val = S.V(nn, mm);
 
         var W = 900, H = 400, body = '';
@@ -1180,7 +1180,7 @@
           var y = baseY - alto;
           body += rect(x, y, anchoC, alto, META[i], '#5d4037', { sw: 2.2, op: 0.9 });
           body += txt(x + anchoC / 2, y + 34, NOM[i], { size: 19, weight: '800', fill: '#fff' });
-          body += txt(x + anchoC / 2, y + 66, OPC[i] + ' opciones', { size: 16, weight: '700', fill: '#fff' });
+          body += txt(x + anchoC / 2, y + 66, OPC[i] + ' options', { size: 16, weight: '700', fill: '#fff' });
           body += txt(x + anchoC / 2, y + alto / 2 + 38, '#' + (i + 1), { size: 40, weight: '800', fill: 'rgba(255,255,255,.42)' });
         }
         body += line(x0 - 26, baseY, x0 + totalW + 26, baseY, '#455a64', 3.4);
@@ -1206,11 +1206,11 @@
           KD('V_{' + nn + ',' + mm + '} = \\dfrac{' + nn + '!}{(' + nn + '-' + mm + ')!} = ' +
              desarrolloDesc(nn, mm) + ' = ' + bigTex(val)) + '</div>' +
           muestra +
-          '<div class="mx-info"><b>The detail that decides the type.</b> If instead of a podium we wanted to choose a ' + mm +
-          ' athletes to take a picture of them, the order would stop importing and there would be only ' +
+          '<div class="mx-info"><b>The detail that decides the type.</b> If instead of a podium we wanted to choose ' + mm +
+          ' athletes to take a photo of them, order would no longer matter and there would be only ' +
           K('C_{' + nn + ',' + mm + '} = ' + bigTex(S.C(nn, mm))) + ' groups, which is ' +
-          bigTxt(val) + ' divided between ' + bigTxt(S.fact(mm)) + ' = ' + mm + '!. ' +
-          'That factor $m!$ is exactly the information that brings the order.</div>';
+          bigTxt(val) + ' divided by ' + bigTxt(S.fact(mm)) + ' = ' + mm + '!. ' +
+          'That factor $m!$ is exactly the information that order provides.</div>';
       });
   };
 
@@ -1219,14 +1219,14 @@
      ================================================================== */
   R.quiniela = function (n) {
     shell(n,
-      'La quiniela',
-      'A quiniela has $m$ parties and in each one is marked one of $n$ signs: 1, X or 2. ' +
-      'All matches are filled out and the order is set by the ticket, so each pool is an ordered list of $m$ signs with repetition. ' +
-      'Try 14 games, then 15 and 12, and compare.',
+      'Football pools',
+      'A football pool ticket has $m$ matches and for each one you mark one of $n$ signs: 1, X or 2. ' +
+      'All matches are filled in and the ticket fixes their order, so each ticket is an ordered list of $m$ signs with repetition. ' +
+      'Try 14 matches, then 15 and 12, and compare.',
       [
         { id: 'mm', label: 'm · number of matches', type: 'range', min: 1, max: 15, step: 1, value: 14 },
-        { id: 'nn', label: 'n · signs per party',  type: 'range', min: 2, max: 4, step: 1, value: 3 },
-        { id: 'ap', label: 'Bets you fill up',   type: 'number', min: 1, max: 1000000, value: 1 }
+        { id: 'nn', label: 'n · signs per match',  type: 'range', min: 2, max: 4, step: 1, value: 3 },
+        { id: 'ap', label: 'Tickets you fill in',   type: 'number', min: 1, max: 1000000, value: 1 }
       ],
       function (v) {
         var mm = entero(v.mm, 1, 15, 'm'), nn = entero(v.nn, 2, 4, 'n');
@@ -1238,7 +1238,7 @@
         var H = 78 + filas * filaH + 40;
         var body = '';
         body += rect(0, 0, W, H, '#fff', '#cfd8dc', { r: 0, sw: 0 });
-        body += txt(W / 2, 32, 'Ticket of ' + mm + ' partidos · ' + nn + ' signs by Party',
+        body += txt(W / 2, 32, 'Ticket of ' + mm + ' matches · ' + nn + ' signs per match',
                     { size: 19, weight: '700', fill: '#37474f' });
         var SIG = ['1', 'X', '2', 'M'].slice(0, nn);
         var xIni = 300, celW = 74;
@@ -1253,7 +1253,7 @@
             var cx = xIni + celW * (j + 0.5), cy = y + filaH / 2;
             body += rect(cx - 13, cy - 11, 26, 22, '#fff', '#90a4ae', { r: 4, sw: 1.4 });
           });
-          body += txt(xIni + celW * nn + 40, y + 21, nn + ' opciones',
+          body += txt(xIni + celW * nn + 40, y + 21, nn + ' options',
                       { anchor: 'start', size: 14, fill: '#78909c' });
         }
         /* Dentro del SVG no hay KaTeX: el exponente se escribe con
@@ -1261,33 +1261,33 @@
         var SUP = { '0': '\u2070', '1': '\u00b9', '2': '\u00b2', '3': '\u00b3', '4': '\u2074',
                     '5': '\u2075', '6': '\u2076', '7': '\u2077', '8': '\u2078', '9': '\u2079' };
         var expo = String(mm).split('').map(function (d) { return SUP[d]; }).join('');
-        body += txt(W / 2, H - 14, esc(nn + expo + ' = ' + bigTxt(val) + ' different quinielas'),
+        body += txt(W / 2, H - 14, esc(nn + expo + ' = ' + bigTxt(val) + ' different tickets'),
                     { size: 19, weight: '800', fill: COL.azulOsc });
 
-        var fig = svgWrap(body, W, H, 'Quiniela Ticket with ' + mm + ' partidos');
+        var fig = svgWrap(body, W, H, 'Pool ticket with ' + mm + ' matches');
 
         var p = ap / Number(val);
         var prob = '<div class="mx-info">If you fill in <b>' + bigTxt(BigInt(ap)) + '</b> ' +
           (ap === 1 ? 'different bet' : 'different bets') +
-          ' random, the probability of hitting the full ' +
-          KD('P = \\dfrac{' + bigTex(BigInt(ap)) + '}{' + bigTex(val) + '} \\approx ' + esc(p.toExponential(3).replace('.', '{,}').replace('e', ' \\cdot 10^{') + '}')) +
-          'That is, approximately 1 between ' + bigTxt(BigInt(Math.round(Number(val) / ap))) + '.</div>';
+          ' at random, the probability of getting every match right is ' +
+          KD('P = \\dfrac{' + bigTex(BigInt(ap)) + '}{' + bigTex(val) + '} \\approx ' + esc(p.toExponential(3).replace('e', ' \\cdot 10^{') + '}')) +
+          'That is, approximately 1 in ' + bigTxt(BigInt(Math.round(Number(val) / ap))) + '.</div>';
 
         var comparo = '';
         if (mm >= 2) {
           var menos = S.VR(nn, mm - 1);
-          comparo = '<div class="mx-info">Every game that is added <b>multiply</b> by ' + nn +
-            ': with ' + (mm - 1) + ' parties would have ' + bigTxt(menos) + ' and with ' + mm + ' there are ' + bigTxt(val) + '. ' +
+          comparo = '<div class="mx-info">Each match you add <b>multiplies</b> by ' + nn +
+            ': with ' + (mm - 1) + ' matches there would be ' + bigTxt(menos) + ' and with ' + mm + ' there are ' + bigTxt(val) + '. ' +
             'This is exponential growth, not linear growth.</div>';
         }
 
         return fig +
-          resultado(bigTxt(val), 'different possible quineies') +
+          resultado(bigTxt(val), 'different possible tickets') +
           '<div class="mx-info">' + KD('VR_{' + nn + ',' + mm + '} = ' + nn + '^{' + mm + '} = ' + bigTex(val)) + '</div>' +
           comparo + prob +
-          '<div class="mx-info"><b>Critical thinking.</b> Filling in “all” kits from 14 matches would cost ' +
-          bigTxt(val) + ' bets. At 0.75 € each would be more than ' +
-          nc(Number(val) * 0.75 / 1e6, 1).replace('.', ',') + ' million, well above almost any pot. ' +
+          '<div class="mx-info"><b>Critical thinking.</b> Filling in “all” the 14-match tickets would mean ' +
+          bigTxt(val) + ' bets. At €0.75 each that would be more than ' +
+          nc(Number(val) * 0.75 / 1e6, 1) + ' million, well above almost any jackpot. ' +
           'Combinatorics explains why the “play it all” strategy is never profitable.</div>';
       });
   };
@@ -1298,26 +1298,26 @@
   R.complementario = function (n) {
     shell(n,
       'The complementary technique',
-      'Counting cases with <b>“at least one...”</b> head-on is a mess: add those that have one, two, three... ' +
-      'The short cut is to count the cases <b> without any</b> and subtract them from the total. ' +
+      'Counting cases with <b>“at least one...”</b> head-on is a mess: you would have to add those with one, two, three... ' +
+      'The shortcut is to count the cases with <b>none</b> and subtract them from the total. ' +
       'Example: 4-digit codes containing at least a 7. The total is $10^4=10\\,000$; ' +
-      'those who wear no 7 are $9^4=6\\,561$; therefore those who wear at least a 7 are ' +
+      'those with no 7 are $9^4=6\\,561$; therefore those with at least one 7 are ' +
       '$10\\,000-6\\,561=3\\,439$.',
       [
         { id: 'nn', label: 'n · symbols of the alphabet', type: 'number', min: 2, max: 40, value: 10 },
         { id: 'mm', label: 'm · length of the code',   type: 'number', min: 1, max: 15, value: 4 },
         { id: 'pr', label: 'k · ‘forbidden’ symbols that must appear at least once', type: 'number', min: 1, max: 20, value: 1 },
         { type: 'presets', list: [
-          { label: 'At least a 7 in 4 figures', apply: function (c) { c.nn.value = 10; c.mm.value = 4; c.pr.value = 1; } },
+          { label: 'At least one 7 in 4 digits', apply: function (c) { c.nn.value = 10; c.mm.value = 4; c.pr.value = 1; } },
           { label: 'At least one vowel in 5',   apply: function (c) { c.nn.value = 26; c.mm.value = 5; c.pr.value = 5; } },
-          { label: 'At least one face in six',    apply: function (c) { c.nn.value = 2;  c.mm.value = 6; c.pr.value = 1; } },
+          { label: 'At least one head in 6 tosses',    apply: function (c) { c.nn.value = 2;  c.mm.value = 6; c.pr.value = 1; } },
           { label: 'At least one 6 in 3 dice',  apply: function (c) { c.nn.value = 6;  c.mm.value = 3; c.pr.value = 1; } }
         ] }
       ],
       function (v) {
         var nn = entero(v.nn, 2, 40, 'n'), mm = entero(v.mm, 1, 15, 'm');
         var kk = entero(v.pr, 1, 20, 'k');
-        if (kk >= nn) throw Error('The required symbols (k = ' + kk + ') must be less than the total alphabet (n = ' + nn + ').');
+        if (kk >= nn) throw Error('The required symbols (k = ' + kk + ') must be fewer than the total alphabet (n = ' + nn + ').');
 
         var total = S.VR(nn, mm);
         var sin = S.VR(nn - kk, mm);
@@ -1330,28 +1330,28 @@
         body += txt(W / 2, 34, 'Distribution of total ' + bigTxt(total) + ' codes', { size: 18, weight: '700', fill: '#37474f' });
         body += rect(bx, by, bw, bh, '#e8f5e9', COL.verde, { sw: 2 });
         body += rect(bx, by, bw * fr, bh, '#fdecea', COL.rojo, { sw: 2 });
-        body += txt(bx + bw * fr / 2, by + 32, 'without any', { size: 15, weight: '700', fill: '#8c2018' });
+        body += txt(bx + bw * fr / 2, by + 32, 'with none', { size: 15, weight: '700', fill: '#8c2018' });
         body += txt(bx + bw * fr / 2, by + 56, bigTxt(sin), { size: 17, weight: '800', fill: '#8c2018' });
         body += txt(bx + bw * fr + (bw * (1 - fr)) / 2, by + 32, 'at least one', { size: 15, weight: '700', fill: '#1b5e20' });
         body += txt(bx + bw * fr + (bw * (1 - fr)) / 2, by + 56, bigTxt(conAlMenosUno), { size: 17, weight: '800', fill: '#1b5e20' });
         body += txt(W / 2, H - 14, esc(bigTxt(total) + ' − ' + bigTxt(sin) + ' = ' + bigTxt(conAlMenosUno)),
                     { size: 19, weight: '800', fill: COL.azulOsc });
 
-        return svgWrap(body, W, H, 'Supplementary: cases with at least one required symbol') +
+        return svgWrap(body, W, H, 'Complement: cases with at least one required symbol') +
           resultado(bigTxt(conAlMenosUno), kk === 1
             ? 'codes containing at least once the required symbol'
             : 'codes containing at least one of the ' + kk + ' required Symbols') +
           '<div class="mx-info">' +
           KD('\\text{total} = ' + nn + '^{' + mm + '} = ' + bigTex(total)) +
-          KD('\\text{without any} = (' + nn + '-' + kk + ')^{' + mm + '} = ' + (nn - kk) + '^{' + mm + '} = ' + bigTex(sin)) +
+          KD('\\text{none} = (' + nn + '-' + kk + ')^{' + mm + '} = ' + (nn - kk) + '^{' + mm + '} = ' + bigTex(sin)) +
           KD('\\text{at least one} = ' + bigTex(total) + ' - ' + bigTex(sin) + ' = ' + bigTex(conAlMenosUno)) +
           '</div>' +
           '<div class="mx-info"><b>When to use this shortcut.</b> As soon as you read “at least one”, “some”, “at least one” or “not all”, ' +
           'ask yourself what the opposite is. Almost always the opposite is unique and easy to count: ' +
           '‘None’, ‘all’, ‘exactly zero’.</div>' +
-          '<div class="mx-info"><b>Frequent error.</b> Many people reason like this: “I choose a position for the 7 (' + mm +
-          ' shapes) and fill the others as you like ($' + nn + '^{' + (mm - 1) + '}$ forms), then they are ' +
-          bigTxt(BigInt(mm) * S.VR(nn, mm - 1)) + '». It is <b>bad</b>: codes with two or more sevens are counted several times. ' +
+          '<div class="mx-info"><b>Common mistake.</b> Many people reason like this: “I choose a position for the 7 (' + mm +
+          ' ways) and fill the others freely ($' + nn + '^{' + (mm - 1) + '}$ ways), so they are ' +
+          bigTxt(BigInt(mm) * S.VR(nn, mm - 1)) + '». It is <b>wrong</b>: codes with two or more sevens are counted several times. ' +
           'Compare that number to the correct one (' + bigTxt(conAlMenosUno) + ') and you will see the difference.</div>';
       });
   };

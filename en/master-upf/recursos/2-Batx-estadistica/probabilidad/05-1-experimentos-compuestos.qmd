@@ -1,11 +1,11 @@
 ---
-title: "Topic 4.5 Composite experiments and weighted tree"
+title: "Topic 4.5 Compound experiments and the tree diagram with probabilities"
 subtitle: "Statistics · Baccalaureate 2nd   Probability part 1"
 filename: 05-1-experimentos-compuestos
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Multi-stage experiments, Cartesian product of sample space, the three weighted tree rules and interstage dependency replacement, with solved examples of urns, coins and decks and manipulable applets."
+description: "Multi-stage experiments, Cartesian product of sample spaces, the three rules of the weighted tree and replacement as a source of dependence between stages, with worked examples using urns, coins and decks, and manipulable applets."
 categories: [probability, 2 Batx, Statistics]
 toc: true
 number-sections: true
@@ -25,19 +25,19 @@ So far you’ve worked with one-action experiments: roll a die, draw a ball, pic
 ::: {.callout-note}
 ## Definition: compound experiment
 
-A **composite Experiment** it consists of two or more simple random experiments **stages** or **tests**, performed successively or simultaneously.
+A **compound experiment** consists of two or more simple random experiments (**stages** or **trials**), performed one after another or simultaneously.
 :::
 
 Typical examples:
 
-- Throw a coin and a die, and write down the two results.
+- Toss a coin and roll a die, and record both results.
 - Draw two cards from a deck, one after the other.
 - Choose first course, second course and dessert from a menu.
-- Take three balls out of an urn.
+- Draw three balls from an urn.
 
-The corresponding simple experiment ("throwing a coin") is then called the **test** or **stage** of the composite experiment.
+The corresponding simple experiment ("tossing a coin") is then called a **trial** or **stage** of the compound experiment.
 
-If the stages have sample spaces $E_1, E_2, \ldots, E_k$, the sample space of the composite experiment is **cartesian Product**:
+If the stages have sample spaces $E_1, E_2, \ldots, E_k$, the sample space of the compound experiment is the **Cartesian product**:
 
 $$
 E = E_1 \times E_2 \times \cdots \times E_k = \{\, (x_1, x_2, \ldots, x_k) : x_i \in E_i \,\}
@@ -46,10 +46,10 @@ $$
 ::: {.callout-important}
 ## The conceptual novelty of the section
 
-Every elementary event is now an ordered **$k$-tuple**, not a loose number or letter. In paragraph 4.2 a result was “a 4”; here a result is “(face, 4)”. If you forget the order within the tuple, you will miscount: $(\text{face}, 4)$ and $(4, \text{face})$ describe the same thing only if you agree in advance which stage goes first.
+Every elementary event is now an ordered **$k$-tuple**, not a single number or letter. In section 4.2 a result was “a 4”; here a result is “(heads, 4)”. If you forget the order within the tuple, you will miscount: $(\text{heads}, 4)$ and $(4, \text{heads})$ describe the same thing only if you agree in advance which stage goes first.
 :::
 
-The cardinal is obtained with the product rule:
+The cardinality is obtained with the product rule:
 
 $$
 |E| = |E_1| \cdot |E_2| \cdots |E_k| = \prod_{i=1}^{k} |E_i|
@@ -61,19 +61,19 @@ $$
 |E| = n^k .
 $$
 
-As a reminder of the sample space section, these are the three tools to determine and count $E$:
+As a reminder of the section on the sample space, these are the three tools to determine and count $E$:
 
 | Tool | When to use it in compound experiments |
 |---|---|
-| Double entry table | Exactly 2 stages and few results |
-| Tree diagram | 2 or more stages; essential if the stages are influenced |
-| Combinatorics ($VR_{n,m}$, $V_{n,m}$, $C_{n,m}$) | Sometimes $|E|$ it has millions of elements and we just need to count it, not list it |
+| Double-entry table | Exactly 2 stages and few results |
+| Tree diagram | 2 or more stages; essential if the stages affect each other |
+| Combinatorics ($VR_{n,m}$, $V_{n,m}$, $C_{n,m}$) | Sometimes $|E|$ has millions of elements and we only need to count them, not list them |
 
 : Tools to determine and count $E$
 
 ## The weighted tree: the central tool
 
-A "dry" tree diagram only says **what** can happen. A **weighted tree** adds a probability to each branch and says **how often** come in. It is by far the most cost-effective instrument in the whole subject: with it you will solve problems that support neither table nor combinatorial formula.
+A “plain” tree diagram only says **what** can happen. A **weighted tree** adds a probability to each branch and also says **how often**. It is by far the most cost-effective tool in the whole topic: with it you will solve problems that admit neither a table nor a combinatorial formula.
 
 ### The Three Rules of the Tree
 
@@ -84,7 +84,7 @@ $$
 P(A \cap B) = P(A) \cdot P(B \mid A)
 $$
 
-where $P(B \mid A)$ is the probability of the second stage **once known** the result of the first; for now, read it simply as "the probability we write in the branch of the second stage". For $k$ steps:
+where $P(B \mid A)$ is the probability of the second stage **once the result is known**  of the first; for now, read it simply as "the probability we write in the branch of the second stage". For $k$ steps:
 
 $$
 P(A_1 \cap A_2 \cap \cdots \cap A_k) = P(A_1) \cdot P(A_2 \mid A_1) \cdots P(A_k \mid A_1 \cap \cdots \cap A_{k-1})
@@ -92,9 +92,9 @@ $$
 :::
 
 ::: {.callout-note}
-## Rule 2: Between different paths is added
+## Rule 2: add across different paths
 
-Two complete paths of the tree are **always incompatible** (cannot occur at once), so their probabilities add up without subtracting anything:
+Two complete paths of the tree are **always incompatible** (they cannot occur at once), so their probabilities add up without subtracting anything:
 
 $$
 P(S) = \sum_{\text{favorable paths to } S} P(\text{path})
@@ -104,7 +104,7 @@ $$
 ::: {.callout-note}
 ## Rule 3: Each node adds 1
 
-The probabilities of branches coming out of the same point always add up to unity:
+The probabilities of branches leaving the same node always add up to one:
 
 $$
 \sum_{\text{branches of a node}} P(\text{branch}) = 1
@@ -114,12 +114,12 @@ $$
 ::: {.callout-tip}
 ## What is Rule 3 really for?
 
-This third rule **does not serve to calculate**: it serves to **detect errors in three seconds**. Before multiplying anything, go through the nodes and check that each fan of branches adds up to 1. And at the end, check that the sum of all the complete paths is also worth 1. If it does not add up, do not follow: there is an error of approach, not arithmetic.
+This third rule **does not serve to calculate**: it serves to **detect errors in three seconds**. Before multiplying anything, go through the nodes and check that each fan of branches adds up to 1. At the end, check that all the complete paths also add up to 1. If they do not, do not go on: the error is in the setup, not in the arithmetic.
 :::
 
-#### Example solved: no return urn
+#### Worked example: an urn without replacement
 
-An urn contains 2 white and 2 blue balls. Two balls **are removed without return** and the color is noted.
+An urn contains 2 white and 2 blue balls. Two balls **are removed without replacement** and the colors are noted.
 
 Step 1. First stage. There are 4 balls, 2 of each color:
 
@@ -132,7 +132,7 @@ Step 2. Second stage. Now there are 3 balls left and their composition **depends
 - If the first one was white, there are 1 white and 2 blue: $P(B_2 \mid B_1) = \tfrac{1}{3}$, $P(A_2 \mid B_1) = \tfrac{2}{3}$.
 - If the first one was blue, there are 2 white and 1 blue: $P(B_2 \mid A_1) = \tfrac{2}{3}$, $P(A_2 \mid A_1) = \tfrac{1}{3}$.
 
-Step 3. I multiply along each path (Rule 1):
+Step 3. Multiply along each path (Rule 1):
 
 $$
 P(BB) = \frac{2}{4}\cdot\frac{1}{3} = \frac{2}{12}, \qquad P(BA) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12}
@@ -142,13 +142,13 @@ $$
 P(AB) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12}, \qquad P(AA) = \frac{2}{4}\cdot\frac{1}{3} = \frac{2}{12}
 $$
 
-Step 4. Checks. Rule 3 in the initial node: $\tfrac{2}{4} + \tfrac{2}{4} = 1$; in the node after drawing white: $\tfrac{1}{3} + \tfrac{2}{3} = 1$. Right. And the overall check (Rule 2):
+Step 4. Checks. Rule 3 at the first node: $\tfrac{2}{4} + \tfrac{2}{4} = 1$; in the node after drawing white: $\tfrac{1}{3} + \tfrac{2}{3} = 1$. Correct. And the overall check (Rule 2):
 
 $$
 \frac{2}{12} + \frac{4}{12} + \frac{4}{12} + \frac{2}{12} = \frac{12}{12} = 1 \ \checkmark
 $$
 
-Step 5. Now I can answer any questions about this experiment:
+Step 5. Now we can answer any question about this experiment:
 
 $$
 P(\text{blue and then white}) = \frac{2}{4}\cdot\frac{2}{3} = \frac{1}{3}
@@ -165,7 +165,7 @@ $$
 ::: {.callout-important}
 ## Observation of the highest importance
 
-The four elementary events of this tree **are not equiprobable** ($\tfrac{2}{12}$ versus $\tfrac{4}{12}$) and yet the tree has calculated correctly. That’s the great advantage of the method: **the weighted tree works even when Laplace’s rule cannot be applied directly** to the overall experiment. The reason you will see at the end of the section: we apply branch to branch, where it is true.
+The four elementary events of this tree **are not equiprobable** ($\tfrac{2}{12}$ versus $\tfrac{4}{12}$) and yet the tree has calculated correctly. That’s the great advantage of the method: **the weighted tree works even when Laplace's rule cannot be applied directly** to the overall experiment. You will see why at the end of the section: we apply it branch by branch, where it does hold.
 :::
 
 ### Applet · The Three Rules of the Tree {.unnumbered}
@@ -173,23 +173,23 @@ The four elementary events of this tree **are not equiprobable** ($\tfrac{2}{12}
 ::: {#panel-reglas-arbol .applet-panel data-applet-est4="reglasArbol"}
 :::
 
-Modify the probabilities of the branches and notice what the applet warns when a node stops adding 1: it is exactly the control that you must do by hand before calculating.
+Modify the probabilities of the branches and note the warning the applet gives when a node no longer adds up to 1: it is exactly the check you must do by hand before calculating.
 
-#### Example solved: two urns chosen with a coin
+#### Worked example: two urns chosen with a coin
 
-There are two ballot boxes. The green urn contains 3 white balls and 2 black balls. The red urn contains 4 white and 1 black balls. A balanced coin is tossed: if it comes face a ball is extracted from the green urn y if it comes cross is extracted from the red urn. What is the probability that the ball extracted is white?
+There are two urns. The green urn contains 3 white balls and 2 black balls. The red urn contains 4 white balls and 1 black ball. A balanced coin is tossed: if it comes up heads a ball is drawn from the green urn, and if it comes up tails a ball is drawn from the red urn. What is the probability that the ball drawn is white?
 
-Step 1. I define the events **before drawing anything**:
-
-$$
-V = \text{“Extract from the green urn”}, \qquad R = \text{“Extracting from the Red Urn”}
-$$
+Step 1. Define the events **before drawing anything**:
 
 $$
-B = \text{“Getting a White Ball”}, \qquad N = \text{“Getting a Black Ball”}
+V = \text{“Drawing from the green urn”}, \qquad R = \text{“Drawing from the red urn”}
 $$
 
-Step 2. First stage, the balanced currency: $P(V) = P(R) = 0{,}5$.
+$$
+B = \text{“Getting a white ball”}, \qquad N = \text{“Getting a black ball”}
+$$
+
+Step 2. First stage, the balanced coin: $P(V) = P(R) = 0.5$.
 
 Step 3. Second stage, according to the urn:
 
@@ -197,139 +197,139 @@ $$
 P(B \mid V) = \frac{3}{5}, \quad P(N \mid V) = \frac{2}{5}, \qquad P(B \mid R) = \frac{4}{5}, \quad P(N \mid R) = \frac{1}{5}
 $$
 
-Step 4. The favorable paths to “white ball” are two, and incompatible with each other, so I apply Rule 2:
+Step 4. The favorable paths to “white ball” are two and mutually exclusive, so we apply Rule 2:
 
 $$
 P(B) = P(V) \cdot P(B \mid V) + P(R) \cdot P(B \mid R)
 $$
 
 $$
-P(B) = 0{,}5 \cdot \frac{3}{5} + 0{,}5 \cdot \frac{4}{5} = 0{,}30 + 0{,}40 = 0{,}70
+P(B) = 0.5 \cdot \frac{3}{5} + 0.5 \cdot \frac{4}{5} = 0.30 + 0.40 = 0.70
 $$
 
-The probability of drawing a cue ball is **70%**.
+The probability of drawing a white ball is **70%**.
 
 Step 5. Global check with the four paths:
 
 $$
-0{,}30 + 0{,}20 + 0{,}40 + 0{,}10 = 1 \ \checkmark
+0.30 + 0.20 + 0.40 + 0.10 = 1 \ \checkmark
 $$
 
-**Final comment.** Notice that the answer, $0{,}70$, is between $\tfrac{3}{5} = 0{,}6$ and $\tfrac{4}{5} = 0{,}8$: is the **weighted average** of the two proportions, with weights $0{,}5$ and $0{,}5$. This structure of “first I choose from where, then I extract” is exactly that of the total probability theorem that you will study later. You're already using it here, just sketched.
+**Final comment.** Notice that the answer, $0.70$, is between $\tfrac{3}{5} = 0.6$ and $\tfrac{4}{5} = 0.8$: it is the **weighted average** of the two proportions, with weights $0.5$ and $0.5$. This structure of “first choose where from, then draw” is exactly that of the law of total probability that you will study later. You're already using it here, just sketched.
 
 ### Applet · Two urns chosen with a coin {.unnumbered}
 
 ::: {#panel-dos-urnas .applet-panel data-applet-est4="dosUrnas"}
 :::
 
-It changes the composition of the ballot boxes and also the currency bias. Check that $P(B)$ there is always **between** the two proportions of white: you can never leave that interval.
+Change the composition of the urns and the bias of the coin. Check that $P(B)$  always lies **between** the two proportions of white: it can never leave that interval.
 
-#### Example solved: coin and given at once
+#### Worked example: a coin and a die at once
 
-A coin and a die are tossed and the two results are scored. Calculate $|E|$ and the probability of getting “face and a number greater than 4”.
+A coin and a die are tossed and both results are recorded. Calculate $|E|$ and the probability of getting “heads and a number greater than 4”.
 
-Step 1. Cartesian product: $E = \{C, X\} \times \{1,2,3,4,5,6\}$, then
+Step 1. Cartesian product: $E = \{C, X\} \times \{1,2,3,4,5,6\}$, so
 
 $$
 |E| = 2 \cdot 6 = 12 .
 $$
 
-Step 2. The two stages are **independent**: the dice does not know what has come out in the coin. Thus, the branch of the second stage is worth $\tfrac{1}{6}$ what comes out in the first, and
+Step 2. The two stages are **independent**: the die does not know what came up on the coin. Thus, the branch of the second stage is worth $\tfrac{1}{6}$ what comes out in the first, and
 
 $$
-P(\text{face and greater than 4}) = P(C) \cdot P(>4) = \frac{1}{2} \cdot \frac{2}{6} = \frac{1}{6} .
+P(\text{heads and greater than 4}) = P(C) \cdot P(>4) = \frac{1}{2} \cdot \frac{2}{6} = \frac{1}{6} .
 $$
 
-Step 3. Direct count control: favorable cases are $(C,5)$ and $(C,6)$, two out of twelve, that is $\tfrac{2}{12} = \tfrac{1}{6}$ $\checkmark$.
+Step 3. Check by direct counting: favorable cases are $(C,5)$ and $(C,6)$, two out of twelve, that is $\tfrac{2}{12} = \tfrac{1}{6}$ $\checkmark$.
 
-**Final comment.** When the stages are independent, Rule 1 is simplified to $P(A\cap B) = P(A)\cdot P(B)$, without condition. And here the twelve elementary events **yes** are equiprobable, with probability $\tfrac{1}{12}$ each, so the count of step 3 is legitimate. Compare it to the example of the no-return urn, where it wasn’t.
+**Final comment.** When the stages are independent, Rule 1 simplifies to $P(A\cap B) = P(A)\cdot P(B)$, with no conditioning. And here the twelve elementary events **are** equally likely, with probability $\tfrac{1}{12}$ each, so the count of step 3 is legitimate. Compare with the urn without replacement, where they were not.
 
 ### Applet · Weighted tree {.unnumbered}
 
 ::: {#panel-arbol-ponderado .applet-panel data-applet-est4="arbolPonderado"}
 :::
 
-Build your own two- or three-stage tree and read at the foot the check that all paths add up to 1. Before pressing, try to anticipate which path will be the most likely.
+Build your own two- or three-stage tree and read at the bottom the check that all paths add up to 1. Before pressing, try to anticipate which path will be the most likely.
 
-## Replacing as an Interstage Dependency
+## Replacement and dependence between stages
 
-You have already seen in the section of the sample space that extracting with or without return changes the count. Now comes what really matters: **the relationship between the stages changes**.
+You have already seen in the section of the sample space that drawing with or without replacement changes the count. Now comes what really matters: **the relationship between the stages changes**.
 
-- **With return**: the composition does not change, and the probabilities of the second stage are identical to those of the first. The stages are **independent**.
-- **No return**: the composition changes, and changes differently according to what has come before. The stages are **dependent**.
+- **With replacement**: the composition does not change, and the probabilities of the second stage are identical to those of the first. The stages are **independent**.
+- **Without replacement**: the composition changes, and changes differently depending on what came before. The stages are **dependent**.
 
 ::: {.callout-tip}
 ## The question that must always be asked
 
-“Does the element return to the set after use, or is it worn out?” If it returns, the branches of the second stage are all the same. If spent, each node in the second stage carries different numbers. That’s all the difference, and it explains why the tree is a must in the second case.
+“Does the element return to the set after use, or is it used up?” If it goes back, the branches of the second stage are all the same. If it is used up, each second-stage node has different numbers. That is the whole difference, and it explains why the tree is a must in the second case.
 :::
 
 ### The same experiment, the two versions
 
-We pick up the urn of 2 white and 2 blue and compare the two versions on the way.
+Take the urn with 2 white and 2 blue balls again and compare both versions path by path.
 
-| Path | No refund | With return |
+| Path | Without replacement | With replacement |
 |---|---|---|
-| $BB$ | $\dfrac{2}{4}\cdot\dfrac{1}{3} = \dfrac{1}{6} \approx 0{,}167$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
-| $BA$ | $\dfrac{2}{4}\cdot\dfrac{2}{3} = \dfrac{1}{3} \approx 0{,}333$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
-| $AB$ | $\dfrac{2}{4}\cdot\dfrac{2}{3} = \dfrac{1}{3} \approx 0{,}333$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
-| $AA$ | $\dfrac{2}{4}\cdot\dfrac{1}{3} = \dfrac{1}{6} \approx 0{,}167$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0{,}25$ |
+| $BB$ | $\dfrac{2}{4}\cdot\dfrac{1}{3} = \dfrac{1}{6} \approx 0.167$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0.25$ |
+| $BA$ | $\dfrac{2}{4}\cdot\dfrac{2}{3} = \dfrac{1}{3} \approx 0.333$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0.25$ |
+| $AB$ | $\dfrac{2}{4}\cdot\dfrac{2}{3} = \dfrac{1}{3} \approx 0.333$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0.25$ |
+| $AA$ | $\dfrac{2}{4}\cdot\dfrac{1}{3} = \dfrac{1}{6} \approx 0.167$ | $\dfrac{2}{4}\cdot\dfrac{2}{4} = \dfrac{1}{4} = 0.25$ |
 
-: Replacing as an interstage dependency
+: Replacement and dependence between stages
 
-With return the four paths are **equilibrium**; no refund, no. And look at the practical consequence:
+With replacement the four paths are **equally likely**; without replacement they are not. And look at the practical consequence:
 
-- No refund is **most Likely** take out two different colors ($\tfrac{2}{3}$) two equals ($\tfrac{1}{3}$).
-- Both are equally probable ($\tfrac{1}{2}$ and $\tfrac{1}{2}$).
+- Without replacement it is **more likely** to get two different colors ($\tfrac{2}{3}$) than two equal ones ($\tfrac{1}{3}$).
+- With replacement both are equally likely ($\tfrac{1}{2}$ and $\tfrac{1}{2}$).
 
-The sentence changes two words and the answer is doubled.
+The statement changes by two words and the answers change: for example, the probability of drawing two balls of the same colour goes from $\tfrac{1}{3}$ to $\tfrac{1}{2}$.
 
 ### Applet · With and without replacement {.unnumbered}
 
 ::: {#panel-reemplazamiento .applet-panel data-applet-est4="reemplazamiento"}
 :::
 
-Activate and deactivate the replacement on the same urn and see which branches change: only those of the second stage, and only because it changes the denominator.
+Activate and deactivate the replacement on the same urn and see which branches change: only those of the second stage, and only because the denominator changes.
 
-#### Example solved: two deck figures
+#### Worked example: two face cards
 
-Two cards are drawn from a Spanish deck of 40 cards. Calculate the probability of both being figures (there are 12 figures).
+Two cards are drawn from a Spanish deck of 40 cards. Calculate the probability of both being face cards (there are 12 face cards).
 
-**a) With replacement** (independent steps). The deck again has 40 cards and 12 figures in the second draw:
-
-$$
-P = \frac{12}{40}\cdot\frac{12}{40} = 0{,}3 \cdot 0{,}3 = 0{,}09
-$$
-
-**(b) No replacement** (dependent steps). If the first was a figure, there are 39 cards left and only 11 figures:
+**a) With replacement** (independent stages). The deck again has 40 cards and 12 face cards in the second draw:
 
 $$
-P = \frac{12}{40}\cdot\frac{11}{39} = \frac{132}{1560} \approx 0{,}0846
+P = \frac{12}{40}\cdot\frac{12}{40} = 0.3 \cdot 0.3 = 0.09
 $$
 
-**Final comment.** The difference ($9\ \%$ versus $8{,}46\ \%$) seems small, but it is **systematic**: without return, taking out two elements of the same type is always less likely, because the first “spends” one of the favorable ones. And on the contrary, taking out two items of different types is always more likely without return, as you just saw in the table of the urn.
+**(b) Without replacement** (dependent stages). If the first was a face card, there are 39 cards left and only 11 face cards:
 
-### Applet · Two deck figures {.unnumbered}
+$$
+P = \frac{12}{40}\cdot\frac{11}{39} = \frac{132}{1560} \approx 0.0846
+$$
+
+**Final comment.** The difference ($9\ \%$ versus $8.46\ \%$) seems small, but it is **systematic**: without replacement, drawing two items of the same type is always less likely, because the first one “uses up” one of the favorable items. Conversely, drawing two items of different types is always more likely without replacement, as you just saw in the table of the urn.
+
+### Applet · Two face cards {.unnumbered}
 
 ::: {#panel-baraja-figuras .applet-panel data-applet-est4="barajaFiguras"}
 :::
 
-Change the number of favorable cards and check when the difference between the two versions becomes negligible. The track is in the following example.
+Change the number of favorable cards and check when the difference between the two versions becomes negligible. There is a hint in the next example.
 
-#### Example Solved: A Limit Case for Thinking
+#### Worked example: a limiting case to think about
 
-Two balls are extracted from an urn with 5 red, 2 blue and 3 white. What is the probability that the second is red knowing that the first was red?
+Two balls are drawn from an urn with 5 red, 2 blue and 3 white. What is the probability that the second is red knowing that the first was red?
 
-No return there are 9 balls and 4 red; with return there are still 10 balls and 5 red:
-
-$$
-\text{No refund: } \frac{4}{9} \approx 0{,}444 \qquad\qquad \text{With return: } \frac{5}{10} = 0{,}5
-$$
-
-**Bounce question.** If the urn had 5000 reds and 5000 blues instead of 5 and 5, how much would the two values differ?
+Without replacement there are 9 balls, 4 of them red; with replacement there are still 10 balls and 5 red:
 
 $$
-\frac{4999}{9999} \approx 0{,}49995 \quad \text{in front of} \quad 0{,}5
+\text{No refund: } \frac{4}{9} \approx 0.444 \qquad\qquad \text{With return: } \frac{5}{10} = 0.5
+$$
+
+**Follow-up question.** If the urn held 5000 red balls and 5000 of other colours instead of 5 and 5, how much would the two values differ?
+
+$$
+\frac{4999}{9999} \approx 0.49995 \quad \text{compared with} \quad 0.5
 $$
 
 Practically nothing.
@@ -337,44 +337,44 @@ Practically nothing.
 ::: {.callout-important}
 ## Conclusion used in all statistics
 
-When the population is **very large with respect to the sample**, extracting without return is so similar to extracting with return that we can treat the stages **as independent**. That’s why surveys, which obviously don’t ask the same person twice, are analyzed with extraction models with replacement.
+When the population is **very large with respect to the sample**, extracting without replacement is so similar to drawing with replacement that we can treat the stages **as independent**. That’s why surveys, which obviously don’t ask the same person twice, are analyzed with models of sampling with replacement.
 :::
 
-**Final comment.** The usual practical criterion is that the sample does not exceed about 5% of the population. With 10 balls and 2 extractions we are in the 20%: the difference is noticeable. With 10,000 balls and 2 extractions we are in the $0{,}02\ \%$: the difference is invisible.
+**Final comment.** The usual practical criterion is that the sample does not exceed about 5% of the population. With 10 balls and 2 draws we are at 20%: the difference is noticeable. With 10,000 balls and 2 draws we are at $0.02\ \%$: the difference is invisible.
 
-#### Example Resolved: Three Extractions Without Return
+#### Worked example: three draws without replacement
 
-An urn has 4 red balls and 3 green balls. Three balls are removed without return. What is the probability that all three are red? What if none of them are red?
+An urn has 4 red balls and 3 green balls. Three balls are drawn without replacement. What is the probability that all three are red? What if none of them are red?
 
-Step 1. Three stages, I apply Rule 1 chaining:
-
-$$
-P(RRR) = \frac{4}{7}\cdot\frac{3}{6}\cdot\frac{2}{5} = \frac{24}{210} = \frac{4}{35} \approx 0{,}114
-$$
-
-Step 2. “None red” means the three greens, and there are only 3 greens:
+Step 1. Three stages; apply Rule 1 repeatedly:
 
 $$
-P(VVV) = \frac{3}{7}\cdot\frac{2}{6}\cdot\frac{1}{5} = \frac{6}{210} = \frac{1}{35} \approx 0{,}029
+P(RRR) = \frac{4}{7}\cdot\frac{3}{6}\cdot\frac{2}{5} = \frac{24}{210} = \frac{4}{35} \approx 0.114
 $$
 
-Step 3. Control with combinatorics, which must match:
+Step 2. “None red” means all three are green, and there are only 3 green balls:
+
+$$
+P(VVV) = \frac{3}{7}\cdot\frac{2}{6}\cdot\frac{1}{5} = \frac{6}{210} = \frac{1}{35} \approx 0.029
+$$
+
+Step 3. Check with combinatorics, which must agree:
 
 $$
 P(RRR) = \frac{C_{4,3}}{C_{7,3}} = \frac{4}{35} \ \checkmark
 $$
 
-**Final comment.** Notice that the denominators go down $7, 6, 5$ and the numerators go down according to the color that is being spent. And observe the control of step 3: when **no**imports the order y all balls are just as likely, the ratio of combinations is the same as the tree. The tree, on the other hand, continues to function when order matters or when stages change in nature.
+**Final comment.** Notice that the denominators go down $7, 6, 5$ and the numerators go down according to the color being used up. And look at the check in step 3: when the order does **not** matter and all balls are equally likely, the ratio of combinations is the same as the tree. The tree also keeps working when order matters or when the stages change in nature.
 
 ## Quick Review
 
-- A **composite Experiment** has two or more stages; its elementary events are **ordered tuples** and $|E| = |E_1|\cdot|E_2|\cdots|E_k|$, or $n^k$ if the steps are identical.
-- **Rule 1**: by a path **multiply**, $P(A\cap B) = P(A)\cdot P(B\mid A)$.
-- **Rule 2**: between the roads **sum**, because the complete paths are incompatible.
-- **Rule 3**: each node adds $1$. It is not useful for calculating, it serves to **catch errors** in three seconds.
-- **With return**: **independent** stages, the branches of the second stage do not change, and then $P(A\cap B) = P(A)\cdot P(B)$.
-- **Non-return**: dependent **stages**, each node carries its own numbers; exiting twice the same is less likely.
+- A **compound experiment** has two or more stages; its elementary events are **ordered tuples** and $|E| = |E_1|\cdot|E_2|\cdots|E_k|$, or $n^k$ if the stages are identical.
+- **Rule 1**: along a path we **multiply**, $P(A\cap B) = P(A)\cdot P(B\mid A)$.
+- **Rule 2**: across paths we **add**, because complete paths are mutually exclusive.
+- **Rule 3**: each node adds $1$. It is not for calculating; it is for **catching errors** in three seconds.
+- **With replacement**: **independent** stages, the branches of the second stage do not change, and then $P(A\cap B) = P(A)\cdot P(B)$.
+- **Without replacement**: **dependent** stages, each node has its own numbers; getting the same result twice is less likely.
 - If the population is huge compared to the sample, the two versions are practically the same.
-- The weighted tree works **even if the elementary events of the overall experiment are not equiprobable**.
+- The weighted tree works **even if the elementary events of the overall experiment are not equally likely**.
 
-In the next section we will see what happens when the stages cease to have the same shape and the Cartesian product ceases to be valid, and we will discuss a famous historical case about the danger of counting cases without proving that they are equiprobable.
+In the next section we will see what happens when the stages no longer have the same shape and the Cartesian product stops being valid, and we will discuss a famous historical case about the danger of counting cases without checking that they are equally likely.

@@ -20,18 +20,18 @@ format:
     html-math-method: katex
 ---
 
-You already have the definition of conditional probability and the product rule. With these two tools you can answer the question that gives meaning to the whole section: **does knowing what has happened $A$ change my expectations about $B$, or does it not change them at all?**
+You already have the definition of conditional probability and the product rule. With these two tools you can answer the question that gives meaning to the whole section: **does knowing that $A$ has happened change my expectations about $B$, or does it not change them at all?**
 
-If you change them, the events are **related**; if you do not change them, they are **independent**. And this is where the subject becomes delicate, because the word “independent” carries in common language a meaning that does not match the mathematician, and because almost everyone (including juries, journalists and sometimes doctors) confuses $P(A\mid B)$ with $P(B\mid A)$.
+If you change them, the events are **related**; if you do not change them, they are **independent**. And this is where the subject becomes delicate, because in everyday language the word “independent” has a meaning that does not match the mathematical one, and because almost everyone (including juries, journalists and sometimes doctors) confuses $P(A\mid B)$ with $P(B\mid A)$.
 
-This file has, therefore, two objectives: to give an operational criterion for deciding whether two events are independent, and **to turn off two reasoning errors** that go far beyond a Baccalaureate exam.
+This page therefore has two goals: to give an operational criterion for deciding whether two events are independent, and **to dismantle two reasoning errors** that go far beyond a Baccalaureate exam.
 
 ## Dependent and independent events
 
 ::: {.callout-note}
 ## Definition: dependent events
 
-Two events $A$ and $B$ son **dependent** when the fact that one occurs **influence** in which the other happens. The product rule in its general form is then complied with:
+Two events $A$ and $B$ are **dependent** when the fact that one occurs **influences** whether the other occurs. The product rule then holds in its general form:
 
 $$
 P(A\cap B) = P(A)\cdot P(B\mid A) = P(B)\cdot P(A\mid B)
@@ -41,14 +41,14 @@ $$
 ::: {.callout-note}
 ## Definition: independent events
 
-Two events $A$ and $B$ son **independent** when the fact that one occurs **does not influence** in which the other happens. The product rule is then followed $P(B\mid A) = P(B)$ and thus simplified:
+Two events $A$ and $B$ are **independent** when the fact that one occurs **does not influence** whether the other occurs. Then $P(B\mid A) = P(B)$, and the product rule simplifies to:
 
 $$
 P(A\cap B) = P(A)\cdot P(B)
 $$
 :::
 
-Note where simplification comes from, because it is not a new axiom: if $P(B\mid A) = P(B)$, substituting in $P(A\cap B) = P(A)\cdot P(B\mid A)$ is directly obtained $P(A\cap B) = P(A)\cdot P(B)$. There is no new formula to memorize: there are **a Single** product rule, and independence is the case where the conditioned factor is no longer conditioned.
+Note where the simplification comes from, because it is not a new axiom: if $P(B\mid A) = P(B)$, substituting into $P(A\cap B) = P(A)\cdot P(B\mid A)$ we directly get $P(A\cap B) = P(A)\cdot P(B)$. There is no new formula to memorize: there is **only one** product rule, and independence is the case where the conditional factor no longer depends on the condition.
 
 ### The three equivalent characterizations
 
@@ -63,69 +63,69 @@ P(A\cap B) = P(A)\cdot P(B)
 $$
 
 ::: {.callout-tip}
-## Which of the three should be used?
+## Which of the three should you use?
 
-In practice, **the third** is the most comfortable for two reasons: it is **symmetric** (you do not have to decide what conditions to what) and **it does not require dividing** (so you do not have to worry about whether any denominator cancels out). Reserve the first two for when the statement already gives you a condition made.
+In practice, **the third** is the most comfortable for two reasons: it is **symmetric** (you do not need to decide what is conditioned on what) and **it does not require dividing** (so you do not have to worry about whether any denominator cancels out). Reserve the first two for when the problem already gives you a conditional probability.
 :::
 
 ::: {.callout-important}
 ## Operational criterion
 
-**Multiply the odds separately and compare with the intersection.** If they match, independent; if they don't match, dependent. Nothing more. And be very clear that independence **is not decided by intuition nor by the meaning of the words**: it is decided by comparing two numbers.
+**Multiply the separate probabilities and compare with the intersection.** If they match, independent; if they don't match, dependent. Nothing more. And be very clear that independence **is not decided by intuition nor by the meaning of the words**: it is decided by comparing two numbers.
 :::
 
-A nice and not obvious consequence, which you will demonstrate as an activity at the end of the file: independence **is inherited by going the other way**. If $A$ and $B$ they are independent, so are they $A$ and $\overline{B}$, and $\overline{A}$ and $B$, and $\overline{A}$ and $\overline{B}$. It makes perfect sense: if knowing what happens $B$ does not inform about $A$, knowing that **no** occurs should not inform either.
+A neat, non-obvious consequence, which you will prove in an activity at the end of the page: independence **is inherited by complements**. If $A$ and $B$ are independent, so are they $A$ and $\overline{B}$, and $\overline{A}$ and $B$, and $\overline{A}$ and $\overline{B}$. It makes perfect sense: if knowing that $B$ happens says nothing about $A$, knowing that it does **not** happen should not say anything either.
 
 ### Applet · Dependent or independent {.unnumbered}
 
-Introduce $P(A)$, $P(B)$ and $P(A\cap B)$ and check all three characterizations at once. Notice that all three always give the same verdict: it cannot happen that one says “independent” and another “dependent”.
+Enter $P(A)$, $P(B)$ and $P(A\cap B)$ and check all three characterizations at once. Notice that all three always give the same verdict: it cannot happen that one says “independent” and another “dependent”.
 
 ::: {#panel-independencia .applet-panel data-applet-est4="independencia"}
 :::
 
-### Extraction with replacement
+### Drawing with replacement
 
-**Enunciated.** If two cards from a 40-card Spanish deck are drawn, **with replacement**, calculate the probability that the two are figures. There are 12 figures in the deck.
+**Question.** Two cards are drawn from a 40-card Spanish deck **with replacement**; calculate the probability that the two are face cards. There are 12 face cards in the deck.
 
-**Step 1. I decide if there is independence.** These are independent events **because being an extraction with replacement the first card is returned to the deck**: in the second extraction the deck is exactly the same as at the beginning, with 40 cards and 12 figures.
+**Step 1. Decide whether there is independence.** These are independent events **because, drawing with replacement, the first card goes back into the deck**: in the second draw the deck is exactly the same as at the beginning, with 40 cards and 12 face cards.
 
-**Step 2. Probabilities of each stage.** With $A$ = «figure in the first extraction» and $B$ = «figure in the second»:
-
-$$
-P(A) = \frac{12}{40} = 0{,}3, \qquad P(B) = \frac{12}{40} = 0{,}3
-$$
-
-**Step 3. I apply the simplified version of the product rule.**
+**Step 2. Probabilities of each stage.** With $A$ = «face card in the first draw» and $B$ = «face card in the second»:
 
 $$
-P(A\cap B) = P(A)\cdot P(B) = 0{,}3\cdot 0{,}3 = 0{,}09
+P(A) = \frac{12}{40} = 0.3, \qquad P(B) = \frac{12}{40} = 0.3
 $$
 
-**Step 4. The analog with cups.** There are 10 drinks in the deck:
+**Step 3. Apply the simplified version of the product rule.**
 
 $$
-P(\text{two Cups}) = \frac{10}{40}\cdot\frac{10}{40} = 0{,}25\cdot 0{,}25 = 0{,}0625
+P(A\cap B) = P(A)\cdot P(B) = 0.3\cdot 0.3 = 0.09
 $$
 
-**Final comment.** Compare this result to what would happen **without** replacement: in that case, if the first card was a figure, 39 cards and only 11 figures remain, and
+**Step 4. The same with cups.** There are 10 cups in the deck:
 
 $$
-P(A\cap B) = \frac{12}{40}\cdot\frac{11}{39} = \frac{132}{1560} \approx 0{,}0846
+P(\text{two cups}) = \frac{10}{40}\cdot\frac{10}{40} = 0.25\cdot 0.25 = 0.0625
 $$
 
-Two words in the statement (“with” or “without”) change the relationship between events and, with it, the result. And notice that without return the probability is **less**: the first card “spends” one of the favorable ones.
+**Final comment.** Compare this result to what would happen **without** replacement: in that case, if the first card was a face card, 39 cards and only 11 face cards remain, and
+
+$$
+P(A\cap B) = \frac{12}{40}\cdot\frac{11}{39} = \frac{132}{1560} \approx 0.0846
+$$
+
+Two words in the statement (“with” or “without”) change the relationship between events and, with it, the result. And notice that without replacement the probability is **smaller**: the first card “uses up” one of the favorable ones.
 
 ::: {.callout-caution}
-## The data to look for in every statement of extractions
+## What to look for in every drawing problem
 
-Before writing a single fraction, locate in the text the word that decides everything: “with return”, “it is returned”, “it is reintroduced”, “simultaneously”, “successively without return”, “it is left out”. If the statement does not say it explicitly and the balls are extracted “at once” or “at once”, the convention is to treat it **without return**, because the same ball cannot come out twice.
+Before writing a single fraction, locate in the text the word that decides everything: “with replacement”, “it is returned”, “it is put back”, “simultaneously”, “one after another without replacement”, “it is set aside”. If the problem does not say so explicitly and the balls are drawn “at once” or “simultaneously”, the convention is to treat it as **without replacement**, because the same ball cannot come out twice.
 :::
 
 ### Checking independence in a table
 
-Let’s pick up the chart of the hospital you built in the previous file: 200 births, 105 boys of whom 21 with blue eyes, and 38 girls with blue eyes.
+Let us go back to the hospital table built on the previous page: 200 births, 105 boys, 21 of them with blue eyes, and 38 girls with blue eyes.
 
-| | Children | Girls | Total |
+| | Boys | Girls | Total |
 |---|---|---|---|
 | **Blue Eyes** | 21 | 38 | 59 |
 | **Other Color** | 84 | 57 | 141 |
@@ -133,163 +133,163 @@ Let’s pick up the chart of the hospital you built in the previous file: 200 bi
 
 : Contingency table of 200 births
 
-**Ask.** Are “being a child” and “having blue eyes” independent?
+**Question.** Are “being a boy” and “having blue eyes” independent?
 
 **Step 1. The two marginal probabilities.** Denominator: the grand total.
 
 $$
-P(\text{child}) = \frac{105}{200} = 0{,}525, \qquad P(\text{blues}) = \frac{59}{200} = 0{,}295
+P(\text{boy}) = \frac{105}{200} = 0.525, \qquad P(\text{blues}) = \frac{59}{200} = 0.295
 $$
 
 **Step 2. Multiply.**
 
 $$
-P(\text{child})\cdot P(\text{blues}) = 0{,}525\cdot 0{,}295 \approx 0{,}155
+P(\text{boy})\cdot P(\text{blues}) = 0.525\cdot 0.295 \approx 0.155
 $$
 
-**Step 3. I calculate the probability of the intersection.** It is the cell of the crossing, divided by the grand total:
+**Step 3. Compute the probability of the intersection.** It is the intersection cell, divided by the grand total:
 
 $$
-P(\text{child}\cap\text{blues}) = \frac{21}{200} = 0{,}105
+P(\text{boy}\cap\text{blues}) = \frac{21}{200} = 0.105
 $$
 
-**Step 4. Comparo.** As $0{,}105 \neq 0{,}155$, the events are **dependent**.
+**Step 4. Compare.** As $0.105 \neq 0.155$, the events are **dependent**.
 
-**Step 5. I confirm it by the other way**, the Conditionals:
+**Step 5. Confirm it the other way**, with conditionals:
 
 $$
-P(\text{blues}\mid\text{child}) = \frac{21}{105} = 0{,}20
-\qquad\text{in front of}\qquad
-P(\text{blues}\mid\text{girl}) = \frac{38}{95} = 0{,}40
+P(\text{blues}\mid\text{boy}) = \frac{21}{105} = 0.20
+\qquad\text{compared with}\qquad
+P(\text{blues}\mid\text{girl}) = \frac{38}{95} = 0.40
 $$
 
-The sex of the newborn **does report** on the color of his eyes in this sample: among girls the proportion of blue eyes is twice.
+The sex of the newborn **does give information** about eye color in this sample: among girls the proportion of blue eyes is double.
 
-**Final comment.** Look at the third possible comparison, which is often the most eloquent in class: $P(\text{blues}) = 0{,}295$, while $P(\text{blues}\mid\text{child}) = 0{,}20$. Information has **moved** probability, and that is exactly what dependency means. If the events were independent, the three figures ($0{,}295$, $0{,}20$ and $0{,}40$) would be equal.
+**Final comment.** Look at the third possible comparison, which is often the most eloquent in class: $P(\text{blues}) = 0.295$, while $P(\text{blues}\mid\text{boy}) = 0.20$. The information has **moved** the probability, and that is exactly what dependence means. If the events were independent, the three values ($0.295$, $0.20$ and $0.40$) would be equal.
 
 ::: {.callout-note}
-## What would an independent event table look like?
+## What would a table with independent events look like?
 
-In a contingency table, independence means that **all rows have the same percentage composition** (and also all columns). For example, with 200 births, 105 children and 59 blue-eyed, the independent table would have in the cell of the crossing $200\cdot 0{,}525\cdot 0{,}295 \approx 31$ instead of 21. This comparison between what is observed and what would be under independence is, by the way, the central idea of contrast $\chi^2$ that is studied in later courses.
+In a contingency table, independence means that **all rows have the same percentage composition** (and also all columns). For example, with 200 births, 105 boys and 59 blue-eyed babies, the independent table would have $200\cdot 0.525\cdot 0.295 \approx 31$ in the intersection cell instead of 21. This comparison between what is observed and what would be under independence is, by the way, the central idea of the $\chi^2$ test studied in later courses.
 :::
 
 ### Applet · Check independence in a table {.unnumbered}
 
-Modify the counts of a double-entry table and observe the verdict. Look for a table that comes out independently: you will see that it is not so easy, because exact independence is a very particular case.
+Modify the counts of a double-entry table and look at the verdict. Try to find a table that comes out independent: you will see that it is not so easy, because exact independence is a very particular case.
 
 ::: {#panel-test-independencia .applet-panel data-applet-est4="testIndependencia"}
 :::
 
-### Summary: dependency is replacement
+### Summary: dependence and replacement
 
-Almost all high school classes fall into one of these four categories. It is worth learning the table, because it allows you to decide in five seconds which formula to use.
+Almost all Baccalaureate cases fall into one of these four categories. It is worth learning the table, because it allows you to decide in five seconds which formula to use.
 
-| Status | Relationship | Formula to be applied |
+| Situation | Relationship | Formula to apply |
 |---|---|---|
-| Extraction **with** return | Independent | $P(A\cap B) = P(A)\cdot P(B)$ |
-| Extraction **sin** return | Dependent | $P(A\cap B) = P(A)\cdot P(B\mid A)$ |
-| Successive roll of dice or coin | Independent | The object has no memory |
-| Two characteristics of the same individual | We need to check | Compare $P(A\cap B)$ with $P(A)\cdot P(B)$ |
+| Draw **with** replacement | Independent | $P(A\cap B) = P(A)\cdot P(B)$ |
+| Draw **without** replacement | Dependent | $P(A\cap B) = P(A)\cdot P(B\mid A)$ |
+| Successive dice rolls or coin tosses | Independent | The object has no memory |
+| Two characteristics of the same individual | Must be checked | Compare $P(A\cap B)$ with $P(A)\cdot P(B)$ |
 
-How to Identify Dependent and Independent Events
+How to identify dependent and independent events
 
 ::: {.callout-important}
 ## The most important row is the fourth
 
-The first three rows are resolved by reading the statement. The fourth **is not**: when the two events are two characteristics of the same person (being a girl and using a tablet, being a boy and having blue eyes, going to work and being a man), **there is no a priori reason** for them to be independent or to be dependent. Numerical check must be done. Whoever answers “they are independent because they are different things” is guessing, not reasoning.
+The first three rows are settled by reading the problem. The fourth **is not**: when the two events are two characteristics of the same person (being a girl and using a tablet, being a boy and having blue eyes, going to work and being a man), **there is no a priori reason** for them to be independent or to be dependent. A numerical check is needed. Whoever answers “they are independent because they are different things” is guessing, not reasoning.
 :::
 
-And a warning about coins and dice, which links to the fallacy of the player who already saw at the beginning of the subject: the independence of successive pitches is not a datum of the statement, it is a lie **physical property** of the object. A coin does not keep an account of what has gone before. In contrast, a non-returning urn **yes** “Remember” what has been taken out, because it lacks balls. The whole difference between the two situations is in whether the experiment retains memory or not.
+And a warning about coins and dice, which links to the gambler's fallacy seen at the start of the topic: the independence of successive tosses is not a piece of data in the problem, it is a **physical property** of the object. A coin keeps no record of what happened before. An urn without replacement **does** “remember” what has been taken out, because balls are missing. The whole difference between the two situations is in whether the experiment retains memory or not.
 
-### The confusion to be eradicated: independent ≠ incompat
+### The confusion to be eradicated: independent ≠ mutually exclusive
 
-This is the point at which more students lose points on tests, and we have already announced it several times throughout the subject. With the formula in front you can definitely settle.
+This is where most students lose marks in exams, and we have mentioned it several times in this topic. With the formulas in front of us we can settle it for good.
 
 $$
 \textbf{Independents:}\quad P(A\cap B) = P(A)\cdot P(B)
 $$
 
 $$
-\textbf{Inconsistent:}\quad A\cap B = \varnothing \implies P(A\cap B) = 0
+\textbf{Incompatible:}\quad A\cap B = \varnothing \implies P(A\cap B) = 0
 $$
 
-There are two conditions **different**: one speaks of a product, the other of an empty set. And now, the decisive argument. Assume that $A$ and $B$ are incompatible with $P(A)>0$ and $P(B)>0$. Then:
+There are two conditions  : one speaks of a product, the other of an empty set. And now, the decisive argument. Suppose that $A$ and $B$ are mutually exclusive, with $P(A)>0$ and $P(B)>0$. Then:
 
 $$
 P(B\mid A) = \frac{P(A\cap B)}{P(A)} = \frac{0}{P(A)} = 0 \neq P(B)
 $$
 
-That is: **if I know what has happened $A$, i know for sure that $B$ has not occurred**. That’s the maximum dependency imaginable, just the opposite of independence.
+That is: **if I know that $A$ has happened, I know for certain that $B$ has not occurred**. That is the strongest dependence imaginable, just the opposite of independence.
 
 ::: {.callout-warning}
-## Phrase for the blackboard
+## A sentence for the board
 
-**Two mutually exclusive events (with non-zero probability) are always dependent.** "Incompatible" means * they cannot occur together*; "independent" means *they do not inform each other*. Not only are they not synonymous: they are **almost antonyms**.
+**Two mutually exclusive events (with non-zero probability) are always dependent.** “Mutually exclusive” means *they cannot occur together*; “independent” means *they give no information about each other*. Not only are they not synonyms: they are **almost opposites**.
 :::
 
-**Quick diagnostic exercise.** When you throw a die, are they independent $A = \{1,3,5\}$ (out even) and $B = \{2,4,6\}$ (out even)?
+**Quick diagnostic exercise.** When you throw a die, are the events $A = \{1,3,5\}$ (even number) and $B = \{2,4,6\}$ (odd number) independent?
 
 $$
-P(A)\cdot P(B) = 0{,}5\cdot 0{,}5 = 0{,}25
+P(A)\cdot P(B) = 0.5\cdot 0.5 = 0.25
 \qquad\text{but}\qquad
 P(A\cap B) = 0
 $$
 
-**They are not independent**, although many students will say yes “because they are different things”. Think of it in words: if I tell you it has come out odd, are you still just as unsure about whether it has come out even? Of course not: you know for sure. This is total dependence.
+**They are not independent**, although many students say they are “because they are different things”. Think of it in words: if I tell you an odd number came up, are you still unsure whether an even number came up? Of course not: you know for certain. This is total dependence.
 
-It is also convenient to undo the confusion in the other sense, with two cases that clarify the four possible combinations:
+It is also worth clearing up the confusion in the other direction, with two cases that clarify the four possible combinations:
 
-| Status | Inconsistent? | Independent? |
+| Situation | Incompatible? | Independent? |
 |---|---|---|
-| Come out even and come out odd with a dice | Yes | No (total dependency) |
-| Face on the coin and 5 on the die | No | Yes |
-| Blue eyes and being a child (hospital chart) | No | No |
+| Even and odd on a die | Yes | No (total dependence) |
+| Heads on the coin and 5 on the die | No | Yes |
+| Blue eyes and being a boy (hospital table) | No | No |
 | Impossible event and any other | Yes | Yes (degenerate case) |
 
-The Four Combinations of Incompatibility and Independence
+The four combinations of mutual exclusivity and independence
 
 ::: {.callout-tip}
-## How not to be wrong again
+## How never to get it wrong again
 
-Match each word to your drawing. **Inconsistent**: two **separate** Venn circles, with no common area. **Independents**: two circles that **yes** are cut, and also the common area has exactly the size that touches it by proportion. Incompatibility is a property of the **sets**; independence is a property of the **odds**. You see them in different pictures because they talk about different things.
+Match each word to its picture. **Mutually exclusive**: two **separate** Venn circles with no common area. **Independent**: two circles that **do** overlap, with a common area of exactly the size given by proportion. Exclusivity is a property of the **sets**; independence is a property of the **probabilities**. They look different because they talk about different things.
 :::
 
 ### Applet · Independent is not incompatible {.unnumbered}
 
-Move the overlap of two events and watch the two tags at the same time. It checks that the only point at which one can be mutually exclusive and independent at the same time is the degenerate case where one of the two events has zero probability.
+Move the overlap of two events and watch both labels at once. Check that the only way to be mutually exclusive and independent at the same time is the degenerate case where one of the two events has zero probability.
 
 ::: {#panel-incompatible-vs-independiente .applet-panel data-applet-est4="incompatibleVsIndependiente"}
 :::
 
 ## Critical Thinking: The Asymmetry of Conditioning
 
-This section directly prepares Bayes' theorem and is, from the point of view of intellectual formation, the most valuable of the whole subject. Does not add new formulas: teaches a **no** be fooled by the ones you already have.
+This section directly prepares Bayes' theorem and is, educationally, the most valuable of the whole topic. It adds no new formulas: it teaches you **not** to be fooled by the ones you already have.
 
-### It is not the same $P(A\mid B)$ and $P(B\mid A)$
+### $P(A\mid B)$ is not the same as $P(B\mid A)$
 
-Let’s go back to the hospital table:
-
-$$
-P(\text{girl}\mid\text{blues}) = \frac{38}{59} \approx 0{,}644
-$$
+Let us go back to the hospital table:
 
 $$
-P(\text{blues}\mid\text{girl}) = \frac{38}{95} = 0{,}40
+P(\text{girl}\mid\text{blues}) = \frac{38}{59} \approx 0.644
+$$
+
+$$
+P(\text{blues}\mid\text{girl}) = \frac{38}{95} = 0.40
 $$
 
 **Same numerator, different denominator, very different results.** Reversing conditioning is not an innocent operation: it is not like changing the order of a sum.
 
-A cartoon example so that you never forget. Think of the events “being a professional basketball player” and “being more than two meters tall”:
+A cartoon example you will not forget. Think of the events “being a professional basketball player” and “being more than two meters tall”:
 
 $$
-P(\text{have two meters}\mid\text{be professional}) \approx 1
+P(\text{over 2 m}\mid\text{professional}) \approx 1
 $$
 
 $$
-P(\text{be professional}\mid\text{have two meters}) \ll 1
+P(\text{professional}\mid\text{over 2 m}) \ll 1
 $$
 
-Almost all elite professional players are very high; almost no very high person is a professional player. The two phrases sound similar and describe similar situations **completely different**. The reason is purely arithmetic: the numerator (people who do both) is the same, but the denominators are abysmally different in size.
+Almost all elite professional players are very tall; almost no very tall person is a professional player. The two phrases sound similar and seem to describe similar situations, but they are **completely different**. The reason is purely arithmetic: the numerator (people who are both) is the same, but the denominators are abysmally different in size.
 
 ::: {.callout-important}
 ## Where the asymmetry comes from
@@ -300,78 +300,78 @@ $$
 P(A\mid B) = P(B\mid A)\cdot\frac{P(A)}{P(B)}
 $$
 
-The two conditions differ by the factor $P(A)/P(B)$. They only coincide when $P(A) = P(B)$. And this expression, which you have obtained without any effort, **is Bayes' theorem**. You will study it with your own name at the end of the topic, but you already have it written in front of you.
+The two conditional probabilities differ by the factor $P(A)/P(B)$. They only coincide when $P(A) = P(B)$. And this expression, which you have obtained without any effort, **is Bayes' theorem**. You will study it by name at the end of the topic, but you already have it written in front of you.
 :::
 
-### Applet · The Asymmetry of Conditioning {.unnumbered}
+### Applet · The asymmetry of conditioning {.unnumbered}
 
-Set $P(B\mid A)$ and move the odds of starting. You will see that $P(A\mid B)$ can be much higher or much lower, and that the quotient is always responsible $P(A)/P(B)$.
+Set $P(B\mid A)$ and change the prior probabilities. You will see that $P(A\mid B)$ can be much higher or much lower, and that the quotient is always responsible $P(A)/P(B)$.
 
 ::: {#panel-asimetria .applet-panel data-applet-est4="asimetria"}
 :::
 
 ### The Prosecutor's Fallacy
 
-This investment error has serious real-world consequences. In a trial, the prosecution can state, with complete technical correctness:
+This inversion error has serious real-world consequences. In a trial, the prosecution can state, with complete technical correctness:
 
-> “The probability that the evidence matches the innocent defendant is 1 in a million.”
+> “The probability that the evidence would match if the defendant were innocent is 1 in a million.”
 
 And the jury understands:
 
 > “The probability of the defendant being innocent given the evidence is 1 in a million.”
 
-These are quantities **completely different**:
+These are **completely different** quantities:
 
 $$
-P(\text{tests}\mid\text{innocent}) \neq P(\text{innocent}\mid\text{tests})
+P(\text{evidence}\mid\text{innocent}) \neq P(\text{innocent}\mid\text{evidence})
 $$
 
-The first says how rare the evidence is if the person is innocent. The second says how likely innocence is once you see the evidence. And to move from one to the other requires a fact that the sentence of the prosecutor **does not mention at any time**: the previous probability of innocence, that is, how many people could have committed the crime before looking at the evidence.
+The first says how rare the evidence is if the person is innocent. The second says how likely innocence is once you have seen the evidence. To go from one to the other you need a fact the prosecutor's sentence **never mentions**: the prior probability of innocence, that is, how many people could have committed the crime before looking at the evidence.
 
 ::: {.callout-warning}
-## Why Missing Data Changes Everything
+## Why the missing fact changes everything
 
-Imagine that the match is 1 in a million and that the suspect has searched a database of 30 million people. So we can expect about 30 coincidences by pure chance between innocent people. The “1 in a million” test is still true, but the probability that **this** the fact that the accused is guilty, without further indication, is far from overwhelming. The impressive figure and the conclusion are two different things.
+Imagine that the match is 1 in a million and that the suspect was found by searching a database of 30 million people. So we can expect about 30 matches by pure chance among innocent people. The “1 in a million” figure is still true, but the probability that **this** particular accused is guilty, with no other evidence, is far from overwhelming. The impressive figure and the conclusion are two different things.
 :::
 
-Ask this in class and **leave the question open**: it is the best possible hook for the last two sections of the topic. Here are three questions for the debate, with no closed answer:
+Raise this in class and **leave the question open**: it is the best possible hook for the last two sections of the topic. Here are three questions for the debate, with no closed answer:
 
-1. If a fact is correct and the conclusion is false, whose error is it: who is speaking or listening? Does your answer change if the speaker knows how his sentence is going to be interpreted?
-2. Can you think of press headlines with this same structure? Think of phrases like “90% of those arrested for this crime fulfilled such a characteristic” and ask yourself what is being conditioned to what.
-3. What minimum would you, as a juror, ask for before accepting the prosecutor’s conclusion?
+1. If a figure is correct and the conclusion is false, whose mistake is it: the speaker's or the listener's? Does your answer change if the speaker knows how the sentence will be interpreted?
+2. Can you think of press headlines with this same structure? Think of phrases like “90% of those arrested for this crime had a certain characteristic” and ask yourself what is conditioned on what.
+3. As a juror, what is the minimum you would ask for before accepting the prosecutor’s conclusion?
 
 ::: {.callout-tip}
-## The clue to the three questions
+## The key to the three questions
 
-In all three, the exercise consists of **writing the two conditioned with symbols** before giving an opinion. As soon as you do, you will see that the starting phrase and conclusion have the bar in different places. And the missing fact is always the same: the probability **previous** of the event that you want to conclude.
+In all three, the exercise consists of **writing both conditional probabilities in symbols** before giving an opinion. As soon as you do, you will see that the starting statement and the conclusion have the bar in different places. And the missing fact is always the same: the **prior** probability of the event you want to conclude.
 :::
 
 ### Applet · The prosecutor's fallacy {.unnumbered}
 
-Adjust the test match rate and population size of potential suspects, and watch how the probability of guilt changes. The same “1 in a million” can be demolishing or almost irrelevant according to the second data.
+Adjust the match probability and population size of potential suspects, and watch how the probability of guilt changes. The same “1 in a million” can be devastating or almost irrelevant depending on the second figure.
 
 ::: {#panel-fiscal .applet-panel data-applet-est4="fiscal"}
 :::
 
-### Two other questions to discuss
+### Two more questions to discuss
 
 **First question. The family with two children.** If I know that in a family with two children **at least one is a girl**, what is the probability that both are?
 
 Before you read the solution, answer in your head. Almost everyone says $\tfrac{1}{2}$.
 
-Sample space, with $N$ = niño and $\tilde{N}$ = niña, in order of birth:
+Sample space, with $N$ = boy and $\tilde{N}$ = girl, in order of birth:
 
 $$
 E = \{ NN,\ N\tilde{N},\ \tilde{N}N,\ \tilde{N}\tilde{N} \}
 $$
 
-all four cases are equally likely. Condition “at least one girl” **reduces the universe** in three cases:
+all four cases are equally likely. The condition “at least one girl” **reduces the universe** to three cases:
 
 $$
 E' = \{ N\tilde{N},\ \tilde{N}N,\ \tilde{N}\tilde{N} \}
 $$
 
-Of those three, only one meets “the two are girls,” then
+Of those three, only one meets “the two are girls,” so
 
 $$
 P(\text{two girls}\mid\text{at least one girl}) = \frac{1}{3}
@@ -380,87 +380,87 @@ $$
 and **not** $\tfrac{1}{2}$.
 
 ::: {.callout-caution}
-## Why Intuition Fails Here
+## Why intuition fails here
 
-Because intuition conditions “a concrete daughter is a girl” (for example, the oldest), and then it does come out $\tfrac{1}{2}$: the universe would remain $\{\tilde{N}N,\ \tilde{N}\tilde{N}\}$. But the statement does not point to any particular daughter: it says “at least one.” They are two different conditions and give different answers. Discuss it in class: the discussion is usually more useful than the formula.
+Because intuition conditions on “a particular child is a girl” (for example, the elder), and then it does come out $\tfrac{1}{2}$: the universe would remain $\{\tilde{N}N,\ \tilde{N}\tilde{N}\}$. But the statement does not point to any particular child: it says “at least one.” These are two different conditions and give different answers. Discuss it in class: the discussion is usually more useful than the formula.
 :::
 
-**Second question. The player's fallacy.** Five faces came out in a row. Is it more likely to cross now?
+**Second question. The gambler's fallacy.** Five heads came out in a row. Is tails more likely now?
 
 No: the tosses are **independent** and the coin has no memory.
 
 $$
-P(\text{cross}\mid\text{five previous faces}) = P(\text{cross}) = 0{,}5
+P(\text{tails}\mid\text{five previous heads}) = P(\text{tails}) = 0.5
 $$
 
-Contrast this situation with the extraction **without** return, where the past **yes** reports: if from an urn with 5 red and 5 blue you have already drawn five red, the next one will be blue with probability 1. The difference between the two situations is exactly the difference between independence and dependence, which is why this section matters.
+Contrast this situation with drawing **without** replacement, where the past **does** matter: if from an urn with 5 red and 5 blue you have already drawn five red, the next one will be blue with probability 1. The difference between the two situations is exactly the difference between independence and dependence, which is why this section matters.
 
 ::: {.callout-note}
-## Honest accuracy
+## An honest caveat
 
-All of this means that the currency is balanced. If you didn't know it beforehand, five faces in a row would be one **small evidence** that the coin is tricked to the face, and then it would be better to bet on the face, not on the cross. It's the exact opposite of what the fallacy says. And that way of reasoning (using the observed data to review what you believed about the currency) is again Bayes sticking his head out.
+All of this assumes the coin is fair. If you didn't know it beforehand, five heads in a row would be some **weak evidence** that the coin is biased towards heads, and then it would be better to bet on heads, not on tails. It's the exact opposite of what the fallacy says. And that way of reasoning (using the observed data to review what you believed about the coin) is Bayes peeking in again.
 :::
 
 ### Frequent errors
 
-| Error | Correctness |
+| Error | Correction |
 |---|---|
-| Write $P(A\mid B)$ when you want to say $P(B\mid A)$ | Always ask yourself: what do I already know? That's behind the bar |
+| Write $P(A\mid B)$ when you want to say $P(B\mid A)$ | Always ask yourself: what do I already know? That goes after the bar |
 | Use $P(A\cap B) = P(A)\cdot P(B)$ without checking independence | It is only valid if they are independent; otherwise, use $P(A)\cdot P(B\mid A)$ |
 | Divide by the overall total when conditioning | The denominator is the total of the chosen row or column |
-| Say “incompatible, then independent” | They are opposite concepts: incompatible with non-zero probability are always dependent |
-| Forgetting that no return change the denominators | In the second extraction there is one element less |
-| Get a condition greater than 1 and don't check | The fraction has been reversed: the numerator never exceeds the denominator |
-| Ending independence “because they’re different things” | Independence is checked by numbers, not the meaning of words |
+| Say “incompatible, so independent” | They are opposite concepts: incompatible with non-zero probability are always dependent |
+| Forgetting that drawing without replacement changes the denominators | In the second draw there is one fewer element |
+| Getting a conditional probability above 1 and not checking | The fraction is upside down: the numerator never exceeds the denominator |
+| Claiming independence “because they are different things” | Independence is checked by numbers, not the meaning of words |
 
-Summary of frequent errors of conditional probability
+Common errors in conditional probability
 
-## Proposed activities with solution
+## Proposed activities with solutions
 
-Try each activity before deploying the solution. In those that have a plank, **build it first**: half of the exercise consists of that.
+Try each activity before opening the solution. In those that have a table, **build it first**: half of the exercise consists of that.
 
-**1.** 32 people travel on a bus: 18 go to work and of these, 10 are men. Of those who do not work, five are women. If a person is chosen at random and is a man, calculate the probability that he will go to work.
+**1.** 32 people travel on a bus: 18 are going to work and, of these, 10 are men. Of those who do not work, five are women. If a person is chosen at random and is a man, calculate the probability that he is going to work.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-I complete the table by differences: $18-10=8$ women who go to work; $32-18=14$ people who do not go to work; $14-5=9$ men who do not go to work; $10+9=19$ men; $8+5=13$ women.
+Complete the table by differences: $18-10=8$ women who go to work; $32-18=14$ people who do not go to work; $14-5=9$ men who do not go to work; $10+9=19$ men; $8+5=13$ women.
 
 | | Men | Women | Total |
 |---|---|---|---|
-| **He's going to work** | 10 | 8 | 18 |
-| **He's not going to work** | 9 | 5 | 14 |
+| **Going to work** | 10 | 8 | 18 |
+| **Not going to work** | 9 | 5 | 14 |
 | **Total** | 19 | 13 | 32 |
 
 : Bus Contingency Table
 
-“He is a man” is the data I already have, so my world is the column “Men”, with total 19:
+“He is a man” is the information we already have, so our world is the column “Men”, with total 19:
 
 $$
-P(\text{work}\mid\text{man}) = \frac{10}{19} \approx 0{,}526
+P(\text{work}\mid\text{man}) = \frac{10}{19} \approx 0.526
 $$
 
-Compare with $P(\text{work}) = \tfrac{18}{32} = 0{,}5625$: knowing that you are a man slightly lowers the probability, then events are dependent on this sample.
+Compare with $P(\text{work}) = \tfrac{18}{32} = 0.5625$: knowing the person is a man slightly lowers the probability, so the events are dependent in this sample.
 :::
 
-**2.** Survey respondents 30 people on where they spend their holidays: 17 prefer the beach, 8 the mountain and 5 divide the holidays between both places. Selected one at random, it calculates the probability that you spend the holidays on the beach: a) knowing that you also go to the mountain; b) knowing that you do not share them with the mountain.
+**2.** 30 people are surveyed about where they spend their holidays: 17 go to the beach, 8 to the mountains and 5 split their holidays between both. One is chosen at random; find the probability that they holiday at the beach: a) given that they also go to the mountains; b) given that they do not go to the mountains.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-a) I condition to “mountain”, which is 8 people; of them, 5 also go to the beach:
+a) Condition on “mountains”, which is 8 people; of them, 5 also go to the beach:
 
 $$
-P = \frac{5}{8} = 0{,}625
+P = \frac{5}{8} = 0.625
 $$
 
-b) Those who do not go to the mountain are $30-8=22$, and from them they go to the beach $17-5=12$:
+b) Those who do not go to the mountains number $30-8=22$, and of them the number going to the beach is $17-5=12$:
 
 $$
-P = \frac{12}{22} \approx 0{,}545
+P = \frac{12}{22} \approx 0.545
 $$
 
-Note that subparagraph (b) requires you to realize that the 17 on the beach **includes** the 5 who deal; if you do not see it, the subtraction $17-5$ does not appear.
+Note that part (b) requires you to realize that the 17 beach-goers **include** the 5 who split; if you do not see it, the subtraction $17-5$ does not appear.
 :::
 
 **3.** A painted and numbered ball is chosen at random from a box whose composition is as follows:
@@ -473,28 +473,28 @@ Note that subparagraph (b) requires you to realize that the 17 on the beach **in
 
 : Composition of the ball box
 
-Find $P(1\mid\text{red})$, $P(2\mid\text{blue})$, and $P(2\mid\text{white})$. It also checks whether “being red” and “being numbered 1” are independent.
+Find $P(1\mid\text{red})$, $P(2\mid\text{blue})$, and $P(2\mid\text{white})$. Also check whether “being red” and “being numbered 1” are independent.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-Each condition uses the total of its column:
+Each conditional probability uses the total of its column:
 
 $$
-P(1\mid\text{red}) = \frac{3}{6} = 0{,}5, \qquad
-P(2\mid\text{blue}) = \frac{2}{6} \approx 0{,}333, \qquad
-P(2\mid\text{white}) = \frac{3}{4} = 0{,}75
+P(1\mid\text{red}) = \frac{3}{6} = 0.5, \qquad
+P(2\mid\text{blue}) = \frac{2}{6} \approx 0.333, \qquad
+P(2\mid\text{white}) = \frac{3}{4} = 0.75
 $$
 
 Independence from “red” and “numbered 1”:
 
 $$
-P(\text{red})\cdot P(1) = \frac{6}{16}\cdot\frac{8}{16} = 0{,}1875
-\qquad\text{in front of}\qquad
-P(\text{red}\cap 1) = \frac{3}{16} = 0{,}1875
+P(\text{red})\cdot P(1) = \frac{6}{16}\cdot\frac{8}{16} = 0.1875
+\qquad\text{compared with}\qquad
+P(\text{red}\cap 1) = \frac{3}{16} = 0.1875
 $$
 
-They agree, then **they are independent**. Also check it with the other way: $P(1\mid\text{red}) = 0{,}5$ and $P(1) = \tfrac{8}{16} = 0{,}5$. Knowing that the ball is red doesn’t tell you anything about its number. Notice that with “blue” or “white” it would not be the same: independence is a property of **each pair** of events, not of the entire table.
+They agree, so **they are independent**. Also check it with the other way: $P(1\mid\text{red}) = 0.5$ and $P(1) = \tfrac{8}{16} = 0.5$. Knowing that the ball is red doesn’t tell you anything about its number. Notice that with “blue” or “white” it would not be the same: independence is a property of **each pair** of events, not of the entire table.
 :::
 
 **4.** In an urn there are 2 white balls and 2 blue balls. If the first ball drawn is not returned, find the probability of getting a blue ball and then a white one.
@@ -502,40 +502,40 @@ They agree, then **they are independent**. Also check it with the other way: $P(
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-No return, so rule the product in its general form. With $A$ = «blue in the first» and $B$ = «white in the second»:
+Without replacement, so we use the product rule in its general form. With $A$ = «blue in the first» and $B$ = «white in the second»:
 
 $$
 P(A) = \frac{2}{4}, \qquad P(B\mid A) = \frac{2}{3}
 $$
 
-because after taking out a blue, there are 3 balls left, of which 2 are white.
+because after drawing a blue one, there are 3 balls left, of which 2 are white.
 
 $$
-P(A\cap B) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12} = \frac{1}{3} \approx 0{,}333
+P(A\cap B) = \frac{2}{4}\cdot\frac{2}{3} = \frac{4}{12} = \frac{1}{3} \approx 0.333
 $$
 :::
 
-**5.** Two balls are extracted from an urn with 5 red, 2 blue and 3 white. Find the probability that the second is red if the first is red and has not been returned. What if it's returned?
+**5.** Two balls are drawn from an urn with 5 red, 2 blue and 3 white. Find the probability that the second is red if the first is red and has not been returned. What if it's returned?
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-No refund left 9 balls and 4 red:
+Without replacement there are 9 balls left, 4 of them red:
 
 $$
-P(R_2\mid R_1) = \frac{4}{9} \approx 0{,}444
+P(R_2\mid R_1) = \frac{4}{9} \approx 0.444
 $$
 
-With return the urn again has 10 balls and 5 red, and the extractions are independent:
+With replacement the urn again has 10 balls and 5 red, and the draws are independent:
 
 $$
-P(R_2\mid R_1) = P(R_2) = \frac{5}{10} = 0{,}5
+P(R_2\mid R_1) = P(R_2) = \frac{5}{10} = 0.5
 $$
 
 The second equality **is** the definition of independence: the condition has not changed anything.
 :::
 
-**6.** In a group of 15 men and 18 women, 6 men and 4 women speak two foreign languages. Chosen at random, she calculates the probability that she is a woman and does not speak two foreign languages.
+**6.** In a group of 15 men and 18 women, 6 men and 4 women speak two foreign languages. A person is chosen at random; find the probability that it is a woman who does not speak two foreign languages.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
@@ -543,33 +543,33 @@ The second equality **is** the definition of independence: the condition has not
 There are $15+18=33$ people. Of the 18 women, 4 speak two languages, so $18-4=14$ they do not speak them. With $A$ = “being a woman” and $\overline{B}$ = “do not speak two languages”:
 
 $$
-P(A\cap\overline{B}) = \frac{18}{33}\cdot\frac{14}{18} = \frac{14}{33} \approx 0{,}424
+P(A\cap\overline{B}) = \frac{18}{33}\cdot\frac{14}{18} = \frac{14}{33} \approx 0.424
 $$
 
-Again the 18 is cancelled y the direct count remains: 14 of 33.
+Again the 18 cancels and the direct count remains: 14 of 33.
 :::
 
-**7.** It shows that if $A$ and $B$ are independent, so are $A$ and $\overline{B}$.
+**7.** Show that if $A$ and $B$ are independent, so are $A$ and $\overline{B}$.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-Decomposing $A$ in the part that is in $B$ and the one that doesn't:
+Split $A$ into the part inside $B$ and the part outside it:
 
 $$
 P(A\cap\overline{B}) = P(A) - P(A\cap B)
 $$
 
-I use the hypothesis of independence, $P(A\cap B) = P(A)\cdot P(B)$, and I draw common factor:
+Use the independence hypothesis, $P(A\cap B) = P(A)\cdot P(B)$, and take out the common factor:
 
 $$
 P(A\cap\overline{B}) = P(A) - P(A)\cdot P(B) = P(A)\bigl(1 - P(B)\bigr) = P(A)\cdot P(\overline{B})
 $$
 
-which is exactly the condition of independence of $A$ and $\overline{B}$. Independence is “inherited” by passing on the opposite, a not obvious and very useful result: repeating the argument also obtains the independence of $\overline{A}$ with $B$ and $\overline{A}$ with $\overline{B}$.
+which is exactly the condition of independence of $A$ and $\overline{B}$. Independence is “inherited” by complements, a useful and non-obvious result: repeating the argument also gives the independence of $\overline{A}$ with $B$ and $\overline{A}$ with $\overline{B}$.
 :::
 
-**8.** Knowing that $P(A) = 0{,}5$, $P(B) = 0{,}4$ and $P(A\cup B) = 0{,}7$, determine whether $A$ and $B$ are independent.
+**8.** Knowing that $P(A) = 0.5$, $P(B) = 0.4$ and $P(A\cup B) = 0.7$, determine whether $A$ and $B$ are independent.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
@@ -577,43 +577,43 @@ which is exactly the condition of independence of $A$ and $\overline{B}$. Indepe
 The statement does not give the intersection, but the sum rule does:
 
 $$
-P(A\cap B) = P(A) + P(B) - P(A\cup B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2
+P(A\cap B) = P(A) + P(B) - P(A\cup B) = 0.5 + 0.4 - 0.7 = 0.2
 $$
 
 And on the other hand
 
 $$
-P(A)\cdot P(B) = 0{,}5\cdot 0{,}4 = 0{,}20
+P(A)\cdot P(B) = 0.5\cdot 0.4 = 0.20
 $$
 
-They agree: **they are independent**. This exercise is modeled after a classic exam question: you are given three probabilities, the intersection is obtained with the sum rule, and then the product criterion is applied. Be careful, because changing a single decimal the result is reversed: with $P(A\cup B) = 0{,}72$ it would come out $P(A\cap B) = 0{,}18 \neq 0{,}20$ and they would be dependent.
+They agree: **they are independent**. This exercise is modeled on a classic exam question: you are given three probabilities, the intersection is obtained with the sum rule, and then the product criterion is applied. Careful: changing a single decimal reverses the result: with $P(A\cup B) = 0.72$ it would come out $P(A\cap B) = 0.18 \neq 0.20$ and they would be dependent.
 :::
 
 ## Quick Review
 
 - **Independent**: $P(B\mid A) = P(B)$, or equivalently $P(A\mid B) = P(A)$, or equivalently $P(A\cap B) = P(A)\cdot P(B)$. Just check one of the three; the third is the most comfortable.
-- **Dependents**: The information moves the probability, and you have to use the whole product rule, $P(A\cap B) = P(A)\cdot P(B\mid A)$.
-- With return, independent; no return, dependent. Dice and coin tosses are independent because the object **has no memory**.
+- **Dependent**: The information moves the probability, and you have to use the full product rule, $P(A\cap B) = P(A)\cdot P(B\mid A)$.
+- With replacement, independent; without replacement, dependent. Dice and coin tosses are independent because the object **has no memory**.
 - When the two events are two characteristics of the same individual, independence **must be checked numerically**.
-- **Inconsistent is not independent**: two mutually exclusive events with non-zero probability are always dependent, because knowing that one occurs guarantees that the other does not occur.
-- Independence is inherited by passing the opposite.
-- $P(A\mid B)$ and $P(B\mid A)$ share numerator and differ in factor $P(A)/P(B)$. Confusing them is the **the Prosecutor's Fallacy**, and to reverse a conditioning it is necessary to know the previous probability.
-- To any statement: write the events with letters, locate what goes behind the bar and decide whether or not there is independence **before** to multiply.
+- **Incompatible is not independent**: two mutually exclusive events with non-zero probability are always dependent, because knowing that one occurs guarantees that the other does not occur.
+- Independence is inherited by complements.
+- $P(A\mid B)$ and $P(B\mid A)$ share numerator and differ in factor $P(A)/P(B)$. Confusing them is the **prosecutor's fallacy**, and to reverse a conditioning it is necessary to know the prior probability.
+- For any problem: write the events with letters, locate what goes behind the bar and decide whether or not there is independence **before** multiplying.
 
 ## Bridge to the total probability theorem
 
-We already have the missing tool. With conditioned probability and the rule of the product we can cross a tree weighted from top to bottom with total rigor:
+We already have the missing tool. With conditional probability and the rule of the product we can go through a weighted tree from top to bottom with full rigor:
 
 $$
 P(A\cap B) = P(A)\cdot P(B\mid A)
 $$
 
-But look at what **we still don't know how to do** systematically. In the example of the two urns chosen with a coin we added the favorable paths “by eye”: there were two and they could be seen at a glance. When the possible causes are five factories, three machines or four ballot boxes, we will need a formula that organizes that sum. This formula is the **total Probability Theorem**:
+But look at what **we still don't know how to do** systematically. In the example of the two urns chosen with a coin we added the favorable paths “by eye”: there were two and they could be seen at a glance. When the possible causes are five factories, three machines or four urns, we will need a formula that organizes that sum. This formula is the **law of total probability**:
 
 $$
 P(B) = \sum_{i=1}^{n} P(A_i)\cdot P(B\mid A_i)
 $$
 
-and it is nothing but “to go down into all the branches of the tree and add up.” In fact, you have already used it twice in this topic without calling it by name: in the class of 22 students, when you verified that $P(B)$ it was the weighted average of $P(B\mid A)$ and $P(B\mid\overline{A})$; and in the two ballot boxes, when you added the two paths that led to a white ball.
+and it is nothing more than “go down every branch of the tree and add up”. In fact, you have already used it twice in this topic without calling it by name: in the class of 22 students, when you verified that $P(B)$ was the weighted average of $P(B\mid A)$ and $P(B\mid\overline{A})$; and in the two urns, when you added the two paths that led to a white ball.
 
-Then, in the section of **bayes' theorem**, we'll reverse the direction of the arrow. And there we will finally answer the question that we have left open in the fallacy of the prosecutor: **Knowing the effect, what was the most likely cause?**
+Then, in the section of **Bayes' theorem**, we will reverse the direction of the arrow. And there we will finally answer the question that we have left open in the fallacy of the prosecutor: **Knowing the effect, what was the most likely cause?**

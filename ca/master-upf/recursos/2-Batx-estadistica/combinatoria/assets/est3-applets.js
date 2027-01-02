@@ -85,7 +85,7 @@
     n = Number(n); m = Number(m);
     if (!Number.isInteger(n) || !Number.isInteger(m) || n < 0 || m < 0)
       throw Error('n i m han de ser nombres naturals.');
-    if (m > n) throw Error('En les variacions sense repetició cal m ≤ n: no podeu triar ' + m + ' elements diferents d\'un conjunt de ' + n + '.');
+    if (m > n) throw Error('En les variacions sense repetició cal m ≤ n: no pots triar ' + m + ' elements diferents d\'un conjunt de ' + n + '.');
     return descendente(n, m);
   }
 
@@ -121,7 +121,7 @@
     n = Number(n); m = Number(m);
     if (!Number.isInteger(n) || !Number.isInteger(m) || n < 0 || m < 0)
       throw Error('n i m han de ser nombres naturals.');
-    if (m > n) throw Error('En les combinacions cal m ≤ n: no podeu triar ' + m + ' elements diferents d\'un conjunt de ' + n + '.');
+    if (m > n) throw Error('En les combinacions cal m ≤ n: no pots triar ' + m + ' elements diferents d\'un conjunt de ' + n + '.');
     if (m > n - m) m = n - m;                 // simetría, menos multiplicaciones
     var num = 1n, den = 1n;
     for (var i = 0; i < m; i++) {
@@ -192,7 +192,7 @@
      ------------------------------------------------------------------ */
 
   /* Lista de elementos separados por espacios, comas o punto y coma.
-     "A B C D"  ·  "1,2,3"  ·  "oro; plata; bronce"                     */
+     "A B C D"  ·  "1,2,3"  ·  "or; plata; bronze"                     */
   function elementos(txt) {
     var s = String(txt || '').trim();
     if (!s) throw Error('Escriu els elements separats per espais o comes. Exemple: A B C D');
@@ -204,7 +204,8 @@
 
   /* Letras de una palabra, en mayúsculas y sin espacios: "casa" -> [C,A,S,A] */
   function letras(txt) {
-    var s = String(txt || '').replace(/[\s,;.\-_]/g, '').toUpperCase();
+    var s = String(txt || '').replace(/[\s,;.\-_]/g, '').toUpperCase()
+      .normalize('NFD').replace(/[\u0300\u0301\u0308]/g, '').normalize('NFC'); /* À = A; Ñ y Ç se conservan */
     if (!s) throw Error('Escriu una paraula. Exemple: CASA');
     if (s.length > 20) throw Error('Màxim 20 lletres.');
     return s.split('');
@@ -217,7 +218,7 @@
     if (!Number.isFinite(x) || !Number.isInteger(x))
       throw Error((nombre || 'El valor') + ' ha de ser un nombre enter.');
     if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser almenys ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquesta miniaplicació.');
+    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquest applet.');
     return x;
   }
 
@@ -651,7 +652,7 @@
       ['Mòdul est3-applets-a.js', window.EST3 && window.EST3.extraA === true],
       ['Mòdul est3-applets-b.js', window.EST3 && window.EST3.extraB === true],
       ['Aritmètica BigInt', (function () { try { return fact(20) === 2432902008176640000n; } catch (e) { return false; } })()],
-      ['C(49,6) exacto', (function () { try { return C(49, 6) === 13983816n; } catch (e) { return false; } })()]
+      ['C(49,6) exacte', (function () { try { return C(49, 6) === 13983816n; } catch (e) { return false; } })()]
     ];
     var h = '<h4 class="mx-title">Applet · Diagnòstic tècnic</h4>' +
       '<div class="mx-instr">Comprova que el tema ha carregat correctament. Si alguna fila surt en vermell, revisa l\'ordre de càrrega a <code>assets/_scripts.html</code>.</div>' +
@@ -689,7 +690,7 @@
       n.innerHTML =
         '<h4 class="mx-title">Applet · ' + esc(k) + '</h4>' +
         '<div class="mx-bad ap-err">Aquest applet requereix <code>est3-applets-a.js</code> o ' +
-        '<code>est3-applets-b.js</code>. Comprova que ambdós es carreguen després de ' +
+        '<code>est3-applets-b.js</code>. Comprova que tots dos es carreguen després de ' +
         '<code>est3-applets.js</code> en <code>_scripts.html</code>.</div>';
     };
   });

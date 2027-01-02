@@ -1,12 +1,12 @@
 ---
 title: "Topic 1.4 Quartiles, deciles and percentiles"
-subtitle: "Statistics · 2nd Baccalaureate   One-dimensional Statistics (Part 4 of 8)"
+subtitle: "Statistics · 2nd Baccalaureate — One-variable statistics (Part 4 of 8)"
 filename: 04-cuartiles-deciles-percentiles
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Non-central position measurements that are quartiles, deciles and percentiles; discrete calculation and linear interpolation in grouped data."
-categories: [Statistics, Quartiles, Deciles, Percentiles, Interpolation, RIC, 2 Batx]
+description: "Non-central measures of position: quartiles, deciles and percentiles; calculation for ungrouped data and linear interpolation for grouped data."
+categories: [statistics, quartiles, deciles, percentiles, interpolation, IQR, 2 Batx]
 toc: true
 number-sections: true
 format:
@@ -17,46 +17,91 @@ format:
 
 ## Positions, not averages
 
-The quantiles order the population. $Q_1$, $Q_2$ and $Q_3$ leave below 25%, 50% and 75% of the data. $Q_2$ is the median.
+Quantiles split the ordered data into parts. $Q_1$, $Q_2$ and $Q_3$ leave 25%, 50% and 75% of the data below them. $Q_2$ is the median.
 
-The Deciles $D_k$ divided into ten parts; the percentiles $P_k$, in a hundred. It is true $Q_1=P_{25}$, $Q_2=P_{50}$, $Q_3=P_{75}$, and $D_k=P_{10k}$.
+Deciles $D_k$ divide the data into ten parts; percentiles $P_k$, into a hundred. We have $Q_1=P_{25}$, $Q_2=P_{50}$, $Q_3=P_{75}$ and $D_k=P_{10k}$.
 
-### Applet · Discreet quantiles {.unnumbered}
+## Ungrouped data: the rule step by step
+
+To find the percentile $P_k$ of $N$ individual values:
+
+1. Sort the data from smallest to largest.
+2. Calculate the position $\dfrac{k\,N}{100}$ (for $Q_1$, $k=25$; for $D_3$, $k=30$).
+3. If the result is **not a whole number**, round it up: the quantile is the value in that position.
+4. If the result **is a whole number**, the quantile is the mean of the value in that position and the next one.
+
+**Worked example.** With the $N=12$ ordered values $3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 10$:
+
+| Quantile | Position | What to do | Value |
+|:---:|:---|:---|:---:|
+| $Q_1=P_{25}$ | $3$ (whole) | mean of the 3rd and 4th values: $\frac{4+5}{2}$ | $4.5$ |
+| $Q_2=P_{50}$ | $6$ (whole) | mean of the 6th and 7th values: $\frac{7+7}{2}$ | $7$ |
+| $P_{40}$ | $4.8$ (not whole) | take the 5th value | $6$ |
+| $Q_3=P_{75}$ | $9$ (whole) | mean of the 9th and 10th values: $\frac{9+9}{2}$ | $9$ |
+
+Other books and calculators use slightly different rules: in the exam, write down the one you are using.
+
+### Applet · Quantiles for ungrouped data {.unnumbered}
 
 <div data-applet-est1="cuantiles"></div>
 
 ## Grouped data: interpolation
 
-When the quantile falls into a class, it approaches assuming uniform distribution within the interval:
+When the quantile falls inside a class, we approximate it by assuming that the data are spread evenly within the interval:
 
 $$
 P_k=L_i+\dfrac{\dfrac{k\,N}{100}-F_{i-1}}{f_i}\cdot a_i
 $$
 
-where $L_i$ is the lower limit of the class, $F_{i-1}$ the previous cumulative, $f_i$ its frequency, and $a_i$ the amplitude.
+where $L_i$ is the lower limit of the class, $F_{i-1}$ the cumulative frequency before it, $f_i$ its frequency and $a_i$ its width.
 
 ::: {.callout-important}
-## First locate the class
+## First find the class
 
-Find the first cumulative frequency that reaches the requested position. Only after interpolations. Using the frequency of a wrong class gives a numerically reasonable and completely false result.
+Look for the first cumulative frequency that reaches the required position. Only then interpolate. Using the frequency of the wrong class gives a result that looks reasonable and is completely false.
 :::
 
-### Applet · Linear Interpolation {.unnumbered}
+### Applet · Linear interpolation {.unnumbered}
 
 <div data-applet-est1="interpolacion"></div>
 
-## Interquartile rank
+## Interquartile range
 
 $$
-\text{RIC}=Q_3-Q_1
+\text{IQR}=Q_3-Q_1
 $$
 
-$\text{RIC}$ measures the central 50% amplitude and resists extreme values better than the total travel. It is the measure that organizes the box diagram.
+The $\text{IQR}$ measures the width of the central 50% and is less affected by extreme values than the range. It is the measure on which the box plot is built.
 
 ## Activities
 
-**1.** With pie sales 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, calculate $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ and $P_{36}$.
+**1.** With the cake sales 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, calculate $Q_1$, $Q_2$, $Q_3$, $D_3$, $D_9$ and $P_{36}$.
 
-**2.** In an 80-question test with 600 people, calculate modal, median, $D_8$ and $P_{73}$ intervals from classes and frequencies given in the workbook.
+**2.** An 80-question test is taken by 600 people, with these results:
 
-**3.** Explain what it means for a note to be $P_{90}$.
+| Score | [0, 10) | [10, 20) | [20, 30) | [30, 40) | [40, 50) | [50, 60) | [60, 70) | [70, 80] |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| People | 18 | 42 | 78 | 126 | 150 | 102 | 60 | 24 |
+
+Calculate the modal class, the median, $D_8$ and $P_{73}$.
+
+**3.** Explain what it means for a mark to be at $P_{90}$.
+
+::: {.callout-tip collapse="true"}
+## Solutions
+
+**1.** $N=30$.
+
+| | $Q_1$ | $Q_2$ | $Q_3$ | $D_3$ | $D_9$ | $P_{36}$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Position | $7.5$ | $15$ | $22.5$ | $9$ | $27$ | $10.8$ |
+| Value | $6$ | $7.5$ | $9$ | $7$ | $9$ | $7$ |
+
+**2.** The cumulative frequencies are 18, 60, 138, 264, 414, 516, 576 and 600. The modal class is $[40, 50)$.
+
+- Median, position $300$: $\text{Me}=40+\dfrac{300-264}{150}\cdot 10=42.4$.
+- $D_8$, position $480$: $D_8=50+\dfrac{480-414}{102}\cdot 10\approx 56.47$.
+- $P_{73}$, position $438$: $P_{73}=50+\dfrac{438-414}{102}\cdot 10\approx 52.35$.
+
+**3.** That approximately 90% of the marks are equal to or lower than that one, and only 10% are higher.
+:::

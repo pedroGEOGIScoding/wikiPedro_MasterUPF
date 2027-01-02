@@ -97,8 +97,11 @@
   /* Parseo de dos series por separado, columna X y columna Y en textareas distintos. */
   function datosXY(sx, sy) {
     var parse = function (s) {
-      return String(s || '').trim().split(/[\s,;]+/).filter(Boolean)
-        .map(function (t) { return Number(String(t).replace(',', '.')); });
+      /* «;», espacios o coma seguida de espacio separan; una coma entre cifras es decimal */
+      var t = String(s || '').replace(/;/g, ' ').replace(/,(?=\s|$)/g, ' ').split(/\s+/).filter(Boolean);
+      if (t.length < 2 || t.some(function (w) { return w.split(',').length > 2; }))
+        t = t.join(' ').split(/[\s,]+/).filter(Boolean);
+      return t.map(function (w) { return Number(w.replace(',', '.')); });
     };
     var xs = parse(sx), ys = parse(sy);
     if (xs.length !== ys.length) throw Error('X e Y deben tener el mismo número de datos.');

@@ -1,11 +1,11 @@
 ---
-title: "Theme 4.10 Bayes' theorem"
+title: "Topic 4.10 Bayes' theorem"
 subtitle: "Statistics · 2nd Baccalaureate   Probability part 2"
 filename: 10-1-teorema-de-bayes
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "A priori and a posteriori probabilities, statement and proof of the Bayes theorem, its reading as a fraction of tree paths, three examples solved with the four-column table (the three factories upside down, the two urns and the medical proof with the effect of prevalence) and the five-step resolution method."
+description: "A priori and a posteriori probabilities, statement and proof of Bayes' theorem, its reading as a fraction of tree paths, three examples solved with the four-column table (the three factories in reverse, the two urns and the medical test with the effect of prevalence) and the five-step resolution method."
 categories: [probability, 2 Batx, Statistics]
 toc: true
 number-sections: true
@@ -20,13 +20,13 @@ format:
     html-math-method: katex
 ---
 
-The total probability theorem runs the tree from top to bottom: known causes, calculates the probability of the effect. But the questions that really matter almost always go in the opposite direction:
+The law of total probability goes down the tree from top to bottom: from known causes it computes the probability of the effect. But the questions that really matter almost always go in the opposite direction:
 
 - Quality control finds a defective part and asks **which factory it comes from**.
-- The patient receives a positive and asks **if you are really sick**.
-- The jury sees a test and asks a question **if the accused is guilty**.
+- A patient tests positive and asks **whether they are really sick**.
+- The jury sees a piece of evidence and asks **whether the accused is guilty**.
 
-In all three cases we know the **effect** and we want to go back to the **cause**. That inversion is Bayes’ theorem, published posthumously in the 18th century and considered today one of the most powerful tools of all statistics: it is behind the spam filter of your mail, medical-assisted diagnostic systems and much of modern artificial intelligence.
+In all three cases we know the **effect** and we want to go back to the **cause**. That inversion is Bayes’ theorem, published posthumously in the 18th century and considered today one of the most powerful tools of all statistics: it is behind your email spam filter, computer-assisted medical diagnosis and much of modern artificial intelligence.
 
 ::: {.callout-note}
 ## The two directions of the tree
@@ -39,57 +39,57 @@ $$
 \text{Bayes:} \quad \text{Effect} \longrightarrow \text{Cause}
 $$
 
-They are the same tree traveled in opposite directions. That’s why you can’t learn Bayes without mastering total probability first: the second is literally built on top of the first.
+They are the same tree travelled in opposite directions. That is why you cannot learn Bayes without mastering total probability first: the second is literally built on the first.
 :::
 
 ## A priori and a posteriori probabilities
 
-Before the theorem it is convenient to fix two concepts that have already appeared implicitly in the whole subject, and that now receive their technical name.
+Before the theorem it is convenient to fix two concepts that have already appeared implicitly throughout the topic, which now get their technical names.
 
 ::: {.callout-important}
 ## Definitions
 
-- **A priori probability**: the one we know **before** performing the experiment or observing the data. In the example of factories, $P(F_2) = 0{,}25$.
-- **Probability a posteriori**: the one we calculate **after** observing a result. In that same example, $P(F_2 \mid \text{defective})$.
+- **A priori probability**: the one we know **before** performing the experiment or observing the data. In the example of factories, $P(F_2) = 0.25$.
+- **A posteriori probability**: the one we calculate **after** observing a result. In that same example, $P(F_2 \mid \text{defective})$.
 :::
 
-Bayes' theorem calculates probabilities after performing the experiment, that is, it deals with the study of probability **probability after**. And this is the underlying idea, which goes far beyond exam mathematics:
+Bayes' theorem calculates probabilities after performing the experiment, that is, it studies **a posteriori probability**. And this is the underlying idea, which goes far beyond exam mathematics:
 
 ::: {.callout-note}
 ## Bayes is the mathematics of learning from experience
 
-Part of an initial belief, you observe a datum and **updating** the belief. Nothing more or less than what a doctor does when he receives the result of an analysis, a detective when he finds a trace or a scientist when he obtains an experimental result.
+You start from an initial belief, observe some data and **update** the belief. It is exactly what a doctor does on receiving a test result, a detective on finding a clue or a scientist on getting an experimental result.
 
-What is remarkable is that this process, which seems qualitative and even subjective, has an exact formula: tell me your initial belief and the reliability of your data, and I tell you precisely what your final belief should be. Not a little more, not a little less.
+What is remarkable is that this process, which seems qualitative and even subjective, has an exact formula: tell me your initial belief and the reliability of your data, and I will tell you exactly what your final belief should be. No more, no less.
 :::
 
 There is a third technical name that you should know because it orders the resolution of problems:
 
-- **The probability** is $P(B \mid A_i)$: the probability of the observed data **assuming** each cause. That is what the statement gives.
+- **The likelihood** is $P(B \mid A_i)$: the probability of the observed data **assuming** each cause. That is what the problem gives.
 
-With these three names, the structure of every Bayes problem is always the same: you have the **a priori** and the **likeness**, and they ask you for a **a posteriori**.
+With these three names, the structure of every Bayes problem is always the same: you have the **a priori** probabilities and the **likelihoods**, and you are asked for an **a posteriori** probability.
 
 ::: {.callout-caution}
 ## Vocabulary is also error control
 
-Note that a priori and a posteriori refer to **to the same event** $A_j$: the cause. The only thing that changes is whether you have already seen the data or not. If your “a posteriori” is the probability of another event, you’ve posed the problem wrong.
+Note that a priori and a posteriori refer to **the same event** $A_j$: the cause. The only thing that changes is whether you have already seen the data or not. If your “a posteriori” is the probability of another event, you have set up the problem wrongly.
 
-And beware of the language trap: “a posteriori” does not mean “later in time”. The cause occurs before the effect (the part is manufactured before it is defective); what goes next is **your observation**. Bayes does not invest time, it reverses the flow of information.
+And beware of the language trap: “a posteriori” does not mean “later in time”. The cause occurs before the effect (the part is manufactured before it is defective); what comes later is **your observation**. Bayes does not reverse time; it reverses the flow of information.
 :::
 
-## Enunciation and demonstration
+## Statement and proof
 
 ::: {.callout-important}
 ## Bayes' theorem
 
-Let $A_1, A_2, \dots, A_n$ be a complete system of events with $P(A_i) > 0$, and let $B$ be an event with $P(B) > 0$. Knowing that it has occurred $B$, it is fulfilled:
+Let $A_1, A_2, \dots, A_n$ be a complete system of events with $P(A_i) > 0$, and let $B$ be an event with $P(B) > 0$. Given that $B$ has occurred:
 
 $$
 P(A_j \mid B) = \frac{P(A_j) \cdot P(B \mid A_j)}{\displaystyle\sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)}
 $$
 :::
 
-### Demonstration in two lines {.unnumbered}
+### Proof in two lines {.unnumbered}
 
 **Step 1.** By the definition of conditional probability and the product rule in 4.8:
 
@@ -97,31 +97,31 @@ $$
 P(A_j \mid B) = \frac{P(A_j \cap B)}{P(B)} = \frac{P(A_j) \cdot P(B \mid A_j)}{P(B)}
 $$
 
-**Step 2.** Substituting the denominator for the total probability theorem in paragraph 4.9:
+**Step 2.** Substituting the denominator using the law of total probability from section 4.9:
 
 $$
 P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B \mid A_i)
 $$
 
-the formula of the statement is obtained. $\blacksquare$
+we obtain the formula in the statement. $\blacksquare$
 
-Two lines. Literally. Bayes’s entire fame rests on a definition and theorem you already knew.
+Two lines. Literally. All of Bayes' fame rests on a definition and a theorem you already knew.
 
-### Structural Reading: It's Laplace on the Roads {.unnumbered}
+### Structural Reading: it is Laplace on the paths {.unnumbered}
 
-This is the reading that must be underlined and memorized, because it turns a formula with a summation into something that you see at a glance in the tree:
+This is the reading that must be underlined and memorized, because it turns a formula with a summation into something you can see at a glance in the tree:
 
-- The **numerator** is **one Way** from the tree: the one who passes by $A_j$ and comes to $B$.
-- The **denominator** is the **the sum of all paths** who arrive at $B$.
+- The **numerator** is **one path** of the tree: the one that goes through $A_j$ and reaches $B$.
+- The **denominator** is the **sum of all the paths** that reach $B$.
 
-That is, Bayes calculates **what fraction of the total favorable cases each cause contributes**. There is no new idea: it is Laplace’s rule applied to the set of paths that end in $B$, with the difference that the paths are not equiprobable and therefore must be weighed with their probability instead of counting them.
+That is, Bayes computes **what fraction of the total each cause contributes**. There is no new idea: it is Laplace's rule applied to the set of paths that end in $B$, except that the paths are not equally likely, so they must be weighted by their probabilities instead of counted.
 
 $$
-P(A_j \mid B) = \frac{\text{path that passes through } A_j \text{ and comes to } B}{\text{all the roads that come to } B}
+P(A_j \mid B) = \frac{\text{path that passes through } A_j \text{ and reaches } B}{\text{all the paths that reach } B}
 $$
 
 ::: {.callout-tip}
-## Control property: a posteriori add 1
+## Check property: a posteriori probabilities add up to 1
 
 $$
 \sum_{j=1}^{n} P(A_j \mid B) = 1
@@ -129,31 +129,31 @@ $$
 
 It is obvious from the above reading: if you add all the numerators together you get exactly the denominator. Always take advantage of it. When a problem asks you for only one a posteriori, also calculate the others: if they do not add up to 1, there is an error in some product and you detect it without reviewing anything else.
 
-Formally, this property says that $\{A_1, \dots, A_n\}$ is still a complete system **within** the new space conditioned by $B$. Condition does not break the partition: just change the weights.
+Formally, this property says that $\{A_1, \dots, A_n\}$ is still a complete system **within** the new space conditioned on $B$. Conditioning does not break the partition; it only changes the weights.
 :::
 
 ::: {.callout-warning}
-## What Bayes Doesn't Say
+## What Bayes does not say
 
-$P(A_j \mid B)$ **no** measures whether $A_j$ has caused $B$ in the physical sense. It measures how much of the probability of $B$ passes through $A_j$. A cause can have a very high posterior simply because it is very frequent, even if it is the most harmless of all. You will see it in the example of the factories and, above all, in the medical test.
+$P(A_j \mid B)$ does **not** measure whether $A_j$ has caused $B$ in the physical sense. It measures how much of the probability of $B$ passes through $A_j$. A cause can have a very high posterior simply because it is very frequent, even if it is the most harmless of all. You will see it in the example of the factories and, above all, in the medical test.
 :::
 
-### Applet · Bayes theorem step by step {.unnumbered}
+### Applet · Bayes' theorem step by step {.unnumbered}
 
-Enter the a priori probabilities separated by commas, for example `0,60; 0,25; 0,15`, and verisimilitudes, for example `0,01; 0,04; 0,02`. The applet builds the four-column table, marks the path of the numerator, and checks that the a posteriori add up to 1.
+Enter the a priori probabilities separated by commas, for example `0.60; 0.25; 0.15`, and the likelihoods, for example `0.01; 0.04; 0.02`. The applet builds the four-column table, marks the path of the numerator, and checks that the a posteriori add up to 1.
 
 ::: {#panel-bayes .applet-panel data-applet-est4="bayes"}
 :::
 
-Look at the bar of each cause: its length is the contribution $P(A_i)P(B \mid A_i)$ and its label is the a posteriori probability. Bayes is, visually, “what piece of the total bar is mine?”
+Look at the bar of each cause: its length is the contribution $P(A_i)P(B \mid A_i)$ and its label is the a posteriori probability. Visually, Bayes is “which piece of the total bar is mine?”
 
-## Solved examples
+## Worked examples
 
-The three examples that follow are the same as in paragraph 4.9, now run upside down. Being the same is intentional: it allows you to directly compare a priori and a posteriori columns and see how information rearranges beliefs.
+The three examples that follow are the same as in section 4.9, now run backwards. Using the same ones is deliberate: it allows you to directly compare a priori and a posteriori columns and see how information rearranges beliefs.
 
-### The Three Factories, Now Reversed
+### The three factories, now in reverse
 
-Let’s take the example of the three factories. A company manufactures its products in three factories, with the following production and defects:
+Let us take the three-factory example again. A company manufactures its products in three factories, with the following production shares and defect rates:
 
 | Concept | Factory 1 | Factory 2 | Factory 3 |
 |---|---|---|---|
@@ -162,58 +162,58 @@ Let’s take the example of the three factories. A company manufactures its prod
 
 If a part is found to be defective, what is the probability that it comes from factory 2?
 
-Events: $F_i =$ part manufactured in the factory $i$; $D =$ defective part. The $F_i$ form a complete system, because every piece is manufactured in one and only one factory, and $0{,}60 + 0{,}25 + 0{,}15 = 1$ $\checkmark$.
+Events: $F_i =$ part made in factory $i$; $D =$ defective part. The $F_i$ form a complete system, because every part is made in one and only one factory, and $0.60 + 0.25 + 0.15 = 1$ $\checkmark$.
 
-**Step 1: Calculate the three paths.** We did this already in paragraph 4.9, and it is exactly the same calculation:
-
-$$
-P(F_1)P(D \mid F_1) = 0{,}60 \cdot 0{,}01 = 0{,}006
-$$
+**Step 1: Calculate the three paths.** We already did this in section 4.9, and it is exactly the same calculation:
 
 $$
-P(F_2)P(D \mid F_2) = 0{,}25 \cdot 0{,}04 = 0{,}010
+P(F_1)P(D \mid F_1) = 0.60 \cdot 0.01 = 0.006
 $$
 
 $$
-P(F_3)P(D \mid F_3) = 0{,}15 \cdot 0{,}02 = 0{,}003
+P(F_2)P(D \mid F_2) = 0.25 \cdot 0.04 = 0.010
 $$
 
-**Step 2: The denominator is its sum**, i.e. the total probability:
+$$
+P(F_3)P(D \mid F_3) = 0.15 \cdot 0.02 = 0.003
+$$
+
+**Step 2: The denominator is its sum**, that is, the total probability:
 
 $$
-P(D) = 0{,}006 + 0{,}010 + 0{,}003 = 0{,}019
+P(D) = 0.006 + 0.010 + 0.003 = 0.019
 $$
 
 **Step 3: Apply Bayes.**
 
 $$
-P(F_2 \mid D) = \frac{0{,}25 \cdot 0{,}04}{0{,}019} = \frac{0{,}010}{0{,}019} = 0{,}5263
+P(F_2 \mid D) = \frac{0.25 \cdot 0.04}{0.019} = \frac{0.010}{0.019} = 0.5263
 $$
 
-The probability of the defective part coming from factory 2 is $52{,}63\ \%$.
+The probability that the defective part comes from factory 2 is $52.63\ \%$.
 
-**Step 4: The complete chart**, which is what you really need to learn to build:
+**Step 4: The complete table**, which is what you really need to learn to build:
 
-| Factory | A priori | Verisimilitude | Output | A posteriori |
+| Factory | A priori | Likelihood | Product | A posteriori |
 |---|---|---|---|---|
-| Factory 1 | 0,60 | 0,01 | 0,006 | 0,006 / 0,019 = 0,3158 |
-| Factory 2 | 0,25 | 0,04 | 0,010 | 0,010 / 0,019 = 0,5263 |
-| Factory 3 | 0,15 | 0,02 | 0,003 | 0,003 / 0,019 = 0,1579 |
-| Total | 1,00 | — | 0,019 | 1,0000 |
+| Factory 1 | 0.60 | 0.01 | 0.006 | 0.006 / 0.019 = 0.3158 |
+| Factory 2 | 0.25 | 0.04 | 0.010 | 0.010 / 0.019 = 0.5263 |
+| Factory 3 | 0.15 | 0.02 | 0.003 | 0.003 / 0.019 = 0.1579 |
+| Total | 1.00 | — | 0.019 | 1.0000 |
 
 The second column is $P(F_i)$; the third, $P(D \mid F_i)$; the last, $P(F_i \mid D)$.
 
-**Final comment.** The critical analysis is in comparing the **first** and **last** column:
+**Final comment.** The key analysis is comparing the **first** and **last** columns:
 
-- Before I knew anything, Factory 2 was the least likely of the two big ones ($25\ \%$).
-- Knowing that the part is defective, it becomes **the most likely** ($52{,}63\ \%$).
-- Factory 1, which was the favorite by far ($60\ \%$), falls to $31{,}58\ \%$.
-- Factory 3 barely moves: from $15\ \%$ to $15{,}79\ \%$, because its defect rate ($2\ \%$) is very close to the global average ($1{,}9\ \%$).
+- Before knowing anything, factory 2 was the less likely of the two large ones ($25\ \%$).
+- Knowing the part is defective, it becomes **the most likely** ($52.63\ \%$).
+- Factory 1, which was the clear favorite ($60\ \%$), falls to $31.58\ \%$.
+- Factory 3 barely moves: from $15\ \%$ to $15.79\ \%$, because its defect rate ($2\ \%$) is very close to the global average ($1.9\ \%$).
 
-Information has completely reordered our beliefs: that’s exactly what Bayes does. And observe the general rule hidden in the last bullet: **a cause goes up if its likelihood is above the weighted average and down if it is below**. Compare each rate to the global $1{,}9\ \%$ and you’ll know the meaning of the move before you split anything.
+Information has completely reordered our beliefs: that is exactly what Bayes does. And notice the general rule hidden in the last bullet: **a cause goes up if its likelihood is above the weighted average and down if it is below**. Compare each rate to the global $1.9\ \%$ and you will know the direction of the change before dividing anything.
 
 ::: {.callout-tip}
-## The same problem with 10,000 pieces
+## The same problem with 10,000 parts
 
 $$
 \text{Factory 1: } 6\,000 \text{ pieces} \Rightarrow 60 \text{ defective}
@@ -227,171 +227,171 @@ $$
 \text{Factory 3: } 1\,500 \text{ pieces} \Rightarrow 30 \text{ defective}
 $$
 
-Total of defectives: $60 + 100 + 30 = 190$. And now the question is of pure count: of those $190$, how many are from factory 2? Hundred.
+Total defective parts: $60 + 100 + 30 = 190$. Now the question is pure counting: of those $190$, how many are from factory 2? One hundred.
 
 $$
-P(F_2 \mid D) = \frac{100}{190} = 0{,}5263 \ \checkmark
+P(F_2 \mid D) = \frac{100}{190} = 0.5263 \ \checkmark
 $$
 
-No formulas and no decimal commas. When a Bayes problem is resisted, translate it to “out of every 10,000...”.
+No formulas and no decimals. When a Bayes problem resists you, translate it into “out of every 10,000...”.
 :::
 
-### The two ballot boxes
+### The two urns
 
-Two ballot boxes are available: $U_1$ contains 2 white and 12 black balls, and $U_2$ contains 3 white and 10 black balls. A random urn is chosen and a ball is removed. If the extracted ball turns out to be black, find the probability that it comes from the first urn and the probability that it comes from the second.
+Two urns are available: $U_1$ contains 2 white and 12 black balls, and $U_2$ contains 3 white and 10 black balls. An urn is chosen at random and a ball is drawn. If the ball is black, find the probability that it comes from the first urn and the probability that it comes from the second.
 
 **Step 1: Data.**
 
 $$
-P(U_1) = P(U_2) = 0{,}5, \qquad P(N \mid U_1) = \frac{12}{14}, \qquad P(N \mid U_2) = \frac{10}{13}
+P(U_1) = P(U_2) = 0.5, \qquad P(N \mid U_1) = \frac{12}{14}, \qquad P(N \mid U_2) = \frac{10}{13}
 $$
 
 **Step 2: Paths.**
 
 $$
-0{,}5 \cdot \frac{12}{14} = \frac{6}{14} = \frac{3}{7} \approx 0{,}4286, \qquad 0{,}5 \cdot \frac{10}{13} = \frac{5}{13} \approx 0{,}3846
+0.5 \cdot \frac{12}{14} = \frac{6}{14} = \frac{3}{7} \approx 0.4286, \qquad 0.5 \cdot \frac{10}{13} = \frac{5}{13} \approx 0.3846
 $$
 
-**Step 3: denominator**, which is the total probability already calculated at 4.9:
+**Step 3: denominator**, which is the total probability already calculated in 4.9:
 
 $$
-P(N) = \frac{3}{7} + \frac{5}{13} = \frac{74}{91} \approx 0{,}4286 + 0{,}3846 = 0{,}8132
+P(N) = \frac{3}{7} + \frac{5}{13} = \frac{74}{91} \approx 0.4286 + 0.3846 = 0.8132
 $$
 
 **Step 4: Results.**
 
 $$
-P(U_1 \mid N) = \frac{0{,}4286}{0{,}8132} \approx 0{,}527, \qquad P(U_2 \mid N) = \frac{0{,}3846}{0{,}8132} \approx 0{,}473
+P(U_1 \mid N) = \frac{0.4286}{0.8132} \approx 0.527, \qquad P(U_2 \mid N) = \frac{0.3846}{0.8132} \approx 0.473
 $$
 
-In exact fractions, for whoever wants the value without rounding:
+In exact fractions, for those who want the value without rounding:
 
 $$
 P(U_1 \mid N) = \frac{3/7}{74/91} = \frac{3 \cdot 13}{74} = \frac{39}{74}, \qquad P(U_2 \mid N) = \frac{35}{74}
 $$
 
-**Step 5: Check.** $0{,}527 + 0{,}473 = 1$ $\checkmark$, or $\tfrac{39}{74} + \tfrac{35}{74} = \tfrac{74}{74} = 1$ $\checkmark$.
+**Step 5: Check.** $0.527 + 0.473 = 1$ $\checkmark$, or $\tfrac{39}{74} + \tfrac{35}{74} = \tfrac{74}{74} = 1$ $\checkmark$.
 
-**Final comment.** It is slightly more likely to come from the first urn, because there the proportion of black is higher: $\tfrac{12}{14} \approx 0{,}857$ versus $\tfrac{10}{13} \approx 0{,}769$. Look at the logic: the two ballot boxes were tied at the end $50\ \%$, and the only thing that breaks the tie is the **plausibility**. When the a priori are equal, Bayes is reduced to comparing verisimilitudes; when they are different, the two factors must be fought.
+**Final comment.** It is slightly more likely to come from the first urn, because it has a higher proportion of black balls: $\tfrac{12}{14} \approx 0.857$ versus $\tfrac{10}{13} \approx 0.769$. Look at the logic: the two urns were tied at $50\ \%$, and the only thing that breaks the tie is the **likelihood**. When the a priori probabilities are equal, Bayes reduces to comparing likelihoods; when they differ, the two factors compete.
 
 ::: {.callout-note}
-## If the ball had come out white
+## If the ball had been white
 
-The symmetric calculation is worth doing, because the result rotates:
-
-$$
-0{,}5\cdot\frac{2}{14} = \frac{1}{14} \approx 0{,}0714, \qquad 0{,}5\cdot\frac{3}{13} = \frac{3}{26} \approx 0{,}1154
-$$
+The mirror calculation is worth doing, because the result flips:
 
 $$
-P(\text{white}) = \frac{17}{91} \approx 0{,}1868
+0.5\cdot\frac{2}{14} = \frac{1}{14} \approx 0.0714, \qquad 0.5\cdot\frac{3}{13} = \frac{3}{26} \approx 0.1154
 $$
 
 $$
-P(U_1 \mid \text{white}) \approx \frac{0{,}0714}{0{,}1868} \approx 0{,}382, \qquad P(U_2 \mid \text{white}) \approx 0{,}618
+P(\text{white}) = \frac{17}{91} \approx 0.1868
 $$
 
-With black ball the favorite urn is $U_1$; with white ball it is $U_2$. The same question, two different facts, two opposing answers. That’s exactly what it means for the evidence to report.
+$$
+P(U_1 \mid \text{white}) \approx \frac{0.0714}{0.1868} \approx 0.382, \qquad P(U_2 \mid \text{white}) \approx 0.618
+$$
+
+With a black ball the favorite urn is $U_1$; with a white ball it is $U_2$. Same question, two different data, two opposite answers. That is exactly what it means for evidence to be informative.
 :::
 
-### Applet · The three factories, now upside down {.unnumbered}
+### Applet · The three factories, in reverse {.unnumbered}
 
-Change productions and defect rates and look at the two extreme columns of the table: what cause goes up, what cause goes down, and why.
+Change the production shares and defect rates and look at the first and last columns of the table: which cause goes up, which goes down, and why.
 
 ::: {#panel-bayes-factorias .applet-panel data-applet-est4="bayesFactorias"}
 :::
 
-Look for a data set in which the factory **bigger** is also the most likely a posteriori, and another in which the **less** likely. The border is on whether its defect rate is above or below the global average.
+Look for a data set in which the **largest** factory is also the most likely a posteriori, and another where it is the **least** likely. The boundary depends on whether its defect rate is above or below the overall average.
 
-### The Medical Test: The Surprising Answer
+### The medical test: the surprising answer
 
-Let’s take the example of the disease that affects $1\ \%$ the population. The test detects the disease in $99\ \%$ the sick and tests positive in $5\ \%$ healthy people. If a person is tested positive, what is the probability that he or she is actually sick?
+Take again the disease that affects $1\ \%$ of the population. The test detects it in $99\ \%$ of sick people and is positive in $5\ \%$ of healthy people. If a person tests positive, what is the probability that they are actually sick?
 
-Before you calculate, **write down your estimate** by freehand. Save it y compare it with the result.
+Before you calculate, **write down a rough guess**. Keep it and compare it with the result.
 
 **Step 1: The table.**
 
-| Group | A priori | The likelihood of positive | Output |
+| Group | A priori | Likelihood of a positive | Product |
 |---|---|---|---|
-| Sick | 0,01 | 0,99 | 0,0099 |
-| Sanos | 0,99 | 0,05 | 0,0495 |
-| Total | 1,00 | — | 0,0594 |
+| Sick | 0.01 | 0.99 | 0.0099 |
+| Healthy | 0.99 | 0.05 | 0.0495 |
+| Total | 1.00 | — | 0.0594 |
 
 **Step 2: Apply Bayes.**
 
 $$
-P(\text{sick} \mid \text{positive}) = \frac{0{,}0099}{0{,}0594} = \frac{1}{6} \approx 0{,}1667
+P(\text{sick} \mid \text{positive}) = \frac{0.0099}{0.0594} = \frac{1}{6} \approx 0.1667
 $$
 
-Only the $16{,}7\ \%$. In other words: **more than 5 out of 6 positives are false alarms**, despite the fact that the test is right $99\ \%$ of the time in patients.
+Only the $16.7\ \%$. In other words: **more than 5 out of 6 positives are false alarms**, even though the test is right $99\ \%$ of the time in sick people.
 
-**Step 3: Check.** $P(\text{healthy} \mid \text{positive}) = \tfrac{0{,}0495}{0{,}0594} = \tfrac{5}{6} \approx 0{,}8333$, and $\tfrac16 + \tfrac56 = 1$ $\checkmark$.
+**Step 3: Check.** $P(\text{healthy} \mid \text{positive}) = \tfrac{0.0495}{0.0594} = \tfrac{5}{6} \approx 0.8333$, and $\tfrac16 + \tfrac56 = 1$ $\checkmark$.
 
-**Why is that?** Because the $5\ \%$ of false positives is applied to a group **huge** (the $99\ \%$ population), while the $99\ \%$ it applies to a group **tiny** (the $1\ \%$). The large group, though making little mistakes, generates many more positives in absolute terms.
+**Why is that?** Because the $5\ \%$ false-positive rate applies to a **huge** group ($99\ \%$ of the population), while the $99\ \%$ applies to a **tiny** group ($1\ \%$). The large group, even with a small error rate, produces many more positives in absolute terms.
 
 ::: {.callout-important}
-## In absolute numbers, over 10,000 people
+## In absolute numbers, out of 10,000 people
 
-- $100$ they are sick; of them, $99$ they test positive (and $1$ it gives negative: a false negative).
-- $9\,900$ they are healthy; of them, $495$ they test positive (false positives) and $9\,405$ they test negative.
-- Total Positives: $99 + 495 = 594$. Of them, sick people: $99$.
+- $100$ are sick; of them, $99$ test positive (and $1$ tests negative: a false negative).
+- $9\,900$ are healthy; of them, $495$ test positive (false positives) and $9\,405$ test negative.
+- Total positives: $99 + 495 = 594$. Of them, sick people: $99$.
 
 $$
-P(\text{sick} \mid \text{positive}) = \frac{99}{594} = \frac{1}{6} \approx 0{,}1667 \ \checkmark
+P(\text{sick} \mid \text{positive}) = \frac{99}{594} = \frac{1}{6} \approx 0.1667 \ \checkmark
 $$
 
-This representation with **natural frequencies** instead of percentages is didactically much more effective: the $495$ false positives versus the $99$ true are seen all at once, without having to believe any formula.
+This representation with **natural frequencies** instead of percentages is didactically much more effective: the $495$ false positives versus the $99$ true are seen at a glance, without having to believe any formula.
 :::
 
-**The Role of Prevalence.** Let’s keep the exact same test and change only the proportion of patients in the population:
+**The role of prevalence.** Keep exactly the same test and change only the proportion of sick people in the population:
 
-| Prevalence | Probability of positive | Sick tested positive |
+| Prevalence | Probability of positive | Positives who are sick |
 |---|---|---|
-| 0,1 % | 0,0509 | 1,9 % |
-| 1 % | 0,0594 | 16,7 % |
-| 10 % | 0,1440 | 68,8 % |
-| 50 % | 0,5200 | 95,2 % |
+| 0.1 % | 0.0509 | 1.9 % |
+| 1 % | 0.0594 | 16.7 % |
+| 10 % | 0.1440 | 68.8 % |
+| 50 % | 0.5200 | 95.2 % |
 
-Check one of the rows to convince yourself. With Prevalence $0{,}10$:
-
-$$
-P(Pos) = 0{,}10\cdot0{,}99 + 0{,}90\cdot0{,}05 = 0{,}099 + 0{,}045 = 0{,}144
-$$
+Check one of the rows to convince yourself. With prevalence $0.10$:
 
 $$
-P(\text{sick} \mid \text{positive}) = \frac{0{,}099}{0{,}144} = 0{,}6875 \approx 68{,}8\ \%
+P(Pos) = 0.10\cdot0.99 + 0.90\cdot0.05 = 0.099 + 0.045 = 0.144
+$$
+
+$$
+P(\text{sick} \mid \text{positive}) = \frac{0.099}{0.144} = 0.6875 \approx 68.8\ \%
 $$
 
 ::: {.callout-important}
-## First-order health conclusion
+## A crucial public-health conclusion
 
-The **same** test is almost useless as a population screening and very reliable applied to a risk group. Its technical quality has not changed a decimal place between the first and last row: the only thing that changes is **who you give it to**.
+The **same** test is almost useless for screening the whole population and very reliable for a risk group. Its technical quality is identical in the first and last rows: the only thing that changes is **who you give it to**.
 
-That is why medical tests are administered to selected populations (by age, by symptoms, by history) and not indiscriminately, and that is why a positive in a mass screening is always confirmed with a second test. The second test no longer applies to $1\ \%$ prevalence, but to a group with prevalence of $16{,}7\ \%$: the a posteriori of the first test becomes the a priori of the second.
+That is why medical tests are administered to selected populations (by age, by symptoms, by history) and not indiscriminately, and why a positive in mass screening is always confirmed with a second test. That second test no longer applies to a $1\ \%$ prevalence, but to a group with a prevalence of $16.7\ \%$: the a posteriori of the first test becomes the a priori of the second.
 :::
 
-**Final comment.** Now compare your initial estimate with $16{,}7\ \%$. If you said “a $95\ \%$” or “a $99\ \%$”, you are in the majority response, and that reaction is not nonsense: it is a well-documented cognitive bias with its own name, the forgetting of the base rate, which we will talk about in the following file.
+**Final comment.** Now compare your initial estimate with $16.7\ \%$. If you said “$95\ \%$” or “$99\ \%$”, you gave the most common answer. That reaction is not silly: it is a well-documented cognitive bias called base-rate neglect, which we discuss on the next page.
 
 ### Applet · The medical test {.unnumbered}
 
-It moves the three parameters (prevalence, sensitivity and false positive rate) and observes how the probability of being sick moves given a positive.
+Move the three parameters (prevalence, sensitivity and false-positive rate) and watch how the probability of being sick given a positive changes.
 
 ::: {#panel-test-medico .applet-panel data-applet-est4="testMedico"}
 :::
 
-Two experiments that should be done with the applet:
+Two experiments worth doing with the applet:
 
-1. It leaves the prevalence at $0{,}01$ and raises the sensitivity from $99\ \%$ to $100\ \%$. You will see that the answer is barely moving.
-2. It leaves the sensitivity at $99\ \%$ and lowers the false positive rate from $5\ \%$ to $1\ \%$. The answer shoots.
+1. Leave the prevalence at $0.01$ and raise the sensitivity from $99\ \%$ to $100\ \%$. You will see that the answer barely moves.
+2. Leave the sensitivity at $99\ \%$ and lower the false-positive rate from $5\ \%$ to $1\ \%$. The answer shoots up.
 
-With that, you can answer only the question “what should be improved from this test?”.
+With that you can answer for yourself the question “what should be improved in this test?”.
 
-## Five-step resolution method
+## Five-step method
 
 | Step | Action |
 |---|---|
-| 1 | Identify the effect $B$: the data you already know, what goes behind the bar |
-| 2 | Identify the cause partition $A_1, \dots, A_n$ and verify that $\sum P(A_i) = 1$ |
+| 1 | Identify the effect $B$: the information you already have, what goes behind the bar |
+| 2 | Identify the partition of causes $A_1, \dots, A_n$ and verify that $\sum P(A_i) = 1$ |
 | 3 | Build the table: a priori, likelihood, product |
 | 4 | Add the product column: that is $P(B)$, the denominator |
 | 5 | Divide the product of the requested cause by the total |
@@ -399,48 +399,48 @@ With that, you can answer only the question “what should be improved from this
 **Final check:** the a posteriori probabilities of all causes must add up to 1.
 
 ::: {.callout-tip}
-## Trick to not invert the bar
+## A trick for not inverting the bar
 
-Underline in the statement the word “knowing that”, “if observed that”, “if it turns out that” or “given that”. What's up **just after** is the event $B$ it is the cause, and what you are asking is the cause.
+Underline in the problem the words “knowing that”, “if we observe that”, “if it turns out that” or “given that”. What comes **just after** is the event $B$, and what is asked is the cause.
 
-- «**If** the piece **is defective**, which factory does it come from?” $\Rightarrow$ $B = D$, is requested $P(F_j \mid D)$.
-- “What probability is there that a piece is defective?” $\Rightarrow$ There is no condition: it is total probability, $P(D)$.
+- “**If** the part **is defective**, which factory does it come from?” $\Rightarrow$ $B = D$, we are asked for $P(F_j \mid D)$.
+- “What is the probability that a part is defective?” $\Rightarrow$ There is no condition: it is total probability, $P(D)$.
 
-And a notice of examination: the two questions almost always appear in the same problem, as sections a) and b). Subparagraph (a) is usually the total probability and subparagraph (b) Bayes. If you have done a well, the denominator of b) is already calculated and you do not have to repeat anything.
+An exam tip: the two questions almost always appear in the same problem, as parts a) and b). Part a) is usually total probability and part b) Bayes. If you did a) correctly, the denominator of b) is already calculated.
 :::
 
 ::: {.callout-caution}
-## The 4 Most Expensive Mistakes
+## The 4 most costly mistakes
 
-1. **Add the product column badly.** It is the denominator of all the answers: one mistake here contaminates the whole problem. Check that the sum is between the smallest and the largest of the verisimilitudes.
-2. **Put in the numerator the a priori alone**$0{,}25$ instead of the product$0{,}010$. The numerator is a complete path, not a half-branch.
-3. **Confusing verisimilitude with a posteriori.**$P(D \mid F_2) = 0{,}04$ and $P(F_2 \mid D) = 0{,}5263$ are completely different numbers of the same problem.
-4. **Give the answer without interpreting it.** A $0{,}5263$ without the phrase “the defective part is more likely to come from factory 2 than the other two together” is half finished.
+1. **Adding the product column wrongly.** It is the denominator of every answer: one mistake here ruins the whole problem. Check that the sum lies between the smallest and largest likelihood.
+2. **Putting only the a priori probability in the numerator** $0.25$ instead of the product $0.010$. The numerator is a complete path, not half a branch.
+3. **Confusing likelihood with a posteriori probability.** $P(D \mid F_2) = 0.04$ and $P(F_2 \mid D) = 0.5263$ are completely different numbers in the same problem.
+4. **Giving the answer without interpreting it.** A $0.5263$ without the sentence “the defective part is more likely to come from factory 2 than from the other two together” is only half done.
 :::
 
 ::: {.callout-note}
-## When partitioning has only two causes
+## When the partition has only two causes
 
-With $\{A, \overline{A}\}$, which is the most common case, the formula is comfortably written like this:
+With $\{A, \overline{A}\}$, which is the most common case, the formula can be conveniently written as:
 
 $$
 P(A \mid B) = \frac{P(A)P(B \mid A)}{P(A)P(B \mid A) + P(\overline{A})P(B \mid \overline{A})}
 $$
 
-Memorize this version and rebuild the general version by adding addends. All the medical evidence, the prosecutor’s fallacy and the spam filter are solved with these two lines.
+Memorize this version and rebuild the general one by adding terms. The whole of medical testing, the prosecutor's fallacy and the spam filter are solved with these two lines.
 :::
 
 ## Quick Review
 
-- **A priori** is what you knew before the datum; **a posteriori**, what you know after; **verisimilitude**, the probability of the datum under each cause.
-- **Bayes' theorem**: the a posteriori of a cause is its path divided by the sum of all paths that come to effect.
-- It is demonstrated in two lines: definition of conditioned plus total probability in the denominator.
-- The denominator of Bayes **is** the total probability theorem. If you’ve already figured it out, don’t repeat it.
-- The four-column table (a priori, likelihood, product, a posteriori) solves any problems in the section.
-- Mandatory control: a posteriori add up to 1.
+- **A priori** is what you knew before the datum; **a posteriori**, what you know after; **likelihood**, the probability of the data under each cause.
+- **Bayes' theorem**: the a posteriori probability of a cause is its path divided by the sum of all paths that reach the effect.
+- It is proved in two lines: the definition of conditional probability plus total probability in the denominator.
+- The denominator of Bayes **is** the law of total probability. If you have already calculated it, do not repeat it.
+- The four-column table (a priori, likelihood, product, a posteriori) solves any problem in this section.
+- Compulsory check: the a posteriori probabilities add up to 1.
 - A cause **rises** from a priori to a posteriori if its likelihood exceeds the weighted average, and falls otherwise.
-- In the medical test, a positive with prevalence of $1\ \%$ only means a $16{,}7\ \%$ probability of being sick: the false positives of the majority group crush the true ones.
+- In the medical test, a positive with a prevalence of $1\ \%$ only means a $16.7\ \%$ probability of being sick: the false positives of the majority group crush the true ones.
 - The quality of a diagnostic test is not enough: it matters **to whom** it is applied.
-- When a problem is resisted, it translates to “out of every 10,000...”.
+- When a problem resists, translate it into “out of every 10,000...”.
 
-In the following file we close the circle with the contest of the three doors, the fallacy of the prosecutor, the forgetting of the base rate and the complete map of the subject.
+On the next page we close the circle with the three-door game show, the prosecutor's fallacy, base-rate neglect and the complete map of the topic.

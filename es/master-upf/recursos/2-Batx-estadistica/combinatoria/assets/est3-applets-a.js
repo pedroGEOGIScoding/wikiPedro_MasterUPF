@@ -511,7 +511,7 @@
     shell(n,
       'Simplificar cocientes de factoriales',
       'Casi nunca hay que desarrollar un factorial entero. En un cociente, la parte de abajo <b>se cancela</b> con la de arriba ' +
-      'y solo sobreviven unos pocos factores. Elige $n$ y $m$ y observa la cancelación en color. ' +
+      'y solo sobreviven unos pocos factores. Elige $n$ y $k$ y observa la cancelación en color. ' +
       'Ejemplo clásico: $\\dfrac{8!}{5!}$ no obliga a calcular $8!=40\\,320$; basta con $8\\cdot 7\\cdot 6 = 336$.',
       [
         { id: 'nn', label: 'n (arriba)', type: 'number', min: 0, max: 60, value: 8 },

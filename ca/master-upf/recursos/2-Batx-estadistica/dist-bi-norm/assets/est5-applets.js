@@ -34,6 +34,11 @@
     var y = Math.round(x * p + (x >= 0 ? 1e-7 : -1e-7)) / p;
     return Object.is(y, -0) ? 0 : y;
   }
+  /* «=» si el valor mostrado es exacto; «≈» solo si está redondeado */
+  function ig(x, d) {
+    var p = Math.pow(10, d === undefined ? 4 : d);
+    return Math.abs(x * p - Math.round(x * p)) < 1e-7 * Math.max(1, Math.abs(x)) ? '=' : '\\approx ';
+  }
   /* número con d decimales como máximo (sin ceros sobrantes) */
   function nu(x, d) {
     if (!Number.isFinite(x)) return '—';
@@ -741,7 +746,7 @@
             t('Cada uno tiene la misma probabilidad:', 'Cadascun té la mateixa probabilitat:', 'Each one has the same probability:') + ' $p^{' + r + '}q^{' + (n - r) + '}=' + k(uno, 6) + '$',
             t('Se multiplica el número de caminos por la probabilidad de uno:', 'Es multiplica el nombre de camins per la probabilitat d’un:', 'Multiply the number of paths by the probability of one:')
           ]) +
-          KD('P(X=' + r + ')=\\binom{' + n + '}{' + r + '}p^{' + r + '}q^{' + (n - r) + '}=' + cam + '\\cdot ' + k(uno, 6) + '\\approx ' + k(cam * uno, 4));
+          KD('P(X=' + r + ')=\\binom{' + n + '}{' + r + '}p^{' + r + '}q^{' + (n - r) + '}=' + cam + '\\cdot ' + k(uno, 6) + '' + ig(cam * uno, 4) + k(cam * uno, 4));
       });
   };
 
@@ -830,7 +835,7 @@
           return L.join('+');
         };
         if (cuantos === 0) como = nota(t('Ningún valor de X cumple la condición: la probabilidad es 0.', 'Cap valor de X no compleix la condició: la probabilitat és 0.', 'No value of X satisfies the condition: the probability is 0.'));
-        else if (cuantos === 1) como = KD('P(X=' + lo + ')=\\binom{' + n + '}{' + lo + '}\\cdot ' + k(p, 4) + '^{' + lo + '}\\cdot ' + k(1 - p, 4) + '^{' + (n - lo) + '}\\approx ' + kf(val, 4));
+        else if (cuantos === 1) como = KD('P(X=' + lo + ')=\\binom{' + n + '}{' + lo + '}\\cdot ' + k(p, 4) + '^{' + lo + '}\\cdot ' + k(1 - p, 4) + '^{' + (n - lo) + '}' + ig(val, 4) + kf(val, 4));
         else {
           var fuera = n + 1 - cuantos;
           if (fuera < cuantos && fuera >= 0) {
@@ -840,10 +845,10 @@
             if (!partes.length) como = nota(t('Son todos los valores posibles: la probabilidad es 1.', 'Són tots els valors possibles: la probabilitat és 1.', 'These are all the possible values: the probability is 1.'));
             else {
               como = nota(t('Conviene el <b>suceso contrario</b>, porque tiene menos sumandos.', 'Convé el <b>succés contrari</b>, perquè té menys sumands.', 'The <b>complementary event</b> is quicker: it has fewer terms.')) +
-                KD('P(' + suceso + ')=1-\\left[' + (fuera <= 6 ? partes.map(function (s) { return lineas(s[0], s[1]); }).join('+') : 'P(' + t('\\text{contrario}', '\\text{contrari}', '\\text{complement}') + ')') + '\\right]\\approx ' + kf(val, 4));
+                KD('P(' + suceso + ')=1-\\left[' + (fuera <= 6 ? partes.map(function (s) { return lineas(s[0], s[1]); }).join('+') : 'P(' + t('\\text{contrario}', '\\text{contrari}', '\\text{complement}') + ')') + '\\right]' + ig(val, 4) + kf(val, 4));
             }
           } else {
-            como = KD('P(' + suceso + ')=' + (cuantos <= 6 ? lineas(lo, hi) + '\\approx ' + kf(val, 4) : '\\sum_{i=' + lo + '}^{' + hi + '}P(X=i)\\approx ' + kf(val, 4))) +
+            como = KD('P(' + suceso + ')=' + (cuantos <= 6 ? lineas(lo, hi) + '' + ig(val, 4) + kf(val, 4) : '\\sum_{i=' + lo + '}^{' + hi + '}P(X=i)' + ig(val, 4) + kf(val, 4))) +
               (cuantos <= 6 ? KD('=' + valores(lo, hi)) : '');
           }
         }

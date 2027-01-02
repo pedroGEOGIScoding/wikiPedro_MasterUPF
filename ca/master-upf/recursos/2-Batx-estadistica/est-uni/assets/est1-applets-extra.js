@@ -121,7 +121,7 @@
         el = document.createElement('select');
         f.options.forEach(function (o) {
           var op = document.createElement('option');
-          op.value = o; op.textContent = o; el.appendChild(op);
+          op.value = o; op.textContent = ETQ[o] || o; el.appendChild(op);
         });
         el.value = f.value || f.options[0];
         el.className = 'mx-in';
@@ -157,6 +157,12 @@
         el.rows = f.rows || 3; el.value = f.value || ''; el.spellcheck = false;
         el.className = 'mx-in';
         lab.appendChild(el);
+        if (f.hint) {
+          var nota = document.createElement('small');
+          nota.className = 'ap-hint';
+          nota.textContent = f.hint;
+          lab.appendChild(nota);
+        }
       }
 
       inputs.appendChild(lab);
@@ -397,7 +403,7 @@
       body += txt(ml + (i + 0.5) * bw, H - mb + 16, esc(String(cat)), { size: 10.5 });
     });
     body += txt(ml + iw / 2, H - 8, esc(opts.xlab || 'valors de la variable'), { size: 10.5, fill: '#546e7a' });
-    body += txt(14, mt + ih / 2, esc(opts.ylab || 'frecuencia'), {
+    body += txt(14, mt + ih / 2, esc(opts.ylab || 'freqüència'), {
       size: 10.5, fill: '#546e7a'
     }).replace('<text', '<text transform="rotate(-90 14 ' + (mt + ih / 2) + ')"');
     return fig(body, W, H, opts.title || 'Diagrama de barres', opts.caption);
@@ -559,7 +565,7 @@
       legend([
         { kind: 'band', color: '#00695c', text: 'caixa: 50% central (RIC)' },
         { kind: 'sq', color: COL.mediana, text: 'mediana' },
-        { kind: 'tri', color: COL.media, text: 'media' },
+        { kind: 'tri', color: COL.media, text: 'mitjana' },
         { kind: 'dot', color: COL.dato, text: 'dades individuals' }
       ]);
   }
@@ -588,7 +594,12 @@
       body += '<line x1="' + sx(t) + '" y1="' + (H - mb) + '" x2="' + sx(t) + '" y2="' + (H - mb + 5) +
         '" stroke="' + COL.eje + '"/>' + txt(sx(t), H - mb + 17, nc(t, 2), { size: 10, fill: '#546e7a' });
     });
-    body += '<polyline points="' + pts.map(function (p) { return sx(p.x) + ',' + sy(p.F); }).join(' ') +
+    var camino = pts;
+    if (opts.step) {
+      camino = [pts[0]];
+      for (var s = 1; s < pts.length; s++) camino.push({ x: pts[s].x, F: pts[s - 1].F }, pts[s]);
+    }
+    body += '<polyline points="' + camino.map(function (p) { return sx(p.x) + ',' + sy(p.F); }).join(' ') +
       '" fill="none" stroke="' + COL.dato + '" stroke-width="2.4"/>';
     pts.forEach(function (p) {
       body += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.F) + '" r="3.4" fill="' + COL.dato + '"/>';
@@ -654,7 +665,7 @@
       legend([
         { kind: 'band', color: COL.banda, text: 'franges d\'una, dues i tres desviacions típiques' },
         { kind: 'dia', color: COL.moda, text: 'valor tipificat' },
-        { kind: 'bar', color: COL.media, text: 'media ' + K('\\bar x = ' + kf(c.m, 3)) }
+        { kind: 'bar', color: COL.media, text: 'mitjana ' + K('\\bar x = ' + kf(c.m, 3)) }
       ]);
   }
 
@@ -690,7 +701,7 @@
     return fig(body, W, H, 'Desviacions respecte de la mitjana') +
       legend([
         { kind: 'dot', color: COL.dato, text: 'cada dada' },
-        { kind: 'tri', color: COL.media, text: 'media ' + K('\\bar x = ' + kf(c.m, 3)) },
+        { kind: 'tri', color: COL.media, text: 'mitjana ' + K('\\bar x = ' + kf(c.m, 3)) },
         { kind: 'bar', color: '#7b1fa2', text: 'desviació negativa' },
         { kind: 'bar', color: '#00695c', text: 'desviació positiva' },
         { kind: 'band', color: COL.banda, text: 'franja d\'una desviació típica' }
@@ -743,7 +754,7 @@
       '</th><th>' + SUB('f') + '</th><th>' + SUB('h') + '</th><th>' + SUB('F') + '</th></tr></thead><tbody>';
     g.bins.forEach(function (b, i) {
       ac += b.f;
-      h += '<tr' + (i === hl ? ' class="ap-hl"' : '') + '><td>[' + nc(b.lo, 2) + ', ' + nc(b.hi, 2) + (i === g.bins.length - 1 ? ']' : ')') +
+      h += '<tr' + (i === hl ? ' class="ap-hl"' : '') + '><td>[' + nc(b.lo, 2) + '; ' + nc(b.hi, 2) + (i === g.bins.length - 1 ? ']' : ')') +
         '</td><td>' + nc(b.mark, 2) + '</td><td>' + b.f + '</td><td>' + nc(b.f / N, 3) +
         '</td><td>' + ac + '</td></tr>';
     });
@@ -754,7 +765,9 @@
     var rows = String(s).trim().split(/\n+/).map(function (r) { return r.trim(); }).filter(Boolean);
     var bins = [];
     rows.forEach(function (r, i) {
-      var p = r.split(/[\s,;:]+/).filter(Boolean).map(Number);
+      var w = r.split(/[\s;:]+/).filter(Boolean);
+      if (w.length !== 3) w = r.split(/[\s,;:]+/).filter(Boolean);
+      var p = w.map(function (x) { return Number(x.replace(/,$/, '').replace(',', '.')); });
       if (p.length !== 3 || p.some(function (x) { return !Number.isFinite(x); })) {
         throw Error('Cada línia ha de contenir límit inferior, límit superior i freqüència. Exemple: 0 10 40. Error en la línia ' + (i + 1) + '.');
       }
@@ -792,7 +805,7 @@
   function dataField(id, label, value, rows) {
     return {
       id: id || 'd', label: label || 'Dades', rows: rows || 3,
-      value: value || DEMO, presets: PRESETS
+      value: value || DEMO, presets: PRESETS, hint: 'Separa les dades amb espais, «;» o coma i espai. Decimals: 2,5 o 2.5.'
     };
   }
 
@@ -804,14 +817,14 @@
     var cv = c.m ? nc(100 * c.sd / c.m, 2) + ' %' : 'no definit';
     return '<table class="ap-tbl"><tbody>' +
       '<tr><td>' + K('N') + '</td><td>' + c.n + '</td></tr>' +
-      '<tr><td>media ' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
-      '<tr><td>mitjana (Em)</td><td>' + nc(c.med, 3) + '</td></tr>' +
+      '<tr><td>mitjana ' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
+      '<tr><td>mediana (Me)</td><td>' + nc(c.med, 3) + '</td></tr>' +
       '<tr><td>moda (Mo)</td><td>' +
-        (c.mo.length ? c.mo.map(function (x) { return nc(x, 3); }).join('; ') : '—') + '</td></tr>' +
+        (c.mo.length ? c.mo.map(function (x) { return nc(x, 3); }).join('; ') : 'no n’hi ha (totes es repeteixen igual)') + '</td></tr>' +
       '<tr><td>' + K('Q_1') + ' i ' + K('Q_3') + '</td><td>' + nc(c.q1, 3) + ' i ' + nc(c.q3, 3) + '</td></tr>' +
       '<tr><td>' + K('RIC = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
-      '<tr><td>recorrido</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
-      '<tr><td>varianza ' + K('\\sigma^2') + '</td><td>' + nc(c.v, 3) + '</td></tr>' +
+      '<tr><td>recorregut</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
+      '<tr><td>variància ' + K('\\sigma^2') + '</td><td>' + nc(c.v, 3) + '</td></tr>' +
       '<tr><td>desviació típica ' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
       '<tr><td>' + K('CV = \\sigma / \\bar x') + '</td><td>' + cv + '</td></tr>' +
       '</tbody></table>';
@@ -855,7 +868,7 @@
     var m = [
       {
         value: c.m, kind: 'tri', color: COL.media, mean: true,
-        legend: 'media ' + K('\\bar x = ' + kf(c.m, 2))
+        legend: 'mitjana ' + K('\\bar x = ' + kf(c.m, 2))
       },
       {
         value: c.med, kind: 'sq', color: COL.mediana,
@@ -971,9 +984,11 @@
     return fig(body, W, H, 'Esquema de classificació de variables');
   }
 
+  var ETQ = {'fᵢ absoluta': 'fᵢ absoluta', 'hᵢ relativa': 'hᵢ relativa', 'Fᵢ acumulada': 'Fᵢ acumulada', 'Hᵢ acumulada relativa': 'Hᵢ relativa acumulada', 'Desviaciones': 'Desviacions', 'Puntos y franjas': 'Punts i franges', 'Comparar medidas': 'Compara les mesures', 'Barras': 'Barres', 'Sectores': 'Sectors', 'Histograma': 'Histograma', 'Histograma y polígono': 'Histograma i polígon', 'Caja y bigotes': 'Caixa i bigotis', 'Puntos': 'Punts', 'Acumulada': 'Acumulada'};
+
   R.clasificador = function (node) {
     shell(node, 'Classificador de variables',
-      'Tria una descripció, decideix primer tu el tipus i després compareu-lo amb l\'esquema. Fixa\'t a la paraula clau: <b>comptar</b> porta a discreta i <b>mesura</b> porta a contínua.',
+      'Tria una descripció, decideix primer tu el tipus i després compara\'l amb l\'esquema. Fixa\'t a la paraula clau: <b>comptar</b> porta a discreta i <b>mesurar</b> porta a contínua.',
       [{ id: 'e', label: 'Variable', type: 'select', options: EJEMPLOS.map(function (x) { return x.t; }) }],
       function (v) {
         var e = EJEMPLOS.filter(function (x) { return x.t === v.e; })[0];
@@ -1004,10 +1019,10 @@
         var h = freqTable(c, idx);
 
         var graf = acum
-          ? ogive(xs.map(function (x, i) { return { x: x, F: 100 * Hi[i] }; }),
-              { title: 'Freqüències acumulades', xlab: 'valores ' + 'xi' })
+          ? ogive([{ x: xs[0], F: 0 }].concat(xs.map(function (x, i) { return { x: x, F: 100 * Hi[i] }; })),
+              { step: true, title: 'Freqüències acumulades', xlab: 'valors xi' })
           : barChart(xs, series, {
-              title: v.col, ylab: idx === 0 ? 'freqüència absoluta' : 'freqüència relativa',
+              title: ETQ[v.col] || v.col, ylab: idx === 0 ? 'freqüència absoluta' : 'freqüència relativa',
               xlab: 'valors de la variable'
             });
 
@@ -1038,25 +1053,25 @@
   /* 6.4 media, moda y mediana -------------------------------------- */
   R.centralizacion = function (node) {
     shell(node, 'Mitjana, moda i mediana',
-      'Cada punt blau és una dada. Activa la dada extra i movel: comprovaràs que la mitjana el persegueix i la mitjana tot just es mou.',
+      'Cada punt blau és una dada. Activa la dada extra i mou-la: comprovaràs que la mitjana la persegueix i la mediana amb prou feines es mou.',
       [dataField('d', 'Dades', '4, 5, 5, 6, 6, 6, 7, 7, 8, 9', 3),
        { id: 'on', label: 'Afegeix una dada extra', type: 'check', value: false },
        { id: 'x', label: 'Valor de la dada extra', type: 'range', min: 0, max: 60, value: 40,
          enabledWhen: function (v) { return !!v.on; },
-         offNote: 'Activeu primer la casella de la dada extra.' }],
+         offNote: 'Activa primer la casella de la dada extra.' }],
       function (v) {
         var a = S.datos(v.d);
         var base = S.calc(a);
-        var a2 = v.on ? S.datos(v.d + ',' + v.x) : a;
+        var a2 = v.on ? a.concat(Number(v.x)).sort(function (p, q) { return p - q; }) : a;
         var c = S.calc(a2);
         /* con la casilla desactivada la segunda columna queda vacía: así se
            distingue el estado inicial del contraste real */
         var vc = function (t) { return v.on ? t : '—'; };
         var tabla = '<table class="ap-tbl"><thead><tr><th>Mesura</th><th>Sense dada extra</th><th>Amb dada extra</th></tr></thead><tbody>' +
-          '<tr><td>media ' + K('\\bar x') + '</td><td>' + nc(base.m, 3) + '</td><td>' + vc(nc(c.m, 3)) + '</td></tr>' +
-          '<tr><td>mitjana (Em)</td><td>' + nc(base.med, 3) + '</td><td>' + vc(nc(c.med, 3)) + '</td></tr>' +
-          '<tr><td>moda (Mo)</td><td>' + base.mo.map(function (x) { return nc(x, 2); }).join('; ') +
-          '</td><td>' + vc(c.mo.map(function (x) { return nc(x, 2); }).join('; ')) + '</td></tr>' +
+          '<tr><td>mitjana ' + K('\\bar x') + '</td><td>' + nc(base.m, 3) + '</td><td>' + vc(nc(c.m, 3)) + '</td></tr>' +
+          '<tr><td>mediana (Me)</td><td>' + nc(base.med, 3) + '</td><td>' + vc(nc(c.med, 3)) + '</td></tr>' +
+          '<tr><td>moda (Mo)</td><td>' + (base.mo.map(function (x) { return nc(x, 2); }).join('; ') || '—') +
+          '</td><td>' + vc(c.mo.map(function (x) { return nc(x, 2); }).join('; ') || '—') + '</td></tr>' +
           '<tr><td>' + K('\\sigma') + '</td><td>' + nc(base.sd, 3) + '</td><td>' + vc(nc(c.sd, 3)) + '</td></tr>' +
           '<tr><td>' + K('N') + '</td><td>' + base.n + '</td><td>' + vc(String(c.n)) + '</td></tr>' +
           '</tbody></table>';
@@ -1067,13 +1082,13 @@
           caption: 'Les línies discontínues assenyalen cada mesura sobre la recta numèrica.'
         }) +
           split(tabla, compareBars([
-            { label: 'Media', value: dm, color: COL.media },
+            { label: 'Mitjana', value: dm, color: COL.media },
             { label: 'Mediana', value: dme, color: COL.mediana }
           ], { title: 'Efecte de la dada extra' })) +
           (v.on
-            ? ok('Amb la dada extra la mitjana s\'ha mogut ' + K(kf(dm, 3)) + ' unitats i la mitjana només ' + K(kf(dme, 3)) + '.')
-            : info('Activa la casella de la dada extra per a veure el contrast entre mitjana i mitjana.')) +
-          info('La mitjana usa totes les dades, per això és sensible als extrems. La mitjana només depèn de la posició central, per això és resistent.');
+            ? ok('Amb la dada extra la mitjana s\'ha mogut ' + K(kf(dm, 3)) + ' unitats i la mediana només ' + K(kf(dme, 3)) + '.')
+            : info('Activa la casella de la dada extra per a veure el contrast entre mitjana i mediana.')) +
+          info('La mitjana usa totes les dades, per això és sensible als extrems. La mediana només depèn de la posició central, per això és resistent.');
       });
   };
 
@@ -1100,21 +1115,21 @@
             }).join('') + '</tbody></table>';
         return dotPlot(a2, {
           marks: marksFor(c),
-          title: 'Dades amb el valor desplaçat més gran ' + nc(d, 0) + ' unidades'
+          title: 'Dades amb el valor més gran desplaçat ' + nc(d, 0) + ' unitats'
         }) +
           split(tabla, compareBars([
-            { label: 'Media', value: c.m - base.m, color: COL.media },
+            { label: 'Mitjana', value: c.m - base.m, color: COL.media },
             { label: 'Mediana', value: c.med - base.med, color: COL.mediana },
             { label: 'σ', value: c.sd - base.sd, color: '#00695c' },
             { label: 'RIC', value: c.ric - base.ric, color: COL.banda }
           ], { title: 'Sensibilitat de cada mesura' })) +
           boxSvg(c, { dots: true }) +
           (atip.length
-            ? warn('Amb aquest desplaçament ' + atip.length + ' possible valor atípic: ' +
+            ? warn('Amb aquest desplaçament hi ha ' + atip.length + ' possible valor atípic: ' +
                 atip.map(function (x) { return nc(x, 2); }).join(', ') + '. El criteri usat és ' +
                 K('Q_1-1{,}5\\,RIC') + ' i ' + K('Q_3+1{,}5\\,RIC') + '.')
-            : info('Encara no hi ha valors atípics segons el criteri de 1,5·RIC. Segueix pujant el lliscador.')) +
-          info('Mitjana, desviació típica i recorregut es disparen; mitjana i RIC es mantenen. Per això es diuen mesures robustes.');
+            : info('Encara no hi ha valors atípics segons el criteri de 1,5·RIC. Continua apujant el lliscador.')) +
+          info('Mitjana, desviació típica i recorregut es disparen; mediana i RIC es mantenen. Per això es diuen mesures robustes.');
       });
   };
 
@@ -1126,8 +1141,18 @@
        { id: 'p', label: 'Percentil Pk', type: 'range', min: 1, max: 99, value: 25 }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a), p = +v.p;
-        var pos = (c.n - 1) * p / 100, i = Math.floor(pos);
-        var val = a[i] + (pos - i) * (a[Math.min(i + 1, c.n - 1)] - a[i]);
+        var pos = c.n * p / 100, entero = (c.n * p) % 100 === 0;
+        var val = c.q(p / 100);
+        var usados = entero ? [pos - 1, pos] : [Math.ceil(pos) - 1];
+        var lista = '<p class="mx-info"><b>Dades ordenades:</b> ' + a.map(function (x, j) {
+          var t = nc(x, 3);
+          return usados.indexOf(j) >= 0 ? '<mark class="ap-dato-sel">' + t + '</mark>' : t;
+        }).join(' · ') + '</p>';
+        var calculo = '<div class="mx-info"><b>Com es calcula.</b> Posició ' +
+          K('\\dfrac{kN}{100}=\\dfrac{' + p + '\\cdot ' + c.n + '}{100}=' + kf(pos, 2)) + '. ' +
+          (entero ? 'És un nombre enter: es fa la mitjana de les dades que ocupen les posicions ' + pos + ' i ' + (pos + 1) + '.'
+                  : 'No és un nombre enter: es pren la dada que ocupa la posició següent, ' + Math.ceil(pos) + '.') +
+          ' ' + K('P_{' + p + '}=' + kf(val, 3)) + '</div>';
         var dentro = a.filter(function (x) { return x <= val; }).length;
         var tabla = '<table class="ap-tbl"><tbody>' +
           '<tr><td>' + K('P_{' + p + '}') + '</td><td><b>' + nc(val, 3) + '</b></td></tr>' +
@@ -1137,13 +1162,14 @@
           '<tr><td>' + K('RIC = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
           '<tr><td>Dades no superiors a ' + K('P_{' + p + '}') + '</td><td>' + dentro + ' de ' + c.n + '</td></tr>' +
           '</tbody></table>';
-        return dotPlot(a, {
+        return calculo + lista + dotPlot(a, {
           marks: [{ value: val, kind: 'dia', color: COL.pk, legend: 'percentil triat ' + K('P_{' + p + '} = ' + kf(val, 2)) }]
             .concat(marksFor(c)),
           bands: [{ from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: '50% central (de Q1 a Q3)' }],
           title: 'Posició del percentil ' + p + ' sobre les dades'
         }) +
           ogive(ogivePoints(c), {
+            step: true,
             mark: { x: val, pct: p, label: 'P' + p },
             title: 'Lectura gràfica del percentil'
           }) +
@@ -1176,8 +1202,8 @@
           xlab: 'límits de classe'
         }) + groupedTable(g, g.bins.indexOf(q.bin)) +
           '<p>Posició buscada: ' + K('\\dfrac{' + v.p + 'N}{100}=' + kf(q.pos, 3)) +
-          '. La primera freqüència acumulada que l\'arriba correspon a la classe <b>' +
-          nc(q.bin.lo, 2) + ', ' + nc(q.bin.hi, 2) + ')</b>.</p>' +
+          '. La primera freqüència acumulada que hi arriba correspon a la classe <b>' +
+          nc(q.bin.lo, 2) + '; ' + nc(q.bin.hi, 2) + ')</b>.</p>' +
           KD('P_{' + v.p + '}=' + kf(q.bin.lo, 3) + '+\\frac{' + kf(q.pos, 3) + '-' + kf(q.prev, 3) +
             '}{' + q.bin.f + '}\\cdot' + kf(q.bin.hi - q.bin.lo, 3) + '=' + kf(q.value, 3)) +
           info('La interpolació equival a recórrer en línia recta el tram de la corba acumulada dins d\'aquesta classe: suposa que les dades es reparteixen uniformement. El resultat és una estimació.');
@@ -1189,24 +1215,24 @@
     shell(node, 'Laboratori de dispersió',
       'Cada segment mesura la distància d\'una dada a la mitjana. Canvia les dades i compara recorregut, RIC i desviació típica.',
       [dataField('d', 'Dades', '4, 5, 5, 6, 6, 6, 7, 7, 8, 9', 3),
-       { id: 'vista', label: 'Vista', type: 'select', options: ['Desviaciones', 'Punts i franges', 'Compara les mesures'] }],
+       { id: 'vista', label: 'Vista', type: 'select', options: ['Desviaciones', 'Puntos y franjas', 'Comparar medidas'] }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a);
         var graf;
         if (v.vista === 'Desviaciones') graf = deviationPlot(a, c);
-        else if (v.vista === 'Punts i franges') {
+        else if (v.vista === 'Puntos y franjas') {
           graf = dotPlot(a, {
             marks: marksFor(c),
             bands: [
-              { from: c.min, to: c.max, color: '#90a4ae', text: 'recorrido', legend: 'recorregut total' },
+              { from: c.min, to: c.max, color: '#90a4ae', text: 'recorregut', legend: 'recorregut total' },
               { from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: '50 % central' },
-              { from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'media ± σ', legend: 'una desviació típica' }
+              { from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'mitjana ± σ', legend: 'una desviació típica' }
             ],
             title: 'Tres formes de mesurar la dispersió'
           });
         } else {
           graf = compareBars([
-            { label: 'Recorrido', value: c.max - c.min, color: '#90a4ae' },
+            { label: 'Recorregut', value: c.max - c.min, color: '#90a4ae' },
             { label: 'RIC', value: c.ric, color: COL.banda },
             { label: 'σ', value: c.sd, color: COL.media },
             { label: 'σ²', value: c.v, color: '#7b1fa2' }
@@ -1220,8 +1246,8 @@
           '<tr><td>' + K('CV') + '</td><td>' + (c.m ? nc(100 * c.sd / c.m, 2) + ' %' : 'no definit') + '</td></tr>' +
           '</tbody></table>';
         return graf +
-          (v.vista === 'Compara les mesures' ? tabla : split(tabla, compareBars([
-            { label: 'Recorrido', value: c.max - c.min, color: '#90a4ae' },
+          (v.vista === 'Comparar medidas' ? tabla : split(tabla, compareBars([
+            { label: 'Recorregut', value: c.max - c.min, color: '#90a4ae' },
             { label: 'RIC', value: c.ric, color: COL.banda },
             { label: 'σ', value: c.sd, color: COL.media },
             { label: 'σ²', value: c.v, color: '#7b1fa2' }
@@ -1244,11 +1270,11 @@
         var ref = { '1': 68, '2': 95, '3': 99.7 }[String(k)];
         return dotPlot(a, {
           marks: marksFor(c),
-          bands: [{ from: lo, to: hi, color: COL.banda, text: 'media ± ' + nc(k, 1) + 'σ', legend: 'interval central' }],
+          bands: [{ from: lo, to: hi, color: COL.banda, text: 'mitjana ± ' + nc(k, 1) + 'σ', legend: 'interval central' }],
           title: 'Dades dins de l\'interval central'
         }) +
           KD('[\\bar x-' + kf(k, 1) + '\\sigma,\\;\\bar x+' + kf(k, 1) + '\\sigma]=[' + kf(lo, 2) + ',\\;' + kf(hi, 2) + ']') +
-          ok('Dins de l\'interval: ' + dentro + ' de ' + c.n + ' datos (' + nc(100 * dentro / c.n, 1) + ' %).') +
+          ok('Dins de l\'interval: ' + dentro + ' de ' + c.n + ' dades (' + nc(100 * dentro / c.n, 1) + ' %).') +
           compareBars([
             { label: 'Real', value: 100 * dentro / c.n, color: COL.dato },
             { label: 'Normal', value: ref !== undefined ? ref : 100 * (1 - Math.exp(-k)), color: COL.media }
@@ -1262,7 +1288,7 @@
   /* 6.10 regla empírica -------------------------------------------- */
   R.empirica = function (node) {
     shell(node, 'Regla empírica 68–95–99,7',
-      'Compara el percentatge real de les vostres dades dins d\'una, dues i tres desviacions típiques amb el d\'una distribució aproximadament normal.',
+      'Compara el percentatge real de les teves dades dins d\'una, dues i tres desviacions típiques amb el d\'una distribució aproximadament normal.',
       [dataField('d', 'Dades', '43,47,48,49,50,50,51,52,52,53,54,55,55,56,57', 4)],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a);
@@ -1281,11 +1307,11 @@
         var bandas = [3, 2, 1].map(function (j) {
           return {
             from: c.m - j * c.sd, to: c.m + j * c.sd, color: COL.banda,
-            text: j + 'σ', legend: 'franja de ' + j + ' desviació' + (j > 1 ? 'es' : '') + ' típica' + (j > 1 ? 's' : '')
+            text: j + 'σ', legend: 'franja de ' + j + (j > 1 ? ' desviacions típiques' : ' desviació típica')
           };
         });
         return dotPlot(a, {
-          marks: [{ value: c.m, kind: 'tri', color: COL.media, mean: true, legend: 'media ' + K('\\bar x = ' + kf(c.m, 3)) }],
+          marks: [{ value: c.m, kind: 'tri', color: COL.media, mean: true, legend: 'mitjana ' + K('\\bar x = ' + kf(c.m, 3)) }],
           bands: bandas,
           title: 'Franges d\'una, dues i tres desviacions típiques'
         }) +
@@ -1296,7 +1322,7 @@
             { label: '±2σ normal', value: 95, color: COL.media },
             { label: '±3σ real', value: reales[2], color: COL.dato },
             { label: '±3σ normal', value: 99.7, color: COL.media }
-          ], { title: 'Real davant de normal', unit: ' %' })) +
+          ], { title: 'Real enfront de normal', unit: ' %' })) +
           warn('Les diferències no impliquen un error de càlcul. La regla 68–95–99,7 només és esperable en distribucions aproximadament normals i amb suficient nombre de dades.');
       });
   };
@@ -1304,7 +1330,7 @@
   /* 6.11 tipificación --------------------------------------------- */
   R.tipificacion = function (node) {
     shell(node, 'Tipificador de puntuacions',
-      'Introdueix dades i un valor. La miniaplicació col·loca aquest valor alhora en l\'escala original i en l\'escala tipificada.',
+      'Introdueix dades i un valor. L\'applet col·loca aquest valor alhora en l\'escala original i en l\'escala tipificada.',
       [dataField('d', 'Dades', '58,62,65,67,70,70,71,73,75,78,82', 3),
        { id: 'x', label: 'Valor que es tipifica', type: 'text', value: '82' }],
       function (v) {
@@ -1319,7 +1345,7 @@
           KD('z=\\frac{x-\\bar x}{\\sigma}=\\frac{' + kf(x, 3) + '-' + kf(c.m, 3) + '}{' + kf(c.sd, 3) + '}=' + kf(z, 3)) +
           ok('El valor està ' + K(kf(Math.abs(z), 3)) + ' desviacions típiques <b>' +
             (z > 0 ? 'per damunt' : z < 0 ? 'per sota' : 'exactament en') + '</b> de la mitjana. ' +
-            'Supera o iguala ' + por + ' de els ' + c.n + ' datos.') +
+            'Supera o iguala ' + por + ' dels ' + c.n + ' dades.') +
           dotPlot(zs.slice().sort(function (p, q) { return p - q; }), {
             marks: [{ value: z, kind: 'dia', color: COL.moda, legend: 'valor tipificat ' + K('z = ' + kf(z, 2)) }],
             title: 'Distribució tipificada', height: 170
@@ -1342,7 +1368,7 @@
       'Canvia el tipus de diagrama per a les mateixes dades. Barres i sectors usen els valors tal qual; histograma i polígon els agrupen en classes, i només llavors intervé el lliscador.',
       [dataField('d', 'Dades', '0,2,8,5,3,9,1,4,0,2,0,6,2,5,4,0,1,2,3,2,3,4,2,3,2,7,2,1,2,0', 4),
        { id: 'tipo', label: 'Gràfic', type: 'select', value: 'Barras',
-         options: ['Barras', 'Sectores', 'Histograma', 'Histograma i polígon', 'Caixa i bigotis', 'Puntos'] },
+         options: ['Barras', 'Sectores', 'Histograma', 'Histograma y polígono', 'Caja y bigotes', 'Puntos'] },
        { id: 'k', label: 'Classes (només histograma)', type: 'range', min: 2, max: 12, value: 6,
          enabledWhen: function (v) { return v.tipo.indexOf('Histograma') === 0; },
          offNote: 'El nombre de classes només intervé en els histogrames.' }],
@@ -1357,7 +1383,7 @@
         } else if (v.tipo === 'Sectores') {
           graf = pie(xs, vals, { title: 'Diagrama de sectors' });
           nota = 'Els sectors mostren el repartiment percentual. Amb moltes categories deixen de ser llegibles.';
-        } else if (v.tipo === 'Caixa i bigotis') {
+        } else if (v.tipo === 'Caja y bigotes') {
           graf = boxSvg(c, { dots: true });
           nota = 'El diagrama de caixa resumeix posició i dispersió, i assenyala possibles valors atípics.';
         } else if (v.tipo === 'Puntos') {
@@ -1380,7 +1406,7 @@
   /* 6.13 diagrama de caja ------------------------------------------ */
   R.boxplot = function (node) {
     shell(node, 'Diagrama de caixa i bigotis',
-      'La caixa conté el 50% central, la línia vermella és la mitjana i el triangle taronja la mitjana. Activa el núvol de punts per veure d\'on surt cada peça.',
+      'La caixa conté el 50% central, la línia vermella és la mediana i el triangle taronja la mitjana. Activa el núvol de punts per veure d\'on surt cada peça.',
       [dataField('d', 'Dades', '37,38,38,39,39,39,39,40,40,40,40,40,40,41,41,41,41,41,41,41,41,41,42,42,42,42,42,42,43,43,43,43,44,44', 4),
        { id: 'dots', label: 'Mostra les dades', type: 'check', value: true }],
       function (v) {
@@ -1397,7 +1423,7 @@
           '</tbody></table>';
         return boxSvg(c, { dots: !!v.dots }) +
           split(tabla, compareBars([
-            { label: 'Recorrido', value: c.max - c.min, color: '#90a4ae' },
+            { label: 'Recorregut', value: c.max - c.min, color: '#90a4ae' },
             { label: 'RIC', value: c.ric, color: COL.banda },
             { label: 'σ', value: c.sd, color: COL.media }
           ], { title: 'Dispersió' })) +
@@ -1410,10 +1436,10 @@
   /* 6.14 laboratorio ---------------------------------------------- */
   R.laboratorio = function (node) {
     shell(node, 'Laboratori estadístic 1D',
-      'Tots els paràmetres d\'una vegada, amb la representació que triï. Utilitzeu-ho per a comprovar la tasca feta en paper.',
+      'Tots els paràmetres d\'una vegada, amb la representació que triïs. Fes-lo servir per a comprovar la tasca feta en paper.',
       [dataField('d', 'Dades', '2, 0, 3, 4, 0, 1, 2, 3, 0, 2, 4, 0', 4),
        { id: 'vista', label: 'Representació', type: 'select',
-         options: ['Puntos', 'Barras', 'Caixa i bigotis', 'Acumulada', 'Histograma'] },
+         options: ['Puntos', 'Barras', 'Caja y bigotes', 'Acumulada', 'Histograma'] },
        { id: 'k', label: 'Classes (només histograma)', type: 'range', min: 2, max: 12, value: 5,
          enabledWhen: function (v) { return v.vista === 'Histograma'; },
          offNote: 'El nombre de classes només intervé en l\'histograma.' }],
@@ -1423,9 +1449,9 @@
         var graf;
         if (v.vista === 'Puntos') graf = dotPlot(a, { marks: marksFor(c), title: 'Diagrama de punts' });
         else if (v.vista === 'Barras') graf = barChart(xs, xs.map(function (x) { return c.f[x]; }),
-          { title: 'Freqüències absolutes', ylab: 'frecuencia' });
-        else if (v.vista === 'Caixa i bigotis') graf = boxSvg(c, { dots: true });
-        else if (v.vista === 'Acumulada') graf = ogive(ogivePoints(c), { title: 'Freqüències acumulades' });
+          { title: 'Freqüències absolutes', ylab: 'freqüència' });
+        else if (v.vista === 'Caja y bigotes') graf = boxSvg(c, { dots: true });
+        else if (v.vista === 'Acumulada') graf = ogive(ogivePoints(c), { step: true, title: 'Freqüències acumulades' });
         else graf = histogram(grouped(a, +v.k), true);
         return graf + split(freqTable(c, -1), resumenTabla(c)) +
           info('Canvia la representació amb el mateix conjunt de dades: cada gràfic respon a una pregunta diferent sobre la mateixa distribució.');
@@ -1439,8 +1465,7 @@
       '<div class="mx-instr">Calcula en paper la mesura demanada i escriu el resultat. S\'admet un error d\'arrodoniment de 0,01. En comprovar apareix la representació amb la solució.</div>' +
       '<div class="mx-inputs">' +
       '<label class="mx-field"><span>Mesura</span><select class="mx-in">' +
-      '<option>Mitjana</option><option>Mitjana</option><option>Moda</option>' +
-      '<option>Desviació típica</option><option>RIC</option><option>Recorregut</option></select></label>' +
+      '<option value="Media">Mitjana</option><option value="Mediana">Mediana</option><option value="Moda">Moda</option><option value="Desviación típica">Desviació típica</option><option value="RIC">RIC</option><option value="Recorrido">Recorregut</option></select></label>' +
       '<label class="mx-field"><span>Mida del conjunt</span>' +
       '<select class="mx-in" data-n><option>7</option><option>9</option><option>12</option></select></label>' +
       '<label class="mx-field"><span>Resposta</span><input class="mx-in" type="text" inputmode="decimal"></label>' +
@@ -1455,7 +1480,12 @@
     var btn = node.querySelectorAll('button');
     var out = node.querySelector('.mx-out');
     var score = node.querySelector('[data-score]');
-    var actual, bien = 0, total = 0;
+    var actual, bien = 0, total = 0, corregido = false;
+
+    function nombreMedida() {
+      var t = sel.options[sel.selectedIndex].text;
+      return /^(RIC|IQR)$/.test(t) ? t : t.toLowerCase();
+    }
 
     function objetivo(c) {
       return sel.value === 'Media' ? c.m
@@ -1467,47 +1497,55 @@
     }
 
     function nuevo() {
-      var n = +selN.value, a = [];
-      for (var i = 0; i < n; i++) a.push(Math.floor(Math.random() * 11));
-      a.sort(function (x, y) { return x - y; });
-      actual = { a: a, c: S.calc(a) };
+      var n = +selN.value, a, c, modaPedida = sel.selectedIndex === 2;
+      do {
+        a = [];
+        for (var i = 0; i < n; i++) a.push(Math.floor(Math.random() * 11));
+        a.sort(function (x, y) { return x - y; });
+        c = S.calc(a);
+      } while (modaPedida && c.mo.length !== 1);
+      actual = { a: a, c: c };
+      corregido = false;
       inp.value = '';
       out.innerHTML = '<p><b>Dades:</b> <span class="mx-mono">' + a.join(', ') + '</span></p>' +
-        info('Calcula ' + sel.value.toLowerCase() + ' i escriu el resultat. S\'admet un error de 0,01.');
+        info('Calcula ' + ['la ', 'la ', 'la ', 'la ', 'el ', 'el '][sel.selectedIndex] + nombreMedida() + ' i escriu el resultat. S\'admet un error de 0,01.');
       S.tex(out);
     }
 
     function comprobar() {
       if (!actual) return;
-      var x = Number(String(inp.value).replace(',', '.'));
+      var x = String(inp.value).trim() === '' ? NaN : Number(String(inp.value).replace(',', '.'));
+      if (!Number.isFinite(x)) {
+        out.innerHTML = '<p><b>Dades:</b> <span class="mx-mono">' + actual.a.join(', ') + '</span></p>' +
+          bad('Escriu primer el teu resultat (per exemple 6,5) i prem Comprovar.');
+        S.tex(out);
+        return;
+      }
       var target = objetivo(actual.c);
-      total++;
       var acierto = Number.isFinite(x) && Math.abs(x - target) <= 0.01;
-      if (acierto) bien++;
+      if (!corregido && Number.isFinite(x)) { total++; if (acierto) bien++; corregido = true; }
       score.textContent = 'Encerts: ' + bien + ' de ' + total;
       var c = actual.c;
       out.innerHTML = '<p><b>Dades:</b> <span class="mx-mono">' + actual.a.join(', ') + '</span></p>' +
-        (!Number.isFinite(x)
-          ? bad('Escriu un nombre. El valor correcte era ' + nc(target, 3) + '.')
-          : acierto
-            ? ok('Correcte: ' + sel.value.toLowerCase() + ' = ' + nc(target, 3) + '.')
-            : bad('No coincideix. La vostra resposta: ' + nc(x, 3) + '. El valor correcte ' + nc(target, 3) + '.')) +
+        (acierto
+            ? ok('Correcte: ' + nombreMedida() + ' = ' + nc(target, 3) + '.')
+            : bad('No coincideix. La teva resposta: ' + nc(x, 3) + '. El valor correcte és ' + nc(target, 3) + '.')) +
         dotPlot(actual.a, {
           marks: marksFor(c).concat(
             sel.value === 'RIC' || sel.value === 'Recorrido' ? [] : []),
           bands: sel.value === 'RIC'
             ? [{ from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: 'de Q1 a Q3' }]
             : sel.value === 'Recorrido'
-              ? [{ from: c.min, to: c.max, color: '#90a4ae', text: 'recorrido', legend: 'del mínim al màxim' }]
-              : sel.value === 'Desviació típica'
-                ? [{ from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'media ± σ', legend: 'una desviació típica' }]
+              ? [{ from: c.min, to: c.max, color: '#90a4ae', text: 'recorregut', legend: 'del mínim al màxim' }]
+              : sel.value === 'Desviación típica'
+                ? [{ from: c.m - c.sd, to: c.m + c.sd, color: COL.media, text: 'mitjana ± σ', legend: 'una desviació típica' }]
                 : [],
           title: 'Solució representada'
         }) +
         '<table class="ap-tbl"><tbody>' +
         '<tr><td>' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
         '<tr><td>Me</td><td>' + nc(c.med, 3) + '</td></tr>' +
-        '<tr><td>Mo</td><td>' + c.mo.map(function (z) { return nc(z, 2); }).join('; ') + '</td></tr>' +
+        '<tr><td>Mo</td><td>' + (c.mo.map(function (z) { return nc(z, 2); }).join('; ') || '—') + '</td></tr>' +
         '<tr><td>' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
         '<tr><td>' + K('RIC') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
         '<tr><td>Recorregut</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
@@ -1543,14 +1581,14 @@
       row('Mitjana de 0, 1, 2, 3', nc(c.m, 1), Math.abs(c.m - 1.5) < 1e-12) +
       row('Desviació típica', nc(c.sd, 6), Math.abs(c.sd - Math.sqrt(1.25)) < 1e-9) +
       row('Quartils', 'Q1 = ' + nc(c.q1, 2) + ', Q3 = ' + nc(c.q3, 2), Number.isFinite(c.q1) && Number.isFinite(c.q3)) +
-      '</tbody></table><p class="mx-mono" data-est-count>comptant miniaplicacions…</p>';
+      '</tbody></table><p class="mx-mono" data-est-count>comptant applets…</p>';
     setTimeout(function () {
       var a = document.querySelectorAll('[data-applet-est1]').length;
       var b = document.querySelectorAll('[data-applet-est1][data-mounted="1"]').length;
       var g = document.querySelectorAll('.ap-fig svg').length;
       var e = node.querySelector('[data-est-count]');
       if (!e) return;
-      e.textContent = 'miniaplicacions en la pàgina: ' + a + ', muntats: ' + b + (a === b ? ' ✓' : ' ✗') +
+      e.textContent = 'applets a la pàgina: ' + a + ', muntats: ' + b + (a === b ? ' ✓' : ' ✗') +
         ' · gràfics dibuixats: ' + g;
       e.style.color = a === b ? '#1b5e20' : '#b71c1c';
       e.style.fontWeight = '600';

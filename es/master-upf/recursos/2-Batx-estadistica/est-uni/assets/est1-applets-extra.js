@@ -157,6 +157,12 @@
         el.rows = f.rows || 3; el.value = f.value || ''; el.spellcheck = false;
         el.className = 'mx-in';
         lab.appendChild(el);
+        if (f.hint) {
+          var nota = document.createElement('small');
+          nota.className = 'ap-hint';
+          nota.textContent = f.hint;
+          lab.appendChild(nota);
+        }
       }
 
       inputs.appendChild(lab);
@@ -588,7 +594,12 @@
       body += '<line x1="' + sx(t) + '" y1="' + (H - mb) + '" x2="' + sx(t) + '" y2="' + (H - mb + 5) +
         '" stroke="' + COL.eje + '"/>' + txt(sx(t), H - mb + 17, nc(t, 2), { size: 10, fill: '#546e7a' });
     });
-    body += '<polyline points="' + pts.map(function (p) { return sx(p.x) + ',' + sy(p.F); }).join(' ') +
+    var camino = pts;
+    if (opts.step) {
+      camino = [pts[0]];
+      for (var s = 1; s < pts.length; s++) camino.push({ x: pts[s].x, F: pts[s - 1].F }, pts[s]);
+    }
+    body += '<polyline points="' + camino.map(function (p) { return sx(p.x) + ',' + sy(p.F); }).join(' ') +
       '" fill="none" stroke="' + COL.dato + '" stroke-width="2.4"/>';
     pts.forEach(function (p) {
       body += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.F) + '" r="3.4" fill="' + COL.dato + '"/>';
@@ -743,7 +754,7 @@
       '</th><th>' + SUB('f') + '</th><th>' + SUB('h') + '</th><th>' + SUB('F') + '</th></tr></thead><tbody>';
     g.bins.forEach(function (b, i) {
       ac += b.f;
-      h += '<tr' + (i === hl ? ' class="ap-hl"' : '') + '><td>[' + nc(b.lo, 2) + ', ' + nc(b.hi, 2) + (i === g.bins.length - 1 ? ']' : ')') +
+      h += '<tr' + (i === hl ? ' class="ap-hl"' : '') + '><td>[' + nc(b.lo, 2) + '; ' + nc(b.hi, 2) + (i === g.bins.length - 1 ? ']' : ')') +
         '</td><td>' + nc(b.mark, 2) + '</td><td>' + b.f + '</td><td>' + nc(b.f / N, 3) +
         '</td><td>' + ac + '</td></tr>';
     });
@@ -754,7 +765,9 @@
     var rows = String(s).trim().split(/\n+/).map(function (r) { return r.trim(); }).filter(Boolean);
     var bins = [];
     rows.forEach(function (r, i) {
-      var p = r.split(/[\s,;:]+/).filter(Boolean).map(Number);
+      var w = r.split(/[\s;:]+/).filter(Boolean);
+      if (w.length !== 3) w = r.split(/[\s,;:]+/).filter(Boolean);
+      var p = w.map(function (x) { return Number(x.replace(/,$/, '').replace(',', '.')); });
       if (p.length !== 3 || p.some(function (x) { return !Number.isFinite(x); })) {
         throw Error('Cada línea debe contener límite inferior, límite superior y frecuencia. Ejemplo: 0 10 40. Error en la línea ' + (i + 1) + '.');
       }
@@ -792,7 +805,7 @@
   function dataField(id, label, value, rows) {
     return {
       id: id || 'd', label: label || 'Datos', rows: rows || 3,
-      value: value || DEMO, presets: PRESETS
+      value: value || DEMO, presets: PRESETS, hint: 'Separa los datos con espacios, «;» o coma y espacio. Decimales: 2,5 o 2.5.'
     };
   }
 
@@ -807,7 +820,7 @@
       '<tr><td>media ' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
       '<tr><td>mediana (Me)</td><td>' + nc(c.med, 3) + '</td></tr>' +
       '<tr><td>moda (Mo)</td><td>' +
-        (c.mo.length ? c.mo.map(function (x) { return nc(x, 3); }).join('; ') : '—') + '</td></tr>' +
+        (c.mo.length ? c.mo.map(function (x) { return nc(x, 3); }).join('; ') : 'no hay (todos se repiten igual)') + '</td></tr>' +
       '<tr><td>' + K('Q_1') + ' y ' + K('Q_3') + '</td><td>' + nc(c.q1, 3) + ' y ' + nc(c.q3, 3) + '</td></tr>' +
       '<tr><td>' + K('RIC = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
       '<tr><td>recorrido</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +
@@ -1004,8 +1017,8 @@
         var h = freqTable(c, idx);
 
         var graf = acum
-          ? ogive(xs.map(function (x, i) { return { x: x, F: 100 * Hi[i] }; }),
-              { title: 'Frecuencias acumuladas', xlab: 'valores ' + 'xi' })
+          ? ogive([{ x: xs[0], F: 0 }].concat(xs.map(function (x, i) { return { x: x, F: 100 * Hi[i] }; })),
+              { step: true, title: 'Frecuencias acumuladas', xlab: 'valores ' + 'xi' })
           : barChart(xs, series, {
               title: v.col, ylab: idx === 0 ? 'frecuencia absoluta' : 'frecuencia relativa',
               xlab: 'valores de la variable'
@@ -1047,7 +1060,7 @@
       function (v) {
         var a = S.datos(v.d);
         var base = S.calc(a);
-        var a2 = v.on ? S.datos(v.d + ',' + v.x) : a;
+        var a2 = v.on ? a.concat(Number(v.x)).sort(function (p, q) { return p - q; }) : a;
         var c = S.calc(a2);
         /* con la casilla desactivada la segunda columna queda vacía: así se
            distingue el estado inicial del contraste real */
@@ -1055,8 +1068,8 @@
         var tabla = '<table class="ap-tbl"><thead><tr><th>Medida</th><th>Sin dato extra</th><th>Con dato extra</th></tr></thead><tbody>' +
           '<tr><td>media ' + K('\\bar x') + '</td><td>' + nc(base.m, 3) + '</td><td>' + vc(nc(c.m, 3)) + '</td></tr>' +
           '<tr><td>mediana (Me)</td><td>' + nc(base.med, 3) + '</td><td>' + vc(nc(c.med, 3)) + '</td></tr>' +
-          '<tr><td>moda (Mo)</td><td>' + base.mo.map(function (x) { return nc(x, 2); }).join('; ') +
-          '</td><td>' + vc(c.mo.map(function (x) { return nc(x, 2); }).join('; ')) + '</td></tr>' +
+          '<tr><td>moda (Mo)</td><td>' + (base.mo.map(function (x) { return nc(x, 2); }).join('; ') || '—') +
+          '</td><td>' + vc(c.mo.map(function (x) { return nc(x, 2); }).join('; ') || '—') + '</td></tr>' +
           '<tr><td>' + K('\\sigma') + '</td><td>' + nc(base.sd, 3) + '</td><td>' + vc(nc(c.sd, 3)) + '</td></tr>' +
           '<tr><td>' + K('N') + '</td><td>' + base.n + '</td><td>' + vc(String(c.n)) + '</td></tr>' +
           '</tbody></table>';
@@ -1126,8 +1139,18 @@
        { id: 'p', label: 'Percentil Pk', type: 'range', min: 1, max: 99, value: 25 }],
       function (v) {
         var a = S.datos(v.d), c = S.calc(a), p = +v.p;
-        var pos = (c.n - 1) * p / 100, i = Math.floor(pos);
-        var val = a[i] + (pos - i) * (a[Math.min(i + 1, c.n - 1)] - a[i]);
+        var pos = c.n * p / 100, entero = (c.n * p) % 100 === 0;
+        var val = c.q(p / 100);
+        var usados = entero ? [pos - 1, pos] : [Math.ceil(pos) - 1];
+        var lista = '<p class="mx-info"><b>Datos ordenados:</b> ' + a.map(function (x, j) {
+          var t = nc(x, 3);
+          return usados.indexOf(j) >= 0 ? '<mark class="ap-dato-sel">' + t + '</mark>' : t;
+        }).join(' · ') + '</p>';
+        var calculo = '<div class="mx-info"><b>Cómo se calcula.</b> Posición ' +
+          K('\\dfrac{kN}{100}=\\dfrac{' + p + '\\cdot ' + c.n + '}{100}=' + kf(pos, 2)) + '. ' +
+          (entero ? 'Es un número entero: se hace la media de los datos que ocupan las posiciones ' + pos + ' y ' + (pos + 1) + '.'
+                  : 'No es un número entero: se toma el dato que ocupa la posición siguiente, ' + Math.ceil(pos) + '.') +
+          ' ' + K('P_{' + p + '}=' + kf(val, 3)) + '</div>';
         var dentro = a.filter(function (x) { return x <= val; }).length;
         var tabla = '<table class="ap-tbl"><tbody>' +
           '<tr><td>' + K('P_{' + p + '}') + '</td><td><b>' + nc(val, 3) + '</b></td></tr>' +
@@ -1137,13 +1160,14 @@
           '<tr><td>' + K('RIC = Q_3 - Q_1') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
           '<tr><td>Datos no superiores a ' + K('P_{' + p + '}') + '</td><td>' + dentro + ' de ' + c.n + '</td></tr>' +
           '</tbody></table>';
-        return dotPlot(a, {
+        return calculo + lista + dotPlot(a, {
           marks: [{ value: val, kind: 'dia', color: COL.pk, legend: 'percentil elegido ' + K('P_{' + p + '} = ' + kf(val, 2)) }]
             .concat(marksFor(c)),
           bands: [{ from: c.q1, to: c.q3, color: COL.banda, text: 'RIC', legend: '50 % central (de Q1 a Q3)' }],
           title: 'Posición del percentil ' + p + ' sobre los datos'
         }) +
           ogive(ogivePoints(c), {
+            step: true,
             mark: { x: val, pct: p, label: 'P' + p },
             title: 'Lectura gráfica del percentil'
           }) +
@@ -1177,7 +1201,7 @@
         }) + groupedTable(g, g.bins.indexOf(q.bin)) +
           '<p>Posición buscada: ' + K('\\dfrac{' + v.p + 'N}{100}=' + kf(q.pos, 3)) +
           '. La primera frecuencia acumulada que la alcanza corresponde a la clase <b>[' +
-          nc(q.bin.lo, 2) + ', ' + nc(q.bin.hi, 2) + ')</b>.</p>' +
+          nc(q.bin.lo, 2) + '; ' + nc(q.bin.hi, 2) + ')</b>.</p>' +
           KD('P_{' + v.p + '}=' + kf(q.bin.lo, 3) + '+\\frac{' + kf(q.pos, 3) + '-' + kf(q.prev, 3) +
             '}{' + q.bin.f + '}\\cdot' + kf(q.bin.hi - q.bin.lo, 3) + '=' + kf(q.value, 3)) +
           info('La interpolación equivale a recorrer en línea recta el tramo de la curva acumulada dentro de esa clase: supone que los datos se reparten uniformemente. El resultado es una estimación.');
@@ -1281,7 +1305,7 @@
         var bandas = [3, 2, 1].map(function (j) {
           return {
             from: c.m - j * c.sd, to: c.m + j * c.sd, color: COL.banda,
-            text: j + 'σ', legend: 'franja de ' + j + ' desviación' + (j > 1 ? 'es' : '') + ' típica' + (j > 1 ? 's' : '')
+            text: j + 'σ', legend: 'franja de ' + j + (j > 1 ? ' desviaciones típicas' : ' desviación típica')
           };
         });
         return dotPlot(a, {
@@ -1425,7 +1449,7 @@
         else if (v.vista === 'Barras') graf = barChart(xs, xs.map(function (x) { return c.f[x]; }),
           { title: 'Frecuencias absolutas', ylab: 'frecuencia' });
         else if (v.vista === 'Caja y bigotes') graf = boxSvg(c, { dots: true });
-        else if (v.vista === 'Acumulada') graf = ogive(ogivePoints(c), { title: 'Frecuencias acumuladas' });
+        else if (v.vista === 'Acumulada') graf = ogive(ogivePoints(c), { step: true, title: 'Frecuencias acumuladas' });
         else graf = histogram(grouped(a, +v.k), true);
         return graf + split(freqTable(c, -1), resumenTabla(c)) +
           info('Cambia la representación con el mismo conjunto de datos: cada gráfico responde a una pregunta distinta sobre la misma distribución.');
@@ -1455,7 +1479,12 @@
     var btn = node.querySelectorAll('button');
     var out = node.querySelector('.mx-out');
     var score = node.querySelector('[data-score]');
-    var actual, bien = 0, total = 0;
+    var actual, bien = 0, total = 0, corregido = false;
+
+    function nombreMedida() {
+      var t = sel.options[sel.selectedIndex].text;
+      return /^(RIC|IQR)$/.test(t) ? t : t.toLowerCase();
+    }
 
     function objetivo(c) {
       return sel.value === 'Media' ? c.m
@@ -1467,30 +1496,38 @@
     }
 
     function nuevo() {
-      var n = +selN.value, a = [];
-      for (var i = 0; i < n; i++) a.push(Math.floor(Math.random() * 11));
-      a.sort(function (x, y) { return x - y; });
-      actual = { a: a, c: S.calc(a) };
+      var n = +selN.value, a, c, modaPedida = sel.selectedIndex === 2;
+      do {
+        a = [];
+        for (var i = 0; i < n; i++) a.push(Math.floor(Math.random() * 11));
+        a.sort(function (x, y) { return x - y; });
+        c = S.calc(a);
+      } while (modaPedida && c.mo.length !== 1);
+      actual = { a: a, c: c };
+      corregido = false;
       inp.value = '';
       out.innerHTML = '<p><b>Datos:</b> <span class="mx-mono">' + a.join(', ') + '</span></p>' +
-        info('Calcula ' + sel.value.toLowerCase() + ' y escribe el resultado. Se admite un error de 0,01.');
+        info('Calcula ' + ['la ', 'la ', 'la ', 'la ', 'el ', 'el '][sel.selectedIndex] + nombreMedida() + ' y escribe el resultado. Se admite un error de 0,01.');
       S.tex(out);
     }
 
     function comprobar() {
       if (!actual) return;
-      var x = Number(String(inp.value).replace(',', '.'));
+      var x = String(inp.value).trim() === '' ? NaN : Number(String(inp.value).replace(',', '.'));
+      if (!Number.isFinite(x)) {
+        out.innerHTML = '<p><b>Datos:</b> <span class="mx-mono">' + actual.a.join(', ') + '</span></p>' +
+          bad('Escribe primero tu resultado (por ejemplo 6,5) y pulsa Comprobar.');
+        S.tex(out);
+        return;
+      }
       var target = objetivo(actual.c);
-      total++;
       var acierto = Number.isFinite(x) && Math.abs(x - target) <= 0.01;
-      if (acierto) bien++;
+      if (!corregido && Number.isFinite(x)) { total++; if (acierto) bien++; corregido = true; }
       score.textContent = 'Aciertos: ' + bien + ' de ' + total;
       var c = actual.c;
       out.innerHTML = '<p><b>Datos:</b> <span class="mx-mono">' + actual.a.join(', ') + '</span></p>' +
-        (!Number.isFinite(x)
-          ? bad('Escribe un número. El valor correcto era ' + nc(target, 3) + '.')
-          : acierto
-            ? ok('Correcto: ' + sel.value.toLowerCase() + ' = ' + nc(target, 3) + '.')
+        (acierto
+            ? ok('Correcto: ' + nombreMedida() + ' = ' + nc(target, 3) + '.')
             : bad('No coincide. Tu respuesta: ' + nc(x, 3) + '. El valor correcto es ' + nc(target, 3) + '.')) +
         dotPlot(actual.a, {
           marks: marksFor(c).concat(
@@ -1507,7 +1544,7 @@
         '<table class="ap-tbl"><tbody>' +
         '<tr><td>' + K('\\bar x') + '</td><td>' + nc(c.m, 3) + '</td></tr>' +
         '<tr><td>Me</td><td>' + nc(c.med, 3) + '</td></tr>' +
-        '<tr><td>Mo</td><td>' + c.mo.map(function (z) { return nc(z, 2); }).join('; ') + '</td></tr>' +
+        '<tr><td>Mo</td><td>' + (c.mo.map(function (z) { return nc(z, 2); }).join('; ') || '—') + '</td></tr>' +
         '<tr><td>' + K('\\sigma') + '</td><td>' + nc(c.sd, 3) + '</td></tr>' +
         '<tr><td>' + K('RIC') + '</td><td>' + nc(c.ric, 3) + '</td></tr>' +
         '<tr><td>Recorrido</td><td>' + nc(c.max - c.min, 3) + '</td></tr>' +

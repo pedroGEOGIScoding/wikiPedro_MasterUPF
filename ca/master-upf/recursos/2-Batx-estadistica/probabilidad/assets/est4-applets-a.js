@@ -20,7 +20,7 @@
   'use strict';
 
   var S = window.EST4;
-  if (!S) { console.error('est4-miniaplicacions-a.js: falta el nucli est4-miniaplicacions.js'); return; }
+  if (!S) { console.error('est4-applets-a.js: falta el nucli est4-applets.js'); return; }
   var R = S.registry;
 
   /* Atajos a la API del núcleo */
@@ -61,7 +61,7 @@
     var fuera = D(A, E);
     if (fuera.length)
       throw Error((nombre || 'El succés') + ' conté elements que no estan en E: ' +
-                  fuera.join(', ') + '. Un esdeveniment és sempre un subconjunt d\'E.');
+                  fuera.join(', ') + '. Un succés és sempre un subconjunt d\'E.');
     return S.ordena(A, E);
   }
 
@@ -91,7 +91,7 @@
     if (!L.length)
       throw Error('Escriu les etapes separades per la barra | i les opcions de cada etapa per comes. Exemple: C, X | 1, 2, 3, 4, 5, 6');
     if (L.length > (maxEtapas || 4))
-      throw Error('Aquest applet dibuixa com a molt ' + (maxEtapas || 4) + ' etapes. Quitació alguna barra |.');
+      throw Error('Aquest applet dibuixa com a molt ' + (maxEtapas || 4) + ' etapes. Treu alguna barra |.');
     var total = 1;
     L.forEach(function (op) { total *= op.length; });
     if (total > (maxTotal || 36))
@@ -122,13 +122,13 @@
     { id: 'ebullicion', t: 'Mesurar la temperatura d\'ebullició de l\'aigua a pressió normal',
       al: false, c: [true, true, false],
       m: 'En les mateixes condicions el resultat és sempre 100 °C. Es coneix abans de fer l\'experiment: és determinista.' },
-    { id: 'fusion', t: 'Mesura la temperatura de barreja del gel a pressió normal',
+    { id: 'fusion', t: 'Mesurar la temperatura de fusió del gel a pressió normal',
       al: false, c: [true, true, false],
       m: 'Sempre 0 °C en les mateixes condicions. El resultat està fixat per la física: determinista.' },
     { id: 'dado', t: 'Llança un dau i anota el número de la cara superior',
       al: true, c: [true, true, true],
       m: 'Sabem que sortirà 1, 2, 3, 4, 5 o 6, però no quin. És l\'exemple canònic d\'experiment aleatori.' },
-    { id: 'moneda', t: 'Llança una moneda i anota la cara o creu',
+    { id: 'moneda', t: 'Llançar una moneda i anotar cara o creu',
       al: true, c: [true, true, true],
       m: 'Els resultats possibles són cara i creu; quin surt és imprevisible. Aleatori.' },
     { id: 'piedra', t: 'Soltar una pedra des d\'un metre i veure si cau',
@@ -137,13 +137,13 @@
     { id: 'urna', t: 'Treure una bola d\'una urna sense mirar i anotar el seu color',
       al: true, c: [true, true, true],
       m: 'Coneixem els colors que hi ha dins, però el resultat depèn de l\'extracció concreta. Aleatori.' },
-    { id: 'resto', t: 'Calcula la resta de dividir 2 elevat a 100 entre 7',
+    { id: 'resto', t: 'Calcular el residu de dividir 2 elevat a 100 entre 7',
       al: false, c: [true, true, false],
-      m: 'És un càlcul amb una única resposta correcta. Que encara no la sàpes no ho converteix en atzar: determinista.' },
-    { id: 'altura', t: 'Pregunta l\'alçada a una persona triada a l\'atzar de la classe',
+      m: 'És un càlcul amb una única resposta correcta. Que encara no la sàpigues no ho converteix en atzar: determinista.' },
+    { id: 'altura', t: 'Preguntar l\'alçada a una persona triada a l\'atzar de la classe',
       al: true, c: [true, true, true],
-      m: 'L\'altura de cada company és una dada fixa; l\'aleatoari és el mecanisme de selecció. Aquí neix la idea de mostreig.' },
-    { id: 'lluvia', t: 'Predir si el matí plou a la teva ciutat',
+      m: 'L\'alçada de cada company és una dada fixa; l\'aleatori és el mecanisme de selecció. Aquí neix la idea de mostreig.' },
+    { id: 'lluvia', t: 'Predir si demà plourà a la teva ciutat',
       al: true, c: [false, true, true],
       m: 'L\'atmosfera és un sistema caòtic que no podem mesurar per complet: ho tractem com a aleatori en la pràctica, encara que no sigui repetible en condicions idèntiques.' },
     { id: 'suma', t: 'Sumar els punts de dos daus ja llançats que estan sobre la taula',
@@ -172,7 +172,7 @@
     shell(n,
       'Determinista o aleatori',
       'Un experiment és <b>aleatori</b> quan compleix les <b>tres</b> condicions de la llista; si falla la tercera, és <b>determinista</b>. ' +
-      'Tria un experiment en el desplegable, marca les condicions que tu creus que es compleixen i vaig donar si ho classifiquen com a aleatori o determinista. ' +
+      'Tria un experiment al desplegable, marca les condicions que creus que es compleixen i digues si el classifiques com a aleatori o determinista. ' +
       'L\'applet compara la vostra resposta amb la correcta i t\'explica el motiu. ' +
       'Els botons d\'escenari et porten directament als casos que més es discuteixen en classe.',
       [
@@ -181,18 +181,18 @@
         { id: 'c1', label: '1) Repetible en les mateixes condicions', type: 'check', value: true },
         { id: 'c2', label: '2) Conec tots els resultats possibles', type: 'check', value: true },
         { id: 'c3', label: '3) No puc predir quin ocorrerà', type: 'check', value: true },
-        { id: 'resp', label: 'La vostra classificació', type: 'select',
+        { id: 'resp', label: 'La teva classificació', type: 'select',
           options: [{ value: 'al', label: 'Aleatori' }, { value: 'det', label: 'Determinista' }], value: 'al' },
         { type: 'presets', list: [
-          { label: 'Inicia un dau', title: 'L\'experiment aleatori de referència',
+          { label: 'Llançar un dau', title: 'L\'experiment aleatori de referència',
             apply: function (c) { c.exp.value = 'dado'; } },
           { label: 'Punt d\'ebullició', title: 'Determinista: la física fixa el resultat',
             apply: function (c) { c.exp.value = 'ebullicion'; } },
-          { label: 'Resta d\'una divisió', title: 'No saber-ho encara no és atzar',
+          { label: 'Residu d\'una divisió', title: 'No saber-ho encara no és atzar',
             apply: function (c) { c.exp.value = 'resto'; } },
-          { label: 'Alçada d\'un company', title: 'La dada és fixa; l\'aleatoari és l\'elecció',
+          { label: 'Alçada d\'un company', title: 'La dada és fixa; l\'aleatori és la tria',
             apply: function (c) { c.exp.value = 'altura'; } },
-          { label: 'Plourà demà', title: 'Assar en la pràctica: sistema caòtic',
+          { label: 'Plourà demà', title: 'Atzar en la pràctica: sistema caòtic',
             apply: function (c) { c.exp.value = 'lluvia'; } }
         ] }
       ],
@@ -204,7 +204,7 @@
           return [texto,
             insignia(tuya ? 'sí' : 'no', tuya ? 'si' : 'no'),
             insignia(real ? 'sí' : 'no', real ? 'si' : 'no'),
-            insignia(tuya === real ? 'coincideix' : 'revísala', tuya === real ? 'si' : 'avi')];
+            insignia(tuya === real ? 'coincideix' : 'revisa-la', tuya === real ? 'si' : 'avi')];
         });
 
         var acierto = (v.resp === 'al') === e.al;
@@ -212,8 +212,8 @@
           e.al ? 'ap-card-ok' : 'ap-card-avi');
 
         var veredicto = acierto
-          ? bien('Correcte: aquest experiment és <b>' + (e.al ? 'aleatorio' : 'determinista') + '</b>.')
-          : aviso('Encara no. Aquest experiment és <b>' + (e.al ? 'aleatorio' : 'determinista') +
+          ? bien('Correcte: aquest experiment és <b>' + (e.al ? 'aleatori' : 'determinista') + '</b>.')
+          : aviso('Encara no. Aquest experiment és <b>' + (e.al ? 'aleatori' : 'determinista') +
                   '</b>, no ' + (e.al ? 'determinista' : 'aleatorio') + '.');
 
         return cabecera +
@@ -222,7 +222,7 @@
           nota('<b>Per què.</b> ' + e.m) +
           nota('L\'atzar no és «no saber res»: és saber-ho tot <b>menys</b> el resultat concret. ' +
                'Per això la condició 2 (conèixer els resultats possibles) és tan important com la 3.') +
-          nota('<b>Per discutir.</b> Un donat obeeix les lleis de la mecànica: amb una mesura perfecta de posició, ' +
+          nota('<b>Per discutir.</b> Un dau obeeix les lleis de la mecànica: amb una mesura perfecta de posició, ' +
                'velocitat i fregament podríem predir la cara. És atzar de veritat o només incapacitat de mesurar? ' +
                'L\'estadística adopta una postura pràctica: tractem com a aleatori allò la informació necessària del qual ' +
                'és inaccessible. Això es diu atzar epistèmic.');
@@ -232,12 +232,8 @@
   /* ==================================================================
      2) clasificador — clasifica tus propios experimentos (4.1.2)
      ================================================================== */
-  var PISTAS_AZAR = ['dado', 'moneda', 'urna', 'bola', 'carta', 'baraja', 'sorteo',
-    'loter', 'ruleta', 'azar', 'aleatori', 'elegi', 'elige', 'quiniela', 'encuesta',
-    'lluv', 'tiempo', 'nacer', 'aver', 'ganar', 'partido'];
-  var PISTAS_DET = ['calcul', 'suma', 'divid', 'resto', 'ebullici', 'fusi', 'gravedad',
-    'cae', 'area', 'àrea', 'perimetro', 'perímetre', 'velocitat de la llum', 'derivada',
-    'resolver', 'ecuaci', 'multiplic'];
+  var PISTAS_AZAR = ['bombeta', 'dau', 'daus', 'moneda', 'urna', 'bola', 'carta', 'baralla', 'sorteig', 'loter', 'ruleta', 'atzar', 'aleatori', 'tria', 'travessa', 'quiniela', 'enquesta', 'plou', 'pluja', 'temps', 'néixer', 'naixem', 'guanyar', 'partit'];
+  var PISTAS_DET = ['calcul', 'suma', 'divid', 'residu', 'ebullici', 'fusi', 'gravetat', 'cau', 'area', 'àrea', 'perimetre', 'perímetre', 'velocitat de la llum', 'derivada', 'resoldre', 'resol', 'equaci', 'multiplic'];
 
   function pista(texto) {
     var s = texto.toLowerCase();
@@ -250,13 +246,13 @@
 
   var LOTES = {
     clase: 'Llançar un dau de sis cares | A\n' +
-           'Calcular la resta de dividir 100 entre 7 | D\n' +
+           'Calcular el residu de dividir 100 entre 7 | D\n' +
            'Treure una bola d\'una urna sense mirar | A\n' +
            'Deixar anar una pedra i veure si cau | D\n' +
-           'Preguntar l\'altura a un company triat a l\'atzar | A',
+           'Preguntar l\'alçada a un company triat a l\'atzar | A',
     fisica: 'Mesurar la temperatura d\'ebullició de l\'aigua | D\n' +
             'Mesurar la temperatura de fusió del gel | D\n' +
-            'Encendre una bombeta i veure si es fundi el primer minut | A\n' +
+            'Encendre una bombeta i veure si es fon el primer minut | A\n' +
             'Calcular l\'àrea d\'un cercle de radi 3 | D',
     juegos: 'Girar una ruleta i anotar el color | A\n' +
             'Emplenar una travessa a l\'atzar i veure els encerts | A\n' +
@@ -268,12 +264,12 @@
     shell(n,
       'Classifica els vostres propis experiments',
       'Escriu <b>un experiment per línia</b> i, després d\'una barra <code>|</code>, la teva classificació: ' +
-      '<code>A</code> per a aleatori i <code>DD</code> per a determinista. ' +
+      '<code>A</code> per a aleatori i <code>D</code> per a determinista. ' +
       'Exemple d\'una línia: <code>Llançar un dau de sis cares | A</code>. ' +
-      'L\'applet recompte les vostres respostes, us recorda les tres condicions per a cada una i avisa quan detecta ' +
+      'L\'applet recompta les teves respostes, et recorda les tres condicions per a cada una i avisa quan detecta ' +
       'paraules que apunten a la classificació contrària. Prova després a inventar experiments que et semblin dubtosos.',
       [
-        { id: 'lista', label: 'Els teus experiments (uno por línea, con | A o | D)', type: 'area', rows: 7,
+        { id: 'lista', label: 'Els teus experiments (un per línia, amb | A o | D)', type: 'area', rows: 7,
           value: LOTES.clase },
         { id: 'ver', label: 'Mostra el recordatori de les tres condicions', type: 'check', value: true },
         { type: 'presets', list: [
@@ -308,12 +304,12 @@
           var p = pista(texto);
           var coment;
           if (p === null) coment = insignia('sense pista automàtica', 'info') +
-            ' Justifícal tu amb les tres condicions.';
-          else if (p === tuya) coment = insignia('coherente', 'si') + ' Les paraules de l\'enunciat apunten en la teva mateixa direcció.';
-          else { dudas++; coment = insignia('revíssal', 'avi') + ' L\'enunciat sona més a ' +
-            (p === 'al' ? 'aleatorio' : 'determinista') + '. Es pot predir el resultat abans de fer-lo?'; }
+            ' Justifica-ho tu amb les tres condicions.';
+          else if (p === tuya) coment = insignia('coherent', 'si') + ' Les paraules de l\'enunciat apunten en la teva mateixa direcció.';
+          else { dudas++; coment = insignia('revisa-ho', 'avi') + ' L\'enunciat sona més a ' +
+            (p === 'al' ? 'aleatori' : 'determinista') + '. Es pot predir el resultat abans de fer-lo?'; }
           return [String(i + 1), esc(texto),
-                  insignia(tuya === 'al' ? 'aleatorio' : 'determinista', tuya === 'al' ? 'si' : 'info'),
+                  insignia(tuya === 'al' ? 'aleatori' : 'determinista', tuya === 'al' ? 'si' : 'info'),
                   coment];
         });
 
@@ -323,14 +319,14 @@
                  'Si les tres es compleixen, l\'experiment és aleatori. Si falla la tercera, és determinista.')
           : '';
 
-        return tabla(['#', 'Experiment', 'La vostra classificació', 'Comentari'], filas) +
+        return tabla(['#', 'Experiment', 'La teva classificació', 'Comentari'], filas) +
           kvs([['Total d\'experiments', lineas.length],
                ['Classificats com a aleatoris', nAl],
                ['Classificats com a deterministes', nDet],
                ['Marcats per a revisar', dudas]]) +
           recordatorio +
-          nota('<b>Cura amb un cas molt fi.</b> «Pregunta l\'alçada a un company triat a l\'atzar» és aleatori, ' +
-               'però l\'altura de cada persona és una dada fixa: l\'aleatori és el <b>mecanisme de selecció</b>. ' +
+          nota('<b>Compte amb un cas molt subtil.</b> «Preguntar l\'alçada a un company triat a l\'atzar» és aleatori, ' +
+               'però l\'alçada de cada persona és una dada fixa: l\'aleatori és el <b>mecanisme de selecció</b>. ' +
                'Aquesta distinció és la llavor del mostreig estadístic.');
       });
   };
@@ -343,7 +339,7 @@
     moneda:   { lab: 'Moneda: surt cara', p: frac(1, 2) },
     dado6:    { lab: 'Dau: surt un 6', p: frac(1, 6) },
     dadoPar:  { lab: 'Dau: surt parell', p: frac(1, 2) },
-    urna:     { lab: 'Urna amb 3 vermelles i 5 blaus: surt vermella', p: frac(3, 8) },
+    urna:     { lab: 'Urna amb 3 vermelles i 5 blaves: surt vermella', p: frac(3, 8) },
     fabrica:  { lab: 'Control de qualitat: peça defectuosa', p: frac(11, 100) },
     ruleta:   { lab: 'Ruleta europea: surt vermell', p: frac(18, 37) }
   };
@@ -424,14 +420,14 @@
 
     var ap = shell(n,
       'Freqüència relativa i llei dels grans números',
-      'La freqüència relativa d\'un esdeveniment és ' + K('f_r(A) = \\dfrac{n_A}{N}') +
+      'La freqüència relativa d\'un succés és ' + K('f_r(A) = \\dfrac{n_A}{N}') +
       ', on ' + K('n_A') + ' és el nombre de vegades que ha ocorregut i ' + K('N') + ' el nombre de repeticions. ' +
       'Trieu un experiment, escriviu quantes repeticions que voleu fer a cada tanda (p. ex. <code>100</code>) ' +
       'i prem <b>Llançar tanda</b> tantes vegades com vulguis: les tandes es <b>acumulen</b>. ' +
       'La llavor és un nombre enter (p. ex. <code>7</code>) que fa que la simulació sigui repetible: ' +
       'amb la mateixa llavor obtindràs sempre els mateixos resultats, una cosa molt útil per a comparar en classe.',
       [
-        { id: 'exp', label: 'Experiment i esdeveniment observat', type: 'select',
+        { id: 'exp', label: 'Experiment i succés observat', type: 'select',
           options: Object.keys(EXPS_FREC).map(function (k2) { return { value: k2, label: EXPS_FREC[k2].lab }; }),
           value: 'moneda' },
         { id: 'tanda', label: 'Repeticions per tanda', type: 'number', value: 100, min: 1, max: 200000 },
@@ -459,8 +455,8 @@
         entero(v.semilla, 1, 999999, 'La llavor');
         if (extra.N === undefined) reinicia(extra);
         if (!extra.N) {
-          return nota('Encara no has fet cap repetició. Feu clic a <b>Llança tanda</b> per a començar a acumular dades. ' +
-                      'La probabilitat teòrica d\'aquest esdeveniment és ' + K(fracTex(e.p)) + '.');
+          return nota('Encara no has fet cap repetició. Fes clic a <b>Llança tanda</b> per a començar a acumular dades. ' +
+                      'La probabilitat teòrica d\'aquest succés és ' + K(fracTex(e.p)) + '.');
         }
         var fr = extra.nA / extra.N;
         var p = e.p, pv = fVal(p);
@@ -473,7 +469,7 @@
           extra.pts.forEach(function (pt) { if (pt[0] <= hN && (!mejor || pt[0] > mejor[0])) mejor = pt; });
           if (mejor) filas.push([bigTxt(BigInt(hN)), Math.round(mejor[1] * mejor[0]) + ' aprox.', nc(mejor[1], 4)]);
         });
-        filas.push({ celdas: ['N = ' + bigTxt(BigInt(extra.N)) + ' (ahora)', String(extra.nA), nc(fr, 4)], clase: 'ap-hi' });
+        filas.push({ celdas: ['N = ' + bigTxt(BigInt(extra.N)) + ' (ara)', String(extra.nA), nc(fr, 4)], clase: 'ap-hi' });
 
         return graficoLGN(extra.pts, p, extra.N) +
           resultado(nc(fr, 4), 'freqüència relativa observada amb N = ' + bigTxt(BigInt(extra.N))) +
@@ -482,13 +478,13 @@
                ['Probabilitat teòrica', fracTxt(p) + ' = ' + nc(pv, 4)],
                ['Diferència', nc(Math.abs(fr - pv), 4)]]) +
           barras([['Observada', fr, nc(fr, 4), false], ['Teòrica', pv, nc(pv, 4), true]]) +
-          nota('Al principi la freqüència relativa dóna salts grans; a mesura que ' + K('N') +
+          nota('Al principi la freqüència relativa fa salts grans; a mesura que ' + K('N') +
                ' creix s\'estabilitza al voltant d\'un valor fix. Aquest valor límit és el que diem probabilitat:' +
                KD('P(A) = \\lim_{N \\to \\infty} \\dfrac{n_A}{N} = ' + fracTex(p)) +
                'Aquesta és la <b>llei dels grans nombres</b>.') +
           nota('<b>Pensament crític.</b> La llei parla de tandes <b>llargues</b>, no de la següent repetició. ' +
                'Un casino no guanya perquè encerti cada jugada, sinó perquè juga milions de vegades. ' +
-               'Prova a reiniciar i fer tandes de 10: veureu que amb poques repeticions la freqüència relativa pot estar molt lluny de ' +
+               'Prova de reiniciar i fer tandes de 10: veuràs que amb poques repeticions la freqüència relativa pot estar molt lluny de ' +
                K(fracTex(p)) + '.');
       });
 
@@ -499,10 +495,10 @@
      4) falacia — la ruleta no tiene memoria (4.1.2.1)
      ================================================================== */
   var JUEGOS_FAL = {
-    ruleta: { lab: 'Ruleta europea: surt vermell', p: frac(18, 37), si: 'rojo', no: 'negre o zero' },
-    moneda: { lab: 'Moneda: surt cara', p: frac(1, 2), si: 'cara', no: 'cruz' },
+    ruleta: { lab: 'Ruleta europea: surt vermell', p: frac(18, 37), si: 'vermell', no: 'negre o zero' },
+    moneda: { lab: 'Moneda: surt cara', p: frac(1, 2), si: 'cara', no: 'creu' },
     dado:   { lab: 'Dau: surt un 6', p: frac(1, 6), si: 'un 6', no: 'un altre número' },
-    urna:   { lab: 'Urna amb devolució: surt vermella', p: frac(3, 10), si: 'roja', no: 'no vermella' }
+    urna:   { lab: 'Urna amb devolució: surt vermella', p: frac(3, 10), si: 'vermella', no: 'no vermella' }
   };
 
   function potencia(p, k) {
@@ -514,7 +510,7 @@
   R.falacia = function (n) {
     shell(n,
       'La fal·làcia del jugador',
-      'Acaben de sortir diverses vegades seguides el mateix resultat. Molta gent creu que «ja toca» el contrari. ' +
+      'Acaba de sortir diverses vegades seguides el mateix resultat. Molta gent creu que «ja toca» el contrari. ' +
       'Aquí ho comprovem. Trieu el joc, escriviu quantes vegades seguides ha sortit el resultat (p. ex. <code>5</code>) ' +
       'i quantes repeticions vols simular (per exemple <code>20000</code>). ' +
       'L\'applet cerca en la simulació totes les ratxes d\'aquesta longitud i mira què va passar <b>just després</b>.',
@@ -522,7 +518,7 @@
         { id: 'juego', label: 'Joc i succés', type: 'select',
           options: Object.keys(JUEGOS_FAL).map(function (k2) { return { value: k2, label: JUEGOS_FAL[k2].lab }; }),
           value: 'ruleta' },
-        { id: 'racha', label: 'Veus seguides que ja ha sortit', type: 'number', value: 5, min: 1, max: 12 },
+        { id: 'racha', label: 'Vegades seguides que ja ha sortit', type: 'number', value: 5, min: 1, max: 12 },
         { id: 'sim', label: 'Repeticions simulades', type: 'number', value: 20000, min: 100, max: 500000 },
         { id: 'semilla', label: 'Llavor de l\'atzar (enter)', type: 'number', value: 3, min: 1, max: 999999 },
         { type: 'presets', list: [
@@ -557,7 +553,7 @@
                   ' en la simulació: són poques per a fiar-se del percentatge. Augmenta les repeticions simulades.')
           : '';
 
-        return kvs([['Ratxes de ' + k + ' encontradas', bigTxt(BigInt(casos))],
+        return kvs([['Ratxes de ' + k + ' trobades', bigTxt(BigInt(casos))],
                     ['Després va sortir ' + j.si, bigTxt(BigInt(siguen))],
                     ['Freqüència relativa condicionada', nc(frCond, 4)],
                     ['Probabilitat teòrica de cada tirada', fracTxt(p) + ' = ' + nc(pv, 4)]]) +
@@ -583,8 +579,8 @@
   /* ==================================================================
      5) espacioMuestral — constructor de E (4.2)
      ================================================================== */
-  var BARAJA_PALOS = ['oros', 'copas', 'espadas', 'bastos'];
-  var BARAJA_VAL = ['1', '2', '3', '4', '5', '6', '7', 'sota', 'caballo', 'rey'];
+  var BARAJA_PALOS = ['ors', 'copes', 'espases', 'bastons'];
+  var BARAJA_VAL = ['1', '2', '3', '4', '5', '6', '7', 'sota', 'cavall', 'rei'];
 
   function urnaComposicion(texto) {
     /* "4 R, 1 N, 2 A" -> [{k:4,c:'R'}, ...] */
@@ -613,18 +609,18 @@
       'Tria l\'experiment en el desplegable. Per a l\'urna, descriu el seu contingut amb la quantitat i el color de cada grup ' +
       'separats per comes: <code>4 R, 1 N, 2 A</code> significa 4 vermelles, 1 negra i 2 grogues. ' +
       'Per a l\'experiment lliure, escriu els resultats separats per comes: <code>1, 2, 3, 4, 5, 6</code>. ' +
-      'Canvia després «què anotes» i observa quelcom decisiu: <b>el mateix material dóna espais mostrals diferents segons la pregunta que facis</b>.',
+      'Canvia després «què anotes» i observa quelcom decisiu: <b>el mateix material dona espais mostrals diferents segons la pregunta que facis</b>.',
       [
         { id: 'tipo', label: 'Experiment', type: 'select', options: [
           { value: 'moneda', label: 'Llança una moneda' },
           { value: 'dado', label: 'Llança un dau de sis cares' },
           { value: 'urna', label: 'Extreu una bola d\'una urna' },
           { value: 'baraja', label: 'Extreure una carta de la baralla espanyola (40 cartes)' },
-          { value: 'quinielas', label: 'Llança un dau de quinielas (3 cares 1, 2 cares X, 1 cara 2)' },
+          { value: 'quinielas', label: 'Llançar un dau de travesses (3 cares 1, 2 cares X, 1 cara 2)' },
           { value: 'libre', label: 'Experiment lliure (ho escrius tu)' }
         ], value: 'dado' },
         { id: 'urna', label: 'Contingut de l\'urna (quantitat i color)', type: 'text', value: '4 R, 1 N, 2 A' },
-        { id: 'anota', label: 'Quines anotacions', type: 'select', options: [
+        { id: 'anota', label: 'Què anotes', type: 'select', options: [
           { value: 'grupo', label: 'Només la categoria (color de la bola, pal de la carta)' },
           { value: 'todo', label: 'L\'objecte concret (bola numerada, carta completa)' }
         ], value: 'grupo' },
@@ -634,7 +630,7 @@
           { label: 'Urna: només color', apply: function (c) { c.tipo.value = 'urna'; c.urna.value = '4 R, 1 N, 2 A'; c.anota.value = 'grupo'; } },
           { label: 'Urna: bola concreta', apply: function (c) { c.tipo.value = 'urna'; c.urna.value = '4 R, 1 N, 2 A'; c.anota.value = 'todo'; } },
           { label: 'Baralla: pal', apply: function (c) { c.tipo.value = 'baraja'; c.anota.value = 'grupo'; } },
-          { label: 'Dau de quinielas', apply: function (c) { c.tipo.value = 'quinielas'; } },
+          { label: 'Dau de travesses', apply: function (c) { c.tipo.value = 'quinielas'; } },
           { label: 'Boles numerades per color', apply: function (c) { c.tipo.value = 'urna'; c.urna.value = '3 B, 2 N'; c.anota.value = 'todo'; } }
         ] }
       ],
@@ -659,7 +655,7 @@
         } else if (v.tipo === 'urna') {
           var comp = urnaComposicion(v.urna);
           var totalBolas = comp.reduce(function (a, g) { return a + g.k; }, 0);
-          material = 'una urna amb ' + totalBolas + ' bolas';
+          material = 'una urna amb ' + totalBolas + ' boles';
           if (v.anota === 'grupo') {
             E = comp.map(function (g) { return g.c; });
             if (E.length !== conjunto(E.join(','), 40, 'Els colors').length)
@@ -683,7 +679,7 @@
             comentario = 'Si només anotem el pal, hi ha 4 successos elementals i cadascun agrupa 10 cartes.';
           } else {
             BARAJA_PALOS.forEach(function (pl) {
-              BARAJA_VAL.forEach(function (val) { E.push(val + ' de ' + pl); });
+              BARAJA_VAL.forEach(function (val) { E.push(val + (/^[aeiou]/.test(pl) ? " d'" : ' de ') + pl); });
             });
             comentario = 'Anotant la carta completa hi ha 40 successos elementals equiprobables.';
           }
@@ -713,7 +709,7 @@
                ['Nombre total de successos', bigTxt(BigInt(subcon)) + '  (2 elevat a ' + nE + ')']]) +
           nota(comentario) +
           (equi
-            ? nota('Els esdeveniments elementals són <b>equiprobables</b>: es pot aplicar la regla de Laplace i cadascun val ' +
+            ? nota('Els successos elementals són <b>equiprobables</b>: es pot aplicar la regla de Laplace i cadascun val ' +
                    K(fracTex(frac(1, nE))) + '.')
             : aviso('Els successos elementals <b>no</b> són equiprobables. Aquí no es pot repartir la probabilitat a parts iguals ' +
                     'ni aplicar directament la regla de Laplace: cal usar la composició real de l\'experiment.')) +
@@ -727,7 +723,7 @@
      ================================================================== */
   var ESCEN_ARBOL = {
     ropa:   { et: 'R, A | V, L, C', cap: 'Camiseta (vermella o blava) i pantalons (vaquer, de lli o xandall).' },
-    menu:   { et: 'P, L | P, C, H', cap: 'Primer plat (pasta o llegums) i segon (pescat, carn o ous).' },
+    menu:   { et: 'P, L | P, C, H', cap: 'Primer plat (pasta o llegums) i segon (peix, carn o ous).' },
     monedas:{ et: 'C, X | C, X | C, X', cap: 'Tres llançaments seguits d\'una moneda.' },
     dado:   { et: 'C, X | 1, 2, 3, 4, 5, 6', cap: 'Una moneda i un dau llançats alhora.' },
     urna:   { et: 'B, N, R | B, N, R', cap: 'Dues extraccions amb devolució d\'una urna amb blanca, negra i vermella.' }
@@ -736,21 +732,21 @@
   R.arbolMuestral = function (n) {
     shell(n,
       'Diagrama d\'arbre per a construir E',
-      'El diagrama d\'arbre dibuixa les etapes de l\'experiment una darrere d\'una altra: l\'espai mostral apareix a les ' +
+      'El diagrama d\'arbre dibuixa les etapes de l\'experiment una darrere l\'altra: l\'espai mostral apareix a les ' +
       '<b>branques finals</b>. Escriu les etapes separades per la barra <code>|</code> i les opcions de cada etapa separades per comes. ' +
       'Exemple: <code>R, A | V, L, C</code> significa primera etapa amb dues opcions (R i A) i segona etapa amb tres (V, L i C). ' +
       'Fixa\'t en què el nombre de branques finals és sempre el <b>producte</b> del nombre d\'opcions de cada etapa.',
       [
-        { id: 'et', label: 'Etapes i opcions (etapas con |, opciones con comas)', type: 'text', value: 'R, A | V, L, C' },
+        { id: 'et', label: 'Etapes i opcions (etapes amb |, opcions amb comes)', type: 'text', value: 'R, A | V, L, C' },
         { id: 'sep', label: 'Separador entre etapes en escriure el resultat', type: 'select',
-          options: [{ value: '', label: 'Res: RV' }, { value: '-', label: 'Script: R-V' }, { value: ' ', label: 'Espai: R V' }],
+          options: [{ value: '', label: 'Sense separador: RV' }, { value: '-', label: 'Guionet: R-V' }, { value: ' ', label: 'Espai: R V' }],
           value: '' },
         { id: 'lista', label: 'Mostra a més la llista completa d\'E', type: 'check', value: true },
         { type: 'presets', list: [
-          { label: 'Camiseta i pantalons', apply: function (c) { c.et.value = ESCEN_ARBOL.ropa.et; } },
+          { label: 'Samarreta i pantalons', apply: function (c) { c.et.value = ESCEN_ARBOL.ropa.et; } },
           { label: 'Menú del dia', apply: function (c) { c.et.value = ESCEN_ARBOL.menu.et; } },
           { label: 'Tres monedes', apply: function (c) { c.et.value = ESCEN_ARBOL.monedas.et; } },
-          { label: 'Moneda i donat', apply: function (c) { c.et.value = ESCEN_ARBOL.dado.et; } },
+          { label: 'Moneda i dau', apply: function (c) { c.et.value = ESCEN_ARBOL.dado.et; } },
           { label: 'Dues boles amb devolució', apply: function (c) { c.et.value = ESCEN_ARBOL.urna.et; } }
         ] }
       ],
@@ -775,7 +771,7 @@
         }
         var raiz = rama(0, []);
         var fig = arbol(raiz, {
-          cap: 'Cada branca final és un esdeveniment elemental. A sota de cada resultat apareix la seva probabilitat, ' +
+          cap: 'Cada branca final és un succés elemental. A sota de cada resultat apareix la seva probabilitat, ' +
                'i al peu es comprova que totes les branques sumen 1.',
           label: 'Arbre amb ' + E.length + ' branques finals',
           pasoX: 240, pasoY: L.length > 2 ? 54 : 64
@@ -789,10 +785,10 @@
           (v.lista ? fichas(E, 'ap-in') + KD('E = ' + setTex(E, E)) : '') +
           nota('Regla del producte: si l\'experiment té ' + L.length + ' etapes amb ' + factores.join(', ') +
                ' opcions respectivament, llavors' + KD('|E| = ' + totalTex) +
-               'i, en general, per a ' + K('k') + ' etapas: ' + K('|E| = n_1 \\cdot n_2 \\cdots n_k') + '.') +
-          nota('Cada esdeveniment elemental té probabilitat ' + K(fracTex(frac(1, E.length))) +
+               'i, en general, per a ' + K('k') + ' etapes: ' + K('|E| = n_1 \\cdot n_2 \\cdots n_k') + '.') +
+          nota('Cada succés elemental té probabilitat ' + K(fracTex(frac(1, E.length))) +
                ' perquè totes les branques són equiprobables. Aquesta és just l\'avantatge de l\'arbre: ' +
-               'et dóna un espai mostral <b>fiable</b> sobre el que sí que es pot aplicar la regla de Laplace.');
+               'et dona un espai mostral <b>fiable</b> sobre el que sí que es pot aplicar la regla de Laplace.');
       });
   };
 
@@ -811,10 +807,10 @@
         { id: 'e1', label: 'Primera etapa (files)', type: 'text', value: 'C, X' },
         { id: 'e2', label: 'Segona etapa (columnes)', type: 'text', value: '1, 2, 3, 4, 5, 6' },
         { id: 'sep', label: 'Separador en escriure cada casella', type: 'select',
-          options: [{ value: '', label: 'Res: C1' }, { value: '-', label: 'Script: C-1' }], value: '' },
+          options: [{ value: '', label: 'Sense separador: C1' }, { value: '-', label: 'Guionet: C-1' }], value: '' },
         { id: 'marca', label: 'Ressalta les caselles que continguin', type: 'text', value: 'C', placeholder: 'C' },
         { type: 'presets', list: [
-          { label: 'Moneda i donat', apply: function (c) { c.e1.value = 'C, X'; c.e2.value = '1, 2, 3, 4, 5, 6'; c.marca.value = 'C'; } },
+          { label: 'Moneda i dau', apply: function (c) { c.e1.value = 'C, X'; c.e2.value = '1, 2, 3, 4, 5, 6'; c.marca.value = 'C'; } },
           { label: 'Dos daus', apply: function (c) { c.e1.value = '1, 2, 3, 4, 5, 6'; c.e2.value = '1, 2, 3, 4, 5, 6'; c.marca.value = '6'; c.sep.value = '-'; } },
           { label: 'Dues monedes', apply: function (c) { c.e1.value = 'C, X'; c.e2.value = 'C, X'; c.marca.value = 'C'; } },
           { label: 'Dau i bola', apply: function (c) { c.e1.value = '1, 2, 3, 4, 5, 6'; c.e2.value = 'R, N'; c.marca.value = 'R'; } }
@@ -849,7 +845,7 @@
           var A = marcadas;
           var p = laplace(A, E);
           pMarca = fichas(A, 'ap-in2') +
-            KD('P(\\text{cadires amb «' + esc(marca) + '»}) = \\dfrac{' + A.length + '}{' + E.length + '} = ' + fracFull(p)) +
+            KD('P(\\text{caselles amb «' + esc(marca) + '»}) = \\dfrac{' + A.length + '}{' + E.length + '} = ' + fracFull(p)) +
             kvs([['Caselles ressaltades', A.length], ['Caselles totals', E.length]]);
           if (!A.length) pMarca += aviso('Cap casella conté «' + esc(marca) + '». És un succés impossible en aquest experiment: ' +
             K('A = \\varnothing') + ' i ' + K('P(A) = 0') + '.');
@@ -899,7 +895,7 @@
       'Compta E amb combinatòria',
       'De vegades ' + K('|E|') + ' té milions d\'elements i només necessitem <b>explicar-ho</b>, no llistar-ho. ' +
       'Escriu quants elements diferents hi ha disponibles (<code>n</code>) i quants es trien (<code>m</code>), ' +
-      'i selecciona el model. Exemple de la quiniela: <code>n = 3</code> símbols, <code>m = 14</code> caselles, ' +
+      'i selecciona el model. Exemple de la travessa: <code>n = 3</code> símbols, <code>m = 14</code> caselles, ' +
       'variacions amb repetició. Abans de mirar el resultat, decideix tu dues coses: importa l\'ordre? es poden repetir?',
       [
         { id: 'modelo', label: 'Model combinatori', type: 'select',
@@ -927,9 +923,9 @@
         var mm = entero(v.m, 0, 400, 'El nombre d\'elements que es trien m');
         var mod = MODELOS[v.modelo];
         if (v.modelo === 'V' && mm > nn)
-          throw Error('En les variacions sense repetició cal m ≤ n: no podeu triar ' + mm + ' elements diferents de solo ' + nn + '.');
+          throw Error('En les variacions sense repetició cal m ≤ n: no pots triar ' + mm + ' elements diferents de només ' + nn + '.');
         if (v.modelo === 'C' && mm > nn)
-          throw Error('En les combinacions cal m ≤ n: no podeu triar ' + mm + ' elements diferents de solo ' + nn + '.');
+          throw Error('En les combinacions cal m ≤ n: no pots triar ' + mm + ' elements diferents de només ' + nn + '.');
         if (v.modelo === 'P' && nn > 170)
           throw Error('El factorial de ' + nn + ' és un número descomunal. Usa n ≤ 170 en aquest applet.');
 
@@ -959,8 +955,8 @@
           if (q > 60 && u === 'minutos') { q /= 60; u = 'horas'; }
           if (q > 24 && u === 'horas') { q /= 24; u = 'días'; }
           if (q > 365 && u === 'días') { q /= 365; u = 'anys'; }
-          escala = nota('<b>Per donar escala.</b> Si s\'omplen un resultat per segon, sense dormir, trigarien uns <b>' +
-            nc(q, 2) + ' ' + u + '</b> a esgotar l\'espai mostral. Aquesta és la forma més honesta d\'explicar per què ' +
+          escala = nota('<b>Per donar escala.</b> Si omplissis un resultat per segon, sense dormir, trigaries uns <b>' +
+            nc(q, 2) + ' ' + ({ segundos: 'segons', minutos: 'minuts', horas: 'hores', 'días': 'dies' }[u] || u) + '</b> a esgotar l\'espai mostral. Aquesta és la forma més honesta d\'explicar per què ' +
             '«ja em tocarà» no és una estratègia financera.');
         }
 
@@ -975,9 +971,9 @@
         return resultado(bigTxt(total), 'resultats possibles: ' + K('|E| = ' + bigTex(total))) +
           KD('|E| = ' + mod.tex(nn, mm) + ' = ' + bigTex(total)) +
           (coincide
-            ? bien('Les dues respostes («' + (v.orden === 'si' ? 'importa l\'ordre' : 'no importa l\'ordre') + '» y «' +
+            ? bien('Les dues respostes («' + (v.orden === 'si' ? 'importa l\'ordre' : 'no importa l\'ordre') + '» i «' +
                    (v.rep === 'si' ? 'es repeteixen' : 'no es repeteixen') + '») encaixen amb el model triat.')
-            : aviso('Cura: amb les vostres respostes («»' + (v.orden === 'si' ? 'importa l\'ordre' : 'no importa l\'ordre') + '» y «' +
+            : aviso('Compte: amb les teves respostes («' + (v.orden === 'si' ? 'importa l\'ordre' : 'no importa l\'ordre') + '» i «' +
                     (v.rep === 'si' ? 'es repeteixen' : 'no es repeteixen') + '») el model adequat seria <b>' +
                     MODELOS[suyo].lab.split(':')[0] + '</b>, no el que has seleccionat. Repassa el criteri de decisió.')) +
           nota('Criteri del model triat: ' + mod.crit) +
@@ -993,15 +989,15 @@
      ================================================================== */
   R.dalembert = function (n) {
     shell(n,
-      'Error de DAlembert',
-      'Llançam diverses monedes alhora i comptem les cares. Un alumne escriu ' +
+      'Error de d\'Alembert',
+      'Llancem diverses monedes alhora i comptem les cares. Un alumne escriu ' +
       K('E_{\\text{mal}} = \\{0\\text{ cares}, 1\\text{ cara}, 2\\text{ cares}\\}') +
       ' i conclou que ' + K('P(1\\text{ cara}) = 1/3') + '. És un error clàssic, i el va cometre un gran matemàtic del segle XVIII. ' +
-      'Tria quantes monedes es llancen (comença per <code>2</code>) i quantes cares us interessen (p. ex. <code>1</code>). ' +
+      'Tria quantes monedes es llancen (comença per <code>2</code>) i quantes cares t\'interessen (p. ex. <code>1</code>). ' +
       'Compara les dues respostes i, si vols, simula molts llançaments per veure quin encerta.',
       [
         { id: 'k', label: 'Nombre de monedes', type: 'number', value: 2, min: 2, max: 5 },
-        { id: 'r', label: 'Nombre de cares que s\'interessa', type: 'number', value: 1, min: 0, max: 5 },
+        { id: 'r', label: 'Nombre de cares que interessa', type: 'number', value: 1, min: 0, max: 5 },
         { id: 'sim', label: 'Llançaments simulats', type: 'number', value: 5000, min: 0, max: 200000 },
         { id: 'semilla', label: 'Llavor de l\'atzar (enter)', type: 'number', value: 11, min: 1, max: 999999 },
         { type: 'presets', list: [
@@ -1065,11 +1061,11 @@
           }
           var fr = exitos / N;
           simu = barras([
-            ['Simulació (' + bigTxt(BigInt(N)) + ' lanzamientos)', fr, nc(fr, 4), false],
+            ['Simulació (' + bigTxt(BigInt(N)) + ' llançaments)', fr, nc(fr, 4), false],
             ['Resposta correcta ' + esc(fracTxt(pBien)), fVal(pBien), nc(fVal(pBien), 4), true],
-            ['Resposta de DAlembert ' + esc(fracTxt(pMal)), fVal(pMal), nc(fVal(pMal), 4), false]
+            ['Resposta de d\'Alembert ' + esc(fracTxt(pMal)), fVal(pMal), nc(fVal(pMal), 4), false]
           ]) + kvs([['Llançaments simulats', bigTxt(BigInt(N))],
-                    ['Veces amb ' + r + ' cares', bigTxt(BigInt(exitos))],
+                    ['Vegades amb ' + r + ' cares', bigTxt(BigInt(exitos))],
                     ['Freqüència relativa', nc(fr, 4)]]);
         }
 
@@ -1105,13 +1101,13 @@
   R.tresMonedas = function (n) {
     shell(n,
       'Tres monedes: recompte per nombre de cares',
-      'Llançam diverses monedes i anotem la seqüència completa de cares (C) i creus (X). ' +
-      'Trieu el nombre de monedes (comença per <code>3</code>) i el nombre de cares que voleu estudiar (p. ex. <code>2</code>). ' +
+      'Llancem diverses monedes i anotem la seqüència completa de cares (C) i creus (X). ' +
+      'Tria el nombre de monedes (comença per <code>3</code>) i el nombre de cares que vols estudiar (p. ex. <code>2</code>). ' +
       'Marca «agrupa» per a veure com es reparteixen les branques segons quantes cares surten: aquest repartiment són, sense més, ' +
       'els números combinatoris.',
       [
         { id: 'k', label: 'Nombre de monedes', type: 'range', value: 3, min: 1, max: 6, step: 1 },
-        { id: 'r', label: 'Nombre de cares que s\'interessa', type: 'number', value: 2, min: 0, max: 6 },
+        { id: 'r', label: 'Nombre de cares que interessa', type: 'number', value: 2, min: 0, max: 6 },
         { id: 'agrupa', label: 'Agrupa les branques per nombre de cares', type: 'check', value: true },
         { type: 'presets', list: [
           { label: 'Tres monedes, 2 cares', apply: function (c) { c.k.value = 3; c.r.value = 2; } },
@@ -1146,7 +1142,7 @@
             clase: q === r ? 'ap-hi' : ''
           });
         }
-        filas.push({ celdas: ['Total', K('2^{' + k + '} = ' + E.length), String(suma) + ' ramas', K(fracTex(sumaP))], clase: 'ap-tot' });
+        filas.push({ celdas: ['Total', K('2^{' + k + '} = ' + E.length), String(suma) + ' branques', K(fracTex(sumaP))], clase: 'ap-tot' });
 
         return fichas(E, 'ap-in') +
           KD('E = ' + setTex(E, E) + ', \\qquad |E| = 2^{' + k + '} = ' + E.length) +
@@ -1161,7 +1157,7 @@
                'L\'espai mostral equiprobable té ' + K('2^{' + k + '} = ' + E.length) + ' elements.') +
           nota('Mira la columna del nombre de branques: ' +
                (function () { var L = []; for (var q3 = 0; q3 <= k; q3++) L.push(bigTxt(C(k, q3))); return L.join(' + '); })() +
-               ' = ' + E.length + '. Acabeu de reconstruir els <b>nombres combinatoris</b> i una fila del triangle Pascal. ' +
+               ' = ' + E.length + '. Acabes de reconstruir els <b>nombres combinatoris</b> i una fila del triangle de Pascal. ' +
                'Amb ells estàs a un sol pas de la distribució binomial.');
       });
   };
@@ -1180,7 +1176,7 @@
       [
         { id: 'bolas', label: 'Boles de l\'urna (separades per comes)', type: 'text', value: 'B, N, R' },
         { id: 'm', label: 'Nombre d\'extraccions', type: 'number', value: 2, min: 1, max: 4 },
-        { id: 'cual', label: 'Espai que voleu destacar', type: 'select', options: [
+        { id: 'cual', label: 'Espai que vols destacar', type: 'select', options: [
           { value: 'con', label: 'Amb retorn (es retorna la bola)' },
           { value: 'sin', label: 'Sense devolució (la bola no torna)' }
         ], value: 'con' },
@@ -1239,7 +1235,7 @@
           resultado(cardCon + ' enfront de ' + cardSin, 'resultats amb devolució enfront de sense devolució') +
           tarjeta('Resultats que desapareixen en no retornar la bola',
             fichas(perdidos, 'ap-out') +
-            '<p>Són exactament els que repeteixen alguna bola: ' + perdidos.length + ' de els ' + cardCon + '.</p>', 'ap-card-avi') +
+            '<p>Són exactament els que repeteixen alguna bola: ' + perdidos.length + ' dels ' + cardCon + '.</p>', 'ap-card-avi') +
           nota('L\'enunciat canvia dues paraules i l\'espai mostral perd ' + perdidos.length + ' elements. ' +
                '«Amb devolució / sense devolució» és la informació més fàcil de passar per alt en llegir un problema, ' +
                'i és exactament el que distingirà els successos <b>independents</b> dels <b>dependents</b>.') +
@@ -1258,33 +1254,33 @@
   }
   var NOMBRE_TIPO = {
     elemental: 'Elemental', compuesto: 'Compost',
-    seguro: 'Assegurança', imposible: 'Impossible'
+    seguro: 'Segur', imposible: 'Impossible'
   };
 
   R.tiposSuceso = function (n) {
     shell(n,
       'Els cinc tipus de succés',
-      'Un <b>succès</b> és qualsevol subconjunt de l\'espai mostral. Escriu primer ' + K('E') +
+      'Un <b>succés</b> és qualsevol subconjunt de l\'espai mostral. Escriu primer ' + K('E') +
       ' i després el succés ' + K('A') + ', sempre amb els elements separats per comes. ' +
-      'Exemple: ' + K('E') + ' = <code>1, 2, 3, 4, 5, 6</code> y ' + K('A') + ' = <code>2, 4, 6</code>. ' +
-      'Per a escriure l\'esdeveniment impossible, deixeu la casella de selecció ' + K('A') + ' buida. ' +
+      'Exemple: ' + K('E') + ' = <code>1, 2, 3, 4, 5, 6</code> i ' + K('A') + ' = <code>2, 4, 6</code>. ' +
+      'Per a escriure el succés impossible, deixeu la casella de selecció ' + K('A') + ' buida. ' +
       'Abans de mirar el resultat, tria en el desplegable quin tipus creus que és.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1, 2, 3, 4, 5, 6' },
-        { id: 'A', label: 'No s\'ha pogut succeir (vacío = esdeveniment', type: 'text', value: '2, 4, 6' },
+        { id: 'A', label: 'Succés A (buit = succés impossible)', type: 'text', value: '2, 4, 6' },
         { id: 'tipo', label: 'Tu creus que A és...', type: 'select', options: [
           { value: 'elemental', label: 'Elemental (un sol element)' },
           { value: 'compuesto', label: 'Compost (dos o més elements)' },
-          { value: 'seguro', label: 'Assegurança (coincideix amb E)' },
+          { value: 'seguro', label: 'Segur (coincideix amb E)' },
           { value: 'imposible', label: 'Impossible (és el conjunt buit)' }
         ], value: 'compuesto' },
         { type: 'presets', list: [
-          { label: 'Surt del parell', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '2, 4, 6'; } },
-          { label: 'Surt d\'un 4', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '4'; } },
+          { label: 'Surt parell', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '2, 4, 6'; } },
+          { label: 'Surt un 4', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '4'; } },
           { label: 'Surt menor que 7', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '1, 2, 3, 4, 5, 6'; } },
-          { label: 'Surt d\'un 9', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = ''; } },
+          { label: 'Surt un 9', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = ''; } },
           { label: 'Moneda: surt cara', apply: function (c) { c.E.value = 'C, X'; c.A.value = 'C'; } },
-          { label: 'Darrera xifra parell', apply: function (c) { c.E.value = '0, 1, 2, 3, 4, 5, 6, 7, 8, 9'; c.A.value = '0, 2, 4, 6, 8'; } }
+          { label: 'Darrera xifra parella', apply: function (c) { c.E.value = '0, 1, 2, 3, 4, 5, 6, 7, 8, 9'; c.A.value = '0, 2, 4, 6, 8'; } }
         ] }
       ],
       function (v) {
@@ -1302,7 +1298,7 @@
             insignia(tipo === 'elemental' ? 'és aquest' : 'no', tipo === 'elemental' ? 'si' : 'info')],
           ['Compost', 'Format per dos o més successos elementals', K('|A| \\ge 2'),
             insignia(tipo === 'compuesto' ? 'és aquest' : 'no', tipo === 'compuesto' ? 'si' : 'info')],
-          ['Assegurança', 'Ocorre sempre; coincideix amb E', K('E'),
+          ['Segur', 'Ocorre sempre; coincideix amb E', K('E'),
             insignia(tipo === 'seguro' ? 'és aquest' : 'no', tipo === 'seguro' ? 'si' : 'info')],
           ['Impossible', 'No ocorre mai; és el conjunt buit', K('\\varnothing'),
             insignia(tipo === 'imposible' ? 'és aquest' : 'no', tipo === 'imposible' ? 'si' : 'info')],
@@ -1318,12 +1314,12 @@
         return fig +
           (acierto
             ? bien('Correcte: ' + K('A') + ' és un succés <b>' + NOMBRE_TIPO[tipo].toLowerCase() + '</b>.')
-            : aviso('No és aquesta. Amb ' + A.length + (A.length === 1 ? ' element' : ' elements') + ' de els ' + E.length +
+            : aviso('No és aquesta. Amb ' + A.length + (A.length === 1 ? ' element' : ' elements') + ' dels ' + E.length +
                     ' de ' + K('E') + ', el succés ' + K('A') + ' es <b>' + NOMBRE_TIPO[tipo].toLowerCase() + '</b>.')) +
-          tabla(['Tipus', 'Definició', 'Notació', 'El vostre esdeveniment A'], filas) +
+          tabla(['Tipus', 'Definició', 'Notació', 'El teu succés A'], filas) +
           KD('E = ' + setTex(E, E) + ', \\quad A = ' + setTex(A, E) + ', \\quad \\overline{A} = ' + setTex(Ac, E)) +
-          kvs([['Cardinal de E', E.length], ['Cardinal de A', A.length],
-               ['P(A)', fracTxt(pA)], ['P(contrari de A)', fracTxt(pAc)]]) +
+          kvs([['Cardinal de E', E.length], ['Cardinal d\'A', A.length],
+               ['P(A)', fracTxt(pA)], ['P(contrari d\'A)', fracTxt(pAc)]]) +
           tabla(['Propietat del contrari', 'Càlcul amb les vostres dades', 'Es compleix?'], [
             [K('\\overline{A} = E - A'), K(setTex(Ac, E)), insignia('sí', 'si')],
             [K('A \\cup \\overline{A} = E'), K(setTex(union, E)), insignia(igual(union, E) ? 'sí' : 'no', igual(union, E) ? 'si' : 'no')],
@@ -1332,7 +1328,7 @@
             [K('P(A) + P(\\overline{A}) = 1'), K(fracTex(pA) + ' + ' + fracTex(pAc) + ' = ' + fracTex(fSuma(pA, pAc))),
               insignia(fIgual(fSuma(pA, pAc), frac(1, 1)) ? 'sí' : 'no', fIgual(fSuma(pA, pAc), frac(1, 1)) ? 'si' : 'no')]
           ]) +
-          nota('Un esdeveniment i el seu contrari <b>cobreixen tot</b> l\'espai mostral i <b>no se solapen</b> en res. ' +
+          nota('Un succés i el seu contrari <b>cobreixen tot</b> l\'espai mostral i <b>no se solapen</b> en res. ' +
                'Aquesta parella de propietats és la que farà funcionar el teorema de la probabilitat total.') +
           nota('El succés contrari apareix escrit de quatre formes diferents i convé reconèixer-les totes: ' +
                K('\\overline{A} = A^{c} = A\' = E - A') + '.');
@@ -1360,7 +1356,7 @@
 
   R.vennTipos = function (n) {
     shell(n,
-      'Els tipus d\'esdeveniments en un diagrama de Venn',
+      'Els tipus de successos en un diagrama de Venn',
       'El rectangle representa sempre l\'espai mostral ' + K('E') + ' i cada succés és una regió interior. ' +
       'Escriu ' + K('E') + ', ' + K('A') + ' i ' + K('B') + ' amb els elements separats per comes ' +
       '(per exemple ' + K('E') + ' = <code>1, 2, 3, 4, 5, 6</code>, ' + K('A') + ' = <code>1, 2, 3</code>, ' +
@@ -1368,8 +1364,8 @@
       'Els botons d\'escenari carreguen les quatre imatges clàssiques que convé tenir gravades.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '1, 2, 3, 4, 5, 6' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '1, 2, 3' },
-        { id: 'B', label: 'Success B', type: 'text', value: '2, 4, 6' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '1, 2, 3' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '2, 4, 6' },
         { id: 'reg', label: 'Regió que vols pintar', type: 'select',
           options: REGIONES.map(function (r) { return { value: r.value, label: r.label }; }), value: 'AB' },
         { id: 'nums', label: 'Escriu els elements dins de les regions', type: 'check', value: true },
@@ -1427,12 +1423,12 @@
           tabla(['Probabilitat', 'Valor exacte', 'Casos'], filasP) +
           ((incAB || incBA)
             ? nota('Lectura probabilística de la inclusió: si ' + (incAB ? K('A \\subset B') : K('B \\subset A')) +
-                   ', entonces ' + (incAB ? K('P(A) \\le P(B)') : K('P(B) \\le P(A)')) +
+                   ', aleshores ' + (incAB ? K('P(A) \\le P(B)') : K('P(B) \\le P(A)')) +
                    '. El succés més gran és «més fàcil».')
             : '') +
           nota('Canvia la regió pintada i observa quins elements queden dins. Les quatre imatges clàssiques són: ' +
                'un succés i el seu contrari, dos successos incompatibles, dos successos compatibles i la inclusió. ' +
-               'Interioritza ara que «E = rectangle» i «esdeveniment = regió interior» us estalviarà moltíssims errors després.');
+               'Interioritza ara que «E = rectangle» i «succés = regió interior» t\'estalviarà moltíssims errors després.');
       });
   };
 
@@ -1450,13 +1446,13 @@
       'L\'applet analitza totes les parelles i et diu si són compatibles, incompatibles, complementàries o si hi ha inclusió.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: '0, 1, 2, 3, 4, 5, 6, 7, 8, 9' },
-        { id: 'A', label: 'Succes A', type: 'text', value: '0, 1, 2, 3' },
-        { id: 'B', label: 'Success B', type: 'text', value: '0, 2, 4, 6, 8' },
-        { id: 'C', label: 'Succes C (opcional)', type: 'text', value: '6, 7, 8, 9' },
+        { id: 'A', label: 'Succés A', type: 'text', value: '0, 1, 2, 3' },
+        { id: 'B', label: 'Succés B', type: 'text', value: '0, 2, 4, 6, 8' },
+        { id: 'C', label: 'Succés C (opcional)', type: 'text', value: '6, 7, 8, 9' },
         { type: 'presets', list: [
           { label: 'Darrera xifra de la loteria', apply: function (c) {
             c.E.value = '0, 1, 2, 3, 4, 5, 6, 7, 8, 9'; c.A.value = '0, 1, 2, 3'; c.B.value = '0, 2, 4, 6, 8'; c.C.value = '6, 7, 8, 9'; } },
-          { label: 'Atès: A, B i C del llibre', apply: function (c) {
+          { label: 'Dau: A, B i C del llibre', apply: function (c) {
             c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '1, 2, 3'; c.B.value = '1, 3, 5'; c.C.value = '2, 4, 6'; } },
           { label: 'Complementaris: parell i senar', apply: function (c) {
             c.E.value = '1, 2, 3, 4, 5, 6'; c.A.value = '2, 4, 6'; c.B.value = '1, 3, 5'; c.C.value = ''; } },
@@ -1469,7 +1465,7 @@
         var A = leeSuceso(v.A, E, 'El succés A');
         var B = leeSuceso(v.B, E, 'El succés B');
         var Cs = String(v.C || '').trim() ? leeSuceso(v.C, E, 'El succés C') : null;
-        if (!A.length && !B.length) throw Error('Escriu almenys un esdeveniment amb elements. Exemple d\'A: 1, 2, 3');
+        if (!A.length && !B.length) throw Error('Escriu almenys un succés amb elements. Exemple d\'A: 1, 2, 3');
 
         var sucesos = [['A', A], ['B', B]];
         if (Cs) sucesos.push(['C', Cs]);
@@ -1486,7 +1482,7 @@
           var compl = disj && igual(union, E);
           var inc = subset(X[1], Y[1]) ? X[0] + ' ⊂ ' + Y[0]
                   : subset(Y[1], X[1]) ? Y[0] + ' ⊂ ' + X[0] : '—';
-          var etiqueta = compl ? insignia('complementarios', 'si')
+          var etiqueta = compl ? insignia('complementaris', 'si')
             : disj ? insignia('incompatibles', 'avi') : insignia('compatibles', 'info');
           return [X[0] + ' i ' + Y[0], K(setTex(inter, E)), K(setTex(union, E)), etiqueta, inc];
         });
@@ -1501,7 +1497,7 @@
           n: Cs ? 3 : 2, pinta: [], A: A, B: B, C: Cs || [], E: E,
           nombres: ['A', 'B', 'C'],
           cap: 'Cada element d\'E apareix escrit a la regió que li correspon.',
-          label: 'Diagrama de Venn amb els esdeveniments definits'
+          label: 'Diagrama de Venn amb els successos definits'
         });
 
         var comentarios = [];
@@ -1518,12 +1514,12 @@
         });
 
         return fig +
-          tabla(['Succes', 'Conjunt', 'Cardinal', 'Tipus', 'Probabilitat', 'Contrari'], filasTipo) +
-          tabla(['Parella', 'Intersecació', 'Unió', 'Relació', 'Inclusió'], filas) +
+          tabla(['Succés', 'Conjunt', 'Cardinal', 'Tipus', 'Probabilitat', 'Contrari'], filasTipo) +
+          tabla(['Parella', 'Intersecció', 'Unió', 'Relació', 'Inclusió'], filas) +
           nota('<ul><li>' + comentarios.join('</li><li>') + '</li></ul>') +
           nota('<b>Incompatible i complementari no són el mateix.</b> En llançar un dau, ' + K('A = \\{1,3\\}') + ' i ' +
                K('B = \\{2\\}') + ' són incompatibles, però no complementaris, perquè ' + K('A \\cup B = \\{1,2,3\\} \\ne E') + '. ' +
-               'Complementari és un cas particular, més fort, d\'incomptable.') +
+               'Complementari és un cas particular, més fort, d\'incompatible.') +
           nota('<b>I ull amb una altra confusió, la més cara del tema.</b> Incompatible no significa independent: ' +
                'incompatible és una propietat de <b>conjunts</b> (no se solapen), mentre que independent serà una propietat ' +
                'de <b>probabilitats</b>. De fet, si A i B són incompatibles i ocorre A, saps amb certesa que B no ha ocorregut: ' +
@@ -1537,18 +1533,18 @@
   R.partesE = function (n) {
     shell(n,
       'Espai de successos: per què són 2 elevat a n',
-      'El conjunt de <b>tots</b> els esdeveniments d\'un experiment s\'anomena espai d\'esdeveniments i s\'escriu ' + K('\\mathcal{P}(E)') + '. ' +
+      'El conjunt de <b>tots</b> els successos d\'un experiment s\'anomena espai de successos i s\'escriu ' + K('\\mathcal{P}(E)') + '. ' +
       'Escriu l\'espai mostral amb els elements separats per comes, per exemple <code>C, X</code> o <code>1, 2, 3, 4, 5, 6</code>. ' +
       'L\'applet llista tots els subconjunts agrupats per grandària i comprova el recompte amb els nombres combinatoris. ' +
       'Amb més de 10 elements ja no es llisten: només s\'expliquen.',
       [
         { id: 'E', label: 'Espai mostral E', type: 'text', value: 'C, X' },
         { id: 'ver', label: 'Mostra la llista completa de subconjunts', type: 'check', value: true },
-        { id: 'tam', label: 'Destaca els esdeveniments amb aquest nombre d\'elements (-1 = ninguno)', type: 'number', value: -1, min: -1, max: 12 },
+        { id: 'tam', label: 'Destaca els successos amb aquest nombre d\'elements (-1 = cap)', type: 'number', value: -1, min: -1, max: 12 },
         { type: 'presets', list: [
           { label: 'Moneda (n = 2)', apply: function (c) { c.E.value = 'C, X'; } },
           { label: 'Dau (n = 6)', apply: function (c) { c.E.value = '1, 2, 3, 4, 5, 6'; } },
-          { label: 'Fruteria (n = 4)', apply: function (c) { c.E.value = 'N, M, P, C'; } },
+          { label: 'Fruiteria (n = 4)', apply: function (c) { c.E.value = 'N, M, P, C'; } },
           { label: 'Cinc colors (n = 5)', apply: function (c) { c.E.value = 'vermell, blau, verd, blanc, negre'; } },
           { label: 'Darrera xifra (n = 10)', apply: function (c) { c.E.value = '0, 1, 2, 3, 4, 5, 6, 7, 8, 9'; c.ver.value = false; } }
         ] }
@@ -1599,8 +1595,8 @@
           listado +
           nota('<b>Per què surt ' + K('2^n') + '.</b> Per a construir un subconjunt recorrem els ' + nE +
                ' elements i prenem per cadascun una decisió binària: «ho fico» o «no ho fico». ' +
-               'Son ' + nE + ' decisions independents amb 2 opcions cadascuna, així que per la regla del producte surten ' +
-               K('2^{' + nE + '}') + ' subconjunts. I no oblides que entre ells estan sempre ' + K('\\varnothing') +
+               'Són ' + nE + ' decisions independents amb 2 opcions cadascuna, així que per la regla del producte surten ' +
+               K('2^{' + nE + '}') + ' subconjunts. I no oblidis que entre ells estan sempre ' + K('\\varnothing') +
                ' i el propi ' + K('E') + '.') +
           nota('Comprovació amb combinatòria: ' + KD('\\sum_{k=0}^{' + nE + '} \\dbinom{' + nE + '}{k} = ' +
                sumaTex.join(' + ') + ' = ' + bigTxt(suma) + ' = 2^{' + nE + '}')) +
@@ -1613,25 +1609,25 @@
      16) trampaElemental — el tipo no depende de la redacción (4.3.5)
      ================================================================== */
   var TRAMPAS = [
-    { txt: 'Surt d\'un 2', E: '1, 2, 3, 4, 5, 6', A: '2',
+    { txt: 'Surt un 2', E: '1, 2, 3, 4, 5, 6', A: '2',
       m: 'Un únic element: elemental. Aquí no hi ha parany.' },
     { txt: 'Surt múltiple de 5', E: '1, 2, 3, 4, 5, 6', A: '5',
       m: 'Sona compost perquè la frase és elaborada, però en aquest espai mostral només hi ha un múltiple de 5. El conjunt té un únic element: és elemental.' },
-    { txt: 'Surt del nombre primer', E: '1, 2, 3, 4, 5, 6', A: '2, 3, 5',
+    { txt: 'Surt nombre primer', E: '1, 2, 3, 4, 5, 6', A: '2, 3, 5',
       m: 'Tres elements: compost.' },
-    { txt: 'Surt de senar', E: '1, 2, 3, 4, 5, 6', A: '1, 3, 5',
+    { txt: 'Surt senar', E: '1, 2, 3, 4, 5, 6', A: '1, 3, 5',
       m: 'Tres elements: compost.' },
-    { txt: 'Surt de parell i senar alhora', E: '1, 2, 3, 4, 5, 6', A: '',
+    { txt: 'Surt parell i senar alhora', E: '1, 2, 3, 4, 5, 6', A: '',
       m: 'Cap nombre és parell i senar al mateix temps: el conjunt és buit i el succés és impossible.' },
     { txt: 'Que no surti un 7', E: '1, 2, 3, 4, 5, 6', A: '1, 2, 3, 4, 5, 6',
       m: 'En un dau mai surt un 7, així que la condició la compleixen els sis resultats: és el succés segur.' },
-    { txt: 'Surt del número d\'una xifra', E: '1, 2, 3, 4, 5, 6', A: '1, 2, 3, 4, 5, 6',
+    { txt: 'Surt un número d\'una xifra', E: '1, 2, 3, 4, 5, 6', A: '1, 2, 3, 4, 5, 6',
       m: 'Tots els resultats tenen una xifra: és el succés segur disfressat de frase complicada.' },
     { txt: 'Surt major que 4', E: '1, 2, 3, 4, 5, 6', A: '5, 6',
-      m: 'Dos elements: compost. Cura amb «major que», que no inclou el 4.' },
-    { txt: 'Surt d\'un nombre més gran o igual que 6', E: '1, 2, 3, 4, 5, 6', A: '6',
-      m: 'Només el 6 compleix la condició: elemental, malgrat el llarga que és la frase.' },
-    { txt: 'Surt de la cara', E: 'C, X', A: 'C',
+      m: 'Dos elements: compost. Compte amb «major que», que no inclou el 4.' },
+    { txt: 'Surt un nombre més gran o igual que 6', E: '1, 2, 3, 4, 5, 6', A: '6',
+      m: 'Només el 6 compleix la condició: elemental, malgrat la llargada de la frase.' },
+    { txt: 'Surt cara', E: 'C, X', A: 'C',
       m: 'Amb la moneda, «sortir cara» és elemental: l\'espai mostral només té dos elements.' },
     { txt: 'L\'última xifra del premi és parell', E: '0, 1, 2, 3, 4, 5, 6, 7, 8, 9', A: '0, 2, 4, 6, 8',
       m: 'Cinc elements: compost.' },
@@ -1642,22 +1638,22 @@
   R.trampaElemental = function (n) {
     shell(n,
       'El parany del succés elemental',
-      'Trieu un enunciat, escriviu <b>tu</b> el conjunt que li correspon (elements separats per comes, ' +
-      'per exemple <code>2, 4, 6</code>; deixa la casella buida si creus que és el succés impossible) i vaig donar de quin tipus és. ' +
+      'Tria un enunciat, escriu <b>tu</b> el conjunt que li correspon (elements separats per comes, ' +
+      'per exemple <code>2, 4, 6</code>; deixa la casella buida si creus que és el succés impossible) i digues de quin tipus és. ' +
       'La regla d\'or: <b>tradueix sempre la frase a un conjunt abans de classificar</b>, perquè el tipus no depèn de com ' +
       'estigui redactat l\'enunciat, sinó de quants elements de ' + K('E') + ' contiene.',
       [
         { id: 'idx', label: 'Enunciat', type: 'select',
           options: TRAMPAS.map(function (t, i) { return { value: String(i), label: t.txt }; }), value: '1' },
-        { id: 'resp', label: 'El vostre conjunt (vacío = esdeveniment impossible)', type: 'text', value: '', placeholder: '5' },
+        { id: 'resp', label: 'El teu conjunt (buit = succés impossible)', type: 'text', value: '', placeholder: '5' },
         { id: 'tipo', label: 'Tu creus que és...', type: 'select', options: [
           { value: 'elemental', label: 'Elemental' }, { value: 'compuesto', label: 'Compost' },
-          { value: 'seguro', label: 'Assegurança' }, { value: 'imposible', label: 'Impossible' }
+          { value: 'seguro', label: 'Segur' }, { value: 'imposible', label: 'Impossible' }
         ], value: 'compuesto' },
         { type: 'presets', list: [
           { label: 'Surt múltiple de 5', apply: function (c) { c.idx.value = '1'; c.resp.value = ''; } },
-          { label: 'Surt del número d\'una xifra', apply: function (c) { c.idx.value = '6'; c.resp.value = ''; } },
-          { label: 'Surt del parell i senar', apply: function (c) { c.idx.value = '4'; c.resp.value = ''; } },
+          { label: 'Surt un número d\'una xifra', apply: function (c) { c.idx.value = '6'; c.resp.value = ''; } },
+          { label: 'Surt parell i senar', apply: function (c) { c.idx.value = '4'; c.resp.value = ''; } },
           { label: 'Darrera xifra major que 8', apply: function (c) { c.idx.value = '11'; c.resp.value = ''; } }
         ] }
       ],
@@ -1666,7 +1662,7 @@
         var E = leeE(t.E, 20, 'L\'espai mostral E');
         var correcto = t.A ? leeSuceso(t.A, E, 'La solució') : [];
         var tipoOk = clasificaSuceso(correcto, E);
-        var tuyo = leeSuceso(v.resp, E, 'El vostre conjunt');
+        var tuyo = leeSuceso(v.resp, E, 'El teu conjunt');
         var vacio = !String(v.resp || '').trim();
 
         var conjOk = igual(tuyo, correcto);
@@ -1674,31 +1670,31 @@
         var pA = laplace(correcto, E);
 
         var descomposicion = correcto.length > 1
-          ? nota('Tot esdeveniment compost es pot escriure com a unió dels seus successos elementals: ' +
+          ? nota('Tot succés compost es pot escriure com a unió dels seus successos elementals: ' +
                  KD(setTex(correcto, E) + ' = ' + correcto.map(function (x) { return '\\{' + esc(x) + '\\}'; }).join(' \\cup ')) +
                  'Aquesta descomposició és la que permetrà sumar probabilitats de successos elementals.')
           : '';
 
         var aunSinResponder = (vacio && correcto.length)
-          ? nota('Has deixat la casella buida, així que l\'applet interpreta que proposem el succés impossible.')
+          ? nota('Has deixat la casella buida, així que l\'applet interpreta que proposes el succés impossible.')
           : '';
 
         return tarjeta('Enunciat', '<p>Experiment amb ' + K('E = ' + setTex(E, E)) + '.</p><p><b>«' + esc(t.txt) + '»</b></p>') +
           aunSinResponder +
           (conjOk
             ? bien('Conjunt correcte: ' + K(setTex(correcto, E)) + '.')
-            : aviso('El vostre conjunt és ' + K(setTex(tuyo, E)) + ', però el correcte ' + K(setTex(correcto, E)) + '.')) +
+            : aviso('El teu conjunt és ' + K(setTex(tuyo, E)) + ', però el correcte ' + K(setTex(correcto, E)) + '.')) +
           (tipoAcierto
             ? bien('Tipus correcte: <b>' + NOMBRE_TIPO[tipoOk].toLowerCase() + '</b>.')
             : aviso('El tipus no és aquest: amb ' + correcto.length + (correcto.length === 1 ? ' element' : ' elements') +
-                    ' de els ' + E.length + ' de ' + K('E') + ', el succés és <b>' + NOMBRE_TIPO[tipoOk].toLowerCase() + '</b>.')) +
+                    ' dels ' + E.length + ' de ' + K('E') + ', el succés és <b>' + NOMBRE_TIPO[tipoOk].toLowerCase() + '</b>.')) +
           kvs([['Conjunt correcte', setTxt(correcto, E)],
                ['Nombre d\'elements', correcto.length],
                ['Tipus', NOMBRE_TIPO[tipoOk]],
                ['Probabilitat', fracTxt(pA)]]) +
           nota('<b>Per què.</b> ' + t.m) +
           descomposicion +
-          nota('Conclusió: el tipus d\'un esdeveniment <b>no</b> depèn de la redacció, sinó de quants elements de ' + K('E') +
+          nota('Conclusió: el tipus d\'un succés <b>no</b> depèn de la redacció, sinó de quants elements de ' + K('E') +
                ' conté. Frases llargues poden amagar successos elementals, i frases senzilles poden amagar el succés segur.');
       });
   };
@@ -1709,14 +1705,13 @@
   /* Redacción natural del enunciado en los experimentos de monedas:
      «Salen al menos 2 caras», «No sale ninguna cara». */
   function fraseMonedas(cond, k) {
-    if (cond.value === 'ningu') return 'No surt cap cara';
-    if (cond.value === 'exact' && k === 0) return 'No surt cap cara';
-    return 'Salen ' + cond.label + ' ' + k + (k === 1 ? ' cara' : ' cares');
+    if (cond.value === 'ningu' || (cond.value === 'exact' && k === 0)) return 'No surt cap cara';
+    return (k === 1 ? 'Surt ' : 'Surten ') + cond.label + ' ' + k + (k === 1 ? ' cara' : ' cares');
   }
 
   var EXPS_TRAD = {
     monedas3: {
-      lab: 'Llança tres monedes (es compten les cares)',
+      lab: 'Llançar tres monedes (es compten les cares)',
       frase: fraseMonedas,
       construye: function () {
         var listas = [['C', 'X'], ['C', 'X'], ['C', 'X']];
@@ -1729,7 +1724,7 @@
       max: 3
     },
     monedas4: {
-      lab: 'Llança quatre monedes (es compten les cares)',
+      lab: 'Llançar quatre monedes (es compten les cares)',
       frase: fraseMonedas,
       construye: function () {
         var listas = [['C', 'X'], ['C', 'X'], ['C', 'X'], ['C', 'X']];
@@ -1742,10 +1737,10 @@
       max: 4
     },
     dado: {
-      lab: 'Llança un dau (es mira el nombre)',
+      lab: 'Llançar un dau (es mira el nombre)',
       frase: function (cond, k) {
-        if (cond.value === 'ningu') return 'Surt d\'un zero (impossible en el dau)';
-        return 'Surt d\'un nombre ' + cond.rel + ' ' + k;
+        if (cond.value === 'ningu') return 'Surt un zero (impossible en el dau)';
+        return 'Surt un nombre ' + cond.rel + ' ' + k;
       },
       construye: function () {
         var L = [];
@@ -1770,22 +1765,22 @@
   };
 
   var CONDICIONES = [
-    { value: 'exact', label: 'exactamente', rel: 'igual a', test: function (x, k) { return x === k; }, tex: 'x = k' },
+    { value: 'exact', label: 'exactament', rel: 'igual a', test: function (x, k) { return x === k; }, tex: 'x = k' },
     { value: 'menos', label: 'almenys', rel: 'major o igual que', test: function (x, k) { return x >= k; }, tex: 'x \\ge k' },
     { value: 'maxim', label: 'com a màxim', rel: 'menor o igual que', test: function (x, k) { return x <= k; }, tex: 'x \\le k' },
     { value: 'mas', label: 'més de', rel: 'major que', test: function (x, k) { return x > k; }, tex: 'x > k' },
     { value: 'menor', label: 'menys de', rel: 'menor que', test: function (x, k) { return x < k; }, tex: 'x < k' },
-    { value: 'ningu', label: 'ninguna', rel: 'igual a', test: function (x) { return x === 0; }, tex: 'x = 0' }
+    { value: 'ningu', label: 'cap', rel: 'igual a', test: function (x) { return x === 0; }, tex: 'x = 0' }
   ];
 
   R.traductor = function (n) {
     shell(n,
       'Del llenguatge natural al llenguatge de conjunts',
-      'Els problemes d\'examen estan redactats en castellà, però es resolen en teoria de conjunts. ' +
+      'Els problemes d\'examen estan redactats en llenguatge corrent, però es resolen en teoria de conjunts. ' +
       'Tria l\'experiment i construeix l\'enunciat amb el desplegable de la condició i el nombre. ' +
       'Per exemple, «almenys» + <code>1</code> en l\'experiment de tres monedes produeix l\'enunciat ' +
-      '«Surt almenys una cara». Escriu primer quants elements crees que tindrà l\'esdeveniment ' +
-      '(en la casella «el teva recompte», per exemple <code>7</code>) i després compara amb la resposta de l\'applet.',
+      '«Surt almenys una cara». Escriu primer quants elements crees que tindrà el succés ' +
+      '(en la casella «el teu recompte», per exemple <code>7</code>) i després compara amb la resposta de l\'applet.',
       [
         { id: 'exp', label: 'Experiment', type: 'select',
           options: Object.keys(EXPS_TRAD).map(function (k2) { return { value: k2, label: EXPS_TRAD[k2].lab }; }),
@@ -1800,7 +1795,7 @@
           { label: 'Exactament dues cares', apply: function (c) { c.exp.value = 'monedas3'; c.cond.value = 'exact'; c.k.value = 2; } },
           { label: 'Com a màxim dues cares', apply: function (c) { c.exp.value = 'monedas3'; c.cond.value = 'maxim'; c.k.value = 2; } },
           { label: 'Més de tres cares (impossible)', apply: function (c) { c.exp.value = 'monedas3'; c.cond.value = 'mas'; c.k.value = 3; } },
-          { label: 'Donat: almenys un 5', apply: function (c) { c.exp.value = 'dado'; c.cond.value = 'menos'; c.k.value = 5; } },
+          { label: 'Dau: almenys un 5', apply: function (c) { c.exp.value = 'dado'; c.cond.value = 'menos'; c.k.value = 5; } },
           { label: 'Loteria: xifra menor que 4', apply: function (c) { c.exp.value = 'loteria'; c.cond.value = 'menor'; c.k.value = 4; } }
         ] }
       ],
@@ -1810,7 +1805,7 @@
         var E = datos.map(function (d) { return d.lab; });
         var cond = CONDICIONES.filter(function (c) { return c.value === v.cond; })[0] || CONDICIONES[0];
         var k = entero(v.k, 0, 9, 'El nombre k de l\'enunciat');
-        var guess = entero(v.guess, 0, 64, 'El vostre recompte');
+        var guess = entero(v.guess, 0, 64, 'El teu recompte');
 
         var A = datos.filter(function (d) { return cond.test(d.val, k); }).map(function (d) { return d.lab; });
         var Ac = Co(E, A);
@@ -1826,7 +1821,7 @@
               var esActual = c.value === cond.value && (kk === k || (c.value === 'ningu' && k === 0));
               filas.push({
                 celdas: [exp.frase(c, kk),
-                         B.length > 12 ? '(' + B.length + ' resultados)' : setTxt(B, E),
+                         B.length > 12 ? '(' + B.length + ' resultats)' : setTxt(B, E),
                          String(B.length),
                          K(fracTex(laplace(B, E)))],
                 clase: esActual ? 'ap-hi' : ''
@@ -1838,11 +1833,11 @@
         /* Con recuento 0 (valor inicial) entendemos que el alumno todavía no
            ha apostado, salvo que el suceso sea de verdad vacío. */
         var comparacion = (guess === 0 && A.length > 0)
-          ? nota('Escriu el vostre recompte a la casella «El teva recompte» abans de mirar el resultat: la comparació apareixerà aquí.')
+          ? nota('Escriu el teu recompte a la casella «El teu recompte» abans de mirar el resultat: la comparació apareixerà aquí.')
           : guess === A.length
-          ? bien('El vostre recompte coincideix: el succés té <b>' + A.length + '</b> elemento' + (A.length === 1 ? '' : 's') + '.')
-          : aviso('El vostre recompte era ' + guess + ', però el succés té <b>' + A.length + '</b> elemento' +
-                  (A.length === 1 ? '' : 's') + '. Compte les fitxes ressaltades per a veure on s\'ha escapat.');
+          ? bien('El teu recompte coincideix: el succés té <b>' + A.length + '</b> element' + (A.length === 1 ? '' : 's') + '.')
+          : aviso('El teu recompte era ' + guess + ', però el succés té <b>' + A.length + '</b> element' +
+                  (A.length === 1 ? '' : 's') + '. Compta les fitxes ressaltades per a veure on s\'ha escapat.');
 
         var consejo = (cond.value === 'menos' || cond.value === 'maxim' || cond.value === 'mas' || cond.value === 'menor')
           ? nota('<b>Regla d\'or.</b> Les expressions «almenys» i «com a màxim» són gairebé sempre una invitació a treballar amb el ' +
@@ -1853,18 +1848,18 @@
                  'Probablement és la fórmula que més exercicis resol per si sola.')
           : '';
 
-        return tarjeta('Enunciat en castellà', '<p><b>«' + esc(enunciado) + '»</b></p>') +
+        return tarjeta('Enunciat en llenguatge corrent', '<p><b>«' + esc(enunciado) + '»</b></p>') +
           fichas(E.map(function (x) { return x; }), 'ap-in') +
           fichas(A, 'ap-in2') +
           KD('E = ' + (E.length > 12 ? '\\{\\ldots\\},\\ |E| = ' + E.length : setTex(E, E)) +
              ' \\qquad A = ' + (A.length > 12 ? '\\{\\ldots\\}' : setTex(A, E))) +
           comparacion +
-          kvs([['Condició matemàtica', cond.tex.replace('k', String(k))],
-               ['Elements de A', A.length + ' de ' + E.length],
+          kvs([['Condició matemàtica', K(cond.tex.replace('k', String(k)))],
+               ['Elements d\'A', A.length + ' de ' + E.length],
                ['P(A)', fracTxt(pA)],
-               ['Contrari', setTxt(Ac, E).length > 40 ? '(' + Ac.length + ' resultados)' : setTxt(Ac, E)],
-               ['P(contrario)', fracTxt(pAc)]]) +
-          (v.tablaCompleta ? tabla(['Enunciat en castellà', 'Subcés com a conjunt', 'Nombre d\'elements', 'Probabilitat'], filas) : '') +
+               ['Contrari', setTxt(Ac, E).length > 40 ? '(' + Ac.length + ' resultats)' : setTxt(Ac, E)],
+               ['P(contrari)', fracTxt(pAc)]]) +
+          (v.tablaCompleta ? tabla(['Enunciat en llenguatge corrent', 'Succés com a conjunt', 'Nombre d\'elements', 'Probabilitat'], filas) : '') +
           consejo +
           (A.length === 0 ? aviso('Aquest enunciat descriu el <b>succés impossible</b>: cap resultat el compleix, així que ' +
             K('A = \\varnothing') + ' i ' + K('P(A) = 0') + '.') : '') +

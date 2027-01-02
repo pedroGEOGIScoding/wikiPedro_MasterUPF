@@ -300,8 +300,9 @@
         var L = letras(v.pal);
         if (L.length > 9) throw Error('Usa como mucho 9 letras para que el applet pueda enumerar y comprobar.');
         var nn = L.length;
-        var VOC = 'AEIOUÁÉÍÓÚ';
+        var VOC = 'AEIOUÀÁÈÉÍÏÒÓÚÜ';
         var cond = v.cond;
+        if (cond === 'juntas' && nn < 2) throw Error('Para esta condición la palabra necesita al menos 2 letras.');
 
         var todas = S.anagramas(L, 400000);
         var total = todas.lista.length;
@@ -745,8 +746,12 @@
           var suma = [];
           for (var i = nn - 1; i >= 1; i--) suma.push(i);
           var sumaTex = suma.length <= 10 ? suma.join(' + ') : suma.slice(0, 6).join(' + ') + ' + \\cdots + 1';
-          camino2 = '<b>Camino 2 · contando por turnos.</b> La primera persona saluda a ' + (nn - 1) + '; la segunda ya ha saludado a la primera, ' +
-            'así que le quedan ' + (nn - 2) + ' nuevas; la tercera ' + (nn - 3) + '… hasta la penúltima, que saluda a 1:' +
+          var turnos = {
+            comite: 'La primera persona puede formar comité con cada una de las otras ' + (nn - 1) + '; la segunda (sin repetir a la primera), con ' + (nn - 2) + ' nuevas; la tercera con ' + (nn - 3) + '… hasta la penúltima, que solo puede formar 1:',
+            apreton: 'La primera persona saluda a ' + (nn - 1) + '; la segunda ya ha saludado a la primera, así que le quedan ' + (nn - 2) + ' nuevas; la tercera ' + (nn - 3) + '… hasta la penúltima, que saluda a 1:',
+            partidos: 'El primer equipo juega ' + (nn - 1) + ' partidos; del segundo, sin contar el que juega contra el primero, quedan ' + (nn - 2) + ' nuevos; del tercero ' + (nn - 3) + '… hasta el penúltimo, que aporta 1:',
+          };
+          camino2 = '<b>Camino 2 · contando por turnos.</b> ' + turnos[pb] +
             KD(sumaTex + ' = ' + bigTex(val));
           extra = 'Los dos caminos coinciden, y de paso hemos demostrado una identidad conocida: ' +
             KD('1 + 2 + \\cdots + (n-1) = \\dfrac{n(n-1)}{2} = \\dbinom{n}{2}');
@@ -1083,6 +1088,7 @@
           return { c: c, lit: m2[2] || '' };
         }
         var pa = parte(A), pb = parte(B);
+        [pa, pb].forEach(function (t) { if (t.c !== null && !(Math.abs(t.c) <= 20)) throw Error('Usa coeficientes entre -20 y 20 (por ejemplo 2x o -3) para que el desarrollo sea legible.'); });
         var numerico = pa.c !== null && pb.c !== null;
 
         function pot(base, e) {
@@ -1337,9 +1343,9 @@
      33) errores — el detector de errores frecuentes
      ================================================================== */
   var ERRORES = [
-    { t: 'Un alumno calcula $C_{8,3}$ así: $\\dfrac{8!}{3!} = 6\\,720$.',
-      mal: 'Ha olvidado el $(n-m)!$ del denominador. Eso que ha calculado es $V_{8,3}$, no $C_{8,3}$.',
-      bien: 'C_{8,3} = \\dfrac{8!}{3!\\,5!} = 56',
+    { t: 'Un alumno calcula $C_{8,3}$ así: $\\dfrac{8!}{5!} = 336$.',
+      mal: 'Ha olvidado el $m! = 3!$ del denominador. Eso que ha calculado es $V_{8,3}$, no $C_{8,3}$.',
+      bien: 'C_{8,3} = \\dfrac{8!}{3!\\,5!} = \\dfrac{336}{3!} = 56',
       leccion: 'En las combinaciones el denominador tiene DOS factoriales: $m!$ y $(n-m)!$.' },
     { t: 'Para colocar 5 personas en un banco de 5 plazas, un alumno escribe $V_{5,5}$ y se atasca porque le sale $\\dfrac{5!}{0!}$ y cree que no se puede.',
       mal: 'Piensa que $0!$ no está definido o que vale 0, lo que daría una división entre cero.',
@@ -1357,9 +1363,9 @@
       mal: 'Ha sumado, pero las dos elecciones se hacen las dos, encadenadas. La conjunción del enunciado es «y», no «o».',
       bien: '4 \\cdot 5 = 20',
       leccion: 'Etapas encadenadas («y») → multiplicar. Casos excluyentes («o») → sumar.' },
-    { t: 'Para calcular $\\dfrac{49!}{43!}$, un alumno intenta hacer $49!$ con la calculadora y le da error.',
-      mal: 'Ha querido desarrollar factoriales enormes en lugar de simplificar. $49!$ tiene 63 cifras.',
-      bien: '\\dfrac{49!}{43!} = 49 \\cdot 48 \\cdot 47 \\cdot 46 \\cdot 45 \\cdot 44 = 10\\,068\\,347\\,520',
+    { t: 'Para calcular $\\dfrac{72!}{66!}$, un alumno intenta hacer $72!$ con la calculadora y le da error.',
+      mal: 'Ha querido desarrollar factoriales enormes en lugar de simplificar. $72!$ tiene 104 cifras.',
+      bien: '\\dfrac{72!}{66!} = 72 \\cdot 71 \\cdot 70 \\cdot 69 \\cdot 68 \\cdot 67 = 112\\,492\\,013\\,760',
       leccion: 'En un cociente de factoriales, cancela SIEMPRE antes de calcular. Nunca desarrolles el factorial entero.' },
     { t: 'Se pregunta cuántos códigos de 4 cifras contienen al menos un 7. Un alumno responde $4 \\cdot 10^{3} = 4\\,000$.',
       mal: 'Ha elegido la posición del 7 y ha rellenado el resto libremente, pero así los códigos con dos o más sietes se cuentan varias veces.',
@@ -1443,8 +1449,8 @@
       r: function () { return S.PC(5); }, f: 'PC_{5}=(5-1)!=4!', p: 'No hay silla de referencia: se divide entre 5.' },
     { e: '¿Cuántas ordenaciones distintas de las letras de CASA existen?',
       r: function () { return S.PR([2, 1, 1]); }, f: 'P_{4}^{2}=\\dfrac{4!}{2!}', p: 'Las dos A son indistinguibles.' },
-    { e: '¿Cuántas palabras distintas, con o sin sentido, se pueden formar con las letras de MATEMATICAS?',
-      r: function () { return S.PR([3, 2, 2, 1, 1, 1, 1]); }, f: 'P_{11}^{3,2,2}=\\dfrac{11!}{3!\\,2!\\,2!}', p: 'Tres A, dos M y dos T.' },
+    { e: '¿Cuántas palabras distintas, con o sin sentido, se pueden formar con las letras de MATEMÁTICAS?',
+      r: function () { return S.PR([3, 2, 2, 1, 1, 1, 1]); }, f: 'P_{11}^{3,2,2}=\\dfrac{11!}{3!\\,2!\\,2!}', p: 'Tres A (la Á cuenta como A), dos M y dos T.' },
     { e: 'Se lanzan 5 monedas iguales y salen 3 caras y 2 cruces. ¿De cuántas formas puede haber ocurrido?',
       r: function () { return S.PR([3, 2]); }, f: 'P_{5}^{3,2}=\\dfrac{5!}{3!\\,2!}', p: 'Permutación con repetición, o C(5,3): es lo mismo.' },
     { e: 'Con las letras de MIQUEL, ¿cuántos grupos de 4 letras distintas se pueden elegir, sin importar el orden?',
