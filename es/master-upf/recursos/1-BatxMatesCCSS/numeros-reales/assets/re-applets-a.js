@@ -866,7 +866,7 @@
           fig +
           S.tabla(['Amplitud', 'Intervalo de extremos racionales', 'Longitud', ''], filas) +
           S.paso(1, 'Cada cifra decimal que se añade divide el intervalo anterior en $10$ partes y elige una: los intervalos quedan <b>encajados</b>, cada uno dentro del anterior.', 'ap-paso-clave') +
-          S.paso(2, 'Las longitudes $1, 0{,}1, 0{,}01, 0{,}001, \\ldots$ tienden a $0$, así que solo queda un punto dentro de todos ellos. Ese punto es el número.') +
+          S.paso(2, 'Las longitudes $1;\\ 0{,}1;\\ 0{,}01;\\ 0{,}001;\\ \\ldots$ tienden a $0$, así que solo queda un punto dentro de todos ellos. Ese punto es el número.') +
           S.paso(3, 'La <b>completitud</b> de $\\mathbb{R}$ dice exactamente esto: toda sucesión de intervalos cerrados y encajados cuya amplitud tiende a cero determina un único número real. ' +
             'En $\\mathbb{Q}$ esto falla: los intervalos $[1{,}4;\\,1{,}5]$, $[1{,}41;\\,1{,}42]$, … no encierran ningún racional común, porque el punto que buscan es $\\sqrt{2}$.') +
           '<div class="mx-info">Por eso se dice que $\\mathbb{Q}$ tiene «agujeros» y que $\\mathbb{R}$ no: los reales llenan la recta por completo, sin dejar ni un hueco.</div>';

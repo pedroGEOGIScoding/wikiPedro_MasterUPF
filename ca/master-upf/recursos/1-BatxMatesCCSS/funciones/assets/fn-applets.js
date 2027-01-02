@@ -670,8 +670,12 @@
       if (!L.length) {
         h += warnStep(key('Domini: ') + 'no es troba cap valor entre ' + T('-200') + ' i ' + T('200') + ' per al qual existeixi.');
       } else {
-        h += step(key('Domini: ') + T('\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })));
-        if (seCorta()) {
+        /* si solo se conoce lo que hay dentro de la ventana, no se escribe «Dom f =» sino la intersección */
+        var parcial = seCorta();
+        h += step(key('Domini: ') + T(parcial
+          ? '\\mathrm{Dom}\\,f\\cap\\left[' + nt(-lim) + ',\\ ' + nt(lim) + '\\right]=' + texTramos(L)
+          : '\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })));
+        if (parcial) {
           h += warnStep('Fora de la finestra el domini es torna a interrompre (per exemple, perquè es repeteix periòdicament): aquí només apareixen els intervals entre ' +
             T(nt(-lim)) + ' i ' + T(nt(lim)) + '.');
         }

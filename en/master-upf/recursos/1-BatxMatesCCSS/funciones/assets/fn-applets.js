@@ -670,8 +670,12 @@
       if (!L.length) {
         h += warnStep(key('Domain: ') + 'no value was found between ' + T('-200') + ' and ' + T('200') + ' for which it exists.');
       } else {
-        h += step(key('Domain: ') + T('\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })));
-        if (seCorta()) {
+        /* si solo se conoce lo que hay dentro de la ventana, no se escribe «Dom f =» sino la intersección */
+        var parcial = seCorta();
+        h += step(key('Domain: ') + T(parcial
+          ? '\\mathrm{Dom}\\,f\\cap\\left[' + nt(-lim) + ',\\ ' + nt(lim) + '\\right]=' + texTramos(L)
+          : '\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })));
+        if (parcial) {
           h += warnStep('Outside the window the domain is interrupted again (for example, because it repeats periodically): the only intervals shown here are those between ' +
             T(nt(-lim)) + ' and ' + T(nt(lim)) + '.');
         }

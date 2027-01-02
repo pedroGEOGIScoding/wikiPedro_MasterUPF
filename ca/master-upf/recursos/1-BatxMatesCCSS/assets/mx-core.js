@@ -24,10 +24,34 @@
      castellano sen, tg, arcsen, arctg · catalán sin, tg, arctg · inglés sin, tan, arctan. */
   var NOTA = LANG === 'en' ? [] : [[/\\arctan(?![a-zA-Z])/g, '\\operatorname{arctg}'], [/\\tan(?![a-zA-Z])/g, '\\operatorname{tg}']];
   if (LANG === 'es') NOTA.push([/\\arcsin(?![a-zA-Z])/g, '\\operatorname{arcsen}'], [/\\sin(?![a-zA-Z])/g, '\\operatorname{sen}']);
+  /* Con coma decimal, los extremos de los intervalos y las coordenadas se separan con «;»,
+     como en 2.º de Bachillerato: (2,5; −0,25) y no (2,5, −0,25). Solo cambian las comas
+     que están entre paréntesis, corchetes o llaves de un conjunto, y solo si allí hay decimales. */
+  var PIEZAS = /\{,\}|\\[a-zA-Z]+|\\[\s\S]|[\s\S]/g;
+  function puntoYComa(s) {
+    if (s.indexOf('{,}') < 0) return s;
+    var tk = s.match(PIEZAS), pila = [], llaves = 0, comas = [], hay = false;
+    for (var i = 0; i < tk.length; i++) {
+      var c = tk[i], g = pila[pila.length - 1];
+      if (c === '(' || c === '[' || c === '\\{') pila.push({ n: llaves, comas: [], dec: false });
+      else if ((c === ')' || c === ']' || c === '\\}') && g) {
+        pila.pop();
+        comas = comas.concat(g.comas);
+        if (g.dec) { hay = true; if (pila.length) pila[pila.length - 1].dec = true; }
+      }
+      else if (c === '{') llaves++;
+      else if (c === '}') llaves--;
+      else if (c === '{,}' && g) g.dec = true;
+      else if (c === ',' && g && g.n === llaves) g.comas.push(i);
+    }
+    if (!hay) return s;
+    comas.forEach(function (j) { tk[j] = ';'; });
+    return tk.join('');
+  }
   window.mxNota = function (s) {
     s = String(s);
     for (var i = 0; i < NOTA.length; i++) s = s.replace(NOTA[i][0], NOTA[i][1]);
-    return s;
+    return COMA ? puntoYComa(s) : s;
   };
   if (window.katex && NOTA.length) {
     ['render', 'renderToString'].forEach(function (k) {

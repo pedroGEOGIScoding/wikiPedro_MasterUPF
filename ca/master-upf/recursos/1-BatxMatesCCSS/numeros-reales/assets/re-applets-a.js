@@ -866,7 +866,7 @@
           fig +
           S.tabla(['Amplada', 'Interval d\'extrems racionals', 'Longitud', ''], filas) +
           S.paso(1, 'Cada xifra decimal que s\'afegeix divideix l\'interval anterior en $10$ parts i en tria una: els intervals queden <b>encaixats</b>, cadascun dins de l\'anterior.', 'ap-paso-clave') +
-          S.paso(2, 'Les longituds $1, 0{,}1, 0{,}01, 0{,}001, \\ldots$ tendeixen a $0$, de manera que només queda un punt dins de tots ells. Aquest punt és el nombre.') +
+          S.paso(2, 'Les longituds $1;\\ 0{,}1;\\ 0{,}01;\\ 0{,}001;\\ \\ldots$ tendeixen a $0$, de manera que només queda un punt dins de tots ells. Aquest punt és el nombre.') +
           S.paso(3, 'La <b>completesa</b> de $\\mathbb{R}$ diu exactament això: tota successió d’intervals tancats i encaixats l’amplitud dels quals tendeix a zero determina un únic nombre real. ' +
             'A $\\mathbb{Q}$ això falla: els intervals $[1{,}4;\\,1{,}5]$, $[1{,}41;\\,1{,}42]$, ... no tanquen cap racional comú, perquè el punt que busquen és $\\sqrt{2}$.') +
           '<div class="mx-info">Per això es diu que $\\mathbb{Q}$ té «forats» i que $\\mathbb{R}$ no: els reals omplen la recta per complet, sense deixar ni un sol forat.</div>';
