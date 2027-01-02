@@ -676,7 +676,7 @@
   var ESC_P = {
     clasico: '1 1 1; 1 k 1; 1 1 k',
     dos: 'k 1; 1 k',
-    rect: '1 2 3; 2 k 6; 1 1 k',
+    rect: 'k 1 1; 1 k 1; 1 1 k',
     tresCuatro: '1 1 1 1; 1 k 1 1; 1 1 k 1',
     lineal: '1 2; 2 k',
     sinRaiz: '1 0 0; 0 1 0; 0 0 k^2+1'
@@ -1013,7 +1013,7 @@
           { txt: 'Rang màxim 3', tip: 'hi ha un menor d\'ordre 3 no nul', set: { A: ESC.rango3.replace(/; /g, '\n'), tope: 6, trans: true } },
           { txt: 'Rang 1', tip: 'totes les files proporcionals', set: { A: ESC.rango1.replace(/; /g, '\n'), tope: 8, trans: true } },
           { txt: 'Matriu nul·la · rang 0', tip: 'no hi ha cap menor no nul', set: { A: ESC.nula.replace(/; /g, '\n'), tope: 6, trans: true } },
-          { txt: 'Matriu 4×5', tip: 'la cota és mín(4, 5) = 4', set: { A: ESC.cuatro5.replace(/; /g, '\n'), tope: 4, trans: false } },
+          { txt: 'Matriu 4×5', tip: 'la fita és mín(4, 5) = 4', set: { A: ESC.cuatro5.replace(/; /g, '\n'), tope: 4, trans: false } },
           { txt: 'Quadrada 4×4 singular', tip: 'determinant 0, rang menor que 4', set: { A: ESC.cuad4.replace(/; /g, '\n'), tope: 4, trans: true } },
           { txt: 'Amb fraccions', tip: 'aritmètica exacta', set: { A: ESC.frac.replace(/; /g, '\n'), tope: 6, trans: true } },
           { txt: 'Matriu 2×3 de rang 1', tip: 'dues files proporcionals', set: { A: ESC.dosTres.replace(/; /g, '\n'), tope: 6, trans: true } }
@@ -1096,10 +1096,10 @@
         }
 
         h1 += titulo('Les dues propietats que cal tenir sempre presents');
-        h1 += caja('Cota del rang', '\\operatorname{rg}(A) \\le \\min(m, n) = \\min(' + A.f + ', ' + A.c +
+        h1 += caja('Fita del rang', '\\operatorname{rg}(A) \\le \\min(m, n) = \\min(' + A.f + ', ' + A.c +
           ') = ' + mx);
         h1 += parrafo('Aquí ' + K('\\operatorname{rg}(A) = ' + rg) + ' i ' + K(rg + ' \\le ' + mx) +
-          ': la cota es compleix' + (rg === mx ? ' amb igualtat, així que el rang és <b>màxim</b>.'
+          ': la fita es compleix' + (rg === mx ? ' amb igualtat, així que el rang és <b>màxim</b>.'
             : ', i a més és <b>estricta</b>, senyal que alguna línia depèn de les altres.'));
         h1 += bien('Comprovació amb l\'altre mètode: esglaonant per Gauss ' +
           K('\\operatorname{rg}(A) = ' + rgGauss) + ', el mateix número.');
@@ -1120,10 +1120,10 @@
         h1 += figBarras([
           { etq: 'files m', valor: A.f, col: COL.azul },
           { etq: 'columnes n', valor: A.c, col: COL.teal },
-          { etq: 'cota mín(m, n)', valor: mx, col: COL.naranja },
+          { etq: 'fita mín(m, n)', valor: mx, col: COL.naranja },
           { etq: 'rang', valor: rg, col: rg === mx ? COL.verde : COL.rojo, extra: rg === mx ? 'màxim' : 'no màxim' }
         ], {
-          titulo: 'El rang davant de la seva cota',
+          titulo: 'El rang davant de la seva fita',
           sub: 'rg(A) ≤ mín(m, n)',
           pie: ['El rang mai pot passar del nombre de files ni del de columnes.'],
           label: 'Rang comparat amb el nombre de files i columnes',
@@ -1685,7 +1685,7 @@
         var h1 = titulo('Repte: quin és el rang d\'aquesta matriu?');
         h1 += caja('Matriu del repte, de dimensió ' + cap().dimTxt(A), cap().matTex(A));
         h1 += parrafo('Escriu el rang a la casella <b>«La meva resposta»</b> i prem <b>«Comprova»</b>. ' +
-          'Recorda la cota: ' + K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
+          'Recorda la fita: ' + K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
             Math.min(A.f, A.c)) + ', així que la resposta està entre 0 i ' + Math.min(A.f, A.c) + '.');
         h1 += S.kvs([
           'mida: <b>' + cap().dimTxt(A) + '</b>',
@@ -1766,13 +1766,13 @@
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
         { id: 'letra', label: 'Lletra del paràmetre', type: 'text', value: 'k', ancho: '8rem' },
-        { id: 'kv', label: 'Valor k per a provar', type: 'range', min: -4, max: 4, step: 0.5, value: 2, ancho: '13rem' },
+        { id: 'kv', label: 'Valor del paràmetre per provar', type: 'range', min: -4, max: 4, step: 0.5, value: 2, ancho: '13rem' },
         { id: 'pasos', label: 'Mostra els passos de la discussió', type: 'check', value: true },
         chips([
           { txt: 'Clàssic 3×3 · k = 1', tip: 'un sol valor crític', set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: true } },
           { txt: 'Ordre 2 · dos valors crítics', tip: 'k² − 1 = 0', set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Determinant lineal en k', tip: 'un únic valor crític', set: { P: ESC_P.lineal.replace(/; /g, '\n'), letra: 'k', kv: 4, pasos: true } },
-          { txt: 'Matriu 3×3 amb dos casos', tip: 'el rang baixa de diferent forma', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 3, pasos: true } },
+          { txt: 'Matriu 3×3 amb dos casos', tip: 'el rang baixa de diferent forma', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Matriu 3×4 (no quadrada)', tip: 'el rang s\'estudia amb menors d\'ordre 3', set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: false } },
           { txt: 'Sense valors crítics', tip: 'k² + 1 mai s\'anul·la', set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', kv: 0, pasos: true } },
           { txt: 'Una altra lletra: m', tip: 'el paràmetre no ha de dir-se k', set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', kv: 3, pasos: true } }
@@ -1857,7 +1857,7 @@
           });
         }
 
-        h1 += titulo('Pas 3 · el rang cas per cas');
+        h1 += titulo('Pas ' + (MP.f === MP.c ? 3 : 2) + ' · el rang cas per cas');
         h1 += S.tabla(['Cas', 'Rang', 'Per què'], E.tabla.map(function (t) {
           return { celdas: [K(t.condicion), K(String(t.rango)), t.explicacion] };
         }));
@@ -1871,6 +1871,7 @@
           'caure just en un valor crític o entre dos. Ara val ' + K(letra + ' = ' + FT(kv)) + '.' +
           (E.criticos.some(function (c) { return c.valor.irracional; }) ? ' Els valors crítics irracionals no es poden assolir exactament amb el control lliscant: el seu rang és a la taula de més amunt.' : ''));
         h1 += caja('Matriu per a ' + letra + ' = ' + nTxt(kv), cap().matTex(Ak));
+        if (MP.f === MP.c) h1 += caja('Determinant per a ' + letra + ' = ' + nTxt(kv), '\\det(A) = ' + FT(cap().det(Ak)));
         h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rang per a ' + letra + ' = ' + nTxt(kv));
         var esCritico = E.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
@@ -1891,8 +1892,8 @@
             filasSel: RMk.menorTestigo.filas, colsSel: RMk.menorTestigo.cols,
             pie: ['En substituir el paràmetre queda una matriu corrent, i el seu rang es calcula com sempre.'],
             label: 'Matriu amb el paràmetre substituït i el seu menor testimoni',
-            cap: 'El menor testimoni canvia segons el valor del paràmetre: això és exactament el que fa que ' +
-              'el rang faci un salt.'
+            cap: 'Fora dels valors crítics el testimoni té l\'ordre del cas general; en els valors crítics s\'anul·len tots els ' +
+              'menors d\'aquest ordre i el testimoni és més petit: aquí hi ha el salt del rang.'
           });
         }
 
@@ -1938,10 +1939,10 @@
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
         { id: 'letra', label: 'Lletra del paràmetre', type: 'text', value: 'k', ancho: '8rem' },
-        { id: 'orden', label: '1) Ordre del menor que miro primer', type: 'number', min: 1, max: 6, value: 3, ancho: '11rem' },
-        { id: 'rgen', label: '2) Rang en el cas general', type: 'number', min: 0, max: 6, value: 3, ancho: '11rem' },
-        { id: 'raices', label: '3) Valors crítics de k', type: 'text', value: '1', ancho: '11rem' },
-        { id: 'rangos', label: '4) Rang en cada valor crític', type: 'text', value: '1', ancho: '11rem' },
+        { id: 'orden', label: '1) Ordre del menor que miro primer', type: 'number', min: 1, max: 6, value: '', ancho: '11rem' },
+        { id: 'rgen', label: '2) Rang en el cas general', type: 'number', min: 0, max: 6, value: '', ancho: '11rem' },
+        { id: 'raices', label: '3) Valors crítics (o «cap»)', type: 'text', value: '', ancho: '11rem' },
+        { id: 'rangos', label: '4) Rang en cada valor crític', type: 'text', value: '', ancho: '11rem' },
         { id: 'final', label: 'Visualitza la discussió redactada', type: 'check', value: true },
         chips([
           {
@@ -1962,7 +1963,7 @@
           },
           {
             txt: 'Matriu 3×4 (no quadrada)', tip: 'no hi ha determinant: menors d\'ordre 3',
-            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
+            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Sense valors crítics', tip: 'la resposta correcta és «cap»',
@@ -1991,6 +1992,12 @@
             MP.f + '×' + MP.c + '.');
         }
         var E = cap().rangoParamEstudio(MP, letra);
+        var sinResponder = !String(v.orden).trim() || !String(v.rgen).trim() || !String(v.raices).trim() ||
+          (!String(v.rangos).trim() && !/^\s*(cap|ning[uú]|ninguno|ninguna|no n'hi ha|no hay|res|nada)\s*$/i.test(String(v.raices)));
+        if (sinResponder) {
+          return caja('Matriu amb paràmetre, de dimensió ' + MP.f + '×' + MP.c, E.matTex) +
+            aviso('Encara no hi ha respostes per corregir. Omple les caselles <b>1, 2 i 3</b> i, si hi ha valors crítics, la <b>4</b> (si no n\'hi ha cap, escriu «cap» a la 3).');
+        }
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'L\'ordre del menor que mires primer');
         var rgenEl = S.entero(v.rgen, 0, 6, 'El rang en el cas general');
@@ -2158,8 +2165,7 @@
         ]);
         h1 += (aciertos === deTotal
           ? bien('Discussió completa i correcta: ' + S.badge('4/4', 'ok') + ' Pots copiar-la tal qual en l\'examen.')
-          : aviso('Corregeix l\'assenyalat i torna a prémer «Calcular»: els avisos es refan sencers cada vegada, ' +
-              'no s\'acumulen.'));
+          : aviso('Corregeix l\'assenyalat: l\'applet torna a corregir cada vegada que canvies una casella.'));
 
         h1 += figRecta(E.criticos, E.generico, letra, null);
 

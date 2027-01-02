@@ -6,7 +6,7 @@ author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
 description: "Discussió del rang d'una matriu que depèn d'un paràmetre, resolució de l'equació determinant igual a zero, estudi separat de cada arrel, elecció del menor testimoni sense paràmetre i redacció ordenada de la discussió, amb exemples complets en matrius quadrades i rectangulars."
-categories: [determinants, rang, PARÀMETRES, discussió, 2 Batx, matemàtiques CCSS]
+categories: [determinants, rang, paràmetres, discussió, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -22,18 +22,18 @@ format:
 
 ## De què va aquest apartat
 
-Fins ara totes les matrius tenien nombres concrets i el rang era un nombre concret. Aquí apareix una lletra —$k$, $m$, $a$, $\lambda$— dins de la matriu, i amb ella el rang deixa de ser un nombre per a convertir-se en **una funció del paràmetre**. La pregunta ja no és «quant val el rang?», sinó «quant val el rang **per a cada** valor del paràmetre?».
+Fins ara totes les matrius tenien nombres concrets i el rang era un nombre concret. Aquí apareix una lletra —$k$, $m$, $a$, $\lambda$— dins de la matriu, i amb ella el rang deixa de ser un nombre per convertir-se en **una funció del paràmetre**. La pregunta ja no és «quant val el rang?», sinó «quant val el rang **per a cada** valor del paràmetre?».
 
 En els exercicis habituals la resposta sempre té la mateixa forma: hi ha un valor del rang que es dona «gairebé sempre», el màxim, i uns quants valors excepcionals del paràmetre en què el rang baixa. Aquests valors excepcionals són precisament les **arrels de l'equació que s'obté en igualar a zero el determinant**. I com que cada arrel pot fer baixar el rang en diferent mesura, cal estudiar-les **una per una**.
 
 ::: {.callout-tip}
 ## Per què aquest apartat és el més important del tema
 
-Aquí és on el mètode dels determinants guanya sense discussió. Esglaonar per Gauss una matriu amb un paràmetre obliga a dividir entre expressions com $k-2$ o $m+1$, i cada divisió exigeix obrir un cas a part: al cap de tres passos tens un arbre de casos ingovernable i amb alt risc de perdre alguna branca.
+Aquí és on el mètode dels determinants guanya sense discussió. Esglaonar per Gauss una matriu amb un paràmetre obliga a dividir (o a multiplicar files) per expressions com $k-2$ o $m+1$, que poden valer zero, i cadascuna exigeix obrir un cas a part: al cap de tres passos tens un arbre de casos ingovernable i amb alt risc de perdre alguna branca.
 
 Amb determinants no hi ha divisions. El determinant d'una matriu amb paràmetre és un **polinomi** en aquest paràmetre; es calcula una sola vegada, s'iguala a zero, es resol l'equació i les seves arrels són la llista completa i tancada de valors conflictius. Tota la resta és rutina.
 
-I no és un exercici artificial: quan en el pròxim bloc discuteixin sistemes d'equacions amb paràmetre, la discussió del sistema consistirà **exactament** a discutir el rang de dues matrius. El que aprenguin aquí ho usaràs allí sense cap variació.
+I no és un exercici artificial: quan al pròxim bloc discuteixis sistemes d'equacions amb paràmetre, la discussió del sistema consistirà **exactament** a discutir el rang de dues matrius. El que aprenguis aquí ho faràs servir allà sense cap variació.
 :::
 
 ## L'estructura d'una discussió
@@ -43,7 +43,7 @@ I no és un exercici artificial: quan en el pròxim bloc discuteixin sistemes d'
 
 **Pas 1.** Calcula $|A|$ en funció del paràmetre. S'obté un polinomi.
 
-**Pas 2.** **Factoritza** aquest polinomi i resol $|A| = 0$. Siguin $k_1, k_2, \ldots$ les seves arrels.
+**Pas 2.** **Factoritza** aquest polinomi i resol $|A| = 0$. Siguin $k_1, k_2, \ldots$ les seves arrels. (Si $|A|$ val $0$ per a **tots** els valors del paràmetre, no hi ha cas general de rang $n$: es repeteix l'estudi amb els menors d'ordre $n-1$.)
 
 **Pas 3.** Per a tot valor del paràmetre **diferent** d'aquestes arrels es té $|A|\neq 0$ i per tant
 
@@ -51,12 +51,12 @@ $$
 \operatorname{rg}(A) = n
 $$
 
-que és el rang màxim. Aquest cas es resol d'un plomall i cobreix gairebé tots els valors.
+que és el rang màxim. Aquest cas es resol d'un sol cop i cobreix gairebé tots els valors.
 
 **Pas 4.** Estudia **cada arrel separadament**. Per a cada $k_i$:
 
 - substituir el valor en la matriu i escriure la matriu numèrica que resulta;
-- buscar en ella un menor d'ordre $n-1$ diferent de zero; si existeix, el rang és $n-1$;
+- buscar-hi un menor d'ordre $n-1$ diferent de zero; si existeix, el rang és $n-1$;
 - si tots els menors d'ordre $n-1$ s'anul·len, baixar a ordre $n-2$, i així successivament.
 
 **Pas 5.** Redactar la conclusió com una llista de casos que cobreixi **tots** els valors del paràmetre, sense buits i sense encavalcaments.
@@ -65,7 +65,7 @@ que és el rang màxim. Aquest cas es resol d'un plomall i cobreix gairebé tots
 ::: {.callout-warning}
 ## Dues arrels diferents poden donar rangs diferents
 
-És l'error d'embalum més freqüent: suposar que en anul·lar-se el determinant el rang baixa sempre a $n-1$, o que totes les arrels es comporten igual. **No és així.** Cada arrel produeix una matriu numèrica **diferent**, amb el seu propi rang, i cal calcular-lo en cada cas.
+És l'error greu més freqüent: suposar que en anul·lar-se el determinant el rang baixa sempre a $n-1$, o que totes les arrels es comporten igual. **No és així.** Cada arrel produeix una matriu numèrica **diferent**, amb el seu propi rang, i cal calcular-lo en cada cas.
 
 En l'exemple resolt 1 veuràs una matriu $3\times 3$ el determinant de la qual té dues arrels: en una el rang cau a $2$ i en l'altra cau fins a $1$. Escriure «si el determinant és zero, el rang és $2$» hauria donat mitja discussió malament.
 :::
@@ -73,20 +73,20 @@ En l'exemple resolt 1 veuràs una matriu $3\times 3$ el determinant de la qual t
 ::: {.callout-tip}
 ## El menor testimoni: tria'l sense el paràmetre
 
-Aquest és el truc que més temps estalvia. Abans de començar la discussió, cerca a la matriu un menor **que no contingui la lletra**. Si trobes un d'ordre $h$ i no és zero, llavors
+Aquest és el truc que més temps estalvia. Abans de començar la discussió, cerca a la matriu un menor **que no contingui la lletra**. Si en trobes un d'ordre $h$ i no és zero, llavors
 
 $$
 \operatorname{rg}(A)\ge h \quad\text{per a tot valor de } k
 $$
 
-i aquesta cota inferior ja no cal tornar a discutir-la mai. Amb ella, la discussió es redueix a esbrinar si en cada cas el rang és $h$ o una mica més.
+i aquesta fita inferior ja no cal tornar a discutir-la mai. Amb ella, la discussió es redueix a esbrinar si en cada cas el rang és $h$ o més gran.
 
 En matrius on el paràmetre apareix en un sol lloc això sol resoldre el problema sencer. En matrius on apareix en totes les files no sempre és possible, però val la pena mirar abans d'arrencar.
 :::
 
 ### Applet · Rang en funció del paràmetre {.unnumbered}
 
-Mou el lliscador del paràmetre i observa com el determinant i el rang canvien: Estableix que el rang es manté constant en gairebé tot el recorregut i només cau en uns pocs valors aïllats, i comprova que aquests valors són exactament les arrels del polinomi que l'applet mostra factoritzat.
+Mou el lliscador del paràmetre i observa com el determinant i el rang canvien: fixa't que el rang es manté constant en gairebé tot el recorregut i només cau en uns pocs valors aïllats, i comprova que aquests valors són exactament les arrels del polinomi que l'applet mostra factoritzat.
 
 ::: {#panel-rangoParam .applet-panel data-applet-det="rangoParam"}
 :::
@@ -175,14 +175,14 @@ $$
 | $k = -2$ | $2$ |
 | $k = 1$ | $1$ |
 
-**Lectura del resultat.** Les dues arrels es comporten de manera diferent i aquest és el cor de l'exercici. L'arrel $k = 1$ és **doble** en el polinomi i en ella el rang s'enfonsa fins a $1$, perquè la matriu col·lapsa en tres files iguals; l'arrel $k = -2$ és simple i el rang només baixa un graó. No hi ha cap regla que permeti saltar-se l'estudi caso per cas, però sí una intuïció útil: com més «degenera» la matriu en substituir, més cau el rang.
+**Lectura del resultat.** Les dues arrels es comporten de manera diferent i aquest és el cor de l'exercici. L'arrel $k = 1$ és **doble** en el polinomi i per a aquest valor el rang s'enfonsa fins a $1$, perquè la matriu col·lapsa en tres files iguals; l'arrel $k = -2$ és simple i el rang només baixa un graó. No hi ha cap regla que permeti saltar-se l'estudi cas per cas, però sí una pista segura: en una **arrel simple** del determinant el rang baixa **exactament un graó**; perquè en baixi dos o més, l'arrel ha de ser múltiple, com $k = 1$ aquí. El recíproc no és cert: una arrel múltiple pot fer baixar el rang només un graó.
 
 ::: {.callout-important}
 ## Per què el cas general es resol tan de pressa
 
 Podria semblar sospitós despatxar infinits valors de $k$ en una línia, però és correcte i convé entendre per què. El determinant és un polinomi en $k$; un polinomi no nul té un nombre finit d'arrels —com a màxim tantes com el seu grau—, i **fora d'elles no s'anul·la**. Per tant, quan coneixes les arrels, per a qualsevol altre valor de $k$ tens $|A|\neq 0$ garantit, i el criteri del determinant dona rang màxim sense més comprovacions.
 
-Aquesta és la raó profunda que el rang sigui màxim «gairebé sempre»: la caiguda del rang és una **excepció** confinada a les arrels d'un polinomi, i són finites. També explica per què l'enunciat sol demanar «discuteix segons els valors del paràmetre»: s'espera una resposta amb un cas general i una llista finita de casos particulars.
+Aquesta és la raó profunda que el rang sigui màxim «gairebé sempre»: la caiguda del rang és una **excepció** limitada a les arrels d'un polinomi, que són un nombre finit. També explica per què l'enunciat sol demanar «discuteix segons els valors del paràmetre»: s'espera una resposta amb un cas general i una llista finita de casos particulars.
 :::
 
 ## Exemple resolt 2: una matriu rectangular $3\times 4$
@@ -193,9 +193,9 @@ $$
 B = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & k \end{pmatrix}
 $$
 
-Aquí la matriu **no és quadrada** i no hi ha determinant que calcular. El pla canvia: s'usa el menor testimoni i el teorema dels orlats.
+Aquí la matriu **no és quadrada** i no hi ha determinant per calcular. El pla canvia: s'usa el menor testimoni i el teorema dels orlats.
 
-**Pas 0: cota.** $\operatorname{rg}(B)\le\min\{3,4\} = 3$, així que el rang serà $1$, $2$ o $3$.
+**Pas 0: fita.** $\operatorname{rg}(B)\le\min\{3,4\} = 3$, així que el rang serà $1$, $2$ o $3$.
 
 **Pas 1: el menor testimoni sense paràmetre.** El paràmetre només apareix a la posició $(3,4)$, així que hi ha molts menors lliures de $k$. Prenem el de les files $1$, $2$ i les columnes $1$, $2$:
 
@@ -209,7 +209,7 @@ $$
 \operatorname{rg}(B)\ge 2 \quad\text{per a tot valor de } k
 $$
 
-El rang mai podrà ser $1$ ni $0$, i la discussió es redueix a decidir quan val $2$ i quan $3$.
+El rang no podrà ser mai $1$ ni $0$, i la discussió es redueix a decidir quan val $2$ i quan $3$.
 
 **Pas 2: els orlats de $M$.** El menor $M$ utilitza les files $1$, $2$ i les columnes $1$, $2$. Li sobra la fila $3$ i li sobren les columnes $3$ i $4$, de manera que té $(3-2)(4-2) = 2$ orlats.
 
@@ -219,7 +219,7 @@ $$
 \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 2 & 3 & 4 \end{vmatrix}
 $$
 
-Per Sarrus: positius $1\cdot 2\cdot 4 + 1\cdot 3\cdot 2 + 1\cdot 1\cdot 3 = 8 + 6 + 3 = 17$; negatius $2\cdot 2\cdot 1 + 3\cdot 3\cdot 1 + 1\cdot 1\cdot 4 = 4 + 9 + 4 = 17$. Valor: $17 - 17 = 0$. Aquest orlat és nul **sempre**, perquè no conté $k$.
+Per Sarrus: positius $1\cdot 2\cdot 4 + 1\cdot 3\cdot 2 + 1\cdot 1\cdot 3 = 8 + 6 + 3 = 17$; negatius $2\cdot 2\cdot 1 + 3\cdot 3\cdot 1 + 1\cdot 1\cdot 4 = 4 + 9 + 4 = 17$. Valor: $17 - 17 = 0$. Aquest orlat no conté $k$, així que val el mateix per a qualsevol valor del paràmetre: és nul **sempre**.
 
 *Segon orlat* (columnes $1$, $2$, $4$):
 
@@ -266,11 +266,11 @@ i es veu que $F_3 = F_1 + F_2$, ja que $2 = 1+1$, $3 = 1+2$, $4 = 1+3$ i $5 = 1+
 | $k\neq 5$ | $3$ |
 | $k = 5$ | $2$ |
 
-**Nota sobre l'estalvi.** La matriu té quatre menors d'ordre $3$; els seus valors són $0$, $k-5$, $2k-10$ i $k-5$. Els quatre s'anul·len simultàniament només a $k = 5$, així que calcular-los tots hauria donat el mateix resultat amb el doble de treball. El teorema dels orlats ens ha permès decidir amb dos.
+**Nota sobre l'estalvi.** La matriu té quatre menors d'ordre $3$; els seus valors són $0$, $k-5$, $2k-10$ i $k-5$. Els quatre s'anul·len simultàniament només per a $k = 5$, així que calcular-los tots hauria donat el mateix resultat amb el doble de treball. El teorema dels orlats ens ha permès decidir amb dos.
 
 ### Applet · Discuteix el rang segons el paràmetre {.unnumbered}
 
-Practica amb l'applet la discussió completa: introdueix una matriu amb paràmetre, obtén el determinant factoritzat, tria cada arrel i examina la matriu numèrica que resulta; comprova que el rang que obtens en cada arrel coincideix amb el que l'applet calcula i para esment a les arrels múltiples, on el rang sol caure més d'un graó.
+Practica amb l'applet la discussió completa: escriu la teva matriu (o fes servir un exemple), pren les quatre decisions —ordre del menor, rang en el cas general, valors crítics i rang en cadascun— i l'applet les corregeix una per una. Para esment a les arrels múltiples del determinant, les úniques en què el rang pot baixar més d'un graó.
 
 ::: {#panel-discuteParam .applet-panel data-applet-det="discuteParam"}
 :::
@@ -324,7 +324,7 @@ $$
 C_{m=0} = \begin{pmatrix} 1 & 0 & -1 \\ 1 & 0 & 4 \\ 0 & 0 & 2 \end{pmatrix}
 $$
 
-La segona columna és nul·la, cosa que explica per si sol que el determinant s'anul·li. Busquem un menor d'ordre $2$ no nul evitant aquesta columna, amb les files $1$, $2$ i les columnes $1$, $3$:
+La segona columna és nul·la, cosa que per si sola explica que el determinant s'anul·li. Busquem un menor d'ordre $2$ no nul evitant aquesta columna, amb les files $1$, $2$ i les columnes $1$, $3$:
 
 $$
 \begin{vmatrix} 1 & -1 \\ 1 & 4 \end{vmatrix} = 4 + 1 = 5 \neq 0
@@ -337,7 +337,7 @@ $$
 C_{m=-1} = \begin{pmatrix} 0 & 0 & -2 \\ 0 & -1 & 4 \\ 0 & -1 & 2 \end{pmatrix}
 $$
 
-Ara és la primera columna que s'anul·la. Amb les files $1$, $2$ i les columnes $2$, $3$:
+Ara la columna nul·la és la primera. Amb les files $1$, $2$ i les columnes $2$, $3$:
 
 $$
 \begin{vmatrix} 0 & -2 \\ -1 & 4 \end{vmatrix} = 0 - 2 = -2 \neq 0
@@ -350,7 +350,7 @@ $$
 C_{m=3} = \begin{pmatrix} 4 & 0 & 2 \\ 4 & 3 & 4 \\ 0 & 3 & 2 \end{pmatrix}
 $$
 
-Aquí no hi ha cap línia nul·la; l'anul·lació del determinant ve que $F_1 = F_2 - F_3$. Amb les files $1$, $2$ i les columnes $1$, $2$:
+Aquí no hi ha cap línia nul·la; l'anul·lació del determinant ve del fet que $F_1 = F_2 - F_3$. Amb les files $1$, $2$ i les columnes $1$, $2$:
 
 $$
 \begin{vmatrix} 4 & 0 \\ 4 & 3 \end{vmatrix} = 12 - 0 = 12 \neq 0
@@ -369,28 +369,28 @@ $$
 ::: {.callout-caution}
 ## Errors típics d'aquest apartat
 
-- **Suposar que totes les arrels donen el mateix rang.** És el que ocorre en l'exemple 3 i el que **no** passa en l'exemple 1. Cal comprovar-ho cas per cas.
+- **Suposar que totes les arrels donen el mateix rang.** Passa en l'exemple 3, però **no** en l'exemple 1: cal comprovar-ho cas per cas.
 - **No factoritzar el determinant.** Un polinomi sense factoritzar oculta les arrels múltiples i fa fàcil perdre alguna solució.
-- **Deixar el paràmetre dins del menor testimoni.** Si el menor d'ordre $2$ que usa per acotar conté $k$, la seva no anul·lació depèn del cas i la cota deixa de ser universal. Cerca un paràmetre sense.
-- **Substituir malament.** En portar $k = -2$ a la matriu, revisa els signes element a element. Un error de signe aquí canvia el rang del cas.
+- **Deixar el paràmetre dins del menor testimoni.** Si el menor d'ordre $2$ que fas servir per fitar conté $k$, la seva no anul·lació depèn del cas i la fita deixa de ser universal. Busca'n un sense paràmetre.
+- **Substituir malament.** En substituir $k = -2$ a la matriu, revisa els signes element a element. Un error de signe aquí canvia el rang del cas.
 - **Escriure una discussió amb buits.** La conclusió ha de cobrir tots els valors del paràmetre. Frases com «si $k$ és diferent de $1$» al costat de «si $k = -2$» sense res més deixen sense classificar valors o els classifiquen dues vegades.
 - **Canviar el criteri a mig camí.** Si comences la discussió d'una matriu rectangular amb un menor d'ordre $2$, segueix amb **els seus** orlats fins al final.
-- **Anul·lar el determinant i no seguir.** Que $|A| = 0$ només diu que el rang no és màxim. Falta esbrinar quant és.
+- **Veure que el determinant s'anul·la i aturar-se aquí.** Que $|A| = 0$ només diu que el rang no és màxim. Falta esbrinar quant és.
 :::
 
 ::: {.callout-warning}
 ## Com es redacta la discussió
 
-L'estructura de la resposta escrita no és opcional; és part del que s'avalua. Ha de contenir:
+L'estructura de la resposta escrita no és opcional; forma part del que s'avalua. Ha de contenir:
 
-1. La **cota**: $\operatorname{rg}(A)\le\min\{m,n\}$.
-2. El **càlcul del determinant** o del menor de major ordre, en funció del paràmetre, **factoritzat**.
+1. La **fita**: $\operatorname{rg}(A)\le\min\{m,n\}$.
+2. El **càlcul del determinant** o del menor d'ordre més alt, en funció del paràmetre, **factoritzat**.
 3. L'**equació** $|A| = 0$ resolta, amb les arrels explícites.
 4. El **cas general**, formulat com «si el paràmetre és diferent de totes les arrels...».
-5. Un **apartat per cada arrel**, amb la matriu numèrica escrita i el menor testimoni que decideix el rang.
+5. Un **apartat per a cada arrel**, amb la matriu numèrica escrita i el menor testimoni que decideix el rang.
 6. Una **taula o llista final** que reculli tots els casos.
 
-Si la matriu és rectangular no hi ha pas 2 en la seva forma habitual: se substitueix per l'elecció d'un menor testimoni i l'examen dels seus orlats, un dels quals dependrà del paràmetre.
+Si la matriu és rectangular no hi ha pas 2 en la seva forma habitual: se substitueix per l'elecció d'un menor testimoni i l'examen dels seus orlats, un dels quals sol dependre del paràmetre.
 :::
 
 ::: {.callout-tip}
@@ -414,16 +414,16 @@ $$
 \operatorname{rg}(D) = 3 \quad\text{per a tot valor de } k
 $$
 
-La conclusió «el rang no depèn del paràmetre» és una resposta perfectament vàlida, i detectar-la estalvia molta feina. Fixa't a més que aquí **no n'hi ha prou amb un menor**: per afirmar que el rang és $3$ sempre, cal veure que en cada valor de $k$ hi ha almenys un dels quatre que no s'anul·la, i això se segueix que no comparteixen arrels.
+La conclusió «el rang no depèn del paràmetre» és una resposta perfectament vàlida, i detectar-la estalvia molta feina. Fixa't a més que aquí **no n'hi ha prou amb un menor**: per afirmar que el rang és $3$ sempre, cal veure que en cada valor de $k$ hi ha almenys un dels quatre que no s'anul·la, i això es dedueix del fet que no comparteixen arrels.
 :::
 
 ## Resum de l'apartat
 
 - Quan la matriu depèn d'un paràmetre, el rang és **una funció del paràmetre** i la resposta és una **discussió per casos**.
-- **Matriu quadrada:** calcula $|A|$, factoritza-lo, resol $|A| = 0$. Fora de les arrels, el rang és màxim; en cada arrel, se substitueix i es calcula el rang de la matriu numèrica resultant.
-- **Matriu rectangular:** no hi ha determinant. Es tria un **menor testimoni sense paràmetre**, s'acota el rang per sota i s'examinen **els seus orlats**, algun dels quals dependrà del paràmetre.
-- **Cada arrel s'estudia per separat.** Dues arrels diferents poden donar rangs diferents, i les arrels múltiples solen fer caure el rang més d'un graó.
-- El **menor testimoni sense paràmetre** és la millor inversió de temps: fixa una cota inferior vàlida per a tots els casos.
+- **Matriu quadrada:** calcula $|A|$, factoritza'l, resol $|A| = 0$. Fora de les arrels, el rang és màxim; en cada arrel, se substitueix i es calcula el rang de la matriu numèrica resultant.
+- **Matriu rectangular:** no hi ha determinant. Es tria un **menor testimoni sense paràmetre**, es fita el rang per sota i s'examinen **els seus orlats**, algun dels quals sol dependre del paràmetre.
+- **Cada arrel s'estudia per separat.** Dues arrels diferents poden donar rangs diferents. En una matriu quadrada, una arrel simple del determinant fa baixar el rang exactament un graó; només una arrel múltiple el pot fer baixar més (tot i que no sempre ho fa).
+- El **menor testimoni sense paràmetre** és la millor inversió de temps: fixa una fita inferior vàlida per a tots els casos.
 - El cas general cobreix infinits valors en una línia, perquè un polinomi no nul té un nombre finit d'arrels.
 - La discussió final ha de **cobrir tots els valors** del paràmetre, sense buits ni encavalcaments, i presentar-se ordenada en taula o llista.
 - Pot passar que **cap** valor del paràmetre baixi el rang: succeeix quan els menors d'ordre màxim no tenen arrels comunes.
@@ -494,7 +494,7 @@ $$
 
 Tots els seus menors d'ordre $2$ tenen les dues files iguals i valen zero, per tant el rang és menor que $2$; i com que hi ha elements no nuls, $\operatorname{rg}(A) = 1$.
 
-*Conclusió.* $\operatorname{rg}(A) = 3$ si $k\neq 1$; $\operatorname{rg}(A) = 1$ si $k = 1$. Fixa't que aquí el rang cau **dos** graons de cop, alguna cosa que ocorre amb certa freqüència en les arrels múltiples.
+*Conclusió.* $\operatorname{rg}(A) = 3$ si $k\neq 1$; $\operatorname{rg}(A) = 1$ si $k = 1$. Fixa't que aquí el rang cau **dos** graons de cop, cosa que passa amb certa freqüència en les arrels múltiples.
 
 **2.** *Determinant.* Desenvolupant per la primera fila,
 
@@ -514,7 +514,7 @@ $$
 
 *Conclusió.* $\operatorname{rg}(B) = 3$ si $m\notin\{-1,0,1\}$ i $\operatorname{rg}(B) = 2$ en cadascuna de les tres arrels.
 
-**3.** *Cota.* $\operatorname{rg}(C)\le\min\{2,3\} = 2$, i com que la matriu no és nul·la, el rang és $1$ o $2$.
+**3.** *Fita.* $\operatorname{rg}(C)\le\min\{2,3\} = 2$, i com que la matriu no és nul·la, el rang és $1$ o $2$.
 
 *Menor testimoni.* No cal cercar sense paràmetre: examinem els tres menors d'ordre $2$.
 
@@ -535,7 +535,7 @@ $$
 
 **4.** $|D| = 16 - k^{2}$, que s'anul·la si $k^{2} = 16$, és a dir, $k = 4$ o $k = -4$. Per a aquests dos valors la matriu és singular i no té inversa. En ambdós casos el rang és $1$, ja que l'element $d_{11} = 2\neq 0$ dona un menor d'ordre $1$ no nul i no hi ha menors d'ordre $2$ no nuls. Per a qualsevol altre valor de $k$, $\operatorname{rg}(D) = 2$ i la matriu és invertible.
 
-**5.** *Cota.* $\operatorname{rg}(E)\le 3$.
+**5.** *Fita.* $\operatorname{rg}(E)\le 3$.
 
 *Menor testimoni sense paràmetre.* Files $1$, $2$ i columnes $1$, $2$:
 
@@ -562,11 +562,11 @@ $$
 
 *Discussió.* Si $t\neq 4$, el segon orlat no és nul i $\operatorname{rg}(E) = 3$. Si $t = 4$, els dos orlats són nuls i, pel teorema dels orlats, $\operatorname{rg}(E) = 2$.
 
-*Comprovació.* Amb $t = 4$ la tercera fila és $(1,1,3,4) = F_1 + F_2$, el qual confirma el rang $2$.
+*Comprovació.* Amb $t = 4$ la tercera fila és $(1,1,3,4) = F_1 + F_2$, cosa que confirma el rang $2$.
 
-**6.** Si el menor testimoni no conté el paràmetre, el seu valor és un nombre fix; en ser diferent de zero, proporciona una cota inferior del rang **vàlida simultàniament per a tots els valors** del paràmetre, i aquesta part del problema queda tancada d'una vegada. Si el menor sí que conté la lletra, la seva anul·lació depèn del cas: caldria discutir a part els valors que l'anul·len, i en ells canviar de menor i reiniciar l'examen d'orlats. Es perd per tant la universalitat de la cota i l'arbre de casos es duplica sense necessitat.
+**6.** Si el menor testimoni no conté el paràmetre, el seu valor és un nombre fix; en ser diferent de zero, proporciona una fita inferior del rang **vàlida simultàniament per a tots els valors** del paràmetre, i aquesta part del problema queda tancada d'una vegada. Si el menor sí que conté la lletra, la seva anul·lació depèn del cas: caldria discutir a part els valors que l'anul·len, i en ells canviar de menor i reiniciar l'examen d'orlats. Es perd per tant la universalitat de la fita i l'arbre de casos es duplica sense necessitat.
 
-**7.** $\operatorname{rg}(A) = 3$ exactament quan $|A|\neq 0$, és a dir, quan $(k-2)^{3}\neq 0$, és a dir per a tot $k\neq 2$. Quan $k = 2$ només es pot afirmar que $\operatorname{rg}(A)\le 2$: sabem que el rang no és màxim, però **no** quant val. Per a determinar-ho caldria la matriu concreta i examinar els seus menors d'ordre $2$; podria ser $2$, $1$ o fins i tot $0$ si la matriu resultés ser la nul·la.
+**7.** $\operatorname{rg}(A) = 3$ exactament quan $|A|\neq 0$, és a dir, quan $(k-2)^{3}\neq 0$, és a dir per a tot $k\neq 2$. Quan $k = 2$ només es pot afirmar que $\operatorname{rg}(A)\le 2$: sabem que el rang no és màxim, però **no** quant val. Per determinar-ho caldria la matriu concreta i examinar els seus menors d'ordre $2$; podria ser $2$, $1$ o fins i tot $0$ si la matriu fos la nul·la.
 
 **8.** *Determinant.* Desenvolupant per la primera fila,
 

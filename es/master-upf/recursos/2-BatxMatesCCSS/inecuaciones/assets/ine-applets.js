@@ -1240,8 +1240,8 @@
       [{ id: 'S', label: t('Sistema de inecuaciones', 'Sistema d’inequacions', 'System of inequalities'), rows: 6, value: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' },
         { type: 'presets', list: [
           { l: t('Aviones', 'Avions', 'Aircraft'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' } },
-          { l: t('Acotada', 'Acotada', 'Bounded'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 6\n1 2 <= 8' } },
-          { l: t('No acotada', 'No acotada', 'Unbounded'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 >= 4\n1 3 >= 6' } },
+          { l: t('Acotada', 'Fitada', 'Bounded'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 6\n1 2 <= 8' } },
+          { l: t('No acotada', 'No fitada', 'Unbounded'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 >= 4\n1 3 >= 6' } },
           { l: t('Sin solución', 'Sense solució', 'No solution'), v: { S: '1 1 <= 2\n1 1 >= 8' } }
         ] }],
       function (v) {
@@ -1272,16 +1272,16 @@
         }
         var nv = V.length, cuantos = nv + ' ' + (nv === 1 ? t('vértice', 'vèrtex', 'vertex') : t('vértices', 'vèrtexs', 'vertices'));
         if (!aco) {
-          h += warn(t('<b>Solución no acotada.</b> La región se extiende hasta el infinito. Tiene ', '<b>Solució no acotada.</b> La regió s’estén fins a l’infinit. Té ',
+          h += warn(t('<b>Solución no acotada.</b> La región se extiende hasta el infinito. Tiene ', '<b>Solució no fitada.</b> La regió s’estén fins a l’infinit. Té ',
             '<b>Unbounded solution.</b> The region extends to infinity. It has ') + cuantos +
             t(' y sus lados no llegan a cerrar un polígono.', ' i els costats no arriben a tancar cap polígon.', ', and its sides do not close into a polygon.'));
         } else if (nv >= 3) {
-          h += ok(t('<b>Solución acotada.</b> La región factible está encerrada por un polígono convexo de ', '<b>Solució acotada.</b> La regió factible està tancada per un polígon convex de ',
+          h += ok(t('<b>Solución acotada.</b> La región factible está encerrada por un polígono convexo de ', '<b>Solució fitada.</b> La regió factible està tancada per un polígon convex de ',
             '<b>Bounded solution.</b> The feasible region is enclosed by a convex polygon with ') + cuantos + '.');
         } else {
           h += ok(nv === 1
-            ? t('<b>Solución acotada.</b> La región factible es un único punto.', '<b>Solució acotada.</b> La regió factible és un únic punt.', '<b>Bounded solution.</b> The feasible region is a single point.')
-            : t('<b>Solución acotada.</b> La región factible es un segmento.', '<b>Solució acotada.</b> La regió factible és un segment.', '<b>Bounded solution.</b> The feasible region is a segment.'));
+            ? t('<b>Solución acotada.</b> La región factible es un único punto.', '<b>Solució fitada.</b> La regió factible és un únic punt.', '<b>Bounded solution.</b> The feasible region is a single point.')
+            : t('<b>Solución acotada.</b> La región factible es un segmento.', '<b>Solució fitada.</b> La regió factible és un segment.', '<b>Bounded solution.</b> The feasible region is a segment.'));
         }
         if (nv) {
           h += '<table class="ap-tbl"><thead><tr><th>' + t('Vértice', 'Vèrtex', 'Vertex') + '</th><th>' + t('Coordenadas', 'Coordenades', 'Coordinates') + '</th></tr></thead><tbody>';
@@ -1292,7 +1292,7 @@
           h += '</tbody></table>';
         }
         h += info(t('Según el libro, hay tres tipos de solución: <b>acotada</b>, cuando la región queda encerrada por un polígono convexo; <b>no acotada</b>, cuando se extiende al infinito; y <b>sin solución</b>, cuando las condiciones se contradicen.',
-          'Segons el llibre, hi ha tres tipus de solució: <b>acotada</b>, quan la regió queda tancada per un polígon convex; <b>no acotada</b>, quan s’estén a l’infinit; i <b>sense solució</b>, quan les condicions es contradiuen.',
+          'Segons el llibre, hi ha tres tipus de solució: <b>fitada</b>, quan la regió queda tancada per un polígon convex; <b>no fitada</b>, quan s’estén a l’infinit; i <b>sense solució</b>, quan les condicions es contradiuen.',
           'According to the textbook there are three types of solution: <b>bounded</b>, when the region is enclosed by a convex polygon; <b>unbounded</b>, when it extends to infinity; and <b>no solution</b>, when the conditions contradict each other.'));
         h += warn(t('A veces a la región factible se la llama, cariñosamente, el <b>corralito</b>. Y un dato importante: es un conjunto <b>convexo</b>, es decir, dados dos puntos cualesquiera de la región, el segmento que los une está también dentro. Cada punto «ve» a todos los demás.',
           'De vegades la regió factible s’anomena, afectuosament, el <b>corralet</b>. I una dada important: és un conjunt <b>convex</b>, és a dir, donats dos punts qualssevol de la regió, el segment que els uneix també és a dins. Cada punt «veu» tots els altres.',
@@ -1303,10 +1303,10 @@
 
   reg('tiposregion', function (node) {
     var EJ = [
-      { l: t('Acotada', 'Acotada', 'Bounded'), s: '1 0 >= 0\n0 1 >= 0\n1 1 <= 10\n1 2 <= 8',
+      { l: t('Acotada', 'Fitada', 'Bounded'), s: '1 0 >= 0\n0 1 >= 0\n1 1 <= 10\n1 2 <= 8',
         d: t('Cuatro restricciones que se cierran entre sí. Fíjate: ', 'Quatre restriccions que es tanquen entre elles. Fixa’t: ', 'Four constraints that close the region. Notice that ') + k('x+y\\leq 10') +
           t(' no recorta nada, porque las otras tres ya la cumplen (es <b>redundante</b>).', ' no retalla res, perquè les altres tres ja la compleixen (és <b>redundant</b>).', ' cuts nothing off, because the other three already guarantee it (it is <b>redundant</b>).') },
-      { l: t('No acotada', 'No acotada', 'Unbounded'), s: '1 0 >= 0\n0 1 >= 0\n1 1 >= 4\n1 3 >= 6',
+      { l: t('No acotada', 'No fitada', 'Unbounded'), s: '1 0 >= 0\n0 1 >= 0\n1 1 >= 4\n1 3 >= 6',
         d: t('Las desigualdades apuntan hacia fuera: la región se extiende sin límite.', 'Les desigualtats apunten cap enfora: la regió s’estén sense límit.', 'The inequalities point outwards: the region stretches without limit.') },
       { l: t('Sin solución', 'Sense solució', 'No solution'), s: '1 1 <= 2\n1 1 >= 8',
         d: t('Dos condiciones incompatibles: la suma no puede ser a la vez menor o igual que 2 y mayor o igual que 8.', 'Dues condicions incompatibles: la suma no pot ser alhora menor o igual que 2 i major o igual que 8.', 'Two incompatible conditions: the sum cannot be at most 2 and at least 8 at the same time.') },
@@ -1318,7 +1318,7 @@
     var norm = function (s) { return String(s).replace(/[ \t]+/g, ' ').trim(); };
     build(node, t('Applet · Los tres tipos de región', 'Applet · Els tres tipus de regió', 'Applet · The three types of region'),
       t('Pulsa un ejemplo y observa la diferencia. Después cambia los números del sistema y busca cuándo una región acotada se vuelve no acotada o desaparece.',
-        'Prem un exemple i observa la diferència. Després canvia els nombres del sistema i busca quan una regió acotada es torna no acotada o desapareix.',
+        'Prem un exemple i observa la diferència. Després canvia els nombres del sistema i busca quan una regió fitada es torna no fitada o desapareix.',
         'Press an example and see the difference. Then change the numbers in the system and find when a bounded region becomes unbounded or disappears.') +
       '<br>' + FORMATO_SIS,
       [{ id: 'S', label: t('Sistema', 'Sistema', 'System'), rows: 6, value: EJ[0].s },
@@ -1342,8 +1342,8 @@
         var nv = !vac ? V.length : 0;
         var txt = nv + ' ' + (nv === 1 ? t('vértice', 'vèrtex', 'vertex') : t('vértices', 'vèrtexs', 'vertices'));
         if (vac) h += err(t('<b>Sin solución</b>: la intersección de los semiplanos es vacía.', '<b>Sense solució</b>: la intersecció dels semiplans és buida.', '<b>No solution</b>: the half-planes have an empty intersection.'));
-        else if (!aco) h += warn(t('Región <b>no acotada</b>, con ', 'Regió <b>no acotada</b>, amb ', '<b>Unbounded</b> region, with ') + txt + '.');
-        else h += ok(t('Región <b>acotada</b>, con ', 'Regió <b>acotada</b>, amb ', '<b>Bounded</b> region, with ') + txt + '.');
+        else if (!aco) h += warn(t('Región <b>no acotada</b>, con ', 'Regió <b>no fitada</b>, amb ', '<b>Unbounded</b> region, with ') + txt + '.');
+        else h += ok(t('Región <b>acotada</b>, con ', 'Regió <b>fitada</b>, amb ', '<b>Bounded</b> region, with ') + txt + '.');
         h += info(t('Los casos <b>un solo punto</b> y <b>un segmento</b> casi no aparecen en los libros, pero conviene verlos: si solo hay un punto factible, ese es el óptimo sin calcular nada.',
           'Els casos <b>un sol punt</b> i <b>un segment</b> gairebé no surten als llibres, però convé veure’ls: si només hi ha un punt factible, aquest és l’òptim sense calcular res.',
           'The <b>single point</b> and <b>segment</b> cases rarely appear in textbooks, but they are worth seeing: if there is only one feasible point, it is the optimum without any calculation.'));

@@ -676,7 +676,7 @@
   var ESC_P = {
     clasico: '1 1 1; 1 k 1; 1 1 k',
     dos: 'k 1; 1 k',
-    rect: '1 2 3; 2 k 6; 1 1 k',
+    rect: 'k 1 1; 1 k 1; 1 1 k',
     tresCuatro: '1 1 1 1; 1 k 1 1; 1 1 k 1',
     lineal: '1 2; 2 k',
     sinRaiz: '1 0 0; 0 1 0; 0 0 k^2+1'
@@ -1766,13 +1766,13 @@
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
         { id: 'letra', label: 'Letra del parámetro', type: 'text', value: 'k', ancho: '8rem' },
-        { id: 'kv', label: 'Valor de k para probar', type: 'range', min: -4, max: 4, step: 0.5, value: 2, ancho: '13rem' },
+        { id: 'kv', label: 'Valor del parámetro para probar', type: 'range', min: -4, max: 4, step: 0.5, value: 2, ancho: '13rem' },
         { id: 'pasos', label: 'Ver los pasos de la discusión', type: 'check', value: true },
         chips([
           { txt: 'Clásico 3×3 · k = 1', tip: 'un solo valor crítico', set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: true } },
           { txt: 'Orden 2 · dos valores críticos', tip: 'k² − 1 = 0', set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Determinante lineal en k', tip: 'un único valor crítico', set: { P: ESC_P.lineal.replace(/; /g, '\n'), letra: 'k', kv: 4, pasos: true } },
-          { txt: 'Matriz 3×3 con dos casos', tip: 'el rango baja de distinta forma', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 3, pasos: true } },
+          { txt: 'Matriz 3×3 con dos casos', tip: 'el rango baja de distinta forma', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Matriz 3×4 (no cuadrada)', tip: 'el rango se estudia con menores de orden 3', set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: false } },
           { txt: 'Sin valores críticos', tip: 'k² + 1 nunca se anula', set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', kv: 0, pasos: true } },
           { txt: 'Otra letra: m', tip: 'el parámetro no tiene que llamarse k', set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', kv: 3, pasos: true } }
@@ -1857,7 +1857,7 @@
           });
         }
 
-        h1 += titulo('Paso 3 · el rango caso por caso');
+        h1 += titulo('Paso ' + (MP.f === MP.c ? 3 : 2) + ' · el rango caso por caso');
         h1 += S.tabla(['Caso', 'Rango', 'Por qué'], E.tabla.map(function (t) {
           return { celdas: [K(t.condicion), K(String(t.rango)), t.explicacion] };
         }));
@@ -1871,6 +1871,7 @@
           'caer justo en un valor crítico o entre dos. Ahora vale ' + K(letra + ' = ' + FT(kv)) + '.' +
           (E.criticos.some(function (c) { return c.valor.irracional; }) ? ' Los valores críticos irracionales no se pueden alcanzar exactamente con el deslizador: su rango está en la tabla de arriba.' : ''));
         h1 += caja('Matriz para ' + letra + ' = ' + nTxt(kv), cap().matTex(Ak));
+        if (MP.f === MP.c) h1 += caja('Determinante para ' + letra + ' = ' + nTxt(kv), '\\det(A) = ' + FT(cap().det(Ak)));
         h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rango para ' + letra + ' = ' + nTxt(kv));
         var esCritico = E.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
@@ -1891,8 +1892,8 @@
             filasSel: RMk.menorTestigo.filas, colsSel: RMk.menorTestigo.cols,
             pie: ['Al sustituir el parámetro queda una matriz corriente, y su rango se calcula como siempre.'],
             label: 'Matriz con el parámetro sustituido y su menor testigo',
-            cap: 'El menor testigo cambia según el valor del parámetro: eso es exactamente lo que hace que ' +
-              'el rango dé un salto.'
+            cap: 'Fuera de los valores críticos el testigo tiene el orden del caso general; en ellos se anulan todos los ' +
+              'menores de ese orden y el testigo es más pequeño: ahí está el salto del rango.'
           });
         }
 
@@ -1938,10 +1939,10 @@
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
         { id: 'letra', label: 'Letra del parámetro', type: 'text', value: 'k', ancho: '8rem' },
-        { id: 'orden', label: '1) Orden del menor que miro primero', type: 'number', min: 1, max: 6, value: 3, ancho: '11rem' },
-        { id: 'rgen', label: '2) Rango en el caso general', type: 'number', min: 0, max: 6, value: 3, ancho: '11rem' },
-        { id: 'raices', label: '3) Valores críticos de k', type: 'text', value: '1', ancho: '11rem' },
-        { id: 'rangos', label: '4) Rango en cada valor crítico', type: 'text', value: '1', ancho: '11rem' },
+        { id: 'orden', label: '1) Orden del menor que miro primero', type: 'number', min: 1, max: 6, value: '', ancho: '11rem' },
+        { id: 'rgen', label: '2) Rango en el caso general', type: 'number', min: 0, max: 6, value: '', ancho: '11rem' },
+        { id: 'raices', label: '3) Valores críticos (o «ninguno»)', type: 'text', value: '', ancho: '11rem' },
+        { id: 'rangos', label: '4) Rango en cada valor crítico', type: 'text', value: '', ancho: '11rem' },
         { id: 'final', label: 'Ver la discusión redactada', type: 'check', value: true },
         chips([
           {
@@ -1962,7 +1963,7 @@
           },
           {
             txt: 'Matriz 3×4 (no cuadrada)', tip: 'no hay determinante: menores de orden 3',
-            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
+            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Sin valores críticos', tip: 'la respuesta correcta es «ninguno»',
@@ -1991,6 +1992,12 @@
             MP.f + '×' + MP.c + '.');
         }
         var E = cap().rangoParamEstudio(MP, letra);
+        var sinResponder = !String(v.orden).trim() || !String(v.rgen).trim() || !String(v.raices).trim() ||
+          (!String(v.rangos).trim() && !/^\s*(ninguno|ninguna|no hay|nada)\s*$/i.test(String(v.raices)));
+        if (sinResponder) {
+          return caja('Matriz con parámetro, de dimensión ' + MP.f + '×' + MP.c, E.matTex) +
+            aviso('Todavía no hay respuestas que corregir. Rellena las casillas <b>1, 2 y 3</b> y, si hay valores críticos, la <b>4</b> (si no hay ninguno, escribe «ninguno» en la 3).');
+        }
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'El orden del menor que miras primero');
         var rgenEl = S.entero(v.rgen, 0, 6, 'El rango en el caso general');
@@ -2158,8 +2165,7 @@
         ]);
         h1 += (aciertos === deTotal
           ? bien('Discusión completa y correcta: ' + S.badge('4/4', 'ok') + ' Puedes copiarla tal cual en el examen.')
-          : aviso('Corrige lo señalado y vuelve a pulsar «Calcular»: los avisos se rehacen enteros cada vez, ' +
-              'no se acumulan.'));
+          : aviso('Corrige lo señalado: el applet vuelve a corregir cada vez que cambias una casilla.'));
 
         h1 += figRecta(E.criticos, E.generico, letra, null);
 

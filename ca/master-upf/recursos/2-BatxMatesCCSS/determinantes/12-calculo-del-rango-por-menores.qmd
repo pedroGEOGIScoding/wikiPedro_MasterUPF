@@ -128,7 +128,7 @@ Pren $M = a_{11} = 0$. Els seus dos orlats, $\begin{vmatrix} 0 & 1 \\ 0 & 0 \end
 ::: {.callout-note}
 ## Càlcul del rang per orlats, pas a pas
 
-**Pas 0.** Si $A$ és la matriu nul·la, $\operatorname{rg}(A) = 0$ i s'ha acabat. Escriu també la cota $\operatorname{rg}(A)\le\min\{m,n\}$.
+**Pas 0.** Si $A$ és la matriu nul·la, $\operatorname{rg}(A) = 0$ i s'ha acabat. Escriu també la fita $\operatorname{rg}(A)\le\min\{m,n\}$.
 
 **Pas 1.** Cerca un element diferent de zero. És un menor d'ordre $1$ no nul, per tant $\operatorname{rg}(A)\ge 1$. Convé triar un $1$ o un $-1$ si n'hi ha algun.
 
@@ -149,7 +149,7 @@ Aquesta elecció decideix quant treballaràs, perquè el menor triat apareixerà
 
 1. **Cerca zeros al voltant.** Si tries una submatriu envoltada de zeros, els orlats tindran molts zeros i es calcularan gairebé de cap.
 2. **Busca uns i menys uns.** Un menor com $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix}$ o $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix}$ val $1$ i no arrossega nombres grans.
-3. **Si hi ha paràmetres, evita’ls.** Quan la matriu depèn de $k$, intenta que el menor de partida **no contingui el paràmetre**. Així la seva no anul·lació queda garantida per a tots els valors de $k$ i la cota inferior del rang no depèn de la discussió. És la idea central de l'apartat següent.
+3. **Si hi ha paràmetres, evita’ls.** Quan la matriu depèn de $k$, intenta que el menor de partida **no contingui el paràmetre**. Així la seva no anul·lació queda garantida per a tots els valors de $k$ i la fita inferior del rang no depèn de la discussió. És la idea central de l'apartat següent.
 
 I una observació important: si en la matriu apareixen a simple vista dues files iguals, proporcionals o una que és suma d'altres dues, anota-ho abans de començar. Cada relació d'aquest tipus anul·la de cop famílies completes de menors.
 :::
@@ -164,7 +164,7 @@ $$
 A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}
 $$
 
-**Pas 0: cota.** $\operatorname{rg}(A)\le\min\{3,4\} = 3$. La matriu no és nul·la, per tant el rang és $1$, $2$ o $3$.
+**Pas 0: fita.** $\operatorname{rg}(A)\le\min\{3,4\} = 3$. La matriu no és nul·la, per tant el rang és $1$, $2$ o $3$.
 
 **Pas 1: menor d'ordre $1$.** Prenem $a_{11} = 1 \neq 0$. Per tant, $\operatorname{rg}(A)\ge 1$. Triem aquest element perquè val $1$ i està en una cantonada, cosa que facilita els orlats.
 
@@ -230,7 +230,7 @@ $$
 B = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 2 & 1 & 3 & 0 \\ 0 & 1 & -1 & -2 \\ 1 & 1 & 1 & 1 \end{pmatrix}
 $$
 
-**Pas 0: cota.** $\operatorname{rg}(B)\le 4$. En ser quadrada, el més ràpid seria calcular $|B|$; ho farem, però al final, per veure l'algorisme complet en acció.
+**Pas 0: fita.** $\operatorname{rg}(B)\le 4$. En ser quadrada, el més ràpid seria calcular $|B|$; ho farem, però al final, per veure l'algorisme complet en acció.
 
 **Pas 1: menor d'ordre $1$.** Prenem $b_{11} = 1 \neq 0$, per tant $\operatorname{rg}(B)\ge 1$.
 
@@ -317,7 +317,7 @@ Introdueix una matriu i segueix amb l'applet el mètode dels orlats pas a pas: b
 - **Canviar de menor a mig procés.** Els orlats que es calculen han d'envoltar **el mateix** menor. Si barreges menors d'ordre $2$ diferents, la llista de determinants que examines ja no cobreix el que el teorema exigeix.
 - **Comptar malament els orlats.** Són $(m-h)(n-h)$, no $m-h$ ni $n-h$. En una matriu $4\times 5$, un menor d'ordre $2$ té $(4-2)(5-2) = 6$ orlats.
 - **Desordenar files o columnes quan s'escriu l'orlat.** Les llistes van sempre en ordre creixent; reordenar-les canvia el signe i confon.
-- **Oblidar la cota superior.** Quan s'arriba a un menor no nul d'ordre $\min\{m,n\}$ el procés **s'acaba**: no hi ha cap ordre superior. No cal buscar orlats que no existeixen.
+- **Oblidar la fita superior.** Quan s'arriba a un menor no nul d'ordre $\min\{m,n\}$ el procés **s'acaba**: no hi ha cap ordre superior. No cal buscar orlats que no existeixen.
 - **Ignorar les relacions visibles.** Si una fila és suma d'altres dues, tots els menors que usin les tres s'anul·len. Detectar-ho estalvia pàgines de càlcul.
 :::
 
@@ -401,7 +401,7 @@ usant el fet que $F_3 = F_1 + F_2$ per a descartar els menors d'ordre $3$ sense 
 
 **1.** En una matriu $3\times 5$, un menor d'ordre $2$ té $(3-2)(5-2) = 1\cdot 3 = 3$ orlats. En una $4\times 6$, un menor d'ordre $3$ té $(4-3)(6-3) = 1\cdot 3 = 3$ orlats.
 
-**2.** *Cota:* $\operatorname{rg}(A)\le 3$. *Ordre 1:* $a_{11} = 1\neq 0$. *Ordre 2:* orlant amb la fila $2$ i la columna $2$ surt $\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 0$; es prova amb la fila $2$ i la columna $3$:
+**2.** *Fita:* $\operatorname{rg}(A)\le 3$. *Ordre 1:* $a_{11} = 1\neq 0$. *Ordre 2:* orlant amb la fila $2$ i la columna $2$ surt $\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 0$; es prova amb la fila $2$ i la columna $3$:
 
 $$
 \begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1 \neq 0
@@ -413,7 +413,7 @@ $$
 \operatorname{rg}(A) = 2
 $$
 
-**3.** *Cota:* $\operatorname{rg}(B)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
+**3.** *Fita:* $\operatorname{rg}(B)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
 
 $$
 \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
@@ -429,7 +429,7 @@ Els dos orlats són nuls, per tant $\operatorname{rg}(B) = 2$.
 
 **4.** **No** es pot concloure. En una matriu $4\times 4$, un menor d'ordre $2$ té $(4-2)(4-2) = 4$ orlats, i el teorema exigeix que **els quatre** siguin nuls. Falten per examinar-ne dos. Si algun dels dos restants no s'anul·la, el rang és almenys $3$ i cal continuar el procés amb ell.
 
-**5.** *Cota:* $\operatorname{rg}(C)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
+**5.** *Fita:* $\operatorname{rg}(C)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
 
 $$
 \begin{vmatrix} 2 & 1 \\ 1 & 0 \end{vmatrix} = 0 - 1 = -1 \neq 0
@@ -451,7 +451,7 @@ que és el rang màxim possible per a aquesta dimensió.
 
 **7.** Es compleixen les dues hipòtesis del teorema —el menor d'ordre $3$ no és nul i tots els seus orlats, que són dos, s'anul·len—, per tant $\operatorname{rg}(D) = 3$. La matriu té $5$ files i només $3$ d'independents, de manera que es poden suprimir $5 - 3 = 2$ files (les que són combinació lineal de les tres independents triades) sense que canviï el rang. Observa que $3 = \min\{5,4\} - 1$, és a dir, la matriu no té rang màxim.
 
-**8.** *Cota:* $\operatorname{rg}(E)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
+**8.** *Fita:* $\operatorname{rg}(E)\le 3$. *Ordre 2:* amb les files $1$, $2$ i les columnes $1$, $2$,
 
 $$
 \begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} = 2 - 1 = 1 \neq 0

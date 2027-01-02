@@ -111,10 +111,10 @@
     if (r.escapa) {
       return I.warn(mx
         ? t('<b>No hay máximo</b>: la región no está acotada en esa dirección y la función puede crecer sin límite.',
-          '<b>No hi ha màxim</b>: la regió no està acotada en aquesta direcció i la funció pot créixer sense límit.',
+          '<b>No hi ha màxim</b>: la regió no està fitada en aquesta direcció i la funció pot créixer sense límit.',
           '<b>There is no maximum</b>: the region is unbounded in that direction and the function can grow without limit.')
         : t('<b>No hay mínimo</b>: la región no está acotada en esa dirección y la función puede disminuir sin límite.',
-          '<b>No hi ha mínim</b>: la regió no està acotada en aquesta direcció i la funció pot disminuir sense límit.',
+          '<b>No hi ha mínim</b>: la regió no està fitada en aquesta direcció i la funció pot disminuir sense límit.',
           '<b>There is no minimum</b>: the region is unbounded in that direction and the function can decrease without limit.'));
     }
     if (!r.V.length) {
@@ -253,7 +253,7 @@
         if (r.vac) return h + conclusion(r, v.modo);
         h += grafico(p.L, r, o) + tabla(r) + conclusion(r, v.modo);
         h += I.info(t('<b>Teorema fundamental</b>: si la región es acotada y no vacía, la función tiene máximo y mínimo, y ambos se alcanzan en vértices. Si dos vértices empatan en el óptimo, también lo alcanzan todos los puntos del lado que los une.',
-          '<b>Teorema fonamental</b>: si la regió és acotada i no és buida, la funció té màxim i mínim, i tots dos s’assoleixen en vèrtexs. Si dos vèrtexs empaten en l’òptim, també l’assoleixen tots els punts del costat que els uneix.',
+          '<b>Teorema fonamental</b>: si la regió és fitada i no és buida, la funció té màxim i mínim, i tots dos s’assoleixen en vèrtexs. Si dos vèrtexs empaten en l’òptim, també l’assoleixen tots els punts del costat que els uneix.',
           '<b>Fundamental theorem</b>: if the region is bounded and non-empty, the function has a maximum and a minimum, and both are reached at vertices. If two vertices tie for the optimum, every point of the side joining them is optimal too.'));
         return h;
       });
@@ -333,7 +333,7 @@
           'We maximise x + y: the function is parallel to one side of the region, so every point of that segment gives the same optimum.') },
       abierta: { S: '1 0 >= 0\n0 1 >= 0\n1 -1 >= 0', f: '1 1',
         d: t('Maximizamos x + y en una región no acotada: siempre hay una recta de nivel mejor. Aun así, el <b>mínimo</b> sí existe.',
-          'Maximitzem x + y en una regió no acotada: sempre hi ha una recta de nivell millor. Tot i això, el <b>mínim</b> sí que existeix.',
+          'Maximitzem x + y en una regió no fitada: sempre hi ha una recta de nivell millor. Tot i això, el <b>mínim</b> sí que existeix.',
           'We maximise x + y over an unbounded region: there is always a better level line. Even so, the <b>minimum</b> does exist.') },
       vacia: { S: '1 1 <= 2\n1 1 >= 8', f: '1 1',
         d: t('Las dos restricciones se contradicen: no hay región factible.', 'Les dues restriccions es contradiuen: no hi ha regió factible.', 'The two constraints contradict each other: there is no feasible region.') }
@@ -342,7 +342,7 @@
       t('Elige un caso y observa qué ocurre con la recta de nivel óptima.', 'Tria un cas i observa què passa amb la recta de nivell òptima.', 'Choose a case and see what happens to the optimal level line.'),
       [{ id: 'caso', label: t('Caso', 'Cas', 'Case'), type: 'select', value: 'unica', options: [
         { value: 'unica', label: t('Única', 'Única', 'Unique') }, { value: 'multiple', label: t('Múltiple', 'Múltiple', 'Multiple') },
-        { value: 'abierta', label: t('No acotada', 'No acotada', 'Unbounded') }, { value: 'vacia', label: t('No factible', 'No factible', 'Infeasible') }] }],
+        { value: 'abierta', label: t('No acotada', 'No fitada', 'Unbounded') }, { value: 'vacia', label: t('No factible', 'No factible', 'Infeasible') }] }],
       function (v) {
         var c = CASOS[v.caso], p = I.parseSis(c.S), o = objetivo(c.f), r = optimo(p.L, o, 'max');
         var h = '<p>' + c.d + '</p><div class="mx-flex">' + kd('f(x,y)=' + fTex(o)) + kd(I.texSis(p.L)) + '</div>';
@@ -420,7 +420,7 @@
     region: function () { return t('Dietas que cumplen los mínimos', 'Dietes que compleixen els mínims', 'Diets meeting the minimums'); },
     nota: function () {
       return I.info(t('En una dieta las restricciones suelen ser «al menos», por eso la región suele ser no acotada. Eso no impide que exista un <b>mínimo</b>.',
-        'En una dieta les restriccions solen ser «almenys», per això la regió sol ser no acotada. Això no impedeix que hi hagi un <b>mínim</b>.',
+        'En una dieta les restriccions solen ser «almenys», per això la regió sol ser no fitada. Això no impedeix que hi hagi un <b>mínim</b>.',
         'In a diet the constraints are usually “at least”, so the region is usually unbounded. That does not stop a <b>minimum</b> from existing.'));
     }
   });

@@ -676,7 +676,7 @@
   var ESC_P = {
     clasico: '1 1 1; 1 k 1; 1 1 k',
     dos: 'k 1; 1 k',
-    rect: '1 2 3; 2 k 6; 1 1 k',
+    rect: 'k 1 1; 1 k 1; 1 1 k',
     tresCuatro: '1 1 1 1; 1 k 1 1; 1 1 k 1',
     lineal: '1 2; 2 k',
     sinRaiz: '1 0 0; 0 1 0; 0 0 k^2+1'
@@ -1766,13 +1766,13 @@
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
         { id: 'letra', label: 'Parameter letter', type: 'text', value: 'k', ancho: '8rem' },
-        { id: 'kv', label: 'Value of k to test', type: 'range', min: -4, max: 4, step: 0.5, value: 2, ancho: '13rem' },
+        { id: 'kv', label: 'Parameter value to test', type: 'range', min: -4, max: 4, step: 0.5, value: 2, ancho: '13rem' },
         { id: 'pasos', label: 'See the steps of the discussion', type: 'check', value: true },
         chips([
           { txt: 'Classic 3×3 · k = 1', tip: 'a single critical value', set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: true } },
           { txt: 'Order 2 · two critical values', tip: 'k² − 1 = 0', set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Determinant linear in k', tip: 'a single critical value', set: { P: ESC_P.lineal.replace(/; /g, '\n'), letra: 'k', kv: 4, pasos: true } },
-          { txt: 'Matrix 3×3 with two cases', tip: 'the rank drops in different ways', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 3, pasos: true } },
+          { txt: 'Matrix 3×3 with two cases', tip: 'the rank drops in different ways', set: { P: ESC_P.rect.replace(/; /g, '\n'), letra: 'k', kv: 1, pasos: true } },
           { txt: 'Matrix 3×4 (non-square)', tip: 'the rank is studied with minors of order 3', set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', kv: 2, pasos: false } },
           { txt: 'No critical values', tip: 'k² + 1 is never zero', set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', kv: 0, pasos: true } },
           { txt: 'Another letter: m', tip: 'the parameter does not have to be called k', set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', kv: 3, pasos: true } }
@@ -1842,7 +1842,7 @@
           }
         } else {
           h1 += titulo('Step 1 · the matrix is not square: minors of order ' + E.maximo);
-          h1 += parrafo('A matrix of size ' + MP.f + '×' + MP.c + ' <b>it has no determinant</b>. What we ' +
+          h1 += parrafo('A matrix of size ' + MP.f + '×' + MP.c + ' <b>has no determinant</b>. What we ' +
             'study are its minors of order ' + K(String(E.maximo)) + ': if any of them is non-zero, ' +
             'the rank is ' + K(String(E.maximo)) + '; and if all of them vanish for some value of ' + K(letra) +
             ', we have to go down an order. The applet has already done that study for all the critical values.');
@@ -1857,7 +1857,7 @@
           });
         }
 
-        h1 += titulo('Step 3 · the rank case by case');
+        h1 += titulo('Step ' + (MP.f === MP.c ? 3 : 2) + ' · the rank case by case');
         h1 += S.tabla(['Case', 'Rank', 'Why'], E.tabla.map(function (t) {
           return { celdas: [K(t.condicion), K(String(t.rango)), t.explicacion] };
         }));
@@ -1871,6 +1871,7 @@
           'land right on a critical value or between two. Its value now is ' + K(letra + ' = ' + FT(kv)) + '.' +
           (E.criticos.some(function (c) { return c.valor.irracional; }) ? ' Irrational critical values cannot be reached exactly with the slider: their rank is shown in the table above.' : ''));
         h1 += caja('Matrix for ' + letra + ' = ' + nTxt(kv), cap().matTex(Ak));
+        if (MP.f === MP.c) h1 += caja('Determinant for ' + letra + ' = ' + nTxt(kv), '\\det(A) = ' + FT(cap().det(Ak)));
         h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rank for ' + letra + ' = ' + nTxt(kv));
         var esCritico = E.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
@@ -1891,8 +1892,8 @@
             filasSel: RMk.menorTestigo.filas, colsSel: RMk.menorTestigo.cols,
             pie: ['Substituting the parameter leaves an ordinary matrix, and its rank is calculated as usual.'],
             label: 'Matrix with the parameter substituted and its witness minor',
-            cap: 'The witness minor changes with the value of the parameter: that is exactly what makes ' +
-              'the rank jump.'
+            cap: 'Away from the critical values the witness has the order of the general case; at a critical value every ' +
+              'minor of that order vanishes and the witness is smaller: that is the jump in rank.'
           });
         }
 
@@ -1938,10 +1939,10 @@
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
         { id: 'letra', label: 'Parameter letter', type: 'text', value: 'k', ancho: '8rem' },
-        { id: 'orden', label: '1) Order of the minor I look at first', type: 'number', min: 1, max: 6, value: 3, ancho: '11rem' },
-        { id: 'rgen', label: '2) Rank in the general case', type: 'number', min: 0, max: 6, value: 3, ancho: '11rem' },
-        { id: 'raices', label: '3) Critical values of k', type: 'text', value: '1', ancho: '11rem' },
-        { id: 'rangos', label: '4) Rank at each critical value', type: 'text', value: '1', ancho: '11rem' },
+        { id: 'orden', label: '1) Order of the minor I look at first', type: 'number', min: 1, max: 6, value: '', ancho: '11rem' },
+        { id: 'rgen', label: '2) Rank in the general case', type: 'number', min: 0, max: 6, value: '', ancho: '11rem' },
+        { id: 'raices', label: '3) Critical values (or “none”)', type: 'text', value: '', ancho: '11rem' },
+        { id: 'rangos', label: '4) Rank at each critical value', type: 'text', value: '', ancho: '11rem' },
         { id: 'final', label: 'See the discussion written out', type: 'check', value: true },
         chips([
           {
@@ -1962,7 +1963,7 @@
           },
           {
             txt: 'Matrix 3×4 (non-square)', tip: 'no determinant: minors of order 3',
-            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
+            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'No critical values', tip: 'the correct answer is “none”',
@@ -1991,6 +1992,12 @@
             MP.f + '×' + MP.c + '.');
         }
         var E = cap().rangoParamEstudio(MP, letra);
+        var sinResponder = !String(v.orden).trim() || !String(v.rgen).trim() || !String(v.raices).trim() ||
+          (!String(v.rangos).trim() && !/^\s*(none|ninguno|ninguna|no hay|nada)\s*$/i.test(String(v.raices)));
+        if (sinResponder) {
+          return caja('Matrix with a parameter, of size ' + MP.f + '×' + MP.c, E.matTex) +
+            aviso('There are no answers to check yet. Fill in boxes <b>1, 2 and 3</b> and, if there are critical values, box <b>4</b> (if there are none, write “none” in box 3).');
+        }
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'The order of the minor you look at first');
         var rgenEl = S.entero(v.rgen, 0, 6, 'The rank in the general case');
@@ -2158,8 +2165,7 @@
         ]);
         h1 += (aciertos === deTotal
           ? bien('Complete and correct discussion: ' + S.badge('4/4', 'ok') + ' You can copy it just like that in the exam.')
-          : aviso('Fix what is pointed out and press “Calculate” again: the messages are fully regenerated each time, ' +
-              'they do not accumulate.'));
+          : aviso('Fix what is pointed out: the applet checks again every time you change a box.'));
 
         h1 += figRecta(E.criticos, E.generico, letra, null);
 

@@ -1791,7 +1791,7 @@
             (p.op ? op(p.op) : '') + KD(alg().matTex(p.M)));
         });
         hh += M.paso(String(RP.pasos.length), M.texifica(RP.resumen), 'ap-paso-clave');
-        hh += M.paso(String(RP.pasos.length + 1), 'Recorda la cota: ' +
+        hh += M.paso(String(RP.pasos.length + 1), 'Recorda la fita: ' +
           K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' + Math.min(A.f, A.c)) + '.');
         return hh;
       }

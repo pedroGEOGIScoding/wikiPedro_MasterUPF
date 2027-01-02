@@ -29,7 +29,7 @@ En los ejercicios habituales la respuesta tiene siempre la misma forma: hay un v
 ::: {.callout-tip}
 ## Por qué este apartado es el más importante del tema
 
-Aquí es donde el método de los determinantes gana sin discusión. Escalonar por Gauss una matriz con un parámetro obliga a dividir entre expresiones como $k-2$ o $m+1$, y cada división exige abrir un caso aparte: al cabo de tres pasos tienes un árbol de casos ingobernable y con alto riesgo de perder alguna rama.
+Aquí es donde el método de los determinantes gana sin discusión. Escalonar por Gauss una matriz con un parámetro obliga a dividir (o a multiplicar filas) por expresiones como $k-2$ o $m+1$, que pueden valer cero, y cada una exige abrir un caso aparte: al cabo de tres pasos tienes un árbol de casos ingobernable y con alto riesgo de perder alguna rama.
 
 Con determinantes no hay divisiones. El determinante de una matriz con parámetro es un **polinomio** en ese parámetro; se calcula una sola vez, se iguala a cero, se resuelve la ecuación y sus raíces son la lista completa y cerrada de valores conflictivos. Todo lo demás es rutina.
 
@@ -43,7 +43,7 @@ Y no es un ejercicio artificial: cuando en el próximo bloque discutas sistemas 
 
 **Paso 1.** Calcular $|A|$ en función del parámetro. Se obtiene un polinomio.
 
-**Paso 2.** **Factorizar** ese polinomio y resolver $|A| = 0$. Sean $k_1, k_2, \ldots$ sus raíces.
+**Paso 2.** **Factorizar** ese polinomio y resolver $|A| = 0$. Sean $k_1, k_2, \ldots$ sus raíces. (Si $|A|$ vale $0$ para **todos** los valores del parámetro, no hay caso general de rango $n$: se repite el estudio con los menores de orden $n-1$.)
 
 **Paso 3.** Para todo valor del parámetro **distinto** de esas raíces se tiene $|A|\neq 0$ y por tanto
 
@@ -175,7 +175,7 @@ $$
 | $k = -2$ | $2$ |
 | $k = 1$ | $1$ |
 
-**Lectura del resultado.** Las dos raíces se comportan de forma distinta y ese es el corazón del ejercicio. La raíz $k = 1$ es **doble** en el polinomio y en ella el rango se hunde hasta $1$, porque la matriz colapsa en tres filas iguales; la raíz $k = -2$ es simple y el rango solo baja un escalón. No hay ninguna regla que permita saltarse el estudio caso por caso, pero sí una intuición útil: cuanto más «degenera» la matriz al sustituir, más cae el rango.
+**Lectura del resultado.** Las dos raíces se comportan de forma distinta y ese es el corazón del ejercicio. La raíz $k = 1$ es **doble** en el polinomio y en ella el rango se hunde hasta $1$, porque la matriz colapsa en tres filas iguales; la raíz $k = -2$ es simple y el rango solo baja un escalón. No hay ninguna regla que permita saltarse el estudio caso por caso, pero sí una pista segura: en una **raíz simple** del determinante el rango baja **exactamente un escalón**; para que baje dos o más, la raíz tiene que ser múltiple, como $k = 1$ aquí. El recíproco no es cierto: una raíz múltiple puede bajar el rango solo un escalón.
 
 ::: {.callout-important}
 ## Por qué el caso general se resuelve tan rápido
@@ -219,7 +219,7 @@ $$
 \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 2 & 3 & 4 \end{vmatrix}
 $$
 
-Por Sarrus: positivos $1\cdot 2\cdot 4 + 1\cdot 3\cdot 2 + 1\cdot 1\cdot 3 = 8 + 6 + 3 = 17$; negativos $2\cdot 2\cdot 1 + 3\cdot 3\cdot 1 + 1\cdot 1\cdot 4 = 4 + 9 + 4 = 17$. Valor: $17 - 17 = 0$. Este orlado es nulo **siempre**, porque no contiene $k$.
+Por Sarrus: positivos $1\cdot 2\cdot 4 + 1\cdot 3\cdot 2 + 1\cdot 1\cdot 3 = 8 + 6 + 3 = 17$; negativos $2\cdot 2\cdot 1 + 3\cdot 3\cdot 1 + 1\cdot 1\cdot 4 = 4 + 9 + 4 = 17$. Valor: $17 - 17 = 0$. Este orlado no contiene $k$, así que vale lo mismo para cualquier valor del parámetro: es nulo **siempre**.
 
 *Segundo orlado* (columnas $1$, $2$, $4$):
 
@@ -270,7 +270,7 @@ y se ve que $F_3 = F_1 + F_2$, ya que $2 = 1+1$, $3 = 1+2$, $4 = 1+3$ y $5 = 1+4
 
 ### Applet · Discutir el rango según el parámetro {.unnumbered}
 
-Practica con el applet la discusión completa: introduce una matriz con parámetro, obtén el determinante factorizado, elige cada raíz y examina la matriz numérica que resulta; comprueba que el rango que obtienes en cada raíz coincide con el que el applet calcula y presta atención a las raíces múltiples, donde el rango suele caer más de un escalón.
+Practica con el applet la discusión completa: escribe tu matriz (o usa un ejemplo), toma las cuatro decisiones —orden del menor, rango en el caso general, valores críticos y rango en cada uno de ellos— y el applet corrige cada una. Presta atención a las raíces múltiples del determinante, las únicas en las que el rango puede caer más de un escalón.
 
 ::: {#panel-discuteParam .applet-panel data-applet-det="discuteParam"}
 :::
@@ -369,13 +369,13 @@ $$
 ::: {.callout-caution}
 ## Errores típicos de este apartado
 
-- **Suponer que todas las raíces dan el mismo rango.** Es lo que ocurre en el ejemplo 3 y lo que **no** ocurre en el ejemplo 1. Hay que comprobarlo caso por caso.
+- **Suponer que todas las raíces dan el mismo rango.** Ocurre en el ejemplo 3, pero **no** en el ejemplo 1: hay que comprobarlo caso por caso.
 - **No factorizar el determinante.** Un polinomio sin factorizar oculta las raíces múltiples y hace fácil perder alguna solución.
 - **Dejar el parámetro dentro del menor testigo.** Si el menor de orden $2$ que usas para acotar contiene $k$, su no anulación depende del caso y la cota deja de ser universal. Busca uno sin parámetro.
 - **Sustituir mal.** Al llevar $k = -2$ a la matriz, revisa los signos elemento a elemento. Un error de signo aquí cambia el rango del caso.
 - **Escribir una discusión con huecos.** La conclusión debe cubrir todos los valores del parámetro. Frases como «si $k$ es distinto de $1$» junto a «si $k = -2$» sin más dejan sin clasificar valores o los clasifican dos veces.
 - **Cambiar el criterio a mitad de camino.** Si empiezas la discusión de una matriz rectangular con un menor de orden $2$, sigue con **sus** orlados hasta el final.
-- **Anular el determinante y no seguir.** Que $|A| = 0$ solo dice que el rango no es máximo. Falta averiguar cuánto es.
+- **Ver que el determinante se anula y parar ahí.** Que $|A| = 0$ solo dice que el rango no es máximo. Falta averiguar cuánto es.
 :::
 
 ::: {.callout-warning}
@@ -390,7 +390,7 @@ La estructura de la respuesta escrita no es opcional; es parte de lo que se eval
 5. Un **apartado por cada raíz**, con la matriz numérica escrita y el menor testigo que decide el rango.
 6. Una **tabla o lista final** que recoja todos los casos.
 
-Si la matriz es rectangular no hay paso 2 en su forma habitual: se sustituye por la elección de un menor testigo y el examen de sus orlados, uno de los cuales dependerá del parámetro.
+Si la matriz es rectangular no hay paso 2 en su forma habitual: se sustituye por la elección de un menor testigo y el examen de sus orlados, uno de los cuales suele depender del parámetro.
 :::
 
 ::: {.callout-tip}
@@ -421,8 +421,8 @@ La conclusión «el rango no depende del parámetro» es una respuesta perfectam
 
 - Cuando la matriz depende de un parámetro, el rango es **una función del parámetro** y la respuesta es una **discusión por casos**.
 - **Matriz cuadrada:** calcular $|A|$, factorizarlo, resolver $|A| = 0$. Fuera de las raíces, el rango es máximo; en cada raíz, se sustituye y se calcula el rango de la matriz numérica resultante.
-- **Matriz rectangular:** no hay determinante. Se elige un **menor testigo sin parámetro**, se acota el rango por debajo y se examinan **sus orlados**, alguno de los cuales dependerá del parámetro.
-- **Cada raíz se estudia por separado.** Dos raíces distintas pueden dar rangos distintos, y las raíces múltiples suelen hacer caer el rango más de un escalón.
+- **Matriz rectangular:** no hay determinante. Se elige un **menor testigo sin parámetro**, se acota el rango por debajo y se examinan **sus orlados**, alguno de los cuales suele depender del parámetro.
+- **Cada raíz se estudia por separado.** Dos raíces distintas pueden dar rangos distintos. En una matriz cuadrada, una raíz simple del determinante baja el rango exactamente un escalón; solo una raíz múltiple puede bajarlo más (aunque no siempre lo hace).
 - El **menor testigo sin parámetro** es la mejor inversión de tiempo: fija una cota inferior válida para todos los casos.
 - El caso general cubre infinitos valores en una línea, porque un polinomio no nulo tiene un número finito de raíces.
 - La discusión final debe **cubrir todos los valores** del parámetro, sin huecos ni solapamientos, y presentarse ordenada en tabla o lista.

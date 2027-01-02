@@ -27,7 +27,7 @@
                   con qué combinación, escrita como igualdad
                   F_3 = 2F_1 - F_2.
      rango        Rango de una matriz: escalonado, filas con pivote,
-                  filas nulas, y la cota rg(A) <= min(m, n) comparada
+                  filas nulas, y la fita rg(A) <= min(m, n) comparada
                   en una figura de barras con el número de filas y de
                   columnas.
      rangoLab     Laboratorio de operaciones elementales. El alumno
@@ -817,7 +817,7 @@
       'El <b>rang</b> d\'una matriu és el nombre de files linealment independents que té, i coincideix amb ' +
       'el nombre de files no nul·les que queden en esglaonar-la. ' + EJEMPLO + ' Valen enters, decimals amb coma ' +
       '(<code>0,5</code>) i fraccions (<code>3/4</code>). L\'applet esglaona, assenyala les files que aporten ' +
-      'informació nova i les que no, i comprova la cota ' + K('\\operatorname{rg}(A) \\le \\min(m, n)') +
+      'informació nova i les que no, i comprova la fita ' + K('\\operatorname{rg}(A) \\le \\min(m, n)') +
       '. Si la matriu té un paràmetre, usa l\'applet «Rang d\'una matriu amb un paràmetre» de l\'apartat 1.13.',
       [
         {
@@ -831,7 +831,7 @@
           { txt: 'Files proporcionals', tip: 'rang 1', set: { A: ESC.proporcionales.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Una fila combinació de dues altres', tip: 'rang 2', set: { A: ESC.combinacion.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Matriu nul·la', tip: 'rang 0', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
-          { txt: 'Matriu 4×4', tip: 'la cota és 4', set: { A: ESC.cuatro.replace(/; /g, '\n'), pasos: true } },
+          { txt: 'Matriu 4×4', tip: 'la fita és 4', set: { A: ESC.cuatro.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Rectangular 2×4', tip: 'el rang no pot passar de 2', set: { A: '1 2 3 4\n0 1 2 3', pasos: true } }
         ])
       ],
@@ -878,14 +878,14 @@
         h += figBarras([
           { etq: 'files: m = ' + A.f, valor: A.f, col: COL.azul },
           { etq: 'columnes: n = ' + A.c, valor: A.c, col: COL.teal },
-          { etq: 'cota mín(m, n)', valor: cota, col: COL.naranja },
+          { etq: 'fita mín(m, n)', valor: cota, col: COL.naranja },
           { etq: 'rang de A', valor: P.rango, col: COL.verde }
         ], {
           titulo: 'El rang mai passa de mín(m, n)',
           pie: 'rg(A) = ' + P.rango + '   \u2264   mín(' + A.f + ', ' + A.c + ') = ' + cota,
-          label: 'Rang, files, columnes i cota',
+          label: 'Rang, files, columnes i fita',
           cap: 'El rang compta files independents, i no pot haver-hi més de ' + K('m') + ' ni més de ' +
-            K('n') + ': d\'aquí la cota ' + K('\\operatorname{rg}(A) \\le \\min(m,n)') + '.'
+            K('n') + ': d\'aquí la fita ' + K('\\operatorname{rg}(A) \\le \\min(m,n)') + '.'
         });
         h += M.kvs([
           'files m = <b>' + A.f + '</b>',
@@ -899,7 +899,7 @@
             K('\\operatorname{rg}(A) = \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
             '. Es diu que la matriu té <b>rang màxim</b> o rang complet.');
         } else {
-          h += aviso('El rang és <b>menor</b> que la cota: ' +
+          h += aviso('El rang és <b>menor</b> que la fita: ' +
             K('\\operatorname{rg}(A) = ' + P.rango + ' < \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
             '. Això significa que ' + (A.f - P.rango === 1 ? '1 fila depèn' : (A.f - P.rango) + ' files depenen') + ' de les altres.');
         }
@@ -1380,7 +1380,7 @@
           { txt: 'Un únic valor crític', tip: '1 1 1; 1 k 1; 1 1 k', set: { A: '1 1 1\n1 k 1\n1 1 k', kv: 1 } },
           { txt: 'Sense valors crítics', tip: 'el rang no depèn de k', set: { A: '1 0 k\n0 1 0', kv: 2 } },
           { txt: 'Files proporcionals si k = 2', tip: '1 2; k 2k', set: { A: '1 2\nk 2', kv: 2 } },
-          { txt: 'Rectangular 2×3', tip: 'la cota és 2', set: { A: '1 2 k\n2 4 2', kv: 1 } },
+          { txt: 'Rectangular 2×3', tip: 'la fita és 2', set: { A: '1 2 k\n2 4 2', kv: 1 } },
           { txt: 'Matriu 4×4 amb paràmetre', tip: 'estudi més llarg', set: { A: 'k 1 0 0\n1 k 0 0\n0 0 1 1\n0 0 1 k', kv: 1 } }
         ])
       ],
@@ -1411,7 +1411,7 @@
         h += titulo('Cas general i valors crítics');
         h += M.kvs([
           'rang genèric = <b>' + Q.generico + '</b>',
-          'cota mín(m, n) = <b>' + cota + '</b>',
+          'fita mín(m, n) = <b>' + cota + '</b>',
           'valors crítics = <b>' + Q.criticos.length + '</b>'
         ]);
         if (Q.criticos.length) {
