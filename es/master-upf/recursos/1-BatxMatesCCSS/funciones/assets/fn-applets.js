@@ -116,15 +116,23 @@
      Devuelve una funcion f(x). Lanza error con mensaje didactico.
      ================================================================= */
 
+  /* TOL solo es positiva al evaluar en un extremo calculado numéricamente (p. ej. ±√2):
+     allí un resultado como 4·10⁻¹⁶ es en realidad un cero */
+  var TOL = 0;
+  function cero(v) { return TOL && Math.abs(v) < TOL ? 0 : v; }
+  function uno(v) { return TOL && Math.abs(Math.abs(v) - 1) < TOL ? Math.sign(v) : v; }
+
   var FUNCS = {
-    sqrt: function (v) { return v < 0 ? NaN : Math.sqrt(v); },
-    cbrt: function (v) { return Math.cbrt(v); },
+    sqrt: function (v) { v = cero(v); return v < 0 ? NaN : Math.sqrt(v); },
+    cbrt: function (v) { return Math.cbrt(cero(v)); },
     abs: Math.abs,
-    ln: function (v) { return v <= 0 ? NaN : Math.log(v); },
-    log: function (v) { return v <= 0 ? NaN : Math.log10(v); },
-    log2: function (v) { return v <= 0 ? NaN : Math.log2(v); },
+    ln: function (v) { v = cero(v); return v <= 0 ? NaN : Math.log(v); },
+    log: function (v) { v = cero(v); return v <= 0 ? NaN : Math.log10(v); },
+    log2: function (v) { v = cero(v); return v <= 0 ? NaN : Math.log2(v); },
     exp: Math.exp,
-    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sin: Math.sin, cos: Math.cos,
+    tan: function (v) { return TOL && Math.abs(Math.cos(v)) < TOL ? NaN : Math.tan(v); },
+    asin: function (v) { return Math.asin(uno(v)); }, acos: function (v) { return Math.acos(uno(v)); }, atan: Math.atan,
     floor: Math.floor, round: Math.round, sign: Math.sign
   };
 
@@ -147,7 +155,7 @@
         if (s[i] === '*') { i++; v = bin(v, unary(), function (a, b) { return a * b; }); }
         else if (s[i] === '/') {
           i++;
-          v = bin(v, unary(), function (a, b) { return Math.abs(b) < 1e-14 ? NaN : a / b; });
+          v = bin(v, unary(), function (a, b) { return Math.abs(b) < Math.max(1e-14, TOL) ? NaN : a / b; });
         }
         else if (i < s.length && /[0-9x(a-z]/i.test(s[i]) && s[i] !== 'e' || (s[i] === 'e' && !/[0-9]/.test(s[i - 1] || ''))) {
           /* producto implicito: 2x, 3(x+1), xsqrt(x) */
@@ -168,7 +176,7 @@
         i++;
         var e = unary();
         return function (x) {
-          var bb = b(x), ee = e(x);
+          var bb = cero(b(x)), ee = e(x);
           if (bb < 0 && !Number.isInteger(ee)) return NaN;
           return Math.pow(bb, ee);
         };
@@ -231,6 +239,13 @@
     return (typeof v === 'number' && isFinite(v)) ? v : NaN;
   }
 
+  function enFrontera(f, x) {
+    TOL = 1e-9;
+    var v = safe(f, x);
+    TOL = 0;
+    return v;
+  }
+
   /* =================================================================
      3. DOMINIO, RECORRIDO, CORTES, SIMETRIA
      ================================================================= */
@@ -276,6 +291,12 @@
       var y = ys[k], lo, hi, j, m;
       if (isNaN(y)) continue;
       if (Math.abs(y) < 1e-10) { mete(X(k)); continue; }
+      [k - 1, k + 1].forEach(function (i) {      /* cero en un extremo, como √(x²−2) en ±√2 */
+        if (i < 0 || i > n || !isNaN(ys[i])) return;
+        var d = X(k), u = X(i), t, c;
+        for (t = 0; t < 60; t++) { c = (d + u) / 2; if (isNaN(safe(f, c))) u = c; else d = c; }
+        if (Math.abs(enFrontera(f, (d + u) / 2)) < 1e-7) mete((d + u) / 2);
+      });
       if (k > 0 && !isNaN(ys[k - 1]) && ys[k - 1] * y < 0) {
         lo = X(k - 1); hi = X(k);
         for (j = 0; j < 60; j++) { m = (lo + hi) / 2; if (safe(f, lo) * safe(f, m) <= 0) hi = m; else lo = m; }
@@ -301,8 +322,9 @@
     var c = snap(x);
     return Math.abs(c - x) < 1e-7 ? c : x;
   }
-  function tramos(f, a, b) {
-    var N = 4000, xs = [], y = [], k, j, m, cortes = {};
+  function tramos(f, a, b, N) {
+    N = N || 4000;
+    var xs = [], y = [], k, j, m, cortes = {};
     for (k = 0; k <= N; k++) xs.push(a + (b - a) * k / N);
     /* puntos "de libro" (enteros, medios, tercios…) que no existen: huecos aislados */
     [1, 2, 3, 4, 5, 10].forEach(function (d) {
@@ -319,8 +341,8 @@
     for (k = 0; k <= n; k++) y.push(safe(f, X(k)));
     function borde(xd, xu) {
       for (var j = 0; j < 60; j++) { var m = (xd + xu) / 2; if (isNaN(safe(f, m))) xu = m; else xd = m; }
-      var c = afina((xd + xu) / 2);
-      return { x: c, cerrado: !isNaN(safe(f, c)) };
+      var m0 = (xd + xu) / 2;
+      return { x: afina(m0), x0: m0, cerrado: !isNaN(enFrontera(f, m0)) };
     }
     for (k = 1; k <= n; k++) {          /* polos que caen entre dos muestras */
       if (isNaN(y[k - 1]) || isNaN(y[k])) continue;
@@ -360,13 +382,24 @@
     if (cur) { cur.hi = { x: b, cerrado: true, borde: true }; out.push(cur); }
     return out;
   }
-  /* infinito = true: el tramo que llega al borde de la ventana sigue hasta ∞ */
-  function texTramos(L, infinito) {
+  /* ¿existe f en todos los puntos que hay más allá de la ventana por un lado (s = −1 o 1)? */
+  function sigueHasta(f, s, desde) {
+    for (var k = 1; k <= 400; k++) {
+      var v = f(s * (desde + 0.4937 * k));
+      if (Number.isNaN(v)) return false;
+    }
+    return true;
+  }
+  /* inf = { izq, der }: lados en los que el tramo que llega al borde de la ventana sigue hasta ∞ */
+  function texTramos(L, inf) {
+    inf = inf || {};
     if (!L.length) return '\\varnothing';
-    if (infinito && L.length === 1 && L[0].lo.borde && L[0].hi.borde) return '\\mathbb{R}';
+    if (inf.izq && inf.der && L.length === 1 && L[0].lo.borde && L[0].hi.borde) return '\\mathbb{R}';
     return L.map(function (r) {
-      var izq = infinito && r.lo.borde ? '\\left(-\\infty' : (r.lo.cerrado ? '\\left[' : '\\left(') + nt(r.lo.x);
-      var der = infinito && r.hi.borde ? '+\\infty\\right)' : nt(r.hi.x) + (r.hi.cerrado ? '\\right]' : '\\right)');
+      var sinIzq = inf.izq && r.lo.borde, sinDer = inf.der && r.hi.borde;
+      if (!sinIzq && !sinDer && r.hi.x - r.lo.x < 1e-9) return '\\left\\{' + nt(r.lo.x) + '\\right\\}';
+      var izq = sinIzq ? '\\left(-\\infty' : (r.lo.cerrado ? '\\left[' : '\\left(') + nt(r.lo.x);
+      var der = sinDer ? '+\\infty\\right)' : nt(r.hi.x) + (r.hi.cerrado ? '\\right]' : '\\right)');
       return izq + ',\\ ' + der;
     }).join('\\cup ');
   }
@@ -385,7 +418,10 @@
       [[r.lo, 1], [r.hi, -1]].forEach(function (e) {
         var q = e[0], v;
         if (q.borde) return;
-        if (q.cerrado) { v = safe(f, q.x); }
+        if (q.cerrado) {
+          v = enFrontera(f, q.x0 === undefined ? q.x : q.x0);
+          if (Math.abs(v - afina(v)) < 1e-5) v = afina(v);
+        }
         else {
           v = limiteLateral(f, q.x, e[1]);
           if (isNaN(v)) return;
@@ -608,7 +644,21 @@
     live(root, out, function () {
       var src = val(root, 'f'), f = compile(src);
       var w = { xmin: -10, xmax: 10, ymin: -8, ymax: 8 };
-      var L = tramos(f, w.xmin, w.xmax);
+      var L = tramos(f, w.xmin, w.xmax), lim = w.xmax;
+      var izq = sigueHasta(f, -1, lim), der = sigueHasta(f, 1, lim);
+      var seCorta = function () { return (L[0].lo.borde && !izq) || (L[L.length - 1].hi.borde && !der); };
+      if (!L.length || seCorta()) {          /* hay fronteras lejos: se amplía la exploración */
+        var L2 = tramos(f, -200, 200, 40000);
+        if (L2.length && (L2.length <= 6 || !L.length)) {
+          L = L2; lim = 200;
+          izq = sigueHasta(f, -1, lim); der = sigueHasta(f, 1, lim);
+        }
+      }
+      /* si todo el dominio queda fuera de la gráfica, se desplaza la ventana hasta él */
+      if (L.length && !L.some(function (r) { return r.hi.x > w.xmin && r.lo.x < w.xmax; })) {
+        var centro = Math.round(L[0].lo.borde ? L[0].hi.x : L[0].lo.x);
+        w = { xmin: centro - 10, xmax: centro + 10, ymin: -8, ymax: 8 };
+      }
       var h = step('Funci\u00f3n: ' + T('f(x)=' + toTex(src)));
       h += step(key('Pistas de la expresi\u00f3n: ') +
         [/\//.test(src) ? 'hay un cociente, busca d\u00f3nde se anula el denominador' : null,
@@ -618,10 +668,14 @@
          /abs|\|/.test(src) ? 'hay un valor absoluto, que no restringe' : null]
           .filter(Boolean).join('; ') || 'solo operaciones polin\u00f3micas');
       if (!L.length) {
-        h += warnStep(key('Dominio: ') + 'no se encuentra ning\u00fan valor entre ' + T('-10') + ' y ' + T('10') + ' para el que exista.');
+        h += warnStep(key('Dominio: ') + 'no se encuentra ning\u00fan valor entre ' + T('-200') + ' y ' + T('200') + ' para el que exista.');
       } else {
-        h += step(key('Dominio: ') + T('\\mathrm{Dom}\\,f=' + texTramos(L, true)));
-        h += step(note('El applet explora num\u00e9ricamente entre ' + T('-10') + ' y ' + T('10') +
+        h += step(key('Dominio: ') + T('\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })));
+        if (seCorta()) {
+          h += warnStep('Fuera de la ventana el dominio vuelve a interrumpirse (por ejemplo, porque se repite periódicamente): aquí solo aparecen los intervalos entre ' +
+            T(nt(-lim)) + ' y ' + T(nt(lim)) + '.');
+        }
+        h += step(note('El applet explora num\u00e9ricamente entre ' + T(nt(-lim)) + ' y ' + T(nt(lim)) +
           ': usa el resultado como gu\u00eda y justif\u00edcalo resolviendo la condici\u00f3n exacta.'));
       }
       h += plot([{ type: 'fn', f: f }], w);
@@ -644,7 +698,7 @@
       var L = tramos(f, a, b);
       var h = step('Funci\u00f3n: ' + T('f(x)=' + toTex(src)) + ' en ' + T('\\left[' + nt(a) + ',\\ ' + nt(b) + '\\right]'));
       if (!L.length) throw new Error('la funci\u00f3n no est\u00e1 definida en ning\u00fan punto del intervalo.');
-      h += step(key('Dominio observado: ') + T(texTramos(L, false)));
+      h += step(key('Dominio observado: ') + T(texTramos(L)));
       h += step(key('Recorrido observado: ') + T(texRec(recorridoDe(f, L))));
       var z = zeros(f, a, b);
       h += step(key('Cortes con el eje horizontal: ') + (z.length
@@ -735,7 +789,7 @@
         ' en la ventana ' + T('\\left[' + nt(a) + ',\\ ' + nt(b) + '\\right]'));
       if (c !== 'libre' && CAT[c]) h += step(note(CAT[c].nota));
 
-      h += step(key('Dominio observado: ') + T(texTramos(L, false)) + ' ' +
+      h += step(key('Dominio observado: ') + T(texTramos(L)) + ' ' +
         note('(proyecci\u00f3n sobre el eje horizontal, en verde)'));
 
       h += step(key('Recorrido observado: ') + T(texRec(recorridoDe(f, L))) + ' ' +
