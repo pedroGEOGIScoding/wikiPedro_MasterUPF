@@ -1,12 +1,12 @@
 ---
 title: "Tema 7.7 La regla de la cadena"
-subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 7 de 7)"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 7 de 8)"
 filename: 07-regla-de-la-cadena
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
 description: "La regla de la cadena és l'eina que ens permet derivar funcions compostes, és a dir, funcions que són una composició de dues o més funcions."
-categories: [derivades de, regla de la cadena, funcions compostes, 1 Batx, matemàtiques CCSS]
+categories: [derivades, regla de la cadena, funcions compostes, 1 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -24,40 +24,40 @@ format:
 
 ## Abans de la fórmula: aprendre a mirar
 
-No podran aplicar la regla de la cadena si primer no reconeixes quan fa falta. I això comença per distingir dues expressions que es semblen molt en el paper:
+No podràs aplicar la regla de la cadena si primer no reconeixes quan cal. I això comença per distingir dues expressions que sobre el paper s'assemblen molt:
 
 $$
-3x^5 + 1 \qquad \text{enfront de} \qquad (3x+1)^5
+3x^5 + 1 \qquad \text{davant de} \qquad (3x+1)^5
 $$
 
-En la primera, la $x$ s'eleva a la cinquena i després es manipula el resultat. A la segona, **primer es calcula $3x+1$ i després s'eleva tot això a la cinquena**. Hi ha dues operacions encadenades, una dins de l'altra.
+A la primera, la $x$ s'eleva a la cinquena i després es manipula el resultat. A la segona, **primer es calcula $3x+1$ i després s'eleva tot això a la cinquena**. Hi ha dues operacions encadenades, l'una dins de l'altra.
 
 ### La prova del bolígraf
 
-Poseu un valor concret, per exemple $x=2$, i anoteu l'ordre en què desitgeu les tecles de la calculadora:
+Posa un valor concret, per exemple $x=2$, i anota l'ordre en què prems les tecles de la calculadora:
 
 | Expressió | Ordre d'operacions | Resultat |
 |---|---|---|
-| $3x^5+1$ | Elevo $2$ a la cinquena, multiplico per 3, summe 1 | $97$ |
-| $(3x+1)^5$ | Multiplico $2$ per 3, summe 1, elevo a la cinquena | $16\,807$ |
+| $3x^5+1$ | Elevo $2$ a la cinquena, multiplico per 3, sumo 1 | $97$ |
+| $(3x+1)^5$ | Multiplico $2$ per 3, sumo 1, elevo a la cinquena | $16\,807$ |
 
-Si per a calcular-la necessiteu **dos passos en un ordre concret**, hi ha composició. I si hi ha composició, cal la regla de la cadena.
+Si per calcular-la necessites **dos passos en un ordre concret**, hi ha composició. I si hi ha composició, cal la regla de la cadena.
 
 ### Identifica dins i fora
 
-Anomenem funció **interior** a la qual es calcula primer, i **exterior** a la qual actua sobre el resultat de l'anterior. Entrenat amb aquests casos:
+Anomenem funció **interior** la que es calcula primer, i **exterior** la que actua sobre el resultat de l'anterior. Entrena't amb aquests casos:
 
 | Funció | Interior $u$ | Exterior |
 |---|---|---|
-| $(3x+1)^5$ | $3x+1$ | Eleva a la cinquena |
+| $(3x+1)^5$ | $3x+1$ | Elevar a la cinquena |
 | $\sqrt{x^2+1}$ | $x^2+1$ | Arrel quadrada |
 | $(x^3 - 2x)^{10}$ | $x^3-2x$ | Elevar a la desena |
 | $\sqrt[3]{5x}$ | $5x$ | Arrel cúbica |
 
 ::: {.callout-tip}
-## Truc per a localitzar l'interior
+## Truc per localitzar la interior
 
-Cerca el parèntesi, l'arrel o la barra de fracció. El que quedi **tancat** és gairebé sempre la funció interior. Si no hi ha res tancat, probablement no hi ha composició i no necessites aquesta regla.
+Busca el parèntesi, l'arrel o la barra de fracció. El que quedi **tancat a dins** és gairebé sempre la funció interior. Si no hi ha res tancat, probablement no hi ha composició i no necessites aquesta regla.
 :::
 
 ::: {data-applet-der="cadenacapas"}
@@ -69,25 +69,25 @@ $$
 \bigl(f(u(x))\bigr)' = f'(u(x)) \cdot u'(x)
 $$
 
-En paraules: **deriu la de fora deixant la de dins intacta, i multiplico per la derivada de la de dins**.
+En paraules: **derivo la de fora deixant la de dins intacta, i multiplico per la derivada de la de dins**.
 
-Aquest factor final, $u'(x)$, és el que gairebé tothom oblida les primeres vegades. I és just el que fa que la regla sigui correcta.
+Aquest factor final, $u'(x)$, és el que gairebé tothom oblida les primeres vegades. I és justament el que fa que la regla sigui correcta.
 
 ### Per què apareix aquest factor
 
-Pensa en dos engranatges connectats. Si el primer gira al doble de velocitat que la mà, i el segon gira al triple que el primer, el segon gira **sis** vegades més ràpid que la mà. Les velocitats es multipliquen.
+Pensa en dos engranatges connectats. Si el primer gira al doble de velocitat que la teva mà, i el segon gira al triple que el primer, el segon gira **sis** vegades més ràpid que la teva mà. Les velocitats es multipliquen.
 
-La derivada mesura precisament una velocitat de canvi. En compondre funcions, el canvi en $x$ provoca un canvi en $u$, i el canvi en $u$ provoca un canvi en el resultat final. Els dos ritmes es multipliquen, i d'aquí el producte de la fórmula.
+La derivada mesura precisament una velocitat de canvi. En compondre funcions, el canvi en $x$ provoca un canvi en $u$, i el canvi en $u$ provoca un canvi en el resultat final. Els dos ritmes es multipliquen, i d'aquí surt el producte de la fórmula.
 
 ::: {.callout-note}
 ## Comprovació amb un cas que ja saps fer
 
-Presa $(2x)^2$. Per la regla de la cadena: la de fora derivada és $2\cdot(2x)$, i la de dins derivada és $2$, després el resultat és $2(2x)\cdot 2 = 8x$.
+Agafa $(2x)^2$. Per la regla de la cadena: la de fora derivada és $2\cdot(2x)$, i la de dins derivada és $2$; per tant, el resultat és $2(2x)\cdot 2 = 8x$.
 
-I primer desenvolupa: $(2x)^2 = 4x^2$, la derivada del qual és $8x$. Coincideixen. Si haguessin oblidat el factor $u'=2$, haurien obtingut $4x$, que és la meitat del correcte.
+I desenvolupant primer: $(2x)^2 = 4x^2$, la derivada del qual és $8x$. Coincideixen. Si haguessis oblidat el factor $u'=2$, hauries obtingut $4x$, que és la meitat del correcte.
 :::
 
-### Cas més freqüent en el curs
+### El cas més freqüent del curs
 
 Quan la funció exterior és una potència, la regla pren aquesta forma, que convé memoritzar:
 
@@ -99,6 +99,14 @@ I quan és una arrel quadrada:
 
 $$
 \bigl(\sqrt{u}\bigr)' = \frac{u'}{2\sqrt{u}}
+$$
+
+### Les altres compostes habituals
+
+La mateixa regla serveix per a les altres funcions elementals:
+
+$$
+\bigl(e^{u}\bigr)' = e^{u}\cdot u', \qquad \bigl(\ln u\bigr)' = \frac{u'}{u}, \qquad \bigl(\sin u\bigr)' = \cos u\cdot u', \qquad \bigl(\cos u\bigr)' = -\sin u\cdot u'
 $$
 
 ## Exemples resolts
@@ -113,7 +121,7 @@ $$
 f'(x) = 5(3x+1)^4 \cdot 3 = 15(3x+1)^4
 $$
 
-No desenvolupis aquest parèntesi. La forma factoritzada és la resposta correcta i a més la més útil.
+No desenvolupis aquest parèntesi. La forma factoritzada és la resposta correcta i, a més, la més útil.
 
 ### Exemple 2
 
@@ -129,16 +137,30 @@ $$
 
 Deriva $f(x) = \bigl(\sqrt{x}+1\bigr)^3$.
 
-Aquí hi ha tres nivells: l'arrel, el més un i la galleda. Es va de fora cap a dins, multiplicant en cada pas:
+Hi ha dues capes: a fora, el cub; a dins, $\sqrt{x}+1$. Primer es deriva el cub sense tocar l'interior i després es multiplica per la derivada de l'interior, $\dfrac{1}{2\sqrt{x}}$ (l'$+1$ no aporta res perquè la seva derivada és zero):
 
 $$
 f'(x) = 3\bigl(\sqrt{x}+1\bigr)^2 \cdot \frac{1}{2\sqrt{x}}
 $$
 
+### Exemple 4, amb logaritme i exponencial
+
+Per a $f(x)=\ln(x^2+1)$, la interior és $u=x^2+1$, amb $u'=2x$:
+
+$$
+f'(x)=\frac{2x}{x^2+1}
+$$
+
+Per a $g(x)=e^{-x^2}$, la interior és $u=-x^2$, amb $u'=-2x$:
+
+$$
+g'(x)=-2x\,e^{-x^2}
+$$
+
 ::: {.callout-tip}
 ## La imatge de la ceba
 
-Vas pelant capes de fora cap a dins. Cada capa que derives aporta un factor nou al producte, i no paras fins que dins només queda una $x$ pelada. Quan arribes a $x'=1$, ja heu acabat.
+Vas pelant capes de fora cap a dins. Cada capa que derives aporta un factor nou al producte, i no pares fins que a dins només queda una $x$ pelada. Quan arribes a $x'=1$, ja has acabat.
 :::
 
 ::: {data-applet-der="cadena"}
@@ -150,18 +172,42 @@ Aquest és el punt on més es perden els alumnes: confondre un producte amb una 
 
 | Forma | Què és | Regla |
 |---|---|---|
-| $(x^2+1)(x^3-2)$ | Dos factors multiplicant | Producte |
+| $(x^2+1)(x^3-2)$ | Dos factors que es multipliquen | Producte |
 | $(x^2+1)^3$ | Una funció dins d'una altra | Cadena |
-| $x^2 \cdot \sqrt{x+1}$ | Producte, i un factor demana cadena | Les dues |
+| $x^2 \cdot \sqrt{x+1}$ | Producte, i un factor demana la cadena | Totes dues |
 | $x^2 + \sqrt{x+1}$ | Una suma | Cada terme per separat |
 
 ::: {.callout-warning}
 ## La pregunta que resol el dubte
 
-Hi ha un **signe de multiplicar** entre dos blocs amb $x$? Llavors és producte. Hi ha un bloc **tancat** dins d'una potència o una arrel? Llavors és cadena. I poden coincidir les dues en la mateixa expressió, com en $x^2\sqrt{x+1}$, on apliqueu la regla del producte i, en derivar el segon factor, la de la cadena.
+Hi ha un **signe de multiplicar** entre dos blocs amb $x$? Llavors és un producte. Hi ha un bloc **tancat** dins d'una potència o d'una arrel? Llavors és cadena. I totes dues poden coincidir en la mateixa expressió, com a $x^2\sqrt{x+1}$, on apliques la regla del producte i, en derivar el segon factor, la de la cadena.
 :::
 
 ::: {data-applet-der="productovscadena"}
+:::
+
+## Derivació logarítmica (ampliació)
+
+Com es deriva $x^{x}$? No és una potència, perquè l'exponent no és constant, ni una exponencial, perquè la base tampoc no ho és. La solució és **prendre logaritmes abans de derivar**:
+
+1. S'escriu $y=x^{x}$, amb $x>0$.
+2. Es prenen logaritmes neperians en els dos membres: $\ln y = x\ln x$.
+3. Es deriven els dos membres. A l'esquerra actua la regla de la cadena: $\dfrac{y'}{y}=\ln x+1$.
+4. S'aïlla: $y'=y\,(\ln x+1)=x^{x}(\ln x+1)$.
+
+En general, per a $y=u(x)^{v(x)}$ amb $u>0$:
+
+$$
+y'=u^{v}\left(v'\ln u+v\,\frac{u'}{u}\right)
+$$
+
+::: {data-applet-der="logaritmica"}
+:::
+
+::: {.callout-tip title="Activitat guiada amb la derivació logarítmica"}
+1. Amb base `x` i exponent `x` a $x=1$, comprova que $y'=1$.
+2. Prova la base `x` i l'exponent `3`: ha de coincidir amb la regla de la potència.
+3. Prova la base `2` i l'exponent `x`: compara-ho amb la derivada de l'exponencial $2^{x}$.
 :::
 
 ## Exercicis
@@ -179,19 +225,19 @@ Hi ha un **signe de multiplicar** entre dos blocs amb $x$? Llavors és producte.
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-**a)** Interior $5x-2$, amb la derivada $5$:
+**a)** Interior $5x-2$, amb derivada $5$:
 
 $$
 f'(x) = 4(5x-2)^3\cdot 5 = 20(5x-2)^3
 $$
 
-**b)** Interior $3x+7$, amb la derivada $3$:
+**b)** Interior $3x+7$, amb derivada $3$:
 
 $$
 f'(x) = \frac{3}{2\sqrt{3x+7}}
 $$
 
-**c)** Interior $x^2-x$, amb la derivada $2x-1$:
+**c)** Interior $x^2-x$, amb derivada $2x-1$:
 
 $$
 f'(x) = 3(x^2-x)^2(2x-1)
@@ -203,22 +249,22 @@ $$
 f'(x) = -2(2x+1)^{-3}\cdot 2 = \frac{-4}{(2x+1)^3}
 $$
 
-Aquesta via evita la regla del quocient per complet. Quan el numerador és una constant, convertir en potència negativa és sempre més ràpid.
+Aquesta via evita del tot la regla del quocient. Quan el numerador és una constant, convertir-ho en potència negativa és sempre més ràpid.
 
-**e)** És un producte, i el segon factor demana cadena:
+**e)** És un producte, i el segon factor demana la cadena:
 
 $$
 f'(x) = 1\cdot(x+3)^4 + x\cdot 4(x+3)^3 = (x+3)^3\bigl[(x+3) + 4x\bigr] = (x+3)^3(5x+3)
 $$
 
-Treure factor comú $(x+3)^3$ deixa la resposta molt més neta, i serà imprescindible quan hàgiu de resoldre $f'(x)=0$.
+Treure $(x+3)^3$ factor comú deixa la resposta molt més neta, i serà imprescindible quan hagis de resoldre $f'(x)=0$.
 :::
 
 ## Errors freqüents
 
-1. **Oblida el factor $u'$.** Escriure $\bigl((3x+1)^5\bigr)' = 5(3x+1)^4$ i quedar-se aquí. Falta el $\cdot 3$.
-2. **Derivar també l'interior dins del parèntesi.** El resultat és $5(3x+1)^4\cdot 3$, no $5(3)^4\cdot 3$. La funció interior **no es toca** en el primer factor.
-3. **Desenvolupar el parèntesi final.** Correcte però contraproduent: perd la forma factoritzada, que és la que serveix per igualar a zero.
+1. **Oblidar el factor $u'$.** Escriure $\bigl((3x+1)^5\bigr)' = 5(3x+1)^4$ i quedar-se aquí. Falta el $\cdot 3$.
+2. **Derivar també l'interior dins del parèntesi.** El resultat és $5(3x+1)^4\cdot 3$, no $5(3)^4\cdot 3$. La funció interior **no es toca** al primer factor.
+3. **Desenvolupar el parèntesi final.** Correcte però contraproduent: perds la forma factoritzada, que és la que serveix per igualar a zero.
 4. **Confondre producte i composició**, aplicant $f'g+fg'$ on tocava la cadena.
 
 ## Resum del tema de derivació
@@ -232,4 +278,4 @@ Treure factor comú $(x+3)^3$ deixa la resposta molt més neta, i serà impresci
 | $u^n$ | $n\,u^{\,n-1}\,u'$ |
 | $\sqrt{u}$ | $\dfrac{u'}{2\sqrt{u}}$ |
 
-Amb aquestes sis files pots derivar qualsevol funció polinòmica, racional o amb radicals del curs. En el pròxim apartat apliques tot això a l'estudi de màxims, mínims i creixement.
+Amb aquestes sis files pots derivar qualsevol funció polinòmica, racional o amb radicals del curs. A l'apartat següent aplicaràs tot això a l'estudi de màxims, mínims i creixement.

@@ -75,7 +75,7 @@ $$
 <div data-applet-lim="tablaops"></div>
 
 ::: {.callout-tip title="Actividad guiada con la tabla de operaciones"}
-1. Recorre las cinco combinaciones de suma y resta con infinitos. ¿Cuándo aparece la indeterminación?
+1. Recorre las ocho combinaciones de suma y resta con $+\infty$ y $-\infty$. ¿Cuándo aparece la indeterminación?
 2. Prueba producto con cero e infinito, y después producto con un número e infinito. Solo uno es indeterminado.
 3. Prueba potencia con base uno y exponente infinito, y compárala con base $k$ y exponente infinito.
 4. Localiza las siete indeterminaciones del tema usando solo este applet.
@@ -131,7 +131,7 @@ El numerador tiene grado $\tfrac{3}{2}$ y el denominador grado $2$. Como $\tfrac
 
 ::: {.callout-tip title="Actividad guiada con infinito partido infinito"}
 1. Reproduce los dos ejemplos anteriores con `(2*n-1)/(n^2-3*n+1)^(1/3)` y `sqrt(n^3+5*n^2)/(n^2+3)`.
-2. Calcula $\lim \dfrac{\sqrt{8n^{4}+3n-1}}{3n^{2}-1}$. Los grados son $2$ y $2$: el límite es el cociente de coeficientes.
+2. Calcula $\lim \dfrac{\sqrt{8n^{4}+3n-1}}{3n^{2}-1}$. Los grados son $2$ y $2$, así que el límite es el cociente de los coeficientes principales; ojo, el del numerador no es $8$, sino $\sqrt{8}$.
 3. Prueba $\dfrac{n+3}{\sqrt[4]{n^{4}-3n^{3}+5n^{2}-1}}$, del libro. ¿Qué grado tiene el denominador?
 4. Escribe los grados a mano antes de mirar el resultado del applet. Esa es la destreza que se evalúa.
 :::
@@ -165,9 +165,9 @@ $$
 Fíjate en lo elegante del segundo: tras multiplicar por el conjugado, el numerador se convierte en la **constante** $7$, y el denominador crece sin tope.
 
 ::: {.callout-note title="Cuándo hay indeterminación de verdad"}
-La indeterminación $\infty-\infty$ **solo** se obtiene si las expresiones que se restan tienen el **mismo grado**.
+Una resta $\infty-\infty$ solo **obliga a trabajar** cuando los términos dominantes se cancelan, es decir, cuando las dos partes tienen el **mismo grado y el mismo coeficiente principal**.
 
-Por eso $\lim\left(2n-\sqrt{n^{2}-1}\right)$ no es realmente conflictivo: el primer término tiene grado $1$ y el segundo también, así que sí hay que trabajar. En cambio $\lim\left(n^{2}-n\right)$ se resuelve directamente sacando factor común, porque los grados son distintos y gana el mayor.
+Si no, el término dominante decide: $n^{2}-n\to+\infty$ porque los grados son distintos, y $3n-\sqrt{n^{2}+1}\to+\infty$ porque, aunque las dos partes tienen grado $1$, el coeficiente $3$ gana a $1$. En cambio, en $\sqrt{n^{2}+4}-\sqrt{n^{2}-3}$ coinciden grado y coeficiente, y hay que multiplicar por el conjugado.
 :::
 
 <div data-applet-lim="indrestas"></div>
@@ -200,13 +200,13 @@ $$
 $$
 
 $$
-\lim_{x \to -1}\frac{x^{2}-2x-3}{x^{2}+x-2}=\lim_{x \to -1}\frac{\left(x-3\right)\left(x+1\right)}{\left(x+2\right)\left(x+1\right)}=\lim_{x \to -1}\frac{x-3}{x+2}=\frac{-4}{1}=-4.
+\lim_{x \to -1}\frac{x^{2}-2x-3}{x^{2}+3x+2}=\lim_{x \to -1}\frac{\left(x-3\right)\left(x+1\right)}{\left(x+2\right)\left(x+1\right)}=\lim_{x \to -1}\frac{x-3}{x+2}=\frac{-4}{1}=-4.
 $$
 
 Cuando aparece una **raíz**, se multiplica por el conjugado:
 
 $$
-\lim_{x \to 1}\frac{\sqrt{x^{2}+5}-\sqrt{x+5}}{x-1}.
+\lim_{x \to 1}\frac{\sqrt{x^{2}+5}-\sqrt{x+5}}{x-1}=\lim_{x \to 1}\frac{x\left(x-1\right)}{\left(x-1\right)\left(\sqrt{x^{2}+5}+\sqrt{x+5}\right)}=\lim_{x \to 1}\frac{x}{\sqrt{x^{2}+5}+\sqrt{x+5}}=\frac{1}{2\sqrt{6}}=\frac{\sqrt{6}}{12}.
 $$
 
 ::: {.callout-important title="La idea más importante de todo el tema"}
@@ -256,7 +256,7 @@ $$
 f\cdot g=\frac{f}{\ \dfrac{1}{g}\ }.
 $$
 
-Si $f\to 0$ y $g\to\infty$, entonces $\tfrac{1}{g}\to 0$, y el cociente queda del tipo $\tfrac{0}{0}$. Es útil saberlo: reduce siete casos a menos casos.
+Si $f\to 0$ y $g\to\infty$, entonces $\tfrac{1}{g}\to 0$, y el cociente queda del tipo $\tfrac{0}{0}$. Es útil saberlo: reduce el número de casos distintos que hay que recordar.
 :::
 
 <div data-applet-lim="indceroinf"></div>
@@ -348,9 +348,9 @@ $$
 $$
 
 ::: {.callout-important title="Cuándo se puede usar la fórmula"}
-La fórmula solo vale si **la base tiende a uno**. Si no, no hay indeterminación y basta aplicar la propiedad de la potencia.
+La fórmula solo vale para la indeterminación $1^{\infty}$, es decir, si la base tiende a uno y el exponente a infinito. En otro caso hay que estudiar el límite directamente: por ejemplo, en $\left(\dfrac{3n+1}{2n}\right)^{n}$ la base tiende a $\dfrac{3}{2}>1$ y el límite es $+\infty$.
 
-Además existe una fórmula más general, válida siempre:
+Además existe una fórmula más general, válida siempre que $f(x)>0$:
 
 $$
 \lim f(x)^{g(x)}=e^{\lim\left[g(x)\cdot\ln f(x)\right]},
@@ -365,7 +365,7 @@ pero para el caso $1^{\infty}$ la primera es más rápida y suficiente en este c
 1. Reproduce el ejemplo del libro con base `(2*x+3)/(2*x)` y exponente `3*x-2`. Debe salir $e^{9/2}$.
 2. Prueba base `(x+3)/(x+1)` y exponente `x-2`. El resultado es $e^{2}$.
 3. Calcula $\lim\left(1+\dfrac{5}{n}\right)^{n}$ con base `1+5/x` y exponente `x`.
-4. Prueba base `(2*x+3)/(2*x)` con exponente `x^2`. El exponente ya no tiende a un número finito: ¿qué ocurre?
+4. Prueba base `(2*x+3)/(2*x)` con exponente `x^2`. Ahora $g(x)\left[f(x)-1\right]$, el exponente de la fórmula rápida, ya no tiende a un número finito: ¿qué ocurre?
 5. Pon una base que **no** tienda a uno, por ejemplo `(3*x+1)/(2*x)`, y observa que el applet te dice que no hay indeterminación.
 :::
 

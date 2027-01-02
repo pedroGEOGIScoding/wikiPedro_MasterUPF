@@ -1,12 +1,12 @@
 ---
 title: "Tema 7.6 Regles del producte i del quocient"
-subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 6 de 7)"
+subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Derivada d'una funció (Part 6 de 8)"
 filename: 06-reglas-producto-cociente
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Regles del producte i quocient"
-categories: [derivades de, regles de derivació, potència, exponencial, logaritme, trigonometria, 1 Batx, matemàtiques CCSS]
+description: "Com derivar un producte i un quocient de funcions: d'on surten les fórmules, exemples resolts, els errors més freqüents i exercicis amb solució."
+categories: [derivades, regla del producte, regla del quocient, regles de derivació, 1 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -32,18 +32,18 @@ $$
 
 **És fals.** I convé comprovar-ho amb un exemple tan simple que no admeti discussió.
 
-Pren $f(x) = x$ i $g(x) = x$. El seu producte és $f(x)\cdot g(x) = x^2$, la derivada del qual ja coneixes:
+Agafa $f(x) = x$ i $g(x) = x$. El seu producte és $f(x)\cdot g(x) = x^2$, la derivada del qual ja coneixes:
 
 $$
 (x^2)' = 2x
 $$
 
-Però si multipliquessin les derivades, obtindries $f'(x) \cdot g'(x) = 1 \cdot 1 = 1$. I $2x$ no és $1$.
+Però si multipliquessis les derivades, obtindries $f'(x) \cdot g'(x) = 1 \cdot 1 = 1$. I $2x$ no és $1$.
 
 ::: {.callout-important}
 ## Per què falla la intuïció
 
-En derivar mides com canvia una quantitat. En una suma, cada terme canvia pel seu compte i els canvis se sumen sense interferir. En un producte no: si creix un factor, l'efecte sobre el resultat depèn de **quant val l'altre factor** en aquest moment. Els dos factors es destorben, i la regla ha de recollir-lo.
+En derivar mesures com canvia una quantitat. En una suma, cada terme canvia pel seu compte i els canvis se sumen sense interferir. En un producte no: si un factor creix, l'efecte sobre el resultat depèn de **quant val l'altre factor** en aquell moment. Els dos factors es destorben, i la regla ho ha de recollir.
 :::
 
 ## La regla del producte
@@ -52,7 +52,7 @@ $$
 \bigl(f(x) \cdot g(x)\bigr)' = f'(x)\cdot g(x) + f(x) \cdot g'(x)
 $$
 
-Es llegeix així: **deriu el primer pel segon sense tocar, més el primer sense tocar per la derivada del segon**. Dos sumants, i en cadascun només es deriva un factor.
+Es llegeix així: **derivada del primer pel segon sense tocar, més el primer sense tocar per la derivada del segon**. Dos sumands, i en cadascun només es deriva un factor.
 
 ### D'on surt
 
@@ -62,10 +62,10 @@ $$
 P'(x) = \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x)g(x)}{h}
 $$
 
-El truc consisteix a sumar i restar el mateix terme en el numerador, que no canvia res però permet agrupar:
+El truc consisteix a sumar i restar el mateix terme al numerador, que no canvia res però permet agrupar:
 
 $$
-f(x+h)g(x+h) - \underbrace{f(x)g(x+h) + f(x)g(x+h)}_{\text{es cancel·len}} - f(x)g(x)
+f(x+h)g(x+h) - \underbrace{f(x)g(x+h) + f(x)g(x+h)}_{\text{es cancel}{\cdot}\text{len}} - f(x)g(x)
 $$
 
 Agrupant de dos en dos i separant el límit:
@@ -74,7 +74,7 @@ $$
 P'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}\,g(x+h) + f(x)\lim_{h \to 0}\frac{g(x+h)-g(x)}{h}
 $$
 
-El primer límit és $f'(x)$, el segon és $g'(x)$, i $g(x+h)$ tendeix a $g(x)$ per ser continu. Queda la regla.
+El primer límit és $f'(x)$, el segon és $g'(x)$, i $g(x+h)$ tendeix a $g(x)$ perquè és contínua. Queda la regla.
 
 ### Exemple resolt
 
@@ -87,7 +87,7 @@ Identifica les dues peces i les seves derivades per separat, **abans** de muntar
 | Primera | $3x^2 - 1$ | $6x$ |
 | Segona | $x^3 + 2x$ | $3x^2 + 2$ |
 
-I ara se substitueix en la fórmula:
+I ara se substitueix a la fórmula:
 
 $$
 f'(x) = 6x(x^3+2x) + (3x^2-1)(3x^2+2)
@@ -102,7 +102,7 @@ $$
 ::: {.callout-tip}
 ## Comprovació que sempre pots fer
 
-Aquest producte es pot multiplicar primer i derivar després: $f(x) = 3x^5 + 6x^3 - x^3 - 2x = 3x^5 + 5x^3 - 2x$, la derivada del qual és $15x^4 + 15x^2 - 2$. Coincideix. Quan els factors són polinomis tens sempre aquesta via de verificació, i val la pena usar-la les primeres vegades per guanyar confiança en la regla.
+Aquest producte es pot multiplicar primer i derivar després: $f(x) = 3x^5 + 6x^3 - x^3 - 2x = 3x^5 + 5x^3 - 2x$, la derivada del qual és $15x^4 + 15x^2 - 2$. Coincideix. Quan els factors són polinomis tens sempre aquesta via de verificació, i val la pena fer-la servir les primeres vegades per guanyar confiança en la regla.
 :::
 
 ::: {data-applet-der="producto"}
@@ -116,7 +116,7 @@ $$
 
 Tres detalls que marquen la diferència entre encertar i fallar:
 
-- En el numerador hi ha una **resta**, no una suma. I l'ordre importa: primer el que porta $f'$.
+- Al numerador hi ha una **resta**, no una suma. I l'ordre importa: primer el que porta $f'$.
 - El denominador va **al quadrat**, i s'escriu sense derivar.
 - La regla només val on $g(x) \neq 0$.
 
@@ -142,7 +142,7 @@ $$
 ::: {.callout-note}
 ## No desenvolupis el denominador
 
-Escriure $(x^2-3)^2$ és millor que escriure $x^4 - 6x^2 + 9$. Quan més endavant busquis màxims i mínims necessitarà resoldre $f'(x) = 0$, i per a això només importa el numerador. Un denominador factoritzat també et diu d'un cop d'ull on la funció no està definida.
+Escriure $(x^2-3)^2$ és millor que escriure $x^4 - 6x^2 + 9$. Quan més endavant busquis màxims i mínims, hauràs de resoldre $f'(x) = 0$, i per a això només importa el numerador. Un denominador factoritzat també et diu d'un cop d'ull on la funció no està definida.
 :::
 
 ::: {data-applet-der="cocienteregla"}
@@ -150,17 +150,17 @@ Escriure $(x^2-3)^2$ és millor que escriure $x^4 - 6x^2 + 9$. Quan més endavan
 
 ## Els quatre errors que més es repeteixen
 
-Aquests són les fallades que apareixen en els exàmens, en ordre de freqüència:
+Aquests són els errors que apareixen als exàmens, per ordre de freqüència:
 
 1. **Multiplicar les derivades** en un producte, en lloc d'aplicar la regla.
-2. **Sumar en comptes de restar** en el numerador del quocient.
-3. **Inverteix l'ordre** de la resta i obtindre el resultat amb el signe canviat.
-4. **Derivar el denominador** en elevar-lo al quadrat, escrivint $2g(x)g'(x)$ on només havia d'anar $\bigl(g(x)\bigr)^2$.
+2. **Sumar en comptes de restar** al numerador del quocient.
+3. **Invertir l'ordre** de la resta i obtenir el resultat amb el signe canviat.
+4. **Derivar el denominador** en elevar-lo al quadrat, escrivint $2g(x)g'(x)$ on només hi havia d'anar $\bigl(g(x)\bigr)^2$.
 
 ::: {.callout-warning}
 ## Una fracció no sempre demana la regla del quocient
 
-Si el denominador és un nombre, no cal: $\dfrac{3x^2+x}{5}$ és el mateix que $\dfrac{1}{5}(3x^2+x)$, i derives com una constant per una funció. La regla del quocient només és necessària quan **hi ha $x$ en el denominador**.
+Si el denominador és un nombre, no cal: $\dfrac{3x^2+x}{5}$ és el mateix que $\dfrac{1}{5}(3x^2+x)$, i derives com una constant per una funció. La regla del quocient només és necessària quan **hi ha $x$ al denominador**.
 :::
 
 ::: {data-applet-der="errorcomun"}
@@ -181,13 +181,13 @@ Intenta cadascun abans de mirar la solució.
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-**a)** Amb la regla del producte, essent $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$:
+**a)** Amb la regla del producte, sent $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$:
 
 $$
 f'(x) = 2x\sqrt{x} + x^2\cdot\frac{1}{2\sqrt{x}} = 2x\sqrt{x} + \frac{x^2}{2\sqrt{x}} = \frac{5}{2}x^{3/2}
 $$
 
-Més ràpid: $x^2\sqrt{x} = x^{5/2}$, i per la regla de la potència $f'(x) = \frac{5}{2}x^{3/2}$. Mateix resultat, la meitat de treball.
+Més ràpid: $x^2\sqrt{x} = x^{5/2}$, i per la regla de la potència $f'(x) = \frac{5}{2}x^{3/2}$. Mateix resultat, la meitat de feina.
 
 **b)** Regla del quocient:
 
@@ -195,17 +195,17 @@ $$
 f'(x) = \frac{1\cdot(x+1) - x\cdot 1}{(x+1)^2} = \frac{1}{(x+1)^2}
 $$
 
-Observa que és positiva sempre, així que la funció creix en tot el seu domini.
+Observa que és positiva en tot el seu domini, així que la funció creix en cadascun dels intervals $(-\infty,-1)$ i $(-1,+\infty)$. Compte: no es pot dir que creixi «en tot el domini», perquè en creuar $x=-1$ salta de valors positius molt grans a valors negatius molt grans.
 
-**c)** És una diferència de quadrats: $f(x) = x^4 - 1$, i per tant $f'(x) = 4x^3$. Amb la regla del producte surt $2x(x^2-1) + (x^2+1)2x = 4x^3$, igual però amb més passos.
+**c)** És una diferència de quadrats: $f(x) = x^4 - 1$ i, per tant, $f'(x) = 4x^3$. Amb la regla del producte surt $2x(x^2-1) + (x^2+1)2x = 4x^3$, igual però amb més passos.
 
-**d)** Simplifica primer. Per a $x \neq 2$ es té $f(x) = \dfrac{(x-2)(x+2)}{x-2} = x+2$, per tant $f'(x) = 1$. Aplicar la regla del quocient aquí és correcte però absurdament laboriós.
+**d)** Simplifica primer. Per a $x \neq 2$ es té $f(x) = \dfrac{(x-2)(x+2)}{x-2} = x+2$; per tant, $f'(x) = 1$. Aplicar la regla del quocient aquí és correcte però absurdament laboriós.
 :::
 
 ::: {.callout-important}
 ## La lliçó dels exercicis a, c i d
 
-Abans d'aplicar una regla, **mira si podeu simplificar**. Multiplicar els factors, sumar exponents o cancel·lar una fracció converteix sovint un problema de regla del producte o del quocient en una derivada immediata. La regla és l'eina de reserva, no la primera opció.
+Abans d'aplicar una regla, **mira si pots simplificar**. Multiplicar els factors, sumar exponents o cancel·lar una fracció sovint converteix un problema de la regla del producte o del quocient en una derivada immediata. La regla és l'eina de reserva, no la primera opció.
 :::
 
 ## Resum
@@ -217,4 +217,4 @@ Abans d'aplicar una regla, **mira si podeu simplificar**. Multiplicar els factor
 | $f \cdot g$ | Producte | $f'g + fg'$ |
 | $\dfrac{f}{g}$ | Quocient | $\dfrac{f'g - fg'}{g^2}$ |
 
-En el proper apartat veureu la regla de la cadena, que és la que permet derivar funcions ficades dins d'altres funcions, com $(3x+1)^5$ o $\sqrt{x^2+1}$.
+A l'apartat següent veuràs la regla de la cadena, que és la que permet derivar funcions posades dins d'altres funcions, com $(3x+1)^5$ o $\sqrt{x^2+1}$.

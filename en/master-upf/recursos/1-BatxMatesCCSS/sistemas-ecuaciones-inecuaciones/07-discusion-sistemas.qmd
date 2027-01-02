@@ -1,12 +1,12 @@
 ---
-title: "Topic 4.7 Discussion of a system of equations"
-subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Systems of Equations and Inequations"
+title: "Topic 4.7 Discussing a system of equations"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Systems of equations and inequalities"
 filename: 07-discusion-sistemas
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "What does it mean to discuss a system, equivalent systems and valid and prohibited transformations, classification in determined consistent, indeterminate consistent and inconsistent, criterion of the ratios of coefficients a/a', b/b' and c/c' with its safe formulation by means of cross products, the determinant of order two as a shortcut and its relationship with Cramer's rule, geometric interpretation of the three cases, parametric expression of the infinite solutions and complete discussion of systems with a shortcut rule."
-categories: [Systems of Equations, 1 Batx, CCSS Mathematics, Discussion of systems, Determinant, Parameter, Equivalent Systems]
+description: "What discussing a system means, equivalent systems and allowed and forbidden transformations, classification into consistent determinate, consistent indeterminate and inconsistent, the criterion of the coefficient ratios a/a′, b/b′ and c/c′ in its safe cross-product form, the two-by-two determinant as a shortcut and its relation with Cramer’s rule, geometric interpretation of the three cases, parametric form of the infinitely many solutions and complete discussion of systems with a parameter, including the critical values, with interactive applets."
+categories: [systems of equations, 1 Batx, mathematics CCSS, discussing systems, determinant, parameter, equivalent systems]
 toc: true
 number-sections: true
 lightbox:
@@ -22,86 +22,89 @@ format:
 
 ## What it means to discuss a system
 
-So far the goal has always been the same: to find the solution. But in many situations a previous and finer question is of interest: **How many solutions does this system have?** Answering it without resolving the system, or before resolving it, is what is called **discuss** the system.
+So far the goal has always been the same: finding the solution. But in many situations there is an earlier and subtler question that matters: **how many solutions does this system have?** Answering it without solving the system, or before solving it, is what is called **discussing** the system.
 
 ::: {.callout-note}
 ## Discussing a system
 
-**To discuss** a system of equations is to classify it according to the number of solutions it has. The classification is this:
+**Discussing** a system of equations means classifying it according to the number of solutions it has. The classification is as follows:
 
-- **Consistent**, if you have any solution.
-  - **It is consistent determined** (abbreviated **SCD**), if the solution is **unique**.
-  - **consistent indeterminate** (abbreviated **SCI**), if you have **more than one** solution. In linear systems, “more than one” automatically implies **infinite**.
-- **Inconsistent** (abbreviated **SI**), if **has no solution**.
+- **Consistent**, if it has at least one solution.
+  - **Consistent determinate** (abbreviated **SCD**), if the solution is **unique**.
+  - **Consistent indeterminate** (abbreviated **SCI**), if it has **more than one** solution. In linear systems, “more than one” automatically implies **infinitely many**.
+- **Inconsistent** (abbreviated **SI**), if it has **no** solution.
 
-To argue is not to solve: you can know that a system has a unique solution without having calculated it, and you can know that it has none without having tried to find it.
+Discussing is not solving: you can know that a system has a unique solution without having calculated it, and you can know that it has none without having tried to find it.
 :::
 
-Why is this distinction worth it? Because in applications the type of system is valuable information by itself. An inconsistent system that models a real situation warns that the statement data contradicts; an indeterminate consistent system warns that data is missing, because conditions are consistent but insufficient; and a certain consistent system ensures that the problem is well posed.
+Why is this distinction worthwhile? Because in applications the type of system is valuable information in itself. An inconsistent system that models a real situation warns that the data in the statement contradict each other; a consistent indeterminate one warns that data are missing, because the conditions are coherent but insufficient; and a consistent determinate one ensures that there is only one possible answer, although you still have to check that it makes sense in the context.
 
-In a system **linear** there is no middle ground between one and infinite solutions, and the reason is geometric: two distinct lines of the plane intersect at most one point, and if they share two points they are the same line. The property fails as soon as the system is no longer linear, because a line and a circumference can be cut into exactly two points.
+In a **linear** system there is no middle ground between one and infinitely many solutions, and the reason is geometric: two different lines in the plane cross at most at one point, and if they share two points they are the same line. The property fails as soon as the system is no longer linear, because a line and a circle can indeed cross at exactly two points.
 
 ## Equivalent systems
 
-All resolution methods do the same thing: substitute the system with a simpler one with the same solutions. That idea should be named.
+All solution methods do the same thing: they replace the system with a simpler one with the same solutions. It is worth giving that idea a name.
 
 ::: {.callout-note}
-## Definition of Equivalent Systems
+## Definition of equivalent systems
 
-Two systems of equations are **equivalents** if they have exactly **the same solutions**.
+Two systems of equations are **equivalent** if they have exactly **the same solutions**.
 
-They don’t have to have the same number of equations or look alike: all that matters is the solution set.
+They do not need to have the same number of equations or look alike: the only thing that matters is the solution set.
 :::
 
 The transformations that produce equivalent systems are these:
 
 ::: {.callout-note}
-## Transformations that preserve solutions
+## Transformations that preserve the solutions
 
-1. **Exchange** two equations of place.
-2. **Multiply** (or divide) a complete equation by a number **non-zero**.
-3. **Substitute one equation for the sum of itself and a multiple of another**, i.e., by $E_i + \lambda E_j$ with $i \neq j$.
-4. **Delete** an equation that is a linear combination of the others, because it does not provide new information.
-5. **Simplify** each equation separately: remove parentheses, denominators, and decimals, group similar terms, and transpose terms from one member to another.
+1. **Swapping** two equations.
+2. **Multiplying** (or dividing) a whole equation by a **nonzero** number.
+3. **Replacing an equation with the sum of itself and a multiple of another**, that is, with $E_i + \lambda E_j$ where $i \neq j$.
+4. **Removing** an equation that is a linear combination of the others, because it provides no new information.
+5. **Simplifying** each equation separately: removing parentheses, denominators and decimals, collecting like terms and moving terms from one side to the other.
 
-Transformations 1, 2 and 3 are called **elementary operations**, and are the basis of both the reduction method and the Gaussian method.
+Transformations 1, 2 and 3 are the so-called **elementary operations**, and they are the basis of both the elimination method and Gaussian elimination.
 :::
 
 ::: {.callout-warning}
-## Prohibited transformations
+## Forbidden transformations
 
-There are operations that seem innocent and destroy information:
+There are operations that look harmless and destroy information:
 
-- **Multiply an equation by $0$.** It makes it $0=0$, which is true but empty. The resulting system usually has more solutions than the original.
-- **Substitute the two equations with combinations proportional to each other**, such as changing $E_1$ by $E_1+E_2$ and at the same time $E_2$ by $2E_1+2E_2$: the new equations say the same thing and a condition has been lost.
-- **Square** an equation or multiply it by an expression with unknowns: you can introduce false solutions.
+- **Multiplying an equation by $0$.** It turns it into $0=0$, which is true but empty. The resulting system usually has more solutions than the original one.
+- **Replacing both equations with combinations that are proportional to each other**, such as changing $E_1$ to $E_1+E_2$ and at the same time $E_2$ to $2E_1+2E_2$: the new equations say the same thing and one condition has been lost.
+- **Squaring** an equation or multiplying it by an expression containing unknowns: it can introduce extraneous solutions.
 
-The safe rule is simple: in operation 3, the equation being modified must retain its coefficient $1$ and only a multiple of **another** equation is added to it.
+The safe rule is simple: in operation 3, the equation being modified must keep its coefficient $1$ and only a multiple of **another** equation is added to it.
 :::
 
 **Example 1.** The systems
 
 $$
+\begin{gathered}
 \left\{
 \begin{array}{rcrcr}
 x & + & y & = & 3 \\
 x & - & y & = & 1
 \end{array}
 \right.
-\qquad\text{and}\qquad
+\\[4pt]
+\text{and}\\[4pt]
 \left\{
 \begin{array}{rcrcr}
 2x & & & = & 4 \\
 x & - & y & = & 1
 \end{array}
 \right.
+\end{gathered}
 $$
 
-are equivalent: the second is obtained by substituting the first equation with the sum of the two. The two have the only solution $(2,1)$, and the second betrays it at the first glance. To solve a system is to chain transformations of this type until the answer is read effortlessly.
+are equivalent: the second one is obtained by replacing the first equation with the sum of the two. Both have $(2,1)$ as their only solution, and the second one reveals it at first glance. Solving a system means chaining transformations of this kind until the answer can be read off effortlessly.
 
 ## The criterion of coefficient ratios
 
-For a system of two equations with two unknowns written in the form
+For a system of two equations in two unknowns written in the form
 
 $$
 \left\{
@@ -112,22 +115,22 @@ a'x & + & b'y & = & c'
 \right.
 $$
 
-there is a purely arithmetical classification criterion: it is enough to compare three ratios.
+there is a purely arithmetic classification criterion: it is enough to compare three quotients.
 
 ::: {.callout-note}
-## Criterion of reasons
+## The ratio criterion
 
-- If $\dfrac{a}{a'} \neq \dfrac{b}{b'}$, the system is **consistent determined**: it has a unique solution. The lines are **secants**.
-- If $\dfrac{a}{a'} = \dfrac{b}{b'} = \dfrac{c}{c'}$, the system is **consistent indeterminate**: it has infinite solutions. The lines are **matches**.
-- If $\dfrac{a}{a'} = \dfrac{b}{b'} \neq \dfrac{c}{c'}$, the system is **inconsistent**: it has no solution. The lines are **parallels**.
+- If $\dfrac{a}{a'} \neq \dfrac{b}{b'}$, the system is **consistent determinate**: it has a unique solution. The lines are **intersecting**.
+- If $\dfrac{a}{a'} = \dfrac{b}{b'} = \dfrac{c}{c'}$, the system is **consistent indeterminate**: it has infinitely many solutions. The lines are **coincident**.
+- If $\dfrac{a}{a'} = \dfrac{b}{b'} \neq \dfrac{c}{c'}$, the system is **inconsistent**: it has no solution. The lines are **parallel**.
 :::
 
-The underlying reason is easy to see. That the three reasons coincide means that the second equation is the first multiplied by a number: it says the same thing with other figures, and left over. Matching the first two but not the third means that the left limbs are proportional but the rights are not: if $ax+by$ is valid $c$, then $a'x+b'y$ is required to be valid $\lambda c$, and the equation demands something else. Contradiction.
+The underlying reason is easy to see. If the three ratios are equal, the second equation is the first one multiplied by a number: it says the same thing with other figures, and it is superfluous. If the first two are equal but not the third, the left-hand sides are proportional but the right-hand sides are not: if $ax+by$ equals $c$, then $a'x+b'y$ is forced to equal $\lambda c$, and the equation demands something else. Contradiction.
 
 ::: {.callout-caution}
-## Beware of null denominators
+## Beware of zero denominators
 
-The ratio criterion is written with fractions and, as soon as a coefficient of the second equation is $0$, some of those fractions do not exist. In
+The ratio criterion is written with fractions and, as soon as a coefficient of the second equation is $0$, one of those fractions does not exist. In
 
 $$
 \left\{
@@ -138,76 +141,78 @@ $$
 \right.
 $$
 
-the first two reasons are valid $-\dfrac{1}{2}$, but $\dfrac{c}{c'} = \dfrac{5}{0}$ does not make sense. The correct conclusion is that the third reason **no** is the same as the other two  if it were, $c'$ it would have to be $-10$  and the system is inconsistent.
+the first two ratios equal $-\dfrac{1}{2}$, but $\dfrac{c}{c'} = \dfrac{5}{0}$ makes no sense. The correct conclusion is that the third ratio is **not** equal to the other two (if it were, $c'$ would have to be $-10$) and the system is inconsistent.
 
-In order not to depend on divisions, the criterion is stated with **cross products**, which are always defined:
+To avoid depending on divisions, the criterion is stated with **cross products**, which are always defined:
 
 - $ab' - a'b \neq 0$ $\Rightarrow$ **SCD**.
 - $ab' - a'b = 0$ and $ac' - a'c = 0$ and $bc' - b'c = 0$ $\Rightarrow$ **SCI**.
-- $ab' - a'b = 0$ and any of $ac' - a'c$ or $bc' - b'c$ other than zero $\Rightarrow$ **SI**.
+- $ab' - a'b = 0$ and at least one of $ac' - a'c$ or $bc' - b'c$ nonzero $\Rightarrow$ **SI**.
 
-In the example, $ab'-a'b = 3\cdot4-(-6)(-2) = 0$ and $ac'-a'c = 3\cdot0-(-6)\cdot5 = 30 \neq 0$: incompatible.
+In the example, $ab'-a'b = 3\cdot4-(-6)(-2) = 0$ and $ac'-a'c = 3\cdot0-(-6)\cdot5 = 30 \neq 0$: inconsistent.
 :::
 
-**Example 2.** It classifies the following two systems.
+**Example 2.** Classify the following two systems.
 
 $$
+\begin{gathered}
 \text{a) } \left\{
 \begin{array}{rcrcr}
 4x & - & 6y & = & 2 \\
 -6x & + & 9y & = & -3
 \end{array}
 \right.
-\qquad\qquad
+\\[8pt]
 \text{b) } \left\{
 \begin{array}{rcrcr}
 x & + & 2y & = & 1 \\
 3x & - & y & = & 11
 \end{array}
 \right.
+\end{gathered}
 $$
 
-a) all three reasons are valid $-\dfrac{2}{3}$, then it is **consistent indeterminate**: the second equation is the first multiplied by $-\dfrac{3}{2}$. In b), $\dfrac{1}{3} \neq \dfrac{2}{-1}$, then it is **consistent determined**, with single solution.
+In a) the three ratios equal $-\dfrac{2}{3}$, so it is **consistent indeterminate**: the second equation is the first one multiplied by $-\dfrac{3}{2}$. In b), $\dfrac{1}{3} \neq \dfrac{2}{-1}$, so it is **consistent determinate**, with a unique solution.
 
-## The Determinant of Order Two
+## The second-order determinant
 
-The quantity $ab'-a'b$ of the cross-product criterion has its own name and specific notation.
+The quantity $ab'-a'b$ from the cross-product criterion has its own name and specific notation.
 
 ::: {.callout-note}
-## Determinant of a square matrix of order two
+## Determinant of a square matrix of order 2
 
-It's called **determinant** from the coefficient matrix of the system to the number
+The **determinant** of the coefficient matrix of the system is the number
 
 $$
 D = \begin{vmatrix} a & b \\ a' & b' \end{vmatrix} = ab' - a'b
 $$
 
-It is calculated by multiplying in cross: **product of the main diagonal minus product of the secondary diagonal**.
+It is calculated by cross multiplying: **product of the main diagonal minus product of the secondary diagonal**.
 :::
 
 ::: {.callout-important}
-## Why the Determinant Decided
+## Why the determinant decides
 
-Reduce the overall system by eliminating $x$. Multiply the first equation by $a'$ and the second by $-a$, and add:
+Let us reduce the general system by eliminating $x$. We multiply the first equation by $a'$ and the second one by $-a$, and add:
 
 $$
 (a'b - ab')\,y = a'c - ac'
-\qquad\text{i.e}\qquad
+\qquad\text{that is}\qquad
 -D\,y = a'c - ac'
 $$
 
-Similarly, removing the $y$ is obtained $D\,x = cb' - c'b$. Now it all depends on $D$:
+Similarly, eliminating $y$ gives $D\,x = cb' - c'b$. Now everything depends on $D$:
 
-- If $D \neq 0$, the two equations can be divided by $D$ and there is **a single** solution:
+- If $D \neq 0$, both equations can be divided by $D$ and there is **a single** solution:
   $$
   x = \dfrac{cb' - c'b}{ab' - a'b}, \qquad y = \dfrac{ac' - a'c}{ab' - a'b}
   $$
-- If $D = 0$, the equations are in the form $0 = k$. If second members are also null, they become $0=0$ and there are **infinite** if one is not, equality is false **there is no** solution.
+- If $D = 0$, the left-hand sides vanish and we are left with $0 = a'c - ac'$ and $0 = cb' - c'b$. If both right-hand sides equal $0$, they are true equalities ($0=0$) and there are **infinitely many** solutions; if either of them does not, the equality is false and **there is no** solution.
 
-That is to say: **the determinant distinguishes the determined case from the other two, and to separate those two you have to look at the independent terms.**
+That is: **the determinant distinguishes the determinate case from the other two, and to separate those other two you have to look at the constant terms.**
 :::
 
-The two formulas of the case $D\neq0$ can be written memorably noting that numerators are also determinants:
+The two formulas for the case $D\neq0$ can be written in a memorable way by noticing that the numerators are also determinants:
 
 $$
 x = \dfrac{\begin{vmatrix} c & b \\ c' & b' \end{vmatrix}}{\begin{vmatrix} a & b \\ a' & b' \end{vmatrix}},
@@ -215,9 +220,9 @@ x = \dfrac{\begin{vmatrix} c & b \\ c' & b' \end{vmatrix}}{\begin{vmatrix} a & b
 y = \dfrac{\begin{vmatrix} a & c \\ a' & c' \end{vmatrix}}{\begin{vmatrix} a & b \\ a' & b' \end{vmatrix}}
 $$
 
-The denominator is always $D$, and the numerator of each unknown is obtained by substituting **its** column of coefficients for that of independent terms. This is the **cramer's rule**, valid for systems of any size and that we will use here as a short-cut and as a criterion for discussion.
+The denominator is always $D$, and the numerator of each unknown is obtained by replacing **its** column of coefficients with the column of constant terms. This is **Cramer’s rule**, valid for square systems (as many equations as unknowns) of any size whenever $D\neq0$, and here we will use it as a calculation shortcut and as a criterion for discussing systems.
 
-**Example 3.** Discuss and resolve, if possible,
+**Example 3.** Discuss and solve, if possible,
 
 $$
 \left\{
@@ -228,7 +233,7 @@ x & - & y & = & 1
 \right.
 $$
 
-The determinant is $D = 2\cdot(-1) - 1\cdot 3 = -2-3 = -5 \neq 0$, then the system is consistent determined. Applying the formulas,
+The determinant is $D = 2\cdot(-1) - 1\cdot 3 = -2-3 = -5 \neq 0$, so the system is consistent determinate. Applying the formulas,
 
 $$
 x = \dfrac{\begin{vmatrix} 5 & 3 \\ 1 & -1 \end{vmatrix}}{-5} = \dfrac{-5-3}{-5} = \dfrac{-8}{-5} = \dfrac{8}{5},
@@ -239,42 +244,42 @@ $$
 Check: $2\cdot\dfrac{8}{5} + 3\cdot\dfrac{3}{5} = \dfrac{16+9}{5} = 5$ and $\dfrac{8}{5}-\dfrac{3}{5} = 1$.
 
 ::: {.callout-tip}
-## Three tools for the same thing
+## Three tools for the same job
 
-Reasons, determinant and reduction are three presentations of the same event:
+Ratios, determinant and elimination are three presentations of the same fact:
 
-- **The ratio criterion** is the fastest, but zeros in the denominator must be monitored.
-- **Determinant** is the most secure and generalizes to larger systems, although it does not by itself distinguish inconsistent from indeterminate.
-- **Solve by reduction** and read if an equation comes out, $0=0$ or $0=k$ is the slowest thing and never fails, and also gives the solution.
+- The **ratio criterion** is the fastest, but you have to watch out for zeros in the denominator.
+- The **determinant** is the safest and generalizes to larger systems, although on its own it does not distinguish inconsistent from indeterminate.
+- **Solving by elimination** and reading whether you get an equation, $0=0$ or $0=c$ (with $c\neq0$) is the slowest method and the one that never fails, and it also gives the solution.
 
-Good habit: argue with the determinant and, if it comes out $D=0$, look at the independent terms.
+A good habit: discuss with the determinant and, if you get $D=0$, look at the constant terms.
 :::
 
 ## Geometric interpretation
 
 The discussion has a visual reading that the determinant completes.
 
-| Algebra | Determinant | Rectas | Type | Solutions |
+| Algebra | Determinant | Lines | Type | Solutions |
 |---|---|---|---|---|
-| $\dfrac{a}{a'}\neq\dfrac{b}{b'}$ | $D \neq 0$ | secants | SCD | a |
-| $\dfrac{a}{a'}=\dfrac{b}{b'}=\dfrac{c}{c'}$ | $D = 0$ | matches | SCI | infinite |
-| $\dfrac{a}{a'}=\dfrac{b}{b'}\neq\dfrac{c}{c'}$ | $D = 0$ | parallels | YES | none |
+| $\dfrac{a}{a'}\neq\dfrac{b}{b'}$ | $D \neq 0$ | intersecting | SCD | one |
+| $\dfrac{a}{a'}=\dfrac{b}{b'}=\dfrac{c}{c'}$ | $D = 0$ | coincident | SCI | infinitely many |
+| $\dfrac{a}{a'}=\dfrac{b}{b'}\neq\dfrac{c}{c'}$ | $D = 0$ | parallel | SI | none |
 
-: Discussion of a linear system of two equations with two unknowns {.striped}
+: Discussion of a linear system of two equations in two unknowns {.striped}
 
-That $D = ab'-a'b$ is nullified means that the slopes coincide, because $-\dfrac{a}{b} = -\dfrac{a'}{b'}$ is equivalent to $ab'=a'b$: **the determinant measures parallelism**.
+That $D = ab'-a'b$ vanishes means that the slopes are equal, because $-\dfrac{a}{b} = -\dfrac{a'}{b'}$ is equivalent to $ab'=a'b$: **the determinant measures parallelism**.
 
-## How the infinite solutions are written
+## How to write infinitely many solutions
 
-Saying “infinite solutions” is not a complete answer: you have to describe them.
+Saying “infinitely many solutions” is not a complete answer: they must be described.
 
 ::: {.callout-note}
 ## Parametric expression of the solution of an SCI
 
-1. Check that the system is consistent with infinitely many solutions (the two equations are proportional) and **keep a single equation**; the other one is left over.
-2. Match one of the unknowns to an **parameter**: $y = \lambda$, with $\lambda \in \mathbb{R}$.
-3. Solve for the other unknown depending on $\lambda$.
-4. Write the solution as a pair that depends on $\lambda$ and, if you want, give two or three concrete solutions by assigning values to $\lambda$.
+1. Check that the system is consistent indeterminate (the two equations are proportional) and **keep just one equation**; the other one is superfluous.
+2. Set one of the unknowns equal to a **parameter**: $y = \lambda$, with $\lambda \in \mathbb{R}$.
+3. Isolate the other unknown in terms of $\lambda$.
+4. Write the solution as an ordered pair that depends on $\lambda$ and, if you like, give two or three specific solutions by assigning values to $\lambda$.
 :::
 
 **Example 4.** Describe the solutions of
@@ -288,40 +293,40 @@ x & - & 2y & = & 3
 \right.
 $$
 
-The first equation is twice the second, so the system is consistent with infinitely many solutions $x-2y=3$. Taking $y=\lambda$ results $x = 3+2\lambda$, so the solutions are
+The first equation is twice the second one, so the system is consistent indeterminate and $x-2y=3$ is enough. Taking $y=\lambda$ gives $x = 3+2\lambda$, so the solutions are
 
 $$
 (x,y) = (3+2\lambda,\ \lambda), \qquad \lambda \in \mathbb{R}
 $$
 
-With $\lambda = 0$ comes $(3,0)$; with $\lambda=1$, $(5,1)$; with $\lambda=-2$, $(-1,-2)$. All of them, and only them, are the points of the line $x-2y=3$. The number of necessary parameters is called **degree of freedom**, and in an undetermined consistent two-uncertain system it is always $1$.
+With $\lambda = 0$ we get $(3,0)$; with $\lambda=1$, $(5,1)$; with $\lambda=-2$, $(-1,-2)$. All of them, and only them, are the points of the line $x-2y=3$. The number of parameters needed is called the **degree of freedom**, and in a consistent indeterminate system with two unknowns it is always $1$.
 
-### Applet · Discussion of a system 2×2 {.unnumbered}
+### Applet · Discussion of a 2×2 system {.unnumbered}
 
-Write the six coefficients of the system and observe at the same time the three reasons $a/a'$, $b/b'$ and $c/c'$ with the corresponding warning if any denominator is null, the value of the determinant $D$ with its cross calculation, the relative position of the two lines and the reasoned classification of the system. When the system is consistent with infinitely many solutions, the parametric expression of the infinite solutions also appears. Entries support integers, decimals with comma  like $1{,}5$  , and fractions with bar  like $3/4$.
+Enter the six coefficients of the system and observe at the same time the three ratios $a/a'$, $b/b'$ and $c/c'$ with the corresponding warning if a denominator is zero, the value of the determinant $D$ with its cross calculation, the relative position of the two lines and the reasoned classification of the system. When the system turns out to be consistent indeterminate, the parametric expression of the infinitely many solutions also appears. The entries accept integers, decimals with a point (such as $1.5$) and fractions with a slash (such as $3/4$).
 
 ::: {#panel-discusion2 .applet-panel data-applet-sys="discusion2"}
 :::
 
-An experiment to do: set the coefficients of the unknowns so that $D=0$ and change only the independent terms. The system jumps between inconsistent and indeterminate without the determinant moving, which shows that $D=0$ alone does not decide which of the two cases occurs.
+An experiment worth doing: set the coefficients of the unknowns so that $D=0$ and change only the constant terms. The system jumps between inconsistent and indeterminate without the determinant moving, which shows that $D=0$ on its own does not decide which of the two cases occurs.
 
 ## Systems with a parameter
 
-A **system with parameter** is a system in which some independent coefficient or term is not a concrete number, but a letter  usually $k$, $m$ or $a$— it can take any real value. It is not a system, but an infinite family of systems, one for each parameter value, and the goal is to classify them all at once.
+A **system with a parameter** is a system in which some coefficient or some constant term is not a specific number but a letter (usually $k$, $m$ or $a$) that can take any real value. It is not one system but an infinite family of systems, one for each value of the parameter, and the goal is to classify them all at once.
 
 ::: {.callout-note}
 ## Method for discussing a system with a parameter
 
-1. **Calculate the determinant**$D$ of the coefficient matrix. An expression that depends on the parameter will come out.
-2. **Solve the equation $D=0$.** Its solutions are the **critical values** of the parameter: the only ones in which the system can no longer be consistent determined.
-3. **For any parameter value other than the critical**,$D \neq 0$ and the system is supported determined. If requested, give the solution based on the parameter.
-4. **Study each critical value separately.** Substitute that particular value in the system and classify it with the reasons or solving it: it will be consistent indeterminate or inconsistent.
-5. **Compose the discussion** into a table or case list, leaving no parameter value unclassified.
+1. **Calculate the determinant** $D$ of the coefficient matrix. You will get an expression that depends on the parameter.
+2. **Solve the equation $D=0$.** Its solutions are the **critical values** of the parameter: the only ones at which the system can stop being consistent determinate.
+3. **For every value of the parameter other than the critical ones**, $D \neq 0$ and the system is consistent determinate. If asked, give the solution in terms of the parameter.
+4. **Study each critical value separately.** Substitute that specific value into the system and classify it with the ratios or by solving it: it will turn out to be consistent indeterminate or inconsistent.
+5. **Write up the discussion** in a table or list of cases, without leaving any value of the parameter unclassified.
 :::
 
-Step 4 is the one that is most forgotten: knowing that $D=0$ for a certain value of the parameter does not say if in that case there are infinite solutions or none. We need to substitute and look.
+Step 4 is the one most often forgotten: knowing that $D=0$ for a certain value of the parameter does not tell you whether in that case there are infinitely many solutions or none. You have to substitute and look.
 
-**Example 5.** It discusses, according to the values of $k$, the system
+**Example 5.** Discuss, according to the values of $k$, the system
 
 $$
 \left\{
@@ -338,17 +343,17 @@ $$
 D = \begin{vmatrix} k & 1 \\ 1 & k \end{vmatrix} = k^2 - 1
 $$
 
-and is nullified when $k^2=1$, i.e. for $k=1$ and $k=-1$. These are the two critical values.
+and it vanishes when $k^2=1$, that is, for $k=1$ and $k=-1$. These are the two critical values.
 
-**Case $k \neq 1$ and $k \neq -1$.** As $D = k^2-1 \neq 0$, the system is **determined consistent**. Its solution is obtained with the formulas of the determinant:
+**Case $k \neq 1$ and $k \neq -1$.** Since $D = k^2-1 \neq 0$, the system is **consistent determinate**. Its solution is obtained with the determinant formulas:
 
 $$
 x = \dfrac{\begin{vmatrix} 1 & 1 \\ 1 & k \end{vmatrix}}{k^2-1} = \dfrac{k-1}{k^2-1} = \dfrac{k-1}{(k-1)(k+1)} = \dfrac{1}{k+1}
 $$
 
-and by symmetry $y = \dfrac{1}{k+1}$. It is checked: $k\cdot\dfrac{1}{k+1} + \dfrac{1}{k+1} = \dfrac{k+1}{k+1} = 1$.
+and by symmetry $y = \dfrac{1}{k+1}$. Check: $k\cdot\dfrac{1}{k+1} + \dfrac{1}{k+1} = \dfrac{k+1}{k+1} = 1$.
 
-**Case $k=1$** Remains
+**Case $k=1$.** We are left with
 
 $$
 \left\{
@@ -359,9 +364,9 @@ x & + & y & = & 1
 \right.
 $$
 
-The two equations are identical: **consistent indeterminate**, with solutions $x = 1-\lambda$, $y=\lambda$. Geometrically, the two lines have been superimposed.
+The two equations are identical: **consistent indeterminate**, with solutions $x = 1-\lambda$, $y=\lambda$. Geometrically, the two lines have overlapped.
 
-**Case $k=-1$** Remains
+**Case $k=-1$.** We are left with
 
 $$
 \left\{
@@ -372,21 +377,21 @@ x & - & y & = & 1
 \right.
 $$
 
-Adding the two equations is obtained $0 = 2$, false: **incompatible**. The first equation says $y-x$ is valid $1$ and the second equation says $-1$. Geometrically, the two lines have become parallel.
+Adding the two equations gives $0 = 2$, which is false: **inconsistent**. The first equation says that $y-x$ equals $1$ and the second that it equals $-1$. Geometrically, the two lines have become parallel.
 
-The full discussion is summarized as follows:
+The complete discussion is summarized as follows:
 
 | Values of $k$ | $D = k^2-1$ | Type | Solutions |
 |---|---|---|---|
 | $k \neq 1$ and $k \neq -1$ | $\neq 0$ | SCD | $x = y = \dfrac{1}{k+1}$ |
 | $k = 1$ | $0$ | SCI | $x=1-\lambda$, $y=\lambda$ |
-| $k = -1$ | $0$ | YES | none |
+| $k = -1$ | $0$ | SI | none |
 
 : Discussion of the system in example 5 {.striped}
 
-Note that the formula $x=y=\dfrac{1}{k+1}$ stops making sense precisely at $k=-1$: the appearance of the critical value in the denominator of the general solution is not accidental, it is the same information seen otherwise.
+Note that the formula $x=y=\dfrac{1}{k+1}$ stops making sense precisely at $k=-1$: the appearance of the critical value in the denominator of the general solution is no coincidence; it is the same information seen in another way.
 
-**Example 6.** It discusses, according to the values of $m$, the system
+**Example 6.** Discuss, according to the values of $m$, the system
 
 $$
 \left\{
@@ -397,26 +402,26 @@ $$
 \right.
 $$
 
-The determinant is $D = 2m-12$, which is nullified in $m=6$: only critical value. For $m \neq 6$ the system is **consistent determined**; for $m=6$ the second equation is $4x+6y=10$, exactly twice the first, then the three reasons are $\dfrac{1}{2}$ and the system is **consistent indeterminate**, with solutions $y=\lambda$, $x = \dfrac{5-3\lambda}{2}$.
+The determinant is $D = 2m-12$, which vanishes at $m=6$: the only critical value. For $m \neq 6$ the system is **consistent determinate**; for $m=6$ the second equation is $4x+6y=10$, exactly twice the first one, so the three ratios equal $\dfrac{1}{2}$ and the system is **consistent indeterminate**, with solutions $y=\lambda$, $x = \dfrac{5-3\lambda}{2}$.
 
-This example teaches something important: **there are families in which the incompatible case never appears**. If the second equation had been $4x+my=7$, in $m=6$ we would have $4x+6y=7$ versus $4x+6y=10$ and the system would have been inconsistent. The type that appears in the critical value depends on the independent terms, not the determinant.
+This example teaches something important: **there are families in which the inconsistent case never appears**. If the second equation had been $4x+my=7$, at $m=6$ we would have $4x+6y=7$ against $4x+6y=10$ and the system would have been inconsistent. The type that appears at the critical value depends on the constant terms, not on the determinant.
 
 ::: {.callout-caution}
 ## Typical mistakes when discussing a system
 
-1. Confusing “indeterminate” with “incompatible”: the former has too many solutions, the latter has none. In the same vein, interpret $0=0$ as there is no solution or $0=5$ as there are infinite, when it is exactly the other way around.
-2. Apply the ratio criterion with some null coefficient in the second equation, dividing by zero without realizing it.
-3. Compare the unordered reasons for the equations in the form $ax+by=c$.
-4. Calculate the determinant as $ab'+a'b$ or as $ab-a'b'$: is $ab'-a'b$, in cross.
-5. Conclusion $D=0$ that the system is inconsistent without studying the independent terms: with $D=0$ fit the two cases.
-6. Resolve $D=0$ and stop there, without classifying the critical values, or forget some solution of $D=0$: if it is second degree, there can be **two** critical values.
-7. Apply the general solution of the parameter also in the critical values, where the denominator is nullified and the formula is not valid.
-8. Answer “infinite solutions” without writing them down with a parameter, or saying that a linear system has “two solutions,” which is impossible.
+1. Confusing “indeterminate” with “inconsistent”: the first one has too many solutions, the second one has none. Along the same lines, interpreting $0=0$ as meaning that there is no solution or $0=5$ as meaning that there are infinitely many, when it is exactly the other way around.
+2. Applying the ratio criterion with a zero coefficient in the second equation, dividing by zero without noticing.
+3. Comparing the ratios without first writing the equations in the form $ax+by=c$.
+4. Calculating the determinant as $ab'+a'b$ or as $ab-a'b'$: it is $ab'-a'b$, crosswise.
+5. Concluding from $D=0$ that the system is inconsistent without studying the constant terms: with $D=0$ both cases are possible.
+6. Solving $D=0$ and stopping there, without classifying the critical values, or forgetting some solution of $D=0$: if it is quadratic, there may be **two** critical values.
+7. Also applying the general solution in terms of the parameter at the critical values, where the denominator vanishes and the formula is not valid.
+8. Answering “infinitely many solutions” without writing them with a parameter, or saying that a linear system has “two solutions”, which is impossible.
 :::
 
-### Applet · Systems with parameter {.unnumbered}
+### Applet · Systems with a parameter {.unnumbered}
 
-Choose a family system with parameter, move the slider $k$ and observe how the two lines move and rotate as the applet calculates the determinant, points out the critical values, classifies the system for the current value, and displays the entire discussion table. Stop exactly at each critical value: you will see the lines overlap  indeterminate case  or become parallel  incompatible case. Fixed coefficients are written as integers, as decimals with comma  for example $2{,}5$  or as fractions with bar  for example $1/3$.
+Choose a system from the family with a parameter, move the slider for $k$ and watch how the two lines shift and rotate while the applet calculates the determinant, points out the critical values, classifies the system for the current value and shows the complete discussion table. Stop exactly at each critical value: you will see the lines overlap (indeterminate case) or become parallel (inconsistent case). The fixed coefficients are written as integers, as decimals with a point (for example $2.5$) or as fractions with a slash (for example $1/3$).
 
 ::: {#panel-parametro .applet-panel data-applet-sys="parametro"}
 :::
@@ -424,55 +429,55 @@ Choose a family system with parameter, move the slider $k$ and observe how the t
 ::: {.callout-tip}
 ## Discuss before calculating
 
-In any model with real data, the coefficients have an error, and a system whose determinant is very close to zero is unstable: a tiny variation can displace the solution without limit.
+In any model with real data the coefficients carry an error, and a system whose lines are almost parallel (a determinant very small compared with the coefficients) is unstable: a tiny variation in the data can shift the solution a lot.
 
-The idea of classifying a system by comparing information with unknowns culminates, in later courses, in a result that compares the rank of the matrix of coefficients with that of the extended matrix. What you have done here is the smallest case of that theorem: two proportional equations provide a single condition, and with one condition no two numbers are determined.
+The idea of classifying a system by comparing information with unknowns culminates, later on, in a result that compares the rank of the coefficient matrix with that of the augmented matrix. What you have done here is the smallest case of that theorem: two proportional equations provide a single condition, and one condition does not determine two numbers.
 :::
 
-## Summary of paragraph
+## Section summary
 
-- **To discuss** a system is to classify it according to its number of solutions, without needing to solve it.
-- A system is **consistent determined** if it has a single solution, **consistent indeterminate** if it has infinite and **inconsistent** if it has none. In linear systems there are no other possibilities.
-- Two systems are **equivalent** if they have the same solutions. It is passed from one to the other with the **elementary operations**: exchanging equations, multiplying an equation by a **non-zero** number and adding a multiple of another to an equation. Multiply by $0$ is prohibited.
-- **Reasoning criterion**: $\dfrac{a}{a'}\neq\dfrac{b}{b'}$ gives SCD; $\dfrac{a}{a'}=\dfrac{b}{b'}=\dfrac{c}{c'}$ gives SCI; $\dfrac{a}{a'}=\dfrac{b}{b'}\neq\dfrac{c}{c'}$ gives SI.
-- If any coefficient of the second equation is zero, the criterion is applied by **cross products** so as not to divide by zero.
-- The **determinant** $D = \begin{vmatrix} a & b \\ a' & b' \end{vmatrix} = ab'-a'b$ this is the short cut of the discussion: $D\neq0$ it is consistent with a given.
-- When $D=0$ you have to look at them **independent terms** between indeterminate and incompatible: the determinant alone is not enough.
-- With $D \neq 0$ the solution is obtained with the **cramer's rule**: each question is a quotient of determinants $D$ in the denominator.
-- **Geometrically**, $D\neq0$ means secant lines and $D=0$ lines with the same slope: coincident if they also match the orders in the origin y parallel if not.
-- The **infinite solutions** of an SCI are written with a parameter: it is taken $y=\lambda$ and solved for $x$. The degree of freedom is $1$.
-- To **discuss a system with parameter**, $D$ is calculated, $D=0$ is solved to find the **critical values**, it is concluded that outside of them the system is determined and then each critical value is studied substituting it in the system.
+- **Discussing** a system means classifying it according to its number of solutions, without needing to solve it.
+- A system is **consistent determinate** if it has a unique solution, **consistent indeterminate** if it has infinitely many and **inconsistent** if it has none. In linear systems there are no other possibilities.
+- Two systems are **equivalent** if they have the same solutions. You move from one to another with **elementary operations**: swapping equations, multiplying an equation by a **nonzero** number and adding to an equation a multiple of another one. Multiplying by $0$ is forbidden.
+- **Ratio criterion**: $\dfrac{a}{a'}\neq\dfrac{b}{b'}$ gives SCD; $\dfrac{a}{a'}=\dfrac{b}{b'}=\dfrac{c}{c'}$ gives SCI; $\dfrac{a}{a'}=\dfrac{b}{b'}\neq\dfrac{c}{c'}$ gives SI.
+- If some coefficient of the second equation is zero, the criterion is applied using **cross products** so as not to divide by zero.
+- The **determinant** $D = \begin{vmatrix} a & b \\ a' & b' \end{vmatrix} = ab'-a'b$ is the shortcut for the discussion: $D\neq0$ is equivalent to consistent determinate.
+- When $D=0$ you have to look at the **constant terms** to decide between indeterminate and inconsistent: the determinant alone is not enough.
+- With $D \neq 0$ the solution is obtained with **Cramer’s rule**: each unknown is a quotient of determinants with $D$ in the denominator.
+- **Geometrically**, $D\neq0$ means intersecting lines and $D=0$ lines with the same slope: coincident if the y-intercepts also coincide and parallel if not.
+- The **infinitely many solutions** of an SCI are written with a parameter: take $y=\lambda$ and isolate $x$. The degree of freedom is $1$.
+- To **discuss a system with a parameter** you calculate $D$, solve $D=0$ to find the **critical values**, conclude that outside them the system is determinate, and then study each critical value by substituting it into the system.
 
 ## Proposed exercises
 
-1. Sorts unresolved, using the criterion of the reasons, indicates in each case the position of the lines and also calculates the determinant to verify that the result is consistent:
+1. Classify without solving, using the ratio criterion, state in each case the position of the lines and also calculate the determinant to check that the results agree:
    a) $\left\{\begin{array}{l} 3x-2y=5 \\ -6x+4y=0 \end{array}\right.$
    b) $\left\{\begin{array}{l} 4x-6y=2 \\ -6x+9y=-3 \end{array}\right.$
    c) $\left\{\begin{array}{l} -x+y=3 \\ 2x-y=-1 \end{array}\right.$
    d) $\left\{\begin{array}{l} 2x+y=-3 \\ -4x+2y=-6 \end{array}\right.$
-2. Resolve by Cramer's rule $\left\{\begin{array}{l} 3x+5y=1 \\ 2x-y=7 \end{array}\right.$ and check the solution.
-3. Write with a parameter all solutions of $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=-3 \end{array}\right.$ and give three concrete solutions.
-4. Find the value of $m$ for which $\left\{\begin{array}{l} 2x+3y=1 \\ 4x+my=2 \end{array}\right.$ is consistent with infinitely many solutions, and explain why this family has no value of $m$ that makes it incompatible.
-5. Find the value of $a$ for which $\left\{\begin{array}{l} 3x-y=2 \\ ax+2y=5 \end{array}\right.$ is incompatible, and check that with that value the lines are parallel.
-6. Discusses the values of $k$ the system $\left\{\begin{array}{l} x+ky=3 \\ 2x+4y=k \end{array}\right.$ and presents the result in a table.
-7. Discusses according to the values of $k$ the system $\left\{\begin{array}{l} kx+y=1 \\ x+ky=1 \end{array}\right.$, giving the general solution when it exists.
-8. Find values of $b$ and $c$ for the system $\left\{\begin{array}{l} 2x-3y=6 \\ bx+9y=c \end{array}\right.$ to be: a) consistent determined; b) consistent indeterminate; c) inconsistent.
-9. It decides whether systems $\left\{\begin{array}{l} x+y=4 \\ x-y=2 \end{array}\right.$ and $\left\{\begin{array}{l} 2x=6 \\ 2y=2 \end{array}\right.$ are equivalent, and justifies which transformations lead from the first to the second.
+2. Solve $\left\{\begin{array}{l} 3x+5y=1 \\ 2x-y=7 \end{array}\right.$ by Cramer’s rule and check the solution.
+3. Write with a parameter all the solutions of $\left\{\begin{array}{l} 3x-6y=9 \\ -x+2y=-3 \end{array}\right.$ and give three specific solutions.
+4. Find the value of $m$ for which $\left\{\begin{array}{l} 2x+3y=1 \\ 4x+my=2 \end{array}\right.$ is consistent indeterminate, and explain why this family has no value of $m$ that makes it inconsistent.
+5. Find the value of $a$ for which $\left\{\begin{array}{l} 3x-y=2 \\ ax+2y=5 \end{array}\right.$ is inconsistent, and check that with that value the lines are parallel.
+6. Discuss the system $\left\{\begin{array}{l} x+ky=3 \\ 2x+4y=k \end{array}\right.$ according to the values of $k$ and present the result in a table.
+7. Discuss the system $\left\{\begin{array}{l} kx+y=1 \\ x+ky=1 \end{array}\right.$ according to the values of $k$, giving the general solution when it exists.
+8. Find values of $b$ and $c$ so that the system $\left\{\begin{array}{l} 2x-3y=6 \\ bx+9y=c \end{array}\right.$ is: a) consistent determinate; b) consistent indeterminate; c) inconsistent.
+9. Decide whether the systems $\left\{\begin{array}{l} x+y=4 \\ x-y=2 \end{array}\right.$ and $\left\{\begin{array}{l} 2x=6 \\ 2y=2 \end{array}\right.$ are equivalent, and justify which transformations take you from the first to the second.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-1. a) $\dfrac{3}{-6}=\dfrac{-2}{4}=-\dfrac{1}{2}$, but the constant term of the second is $0$ and should be $-10$: incompatible, parallel lines.
-   b) The three reasons are valid $-\dfrac{2}{3}$: consistent indeterminate, line coincident.
-   c) $\dfrac{-1}{2}\neq\dfrac{1}{-1}$, that is to say $-\dfrac{1}{2}\neq-1$: consistent determined, line drying.
-   d) $\dfrac{2}{-4}=-\dfrac{1}{2}$ and $\dfrac{1}{2}$ are distinct: consistent with the determinate, line secant.
-   Determinants: $0$, $0$, $-1$ and $8$ respectively, consistent with the four classifications.
+1. a) $\dfrac{3}{-6}=\dfrac{-2}{4}=-\dfrac{1}{2}$, but the constant term of the second one is $0$ and it would have to be $-10$: inconsistent, parallel lines.
+   b) The three ratios equal $-\dfrac{2}{3}$: consistent indeterminate, coincident lines.
+   c) $\dfrac{-1}{2}\neq\dfrac{1}{-1}$, that is, $-\dfrac{1}{2}\neq-1$: consistent determinate, intersecting lines.
+   d) $\dfrac{2}{-4}=-\dfrac{1}{2}$ and $\dfrac{1}{2}$ are different: consistent determinate, intersecting lines.
+   Determinants: $0$, $0$, $-1$ and $8$ respectively, in agreement with the four classifications.
 2. $D = 3(-1)-2\cdot5=-13$. Then $x = \dfrac{1\cdot(-1)-7\cdot5}{-13} = \dfrac{-36}{-13}=\dfrac{36}{13}$ and $y = \dfrac{3\cdot7-2\cdot1}{-13} = \dfrac{19}{-13}=-\dfrac{19}{13}$. Check in the second equation: $2\cdot\dfrac{36}{13}+\dfrac{19}{13} = \dfrac{72+19}{13} = \dfrac{91}{13} = 7$.
-3. The first equation is the second multiplied by $-3$: the system is consistent indeterminate and suffices with $x-2y=3$. Taking $y=\lambda$, the solutions are $(3+2\lambda,\lambda)$. For example $(3,0)$, $(5,1)$ and $(1,-1)$.
-4. $D = 2m-12$ is nullified in $m=6$, and then the second equation is $4x+6y=2$, exactly twice the first: consistent indeterminate. The family cannot be incompatible because the constant term of the second is already twice that of the first, so when the coefficients are made proportional the two equations coincide.
-5. $D = 3\cdot2-a\cdot(-1) = 6+a$, which is cancelled in $a=-6$. With that value the system is $3x-y=2$ and $-6x+2y=5$; the ratios of the coefficients are valid $-\dfrac{1}{2}$ and that of the independent terms $\dfrac{2}{5}$, different: inconsistent. The earrings are both $3$, then the lines are parallel.
-6. $D = 4-2k$, which is cancelled in $k=2$. For $k\neq2$ the system is consistent determined. For $k=2$ there is $x+2y=3$ and $2x+4y=2$; the second equals $x+2y=1$, incompatible with the first. Table: yes $k\neq2$, SCD; yes $k=2$, SI. This family is never indeterminate.
-7. $D = k^2-1$, with critical values $k=1$ and $k=-1$. For $k\neq\pm1$ the system is consistent determined with $x=y=\dfrac{1}{k+1}$. For $k=1$ the two equations are $x+y=1$: consistent indeterminate, with solutions $(1-\lambda,\lambda)$. For $k=-1$ the system is $-x+y=1$ and $x-y=1$, the sum of which gives $0=2$: inconsistent.
-8. The determinant is $D = 18+3b$, which is nullified in $b=-6$. a) Any $b\neq-6$ with any $c$, for example $b=1$ and $c=0$. b) $b=-6$ and $c=-18$, because then the second equation is the first multiplied by $-3$. c) $b=-6$ and any $c\neq-18$, for example $c=0$.
-9. Yes they are equivalent: both have the only solution $(3,1)$. It is passed from the first to the second substituting the first equation by the sum of the two, which gives $2x=6$, and the second by the subtraction of the first minus the second, which gives $2y=2$. Both are elementary operations.
+3. The first equation is the second one multiplied by $-3$: the system is consistent indeterminate and $x-2y=3$ is enough. Taking $y=\lambda$, the solutions are $(3+2\lambda,\lambda)$. For example $(3,0)$, $(5,1)$ and $(1,-1)$.
+4. $D = 2m-12$ vanishes at $m=6$, and then the second equation is $4x+6y=2$, exactly twice the first one: consistent indeterminate. The family cannot be inconsistent because the constant term of the second one is already twice that of the first, so when the coefficients become proportional the two equations coincide.
+5. $D = 3\cdot2-a\cdot(-1) = 6+a$, which vanishes at $a=-6$. With that value the system is $3x-y=2$ and $-6x+2y=5$; the coefficient ratios equal $-\dfrac{1}{2}$ and that of the constant terms $\dfrac{2}{5}$, which is different: inconsistent. Both slopes are $3$, so the lines are parallel.
+6. $D = 4-2k$, which vanishes at $k=2$. For $k\neq2$ the system is consistent determinate. For $k=2$ we get $x+2y=3$ and $2x+4y=2$; the second one is equivalent to $x+2y=1$, incompatible with the first. Table: if $k\neq2$, SCD; if $k=2$, SI. This family is never indeterminate.
+7. $D = k^2-1$, with critical values $k=1$ and $k=-1$. For $k\neq\pm1$ the system is consistent determinate with $x=y=\dfrac{1}{k+1}$. For $k=1$ the two equations are $x+y=1$: consistent indeterminate, with solutions $(1-\lambda,\lambda)$. For $k=-1$ the system is $-x+y=1$ and $x-y=1$, whose sum gives $0=2$: inconsistent.
+8. The determinant is $D = 18+3b$, which vanishes at $b=-6$. a) Any $b\neq-6$ with any $c$, for example $b=1$ and $c=0$. b) $b=-6$ and $c=-18$, because then the second equation is the first one multiplied by $-3$. c) $b=-6$ and any $c\neq-18$, for example $c=0$.
+9. Yes, they are equivalent: both have $(3,1)$ as their only solution. You get from the first to the second in two steps: first replace the first equation with the sum of the two, which gives $2x=6$; then, in the resulting system, replace the second equation with the first minus twice the second, $2x-2(x-y)=6-2\cdot2$, which gives $2y=2$. These are admissible elementary operations, applied one after the other.
 :::

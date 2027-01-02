@@ -1,12 +1,12 @@
 ---
-title: "Subject 6.4 Limit of a function at infinity and at a point"
-subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Limits of a Function (Part 4 of 5)"
+title: "Topic 6.4 Limit of a function at infinity and at a point"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Limits of a function (Part 4 of 5)"
 filename: 04-limite-funcion-infinito-punto
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Fourth part of the subject of limits of 1st Baccalaureate of Mathematics Applied to Social Sciences, dedicated to the limit of a function at infinity, to the limit at a point, to the lateral limits and to the functions defined in pieces"
-categories: [Limits, Side Limits, infinity, Functions in pieces, epsilon delta, 1 Batx, CCSS Mathematics]
+description: "Fourth part of the Year 1 Baccalaureate limits topic in Mathematics applied to the Social Sciences, on the limit of a function at infinity, the limit at a point, one-sided limits and piecewise functions."
+categories: [limits, 1 Batx, mathematics CCSS, one-sided limits, infinity, piecewise functions, epsilon delta]
 toc: true
 number-sections: true
 lightbox:
@@ -22,25 +22,25 @@ format:
 
 <!-- <div data-applet-lim="diagnostico"></div> -->
 
-## Intuitive Limit Idea
+## The intuitive idea of limit
 
-A boundary can be defined as that place where, if we do not reach, we will be able to **getting closer to everything we want**.
+Intuitively, a limit is the value we can get **as close to as we like**, whether or not we ever reach it.
 
-In a mathematical sense, the limit of a function at a point has the sense of "place" towards which the value of $f(x)$ is directed when the independent variable approaches a given value.
+In mathematical terms, the limit of a function at a point is the "place" toward which the value of $f(x)$ heads as the independent variable approaches a given value.
 
-### Example of approximation
+### An example of approximation
 
-Let us estimate $\lim_{x \to 2}\left(x^{2}-3\right)$ by giving values close to $2$.
+Let us estimate $\lim_{x \to 2}\left(x^{2}-3\right)$ using values close to $2$.
 
-| $x$ | $3$ | $2{,}5$ | $2{,}1$ | $2{,}01$ | $2{,}001$ |
+| $x$ | $3$ | $2.5$ | $2.1$ | $2.01$ | $2.001$ |
 |---|---|---|---|---|---|
-| $f(x)$ | $6$ | $3{,}25$ | $1{,}41$ | $1{,}0401$ | $1{,}004001$ |
+| $f(x)$ | $6$ | $3.25$ | $1.41$ | $1.0401$ | $1.004001$ |
 
-| $x$ | $1$ | $1{,}5$ | $1{,}9$ | $1{,}99$ | $1{,}999$ |
+| $x$ | $1$ | $1.5$ | $1.9$ | $1.99$ | $1.999$ |
 |---|---|---|---|---|---|
-| $f(x)$ | $-2$ | $-0{,}75$ | $0{,}61$ | $0{,}9601$ | $0{,}996001$ |
+| $f(x)$ | $-2$ | $-0.75$ | $0.61$ | $0.9601$ | $0.996001$ |
 
-As we approach $2$ with **higher** values, the function approaches $1$ from above. Approaching with **lower** values, it approaches $1$ from below. We conclude that
+As we approach $2$ with **larger** values, the function approaches $1$ from above. With **smaller** values, it approaches $1$ from below. We conclude that
 
 $$
 \lim_{x \to 2}\left(x^{2}-3\right)=1.
@@ -48,200 +48,200 @@ $$
 
 <div data-applet-limx="definicion"></div>
 
-::: {.callout-tip title="Guided activity with the approach"}
-1. Replay the example with `x^2-3` at point $2$ and compare with the two tables.
-2. Try `(x^2-1)/(x-1)` on $x=1$. The function **does not exist** there, and yet the limit is $2$.
-3. Try `sin(x)/x` on $x=0$. The result is $1$, one of the most famous limits of mathematics.
-4. Try `abs(x)/x` on $x=0$. Here the two sides disagree: there is no limit.
-5. Always compare the last two lines of the applet: the limit and value of the function are different things.
+::: {.callout-tip title="Guided activity with approximation"}
+1. Reproduce the example with `x^2-3` at the point $2$ and compare it with the two tables.
+2. Try `(x^2-1)/(x-1)` at $x=1$. The function **does not exist** there, and yet the limit is $2$.
+3. Try `sin(x)/x` at $x=0$. The result is $1$, one of the most famous limits in mathematics.
+4. Try `abs(x)/x` at $x=0$. Here the two sides disagree: there is no limit.
+5. Always compare the last two lines of the applet: the limit and the value of the function are different things.
 :::
 
-## Rigorous definition
+## The rigorous definition
 
 ::: {.callout-note title="Definition"}
-Given a function $f(x)$ and a point $x=a$, the limit of $f(x)$ when $x$ approaches $a$ is said to be $L$, and is written $\lim_{x \to a}f(x)=L$, if
+Given a function $f(x)$ and a point $x=a$, we say that the limit of $f(x)$ as $x$ approaches $a$ is $L$, written $\lim_{x \to a}f(x)=L$, if
 
-for everything $\varepsilon>0$ there is a $\delta>0$ such that, whenever $0<\left|x-a\right|<\delta$, is met $\left|f(x)-L\right|<\varepsilon$.
+for every $\varepsilon>0$ there is a $\delta>0$ such that whenever $0<\left|x-a\right|<\delta$, we have $\left|f(x)-L\right|<\varepsilon$.
 :::
 
-It is a definition with a high level of abstraction, and it is not the one we will use to calculate. But it is convenient to understand its mechanics at least once, because it explains **what?** we are affirming when we write a boundary.
+It is a highly abstract definition, and not the one we will use to calculate. But it is worth understanding how it works at least once, because it explains **what** we are claiming when we write a limit.
 
-### Translation into plain language
+### In plain language
 
-Draw a horizontal band of height $\varepsilon$ centered on $L$. The definition says that, narrow as that band is, you can always find a vertical band of width $\delta$ centered on $a$ where the function **does not escape** from the horizontal band.
+Draw the horizontal band $(L-\varepsilon,\ L+\varepsilon)$, centered on $L$. The definition says that, however narrow that band is, you can always find a vertical band $(a-\delta,\ a+\delta)$ such that for every $x$ in it **other than $a$**, the graph **does not leave** the horizontal band.
 
-And since this can be done for any $\varepsilon$, it is concluded that $L$ is the limit.
+And since this can be done for any $\varepsilon$, we conclude that $L$ is the limit.
 
 ### Example of use
 
-Let us verify that $\lim_{x \to 1}\left(2x+3\right)=5$. We choose a $\varepsilon$ any and we impose the condition:
+Let us check that $\lim_{x \to 1}\left(2x+3\right)=5$. We choose any $\varepsilon$ and impose the condition:
 
 $$
 \left|f(x)-L\right|<\varepsilon\ \Longleftrightarrow\ \left|2x+3-5\right|<\varepsilon\ \Longleftrightarrow\ 2\left|x-1\right|<\varepsilon\ \Longleftrightarrow\ \left|x-1\right|<\frac{\varepsilon}{2}.
 $$
 
-It is enough to take $\delta=\dfrac{\varepsilon}{2}$ for the definition to be verified.
+It is enough to take $\delta=\dfrac{\varepsilon}{2}$ for the definition to hold.
 
-::: {.callout-note title="Why Inequality is Strict on the Left"}
-In the definition it appears $0<\left|x-a\right|$, and that zero is not by chance. It serves to **exclude the point itself** $x=a$ of the study.
+::: {.callout-note title="Why the left-hand inequality is strict"}
+The definition contains $0<\left|x-a\right|$, and that zero is not there by chance. It serves to **exclude the point** $x=a$ itself from the study.
 
-That exclusion is what allows us to talk about the limit of a function at a point where the function does not exist. And it is, at bottom, the reason that limits are useful.
+That exclusion is what allows us to speak of the limit of a function at a point where the function does not exist. And it is, deep down, the reason why limits are useful.
 :::
 
 <div data-applet-limx="epsilondelta"></div>
 
 ::: {.callout-tip title="Guided activity with epsilon and delta"}
-1. Repeat the example with `2*x+3` in $x=1$ and $\varepsilon=0{,}4$. The Delta should be around $0{,}2$.
-2. Divide $\varepsilon$ 10 and see what happens to $\delta$. The relationship $\delta=\varepsilon/2$ is maintained.
-3. Try `x^2` on $x=1$. Now the relationship between $\delta$ and $\varepsilon$ is not so simple.
-4. Use the definition to prove that $\lim_{x \to 1} x=1$. What delta is it?
+1. Reproduce the example with `2*x+3` at $x=1$ and $\varepsilon=0.4$. Delta should be about $0.2$.
+2. Divide $\varepsilon$ by ten and see what happens to $\delta$. The relationship $\delta=\varepsilon/2$ holds.
+3. Try `x^2` at $x=1$. Now the relationship between $\delta$ and $\varepsilon$ is not so simple.
+4. Use the definition to prove that $\lim_{x \to 1} x=1$. Which delta works?
 :::
 
 ## Limit of a function at infinity
 
-If we consider the algebraic expression of a function $f(x)$ as the general term of a sequence, the limit of the function when $x$ tends to infinity **coincides** with the limit of the sequence.
+If a function $f(x)$ has a limit as $x \to +\infty$, the sequence $a_{n}=f(n)$ has **the same** limit, which is why they are calculated in the same way. The converse is false: the sequence $a_{n}=\sin(2\pi n)=0$ tends to zero, but $f(x)=\sin(2\pi x)$ has no limit.
 
 ::: {.callout-note title="Definitions"}
 $$
 \lim_{x \to +\infty}f(x)=L
 $$
 
-when, for very large values of $x$, the values of the function approach the number $L$. And similarly towards $-\infty$.
+when, for very large values of $x$, the values of the function approach the number $L$. And similarly toward $-\infty$.
 
-It can also happen that the values of the function grow indefinitely, and then $\lim_{x \to +\infty}f(x)=+\infty$, or that they decrease indefinitely, and then it is valid $-\infty$.
+The values of the function may also grow without bound, and then $\lim_{x \to +\infty}f(x)=+\infty$, or decrease without bound, and then it equals $-\infty$.
 :::
 
-### Examples of calculation
+### Worked examples
 
-With $f(x)=\dfrac{2}{x}$, when $x$ it takes very large values the function approaches zero, and the same with very small values:
+With $f(x)=\dfrac{2}{x}$, when $x$ takes very large values the function approaches zero, and the same happens with negative values of very large absolute value:
 
 $$
 \lim_{x \to +\infty}\frac{2}{x}=0,\qquad \lim_{x \to -\infty}\frac{2}{x}=0.
 $$
 
-With $f(x)=\dfrac{4x^{3}+2x}{x^{3}-7}$ is substituted $x$ by $n$ when $x \to +\infty$, and by $-n$ when $x \to -\infty$:
+With $f(x)=\dfrac{4x^{3}+2x}{x^{3}-7}$ we replace $x$ with $n$ when $x \to +\infty$, and with $-n$ when $x \to -\infty$:
 
 $$
 \lim_{x \to +\infty}\frac{4x^{3}+2x}{x^{3}-7}=\frac{4}{1}=4,\qquad \lim_{x \to -\infty}\frac{4x^{3}+2x}{x^{3}-7}=\lim_{n \to \infty}\frac{-4n^{3}-2n}{-n^{3}-7}=4.
 $$
 
-::: {.callout-note title="In practice, it is not substituted"}
-The degree of the polynomials decides the limit, so the substitution of $x$ by $\pm n$ **is not done** and the result is given directly. It is enough to compare degrees, exactly as with successions.
+::: {.callout-note title="In practice we do not substitute"}
+The degree of the polynomials decides the limit, so the substitution of $x$ by $\pm n$ **is not carried out** and the result is given directly. We only need to compare degrees, just as with sequences.
 
-The only new precaution appears with degrees **odds**: the sign will change as you go $-\infty$. Check it with $x^{3}$.
+The only new precaution arises when going toward $-\infty$: if the degree of the numerator exceeds that of the denominator by an **odd** number (for a polynomial, if the degree is odd), the sign changes compared with $+\infty$. Check it with $x^{3}$.
 :::
 
 <div data-applet-limx="liminf"></div>
 
-::: {.callout-tip title="Guided activity with the limit in infinity"}
-1. The two examples are listed below: `2/x` and `(4*x^3+2*x)/(x^3-7)`.
-2. Calculate $\lim_{x \to +\infty}\dfrac{3x^{2}+2x-1}{x-2-6x^{2}}$ and check that the two sides match.
-3. Test `x^3`. The two limits are different, and that is the novelty with regard to successions.
-4. Test `exp(x)`. It is very asymmetrical: towards $+\infty$ it grows without a stop and towards $-\infty$ it tends to zero.
-5. Try `(2*x^2+1)/(x^2-3*x)` and note the value: it will reappear on the asymptotes page.
+::: {.callout-tip title="Guided activity with the limit at infinity"}
+1. Reproduce both examples with `2/x` and `(4*x^3+2*x)/(x^3-7)`.
+2. Calculate $\lim_{x \to +\infty}\dfrac{3x^{2}+2x-1}{x-2-6x^{2}}$ and check that both sides agree.
+3. Try `x^3`. The two limits are different, and that is what is new compared with sequences.
+4. Try `exp(x)`. Very asymmetric: toward $+\infty$ it grows without bound and toward $-\infty$ it tends to zero.
+5. Try `(2*x^2+1)/(x^2-3*x)` and note down the value: it will reappear on the page about asymptotes.
 :::
 
-## Side Limits
+## One-sided limits
 
-To study how a function approaches a point, consider the approximation **from the left**, with values lower than it, and **from the right**, with higher values.
+To study how a function behaves near a point we consider the approach **from the left**, with smaller values, and **from the right**, with larger values.
 
 ::: {.callout-note title="Notation"}
 $$
-\lim_{x \to c^{-}}f(x)=L\qquad\text{limit on the left},
+\lim_{x \to c^{-}}f(x)=L\qquad\text{left-hand limit},
 $$
 
 $$
-\lim_{x \to c^{+}}f(x)=L\qquad\text{limit on the right}.
+\lim_{x \to c^{+}}f(x)=L\qquad\text{right-hand limit}.
 $$
 :::
 
-### Condition of existence
+### Existence condition
 
 ::: {.callout-important title="Necessary and sufficient"}
-For a function to have a boundary at one point it is **necessary and sufficient** that the two lateral boundaries exist and **match**:
+For a function to have a limit at a point it is **necessary and sufficient** that both one-sided limits exist and **are equal**:
 
 $$
 \lim_{x \to a}f(x)=L\ \Longleftrightarrow\ \lim_{x \to a^{-}}f(x)=L=\lim_{x \to a^{+}}f(x).
 $$
 
-If the two sides exist but are different, **no** it can be said that the function has a limit at that point, although we know perfectly well what it does on each side.
+If both one-sided limits exist but are different, we **cannot** say that the function has a limit at that point, even though we know exactly what it does on each side.
 :::
 
-### Example of calculation
+### Worked example
 
-With $f(x)=\dfrac{3}{x+1}$ in $x=-1$:
+With $f(x)=\dfrac{3}{x+1}$ at $x=-1$:
 
 $$
 \lim_{x \to -1^{-}}\frac{3}{x+1}=-\infty,\qquad \lim_{x \to -1^{+}}\frac{3}{x+1}=+\infty.
 $$
 
-The two sides are infinite of opposite sign, then there is no limit. But we know exactly the behavior, and that information will be used by the asymptotes section.
+The two one-sided limits are infinities of opposite sign, so the limit does not exist. But we know the behavior exactly, and that is the information the section on asymptotes will use.
 
 <div data-applet-limx="laterales"></div>
 
-::: {.callout-tip title="Guided activity with the sides"}
-1. Replay the example with `3/(x+1)` in $x=-1$.
-2. Try `abs(x)/x` on $x=0$. The sides are worth $-1$ and $1$: there is a jump of two units.
-3. Try `1/x^2` on $x=0$. Here the two sides do coincide, and are worth $+\infty$.
-4. Test `(-2*x+1)/(x-1)` in $x=1$, from the book.
-5. Challenge: Build a function whose sides in $x=0$ are $+\infty$ and a finite number.
+::: {.callout-tip title="Guided activity with one-sided limits"}
+1. Reproduce the example with `3/(x+1)` at $x=-1$.
+2. Try `abs(x)/x` at $x=0$. The one-sided limits are $-1$ and $1$: there is a jump of two units.
+3. Try `1/x^2` at $x=0$. Here the two one-sided limits do agree, and both are $+\infty$.
+4. Try `(-2*x+1)/(x-1)` at $x=1$, from the textbook.
+5. Challenge: build a function whose one-sided limits at $x=0$ are $+\infty$ and a finite number.
 :::
 
 ## Limit of a function at a point
 
-The procedure of the book has two steps, and it should always be applied in that order.
+The textbook procedure has two steps, and it is best always to apply them in this order.
 
-**First.** The value of which the limit is to be calculated is substituted in the function. If you get a number, that is the result.
+**First.** Replace $x$ with the value where the limit is taken. For elementary functions, if the point is in the domain, the number obtained is the limit (for a piecewise function you must also check the one-sided limits at points where the formula changes).
 
-**Second.** If infinite is obtained, one has to calculate the **lateral limits** to know the behavior on each side.
+**Second.** If you get $\dfrac{k}{0}$ with $k\neq 0$, calculate the **one-sided limits** to find the sign of the infinity on each side. If you get $\dfrac{0}{0}$, simplify (by factoring or multiplying by the conjugate) before substituting again.
 
-### Full Example
+### A complete example
 
-Be $f(x)=\dfrac{x+2}{x-2}$.
+Let $f(x)=\dfrac{x+2}{x-2}$.
 
-In $x=-1$ the substitution works:
+At $x=-1$ substitution works:
 
 $$
 \lim_{x \to -1}\frac{x+2}{x-2}=\frac{-1+2}{-1-2}=-\frac{1}{3}.
 $$
 
-In $x=2$ the denominator is null and the numerator is not, then it comes out infinite and you have to study the sides. To decide the sign, a very close value is substituted:
+At $x=2$ the denominator vanishes but the numerator does not, so we get infinity and must study the one-sided limits. To decide the sign, substitute a very close value:
 
 $$
-x=1{,}99\ \Longrightarrow\ \frac{1{,}99+2}{1{,}99-2}<0\ \Longrightarrow\ \lim_{x \to 2^{-}}\frac{x+2}{x-2}=-\infty,
+x=1.99\ \Longrightarrow\ \frac{1.99+2}{1.99-2}<0\ \Longrightarrow\ \lim_{x \to 2^{-}}\frac{x+2}{x-2}=-\infty,
 $$
 
 $$
-x=2{,}01\ \Longrightarrow\ \frac{2{,}01+2}{2{,}01-2}>0\ \Longrightarrow\ \lim_{x \to 2^{+}}\frac{x+2}{x-2}=+\infty.
+x=2.01\ \Longrightarrow\ \frac{2.01+2}{2.01-2}>0\ \Longrightarrow\ \lim_{x \to 2^{+}}\frac{x+2}{x-2}=+\infty.
 $$
 
-The sides are different, so **does not exist** $\lim_{x \to 2}f(x)$.
+The one-sided limits are different, so $\lim_{x \to 2}f(x)$ **does not exist**.
 
-::: {.callout-note title="The sign trick, without calculator"}
-There is no need to divide. Look at the numerator and denominator sign separately.
+::: {.callout-note title="The sign trick, without a calculator"}
+There is no need to do the division. Just look at the signs of the numerator and the denominator separately.
 
-With $x$ slightly less than $2$, the numerator is positive, close to $4$, and the denominator is negative, very small. Positive between negative small gives a huge negative, i.e $-\infty$.
+With $x$ slightly less than $2$, the numerator is positive, close to $4$, and the denominator is negative and very small. A positive number divided by a tiny negative one gives a huge negative number, that is, $-\infty$.
 
-This sign reasoning is what is evaluated in the exam, not the use of the calculator.
+This reasoning about signs is what is assessed in the exam, not the use of the calculator.
 :::
 
 <div data-applet-limx="limpunto"></div>
 
 ::: {.callout-tip title="Guided activity with the limit at a point"}
-1. Repeat the example with `(x+2)/(x-2)` in $x=-1$ and then in $x=2$.
-2. Calculate $\lim_{x \to 1}\dfrac{3x-1}{x^{2}-2x+3}$ with `(3*x-1)/(x^2-2*x+3)` in $x=1$.
-3. Try `(x^2-1)/(x+1)` on $x=-1$. Here it is $\tfrac{0}{0}$: we have to factor.
-4. If there is a limit of $\dfrac{x-2}{x+3}+\dfrac{x+3}{x-2}$ in $x=2$, $x=3$, $x=-3$ and $x=4$.
-5. In each case, decide **by hand** the sign of each side before reading the applet result.
+1. Reproduce the example with `(x+2)/(x-2)` at $x=-1$ and then at $x=2$.
+2. Calculate $\lim_{x \to 1}\dfrac{3x-1}{x^{2}-2x+3}$ with `(3*x-1)/(x^2-2*x+3)` at $x=1$.
+3. Try `(x^2-1)/(x+1)` at $x=-1$. Here you get $\tfrac{0}{0}$: you need to factor.
+4. Explain whether the limit of $\dfrac{x-2}{x+3}+\dfrac{x+3}{x-2}$ exists at $x=2$, $x=3$, $x=-3$ and $x=4$.
+5. In each case, decide the sign of each one-sided limit **by hand** before reading the applet's result.
 :::
 
-## Functions defined in pieces
+## Piecewise functions
 
-In a piecewise function we must always ask the same question: **at this point does the algebraic expression change?**
+With a piecewise function, always ask the same question: **does the algebraic formula change at this point?**
 
-If it changes, the two sides are calculated using the branch that corresponds to each side. If you don't change, just substitute.
+If it does, calculate both one-sided limits using the branch for each side. If it does not, just substitute.
 
-### Example of calculation
+### Worked example
 
 $$
 f(x)=\left\{
@@ -252,24 +252,24 @@ x^{3}-2x+3 & \text{if } x<1\\
 \right.
 $$
 
-In $x=1$ the expression does change. On the left we use the first branch:
+At $x=1$ the formula does change. From the left we use the first branch:
 
 $$
 \lim_{x \to 1^{-}}\left(x^{3}-2x+3\right)=1-2+3=2.
 $$
 
-On the right we use the second:
+From the right we use the second:
 
 $$
 \lim_{x \to 1^{+}}\left(3x-2\right)=3-2=1.
 $$
 
-The two sides are different **does not exist** the limit in $x=1$.
+The two one-sided limits are different, so the limit **does not exist** at $x=1$.
 
-On the other hand, in $x=0$ the expression does not change, so it is substituted directly in the corresponding branch.
+At $x=0$, however, the formula does not change, so we substitute directly into the corresponding branch.
 
 ::: {.callout-caution title="Critical thinking"}
-Consider this variant, also from the book:
+Consider this variant, also from the textbook:
 
 $$
 f(x)=\left\{
@@ -280,53 +280,55 @@ x^{3} & \text{if } x<1\\
 \right.
 $$
 
-Here the two sides are worth $1$, then the limit **yes there is** and it's worth $1$. And yet the function **is not defined** in $x=1$: note that neither condition includes the equal.
+Here both one-sided limits are $1$, so the limit **does exist** and equals $1$. And yet the function **is not defined** at $x=1$: notice that neither condition includes equality.
 
-Boundary and defined are independent properties. The next page, dedicated to continuity, is built precisely on that distinction.
+Having a limit and being defined are independent properties. The next page, on continuity, is built precisely on that distinction.
 :::
 
 <div data-applet-limx="trozos"></div>
 
-::: {.callout-tip title="Guided activity with chunky functions"}
-1. The example is given in `x^3-2*x+3` and `3*x-2` in $c=1$. The sides should be $2$ and $1$.
-2. Change the first branch to `x^3`. Now the sides match y are valid $1$.
-3. Test `x-1` and `-2*x^2+4` in $c=-1$, from the book. Then refer to $0$, where there is no branch change.
-4. Test `3*x+4` and `1-x^2` on $c=-2$ and calculate the sides.
-5. Look for the values that make the two sides match by modifying a branch. This is a typical exercise in continuity.
+::: {.callout-tip title="Guided activity with piecewise functions"}
+1. Reproduce the example with `x^3-2*x+3` and `3*x-2` at $c=1$. The one-sided limits should be $2$ and $1$.
+2. Change the first branch to `x^3`. Now the one-sided limits agree and equal $1$.
+3. Try `x-1` and `-2*x^2+4` at $c=-1$, from the textbook. Then look at the point $0$, where there is no change of branch.
+4. Try `3*x+4` and `1-x^2` at $c=-2$ and calculate the one-sided limits.
+5. Find values that make the two one-sided limits agree by changing one branch. It is the typical continuity exercise.
 :::
 
-## Types of limits according to values
+## Types of limits by their values
 
-Combining what the independent variable can do with what the function can do yields four possibilities.
+Combining what the independent variable can do with what the function can do gives four possibilities.
 
-| | Finite variable | Infinite Variable |
+| | Finite variable | Infinite variable |
 |---|---|---|
 | **Finite limit** | $\lim_{x \to a}f(x)=L$ | $\lim_{x \to \infty}f(x)=L$ |
-| **Infinite Limit** | $\lim_{x \to a}f(x)=\infty$ | $\lim_{x \to \infty}f(x)=\infty$ |
+| **Infinite limit** | $\lim_{x \to a}f(x)=\infty$ | $\lim_{x \to \infty}f(x)=\infty$ |
 
-With $f(x)=\dfrac{1}{x}$ you can see three of the four cases:
+With $f(x)=\dfrac{1}{x^{2}}$ you can see three of the four cases:
 
 $$
-\lim_{x \to 1}\frac{1}{x}=1,\qquad \lim_{x \to \infty}\frac{1}{x}=0,\qquad \lim_{x \to 0}\frac{1}{x}=\infty.
+\lim_{x \to 1}\frac{1}{x^{2}}=1,\qquad \lim_{x \to \infty}\frac{1}{x^{2}}=0,\qquad \lim_{x \to 0}\frac{1}{x^{2}}=+\infty.
 $$
 
-And with $f(x)=x^{2}$ you see the room:
+(With $\dfrac{1}{x}$, however, the limit at $0$ would not exist, because the one-sided limits are $-\infty$ and $+\infty$.)
+
+And with $f(x)=x^{2}$ you see the fourth:
 
 $$
 \lim_{x \to \infty}x^{2}=+\infty.
 $$
 
-## Frequent errors in this part
+## Common mistakes in this part
 
-1. Believe that to calculate a limit at a point you have to evaluate the function at that point.
-2. To say that the limit does not exist because the function is not defined there.
-3. There is a limit when the sides are $-\infty$ and $+\infty$.
-4. When you go to $-\infty$, forget that in the odd degrees the sign changes.
-5. In a piecewise function, use the wrong branch for one side.
-6. In a piecewise function, calculate the sides at a point where the expression **does not** change.
-7. Decide the sign of a side without checking the numerator and denominator signs.
+1. Believing that to calculate a limit at a point you must evaluate the function at that point.
+2. Saying that the limit does not exist because the function is not defined there.
+3. Claiming that the limit exists when the one-sided limits are $-\infty$ and $+\infty$.
+4. When going toward $-\infty$, forgetting that the sign changes when the difference of degrees is odd.
+5. In a piecewise function, using the wrong branch for a one-sided limit.
+6. In a piecewise function, calculating one-sided limits at a point where the formula does **not** change.
+7. Deciding the sign of a one-sided limit without checking the signs of numerator and denominator.
 8. Confusing $\lim_{x \to a}f(x)$ with $f(a)$ when the function is discontinuous.
 
-## Continue the topic
+## The topic continues
 
-The next page closes the topic with the **infinite branches, asymptotes and continuity**. Everything you have calculated here will become graphical information, and the side limits will become the tool for classifying discontinuities.
+The next page closes the topic with **infinite branches, asymptotes and continuity**. Everything you have calculated here will turn into information about graphs, and one-sided limits will become the tool for classifying discontinuities.

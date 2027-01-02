@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var S = window.POL;
-  if (!S) { console.error('polinomis mancada pol-applets.js'); return; }
+  if (!S) { console.error('[polinomis] falta pol-applets.js'); return; }
   var R = S.registry;
   var K = S.K, KD = S.KD, P = S.parsePol, T = S.pTex, TP = S.pTexPar;
   var F = S.Frac, COL = S.COL;
@@ -52,10 +52,10 @@
   /* Nombre según el número de términos */
   function nombrePorTerminos(n) {
     if (n === 0) return 'polinomi nul';
-    if (n === 1) return 'monomio';
-    if (n === 2) return 'binomio';
-    if (n === 3) return 'trinomio';
-    if (n === 4) return 'cuatrinomio';
+    if (n === 1) return 'monomi';
+    if (n === 2) return 'binomi';
+    if (n === 3) return 'trinomi';
+    if (n === 4) return 'quadrinomi';
     return 'polinomi de ' + n + ' termes';
   }
 
@@ -104,7 +104,7 @@
 
   /* ---------------- 1 · anatomiaPol ------------------------------- */
   R.anatomiaPol = function (node) {
-    S.shell(node, 'Anatomia de polinomis',
+    S.shell(node, 'Anatomia d\'un polinomi',
       'Escriu el polinomi amb <code>^</code> per als exponents i sense espais: <code>1-7x^3+4x+8x^4+6x^5</code>. ' +
       'També admet productes com <code>2x(x-1)^2</code>, coeficients fraccionaris (<code>x/2+3</code>) i decimals amb coma (<code>0,5x^2</code>). ' +
       'L\'applet ordena el polinomi, redueix els termes semblants i analitza cada peça.',
@@ -151,20 +151,20 @@
             fila2.push(coef(p, k).n === 0n ? '<span class="ap-cif-mudo">no apareix</span>' : K(monoTex(coef(p, k), k)));
           }
           h += S.tabla(cab, [fila1, fila2]);
-          h += '<div class="mx-info">El subíndex del coeficient coincideix sempre amb l\'exponent de la $x$ a la qual acompanya: ' +
+          h += '<div class="mx-info">El subíndex del coeficient coincideix sempre amb l\'exponent de la $x$ a què acompanya: ' +
             '$a_k$ va amb $x^k$. Quan un coeficient val $0$ el terme no s\'escriu, però el buit existeix.</div>';
         }
 
-        h += S.paso(1, 'Es <b>reduïn</b> els termes semblants (els del mateix grau) traient factor comú la potència: ' +
+        h += S.paso(1, 'Es <b>redueixen</b> els termes semblants (els del mateix grau) traient factor comú la potència: ' +
           '$7x^3 - 6x^3 = (7-6)x^3 = x^3$.');
-        h += S.paso(2, '<b>ordenen</b> les potències de més gran a menys. La propietat commutativa de la suma garanteix que el polinomi no canvia, ' +
-          'però així es llegeix d\'un cop el grau i el coeficient principal.', 'ap-paso-clave');
+        h += S.paso(2, 'S\'<b>ordenen</b> les potències de més gran a més petit. La propietat commutativa de la suma garanteix que el polinomi no canvia, ' +
+          'però així es llegeix d\'un cop d\'ull el grau i el coeficient principal.', 'ap-paso-clave');
         h += S.paso(3, nulo
           ? 'Tots els coeficients són $0$: és el <b>polinomi nul</b> $0(x)$, l\'únic al qual no se li assigna grau.'
           : (g === 0
             ? 'Només queda el terme independent, així que el grau és $0$: els polinomis de grau zero són els nombres reals diferents de zero.'
-            : 'El major exponent amb coeficient no nul és $' + g + '$, luego $\\text{grado}(P) = ' + g +
-            '$ i el coeficient principal és $' + S.pLider(p).tex(true) + '$, que mai pot ser zero.'), 'ap-paso-clave');
+            : 'L\'exponent més gran amb coeficient no nul és $' + g + '$, així que $\\text{grau}(P) = ' + g +
+            '$ i el coeficient principal és $' + S.pLider(p).tex(true) + '$, que mai no pot ser zero.'), 'ap-paso-clave');
         return h;
       });
   };
@@ -176,7 +176,7 @@
       '<code>2</code>, <code>-3</code>, <code>1/2</code>. L\'applet calcula $P(a)$ pels dos camins i compara el nombre d\'operacions.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: '3x^4-5x^2+2x-7', ancho: '24rem' },
       { id: 'a', type: 'text', label: 'Valor de x', value: '2', ancho: '9rem' },
-      { id: 'dir', type: 'check', label: 'Visualitza la substitució directa', value: true },
+      { id: 'dir', type: 'check', label: 'Mostra la substitució directa', value: true },
       {
         type: 'presets', list: [
           { label: '3x⁴−5x²+2x−7 en x=2', apply: function (c) { c.p.value = '3x^4-5x^2+2x-7'; c.a.value = '2'; } },
@@ -218,40 +218,41 @@
         }
 
         /* Horner */
-        var cab = ['Coeficients'], filaC = ['de $P$'], filaH = ['acumulado'];
+        var cab = ['Coeficients'], filaC = ['de $P$'], filaH = ['acumulat'];
         for (var j = g; j >= 0; j--) { cab.push(K('a_{' + j + '}')); filaC.push(K(coef(p, j).tex(true))); }
         E.pasos.forEach(function (x) { filaH.push(K(x.tex(true))); });
         h += S.tabla(cab, [filaC, filaH]);
 
         var lista = E.pasos, det = '';
         for (var m = 1; m < lista.length; m++) {
-          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + at + ' + ' +
-            coef(p, g - m).tex(true) + ' = ' + lista[m].tex(true) + '$';
+          var ck = coef(p, g - m), neg = ck.n < 0n;
+          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + (a.n < 0n ? '\\left(' + at + '\\right)' : at) +
+            (neg ? ' - ' + ck.opuesto().tex(true) : ' + ' + ck.tex(true)) + ' = ' + lista[m].tex(true) + '$';
         }
-        h += S.paso(1, 'L\'acumulat arrenca en el coeficient principal $' + coef(p, g).tex(true) +
-          '$ i en cada casella es <b>multiplica per ' + at + ' i se suma el coeficient següent</b>:' +
+        h += S.paso(1, 'L\'acumulat comença amb el coeficient principal $' + coef(p, g).tex(true) +
+          '$ i a cada casella es <b>multiplica per $' + at + '$ i se suma el coeficient següent</b>:' +
           (det ? '<br>' + det : ''), 'ap-paso-clave');
         h += S.paso(2, 'L\'últim acumulat és el valor numèric: $P(' + at + ') = ' + E.valor.tex(true) + '$.');
-        h += S.paso(3, 'Per què funciona: basta treure factor comú $x$ repetidament,' +
+        h += S.paso(3, 'Per què funciona: n\'hi ha prou de treure factor comú $x$ repetidament,' +
           KD('P(x) = \\Bigl(\\cdots\\bigl((a_n x + a_{n-1})x + a_{n-2}\\bigr)x + \\cdots\\Bigr)x + a_0,') +
-          'i aquesta escriptura niada és exactament la cadena de multiplicacions i sumes de la taula.');
+          'i aquesta escriptura encaixada és exactament la cadena de multiplicacions i sumes de la taula.');
 
         h += S.kvs([
           'Grau: <b>' + g + '</b>',
-          'Substitució directa: <b>' + (2 * g - 1 > 0 ? 2 * g - 1 : g) + '</b> productes aprox. i <b>' + g + '</b> sumas',
-          'Forner: <b>' + g + '</b> productes i <b>' + g + '</b> sumas',
-          E.valor.n === 0n ? 'Com $P(' + at + ') = 0$, el número ' + K(at) + ' és <b>arrel</b> de $P$' : 'No és arrel: el valor no és zero'
+          'Substitució directa: <b>' + (2 * g - 1 > 0 ? 2 * g - 1 : g) + '</b> productes aprox. i <b>' + g + '</b> sumes',
+          'Horner: <b>' + g + '</b> productes i <b>' + g + '</b> sumes',
+          E.valor.n === 0n ? 'Com que $P(' + at + ') = 0$, el nombre ' + K(at) + ' és <b>arrel</b> de $P$' : 'No és arrel: el valor no és zero'
         ]);
         h += '<div class="mx-info">Els dos camins donen el mateix nombre, i així ha de ser: el valor numèric no depèn del mètode. ' +
-          'L\'avantatge d\'Horner és que mai cal calcular potències grans, així que es cometen menys errors i el càlcul és més curt.</div>';
+          'L\'avantatge d\'Horner és que mai no cal calcular potències grans, així que es cometen menys errors i el càlcul és més curt.</div>';
         return h;
       });
   };
 
   /* ---------------- 3 · graficaValor ------------------------------ */
   R.graficaValor = function (node) {
-    S.shell(node, 'El valor numèric en el gràfic',
-      'Escriu el polinomi (p. ex. <code>x^3-4x^2+5x-2</code>) i mou el control lliscant de $a$. ' +
+    S.shell(node, 'El valor numèric en la gràfica',
+      'Escriu el polinomi (p. ex. <code>x^3-4x^2+5x-2</code>) i mou el lliscador de $a$. ' +
       'L\'applet dibuixa la corba $y = P(x)$ i marca el punt $\\left(a, P(a)\\right)$: l\'alçada del punt <b>és</b> el valor numèric.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^3-4x^2+5x-2', ancho: '22rem' },
       { id: 'a', type: 'range', label: 'a', value: 2, min: -4, max: 4, step: 0.5 },
@@ -260,7 +261,7 @@
         type: 'presets', list: [
           { label: 'x³−4x²+5x−2', title: 'Té arrels en 1 i 2', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; c.a.value = 2; c.lim.value = 4; } },
           { label: 'x²−4', apply: function (c) { c.p.value = 'x^2-4'; c.a.value = -2; c.lim.value = 4; } },
-          { label: 'x²+1', title: 'No talla a l\'eix: sense arrels reals', apply: function (c) { c.p.value = 'x^2+1'; c.a.value = 0; c.lim.value = 3; } },
+          { label: 'x²+1', title: 'No talla l\'eix: sense arrels reals', apply: function (c) { c.p.value = 'x^2+1'; c.a.value = 0; c.lim.value = 3; } },
           { label: '−x²+6x−5', apply: function (c) { c.p.value = '-x^2+6x-5'; c.a.value = 3; c.lim.value = 6; } },
           { label: 'x⁴−5x²+4', apply: function (c) { c.p.value = 'x^4-5x^2+4'; c.a.value = 1.5; c.lim.value = 3; } },
           { label: '2x+3', title: 'Grau 1: una recta', apply: function (c) { c.p.value = '2x+3'; c.a.value = -1.5; c.lim.value = 4; } }
@@ -279,7 +280,7 @@
           curvas: [{ f: function (x) { return S.pEvalNum(p, x); }, col: COL.azul, label: 'y = P(x)', lx: 700, ly: 70 }],
           puntos: [{ x: a, y: Math.max(rg.lo, Math.min(rg.hi, ya)), col: COL.rojo, tex: 'P(' + S.kf(a, 2) + ') = ' + S.kf(ya, 3) }],
           label: 'Gràfica de P(x) amb el valor numèric marcat',
-          cap: 'Cada valor numèric és l\'alçada de la corba sobre el punt $x = a$. On la corba creua l\'eix horitzontal el valor numèric és zero: aquí hi ha les arrels.'
+          cap: 'Cada valor numèric és l\'alçada de la corba sobre el punt $x = a$. On la corba creua l\'eix horitzontal el valor numèric és zero: allà hi ha les arrels.'
         });
 
         var h = S.resultado(K(S.kf(ya, 4)), 'altura de la corba en $x = ' + S.kf(a, 2) + '$');
@@ -290,8 +291,8 @@
           'Grau del polinomi: <b>' + S.pGradoTxt(p) + '</b>',
           'Terme independent $P(0) = ' + S.pIndep(p).tex(true) + '$'
         ]);
-        h += '<div class="mx-info">Observa dos fets que s\'usaran tot el tema: el terme independent és sempre $P(0)$, ' +
-          'i els punts on la gràfica curta a l\'eix horitzontal són exactament els valors de $x$ amb $P(x) = 0$.</div>';
+        h += '<div class="mx-info">Observa dos fets que es faran servir durant tot el tema: el terme independent és sempre $P(0)$, ' +
+          'i els punts on la gràfica talla l\'eix horitzontal són exactament els valors de $x$ amb $P(x) = 0$.</div>';
         return h;
       });
   };
@@ -347,7 +348,7 @@
           '</div>';
         h += S.paso(1, 'La <b>igualtat de polinomis</b> es comprova coeficient a coeficient, no provant valors: ' +
           'dos polinomis diferents poden coincidir en uns quants punts.', 'ap-paso-clave');
-        h += S.paso(2, 'La resta el decideix de cop: $P(x) - Q(x) = ' + T(S.pResta(p, q)) + '$, que és el polinomi nul ' +
+        h += S.paso(2, 'La resta ho decideix de cop: $P(x) - Q(x) = ' + T(S.pResta(p, q)) + '$, que és el polinomi nul ' +
           (iguales ? 'sí' : 'no') + '.');
         return h;
       });
@@ -363,31 +364,31 @@
           'El terme $8x$ és el cost variable proporcional i el terme $0{,}5x^2$ recull que produir més encareix cada unitat extra.'
       },
       ingreso: {
-        txt: '25x-0,1x^2', nombre: 'Ingrés en vendre x unitats',
+        txt: '30x-0,1x^2', nombre: 'Ingrés en vendre x unitats',
         ud: '€', min: 0, max: 40,
         expl: 'Si el preu baixés en vendre més unitats, l\'ingrés ja no és proporcional: apareix el terme $-0{,}1x^2$. ' +
-          'Com $I(0) = 0$, el polinomi no té terme independent.'
+          'Com que $I(0) = 0$, el polinomi no té terme independent.'
       },
       beneficio: {
-        txt: '25x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Benefici = ingreso − coste',
+        txt: '30x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Benefici = ingrés − cost',
         ud: '€', min: 0, max: 40,
-        expl: 'El benefici s\'obté <b>restant polinomis</b>: $B(x) = I(x) - C(x)$. Amb poques unitats és negatiu (no es cobreixen els costos fixos) ' +
-          'i a partir de cert punt es torna positiu.'
+        expl: 'El benefici s\'obté <b>restant polinomis</b>: $B(x) = I(x) - C(x)$. Amb poques unitats és negatiu (no es cobreixen els costos fixos), ' +
+          'entre unes $7$ i $30$ unitats és positiu i, si es produeix massa, torna a ser negatiu perquè el cost creix més de pressa que l\'ingrés.'
       },
       area: {
         txt: '(x+4)(x+2)', nombre: 'Àrea d\'un rectangle de costats x+4 i x+2',
         ud: 'cm²', min: 0, max: 20,
-        expl: 'Multiplicar els dos binomis dóna $x^2 + 6x + 8$: el grau 2 és coherent amb què una àrea sigui un producte de dues longituds.'
+        expl: 'Multiplicar els dos binomis dona $x^2 + 6x + 8$: el grau 2 és coherent amb el fet que una àrea sigui un producte de dues longituds.'
       },
       caja: {
         txt: 'x(20-2x)(12-2x)', nombre: 'Volum d\'una caixa sense tapa (cartó 20 × 12 amb cantonades de costat x)',
         ud: 'cm³', min: 0, max: 6,
         expl: 'En retallar quadrats de costat $x$ a les cantonades i aixecar les pestanyes, la base mesura $20-2x$ per $12-2x$ i l\'alçada $x$. ' +
-          'El volum és un polinomi de grau 3, i només té sentit per $0 < x < 6$.'
+          'El volum és un polinomi de grau 3, i només té sentit per a $0 < x < 6$.'
       }
     };
     S.shell(node, 'Polinomis que modelen situacions',
-      'Tria un model i el nombre d\'unitats (o la mesura) i l\'applet desenvolupa el polinomi, calcula el seu valor numèric i l\'interpreta. ' +
+      'Tria un model i el nombre d\'unitats (o la mesura) i l\'applet desenvolupa el polinomi, en calcula el valor numèric i l\'interpreta. ' +
       'El valor de $x$ s\'escriu com a enter o amb coma decimal: <code>12</code>, <code>3,5</code>.',
       [{
         id: 'm', type: 'select', label: 'Model', value: 'coste', options: [
@@ -427,7 +428,7 @@
           throw Error('En aquest model el valor de x té sentit entre ' + M.min + ' i ' + M.max + '. Prova amb un altre nombre.');
         var E = S.pEval(p, x);
         var h = S.expr(M.nombre, 'P(x) = ' + T(p));
-        h += S.resultado(K(E.valor.tex(true) + '\\;\\text{' + M.ud + '}'), 'valor per a $x = ' + x.tex(true) + '$');
+        h += S.resultado(K(E.valor.tex(true)) + ' ' + M.ud, 'valor per a $x = ' + x.tex(true) + '$');
         h += '<div class="mx-info">' + M.expl + '</div>';
 
         var filas = [];
@@ -444,7 +445,7 @@
         ]);
         h += S.paso(1, 'Modelitzar consisteix a traduir l\'enunciat a un polinomi; a partir d\'aquí, respondre a «quant val per a tal quantitat?» ' +
           'és simplement calcular un <b>valor numèric</b>.', 'ap-paso-clave');
-        h += S.paso(2, 'Cura amb el domini: encara que el polinomi estigui definit per a tot nombre real, el problema només admet valors amb sentit ' +
+        h += S.paso(2, 'Compte amb el domini: encara que el polinomi estigui definit per a tot nombre real, el problema només admet valors amb sentit ' +
           '(no es produeixen $-3$ unitats ni es retallen cantonades de $8$ cm en un cartró de $12$ cm d\'amplada).');
         return h;
       });
@@ -471,7 +472,7 @@
           { label: 'Amb buits', apply: function (c) { c.p.value = 'x^8-x^7-x^6-2x^3+5x^2-1'; c.q.value = '8x^4-6x^3-2x+1'; c.op.value = 'mas'; } },
           { label: 'Resta', apply: function (c) { c.p.value = 'x^8-x^7-x^6-2x^3+5x^2-1'; c.q.value = '8x^4-6x^3-2x+1'; c.op.value = 'menos'; } },
           { label: 'Es perd grau', title: 'Els coeficients principals són oposats', apply: function (c) { c.p.value = '3x^3+4x^2-1'; c.q.value = '-3x^3+5x-3'; c.op.value = 'mas'; } },
-          { label: 'Surt del polinomi nul', apply: function (c) { c.p.value = 'x^2+3x-4'; c.q.value = 'x^2+3x-4'; c.op.value = 'menos'; } },
+          { label: 'Surt el polinomi nul', apply: function (c) { c.p.value = 'x^2+3x-4'; c.q.value = 'x^2+3x-4'; c.op.value = 'menos'; } },
           { label: 'Fraccions', apply: function (c) { c.p.value = 'x/2+3'; c.q.value = 'x/3-1'; c.op.value = 'mas'; } }
         ]
       }],
@@ -496,30 +497,30 @@
         var h = S.tabla(cab, [f1, f2, { clase: 'ap-hi', celdas: f3 }]);
         h += S.expr(resta ? 'P(x) − Q(x)' : 'P(x) + Q(x)', T(res));
 
-        if (resta) h += S.expr('Oposat del substrant', '-Q(x) = ' + T(S.pOpuesto(q0)));
+        if (resta) h += S.expr('Oposat del subtrahend', '-Q(x) = ' + T(S.pOpuesto(q0)));
 
         var gr = S.pGrado(res);
         h += S.kvs([
           'Grau de P: <b>' + S.pGradoTxt(p) + '</b>',
           'Grau de Q: <b>' + S.pGradoTxt(q0) + '</b>',
           'Grau del resultat: <b>' + S.pGradoTxt(res) + '</b>',
-          gr === g ? S.badge('es conserva el grau major', 'si') : S.badge('el grau ha baixat', 'no')
+          gr === g ? S.badge('es conserva el grau més alt', 'si') : S.badge('el grau ha baixat', 'no')
         ]);
-        h += S.paso(1, 'Se sumen (o restaran) només els coeficients de <b>la mateixa potència</b>: els termes semblants. ' +
+        h += S.paso(1, 'Se sumen (o es resten) només els coeficients de <b>la mateixa potència</b>: els termes semblants. ' +
           'On un polinomi no té terme, el coeficient és $0$ i la columna s\'omple amb l\'altre.', 'ap-paso-clave');
-        if (resta) h += S.paso(2, 'Restar és sumar el <b>oposat</b>: $P - Q = P + (-Q)$, i $-Q$ s\'obté canviant de signe <b>tots</b> els coeficients de $Q$. ' +
+        if (resta) h += S.paso(2, 'Restar és sumar l\'<b>oposat</b>: $P - Q = P + (-Q)$, i $-Q$ s\'obté canviant de signe <b>tots</b> els coeficients de $Q$. ' +
           'Aquí falla la majoria: només es canvia el signe del primer.', 'ap-paso-avi');
         h += S.paso(resta ? 3 : 2, gr === g
-          ? 'El grau de la suma és el major dels dos graus, perquè els coeficients principals no s\'han cancel·lat.'
+          ? 'El grau de la suma és el més alt dels dos graus, perquè els coeficients principals no s\'han cancel·lat.'
           : 'Els coeficients de grau $' + g + '$ eren oposats i s\'han anul·lat: el grau ha <b>baixat</b>. ' +
-          'En sumar polinomis el grau mai augmenta, però pot disminuir.', 'ap-paso-clave');
+          'El grau de la suma no supera mai el més gran dels dos, però pot ser més petit.', 'ap-paso-clave');
         return h;
       });
   };
 
   /* ---------------- 7 · productoCruzado --------------------------- */
   R.productoCruzado = function (node) {
-    S.shell(node, 'Multiplica amb la taula de productes creuats',
+    S.shell(node, 'Multiplicar amb la taula de productes creuats',
       'Escriu els dos factors (<code>3x^4-2x^2+x-1</code>, <code>-2x^5-3x^3+2</code>). L\'applet multiplica <b>tots</b> els termes d\'un ' +
       'per tots els de l\'altre, mostra la taula i agrupa després les potències iguals.',
       [{ id: 'p', type: 'text', label: 'Factor P(x)', value: '3x^4-2x^2+x-1', ancho: '19rem' },
@@ -575,16 +576,16 @@
               K(suma.n === 0n ? '0' : monoTex(suma, gg))]
           };
         });
-        h += S.tabla(['Potència', 'Coeficients que cauen aquí', 'Terme del producte'], fg);
+        h += S.tabla(['Potència', 'Coeficients que cauen allà', 'Terme del producte'], fg);
         h += S.expr('Producte', T(p) === '' ? '' : TP(p) + ' \\cdot ' + TP(q) + ' = ' + T(prod));
         h += S.kvs([
-          'Graus: <b>' + S.pGradoTxt(p) + '</b> y <b>' + S.pGradoTxt(q) + '</b>',
+          'Graus: <b>' + S.pGradoTxt(p) + '</b> i <b>' + S.pGradoTxt(q) + '</b>',
           'Grau del producte: <b>' + S.pGradoTxt(prod) + '</b> (la <b>suma</b> dels graus)',
           'Productes calculats: <b>' + (TP1.length * TQ.length) + '</b>',
           'Termes que queden: <b>' + terminos(prod).length + '</b>'
         ]);
         h += S.paso(1, 'La propietat <b>distributiva</b> és la que autoritza a multiplicar tots per tots: $A(B+C) = AB + AC$, aplicada tantes vegades com calgui.', 'ap-paso-clave');
-        h += S.paso(2, 'El grau del producte és la suma dels graus perquè el terme de major grau només pot sortir de multiplicar els dos ' +
+        h += S.paso(2, 'El grau del producte és la suma dels graus perquè el terme de grau més alt només pot sortir de multiplicar els dos ' +
           'coeficients principals, i el seu producte no pot ser zero.');
         h += S.paso(3, 'Al principi hi ha $' + TP1.length + ' \\cdot ' + TQ.length + ' = ' + (TP1.length * TQ.length) +
           '$ sumands; després d\'agrupar potències iguals queden $' + terminos(prod).length + '$, sempre menys o igual.');
@@ -595,7 +596,7 @@
   /* ---------------- 8 · notablesPol ------------------------------- */
   R.notablesPol = function (node) {
     S.shell(node, 'Identitats notables amb comprovació numèrica',
-      'Trieu la identitat i escriviu les dues peces $A$ i $B$ (normalment monomis: <code>3x</code>, <code>2</code>, <code>x^2</code>). ' +
+      'Tria la identitat i escriu les dues peces $A$ i $B$ (normalment monomis: <code>3x</code>, <code>2</code>, <code>x^2</code>). ' +
       'L\'applet desenvolupa, mostra d\'on surt cada terme i comprova la igualtat amb un valor concret de $x$.',
       [{
         id: 't', type: 'select', label: 'Identitat', value: 'suma2', options: [
@@ -664,7 +665,7 @@
   /* ---------------- 9 · cuadradoGeom ----------------------------- */
   R.cuadradoGeom = function (node) {
     S.shell(node, 'Demostració geomètrica del quadrat d\'una suma',
-      'Trieu dues longituds $a$ i $b$ (nombres sencers d\'1 a 10) i l\'applet descompon el quadrat de costat $a+b$ en quatre peces. ' +
+      'Tria dues longituds $a$ i $b$ (nombres enters d\'1 a 10) i l\'applet descompon el quadrat de costat $a+b$ en quatre peces. ' +
       'Sumant les seves àrees s\'obté la identitat.',
       [{ id: 'a', type: 'number', label: 'a', value: 5, min: 1, max: 10 },
       { id: 'b', type: 'number', label: 'b', value: 3, min: 1, max: 10 },
@@ -717,7 +718,7 @@
         body += S.txt(xr, y0 + 262, 'expliquen el doble producte 2ab', { size: 19, fill: COL.naranja, anchor: 'start' });
 
         var h = S.svgWrap(body, W, H, 'Quadrat de costat a+b dividit en quatre peces',
-          'L\'àrea de quadrat gran es pot comptar de dues formes: com $(a+b)^2$ o sumant les quatre peces. Els dos comptes han de donar el mateix.');
+          'L\'àrea del quadrat gran es pot calcular de dues formes: com $(a+b)^2$ o sumant les quatre peces. Els dos comptes han de donar el mateix.');
         h += S.expr('Identitat llegida a la figura', '\\left(a + b\\right)^{2} = a^{2} + 2ab + b^{2}');
         h += S.expr('Amb aquests nombres', '\\left(' + a + ' + ' + b + '\\right)^{2} = ' + (a * a) + ' + 2 \\cdot ' + a + ' \\cdot ' + b +
           ' + ' + (b * b) + ' = ' + Math.pow(a + b, 2));
@@ -725,13 +726,13 @@
           if (b >= a) h += '<div class="mx-info">Per a veure el quadrat de la diferència cal $a > b$; prova amb $a = 8$ i $b = 3$.</div>';
           else {
             h += S.expr('Quadrat de la diferència', '\\left(a - b\\right)^{2} = a^{2} - 2ab + b^{2}');
-            h += '<div class="mx-info">Es llegeix en la mateixa figura: al quadrat de costat $a$ se li lleven els dos rectangles $ab$, ' +
-              'però en fer-ho s\'ha llevat <b>dues vegades</b> el cuadradito $b^2$, així que cal retornar-ho. Amb $a = ' + a + '$ y $b = ' + b +
+            h += '<div class="mx-info">Es llegeix en la mateixa figura: al quadrat de costat $a$ se li treuen els dos rectangles $ab$, ' +
+              'però en fer-ho s\'ha tret <b>dues vegades</b> el quadradet $b^2$, així que cal tornar-lo a sumar. Amb $a = ' + a + '$ i $b = ' + b +
               '$: $' + (a * a) + ' - 2 \\cdot ' + (a * b) + ' + ' + (b * b) + ' = ' + Math.pow(a - b, 2) + ' = ' + (a - b) + '^2$.</div>';
           }
         }
         h += S.paso(1, 'Comptar la mateixa àrea de dues maneres diferents és una demostració completa per a longituds positives.', 'ap-paso-clave');
-        h += S.paso(2, 'La identitat algebraica va més lluny que la figura: val també per a nombres negatius i per a polinomis qualssevol en el lloc de $a$ i $b$.');
+        h += S.paso(2, 'La identitat algebraica va més lluny que la figura: val també per a nombres negatius i per a qualsevol polinomi al lloc de $a$ i $b$.');
         return h;
       });
   };
@@ -739,8 +740,8 @@
   /* ---------------- 10 · trianguloPascal ------------------------- */
   R.trianguloPascal = function (node) {
     S.shell(node, 'Triangle de Tartaglia i binomi de Newton',
-      'Trieu l\'exponent $n$ (de 0 a 10) i, si voleu, les peces $A$ i $B$ del binomi (<code>x</code>, <code>2</code>, <code>3x</code>...). ' +
-      'La fila $n$ del triangle dóna els coeficients de desenvolupament de $\\left(A+B\\right)^n$.',
+      'Tria l\'exponent $n$ (de 0 a 10) i, si vols, les peces $A$ i $B$ del binomi (<code>x</code>, <code>2</code>, <code>3x</code>…). ' +
+      'La fila $n$ del triangle dona els coeficients del desenvolupament de $\\left(A+B\\right)^n$.',
       [{ id: 'n', type: 'range', label: 'n', value: 4, min: 0, max: 10, step: 1 },
       { id: 'a', type: 'text', label: 'A', value: 'x', ancho: '8rem' },
       { id: 'b', type: 'text', label: 'B', value: '2', ancho: '8rem' },
@@ -783,7 +784,7 @@
             body += S.txt(x, y, String(c), { size: c > 99 ? 15 : 17, weight: ultima ? '700' : 'normal', fill: ultima ? COL.azulOsc : COL.texto });
           });
         });
-        body += S.txt(W / 2, 90 + (n + 1) * 40 + 4, 'cada número és la suma dels dos que té damunt',
+        body += S.txt(W / 2, 90 + (n + 1) * 40 + 4, 'cada nombre és la suma dels dos que té damunt',
           { size: 17, fill: COL.gris });
         var h = S.svgWrap(body, W, Math.max(380, Math.min(620, H + 30)), 'Triangle de Tartaglia',
           'La fila $n$ té $n+1$ nombres, comença i acaba en $1$ i és simètrica. Cada nombre interior és la suma dels dos de damunt.');
@@ -802,11 +803,11 @@
         /* desarrollo real */
         var base = neg ? S.pResta(A, B) : S.pSuma(A, B);
         var pot = S.pPot(base, n);
-        h += S.expr('S\'està substituint les teves A i B', '\\left(' + T(A) + (neg ? ' - ' : ' + ') + T(B) + '\\right)^{' + n + '} = ' + T(pot));
+        h += S.expr('Substituint les teves A i B', '\\left(' + T(A) + (neg ? ' - ' : ' + ') + T(B) + '\\right)^{' + n + '} = ' + T(pot));
 
         var filaN = filas[n];
         h += S.tabla(['k'].concat(filaN.map(function (_, k) { return String(k); })),
-          [['coeficiente'].concat(filaN.map(function (c) { return K(String(c)); })),
+          [['coeficient'].concat(filaN.map(function (c) { return K(String(c)); })),
           ['terme'].concat(filaN.map(function (c, k) {
             return K(((c === 1) ? '' : String(c)) + letraPot('a', n - k) + letraPot('b', k) || '1');
           }))]);
@@ -816,10 +817,10 @@
           'Grau del desenvolupament: <b>' + S.pGradoTxt(pot) + '</b>',
           neg ? 'Els signes alternen: $+,-,+,-\\ldots$' : 'Tots els signes són $+$'
         ]);
-        h += S.paso(1, 'En cada terme els exponents de $a$ i $b$ sumen sempre $' + n + '$: per aquest motiu el grau del desenvolupament sigui $n$ vegades el grau del binomi.', 'ap-paso-clave');
-        h += S.paso(2, 'La fila $n$ es construeix sumant els dos números de sobre, o amb els nombres combinatoris ' +
+        h += S.paso(1, 'En cada terme els exponents de $a$ i $b$ sumen sempre $' + n + '$: per això el grau del desenvolupament és $n$ vegades el grau del binomi.', 'ap-paso-clave');
+        h += S.paso(2, 'La fila $n$ es construeix sumant els dos nombres de sobre, o amb els nombres combinatoris ' +
           '$\\binom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$. Per a $n = 2$ i $n = 3$ s\'obtenen les identitats notables de sempre.');
-        h += S.paso(3, 'Si el binomi és una diferència, escriviu $A - B = A + (-B)$: les potències senars de $-B$ són negatives i per això els signes van alternant.');
+        h += S.paso(3, 'Si el binomi és una diferència, escriu $A - B = A + (-B)$: les potències senars de $-B$ són negatives i per això els signes van alternant.');
         return h;
       });
   };
@@ -840,9 +841,9 @@
           { label: '(6x⁴+11x³−9x²−25x+10) : (2x²+x−3)', apply: function (c) { c.a.value = '6x^4+11x^3-9x^2-25x+10'; c.b.value = '2x^2+x-3'; } },
           { label: '(x³+4x²−2x+1) : (x+5)', apply: function (c) { c.a.value = 'x^3+4x^2-2x+1'; c.b.value = 'x+5'; } },
           { label: '(x⁶−2x⁴+3x³−2x+6) : (x−1)', apply: function (c) { c.a.value = 'x^6-2x^4+3x^3-2x+6'; c.b.value = 'x-1'; } },
-          { label: 'Divisió exacta', title: 'La resta surt 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
+          { label: 'Divisió exacta', title: 'El residu surt 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
           { label: 'Coeficients fraccionaris', apply: function (c) { c.a.value = '2x^3+x-1'; c.b.value = '2x-1'; } },
-          { label: 'Divisor de grau major', title: 'No es pot dividir', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
+          { label: 'Divisor de grau més alt', title: 'El quocient és 0', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
         ]
       }],
       function (v) {
@@ -854,24 +855,24 @@
         var h = '';
 
         if (gA < gB) {
-          h += S.expr('Quocient', '0') + S.expr('Resta', T(A));
-          h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">El divisor té grau major que el dividend</span>' +
+          h += S.expr('Quocient', '0') + S.expr('Residu', T(A));
+          h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">El divisor té un grau més alt que el dividend</span>' +
             'Aquí $\\text{grau}(D) = ' + S.pGradoTxt(A) + '$ i $\\text{grau}(d) = ' + S.pGradoTxt(B) + '$. ' +
-            'La divisió no es pot començar: el quocient és el polinomi nul i la resta és el propi dividend, ' +
+            'La divisió no es pot començar: el quocient és el polinomi nul i el residu és el mateix dividend, ' +
             'igual que en dividir $3$ entre $7$ en els enters. I encaixa amb la identitat: $' + T(A) + ' = ' + TP(B) + ' \\cdot 0 + ' + T(A) + '$.</div>';
           return h;
         }
 
         h += S.divisionLargaHTML(A, B);
-        h += S.expr('Quocient c(x)', T(D.q)) + S.expr('R(x)', T(D.r));
+        h += S.expr('Quocient c(x)', T(D.q)) + S.expr('Residu r(x)', T(D.r));
 
         D.pasos.forEach(function (s, i) {
-          var texto = 'Dividend parcial $' + s.dividendoTex + '$. El seu terme de major grau entre el del divisor dóna $' + s.monoTex +
+          var texto = 'Dividend parcial $' + s.dividendoTex + '$. El seu terme de grau més alt entre el del divisor dona $' + s.monoTex +
             '$, que és el terme següent del quocient. Es multiplica per tot el divisor, $' + s.productoTex +
             '$, i es resta: queda $' + s.restoTex + '$.';
           h += S.paso(i + 1, texto, i === D.pasos.length - 1 ? 'ap-paso-clave' : '');
         });
-        h += S.paso(D.pasos.length + 1, 'El grau de $' + T(D.r) + '$ ja és menor que el grau del divisor, així que el procés acaba: aquest és el <b>resta</b>.',
+        h += S.paso(D.pasos.length + 1, 'El grau de $' + T(D.r) + '$ ja és menor que el grau del divisor, així que el procés acaba: aquest és el <b>residu</b>.',
           'ap-paso-clave');
 
         var exacta = S.pEsCero(D.r);
@@ -879,26 +880,26 @@
           'Grau del dividend: <b>' + S.pGradoTxt(A) + '</b>',
           'Grau del divisor: <b>' + S.pGradoTxt(B) + '</b>',
           'Grau del quocient: <b>' + S.pGradoTxt(D.q) + '</b>',
-          'Grau de la resta: <b>' + S.pGradoTxt(D.r) + '</b>',
+          'Grau del residu: <b>' + S.pGradoTxt(D.r) + '</b>',
           'Etapes: <b>' + D.pasos.length + '</b>',
-          exacta ? S.badge('divisió exacta', 'si') : S.badge('divisió amb resta', 'info')
+          exacta ? S.badge('divisió exacta', 'si') : S.badge('divisió amb residu', 'info')
         ]);
         h += S.expr('Identitat de la divisió', T(A) + ' = ' + TP(B) + ' \\cdot ' + TP(D.q) + (exacta ? '' : ' + ' + TP(D.r)));
         h += '<div class="mx-info">' + (exacta
-          ? 'Com la resta és nul, $d(x)$ és un <b>divisor</b> de $D(x)$ i $D(x)$ és múltiple de $d(x)$.'
-          : 'La resta no és nul: la divisió no és exacta i $d(x)$ no divideix a $D(x)$.') +
-          ' Fixa\'t en què el grau del quocient és sempre $\\text{grau}(D) - \\text{grau}(d)$.</div>';
+          ? 'Com que el residu és nul, $d(x)$ és un <b>divisor</b> de $D(x)$ i $D(x)$ és múltiple de $d(x)$.'
+          : 'El residu no és nul: la divisió no és exacta i $d(x)$ no divideix $D(x)$.') +
+          ' Fixa\'t que el grau del quocient és sempre $\\text{grau}(D) - \\text{grau}(d)$.</div>';
         return h;
       });
   };
 
   /* ---------------- 12 · divisionMonomio ------------------------- */
   R.divisionMonomio = function (node) {
-    S.shell(node, 'Dividir entre un monòmi, terme a terme',
+    S.shell(node, 'Dividir entre un monomi, terme a terme',
       'Escriu el dividend i el monomi divisor mitjançant el seu coeficient i el seu grau. Per exemple, dividend ' +
       '<code>8x^4-2x^3-2x^2-x+4</code> i divisor $4x$ (coeficient <code>4</code>, grau <code>1</code>).',
       [{ id: 'p', type: 'text', label: 'Dividend D(x)', value: '8x^4-2x^3-2x^2-x+4', ancho: '20rem' },
-      { id: 'k', type: 'text', label: 'Coeficient del monòmi', value: '4', ancho: '9rem' },
+      { id: 'k', type: 'text', label: 'Coeficient del monomi', value: '4', ancho: '9rem' },
       { id: 'g', type: 'number', label: 'Grau del monomi', value: 1, min: 0, max: 5 },
       {
         type: 'presets', list: [
@@ -925,7 +926,7 @@
             reparto = ['al quocient', K(monoTex(c2, t.g - g))];
           } else {
             r = S.pSuma(r, S.pMono(t.c, t.g));
-            reparto = ['a la resta', K(monoTex(t.c, t.g))];
+            reparto = ['al residu', K(monoTex(t.c, t.g))];
           }
           filas.push({
             clase: t.g >= g ? '' : 'ap-ko',
@@ -934,24 +935,24 @@
         });
         var h = S.expr('Divisió plantejada', '\\dfrac{' + T(p) + '}{' + monoTex(k, g) + '}');
         h += S.tabla(['Terme del dividend', 'Es divideix entre el monomi', 'Va', 'Resultat'], filas);
-        h += S.expr('Quocient c(x)', T(q)) + S.expr('R(x)', T(r));
+        h += S.expr('Quocient c(x)', T(q)) + S.expr('Residu r(x)', T(r));
 
         var D = S.pDiv(p, B);
         var ok = S.pIgual(D.q, q) && S.pIgual(D.r, r);
         h += S.kvs([
-          'Divisor: <b>' + K(monoTex(k, g)) + '</b> (grado ' + g + ')',
-          'Grau de la resta: <b>' + S.pGradoTxt(r) + '</b>',
-          S.pEsCero(r) ? S.badge('divisió exacta', 'si') : S.badge('queda resta', 'info'),
+          'Divisor: <b>' + K(monoTex(k, g)) + '</b> (grau ' + g + ')',
+          'Grau del residu: <b>' + S.pGradoTxt(r) + '</b>',
+          S.pEsCero(r) ? S.badge('divisió exacta', 'si') : S.badge('queda residu', 'info'),
           'Coincideix amb l\'algorisme general: ' + S.badge(ok ? 'sí' : 'no', ok ? 'si' : 'no')
         ]);
-        h += S.paso(1, 'Dividir entre un monòmi és repartiment pur: cada terme del dividend es divideix entre el monòmi usant ' +
+        h += S.paso(1, 'Dividir entre un monomi és repartiment pur: cada terme del dividend es divideix entre el monomi usant ' +
           '$\\dfrac{a x^{n}}{b x^{m}} = \\dfrac{a}{b} x^{n-m}$.', 'ap-paso-clave');
         h += S.paso(2, 'Els termes de grau <b>menor</b> que el divisor no es poden dividir sense que apareguin exponents negatius ' +
-          '(i això ja no és un polinomi): aquests termes es queden tal qual en el <b>resta</b>.', 'ap-paso-avi');
+          '(i això ja no és un polinomi): aquests termes es queden tal com són al <b>residu</b>.', 'ap-paso-avi');
         h += S.paso(3, 'Comprovació: $' + TP(B) + ' \\cdot ' + TP(q) + (S.pEsCero(r) ? '' : ' + ' + TP(r)) + ' = ' +
           T(S.pSuma(S.pMult(B, q), r)) + '$, que és el dividend de partida.');
-        if (g === 0) h += '<div class="mx-info">Amb grau $0$ el divisor és un nombre: dividir entre ell és multiplicar pel seu invers, ' +
-          'és a dir, un producte per escalar. La resta és sempre nul.</div>';
+        if (g === 0) h += '<div class="mx-info">Amb grau $0$ el divisor és un nombre: dividir-hi és multiplicar pel seu invers, ' +
+          'és a dir, un producte per escalar. El residu és sempre nul.</div>';
         return h;
       });
   };
@@ -959,16 +960,16 @@
   /* ---------------- 13 · pruebaDivision -------------------------- */
   R.pruebaDivision = function (node) {
     S.shell(node, 'Comprovador de la identitat D = d · c + r',
-      'Escriu el dividend, el divisor i <b>tu</b> quocient i resta (deixa la resta a <code>0</code> si creeu que la divisió és exacta). ' +
-      'L\'applet comprova les dues condicions: que es compleixi la identitat i que el grau de la resta sigui menor que el del divisor.',
+      'Escriu el dividend, el divisor i el <b>teu</b> quocient i residu (deixa el residu a <code>0</code> si creus que la divisió és exacta). ' +
+      'L\'applet comprova les dues condicions: que es compleixi la identitat i que el grau del residu sigui més petit que el del divisor.',
       [{ id: 'd', type: 'text', label: 'Dividend D(x)', value: 'x^4-3x^2+2x-1', ancho: '17rem' },
       { id: 'v', type: 'text', label: 'Divisor d(x)', value: 'x^2-2x+1', ancho: '14rem' },
-      { id: 'c', type: 'text', label: 'El vostre quocient c(x)', value: 'x^2+2x', ancho: '14rem' },
-      { id: 'r', type: 'text', label: 'La resta r(x)', value: '-1', ancho: '11rem' },
+      { id: 'c', type: 'text', label: 'El teu quocient c(x)', value: 'x^2+2x', ancho: '14rem' },
+      { id: 'r', type: 'text', label: 'El teu residu r(x)', value: '-1', ancho: '11rem' },
       {
         type: 'presets', list: [
           { label: 'Correcta', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2+2x'; c.r.value = '-1'; } },
-          { label: 'Resta de grau massa alt', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2'; c.r.value = '2x^3-4x^2+2x-1'; } },
+          { label: 'Residu de grau massa alt', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2'; c.r.value = '2x^3-4x^2+2x-1'; } },
           { label: 'Quocient equivocat', apply: function (c) { c.d.value = 'x^3+4x^2-2x+1'; c.v.value = 'x+5'; c.c.value = 'x^2-x+3'; c.r.value = '14'; } },
           { label: 'La mateixa, ben feta', apply: function (c) { c.d.value = 'x^3+4x^2-2x+1'; c.v.value = 'x+5'; c.c.value = 'x^2-x+3'; c.r.value = '-14'; } },
           { label: 'Exacta', apply: function (c) { c.d.value = 'x^3-4x^2+5x-2'; c.v.value = 'x-1'; c.c.value = 'x^2-3x+2'; c.r.value = '0'; } },
@@ -980,13 +981,13 @@
         var d = P(vv.v, 'x', 'el divisor d(x)');
         if (S.pEsCero(d)) throw Error('El divisor no pot ser el polinomi nul: la identitat de la divisió exigeix d(x) diferent de zero.');
         var c = P(vv.c, 'x', 'el teu quocient c(x)');
-        var r = P(vv.r, 'x', 'la teva resta r(x)');
+        var r = P(vv.r, 'x', 'el teu residu r(x)');
         var recon = S.pSuma(S.pMult(d, c), r);
         var okId = S.pIgual(recon, D);
         var gr = S.pGrado(r), gd = S.pGrado(d);
         var okGrado = S.pEsCero(r) || gr < gd;
 
-        var h = S.expr('El que proposas', T(D) + ' \\overset{?}{=} ' + TP(d) + ' \\cdot ' + TP(c) + ' + ' + TP(r));
+        var h = S.expr('El que proposes', T(D) + ' \\overset{?}{=} ' + TP(d) + ' \\cdot ' + TP(c) + ' + ' + TP(r));
         h += S.expr('Producte d(x) · c(x)', T(S.pMult(d, c)));
         h += S.expr('d(x) · c(x) + r(x)', T(recon));
 
@@ -994,22 +995,22 @@
           '<div class="ap-card ' + (okId ? 'ap-card-ok' : 'ap-card-ko') + '"><span class="ap-card-tit">Identitat D = d · c + r</span>' +
           (okId ? 'Es compleix: en reconstruir surt exactament el dividend.'
             : 'No es compleix. La diferència és $' + T(S.pResta(D, recon)) + '$, que hauria de ser el polinomi nul.') + '</div>' +
-          '<div class="ap-card ' + (okGrado ? 'ap-card-ok' : 'ap-card-ko') + '"><span class="ap-card-tit">Condició de grau de la resta</span>' +
-          'grado($r$) = ' + S.pGradoTxt(r) + ' i grau($d$) = ' + S.pGradoTxt(d) + '. ' +
-          (okGrado ? 'Correcte: la resta té grau menor que el divisor (o és nul).'
-            : 'Falla: amb aquesta resta la divisió <b>no ha acabat</b>, encara es pot continuar dividint.') + '</div></div>';
+          '<div class="ap-card ' + (okGrado ? 'ap-card-ok' : 'ap-card-ko') + '"><span class="ap-card-tit">Condició de grau del residu</span>' +
+          'grau($r$) = ' + S.pGradoTxt(r) + ' i grau($d$) = ' + S.pGradoTxt(d) + '. ' +
+          (okGrado ? 'Correcte: el residu té un grau més petit que el del divisor (o és nul).'
+            : 'Falla: amb aquest residu la divisió <b>no ha acabat</b>, encara es pot continuar dividint.') + '</div></div>';
 
         var buena = S.pDiv(D, d);
-        h += S.tabla(['', 'La vostra resposta', 'La correcta'], [
+        h += S.tabla(['', 'La teva resposta', 'La correcta'], [
           ['Quocient', K(T(c)), K(T(buena.q))],
-          ['Resta', K(T(r)), K(T(buena.r))],
+          ['Residu', K(T(r)), K(T(buena.r))],
           ['Veredicte', S.badge(okId && okGrado ? 'vàlida' : 'no vàlida', okId && okGrado ? 'si' : 'no'),
-            S.badge(S.pEsCero(buena.r) ? 'divisió exacta' : 'amb resta', 'info')]
+            S.badge(S.pEsCero(buena.r) ? 'divisió exacta' : 'amb residu', 'info')]
         ]);
-        h += S.paso(1, 'La identitat $D = d \\cdot c + r$ és la <b>prova de la divisió</b>, la mateixa que en els nombres sencers: ' +
+        h += S.paso(1, 'La identitat $D = d \\cdot c + r$ és la <b>prova de la divisió</b>, la mateixa que en els nombres enters: ' +
           '$672 = 12 \\cdot 56 + 0$, o $672 = 12 \\cdot 48 + 96$ si el quocient es tria malament.', 'ap-paso-clave');
-        h += S.paso(2, 'Ull: la identitat sola no basta. Sense la condició $\\text{grau}(r) < \\text{grau}(d)$ hi ha infinites parelles ' +
-          '$(c, r)$ que la compleixen; amb ella, el quocient i la resta són <b>únics</b>.', 'ap-paso-avi');
+        h += S.paso(2, 'Compte: amb la identitat sola no n\'hi ha prou. Sense la condició $\\text{grau}(r) < \\text{grau}(d)$ hi ha infinites parelles ' +
+          '$(c, r)$ que la compleixen; amb ella, el quocient i el residu són <b>únics</b>.', 'ap-paso-avi');
         h += S.paso(3, 'Una altra comprovació ràpida: si la identitat es compleix, també es compleix per a qualsevol valor numèric. ' +
           'Amb $x = 1$: $D(1) = ' + S.pEval(D, new F(1)).valor.txt() + '$ i $d(1) \\cdot c(1) + r(1) = ' +
           S.pEval(recon, new F(1)).valor.txt() + '$.');

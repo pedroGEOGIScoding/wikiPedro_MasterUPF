@@ -5,8 +5,8 @@ filename: 01-sucesiones-limite-sucesion
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Primera part del tema de límits de 1r de Batxillerat de Matemàtiques Aplicades a les Ciències Socials, dedicada a les successions, la monotonia i l'acotació, i al concepte de límit d'una successió"
-categories: [límits, successions, monotonia, acotació, infinit, 1 Batx, matemàtiques CCSS]
+description: "Primera part del tema de límits de 1r de Batxillerat de Matemàtiques Aplicades a les Ciències Socials, dedicada a les successions, la monotonia i la fitació, i al concepte de límit d'una successió"
+categories: [límits, successions, monotonia, fitació, infinit, 1 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -24,27 +24,27 @@ format:
 
 ## Triangles infinits
 
-El **triangle de Sierpinski** es construeix de forma recurrent. Es parteix d'un triangle equilàter i s'uneixen entre si els punts mitjans dels seus costats, obtenint quatre triangles equilàters iguals. Si es lleva el color al triangle central, tenim la primera iteració.
+El **triangle de Sierpinski** es construeix de manera recurrent. Es parteix d'un triangle equilàter i s'uneixen entre si els punts mitjans dels seus costats, de manera que s'obtenen quatre triangles equilàters iguals. Si es treu el color al triangle central, tenim la primera iteració.
 
-Les altres iteracions s'obtenen repetint el mateix procés en cadascun dels triangles amb color. Repetint el procés **infinites vegades** s'obté el triangle de Sierpinski.
+Les altres iteracions s'obtenen repetint el mateix procés en cadascun dels triangles amb color. Si es repeteix el procés **infinites vegades** s'obté el triangle de Sierpinski.
 
-Quantes vegades és major la zona verda que la zona blanca en repetir el patró infinites vegades?
+En la primera iteració la zona verda és **tres vegades** més gran que la blanca. Què passa amb aquesta proporció quan es repeteix el patró infinites vegades?
 
-La resposta desafia la intuïció, i per això aquest repte obre el tema. Vas a descobrir que treballar amb l'infinit obliga a revisar propietats que semblaven evidents.
+La resposta desafia la intuïció, i per això aquest repte obre el tema. Descobriràs que treballar amb l'infinit obliga a revisar propietats que semblaven evidents.
 
 <div data-applet-lim="sierpinski"></div>
 
 ::: {.callout-tip title="Activitat guiada amb el triangle de Sierpinski"}
 1. Recorre les iteracions de $0$ a $10$ i anota l'àrea acolorida en cada pas.
-2. A partir de quina iteració l'àrea verda és menor que l'u per cent del triangle inicial?
+2. A partir de quina iteració l'àrea verda és més petita que l'u per cent del triangle inicial?
 3. Calcula el límit $\lim_{n \to \infty}\left(\dfrac{3}{4}\right)^{n}$ i raona per què val zero.
-4. Repte conceptual: si l'àrea tendeix a zero, significa que al final no queda res? Pensa quants punts té la figura.
+4. Repte conceptual: si l'àrea tendeix a zero, vol dir que al final no queda res? Pensa quants punts té la figura.
 :::
 
 ## Successions
 
 ::: {.callout-note title="Definició"}
-Una **successió** és un conjunt de nombres reals que es poden numerar:
+Una **successió** és una llista ordenada i infinita de nombres reals, un per a cada nombre natural $n\geq 1$:
 
 $$
 a_{1},\ a_{2},\ a_{3},\ \ldots,\ a_{n},\ \ldots\qquad \text{amb } n\in\mathbb{N}.
@@ -53,7 +53,7 @@ $$
 Cadascun dels elements que formen la successió s'anomena **terme**. El **terme general** és una expressió algebraica que permet calcular qualsevol terme sabent el lloc que ocupa, i es representa $a_{n}$.
 :::
 
-Per exemple, en la successió $3, 6, 9, 12, 15, 18, \ldots$ cada terme és el triple del lloc que ocupa, per tant $a_{n}=3n$. D'aquí s'obté directament
+Per exemple, en la successió $3, 6, 9, 12, 15, 18, \ldots$ cada terme és el triple del lloc que ocupa; per tant, $a_{n}=3n$. D'aquí s'obté directament
 
 $$
 a_{10}=3\cdot 10=30,\qquad a_{62}=3\cdot 62=186.
@@ -66,44 +66,44 @@ $$
 f:\mathbb{N}\to\mathbb{R},\qquad n\mapsto a_{n}.
 $$
 
-Aquesta idea és la raó que el tema comenci per successions. Tot el que aprengui aquí es trasllada després a funcions canviant la $n$ per la $x$, amb una sola novetat: la $x$ també podrà anar cap a $-\infty$.
+Aquesta idea és la raó per la qual el tema comença per les successions. Tot el que aprenguis aquí es trasllada després a les funcions canviant la $n$ per la $x$, amb una sola novetat: la $x$ també podrà anar cap a $-\infty$.
 :::
 
 <div data-applet-lim="sucesion"></div>
 
 ::: {.callout-tip title="Activitat guiada amb els termes"}
-1. Troba el terme general i calcula $a_{5}$ i $a_{10}$ de: $1,3,5,7,\ldots$; $\dfrac{3}{5},\dfrac{7}{15},\dfrac{11}{45},\ldots$; $1,\dfrac{-1}{4},\dfrac{1}{9},\dfrac{-3}{16},\ldots$; $0,2,6,12,20,\ldots$
+1. Troba el terme general i calcula $a_{5}$ i $a_{10}$ de: $1,3,5,7,\ldots$; $\dfrac{3}{5},\dfrac{7}{15},\dfrac{11}{45},\ldots$; $1,\dfrac{-1}{4},\dfrac{1}{9},\dfrac{-1}{16},\ldots$; $0,2,6,12,20,\ldots$
 2. Escriu `3*n` i comprova els valors $a_{10}=30$ i $a_{62}=186$ de l'exemple.
-3. Prova `(-1)^n*n` i observa com alternen els signes segons la paritat.
-4. Escriu `(1+1/n)^n` i fixeu en els valors: torna a trobar aquesta successió a l'àrea d'indeterminacions.
+3. Prova `(-1)^n*n` i observa com s'alternen els signes segons la paritat.
+4. Escriu `(1+1/n)^n` i fixa't en els valors: tornaràs a trobar aquesta successió a l'apartat d'indeterminacions.
 :::
 
-## Monotonia i acotació
+## Monotonia i fitació
 
 ::: {.callout-note title="Definicions"}
-Si cada terme d'una successió és més gran que l'anterior, és a dir $a_{n}<a_{n+1}$ per a tot $n$, es diu que la successió és **monòtona creixent**. Si $a_{n}>a_{n+1}$ per a tot $n$, és **monòton decreixent**.
+Si cada terme d'una successió és més gran que l'anterior, és a dir, $a_{n}<a_{n+1}$ per a tot $n$, es diu que la successió és **monòtona creixent**. Si $a_{n}>a_{n+1}$ per a tot $n$, és **monòtona decreixent**.
 
-Si tots els termes són menors que un nombre i més grans que un altre, es diu que la successió està **acotada**.
+Si tots els termes són més petits que un nombre i, a més, més grans que un altre, es diu que la successió està **fitada**.
 :::
 
-Convé distingir les dues cotes per separat. Si $a_{n}<k$ per a tot $n$, la successió està **acoblada superiorment**; si $a_{n}>k$ per a tot $n$, hi ha **acotada inferiorment**.
+Convé distingir les dues fites per separat. Si $a_{n}<k$ per a tot $n$, la successió està **fitada superiorment**; si $a_{n}>k$ per a tot $n$, està **fitada inferiorment**.
 
 ### Exemples
 
-| Successió | Monotonia | Acotació |
+| Successió | Monotonia | Fitació |
 |---|---|---|
-| $1,2,3,4,5,6,\ldots$ | Creixent | Acotada inferiorment |
-| $a_{n}=(-1)^{n}$ | No és monòtona | Acotada |
-| $a_{n}=\dfrac{1}{n}$ | Decenta | Acotada |
-| $a_{n}=n^{2}$ | Creixent | No acotada |
+| $1,2,3,4,5,6,\ldots$ | Creixent | Fitada inferiorment, no superiorment |
+| $a_{n}=(-1)^{n}$ | No és monòtona | Fitada |
+| $a_{n}=\dfrac{1}{n}$ | Decreixent | Fitada |
+| $a_{n}=n^{2}$ | Creixent | Fitada inferiorment, no superiorment |
 
 <div data-applet-lim="monotonia"></div>
 
-::: {.callout-tip title="Activitat guiada amb monotonia i acotació"}
-1. Escriu una successió decreixent i acotada inferiorment, i comprova-la.
-2. Escriu una successió acotada superior i inferiorment que **no** sigui monòtona.
-3. Escriu una successió no acotada. Pot ser acotada i no monòtona alhora?
-4. Prova `(-1)^n*3/n`. No és monòtona, està acotada i a més té límit. Els tres conceptes són independents.
+::: {.callout-tip title="Activitat guiada amb monotonia i fitació"}
+1. Escriu una successió decreixent i fitada inferiorment, i comprova-la.
+2. Escriu una successió fitada superiorment i inferiorment que **no** sigui monòtona.
+3. Escriu una successió no fitada. Pot una successió no fitada ser, a més, no monòtona?
+4. Prova `(-1)^n*3/n`. No és monòtona, està fitada i, a més, té límit: una successió pot tenir límit sense ser monòtona. Això sí, les tres idees estan relacionades: tota successió amb límit finit està fitada, i tota successió monòtona i fitada té límit finit.
 :::
 
 ::: {.callout-caution title="Pensament crític"}
@@ -111,13 +111,13 @@ L'applet analitza els seixanta primers termes. Això **no és una demostració**
 
 Considera la successió $a_{n}=\dfrac{n^{2}}{n^{2}+1}$. Els primers termes creixen, i podríem conjecturar que creix sempre. En aquest cas encertaríem, però és fàcil construir successions que creixen durant els primers mil termes i després decreixen.
 
-Comprova els casos particulars serveix per a **conjecturar**, mai per a demostrar. És una de les lliçons metodològiques més importants del curs.
+Comprovar casos particulars serveix per **conjecturar**, mai per demostrar. És una de les lliçons metodològiques més importants del curs.
 :::
 
 ## Límit d'una successió
 
 ::: {.callout-note title="Definició"}
-El **límit** d'una successió de nombres reals de terme general $a_{n}$ és un nombre real $a$ quan, per a valors molt grans de $n$, els termes corresponents de la successió s'aproximen a ell. S'escriu
+El **límit** d'una successió de nombres reals de terme general $a_{n}$ és un nombre real $a$ al qual els termes s'acosten **tant com vulguem** si prenem $n$ prou gran. S'escriu
 
 $$
 \lim_{n \to \infty} a_{n} = a,
@@ -130,7 +130,7 @@ El límit d'una successió, **si existeix, és únic**.
 
 ### Els quatre comportaments possibles
 
-Amb $a_{n}=\dfrac{1}{n}$ els termes són $1;\ 0{,}5;\ 0{,}3;\ 0{,}25;\ 0{,}2;\ \ldots$ i es fan cada vegada més petits i propers a zero:
+Amb $a_{n}=\dfrac{1}{n}$ els termes són $1;\ 0{,}5;\ 0{,}\overline{3};\ 0{,}25;\ 0{,}2;\ \ldots$ i es fan cada vegada més petits i propers a zero:
 
 $$
 \lim_{n \to \infty}\frac{1}{n}=0.
@@ -142,58 +142,58 @@ $$
 \lim_{n \to \infty}\left(n^{2}-1\right)=+\infty.
 $$
 
-Amb $a_{n}=-2^{n}$ els termes són negatius i el seu valor absolut cada vegada major:
+Amb $a_{n}=-2^{n}$ els termes són negatius i el seu valor absolut cada vegada més gran:
 
 $$
 \lim_{n \to \infty}\left(-2^{n}\right)=-\infty.
 $$
 
-Amb $a_{n}=(-1)^{n}\cdot n$ els termes són $-1, 2, -3, 4, -5, 6, \ldots$ Els que ocupen posició parell són positius i els de posició senar negatius. **No es pot determinar ** el valor d'un terme amb $n$ molt gran, després la successió **no té límit**.
+Amb $a_{n}=(-1)^{n}\cdot n$ els termes són $-1, 2, -3, 4, -5, 6, \ldots$ Els que ocupen posició parella són positius i els de posició senar negatius. Quan $n$ és molt gran, els termes **no s'acosten a cap valor** (ni mantenen el signe), de manera que la successió **no té límit**.
 
 ::: {.callout-important title="L'infinit no és un nombre real"}
-Quan escrivim $\lim a_{n}=+\infty$ no estem dient que el límit sigui un nombre. Estem descrivint un comportament: els termes creixen sense topall.
+Quan escrivim $\lim a_{n}=+\infty$ no estem dient que el límit sigui un nombre. Estem descrivint un comportament: els termes creixen sense sostre.
 
-Per això, en sentit estricte, també es diu que en aquest cas **el límit no existeix**. Coneixem perfectament el que fa la successió, però no hi ha cap número real al qual s'acosti.
+Per això, en sentit estricte, també es diu que en aquest cas **el límit no existeix**. Sabem perfectament el que fa la successió, però no hi ha cap nombre real al qual s'acosti.
 
-I observa un detall de notació: en treballar amb successions no s'escriu el signe de l'infinit a $n$, perquè $n$ és natural i només pot créixer cap a valors positius.
+I observa un detall de notació: quan es treballa amb successions no s'escriu el signe de l'infinit en $n$, perquè $n$ és natural i només pot créixer cap a valors positius.
 :::
 
 <div data-applet-lim="limsuc"></div>
 
 ::: {.callout-tip title="Activitat guiada amb el límit d'una successió"}
 1. Reprodueix els quatre comportaments: `1/n`, `n^2-1`, `-2^n` i `(-1)^n*n`.
-2. Calcula el límit de `(3*n-1)/(2*n+5)`. La taula s'ha d'apropar a $1{,}5$.
-3. Prova `(-1)^(2*n)/4` i `(-1/2)^n`. Els dos convergeixen, encara que un alterna de signe.
-4. Escriu successions els límits de les quals siguin $0$, $+\infty$, $-\infty$, $4$, $-3$ i $0{,}5$. Després una que no tingui límit.
-5. Si el límit de $a_{n}$ és $3$, quin serà el límit de $a_{n}+5$? I el de $2-a_{n}$? Compruèbal.
+2. Calcula el límit de `(3*n-1)/(2*n+5)`. La taula s'ha d'acostar a $1{,}5$.
+3. Prova `(-1)^(2*n)/4` i `(-1/2)^n`. Totes dues convergeixen, encara que una alterna de signe.
+4. Escriu successions els límits de les quals siguin $0$, $+\infty$, $-\infty$, $4$, $-3$ i $0{,}5$. Després, una que no tingui límit.
+5. Si el límit de $a_{n}$ és $3$, quin serà el límit de $a_{n}+5$? I el de $2-a_{n}$? Comprova-ho.
 :::
 
 ::: {.callout-note title="Una taula no és una demostració, però ensenya molt"}
-Fixa't a la columna de valors de l'applet quan calcules $\lim \dfrac{3n-1}{2n+5}$. Amb $n=10$ val aproximadament $1{,}16$, i amb $n=1000$ val $1{,}497$. La convergència és **lenta**.
+Fixa't en la columna de valors de l'applet quan calcules $\lim \dfrac{3n-1}{2n+5}$. Amb $n=10$ val aproximadament $1{,}16$, i amb $n=1000$ val $1{,}496$. La convergència és **lenta**.
 
-Això té una conseqüència pràctica important: que un límit valgui zero no significa que els termes siguin petits des del principi. Confondre el comportament asimptòtic amb el comportament inicial és un error freqüent en interpretació de dades.
+Això té una conseqüència pràctica important: que un límit valgui zero no vol dir que els termes siguin petits des del principi. Confondre el comportament asimptòtic amb el comportament inicial és un error freqüent en la interpretació de dades.
 :::
 
 ## Per què comencem aquí
 
-Aquest apartat pot semblar un preàmbul, però és el cor del tema. Les tres idees que acaben de veure reapareixeran en totes les pàgines següents.
+Aquest apartat pot semblar un preàmbul, però és el cor del tema. Les tres idees que acabes de veure reapareixeran en totes les pàgines següents.
 
-**Primera.** El límit descriu una **tendència**, no un valor assolit. Els termes s'acosten; no fa falta que arribin.
+**Primera.** El límit descriu una **tendència**, no un valor assolit. Els termes s'acosten; no cal que arribin.
 
 **Segona.** L'infinit no es comporta com un nombre. Sumar, restar o dividir infinits exigeix una cura especial, i d'aquí naixeran les indeterminacions.
 
-**Tercera.** Una successió és una funció definida sobre els naturals. Quan a la pàgina quarta estudiem $\lim_{x \to +\infty}f(x)$, veurem que es resol **exactament igual**, substituint $n$ per $x$.
+**Tercera.** Una successió és una funció definida sobre els naturals. Quan a la quarta pàgina estudiem $\lim_{x \to +\infty}f(x)$, veurem que es resol **exactament igual**, substituint $n$ per $x$.
 
-## Errors freqüents en aquesta part
+## Errors freqüents d'aquesta part
 
 1. Confondre el terme general amb un terme concret.
-2. Creu que una successió acotada sempre té límit, com a mostra $(-1)^{n}$.
+2. Creure que una successió fitada sempre té límit (contraexemple: $(-1)^{n}$).
 3. Creure que una successió amb límit ha de ser monòtona.
-4. Escriure $+\infty$ com si fos un nombre real i operar amb ell sense cura.
+4. Escriure $+\infty$ com si fos un nombre real i operar-hi sense cura.
 5. Deduir la monotonia dels primers termes sense justificar-la.
-6. Confondre «tén a zero» amb «val zero».
+6. Confondre «tendeix a zero» amb «val zero».
 7. Dir que $(-1)^{n}\cdot n$ tendeix a infinit, quan en realitat no té límit.
 
-## Continua el tema
+## El tema continua
 
 La pàgina següent desenvolupa el **càlcul de límits i les operacions amb límits**, amb les dues taules fonamentals de potències i la regla de comparació de graus per a quocients de polinomis.

@@ -1,12 +1,12 @@
 ---
-title: "Topic 2.4 Division with Ruffini's rule. Theorem of the rest"
-subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Polynomials and algebraic fractions"
+title: "Topic 2.4 Division with Ruffini’s rule. The remainder theorem"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Polynomials and algebraic fractions"
 filename: 04-ruffini-teorema-resto
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Ruffini's rule for dividing between x − a, deduction of the method from the long division and its relation to the Horner scheme, gaps and zeros, chained divisions, remainder theorem with proof, factor theorem and its reciprocal, the case of the divider ax − b and sign errors, with manipulable applets."
-categories: [Polynomials, 1 Batx, CCSS Mathematics, Ruffini, Theorem of the Rest, Division]
+description: "Ruffini’s rule for dividing by x − a, deriving the method from long division and its relation with Horner’s scheme, gaps and zeros, chained divisions, the remainder theorem with its proof, the factor theorem and its converse, the case of a divisor ax − b and sign errors, with interactive applets."
+categories: [polynomials, 1 Batx, mathematics CCSS, Ruffini, remainder theorem, division]
 toc: true
 number-sections: true
 lightbox:
@@ -20,52 +20,52 @@ format:
     html-math-method: katex
 ---
 
-## Why it is worth a special method
+## Why a special method is worthwhile
 
-Dividing polynomials with the long algorithm always works, but it is slow and lends itself to errors: you have to write monomials, multiply by the complete divider and subtract polynomial from polynomial. Now, in the practice of the course you will almost always divide between very simple dividers, of the type
+Dividing polynomials with the long algorithm always works, but it is slow and error-prone: you have to write monomials, multiply by the whole divisor and subtract polynomial from polynomial. Now, in practice during the course you will almost always divide by very simple divisors, of the type
 
 $$
 x - 2, \qquad x + 5, \qquad x - \dfrac{1}{2}.
 $$
 
-When the divisor has that shape, all work is reduced to multiplying and adding **numbers**, without dragging the letter $x$. That shortcut is the **ruffini's rule**.
+When the divisor has that form, all the work comes down to multiplying and adding **numbers**, without carrying the letter $x$ along. That shortcut is **Ruffini’s rule**.
 
 ::: {.callout-important}
 ## When Ruffini can be used
 
-Ruffini's rule serves to divide any polynomial $P(x)$ by a divisor of the form
+Ruffini’s rule is used to divide any polynomial $P(x)$ by a divisor of the form
 
 $$
 x - a,
 $$
 
-i.e. a divider of **grade 1** and **monic** (with main coefficient 1).
+that is, a divisor of **degree 1** that is **monic** (with leading coefficient 1).
 
-- It is valid for $x-2$, $x+7$ (which is $x-(-7)$), $x-\dfrac{3}{4}$, $x$ (which is $x-0$).
-- **No** directly for $x^2-1$, nor for $2x-3$, nor for $x^2+x$.
-- For non-monical grade 1 dividers, such as $2x-3$, there is an array that you will see in the divider section $ax-b$.
+- It works for $x-2$, $x+7$ (which is $x-(-7)$), $x-\dfrac{3}{4}$, $x$ (which is $x-0$).
+- It does **not** work directly for $x^2-1$, or for $2x-3$, or for $x^2+x$.
+- For non-monic divisors of degree 1, such as $2x-3$, there is a fix that you will see in the section on the divisor $ax-b$.
 :::
 
-Remember also what the whole division guarantees: by dividing $P(x)$, of degree $n$, between $x-a$, the **quotient**$C(x)$ has degree $n-1$ and the **remainder** is of degree less than 1, that is, **a number**$R$, and the fundamental identity of the division is fulfilled
+Also remember what Euclidean division guarantees: when dividing $P(x)$, of degree $n$, by $x-a$, the **quotient** $C(x)$ has degree $n-1$ and the **remainder** has degree less than 1, that is, it is **a number** $R$, and the fundamental division identity holds
 
 $$
 P(x) = (x-a) \cdot C(x) + R .
 $$
 
-This equality is going to be the key to the whole section: from it follows the method, the remainder theorem and the factor theorem.
+This equality is going to be the key to the whole section: from it we derive the method, the remainder theorem and the factor theorem.
 
 ## The rule step by step
 
 ::: {.callout-note}
-## Ruffini's rule in five steps
+## Ruffini’s rule in five steps
 
 To divide $P(x)$ by $x-a$:
 
-1. Write them down **coefficients** of $P(x)$ they will be more or less in accordance with the rules and regulations **0** in every term that is missing.
-2. Draw the cross: a vertical line to the left and a horizontal line below. To the left of the vertical, above the horizontal, write the number **$a$** (the opposite of the term independent of the divider!).
-3. **Lowers** the first coefficient as is: it is the first number in the row of results.
-4. **Multiply** the last number dropped by $a$, write the product in the middle row, below the next coefficient, and **add** the column. Write down the result below.
-5. Repeat step 4 until the columns are exhausted. The numbers in the bottom row, except for the last one, are the coefficients of **ratio** (of degree one less than $P$); the last number is the **rest**.
+1. Write the **coefficients** of $P(x)$ ordered from highest to lowest degree, keeping the signs and putting a **0** for each missing term.
+2. Draw the cross: a vertical line on the left and a horizontal one underneath. To the left of the vertical line, above the horizontal one, write the number **$a$** (the opposite of the constant term of the divisor).
+3. **Bring down** the first coefficient as it is: it is the first number of the result row.
+4. **Multiply** the last number brought down by $a$, write the product in the middle row, below the next coefficient, and **add** the column. Write the result underneath.
+5. Repeat step 4 until you run out of columns. The numbers in the bottom row, except the last one, are the coefficients of the **quotient** (of degree one less than $P$); the last number is the **remainder**.
 :::
 
 **Example 1.** Divide $P(x) = 4x^3 - x^2 + 3x + 1$ by $x+2$.
@@ -80,89 +80,85 @@ $$
 \end{array}
 $$
 
-Reading the result: the quotient is $C(x) = 4x^2 - 9x + 21$ and the rest is $R = -41$. Check:
+Reading the result: the quotient is $C(x) = 4x^2 - 9x + 21$ and the remainder is $R = -41$. Check:
 
 $$
 4x^3 - x^2 + 3x + 1 = (x+2)\left(4x^2 - 9x + 21\right) - 41 .
 $$
 
-**Example 2.** Divide $P(x) = x^3 - 4x^2 + 5x - 2$ by $x-2$. With $a=2$ the table gives the row of results $1,\; -2,\; 1,\; 0$: quotient $x^2-2x+1$ and remainder $0$, i.e. an **exact** division, $x^3-4x^2+5x-2 = (x-2)\left(x^2-2x+1\right)$.
+**Example 2.** Divide $P(x) = x^3 - 4x^2 + 5x - 2$ by $x-2$. With $a=2$ the table gives the result row $1,\; -2,\; 1,\; 0$: quotient $x^2-2x+1$ and remainder $0$, that is, an **exact** division, $x^3-4x^2+5x-2 = (x-2)\left(x^2-2x+1\right)$.
 
 ### Applet · Ruffini step by step {.unnumbered}
 
-In the applet below you can see the complete table and, below, an explanation row for each column: what is multiplied, what is added and what is written. Look especially at the divider box and the sign to write on it.
+In the next applet you can see the complete table and, below it, a row of explanation for each column: what is multiplied, what is added and what is written down. Pay special attention to the divisor box and to the sign that has to be written in it.
 
 ::: {#panel-ruffiniPaso .applet-panel data-applet-pol="ruffiniPaso"}
 :::
 
-Test the divider scenario $x-\dfrac{1}{2}$: the rule works the same with fractional values of $a$, only that the products are fractions. And check with the scenario of $x^4-1$ what happens when terms are missing.
+Try the scenario with divisor $x-\dfrac{1}{2}$: the rule works just the same with fractional values of $a$, only the products are fractions. And use the $x^4-1$ scenario to check what happens when terms are missing.
 
-## Why it works: Ruffini is the long division in disguise
+## Why it works: Ruffini is long division in disguise
 
-The rule is not magic or a trick without justification: it is exactly the algorithm of division, written only with the coefficients. Let’s look at Example 1, comparing the two scriptures.
+The rule is neither magic nor an unjustified trick: it is exactly the division algorithm, written with the coefficients only. We are going to see this with Example 1, comparing the two ways of writing it.
 
-The long division of $4x^3 - x^2 + 3x + 1$ between $x+2$ begins as follows:
+The long division of $4x^3 - x^2 + 3x + 1$ by $x+2$ begins like this:
 
-$$
-\begin{array}{l}
-\text{First quotient monomial: } \dfrac{4x^3}{x} = 4x^2 . \\[4pt]
-\text{It Remains } 4x^2(x+2) = 4x^3 + 8x^2 . \\[4pt]
-\text{New dividend: } -x^2 - 8x^2 + 3x + 1 = -9x^2 + 3x + 1 .
-\end{array}
-$$
+- First term of the quotient: $\dfrac{4x^3}{x} = 4x^2.$
+- Subtract $4x^2(x+2) = 4x^3 + 8x^2.$
+- New dividend: $-x^2 - 8x^2 + 3x + 1 = -9x^2 + 3x + 1.$
 
-Look at the two important things:
+Notice the two important things:
 
-1. Since the divisor is **monic and grade 1**, the quotient monomial is always obtained by copying the main coefficient of the current dividend and lowering the degree by one unit. That is why in Ruffini it is enough to “lower” the numbers.
-2. What remains is that coefficient multiplied by $x+2$. Subtract $8x^2$ is the same as **add** $-8x^2$, that is, add the coefficient multiplied by $a = -2$. That is why the box is written $a$ and not the term independent of the divider: the change of sign is already incorporated in the rule.
+1. Since the divisor is **monic and of degree 1**, the quotient monomial is always obtained by copying the leading coefficient of the current dividend and lowering the degree by one. That is why in Ruffini it is enough to “bring down” the numbers.
+2. What is subtracted is that coefficient multiplied by $x+2$. Subtracting $8x^2$ is the same as **adding** $-8x^2$, that is, adding the coefficient multiplied by $a = -2$. That is why the box holds $a$ and not the constant term of the divisor: the change of sign is already built into the rule.
 
-By repeating the reasoning with each step you get the full rule. In general, yes
+Repeating the reasoning at each step we obtain the complete rule. In general, if
 
 $$
 P(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0
 $$
 
-and we call $b_{n-1}, b_{n-2}, \ldots, b_0$ the coefficients of the quotient and $R$ the rest, Ruffini's rule says:
+and we call $b_{n-1}, b_{n-2}, \ldots, b_0$ the coefficients of the quotient and $R$ the remainder, Ruffini’s rule says:
 
 $$
 b_{n-1} = a_n, \qquad b_{k-1} = a_k + a \cdot b_k \;\; (k = n-1, \ldots, 1), \qquad R = a_0 + a \cdot b_0 .
 $$
 
 ::: {.callout-note}
-## Ruffini and the Horner Scheme
+## Ruffini and Horner’s scheme
 
-Those recursive formulas are, word for word, the **horner scheme** to calculate the numerical value of a polynomial:
+Those recursive formulas are, word for word, **Horner’s scheme** for calculating the value of a polynomial:
 
 $$
 P(x) = \left(\cdots\left(\left(a_n x + a_{n-1}\right)x + a_{n-2}\right)x + \cdots\right)x + a_0 .
 $$
 
-Going from the inside out, each step consists of multiplying the accumulated by $x$ and adding the following coefficient: exactly the row below the Ruffini table. That is, **a single table gives you both the quotient, the remainder and the numerical value** $P(a)$. This also explains why it is so efficient: with $n$ multiplications and $n$ additions a degree polynomial $n$ is evaluated, while calculating power by power costs much more.
+Working from the inside out, each step consists of multiplying the running total by $x$ and adding the next coefficient: exactly the bottom row of Ruffini’s table. In other words, **a single table gives you the quotient, the remainder and the value** $P(a)$ at the same time. This also explains why it is so efficient: a polynomial of degree $n$ is evaluated with $n$ multiplications and $n$ additions, whereas computing power by power costs much more.
 :::
 
 ### Applet · Ruffini versus long division {.unnumbered}
 
-This applet makes the same division of the two shapes, one below the other, and matches each step of the long division with its table column.
+This applet does the same division in both ways, one below the other, and matches each step of the long division with its column in the table.
 
 ::: {#panel-ruffiniVsLarga .applet-panel data-applet-pol="ruffiniVsLarga"}
 :::
 
-Compare the “what is subtracted” column of the long division with the row in the middle of Ruffini: they are the same numbers with the changed sign, because Ruffini substitutes the subtraction for a sum with the opposite.
+Compare the “what is subtracted” column of the long division with the middle row of Ruffini: they are the same numbers with the opposite sign, because Ruffini replaces subtraction with adding the opposite.
 
-## Gaps: the zeros of missing terms
+## Gaps: the zeros of the missing terms
 
-The most frequent error at the beginning is not in calculation, but in **placement**: forget the zeros.
+The most frequent mistake at the start is not one of calculation but of **placement**: forgetting the zeros.
 
 ::: {.callout-warning}
-## A hole is a zero, not a space
+## A gap is a zero, not a blank space
 
-The polynomial $x^4-1$ has grade 4, so in the table there should be **five** columns, one for each grade from 4 to 0:
+The polynomial $x^4-1$ has degree 4, so the table must have **five** columns, one for each degree from 4 down to 0:
 
 $$
 x^4 - 1 \;\longrightarrow\; 1,\; 0,\; 0,\; 0,\; -1 .
 $$
 
-If you write only $1$ and $-1$, the table thinks that you are dividing $x-1$ and the result will be absurd.
+If you write only $1$ and $-1$, the table thinks you are dividing $x-1$ and the result will be absurd.
 :::
 
 **Example 3.** Divide $x^4-1$ by $x+1$. Here $a=-1$ and the coefficients are $1, 0, 0, 0, -1$:
@@ -175,9 +171,9 @@ $$
 \end{array}
 $$
 
-Ratio $x^3 - x^2 + x - 1$, remainder $0$. Therefore $x^4-1 = (x+1)\left(x^3-x^2+x-1\right)$.
+Quotient $x^3 - x^2 + x - 1$, remainder $0$. Therefore $x^4-1 = (x+1)\left(x^3-x^2+x-1\right)$.
 
-**Example 4.** Divide $P(x) = -x^4 + 2x^3 + 5x - 4$ by $x-3$. The term of degree 2 is missing, so the coefficients are $-1, 2, 0, 5, -4$:
+**Example 4.** Divide $P(x) = -x^4 + 2x^3 + 5x - 4$ by $x-3$. The degree-2 term is missing, so the coefficients are $-1, 2, 0, 5, -4$:
 
 $$
 \begin{array}{r|rrrrr}
@@ -187,21 +183,21 @@ $$
 \end{array}
 $$
 
-The ratio $-x^3 - x^2 - 3x - 4$ and rest $-16$.
+Quotient $-x^3 - x^2 - 3x - 4$ and remainder $-16$.
 
 ::: {.callout-tip}
-## Count columns before trading
+## Count the columns before calculating
 
-A polynomial of degree $n$ always produces $n+1$ columns and the quotient always has $n$ coefficients. If at the end of your quotient you have the wrong grade, you have almost certainly eaten a zero.
+A polynomial of degree $n$ always produces $n+1$ columns and the quotient always has $n$ coefficients. If your quotient has the wrong degree when you finish, you have almost certainly left out a zero.
 :::
 
 ## Chained divisions
 
-If the division comes out accurate, the quotient is a new polynomial, one degree less, and nothing prevents reapplying Ruffini. Chaining divisions disassembles the polynomial into grade 1 factors.
+If the division is exact, the quotient is a new polynomial of one degree less, and nothing stops you applying Ruffini to it again. By chaining divisions, the polynomial is gradually taken apart into factors of degree 1.
 
-**Example 5.** Break down $P(x) = x^4 - 2x^3 - x^2 + 4x - 2$ as much as you can with Ruffini.
+**Example 5.** Factorize $P(x) = x^4 - 2x^3 - x^2 + 4x - 2$ as far as possible with Ruffini.
 
-The first attempt with $a=1$:
+First attempt with $a=1$:
 
 $$
 \begin{array}{r|rrrrr}
@@ -211,7 +207,7 @@ $$
 \end{array}
 $$
 
-Remainder 0, then $P(x) = (x-1)\left(x^3-x^2-2x+2\right)$. We continue with the ratio, again with $a=1$:
+Remainder 0, so $P(x) = (x-1)\left(x^3-x^2-2x+2\right)$. We carry on with the quotient, again with $a=1$:
 
 $$
 \begin{array}{r|rrrr}
@@ -221,232 +217,232 @@ $$
 \end{array}
 $$
 
-Again rest 0, so
+Again the remainder is 0, so
 
 $$
 P(x) = (x-1)^2\left(x^2-2\right).
 $$
 
-The process stops here: $x^2-2$ it has no grade 1 factor with rational coefficients, although it does have real roots, $\pm\sqrt{2}$. That Ruffini stops **does not** mean that there are no roots left; it means that there are no rational roots left.
+The process stops here: $x^2-2$ has no factor of degree 1 with rational coefficients, although it does have real roots, $\pm\sqrt{2}$. The fact that Ruffini stops does **not** mean that there are no roots left; it means that there are no rational roots left.
 
-### Applet · Ruffini chained {.unnumbered}
+### Applet · Chained Ruffini {.unnumbered}
 
-The applet applies Ruffini again and again on the quotient that appears, showing all the tables, until no rational candidate gives zero rest.
+The applet applies Ruffini again and again to each new quotient, showing all the tables, until no rational candidate gives remainder zero.
 
 ::: {#panel-ruffiniEncadenado .applet-panel data-applet-pol="ruffiniEncadenado"}
 :::
 
-Try $x^2+x+1$: the applet fails to boot, because no rational number overrides it. And try $x^5-x^4-2x^3$: you will see how the factor $x$ can be extracted twice in a row.
+Try $x^2+x+1$: the applet cannot even get started, because no rational number makes it zero. And try $x^5-x^4-2x^3$: you will see how the factor $x$ can be extracted three times in a row.
 
-## Theorem of the rest
+## Remainder theorem
 
-All this leads to a short and powerful result.
+All of the above leads to a short and very powerful result.
 
 ::: {.callout-note}
-## Theorem of the rest
+## Remainder theorem
 
-The remainder of dividing a polynomial $P(x)$ by $x-a$ is equal to the numerical value of the polynomial in $x=a$:
+The remainder of dividing a polynomial $P(x)$ by $x-a$ is equal to the value of the polynomial at $x=a$:
 
 $$
 R = P(a).
 $$
 :::
 
-**Proof.** When dividing $P(x)$ by $x-a$, the identity of the entire division says that there is a quotient $C(x)$ and a remainder $R$ (a number, because its degree must be less than 1) such that
+**Proof.** When we divide $P(x)$ by $x-a$, the Euclidean division identity says that there exist a quotient $C(x)$ and a remainder $R$ (a number, because its degree must be less than 1) such that
 
 $$
 P(x) = (x-a)\cdot C(x) + R
 $$
 
-for all value of $x$. In particular this equality can be applied to $x=a$:
+for every value of $x$. In particular, this equality can be applied at $x=a$:
 
 $$
 P(a) = (a-a)\cdot C(a) + R = 0 \cdot C(a) + R = R .
 $$
 
-Therefore $P(a) = R$, which is what I wanted to prove. $\blacksquare$
+Therefore $P(a) = R$, which is what we wanted to prove. $\blacksquare$
 
-**Example 6.** What is the rest of dividing $P(x) = x^4 - 3x^3 + 5x - 4$ by $x+3$?
+**Example 6.** What is the remainder of dividing $P(x) = x^4 - 3x^3 + 5x - 4$ by $x+3$?
 
-No need to divide: the divisor is $x-(-3)$, so just calculate
+There is no need to divide: the divisor is $x-(-3)$, so it is enough to calculate
 
 $$
 P(-3) = (-3)^4 - 3(-3)^3 + 5(-3) - 4 = 81 + 81 - 15 - 4 = 143 .
 $$
 
-The rest is $143$. And vice versa: if you make the Ruffini table with $a=-3$, the last box will give you $143$ without substituting.
+The remainder is $143$. And conversely: if you make the Ruffini table with $a=-3$, the last box will give you $143$ with no need to substitute.
 
 ::: {.callout-important}
 ## Two readings of the same number
 
-The last box of the Ruffini table can be read in two ways:
+The last box of Ruffini’s table can be read in two ways:
 
-- as the **rest** the Division of $P(x)$ between $x-a$;
-- as the **numerical value** $P(a)$.
+- as the **remainder** of the division of $P(x)$ by $x-a$;
+- as the **value** $P(a)$.
 
-Choose the one that suits you: if you are asked for a numerical value with large numbers, use Ruffini; if you are asked for a rest, substitute.
+Choose whichever suits you: if you are asked for the value of a polynomial with large numbers, use Ruffini; if you are asked for a remainder, substitute.
 :::
 
-### Applet · Theorem of the rest {.unnumbered}
+### Applet · Remainder theorem {.unnumbered}
 
-Here you can see the two paths at once: substitution with Horner's scheme and Ruffini's table. The column-by-column comparison shows that they are the same calculation.
+Here you can see the two routes at once: substitution with Horner’s scheme and Ruffini’s table. The column-by-column comparison shows that they are the same calculation.
 
 ::: {#panel-teoremaResto .applet-panel data-applet-pol="teoremaResto"}
 :::
 
-Why are the two columns in the final table identical? Because Horner's Accumulations **son** ruffini's bottom row. That coincidence is the practical demonstration that evaluating and dividing between $x-a$ are the same operation.
+Why are the two columns of the final table identical? Because Horner’s running totals **are** the bottom row of Ruffini. That coincidence is the practical proof that evaluating and dividing by $x-a$ are the same operation.
 
-## Theorem of the factor and its reciprocal
+## Factor theorem and its converse
 
 ::: {.callout-note}
-## Factor Theorem
+## Factor theorem
 
-A polynomial $P(x)$ is divisible by $x-a$ **if and only if** $P(a)=0$. Written with Symbols:
+A polynomial $P(x)$ is divisible by $x-a$ **if and only if** $P(a)=0$. Written in symbols:
 
 $$
-(x-a) \text{ divides a } P(x) \iff P(a) = 0 .
+(x-a) \text{ divides } P(x) \iff P(a) = 0 .
 $$
 :::
 
-**Proof.** It is a direct corollary of the remainder theorem, and you have to prove the two implications.
+**Proof.** It is a direct corollary of the remainder theorem, and both implications have to be proved.
 
-- If $P(a)=0$, then by the remainder theorem $R = P(a) = 0$, then the division is exact and $x-a$ divides to $P(x)$.
-- Reciprocally, yes $x-a$ divides a $P(x)$, the rest is $R=0$; as $P(a)=R$, is concluded that $P(a)=0$. $\blacksquare$
+- If $P(a)=0$, then by the remainder theorem $R = P(a) = 0$, so the division is exact and $x-a$ divides $P(x)$.
+- Conversely, if $x-a$ divides $P(x)$, the remainder is $R=0$; since $P(a)=R$, we conclude that $P(a)=0$. $\blacksquare$
 
-That the two implications are valid is what makes the result useful: it serves both to **discard** ($P(a)\neq 0$, so do not bother to divide) and to **factor** ($P(a)=0$, so $x-a$ is a safe factor).
+The fact that both implications hold is what makes the result useful: it serves both to **rule out** ($P(a)\neq 0$, so do not even bother dividing) and to **factorize** ($P(a)=0$, so $x-a$ is a guaranteed factor).
 
-**Example 7.** Is $x-1$ a factor of $P(x) = x^3 - 4x^2 + 5x - 2$? It is calculated $P(1) = 1 - 4 + 5 - 2 = 0$: yes it is. Dividing, $P(x) = (x-1)\left(x^2-3x+2\right)$, and how $x^2-3x+2$ it is also cancelled in $1$, results $P(x) = (x-1)^2(x-2)$.
+**Example 7.** Is $x-1$ a factor of $P(x) = x^3 - 4x^2 + 5x - 2$? We calculate $P(1) = 1 - 4 + 5 - 2 = 0$: yes, it is. Dividing, $P(x) = (x-1)\left(x^2-3x+2\right)$, and since $x^2-3x+2$ also vanishes at $1$, we get $P(x) = (x-1)^2(x-2)$.
 
-**Example 8.** Is $x+1$ a factor of $Q(x) = 2x^4 + x - 1$? It is calculated $Q(-1) = 2 - 1 - 1 = 0$: yes. Instead $Q(1) = 2+1-1 = 2 \neq 0$, then $x-1$ it's not.
+**Example 8.** Is $x+1$ a factor of $Q(x) = 2x^4 + x - 1$? We calculate $Q(-1) = 2 - 1 - 1 = 0$: yes. However, $Q(1) = 2+1-1 = 2 \neq 0$, so $x-1$ is not.
 
 ::: {.callout-important}
-## The chain of equivalences to memorize
+## The chain of equivalences you must memorize
 
-For a number $a$ and polynomial $P(x)$, these four statements mean the same thing:
+For a number $a$ and a polynomial $P(x)$, these four statements mean the same:
 
 $$
-P(a) = 0 \iff R = 0 \iff (x-a) \text{ divides a } P(x) \iff a \text{ is the root of } P(x).
+P(a) = 0 \iff R = 0 \iff (x-a) \text{ divides } P(x) \iff a \text{ is a root of } P(x).
 $$
 
-The whole job of factoring is to take advantage of this chain in the direction that interests you.
+All the work of factorizing consists in using this chain in whichever direction is useful.
 :::
 
-## The case of the divider $ax - b$
+## The case of the divisor $ax - b$
 
-Ruffini demands a monic divider, but many real divisions are between things like $2x-5$ or $3x+1$. There is a simple arrangement, and it is best to understand it before using it.
+Ruffini requires a monic divisor, but many real divisions are by things like $2x-5$ or $3x+1$. There is a simple fix, and it is worth understanding it before using it.
 
-If you divide $P(x)$ by $ax+b$, the identity of the division gives
+If you divide $P(x)$ by $ax+b$, the division identity gives
 
 $$
 P(x) = C(x)\cdot(ax+b) + R = C(x)\cdot a\left(x+\dfrac{b}{a}\right) + R .
 $$
 
-Dividing the two members between $a$:
+Dividing both sides by $a$:
 
 $$
 \dfrac{P(x)}{a} = C(x)\left(x+\dfrac{b}{a}\right) + \dfrac{R}{a}.
 $$
 
-And this is already a division that Ruffini knows how to make: the dividend is $\dfrac{P(x)}{a}$ and the divisor is monic, with Ruffini's $a$ equal to $-\dfrac{b}{a}$.
+And this is now a division that Ruffini can handle: the dividend is $\dfrac{P(x)}{a}$ and the divisor is monic, with Ruffini’s $a$ equal to $-\dfrac{b}{a}$.
 
 ::: {.callout-note}
-## Recipe to divide between $ax+b$ with Ruffini
+## Recipe for dividing by $ax+b$ with Ruffini
 
-1. Divide **all** coefficients of $P(x)$ by $a$.
+1. Divide **all** the coefficients of $P(x)$ by $a$.
 2. Apply Ruffini to that polynomial with the number $-\dfrac{b}{a}$, which is the root of the divisor.
-3. **The ratio** obtained is already correct.
-4. The **rest** obtained is $\dfrac{R}{a}$: i have to **multiply it by $a$** to get the real rest.
+3. The **quotient** obtained is already the correct one.
+4. The **remainder** obtained is $\dfrac{R}{a}$: you have to **multiply it by $a$** to get the true remainder.
 :::
 
 **Example 9.** Divide $P(x) = x^4 - 5x^2 - 2x - 1$ by $2x-5$.
 
-It is written $2x-5 = 2\left(x-\dfrac{5}{2}\right)$. The coefficients are divided into 2:
+We write $2x-5 = 2\left(x-\dfrac{5}{2}\right)$. We divide the coefficients by 2:
 
 $$
 \dfrac{P(x)}{2} = \dfrac{1}{2}x^4 - \dfrac{5}{2}x^2 - x - \dfrac{1}{2},
 $$
 
-ruffini is applied with $a = \dfrac{5}{2}$. Sale quotient
+and apply Ruffini with $a = \dfrac{5}{2}$. We get quotient
 
 $$
 C(x) = \dfrac{1}{2}x^3 + \dfrac{5}{4}x^2 + \dfrac{5}{8}x + \dfrac{9}{16}
 $$
 
-and rest $\dfrac{29}{32}$, which **is not** the rest of the requested division: it must be multiplied by 2, and the true rest is $\dfrac{29}{16}$.
+and remainder $\dfrac{29}{32}$, which is **not** the remainder of the requested division: it has to be multiplied by 2, and the true remainder is $\dfrac{29}{16}$.
 
 ::: {.callout-tip}
-## To decide if $ax-b$ is a factor, none of this is necessary
+## To decide whether $ax-b$ is a factor you need none of this
 
-If all you want to know is whether the division is accurate, apply the factor theorem to the root of the divisor: $ax-b$ divide $P(x)$ if and only if $P\left(\dfrac{b}{a}\right)=0$. In the example above, $P\left(\dfrac{5}{2}\right)=\dfrac{29}{16}\neq 0$, so it’s not, and you’ve saved the entire table.
+If all you want to know is whether the division is exact, apply the factor theorem to the root of the divisor: $ax-b$ divides $P(x)$ if and only if $P\left(\dfrac{b}{a}\right)=0$. In the previous example, $P\left(\dfrac{5}{2}\right)=\dfrac{29}{16}\neq 0$, so it does not, and you have saved yourself the whole table.
 :::
 
-### Applet · Ruffini with divider ax − b {.unnumbered}
+### Applet · Ruffini with divisor ax − b {.unnumbered}
 
-The applet accepts the complete divider, with its coefficient, and shows the four steps of the recipe, including the final correction of the rest.
+The applet accepts the full divisor, with its coefficient, and shows the four steps of the recipe, including the final correction of the remainder.
 
 ::: {#panel-ruffiniAxB .applet-panel data-applet-pol="ruffiniAxB"}
 :::
 
-Try $2x^2-3x+1$ divided by $2x-1$: there the rest comes out 0, and multiplying by 2 does not change anything. That detail explains why, **to factor**, the rest correction does not bother: zero multiplied by $a$ remains zero.
+Try $2x^2-3x+1$ divided by $2x-1$: there the remainder is 0, and multiplying by 2 changes nothing. That detail explains why, **for factorizing**, correcting the remainder is not a nuisance: zero multiplied by $a$ is still zero.
 
-## Sign Errors: The Heart of the Matter
+## Sign errors: the heart of the matter
 
 ::: {.callout-warning}
-## Divide by $x+3$ means $a = -3$
+## Dividing by $x+3$ means $a = -3$
 
-This is by far the most common error of the paragraph. The rule is written for dividers $x-a$, so:
+This is by far the most common mistake in this section. The rule is written for divisors $x-a$, so:
 
-| Splitter | It is written in the box | Root of the divider |
+| Divisor | Written in the box | Root of the divisor |
 |---|---|---|
 | $x-2$ | $2$ | $x=2$ |
 | $x+3$ | $-3$ | $x=-3$ |
 | $x-\dfrac{1}{2}$ | $\dfrac{1}{2}$ | $x=\dfrac{1}{2}$ |
 | $x+1$ | $-1$ | $x=-1$ |
 
-The safe way to decide it: **equals the divisor to zero and solves**. From $x+3=0$ comes $x=-3$, and that is the number that goes in the box.
+The safe way to decide: **set the divisor equal to zero and solve**. From $x+3=0$ you get $x=-3$, and that is the number that goes in the box.
 :::
 
 ::: {.callout-caution}
-## Critical Thinking: Why Does the Sign Reverse?
+## Critical thinking: why is the sign reversed?
 
-It is not a caprice of notation. In the long division, what you do with the divisor $x+3$ is **subtract** multiples of $x+3$; Ruffini substitutes those subtractions with additions, and for that you have to change the sign of the constant term. The number that appears in the box is not “the 3 of the divisor with the sign changed by custom”: it is the **root** of the divisor, the value of $x$ that annuls it, and therefore it is also the value where the remainder theorem evaluates the polynomial.
+It is not a whim of notation. In long division, what you do with the divisor $x+3$ is **subtract** multiples of $x+3$; Ruffini replaces those subtractions with additions, and for that the sign of the constant term has to be changed. The number that appears in the box is not “the 3 of the divisor with its sign changed out of habit”: it is the **root** of the divisor, the value of $x$ that makes it zero, and that is also why it is the value at which the remainder theorem evaluates the polynomial.
 :::
 
-Watch also the sign of the main coefficient (in $-x^4+2x^3+5x-4$ the first number that is lowered is $-1$) and do not change the role of the rows: the middle one comes out to multiply by $a$, the one below to add the column.
+Also watch the sign of the leading coefficient (in $-x^4+2x^3+5x-4$ the first number brought down is $-1$) and do not swap the roles of the rows: the middle one comes from multiplying by $a$, the bottom one from adding the column.
 
 ## Historical note
 
-The method is named after **Paolo Ruffini** (1765-1822), Italian mathematician and physician, who published it in the early 19th century while working on a much more ambitious problem: to show that the general equation of fifth degree cannot be solved by radicals. That effort, completed later by **Abel** and explained in depth by **Galois**, he closed a centuries-long search that had passed through **Tartaglia** and **Cardano** with the third and fourth degree equations.
+The method bears the name of **Paolo Ruffini** (1765–1822), an Italian mathematician and physician, who published it at the beginning of the 19th century while working on a much more ambitious problem: proving that the general quintic equation cannot be solved by radicals. That effort, later completed by **Abel** and explained in depth by **Galois**, closed a centuries-long search that had passed through **del Ferro**, **Tartaglia** and **Cardano** with the cubic equation and through **Ferrari** with the quartic.
 
-Interestingly, the calculus scheme we now call Ruffini's rule is also attributed to **William George Horner**, it was published in 1819 as a method for approximating roots of equations, and variants of the same procedure appear much earlier in medieval Chinese mathematics. That’s why many texts talk about “Ruffini-Horner method”: the table you use to factor and the algorithm that calculators use to evaluate polynomials are literally the same. Ruffini did not invent a school trick, but an efficient calculus tool born by trying to answer the most difficult algebra question of his time.
+Curiously, the calculation scheme we now call Ruffini’s rule is also attributed to **William George Horner**, who published it in 1819 as a method for approximating roots of equations, and variants of the same procedure appear much earlier in medieval Chinese mathematics. That is why many books speak of the “Ruffini–Horner method”: the table you use to factorize and the algorithm calculators use to evaluate polynomials are literally the same one. Ruffini did not invent a school trick, but an efficient calculation tool born from trying to answer the hardest algebra question of his time.
 
 ::: {.callout-tip}
-## Practice with the coach
+## Practice with the trainer
 
-When you master the table, train the entire factorization with the
-[Factoring coach, m.c.d. and m.c.m.](../../factorizacion_mcd_mcm.html):
-generates new polynomials, applies Ruffini, and corrects instantly.
+Once you have mastered the table, practice complete factorization with the
+[Factorization, GCD and LCM Trainer](../../factorizacion_mcd_mcm.html):
+it generates new polynomials, applies Ruffini and marks your answers instantly.
 :::
 
-## Frequent errors
+## Common mistakes
 
-1. **Write the term independent of the divisor instead of its opposite.** For $x+3$ it goes $-3$, not $3$. It equalizes the divisor to zero and resolves: that never fails.
-2. **Forgetting the zeros of the missing terms.**$x^4-1$ has five coefficients: $1,0,0,0,-1$.
-3. **Disorder the coefficients.** They have to go from higher to lower degree, without jumps. If the polynomial is given to you disorderly, order it first.
-4. **Use Ruffini with divisors of grade 2 or higher.** With $x^2-1$ you have to do the long division, or factor the divider and divide twice, between $x-1$ and between $x+1$.
-5. **Apply Ruffini with divisor $2x-3$ without correcting the rest.** The quotient goes well, but the rest obtained is half of the true one.
-6. **Read the row down wrong.** The last number is the remainder; the others are the coefficients of the quotient, whose degree is one less than that of the dividend.
-7. **To believe that if Ruffini does not find any roots, the polynomial has no roots.** It just means that it has no rational roots: $x^2-2$ it has two real irrational roots.
-8. **Confusing the remainder theorem with the factor theorem.** The first says how much the rest is worth; the second, when that rest is zero.
+1. **Writing the constant term of the divisor instead of its opposite.** For $x+3$ it is $-3$, not $3$. Set the divisor equal to zero and solve: that never fails.
+2. **Forgetting the zeros of the missing terms.** $x^4-1$ has five coefficients: $1,0,0,0,-1$.
+3. **Putting the coefficients out of order.** They must go from highest to lowest degree, without gaps. If the polynomial is given out of order, put it in order before anything else.
+4. **Using Ruffini with divisors of degree 2 or higher.** With $x^2-1$ you have to do long division, or else factorize the divisor and divide twice, by $x-1$ and by $x+1$.
+5. **Applying Ruffini with the divisor $2x-3$ without correcting the remainder.** The quotient comes out right, but the remainder obtained is half the true one.
+6. **Misreading the bottom row.** The last number is the remainder; the others are the coefficients of the quotient, whose degree is one less than that of the dividend.
+7. **Believing that if Ruffini finds no root, the polynomial has no roots.** It only means that it has no rational roots: $x^2-2$ has two irrational real roots.
+8. **Confusing the remainder theorem with the factor theorem.** The first says what the remainder is; the second, when that remainder is zero.
 
-## What you should know how to do
+## What you should be able to do
 
-- Recognize whether a divisor allows you to apply the Ruffini rule and decide which number goes in the box.
-- Divide with Ruffini a polynomial of any degree between $x-a$, including cases with gaps and fractional $a$, and correctly identify quotient and remainder.
+- Recognize whether a divisor allows Ruffini’s rule to be used and decide which number goes in the box.
+- Divide a polynomial of any degree by $x-a$ with Ruffini, including cases with gaps and with fractional $a$, and correctly identify the quotient and the remainder.
 - Write the identity $P(x) = (x-a)C(x)+R$ with the result obtained and use it to check the division.
-- Explain why the rule works, linking each column to a long division step and to the Horner scheme.
-- State and prove the remainder theorem, and use it to calculate undivided numerical remainders and values.
-- State the factor theorem and its reciprocal, and apply them to decide if $x-a$ is a factor of a polynomial.
-- Apply Ruffini several times in a row to break down a polynomial into grade 1 factors and recognize when the process stops.
-- Divide by $ax-b$ with the corresponding arrangement, correcting the rest at the end.
-- Detect and correct typical sign errors, and justify why the box number is the root of the divider.
+- Explain why the rule works, relating each column to a step of long division and to Horner’s scheme.
+- State and prove the remainder theorem, and use it to calculate remainders and values of polynomials without dividing.
+- State the factor theorem and its converse, and apply them to decide whether $x-a$ is a factor of a polynomial.
+- Apply Ruffini several times in a row to break a polynomial down into factors of degree 1, and recognize when the process stops.
+- Divide by $ax-b$ with the corresponding adjustment, correcting the remainder at the end.
+- Detect and correct the typical sign errors, and justify why the number in the box is the root of the divisor.

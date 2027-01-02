@@ -19,7 +19,7 @@
   'use strict';
 
   var S = window.POL;
-  if (!S) { console.error('polinomis mancada pol-applets.js'); return; }
+  if (!S) { console.error('[polinomis] falta pol-applets.js'); return; }
   var R = S.registry;
   var K = S.K, KD = S.KD, T = S.pTex, COL = S.COL, Frac = S.Frac;
 
@@ -123,7 +123,7 @@
       sal.push({
         nombre: 'Polinomi biquadrat',
         izqTex: T(S.pDe([p[0], p[2], p[4]])).replace(/x\^\{2\}/g, 'z^{2}').replace(/([^\^])x/g, '$1z'),
-        comenta: 'Només apareixen potències parells: amb el canvi $z = x^{2}$ es converteix en un polinomi de segon grau a $z$.'
+        comenta: 'Només apareixen potències parelles: amb el canvi $z = x^{2}$ es converteix en un polinomi de segon grau en $z$.'
       });
     }
     return sal;
@@ -165,11 +165,13 @@
     return '\\dfrac{' + S.factorizaTexPol(fn) + '}{' + S.factorizaTexPol(fd) + '}';
   }
 
+  function enMayuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
   /* Lista de restricciones del dominio en TeX */
   function restrTex(lista) {
     if (!lista.length) return 'cap valor real anul·la el denominador: el domini és tot $\\mathbb{R}$.';
-    return 'cal excloure ' + lista.map(function (r) {
-      return K('x \\neq ' + r.tex(true));
+    return 'cal excloure ' + lista.slice().sort(function (a, b) { return a.val() - b.val(); }).map(function (r) {
+      return K('x = ' + r.tex(true));
     }).join(', ') + '.';
   }
 
@@ -179,23 +181,23 @@
   R.factorizaGuia = function (node) {
     S.shell(node, 'Factorització pas a pas',
       'Escriu el polinomi amb <code>^</code> per als exponents i sense espais: <code>2x^3-5x+1</code>. ' +
-      'També admet productes i potències com <code>2x(x-1)^2</code>. La miniaplicació aplica l\'estratègia completa ' +
+      'També admet productes i potències com <code>2x(x-1)^2</code>. L\'applet aplica l\'estratègia completa ' +
       '(factor comú, identitats notables, equació de segon grau i Ruffini amb el criteri de l\'arrel racional) ' +
       'i comprova al final que el producte dels factors retorna el polinomi de partida.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^3-4x^2+5x-2', ancho: '24rem' },
       {
         id: 'modo', type: 'select', label: 'Forma dels factors', value: 'normal',
-        options: [{ value: 'normal', label: 'amb arrels fraccionàries' }, { value: 'entera', label: 'amb coeficients sencers' }]
+        options: [{ value: 'normal', label: 'amb arrels fraccionàries' }, { value: 'entera', label: 'amb coeficients enters' }]
       },
       {
         type: 'presets', list: [
           { label: 'x³−4x²+5x−2', title: 'Arrel doble x = 1', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; } },
           { label: '3x³−12x', title: 'Factor comú i suma per diferència', apply: function (c) { c.p.value = '3x^3-12x'; } },
           { label: 'x⁴−16', title: 'Diferència de quadrats dues vegades', apply: function (c) { c.p.value = 'x^4-16'; } },
-          { label: '2x²+5x−3', title: 'Trinomi amb arrel fraccionaria', apply: function (c) { c.p.value = '2x^2+5x-3'; c.modo.value = 'entera'; } },
+          { label: '2x²+5x−3', title: 'Trinomi amb arrel fraccionària', apply: function (c) { c.p.value = '2x^2+5x-3'; c.modo.value = 'entera'; } },
           { label: 'x⁴−5x²+4', title: 'Biquadrat', apply: function (c) { c.p.value = 'x^4-5x^2+4'; } },
           { label: 'x³+x²+x+1', title: 'Queda un factor irreductible', apply: function (c) { c.p.value = 'x^3+x^2+x+1'; } },
-          { label: 'x⁵−x⁴−2x³', title: 'Factor xk', apply: function (c) { c.p.value = 'x^5-x^4-2x^3'; } }
+          { label: 'x⁵−x⁴−2x³', title: 'Factor xᵏ', apply: function (c) { c.p.value = 'x^5-x^4-2x^3'; } }
         ]
       }],
       seguro(function (v) {
@@ -213,9 +215,9 @@
           var piezas = [];
           if (!(F.k.n === 1n && F.k.d === 1n)) piezas.push('el factor numèric ' + K(F.k.tex(true)));
           if (F.xk) piezas.push('el factor ' + K(S.potTex('x', F.xk)) + ' (el terme independent és 0)');
-          t1 = 'Saquem factor comú: ' + piezas.join(' i ') + '.';
+          t1 = 'Traiem factor comú: ' + piezas.join(' i ') + '.';
         } else {
-          t1 = 'No hi ha factor comú: el coeficient principal ja és sencer i el terme independent no és 0.';
+          t1 = 'No hi ha factor comú: els coeficients no tenen divisors comuns (diferents d\'1) i el terme independent no és 0.';
         }
         h += S.paso(n, t1);
 
@@ -223,7 +225,7 @@
         n++;
         var nots = notablesDe(p);
         h += S.paso(n, nots.length
-          ? 'Reconeixen una identitat notable: <b>' + nots[0].nombre + '</b>, ' + KD(T(p) + ' = ' + nots[0].izqTex) +
+          ? 'Reconeixes una identitat notable: <b>' + nots[0].nombre + '</b>, ' + KD(T(p) + ' = ' + nots[0].izqTex) +
           nots[0].comenta
           : 'Cap identitat notable encaixa directament amb aquest polinomi, així que seguim amb les arrels.');
 
@@ -239,24 +241,27 @@
         var ch = cadenaRuffini(p, F);
         ch.pasos.forEach(function (pa) {
           n++;
-          h += S.paso(n, 'Com a ' + K('P\\left(' + pa.raiz.tex(true) + '\\right) = 0') + ', el binomi ' +
+          h += S.paso(n, 'Com que ' + K('P\\left(' + pa.raiz.tex(true) + '\\right) = 0') + ', el binomi ' +
             K(S.factorLinTex(pa.raiz)) + ' divideix al polinomi. Dividim per Ruffini:' +
-            S.ruffiniHTML(pa.dividendo, pa.raiz, { cap: 'La resta és 0, així que la divisió és exacta i el quocient és ' + K(T(pa.cociente)) + '.' }));
+            S.ruffiniHTML(pa.dividendo, pa.raiz, { cap: 'El residu és 0, així que la divisió és exacta i el quocient és ' + K(T(pa.cociente)) + '.' }));
         });
 
         /* paso 5 · lo que queda */
         n++;
-        if (F.cuads.length) {
+        if (F.cuads.length > 1 || (F.cuads.length && F.cuads[0].mult > 1)) {
+          h += S.paso(n, 'Queda un factor de grau 4 sense arrels racionals, però és biquadrat: amb el canvi $z=x^{2}$ es descompon en ' +
+            K(F.cuads.map(function (C) { return S.potTex('(' + T(C.poly) + ')', C.mult); }).join('')) + '.');
+        } else if (F.cuads.length) {
           var q = F.cuads[0].poly;
           if (S.pGrado(q) === 2) {
             var D = discri(q);
             h += S.paso(n, 'Queda el factor de segon grau ' + K(T(q)) + '. El seu discriminant val ' +
               K('\\Delta = b^{2}-4ac = ' + D.tex(true)) + ', que és ' + (D.val() < 0 ? 'negatiu' : 'no negatiu') + ': ' +
               (D.val() < 0
-                ? 'no té arrels reals, després és <b>irreductible</b> i es deixa tal qual.'
+                ? 'no té arrels reals, per tant és <b>irreductible</b> i es deixa tal qual.'
                 : 'les seves arrels no són racionals, així que sobre els racionals el factor es deixa sense descompondre.'));
           } else {
-            h += S.paso(n, 'Queda el factor ' + K(T(q)) + 'que ja no té arrels racionals: ' +
+            h += S.paso(n, 'Queda el factor ' + K(T(q)) + ', que ja no té arrels racionals: ' +
               'amb les eines del curs es deixa sense descompondre.');
           }
         } else {
@@ -276,7 +281,7 @@
           filas.push([K(S.factorLinTex(L.raiz)), String(L.mult), K('x = ' + L.raiz.tex(true))]);
         });
         F.cuads.forEach(function (C) { filas.push([K('(' + T(C.poly) + ')'), String(C.mult), 'sense arrel racional']); });
-        if (filas.length) h += S.tabla(['Factor', 'Multiplicitat', 'Arrel associat'], filas);
+        if (filas.length) h += S.tabla(['Factor', 'Multiplicitat', 'Arrel associada'], filas);
         return h;
       }));
   };
@@ -287,7 +292,7 @@
   R.detectaNotable = function (node) {
     S.shell(node, 'Detector d\'identitats notables',
       'Escriu un polinomi desenvolupat, amb <code>^</code> per als exponents: <code>4x^2+12x+9</code>. ' +
-      'L\'applet comprova si és el desenvolupament d\'un quadrat, d\'una galleda, d\'una suma per diferència ' +
+      'L\'applet comprova si és el desenvolupament d\'un quadrat, d\'un cub o d\'una suma per diferència ' +
       'o si és biquadrat, i verifica la igualtat multiplicant.',
       [{ id: 'p', type: 'text', label: 'Polinomi', value: '4x^2+12x+9', ancho: '24rem' },
       {
@@ -333,7 +338,7 @@
   R.factorComun = function (node) {
     S.shell(node, 'Factor comú guiat',
       'Escriu el polinomi amb <code>^</code> per als exponents: <code>12x^3-16x^2+4x</code>. ' +
-      'L\'applet cerca el major factor comú (nombre i potència de $x$), el treu i comprova el resultat ' +
+      'L\'applet cerca el factor comú més gran (nombre i potència de $x$), el treu i comprova el resultat ' +
       'multiplicant de nou.',
       [{ id: 'p', type: 'text', label: 'Polinomi', value: '12x^3-16x^2+4x', ancho: '24rem' },
       {
@@ -371,13 +376,13 @@
           return h;
         }
         h += S.paso(1, 'Màxim comú divisor dels coeficients (amb el signe del terme principal): ' + K(k.tex(true)) + '.');
-        h += S.paso(2, m ? 'Menor exponent de $x$ present en tots els termes: ' + K(String(m)) +
-          ', després es pot treure ' + K(S.potTex('x', m)) + '.'
+        h += S.paso(2, m ? 'Exponent més petit de $x$ present en tots els termes: ' + K(String(m)) +
+          ', per tant es pot treure ' + K(S.potTex('x', m)) + '.'
           : 'El terme independent no és zero, així que no es pot treure cap potència de $x$.');
         h += S.paso(3, 'Es divideix cada terme entre el factor comú ' + K(T(comun)) + '.');
         h += S.expr('Resultat', T(p) + ' = ' + S.pTexPar(comun) + '\\left(' + T(resto) + '\\right)');
         var ok = S.pIgual(S.pMult(comun, resto), p);
-        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'comprobado' : 'revisa', ok ? 'si' : 'no') +
+        h += '<div class="' + (ok ? 'ap-ok' : 'ap-ko') + '">' + S.badge(ok ? 'comprovat' : 'revisa', ok ? 'si' : 'no') +
           ' En desfer el parèntesi es recupera ' + K(T(S.pMult(comun, resto))) + '.</div>';
         return h;
       }));
@@ -390,17 +395,17 @@
     S.shell(node, 'm.c.d. i m.c.m. de dos polinomis',
       'Escriu els dos polinomis amb <code>^</code> per als exponents, per exemple <code>x^2-1</code> i ' +
       '<code>x^2+2x+1</code>. L\'applet els factoritza i col·loca en una taula els factors comuns i no comuns ' +
-      'amb els seus exponents: el m.c.d. presa els comuns al menor exponent i el m.c.m. tots al major.',
+      'amb els seus exponents: el m.c.d. pren els comuns amb l\'exponent més petit i el m.c.m., tots amb l\'exponent més gran.',
       [{ id: 'a', type: 'text', label: 'Polinomi P(x)', value: 'x^3-3x+2', ancho: '20rem' },
       { id: 'b', type: 'text', label: 'Polinomi Q(x)', value: '2x^2-2', ancho: '20rem' },
       {
         type: 'presets', list: [
-          { label: 'x³−3x+2 y 2x²−2', title: 'Factor repetit', apply: function (c) { c.a.value = 'x^3-3x+2'; c.b.value = '2x^2-2'; } },
-          { label: 'x²−1 y x²+2x+1', title: 'Comparteixen (x+1)', apply: function (c) { c.a.value = 'x^2-1'; c.b.value = 'x^2+2x+1'; } },
-          { label: 'x³+x² y x³+2x²+x', title: 'Factor x comú', apply: function (c) { c.a.value = 'x^3+x^2'; c.b.value = 'x^3+2x^2+x'; } },
-          { label: 'x³+2x²+2x+1 y x³−1', title: 'Comparteixen un irreductible', apply: function (c) { c.a.value = 'x^3+2x^2+2x+1'; c.b.value = 'x^3-1'; } },
-          { label: 'x²−4x+4 y x³−4x', title: 'Multiplicitats diferents', apply: function (c) { c.a.value = 'x^2-4x+4'; c.b.value = 'x^3-4x'; } },
-          { label: 'x²+x+1 y x−2', title: 'Cosins entre si', apply: function (c) { c.a.value = 'x^2+x+1'; c.b.value = 'x-2'; } }
+          { label: 'x³−3x+2 i 2x²−2', title: 'Factor repetit', apply: function (c) { c.a.value = 'x^3-3x+2'; c.b.value = '2x^2-2'; } },
+          { label: 'x²−1 i x²+2x+1', title: 'Comparteixen (x+1)', apply: function (c) { c.a.value = 'x^2-1'; c.b.value = 'x^2+2x+1'; } },
+          { label: 'x³+x² i x³+2x²+x', title: 'Factor x comú', apply: function (c) { c.a.value = 'x^3+x^2'; c.b.value = 'x^3+2x^2+x'; } },
+          { label: 'x³+2x²+2x+1 i x³−1', title: 'Comparteixen un irreductible', apply: function (c) { c.a.value = 'x^3+2x^2+2x+1'; c.b.value = 'x^3-1'; } },
+          { label: 'x²−4x+4 i x³−4x', title: 'Multiplicitats diferents', apply: function (c) { c.a.value = 'x^2-4x+4'; c.b.value = 'x^3-4x'; } },
+          { label: 'x²+x+1 i x−2', title: 'Primers entre si', apply: function (c) { c.a.value = 'x^2+x+1'; c.b.value = 'x-2'; } }
         ]
       }],
       seguro(function (v) {
@@ -456,7 +461,7 @@
   R.signoFactorizado = function (node) {
     S.shell(node, 'Signe d\'un polinomi factoritzat',
       'Escriu el polinomi, per exemple <code>x^3-4x^2+5x-2</code> o <code>(x+2)(x-1)^2</code>. ' +
-      'L\'applet ho factoritza, marca les arrels reals sobre la recta i acoloreix cada interval segons el signe ' +
+      'L\'applet el factoritza, marca les arrels reals sobre la recta i acoloreix cada interval segons el signe ' +
       'del producte dels factors: verd si $P(x)>0$ i vermell si $P(x)<0$.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^3-x', ancho: '24rem' },
       {
@@ -472,23 +477,13 @@
       seguro(function (v) {
         var p = P(v.p, 'el polinomi P(x)');
         if (S.pEsCero(p) || S.pGrado(p) === 0)
-          return '<div class="mx-info">Escriu un polinomi de grau 1 o major: una constant té el mateix signe en tota la recta.</div>';
+          return '<div class="mx-info">Escriu un polinomi de grau 1 o superior: una constant té el mateix signe en tota la recta.</div>';
         var F = S.factorizaPol(p);
-        var pendiente = false;
-        F.cuads.forEach(function (C) { if (S.pGrado(C.poly) > 2) pendiente = true; });
-        var raices = [];
-        if (F.xk) raices.push({ x: 0, tex: '0', mult: F.xk });
-        F.lineales.forEach(function (L) { raices.push({ x: L.raiz.val(), tex: L.raiz.tex(true), mult: L.mult }); });
-        F.cuads.forEach(function (C) {
-          if (S.pGrado(C.poly) === 2) raicesCuad(C.poly).forEach(function (r) {
-            raices.push({ x: r, tex: S.kf(r, 3), mult: 1, aprox: true });
-          });
+        var raices = S.raicesDe(p).map(function (r) {
+          return { x: r.val(), tex: r.tex(true), mult: S.multiplicidad(p, r.val()) };
         });
-        raices.sort(function (a, b) { return a.x - b.x; });
 
         var h = S.expr('Factorització', T(p) + ' = ' + S.factorizaTexPol(F));
-        if (pendiente) h += '<div class="mx-info">Queda un factor de grau major que 2 sense arrels racionals: ' +
-          'l\'estudi del signe que segueix només té en compte les arrels que la miniaplicació sap calcular.</div>';
 
         var min, max;
         if (!raices.length) { min = -3; max = 3; }
@@ -506,7 +501,7 @@
           var pos = val > 0;
           tramos.push({ a: a, b: b, col: pos ? 'rgba(46,125,50,.26)' : 'rgba(198,40,40,.24)', alto: 22 });
           filas.push([
-            K('\\left(' + (i === 0 ? '-\\infty' : S.kf(a, 3)) + ',\\; ' + (i === cortes.length - 2 ? '+\\infty' : S.kf(b, 3)) + '\\right)'),
+            K('\\left(' + (i === 0 ? '-\\infty' : raices[i - 1].tex) + ',\\; ' + (i === cortes.length - 2 ? '+\\infty' : raices[i].tex) + '\\right)'),
             K('P\\left(' + S.kf(med, 2) + '\\right) = ' + S.kf(val, 3)),
             pos ? S.badge('P(x) > 0', 'si') : S.badge('P(x) < 0', 'no')
           ]);
@@ -517,15 +512,15 @@
           dec: 0,
           titulo: 'Signe de P(x) sobre la recta real',
           tramos: tramos,
-          puntos: raices.map(function (r) { return { x: r.x, tex: 'x = ' + (r.aprox ? r.tex : r.tex), hueco: false, col: COL.azulOsc }; }),
-          label: 'Recta real amb les arrels i signe de cada interval',
+          puntos: raices.map(function (r) { return { x: r.x, tex: 'x = ' + r.tex, hueco: false, col: COL.azulOsc }; }),
+          label: 'Recta real amb les arrels i el signe de cada interval',
           cap: 'Verd: el polinomi és positiu. Vermell: és negatiu. Els punts blaus són les arrels, on val 0.'
         });
         h += S.leyenda([['rgba(46,125,50,.6)', 'intervals on $P(x)>0$'], ['rgba(198,40,40,.6)', 'intervals on $P(x)<0$']]);
         h += S.tabla(['Interval', 'Valor de prova', 'Signe'], filas);
         var multiples = raices.filter(function (r) { return r.mult > 1; });
         h += '<p class="ap-note">' + (multiples.length
-          ? 'Les arrels de multiplicitat parell no canvien el signe (aquí ' +
+          ? 'Les arrels de multiplicitat parella no canvien el signe (aquí ' +
           multiples.map(function (r) { return K('x = ' + r.tex) + ' amb multiplicitat ' + r.mult; }).join(', ') +
           '): el polinomi toca l\'eix i torna pel mateix costat.'
           : 'Totes les arrels són simples, així que el signe canvia en passar per cadascuna d\'elles.') + '</p>';
@@ -537,15 +532,15 @@
      6 · ECUACIONES POLINÓMICAS POR FACTORIZACIÓN   (clave ecuFactoriza)
      ================================================================== */
   R.ecuFactoriza = function (node) {
-    S.shell(node, 'Resol les equacions per factorització',
+    S.shell(node, 'Resoldre equacions per factorització',
       'Escriu el polinomi del membre esquerre de l\'equació $P(x)=0$, per exemple <code>x^3-4x^2+x+6</code>. ' +
       'L\'applet factoritza, aplica la propietat del producte nul i comprova cada solució substituint.',
       [{ id: 'p', type: 'text', label: 'P(x) en P(x) = 0', value: 'x^3-4x^2+x+6', ancho: '24rem' },
       {
         type: 'presets', list: [
-          { label: 'x³−4x²+x+6 = 0', title: 'Tres solucions senceres', apply: function (c) { c.p.value = 'x^3-4x^2+x+6'; } },
+          { label: 'x³−4x²+x+6 = 0', title: 'Tres solucions enteres', apply: function (c) { c.p.value = 'x^3-4x^2+x+6'; } },
           { label: 'x⁴−5x²+4 = 0', title: 'Biquadrada', apply: function (c) { c.p.value = 'x^4-5x^2+4'; } },
-          { label: '2x³−3x²−2x+3 = 0', title: 'Amb solució fraccionaria', apply: function (c) { c.p.value = '2x^3-3x^2-2x+3'; } },
+          { label: '2x³−3x²−2x+3 = 0', title: 'Amb solució fraccionària', apply: function (c) { c.p.value = '2x^3-3x^2-2x+3'; } },
           { label: 'x³+x²+x+1 = 0', title: 'Només una solució real', apply: function (c) { c.p.value = 'x^3+x^2+x+1'; } },
           { label: 'x³−2x²−4x+8 = 0', title: 'Solució doble', apply: function (c) { c.p.value = 'x^3-2x^2-4x+8'; } },
           { label: 'x²−2 = 0', title: 'Solucions irracionals', apply: function (c) { c.p.value = 'x^2-2'; } }
@@ -559,9 +554,9 @@
         var h = S.expr('Equació', T(p) + ' = 0');
         h += S.paso(1, 'Es factoritza el polinomi: ' + KD(T(p) + ' = ' + S.factorizaTexPol(F)));
         h += S.paso(2, 'Propietat del producte nul: un producte és zero si i només si algun dels seus factors és zero. ' +
-          'Cada factor de grau 1 dóna una solució; el factor numèric mai s\'anul·la.');
+          'Cada factor de grau 1 dona una solució; el factor numèric mai no s\'anul·la.');
         var filas = [];
-        if (F.xk) filas.push([K('x^{' + F.xk + '} = 0'), K('x = 0'), String(F.xk)]);
+        if (F.xk) filas.push([K(S.potTex('x', F.xk) + ' = 0'), K('x = 0'), String(F.xk)]);
         F.lineales.forEach(function (L) {
           filas.push([K(S.factorLinTex(L.raiz) + ' = 0'), K('x = ' + L.raiz.tex(true)), String(L.mult)]);
         });
@@ -572,7 +567,7 @@
             else {
               var rr = raicesCuad(C.poly);
               filas.push([K(T(C.poly) + ' = 0'),
-              rr.map(function (r) { return K('x \\approx ' + S.kf(r, 4)); }).join(' i '), '—']);
+              rr.map(function (r) { return K('x \\approx ' + S.kf(r, 4)); }).join(' i '), String(C.mult)]);
             }
           } else {
             filas.push([K(T(C.poly) + ' = 0'), 'no es resol amb les tècniques del curs', '—']);
@@ -633,11 +628,13 @@
           : 'El m.c.d. de numerador i denominador és una constant: la fracció ja està simplificada al màxim.');
         h += S.expr('Fracció simplificada', Fx.tex() + ' = ' + res.frax.tex());
         var nuevas = S.raicesDe(res.frax.d);
-        h += '<div class="ap-card"><b>Domini.</b> La fracció inicial està definida excepte en ' +
-          (res.restricciones.length ? res.restricciones.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'cap punt') +
-          '. La fracció simplificada només perd sentit en ' +
-          (nuevas.length ? nuevas.map(function (r) { return K('x = ' + r.tex(true)); }).join(', ') : 'cap punt') +
-          ', però les dues expressions són iguals <b>només</b> on ambdues tenen sentit: els valors cancel·lats segueixen fora del domini.</div>';
+        var lista = function (rs) { return rs.map(function (r) { return K('x = ' + r.tex(true)); }).join(', '); };
+        h += '<div class="ap-card"><b>Domini.</b> ' + (!res.restricciones.length
+          ? 'Cap valor real no anul·la el denominador: les dues fraccions estan definides en tot $\\mathbb{R}$.'
+          : 'La fracció inicial no està definida en ' + lista(res.restricciones) + '. ' +
+            (nuevas.length ? 'La fracció simplificada només perd sentit en ' + lista(nuevas)
+              : 'La fracció simplificada té sentit en tot $\\mathbb{R}$') +
+            ', però les dues expressions són iguals <b>només</b> on ambdues tenen sentit: els valors cancel·lats segueixen fora del domini.') + '</div>';
         if (S.pGrado(res.frax.d) === 0) h += '<div class="mx-info">Després de simplificar el denominador és una constant: la fracció és en realitat un polinomi (excepte en els punts exclosos).</div>';
         return h;
       }));
@@ -647,16 +644,16 @@
      8 · TACHAR MAL FRENTE A SIMPLIFICAR BIEN   (clave tacharMal)
      ================================================================== */
   R.tacharMal = function (node) {
-    S.shell(node, 'Taxa mal enfront de simplificar bé',
+    S.shell(node, 'Ratllar malament i simplificar bé',
       'L\'error més freqüent amb fraccions algebraiques és ratllar <b>sumants</b> en lloc de <b>factors</b>. ' +
       'Escriu numerador i denominador (p. ex. <code>x^2+3</code> i <code>x+3</code>) i un valor de prova; ' +
-      'la miniaplicació fa el ratllat incorrecte, la simplificació correcta i compara els resultats numèrics.',
+      'l\'applet fa el ratllat incorrecte i la simplificació correcta, i compara els resultats numèrics.',
       [{ id: 'n', type: 'text', label: 'Numerador', value: 'x^2+3', ancho: '18rem' },
       { id: 'd', type: 'text', label: 'Denominador', value: 'x+3', ancho: '18rem' },
       { id: 'x0', type: 'number', label: 'Valor de prova x', value: 2, min: -20, max: 20 },
       {
         type: 'presets', list: [
-          { label: '(x²+3)/(x+3)', title: 'Tatxa 3 és un error', apply: function (c) { c.n.value = 'x^2+3'; c.d.value = 'x+3'; c.x0.value = 2; } },
+          { label: '(x²+3)/(x+3)', title: 'Ratllar el 3 és un error', apply: function (c) { c.n.value = 'x^2+3'; c.d.value = 'x+3'; c.x0.value = 2; } },
           { label: '(x²+2x)/(x²−4)', title: 'Aquí sí que hi ha factors comuns', apply: function (c) { c.n.value = 'x^2+2x'; c.d.value = 'x^2-4'; c.x0.value = 3; } },
           { label: '(2x+6)/(x+6)', title: 'El 6 no es pot ratllar', apply: function (c) { c.n.value = '2x+6'; c.d.value = 'x+6'; c.x0.value = 1; } },
           { label: '(x²−1)/(x−1)', title: 'Simplificació correcta', apply: function (c) { c.n.value = 'x^2-1'; c.d.value = 'x-1'; c.x0.value = 4; } },
@@ -688,10 +685,10 @@
           var termino = T(S.pMono(n[grado], grado));
           var malTex = S.pEsCero(d2) ? null : '\\dfrac{' + T(n2) + '}{' + T(d2) + '}';
           h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">El que NO es pot fer</span>' +
-            'Taxa la suma ' + K(termino) + ' a dalt i a baix: ' +
-            (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(el denominador s\'anul·laria)}')) +
+            'Ratllar el sumand ' + K(termino) + ' a dalt i a baix: ' +
+            (malTex ? KD(Fx.tex() + ' \\ne ' + malTex) : KD(Fx.tex() + ' \\ne \\text{(el denominador s\'anul}{\\cdot}\\text{laria)}')) +
             'Els sumands <b>no</b> es cancel·len. Només es cancel·len els factors d\'un producte, perquè cancel·lar és ' +
-            'dividir numerador i denominador entre el mateix polinomi, i una suma no es pot dividir terme a terme.</div>';
+            'dividir numerador i denominador entre el mateix polinomi, i en dividir una suma s\'han de dividir <b>tots</b> els termes, no esborrar-ne només un.</div>';
           var vn = S.pEvalNum(n, x0), vd = S.pEvalNum(d, x0);
           var filas = [];
           if (vd !== 0) {
@@ -708,7 +705,7 @@
           }
         }
         h += '<div class="ap-card ap-card-ok"><span class="ap-card-tit">El que sí que es pot fer</span>' +
-          'Factoritza i cancel·la factors comuns:' + KD(Fx.tex() + ' = ' + fraxFactTex(Fx) + ' = ' + res.frax.tex()) +
+          'Factoritzar i cancel·lar factors comuns:' + KD(Fx.tex() + ' = ' + fraxFactTex(Fx) + ' = ' + res.frax.tex()) +
           (res.simplificable
             ? 'El factor comú cancel·lat és ' + K(S.pTexPar(res.comun)) + '.'
             : 'Aquí numerador i denominador no tenen cap factor comú: la fracció ja estava simplificada, ' +
@@ -736,7 +733,7 @@
           { label: '(x+3)/(x²−1) + (2x−5)/(x+1)', title: 'El m.c.m. és x²−1', apply: function (c) { c.n1.value = 'x+3'; c.d1.value = 'x^2-1'; c.n2.value = '2x-5'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '1/(x−1) + 1/(x+1)', title: 'Denominadors primers entre si', apply: function (c) { c.n1.value = '1'; c.d1.value = 'x-1'; c.n2.value = '1'; c.d2.value = 'x+1'; c.op.value = '+'; } },
           { label: '(x²−4x+4)/(x²−4) − 6x/(x+2)', title: 'Resta amb factorització', apply: function (c) { c.n1.value = 'x^2-4x+4'; c.d1.value = 'x^2-4'; c.n2.value = '6x'; c.d2.value = 'x+2'; c.op.value = '-'; } },
-          { label: '(3x−2)/(x²+x) + 4/(x²+x−2)', title: 'm.c.m. amb tres factors', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2+x-2'; c.op.value = '+'; } },
+          { label: '(3x−2)/(x²+x) + 4/(x²−1)', title: 'm.c.m. amb tres factors', apply: function (c) { c.n1.value = '3x-2'; c.d1.value = 'x^2+x'; c.n2.value = '4'; c.d2.value = 'x^2-1'; c.op.value = '+'; } },
           { label: '2x/(x+1) − 3/x', title: 'Denominadors senzills', apply: function (c) { c.n1.value = '2x'; c.d1.value = 'x+1'; c.n2.value = '3'; c.d2.value = 'x'; c.op.value = '-'; } }
         ]
       }],
@@ -748,10 +745,10 @@
         var op = signo > 0 ? ' + ' : ' - ';
         var h = S.expr('Operació', A.tex() + op + B.tex());
         h += S.paso(1, 'Es factoritzen els denominadors:' +
-          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d)) + ' \\qquad ' +
-            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d))));
+          KD(T(A.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(A.d), 'x', 'entera') + ' \\qquad ' +
+            T(B.d) + ' = ' + S.factorizaTexPol(S.factorizaPol(B.d), 'x', 'entera')));
         h += S.paso(2, 'El denominador comú és el m.c.m. dels dos: ' +
-          KD('\\text{m.c.m.} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun)) + ' = ' + T(SU.comun)));
+          KD('\\text{m.c.m.} = ' + S.factorizaTexPol(S.factorizaPol(SU.comun), 'x', 'entera') + ' = ' + T(SU.comun)));
         h += S.paso(3, 'Cada fracció s\'amplia multiplicant a dalt i a baix pel que li falta: la primera per ' +
           K(S.pTexPar(SU.fa)) + ' i la segona per ' + K(S.pTexPar(SU.fb)) + '.' +
           KD('\\dfrac{' + T(SU.na) + '}{' + T(SU.comun) + '}' + op + '\\dfrac{' + T(SU.nb) + '}{' + T(SU.comun) + '}'));
@@ -792,7 +789,7 @@
           { label: '(x²−4)/(x+3) : (x−2)/(x+3)', title: 'Divisió senzilla', apply: function (c) { c.n1.value = 'x^2-4'; c.d1.value = 'x+3'; c.n2.value = 'x-2'; c.d2.value = 'x+3'; c.op.value = ':'; } },
           { label: '(x²+2x+1)/(x²−1) : (x+1)/x', title: 'Divisió amb factorització', apply: function (c) { c.n1.value = 'x^2+2x+1'; c.d1.value = 'x^2-1'; c.n2.value = 'x+1'; c.d2.value = 'x'; c.op.value = ':'; } },
           { label: '3x/(x−2) · (x²−4)/(9x²)', title: 'Coeficients numèrics', apply: function (c) { c.n1.value = '3x'; c.d1.value = 'x-2'; c.n2.value = 'x^2-4'; c.d2.value = '9x^2'; c.op.value = '*'; } },
-          { label: '1/(x+1) : 1/(x−1)', title: 'Només inversa', apply: function (c) { c.n1.value = '1'; c.d1.value = 'x+1'; c.n2.value = '1'; c.d2.value = 'x-1'; c.op.value = ':'; } }
+          { label: '1/(x+1) : 1/(x−1)', title: 'Només inverses', apply: function (c) { c.n1.value = '1'; c.d1.value = 'x+1'; c.n2.value = '1'; c.d2.value = 'x-1'; c.op.value = ':'; } }
         ]
       }],
       seguro(function (v) {
@@ -821,7 +818,7 @@
         var lista = {};
         S.raicesDe(A.d).concat(S.raicesDe(B.d)).forEach(function (r) { lista[r.txt()] = r; });
         if (divide) S.raicesDe(B.n).forEach(function (r) { lista[r.txt()] = r; });
-        h += '<div class="ap-card"><b>Domini.</b> ' + restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; })) +
+        h += '<div class="ap-card"><b>Domini.</b> ' + enMayuscula(restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; }))) +
           (divide ? ' En una divisió també cal excloure els valors que anul·len el <b>numerador</b> de la segona fracció, perquè aquest numerador passa al denominador.' : '') +
           '</div>';
         return h;
@@ -844,7 +841,7 @@
       { id: 'f', type: 'text', label: 'F', value: 'x^2+x', ancho: '9rem' },
       {
         type: 'presets', list: [
-          { label: '(1/x + 1/(x+1)) : (1/(x²+x))', title: 'Se simplifica del tot', apply: function (c) { c.a.value = '1'; c.b.value = 'x'; c.c.value = '1'; c.d.value = 'x+1'; c.e.value = '1'; c.f.value = 'x^2+x'; } },
+          { label: '(1/x + 1/(x+1)) : (1/(x²+x))', title: 'Es simplifica del tot', apply: function (c) { c.a.value = '1'; c.b.value = 'x'; c.c.value = '1'; c.d.value = 'x+1'; c.e.value = '1'; c.f.value = 'x^2+x'; } },
           { label: '(1 + 1/x) : (1 − 1/x)', title: 'La forma més habitual', apply: function (c) { c.a.value = '1'; c.b.value = '1'; c.c.value = '1'; c.d.value = 'x'; c.e.value = 'x-1'; c.f.value = 'x'; } },
           { label: '(x/(x−1) + 1/(x+1)) : (x/(x²−1))', title: 'Denominadors factorizables', apply: function (c) { c.a.value = 'x'; c.b.value = 'x-1'; c.c.value = '1'; c.d.value = 'x+1'; c.e.value = 'x'; c.f.value = 'x^2-1'; } },
           { label: '(2/x + 3/x²) : (1/x²)', title: 'Mateix denominador a dalt', apply: function (c) { c.a.value = '2'; c.b.value = 'x'; c.c.value = '3'; c.d.value = 'x^2'; c.e.value = '1'; c.f.value = 'x^2'; } }
@@ -854,7 +851,7 @@
         var A = new S.Frax(P(v.a, 'el polinomi A'), P(v.b, 'el polinomi B'));
         var B2 = new S.Frax(P(v.c, 'el polinomi C'), P(v.d, 'el polinomi D'));
         var C2 = new S.Frax(P(v.e, 'el polinomi E'), P(v.f, 'el polinomi F'));
-        if (S.pEsCero(C2.n)) return '<div class="mx-info">El pis de baix no pot ser zero: escriu un numerador I diferent del polinomi nul.</div>';
+        if (S.pEsCero(C2.n)) return '<div class="mx-info">El pis de baix no pot ser zero: escriu un numerador E diferent del polinomi nul.</div>';
         var arriba = S.fraxSuma(A, B2, 1);
         var h = S.expr('Fracció complexa',
           '\\dfrac{\\;' + A.tex() + ' + ' + B2.tex() + '\\;}{\\;' + C2.tex() + '\\;}');
@@ -871,10 +868,10 @@
         [A.d, B2.d, C2.d, C2.n, arriba.comun].forEach(function (p2) {
           S.raicesDe(p2).forEach(function (r) { lista[r.txt()] = r; });
         });
-        h += '<div class="ap-card"><b>Domini.</b> ' + restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; })) +
+        h += '<div class="ap-card"><b>Domini.</b> ' + enMayuscula(restrTex(Object.keys(lista).map(function (k2) { return lista[k2]; }))) +
           ' En una fracció de dos pisos cal vigilar els denominadors dels tres nivells, inclòs el numerador ' +
           'del pis de baix, que acaba sota de tot.</div>';
-        h += '<p class="ap-note">Truc: també podeu multiplicar numerador i denominador de la fracció gran pel ' +
+        h += '<p class="ap-note">Truc: també pots multiplicar numerador i denominador de la fracció gran pel ' +
           'm.c.m. de tots els denominadors petits; desapareixen de cop els dos pisos.</p>';
         return h;
       }));
@@ -883,6 +880,21 @@
   /* ==================================================================
      12 · ENTRENADOR DE FACTORIZACIÓN   (clave entrenaFactoriza)
      ================================================================== */
+  /* ¿La respuesta está escrita como producto de factores de grado 1?
+     (solo se llama después de que S.parsePol haya entendido la expresión) */
+  function estaFactorizada(txt) {
+    var t = String(txt).toLowerCase().replace(/\s+/g, '').replace(/[−–—]/g, '-')
+      .replace(/[\[{]/g, '(').replace(/[\]}]/g, ')');
+    var nivel = 0, grupos = [], ini = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i);
+      if (c === '(') { if (nivel === 0) ini = i; nivel++; }
+      else if (c === ')') { nivel--; if (nivel === 0) grupos.push(t.slice(ini + 1, i)); }
+      else if (nivel === 0 && i > 0 && (c === '+' || c === '-') && t.charAt(i - 1) !== '*') return false;
+    }
+    return grupos.every(function (g) { return S.pGrado(S.parsePol(g, 'x', 'un factor')) <= 1; });
+  }
+
   R.entrenaFactoriza = function (node) {
     var est = { ej: null, nivel: null };
     function ale(n) { return Math.floor(Math.random() * n); }
@@ -923,15 +935,15 @@
     S.shell(node, 'Entrenador de factorització',
       'Tria el nivell, factoritza el polinomi que apareix i escriu la resposta com a producte: ' +
       '<code>(x-1)(x+2)</code>, <code>2(x-1)^2(x+3)</code> o <code>(2x-1)(x+1)</code>. ' +
-      'L\'applet multiplica el vostre producte i el compara amb el polinomi original, així que qualsevol escriptura ' +
-      'equivalent s\'accepta. El botó «Altre polinomi» genera un de nou.',
+      'L\'applet multiplica el teu producte i el compara amb el polinomi original, així que s\'accepta qualsevol factorització ' +
+      'equivalent en factors de grau 1. El botó «Un altre polinomi» en genera un de nou.',
       [{
         id: 'nivel', type: 'select', label: 'Nivell', value: 'medio',
-        options: [{ value: 'basico', label: 'bàsic (grau 2)' }, { value: 'medio', label: 'mitjà (grau 3, arrels senceres)' },
+        options: [{ value: 'basico', label: 'bàsic (grau 2)' }, { value: 'medio', label: 'mitjà (grau 3, arrels enteres)' },
         { value: 'avanzado', label: 'avançat (grau 4, arrel fraccionària)' }]
       },
-      { id: 'resp', type: 'text', label: 'El vostre factorització', value: '', ancho: '20rem', place: 'per exemple (x-1)(x+2)' },
-      { id: 'ver', type: 'check', label: 'Visualitza la solució', value: false },
+      { id: 'resp', type: 'text', label: 'La teva factorització', value: '', ancho: '20rem', place: 'per exemple (x-1)(x+2)' },
+      { id: 'ver', type: 'check', label: 'Mostra la solució', value: false },
       {
         type: 'button', id: 'otro', label: 'Un altre polinomi', click: function (ctl) {
           est.ej = null;
@@ -958,15 +970,17 @@
           try { dado = S.parsePol(txt, 'x', 'la teva factorització'); }
           catch (x) { msg = x.message; }
           if (!dado) h += '<div class="ap-ko">No entenc la resposta. ' + S.esc(msg) + '</div>';
-          else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correcto', 'si') +
-            ' En multiplicar el vostre producte surt exactament ' + K(T(e.p)) + '.</div>';
+          else if (S.pIgual(dado, e.p) && !estaFactorizada(txt)) h += '<div class="ap-ko">' + S.badge('gairebé', 'info') +
+            ' La teva expressió val el mateix que el polinomi, però encara no està factoritzada del tot: escriu-la com a producte de factors de grau 1, com <code>(x-1)(x+2)</code>. Pista: ' + e.pista + '</div>';
+          else if (S.pIgual(dado, e.p)) h += '<div class="ap-ok">' + S.badge('correcte', 'si') +
+            ' En multiplicar el teu producte surt exactament ' + K(T(e.p)) + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('encara no', 'no') + ' El teu producte val ' + K(T(dado)) +
             ', i hauria de valer ' + K(T(e.p)) + '. Pista: ' + e.pista + '</div>';
         } else {
           h += '<div class="mx-info">Pista: ' + e.pista + '</div>';
         }
         if (v.ver === true || v.ver === 'true') h += S.expr('Solució', e.solTex);
-        else h += '<div class="mx-info">Marca «Visualitza la solució» només quan ho hàgiu intentat: l\'aprenentatge està en l\'intent.</div>';
+        else h += '<div class="mx-info">Marca «Mostra la solució» només quan ho hagis intentat: l\'aprenentatge està en l\'intent.</div>';
         return h;
       }));
   };
@@ -1012,7 +1026,7 @@
     }
 
     S.shell(node, 'Entrenador de fraccions algebraiques',
-      'Tria el nivell, resol l\'exercici i escriu el vostre resultat en dues caselles: numerador i denominador, ' +
+      'Tria el nivell, resol l\'exercici i escriu el teu resultat en dues caselles: numerador i denominador, ' +
       'per exemple <code>x-1</code> i <code>x+2</code>. L\'applet comprova l\'equivalència amb productes creuats, ' +
       'així que s\'accepta qualsevol fracció equivalent (per exemple $\\frac{2x-2}{2x+4}$).',
       [{
@@ -1020,9 +1034,9 @@
         options: [{ value: 'basico', label: 'bàsic (simplificar)' }, { value: 'medio', label: 'mitjà (sumar)' },
         { value: 'avanzado', label: 'avançat (dividir)' }]
       },
-      { id: 'rn', type: 'text', label: 'Numerador de la vostra resposta', value: '', ancho: '14rem', place: 'x-1' },
-      { id: 'rd', type: 'text', label: 'Denominador de la vostra resposta', value: '', ancho: '14rem', place: 'x+2' },
-      { id: 'ver', type: 'check', label: 'Visualitza la solució', value: false },
+      { id: 'rn', type: 'text', label: 'Numerador de la teva resposta', value: '', ancho: '14rem', place: 'x-1' },
+      { id: 'rd', type: 'text', label: 'Denominador de la teva resposta', value: '', ancho: '14rem', place: 'x+2' },
+      { id: 'ver', type: 'check', label: 'Mostra la solució', value: false },
       {
         type: 'button', id: 'otro', label: 'Un altre exercici', click: function (ctl) {
           est.ej = null;
@@ -1051,9 +1065,12 @@
           catch (x) { msg = x.message; }
           if (!n2 || !d2) h += '<div class="ap-ko">No entenc la resposta. ' + S.esc(msg) + '</div>';
           else if (S.pEsCero(d2)) h += '<div class="ap-ko">El denominador d\'una fracció algebraica no pot ser 0.</div>';
+          else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)) && S.fraxSimplifica(new S.Frax(n2, d2)).simplificable)
+            h += '<div class="ap-ko">' + S.badge('gairebé', 'info') +
+              ' La teva fracció és equivalent, però encara es pot simplificar: numerador i denominador tenen un factor comú. Pista: ' + e.pista + '</div>';
           else if (S.pIgual(S.pMult(n2, e.sol.d), S.pMult(d2, e.sol.n)))
-            h += '<div class="ap-ok">' + S.badge('correcto', 'si') + ' La teva fracció és equivalent a l\'esperada: ' +
-              K(T(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + T(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
+            h += '<div class="ap-ok">' + S.badge('correcte', 'si') + ' La teva fracció és equivalent a l\'esperada: ' +
+              K(S.pTexPar(n2) + ' \\cdot \\left(' + T(e.sol.d) + '\\right) = ' + S.pTexPar(d2) + ' \\cdot \\left(' + T(e.sol.n) + '\\right)') + '.</div>';
           else h += '<div class="ap-ko">' + S.badge('encara no', 'no') +
             ' Els productes creuats no coincideixen. Pista: ' + e.pista + '</div>';
         } else {

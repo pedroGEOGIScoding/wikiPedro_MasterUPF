@@ -15,13 +15,13 @@
 (function () {
   'use strict';
   var S = window.EQ;
-  if (!S) { console.error('[eq-applets-c.js without kernel]'); return; }
+  if (!S) { console.error('[equations] eq-applets-c.js without core'); return; }
   var R = S.registry, K = S.K, KD = S.KD, F = S.Frac;
   /* Red de seguridad: el armazón anota los avisos en window.RE.log. */
   if (!window.RE) window.RE = { log: [] };
 
   var COL = S.COL, Conj = S.Conj, RELS = S.RELS, PI = Math.PI;
-  var TXT = { sen: '\\operatorname{sen}', cos: '\\cos', tg: '\\operatorname{tg}' };
+  var TXT = { sen: '\\operatorname{sin}', cos: '\\cos', tg: '\\operatorname{tan}' };
   var FUN = { sen: Math.sin, cos: Math.cos, tg: Math.tan };
 
   /* ==================================================================
@@ -63,13 +63,18 @@
     if (max - min < 2) { var c0 = (min + max) / 2; min = c0 - 2.5; max = c0 + 2.5; }
     var pad = (max - min) * 0.28 + 0.5;
     min = Math.floor(min - pad); max = Math.ceil(max + pad);
-    var W = 1000, alto = 98, top = opts.titulo ? 52 : 22;
+    var W = S.anchoLienzo(1000), alto = 98, top = opts.titulo ? 52 : 22;
     var H = top + alto * list.length + 20, mx = 210;
+    if (W < 1000) {
+      var largo = Math.max.apply(null, list.map(function (it) { return String(it.rot || '').length; }));
+      mx = Math.min(210, Math.round(largo * 10.5) + 48);
+    }
     function X(v) {
       var w = Math.min(Math.max(v, min), max);
       return mx + (w - min) / (max - min) * (W - mx - 56);
     }
-    var pasoE = Math.max(1, Math.round((max - min) / 12));
+    var anchoNum = Math.max(String(min).length, String(max).length) * 10 + 10;
+    var pasoE = Math.max(1, Math.round((max - min) / 12), Math.ceil(anchoNum / ((W - mx - 56) / (max - min))));
     var b = '';
     list.forEach(function (it, idx) {
       var yy = top + alto * idx + alto / 2;
@@ -87,20 +92,28 @@
         b += S.line(X(v), yy - 7, X(v), yy + 7, '#90a4ae', 1.4);
         b += S.txt(X(v), yy + 30, S.etq(v, 0), { size: 17, fill: '#546e7a' });
       }
+      /* cada extremo se dibuja una sola vez; si dos rótulos quedan muy juntos, el segundo sube */
+      var ext = [];
       it.C.t.forEach(function (i) {
         [[i.a, i.ai], [i.b, i.bi]].forEach(function (par) {
-          if (!isFinite(par[0])) return;
-          b += par[1] ? S.circle(X(par[0]), yy, 10, col, '#fff', 3)
-            : S.circle(X(par[0]), yy, 10, '#fff', col, 3.2);
-          b += S.txt(X(par[0]), yy - 24, S.etq(par[0], 2), { size: 18, fill: col, weight: '700' });
+          if (isFinite(par[0]) && !ext.some(function (e) { return Math.abs(e[0] - par[0]) < 1e-9; })) ext.push(par);
         });
       });
-      if (it.C.esVacio()) b += S.txt((mx + W) / 2, yy - 24, 'empty Set', { size: 19, fill: COL.rojo, weight: '700' });
-      else if (it.C.esTodo()) b += S.txt((mx + W) / 2, yy - 26, 'the entire royal line', { size: 18, fill: COL.verde, weight: '700' });
+      var finX = -1e9;
+      ext.sort(function (a, c) { return a[0] - c[0]; }).forEach(function (par) {
+        b += par[1] ? S.circle(X(par[0]), yy, 10, col, '#fff', 3)
+          : S.circle(X(par[0]), yy, 10, '#fff', col, 3.2);
+        var et = S.etq(par[0], 2), medio = String(et).length * 5.2, x = X(par[0]);
+        var alto = x - medio < finX + 4;
+        if (!alto) finX = x + medio;
+        b += S.txt(x, yy - (alto ? 43 : 22), et, { size: 18, fill: col, weight: '700' });
+      });
+      if (it.C.esVacio()) b += S.txt((mx + W) / 2, yy - 24, 'empty set', { size: 19, fill: COL.rojo, weight: '700' });
+      else if (it.C.esTodo()) b += S.txt((mx + W) / 2, yy - 26, 'the whole real line', { size: 18, fill: COL.verde, weight: '700' });
       b += S.txt(mx - 42, yy + 7, S.esc(it.rot || ''), { size: 19, anchor: 'end', fill: '#263238', weight: '600' });
     });
-    if (opts.titulo) b = S.txt(W / 2, 32, S.esc(opts.titulo), { size: 21, weight: '700', fill: COL.azulOsc }) + b;
-    return S.svgWrap(b, W, H, opts.label || 'Sets solution on the real line', opts.cap);
+    if (opts.titulo) b = S.txt(W / 2, 32, S.esc(opts.titulo), { size: Math.max(13, Math.min(21, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
+    return S.svgWrap(b, W, H, opts.label || 'Solution sets on the real line', opts.cap);
   }
 
   /* Ejes con rango vertical automático. */
@@ -125,7 +138,7 @@
       ymin: Math.floor(lo - m), ymax: Math.ceil(hi + m),
       W: 1000, H: opts.H || 520, curvas: curvas,
       puntos: opts.puntos || [], paso: opts.paso, pasoY: opts.pasoY,
-      label: opts.label || 'Chart', cap: opts.cap
+      label: opts.label || 'Graph', cap: opts.cap
     });
   }
 
@@ -134,16 +147,16 @@
     var s = String(t || '').trim()
       .replace(/≥/g, '>=').replace(/≤/g, '<=')
       .replace(/=>/g, '>=').replace(/=</g, '<=');
-    if (!s) throw Error('Write a complete inequation, for example 2x-1 > 3.');
+    if (!s) throw Error('Write a complete inequality, for example 2x-1>3.');
     var rel = null, pos = -1;
     ['>=', '<=', '>', '<'].some(function (r) {
       var k = s.indexOf(r);
       if (k > 0) { rel = r; pos = k; return true; }
       return false;
     });
-    if (!rel) throw Error('Missing sign of inequality in «' + s + '». Write <, >, >= or <=.');
-    var izq = S.parsePol(s.slice(0, pos), 'x', (nombre || 'the First Member'));
-    var der = S.parsePol(s.slice(pos + rel.length), 'x', (nombre || 'the Second Member'));
+    if (!rel) throw Error('The inequality sign is missing in “' + s + '”. Write >, <, >= or <=.');
+    var izq = S.parsePol(s.slice(0, pos), 'x', (nombre || 'the left-hand side'));
+    var der = S.parsePol(s.slice(pos + rel.length), 'x', (nombre || 'the right-hand side'));
     return { izq: izq, der: der, rel: rel, txt: s };
   }
 
@@ -151,8 +164,8 @@
   function inecDe(izq, der, rel) {
     var D = S.pRecorta(S.pResta(izq, der));
     var g = S.pGrado(D);
-    if (g > 1) throw Error('Passing everything to a member leaves a polynomial of degree ' + g +
-      '. This inequity is not first degree: use the applet of the sign table.');
+    if (g > 1) throw Error('Moving everything to one side leaves a polynomial of degree ' + g +
+      '. This inequality is not first-degree: use the sign-table applet.');
     var a = g === 1 ? D[1] : fr(0);
     var b = D[0];
     return { D: D, a: a, b: b, grado: g, I: S.inecLineal(a, b, rel) };
@@ -188,28 +201,41 @@
   function cuadranteTxt(deg) {
     var d = ((deg % 360) + 360) % 360;
     if (Math.abs(d % 90) < 1e-9) return 'on an axis';
-    if (d < 90) return 'first Quadrant';
-    if (d < 180) return 'second Quadrant';
-    if (d < 270) return 'third Quadrant';
-    return 'quarter Quadrant';
+    if (d < 90) return 'first quadrant';
+    if (d < 180) return 'second quadrant';
+    if (d < 270) return 'third quadrant';
+    return 'fourth quadrant';
   }
 
   /* --- circunferencia goniométrica ---------------------------------- */
   function circulo(angs, opts) {
     opts = opts || {};
     var W = 1000, H = 560, cx = W / 2, cy = H / 2, Rr = 198;
+    var chico = S.anchoLienzo(W) < 900, kf = chico ? 1.3 : 1;
+    var puestos = [];
+    function T(x, y, t, o) {
+      if (chico) {
+        o.size = Math.round(o.size * kf);
+        var medio = String(t).length * o.size * 0.27;
+        if (!o.anchor || o.anchor === 'middle') x = Math.max(174 + medio, Math.min(x, 846 - medio));
+      }
+      /* un mismo rótulo en el mismo sitio (ángulos simétricos) solo se escribe una vez */
+      if (puestos.some(function (q) { return q[2] === t && Math.abs(q[0] - x) < 2 && Math.abs(q[1] - y) < 2; })) return '';
+      puestos.push([x, y, t]);
+      return S.txt(x, y, t, o);
+    }
     function PX(t) { return cx + Rr * Math.cos(t); }
     function PY(t) { return cy - Rr * Math.sin(t); }
     var b = '';
     b += S.line(cx - Rr - 96, cy, cx + Rr + 96, cy, '#607d8b', 2);
     b += S.line(cx, cy + Rr + 74, cx, cy - Rr - 74, '#607d8b', 2);
-    b += S.txt(cx + Rr + 78, cy - 14, 'axis of cosine', { size: 17, fill: '#78909c', anchor: 'middle' });
-    b += S.txt(cx + 104, cy - Rr - 56, 'axis of sine', { size: 17, fill: '#78909c' });
+    b += T(cx + Rr + 78, chico ? cy - 30 : cy - 14, 'cosine axis', { size: 17, fill: '#78909c', anchor: 'middle' });
+    b += T(cx + 104, cy - Rr - 62, 'sine axis', { size: 17, fill: '#78909c' });
     b += S.circle(cx, cy, Rr, 'none', '#90a4ae', 2.2);
-    b += S.txt(cx + Rr + 4, cy + 26, '1', { size: 17, fill: '#78909c' });
-    b += S.txt(cx - Rr - 4, cy + 26, '−1', { size: 17, fill: '#78909c' });
-    b += S.txt(cx - 22, cy - Rr - 6, '1', { size: 17, fill: '#78909c' });
-    b += S.txt(cx - 26, cy + Rr + 22, '−1', { size: 17, fill: '#78909c' });
+    b += T(cx + Rr + 4, cy + 26, '1', { size: 17, fill: '#78909c' });
+    b += T(cx - Rr - 4, cy + 26, '−1', { size: 17, fill: '#78909c' });
+    b += T(cx - 22, cy - Rr - 6, '1', { size: 17, fill: '#78909c' });
+    b += T(cx - 26, cy + Rr + 22, '−1', { size: 17, fill: '#78909c' });
 
     if (opts.notables !== false) {
       S.NOTABLES.forEach(function (n) {
@@ -217,15 +243,15 @@
         b += S.line(cx + 0.955 * Rr * Math.cos(t), cy - 0.955 * Rr * Math.sin(t),
           cx + 1.045 * Rr * Math.cos(t), cy - 1.045 * Rr * Math.sin(t), '#b0bec5', 1.8);
         var g = Math.round(n.v * 180);
-        if (g % 30 === 0 || g % 45 === 0) {
-          b += S.txt(cx + (Rr + 26) * Math.cos(t), cy - (Rr + 26) * Math.sin(t) + 6,
+        if ((g % 30 === 0 || g % 45 === 0) && !angs.some(function (A) { return A.rot === g + '°'; })) {
+          b += T(cx + (Rr + 26) * Math.cos(t), cy - (Rr + 26) * Math.sin(t) + 6,
             g + '°', { size: 14, fill: '#90a4ae' });
         }
       });
     }
     if (opts.tg) {
       b += S.line(cx + Rr, cy - Rr - 64, cx + Rr, cy + Rr + 64, '#cfd8dc', 2, '6 5');
-      b += S.txt(cx + Rr + 66, cy + Rr + 56, 'tangent Line', { size: 15, fill: '#90a4ae' });
+      b += T(cx + Rr + 66, cy + Rr + 56, 'tangent line', { size: 15, fill: '#90a4ae' });
     }
 
     angs.forEach(function (A, idx) {
@@ -248,9 +274,9 @@
            separa del eje vertical para no pisar el segmento del seno. */
         var yCos = Math.sin(t2) < 0 ? cy - 20 : cy + 36;
         var xCos = (cx + px) / 2 + (px >= cx ? 44 : -44);
-        b += S.txt(xCos, yCos, 'cos = ' + S.etq(Math.cos(t2), 3), { size: 18, fill: COL.naranja, weight: '700' });
+        b += T(xCos, yCos, 'cos = ' + S.etq(Math.cos(t2), 3), { size: 18, fill: COL.naranja, weight: '700' });
         var yLab = (cy + py) / 2 + (Math.abs(py - cy) < 34 ? (py <= cy ? -26 : 26) : 6);
-        b += S.txt(cx - 74, yLab, 'sen = ' + S.etq(Math.sin(t2), 3), { size: 18, fill: COL.verde, weight: '700' });
+        b += T(cx - 74, yLab, 'sin = ' + S.etq(Math.sin(t2), 3), { size: 18, fill: COL.verde, weight: '700' });
       }
       if (opts.tg && Math.abs(Math.cos(t2)) > 0.045) {
         var tv = Math.tan(t2);
@@ -258,17 +284,18 @@
           var yt = cy - Rr * tv;
           b += S.line(cx, cy, cx + Rr, yt, col, 1.8, '4 4');
           b += S.circle(cx + Rr, yt, 8, COL.morado, '#fff', 2.4);
-          b += S.txt(cx + Rr + 78, yt + 6, 'tg = ' + S.etq(tv, 3), { size: 17, fill: COL.morado, weight: '700' });
+          b += T(cx + Rr + 78, yt + 6, 'tan = ' + S.etq(tv, 3), { size: 17, fill: COL.morado, weight: '700' });
         }
       }
       b += S.line(cx, cy, px, py, col, 3.4);
       b += S.circle(px, py, 9.5, col, '#fff', 2.6);
       if (A.rot) {
-        b += S.txt(cx + (Rr + 62) * Math.cos(t2), cy - (Rr + 62) * Math.sin(t2) + 7,
+        b += T(cx + (Rr + 62) * Math.cos(t2), cy - (Rr + 62) * Math.sin(t2) + 7,
           S.esc(A.rot), { size: 20, fill: col, weight: '700' });
       }
     });
-    return S.svgWrap(b, W, H, opts.label || 'Goniometric circumference', opts.cap);
+    if (chico) { b = '<g transform="translate(-170,0)">' + b + '</g>'; W = 680; }
+    return S.svgWrap(b, W, H, opts.label || 'Unit circle', opts.cap);
   }
 
   /* --- familias y soluciones de una ecuación elemental -------------- */
@@ -293,34 +320,34 @@
     if (Tr.imposible) {
       h += cadena([
         { rot: 'Equation', tex: TXT[fn] + ' x = ' + valorTex },
-        { rot: 'Path of Reason', tex: '-1 \\leq ' + TXT[fn] + ' x \\leq 1', clase: 'eq-clave' },
-        { rot: 'Conclusion', tex: '\\left|' + valorTex + '\\right| > 1 \\;\\Longrightarrow\\; \\text{without solution}', clase: 'eq-mal' }
+        { rot: 'Range of the ratio', tex: '-1 \\leq ' + TXT[fn] + ' x \\leq 1', clase: 'eq-clave' },
+        { rot: 'Conclusion', tex: '\\left|' + valorTex + '\\right| > 1 \\;\\Longrightarrow\\; \\text{no solution}', clase: 'eq-mal' }
       ]);
-      h += '<p>' + S.badge('without solution', 'no') + ' The sine and cosine of an angle are coordinates of a point in the ' +
-        'circle of radius 1, so they never get out of the range $[-1,1]$. The Horizontal Line ' +
-        'of height ' + K(valorTex) + ' it doesn\'t cut the curve.</p>';
+      h += '<p>' + S.badge('no solution', 'no') + ' The sine and cosine of an angle are the coordinates of a point on the ' +
+        'circle of radius 1, so they never leave the interval $[-1,1]$. The horizontal line ' +
+        'at height ' + K(valorTex) + ' does not meet the curve.</p>';
       h += ejesAuto([
-        { f: FUN[fn], col: COL.azul, label: 'y = \\operatorname{' + (fn === 'cos' ? 'cos' : 'sen') + '} x' },
+        { f: FUN[fn], col: COL.azul, label: 'y = \\operatorname{' + (fn === 'cos' ? 'cos' : 'sin') + '} x' },
         { f: function () { return valor; }, col: COL.rojo, dash: '7 5', label: 'y = ' + valorTex }
-      ], 0, 2 * PI, { paso: 1, cap: 'The line and the curve are not cut: no abscissa meets the equation.' });
+      ], 0, 2 * PI, { paso: 1, cap: 'The line and the curve do not meet: no x-value satisfies the equation.' });
       return h;
     }
     var base = Tr.base[0];
     var pasos = [{ rot: 'Elementary equation', tex: TXT[fn] + ' x = ' + valorTex }];
     if (fn === 'tg') {
-      pasos.push({ rot: 'Base angle (tangent arc)', tex: '\\alpha = \\operatorname{arctg}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
+      pasos.push({ rot: 'Base angle (arctangent)', tex: '\\alpha = \\operatorname{arctan}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
       pasos.push({ rot: 'The tangent repeats every half turn', tex: 'x = ' + S.anguloTex(base) + ' + k\\pi, \\quad k \\in \\mathbb{Z}', clase: 'eq-clave' });
     } else if (fn === 'sen') {
-      pasos.push({ rot: 'Base angle (sine arc)', tex: '\\alpha = \\operatorname{arcsen}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
-      pasos.push({ rot: 'Symmetry with respect to the vertical axis', tex: '\\operatorname{sen}(\\pi - \\alpha) = \\operatorname{sen}\\alpha \\;\\Longrightarrow\\; x = ' + S.anguloTex(Tr.base[1]) });
+      pasos.push({ rot: 'Base angle (arcsine)', tex: '\\alpha = \\operatorname{arcsin}\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
+      pasos.push({ rot: 'Symmetry about the vertical axis', tex: '\\sin(\\pi - \\alpha) = \\sin\\alpha \\;\\Longrightarrow\\; x = ' + S.anguloTex(Tr.base[1]) });
       pasos.push({ rot: 'Two families, period $2\\pi$', tex: 'x = ' + Tr.familia[0].tex + ' \\quad\\text{or}\\quad x = ' + Tr.familia[1].tex, clase: 'eq-clave' });
     } else {
-      pasos.push({ rot: 'Base angle (cosine arc)', tex: '\\alpha = \\arccos\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
-      pasos.push({ rot: 'Symmetry with respect to the horizontal axis', tex: '\\cos(2\\pi - \\alpha) = \\cos\\alpha \\;\\Longrightarrow\\; x = ' + S.anguloTex(Tr.base[1]) });
+      pasos.push({ rot: 'Base angle (arccosine)', tex: '\\alpha = \\arccos\\left(' + valorTex + '\\right) = ' + S.anguloTex(base) + ' = ' + S.gradTex(base) });
+      pasos.push({ rot: 'Symmetry about the horizontal axis', tex: '\\cos(2\\pi - \\alpha) = \\cos\\alpha \\;\\Longrightarrow\\; x = ' + S.anguloTex(Tr.base[1]) });
       pasos.push({ rot: 'Two families, period $2\\pi$', tex: 'x = ' + Tr.familia[0].tex + ' \\quad\\text{or}\\quad x = ' + Tr.familia[1].tex, clase: 'eq-clave' });
     }
     pasos.push({
-      rot: 'Solutions of the first turn',
+      rot: 'Solutions in the first turn',
       tex: Tr.enRango.map(function (a) { return S.anguloTex(a); }).join(', \\quad ') || '\\varnothing',
       clase: 'eq-bien'
     });
@@ -328,11 +355,11 @@
     h += '<p><b>Families (all solutions):</b></p>' + famHTML(Tr);
     h += solsTabla(Tr, fn);
     h += circulo(Tr.enRango.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: i === 0 ? COL.azul : COL.rojo };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: i === 0 ? COL.azul : COL.rojo };
     }), {
       proy: opts.proy !== false, tg: fn === 'tg',
-      cap: 'The solutions of the first turn, marked on the circumference. Each one draws infinitely more, ' +
-        'adding full turns.'
+      cap: 'The solutions in the first turn, marked on the circle. Each one brings infinitely many more, ' +
+        'by adding full turns.'
     });
     if (fn !== 'tg') {
       h += ejesAuto([
@@ -341,31 +368,44 @@
       ], 0, 2 * PI, {
         paso: 1,
         puntos: Tr.enRango.map(function (a) { return { x: a, y: valor, col: COL.verde }; }),
-        cap: 'To solve the equation is to cut the curve with the horizontal line of height ' + S.nc(valor, 3) + '.'
+        cap: 'Solving the equation means intersecting the curve with the horizontal line at height ' + S.nc(valor, 3) + '.'
       });
     }
     return h;
   }
 
   /* Resuelve una cuadrática en t = razón trigonométrica. */
+  /* suma de términos [coeficiente, factor]: sin «1x», sin «+ -» y sin términos nulos */
+  function sumaTex(ts) {
+    var s = '';
+    ts.forEach(function (t) {
+      var c = t[0], f = t[1] || '';
+      if (c.n === 0n) return;
+      var neg = c.n < 0n, ab = neg ? c.opuesto() : c;
+      var cuerpo = f && ab.n === 1n && ab.d === 1n ? '' : ab.tex(true);
+      s += (s ? (neg ? ' - ' : ' + ') : (neg ? '-' : '')) + cuerpo + f;
+    });
+    return s || '0';
+  }
+
   function bloqueCuadEnT(a, b, c, fn, cabecera) {
     var Q = S.solCuadratica(a, b, c);
-    var vt = fn === 'sen' ? 'sen x' : (fn === 'cos' ? '\\cos x' : '\\operatorname{tg} x');
+    var vt = TXT[fn] + ' x';
     var h = cadena(cabecera.concat([
-      { rot: 'Variable change', tex: 't = ' + TXT[fn] + ' x \\;\\Longrightarrow\\; ' + S.pTex(S.pDe([c, b, a]), 't') + ' = 0' },
+      { rot: 'Change of variable', tex: 't = ' + TXT[fn] + ' x \\;\\Longrightarrow\\; ' + S.pTex(S.pDe([c, b, a]), 't') + ' = 0' },
       {
-        rot: 'Discriminant', tex: '\\Delta = ' + Q.b + '^2 - 4\\cdot(' + Q.a + ')\\cdot(' + Q.c + ') = ' + Q.disc,
+        rot: 'Discriminant', tex: '\\Delta = ' + (Q.b < 0 ? '(' + Q.b + ')' : Q.b) + '^2 - 4\\cdot' + (Q.a < 0 ? '(' + Q.a + ')' : Q.a) + '\\cdot' + (Q.c < 0 ? '(' + Q.c + ')' : Q.c) + ' = ' + Q.disc,
         clase: Q.disc < 0 ? 'eq-mal' : 'eq-clave'
       }
     ]));
-    if (Q.tipo === 'ninguna') {
-      return h + '<p>' + S.badge('without solution', 'no') + ' The auxiliary quadratic has no real roots, ' +
+    if (Q.tipo === 'none') {
+      return h + '<p>' + S.badge('no solution', 'no') + ' The auxiliary quadratic has no real roots, ' +
         'so there is no possible value of ' + K(vt) + ' and the trigonometric equation has no solution.</p>';
     }
     if (Q.tipo === 'lineal') {
       if (Q.sol.tipo !== 'unica') {
-        return h + '<p>' + S.badge('degenerate Case', 'avi') + ' With ' + K('a = 0') + ' and ' + K('b = 0') +
-          ' there is no equation in ' + K('t') + 'Check the coefficients.</p>';
+        return h + '<p>' + S.badge('degenerate case', 'avi') + ' With ' + K('a = 0') + ' and ' + K('b = 0') +
+          ' we do not get an equation in ' + K('t') + ': check the coefficients.</p>';
       }
       Q.raices = [new S.Irr(Number(Q.sol.x.n), 0, 1, Number(Q.sol.x.d))];
     }
@@ -377,14 +417,14 @@
         K('t_{' + (i + 1) + '} = ' + r.tex()),
         K(S.kf(v, 4)),
         fuera ? S.badge('is discarded', 'no') : S.badge('valid', 'si'),
-        fuera ? 'It is outside the range $[-1,1]$: no angle has that reason.'
-          : 'Gives rise to an elementary equation ' + K(TXT[fn] + ' x = ' + r.tex()) + '.'
+        fuera ? 'It is outside the interval $[-1,1]$: no angle has that ratio.'
+          : 'It gives an elementary equation ' + K(TXT[fn] + ' x = ' + r.tex()) + '.'
       ]);
       if (!fuera) validas.push(r);
     });
-    h += S.tabla(['Auxiliary Root', 'Approximate value', 'Filter $-1 \\leq t \\leq 1$', 'Consequence'], filas);
+    h += S.tabla(['auxiliary root', 'Approximate value', 'Filter $-1 \\leq t \\leq 1$', 'Consequence'], filas);
     if (!validas.length) {
-      return h + '<p>' + S.badge('without solution', 'no') + ' The two auxiliary roots are out of the way ' +
+      return h + '<p>' + S.badge('no solution', 'no') + ' Both auxiliary roots lie outside the range ' +
         'of the trigonometric ratio: the equation has no solution.</p>';
     }
     var todas = [];
@@ -398,11 +438,11 @@
     todas = todas.filter(function (v, i, A) {
       return A.findIndex(function (w) { return Math.abs(w - v) < 1e-9; }) === i;
     }).sort(function (u, v) { return u - v; });
-    h += S.expr('All the solutions of the first turn',
+    h += S.expr('All the solutions in the first turn',
       todas.map(function (a) { return S.anguloTex(a); }).join(', \\quad ') || '\\varnothing');
     h += circulo(todas.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
-    }), { proy: false, cap: 'The ' + todas.length + ' the solution of the interval $[0,2\\pi)$ on the circumference.' });
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
+    }), { proy: false, cap: 'The ' + todas.length + ' solutions in the interval $[0,2\\pi)$ on the circle.' });
     return h;
   }
 
@@ -410,15 +450,15 @@
      1 · circunferencia goniométrica interactiva
      ================================================================== */
   R.circunGonio = function (node) {
-    S.shell(node, 'Goniometric circumference and angle ratios',
-      'Move the angle slider (in degrees) and observe the point that runs the circumference of radius 1. ' +
-      'The point abscissa is the <code>cosine</code>, the ordinate is the <code>sine</code> and the tangent is read ' +
-      'on the vertical line <code>x = 1</code>. Stage buttons lead directly to noticeable angles ' +
+    S.shell(node, 'Unit circle and the ratios of the angle',
+      'Move the angle slider (in degrees) and watch the point travel around the circle of radius 1. ' +
+      'The x-coordinate of the point is the <code>cosine</code>, the y-coordinate is the <code>sine</code>, and the tangent is read ' +
+      'on the vertical line <code>x = 1</code>. The example buttons jump straight to special angles ' +
       'such as <code>30</code>, <code>135</code> or <code>240</code>.',
       [
         { id: 'g', label: 'Angle in degrees', type: 'range', min: 0, max: 360, step: 1, value: 30 },
-        { id: 'proy', label: 'See the projections', type: 'check', value: true },
-        { id: 'tg', label: 'See the tangent', type: 'check', value: true },
+        { id: 'proy', label: 'Show the projections', type: 'check', value: true },
+        { id: 'tg', label: 'Show the tangent', type: 'check', value: true },
         {
           type: 'presets', list: [
             { label: '30°', apply: function (c) { c.g.value = 30; } },
@@ -444,32 +484,32 @@
           'Position: ' + cuadranteTxt(g),
           'Point: ' + K('P\\left(' + S.kf(cs, 3) + ',\\; ' + S.kf(sn, 3) + '\\right)')
         ]);
-        h += S.tabla(['Reason', 'Exact value', 'Approximate value', 'Sign'], [
+        h += S.tabla(['Ratio', 'Exact value', 'Approximate value', 'Sign'], [
           [K(TXT.sen + ' ' + (ex ? S.anguloTex(rad) : 'x')), K(ex ? ex.sen : S.kf(sn, 4)), K(S.kf(sn, 4)),
-            sn > 1e-12 ? S.badge('positivo', 'si') : (sn < -1e-12 ? S.badge('negativo', 'no') : S.badge('nulo', 'info'))],
+            sn > 1e-12 ? S.badge('positive', 'si') : (sn < -1e-12 ? S.badge('negative', 'no') : S.badge('zero', 'info'))],
           [K(TXT.cos + ' ' + (ex ? S.anguloTex(rad) : 'x')), K(ex ? ex.cos : S.kf(cs, 4)), K(S.kf(cs, 4)),
-            cs > 1e-12 ? S.badge('positivo', 'si') : (cs < -1e-12 ? S.badge('negativo', 'no') : S.badge('nulo', 'info'))],
+            cs > 1e-12 ? S.badge('positive', 'si') : (cs < -1e-12 ? S.badge('negative', 'no') : S.badge('zero', 'info'))],
           [K(TXT.tg + ' ' + (ex ? S.anguloTex(rad) : 'x')),
             tg === null ? 'does not exist' : K(ex && ex.tg ? ex.tg : S.kf(tg, 4)),
             tg === null ? 'does not exist' : K(S.kf(tg, 4)),
             tg === null ? S.badge('not defined', 'avi')
-              : (tg > 0 ? S.badge('positivo', 'si') : (tg < 0 ? S.badge('negativo', 'no') : S.badge('nulo', 'info')))]
+              : (tg > 0 ? S.badge('positive', 'si') : (tg < 0 ? S.badge('negative', 'no') : S.badge('zero', 'info')))]
         ]);
         if (tg === null) {
-          h += aviso('En ' + K('90^{\\circ}') + ' and ' + K('270^{\\circ}') + ' the cosine is worth $0$, and the tangent, ' +
-            'what is the quotient $\\dfrac{\\operatorname{sen} x}{\\cos x}$, is not defined. The line containing the radius ' +
-            'is parallel to the tangent line and does not cut it.');
+          h += aviso('At ' + K('90^{\\circ}') + ' and ' + K('270^{\\circ}') + ' the cosine is $0$, and the tangent, ' +
+            'which is the quotient $\\dfrac{\\sin x}{\\cos x}$, is not defined. The line containing the radius ' +
+            'is parallel to the tangent line and does not meet it.');
         }
-        h += S.expr('Fundamental, proven relationship to these values',
-          '\\operatorname{sen}^2 x + \\cos^2 x = ' + S.kf(sn * sn, 4) + ' + ' + S.kf(cs * cs, 4) + ' = ' + S.kf(sn * sn + cs * cs, 4));
+        h += S.expr('Fundamental identity, checked with these values',
+          '\\sin^2 x + \\cos^2 x = ' + S.kf(sn * sn, 4) + ' + ' + S.kf(cs * cs, 4) + ' = ' + S.kf(sn * sn + cs * cs, 4));
         h += circulo([{ rad: rad, rot: S.etq(g, 0) + '°', col: COL.azul }], {
           proy: v.proy, tg: v.tg,
-          cap: 'The radius of the circle is 1. So sine and cosine are directly the coordinates of the point, ' +
-            'and so neither of us can go beyond 1 or below −1.'
+          cap: 'The radius of the circle is 1. That is why sine and cosine are directly the coordinates of the point, ' +
+            'and why neither of them can go above 1 or below −1.'
         });
-        h += S.leyenda([[COL.naranja, 'cosine: projection on the horizontal axis'],
-          [COL.verde, 'sine: projection on the vertical axis'],
-          [COL.morado, 'tangent: measure on the line x = 1']]);
+        h += S.leyenda([[COL.naranja, 'cosine: projection onto the horizontal axis'],
+          [COL.verde, 'sine: projection onto the vertical axis'],
+          [COL.morado, 'tangent: measured on the line x = 1']]);
         return h;
       });
   };
@@ -478,26 +518,26 @@
      2 · resolutor de sen x = k, cos x = k, tg x = k
      ================================================================== */
   R.trigElemental = function (node) {
-    S.shell(node, 'Elementary equations: sin x = k, cos x = k, tg x = k',
-      'Choose the reason and write the value of <code>k</code>. Admit integers, decimals with comma (<code>0.5</code>), ' +
-      'fractions (<code>1/2</code>), roots (<code>sqrt3/2</code>, <code>raiz(2)/2</code>) and impossible values ' +
-      'as <code>2</code> to see what happens when <code>|k| &gt; 1</code>.',
+    S.shell(node, 'Elementary equations: sin x = k, cos x = k, tan x = k',
+      'Choose the ratio and write the value of <code>k</code>. It accepts integers, decimals (<code>0.5</code>), ' +
+      'fractions (<code>1/2</code>), roots (<code>sqrt3/2</code>, <code>sqrt(2)/2</code>) and impossible values ' +
+      'such as <code>2</code> so you can see what happens when <code>|k| &gt; 1</code>.',
       [
         {
-          id: 'fn', label: 'Trigonometric reason', type: 'select', value: 'sen',
-          options: [{ value: 'sen', label: 'seno' }, { value: 'cos', label: 'coseno' }, { value: 'tg', label: 'tangente' }]
+          id: 'fn', label: 'Trigonometric ratio', type: 'select', value: 'sen',
+          options: [{ value: 'sen', label: 'sine' }, { value: 'cos', label: 'cosine' }, { value: 'tg', label: 'tangent' }]
         },
         { id: 'k', label: 'Value of k', type: 'text', value: '1/2', ancho: '10rem' },
         {
           type: 'presets', list: [
-            { label: 'sen x = 1/2', apply: function (c) { c.fn.value = 'sen'; c.k.value = '1/2'; } },
+            { label: 'sin x = 1/2', apply: function (c) { c.fn.value = 'sen'; c.k.value = '1/2'; } },
             { label: 'cos x = √3/2', apply: function (c) { c.fn.value = 'cos'; c.k.value = 'sqrt3/2'; } },
-            { label: 'sen x = −1', apply: function (c) { c.fn.value = 'sen'; c.k.value = '-1'; } },
+            { label: 'sin x = −1', apply: function (c) { c.fn.value = 'sen'; c.k.value = '-1'; } },
             { label: 'cos x = 0', apply: function (c) { c.fn.value = 'cos'; c.k.value = '0'; } },
-            { label: 'tg x = 1', apply: function (c) { c.fn.value = 'tg'; c.k.value = '1'; } },
-            { label: 'tg x = −√3', apply: function (c) { c.fn.value = 'tg'; c.k.value = '-sqrt3'; } },
-            { label: 'sen x = 2 (imposible)', apply: function (c) { c.fn.value = 'sen'; c.k.value = '2'; } },
-            { label: 'cos x = 0,4', apply: function (c) { c.fn.value = 'cos'; c.k.value = '0,4'; } }
+            { label: 'tan x = 1', apply: function (c) { c.fn.value = 'tg'; c.k.value = '1'; } },
+            { label: 'tan x = −√3', apply: function (c) { c.fn.value = 'tg'; c.k.value = '-sqrt3'; } },
+            { label: 'sin x = 2 (impossible)', apply: function (c) { c.fn.value = 'sen'; c.k.value = '2'; } },
+            { label: 'cos x = 0.4', apply: function (c) { c.fn.value = 'cos'; c.k.value = '0.4'; } }
           ]
         }
       ],
@@ -513,26 +553,26 @@
      ================================================================== */
   R.trigCuadratica = function (node) {
     S.shell(node, 'Trigonometric equation reducible to a quadratic',
-      'Resolves <code>a·r² + b·r + c = 0</code>, where <code>r</code> is the chosen reason. Write the coefficients ' +
+      'Solves <code>a·r² + b·r + c = 0</code>, where <code>r</code> is the chosen ratio. Write the coefficients ' +
       'as integers or fractions: <code>2</code>, <code>-1</code>, <code>3/2</code>. Try also the cases where ' +
-      'a root is removed from the range <code>[-1,1]</code> and must be discarded.',
+      'a root falls outside the interval <code>[-1,1]</code> and must be discarded.',
       [
         {
-          id: 'fn', label: 'Reason', type: 'select', value: 'sen',
-          options: [{ value: 'sen', label: 'seno' }, { value: 'cos', label: 'coseno' }]
+          id: 'fn', label: 'Ratio', type: 'select', value: 'sen',
+          options: [{ value: 'sen', label: 'sine' }, { value: 'cos', label: 'cosine' }]
         },
         { id: 'a', label: 'Coefficient a', type: 'text', value: '2', ancho: '8rem' },
         { id: 'b', label: 'Coefficient b', type: 'text', value: '-1', ancho: '8rem' },
         { id: 'c', label: 'Coefficient c', type: 'text', value: '-1', ancho: '8rem' },
         {
           type: 'presets', list: [
-            { label: '2sen²x − sen x − 1 = 0', apply: function (c) { c.fn.value = 'sen'; c.a.value = '2'; c.b.value = '-1'; c.c.value = '-1'; } },
+            { label: '2sin²x − sin x − 1 = 0', apply: function (c) { c.fn.value = 'sen'; c.a.value = '2'; c.b.value = '-1'; c.c.value = '-1'; } },
             { label: '2cos²x − 3cos x + 1 = 0', apply: function (c) { c.fn.value = 'cos'; c.a.value = '2'; c.b.value = '-3'; c.c.value = '1'; } },
-            { label: 'sen²x − 1 = 0', apply: function (c) { c.fn.value = 'sen'; c.a.value = '1'; c.b.value = '0'; c.c.value = '-1'; } },
+            { label: 'sin²x − 1 = 0', apply: function (c) { c.fn.value = 'sen'; c.a.value = '1'; c.b.value = '0'; c.c.value = '-1'; } },
             { label: 'cos²x + cos x = 0', apply: function (c) { c.fn.value = 'cos'; c.a.value = '1'; c.b.value = '1'; c.c.value = '0'; } },
-            { label: 'sen²x − 4 = 0 (roots out)', apply: function (c) { c.fn.value = 'sen'; c.a.value = '1'; c.b.value = '0'; c.c.value = '-4'; } },
+            { label: 'sin²x − 4 = 0 (roots outside)', apply: function (c) { c.fn.value = 'sen'; c.a.value = '1'; c.b.value = '0'; c.c.value = '-4'; } },
             { label: '2cos²x + 3cos x + 4 = 0 (Δ < 0)', apply: function (c) { c.fn.value = 'cos'; c.a.value = '2'; c.b.value = '3'; c.c.value = '4'; } },
-            { label: '4sen²x − 3 = 0', apply: function (c) { c.fn.value = 'sen'; c.a.value = '4'; c.b.value = '0'; c.c.value = '-3'; } }
+            { label: '4sin²x − 3 = 0', apply: function (c) { c.fn.value = 'sen'; c.a.value = '4'; c.b.value = '0'; c.c.value = '-3'; } }
           ]
         }
       ],
@@ -541,11 +581,11 @@
         var a = S.fraccionTxt(v.a, 'The coefficient a');
         var b = S.fraccionTxt(v.b, 'The coefficient b');
         var c = S.fraccionTxt(v.c, 'The coefficient c');
-        if (a.n === 0n && b.n === 0n) throw Error('With a = 0 and b = 0 there is no equation: put some coefficient other than 0.');
+        if (a.n === 0n && b.n === 0n) throw Error('With a = 0 and b = 0 there is no equation: give some coefficient a nonzero value.');
         var pot = TXT[fn] + '^{2} x';
         var izq = S.pTex(S.pDe([c, b, a]), 't')
           .replace(/t\^\{2\}/g, pot).replace(/([^a-zA-Z])t/g, '$1' + TXT[fn] + ' x').replace(/^t/, TXT[fn] + ' x');
-        return bloqueCuadEnT(a, b, c, fn, [{ rot: 'Equation of departure', tex: izq + ' = 0' }]);
+        return bloqueCuadEnT(a, b, c, fn, [{ rot: 'Starting equation', tex: izq + ' = 0' }]);
       });
   };
 
@@ -553,18 +593,18 @@
      4 · ecuaciones que se reducen con identidades
      ================================================================== */
   R.trigIdentidad = function (node) {
-    S.shell(node, 'Reduce with identities: sen² + cos² = 1 and the double angle',
-      'Each type mixes two different reasons and must be unified with an identity before resolving. ' +
+    S.shell(node, 'Reducing with identities: sin² + cos² = 1 and the double angle',
+      'Each type mixes two different ratios, which must be unified with an identity before solving. ' +
       'Write the coefficients as integers or fractions (<code>2</code>, <code>-3</code>, <code>1/2</code>) ' +
-      'and use the scenarios to see typical test cases.',
+      'and use the examples to see the typical exam cases.',
       [
         {
           id: 'tipo', label: 'Type of equation', type: 'select', value: 'sen2',
           options: [
-            { value: 'sen2', label: 'a·sen²x + b·cos x + c = 0' },
-            { value: 'cos2', label: 'a·cos²x + b·sen x + c = 0' },
+            { value: 'sen2', label: 'a·sin²x + b·cos x + c = 0' },
+            { value: 'cos2', label: 'a·cos²x + b·sin x + c = 0' },
             { value: 'dobleCos', label: 'a·cos 2x + b·cos x + c = 0' },
-            { value: 'dobleSen', label: 'a·sen 2x + b·sen x = 0' }
+            { value: 'dobleSen', label: 'a·sin 2x + b·sin x = 0' }
           ]
         },
         { id: 'a', label: 'Coefficient a', type: 'text', value: '2', ancho: '8rem' },
@@ -572,13 +612,13 @@
         { id: 'c', label: 'Coefficient c', type: 'text', value: '-1', ancho: '8rem' },
         {
           type: 'presets', list: [
-            { label: '2sen²x + cos x − 1 = 0', apply: function (c) { c.tipo.value = 'sen2'; c.a.value = '2'; c.b.value = '1'; c.c.value = '-1'; } },
-            { label: 'sen²x − cos x − 1 = 0', apply: function (c) { c.tipo.value = 'sen2'; c.a.value = '1'; c.b.value = '-1'; c.c.value = '-1'; } },
-            { label: '2cos²x + sen x − 2 = 0', apply: function (c) { c.tipo.value = 'cos2'; c.a.value = '2'; c.b.value = '1'; c.c.value = '-2'; } },
+            { label: '2sin²x + cos x − 1 = 0', apply: function (c) { c.tipo.value = 'sen2'; c.a.value = '2'; c.b.value = '1'; c.c.value = '-1'; } },
+            { label: 'sin²x − cos x − 1 = 0', apply: function (c) { c.tipo.value = 'sen2'; c.a.value = '1'; c.b.value = '-1'; c.c.value = '-1'; } },
+            { label: '2cos²x + sin x − 2 = 0', apply: function (c) { c.tipo.value = 'cos2'; c.a.value = '2'; c.b.value = '1'; c.c.value = '-2'; } },
             { label: 'cos 2x + cos x = 0', apply: function (c) { c.tipo.value = 'dobleCos'; c.a.value = '1'; c.b.value = '1'; c.c.value = '0'; } },
             { label: 'cos 2x + 3cos x + 2 = 0', apply: function (c) { c.tipo.value = 'dobleCos'; c.a.value = '1'; c.b.value = '3'; c.c.value = '2'; } },
-            { label: 'sen 2x − sen x = 0', apply: function (c) { c.tipo.value = 'dobleSen'; c.a.value = '1'; c.b.value = '-1'; c.c.value = '0'; } },
-            { label: 'sen 2x = 0', apply: function (c) { c.tipo.value = 'dobleSen'; c.a.value = '1'; c.b.value = '0'; c.c.value = '0'; } }
+            { label: 'sin 2x − sin x = 0', apply: function (c) { c.tipo.value = 'dobleSen'; c.a.value = '1'; c.b.value = '-1'; c.c.value = '0'; } },
+            { label: 'sin 2x = 0', apply: function (c) { c.tipo.value = 'dobleSen'; c.a.value = '1'; c.b.value = '0'; c.c.value = '0'; } }
           ]
         }
       ],
@@ -591,17 +631,17 @@
           var esSen = v.tipo === 'sen2';
           var cuadrada = esSen ? 'sen' : 'cos';       /* la que está al cuadrado */
           var lineal = esSen ? 'cos' : 'sen';         /* la que aparece en grado 1 */
-          if (a.n === 0n) throw Error('With a = 0 there is no squared term: the equation is already elementary, use the applet above.');
+          if (a.n === 0n) throw Error('With a = 0 there is no squared term: the equation is already elementary, use the previous applet.');
           /* a(1 - u²) + b·u + c = 0  ->  -a u² + b u + (a+c) = 0 */
           var A2 = a.opuesto(), B2 = b, C2 = a.mas(c);
           var cab = [
-            { rot: 'Equation of departure', tex: a.tex(true) + TXT[cuadrada] + '^{2} x + ' + b.tex(true) + TXT[lineal] + ' x + ' + c.tex(true) + ' = 0' },
-            { rot: 'Fundamental identity', tex: '\\operatorname{sen}^{2} x + \\cos^{2} x = 1 \\;\\Longrightarrow\\; ' + TXT[cuadrada] + '^{2} x = 1 - ' + TXT[lineal] + '^{2} x', clase: 'eq-clave' },
-            { rot: 'Substituting, everything remains in ' + (lineal === 'sen' ? 'seno' : 'coseno'), tex: A2.tex(true) + TXT[lineal] + '^{2} x + ' + B2.tex(true) + TXT[lineal] + ' x + ' + C2.tex(true) + ' = 0' }
+            { rot: 'Starting equation', tex: sumaTex([[a, TXT[cuadrada] + '^{2} x'], [b, TXT[lineal] + ' x'], [c]]) + ' = 0' },
+            { rot: 'Fundamental identity', tex: '\\sin^{2} x + \\cos^{2} x = 1 \\;\\Longrightarrow\\; ' + TXT[cuadrada] + '^{2} x = 1 - ' + TXT[lineal] + '^{2} x', clase: 'eq-clave' },
+            { rot: 'Substituting, everything is in terms of ' + (lineal === 'sen' ? 'sine' : 'cosine'), tex: sumaTex([[A2, TXT[lineal] + '^{2} x'], [B2, TXT[lineal] + ' x'], [C2]]) + ' = 0' }
           ];
           h += bloqueCuadEnT(A2, B2, C2, lineal, cab);
-          h += aviso('Notice the order: <b> first</b> the reasons are unified with the identity and <b> then</b> ' +
-            'the variable change is made. If you try to solve for two different reasons at the same time, there is no ' +
+          h += aviso('Notice the order: <b>first</b> the ratios are unified with the identity and <b>then</b> ' +
+            'comes the substitution. If you try to solve with two different ratios at once, there is no ' +
             'quadratic to solve.');
           return h;
         }
@@ -610,37 +650,37 @@
           /* a(2cos²x - 1) + b cos x + c = 0  ->  2a cos² + b cos + (c - a) = 0 */
           var A3 = a.por(fr(2)), B3 = b, C3 = c.menos(a);
           var cab3 = [
-            { rot: 'Equation of departure', tex: a.tex(true) + '\\cos 2x + ' + b.tex(true) + '\\cos x + ' + c.tex(true) + ' = 0' },
-            { rot: 'Double Angle Formula', tex: '\\cos 2x = \\cos^{2} x - \\operatorname{sen}^{2} x = 2\\cos^{2} x - 1', clase: 'eq-clave' },
-            { rot: 'Substituting everything into cosine', tex: A3.tex(true) + '\\cos^{2} x + ' + B3.tex(true) + '\\cos x + ' + C3.tex(true) + ' = 0' }
+            { rot: 'Starting equation', tex: sumaTex([[a, '\\cos 2x'], [b, '\\cos x'], [c]]) + ' = 0' },
+            { rot: 'Double-angle formula', tex: '\\cos 2x = \\cos^{2} x - \\sin^{2} x = 2\\cos^{2} x - 1', clase: 'eq-clave' },
+            { rot: 'Substituting, everything is in terms of cosine', tex: sumaTex([[A3, '\\cos^{2} x'], [B3, '\\cos x'], [C3]]) + ' = 0' }
           ];
           h += bloqueCuadEnT(A3, B3, C3, 'cos', cab3);
-          h += aviso('The formula $\\cos 2x = 2\\cos^{2}x - 1$ is the version of the double angle identity that leaves ' +
-            'all in cosines; the version $\\cos 2x = 1 - 2\\operatorname{sen}^{2}x$ he leaves everything in his breasts. It is chosen which ' +
-            'matches the other reason for the equation.');
+          h += aviso('The formula $\\cos 2x = 2\\cos^{2}x - 1$ is the version of the double-angle identity that leaves ' +
+            'everything in cosines; the version $\\cos 2x = 1 - 2\\sin^{2}x$ leaves everything in sines. We choose the one that ' +
+            'matches the other ratio in the equation.');
           return h;
         }
         /* dobleSen:  a·sen 2x + b·sen x = 0  ->  sen x (2a cos x + b) = 0 */
         if (a.n === 0n) throw Error('With a = 0 there is no double angle to transform.');
         h += cadena([
-          { rot: 'Equation of departure', tex: a.tex(true) + '\\operatorname{sen} 2x + ' + b.tex(true) + '\\operatorname{sen} x = 0' },
-          { rot: 'Double breast angle', tex: '\\operatorname{sen} 2x = 2\\operatorname{sen} x \\cos x', clase: 'eq-clave' },
-          { rot: 'Substituting', tex: (a.por(fr(2))).tex(true) + '\\operatorname{sen} x \\cos x + ' + b.tex(true) + '\\operatorname{sen} x = 0' },
-          { rot: 'Common factor (never divided by sin x)', tex: '\\operatorname{sen} x \\left(' + (a.por(fr(2))).tex(true) + '\\cos x + ' + b.tex(true) + '\\right) = 0', clase: 'eq-clave' }
+          { rot: 'Starting equation', tex: sumaTex([[a, '\\sin 2x'], [b, '\\sin x']]) + ' = 0' },
+          { rot: 'Double angle of the sine', tex: '\\sin 2x = 2\\sin x \\cos x', clase: 'eq-clave' },
+          { rot: 'Substituting', tex: sumaTex([[a.por(fr(2)), '\\sin x \\cos x'], [b, '\\sin x']]) + ' = 0' },
+          { rot: 'Common factor (never divide by sin x)', tex: '\\sin x \\left(' + sumaTex([[a.por(fr(2)), '\\cos x'], [b]]) + '\\right) = 0', clase: 'eq-clave' }
         ]);
-        h += aviso('<b>Here is the classic error:</b> divide the two members between $\\operatorname{sen} x$. ' +
-          'By doing so you lose all solutions with $\\operatorname{sen} x = 0$, because you can only divide ' +
-          'between a quantity other than zero. Common factor is removed and each factor is nullified separately.');
+        h += aviso('<b>Here is the classic mistake:</b> dividing both sides by $\\sin x$. ' +
+          'Doing so loses all the solutions with $\\sin x = 0$, because you can only divide ' +
+          'by a nonzero quantity. We take out the common factor and set each factor equal to zero separately.');
         var todas = [];
-        h += '<h5 class="eq-expr-lab">First factor: ' + K('\\operatorname{sen} x = 0') + '</h5>';
+        h += '<h5 class="eq-expr-lab">First factor: ' + K('\\sin x = 0') + '</h5>';
         var T1 = S.solTrig('sen', 0);
         h += famHTML(T1) + solsTabla(T1, 'sen');
         T1.enRango.forEach(function (x) { todas.push(x); });
         var kc = b.opuesto().entre(a.por(fr(2)));
         h += '<h5 class="eq-expr-lab">Second factor: ' + K('\\cos x = ' + kc.tex(true)) + '</h5>';
         if (Math.abs(kc.val()) > 1) {
-          h += '<p>' + S.badge('without solution', 'no') + ' The Value ' + K(kc.tex(true)) + ' is out of $[-1,1]$: ' +
-            'this factor does not provide any solution.</p>';
+          h += '<p>' + S.badge('no solution', 'no') + ' The Value ' + K(kc.tex(true)) + ' is outside $[-1,1]$: ' +
+            'this factor contributes no solution.</p>';
         } else {
           var T2 = S.solTrig('cos', kc.val());
           h += famHTML(T2) + solsTabla(T2, 'cos');
@@ -649,11 +689,11 @@
         todas = todas.filter(function (x, i, A) {
           return A.findIndex(function (y) { return Math.abs(x - y) < 1e-9; }) === i;
         }).sort(function (u, v2) { return u - v2; });
-        h += S.expr('All the solutions of the first turn',
+        h += S.expr('All the solutions in the first turn',
           todas.map(function (x) { return S.anguloTex(x); }).join(', \\quad ') || '\\varnothing');
         h += circulo(todas.map(function (x, i) {
-          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
-        }), { proy: false, cap: 'Meeting the solutions of the two factors.' });
+          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
+        }), { proy: false, cap: 'Putting together the solutions of both factors.' });
         return h;
       });
   };
@@ -663,21 +703,21 @@
      ================================================================== */
   R.desigLab = function (node) {
     var OPS = {
-      mas: { et: 'c to the two members', f: function (x, c) { return x + c; }, giro: false, regla: 'a < b \\;\\Longrightarrow\\; a + c < b + c' },
-      menos: { et: 'subtract c from the two members', f: function (x, c) { return x - c; }, giro: false, regla: 'a < b \\;\\Longrightarrow\\; a - c < b - c' },
-      por: { et: 'multiply the two numbers by c', f: function (x, c) { return x * c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; ac < bc \\qquad a < b,\\; c < 0 \\;\\Longrightarrow\\; ac > bc' },
-      entre: { et: 'divide the two members by C', f: function (x, c) { return x / c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} < \\dfrac{b}{c} \\qquad a < b,\\; c < 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} > \\dfrac{b}{c}' },
+      mas: { et: 'add c to both sides', f: function (x, c) { return x + c; }, giro: false, regla: 'a < b \\;\\Longrightarrow\\; a + c < b + c' },
+      menos: { et: 'subtract c from both sides', f: function (x, c) { return x - c; }, giro: false, regla: 'a < b \\;\\Longrightarrow\\; a - c < b - c' },
+      por: { et: 'multiply both sides by c', f: function (x, c) { return x * c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; ac < bc \\\\ a < b,\\; c < 0 \\;\\Longrightarrow\\; ac > bc' },
+      entre: { et: 'divide both sides by c', f: function (x, c) { return x / c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} < \\dfrac{b}{c} \\\\[4pt] a < b,\\; c < 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} > \\dfrac{b}{c}' },
       opuesto: { et: 'change sign (multiply by −1)', f: function (x) { return -x; }, giro: true, regla: 'a < b \\;\\Longrightarrow\\; -a > -b' },
-      inverso: { et: 'take the inverse of each member', f: function (x) { return 1 / x; }, giro: null, regla: '0 < a < b \\;\\Longrightarrow\\; \\dfrac{1}{a} > \\dfrac{1}{b}' },
-      cuadrado: { et: 'square each member', f: function (x) { return x * x; }, giro: null, regla: '0 \\leq a < b \\;\\Longrightarrow\\; a^{2} < b^{2}' }
+      inverso: { et: 'take the reciprocal of each side', f: function (x) { return 1 / x; }, giro: null, regla: '0 < a < b \\;\\Longrightarrow\\; \\dfrac{1}{a} > \\dfrac{1}{b}' },
+      cuadrado: { et: 'square each side', f: function (x) { return x * x; }, giro: null, regla: '0 \\leq a < b \\;\\Longrightarrow\\; a^{2} < b^{2}' }
     };
-    S.shell(node, 'Laboratory of properties of inequalities',
-      'Choose two numbers with <code>a &lt;b</code>, apply an operation to the two members and see if the ' +
-      'inequality remains true or if the sense has turned. Numbers are written with decimal points: ' +
-      '<code>-2,5</code>, <code>3</code>, <code>0,5</code>.',
+    S.shell(node, 'Inequality properties lab',
+      'Choose two numbers with <code>a &lt; b</code>, apply an operation to both sides and see whether the ' +
+      'inequality stays true or whether its direction has flipped. Numbers can have decimals: ' +
+      '<code>-2.5</code>, <code>3</code>, <code>0.5</code>.',
       [
-        { id: 'a', label: 'First issue a', type: 'text', value: '-3', ancho: '8rem' },
-        { id: 'b', label: 'Second issue b', type: 'text', value: '5', ancho: '8rem' },
+        { id: 'a', label: 'First number a', type: 'text', value: '-3', ancho: '8rem' },
+        { id: 'b', label: 'Second number b', type: 'text', value: '5', ancho: '8rem' },
         {
           id: 'op', label: 'Operation', type: 'select', value: 'por',
           options: Object.keys(OPS).map(function (k) { return { value: k, label: OPS[k].et }; })
@@ -687,11 +727,11 @@
           type: 'presets', list: [
             { label: 'multiply by −2', apply: function (c) { c.a.value = '-3'; c.b.value = '5'; c.op.value = 'por'; c.c.value = '-2'; } },
             { label: 'multiply by 3', apply: function (c) { c.a.value = '-3'; c.b.value = '5'; c.op.value = 'por'; c.c.value = '3'; } },
-            { label: 'split by −4', apply: function (c) { c.a.value = '-8'; c.b.value = '12'; c.op.value = 'entre'; c.c.value = '-4'; } },
-            { label: 'sumar −7', apply: function (c) { c.a.value = '2'; c.b.value = '6'; c.op.value = 'mas'; c.c.value = '-7'; } },
+            { label: 'divide by −4', apply: function (c) { c.a.value = '-8'; c.b.value = '12'; c.op.value = 'entre'; c.c.value = '-4'; } },
+            { label: 'add −7', apply: function (c) { c.a.value = '2'; c.b.value = '6'; c.op.value = 'mas'; c.c.value = '-7'; } },
             { label: 'change sign', apply: function (c) { c.a.value = '1'; c.b.value = '4'; c.op.value = 'opuesto'; c.c.value = '1'; } },
             { label: 'square with negatives', apply: function (c) { c.a.value = '-5'; c.b.value = '2'; c.op.value = 'cuadrado'; c.c.value = '1'; } },
-            { label: 'inverse of positives', apply: function (c) { c.a.value = '2'; c.b.value = '5'; c.op.value = 'inverso'; c.c.value = '1'; } },
+            { label: 'reciprocals of positives', apply: function (c) { c.a.value = '2'; c.b.value = '5'; c.op.value = 'inverso'; c.c.value = '1'; } },
             { label: 'multiply by 0', apply: function (c) { c.a.value = '-3'; c.b.value = '5'; c.op.value = 'por'; c.c.value = '0'; } }
           ]
         }
@@ -703,46 +743,47 @@
         var op = OPS[v.op] ? v.op : 'por';
         if (a === b) throw Error('Choose two different numbers: with a = b there is no inequality to study.');
         var lo = Math.min(a, b), hi = Math.max(a, b);
-        if (op === 'entre' && c === 0) throw Error('Cannot be divided by 0. Choose another value of c.');
-        if (op === 'inverso' && (lo === 0 || hi === 0)) throw Error('The inverse of 0 does not exist. Choose numbers other than 0.');
+        if (op === 'entre' && c === 0) throw Error('You cannot divide by 0. Choose another value of c.');
+        if (op === 'inverso' && (lo === 0 || hi === 0)) throw Error('0 has no reciprocal. Choose nonzero numbers.');
         var A = OPS[op].f(lo, c), B = OPS[op].f(hi, c);
         var h = '';
         h += cadena([
-          { rot: 'Inequality of departure', tex: S.kf(lo, 3) + ' < ' + S.kf(hi, 3) + ' \\quad\\text{(true)}' },
-          { rot: 'Operation applied to both members', tex: '\\text{' + OPS[op].et.replace('c', '') + '}\\;' + (op === 'por' || op === 'entre' ? 'c = ' + S.kf(c, 3) : ''), clase: 'eq-clave' },
+          { rot: 'Starting inequality', tex: S.kf(lo, 3) + ' < ' + S.kf(hi, 3) + ' \\quad\\text{(true)}' },
+          { rot: 'Operation applied to both sides', tex: '\\text{' + {mas: 'add', menos: 'subtract', por: 'multiply by', entre: 'divide by', opuesto: 'change sign', inverso: 'take the reciprocal', cuadrado: 'square'}[op] + '}' +
+              (op === 'opuesto' ? '\\;(\\cdot(-1))' : '') + (['mas', 'menos', 'por', 'entre'].indexOf(op) >= 0 ? '\\; ' + (c < 0 ? '(' + S.kf(c, 3) + ')' : S.kf(c, 3)) : ''), clase: 'eq-clave' },
           {
             rot: 'Result', tex: S.kf(A, 4) + (A < B ? ' < ' : (A > B ? ' > ' : ' = ')) + S.kf(B, 4),
             clase: A < B ? 'eq-bien' : (A > B ? 'eq-mal' : 'eq-clave')
           }
         ]);
         var estado;
-        if (A === B) estado = S.badge('inequality has been destroyed', 'avi') +
-          ' The two members have remained the same: multiply by $0$ converts any inequality into an equality, ' +
-          'and so <b>never</b> you can multiply an inequation by an expression that can be zero.';
-        else if (A < B) estado = S.badge('same sense', 'si') + ' The order is preserved: the operation is increasing in this case.';
-        else estado = S.badge('the sense has turned', 'no') + ' The order is reversed: the operation is decreasing in this case.';
+        if (A === B) estado = S.badge('the inequality has been destroyed', 'avi') +
+          ' Both sides have become equal: multiplying by $0$ turns any inequality into an equality, ' +
+          'and that is why you can <b>never</b> multiply an inequality by an expression that could be zero.';
+        else if (A < B) estado = S.badge('same direction', 'si') + ' The order is preserved: the operation is increasing in this case.';
+        else estado = S.badge('the direction has flipped', 'no') + ' The order is reversed: the operation is decreasing in this case.';
         h += cajas([
           { clase: A < B ? 'eq-ok' : (A > B ? 'eq-ko' : ''), html: '<b>Reading the experiment</b><br>' + estado },
-          { html: '<b>General rule</b><br>' + KD(OPS[op].regla) }
+          { html: '<b>General rule</b><br>' + KD('\\begin{gathered}' + OPS[op].regla + '\\end{gathered}') }
         ]);
         if (op === 'cuadrado' && lo < 0) {
-          h += aviso('The square only respects the order when the two numbers are positive. With negatives ' +
-            'there is no fixed rule: therefore an inequality <b>no</b> can be squared without discussing signs.');
+          h += aviso('Squaring only preserves the order when both numbers are positive. With negatives ' +
+            'involved there is no fixed rule: that is why an inequality <b>cannot</b> be squared without checking signs.');
         }
         if (op === 'inverso' && lo * hi < 0) {
-          h += aviso('When $a$ and $b$ have different signs, the step to the reverse does not rotate or preserve the order ' +
-            'predictably: there is a jump in $0$. It is the same reason that in rational inequations ' +
-            'it cannot be multiplied on the cross.');
+          h += aviso('When $a$ and $b$ have different signs, taking reciprocals neither reverses nor preserves the order ' +
+            'predictably: there is a jump at $0$. It is the same reason why in rational inequalities ' +
+            'you cannot cross-multiply.');
         }
         h += rectaMulti([
-          { C: Conj.puntos([lo, hi]), rot: 'antes', col: COL.gris },
+          { C: Conj.puntos([lo, hi]), rot: 'before', col: COL.gris },
           { C: Conj.puntos([A, B]), rot: 'after', col: A < B ? COL.verde : COL.rojo }
         ], {
           marcas: [0], titulo: 'Position of the two numbers before and after the operation',
-          cap: 'If the point that was on the left happens to be on the right, the sense of inequality has turned.'
+          cap: 'If the point that was on the left moves to the right, the direction of the inequality has flipped.'
         });
-        h += S.expr('Justification for the negative sign rule',
-          'a < b \\iff b - a > 0 \\iff -c\\,(b-a) < 0 \\;(c<0) \\iff -cb + ca < 0 \\iff ca > cb');
+        h += S.expr('Justification of the negative-sign rule',
+          '\\begin{gathered} a < b \\iff b - a > 0 \\\\ \\overset{c<0}{\\iff} c\\,(b-a) < 0 \\\\ \\iff cb - ca < 0 \\iff ca > cb \\end{gathered}');
         return h;
       });
   };
@@ -751,21 +792,21 @@
      6 · resolutor de inecuaciones de primer grado
      ================================================================== */
   R.inecPrimerGrado = function (node) {
-    S.shell(node, 'First degree inequity step by step',
-      'Write the complete inequality in a single box, with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> ' +
+    S.shell(node, 'Linear inequality step by step',
+      'Write the whole inequality in a single box, with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> ' +
       'or <code>&lt;=</code>. Parentheses and denominators are allowed: <code>3x-5&gt;x+7</code>, ' +
       '<code>2(x-1)&lt;=5x+4</code>, <code>x/2-1&gt;=x/3</code>.',
       [
-        { id: 'ine', label: 'Inequalities', type: 'text', value: '3x-5>x+7', ancho: '22rem' },
-        { id: 'graf', label: 'See the graphic interpretation', type: 'check', value: true },
+        { id: 'ine', label: 'Inequality', type: 'text', value: '3x-5>x+7', ancho: '22rem' },
+        { id: 'graf', label: 'Show the graphical interpretation', type: 'check', value: true },
         {
           type: 'presets', list: [
             { label: '3x−5 > x+7', apply: function (c) { c.ine.value = '3x-5>x+7'; } },
             { label: '2(x−1) ≤ 5x+4', apply: function (c) { c.ine.value = '2(x-1)<=5x+4'; } },
-            { label: '−2x+6 > 0 (giro)', apply: function (c) { c.ine.value = '-2x+6>0'; } },
+            { label: '−2x+6 > 0 (flip)', apply: function (c) { c.ine.value = '-2x+6>0'; } },
             { label: 'x/2−1 ≥ x/3', apply: function (c) { c.ine.value = 'x/2-1>=x/3'; } },
-            { label: '2x+1 > 2x (siempre)', apply: function (c) { c.ine.value = '2x+1>2x'; } },
-            { label: '2x+1 < 2x (nunca)', apply: function (c) { c.ine.value = '2x+1<2x'; } },
+            { label: '2x+1 > 2x (always)', apply: function (c) { c.ine.value = '2x+1>2x'; } },
+            { label: '2x+1 < 2x (never)', apply: function (c) { c.ine.value = '2x+1<2x'; } },
             { label: '5(x−2) ≤ 5x−10', apply: function (c) { c.ine.value = '5(x-2)<=5x-10'; } }
           ]
         }
@@ -775,8 +816,8 @@
         var E = inecDe(L.izq, L.der, L.rel);
         var I = E.I, h = '';
         var pasos = [
-          { rot: 'Inequalities of departure', tex: S.pTex(L.izq) + ' ' + relTex(L.rel) + ' ' + S.pTex(L.der) },
-          { rot: 'All to one member (transposition)', tex: S.pTex(E.D) + ' ' + relTex(L.rel) + ' 0' }
+          { rot: 'Starting inequality', tex: S.pTex(L.izq) + ' ' + relTex(L.rel) + ' ' + S.pTex(L.der) },
+          { rot: 'Everything to one side (transposition)', tex: S.pTex(E.D) + ' ' + relTex(L.rel) + ' 0' }
         ];
         if (E.grado <= 0) {
           pasos.push({
@@ -784,52 +825,52 @@
             clase: 'eq-clave'
           });
           pasos.push({
-            rot: 'Solution Set', tex: I.conj.esTodo() ? 'x \\in \\mathbb{R}' : '\\varnothing',
+            rot: 'Solution set', tex: I.conj.esTodo() ? 'x \\in \\mathbb{R}' : '\\varnothing',
             clase: I.conj.esTodo() ? 'eq-bien' : 'eq-mal'
           });
           h += cadena(pasos);
           h += '<p>' + (I.conj.esTodo()
-            ? S.badge('it is always true', 'si') + ' The numerical inequality that remains is true, and does not depend on $x$: ' +
-              'any real number is a solution. The whole solution is the whole line.'
-            : S.badge('it is never fulfilled', 'no') + ' The numerical inequality that remains is false, and neither depends on $x$: ' +
-              'there is no value that fulfills it. The solution set is empty.') + '</p>';
+            ? S.badge('it is always true', 'si') + ' The remaining numerical inequality is true and does not depend on $x$: ' +
+              'every real number is a solution. The solution set is the whole line.'
+            : S.badge('it is never true', 'no') + ' The remaining numerical inequality is false, and it does not depend on $x$ either: ' +
+              'no value satisfies it. The solution set is empty.') + '</p>';
           h += rectaMulti([{ C: I.conj, rot: 'solution', col: I.conj.esTodo() ? COL.verde : COL.rojo }],
-            { marcas: [-3, 3], cap: 'Degenerate case: Inequality does not separate the line into two parts.' });
+            { marcas: [-3, 3], cap: 'Degenerate case: the inequality does not split the line into two parts.' });
           return h;
         }
         var a = E.a, b = E.b;
         pasos.push({ rot: 'Coefficient of the unknown', tex: 'a = ' + a.tex(true) + ', \\quad b = ' + b.tex(true) });
         if (I.giro) {
           pasos.push({
-            rot: 'Dividing by a negative number rotates the sense',
+            rot: 'Dividing by a negative number reverses the direction',
             tex: 'x ' + relTex(I.relFinal) + ' \\dfrac{' + b.opuesto().tex(true) + '}{' + a.tex(true) + '} = ' + I.x.tex(true),
             clase: 'eq-clave'
           });
         } else {
           pasos.push({
-            rot: 'It is divided by a positive number: meaning remains',
+            rot: 'We divide by a positive number: the direction is kept',
             tex: 'x ' + relTex(I.relFinal) + ' ' + I.x.tex(true)
           });
         }
-        pasos.push({ rot: 'Solution Set', tex: I.conj.tex(), clase: 'eq-bien' });
+        pasos.push({ rot: 'Solution set', tex: I.conj.tex(), clase: 'eq-bien' });
         h += cadena(pasos);
         h += S.kvs([
           'With inequalities: ' + K(I.conj.desig('x')),
           'With intervals: ' + K(I.conj.tex()),
-          'Border: ' + K('x = ' + I.x.tex(true)),
-          I.giro ? S.badge('the Spinning Sense', 'no') : S.badge('the sense remains', 'si'),
-          RELS[L.rel].cerrada ? 'Extreme ' + S.badge('incluido', 'si') : 'Extreme ' + S.badge('excluido', 'no')
+          'Boundary: ' + K('x = ' + I.x.tex(true)),
+          I.giro ? S.badge('the direction flips', 'no') : S.badge('the direction is kept', 'si'),
+          RELS[L.rel].cerrada ? 'Endpoint ' + S.badge('included', 'si') : 'Endpoint ' + S.badge('excluded', 'no')
         ]);
         var xv = I.frontera;
         var muestra = [xv - 2, xv - 0.5, xv, xv + 0.5, xv + 2];
-        h += S.tabla(['Test value', 'First member', 'Second member', 'Is it true?'],
+        h += S.tabla(['Test value', 'Left-hand side', 'Right-hand side', 'Does it hold?'],
           muestra.map(function (x) {
             var li = S.pEvalNum(L.izq, x), ld = S.pEvalNum(L.der, x);
             var ok = RELS[L.rel].ok(li - ld) || (RELS[L.rel].cerrada && Math.abs(li - ld) < 1e-12);
             return [K('x = ' + S.kf(x, 3)), K(S.kf(li, 3)), K(S.kf(ld, 3)), ok ? S.badge('yes', 'si') : S.badge('no', 'no')];
           }));
         h += rectaMulti([{ C: I.conj, rot: 'solution', col: COL.azul }], {
-          marcas: [0], cap: 'Filled circle: the end belongs to the set. Hollow circle: does not belong.'
+          marcas: [0], cap: 'Filled circle: the endpoint belongs to the set. Hollow circle: it does not.'
         });
         if (v.graf) {
           var af = a.val(), bf = b.val();
@@ -838,8 +879,8 @@
             { f: function () { return 0; }, col: COL.gris, dash: '6 5' }
           ], Math.floor(xv - 5), Math.ceil(xv + 5), {
             puntos: [{ x: xv, y: 0, col: COL.rojo, tex: 'x = ' + I.x.tex(true) }],
-            cap: 'To solve the inequality is to ask where is the line above (or below) the horizontal axis. ' +
-              'The cutting point with the axis separates the two zones.'
+            cap: 'Solving the inequality means asking where the line is above (or below) the horizontal axis. ' +
+              'The point where it crosses the axis separates the two regions.'
           });
         }
         return h;
@@ -850,37 +891,37 @@
      7 · dobles desigualdades
      ================================================================== */
   R.dobleDesigualdad = function (node) {
-    S.shell(node, 'Double inequalities chained',
-      'Write the two ends and the central expression of first degree. Examples of the expression: ' +
-      '<code>2x-1</code>, <code>3-x</code>, <code>x/2+1</code>. Ends support integers, decimals with commas ' +
+    S.shell(node, 'Chained double inequalities',
+      'Write both ends and the first-degree central expression. Examples of the expression: ' +
+      '<code>2x-1</code>, <code>3-x</code>, <code>x/2+1</code>. The ends accept integers, decimals ' +
       'and fractions: <code>-3</code>, <code>0.5</code>, <code>7/2</code>.',
       [
-        { id: 'lo', label: 'Far left', type: 'text', value: '-3', ancho: '7rem' },
+        { id: 'lo', label: 'Left end', type: 'text', value: '-3', ancho: '7rem' },
         {
-          id: 'r1', label: 'First relationship', type: 'select', value: '<',
+          id: 'r1', label: 'First relation', type: 'select', value: '<',
           options: [{ value: '<', label: 'less than' }, { value: '<=', label: 'less than or equal to' }]
         },
         { id: 'ex', label: 'Central expression', type: 'text', value: '2x-1', ancho: '10rem' },
         {
-          id: 'r2', label: 'Second relationship', type: 'select', value: '<=',
+          id: 'r2', label: 'Second relation', type: 'select', value: '<=',
           options: [{ value: '<', label: 'less than' }, { value: '<=', label: 'less than or equal to' }]
         },
-        { id: 'hi', label: 'Far right', type: 'text', value: '5', ancho: '7rem' },
+        { id: 'hi', label: 'Right end', type: 'text', value: '5', ancho: '7rem' },
         {
           type: 'presets', list: [
             { label: '−3 < 2x−1 ≤ 5', apply: function (c) { c.lo.value = '-3'; c.r1.value = '<'; c.ex.value = '2x-1'; c.r2.value = '<='; c.hi.value = '5'; } },
-            { label: '1 ≤ 3−x < 4 (giro)', apply: function (c) { c.lo.value = '1'; c.r1.value = '<='; c.ex.value = '3-x'; c.r2.value = '<'; c.hi.value = '4'; } },
+            { label: '1 ≤ 3−x < 4 (flip)', apply: function (c) { c.lo.value = '1'; c.r1.value = '<='; c.ex.value = '3-x'; c.r2.value = '<'; c.hi.value = '4'; } },
             { label: '0 < x/2+1 < 2', apply: function (c) { c.lo.value = '0'; c.r1.value = '<'; c.ex.value = 'x/2+1'; c.r2.value = '<'; c.hi.value = '2'; } },
             { label: '5 < 2x < 3 (empty)', apply: function (c) { c.lo.value = '5'; c.r1.value = '<'; c.ex.value = '2x'; c.r2.value = '<'; c.hi.value = '3'; } },
             { label: '−1 ≤ −3x+2 ≤ 8', apply: function (c) { c.lo.value = '-1'; c.r1.value = '<='; c.ex.value = '-3x+2'; c.r2.value = '<='; c.hi.value = '8'; } },
-            { label: '2 < 4 (Unknown)', apply: function (c) { c.lo.value = '2'; c.r1.value = '<'; c.ex.value = '3'; c.r2.value = '<'; c.hi.value = '4'; } }
+            { label: '2 < 4 (no unknown)', apply: function (c) { c.lo.value = '2'; c.r1.value = '<'; c.ex.value = '3'; c.r2.value = '<'; c.hi.value = '4'; } }
           ]
         }
       ],
       function (v) {
         var lo = S.valorSimbolico(v.lo), hi = S.valorSimbolico(v.hi);
-        var P = S.parsePol(v.ex, 'x', 'the Central Expression');
-        if (S.pGrado(P) > 1) throw Error('The central expression must be of the first degree at most.');
+        var P = S.parsePol(v.ex, 'x', 'the central expression');
+        if (S.pGrado(P) > 1) throw Error('The central expression must be of degree at most one.');
         var r1 = v.r1 === '<=' ? '<=' : '<', r2 = v.r2 === '<=' ? '<=' : '<';
         /* lo r1 P  <=>  P - lo (>= o >) 0 ;  P r2 hi  <=>  P - hi (<= o <) 0 */
         var rel1 = r1 === '<=' ? '>=' : '>', rel2 = r2;
@@ -891,10 +932,10 @@
         var izqTex = lo.tex + ' ' + relTex(r1) + ' ' + S.pTex(P) + ' ' + relTex(r2) + ' ' + hi.tex;
         var pasos = [{ rot: 'Double inequality', tex: izqTex }];
         if (lo.v > hi.v) {
-          pasos.push({ rot: 'The extremes are upside down', tex: lo.tex + ' > ' + hi.tex, clase: 'eq-mal' });
+          pasos.push({ rot: 'The ends are the wrong way around', tex: lo.tex + ' > ' + hi.tex, clase: 'eq-mal' });
         }
         pasos.push({
-          rot: 'Equivalent to a system of two inequations',
+          rot: 'It is equivalent to a system of two inequalities',
           tex: '\\begin{cases} ' + S.pTex(P) + ' ' + relTex(rel1) + ' ' + lo.tex + ' \\\\ ' +
             S.pTex(P) + ' ' + relTex(rel2) + ' ' + hi.tex + ' \\end{cases}', clase: 'eq-clave'
         });
@@ -906,9 +947,9 @@
         });
         h += cadena(pasos);
         if (E1.grado === 1 && E1.I.giro) {
-          h += aviso('The coefficient of $x$ is negative: when solving for must be <b>turn the two signs at once</b>. ' +
-            'If you work with the whole chain without breaking it apart, inequality ' + K('a < P(x) < b') +
-            ' becomes a ' + K('a\' > x > b\'') + ', which is rewritten by reading it from right to left.');
+          h += aviso('The coefficient of $x$ is negative: when solving for it you must <b>flip both signs at once</b>. ' +
+            'If you work with the whole chain without splitting it, the inequality ' + K('a < P(x) < b') +
+            ' becomes ' + K('a\' > x > b\'') + ', which we rewrite by reading it from right to left.');
         }
         h += rectaMulti([
           { C: C1, rot: 'condition 1', col: COL.azul },
@@ -916,16 +957,16 @@
           { C: CF, rot: 'intersection', col: CF.esVacio() ? COL.rojo : COL.verde }
         ], {
           titulo: 'The two conditions and their common part',
-          cap: 'The solution of a double inequality is the area in which the two conditions overlap.'
+          cap: 'The solution of a double inequality is the region where the two conditions overlap.'
         });
         h += S.kvs([
           'Solution: ' + K(CF.esVacio() ? '\\varnothing' : CF.tex()),
-          CF.esVacio() ? S.badge('without solution', 'no') : 'With inequalities: ' + K(CF.desig('x'))
+          CF.esVacio() ? S.badge('no solution', 'no') : 'With inequalities: ' + K(CF.desig('x'))
         ]);
         if (CF.esVacio()) {
-          h += aviso('The two conditions are incompatible: there is no number that meets both at once. ' +
-            'Checks if the ends are in the correct order, because a string like $5 < 2x < 3$ requires ' +
-            '$2x$ is both greater than 5 and less than 3.');
+          h += aviso('The two conditions are incompatible: no number satisfies both at once. ' +
+            'Check that the ends are in the right order, because a chain like $5 < 2x < 3$ requires ' +
+            'that $2x$ be greater than 5 and less than 3 at the same time.');
         }
         return h;
       });
@@ -935,10 +976,10 @@
      8 · sistemas de inecuaciones con una incógnita
      ================================================================== */
   R.sistemaInec = function (node) {
-    S.shell(node, 'Inequalities with an unknown',
-      'Write between two and four inequations separated by semicolon: ' +
-      '<code>3x-6&gt;0; x-5&lt;0</code>. Each is solved separately and the system is resolved ' +
-      'staying with the <b>intersection</b> of all sets.',
+    S.shell(node, 'System of inequalities in one unknown',
+      'Write between two and four inequalities separated by semicolons: ' +
+      '<code>3x-6&gt;0; x-5&lt;0</code>. Each one is solved separately and the system is solved ' +
+      'by taking the <b>intersection</b> of all the sets.',
       [
         { id: 'sis', label: 'Inequalities (separated by ;)', type: 'text', value: '3x-6>0; x-5<0', ancho: '26rem' },
         {
@@ -948,40 +989,40 @@
             { label: '2x+1≥3 ; x≤4', apply: function (c) { c.sis.value = '2x+1>=3; x<=4'; } },
             { label: 'three conditions', apply: function (c) { c.sis.value = 'x+1>0; 2x-8<0; x-1>=0'; } },
             { label: 'with denominators', apply: function (c) { c.sis.value = 'x/2-1<3; -x+2<0'; } },
-            { label: 'a Ray line', apply: function (c) { c.sis.value = 'x-1>0; x-4>0'; } },
-            { label: 'with sign twist', apply: function (c) { c.sis.value = '-2x+6>0; -x-4<0'; } }
+            { label: 'a ray', apply: function (c) { c.sis.value = 'x-1>0; x-4>0'; } },
+            { label: 'with a sign flip', apply: function (c) { c.sis.value = '-2x+6>0; -x-4<0'; } }
           ]
         }
       ],
       function (v) {
         var partes = String(v.sis || '').split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
-        if (partes.length < 2) throw Error('Write at least two inequations separated by semicolon.');
-        if (partes.length > 4) throw Error('At most four inequations, so that the figure reads well.');
+        if (partes.length < 2) throw Error('Write at least two inequalities separated by semicolons.');
+        if (partes.length > 4) throw Error('At most four inequalities, so that the figure stays readable.');
         var filas = [], lista = [], CF = Conj.todo();
         partes.forEach(function (p, i) {
-          var L = leeInec(p, 'the Inequalities ' + (i + 1));
+          var L = leeInec(p, 'the inequality ' + (i + 1));
           var E = inecDe(L.izq, L.der, L.rel);
           var C = E.I.conj;
           CF = CF.inter(C);
           filas.push([
             K(S.pTex(L.izq) + ' ' + relTex(L.rel) + ' ' + S.pTex(L.der)),
             K(S.pTex(E.D) + ' ' + relTex(L.rel) + ' 0'),
-            E.grado === 1 ? (E.I.giro ? S.badge('gira', 'no') : S.badge('does not rotate', 'si')) : S.badge('no questions asked', 'avi'),
+            E.grado === 1 ? (E.I.giro ? S.badge('flips', 'no') : S.badge('no flip', 'si')) : S.badge('no unknown', 'avi'),
             K(C.esVacio() ? '\\varnothing' : C.tex())
           ]);
           lista.push({ C: C, rot: 'condition ' + (i + 1), col: [COL.azul, COL.naranja, COL.morado, COL.teal][i % 4] });
         });
-        var h = S.tabla(['Inequalities', 'Reduced', 'Do you turn the sign?', 'Solution Set'], filas);
-        lista.push({ C: CF, rot: 'sistema', col: CF.esVacio() ? COL.rojo : COL.verde });
+        var h = S.tabla(['Inequality', 'Simplified', 'Does the sign flip?', 'Solution set'], filas);
+        lista.push({ C: CF, rot: 'system', col: CF.esVacio() ? COL.rojo : COL.verde });
         h += rectaMulti(lista, {
           titulo: 'Every condition and the final intersection',
-          cap: 'The solution of the system is the part common to all bands. It is enough for a condition to fail ' +
-            'so that the number is out.'
+          cap: 'The solution of the system is the part common to all the bands. It only takes one condition to fail ' +
+            'for the number to be left out.'
         });
-        h += S.expr('System Solution', CF.esVacio() ? '\\varnothing' : CF.tex());
+        h += S.expr('Solution of the system', CF.esVacio() ? '\\varnothing' : CF.tex());
         if (!CF.esVacio()) h += S.expr('The same solution with inequalities', CF.desig('x'));
-        else h += '<p>' + S.badge('inconsistent System', 'no') + ' Sets do not overlap: there is no number ' +
-          'meet all the conditions at once.</p>';
+        else h += '<p>' + S.badge('inconsistent system', 'no') + ' The sets do not overlap: there is no number ' +
+          'that satisfies all the conditions at once.</p>';
         var pr = [];
         if (!CF.esVacio()) {
           var t0 = CF.t[0];
@@ -1001,16 +1042,16 @@
      9 · el signo de la parábola
      ================================================================== */
   R.signoParabola = function (node) {
-    S.shell(node, 'The Sign of the Parable: The Six Cases',
-      'Move the sliders from <code>a</code>, <code>b</code> and <code>c</code> and choose the ratio. ' +
-      'The combination of <b>sign of a</b> with the <b>sign of the discriminant</b> the six possible cases, ' +
-      'and the applet highlights where you are.',
+    S.shell(node, 'The sign of the parabola: the six cases',
+      'Move the sliders for <code>a</code>, <code>b</code> and <code>c</code> and choose the relation. ' +
+      'Combining the <b>sign of a</b> with the <b>sign of the discriminant</b> gives the six possible cases, ' +
+      'and the applet highlights which one you are in.',
       [
         { id: 'a', label: 'Coefficient a', type: 'range', min: -3, max: 3, step: 0.5, value: 1 },
         { id: 'b', label: 'Coefficient b', type: 'range', min: -8, max: 8, step: 1, value: -5 },
         { id: 'c', label: 'Coefficient c', type: 'range', min: -9, max: 9, step: 1, value: 6 },
         {
-          id: 'rel', label: 'Relationship', type: 'select', value: '>',
+          id: 'rel', label: 'Relation', type: 'select', value: '>',
           options: [{ value: '>', label: 'greater than 0' }, { value: '>=', label: 'greater than or equal to 0' },
             { value: '<', label: 'less than 0' }, { value: '<=', label: 'less than or equal to 0' }]
         },
@@ -1022,7 +1063,7 @@
             { label: 'x²+x+3>0 (Δ<0)', apply: function (c) { c.a.value = 1; c.b.value = 1; c.c.value = 3; c.rel.value = '>'; } },
             { label: 'x²+x+3<0 (empty)', apply: function (c) { c.a.value = 1; c.b.value = 1; c.c.value = 3; c.rel.value = '<'; } },
             { label: '−x²+4≥0', apply: function (c) { c.a.value = -1; c.b.value = 0; c.c.value = 4; c.rel.value = '>='; } },
-            { label: '−x²−1<0 (siempre)', apply: function (c) { c.a.value = -1; c.b.value = 0; c.c.value = -1; c.rel.value = '<'; } }
+            { label: '−x²−1<0 (always)', apply: function (c) { c.a.value = -1; c.b.value = 0; c.c.value = -1; c.rel.value = '<'; } }
           ]
         }
       ],
@@ -1036,10 +1077,10 @@
         var h = '';
         if (a.n === 0n) {
           var E = inecDe(p, S.pDe([0]), rel);
-          h += aviso('With $a = 0$ the second degree term disappears and there is no longer a parable, but a line one: ' +
-            'inequalities are first degree. Move the slider from $a$ to return to the quadratic case.');
-          h += S.expr('Inequalities (first grade)', S.pTex(p) + ' ' + relTex(rel) + ' 0');
-          h += S.expr('Solution Set', E.I.conj.esVacio() ? '\\varnothing' : E.I.conj.tex());
+          h += aviso('With $a = 0$ the second-degree term disappears and there is no parabola any more, but a line: ' +
+            'the inequality is first-degree. Move the slider for $a$ to go back to the quadratic case.');
+          h += S.expr('Inequality (first-degree)', S.pTex(p) + ' ' + relTex(rel) + ' 0');
+          h += S.expr('Solution set', E.I.conj.esVacio() ? '\\varnothing' : E.I.conj.tex());
           h += rectaMulti([{ C: E.I.conj, rot: 'solution', col: COL.azul }], { marcas: [0] });
           return h;
         }
@@ -1048,29 +1089,29 @@
         var pos = a.val() > 0;
         var caso = (Q.disc > 0 ? 0 : (Q.disc === 0 ? 1 : 2)) + (pos ? 0 : 3);
         var TXTCASO = [
-          ['a > 0 y Δ > 0', 'A parabola up that cuts the axis in two points: it is negative <b>between</b> the roots and positive outside.'],
-          ['a > 0 y Δ = 0', 'Parable up tangent to the axis: it is positive everywhere except at the double root, where it is 0.'],
-          ['a > 0 y Δ < 0', 'Upward parabola that does not cut the axis: is positive for all value of x.'],
-          ['a < 0 y Δ > 0', 'A downward parabola that cuts the axis in two points: it is positive <b> between</b> the roots and negative outside.'],
-          ['a < 0 y Δ = 0', 'Parable down tangent to the axis: is negative everywhere except at the double root, where it is 0.'],
-          ['a < 0 y Δ < 0', 'Parabola down that does not cut the axis: is negative for all value of x.']
+          ['a > 0 and Δ > 0', 'Upward parabola that crosses the axis at two points: it is negative <b>between</b> the roots and positive outside.'],
+          ['a > 0 and Δ = 0', 'Upward parabola tangent to the axis: it is positive everywhere except at the double root, where it is 0.'],
+          ['a > 0 and Δ < 0', 'Upward parabola that does not meet the axis: it is positive for every value of x.'],
+          ['a < 0 y Δ > 0', 'Downward parabola that crosses the axis at two points: it is positive <b>between</b> the roots and negative outside.'],
+          ['a < 0 and Δ = 0', 'Downward parabola tangent to the axis: it is negative everywhere except at the double root, where it is 0.'],
+          ['a < 0 and Δ < 0', 'Downward parabola that does not meet the axis: it is negative for every value of x.']
         ];
-        h += S.expr('Inequalities', S.pTex(p) + ' ' + relTex(rel) + ' 0');
+        h += S.expr('Inequality', S.pTex(p) + ' ' + relTex(rel) + ' 0');
         h += S.kvs([
-          'Discriminant: ' + K('\\Delta = ' + Q.b + '^2 - 4\\cdot' + Q.a + '\\cdot' + Q.c + ' = ' + Q.disc),
-          'Branches: ' + (pos ? 'upward' : 'downward'),
+          'Discriminant: ' + K('\\Delta = ' + (Q.b < 0 ? '(' + Q.b + ')' : Q.b) + '^2 - 4\\cdot' + (Q.a < 0 ? '(' + Q.a + ')' : Q.a) + '\\cdot' + (Q.c < 0 ? '(' + Q.c + ')' : Q.c) + ' = ' + Q.disc),
+          'Opens: ' + (pos ? 'upward' : 'downward'),
           'Vertex: ' + K('\\left(' + S.kf(Q.vertice.x, 3) + ',\\; ' + S.kf(Q.vertice.y, 3) + '\\right)'),
-          Q.tipo === 'dos' ? 'Two Roots' : (Q.tipo === 'doble' ? 'Double Root' : 'No real roots')
+          Q.tipo === 'dos' ? 'Two roots' : (Q.tipo === 'doble' ? 'Double root' : 'No real roots')
         ]);
         h += '<div class="eq-disc">' + TXTCASO.map(function (t, i) {
           return '<div class="eq-disc-caja' + (i === caso ? ' eq-on' : '') + '"><b>' + t[0] + '</b>' + t[1] + '</div>';
         }).join('') + '</div>';
         if (Q.raices.length) {
-          h += S.expr('Roots (borders of the sign)',
+          h += S.expr('Roots (where the sign can change)',
             Q.raices.map(function (r, i) { return 'x_' + (i + 1) + ' = ' + r.tex(); }).join(', \\quad '));
         }
         h += S.tablaSignosHTML(T, S.pTex(p));
-        h += S.expr('Solution Set', T.conj.esVacio() ? '\\varnothing' : T.conj.tex());
+        h += S.expr('Solution set', T.conj.esVacio() ? '\\varnothing' : T.conj.tex());
         if (!T.conj.esVacio() && !T.conj.esTodo()) h += S.expr('With inequalities', T.conj.desig('x'));
         var af = a.val(), bf = b.val(), cf = c.val();
         var centro = Q.vertice.x;
@@ -1078,7 +1119,7 @@
           Math.floor(centro - 6), Math.ceil(centro + 6), {
             puntos: Q.raices.map(function (r) { return { x: r.val(), y: 0, col: COL.rojo, tex: 'x = ' + r.aprox(2) }; }),
             tope: 40,
-            cap: 'The inequity asks for the stretches of the horizontal axis where the parabola is above ' +
+            cap: 'The inequality asks for the parts of the horizontal axis where the parabola is above ' +
               '(positive values) or below (negative values).'
           });
         h += rectaMulti([{ C: T.conj, rot: 'solution', col: COL.azul }], { marcas: [0] });
@@ -1090,14 +1131,14 @@
      10 · tabla de signos de grado cualquiera
      ================================================================== */
   R.tablaSignosPol = function (node) {
-    S.shell(node, 'Table of signs and inequations of higher degree',
-      'Write the polynomial, developed or factored, and choose the relationship. Valid examples: ' +
+    S.shell(node, 'Sign charts and higher-degree inequalities',
+      'Enter the polynomial, expanded or factored, and choose the relation. Valid examples: ' +
       '<code>x^3-x</code>, <code>(x-1)(x+2)(x-3)</code>, <code>x^4-5x^2+4</code>, <code>(x-2)^2(x+1)</code>. ' +
-      'It is always compared to 0: if your inequality is not equal to zero, pass everything to a member before.',
+      'The comparison is always with 0: if your inequality does not have zero on one side, move everything to one side first.',
       [
         { id: 'p', label: 'Polynomial', type: 'text', value: 'x^3-x', ancho: '18rem' },
         {
-          id: 'rel', label: 'Relationship', type: 'select', value: '>',
+          id: 'rel', label: 'Relation', type: 'select', value: '>',
           options: [{ value: '>', label: 'greater than 0' }, { value: '>=', label: 'greater than or equal to 0' },
             { value: '<', label: 'less than 0' }, { value: '<=', label: 'less than or equal to 0' }]
         },
@@ -1114,37 +1155,36 @@
         }
       ],
       function (v) {
-        var p = S.parsePol(v.p, 'x', 'the Polynomial');
-        if (S.pEsCero(p)) throw Error('The null polynomial does not work here: write a non-zero polynomial.');
+        var p = S.parsePol(v.p, 'x', 'the polynomial');
+        if (S.pEsCero(p)) throw Error('The zero polynomial does not work here: enter a nonzero polynomial.');
         var g = S.pGrado(p);
-        if (g > 5) throw Error('At most grade 5 on this applet.');
+        if (g > 5) throw Error('At most degree 5 in this applet.');
         var rel = RELS[v.rel] ? v.rel : '>';
         var Fz = S.factorizaPol(p);
         var T = S.tablaSignos(p, rel);
         var h = '';
-        h += S.expr('Inequalities', S.pTex(p) + ' ' + relTex(rel) + ' 0');
+        h += S.expr('Inequality', S.pTex(p) + ' ' + relTex(rel) + ' 0');
         h += S.expr('Factorization', S.factorizaTexPol(Fz) + (Fz.cuads.length ? '' : ''));
         if (!T.ceros.length) {
           h += aviso('The polynomial has no real roots: it does not change sign at any point, so its sign ' +
-            'it\'s the same all the way down. It is enough to evaluate it in a single number to decide.');
+            'is the same on the whole line. Evaluating it at a single number is enough to decide.');
         } else {
-          h += S.tabla(['Root', 'Multiplication', 'Does the sign change when passing?'],
+          h += S.tabla(['Root', 'Multiplicity', 'Does the sign change across it?'],
             T.ceros.map(function (z) {
-              var m = 1;
-              Fz.lineales.forEach(function (L) { if (Math.abs(L.raiz.val() - z.v) < 1e-9) m = L.mult; });
+              var m = S.multiplicidad(p, z.v);
               return [K('x = ' + z.tex), String(m),
-                m % 2 === 1 ? S.badge('yes, change', 'si') : S.badge('no, it remains', 'no')];
+                m % 2 === 1 ? S.badge('yes, it changes', 'si') : S.badge('no, it stays the same', 'no')];
             }));
         }
         h += S.tablaSignosHTML(T, S.pTex(p));
         h += S.tabla(['Interval', 'Test number', 'Value of the polynomial', 'Sign'],
           T.trozos.map(function (t) {
             return [K(S.intervTex(t)), K(S.kf(t.muestra, 3)), K(S.kf(t.valor, 4)),
-              t.signo === '+' ? S.badge('positivo', 'si') : S.badge('negativo', 'no')];
+              t.signo === '+' ? S.badge('positive', 'si') : S.badge('negative', 'no')];
           }));
-        h += S.expr('Solution Set', T.conj.esVacio() ? '\\varnothing' : T.conj.tex());
+        h += S.expr('Solution set', T.conj.esVacio() ? '\\varnothing' : T.conj.tex());
         h += rectaMulti([{ C: T.conj, rot: 'solution', col: COL.azul }], {
-          marcas: [0], cap: 'Extremes fill in only when inequality admits of equality.'
+          marcas: [0], cap: 'Endpoints are filled in only when the inequality allows equality.'
         });
         var lo = Math.floor(Math.min.apply(null, [-2].concat(T.ceros.map(function (z) { return z.v; }))) - 2);
         var hi = Math.ceil(Math.max.apply(null, [2].concat(T.ceros.map(function (z) { return z.v; }))) + 2);
@@ -1152,8 +1192,8 @@
           lo, hi, {
             tope: 60,
             puntos: T.ceros.map(function (z) { return { x: z.v, y: 0, col: COL.rojo }; }),
-            cap: 'Between two consecutive roots the polynomial cannot change sign: that is why a single sign is sufficient ' +
-              'test number per interval.'
+            cap: 'Between two consecutive roots the polynomial cannot change sign: that is why just one ' +
+              'test number per interval is enough.'
           });
         return h;
       });
@@ -1164,18 +1204,18 @@
      ================================================================== */
   R.inecRacionalPolos = function (node) {
     S.shell(node, 'Rational inequalities and excluded values',
-      'Write the numerator, denominator, and number with which the fraction is compared. Examples: ' +
+      'Enter the numerator, the denominator and the number the fraction is compared with. Examples: ' +
       'numerator <code>x-1</code>, denominator <code>x+2</code>, comparison <code>0</code>; or ' +
-      '<code>1</code> / <code>x-3</code> compared to <code>2</code>. The comparison supports integers and fractions.',
+      '<code>1</code> / <code>x-3</code> compared with <code>2</code>. The comparison value can be an integer or a fraction.',
       [
-        { id: 'n', label: 'Numberer', type: 'text', value: 'x-1', ancho: '10rem' },
+        { id: 'n', label: 'Numerator', type: 'text', value: 'x-1', ancho: '10rem' },
         { id: 'd', label: 'Denominator', type: 'text', value: 'x+2', ancho: '10rem' },
         {
-          id: 'rel', label: 'Relationship', type: 'select', value: '>',
-          options: [{ value: '>', label: 'greater than' }, { value: '>=', label: 'greater or equal than' },
+          id: 'rel', label: 'Relation', type: 'select', value: '>',
+          options: [{ value: '>', label: 'greater than' }, { value: '>=', label: 'greater than or equal to' },
             { value: '<', label: 'less than' }, { value: '<=', label: 'less than or equal to' }]
         },
-        { id: 'k', label: 'Compares with', type: 'text', value: '0', ancho: '7rem' },
+        { id: 'k', label: 'Compared with', type: 'text', value: '0', ancho: '7rem' },
         {
           type: 'presets', list: [
             { label: '(x−1)/(x+2) > 0', apply: function (c) { c.n.value = 'x-1'; c.d.value = 'x+2'; c.rel.value = '>'; c.k.value = '0'; } },
@@ -1191,48 +1231,48 @@
       function (v) {
         var N0 = S.parsePol(v.n, 'x', 'the numerator');
         var D = S.parsePol(v.d, 'x', 'the denominator');
-        if (S.pGrado(D) < 1) throw Error('The denominator must bear the unknown: otherwise, the inequality is polynomial.');
+        if (S.pGrado(D) < 1) throw Error('The denominator must contain the unknown; otherwise, the inequality is polynomial.');
         var k = S.fraccionTxt(v.k, 'The comparison number');
         var rel = RELS[v.rel] ? v.rel : '>';
         var N = k.n === 0n ? N0 : S.pResta(N0, S.pEscala(D, k));
         var Tr = S.inecRacional(N, D, rel);
         var polos = S.raicesDe(D);
         var h = '';
-        h += S.expr('Inequalities of departure', '\\dfrac{' + S.pTex(N0) + '}{' + S.pTex(D) + '} ' + relTex(rel) + ' ' + k.tex(true));
+        h += S.expr('Starting inequality', '\\dfrac{' + S.pTex(N0) + '}{' + S.pTex(D) + '} ' + relTex(rel) + ' ' + k.tex(true));
         var pasos = [];
         pasos.push({
-          rot: 'Values to be excluded from the domain',
+          rot: 'Values to exclude from the domain',
           tex: polos.length ? polos.map(function (r) { return 'x \\neq ' + r.tex(true); }).join(', \\quad ') : '\\text{none}',
           clase: 'eq-clave'
         });
         if (k.n !== 0n) {
-          pasos.push({ rot: 'You pass everything to one member (never multiplies in cross)', tex: '\\dfrac{' + S.pTex(N0) + '}{' + S.pTex(D) + '} - ' + k.tex(true) + ' ' + relTex(rel) + ' 0' });
+          pasos.push({ rot: 'Move everything to one side (never cross-multiply)', tex: '\\dfrac{' + S.pTex(N0) + '}{' + S.pTex(D) + '} - ' + k.tex(true) + ' ' + relTex(rel) + ' 0' });
           pasos.push({ rot: 'A single fraction, with a common denominator', tex: '\\dfrac{' + S.pTex(N) + '}{' + S.pTex(D) + '} ' + relTex(rel) + ' 0', clase: 'eq-clave' });
         }
         pasos.push({
-          rot: 'The quotient sign is studied',
-          tex: '\\text{numerator zeros and denominator poles}'
+          rot: 'Study the sign of the quotient',
+          html: 'Zeros of the numerator and poles of the denominator'
         });
         h += cadena(pasos);
-        h += aviso('<b>Why can\'t you multiply on the cross:</b> multiply the two members by ' +
-          K(S.pTex(D)) + ' it requires knowing its sign, and that sign changes according to the value of the sign $x$. If the denominator ' +
-          'if it is negative, inequality will turn; if it is positive, no. Not knowing it, the step is not justified: ' +
-          'the correct thing is to leave the fraction compared with zero and study the sign of the quotient.');
+        h += aviso('<b>Why you cannot cross-multiply:</b> multiplying both sides by ' +
+          K(S.pTex(D)) + ' requires knowing its sign, and that sign changes with the value of $x$. If the denominator ' +
+          'is negative, the inequality would flip; if it is positive, it would not. Since we do not know which, the step is not justified: ' +
+          'the right approach is to compare the fraction with zero and study the sign of the quotient.');
         var filas = Tr.ceros.map(function (z) {
-          return [K('x = ' + z.tex), z.tipo === 'polo' ? S.badge('polo (null denominator)', 'no') : S.badge('zero (numer zero)', 'si'),
+          return [K('x = ' + z.tex), z.tipo === 'polo' ? S.badge('pole (denominator = 0)', 'no') : S.badge('zero (numerator = 0)', 'si'),
             z.tipo === 'polo' ? 'It can never belong to the solution: the fraction does not exist there.'
-              : (RELS[rel].cerrada ? 'It belongs to the solution, because inequality admits equality.'
-                : 'It does not belong, because inequality is strict.')];
+              : (RELS[rel].cerrada ? 'It belongs to the solution, because the inequality allows equality.'
+                : 'It does not belong, because the inequality is strict.')];
         });
-        h += S.tabla(['Border Value', 'Type', 'What happens to him?'], filas);
+        h += S.tabla(['Boundary value', 'Type', 'What happens to it'], filas);
         h += S.tablaSignosHTML(Tr, '\\dfrac{' + S.pTex(N) + '}{' + S.pTex(D) + '}');
-        h += S.expr('Solution Set', Tr.conj.esVacio() ? '\\varnothing' : Tr.conj.tex());
+        h += S.expr('Solution set', Tr.conj.esVacio() ? '\\varnothing' : Tr.conj.tex());
         h += rectaMulti([{ C: Tr.conj, rot: 'solution', col: COL.azul }], {
           marcas: polos.map(function (r) { return r.val(); }),
-          cap: 'The poles always appear as open ends, even when inequality is not strict.'
+          cap: 'Poles always appear as open endpoints, even when the inequality is not strict.'
         });
         var pruebas = Tr.trozos.map(function (t) { return t.muestra; });
-        h += S.tabla(['Test number', 'Value of the fraction', 'Does it meet inequality?'],
+        h += S.tabla(['Test number', 'Value of the fraction', 'Does it satisfy the inequality?'],
           pruebas.map(function (x) {
             var dv = S.pEvalNum(D, x);
             var val = dv === 0 ? null : S.pEvalNum(N0, x) / dv;
@@ -1258,9 +1298,11 @@
       .replace(/∪/g, 'u').replace(/∞/g, 'inf')
       .replace(/\[/g, '[').replace(/\]/g, ']');
     if (!s) return null;
-    if (s === 'r' || s === 'todor' || s === 'todos') return Conj.todo();
-    if (s === 'vacio' || s === 'vacío' || s === '0conjunto' || s === 'sinsolucion' ||
-      s === 'sinsolución' || s === '{}' || s === 'nohaysolucion') return Conj.vacio();
+    /* Palabras admitidas en los tres idiomas (ya sin espacios). */
+    if (/^(r|ℝ|todor|todos|totr|tots|allr|all|allreals)$/.test(s)) return Conj.todo();
+    if (/^(vac[ií]o|conjuntovac[ií]o|0conjunto|sinsoluci[oó]n|nohaysoluci[oó]n|buit|conjuntbuit|sensesoluci[oó]|not[eé]soluci[oó]|empty|emptyset|nosolution|none|\{\}|∅)$/.test(s)) {
+      return Conj.vacio();
+    }
 
     var partes = s.split(/u(?![a-z])/).filter(Boolean);
     var total = Conj.vacio(), alguno = false;
@@ -1339,35 +1381,35 @@
 
   R.inecAbsoluto = function (node) {
     S.shell(node, 'Inequalities with absolute value',
-      'Solve <code>|P(x)|</code> compared to a number. Within the bars write an expression of ' +
-      'first degree: <code>2x-1</code>, <code>x+3</code>, <code>3-x</code>. The comparison number supports ' +
-      'integers, decimals with commas and fractions, and also negative or zero values to see degenerate cases.',
+      'Solve <code>|P(x)|</code> compared with a number. Inside the bars, enter a ' +
+      'first-degree expression: <code>2x-1</code>, <code>x+3</code>, <code>3-x</code>. The comparison number can be ' +
+      'an integer, a decimal or a fraction, and also a negative value or zero to see the degenerate cases.',
       [
-        { id: 'p', label: 'within the absolute value', type: 'text', value: '2x-1', ancho: '11rem' },
+        { id: 'p', label: 'Inside the absolute value', type: 'text', value: '2x-1', ancho: '11rem' },
         {
-          id: 'rel', label: 'Relationship', type: 'select', value: '<',
+          id: 'rel', label: 'Relation', type: 'select', value: '<',
           options: [{ value: '<', label: 'less than' }, { value: '<=', label: 'less than or equal to' },
-            { value: '>', label: 'greater than' }, { value: '>=', label: 'greater or equal than' }]
+            { value: '>', label: 'greater than' }, { value: '>=', label: 'greater than or equal to' }]
         },
-        { id: 'k', label: 'Compares with', type: 'text', value: '3', ancho: '7rem' },
+        { id: 'k', label: 'Compared with', type: 'text', value: '3', ancho: '7rem' },
         {
           type: 'presets', list: [
             { label: '|2x−1| < 3', apply: function (c) { c.p.value = '2x-1'; c.rel.value = '<'; c.k.value = '3'; } },
             { label: '|2x−1| ≥ 3', apply: function (c) { c.p.value = '2x-1'; c.rel.value = '>='; c.k.value = '3'; } },
             { label: '|x+2| ≤ 1/2', apply: function (c) { c.p.value = 'x+2'; c.rel.value = '<='; c.k.value = '1/2'; } },
             { label: '|3−x| > 4', apply: function (c) { c.p.value = '3-x'; c.rel.value = '>'; c.k.value = '4'; } },
-            { label: '|x−1| < −2 (imposible)', apply: function (c) { c.p.value = 'x-1'; c.rel.value = '<'; c.k.value = '-2'; } },
-            { label: '|x−1| > −2 (siempre)', apply: function (c) { c.p.value = 'x-1'; c.rel.value = '>'; c.k.value = '-2'; } },
+            { label: '|x−1| < −2 (impossible)', apply: function (c) { c.p.value = 'x-1'; c.rel.value = '<'; c.k.value = '-2'; } },
+            { label: '|x−1| > −2 (always)', apply: function (c) { c.p.value = 'x-1'; c.rel.value = '>'; c.k.value = '-2'; } },
             { label: '|x−4| > 0', apply: function (c) { c.p.value = 'x-4'; c.rel.value = '>'; c.k.value = '0'; } },
             { label: '|x−4| ≤ 0', apply: function (c) { c.p.value = 'x-4'; c.rel.value = '<='; c.k.value = '0'; } }
           ]
         }
       ],
       function (v) {
-        var P = S.parsePol(v.p, 'x', 'the expression within the absolute value');
+        var P = S.parsePol(v.p, 'x', 'the expression inside the absolute value');
         var g = S.pGrado(P);
-        if (g !== 1) throw Error('Writes within the absolute value a first-degree expression, ' +
-          'type 2x-1 or 3-x. Right now the grade is ' + (isFinite(g) ? g : 0) + '.');
+        if (g !== 1) throw Error('Enter a first-degree expression inside the absolute value, ' +
+          'such as 2x-1 or 3-x. Right now the degree is ' + (isFinite(g) ? g : 0) + '.');
         var k = S.fraccionTxt(v.k, 'The comparison number');
         var rel = RELS[v.rel] ? v.rel : '<';
         var kv = k.val(), cerrada = RELS[rel].cerrada;
@@ -1375,16 +1417,16 @@
         var af = P[1].val(), bf = P[0].val(), centro = -bf / af;
         var Ptex = S.pTex(P), absTex = '\\left|' + Ptex + '\\right|';
 
-        var h = S.expr('Inequalities', absTex + ' ' + relTex(rel) + ' ' + k.tex(true));
-        h += aviso('Remember the geometric reading: ' + K(absTex) + ' is the <b>distance</b> the Number ' +
-          K(Ptex) + ' to zero. Therefore an inequality with absolute value always translates into a condition ' +
-          'over distances, and that condition breaks down into two inequalities without bars.');
+        var h = S.expr('Inequality', absTex + ' ' + relTex(rel) + ' ' + k.tex(true));
+        h += aviso('Remember the geometric meaning: ' + K(absTex) + ' is the <b>distance</b> from the number ' +
+          K(Ptex) + ' to zero. That is why an absolute value inequality always translates into a condition ' +
+          'about distances, and that condition splits into two inequalities without bars.');
 
         var pasos = [], C, tipo;
         if (kv < 0) {
           tipo = menor ? 'vacio' : 'todo';
           C = menor ? Conj.vacio() : Conj.todo();
-          pasos.push({ rot: 'The second member is negative', tex: k.tex(true) + ' < 0', clase: 'eq-clave' });
+          pasos.push({ rot: 'The right-hand side is negative', tex: k.tex(true) + ' < 0', clase: 'eq-clave' });
           pasos.push({
             rot: 'An absolute value is never negative',
             tex: absTex + ' \\geq 0 > ' + k.tex(true)
@@ -1398,11 +1440,11 @@
           h += cadena(pasos);
         } else if (kv === 0) {
           var raiz = P[0].opuesto().entre(P[1]);
-          pasos.push({ rot: 'The second member is zero', tex: absTex + ' ' + relTex(rel) + ' 0', clase: 'eq-clave' });
+          pasos.push({ rot: 'The right-hand side is zero', tex: absTex + ' ' + relTex(rel) + ' 0', clase: 'eq-clave' });
           pasos.push({ rot: 'The absolute value is 0 only at the root', tex: Ptex + ' = 0 \\iff x = ' + raiz.tex(true) });
           if (rel === '<') { C = Conj.vacio(); tipo = 'vacio'; pasos.push({ rot: 'No distance is less than zero', tex: '\\text{there is no solution}', clase: 'eq-mal' }); }
-          else if (rel === '<=') { C = Conj.punto(raiz.val()); tipo = 'punto'; pasos.push({ rot: 'Only serves the value that overrides the interior', tex: 'x = ' + raiz.tex(true), clase: 'eq-bien' }); }
-          else if (rel === '>') { C = Conj.todo().quita([raiz.val()]); tipo = 'agujero'; pasos.push({ rot: 'Everything but the root', tex: 'x \\neq ' + raiz.tex(true), clase: 'eq-bien' }); }
+          else if (rel === '<=') { C = Conj.punto(raiz.val()); tipo = 'punto'; pasos.push({ rot: 'Only the value that makes the inside zero works', tex: 'x = ' + raiz.tex(true), clase: 'eq-bien' }); }
+          else if (rel === '>') { C = Conj.todo().quita([raiz.val()]); tipo = 'agujero'; pasos.push({ rot: 'Every value except the root works', tex: 'x \\neq ' + raiz.tex(true), clase: 'eq-bien' }); }
           else { C = Conj.todo(); tipo = 'todo'; pasos.push({ rot: 'Every distance is greater than or equal to zero', tex: 'x \\in \\mathbb{R}', clase: 'eq-bien' }); }
           h += cadena(pasos);
         } else if (menor) {
@@ -1429,37 +1471,37 @@
           var E2 = inecDe(P, S.pDe([k]), cerrada ? '>=' : '>').I.conj;
           C = E1.union(E2);
           pasos.push({
-            rot: 'Large distance: two cases joined by “o”',
+            rot: 'Large distance: two cases joined by “or”',
             tex: Ptex + ' ' + relTex(relGira(rel)) + ' -' + k.tex(true) + ' \\quad\\text{or}\\quad ' +
               Ptex + ' ' + relTex(rel) + ' ' + k.tex(true),
             clase: 'eq-clave'
           });
-          pasos.push({ rot: 'Each case is resolved separately', tex: E1.desig('x') + ' \\quad\\text{or}\\quad ' + E2.desig('x') });
+          pasos.push({ rot: 'Each case is solved separately', tex: E1.desig('x') + ' \\quad\\text{or}\\quad ' + E2.desig('x') });
           pasos.push({ rot: 'Union', tex: C.esVacio() ? '\\varnothing' : C.tex(), clase: 'eq-bien' });
           h += cadena(pasos);
           h += rectaMulti([
-            { C: E1, rot: 'caso 1', col: COL.azul },
-            { C: E2, rot: 'caso 2', col: COL.naranja },
+            { C: E1, rot: 'case 1', col: COL.azul },
+            { C: E2, rot: 'case 2', col: COL.naranja },
             { C: C, rot: 'solution', col: COL.verde }
           ], { titulo: 'Union of the two cases' });
         }
 
-        h += S.expr('Solution Set', C.esVacio() ? '\\varnothing' : C.tex());
+        h += S.expr('Solution set', C.esVacio() ? '\\varnothing' : C.tex());
         if (tipo === 'vacio' || tipo === 'todo' || tipo === 'punto' || tipo === 'agujero') {
           h += rectaMulti([{ C: C, rot: 'solution', col: COL.verde }], {
             marcas: [centro],
-            cap: 'Degenerate case: the answer is not any interval, but the empty set, ' +
+            cap: 'Degenerate case: the answer is not an ordinary interval, but the empty set, ' +
               'the whole line, a single point or the line with a hole.'
           });
         }
         h += cajas([
-          { html: '<b>Centre</b><br>' + K('x = ' + S.kf(centro, 4)) + '<br><span class="ap-nota">value that overrides the interior</span>' },
-          { html: '<b>Radio</b><br>' + K(k.tex(true) + ' / \\left|' + S.fmt(af, 4).replace('.', '{,}') + '\\right|') +
-              '<br><span class="ap-nota">half-amplitude of the environment</span>' },
+          { html: '<b>Center</b><br>' + K('x = ' + S.kf(centro, 4)) + '<br><span class="ap-nota">value that makes the inside zero</span>' },
+          { html: '<b>Radius</b><br>' + K(k.tex(true) + ' / \\left|' + S.fmt(af, 4).replace('.', '.') + '\\right|') +
+              '<br><span class="ap-nota">radius of the neighborhood</span>' },
           { html: '<b>Form of the solution</b><br>' + S.badge(
-            tipo === 'intervalo' ? 'an interval' : tipo === 'union' ? 'two ray lines' :
-              tipo === 'todo' ? 'the whole line' : tipo === 'vacio' ? 'empty Set' :
-                tipo === 'punto' ? 'a single point' : 'the line without a point',
+            tipo === 'intervalo' ? 'an interval' : tipo === 'union' ? 'two rays' :
+              tipo === 'todo' ? 'the whole line' : tipo === 'vacio' ? 'empty set' :
+                tipo === 'punto' ? 'a single point' : 'the line minus one point',
             tipo === 'vacio' ? 'no' : 'si') }
         ]);
         h += ejesAuto([
@@ -1467,8 +1509,8 @@
           { f: function () { return kv; }, col: COL.rojo, dash: '7 5', label: 'y = ' + k.tex(true) }
         ], Math.floor(centro - 6), Math.ceil(centro + 6), {
           tope: 30,
-          cap: 'The graph of ' + S.esc('|ax+b|') + ' is a uve with the vertex at the root. The solution of the ' +
-            'inequation is the set of abscissa where the uve lies below (or above) the horizontal line.'
+          cap: 'The graph of ' + S.esc('|ax+b|') + ' is a V shape with its vertex at the root. The solution of the ' +
+            'inequality is the set of x-values where the V lies below (or above) the horizontal line.'
         });
         return h;
       });
@@ -1483,11 +1525,11 @@
   function noCero(a, b) { var v = ri(a, b); return v === 0 ? (b > 0 ? 1 : -1) : v; }
 
   var TIPOS = {
-    lin: 'Equation of first degree',
-    cuad: 'Second degree equation',
+    lin: 'First-degree equation',
+    cuad: 'Second-degree equation',
     trig: 'Elementary trigonometric equation',
-    i1: 'Inequalities of first degree',
-    i2: 'Inequalities of second degree'
+    i1: 'First-degree inequality',
+    i2: 'Second-degree inequality'
   };
 
   /* Genera un enunciado del tipo y nivel pedidos.
@@ -1520,14 +1562,14 @@
       tex: izqTxt + ' = ' + derTxt,
       lista: sol.x ? [sol.x.val()] : [],
       conj: sol.conj,
-      pista: 'Pass unknowns to one member and numbers to the other, and solve for by dividing by the coefficient of $x$.',
+      pista: 'Move the unknowns to one side and the numbers to the other, then solve by dividing by the coefficient of $x$.',
       resuelve: function () {
         var P = S.pRecorta(S.pResta(Iz, De));
         var h = S.expr('Equation', izqTxt + ' = ' + derTxt);
-        var pasos = [{ rot: 'All to the first member', tex: S.pTex(P) + ' = 0' }];
+        var pasos = [{ rot: 'Everything to the left-hand side', tex: S.pTex(P) + ' = 0' }];
         if (S.pGrado(P) === 1) {
           pasos.push({ rot: 'Unknowns on one side, numbers on the other', tex: P[1].tex(true) + 'x = ' + P[0].opuesto().tex(true) });
-          pasos.push({ rot: 'Solving for by dividing', tex: 'x = \\dfrac{' + P[0].opuesto().tex(true) + '}{' + P[1].tex(true) + '} = ' + sol.x.tex(true), clase: 'eq-bien' });
+          pasos.push({ rot: 'I solve by dividing', tex: 'x = \\dfrac{' + P[0].opuesto().tex(true) + '}{' + P[1].tex(true) + '} = ' + sol.x.tex(true), clase: 'eq-bien' });
         }
         h += cadena(pasos);
         if (sol.x) {
@@ -1535,8 +1577,8 @@
           h += cajas([{
             clase: cm.ok ? 'eq-ok' : 'eq-ko',
             html: '<b>Check</b><br>' + K('x = ' + sol.x.tex(true)) + '<br>' +
-              'first Member: ' + K(S.kf(cm.izq, 4)) + '<br>second member: ' + K(S.kf(cm.der, 4)) +
-              '<br>' + S.badge(cm.ok ? 'the two members agree' : 'do not match', cm.ok ? 'si' : 'no')
+              'left-hand side: ' + K(S.kf(cm.izq, 4)) + '<br>right-hand side: ' + K(S.kf(cm.der, 4)) +
+              '<br>' + S.badge(cm.ok ? 'both sides match' : 'do not match', cm.ok ? 'si' : 'no')
           }]);
         }
         return h;
@@ -1565,21 +1607,21 @@
       lista: sinSol ? [] : raices,
       conj: Q.conj,
       pista: 'Calculate the discriminant ' + K('\\Delta = b^2 - 4ac') + ' and apply the formula. If ' +
-        K('\\Delta < 0') + 'The equation has no real solution.',
+        K('\\Delta < 0') + ', the equation has no real solution.',
       resuelve: function () {
         var h = S.expr('Equation', S.pTex(P) + ' = 0');
         h += cadena([
           { rot: 'Coefficients', tex: 'a = ' + Q.a + ', \\quad b = ' + Q.b + ', \\quad c = ' + Q.c },
           { rot: 'Discriminant', tex: '\\Delta = (' + Q.b + ')^2 - 4\\cdot(' + Q.a + ')\\cdot(' + Q.c + ') = ' + Q.disc, clase: 'eq-clave' },
           {
-            rot: Q.disc > 0 ? 'Two different solutions' : Q.disc === 0 ? 'A double solution' : 'No real solution',
+            rot: Q.disc > 0 ? 'Two distinct solutions' : Q.disc === 0 ? 'A double solution' : 'No real solution',
             tex: S.raicesTex(Q), clase: Q.disc < 0 ? 'eq-mal' : 'eq-bien'
           }
         ]);
         h += ejesAuto([{ f: function (x) { return S.pEvalNum(P, x); }, col: COL.azul, label: 'y = ' + S.pTex(P) }],
           Math.floor(Math.min.apply(null, raices.concat([0])) - 3),
           Math.ceil(Math.max.apply(null, raices.concat([0])) + 3),
-          { tope: 60, cap: 'The solutions of the equation are the cut points of the parabola with the horizontal axis.' });
+          { tope: 60, cap: 'The solutions of the equation are the points where the parabola meets the horizontal axis.' });
         return h;
       }
     };
@@ -1600,14 +1642,14 @@
       tipo: 'trig', nivel: nivel, modo: 'grados',
       tex: TXT[fn] + ' x = ' + o.tex,
       lista: Tr.imposible ? [] : grados,
-      pista: 'Find the angle of the first quadrant and then the other angles with the same reason. ' +
-        'The solutions of the first turn are requested, in degrees.',
+      pista: 'Find the first-quadrant angle and then the other angles with the same ratio. ' +
+        'Give the solutions in the first turn, in degrees.',
       resuelve: function () {
         var h = S.expr('Equation', TXT[fn] + ' x = ' + o.tex);
         if (Tr.imposible) {
           h += cadena([
-            { rot: 'Tour of the function', tex: '-1 \\leq ' + TXT[fn] + ' x \\leq 1', clase: 'eq-clave' },
-            { rot: 'The requested value is off the path', tex: '\\left|' + o.tex + '\\right| > 1' },
+            { rot: 'Range of the function', tex: '-1 \\leq ' + TXT[fn] + ' x \\leq 1', clase: 'eq-clave' },
+            { rot: 'The requested value is outside the range', tex: '\\left|' + o.tex + '\\right| > 1' },
             { rot: 'Conclusion', tex: '\\text{there is no solution}', clase: 'eq-mal' }
           ]);
           return h;
@@ -1616,7 +1658,7 @@
         h += solsTabla(Tr, fn);
         h += circulo(Tr.enRango.map(function (a, i) {
           return { rad: a, col: i === 0 ? COL.azul : COL.naranja, rot: 'x_' + (i + 1) };
-        }), { label: 'Solutions of the first turn', cap: 'Each solution of the first turn is a point of the goniometric circumference.' });
+        }), { label: 'Solutions in the first turn', cap: 'Each solution in the first turn is a point on the unit circle.' });
         return h;
       }
     };
@@ -1633,21 +1675,21 @@
       tipo: 'i1', nivel: nivel, modo: 'conj',
       tex: S.pTex(Iz) + ' ' + relTex(rel) + ' ' + S.pTex(De),
       conj: In.I.conj,
-      pista: 'It all happens to one member and clears. If you divide by a negative number, the sense of inequality rotates.',
+      pista: 'Move everything to one side and solve. If you divide by a negative number, flip the direction of the inequality.',
       resuelve: function () {
-        var h = S.expr('Inequalities', S.pTex(Iz) + ' ' + relTex(rel) + ' ' + S.pTex(De));
+        var h = S.expr('Inequality', S.pTex(Iz) + ' ' + relTex(rel) + ' ' + S.pTex(De));
         var P = In.D, I = In.I;
-        var pasos = [{ rot: 'All to the first member', tex: S.pTex(P) + ' ' + relTex(rel) + ' 0' }];
+        var pasos = [{ rot: 'Everything to the left-hand side', tex: S.pTex(P) + ' ' + relTex(rel) + ' 0' }];
         if (I.grado === 1) {
-          pasos.push({ rot: 'Isolate the term with the unknown', tex: P[1].tex(true) + 'x ' + relTex(rel) + ' ' + P[0].opuesto().tex(true) });
+          pasos.push({ rot: 'I isolate the term with the unknown', tex: P[1].tex(true) + 'x ' + relTex(rel) + ' ' + P[0].opuesto().tex(true) });
           pasos.push({
-            rot: I.giro ? 'Divided by a negative number: the sense rotates' : 'Divided by a positive number: the sense is preserved',
+            rot: I.giro ? 'I divide by a negative number: the direction flips' : 'I divide by a positive number: the direction is kept',
             tex: 'x ' + relTex(I.relFinal) + ' ' + I.x.tex(true), clase: I.giro ? 'eq-clave' : ''
           });
         } else {
-          pasos.push({ rot: 'The unknown disappears', tex: I.conj.esTodo() ? '\\text{inequality is always certain}' : '\\text{inequality is never certain}', clase: 'eq-clave' });
+          pasos.push({ rot: 'The unknown disappears', tex: I.conj.esTodo() ? '\\text{inequality always true}' : '\\text{inequality never true}', clase: 'eq-clave' });
         }
-        pasos.push({ rot: 'Solution Set', tex: I.conj.esVacio() ? '\\varnothing' : I.conj.tex(), clase: 'eq-bien' });
+        pasos.push({ rot: 'Solution set', tex: I.conj.esVacio() ? '\\varnothing' : I.conj.tex(), clase: 'eq-bien' });
         h += cadena(pasos);
         h += rectaMulti([{ C: I.conj, rot: 'solution', col: COL.azul }], {});
         return h;
@@ -1666,14 +1708,14 @@
       tipo: 'i2', nivel: nivel, modo: 'conj',
       tex: S.pTex(P) + ' ' + relTex(rel) + ' 0',
       conj: T.conj,
-      pista: 'Find the roots, draw the parabola taking into account the sign of $a$ and read at which intervals ' +
-        'the graph is above or below the axis.',
+      pista: 'Find the roots, draw the parabola taking into account the sign of $a$ and read off on which intervals ' +
+        'the graph lies above or below the axis.',
       resuelve: function () {
-        var h = S.expr('Inequalities', S.pTex(P) + ' ' + relTex(rel) + ' 0');
+        var h = S.expr('Inequality', S.pTex(P) + ' ' + relTex(rel) + ' 0');
         h += cadena([
-          { rot: 'Roots of Polynomial', tex: T.ceros.length ? T.ceros.map(function (z) { return 'x = ' + z.tex; }).join(', \\quad ') : '\\text{has no real roots}' },
-          { rot: 'Main Coefficient Sign', tex: 'a = ' + S.pLider(P).tex(true) + (S.pLider(P).val() > 0 ? ' > 0 \\;\\text{(parabola up)}' : ' < 0 \\;\\text{(parabola downwards)}'), clase: 'eq-clave' },
-          { rot: 'Solution Set', tex: T.conj.esVacio() ? '\\varnothing' : T.conj.tex(), clase: 'eq-bien' }
+          { rot: 'Roots of the polynomial', tex: T.ceros.length ? T.ceros.map(function (z) { return 'x = ' + z.tex; }).join(', \\quad ') : '\\text{has no real roots}' },
+          { rot: 'Sign of the leading coefficient', tex: 'a = ' + S.pLider(P).tex(true) + (S.pLider(P).val() > 0 ? ' > 0 \\;\\text{(parabola opens upward)}' : ' < 0 \\;\\text{(parabola opens downward)}'), clase: 'eq-clave' },
+          { rot: 'Solution set', tex: T.conj.esVacio() ? '\\varnothing' : T.conj.tex(), clase: 'eq-bien' }
         ]);
         h += S.tablaSignosHTML(T, S.pTex(P));
         h += rectaMulti([{ C: T.conj, rot: 'solution', col: COL.azul }], {});
@@ -1688,7 +1730,7 @@
   function corrige(ej, txt) {
     var s = String(txt || '').trim();
     if (!s) return null;
-    var vacio = /^(vac[ií]o|sin\s*soluci[oó]n|no\s*tiene|ninguna|nada|\{\}|∅)$/i.test(s);
+    var vacio = /^((conjunto\s*)?vac[ií]o|sin\s*soluci[oó]n|no\s*tiene|ninguna|nada|(conjunt\s*)?buit|sense\s*soluci[oó]|no\s*t[eé]\s*soluci[oó]|cap|empty(\s*set)?|no\s*solution|none|\{\}|∅)$/i.test(s);
     if (ej.modo === 'conj') {
       var C = vacio ? Conj.vacio() : leeConj(s);
       if (!C) {
@@ -1703,8 +1745,8 @@
     try {
       nums = S.listaReales(s, 'your answer', 8).map(function (r) { return r.v; });
     } catch (e) {
-      return { ok: false, leido: null, msg: 'I couldn\'t read your answer. Write the separate values ' +
-        'or commas, for example <code>-2 3</code> or <code>1/2</code>. If there is no solution, write <code>empty</code>.' };
+      return { ok: false, leido: null, msg: 'I couldn\'t read your answer. Enter the values separated ' +
+        'by spaces or commas, for example <code>-2 3</code> or <code>1/2</code>. If there is no solution, write <code>empty</code>.' };
     }
     var esperados = ej.lista.slice().sort(function (u, w) { return u - w; });
     var dados = nums.slice().sort(function (u, w) { return u - w; });
@@ -1716,12 +1758,12 @@
 
   R.generaEjercicio = function (node) {
     var est = null, verSol = false, marcador = { bien: 0, total: 0 }, corregido = null;
-    S.shell(node, 'Equations and Inequations Trainer',
-      'Choose the type of exercise and level, tap <b>New exercise</b> and write your answer. ' +
-      'Numerical solutions are written separated by spaces (<code>-2 3</code>); sets, ' +
+    S.shell(node, 'Equation and inequality trainer',
+      'Choose the type of exercise and the level, press <b>New exercise</b> and type your answer. ' +
+      'Write numerical solutions separated by spaces (<code>-2 3</code>) and sets ' +
       'as intervals (<code>(2,+inf)</code>, <code>[-1,3)</code>, <code>(-inf,0)u(4,+inf)</code>) or as ' +
       'inequalities (<code>x&gt;2</code>). If there is no solution, write <code>empty</code>. ' +
-      'In trigonometrics the angles of the first turn in degrees are requested.',
+      'For trigonometric equations, give the angles of the first turn in degrees.',
       [
         {
           id: 'tipo', label: 'Type', type: 'select', value: 'lin',
@@ -1729,19 +1771,19 @@
         },
         {
           id: 'nivel', label: 'Level', type: 'select', value: '1',
-          options: [{ value: '1', label: '1 · basic' }, { value: '2', label: '2 · medio' }, { value: '3', label: '3 · avanzado' }]
+          options: [{ value: '1', label: '1 · basic' }, { value: '2', label: '2 · medium' }, { value: '3', label: '3 · advanced' }]
         },
-        { id: 'resp', label: 'Your answer', type: 'text', value: '', place: 'write here', ancho: '13rem' },
-        { id: 'bNuevo', type: 'button', label: 'New financial year', click: function (c) { est = null; verSol = false; corregido = null; c.resp.value = ''; } },
-        { id: 'bVer', type: 'button', label: 'See the solution', click: function () { verSol = true; } },
+        { id: 'resp', label: 'Your answer', type: 'text', value: '', place: 'type here', ancho: '13rem' },
+        { id: 'bNuevo', type: 'button', label: 'New exercise', click: function (c) { est = null; verSol = false; corregido = null; c.resp.value = ''; } },
+        { id: 'bVer', type: 'button', label: 'Show the solution', click: function () { verSol = true; } },
         {
           type: 'presets', list: [
-            { label: 'First grade · level 1', apply: function (c) { c.tipo.value = 'lin'; c.nivel.value = '1'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
-            { label: 'Second grade · level 2', apply: function (c) { c.tipo.value = 'cuad'; c.nivel.value = '2'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
+            { label: 'First degree · level 1', apply: function (c) { c.tipo.value = 'lin'; c.nivel.value = '1'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
+            { label: 'Second degree · level 2', apply: function (c) { c.tipo.value = 'cuad'; c.nivel.value = '2'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
             { label: 'Trigonometric · level 2', apply: function (c) { c.tipo.value = 'trig'; c.nivel.value = '2'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
-            { label: 'Inequalities 1st grade · level 2', apply: function (c) { c.tipo.value = 'i1'; c.nivel.value = '2'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
-            { label: 'Inequalities 2nd grade · level 3', apply: function (c) { c.tipo.value = 'i2'; c.nivel.value = '3'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
-            { label: 'Restart the bookmark', apply: function (c) { marcador = { bien: 0, total: 0 }; est = null; verSol = false; corregido = null; c.resp.value = ''; } }
+            { label: '1st-degree inequality · level 2', apply: function (c) { c.tipo.value = 'i1'; c.nivel.value = '2'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
+            { label: '2nd-degree inequality · level 3', apply: function (c) { c.tipo.value = 'i2'; c.nivel.value = '3'; c.resp.value = ''; est = null; verSol = false; corregido = null; } },
+            { label: 'Reset the score', apply: function (c) { marcador = { bien: 0, total: 0 }; est = null; verSol = false; corregido = null; c.resp.value = ''; } }
           ]
         }
       ],
@@ -1752,11 +1794,11 @@
           est = generaEj(tipo, nivel);
           verSol = false; corregido = null;
         }
-        var h = '<div class="ap-enun"><b>' + TIPOS[tipo] + ' · nivel ' + nivel + '</b><br>' +
-          'Resolves: ' + KD(est.tex) + '</div>';
-        h += aviso('<b>What is requested:</b> ' +
+        var h = '<div class="ap-enun"><b>' + TIPOS[tipo] + ' · level ' + nivel + '</b><br>' +
+          'Solve: ' + KD(est.tex) + '</div>';
+        h += aviso('<b>What to find:</b> ' +
           (est.modo === 'conj' ? 'the solution set, written as an interval or as an inequality.'
-            : est.modo === 'grados' ? 'solutions of the first turn, in degrees and separated by spaces.'
+            : est.modo === 'grados' ? 'the solutions in the first turn, in degrees and separated by spaces.'
               : 'all solutions, separated by spaces.'));
 
         var res = corrige(est, v.resp);
@@ -1767,21 +1809,21 @@
             if (corregido !== res.ok) { marcador.total++; if (res.ok) marcador.bien++; corregido = res.ok; }
             h += cajas([{
               clase: res.ok ? 'eq-ok' : 'eq-ko',
-              html: '<b>' + (res.ok ? 'Right' : 'Not yet') + '</b><br>I have read ' + K(res.leido) + '<br>' +
-                '<span class="ap-nota">' + (res.ok ? 'Matches the whole solution.'
-                  : 'Check the sign, open or closed ends and if any solution is missing.') + '</span>'
+              html: '<b>' + (res.ok ? 'Correct' : 'Not yet') + '</b><br>I have read ' + K(res.leido) + '<br>' +
+                '<span class="ap-nota">' + (res.ok ? 'It matches the solution set.'
+                  : 'Check the sign, the open or closed endpoints and whether any solution is missing.') + '</span>'
             }]);
           }
         } else {
           corregido = null;
-          h += aviso('Type your answer in the box and it will correct itself. ' +
+          h += aviso('Type your answer in the box and it will be checked automatically. ' +
             '<b>Hint:</b> ' + est.pista);
         }
         if (verSol) {
-          h += '<h5 class="ap-sub">Step by step solution</h5>';
+          h += '<h5 class="ap-sub">Step-by-step solution</h5>';
           h += est.resuelve();
         }
-        h += S.kvs(['Attempts: ' + marcador.total, 'Hits: ' + marcador.bien,
+        h += S.kvs(['Attempts: ' + marcador.total, 'Correct: ' + marcador.bien,
           'Percentage: ' + (marcador.total ? Math.round(100 * marcador.bien / marcador.total) : 0) + ' %']);
         return h;
       });
@@ -1792,73 +1834,73 @@
      ================================================================== */
   var QUIZ = [
     {
-      p: 'The equation $\\operatorname{sen} x = \\dfrac{1}{2}$, in all real numbers, has...',
-      ops: ['two solutions', 'four solutions', 'infinite Solutions'],
+      p: 'Over all real numbers, the equation $\\sin x = \\dfrac{1}{2}$ has…',
+      ops: ['two solutions', 'four solutions', 'infinitely many solutions'],
       ok: 2,
-      expl: 'Trigonometric ratios are periodic: each solution of the first turn generates a family ' +
-        'whole by adding $2k\\pi$. There are endless solutions, even if only two are in place $[0,2\\pi)$.'
+      expl: 'Trigonometric ratios are periodic: each solution in the first turn generates a whole family ' +
+        'by adding $2k\\pi$. There are infinitely many solutions, although only two lie in $[0,2\\pi)$.'
     },
     {
       p: 'The equation $\\cos x = \\dfrac{3}{2}$...',
-      ops: ['you have two solutions', 'has no solution', 'you have only one solution'],
+      ops: ['has two solutions', 'has no solution', 'has only one solution'],
       ok: 1,
-      expl: 'The cosine of an angle is the abscissa of a point on the circumference of radius 1, so ' +
-        'it is always between $-1$ and $1$. As $\\dfrac{3}{2} > 1$, there is no possible angle.'
+      expl: 'The cosine of an angle is the x-coordinate of a point on the circle of radius 1, so ' +
+        'it is always between $-1$ and $1$. Since $\\dfrac{3}{2} > 1$, no angle is possible.'
     },
     {
       p: 'The solutions of $\\cos x = 0$ in the first turn $[0,2\\pi)$ are...',
-      ops: ['\\(0\\) y \\(\\pi\\)', '\\(\\pi/2\\) y \\(3\\pi/2\\)', 'solo \\(\\pi/2\\)'],
+      ops: ['\\(0\\) and \\(\\pi\\)', '\\(\\pi/2\\) and \\(3\\pi/2\\)', 'only \\(\\pi/2\\)'],
       ok: 1,
-      expl: 'The cosine is nullified at the two points of the circumference that are on the vertical axis: ' +
-        '$x = \\dfrac{\\pi}{2}$ y $x = \\dfrac{3\\pi}{2}$.'
+      expl: 'The cosine is zero at the two points of the circle that lie on the vertical axis: ' +
+        '$x = \\dfrac{\\pi}{2}$ and $x = \\dfrac{3\\pi}{2}$.'
     },
     {
-      p: 'The solution family of $\\operatorname{tg} x = 1$ is...',
-      ops: ['\\(\\pi/4 + 2k\\pi\\)', '\\(\\pi/4 + k\\pi\\)', '\\(\\pi/4 + 2k\\pi\\) y \\(3\\pi/4 + 2k\\pi\\)'],
+      p: 'The family of solutions of $\\tan x = 1$ is…',
+      ops: ['\\(\\pi/4 + 2k\\pi\\)', '\\(\\pi/4 + k\\pi\\)', '\\(\\pi/4 + 2k\\pi\\) and \\(3\\pi/4 + 2k\\pi\\)'],
       ok: 1,
-      expl: 'The tangent has a period $\\pi$, not $2\\pi$: that is why the solutions are grouped into a single ' +
+      expl: 'The tangent has period $\\pi$, not $2\\pi$: that is why the solutions group into a single ' +
         'family with $+k\\pi$.'
     },
     {
       p: 'If $-2x > 6$, then...',
       ops: ['\\(x > -3\\)', '\\(x < -3\\)', '\\(x > 3\\)'],
       ok: 1,
-      expl: 'By dividing the two members by $-2$, which is negative, the sense of inequality turns: ' +
-        'queda $x < -3$.'
+      expl: 'Dividing both sides by $-2$, which is negative, flips the direction of the inequality: ' +
+        'we get $x < -3$.'
     },
     {
       p: 'The solution set of $0\\cdot x > 5$ is...',
-      ops: ['\\(\\mathbb{R}\\)', 'the Empty Set', '\\(x > 5\\)'],
+      ops: ['\\(\\mathbb{R}\\)', 'the empty set', '\\(x > 5\\)'],
       ok: 1,
-      expl: 'As soon as the unknown remains $0 > 5$, which is false: no number meets it.'
+      expl: 'When the unknown cancels we get $0 > 5$, which is false: no number satisfies it.'
     },
     {
       p: 'In the inequality $\\dfrac{x-1}{x+2} \\geq 0$, the value $x = -2$...',
-      ops: ['belongs to the solution', 'does not belong, because it cancels the denominator', 'it belongs only if inequality is not strict'],
+      ops: ['belongs to the solution', 'does not belong, because it makes the denominator zero', 'belongs only if the inequality is not strict'],
       ok: 1,
-      expl: 'In $x=-2$ the fraction does not exist. The poles are always excluded, even if inequality admits ' +
-        'equality; that is why they appear as open ends.'
+      expl: 'At $x=-2$ the fraction does not exist. Poles are always excluded, even if the inequality allows ' +
+        'equality; that is why they appear as open endpoints.'
     },
     {
       p: 'The solution set of $x^2 + 1 > 0$ is...',
-      ops: ['\\(\\mathbb{R}\\)', 'the Empty Set', '\\((-1,1)\\)'],
+      ops: ['\\(\\mathbb{R}\\)', 'the empty set', '\\((-1,1)\\)'],
       ok: 0,
-      expl: 'The discriminant is negative and $a>0$: the parabola is whole above the axis, so the ' +
-        'inequality is always met.'
+      expl: 'The discriminant is negative and $a>0$: the parabola lies entirely above the axis, so the ' +
+        'inequality always holds.'
     },
     {
       p: 'The solution set of $x^2 - 4 \\leq 0$ is...',
       ops: ['\\((-\\infty,-2] \\cup [2,+\\infty)\\)', '\\([-2,2]\\)', '\\((-2,2)\\)'],
       ok: 1,
-      expl: 'The roots are $-2$ and $2$, and the parable is below the axis between them. As the ' +
-        'inequality admits equality, extremes come in: $[-2,2]$.'
+      expl: 'The roots are $-2$ and $2$, and the parabola is below the axis between them. Since the ' +
+        'inequality allows equality, the endpoints are included: $[-2,2]$.'
     },
     {
       p: 'The solution set of $|x-3| < 2$ is...',
       ops: ['\\((1,5)\\)', '\\((-\\infty,1) \\cup (5,+\\infty)\\)', '\\([1,5]\\)'],
       ok: 0,
-      expl: 'It reads as a distance: numbers that are far from $3$ less than $2$ form the interval ' +
-        'open $(1,5)$, i.e. $1 < x < 5$.'
+      expl: 'It reads as a distance: the numbers whose distance from $3$ is less than $2$ form the ' +
+        'open interval $(1,5)$, that is, $1 < x < 5$.'
     }
   ];
 
@@ -1874,23 +1916,23 @@
   R.autoevaluacion = function (node) {
     var verTodo = false;
     var campos = QUIZ.map(function (q, i) {
-      var ops = [{ value: '', label: '— elige —' }];
+      var ops = [{ value: '', label: '— choose —' }];
       q.limpio.forEach(function (t, j) {
         ops.push({ value: String(j), label: String.fromCharCode(97 + j) + ') ' + t });
       });
       return { id: 'q' + i, label: 'Question ' + (i + 1), type: 'select', value: '', options: ops, ancho: '13rem' };
     });
-    campos.push({ id: 'bVer', type: 'button', label: 'View All Commented Answers', click: function () { verTodo = true; } });
+    campos.push({ id: 'bVer', type: 'button', label: 'Show all answers with comments', click: function () { verTodo = true; } });
     campos.push({
       type: 'presets', list: [
-        { label: 'Empty answers', apply: function (c) { verTodo = false; QUIZ.forEach(function (q, i) { c['q' + i].value = ''; }); } },
+        { label: 'Clear answers', apply: function (c) { verTodo = false; QUIZ.forEach(function (q, i) { c['q' + i].value = ''; }); } },
         { label: 'Hide comments', apply: function () { verTodo = false; } }
       ]
     });
 
-    S.shell(node, 'Self-assessment of the topic',
-      'Ten review questions on trigonometric equations and inequations. Choose an answer in each ' +
-      'drop-down: the correction appears instantly. The button below shows all the comments, ' +
+    S.shell(node, 'Topic self-assessment',
+      'Ten review questions on trigonometric equations and inequalities. Choose an answer in each ' +
+      'drop-down list: feedback appears instantly. The button below shows all the comments; ' +
       'use it only after you have tried.',
       campos,
       function (v) {
@@ -1906,24 +1948,24 @@
               return String.fromCharCode(97 + j) + ') ' + S.esc(t);
             }).join(' &nbsp;·&nbsp; ') + '</div>';
           var estado = elegida === null ? S.badge('unanswered', 'info')
-            : acierto ? S.badge('correcta', 'si') : S.badge('incorrecta', 'no');
+            : acierto ? S.badge('correct', 'si') : S.badge('incorrect', 'no');
           var coment = (verTodo || (elegida !== null && !acierto))
             ? '<div class="ap-nota">' + (elegida !== null && !acierto
-              ? 'The good answer is the <b>' + String.fromCharCode(97 + q.ok) + '</b>. ' : '') + q.expl + '</div>'
+              ? 'The correct answer is <b>' + String.fromCharCode(97 + q.ok) + '</b>. ' : '') + q.expl + '</div>'
             : (elegida !== null && acierto ? '<div class="ap-nota">' + q.expl + '</div>' : '');
           return [enun, estado + coment];
         });
-        h += S.tabla(['Question', 'Correctness'], filas, { thPrimera: false });
+        h += S.tabla(['Question', 'Feedback'], filas, { thPrimera: false });
         var pct = contestadas ? Math.round(100 * bien / contestadas) : 0;
         h += S.resultado(bien + ' / ' + QUIZ.length, 'correct answers');
-        h += S.kvs(['Answered: ' + contestadas + ' of ' + QUIZ.length, 'Hits: ' + bien,
-          'Percentage of respondents: ' + pct + ' %']);
+        h += S.kvs(['Answered: ' + contestadas + ' of ' + QUIZ.length, 'Correct: ' + bien,
+          'Percentage of those answered: ' + pct + ' %']);
         h += aviso(contestadas < QUIZ.length
-          ? 'You still have questions to answer. No questions ask for long calculations: all of them are ' +
-            'they respond by reasoning about the type of equation or inequation.'
+          ? 'You still have unanswered questions. No question needs long calculations: all of them can be ' +
+            'answered by reasoning about the type of equation or inequality.'
           : (bien === QUIZ.length
-            ? 'Complete test and without failures. Go to the exercise trainer and work level 3.'
-            : 'Review the sections of the failed questions before proceeding with the proposed exercises.'));
+            ? 'Test completed with no mistakes. Go to the exercise trainer and work on level 3.'
+            : 'Review the sections for the questions you got wrong before moving on to the proposed exercises.'));
         return h;
       });
   };

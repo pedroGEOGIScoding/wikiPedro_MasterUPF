@@ -63,13 +63,18 @@
     if (max - min < 2) { var c0 = (min + max) / 2; min = c0 - 2.5; max = c0 + 2.5; }
     var pad = (max - min) * 0.28 + 0.5;
     min = Math.floor(min - pad); max = Math.ceil(max + pad);
-    var W = 1000, alto = 98, top = opts.titulo ? 52 : 22;
+    var W = S.anchoLienzo(1000), alto = 98, top = opts.titulo ? 52 : 22;
     var H = top + alto * list.length + 20, mx = 210;
+    if (W < 1000) {
+      var largo = Math.max.apply(null, list.map(function (it) { return String(it.rot || '').length; }));
+      mx = Math.min(210, Math.round(largo * 10.5) + 48);
+    }
     function X(v) {
       var w = Math.min(Math.max(v, min), max);
       return mx + (w - min) / (max - min) * (W - mx - 56);
     }
-    var pasoE = Math.max(1, Math.round((max - min) / 12));
+    var anchoNum = Math.max(String(min).length, String(max).length) * 10 + 10;
+    var pasoE = Math.max(1, Math.round((max - min) / 12), Math.ceil(anchoNum / ((W - mx - 56) / (max - min))));
     var b = '';
     list.forEach(function (it, idx) {
       var yy = top + alto * idx + alto / 2;
@@ -87,19 +92,27 @@
         b += S.line(X(v), yy - 7, X(v), yy + 7, '#90a4ae', 1.4);
         b += S.txt(X(v), yy + 30, S.etq(v, 0), { size: 17, fill: '#546e7a' });
       }
+      /* cada extremo se dibuja una sola vez; si dos rótulos quedan muy juntos, el segundo sube */
+      var ext = [];
       it.C.t.forEach(function (i) {
         [[i.a, i.ai], [i.b, i.bi]].forEach(function (par) {
-          if (!isFinite(par[0])) return;
-          b += par[1] ? S.circle(X(par[0]), yy, 10, col, '#fff', 3)
-            : S.circle(X(par[0]), yy, 10, '#fff', col, 3.2);
-          b += S.txt(X(par[0]), yy - 24, S.etq(par[0], 2), { size: 18, fill: col, weight: '700' });
+          if (isFinite(par[0]) && !ext.some(function (e) { return Math.abs(e[0] - par[0]) < 1e-9; })) ext.push(par);
         });
+      });
+      var finX = -1e9;
+      ext.sort(function (a, c) { return a[0] - c[0]; }).forEach(function (par) {
+        b += par[1] ? S.circle(X(par[0]), yy, 10, col, '#fff', 3)
+          : S.circle(X(par[0]), yy, 10, '#fff', col, 3.2);
+        var et = S.etq(par[0], 2), medio = String(et).length * 5.2, x = X(par[0]);
+        var alto = x - medio < finX + 4;
+        if (!alto) finX = x + medio;
+        b += S.txt(x, yy - (alto ? 43 : 22), et, { size: 18, fill: col, weight: '700' });
       });
       if (it.C.esVacio()) b += S.txt((mx + W) / 2, yy - 24, 'conjunto vacío', { size: 19, fill: COL.rojo, weight: '700' });
       else if (it.C.esTodo()) b += S.txt((mx + W) / 2, yy - 26, 'toda la recta real', { size: 18, fill: COL.verde, weight: '700' });
       b += S.txt(mx - 42, yy + 7, S.esc(it.rot || ''), { size: 19, anchor: 'end', fill: '#263238', weight: '600' });
     });
-    if (opts.titulo) b = S.txt(W / 2, 32, S.esc(opts.titulo), { size: 21, weight: '700', fill: COL.azulOsc }) + b;
+    if (opts.titulo) b = S.txt(W / 2, 32, S.esc(opts.titulo), { size: Math.max(13, Math.min(21, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
     return S.svgWrap(b, W, H, opts.label || 'Conjuntos solución sobre la recta real', opts.cap);
   }
 
@@ -198,18 +211,31 @@
   function circulo(angs, opts) {
     opts = opts || {};
     var W = 1000, H = 560, cx = W / 2, cy = H / 2, Rr = 198;
+    var chico = S.anchoLienzo(W) < 900, kf = chico ? 1.3 : 1;
+    var puestos = [];
+    function T(x, y, t, o) {
+      if (chico) {
+        o.size = Math.round(o.size * kf);
+        var medio = String(t).length * o.size * 0.27;
+        if (!o.anchor || o.anchor === 'middle') x = Math.max(174 + medio, Math.min(x, 846 - medio));
+      }
+      /* un mismo rótulo en el mismo sitio (ángulos simétricos) solo se escribe una vez */
+      if (puestos.some(function (q) { return q[2] === t && Math.abs(q[0] - x) < 2 && Math.abs(q[1] - y) < 2; })) return '';
+      puestos.push([x, y, t]);
+      return S.txt(x, y, t, o);
+    }
     function PX(t) { return cx + Rr * Math.cos(t); }
     function PY(t) { return cy - Rr * Math.sin(t); }
     var b = '';
     b += S.line(cx - Rr - 96, cy, cx + Rr + 96, cy, '#607d8b', 2);
     b += S.line(cx, cy + Rr + 74, cx, cy - Rr - 74, '#607d8b', 2);
-    b += S.txt(cx + Rr + 78, cy - 14, 'eje del coseno', { size: 17, fill: '#78909c', anchor: 'middle' });
-    b += S.txt(cx + 104, cy - Rr - 56, 'eje del seno', { size: 17, fill: '#78909c' });
+    b += T(cx + Rr + 78, chico ? cy - 30 : cy - 14, 'eje del coseno', { size: 17, fill: '#78909c', anchor: 'middle' });
+    b += T(cx + 104, cy - Rr - 62, 'eje del seno', { size: 17, fill: '#78909c' });
     b += S.circle(cx, cy, Rr, 'none', '#90a4ae', 2.2);
-    b += S.txt(cx + Rr + 4, cy + 26, '1', { size: 17, fill: '#78909c' });
-    b += S.txt(cx - Rr - 4, cy + 26, '−1', { size: 17, fill: '#78909c' });
-    b += S.txt(cx - 22, cy - Rr - 6, '1', { size: 17, fill: '#78909c' });
-    b += S.txt(cx - 26, cy + Rr + 22, '−1', { size: 17, fill: '#78909c' });
+    b += T(cx + Rr + 4, cy + 26, '1', { size: 17, fill: '#78909c' });
+    b += T(cx - Rr - 4, cy + 26, '−1', { size: 17, fill: '#78909c' });
+    b += T(cx - 22, cy - Rr - 6, '1', { size: 17, fill: '#78909c' });
+    b += T(cx - 26, cy + Rr + 22, '−1', { size: 17, fill: '#78909c' });
 
     if (opts.notables !== false) {
       S.NOTABLES.forEach(function (n) {
@@ -217,15 +243,15 @@
         b += S.line(cx + 0.955 * Rr * Math.cos(t), cy - 0.955 * Rr * Math.sin(t),
           cx + 1.045 * Rr * Math.cos(t), cy - 1.045 * Rr * Math.sin(t), '#b0bec5', 1.8);
         var g = Math.round(n.v * 180);
-        if (g % 30 === 0 || g % 45 === 0) {
-          b += S.txt(cx + (Rr + 26) * Math.cos(t), cy - (Rr + 26) * Math.sin(t) + 6,
+        if ((g % 30 === 0 || g % 45 === 0) && !angs.some(function (A) { return A.rot === g + '°'; })) {
+          b += T(cx + (Rr + 26) * Math.cos(t), cy - (Rr + 26) * Math.sin(t) + 6,
             g + '°', { size: 14, fill: '#90a4ae' });
         }
       });
     }
     if (opts.tg) {
       b += S.line(cx + Rr, cy - Rr - 64, cx + Rr, cy + Rr + 64, '#cfd8dc', 2, '6 5');
-      b += S.txt(cx + Rr + 66, cy + Rr + 56, 'recta tangente', { size: 15, fill: '#90a4ae' });
+      b += T(cx + Rr + 66, cy + Rr + 56, 'recta tangente', { size: 15, fill: '#90a4ae' });
     }
 
     angs.forEach(function (A, idx) {
@@ -248,9 +274,9 @@
            separa del eje vertical para no pisar el segmento del seno. */
         var yCos = Math.sin(t2) < 0 ? cy - 20 : cy + 36;
         var xCos = (cx + px) / 2 + (px >= cx ? 44 : -44);
-        b += S.txt(xCos, yCos, 'cos = ' + S.etq(Math.cos(t2), 3), { size: 18, fill: COL.naranja, weight: '700' });
+        b += T(xCos, yCos, 'cos = ' + S.etq(Math.cos(t2), 3), { size: 18, fill: COL.naranja, weight: '700' });
         var yLab = (cy + py) / 2 + (Math.abs(py - cy) < 34 ? (py <= cy ? -26 : 26) : 6);
-        b += S.txt(cx - 74, yLab, 'sen = ' + S.etq(Math.sin(t2), 3), { size: 18, fill: COL.verde, weight: '700' });
+        b += T(cx - 74, yLab, 'sen = ' + S.etq(Math.sin(t2), 3), { size: 18, fill: COL.verde, weight: '700' });
       }
       if (opts.tg && Math.abs(Math.cos(t2)) > 0.045) {
         var tv = Math.tan(t2);
@@ -258,16 +284,17 @@
           var yt = cy - Rr * tv;
           b += S.line(cx, cy, cx + Rr, yt, col, 1.8, '4 4');
           b += S.circle(cx + Rr, yt, 8, COL.morado, '#fff', 2.4);
-          b += S.txt(cx + Rr + 78, yt + 6, 'tg = ' + S.etq(tv, 3), { size: 17, fill: COL.morado, weight: '700' });
+          b += T(cx + Rr + 78, yt + 6, 'tg = ' + S.etq(tv, 3), { size: 17, fill: COL.morado, weight: '700' });
         }
       }
       b += S.line(cx, cy, px, py, col, 3.4);
       b += S.circle(px, py, 9.5, col, '#fff', 2.6);
       if (A.rot) {
-        b += S.txt(cx + (Rr + 62) * Math.cos(t2), cy - (Rr + 62) * Math.sin(t2) + 7,
+        b += T(cx + (Rr + 62) * Math.cos(t2), cy - (Rr + 62) * Math.sin(t2) + 7,
           S.esc(A.rot), { size: 20, fill: col, weight: '700' });
       }
     });
+    if (chico) { b = '<g transform="translate(-170,0)">' + b + '</g>'; W = 680; }
     return S.svgWrap(b, W, H, opts.label || 'Circunferencia goniométrica', opts.cap);
   }
 
@@ -328,7 +355,7 @@
     h += '<p><b>Familias (todas las soluciones):</b></p>' + famHTML(Tr);
     h += solsTabla(Tr, fn);
     h += circulo(Tr.enRango.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: i === 0 ? COL.azul : COL.rojo };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: i === 0 ? COL.azul : COL.rojo };
     }), {
       proy: opts.proy !== false, tg: fn === 'tg',
       cap: 'Las soluciones del primer giro, marcadas sobre la circunferencia. Cada una arrastra infinitas más, ' +
@@ -348,13 +375,26 @@
   }
 
   /* Resuelve una cuadrática en t = razón trigonométrica. */
+  /* suma de términos [coeficiente, factor]: sin «1x», sin «+ -» y sin términos nulos */
+  function sumaTex(ts) {
+    var s = '';
+    ts.forEach(function (t) {
+      var c = t[0], f = t[1] || '';
+      if (c.n === 0n) return;
+      var neg = c.n < 0n, ab = neg ? c.opuesto() : c;
+      var cuerpo = f && ab.n === 1n && ab.d === 1n ? '' : ab.tex(true);
+      s += (s ? (neg ? ' - ' : ' + ') : (neg ? '-' : '')) + cuerpo + f;
+    });
+    return s || '0';
+  }
+
   function bloqueCuadEnT(a, b, c, fn, cabecera) {
     var Q = S.solCuadratica(a, b, c);
-    var vt = fn === 'sen' ? 'sen x' : (fn === 'cos' ? '\\cos x' : '\\operatorname{tg} x');
+    var vt = TXT[fn] + ' x';
     var h = cadena(cabecera.concat([
       { rot: 'Cambio de variable', tex: 't = ' + TXT[fn] + ' x \\;\\Longrightarrow\\; ' + S.pTex(S.pDe([c, b, a]), 't') + ' = 0' },
       {
-        rot: 'Discriminante', tex: '\\Delta = ' + Q.b + '^2 - 4\\cdot(' + Q.a + ')\\cdot(' + Q.c + ') = ' + Q.disc,
+        rot: 'Discriminante', tex: '\\Delta = ' + (Q.b < 0 ? '(' + Q.b + ')' : Q.b) + '^2 - 4\\cdot' + (Q.a < 0 ? '(' + Q.a + ')' : Q.a) + '\\cdot' + (Q.c < 0 ? '(' + Q.c + ')' : Q.c) + ' = ' + Q.disc,
         clase: Q.disc < 0 ? 'eq-mal' : 'eq-clave'
       }
     ]));
@@ -401,7 +441,7 @@
     h += S.expr('Todas las soluciones del primer giro',
       todas.map(function (a) { return S.anguloTex(a); }).join(', \\quad ') || '\\varnothing');
     h += circulo(todas.map(function (a, i) {
-      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
+      return { rad: a, rot: S.gradTex(a).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado][i % 4] };
     }), { proy: false, cap: 'Las ' + todas.length + ' soluciones del intervalo $[0,2\\pi)$ sobre la circunferencia.' });
     return h;
   }
@@ -595,9 +635,9 @@
           /* a(1 - u²) + b·u + c = 0  ->  -a u² + b u + (a+c) = 0 */
           var A2 = a.opuesto(), B2 = b, C2 = a.mas(c);
           var cab = [
-            { rot: 'Ecuación de partida', tex: a.tex(true) + TXT[cuadrada] + '^{2} x + ' + b.tex(true) + TXT[lineal] + ' x + ' + c.tex(true) + ' = 0' },
+            { rot: 'Ecuación de partida', tex: sumaTex([[a, TXT[cuadrada] + '^{2} x'], [b, TXT[lineal] + ' x'], [c]]) + ' = 0' },
             { rot: 'Identidad fundamental', tex: '\\operatorname{sen}^{2} x + \\cos^{2} x = 1 \\;\\Longrightarrow\\; ' + TXT[cuadrada] + '^{2} x = 1 - ' + TXT[lineal] + '^{2} x', clase: 'eq-clave' },
-            { rot: 'Sustituyendo, todo queda en ' + (lineal === 'sen' ? 'seno' : 'coseno'), tex: A2.tex(true) + TXT[lineal] + '^{2} x + ' + B2.tex(true) + TXT[lineal] + ' x + ' + C2.tex(true) + ' = 0' }
+            { rot: 'Sustituyendo, todo queda en ' + (lineal === 'sen' ? 'seno' : 'coseno'), tex: sumaTex([[A2, TXT[lineal] + '^{2} x'], [B2, TXT[lineal] + ' x'], [C2]]) + ' = 0' }
           ];
           h += bloqueCuadEnT(A2, B2, C2, lineal, cab);
           h += aviso('Fíjate en el orden: <b>primero</b> se unifican las razones con la identidad y <b>después</b> ' +
@@ -610,9 +650,9 @@
           /* a(2cos²x - 1) + b cos x + c = 0  ->  2a cos² + b cos + (c - a) = 0 */
           var A3 = a.por(fr(2)), B3 = b, C3 = c.menos(a);
           var cab3 = [
-            { rot: 'Ecuación de partida', tex: a.tex(true) + '\\cos 2x + ' + b.tex(true) + '\\cos x + ' + c.tex(true) + ' = 0' },
+            { rot: 'Ecuación de partida', tex: sumaTex([[a, '\\cos 2x'], [b, '\\cos x'], [c]]) + ' = 0' },
             { rot: 'Fórmula del ángulo doble', tex: '\\cos 2x = \\cos^{2} x - \\operatorname{sen}^{2} x = 2\\cos^{2} x - 1', clase: 'eq-clave' },
-            { rot: 'Sustituyendo queda todo en coseno', tex: A3.tex(true) + '\\cos^{2} x + ' + B3.tex(true) + '\\cos x + ' + C3.tex(true) + ' = 0' }
+            { rot: 'Sustituyendo queda todo en coseno', tex: sumaTex([[A3, '\\cos^{2} x'], [B3, '\\cos x'], [C3]]) + ' = 0' }
           ];
           h += bloqueCuadEnT(A3, B3, C3, 'cos', cab3);
           h += aviso('La fórmula $\\cos 2x = 2\\cos^{2}x - 1$ es la versión de la identidad del ángulo doble que deja ' +
@@ -623,10 +663,10 @@
         /* dobleSen:  a·sen 2x + b·sen x = 0  ->  sen x (2a cos x + b) = 0 */
         if (a.n === 0n) throw Error('Con a = 0 no hay ángulo doble que transformar.');
         h += cadena([
-          { rot: 'Ecuación de partida', tex: a.tex(true) + '\\operatorname{sen} 2x + ' + b.tex(true) + '\\operatorname{sen} x = 0' },
+          { rot: 'Ecuación de partida', tex: sumaTex([[a, '\\operatorname{sen} 2x'], [b, '\\operatorname{sen} x']]) + ' = 0' },
           { rot: 'Ángulo doble del seno', tex: '\\operatorname{sen} 2x = 2\\operatorname{sen} x \\cos x', clase: 'eq-clave' },
-          { rot: 'Sustituyendo', tex: (a.por(fr(2))).tex(true) + '\\operatorname{sen} x \\cos x + ' + b.tex(true) + '\\operatorname{sen} x = 0' },
-          { rot: 'Factor común (nunca dividas por sen x)', tex: '\\operatorname{sen} x \\left(' + (a.por(fr(2))).tex(true) + '\\cos x + ' + b.tex(true) + '\\right) = 0', clase: 'eq-clave' }
+          { rot: 'Sustituyendo', tex: sumaTex([[a.por(fr(2)), '\\operatorname{sen} x \\cos x'], [b, '\\operatorname{sen} x']]) + ' = 0' },
+          { rot: 'Factor común (nunca dividas por sen x)', tex: '\\operatorname{sen} x \\left(' + sumaTex([[a.por(fr(2)), '\\cos x'], [b]]) + '\\right) = 0', clase: 'eq-clave' }
         ]);
         h += aviso('<b>Aquí está el error clásico:</b> dividir los dos miembros entre $\\operatorname{sen} x$. ' +
           'Al hacerlo se pierden todas las soluciones con $\\operatorname{sen} x = 0$, porque solo se puede dividir ' +
@@ -652,7 +692,7 @@
         h += S.expr('Todas las soluciones del primer giro',
           todas.map(function (x) { return S.anguloTex(x); }).join(', \\quad ') || '\\varnothing');
         h += circulo(todas.map(function (x, i) {
-          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°'), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
+          return { rad: x, rot: S.gradTex(x).replace('^{\\circ}', '°').replace(/\{,\}/g, ','), col: [COL.azul, COL.rojo, COL.verde, COL.morado, COL.naranja][i % 5] };
         }), { proy: false, cap: 'Reunión de las soluciones de los dos factores.' });
         return h;
       });
@@ -665,8 +705,8 @@
     var OPS = {
       mas: { et: 'sumar c a los dos miembros', f: function (x, c) { return x + c; }, giro: false, regla: 'a < b \\;\\Longrightarrow\\; a + c < b + c' },
       menos: { et: 'restar c a los dos miembros', f: function (x, c) { return x - c; }, giro: false, regla: 'a < b \\;\\Longrightarrow\\; a - c < b - c' },
-      por: { et: 'multiplicar los dos miembros por c', f: function (x, c) { return x * c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; ac < bc \\qquad a < b,\\; c < 0 \\;\\Longrightarrow\\; ac > bc' },
-      entre: { et: 'dividir los dos miembros entre c', f: function (x, c) { return x / c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} < \\dfrac{b}{c} \\qquad a < b,\\; c < 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} > \\dfrac{b}{c}' },
+      por: { et: 'multiplicar los dos miembros por c', f: function (x, c) { return x * c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; ac < bc \\\\ a < b,\\; c < 0 \\;\\Longrightarrow\\; ac > bc' },
+      entre: { et: 'dividir los dos miembros entre c', f: function (x, c) { return x / c; }, giro: null, regla: 'a < b,\\; c > 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} < \\dfrac{b}{c} \\\\[4pt] a < b,\\; c < 0 \\;\\Longrightarrow\\; \\dfrac{a}{c} > \\dfrac{b}{c}' },
       opuesto: { et: 'cambiar de signo (multiplicar por −1)', f: function (x) { return -x; }, giro: true, regla: 'a < b \\;\\Longrightarrow\\; -a > -b' },
       inverso: { et: 'tomar el inverso de cada miembro', f: function (x) { return 1 / x; }, giro: null, regla: '0 < a < b \\;\\Longrightarrow\\; \\dfrac{1}{a} > \\dfrac{1}{b}' },
       cuadrado: { et: 'elevar al cuadrado cada miembro', f: function (x) { return x * x; }, giro: null, regla: '0 \\leq a < b \\;\\Longrightarrow\\; a^{2} < b^{2}' }
@@ -709,7 +749,8 @@
         var h = '';
         h += cadena([
           { rot: 'Desigualdad de partida', tex: S.kf(lo, 3) + ' < ' + S.kf(hi, 3) + ' \\quad\\text{(cierta)}' },
-          { rot: 'Operación aplicada a los dos miembros', tex: '\\text{' + OPS[op].et.replace('c', '') + '}\\;' + (op === 'por' || op === 'entre' ? 'c = ' + S.kf(c, 3) : ''), clase: 'eq-clave' },
+          { rot: 'Operación aplicada a los dos miembros', tex: '\\text{' + {mas: 'sumar', menos: 'restar', por: 'multiplicar por', entre: 'dividir entre', opuesto: 'cambiar de signo', inverso: 'calcular el inverso', cuadrado: 'elevar al cuadrado'}[op] + '}' +
+              (op === 'opuesto' ? '\\;(\\cdot(-1))' : '') + (['mas', 'menos', 'por', 'entre'].indexOf(op) >= 0 ? '\\; ' + (c < 0 ? '(' + S.kf(c, 3) + ')' : S.kf(c, 3)) : ''), clase: 'eq-clave' },
           {
             rot: 'Resultado', tex: S.kf(A, 4) + (A < B ? ' < ' : (A > B ? ' > ' : ' = ')) + S.kf(B, 4),
             clase: A < B ? 'eq-bien' : (A > B ? 'eq-mal' : 'eq-clave')
@@ -723,7 +764,7 @@
         else estado = S.badge('el sentido ha girado', 'no') + ' El orden se invierte: la operación es decreciente en este caso.';
         h += cajas([
           { clase: A < B ? 'eq-ok' : (A > B ? 'eq-ko' : ''), html: '<b>Lectura del experimento</b><br>' + estado },
-          { html: '<b>Regla general</b><br>' + KD(OPS[op].regla) }
+          { html: '<b>Regla general</b><br>' + KD('\\begin{gathered}' + OPS[op].regla + '\\end{gathered}') }
         ]);
         if (op === 'cuadrado' && lo < 0) {
           h += aviso('El cuadrado solo respeta el orden cuando los dos números son positivos. Con negativos ' +
@@ -742,7 +783,7 @@
           cap: 'Si el punto que estaba a la izquierda pasa a estar a la derecha, el sentido de la desigualdad ha girado.'
         });
         h += S.expr('Justificación de la regla del signo negativo',
-          'a < b \\iff b - a > 0 \\iff -c\\,(b-a) < 0 \\;(c<0) \\iff -cb + ca < 0 \\iff ca > cb');
+          '\\begin{gathered} a < b \\iff b - a > 0 \\\\ \\overset{c<0}{\\iff} c\\,(b-a) < 0 \\\\ \\iff cb - ca < 0 \\iff ca > cb \\end{gathered}');
         return h;
       });
   };
@@ -1057,7 +1098,7 @@
         ];
         h += S.expr('Inecuación', S.pTex(p) + ' ' + relTex(rel) + ' 0');
         h += S.kvs([
-          'Discriminante: ' + K('\\Delta = ' + Q.b + '^2 - 4\\cdot' + Q.a + '\\cdot' + Q.c + ' = ' + Q.disc),
+          'Discriminante: ' + K('\\Delta = ' + (Q.b < 0 ? '(' + Q.b + ')' : Q.b) + '^2 - 4\\cdot' + (Q.a < 0 ? '(' + Q.a + ')' : Q.a) + '\\cdot' + (Q.c < 0 ? '(' + Q.c + ')' : Q.c) + ' = ' + Q.disc),
           'Ramas: ' + (pos ? 'hacia arriba' : 'hacia abajo'),
           'Vértice: ' + K('\\left(' + S.kf(Q.vertice.x, 3) + ',\\; ' + S.kf(Q.vertice.y, 3) + '\\right)'),
           Q.tipo === 'dos' ? 'Dos raíces' : (Q.tipo === 'doble' ? 'Raíz doble' : 'Sin raíces reales')
@@ -1130,8 +1171,7 @@
         } else {
           h += S.tabla(['Raíz', 'Multiplicidad', '¿Cambia el signo al pasar?'],
             T.ceros.map(function (z) {
-              var m = 1;
-              Fz.lineales.forEach(function (L) { if (Math.abs(L.raiz.val() - z.v) < 1e-9) m = L.mult; });
+              var m = S.multiplicidad(p, z.v);
               return [K('x = ' + z.tex), String(m),
                 m % 2 === 1 ? S.badge('sí, cambia', 'si') : S.badge('no, se mantiene', 'no')];
             }));
@@ -1211,7 +1251,7 @@
         }
         pasos.push({
           rot: 'Se estudia el signo del cociente',
-          tex: '\\text{ceros del numerador y polos del denominador}'
+          html: 'Ceros del numerador y polos del denominador'
         });
         h += cadena(pasos);
         h += aviso('<b>Por qué no se puede multiplicar en cruz:</b> multiplicar los dos miembros por ' +
@@ -1258,9 +1298,11 @@
       .replace(/∪/g, 'u').replace(/∞/g, 'inf')
       .replace(/\[/g, '[').replace(/\]/g, ']');
     if (!s) return null;
-    if (s === 'r' || s === 'todor' || s === 'todos') return Conj.todo();
-    if (s === 'vacio' || s === 'vacío' || s === '0conjunto' || s === 'sinsolucion' ||
-      s === 'sinsolución' || s === '{}' || s === 'nohaysolucion') return Conj.vacio();
+    /* Palabras admitidas en los tres idiomas (ya sin espacios). */
+    if (/^(r|ℝ|todor|todos|totr|tots|allr|all|allreals)$/.test(s)) return Conj.todo();
+    if (/^(vac[ií]o|conjuntovac[ií]o|0conjunto|sinsoluci[oó]n|nohaysoluci[oó]n|buit|conjuntbuit|sensesoluci[oó]|not[eé]soluci[oó]|empty|emptyset|nosolution|none|\{\}|∅)$/.test(s)) {
+      return Conj.vacio();
+    }
 
     var partes = s.split(/u(?![a-z])/).filter(Boolean);
     var total = Conj.vacio(), alguno = false;
@@ -1688,7 +1730,7 @@
   function corrige(ej, txt) {
     var s = String(txt || '').trim();
     if (!s) return null;
-    var vacio = /^(vac[ií]o|sin\s*soluci[oó]n|no\s*tiene|ninguna|nada|\{\}|∅)$/i.test(s);
+    var vacio = /^((conjunto\s*)?vac[ií]o|sin\s*soluci[oó]n|no\s*tiene|ninguna|nada|(conjunt\s*)?buit|sense\s*soluci[oó]|no\s*t[eé]\s*soluci[oó]|cap|empty(\s*set)?|no\s*solution|none|\{\}|∅)$/i.test(s);
     if (ej.modo === 'conj') {
       var C = vacio ? Conj.vacio() : leeConj(s);
       if (!C) {

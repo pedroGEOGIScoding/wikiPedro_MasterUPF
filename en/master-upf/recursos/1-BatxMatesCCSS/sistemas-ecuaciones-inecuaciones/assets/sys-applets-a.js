@@ -136,7 +136,7 @@
       try {
         var h = f(v, ctl, out, api);
         if (h === undefined || h === null || h === '') {
-          return '<div class="mx-info">Adjust the data to see the development.</div>';
+          return '<div class="mx-info">Adjust the values to see the working.</div>';
         }
         return h;
       } catch (e) { return avisoHTML(e); }
@@ -155,7 +155,7 @@
   function escenarios(lista, etiqueta) {
     return {
       type: 'presets',
-      label: etiqueta || 'Stages',
+      label: etiqueta || 'Scenarios',
       list: lista.map(function (c) {
         return {
           label: c.txt,
@@ -179,35 +179,35 @@
 
   /* Texto compartido: cómo se escriben las ecuaciones. */
   var COMO_ECU =
-    'Write each equation with a sign <code>=</code> and the unknowns <code>x</code> and <code>y</code>. ' +
-    'You can place the terms in the order you want and put unknowns in the two members: ' +
+    'Enter each equation with an <code>=</code> sign and the unknowns <code>x</code> and <code>y</code>. ' +
+    'You can write the terms in any order and have unknowns on both sides: ' +
     '<code>2x-3y=5</code>, <code>4y+2x=6</code>, <code>3x=2y-1</code>, <code>x=3</code>. ' +
     'Parentheses (<code>2(x-1)+y=4</code>), integer coefficients (<code>-2</code>), ' +
-    'decimals with comma (<code>0,5x+y=2</code>) and fractions (<code>x/2+y/3=1</code>). ' +
-    'Do not write <code>x^2</code> or <code>xy</code>: in a linear system the unknowns are alone and grade 1.';
+    'decimals (<code>0.5x+y=2</code>) and fractions (<code>x/2+y/3=1</code>). ' +
+    'Do not write <code>x^2</code> or <code>xy</code>: in a linear system the unknowns appear on their own, with degree 1.';
 
   var COMO_NUM =
-    'Numbers are written as integer (<code>3</code>, <code>-2</code>), decimal with comma ' +
-    '(<code>0.5</code>) or fraction (<code>3/4</code>).';
+    'Numbers can be entered as integers (<code>3</code>, <code>-2</code>), decimals ' +
+    '(<code>0.5</code>) or fractions (<code>3/4</code>).';
 
   /* Lee dos ecuaciones y devuelve el sistema 2×2 con vars fijas x, y. */
   function sis2(t1, t2) {
     var a = String(t1 === undefined ? '' : t1).trim();
     var b = String(t2 === undefined ? '' : t2).trim();
     if (a === '' || b === '') {
-      throw Error('Equations are missing. This applet needs TWO equations, one in each square, ' +
+      throw Error('Equations are missing. This applet needs TWO equations, one in each box, ' +
         'for example 2x+3y=12 and x-y=1.');
     }
     var s = S.parseSistema(a + '\n' + b, ['x', 'y']);
     if (s.m !== 2) {
-      throw Error('Have been read ' + s.m + ' equations and here you need exactly 2. ' +
+      throw Error('We read ' + s.m + ' equations, but exactly 2 are needed here. ' +
         'Write a single equation in each box, for example 2x+3y=12 and x-y=1.');
     }
     var i;
     for (i = 0; i < 2; i++) {
       if (s.ecus[i].trivial) {
-        throw Error('In the equation (' + (i + 1) + ') the two unknowns have disappeared: in passing everything ' +
-          'to a member there is something of the kind 0 = k. Write an equation with x or y, for example 2x+3y=12.');
+        throw Error('In equation (' + (i + 1) + ') both unknowns have disappeared: after moving everything ' +
+          'to one side you get something like 0 = 5. Write an equation with x or y, for example 2x+3y=12.');
       }
     }
     return s;
@@ -266,14 +266,14 @@
   }
 
   function badgeTipo(t) {
-    if (t === 'SCD') return S.badge('determined consistent (SCD) · a single solution', 'si');
-    if (t === 'SCI') return S.badge('consistent indeterminate (SCI) · infinite solutions', 'info');
+    if (t === 'SCD') return S.badge('consistent determinate (SCD) · exactly one solution', 'si');
+    if (t === 'SCI') return S.badge('consistent indeterminate (SCI) · infinitely many solutions', 'info');
     return S.badge('inconsistent (SI) · no solution', 'no');
   }
   function nombreGeom(t) {
-    if (t === 'SCD') return 'secant lines (cut into a point)';
-    if (t === 'SCI') return 'matching lines (are the same line)';
-    return 'parallel lines (never cut)';
+    if (t === 'SCD') return 'intersecting lines (they meet at one point)';
+    if (t === 'SCI') return 'coincident lines (they are the same line)';
+    return 'parallel lines (they never meet)';
   }
 
   /* Un número entre paréntesis cuando lo necesita al sustituir. */
@@ -312,11 +312,11 @@
           '$' + S.ecuTex(s.A.a[i], s.b[i], ['x', 'y']) + '$',
           '$' + sustTex(s.A.a[i], sol) + ' = ' + FT(r.valor) + '$',
           '$' + FT(r.esperado) + '$',
-          r.ok ? S.badge('is met', 'si') : S.badge('not met', 'no')
+          r.ok ? S.badge('holds', 'si') : S.badge('does not hold', 'no')
         ]
       };
     });
-    return S.tabla(['Equation', 'Reduced form', 'Substituting the point', 'You must leave', 'Is it true?'],
+    return S.tabla(['Equation', 'Reduced form', 'We substitute the point', 'Should be', 'Does it hold?'],
       filas, { thPrimera: false });
   }
 
@@ -333,7 +333,7 @@
   function finalHTML(res, s) {
     var h = '';
     if (res.tipo === 'SCD') {
-      h += S.expr('System Solution', S.puntoTex(res.sol[0], res.sol[1]));
+      h += S.expr('Solution of the system', S.puntoTex(res.sol[0], res.sol[1]));
       h += S.kvs([
         'x = ' + K(FT(res.sol[0])),
         'y = ' + K(FT(res.sol[1])),
@@ -341,7 +341,7 @@
       ]);
       h += comprobacionHTML(s, res.sol);
     } else if (res.tipo === 'SCI') {
-      h += S.expr('Infinite Solutions', S.discute(s.A, s.b, ['x', 'y']).param.texParam);
+      h += S.expr('Infinitely many solutions', S.discute(s.A, s.b, ['x', 'y']).param.texParam);
       h += S.kvs([badgeTipo('SCI'), nombreGeom('SCI')]);
     } else {
       h += S.expr('No solution', '\\varnothing');
@@ -395,22 +395,22 @@
     S.shell(node, 'Checking solutions',
       COMO_ECU + '<br>' +
       'Then enter the coordinates of the point you want to test: ' + COMO_NUM +
-      ' For example <code>x0 = 3</code> and <code>y0 = 2</code>, or <code>x0 = 1/2</code> and <code>y0 = 0,5</code>. ' +
-      'One point is the solution of <b>system</b> only if you meet <b>the two</b> equations at the same time: ' +
-      'see what happens when you meet one.',
+      ' For example <code>x0 = 3</code> and <code>y0 = 2</code>, or <code>x0 = 1/2</code> and <code>y0 = 0.5</code>. ' +
+      'A point is a solution of the <b>system</b> only if it satisfies <b>both</b> equations at once: ' +
+      'see what happens when it satisfies only one.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
         { id: 'px', label: 'x₀', type: 'text', value: '3', ancho: '6rem' },
         { id: 'py', label: 'y₀', type: 'text', value: '2', ancho: '6rem' },
         escenarios([
-          { txt: 'is the solution: (3, 2)', tit: 'Comply with the two equations', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '3', py: '2' } },
-          { txt: 'only meets the (1)', tit: 'Point of one line but not of the other', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '0', py: '4' } },
-          { txt: 'does not meet any', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '1', py: '1' } },
-          { txt: 'solution with fractions', tit: 'The solution is not always whole', set: { e1: '2x+y=4', e2: '4x-y=1', px: '5/6', py: '7/3' } },
-          { txt: 'decimals with comma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', px: '2', py: '2' } },
-          { txt: 'parallel lines (YES)', tit: 'No point can accomplish both', set: { e1: 'x+y=2', e2: 'x+y=5', px: '1', py: '1' } },
-          { txt: 'matching lines (SCI)', tit: 'Infinite points are the solution', set: { e1: 'x+y=4', e2: '2x+2y=8', px: '1', py: '3' } }
+          { txt: 'is a solution: (3, 2)', tit: 'Satisfies both equations', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '3', py: '2' } },
+          { txt: 'only satisfies (1)', tit: 'Point on one line but not the other', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '0', py: '4' } },
+          { txt: 'satisfies neither', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '1', py: '1' } },
+          { txt: 'solution with fractions', tit: 'The solution is not always an integer', set: { e1: '2x+y=4', e2: '4x-y=1', px: '5/6', py: '7/3' } },
+          { txt: 'decimals', set: { e1: '0.5x+y=3', e2: 'x-2y=-2', px: '2', py: '2' } },
+          { txt: 'parallel lines (SI)', tit: 'No point can satisfy both', set: { e1: 'x+y=2', e2: 'x+y=5', px: '1', py: '1' } },
+          { txt: 'coincident lines (SCI)', tit: 'Infinitely many points are solutions', set: { e1: 'x+y=4', e2: '2x+2y=8', px: '1', py: '3' } }
         ])
       ],
       guarda(function (v) {
@@ -418,9 +418,9 @@
         var P = [F(String(v.px).trim() === '' ? '0' : v.px), F(String(v.py).trim() === '' ? '0' : v.py)];
         var d = S.discute(s.A, s.b, ['x', 'y']);
 
-        var h = enun('System proposed and point to be checked.');
+        var h = enun('Proposed system and point to be checked.');
         h += S.expr('System', S.sisTex(s.A, s.b, ['x', 'y']));
-        h += S.expr('Period', 'P = ' + S.puntoTex(P[0], P[1]));
+        h += S.expr('Point', 'P = ' + S.puntoTex(P[0], P[1]));
 
         var filas = [], cuantas = 0, i;
         for (i = 0; i < 2; i++) {
@@ -435,38 +435,38 @@
               '$' + sustTex(s.A.a[i], P) + '$',
               '$' + FT(val) + '$',
               '$' + FT(F(s.b[i])) + '$',
-              ok ? S.badge('is met', 'si') : S.badge('not met', 'no')
+              ok ? S.badge('holds', 'si') : S.badge('does not hold', 'no')
             ]
           });
         }
-        h += S.paso(1, 'Substitute $x = ' + FT(P[0]) + '$ e $y = ' + FT(P[1]) +
-          '$ in each equation and we operate with exact fractions.' +
-          S.tabla(['Equation', 'Written in reduced form', 'Substitution', 'Value obtained', 'Value required', 'Is it true?'],
+        h += S.paso(1, 'We substitute $x = ' + FT(P[0]) + '$ e $y = ' + FT(P[1]) +
+          '$ into each equation and work with exact fractions.' +
+          S.tabla(['Equation', 'Written in reduced form', 'Substitution', 'Value obtained', 'Required value', 'Does it hold?'],
             filas, { thPrimera: false }));
 
         var veredicto;
         if (cuantas === 2) {
-          veredicto = S.badge('P   is the system solution', 'si') +
-            nota('The point is on both lines at once, so it belongs to the intersection: it is the system\'s solution.');
+          veredicto = S.badge('P IS a solution of the system', 'si') +
+            nota('The point is on both lines at once, so it belongs to the intersection: it is a solution of the system.');
         } else if (cuantas === 1) {
-          veredicto = S.badge('P is not a system solution', 'no') +
-            nota('Careful: Comply <b>a</b> the equation is not enough. The point is on one of the lines, ' +
-              'but not over the other, and the solution of the system is what they have <b>in common</b>.');
+          veredicto = S.badge('P is NOT a solution of the system', 'no') +
+            nota('Careful: satisfying <b>one</b> equation is not enough. The point lies on one of the lines, ' +
+              'but not on the other, and the solution of the system is what they have <b>in common</b>.');
         } else {
-          veredicto = S.badge('P is not a system solution', 'no') +
+          veredicto = S.badge('P is NOT a solution of the system', 'no') +
             nota('The point is not on either of the two lines.');
         }
-        h += S.paso(2, 'Verdict: there are ' + cuantas + ' of two satisfied equations.<br>' + veredicto);
+        h += S.paso(2, 'Verdict: ' + cuantas + ' of the 2 equations satisfied.<br>' + veredicto);
 
         var puntos = [{ x: P[0], y: P[1], etiqueta: 'P(' + S.etq(num(P[0]), 3) + ', ' + S.etq(num(P[1]), 3) + ')', color: cuantas === 2 ? COL.verde : COL.morado }];
-        var leg = leyenda2(s).concat([{ color: cuantas === 2 ? COL.verde : COL.morado, texto: 'punto P' }]);
+        var leg = leyenda2(s).concat([{ color: cuantas === 2 ? COL.verde : COL.morado, texto: 'point P' }]);
         if (d.tipo === 'SCD') {
           if (!(igualF(d.sol[0], P[0]) && igualF(d.sol[1], P[1]))) {
             puntos.push({ x: d.sol[0], y: d.sol[1], etiqueta: 'solution', color: COL.verde, dy: 22 });
-            leg.push({ color: COL.verde, texto: 'system Solution' });
+            leg.push({ color: COL.verde, texto: 'solution of the system' });
           }
           h += S.paso(3, 'The true solution of the system is $' + S.puntoTex(d.sol[0], d.sol[1]) +
-            '$: the point where the two lines are cut.' + S.kvs([badgeTipo('SCD')]));
+            '$: the point where the two lines intersect.' + S.kvs([badgeTipo('SCD')]));
         } else {
           h += S.paso(3, d.texto + S.kvs([badgeTipo(d.tipo), nombreGeom(d.tipo)]));
         }
@@ -478,7 +478,7 @@
           leyenda: leg,
           titulo: 'The two lines and the point P',
           label: 'System lines and checked point',
-          cap: 'Being a solution to the system means being on both lines at once.'
+          cap: 'Being a solution of the system means lying on both lines at once.'
         }));
         return h;
       }));
@@ -488,36 +488,36 @@
      2 · unaEcuacion · Una ecuación, infinitas soluciones
      ================================================================== */
   R.unaEcuacion = function (node) {
-    S.shell(node, 'One equation, infinite solutions',
-      'Write <b>a Single</b> linear equation with two unknowns. ' + COMO_ECU + '<br>' +
-      'Then choose from which integer value of $x$ the table starts y how many points you want. ' +
+    S.shell(node, 'One equation, infinitely many solutions',
+      'Enter <b>a single</b> linear equation with two unknowns. ' + COMO_ECU + '<br>' +
+      'Then choose the integer value of $x$ where the table starts and how many points you want. ' +
       'Notice that each value of $x$ corresponds to a value of $y$: that is why there are ' +
-      '<b>infinite</b> solutions and all together form a straight line.',
+      '<b>infinitely many</b> solutions, and together they form a straight line.',
       [
         { id: 'ecu', label: 'Equation', type: 'text', value: '2x+3y=12', ancho: '15rem' },
-        { id: 'x0', label: 'x inicial', type: 'number', value: -2, min: -20, max: 20, step: 1, ancho: '8rem' },
+        { id: 'x0', label: 'initial x', type: 'number', value: -2, min: -20, max: 20, step: 1, ancho: '8rem' },
         { id: 'np', label: 'no. of points', type: 'number', value: 6, min: 2, max: 10, step: 1, ancho: '8rem' },
         escenarios([
           { txt: '2x+3y=12', set: { ecu: '2x+3y=12', x0: -2, np: 6 } },
           { txt: 'x-y=1', tit: 'Slope 1', set: { ecu: 'x-y=1', x0: -2, np: 6 } },
-          { txt: '3x=2y-1 (orden libre)', set: { ecu: '3x=2y-1', x0: -2, np: 6 } },
-          { txt: '0,5x+y=3 (decimal)', set: { ecu: '0,5x+y=3', x0: -2, np: 6 } },
+          { txt: '3x=2y-1 (any order)', set: { ecu: '3x=2y-1', x0: -2, np: 6 } },
+          { txt: '0.5x+y=3 (decimals)', set: { ecu: '0.5x+y=3', x0: -2, np: 6 } },
           { txt: 'x/2+y/3=1 (fractions)', set: { ecu: 'x/2+y/3=1', x0: -2, np: 6 } },
-          { txt: 'y=4 (recta horizontal)', set: { ecu: 'y=4', x0: -2, np: 6 } },
-          { txt: 'x=3 (recta vertical)', tit: 'It cannot be solved for out here y', set: { ecu: 'x=3', x0: -2, np: 6 } }
+          { txt: 'y=4 (horizontal line)', set: { ecu: 'y=4', x0: -2, np: 6 } },
+          { txt: 'x=3 (vertical line)', tit: 'Here y cannot be isolated', set: { ecu: 'x=3', x0: -2, np: 6 } }
         ])
       ],
       guarda(function (v) {
         var e = S.parseEcu(String(v.ecu || '').trim(), ['x', 'y']);
         if (e.trivial) {
-          throw Error('In this equation the two unknowns have disappeared. Write an equation with x or y, ' +
+          throw Error('Both unknowns have disappeared from that equation. Enter an equation with x or with y, ' +
             'for example 2x+3y=12.');
         }
         var x0 = S.entero(v.x0, -20, 20, 'The initial value of x');
         var np = S.entero(v.np, 2, 10, 'The number of points');
         var r = S.rectaDe(e.coef[0], e.coef[1], e.b);
 
-        var h = enun('A linear equation with two unknowns has no solution: it has infinite pairs $(x, y)$.');
+        var h = enun('A linear equation with two unknowns does not have just one solution: it has infinitely many pairs $(x, y)$.');
         h += S.expr('Equation (already reduced)', S.ecuTex(e.coef, e.b, ['x', 'y']));
 
         var xs = [], i;
@@ -526,7 +526,7 @@
         if (esCero(r.b)) {
           var xf = r.c.entre(r.a);
           h += S.paso(1, 'Here the coefficient of $y$ is $0$: the equation does not depend on $y$. ' +
-            'It solves for directly $x$ and there remains one <b>vertical Line</b>.' + KD('x = ' + FD(xf)));
+            '$x$ can be isolated directly and we get a <b>vertical line</b>.' + KD('x = ' + FD(xf)));
           var tv0 = tablaValores(r, xs);
           h += S.paso(2, 'Any value of $y$ is valid: $x$ is always the same.' +
             tablaValoresHTML(tv0, 'Some solutions'));
@@ -543,14 +543,14 @@
         }
 
         var m = r.a.opuesto().entre(r.b), n = r.c.entre(r.b);
-        h += S.paso(1, 'Clear $y$ to be able to give values to $x$: we passed the term in $x$ the other member ' +
+        h += S.paso(1, 'We isolate $y$ so that we can assign values to $x$: we move the $x$ term to the other side ' +
           'and divide by the coefficient of $y$.' +
           KD('y = \\dfrac{' + FT(r.c) + ' - ' + (esCero(r.a) ? '0' : (FT(r.a) + 'x')) + '}{' + FT(r.b) + '} \\quad\\Longrightarrow\\quad ' +
             S.explicitaTex(r)));
         h += S.kvs([
-          'pendiente m = ' + K(FT(m)),
+          'slope m = ' + K(FT(m)),
           'y-intercept n = ' + K(FT(n)),
-          S.badge('explicit form y = m x + n', 'info')
+          S.badge('slope-intercept form y = m x + n', 'info')
         ]);
 
         var tv = tablaValores(r, xs);
@@ -562,13 +562,13 @@
             '$' + S.puntoTex(p.x, p.y) + '$'
           ];
         });
-        h += S.paso(2, 'We give integer values a $x$ and calculate the corresponding $y$. ' +
+        h += S.paso(2, 'We give $x$ integer values and calculate the corresponding $y$. ' +
           'Each row is a different solution of the equation.' +
-          S.tabla(['x', 'Substitute', 'y', 'Solution (x, y)'], filas, { thPrimera: false }));
+          S.tabla(['x', 'We substitute', 'y', 'Solution (x, y)'], filas, { thPrimera: false }));
 
-        h += S.paso(3, 'When you bring those points to the plane you see that they are aligned: the set of <b>all</b> ' +
-          'the solution of the equation is a straight line. So a single equation does not determine a point, ' +
-          'and you need a second equation to have a single solution system.',
+        h += S.paso(3, 'When we plot those points on the plane we see they are aligned: the set of <b>all</b> ' +
+          'solutions of the equation is a straight line. That is why a single equation does not determine a point, ' +
+          'and a second equation is needed to get a system with a unique solution.',
           'ap-paso-clave');
 
         h += fig(S.plano({
@@ -578,9 +578,9 @@
             return { x: p.x, y: p.y, etiqueta: 'P' + (k + 1), color: COL.rojo };
           }),
           leyenda: [{ color: COL.azul, texto: 'solutions of the equation' }],
-          titulo: 'Infinite solutions form a straight line',
-          label: 'Line solutions of the equation',
-          cap: 'The points in the table are only seven of the infinite points on the line.'
+          titulo: 'The infinitely many solutions form a line',
+          label: 'Line of solutions of the equation',
+          cap: 'The points in the table are only ' + tv.puntos.length + ' of the infinitely many points on the line.'
         }));
         return h;
       }));
@@ -590,13 +590,13 @@
      3 · sistemaLab · Laboratorio de sistemas 2×2
      ================================================================== */
   R.sistemaLab = function (node) {
-    S.shell(node, 'Systems Laboratory 2×2',
+    S.shell(node, '2×2 systems laboratory',
       'Move the sliders of the six system coefficients ' +
       '$\\left\\{\\begin{array}{l} a x + b y = c \\\\ a\'x + b\'y = c\' \\end{array}\\right.$ ' +
-      'and observes at the same time three things: the classification of the system, the comparison of the reasons ' +
+      'and watch three things at once: the classification of the system, the comparison of the ratios ' +
       '$a/a\'$, $b/b\'$ and $c/c\'$, and the position of the two lines. ' +
       'All coefficients are integers between −6 and 6. ' +
-      'Try to leave the ratios of $x$ and $y$ equal but different from the independent terms.',
+      'Try keeping the ratios of $x$ and $y$ equal while the ratio of the constant terms is different.',
       [
         { id: 'a1', label: 'a', type: 'range', value: 1, min: -6, max: 6, step: 1 },
         { id: 'b1', label: 'b', type: 'range', value: 1, min: -6, max: 6, step: 1 },
@@ -605,13 +605,13 @@
         { id: 'b2', label: "b'", type: 'range', value: -1, min: -6, max: 6, step: 1 },
         { id: 'c2', label: "c'", type: 'range', value: 1, min: -12, max: 12, step: 1 },
         escenarios([
-          { txt: 'secants (SCD)', tit: 'Reasons for x and y', set: { a1: 1, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 } },
-          { txt: 'parallel (YES)', tit: 'Same ratios in x and y, different in c', set: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 10 } },
-          { txt: 'matches (SCI)', tit: 'The three equal reasons', set: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 8 } },
-          { txt: 'a Horizontal Line', set: { a1: 0, b1: 1, c1: 3, a2: 2, b2: -1, c2: 1 } },
+          { txt: 'intersecting (SCD)', tit: 'Different ratios for x and y', set: { a1: 1, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 } },
+          { txt: 'parallel (SI)', tit: 'Same ratios in x and y, different in c', set: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 10 } },
+          { txt: 'coincident (SCI)', tit: 'All three ratios equal', set: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 8 } },
+          { txt: 'a horizontal line', set: { a1: 0, b1: 1, c1: 3, a2: 2, b2: -1, c2: 1 } },
           { txt: 'a vertical line', set: { a1: 1, b1: 0, c1: 2, a2: 1, b2: 3, c2: 5 } },
           { txt: 'fractional solution', set: { a1: 2, b1: 3, c1: 4, a2: 5, b2: -1, c2: 2 } },
-          { txt: 'both by origin', tit: 'Homogeneous system: always consistent', set: { a1: 1, b1: 2, c1: 0, a2: 3, b2: -1, c2: 0 } }
+          { txt: 'both through the origin', tit: 'Homogeneous system: always consistent', set: { a1: 1, b1: 2, c1: 0, a2: 3, b2: -1, c2: 0 } }
         ])
       ],
       guarda(function (v) {
@@ -620,12 +620,12 @@
         var a2 = S.entero(v.a2, -6, 6, "The coefficient a'"), b2 = S.entero(v.b2, -6, 6, "The coefficient b'");
         var c2 = S.entero(v.c2, -12, 12, "The constant term c'");
         if (a1 === 0 && b1 === 0) {
-          throw Error('In the first equation, a and b cannot be 0 at once: 0x + 0y = c is not a straight line. ' +
-            'Move the slider from a to b.');
+          throw Error('In the first equation, a and b cannot both be 0: 0x + 0y = c is not a line. ' +
+            'Move the slider for a or b.');
         }
         if (a2 === 0 && b2 === 0) {
-          throw Error("In the second equation, a' and b' cannot be 0 at once: 0x + 0y = c' is not a line. " +
-            "Move the slider of a' or b'.");
+          throw Error("In the second equation, a' and b' cannot both be 0: 0x + 0y = c' is not a line. " +
+            "Move the slider for a' or b'.");
         }
         var A = S.matDe([[a1, b1], [a2, b2]]), b = [F(c1), F(c2)];
         var d = S.discute(A, b, ['x', 'y']);
@@ -633,39 +633,39 @@
 
         var h = S.expr('System', S.sisTex(A, b, ['x', 'y']));
         h += S.kvs([badgeTipo(d.tipo), nombreGeom(d.tipo),
-          'rg(A) = ' + K(String(d.rA)), 'rg(A|B) = ' + K(String(d.rAb)), 'unknowns n = ' + K('2')]);
+          'rank(A) = ' + K(String(d.rA)), 'rank(A|B) = ' + K(String(d.rAb)), 'unknowns n = ' + K('2')]);
 
         function razon(p, q) {
-          if (q === 0) return p === 0 ? '<span class="ap-note">0/0 (indeterminada)</span>' : '<span class="ap-note">cannot be divided by 0</span>';
+          if (q === 0) return p === 0 ? '<span class="ap-note">0/0 (indeterminate)</span>' : '<span class="ap-note">cannot divide by 0</span>';
           return K(FT(new Frac(p, q)));
         }
-        h += S.paso(1, 'We compare the coefficients of the two equations term to term.' +
-          S.tabla(['Reason', 'Quotient', 'Value'], [
+        h += S.paso(1, 'We compare the coefficients of the two equations term by term.' +
+          S.tabla(['Ratio', 'Quotient', 'Value'], [
             ['$a/a\'$', K(a1 + ' / ' + a2), razon(a1, a2)],
             ['$b/b\'$', K(b1 + ' / ' + b2), razon(b1, b2)],
             ['$c/c\'$', K(c1 + ' / ' + c2), razon(c1, c2)]
           ], { thPrimera: false }) +
-          nota('When some denominator is 0, the reason cannot be written: so it is convenient to compare with ' +
-            '<b>cross Products</b>, that always work.'));
+          nota('When a denominator is 0 the ratio cannot be written: that is why it is better to compare with ' +
+            '<b>cross products</b>, which always work.'));
 
         var cx = a1 * b2 - a2 * b1;
         var cy = b1 * c2 - b2 * c1;
         var cz = a1 * c2 - a2 * c1;
-        h += S.paso(2, 'Cross products (equivalent to comparing the undivided reasons):' +
+        h += S.paso(2, 'Cross products (equivalent to comparing the ratios without dividing):' +
           KD('a b\' - a\'b = ' + cx + ', \\qquad a c\' - a\'c = ' + cz + ', \\qquad b c\' - b\'c = ' + cy) +
           (cx !== 0
-            ? 'As $ab\' - a\'b \\neq 0$, the ratios $a/a\'$ and $b/b\'$ are <b>different</b>: the lines are cut.'
+            ? 'As $ab\' - a\'b \\neq 0$, the ratios $a/a\'$ and $b/b\'$ are <b>different</b>: the lines intersect.'
             : (cy === 0 && cz === 0
-              ? 'The three cross products are $0$: the three reasons coincide and the two equations are the <b> same line</b>.'
-              : 'The ratios of $x$ and $y$ coincide but that of the independent terms do not: parallel <b> and </b> distinct.')));
+              ? 'The three cross products are $0$: the three ratios are equal and the two equations are the <b>same line</b>.'
+              : 'The ratios of $x$ and $y$ match but that of the constant terms does not: distinct <b>parallel</b> lines.')));
 
         var conclusion;
         if (d.tipo === 'SCD') {
-          conclusion = 'As $\\dfrac{a}{a\'} \\neq \\dfrac{b}{b\'}$, the system is <b>consistent determined</b>: ' +
+          conclusion = 'As $\\dfrac{a}{a\'} \\neq \\dfrac{b}{b\'}$, the system is <b>consistent determinate</b>: ' +
             'a single solution, ' + K(S.puntoTex(d.sol[0], d.sol[1])) + '.';
         } else if (d.tipo === 'SCI') {
-          conclusion = '$\\dfrac{a}{a\'} = \\dfrac{b}{b\'} = \\dfrac{c}{c\'}$ The second equation is the first ' +
-            'multiplied by a number: information is left over and the system is <b>consistent indeterminate</b>.';
+          conclusion = 'As $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} = \\dfrac{c}{c\'}$, the second equation is the first one ' +
+            'multiplied by a number: there is redundant information and the system is <b>consistent indeterminate</b>.';
         } else {
           conclusion = 'As $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} \\neq \\dfrac{c}{c\'}$, the two equations contradict each other: ' +
             'the system is <b>inconsistent</b>.';
@@ -684,7 +684,7 @@
           leyenda: leyenda2(s),
           titulo: nombreGeom(d.tipo),
           label: 'The two lines of the system',
-          cap: 'Move the sliders and watch as the relative position of the lines changes.'
+          cap: 'Move the sliders and watch how the relative position of the lines changes.'
         }));
         return h;
       }));
@@ -696,21 +696,21 @@
   var TRANS = [
     { value: 'mult1', label: 'Multiply equation (1) by k' },
     { value: 'mult2', label: 'Multiply equation (2) by k' },
-    { value: 'suma', label: 'Substitute (2) with (2) + k·(1)' },
-    { value: 'resta', label: 'Substitute (2) with (2) − k·(1)' },
-    { value: 'inter', label: 'Exchange the two equations' },
-    { value: 'cero', label: '⚠ Prohibited: Multiply Equation (1) by 0' },
-    { value: 'copia', label: '⚠ PROHIBITED: Substitute (2) with a copy of (1)' }
+    { value: 'suma', label: 'Replace (2) with (2) + k·(1)' },
+    { value: 'resta', label: 'Replace (2) with (2) − k·(1)' },
+    { value: 'inter', label: 'Swap the two equations' },
+    { value: 'cero', label: '⚠ FORBIDDEN: multiply equation (1) by 0' },
+    { value: 'copia', label: '⚠ FORBIDDEN: replace (2) with a copy of (1)' }
   ];
 
   R.equivalentes = function (node) {
     S.shell(node, 'Equivalent systems',
-      'Two systems are <b>equivalents</b> when they have exactly the same solutions. ' +
+      'Two systems are <b>equivalent</b> when they have exactly the same solutions. ' +
       COMO_ECU + '<br>' +
       'Choose a transformation and a number $k$ (' + COMO_NUM + ') and compare the solution before and after. ' +
       'The last two transformations in the list are marked as forbidden: check it yourself.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
         { id: 'op', label: 'Transformation', type: 'select', options: TRANS, value: 'mult1', ancho: '17rem' },
         { id: 'k', label: 'k', type: 'text', value: '3', ancho: '6rem' },
@@ -719,10 +719,10 @@
           { txt: 'multiply (2) by 1/2', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'mult2', k: '1/2' } },
           { txt: '(2) + 2·(1)', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'suma', k: '2' } },
           { txt: '(2) − 1·(1)', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'resta', k: '1' } },
-          { txt: 'exchange equations', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'inter', k: '1' } },
+          { txt: 'swap the equations', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'inter', k: '1' } },
           { txt: '⚠ multiply (1) by 0', tit: 'An equation is lost', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'cero', k: '0' } },
           { txt: '⚠ duplicate equation (1)', tit: 'Information is lost', set: { e1: '2x+3y=12', e2: 'x-y=1', op: 'copia', k: '1' } },
-          { txt: 'inconsistent System', set: { e1: 'x+y=2', e2: '2x+2y=7', op: 'mult1', k: '2' } }
+          { txt: 'inconsistent system', set: { e1: 'x+y=2', e2: '2x+2y=7', op: 'mult1', k: '2' } }
         ])
       ],
       guarda(function (v) {
@@ -739,36 +739,36 @@
         if (op === 'mult1') {
           if (esCero(k)) { prohibida = true; }
           g1 = esc1(f1, k); g2 = f2.slice();
-          texto = 'We multiply the <b>two members</b> of equation (1) by $k = ' + FT(k) + '$. ' +
-            'Multiplying an equation by a nonzero number does not change its solutions ' +
-            'because the operation can be undone by dividing between $k$.';
+          texto = 'We multiply <b>both sides</b> of equation (1) by $k = ' + FT(k) + '$. ' +
+            'Multiplying an equation by a nonzero number does not change its solutions, ' +
+            'because the operation can be undone by dividing by $k$.';
         } else if (op === 'mult2') {
           if (esCero(k)) { prohibida = true; }
           g1 = f1.slice(); g2 = esc1(f2, k);
-          texto = 'We multiply the two members of equation (2) by $k = ' + FT(k) + '$.';
+          texto = 'We multiply both sides of equation (2) by $k = ' + FT(k) + '$.';
         } else if (op === 'suma') {
           g1 = f1.slice(); g2 = sum(f2, esc1(f1, k));
-          texto = 'Substitute equation (2) for $(2) + ' + FT(k) + '\\cdot(1)$. ' +
-            'If a point meets (1) and (2), it also meets that sum; and you can go back by subtracting, ' +
+          texto = 'We replace equation (2) with $(2) ' + (k.n < 0n ? '- ' + FT(k.opuesto()) : '+ ' + FT(k)) + '\\cdot(1)$. ' +
+            'If a point satisfies (1) and (2), it also satisfies that sum; and we can go back by subtracting, ' +
             'so the new system has the same solutions.';
         } else if (op === 'resta') {
           g1 = f1.slice(); g2 = sum(f2, esc1(f1, k.opuesto()));
-          texto = 'We substitute equation (2) with $(2) - ' + FT(k) + '\\cdot(1)$. It\'s the same idea to add, ' +
+          texto = 'We replace equation (2) with $(2) ' + (k.n < 0n ? '+ ' + FT(k.opuesto()) : '- ' + FT(k)) + '\\cdot(1)$. It is the same idea as adding, ' +
             'with the sign changed: it is still reversible.';
         } else if (op === 'inter') {
           g1 = f2.slice(); g2 = f1.slice();
-          texto = 'We exchanged the order of the two equations. The order in which they are written does not influence ' +
+          texto = 'We swap the order of the two equations. The order in which they are written has no influence ' +
             'not at all: the set of solutions is the same.';
         } else if (op === 'cero') {
           prohibida = true;
           g1 = esc1(f1, new Frac(0)); g2 = f2.slice();
-          texto = 'Multiply the equation (1) by $0$. The equation becomes $0 = 0$, ' +
-            'that <b>says nothing</b>: we have removed a condition. This transformation is forbidden.';
+          texto = 'We multiply equation (1) by $0$. The equation becomes $0 = 0$, ' +
+            'which <b>says nothing</b>: we have erased a condition. This transformation is forbidden.';
         } else {
           prohibida = true;
           g1 = f1.slice(); g2 = f1.slice();
-          texto = 'We substitute equation (2) with a copy of (1). The information in the second equation ' +
-            'it disappears: this transformation is not valid either.';
+          texto = 'We replace equation (2) with a copy of (1). The information in the second equation ' +
+            'disappears: this transformation is not valid either.';
         }
 
         var A2, b2, valido = true, dNuevo = null;
@@ -805,21 +805,21 @@
         }
 
         h += S.paso(2, mismas
-          ? S.badge('both systems are equivalent', 'si') +
-          nota('The set of solutions has not changed. This is the idea that sustains all methods ' +
-            'the system is substituted by a simpler equivalent until the ' +
-            'the solution is read at a glance.')
-          : S.badge('the two systems are not equivalent', 'no') +
-          nota('The solution set has changed, so the transformation is invalid. ' +
-            'When losing an equation the system becomes indeterminate consistent: it supports solutions ' +
-            'the original did not.'),
+          ? S.badge('the two systems are EQUIVALENT', 'si') +
+          nota('The set of solutions has not changed. This is the idea behind all solving ' +
+            'methods: we keep replacing the system with a simpler equivalent one until the ' +
+            'solution can be read at a glance.')
+          : S.badge('the two systems are NOT equivalent', 'no') +
+          nota('The set of solutions has changed, so the transformation is not valid. ' +
+            'When an equation is lost the system becomes consistent indeterminate: it admits solutions ' +
+            'that the original one did not have.'),
           mismas ? '' : 'ap-paso-avi');
 
         if (prohibida) {
-          h += S.paso(3, 'Rule to remember: they are only valid transformations ' +
-            '<b>multiplying an equation by a number other than 0</b>, ' +
-            '<b>add to one equation a multiple of another</b> e ' +
-            '<b>exchange equations</b>. Everything else can lose or invent solutions.',
+          h += S.paso(3, 'Rule to remember: the only valid transformations are ' +
+            '<b>multiplying an equation by a nonzero number</b>, ' +
+            '<b>adding a multiple of one equation to another</b> and ' +
+            '<b>swapping equations</b>. Anything else can lose or invent solutions.',
             'ap-paso-clave');
         }
 
@@ -845,8 +845,8 @@
             { color: COL.morado, texto: "equation (2')", dash: '8 6' }
           ],
           titulo: 'Before and after the transformation',
-          label: 'Straight lines of the original and the transformed system',
-          cap: 'If the transformation is valid, new lines continue to pass through the same cut-off point.'
+          label: 'Lines of the original system and of the transformed one',
+          cap: 'If the transformation is valid, the new lines still pass through the same intersection point.'
         }));
         return h;
       }));
@@ -862,8 +862,8 @@
     }
     if (c.d === 1n && (c.n === 1n || c.n === -1n)) {
       return nota('Good choice: the coefficient of $' + vars[iv] + '$ in the equation (' + (e0 + 1) +
-        ') is $' + FT(c) + '$, so when you solve for <b> no fractions appear </b>. Whenever you can, ' +
-        'so, it is an unknown whose coefficient is either $1$ or $-1$.');
+        ') is $' + FT(c) + '$, so when you isolate it <b>no fractions appear</b>. Whenever you can, ' +
+        'isolate an unknown whose coefficient is $1$ or $-1$.');
     }
     /* ¿había alguna opción mejor? */
     var mejor = null, i, j;
@@ -874,35 +874,35 @@
       }
     }
     if (mejor) {
-      return nota('It can be done, but by clearing $' + vars[iv] + '$ in the equation (' + (e0 + 1) +
-        'There are denominators. It would have been easier to clear $' + vars[mejor.va] +
+      return nota('It can be done, but when isolating $' + vars[iv] + '$ in the equation (' + (e0 + 1) +
+        ') denominators appear. It would have been easier to isolate $' + vars[mejor.va] +
         '$ in the equation (' + (mejor.ec + 1) + '), whose coefficient is $' + FT(s.A.a[mejor.ec][mejor.va]) + '$.');
     }
-    return nota('In this system no coefficient is $1$ or $-1$: fractions are inevitable ' +
-      'with substitution, and the method of reduction may be desirable.');
+    return nota('In this system no coefficient is $1$ or $-1$: fractions are unavoidable ' +
+      'with substitution, and the elimination method may be better.');
   }
 
   R.sustitucion = function (node) {
-    S.shell(node, 'Method of substitution',
+    S.shell(node, 'Substitution method',
       COMO_ECU + '<br>' +
-      'Choose which unknown you want to solve and in which of the two equations. ' +
-      'The applet clears, substitutes in the other equation, solves the equation of an unknown that ' +
-      'turn around and go back. Try the four combinations: they all lead to the same solution, ' +
-      'some accounts are much cleaner than others.',
+      'Choose which unknown you want to isolate and in which of the two equations. ' +
+      'The applet isolates, substitutes into the other equation, solves the one-unknown equation that ' +
+      'results and goes back. Try the four combinations: they all lead to the same solution, ' +
+      'but some give much cleaner calculations than others.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
-        { id: 'des', label: 'Clear', type: 'select', options: [{ value: 'x', label: 'the unknown x' }, { value: 'y', label: 'the unknown y' }], value: 'x', ancho: '11rem' },
+        { id: 'des', label: 'Isolate', type: 'select', options: [{ value: 'x', label: 'the unknown x' }, { value: 'y', label: 'the unknown y' }], value: 'x', ancho: '11rem' },
         { id: 'ec', label: 'In the equation', type: 'select', options: [{ value: '1', label: '(1)' }, { value: '2', label: '(2)' }], value: '2', ancho: '8rem' },
         escenarios([
-          { txt: 'comfortable choice: x in (2)', tit: 'Coefficient 1', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x', ec: '2' } },
-          { txt: 'uncomfortable choice: x in (1)', tit: 'Fractions appear', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x', ec: '1' } },
-          { txt: 'solve for and in (2)', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'y', ec: '2' } },
-          { txt: 'decimal coefficients', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', des: 'y', ec: '1' } },
+          { txt: 'easy choice: x in (2)', tit: 'Coefficient 1', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x', ec: '2' } },
+          { txt: 'awkward choice: x in (1)', tit: 'Fractions appear', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x', ec: '1' } },
+          { txt: 'isolate y in (2)', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'y', ec: '2' } },
+          { txt: 'decimal coefficients', set: { e1: '0.5x+y=3', e2: 'x-2y=-2', des: 'y', ec: '1' } },
           { txt: 'with fractions', set: { e1: 'x/2+y/3=1', e2: 'x-y=1', des: 'x', ec: '2' } },
-          { txt: 'inconsistent (YES)', set: { e1: 'x+y=2', e2: '2x+2y=7', des: 'x', ec: '1' } },
+          { txt: 'inconsistent (SI)', set: { e1: 'x+y=2', e2: '2x+2y=7', des: 'x', ec: '1' } },
           { txt: 'indeterminate (SCI)', set: { e1: 'x+y=4', e2: '2x+2y=8', des: 'x', ec: '1' } },
-          { txt: 'missing an unknown', tit: 'The applet corrects the choice', set: { e1: 'y=4', e2: '2x-y=0', des: 'x', ec: '1' } }
+          { txt: 'an unknown is missing', tit: 'The applet corrects the choice', set: { e1: 'y=4', e2: '2x-y=0', des: 'x', ec: '1' } }
         ])
       ],
       guarda(function (v) {
@@ -911,10 +911,10 @@
         var desde = (String(v.ec) === '2') ? 1 : 0;
         var res = S.sustitucion(s.A, s.b, { despejar: des, desde: desde, vars: ['x', 'y'] });
 
-        var h = enun('Idea of the method: <b> solve for an unknown</b> into an equation and <b> carry that expression</b> ' +
-          'to the other, to be left with only one unknown.');
+        var h = enun('Idea of the method: <b>isolate an unknown</b> in one equation and <b>carry that expression</b> ' +
+          'to the other one, so that only one unknown remains.');
         h += S.kvs([
-          'uncertain Clear: ' + K(res.despejada),
+          'isolated unknown: ' + K(res.despejada),
           'equation used: ' + K('(' + (res.ecuacion || desde + 1) + ')'),
           badgeTipo(res.tipo)
         ]);
@@ -928,9 +928,9 @@
           rectas: rectasDe(s),
           puntos: res.tipo === 'SCD' ? [{ x: res.sol[0], y: res.sol[1], etiqueta: '(' + S.etq(num(res.sol[0]), 3) + ', ' + S.etq(num(res.sol[1]), 3) + ')', color: COL.verde }] : [],
           leyenda: leyenda2(s),
-          titulo: 'Graphic check',
-          label: 'System straight lines and solution obtained by substitution',
-          cap: 'The point obtained with the count is exactly the cut of the two straight lines.'
+          titulo: 'Graphical check',
+          label: 'Lines of the system and solution obtained by substitution',
+          cap: 'The point obtained by calculation is exactly where the two lines cross.'
         }));
         return h;
       }));
@@ -940,23 +940,23 @@
      6 · igualacion · Método de igualación
      ================================================================== */
   R.igualacion = function (node) {
-    S.shell(node, 'Method of equalization',
+    S.shell(node, 'Equating method',
       COMO_ECU + '<br>' +
-      'Choose the unknown that is solved for <b> in the two equations </b>. The two expressions are worth ' +
-      'they can be equal to each other and an unknown disappears. ' +
-      'This method is especially convenient when the system already comes with a solve for unknown, ' +
-      'as $y = 2x-1$ and $y = -x+5$.',
+      'Choose the unknown to isolate <b>in both equations</b>. Since the two expressions are equal to ' +
+      'the same thing (that unknown), they can be set equal to each other and one unknown disappears. ' +
+      'This method is especially convenient when the system already has an unknown isolated, ' +
+      'such as $y = 2x-1$ and $y = -x+5$.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
-        { id: 'des', label: 'Solve for on both', type: 'select', options: [{ value: 'x', label: 'the unknown x' }, { value: 'y', label: 'the unknown y' }], value: 'y', ancho: '13rem' },
+        { id: 'des', label: 'Isolate in both', type: 'select', options: [{ value: 'x', label: 'the unknown x' }, { value: 'y', label: 'the unknown y' }], value: 'y', ancho: '13rem' },
         escenarios([
-          { txt: 'clear y', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'y' } },
-          { txt: 'despejar x', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x' } },
-          { txt: 'already cleared: y=2x-1, y=-x+5', tit: 'The Ideal Case to Equalize', set: { e1: 'y=2x-1', e2: 'y=-x+5', des: 'y' } },
+          { txt: 'isolate y', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'y' } },
+          { txt: 'isolate x', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x' } },
+          { txt: 'already isolated: y=2x-1, y=-x+5', tit: 'The ideal case for equating', set: { e1: 'y=2x-1', e2: 'y=-x+5', des: 'y' } },
           { txt: 'with fractions', set: { e1: 'x/2+y/3=1', e2: '2x-y=4', des: 'y' } },
-          { txt: 'decimals with comma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', des: 'y' } },
-          { txt: 'inconsistent (YES)', set: { e1: 'x+y=2', e2: '2x+2y=7', des: 'y' } },
+          { txt: 'decimals', set: { e1: '0.5x+y=3', e2: 'x-2y=-2', des: 'y' } },
+          { txt: 'inconsistent (SI)', set: { e1: 'x+y=2', e2: '2x+2y=7', des: 'y' } },
           { txt: 'indeterminate (SCI)', set: { e1: 'x+y=4', e2: '2x+2y=8', des: 'y' } }
         ])
       ],
@@ -965,23 +965,23 @@
         var des = (v.des === 'x') ? 'x' : 'y';
         var res = S.igualacion(s.A, s.b, { despejar: des, vars: ['x', 'y'] });
 
-        var h = enun('Method idea: solve for <b>the same unknown</b> in the two equations and equalize ' +
+        var h = enun('Idea of the method: isolate <b>the same unknown</b> in both equations and set equal ' +
           'the two expressions obtained.');
-        h += S.kvs(['uncertainty solved for at both: ' + K(res.despejada), badgeTipo(res.tipo)]);
+        h += S.kvs(['unknown isolated in both: ' + K(res.despejada), badgeTipo(res.tipo)]);
         if (res.aviso) h += '<div class="mx-info">' + res.aviso + '</div>';
         h += pasosHTML(res);
         h += finalHTML(res, s);
-        h += nota('The key step is the second: as the two expressions are equal to $' + res.despejada +
-          '$, they have to be equal to each other. That\'s where an unknown disappears.');
+        h += nota('The key step is the second one: since both expressions are equal to $' + res.despejada +
+          '$, they must be equal to each other. That is where one unknown disappears.');
 
         h += fig(S.plano({
           W: 820, H: 560,
           rectas: rectasDe(s),
           puntos: res.tipo === 'SCD' ? [{ x: res.sol[0], y: res.sol[1], etiqueta: '(' + S.etq(num(res.sol[0]), 3) + ', ' + S.etq(num(res.sol[1]), 3) + ')', color: COL.verde }] : [],
           leyenda: leyenda2(s),
-          titulo: 'Graphic check',
-          label: 'System straight lines and solution obtained by equalization',
-          cap: 'Matching the two solve for expressions is equivalent to looking for the common height of the two lines.'
+          titulo: 'Graphical check',
+          label: 'Lines of the system and solution obtained by equating',
+          cap: 'Setting the two isolated expressions equal amounts to finding the common height of the two lines.'
         }));
         return h;
       }));
@@ -991,24 +991,24 @@
      7 · reduccion · Método de reducción
      ================================================================== */
   R.reduccion = function (node) {
-    S.shell(node, 'Reduction method',
+    S.shell(node, 'Elimination method',
       COMO_ECU + '<br>' +
-      'Choose what unknown you want <b>make disappear</b>. The applet calculates the m.c.m. of your two ' +
-      'coefficients, multiply each equation by the number necessary for them to be opposite and add ' +
-      'the two equations. It is the fastest method when the coefficients of an unknown are already ' +
-      'they are equal or opposite, as in $3x+2y=7$ and $3x-2y=1$.',
+      'Choose which unknown you want to <b>eliminate</b>. The applet finds the LCM of its two ' +
+      'coefficients, multiplies each equation by the number needed to make them opposite, and adds ' +
+      'the two equations. It is the fastest method when the coefficients of one unknown are already ' +
+      'equal or opposite, as in $3x+2y=7$ and $3x-2y=1$.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: '5x-2y=11', ancho: '13rem' },
-        { id: 'eli', label: 'Remove', type: 'select', options: [{ value: 'x', label: 'the unknown x' }, { value: 'y', label: 'the unknown y' }], value: 'y', ancho: '11rem' },
+        { id: 'eli', label: 'Eliminate', type: 'select', options: [{ value: 'x', label: 'the unknown x' }, { value: 'y', label: 'the unknown y' }], value: 'y', ancho: '11rem' },
         escenarios([
-          { txt: 'remove y (m.c.m. of 3 and 2)', set: { e1: '2x+3y=12', e2: '5x-2y=11', eli: 'y' } },
-          { txt: 'remove x (m.c.m. from 2 and 5)', set: { e1: '2x+3y=12', e2: '5x-2y=11', eli: 'x' } },
+          { txt: 'eliminate y (LCM of 3 and 2)', set: { e1: '2x+3y=12', e2: '5x-2y=11', eli: 'y' } },
+          { txt: 'eliminate x (LCM of 2 and 5)', set: { e1: '2x+3y=12', e2: '5x-2y=11', eli: 'x' } },
           { txt: 'coefficients already opposite', tit: 'Just add', set: { e1: '3x+2y=7', e2: '3x-2y=1', eli: 'y' } },
           { txt: 'equal coefficients', tit: 'Just subtract', set: { e1: 'x+4y=9', e2: 'x-2y=3', eli: 'x' } },
           { txt: 'with fractions', set: { e1: 'x/2+y/3=1', e2: '2x-y=4', eli: 'y' } },
-          { txt: 'decimals with comma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', eli: 'x' } },
-          { txt: 'inconsistent (YES)', set: { e1: 'x+y=2', e2: '2x+2y=7', eli: 'x' } },
+          { txt: 'decimals', set: { e1: '0.5x+y=3', e2: 'x-2y=-2', eli: 'x' } },
+          { txt: 'inconsistent (SI)', set: { e1: 'x+y=2', e2: '2x+2y=7', eli: 'x' } },
           { txt: 'indeterminate (SCI)', set: { e1: 'x+y=4', e2: '2x+2y=8', eli: 'x' } }
         ])
       ],
@@ -1018,9 +1018,9 @@
         var res = S.reduccion(s.A, s.b, { eliminar: eli, vars: ['x', 'y'] });
 
         var h = enun('Method idea: multiply each equation by a number so that the coefficients of ' +
-          'an unknown remains <b>opposite</b>; when you add up, that unknown is gone.');
+          'one unknown become <b>opposite</b>; when we add, that unknown disappears.');
         h += S.kvs([
-          'removed unknown: ' + K(res.eliminada),
+          'eliminated unknown: ' + K(res.eliminada),
           'multiplier of (1): ' + K(FT(res.m1)),
           'multiplier of (2): ' + K(FT(res.m2)),
           badgeTipo(res.tipo)
@@ -1028,9 +1028,9 @@
         if (res.aviso) h += '<div class="mx-info">' + res.aviso + '</div>';
         h += pasosHTML(res);
         h += finalHTML(res, s);
-        h += nota('Multiply an integer equation by a nonzero number and add two equations together ' +
-          'the transformations that give a system <b>equivalent</b>: therefore the result is valid. ' +
-          'This same mechanism, repeated in an orderly way, is the Gaussian method.');
+        h += nota('Multiplying a whole equation by a nonzero number and adding two equations are ' +
+          'transformations that give an <b>equivalent</b> system: that is why the result is valid. ' +
+          'This same mechanism, repeated in an orderly way, is Gaussian elimination.');
 
         h += fig(S.plano({
           W: 820, H: 560,
@@ -1042,9 +1042,9 @@
             color: COL.verde, dx: 14, dy: 26
           }] : [],
           leyenda: leyenda2(s),
-          titulo: 'Graphic check',
-          label: 'System lines and solution obtained by reduction',
-          cap: 'The equation that remains after adding cuts to the two lines right at their common point.'
+          titulo: 'Graphical check',
+          label: 'Lines of the system and solution obtained by elimination',
+          cap: 'The equation left after adding crosses both lines exactly at their common point.'
         }));
         return h;
       }));
@@ -1065,31 +1065,31 @@
         '</div></div>';
     });
     cuerpo += '<div class="sys-min-fin">' +
-      '<div class="sys-min-txt">System Solution</div>' +
+      '<div class="sys-min-txt">Solution of the system</div>' +
       '<div class="sys-min-tex">' +
       (res.tipo === 'SCD'
         ? KD(S.puntoTex(res.sol[0], res.sol[1]))
-        : (res.tipo === 'SCI' ? 'infinite Solutions' : 'without solution')) + '</div></div>';
-    return tarjeta(titulo + ' · ' + res.pasos.length + ' pasos', cuerpo, clase);
+        : (res.tipo === 'SCI' ? 'infinitely many solutions' : 'no solution')) + '</div></div>';
+    return tarjeta(titulo + ' · ' + res.pasos.length + ' steps', cuerpo, clase);
   }
 
   R.comparaMetodos = function (node) {
-    S.shell(node, 'The Three Methods in Parallel',
+    S.shell(node, 'The three methods side by side',
       COMO_ECU + '<br>' +
-      'The same system is solved at once by <b>substitution</b>, <b>equalization</b> and <b>reduction</b>. ' +
-      'All three always give the same solution (if there is one): what changes is the convenience of the accounts. ' +
-      'In the end the applet reasons which suits that particular system.',
+      'The same system is solved at the same time by <b>substitution</b>, <b>equating</b> and <b>elimination</b>. ' +
+      'All three always give the same solution (if there is one): what changes is how convenient the calculations are. ' +
+      'At the end the applet explains which one suits this particular system.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
         escenarios([
-          { txt: 'there is a coefficient 1', tit: 'Win the substitution', set: { e1: '2x+3y=12', e2: 'x-y=1' } },
-          { txt: 'opposite coefficients', tit: 'Earn the reduction', set: { e1: '3x+2y=7', e2: '5x-2y=1' } },
-          { txt: 'already cleared', tit: 'Win the match', set: { e1: 'y=2x-1', e2: 'y=-x+5' } },
+          { txt: 'there is a coefficient 1', tit: 'Substitution wins', set: { e1: '2x+3y=12', e2: 'x-y=1' } },
+          { txt: 'opposite coefficients', tit: 'Elimination wins', set: { e1: '3x+2y=7', e2: '5x-2y=1' } },
+          { txt: 'already isolated', tit: 'Equating wins', set: { e1: 'y=2x-1', e2: 'y=-x+5' } },
           { txt: 'no comfortable coefficients', set: { e1: '2x+3y=4', e2: '5x-7y=1' } },
           { txt: 'with fractions', set: { e1: 'x/2+y/3=1', e2: '2x-y=4' } },
-          { txt: 'decimals with comma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2' } },
-          { txt: 'inconsistent (YES)', set: { e1: 'x+y=2', e2: '2x+2y=7' } },
+          { txt: 'decimals', set: { e1: '0.5x+y=3', e2: 'x-2y=-2' } },
+          { txt: 'inconsistent (SI)', set: { e1: 'x+y=2', e2: '2x+2y=7' } },
           { txt: 'indeterminate (SCI)', set: { e1: 'x+y=4', e2: '2x+2y=8' } }
         ])
       ],
@@ -1106,10 +1106,10 @@
 
         cartas.push(resS ? resumenMetodo(resS, 'Substitution', 'sys-col') :
           tarjeta('Substitution', '<p class="ap-note">It cannot be applied to this system.</p>', 'sys-col'));
-        cartas.push(resI ? resumenMetodo(resI, 'Equalization', 'sys-col') :
-          tarjeta('Equalization', '<p class="ap-note">It cannot be applied: the unknown does not appear in the two equations.</p>', 'sys-col'));
-        cartas.push(resR ? resumenMetodo(resR, 'Reduction', 'sys-col') :
-          tarjeta('Reduction', '<p class="ap-note">It cannot be applied to this system.</p>', 'sys-col'));
+        cartas.push(resI ? resumenMetodo(resI, 'Equating', 'sys-col') :
+          tarjeta('Equating', '<p class="ap-note">It cannot be applied: the unknown does not appear in both equations.</p>', 'sys-col'));
+        cartas.push(resR ? resumenMetodo(resR, 'Elimination', 'sys-col') :
+          tarjeta('Elimination', '<p class="ap-note">It cannot be applied to this system.</p>', 'sys-col'));
         h += rejilla3(cartas);
 
         var iguales = true, ref = null;
@@ -1121,9 +1121,9 @@
         });
         h += S.paso(1, iguales
           ? S.badge('the three methods coincide', 'si') +
-          nota('It could not be otherwise: all three are limited to substituting the system by another ' +
-            'equivalent, and equivalent systems have the same solutions.')
-          : S.badge('check the data: methods do not match', 'no'));
+          nota('It could not be otherwise: all three just keep replacing the system with another ' +
+            'equivalent one, and equivalent systems have the same solutions.')
+          : S.badge('check the data: the methods do not agree', 'no'));
 
         /* --- recomendación razonada --- */
         var unos = [], i, j, vars = ['x', 'y'];
@@ -1139,38 +1139,38 @@
 
         var reco, motivo;
         if (opuestosX || opuestosY || igualesX || igualesY) {
-          reco = 'reduction';
+          reco = 'elimination';
           motivo = 'the coefficients of $' + ((opuestosX || igualesX) ? 'x' : 'y') + '$ are already ' +
-            ((opuestosX || opuestosY) ? 'opuestos' : 'equal') + ', so that\'s enough ' +
-            ((opuestosX || opuestosY) ? 'sumar' : 'restar') + ' the two equations and you don\'t have to multiply by anything.';
+            ((opuestosX || opuestosY) ? 'opposite' : 'equal') + ', so we only need to ' +
+            ((opuestosX || opuestosY) ? 'add' : 'subtract') + ' the two equations, with no need to multiply by anything.';
         } else if (unos.length) {
           reco = 'substitution';
-          motivo = 'the unknown $' + unos[0].va + '$ has coefficient $\\pm 1$ in the equation (' + unos[0].ec +
+          motivo = 'the unknown $' + unos[0].va + '$ has coefficient $\\pm 1$ in equation (' + unos[0].ec +
             '), so no denominator appears when solving for it.';
           if (yaDespejadas) {
-            motivo += ' It would also be very comfortable to <b>equalize</b>, because $y$ is solved for cleanly in the two equations.';
+            motivo += ' <b>Equating</b> would also be very convenient, because $y$ is isolated cleanly in both equations.';
           }
         } else if (yaDespejadas) {
-          reco = 'equalization';
-          motivo = 'the unknown $y$ is solved for without fractions in the two equations, and it is enough to equalize the two expressions.';
+          reco = 'equating';
+          motivo = 'the unknown $y$ can be isolated without fractions in both equations, and it is enough to set the two expressions equal.';
         } else {
-          reco = 'reduction';
-          motivo = 'no coefficient is $1$ nor $-1$: solving for would produce fractions from the first step, ' +
-            'whereas reduction works only with products and sums of whole numbers.';
+          reco = 'elimination';
+          motivo = 'no coefficient is $1$ or $-1$: isolating would produce fractions from the first step, ' +
+            'whereas elimination works only with products and sums of integers.';
         }
-        h += S.paso(2, 'In this system, the method of <b>' + reco + '</b>, because ' + motivo,
+        h += S.paso(2, 'In this system the best option is <b>' + reco + '</b>, because ' + motivo,
           'ap-paso-clave');
-        h += nota('Practice rule: if any unknown has a coefficient $1$ or $-1$, substitution; ' +
-          'if the coefficients of an unknown are equal or opposite, reduction; ' +
-          'if the system already comes with the same unknown solved for in the two equations, equalization.');
+        h += nota('Rule of thumb: if some unknown has coefficient $1$ or $-1$, use substitution; ' +
+          'if the coefficients of one unknown are equal or opposite, use elimination; ' +
+          'if the system already has the same unknown isolated in both equations, use equating.');
 
         h += fig(S.plano({
           W: 820, H: 560,
           rectas: rectasDe(s),
           puntos: d.tipo === 'SCD' ? [{ x: d.sol[0], y: d.sol[1], etiqueta: '(' + S.etq(num(d.sol[0]), 3) + ', ' + S.etq(num(d.sol[1]), 3) + ')', color: COL.verde }] : [],
           leyenda: leyenda2(s),
-          titulo: 'The same solution on all three tracks',
-          label: 'System lines compared by the three methods',
+          titulo: 'The same solution by all three routes',
+          label: 'Lines of the system compared by the three methods',
           cap: 'The geometric result does not depend on the chosen method.'
         }));
         return h;
@@ -1183,29 +1183,29 @@
   R.metodoGrafico = function (node) {
     S.shell(node, 'Graphical method',
       COMO_ECU + '<br>' +
-      'The applet solves for $y$ in each equation, constructs a table of values, draws the two lines ' +
-      'and read the solution at the cutting point. Use the checkbox to view or hide the tables and the ' +
-      'slider to expand or reduce the drawing window. ' +
-      'Remember that the graphical method gives the solution <b>approx</b>: this is only true when the cut ' +
-      'it falls on an entire coordinate point.',
+      'The applet isolates $y$ in each equation, builds a table of values, draws the two lines ' +
+      'and reads the solution at the intersection point. Use the checkbox to show or hide the tables and the ' +
+      'slider to enlarge or shrink the drawing window. ' +
+      'Remember that the graphical method gives the solution <b>approximately</b>: it is only exact when the intersection ' +
+      'falls on a point with integer coordinates.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: 'x+y=5', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: 'x+y=5', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
-        { id: 'zoom', label: 'ventana ±', type: 'range', value: 8, min: 4, max: 20, step: 1 },
-        { id: 'tab', label: 'view value tables', type: 'check', value: true },
+        { id: 'zoom', label: 'window ±', type: 'range', value: 8, min: 4, max: 20, step: 1 },
+        { id: 'tab', label: 'show tables of values', type: 'check', value: true },
         escenarios([
-          { txt: 'whole cut (3, 2)', set: { e1: 'x+y=5', e2: 'x-y=1', zoom: 8, tab: true } },
-          { txt: 'fractional Cut', tit: 'Graphical reading only approximates', set: { e1: '2x+3y=4', e2: '5x-7y=1', zoom: 8, tab: true } },
-          { txt: 'a Horizontal Line', set: { e1: 'y=3', e2: '2x-y=1', zoom: 8, tab: true } },
+          { txt: 'integer intersection (3, 2)', set: { e1: 'x+y=5', e2: 'x-y=1', zoom: 8, tab: true } },
+          { txt: 'fractional intersection', tit: 'Reading the graph only gives an approximation', set: { e1: '2x+3y=4', e2: '5x-7y=1', zoom: 8, tab: true } },
+          { txt: 'a horizontal line', set: { e1: 'y=3', e2: '2x-y=1', zoom: 8, tab: true } },
           { txt: 'a vertical line', set: { e1: 'x=2', e2: 'x+2y=8', zoom: 8, tab: true } },
-          { txt: 'parallel (YES)', set: { e1: 'x+2y=4', e2: '2x+4y=10', zoom: 10, tab: true } },
-          { txt: 'matches (SCI)', set: { e1: 'x+2y=4', e2: '2x+4y=8', zoom: 10, tab: true } },
-          { txt: 'decimals with comma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', zoom: 10, tab: true } }
+          { txt: 'parallel (SI)', set: { e1: 'x+2y=4', e2: '2x+4y=10', zoom: 10, tab: true } },
+          { txt: 'coincident (SCI)', set: { e1: 'x+2y=4', e2: '2x+4y=8', zoom: 10, tab: true } },
+          { txt: 'decimals', set: { e1: '0.5x+y=3', e2: 'x-2y=-2', zoom: 10, tab: true } }
         ])
       ],
       guarda(function (v) {
         var s = sis2(v.e1, v.e2);
-        var z = S.entero(v.zoom, 4, 20, 'The Window');
+        var z = S.entero(v.zoom, 4, 20, 'The window');
         var verTab = (v.tab === true || v.tab === 'true');
         var r1 = S.rectaDe(s.A.a[0][0], s.A.a[0][1], s.b[0]);
         var r2 = S.rectaDe(s.A.a[1][0], s.A.a[1][1], s.b[1]);
@@ -1214,18 +1214,18 @@
 
         var h = S.expr('System', S.sisTex(s.A, s.b, ['x', 'y']));
 
-        h += S.paso(1, 'We write each equation in <b>explicit form</b>$y = m x + n$ ' +
+        h += S.paso(1, 'We write each equation in <b>slope-intercept form</b> $y = m x + n$ ' +
           '(if the coefficient of $y$ is 0 the line is vertical and is written $x = k$).' +
           KD('\\begin{aligned}(1)\\quad & ' + S.explicitaTex(r1) + ' \\\\ (2)\\quad & ' + S.explicitaTex(r2) + '\\end{aligned}'));
 
         var xs = [-2, -1, 0, 1, 2, 3];
         if (verTab) {
           var tv1 = tablaValores(r1, xs), tv2 = tablaValores(r2, xs);
-          h += S.paso(2, 'We give values a $x$ and calculate $y$: with two points you can draw the line, ' +
-            'but it is important to calculate some more to check that they are aligned.' +
+          h += S.paso(2, 'We give values to $x$ and calculate $y$: with two points we can already draw the line, ' +
+            'but it is worth calculating a few more to check that they are aligned.' +
             rejilla2([
-              tarjeta('Table of Equations (1)', tablaValoresHTML(tv1, esCero(r1.b) ? 'x is constant: vertical line' : 'line values (1)')),
-              tarjeta('Table of Equation (2)', tablaValoresHTML(tv2, esCero(r2.b) ? 'x is constant: vertical line' : 'values of the line (2)'))
+              tarjeta('Table of equation (1)', tablaValoresHTML(tv1, esCero(r1.b) ? 'x is constant: vertical line' : 'values of line (1)')),
+              tarjeta('Table of equation (2)', tablaValoresHTML(tv2, esCero(r2.b) ? 'x is constant: vertical line' : 'values of line (2)'))
             ]));
         }
 
@@ -1240,29 +1240,29 @@
           puntos: puntos,
           leyenda: leyenda2(s),
           titulo: 'The two lines of the system',
-          label: 'Graphical resolution of the system',
-          cap: 'The solution of the system is read at the point where the two lines are cut.'
+          label: 'Graphical solution of the system',
+          cap: 'The solution of the system is read at the point where the two lines cross.'
         }));
 
         if (c.tipo === 'punto') {
-          h += S.paso(verTab ? 3 : 2, 'The lines are cut at one point. The exact coordinates are obtained ' +
-            'this is the only way to solve the problem; see <b> and see </b> and check the solution.' +
+          h += S.paso(verTab ? 3 : 2, 'The lines intersect at one point. Its exact coordinates are obtained ' +
+            'by solving the system; the drawing is there to <b>see</b> and check the solution.' +
             S.expr('Solution', S.puntoTex(c.x, c.y)) +
             S.kvs(['x = ' + K(FT(c.x)), 'y = ' + K(FT(c.y)), badgeTipo('SCD')]) +
             (c.x.d === 1n && c.y.d === 1n
-              ? nota('Here the coordinates are whole, so they read well on the graph.')
-              : nota('The coordinates are not integers: in the graph they can only be estimated ' +
+              ? nota('Here the coordinates are integers, so they can be read well on the graph.')
+              : nota('The coordinates are not integers: on the graph we can only estimate them ' +
                 '($x \\approx ' + S.kf(num(c.x), 3) + '$, $and \\approx ' + S.kf(num(c.y), 3) + '$). ' +
                 'This is the weak point of the graphical method.')),
             'ap-paso-clave');
           h += comprobacionHTML(s, [c.x, c.y]);
         } else if (c.tipo === 'paralelas') {
-          h += S.paso(verTab ? 3 : 2, 'The two lines have the same slope and different order at the origin: ' +
-            'son <b>parallels</b> and do not cut. The system has no solution.' +
+          h += S.paso(verTab ? 3 : 2, 'The two lines have the same slope and different y-intercepts: ' +
+            'they are <b>parallel</b> and never cross. The system has no solution.' +
             S.kvs([badgeTipo('SI'), nombreGeom('SI')]), 'ap-paso-clave');
         } else {
-          h += S.paso(verTab ? 3 : 2, 'The two equations give <b>the same line</b>: all its points are solution. ' +
-            'The system has infinite solutions.' +
+          h += S.paso(verTab ? 3 : 2, 'The two equations give <b>the same line</b>: all its points are solutions. ' +
+            'The system has infinitely many solutions.' +
             S.expr('Solutions', d.tipo === 'SCI' ? d.param.texParam : S.explicitaTex(r1)) +
             S.kvs([badgeTipo('SCI'), nombreGeom('SCI')]), 'ap-paso-clave');
         }
@@ -1274,12 +1274,12 @@
      10 · tresCasos · Los tres casos gráficos
      ================================================================== */
   var CASOS = [
-    ['SCD', 'Drying lines', 'One point in common. The system is consistent determined (SCD): ' +
-      'it has only one solution. The reasons comply $\\dfrac{a}{a\'} \\neq \\dfrac{b}{b\'}$.'],
-    ['SI', 'Parallel lines', 'No point in common. The system is inconsistent (YES): it has no solution. ' +
-      'The reasons comply $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} \\neq \\dfrac{c}{c\'}$.'],
-    ['SCI', 'Matching Lines', 'Infinite points in common, all on the line. The system is ' +
-      'indeterminate consistent (SCI). The reasons comply $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} = \\dfrac{c}{c\'}$.']
+    ['SCD', 'Intersecting lines', 'A single point in common. The system is consistent determinate (SCD): ' +
+      'it has exactly one solution. The ratios satisfy $\\dfrac{a}{a\'} \\neq \\dfrac{b}{b\'}$.'],
+    ['SI', 'Parallel lines', 'No point in common. The system is inconsistent (SI): it has no solution. ' +
+      'The ratios satisfy $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} \\neq \\dfrac{c}{c\'}$.'],
+    ['SCI', 'Coincident lines', 'Infinitely many points in common, all those of the line. The system is ' +
+      'consistent indeterminate (SCI). The ratios satisfy $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} = \\dfrac{c}{c\'}$.']
   ];
   function cajasCasos(activo) {
     return '<div class="sys-casos">' + CASOS.map(function (c) {
@@ -1290,24 +1290,24 @@
   }
 
   R.tresCasos = function (node) {
-    S.shell(node, 'The three graphic cases',
-      'Two lines of the plane can only be in three ways: cut at a point, be parallel or ' +
-      'be the same line. These three cases correspond exactly to the three types of system. ' +
+    S.shell(node, 'The three graphical cases',
+      'Two lines in the plane can only be arranged in three ways: they meet at a point, they are parallel or ' +
+      'they are the same line. These three cases correspond exactly to the three types of system. ' +
       COMO_ECU + '<br>' +
-      'Use the stage buttons to jump from case to case, or write your own equations and ' +
-      'check in which case they fall.',
+      'Use the scenario buttons to jump from one case to another, or enter your own equations and ' +
+      'check which case they fall into.',
       [
-        { id: 'e1', label: '   February (1)', type: 'text', value: 'x+y=5', ancho: '13rem' },
+        { id: 'e1', label: 'Equation (1)', type: 'text', value: 'x+y=5', ancho: '13rem' },
         { id: 'e2', label: 'Equation (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
         escenarios([
-          { txt: 'drying agents · SCD', tit: 'A single solution', set: { e1: 'x+y=5', e2: 'x-y=1' } },
-          { txt: 'parallel · YES', tit: 'No solution', set: { e1: 'x+2y=4', e2: '2x+4y=10' } },
-          { txt: 'matching · SCI', tit: 'Infinite Solutions', set: { e1: 'x+2y=4', e2: '2x+4y=8' } },
-          { txt: 'perpendicular secants', set: { e1: 'y=2x-1', e2: 'x+2y=6' } },
-          { txt: 'horizontal Parallels', set: { e1: 'y=2', e2: 'y=-3' } },
-          { txt: 'vertical Parallels', set: { e1: 'x=1', e2: 'x=4' } },
-          { txt: 'matches to Fractions', set: { e1: 'x/2+y/2=2', e2: 'x+y=4' } },
-          { txt: 'almost parallel', tit: 'They cut too far', set: { e1: '100x+201y=1', e2: '100x+200y=0' } }
+          { txt: 'intersecting · SCD', tit: 'A single solution', set: { e1: 'x+y=5', e2: 'x-y=1' } },
+          { txt: 'parallel · SI', tit: 'No solution', set: { e1: 'x+2y=4', e2: '2x+4y=10' } },
+          { txt: 'coincident · SCI', tit: 'Infinitely many solutions', set: { e1: 'x+2y=4', e2: '2x+4y=8' } },
+          { txt: 'perpendicular lines', set: { e1: 'y=2x-1', e2: 'x+2y=6' } },
+          { txt: 'horizontal parallels', set: { e1: 'y=2', e2: 'y=-3' } },
+          { txt: 'vertical parallels', set: { e1: 'x=1', e2: 'x=4' } },
+          { txt: 'coincident with fractions', set: { e1: 'x/2+y/2=2', e2: 'x+y=4' } },
+          { txt: 'almost parallel', tit: 'They cross very far away', set: { e1: '100x+201y=1', e2: '100x+200y=0' } }
         ])
       ],
       guarda(function (v) {
@@ -1328,32 +1328,32 @@
         var pAC = A1.por(C2).menos(A2.por(C1));
         var pBC = B1.por(C2).menos(B2.por(C1));
 
-        h += S.paso(1, 'We compare the coefficients with cross products, which are worth even if some coefficient is 0.' +
+        h += S.paso(1, 'We compare the coefficients with cross products, which are valid even if some coefficient is 0.' +
           KD('a b\' - a\'b = ' + FT(pAB) + ', \\qquad a c\' - a\'c = ' + FT(pAC) + ', \\qquad b c\' - b\'c = ' + FT(pBC)) +
           (esCero(pAB)
-            ? 'The first is $0$: the two lines have the <b>same address</b>.'
-            : 'The first is not $0$: the directions are <b>different</b> and therefore The lines are cut.'));
+            ? 'The first one is $0$: both lines have the <b>same direction</b>.'
+            : 'The first one is not $0$: the directions are <b>different</b>, so the lines intersect.'));
 
         h += S.paso(2, 'The slopes (or verticality) confirm this.' +
           KD('\\begin{aligned}(1)\\quad & ' + S.explicitaTex(r1) + ' \\\\ (2)\\quad & ' + S.explicitaTex(r2) + '\\end{aligned}') +
           (c.tipo === 'punto'
-            ? 'Different earrings: the lines cross only once.'
+            ? 'Different slopes: the lines cross only once.'
             : (c.tipo === 'paralelas'
-              ? 'Same slope and distinct ordered at origin: never found.'
-              : 'Same slope and same ordered in the origin: it is a single line written in two ways.')));
+              ? 'Same slope and different y-intercept: they never meet.'
+              : 'Same slope and same y-intercept: it is a single line written in two ways.')));
 
         var conclusion;
         if (d.tipo === 'SCD') {
-          conclusion = 'There is exactly <b>a</b> point that satisfies the two equations: ' +
+          conclusion = 'There is exactly <b>one</b> point that satisfies both equations: ' +
             KD(S.puntoTex(d.sol[0], d.sol[1])) +
-            'Geometry and algebra say the same thing: a cut-off point ⟺ a single solution.';
+            'Geometry and algebra say the same thing: one intersection point ⟺ a single solution.';
         } else if (d.tipo === 'SI') {
-          conclusion = 'There\'s not <b>none</b> point that meets both equations at the same time. ' +
-            'When solving an absurdity of the type $0 = k$ with $k \\neq 0$: that is, algebraically, ' +
+          conclusion = 'There is <b>no</b> point that satisfies both equations at once. ' +
+            'Solving gives a contradiction of the type $0 = c$ with $c \\neq 0$: that is, algebraically, ' +
             'the parallelism of the lines.';
         } else {
-          conclusion = 'All points on the line meet the two equations. ' +
-            'When solving the identity $0 = 0$ appears, a sign that the second equation does not add ' +
+          conclusion = 'All the points of the line satisfy both equations. ' +
+            'When solving, the identity $0 = 0$ appears, a sign that the second equation adds no ' +
             'new information. Solutions are written with a parameter: ' + KD(d.param.texParam);
         }
         h += S.paso(3, conclusion, 'ap-paso-clave');
@@ -1370,7 +1370,7 @@
           leyenda: leyenda2(s),
           titulo: nombreGeom(d.tipo),
           label: 'Relative position of the two lines',
-          cap: 'Sicants → SCD · parallel → SI · coincident → SCI.'
+          cap: 'Intersecting → SCD · parallel → SI · coincident → SCI.'
         }));
         return h;
       }));

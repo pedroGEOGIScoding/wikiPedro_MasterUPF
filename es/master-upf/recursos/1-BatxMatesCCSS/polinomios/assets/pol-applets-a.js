@@ -225,11 +225,12 @@
 
         var lista = E.pasos, det = '';
         for (var m = 1; m < lista.length; m++) {
-          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + at + ' + ' +
-            coef(p, g - m).tex(true) + ' = ' + lista[m].tex(true) + '$';
+          var ck = coef(p, g - m), neg = ck.n < 0n;
+          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + (a.n < 0n ? '\\left(' + at + '\\right)' : at) +
+            (neg ? ' - ' + ck.opuesto().tex(true) : ' + ' + ck.tex(true)) + ' = ' + lista[m].tex(true) + '$';
         }
         h += S.paso(1, 'El acumulado arranca en el coeficiente principal $' + coef(p, g).tex(true) +
-          '$ y en cada casilla se <b>multiplica por ' + at + ' y se suma el coeficiente siguiente</b>:' +
+          '$ y en cada casilla se <b>multiplica por $' + at + '$ y se suma el coeficiente siguiente</b>:' +
           (det ? '<br>' + det : ''), 'ap-paso-clave');
         h += S.paso(2, 'El último acumulado es el valor numérico: $P(' + at + ') = ' + E.valor.tex(true) + '$.');
         h += S.paso(3, 'Por qué funciona: basta sacar factor común $x$ repetidamente,' +
@@ -363,16 +364,16 @@
           'El término $8x$ es el coste variable proporcional y el término $0{,}5x^2$ recoge que producir más encarece cada unidad extra.'
       },
       ingreso: {
-        txt: '25x-0,1x^2', nombre: 'Ingreso al vender x unidades',
+        txt: '30x-0,1x^2', nombre: 'Ingreso al vender x unidades',
         ud: '€', min: 0, max: 40,
         expl: 'Si el precio bajara al vender más unidades, el ingreso ya no es proporcional: aparece el término $-0{,}1x^2$. ' +
           'Como $I(0) = 0$, el polinomio no tiene término independiente.'
       },
       beneficio: {
-        txt: '25x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Beneficio = ingreso − coste',
+        txt: '30x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Beneficio = ingreso − coste',
         ud: '€', min: 0, max: 40,
-        expl: 'El beneficio se obtiene <b>restando polinomios</b>: $B(x) = I(x) - C(x)$. Con pocas unidades es negativo (no se cubren los costes fijos) ' +
-          'y a partir de cierto punto se vuelve positivo.'
+        expl: 'El beneficio se obtiene <b>restando polinomios</b>: $B(x) = I(x) - C(x)$. Con pocas unidades es negativo (no se cubren los costes fijos), ' +
+          'entre unas $7$ y $30$ unidades es positivo y, si se produce demasiado, vuelve a ser negativo porque el coste crece más deprisa que el ingreso.'
       },
       area: {
         txt: '(x+4)(x+2)', nombre: 'Área de un rectángulo de lados x+4 y x+2',
@@ -427,7 +428,7 @@
           throw Error('En este modelo el valor de x tiene sentido entre ' + M.min + ' y ' + M.max + '. Prueba con otro número.');
         var E = S.pEval(p, x);
         var h = S.expr(M.nombre, 'P(x) = ' + T(p));
-        h += S.resultado(K(E.valor.tex(true) + '\\;\\text{' + M.ud + '}'), 'valor para $x = ' + x.tex(true) + '$');
+        h += S.resultado(K(E.valor.tex(true)) + ' ' + M.ud, 'valor para $x = ' + x.tex(true) + '$');
         h += '<div class="mx-info">' + M.expl + '</div>';
 
         var filas = [];
@@ -512,7 +513,7 @@
         h += S.paso(resta ? 3 : 2, gr === g
           ? 'El grado de la suma es el mayor de los dos grados, porque los coeficientes principales no se han cancelado.'
           : 'Los coeficientes de grado $' + g + '$ eran opuestos y se han anulado: el grado ha <b>bajado</b>. ' +
-          'Al sumar polinomios el grado nunca aumenta, pero puede disminuir.', 'ap-paso-clave');
+          'El grado de la suma nunca supera al mayor de los dos, pero puede ser menor.', 'ap-paso-clave');
         return h;
       });
   };
@@ -842,7 +843,7 @@
           { label: '(x⁶−2x⁴+3x³−2x+6) : (x−1)', apply: function (c) { c.a.value = 'x^6-2x^4+3x^3-2x+6'; c.b.value = 'x-1'; } },
           { label: 'División exacta', title: 'El resto sale 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
           { label: 'Coeficientes fraccionarios', apply: function (c) { c.a.value = '2x^3+x-1'; c.b.value = '2x-1'; } },
-          { label: 'Divisor de grado mayor', title: 'No se puede dividir', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
+          { label: 'Divisor de grado mayor', title: 'El cociente es 0', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
         ]
       }],
       function (v) {

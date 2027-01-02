@@ -1,12 +1,12 @@
 ---
-title: "Tema 2.4 Divisió amb la regla de Ruffini. Teorema de la resta"
+title: "Tema 2.4 Divisió amb la regla de Ruffini. Teorema del residu"
 subtitle: "Matemàtiques Aplicades a les CCSS · 1r de Batxillerat — Polinomis i fraccions algebraiques"
 filename: 04-ruffini-teorema-resto
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Regla de Ruffini per dividir entre x − a, deducció del mètode a partir de la divisió llarga i la seva relació amb l'esquema d'Horner, buits i zeros, divisions encadenades, teorema de la resta amb demostració, teorema del factor i el seu recíproc, el cas del divisor ax − b i els errors de signe, amb applets manipulables."
-categories: [polinomis, 1 Batx, matemàtiques CCSS, Ruffini, teorema de la resta, divisió]
+description: "Regla de Ruffini per dividir entre x − a, deducció del mètode a partir de la divisió llarga i la seva relació amb l'esquema d'Horner, buits i zeros, divisions encadenades, teorema del residu amb demostració, teorema del factor i el seu recíproc, el cas del divisor ax − b i els errors de signe, amb applets manipulables."
+categories: [polinomis, 1 Batx, matemàtiques CCSS, Ruffini, teorema del residu, divisió]
 toc: true
 number-sections: true
 lightbox:
@@ -22,7 +22,7 @@ format:
 
 ## Per què val la pena un mètode especial
 
-Dividir polinomis amb l'algorisme llarg funciona sempre, però és lent i es presta a errors: cal escriure monomis, multiplicar pel divisor complet i restar polinomi a polinomi. Ara bé, en la pràctica del curs dividiran gairebé sempre entre divisors molt senzills, del tipus
+Dividir polinomis amb l'algorisme llarg funciona sempre, però és lent i es presta a errors: cal escriure monomis, multiplicar pel divisor complet i restar polinomi a polinomi. Ara bé, a la pràctica del curs dividiràs gairebé sempre entre divisors molt senzills, del tipus
 
 $$
 x - 2, \qquad x + 5, \qquad x - \dfrac{1}{2}.
@@ -31,7 +31,7 @@ $$
 Quan el divisor té aquesta forma, tot el treball es redueix a multiplicar i sumar **nombres**, sense arrossegar la lletra $x$. Aquesta drecera és la **regla de Ruffini**.
 
 ::: {.callout-important}
-## Quan es pot utilitzar el Ruffini
+## Quan es pot fer servir Ruffini
 
 La regla de Ruffini serveix per a dividir un polinomi qualsevol $P(x)$ entre un divisor de la forma
 
@@ -39,20 +39,20 @@ $$
 x - a,
 $$
 
-és a dir, un divisor de **grau 1** i **mónico** (amb coeficient principal 1).
+és a dir, un divisor de **grau 1** i **mònic** (amb coeficient principal 1).
 
 - Val per a $x-2$, $x+7$ (que és $x-(-7)$), $x-\dfrac{3}{4}$, $x$ (que és $x-0$).
 - **No** val directament per a $x^2-1$, ni per a $2x-3$, ni per a $x^2+x$.
-- Per a divisors de grau 1 no mònics, com $2x-3$, hi ha un arranjament que veuràs en la secció del divisor $ax-b$.
+- Per a divisors de grau 1 no mònics, com $2x-3$, hi ha una solució que veuràs a la secció del divisor $ax-b$.
 :::
 
-Recorda a més el que la divisió sencera garanteix: en dividir $P(x)$, de grau $n$, entre $x-a$, el **cocient** $C(x)$ té grau $n-1$ i el **resta** és de grau menor que 1, és a dir, **un número** $R$, i es compleix la identitat fonamental de la divisió
+Recorda, a més, el que garanteix la divisió entera: en dividir $P(x)$, de grau $n$, entre $x-a$, el **quocient** $C(x)$ té grau $n-1$ i el **residu** és de grau menor que 1, és a dir, **un nombre** $R$, i es compleix la identitat fonamental de la divisió
 
 $$
 P(x) = (x-a) \cdot C(x) + R .
 $$
 
-Aquesta igualtat serà la clau de tot l'apartat: d'ella es dedueix el mètode, el teorema de la resta i el teorema del factor.
+Aquesta igualtat serà la clau de tot l'apartat: d'ella es dedueixen el mètode, el teorema del residu i el teorema del factor.
 
 ## La regla pas a pas
 
@@ -62,10 +62,10 @@ Aquesta igualtat serà la clau de tot l'apartat: d'ella es dedueix el mètode, e
 Per a dividir $P(x)$ entre $x-a$:
 
 1. Escriu els **coeficients** de $P(x)$ ordenats de major a menor grau, respectant els signes i posant un **0** en cada terme que falti.
-2. Dibuixa la creu: una línia vertical a l'esquerra i una horitzontal a sota. A l'esquerra de la vertical, sobre l'horitzontal, introduïu el número **$a$** (l'oposat del terme independent del divisor).
+2. Dibuixa la creu: una línia vertical a l'esquerra i una horitzontal a sota. A l'esquerra de la vertical, sobre l'horitzontal, escriu el nombre **$a$** (l'oposat del terme independent del divisor).
 3. **Baixa** el primer coeficient tal qual: és el primer nombre de la fila de resultats.
-4. **Multiplica** l'últim nombre baixat per $a$, escriviu el producte a la fila del mig, sota el coeficient següent, i **suma** la columna. Anota el resultat a baix.
-5. Repeteix el pas 4 fins a exhaurir les columnes. Els números de la fila de sota, excepte l'últim, són els coeficients del **cocient** (de grau un menys que $P$); l'últim número és el **resta**.
+4. **Multiplica** l'últim nombre baixat per $a$, escriu el producte a la fila del mig, sota el coeficient següent, i **suma** la columna. Anota el resultat a sota.
+5. Repeteix el pas 4 fins a exhaurir les columnes. Els nombres de la fila de sota, excepte l'últim, són els coeficients del **quocient** (de grau un menys que $P$); l'últim nombre és el **residu**.
 :::
 
 **Exemple 1.** Divideix $P(x) = 4x^3 - x^2 + 3x + 1$ entre $x+2$.
@@ -80,17 +80,17 @@ $$
 \end{array}
 $$
 
-Lectura del resultat: el quocient és $C(x) = 4x^2 - 9x + 21$ i la resta és $R = -41$. Comprovació:
+Lectura del resultat: el quocient és $C(x) = 4x^2 - 9x + 21$ i el residu és $R = -41$. Comprovació:
 
 $$
 4x^3 - x^2 + 3x + 1 = (x+2)\left(4x^2 - 9x + 21\right) - 41 .
 $$
 
-**Exemple 2.** Divideix $P(x) = x^3 - 4x^2 + 5x - 2$ entre $x-2$. Amb $a=2$ la taula dóna la fila de resultats $1,\; -2,\; 1,\; 0$: quocient $x^2-2x+1$ i resta $0$, és a dir, una divisió **exacta**, $x^3-4x^2+5x-2 = (x-2)\left(x^2-2x+1\right)$.
+**Exemple 2.** Divideix $P(x) = x^3 - 4x^2 + 5x - 2$ entre $x-2$. Amb $a=2$ la taula dona la fila de resultats $1,\; -2,\; 1,\; 0$: quocient $x^2-2x+1$ i residu $0$, és a dir, una divisió **exacta**, $x^3-4x^2+5x-2 = (x-2)\left(x^2-2x+1\right)$.
 
 ### Applet · Ruffini pas a pas {.unnumbered}
 
-En l'applet següent podeu veure la taula completa i, a sota, una fila d'explicació per cada columna: què es multiplica, què se suma i què s'anoten. Fixa-te especialment en la casella del divisor i en el signe que cal escriure en ella.
+A l'applet següent pots veure la taula completa i, a sota, una fila d'explicació per a cada columna: què es multiplica, què se suma i què s'anota. Fixa't especialment en la casella del divisor i en el signe que cal escriure-hi.
 
 ::: {#panel-ruffiniPaso .applet-panel data-applet-pol="ruffiniPaso"}
 :::
@@ -103,17 +103,13 @@ La regla no és màgia ni un truc sense justificació: és exactament l'algorism
 
 La divisió llarga de $4x^3 - x^2 + 3x + 1$ entre $x+2$ comença així:
 
-$$
-\begin{array}{l}
-\text{Primer monòmi del quocient: } \dfrac{4x^3}{x} = 4x^2 . \\[4pt]
-\text{Es resta } 4x^2(x+2) = 4x^3 + 8x^2 . \\[4pt]
-\text{Nou dividend: } -x^2 - 8x^2 + 3x + 1 = -9x^2 + 3x + 1 .
-\end{array}
-$$
+- Primer monomi del quocient: $\dfrac{4x^3}{x} = 4x^2.$
+- Es resta $4x^2(x+2) = 4x^3 + 8x^2.$
+- Nou dividend: $-x^2 - 8x^2 + 3x + 1 = -9x^2 + 3x + 1.$
 
 Observa les dues coses importants:
 
-1. Com el divisor és **mònic i de grau 1**, el monomi del quocient sempre s'obté copiant el coeficient principal del dividend actual i baixant el grau una unitat. Per això en Ruffini n'hi ha prou amb «baixar» els números.
+1. Com que el divisor és **mònic i de grau 1**, el monomi del quocient s'obté sempre copiant el coeficient principal del dividend actual i abaixant el grau en una unitat. Per això en Ruffini n'hi ha prou amb «baixar» els nombres.
 2. El que es resta és aquest coeficient multiplicat per $x+2$. Restar $8x^2$ és el mateix que **sumar** $-8x^2$, és a dir, sumar el coeficient multiplicat per $a = -2$. Per això a la casella s'escriu $a$ i no el terme independent del divisor: el canvi de signe ja està incorporat en la regla.
 
 Repetint el raonament amb cada pas s'obté la regla completa. En general, si
@@ -122,7 +118,7 @@ $$
 P(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0
 $$
 
-i cridem $b_{n-1}, b_{n-2}, \ldots, b_0$ als coeficients del quocient i $R$ a la resta, la regla de Ruffini diu:
+i anomenem $b_{n-1}, b_{n-2}, \ldots, b_0$ els coeficients del quocient i $R$ el residu, la regla de Ruffini diu:
 
 $$
 b_{n-1} = a_n, \qquad b_{k-1} = a_k + a \cdot b_k \;\; (k = n-1, \ldots, 1), \qquad R = a_0 + a \cdot b_0 .
@@ -131,30 +127,30 @@ $$
 ::: {.callout-note}
 ## Ruffini i l'esquema d'Horner
 
-Aquestes fórmules recursives són, paraula per paraula, el **esquema de Horner** per a calcular el valor numèric d'un polinomi:
+Aquestes fórmules recursives són, paraula per paraula, l'**esquema d'Horner** per calcular el valor numèric d'un polinomi:
 
 $$
 P(x) = \left(\cdots\left(\left(a_n x + a_{n-1}\right)x + a_{n-2}\right)x + \cdots\right)x + a_0 .
 $$
 
-En anar de dins cap a fora, cada pas consisteix a multiplicar l'acumulat per $x$ i sumar el següent coeficient: exactament la fila de baix de la taula de Ruffini. És a dir, **una sola taula et dóna alhora el quocient, la resta i el valor numèric** $P(a)$. Això explica també per què és tan eficient: amb $n$ multiplicacions i $n$ sumes s'avalua un polinomi de grau $n$, mentre que calcular potència a potència costa molt més.
+En anar de dins cap a fora, cada pas consisteix a multiplicar l'acumulat per $x$ i sumar el coeficient següent: exactament la fila de baix de la taula de Ruffini. És a dir, **una sola taula et dona alhora el quocient, el residu i el valor numèric** $P(a)$. Això explica també per què és tan eficient: amb $n$ multiplicacions i $n$ sumes s'avalua un polinomi de grau $n$, mentre que calcular potència a potència costa molt més.
 :::
 
-### Applet · Ruffini enfront de la divisió llarga {.unnumbered}
+### Applet · Ruffini davant la divisió llarga {.unnumbered}
 
 Aquest applet fa la mateixa divisió de les dues formes, una sota l'altra, i aparella cada pas de la divisió llarga amb la seva columna de la taula.
 
 ::: {#panel-ruffiniVsLarga .applet-panel data-applet-pol="ruffiniVsLarga"}
 :::
 
-Compara la columna «el que es resta» de la divisió llarga amb la fila del mitjà de Ruffini: són els mateixos números amb el signe canviat, perquè Ruffini substitueix la resta per una suma amb l'oposat.
+Compara la columna «el que es resta» de la divisió llarga amb la fila del mig de Ruffini: són els mateixos nombres amb el signe canviat, perquè Ruffini substitueix la resta per una suma amb l'oposat.
 
-## Ofecs: els zeros dels termes que falten
+## Buits: els zeros dels termes que falten
 
 L'error més freqüent en començar no és de càlcul, sinó de **col·locació**: oblidar els zeros.
 
 ::: {.callout-warning}
-## Un espai buit és un zero, no un espai
+## Un buit és un zero, no un espai en blanc
 
 El polinomi $x^4-1$ té grau 4, de manera que a la taula hi ha d'haver **cinc** columnes, una per cada grau des de 4 fins a 0:
 
@@ -162,7 +158,7 @@ $$
 x^4 - 1 \;\longrightarrow\; 1,\; 0,\; 0,\; 0,\; -1 .
 $$
 
-Si escriviu només $1$ i $-1$, la taula pensa que esteu dividint $x-1$ i el resultat serà absurd.
+Si escrius només $1$ i $-1$, la taula pensa que estàs dividint $x-1$ i el resultat serà absurd.
 :::
 
 **Exemple 3.** Divideix $x^4-1$ entre $x+1$. Aquí $a=-1$ i els coeficients són $1, 0, 0, 0, -1$:
@@ -175,7 +171,7 @@ $$
 \end{array}
 $$
 
-Quocient $x^3 - x^2 + x - 1$, resta $0$. Per tant $x^4-1 = (x+1)\left(x^3-x^2+x-1\right)$.
+Quocient $x^3 - x^2 + x - 1$, residu $0$. Per tant $x^4-1 = (x+1)\left(x^3-x^2+x-1\right)$.
 
 **Exemple 4.** Divideix $P(x) = -x^4 + 2x^3 + 5x - 4$ entre $x-3$. Falta el terme de grau 2, així que els coeficients són $-1, 2, 0, 5, -4$:
 
@@ -187,17 +183,17 @@ $$
 \end{array}
 $$
 
-Quocient $-x^3 - x^2 - 3x - 4$ i resta $-16$.
+Quocient $-x^3 - x^2 - 3x - 4$ i residu $-16$.
 
 ::: {.callout-tip}
-## Compte les columnes abans d'operar
+## Compta les columnes abans d'operar
 
 Un polinomi de grau $n$ produeix sempre $n+1$ columnes i el quocient té sempre $n$ coeficients. Si en acabar el teu quocient té el grau equivocat, gairebé amb seguretat t'has menjat un zero.
 :::
 
 ## Divisions encadenades
 
-Si la divisió surt exacta, el quocient és un polinomi nou, d'un grau menys, i res impedeix tornar a aplicar-li Ruffini. Encadenant divisions es va desmuntant el polinomi en factors de grau 1.
+Si la divisió surt exacta, el quocient és un polinomi nou, d'un grau menys, i res no impedeix tornar a aplicar-li Ruffini. Encadenant divisions es va desmuntant el polinomi en factors de grau 1.
 
 **Exemple 5.** Descompó $P(x) = x^4 - 2x^3 - x^2 + 4x - 2$ tant com es pugui amb Ruffini.
 
@@ -211,7 +207,7 @@ $$
 \end{array}
 $$
 
-Resta 0, per tant $P(x) = (x-1)\left(x^3-x^2-2x+2\right)$. Seguim amb el quocient, una altra vegada amb $a=1$:
+Residu 0, per tant $P(x) = (x-1)\left(x^3-x^2-2x+2\right)$. Seguim amb el quocient, una altra vegada amb $a=1$:
 
 $$
 \begin{array}{r|rrrr}
@@ -221,38 +217,38 @@ $$
 \end{array}
 $$
 
-De nou resta 0, així que
+De nou residu 0, així que
 
 $$
 P(x) = (x-1)^2\left(x^2-2\right).
 $$
 
-El procés s'atura aquí: $x^2-2$ no té cap factor de grau 1 amb coeficients racionals, encara que sí que té arrels reals, $\pm\sqrt{2}$. Que Ruffini es pari **no** significa que no queden arrels; significa que no queden arrels racionals.
+El procés s'atura aquí: $x^2-2$ no té cap factor de grau 1 amb coeficients racionals, encara que sí que té arrels reals, $\pm\sqrt{2}$. Que Ruffini s'aturi **no** significa que no quedin arrels; significa que no queden arrels racionals.
 
 ### Applet · Ruffini encadenat {.unnumbered}
 
-L'applet aplica Ruffini una vegada i una altra sobre el quocient que va apareixent, mostrant totes les taules, fins que cap candidat racional dóna resta zero.
+L'applet aplica Ruffini una vegada i una altra sobre el quocient que va apareixent, mostrant totes les taules, fins que cap candidat racional dona residu zero.
 
 ::: {#panel-ruffiniEncadenado .applet-panel data-applet-pol="ruffiniEncadenado"}
 :::
 
-Prova amb $x^2+x+1$: l'applet no aconsegueix arrencar, perquè cap nombre racional l'anul·la. I prova amb $x^5-x^4-2x^3$: veureu com el factor $x$ es pot extreure dues vegades seguides.
+Prova amb $x^2+x+1$: l'applet no aconsegueix arrencar, perquè cap nombre racional no l'anul·la. I prova amb $x^5-x^4-2x^3$: veuràs com el factor $x$ es pot extreure tres vegades seguides.
 
-## Teorema de la resta
+## Teorema del residu
 
-Tot l'anterior desemboca en un resultat curt i potentíssim.
+Tot el que hem fet fins ara desemboca en un resultat curt i potentíssim.
 
 ::: {.callout-note}
-## Teorema de la resta
+## Teorema del residu
 
-La resta de dividir un polinomi $P(x)$ entre $x-a$ és igual al valor numèric del polinomi a $x=a$:
+El residu de dividir un polinomi $P(x)$ entre $x-a$ és igual al valor numèric del polinomi en $x=a$:
 
 $$
 R = P(a).
 $$
 :::
 
-**Demostració.** En dividir $P(x)$ entre $x-a$, la identitat de la divisió sencera diu que existeixen un quocient $C(x)$ i una resta $R$ (un nombre, perquè el seu grau ha de ser menor que 1) tals que
+**Demostració.** En dividir $P(x)$ entre $x-a$, la identitat de la divisió entera diu que existeixen un quocient $C(x)$ i un residu $R$ (un nombre, perquè el seu grau ha de ser menor que 1) tals que
 
 $$
 P(x) = (x-a)\cdot C(x) + R
@@ -266,7 +262,7 @@ $$
 
 Per tant $P(a) = R$, que és el que es vol demostrar. $\blacksquare$
 
-**Exemple 6.** Quina és la resta de dividir $P(x) = x^4 - 3x^3 + 5x - 4$ entre $x+3$?
+**Exemple 6.** Quin és el residu de dividir $P(x) = x^4 - 3x^3 + 5x - 4$ entre $x+3$?
 
 No cal dividir: el divisor és $x-(-3)$, així que només cal calcular
 
@@ -274,22 +270,22 @@ $$
 P(-3) = (-3)^4 - 3(-3)^3 + 5(-3) - 4 = 81 + 81 - 15 - 4 = 143 .
 $$
 
-La resta és $143$. I a l'inrevés: si feu la taula de Ruffini amb $a=-3$, l'última casella us donarà $143$ sense necessitat de substituir.
+El residu és $143$. I a la inversa: si fas la taula de Ruffini amb $a=-3$, l'última casella et donarà $143$ sense necessitat de substituir.
 
 ::: {.callout-important}
 ## Dues lectures del mateix nombre
 
 L'última casella de la taula de Ruffini es pot llegir de dues maneres:
 
-- com el **resta** de la divisió de $P(x)$ entre $x-a$;
+- com el **residu** de la divisió de $P(x)$ entre $x-a$;
 - com el **valor numèric** $P(a)$.
 
-Tria la que et convingui: si us demanen un valor numèric amb nombres grans, usa Ruffini; si us demanen una resta, substitueix.
+Tria la que et convingui: si et demanen un valor numèric amb nombres grans, fes servir Ruffini; si et demanen un residu, substitueix.
 :::
 
-### Applet · Teorema de la resta {.unnumbered}
+### Applet · Teorema del residu {.unnumbered}
 
-Aquí podeu veure els dos camins alhora: la substitució amb l'esquema d'Horner i la taula de Ruffini. La comparació columna a columna mostra que són el mateix càlcul.
+Aquí pots veure els dos camins alhora: la substitució amb l'esquema d'Horner i la taula de Ruffini. La comparació columna a columna mostra que són el mateix càlcul.
 
 ::: {#panel-teoremaResto .applet-panel data-applet-pol="teoremaResto"}
 :::
@@ -304,18 +300,18 @@ Per què les dues columnes de la taula final són idèntiques? Perquè els acumu
 Un polinomi $P(x)$ és divisible entre $x-a$ **si i només si** $P(a)=0$. Escrit amb símbols:
 
 $$
-(x-a) \text{ divideix a } P(x) \iff P(a) = 0 .
+(x-a) \text{ divideix } P(x) \iff P(a) = 0 .
 $$
 :::
 
-**Demostració.** És un corol·lari directe del teorema de la resta, i cal provar les dues implicacions.
+**Demostració.** És un corol·lari directe del teorema del residu, i cal provar les dues implicacions.
 
-- Si $P(a)=0$, llavors pel teorema de la resta $R = P(a) = 0$, després la divisió és exacta i $x-a$ divideix a $P(x)$.
-- Recíprocament, si $x-a$ divideix $P(x)$, la resta és $R=0$; com $P(a)=R$, es conclou que $P(a)=0$. $\blacksquare$
+- Si $P(a)=0$, llavors pel teorema del residu $R = P(a) = 0$, per tant la divisió és exacta i $x-a$ divideix $P(x)$.
+- Recíprocament, si $x-a$ divideix $P(x)$, el residu és $R=0$; com que $P(a)=R$, es conclou que $P(a)=0$. $\blacksquare$
 
-Que les dues implicacions valguen és el que fa útil el resultat: serveix tant per a **descartar** ($P(a)\neq 0$, així que ni et molestes a dividir) com per a **factoritzar** ($P(a)=0$, de manera que $x-a$ és un factor segur).
+Que es compleixin les dues implicacions és el que fa útil el resultat: serveix tant per a **descartar** ($P(a)\neq 0$, així que ni et molestis a dividir) com per a **factoritzar** ($P(a)=0$, de manera que $x-a$ és un factor segur).
 
-**Exemple 7.** És $x-1$ un factor de $P(x) = x^3 - 4x^2 + 5x - 2$? Es calcula $P(1) = 1 - 4 + 5 - 2 = 0$: sí que ho és. Dividint, $P(x) = (x-1)\left(x^2-3x+2\right)$, i com $x^2-3x+2$ també s'anul·la a $1$, és $P(x) = (x-1)^2(x-2)$.
+**Exemple 7.** És $x-1$ un factor de $P(x) = x^3 - 4x^2 + 5x - 2$? Es calcula $P(1) = 1 - 4 + 5 - 2 = 0$: sí que ho és. Dividint, $P(x) = (x-1)\left(x^2-3x+2\right)$, i com que $x^2-3x+2$ també s'anul·la en $1$, resulta $P(x) = (x-1)^2(x-2)$.
 
 **Exemple 8.** És $x+1$ un factor de $Q(x) = 2x^4 + x - 1$? Es calcula $Q(-1) = 2 - 1 - 1 = 0$: sí. En canvi $Q(1) = 2+1-1 = 2 \neq 0$, per tant $x-1$ no ho és.
 
@@ -325,7 +321,7 @@ Que les dues implicacions valguen és el que fa útil el resultat: serveix tant 
 Per a un nombre $a$ i un polinomi $P(x)$, aquestes quatre afirmacions signifiquen el mateix:
 
 $$
-P(a) = 0 \iff R = 0 \iff (x-a) \text{ divideix a } P(x) \iff a \text{ és arrel de } P(x).
+P(a) = 0 \iff R = 0 \iff (x-a) \text{ divideix } P(x) \iff a \text{ és arrel de } P(x).
 $$
 
 Tot el treball de factoritzar consisteix a aprofitar aquesta cadena en la direcció que interessi.
@@ -333,9 +329,9 @@ Tot el treball de factoritzar consisteix a aprofitar aquesta cadena en la direcc
 
 ## El cas del divisor $ax - b$
 
-Ruffini exigeix un divisor mònic, però moltes divisions reals són entre coses com $2x-5$ o $3x+1$. Hi ha un arranjament senzill, i convé entendre-ho abans d'usar-lo.
+Ruffini exigeix un divisor mònic, però moltes divisions reals són entre coses com $2x-5$ o $3x+1$. Hi ha una solució senzilla, i convé entendre-la abans de fer-la servir.
 
-Si divideix $P(x)$ entre $ax+b$, la identitat de la divisió dóna
+Si divideixes $P(x)$ entre $ax+b$, la identitat de la divisió dona
 
 $$
 P(x) = C(x)\cdot(ax+b) + R = C(x)\cdot a\left(x+\dfrac{b}{a}\right) + R .
@@ -353,9 +349,9 @@ I aquesta ja és una divisió que Ruffini sap fer: el dividend és $\dfrac{P(x)}
 ## Receta per a dividir entre $ax+b$ amb Ruffini
 
 1. Divideix **tots** els coeficients de $P(x)$ entre $a$.
-2. Aplica Ruffini a aquest polinomi amb el número $-\dfrac{b}{a}$, que és l'arrel del divisor.
-3. El **cocient** obtingut ja és el correcte.
-4. El **resta** obtingut és $\dfrac{R}{a}$: cal **multiplicar-lo per $a$** per a obtenir la resta veritable.
+2. Aplica Ruffini a aquest polinomi amb el nombre $-\dfrac{b}{a}$, que és l'arrel del divisor.
+3. El **quocient** obtingut ja és el correcte.
+4. El **residu** obtingut és $\dfrac{R}{a}$: cal **multiplicar-lo per $a$** per obtenir el residu veritable.
 :::
 
 **Exemple 9.** Divideix $P(x) = x^4 - 5x^2 - 2x - 1$ entre $2x-5$.
@@ -372,27 +368,27 @@ $$
 C(x) = \dfrac{1}{2}x^3 + \dfrac{5}{4}x^2 + \dfrac{5}{8}x + \dfrac{9}{16}
 $$
 
-i resta $\dfrac{29}{32}$, que **no** és la resta de la divisió demanada: cal multiplicar-lo per 2, i la resta veritable és $\dfrac{29}{16}$.
+i residu $\dfrac{29}{32}$, que **no** és el residu de la divisió demanada: cal multiplicar-lo per 2, i el residu veritable és $\dfrac{29}{16}$.
 
 ::: {.callout-tip}
 ## Per a decidir si $ax-b$ és factor no cal res d'això
 
-Si l'única cosa que voleu saber és si la divisió és exacta, aplica el teorema del factor a l'arrel del divisor: $ax-b$ divideix $P(x)$ si i només si $P\left(\dfrac{b}{a}\right)=0$. En l'exemple anterior, $P\left(\dfrac{5}{2}\right)=\dfrac{29}{16}\neq 0$, així que no ho és, i t'has estalviat tota la taula.
+Si l'única cosa que vols saber és si la divisió és exacta, aplica el teorema del factor a l'arrel del divisor: $ax-b$ divideix $P(x)$ si i només si $P\left(\dfrac{b}{a}\right)=0$. En l'exemple anterior, $P\left(\dfrac{5}{2}\right)=\dfrac{29}{16}\neq 0$, així que no el divideix, i t'has estalviat tota la taula.
 :::
 
 ### Applet · Ruffini amb divisor ax − b {.unnumbered}
 
-L'applet accepta el divisor complet, amb el seu coeficient, i mostra els quatre passos de la recepta, inclosa la correcció final de la resta.
+L'applet accepta el divisor complet, amb el seu coeficient, i mostra els quatre passos de la recepta, inclosa la correcció final del residu.
 
 ::: {#panel-ruffiniAxB .applet-panel data-applet-pol="ruffiniAxB"}
 :::
 
-Prova amb $2x^2-3x+1$ dividit entre $2x-1$: aquí la resta surt 0, i multiplicar per 2 no canvia res. Aquest detall explica per què, **per a factoritzar**, la correcció de la resta no molesta: zero multiplicat per $a$ continua sent zero.
+Prova amb $2x^2-3x+1$ dividit entre $2x-1$: aquí el residu surt 0, i multiplicar per 2 no canvia res. Aquest detall explica per què, **per a factoritzar**, la correcció del residu no molesta: zero multiplicat per $a$ continua sent zero.
 
-## Errors de signe: el cor d'assumpte
+## Errors de signe: el cor de l'assumpte
 
 ::: {.callout-warning}
-## Divideix entre $x+3$ significa $a = -3$
+## Dividir entre $x+3$ significa $a = -3$
 
 Aquest és, amb diferència, l'error més habitual de l'apartat. La regla està escrita per a divisors $x-a$, així que:
 
@@ -409,16 +405,16 @@ La forma segura de decidir-ho: **iguala el divisor a zero i resol**. De $x+3=0$ 
 ::: {.callout-caution}
 ## Pensament crític: per què el signe s'inverteix?
 
-No és un capritx de notació. En la divisió llarga, el que fas amb el divisor $x+3$ és **restar** múltiples de $x+3$; Ruffini substitueix aquestes restes per sumes, i per a això cal canviar el signe del terme independent. El nombre que apareix a la casella no és «el 3 del divisor amb el signe canviat per costum»: és la **arrel** del divisor, el valor de $x$ que l'anul·la, i per això és també el valor on el teorema de la resta avalua el polinomi.
+No és un capritx de notació. En la divisió llarga, el que fas amb el divisor $x+3$ és **restar** múltiples de $x+3$; Ruffini substitueix aquestes restes per sumes, i per a això cal canviar el signe del terme independent. El nombre que apareix a la casella no és «el 3 del divisor amb el signe canviat per costum»: és l'**arrel** del divisor, el valor de $x$ que l'anul·la, i per això és també el valor on el teorema del residu avalua el polinomi.
 :::
 
-Vigila també el signe del coeficient principal (en $-x^4+2x^3+5x-4$ el primer nombre que es baixa és $-1$) i no canvieu el paper de les files: la del mig surt de multiplicar per $a$, la de sota de sumar la columna.
+Vigila també el signe del coeficient principal (en $-x^4+2x^3+5x-4$ el primer nombre que es baixa és $-1$) i no canviïs el paper de les files: la del mig surt de multiplicar per $a$, la de sota de sumar la columna.
 
 ## Nota històrica
 
-El mètode porta el nom de **Paolo Ruffini** (1765-1822), matemàtic i metge italià, que el va publicar al començament del segle XIX mentre treballava en un problema molt més ambiciós: demostrar que l'equació general de cinquè grau no es pot resoldre amb radicals. Aquest esforç, completat després per **Abel** i explicat en profunditat per **Galois**, va tancar una cerca de segles que havia passat per **Tartaglia** i **Cardà** amb les equacions de tercer i quart grau.
+El mètode porta el nom de **Paolo Ruffini** (1765-1822), matemàtic i metge italià, que el va publicar al començament del segle XIX mentre treballava en un problema molt més ambiciós: demostrar que l'equació general de cinquè grau no es pot resoldre amb radicals. Aquest esforç, completat després per **Abel** i explicat en profunditat per **Galois**, va tancar una cerca de segles que havia passat per **del Ferro**, **Tartaglia** i **Cardano** amb les equacions de tercer grau i per **Ferrari** amb les de quart.
 
-Curiosament, l'esquema de càlcul que avui anomenem regla de Ruffini s'atribueix també a **William George Horner**, que el va publicar en 1819 com a mètode per aproximar arrels d'equacions, i variants del mateix procediment apareixen molt abans en les matemàtiques xineses medievals. Per això en molts textos es parla de «mètode de Ruffini-Horner»: la taula que uses per factoritzar i l'algorisme que usen les calculadores per avaluar polinomis són, literalment, el mateix. Ruffini no va inventar un truc escolar, sinó una eina de càlcul eficient nascuda en intentar respondre a la pregunta més difícil de l'àlgebra de la seva època.
+Curiosament, l'esquema de càlcul que avui anomenem regla de Ruffini s'atribueix també a **William George Horner**, que el va publicar el 1819 com a mètode per aproximar arrels d'equacions, i variants del mateix procediment apareixen molt abans en les matemàtiques xineses medievals. Per això en molts textos es parla de «mètode de Ruffini-Horner»: la taula que uses per factoritzar i l'algorisme que usen les calculadores per avaluar polinomis són, literalment, el mateix. Ruffini no va inventar un truc escolar, sinó una eina de càlcul eficient nascuda en intentar respondre a la pregunta més difícil de l'àlgebra de la seva època.
 
 ::: {.callout-tip}
 ## Practica amb l'entrenador
@@ -430,23 +426,23 @@ genera polinomis nous, aplica Ruffini i corregeix al moment.
 
 ## Errors freqüents
 
-1. **Escriure el terme independent del divisor en comptes del seu oposat.** Per a $x+3$ va $-3$, no $3$. Iguala el divisor a zero i resol: això mai falla.
-2. **Oblida els zeros dels termes que manquen.** $x^4-1$ té cinc coeficients: $1,0,0,0,-1$.
-3. **Desordenar els coeficients.** Han d'anar de major a menor grau, sense salts. Si el polinomi t'ho donen desordenat, odènal abans de res.
-4. **Usa Ruffini amb divisors de grau 2 o superior.** Amb $x^2-1$ cal fer la divisió llarga, o bé factoritzar el divisor i dividir dues vegades, entre $x-1$ i entre $x+1$.
-5. **Aplica el Ruffini amb el divisor $2x-3$ sense corregir la resta.** El quocient surt bé, però la resta obtinguda és la meitat del veritable.
-6. **Llegeix malament la fila de sota.** L'últim nombre és la resta; els altres són els coeficients del quocient, el grau dels quals és un menys que el del dividend.
+1. **Escriure el terme independent del divisor en comptes del seu oposat.** Per a $x+3$ va $-3$, no $3$. Iguala el divisor a zero i resol: això no falla mai.
+2. **Oblidar els zeros dels termes que falten.** $x^4-1$ té cinc coeficients: $1,0,0,0,-1$.
+3. **Desordenar els coeficients.** Han d'anar de major a menor grau, sense salts. Si et donen el polinomi desordenat, ordena'l abans de res.
+4. **Fer servir Ruffini amb divisors de grau 2 o superior.** Amb $x^2-1$ cal fer la divisió llarga, o bé factoritzar el divisor i dividir dues vegades, entre $x-1$ i entre $x+1$.
+5. **Aplicar Ruffini amb el divisor $2x-3$ sense corregir el residu.** El quocient surt bé, però el residu obtingut és la meitat del veritable.
+6. **Llegir malament la fila de sota.** L'últim nombre és el residu; els altres són els coeficients del quocient, el grau del qual és un menys que el del dividend.
 7. **Creure que si Ruffini no troba cap arrel el polinomi no té arrels.** Només significa que no té arrels racionals: $x^2-2$ té dues arrels reals irracionals.
-8. **Confondre el teorema de la resta amb el teorema del factor.** El primer diu quant val la resta; el segon, quan aquesta resta és zero.
+8. **Confondre el teorema del residu amb el teorema del factor.** El primer diu quant val el residu; el segon, quan aquest residu és zero.
 
 ## Què has de saber fer
 
 - Reconèixer si un divisor permet aplicar la regla de Ruffini i decidir quin nombre va a la casella.
-- Divideix amb Ruffini un polinomi de qualsevol grau entre $x-a$, inclosos els casos amb buits i amb $a$ fraccionari, i identifica correctament quocient i resta.
+- Dividir amb Ruffini un polinomi de qualsevol grau entre $x-a$, inclosos els casos amb buits i amb $a$ fraccionari, i identificar correctament el quocient i el residu.
 - Escriure la identitat $P(x) = (x-a)C(x)+R$ amb el resultat obtingut i usar-la per a comprovar la divisió.
 - Explicar per què la regla funciona, relacionant cada columna amb un pas de la divisió llarga i amb l'esquema d'Horner.
-- Enunciar i demostrar el teorema de la resta, i usar-lo per calcular restes i valors numèrics sense dividir.
+- Enunciar i demostrar el teorema del residu, i usar-lo per calcular residus i valors numèrics sense dividir.
 - Enunciar el teorema del factor i el seu recíproc, i aplicar-los per decidir si $x-a$ és factor d'un polinomi.
 - Aplicar Ruffini diverses vegades seguides per descompondre un polinomi en factors de grau 1 i reconèixer quan el procés s'atura.
-- Divideix entre $ax-b$ amb l'arranjament corresponent, corregint la resta al final.
-- Detectar i corregir els errors de signe típics, i justificar per què el número de la casella és l'arrel del divisor.
+- Dividir entre $ax-b$ amb l'ajust corresponent, corregint el residu al final.
+- Detectar i corregir els errors de signe típics, i justificar per què el nombre de la casella és l'arrel del divisor.

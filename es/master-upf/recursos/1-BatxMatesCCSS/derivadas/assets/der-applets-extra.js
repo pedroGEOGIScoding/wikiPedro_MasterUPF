@@ -42,13 +42,45 @@
   var rowText = C.rowText, mini = C.mini, sel = C.sel, row = C.row, rng = C.rng;
   var step = C.step, warnStep = C.warnStep, errBox = C.errBox;
   var key = C.key, ok = C.ok, bad = C.bad, note = C.note, chip = C.chip;
+  var destaca = C.destaca;
   var SINTAXIS = C.SINTAXIS;
+  var dtex = C.dtex, poli = C.poli, analizaPunto = C.analizaPunto, readInt = C.readInt;
+
+  function val(v, d) { return isFinite(v) ? T(nt(v, d)) : bad('no existe'); }
+  /* valor de la derivada solo donde la función existe */
+  function dEn(F, x) {
+    if (!isFinite(F.f(x))) return NaN;
+    var P = analizaPunto(F, x);
+    return P.ok ? P.m : NaN;
+  }
+  /* término m·x^(m-1) sin x^0 ni x^1 */
+  function expo(m) { return qt(m).replace(/\\dfrac/g, '\\tfrac'); }
+  /* x^n también para x<0 cuando n=p/q con q impar (raíz cúbica, quinta...) */
+  function potVal(t, n) {
+    if (t >= 0 || Number.isInteger(n)) return Math.pow(t, n);
+    for (var q = 3; q <= 9; q += 2) {
+      var p = Math.round(n * q);
+      if (Math.abs(n * q - p) < 1e-12) return (p % 2 === 0 ? 1 : -1) * Math.pow(-t, n);
+    }
+    return NaN;
+  }
+  function derPot(m) {
+    if (Math.abs(m) < 1e-12) return '0';
+    var e = m - 1;
+    if (Math.abs(e) < 1e-12) return qt(m);
+    return coefV(m, Math.abs(e - 1) < 1e-12 ? 'x' : 'x^{' + expo(e) + '}');
+  }
+  function pot(m) { return m === 1 ? 'x' : 'x^{' + expo(m) + '}'; }
 
   /* Sustituye la variable por (x+h) SOLO para mostrarlo. El nucleo maneja
      una sola variable, y en la salida LaTeX la unica letra x que aparece
      es la variable, de modo que el reemplazo textual es seguro. */
   function conMasH(txt) {
-    return String(txt).replace(/x/g, '\\left(x+h\\right)');
+    return String(txt)
+      .replace(/(^|[^a-zA-Z\\])x(?![a-zA-Z])/g, '$1\\left(x+h\\right)')
+      .replace(/\\left\(\\left\(x\+h\\right\)\\right\)/g, '\\left(x+h\\right)')
+      .replace(/\\left\|\\left\(x\+h\\right\)\\right\|/g, '\\left|x+h\\right|')
+      .replace(/\{\\left\(x\+h\\right\)\}/g, '{x+h}');
   }
 
   /* Compara la derivada que escribe el alumno con la verdadera, en varios
@@ -62,7 +94,7 @@
       var difiere = Math.abs(va - vr) > 1e-6 * (1 + Math.abs(vr));
       if (difiere) fallos++;
       filas.push([T('x=' + nt(x)), T(nt(va, 6)), T(nt(vr, 6)),
-        difiere ? bad('no') : ok('si')]);
+        difiere ? bad('no') : ok('sí')]);
     }
     return { bien: fallos === 0 && filas.length > 0, filas: filas, fallos: fallos };
   }
@@ -74,48 +106,50 @@
   /* ---------- Applet · De la derivada en un punto a la funcion derivada ---------- */
 
   reg('funcionderivada', function (node) {
-    var out = shell(node, 'Applet \u00b7 De un punto a todos los puntos', [
-      'Escribe una funci\u00f3n y el applet calcula su ' + key('funci\u00f3n derivada') +
-      ', no solo el valor en un punto. Despu\u00e9s eval\u00faa ' + T("f'") + ' en varios puntos de golpe.',
+    var out = shell(node, 'Applet · De un punto a todos los puntos', [
+      'Escribe una función y el applet calcula su ' + key('función derivada') +
+      ', no solo el valor en un punto. Después evalúa ' + T("f'") + ' en varios puntos de golpe.',
       'Empieza con <code>2x^2</code>: sale ' + T("f'(x)=4x") + ', y por tanto ' + T("f'(1)=4") +
-      ' y ' + T("f'(-4)=-16") + ' sin volver a tomar l\u00edmites.',
+      ' y ' + T("f'(-4)=-16") + ' sin volver a tomar límites.',
       'Prueba <code>1-3x^2</code>: sale ' + T("f'(x)=-6x") + '. Es el ejemplo 4 del libro.',
-      'Prueba <code>sqrt(x)</code> y fíjate en el dominio: la funci\u00f3n existe en ' + T('x=0') +
-      ' pero su derivada no. El dominio de ' + T("f'") + ' puede ser m\u00e1s peque\u00f1o que el de ' + T('f') + '.',
+      'Prueba <code>sqrt(x)</code> y fíjate en el dominio: la función existe en ' + T('x=0') +
+      ' pero su derivada no. El dominio de ' + T("f'") + ' puede ser más pequeño que el de ' + T('f') + '.',
       'Cambia el paso de la tabla para explorar la zona que te interese.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', '2x^2') +
-      row(mini('a', 'desde x =', -3, 0.5) + mini('p', 'paso', 1, 0.5) + mini('n', 'cu\u00e1ntos', 7, 1))
+      row(mini('a', 'desde x =', -3, 0.5) + mini('p', 'paso', 1, 0.5) + mini('n', 'cuántos', 7, 1))
     );
 
     live(node, out, function () {
       var F = readF(node, 'f', '2x^2');
       var a = readN(node, 'a', -3), p = readN(node, 'p', 1);
-      var n = Math.max(2, Math.min(20, Math.round(readN(node, 'n', 7))));
+      var n = readInt(node, 'n', 2, 20);
       if (Math.abs(p) < 1e-9) return errBox('el paso no puede ser cero.');
 
-      var h = step('Funci\u00f3n: ' + TD('f(x)=' + F.tx));
-      if (!F.dtx) return h + warnStep('No puedo derivar esta expresi\u00f3n con reglas: ' + (F.derr || ''));
-      h += step(key('Funci\u00f3n derivada: ') + TD("f'(x)=" + F.dtx));
-      h += step(note('La derivada conserva el orden de los t\u00e9rminos de ') + T('f') +
-        note(': cada sumando de arriba tiene su derivada en la misma posici\u00f3n.'));
+      var h = step('Función: ' + TD('f(x)=' + F.tx));
+      if (!F.dtx) return h + warnStep('No puedo derivar esta expresión con reglas: ' + (F.derr || ''));
+      h += destaca(T("f'(x)=" + F.dtx), 'función derivada');
+      if (F.ast.k === '+' || F.ast.k === '-') {
+        h += step(note('Al ser una suma, cada sumando se deriva por separado: ') +
+          'las constantes sueltas desaparecen porque su derivada es ' + T('0') + '.');
+      }
 
-      var filas = [], i, x, fx, dx;
+      var filas = [], i, x, fx, dx, huecos = 0;
       for (i = 0; i < n; i++) {
-        x = a + i * p;
-        fx = F.f(x); dx = F.df(x);
+        x = Math.round((a + i * p) * 1e10) / 1e10;
+        fx = F.f(x); dx = dEn(F, x);
+        if (!isFinite(dx)) huecos++;
         filas.push([T('x=' + nt(x)),
           isFinite(fx) ? T(nt(fx, 5)) : bad('no existe'),
           isFinite(dx) ? key(T(nt(dx, 5))) : bad('no existe'),
-          !isFinite(dx) ? '\u2014' : (dx > 1e-9 ? ok('crece') : (dx < -1e-9 ? bad('decrece') : chip('tangente horizontal')))]);
+          !isFinite(dx) ? '—' : (dx > 1e-9 ? ok('crece') : (dx < -1e-9 ? bad('decrece') : chip('tangente horizontal')))]);
       }
-      h += tbl([T('Punto'), T('f(x)'), T("f'(x)"), 'Comportamiento'], filas);
+      h += tbl(['Punto', T('f(x)'), T("f'(x)"), 'Comportamiento'], filas);
 
-      var huecos = filas.filter(function (r) { return r[2].indexOf('no existe') >= 0; }).length;
       if (huecos) {
-        h += warnStep('Hay ' + huecos + ' punto(s) donde ' + T("f'") + ' no existe. ' +
-          'Recuerda: ' + key('el dominio de la derivada puede ser m\u00e1s restrictivo') +
-          ' que el de la funci\u00f3n. En ' + T('\\sqrt{x}') + ' la funci\u00f3n admite ' + T('x=0') +
+        h += warnStep('En ' + huecos + (huecos === 1 ? ' punto' : ' puntos') + ' de la tabla ' + T("f'") + ' no existe. ' +
+          'Recuerda: ' + key('el dominio de la derivada puede ser más restrictivo') +
+          ' que el de la función. En ' + T('\\sqrt{x}') + ' la función admite ' + T('x=0') +
           ' y la derivada exige ' + T('x>0') + '.');
       }
 
@@ -123,12 +157,12 @@
       h += plot({
         h: 250, xmin: Math.min(lo, hi) - sp * 0.1, xmax: Math.max(lo, hi) + sp * 0.1,
         curves: [{ f: F.f, color: '#2563eb' }],
-        caption: 'La funci\u00f3n ' + T('f') + ', en azul.'
+        caption: 'La función ' + T('f') + ', en azul.'
       });
       h += plot({
         h: 250, xmin: Math.min(lo, hi) - sp * 0.1, xmax: Math.max(lo, hi) + sp * 0.1,
-        curves: [{ f: F.df, color: '#059669' }],
-        caption: 'Su funci\u00f3n derivada ' + T("f'") + ', en verde. Cada altura de aqu\u00ed es una pendiente de arriba.'
+        curves: [{ f: function (t) { return isFinite(F.f(t)) ? F.df(t) : NaN; }, color: '#059669' }],
+        caption: 'Su función derivada ' + T("f'") + ', en verde. Cada altura de aquí es una pendiente de arriba.'
       });
       return h;
     });
@@ -137,50 +171,50 @@
   /* ---------- Applet · La definicion con x generica ---------- */
 
   reg('defgeneral', function (node) {
-    var out = shell(node, 'Applet \u00b7 La definici\u00f3n con ' + T('x') + ' gen\u00e9rica', [
-      'Este applet monta el esquema de la definici\u00f3n sin fijar el punto. En lugar de ' +
-      T('a') + ' deja la ' + T('x') + ' libre, que es lo que produce una ' + key('f\u00f3rmula') +
-      ' en vez de un n\u00famero.',
-      'Empieza con <code>x^2</code>: ver\u00e1s ' + T('f(x+h)=\\left(x+h\\right)^{2}') +
+    var out = shell(node, 'Applet · La definición con ' + T('x') + ' genérica', [
+      'Este applet monta el esquema de la definición sin fijar el punto. En lugar de ' +
+      T('a') + ' deja la ' + T('x') + ' libre, que es lo que produce una ' + key('fórmula') +
+      ' en vez de un número.',
+      'Empieza con <code>x^2</code>: verás ' + T('f(x+h)=\\left(x+h\\right)^{2}') +
       ' y el resultado ' + T("f'(x)=2x") + '.',
       'Prueba <code>2x^3</code>, que es el ejemplo 6 del libro: sale ' + T("f'(x)=6x^{2}") + '.',
-      'Prueba <code>sqrt(x)</code>: aqu\u00ed hay que multiplicar por el conjugado, y sale ' +
+      'Prueba <code>sqrt(x)</code>: aquí hay que multiplicar por el conjugado, y sale ' +
       T("f'(x)=\\dfrac{1}{2\\sqrt{x}}") + '.',
-      'La tabla de comprobaci\u00f3n usa un ' + T('h') + ' muy peque\u00f1o en varios puntos, ' +
-      'para que veas que la f\u00f3rmula funciona en todos a la vez y no solo en uno.'
+      'La tabla de comprobación calcula el cociente ' + T('\\dfrac{f(x+h)-f(x)}{h}') + ' con ' + T('h=10^{-6}') + ' en varios puntos, ' +
+      'para que veas que la fórmula funciona en todos a la vez y no solo en uno.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2')
     );
 
     live(node, out, function () {
       var F = readF(node, 'f', 'x^2');
-      var h = step(key('Paso 1. ') + 'La funci\u00f3n: ' + TD('f(x)=' + F.tx));
-      h += step(key('Paso 2. ') + 'Sustituimos ' + T('x') + ' por ' + T('x+h') + ' en toda la expresi\u00f3n: ' +
+      var h = step(key('Paso 1. ') + 'La función: ' + TD('f(x)=' + F.tx));
+      h += step(key('Paso 2. ') + 'Sustituimos ' + T('x') + ' por ' + T('x+h') + ' en toda la expresión: ' +
         TD('f(x+h)=' + conMasH(F.tx)));
       h += step(key('Paso 3. ') + 'Restamos y dividimos entre ' + T('h') + ': ' +
         TD('\\dfrac{f(x+h)-f(x)}{h}=\\dfrac{' + conMasH(F.tx) + '-\\left(' + F.tx + '\\right)}{h}'));
       h += step(key('Paso 4. ') + 'Simplificamos hasta que desaparezca el ' + T('h') +
         ' del denominador y hacemos ' + T('h\\to 0') + '.');
 
-      if (!F.dtx) return h + warnStep('No puedo completar el paso 4 con reglas para esta expresi\u00f3n: ' + (F.derr || ''));
-      h += step(key('Resultado: ') + TD("f'(x)=" + F.dtx));
+      if (!F.dtx) return h + warnStep('No puedo completar el paso 4 con reglas para esta expresión: ' + (F.derr || ''));
+      h += destaca(T("f'(x)=" + F.dtx), 'función derivada');
 
       var pts = [-2, -1, -0.5, 0.5, 1, 2, 3], filas = [], i, x, apr, exa;
       for (i = 0; i < pts.length; i++) {
         x = pts[i];
-        apr = (F.f(x + 1e-6) - F.f(x - 1e-6)) / 2e-6;
-        exa = F.df(x);
+        apr = (F.f(x + 1e-6) - F.f(x)) / 1e-6;
+        exa = isFinite(F.f(x)) ? F.df(x) : NaN;
         if (!isFinite(apr) || !isFinite(exa)) {
-          filas.push([T('x=' + nt(x)), bad('fuera del dominio'), bad('\u2014'), '\u2014']);
+          filas.push([T('x=' + nt(x)), bad('fuera del dominio'), bad('—'), '—']);
           continue;
         }
         filas.push([T('x=' + nt(x)), T(nt(apr, 6)), key(T(nt(exa, 6))),
           Math.abs(apr - exa) < 1e-4 * (1 + Math.abs(exa)) ? ok('coincide') : bad('difiere')]);
       }
-      h += step('Comprobaci\u00f3n de la f\u00f3rmula en varios puntos a la vez:');
-      h += tbl([T('Punto'), 'Cociente con ' + T('h=10^{-6}'), T("f'(x)") + ' con la f\u00f3rmula', ''], filas);
-      h += step(note('Una sola f\u00f3rmula sirve para todos los puntos. Eso es lo que ahorra la funci\u00f3n derivada: ') +
-        'nunca m\u00e1s hay que tomar l\u00edmites para esta funci\u00f3n.');
+      h += step('Comprobación de la fórmula en varios puntos a la vez:');
+      h += tbl(['Punto', 'Cociente con ' + T('h=10^{-6}'), T("f'(x)") + ' con la fórmula', ''], filas);
+      h += step(note('Una sola fórmula sirve para todos los puntos. Eso es lo que ahorra la función derivada: ') +
+        'nunca más hay que tomar límites para esta función.');
       return h;
     });
   });
@@ -188,54 +222,61 @@
   /* ---------- Applet · Derivadas sucesivas ---------- */
 
   reg('sucesivas', function (node) {
-    var out = shell(node, 'Applet \u00b7 Derivadas sucesivas', [
-      'Deriva una y otra vez. La segunda derivada mide c\u00f3mo cambia la pendiente; la tercera, c\u00f3mo cambia esa variaci\u00f3n.',
+    var out = shell(node, 'Applet · Derivadas sucesivas', [
+      'Deriva una y otra vez. La segunda derivada mide cómo cambia la pendiente; la tercera, cómo cambia esa variación.',
       'Empieza con <code>x^3</code>: sale ' + T('3x^{2}') + ', ' + T('6x') + ', ' + T('6') +
       ' y luego ' + T('0') + '. Un polinomio de grado ' + T('n') + ' se anula al derivar ' + T('n+1') + ' veces.',
-      'Prueba <code>x^4</code>, <code>sqrt(x)</code> y <code>1/x</code>: en los dos \u00faltimos las derivadas ' +
+      'Prueba <code>x^4</code>, <code>sqrt(x)</code> y <code>1/x</code>: en los dos últimos las derivadas ' +
       'no se acaban nunca, solo cambian de exponente.',
-      'Prueba <code>exp(x)</code>: es la \u00fanica funci\u00f3n que se queda igual al derivar, ' +
-      'por eso es tan importante en matem\u00e1ticas financieras.',
-      'Prueba <code>sin(x)</code>: las derivadas se repiten con periodo cuatro.'
+      'Prueba <code>exp(x)</code> y <code>3exp(x)</code>: las funciones ' + T('k\\,e^{x}') + ' son las únicas que no cambian al derivar, ' +
+      'por eso es tan importante en matemáticas financieras.',
+      'Prueba <code>sen(x)</code>: las derivadas se repiten con periodo cuatro.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^3') +
-      row(mini('a', 'evaluar en x =', 2, 0.5) + mini('k', 'cu\u00e1ntas derivadas', 4, 1))
+      row(mini('a', 'evaluar en x =', 2, 0.5) + mini('k', 'cuántas derivadas', 4, 1))
     );
 
     live(node, out, function () {
       var F = readF(node, 'f', 'x^3');
       var a = readN(node, 'a', 2);
-      var k = Math.max(1, Math.min(6, Math.round(readN(node, 'k', 4))));
+      var k = readInt(node, 'k', 1, 6);
 
-      var h = step('Funci\u00f3n de partida: ' + TD('f(x)=' + F.tx));
+      var h = step('Función de partida: ' + TD('f(x)=' + F.tx));
       var cur = F.ast, filas = [], i, nombres = ["f'", "f''", "f'''", "f^{(4)}", "f^{(5)}", "f^{(6)}"];
       var nula = 0;
       for (i = 0; i < k; i++) {
         try { cur = simpN(D(cur)); } catch (e) {
-          filas.push([T(nombres[i] + '(x)'), bad('no derivable: ' + e.message), '\u2014']);
+          filas.push([T(nombres[i] + '(x)'), bad('no derivable: ' + e.message), '—']);
           break;
         }
-        var txi = tex(cur), vi = ev(cur, a);
+        var txi = dtex(cur), vi = isFinite(F.f(a)) ? ev(cur, a) : NaN;
         if (Math.abs(vi) < 1e-12 && txi === '0' && !nula) nula = i + 1;
-        filas.push([T(nombres[i] + '(x)'), TD(txi).replace(/\$\$/g, '$'),
+        filas.push([T(nombres[i] + '(x)'), T(txi),
           isFinite(vi) ? T(nt(vi, 5)) : bad('no existe')]);
       }
-      h += tbl(['Derivada', 'Expresi\u00f3n', 'Valor en ' + T('x=' + qt(a))], filas);
+      h += tbl(['Derivada', 'Expresión', 'Valor en ' + T('x=' + qt(a))], filas);
 
       if (nula) {
-        h += step(ok('La derivada de orden ' + nula + ' es id\u00e9nticamente cero.') +
+        h += step(ok('La derivada de orden ' + nula + ' es idénticamente cero.') +
           ' Eso identifica un polinomio de grado ' + (nula - 1) + ': cada derivada baja el grado en una unidad, ' +
           'y al llegar a la constante la siguiente se anula.');
       } else {
-        h += step(note('Las derivadas no se agotan. ') +
-          'En potencias negativas o fraccionarias, y en exponenciales, logaritmos y funciones trigonom\u00e9tricas, ' +
-          'se puede derivar indefinidamente.');
+        var c = poli && poli(F.ast), grado = -1;
+        if (c) c.forEach(function (v, j) { if (Math.abs(v) > 1e-10) grado = j; });
+        if (c) {
+          h += step(note('Es un polinomio de grado ' + Math.max(grado, 0) + ': ') + 'a partir de la derivada de orden ' +
+            (Math.max(grado, 0) + 1) + ' todas son cero. Pide más derivadas para verlo.');
+        } else {
+          h += step(note('Las derivadas no se agotan: ') +
+            'en potencias de exponente negativo o fraccionario, exponenciales, logaritmos y funciones trigonométricas ' +
+            'se puede seguir derivando indefinidamente.');
+        }
       }
 
-      h += step(key('Para qu\u00e9 sirve la segunda derivada. ') +
-        'Si ' + T("f'") + ' dice si la funci\u00f3n sube o baja, ' + T("f''") +
-        ' dice si esa subida se est\u00e1 acelerando o frenando. En el pr\u00f3ximo tema ser\u00e1 la herramienta ' +
-        'para distinguir m\u00e1ximos de m\u00ednimos y para hablar de concavidad.');
+      h += step(key('Para qué sirve la segunda derivada. ') +
+        'Si ' + T("f'") + ' dice si la función sube o baja, ' + T("f''") +
+        ' dice si esa subida se está acelerando o frenando. En el próximo tema será la herramienta ' +
+        'para distinguir máximos de mínimos y para hablar de concavidad.');
 
       var sp = Math.max(2, Math.abs(a) * 1.5);
       var d1 = null, d2 = null;
@@ -254,8 +295,8 @@
   /* ---------- Applet · Suma y producto por un numero ---------- */
 
   reg('reglassuma', function (node) {
-    var out = shell(node, 'Applet \u00b7 Suma de funciones y producto por un n\u00famero', [
-      'Las dos primeras reglas, y las m\u00e1s f\u00e1ciles: la derivada de una suma es la suma de las derivadas, ' +
+    var out = shell(node, 'Applet · Suma de funciones y producto por un número', [
+      'Las dos primeras reglas, y las más fáciles: la derivada de una suma es la suma de las derivadas, ' +
       'y una constante que multiplica se queda tal cual.',
       'Empieza con ' + T('k_{1}=1') + ', <code>x^2</code>, ' + T('k_{2}=1') + ', <code>x</code>: ' +
       'es el ejemplo 5 del libro y sale ' + T("h'(x)=2x+1") + '.',
@@ -265,8 +306,8 @@
       'Pregunta importante: ¿funciona lo mismo con un producto? Es decir, ¿es ' +
       T("(f\\cdot g)'=f'\\cdot g'") + '? Lo veremos en el apartado 6, y la respuesta es que no.'
     ].concat(SINTAXIS),
-      row(mini('k1', 'k\u2081', 1, 1)) + rowText('f1', 'primera funci\u00f3n', 'x^2') +
-      row(mini('k2', 'k\u2082', 1, 1)) + rowText('f2', 'segunda funci\u00f3n', 'x') +
+      row(mini('k1', 'k₁', 1, 1)) + rowText('f1', 'primera función', 'x^2') +
+      row(mini('k2', 'k₂', 1, 1)) + rowText('f2', 'segunda función', 'x') +
       row(mini('a', 'evaluar en x =', 2, 0.5))
     );
 
@@ -279,16 +320,17 @@
       var DH = simpN(D(H));
       var hf = fnOf(H), dhf = fnOf(DH);
 
-      var h = step('Funci\u00f3n compuesta por suma: ' + TD('h(x)=' + tex(H)));
+      var h = step('Función suma: ' + TD('h(x)=' + tex(H)));
       h += step(key('Paso 1. ') + 'Derivamos cada sumando por separado: ' +
         TD("\\left(" + A.tx + "\\right)'=" + A.dtx) +
         TD("\\left(" + B.tx + "\\right)'=" + B.dtx));
-      h += step(key('Paso 2. ') + 'Los n\u00fameros que multiplican se conservan: ' +
+      h += step(key('Paso 2. ') + 'Los números que multiplican se conservan: ' +
         TD("h'(x)=" + par(k1) + '\\cdot\\left(' + A.dtx + '\\right)' +
-        (k2 < 0 ? '' : '+') + par(k2) + '\\cdot\\left(' + B.dtx + '\\right)'));
-      h += step(key('Resultado simplificado: ') + TD("h'(x)=" + tex(DH)));
-      h += step('Valores en ' + T('x=' + qt(a)) + ': ' + T('h(' + par(a) + ')=' + nt(hf(a), 5)) +
-        ' y ' + T("h'(" + par(a) + ')=' + nt(dhf(a), 5)) + '.');
+        '+' + par(k2) + '\\cdot\\left(' + B.dtx + '\\right)'));
+      h += destaca(T("h'(x)=" + dtex(DH)), 'derivada simplificada');
+      h += isFinite(hf(a)) ? step('Valores en ' + T('x=' + qt(a)) + ': ' + T('h(' + qt(a) + ')=' + nt(hf(a), 5)) +
+        ' y ' + T("h'(" + qt(a) + ')=' + nt(dhf(a), 5)) + '.')
+        : warnStep('En ' + T('x=' + qt(a)) + ' la función no está definida.');
 
       h += step(note('Las dos reglas en símbolos: ') +
         TD("\\left[f(x)+g(x)\\right]'=f'(x)+g'(x)\\qquad\\left[k\\cdot f(x)\\right]'=k\\cdot f'(x)"));
@@ -303,40 +345,40 @@
      =================================================================== */
 
   var TABLA = [
-    { n: 'Constante', f: 'k', d: '0', ej: 'f(x)=-2\\ \\Rightarrow\\ f\'(x)=0', pr: 'La gr\u00e1fica es horizontal: su pendiente es cero en todos los puntos.' },
+    { n: 'Constante', f: 'k', d: '0', ej: 'f(x)=-2\\ \\Rightarrow\\ f\'(x)=0', pr: 'La gráfica es horizontal: su pendiente es cero en todos los puntos.' },
     { n: 'Identidad', f: 'x', d: '1', ej: 'f(x)=x\\ \\Rightarrow\\ f\'(x)=1', pr: 'La recta ' + T('y=x') + ' tiene pendiente 1 en todos los puntos.' },
     { n: 'Potencial', f: 'x^{n}', d: 'n\\,x^{n-1}', ej: 'f(x)=x^{5}\\ \\Rightarrow\\ f\'(x)=5x^{4}', pr: 'El exponente baja a multiplicar y se reduce en una unidad. Vale para ' + T('n') + ' entero, negativo o fraccionario.' },
-    { n: 'Ra\u00edz cuadrada', f: '\\sqrt{x}', d: '\\dfrac{1}{2\\sqrt{x}}', ej: 'f(9)\'=\\dfrac{1}{6}', pr: 'Es el caso ' + T('n=\\tfrac{1}{2}') + ' de la potencial. Ojo: exige ' + T('x>0') + '.' },
-    { n: 'Rec\u00edproca', f: '\\dfrac{1}{x}', d: '-\\dfrac{1}{x^{2}}', ej: 'f(2)\'=-\\dfrac{1}{4}', pr: 'Es el caso ' + T('n=-1') + '. Siempre negativa: la funci\u00f3n decrece en cada rama.' },
+    { n: 'Raíz cuadrada', f: '\\sqrt{x}', d: '\\dfrac{1}{2\\sqrt{x}}', ej: 'f\'(9)=\\dfrac{1}{6}', pr: 'Es el caso ' + T('n=\\tfrac{1}{2}') + ' de la potencial. Ojo: exige ' + T('x>0') + '.' },
+    { n: 'Recíproca', f: '\\dfrac{1}{x}', d: '-\\dfrac{1}{x^{2}}', ej: 'f\'(2)=-\\dfrac{1}{4}', pr: 'Es el caso ' + T('n=-1') + '. Siempre negativa: la función decrece en cada rama.' },
     { n: 'Exponencial de base a', f: 'a^{x}', d: 'a^{x}\\ln a', ej: 'f(x)=5^{x}\\ \\Rightarrow\\ f\'(x)=5^{x}\\ln 5', pr: 'Aparece un ' + T('\\ln a') + ' que muchos alumnos olvidan.' },
-    { n: 'Exponencial natural', f: 'e^{x}', d: 'e^{x}', ej: 'f\'(0)=1', pr: 'La \u00fanica que no cambia al derivar, porque ' + '\\ln e=1' + '.' },
-    { n: 'Logaritmo de base a', f: '\\log_{a}x', d: '\\dfrac{1}{x\\ln a}', ej: 'f(x)=\\log_{8}x\\ \\Rightarrow\\ f\'(x)=\\dfrac{1}{x\\ln 8}', pr: 'El ' + T('\\ln a') + ' est\u00e1 en el denominador, no multiplicando.' },
-    { n: 'Logaritmo neperiano', f: '\\ln x', d: '\\dfrac{1}{x}', ej: 'f\'(1)=1', pr: 'Caso ' + T('a=e') + '. La derivada m\u00e1s sencilla de todas las logar\u00edtmicas.' },
-    { n: 'Seno', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivar desplaza la gr\u00e1fica un cuarto de periodo.' },
-    { n: 'Coseno', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Aqu\u00ed aparece el signo menos. Es el error m\u00e1s repetido de las trigonom\u00e9tricas.' },
+    { n: 'Exponencial natural', f: 'e^{x}', d: 'e^{x}', ej: 'f\'(0)=1', pr: 'La única que no cambia al derivar, porque ' + T('\\ln e=1') + '.' },
+    { n: 'Logaritmo de base a', f: '\\log_{a}x', d: '\\dfrac{1}{x\\ln a}', ej: 'f(x)=\\log_{8}x\\ \\Rightarrow\\ f\'(x)=\\dfrac{1}{x\\ln 8}', pr: 'El ' + T('\\ln a') + ' está en el denominador, no multiplicando.' },
+    { n: 'Logaritmo neperiano', f: '\\ln x', d: '\\dfrac{1}{x}', ej: 'f\'(1)=1', pr: 'Caso ' + T('a=e') + '. La derivada más sencilla de todas las logarítmicas.' },
+    { n: 'Seno', f: '\\sin x', d: '\\cos x', ej: 'f\'(0)=1', pr: 'Derivar desplaza la gráfica un cuarto de periodo.' },
+    { n: 'Coseno', f: '\\cos x', d: '-\\sin x', ej: 'f\'(0)=0', pr: 'Aquí aparece el signo menos. Es el error más repetido de las trigonométricas.' },
     { n: 'Tangente', f: '\\tan x', d: '\\dfrac{1}{\\cos^{2}x}=1+\\tan^{2}x', ej: 'f\'(0)=1', pr: 'Las dos formas son equivalentes; usa la que te convenga.' },
     { n: 'Arco seno', f: '\\arcsin x', d: '\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=1', pr: 'Solo definida para ' + T('-1\\lt x\\lt 1') + '.' },
     { n: 'Arco coseno', f: '\\arccos x', d: '-\\dfrac{1}{\\sqrt{1-x^{2}}}', ej: 'f\'(0)=-1', pr: 'La opuesta de la anterior.' },
-    { n: 'Arco tangente', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Definida en todo ' + '\\mathbb{R}' + ', y siempre positiva.' }
+    { n: 'Arco tangente', f: '\\arctan x', d: '\\dfrac{1}{1+x^{2}}', ej: 'f\'(0)=1', pr: 'Definida en todo ' + T('\\mathbb{R}') + ', y siempre positiva.' }
   ];
 
   /* ---------- Applet · Tabla de derivadas elementales ---------- */
 
   reg('tabla', function (node) {
     var opciones = TABLA.map(function (r, i) { return [String(i), r.n]; });
-    var out = shell(node, 'Applet \u00b7 Tabla de derivadas elementales', [
-      'La tabla completa, siempre visible. Elige una familia en el desplegable y abajo aparece su explicaci\u00f3n y su comprobaci\u00f3n num\u00e9rica.',
-      'No hay atajo: estas quince reglas hay que sab\u00e9rselas. Pero s\u00ed hay orden, ' +
-      'porque la ra\u00edz y la rec\u00edproca son casos particulares de la potencial.',
-      'La fila elegida aparece resaltada. Cambia el punto de comprobaci\u00f3n para ver ' +
-      'd\u00f3nde cada regla se rompe por dominio.',
-      'Empieza por la ' + key('Potencial') + ': es la que m\u00e1s se usa y de la que salen otras dos.'
+    var out = shell(node, 'Applet · Tabla de derivadas elementales', [
+      'La tabla completa, siempre visible. Elige una familia en el desplegable y abajo aparece su explicación y su comprobación numérica.',
+      'No hay atajo: estas quince reglas hay que sabérselas. Pero sí hay orden, ' +
+      'porque la raíz y la recíproca son casos particulares de la potencial.',
+      'La fila elegida aparece resaltada. Cambia el punto de comprobación para ver ' +
+      'dónde cada regla se rompe por dominio.',
+      'Empieza por la ' + key('Potencial') + ': es la que más se usa y de la que salen otras dos.'
     ],
       row(sel('k', 'familia', opciones, '2') + mini('x', 'comprobar en x =', 2, 0.5))
     );
 
     live(node, out, function () {
-      var k = Math.max(0, Math.min(TABLA.length - 1, Math.round(readN(node, 'k', 2))));
+      var k = Math.max(0, Math.min(TABLA.length - 1, parseInt(readS(node, 'k', '2'), 10) || 0));
       var x = readN(node, 'x', 2);
 
       var filas = TABLA.map(function (r, i) {
@@ -351,24 +393,24 @@
 
       /* comprobacion numerica cuando la familia se puede escribir en el parser */
       var src = { 0: '5', 1: 'x', 2: 'x^5', 3: 'sqrt(x)', 4: '1/x', 5: '5^x', 6: 'exp(x)',
-        7: 'log(x)', 8: 'ln(x)', 9: 'sin(x)', 10: 'cos(x)', 11: 'tan(x)',
+        7: 'log(x)', 8: 'ln(x)', 9: 'sen(x)', 10: 'cos(x)', 11: 'tg(x)',
         12: 'asin(x)', 13: 'acos(x)', 14: 'atan(x)' }[k];
       if (src) {
         try {
           var A = simpN(parse(src)), DA = simpN(D(A));
           var exa = ev(DA, x), apr = (ev(A, x + 1e-6) - ev(A, x - 1e-6)) / 2e-6;
           if (!isFinite(exa) || !isFinite(apr)) {
-            h += warnStep('En ' + T('x=' + qt(x)) + ' esta funci\u00f3n o su derivada no est\u00e1n definidas. ' +
-              'Cambia el punto de comprobaci\u00f3n: no todas las familias admiten cualquier valor.');
+            h += warnStep('En ' + T('x=' + qt(x)) + ' esta función o su derivada no están definidas. ' +
+              'Cambia el punto de comprobación: no todas las familias admiten cualquier valor.');
           } else {
-            h += step('Comprobaci\u00f3n con <code>' + src + '</code> en ' + T('x=' + qt(x)) + ': ' +
-              'la regla da ' + key(T(nt(exa, 6))) + ' y el c\u00e1lculo num\u00e9rico ' + T(nt(apr, 6)) + '. ' +
+            h += step('Comprobación con <code>' + src + '</code> en ' + T('x=' + qt(x)) + ': ' +
+              'la regla da ' + key(T(nt(exa, 6))) + ' y el cálculo numérico ' + T(nt(apr, 6)) + '. ' +
               (Math.abs(exa - apr) < 1e-4 * (1 + Math.abs(exa)) ? ok('Coinciden.') : bad('No coinciden.')));
             h += plot({
               h: 240, xmin: x - 3, xmax: x + 3,
               curves: [{ f: fnOf(A), color: '#2563eb' }, { f: fnOf(DA), color: '#059669' }],
               pts: [{ x: x, y: ev(A, x), color: '#dc2626' }],
-              caption: 'Azul la funci\u00f3n, verde su derivada, punto rojo el valor comprobado.'
+              caption: 'Azul la función, verde su derivada, punto rojo el valor comprobado.'
             });
           }
         } catch (e) {
@@ -382,50 +424,60 @@
   /* ---------- Applet · Regla de la potencia ---------- */
 
   reg('potencial', function (node) {
-    var out = shell(node, 'Applet \u00b7 Regla de la potencia', [
+    var out = shell(node, 'Applet · Regla de la potencia', [
       'La regla ' + T("\\left(x^{n}\\right)'=n\\,x^{n-1}") + ' vale para cualquier exponente: ' +
-      'entero, negativo o fraccionario. Este applet lo demuestra caso por caso.',
+      'entero, negativo o fraccionario. Este applet lo comprueba caso por caso.',
       'Pon ' + T('n=2') + ': sale ' + T('2x') + '. Pon ' + T('n=5') + ': sale ' + T('5x^{4}') + '.',
       'Pon ' + T('n=-2') + ', que es ' + T('\\dfrac{1}{x^{2}}') + ': sale ' + T('-2x^{-3}=-\\dfrac{2}{x^{3}}') +
       '. Ese es el ejemplo 8b del libro.',
       'Pon ' + T('n=0{,}5') + ', que es ' + T('\\sqrt{x}') + ': sale ' + T('\\dfrac{1}{2\\sqrt{x}}') + '.',
-      'Pon ' + T('n=0') + ': la funci\u00f3n es la constante ' + T('1') + ' y la derivada, cero. ' +
+      'Pon ' + T('n=0') + ': la función es la constante ' + T('1') + ' y la derivada, cero. ' +
       'La regla lo predice sola.',
-      'El truco de examen es siempre el mismo: ' + key('reescribir la funci\u00f3n como potencia') +
-      ' antes de derivar. Ni las ra\u00edces ni las fracciones necesitan regla propia.'
+      'El truco de examen es siempre el mismo: ' + key('reescribir la función como potencia') +
+      ' antes de derivar. Ni las raíces ni las fracciones necesitan regla propia.'
     ],
       row(mini('n', 'exponente n', 2, 0.5) + mini('x', 'evaluar en x =', 3, 0.5))
     );
 
     live(node, out, function () {
       var n = readN(node, 'n', 2), x = readN(node, 'x', 3);
-      var f = function (t) { return Math.pow(t, n); };
-      var df = function (t) { return n * Math.pow(t, n - 1); };
+      var f = function (t) { return potVal(t, n); };
+      var df = function (t) { return n === 0 ? 0 : n * potVal(t, n - 1); };
 
-      var h = step('Funci\u00f3n: ' + TD('f(x)=x^{' + qt(n) + '}'));
+      var h = step('Función: ' + TD('f(x)=' + pot(n)));
       var reesc = '';
       if (n === 0.5) reesc = 'x^{1/2}=\\sqrt{x}';
+      else if (n === 0) reesc = 'x^{0}=1\\quad(x\\neq 0)';
       else if (n === -1) reesc = 'x^{-1}=\\dfrac{1}{x}';
       else if (n < 0 && Number.isInteger(n)) reesc = 'x^{' + qt(n) + '}=\\dfrac{1}{x^{' + qt(-n) + '}}';
       else if (n === 1 / 3) reesc = 'x^{1/3}=\\sqrt[3]{x}';
       if (reesc) h += step(note('Escrita de otra forma: ') + T(reesc));
 
       h += step(key('Aplicamos la regla. ') + 'El exponente baja a multiplicar y se reduce en una unidad: ' +
-        TD("f'(x)=" + qt(n) + 'x^{' + qt(n) + '-1}=' + (nz(n) === 0 ? '0' : coefV(n, 'x^{' + qt(n - 1) + '}'))));
+        TD("f'(x)=" + qt(n) + '\\,x^{' + expo(n) + '-1}=' + derPot(n)));
+      var limpia = '';
+      if (n === 0.5) limpia = '\\dfrac{1}{2\\sqrt{x}}';
+      else if (n === -0.5) limpia = '-\\dfrac{1}{2x\\sqrt{x}}';
+      else if (n === 1.5) limpia = '\\dfrac{3}{2}\\sqrt{x}';
+      else if (n < 0 && Number.isInteger(n)) limpia = '-\\dfrac{' + qt(-n) + '}{x^{' + qt(1 - n) + '}}';
+      if (limpia) h += step(note('Sin exponentes negativos ni fraccionarios: ') + T("f'(x)=" + limpia));
+      h += destaca(T("f'(x)=" + (limpia || derPot(n))), 'derivada de la potencia');
 
-      var fx = f(x), dx = df(x);
-      h += step('En ' + T('x=' + qt(x)) + ': ' + T('f(' + par(x) + ')=' + nt(fx, 6)) + ' y ' +
-        T("f'(" + par(x) + ')=' + nt(dx, 6)) + '.');
+      var fx = f(x), dx = isFinite(fx) ? df(x) : NaN;
+      h += step('En ' + T('x=' + qt(x)) + ': ' + (isFinite(fx) ? T('f(' + qt(x) + ')=' + nt(fx, 6)) : T('f(' + qt(x) + ')') + ' ' + bad('no existe')) +
+        ' y ' + (isFinite(dx) ? T("f'(" + qt(x) + ')=' + nt(dx, 6)) : T("f'(" + qt(x) + ')') + ' ' + bad('no existe')) + '.');
 
-      if (!isFinite(fx) || !isFinite(dx)) {
-        h += warnStep('En ' + T('x=' + qt(x)) + ' no hay valor. Con exponente negativo la funci\u00f3n ' +
-          'no admite ' + T('x=0') + '; con exponente fraccionario de denominador par, no admite ' + T('x<0') + '.');
+      if (!isFinite(fx)) {
+        h += warnStep('En ' + T('x=' + qt(x)) + ' la función no está definida: con exponente negativo no admite ' +
+          T('x=0') + ' y con raíces de índice par no admite ' + T('x\\lt 0') + '.');
+      } else if (!isFinite(dx)) {
+        h += warnStep('Aquí ' + T('f(x)') + ' existe, pero la derivada no: la pendiente de la tangente crece sin ' +
+          'límite (tangente vertical).');
       }
 
       var filas = [-2, -1, -0.5, 0.5, 1, 2, 3, 4].map(function (m) {
         return { mark: Math.abs(m - n) < 1e-9,
-          c: [T('x^{' + qt(m) + '}'), T(m === 0 ? '0' : coefV(m, 'x^{' + qt(m - 1) + '}')),
-            T(nt(m * Math.pow(x, m - 1), 5))] };
+          c: [T(pot(m)), T(derPot(m)), val(isFinite(potVal(x, m)) ? m * potVal(x, m - 1) : NaN, 5)] };
       });
       h += step('La misma regla para varios exponentes, evaluada en ' + T('x=' + qt(x)) + ':');
       h += tbl([T('f(x)'), T("f'(x)"), T("f'(" + qt(x) + ')')], filas);
@@ -435,7 +487,7 @@
         xmin: lo, xmax: Math.max(4, x + 1),
         curves: [{ f: f, color: '#2563eb' }, { f: df, color: '#059669' }],
         pts: [{ x: x, y: fx, color: '#dc2626' }],
-        caption: 'Azul ' + T('x^{' + qt(n) + '}') + ', verde su derivada.'
+        caption: 'Azul ' + T(pot(n)) + ', verde su derivada.'
       });
       return h;
     });
@@ -444,56 +496,58 @@
   /* ---------- Applet · Exponenciales y logaritmos ---------- */
 
   reg('exponlog', function (node) {
-    var out = shell(node, 'Applet \u00b7 Exponenciales y logaritmos', [
-      'Las dos reglas que m\u00e1s se olvidan, porque llevan un ' + T('\\ln a') +
+    var out = shell(node, 'Applet · Exponenciales y logaritmos', [
+      'Las dos reglas que más se olvidan, porque llevan un ' + T('\\ln a') +
       ' que no aparece en ninguna otra parte.',
       TD("\\left(a^{x}\\right)'=a^{x}\\ln a\\qquad\\left(\\log_{a}x\\right)'=\\dfrac{1}{x\\ln a}"),
       'Pon ' + T('a=5') + ': la derivada de ' + T('5^{x}') + ' es ' + T('5^{x}\\ln 5') + '.',
       'Pon ' + T('a=8') + ' y mira la fila del logaritmo: sale ' + T('\\dfrac{1}{x\\ln 8}') + '.',
-      'Pon ' + T('a=2{,}71828') + ', pr\u00e1cticamente el n\u00famero ' + T('e') + ': el ' + T('\\ln a') +
+      'Pon ' + T('a=2{,}71828') + ', prácticamente el número ' + T('e') + ': el ' + T('\\ln a') +
       ' vale casi ' + T('1') + ' y las dos reglas se simplifican. Esa es toda la magia de ' + T('e') + '.',
-      'Fíjate en d\u00f3nde va el ' + T('\\ln a') + ': ' + key('multiplicando') + ' en la exponencial, ' +
+      'Fíjate en dónde va el ' + T('\\ln a') + ': ' + key('multiplicando') + ' en la exponencial, ' +
       key('dividiendo') + ' en el logaritmo.'
     ],
       row(mini('a', 'base a', 5, 0.5) + mini('x', 'evaluar en x =', 2, 0.5))
     );
 
     live(node, out, function () {
-      var a = readN(node, 'a', 5), x = readN(node, 'x', 2);
+      var a = /^\s*e\s*$/i.test(readS(node, 'a', '5')) ? Math.E : readN(node, 'a', 5), x = readN(node, 'x', 2);
+      var esE = Math.abs(a - Math.E) < 1e-4, A = esE ? 'e' : nt(a);
       if (a <= 0) return errBox('la base de una exponencial o de un logaritmo debe ser positiva.');
-      if (Math.abs(a - 1) < 1e-9) return errBox('la base no puede ser 1: el logaritmo no existir\u00eda y la exponencial ser\u00eda constante.');
+      if (Math.abs(a - 1) < 1e-9) return errBox('la base no puede ser 1: el logaritmo no existiría y la exponencial sería constante.');
 
       var lna = Math.log(a);
-      var h = step('Base elegida: ' + T('a=' + nt(a)) + ', con ' + T('\\ln a=' + nt(lna, 6)) + '.');
+      var h = step('Base elegida: ' + T('a=' + A) + ', con ' + T('\\ln a=' + nt(lna, 6)) + '.');
 
-      h += step(key('Exponencial. ') + TD("f(x)=" + nt(a) + "^{x}\\ \\Rightarrow\\ f'(x)=" +
-        nt(a) + "^{x}\\cdot\\ln " + nt(a)));
-      h += step('En ' + T('x=' + qt(x)) + ': ' + T(nt(a) + '^{' + qt(x) + '}=' + nt(Math.pow(a, x), 5)) +
+      h += step(key('Exponencial. ') + TD("f(x)=" + A + "^{x}\\ \\Rightarrow\\ f'(x)=" +
+        (esE ? 'e^{x}' : A + "^{x}\\cdot\\ln " + A)));
+      h += step('En ' + T('x=' + qt(x)) + ': ' + T(A + '^{' + qt(x) + '}=' + nt(Math.pow(a, x), 5)) +
         ' y la derivada vale ' + key(T(nt(Math.pow(a, x) * lna, 5))) + '.');
 
-      h += step(key('Logar\u00edtmica. ') + TD("g(x)=\\log_{" + nt(a) + "}x\\ \\Rightarrow\\ g'(x)=" +
-        "\\dfrac{1}{x\\ln " + nt(a) + "}"));
+      h += step(key('Logarítmica. ') + TD(esE ? "g(x)=\\ln x\\ \\Rightarrow\\ g'(x)=\\dfrac{1}{x}" :
+        "g(x)=\\log_{" + A + "}x\\ \\Rightarrow\\ g'(x)=\\dfrac{1}{x\\ln " + A + "}"));
       if (x > 0) {
         h += step('En ' + T('x=' + qt(x)) + ': la derivada vale ' + key(T(nt(1 / (x * lna), 6))) + '.');
       } else {
-        h += warnStep('El logaritmo solo existe para ' + T('x>0') + '. Cambia el punto de evaluaci\u00f3n.');
+        h += warnStep('El logaritmo solo existe para ' + T('x>0') + '. Cambia el punto de evaluación.');
       }
 
       if (Math.abs(lna - 1) < 0.01) {
-        h += step(ok('Con esta base, ') + T('\\ln a\\approx 1') + ok(', y las dos f\u00f3rmulas se quedan limpias: ') +
+        h += step(ok('Con esta base, ') + T('\\ln a\\approx 1') + ok(', y las dos fórmulas se quedan limpias: ') +
           T("\\left(e^{x}\\right)'=e^{x}") + ' y ' + T("\\left(\\ln x\\right)'=\\dfrac{1}{x}") +
           '. Por eso ' + T('e') + ' es la base natural.');
       }
 
       var filas = [2, 3, 10, Math.E].map(function (b) {
+        var B = b === Math.E ? 'e' : nt(b, 4);
         return { mark: Math.abs(b - a) < 0.01,
-          c: [T(nt(b, 4)), T(nt(b, 4) + '^{x}\\ln ' + nt(b, 4)), T('\\dfrac{1}{x\\ln ' + nt(b, 4) + '}'),
+          c: [T(B), T(b === Math.E ? 'e^{x}' : B + '^{x}\\ln ' + B), T(b === Math.E ? '\\dfrac{1}{x}' : '\\dfrac{1}{x\\ln ' + B + '}'),
             T(nt(Math.log(b), 5))] };
       });
       h += tbl(['Base', 'Derivada de ' + T('a^{x}'), 'Derivada de ' + T('\\log_{a}x'), T('\\ln a')], filas);
 
-      h += step(note('Truco previo muy \u00fatil: antes de derivar un logaritmo, aplica sus propiedades. ') +
-        T('\\ln x^{2}=2\\ln x') + note(', y derivar eso es much\u00edsimo m\u00e1s f\u00e1cil: sale ') +
+      h += step(note('Truco previo muy útil: antes de derivar un logaritmo, aplica sus propiedades. ') +
+        'Si ' + T('x>0') + ', ' + T('\\ln x^{2}=2\\ln x') + note(', y derivar eso es muchísimo más fácil: sale ') +
         T('\\dfrac{2}{x}') + note('.'));
 
       h += plot({
@@ -509,16 +563,16 @@
   /* ---------- Applet · Trigonometricas ---------- */
 
   reg('trigo', function (node) {
-    var out = shell(node, 'Applet \u00b7 Derivadas trigonom\u00e9tricas', [
-      'Las tres b\u00e1sicas, con el signo menos del coseno bien visible, que es donde se pierden m\u00e1s puntos.',
+    var out = shell(node, 'Applet · Derivadas trigonométricas', [
+      'Las tres básicas, con el signo menos del coseno bien visible, que es donde se pierden más puntos.',
       TD("\\left(\\sin x\\right)'=\\cos x\\qquad\\left(\\cos x\\right)'=-\\sin x\\qquad\\left(\\tan x\\right)'=\\dfrac{1}{\\cos^{2}x}"),
-      'Mueve el deslizador y observa la gr\u00e1fica: la derivada del seno ' + key('es el seno desplazado') +
+      'Mueve el deslizador y observa la gráfica: la derivada del seno ' + key('es el seno desplazado') +
       ' un cuarto de vuelta. Derivar equivale a adelantar la onda.',
       'Ponte en ' + T('x=0') + ': el seno vale ' + T('0') + ' y su derivada ' + T('1') +
-      '. Ah\u00ed la curva sube con pendiente m\u00e1xima.',
+      '. Ahí la curva sube con pendiente máxima.',
       'Ponte en ' + T('x\\approx 1{,}5708') + ', o sea ' + T('\\tfrac{\\pi}{2}') + ': el seno vale ' + T('1') +
       ' y su derivada ' + T('0') + '. Es la cresta, con tangente horizontal.',
-      'El \u00e1ngulo se mide siempre en ' + key('radianes') + '. Las f\u00f3rmulas no valen en grados.'
+      'El ángulo se mide siempre en ' + key('radianes') + '. Las fórmulas no valen en grados.'
     ],
       rng('x', 'x (radianes)', -6.28, 6.28, 0.01, 0)
     );
@@ -528,7 +582,7 @@
       var s = Math.sin(x), c = Math.cos(x), t = Math.tan(x);
 
       var h = step('Punto: ' + T('x=' + nt(x, 4)) + ' radianes, que son ' + num(x * 180 / Math.PI, 2) + ' grados.');
-      h += tbl(['Funci\u00f3n', 'Su valor', 'Su derivada', 'Valor de la derivada'], [
+      h += tbl(['Función', 'Su valor', 'Su derivada', 'Valor de la derivada'], [
         [T('\\sin x'), T(nt(s, 5)), T('\\cos x'), key(T(nt(c, 5)))],
         [T('\\cos x'), T(nt(c, 5)), T('-\\sin x'), key(T(nt(-s, 5)))],
         [T('\\tan x'), Math.abs(c) < 1e-6 ? bad('no existe') : T(nt(t, 5)),
@@ -536,15 +590,16 @@
       ]);
 
       if (Math.abs(c) < 0.02) {
-        h += warnStep('Aqu\u00ed ' + T('\\cos x\\approx 0') + ', y la tangente tiene una as\u00edntota vertical. ' +
-          'Ni ' + T('\\tan x') + ' ni su derivada existen en esos puntos.');
+        h += warnStep('Estás junto a ' + T('x=\\tfrac{\\pi}{2}+k\\pi') + ', donde ' + T('\\cos x=0') +
+          ': ahí ' + T('\\tan x') + ' tiene una asíntota vertical y ni ella ni su derivada existen. Por eso aquí toman valores enormes.');
       }
       if (Math.abs(s) < 0.02) {
-        h += step(ok('En este punto el seno se anula y su derivada vale ') + T(nt(c, 3)) +
-          ok(', en valor absoluto la m\u00e1xima posible.') + ' El seno cruza el eje con la mayor inclinaci\u00f3n.');
+        var cero = Math.abs(Math.sin(x)) < 1e-12;
+        h += step(ok('Aquí el seno ' + (cero ? '' : 'casi ') + 'se anula y su derivada vale ') + T(nt(c, 3)) +
+          ok(': en valor absoluto, ' + (cero ? '' : 'casi ') + 'la máxima posible.') + ' El seno cruza el eje con la mayor inclinación.');
       }
       if (Math.abs(Math.abs(s) - 1) < 0.02) {
-        h += step(ok('Estamos en una cresta o en un valle: ') + T('\\cos x\\approx 0') +
+        h += step(ok('Estamos casi en una cresta o en un valle: ') + T('\\cos x\\approx 0') +
           ok(', tangente horizontal.') + ' Ahí el seno alcanza un extremo.');
       }
 
@@ -554,7 +609,7 @@
         pts: [{ x: x, y: s, color: '#dc2626' }, { x: x, y: c, color: '#b45309' }],
         segs: [{ x1: x - 1, y1: s - c, x2: x + 1, y2: s + c, color: '#dc2626', width: 1.8 }],
         caption: 'Azul ' + T('\\sin x') + ', verde discontinuo ' + T('\\cos x') +
-          '. La recta roja es la tangente al seno: su inclinaci\u00f3n es la altura verde.'
+          '. La recta roja es la tangente al seno: su inclinación es la altura verde.'
       });
       return h;
     });
@@ -564,51 +619,67 @@
 
   var BANCO = [
     'x^7', '4x^3', 'x^2-5x+2', 'sqrt(x)', '1/x', '3/x^2', 'x^5-x', '2x^4+3x^2-7',
-    'exp(x)', '5^x', 'ln(x)', 'log(x)', 'sin(x)', 'cos(x)', 'tan(x)',
-    '3sin(x)', 'x+cos(x)', '2exp(x)-x^2', 'sqrt(x)+1/x', 'x^3-3x+ln(x)'
+    'exp(x)', '5^x', 'ln(x)', 'log(x)', 'sen(x)', 'cos(x)', 'tg(x)',
+    '3sen(x)', 'x+cos(x)', '2exp(x)-x^2', 'sqrt(x)+1/x', 'x^3-3x+ln(x)'
   ];
 
   reg('entrenador', function (node) {
-    var estado = { i: 0 };
-    var out = shell(node, 'Applet \u00b7 Entrenador de derivadas', [
-      'Aqu\u00ed derivas t\u00fa. El applet propone una funci\u00f3n, escribes su derivada y comprueba si es correcta.',
-      'La comprobaci\u00f3n es ' + key('num\u00e9rica') + ': eval\u00faa tu respuesta y la verdadera en varios puntos. ' +
-      'As\u00ed acepta cualquier forma equivalente, no solo la que yo escribir\u00eda.',
-      'Ejemplo: si la funci\u00f3n es <code>x^2-5x+2</code>, escribe <code>2x-5</code> y pulsa Comprobar.',
+    var estado = { i: 0, comprobar: false };
+    var out = shell(node, 'Applet · Entrenador de derivadas', [
+      'Aquí derivas tú. El applet propone una función, escribes su derivada y comprueba si es correcta.',
+      'La comprobación es ' + key('numérica') + ': evalúa tu respuesta y la verdadera en varios puntos. ' +
+      'Así acepta cualquier forma equivalente, no solo la que yo escribiría.',
+      'Ejemplo: si la función es <code>x^2-5x+2</code>, escribe <code>2x-5</code> y pulsa Comprobar.',
       'Formas equivalentes valen. Para <code>sqrt(x)</code> se aceptan <code>1/(2sqrt(x))</code> ' +
-      'y tambi\u00e9n <code>0.5x^(-0.5)</code>.',
-      'Pulsa ' + key('Otra funci\u00f3n') + ' para cambiar de ejercicio. No mires la soluci\u00f3n antes de intentarlo.'
+      'y también <code>0.5x^(-0.5)</code>.',
+      'Pulsa ' + key('Otra función') + ' para cambiar de ejercicio. No mires la solución antes de intentarlo.'
     ],
       rowText('r', 'tu derivada:', '') +
       row('<button class="ap-btn" data-role="comp">Comprobar</button>' +
-        '<button class="ap-btn ap-alt" data-role="nueva">Otra funci\u00f3n</button>' +
-        '<button class="ap-btn ap-alt" data-role="ver">Ver la soluci\u00f3n</button>')
+        '<button class="ap-btn ap-alt" data-role="nueva">Otra función</button>' +
+        '<button class="ap-btn ap-alt" data-role="ver">Ver la solución</button>')
     );
 
     var btnNueva = node.querySelector('[data-role="nueva"]');
     var btnVer = node.querySelector('[data-role="ver"]');
+    var btnComp = node.querySelector('[data-role="comp"]');
     var campo = node.querySelector('[data-role="r"]');
     if (btnNueva) {
       btnNueva.addEventListener('click', function () {
-        estado.i = Math.floor(Math.random() * BANCO.length);
+        var j = Math.floor(Math.random() * (BANCO.length - 1));
+        estado.i = j >= estado.i ? j + 1 : j;
         estado.ver = false;
+        estado.comprobar = false;
         if (campo) campo.value = '';
       });
     }
     if (btnVer) {
       btnVer.addEventListener('click', function () { estado.ver = true; });
     }
+    if (btnComp) {
+      btnComp.addEventListener('click', function () { estado.comprobar = true; });
+    }
+    /* mientras se escribe no se corrige: el veredicto llega al Comprobar o con Intro */
+    if (campo) {
+      campo.addEventListener('input', function () { estado.comprobar = false; });
+      campo.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); estado.comprobar = true; repinta(); }
+      });
+    }
     estado.i = Math.floor(Math.random() * BANCO.length);
 
-    live(node, out, function () {
+    var repinta = live(node, out, function () {
       var src = BANCO[estado.i];
       var A = simpN(parse(src)), DA = simpN(D(A));
-      var h = step(key('Deriva esta funci\u00f3n: ') + TD('f(x)=' + tex(A)));
+      var h = step(key('Deriva esta función: ') + TD('f(x)=' + tex(A)));
       h += step(note('Escrita en sintaxis de teclado: ') + '<code>' + src + '</code>');
 
       var resp = readS(node, 'r', '').replace(/\s/g, '');
-      if (!resp) {
-        h += step('Escribe tu respuesta en el campo y pulsa ' + key('Comprobar') + '.');
+      if (!resp || !estado.comprobar) {
+        h += step('Escribe tu respuesta en el campo y pulsa ' + key('Comprobar') + ' (o Intro).');
+        if (resp) {
+          try { h += step('Vas escribiendo: ' + TD("f'(x)=" + tex(simpN(parse(resp))))); } catch (e) { }
+        }
       } else {
         var AA;
         try { AA = simpN(parse(resp)); } catch (e) {
@@ -617,22 +688,22 @@
         }
         h += step('Tu respuesta, interpretada: ' + TD("f'(x)=" + tex(AA)));
         var puntos = [0.7, 1.3, 2.1, 3.4, -0.6, -1.8, 4.2];
-        var r = comparaEn(AA, fnOf(DA), puntos);
+        var r = comparaEn(AA, fnOf(DA), puntos.filter(function (x) { return isFinite(ev(A, x)); }));
         if (r.filas.length === 0) {
-          h += warnStep('No he podido comparar en ning\u00fan punto: revisa el dominio de tu expresi\u00f3n.');
+          h += warnStep('No he podido comparar en ningún punto: revisa el dominio de tu expresión.');
         } else if (r.bien) {
-          h += step(ok('\u00a1Correcto! ') + 'Tu derivada coincide con la verdadera en todos los puntos probados.');
+          h += step(ok('¡Correcto! ') + 'Tu derivada coincide con la verdadera en todos los puntos probados.');
         } else {
-          h += warnStep(bad('Todav\u00eda no. ') + 'Difiere en ' + r.fallos + ' de los ' + r.filas.length +
+          h += warnStep(bad('Todavía no. ') + 'Difiere en ' + r.fallos + ' de los ' + r.filas.length +
             ' puntos probados. Mira la tabla para localizar el error, y revisa si has olvidado ' +
             'un signo, un coeficiente o el ' + T('\\ln a') + ' de una exponencial.');
         }
-        h += tbl(['Punto', 'Tu derivada', 'La verdadera', '¿Coincide?'], r.filas);
+        if (r.filas.length) h += tbl(['Punto', 'Tu derivada', 'La verdadera', '¿Coincide?'], r.filas);
       }
 
       if (estado.ver) {
-        h += step(key('Soluci\u00f3n: ') + TD("f'(x)=" + tex(DA)));
-        h += step(note('Cualquier forma equivalente es igual de v\u00e1lida. Lo que importa es el valor, no la escritura.'));
+        h += step(key('Solución: ') + TD("f'(x)=" + dtex(DA)));
+        h += step(note('Cualquier forma equivalente es igual de válida. Lo que importa es el valor, no la escritura.'));
       }
       return h;
     });
@@ -645,15 +716,15 @@
   /* ---------- Applet · Regla del producto ---------- */
 
   reg('producto', function (node) {
-    var out = shell(node, 'Applet \u00b7 Regla del producto', [
+    var out = shell(node, 'Applet · Regla del producto', [
       'Escribe los dos factores por separado y el applet aplica la regla paso a paso, ' +
-      'sin saltarse ninguna sustituci\u00f3n.',
+      'sin saltarse ninguna sustitución.',
       TD("\\left[f(x)\\cdot g(x)\\right]'=f'(x)\\cdot g(x)+f(x)\\cdot g'(x)"),
-      'Se recita as\u00ed: ' + key('la derivada de la primera por la segunda sin derivar, m\u00e1s la primera sin derivar por la derivada de la segunda') + '.',
+      'Se recita así: ' + key('la derivada de la primera por la segunda sin derivar, más la primera sin derivar por la derivada de la segunda') + '.',
       'Empieza con <code>x</code> y <code>cos(x)</code>: sale ' + T('\\cos x-x\\sin x') +
       '. Es el ejemplo resuelto 12a del libro.',
       'Prueba <code>x^2+1</code> y <code>ln(x)</code>: sale ' + T('2x\\ln x+x+\\dfrac{1}{x}') + '.',
-      'Prueba <code>exp(x)</code> y <code>sin(x)</code>, y luego <code>sin(x)</code> y <code>cos(x)</code>.'
+      'Prueba <code>exp(x)</code> y <code>sen(x)</code>, y luego <code>sen(x)</code> y <code>cos(x)</code>.'
     ].concat(SINTAXIS),
       rowText('f', 'primer factor f(x) =', 'x') +
       rowText('g', 'segundo factor g(x) =', 'cos(x)') +
@@ -671,18 +742,21 @@
         TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx));
       h += step(key('Paso 2. ') + 'Derivamos cada uno por separado: ' +
         TD("f'(x)=" + A.dtx + "\\qquad g'(x)=" + B.dtx));
-      h += step(key('Paso 3. ') + 'Sustituimos en la f\u00f3rmula: ' +
+      h += step(key('Paso 3. ') + 'Sustituimos en la fórmula: ' +
         TD("h'(x)=\\underbrace{\\left(" + A.dtx + "\\right)\\cdot\\left(" + B.tx + "\\right)}_{f'\\cdot g}" +
         "+\\underbrace{\\left(" + A.tx + "\\right)\\cdot\\left(" + B.dtx + "\\right)}_{f\\cdot g'}"));
-      h += step(key('Resultado: ') + TD("h'(x)=" + tex(DH)));
+      h += destaca(T("h'(x)=" + dtex(DH)), 'regla del producto');
 
-      var hv = ev(H, a), dv2 = ev(DH, a);
-      h += step('En ' + T('x=' + qt(a)) + ': ' + T('h(' + par(a) + ')=' + nt(hv, 5)) +
-        ' y ' + T("h'(" + par(a) + ')=' + nt(dv2, 5)) + '.');
-
+      var hv = ev(H, a), dv2 = isFinite(hv) ? ev(DH, a) : NaN;
       var apr = (ev(H, a + 1e-6) - ev(H, a - 1e-6)) / 2e-6;
-      h += step(note('Comprobaci\u00f3n num\u00e9rica independiente: ') + T(nt(apr, 6)) + '. ' +
-        (isFinite(apr) && Math.abs(apr - dv2) < 1e-4 * (1 + Math.abs(dv2)) ? ok('Coincide.') : bad('No coincide.')));
+      if (!isFinite(hv) || !isFinite(dv2)) {
+        h += warnStep('En ' + T('x=' + qt(a)) + ' el producto o su derivada no están definidos: cambia el punto.');
+      } else {
+        h += step('En ' + T('x=' + qt(a)) + ': ' + T('h(' + qt(a) + ')=' + nt(hv, 5)) +
+          ' y ' + T("h'(" + qt(a) + ')=' + nt(dv2, 5)) + '.');
+        h += step(note('Comprobación numérica independiente: ') + T(nt(apr, 6)) + '. ' +
+          (isFinite(apr) && Math.abs(apr - dv2) < 1e-4 * (1 + Math.abs(dv2)) ? ok('Coincide.') : bad('No coincide.')));
+      }
 
       var sp = Math.max(2, Math.abs(a) * 1.5);
       h += plot({
@@ -698,28 +772,28 @@
   /* ---------- Applet · Regla del cociente ---------- */
 
   reg('cocienteregla', function (node) {
-    var out = shell(node, 'Applet \u00b7 Regla del cociente', [
-      'La m\u00e1s temida, sobre todo por el orden de la resta, que no se puede cambiar.',
+    var out = shell(node, 'Applet · Regla del cociente', [
+      'La más temida, sobre todo por el orden de la resta, que no se puede cambiar.',
       TD("\\left[\\dfrac{f(x)}{g(x)}\\right]'=\\dfrac{f'(x)\\cdot g(x)-f(x)\\cdot g'(x)}{\\left[g(x)\\right]^{2}}"),
-      'Se recita as\u00ed: ' + key('derivada del numerador por el denominador sin derivar, menos el numerador sin derivar por la derivada del denominador, todo entre el denominador al cuadrado') + '.',
+      'Se recita así: ' + key('derivada del numerador por el denominador sin derivar, menos el numerador sin derivar por la derivada del denominador, todo entre el denominador al cuadrado') + '.',
       'Empieza con <code>exp(x)</code> entre <code>x^2+1</code>: es el ejemplo 13a del libro.',
       'Prueba <code>x^2+x-3</code> entre <code>x+1</code>, y <code>sqrt(x)</code> entre <code>3x+4</code>.',
-      'Prueba <code>x</code> entre <code>x^2+1</code> y busca d\u00f3nde la derivada se anula: ' +
-      'saldr\u00e1 en ' + T('x=\\pm 1') + ', que es el ejercicio de tangentes horizontales del apartado 3.',
-      key('El orden de la resta importa') + '. Si lo inviertes, el resultado cambia de signo y el ejercicio est\u00e1 mal.'
+      'Prueba <code>x</code> entre <code>x^2+1</code> y busca dónde la derivada se anula: ' +
+      'saldrá en ' + T('x=\\pm 1') + ', que es el ejercicio de tangentes horizontales del apartado 3.',
+      key('El orden de la resta importa') + '. Si lo inviertes, el resultado cambia de signo y el ejercicio está mal.'
     ].concat(SINTAXIS),
       rowText('f', 'numerador f(x) =', 'exp(x)') +
       rowText('g', 'denominador g(x) =', 'x^2+1') +
-      row(mini('a', 'evaluar en x =', 1, 0.25))
+      row(mini('a', 'evaluar en x =', 2, 0.25))
     );
 
     live(node, out, function () {
       var A = readF(node, 'f', 'exp(x)'), B = readF(node, 'g', 'x^2+1');
-      var a = readN(node, 'a', 1);
+      var a = readN(node, 'a', 2);
       if (!A.dast || !B.dast) return errBox('el numerador o el denominador no se pueden derivar con reglas.');
       if (Math.abs(B.f(a)) < 1e-12) {
         return errBox('el denominador se anula en ' + T('x=' + qt(a)) +
-          '. Ah\u00ed la funci\u00f3n no existe y no se puede derivar. Cambia el punto.');
+          '. Ahí la función no existe y no se puede derivar. Cambia el punto.');
       }
 
       var H = simpN(dv(A.ast, B.ast)), DH = simpN(D(H));
@@ -731,21 +805,25 @@
       h += step(key('Paso 3. ') + 'Sustituimos, cuidando el orden de la resta: ' +
         TD("h'(x)=\\dfrac{\\left(" + A.dtx + "\\right)\\left(" + B.tx + "\\right)-\\left(" +
         A.tx + "\\right)\\left(" + B.dtx + "\\right)}{\\left(" + B.tx + "\\right)^{2}}"));
-      h += step(key('Resultado: ') + TD("h'(x)=" + tex(DH)));
+      h += destaca(T("h'(x)=" + dtex(DH)), 'regla del cociente');
 
-      var dv2 = ev(DH, a);
-      h += step('En ' + T('x=' + qt(a)) + ': ' + T('h(' + par(a) + ')=' + nt(ev(H, a), 5)) +
-        ' y ' + T("h'(" + par(a) + ')=' + nt(dv2, 5)) + '.');
-
+      var dv2 = isFinite(ev(H, a)) ? ev(DH, a) : NaN;
       var apr = (ev(H, a + 1e-6) - ev(H, a - 1e-6)) / 2e-6;
-      h += step(note('Comprobaci\u00f3n num\u00e9rica: ') + T(nt(apr, 6)) + '. ' +
-        (isFinite(apr) && Math.abs(apr - dv2) < 1e-4 * (1 + Math.abs(dv2)) ? ok('Coincide.') : bad('No coincide.')));
+      if (!isFinite(dv2)) {
+        h += warnStep('En ' + T('x=' + qt(a)) + ' el cociente o su derivada no están definidos: cambia el punto.');
+      } else {
+        h += step('En ' + T('x=' + qt(a)) + ': ' + T('h(' + qt(a) + ')=' + nt(ev(H, a), 5)) +
+          ' y ' + T("h'(" + qt(a) + ')=' + nt(dv2, 5)) + '.');
+        h += step(note('Comprobación numérica: ') + T(nt(apr, 6)) + '. ' +
+          (isFinite(apr) && Math.abs(apr - dv2) < 1e-4 * (1 + Math.abs(dv2)) ? ok('Coincide.') : bad('No coincide.')));
+        h += Math.abs(dv2) < 1e-9
+          ? step('Aquí ' + T("h'(" + qt(a) + ')=0') + ': en este punto invertir la resta no cambiaría el resultado, pero sí en cualquier otro.')
+          : warnStep('Si hubieras escrito la resta al revés, obtendrías ' + T(nt(-dv2, 5)) +
+            ' en lugar de ' + T(nt(dv2, 5)) + '. Es el error más frecuente, y cambia por completo ' +
+            'las conclusiones sobre crecimiento.');
+      }
 
-      h += warnStep('Si hubieras escrito la resta al rev\u00e9s, obtendr\u00edas ' + T(nt(-dv2, 5)) +
-        ' en lugar de ' + T(nt(dv2, 5)) + '. Es el error m\u00e1s frecuente, y cambia por completo ' +
-        'las conclusiones sobre crecimiento.');
-
-      h += step(note('Atajo que conviene conocer: si el denominador es un n\u00famero, no hace falta esta regla. ') +
+      h += step(note('Atajo que conviene conocer: si el denominador es un número, no hace falta esta regla. ') +
         T("\\left[\\dfrac{f(x)}{5}\\right]'=\\dfrac{f'(x)}{5}") + note(', porque dividir entre 5 es multiplicar por ') +
         T('\\tfrac{1}{5}') + note('.'));
 
@@ -763,17 +841,17 @@
   /* ---------- Applet · El error de derivar factor a factor ---------- */
 
   reg('errorcomun', function (node) {
-    var out = shell(node, 'Applet \u00b7 Por qu\u00e9 no se deriva factor a factor', [
-      'La suma s\u00ed se deriva trozo a trozo. El producto y el cociente ' + key('no') +
-      '. Este applet lo demuestra con n\u00fameros, que es la \u00fanica forma de que se quede grabado.',
+    var out = shell(node, 'Applet · Por qué no se deriva factor a factor', [
+      'La suma sí se deriva trozo a trozo. El producto y el cociente ' + key('no') +
+      '. Este applet lo demuestra con números, que es la única forma de que se quede grabado.',
       'Empieza con <code>x^2</code> y <code>x^3</code>: el producto es ' + T('x^{5}') +
       ', cuya derivada es ' + T('5x^{4}') + '. Pero ' + T("f'\\cdot g'=2x\\cdot 3x^{2}=6x^{3}") +
       ', que no se parece en nada.',
       'Prueba <code>x</code> y <code>x</code>: el producto es ' + T('x^{2}') + ' y su derivada ' + T('2x') +
       ', mientras que ' + T("f'\\cdot g'=1") + '. Con ' + T('x=5') + ' eso son ' + T('10') + ' frente a ' + T('1') + '.',
-      'Prueba tambi\u00e9n el cociente y compara con ' + T("\\dfrac{f'}{g'}") + '.',
-      'Cambia el punto de evaluaci\u00f3n: no hay ning\u00fan punto en el que las dos columnas coincidan, ' +
-      'salvo coincidencias aisladas sin ning\u00fan valor general.'
+      'Prueba también el cociente y compara con ' + T("\\dfrac{f'}{g'}") + '.',
+      'Cambia el punto de evaluación: puede que en algún punto aislado las dos columnas den lo mismo, ' +
+      'pero eso no hace válida la regla falsa: en los demás puntos fallan.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'x^2') +
       rowText('g', 'g(x) =', 'x^3') +
@@ -783,7 +861,7 @@
     live(node, out, function () {
       var A = readF(node, 'f', 'x^2'), B = readF(node, 'g', 'x^3');
       var a = readN(node, 'a', 2);
-      if (!A.dast || !B.dast) return errBox('alguna funci\u00f3n no se puede derivar con reglas.');
+      if (!A.dast || !B.dast) return errBox('alguna función no se puede derivar con reglas.');
 
       var P = simpN(mul(A.ast, B.ast)), DP = simpN(D(P));
       var Q = simpN(dv(A.ast, B.ast)), DQ = simpN(D(Q));
@@ -795,22 +873,27 @@
       var h = step('Funciones: ' + TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx) +
         'con ' + T("f'(x)=" + A.dtx) + ' y ' + T("g'(x)=" + B.dtx) + '.');
 
-      h += tbl(['Operaci\u00f3n', 'Derivada correcta', 'Lo que muchos escriben', 'En ' + T('x=' + qt(a))], [
-        ['Suma ' + T('f+g'), T(tex(DS)), T(tex(bienS)), ok('coinciden: ' + num(ev(DS, a), 4))],
-        ['Producto ' + T('f\\cdot g'), T(tex(DP)), T(tex(malP)),
-          bad(num(ev(DP, a), 4) + ' frente a ' + num(ev(malP, a), 4))],
-        ['Cociente ' + T('f/g'), T(tex(DQ)), T(tex(malQ)),
-          bad(num(ev(DQ, a), 4) + ' frente a ' + num(ev(malQ, a), 4))]
+      function compara(bueno, malo) {
+        var u = ev(bueno, a), v = ev(malo, a);
+        if (!isFinite(u) || !isFinite(v)) return bad('no existe en este punto');
+        if (Math.abs(u - v) < 1e-9 * (1 + Math.abs(u))) return chip('aquí coinciden por casualidad: ' + num(u, 4));
+        return bad(num(u, 4) + ' frente a ' + num(v, 4));
+      }
+      var us = ev(DS, a);
+      h += tbl(['Operación', 'Derivada correcta', 'Lo que muchos escriben', 'En ' + T('x=' + qt(a))], [
+        ['Suma ' + T('f+g'), T(dtex(DS)), T(dtex(bienS)), isFinite(us) ? ok('coinciden: ' + num(us, 4)) : bad('no existe en este punto')],
+        ['Producto ' + T('f\\cdot g'), T(dtex(DP)), T(dtex(malP)), compara(DP, malP)],
+        ['Cociente ' + T('f/g'), T(dtex(DQ)), T(dtex(malQ)), compara(DQ, malQ)]
       ]);
 
-      h += step(ok('La suma s\u00ed. ') + 'La derivada de una suma es la suma de las derivadas, y eso se demuestra ' +
-        'directamente con la definici\u00f3n, porque el l\u00edmite de una suma es la suma de los l\u00edmites.');
+      h += step(ok('La suma sí. ') + 'La derivada de una suma es la suma de las derivadas, y eso se demuestra ' +
+        'directamente con la definición, porque el límite de una suma es la suma de los límites.');
       h += warnStep(bad('El producto no. ') + 'Hay que usar ' + T("f'g+fg'") +
         '. Y el cociente exige ' + T("\\dfrac{f'g-fg'}{g^{2}}") + '. No hay atajo.');
 
-      h += step(key('Una forma de recordar por qu\u00e9. ') +
-        'Piensa en el \u00e1rea de un rect\u00e1ngulo de lados ' + T('f') + ' y ' + T('g') +
-        '. Si los dos lados crecen, el \u00e1rea crece por ' + key('dos franjas') +
+      h += step(key('Una forma de recordar por qué. ') +
+        'Piensa en el área de un rectángulo de lados ' + T('f') + ' y ' + T('g') +
+        '. Si los dos lados crecen, el área crece por ' + key('dos franjas') +
         ': una de altura ' + T('g') + ' y otra de anchura ' + T('f') +
         '. De ahí los dos sumandos de la regla del producto.');
 
@@ -833,17 +916,17 @@
   /* ---------- Applet · Composicion y regla de la cadena ---------- */
 
   reg('cadena', function (node) {
-    var out = shell(node, 'Applet \u00b7 Regla de la cadena, capa por capa', [
-      'Escribe la funci\u00f3n ' + key('externa') + ' y la ' + key('interna') +
-      '. En la externa usa ' + T('x') + ' como si fuera ' + T('u') + ': el applet har\u00e1 la sustituci\u00f3n.',
+    var out = shell(node, 'Applet · Regla de la cadena, capa por capa', [
+      'Escribe la función ' + key('externa') + ' y la ' + key('interna') +
+      '. En la externa usa ' + T('x') + ' como si fuera ' + T('u') + ': el applet hará la sustitución.',
       TD("\\left[g\\left(f(x)\\right)\\right]'=g'\\left(f(x)\\right)\\cdot f'(x)"),
-      'Empieza con externa <code>cos(x)</code> e interna <code>x^4</code>: la composici\u00f3n es ' +
+      'Empieza con externa <code>cos(x)</code> e interna <code>x^4</code>: la composición es ' +
       T('\\cos x^{4}') + ' y la derivada ' + T('-4x^{3}\\sin x^{4}') + '. Es el ejemplo del libro.',
       'Prueba externa <code>sqrt(x)</code> e interna <code>3x+1</code>: sale ' +
-      T('\\dfrac{3}{2\\sqrt{3x+1}}') + '. Compara con lo que sale sin la cadena y ver\u00e1s que falta el ' + T('3') + '.',
+      T('\\dfrac{3}{2\\sqrt{3x+1}}') + '. Compara con lo que sale sin la cadena y verás que falta el ' + T('3') + '.',
       'Prueba externa <code>exp(x)</code> e interna <code>7x-4</code>: sale ' + T('7e^{7x-4}') + '.',
       'Prueba externa <code>ln(x)</code> e interna <code>2x^3-5</code>: sale ' + T('\\dfrac{6x^{2}}{2x^{3}-5}') + '.',
-      'La \u00faltima fila compara la derivada obtenida con la cadena y la obtenida derivando la composici\u00f3n directamente. Deben coincidir siempre.'
+      'La última fila compara la derivada obtenida con la cadena y la obtenida derivando la composición directamente. Deben coincidir siempre.'
     ].concat(SINTAXIS),
       rowText('g', 'externa g(u), escrita con x:', 'cos(x)') +
       rowText('f', 'interna f(x) =', 'x^4') +
@@ -862,34 +945,43 @@
 
       var h = step(key('Paso 1. ') + 'Las dos capas: ' +
         TD('g(u)=' + G.tx.replace(/x/g, 'u') + '\\qquad f(x)=' + F.tx));
-      h += step(key('Paso 2. ') + 'La composici\u00f3n, sustituyendo ' + T('u') + ' por ' + T('f(x)') + ': ' +
-        TD('g\\left(f(x)\\right)=' + tex(COMP)));
+      h += step(key('Paso 2. ') + 'La composición, sustituyendo ' + T('u') + ' por ' + T('f(x)') + ': ' +
+        TD('g\\left(f(x)\\right)=' + dtex(COMP)));
       h += step(key('Paso 3. ') + 'Derivamos cada capa por separado: ' +
         TD("g'(u)=" + G.dtx.replace(/x/g, 'u') + "\\qquad f'(x)=" + F.dtx));
       h += step(key('Paso 4. ') + 'En ' + T("g'") + ' cambiamos ' + T('u') + ' por ' + T('f(x)') + ': ' +
-        TD("g'\\left(f(x)\\right)=" + tex(GPfx)));
+        TD("g'\\left(f(x)\\right)=" + dtex(GPfx)));
       h += step(key('Paso 5. ') + 'Multiplicamos por la derivada de la interna: ' +
-        TD("\\left[g\\left(f(x)\\right)\\right]'=\\left(" + tex(GPfx) + "\\right)\\cdot\\left(" + F.dtx + "\\right)"));
-      h += step(key('Resultado: ') + TD(tex(CADENA)));
+        TD("\\left[g\\left(f(x)\\right)\\right]'=\\left(" + dtex(GPfx) + "\\right)\\cdot\\left(" + F.dtx + "\\right)"));
+      h += destaca(T("\\left[g\\left(f(x)\\right)\\right]'=" + dtex(CADENA)), 'regla de la cadena');
 
-      var v1 = ev(CADENA, a), v2 = ev(DCOMP, a);
-      h += tbl(['V\u00eda de c\u00e1lculo', 'Expresi\u00f3n', 'Valor en ' + T('x=' + qt(a))], [
-        ['Regla de la cadena', T(tex(CADENA)), key(T(nt(v1, 6)))],
-        ['Derivando la composici\u00f3n directamente', T(tex(DCOMP)), key(T(nt(v2, 6)))],
-        ['¿Coinciden?', '', isFinite(v1) && isFinite(v2) && Math.abs(v1 - v2) < 1e-6 * (1 + Math.abs(v2)) ? ok('s\u00ed') : bad('no')]
+      var dentro = isFinite(ev(COMP, a));
+      var v1 = dentro ? ev(CADENA, a) : NaN, v2 = dentro ? ev(DCOMP, a) : NaN;
+      h += tbl(['Vía de cálculo', 'Expresión', 'Valor en ' + T('x=' + qt(a))], [
+        ['Regla de la cadena', T(dtex(CADENA)), isFinite(v1) ? key(T(nt(v1, 6))) : bad('no existe')],
+        ['Derivando la composición directamente', T(dtex(DCOMP)), isFinite(v2) ? key(T(nt(v2, 6))) : bad('no existe')],
+        ['¿Coinciden?', '', !(isFinite(v1) && isFinite(v2)) ? chip('aquí no se puede comprobar') :
+          Math.abs(v1 - v2) < 1e-6 * (1 + Math.abs(v2)) ? ok('sí') : bad('no')]
       ]);
 
       var sinCadena = ev(GPfx, a);
-      h += warnStep('El error t\u00edpico es olvidar el factor ' + T("f'(x)") + '. Si te quedaras en ' +
-        T(tex(GPfx)) + ', en ' + T('x=' + qt(a)) + ' obtendr\u00edas ' + T(nt(sinCadena, 5)) +
-        ' en lugar de ' + T(nt(v1, 5)) + '. ' + key('La cadena no es opcional') + '.');
+      if (!dentro || !isFinite(v1)) {
+        h += warnStep('En ' + T('x=' + qt(a)) + ' la composición o su derivada no están definidas: cambia el punto.');
+      } else if (Math.abs(sinCadena - v1) < 1e-9 * (1 + Math.abs(v1))) {
+        h += step('En ' + T('x=' + qt(a)) + ' el factor ' + T("f'(x)") + ' no cambia el valor (aquí ' +
+          T("f'(x)=1") + ' o la derivada es cero), pero en otros puntos sí: nunca lo omitas.');
+      } else {
+        h += warnStep('El error típico es olvidar el factor ' + T("f'(x)") + '. Si te quedaras en ' +
+          T(dtex(GPfx)) + ', en ' + T('x=' + qt(a)) + ' obtendrías ' + T(nt(sinCadena, 5)) +
+          ' en lugar de ' + T(nt(v1, 5)) + '. ' + key('La cadena no es opcional') + '.');
+      }
 
       var sp = Math.max(1.5, Math.abs(a) * 1.5);
       h += plot({
         xmin: a - sp, xmax: a + sp,
         curves: [{ f: fnOf(COMP), color: '#2563eb' }, { f: fnOf(CADENA), color: '#059669', dash: '5 4' }],
         pts: [{ x: a, y: ev(COMP, a), color: '#dc2626' }],
-        caption: 'Azul la composici\u00f3n, verde discontinuo su derivada.'
+        caption: 'Azul la composición, verde discontinuo su derivada.'
       });
       return h;
     });
@@ -897,17 +989,21 @@
 
   /* ---------- Applet · Identificar las capas de una funcion ---------- */
 
+  var NOMBRE = { sin: 'seno', sen: 'seno', cos: 'coseno', tan: 'tangente', tg: 'tangente', ln: 'logaritmo neperiano',
+    log: 'logaritmo decimal', log10: 'logaritmo decimal', sqrt: 'raíz cuadrada', raiz: 'raíz cuadrada', exp: 'exponencial',
+    abs: 'valor absoluto', asin: 'arco seno', acos: 'arco coseno', atan: 'arco tangente', arctg: 'arco tangente' };
+
   function capas(ast) {
     var lista = [], cur = ast, g = 0;
     while (g++ < 12) {
       if (cur.k === 'f') {
-        lista.push({ d: 'funci\u00f3n ' + cur.n, nodo: cur });
+        lista.push({ d: NOMBRE[cur.n] || 'función ' + cur.n, nodo: cur });
         cur = cur.a;
       } else if (cur.k === '^' && cur.b.k === 'n') {
-        lista.push({ d: 'potencia de exponente ' + qt(cur.b.v), nodo: cur });
+        lista.push({ d: 'potencia de exponente ' + (cur.b.s ? '$' + cur.b.s + '$' : qt(cur.b.v)), nodo: cur });
         cur = cur.a;
       } else if (cur.k === '^' && cur.a.k === 'n') {
-        lista.push({ d: 'exponencial de base ' + qt(cur.a.v), nodo: cur });
+        lista.push({ d: 'exponencial de base ' + (cur.a.s ? '$' + cur.a.s + '$' : qt(cur.a.v)), nodo: cur });
         cur = cur.b;
       } else break;
     }
@@ -915,53 +1011,56 @@
   }
 
   reg('cadenacapas', function (node) {
-    var out = shell(node, 'Applet \u00b7 ¿Cu\u00e1ntas capas tiene esta funci\u00f3n?', [
-      'Antes de derivar hay que ' + key('leer') + ' la funci\u00f3n: saber cu\u00e1l es la principal y cu\u00e1l su argumento. ' +
+    var out = shell(node, 'Applet · ¿Cuántas capas tiene esta función?', [
+      'Antes de derivar hay que ' + key('leer') + ' la función: saber cuál es la principal y cuál su argumento. ' +
       'Este applet la desmonta por ti.',
       'Empieza con <code>cos(x^2)</code>: dos capas, coseno por fuera y cuadrado por dentro.',
-      'Prueba <code>sqrt(sin(x))</code>: ra\u00edz por fuera, seno por dentro.',
-      'Prueba <code>ln(sin(x)^2)</code>: ' + key('tres') + ' capas. Es el ejemplo 6.16 de los apuntes de teor\u00eda.',
-      'Prueba <code>(x^3-2x)^4</code>: la capa externa es una potencia, no una funci\u00f3n con nombre.',
+      'Prueba <code>sqrt(sen(x))</code>: raíz por fuera, seno por dentro.',
+      'Prueba <code>ln(sen(x)^2)</code>: ' + key('tres') + ' capas. Es el ejemplo 6.16 de los apuntes de teoría.',
+      'Prueba <code>(x^3-2x)^4</code>: la capa externa es una potencia, no una función con nombre.',
       'Ojo con la diferencia: <code>cos(x)*ln(x)</code> es un ' + key('producto') +
-      ', y <code>cos(ln(x))</code> es una ' + key('composici\u00f3n') + '. No se derivan igual.'
+      ', y <code>cos(ln(x))</code> es una ' + key('composición') + '. No se derivan igual.'
     ].concat(SINTAXIS),
-      rowText('f', 'f(x) =', 'ln(sin(x)^2)') +
+      rowText('f', 'f(x) =', 'ln(sen(x)^2)') +
       row(mini('a', 'evaluar en x =', 1, 0.25))
     );
 
     live(node, out, function () {
-      var F = readF(node, 'f', 'ln(sin(x)^2)');
+      var F = readF(node, 'f', 'ln(sen(x)^2)');
       var a = readN(node, 'a', 1);
       var K = capas(F.ast);
 
-      var h = step('Funci\u00f3n: ' + TD('f(x)=' + F.tx));
+      var h = step('Función: ' + TD('f(x)=' + F.tx));
 
-      if (K.lista.length === 0) {
-        h += step(note('Esta funci\u00f3n no es una composici\u00f3n: es elemental, o una suma, un producto o un cociente. ') +
-          'Aqu\u00ed no hace falta la regla de la cadena, sino las del apartado 6.');
+      var esX = K.nucleo.k === 'x';
+      var total = K.lista.length + (esX ? 0 : 1);
+      if (K.lista.length === 0 || total < 2) {
+        h += step(note('Esta función no es una composición: es elemental, o una suma, un producto o un cociente. ') +
+          'Aquí no hace falta la regla de la cadena: bastan la tabla y las reglas anteriores.');
       } else {
-        h += step('Tiene ' + key(K.lista.length + (K.lista.length === 1 ? ' capa' : ' capas')) +
-          ' de composici\u00f3n, de fuera hacia dentro:');
+        h += step('Es una composición de ' + key(total + ' capas') + ', de fuera hacia dentro:');
         var filas = K.lista.map(function (c, i) {
-          return [String(i + 1) + '\u00ba', c.d, T(tex(c.nodo))];
+          return [String(i + 1) + 'º', c.d, T(tex(c.nodo))];
         });
-        filas.push([String(K.lista.length + 1) + '\u00ba', 'n\u00facleo', T(tex(K.nucleo))]);
-        h += tbl(['Orden', 'Qu\u00e9 es', 'Expresi\u00f3n en ese nivel'], filas);
+        if (!esX) filas.push([String(K.lista.length + 1) + 'º', 'función interior', T(tex(K.nucleo))]);
+        h += tbl(['Orden', 'Qué es', 'Expresión en ese nivel'], filas);
         h += step(note('Se deriva de fuera hacia dentro, y se van multiplicando todas las derivadas. ') +
-          'Cada capa a\u00f1ade un factor al producto final.');
+          'Cada capa añade un factor al producto final.');
       }
 
       if (F.dtx) {
-        h += step(key('Derivada completa: ') + TD("f'(x)=" + F.dtx));
+        h += destaca(T("f'(x)=" + F.dtx), 'derivada completa');
         var dv3 = F.df(a);
-        h += step('En ' + T('x=' + qt(a)) + ' vale ' + T(nt(dv3, 6)) + '. ' +
-          note('Comprobaci\u00f3n num\u00e9rica: ') + T(nt((F.f(a + 1e-6) - F.f(a - 1e-6)) / 2e-6, 6)) + '.');
+        h += isFinite(F.f(a)) && isFinite(dv3)
+          ? step('En ' + T('x=' + qt(a)) + ' vale ' + T(nt(dv3, 6)) + '. ' +
+            note('Comprobación numérica: ') + T(nt((F.f(a + 1e-6) - F.f(a - 1e-6)) / 2e-6, 6)) + '.')
+          : warnStep('En ' + T('x=' + qt(a)) + ' la función no está definida o no es derivable.');
       } else {
-        h += warnStep('No puedo derivar esta expresi\u00f3n con reglas: ' + (F.derr || ''));
+        h += warnStep('No puedo derivar esta expresión con reglas: ' + (F.derr || ''));
       }
 
-      h += step(key('Consejo de lectura. ') + 'Preg\u00fantate siempre: si tuviera que evaluar esta funci\u00f3n ' +
-        'en ' + T('x=2') + ' con una calculadora, ' + key('¿qu\u00e9 tecla pulsar\u00eda la \u00faltima?') +
+      h += step(key('Consejo de lectura. ') + 'Pregúntate siempre: si tuviera que evaluar esta función ' +
+        'en ' + T('x=2') + ' con una calculadora, ' + key('¿qué tecla pulsaría la última?') +
         ' Esa es la capa externa, y por ella se empieza a derivar.');
       return h;
     });
@@ -970,15 +1069,15 @@
   /* ---------- Applet · Derivacion logaritmica ---------- */
 
   reg('logaritmica', function (node) {
-    var out = shell(node, 'Applet \u00b7 Derivaci\u00f3n logar\u00edtmica', [
+    var out = shell(node, 'Applet · Derivación logarítmica', [
       'Para funciones del tipo ' + T('y=u(x)^{v(x)}') + ', con variable en la base ' + key('y') +
       ' en el exponente. No hay regla directa que merezca memorizarse: se toman logaritmos.',
       'El procedimiento tiene cinco pasos, y el applet los muestra todos con tus funciones.',
       'Empieza con base <code>2x</code> y exponente <code>x+5</code>: es el ejemplo 6.18 de los apuntes.',
-      'Prueba base <code>sin(x)</code> y exponente <code>x^3-2</code>, el ejemplo 6.19.',
+      'Prueba base <code>sen(x)</code> y exponente <code>x^3-2</code>, el ejemplo 6.19.',
       'Prueba base <code>x</code> y exponente <code>x</code>: la famosa ' + T('x^{x}') +
       ', cuya derivada es ' + T('x^{x}\\left(\\ln x+1\\right)') + '.',
-      'La ventaja no es la f\u00f3rmula: es que convierte una potencia complicada en un ' + key('producto') +
+      'La ventaja no es la fórmula: es que convierte una potencia complicada en un ' + key('producto') +
       ', que ya sabes derivar.'
     ].concat(SINTAXIS),
       rowText('u', 'base u(x) =', '2x') +
@@ -995,39 +1094,39 @@
       var DY = simpN(D(Y));
       var corchete = simpN(add(mul(V.dast, fnode('ln', U.ast)), dv(mul(V.ast, U.dast), U.ast)));
 
-      var h = step('Funci\u00f3n: ' + TD('y=\\left(' + U.tx + '\\right)^{' + V.tx + '}'));
+      var h = step('Función: ' + TD('y=\\left(' + U.tx + '\\right)^{' + V.tx + '}'));
       h += step(key('Paso 1. ') + 'Tomamos logaritmos en los dos miembros: ' +
         TD('\\ln y=\\ln\\left(' + U.tx + '\\right)^{' + V.tx + '}'));
       h += step(key('Paso 2. ') + 'Bajamos el exponente con la propiedad ' + T('\\ln u^{v}=v\\ln u') + ': ' +
         TD('\\ln y=\\left(' + V.tx + '\\right)\\cdot\\ln\\left(' + U.tx + '\\right)'));
-      h += step(key('Paso 3. ') + 'Derivamos los dos miembros. A la izquierda act\u00faa la regla de la cadena; ' +
+      h += step(key('Paso 3. ') + 'Derivamos los dos miembros. A la izquierda actúa la regla de la cadena; ' +
         'a la derecha, la del producto: ' +
         TD("\\dfrac{y'}{y}=\\left(" + V.dtx + "\\right)\\ln\\left(" + U.tx + "\\right)+\\left(" +
         V.tx + "\\right)\\cdot\\dfrac{" + U.dtx + "}{" + U.tx + "}"));
       h += step(key('Paso 4. ') + 'Despejamos ' + T("y'") + ' multiplicando por ' + T('y') + ': ' +
-        TD("y'=\\left[" + tex(corchete) + "\\right]\\cdot\\left(" + U.tx + "\\right)^{" + V.tx + "}"));
-      h += step(key('Paso 5. ') + 'Y ya est\u00e1. Resultado ordenado: ' + TD("y'=" + tex(DY)));
+        TD("y'=\\left[" + dtex(corchete) + "\\right]\\cdot\\left(" + U.tx + "\\right)^{" + V.tx + "}"));
+      h += destaca(T("y'=" + dtex(DY)), 'por derivación logarítmica');
 
       var v1 = ev(DY, a), v2 = ev(corchete, a) * ev(Y, a);
       var apr = (ev(Y, a + 1e-6) - ev(Y, a - 1e-6)) / 2e-6;
-      h += tbl(['V\u00eda', 'Valor en ' + T('x=' + qt(a))], [
-        ['Derivaci\u00f3n logar\u00edtmica', key(T(nt(v2, 6)))],
-        ['Derivada simb\u00f3lica directa', key(T(nt(v1, 6)))],
-        ['C\u00e1lculo num\u00e9rico', T(nt(apr, 6))],
+      h += tbl(['Vía', 'Valor en ' + T('x=' + qt(a))], [
+        ['Derivación logarítmica', key(T(nt(v2, 6)))],
+        ['Derivada simbólica directa', key(T(nt(v1, 6)))],
+        ['Cálculo numérico', T(nt(apr, 6))],
         ['¿Coinciden las tres?', isFinite(v1) && isFinite(v2) && isFinite(apr) &&
           Math.abs(v1 - v2) < 1e-5 * (1 + Math.abs(v1)) &&
-          Math.abs(v1 - apr) < 1e-3 * (1 + Math.abs(v1)) ? ok('s\u00ed') : bad('revisa el dominio en ese punto')]
+          Math.abs(v1 - apr) < 1e-3 * (1 + Math.abs(v1)) ? ok('sí') : bad('revisa el dominio en ese punto')]
       ]);
 
       if (U.f(a) <= 0) {
         h += warnStep('En ' + T('x=' + qt(a)) + ' la base vale ' + T(nt(U.f(a), 4)) +
-          ', que no es positiva. El logaritmo no existe ah\u00ed, y por tanto tampoco este procedimiento. ' +
-          'Cambia el punto de evaluaci\u00f3n.');
+          ', que no es positiva. El logaritmo no existe ahí, y por tanto tampoco este procedimiento. ' +
+          'Cambia el punto de evaluación.');
       }
 
-      h += step(note('Cu\u00e1ndo hace falta este m\u00e9todo. ') + 'Solo si hay ' + key('variable en el exponente y en la base') +
-        ' a la vez. Si el exponente es un n\u00famero, usa la regla de la potencia; si la base es un n\u00famero, ' +
-        'la de la exponencial. Este m\u00e9todo es para el caso mixto.');
+      h += step(note('Cuándo hace falta este método. ') + 'Solo si hay ' + key('variable en el exponente y en la base') +
+        ' a la vez. Si el exponente es un número, usa la regla de la potencia; si la base es un número, ' +
+        'la de la exponencial. Este método es para el caso mixto.');
       return h;
     });
   });
@@ -1035,14 +1134,14 @@
   /* ---------- Applet · Producto frente a composicion ---------- */
 
   reg('productovscadena', function (node) {
-    var out = shell(node, 'Applet \u00b7 Producto o composici\u00f3n: no es lo mismo', [
+    var out = shell(node, 'Applet · Producto o composición: no es lo mismo', [
       'Con las mismas dos funciones se pueden formar cosas muy distintas. Este applet las pone lado a lado.',
       'Empieza con <code>cos(x)</code> y <code>ln(x)</code>. El producto es ' + T('\\cos x\\cdot\\ln x') +
-      '; la composici\u00f3n es ' + T('\\cos\\left(\\ln x\\right)') + '. Ni las funciones ni las derivadas se parecen.',
-      'Prueba <code>x^2</code> y <code>sin(x)</code>: producto ' + T('x^{2}\\sin x') +
-      ', composici\u00f3n ' + T('\\sin^{2}x') + ' en un orden y ' + T('\\sin x^{2}') + ' en el otro. Tres cosas distintas.',
-      'Fíjate en la fila de valores num\u00e9ricos: es la prueba m\u00e1s dif\u00edcil de discutir.',
-      'La confusi\u00f3n entre producto y composici\u00f3n es, con diferencia, el error m\u00e1s caro de este tema, ' +
+      '; la composición es ' + T('\\cos\\left(\\ln x\\right)') + '. Ni las funciones ni las derivadas se parecen.',
+      'Prueba <code>x^2</code> y <code>sen(x)</code>: producto ' + T('x^{2}\\sin x') +
+      ', composición ' + T('\\sin^{2}x') + ' en un orden y ' + T('\\sin x^{2}') + ' en el otro. Tres cosas distintas.',
+      'Fíjate en la fila de valores numéricos: es la prueba más difícil de discutir.',
+      'La confusión entre producto y composición es, con diferencia, el error más caro de este tema, ' +
       'porque lleva a aplicar la regla equivocada desde el primer paso.'
     ].concat(SINTAXIS),
       rowText('f', 'f(x) =', 'cos(x)') +
@@ -1053,7 +1152,7 @@
     live(node, out, function () {
       var A = readF(node, 'f', 'cos(x)'), B = readF(node, 'g', 'ln(x)');
       var a = readN(node, 'a', 2);
-      if (!A.dast || !B.dast) return errBox('alguna funci\u00f3n no se puede derivar con reglas.');
+      if (!A.dast || !B.dast) return errBox('alguna función no se puede derivar con reglas.');
 
       var P = simpN(mul(A.ast, B.ast));
       var C1 = simpN(subst(A.ast, B.ast));
@@ -1061,30 +1160,30 @@
       var DP = simpN(D(P)), DC1 = simpN(D(C1)), DC2 = simpN(D(C2));
 
       function fila(nombre, E, DE) {
-        var ve = ev(E, a), vd = ev(DE, a);
-        return [nombre, T(tex(E)), T(tex(DE)),
-          isFinite(ve) ? T(nt(ve, 4)) : bad('\u2014'),
-          isFinite(vd) ? key(T(nt(vd, 4))) : bad('\u2014')];
+        var ve = ev(E, a), vd = isFinite(ve) ? ev(DE, a) : NaN;
+        return [nombre, T(dtex(E)), T(dtex(DE)),
+          isFinite(ve) ? T(nt(ve, 4)) : bad('—'),
+          isFinite(vd) ? key(T(nt(vd, 4))) : bad('—')];
       }
 
       var h = step('Funciones de partida: ' + TD('f(x)=' + A.tx + '\\qquad g(x)=' + B.tx));
-      h += tbl(['Qu\u00e9 construimos', 'Expresi\u00f3n', 'Su derivada',
+      h += tbl(['Qué construimos', 'Expresión', 'Su derivada',
         'Valor en ' + T('x=' + qt(a)), 'Derivada en ' + T('x=' + qt(a))], [
         fila('Producto ' + T('f\\cdot g'), P, DP),
-        fila('Composici\u00f3n ' + T('f\\circ g'), C1, DC1),
-        fila('Composici\u00f3n ' + T('g\\circ f'), C2, DC2)
+        fila('Composición ' + T('f\\circ g'), C1, DC1),
+        fila('Composición ' + T('g\\circ f'), C2, DC2)
       ]);
 
       h += step(key('Regla que se aplica en cada caso. ') +
-        'Producto: ' + T("f'g+fg'") + '. Composici\u00f3n: ' + T("g'(f(x))\\cdot f'(x)") +
+        'Producto: ' + T("f'g+fg'") + '. Composición: ' + T("g'(f(x))\\cdot f'(x)") +
         '. Elegir mal la regla en el primer paso arruina todo el ejercicio.');
-      h += warnStep('Observa tambi\u00e9n que ' + T('f\\circ g') + ' y ' + T('g\\circ f') +
-        ' son distintas entre s\u00ed. ' + key('La composici\u00f3n no es conmutativa') +
+      h += warnStep('Observa también que ' + T('f\\circ g') + ' y ' + T('g\\circ f') +
+        ' son distintas entre sí. ' + key('La composición no es conmutativa') +
         ', al contrario que el producto.');
 
       var sp = 2;
       h += plot({
-        xmin: Math.max(0.05, a - sp), xmax: a + sp,
+        xmin: a - sp, xmax: a + sp,
         curves: [{ f: fnOf(P), color: '#2563eb' }, { f: fnOf(C1), color: '#059669' },
         { f: fnOf(C2), color: '#b45309', dash: '5 4' }],
         caption: 'Azul el producto, verde ' + T('f\\circ g') + ', naranja discontinuo ' + T('g\\circ f') + '.'
@@ -1096,22 +1195,3 @@
   console.info('[derivadas] der-applets-extra.js cargado: 16 applets registrados.');
 })();
 
-(function () {
-  function remontar() {
-    var n = 0;
-    document.querySelectorAll('[data-applet-der]').forEach(function (nodo) {
-      if (nodo.querySelector('.ap-err')) {
-        nodo.removeAttribute('data-der-listo');
-        nodo.innerHTML = '';
-        n++;
-      }
-    });
-    if (n && window.DER && window.DER.boot) window.DER.boot();
-    console.info('[derivadas] remontados: ' + n);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', remontar);
-  } else {
-    remontar();
-  }
-})();

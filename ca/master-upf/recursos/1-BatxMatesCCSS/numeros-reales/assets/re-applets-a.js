@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   var S = window.RE;
-  if (!S) { console.error('reals re-applets.js no carregat'); return; }
+  if (!S) { console.error('[reals] re-applets.js no carregat'); return; }
   var R = S.registry;
   var K = S.K, KD = S.KD, nc = S.nc, kf = S.kf, COL = S.COL;
 
@@ -86,14 +86,14 @@
 
     /* fracción de enteros */
     if ((m = s.match(/^([+-]?\d+)\/(\d+)$/))) {
-      if (Number(m[2]) === 0) throw Error('El denominador de "' + bruto + '» és 0 i això no defineix cap número.');
+      if (Number(m[2]) === 0) throw Error('El denominador de «' + bruto + '» és 0 i això no defineix cap nombre.');
       var f = new S.Frac(Number(m[1]), Number(m[2]));
       var d = S.decimalDeFraccion(Number(m[1]), Number(m[2]));
       if (f.esEntero()) {
         return {
           tex: '\\dfrac{' + m[1] + '}{' + m[2] + '} = ' + f.txt(), val: f.val(),
           conj: f.val() >= 0 ? 'N' : 'Z',
-          razon: 'La fracció se simplifica a un enter, i tot sencer és un racional molt particular.'
+          razon: 'La fracció se simplifica a un enter, i tot enter és un racional molt particular.'
         };
       }
       return {
@@ -132,7 +132,7 @@
     }
 
     /* raíces cuadradas */
-    if ((m = s.match(/^([+-]?)(?:sqrt|raiz|raíz|r)\(?(\d+)\)?$/))) {
+    if ((m = s.match(/^([+-]?)(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+)\)?$/))) {
       var n = Number(m[2]), neg = m[1] === '-' ? -1 : 1;
       var texr = (neg < 0 ? '-' : '') + '\\sqrt{' + n + '}';
       if (S.esCuadradoPerfecto(n)) {
@@ -140,33 +140,33 @@
         return {
           tex: texr + ' = ' + raiz, val: raiz,
           conj: raiz >= 0 ? 'N' : 'Z',
-          razon: 'Cura: $' + n + '$ és un quadrat perfecte, així que l\'arrel és exacta i el número és sencer.'
+          razon: 'Compte: $' + n + '$ és un quadrat perfecte, així que l\'arrel és exacta i el nombre és enter.'
         };
       }
       return {
         tex: texr, val: neg * Math.sqrt(n),
         conj: 'I',
-        razon: 'Com a $' + n + '$ no és un quadrat perfecte, $\\sqrt{' + n + '}$ és irracional.'
+        razon: 'Com que $' + n + '$ no és un quadrat perfecte, $\\sqrt{' + n + '}$ és irracional.'
       };
     }
 
     /* constantes célebres */
     if (s === 'pi' || s === 'π') {
-      return { tex: '\\pi', val: Math.PI, conj: 'I', razon: 'És irracional (i a més transcendent): no és arrel de cap equació polinòmica de coeficients sencers.' };
+      return { tex: '\\pi', val: Math.PI, conj: 'I', razon: 'És irracional (i a més transcendent): no és arrel de cap equació polinòmica de coeficients enters.' };
     }
     if (s === 'e') {
       return { tex: 'e', val: Math.E, conj: 'I', razon: 'És irracional i transcendent; és la base dels logaritmes neperians.' };
     }
-    if (s === 'phi' || s === 'φ' || s === 'aureo' || s === 'áureo') {
-      return { tex: '\\varphi', val: (1 + Math.sqrt(5)) / 2, conj: 'I', razon: 'El nombre d\'or val $\\dfrac{1+\\sqrt{5}}{2}$: és irracional, encara que algebraic, perquè apareix un radical no exacte.' };
+    if (s === 'phi' || s === 'φ' || s === 'aureo' || s === 'auri') {
+      return { tex: '\\varphi', val: (1 + Math.sqrt(5)) / 2, conj: 'I', razon: 'El nombre d’or val $\\dfrac{1+\\sqrt{5}}{2}$: és irracional perquè $\\sqrt{5}$ ho és, tot i que és un nombre algebraic (és arrel de $x^2-x-1=0$).' };
     }
 
-    throw Error('No entenc «' + bruto + '». Escriu sencers (-7), fraccions amb barra (24/36), ' +
+    throw Error('No entenc «' + bruto + '». Escriu enters (-7), fraccions amb barra (24/36), ' +
       'decimals amb coma (0,25), decimals amb punts suspensius (1,272727… o 0,1010010001…) ' +
-      'o les paraules pi, e, phi, sqrt2, raiz(3).');
+      'o les paraules pi, e, phi, sqrt2, arrel(3).');
   }
 
-  var NOMBRE = { N: 'naturales', Z: 'enteros', Q: 'racionales', I: 'irracionales' };
+  var NOMBRE = { N: 'naturals', Z: 'enters', Q: 'racionals', I: 'irracionals' };
   var SIMB = { N: '\\mathbb{N}', Z: '\\mathbb{Z}', Q: '\\mathbb{Q}', I: '\\mathbb{I}' };
 
   /* ==================================================================
@@ -177,20 +177,20 @@
   R.clasifica = function (node) {
     S.shell(node, 'Classifica els nombres reals',
       'Escriu diversos nombres separats per espais i l\'applet diu a quin conjunt pertany cadascun. ' +
-      'Formats admesos: sencers <code>-7</code>, fraccions amb barra <code>24/36</code>, decimals amb coma <code>0,25</code>, ' +
-      'decimals amb punts suspensius <code>1,272727…</code> o <code>0,1010010001...</code> i les paraules <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>raiz(3)</code>. ' +
+      'Formats admesos: enters <code>-7</code>, fraccions amb barra <code>24/36</code>, decimals amb coma <code>0,25</code>, ' +
+      'decimals amb punts suspensius <code>1,272727…</code> o <code>0,1010010001...</code> i les paraules <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>arrel(3)</code>. ' +
       'Exemple d\'entrada: <code>-7 24/36 0,25 sqrt2 pi</code>.',
       [{ id: 'lista', label: 'Nombres', type: 'text', value: '-7 24/36 0,25 sqrt2 pi', ancho: '340px' },
       {
         type: 'presets', list: [
-          { label: '5 0/4 raiz(9) 1,5', apply: function (c) { c.lista.value = '5 0/4 raiz(9) 1,5'; } },
-          { label: '1,272727… y 0,1010010001…', apply: function (c) { c.lista.value = '1,272727… 0,1010010001...'; } },
+          { label: '5 0/4 arrel(9) 1,5', apply: function (c) { c.lista.value = '5 0/4 arrel(9) 1,5'; } },
+          { label: '1,272727… i 0,1010010001…', apply: function (c) { c.lista.value = '1,272727… 0,1010010001...'; } },
           { label: 'pi e phi', apply: function (c) { c.lista.value = 'pi e phi'; } },
-          { label: 'arrels', apply: function (c) { c.lista.value = 'sqrt2 raiz(3) raiz(16) raiz(50)'; } }
+          { label: 'arrels', apply: function (c) { c.lista.value = 'sqrt2 arrel(3) arrel(16) arrel(50)'; } }
         ]
       }],
       function (v) {
-        var partes = String(v.lista).trim().split(/\s+/).filter(Boolean);
+        var partes = String(v.lista).trim().split(/[\s;]+|,(?=\s|$)/).filter(Boolean);
         if (!partes.length) throw Error('Escriu com a mínim un nombre. Exemple: -7 24/36 0,25 sqrt2 pi');
         if (partes.length > 8) throw Error('Com a màxim 8 nombres, perquè la taula i la figura es llegeixin bé.');
 
@@ -220,13 +220,13 @@
           fig = S.rectaReal({
             min: lo - marg, max: hi + marg, W: 1000, H: 250, paso: (hi - lo + 2 * marg) / 10, dec: 2,
             puntos: puntos, titulo: 'Tots ells són nombres reals: ocupen un punt de la recta',
-            cap: 'Els racionals apareixen en blau i els irracionals en morat, però en la recta real no hi ha cap diferència visible entre ells: els dos tipus de nombre omplen la recta sense deixar buits.'
+            cap: 'Els racionals apareixen en blau i els irracionals en lila, però a la recta real no hi ha cap diferència visible entre ells: entre tots dos omplen la recta sense deixar forats.'
           });
         }
 
-        return S.tabla(['Número', 'Conjunt mínim', 'Cadena d\'inclusions', 'Valor aproximat', 'Per què'], filas) +
+        return S.tabla(['Nombre', 'Conjunt mínim', 'Cadena d\'inclusions', 'Valor aproximat', 'Per què'], filas) +
           S.kvs(['Naturals: <b>' + cuenta.N + '</b>', 'Enters no naturals: <b>' + cuenta.Z + '</b>',
-            'Racionals no sencers: <b>' + cuenta.Q + '</b>', 'Irracionals: <b>' + cuenta.I + '</b>']) +
+            'Racionals no enters: <b>' + cuenta.Q + '</b>', 'Irracionals: <b>' + cuenta.I + '</b>']) +
           fig +
           '<div class="mx-info">Recorda la cadena $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$ i que $\\mathbb{I} = \\mathbb{R} - \\mathbb{Q}$. ' +
           'Un nombre irracional mai no és racional, però sí que és real.</div>';
@@ -236,14 +236,14 @@
   /* ---------------- 1.2 fracDecimal ------------------------------- */
   R.fracDecimal = function (node) {
     S.shell(node, 'De fracció a decimal',
-      'Escriu el numerador i el denominador i l\'applet fa la divisió sencera pas a pas, detecta el període i classifica l\'expressió decimal. ' +
-      'Format d\'entrada: dos nombres sencers, un a cada casella. Exemple: numerador <code>7</code> i denominador <code>12</code> donen $0{,}58\\overline{3}$.',
+      'Escriu el numerador i el denominador i l\'applet fa la divisió entera pas a pas, detecta el període i classifica l\'expressió decimal. ' +
+      'Format d\'entrada: dos nombres enters, un a cada casella. Exemple: numerador <code>7</code> i denominador <code>12</code> donen $0{,}58\\overline{3}$.',
       [{ id: 'a', label: 'Numerador', type: 'number', value: 7, min: -9999, max: 9999 },
       { id: 'b', label: 'Denominador', type: 'number', value: 12, min: 1, max: 9999 },
       { id: 'ver', label: 'Mostra la divisió llarga', type: 'check', value: true },
       {
         type: 'presets', list: [
-          { label: '3/8 exacto', title: 'Denominador amb només factors 2', apply: function (c) { c.a.value = 3; c.b.value = 8; } },
+          { label: '3/8 exacte', title: 'Denominador amb només factors 2', apply: function (c) { c.a.value = 3; c.b.value = 8; } },
           { label: '1/7 periòdic pur', apply: function (c) { c.a.value = 1; c.b.value = 7; } },
           { label: '7/12 periòdic mixt', apply: function (c) { c.a.value = 7; c.b.value = 12; } },
           { label: '1/11', apply: function (c) { c.a.value = 1; c.b.value = 11; } },
@@ -285,23 +285,25 @@
         h += S.paso(2, 'Es factoritza el denominador: $' + den + ' = ' + (fac.length ? S.factorizaTex(den) : '1') + '$.');
         h += S.paso(3, soloDosCinco
           ? 'Només apareixen els factors $2$ i $5$, els mateixos que formen $10$. Per això la divisió acaba: l\'expressió decimal és <b>exacta</b>.'
-          : 'Apareix el factor primer ' + otros.join(' i ') + ', que no divideix cap potència de $10$. Per això la divisió mai acaba: l\'expressió decimal és <b>periòdica</b>.',
+          : 'Apareix el factor primer ' + otros.join(' i ') + ', que no divideix cap potència de $10$. Per això la divisió mai no acaba: l\'expressió decimal és <b>periòdica</b>.',
           'ap-paso-clave');
         if (d.per) {
+          var expr = '$' + S.decimalTex(d) + '$.';
+          if (d.per.length > 12) expr = '<span class="re-largo">' + expr + '</span>';
           h += S.paso(4, d.tipo === 'puro'
-            ? 'El període comença just darrere de la coma, així que és <b>periòdic pur</b>: $' + S.decimalTex(d) + '$.'
-            : 'Davant del període queden les xifres $' + d.antip + '$ (el <b>anteperíode</b>), així que és <b>periòdic mixt</b>: $' + S.decimalTex(d) + '$.');
-          h += S.paso(5, 'El període té com a màxim $' + (den - 1) + '$ xifres: les restes possibles en dividir entre $' + den +
-            '$ són $1, 2, \\ldots, ' + (den - 1) + '$, i quan es repeteix una resta es repeteix tot el bloc de xifres.');
+            ? 'El període comença just darrere de la coma, així que és <b>periòdic pur</b>: ' + expr
+            : 'Davant del període queden les xifres $' + d.antip + '$ (l\'<b>anteperíode</b>), així que és <b>periòdic mixt</b>: ' + expr);
+          h += S.paso(5, 'El període té com a màxim $' + (den - 1) + '$ xifres: els residus possibles en dividir entre $' + den +
+            '$ són $1, 2, \\ldots, ' + (den - 1) + '$, i quan es repeteix un residu es repeteix tot el bloc de xifres.');
         }
 
         if (v.ver && d.pasos.length) {
           var filas = d.pasos.slice(0, 14).map(function (p, i) {
             return { celdas: [String(i + 1), K(String(p.resto)), K(p.resto + ' \\cdot 10 = ' + p.num), K(String(p.cifra)), K(String(p.nuevo))] };
           });
-          h += '<div class="mx-info">Divisió llarga: en cada fila s\'afegeix un zero a la resta, es divideix entre ' + den +
-            ' i la resta nova passa a la fila següent. Quan una resta es repeteix, es repeteix el període.</div>';
-          h += S.tabla(['Pas', 'Resta', 'Es baixa un zero', 'Xifra decimal', 'Resta nova'], filas);
+          h += '<div class="mx-info">Divisió llarga: en cada fila s\'afegeix un zero al residu, es divideix entre ' + den +
+            ' i el residu nou passa a la fila següent. Quan un residu es repeteix, es repeteix el període.</div>';
+          h += S.tabla(['Pas', 'Residu', 'Es baixa un zero', 'Xifra decimal', 'Residu nou'], filas);
           if (d.pasos.length > 14) h += '<div class="mx-info">Es mostren les 14 primeres files de ' + d.pasos.length + '.</div>';
         }
         return h;
@@ -312,16 +314,16 @@
   R.generatriz = function (node) {
     S.shell(node, 'Fracció generatriu',
       'Descompó l\'expressió decimal en tres trossos i l\'applet reconstrueix la fracció amb la regla general. ' +
-      'Format d\'entrada: la <b>part sencera</b> és un nombre; el <b>anteperíode</b> i el <b>període</b> són tires de xifres (deixa\'ls buits si no n\'hi ha). ' +
-      'Exemple: per a $2{,}58\\overline{3}$ escriviu una part sencera <code>2</code>, anteperiodo <code>58</code> i període <code>3</code>.',
+      'Format d\'entrada: la <b>part entera</b> és un nombre; l\'<b>anteperíode</b> i el <b>període</b> són tires de xifres (deixa-les buides si no n\'hi ha). ' +
+      'Exemple: per a $2{,}58\\overline{3}$ escriu part entera <code>2</code>, anteperíode <code>58</code> i període <code>3</code>.',
       [{ id: 'sg', label: 'Signe', type: 'select', value: '1', options: [{ value: '1', label: '+' }, { value: '-1', label: '−' }] },
-      { id: 'ent', label: 'Part sencera', type: 'number', value: 2, min: 0, max: 99999 },
-      { id: 'ant', label: 'Anteperiodo', type: 'text', value: '58', place: 'xifres o buit', ancho: '130px' },
+      { id: 'ent', label: 'Part entera', type: 'number', value: 2, min: 0, max: 99999 },
+      { id: 'ant', label: 'Anteperíode', type: 'text', value: '58', place: 'xifres o buit', ancho: '130px' },
       { id: 'per', label: 'Període', type: 'text', value: '3', place: 'xifres o buit', ancho: '130px' },
       {
         type: 'presets', list: [
           { label: '0,4747…', apply: function (c) { c.sg.value = '1'; c.ent.value = 0; c.ant.value = ''; c.per.value = '47'; } },
-          { label: '8,35 exacto', apply: function (c) { c.sg.value = '1'; c.ent.value = 8; c.ant.value = '35'; c.per.value = ''; } },
+          { label: '8,35 exacte', apply: function (c) { c.sg.value = '1'; c.ent.value = 8; c.ant.value = '35'; c.per.value = ''; } },
           { label: '9,464646…', apply: function (c) { c.sg.value = '1'; c.ent.value = 9; c.ant.value = ''; c.per.value = '46'; } },
           { label: '0,999…', title: 'El resultat sorprèn', apply: function (c) { c.sg.value = '1'; c.ent.value = 0; c.ant.value = ''; c.per.value = '9'; } },
           { label: '3,267123123…', apply: function (c) { c.sg.value = '1'; c.ent.value = 3; c.ant.value = '267'; c.per.value = '123'; } },
@@ -330,12 +332,12 @@
       }],
       function (v) {
         var sg = Number(v.sg) < 0 ? -1 : 1;
-        var ent = S.entero(v.ent, 0, 999999, 'La part sencera');
+        var ent = S.entero(v.ent, 0, 999999, 'La part entera');
         var ant = String(v.ant || '').replace(/\s/g, '');
         var per = String(v.per || '').replace(/\s/g, '');
         if (!/^\d*$/.test(ant)) throw Error('L\'anteperíode només pot contenir xifres del 0 al 9, sense coma ni signes. Exemple: 58');
         if (!/^\d*$/.test(per)) throw Error('El període només pot contenir xifres del 0 al 9, sense coma ni signes. Exemple: 3');
-        if (ant.length + per.length > 9) throw Error('Usa com a màxim 9 xifres entre l\'avantperiode i el període.');
+        if (ant.length + per.length > 9) throw Error('Usa com a màxim 9 xifres entre l\'anteperíode i el període.');
 
         var h, sig = sg < 0 ? '-' : '';
         var texNum = sig + ent + (ant || per ? '{,}' + ant + (per ? '\\overline{' + per + '}' : '') : '');
@@ -346,12 +348,12 @@
           /* decimal exacto: se multiplica por la potencia de 10 justa */
           if (!ant) {
             var fe = new S.Frac(sg * ent, 1);
-            return h + S.paso(1, 'No hi ha part decimal: el nombre ja és sencer, $' + fe.tex(true) + '$.') +
-              '<div class="mx-info">Tot sencer és racional: s\'escriu amb denominador $1$.</div>';
+            return h + S.paso(1, 'No hi ha part decimal: el nombre ja és enter, $' + fe.tex(true) + '$.') +
+              '<div class="mx-info">Tot enter és racional: s\'escriu amb denominador $1$.</div>';
           }
           var p10 = Math.pow(10, ant.length);
           var fx = new S.Frac(Number(sig + String(ent) + ant), p10);
-          h += S.paso(1, 'S\'anomena $x = ' + texNum + '$. Com hi ha $' + ant.length + '$ xifres decimals, es multiplica per $10^{' + ant.length + '} = ' + p10 + '$:');
+          h += S.paso(1, 'Anomenem $x = ' + texNum + '$. Com que hi ha $' + ant.length + '$ xifres decimals, es multiplica per $10^{' + ant.length + '} = ' + p10 + '$:');
           h += S.paso(2, '$' + p10 + 'x = ' + sig + ent + ant + '$, d\'on $x = \\dfrac{' + sig + ent + ant + '}{' + p10 + '}$.');
           h += S.paso(3, 'Se simplifica dividint pel màxim comú divisor: ' +
             '$\\text{m.c.d.}(' + Math.abs(Number(String(ent) + ant)) + ', ' + p10 + ') = ' + S.mcd(Number(String(ent) + ant), p10) + '$.', 'ap-paso-clave');
@@ -364,16 +366,16 @@
         var nueves = '9'.repeat(per.length), ceros = '0'.repeat(ant.length);
         var k1 = ant.length + per.length, k2 = ant.length;
 
-        h += S.paso(1, 'S\'anomena $x = ' + texNum + '$ i es busca multiplicar per dues potències de $10$ que deixin <b>la mateixa cua decimal</b>.');
+        h += S.paso(1, 'Anomenem $x = ' + texNum + '$ i es busca multiplicar per dues potències de $10$ que deixin <b>la mateixa cua decimal</b>.');
         h += S.paso(2, 'Multiplicant per $10^{' + k1 + '}$ el període queda just darrere de la coma: $10^{' + k1 + '}x = ' +
           sig + g.todo + '{,}\\overline{' + per + '}$.');
         h += S.paso(3, ant.length
-          ? 'Multiplicant per $10^{' + k2 + '}$ es deixen fos només les xifres de l\'anteperiodo: $10^{' + k2 + '}x = ' + sig + g.sin + '{,}\\overline{' + per + '}$.'
+          ? 'Multiplicant per $10^{' + k2 + '}$ es deixen fora de la part decimal només les xifres de l\'anteperíode: $10^{' + k2 + '}x = ' + sig + g.sin + '{,}\\overline{' + per + '}$.'
           : 'Multiplicant per $10^{0} = 1$ es deixa el nombre tal qual: $x = ' + sig + g.sin + '{,}\\overline{' + per + '}$.');
         h += S.paso(4, 'En restar, les infinites xifres decimals es cancel·len perquè són idèntiques:', 'ap-paso-clave');
         h += KD('(10^{' + k1 + '} - 10^{' + k2 + '})\\,x = ' + sig + g.todo + ' - ' + (sg < 0 ? '(' + sig + g.sin + ')' : g.sin) +
           ' = ' + sig + g.num);
-        h += S.paso(5, 'I com $10^{' + k1 + '} - 10^{' + k2 + '} = ' + nueves + ceros + '$, queda directament la <b>fracció generatriu</b>:');
+        h += S.paso(5, 'I com que $10^{' + k1 + '} - 10^{' + k2 + '} = ' + nueves + ceros + '$, queda directament la <b>fracció generatriu</b>:');
         h += KD('x = \\dfrac{' + sig + g.todo + ' - ' + g.sin + '}{' + nueves + ceros + '} = \\dfrac{' + sig + g.num + '}{' + g.den + '} = ' + g.frac.tex());
         h += S.paso(6, 'Comprovació: en dividir de nou es recupera l\'expressió decimal de partida.');
 
@@ -383,32 +385,39 @@
         var esperado = sg * (ent + Number('0.' + ant + per + per + per + per));
         var iguales = Math.abs(g.frac.val() - esperado) < 1e-5;
         h += S.resultado(K(g.frac.tex()), 'fracció generatriu irreductible') +
-          S.kvs(['Volta al decimal: $' + S.decimalTex(comp) + '$',
+          S.kvs(['Tornada al decimal: $' + S.decimalTex(comp) + '$',
             'Valor: <b>' + nc(g.frac.val(), 8) + '</b>',
-            iguales ? S.badge('coincide', 'si') : S.badge('revisa les xifres', 'avi')]);
-        h += '<div class="mx-info">Regla general: <b>numerador</b> = (totes les xifres fins a acabar el periodo) − (les xifres fins a acabar l\'avantperiode); ' +
-          '<b>denominador</b> = tantos $9$ com a xifres té el període, seguits de punts $0$ com a xifres té l\'anteperiodo.</div>';
-        if (per === '9' && !ant) h += '<div class="mx-info">Prova amb $0{,}\\overline{9}$: la fracció dóna exactament $1$. No és un error ni una aproximació: ' +
-          'les dues expressions decimals nomenen el mateix punt de la recta.</div>';
+            iguales ? S.badge('coincideix', 'si') : S.badge('revisa les xifres', 'avi')]);
+        h += '<div class="mx-info">Regla general: <b>numerador</b> = (totes les xifres fins a acabar el període) − (les xifres fins a acabar l\'anteperíode); ' +
+          '<b>denominador</b> = tants $9$ com xifres té el període, seguits de tants $0$ com xifres té l\'anteperíode.</div>';
+        if (per === '9' && !ant) h += '<div class="mx-info">Prova amb $0{,}\\overline{9}$: la fracció dona exactament $1$. No és un error ni una aproximació: ' +
+          'les dues expressions decimals designen el mateix punt de la recta.</div>';
         return h;
       });
   };
 
+  /* « = valor» si el decimal es exacto, « ≈ valor» si está redondeado */
+  function igual(x, tex, d) {
+    var exacto = Math.abs(Number(x.toFixed(d)) - x) < 1e-12 && !/sqrt|pi|varphi|^-?e(\b|\})/.test(tex);
+    if (exacto && tex.replace('{,}', '.') === String(x)) return '';
+    return (exacto ? ' = ' : ' \\approx ') + kf(x, d);
+  }
+
   /* ---------------- 1.4 densidad ---------------------------------- */
   R.densidad = function (node) {
     S.shell(node, 'Densitat dels racionals',
-      'Tria dos números i l\'applet fabrica quants nombres vulguis entre ells, primer amb el punt mitjà i després amb la mitjana aritmètica repetida. ' +
+      'Tria dos nombres i l\'applet fabrica quants nombres vulguis entre ells, primer amb el punt mitjà i després amb la mitjana aritmètica repetida. ' +
       'Format d\'entrada: a cada casella, un enter, un decimal amb coma o una fracció amb barra. També valen <code>pi</code>, <code>e</code>, <code>sqrt2</code>. ' +
       'Exemple: <code>1/3</code> i <code>2/5</code>.',
-      [{ id: 'a', label: 'Primer número', type: 'text', value: '1/3', ancho: '150px' },
-      { id: 'b', label: 'Segon número', type: 'text', value: '2/5', ancho: '150px' },
+      [{ id: 'a', label: 'Primer nombre', type: 'text', value: '1/3', ancho: '150px' },
+      { id: 'b', label: 'Segon nombre', type: 'text', value: '2/5', ancho: '150px' },
       { id: 'n', label: 'Quants intermedis', type: 'range', value: 4, min: 1, max: 7 },
       {
         type: 'presets', list: [
-          { label: '0 y 1', apply: function (c) { c.a.value = '0'; c.b.value = '1'; } },
+          { label: '0 i 1', apply: function (c) { c.a.value = '0'; c.b.value = '1'; } },
           { label: '1,41 i sqrt2', apply: function (c) { c.a.value = '1,41'; c.b.value = 'sqrt2'; } },
           { label: '3,14 i pi', apply: function (c) { c.a.value = '3,14'; c.b.value = 'pi'; } },
-          { label: '7/10 y 71/100', apply: function (c) { c.a.value = '7/10'; c.b.value = '71/100'; } }
+          { label: '7/10 i 71/100', apply: function (c) { c.a.value = '7/10'; c.b.value = '71/100'; } }
         ]
       }],
       function (v) {
@@ -426,7 +435,7 @@
         }
 
         var filas = lista.map(function (m, i) {
-          return [String(i + 1), K(kf(m, 10)), K(kf(m - a, 10)), i === 0 ? 'punt mitjà dels dos extrems' : 'punt mitjà entre el número anterior i l\'extrem esquerre'];
+          return [String(i + 1), K(kf(m, 10)), K(kf(m - a, 10)), i === 0 ? 'punt mitjà dels dos extrems' : 'punt mitjà entre el nombre anterior i l\'extrem esquerre'];
         });
 
         var puntos = [{ x: a, tex: 'a', col: COL.azulOsc }, { x: b, tex: 'b', col: COL.azulOsc }];
@@ -437,7 +446,7 @@
           paso: (b - a) * 1.5 / 10, dec: Math.max(2, Math.min(8, Math.ceil(-Math.log10(b - a)) + 3)),
           tramos: [{ a: a, b: b, col: 'rgba(25,118,210,.18)', alto: 22 }],
           puntos: puntos,
-          titulo: 'Entre dos nombres reals diferents caben infinits números',
+          titulo: 'Entre dos nombres reals diferents hi caben infinits nombres',
           cap: 'Cada punt vermell és la mitjana aritmètica de l\'anterior amb l\'extrem esquerre. El procés no acaba mai: per això es diu que $\\mathbb{Q}$ i $\\mathbb{R}$ són <b>densos</b>.'
         });
 
@@ -447,18 +456,22 @@
           var cand = Math.ceil(a * d + 1) / d;
           if (cand > a && cand < b) { rac = new S.Frac(Math.ceil(a * d + 1), d); den = d; }
         }
-        var irr = a + (b - a) / Math.SQRT2;
+        /* racional + √2/10^k: siempre irracional y dentro del intervalo */
+        var k = 1;
+        while (rac && rac.val() + Math.SQRT2 / Math.pow(10, k) >= b && k < 12) k++;
+        var irr = rac ? rac.val() + Math.SQRT2 / Math.pow(10, k) : null;
 
-        return S.resultado(K(kf((a + b) / 2, 10)), 'punt mitjà $\\dfrac{a+b}{2}$ de $' + A.tex + '$ y $' + B.tex + '$') +
-          S.kvs(['$a = ' + A.tex + ' \\approx ' + kf(a, 8) + '$', '$b = ' + B.tex + ' \\approx ' + kf(b, 8) + '$',
+        return S.resultado(K(kf((a + b) / 2, 10)), 'punt mitjà $\\dfrac{a+b}{2}$ de $' + A.tex + '$ i $' + B.tex + '$') +
+          S.kvs(['$a = ' + A.tex + igual(a, A.tex, 8) + '$', '$b = ' + B.tex + igual(b, B.tex, 8) + '$',
             'Distància: $b - a \\approx ' + kf(b - a, 10) + '$']) +
-          S.tabla(['Pas', 'Número intermedi', 'Distància a la vora esquerra', 'Com s\'ha obtingut'], filas) +
+          S.tabla(['Pas', 'Nombre intermedi', 'Distància a l\'extrem esquerre', 'Com s\'ha obtingut'], filas) +
           fig +
-          S.paso(1, 'Si $a < b$, la mitjana compleix sempre $a < \\dfrac{a+b}{2} < b$: només cal sumar $a$ i $b$ a les dues parts de la desigualtat i dividir entre 2.', 'ap-paso-clave') +
-          S.paso(2, 'El procés es pot repetir sobre qualsevol dels dos trossos, de manera que <b>no hi ha dos nombres reals enganxats</b>: entre dues qualssevol hi ha infinits.') +
-          S.paso(3, (rac ? 'Un racional de l\'interval: $' + rac.tex(true) + ' \\approx ' + kf(rac.val(), 8) + '$. ' : '') +
-            'Un irracional de l\'interval: $a + \\dfrac{b-a}{\\sqrt{2}} \\approx ' + kf(irr, 10) + '$, perquè en sumar a un racional un irracional petit el resultat continua sent irracional.') +
-          '<div class="mx-info">Conseqüència important: no existeix «el número següent» a $\\dfrac{1}{2}$ a $\\mathbb{Q}$ ni a $\\mathbb{R}$. A $\\mathbb{Z}$ sí, és el $\\ldots$ bo, el següent de $3$ és $4$; a $\\mathbb{R}$ la pregunta no té resposta.</div>';
+          S.paso(1, 'Si $a < b$, la mitjana compleix sempre $a < \\dfrac{a+b}{2} < b$: si sumem $a$ als dos membres de $a<b$ i dividim entre 2 surt $a < \\dfrac{a+b}{2}$; si hi sumem $b$, surt $\\dfrac{a+b}{2} < b$.', 'ap-paso-clave') +
+          S.paso(2, 'El procés es pot repetir sobre qualsevol dels dos trossos, de manera que <b>no hi ha dos nombres reals enganxats</b>: entre dos qualssevol n\'hi ha infinits.') +
+          S.paso(3, rac
+            ? 'Un racional de l\'interval: $' + rac.tex(true) + igual(rac.val(), '', 10) + '$. Un irracional de l’interval: $' + rac.tex(true) + ' + \\dfrac{\\sqrt{2}}{10^{' + k + '}} \\approx ' + kf(irr, 10) + '$, perquè la suma d’un racional i un irracional sempre és irracional.'
+            : 'L’interval és tan estret que l’applet no busca exemples concrets, però continuen existint.') +
+          '<div class="mx-info">Conseqüència important: no existeix «el nombre següent» a $\\dfrac{1}{2}$. A $\\mathbb{Z}$ sí que n’hi ha (després del $3$ ve el $4$), però a $\\mathbb{Q}$ i a $\\mathbb{R}$ la pregunta no té resposta.</div>';
       });
   };
 
@@ -492,17 +505,17 @@
   var TEXTOREGLA = {
     naturales: 'darrere de la coma s\'escriuen tots els nombres naturals seguits',
     pares: 'darrere de la coma s\'escriuen tots els nombres parells seguits',
-    impares: 'darrere de la coma s\'escriuen tots els nombres imparells seguits',
+    impares: 'darrere de la coma s\'escriuen tots els nombres senars seguits',
     unos: 'darrere de la coma va un 1, després un 1 amb un zero, després un 1 amb dos zeros…',
     cuadrados: 'darrere de la coma s\'escriuen els quadrats 1, 4, 9, 16, 25…'
   };
 
   /* ---------------- 2.1 irracionales ------------------------------ */
   R.irracionales = function (node) {
-    S.shell(node, 'Fabrica els nombres irracionals',
+    S.shell(node, 'Fabrica nombres irracionals',
       'Tria un mètode i l\'applet construeix un nombre irracional i explica per què ho és. ' +
       'Format d\'entrada: el <b>nombre racional</b> s\'escriu com a enter, decimal amb coma o fracció amb barra (<code>3</code>, <code>-1,5</code>, <code>7/4</code>); ' +
-      'el <b>radicant</b> és un nombre natural. Exemple: mètode «suma», racional <code>1</code> i base <code>√5</code> donen $1+\\sqrt{5}$.',
+      'el <b>radicand</b> és un nombre natural. Exemple: mètode «suma», racional <code>1</code> i base <code>√5</code> donen $1+\\sqrt{5}$.',
       [{
         id: 'modo', label: 'Mètode', type: 'select', value: 'suma', options: [
           { value: 'suma', label: 'racional + irracional' },
@@ -512,15 +525,15 @@
       },
       { id: 'a', label: 'Nombre racional', type: 'text', value: '1', ancho: '120px' },
       {
-        id: 'base', label: 'Irracional de la partida', type: 'select', value: 'sqrt5',
+        id: 'base', label: 'Irracional de partida', type: 'select', value: 'sqrt5',
         options: BASES.map(function (b) { return { value: b.value, label: b.label }; })
       },
-      { id: 'n', label: 'Radicant', type: 'number', value: 50, min: 2, max: 9999 },
+      { id: 'n', label: 'Radicand', type: 'number', value: 50, min: 2, max: 9999 },
       {
         id: 'regla', label: 'Regla', type: 'select', value: 'naturales', options: [
           { value: 'naturales', label: 'tots els naturals' },
           { value: 'pares', label: 'tots els parells' },
-          { value: 'impares', label: 'tots els imparells' },
+          { value: 'impares', label: 'tots els senars' },
           { value: 'unos', label: 'uns separats per zeros' },
           { value: 'cuadrados', label: 'quadrats perfectes' }]
       },
@@ -537,7 +550,7 @@
       function (v) {
         var h = '';
         if (v.modo === 'raiz') {
-          var n = S.entero(v.n, 2, 999999, 'S\'està radicant');
+          var n = S.entero(v.n, 2, 999999, 'El radicand');
           var perf = S.esCuadradoPerfecto(n);
           h += S.resultado(K('\\sqrt{' + n + '}'), perf ? 'arrel exacta: és un nombre enter' : 'arrel no exacta: nombre irracional');
           h += S.kvs(['Valor aproximat: <b>' + nc(Math.sqrt(n), 10) + '</b>',
@@ -545,11 +558,11 @@
           perf ? S.badge('racional', 'no') : S.badge('irracional', 'si')]);
           if (perf) {
             h += S.paso(1, 'En factoritzar, <b>tots</b> els exponents són parells, de manera que l\'arrel és exacta: $\\sqrt{' + n + '} = ' + Math.round(Math.sqrt(n)) + '$, un nombre enter.', 'ap-paso-avi');
-            h += '<div class="mx-info">Error freqüent: dóna per irracional qualsevol nombre amb el símbol d\'arrel. $\\sqrt{49}$, $\\sqrt{0{,}25}$ o $\\sqrt{\\dfrac{9}{16}}$ són racionals.</div>';
+            h += '<div class="mx-info">Error freqüent: donar per irracional qualsevol nombre amb el símbol d\'arrel. $\\sqrt{49}$, $\\sqrt{0{,}25}$ o $\\sqrt{\\dfrac{9}{16}}$ són racionals.</div>';
           } else {
             var impar = S.factoriza(n).filter(function (p) { return p[1] % 2 === 1; });
-            h += S.paso(1, 'Es factoritza el radicant: $' + n + ' = ' + S.factorizaTex(n) + '$.');
-            h += S.paso(2, 'El cosí $' + impar[0][0] + '$ apareix amb exponent <b>imparell</b> ($' + impar[0][1] +
+            h += S.paso(1, 'Es factoritza el radicand: $' + n + ' = ' + S.factorizaTex(n) + '$.');
+            h += S.paso(2, 'El primer $' + impar[0][0] + '$ apareix amb exponent <b>senar</b> ($' + impar[0][1] +
               '$), així que no es pot repartir en dues meitats iguals: l\'arrel no és exacta.', 'ap-paso-clave');
             h += S.paso(3, 'Regla general: si $n$ és un nombre natural que <b>no</b> és quadrat perfecte, llavors $\\sqrt{n}$ és irracional.');
             var sr = S.simplificaRadical(n, 2, 1);
@@ -566,11 +579,11 @@
           h += S.paso(1, 'Regla usada: ' + TEXTOREGLA[v.regla] + '.');
           h += S.paso(2, 'Les xifres segueixen per sempre i <b>mai</b> es repeteix un bloc fix, perquè els nombres que es van escrivint són cada vegada més llargs.', 'ap-paso-clave');
           h += S.paso(3, 'En no haver-hi període, el nombre no pot escriure\'s com a fracció: és irracional.');
-          h += S.tabla(['Regla', 'Número', 'Primeres xifres'],
+          h += S.tabla(['Regla', 'Nombre', 'Primeres xifres'],
             Object.keys(TEXTOREGLA).map(function (k2) {
               return [k2, K('0{,}' + cifrasRegla(k2, 18) + '\\ldots'), TEXTOREGLA[k2]];
             }));
-          h += '<div class="mx-info">Amb aquest mètode es construeixen tants irracionals com es vulgui: basta inventar una regla que no acabi repetint-se.</div>';
+          h += '<div class="mx-info">Amb aquest mètode es construeixen tants irracionals com es vulgui: n\'hi ha prou amb inventar una regla que no acabi repetint-se.</div>';
           return h;
         }
 
@@ -586,22 +599,22 @@
         h += S.kvs(['Racional: $' + A.tex + '$', 'Irracional: $' + b.tex + ' \\approx ' + kf(b.val, 10) + '$',
         cero ? S.badge('racional', 'no') : S.badge('irracional', 'si')]);
         if (cero) {
-          h += S.paso(1, 'Cura amb el cas $0 \\cdot ' + b.tex + ' = 0$: el $0$ és racional. La regla del producte exigeix que el racional sigui <b>diferent de zero</b>.', 'ap-paso-avi');
+          h += S.paso(1, 'Compte amb el cas $0 \\cdot ' + b.tex + ' = 0$: el $0$ és racional. La regla del producte exigeix que el racional sigui <b>diferent de zero</b>.', 'ap-paso-avi');
           return h;
         }
-        h += S.paso(1, 'Suposem el contrari: que $' + texop + '$ fora racional, diguem igual a un número $r \\in \\mathbb{Q}$.');
+        h += S.paso(1, 'Suposem el contrari: que $' + texop + '$ fos racional, diguem-ne igual a un nombre $r \\in \\mathbb{Q}$.');
         h += S.paso(2, suma
           ? 'Llavors $' + b.tex + ' = r - ' + A.tex + '$, i la resta de dos racionals és racional.'
           : 'Llavors $' + b.tex + ' = \\dfrac{r}{' + A.tex + '}$, i el quocient de dos racionals (amb denominador no nul) és racional.');
         h += S.paso(3, 'Però $' + b.tex + '$ és irracional: contradicció. Per tant $' + texop + '$ <b>no</b> és racional.', 'ap-paso-clave');
-        h += S.paso(4, 'Regles de formació que s\'utilitzen constantment: si $a \\in \\mathbb{Q}$ i $b \\in \\mathbb{I}$, llavors $a + b \\in \\mathbb{I}$, $a - b \\in \\mathbb{I}$, ' +
+        h += S.paso(4, 'Regles de formació que es fan servir constantment: si $a \\in \\mathbb{Q}$ i $b \\in \\mathbb{I}$, llavors $a + b \\in \\mathbb{I}$, $a - b \\in \\mathbb{I}$, ' +
           'i si a més $a \\neq 0$, també $a \\cdot b \\in \\mathbb{I}$ i $\\dfrac{b}{a} \\in \\mathbb{I}$.');
         h += S.tabla(['Operació', 'Resultat', 'Exemple'],
           [['racional + irracional', S.badge('sempre irracional', 'si'), K('2 + \\sqrt{3}')],
           ['racional (no nul) · irracional', S.badge('sempre irracional', 'si'), K('3\\sqrt{5}')],
-          ['irracional + irracional', S.badge('pot ser qualsevol', 'avi'), K('\\sqrt{2} + (-\\sqrt{2}) = 0')],
-          ['irracional · irracional', S.badge('pot ser qualsevol', 'avi'), K('\\sqrt{2} \\cdot \\sqrt{2} = 2')],
-          ['irracional al quadrat', S.badge('pot ser qualsevol', 'avi'), K('(\\sqrt[4]{2})^{2} = \\sqrt{2}')]]);
+          ['irracional + irracional', S.badge('pot ser qualsevol cosa', 'avi'), K('\\sqrt{2} + (-\\sqrt{2}) = 0')],
+          ['irracional · irracional', S.badge('pot ser qualsevol cosa', 'avi'), K('\\sqrt{2} \\cdot \\sqrt{2} = 2')],
+          ['irracional al quadrat', S.badge('pot ser qualsevol cosa', 'avi'), K('(\\sqrt[4]{2})^{2} = \\sqrt{2}')]]);
         h += '<div class="mx-info">Fixa\'t en l\'asimetria: barrejar un racional amb un irracional sempre dóna irracional, però barrejar dos irracionals no garanteix res.</div>';
         return h;
       });
@@ -609,11 +622,11 @@
 
   /* ---------------- 2.2 raizDos ----------------------------------- */
   R.raizDos = function (node) {
-    S.shell(node, 'La irracionalitat de l\'arrel de 2',
+    S.shell(node, 'La irracionalitat de l\'arrel quadrada de 2',
       'L\'applet reconstrueix la demostració per reducció a l\'absurd i et deixa intentar trobar una fracció que doni l\'arrel exacta. ' +
-      'Format d\'entrada: el <b>radiant</b> és un nombre natural més gran que 1 i el <b>denominador de prova</b> és un natural. ' +
-      'Exemple: radicant <code>2</code> i denominador <code>70</code> donen la fracció $99/70$, que gairebé encerta però no.',
-      [{ id: 'n', label: 'Radicant', type: 'number', value: 2, min: 2, max: 999 },
+      'Format d\'entrada: el <b>radicand</b> és un nombre natural més gran que 1 i el <b>denominador de prova</b> és un natural. ' +
+      'Exemple: radicand <code>2</code> i denominador <code>70</code> donen la fracció $99/70$, que gairebé encerta però no.',
+      [{ id: 'n', label: 'Radicand', type: 'number', value: 2, min: 2, max: 999 },
       { id: 'q', label: 'Denominador de prova', type: 'number', value: 70, min: 1, max: 100000 },
       {
         type: 'presets', list: [
@@ -630,7 +643,7 @@
         }
       }],
       function (v) {
-        var n = S.entero(v.n, 2, 999999, 'S\'està radicant');
+        var n = S.entero(v.n, 2, 999999, 'El radicand');
         var q = S.entero(v.q, 1, 1000000, 'El denominador de prova');
         var perf = S.esCuadradoPerfecto(n);
         var raiz = Math.sqrt(n);
@@ -643,12 +656,12 @@
           'millor fracció de denominador $' + q + '$');
         h += S.kvs(['$p^2 = ' + S.milTex(izq) + '$', '$' + n + 'q^2 = ' + S.milTex(der) + '$',
           'Diferència: $' + S.milTex(Math.abs(izq - der)) + '$',
-        izq === der ? S.badge('igualtat exacta', 'si') : S.badge('mai són iguals', 'no'),
+        izq === der ? S.badge('igualtat exacta', 'si') : S.badge('mai no són iguals', 'no'),
           'Error: $' + kf(Math.abs(p / q - raiz), 12) + '$']);
 
         if (perf) {
           h += S.paso(1, '$' + n + '$ és un quadrat perfecte, així que $\\sqrt{' + n + '} = ' + Math.round(raiz) +
-            '$ és un nombre enter i sí que es pot escriure com a fracció. Canvia el radicant per un que no sigui quadrat perfecte (2, 3, 5, 6, 7, 8, 10...) per veure la demostració.', 'ap-paso-avi');
+            '$ és un nombre enter i sí que es pot escriure com a fracció. Canvia el radicand per un que no sigui quadrat perfecte (2, 3, 5, 6, 7, 8, 10...) per veure la demostració.', 'ap-paso-avi');
           return h;
         }
 
@@ -660,22 +673,22 @@
               K('\\dfrac{' + S.milTex(a.p * a.p) + '}{' + S.milTex(a.q * a.q) + '} = ' + kf(a.p * a.p / (a.q * a.q), 10)),
               K(kf(a.err, 12))];
           }));
-        h += '<div class="mx-info">Les fraccions s\'acosten tant com vulguis, però cap encerta: el quadrat es queda sempre una mica per damunt o una mica per sota de $' + n + '$.</div>';
+        h += '<div class="mx-info">Les fraccions s\'acosten tant com vulguis, però cap no l\'encerta: el quadrat es queda sempre una mica per damunt o una mica per sota de $' + n + '$.</div>';
 
         if (n === 2) {
-          h += S.paso(1, 'Se suposa el contrari del que es vol provar: que $\\sqrt{2}$ <b>sí</b> és racional. Llavors es pot escriure $\\sqrt{2} = \\dfrac{p}{q}$ amb $p$ i $q$ sencers, $q \\neq 0$ i la fracció <b>irreducible</b> (ja simplificada).');
+          h += S.paso(1, 'Es suposa el contrari del que es vol provar: que $\\sqrt{2}$ <b>sí</b> que és racional. Llavors es pot escriure $\\sqrt{2} = \\dfrac{p}{q}$ amb $p$ i $q$ enters, $q \\neq 0$ i la fracció <b>irreductible</b> (ja simplificada).');
           h += S.paso(2, 'Elevant al quadrat: $2 = \\dfrac{p^2}{q^2}$, és a dir $p^2 = 2q^2$.');
-          h += S.paso(3, 'Després $p^2$ és parell. I si el quadrat d\'un nombre és parell, el nombre també ho és (el quadrat d\'un senar és senar). Així que $p$ és parell: $p = 2k$.', 'ap-paso-clave');
-          h += S.paso(4, 'S\'està substituint: $(2k)^2 = 2q^2 \\Rightarrow 4k^2 = 2q^2 \\Rightarrow q^2 = 2k^2$. Amb el mateix raonament, $q$ també és parell.');
-          h += S.paso(5, 'Contradicció: $p$ i $q$ són els dos parells, així que la fracció $\\dfrac{p}{q}$ es podia simplificar per $2$, i havíem suposat que era irreductible.', 'ap-paso-clave');
+          h += S.paso(3, 'Així que $p^2$ és parell. I si el quadrat d\'un nombre és parell, el nombre també ho és (el quadrat d\'un senar és senar). Així que $p$ és parell: $p = 2k$.', 'ap-paso-clave');
+          h += S.paso(4, 'Substituint: $(2k)^2 = 2q^2 \\Rightarrow 4k^2 = 2q^2 \\Rightarrow q^2 = 2k^2$. Amb el mateix raonament, $q$ també és parell.');
+          h += S.paso(5, 'Contradicció: $p$ i $q$ són tots dos parells, així que la fracció $\\dfrac{p}{q}$ es podia simplificar per $2$, i havíem suposat que era irreductible.', 'ap-paso-clave');
           h += S.paso(6, 'La suposició inicial és impossible. Per tant $\\sqrt{2}$ <b>no</b> és racional: és irracional.');
         } else {
           var impares = S.factoriza(n).filter(function (x) { return x[1] % 2 === 1; });
           var t = impares[0][0], et = impares[0][1];
-          h += S.paso(1, 'Se suposa que $\\sqrt{' + n + '} = \\dfrac{p}{q}$ amb la fracció irreductible. S\'està suprimint el quadrat, $p^2 = ' + n + 'q^2$.');
-          h += S.paso(2, 'Es factoritza el radicant: $' + n + ' = ' + S.factorizaTex(n) + '$. El cosí $' + t + '$ apareix amb exponent imparell $' + et + '$.');
+          h += S.paso(1, 'Suposem que $\\sqrt{' + n + '} = \\dfrac{p}{q}$ amb la fracció irreductible. Elevant al quadrat, $p^2 = ' + n + 'q^2$.');
+          h += S.paso(2, 'Es factoritza el radicand: $' + n + ' = ' + S.factorizaTex(n) + '$. El primer $' + t + '$ apareix amb exponent senar $' + et + '$.');
           h += S.paso(3, 'En un quadrat com $p^2$ o $q^2$, <b>tots</b> els exponents de la factorització són parells.', 'ap-paso-clave');
-          h += S.paso(4, 'Però en $' + n + 'q^2$ l\'exponent de $' + t + '$ és imparell més parell, és a dir <b>imparell</b>. I en $p^2$ és parell. Dues factoritzacions del mateix nombre no poden discrepar: contradicció.');
+          h += S.paso(4, 'Però en $' + n + 'q^2$, l\'exponent de $' + t + '$ és senar més parell, és a dir <b>senar</b>. I en $p^2$ és parell. Dues factoritzacions del mateix nombre no poden discrepar: contradicció.');
           h += S.paso(5, 'Per tant $\\sqrt{' + n + '}$ és irracional. El mateix argument val per a l\'arrel de qualsevol natural que no sigui quadrat perfecte.');
         }
 
@@ -701,8 +714,8 @@
         b += S.txt(xd, y0 - 20, '√2 ≈ 1,4142…', { size: 19, fill: COL.rojo, weight: '700' });
         b += S.txt(W / 2, 40, 'La diagonal del quadrat de costat 1 mesura √2', { size: 21, weight: '700', fill: COL.azulOsc });
         h += S.svgWrap(b, W, H, 'Quadrat de costat 1 i la seva diagonal portada a la recta real',
-          'La diagonal existeix, es pot dibuixar i es pot portar amb el compàs a la recta: és un nombre perfectament real. El que no existeix és la fracció que el mesuri.');
-        h += '<div class="mx-info">Aquest descobriment va ser un escàndol a l\'escola de Pitàgores, que defensava que tot es podia mesurar amb raons de nombres sencers. La diagonal del quadrat més senzill possible va demostrar que no.</div>';
+          'La diagonal existeix, es pot dibuixar i es pot portar amb el compàs a la recta: és un nombre perfectament real. El que no existeix és la fracció que la mesuri.');
+        h += '<div class="mx-info">Aquest descobriment va ser un escàndol a l\'escola de Pitàgores, que defensava que tot es podia mesurar amb raons de nombres enters. La diagonal del quadrat més senzill possible va demostrar que no.</div>';
         return h;
       });
   };
@@ -718,7 +731,7 @@
       {
         type: 'presets', list: [
           { label: 'segment de 1', apply: function (c) { c.L.value = 1; } },
-          { label: 'DNI: 85 × 53 mm', title: 'Gairebé un rectangle àure', apply: function (c) { c.L.value = 85; c.k.value = 10; } },
+          { label: 'DNI: 85 × 53 mm', title: 'Gairebé un rectangle auri', apply: function (c) { c.L.value = 85; c.k.value = 10; } },
           { label: '20 termes', apply: function (c) { c.k.value = 20; } }
         ]
       }],
@@ -733,11 +746,11 @@
           'Part menor $b \\approx ' + kf(b, 6) + '$',
           '$\\dfrac{a+b}{a} \\approx ' + kf(L / a, 10) + '$', '$\\dfrac{a}{b} \\approx ' + kf(a / b, 10) + '$']);
 
-        h += S.paso(1, 'La proporció àuria consisteix a partir d\'un segment de longitud $a+b$ en dos trossos de manera que <b>el total és al tros major el que el tros major és al menor</b>:', 'ap-paso-clave');
+        h += S.paso(1, 'La proporció àuria consisteix a partir un segment de longitud $a+b$ en dos trossos de manera que <b>el total és al tros gran el que el tros gran és al petit</b>:', 'ap-paso-clave');
         h += KD('\\dfrac{a+b}{a} = \\dfrac{a}{b} = \\varphi');
-        h += S.paso(2, 'Cridant $x = \\dfrac{a}{b}$ i dividint tot entre $b$ s\'arriba a $\\dfrac{x+1}{x} = x$, és a dir a l\'equació de segon grau');
+        h += S.paso(2, 'Anomenant $x = \\dfrac{a}{b}$ i dividint-ho tot entre $b$ s\'arriba a $\\dfrac{x+1}{x} = x$, és a dir a l\'equació de segon grau');
         h += KD('x^2 - x - 1 = 0 \\quad \\Longrightarrow \\quad x = \\dfrac{1 \\pm \\sqrt{5}}{2}');
-        h += S.paso(3, 'La solució positiva és $\\varphi = \\dfrac{1+\\sqrt{5}}{2}$. Com apareix $\\sqrt{5}$, que és irracional, i $1$ i $2$ són racionals, ' +
+        h += S.paso(3, 'La solució positiva és $\\varphi = \\dfrac{1+\\sqrt{5}}{2}$. Com que hi apareix $\\sqrt{5}$, que és irracional, i $1$ i $2$ són racionals, ' +
           '$\\varphi$ és irracional per les regles de formació.');
         h += S.paso(4, 'De $\\varphi^2 = \\varphi + 1$ surten dues identitats molt elegants: $\\varphi^2 \\approx ' + kf(phi * phi, 8) +
           '$ i $\\dfrac{1}{\\varphi} = \\varphi - 1 \\approx ' + kf(1 / phi, 8) + '$.');
@@ -761,11 +774,11 @@
         var hR = 190, wR = hR * phi, xR = (W - wR) / 2, yR = 210;
         bd += S.rect(xR, yR, wR, hR, 'rgba(25,118,210,.08)', COL.azul, { r: 0, sw: 2.4 });
         bd += S.rect(xR, yR, hR, hR, 'rgba(46,125,50,.10)', COL.verde, { r: 0, sw: 2.2 });
-        bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'cuadrado', { size: 18, fill: COL.verde, weight: '700' });
-        bd += S.txt(xR + hR + (wR - hR) / 2, yR + hR / 2 + 8, 'áureo', { size: 17, fill: COL.azul, weight: '700' });
-        bd += S.txt(xR + wR / 2, yR + hR + 34, 'Rectangle auri: en treure-li un quadrat queda un altre rectangle aureu', { size: 17, fill: COL.gris });
-        h += S.svgWrap(bd, W, H, 'Segment dividit en proporció àuria i rectangle aureo',
-          'El rectangle àure es pot desmuntar en un quadrat més un altre rectangle àure, i així infinites vegades: d\'aquí l\'espiral àuria.');
+        bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'quadrat', { size: 18, fill: COL.verde, weight: '700' });
+        bd += S.txt(xR + hR + (wR - hR) / 2, yR + hR / 2 + 8, 'auri', { size: 17, fill: COL.azul, weight: '700' });
+        bd += S.txt(xR + wR / 2, yR + hR + 34, 'Rectangle auri: en treure-li un quadrat queda un altre rectangle auri', { size: 17, fill: COL.gris });
+        h += S.svgWrap(bd, W, H, 'Segment dividit en proporció àuria i rectangle auri',
+          'El rectangle auri es pot desmuntar en un quadrat més un altre rectangle auri, i així infinites vegades: d\'aquí l\'espiral àuria.');
 
         /* Fibonacci */
         var F = [1, 1];
@@ -795,8 +808,8 @@
   R.rectaZoom = function (node) {
     S.shell(node, 'Zoom a la recta real',
       'Amplia la recta al voltant d\'un nombre i observa com el van tancant intervals cada vegada més petits d\'extrems racionals. ' +
-      'Format d\'entrada: el <b>centre</b> admet enters, decimals amb coma, fraccions amb barra i paraules <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>raiz(3)</code>; ' +
-      'el <b>zoom</b> es mou amb el deslizador. Exemple: centre <code>sqrt2</code> amb zoom <code>3</code>.',
+      'Format d\'entrada: el <b>centre</b> admet enters, decimals amb coma, fraccions amb barra i les paraules <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>arrel(3)</code>; ' +
+      'el <b>zoom</b> es mou amb el lliscador. Exemple: centre <code>sqrt2</code> amb zoom <code>3</code>.',
       [{ id: 'c', label: 'Centre', type: 'text', value: 'sqrt2', ancho: '150px' },
       { id: 'k', label: 'Nivell de zoom', type: 'range', value: 2, min: 0, max: 6 },
       {
@@ -826,8 +839,8 @@
           { x: izq, tex: kf(izq, k + 1), col: COL.verde, arriba: false },
           { x: der, tex: kf(der, k + 1), col: COL.verde, arriba: false }],
           titulo: 'Zoom ' + (k === 0 ? '×1' : '×10^' + k) + ' al voltant de ' + C.txt,
-          cap: 'La franja verda és l\'interval d\'amplitud $10^{-' + k + '}$ amb extrems racionals que atrapa al número. ' +
-            'Per molt petit que sigui el zoom, sempre hi ha un més petit: el nombre ocupa un punt, no un trosset.'
+          cap: 'La franja verda és l\'interval d\'amplada $10^{-' + k + '}$ amb extrems racionals que atrapa el nombre. ' +
+            'Per molt petit que sigui el zoom, sempre n\'hi ha un de més petit: el nombre ocupa un punt, no un trosset.'
         });
 
         /* Intervalos encajados: cada nivel añade una cifra decimal */
@@ -847,18 +860,18 @@
         try { d = /^[+-]?\d+(\/\d+)?$/.test(String(v.c).replace(/\s/g, '')) ? S.decimalDeFraccion(Number(String(v.c).split('/')[0]), Number(String(v.c).split('/')[1] || 1), 30) : null; }
         catch (e) { d = null; }
 
-        return S.resultado(K(C.tex + ' \\approx ' + kf(c, Math.min(12, k + 6))), 'número ampliat') +
-          S.kvs(['Amplitud de la finestra: $' + kf(hi - lo, 8) + '$',
-            'Interval que ho atrapa: $[' + kf(izq, k + 1) + ',\\, ' + kf(der, k + 1) + ']$',
-            'Amplitud: $10^{-' + k + '} = ' + kf(u, 8) + '$',
+        return S.resultado(K(C.tex + ' \\approx ' + kf(c, Math.min(12, k + 6))), 'nombre ampliat') +
+          S.kvs(['Amplada de la finestra: $' + kf(hi - lo, 8) + '$',
+            'Interval que l\'atrapa: $[' + kf(izq, k + 1) + ',\\, ' + kf(der, k + 1) + ']$',
+            'Amplada: $10^{-' + k + '} = ' + kf(u, 8) + '$',
           d ? 'Expressió decimal: $' + S.decimalTex(d) + '$' : 'Xifres decimals infinites no periòdiques']) +
           fig +
-          S.tabla(['Amplitud', 'Interval d\'extrems racionals', 'Longitud', ''], filas) +
-          S.paso(1, 'Cada xifra decimal que s\'afegeix divideix l\'interval anterior a $10$ parts i tria una: els intervals queden <b>encaixats</b>, cadascun dins de l\'anterior.', 'ap-paso-clave') +
-          S.paso(2, 'Les longituds $1, 0{,}1, 0{,}01, 0{,}001, \\ldots$ tendeixen a $0$, de manera que només queda un punt dins de tots ells. Aquest punt és el número.') +
-          S.paso(3, 'La <b>completitud</b> de $\\mathbb{R}$ diu exactament això: tota successió d\'intervals encaixats l\'amplitud dels quals tendeix a zero determina un únic nombre real. ' +
+          S.tabla(['Amplada', 'Interval d\'extrems racionals', 'Longitud', ''], filas) +
+          S.paso(1, 'Cada xifra decimal que s\'afegeix divideix l\'interval anterior en $10$ parts i en tria una: els intervals queden <b>encaixats</b>, cadascun dins de l\'anterior.', 'ap-paso-clave') +
+          S.paso(2, 'Les longituds $1;\\ 0{,}1;\\ 0{,}01;\\ 0{,}001;\\ \\ldots$ tendeixen a $0$, de manera que només queda un punt dins de tots ells. Aquest punt és el nombre.') +
+          S.paso(3, 'La <b>completesa</b> de $\\mathbb{R}$ diu exactament això: tota successió d’intervals tancats i encaixats l’amplitud dels quals tendeix a zero determina un únic nombre real. ' +
             'A $\\mathbb{Q}$ això falla: els intervals $[1{,}4;\\,1{,}5]$, $[1{,}41;\\,1{,}42]$, ... no tanquen cap racional comú, perquè el punt que busquen és $\\sqrt{2}$.') +
-          '<div class="mx-info">Per això es diu que $\\mathbb{Q}$ té «agujeros» i que $\\mathbb{R}$ no: els reals omplen la recta per complet, sense deixar ni un buit.</div>';
+          '<div class="mx-info">Per això es diu que $\\mathbb{Q}$ té «forats» i que $\\mathbb{R}$ no: els reals omplen la recta per complet, sense deixar ni un sol forat.</div>';
       });
   };
 
@@ -866,10 +879,10 @@
   R.valorAbsoluto = function (node) {
     S.shell(node, 'Valor absolut i distància',
       'Calcula valors absoluts, la distància entre dos nombres i resol una desigualtat amb valor absolut. ' +
-      'Format d\'entrada: els dos nombres admeten sencers, decimals amb coma i fraccions amb barra (<code>-2,3</code>, <code>-1/5</code>); el <b>radi </b> és positiu. ' +
+      'Format d\'entrada: els dos nombres admeten enters, decimals amb coma i fraccions amb barra (<code>-2,3</code>, <code>-1/5</code>); el <b>radi</b> és positiu. ' +
       'Exemple: <code>-9</code> i <code>5</code> estan a distància $14$.',
-      [{ id: 'x', label: 'Primer número x', type: 'text', value: '-9', ancho: '120px' },
-      { id: 'y', label: 'Segon número y', type: 'text', value: '5', ancho: '120px' },
+      [{ id: 'x', label: 'Primer nombre x', type: 'text', value: '-9', ancho: '120px' },
+      { id: 'y', label: 'Segon nombre y', type: 'text', value: '5', ancho: '120px' },
       { id: 'r', label: 'Radi r', type: 'number', value: 4, min: 0.1, max: 100, step: 0.5 },
       {
         id: 'sen', label: 'Desigualtat', type: 'select', value: 'menor', options: [
@@ -877,10 +890,10 @@
       },
       {
         type: 'presets', list: [
-          { label: '3 y 8', apply: function (c) { c.x.value = '3'; c.y.value = '8'; } },
-          { label: '−2,3 y −4,5', apply: function (c) { c.x.value = '-2,3'; c.y.value = '-4,5'; } },
-          { label: '−1/5 y 9/5', apply: function (c) { c.x.value = '-1/5'; c.y.value = '9/5'; } },
-          { label: 'sótano −9 i pis 5', apply: function (c) { c.x.value = '-9'; c.y.value = '5'; } }
+          { label: '3 i 8', apply: function (c) { c.x.value = '3'; c.y.value = '8'; } },
+          { label: '−2,3 i −4,5', apply: function (c) { c.x.value = '-2,3'; c.y.value = '-4,5'; } },
+          { label: '−1/5 i 9/5', apply: function (c) { c.x.value = '-1/5'; c.y.value = '9/5'; } },
+          { label: 'soterrani −9 i pis 5', apply: function (c) { c.x.value = '-9'; c.y.value = '5'; } }
         ]
       }],
       function (v) {
@@ -889,12 +902,12 @@
         var x = X.v, y = Y.v;
         var dist = Math.abs(x - y);
 
-        var h = S.resultado(K('\\mathrm{d}(x,y) = |x - y| = ' + kf(dist, 6)), 'distància entre $' + X.tex + '$ y $' + Y.tex + '$');
+        var h = S.resultado(K('\\mathrm{d}(x,y) = |x - y| = ' + kf(dist, 6)), 'distància entre $' + X.tex + '$ i $' + Y.tex + '$');
         h += S.kvs(['$|x| = |' + X.tex + '| = ' + kf(Math.abs(x), 6) + '$',
           '$|y| = |' + Y.tex + '| = ' + kf(Math.abs(y), 6) + '$',
           '$|x + y| = ' + kf(Math.abs(x + y), 6) + '$',
           '$|x| + |y| = ' + kf(Math.abs(x) + Math.abs(y), 6) + '$',
-        Math.abs(x + y) <= Math.abs(x) + Math.abs(y) ? S.badge('desigualtat triangular correcta', 'si') : S.badge('imposible', 'no')]);
+        Math.abs(x + y) <= Math.abs(x) + Math.abs(y) ? S.badge('desigualtat triangular correcta', 'si') : S.badge('impossible', 'no')]);
 
         var lo = Math.min(x, y, x - r) - 1, hi = Math.max(x, y, x + r) + 1;
         h += S.rectaReal({
@@ -905,9 +918,9 @@
           cap: 'La distància no depèn de l\'ordre: $|x-y| = |y-x|$. Per això sempre surt positiva o zero.'
         });
 
-        h += S.paso(1, 'Definició per trossos: $|a| = a$ si $a \\ge 0$ i $|a| = -a$ si $a < 0$. El valor absolut <b>mai</b> és negatiu.', 'ap-paso-clave');
+        h += S.paso(1, 'Definició per trossos: $|a| = a$ si $a \\ge 0$ i $|a| = -a$ si $a < 0$. El valor absolut <b>mai</b> no és negatiu.', 'ap-paso-clave');
         h += S.paso(2, 'Aquí: $|' + X.tex + ' - (' + Y.tex + ')| = |' + kf(x - y, 6) + '| = ' + kf(dist, 6) + '$.');
-        h += S.paso(3, 'Interpretació: si $x = -9$ és el soterrani 9 i $y = 5$ el pis 5, la distància $14$ són els pisos que puja l\'ascensor, no la diferència d\'etiquetes.');
+        h += S.paso(3, 'Interpretació: si $x$ i $y$ són dues plantes d’un edifici (les negatives són soterranis), de la planta $' + X.tex + '$ a la planta $' + Y.tex + '$ l’ascensor recorre $' + kf(dist, 6) + '$ plantes: la distància, no la diferència d’etiquetes amb el seu signe.');
 
         /* Desigualdad con valor absoluto */
         var menor = v.sen === 'menor';
@@ -915,8 +928,8 @@
           ? '(' + kf(x - r, 4) + ',\\, ' + kf(x + r, 4) + ')'
           : '(-\\infty,\\, ' + kf(x - r, 4) + ') \\cup (' + kf(x + r, 4) + ',\\, +\\infty)';
         h += S.paso(4, menor
-          ? 'La desigualtat $|t - x| < r$ diu «els nombres que estan de $x$ a distància menor que $r$». Es desdobla a $-r < t - x < r$ i, sumant $x$, a $x - r < t < x + r$.'
-          : 'La desigualtat $|t - x| > r$ diu «els nombres que estan de $x$ a distància major que $r$». Es desdobla en dos casos: $t - x > r$ o $t - x < -r$.', 'ap-paso-clave');
+          ? 'La desigualtat $|t - x| < r$ diu «els nombres que disten de $x$ menys que $r$». Es desdobla en $-r < t - x < r$ i, sumant $x$, en $x - r < t < x + r$.'
+          : 'La desigualtat $|t - x| > r$ diu «els nombres que disten de $x$ més que $r$». Es desdobla en dos casos: $t - x > r$ o $t - x < -r$.', 'ap-paso-clave');
         h += S.resultado(K(sol), 'solució de $|t - (' + kf(x, 4) + ')| ' + (menor ? '<' : '>') + ' ' + kf(r, 4) + '$');
 
         var yl = Math.max(r * 2, 4);
@@ -927,11 +940,11 @@
           { f: function () { return r; }, col: COL.verde, dash: '7 5', label: 'y = r', lx: 700, ly: 140 }],
           puntos: [{ x: x - r, y: r, tex: 'x-r', col: COL.rojo }, { x: x + r, y: r, tex: 'x+r', col: COL.rojo },
           { x: x, y: 0, tex: 'x', col: COL.azulOsc }],
-          cap: 'El gràfic $y = |t-x|$ és un «V» amb el vèrtex a $x$. Els punts on la V queda per sota de la recta $y = r$ són la solució de $|t-x| < r$; els que queden per damunt, la de $|t-x| > r$.'
+          cap: 'La gràfica de $y = |t-x|$ és una «V» amb el vèrtex a $x$. Els punts on la V queda per sota de la recta $y = r$ són la solució de $|t-x| < r$; els que queden per damunt, la de $|t-x| > r$.'
         });
 
-        h += '<div class="mx-info">Propietats que convenen memoritzar: $|a| \\ge 0$; $|a| = |-a|$; $|a| = 0 \\Leftrightarrow a = 0$; ' +
-          '$|a \\cdot b| = |a| \\cdot |b|$; $|a + b| \\le |a| + |b|$ (desigualdad triangular).</div>';
+        h += '<div class="mx-info">Propietats que convé memoritzar: $|a| \\ge 0$; $|a| = |-a|$; $|a| = 0 \\Leftrightarrow a = 0$; ' +
+          '$|a \\cdot b| = |a| \\cdot |b|$; $|a + b| \\le |a| + |b|$ (desigualtat triangular).</div>';
         return h;
       });
   };
@@ -952,14 +965,14 @@
   }
 
   R.raicesPitagoras = function (node) {
-    S.shell(node, 'Representar arrels i fraccions en la recta',
+    S.shell(node, 'Representar arrels i fraccions a la recta',
       'Dues construccions amb regla i compàs: el teorema de Pitàgores per a les arrels i el teorema de Tales per a les fraccions. ' +
-      'Format d\'entrada: per a l\'arrel, el <b>radiant</b> és un natural (<code>12</code>); per a la fracció, <b>numerador</b> i <b>denominador</b> sencers (<code>7</code> i <code>5</code>).',
+      'Format d\'entrada: per a l\'arrel, el <b>radicand</b> és un natural (<code>12</code>); per a la fracció, <b>numerador</b> i <b>denominador</b> enters (<code>7</code> i <code>5</code>).',
       [{
         id: 'modo', label: 'Construcció', type: 'select', value: 'pitagoras', options: [
           { value: 'pitagoras', label: 'arrel amb Pitàgores' }, { value: 'tales', label: 'fracció amb Tales' }]
       },
-      { id: 'n', label: 'Radicant', type: 'number', value: 12, min: 2, max: 200 },
+      { id: 'n', label: 'Radicand', type: 'number', value: 12, min: 2, max: 200 },
       { id: 'p', label: 'Numerador', type: 'number', value: 7, min: -60, max: 60 },
       { id: 'q', label: 'Denominador', type: 'number', value: 5, min: 1, max: 24 },
       {
@@ -968,7 +981,7 @@
           { label: '√10', apply: function (c) { c.modo.value = 'pitagoras'; c.n.value = 10; } },
           { label: '√12', apply: function (c) { c.modo.value = 'pitagoras'; c.n.value = 12; } },
           { label: '√27', apply: function (c) { c.modo.value = 'pitagoras'; c.n.value = 27; } },
-          { label: '7/5 amb Tals', apply: function (c) { c.modo.value = 'tales'; c.p.value = 7; c.q.value = 5; } },
+          { label: '7/5 amb Tales', apply: function (c) { c.modo.value = 'tales'; c.p.value = 7; c.q.value = 5; } },
           { label: '−13/4', apply: function (c) { c.modo.value = 'tales'; c.p.value = -13; c.q.value = 4; } }
         ]
       }],
@@ -1014,22 +1027,22 @@
             '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:20px;color:' + COL.rojo + '">' +
             '<span data-tex="' + S.esc(f.tex(true)) + '"></span></div></foreignObject>';
           var figT = S.svgWrap(b, W, H, 'Construcció d\'una fracció amb el teorema de Tales',
-            'Es traça una semirecta auxiliar des del punt sencer, es marquen sobre ella $' + trozos + '$ segments iguals, s\'uneix l\'última marca amb el punt següent de l\'eix i es dibuixen paral·leles: la unitat queda partida en $' + trozos + '$ parts iguals.');
+            'Es traça una semirecta auxiliar des del punt enter, s\'hi marquen $' + trozos + '$ segments iguals, s\'uneix l\'última marca amb el punt següent de l\'eix i es dibuixen paral·leles: la unitat queda partida en $' + trozos + '$ parts iguals.');
 
           return S.resultado(K(f.tex() + ' = ' + kf(val, 6)), 'fracció representada') +
             S.kvs(['Representant canònic: $' + f.tex(true) + '$',
-              'Part sencera: <b>' + m + '</b>', 'Trossos de la unitat: <b>' + trozos + '</b>',
+              'Part entera: <b>' + m + '</b>', 'Trossos de la unitat: <b>' + trozos + '</b>',
               'Es prenen <b>' + kSel + '</b> d\'aquests trossos']) +
             figT +
-            S.paso(1, 'Es localitza la part sencera: el número està entre $' + m + '$ y $' + (m + 1) + '$.', 'ap-paso-clave') +
-            S.paso(2, 'Des del punt $' + m + '$ es traça una semirecta qualsevol (no importa l\'angle) i sobre ella s\'emporten amb el compàs $' + trozos + '$ segments iguals.') +
+            S.paso(1, 'Es localitza la part entera: el nombre està entre $' + m + '$ i $' + (m + 1) + '$.', 'ap-paso-clave') +
+            S.paso(2, 'Des del punt $' + m + '$ es traça una semirecta qualsevol (l\'angle no importa) i s\'hi porten amb el compàs $' + trozos + '$ segments iguals.') +
             S.paso(3, 'S\'uneix l\'última marca amb el punt $' + (m + 1) + '$ de l\'eix i es tracen paral·leles a aquesta recta per les altres marques.') +
-            S.paso(4, 'Pel teorema de Tales, aquestes paral·leles tallen la unitat en $' + trozos + '$ parts iguals. S\'està comptant $' + kSel + '$ d\'elles s\'obté $' + f.tex(true) + '$.') +
-            '<div class="mx-info">Aquesta construcció demostra que <b>tota</b> fracció es pot representar amb regla i compàs, amb precisió exacta i sense usar l\'expressió decimal.</div>';
+            S.paso(4, 'Pel teorema de Tales, aquestes paral·leles tallen la unitat en $' + trozos + '$ parts iguals. Comptant $' + kSel + '$ d\'elles s\'obté $' + f.tex(true) + '$.') +
+            '<div class="mx-info">Aquesta construcció demostra que <b>tota</b> fracció es pot representar amb regla i compàs, amb precisió exacta i sense fer servir l\'expressió decimal.</div>';
         }
 
         /* --- modo Pitágoras --- */
-        var n = S.entero(v.n, 2, 400, 'S\'està radicant');
+        var n = S.entero(v.n, 2, 400, 'El radicand');
         var L = sumaCuadrados(n);
         var raiz = Math.sqrt(n);
         var perf = S.esCuadradoPerfecto(n);
@@ -1092,8 +1105,8 @@
         perf ? S.badge('nombre enter', 'no') : S.badge('irracional', 'si')]);
         h2 += S.svgWrap(g, Wp, Hp, 'Cadena de triangles rectangles que construeix l\'arrel de ' + n,
           'Cada triangle usa com a base la hipotenusa de l\'anterior; l\'arc final porta l\'última hipotenusa a la recta real.');
-        h2 += S.paso(1, 'Es descompon el radicant en suma de quadrats: $' + n + ' = ' + pasosTex + '$.', 'ap-paso-clave');
-        h2 += S.paso(2, 'Amb els dos primers quadrats es construeix un triangle rectangle de catets $' + L[0] + '$ y $' + (L[1] || 0) +
+        h2 += S.paso(1, 'Es descompon el radicand en suma de quadrats: $' + n + ' = ' + pasosTex + '$.', 'ap-paso-clave');
+        h2 += S.paso(2, 'Amb els dos primers quadrats es construeix un triangle rectangle de catets $' + L[0] + '$ i $' + (L[1] || 0) +
           '$ recolzat en la recta. Pel teorema de Pitàgores la seva hipotenusa mesura $\\sqrt{' + (L[0] * L[0] + (L[1] ? L[1] * L[1] : 0)) + '}$.');
         if (L.length > 2) h2 += S.paso(3, 'Cada quadrat que queda s\'usa com a catet d\'un triangle nou aixecat sobre la hipotenusa anterior. Al final la hipotenusa mesura exactament $\\sqrt{' + n + '}$.');
         h2 += S.paso(L.length > 2 ? 4 : 3, 'Amb el compàs centrat en l\'origen i radi aquesta hipotenusa s\'emporta la mesura a la recta: el punt de tall és $\\sqrt{' + n + '}$, situat exactament, no aproximadament.');
@@ -1118,8 +1131,8 @@
   /* Lee un extremo de intervalo: número, fracción, constante o infinito */
   function extremo(t, nombre) {
     var s = String(t).trim().toLowerCase().replace(/\s/g, '').replace(/−/g, '-');
-    if (/^[+]?(inf|infinito|∞)$/.test(s)) return INF;
-    if (/^-(inf|infinito|∞)$/.test(s)) return -INF;
+    if (/^[+]?(inf|infinito|infinit|infinity|oo|∞)$/.test(s)) return INF;
+    if (/^-(inf|infinito|infinit|infinity|oo|∞)$/.test(s)) return -INF;
     return S.valorSimbolico(s).v;
   }
 
@@ -1128,14 +1141,15 @@
      si el extremo está incluido.                                     */
   function intervaloTxt(s, nombre) {
     var t = String(s).trim().replace(/\s/g, '').replace(/−/g, '-');
-    var m = t.match(/^([\[\(\]])(.+)[;,](.+)([\]\)\[])$/);
-    if (!m) throw Error((nombre || 'L\'interval') + ' s\'escriu amb claudàtors o parèntesis, els dos extrems i una coma: ' +
-      '-2,3) · (0,5 · 1;7 · (-inf,4. Si uses decimals, escríbels amb punt o separa amb punt i coma: (1.5,2.5) o (1,5;2,5).');
-    var a = extremo(m[2]), b = extremo(m[3]);
-    var ai = m[1] === '[', bi = m[4] === ']';
-    if (!Number.isFinite(a) && ai) throw Error('L\'infinit mai s\'inclou: escriu $(-\\infty$ amb parèntesi, no amb cordet.');
-    if (!Number.isFinite(b) && bi) throw Error('L\'infinit mai s\'inclou: escriu $+\\infty)$ amb parèntesi, no amb cordet.');
-    if (a > b) throw Error((nombre || 'L\'interval') + ' té l\'extrem esquerre major que el dret. Escriu primer el menor: -2,3), no 3,-2).');
+    var m = t.match(/^([\[\(\]])(.+)([\]\)\[])$/);
+    var par = m ? m[2].split(m[2].indexOf(';') >= 0 ? ';' : ',') : [];
+    if (par.length !== 2 || !par[0] || !par[1]) throw Error((nombre || 'L\'interval') + ' s\'escriu amb claudàtors o parèntesis, els dos extrems i una coma: ' +
+      '[-2,3) · (0,5] · [1;7] · (-inf,4]. Si uses decimals, escriu-los amb punt o separa\'ls amb punt i coma: (1.5,2.5) o (1,5;2,5).');
+    var a = extremo(par[0]), b = extremo(par[1]);
+    var ai = m[1] === '[', bi = m[3] === ']';
+    if (!Number.isFinite(a) && ai) throw Error('L\'infinit mai no s\'inclou: escriu $(-\\infty$ amb parèntesi, no amb claudàtor.');
+    if (!Number.isFinite(b) && bi) throw Error('L\'infinit mai no s\'inclou: escriu $+\\infty)$ amb parèntesi, no amb claudàtor.');
+    if (a > b) throw Error((nombre || 'L\'interval') + ' té l\'extrem esquerre més gran que el dret. Escriu primer el menor: [-2,3), no [3,-2).');
     if (a === b && !(ai && bi)) throw Error('Si els dos extrems són iguals, l\'interval només pot ser $[a,a] = \\{a\\}$; escrit amb parèntesi és el conjunt buit.');
     return { a: a, b: b, ai: ai, bi: bi };
   }
@@ -1189,15 +1203,15 @@
     S.shell(node, 'Intervals i semirectes',
       'Tria el tipus d\'interval, els seus extrems i un punt de prova: l\'applet escriu les tres notacions i dibuixa el conjunt en la recta. ' +
       'Format d\'entrada: els <b>extrems</b> i el <b>punt de prova</b> són nombres (admet coma decimal, per exemple <code>2,5</code>). ' +
-      'Exemple: tipus «semiabiert per l\'esquerra» amb extrems <code>-1</code> i <code>4</code> dóna $(-1, 4]$.',
+      'Exemple: tipus «semiobert per l\'esquerra» amb extrems <code>-1</code> i <code>4</code> dona $(-1, 4]$.',
       [{
         id: 'tipo', label: 'Tipus', type: 'select', value: 'semiIzq', options: [
           { value: 'abierto', label: 'obert (a, b)' },
           { value: 'cerrado', label: 'tancat [a, b]' },
-          { value: 'semiIzq', label: 'semiabierto per l\'esquerra (a, b]' },
-          { value: 'semiDer', label: 'semiabierto per la dreta [a, b)' },
-          { value: 'menor', label: 'semirrecta (−∞, b)' },
-          { value: 'menorIg', label: 'semirrecta (−∞, b]' },
+          { value: 'semiIzq', label: 'semiobert per l\'esquerra (a, b]' },
+          { value: 'semiDer', label: 'semiobert per la dreta [a, b)' },
+          { value: 'menor', label: 'semirecta (−∞, b)' },
+          { value: 'menorIg', label: 'semirecta (−∞, b]' },
           { value: 'mayor', label: 'semirecta (a, +∞)' },
           { value: 'mayorIg', label: 'semirecta [a, +∞)' }]
       },
@@ -1210,8 +1224,8 @@
           { label: '(−3, 5)', apply: function (c) { c.tipo.value = 'abierto'; c.a.value = -3; c.b.value = 5; c.x.value = 0; } },
           { label: '(2, 8]', apply: function (c) { c.tipo.value = 'semiIzq'; c.a.value = 2; c.b.value = 8; c.x.value = 8; } },
           { label: '(−∞, 6)', apply: function (c) { c.tipo.value = 'menor'; c.a.value = 0; c.b.value = 6; c.x.value = 6; } },
-          { label: 'edad ≤ 18', apply: function (c) { c.tipo.value = 'menorIg'; c.a.value = 0; c.b.value = 18; c.x.value = 18; } },
-          { label: 'porcentaje > 26 %', apply: function (c) { c.tipo.value = 'mayor'; c.a.value = 26; c.b.value = 100; c.x.value = 26; } }
+          { label: 'edat ≤ 18', apply: function (c) { c.tipo.value = 'menorIg'; c.a.value = 0; c.b.value = 18; c.x.value = 18; } },
+          { label: 'percentatge > 26 %', apply: function (c) { c.tipo.value = 'mayor'; c.a.value = 26; c.b.value = 100; c.x.value = 26; } }
         ]
       }],
       function (v) {
@@ -1224,7 +1238,7 @@
         else if (t === 'mayor') I = { a: a, b: INF, ai: false, bi: false };
         else if (t === 'mayorIg') I = { a: a, b: INF, ai: true, bi: false };
         else {
-          if (a >= b) throw Error('Per a un interval acotat cal que l\'extrem a sigui menor que b. Proveu amb a = -1 i b = 4.');
+          if (a >= b) throw Error('Per a un interval fitat cal que l\'extrem a sigui més petit que b. Prova amb a = -1 i b = 4.');
           I = { a: a, b: b, ai: (t === 'cerrado' || t === 'semiDer'), bi: (t === 'cerrado' || t === 'semiIzq') };
         }
 
@@ -1243,46 +1257,46 @@
         h += S.rectaReal({
           min: ven.lo, max: ven.hi, W: 1050, H: 320, paso: (ven.hi - ven.lo) / 10, dec: 1,
           tramos: d.tramos, puntos: d.puntos,
-          titulo: 'Interval ' + (t === 'abierto' ? 'abierto' : t === 'cerrado' ? 'cerrado' : t.indexOf('semi') === 0 ? 'semiabierto' : 'semirrecta'),
-          cap: 'El punt <b>empleno</b> indica extrem inclòs i el punt <b>buit</b>extrem exclòs. ' +
-            'Les semirectes es dibuixen amb la fletxa: l\'infinit no és un nombre, així que mai s\'inclou.'
+          titulo: (t === 'abierto' ? 'Interval obert' : t === 'cerrado' ? 'Interval tancat' : t.indexOf('semi') === 0 ? 'Interval semiobert' : 'Semirecta'),
+          cap: 'Un punt <b>ple</b> indica extrem inclòs i un punt <b>buit</b>, extrem exclòs. ' +
+            'Les semirectes es dibuixen amb la fletxa: l\'infinit no és un nombre, així que mai no s\'inclou.'
         });
 
         h += S.resultado(S.badge(dentro ? 'sí que pertany' : 'no pertany', dentro ? 'si' : 'no'),
-          'està $x = ' + kf(x, 4) + '$ en $' + intTex(I) + '$?');
+          'és $x = ' + kf(x, 4) + '$ en $' + intTex(I) + '$?');
         h += S.paso(1, 'Comprovar la pertinença és comprovar les desigualtats: ' +
-          (Number.isFinite(I.a) ? '$' + kf(x, 4) + ' ' + (I.ai ? '\\ge' : '>') + ' ' + kf(I.a, 4) + '$ és ' + (Number.isFinite(I.a) ? ((I.ai ? x >= I.a : x > I.a) ? '<b>cierto</b>' : '<b>falso</b>') : '') + '. ' : '') +
-          (Number.isFinite(I.b) ? '$' + kf(x, 4) + ' ' + (I.bi ? '\\le' : '<') + ' ' + kf(I.b, 4) + '$ és ' + ((I.bi ? x <= I.b : x < I.b) ? '<b>cierto</b>' : '<b>falso</b>') + '.' : ''), 'ap-paso-clave');
+          (Number.isFinite(I.a) ? '$' + kf(x, 4) + ' ' + (I.ai ? '\\ge' : '>') + ' ' + kf(I.a, 4) + '$ és ' + (Number.isFinite(I.a) ? ((I.ai ? x >= I.a : x > I.a) ? '<b>cert</b>' : '<b>fals</b>') : '') + '. ' : '') +
+          (Number.isFinite(I.b) ? '$' + kf(x, 4) + ' ' + (I.bi ? '\\le' : '<') + ' ' + kf(I.b, 4) + '$ és ' + ((I.bi ? x <= I.b : x < I.b) ? '<b>cert</b>' : '<b>fals</b>') + '.' : ''), 'ap-paso-clave');
         if (acotado) {
           var c0 = (I.a + I.b) / 2, r0 = (I.b - I.a) / 2;
           h += S.paso(2, 'Punt mitjà: $\\dfrac{' + kf(I.a, 4) + ' + ' + kf(I.b, 4) + '}{2} = ' + kf(c0, 6) +
             '$; semiamplitud: $\\dfrac{' + kf(I.b, 4) + ' - ' + kf(I.a, 4) + '}{2} = ' + kf(r0, 6) + '$.');
           h += S.paso(3, (I.ai || I.bi)
             ? 'Només els intervals <b>oberts</b> es poden escriure com a entorn. Aquest no ho és, perquè algun extrem està inclòs.'
-            : 'Com és obert, es pot escriure com a entorn: $' + intTex(I) + ' = E(' + kf(c0, 6) + ',\\, ' + kf(r0, 6) + ')$, ' +
+            : 'Com que és obert, es pot escriure com a entorn: $' + intTex(I) + ' = E(' + kf(c0, 6) + ',\\, ' + kf(r0, 6) + ')$, ' +
             'i també amb valor absolut: $|x - ' + kf(c0, 6) + '| < ' + kf(r0, 6) + '$.');
         } else {
-          h += S.paso(2, 'Una semirecta no està acotada d\'una banda, així que no té punt mitjà ni amplitud finita. Amb desigualtats s\'escriu $' + conjTex(I) + '$.');
+          h += S.paso(2, 'Una semirecta no està fitada per una banda, així que no té punt mitjà ni amplitud finita. Amb desigualtats s\'escriu $' + conjTex(I) + '$.');
         }
-        h += '<div class="mx-info">Tota la recta s\'escriu $\\mathbb{R} = (-\\infty, +\\infty)$, i es descompon a $\\mathbb{R} = (-\\infty, 0) \\cup \\{0\\} \\cup (0, +\\infty)$.</div>';
+        h += '<div class="mx-info">Tota la recta s\'escriu $\\mathbb{R} = (-\\infty, +\\infty)$, i es descompon en $\\mathbb{R} = (-\\infty, 0) \\cup \\{0\\} \\cup (0, +\\infty)$.</div>';
         return h;
       });
   };
 
   /* ---------------- 4.2 operaIntervalos --------------------------- */
   R.operaIntervalos = function (node) {
-    S.shell(node, 'Unió i intersecció de intervals',
-      'Escriu dos intervals i l\'applet calcula la seva intersecció i la seva unió, amb dibuix i explicació. ' +
-      'Format d\'entrada: claudàtors o parèntesis, els dos extrems separats per coma i el tancament: <code>-2,3)</code>, <code>(0,5</code>, <code>(-inf,4</code>. ' +
-      'Per a decimals, usa punt o separa amb punt i coma: <code>(1.5,2.5)</code>. Exemple: <code>-2,3)</code> i <code>(1,5</code>.',
+    S.shell(node, 'Unió i intersecció d\'intervals',
+      'Escriu dos intervals i l\'applet en calcula la intersecció i la unió, amb dibuix i explicació. ' +
+      'Format d\'entrada: claudàtor o parèntesi, els dos extrems separats per una coma i el tancament: <code>[-2,3)</code>, <code>(0,5]</code>, <code>(-inf,4]</code>. ' +
+      'Per a decimals, usa punt o separa amb punt i coma: <code>(1.5,2.5)</code>. Exemple: <code>[-2,3)</code> i <code>(1,5]</code>.',
       [{ id: 'A', label: 'Interval A', type: 'text', value: '[-2,3)', ancho: '150px' },
       { id: 'B', label: 'Interval B', type: 'text', value: '(1,5]', ancho: '150px' },
       {
         type: 'presets', list: [
           { label: '[-2,3) y (1,5]', apply: function (c) { c.A.value = '[-2,3)'; c.B.value = '(1,5]'; } },
-          { label: 'disjuntos', apply: function (c) { c.A.value = '[-4,-1)'; c.B.value = '(2,6]'; } },
-          { label: 'encajados', apply: function (c) { c.A.value = '[0,10]'; c.B.value = '(2,4)'; } },
-          { label: 'pegados', apply: function (c) { c.A.value = '[0,2)'; c.B.value = '[2,5)'; } },
+          { label: 'disjunts', apply: function (c) { c.A.value = '[-4,-1)'; c.B.value = '(2,6]'; } },
+          { label: 'encaixats', apply: function (c) { c.A.value = '[0,10]'; c.B.value = '(2,4)'; } },
+          { label: 'enganxats', apply: function (c) { c.A.value = '[0,2)'; c.B.value = '[2,5)'; } },
           { label: 'amb semirectes', apply: function (c) { c.A.value = '(-inf,1]'; c.B.value = '(-3,inf)'; } }
         ]
       }],
@@ -1332,7 +1346,7 @@
           { a: dB.tramos[0].a, b: dB.tramos[0].b, col: 'rgba(46,125,50,.30)', alto: 14 }],
           puntos: dA.puntos.concat(dB.puntos),
           titulo: 'A en blau (banda ampla) i B en verd (banda estreta)',
-          cap: 'On se superposen les dues bandes està la <b>intersecció</b>; tot el que cobreix almenys una d\'elles és la <b>unió</b>.'
+          cap: 'On se superposen les dues bandes hi ha la <b>intersecció</b>; tot el que cobreix almenys una d\'elles és la <b>unió</b>.'
         });
 
         var tramosRes = [];
@@ -1345,21 +1359,21 @@
           tramos: tramosRes,
           puntos: (inter ? dibuja(inter, COL.rojo, 20, ven).puntos : []),
           titulo: 'Resultat: intersecció (vermell) i unió (taronja)',
-          cap: inter ? 'La intersecció $' + intTex(inter) + '$ són els números que compleixen <b>les dues</b> condicions alhora.'
-            : 'La intersecció és buida: cap nombre compleix les dues condicions alhora.'
+          cap: inter ? 'La intersecció $' + intTex(inter) + '$ són els nombres que compleixen <b>les dues</b> condicions alhora.'
+            : 'La intersecció és buida: cap nombre no compleix les dues condicions alhora.'
         });
 
-        h += S.paso(1, 'Per a la <b>intersecció</b> es pren el major dels extrems esquerres i el menor dels drets. ' +
-          'Si un extrem coincideix en els dos intervals, només s\'inclou quan ho inclouen tots dos.', 'ap-paso-clave');
+        h += S.paso(1, 'Per a la <b>intersecció</b> es pren el més gran dels extrems esquerres i el més petit dels drets. ' +
+          'Si un extrem coincideix en els dos intervals, només s\'inclou quan l\'inclouen tots dos.', 'ap-paso-clave');
         h += S.paso(2, inter
           ? 'Aquí: esquerre $= \\max(' + kf(A.a, 4) + ', ' + kf(B.a, 4) + ')$ i dret $= \\min(' + kf(A.b, 4) + ', ' + kf(B.b, 4) +
           ')$, per tant $A \\cap B = ' + intTex(inter) + '$.'
-          : 'Aquí el major dels extrems esquerres queda a la dreta del menor dels drets, així que no hi ha cap número comú: $A \\cap B = \\varnothing$.');
+          : 'Aquí el més gran dels extrems esquerres queda a la dreta del més petit dels drets, així que no hi ha cap nombre comú: $A \\cap B = \\varnothing$.');
         h += S.paso(3, 'Per a la <b>unió</b> es comprova primer si els intervals se solapen o es toquen. ' +
           (uni ? 'Aquí sí, així que la unió és un únic interval: $' + intTex(uni) + '$.'
-            : 'Aquí no, així que la unió es queda com dos trossos separats i cal escriure-la amb el símbol $\\cup$: $' +
+            : 'Aquí no, així que la unió queda com a dos trossos separats i cal escriure-la amb el símbol $\\cup$: $' +
             intTex(dos[0]) + ' \\cup ' + intTex(dos[1]) + '$.'), 'ap-paso-clave');
-        h += S.tabla(['Número de prova', 'està en A?', 'està en B?', 'en $A \\cap B$?', 'en $A \\cup B$?'],
+        h += S.tabla(['Nombre de prova', 'és a A?', 'és a B?', 'en $A \\cap B$?', 'en $A \\cup B$?'],
           [A.a, B.a, inter ? (Number.isFinite(inter.a) && Number.isFinite(inter.b) ? (inter.a + inter.b) / 2 : inter.a) : (Number.isFinite(A.b) ? A.b : 0), B.b]
             .filter(function (z) { return Number.isFinite(z); })
             .map(function (z) {
@@ -1367,8 +1381,8 @@
               return [K(kf(z, 4)), S.badge(eA ? 'sí' : 'no', eA ? 'si' : 'no'), S.badge(eB ? 'sí' : 'no', eB ? 'si' : 'no'),
                 S.badge(eA && eB ? 'sí' : 'no', eA && eB ? 'si' : 'no'), S.badge(eA || eB ? 'sí' : 'no', eA || eB ? 'si' : 'no')];
             }));
-        h += '<div class="mx-info">Truc de lectura: <b>intersecció</b> es tradueix per «y» (les dues coses alhora) i <b>unió</b> per «o» (almenys una de les dues). ' +
-          'Els extrems són els que més fallades provoquen: fixi\'t sempre en si el punt entra o no.</div>';
+        h += '<div class="mx-info">Truc de lectura: <b>intersecció</b> es tradueix per «i» (les dues coses alhora) i <b>unió</b> per «o» (almenys una de les dues). ' +
+          'Els extrems són els que provoquen més errors: fixa\'t sempre en si el punt hi entra o no.</div>';
         return h;
       });
   };
@@ -1376,13 +1390,13 @@
   /* ---------------- 4.3 entornos ---------------------------------- */
   R.entornos = function (node) {
     S.shell(node, 'Entorns i entorns reduïts',
-      'Passa d\'entorn a interval i d\'interval a entorn, i comprova si un nombre està en l\'entorn. ' +
-      'Format d\'entrada: el <b>centre</b> admet enters, decimals amb coma i fraccions (<code>6,5</code>, <code>-7/2</code>); el <b>radi </b> és positiu. ' +
-      'El <b>interval</b> s\'escriu amb claudàtors: <code>(3,10)</code>. Exemple: centre <code>5</code> i radi <code>2</code> donen $(3, 7)$.',
+      'Passa d\'entorn a interval i d\'interval a entorn, i comprova si un nombre és dins de l\'entorn. ' +
+      'Format d\'entrada: el <b>centre</b> admet enters, decimals amb coma i fraccions (<code>6,5</code>, <code>-7/2</code>); el <b>radi</b> és positiu. ' +
+      'L\'<b>interval</b> s\'escriu amb parèntesis: <code>(3,10)</code>. Exemple: centre <code>5</code> i radi <code>2</code> donen $(3, 7)$.',
       [{ id: 'a', label: 'Centre a', type: 'text', value: '5', ancho: '120px' },
       { id: 'r', label: 'Radi r', type: 'number', value: 2, min: 0.1, max: 500, step: 0.5 },
       { id: 'red', label: 'Entorn reduït', type: 'check', value: false },
-      { id: 'x', label: 'Número de prova', type: 'number', value: 5, min: -1000, max: 1000, step: 0.25 },
+      { id: 'x', label: 'Nombre de prova', type: 'number', value: 5, min: -1000, max: 1000, step: 0.25 },
       { id: 'iv', label: 'Interval a convertir', type: 'text', value: '(3,10)', ancho: '150px' },
       {
         type: 'presets', list: [
@@ -1390,7 +1404,7 @@
           { label: 'E(2, 4)', apply: function (c) { c.a.value = '2'; c.r.value = 4; c.x.value = -2; } },
           { label: 'E(−10; 0,001)', apply: function (c) { c.a.value = '-10'; c.r.value = 0.001; c.x.value = -10; } },
           { label: 'reduït en 5', apply: function (c) { c.a.value = '5'; c.r.value = 2; c.red.checked = true; c.x.value = 5; } },
-          { label: 'intervalo (−8,1)', apply: function (c) { c.iv.value = '(-8,1)'; } }
+          { label: 'interval (−8,1)', apply: function (c) { c.iv.value = '(-8,1)'; } }
         ]
       }],
       function (v) {
@@ -1405,11 +1419,11 @@
 
         var h = S.resultado(K((red ? 'E^{*}(' : 'E(') + kf(a, 6) + ',\\, ' + kf(r, 6) + ') = ' +
           (red ? '(' + kf(a - r, 6) + ',\\, ' + kf(a, 6) + ') \\cup (' + kf(a, 6) + ',\\, ' + kf(a + r, 6) + ')' : intTex(I))),
-          'entorno ' + (red ? 'reducido ' : '') + 'de centre $' + kf(a, 6) + '$ i ràdio $' + kf(r, 6) + '$');
+          'entorn ' + (red ? 'reduït ' : '') + 'de centre $' + kf(a, 6) + '$ i radi $' + kf(r, 6) + '$');
         h += S.kvs(['Amb desigualtats: $' + (red ? '0 < |x - ' + kf(a, 6) + '| < ' + kf(r, 6) : '|x - ' + kf(a, 6) + '| < ' + kf(r, 6)) + '$',
           'Notació de conjunt: $' + (red ? '\\{x \\in \\mathbb{R} : 0 < |x - ' + kf(a, 6) + '| < ' + kf(r, 6) + '\\}' : conjTex(I)) + '$',
           'Amplitud: $2r = ' + kf(2 * r, 6) + '$',
-          'Extrems: $a - r = ' + kf(a - r, 6) + '$ y $a + r = ' + kf(a + r, 6) + '$']);
+          'Extrems: $a - r = ' + kf(a - r, 6) + '$ i $a + r = ' + kf(a + r, 6) + '$']);
 
         var ven = ventana([I]);
         var puntos = [{ x: a - r, tex: 'a-r', col: COL.azul, hueco: true, arriba: false },
@@ -1422,30 +1436,30 @@
             ? [{ a: a - r, b: a, col: 'rgba(25,118,210,.22)', alto: 24 }, { a: a, b: a + r, col: 'rgba(25,118,210,.22)', alto: 24 }]
             : [{ a: a - r, b: a + r, col: 'rgba(25,118,210,.22)', alto: 24 }],
           puntos: puntos,
-          titulo: (red ? 'Entorn reduït' : 'Entorn') + ' de centre ' + nc(a, 4) + ' i ràdio ' + nc(r, 4),
-          cap: 'L\'entorn és el compàs: es punxa al centre i s\'obre el radi. ' + (red ? 'En l\'entorn reduït el propi centre es lleva: el punt queda buit.' : 'Els extrems queden buits perquè l\'entorn és un interval obert.')
+          titulo: (red ? 'Entorn reduït' : 'Entorn') + ' de centre ' + nc(a, 4) + ' i radi ' + nc(r, 4),
+          cap: 'L\'entorn és el compàs: es punxa al centre i s\'obre el radi. ' + (red ? 'En l\'entorn reduït el mateix centre es treu: el punt queda buit.' : 'Els extrems queden buits perquè l\'entorn és un interval obert.')
         });
-        h += S.resultado(S.badge(dentro ? 'sí que està en l\'entorn' : 'no està en l\'entorn', dentro ? 'si' : 'no'),
+        h += S.resultado(S.badge(dentro ? 'sí que és dins de l\'entorn' : 'no és dins de l\'entorn', dentro ? 'si' : 'no'),
           'compleix $x = ' + kf(x, 4) + '$ la condició de distància?');
-        h += S.paso(1, 'Definició: $E(a, r)$ són els nombres que estan de $a$ a una <b>distància menor que</b> $r$, és a dir $|x - a| < r$.', 'ap-paso-clave');
-        h += S.paso(2, 'En suprimir el valor absolut: $-r < x - a < r$, i sumant $a$ queda $a - r < x < a + r$, o sigui l\'interval obert $' + intTex(I) + '$.');
+        h += S.paso(1, 'Definició: $E(a, r)$ són els nombres que disten de $a$ <b>menys que</b> $r$, és a dir $|x - a| < r$.', 'ap-paso-clave');
+        h += S.paso(2, 'Sense el valor absolut: $-r < x - a < r$, i sumant $a$ queda $a - r < x < a + r$, o sigui l\'interval obert $' + intTex(I) + '$.');
         h += S.paso(3, 'Aquí $|' + kf(x, 4) + ' - ' + kf(a, 4) + '| = ' + kf(Math.abs(x - a), 6) + '$, que ' +
-          (Math.abs(x - a) < r ? 'sí' : 'no') + ' és menor que el radi $' + kf(r, 4) + '$.' +
+          (Math.abs(x - a) < r ? 'sí' : 'no') + ' és més petit que el radi $' + kf(r, 4) + '$.' +
           (red ? ' A més, en l\'entorn reduït cal exigir $x \\neq a$.' : ''));
-        h += S.paso(4, 'El <b>entorn reduït</b> $E^{*}(a, r)$ és l\'entorn sense el seu centre: $E(a,r) - \\{a\\}$. S\'usa moltíssim en els límits, ' +
-          'on interessa el que passa <b>a prop</b> d\'un punt però no <b>en</b> el punt.');
+        h += S.paso(4, 'L\'<b>entorn reduït</b> $E^{*}(a, r)$ és l\'entorn sense el seu centre: $E(a,r) - \\{a\\}$. Es fa servir moltíssim en els límits, ' +
+          'on interessa el que passa <b>a prop</b> d\'un punt però no <b>al</b> punt.');
 
         /* Camino inverso: de intervalo a entorno */
         var J = intervaloTxt(v.iv, 'L\'interval a convertir');
         if (!Number.isFinite(J.a) || !Number.isFinite(J.b)) {
-          h += '<div class="mx-info">Una semirecta no es pot escriure com a entorn: els entorns són sempre intervals acotats i oberts.</div>';
+          h += '<div class="mx-info">Una semirecta no es pot escriure com a entorn: els entorns són sempre intervals fitats i oberts.</div>';
           return h;
         }
         var c2 = (J.a + J.b) / 2, r2 = (J.b - J.a) / 2;
         h += S.resultado(K('E\\left(' + kf(c2, 6) + ',\\, ' + kf(r2, 6) + '\\right)'), 'l\'interval $' + intTex(J) + '$ escrit com a entorn');
         h += S.paso(5, 'Centre: el punt mitjà, $\\dfrac{' + kf(J.a, 4) + ' + ' + kf(J.b, 4) + '}{2} = ' + kf(c2, 6) + '$.');
         h += S.paso(6, 'Radi: la meitat de l\'amplitud, $\\dfrac{' + kf(J.b, 4) + ' - ' + kf(J.a, 4) + '}{2} = ' + kf(r2, 6) + '$.');
-        if (J.ai || J.bi) h += S.paso(7, 'L\'interval que has escrit té algun extrem tancat, així que en rigor no és un entorn. ' +
+        if (J.ai || J.bi) h += S.paso(7, 'Compte: l\'interval que has escrit té algun extrem tancat, així que en rigor no és un entorn. ' +
           'Els entorns corresponen només a intervals oberts.', 'ap-paso-avi');
         h += '<div class="mx-info">Resum de traduccions: $E(a,r) = (a-r,\\, a+r) = \\{x : |x-a| < r\\}$ i, a l\'inrevés, $(b,c) = E\\left(\\dfrac{b+c}{2},\\, \\dfrac{c-b}{2}\\right)$.</div>';
         return h;

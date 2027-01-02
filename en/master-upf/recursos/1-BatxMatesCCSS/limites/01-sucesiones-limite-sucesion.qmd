@@ -1,12 +1,12 @@
 ---
-title: "6.1 Succession and limit of succession"
-subtitle: "Mathematics Applied to CCSS · 1st Baccalaureate   Limits of a Function (Part 1 of 5)"
+title: "Topic 6.1 Sequences and the limit of a sequence"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Limits of a function (Part 1 of 5)"
 filename: 01-sucesiones-limite-sucesion
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Part one of the topic of 1st Baccalaureate of Mathematics Applied to the Social Sciences, devoted to successions, monotony and bounding, and to the concept of limit of a succession"
-categories: [Limits, successions, Monotony, bounding, infinity, 1 Batx, CCSS Mathematics]
+description: "First part of the Year 1 Baccalaureate limits topic in Mathematics applied to the Social Sciences, on sequences, monotonicity and boundedness, and the concept of the limit of a sequence."
+categories: [limits, 1 Batx, mathematics CCSS, sequences, monotonicity, boundedness, infinity]
 toc: true
 number-sections: true
 lightbox:
@@ -22,178 +22,178 @@ format:
 
 <!-- <div data-applet-lim="diagnostico"></div> -->
 
-## Infinite Triangles
+## Infinite triangles
 
-The **sierpinski triangle** it is built recurrently. It starts from an equilateral triangle and joins together the middle points of its sides, obtaining four equal equilateral triangles. If you remove the color from the center triangle, we have the first iteration.
+The **Sierpinski triangle** is built recursively. Start with an equilateral triangle and join the midpoints of its sides, which gives four equal equilateral triangles. Removing the color from the central triangle gives the first iteration.
 
-The other iterations are obtained by repeating the same process in each of the colored triangles. Repeating the process **infinite times** gives the Sierpinski triangle.
+The other iterations are obtained by repeating the same process in each colored triangle. Repeating the process **infinitely many times** gives the Sierpinski triangle.
 
-How many times is the green zone greater than the white zone by repeating the pattern endlessly?
+In the first iteration the green area is **three times** as large as the white one. What happens to that ratio when the pattern is repeated infinitely many times?
 
-The answer defies intuition, and that is why this challenge opens the topic. You will discover that working with infinity forces you to review properties that seemed obvious.
+The answer defies intuition, which is why this challenge opens the topic. You will discover that working with infinity forces us to revisit properties that seemed obvious.
 
 <div data-applet-lim="sierpinski"></div>
 
 ::: {.callout-tip title="Guided activity with the Sierpinski triangle"}
-1. Walk through the iterations from $0$ to $10$ and note down the colored area at each step.
-2. From which iteration is the green area less than one percent of the initial triangle?
-3. Calculate the limit $\lim_{n \to \infty}\left(\dfrac{3}{4}\right)^{n}$ and reason why it is worth zero.
-4. Conceptual challenge: if the area tends to zero, does it mean that in the end nothing remains? Think about how many points the figure has.
+1. Go through iterations $0$ to $10$ and write down the colored area at each step.
+2. From which iteration on is the green area less than one percent of the initial triangle?
+3. Calculate the limit $\lim_{n \to \infty}\left(\dfrac{3}{4}\right)^{n}$ and explain why it is zero.
+4. Conceptual challenge: if the area tends to zero, does that mean nothing is left in the end? Think about how many points the figure has.
 :::
 
-## Succession
+## Sequences
 
 ::: {.callout-note title="Definition"}
-One **succession** is a set of real numbers that can be numbered:
+A **sequence** is an infinite ordered list of real numbers, one for each natural number $n\geq 1$:
 
 $$
 a_{1},\ a_{2},\ a_{3},\ \ldots,\ a_{n},\ \ldots\qquad \text{with } n\in\mathbb{N}.
 $$
 
-Each of the elements that make up the sequence is called **term**. The **general term** is an algebraic expression that allows to calculate any term knowing the place it occupies, and is represented $a_{n}$.
+Each element of the sequence is called a **term**. The **general term** is an algebraic expression that gives any term from its position, and it is written $a_{n}$.
 :::
 
-For example, in the sequence $3, 6, 9, 12, 15, 18, \ldots$ each term is three times the place it occupies, then $a_{n}=3n$. This is where you get directly
+For example, in the sequence $3, 6, 9, 12, 15, 18, \ldots$ each term is three times its position, so $a_{n}=3n$. From this we get directly
 
 $$
 a_{10}=3\cdot 10=30,\qquad a_{62}=3\cdot 62=186.
 $$
 
-::: {.callout-note title="Succession is a function"}
-A succession can be considered as a **function** it is associated with every natural number $n$ a real number $a_{n}$:
+::: {.callout-note title="A sequence is a function"}
+A sequence can be seen as a **function** that assigns to each natural number $n$ a real number $a_{n}$:
 
 $$
 f:\mathbb{N}\to\mathbb{R},\qquad n\mapsto a_{n}.
 $$
 
-This idea is the reason why the subject begins with successions. Everything you learn here is then transferred to functions by changing the $n$ to the $x$, with only one novelty: the $x$ can also go towards $-\infty$.
+This idea is why the topic starts with sequences. Everything you learn here carries over to functions by replacing $n$ with $x$, with just one novelty: $x$ will also be able to go toward $-\infty$.
 :::
 
 <div data-applet-lim="sucesion"></div>
 
-::: {.callout-tip title="Guided activity with the terms"}
-1. Find the general term and calculate $a_{5}$ and $a_{10}$ from: $1,3,5,7,\ldots$; $\dfrac{3}{5},\dfrac{7}{15},\dfrac{11}{45},\ldots$; $1,\dfrac{-1}{4},\dfrac{1}{9},\dfrac{-3}{16},\ldots$; $0,2,6,12,20,\ldots$
-2. Type `3*n` and check the values $a_{10}=30$ and $a_{62}=186$ of the example.
-3. Test `(-1)^n*n` and watch how the signs alternate according to parity.
-4. Type `(1+1/n)^n` and look at the values: you will find this sequence again in the indeterminacy section.
+::: {.callout-tip title="Guided activity with terms"}
+1. Find the general term and calculate $a_{5}$ and $a_{10}$ for: $1,3,5,7,\ldots$; $\dfrac{3}{5},\dfrac{7}{15},\dfrac{11}{45},\ldots$; $1,\dfrac{-1}{4},\dfrac{1}{9},\dfrac{-1}{16},\ldots$; $0,2,6,12,20,\ldots$
+2. Type `3*n` and check the values $a_{10}=30$ and $a_{62}=186$ from the example.
+3. Try `(-1)^n*n` and notice how the signs alternate with parity.
+4. Type `(1+1/n)^n` and look at the values: you will meet this sequence again in the section on indeterminate forms.
 :::
 
-## Monotony and bounding
+## Monotonicity and boundedness
 
 ::: {.callout-note title="Definitions"}
-If each term of a succession is greater than the previous one, i.e. $a_{n}<a_{n+1}$ for all $n$, the succession is said to be **increasing monotonous**. If $a_{n}>a_{n+1}$ for everything $n$, is **tapering monotonous**.
+If each term of a sequence is greater than the previous one, that is, $a_{n}<a_{n+1}$ for every $n$, the sequence is said to be **monotonically increasing**. If $a_{n}>a_{n+1}$ for every $n$, it is **monotonically decreasing**.
 
-If all terms are less than one number and also greater than another, the sequence is said to be **bounded**.
+If all the terms are less than some number and also greater than another, the sequence is said to be **bounded**.
 :::
 
-It is necessary to distinguish the two dimensions separately. If $a_{n}<k$ for everything $n$, the succession is **upper bounded**; if $a_{n}>k$ for everything $n$,   s **lowerly bounded**.
+It is worth distinguishing the two bounds. If $a_{n}<k$ for every $n$, the sequence is **bounded above**; if $a_{n}>k$ for every $n$, it is **bounded below**.
 
 ### Examples
 
-| Succession | Monotony | Notation |
+| Sequence | Monotonicity | Boundedness |
 |---|---|---|
-| $1,2,3,4,5,6,\ldots$ | Growing | Lowerly bounded |
-| $a_{n}=(-1)^{n}$ | It is not monotonous | Bound |
-| $a_{n}=\dfrac{1}{n}$ | Declining | Bound |
-| $a_{n}=n^{2}$ | Growing | Not bounded |
+| $1,2,3,4,5,6,\ldots$ | Increasing | Bounded below, not above |
+| $a_{n}=(-1)^{n}$ | Not monotonic | Bounded |
+| $a_{n}=\dfrac{1}{n}$ | Decreasing | Bounded |
+| $a_{n}=n^{2}$ | Increasing | Bounded below, not above |
 
 <div data-applet-lim="monotonia"></div>
 
-::: {.callout-tip title="Guided activity with monotony and bounding"}
-1. Write a decreasing and bounding sequence below, and check it out.
-2. Write an upper and lower bounded sequence that **no** be monotonous.
-3. Write an unbounded sequence. Can it be bounded and not monotonous at the same time?
-4. Test `(-1)^n*3/n`. It is not monotonous, it is limited and also has a limit. All three concepts are independent.
+::: {.callout-tip title="Guided activity with monotonicity and bounds"}
+1. Write a decreasing sequence that is bounded below, and check it.
+2. Write a sequence that is bounded above and below but is **not** monotonic.
+3. Write an unbounded sequence. Can an unbounded sequence also be non-monotonic?
+4. Try `(-1)^n*3/n`. It is not monotonic, it is bounded and it also has a limit: a sequence can have a limit without being monotonic. The three ideas are related, though: every sequence with a finite limit is bounded, and every monotonic bounded sequence has a finite limit.
 :::
 
 ::: {.callout-caution title="Critical thinking"}
-The applet looks at the first sixty terms. That **this is not a demonstration**.
+The applet analyzes the first sixty terms. That is **not a proof**.
 
-Consider the succession $a_{n}=\dfrac{n^{2}}{n^{2}+1}$. The first few terms grow, and we might conjecture that it always grows. In this case we would succeed, but it is easy to build successions that grow during the first thousand terms and then decrease.
+Consider the sequence $a_{n}=\dfrac{n^{2}}{n^{2}+1}$. The first terms increase, and we might conjecture that it always increases. Here we would be right, but it is easy to build sequences that increase for the first thousand terms and then decrease.
 
-Checking particular cases serves to **conjecture**, never to prove. It is one of the most important methodological lessons of the course.
+Checking particular cases helps us **make conjectures**, never prove them. It is one of the most important lessons about method in this course.
 :::
 
-## Limit of a succession
+## Limit of a sequence
 
 ::: {.callout-note title="Definition"}
-The **limit** of a sequence of general-term real numbers $a_{n}$ is a real number $a$ when, for very large values of $n$, the corresponding terms of succession approach it. It is written
+The **limit** of a sequence of real numbers with general term $a_{n}$ is a real number $a$ that the terms get **as close to as we like**, provided $n$ is large enough. It is written
 
 $$
 \lim_{n \to \infty} a_{n} = a,
 $$
 
-and read "the limit of succession $a_{n}$, when $n$ tends to infinity, is $a$".
+and read "the limit of the sequence $a_{n}$, as $n$ tends to infinity, is $a$".
 :::
 
 The limit of a sequence, **if it exists, is unique**.
 
-### The Four Possible Behaviors
+### The four possible behaviors
 
-With $a_{n}=\dfrac{1}{n}$ the terms are $1;\ 0{,}5;\ 0{,}3;\ 0{,}25;\ 0{,}2;\ \ldots$ and become smaller and closer to zero:
+With $a_{n}=\dfrac{1}{n}$ the terms are $1,\ 0.5,\ 0.\overline{3},\ 0.25,\ 0.2,\ \ldots$ and they get smaller and smaller, closer and closer to zero:
 
 $$
 \lim_{n \to \infty}\frac{1}{n}=0.
 $$
 
-With $a_{n}=n^{2}-1$ the terms are $0, 3, 8, 15, 24, \ldots$ and the sequence grows indefinitely:
+With $a_{n}=n^{2}-1$ the terms are $0, 3, 8, 15, 24, \ldots$ and the sequence grows without bound:
 
 $$
 \lim_{n \to \infty}\left(n^{2}-1\right)=+\infty.
 $$
 
-With $a_{n}=-2^{n}$ the terms are negative and their absolute value increasing:
+With $a_{n}=-2^{n}$ the terms are negative and their absolute value gets larger and larger:
 
 $$
 \lim_{n \to \infty}\left(-2^{n}\right)=-\infty.
 $$
 
-With $a_{n}=(-1)^{n}\cdot n$ the terms are $-1, 2, -3, 4, -5, 6, \ldots$ Those in even position are positive and those in negative odd position. **It is not possible to determine** the value of a term with $n$ very large, then the succession **has no limit**.
+With $a_{n}=(-1)^{n}\cdot n$ the terms are $-1, 2, -3, 4, -5, 6, \ldots$ Those in even positions are positive and those in odd positions negative. As $n$ grows, the terms **do not approach any value** (nor do they keep the same sign), so the sequence **has no limit**.
 
 ::: {.callout-important title="Infinity is not a real number"}
-When we write $\lim a_{n}=+\infty$ we are not saying that the limit is a number. We are describing a behavior: the terms grow without limit.
+When we write $\lim a_{n}=+\infty$ we are not saying that the limit is a number. We are describing a behavior: the terms grow without bound.
 
-Therefore, in the strict sense, it is also said that in that case **the limit does not exist**. We know perfectly well what succession does, but there is no real number that comes close to it.
+That is why, strictly speaking, we also say that in this case **the limit does not exist**. We know exactly what the sequence does, but there is no real number that it approaches.
 
-And note a detail of notation: when working with successions the sign of infinity is not written in $n$, because $n$ it is natural and can only grow towards positive values.
+And note a detail of notation: with sequences we do not write a sign on the infinity for $n$, because $n$ is a natural number and can only grow toward positive values.
 :::
 
 <div data-applet-lim="limsuc"></div>
 
-::: {.callout-tip title="Guided activity with the limit of a succession"}
-1. It reproduces the four behaviors: `1/n`, `n^2-1`, `-2^n` and `(-1)^n*n`.
-2. Calculate the limit of `(3*n-1)/(2*n+5)`. The table should approach $1{,}5$.
-3. Test `(-1)^(2*n)/4` and `(-1/2)^n`. The two converge, although one alternates from sign.
-4. He writes successions whose boundaries are $0$, $+\infty$, $-\infty$, $4$, $-3$ and $0{,}5$. Then one that has no limit.
-5. If the limit of $a_{n}$ is $3$, what will be the limit of $a_{n}+5$? And the $2-a_{n}$? Check it out.
+::: {.callout-tip title="Guided activity with the limit of a sequence"}
+1. Reproduce the four behaviors: `1/n`, `n^2-1`, `-2^n` and `(-1)^n*n`.
+2. Find the limit of `(3*n-1)/(2*n+5)`. The table should approach $1.5$.
+3. Try `(-1)^(2*n)/4` and `(-1/2)^n`. Both converge, although one of them alternates in sign.
+4. Write sequences whose limits are $0$, $+\infty$, $-\infty$, $4$, $-3$ and $0.5$. Then one that has no limit.
+5. If the limit of $a_{n}$ is $3$, what is the limit of $a_{n}+5$? And of $2-a_{n}$? Check it.
 :::
 
-::: {.callout-note title="A table is not a demonstration, but it teaches much"}
-Look at the value column of the applet when you calculate $\lim \dfrac{3n-1}{2n+5}$. With $n=10$ worth approximately $1{,}16$, and with $n=1000$ okay $1{,}497$. Convergence is **slow**.
+::: {.callout-note title="A table is not a proof, but it teaches a lot"}
+Look at the column of values in the applet when you compute $\lim \dfrac{3n-1}{2n+5}$. With $n=10$ it is about $1.16$, and with $n=1000$ it is $1.496$. Convergence is **slow**.
 
-That has an important practical consequence: that a limit is worth zero doesn’t mean the terms are small from the start. Confusing asymptotic behavior with initial behavior is a common misconception in data interpretation.
+This has an important practical consequence: a limit of zero does not mean that the terms are small from the start. Confusing long-run behavior with initial behavior is a common error when interpreting data.
 :::
 
 ## Why we start here
 
-This may seem like a preamble, but it is the heart of the matter. The three ideas you just saw are going to reappear in all the following pages.
+This section may look like a preamble, but it is the heart of the topic. The three ideas you have just seen will reappear on every following page.
 
-**First.** The limit describes an **trend**, not a value reached. The terms are coming; they don’t have to come.
+**First.** A limit describes a **trend**, not a value that is reached. The terms get close; they do not need to arrive.
 
-**Second.** Infinity does not behave like a number. Adding, subtracting or dividing infinites requires special care, and hence indeterminacies will be born.
+**Second.** Infinity does not behave like a number. Adding, subtracting or dividing infinities requires special care, and that is where indeterminate forms come from.
 
-**Third.** A sequence is a definite function over natural ones. On the fourth page, we study $\lim_{x \to +\infty}f(x)$, we will see that it resolves **exactly the same**, substitute $n$ by $x$.
+**Third.** A sequence is a function defined on the natural numbers. When we study $\lim_{x \to +\infty}f(x)$ on the fourth page, we will see that it is solved **in exactly the same way**, replacing $n$ with $x$.
 
-## Frequent errors in this part
+## Common mistakes in this part
 
-1. Confuse the general term with a specific term.
-2. To believe that a bounded succession always has a limit, as shown by $(-1)^{n}$.
-3. To believe that a boundary sequence has to be monotonous.
-4. Write $+\infty$ as if it were a real number and operate with it carelessly.
-5. To deduce the monotony of the first terms without justifying it.
-6. Confusing “tends to zero” with “value zero.”
-7. To say that $(-1)^{n}\cdot n$ tends to infinity, when in reality there is no limit.
+1. Confusing the general term with a specific term.
+2. Believing that a bounded sequence always has a limit (counterexample: $(-1)^{n}$).
+3. Believing that a sequence with a limit must be monotonic.
+4. Writing $+\infty$ as if it were a real number and carelessly doing arithmetic with it.
+5. Inferring monotonicity from the first terms without justifying it.
+6. Confusing "tends to zero" with "equals zero".
+7. Saying that $(-1)^{n}\cdot n$ tends to infinity, when in fact it has no limit.
 
-## Continue the topic
+## The topic continues
 
-The following page develops the **calculation of limits and operations with limits**, with the two fundamental power tables and the degree comparison rule for polynomial ratios.
+The next page covers **how to calculate limits and operate with them**, with the two basic tables for powers and the degree-comparison rule for quotients of polynomials.

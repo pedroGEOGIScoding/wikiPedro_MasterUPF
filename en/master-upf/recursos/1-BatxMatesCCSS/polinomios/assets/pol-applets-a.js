@@ -51,11 +51,11 @@
 
   /* Nombre según el número de términos */
   function nombrePorTerminos(n) {
-    if (n === 0) return 'null polynomial';
-    if (n === 1) return 'monomio';
-    if (n === 2) return 'binomio';
-    if (n === 3) return 'trinomio';
-    if (n === 4) return 'cuatrinomio';
+    if (n === 0) return 'zero polynomial';
+    if (n === 1) return 'monomial';
+    if (n === 2) return 'binomial';
+    if (n === 3) return 'trinomial';
+    if (n === 4) return 'four-term polynomial';
     return 'polynomial of ' + n + ' terms';
   }
 
@@ -104,21 +104,21 @@
 
   /* ---------------- 1 · anatomiaPol ------------------------------- */
   R.anatomiaPol = function (node) {
-    S.shell(node, 'Anatomy of a Polynomial',
+    S.shell(node, 'Anatomy of a polynomial',
       'Write the polynomial with <code>^</code> for exponents and without spaces: <code>1-7x^3+4x+8x^4+6x^5</code>. ' +
-      'It also supports products such as <code>2x(x-1)^2</code>, fractional coefficients (<code>x/2+3</code>), and decimals with comma (<code>0,5x^2</code>). ' +
-      'The applet sorts the polynomial, reduces the like terms, and analyzes each piece.',
+      'It also accepts products such as <code>2x(x-1)^2</code>, fractional coefficients (<code>x/2+3</code>) and decimals (<code>0.5x^2</code>). ' +
+      'The applet sorts the polynomial, combines like terms and analyzes each part.',
       [{ id: 'p', type: 'text', label: 'Polynomial P(x)', value: '1-7x^3+4x+8x^4+6x^5', ancho: '26rem' },
-      { id: 'tab', type: 'check', label: 'View the coefficient table', value: true },
+      { id: 'tab', type: 'check', label: 'Show the coefficient table', value: true },
       {
         type: 'presets', list: [
-          { label: '1−7x³+4x+8x⁴+6x⁵', title: 'Unordered and with a gap in x²', apply: function (c) { c.p.value = '1-7x^3+4x+8x^4+6x^5'; } },
-          { label: '7x³−4x²+1+8x−5x⁴', title: 'The same polynomial, messy', apply: function (c) { c.p.value = '7x^3-4x^2+1+8x-5x^4'; } },
-          { label: '4x⁶−2x⁴−3x²−2x+1', title: 'Orderly but incomplete', apply: function (c) { c.p.value = '4x^6-2x^4-3x^2-2x+1'; } },
-          { label: 'x³−4x²+5x−2', title: 'Monica and complete', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; } },
-          { label: '7x³−6x³+4x²', title: 'Similar terms should be reduced', apply: function (c) { c.p.value = '4x^5-2x^4+7x^3-6x^3+4x^2'; } },
+          { label: '1−7x³+4x+8x⁴+6x⁵', title: 'Out of order and with no x² term', apply: function (c) { c.p.value = '1-7x^3+4x+8x^4+6x^5'; } },
+          { label: '7x³−4x²+1+8x−5x⁴', title: 'The same polynomial, out of order', apply: function (c) { c.p.value = '7x^3-4x^2+1+8x-5x^4'; } },
+          { label: '4x⁶−2x⁴−3x²−2x+1', title: 'In order but incomplete', apply: function (c) { c.p.value = '4x^6-2x^4-3x^2-2x+1'; } },
+          { label: 'x³−4x²+5x−2', title: 'Monic and complete', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; } },
+          { label: '7x³−6x³+4x²', title: 'Like terms must be combined', apply: function (c) { c.p.value = '4x^5-2x^4+7x^3-6x^3+4x^2'; } },
           { label: '−5', title: 'Constant polynomial', apply: function (c) { c.p.value = '-5'; } },
-          { label: 'x−x', title: 'Null polynomial', apply: function (c) { c.p.value = 'x-x'; } }
+          { label: 'x−x', title: 'Zero polynomial', apply: function (c) { c.p.value = 'x-x'; } }
         ]
       }],
       function (v) {
@@ -126,7 +126,7 @@
         var nulo = S.pEsCero(p);
         var g = S.pGrado(p);
         var L = terminos(p);
-        var h = S.expr('Orderly and reduced writing', T(p) + (nulo ? '\\quad\\text{(polynomial null)}' : ''));
+        var h = S.expr('In standard form', T(p) + (nulo ? '\\quad\\text{(zero polynomial)}' : ''));
 
         h += S.terminosHTML(p);
 
@@ -135,11 +135,11 @@
         var monico = !nulo && S.pLider(p).n === 1n && S.pLider(p).d === 1n;
 
         h += S.kvs([
-          'Grade: <b>' + S.pGradoTxt(p) + '</b>',
-          'Main coefficient: <b>' + (nulo ? '—' : K(S.pLider(p).tex(true))) + '</b>',
+          'Degree: <b>' + S.pGradoTxt(p) + '</b>',
+          'Leading coefficient: <b>' + (nulo ? '—' : K(S.pLider(p).tex(true))) + '</b>',
           'Constant term: <b>' + K(S.pIndep(p).tex(true)) + '</b>',
           'Non-null terms: <b>' + L.length + '</b> (' + nombrePorTerminos(L.length) + ')',
-          'Monica: ' + S.badge(monico ? 'yes' : 'no', monico ? 'si' : 'no'),
+          'Monic: ' + S.badge(monico ? 'yes' : 'no', monico ? 'si' : 'no'),
           'Complete: ' + S.badge(nulo ? 'not applicable' : (completo ? 'yes' : 'no'), completo && !nulo ? 'si' : 'info')
         ]);
 
@@ -152,36 +152,36 @@
           }
           h += S.tabla(cab, [fila1, fila2]);
           h += '<div class="mx-info">The subscript of the coefficient always coincides with the exponent of the accompanying $x$: ' +
-            '$a_k$ go with $x^k$. When a coefficient is worth $0$ the term is not written, but the gap exists.</div>';
+            '$a_k$ goes with $x^k$. When a coefficient is $0$ the term is not written, but the place is still there.</div>';
         }
 
-        h += S.paso(1, 'It <b>reduce</b> the like terms (those of the same degree) taking common factor the power: ' +
+        h += S.paso(1, 'We <b>combine</b> like terms (those of the same degree) by factoring out the power: ' +
           '$7x^3 - 6x^3 = (7-6)x^3 = x^3$.');
-        h += S.paso(2, 'It <b>ordenan</b> powers from highest to lowest. The commutative property of the sum ensures that the polynomial does not change, ' +
-          'but this is how you read the degree and the main coefficient in one stroke.', 'ap-paso-clave');
+        h += S.paso(2, 'We <b>order</b> the powers from highest to lowest. The commutative property of addition guarantees that the polynomial does not change, ' +
+          'but this way the degree and the leading coefficient can be read at a glance.', 'ap-paso-clave');
         h += S.paso(3, nulo
-          ? 'All coefficients are $0$: is the <b>null polynomial</b> $0(x)$, the only one who is not assigned a degree.'
+          ? 'All the coefficients are $0$: it is the <b>zero polynomial</b> $0(x)$, the only one that is not assigned a degree.'
           : (g === 0
-            ? 'Only the constant term remains, so the degree is $0$: the zero degree polynomials are the non-zero real numbers.'
-            : 'The greatest exponent with non-zero coefficient is $' + g + '$, then $\\\\text{deg}(P) = ' + g +
-            '$ and the main coefficient is $' + S.pLider(p).tex(true) + '$, it can never be zero.'), 'ap-paso-clave');
+            ? 'Only the constant term remains, so the degree is $0$: the polynomials of degree zero are the nonzero real numbers.'
+            : 'The greatest exponent with non-zero coefficient is $' + g + '$, so $\\text{degree}(P) = ' + g +
+            '$ and the leading coefficient is $' + S.pLider(p).tex(true) + '$, which can never be zero.'), 'ap-paso-clave');
         return h;
       });
   };
 
   /* ---------------- 2 · valorHorner ------------------------------- */
   R.valorHorner = function (node) {
-    S.shell(node, 'Numerical value: direct substitution and horner',
-      'Write the polynomial with <code>^</code> (e.g. <code>3x^4-5x^2+2x-7</code>) and the value of the indeterminate as an integer or fraction: ' +
-      '<code>2</code>, <code>-3</code>, <code>1/2</code>. The applet calculates $P(a)$ by the two paths and compares the number of operations.',
+    S.shell(node, 'Value of a polynomial: direct substitution and Horner',
+      'Enter the polynomial with <code>^</code> (e.g. <code>3x^4-5x^2+2x-7</code>) and the value of the variable as an integer or a fraction: ' +
+      '<code>2</code>, <code>-3</code>, <code>1/2</code>. The applet calculates $P(a)$ in both ways and compares the number of operations.',
       [{ id: 'p', type: 'text', label: 'Polynomial P(x)', value: '3x^4-5x^2+2x-7', ancho: '24rem' },
       { id: 'a', type: 'text', label: 'Value of x', value: '2', ancho: '9rem' },
-      { id: 'dir', type: 'check', label: 'See the direct substitution', value: true },
+      { id: 'dir', type: 'check', label: 'Show the direct substitution', value: true },
       {
         type: 'presets', list: [
           { label: '3x⁴−5x²+2x−7 in x=2', apply: function (c) { c.p.value = '3x^4-5x^2+2x-7'; c.a.value = '2'; } },
-          { label: 'x³−4x²+5x−2 in x=1', title: 'The result is 0: x=1 is root', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; c.a.value = '1'; } },
-          { label: '4y³−3y+7 en −1', apply: function (c) { c.p.value = '4x^3-3x+7'; c.a.value = '-1'; } },
+          { label: 'x³−4x²+5x−2 in x=1', title: 'The result is 0: x=1 is a root', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; c.a.value = '1'; } },
+          { label: '4y³−3y+7 at −1', apply: function (c) { c.p.value = '4x^3-3x+7'; c.a.value = '-1'; } },
           { label: '4x²−1 in x=1/2', title: 'Fractional value, exact calculation', apply: function (c) { c.p.value = '4x^2-1'; c.a.value = '1/2'; } },
           { label: '3x⁴+x²/5−2 in x=5', apply: function (c) { c.p.value = '3x^4+x^2/5-2'; c.a.value = '5'; } },
           { label: 'x⁶−1 in x=−2', apply: function (c) { c.p.value = 'x^6-1'; c.a.value = '-2'; } }
@@ -218,41 +218,42 @@
         }
 
         /* Horner */
-        var cab = ['Coefficients'], filaC = ['of $P$'], filaH = ['acumulado'];
+        var cab = ['Coefficients'], filaC = ['of $P$'], filaH = ['running total'];
         for (var j = g; j >= 0; j--) { cab.push(K('a_{' + j + '}')); filaC.push(K(coef(p, j).tex(true))); }
         E.pasos.forEach(function (x) { filaH.push(K(x.tex(true))); });
         h += S.tabla(cab, [filaC, filaH]);
 
         var lista = E.pasos, det = '';
         for (var m = 1; m < lista.length; m++) {
-          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + at + ' + ' +
-            coef(p, g - m).tex(true) + ' = ' + lista[m].tex(true) + '$';
+          var ck = coef(p, g - m), neg = ck.n < 0n;
+          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + (a.n < 0n ? '\\left(' + at + '\\right)' : at) +
+            (neg ? ' - ' + ck.opuesto().tex(true) : ' + ' + ck.tex(true)) + ' = ' + lista[m].tex(true) + '$';
         }
-        h += S.paso(1, 'Accumulated starts at the main coefficient $' + coef(p, g).tex(true) +
-          '$ and in each box <b>multiply by ' + at + ' and the following coefficient is added</b>:' +
+        h += S.paso(1, 'The running total starts with the leading coefficient $' + coef(p, g).tex(true) +
+          '$ and in each box we <b>multiply by $' + at + '$ and add the next coefficient</b>:' +
           (det ? '<br>' + det : ''), 'ap-paso-clave');
-        h += S.paso(2, 'The last accumulated value is the numeric value: $P(' + at + ') = ' + E.valor.tex(true) + '$.');
-        h += S.paso(3, 'Why it works: just pull out common factor $x$ repeatedly,' +
+        h += S.paso(2, 'The last running total is the value: $P(' + at + ') = ' + E.valor.tex(true) + '$.');
+        h += S.paso(3, 'Why it works: just factor out $x$ repeatedly,' +
           KD('P(x) = \\Bigl(\\cdots\\bigl((a_n x + a_{n-1})x + a_{n-2}\\bigr)x + \\cdots\\Bigr)x + a_0,') +
-          'and that nested script is exactly the chain of multiplications and sums of the table.');
+          'and that nested form is exactly the chain of multiplications and additions in the table.');
 
         h += S.kvs([
-          'Grade: <b>' + g + '</b>',
-          'Direct substitution: <b>' + (2 * g - 1 > 0 ? 2 * g - 1 : g) + '</b> products approx. and <b>' + g + '</b> sumas',
-          'Horner: <b>' + g + '</b> products and <b>' + g + '</b> sumas',
-          E.valor.n === 0n ? 'How $P(' + at + ') = 0$, the Number ' + K(at) + ' is <b>root</b> of $P$' : 'It is not root: value is not zero'
+          'Degree: <b>' + g + '</b>',
+          'Direct substitution: <b>' + (2 * g - 1 > 0 ? 2 * g - 1 : g) + '</b> multiplications (approx.) and <b>' + g + '</b> additions',
+          'Horner: <b>' + g + '</b> multiplications and <b>' + g + '</b> additions',
+          E.valor.n === 0n ? 'Since $P(' + at + ') = 0$, the number ' + K(at) + ' is a <b>root</b> of $P$' : 'It is not a root: the value is not zero'
         ]);
-        h += '<div class="mx-info">The two paths give the same number, and so it must be: the numerical value does not depend on the method. ' +
-          'The advantage of Horner is that you never have to calculate large powers, so fewer errors are made and the calculation is shorter.</div>';
+        h += '<div class="mx-info">Both methods give the same number, as they must: the value does not depend on the method. ' +
+          'The advantage of Horner\'s method is that you never have to compute large powers, so there are fewer errors and the calculation is shorter.</div>';
         return h;
       });
   };
 
   /* ---------------- 3 · graficaValor ------------------------------ */
   R.graficaValor = function (node) {
-    S.shell(node, 'The numerical value in the graph',
-      'Write the polynomial (e.g. <code>x^3-4x^2+5x-2</code>) and move the slider of $a$. ' +
-      'The applet draws the curve $y = P(x)$ and marks the point $\\left(a, P(a)\\right)$: the height of the point <b> is</b> the numerical value.',
+    S.shell(node, 'The value of a polynomial on the graph',
+      'Enter the polynomial (e.g. <code>x^3-4x^2+5x-2</code>) and move the slider for $a$. ' +
+      'The applet draws the curve $y = P(x)$ and marks the point $\\left(a, P(a)\\right)$: the height of the point <b>is</b> the value of the polynomial.',
       [{ id: 'p', type: 'text', label: 'Polynomial P(x)', value: 'x^3-4x^2+5x-2', ancho: '22rem' },
       { id: 'a', type: 'range', label: 'a', value: 2, min: -4, max: 4, step: 0.5 },
       { id: 'lim', type: 'number', label: 'x from −L to L', value: 4, min: 2, max: 10 },
@@ -260,10 +261,10 @@
         type: 'presets', list: [
           { label: 'x³−4x²+5x−2', title: 'It has roots in 1 and 2', apply: function (c) { c.p.value = 'x^3-4x^2+5x-2'; c.a.value = 2; c.lim.value = 4; } },
           { label: 'x²−4', apply: function (c) { c.p.value = 'x^2-4'; c.a.value = -2; c.lim.value = 4; } },
-          { label: 'x²+1', title: 'Does not cut to axis: no real roots', apply: function (c) { c.p.value = 'x^2+1'; c.a.value = 0; c.lim.value = 3; } },
+          { label: 'x²+1', title: 'Does not cross the axis: no real roots', apply: function (c) { c.p.value = 'x^2+1'; c.a.value = 0; c.lim.value = 3; } },
           { label: '−x²+6x−5', apply: function (c) { c.p.value = '-x^2+6x-5'; c.a.value = 3; c.lim.value = 6; } },
           { label: 'x⁴−5x²+4', apply: function (c) { c.p.value = 'x^4-5x^2+4'; c.a.value = 1.5; c.lim.value = 3; } },
-          { label: '2x+3', title: 'Grade 1: A straight line', apply: function (c) { c.p.value = '2x+3'; c.a.value = -1.5; c.lim.value = 4; } }
+          { label: '2x+3', title: 'Degree 1: a straight line', apply: function (c) { c.p.value = '2x+3'; c.a.value = -1.5; c.lim.value = 4; } }
         ]
       }],
       function (v) {
@@ -279,7 +280,7 @@
           curvas: [{ f: function (x) { return S.pEvalNum(p, x); }, col: COL.azul, label: 'y = P(x)', lx: 700, ly: 70 }],
           puntos: [{ x: a, y: Math.max(rg.lo, Math.min(rg.hi, ya)), col: COL.rojo, tex: 'P(' + S.kf(a, 2) + ') = ' + S.kf(ya, 3) }],
           label: 'Graph of P(x) with numerical value marked',
-          cap: 'Each numerical value is the height of the curve over the point $x = a$. Where the curve crosses the horizontal axis the numerical value is zero: there are the roots.'
+          cap: 'Each value of the polynomial is the height of the curve over the point $x = a$. Where the curve crosses the horizontal axis the value is zero: that is where the roots are.'
         });
 
         var h = S.resultado(K(S.kf(ya, 4)), 'height of the curve in $x = ' + S.kf(a, 2) + '$');
@@ -290,7 +291,7 @@
           'Degree of polynomial: <b>' + S.pGradoTxt(p) + '</b>',
           'Constant term $P(0) = ' + S.pIndep(p).tex(true) + '$'
         ]);
-        h += '<div class="mx-info">Observe two facts that will be used throughout the subject: the constant term is always $P(0)$, ' +
+        h += '<div class="mx-info">Note two facts that will be used throughout the unit: the constant term is always $P(0)$, ' +
           'and the points where the graph intersects the horizontal axis are exactly the values of $x$ with $P(x) = 0$.</div>';
         return h;
       });
@@ -299,17 +300,17 @@
   /* ---------------- 4 · igualdadPol ------------------------------- */
   R.igualdadPol = function (node) {
     S.shell(node, 'Equality of polynomials',
-      'Write two polynomials (it supports parentheses and products: <code>(x-1)(x+1)</code>) and the applet compares its coefficients one by one. ' +
-      'Two polynomials are the same when they match <b>all</b> coefficients of the same degree.',
+      'Enter two polynomials (parentheses and products are allowed: <code>(x-1)(x+1)</code>) and the applet compares their coefficients one by one. ' +
+      'Two polynomials are equal when <b>all</b> coefficients of the same degree match.',
       [{ id: 'p', type: 'text', label: 'Polynomial P(x)', value: '7x^3-5x^4-4x^2+8x+1', ancho: '20rem' },
       { id: 'q', type: 'text', label: 'Polynomial Q(x)', value: '7x^3-4x^2+1+8x-5x^4', ancho: '20rem' },
       {
         type: 'presets', list: [
-          { label: 'Unordered vs. orderly', apply: function (c) { c.p.value = '7x^3-5x^4-4x^2+8x+1'; c.q.value = '7x^3-4x^2+1+8x-5x^4'; } },
+          { label: 'Unordered vs. ordered', apply: function (c) { c.p.value = '7x^3-5x^4-4x^2+8x+1'; c.q.value = '7x^3-4x^2+1+8x-5x^4'; } },
           { label: 'x²−1 vs (x−1)(x+1)', apply: function (c) { c.p.value = 'x^2-1'; c.q.value = '(x-1)(x+1)'; } },
-          { label: '(x+3)² vs x²+9', title: 'Classic Error', apply: function (c) { c.p.value = '(x+3)^2'; c.q.value = 'x^2+9'; } },
+          { label: '(x+3)² vs x²+9', title: 'Classic mistake', apply: function (c) { c.p.value = '(x+3)^2'; c.q.value = 'x^2+9'; } },
           { label: '(x+3)² vs x²+6x+9', apply: function (c) { c.p.value = '(x+3)^2'; c.q.value = 'x^2+6x+9'; } },
-          { label: 'x/2+3 vs 0,5x+3', apply: function (c) { c.p.value = 'x/2+3'; c.q.value = '0,5x+3'; } },
+          { label: 'x/2+3 vs 0.5x+3', apply: function (c) { c.p.value = 'x/2+3'; c.q.value = '0.5x+3'; } },
           { label: 'x³−x vs x(x−1)(x+1)', apply: function (c) { c.p.value = 'x^3-x'; c.q.value = 'x(x-1)(x+1)'; } }
         ]
       }],
@@ -326,10 +327,10 @@
           filas.push({
             clase: ok ? '' : 'ap-ko',
             celdas: [K('x^{' + k + '}'), K(cp.tex(true)), K(cq.tex(true)),
-              S.badge(ok ? 'match' : 'different', ok ? 'si' : 'no')]
+              S.badge(ok ? 'they match' : 'differ', ok ? 'si' : 'no')]
           });
         }
-        h += S.tabla(['Grade', 'Coefficient of P', 'coefficient of Q', 'Equal?'], filas);
+        h += S.tabla(['Degree', 'Coefficient of P', 'Coefficient of Q', 'Equal?'], filas);
 
         var vals = [];
         [-2, -1, 0, 1, 2].forEach(function (x) {
@@ -343,11 +344,11 @@
           (iguales
             ? 'All coefficients of the same degree match, so $P(x) = Q(x)$ and take the same numerical value for any $x$. ' +
             'Writing the terms in another order does not change the polynomial.'
-            : 'There is at least one degree to which the coefficients do not match. A value of $x$ where the numerical values differ is sufficient to ensure that $P \\neq Q$.') +
+            : 'There is at least one degree where the coefficients do not match. One value of $x$ where the values differ is enough to show that $P \\neq Q$.') +
           '</div>';
         h += S.paso(1, 'The <b> equality of polynomials</b> is checked coefficient by coefficient, not by testing values: ' +
           'two different polynomials can coincide on a few points.', 'ap-paso-clave');
-        h += S.paso(2, 'The rest is decided at once: $P(x) - Q(x) = ' + T(S.pResta(p, q)) + '$, what is the null polynomial ' +
+        h += S.paso(2, 'The subtraction settles it at once: $P(x) - Q(x) = ' + T(S.pResta(p, q)) + '$, which is the zero polynomial ' +
           (iguales ? 'yes' : 'no') + '.');
         return h;
       });
@@ -357,43 +358,43 @@
   R.modeloPol = function (node) {
     var MODELOS = {
       coste: {
-        txt: '0,5x^2+8x+120', nombre: 'Total cost of production x units',
+        txt: '0.5x^2+8x+120', nombre: 'Total cost of production x units',
         ud: '€', min: 0, max: 40,
-        expl: 'The Independent Term $120$ is the <b>fixed Cost</b> (rent, insurance): it is paid even if nothing occurs, and coincides with $C(0)$. ' +
-          'The term $8x$ is the proportional variable cost and the term $0{,}5x^2$ indicates that producing more expensive each extra unit.'
+        expl: 'The constant term $120$ is the <b>fixed cost</b> (rent, insurance): it is paid even if nothing is produced, and it equals $C(0)$. ' +
+          'The term $8x$ is the proportional variable cost and the term $0.5x^2$ reflects that producing more makes each extra unit more expensive.'
       },
       ingreso: {
-        txt: '25x-0,1x^2', nombre: 'Revenue when selling x units',
+        txt: '30x-0.1x^2', nombre: 'Revenue when selling x units',
         ud: '€', min: 0, max: 40,
-        expl: 'If the price goes down when selling more units, the income is no longer proportional: the term appears $-0{,}1x^2$. ' +
-          'As $I(0) = 0$, the polynomial has no constant term.'
+        expl: 'If the price drops as more units are sold, revenue is no longer proportional: the term $-0.1x^2$ appears. ' +
+          'Since $I(0) = 0$, the polynomial has no constant term.'
       },
       beneficio: {
-        txt: '25x-0,1x^2-(0,5x^2+8x+120)', nombre: 'Benefit = ingreso − coste',
+        txt: '30x-0.1x^2-(0.5x^2+8x+120)', nombre: 'Profit = revenue − cost',
         ud: '€', min: 0, max: 40,
-        expl: 'The benefit is obtained <b>subtracting Polynomials</b>: $B(x) = I(x) - C(x)$. With few units it is negative (fixed costs are not covered) ' +
-          'from a certain point on, it becomes positive.'
+        expl: 'Profit is obtained by <b>subtracting polynomials</b>: $B(x) = I(x) - C(x)$. With few units it is negative (the fixed costs are not covered), ' +
+          'between about $7$ and $30$ units it is positive and, if too much is produced, it becomes negative again because the cost grows faster than the income.'
       },
       area: {
         txt: '(x+4)(x+2)', nombre: 'Area of a rectangle of sides x+4 and x+2',
         ud: 'cm²', min: 0, max: 20,
-        expl: 'Multiply the two binomials da $x^2 + 6x + 8$: grade 2 is consistent with an area being a product of two lengths.'
+        expl: 'Multiplying the two binomials gives $x^2 + 6x + 8$: degree 2 is consistent with an area being a product of two lengths.'
       },
       caja: {
-        txt: 'x(20-2x)(12-2x)', nombre: 'Volume of a box without lid (carton 20 × 12 with x-side corners)',
+        txt: 'x(20-2x)(12-2x)', nombre: 'Volume of a box without a lid (20 × 12 cardboard with corner squares of side x)',
         ud: 'cm³', min: 0, max: 6,
-        expl: 'When trimming side squares $x$ at the corners and lifting the lashes, the base measures $20-2x$ by $12-2x$ and the height $x$. ' +
-          'Volume is a grade 3 polynomial, and it only makes sense for $0 < x < 6$.'
+        expl: 'Cutting squares of side $x$ at the corners and folding up the flaps, the base measures $20-2x$ by $12-2x$ and the height is $x$. ' +
+          'The volume is a degree-3 polynomial, and it only makes sense for $0 < x < 6$.'
       }
     };
     S.shell(node, 'Polynomials that model situations',
-      'Choose a model and the number of units (or the measure) and the applet develops the polynomial, calculates its numerical value and interprets it. ' +
-      'The value of $x$ is written as an integer or decimal point: <code>12</code>, <code>3,5</code>.',
+      'Choose a model and the number of units (or the measurement) and the applet expands the polynomial, calculates its value and interprets it. ' +
+      'The value of $x$ is entered as an integer or a decimal: <code>12</code>, <code>3.5</code>.',
       [{
         id: 'm', type: 'select', label: 'Model', value: 'coste', options: [
           { value: 'coste', label: 'Total cost C(x)' },
-          { value: 'ingreso', label: 'Income I(x)' },
-          { value: 'beneficio', label: 'Benefit B(x)' },
+          { value: 'ingreso', label: 'Revenue I(x)' },
+          { value: 'beneficio', label: 'Profit B(x)' },
           { value: 'area', label: 'Area of a rectangle' },
           { value: 'caja', label: 'Volume of a box' }
         ]
@@ -403,8 +404,8 @@
         type: 'presets', list: [
           { label: 'Cost of 12 units', apply: function (c) { c.m.value = 'coste'; c.x.value = '12'; } },
           { label: 'Fixed cost (x=0)', apply: function (c) { c.m.value = 'coste'; c.x.value = '0'; } },
-          { label: 'Entry of 30 units', apply: function (c) { c.m.value = 'ingreso'; c.x.value = '30'; } },
-          { label: 'Benefit with 5 units', title: 'Comes out negative', apply: function (c) { c.m.value = 'beneficio'; c.x.value = '5'; } },
+          { label: 'Revenue for 30 units', apply: function (c) { c.m.value = 'ingreso'; c.x.value = '30'; } },
+          { label: 'Profit with 5 units', title: 'Comes out negative', apply: function (c) { c.m.value = 'beneficio'; c.x.value = '5'; } },
           { label: 'Profit with 20 units', apply: function (c) { c.m.value = 'beneficio'; c.x.value = '20'; } },
           { label: 'Area with x=3', apply: function (c) { c.m.value = 'area'; c.x.value = '3'; } },
           { label: 'Box with x=2', apply: function (c) { c.m.value = 'caja'; c.x.value = '2'; } }
@@ -427,7 +428,7 @@
           throw Error('In this model the value of x makes sense between ' + M.min + ' and ' + M.max + '. Try another number.');
         var E = S.pEval(p, x);
         var h = S.expr(M.nombre, 'P(x) = ' + T(p));
-        h += S.resultado(K(E.valor.tex(true) + '\\;\\text{' + M.ud + '}'), 'value for $x = ' + x.tex(true) + '$');
+        h += S.resultado(K(E.valor.tex(true)) + ' ' + M.ud, 'value for $x = ' + x.tex(true) + '$');
         h += '<div class="mx-info">' + M.expl + '</div>';
 
         var filas = [];
@@ -438,14 +439,14 @@
         }
         h += S.tabla(['$x$', 'value of the model (' + M.ud + ')'], filas);
         h += S.kvs([
-          'Grade: <b>' + S.pGradoTxt(p) + '</b>',
-          'Main coefficient: <b>' + K(S.pLider(p).tex(true)) + '</b>',
-          'Constant term: <b>' + K(S.pIndep(p).tex(true)) + '</b> (value in $x = 0$)'
+          'Degree: <b>' + S.pGradoTxt(p) + '</b>',
+          'Leading coefficient: <b>' + K(S.pLider(p).tex(true)) + '</b>',
+          'Constant term: <b>' + K(S.pIndep(p).tex(true)) + '</b> (value at $x = 0$)'
         ]);
-        h += S.paso(1, 'Modeling consists of translating the statement into a polynomial; from there, answering “how much is it worth for such a quantity?” ' +
-          'is simply to calculate a <b>numerical value</b>.', 'ap-paso-clave');
+        h += S.paso(1, 'Modeling means translating the problem statement into a polynomial; from there, answering “what is its value for a given quantity?” ' +
+          'is simply calculating a <b>value of the polynomial</b>.', 'ap-paso-clave');
         h += S.paso(2, 'Beware of the domain: although the polynomial is defined for every real number, the problem only admits meaningful values ' +
-          '(do not occur $-3$ units are not cut corners of $8$ cm in a carton of $12$ cm wide).');
+          '(you cannot produce $-3$ units or cut $8$ cm corners out of cardboard $12$ cm wide).');
         return h;
       });
   };
@@ -456,8 +457,8 @@
 
   /* ---------------- 6 · sumaRestaPol ------------------------------ */
   R.sumaRestaPol = function (node) {
-    S.shell(node, 'Add and subtract with the terms aligned',
-      'Write the two polynomials with <code>^</code> for the exponents: <code>2x^4-3x^3+2x^2+4x-1</code>. ' +
+    S.shell(node, 'Adding and subtracting with aligned terms',
+      'Enter the two polynomials with <code>^</code> for the exponents: <code>2x^4-3x^3+2x^2+4x-1</code>. ' +
       'The applet places them one below the other, aligned by degrees, and adds or subtracts column by column.',
       [{ id: 'p', type: 'text', label: 'Polynomial P(x)', value: '2x^4-3x^3+2x^2+4x-1', ancho: '20rem' },
       { id: 'q', type: 'text', label: 'Polynomial Q(x)', value: '7x^4-4x^3-5x+6', ancho: '20rem' },
@@ -467,11 +468,11 @@
       },
       {
         type: 'presets', list: [
-          { label: 'Classical sum', apply: function (c) { c.p.value = '2x^4-3x^3+2x^2+4x-1'; c.q.value = '7x^4-4x^3-5x+6'; c.op.value = 'mas'; } },
-          { label: 'With holes', apply: function (c) { c.p.value = 'x^8-x^7-x^6-2x^3+5x^2-1'; c.q.value = '8x^4-6x^3-2x+1'; c.op.value = 'mas'; } },
-          { label: 'Subtract', apply: function (c) { c.p.value = 'x^8-x^7-x^6-2x^3+5x^2-1'; c.q.value = '8x^4-6x^3-2x+1'; c.op.value = 'menos'; } },
-          { label: 'Loss of degree', title: 'The main coefficients are opposites', apply: function (c) { c.p.value = '3x^3+4x^2-1'; c.q.value = '-3x^3+5x-3'; c.op.value = 'mas'; } },
-          { label: 'The null polynomial comes out', apply: function (c) { c.p.value = 'x^2+3x-4'; c.q.value = 'x^2+3x-4'; c.op.value = 'menos'; } },
+          { label: 'Classic addition', apply: function (c) { c.p.value = '2x^4-3x^3+2x^2+4x-1'; c.q.value = '7x^4-4x^3-5x+6'; c.op.value = 'mas'; } },
+          { label: 'With gaps', apply: function (c) { c.p.value = 'x^8-x^7-x^6-2x^3+5x^2-1'; c.q.value = '8x^4-6x^3-2x+1'; c.op.value = 'mas'; } },
+          { label: 'Subtraction', apply: function (c) { c.p.value = 'x^8-x^7-x^6-2x^3+5x^2-1'; c.q.value = '8x^4-6x^3-2x+1'; c.op.value = 'menos'; } },
+          { label: 'The degree drops', title: 'The leading coefficients are opposites', apply: function (c) { c.p.value = '3x^3+4x^2-1'; c.q.value = '-3x^3+5x-3'; c.op.value = 'mas'; } },
+          { label: 'You get the zero polynomial', apply: function (c) { c.p.value = 'x^2+3x-4'; c.q.value = 'x^2+3x-4'; c.op.value = 'menos'; } },
           { label: 'Fractions', apply: function (c) { c.p.value = 'x/2+3'; c.q.value = 'x/3-1'; c.op.value = 'mas'; } }
         ]
       }],
@@ -484,7 +485,7 @@
         var gp = S.pGrado(p) === -Infinity ? 0 : S.pGrado(p);
         var gq = S.pGrado(q0) === -Infinity ? 0 : S.pGrado(q0);
         var g = Math.max(gp, gq);
-        if (g > 9) throw Error('Use polynomials of grade 9 at most so that the column table reads well.');
+        if (g > 9) throw Error('Use polynomials of degree 9 at most so that the column table is easy to read.');
 
         var cab = [''], f1 = ['P(x)'], f2 = [(resta ? '−Q(x)' : '+Q(x)')], f3 = ['Result'];
         for (var k = g; k >= 0; k--) {
@@ -496,51 +497,51 @@
         var h = S.tabla(cab, [f1, f2, { clase: 'ap-hi', celdas: f3 }]);
         h += S.expr(resta ? 'P(x) − Q(x)' : 'P(x) + Q(x)', T(res));
 
-        if (resta) h += S.expr('Opposite of Subtracting', '-Q(x) = ' + T(S.pOpuesto(q0)));
+        if (resta) h += S.expr('Opposite of the subtrahend', '-Q(x) = ' + T(S.pOpuesto(q0)));
 
         var gr = S.pGrado(res);
         h += S.kvs([
-          'Grade of P: <b>' + S.pGradoTxt(p) + '</b>',
-          'Grade of Q: <b>' + S.pGradoTxt(q0) + '</b>',
+          'Degree of P: <b>' + S.pGradoTxt(p) + '</b>',
+          'Degree of Q: <b>' + S.pGradoTxt(q0) + '</b>',
           'Degree of result: <b>' + S.pGradoTxt(res) + '</b>',
-          gr === g ? S.badge('the higher degree is preserved', 'si') : S.badge('the grade has gone down', 'no')
+          gr === g ? S.badge('the higher degree is kept', 'si') : S.badge('the degree has gone down', 'no')
         ]);
-        h += S.paso(1, 'They add (or subtract) only the coefficients of <b>the same power</b>: like terms. ' +
+        h += S.paso(1, 'We add (or subtract) only the coefficients of <b>the same power</b>: like terms. ' +
           'Where one polynomial has no term, the coefficient is $0$ and the column is filled with the other.', 'ap-paso-clave');
-        if (resta) h += S.paso(2, 'Subtract is to add the <b>opposite</b>: $P - Q = P + (-Q)$, and $-Q$ you get by changing sign <b>all</b> the coefficients of $Q$. ' +
-          'Here most fail: only the first sign is changed.', 'ap-paso-avi');
+        if (resta) h += S.paso(2, 'Subtracting means adding the <b>opposite</b>: $P - Q = P + (-Q)$, and $-Q$ is obtained by changing the sign of <b>all</b> the coefficients of $Q$. ' +
+          'This is where most mistakes happen: only the first sign gets changed.', 'ap-paso-avi');
         h += S.paso(resta ? 3 : 2, gr === g
-          ? 'The sum degree is the higher of the two degrees, because the main coefficients have not been cancelled.'
-          : 'The degree coefficients $' + g + '$ were opposites and have been nullified: the degree has <b>down</b>. ' +
-          'When adding polynomials the degree never increases, but it can decrease.', 'ap-paso-clave');
+          ? 'The degree of the sum is the higher of the two degrees, because the leading coefficients have not canceled out.'
+          : 'The coefficients of degree $' + g + '$ were opposites and have canceled out: the degree has <b>dropped</b>. ' +
+          'The degree of the sum never exceeds the larger of the two, but it can be smaller.', 'ap-paso-clave');
         return h;
       });
   };
 
   /* ---------------- 7 · productoCruzado --------------------------- */
   R.productoCruzado = function (node) {
-    S.shell(node, 'Multiply with cross product table',
-      'Write the two factors (<code>3x^4-2x^2+x-1</code>, <code>-2x^5-3x^3+2</code>). The applet multiplies <b>all</b> terms of one ' +
-      'by all of the other, shows the table y then groups equal powers.',
+    S.shell(node, 'Multiplying with the cross-product table',
+      'Enter the two factors (<code>3x^4-2x^2+x-1</code>, <code>-2x^5-3x^3+2</code>). The applet multiplies <b>all</b> the terms of one ' +
+      'by all those of the other, shows the table and then groups equal powers.',
       [{ id: 'p', type: 'text', label: 'Factor P(x)', value: '3x^4-2x^2+x-1', ancho: '19rem' },
       { id: 'q', type: 'text', label: 'Factor Q(x)', value: '-2x^5-3x^3+2', ancho: '19rem' },
       {
         type: 'presets', list: [
           { label: '(3x⁴−2x²+x−1)(−2x⁵−3x³+2)', apply: function (c) { c.p.value = '3x^4-2x^2+x-1'; c.q.value = '-2x^5-3x^3+2'; } },
           { label: '(x+3)(x²−2x+4)', apply: function (c) { c.p.value = 'x+3'; c.q.value = 'x^2-2x+4'; } },
-          { label: '(x+1)(x−1)', title: 'Sum for difference', apply: function (c) { c.p.value = 'x+1'; c.q.value = 'x-1'; } },
+          { label: '(x+1)(x−1)', title: 'Sum times difference', apply: function (c) { c.p.value = 'x+1'; c.q.value = 'x-1'; } },
           { label: '3x²(2x²−4x+6)', title: 'Monomial by polynomial', apply: function (c) { c.p.value = '3x^2'; c.q.value = '2x^2-4x+6'; } },
           { label: '(x⁴+x³+x²+x+1)(x−1)', apply: function (c) { c.p.value = 'x^4+x^3+x^2+x+1'; c.q.value = 'x-1'; } },
-          { label: '(2x−1)(2x−1)', title: 'Square of a Difference', apply: function (c) { c.p.value = '2x-1'; c.q.value = '2x-1'; } }
+          { label: '(2x−1)(2x−1)', title: 'Square of a difference', apply: function (c) { c.p.value = '2x-1'; c.q.value = '2x-1'; } }
         ]
       }],
       function (v) {
         var p = P(v.p, 'x', 'the factor P(x)');
         var q = P(v.q, 'x', 'the factor Q(x)');
         if (S.pEsCero(p) || S.pEsCero(q))
-          return S.expr('Output', '0') + '<div class="mx-info">If one factor is the null polynomial, the product is the null polynomial.</div>';
+          return S.expr('Product', '0') + '<div class="mx-info">If one factor is the zero polynomial, the product is the zero polynomial.</div>';
         var TP1 = terminos(p), TQ = terminos(q);
-        if (TP1.length > 6 || TQ.length > 6) throw Error('Use factors with a maximum of 6 terms to make the table read well.');
+        if (TP1.length > 6 || TQ.length > 6) throw Error('Use factors with at most 6 terms so that the table is easy to read.');
         var prod = S.pMult(p, q);
 
         var cab = ['$\\times$'];
@@ -554,8 +555,8 @@
           filas.push(fila);
         });
         var h = S.tabla(cab, filas);
-        h += '<div class="mx-info">Each square applies the monomial rule ' +
-          '$\\left(a x^{n}\\right)\\left(b x^{m}\\right) = a\\,b\\;x^{n+m}$: the coefficients are multiplied and <b>suman</b> the exponents.</div>';
+        h += '<div class="mx-info">Each cell applies the monomial rule ' +
+          '$\\left(a x^{n}\\right)\\left(b x^{m}\\right) = a\\,b\\;x^{n+m}$: the coefficients are multiplied and the exponents are <b>added</b>.</div>';
 
         /* agrupación por grados */
         var mapa = {};
@@ -576,27 +577,27 @@
           };
         });
         h += S.tabla(['Power', 'The coefficients that fall there', 'Product term'], fg);
-        h += S.expr('Output', T(p) === '' ? '' : TP(p) + ' \\cdot ' + TP(q) + ' = ' + T(prod));
+        h += S.expr('Product', T(p) === '' ? '' : TP(p) + ' \\cdot ' + TP(q) + ' = ' + T(prod));
         h += S.kvs([
-          'Grades: <b>' + S.pGradoTxt(p) + '</b> y <b>' + S.pGradoTxt(q) + '</b>',
-          'Product Grade: <b>' + S.pGradoTxt(prod) + '</b> (the <b>sum</b> of the grades)',
-          'Calculated outputs: <b>' + (TP1.length * TQ.length) + '</b>',
+          'Degrees: <b>' + S.pGradoTxt(p) + '</b> and <b>' + S.pGradoTxt(q) + '</b>',
+          'Degree of the product: <b>' + S.pGradoTxt(prod) + '</b> (the <b>sum</b> of the degrees)',
+          'Products calculated: <b>' + (TP1.length * TQ.length) + '</b>',
           'Terms that remain: <b>' + terminos(prod).length + '</b>'
         ]);
-        h += S.paso(1, 'The property <b>distributive</b> is the one that authorizes to multiply all by all: $A(B+C) = AB + AC$, applied as many times as necessary.', 'ap-paso-clave');
-        h += S.paso(2, 'The product degree is the sum of the degrees because the higher degree term can only come out of multiplying the two ' +
-          'coefficients, and its product may not be zero.');
-        h += S.paso(3, 'In the beginning there are $' + TP1.length + ' \\cdot ' + TQ.length + ' = ' + (TP1.length * TQ.length) +
-          '$ summands; after grouping equal powers $' + terminos(prod).length + '$, always less or the same.');
+        h += S.paso(1, 'The <b>distributive</b> property is what allows us to multiply each term by each term: $A(B+C) = AB + AC$, applied as many times as needed.', 'ap-paso-clave');
+        h += S.paso(2, 'The degree of the product is the sum of the degrees because the highest-degree term can only come from multiplying the two ' +
+          'leading coefficients, and their product cannot be zero.');
+        h += S.paso(3, 'At first there are $' + TP1.length + ' \\cdot ' + TQ.length + ' = ' + (TP1.length * TQ.length) +
+          '$ terms; after grouping equal powers there are $' + terminos(prod).length + '$, always fewer or the same number.');
         return h;
       });
   };
 
   /* ---------------- 8 · notablesPol ------------------------------- */
   R.notablesPol = function (node) {
-    S.shell(node, 'Notable identities with numerical verification',
-      'Choose the identity and write the two pieces $A$ and $B$ (usually monomials: <code>3x</code>, <code>2</code>, <code>x^2</code>). ' +
-      'The applet develops, shows where each term comes from and checks the equality with a specific value of $x$.',
+    S.shell(node, 'Algebraic identities with numerical check',
+      'Choose the identity and enter the two pieces $A$ and $B$ (usually monomials: <code>3x</code>, <code>2</code>, <code>x^2</code>). ' +
+      'The applet expands, shows where each term comes from and checks the equality with a specific value of $x$.',
       [{
         id: 't', type: 'select', label: 'Identity', value: 'suma2', options: [
           { value: 'suma2', label: '(A + B)²' }, { value: 'resta2', label: '(A − B)²' },
@@ -605,7 +606,7 @@
       },
       { id: 'a', type: 'text', label: 'A', value: 'x', ancho: '8rem' },
       { id: 'b', type: 'text', label: 'B', value: '3', ancho: '8rem' },
-      { id: 'x', type: 'number', label: 'Check in x =', value: 2, min: -9, max: 9 },
+      { id: 'x', type: 'number', label: 'Check at x =', value: 2, min: -9, max: 9 },
       {
         type: 'presets', list: [
           { label: '(x+3)²', apply: function (c) { c.t.value = 'suma2'; c.a.value = 'x'; c.b.value = '3'; c.x.value = 2; } },
@@ -617,8 +618,8 @@
         ]
       }],
       function (v) {
-        var A = P(v.a, 'x', 'part A');
-        var B = P(v.b, 'x', 'the B piece');
+        var A = P(v.a, 'x', 'piece A');
+        var B = P(v.b, 'x', 'piece B');
         var x = S.entero(v.x, -9, 9, 'The value of x');
         var N = S.notable(v.t, A, B);
         var h = S.expr(N.nombre, N.izq + ' = ' + N.derTex);
@@ -632,7 +633,7 @@
           ['3AB^2', T(S.pEscala(S.pMult(A, B2), new F(3)))], ['B^3', T(S.pPot(B, 3))]];
         else piezas = [['A^3', T(S.pPot(A, 3))], ['-3A^2B', T(S.pEscala(S.pMult(A2, B), new F(-3)))],
           ['3AB^2', T(S.pEscala(S.pMult(A, B2), new F(3)))], ['-B^3', T(S.pOpuesto(S.pPot(B, 3)))]];
-        h += S.tabla(['Part of the formula', 'A and B are worth'], piezas.map(function (t) {
+        h += S.tabla(['Piece of the formula', 'With these A and B it equals'], piezas.map(function (t) {
           return { celdas: [K(t[0]), K(t[1])] };
         }));
 
@@ -645,17 +646,17 @@
         else izq = a.menos(b).por(a.menos(b)).por(a.menos(b));
         var der = S.pEval(N.der, new F(x)).valor;
         var ok = izq.cmp(der) === 0;
-        h += S.tabla(['$x$', '$A(x)$', '$B(x)$', 'Left side', 'Right side', 'Coincid?'],
+        h += S.tabla(['$x$', '$A(x)$', '$B(x)$', 'Left side', 'Right side', 'Do they match?'],
           [{
             celdas: [K(String(x)), K(a.tex(true)), K(b.tex(true)), K(izq.tex(true)), K(der.tex(true)),
               S.badge(ok ? 'yes' : 'no', ok ? 'si' : 'no')]
           }]);
 
-        h += S.paso(1, 'A remarkable identity is not a magic formula: it is the result of multiplying and grouping. ' +
-          'The two terms $AB$ of the square appear because $A \\cdot B$ and $B \\cdot A$ are similar terms and are added together.', 'ap-paso-clave');
-        h += S.paso(2, 'Checking with a particular value does not prove identity, but <b>detects errors</b>: if the two sides do not match, ' +
-          'i\'m sure the development is wrong.');
-        h += '<div class="mx-info">Very common mistake: $\\left(A+B\\right)^2 \\neq A^2 + B^2$. It lacks the double product, which here is worth ' +
+        h += S.paso(1, 'An algebraic identity is not a magic formula: it is the result of multiplying and grouping like terms. ' +
+          'The two $AB$ terms of the square appear because $A \\cdot B$ and $B \\cdot A$ are like terms and are added together.', 'ap-paso-clave');
+        h += S.paso(2, 'Checking with one particular value does not prove the identity, but it <b>detects errors</b>: if the two sides do not match, ' +
+          'the expansion is certainly wrong.');
+        h += '<div class="mx-info">Very common mistake: $\\left(A+B\\right)^2 \\neq A^2 + B^2$. The double product is missing; here it equals ' +
           '$' + T(S.pEscala(AB, new F(2))) + '$.</div>';
         return h;
       });
@@ -664,16 +665,16 @@
   /* ---------------- 9 · cuadradoGeom ----------------------------- */
   R.cuadradoGeom = function (node) {
     S.shell(node, 'Geometric proof of the square of a sum',
-      'Choose two lengths $a$ and $b$ (integers from 1 to 10) and the applet breaks down the side square $a+b$ into four pieces. ' +
-      'By adding their areas, identity is obtained.',
+      'Choose two lengths $a$ and $b$ (integers from 1 to 10) and the applet splits the square of side $a+b$ into four pieces. ' +
+      'Adding their areas gives the identity.',
       [{ id: 'a', type: 'number', label: 'a', value: 5, min: 1, max: 10 },
       { id: 'b', type: 'number', label: 'b', value: 3, min: 1, max: 10 },
-      { id: 'dif', type: 'check', label: 'See also the square of the difference', value: false },
+      { id: 'dif', type: 'check', label: 'Also show the square of the difference', value: false },
       {
         type: 'presets', list: [
           { label: 'a=5, b=3', apply: function (c) { c.a.value = 5; c.b.value = 3; c.dif.checked = false; } },
           { label: 'a=7, b=2', apply: function (c) { c.a.value = 7; c.b.value = 2; c.dif.checked = false; } },
-          { label: 'a=b=4', title: 'The four pieces are the same', apply: function (c) { c.a.value = 4; c.b.value = 4; c.dif.checked = false; } },
+          { label: 'a=b=4', title: 'The four pieces are equal', apply: function (c) { c.a.value = 4; c.b.value = 4; c.dif.checked = false; } },
           { label: 'a=10, b=1', apply: function (c) { c.a.value = 10; c.b.value = 1; c.dif.checked = false; } },
           { label: 'With the difference', apply: function (c) { c.a.value = 8; c.b.value = 3; c.dif.checked = true; } }
         ]
@@ -686,7 +687,7 @@
         var x0 = 120, y0 = 95;
         var la = a * esc, lb = b * esc;
         var body = '';
-        body += S.txt(W / 2, 46, 'The square on the side a + b = ' + (a + b) + ' it is divided into four pieces',
+        body += S.txt(W / 2, 46, 'The square of side a + b = ' + (a + b) + ' is split into four pieces',
           { size: 21, weight: '700', fill: COL.azulOsc });
         /* piezas */
         body += S.rect(x0, y0, la, la, 'rgba(25,118,210,.20)', COL.azul, { r: 2 });
@@ -707,7 +708,7 @@
         body += S.txt(x0 + lado / 2, y0 + lado + 50, 'total side: a + b = ' + (a + b), { size: 19, fill: COL.gris });
         /* cuentas a la derecha */
         var xr = x0 + lado + 80;
-        body += S.txt(xr, y0 + 30, 'Large square area', { size: 19, weight: '700', fill: COL.texto, anchor: 'start' });
+        body += S.txt(xr, y0 + 30, 'Area of the large square', { size: 19, weight: '700', fill: COL.texto, anchor: 'start' });
         body += S.txt(xr, y0 + 62, '(a + b)² = ' + (a + b) + '² = ' + Math.pow(a + b, 2), { size: 20, fill: COL.azulOsc, anchor: 'start' });
         body += S.txt(xr, y0 + 116, 'Sum of the four pieces', { size: 19, weight: '700', fill: COL.texto, anchor: 'start' });
         body += S.txt(xr, y0 + 148, 'a² + a·b + a·b + b²', { size: 20, fill: COL.texto, anchor: 'start' });
@@ -716,36 +717,36 @@
         body += S.txt(xr, y0 + 232, 'The two equal rectangles', { size: 19, weight: '700', fill: COL.texto, anchor: 'start' });
         body += S.txt(xr, y0 + 262, 'explain the double product 2ab', { size: 19, fill: COL.naranja, anchor: 'start' });
 
-        var h = S.svgWrap(body, W, H, 'Side square a+b divided into four pieces',
-          'The area of the large square can be counted in two ways: as $(a+b)^2$ or by adding the four pieces together. The two accounts have to do the same.');
-        h += S.expr('Identity read in the figure', '\\left(a + b\\right)^{2} = a^{2} + 2ab + b^{2}');
+        var h = S.svgWrap(body, W, H, 'Square of side a+b divided into four pieces',
+          'The area of the large square can be counted in two ways: as $(a+b)^2$ or by adding the four pieces. The two calculations must give the same result.');
+        h += S.expr('Identity read from the figure', '\\left(a + b\\right)^{2} = a^{2} + 2ab + b^{2}');
         h += S.expr('With these numbers', '\\left(' + a + ' + ' + b + '\\right)^{2} = ' + (a * a) + ' + 2 \\cdot ' + a + ' \\cdot ' + b +
           ' + ' + (b * b) + ' = ' + Math.pow(a + b, 2));
         if (v.dif) {
-          if (b >= a) h += '<div class="mx-info">To see the square of the difference you need $a > b$; test with $a = 8$ and $b = 3$.</div>';
+          if (b >= a) h += '<div class="mx-info">To see the square of the difference you need $a > b$; try $a = 8$ and $b = 3$.</div>';
           else {
             h += S.expr('Square of the difference', '\\left(a - b\\right)^{2} = a^{2} - 2ab + b^{2}');
-            h += '<div class="mx-info">It reads in the same figure: to the side square $a$ are removed the two rectangles $ab$, ' +
-              'but in doing so it has been taken away <b>twice</b> el Cuadradito $b^2$, so it has to be returned. With $a = ' + a + '$ y $b = ' + b +
+            h += '<div class="mx-info">It can be read from the same figure: from the square of side $a$ we remove the two rectangles $ab$, ' +
+              'but in doing so the small square $b^2$ has been removed <b>twice</b>, so it must be added back. With $a = ' + a + '$ and $b = ' + b +
               '$: $' + (a * a) + ' - 2 \\cdot ' + (a * b) + ' + ' + (b * b) + ' = ' + Math.pow(a - b, 2) + ' = ' + (a - b) + '^2$.</div>';
           }
         }
-        h += S.paso(1, 'Counting the same area in two different ways is a complete demonstration for positive lengths.', 'ap-paso-clave');
-        h += S.paso(2, 'Algebraic identity goes further than the figure: it also applies to negative numbers and to any polynomials in the place of $a$ and $b$.');
+        h += S.paso(1, 'Counting the same area in two different ways is a complete proof for positive lengths.', 'ap-paso-clave');
+        h += S.paso(2, 'The algebraic identity goes further than the figure: it also holds for negative numbers and for any polynomials in place of $a$ and $b$.');
         return h;
       });
   };
 
   /* ---------------- 10 · trianguloPascal ------------------------- */
   R.trianguloPascal = function (node) {
-    S.shell(node, 'Tartaglia triangle and Newton binomial',
-      'Choose the exponent $n$ (from 0 to 10) and, if you want, the pieces $A$ and $B$ of the binomial (<code>x</code>, <code>2</code>, <code>3x</code>...). ' +
-      'The row $n$ of the triangle gives the coefficients of the development of $\\left(A+B\\right)^n$.',
+    S.shell(node, 'Pascal’s (Tartaglia’s) triangle and the binomial theorem',
+      'Choose the exponent $n$ (from 0 to 10) and, if you like, the pieces $A$ and $B$ of the binomial (<code>x</code>, <code>2</code>, <code>3x</code>…). ' +
+      'Row $n$ of the triangle gives the coefficients of the expansion of $\\left(A+B\\right)^n$.',
       [{ id: 'n', type: 'range', label: 'n', value: 4, min: 0, max: 10, step: 1 },
       { id: 'a', type: 'text', label: 'A', value: 'x', ancho: '8rem' },
       { id: 'b', type: 'text', label: 'B', value: '2', ancho: '8rem' },
       {
-        id: 'sg', type: 'select', label: 'Binomio', value: 'mas', options: [
+        id: 'sg', type: 'select', label: 'Binomial', value: 'mas', options: [
           { value: 'mas', label: '(A + B)ⁿ' }, { value: 'menos', label: '(A − B)ⁿ' }]
       },
       {
@@ -760,8 +761,8 @@
       }],
       function (v) {
         var n = S.entero(v.n, 0, 10, 'The exponent n');
-        var A = P(v.a, 'x', 'part A');
-        var B = P(v.b, 'x', 'the B piece');
+        var A = P(v.a, 'x', 'piece A');
+        var B = P(v.b, 'x', 'piece B');
         var neg = (v.sg === 'menos');
 
         /* figura del triángulo */
@@ -771,7 +772,7 @@
           for (var k = 0; k <= i; k++) f.push(comb(i, k));
           filas.push(f);
         }
-        var body = S.txt(W / 2, 44, 'Tartaglia (or Pascal\'s) triangle to the row ' + n,
+        var body = S.txt(W / 2, 44, 'Pascal’s (Tartaglia’s) triangle up to row ' + n,
           { size: 21, weight: '700', fill: COL.azulOsc });
         var dx = Math.min(74, (W - 200) / (n + 1));
         filas.forEach(function (f, i) {
@@ -785,8 +786,8 @@
         });
         body += S.txt(W / 2, 90 + (n + 1) * 40 + 4, 'each number is the sum of the two above it',
           { size: 17, fill: COL.gris });
-        var h = S.svgWrap(body, W, Math.max(380, Math.min(620, H + 30)), 'Tartaglia Triangle',
-          'The row $n$ has $n+1$ numbers, starts and ends at $1$ and is symmetrical. Each inner number is the sum of the two above.');
+        var h = S.svgWrap(body, W, Math.max(380, Math.min(620, H + 30)), 'Pascal’s triangle',
+          'Row $n$ has $n+1$ numbers, starts and ends with $1$ and is symmetrical. Each inner number is the sum of the two above it.');
 
         /* desarrollo simbólico con letras */
         var sim = '';
@@ -806,20 +807,20 @@
 
         var filaN = filas[n];
         h += S.tabla(['k'].concat(filaN.map(function (_, k) { return String(k); })),
-          [['coeficiente'].concat(filaN.map(function (c) { return K(String(c)); })),
+          [['coefficient'].concat(filaN.map(function (c) { return K(String(c)); })),
           ['term'].concat(filaN.map(function (c, k) {
             return K(((c === 1) ? '' : String(c)) + letraPot('a', n - k) + letraPot('b', k) || '1');
           }))]);
         h += S.kvs([
           'Number of terms: <b>' + (n + 1) + '</b>',
           'Sum of the row: <b>' + Math.pow(2, n) + ' = 2^' + n + '</b>',
-          'Degree of development: <b>' + S.pGradoTxt(pot) + '</b>',
+          'Degree of the expansion: <b>' + S.pGradoTxt(pot) + '</b>',
           neg ? 'The signs alternate: $+,-,+,-\\ldots$' : 'All signs are $+$'
         ]);
-        h += S.paso(1, 'In each term the exponents of $a$ and $b$ always add $' + n + '$: hence the degree of development is $n$ times the degree of binomial.', 'ap-paso-clave');
-        h += S.paso(2, 'The row $n$ is constructed by adding the two numbers above, or with the combinatorial numbers ' +
-          '$\\binom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$. For $n = 2$ and $n = 3$ the usual notable identities are obtained.');
-        h += S.paso(3, 'If the binomial is a difference, write $A - B = A + (-B)$: the odd powers of $-B$ are negative and therefore the signs alternate.');
+        h += S.paso(1, 'In each term the exponents of $a$ and $b$ always add $' + n + '$: that is why the degree of the expansion is $n$ times the degree of the binomial.', 'ap-paso-clave');
+        h += S.paso(2, 'Row $n$ is built by adding the two numbers above, or with the binomial coefficients ' +
+          '$\\binom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$. For $n = 2$ and $n = 3$ we get the familiar algebraic identities.');
+        h += S.paso(3, 'If the binomial is a difference, write $A - B = A + (-B)$: the odd powers of $-B$ are negative, and that is why the signs alternate.');
         return h;
       });
   };
@@ -831,81 +832,81 @@
   /* ---------------- 11 · divisionLargaPaso ----------------------- */
   R.divisionLargaPaso = function (node) {
     S.shell(node, 'Long division step by step',
-      'Write the dividend and divisor with <code>^</code> (e.g. <code>6x^4+11x^3-9x^2-25x+10</code> between <code>2x^2+x-3</code>). ' +
-      'The applet makes the division in the usual box and explains each stage.',
+      'Enter the dividend and divisor with <code>^</code> (e.g. <code>6x^4+11x^3-9x^2-25x+10</code> divided by <code>2x^2+x-3</code>). ' +
+      'The applet sets out the long division in the usual layout and explains each stage.',
       [{ id: 'a', type: 'text', label: 'Dividend D(x)', value: '6x^4+11x^3-9x^2-25x+10', ancho: '20rem' },
-      { id: 'b', type: 'text', label: 'Divider d(x)', value: '2x^2+x-3', ancho: '16rem' },
+      { id: 'b', type: 'text', label: 'Divisor d(x)', value: '2x^2+x-3', ancho: '16rem' },
       {
         type: 'presets', list: [
           { label: '(6x⁴+11x³−9x²−25x+10) : (2x²+x−3)', apply: function (c) { c.a.value = '6x^4+11x^3-9x^2-25x+10'; c.b.value = '2x^2+x-3'; } },
           { label: '(x³+4x²−2x+1) : (x+5)', apply: function (c) { c.a.value = 'x^3+4x^2-2x+1'; c.b.value = 'x+5'; } },
           { label: '(x⁶−2x⁴+3x³−2x+6) : (x−1)', apply: function (c) { c.a.value = 'x^6-2x^4+3x^3-2x+6'; c.b.value = 'x-1'; } },
-          { label: 'Exact division', title: 'The rest comes out 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
+          { label: 'Exact division', title: 'The remainder comes out 0', apply: function (c) { c.a.value = 'x^3-4x^2+5x-2'; c.b.value = 'x-2'; } },
           { label: 'Fractional coefficients', apply: function (c) { c.a.value = '2x^3+x-1'; c.b.value = '2x-1'; } },
-          { label: 'Major grade divider', title: 'It cannot be divided', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
+          { label: 'Divisor of higher degree', title: 'The quotient is 0', apply: function (c) { c.a.value = '3x^2+2x-1'; c.b.value = '5x^4+1'; } }
         ]
       }],
       function (v) {
         var A = P(v.a, 'x', 'the dividend D(x)');
         var B = P(v.b, 'x', 'the divisor d(x)');
-        if (S.pEsCero(B)) throw Error('The divisor cannot be the null polynomial: it cannot be divided by zero.');
+        if (S.pEsCero(B)) throw Error('The divisor cannot be the zero polynomial: you cannot divide by zero.');
         var gA = S.pGrado(A), gB = S.pGrado(B);
         var D = S.pDiv(A, B);
         var h = '';
 
         if (gA < gB) {
-          h += S.expr('Quotient', '0') + S.expr('Rest', T(A));
-          h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">The divisor has a degree greater than the dividend</span>' +
-            'Here $\\\\text{deg}(D) = ' + S.pGradoTxt(A) + '$ and $\\\\text{deg}(d) = ' + S.pGradoTxt(B) + '$. ' +
-            'The division cannot be started: the quotient is the null polynomial and the rest is the dividend itself, ' +
-            'just as when dividing $3$ between $7$ in the whole. And it fits the identity: $' + T(A) + ' = ' + TP(B) + ' \\cdot 0 + ' + T(A) + '$.</div>';
+          h += S.expr('Quotient', '0') + S.expr('Remainder', T(A));
+          h += '<div class="ap-card ap-card-ko"><span class="ap-card-tit">The divisor has a higher degree than the dividend</span>' +
+            'Here $\\text{deg}(D) = ' + S.pGradoTxt(A) + '$ and $\\text{deg}(d) = ' + S.pGradoTxt(B) + '$. ' +
+            'The division cannot be started: the quotient is the zero polynomial and the remainder is the dividend itself, ' +
+            'just as when dividing $3$ by $7$ in the integers. And it fits the identity: $' + T(A) + ' = ' + TP(B) + ' \\cdot 0 + ' + T(A) + '$.</div>';
           return h;
         }
 
         h += S.divisionLargaHTML(A, B);
-        h += S.expr('Ratio c(x)', T(D.q)) + S.expr('Rest r(x)', T(D.r));
+        h += S.expr('Quotient c(x)', T(D.q)) + S.expr('Remainder r(x)', T(D.r));
 
         D.pasos.forEach(function (s, i) {
-          var texto = 'Partial dividend $' + s.dividendoTex + '$. His term of greatest degree between that of the divisor $' + s.monoTex +
-            '$, which is the next term of quotient. It multiplies throughout the divider, $' + s.productoTex +
-            '$, and subtracts: remains $' + s.restoTex + '$.';
+          var texto = 'Partial dividend $' + s.dividendoTex + '$. Its highest-degree term divided by that of the divisor gives $' + s.monoTex +
+            '$, which is the next term of the quotient. It is multiplied by the whole divisor, $' + s.productoTex +
+            '$, and subtracted: we are left with $' + s.restoTex + '$.';
           h += S.paso(i + 1, texto, i === D.pasos.length - 1 ? 'ap-paso-clave' : '');
         });
-        h += S.paso(D.pasos.length + 1, 'The degree of $' + T(D.r) + '$ is already less than the divisor degree, so the process ends: that is the <b>rest</b>.',
+        h += S.paso(D.pasos.length + 1, 'The degree of $' + T(D.r) + '$ is now lower than the degree of the divisor, so the process ends: that is the <b>remainder</b>.',
           'ap-paso-clave');
 
         var exacta = S.pEsCero(D.r);
         h += S.kvs([
           'Degree of dividend: <b>' + S.pGradoTxt(A) + '</b>',
-          'Divisor Grade: <b>' + S.pGradoTxt(B) + '</b>',
-          'Quotient Grade: <b>' + S.pGradoTxt(D.q) + '</b>',
-          'Degree of rest: <b>' + S.pGradoTxt(D.r) + '</b>',
+          'Degree of the divisor: <b>' + S.pGradoTxt(B) + '</b>',
+          'Degree of the quotient: <b>' + S.pGradoTxt(D.q) + '</b>',
+          'Degree of the remainder: <b>' + S.pGradoTxt(D.r) + '</b>',
           'Stages: <b>' + D.pasos.length + '</b>',
-          exacta ? S.badge('exact division', 'si') : S.badge('division with rest', 'info')
+          exacta ? S.badge('exact division', 'si') : S.badge('division with remainder', 'info')
         ]);
-        h += S.expr('Identity of the Division', T(A) + ' = ' + TP(B) + ' \\cdot ' + TP(D.q) + (exacta ? '' : ' + ' + TP(D.r)));
+        h += S.expr('Division identity', T(A) + ' = ' + TP(B) + ' \\cdot ' + TP(D.q) + (exacta ? '' : ' + ' + TP(D.r)));
         h += '<div class="mx-info">' + (exacta
-          ? 'As the remainder is null, $d(x)$ it is a <b>divider</b> of $D(x)$ and $D(x)$ is multiple of $d(x)$.'
-          : 'The remainder is not null: the division is not exact and $d(x)$ does not divide $D(x)$.') +
-          ' Note that the ratio is always $\\text{grade}(D) - \\text{grade}(d)$.</div>';
+          ? 'Since the remainder is zero, $d(x)$ is a <b>divisor</b> of $D(x)$ and $D(x)$ is a multiple of $d(x)$.'
+          : 'The remainder is not zero: the division is not exact and $d(x)$ does not divide $D(x)$.') +
+          ' Note that the degree of the quotient is always $\\text{deg}(D) - \\text{deg}(d)$.</div>';
         return h;
       });
   };
 
   /* ---------------- 12 · divisionMonomio ------------------------- */
   R.divisionMonomio = function (node) {
-    S.shell(node, 'Divide by a monomial, term to term',
-      'Writes the dividend and the divisor monomial by its coefficient and degree. For example, dividend ' +
-      '<code>8x^4-2x^3-2x^2-x+4</code> and divider $4x$ (coefficient <code>4</code>, grade <code>1</code>).',
+    S.shell(node, 'Dividing by a monomial, term by term',
+      'Enter the dividend and the monomial divisor through its coefficient and degree. For example, dividend ' +
+      '<code>8x^4-2x^3-2x^2-x+4</code> and divisor $4x$ (coefficient <code>4</code>, degree <code>1</code>).',
       [{ id: 'p', type: 'text', label: 'Dividend D(x)', value: '8x^4-2x^3-2x^2-x+4', ancho: '20rem' },
       { id: 'k', type: 'text', label: 'Monomial coefficient', value: '4', ancho: '9rem' },
-      { id: 'g', type: 'number', label: 'Degree of monomial', value: 1, min: 0, max: 5 },
+      { id: 'g', type: 'number', label: 'Degree of the monomial', value: 1, min: 0, max: 5 },
       {
         type: 'presets', list: [
           { label: '(8x⁴−2x³−2x²−x+4) : 4x', apply: function (c) { c.p.value = '8x^4-2x^3-2x^2-x+4'; c.k.value = '4'; c.g.value = 1; } },
           { label: '(6x⁵−9x³+3x²) : 3x²', title: 'Exact division', apply: function (c) { c.p.value = '6x^5-9x^3+3x^2'; c.k.value = '3'; c.g.value = 2; } },
           { label: '(x⁴+x²+1) : x³', apply: function (c) { c.p.value = 'x^4+x^2+1'; c.k.value = '1'; c.g.value = 3; } },
-          { label: '(12x³−4x²+8x) : 4', title: 'Grade 0: product to be scaled', apply: function (c) { c.p.value = '12x^3-4x^2+8x'; c.k.value = '4'; c.g.value = 0; } },
+          { label: '(12x³−4x²+8x) : 4', title: 'Degree 0: product by a scalar', apply: function (c) { c.p.value = '12x^3-4x^2+8x'; c.k.value = '4'; c.g.value = 0; } },
           { label: '(5x³+2x) : 2x²', apply: function (c) { c.p.value = '5x^3+2x'; c.k.value = '2'; c.g.value = 2; } },
           { label: '(x²+1) : x⁵', title: 'The divisor has a higher degree', apply: function (c) { c.p.value = 'x^2+1'; c.k.value = '1'; c.g.value = 5; } }
         ]
@@ -913,8 +914,8 @@
       function (v) {
         var p = P(v.p, 'x', 'the dividend D(x)');
         var k = S.fraccionTxt(v.k, 'The coefficient of the monomial');
-        if (k.n === 0n) throw Error('The coefficient of the monomial cannot be 0: the divisor cannot be the null polynomial. Write for example 4.');
-        var g = S.entero(v.g, 0, 5, 'The degree of monomial');
+        if (k.n === 0n) throw Error('The coefficient of the monomial cannot be 0: the divisor cannot be the zero polynomial. Enter, for example, 4.');
+        var g = S.entero(v.g, 0, 5, 'The degree of the monomial');
         var B = S.pMono(k, g);
         var filas = [], q = S.CERO(), r = S.CERO();
         terminos(p).forEach(function (t) {
@@ -922,36 +923,36 @@
           if (t.g >= g) {
             var c2 = t.c.entre(k);
             q = S.pSuma(q, S.pMono(c2, t.g - g));
-            reparto = ['the Quotient', K(monoTex(c2, t.g - g))];
+            reparto = ['to the quotient', K(monoTex(c2, t.g - g))];
           } else {
             r = S.pSuma(r, S.pMono(t.c, t.g));
-            reparto = ['to the rest', K(monoTex(t.c, t.g))];
+            reparto = ['to the remainder', K(monoTex(t.c, t.g))];
           }
           filas.push({
             clase: t.g >= g ? '' : 'ap-ko',
             celdas: [K(monoTex(t.c, t.g)), K('\\dfrac{' + monoTex(t.c, t.g) + '}{' + monoTex(k, g) + '}'), reparto[0], reparto[1]]
           });
         });
-        var h = S.expr('Proposed division', '\\dfrac{' + T(p) + '}{' + monoTex(k, g) + '}');
-        h += S.tabla(['Dividend term', 'Divided by monomial', 'Va', 'Result'], filas);
-        h += S.expr('Ratio c(x)', T(q)) + S.expr('Rest r(x)', T(r));
+        var h = S.expr('Division set up', '\\dfrac{' + T(p) + '}{' + monoTex(k, g) + '}');
+        h += S.tabla(['Dividend term', 'Divided by the monomial', 'Va', 'Result'], filas);
+        h += S.expr('Quotient c(x)', T(q)) + S.expr('Remainder r(x)', T(r));
 
         var D = S.pDiv(p, B);
         var ok = S.pIgual(D.q, q) && S.pIgual(D.r, r);
         h += S.kvs([
-          'Splitter: <b>' + K(monoTex(k, g)) + '</b> (degree ' + g + ')',
-          'Degree of rest: <b>' + S.pGradoTxt(r) + '</b>',
-          S.pEsCero(r) ? S.badge('exact division', 'si') : S.badge('remains', 'info'),
+          'Divisor: <b>' + K(monoTex(k, g)) + '</b> (degree ' + g + ')',
+          'Degree of the remainder: <b>' + S.pGradoTxt(r) + '</b>',
+          S.pEsCero(r) ? S.badge('exact division', 'si') : S.badge('there is a remainder', 'info'),
           'Matches the general algorithm: ' + S.badge(ok ? 'yes' : 'no', ok ? 'si' : 'no')
         ]);
-        h += S.paso(1, 'Dividing by a monomial is pure division: each term of the dividend is divided by the monomial using ' +
+        h += S.paso(1, 'Dividing by a monomial is just sharing out: each term of the dividend is divided by the monomial using ' +
           '$\\dfrac{a x^{n}}{b x^{m}} = \\dfrac{a}{b} x^{n-m}$.', 'ap-paso-clave');
-        h += S.paso(2, 'The terms of degree<b> less</b> than the divisor cannot be divided without negative exponents appearing ' +
-          '(and that is no longer a polynomial: those terms stay as they are in the <b>rest</b>.', 'ap-paso-avi');
+        h += S.paso(2, 'The terms of degree <b>lower</b> than that of the divisor cannot be divided without negative exponents appearing ' +
+          '(and that is no longer a polynomial): those terms stay as they are in the <b>remainder</b>.', 'ap-paso-avi');
         h += S.paso(3, 'Check: $' + TP(B) + ' \\cdot ' + TP(q) + (S.pEsCero(r) ? '' : ' + ' + TP(r)) + ' = ' +
-          T(S.pSuma(S.pMult(B, q), r)) + '$, this is the starting dividend.');
-        if (g === 0) h += '<div class="mx-info">With degree $0$ the divisor is a number: dividing between it is multiplying by its inverse, ' +
-          'that is, a product to scale. The rest is always nil.</div>';
+          T(S.pSuma(S.pMult(B, q), r)) + '$, which is the original dividend.');
+        if (g === 0) h += '<div class="mx-info">With degree $0$ the divisor is a number: dividing by it means multiplying by its reciprocal, ' +
+          'that is, multiplication by a scalar. The remainder is always zero.</div>';
         return h;
       });
   };
@@ -959,26 +960,26 @@
   /* ---------------- 13 · pruebaDivision -------------------------- */
   R.pruebaDivision = function (node) {
     S.shell(node, 'Identity checker D = d · c + r',
-      'Write the dividend, divisor and <b>your</b> quotient and remainder (leave the remainder at <code>0</code> if you think the division is accurate). ' +
-      'The applet checks the two conditions: that the identity is fulfilled and that the degree of the rest is less than that of the divisor.',
+      'Enter the dividend, the divisor and <b>your</b> quotient and remainder (leave the remainder as <code>0</code> if you think the division is exact). ' +
+      'The applet checks both conditions: that the identity holds and that the degree of the remainder is lower than that of the divisor.',
       [{ id: 'd', type: 'text', label: 'Dividend D(x)', value: 'x^4-3x^2+2x-1', ancho: '17rem' },
-      { id: 'v', type: 'text', label: 'Divider d(x)', value: 'x^2-2x+1', ancho: '14rem' },
+      { id: 'v', type: 'text', label: 'Divisor d(x)', value: 'x^2-2x+1', ancho: '14rem' },
       { id: 'c', type: 'text', label: 'Your quotient c(x)', value: 'x^2+2x', ancho: '14rem' },
       { id: 'r', type: 'text', label: 'Your remainder r(x)', value: '-1', ancho: '11rem' },
       {
         type: 'presets', list: [
-          { label: 'Right', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2+2x'; c.r.value = '-1'; } },
-          { label: 'Rest of degree too high', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2'; c.r.value = '2x^3-4x^2+2x-1'; } },
-          { label: 'Wrong ratio', apply: function (c) { c.d.value = 'x^3+4x^2-2x+1'; c.v.value = 'x+5'; c.c.value = 'x^2-x+3'; c.r.value = '14'; } },
-          { label: 'The same, well done', apply: function (c) { c.d.value = 'x^3+4x^2-2x+1'; c.v.value = 'x+5'; c.c.value = 'x^2-x+3'; c.r.value = '-14'; } },
-          { label: 'Exacta', apply: function (c) { c.d.value = 'x^3-4x^2+5x-2'; c.v.value = 'x-1'; c.c.value = 'x^2-3x+2'; c.r.value = '0'; } },
+          { label: 'Correct', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2+2x'; c.r.value = '-1'; } },
+          { label: 'Remainder of too high a degree', apply: function (c) { c.d.value = 'x^4-3x^2+2x-1'; c.v.value = 'x^2-2x+1'; c.c.value = 'x^2'; c.r.value = '2x^3-4x^2+2x-1'; } },
+          { label: 'Wrong quotient', apply: function (c) { c.d.value = 'x^3+4x^2-2x+1'; c.v.value = 'x+5'; c.c.value = 'x^2-x+3'; c.r.value = '14'; } },
+          { label: 'The same one, done right', apply: function (c) { c.d.value = 'x^3+4x^2-2x+1'; c.v.value = 'x+5'; c.c.value = 'x^2-x+3'; c.r.value = '-14'; } },
+          { label: 'Exact', apply: function (c) { c.d.value = 'x^3-4x^2+5x-2'; c.v.value = 'x-1'; c.c.value = 'x^2-3x+2'; c.r.value = '0'; } },
           { label: 'With fractions', apply: function (c) { c.d.value = '2x^3+x-1'; c.v.value = '2x-1'; c.c.value = 'x^2+x/2+3/4'; c.r.value = '-1/4'; } }
         ]
       }],
       function (vv) {
         var D = P(vv.d, 'x', 'the dividend D(x)');
         var d = P(vv.v, 'x', 'the divisor d(x)');
-        if (S.pEsCero(d)) throw Error('The divisor cannot be the null polynomial: the identity of the division requires d(x) other than zero.');
+        if (S.pEsCero(d)) throw Error('The divisor cannot be the zero polynomial: the division identity requires d(x) to be nonzero.');
         var c = P(vv.c, 'x', 'your quotient c(x)');
         var r = P(vv.r, 'x', 'your remainder r(x)');
         var recon = S.pSuma(S.pMult(d, c), r);
@@ -992,25 +993,25 @@
 
         h += '<div class="ap-grid2">' +
           '<div class="ap-card ' + (okId ? 'ap-card-ok' : 'ap-card-ko') + '"><span class="ap-card-tit">Identity D = d · c + r</span>' +
-          (okId ? 'It is true: when reconstructing, the dividend comes out exactly.'
-            : 'It doesn\'t work. The difference is $' + T(S.pResta(D, recon)) + '$, which should be the null polynomial.') + '</div>' +
-          '<div class="ap-card ' + (okGrado ? 'ap-card-ok' : 'ap-card-ko') + '"><span class="ap-card-tit">Condition of degree of the rest</span>' +
-          'deg($r$) = ' + S.pGradoTxt(r) + ' and grade($d$) = ' + S.pGradoTxt(d) + '. ' +
-          (okGrado ? 'Correct: the remainder has a degree less than the divisor (or is null).'
-            : 'Failure: with this remainder the division <b> has not ended</b>, it can still be further divided.') + '</div></div>';
+          (okId ? 'It holds: rebuilding gives exactly the dividend.'
+            : 'It does not hold. The difference is $' + T(S.pResta(D, recon)) + '$, which should be the zero polynomial.') + '</div>' +
+          '<div class="ap-card ' + (okGrado ? 'ap-card-ok' : 'ap-card-ko') + '"><span class="ap-card-tit">Condition on the degree of the remainder</span>' +
+          'degree($r$) = ' + S.pGradoTxt(r) + ' and degree($d$) = ' + S.pGradoTxt(d) + '. ' +
+          (okGrado ? 'Correct: the remainder has a lower degree than the divisor (or is zero).'
+            : 'It fails: with this remainder the division <b>is not finished</b>; you can still keep dividing.') + '</div></div>';
 
         var buena = S.pDiv(D, d);
-        h += S.tabla(['', 'Your answer', 'The right one'], [
+        h += S.tabla(['', 'Your answer', 'The correct one'], [
           ['Quotient', K(T(c)), K(T(buena.q))],
-          ['Rest', K(T(r)), K(T(buena.r))],
+          ['Remainder', K(T(r)), K(T(buena.r))],
           ['Verdict', S.badge(okId && okGrado ? 'valid' : 'invalid', okId && okGrado ? 'si' : 'no'),
-            S.badge(S.pEsCero(buena.r) ? 'exact division' : 'with rest', 'info')]
+            S.badge(S.pEsCero(buena.r) ? 'exact division' : 'with remainder', 'info')]
         ]);
-        h += S.paso(1, 'The identity $D = d \\cdot c + r$ is the <b>proof of Division</b>, the same as in whole numbers: ' +
-          '$672 = 12 \\cdot 56 + 0$, or $672 = 12 \\cdot 48 + 96$ if the quotient is chosen wrong.', 'ap-paso-clave');
-        h += S.paso(2, 'But identity alone is not enough. Without the condition $\\text{grade}(r) < \\text{grade}(d)$ there are infinite pairs ' +
-          '$(c, r)$ and they are the ones who do it, and the rest of it <b>single</b>.', 'ap-paso-avi');
-        h += S.paso(3, 'Another quick check: if the identity is met, it is also met for any numerical value. ' +
+        h += S.paso(1, 'The identity $D = d \\cdot c + r$ is the <b>check of the division</b>, the same as with whole numbers: ' +
+          '$672 = 12 \\cdot 56 + 0$, or $672 = 12 \\cdot 48 + 96$ if the quotient is badly chosen.', 'ap-paso-clave');
+        h += S.paso(2, 'Note: the identity alone is not enough. Without the condition $\\text{deg}(r) < \\text{deg}(d)$ there are infinitely many pairs ' +
+          '$(c, r)$ that satisfy it; with it, the quotient and remainder are <b>unique</b>.', 'ap-paso-avi');
+        h += S.paso(3, 'Another quick check: if the identity holds, it also holds for any numerical value. ' +
           'With $x = 1$:$D(1) = ' + S.pEval(D, new F(1)).valor.txt() + '$ and $d(1) \\cdot c(1) + r(1) = ' +
           S.pEval(recon, new F(1)).valor.txt() + '$.');
         return h;

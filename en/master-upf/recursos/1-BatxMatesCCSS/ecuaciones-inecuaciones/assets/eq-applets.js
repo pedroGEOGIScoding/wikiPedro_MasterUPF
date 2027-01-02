@@ -65,7 +65,7 @@
     root.querySelectorAll('[data-tex]').forEach(function (e) {
       if (e.dataset.done) return;
       try {
-        katex.render(e.dataset.tex, e, {
+        katex.render(window.MX && MX.signos ? MX.signos(e.dataset.tex) : e.dataset.tex, e, {
           throwOnError: false,
           displayMode: e.hasAttribute('data-display')
         });
@@ -100,10 +100,10 @@
     if (s.indexOf('e') >= 0) return x.toExponential(Math.min(d, 12));
     return s;
   }
-  function nc(x, d) { return fmt(x, d).replace('.', ','); }          /* texto  */
+  function nc(x, d) { return fmt(x, d).replace('.', '.'); }          /* texto  */
   /* Rótulos de figuras: signo menos tipográfico (U+2212) en vez del guion. */
   function etq(x, d) { return nc(x, d).replace('-', '−'); }
-  function kf(x, d) { return fmt(x, d).replace('.', '{,}'); }        /* KaTeX  */
+  function kf(x, d) { return fmt(x, d).replace('.', '.'); }        /* KaTeX  */
 
   function grupos(s, sep) {
     var neg = s.charAt(0) === '-';
@@ -114,13 +114,13 @@
       out = ent.charAt(i) + out;
       if (++c % 3 === 0 && i > 0) out = sep + out;
     }
-    return (neg ? '-' : '') + out + (dec ? ',' + dec : '');
+    return (neg ? '-' : '') + out + (dec ? '.' + dec : '');
   }
   function mil(x) { return grupos(String(x), FINO); }
   function milTex(x) {
     var s = String(x), p = s.split('.');
     var ent = grupos(p[0], '\\,');
-    return ent + (p[1] ? '{,}' + p[1] : '');
+    return ent + (p[1] ? '.' + p[1] : '');
   }
   /* Ajusta a entero los resultados que solo se desvían por el redondeo
      de la coma flotante: log(1000) en base 10 debe salir 3, no 2,999… */
@@ -132,7 +132,7 @@
   /* Notación con n cifras significativas, en texto español */
   function sig(x, n) {
     if (!Number.isFinite(x) || x === 0) return nc(x, 0);
-    return String(Number(x.toPrecision(n))).replace('.', ',');
+    return String(Number(x.toPrecision(n))).replace('.', '.');
   }
 
   /* ==================================================================
@@ -142,36 +142,36 @@
     var s = String(v).trim().replace(',', '.');
     var x = Number(s);
     if (s === '' || !Number.isFinite(x) || !Number.isInteger(x))
-      throw Error((nombre || 'The Value') + ' it must be a whole number. Example: 12');
-    if (min !== undefined && x < min) throw Error((nombre || 'The Value') + ' it must be at least ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'The Value') + ' cannot pass from ' + max + ' in this applet.');
+      throw Error((nombre || 'The value') + ' must be an integer. Example: 12');
+    if (min !== undefined && x < min) throw Error((nombre || 'The value') + ' must be at least ' + min + '.');
+    if (max !== undefined && x > max) throw Error((nombre || 'The value') + ' cannot be greater than ' + max + ' in this applet.');
     return x;
   }
   function real(v, min, max, nombre) {
     var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
     var x = Number(s);
     if (s === '' || !Number.isFinite(x))
-      throw Error((nombre || 'The Value') + ' it must be a number. Write the decimal part with comma or period: 3.75 or 3.75');
-    if (min !== undefined && x < min) throw Error((nombre || 'The Value') + ' it must be greater than or equal to ' + String(min).replace('.', ',') + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'The Value') + ' it must be less than or equal to ' + String(max).replace('.', ',') + '.');
+      throw Error((nombre || 'The value') + ' must be a number. Write decimals with a point or a comma: 3.75 or 3,75');
+    if (min !== undefined && x < min) throw Error((nombre || 'The value') + ' must be greater than or equal to ' + String(min).replace('.', '.') + '.');
+    if (max !== undefined && x > max) throw Error((nombre || 'The value') + ' must be less than or equal to ' + String(max).replace('.', '.') + '.');
     return x;
   }
   /* "7/12", "-3/4", "5"  ->  Frac */
   function fraccionTxt(v, nombre) {
     var s = String(v).trim().replace(/\s/g, '');
     if (!/^[+-]?\d+(\/\d+)?$/.test(s))
-      throw Error((nombre || 'The fraction') + ' is written with the slash, numerator and denominator integers. Examples: 7/12, -3/4, 5');
+      throw Error((nombre || 'The fraction') + ' is written with a slash and an integer numerator and denominator. Examples: 7/12, -3/4, 5');
     var p = s.split('/');
     var b = p.length > 1 ? Number(p[1]) : 1;
-    if (b === 0) throw Error('The denominator cannot be 0: the division by zero is not defined.');
+    if (b === 0) throw Error('The denominator cannot be 0: division by zero is undefined.');
     return new Frac(Number(p[0]), b);
   }
   function listaReales(txt, nombre, max) {
     var s = String(txt || '').trim();
-    if (!s) throw Error('Write the numbers separated by spaces, commas, or semicolons. Example: 2 3.5 - 1/2 pi');
+    if (!s) throw Error('Enter the numbers separated by spaces, commas or semicolons. Example: 2 3.5 -1/2 pi');
     var L = s.split(/[\s;]+|,(?=\s|-?\d*\/)/).filter(Boolean);
     var out = L.map(function (t) { return valorSimbolico(t); });
-    if (max && out.length > max) throw Error('Maximum ' + max + ' numbers to make the figure read well.');
+    if (max && out.length > max) throw Error('Maximum ' + max + ' numbers, so that the figure stays readable.');
     return out;
   }
 
@@ -188,7 +188,7 @@
     if (mf) {
       var nn = Number(mf[1].replace(',', '.')), dd = Number(mf[2]);
       if (dd === 0) throw Error('The denominator cannot be 0.');
-      return { v: neg * nn / dd, tex: (neg < 0 ? '-' : '') + '\\dfrac{' + mf[1].replace(',', '{,}') + '}{' + mf[2] + '}', txt: String(t).trim() };
+      return { v: neg * nn / dd, tex: (neg < 0 ? '-' : '') + '\\dfrac{' + mf[1].replace(',', '.') + '}{' + mf[2] + '}', txt: String(t).trim() };
     }
 
     var div = 1, m = s.match(/^(.*)\/(\d+)$/);
@@ -198,13 +198,13 @@
     if (s === 'pi' || s === 'π') { v = Math.PI; tx = '\\pi'; }
     else if (s === 'e') { v = Math.E; tx = 'e'; }
     else if (s === 'phi' || s === 'aureo' || s === 'φ') { v = (1 + Math.sqrt(5)) / 2; tx = '\\varphi'; }
-    else if ((m = s.match(/^(?:sqrt|raiz|raíz|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
+    else if ((m = s.match(/^(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
       var a = Number(m[1].replace(',', '.'));
-      v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '{,}') + '}';
+      v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '.') + '}';
     } else {
       var x = Number(s.replace(',', '.'));
-      if (!Number.isFinite(x)) throw Error('I don\'t understand."' + t + '». I admit integers, decimals (3.5), fractions (7/4), pi, e, phi and roots like sqrt2 or root(3).');
-      v = x; tx = String(m ? s : s).replace(',', '{,}');
+      if (!Number.isFinite(x)) throw Error('I don\'t understand “' + t + '”. I accept integers, decimals (3.5), fractions (7/4), pi, e, phi and roots such as sqrt2 or sqrt(3).');
+      v = x; tx = String(m ? s : s).replace(',', '.');
     }
     if (div !== 1) { v = v / div; tx = '\\dfrac{' + tx + '}{' + div + '}'; }
     if (neg < 0) { v = -v; tx = '-' + tx; }
@@ -254,11 +254,12 @@
   Frac.prototype.menos = function (o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); };
   Frac.prototype.por = function (o) { return new Frac(this.n * o.n, this.d * o.d); };
   Frac.prototype.entre = function (o) {
-    if (o.n === 0n) throw Error('Cannot be divided by 0.');
+    if (o.n === 0n) throw Error('You cannot divide by 0.');
     return new Frac(this.n * o.d, this.d * o.n);
   };
   Frac.prototype.opuesto = function () { return new Frac(-this.n, this.d); };
   Frac.prototype.cmp = function (o) {
+    if (!(o instanceof Frac)) return -o.cmp(this);
     var a = this.n * o.d, b = o.n * this.d;
     return a < b ? -1 : (a > b ? 1 : 0);
   };
@@ -298,7 +299,20 @@
     suave: '#f2f7fd'
   };
 
+  /* ancho del panel que se está dibujando: las gráficas se adaptan al móvil */
+  var ANCHO_OUT = 0;
+  function estrecho() { return ANCHO_OUT > 0 && ANCHO_OUT < 480; }
+  /* lienzo máximo para que las letras de 16 unidades no bajen de unos 10 px en pantalla */
+  function anchoLienzo(W) {
+    return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
+  }
   function svgWrap(body, W, H, label, cap) {
+    /* en móvil, un rótulo largo dibujado dentro de la figura queda ilegible: pasa a pie de figura */
+    if (estrecho()) {
+      var pies = [];
+      body = body.replace(/<text [^>]*font-size="1[0-8]"[^>]*>([^<]{36,})<\/text>/g, function (m, s) { pies.push(s); return ''; });
+      if (pies.length) cap = pies.join('<br>') + (cap ? '<br>' + cap : '');
+    }
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
       '<title>' + esc(label) + '</title>' + body + '</svg>' +
@@ -355,8 +369,10 @@
     var min = opts.min, max = opts.max;
     var W = opts.W || 1000, H = opts.H || (opts.alto || 220);
     var mx = opts.mx === undefined ? 70 : opts.mx;
+    W = anchoLienzo(W);
+    if (W < 600) mx = Math.round(mx * 0.65);
     var yy = opts.y || Math.round(H * 0.62);
-    if (max <= min) throw Error('The right end of the line should be larger than the left.');
+    if (max <= min) throw Error('The right end of the number line must be greater than the left end.');
     function X(v) { return mx + (v - min) / (max - min) * (W - 2 * mx); }
     var b = '';
 
@@ -375,11 +391,15 @@
     /* marcas */
     var paso = opts.paso || (max - min) / 10;
     var ini = Math.ceil(min / paso) * paso;
+    /* si las etiquetas no caben, se rotula una de cada varias marcas */
+    var decEt = opts.dec === undefined ? 2 : opts.dec;
+    var anchoEt = Math.max(etq(min, decEt).length, etq(max, decEt).length) * (opts.sizeEt || 17) * 0.58 + 6;
+    var cada = Math.max(1, Math.ceil(anchoEt / ((W - 2 * mx) * paso / (max - min))));
     for (var v = ini; v <= max + 1e-9; v += paso) {
       var x = X(v);
       var mayor = Math.abs(v / paso - Math.round(v / paso)) < 1e-9;
       b += line(x, yy - (mayor ? 9 : 5), x, yy + (mayor ? 9 : 5), COL.gris, 1.6);
-      if (opts.etiquetas !== false) {
+      if (opts.etiquetas !== false && Math.round(v / paso) % cada === 0) {
         var et = Math.abs(v) < 1e-9 ? '0' : etq(v, opts.dec === undefined ? 2 : opts.dec);
         b += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris });
       }
@@ -399,8 +419,8 @@
           '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
       }
     });
-    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: 20, weight: '700', fill: COL.azulOsc }) + b;
-    return svgWrap(b, W, H, opts.label || 'Actual line', opts.cap);
+    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: Math.max(13, Math.min(20, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
+    return svgWrap(b, W, H, opts.label || 'Real line', opts.cap);
   }
 
   /* ------------------------------------------------------------------
@@ -409,7 +429,13 @@
               puntos:[{x,y,col,tex}], rectas:[{y}|{x}], cap }
      ------------------------------------------------------------------ */
   function ejes(opts) {
-    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58;
+    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58, kx = 1, ky = 1;
+    var W0 = W, H0 = H;
+    W = anchoLienzo(W);
+    if (W < W0) {
+      H = Math.min(H, Math.round(W * 1.15)); m = Math.min(m, 50);
+      kx = W / W0; ky = H / H0;
+    }
     var xmin = opts.xmin, xmax = opts.xmax, ymin = opts.ymin, ymax = opts.ymax;
     function X(v) { return m + (v - xmin) / (xmax - xmin) * (W - 2 * m); }
     function Y(v) { return H - m - (v - ymin) / (ymax - ymin) * (H - 2 * m); }
@@ -417,13 +443,15 @@
 
     var px = opts.paso || Math.max(1, Math.round((xmax - xmin) / 10));
     var py = opts.pasoY || Math.max(1, Math.round((ymax - ymin) / 8));
+    var cadaX = Math.max(1, Math.ceil((Math.max(etq(xmin, 0).length, etq(xmax, 0).length) * 9.3 + 6) / ((W - 2 * m) * px / (xmax - xmin))));
+    var cadaY = Math.max(1, Math.ceil(20 / ((H - 2 * m) * py / (ymax - ymin))));
     for (var v = Math.ceil(xmin / px) * px; v <= xmax; v += px) {
       b += line(X(v), m, X(v), H - m, COL.guia, 1);
-      b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
+      if (Math.round(v / px) % cadaX === 0) b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
     }
     for (var w = Math.ceil(ymin / py) * py; w <= ymax; w += py) {
       b += line(m, Y(w), W - m, Y(w), COL.guia, 1);
-      b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
+      if (Math.round(w / py) % cadaY === 0) b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
     }
     if (ymin <= 0 && ymax >= 0) b += line(m, Y(0), W - m, Y(0), COL.eje, 2.2);
     if (xmin <= 0 && xmax >= 0) b += line(X(0), m, X(0), H - m, COL.eje, 2.2);
@@ -438,7 +466,7 @@
         dentro = true;
       }
       b += path(d, c.col || COL.azul, c.w || 3, 'none', c.dash);
-      if (c.label) b += '<foreignObject x="' + (c.lx || W - 250) + '" y="' + (c.ly || 70) + '" width="200" height="40">' +
+      if (c.label) b += '<foreignObject x="' + (c.lx ? Math.max(0, Math.min(c.lx * kx, W - 200)) : W - 250) + '" y="' + (c.ly ? c.ly * ky : 70) + '" width="200" height="40">' +
         '<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:19px;color:' + (c.col || COL.azul) + '">' +
         '<span data-tex="' + esc(c.label) + '"></span></div></foreignObject>';
     });
@@ -448,7 +476,7 @@
         '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:18px;color:' + (p.col || COL.rojo) + '">' +
         '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
     });
-    return svgWrap(b, W, H, opts.label || 'Chart', opts.cap);
+    return svgWrap(b, W, H, opts.label || 'Graph', opts.cap);
   }
 
   /* ==================================================================
@@ -535,7 +563,8 @@
       var lab = document.createElement('label');
       lab.className = 'mx-field';
       var cap = document.createElement('span');
-      cap.textContent = f.label;
+      /* las etiquetas son texto plano: los exponentes se escriben con superíndices */
+      cap.textContent = String(f.label).replace(/\^\{2x\}/g, '²ˣ').replace(/\^\{x\}/g, 'ˣ');
       lab.appendChild(cap);
       var el;
       if (f.type === 'range') {
@@ -545,8 +574,8 @@
         el.className = 'mx-in';
         var live = document.createElement('span');
         live.className = 'mx-mono';
-        live.textContent = String(el.value).replace('.', ',');
-        el._sincroniza = function () { live.textContent = String(el.value).replace('.', ','); };
+        live.textContent = String(el.value).replace('.', '.');
+        el._sincroniza = function () { live.textContent = String(el.value).replace('.', '.'); };
         el.addEventListener('input', el._sincroniza);
         lab.appendChild(el); lab.appendChild(live);
       } else if (f.type === 'number') {
@@ -609,14 +638,16 @@
       Object.keys(ctl).forEach(function (k) {
         if (ctl[k] && typeof ctl[k]._sincroniza === 'function') ctl[k]._sincroniza();
       });
+      ANCHO_OUT = out.clientWidth || node.clientWidth;
       try {
         var html = compute(values(), ctl, out, api);
         if (html !== undefined && html !== null) {
           out.innerHTML = texifica(html);
           tex(out);
+          if (window.MX && MX.autofit) MX.autofit(out);
         }
       } catch (e) {
-        out.innerHTML = '<div class="mx-bad ap-err">' + esc(e.message) + '</div>';
+        out.innerHTML = '<div class="mx-bad ap-err">' + (window.MX ? MX.conTex(e.message) : esc(e.message)) + '</div>';
         tex(out);
         (window.EQ && window.EQ.log ? window.EQ.log : []).push({ applet: title, error: e.message });
       }
@@ -649,7 +680,7 @@
   }
   function pEsCero(p) { p = pRecorta(p); return p.length === 1 && p[0].n === 0n; }
   function pGrado(p) { p = pRecorta(p); return pEsCero(p) ? -Infinity : p.length - 1; }
-  function pGradoTxt(p) { return pEsCero(p) ? 'non-grade (zero polynomial)' : String(pGrado(p)); }
+  function pGradoTxt(p) { return pEsCero(p) ? 'no degree (zero polynomial)' : String(pGrado(p)); }
   function pLider(p) { p = pRecorta(p); return p[p.length - 1]; }
   function pIndep(p) { return p[0]; }
   function pCopia(p) { return p.map(function (c) { return new Frac(c.n, c.d); }); }
@@ -701,11 +732,11 @@
   /* División entera con resto, guardando cada paso para el applet.
      Devuelve { q, r, pasos:[{mono, monoTex, producto, resto}] }        */
   function pDiv(A, B) {
-    if (pEsCero(B)) throw Error('You cannot divide by the null polynomial.');
+    if (pEsCero(B)) throw Error('You cannot divide by the zero polynomial.');
     var q = CERO(), r = pRecorta(pCopia(A)), pasos = [];
     var gB = pGrado(B), lB = pLider(B), guarda = 0;
     while (!pEsCero(r) && pGrado(r) >= gB) {
-      if (++guarda > 60) throw Error('The split is too long for this applet.');
+      if (++guarda > 60) throw Error('The division is too long for this applet.');
       var g = pGrado(r) - gB;
       var c = pLider(r).entre(lB);
       var m = pMono(c, g);
@@ -795,13 +826,13 @@
   function parsePol(str, v, nombre) {
     v = (v || 'x').toLowerCase();
     var s = normalizaEntrada(str, v);
-    var etiqueta = nombre || 'the Polynomial';
-    if (s === '') throw Error('Write ' + etiqueta + '. Example: 3x^2-5x+2');
+    var etiqueta = nombre || 'the polynomial';
+    if (s === '') throw Error('Enter ' + etiqueta + '. Example: 3x^2-5x+2');
     var permitido = new RegExp('^[0-9' + v + '\\+\\-\\*\\^\\(\\)\\./]*$');
     if (!permitido.test(s)) {
       var malo = s.split('').filter(function (c) { return !permitido.test(c); })[0];
-      throw Error('I don\'t understand the symbol."' + malo + '». Use only numbers, the letter ' + v +
-        ', the signos + - * ^ ( and the / bar to divide by a number. Example: 2x^3-x/2+5');
+      throw Error('I don\'t understand the symbol “' + malo + '”. Use only numbers, the letter ' + v +
+        ', the signs + - * ^ ( ) and the slash / to divide by a number. Example: 2x^3-x/2+5');
     }
     var i = 0;
     function fin() { return i >= s.length; }
@@ -812,7 +843,7 @@
       var j = i;
       while (!fin() && /[0-9.]/.test(ver())) i++;
       var txt = s.slice(j, i);
-      if (!/^\d+(\.\d+)?$/.test(txt)) throw Error('Number misspelled near «' + txt + '». Valid examples: 3, 2.5, 7/2');
+      if (!/^\d+(\.\d+)?$/.test(txt)) throw Error('Badly written number near “' + txt + '”. Valid examples: 3, 2.5, 7/2');
       if (txt.indexOf('.') >= 0) {                    /* decimal exacto -> fracción */
         var pd = txt.split('.');
         var den = Math.pow(10, pd[1].length);
@@ -824,9 +855,9 @@
       var j = i;
       while (!fin() && /[0-9]/.test(ver())) i++;
       var t = s.slice(j, i);
-      if (!/^\d+$/.test(t)) throw Error('Then the ^ has to go to a natural exponent. Example: x^3');
+      if (!/^\d+$/.test(t)) throw Error('A natural-number exponent must follow ^. Example: x^3');
       var n = Number(t);
-      if (n > 12) throw Error('In this applet the exponents reach up to 12.');
+      if (n > 12) throw Error('In this applet exponents can be at most 12.');
       return n;
     }
 
@@ -847,8 +878,8 @@
         if (come('*')) { acc = pMult(acc, factor()); continue; }
         if (come('/')) {
           var d = factor();
-          if (pGrado(d) > 0) throw Error('In this box you can only divide by one number. For an algebraic fraction use the two squares, numerator and denominator.');
-          if (pEsCero(d)) throw Error('Cannot be divided by 0.');
+          if (pGrado(d) > 0) throw Error('In this box you can only divide by a number. For an algebraic fraction use the two boxes, numerator and denominator.');
+          if (pEsCero(d)) throw Error('You cannot divide by 0.');
           acc = pEscala(acc, new Frac(d[0].d, d[0].n));
           continue;
         }
@@ -868,18 +899,18 @@
     function base() {
       if (come('(')) {
         var e = expresion();
-        if (!come(')')) throw Error('We need to close a parenthesis. Check the expression.');
+        if (!come(')')) throw Error('A closing parenthesis is missing. Check the expression.');
         return e;
       }
       if (ver() === v) { i++; return pMono(new Frac(1), 1); }
       if (/[0-9.]/.test(ver())) return [numero()];
       if (ver() === '-') { i++; return pEscala(base(), new Frac(-1)); }
-      throw Error('I don\'t understand the expression from "' + s.slice(i) + '». Correct example: 2x^3-5x+1');
+      throw Error('I can\'t read the expression from “' + s.slice(i) + '”. Correct example: 2x^3-5x+1');
     }
 
     var res = expresion();
-    if (!fin()) throw Error('There’s something at the end:' + s.slice(i) + '». Correct example: 2x^3-5x+1');
-    if (pGrado(res) > 12) throw Error('In this applet the maximum grade is 12.');
+    if (!fin()) throw Error('There is something extra at the end: “' + s.slice(i) + '”. Correct example: 2x^3-5x+1');
+    if (pGrado(res) > 12) throw Error('In this applet the maximum degree is 12.');
     return pRecorta(res);
   }
 
@@ -971,6 +1002,132 @@
     return { raices: res, resto: q };
   }
 
+  /* ------------------------------------------------------------------
+     Raíces reales que no son racionales. Se dan en forma exacta cuando
+     salen de una ecuación de segundo grado, de xⁿ = c o de una
+     bicuadrada; en los demás casos, aproximadas (terminan en …).
+     ------------------------------------------------------------------ */
+  function Raiz(v, tex) { this.v = v; this.t = tex || null; }
+  Raiz.prototype.val = function () { return this.v; };
+  Raiz.prototype.tex = function () { return this.t || kf(this.v, 4) + '\\ldots'; };
+  Raiz.prototype.txt = function () { return nc(this.v, 4); };
+  Raiz.prototype.aprox = function (d) { return kf(this.v, d == null ? 3 : d); };
+  Raiz.prototype.esRacional = function () { return false; };
+  Raiz.prototype.cmp = function (o) {
+    var w = o.val();
+    return Math.abs(this.v - w) < 1e-9 ? 0 : (this.v < w ? -1 : 1);
+  };
+
+  /* (p + q·√r)/s con enteros: simplifica y escribe la forma exacta */
+  function surd(p, q, r, s) {
+    var f = 1, k;
+    for (k = 2; k * k <= r; k++) while (r % (k * k) === 0) { r /= k * k; f *= k; }
+    q *= f;
+    if (r === 0) q = 0;
+    if (r === 1) { p += q; q = 0; }
+    if (s < 0) { p = -p; q = -q; s = -s; }
+    var g = mcd(p, q, s) || 1;
+    p /= g; q /= g; s /= g;
+    if (q === 0) return new Frac(p, s);
+    var num = (p === 0 ? '' : String(p)) + (q < 0 ? (p === 0 ? '-' : ' - ') : (p === 0 ? '' : ' + ')) +
+      (Math.abs(q) === 1 ? '' : Math.abs(q)) + '\\sqrt{' + r + '}';
+    return new Raiz((p + q * Math.sqrt(r)) / s, s === 1 ? num : '\\dfrac{' + num + '}{' + s + '}');
+  }
+
+  /* Aproximación numérica: entre dos puntos críticos consecutivos el
+     polinomio es monótono y basta con bisecar. c[i] = coeficiente de xⁱ. */
+  function raicesNum(c) {
+    var n = c.length - 1;
+    if (n < 1) return [];
+    if (n === 1) return [-c[0] / c[1]];
+    function ev(x) {
+      var y = 0, e = 0, i;
+      for (i = n; i >= 0; i--) { y = y * x + c[i]; e = e * Math.abs(x) + Math.abs(c[i]); }
+      return Math.abs(y) <= 1e-12 * e ? 0 : y;
+    }
+    var crit = raicesNum(c.slice(1).map(function (a, i) { return a * (i + 1); }));
+    var M = 1 + Math.max.apply(null, c.slice(0, n).map(function (a) { return Math.abs(a / c[n]); }));
+    var pts = [-M].concat(crit.filter(function (t) { return t > -M && t < M; }), [M]);
+    var out = [];
+    function mete(x) { if (!out.length || x - out[out.length - 1] > 1e-7) out.push(x); }
+    for (var j = 0; j + 1 < pts.length; j++) {
+      var a = pts[j], b = pts[j + 1], fa = ev(a), fb = ev(b);
+      if (fa === 0) { mete(a); continue; }
+      if (fa * fb < 0) {
+        for (var k = 0; k < 100; k++) {
+          var m = (a + b) / 2, fm = ev(m);
+          if (fm === 0) { a = b = m; break; }
+          if (fa * fm < 0) b = m; else { a = m; fa = fm; }
+        }
+        mete((a + b) / 2);
+      } else if (fb === 0) mete(b);
+    }
+    return out;
+  }
+
+  /* Raíces reales de un polinomio sin raíces racionales (lo que queda tras Ruffini) */
+  function raicesResto(P) {
+    var g = pGrado(P);
+    if (g < 2) return [];
+    var den = 1n;
+    P.forEach(function (c) { den = den * c.d / bmcd(den, c.d); });
+    var E = pRecorta(P).map(function (c) { return Number(c.n * (den / c.d)); });
+    var soloExtremos = E.slice(1, g).every(function (a) { return a === 0; });
+    var out = [], D;
+    if (g === 2) {
+      D = E[1] * E[1] - 4 * E[2] * E[0];
+      if (D > 0) out = [surd(-E[1], -1, D, 2 * E[2]), surd(-E[1], 1, D, 2 * E[2])];
+    } else if (soloExtremos) {                              /* xⁿ = w */
+      var w = new Frac(-E[0], E[g]), neg = w.n < 0n;
+      if (neg) w = w.opuesto();
+      var r = Math.pow(w.val(), 1 / g), tx = '\\sqrt[' + g + ']{' + w.tex(true) + '}';
+      if (g % 2) out = [new Raiz(neg ? -r : r, (neg ? '-' : '') + tx)];
+      else if (!neg) out = [new Raiz(-r, '-' + tx), new Raiz(r, tx)];
+    } else if (g === 4 && E[1] === 0 && E[3] === 0) {       /* bicuadrada: z = x² */
+      D = E[2] * E[2] - 4 * E[4] * E[0];
+      var zs = D < 0 ? [] : [surd(-E[2], -1, D, 2 * E[4])].concat(D > 0 ? [surd(-E[2], 1, D, 2 * E[4])] : []);
+      zs.forEach(function (z) {
+        if (!(z.val() > 0)) return;
+        if (z instanceof Frac) {
+          out.push(surd(0, -1, Number(z.n * z.d), Number(z.d)), surd(0, 1, Number(z.n * z.d), Number(z.d)));
+        } else {
+          var s = '\\sqrt{' + z.tex() + '}';
+          out.push(new Raiz(-Math.sqrt(z.val()), '-' + s), new Raiz(Math.sqrt(z.val()), s));
+        }
+      });
+    } else {
+      out = raicesNum(E).map(function (v) { return new Raiz(v); });
+    }
+    return out.sort(function (a, b) { return a.val() - b.val(); });
+  }
+
+  /* x⁴ + b·x² + c = (x² − z₁)(x² − z₂) cuando z₁ y z₂ son racionales */
+  function bicuadrada(q) {
+    if (pGrado(q) !== 4 || q[1].n !== 0n || q[3].n !== 0n) return null;
+    var D = q[2].por(q[2]).menos(q[0].por(new Frac(4)));
+    if (D.n < 0n) return null;
+    var rn = BigInt(Math.round(Math.sqrt(Number(D.n)))), rd = BigInt(Math.round(Math.sqrt(Number(D.d))));
+    if (rn * rn !== D.n || rd * rd !== D.d) return null;
+    var s = new Frac(rn, rd), dos = new Frac(2);
+    var z1 = q[2].opuesto().menos(s).entre(dos), z2 = q[2].opuesto().mas(s).entre(dos);
+    function factor(z) { return [z.opuesto(), new Frac(0), new Frac(1)]; }
+    if (z1.cmp(z2) === 0) return [{ poly: factor(z1), mult: 2 }];
+    return [{ poly: factor(z1), mult: 1 }, { poly: factor(z2), mult: 1 }];
+  }
+
+  /* Multiplicidad de la raíz x: cuántas derivadas sucesivas se anulan en ella */
+  function multiplicidad(P, x) {
+    var m = 0, q = P;
+    while (!pEsCero(q)) {
+      var e = 0, i;
+      for (i = q.length - 1; i >= 0; i--) e = e * Math.abs(x) + Math.abs(q[i].val());
+      if (Math.abs(pEvalNum(q, x)) > 1e-9 * e) break;
+      m++;
+      q = pDeriva(q);
+    }
+    return m;
+  }
+
   /* ==================================================================
      6 · factorización completa sobre los racionales
      Devuelve { k, lineales:[{raiz,mult}], cuads:[{poly,mult}], xk, tex }
@@ -1017,7 +1174,7 @@
     if (pGrado(q) >= 2) {
       var l = pLider(q);
       if (!(l.n === 1n && l.d === 1n)) { k = k.por(l); q = pEscala(q, new Frac(l.d, l.n)); }
-      cuads.push({ poly: q, mult: 1 });
+      cuads = bicuadrada(q) || [{ poly: q, mult: 1 }];
       q = UNO();
     } else if (pGrado(q) === 0) {
       k = k.por(q[0]);
@@ -1123,7 +1280,7 @@
      7 · fracciones algebraicas
      ================================================================== */
   function Frax(num, den) {
-    if (pEsCero(den)) throw Error('The denominator of an algebraic fraction cannot be the null polynomial.');
+    if (pEsCero(den)) throw Error('The denominator of an algebraic fraction cannot be the zero polynomial.');
     this.n = pRecorta(num);
     this.d = pRecorta(den);
   }
@@ -1151,7 +1308,8 @@
   }
   function raicesDe(P) {
     var R2 = raicesRacionales(P);
-    return R2.raices.map(function (r) { return r.raiz; });
+    return R2.raices.map(function (r) { return r.raiz; }).concat(raicesResto(R2.resto))
+      .sort(function (a, b) { return a.val() - b.val(); });
   }
 
   function fraxSuma(A, B, signo) {
@@ -1164,7 +1322,7 @@
   }
   function fraxMult(A, B) { return new Frax(pMult(A.n, B.n), pMult(A.d, B.d)); }
   function fraxDiv(A, B) {
-    if (pEsCero(B.n)) throw Error('You cannot divide by a fraction with null numerator.');
+    if (pEsCero(B.n)) throw Error('You cannot divide by a fraction whose numerator is zero.');
     return new Frax(pMult(A.n, B.d), pMult(A.d, B.n));
   }
 
@@ -1179,11 +1337,11 @@
       izq = '\\left(' + pTex(A) + ' + ' + pTex(B) + '\\right)^{2}';
       der = pMult(pSuma(A, B), pSuma(A, B));
     } else if (tipo === 'resta2') {
-      nombre = 'Square of a Difference';
+      nombre = 'Square of a difference';
       izq = '\\left(' + pTex(A) + ' - ' + pTex(B) + '\\right)^{2}';
       der = pMult(pResta(A, B), pResta(A, B));
     } else if (tipo === 'sumapordif') {
-      nombre = 'Sum for difference';
+      nombre = 'Sum times difference';
       izq = '\\left(' + pTex(A) + ' + ' + pTex(B) + '\\right)\\left(' + pTex(A) + ' - ' + pTex(B) + '\\right)';
       der = pMult(pSuma(A, B), pResta(A, B));
     } else if (tipo === 'suma3') {
@@ -1191,7 +1349,7 @@
       izq = '\\left(' + pTex(A) + ' + ' + pTex(B) + '\\right)^{3}';
       der = pPot(pSuma(A, B), 3);
     } else {
-      nombre = 'Cube of a Difference';
+      nombre = 'Cube of a difference';
       izq = '\\left(' + pTex(A) + ' - ' + pTex(B) + '\\right)^{3}';
       der = pPot(pResta(A, B), 3);
     }
@@ -1219,10 +1377,10 @@
         (p[i].n === 1n && p[i].d === 1n ? '' : (p[i].n === -1n && p[i].d === 1n ? '-' : p[i].tex(true))) +
         v + (i > 1 ? '^{' + i + '}' : '');
       h += '<span class="' + cl + '"><span class="pol-term-x">' + K(t) + '</span>' +
-        '<span class="pol-term-g">' + (i === 0 ? 'independent' : 'degree ' + i) + '</span></span>';
+        '<span class="pol-term-g">' + (i === 0 ? 'constant' : 'degree ' + i) + '</span></span>';
     }
     if (!hay) h += '<span class="pol-term"><span class="pol-term-x">' + K('0') + '</span>' +
-      '<span class="pol-term-g">nulo</span></span>';
+      '<span class="pol-term-g">zero</span></span>';
     return h + '</div>';
   }
 
@@ -1246,8 +1404,8 @@
     });
     h += '</tr></tbody></table>';
     var cap = opts.cap === undefined
-      ? 'Row 1: coefficients ordered from highest to lowest degree, with the zeros of the missing terms. Row 2: each value is multiplied by ' +
-        K(R2.r.tex(true)) + '. Row 3: Sum of the previous two. The last box is the rest.'
+      ? 'Row 1: coefficients ordered from highest to lowest degree, with zeros for the missing terms. Row 2: each value is multiplied by ' +
+        K(R2.r.tex(true)) + '. Row 3: the sum of the previous two. The last box is the remainder.'
       : opts.cap;
     return h + (cap ? '<p class="pol-ruf-cap">' + cap + '</p>' : '');
   }
@@ -1391,7 +1549,7 @@
   Conj.prototype.tex = function (etqs) {
     if (this.esVacio()) return '\\varnothing';
     if (this.esTodo()) return '\\mathbb{R}';
-    var E = etqs || {};
+    var E = etqs || this.etqs || {};
     function nom(x) { return E[x] != null ? E[x] : numTex(x); }
     return this.t.map(function (i) {
       if (i.a === i.b) return '\\{' + nom(i.a) + '\\}';
@@ -1400,13 +1558,15 @@
   };
   Conj.prototype.desig = function (v) {              /* con desigualdades */
     v = v || 'x';
-    if (this.esVacio()) return '\\text{without solution}';
+    var E = this.etqs || {};
+    function nom(x) { return E[x] != null ? E[x] : numTex(x); }
+    if (this.esVacio()) return '\\text{no solution}';
     if (this.esTodo()) return v + ' \\in \\mathbb{R}';
     return this.t.map(function (i) {
-      if (i.a === i.b) return v + ' = ' + numTex(i.a);
-      if (i.a === -Infinity) return v + (i.bi ? ' \\leq ' : ' < ') + numTex(i.b);
-      if (i.b === Infinity) return v + (i.ai ? ' \\geq ' : ' > ') + numTex(i.a);
-      return numTex(i.a) + (i.ai ? ' \\leq ' : ' < ') + v + (i.bi ? ' \\leq ' : ' < ') + numTex(i.b);
+      if (i.a === i.b) return v + ' = ' + nom(i.a);
+      if (i.a === -Infinity) return v + (i.bi ? ' \\leq ' : ' < ') + nom(i.b);
+      if (i.b === Infinity) return v + (i.ai ? ' \\geq ' : ' > ') + nom(i.a);
+      return nom(i.a) + (i.ai ? ' \\leq ' : ' < ') + v + (i.bi ? ' \\leq ' : ' < ') + nom(i.b);
     }).join(' \\quad\\text{or}\\quad ');
   };
 
@@ -1453,7 +1613,7 @@
       });
     });
     if (C.esVacio()) b += txt(W / 2, yy - 42, 'The solution set is empty', { s: 22, a: 'middle', c: COL.rojo, w: 700 });
-    return svgWrap(b, W, H, opts.label || 'Set solution on the real line', opts.cap);
+    return svgWrap(b, W, H, opts.label || 'Solution set on the real line', opts.cap);
   }
 
   /* ==================================================================
@@ -1475,19 +1635,19 @@
     var A = parsePol(izqTxt), B = parsePol(derTxt);
     var D = pResta(A, B);
     var pasos = [];
-    pasos.push({ t: 'I pass everything to the first member', tex: pTex(D) + ' = 0' });
+    pasos.push({ t: 'I move everything to the left-hand side', tex: pTex(D) + ' = 0' });
     var den = 1n;
     D.forEach(function (c) { den = den * c.d / bmcd(den, c.d); });
     if (den !== 1n) {
       D = D.map(function (c) { return c.por(new Frac(den)); });
-      pasos.push({ t: 'Multiply by the m.c.m. of denominators, ' + den, tex: pTex(D) + ' = 0' });
+      pasos.push({ t: 'I multiply by the LCM of the denominators, ' + den, tex: pTex(D) + ' = 0' });
     }
     var g = pGrado(D);
     if (g === 1) {
       var a = D[1], b = D[0];
-      pasos.push({ t: 'Agroup unknown and numbers', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
+      pasos.push({ t: 'I group the unknown terms and the numbers', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
       var S = solLineal(a, b);
-      pasos.push({ t: 'Clearing', tex: S.tex });
+      pasos.push({ t: 'I solve for the unknown', tex: S.tex });
       return { grado: 1, pasos: pasos, sol: S, poli: D };
     }
     return { grado: g, pasos: pasos, poli: D };
@@ -1523,7 +1683,7 @@
       R.raices = [new Irr(-B, 0, 1, 2 * A)];
       R.conj = Conj.puntos([R.raices[0].val()]);
     } else {
-      R.tipo = 'ninguna'; R.raices = []; R.conj = Conj.vacio();
+      R.tipo = 'none'; R.raices = []; R.conj = Conj.vacio();
     }
     R.exacta = disc >= 0 && (simplRaiz(disc) || {}).dentro === 1;
     R.suma = new Frac(BigInt(-B), BigInt(A));
@@ -1536,7 +1696,7 @@
     return pTex(pDe([c, b, a]).map(function (f) { return f; })).replace(/x/g, v) + ' = 0';
   }
   function raicesTex(R) {
-    if (R.tipo === 'ninguna') return '\\varnothing';
+    if (R.tipo === 'none') return '\\varnothing';
     return R.raices.map(function (r, i) { return v0(R, i) + ' = ' + r.tex(); }).join(', \\quad ');
   }
   function v0(R, i) { return R.tipo === 'doble' ? 'x_1 = x_2' : 'x_' + (i + 1); }
@@ -1557,11 +1717,11 @@
           rama.valores = [-raiz, raiz];
           rama.motivo = 'two solutions';
           if (t.esRacional() && t.frac().esCuadrado && t.frac().esCuadrado()) rama.exacta = true;
-        } else if (tv === 0) { rama.valores = [0]; rama.motivo = 'a solution'; }
-        else { rama.valores = []; rama.motivo = 'none: an even value of an even power cannot be negative'; }
+        } else if (tv === 0) { rama.valores = [0]; rama.motivo = 'one solution'; }
+        else { rama.valores = []; rama.motivo = 'none: a power with an even exponent cannot be negative'; }
       } else {
         rama.valores = [Math.cbrt(tv)];
-        rama.motivo = 'a solution';
+        rama.motivo = 'one solution';
       }
       salida.ramas.push(rama);
       salida.conj = salida.conj.union(Conj.puntos(rama.valores));
@@ -1584,10 +1744,14 @@
     var extra = [];
     var irreducibles = [];
     (F.cuads || []).forEach(function (q) {
-      if (pGrado(q.poly) !== 2) { irreducibles.push(q); return; }
+      if (pGrado(q.poly) !== 2) {
+        irreducibles.push(q);
+        raicesResto(q.poly).forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irrational' }); });
+        return;
+      }
       var Q = solCuadratica(q.poly[2], q.poly[1], q.poly[0]);
       extra.push({ p: q.poly, mult: q.mult, cuad: Q });
-      Q.raices.forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irracional' }); });
+      Q.raices.forEach(function (r) { raices.push({ irr: r, mult: q.mult, tipo: 'irrational' }); });
     });
     raices.sort(function (u, v) { return (u.raiz ? u.raiz.val() : u.irr.val()) - (v.raiz ? v.raiz.val() : v.irr.val()); });
     return {
@@ -1615,7 +1779,7 @@
     var validas = [], descartadas = [];
     S.raices.forEach(function (r) {
       var v = r.raiz ? r.raiz.val() : r.irr.val();
-      var anula = prohibidos.some(function (q) { return Math.abs(q.val() - v) < 1e-12; });
+      var anula = prohibidos.some(function (q) { return Math.abs(q.val() - v) < 1e-9; });
       (anula ? descartadas : validas).push(r);
     });
     return {
@@ -1677,7 +1841,9 @@
   function solLogaritmica(base, arg, valor) {
     /* log_base(arg(x)) = valor  ->  arg(x) = base^valor, con arg > 0 */
     var objetivo = Math.pow(base, valor);
-    var D = pResta(arg, pDe([new Frac(BigInt(Math.round(objetivo)))]));
+    /* potencia exacta: con exponente negativo es la fracción 1/base^|valor| */
+    var pot = BigInt(base) ** BigInt(Math.abs(valor));
+    var D = pResta(arg, pDe([valor < 0 ? new Frac(1n, pot) : new Frac(pot)]));
     var S = solPolinomica(D);
     var validas = [], descartadas = [];
     S.raices.forEach(function (r) {
@@ -1696,9 +1862,9 @@
      E10 · ecuaciones trigonométricas elementales
      ================================================================== */
   var TRIG_NOT = {
-    sen: { tex: '\\operatorname{sen}', f: Math.sin, per: 2 },
+    sen: { tex: '\\operatorname{sin}', f: Math.sin, per: 2 },
     cos: { tex: '\\cos', f: Math.cos, per: 2 },
-    tg: { tex: '\\operatorname{tg}', f: Math.tan, per: 1 }
+    tg: { tex: '\\operatorname{tan}', f: Math.tan, per: 1 }
   };
   /* ángulos notables: valor -> {tex, rad} */
   var NOTABLES = [
@@ -1803,14 +1969,16 @@
     var g = pGrado(p);
     if (g === 2) {                              /* añade raíces irracionales */
       var Q = solCuadratica(p[2], p[1], p[0]);
-      if (Q.tipo !== 'ninguna' && !ceros.length) {
+      if (Q.tipo !== 'none' && !ceros.length) {
         Q.raices.forEach(function (r) { ceros.push({ v: r.val(), tex: r.tex(), tipo: 'cero' }); });
       }
     }
-    (opts.polos || []).forEach(function (q) { ceros.push({ v: q.v, tex: q.tex, tipo: 'polo' }); });
-    ceros = ceros.filter(function (c, i, A) {
-      return A.findIndex(function (d) { return Math.abs(d.v - c.v) < 1e-12; }) === i;
-    }).sort(function (u, v) { return u.v - v.v; });
+    /* un cero del numerador que también anula el denominador es un polo: queda excluido */
+    (opts.polos || []).forEach(function (q) {
+      ceros = ceros.filter(function (c) { return Math.abs(c.v - q.v) > 1e-9; });
+      ceros.push({ v: q.v, tex: q.tex, tipo: 'polo' });
+    });
+    ceros.sort(function (u, v) { return u.v - v.v; });
     var f = opts.f || function (x) { return pEvalNum(p, x); };
     var trozos = [], conj = Conj.vacio();
     for (var i = 0; i <= ceros.length; i++) {
@@ -1819,13 +1987,15 @@
       var m = !isFinite(a) && !isFinite(b) ? 0 : (!isFinite(a) ? b - 1 : (!isFinite(b) ? a + 1 : (a + b) / 2));
       var s = f(m);
       var pos = s > 0;
-      trozos.push({ a: a, b: b, muestra: m, valor: s, signo: pos ? '+' : '−', cumple: Rl.ok(s) });
+      trozos.push({ a: a, b: b, aTex: i === 0 ? null : ceros[i - 1].tex, bTex: i === ceros.length ? null : ceros[i].tex, muestra: m, valor: s, signo: pos ? '+' : '−', cumple: Rl.ok(s) });
       if (Rl.ok(s)) conj = conj.union(Conj.intervalo(a, b, false, false));
     }
     if (Rl.cerrada) {
       ceros.forEach(function (c) { if (c.tipo === 'cero') conj = conj.union(Conj.punto(c.v)); });
     }
     conj = conj.quita(ceros.filter(function (c) { return c.tipo === 'polo'; }).map(function (c) { return c.v; }));
+    conj.etqs = {};
+    ceros.forEach(function (c) { conj.etqs[c.v] = c.tex; });
     return { ceros: ceros, trozos: trozos, conj: conj, rel: rel, grado: g };
   }
   function inecRacional(n, d, rel) {
@@ -1847,13 +2017,13 @@
     cab.forEach(function (c, i) { h += (i ? '<th>' : '<th class="eq-th-lab">') + c + '</th>'; });
     h += '</tr></thead><tbody><tr><th>Sign of ' + K(etiqueta || 'f(x)') + '</th>';
     fila1.forEach(function (c) { h += '<td>' + c + '</td>'; });
-    h += '</tr><tr><th>Complies ' + K(RELS[T.rel].tex + ' 0') + '?</th>';
+    h += '</tr><tr><th>Satisfies ' + K(RELS[T.rel].tex + ' 0') + '?</th>';
     fila2.forEach(function (c) { h += '<td>' + c + '</td>'; });
     return h + '</tr></tbody></table>';
   }
   function intervTex(t) {
-    var a = t.a === -Infinity ? '-\\infty' : numTex(t.a);
-    var b = t.b === Infinity ? '+\\infty' : numTex(t.b);
+    var a = t.a === -Infinity ? '-\\infty' : t.aTex || numTex(t.a);
+    var b = t.b === Infinity ? '+\\infty' : t.bTex || numTex(t.b);
     return '\\left(' + a + ',\\, ' + b + '\\right)';
   }
 
@@ -1872,17 +2042,17 @@
     node.classList.add('applet');
     function ok(f) { try { return !!f(); } catch (e) { return false; } }
     var filas = [
-      ['KaTeX Local', !!window.katex],
+      ['Local KaTeX', !!window.katex],
       ['Core eq-applets.js', true],
       ['Module eq-applets-a.js (polynomial equations)', window.EQ && window.EQ.extraA === true],
       ['Module eq-applets-b.js (rational, radical, exponential)', window.EQ && window.EQ.extraB === true],
-      ['Module eq-applets-c.js (trigonometric and inequations)', window.EQ && window.EQ.extraC === true],
-      ['Reading of expressions', ok(function () { return pTex(parsePol('2x(x-1)^2')) === '2x^{3} - 4x^{2} + 2x'; })],
-      ['Equation of first degree', ok(function () {
+      ['Module eq-applets-c.js (trigonometric equations and inequalities)', window.EQ && window.EQ.extraC === true],
+      ['Reading expressions', ok(function () { return pTex(parsePol('2x(x-1)^2')) === '2x^{3} - 4x^{2} + 2x'; })],
+      ['First-degree equation', ok(function () {
         var S = solLineal(new Frac(3n), new Frac(-12n));
         return S.tipo === 'unica' && S.x.val() === 4;
       })],
-      ['Second degree formula', ok(function () {
+      ['Quadratic formula', ok(function () {
         var Q = solCuadratica(new Frac(1n), new Frac(-5n), new Frac(6n));
         return Q.disc === 1 && Q.raices.length === 2 && Q.raices[0].val() === 2 && Q.raices[1].val() === 3;
       })],
@@ -1890,19 +2060,19 @@
         var Q = solCuadratica(new Frac(1n), new Frac(-2n), new Frac(-1n));
         return Q.raices[1].tex() === '1 + \\sqrt{2}';
       })],
-      ['Variable change (bisquares)', ok(function () {
+      ['Substitution (biquadratic)', ok(function () {
         var B = solBipotencial(new Frac(1n), new Frac(-5n), new Frac(4n), 2);
         return B.conj.t.length === 4;
       })],
-      ['False solutions in radicals', ok(function () {
+      ['Extraneous solutions in radical equations', ok(function () {
         var S = solRadical(parsePol('x+7'), parsePol('x+1'));
         return S.validas.length === 1 && S.falsas.length === 1;
       })],
-      ['Restrictions on Rational Equations', ok(function () {
+      ['Restrictions in rational equations', ok(function () {
         var S = solRacional(parsePol('1'), parsePol('x-2'), parsePol('1'), parsePol('x^2-4'));
         return S.prohibidos.length === 2;
       })],
-      ['Table of signs and intervals', ok(function () {
+      ['Sign table and intervals', ok(function () {
         var T = tablaSignos(parsePol('x^2-x-6'), '>');
         return T.conj.t.length === 2 && T.conj.tex().indexOf('\\cup') > 0;
       })],
@@ -1911,17 +2081,17 @@
         return S.enRango.length === 2 && S.familia[0].tex.indexOf('\\pi}{6}') > 0;
       })]
     ];
-    var h = '<h4 class="mx-title">Applet · Technical diagnosis</h4>' +
-      '<div class="mx-instr">Check that the theme has loaded well. If any rows come out red, check the order of charge in <code>assets/_scripts.html</code>.</div>' +
-      '<table class="ap-tbl ap-eq"><thead><tr><th>Check</th><th>State</th></tr></thead><tbody>';
+    var h = '<h4 class="mx-title">Applet · Technical diagnostics</h4>' +
+      '<div class="mx-instr">Check that the topic has loaded correctly. If any row shows up in red, check the loading order in <code>assets/_scripts.html</code>.</div>' +
+      '<table class="ap-tbl ap-eq"><thead><tr><th>Check</th><th>Status</th></tr></thead><tbody>';
     filas.forEach(function (f) {
-      h += '<tr><th>' + f[0] + '</th><td>' + badge(f[1] ? 'correct' : 'falla', f[1] ? 'si' : 'no') + '</td></tr>';
+      h += '<tr><th>' + f[0] + '</th><td>' + badge(f[1] ? 'correct' : 'fails', f[1] ? 'si' : 'no') + '</td></tr>';
     });
     h += '</tbody></table>';
     var errs = window.EQ && window.EQ.log.length
-      ? '<p class="ap-warn">They have been registered ' + window.EQ.log.length + ' avisos: ' +
+      ? '<p class="ap-warn">Recorded ' + window.EQ.log.length + ' warnings: ' +
         esc(window.EQ.log.map(function (e) { return e.applet + ' — ' + e.error; }).join(' · ')) + '</p>'
-      : '<p class="ap-note">No applet has registered errors on this page.</p>';
+      : '<p class="ap-note">No applet has reported errors on this page.</p>';
     node.innerHTML = h + errs;
     tex(node);
   };
@@ -1954,7 +2124,7 @@
     factorRehacer: factorRehacer, factoresLista: factoresLista,
     factorLinTex: factorLinTex, potTex: potTex, mcdPol: mcdPol, mcmPol: mcmPol,
     Frax: Frax, fraxSimplifica: fraxSimplifica, fraxSuma: fraxSuma,
-    fraxMult: fraxMult, fraxDiv: fraxDiv, raicesDe: raicesDe, notable: notable,
+    fraxMult: fraxMult, fraxDiv: fraxDiv, raicesDe: raicesDe, multiplicidad: multiplicidad, notable: notable,
 
     /* --- capa propia del tema: ecuaciones e inecuaciones --- */
     simplRaiz: simplRaiz, raizTex: raizTex, Irr: Irr, numTex: numTex,
@@ -1975,7 +2145,7 @@
     expr: expr, terminosHTML: terminosHTML, ruffiniHTML: ruffiniHTML,
     divisionLargaHTML: divisionLargaHTML,
     resultado: resultado, badge: badge, kvs: kvs, tabla: tabla, paso: paso,
-    shell: shell, log: [],
+    shell: shell, estrecho: estrecho, anchoLienzo: anchoLienzo, log: [],
     monta: monta
   };
 
@@ -1998,7 +2168,7 @@
         f(nd);
       } catch (e) {
         window.EQ.log.push({ applet: clave, error: String(e && e.message || e) });
-        nd.innerHTML = '<p class="ap-warn">This applet could not be mounted (' +
+        nd.innerHTML = '<p class="ap-warn">This applet could not be loaded (' +
           esc(String(e && e.message || e)) + ').</p>';
       }
     });

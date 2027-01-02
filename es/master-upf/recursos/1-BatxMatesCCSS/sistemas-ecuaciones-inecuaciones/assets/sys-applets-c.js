@@ -619,7 +619,10 @@
             celdas: [
               '$V_{' + (i + 1) + '}$',
               '$' + w.tex.split('\\Rightarrow')[0] + '$',
-              '$' + fTex(p) + '\\cdot' + fTex(w.x) + ' + ' + fTex(q) + '\\cdot' + fTex(w.y) + '$',
+              '$' + (function () {
+                var par = function (f) { var t = fTex(f); return t.charAt(0) === '-' ? '\\left(' + t + '\\right)' : t; };
+                return fTex(p) + '\\cdot' + par(w.x) + ' + ' + par(q) + '\\cdot' + par(w.y);
+              })() + '$',
               '<b>$' + fTex(w.valor) + '$</b>',
               (esMax ? S.badge('máximo', 'si') : '') + (esMin ? S.badge('mínimo', 'info') : '')
             ]
@@ -673,9 +676,9 @@
           rectas: L.map(function (I) { return frontera(I, COL.azul); }).concat([
             /* rectas paralelas: cada rótulo en un punto distinto de su
                recta, para que no se pisen cuando los niveles se juntan */
-            { a: p, b: q, c: kNivel, color: COL.naranja || COL.rojo, ancho: 4, dash: '12 8', pos: 0.80, etiqueta: 'F = ' + S.etq(num(kNivel), 2) },
-            { a: p, b: q, c: E.max.valor, color: COL.rojo, ancho: 2.4, dash: '4 6', pos: 0.30, etiqueta: 'F máx' },
-            { a: p, b: q, c: E.min.valor, color: COL.verde, ancho: 2.4, dash: '4 6', pos: 0.55, etiqueta: 'F mín' }
+            { a: p, b: q, c: kNivel, color: COL.naranja || COL.rojo, ancho: 4, dash: '12 8', pos: 0.80, etiqueta: 'F = ' + S.etq(num(kNivel), 2), noAjusta: true },
+            { a: p, b: q, c: E.max.valor, color: COL.rojo, ancho: 2.4, dash: '4 6', pos: 0.30, etiqueta: 'F máx', noAjusta: true },
+            { a: p, b: q, c: E.min.valor, color: COL.verde, ancho: 2.4, dash: '4 6', pos: 0.55, etiqueta: 'F mín', noAjusta: true }
           ]),
           puntos: puntos,
           leyenda: [
@@ -710,7 +713,8 @@
     { label: 'Circunferencia y eje', e1: 'x^2+y^2=25', e2: 'x=3', title: 'La ecuación lineal da directamente x' },
     { label: 'Hipérbola xy = 6', e1: 'xy=6', e2: 'x+y=5', title: 'Producto constante: aparece la hipérbola' },
     { label: 'Dos circunferencias', e1: 'x^2+y^2=25', e2: 'x^2+y^2-6x-8y=-21', title: 'Al restar desaparecen los cuadrados' },
-    { label: 'Con solución a descartar', e1: 'xy=12', e2: 'x+y=-8', title: 'Las dos soluciones son negativas: en un problema de medidas no valen' }
+    { label: 'Con solución a descartar', e1: 'xy=12', e2: 'x+y=-8', title: 'Las dos soluciones son negativas: en un problema de medidas no valen' },
+    { label: 'Circunferencia e hipérbola', e1: 'x^2+y^2=13', e2: 'xy=6', title: 'Cuatro soluciones: la circunferencia corta a las dos ramas' }
   ];
 
   function curvaColor(i) { return i === 0 ? COL.azulOsc : COL.rojo; }
@@ -815,8 +819,10 @@
 
         h += S.paso(1,
           'Identificamos las dos curvas: ' + nombreCurva(c1) + ' y ' + nombreCurva(c2) + '. ' +
-          'Antes de resolver, conviene imaginar cuántos cortes puede haber: una recta y una circunferencia ' +
-          'se cortan como mucho en dos puntos; una recta y una parábola, también.');
+          'Antes de resolver, conviene imaginar cuántos cortes puede haber: ' +
+          (c1.tipo === 'recta' || c2.tipo === 'recta'
+            ? 'una recta y una circunferencia se cortan como mucho en dos puntos; una recta y una parábola, también.'
+            : 'dos curvas de segundo grado distintas pueden cortarse hasta en cuatro puntos.'));
         h += S.paso(2,
           N.tipo === 'infinitas'
             ? 'Las dos ecuaciones describen la misma curva: hay <strong>infinitas soluciones</strong>.'
@@ -840,9 +846,11 @@
           'Curva 2: ' + nombreCurva(c2),
           'Soluciones: ' + (N.tipo === 'infinitas' ? 'infinitas' : n)
         ]);
-        h += nota('Prueba a mover la recta cambiando su término independiente (por ejemplo <code>y=2x+2</code> ' +
-          '→ <code>y=2x-3</code>) y observa cómo los dos cortes se acercan, se juntan en uno solo (tangencia) ' +
-          'y acaban desapareciendo.');
+        if (c1.tipo === 'recta' || c2.tipo === 'recta') {
+          h += nota('Prueba a mover la recta cambiando su término independiente (por ejemplo <code>y=2x+2</code> ' +
+            '→ <code>y=2x-3</code>) y observa cómo los dos cortes se acercan, se juntan en uno solo (tangencia) ' +
+            'y acaban desapareciendo.');
+        }
         return h;
       }, AYUDA_CURVA));
   };
@@ -888,7 +896,8 @@
       'Escribe las dos ecuaciones como en el cuaderno: <code>y=x^2-1</code>, <code>x^2+y^2=25</code>, ' +
       '<code>xy=6</code>, <code>2x-y=1</code>. El applet aplica el <b>método de sustitución</b>: despeja una ' +
       'incógnita en la ecuación más sencilla, la lleva a la otra, resuelve la ecuación de una sola incógnita ' +
-      'que queda y recupera la otra coordenada. Después <b>comprueba</b> cada par en las dos ecuaciones ' +
+      'que queda y recupera la otra coordenada. Si las dos son de segundo grado y se puede eliminar un ' +
+      'cuadrado restándolas, usa la reducción. Después <b>comprueba</b> cada par en las dos ecuaciones ' +
       'iniciales y, si eliges una restricción de contexto, <b>descarta</b> las soluciones que no tienen sentido ' +
       '(una longitud negativa, un número de objetos fraccionario…).',
       [
@@ -922,6 +931,16 @@
           h += S.paso(i + 1, p.desc + (p.tex ? KD(p.tex) : ''),
             i === N.pasos.length - 1 ? 'ap-paso-clave' : '');
         });
+
+        if (N.tipo === 'infinitas') {
+          h += cajas([{
+            clase: 'eq-ok',
+            html: '<b>El sistema tiene infinitas soluciones</b><br>' +
+              'Las dos ecuaciones describen la misma curva: todos sus puntos cumplen las dos.'
+          }]);
+          if (v.verFig) h += figuraNoLineal(N, {});
+          return h;
+        }
 
         if (!N.soluciones.length) {
           h += cajas([{
@@ -1037,8 +1056,18 @@
     { value: 'problema', label: 'Problema contextualizado' }
   ];
   var CLAVES_Q = TIPOS_Q.map(function (t) { return t.value; });
+  /* Repasos que alternan varios tipos de cuestión */
+  var GRUPOS_Q = [
+    { value: 'lineales', label: 'Repaso de sistemas lineales', tipos: ['clasifica', 'resolver2', 'gauss3'] },
+    { value: 'inecuaciones', label: 'Repaso de inecuaciones', tipos: ['recinto', 'semiplano'] }
+  ];
+  function grupoQ(tipo) {
+    var g = GRUPOS_Q.filter(function (x) { return x.value === tipo; });
+    return g.length ? g[0] : null;
+  }
   function nombreTipo(tipo) {
     if (tipo === 'aleatorio') return 'aleatorio (todo el tema)';
+    if (grupoQ(tipo)) return grupoQ(tipo).label;
     var f = TIPOS_Q.filter(function (t) { return t.value === tipo; });
     return f.length ? f[0].label : 'aleatorio (todo el tema)';
   }
@@ -1070,7 +1099,11 @@
       pide: 'Escribe SCD, SCI o SI.',
       modo: 'texto',
       clave: D.tipo,
-      alias: { SCD: ['scd', 'compatible determinado', 'determinado'], SCI: ['sci', 'compatible indeterminado', 'indeterminado'], SI: ['si', 'incompatible'] },
+      alias: {
+        SCD: ['scd', 'compatible determinado', 'determinado', 'compatible determinat', 'determinat', 'consistent and determinate', 'consistent determinate', 'determinate', 'independent', 'consistent independent'],
+        SCI: ['sci', 'compatible indeterminado', 'indeterminado', 'compatible indeterminat', 'indeterminat', 'consistent and indeterminate', 'consistent indeterminate', 'indeterminate', 'dependent', 'consistent dependent'],
+        SI: ['si', 'incompatible', 'inconsistent']
+      },
       pista: 'Compara las razones $\\dfrac{a}{a\'}$, $\\dfrac{b}{b\'}$ y $\\dfrac{c}{c\'}$, o calcula el determinante de la matriz de coeficientes.',
       explica: function () {
         var hh = S.expr('Sistema', S.sisTex(S.matDe(A), B, ['x', 'y']));
@@ -1186,7 +1219,7 @@
           hh += S.paso(i + 1, p.desc + (p.op ? ' &nbsp; ' + K(p.op) : '') + KD(S.matTex(p.M)));
         });
         hh += S.paso(G.pasos.length + 1,
-          'Quedan <strong>' + rg + '</strong> pivote' + (rg === 1 ? '' : 's') + ', así que ' +
+          'Hay <strong>' + rg + '</strong> pivote' + (rg === 1 ? '' : 's') + ', así que ' +
           K('\\operatorname{rg}(A) = ' + rg) + '.', 'ap-paso-clave');
         return hh;
       }
@@ -1240,7 +1273,10 @@
       pide: 'Escribe <code>sí</code> o <code>no</code>.',
       modo: 'texto',
       clave: ok ? 'SI' : 'NO',
-      alias: { SI: ['si', 'sí', 'cumple', 'verdadero', 'v'], NO: ['no', 'falso', 'f', 'no cumple'] },
+      alias: {
+        SI: ['si', 'sí', 'cumple', 'verdadero', 'v', 'yes', 'y', 'true', 'compleix', 'cert', 'it does'],
+        NO: ['no', 'falso', 'f', 'no cumple', 'fals', 'false', 'no compleix', 'it does not']
+      },
       pista: 'Sustituye las coordenadas del punto en el primer miembro y compara con el segundo.',
       explica: function () {
         var val = I.a.por(fr(x0)).mas(I.b.por(fr(y0)));
@@ -1368,7 +1404,8 @@
   function generaCuestion(tipo, semilla, indice) {
     var rnd = mulberry32((semilla * 7919 + indice * 104729) | 0);
     var t = tipo;
-    if (t === 'aleatorio') t = CLAVES_Q[Math.floor(rnd() * CLAVES_Q.length) % CLAVES_Q.length];
+    var lista = t === 'aleatorio' ? CLAVES_Q : (grupoQ(t) ? grupoQ(t).tipos : null);
+    if (lista) t = lista[Math.floor(rnd() * lista.length) % lista.length];
     var Q;
     switch (t) {
       case 'clasifica': Q = qClasifica(rnd); break;
@@ -1400,7 +1437,11 @@
       }
       return { ok: clave === Q.clave, leido: clave };
     }
-    var trozos = s.split(/[\s;]+/).filter(function (u) { return u !== ''; });
+    /* Se aceptan «3 -2», «3; -2», «3, -2» y el par entre paréntesis «(3,-2)» */
+    var trozos = s.replace(/^\((.*)\)$/, '$1').split(/\s*;\s*|,\s+|\s+/).filter(function (u) { return u !== ''; });
+    if (trozos.length === 1 && Q.valores.length > 1 && trozos[0].indexOf(',') >= 0) {
+      trozos = trozos[0].split(',').filter(function (u) { return u !== ''; });
+    }
     var nums;
     try {
       nums = trozos.map(function (u) { return num(S.fracDe(u)); });
@@ -1442,7 +1483,7 @@
       [
         {
           id: 'tipo', label: 'Tipo de cuestión', type: 'select', value: 'aleatorio',
-          options: [{ value: 'aleatorio', label: 'Aleatorio (todo el tema)' }].concat(TIPOS_Q)
+          options: [{ value: 'aleatorio', label: 'Aleatorio (todo el tema)' }].concat(TIPOS_Q, GRUPOS_Q)
         },
         { id: 'semilla', label: 'Semilla', type: 'number', value: 2026, min: 1, max: 9999, step: 1 },
         { id: 'resp', label: 'Tu respuesta', type: 'text', value: '', place: 'escribe aquí', ancho: '11rem' },
@@ -1467,11 +1508,11 @@
             },
             {
               label: 'Repaso de sistemas lineales', title: 'Solo clasificación, 2×2 y Gauss',
-              apply: function (c) { c.tipo.value = 'resolver2'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'lineales'; indice = 1; reinicia(c); }
             },
             {
               label: 'Repaso de inecuaciones', title: 'Solo recintos y semiplanos',
-              apply: function (c) { c.tipo.value = 'recinto'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'inecuaciones'; indice = 1; reinicia(c); }
             },
             {
               label: 'Repaso de no lineales', title: 'Solo sistemas no lineales',

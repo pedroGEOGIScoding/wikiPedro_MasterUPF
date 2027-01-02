@@ -37,7 +37,7 @@ Hasta aquí el objetivo era siempre el mismo: encontrar la solución. Pero en mu
 Discutir no es resolver: se puede saber que un sistema tiene solución única sin haberla calculado, y se puede saber que no tiene ninguna sin haber intentado hallarla.
 :::
 
-¿Por qué merece la pena esta distinción? Porque en las aplicaciones el tipo de sistema es información valiosa por sí misma. Un sistema incompatible que modeliza una situación real avisa de que los datos del enunciado se contradicen; uno compatible indeterminado avisa de que faltan datos, porque las condiciones son coherentes pero insuficientes; y uno compatible determinado garantiza que el problema está bien planteado.
+¿Por qué merece la pena esta distinción? Porque en las aplicaciones el tipo de sistema es información valiosa por sí misma. Un sistema incompatible que modeliza una situación real avisa de que los datos del enunciado se contradicen; uno compatible indeterminado avisa de que faltan datos, porque las condiciones son coherentes pero insuficientes; y uno compatible determinado asegura que hay una única respuesta posible, aunque después hay que comprobar que tiene sentido en el contexto.
 
 En un sistema **lineal** no hay término medio entre una y infinitas soluciones, y la razón es geométrica: dos rectas distintas del plano se cortan como máximo en un punto, y si comparten dos puntos son la misma recta. La propiedad falla en cuanto el sistema deja de ser lineal, porque una recta y una circunferencia sí pueden cortarse en exactamente dos puntos.
 
@@ -82,19 +82,22 @@ La regla segura es sencilla: en la operación 3, la ecuación que se modifica de
 **Ejemplo 1.** Los sistemas
 
 $$
+\begin{gathered}
 \left\{
 \begin{array}{rcrcr}
 x & + & y & = & 3 \\
 x & - & y & = & 1
 \end{array}
 \right.
-\qquad\text{y}\qquad
+\\[4pt]
+\text{y}\\[4pt]
 \left\{
 \begin{array}{rcrcr}
 2x & & & = & 4 \\
 x & - & y & = & 1
 \end{array}
 \right.
+\end{gathered}
 $$
 
 son equivalentes: el segundo se obtiene sustituyendo la primera ecuación por la suma de las dos. Los dos tienen como única solución $(2,1)$, y el segundo la delata a la primera mirada. Resolver un sistema es encadenar transformaciones de este tipo hasta que la respuesta se lea sin esfuerzo.
@@ -152,19 +155,21 @@ En el ejemplo, $ab'-a'b = 3\cdot4-(-6)(-2) = 0$ y $ac'-a'c = 3\cdot0-(-6)\cdot5 
 **Ejemplo 2.** Clasifica los dos sistemas siguientes.
 
 $$
+\begin{gathered}
 \text{a) } \left\{
 \begin{array}{rcrcr}
 4x & - & 6y & = & 2 \\
 -6x & + & 9y & = & -3
 \end{array}
 \right.
-\qquad\qquad
+\\[8pt]
 \text{b) } \left\{
 \begin{array}{rcrcr}
 x & + & 2y & = & 1 \\
 3x & - & y & = & 11
 \end{array}
 \right.
+\end{gathered}
 $$
 
 En a) las tres razones valen $-\dfrac{2}{3}$, luego es **compatible indeterminado**: la segunda ecuación es la primera multiplicada por $-\dfrac{3}{2}$. En b), $\dfrac{1}{3} \neq \dfrac{2}{-1}$, luego es **compatible determinado**, con solución única.
@@ -202,7 +207,7 @@ Análogamente, eliminando la $y$ se obtiene $D\,x = cb' - c'b$. Ahora todo depen
   $$
   x = \dfrac{cb' - c'b}{ab' - a'b}, \qquad y = \dfrac{ac' - a'c}{ab' - a'b}
   $$
-- Si $D = 0$, las ecuaciones quedan en la forma $0 = k$. Si además los segundos miembros son nulos, se convierten en $0=0$ y hay **infinitas** soluciones; si alguno no lo es, la igualdad es falsa y **no hay** solución.
+- Si $D = 0$, los primeros miembros se anulan y queda $0 = a'c - ac'$ y $0 = cb' - c'b$. Si los dos segundos miembros valen $0$, son igualdades ciertas ($0=0$) y hay **infinitas** soluciones; si alguno no lo vale, la igualdad es falsa y **no hay** solución.
 
 Es decir: **el determinante distingue el caso determinado de los otros dos, y para separar esos otros dos hay que mirar los términos independientes.**
 :::
@@ -215,7 +220,7 @@ x = \dfrac{\begin{vmatrix} c & b \\ c' & b' \end{vmatrix}}{\begin{vmatrix} a & b
 y = \dfrac{\begin{vmatrix} a & c \\ a' & c' \end{vmatrix}}{\begin{vmatrix} a & b \\ a' & b' \end{vmatrix}}
 $$
 
-El denominador es siempre $D$, y el numerador de cada incógnita se obtiene sustituyendo **su** columna de coeficientes por la de términos independientes. Esta es la **regla de Cramer**, válida para sistemas de cualquier tamaño y que aquí usaremos como atajo de cálculo y como criterio de discusión.
+El denominador es siempre $D$, y el numerador de cada incógnita se obtiene sustituyendo **su** columna de coeficientes por la de términos independientes. Esta es la **regla de Cramer**, válida para sistemas cuadrados (tantas ecuaciones como incógnitas) de cualquier tamaño siempre que $D\neq0$, y que aquí usaremos como atajo de cálculo y como criterio de discusión.
 
 **Ejemplo 3.** Discute y resuelve, si es posible,
 
@@ -245,7 +250,7 @@ Razones, determinante y reducción son tres presentaciones de un mismo hecho:
 
 - El **criterio de las razones** es el más rápido, pero hay que vigilar los ceros en el denominador.
 - El **determinante** es el más seguro y se generaliza a sistemas mayores, aunque no distingue por sí solo incompatible de indeterminado.
-- **Resolver por reducción** y leer si sale una ecuación, $0=0$ o $0=k$ es lo más lento y lo que nunca falla, y además da la solución.
+- **Resolver por reducción** y leer si sale una ecuación, $0=0$ o $0=c$ (con $c\neq0$) es lo más lento y lo que nunca falla, y además da la solución.
 
 Buen hábito: discutir con el determinante y, si sale $D=0$, mirar los términos independientes.
 :::
@@ -424,9 +429,9 @@ Elige un sistema de la familia con parámetro, mueve el deslizador de $k$ y obse
 ::: {.callout-tip}
 ## Discutir antes de calcular
 
-En cualquier modelo con datos reales los coeficientes llevan incorporado un error, y un sistema cuyo determinante está muy cerca de cero es inestable: una variación diminuta puede desplazar la solución sin límite.
+En cualquier modelo con datos reales los coeficientes llevan incorporado un error, y un sistema cuyas rectas son casi paralelas (determinante muy pequeño en comparación con los coeficientes) es inestable: una variación diminuta de los datos puede desplazar mucho la solución.
 
-La idea de clasificar un sistema comparando información con incógnitas culmina, en cursos posteriores, en un resultado que compara el rango de la matriz de coeficientes con el de la matriz ampliada. Lo que has hecho aquí es el caso más pequeño de ese teorema: dos ecuaciones proporcionales aportan una sola condición, y con una condición no se determinan dos números.
+La idea de clasificar un sistema comparando información con incógnitas culmina, más adelante, en un resultado que compara el rango de la matriz de coeficientes con el de la matriz ampliada. Lo que has hecho aquí es el caso más pequeño de ese teorema: dos ecuaciones proporcionales aportan una sola condición, y con una condición no se determinan dos números.
 :::
 
 ## Resumen del apartado
@@ -474,5 +479,5 @@ La idea de clasificar un sistema comparando información con incógnitas culmina
 6. $D = 4-2k$, que se anula en $k=2$. Para $k\neq2$ el sistema es compatible determinado. Para $k=2$ queda $x+2y=3$ y $2x+4y=2$; la segunda equivale a $x+2y=1$, incompatible con la primera. Tabla: si $k\neq2$, SCD; si $k=2$, SI. Esta familia nunca es indeterminada.
 7. $D = k^2-1$, con valores críticos $k=1$ y $k=-1$. Para $k\neq\pm1$ el sistema es compatible determinado con $x=y=\dfrac{1}{k+1}$. Para $k=1$ las dos ecuaciones son $x+y=1$: compatible indeterminado, con soluciones $(1-\lambda,\lambda)$. Para $k=-1$ el sistema es $-x+y=1$ y $x-y=1$, cuya suma da $0=2$: incompatible.
 8. El determinante es $D = 18+3b$, que se anula en $b=-6$. a) Cualquier $b\neq-6$ con cualquier $c$, por ejemplo $b=1$ y $c=0$. b) $b=-6$ y $c=-18$, porque entonces la segunda ecuación es la primera multiplicada por $-3$. c) $b=-6$ y cualquier $c\neq-18$, por ejemplo $c=0$.
-9. Sí son equivalentes: los dos tienen como única solución $(3,1)$. Se pasa del primero al segundo sustituyendo la primera ecuación por la suma de las dos, que da $2x=6$, y la segunda por la resta de la primera menos la segunda, que da $2y=2$. Ambas son operaciones elementales admisibles.
+9. Sí son equivalentes: los dos tienen como única solución $(3,1)$. Se pasa del primero al segundo en dos pasos: primero se sustituye la primera ecuación por la suma de las dos, que da $2x=6$; después, en el sistema obtenido, se sustituye la segunda por la primera menos el doble de la segunda, $2x-2(x-y)=6-2\cdot2$, que da $2y=2$. Son operaciones elementales admisibles y se aplican una detrás de otra.
 :::

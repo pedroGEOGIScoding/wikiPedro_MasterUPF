@@ -132,7 +132,7 @@
     }
 
     /* raíces cuadradas */
-    if ((m = s.match(/^([+-]?)(?:sqrt|raiz|raíz|r)\(?(\d+)\)?$/))) {
+    if ((m = s.match(/^([+-]?)(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+)\)?$/))) {
       var n = Number(m[2]), neg = m[1] === '-' ? -1 : 1;
       var texr = (neg < 0 ? '-' : '') + '\\sqrt{' + n + '}';
       if (S.esCuadradoPerfecto(n)) {
@@ -158,7 +158,7 @@
       return { tex: 'e', val: Math.E, conj: 'I', razon: 'Es irracional y trascendente; es la base de los logaritmos neperianos.' };
     }
     if (s === 'phi' || s === 'φ' || s === 'aureo' || s === 'áureo') {
-      return { tex: '\\varphi', val: (1 + Math.sqrt(5)) / 2, conj: 'I', razon: 'El número de oro vale $\\dfrac{1+\\sqrt{5}}{2}$: es irracional, aunque algebraico, porque aparece un radical no exacto.' };
+      return { tex: '\\varphi', val: (1 + Math.sqrt(5)) / 2, conj: 'I', razon: 'El número de oro vale $\\dfrac{1+\\sqrt{5}}{2}$: es irracional porque $\\sqrt{5}$ lo es, aunque es un número algebraico (es raíz de $x^2-x-1=0$).' };
     }
 
     throw Error('No entiendo «' + bruto + '». Escribe enteros (-7), fracciones con barra (24/36), ' +
@@ -190,7 +190,7 @@
         ]
       }],
       function (v) {
-        var partes = String(v.lista).trim().split(/\s+/).filter(Boolean);
+        var partes = String(v.lista).trim().split(/[\s;]+|,(?=\s|$)/).filter(Boolean);
         if (!partes.length) throw Error('Escribe al menos un número. Ejemplo: -7 24/36 0,25 sqrt2 pi');
         if (partes.length > 8) throw Error('Como máximo 8 números, para que la tabla y la figura se lean bien.');
 
@@ -220,7 +220,7 @@
           fig = S.rectaReal({
             min: lo - marg, max: hi + marg, W: 1000, H: 250, paso: (hi - lo + 2 * marg) / 10, dec: 2,
             puntos: puntos, titulo: 'Todos ellos son números reales: ocupan un punto de la recta',
-            cap: 'Los racionales aparecen en azul y los irracionales en morado, pero en la recta real no hay ninguna diferencia visible entre ellos: los dos tipos de número rellenan la recta sin dejar huecos.'
+            cap: 'Los racionales aparecen en azul y los irracionales en morado, pero en la recta real no hay ninguna diferencia visible entre ellos: entre los dos rellenan la recta sin dejar huecos.'
           });
         }
 
@@ -288,9 +288,11 @@
           : 'Aparece el factor primo ' + otros.join(' y ') + ', que no divide a ninguna potencia de $10$. Por eso la división nunca termina: la expresión decimal es <b>periódica</b>.',
           'ap-paso-clave');
         if (d.per) {
+          var expr = '$' + S.decimalTex(d) + '$.';
+          if (d.per.length > 12) expr = '<span class="re-largo">' + expr + '</span>';
           h += S.paso(4, d.tipo === 'puro'
-            ? 'El periodo empieza justo detrás de la coma, así que es <b>periódico puro</b>: $' + S.decimalTex(d) + '$.'
-            : 'Delante del periodo quedan las cifras $' + d.antip + '$ (el <b>anteperiodo</b>), así que es <b>periódico mixto</b>: $' + S.decimalTex(d) + '$.');
+            ? 'El periodo empieza justo detrás de la coma, así que es <b>periódico puro</b>: ' + expr
+            : 'Delante del periodo quedan las cifras $' + d.antip + '$ (el <b>anteperiodo</b>), así que es <b>periódico mixto</b>: ' + expr);
           h += S.paso(5, 'El periodo tiene como máximo $' + (den - 1) + '$ cifras: los restos posibles al dividir entre $' + den +
             '$ son $1, 2, \\ldots, ' + (den - 1) + '$, y en cuanto se repite un resto se repite todo el bloque de cifras.');
         }
@@ -394,6 +396,13 @@
       });
   };
 
+  /* « = valor» si el decimal es exacto, « ≈ valor» si está redondeado */
+  function igual(x, tex, d) {
+    var exacto = Math.abs(Number(x.toFixed(d)) - x) < 1e-12 && !/sqrt|pi|varphi|^-?e(\b|\})/.test(tex);
+    if (exacto && tex.replace('{,}', '.') === String(x)) return '';
+    return (exacto ? ' = ' : ' \\approx ') + kf(x, d);
+  }
+
   /* ---------------- 1.4 densidad ---------------------------------- */
   R.densidad = function (node) {
     S.shell(node, 'Densidad de los racionales',
@@ -447,18 +456,22 @@
           var cand = Math.ceil(a * d + 1) / d;
           if (cand > a && cand < b) { rac = new S.Frac(Math.ceil(a * d + 1), d); den = d; }
         }
-        var irr = a + (b - a) / Math.SQRT2;
+        /* racional + √2/10^k: siempre irracional y dentro del intervalo */
+        var k = 1;
+        while (rac && rac.val() + Math.SQRT2 / Math.pow(10, k) >= b && k < 12) k++;
+        var irr = rac ? rac.val() + Math.SQRT2 / Math.pow(10, k) : null;
 
         return S.resultado(K(kf((a + b) / 2, 10)), 'punto medio $\\dfrac{a+b}{2}$ de $' + A.tex + '$ y $' + B.tex + '$') +
-          S.kvs(['$a = ' + A.tex + ' \\approx ' + kf(a, 8) + '$', '$b = ' + B.tex + ' \\approx ' + kf(b, 8) + '$',
+          S.kvs(['$a = ' + A.tex + igual(a, A.tex, 8) + '$', '$b = ' + B.tex + igual(b, B.tex, 8) + '$',
             'Distancia: $b - a \\approx ' + kf(b - a, 10) + '$']) +
           S.tabla(['Paso', 'Número intermedio', 'Distancia al extremo izquierdo', 'Cómo se ha obtenido'], filas) +
           fig +
-          S.paso(1, 'Si $a < b$, la media cumple siempre $a < \\dfrac{a+b}{2} < b$: basta sumar $a$ y $b$ a las dos partes de la desigualdad y dividir entre 2.', 'ap-paso-clave') +
+          S.paso(1, 'Si $a < b$, la media cumple siempre $a < \\dfrac{a+b}{2} < b$: si a los dos miembros de $a<b$ se les suma $a$ y se divide entre 2 sale $a < \\dfrac{a+b}{2}$; si se les suma $b$, sale $\\dfrac{a+b}{2} < b$.', 'ap-paso-clave') +
           S.paso(2, 'El proceso se puede repetir sobre cualquiera de los dos trozos, así que <b>no hay dos números reales pegados</b>: entre dos cualesquiera hay infinitos.') +
-          S.paso(3, (rac ? 'Un racional del intervalo: $' + rac.tex(true) + ' \\approx ' + kf(rac.val(), 8) + '$. ' : '') +
-            'Un irracional del intervalo: $a + \\dfrac{b-a}{\\sqrt{2}} \\approx ' + kf(irr, 10) + '$, porque al sumar a un racional un irracional pequeño el resultado sigue siendo irracional.') +
-          '<div class="mx-info">Consecuencia importante: no existe «el número siguiente» a $\\dfrac{1}{2}$ en $\\mathbb{Q}$ ni en $\\mathbb{R}$. En $\\mathbb{Z}$ sí, es el $\\ldots$ bueno, el siguiente de $3$ es $4$; en $\\mathbb{R}$ la pregunta no tiene respuesta.</div>';
+          S.paso(3, rac
+            ? 'Un racional del intervalo: $' + rac.tex(true) + igual(rac.val(), '', 10) + '$. Un irracional del intervalo: $' + rac.tex(true) + ' + \\dfrac{\\sqrt{2}}{10^{' + k + '}} \\approx ' + kf(irr, 10) + '$, porque la suma de un racional y un irracional siempre es irracional.'
+            : 'El intervalo es tan estrecho que el applet no busca ejemplos concretos, pero siguen existiendo.') +
+          '<div class="mx-info">Consecuencia importante: no existe «el número siguiente» a $\\dfrac{1}{2}$. En $\\mathbb{Z}$ sí lo hay (después del $3$ viene el $4$), pero en $\\mathbb{Q}$ y en $\\mathbb{R}$ la pregunta no tiene respuesta.</div>';
       });
   };
 
@@ -855,8 +868,8 @@
           fig +
           S.tabla(['Amplitud', 'Intervalo de extremos racionales', 'Longitud', ''], filas) +
           S.paso(1, 'Cada cifra decimal que se añade divide el intervalo anterior en $10$ partes y elige una: los intervalos quedan <b>encajados</b>, cada uno dentro del anterior.', 'ap-paso-clave') +
-          S.paso(2, 'Las longitudes $1, 0{,}1, 0{,}01, 0{,}001, \\ldots$ tienden a $0$, así que solo queda un punto dentro de todos ellos. Ese punto es el número.') +
-          S.paso(3, 'La <b>completitud</b> de $\\mathbb{R}$ dice exactamente esto: toda sucesión de intervalos encajados cuya amplitud tiende a cero determina un único número real. ' +
+          S.paso(2, 'Las longitudes $1;\\ 0{,}1;\\ 0{,}01;\\ 0{,}001;\\ \\ldots$ tienden a $0$, así que solo queda un punto dentro de todos ellos. Ese punto es el número.') +
+          S.paso(3, 'La <b>completitud</b> de $\\mathbb{R}$ dice exactamente esto: toda sucesión de intervalos cerrados y encajados cuya amplitud tiende a cero determina un único número real. ' +
             'En $\\mathbb{Q}$ esto falla: los intervalos $[1{,}4;\\,1{,}5]$, $[1{,}41;\\,1{,}42]$, … no encierran ningún racional común, porque el punto que buscan es $\\sqrt{2}$.') +
           '<div class="mx-info">Por eso se dice que $\\mathbb{Q}$ tiene «agujeros» y que $\\mathbb{R}$ no: los reales llenan la recta por completo, sin dejar ni un hueco.</div>';
       });
@@ -907,7 +920,7 @@
 
         h += S.paso(1, 'Definición por trozos: $|a| = a$ si $a \\ge 0$ y $|a| = -a$ si $a < 0$. El valor absoluto <b>nunca</b> es negativo.', 'ap-paso-clave');
         h += S.paso(2, 'Aquí: $|' + X.tex + ' - (' + Y.tex + ')| = |' + kf(x - y, 6) + '| = ' + kf(dist, 6) + '$.');
-        h += S.paso(3, 'Interpretación: si $x = -9$ es el sótano 9 y $y = 5$ el piso 5, la distancia $14$ son los pisos que sube el ascensor, no la diferencia de etiquetas.');
+        h += S.paso(3, 'Interpretación: si $x$ e $y$ son dos plantas de un edificio (las negativas son sótanos), de la planta $' + X.tex + '$ a la planta $' + Y.tex + '$ el ascensor recorre $' + kf(dist, 6) + '$ plantas: la distancia, no la diferencia de etiquetas con su signo.');
 
         /* Desigualdad con valor absoluto */
         var menor = v.sen === 'menor';
@@ -1118,8 +1131,8 @@
   /* Lee un extremo de intervalo: número, fracción, constante o infinito */
   function extremo(t, nombre) {
     var s = String(t).trim().toLowerCase().replace(/\s/g, '').replace(/−/g, '-');
-    if (/^[+]?(inf|infinito|∞)$/.test(s)) return INF;
-    if (/^-(inf|infinito|∞)$/.test(s)) return -INF;
+    if (/^[+]?(inf|infinito|infinit|infinity|oo|∞)$/.test(s)) return INF;
+    if (/^-(inf|infinito|infinit|infinity|oo|∞)$/.test(s)) return -INF;
     return S.valorSimbolico(s).v;
   }
 
@@ -1128,11 +1141,12 @@
      si el extremo está incluido.                                     */
   function intervaloTxt(s, nombre) {
     var t = String(s).trim().replace(/\s/g, '').replace(/−/g, '-');
-    var m = t.match(/^([\[\(\]])(.+)[;,](.+)([\]\)\[])$/);
-    if (!m) throw Error((nombre || 'El intervalo') + ' se escribe con corchetes o paréntesis, los dos extremos y una coma: ' +
+    var m = t.match(/^([\[\(\]])(.+)([\]\)\[])$/);
+    var par = m ? m[2].split(m[2].indexOf(';') >= 0 ? ';' : ',') : [];
+    if (par.length !== 2 || !par[0] || !par[1]) throw Error((nombre || 'El intervalo') + ' se escribe con corchetes o paréntesis, los dos extremos y una coma: ' +
       '[-2,3) · (0,5] · [1;7] · (-inf,4]. Si usas decimales, escríbelos con punto o separa con punto y coma: (1.5,2.5) o (1,5;2,5).');
-    var a = extremo(m[2]), b = extremo(m[3]);
-    var ai = m[1] === '[', bi = m[4] === ']';
+    var a = extremo(par[0]), b = extremo(par[1]);
+    var ai = m[1] === '[', bi = m[3] === ']';
     if (!Number.isFinite(a) && ai) throw Error('El infinito nunca se incluye: escribe $(-\\infty$ con paréntesis, no con corchete.');
     if (!Number.isFinite(b) && bi) throw Error('El infinito nunca se incluye: escribe $+\\infty)$ con paréntesis, no con corchete.');
     if (a > b) throw Error((nombre || 'El intervalo') + ' tiene el extremo izquierdo mayor que el derecho. Escribe primero el menor: [-2,3), no [3,-2).');

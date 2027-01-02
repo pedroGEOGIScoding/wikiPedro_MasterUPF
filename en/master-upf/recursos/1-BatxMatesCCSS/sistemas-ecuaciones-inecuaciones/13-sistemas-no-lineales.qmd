@@ -1,12 +1,12 @@
 ---
 title: "Topic 4.13 Systems of nonlinear equations"
-subtitle: "Mathematics Applied to the CCSS · 1st Baccalaureate   Systems of Equations and Inequations"
+subtitle: "Mathematics applied to the Social Sciences · Year 1 Baccalaureate — Systems of equations and inequalities"
 filename: 13-sistemas-no-lineales
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "What makes a system nonlinear, step-by-step substitution resolution, line-parable, line-circumference and systems xy = k, systems with radicals, exponentials and simple logarithms, number of solutions and graphical interpretation of the cuts of two curves, and mandatory checking of all solutions to rule out false ones."
-categories: [Systems of Equations, 1 Batx, CCSS Mathematics, Non-linear systems, substitution, Parable, circumference, False solutions]
+description: "What makes a system nonlinear, solving by substitution step by step, line–parabola, line–circle and xy = k systems, systems with simple radicals, exponentials and logarithms, the number of solutions and graphical interpretation of the intersections of two curves, and compulsory checking of all solutions to reject extraneous ones."
+categories: [systems of equations, 1 Batx, mathematics CCSS, nonlinear systems, substitution, parabola, circle, extraneous solutions]
 toc: true
 number-sections: true
 lightbox:
@@ -20,257 +20,257 @@ format:
     html-math-method: katex
 ---
 
-## When the lines are no longer line
+## When lines stop being straight
 
-Every system you’ve solved so far had a common property: each equation represented a common value **line**. That is why the possibilities were only three, and very easy to imagine: the lines are cut in one point, are parallel and do not cut, or are the same line and share infinite points.
+All the systems you have solved so far shared a property: each equation represented a **straight line**. That is why there were only three possibilities, all very easy to picture: the lines cross at one point, they are parallel and do not cross, or they are the same line and share infinitely many points.
 
-As soon as one of the equations ceases to be linear, that orderly picture is broken. A parabola and a straight line can be cut into two points, one or none. A circle and a straight line, the same thing. Any two curves can be cut into four points. The question “how many solutions does the system have?” becomes a case-dependent answer, and the only way to answer it for sure is **resolve** and **check**.
+As soon as one of the equations stops being linear, this tidy picture breaks down. A parabola and a line can meet at two points, at one or at none. The same goes for a circle and a line. A circle and a hyperbola can meet at up to four points. The question “how many solutions does the system have?” now has an answer that depends on the case, and the only way to answer it with certainty is to **solve** and **check**.
 
-This section will give you two things: a working method that works in almost all nonlinear systems of this course, and the habit of verifying the result. This custom is not a pedagogical adornment: in nonlinear systems there are usually **false solutions**, pairs of numbers that come out of the algebra impeccable and do not comply with the original system.
+This section will give you two things: a method that works for almost every nonlinear system in this course, and the habit of verifying the result. That habit is not a pedagogical ornament: in nonlinear systems it is perfectly normal for **false solutions** to appear, pairs of numbers that come out of the algebra looking flawless but do not satisfy the original system.
 
-## What Makes a System Nonlinear
+## What makes a system nonlinear
 
 ::: {.callout-note}
 ## Definition
 
-A **nonlinear system of equations** it is a system in which **at least one** of his equations is not first degree, that is, it cannot be written in the form $ax + by = c$.
+A **nonlinear system of equations** is a system in which **at least one** of its equations is not of first degree, that is, it cannot be written in the form $ax + by = c$.
 :::
 
-It is enough for a single equation to come out of the linear form so that the whole system is nonlinear. Here are the signs that reveal it:
+A single equation outside the linear form is enough to make the whole system nonlinear. These are the telltale signs:
 
 - An unknown **raised to an exponent** other than $1$: $x^2$, $y^3$, $x^2 + y^2$.
 - A **product of unknowns**: $xy$, $x^2y$.
 - An unknown **under a radical**: $\sqrt{x}$, $\sqrt{x+y}$.
 - An unknown in the **denominator**: $\dfrac{1}{x}$, $\dfrac{y}{x-1}$.
-- An unknown in the **exponent** or within one **logarithm**: $2^x$, $\log y$.
+- An unknown in the **exponent** or inside a **logarithm**: $2^x$, $\log y$.
 
-Thus, $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 7 \end{array}\right.$ it is nonlinear by its first equation, although the second is the most linear there is.
+Thus, $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 7 \end{array}\right.$ is nonlinear because of its first equation, even though the second one is as linear as can be.
 
 ::: {.callout-important}
-## Why Gauss is not worth the reduction
+## Why Gauss and elimination are not enough
 
-The Gaussian method and the reduction method are based on a property that **only have the linear equations**: if you add two linear equations or multiply one by a number, you get another equivalent linear equation and the system does not change solutions. With $x^2$ or with $xy$ it ceases to be fulfilled: adding $x^2 + y^2 = 25$ with $x + y = 7$ simplifies absolutely nothing, because the terms are not similar and do not cancel.
+Gaussian elimination and the elimination method rely on the fact that, by adding multiples of the equations, you can always eliminate an unknown. That is **only guaranteed for linear equations**. With $x^2$ or $xy$ around, adding $x^2 + y^2 = 25$ and $x + y = 7$ eliminates nothing, because the terms are not like terms and do not cancel. Elimination only helps in special cases, when the two equations share a term that can be canceled, as in $x^2+y^2=13$ and $x^2-y^2=5$: adding them gives $2x^2=18$.
 
-The practical consequence is clear: in nonlinear systems, the near-universal method is **substitution**. One unknown is solved for in the simplest equation and carried to the other.
+The practical consequence is clear: in nonlinear systems, the method that almost always works is **substitution**. You isolate an unknown in the simplest equation and substitute it into the other one.
 :::
 
-## The step-by-step substitution method
+## The substitution method step by step
 
 ::: {.callout-note}
 ## General procedure
 
-1. **Choose the simplest equation** of the system, which is almost always the linear one if there are any.
-2. **Solve for on it** an unknown, preferably the one with a coefficient $1$ or $-1$, not to drag fractions.
-3. **Substitute** that expression into the other equation. You will get an equation with **a single unknown**.
-4. **Solve** that equation: it will be second degree, bisquare, rational, radical, exponential or logarithmic, and you know how to treat all those types.
-5. For **each** obtained value, calculate the value of the other unknown with the expression solved for in step 2.
-6. **Check each pair** in the **two** original equations and discard those that fail.
-7. **Write the solution** as ordered pairs $(x,y)$, not as lists of loose values.
+1. **Choose the simplest equation** in the system, which is almost always the linear one if there is one.
+2. **Isolate one unknown in it**, preferably the one with coefficient $1$ or $-1$, so as not to drag fractions along.
+3. **Substitute** that expression into the other equation. You will get an equation with **only one unknown**.
+4. **Solve** that equation: it will be quadratic, biquadratic, rational, radical, exponential or logarithmic, and you already know how to handle all these types.
+5. For **each** value obtained, calculate the value of the other unknown with the expression isolated in step 2.
+6. **Check every pair** in the **two** original equations and discard the ones that fail.
+7. **Write the solution** as ordered pairs $(x,y)$, not as lists of separate values.
 :::
 
-Steps 5 and 7 hide the most frequent error of the entire section. If you get $x = 4$ and $x = -1$ on the one hand, and $y = 5$ and $y = 0$ on the other hand, **you don’t have four solutions**: you have two, because each value of $x$ is paired with **its** value of $y$. Bad pairing is like changing your shoes.
+Steps 5 and 7 hide the most frequent mistake of the whole section. If you get $x = 4$ and $x = -1$ on one side, and $y = 5$ and $y = 0$ on the other, **you do not have four solutions**: you have two, because each value of $x$ is paired with **its own** value of $y$. Pairing them wrongly is like putting your shoes on the wrong feet.
 
-**Example solved 1.** Solve $\left\{\begin{array}{rcl} y & = & x^2 - 2x - 3 \\ y & = & x + 1 \end{array}\right.$
+**Worked example 1.** Solve $\left\{\begin{array}{rcl} y & = & x^2 - 2x - 3 \\ y & = & x + 1 \end{array}\right.$
 
-The two equations have the $y$ already cleared, so we equalize the expressions: $x^2 - 2x - 3 = x + 1$, that is $x^2 - 3x - 4 = 0$. Its roots are
+Both equations have $y$ already isolated, so we equate the expressions: $x^2 - 2x - 3 = x + 1$, that is $x^2 - 3x - 4 = 0$. Its roots are
 $$
 x = \frac{3 \pm \sqrt{9 + 16}}{2} = \frac{3 \pm 5}{2}
 $$
-$x = 4$ and $x = -1$. Now, with $y = x + 1$: for $x = 4$ exit $y = 5$; for $x = -1$ exit $y = 0$. The solutions are $(4,5)$ and $(-1,0)$.
+that is, $x = 4$ and $x = -1$. Now, with $y = x + 1$: for $x = 4$ we get $y = 5$; for $x = -1$ we get $y = 0$. The solutions are $(4,5)$ and $(-1,0)$.
 
-**Check.** In $(4,5)$: the parable gives $16 - 8 - 3 = 5$, correct, and the line $4 + 1 = 5$, correct. In $(-1,0)$: $1 + 2 - 3 = 0$ and $-1+1 = 0$, correct. Geometrically, the line cuts to the parabola at two points.
+**Check.** In $(4,5)$: the parabola gives $16 - 8 - 3 = 5$, correct, and the line $4 + 1 = 5$, correct. In $(-1,0)$: $1 + 2 - 3 = 0$ and $-1+1 = 0$, correct. Geometrically, the line cuts the parabola at two points.
 
-**Solved example 2.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 7 \end{array}\right.$
+**Worked example 2.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 7 \end{array}\right.$
 
-Let's take the linear, $y = 7 - x$, and substitute:
+We isolate in the linear one, $y = 7 - x$, and substitute:
 $$
 x^2 + (7-x)^2 = 25 \;\Longrightarrow\; x^2 + 49 - 14x + x^2 = 25 \;\Longrightarrow\; 2x^2 - 14x + 24 = 0
 $$
-Dividing between $2$    $x^2 - 7x + 12 = 0$, with roots $x = 3$ and $x = 4$. Pairing: for $x = 3$, $y = 4$; for $x = 4$, $y = 3$. The solutions are $(3,4)$ and $(4,3)$, the two points where the line cuts to the circumference of center the origin y radius $5$.
+Dividing by $2$ we get $x^2 - 7x + 12 = 0$, with roots $x = 3$ and $x = 4$. Pairing: for $x = 3$, $y = 4$; for $x = 4$, $y = 3$. The solutions are $(3,4)$ and $(4,3)$, the two points where the line cuts the circle centered at the origin with radius $5$.
 
-Notice that $(3,4)$ and $(4,3)$ are **distinct points**: the order matters. Here the system is symmetrical in $x$ and $y$, and that makes the solutions appear in pairs exchanged.
+Notice that $(3,4)$ and $(4,3)$ are **different points**: order matters. Here the system is symmetric in $x$ and $y$, and that is why the solutions appear in swapped pairs.
 
 ::: {.callout-caution}
-## The development of the binomial square
+## Expanding the square of a binomial
 
-Substituting a second degree equation almost always raises one binomial squared, and there are many exercises lost. Remember $(7-x)^2 = 49 - 14x + x^2$ and **not** $49 - x^2$ nor $49 + x^2$. The dual product term cannot be forgotten. A quick control: substitute any number, for example $x = 1$, in the binomial and in your development; if they do not match, there is an error.
+When substituting into a quadratic equation you almost always have to square a binomial, and that is where many exercises go wrong. Remember that $(7-x)^2 = 49 - 14x + x^2$ and **not** $49 - x^2$ or $49 + x^2$. The double product term must not be forgotten. A quick check: substitute any number, for example $x = 1$, into the binomial and into your expansion; if they do not match, there is a mistake.
 :::
 
 ### Applet · Nonlinear systems in the plane {.unnumbered}
 
-Choose the type of system (line and parabola, line and circumference, or hyperbola $xy=k$ with a straight line) and adjust the coefficients with the sliders; the inputs are written as in `y=x^2-2x-3` and `y=x+1`, with `^` for the powers and `sqrt(...)` for the roots. Notice how the two curves are drawn separately and how the applet marks the cut points with their coordinates. Move the line gradually and look for the position in which the two cuts come together in one: that is the tangent case, and you will see that right after there is no cut left.
+Type the two equations in the two text boxes (for example, `y=x^2-2x-3` and `y=x+1`) or click one of the example buttons. Use `^` for powers; the applet only accepts polynomial equations of degree at most $2$ (no roots). Watch how the two curves are drawn and how their intersection points are marked with their coordinates. Then change the constant term of the line little by little and look for the value at which the two intersections merge into one: that is the tangent case. Calculate it with the discriminant and check it in the applet.
 
 ::: {#panel-noLinealGraf .applet-panel data-applet-sys="noLinealGraf"}
 :::
 
 ## Line and parabola systems
 
-They are the most common of the course. The nonlinear equation is of the type $y = ax^2 + bx + c$ and the other is a straight line. As in both the $y$ is easily cleared, it is natural **to equal** the two expressions and solve the resulting second-degree equation.
+These are the most common ones in the course. The nonlinear equation is of the type $y = ax^2 + bx + c$ and the other one is a line. Since $y$ is easy to isolate in both, the natural thing is to **equate** the two expressions and solve the resulting quadratic equation.
 
-The number of solutions is determined by the **discriminant** $\Delta = b^2 - 4ac$ of this final equation:
+The number of solutions is decided by the **discriminant** $\Delta = b^2 - 4ac$ of that final equation:
 
-- $\Delta > 0$: **two solutions**, the line is **secant** in the parable.
-- $\Delta = 0$: **a solution** (double), the line is **tangent**.
-- $\Delta < 0$: **no real solution**, the line passes **long** without touching it.
+- $\Delta > 0$: **two solutions**, the line is **secant** to the parabola.
+- $\Delta = 0$: **one solution** (double), the line is **tangent**.
+- $\Delta < 0$: **no real solution**, the line **passes by** without touching it.
 
-**Resolved example 3.** Solve $\left\{\begin{array}{rcl} y & = & x^2 \\ y & = & x - 2 \end{array}\right.$
+**Worked example 3.** Solve $\left\{\begin{array}{rcl} y & = & x^2 \\ y & = & x - 2 \end{array}\right.$
 
-Equalizing, $x^2 = x - 2$, i mean $x^2 - x + 2 = 0$. Its discriminant is $\Delta = 1 - 8 = -7 < 0$, so the equation has no real solutions and **the system is inconsistent**. Graphically, the line $y = x-2$ it is below the parable $y = x^2$ and never reach it.
+Equating, $x^2 = x - 2$, that is $x^2 - x + 2 = 0$. Its discriminant is $\Delta = 1 - 8 = -7 < 0$, so the equation has no real solutions and **the system is inconsistent**. Graphically, the line $y = x-2$ lies entirely below the parabola $y = x^2$ and never reaches it.
 
-**Resolved example 4.** Solve $\left\{\begin{array}{rcl} y & = & x^2 \\ y & = & 2x - 1 \end{array}\right.$
+**Worked example 4.** Solve $\left\{\begin{array}{rcl} y & = & x^2 \\ y & = & 2x - 1 \end{array}\right.$
 
-Now $x^2 = 2x - 1$, that is $x^2 - 2x + 1 = 0$, which is $(x-1)^2 = 0$. There is a single root, $x = 1$, double, and corresponds to it $y = 1$. The solution is the point $(1,1)$ and the line is **tangent** to the parable in it. That the root is double does not mean that there are two solutions: the system has **one**, and duplication only indicates that it is a tangent contact.
+Now $x^2 = 2x - 1$, that is $x^2 - 2x + 1 = 0$, which is $(x-1)^2 = 0$. There is a single root, $x = 1$, a double one, and it corresponds to $y = 1$. The solution is the point $(1,1)$ and the line is **tangent** to the parabola there. A double root does not mean that there are two solutions: the system has **one**, and the multiplicity only indicates a tangential contact.
 
 ::: {.callout-important}
-## Beware of confusing “double root” and “two solutions”
+## Be careful not to confuse “double root” with “two solutions”
 
-In the final equation, a double root is counted once when writing system solutions. Multiplicity has meaning **geometric** —tangency   but does not provide a second cutoff point. Writing “solutions are $(1,1)$ and $(1,1)$” is incorrect.
+In the final equation, a double root is counted once when writing the solutions of the system. The multiplicity has a **geometric** meaning —tangency— but it does not add a second intersection point. Writing “the solutions are $(1,1)$ and $(1,1)$” is incorrect.
 :::
 
-## Line and circumference systems
+## Line and circle systems
 
-Equation $x^2 + y^2 = r^2$ represents the circumference of center and the origin y radius $r$. Combined with a straight line, you have to solve for on the linear and substitute, without forgetting to develop the square of the binomial. The interpretation of the three cases is the same as before: The line can be **secant** (two points), **tangent** (one) or **exterior** (none).
+The equation $x^2 + y^2 = r^2$ represents the circle centered at the origin with radius $r$. When it is combined with a line, you isolate in the linear equation and substitute, without forgetting to expand the square of the binomial. The three cases are interpreted as before: the line can be **secant** (two points), **tangent** (one) or **exterior** (none).
 
-**Resolved example 5.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ y & = & x + 7 \end{array}\right.$
+**Worked example 5.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ y & = & x + 7 \end{array}\right.$
 
-Substituting: $x^2 + (x+7)^2 = 25$, i.e $2x^2 + 14x + 24 = 0$, and dividing between $2$, $x^2 + 7x + 12 = 0$. The roots are $x = -3$ and $x = -4$, which give $y = 4$ and $y = 3$. Solutions: $(-3,4)$ and $(-4,3)$. Both are in compliance $9 + 16 = 25$ and $16 + 9 = 25$.
+Substituting: $x^2 + (x+7)^2 = 25$, that is $2x^2 + 14x + 24 = 0$, and dividing by $2$, $x^2 + 7x + 12 = 0$. The roots are $x = -3$ and $x = -4$, which give $y = 4$ and $y = 3$. Solutions: $(-3,4)$ and $(-4,3)$. Both satisfy $9 + 16 = 25$ and $16 + 9 = 25$.
 
-**Resolved Example 6.** Study the system $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 10 \end{array}\right.$
+**Worked example 6.** Study the system $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x + y & = & 10 \end{array}\right.$
 
-With $y = 10 - x$: $x^2 + (10-x)^2 = 25$, i mean $2x^2 - 20x + 100 = 25$ and therefore $2x^2 - 20x + 75 = 0$. The discriminant is $\Delta = 400 - 600 = -200 < 0$: **there is no solution**. It had to be so, because all points on the circumference are at a distance $5$ from the origin and the line $x+y=10$ goes too far.
+With $y = 10 - x$: $x^2 + (10-x)^2 = 25$, that is $2x^2 - 20x + 100 = 25$ and therefore $2x^2 - 20x + 75 = 0$. The discriminant is $\Delta = 400 - 600 = -200 < 0$: **there is no solution**. It had to be so, because all the points of the circle are at distance $5$ from the origin and the line $x+y=10$ passes too far away.
 
-**Solved example 7.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x & = & 5 \end{array}\right.$
+**Worked example 7.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 25 \\ x & = & 5 \end{array}\right.$
 
-Here the substitution is immediate: $25 + y^2 = 25$, then $y^2 = 0$ and $y = 0$. The only solution is $(5,0)$, and the vertical line $x = 5$ is **tangent** to the circumference at the far right. This example further teaches that sometimes the solve for unknown is the $x$, not the $y$: it solves for **which is more comfortable**.
+Here the substitution is immediate: $25 + y^2 = 25$, so $y^2 = 0$ and $y = 0$. The only solution is $(5,0)$, and the vertical line $x = 5$ is **tangent** to the circle at its rightmost point. This example also shows that sometimes the isolated unknown is $x$, not $y$: you isolate **whatever is most convenient**.
 
-## Systems with unknown products: $xy = k$
+## Systems with products of unknowns: $xy = k$
 
-The equation $xy = k$, with $k \neq 0$, represents an **hyperbola** of two branches. Combined with a straight line or a circumference gives rise to very elegant systems.
+The equation $xy = k$, with $k \neq 0$, represents a **hyperbola** with two branches. Combined with a line or a circle it gives rise to very elegant systems.
 
-**Resolved example 8.** Solve $\left\{\begin{array}{rcl} x + y & = & 5 \\ xy & = & 6 \end{array}\right.$
+**Worked example 8.** Solve $\left\{\begin{array}{rcl} x + y & = & 5 \\ xy & = & 6 \end{array}\right.$
 
-Clearing $y = 5 - x$ and substituting: $x(5-x) = 6$, i.e $5x - x^2 = 6$, and ordering, $x^2 - 5x + 6 = 0$. The roots are $x = 2$ and $x = 3$, which give $y = 3$ and $y = 2$. Solutions: $(2,3)$ and $(3,2)$.
+Isolating $y = 5 - x$ and substituting: $x(5-x) = 6$, that is $5x - x^2 = 6$, and rearranging, $x^2 - 5x + 6 = 0$. The roots are $x = 2$ and $x = 3$, which give $y = 3$ and $y = 2$. Solutions: $(2,3)$ and $(3,2)$.
 
 This system is the classic “two numbers whose sum is $5$ and whose product is $6$”, and it shows a very useful shortcut: if you know the sum $s$ and the product $p$ of two numbers, both are roots of $t^2 - st + p = 0$.
 
-**Resolved example 9.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 13 \\ xy & = & 6 \end{array}\right.$
+**Worked example 9.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 13 \\ xy & = & 6 \end{array}\right.$
 
-Let's solve for on the second, $y = \dfrac{6}{x}$ with $x \neq 0$, and we substitute:
+We isolate in the second one, $y = \dfrac{6}{x}$ with $x \neq 0$, and substitute:
 $$
 x^2 + \frac{36}{x^2} = 13
 $$
-Multiplying everything by $x^2$    $x^4 - 13x^2 + 36 = 0$, an equation **bisquare**. With the change $z = x^2$ it becomes $z^2 - 13z + 36 = 0$, whose roots are $z = 9$ and $z = 4$. undoing the change, $x = \pm 3$ and $x = \pm 2$, and with $y = 6/x$:
+Multiplying everything by $x^2$ we get $x^4 - 13x^2 + 36 = 0$, a **biquadratic** equation. With the change of variable $z = x^2$ it becomes $z^2 - 13z + 36 = 0$, whose roots are $z = 9$ and $z = 4$. Undoing the change, $x = \pm 3$ and $x = \pm 2$, and with $y = 6/x$:
 
 - $x = 3 \Rightarrow y = 2$
 - $x = -3 \Rightarrow y = -2$
 - $x = 2 \Rightarrow y = 3$
 - $x = -2 \Rightarrow y = -3$
 
-The four solutions are $(3,2)$, $(-3,-2)$, $(2,3)$ and $(-2,-3)$. This is the example that demonstrates that a nonlinear system of two equations **can have four solutions**: the radius circumference $\sqrt{13}$ cuts the two branches of the hyperbola into two points each. Notice that the signs are always **matched**, because the product $xy$ must be positive.
+The four solutions are $(3,2)$, $(-3,-2)$, $(2,3)$ and $(-2,-3)$. This is the example showing that a nonlinear system of two equations **can have four solutions**: the circle of radius $\sqrt{13}$ cuts each of the two branches of the hyperbola at two points. Note that the signs always come **paired**, because the product $xy$ must be positive.
 
-### Applet · Resolution of nonlinear systems {.unnumbered}
+### Applet · Solving nonlinear systems {.unnumbered}
 
-Enter the two equations as they appear in the examples, one per line (e.g. `x^2+y^2=13` and `x*y=6`), and press to move forward. The panel shows which unknown should be cleared, the complete substitution, the resulting single unknown equation, its roots, and the pairing of each $x$ with its $y$. Pay special attention to the last stage: the applet substitutes each candidate pair in the two original equations and **red tag** those that do not meet them. Try the radical system of the following example to see a false solution being discarded.
+Type the two equations in their two boxes (for example, `x^2+y^2=13` and `x*y=6`) or click an example button: the result updates as you type. The panel shows which unknown is isolated or how the equations are combined, the equation in a single unknown, its roots and the pairing of each $x$ with its $y$. Pay special attention to the last stage: the applet checks every pair in the two original equations and, if you choose a context restriction (for example, $x>0$ and $y>0$ for lengths), it **discards** the pairs that make no sense in the problem. The applet does not accept radicals: in the systems of the next section you will have to spot the false solutions by hand.
 
 ::: {#panel-noLinealPaso .applet-panel data-applet-sys="noLinealPaso"}
 :::
 
 ## Systems with radicals: false solutions appear
 
-When an equation has an unknown under a radical, it must be squared to get rid of the root. And to square **is not an equivalent transformation**: you can add solutions that were not. That is why, in these systems, checking is not a recommendation, it is part of the method.
+When an equation has an unknown under a radical, you have to square to get rid of the root. And squaring **is not an equivalent transformation**: it can add solutions that were not solutions. That is why, in these systems, checking is not a recommendation, it is part of the method.
 
 ::: {.callout-warning}
-## Square Up Invents Solutions
+## Squaring invents solutions
 
-Equality $a = b$ involve $a^2 = b^2$, but not the other way around: from $a^2 = b^2$ it only follows $a = b$ **or** $a = -b$. Elevating the square loses the information of the sign, and with it pairs are sneaked that solve the elevated equation but not the original. These solutions are called **false** or **stranger**, and are only detected by substituting in the starting system.
+The equality $a = b$ implies $a^2 = b^2$, but not the other way around: from $a^2 = b^2$ you can only deduce $a = b$ **or** $a = -b$. When you square, the information about the sign is lost, and with it pairs that solve the squared equation but not the original one slip in. These solutions are called **false** or **extraneous**, and they can only be detected by substituting into the starting system.
 :::
 
-**Example solved 10.** Solve $\left\{\begin{array}{rcl} y & = & \sqrt{x+1} \\ y & = & x - 1 \end{array}\right.$
+**Worked example 10.** Solve $\left\{\begin{array}{rcl} y & = & \sqrt{x+1} \\ y & = & x - 1 \end{array}\right.$
 
-Equalizing, $\sqrt{x+1} = x - 1$. Raise to the square: $x + 1 = (x-1)^2 = x^2 - 2x + 1$, from where $x^2 - 3x = 0$, i.e $x(x-3) = 0$, with roots $x = 0$ and $x = 3$.
+Equating, $\sqrt{x+1} = x - 1$. We square: $x + 1 = (x-1)^2 = x^2 - 2x + 1$, so $x^2 - 3x = 0$, that is $x(x-3) = 0$, with roots $x = 0$ and $x = 3$.
 
-**Check, that here decides the result.** For $x = 0$: the first member is valid $\sqrt{1} = 1$ and the second, $0 - 1 = -1$. As $1 \neq -1$, the Par $(0,-1)$ **is not a solution**; it was a false solution, born of the fact that when you square $1$ and $-1$ they become indistinguishable. To $x = 3$: $\sqrt{4} = 2$ and $3 - 1 = 2$, coincide, then $(3,2)$ **yes it is solution**.
+**Check, which here decides the result.** For $x = 0$: the left-hand side is $\sqrt{1} = 1$ and the right-hand side is $0 - 1 = -1$. Since $1 \neq -1$, the pair $(0,-1)$ **is not a solution**; it was a false solution, born because squaring makes $1$ and $-1$ indistinguishable. For $x = 3$: $\sqrt{4} = 2$ and $3 - 1 = 2$, they match, so $(3,2)$ **is a solution**.
 
-The only solution of the system is $(3,2)$. Graphically, the square root branch and the line are cut into a single point; the $x = 0$ corresponded to the line's cut with the negative branch $y = -\sqrt{x+1}$, which **is not** part of the system.
+The only solution of the system is $(3,2)$. Graphically, the square-root branch and the line cross at a single point; $x = 0$ corresponded to the intersection of the line with the negative branch $y = -\sqrt{x+1}$, which is **not** part of the system.
 
-**Resolved Example 11.** Solve $\left\{\begin{array}{rcl} \sqrt{x+y} & = & 3 \\ x - y & = & 1 \end{array}\right.$
+**Worked example 11.** Solve $\left\{\begin{array}{rcl} \sqrt{x+y} & = & 3 \\ x - y & = & 1 \end{array}\right.$
 
-Raising the first square, $x + y = 9$. Along with $x - y = 1$ there is a simple linear system: adding the two, $2x = 10$, then $x = 5$ e $y = 4$. We check: $\sqrt{5+4} = 3$, correct, and $5 - 4 = 1$, correct. The solution is $(5,4)$. Here no false solution has appeared because the member we have elevated, $3$, was positive; but the check is done likewise, because it is not known beforehand.
+Squaring the first one, $x + y = 9$. Together with $x - y = 1$ we get a simple linear system: adding the two, $2x = 10$, so $x = 5$ and $y = 4$. We check: $\sqrt{5+4} = 3$, correct, and $5 - 4 = 1$, correct. The solution is $(5,4)$. No false solution could appear here: both sides are nonnegative ($\sqrt{x+y} \geq 0$ and $3$ is positive), so squaring gives an equivalent equation. Even so, checking helps to catch calculation mistakes.
 
 ## Simple exponential and logarithmic systems
 
-With unknowns in the exponent or within a logarithm, the strategy consists of **changing variables** to return to a known system, and then undoing the change.
+With unknowns in the exponent or inside a logarithm, the strategy is to **change the variable** in order to get back to a familiar system, and then undo the change.
 
-**Solved example 12.** Solve $\left\{\begin{array}{rcl} 2^x + 2^y & = & 12 \\ 2^{x+y} & = & 32 \end{array}\right.$
+**Worked example 12.** Solve $\left\{\begin{array}{rcl} 2^x + 2^y & = & 12 \\ 2^{x+y} & = & 32 \end{array}\right.$
 
-We call it $u = 2^x$ and $v = 2^y$. As $2^{x+y} = 2^x \cdot 2^y = uv$, the system becomes $u + v = 12$, $uv = 32$. It is the sum-product case: $u$ and $v$ are roots of $t^2 - 12t + 32 = 0$, that is $t = 4$ and $t = 8$. undoing the change: yes $2^x = 4$ then $x = 2$, and if $2^y = 8$ then $y = 3$; or the other way around. The solutions are $(2,3)$ and $(3,2)$, and both comply $4 + 8 = 12$ and $2^5 = 32$.
+We call $u = 2^x$ and $v = 2^y$. Since $2^{x+y} = 2^x \cdot 2^y = uv$, the system becomes $u + v = 12$, $uv = 32$. This is the sum-product case: $u$ and $v$ are roots of $t^2 - 12t + 32 = 0$, that is $t = 4$ and $t = 8$. Undoing the change: if $2^x = 4$ then $x = 2$, and if $2^y = 8$ then $y = 3$; or the other way around. The solutions are $(2,3)$ and $(3,2)$, and both satisfy $4 + 8 = 12$ and $2^5 = 32$.
 
-**Resolved Example 13.** Solve $\left\{\begin{array}{rcl} \log x + \log y & = & 2 \\ x - y & = & 15 \end{array}\right.$
+**Worked example 13.** Solve $\left\{\begin{array}{rcl} \log x + \log y & = & 2 \\ x - y & = & 15 \end{array}\right.$
 
-For the property of the product, $\log(xy) = 2$, then $xy = 10^2 = 100$. With $x = y + 15$ we substitute: $(y+15)y = 100$, i.e $y^2 + 15y - 100 = 0$, whose roots are
+By the product property, $\log(xy) = 2$, so $xy = 10^2 = 100$. With $x = y + 15$ we substitute: $(y+15)y = 100$, that is $y^2 + 15y - 100 = 0$, whose roots are
 $$
 y = \frac{-15 \pm \sqrt{225 + 400}}{2} = \frac{-15 \pm 25}{2}
 $$
-that is $y = 5$ and $y = -10$. The value $y = -10$ **must be discarded**: it does not exist $\log(-10)$. There are $y = 5$ and therefore $x = 20$. Check: $\log 20 + \log 5 = \log 100 = 2$, and $20 - 5 = 15$. The only solution is $(20,5)$.
+that is, $y = 5$ and $y = -20$. The value $y = -20$ **must be discarded**: $\log(-20)$ does not exist. That leaves $y = 5$ and therefore $x = 20$. Check: $\log 20 + \log 5 = \log 100 = 2$, and $20 - 5 = 15$. The only solution is $(20,5)$.
 
 ::: {.callout-caution}
-## Domain rules over algebra
+## The domain rules over the algebra
 
-In these systems there are values that algebra produces and the statement does not support. Before giving a good solution, check that:
+In these systems there are values that the algebra produces and the statement does not allow. Before accepting a solution, check that:
 
-- none **denominator** annul;
-- none **radicating** even index is negative;
-- none **logarithm Argument** is zero or negative;
-- if the problem is contextualized, the quantities are **positive** when they represent lengths, prices or units produced.
+- no **denominator** becomes zero;
+- no **radicand** with an even index is negative;
+- no **logarithm argument** is zero or negative;
+- if the problem is set in context, the quantities are **positive** when they represent lengths, prices or units produced.
 :::
 
-## How many solutions can a nonlinear system have?
+## How many solutions a nonlinear system can have
 
-In a linear system of two equations, the number of solutions is $0$, $1$ or infinity. In a nonlinear system the fan is larger, and the graphical reading explains everything: **each solution is a point where the two curves intersect**.
+In a linear system of two equations, the number of solutions is $0$, $1$ or infinite. In a nonlinear system the range is wider, and the graphical reading explains everything: **each solution is a point where the two curves cross**.
 
 | System | Curves | Possible solutions |
 |---|---|---|
-| Line and Parable | line, parable | $0$, $1$ (tangent) or $2$ |
-| Line and circumference | line, circumference | $0$, $1$ (tangent) or $2$ |
+| Line and parabola | line, parabola | $0$, $1$ (tangent or parallel to the axis) or $2$ |
+| Line and circle | line, circle | $0$, $1$ (tangent) or $2$ |
 | Line and hyperbola $xy=k$ | line, two branches | $0$, $1$ or $2$ |
-| Circumference and hyperbola | circumference, two branches | up to $4$ |
-| Two Parables | two Parables | up to $4$ |
+| Circle and hyperbola | circle, two branches | up to $4$ |
+| Two parabolas | two parabolas | up to $4$ |
 
-That’s why drawing, even if approximate, is such a valuable ally: it tells you **how many** solutions to wait before calculating them, and if your algebra returns a different number, you know that you have to review the development.
+That is why the drawing, even if rough, is such a valuable ally: it tells you **how many** solutions to expect before calculating them, and if your algebra gives a different number, you know you have to check your working.
 
 ::: {.callout-tip}
-## Curves already studied by the Greeks
+## Curves the Greeks were already studying
 
-The parabolas, ellipses and hyperbolas that appear in these systems are the **conical sections**: the curves obtained by cutting a cone with a plane according to different inclinations. Mathematicians in classical Greece studied them with purely geometric methods, without equations, centuries before symbolic algebra existed. The possibility of writing a circle like $x^2+y^2=r^2$ and solving its cut with a straight line by making beads came much later, with the analytic geometry of the seventeenth century, and was one of the greatest simplifications in the history of mathematics: problems requiring ingenious constructions with ruler y compasses came to be solved with a second-degree equation.
+The parabolas, ellipses and hyperbolas that appear in these systems are the **conic sections**: the curves obtained by cutting a cone with a plane at different inclinations. The mathematicians of classical Greece studied them with purely geometric methods, without equations, centuries before symbolic algebra existed. The possibility of writing a circle as $x^2+y^2=r^2$ and solving its intersection with a line by doing calculations came much later, with the analytic geometry of the 17th century, and it was one of the great simplifications in the history of mathematics: problems that required ingenious ruler-and-compass constructions came to be solved with a quadratic equation.
 :::
 
-## Frequent errors
+## Common mistakes
 
-1. Try to apply **reduction or Gauss** to a nonlinear system: the terms $x^2$, $xy$ or $\sqrt{x}$ are not cancelled by adding equations.
-2. Develop poorly **square of a binomial** by substituting: $(7-x)^2$ is not $49 - x^2$.
-3. **Pairing Bad** values: Each $x$ goes with the $y$ that you get by substituting it, and not with all of it.
-4. Giving as solutions **lists of numbers** ($x=3$, $x=4$, $y=3$, $y=4$) instead of **ordered pairs**.
-5. **Do not check** in the original system, especially if there have been radicals: false solutions go unnoticed.
-6. Forgetting the **domain**: accept a logarithm of negative number, an even root of negative radicand or a null denominator.
-7. Confusing **double root** with two distinct solutions in tangency cases.
-8. Losing solutions by solving one **bisquare**: of $x^2 = 9$ exit $x = 3$ and $x = -3$, not only $x = 3$.
+1. Applying **Gaussian elimination** to a nonlinear system as if it were linear: $x^2$, $xy$ or $\sqrt{x}$ are not like terms with $x$ or $y$. **Elimination** only helps when the two equations share a term that cancels.
+2. Expanding the **square of a binomial** wrongly when substituting: $(7-x)^2$ is not $49 - x^2$.
+3. **Mispairing** the values: each $x$ goes with the $y$ obtained when substituting it, not with all of them.
+4. Giving **lists of numbers** ($x=3$, $x=4$, $y=3$, $y=4$) as solutions instead of **ordered pairs**.
+5. **Not checking** in the original system, especially if there have been radicals: false solutions go unnoticed.
+6. Forgetting the **domain**: accepting a logarithm of a negative number, an even root of a negative radicand or a zero denominator.
+7. Confusing a **double root** with two different solutions in tangency cases.
+8. Losing solutions when solving a **biquadratic** equation: from $x^2 = 9$ you get $x = 3$ and $x = -3$, not just $x = 3$.
 
-## Summary of paragraph
+## Section summary
 
-A system is **non-linear** when at least one of its equations is not first degree, either by powers, products of unknowns, radicals, denominators, exponentials or logarithms. The methods of reduction and Gauss are no longer useful, and the usual way is to **substitute**: solve for one unknown in the simplest equation, take it to the other, solve the equation of a resulting unknown and match each value with which it corresponds.
+A system is **nonlinear** when at least one of its equations is not of first degree, whether because of powers, products of unknowns, radicals, unknowns in denominators, exponentials or logarithms. Gaussian elimination no longer works, elimination only helps in special cases, and the usual route is **substitution**: isolate an unknown in the simplest equation, take it to the other one, solve the resulting equation in one unknown and pair each value with the one that corresponds to it.
 
-The types you should recognize at first glance are: **line-parable**, **line-circumference**, systems with **product $xy = k$** —which often lead to a bisquare  , systems with **radicals** and systems **exponential or logarithmic** solved with a variable change. Each solution of the system is a **cutoff point** of two curves of the plane, so that the number of solutions goes from none to four according to the cases, and the discriminant of the final equation distinguishes the secant, tangent and uncut situations.
+The types you should recognize at first sight are **line-parabola**, **line-circle**, systems with a **product $xy = k$** —which often lead to a biquadratic equation—, systems with **radicals** and **exponential or logarithmic** systems that can be solved with a change of variable. Each solution of the system is an **intersection point** of two curves in the plane, so the number of solutions ranges from none to four depending on the case, and the discriminant of the final equation distinguishes the secant, tangent and no-intersection situations.
 
-The last stage is always the same and not optional: **check each pair in the two original equations** and rule out any false solutions that squared elevation or expression domain leaves out.
+The last stage is always the same and is not optional: **check every pair in the two original equations** and discard the false solutions that squaring or the domain of the expressions leave out.
 
 ## Proposed exercises
 
-**1.** Indicates which of these systems are nonlinear and why: (a) $\left\{ 3x - y = 2,\ x + 4y = 5 \right\}$; (b) $\left\{ xy = 8,\ x - y = 2 \right\}$; (c) $\left\{ x^2 - y = 0,\ 2x + 3y = 1 \right\}$.
+**1.** State which of these systems are nonlinear and why: (a) $\left\{ 3x - y = 2,\ x + 4y = 5 \right\}$; (b) $\left\{ xy = 8,\ x - y = 2 \right\}$; (c) $\left\{ x^2 - y = 0,\ 2x + 3y = 1 \right\}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-(a) It is **linear**: the two equations are first degree. (b) It is **nonlinear** by the product of unknowns $xy$. (c) It is **nonlinear** by the term $x^2$, even though the second equation is linear.
+(a) It is **linear**: both equations are of first degree. (b) It is **nonlinear** because of the product of unknowns $xy$. (c) It is **nonlinear** because of the term $x^2$, even though the second equation is linear.
 :::
 
 **2.** Solve $\left\{\begin{array}{rcl} y & = & x^2 - 4 \\ y & = & 3x \end{array}\right.$ and interpret the result graphically.
@@ -278,7 +278,7 @@ The last stage is always the same and not optional: **check each pair in the two
 ::: {.callout-note collapse="true"}
 ## Solution
 
-They are: $x^2 - 4 = 3x$, i.e. $x^2 - 3x - 4 = 0$, with roots $x = 4$ and $x = -1$. With $y = 3x$: $(4,12)$ and $(-1,-3)$. The proof is in the parable: $16-4=12$ and $1-4=-3$, correct. The line is **secant** the parable and cut it into two points.
+Equating: $x^2 - 4 = 3x$, that is $x^2 - 3x - 4 = 0$, with roots $x = 4$ and $x = -1$. With $y = 3x$: $(4,12)$ and $(-1,-3)$. Check in the parabola: $16-4=12$ and $1-4=-3$, correct. The line is **secant** to the parabola and cuts it at two points.
 :::
 
 **3.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 20 \\ y & = & 2x \end{array}\right.$
@@ -286,23 +286,23 @@ They are: $x^2 - 4 = 3x$, i.e. $x^2 - 3x - 4 = 0$, with roots $x = 4$ and $x = -
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Then, substitute it with the following: $x^2 + 4x^2 = 20$, then $5x^2 = 20$ and $x^2 = 4$, from where $x = 2$ and $x = -2$. With $y = 2x$ they get $(2,4)$ and $(-2,-4)$. Both comply $4 + 16 = 20$. The line passes through the center of the circumference, so you cut it into two diametrically opposite points.
+Substituting: $x^2 + 4x^2 = 20$, so $5x^2 = 20$ and $x^2 = 4$, hence $x = 2$ and $x = -2$. With $y = 2x$ we get $(2,4)$ and $(-2,-4)$. Both satisfy $4 + 16 = 20$. The line passes through the center of the circle, so it cuts it at two diametrically opposite points.
 :::
 
-**4.** Study how many solutions you have $\left\{\begin{array}{rcl} y & = & x^2 + 1 \\ y & = & x \end{array}\right.$ without solving it at all.
+**4.** Study how many solutions $\left\{\begin{array}{rcl} y & = & x^2 + 1 \\ y & = & x \end{array}\right.$ has without solving it completely.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Equaling remains $x^2 - x + 1 = 0$, whose discrimination is $\Delta = 1 - 4 = -3 < 0$. There are no real solutions: the system is **inconsistent** and the line $y=x$ passes under the parabola without touching it.
+Equating we get $x^2 - x + 1 = 0$, whose discriminant is $\Delta = 1 - 4 = -3 < 0$. There are no real solutions: the system is **inconsistent** and the line $y=x$ passes below the parabola without touching it.
 :::
 
-**5.** Solve $\left\{\begin{array}{rcl} x + y & = & 7 \\ xy & = & 12 \end{array}\right.$ and explain why two solutions are exchanged.
+**5.** Solve $\left\{\begin{array}{rcl} x + y & = & 7 \\ xy & = & 12 \end{array}\right.$ and explain why two swapped solutions come out.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-With $y = 7 - x$: $x(7-x) = 12$, i.e $x^2 - 7x + 12 = 0$, with roots $x = 3$ and $x = 4$; the solutions are $(3,4)$ and $(4,3)$. The two equations do not change if they are exchanged $x$ and $y$, and so the solutions appear in symmetrical pairs.
+With $y = 7 - x$: $x(7-x) = 12$, that is $x^2 - 7x + 12 = 0$, with roots $x = 3$ and $x = 4$; the solutions are $(3,4)$ and $(4,3)$. The two equations do not change if $x$ and $y$ are swapped, and that is why the solutions appear in symmetric pairs.
 :::
 
 **6.** Solve $\left\{\begin{array}{rcl} x^2 + y^2 & = & 10 \\ xy & = & 3 \end{array}\right.$
@@ -310,15 +310,15 @@ With $y = 7 - x$: $x(7-x) = 12$, i.e $x^2 - 7x + 12 = 0$, with roots $x = 3$ and
 ::: {.callout-note collapse="true"}
 ## Solution
 
-The second, $y = 3/x$ with $x \neq 0$. Substituting: $x^2 + \dfrac{9}{x^2} = 10$, and multiplying by $x^2$, $x^4 - 10x^2 + 9 = 0$. With $z = x^2$: $z^2 - 10z + 9 = 0$, then $z = 9$ and $z = 1$, and therefore $x = \pm 3$ and $x = \pm 1$. Pairing with $y = 3/x$: $(3,1)$, $(-3,-1)$, $(1,3)$ and $(-1,-3)$. Four solutions, all with equal signs because $xy$ is positive.
+From the second one, $y = 3/x$ with $x \neq 0$. Substituting: $x^2 + \dfrac{9}{x^2} = 10$, and multiplying by $x^2$, $x^4 - 10x^2 + 9 = 0$. With $z = x^2$: $z^2 - 10z + 9 = 0$, so $z = 9$ and $z = 1$, and therefore $x = \pm 3$ and $x = \pm 1$. Pairing with $y = 3/x$: $(3,1)$, $(-3,-1)$, $(1,3)$ and $(-1,-3)$. Four solutions, all with equal signs because $xy$ is positive.
 :::
 
-**7.** Resolve $\left\{\begin{array}{rcl} y & = & \sqrt{x+3} \\ y & = & x + 1 \end{array}\right.$ and check carefully.
+**7.** Solve $\left\{\begin{array}{rcl} y & = & \sqrt{x+3} \\ y & = & x + 1 \end{array}\right.$ and check carefully.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-And they are equal to and equal to and equal to the square: $x + 3 = (x+1)^2 = x^2 + 2x + 1$, from where $x^2 + x - 2 = 0$, with roots $x = 1$ and $x = -2$. Check: for $x = 1$, $\sqrt{4} = 2$ and $1+1 = 2$, match, then $(1,2)$ is solution. To $x = -2$, $\sqrt{1} = 1$ but $-2+1 = -1$, and $1 \neq -1$: is a **false solution** and it is discarded. The only solution is $(1,2)$.
+Equating and squaring: $x + 3 = (x+1)^2 = x^2 + 2x + 1$, hence $x^2 + x - 2 = 0$, with roots $x = 1$ and $x = -2$. Check: for $x = 1$, $\sqrt{4} = 2$ and $1+1 = 2$, they match, so $(1,2)$ is a solution. For $x = -2$, $\sqrt{1} = 1$ but $-2+1 = -1$, and $1 \neq -1$: it is a **false solution** and is discarded. The only solution is $(1,2)$.
 :::
 
 **8.** Solve $\left\{\begin{array}{rcl} \log x + \log y & = & 1 \\ x + y & = & 7 \end{array}\right.$
@@ -326,21 +326,21 @@ And they are equal to and equal to and equal to the square: $x + 3 = (x+1)^2 = x
 ::: {.callout-note collapse="true"}
 ## Solution
 
-From the first, $\log(xy) = 1$, then $xy = 10$. With $y = 7 - x$: $x(7-x) = 10$, i.e. $x^2 - 7x + 10 = 0$, with roots $x = 2$ and $x = 5$. The solutions are $(2,5)$ and $(5,2)$; both are valid because both values are positive and admit logarithm.
+From the first one, $\log(xy) = 1$, so $xy = 10$. With $y = 7 - x$: $x(7-x) = 10$, that is $x^2 - 7x + 10 = 0$, with roots $x = 2$ and $x = 5$. The solutions are $(2,5)$ and $(5,2)$; both are valid because both values are positive and have a logarithm.
 :::
 
-**9.** The diagonal of a rectangle measures $17$ cm and its perimeter, $46$ cm. Find your dimensions.
+**9.** The diagonal of a rectangle measures $17$ cm and its perimeter, $46$ cm. Find its dimensions.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-If the sides are $x$ and $y$, the Pythagorean theorem gives $x^2 + y^2 = 289$ and the perimeter, $2x + 2y = 46$, that is $x + y = 23$. Substituting $y = 23 - x$: $x^2 + (23-x)^2 = 289$, i.e $2x^2 - 46x + 529 = 289$, then $2x^2 - 46x + 240 = 0$ and, dividing between $2$, $x^2 - 23x + 120 = 0$. The roots are $x = 15$ and $x = 8$. Both are positive and give the same rectangle: the sides measure $15$ cm and $8$ cm. Check: $225 + 64 = 289$ and $2(15+8) = 46$.
+If the sides are $x$ and $y$, the Pythagorean theorem gives $x^2 + y^2 = 289$ and the perimeter, $2x + 2y = 46$, that is $x + y = 23$. Substituting $y = 23 - x$: $x^2 + (23-x)^2 = 289$, that is $2x^2 - 46x + 529 = 289$, so $2x^2 - 46x + 240 = 0$ and, dividing by $2$, $x^2 - 23x + 120 = 0$. The roots are $x = 15$ and $x = 8$. Both are positive and give the same rectangle: the sides measure $15$ cm and $8$ cm. Check: $225 + 64 = 289$ and $2(15+8) = 46$.
 :::
 
-**10.** With the change $X = \dfrac{1}{x}$ and $Y = \dfrac{1}{y}$, solve the system $\left\{\begin{array}{rcl} \dfrac{1}{x} + \dfrac{1}{y} & = & \dfrac{8}{15} \\[4pt] \dfrac{1}{xy} & = & \dfrac{1}{15} \end{array}\right.$
+**10.** Solve the system $\left\{\begin{array}{rcl} \dfrac{1}{x} + \dfrac{1}{y} & = & \dfrac{8}{15} \\[4pt] \dfrac{1}{xy} & = & \dfrac{1}{15} \end{array}\right.$ with the change of variable $X = \dfrac{1}{x}$ and $Y = \dfrac{1}{y}$
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-With the change remains $X + Y = \dfrac{8}{15}$ and $XY = \dfrac{1}{15}$. It is a sum-product case: $X$ and $Y$ are roots of $t^2 - \dfrac{8}{15}t + \dfrac{1}{15} = 0$, or, multiplying by $15$, of $15t^2 - 8t + 1 = 0$, whose roots are $t = \dfrac{1}{3}$ and $t = \dfrac{1}{5}$. undoing the change, $x = 3$ e $y = 5$, or $x = 5$ e $y = 3$. The solutions are $(3,5)$ and $(5,3)$, and none nullifies the denominators.
+With the change we get $X + Y = \dfrac{8}{15}$ and $XY = \dfrac{1}{15}$. It is a sum-product case: $X$ and $Y$ are roots of $t^2 - \dfrac{8}{15}t + \dfrac{1}{15} = 0$, or, multiplying by $15$, of $15t^2 - 8t + 1 = 0$, whose roots are $t = \dfrac{1}{3}$ and $t = \dfrac{1}{5}$. Undoing the change, $x = 3$ and $y = 5$, or $x = 5$ and $y = 3$. The solutions are $(3,5)$ and $(5,3)$, and none makes a denominator zero.
 :::

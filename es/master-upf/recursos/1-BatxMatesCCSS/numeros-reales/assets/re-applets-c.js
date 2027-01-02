@@ -111,9 +111,11 @@
         var a = S.entero(v.a, -999, 999, 'La base');
         var m = S.entero(v.m, -30, 30, 'El numerador del exponente');
         var n = S.entero(v.n, 2, 12, 'El denominador del exponente (el índice)');
+        var idx = n === 2 ? '' : '[' + n + ']';
+        var A = a < 0 ? '\\left(' + a + '\\right)' : String(a);
         if (a === 0 && m <= 0) throw Error('La base 0 solo admite exponentes positivos: $0^{-1/2}$ no existe.');
         if (a < 0 && n % 2 === 0)
-          throw Error('Con base negativa y denominador par la potencia no existe en los reales: $\\sqrt[' + n + ']{' + a + '^{' + m + '}}$ solo tiene sentido si el radicando queda positivo. Cambia el signo de la base o usa un índice impar.');
+          throw Error('Con base negativa y denominador par la potencia no está definida en los reales, porque $\\sqrt' + idx + '{' + a + '}$ no existe. Usa una base positiva o un denominador impar.');
 
         var fr = new S.Frac(m, n);              /* exponente reducido */
         var mR = Number(fr.n), nR = Number(fr.d);
@@ -131,9 +133,9 @@
 
         var expTex = (m < 0 ? '-\\dfrac{' + (-m) + '}{' + n + '}' : '\\dfrac{' + m + '}{' + n + '}');
         var pasos = '';
-        pasos += S.paso(1, 'Escritura con exponente fraccionario: $' + a + '^{' + expTex + '}$.');
-        pasos += S.paso(2, 'Paso a radical: $' + a + '^{' + expTex + '} = ' +
-          (m < 0 ? '\\dfrac{1}{\\sqrt[' + n + ']{' + a + '^{' + (-m) + '}}}' : '\\sqrt[' + n + ']{' + a + '^{' + m + '}}') + '$.');
+        pasos += S.paso(1, 'Escritura con exponente fraccionario: $' + A + '^{' + expTex + '}$.');
+        pasos += S.paso(2, 'Paso a radical: $' + A + '^{' + expTex + '} = ' +
+          (m < 0 ? '\\dfrac{1}{\\sqrt' + idx + '{' + A + '^{' + (-m) + '}}}' : '\\sqrt' + idx + '{' + A + '^{' + m + '}}') + '$.');
         if (reducido) {
           pasos += S.paso(3, 'La fracción del exponente se puede simplificar: $\\dfrac{' + m + '}{' + n + '} = ' + fr.tex() +
             '$, luego el índice del radical baja de $' + n + '$ a $' + Math.abs(nR) + '$.', 'ap-paso-clave');
@@ -141,28 +143,28 @@
           pasos += S.paso(3, 'La fracción $\\dfrac{' + m + '}{' + n + '}$ ya es irreducible: el índice no se puede rebajar.');
         }
         var esEntera = Number.isInteger(val);
-        pasos += S.paso(4, 'Valor: $' + a + '^{' + expTex + '} = ' + (esEntera ? String(val) : kf(val, 6) + '\\ldots') + '$ ' +
+        pasos += S.paso(4, 'Valor: $' + A + '^{' + expTex + '} = ' + (esEntera ? String(val) : kf(val, 6) + '\\ldots') + '$ ' +
           (esEntera ? '(radical exacto)' : '(número irracional, se escribe aproximado)'), 'ap-paso-clave');
         h += pasos;
 
         h += S.resultado(K((esEntera ? String(val) : kf(val, 6))),
-          'valor de $' + a + '^{' + expTex + '}$');
+          'valor de $' + A + '^{' + expTex + '}$');
 
         /* Tabla de propiedades reutilizadas */
         var f2 = new S.Frac(m, n), f3 = new S.Frac(1, n);
         h += S.tabla(['Propiedad de las potencias', 'Traducida a radicales', 'En este caso'], [
           ['$a^{p}\\cdot a^{q} = a^{p+q}$', '$\\sqrt[n]{a^{m}}\\cdot\\sqrt[n]{a} = \\sqrt[n]{a^{m+1}}$',
-            '$' + a + '^{' + expTex + '}\\cdot ' + a + '^{' + f3.tex() + '} = ' + a + '^{' + f2.mas(f3).tex() + '}$'],
+            '$' + A + '^{' + expTex + '}\\cdot ' + A + '^{' + f3.tex() + '} = ' + A + '^{' + f2.mas(f3).tex() + '}$'],
           ['$(a^{p})^{q} = a^{pq}$', '$\\sqrt[n]{\\sqrt[k]{a}} = \\sqrt[nk]{a}$',
-            '$\\left(' + a + '^{' + expTex + '}\\right)^{' + n + '} = ' + a + '^{' + m + '}$'],
+            '$\\left(' + A + '^{' + expTex + '}\\right)^{' + n + '} = ' + A + '^{' + m + '}$'],
           ['$a^{-p} = \\dfrac{1}{a^{p}}$', '$a^{-m/n} = \\dfrac{1}{\\sqrt[n]{a^{m}}}$',
-            '$' + a + '^{-' + (m < 0 ? (-m) + '/' + n : m + '/' + n) + '} = \\dfrac{1}{' + a + '^{' + (m < 0 ? (-m) + '/' + n : m + '/' + n) + '}}$'],
-          ['$a^{0} = 1$', '$\\sqrt[n]{a^{0}} = 1$', '$' + a + '^{0} = 1$']
+            '$' + A + '^{-' + (m < 0 ? (-m) + '/' + n : m + '/' + n) + '} = \\dfrac{1}{' + A + '^{' + (m < 0 ? (-m) + '/' + n : m + '/' + n) + '}}$'],
+          ['$a^{0} = 1$', '$\\sqrt[n]{a^{0}} = 1$', '$' + A + '^{0} = 1$']
         ], {thPrimera:false});
 
         h += '<div class="mx-info">Condición de existencia: si el índice $n$ es <b>par</b>, el radicando debe ser mayor o igual que cero; si es <b>impar</b>, vale cualquier número real. ' +
-          'Aquí el índice es $' + n + '$ (' + (n % 2 === 0 ? 'par' : 'impar') + ') y el radicando $' + a + '^{' + m + '}$ es ' +
-          ((a < 0 && m % 2 !== 0) ? 'negativo' : 'positivo') + '.</div>';
+          'Aquí el índice es $' + n + '$ (' + (n % 2 === 0 ? 'par' : 'impar') + ') y el radicando $' + A + '^{' + m + '}$ es ' +
+          (a === 0 ? 'cero' : (a < 0 && m % 2 !== 0) ? 'negativo' : 'positivo') + '.</div>';
         return h;
       });
   };
@@ -317,7 +319,7 @@
         ], {thPrimera:true});
 
         if (fuera.d !== 1n)
-          h += '<div class="mx-info">El resultado tiene denominador entero: si además quisieras quitar la raíz del denominador, tendrías que <b>racionalizar</b> (apartado siguiente).</div>';
+          h += '<div class="mx-info">El resultado tiene denominador entero, sin raíces: la expresión ya está <b>racionalizada</b> (esta técnica se estudia en el apartado siguiente).</div>';
         h += '<div class="mx-info">Comprobación numérica: $' + kf(valA, 6) + (op === '*' ? '\\cdot' : ':') + kf(valB, 6) + ' = ' + kf(valor, 6) + '$, y la expresión simplificada vale ' +
           nc(fuera.val() * valRaiz(dentro, c), 6) + '.</div>';
         return h;
@@ -541,7 +543,8 @@
           {label:'log 1000', apply:function(c){ c.b.value=10; c.x.value=1000; }},
           {label:'log 0,001', apply:function(c){ c.b.value=10; c.x.value=0.001; }},
           {label:'log₅1', apply:function(c){ c.b.value=5; c.x.value=1; }},
-          {label:'log₂10', title:'No es entero: el logaritmo es irracional', apply:function(c){ c.b.value=2; c.x.value=10; }}
+          {label:'log₄8', apply:function(c){ c.b.value=4; c.x.value=8; }},
+          {label:'log₂10', title:'Aquí el logaritmo no es una fracción: es irracional', apply:function(c){ c.b.value=2; c.x.value=10; }}
         ]} ],
       function (v) {
         var b = S.real(v.b, 0.0001, 100000, 'La base');
@@ -550,27 +553,41 @@
         if (b <= 0 || Math.abs(b - 1) < 1e-12) throw Error('La base debe ser positiva y distinta de 1: con base 1 todas las potencias valen 1 y el logaritmo no estaría definido.');
         var z = S.logb(x, b);
         var exacto = Number.isInteger(z);
+        /* también es exacto si el exponente es una fracción sencilla: log₄8 = 3/2 */
+        var den = 2;
+        while (!exacto && den <= 12 && !(Math.abs(z * den - Math.round(z * den)) < 1e-9 &&
+          Math.abs(Math.pow(b, Math.round(z * den) / den) - x) <= 1e-9 * Math.max(1, x))) den++;
+        var frac = !exacto && den <= 12;
+        var num = Math.round(z * den);
+        var fracTex = (num < 0 ? '-' : '') + '\\dfrac{' + Math.abs(num) + '}{' + den + '}';
+        var zTex = exacto ? String(z) : frac ? fracTex + ' = ' + kf(z, 6) : kf(z, 6) + '\\ldots';
 
         var h = '';
         h += KD('\\log_{a} x = z \\iff a^{z} = x\\qquad (a>0,\\; a\\neq 1,\\; x>0)');
         h += S.paso(1, 'Pregunta que hay que responder: ¿a qué exponente hay que elevar $' + kf(b) + '$ para obtener $' + kf(x) + '$?');
-        h += S.paso(2, 'Respuesta: $\\log_{' + kf(b) + '} ' + kf(x) + ' = ' + (exacto ? String(z) : kf(z, 6) + '\\ldots') + '$.', 'ap-paso-clave');
-        h += S.paso(3, 'Comprobación con la exponencial: $' + kf(b) + '^{' + kf(z, 6) + '} = ' + kf(Math.pow(b, z), 6) + '$.');
-        h += S.resultado(K((exacto ? String(z) : kf(z, 6))), 'valor de $\\log_{' + kf(b) + '} ' + kf(x) + '$');
+        h += S.paso(2, 'Respuesta: $\\log_{' + kf(b) + '} ' + kf(x) + ' = ' + zTex + '$.', 'ap-paso-clave');
+        h += S.paso(3, 'Comprobación con la exponencial: $' + kf(b) + '^{' + (frac ? fracTex : kf(z, 6)) + '}' + (exacto || frac ? ' = ' : ' \\approx ') + kf(Math.pow(b, z), 6) + '$.');
+        h += S.resultado(K(exacto ? String(z) : frac ? fracTex : '\\approx ' + kf(z, 6)), 'valor de $\\log_{' + kf(b) + '} ' + kf(x) + '$');
 
         /* entre qué potencias enteras de la base está el argumento */
         var pi = Math.floor(z), ps = pi + 1;
         h += S.tabla(['Comprobación', 'Cálculo', 'Resultado'], [
-          ['Potencia inferior', K(kf(b) + '^{' + pi + '}'), K(kf(Math.pow(b, pi), 6))],
+          [b > 1 ? 'Potencia inferior' : 'Potencia superior', K(kf(b) + '^{' + pi + '}'), K(kf(Math.pow(b, pi), 6))],
           ['Argumento', K('x'), K(kf(x, 6))],
-          ['Potencia superior', K(kf(b) + '^{' + ps + '}'), K(kf(Math.pow(b, ps), 6))]
+          [b > 1 ? 'Potencia superior' : 'Potencia inferior', K(kf(b) + '^{' + ps + '}'), K(kf(Math.pow(b, ps), 6))]
         ], {thPrimera:true});
-        h += '<div class="mx-info">Por eso el logaritmo está entre $' + pi + '$ y $' + ps + '$: la función exponencial de base mayor que 1 es creciente, así que si $x$ está entre dos potencias consecutivas, su logaritmo está entre los dos exponentes.</div>';
+        h += exacto
+          ? '<div class="mx-info">Como $' + kf(b) + '^{' + z + '} = ' + kf(x) + '$ exactamente, el logaritmo es el exponente $' + z + '$.</div>'
+          : '<div class="mx-info">Por eso el logaritmo está entre $' + pi + '$ y $' + ps + '$: la función exponencial de base ' +
+            (b > 1 ? 'mayor que 1 es creciente' : 'menor que 1 es decreciente') +
+            ', así que si $x$ está entre dos potencias consecutivas, su logaritmo está entre los dos exponentes.</div>';
 
         h += S.kvs([
           '$\\log_{' + kf(b) + '} 1 = 0$ (porque $' + kf(b) + '^{0} = 1$)',
           '$\\log_{' + kf(b) + '} ' + kf(b) + ' = 1$ (porque $' + kf(b) + '^{1} = ' + kf(b) + '$)',
-          exacto ? S.badge('logaritmo exacto: es un número entero', 'si') : S.badge('logaritmo aproximado: hace falta la calculadora', 'info'),
+          exacto ? S.badge('logaritmo exacto: es un número entero', 'si')
+            : frac ? S.badge('logaritmo exacto: es una fracción', 'si')
+            : S.badge('logaritmo aproximado: hace falta la calculadora', 'info'),
           'Dominio: solo los $x>0$ tienen logaritmo'
         ]);
         return h;
@@ -701,7 +718,7 @@
           {label:'0,5^x = 0,125', apply:function(c){ c.A.value=1; c.b.value=0.5; c.C.value=0.125; }}
         ]} ],
       function (v) {
-        var A = S.real(v.A, -1e9, 1e9, 'El coeficiente A');
+        var A = S.real(v.A, 0.01, 1e9, 'El coeficiente A');
         var b = S.real(v.b, 0.0001, 1000, 'La base');
         var C = S.real(v.C, -1e12, 1e12, 'El resultado C');
         if (A === 0) throw Error('Con $A = 0$ el miembro izquierdo vale siempre 0: la ecuación no tiene incógnita.');
@@ -833,8 +850,9 @@
         var b = S.entero(v.b, 2, 100, 'La base');
         var m = S.entero(v.m, -10, 10, 'El valor m del logaritmo');
         var pot = Math.pow(b, m);
+        function mas(n) { return n === 0 ? '' : (n < 0 ? ' - ' + (-n) : ' + ' + n); }
         var h = '';
-        h += '<p class="mx-instr">Regla de oro: toda ecuación logarítmica se resuelve pasando a <b>un solo logaritmo</b> en cada miembro y aplicando después la definición. ' +
+        h += '<p class="mx-instr">Regla de oro: toda ecuación logarítmica se resuelve dejando <b>un solo logaritmo</b> en cada miembro y aplicando después la definición (o, si hay un logaritmo a cada lado, igualando los argumentos). ' +
           'Y al final hay que <b>comprobar el dominio</b>: los argumentos deben quedar positivos.</p>';
 
         if (tipo === 'A') {
@@ -843,9 +861,9 @@
           if (a === 0) throw Error('Con $a = 0$ desaparece la incógnita: escribe otro coeficiente, por ejemplo 1.');
           var x = (pot - c) / a;
           var arg = a * x + c;
-          h += S.paso(1, 'Ecuación: $\\log_{' + b + '}(' + (a === 1 ? '' : a) + 'x' + (c < 0 ? ' - ' + (-c) : ' + ' + c) + ') = ' + m + '$.');
-          h += S.paso(2, 'Se aplica la definición de logaritmo: $' + (a === 1 ? '' : a) + 'x' + (c < 0 ? ' - ' + (-c) : ' + ' + c) + ' = ' + b + '^{' + m + '} = ' + kf(pot, 6) + '$.');
-          h += S.paso(3, 'Se despeja la incógnita: $x = \\dfrac{' + kf(pot, 6) + (c < 0 ? ' + ' + (-c) : ' - ' + c) + '}{' + a + '} = ' + kf(x, 6) + '$.', 'ap-paso-clave');
+          h += S.paso(1, 'Ecuación: $\\log_{' + b + '}(' + (a === 1 ? '' : a) + 'x' + mas(c) + ') = ' + m + '$.');
+          h += S.paso(2, 'Se aplica la definición de logaritmo: $' + (a === 1 ? '' : a) + 'x' + mas(c) + ' = ' + b + '^{' + m + '} = ' + kf(pot, 6) + '$.');
+          h += S.paso(3, 'Se despeja la incógnita: $x = ' + (a === 1 ? kf(pot, 6) + mas(-c) : '\\dfrac{' + kf(pot, 6) + mas(-c) + '}{' + a + '}') + (a === 1 && c === 0 ? '' : ' = ' + kf(x, 6)) + '$.', 'ap-paso-clave');
           h += S.paso(4, 'Comprobación del dominio: el argumento vale $' + kf(arg, 6) + '$, que es ' +
             (arg > 0 ? 'positivo, luego la solución es válida' : 'nulo o negativo, luego la solución hay que rechazarla') + '.',
             arg > 0 ? 'ap-paso-clave' : 'ap-paso-avi');
@@ -857,23 +875,24 @@
           ]);
         } else {
           var k = S.entero(v.k, -500, 500, 'El desplazamiento k');
-          h += S.paso(1, 'Ecuación: $\\log_{' + b + '} x + \\log_{' + b + '}(x' + (k < 0 ? ' - ' + (-k) : ' + ' + k) + ') = ' + m + '$.');
-          h += S.paso(2, 'La suma de logaritmos es el logaritmo del producto: $\\log_{' + b + '}\\left[x\\,(x' + (k < 0 ? ' - ' + (-k) : ' + ' + k) + ')\\right] = ' + m + '$.');
-          h += S.paso(3, 'Definición de logaritmo: $x^{2} ' + (k < 0 ? '- ' + (-k) : '+ ' + k) + 'x = ' + b + '^{' + m + '} = ' + kf(pot, 6) + '$, es decir la ecuación de segundo grado $x^{2} ' +
-            (k < 0 ? '- ' + (-k) : '+ ' + k) + 'x - ' + kf(pot, 6) + ' = 0$.');
+          h += S.paso(1, 'Ecuación: $\\log_{' + b + '} x + \\log_{' + b + '}' + (k === 0 ? ' x' : '(x' + mas(k) + ')') + ' = ' + m + '$.');
+          h += S.paso(2, 'La suma de logaritmos es el logaritmo del producto: $\\log_{' + b + '}\\left[x\\,' + (k === 0 ? 'x' : '(x' + mas(k) + ')') + '\\right] = ' + m + '$.');
+          h += S.paso(3, 'Definición de logaritmo: $x^{2} ' + (k === 0 ? '' : (k < 0 ? '- ' : '+ ') + (Math.abs(k) === 1 ? '' : Math.abs(k)) + 'x') + ' = ' + b + '^{' + m + '} = ' + kf(pot, 6) + '$, es decir la ecuación de segundo grado $x^{2} ' +
+            (k === 0 ? '' : (k < 0 ? '- ' : '+ ') + (Math.abs(k) === 1 ? '' : Math.abs(k)) + 'x') + ' - ' + kf(pot, 6) + ' = 0$.');
           var disc = k * k + 4 * pot;
           if (disc < 0) throw Error('El discriminante es negativo: con esos datos la ecuación no tiene soluciones reales.');
           var r1 = (-k + Math.sqrt(disc)) / 2, r2 = (-k - Math.sqrt(disc)) / 2;
-          h += S.paso(4, 'Fórmula de la ecuación de segundo grado: $x = \\dfrac{' + (-k) + ' \\pm \\sqrt{' + kf(disc, 6) + '}}{2}$, que da $x_1 = ' + kf(r1, 6) + '$ y $x_2 = ' + kf(r2, 6) + '$.');
+          h += S.paso(4, 'Fórmula de la ecuación de segundo grado: $x = ' + (k === 0 ? '\\pm \\sqrt{' + kf(pot, 6) + '}' : '\\dfrac{' + (-k) + ' \\pm \\sqrt{' + kf(disc, 6) + '}}{2}') + '$, que da $x_1 = ' + kf(r1, 6) + '$ y $x_2 = ' + kf(r2, 6) + '$.');
           function valida(x) { return x > 0 && x + k > 0; }
           var buenas = [r1, r2].filter(valida);
-          h += S.paso(5, 'Comprobación del dominio: hacen falta $x>0$ y $x' + (k < 0 ? ' - ' + (-k) : ' + ' + k) + '>0$. ' +
+          h += S.paso(5, 'Comprobación del dominio: ' + (k === 0 ? 'hace falta' : 'hacen falta') + ' $x>0$' + (k === 0 ? '' : ' y $x' + mas(k) + '>0$') + '. ' +
             (buenas.length === 1 ? 'Solo una de las dos raíces lo cumple: la otra es una <b>solución falsa</b> que hay que rechazar.'
               : (buenas.length ? 'Las dos raíces son válidas.' : 'Ninguna raíz cumple el dominio: la ecuación no tiene solución.')),
             buenas.length ? 'ap-paso-clave' : 'ap-paso-avi');
-          h += S.tabla(['Raíz', 'Vale $x$', 'Vale $x' + (k < 0 ? '-' + (-k) : '+' + k) + '$', 'Dominio'], [
-            [K('x_1'), K(kf(r1, 6)), K(kf(r1 + k, 6)), valida(r1) ? S.badge('válida', 'si') : S.badge('rechazada', 'no')],
-            [K('x_2'), K(kf(r2, 6)), K(kf(r2 + k, 6)), valida(r2) ? S.badge('válida', 'si') : S.badge('rechazada', 'no')]
+          var col = function (L) { return k === 0 ? L.filter(function (_, z) { return z !== 2; }) : L; };
+          h += S.tabla(col(['Raíz', 'Vale $x$', 'Vale $x' + mas(k) + '$', 'Dominio']), [
+            col([K('x_1'), K(kf(r1, 6)), K(kf(r1 + k, 6)), valida(r1) ? S.badge('válida', 'si') : S.badge('rechazada', 'no')]),
+            col([K('x_2'), K(kf(r2, 6)), K(kf(r2 + k, 6)), valida(r2) ? S.badge('válida', 'si') : S.badge('rechazada', 'no')])
           ], {thPrimera:false});
           h += S.resultado(buenas.length ? K(buenas.map(function (x) { return 'x = ' + kf(x, 6); }).join(',\\; ')) : K('\\text{sin solución}'),
             'solución de la ecuación');
@@ -924,7 +943,7 @@
         e.pista = 'Factoriza ' + N + ' y divide cada exponente entre el índice ' + idx + '.';
         e.solTex = S.radTex(s.fuera, idx, s.dentro);
         e.val = Math.pow(N, 1 / idx);
-        e.formato = 'Escribe el valor decimal con cuatro cifras, por ejemplo <code>8,4853</code>; también se admite <code>raiz(2)</code> multiplicado a mano.';
+        e.formato = 'Escribe el valor decimal aproximado con cuatro cifras decimales, por ejemplo <code>8,4853</code>.';
       } else if (bloque === 'logaritmos') {
         var bb = elige([2, 3, 5, 10]), kk = 1 + ale(5);
         var arg = Math.pow(bb, kk);

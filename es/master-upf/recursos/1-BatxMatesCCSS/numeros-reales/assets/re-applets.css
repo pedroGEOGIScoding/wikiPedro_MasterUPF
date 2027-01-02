@@ -206,6 +206,11 @@
   word-break: break-word;
 }
 .applet .ap-res .ap-res-num .katex { font-size: 1.15em; }
+/* expresiones muy largas (periodos de 46 cifras…): se desplazan o parten sin recortarse */
+.applet .ap-res .ap-res-num { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .15em 0; }
+.applet .ap-kvs .ap-kv { max-width: 100%; overflow-wrap: anywhere; }
+.applet .ap-paso .re-largo { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .2em 0; white-space: nowrap; }
+.applet .ap-tbl.ap-re td .katex { white-space: nowrap; }
 .applet .ap-res .ap-res-lab {
   font-size: .87rem;
   color: #37474f;
@@ -301,7 +306,7 @@
    -------------------------------------------------------------------- */
 .applet .ap-grid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: .9rem;
   margin: .6rem 0;
 }
@@ -490,6 +495,12 @@
   .applet .ap-tbl.ap-re { font-size: .82rem; }
   .applet .ap-tbl.ap-re th,
   .applet .ap-tbl.ap-re td { padding-inline: .32rem; }
+}
+@media (max-width: 480px) {
+  /* la división larga (5 columnas) cabe entera en un móvil estrecho */
+  .applet .ap-tbl.ap-re { font-size: .72rem; }
+  .applet .ap-tbl.ap-re th,
+  .applet .ap-tbl.ap-re td { padding-inline: .16rem; }
 }
 @media print {
   .applet .mx-inputs,

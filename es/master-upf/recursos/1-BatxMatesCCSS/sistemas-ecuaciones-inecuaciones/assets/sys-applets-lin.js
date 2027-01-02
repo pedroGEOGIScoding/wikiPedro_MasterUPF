@@ -836,7 +836,7 @@
         }
       }
     }
-    /* ¿alguna fila del tipo 0 0 0 | k con k distinto de 0? */
+    /* ¿alguna fila del tipo 0 0 0 | c con c distinto de 0? */
     var incompat = -1;
     if (aug > 0) {
       for (i = 0; i < A.f; i++) {
@@ -861,7 +861,7 @@
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
       throw Error('Solo tienen determinante las matrices cuadradas: esta es de ' + M.f + '×' + M.c +
-        '. Para discutir un sistema con distinto número de ecuaciones e incógnitas usa el rango (S.rango).');
+        '. Para discutir un sistema con distinto número de ecuaciones e incógnitas usa el rango.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -971,7 +971,7 @@
       out.gl = null;
       out.texto = 'Como $\\operatorname{rg}(A) = ' + rA + '$ y $\\operatorname{rg}(A|B) = ' + rAb +
         '$ son distintos, el sistema es <strong>incompatible</strong>: no tiene ninguna solución. ' +
-        'Al escalonar aparece una fila del tipo $0 = k$ con $k \\neq 0$, que es un absurdo.';
+        'Al escalonar aparece una fila del tipo $0 = c$ con $c \\neq 0$, que es un absurdo.';
       out.teorema = 'rg(A) < rg(A|B) ⟹ sistema incompatible (SI)';
       return out;
     }
@@ -1052,10 +1052,10 @@
       expr: expr,
       texParam: partes.join(', \\quad '),
       texLista: partes,
-      descripcion: 'Las incógnitas ' + libres.map(function (j2) { return vars[j2]; }).join(', ') +
-        ' quedan libres: se les llama ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(', ') +
-        ' y las demás se escriben en función de ' +
-        (libres.length === 1 ? 'ese parámetro' : 'esos parámetros') + '. Cada valor del parámetro da una solución distinta.',
+      descripcion: libres.length === 1
+        ? 'La incógnita ' + vars[libres[0]] + ' queda libre: se le llama ' + PARAMTXT[0] + ' y las demás se escriben en función de ese parámetro. Cada valor del parámetro da una solución distinta.'
+        : 'Las incógnitas ' + libres.map(function (j2) { return vars[j2]; }).join(' y ') +
+        ' quedan libres: se les llama ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(' y ') + ' y las demás se escriben en función de esos parámetros. Cada elección de valores da una solución distinta.',
       ejemplo: ejemplo
     };
   }
@@ -1094,7 +1094,7 @@
     if (M.f !== 2 || M.c !== 2) {
       throw Error('Los métodos de sustitución, igualación y reducción se aplican aquí a sistemas de ' +
         '2 ecuaciones con 2 incógnitas. Este sistema es de ' + M.f + '×' + M.c +
-        '. Para 3 incógnitas usa el método de Gauss (S.resuelve).');
+        '. Para 3 incógnitas usa el método de Gauss.');
     }
     if (!b || b.length !== 2) {
       throw Error('Faltan los términos independientes: cada una de las dos ecuaciones necesita su número tras el signo =.');
@@ -1221,7 +1221,7 @@
         iv = alt;
       } else {
         throw Error('Para igualar hace falta que la misma incógnita aparezca en las dos ecuaciones. ' +
-          'En este sistema no ocurre: resuélvelo por sustitución (S.sustitucion) o por reducción (S.reduccion).');
+          'En este sistema no ocurre: resuélvelo por sustitución o por reducción.');
       }
     }
     var io = 1 - iv;
@@ -1736,6 +1736,7 @@
   function plano(o) {
     o = o || {};
     var W = o.W || 720, H = o.H || 520;
+    if (S.anchoLienzo && S.anchoLienzo(W) < W) { W = S.anchoLienzo(W); H = Math.min(H, Math.round(W * 1.2)); }
     var mL = o.mL === undefined ? 64 : o.mL;
     var mR = o.mR === undefined ? 30 : o.mR;
     var mT = o.mT === undefined ? (o.titulo ? 50 : 26) : o.mT;
@@ -1748,6 +1749,7 @@
       q.dash = r.dash;
       q.ancho = r.ancho || 3.2;
       q.pos = r.pos === undefined ? 0.72 : r.pos;
+      q.noAjusta = !!r.noAjusta;
       return q;
     });
     var regiones = (o.regiones || []).map(function (g) {
@@ -1792,7 +1794,10 @@
       } catch (e) { /* recinto sin vértices: no aporta información */ }
     });
     for (i = 0; i < rectas.length; i++) {
+      /* las rectas auxiliares (de nivel) no estiran la ventana */
+      if (rectas[i].noAjusta) continue;
       for (j = i + 1; j < rectas.length; j++) {
+        if (rectas[j].noAjusta) continue;
         var cc = corte(rectas[i], rectas[j]);
         if (cc.tipo === 'punto') { xs.push(numF(cc.x)); ys.push(numF(cc.y)); }
       }
@@ -1837,8 +1842,9 @@
     function Y(v) { return H - mB - (v - ymin) / (ymax - ymin) * IH; }
     function r1(v) { return Math.round(v * 10) / 10; }
 
-    var px2 = o.ticks || pasoBonito(xmax - xmin);
-    var py2 = o.ticksY || o.ticks || pasoBonito(ymax - ymin);
+    /* con lienzo estrecho, marcas más espaciadas */
+    var px2 = o.ticks || pasoBonito((xmax - xmin) * (W < 600 ? 1.6 : 1));
+    var py2 = o.ticksY || o.ticks || pasoBonito((ymax - ymin) * (W < 600 ? 1.6 : 1));
     var b = '';
 
     /* ---------------------------------------------------------------
@@ -1874,7 +1880,10 @@
             yy = e.y + d; xx = e.x + dx2;
             if (yy - size < mT || yy > H - mB) continue;
             caja = cajaTexto(xx, yy, e.s, size, anchor);
-            if (caja.x0 < mL - 8 || caja.x1 > W - mR + 8) continue;
+            /* si se sale por un lado, se empuja hacia dentro */
+            var fuera = caja.x0 < mL - 8 ? mL - 8 - caja.x0 : (caja.x1 > W - mR + 8 ? W - mR + 8 - caja.x1 : 0);
+            if (fuera) { xx += fuera; caja = cajaTexto(xx, yy, e.s, size, anchor); }
+            if (caja.x0 < mL - 9 || caja.x1 > W - mR + 9) continue;
             libre = true;
             for (i2 = 0; i2 < puestas.length; i2++) {
               if (chocanCajas(caja, puestas[i2])) { libre = false; break; }
@@ -1897,7 +1906,9 @@
       return { color: it.color, texto: textoPlano(it.texto), dash: it.dash };
     });
     var cajaLeyenda = null;
-    if (leg.length) {
+    /* en móvil la leyenda taparía la gráfica: se escribe debajo de la figura */
+    var leyendaFuera = leg.length > 0 && o.wrap !== false && !!(S.estrecho && S.estrecho());
+    if (leg.length && !leyendaFuera) {
       var lw = 0;
       leg.forEach(function (it) { lw = Math.max(lw, String(it.texto).length); });
       var bw = Math.min(IW - 20, 52 + lw * 9), bh = 12 + leg.length * 24;
@@ -2078,7 +2089,13 @@
       return '<svg role="img" aria-label="' + S.esc(label) + '" viewBox="0 0 ' + W + ' ' + H +
         '" preserveAspectRatio="xMidYMid meet"><title>' + S.esc(label) + '</title>' + b + '</svg>';
     }
-    return S.svgWrap(b, W, H, label, o.cap);
+    var cap = o.cap;
+    if (leyendaFuera) {
+      cap = '<span class="mx-leyenda">' + leg.map(function (it) {
+        return '<span><i style="border-top:4px ' + (it.dash ? 'dashed ' : 'solid ') + (it.color || COL.azul) + '"></i>' + S.esc(it.texto) + '</span>';
+      }).join('') + '</span>' + (cap || '');
+    }
+    return S.svgWrap(b, W, H, label, cap);
   }
 
   /* ==================================================================
@@ -2201,8 +2218,8 @@
         C.radio2 = r2;
         C.radio = Math.sqrt(Math.max(0, numF(r2)));
         C.param = { cx: numF(cx), cy: numF(cy), r: C.radio };
-        C.tex = '\\left(x' + (pos(cx) ? ' - ' + fTex(cx) : (cero(cx) ? '' : ' + ' + fTex(absF(cx)))) + '\\right)^{2} + ' +
-          '\\left(y' + (pos(cy) ? ' - ' + fTex(cy) : (cero(cy) ? '' : ' + ' + fTex(absF(cy)))) + '\\right)^{2} = ' + fTex(r2);
+        C.tex = (cero(cx) ? 'x^{2}' : '\\left(x' + (pos(cx) ? ' - ' + fTex(cx) : ' + ' + fTex(absF(cx))) + '\\right)^{2}') + ' + ' +
+          (cero(cy) ? 'y^{2}' : '\\left(y' + (pos(cy) ? ' - ' + fTex(cy) : ' + ' + fTex(absF(cy))) + '\\right)^{2}') + ' = ' + fTex(r2);
       } else if (pos(razon)) {
         C.tipo = 'elipse';
       } else {
@@ -2210,6 +2227,7 @@
       }
     } else if (!cero(B2) && cero(A2) && cero(C2)) {
       C.tipo = 'hiperbola';
+      if (cero(D1) && cero(E1)) C.tex = 'xy = ' + fTex(Ff.opuesto().entre(B2));
       C.f = function (x) {
         var den = numF(B2) * x + numF(E1);
         if (Math.abs(den) < 1e-12) return NaN;
@@ -2336,6 +2354,15 @@
       }
       if (sirve) {
         var Pl = mpSub(c1.poly, mpScale(c2.poly, k));
+        if (mpEsCero(Pl)) return coincidentes(c1, c2, pasos);
+        if (mpGrado(Pl) === 0) {
+          pasos.push({
+            desc: 'Las dos ecuaciones tienen la misma parte cuadrática y, al restarlas, queda una igualdad ' +
+              'numérica falsa: el sistema no tiene solución.',
+            tex: mpTex(Pl, ['x', 'y']) + ' \\neq 0'
+          });
+          return remata([], c1, c2, pasos, null);
+        }
         if (mpGrado(Pl) <= 1 && !mpEsCero(Pl)) {
           lin = curvaDePoly(Pl, 'ecuación obtenida al restar');
           otra = c2; cual = 0;
@@ -2357,13 +2384,19 @@
           });
           return remataIgualacion(P, f1, c1, c2, pasos);
         }
-        throw Error('No sé resolver a mano este sistema no lineal. En este tema se combinan: una recta con una ' +
-          'parábola, una recta con una circunferencia, una recta con una hipérbola xy = k, dos circunferencias, ' +
-          'o dos funciones del tipo y = f(x). Escribe las ecuaciones así: «y=x^2-1» y «y=2x+2».');
+        var especial = conHiperbolaXY(c1, c2, pasos) || conReduccion(c1, c2, pasos);
+        if (especial) return especial;
+        throw Error('No sé resolver este sistema no lineal. El applet combina: una recta con una parábola, una ' +
+          'circunferencia o una hipérbola; dos circunferencias; dos funciones y = f(x); dos curvas en las que se ' +
+          'pueda eliminar un cuadrado, como x^2+y^2=13 y x^2-y^2=5; y la hipérbola xy = k con una circunferencia ' +
+          'centrada en el origen. Escribe las ecuaciones así: «y=x^2-1» y «y=2x+2».');
       }
     }
 
     var la = lin.coef.x, lb = lin.coef.y, lk = lin.coef.k;
+    if (cero(la) && cero(lb)) {
+      throw Error('Una de las ecuaciones se queda sin incógnitas. Escribe dos ecuaciones que contengan x o y.');
+    }
     var soluciones = [], sol, tipoSis = 'finitas';
     if (!cero(lb)) {
       /* y = (-k - a x)/b */
@@ -2425,6 +2458,129 @@
       pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: sol,
       sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
     };
+  }
+  /* Las dos ecuaciones describen la misma curva */
+  function coincidentes(c1, c2, pasos) {
+    pasos.push({ desc: textoSoluciones([], 'infinitas'), tex: c1.tex });
+    return {
+      pasos: pasos, soluciones: [], tipo: 'infinitas', curvas: [c1, c2], uni: null,
+      sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
+    };
+  }
+  function remata(soluciones, c1, c2, pasos, uni) {
+    var tipoSis = soluciones.length ? 'finitas' : 'ninguna';
+    pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
+    return {
+      pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: uni,
+      sistemaTex: '\\left\\{\\begin{array}{l}' + c1.tex + ' \\\\ ' + c2.tex + '\\end{array}\\right.'
+    };
+  }
+  /* ±√w para un número racional w ≥ 0 */
+  function raicesDe(w) {
+    if (cero(w)) return [numRac(w)];
+    var n = Number(w.n), d = Number(w.d);
+    return [numIrr(new S.Irr(0, -1, n * d, d)), numIrr(new S.Irr(0, 1, n * d, d))];
+  }
+  /* k/x, exacto si x es racional o de la forma (p + q√r)/s */
+  function cocienteK(K, N) {
+    if (N.frac) return numRac(K.entre(N.frac));
+    if (N.irr) {
+      var ir = N.irr, kn = Number(K.n), kd = Number(K.d);
+      return numIrr(new S.Irr(kn * ir.s * ir.p, -kn * ir.s * ir.q, ir.r, kd * (ir.p * ir.p - ir.q * ir.q * ir.r)));
+    }
+    return numAprox(numF(K) / N.val);
+  }
+  /* Hipérbola xy = K con una curva sin término xy: se sustituye y = K/x */
+  function conHiperbolaXY(c1, c2, pasos) {
+    function esXY(C) {
+      var q = C.coef;
+      return cero(q.x2) && cero(q.y2) && cero(q.x) && cero(q.y) && !cero(q.xy) && !cero(q.k);
+    }
+    var H = esXY(c1) ? c1 : (esXY(c2) ? c2 : null);
+    if (!H) return null;
+    var Q = H === c1 ? c2 : c1, q = Q.coef;
+    if (!cero(q.xy)) return null;
+    var K = H.coef.k.opuesto().entre(H.coef.xy);
+    var P = S.pRecorta([q.y2.por(K).por(K), q.y.por(K), q.k, q.x, q.x2]);
+    while (P.length > 1 && cero(P[0])) P = P.slice(1);          /* x = 0 no vale */
+    var par = P.every(function (c, i) { return i % 2 === 0 || cero(c); });
+    var xs = [], uni = null;
+    var PZ = par && S.pGrado(P) === 4 ? [P[0], P[2], P[4]] : null;
+    if (!PZ && S.pGrado(P) > 2 && S.pGrado(S.raicesRacionales(P).resto) > 2) return null;
+    pasos.push({
+      desc: 'Despejamos $y$ en la hipérbola (con $x \\neq 0$).',
+      tex: 'y = \\dfrac{' + fTex(K) + '}{x}'
+    });
+    pasos.push({
+      desc: 'Sustituimos en la otra ecuación y quitamos denominadores: queda una ecuación con una sola incógnita.',
+      tex: S.pTex(P, 'x') + ' = 0'
+    });
+    if (PZ) {
+      var sz = solUni(PZ);
+      pasos.push({
+        desc: 'Es una ecuación bicuadrada: con el cambio $z = x^2$ queda una ecuación de segundo grado, ' +
+          'y solo sirven los valores $z > 0$.',
+        tex: S.pTex(PZ, 'z') + ' = 0'
+      });
+      sz.raices.forEach(function (z) {
+        if (!(z.val > 0)) return;
+        if (z.frac) xs = xs.concat(raicesDe(z.frac));
+        else xs.push(numAprox(-Math.sqrt(z.val)), numAprox(Math.sqrt(z.val)));
+      });
+      xs.sort(function (u, v) { return u.val - v.val; });
+    } else {
+      uni = solUni(P);
+      xs = uni.raices.filter(function (r, i, a) { return !i || Math.abs(r.val - a[i - 1].val) > 1e-12; });
+    }
+    return remata(xs.map(function (x) { return parSol(x, cocienteK(K, x)); }), c1, c2, pasos, uni);
+  }
+  /* Dos curvas sin término xy y sin término lineal en una incógnita: se elimina su cuadrado */
+  function conReduccion(c1, c2, pasos) {
+    var a = c1.coef, b = c2.coef;
+    if (!cero(a.xy) || !cero(b.xy)) return null;
+    var v, u;
+    if (cero(a.y) && cero(b.y) && (!cero(a.y2) || !cero(b.y2))) { u = 'y'; v = 'x'; }
+    else if (cero(a.x) && cero(b.x) && (!cero(a.x2) || !cero(b.x2))) { u = 'x'; v = 'y'; }
+    else return null;
+    var cu = u + '2', cv = v + '2';
+    var P = S.pRecorta([
+      b[cu].por(a.k).menos(a[cu].por(b.k)),
+      b[cu].por(a[v]).menos(a[cu].por(b[v])),
+      b[cu].por(a[cv]).menos(a[cu].por(b[cv]))
+    ]);
+    if (S.pEsCero(P)) return coincidentes(c1, c2, pasos);
+    if (negat(P[P.length - 1])) P = P.map(function (c) { return c.opuesto(); });
+    pasos.push({
+      desc: 'Combinamos las dos ecuaciones por reducción para eliminar $' + u + '^2$.',
+      tex: S.pTex(P, v) + ' = 0'
+    });
+    var C = !cero(a[cu]) && cero(a[cv]) ? a
+      : (!cero(b[cu]) && cero(b[cv]) ? b : (!cero(a[cu]) ? a : b));
+    var sol = solUni(P), soluciones = [];
+    pasos.push({
+      desc: 'Para cada valor de $' + v + '$ despejamos $' + u + '^2$ en una ecuación; ' +
+        'solo hay solución si sale un número mayor o igual que $0$.',
+      tex: u + '^2 = ' + S.pTex(S.pRecorta([C.k, C[v], C[cv]].map(function (c) {
+        return c.opuesto().entre(C[cu]);
+      })), v)
+    });
+    sol.raices.forEach(function (t, i) {
+      if (i && Math.abs(t.val - sol.raices[i - 1].val) < 1e-12) return;
+      var us = [];
+      if (t.frac || (t.irr && t.irr.p === 0 && cero(C[v]))) {
+        var t2 = t.frac ? t.frac.por(t.frac)
+          : new Frac(BigInt(t.irr.q * t.irr.q * t.irr.r), BigInt(t.irr.s * t.irr.s));
+        var lineal = t.frac ? C[v].por(t.frac) : F0();
+        var w = C[cv].por(t2).mas(lineal).mas(C.k).opuesto().entre(C[cu]);
+        if (!negat(w)) us = raicesDe(w);
+      } else {
+        var wn = -(numF(C[cv]) * t.val * t.val + numF(C[v]) * t.val + numF(C.k)) / numF(C[cu]);
+        if (Math.abs(wn) < 1e-12) us = [numAprox(0)];
+        else if (wn > 0) us = [numAprox(-Math.sqrt(wn)), numAprox(Math.sqrt(wn))];
+      }
+      us.forEach(function (w1) { soluciones.push(v === 'x' ? parSol(t, w1) : parSol(w1, t)); });
+    });
+    return remata(soluciones, c1, c2, pasos, sol);
   }
   function evalNumFlot(p, x) {
     var v = 0, i;

@@ -79,13 +79,13 @@
   var S = window.SYS;
   if (!S) {
     if (window.console && console.error) {
-      console.error('sistemes sys-applets-c.js necessita sys-applets.js (nucli) carregat abans.');
+      console.error('[sistemes] sys-applets-c.js necessita sys-applets.js (nucli) carregat abans.');
     }
     return;
   }
   if (!S.parseInec || !S.vertices || !S.noLineal) {
     if (window.console && console.error) {
-      console.error('sistemes sys-applets-c.js necessita sys-applets-lin.js (capa lineal) carregat abans.');
+      console.error('[sistemes] sys-applets-c.js necessita sys-applets-lin.js (capa lineal) carregat abans.');
     }
   }
 
@@ -132,7 +132,7 @@
       try {
         var h = fn(v, ctl, out, api);
         if (h === undefined || h === null || h === '') {
-          return aviso('Escriu les dades a les caselles de dalt o premeu un dels botons d\'escenari.');
+          return aviso('Escriu les dades a les caselles de dalt o prem un dels botons d\'escenari.');
         }
         return h;
       } catch (e) {
@@ -143,11 +143,11 @@
   }
 
   var AYUDA_INEC = 'Recorda com s\'escriuen les inequacions: <code>2x-3y&lt;=6</code>, ' +
-    '<code>x&gt;=0</code>, <code>i&lt;x+2</code>, <code>3x+2y&gt;12</code>. ' +
+    '<code>x&gt;=0</code>, <code>y&lt;x+2</code>, <code>3x+2y&gt;12</code>. ' +
     'Els símbols són <code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;</code> i <code>&gt;</code>.';
   var AYUDA_CURVA = 'Recorda com s\'escriuen les equacions: <code>y=x^2-1</code>, ' +
     '<code>x^2+y^2=25</code>, <code>xy=6</code>, <code>2x-y=1</code>. ' +
-    'La potència s\'escriu amb <code>^</code> i el producte d\'incògnites com <code>xy</code> o <code>xy</code>.';
+    'La potència s\'escriu amb <code>^</code> i el producte d\'incògnites com <code>xy</code> o <code>x*y</code>.';
 
   /* Símbolo de la relación en texto llano y en TeX. */
   var RELTX = { '<=': '≤', '>=': '≥', '<': '<', '>': '>', '=': '=' };
@@ -205,7 +205,7 @@
         S.badge(ok ? 'es compleix' : 'no es compleix', ok ? 'si' : 'no')
       ];
     });
-    return S.tabla(['Inequació', 'S\'està substituint el punt', 'Es compleix?'], filas, { thPrimera: false });
+    return S.tabla(['Inequació', 'Substituint el punt', 'Es compleix?'], filas, { thPrimera: false });
   }
 
   /* ==================================================================
@@ -213,22 +213,22 @@
      ================================================================== */
   R.semiplano = function (node) {
     return S.shell(node, 'Una inequació és un semiplà',
-      'Escriu una inequació lineal en les dues incògnites, tal com s\'escriu en el quadern: ' +
-      '<code>2x-3y&lt;=6</code>, <code>x&gt;=0</code>, <code>i&lt;x+2</code> o <code>3x+2y&gt;12</code>. ' +
+      'Escriu una inequació lineal amb les dues incògnites, tal com s\'escriu al quadern: ' +
+      '<code>2x-3y&lt;=6</code>, <code>x&gt;=0</code>, <code>y&lt;x+2</code> o <code>3x+2y&gt;12</code>. ' +
       'Els símbols vàlids són <code>&lt;=</code> (menor o igual), <code>&gt;=</code> (major o igual), ' +
       '<code>&lt;</code> i <code>&gt;</code>. Després tria un <b>punt de prova</b> escrivint els dos ' +
-      'coordenades (valen sencers, decimals amb coma i fraccions: <code>3</code>, <code>-2</code>, ' +
+      'coordenades (s\'admeten enters, decimals amb coma i fraccions: <code>3</code>, <code>-2</code>, ' +
       '<code>0,5</code>, <code>3/4</code>). Observa tres coses: si la frontera es dibuixa contínua o ' +
-      'discontínua, què ocorre en substituir el punt i de quin costat de la recta queda l\'ombreig.',
+      'discontínua, què passa en substituir el punt i a quin costat de la recta queda l\'ombrejat.',
       [
         { id: 'inec', label: 'Inequació', type: 'text', value: '2x-3y<=6', place: '2x-3y<=6', ancho: '15rem' },
         { id: 'px', label: 'x del punt de prova', type: 'text', value: '0', ancho: '8rem' },
-        { id: 'py', label: 'i del punt de prova', type: 'text', value: '0', ancho: '8rem' },
-        { id: 'ver', label: 'Barreja el semiplà', type: 'check', value: true },
+        { id: 'py', label: 'y del punt de prova', type: 'text', value: '0', ancho: '8rem' },
+        { id: 'ver', label: 'Ombrejar el semiplà', type: 'check', value: true },
         {
           type: 'presets', list: [
             {
-              label: '2x − 3y ≤ 6', title: 'Frontera contínua: els punts de la recta sí valen',
+              label: '2x − 3y ≤ 6', title: 'Frontera contínua: els punts de la recta sí que valen',
               apply: function (c) { c.inec.value = '2x-3y<=6'; c.px.value = '0'; c.py.value = '0'; }
             },
             {
@@ -248,7 +248,7 @@
               apply: function (c) { c.inec.value = 'y<=4'; c.px.value = '0'; c.py.value = '0'; }
             },
             {
-              label: 'Punt sobre la frontera', title: 'El punt (3,0) està just en la recta 2x − 3y = 6',
+              label: 'Punt sobre la frontera', title: 'El punt (3,0) és just sobre la recta 2x − 3y = 6',
               apply: function (c) { c.inec.value = '2x-3y<=6'; c.px.value = '3'; c.py.value = '0'; }
             }
           ]
@@ -266,9 +266,9 @@
         var rectaTex = S.rectaTex({ a: I.a, b: I.b, c: I.c });
         var expl = S.explicitaTex({ a: I.a, b: I.b, c: I.c });
         h += S.paso(1,
-          'Canviem el signe de desigualtat per un igual: això dóna la <strong>recta frontera</strong>, ' +
-          'que separa el pla en dos semiplans.<br>' + KD(rectaTex) +
-          'Despejada queda ' + K(expl) + '.');
+          'Canviem el signe de desigualtat per un igual: així obtenim la <strong>recta frontera</strong>, ' +
+          'que divideix el pla en dos semiplans.<br>' + KD(rectaTex) +
+          'Aïllada queda ' + K(expl) + '.');
 
         /* --- paso 2 · continua o discontinua --- */
         h += S.paso(2,
@@ -288,25 +288,25 @@
           KD(fTex(I.a) + '\\cdot\\left(' + fTex(x0) + '\\right) + ' +
             fTex(I.b) + '\\cdot\\left(' + fTex(y0) + '\\right) = ' + fTex(val)) +
           'i comparem amb ' + K(fTex(I.c)) + ': ' + K(fTex(val) + ' ' + RELTEX[I.rel] + ' ' + fTex(I.c)) +
-          ' és ' + (cumple ? '<strong>cierto</strong>' : '<strong>falso</strong>') + '.');
+          ' és ' + (cumple ? '<strong>cert</strong>' : '<strong>fals</strong>') + '.');
 
         h += cajas([{
           clase: cumple ? 'eq-ok' : 'eq-ko',
           html: '<b>' + (cumple ? 'El punt de prova SÍ que compleix la inequació' : 'El punt de prova NO compleix la inequació') + '</b><br>' +
             (enFrontera
-              ? 'A més està just <b>sobre la recta frontera</b>' +
+              ? 'A més, és just <b>sobre la recta frontera</b>' +
                 (estricta(I.rel)
                   ? ', i com la desigualtat és estricta queda exclòs: no serveix com a punt de prova.'
                   : ', que en aquest cas sí que forma part de la solució. Per a decidir l\'ombrejat convé ' +
                     'triar un punt que no estigui en la recta.')
-              : 'Per tant, el semiplà solució és <b>' + (cumple ? 'contiene' : 'no conté') +
+              : 'Per tant, el semiplà solució és <b>' + (cumple ? 'conté' : 'no conté') +
                 '</b> a aquest punt.')
         }]);
 
         /* --- paso 4 · el sombreado --- */
         h += S.paso(4,
-          'Barregem el semiplà correcte. Un truc ràpid: si l\'origen ' + K('(0,0)') +
-          ' no està en la recta, prova-ho sempre; els comptes són immediats.', 'ap-paso-clave');
+          'Ombregem el semiplà correcte. Un truc ràpid: si l\'origen ' + K('(0,0)') +
+          ' no és a la recta, prova-ho sempre; els càlculs són immediats.', 'ap-paso-clave');
 
         var opciones = {
           W: 760, H: 540,
@@ -317,7 +317,7 @@
             etiqueta: 'P(' + S.etq(num(x0), 2) + ', ' + S.etq(num(y0), 2) + ')'
           }],
           leyenda: [
-            [COL.azulOsc, 'frontera ' + (estricta(I.rel) ? '(discontinua: no entra)' : '(continua: sí que entra)')],
+            [COL.azulOsc, 'frontera ' + (estricta(I.rel) ? '(discontínua: no entra)' : '(contínua: sí que entra)')],
             [cumple ? COL.verde : COL.rojo, 'punt de prova ' + (cumple ? 'que compleix' : 'que no compleix')]
           ],
           label: 'Semiplà definit per ' + I.txt,
@@ -330,7 +330,7 @@
         h += S.plano(opciones);
 
         h += S.kvs([
-          'Frontera: ' + (estricta(I.rel) ? 'discontinua' : 'continua'),
+          'Frontera: ' + (estricta(I.rel) ? 'discontínua' : 'contínua'),
           'Punt de prova: ' + (cumple ? 'compleix' : 'no compleix'),
           'Semiplà: el ' + (cumple ? 'del punt' : 'contrari al punt')
         ]);
@@ -346,17 +346,17 @@
   R.recinto = function (node) {
     return S.shell(node, 'Recinte d\'un sistema d\'inequacions',
       'Escriu <b>fins a cinc inequacions, una en cada línia</b>, exactament igual que en el quadern: ' +
-      '<code>x&gt;=0</code>, <code>i&gt;=0</code>, <code>x+y&lt;=6</code>, <code>2x-3y&lt;=6</code>, ' +
-      '<code>i&lt;x+2</code>. El recinte solució és la <b>intersecció</b> de tots els semiplans: els ' +
+      '<code>x&gt;=0</code>, <code>y&gt;=0</code>, <code>x+y&lt;=6</code>, <code>2x-3y&lt;=6</code>, ' +
+      '<code>y&lt;x+2</code>. El recinte solució és la <b>intersecció</b> de tots els semiplans: els ' +
       'punts que compleixen totes les condicions alhora. L\'applet calcula els vèrtexs de forma exacta ' +
-      '(amb fraccions), avisa si el recinte és buit o no acotat i comprova un punt condició a condició.',
+      '(amb fraccions), avisa si el recinte és buit o no fitat i comprova un punt condició a condició.',
       [
         {
           id: 'sis', label: 'Sistema d\'inequacions (una per línia)', type: 'textarea', rows: 5,
           value: 'x>=0\ny>=0\nx+y<=6\n2x+y<=8', ancho: '19rem'
         },
         { id: 'px', label: 'x del punt', type: 'text', value: '2', ancho: '7rem' },
-        { id: 'py', label: 'i del punt', type: 'text', value: '2', ancho: '7rem' },
+        { id: 'py', label: 'y del punt', type: 'text', value: '2', ancho: '7rem' },
         { id: 'verV', label: 'Marca els vèrtexs', type: 'check', value: true },
         {
           type: 'presets', list: [
@@ -369,15 +369,15 @@
               apply: function (c) { c.sis.value = 'x>=0\ny>=0\nx+y<=6\n2x+y<=8'; c.px.value = '2'; c.py.value = '3'; }
             },
             {
-              label: 'Amb vèrtexs fraccionaris', title: 'Els talls no cauen en punts sencers',
+              label: 'Amb vèrtexs fraccionaris', title: 'Els talls no cauen en punts enters',
               apply: function (c) { c.sis.value = 'x>=0\ny>=0\n3x+2y<=12\n2x+5y<=16'; c.px.value = '1'; c.py.value = '1'; }
             },
             {
-              label: 'Recint no acotat', title: 'Manca una condició que tanqueu la regió',
+              label: 'Recinte no fitat', title: 'Falta una condició que tanqui la regió',
               apply: function (c) { c.sis.value = 'x>=0\ny>=0\nx+y>=4'; c.px.value = '3'; c.py.value = '3'; }
             },
             {
-              label: 'Recint buit', title: 'Dues condicions incompatibles',
+              label: 'Recinte buit', title: 'Dues condicions incompatibles',
               apply: function (c) { c.sis.value = 'x+y<=2\nx+y>=6\nx>=0'; c.px.value = '1'; c.py.value = '1'; }
             },
             {
@@ -414,7 +414,7 @@
             '(' + (i + 1) + ')',
             '$' + S.inecTex(I) + '$',
             '$' + S.rectaTex({ a: I.a, b: I.b, c: I.c }) + '$',
-            estricta(I.rel) ? 'discontinua' : 'continua'
+            estricta(I.rel) ? 'discontínua' : 'contínua'
           ];
         });
         h += S.tabla(['#', 'Inequació', 'Recta frontera', 'Traç'], filasR, { thPrimera: false });
@@ -426,13 +426,13 @@
 
         h += S.paso(2,
           'El recinte és la <strong>intersecció</strong> dels semiplans: cal complir-les totes alhora. ' +
-          'Els seus <strong>vèrtices</strong> són els talls de dues fronteres que a més satisfan la resta de condicions.');
+          'Els seus <strong>vèrtexs</strong> són els talls de dues fronteres que a més satisfan la resta de condicions.');
 
         if (!fact.hay) {
           h += cajas([{
             clase: 'eq-ko',
-            html: '<b>Recint buit</b><br>No hi ha cap punt del pla que compleixi totes les condicions ' +
-              'alhora: les inequacions són <b>incompatibles</b>. Comprova si dos d\'elles demanen coses ' +
+            html: '<b>Recinte buit</b><br>No hi ha cap punt del pla que compleixi totes les condicions ' +
+              'alhora: les inequacions són <b>incompatibles</b>. Comprova si dues d\'elles demanen coses ' +
               'contràries (per exemple $x+y\\le 2$ i $x+y\\ge 6$).'
           }]);
         } else if (!V.length) {
@@ -451,10 +451,10 @@
               '$' + fTex(p.y) + '$',
               '$' + p.tex + '$',
               rectas,
-              p.abierto ? S.badge('excluido', 'no') : S.badge('incluido', 'si')
+              p.abierto ? S.badge('exclòs', 'no') : S.badge('inclòs', 'si')
             ];
           });
-          h += S.tabla(['Vértice', '$x$', '$y$', 'Coordenades exactes', 'Tallen les rectes', 'Pertany?'],
+          h += S.tabla(['Vèrtex', '$x$', '$y$', 'Coordenades exactes', 'Tallen les rectes', 'Pertany?'],
             filasV, { thPrimera: false });
           if (V.some(function (p) { return p.abierto; })) {
             h += nota('Els vèrtexs marcats com a <b>exclosos</b> estan sobre una frontera discontínua: ' +
@@ -468,11 +468,11 @@
         h += S.paso(3,
           fact.hay
             ? (acot
-              ? 'El recinte és <strong>acotat</strong>: cap dins d\'un cercle suficientment gran, ' +
+              ? 'El recinte és <strong>fitat</strong>: cap dins d\'un cercle suficientment gran, ' +
                 'de manera que és un polígon amb un nombre finit de vèrtexs.'
-              : 'El recinte és <strong>no acotat</strong>: s\'estén indefinidament en alguna direcció. ' +
+              : 'El recinte és <strong>no fitat</strong>: s\'estén indefinidament en alguna direcció. ' +
                 'En un problema d\'optimització això pot fer que no existeixi màxim (o que no existeixi mínim).')
-            : 'En ser el recinte buit, no té sentit parlar de vèrtexs ni d\'acotació.',
+            : 'En ser el recinte buit, no té sentit parlar de vèrtexs ni de fitació.',
           'ap-paso-clave');
 
         /* --- comprobación del punto --- */
@@ -485,7 +485,7 @@
           html: '<b>' + (dentro ? 'El punt pertany al recinte' : 'El punt NO pertany al recinte') + '</b><br>' +
             (dentro
               ? 'Compleix les ' + L.length + ' condicions, així que està en la zona acolorida.'
-              : 'N\'hi ha prou que falli una sola condició per a quedar fora: fixi\'t en la fila marcada en vermell.')
+              : 'N\'hi ha prou que falli una sola condició per a quedar-ne fora: fixa\'t en la fila marcada en vermell.')
         }]);
 
         /* --- figura --- */
@@ -505,7 +505,7 @@
         });
         var opts = {
           W: 760, H: 540,
-          titulo: fact.hay ? 'Recint factible' : 'Les condicions no deixen cap punt',
+          titulo: fact.hay ? 'Recinte factible' : 'Les condicions no deixen cap punt',
           rectas: L.map(function (I, i) { return frontera(I, i < 2 ? COL.gris || COL.eje : COL.azul, '(' + (i + 1) + ')'); }),
           puntos: puntos,
           leyenda: [
@@ -515,14 +515,14 @@
           label: 'Recinte definit pel sistema d\'inequacions',
           cap: 'La regió acolorida és el conjunt solució del sistema: la intersecció de tots els semiplans.'
         };
-        if (fact.hay) opts.regiones = [{ inecs: L, color: COL.verde, alfa: 0.24, etiqueta: 'recinto' }];
+        if (fact.hay) opts.regiones = [{ inecs: L, color: COL.verde, alfa: 0.24, etiqueta: 'recinte' }];
         h += S.plano(opts);
 
         h += S.kvs([
           'Inequacions: ' + L.length,
           'Vèrtexs: ' + V.length,
           'Recinte: ' + (!fact.hay ? 'buit' : (acot ? 'fitat' : 'no fitat')),
-          'Punt: ' + (dentro ? 'dentro' : 'fuera')
+          'Punt: ' + (dentro ? 'dins' : 'fora')
         ]);
         return h;
       }, AYUDA_INEC));
@@ -533,19 +533,19 @@
      ================================================================== */
   R.optimiza = function (node) {
     return S.shell(node, 'Valors extrems sobre el recinte',
-      'Escriu el <b>recint</b> amb cinc inequacions (una per línia, com <code>x&gt;=0</code>, ' +
-      '<code>i&gt;=0</code>, <code>x+y&lt;=6</code>) i els coeficients de la <b>funció objectiu</b> ' +
-      '$F = p\\,x + q\\,y$ (admeten sencers, decimals amb coma i fraccions: <code>3</code>, <code>0,5</code>, ' +
+      'Escriu el <b>recinte</b> amb fins a cinc inequacions (una per línia, com <code>x&gt;=0</code>, ' +
+      '<code>y&gt;=0</code>, <code>x+y&lt;=6</code>) i els coeficients de la <b>funció objectiu</b> ' +
+      '$F = p\\,x + q\\,y$ (admeten enters, decimals amb coma i fraccions: <code>3</code>, <code>0,5</code>, ' +
       '<code>3/2</code>). L\'applet calcula $F$ en cada vèrtex amb valors exactes, destaca el màxim i el ' +
-      'mínim i dibuixa una <b>recta de nivell</b> $F = k$ que pots lliscar per a veure com escombra el recinte: ' +
-      'l\'òptim s\'aconsegueix quan la recta de nivell toca el recinte per última vegada.',
+      'mínim i dibuixa una <b>recta de nivell</b> $F = k$ que pots fer lliscar per veure com escombra el recinte: ' +
+      'l\'òptim s\'assoleix quan la recta de nivell toca el recinte per darrera vegada.',
       [
         {
           id: 'sis', label: 'Recinte (una inequació per línia)', type: 'textarea', rows: 5,
           value: 'x>=0\ny>=0\nx+y<=6\n2x+y<=8', ancho: '18rem'
         },
         { id: 'p', label: 'p (coeficient de x)', type: 'text', value: '3', ancho: '7rem' },
-        { id: 'q', label: 'q (coeficient d\'i)', type: 'text', value: '2', ancho: '7rem' },
+        { id: 'q', label: 'q (coeficient de y)', type: 'text', value: '2', ancho: '7rem' },
         { id: 't', label: 'Recta de nivell (posició)', type: 'range', min: 0, max: 100, step: 2, value: 50 },
         {
           type: 'presets', list: [
@@ -558,11 +558,11 @@
               apply: function (c) { c.sis.value = 'x>=0\ny>=0\nx+y<=6\n2x+y<=8'; c.p.value = '1'; c.q.value = '1'; c.t.value = 80; }
             },
             {
-              label: 'Cost mínim', title: 'Recint no acotat: existeix mínim però no màxim',
+              label: 'Cost mínim', title: 'Recinte no fitat: existeix mínim però no màxim',
               apply: function (c) { c.sis.value = 'x>=0\ny>=0\nx+y>=4\n2x+y>=6'; c.p.value = '2'; c.q.value = '3'; c.t.value = 30; }
             },
             {
-              label: 'Vèrtexs fraccionaris', title: 'Els òptims no cauen en punts sencers',
+              label: 'Vèrtexs fraccionaris', title: 'Els òptims no cauen en punts enters',
               apply: function (c) { c.sis.value = 'x>=0\ny>=0\n3x+2y<=12\n2x+5y<=16'; c.p.value = '5'; c.q.value = '4'; c.t.value = 70; }
             },
             {
@@ -589,7 +589,7 @@
               clase: 'eq-ko',
               html: '<b>El recinte és buit</b><br>No hi ha cap punt que compleixi totes les condicions, ' +
                 'així que la funció objectiu no es pot avaluar enlloc. Revisa les inequacions: ' +
-                'segurament dos d\'elles es contradiuen.'
+                'segurament dues d\'elles es contradiuen.'
             }]) + nota(AYUDA_INEC);
         }
         var E = S.evalObjetivo(L, { p: p, q: q });
@@ -598,14 +598,14 @@
 
         h += S.paso(1,
           'Dibuixem el recinte factible i localitzem els seus <strong>vèrtexs</strong>. En un problema de ' +
-          'programació lineal l\'òptim, si existeix, s\'aconsegueix sempre en un vèrtex (o en tota una aresta, ' +
+          'programació lineal l\'òptim, si existeix, s\'assoleix sempre en un vèrtex (o en tota una aresta, ' +
           'si la recta de nivell és paral·lela a ella).');
 
         if (!E.vertices.length) {
           return h + cajas([{
             clase: 'eq-ko',
             html: '<b>El recinte no té vèrtexs</b><br>És una banda o un semiplà sense cantonades; ' +
-              'en aquest cas la funció objectiu no aconsegueix ni màxim ni mínim en un punt aïllat. ' +
+              'en aquest cas la funció objectiu no assoleix ni màxim ni mínim en un punt aïllat. ' +
               'Afegeix condicions com $x\\ge 0$ i $y\\ge 0$ per a tancar-lo.'
           }]) + nota(AYUDA_INEC);
         }
@@ -619,13 +619,16 @@
             celdas: [
               '$V_{' + (i + 1) + '}$',
               '$' + w.tex.split('\\Rightarrow')[0] + '$',
-              '$' + fTex(p) + '\\cdot' + fTex(w.x) + ' + ' + fTex(q) + '\\cdot' + fTex(w.y) + '$',
+              '$' + (function () {
+                var par = function (f) { var t = fTex(f); return t.charAt(0) === '-' ? '\\left(' + t + '\\right)' : t; };
+                return fTex(p) + '\\cdot' + par(w.x) + ' + ' + par(q) + '\\cdot' + par(w.y);
+              })() + '$',
               '<b>$' + fTex(w.valor) + '$</b>',
               (esMax ? S.badge('màxim', 'si') : '') + (esMin ? S.badge('mínim', 'info') : '')
             ]
           };
         });
-        h += S.tabla(['Vértice', 'Coordenades', 'Substitució', '$F$', ''], filas, { thPrimera: false });
+        h += S.tabla(['Vèrtex', 'Coordenades', 'Substitució', '$F$', ''], filas, { thPrimera: false });
 
         var acot = E.acotado;
         h += S.paso(3,
@@ -642,7 +645,7 @@
           'ap-paso-clave');
 
         if (!acot) {
-          h += aviso('<b>Cura:</b> el recinte és <b>no fitat</b>. Els valors de la taula són els dels ' +
+          h += aviso('<b>Compte:</b> el recinte és <b>no fitat</b>. Els valors de la taula són els dels ' +
             'vèrtexs, però en allunyar-se per la part oberta la funció objectiu pot créixer (o decréixer) sense ' +
             'límit: un dels dos extrems podria no existir. Comprova cap a on creix $F$ movent la ' +
             'recta de nivell.');
@@ -669,13 +672,13 @@
         h += S.plano({
           W: 780, H: 560,
           titulo: 'Recinte, vèrtexs i recta de nivell F = ' + S.etq(num(kNivel), 2),
-          regiones: [{ inecs: L, color: COL.azul, alfa: 0.20, etiqueta: 'recinto' }],
+          regiones: [{ inecs: L, color: COL.azul, alfa: 0.20, etiqueta: 'recinte' }],
           rectas: L.map(function (I) { return frontera(I, COL.azul); }).concat([
             /* rectas paralelas: cada rótulo en un punto distinto de su
                recta, para que no se pisen cuando los niveles se juntan */
-            { a: p, b: q, c: kNivel, color: COL.naranja || COL.rojo, ancho: 4, dash: '12 8', pos: 0.80, etiqueta: 'F = ' + S.etq(num(kNivel), 2) },
-            { a: p, b: q, c: E.max.valor, color: COL.rojo, ancho: 2.4, dash: '4 6', pos: 0.30, etiqueta: 'F màx' },
-            { a: p, b: q, c: E.min.valor, color: COL.verde, ancho: 2.4, dash: '4 6', pos: 0.55, etiqueta: 'F mín' }
+            { a: p, b: q, c: kNivel, color: COL.naranja || COL.rojo, ancho: 4, dash: '12 8', pos: 0.80, etiqueta: 'F = ' + S.etq(num(kNivel), 2), noAjusta: true },
+            { a: p, b: q, c: E.max.valor, color: COL.rojo, ancho: 2.4, dash: '4 6', pos: 0.30, etiqueta: 'F màx', noAjusta: true },
+            { a: p, b: q, c: E.min.valor, color: COL.verde, ancho: 2.4, dash: '4 6', pos: 0.55, etiqueta: 'F mín', noAjusta: true }
           ]),
           puntos: puntos,
           leyenda: [
@@ -706,11 +709,12 @@
     { label: 'Recta i paràbola', e1: 'y=x^2-1', e2: 'y=2x+2', title: 'Dos talls: l\'equació resultant és de segon grau' },
     { label: 'Recta tangent', e1: 'y=x^2', e2: 'y=2x-1', title: 'Una única solució: la recta és tangent a la paràbola' },
     { label: 'Sense tall', e1: 'y=x^2+2', e2: 'y=x-1', title: 'El discriminant és negatiu: no hi ha solució real' },
-    { label: 'Recta i circumferència', e1: 'x^2+y^2=25', e2: 'x+y=7', title: 'Corts d\'una recta amb una circumferència' },
+    { label: 'Recta i circumferència', e1: 'x^2+y^2=25', e2: 'x+y=7', title: 'Talls d\'una recta amb una circumferència' },
     { label: 'Circumferència i eix', e1: 'x^2+y^2=25', e2: 'x=3', title: 'L\'equació lineal dóna directament x' },
     { label: 'Hipèrbola xy = 6', e1: 'xy=6', e2: 'x+y=5', title: 'Producte constant: apareix la hipèrbola' },
     { label: 'Dues circumferències', e1: 'x^2+y^2=25', e2: 'x^2+y^2-6x-8y=-21', title: 'En restar desapareixen els quadrats' },
-    { label: 'Amb solució a descartar', e1: 'xy=12', e2: 'x+y=-8', title: 'Les dues solucions són negatives: en un problema de mesures no valen' }
+    { label: 'Amb solució a descartar', e1: 'xy=12', e2: 'x+y=-8', title: 'Les dues solucions són negatives: en un problema de mesures no valen' },
+    { label: 'Circumferència i hipèrbola', e1: 'x^2+y^2=13', e2: 'xy=6', title: 'Quatre solucions: la circumferència talla les dues branques' }
   ];
 
   function curvaColor(i) { return i === 0 ? COL.azulOsc : COL.rojo; }
@@ -771,7 +775,7 @@
         [COL.verde, 'solucions del sistema']
       ],
       label: 'Sistema no lineal representat en el pla',
-      cap: opts.cap || 'Resol el sistema és cercar els punts comuns a les dues corbes: ' +
+      cap: opts.cap || 'Resoldre el sistema és cercar els punts comuns a les dues corbes: ' +
         'les solucions algebraiques i els talls de la figura són el mateix.'
     });
   }
@@ -783,14 +787,14 @@
     return S.shell(node, 'Sistemes no lineals en el pla',
       'Escriu les dues equacions tal qual: <code>y=x^2-1</code>, <code>x^2+y^2=25</code>, <code>xy=6</code>, ' +
       '<code>2x-y=1</code>, <code>x=3</code>. La potència s\'escriu amb <code>^</code> i el producte de ' +
-      'incògnites com <code>xy</code> o <code>x*i</code>; s\'admeten fraccions (<code>3/4</code>) i decimals ' +
+      'incògnites com <code>xy</code> o <code>x*y</code>; s\'admeten fraccions (<code>3/4</code>) i decimals ' +
       'amb coma (<code>0,5</code>). Cada equació és una <b>corba</b>: recta, paràbola, circumferència o ' +
       'hipèrbola. Les solucions del sistema són exactament els <b>punts comuns</b> a les dues corbes, així ' +
       'que basta mirar la figura per a saber quantes hi ha abans de calcular res.',
       [
         { id: 'e1', label: 'Primera equació', type: 'text', value: 'y=x^2-1', place: 'y=x^2-1', ancho: '13rem' },
         { id: 'e2', label: 'Segona equació', type: 'text', value: 'y=2x+2', place: 'y=2x+2', ancho: '13rem' },
-        { id: 'verTabla', label: 'Visualitza la taula de solucions', type: 'check', value: true },
+        { id: 'verTabla', label: 'Mostra la taula de solucions', type: 'check', value: true },
         {
           type: 'presets', list: ESCENARIOS.map(function (E) {
             return {
@@ -815,8 +819,10 @@
 
         h += S.paso(1,
           'Identifiquem les dues corbes: ' + nombreCurva(c1) + ' i ' + nombreCurva(c2) + '. ' +
-          'Abans de resoldre, convé imaginar quants talls pot haver-hi: una recta i una circumferència ' +
-          'es tallen com a molt en dos punts; una recta i una paràbola, també.');
+          'Abans de resoldre, convé imaginar quants talls hi pot haver: ' +
+          (c1.tipo === 'recta' || c2.tipo === 'recta'
+            ? 'una recta i una circumferència es tallen com a màxim en dos punts; una recta i una paràbola, també.'
+            : 'dues corbes de segon grau diferents es poden tallar en fins a quatre punts.'));
         h += S.paso(2,
           N.tipo === 'infinitas'
             ? 'Les dues equacions descriuen la mateixa corba: hi ha <strong>infinites solucions</strong>.'
@@ -828,7 +834,7 @@
 
         h += cajas([{
           clase: n ? 'eq-ok' : 'eq-ko',
-          html: '<b>Nombre de solucions: ' + (N.tipo === 'infinitas' ? 'infinitas' : n) + '</b><br>' +
+          html: '<b>Nombre de solucions: ' + (N.tipo === 'infinitas' ? 'infinites' : n) + '</b><br>' +
             'Cada punt de tall de la figura és un parell ' + K('(x, y)') + ' que compleix les dues equacions alhora.'
         }]);
 
@@ -838,11 +844,13 @@
         h += S.kvs([
           'Corba 1: ' + nombreCurva(c1),
           'Corba 2: ' + nombreCurva(c2),
-          'Solucions: ' + (N.tipo === 'infinitas' ? 'infinitas' : n)
+          'Solucions: ' + (N.tipo === 'infinitas' ? 'infinites' : n)
         ]);
-        h += nota('Prova a moure la recta canviant el seu terme independent (p. ex. <code>y=2x+2</code> ' +
-          '→ <code>y=2x-3</code>) i observa com les dues corts s\'acosten, s\'ajunten en un només (tangència) ' +
-          'i acaben desapareixent.');
+        if (c1.tipo === 'recta' || c2.tipo === 'recta') {
+          h += nota('Prova a moure la recta canviant el seu terme independent (p. ex. <code>y=2x+2</code> ' +
+            '→ <code>y=2x-3</code>) i observa com els dos talls s\'acosten, s\'ajunten en un de sol (tangència) ' +
+            'i acaben desapareixent.');
+        }
         return h;
       }, AYUDA_CURVA));
   };
@@ -865,9 +873,9 @@
      ================================================================== */
   var RESTRICCIONES = [
     { value: 'no', label: 'Cap: valen totes les solucions' },
-    { value: 'pos', label: 'x > 0 e y > 0 (mesures, preus, quantitats)' },
+    { value: 'pos', label: 'x > 0 i y > 0 (mesures, preus, quantitats)' },
     { value: 'nneg', label: 'x ≥ 0 e y ≥ 0 (no negatives)' },
-    { value: 'ent', label: 'x e i senceres (nombre d\'objectes)' }
+    { value: 'ent', label: 'x i y enteres (nombre d\'objectes)' }
   ];
   function descarta(s, modo) {
     var ex = 1e-9;
@@ -886,9 +894,10 @@
   R.noLinealPaso = function (node) {
     return S.shell(node, 'Resolució de sistemes no lineals',
       'Escriu les dues equacions com en el quadern: <code>y=x^2-1</code>, <code>x^2+y^2=25</code>, ' +
-      '<code>xy=6</code>, <code>2x-y=1</code>. L\'applet aplica el <b>mètode de reemplaçament</b>: Desplaça una ' +
+      '<code>xy=6</code>, <code>2x-y=1</code>. L\'applet aplica el <b>mètode de substitució</b>: aïlla una ' +
       'incògnita en l\'equació més senzilla, la porta a l\'altra, resol l\'equació d\'una sola incògnita ' +
-      'que queda i recupera l\'altra coordenada. Després <b>comprova</b> cada parell en les dues equacions ' +
+      'que queda i recupera l\'altra coordenada. Si totes dues són de segon grau i es pot eliminar un ' +
+      'quadrat restant-les, aplica la reducció. Després <b>comprova</b> cada parell en les dues equacions ' +
       'inicials i, si tries una restricció de context, <b>descarta</b> les solucions que no tenen sentit ' +
       '(una longitud negativa, un nombre d\'objectes fraccionari...).',
       [
@@ -923,6 +932,16 @@
             i === N.pasos.length - 1 ? 'ap-paso-clave' : '');
         });
 
+        if (N.tipo === 'infinitas') {
+          h += cajas([{
+            clase: 'eq-ok',
+            html: '<b>El sistema té infinites solucions</b><br>' +
+              'Les dues equacions descriuen la mateixa corba: tots els seus punts compleixen totes dues.'
+          }]);
+          if (v.verFig) h += figuraNoLineal(N, {});
+          return h;
+        }
+
         if (!N.soluciones.length) {
           h += cajas([{
             clase: 'eq-ko',
@@ -936,7 +955,7 @@
 
         /* --- comprobación de cada par --- */
         h += sub('Comprovació de les solucions');
-        h += nota('Comprova és obligatori: quan s\'eleva al quadrat o en substituir poden aparèixer parells que ' +
+        h += nota('Comprovar és obligatori: en elevar al quadrat o en substituir poden aparèixer parells que ' +
           'no compleixen les equacions de partida.');
         var filasC = N.soluciones.map(function (s, i) {
           var celdas = ['$P_{' + (i + 1) + '} = ' + s.tex + '$'];
@@ -951,7 +970,7 @@
               ok = Math.abs(rn) < 1e-7;
               detalle = ok ? 'es compleix (comprovació decimal)' : 'da ' + S.nc(rn, 4) + ' en comptes de 0';
             }
-            celdas.push(S.badge(ok ? 'correcta' : 'falla', ok ? 'si' : 'no') + ' ' + detalle);
+            celdas.push(S.badge(ok ? 'correcte' : 'falla', ok ? 'si' : 'no') + ' ' + detalle);
           });
           return celdas;
         });
@@ -967,8 +986,8 @@
         });
         h += sub('Solucions vàlides en el context');
         if (modo === 'no') {
-          h += aviso('No heu posat cap restricció: <b>les ' + N.soluciones.length + ' solucions són ' +
-            'vàlides</b> com a parells de números. Trieu una restricció al desplegable per a veure com es ' +
+          h += aviso('No has posat cap restricció: <b>les ' + N.soluciones.length + ' solucions són ' +
+            'vàlides</b> com a parells de nombres. Tria una restricció al desplegable per veure com es ' +
             'descarten les que no encaixarien en un problema real.');
         } else {
           var lista = N.soluciones.map(function (s, i) {
@@ -997,7 +1016,7 @@
         if (v.verFig) {
           h += figuraNoLineal(N, {
             descartadas: descartadas,
-            titulo: 'Corts de les dues corbes' + (modo === 'no' ? '' : ' (buits: solucions descartades)'),
+            titulo: 'Talls de les dues corbes' + (modo === 'no' ? '' : ' (buits: solucions descartades)'),
             cap: 'Els punts massissos són les solucions acceptades; els buits, les que el context obliga a rebutjar.'
           });
         }
@@ -1027,8 +1046,8 @@
   function eligeDe(rnd, lista) { return lista[Math.floor(rnd() * lista.length) % lista.length]; }
 
   var TIPOS_Q = [
-    { value: 'clasifica', label: 'Classifica un sistema 2×2' },
-    { value: 'resolver2', label: 'Resol un 2×2 per reemplaçament o reducció' },
+    { value: 'clasifica', label: 'Classificar un sistema 2×2' },
+    { value: 'resolver2', label: 'Resoldre un 2×2 per substitució o reducció' },
     { value: 'gauss3', label: 'Sistema 3×3 pel mètode de Gauss' },
     { value: 'rango', label: 'Rang d\'una matriu' },
     { value: 'recinto', label: 'Recinte d\'inequacions' },
@@ -1037,8 +1056,18 @@
     { value: 'problema', label: 'Problema contextualitzat' }
   ];
   var CLAVES_Q = TIPOS_Q.map(function (t) { return t.value; });
+  /* Repasos que alternan varios tipos de cuestión */
+  var GRUPOS_Q = [
+    { value: 'lineales', label: 'Repàs de sistemes lineals', tipos: ['clasifica', 'resolver2', 'gauss3'] },
+    { value: 'inecuaciones', label: 'Repàs d\'inequacions', tipos: ['recinto', 'semiplano'] }
+  ];
+  function grupoQ(tipo) {
+    var g = GRUPOS_Q.filter(function (x) { return x.value === tipo; });
+    return g.length ? g[0] : null;
+  }
   function nombreTipo(tipo) {
     if (tipo === 'aleatorio') return 'aleatori (tot el tema)';
+    if (grupoQ(tipo)) return grupoQ(tipo).label;
     var f = TIPOS_Q.filter(function (t) { return t.value === tipo; });
     return f.length ? f[0].label : 'aleatori (tot el tema)';
   }
@@ -1064,13 +1093,17 @@
     var D = S.discute(S.matDe(A), B.map(function (u) { return fr(u); }), ['x', 'y']);
     return {
       tipo: 'clasifica',
-      titulo: 'Classifica un sistema 2×2',
+      titulo: 'Classificar un sistema 2×2',
       enun: 'Classifica aquest sistema com a compatible determinat (<b>SCD</b>), compatible indeterminat ' +
         '(<b>SCI</b>) o incompatible (<b>SI</b>):' + KD(S.sisTex(S.matDe(A), B, ['x', 'y'])),
       pide: 'Escriu SCD, SCI o SI.',
       modo: 'texto',
       clave: D.tipo,
-      alias: { SCD: ['scd', 'compatible determinat', 'determinado'], SCI: ['sci', 'compatible indeterminat', 'indeterminado'], SI: ['si', 'incompatible'] },
+      alias: {
+        SCD: ['scd', 'compatible determinat', 'determinado', 'compatible determinat', 'determinat', 'consistent and determinate', 'consistent determinate', 'determinate', 'independent', 'consistent independent'],
+        SCI: ['sci', 'compatible indeterminat', 'indeterminado', 'compatible indeterminat', 'indeterminat', 'consistent and indeterminate', 'consistent indeterminate', 'indeterminate', 'dependent', 'consistent dependent'],
+        SI: ['si', 'incompatible', 'inconsistent']
+      },
       pista: 'Compara les raons $\\dfrac{a}{a\'}$, $\\dfrac{b}{b\'}$ i $\\dfrac{c}{c\'}$, o calcula el determinant de la matriu de coeficients.',
       explica: function () {
         var hh = S.expr('Sistema', S.sisTex(S.matDe(A), B, ['x', 'y']));
@@ -1089,7 +1122,7 @@
     var a2 = dadoNoCero(rnd, -4, 4), b2 = dadoNoCero(rnd, -4, 4);
     if (a * b2 - a2 * b === 0) { a2 = a + 1; b2 = b + 2; }
     var A = [[a, b], [a2, b2]], B = [a * x + b * y, a2 * x + b2 * y];
-    var metodo = eligeDe(rnd, ['sustitución', 'reducció', 'igualación']);
+    var metodo = eligeDe(rnd, ['substitució', 'reducció', 'igualació']);
     return {
       tipo: 'resolver2',
       titulo: 'Resol un sistema 2×2',
@@ -1097,11 +1130,11 @@
       pide: 'Escriu els dos valors separats per un espai, primer $x$ i després $y$. Exemple: <code>3 -2</code>',
       modo: 'lista',
       valores: [x, y],
-      pista: 'Amb el mètode ' + metodo + ' arribes a una equació amb una sola incògnita; després substitueix per a trobar l\'altra.',
+      pista: 'Amb el mètode de ' + metodo + ' arribes a una equació amb una sola incògnita; després substitueix per a trobar l\'altra.',
       explica: function () {
         var Ma = S.matDe(A), Bf = B.map(function (u) { return fr(u); });
-        var res = metodo === 'sustitución' ? S.sustitucion(Ma, Bf, { despejar: 'x', desde: 0 })
-          : (metodo === 'igualación' ? S.igualacion(Ma, Bf, { despejar: 'y' })
+        var res = metodo === 'substitució' ? S.sustitucion(Ma, Bf, { despejar: 'x', desde: 0 })
+          : (metodo === 'igualació' ? S.igualacion(Ma, Bf, { despejar: 'y' })
             : S.reduccion(Ma, Bf, { eliminar: 'x' }));
         var hh = '';
         res.pasos.forEach(function (p, i) { hh += S.paso(i + 1, p.desc + (p.tex ? KD(p.tex) : '')); });
@@ -1138,11 +1171,11 @@
     return {
       tipo: 'gauss3',
       titulo: 'Sistema 3×3 pel mètode de Gauss',
-      enun: 'Torna pel mètode de Gauss:' + KD(S.sisTex(M, B, ['x', 'y', 'z'])),
+      enun: 'Resol pel mètode de Gauss:' + KD(S.sisTex(M, B, ['x', 'y', 'z'])),
       pide: 'Escriu els tres valors separats per espais, en l\'ordre $x$, $y$, $z$. Exemple: <code>1 -2 3</code>',
       modo: 'lista',
       valores: [x, y, z],
-      pista: 'Escriu la matriu ampliada i feix zeros per sota de la diagonal amb operacions $F_i \\to F_i - k F_j$.',
+      pista: 'Escriu la matriu ampliada i fes zeros per sota de la diagonal amb operacions $F_i \\to F_i - k F_j$.',
       explica: function () {
         var Bf = B.map(function (u) { return fr(u); });
         var res = S.resuelve(M, Bf, ['x', 'y', 'z']);
@@ -1175,7 +1208,7 @@
       tipo: 'rango',
       titulo: 'Rang d\'una matriu',
       enun: 'Calcula el rang d\'aquesta matriu:' + KD(S.matTex(M)),
-      pide: 'Escriu un nombre sencer: 0, 1, 2 o 3.',
+      pide: 'Escriu un nombre enter: 0, 1, 2 o 3.',
       modo: 'lista',
       valores: [rg],
       pista: 'Escalona la matriu per Gauss: el rang és el nombre de files no nul·les que queden (nombre de pivots).',
@@ -1186,7 +1219,7 @@
           hh += S.paso(i + 1, p.desc + (p.op ? ' &nbsp; ' + K(p.op) : '') + KD(S.matTex(p.M)));
         });
         hh += S.paso(G.pasos.length + 1,
-          'Queden <strong>' + rg + '</strong> pivote' + (rg === 1 ? '' : 's') + ', així que ' +
+          'Hi ha <strong>' + rg + '</strong> pivot' + (rg === 1 ? '' : 's') + ', així que ' +
           K('\\operatorname{rg}(A) = ' + rg) + '.', 'ap-paso-clave');
         return hh;
       }
@@ -1201,7 +1234,7 @@
     return {
       tipo: 'recinto',
       titulo: 'Vèrtexs d\'un recinte',
-      enun: 'Quants <b>vèrtices</b> té el recinte definit per aquest sistema d\'inequacions?' +
+      enun: 'Quants <b>vèrtexs</b> té el recinte definit per aquest sistema d\'inequacions?' +
         KD('\\left\\{\\begin{array}{l}' + L.map(function (I) { return S.inecTex(I); }).join(' \\\\ ') + '\\end{array}\\right.'),
       pide: 'Escriu un nombre enter.',
       modo: 'lista',
@@ -1209,16 +1242,16 @@
       pista: 'Els vèrtexs són els talls de dues fronteres que a més compleixen totes les altres condicions. ' +
         'Dibuixa el recinte: en el primer quadrant, amb dues restriccions, sol ser un triangle o un quadrilàter.',
       explica: function () {
-        var hh = S.tabla(['Vértice', 'Coordenades exactes'], V.map(function (p, i) {
+        var hh = S.tabla(['Vèrtex', 'Coordenades exactes'], V.map(function (p, i) {
           return ['$V_{' + (i + 1) + '}$', '$' + p.tex + '$'];
         }), { thPrimera: false });
         hh += S.plano({
           W: 720, H: 520,
-          regiones: [{ inecs: L, color: COL.verde, alfa: 0.22, etiqueta: 'recinto' }],
+          regiones: [{ inecs: L, color: COL.verde, alfa: 0.22, etiqueta: 'recinte' }],
           rectas: L.map(function (I) { return frontera(I, COL.azul); }),
           puntos: V.map(function (p, i) { return { x: p.xv, y: p.yv, etiqueta: 'V' + (i + 1), color: COL.azulOsc }; }),
-          label: 'Recint factible de la qüestió',
-          cap: 'El recinte és un polígon ' + V.length + ' vèrtexs.'
+          label: 'Recinte factible de la qüestió',
+          cap: 'El recinte és un polígon amb ' + V.length + ' vèrtexs.'
         });
         return hh;
       }
@@ -1240,14 +1273,17 @@
       pide: 'Escriu <code>sí</code> o <code>no</code>.',
       modo: 'texto',
       clave: ok ? 'SI' : 'NO',
-      alias: { SI: ['si', 'sí', 'cumple', 'verdadero', 'v'], NO: ['no', 'falso', 'f', 'no compleix'] },
+      alias: {
+        SI: ['si', 'sí', 'cumple', 'verdadero', 'v', 'yes', 'y', 'true', 'compleix', 'cert', 'it does'],
+        NO: ['no', 'falso', 'f', 'no compleix', 'fals', 'false', 'no compleix', 'it does not']
+      },
       pista: 'Substitueix les coordenades del punt en el primer membre i compara amb el segon.',
       explica: function () {
         var val = I.a.por(fr(x0)).mas(I.b.por(fr(y0)));
         var hh = S.paso(1, 'Substituïm el punt en el primer membre.' +
           KD(fTex(I.a) + '\\cdot(' + x0 + ') + ' + fTex(I.b) + '\\cdot(' + y0 + ') = ' + fTex(val)));
-        hh += S.paso(2, 'Comparam: ' + K(fTex(val) + ' ' + RELTEX[I.rel] + ' ' + fTex(I.c)) + ' és ' +
-          (ok ? '<strong>CERT</strong>: el punt sí que compleix la inequació.'
+        hh += S.paso(2, 'Comparem: ' + K(fTex(val) + ' ' + RELTEX[I.rel] + ' ' + fTex(I.c)) + ' és ' +
+          (ok ? '<strong>cert</strong>: el punt sí que compleix la inequació.'
             : '<strong>fals</strong>: el punt no compleix la inequació.'), 'ap-paso-clave');
         hh += S.plano({
           W: 720, H: 520,
@@ -1255,7 +1291,7 @@
           rectas: [frontera(I, COL.azulOsc, S.rectaTex({ a: I.a, b: I.b, c: I.c }))],
           puntos: [{ x: x0, y: y0, etiqueta: 'P(' + x0 + ', ' + y0 + ')', color: ok ? COL.verde : COL.rojo }],
           label: 'Semiplà i punt de prova',
-          cap: 'El punt està ' + (ok ? 'dentro' : 'fuera') + ' de la zona ombrejada.'
+          cap: 'El punt està ' + (ok ? 'dins' : 'fora') + ' de la zona ombrejada.'
         });
         return hh;
       }
@@ -1289,7 +1325,7 @@
       tipo: 'nolineal',
       titulo: 'Sistema no lineal',
       enun: 'Quantes solucions reals té aquest sistema?' + KD(N.sistemaTex),
-      pide: 'Escriu un nombre sencer: 0, 1 o 2.',
+      pide: 'Escriu un nombre enter: 0, 1 o 2.',
       modo: 'lista',
       valores: [N.soluciones.length],
       pista: 'Aïlla una incògnita en l\'equació lineal, substitueix en l\'altra i estudia el signe del ' +
@@ -1313,7 +1349,7 @@
           txt: 'En una excursió al museu entren ' + T + ' persones i es paguen ' + Rr + ' € en total. ' +
             'L\'entrada d\'adult costa ' + pa + ' € i la de nen, ' + pn + ' €. ' +
             'Quants adults i quants nens han entrat?',
-          incog: 'x = número d\'adults, y = número de nens',
+          incog: 'x = nombre d\'adults, y = nombre de nens',
           sisA: [[1, 1], [pa, pn]], sisB: [T, Rr],
           val: [adultos, ninos],
           orden: 'primer els adults i després els nens'
@@ -1323,8 +1359,8 @@
         var gall = dado(rnd, 4, 15), con = dado(rnd, 3, 12);
         return {
           txt: 'En un corral hi ha gallines i conills. Es compten ' + (gall + con) + ' caps i ' +
-            (2 * gall + 4 * con) + ' POTES. Quantes gallines i quants conills hi ha?',
-          incog: 'x = número de gallines, y = número de conills',
+            (2 * gall + 4 * con) + ' potes. Quantes gallines i quants conills hi ha?',
+          incog: 'x = nombre de gallines, y = nombre de conills',
           sisA: [[1, 1], [2, 4]], sisB: [gall + con, 2 * gall + 4 * con],
           val: [gall, con],
           orden: 'primer les gallines i després els conills'
@@ -1334,8 +1370,8 @@
         var a = dado(rnd, 5, 30), b = dado(rnd, 1, 20);
         return {
           txt: 'La suma de dos nombres és ' + (a + b) + ' i la seva diferència és ' + (a - b) + '. ' +
-            'Quins són aquests dos números?',
-          incog: 'x = número major, y = número menor',
+            'Quins són aquests dos nombres?',
+          incog: 'x = nombre més gran, y = nombre més petit',
           sisA: [[1, 1], [1, -1]], sisB: [a + b, a - b],
           val: [a, b],
           orden: 'primer el major i després el menor'
@@ -1368,7 +1404,8 @@
   function generaCuestion(tipo, semilla, indice) {
     var rnd = mulberry32((semilla * 7919 + indice * 104729) | 0);
     var t = tipo;
-    if (t === 'aleatorio') t = CLAVES_Q[Math.floor(rnd() * CLAVES_Q.length) % CLAVES_Q.length];
+    var lista = t === 'aleatorio' ? CLAVES_Q : (grupoQ(t) ? grupoQ(t).tipos : null);
+    if (lista) t = lista[Math.floor(rnd() * lista.length) % lista.length];
     var Q;
     switch (t) {
       case 'clasifica': Q = qClasifica(rnd); break;
@@ -1400,7 +1437,11 @@
       }
       return { ok: clave === Q.clave, leido: clave };
     }
-    var trozos = s.split(/[\s;]+/).filter(function (u) { return u !== ''; });
+    /* Se aceptan «3 -2», «3; -2», «3, -2» y el par entre paréntesis «(3,-2)» */
+    var trozos = s.replace(/^\((.*)\)$/, '$1').split(/\s*;\s*|,\s+|\s+/).filter(function (u) { return u !== ''; });
+    if (trozos.length === 1 && Q.valores.length > 1 && trozos[0].indexOf(',') >= 0) {
+      trozos = trozos[0].split(',').filter(function (u) { return u !== ''; });
+    }
     var nums;
     try {
       nums = trozos.map(function (u) { return num(S.fracDe(u)); });
@@ -1410,7 +1451,7 @@
     if (nums.length !== Q.valores.length) {
       return {
         ok: false, leido: nums.map(function (u) { return S.nc(u, 4); }).join(', '),
-        msg: 'Has escrit ' + nums.length + ' valor' + (nums.length === 1 ? '' : 'es') + ' i fan falta ' +
+        msg: 'Has escrit ' + nums.length + (nums.length === 1 ? ' valor' : ' valors') + ' i fan falta ' +
           Q.valores.length + '. ' + Q.pide
       };
     }
@@ -1432,25 +1473,25 @@
     }
 
     return S.shell(node, 'Autoavaluació del tema',
-      'Un generador de qüestions <b>tot el tema</b>: classifica un sistema, resoleu un 2×2, Gauss 3×3, ' +
+      'Un generador de qüestions de <b>tot el tema</b>: classificar un sistema, resoldre un 2×2, Gauss 3×3, ' +
       'rang d\'una matriu, recintes d\'inequacions, semiplans, sistemes no lineals i problemes ' +
       'contextualitzats. La <b>llavor</b> fixa les qüestions: amb la mateixa llavor i el mateix nombre de ' +
       'qüestió sempre surt el mateix, així que tota la classe pot treballar amb la llavor que digui el ' +
-      'professor. Escriu la resposta a la casella (els números, separats per espais; les classificacions, ' +
+      'professor. Escriu la resposta a la casella (els nombres, separats per espais; les classificacions, ' +
       'com <code>SCD</code>, <code>SCI</code> o <code>SI</code>) i es corregeix a l\'instant. ' +
-      'Fes clic a <b>Següent qüestió</b> per a avançar i <b>Visualitza la solució</b> només després d\'intentar-ho.',
+      'Fes clic a <b>Següent qüestió</b> per avançar i <b>Mostra la solució</b> només després d\'intentar-ho.',
       [
         {
           id: 'tipo', label: 'Tipus de qüestió', type: 'select', value: 'aleatorio',
-          options: [{ value: 'aleatorio', label: 'Aleatori (tot el tema)' }].concat(TIPOS_Q)
+          options: [{ value: 'aleatorio', label: 'Aleatori (tot el tema)' }].concat(TIPOS_Q, GRUPOS_Q)
         },
         { id: 'semilla', label: 'Llavor', type: 'number', value: 2026, min: 1, max: 9999, step: 1 },
-        { id: 'resp', label: 'La vostra resposta', type: 'text', value: '', place: 'escriu aquí', ancho: '11rem' },
+        { id: 'resp', label: 'La teva resposta', type: 'text', value: '', place: 'escriu aquí', ancho: '11rem' },
         {
           id: 'bSig', type: 'button', label: 'Següent qüestió',
           click: function (c) { indice++; reinicia(c); }
         },
-        { id: 'bVer', type: 'button', label: 'Visualitza la solució', click: function () { verSol = true; } },
+        { id: 'bVer', type: 'button', label: 'Mostra la solució', click: function () { verSol = true; } },
         {
           type: 'presets', list: [
             {
@@ -1467,14 +1508,14 @@
             },
             {
               label: 'Repàs de sistemes lineals', title: 'Només classificació, 2×2 i Gauss',
-              apply: function (c) { c.tipo.value = 'resolver2'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'lineales'; indice = 1; reinicia(c); }
             },
             {
               label: 'Repàs d\'inequacions', title: 'Només recintes i semiplans',
-              apply: function (c) { c.tipo.value = 'recinto'; indice = 1; reinicia(c); }
+              apply: function (c) { c.tipo.value = 'inecuaciones'; indice = 1; reinicia(c); }
             },
             {
-              label: 'Repàs de no lineals', title: 'Només sistemes no lineals',
+              label: 'Repàs de sistemes no lineals', title: 'Només sistemes no lineals',
               apply: function (c) { c.tipo.value = 'nolineal'; indice = 1; reinicia(c); }
             }
           ]
@@ -1486,7 +1527,7 @@
         var Q = generaCuestion(tipo, semilla, indice);
 
         var h = '<div class="ap-enun"><b>Qüestió ' + indice + ' · ' + S.esc(Q.titulo) + '</b>' +
-          '<div class="sysc-semilla">semilla ' + semilla + ' · qüestió ' + indice +
+          '<div class="sysc-semilla">llavor ' + semilla + ' · qüestió ' + indice +
           ' &nbsp;·&nbsp; identificador ' + S.esc(Q.clavePregunta) + '</div>' +
           Q.enun + '</div>';
         h += aviso('<b>Què es demana:</b> ' + Q.pide);
@@ -1519,15 +1560,15 @@
         var pct = claves.length ? Math.round(100 * aciertos / claves.length) : 0;
         h += S.resultado(aciertos + ' / ' + claves.length, 'qüestions encertades');
         h += S.kvs([
-          'Llavors: ' + semilla,
+          'Llavor: ' + semilla,
           'Qüestió: ' + indice,
           'Tipus: ' + nombreTipo(tipo),
           'Contestades: ' + claves.length,
           'Encerts: ' + aciertos,
           'Percentatge: ' + pct + ' %'
         ]);
-        h += nota('El marcador compta cada qüestió una sola vegada: si corregiu la resposta, es desa ' +
-          'últim resultat. Canvia la llavor per practicar amb una tanda completament nova.');
+        h += nota('El marcador compta cada qüestió una sola vegada: si corregeixes la resposta, es desa ' +
+          'l\'últim resultat. Canvia la llavor per practicar amb una tanda completament nova.');
         return h;
       }, 'Escriu la resposta tal com es demana a dalt: els nombres separats per espais (<code>3 -2</code>) ' +
         'o la classificació en lletres (<code>SCD</code>).'));
@@ -1558,7 +1599,7 @@
       },
       { g: 'Càrrega', n: 'Mòdul C (apartats 4.12 a 4.14)', esperado: 'S.extraC = true', v: S.extraC === true },
       {
-        g: 'Lectura', n: 'Lectura d\'una equació', esperado: '2x-3y=5 → coeficientes 2 y −3',
+        g: 'Lectura', n: 'Lectura d\'una equació', esperado: '2x-3y=5 → coeficients 2 i −3',
         v: ok(function () {
           var E = S.parseEcu('2x-3y=5', ['x', 'y']);
           return E.coef[0].val() === 2 && E.coef[1].val() === -3 && E.b.val() === 5;
@@ -1611,7 +1652,7 @@
         v: ok(function () { return S.det(S.matDe([[1, 2, 3], [0, 1, 4], [5, 6, 0]])).val() === 1; })
       },
       {
-        g: 'Àlgebra', n: 'Rang d\'una matriu amb files proporcionals', esperado: 'rango 1',
+        g: 'Àlgebra', n: 'Rang d\'una matriu amb files proporcionals', esperado: 'rang 1',
         v: ok(function () { return S.rango(S.matDe([[1, 2, 3], [2, 4, 6], [-1, -2, -3]])) === 1; })
       },
       {
@@ -1622,7 +1663,7 @@
         })
       },
       {
-        g: 'Geometria', n: 'Tall de dues rectes', esperado: 'punto (2, 1)',
+        g: 'Geometria', n: 'Tall de dues rectes', esperado: 'punt (2, 1)',
         v: ok(function () {
           var c = S.corte({ a: 1, b: 1, c: 3 }, { a: 2, b: -1, c: 3 });
           return c.tipo === 'punto' && c.x.val() === 2 && c.y.val() === 1;
@@ -1640,7 +1681,7 @@
         })
       },
       {
-        g: 'Geometria', n: 'Recint acotat i no acotat', esperado: 'true i false',
+        g: 'Geometria', n: 'Recinte fitat i no fitat', esperado: 'true i false',
         v: ok(function () {
           return S.recintoAcotado(S.parseInecs('x>=0\ny>=0\nx+y<=6')) === true &&
             S.recintoAcotado(S.parseInecs('x>=0\ny>=0\nx+y>=4')) === false;
@@ -1654,7 +1695,7 @@
         })
       },
       {
-        g: 'Geometria', n: 'Punt dins d\'un semiplà', esperado: '(0,0) cumple 2x−3y≤6',
+        g: 'Geometria', n: 'Punt dins d\'un semiplà', esperado: '(0,0) compleix 2x−3y≤6',
         v: ok(function () { return S.cumple(S.parseInec('2x-3y<=6'), 0, 0) === true; })
       },
       {
@@ -1665,7 +1706,7 @@
         })
       },
       {
-        g: 'No lineals', n: 'Recta i paràbola', esperado: '2 soluciones',
+        g: 'No lineals', n: 'Recta i paràbola', esperado: '2 solucions',
         v: ok(function () { return S.noLineal('y=x^2-1', 'y=2x+2').soluciones.length === 2; })
       },
       {
@@ -1673,11 +1714,11 @@
         v: ok(function () { return S.noLineal('y=x^2', 'y=2x-1').soluciones.length === 1; })
       },
       {
-        g: 'No lineals', n: 'Sistema sense solució real', esperado: '0 soluciones',
+        g: 'No lineals', n: 'Sistema sense solució real', esperado: '0 solucions',
         v: ok(function () { return S.noLineal('y=x^2+2', 'y=x-1').soluciones.length === 0; })
       },
       {
-        g: 'No lineals', n: 'Hipèrbola xy = 6 amb una recta', esperado: '2 soluciones',
+        g: 'No lineals', n: 'Hipèrbola xy = 6 amb una recta', esperado: '2 solucions',
         v: ok(function () { return S.noLineal('xy=6', 'x+y=5').soluciones.length === 2; })
       },
       {
@@ -1696,7 +1737,7 @@
       },
       {
         g: 'Applets', n: 'Els set applets del mòdul C estan registrats',
-        esperado: 'semiplà, recinte, optimitza, noLinealGraf, noLinealPaso, autoevaluacion, diagnostico',
+        esperado: 'semiplano, recinto, optimiza, noLinealGraf, noLinealPaso, autoevaluacion, diagnostico',
         v: ['semiplano', 'recinto', 'optimiza', 'noLinealGraf', 'noLinealPaso', 'autoevaluacion', 'diagnostico']
           .every(function (k) { return typeof R[k] === 'function'; })
       },
@@ -1714,7 +1755,7 @@
   R.diagnostico = function (node) {
     return S.shell(node, 'Diagnòstic del motor',
       'Aquesta fitxa comprova que el tema ha carregat bé i que el motor de càlcul respon. La primera part ' +
-      'diu quins arxius s\'han carregat (nucli, capa d\'àlgebra lineal i mòduls A, B i C de miniaplicacions). ' +
+      'diu quins arxius s\'han carregat (nucli, capa d\'àlgebra lineal i mòduls A, B i C d\'applets). ' +
       'La segona executa comprovacions internes: lectura d\'equacions i inequacions, Gauss, rangs, ' +
       'determinants, vèrtexs de recintes, optimització i sistemes no lineals. ' +
       'Si alguna fila surt en vermell, reviseu l\'ordre dels <code>&lt;script&gt;</code> a ' +
@@ -1722,12 +1763,12 @@
       '<code>sys-applets-lin.js</code> i finalment els mòduls.',
       [
         { id: 'soloFallos', label: 'Mostra només el que falla', type: 'check', value: false },
-        { id: 'verAvisos', label: 'Visualitza els avisos registrats', type: 'check', value: true },
+        { id: 'verAvisos', label: 'Mostra els avisos registrats', type: 'check', value: true },
         {
           type: 'presets', list: [
             { label: 'Repeteix les comprovacions', title: 'Torna a executar tota la bateria', apply: function () {} },
             {
-              label: 'Visualitza-ho tot', title: 'Mostra també les comprovacions correctes',
+              label: 'Mostra-ho tot', title: 'Mostra també les comprovacions correctes',
               apply: function (c) { c.soloFallos.checked = false; c.verAvisos.checked = true; }
             }
           ]
@@ -1746,10 +1787,8 @@
           clase: mal === 0 ? 'eq-ok' : 'eq-ko',
           html: mal === 0
             ? '<b>Tot correcte</b><br>El nucli, la capa d\'àlgebra lineal i els applets responen com s\'espera.' +
-              (ausentes ? '<br><span class="ap-nota">Hi ha ' + ausentes + ' element' + (ausentes === 1 ? '' : 's') +
-                ' opcional' + (ausentes === 1 ? '' : 'es') + ' sense carregar (fila' + (ausentes === 1 ? '' : 's') +
-                ' marcada' + (ausentes === 1 ? '' : 's') + ' com <em>opcional</em>): no afecta als càlculs ' +
-                'd\'aquesta pàgina.</span>' : '')
+              (ausentes ? '<br><span class=\"ap-nota\">Hi ha ' + ausentes + (ausentes === 1 ? ' element opcional sense carregar (fila marcada' : ' elements opcionals sense carregar (files marcades') +
+                ' com a <em>opcional' + (ausentes === 1 ? '' : 's') + '</em>): no afecta els càlculs d\'aquesta pàgina.</span>' : '')
             : '<b>Hi ha ' + mal + (mal === 1 ? ' comprovació que no passa' : ' comprovacions que no passen') + '</b><br>' +
               'Les files en vermell de la taula indiquen quina part del motor no està disponible. ' +
               'El més habitual és que falti un fitxer o que l\'ordre de càrrega no sigui el correcte.'
@@ -1760,7 +1799,7 @@
         grupos.forEach(function (g) {
           var filas = P.filter(function (p) { return p.g === g && (!v.soloFallos || !p.v); })
             .map(function (p) {
-              var estado = p.v ? S.badge('correcto', 'si')
+              var estado = p.v ? S.badge('correcte', 'si')
                 : (p.opc ? S.badge('opcional: no carregat', 'info') : S.badge('falla', 'no'));
               return {
                 clase: p.v ? '' : (p.opc ? '' : 'ap-card-ko'),
@@ -1777,12 +1816,12 @@
         });
 
         h += S.kvs([
-          'Nucli: ' + (S.shell ? 'cargado' : 'ausente'),
+          'Nucli: ' + (S.shell ? 'carregat' : 'absent'),
           'Capa lineal: ' + (S.lineal === true ? 'cargada' : 'ausente'),
-          'Mòdul A: ' + (S.extraA === true ? 'cargado' : 'ausente'),
-          'Mòdul B: ' + (S.extraB === true ? 'cargado' : 'ausente'),
-          'Mòdul C: ' + (S.extraC === true ? 'cargado' : 'ausente'),
-          'Comprovacions essencials: ' + bien + ' correctas, ' + mal + ' amb fallada',
+          'Mòdul A: ' + (S.extraA === true ? 'carregat' : 'absent'),
+          'Mòdul B: ' + (S.extraB === true ? 'carregat' : 'absent'),
+          'Mòdul C: ' + (S.extraC === true ? 'carregat' : 'absent'),
+          'Comprovacions essencials: ' + bien + ' correctes, ' + mal + ' amb fallada',
           'Elements opcionals sense carregar: ' + ausentes
         ]);
 
@@ -1800,7 +1839,7 @@
           }
         }
         return h;
-      }, 'Si aquesta fitxa no es dibuixa, el problema està en el propi nucli: revisa la consola del navegador.'));
+      }, 'Si aquesta fitxa no es dibuixa, el problema és al mateix nucli: revisa la consola del navegador.'));
   };
 
   /* ==================================================================

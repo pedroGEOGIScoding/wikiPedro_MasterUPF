@@ -666,7 +666,7 @@
         return { a: a, b: p[0].opuesto(), tex: ft(a) + 'x = ' + ft(p[0]) };
       },
       interp: function (x, p) {
-        return 'El precio original era ' + K(ft(x) + '\\;\\text{€}') + ' (aproximadamente ' + nc(fv(x), 2) + ' €). ' +
+        return 'El precio original era ' + K(ft(x)) + ' € (aproximadamente ' + nc(fv(x), 2) + ' €). ' +
           'El descuento fue de ' + nc(fv(x) - fv(p[0]), 2) + ' €.';
       }
     },
@@ -687,7 +687,7 @@
       },
       interp: function (x, p) {
         var horas = fv(x);
-        return 'Se encuentran a las ' + K(ft(x)) + ' horas, es decir, ' + nc(horas, 3) + ' h = ' +
+        return 'Se encuentran al cabo de ' + K(ft(x)) + ' horas, es decir, ' + nc(horas, 3) + ' h = ' +
           nc(Math.round(horas * 60), 0) + ' minutos. El primer coche habrá recorrido ' + nc(horas * fv(p[1]), 2) + ' km.';
       }
     },
@@ -913,26 +913,34 @@
         var h2 = Bc.entre(FR(2));                    /* b / (2a) */
         var k = h2.por(h2).menos(Cc);                /* (b/2a)² − c/a = Δ/(4a²) */
         var Q = S.solCuadratica(a, b, c);
+        /* sumas sin términos nulos ni coeficientes 1 */
+        var X2 = 'x^{2}';
+        function ter(c, x) {
+          if (esCero(c)) return '';
+          return ' + ' + (x && ft(c) === '1' ? '' : (x && ft(c) === '-1' ? '-' : ft(c))) + x;
+        }
+        function xmas(h0) { return esCero(h0) ? 'x' : 'x + ' + ft(h0); }
         var h = S.expr('Ecuación', T(pol) + ' = 0');
         var filas = [
-          fila('Divido todo entre a para que el cuadrado quede solo', 'x^{2} + ' + ft(Bc) + 'x + ' + ft(Cc) + ' = 0', 'eq-clave'),
-          fila('Paso el término independiente al otro miembro', 'x^{2} + ' + ft(Bc) + 'x = ' + ft(Cc.opuesto())),
-          fila('Sumo a los dos miembros el cuadrado de la mitad del coeficiente de x', 'x^{2} + ' + ft(Bc) + 'x + ' + ft(h2.por(h2)) + ' = ' + ft(Cc.opuesto()) + ' + ' + ft(h2.por(h2))),
+          fila('Divido todo entre a para que el cuadrado quede solo', X2 + ter(Bc, 'x') + ter(Cc, '') + ' = 0', 'eq-clave'),
+          fila('Paso el término independiente al otro miembro', X2 + ter(Bc, 'x') + ' = ' + ft(Cc.opuesto())),
+          fila('Sumo a los dos miembros el cuadrado de la mitad del coeficiente de x', X2 + ter(Bc, 'x') + ter(h2.por(h2), '') + ' = ' + ft(Cc.opuesto()) + ter(h2.por(h2), '')),
           fila('El primer miembro ya es un cuadrado perfecto', '\\left(x + ' + ft(h2) + '\\right)^{2} = ' + ft(k), 'eq-clave')
         ];
+        if (esCero(h2)) filas.splice(2, 2, fila('No hay término en x: el primer miembro ya es un cuadrado', X2 + ' = ' + ft(k), 'eq-clave'));
         if (fv(k) > 0) {
           var rz = raizNTex(new S.Irr(Number(k.n), 0, 1, Number(k.d)), 2);
-          filas.push(fila('Raíz cuadrada con los dos signos', 'x + ' + ft(h2) + ' = \\pm ' + rz.tex));
-          filas.push(fila('Despejo la x', 'x = ' + ft(h2.opuesto()) + ' \\pm ' + rz.tex, 'eq-bien'));
+          filas.push(fila('Raíz cuadrada con los dos signos', xmas(h2) + ' = \\pm ' + rz.tex, esCero(h2) ? 'eq-bien' : undefined));
+          if (!esCero(h2)) filas.push(fila('Despejo la x', 'x = ' + ft(h2.opuesto()) + ' \\pm ' + rz.tex, 'eq-bien'));
         } else if (fv(k) === 0) {
-          filas.push(fila('El cuadrado vale 0: una sola posibilidad', 'x + ' + ft(h2) + ' = 0'));
+          filas.push(fila('El cuadrado vale 0: una sola posibilidad', xmas(h2) + ' = 0'));
           filas.push(fila('Solución doble', 'x = ' + ft(h2.opuesto()), 'eq-bien'));
         } else {
           filas.push(fila('Ningún cuadrado real es negativo', '\\varnothing', 'eq-mal'));
         }
         h += cad(filas);
         h += S.expr('Soluciones', Q.tipo === 'ninguna' ? '\\varnothing' : S.raicesTex(Q));
-        h += S.expr('Forma canónica de la parábola', 'y = ' + ft(a) + '\\left(x + ' + ft(h2) + '\\right)^{2} + ' + ft(a.por(k).opuesto()));
+        h += S.expr('Forma canónica de la parábola', 'y = ' + (ft(a) === '1' ? '' : (ft(a) === '-1' ? '-' : ft(a))) + (esCero(h2) ? 'x^{2}' : '\\left(x + ' + ft(h2) + '\\right)^{2}') + ter(a.por(k).opuesto(), ''));
         h += nota('El número que has sumado a los dos miembros es el cuadrado de la mitad del coeficiente de ' + K('x') +
           '. Ese es todo el truco de «completar el cuadrado», y de ahí sale también la forma canónica, que enseña el vértice a simple vista.');
         if (v.gen === true || v.gen === 'true') {
@@ -1024,7 +1032,7 @@
     S.shell(node, 'Los coeficientes a, b y c en la parábola',
       'Mueve los tres deslizadores y observa qué cambia en la gráfica de <code>y = ax² + bx + c</code>: ' +
       '<code>a</code> abre o cierra la parábola y decide si mira hacia arriba o hacia abajo, <code>c</code> es la altura del ' +
-      'corte con el eje OY, y <code>b</code> desplaza el vértice en diagonal. Marca la casilla para ver también la tabla de ' +
+      'corte con el eje OY, y <code>b</code> desplaza el vértice en horizontal y en vertical a la vez. Marca la casilla para ver también la tabla de ' +
       'elementos característicos.',
       [
         { id: 'a', label: 'a', type: 'range', min: -3, max: 3, step: 0.5, value: 1 },
@@ -1207,7 +1215,7 @@
       ],
       guarda(function (v) {
         var a = fr(v.a, 'El coeficiente a'), b = fr(v.b, 'El coeficiente b'), c = fr(v.c, 'El coeficiente c');
-        if (esCero(a)) throw Error('Con a = 0 la ecuación no es bicuadrada: se queda en una ecuación de segundo grado en x².');
+        if (esCero(a)) throw Error('Con a = 0 la ecuación no es bicuadrada: se queda en una ecuación de segundo grado en x.');
         var cero = FR(0);
         var pol4 = S.pDe([c, cero, b, cero, a]);
         var polT = S.pDe([c, b, a]);
@@ -1216,8 +1224,9 @@
         var h = S.expr('Ecuación de partida', T(pol4) + ' = 0');
         h += cad([
           fila('Cambio de variable', 'x^{2} = t \\quad\\Longrightarrow\\quad x^{4} = \\left(x^{2}\\right)^{2} = t^{2}', 'eq-clave'),
-          fila('Ecuación en t', T(polT) + ' = 0'),
-          fila('Discriminante', '\\Delta = ' + ft(b) + '^{2} - 4\\cdot' + ft(a) + '\\cdot' + ft(c) + ' = ' + ft(disc))
+          fila('Ecuación en t', T(polT, 't') + ' = 0'),
+          fila('Discriminante', '\\Delta = ' + [b, a, c].map(function (f) { return fv(f) < 0 ? '\\left(' + ft(f) + '\\right)' : ft(f); })
+            .reduce(function (acc, t, i) { return acc + (i === 0 ? t + '^{2} - 4' : '') + (i > 0 ? '\\cdot' + t : ''); }, '') + ' = ' + ft(disc))
         ]);
 
         var Q = S.solCuadratica(a, b, c);
@@ -1258,7 +1267,7 @@
         h += S.expr('Conjunto solución',
           sols.length ? 'x \\in \\left\\{' + sols.map(function (s) { return s.tex; }).join(',\\; ') + '\\right\\}' : '\\varnothing');
         if (sols.length) {
-          h += S.kvs(sols.map(function (s) { return K('x \\approx ' + nc(s.val, 4)); }));
+          h += S.kvs(sols.map(function (s) { return K((Math.abs(s.val * 1e4 - Math.round(s.val * 1e4)) < 1e-6 ? 'x = ' : 'x \\approx ') + kf(s.val, 4)); }));
         }
         h += S.badge('la ecuación tiene ' + sols.length + (sols.length === 1 ? ' solución real' : ' soluciones reales'),
           sols.length ? 'si' : 'no');
@@ -1323,7 +1332,7 @@
         h += cad([
           fila('La clave', 'x^{' + (2 * n) + '} = \\left(x^{' + n + '}\\right)^{2}', 'eq-clave'),
           fila('Cambio de variable', 'x^{' + n + '} = t'),
-          fila('Ecuación en t', T(polT) + ' = 0'),
+          fila('Ecuación en t', T(polT, 't') + ' = 0'),
           fila('Discriminante', '\\Delta = ' + ft(disc))
         ]);
         h += cajasDisc(fv(disc) > 0 ? 'dos' : (fv(disc) === 0 ? 'doble' : 'ninguna'));
@@ -1366,7 +1375,7 @@
         sols.sort(function (u, w) { return u.val - w.val; });
         h += S.expr('Conjunto solución',
           sols.length ? 'x \\in \\left\\{' + sols.map(function (s) { return s.tex; }).join(',\\; ') + '\\right\\}' : '\\varnothing');
-        if (sols.length) h += S.kvs(sols.map(function (s) { return K('x \\approx ' + nc(s.val, 4)); }));
+        if (sols.length) h += S.kvs(sols.map(function (s) { return K((Math.abs(s.val * 1e4 - Math.round(s.val * 1e4)) < 1e-6 ? 'x = ' : 'x \\approx ') + kf(s.val, 4)); }));
 
         h += rejilla([
           tarjeta('Si n es par', 'Las potencias ' + K('x^{n}') + ' solo toman valores mayores o iguales que cero. ' +
@@ -1402,6 +1411,30 @@
     { value: 'exp', label: 'Cambio t = kˣ (exponencial)' }
   ];
 
+  /* Raíces reales (aproximadas) de un polinomio, de menor a mayor grado:
+     se separan con las de la derivada y se afinan por bisección. */
+  function raicesNum(c) {
+    while (c.length > 1 && Math.abs(c[c.length - 1]) < 1e-14) c = c.slice(0, -1);
+    var n = c.length - 1, i;
+    if (n < 1) return [];
+    if (n === 1) return [-c[0] / c[1]];
+    var p = function (x) { var v = 0, j; for (j = n; j >= 0; j--) v = v * x + c[j]; return v; };
+    var escala = function (x) { var v = 0, j; for (j = n; j >= 0; j--) v = v * Math.abs(x) + Math.abs(c[j]); return v; };
+    var d = [], R = 0;
+    for (i = 1; i <= n; i++) d.push(i * c[i]);
+    for (i = 0; i < n; i++) R = Math.max(R, Math.abs(c[i] / c[n]));
+    var pts = [-R - 1].concat(raicesNum(d), [R + 1]), xs = [];
+    for (i = 0; i < pts.length; i++) if (Math.abs(p(pts[i])) <= 1e-10 * escala(pts[i])) xs.push(pts[i]);
+    for (i = 0; i + 1 < pts.length; i++) {
+      var a = pts[i], b = pts[i + 1], fa = p(a), m, k;
+      if (fa * p(b) >= 0) continue;
+      for (k = 0; k < 80; k++) { m = (a + b) / 2; if (fa * p(m) <= 0) b = m; else { a = m; fa = p(a); } }
+      xs.push((a + b) / 2);
+    }
+    xs.sort(function (u, v) { return u - v; });
+    return xs.filter(function (x, j) { return j === 0 || x - xs[j - 1] > 1e-6; });
+  }
+
   R.cambioAuxiliar = function (node) {
     S.shell(node, 'Otros cambios de variable',
       'El cambio de variable no es un truco exclusivo de las bicuadradas: siempre que una ecuación tenga la forma ' +
@@ -1431,6 +1464,14 @@
         var tipo = String(v.tipo || 'pol');
         var polT = S.pDe([c, b, a]);
         var Q = S.solCuadratica(a, b, c);
+        function termino(co, fac, primero) {   /* coeficiente·factor con su signo */
+          var valor = fv(co);
+          if (valor === 0) return '';
+          var signo = valor < 0 ? (primero ? '-' : ' - ') : (primero ? '' : ' + ');
+          var abs = valor < 0 ? co.opuesto() : co;
+          var num = fv(abs) === 1 && fac ? '' : ft(abs);
+          return signo + num + (num && /^\d/.test(fac) ? '\\cdot ' : '') + fac;
+        }
         var h = '';
 
         /* ---- enunciado y descripción del cambio ---- */
@@ -1439,22 +1480,22 @@
           G = S.parsePol(String(v.g || 'x'), 'x', 'La expresión g(x)');
           if (S.pGrado(G) < 1) throw Error('La expresión g(x) tiene que depender de x: prueba con x^2-3x o con x-1.');
           var gp = '\\left(' + T(G) + '\\right)';
-          tex0 = ft(a) + gp + '^{2} + \\left(' + ft(b) + '\\right)' + gp + ' + \\left(' + ft(c) + '\\right) = 0';
+          tex0 = termino(a, gp + '^{2}', true) + termino(b, gp) + termino(c, '') + ' = 0';
           texT = 'g(x) = ' + T(G);
         } else if (tipo === 'raiz') {
-          tex0 = ft(a) + 'x + \\left(' + ft(b) + '\\right)\\sqrt{x} + \\left(' + ft(c) + '\\right) = 0';
+          tex0 = termino(a, 'x', true) + termino(b, '\\sqrt{x}') + termino(c, '') + ' = 0';
           texT = '\\sqrt{x}';
         } else {
           var kb = fr(v.k, 'La base k');
           if (!(fv(kb) > 0) || fv(kb) === 1) throw Error('La base de una exponencial tiene que ser un número positivo distinto de 1.');
-          tex0 = ft(a) + ft(kb) + '^{2x} + \\left(' + ft(b) + '\\right)' + ft(kb) + '^{x} + \\left(' + ft(c) + '\\right) = 0';
+          tex0 = termino(a, ft(kb) + '^{2x}', true) + termino(b, ft(kb) + '^{x}') + termino(c, '') + ' = 0';
           texT = ft(kb) + '^{x}';
         }
 
         h += S.expr('Ecuación de partida', tex0);
         h += cad([
           fila('Cambio de variable', 't = ' + texT, 'eq-clave'),
-          fila('Ecuación auxiliar', T(polT) + ' = 0'),
+          fila('Ecuación auxiliar', T(polT, 't') + ' = 0'),
           fila('Soluciones en t', Q.tipo === 'ninguna' ? '\\varnothing' : S.raicesTex(Q).replace(/x_/g, 't_'), 'eq-bien')
         ]);
 
@@ -1465,13 +1506,67 @@
         }
 
         /* ---- deshacer el cambio ---- */
-        var filas = [], sols = [], descartes = 0;
+        var filas = [], sols = [], descartes = 0, aprox = false;
         Q.raices.forEach(function (t, i) {
           var nom = 't_' + (i + 1) + ' = ' + t.tex(), tv = t.val();
           if (tipo === 'pol') {
             if (!t.esRacional()) {
-              filas.push([K(nom), K(T(G) + ' = ' + t.tex()),
-                'Resuelve esta ecuación con la fórmula general: la raíz es irracional.', S.badge('caso irracional', 'info')]);
+              var gr = S.pGrado(G);
+              var mono = gr > 2;
+              for (var m = 1; m < gr; m++) if (G[m] && G[m].val() !== 0) mono = false;
+              if (mono) {   /* a·x^n + b = t: se despeja con una raíz n-ésima */
+                var al = G[gr], be = G[0].val(), par = gr % 2 === 0;
+                var dentro = be === 0 ? t.tex() : t.tex() + (be > 0 ? ' - ' + ft(G[0]) : ' + ' + ft(G[0].opuesto()));
+                if (al.val() !== 1) dentro = '\\dfrac{' + dentro + '}{' + ft(al) + '}';
+                var w = (tv - be) / al.val(), raizn = '\\sqrt[' + gr + ']{' + dentro + '}';
+                if (par && w < 0) {
+                  filas.push([K(nom), K(T(G) + ' = ' + t.tex()), K('\\varnothing'), S.badge('ninguna solución', 'no')]);
+                  descartes++;
+                  return;
+                }
+                var rv = Math.sign(w) * Math.pow(Math.abs(w), 1 / gr);
+                if (par) sols.push({ tex: '-' + raizn, val: -rv });
+                sols.push({ tex: raizn, val: rv });
+                filas.push([K(nom), K(T(G) + ' = ' + t.tex()),
+                  K('x = ' + (par ? '\\pm' : '') + raizn) + ' ' + K('\\approx ' + (par ? '\\pm ' : '') + S.kf(rv, 4)),
+                  S.badge(par ? '2 soluciones' : 'una solución', 'si')]);
+                return;
+              }
+              if (gr > 2) {
+                aprox = true;
+                var cs = []; for (var j = 0; j <= gr; j++) cs.push(G[j] ? G[j].val() : 0);
+                cs[0] -= tv;
+                var ns = raicesNum(cs);
+                if (!ns.length) {
+                  filas.push([K(nom), K(T(G) + ' = ' + t.tex()), K('\\varnothing'), S.badge('ninguna solución', 'no')]);
+                  descartes++;
+                  return;
+                }
+                ns.forEach(function (x) { sols.push({ tex: S.kf(x, 4), val: x }); });
+                filas.push([K(nom), K(T(G) + ' = ' + t.tex()),
+                  K('x \\approx ' + ns.map(function (x) { return S.kf(x, 4); }).join(',\\; ')) +
+                    '<br><small>Sin fórmula exacta en este curso (grado 3 o más): se resuelve de forma aproximada.</small>',
+                  S.badge(ns.length === 1 ? 'una solución' : ns.length + ' soluciones', 'si')]);
+                return;
+              }
+              /* grado 1 o 2: se resuelve g(x) = t con valores aproximados */
+              var g0 = G[0].val() - tv, g1 = G[1].val(), g2 = gr === 2 ? G[2].val() : 0, xs = [];
+              if (gr === 1) xs = [-g0 / g1];
+              else {
+                var D = g1 * g1 - 4 * g2 * g0;
+                if (D > 1e-12) xs = [(-g1 - Math.sqrt(D)) / (2 * g2), (-g1 + Math.sqrt(D)) / (2 * g2)];
+                else if (D > -1e-12) xs = [-g1 / (2 * g2)];
+              }
+              if (!xs.length) {
+                filas.push([K(nom), K(T(G) + ' = ' + t.tex()), K('\\varnothing'), S.badge('ninguna solución', 'no')]);
+                descartes++;
+                return;
+              }
+              xs.sort(function (p, q) { return p - q; });
+              aprox = true;
+              xs.forEach(function (x) { sols.push({ tex: S.kf(x, 4), val: x }); });
+              filas.push([K(nom), K(T(G) + ' = ' + t.tex()), K('x \\approx ' + xs.map(function (x) { return S.kf(x, 4); }).join(',\\; ')),
+                S.badge(xs.length === 1 ? 'una solución' : xs.length + ' soluciones', 'si')]);
               return;
             }
             var ec = S.pResta(G, S.pDe([t.frac()]));
@@ -1514,7 +1609,7 @@
             var xval = Math.log(tv) / Math.log(base);
             sols.push({ tex: xtex, val: xval });
             filas.push([K(nom), K(texT + ' = ' + t.tex()),
-              K('x = ' + xtex) + (e !== null ? '' : ' ' + K('\\approx ' + nc(xval, 4))),
+              K('x = ' + xtex) + (e !== null ? '' : ' ' + K('\\approx ' + kf(xval, 4))),
               S.badge('una solución', 'si')]);
           }
         });
@@ -1522,11 +1617,12 @@
 
         sols = sols.filter(function (s) { return isFinite(s.val); });
         sols.sort(function (u, w) { return u.val - w.val; });
-        h += S.expr('Conjunto solución',
+        h += S.expr(aprox && sols.length ? 'Conjunto solución (valores aproximados)' : 'Conjunto solución',
           sols.length ? 'x \\in \\left\\{' + sols.map(function (s) { return s.tex; }).join(',\\; ') + '\\right\\}' : '\\varnothing');
-        if (sols.length) h += S.kvs(sols.map(function (s) { return K('x \\approx ' + nc(s.val, 4)); }));
+        if (sols.length) h += S.kvs(sols.map(function (s) { return K((Math.abs(s.val * 1e4 - Math.round(s.val * 1e4)) < 1e-6 ? 'x = ' : 'x \\approx ') + kf(s.val, 4)); }));
         if (descartes > 0) {
-          h += S.badge('se han descartado ' + descartes + (descartes === 1 ? ' valor de t' : ' valores de t') + ' por no ser admisibles', 'info');
+          h += S.badge(descartes === 1 ? 'se ha descartado 1 valor de t por no ser admisible' :
+            'se han descartado ' + descartes + ' valores de t por no ser admisibles', 'info');
         }
 
         h += nota('La receta es siempre la misma en tres tiempos: <b>1)</b> reconocer la expresión que se repite elevada al ' +

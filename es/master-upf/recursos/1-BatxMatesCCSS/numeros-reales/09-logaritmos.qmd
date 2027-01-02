@@ -24,7 +24,7 @@ format:
 
 La palabra *logaritmo* viene del griego: une *logos* (relación) y *arithmos* (número). Se refiere a la relación entre dos números que se comparan, uno de ellos tomado como base o referencia.
 
-Piensa en esta pregunta: ¿cuántas veces es más grande un elefante que una pulga? La respuesta «unos cuantos millones» no dice gran cosa; lo que de verdad informa es el **orden de magnitud**. Una elefanta adulta pesa unos $2\,700$ kilogramos, y como pensamos en base 10 podemos decir que el orden de su masa es aproximadamente $3{,}43$, porque $10^{3{,}43} \approx 2\,700$. Ese exponente es su logaritmo decimal.
+Piensa en esta pregunta: ¿cuántas veces es más grande un elefante que una pulga? La respuesta «muchísimo» no dice gran cosa; lo que de verdad informa es el **orden de magnitud**. Una elefanta adulta pesa unos $2\,700$ kilogramos, y como pensamos en base 10 podemos escribir $2\,700 \approx 10^{3{,}43}$: su orden de magnitud es $3$ (miles de kilos). El exponente completo, $3{,}43$, es su logaritmo decimal.
 
 Los logaritmos nacieron en el Renacimiento con una finalidad muy práctica: **convertir multiplicaciones en sumas**. En los cálculos astronómicos había que multiplicar números de más de diez cifras decimales, algo agotador y propenso a errores. Con logaritmos, esa multiplicación se convierte en una suma que se lee en unas tablas. Un matemático escocés, Neper (John Napier), publicó las primeras tablas en el siglo XVII y dio nombre a los logaritmos neperianos.
 
@@ -115,7 +115,7 @@ $$
 ::: {.callout-tip}
 ## Uso de la calculadora
 
-En la calculadora científica solo hay dos teclas: `log` (base 10) y `ln` (base $e$). Para cualquier otra base hace falta la fórmula del cambio de base, que verás más abajo.
+En casi todas las calculadoras científicas hay dos teclas: `log` (base 10) y `ln` (base $e$). Algunas permiten además escribir la base; si la tuya no, hace falta la fórmula del cambio de base, que verás más abajo.
 
 Ten cuidado con dos detalles muy habituales: algunas calculadoras exigen cerrar el paréntesis, y en la mayoría hay que escribir primero la tecla y luego el número. Comprueba siempre con un caso que sepas de memoria: si `log 1000` no te da 3, estás usando mal la tecla.
 :::
@@ -248,7 +248,7 @@ $$
 ::: {.callout-tip}
 ## Consecuencia útil
 
-De la fórmula se deduce $\log_{a} x = \dfrac{1}{\log_{x} a}$: invertir el logaritmo equivale a intercambiar base y argumento. Por ejemplo $\log_{2} 8 = 3$ y $\log_{8} 2 = \dfrac{1}{3}$.
+De la fórmula se deduce $\log_{a} x = \dfrac{1}{\log_{x} a}\ (x \neq 1)$: invertir el logaritmo equivale a intercambiar base y argumento. Por ejemplo $\log_{2} 8 = 3$ y $\log_{8} 2 = \dfrac{1}{3}$.
 :::
 
 ### Applet · Cambio de base {.unnumbered}
@@ -274,7 +274,7 @@ $$
 x\log 2 = \log 50 \Rightarrow x = \dfrac{\log 50}{\log 2} = \dfrac{1{,}69897}{0{,}30103} = 5{,}6438\ldots
 $$
 
-Comprobación: $2^{5{,}6438} = 49{,}999\ldots$
+Comprobación: $2^{5{,}6438} = 49{,}998\ldots$
 
 **Ejemplo resuelto 12.** Si las dos potencias se pueden poner con la misma base, ni hacen falta logaritmos: $3^{x} = 81 = 3^{4} \Rightarrow x = 4$. Merece la pena mirarlo siempre antes de calcular.
 
@@ -283,10 +283,10 @@ Comprobación: $2^{5{,}6438} = 49{,}999\ldots$
 La calculadora da error, pero los logaritmos sí lo resuelven:
 
 $$
-x = 26^{378} \Rightarrow \log x = 378\cdot\log 26 = 378\cdot 1{,}414973 = 534{,}86 ,
+x = 26^{378} \Rightarrow \log x = 378\cdot\log 26 = 378\cdot 1{,}414973 \approx 534{,}86 ,
 $$
 
-luego $x = 10^{534{,}86} = 10^{534}\cdot 10^{0{,}86} = 7{,}24\cdot 10^{534}$.
+luego $x \approx 10^{534{,}86} = 10^{534}\cdot 10^{0{,}86} \approx 7{,}24\cdot 10^{534}$.
 
 ### Applet · Ecuaciones exponenciales resueltas con logaritmos {.unnumbered}
 
@@ -351,16 +351,16 @@ La incógnita interesante suele ser el **tiempo**, y está en el exponente: hace
 Capitalización trimestral significa $n = 4$. Despejando en la fórmula:
 
 $$
-T = \dfrac{\log M - \log C}{\log\left(1+\dfrac{r}{n}\right)} = \dfrac{\log 12\,325 - \log 12\,000}{\log(1+0{,}005)} \approx 5{,}5 \text{ trimestres},
+T = \dfrac{\log M - \log C}{\log\left(1+\dfrac{r}{n}\right)} = \dfrac{\log 12\,325 - \log 12\,000}{\log(1+0{,}005)} \approx 5{,}36 \text{ trimestres},
 $$
 
-es decir, 16 meses y medio.
+es decir, unos 16 meses. Pero los intereses solo se abonan al final de cada trimestre, así que hay que esperar 6 trimestres completos (18 meses); entonces se tienen $12\,000\cdot 1{,}005^{6} \approx 12\,364{,}53$ euros.
 
 ### Escala de Richter
 
 La escala de Richter cuantifica con un solo número la energía que libera un terremoto, y es una escala **logarítmica decimal**. Por cada unidad que sube la magnitud, la amplitud de la onda sísmica se multiplica por 10. Por eso un terremoto de magnitud 4 no libera el doble de energía que uno de magnitud 2, sino unas 1000 veces más.
 
-Si $M$ es la magnitud y $E$ la energía liberada,
+Si $M$ es la magnitud y $E$ la energía liberada (en ergios),
 
 $$
 \log E = 11{,}8 + 1{,}5\,M \quad\Longleftrightarrow\quad E = 10^{\,11{,}8+1{,}5 M} .
@@ -433,9 +433,9 @@ $$
 ::: {.callout-caution}
 ## Pensamiento crítico: los números no engañan, las escalas sí
 
-Cuando una magnitud crece de forma multiplicativa, un gráfico lineal puede resultar engañoso y un gráfico logarítmico lo aclara: en escala logarítmica, un crecimiento exponencial se ve como una **recta**, y la pendiente de esa recta es la tasa de crecimiento.
+Cuando una magnitud crece de forma multiplicativa, un gráfico lineal puede resultar engañoso y un gráfico logarítmico lo aclara: en escala logarítmica, un crecimiento exponencial se ve como una **recta**, y la pendiente de esa recta indica el ritmo de crecimiento.
 
-Ahí está el peligro de las lecturas apresuradas: decir que una magnitud «se reduce a la mitad» suena tranquilizador, pero si el número de casos se ha multiplicado por 27 en tres semanas, el crecimiento sigue siendo exponencial. Antes de aceptar una conclusión, mira la escala del eje vertical y pregúntate si el crecimiento es aditivo o multiplicativo.
+Ahí está el peligro de las lecturas apresuradas: oír que el ritmo de crecimiento «se ha reducido a la mitad» suena tranquilizador, pero si los casos todavía se multiplican por $3$ cada semana, en tres semanas se habrán multiplicado por $27$: el crecimiento sigue siendo exponencial. Antes de aceptar una conclusión, mira la escala del eje vertical y pregúntate si el crecimiento es aditivo o multiplicativo.
 :::
 
 ::: {.callout-note}
@@ -459,8 +459,8 @@ Para practicar este apartado con corrección automática, pistas graduadas, reso
 5. Escribir $(\log x)^{2} = 2\log x$: el exponente debe estar dentro del argumento para poder salir.
 6. Olvidar comprobar el dominio en una ecuación logarítmica y dar por buena una solución falsa.
 7. Pensar que $\log 0{,}5$ no existe porque es negativo: el argumento es positivo, y el logaritmo simplemente vale $-0{,}301\ldots$
-8. Escribir $\log_{2} 8 = 4$ por confundir base y argumento. Comprueba siempre volviendo a la exponencial: $2^{3} = 8$.
-9. En la escala de Richter o en el pH, interpretar linealmente una escala logarítmica: dos unidades de diferencia son un factor 100, no un factor 2.
+8. Escribir $\log_{2} 8 = 4$ dividiendo el argumento entre la base. El logaritmo es el **exponente**: comprueba siempre volviendo a la exponencial, $2^{3} = 8$, luego $\log_{2} 8 = 3$.
+9. En la escala de Richter o en el pH, interpretar linealmente una escala logarítmica: dos unidades de diferencia son un factor 100 (en acidez o en amplitud), no un factor 2.
 10. Aplicar la fórmula del interés compuesto con la tasa en tanto por ciento en lugar de en tanto por uno: el 2 % es $r = 0{,}02$.
 11. Redondear los logaritmos intermedios a dos decimales y arrastrar un error grande al resultado final.
 12. Confundir $\ln$ con $\log$ en la calculadora: dan resultados distintos porque las bases son distintas.
