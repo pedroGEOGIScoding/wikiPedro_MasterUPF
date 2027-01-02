@@ -402,7 +402,7 @@
       '   ·   porcentaje de aciertos: ' + Math.round(100 * aciertos / total) + ' %',
       { size: 20, weight: '600', fill: COL.gris });
     return M.svgWrap(b, W, H, 'Marcador de aciertos y fallos',
-      'El marcador guarda una sola respuesta por cuestión: si la corriges, se queda la última.');
+      'El marcador guarda una sola respuesta por cuestión: la primera que compruebes.');
   }
 
   /* ==================================================================
@@ -1985,17 +1985,19 @@
      ------------------------------------------------------------------ */
   R.autoevaluacion = function (node) {
     var marcador = {};                              /* clavePregunta -> true/false */
-    var verSol = false;
+    var verSol = false, solDe = null, vistas = {};
 
     function limpia(c) {
       verSol = false;
+      solDe = null;
+      if (c) c._corr = null;
       if (c && c.resp) c.resp.value = '';
     }
 
-    return M.shell(node, 'Autoevaluación del tema',
+    var api = M.shell(node, 'Autoevaluación del tema',
       'Cuestiones <b>generadas al azar</b> sobre todo el tema: dimensiones, tipos de matriz, ' +
       'transpuesta, suma y resta, producto, potencias, rango, inversa y ecuaciones matriciales. ' +
-      'Escribe tu respuesta en el campo <b>Tu respuesta</b> y se corrige al instante. Según la ' +
+      'Escribe tu respuesta en el campo <b>Tu respuesta</b> y pulsa <b>Comprobar</b> (o Intro). Según la ' +
       'cuestión hay que escribir un <b>número</b> (vale una fracción: <code>3/4</code>), una ' +
       '<b>matriz por filas</b> (<code>2 1; 1 1</code>, o con fracciones <code>1/2 3; 0 -2</code>), ' +
       'una <b>dimensión</b> (<code>3x2</code>) o simplemente <code>sí</code> / <code>no</code>. ' +
@@ -2012,6 +2014,7 @@
           id: 'resp', label: 'Tu respuesta', type: 'text', value: '', ancho: '18rem',
           place: '3/4   ·   2 1; 1 1   ·   3x2   ·   sí'
         },
+        { id: 'comprobar', label: 'Comprobar', type: 'button', click: function (c) { c._chk = true; } },
         {
           id: 'sig', label: 'Siguiente cuestión', type: 'button',
           click: function (c) { c.n.value = String(Number(c.n.value || 1) + 1); limpia(c); }
@@ -2061,13 +2064,19 @@
           {
             txt: 'Reiniciar el marcador', tip: 'pone los aciertos a cero',
             set: { n: 1 },
-            extra: function (c) { marcador = {}; limpia(c); }
+            extra: function (c) { marcador = {}; vistas = {}; limpia(c); }
           }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var Q = generaCuestion(v.tipo, v.semilla, v.n);
-        var C = corrigeQ(Q, v.resp);
+        if (verSol) { solDe = Q.clavePregunta; verSol = false; }
+        var ver = solDe === Q.clavePregunta;
+        if (ver) vistas[Q.clavePregunta] = true;
+        /* solo se corrige con «Comprobar» o Intro */
+        var texto = String(v.resp === undefined ? '' : v.resp).trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = Q.clavePregunta + '|' + texto; }
+        var C = ctl._corr === Q.clavePregunta + '|' + texto ? corrigeQ(Q, v.resp) : null;
 
         var h = '<div class="ap-enun"><b>Cuestión ' + Q.numero + ' · ' + M.esc(Q.titulo) + '</b>' +
           '<div class="mtxd-ref">semilla ' + Q.semilla + ' · tema: ' + M.esc(nombreQ(Q.tipo)) + '</div>' +
@@ -2075,16 +2084,17 @@
         h += parrafo('<b>Cómo se contesta:</b> ' + Q.pide);
 
         if (!C) {
-          h += aviso('Escribe tu respuesta en el campo <b>Tu respuesta</b> y se corregirá sola. ' +
-            'Si te atascas, pulsa <b>Ver la solución</b> para tener la explicación paso a paso.');
+          h += aviso(texto === ''
+            ? 'Escribe tu respuesta en el campo <b>Tu respuesta</b> y pulsa <b>Comprobar</b> (o Intro). Si te atascas, pulsa <b>Ver la solución</b> para tener la explicación paso a paso.'
+            : 'Pulsa <b>Comprobar</b> (o Intro) para corregir tu respuesta.');
           h += pista(Q.pista);
         } else if (C.error) {
           h += aviso('<b>No he podido leer tu respuesta.</b> ' + M.esc(C.msg));
           h += pista(Q.pista);
         } else {
-          marcador[Q.clavePregunta] = C.ok;
+          if (marcador[Q.clavePregunta] === undefined && !vistas[Q.clavePregunta]) marcador[Q.clavePregunta] = C.ok;
           h += C.ok
-            ? bien('<b>¡Correcto!</b> ' + C.msg)
+            ? bien('<b>Correcto.</b> ' + C.msg)
             : mal('<b>Todavía no.</b> ' + C.msg + ' Vuelve a intentarlo o pulsa <b>Ver la solución</b>.');
           if (C.leido) {
             h += '<div class="mtxd-caja"><span class="mtxd-et">tu respuesta:</span> ' + C.leido + '</div>';
@@ -2092,7 +2102,7 @@
           if (!C.ok) h += pista(Q.pista);
         }
 
-        if (verSol) {
+        if (ver) {
           h += titulo('Solución paso a paso');
           h += Q.explica();
           h += '<div class="mtxd-solucion"><b>Respuesta correcta:</b> <code>' +
@@ -2104,7 +2114,7 @@
         for (i = 0; i < claves.length; i++) if (marcador[claves[i]]) aciertos++;
         var fallos = claves.length - aciertos;
 
-        h += M.resultado(aciertos + ' / ' + claves.length, 'cuestiones acertadas');
+        h += M.resultado(aciertos + ' / ' + claves.length, 'cuestiones acertadas a la primera');
         h += figMarcador(aciertos, fallos);
         h += M.kvs([
           'tema = <b>' + M.esc(nombreQ(Q.tipo)) + '</b>',
@@ -2114,12 +2124,16 @@
           'aciertos = <b>' + aciertos + '</b>',
           'fallos = <b>' + fallos + '</b>'
         ]);
-        h += parrafo('Cada cuestión cuenta una sola vez en el marcador: si la corriges, se guarda tu ' +
-          'último intento. Con la <b>misma semilla</b> salen siempre las mismas cuestiones, así que ' +
-          'puedes repetir la tanda o compartirla con un compañero.');
+        h += parrafo('En el marcador cuenta la primera respuesta que compruebes en cada cuestión (si antes pides la solución, no cuenta). Con la <b>misma semilla</b> salen siempre las mismas cuestiones, así que puedes repetir la tanda o compartirla con un compañero.');
         return h;
       }, 'Escribe la respuesta con el formato que pide la cuestión: un número como <code>3/4</code>, ' +
         'una matriz como <code>2 1; 1 1</code>, una dimensión como <code>3x2</code> o <code>sí</code> / <code>no</code>.'));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

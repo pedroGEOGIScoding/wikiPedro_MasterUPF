@@ -1368,8 +1368,8 @@
             '<strong>matriu nul·la</strong> sense que $A$ ni $B$ ho siguin. En els números això és impossible; ' +
             'en les matrius, no. Ho estudiaràs en l\'applet del producte no commutatiu.');
         }
-        h += parrafo('Fixa\'t a les dimensions: <em>interiors</em> ($' + A.c + '$ y $' + B.f +
-          '$) han de coincidir i desapareixen; les <em>exteriors</em> ($' + A.f + '$ y $' + B.c +
+        h += parrafo('Fixa\'t a les dimensions: <em>interiors</em> ($' + A.c + '$ i $' + B.f +
+          '$) han de coincidir i desapareixen; les <em>exteriors</em> ($' + A.f + '$ i $' + B.c +
           '$) són les del resultat. És la regla que convé dir en veu alta abans de començar a operar.');
         return h;
       }));

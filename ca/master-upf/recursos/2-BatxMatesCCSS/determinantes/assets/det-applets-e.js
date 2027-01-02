@@ -1789,7 +1789,7 @@
           MP = cap().matParamDe(s, letra);
         } catch (e) {
           throw Error(e.message + ' Recorda el format: 1 1 1; 1 ' + letra + ' 1; 1 1 ' + letra +
-            '. Valen ' + letra + '-1, 2' + letra + '+3 y ' + letra + '^2, però no 1/' + letra + '.');
+            '. Valen ' + letra + '-1, 2' + letra + '+3 i ' + letra + '^2, però no 1/' + letra + '.');
         }
         if (MP.f > 5 || MP.c > 6) {
           throw Error('Aquest applet treballa amb matrius de fins a 5 files i 6 columnes, i has escrit una de ' +
@@ -1925,11 +1925,11 @@
      9 · Archivo 13 · discuteParam
      ================================================================== */
   R.discuteParam = function (node) {
-    return S.shell(node, 'Discussió guiada del rang amb paràmetre',
-      'Aquí decideixes tu. Per a la matriu amb paràmetre que apareix a baix cal prendre quatre decisions: ' +
+    var api = S.shell(node, 'Discussió guiada del rang amb paràmetre',
+      'Aquí decideixes tu. Per a la matriu amb paràmetre que apareix a sota cal prendre quatre decisions: ' +
       '<b>quin ordre de menor</b> es mira primer, <b>quin és el rang en el cas general</b>, <b>quins valors ' +
       'crítics</b> surten en resoldre l\'equació, i <b>quin rang</b> queda en cadascun d\'ells. Escriu les teves ' +
-      'respostes i l\'applet valora i corregeix cadascuna per separat. ' + EJ_PAR + ' Els valors crítics s\'' +
+      'respostes, prem <b>Comprova</b> (o Retorn) i l\'applet valora i corregeix cadascuna per separat. ' + EJ_PAR + ' Els valors crítics s\'' +
       'escriuen separats per espais (<code>1 -1</code>, i si no hi ha cap, <code>cap</code>); els ' +
       'rangs, en el mateix ordre (<code>2 1</code>). Si un valor crític és irracional, escriu-lo ' +
       'aproximat amb dos decimals (per exemple, <code>1,41</code>).',
@@ -1943,39 +1943,40 @@
         { id: 'rgen', label: '2) Rang en el cas general', type: 'number', min: 0, max: 6, value: '', ancho: '11rem' },
         { id: 'raices', label: '3) Valors crítics (o «cap»)', type: 'text', value: '', ancho: '11rem' },
         { id: 'rangos', label: '4) Rang en cada valor crític', type: 'text', value: '', ancho: '11rem' },
+        { id: 'comprobar', label: 'Comprova', type: 'button', click: function (c) { c._chk = true; } },
         { id: 'final', label: 'Visualitza la discussió redactada', type: 'check', value: true },
         chips([
           {
             txt: 'Clàssic 3×3 (ben resolt)', tip: 'un valor crític, k = 1',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Clàssic 3×3 (amb un error típic)', tip: 'oblidar recalcular el rang en l\'arrel',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
           },
           {
             txt: 'Ordre 2, dues arrels', tip: 'k² − 1 = 0 → k = 1 i k = −1',
-            set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', orden: 2, rgen: 2, raices: '1 -1', rangos: '1 1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', orden: 2, rgen: 2, raices: '1 -1', rangos: '1 1', final: true }
           },
           {
             txt: 'Error: mirar un menor d\'ordre 1', tip: 'cal començar per l\'ordre més alt',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 1, rgen: 3, raices: '1', rangos: '1', final: false }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 1, rgen: 3, raices: '1', rangos: '1', final: false }
           },
           {
             txt: 'Matriu 3×4 (no quadrada)', tip: 'no hi ha determinant: menors d\'ordre 3',
-            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Sense valors crítics', tip: 'la resposta correcta és «cap»',
-            set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: 'cap', rangos: '', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: 'cap', rangos: '', final: true }
           },
           {
             txt: 'Una altra lletra: m', tip: 'la discussió és idèntica',
-            set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var letra = leeLetra(v.letra);
         var s = String(v.P || '').trim();
         if (s === '') {
@@ -1997,6 +1998,12 @@
         if (sinResponder) {
           return caja('Matriu amb paràmetre, de dimensió ' + MP.f + '×' + MP.c, E.matTex) +
             aviso('Encara no hi ha respostes per corregir. Omple les caselles <b>1, 2 i 3</b> i, si hi ha valors crítics, la <b>4</b> (si no n\'hi ha cap, escriu «cap» a la 3).');
+        }
+        var firma = [v.P, v.letra, v.orden, v.rgen, v.raices, v.rangos].join('|');
+        if (ctl._chk) { ctl._chk = false; ctl._corr = firma; }
+        if (ctl._corr !== firma) {
+          return caja('Matriu amb paràmetre, de dimensió ' + MP.f + '×' + MP.c, E.matTex) +
+            aviso('Prem <b>Comprova</b> (o Retorn) per corregir les respostes.');
         }
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'L\'ordre del menor que mires primer');
@@ -2165,7 +2172,7 @@
         ]);
         h1 += (aciertos === deTotal
           ? bien('Discussió completa i correcta: ' + S.badge('4/4', 'ok') + ' Pots copiar-la tal qual en l\'examen.')
-          : aviso('Corregeix l\'assenyalat: l\'applet torna a corregir cada vegada que canvies una casella.'));
+          : aviso('Corregeix l\'assenyalat i torna a prémer <b>Comprova</b>.'));
 
         h1 += figRecta(E.criticos, E.generico, letra, null);
 
@@ -2221,6 +2228,12 @@
         }
         return h1;
       }));
+    ['orden', 'rgen', 'raices', 'rangos'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

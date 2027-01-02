@@ -389,8 +389,8 @@
     b += M.rect(0, 0, W, H, '#ffffff', '#e3e9ef', { r: 10 });
     b += M.txt(W / 2, 48, 'Self-assessment score', { size: 23, weight: '700', fill: COL.azulOsc });
     var barras = [
-      { x: 200, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'aciertos' },
-      { x: 560, v: fallos, col: COL.rojo, fondo: '#fdecea', et: 'fallos' }
+      { x: 200, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'correct' },
+      { x: 560, v: fallos, col: COL.rojo, fondo: '#fdecea', et: 'wrong' }
     ];
     barras.forEach(function (br) {
       var h = Math.max(8, alto * br.v / total);
@@ -402,7 +402,7 @@
       '   ·   percentage correct: ' + Math.round(100 * aciertos / total) + ' %',
       { size: 20, weight: '600', fill: COL.gris });
     return M.svgWrap(b, W, H, 'Score of right and wrong answers',
-      'The score keeps only one answer per question: if you change it, the last one counts.');
+      'The score keeps only one answer per question: the first one you check.');
   }
 
   /* ==================================================================
@@ -1985,17 +1985,19 @@
      ------------------------------------------------------------------ */
   R.autoevaluacion = function (node) {
     var marcador = {};                              /* clavePregunta -> true/false */
-    var verSol = false;
+    var verSol = false, solDe = null, vistas = {};
 
     function limpia(c) {
       verSol = false;
+      solDe = null;
+      if (c) c._corr = null;
       if (c && c.resp) c.resp.value = '';
     }
 
-    return M.shell(node, 'Topic self-assessment',
+    var api = M.shell(node, 'Topic self-assessment',
       '<b>Randomly generated</b> questions on the whole topic: dimensions, matrix types, ' +
       'transpose, addition and subtraction, product, powers, rank, inverse and matrix equations. ' +
-      'Type your answer in the <b>Your answer</b> box and it is corrected instantly. Depending on ' +
+      'Type your answer in the <b>Your answer</b> box and press <b>Check</b> (or Enter). Depending on ' +
       'the question, you have to type a <b>number</b> (a fraction such as <code>3/4</code> is valid), a ' +
       '<b>matrix by rows</b> (<code>2 1; 1 1</code>, or with fractions <code>1/2 3; 0 -2</code>), ' +
       'a <b>dimension</b> (<code>3x2</code>) or simply <code>yes</code> / <code>no</code>. ' +
@@ -2012,6 +2014,7 @@
           id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '18rem',
           place: '3/4 · 2 1; 1 1 · 3x2 · yes'
         },
+        { id: 'comprobar', label: 'Check', type: 'button', click: function (c) { c._chk = true; } },
         {
           id: 'sig', label: 'Next question', type: 'button',
           click: function (c) { c.n.value = String(Number(c.n.value || 1) + 1); limpia(c); }
@@ -2061,13 +2064,19 @@
           {
             txt: 'Reset the score', tip: 'reset the score to zero',
             set: { n: 1 },
-            extra: function (c) { marcador = {}; limpia(c); }
+            extra: function (c) { marcador = {}; vistas = {}; limpia(c); }
           }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var Q = generaCuestion(v.tipo, v.semilla, v.n);
-        var C = corrigeQ(Q, v.resp);
+        if (verSol) { solDe = Q.clavePregunta; verSol = false; }
+        var ver = solDe === Q.clavePregunta;
+        if (ver) vistas[Q.clavePregunta] = true;
+        /* solo se corrige con «Comprobar» o Intro */
+        var texto = String(v.resp === undefined ? '' : v.resp).trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = Q.clavePregunta + '|' + texto; }
+        var C = ctl._corr === Q.clavePregunta + '|' + texto ? corrigeQ(Q, v.resp) : null;
 
         var h = '<div class="ap-enun"><b>Question ' + Q.numero + ' · ' + M.esc(Q.titulo) + '</b>' +
           '<div class="mtxd-ref">seed ' + Q.semilla + ' · topic: ' + M.esc(nombreQ(Q.tipo)) + '</div>' +
@@ -2075,14 +2084,15 @@
         h += parrafo('<b>How to answer:</b> ' + Q.pide);
 
         if (!C) {
-          h += aviso('Type your answer in the <b>Your answer</b> box and it will be corrected automatically. ' +
-            'If you get stuck, tap <b>See the solution</b> for a step-by-step explanation.');
+          h += aviso(texto === ''
+            ? 'Type your answer in the <b>Your answer</b> box and press <b>Check</b> (or Enter). If you get stuck, tap <b>See the solution</b> for a step-by-step explanation.'
+            : 'Press <b>Check</b> (or Enter) to mark your answer.');
           h += pista(Q.pista);
         } else if (C.error) {
           h += aviso('<b>I could not read your answer.</b> ' + M.esc(C.msg));
           h += pista(Q.pista);
         } else {
-          marcador[Q.clavePregunta] = C.ok;
+          if (marcador[Q.clavePregunta] === undefined && !vistas[Q.clavePregunta]) marcador[Q.clavePregunta] = C.ok;
           h += C.ok
             ? bien('<b>Correct.</b> ' + C.msg)
             : mal('<b>Not yet.</b> ' + C.msg + ' Try again or tap <b>See the solution</b>.');
@@ -2092,7 +2102,7 @@
           if (!C.ok) h += pista(Q.pista);
         }
 
-        if (verSol) {
+        if (ver) {
           h += titulo('Step-by-step solution');
           h += Q.explica();
           h += '<div class=\"mtxd-solucion\"><b>Correct answer:</b> <code>' +
@@ -2104,7 +2114,7 @@
         for (i = 0; i < claves.length; i++) if (marcador[claves[i]]) aciertos++;
         var fallos = claves.length - aciertos;
 
-        h += M.resultado(aciertos + ' / ' + claves.length, 'questions answered correctly');
+        h += M.resultado(aciertos + ' / ' + claves.length, 'questions right first time');
         h += figMarcador(aciertos, fallos);
         h += M.kvs([
           'topic = <b>' + M.esc(nombreQ(Q.tipo)) + '</b>',
@@ -2114,12 +2124,16 @@
           'correct = <b>' + aciertos + '</b>',
           'wrong = <b>' + fallos + '</b>'
         ]);
-        h += parrafo('Each question counts only once in the score: if you change it, it keeps your ' +
-          'last attempt. With the <b>same seed</b> you always get the same questions, so ' +
-          'you can repeat the set or share it with a classmate.');
+        h += parrafo('The score counts the first answer you check for each question (if you ask for the solution first, it does not count). With the <b>same seed</b> you always get the same questions, so you can repeat the set or share it with a classmate.');
         return h;
       }, 'Write the answer in the format the question asks for: a number like <code>3/4</code>, ' +
         'a matrix like <code>2 1; 1 1</code>, a dimension like <code>3x2</code> or <code>yes</code> / <code>no</code>.'));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

@@ -2386,18 +2386,20 @@
   }
 
   R.retoPropiedades = function (node) {
-    var marcador = { intentos: 0, aciertos: 0, hechos: {} };
-    var verSol = false;
+    var marcador = { intentos: 0, aciertos: 0, hechos: {}, vistas: {} };
+    var verSol = false, solDe = null;
 
     function limpia(c) {
       verSol = false;
+      solDe = null;
+      if (c) c._corr = null;
       if (c && c.resp) c.resp.value = '';
     }
 
-    return S.shell(node, 'Properties challenge',
+    var api = S.shell(node, 'Properties challenge',
       'The applet generates a determinant that <b>can be solved using properties</b>, without ' +
       'expanding it or applying Sarrus. Look at it carefully, decide which property solves it and write its ' +
-      'value in <b>Your answer</b>: it is corrected automatically. It may be an integer (<code>-12</code>), a ' +
+      'value in <b>Your answer</b> and press <b>Check</b> (or Enter). It may be an integer (<code>-12</code>), a ' +
       'decimal (<code>0.5</code>) or a fraction (<code>3/4</code>). ' +
       'With <b>New challenge</b> you move on to the next one, and with <b>See the solution</b> the full chain ' +
       'of properties appears. The score counts your correct answers.',
@@ -2410,6 +2412,7 @@
         { id: 'semilla', label: 'Seed', type: 'number', min: 1, max: 9999, value: 5, ancho: '9rem' },
         { id: 'n', label: 'Challenge number', type: 'number', min: 1, max: 500, value: 1, ancho: '9rem' },
         { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '13rem', place: '0' },
+        { id: 'comprobar', label: 'Check', type: 'button', click: function (c) { c._chk = true; } },
         {
           id: 'sig', label: 'New challenge', type: 'button',
           click: function (c) { c.n.value = String(Number(c.n.value || 1) + 1); limpia(c); }
@@ -2421,7 +2424,7 @@
         { id: 'ver', label: 'See the solution', type: 'button', click: function () { verSol = true; } },
         {
           id: 'cero', label: 'Reset the score', type: 'button',
-          click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {} }; limpia(c); }
+          click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {}, vistas: {} }; limpia(c); }
         },
         chips([
           { txt: 'Full set', tip: 'Challenges on all properties',
@@ -2445,9 +2448,43 @@
             } }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var Q = generaReto(v.semilla, v.n, v.tipo);
         var clave = Q.semilla + '/' + Q.numero;
+        if (verSol) { solDe = clave; verSol = false; }
+        var ver = solDe === clave;
+        if (ver) marcador.vistas[clave] = true;
+
+        /* --- corrección: solo con «Comprobar» o Intro; cuenta la primera --- */
+        var crudo = String(v.resp === undefined ? '' : v.resp).trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = clave + '|' + crudo; }
+        var msg;
+        if (crudo === '') {
+          msg = pista('Write the value of the determinant in <b>Your answer</b> and press <b>Check</b>. ' + Q.pista);
+        } else if (ctl._corr !== clave + '|' + crudo) {
+          msg = pista('Press <b>Check</b> (or Enter) to mark your answer.');
+        } else {
+          var leido = null, err = null;
+          try { leido = FR(crudo); }
+          catch (e) {
+            err = 'I did not understand “' + crudo + '”. Write an integer (for example 0), a decimal (0.5) or a fraction (3/4).';
+          }
+          if (err) {
+            msg = mal('<b>I could not read your answer.</b> ' + S.esc(err));
+          } else {
+            var ok = igF(leido, Q.valor);
+            if (!marcador.hechos[clave] && !marcador.vistas[clave]) {
+              marcador.hechos[clave] = true;
+              marcador.intentos++;
+              if (ok) marcador.aciertos++;
+            }
+            msg = ok
+              ? bien('<b>Correct.</b> The determinant equals ' + K(FT(Q.valor)) +
+                  '. And the key point: it is solved with properties, without expanding anything.')
+              : mal('<b>Not yet.</b> You have written ' + K(FT(leido)) + ' and that is not the right value. ' +
+                  S.esc(Q.pista) + ' Try again or tap <b>See the solution</b>.');
+          }
+        }
 
         /* --- figura del reto --- */
         var cw = anchoCelda(Q.n + 2);
@@ -2472,47 +2509,20 @@
             { size: 16, weight: '600', anchor: 'start', fill: COL.gris, family: FAM_OP });
         });
         var yPie = g.y1 + 78;
-        if (verSol) {
+        if (ver) {
           body += S.txt(40, yPie, 'solution: ' + nt(Q.valor),
             { size: 22, weight: '700', anchor: 'start', fill: COL.verde, family: FAM_OP });
         } else {
-          body += S.txt(40, yPie, 'type your answer in the “Your answer” box',
+          body += S.txt(40, yPie, 'type your answer and press “Check”',
             { size: 18, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var h = figura(body, Math.max(xT + 340, g.x1 + 60), yPie + 40,
           'Challenge determinant', 'Determinant of order ' + Q.n +
           ' This is solved by applying properties.');
 
-        /* --- corrección --- */
-        var crudo = String(v.resp === undefined ? '' : v.resp).trim();
-        if (crudo === '') {
-          h += pista('Write the value of the determinant in <b>Your answer</b>. ' + Q.pista);
-        } else {
-          var leido = null, err = null;
-          try { leido = FR(crudo); }
-          catch (e) {
-            err = 'I did not understand “' + crudo + '”. Write an integer (for example 0), a decimal ' +
-              '(0.5) or a fraction (3/4).';
-          }
-          if (err) {
-            h += mal('<b>I could not read your answer.</b> ' + S.esc(err));
-          } else {
-            var ok = igF(leido, Q.valor);
-            if (!marcador.hechos[clave]) {
-              marcador.hechos[clave] = true;
-              marcador.intentos++;
-              if (ok) marcador.aciertos++;
-            }
-            h += (ok
-              ? bien('<b>Correct.</b> The determinant equals ' + K(FT(Q.valor)) +
-                  '. And the key point: it is solved with properties, without expanding anything.')
-              : mal('<b>Not yet.</b> You have written ' + K(FT(leido)) + ' and that is not the right value. ' +
-                  S.esc(Q.pista) + ' Try again or tap <b>See the solution</b>.'));
-            if (!ok) verSol = true;
-          }
-        }
+        h += msg;
 
-        if (verSol) {
+        if (ver) {
           h += titulillo('A property chain that solves the challenge · ' + Q.titulo);
           Q.cadena.forEach(function (t, q) {
             h += S.paso(String(q + 1), '<p>' + S.texifica(t) + '</p>', 'detb-ok');
@@ -2521,16 +2531,21 @@
           h += parrafo('<b>Correct answer:</b> <code>' + S.esc(nt(Q.valor)) + '</code>');
         }
 
-        h += S.resultado(marcador.aciertos + ' / ' + marcador.intentos, 'challenges solved');
+        h += S.resultado(marcador.aciertos + ' / ' + marcador.intentos, 'challenges solved first time');
         h += S.kvs([
           'attempted challenges: <b>' + marcador.intentos + '</b>',
           'correct: <b>' + marcador.aciertos + '</b>',
           'wrong: <b>' + (marcador.intentos - marcador.aciertos) + '</b>'
         ]);
-        h += pista('Each challenge counts only once in the score, so you can correct yourself with no ' +
-          'penalty. With <b>Reset the score</b> you start again from scratch.');
+        h += pista('Each challenge counts only once in the score, with the first answer you check (if you ask for the solution first, it does not count). You can keep trying afterwards with no penalty. <b>Reset the score</b> starts again from zero.');
         return h;
       }));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

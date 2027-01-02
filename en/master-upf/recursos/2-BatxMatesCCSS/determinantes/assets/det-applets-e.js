@@ -1925,11 +1925,11 @@
      9 · Archivo 13 · discuteParam
      ================================================================== */
   R.discuteParam = function (node) {
-    return S.shell(node, 'Guided discussion of the rank with a parameter',
+    var api = S.shell(node, 'Guided discussion of the rank with a parameter',
       'Here you decide. For the matrix with a parameter shown below you have to make four decisions: ' +
       '<b>which order of minor</b> to look at first, <b>what the rank is in the general case</b>, <b>which ' +
       'critical values</b> come out of the equation, and <b>what rank</b> is left at each of them. Write your ' +
-      'answers and the applet validates or corrects each one separately. ' + EJ_PAR + ' The critical values are ' +
+      'answers, press <b>Check</b> (or Enter) and the applet validates or corrects each one separately. ' + EJ_PAR + ' The critical values are ' +
       'written separated by spaces (<code>1 -1</code>, and if there are none, <code>none</code>); the ' +
       'ranks, in the same order (<code>2 1</code>). If a critical value is irrational, type it ' +
       'approximately with two decimals (for example, <code>1.41</code>).',
@@ -1943,39 +1943,40 @@
         { id: 'rgen', label: '2) Rank in the general case', type: 'number', min: 0, max: 6, value: '', ancho: '11rem' },
         { id: 'raices', label: '3) Critical values (or “none”)', type: 'text', value: '', ancho: '11rem' },
         { id: 'rangos', label: '4) Rank at each critical value', type: 'text', value: '', ancho: '11rem' },
+        { id: 'comprobar', label: 'Check', type: 'button', click: function (c) { c._chk = true; } },
         { id: 'final', label: 'See the discussion written out', type: 'check', value: true },
         chips([
           {
             txt: 'Classic 3×3 (solved correctly)', tip: 'one critical value, k = 1',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Classic 3×3 (with the typical mistake)', tip: 'forgetting to recalculate the rank at the root',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
           },
           {
             txt: 'Order 2, two roots', tip: 'k² − 1 = 0 → k = 1 and k = −1',
-            set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', orden: 2, rgen: 2, raices: '1 -1', rangos: '1 1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', orden: 2, rgen: 2, raices: '1 -1', rangos: '1 1', final: true }
           },
           {
             txt: 'Mistake: looking at a minor of order 1', tip: 'you have to start with the highest order',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 1, rgen: 3, raices: '1', rangos: '1', final: false }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 1, rgen: 3, raices: '1', rangos: '1', final: false }
           },
           {
             txt: 'Matrix 3×4 (non-square)', tip: 'no determinant: minors of order 3',
-            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'No critical values', tip: 'the correct answer is “none”',
-            set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: 'none', rangos: '', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: 'none', rangos: '', final: true }
           },
           {
             txt: 'Another letter: m', tip: 'the discussion is identical',
-            set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var letra = leeLetra(v.letra);
         var s = String(v.P || '').trim();
         if (s === '') {
@@ -1997,6 +1998,12 @@
         if (sinResponder) {
           return caja('Matrix with a parameter, of size ' + MP.f + '×' + MP.c, E.matTex) +
             aviso('There are no answers to check yet. Fill in boxes <b>1, 2 and 3</b> and, if there are critical values, box <b>4</b> (if there are none, write “none” in box 3).');
+        }
+        var firma = [v.P, v.letra, v.orden, v.rgen, v.raices, v.rangos].join('|');
+        if (ctl._chk) { ctl._chk = false; ctl._corr = firma; }
+        if (ctl._corr !== firma) {
+          return caja('Matrix with a parameter, of size ' + MP.f + '×' + MP.c, E.matTex) +
+            aviso('Press <b>Check</b> (or Enter) to mark your answers.');
         }
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'The order of the minor you look at first');
@@ -2165,7 +2172,7 @@
         ]);
         h1 += (aciertos === deTotal
           ? bien('Complete and correct discussion: ' + S.badge('4/4', 'ok') + ' You can copy it just like that in the exam.')
-          : aviso('Fix what is pointed out: the applet checks again every time you change a box.'));
+          : aviso('Fix what is pointed out and press <b>Check</b> again.'));
 
         h1 += figRecta(E.criticos, E.generico, letra, null);
 
@@ -2221,6 +2228,12 @@
         }
         return h1;
       }));
+    ['orden', 'rgen', 'raices', 'rangos'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

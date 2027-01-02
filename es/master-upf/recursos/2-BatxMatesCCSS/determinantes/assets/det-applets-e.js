@@ -1925,11 +1925,11 @@
      9 · Archivo 13 · discuteParam
      ================================================================== */
   R.discuteParam = function (node) {
-    return S.shell(node, 'Discusión guiada del rango con parámetro',
+    var api = S.shell(node, 'Discusión guiada del rango con parámetro',
       'Aquí decides tú. Para la matriz con parámetro que aparece abajo hay que tomar cuatro decisiones: ' +
       '<b>qué orden de menor</b> se mira primero, <b>cuál es el rango en el caso general</b>, <b>qué valores ' +
       'críticos</b> salen al resolver la ecuación, y <b>qué rango</b> queda en cada uno de ellos. Escribe tus ' +
-      'respuestas y el applet valida o corrige cada una por separado. ' + EJ_PAR + ' Los valores críticos se ' +
+      'respuestas, pulsa <b>Comprobar</b> (o Intro) y el applet valida o corrige cada una por separado. ' + EJ_PAR + ' Los valores críticos se ' +
       'escriben separados por espacios (<code>1 -1</code>, y si no hay ninguno, <code>ninguno</code>); los ' +
       'rangos, en el mismo orden (<code>2 1</code>). Si un valor crítico es irracional, escríbelo ' +
       'aproximado con dos decimales (por ejemplo, <code>1,41</code>).',
@@ -1943,39 +1943,40 @@
         { id: 'rgen', label: '2) Rango en el caso general', type: 'number', min: 0, max: 6, value: '', ancho: '11rem' },
         { id: 'raices', label: '3) Valores críticos (o «ninguno»)', type: 'text', value: '', ancho: '11rem' },
         { id: 'rangos', label: '4) Rango en cada valor crítico', type: 'text', value: '', ancho: '11rem' },
+        { id: 'comprobar', label: 'Comprobar', type: 'button', click: function (c) { c._chk = true; } },
         { id: 'final', label: 'Ver la discusión redactada', type: 'check', value: true },
         chips([
           {
             txt: 'Clásico 3×3 (bien resuelto)', tip: 'un valor crítico, k = 1',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Clásico 3×3 (con un fallo típico)', tip: 'olvidar recalcular el rango en la raíz',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '2', final: true }
           },
           {
             txt: 'Orden 2, dos raíces', tip: 'k² − 1 = 0 → k = 1 y k = −1',
-            set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', orden: 2, rgen: 2, raices: '1 -1', rangos: '1 1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.dos.replace(/; /g, '\n'), letra: 'k', orden: 2, rgen: 2, raices: '1 -1', rangos: '1 1', final: true }
           },
           {
             txt: 'Fallo: mirar un menor de orden 1', tip: 'hay que empezar por el orden más alto',
-            set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 1, rgen: 3, raices: '1', rangos: '1', final: false }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.clasico.replace(/; /g, '\n'), letra: 'k', orden: 1, rgen: 3, raices: '1', rangos: '1', final: false }
           },
           {
             txt: 'Matriz 3×4 (no cuadrada)', tip: 'no hay determinante: menores de orden 3',
-            set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.tresCuatro.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           },
           {
             txt: 'Sin valores críticos', tip: 'la respuesta correcta es «ninguno»',
-            set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: 'ninguno', rangos: '', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: ESC_P.sinRaiz.replace(/; /g, '\n'), letra: 'k', orden: 3, rgen: 3, raices: 'ninguno', rangos: '', final: true }
           },
           {
             txt: 'Otra letra: m', tip: 'la discusión es idéntica',
-            set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
+            extra: function (c) { c._chk = true; }, set: { P: '1 1 1\n1 m 1\n1 1 m', letra: 'm', orden: 3, rgen: 3, raices: '1', rangos: '1', final: true }
           }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var letra = leeLetra(v.letra);
         var s = String(v.P || '').trim();
         if (s === '') {
@@ -1997,6 +1998,12 @@
         if (sinResponder) {
           return caja('Matriz con parámetro, de dimensión ' + MP.f + '×' + MP.c, E.matTex) +
             aviso('Todavía no hay respuestas que corregir. Rellena las casillas <b>1, 2 y 3</b> y, si hay valores críticos, la <b>4</b> (si no hay ninguno, escribe «ninguno» en la 3).');
+        }
+        var firma = [v.P, v.letra, v.orden, v.rgen, v.raices, v.rangos].join('|');
+        if (ctl._chk) { ctl._chk = false; ctl._corr = firma; }
+        if (ctl._corr !== firma) {
+          return caja('Matriz con parámetro, de dimensión ' + MP.f + '×' + MP.c, E.matTex) +
+            aviso('Pulsa <b>Comprobar</b> (o Intro) para corregir tus respuestas.');
         }
         var mx = E.maximo;
         var ordEl = S.entero(v.orden, 1, 6, 'El orden del menor que miras primero');
@@ -2165,7 +2172,7 @@
         ]);
         h1 += (aciertos === deTotal
           ? bien('Discusión completa y correcta: ' + S.badge('4/4', 'ok') + ' Puedes copiarla tal cual en el examen.')
-          : aviso('Corrige lo señalado: el applet vuelve a corregir cada vez que cambias una casilla.'));
+          : aviso('Corrige lo señalado y vuelve a pulsar <b>Comprobar</b>.'));
 
         h1 += figRecta(E.criticos, E.generico, letra, null);
 
@@ -2221,6 +2228,12 @@
         }
         return h1;
       }));
+    ['orden', 'rgen', 'raices', 'rangos'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

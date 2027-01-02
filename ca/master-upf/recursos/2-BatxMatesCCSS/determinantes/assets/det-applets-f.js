@@ -499,7 +499,7 @@
     }
     b += S.txt(W / 2, 44, 'Matriu dels adjunts: ' + llenas + ' de ' + (n * n) + ' caselles',
       { size: 24, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 76, 'en la casella (fila i, columna j) va l\'adjunt de l\'element que ocupa aquest lloc',
+    b += S.txt(W / 2, 76, 'a la casella (fila i, columna j) va l\'adjunt de l\'element que ocupa aquest lloc',
       { size: 18, weight: '600', fill: COL.gris });
     b += rotulos(x0, y0, cw, ch, n, n);
     b += malla(x0, y0, cw, ch, T, {
@@ -705,7 +705,7 @@
     });
     b += S.txt(W / 2, 344, info.ordenTxt || ('la teva matriu és quadrada d\'ordre ' + info.orden),
       { size: 20, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 382, '|A| = ' + info.detTxt + '   y   rg(A) = ' + info.rango,
+    b += S.txt(W / 2, 382, '|A| = ' + info.detTxt + '   i   rg(A) = ' + info.rango,
       { size: 22, weight: '700', fill: regular ? COL.verde : COL.rojo });
     b += S.txt(W / 2, 418, regular ? 'conclusió: és regular i té inversa'
       : 'conclusió: és singular i no té inversa',
@@ -733,8 +733,8 @@
     b += S.txt(W / 2, 74, 'cada carril és el total de respostes; la part de color, el seu repartiment',
       { size: 17, weight: '600', fill: COL.gris });
     var barras = [
-      { x: x0, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'aciertos' },
-      { x: x0 + wCar + hueco, v: fallos, col: COL.rojo, fondo: '#fdecea', et: 'fallos' }
+      { x: x0, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'encerts' },
+      { x: x0 + wCar + hueco, v: fallos, col: COL.rojo, fondo: '#fdecea', et: 'errors' }
     ];
     barras.forEach(function (br) {
       var h = Math.max(6, Math.round(alto * br.v / total));
@@ -755,7 +755,7 @@
       (racha === undefined ? '' : '   · ratxa actual: ' + racha),
       { size: 20, weight: '700', fill: COL.gris });
     return fig(b, 'Marcador d\'encerts i fallades',
-      'El marcador guarda una sola resposta per qüestió: si la corregeixes, es queda l\'última.');
+      'El marcador desa una sola resposta per qüestió: la primera que comprovis.');
   }
 
   /* ------------------------------------------------------------------
@@ -1558,13 +1558,13 @@
      6 · Tema 2.15 · ¿regular o singular?
      ================================================================== */
   R.existeInversa = function (node) {
-    return S.shell(node, 'Regular o singular? El criteri del determinant',
+    var api = S.shell(node, 'Regular o singular? El criteri del determinant',
       'Una matriu quadrada té inversa <b>si i només si</b> el seu determinant no és zero. Escriu una ' +
       'matriu quadrada per files: <code>2 1; 1 1</code> (o una fila per línia; valen fraccions com ' +
       '<code>1/2</code>) i l\'applet la classifica. A sota hi ha una <b>bateria</b> de matrius ja ' +
       'classificades i un <b>joc de decisió ràpida</b>: mira la matriu, decideix si té ' +
-      'inversa, escriu <code>sí</code> o <code>no</code> i prem <b>Comprova</b>. El comptador porta ' +
-      'els encerts.',
+      'inversa, escriu <code>sí</code> o <code>no</code> i prem <b>Comprova</b> (o Retorn). El marcador només té en compte ' +
+      'la primera resposta a cada matriu.',
       [
         {
           id: 'A', label: 'Matriu A (una fila per línia)', type: 'textarea', rows: 4,
@@ -1578,7 +1578,7 @@
         },
         {
           id: 'comprueba', label: 'Comprova', type: 'button',
-          click: function (c, api) { c._verJuego = true; if (api && api.run) api.run(); }
+          click: function (c) { c._chk = true; }
         },
         {
           id: 'otra', label: 'Una altra matriu del joc', type: 'button',
@@ -1589,7 +1589,7 @@
         },
         {
           id: 'reinicia', label: 'Reinicia el marcador', type: 'button',
-          click: function (c) { c.n.value = '1'; c.resp.value = ''; }
+          click: function (c) { c._marcadorEI = null; c._corr = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
           { txt: 'Regular d\'ordre 3', tip: 'determinant diferent de zero', set: { A: '1 2 3\n0 1 4\n5 6 0' } },
@@ -1690,7 +1690,7 @@
         var esRegular = !cero(dM);
         h += parrafo('Matriu núm. <b>' + idx + '</b> de la sèrie amb llavor <b>' + semilla +
           '</b>. Decideix <b>de cap</b> si té inversa, escriu <code>sí</code> o <code>no</code> ' +
-          'en la casella i prem <b>Comprova</b>.');
+          'a la casella i prem <b>Comprova</b>.');
         h += caja('Matriu del joc', alg().matTex(M));
 
         var marc = ctl && ctl._marcadorEI;
@@ -1701,9 +1701,13 @@
         var dijoSi = (resp === 'si' || resp === 's' || resp === 'sí' || resp === 'yes' || resp === 'regular');
         var dijoNo = (resp === 'no' || resp === 'n' || resp === 'singular');
 
+        var firma = 'm' + semilla + '-' + idx + '|' + resp;
+        if (ctl._chk) { ctl._chk = false; ctl._corr = firma; }
         if (resp === '') {
           h += aviso('Escriu <code>sí</code> o <code>no</code> a la casella ' +
             '<b>Té inversa?</b> i prem <b>Comprova</b>.');
+        } else if (ctl._corr !== firma) {
+          h += aviso('Prem <b>Comprova</b> (o Retorn) per veure si l\'encertes.');
         } else if (!dijoSi && !dijoNo) {
           h += aviso('No entenc la resposta «' + S.esc(resp) + '». Escriu exactament ' +
             '<code>sí</code> o <code>no</code>.');
@@ -1713,10 +1717,6 @@
           if (marc.hechas[clave] === undefined) {
             marc.hechas[clave] = acierta;
             if (acierta) { marc.aciertos++; marc.racha++; } else { marc.fallos++; marc.racha = 0; }
-          } else if (marc.hechas[clave] !== acierta) {
-            if (acierta) { marc.aciertos++; marc.fallos--; marc.racha++; }
-            else { marc.aciertos--; marc.fallos++; marc.racha = 0; }
-            marc.hechas[clave] = acierta;
           }
           if (acierta) {
             h += bien('<b>Correcte.</b> ' + K('|A| = ' + FT(dM)) + ', així que la matriu és ' +
@@ -1746,6 +1746,12 @@
           'singular.');
         return h;
       }, EJEMPLO));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -1992,7 +1998,7 @@
      ================================================================== */
   var TIPOS = [
     { id: 'det2', txt: 'Determinant d\'ordre 2', ap: '2.2' },
-    { id: 'det3', txt: 'Determinant d\'ordre 3 per Sarrus', ap: '2.3' },
+    { id: 'det3', txt: 'Determinant d\'ordre 3 per Sarrus', ap: '2.2' },
     { id: 'det4', txt: 'Determinant d\'ordre 4 fent zeros', ap: '2.9' },
     { id: 'rango', txt: 'Rang d\'una matriu', ap: '2.12' },
     { id: 'adjunto', txt: 'Adjunt d\'un element', ap: '2.6' },
@@ -2102,6 +2108,7 @@
     if (chk.clase === 'adjM') return alg().matAdjuntos(chk.A).a[chk.i][chk.j];
     if (chk.clase === 'cuenta') return new Frac(alg().cuentaMenores(chk.f, chk.c, chk.h));
     if (chk.clase === 'raiz') return new Frac(-chk.b, chk.a);
+    if (chk.clase === 'kA') return new Frac(chk.k * chk.k * chk.k * chk.d);
     throw Error('No sé comprovar una resposta de la classe «' + chk.clase + '».');
   }
 
@@ -2169,13 +2176,13 @@
   }
 
   R.entrenador = function (node) {
-    return S.shell(node, 'Entrenador d\'exercicis del tema',
+    var api = S.shell(node, 'Entrenador d\'exercicis del tema',
       'Exercicis generats a l\'atzar de tot el tema. Tria el <b>tipus</b> i la <b>dificultat</b>, ' +
-      'escriu la resposta en la casella i prem <b>Comprovar</b>. Els nombres s\'escriuen com a ' +
+      'escriu la resposta a la casella i prem <b>Comprova</b> (o Retorn). Els nombres s\'escriuen com a ' +
       '<code>-3</code>, <code>0,5</code> o <code>-1/3</code>: les fraccions es donen <b>exactes</b>, ' +
       'mai com <code>0,3333</code>. Amb <b>Exercici nou</b> passa al següent; amb <b>Visualitza la ' +
       'solució</b> apareix la resolució completa pas a pas. La <b>llavor</b> fixa la ' +
-      'sèrie: amb la mateixa llavor surten sempre els mateixos exercicis.',
+      'sèrie: amb la mateixa llavor surten sempre els mateixos exercicis. El marcador només compta la primera resposta que comprovis de cada exercici.',
       [
         {
           id: 'tipo', label: 'Tipus d\'exercici', type: 'select', value: 'mezcla', ancho: '17rem',
@@ -2196,14 +2203,13 @@
         { id: 'resp', label: 'La teva resposta', type: 'text', value: '', ancho: '11rem', place: '-3   0,5   -1/3' },
         {
           id: 'comprueba', label: 'Comprova', type: 'button',
-          click: function (c, api) { if (api && api.run) api.run(); }
+          click: function (c) { c._chk = true; }
         },
         {
           id: 'nuevo', label: 'Exercici nou', type: 'button',
           click: function (c) {
             c.n.value = String(Math.min(199, ent(c.n.value, 1, 199, 1) + 1));
             c.resp.value = '';
-            if (c.ver) { c.ver.checked = false; }
           }
         },
         {
@@ -2213,20 +2219,20 @@
             c.resp.value = '';
           }
         },
-        { id: 'ver', label: 'Visualitza la solució', type: 'check', value: false, ancho: '13rem' },
+        { id: 'ver', label: 'Visualitza la solució', type: 'button', click: function (c) { c._pideSol = true; } },
         {
           id: 'reinicia', label: 'Reinicia el marcador', type: 'button',
-          click: function (c) { c._marcadorEN = null; c.n.value = '1'; c.resp.value = ''; }
+          click: function (c) { c._marcadorEN = null; c._corr = null; c._solDe = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
-          { txt: 'Ordre 2 fàcil', tip: 'per a escalfar', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '', ver: false } },
-          { txt: 'Sarrus', tip: 'determinants d\'ordre 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '', ver: false } },
-          { txt: 'Ordre 4 fent zeros', tip: 'el més llarg del tema', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '', ver: false } },
-          { txt: 'Rang', tip: 'rang per menors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
-          { txt: 'Adjunts', tip: 'un adjunt amb el seu signe', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
-          { txt: 'Inversa per determinants', tip: 'un element de la inversa', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '', ver: false } },
-          { txt: 'Barreja difícil', tip: 'de tot i amb números més grans', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '', ver: false } },
-          { txt: 'Amb la solució a la vista', tip: 'per a estudiar el mètode', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '', ver: true } }
+          { txt: 'Ordre 2 fàcil', tip: 'per a escalfar', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '' } },
+          { txt: 'Sarrus', tip: 'determinants d\'ordre 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '' } },
+          { txt: 'Ordre 4 fent zeros', tip: 'el més llarg del tema', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '' } },
+          { txt: 'Rang', tip: 'rang per menors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '' } },
+          { txt: 'Adjunts', tip: 'un adjunt amb el seu signe', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '' } },
+          { txt: 'Inversa per determinants', tip: 'un element de la inversa', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '' } },
+          { txt: 'Barreja difícil', tip: 'de tot i amb números més grans', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '' } },
+          { txt: 'Amb la solució a la vista', tip: 'per a estudiar el mètode', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '' }, extra: function (c) { c._pideSol = true; } }
         ])
       ],
       safe(function (v, ctl) {
@@ -2249,41 +2255,36 @@
         h += aviso('La resposta és <b>' + e.pide + '</b>. Escriu-la a la casella ' +
           '<b>La teva resposta</b> i prem <b>Comprova</b>.');
 
+        var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
+        if (ctl._pideSol) { ctl._pideSol = false; ctl._solDe = clave; }
+        var verSol = ctl._solDe === clave;
+        if (verSol) (marc.vistas || (marc.vistas = {}))[clave] = true;
+        /* solo se corrige con «Comprobar» o Intro; cuenta la primera */
+        var texto = String(v.resp || '').trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = clave + '|' + texto; }
         var r = leeNumero(v.resp);
-        var contestado = String(v.resp || '').trim() !== '';
-        if (contestado && r === null) {
-          h += mal('No entenc la resposta «' + S.esc(String(v.resp)) + '». Escriu un ' +
-            'sencer (<code>-3</code>), un decimal amb coma (<code>0,5</code>) o una fracció ' +
-            '(<code>-1/3</code>).');
-        } else if (contestado) {
+        if (texto === '') {
+          h += pista('Si t\'encalles, prem <b>Visualitza la solució</b>: apareix la resolució completa, pas a pas, i aquest exercici ja no compta al marcador.');
+        } else if (ctl._corr !== clave + '|' + texto) {
+          h += pista('Prem <b>Comprova</b> (o Retorn) per corregir la resposta.');
+        } else if (r === null) {
+          h += mal('No entenc la resposta «' + S.esc(texto) + '». Escriu un enter (<code>-3</code>), un decimal amb coma (<code>0,5</code>) o una fracció (<code>-1/3</code>).');
+        } else {
           var acierta = igF(r, e.sol);
-          var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
-          if (marc.hechas[clave] === undefined) {
+          if (marc.hechas[clave] === undefined && !(marc.vistas && marc.vistas[clave])) {
             marc.hechas[clave] = acierta;
             if (acierta) { marc.aciertos++; marc.racha++; } else { marc.fallos++; marc.racha = 0; }
-          } else if (marc.hechas[clave] !== acierta) {
-            if (acierta) { marc.aciertos++; marc.fallos--; marc.racha++; }
-            else { marc.aciertos--; marc.fallos++; marc.racha = 0; }
-            marc.hechas[clave] = acierta;
           }
           if (acierta) {
-            h += bien('<b>Correcte.</b> La resposta és ' + K(e.solTex) + '. Ratxa actual: <b>' +
-              marc.racha + '</b>.');
+            h += bien('<b>Correcte.</b> La resposta és ' + K(e.solTex) + '. Ratxa actual: <b>' + marc.racha + '</b>.');
           } else {
-            h += mal('<b>No és correcte.</b> Has escrit ' + K(FT(r)) + ' i la resposta és ' +
-              K(e.solTex) + '. Aquí tens la resolució completa:');
-            h += titulo('Resolució de pas a pas');
-            h += solucionEjercicio(e);
-            h += S.resultado(K(e.solTex), 'solució de l\'exercici');
+            h += mal('<b>No és correcte.</b> Has escrit ' + K(FT(r)) + '. Revisa el càlcul i torna-ho a provar, o prem <b>Visualitza la solució</b>.');
             h += ref('Repassa l\'<b>apartat ' + e.apartado + '</b> del tema: ' + e.tipoTxt + '.');
           }
-        } else {
-          h += pista('Si t\'encalles, marca <b>Visualitza la solució</b>: apareix la resolució ' +
-            'completa, pas a pas, sense comptar com a fallada.');
         }
 
-        if (v.ver && !(contestado && r !== null && !igF(r, e.sol))) {
-          h += titulo('Resolució de pas a pas');
+        if (verSol) {
+          h += titulo('Resolució pas a pas');
           h += solucionEjercicio(e);
           h += S.resultado(K(e.solTex), 'solució de l\'exercici');
         }
@@ -2298,6 +2299,12 @@
         ]);
         return h;
       }, EJEMPLO));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -2305,9 +2312,9 @@
      ================================================================== */
   var APS = [
     { ap: '2.1', t: 'Què és un determinant' },
-    { ap: '2.2', t: 'Determinants d\'ordre 2' },
-    { ap: '2.3', t: 'Determinants d\'ordre 3: Sarrus' },
-    { ap: '2.4', t: 'Propietats dels determinants' },
+    { ap: '2.2', t: 'Determinants d\'ordre 2 i 3' },
+    { ap: '2.3', t: 'Propietats dels determinants' },
+    { ap: '2.4', t: 'Càlcul fent servir les propietats' },
     { ap: '2.5', t: 'Menor complementari' },
     { ap: '2.6', t: 'Adjunt d\'un element' },
     { ap: '2.7', t: 'Desenvolupament pels adjunts d\'una línia' },
@@ -2359,26 +2366,42 @@
         'té menors i rang). I les matrius singulars també tenen determinant: val 0.';
       c.chk = { clase: 'opcion' };
     } else if (q === 2) {
-      c.tipo = 'num';
-      A = matNums(rnd, 2, 2, -5, 5);
-      c.A = A;
-      c.enunciado = 'Calcula aquest determinant d\'ordre 2.';
-      c.tex = alg().detTex(A);
-      c.sol = alg().det(A);
-      c.chk = { clase: 'det', A: A };
-      c.explicacion = 'En l\'ordre 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': producte de la ' +
-        'diagonal principal menys producte de la secundària. Aquí surt ' + FT(alg().det(A)) + '.';
+      /* orden 2 u orden 3 (Sarrus), según la semilla */
+      if (rnd() < 0.5) {
+        c.tipo = 'num';
+        A = matNums(rnd, 2, 2, -5, 5);
+        c.A = A;
+        c.enunciado = 'Calcula aquest determinant d\'ordre 2.';
+        c.tex = alg().detTex(A);
+        c.sol = alg().det(A);
+        c.chk = { clase: 'det', A: A };
+        c.explicacion = 'En un determinant d\'ordre 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': producte de la ' +
+          'diagonal principal menys producte de la secundària. Aquí surt ' + FT(alg().det(A)) + '.';
+      } else {
+        c.tipo = 'num';
+        A = matNums(rnd, 3, 3, -4, 4);
+        c.A = A;
+        c.enunciado = 'Calcula aquest determinant d\'ordre 3 amb la regla de Sarrus.';
+        c.tex = alg().detTex(A);
+        c.sol = alg().det(A);
+        c.chk = { clase: 'det', A: A };
+        c.explicacion = 'Sarrus: els tres productes de la diagonal principal i les seves paral·leles sumen amb ' +
+          '<b>+</b>, i els tres de la secundària amb <b>−</b>. Ull: Sarrus val <b>només</b> per a ' +
+          'l\'ordre 3.';
+      }
     } else if (q === 3) {
       c.tipo = 'num';
-      A = matNums(rnd, 3, 3, -4, 4);
-      c.A = A;
-      c.enunciado = 'Calcula aquest determinant d\'ordre 3 amb la regla de Sarrus.';
-      c.tex = alg().detTex(A);
-      c.sol = alg().det(A);
-      c.chk = { clase: 'det', A: A };
-      c.explicacion = 'Sarrus: els tres productes de la diagonal principal i les seves paral·leles sumen amb ' +
-        '<b>+</b>, i els tres de la secundària amb <b>−</b>. Ull: Sarrus val <b>només</b> per a ' +
-        'l\'ordre 3.';
+      var d3 = dadoNoCero(rnd, -5, 5), k3 = [2, -1, 3][dado(rnd, 0, 2)];
+      var kA = (k3 === -1 ? '-' : String(k3)) + 'A';
+      var par = function (x) { return x < 0 ? '(' + x + ')' : String(x); };
+      c.enunciado = 'Una matriu ' + K('A') + ' d\'ordre 3 té ' + K('|A| = ' + d3) +
+        '. Quant val ' + K('|' + kA + '|') + '?';
+      c.sol = new Frac(k3 * k3 * k3 * d3);
+      c.chk = { clase: 'kA', d: d3, k: k3 };
+      c.explicacion = 'Multiplicar tota la matriu per ' + K(String(k3)) +
+        ' multiplica <b>cadascuna</b> de les 3 files, i de cada fila surt un factor (propietat 5): ' +
+        K('|kA| = k^{3}\\,|A|') + '. Aquí, ' + K(par(k3) + '^{3}\\cdot ' + par(d3) + ' = ' + (k3 * k3 * k3 * d3)) +
+        '. L\'error típic és respondre ' + K('k\\,|A|') + '.';
     } else if (q === 4) {
       c.tipo = 'opcion';
       c.enunciado = 'Una matriu quadrada té dues files <b>proporcionals</b>. Quant val ' +
@@ -2490,7 +2513,8 @@
       c.sol = new Frac(alg().rango(A));
       c.chk = { clase: 'rango', A: A };
       c.explicacion = 'El rang és l\'ordre del major menor no nul. Si el determinant d\'ordre 3 s\'' +
-        'anul·la, es baixa als menors d\'ordre 2; si algun no s\'anul·la, el rang és 2.';
+        'anul·la, es baixa als menors d\'ordre 2; si algun no s\'anul·la, el rang és 2.' +
+        ' Si tots s\'anul·len i la matriu no és nul·la, el rang és 1.';
     } else if (q === 12) {
       c.tipo = 'opcion';
       c.enunciado = 'Estàs calculant el rang per menors orlats i trobes un menor d\'ordre ' +
@@ -2514,12 +2538,12 @@
       var b13 = a13 * dado(rnd, -3, 3);
       c.enunciado = 'Per a quin valor ' + K('k') + ' <b>no</b> existeix la inversa d\'una ' +
         'matriu el determinant val de la qual ' + K((a13 === 1 ? 'k' : a13 + 'k') +
-        (b13 >= 0 ? '+' + b13 : b13)) + '? (Escriu el valor de ' + K('k') + '.)';
-      c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13);
+        (b13 > 0 ? '+' + b13 : (b13 || ''))) + '? (Escriu el valor de ' + K('k') + '.)';
+      c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 > 0 ? '+' + b13 : (b13 || ''));
       c.sol = new Frac(-b13, a13);
       c.chk = { clase: 'raiz', a: a13, b: b13 };
       c.explicacion = 'No hi ha cap inversa exactament quan ' + K('|A| = 0') + '. S\'està resolent ' +
-        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13) + ' = 0') + ' surt ' +
+        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 > 0 ? '+' + b13 : (b13 || '')) + ' = 0') + ' surt ' +
         K('k = ' + FT(new Frac(-b13, a13))) + '. Per a qualsevol altre valor la matriu sí que és regular.';
     } else if (q === 14) {
       c.tipo = 'num';
@@ -2588,7 +2612,7 @@
   }
 
   /* Cola del único aviso de instrucciones de la autoevaluación. */
-  var AE_CORRIGE = 'Quan les tinguis les quinze, prem <b>Corregeix-ho tot</b>: fins llavors ' +
+  var AE_CORRIGE = 'Quan tinguis les quinze, prem <b>Corregeix-ho tot</b>: fins llavors ' +
     'no es mostra cap correcció, que això és un test i no un entrenador.';
 
   R.autoevaluacion = function (node) {
@@ -2627,8 +2651,10 @@
           id: 'anterior', label: 'Anterior', type: 'button',
           click: function (c, api) {
             var k = ent(c.n.value, 1, 15, 1);
+            if (!c._resAE) c._resAE = {};
+            c._resAE[k] = String(c.resp.value || '');
             c.n.value = String(Math.max(1, k - 1));
-            c.resp.value = (c._resAE && c._resAE[ent(c.n.value, 1, 15, 1)]) || '';
+            c.resp.value = c._resAE[ent(c.n.value, 1, 15, 1)] || '';
             if (api && api.run) api.run();
           }
         },
@@ -2637,6 +2663,7 @@
           click: function (c, api) {
             if (!c._resAE) c._resAE = {};
             c._resAE[ent(c.n.value, 1, 15, 1)] = String(c.resp.value || '');
+            if (!c._verAE) c._corrAE = JSON.parse(JSON.stringify(c._resAE));
             c._verAE = true;
             if (api && api.run) api.run();
           }
@@ -2644,7 +2671,7 @@
         {
           id: 'reinicia', label: 'Comença de nou', type: 'button',
           click: function (c, api) {
-            c._resAE = {}; c._verAE = false; c.n.value = '1'; c.resp.value = '';
+            c._resAE = {}; c._verAE = false; c._corrAE = null; c.n.value = '1'; c.resp.value = '';
             if (api && api.run) api.run();
           }
         },
@@ -2661,12 +2688,22 @@
       safe(function (v, ctl) {
         var semilla = ent(v.semilla, 1, 999, 1);
         var idx = ent(v.n, 1, 15, 1);
-        var res = (ctl && ctl._resAE) || {};
-        if (ctl && !ctl._resAE) ctl._resAE = res;
-        /* la respuesta que se ve en la casilla cuenta para la cuestión actual */
-        var vivo = {}, kk;
-        for (kk in res) if (Object.prototype.hasOwnProperty.call(res, kk)) vivo[kk] = res[kk];
-        if (String(v.resp || '').trim() !== '') vivo[idx] = String(v.resp);
+        /* al cambiar de semilla el test es otro: se borran las respuestas */
+        if (ctl._semAE !== undefined && ctl._semAE !== semilla) {
+          ctl._resAE = {}; ctl._verAE = false; ctl._corrAE = null;
+          ctl.resp.value = ''; v.resp = '';
+        }
+        var res = ctl._resAE || (ctl._resAE = {});
+        /* al cambiar de cuestión a mano, la casilla muestra lo guardado */
+        if (ctl._semAE === semilla && ctl._idxAE !== idx) {
+          ctl.resp.value = res[idx] || ''; v.resp = ctl.resp.value;
+        }
+        ctl._semAE = semilla; ctl._idxAE = idx;
+        /* la casilla cuenta para la cuestión actual; tras corregir, la
+           corrección queda fija */
+        var base = ctl._verAE && ctl._corrAE ? ctl._corrAE : res, vivo = {}, kk;
+        for (kk in base) if (Object.prototype.hasOwnProperty.call(base, kk)) vivo[kk] = base[kk];
+        if (!ctl._verAE && String(v.resp || '').trim() !== '') vivo[idx] = String(v.resp);
 
         var c = generaCuestion(idx, semilla);
         var h = '';
@@ -2689,7 +2726,9 @@
             '<code>-1/3</code>. Les fraccions, exactes. Prem <b>Desa la resposta</b>. ' + AE_CORRIGE);
         }
         var guardada = vivo[idx];
-        if (guardada !== undefined && String(guardada).trim() !== '') {
+        if (ctl._verAE) {
+          /* ya corregido: la tabla de abajo recoge todas las respuestas */
+        } else if (guardada !== undefined && String(guardada).trim() !== '') {
           h += pista('Resposta desada per a aquesta qüestió: <b>' + S.esc(String(guardada)) +
             '</b>. Pots canviar-la i tornar a desar.');
         } else {
@@ -2721,6 +2760,7 @@
         var aciertos = 0;
         estado.forEach(function (x) { if (x === true) aciertos++; });
         h += titulo('Correcció i puntuació');
+        h += pista('La correcció és de les respostes que tenies en prémer <b>Corregeix-ho tot</b>. Per repetir el test, prem <b>Comença de nou</b> o canvia la llavor.');
         h += figPuntuacion(estado);
         var nota = Math.round(1000 * aciertos / 15) / 100;
         h += S.resultado(K('\\text{' + aciertos + ' de 15}') + ' \u00B7 nota ' + S.etq(nota, 2),

@@ -733,8 +733,8 @@
     b += S.txt(W / 2, 74, 'each bar is the total number of answers; the colored part is its share',
       { size: 17, weight: '600', fill: COL.gris });
     var barras = [
-      { x: x0, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'aciertos' },
-      { x: x0 + wCar + hueco, v: fallos, col: COL.rojo, fondo: '#fdecea', et: 'fallos' }
+      { x: x0, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'correct' },
+      { x: x0 + wCar + hueco, v: fallos, col: COL.rojo, fondo: '#fdecea', et: 'wrong' }
     ];
     barras.forEach(function (br) {
       var h = Math.max(6, Math.round(alto * br.v / total));
@@ -755,7 +755,7 @@
       (racha === undefined ? '' : '   ·   current streak: ' + racha),
       { size: 20, weight: '700', fill: COL.gris });
     return fig(b, 'Score of right and wrong answers',
-      'The score keeps only one answer per question: if you change it, the last one counts.');
+      'The score keeps only one answer per question: the first one you check.');
   }
 
   /* ------------------------------------------------------------------
@@ -1558,13 +1558,13 @@
      6 · Tema 2.15 · ¿regular o singular?
      ================================================================== */
   R.existeInversa = function (node) {
-    return S.shell(node, 'Regular or singular? The determinant test',
+    var api = S.shell(node, 'Regular or singular? The determinant test',
       'A square matrix has an inverse <b>if and only if</b> its determinant is not zero. Type a ' +
       'square matrix by rows: <code>2 1; 1 1</code> (or one row per line; fractions such as ' +
       '<code>1/2</code> are accepted) and the applet classifies it. Below there is a <b>set</b> of matrices already ' +
       'classified and a <b>quick decision game</b>: look at the matrix, decide whether it has ' +
-      'an inverse, type <code>yes</code> or <code>no</code> and press <b>Check</b>. The counter records ' +
-      'your correct answers.',
+      'an inverse, type <code>yes</code> or <code>no</code> and press <b>Check</b> (or Enter). The score only counts ' +
+      'your first answer to each matrix.',
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
@@ -1578,7 +1578,7 @@
         },
         {
           id: 'comprueba', label: 'Check', type: 'button',
-          click: function (c, api) { c._verJuego = true; if (api && api.run) api.run(); }
+          click: function (c) { c._chk = true; }
         },
         {
           id: 'otra', label: 'Another game matrix', type: 'button',
@@ -1589,7 +1589,7 @@
         },
         {
           id: 'reinicia', label: 'Reset the score', type: 'button',
-          click: function (c) { c.n.value = '1'; c.resp.value = ''; }
+          click: function (c) { c._marcadorEI = null; c._corr = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
           { txt: 'Regular, order 3', tip: 'non-zero determinant', set: { A: '1 2 3\n0 1 4\n5 6 0' } },
@@ -1701,9 +1701,13 @@
         var dijoSi = (resp === 'si' || resp === 's' || resp === 'sí' || resp === 'yes' || resp === 'y' || resp === 'regular');
         var dijoNo = (resp === 'no' || resp === 'n' || resp === 'singular');
 
+        var firma = 'm' + semilla + '-' + idx + '|' + resp;
+        if (ctl._chk) { ctl._chk = false; ctl._corr = firma; }
         if (resp === '') {
           h += aviso('Type <code>yes</code> or <code>no</code> in the box ' +
             '<b>Does it have an inverse?</b> and press <b>Check</b>.');
+        } else if (ctl._corr !== firma) {
+          h += aviso('Press <b>Check</b> (or Enter) to see whether you are right.');
         } else if (!dijoSi && !dijoNo) {
           h += aviso('I do not understand the answer “' + S.esc(resp) + '”. Write exactly ' +
             '<code>yes</code> or <code>no</code>.');
@@ -1713,10 +1717,6 @@
           if (marc.hechas[clave] === undefined) {
             marc.hechas[clave] = acierta;
             if (acierta) { marc.aciertos++; marc.racha++; } else { marc.fallos++; marc.racha = 0; }
-          } else if (marc.hechas[clave] !== acierta) {
-            if (acierta) { marc.aciertos++; marc.fallos--; marc.racha++; }
-            else { marc.aciertos--; marc.fallos++; marc.racha = 0; }
-            marc.hechas[clave] = acierta;
           }
           if (acierta) {
             h += bien('<b>Correct.</b> ' + K('|A| = ' + FT(dM)) + ', so the matrix is ' +
@@ -1746,6 +1746,12 @@
           'singular.');
         return h;
       }, EJEMPLO));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -1992,7 +1998,7 @@
      ================================================================== */
   var TIPOS = [
     { id: 'det2', txt: 'Determinant of order 2', ap: '2.2' },
-    { id: 'det3', txt: 'Determinant of order 3 with Sarrus', ap: '2.3' },
+    { id: 'det3', txt: 'Determinant of order 3 with Sarrus', ap: '2.2' },
     { id: 'det4', txt: 'Determinant of order 4 by making zeros', ap: '2.9' },
     { id: 'rango', txt: 'Rank of a matrix', ap: '2.12' },
     { id: 'adjunto', txt: 'Cofactor of an element', ap: '2.6' },
@@ -2102,6 +2108,7 @@
     if (chk.clase === 'adjM') return alg().matAdjuntos(chk.A).a[chk.i][chk.j];
     if (chk.clase === 'cuenta') return new Frac(alg().cuentaMenores(chk.f, chk.c, chk.h));
     if (chk.clase === 'raiz') return new Frac(-chk.b, chk.a);
+    if (chk.clase === 'kA') return new Frac(chk.k * chk.k * chk.k * chk.d);
     throw Error('I cannot check an answer of type “' + chk.clase + '”.');
   }
 
@@ -2169,13 +2176,13 @@
   }
 
   R.entrenador = function (node) {
-    return S.shell(node, 'Topic exercise trainer',
+    var api = S.shell(node, 'Topic exercise trainer',
       'Randomly generated exercises from the whole topic. Choose the <b>type</b> and the <b>difficulty</b>, ' +
-      'type the answer in the box and press <b>Check</b>. Numbers are written as ' +
+      'type the answer in the box and press <b>Check</b> (or Enter). Numbers are written as ' +
       '<code>-3</code>, <code>0.5</code> or <code>-1/3</code>: give fractions <b>exactly</b>, ' +
       'never as <code>0.3333</code>. <b>New exercise</b> takes you to the next one; with <b>See the ' +
       'solution</b> the complete worked solution appears step by step. The <b>seed</b> fixes the ' +
-      'series: the same seed always gives the same exercises.',
+      'series: the same seed always gives the same exercises. The score counts the first answer you check for each exercise.',
       [
         {
           id: 'tipo', label: 'Type of exercise', type: 'select', value: 'mezcla', ancho: '17rem',
@@ -2196,14 +2203,13 @@
         { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '11rem', place: '-3   0.5   -1/3' },
         {
           id: 'comprueba', label: 'Check', type: 'button',
-          click: function (c, api) { if (api && api.run) api.run(); }
+          click: function (c) { c._chk = true; }
         },
         {
           id: 'nuevo', label: 'New exercise', type: 'button',
           click: function (c) {
             c.n.value = String(Math.min(199, ent(c.n.value, 1, 199, 1) + 1));
             c.resp.value = '';
-            if (c.ver) { c.ver.checked = false; }
           }
         },
         {
@@ -2213,20 +2219,20 @@
             c.resp.value = '';
           }
         },
-        { id: 'ver', label: 'See the solution', type: 'check', value: false, ancho: '13rem' },
+        { id: 'ver', label: 'See the solution', type: 'button', click: function (c) { c._pideSol = true; } },
         {
           id: 'reinicia', label: 'Reset the score', type: 'button',
-          click: function (c) { c._marcadorEN = null; c.n.value = '1'; c.resp.value = ''; }
+          click: function (c) { c._marcadorEN = null; c._corr = null; c._solDe = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
-          { txt: 'Easy order 2', tip: 'to warm up', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '', ver: false } },
-          { txt: 'Sarrus', tip: 'determinants of order 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '', ver: false } },
-          { txt: 'Order 4 by making zeros', tip: 'the longest in the topic', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '', ver: false } },
-          { txt: 'Rank', tip: 'rank by minors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
-          { txt: 'Cofactors', tip: 'a cofactor with its sign', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
-          { txt: 'Inverse by determinants', tip: 'an entry of the inverse', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '', ver: false } },
-          { txt: 'Hard mix', tip: 'everything, with larger numbers', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '', ver: false } },
-          { txt: 'With the solution shown', tip: 'to study the method', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '', ver: true } }
+          { txt: 'Easy order 2', tip: 'to warm up', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '' } },
+          { txt: 'Sarrus', tip: 'determinants of order 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '' } },
+          { txt: 'Order 4 by making zeros', tip: 'the longest in the topic', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '' } },
+          { txt: 'Rank', tip: 'rank by minors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '' } },
+          { txt: 'Cofactors', tip: 'a cofactor with its sign', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '' } },
+          { txt: 'Inverse by determinants', tip: 'an entry of the inverse', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '' } },
+          { txt: 'Hard mix', tip: 'everything, with larger numbers', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '' } },
+          { txt: 'With the solution shown', tip: 'to study the method', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '' }, extra: function (c) { c._pideSol = true; } }
         ])
       ],
       safe(function (v, ctl) {
@@ -2249,40 +2255,35 @@
         h += aviso('The answer is <b>' + e.pide + '</b>. Type it in the box ' +
           '<b>Your answer</b> and press <b>Check</b>.');
 
+        var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
+        if (ctl._pideSol) { ctl._pideSol = false; ctl._solDe = clave; }
+        var verSol = ctl._solDe === clave;
+        if (verSol) (marc.vistas || (marc.vistas = {}))[clave] = true;
+        /* solo se corrige con «Comprobar» o Intro; cuenta la primera */
+        var texto = String(v.resp || '').trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = clave + '|' + texto; }
         var r = leeNumero(v.resp);
-        var contestado = String(v.resp || '').trim() !== '';
-        if (contestado && r === null) {
-          h += mal('I do not understand the answer “' + S.esc(String(v.resp)) + '”. Type a ' +
-            'whole number (<code>-3</code>), a decimal (<code>0.5</code>) or a fraction ' +
-            '(<code>-1/3</code>).');
-        } else if (contestado) {
+        if (texto === '') {
+          h += pista('If you get stuck, press <b>See the solution</b>: the full worked solution appears step by step, and that exercise no longer counts in the score.');
+        } else if (ctl._corr !== clave + '|' + texto) {
+          h += pista('Press <b>Check</b> (or Enter) to mark your answer.');
+        } else if (r === null) {
+          h += mal('I do not understand the answer “' + S.esc(texto) + '”. Type a whole number (<code>-3</code>), a decimal (<code>0.5</code>) or a fraction (<code>-1/3</code>).');
+        } else {
           var acierta = igF(r, e.sol);
-          var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
-          if (marc.hechas[clave] === undefined) {
+          if (marc.hechas[clave] === undefined && !(marc.vistas && marc.vistas[clave])) {
             marc.hechas[clave] = acierta;
             if (acierta) { marc.aciertos++; marc.racha++; } else { marc.fallos++; marc.racha = 0; }
-          } else if (marc.hechas[clave] !== acierta) {
-            if (acierta) { marc.aciertos++; marc.fallos--; marc.racha++; }
-            else { marc.aciertos--; marc.fallos++; marc.racha = 0; }
-            marc.hechas[clave] = acierta;
           }
           if (acierta) {
-            h += bien('<b>Correct.</b> The answer is ' + K(e.solTex) + '. Current streak: <b>' +
-              marc.racha + '</b>.');
+            h += bien('<b>Correct.</b> The answer is ' + K(e.solTex) + '. Current streak: <b>' + marc.racha + '</b>.');
           } else {
-            h += mal('<b>That is not right.</b> You wrote ' + K(FT(r)) + ' and the answer is ' +
-              K(e.solTex) + '. Here is the complete solution:');
-            h += titulo('Step-by-step solution');
-            h += solucionEjercicio(e);
-            h += S.resultado(K(e.solTex), 'solution of the exercise');
+            h += mal('<b>That is not right.</b> You wrote ' + K(FT(r)) + '. Check your working and try again, or press <b>See the solution</b>.');
             h += ref('Review <b>section ' + e.apartado + '</b> of the topic: ' + e.tipoTxt + '.');
           }
-        } else {
-          h += pista('If you get stuck, tick <b>See the solution</b>: the worked solution appears ' +
-            'in full, step by step, without counting as a mistake.');
         }
 
-        if (v.ver && !(contestado && r !== null && !igF(r, e.sol))) {
+        if (verSol) {
           h += titulo('Step-by-step solution');
           h += solucionEjercicio(e);
           h += S.resultado(K(e.solTex), 'solution of the exercise');
@@ -2298,6 +2299,12 @@
         ]);
         return h;
       }, EJEMPLO));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -2305,9 +2312,9 @@
      ================================================================== */
   var APS = [
     { ap: '2.1', t: 'What is a determinant' },
-    { ap: '2.2', t: 'Determinants of order 2' },
-    { ap: '2.3', t: 'Determinants of order 3: Sarrus' },
-    { ap: '2.4', t: 'Properties of determinants' },
+    { ap: '2.2', t: 'Determinants of order 2 and 3' },
+    { ap: '2.3', t: 'Properties of determinants' },
+    { ap: '2.4', t: 'Calculating with the properties' },
     { ap: '2.5', t: 'Minor' },
     { ap: '2.6', t: 'Cofactor of an element' },
     { ap: '2.7', t: 'Cofactor expansion along a line' },
@@ -2359,26 +2366,42 @@
         'have minors and a rank). And singular matrices do have a determinant: it is 0.';
       c.chk = { clase: 'opcion' };
     } else if (q === 2) {
-      c.tipo = 'num';
-      A = matNums(rnd, 2, 2, -5, 5);
-      c.A = A;
-      c.enunciado = 'Calculate this determinant of order 2.';
-      c.tex = alg().detTex(A);
-      c.sol = alg().det(A);
-      c.chk = { clase: 'det', A: A };
-      c.explicacion = 'For order 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': product of the ' +
-        'main diagonal minus the product of the other one. Here we get ' + FT(alg().det(A)) + '.';
+      /* orden 2 u orden 3 (Sarrus), según la semilla */
+      if (rnd() < 0.5) {
+        c.tipo = 'num';
+        A = matNums(rnd, 2, 2, -5, 5);
+        c.A = A;
+        c.enunciado = 'Calculate this determinant of order 2.';
+        c.tex = alg().detTex(A);
+        c.sol = alg().det(A);
+        c.chk = { clase: 'det', A: A };
+        c.explicacion = 'For order 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': product of the ' +
+          'main diagonal minus the product of the other one. Here we get ' + FT(alg().det(A)) + '.';
+      } else {
+        c.tipo = 'num';
+        A = matNums(rnd, 3, 3, -4, 4);
+        c.A = A;
+        c.enunciado = 'Calculate this determinant of order 3 with Sarrus’ rule.';
+        c.tex = alg().detTex(A);
+        c.sol = alg().det(A);
+        c.chk = { clase: 'det', A: A };
+        c.explicacion = 'Sarrus: the three products along the main diagonal and its parallels are added with ' +
+          '<b>+</b>, and the three of the other diagonal with <b>−</b>. Note: Sarrus works <b>only</b> for ' +
+          'order 3.';
+      }
     } else if (q === 3) {
       c.tipo = 'num';
-      A = matNums(rnd, 3, 3, -4, 4);
-      c.A = A;
-      c.enunciado = 'Calculate this determinant of order 3 with Sarrus’ rule.';
-      c.tex = alg().detTex(A);
-      c.sol = alg().det(A);
-      c.chk = { clase: 'det', A: A };
-      c.explicacion = 'Sarrus: the three products along the main diagonal and its parallels are added with ' +
-        '<b>+</b>, and the three of the other diagonal with <b>−</b>. Note: Sarrus works <b>only</b> for ' +
-        'order 3.';
+      var d3 = dadoNoCero(rnd, -5, 5), k3 = [2, -1, 3][dado(rnd, 0, 2)];
+      var kA = (k3 === -1 ? '-' : String(k3)) + 'A';
+      var par = function (x) { return x < 0 ? '(' + x + ')' : String(x); };
+      c.enunciado = 'A matrix ' + K('A') + ' of order 3 has ' + K('|A| = ' + d3) +
+        '. What is ' + K('|' + kA + '|') + '?';
+      c.sol = new Frac(k3 * k3 * k3 * d3);
+      c.chk = { clase: 'kA', d: d3, k: k3 };
+      c.explicacion = 'Multiplying the whole matrix by ' + K(String(k3)) +
+        ' multiplies <b>each</b> of its 3 rows, and one factor comes out of each row (property 5): ' +
+        K('|kA| = k^{3}\\,|A|') + '. Here, ' + K(par(k3) + '^{3}\\cdot ' + par(d3) + ' = ' + (k3 * k3 * k3 * d3)) +
+        '. The typical mistake is to answer ' + K('k\\,|A|') + '.';
     } else if (q === 4) {
       c.tipo = 'opcion';
       c.enunciado = 'A square matrix has two <b>proportional</b> rows. What is the value of ' +
@@ -2490,7 +2513,8 @@
       c.sol = new Frac(alg().rango(A));
       c.chk = { clase: 'rango', A: A };
       c.explicacion = 'The rank is the order of the largest non-zero minor. If the determinant of order 3 ' +
-        'vanishes, you go down to the minors of order 2; if any of them is non-zero, the rank is 2.';
+        'vanishes, you go down to the minors of order 2; if any of them is non-zero, the rank is 2.' +
+        ' If they are all zero and the matrix is not the zero matrix, the rank is 1.';
     } else if (q === 12) {
       c.tipo = 'opcion';
       c.enunciado = 'You are calculating the rank by bordered minors and you find a minor of order ' +
@@ -2514,12 +2538,12 @@
       var b13 = a13 * dado(rnd, -3, 3);
       c.enunciado = 'For what value of ' + K('k') + ' is there <b>no</b> inverse of ' +
         'the matrix whose determinant is ' + K((a13 === 1 ? 'k' : a13 + 'k') +
-        (b13 >= 0 ? '+' + b13 : b13)) + '? (Type the value of ' + K('k') + '.)';
-      c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13);
+        (b13 > 0 ? '+' + b13 : (b13 || ''))) + '? (Type the value of ' + K('k') + '.)';
+      c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 > 0 ? '+' + b13 : (b13 || ''));
       c.sol = new Frac(-b13, a13);
       c.chk = { clase: 'raiz', a: a13, b: b13 };
       c.explicacion = 'There is no inverse exactly when ' + K('|A| = 0') + '. Solving ' +
-        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13) + ' = 0') + ' we get ' +
+        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 > 0 ? '+' + b13 : (b13 || '')) + ' = 0') + ' we get ' +
         K('k = ' + FT(new Frac(-b13, a13))) + '. For any other value, the matrix is regular.';
     } else if (q === 14) {
       c.tipo = 'num';
@@ -2627,8 +2651,10 @@
           id: 'anterior', label: 'Previous', type: 'button',
           click: function (c, api) {
             var k = ent(c.n.value, 1, 15, 1);
+            if (!c._resAE) c._resAE = {};
+            c._resAE[k] = String(c.resp.value || '');
             c.n.value = String(Math.max(1, k - 1));
-            c.resp.value = (c._resAE && c._resAE[ent(c.n.value, 1, 15, 1)]) || '';
+            c.resp.value = c._resAE[ent(c.n.value, 1, 15, 1)] || '';
             if (api && api.run) api.run();
           }
         },
@@ -2637,6 +2663,7 @@
           click: function (c, api) {
             if (!c._resAE) c._resAE = {};
             c._resAE[ent(c.n.value, 1, 15, 1)] = String(c.resp.value || '');
+            if (!c._verAE) c._corrAE = JSON.parse(JSON.stringify(c._resAE));
             c._verAE = true;
             if (api && api.run) api.run();
           }
@@ -2644,7 +2671,7 @@
         {
           id: 'reinicia', label: 'Start over', type: 'button',
           click: function (c, api) {
-            c._resAE = {}; c._verAE = false; c.n.value = '1'; c.resp.value = '';
+            c._resAE = {}; c._verAE = false; c._corrAE = null; c.n.value = '1'; c.resp.value = '';
             if (api && api.run) api.run();
           }
         },
@@ -2661,12 +2688,22 @@
       safe(function (v, ctl) {
         var semilla = ent(v.semilla, 1, 999, 1);
         var idx = ent(v.n, 1, 15, 1);
-        var res = (ctl && ctl._resAE) || {};
-        if (ctl && !ctl._resAE) ctl._resAE = res;
-        /* la respuesta que se ve en la casilla cuenta para la cuestión actual */
-        var vivo = {}, kk;
-        for (kk in res) if (Object.prototype.hasOwnProperty.call(res, kk)) vivo[kk] = res[kk];
-        if (String(v.resp || '').trim() !== '') vivo[idx] = String(v.resp);
+        /* al cambiar de semilla el test es otro: se borran las respuestas */
+        if (ctl._semAE !== undefined && ctl._semAE !== semilla) {
+          ctl._resAE = {}; ctl._verAE = false; ctl._corrAE = null;
+          ctl.resp.value = ''; v.resp = '';
+        }
+        var res = ctl._resAE || (ctl._resAE = {});
+        /* al cambiar de cuestión a mano, la casilla muestra lo guardado */
+        if (ctl._semAE === semilla && ctl._idxAE !== idx) {
+          ctl.resp.value = res[idx] || ''; v.resp = ctl.resp.value;
+        }
+        ctl._semAE = semilla; ctl._idxAE = idx;
+        /* la casilla cuenta para la cuestión actual; tras corregir, la
+           corrección queda fija */
+        var base = ctl._verAE && ctl._corrAE ? ctl._corrAE : res, vivo = {}, kk;
+        for (kk in base) if (Object.prototype.hasOwnProperty.call(base, kk)) vivo[kk] = base[kk];
+        if (!ctl._verAE && String(v.resp || '').trim() !== '') vivo[idx] = String(v.resp);
 
         var c = generaCuestion(idx, semilla);
         var h = '';
@@ -2689,7 +2726,9 @@
             '<code>-1/3</code>. Fractions must be exact. Press <b>Save answer</b>. ' + AE_CORRIGE);
         }
         var guardada = vivo[idx];
-        if (guardada !== undefined && String(guardada).trim() !== '') {
+        if (ctl._verAE) {
+          /* ya corregido: la tabla de abajo recoge todas las respuestas */
+        } else if (guardada !== undefined && String(guardada).trim() !== '') {
           h += pista('Saved answer to this question: <b>' + S.esc(String(guardada)) +
             '</b>. You can change it and save again.');
         } else {
@@ -2721,6 +2760,7 @@
         var aciertos = 0;
         estado.forEach(function (x) { if (x === true) aciertos++; });
         h += titulo('Marking and score');
+        h += pista('The marking is for the answers you had when you pressed <b>Mark all</b>. To repeat the test, press <b>Start over</b> or change the seed.');
         h += figPuntuacion(estado);
         var nota = Math.round(1000 * aciertos / 15) / 100;
         h += S.resultado(K('\\text{' + aciertos + ' of 15}') + ' \u00B7 grade ' + S.etq(nota, 2),

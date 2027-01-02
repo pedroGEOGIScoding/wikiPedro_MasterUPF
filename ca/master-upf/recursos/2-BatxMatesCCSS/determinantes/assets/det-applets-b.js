@@ -2386,18 +2386,20 @@
   }
 
   R.retoPropiedades = function (node) {
-    var marcador = { intentos: 0, aciertos: 0, hechos: {} };
-    var verSol = false;
+    var marcador = { intentos: 0, aciertos: 0, hechos: {}, vistas: {} };
+    var verSol = false, solDe = null;
 
     function limpia(c) {
       verSol = false;
+      solDe = null;
+      if (c) c._corr = null;
       if (c && c.resp) c.resp.value = '';
     }
 
-    return S.shell(node, 'Repte de propietats',
+    var api = S.shell(node, 'Repte de propietats',
       'L\'applet genera un determinant que <b>es pot resoldre amb propietats</b>, sense ' +
       'desenvolupar-lo ni aplicar Sarrus. Mira\'l bé, decideix quina propietat el resol i escriu el seu ' +
-      'valor en <b>La teva resposta</b>: es corregeix només. S\'admet un enter (<code>-12</code>), un ' +
+      'valor a <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). S\'admet un enter (<code>-12</code>), un ' +
       'decimal amb coma (<code>0,5</code>) o una fracció (<code>3/4</code>). ' +
       'Amb <b>Nou repte</b> passa al següent i amb <b>Visualitza la solució</b> apareix la cadena ' +
       'completa de propietats. El marcador va comptant els teus encerts.',
@@ -2410,6 +2412,7 @@
         { id: 'semilla', label: 'Llavor', type: 'number', min: 1, max: 9999, value: 5, ancho: '9rem' },
         { id: 'n', label: 'Repte número', type: 'number', min: 1, max: 500, value: 1, ancho: '9rem' },
         { id: 'resp', label: 'La teva resposta', type: 'text', value: '', ancho: '13rem', place: '0' },
+        { id: 'comprobar', label: 'Comprova', type: 'button', click: function (c) { c._chk = true; } },
         {
           id: 'sig', label: 'Nou repte', type: 'button',
           click: function (c) { c.n.value = String(Number(c.n.value || 1) + 1); limpia(c); }
@@ -2421,7 +2424,7 @@
         { id: 'ver', label: 'Visualitza la solució', type: 'button', click: function () { verSol = true; } },
         {
           id: 'cero', label: 'Reinicia el marcador', type: 'button',
-          click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {} }; limpia(c); }
+          click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {}, vistas: {} }; limpia(c); }
         },
         chips([
           { txt: 'Tanda completa', tip: 'Reptes de totes les propietats',
@@ -2445,9 +2448,43 @@
             } }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var Q = generaReto(v.semilla, v.n, v.tipo);
         var clave = Q.semilla + '/' + Q.numero;
+        if (verSol) { solDe = clave; verSol = false; }
+        var ver = solDe === clave;
+        if (ver) marcador.vistas[clave] = true;
+
+        /* --- corrección: solo con «Comprobar» o Intro; cuenta la primera --- */
+        var crudo = String(v.resp === undefined ? '' : v.resp).trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = clave + '|' + crudo; }
+        var msg;
+        if (crudo === '') {
+          msg = pista('Escriu el valor del determinant a <b>La teva resposta</b> i prem <b>Comprova</b>. ' + Q.pista);
+        } else if (ctl._corr !== clave + '|' + crudo) {
+          msg = pista('Prem <b>Comprova</b> (o Retorn) per corregir la resposta.');
+        } else {
+          var leido = null, err = null;
+          try { leido = FR(crudo); }
+          catch (e) {
+            err = 'No he entès «' + crudo + '». Escriu un enter (per exemple 0), un decimal amb coma (0,5) o una fracció (3/4).';
+          }
+          if (err) {
+            msg = mal('<b>Resposta il·legible.</b> ' + S.esc(err));
+          } else {
+            var ok = igF(leido, Q.valor);
+            if (!marcador.hechos[clave] && !marcador.vistas[clave]) {
+              marcador.hechos[clave] = true;
+              marcador.intentos++;
+              if (ok) marcador.aciertos++;
+            }
+            msg = ok
+              ? bien('<b>Correcte.</b> El determinant val ' + K(FT(Q.valor)) +
+                  '. I l\'important: es resol amb propietats, sense desenvolupar res.')
+              : mal('<b>Encara no.</b> Has escrit ' + K(FT(leido)) + ' i no és el valor correcte. ' +
+                  S.esc(Q.pista) + ' Torna-ho a intentar o prem <b>Visualitza la solució</b>.');
+          }
+        }
 
         /* --- figura del reto --- */
         var cw = anchoCelda(Q.n + 2);
@@ -2472,47 +2509,20 @@
             { size: 16, weight: '600', anchor: 'start', fill: COL.gris, family: FAM_OP });
         });
         var yPie = g.y1 + 78;
-        if (verSol) {
+        if (ver) {
           body += S.txt(40, yPie, 'solució: ' + nt(Q.valor),
             { size: 22, weight: '700', anchor: 'start', fill: COL.verde, family: FAM_OP });
         } else {
-          body += S.txt(40, yPie, 'escriu la teva resposta en el control «La teva resposta»',
+          body += S.txt(40, yPie, 'escriu la resposta i prem «Comprova»',
             { size: 18, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var h = figura(body, Math.max(xT + 340, g.x1 + 60), yPie + 40,
           'Determinant del repte', 'Determinant d\'ordre ' + Q.n +
           ' que es resol aplicant propietats.');
 
-        /* --- corrección --- */
-        var crudo = String(v.resp === undefined ? '' : v.resp).trim();
-        if (crudo === '') {
-          h += pista('Escriu el valor del determinant a <b>La resposta</b>. ' + Q.pista);
-        } else {
-          var leido = null, err = null;
-          try { leido = FR(crudo); }
-          catch (e) {
-            err = 'No he entès «' + crudo + '». Escriu un enter (per exemple 0), un decimal ' +
-              'amb coma (0,5) o una fracció (3/4).';
-          }
-          if (err) {
-            h += mal('<b>Resposta il·legible.</b> ' + S.esc(err));
-          } else {
-            var ok = igF(leido, Q.valor);
-            if (!marcador.hechos[clave]) {
-              marcador.hechos[clave] = true;
-              marcador.intentos++;
-              if (ok) marcador.aciertos++;
-            }
-            h += (ok
-              ? bien('<b>Correcte.</b> El determinant val ' + K(FT(Q.valor)) +
-                  '. I l\'important: es resol amb propietats, sense desenvolupar res.')
-              : mal('<b>Encara no.</b> Has escrit ' + K(FT(leido)) + ' i no és el valor correcte. ' +
-                  S.esc(Q.pista) + ' Torna-ho a intentar o prem <b>Visualitza la solució</b>.'));
-            if (!ok) verSol = true;
-          }
-        }
+        h += msg;
 
-        if (verSol) {
+        if (ver) {
           h += titulillo('Cadena de propietats que resol el repte · ' + Q.titulo);
           Q.cadena.forEach(function (t, q) {
             h += S.paso(String(q + 1), '<p>' + S.texifica(t) + '</p>', 'detb-ok');
@@ -2521,16 +2531,21 @@
           h += parrafo('<b>Resposta correcta:</b> <code>' + S.esc(nt(Q.valor)) + '</code>');
         }
 
-        h += S.resultado(marcador.aciertos + ' / ' + marcador.intentos, 'reptes encertats');
+        h += S.resultado(marcador.aciertos + ' / ' + marcador.intentos, 'reptes encertats a la primera');
         h += S.kvs([
           'reptes intentats: <b>' + marcador.intentos + '</b>',
           'encerts: <b>' + marcador.aciertos + '</b>',
           'errors: <b>' + (marcador.intentos - marcador.aciertos) + '</b>'
         ]);
-        h += pista('Cada repte compta una sola vegada en el marcador, així que pots corregir-te sense ' +
-          'penalització. Amb <b>Reinicia el marcador</b> tornes a començar de zero.');
+        h += pista('Cada repte compta una sola vegada al marcador, amb la primera resposta que comprovis (si abans demanes la solució, no compta). Després pots continuar provant sense penalització. Amb <b>Reinicia el marcador</b> tornes a començar de zero.');
         return h;
       }));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

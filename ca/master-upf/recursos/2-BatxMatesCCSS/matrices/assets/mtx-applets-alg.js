@@ -1667,7 +1667,7 @@
       z.escalar = r.escalar
         ? 'Sí: és diagonal i tots els elements de la diagonal són iguals a $' + fTex(A.a[0][0]) + '$, és a dir, $A = ' + fTex(A.a[0][0]) + ' I_{' + f + '}$.'
         : (r.diagonal
-          ? 'No: és diagonal, però els elements de la diagonal no són tots iguals ($' + fTex(A.a[0][0]) + '$ y $' + fTex(A.a[1][1]) + '$).'
+          ? 'No: és diagonal, però els elements de la diagonal no són tots iguals ($' + fTex(A.a[0][0]) + '$ i $' + fTex(A.a[1][1]) + '$).'
           : 'No: una matriu escalar és diagonal amb tots els elements de la diagonal iguals.');
       z.identidad = r.identidad
         ? 'Sí: és diagonal i tots els elements de la diagonal valen $1$: és $I_{' + f + '}$.'

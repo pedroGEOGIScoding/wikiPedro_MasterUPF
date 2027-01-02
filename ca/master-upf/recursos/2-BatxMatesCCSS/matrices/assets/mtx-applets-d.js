@@ -402,7 +402,7 @@
       '   · percentatge d\'encerts: ' + Math.round(100 * aciertos / total) + ' %',
       { size: 20, weight: '600', fill: COL.gris });
     return M.svgWrap(b, W, H, 'Marcador d\'encerts i fallades',
-      'El marcador guarda una sola resposta per qüestió: si la corregeixes, es queda l\'última.');
+      'El marcador desa una sola resposta per qüestió: la primera que comprovis.');
   }
 
   /* ==================================================================
@@ -780,7 +780,7 @@
 
         h += titulo('Pas 3 · la matriu de la fórmula');
         h += parrafo('S\'intercanvien ' + K('a') + ' i ' + K('d') + ' (la diagonal principal) i es ' +
-          'canvia el signe a ' + K('b') + ' y a ' + K('c') + ' (la diagonal secundària). Aquesta matriu és ' +
+          'canvia el signe a ' + K('b') + ' i a ' + K('c') + ' (la diagonal secundària). Aquesta matriu és ' +
           '<b>adjunta transposada</b>, encara que de moment n\'hi ha prou amb recordar el dibuix.');
         h += caja('Intercanvia i canvia els signes',
           '\\left(\\begin{array}{cc} d & -b \\\\ -c & a \\end{array}\\right) = ' + alg().matTex(res.adjunta));
@@ -1985,17 +1985,19 @@
      ------------------------------------------------------------------ */
   R.autoevaluacion = function (node) {
     var marcador = {};                              /* clavePregunta -> true/false */
-    var verSol = false;
+    var verSol = false, solDe = null, vistas = {};
 
     function limpia(c) {
       verSol = false;
+      solDe = null;
+      if (c) c._corr = null;
       if (c && c.resp) c.resp.value = '';
     }
 
-    return M.shell(node, 'Autoavaluació del tema',
-      'Qüestions <b>generades a l\'atzar</b> sobretot el tema: dimensions, tipus de matriu, ' +
+    var api = M.shell(node, 'Autoavaluació del tema',
+      'Qüestions <b>generades a l\'atzar</b> sobre tot el tema: dimensions, tipus de matriu, ' +
       'transposada, suma i resta, producte, potències, rang, inversa i equacions matricials. ' +
-      'Escriu la teva resposta al camp <b>La resposta</b> i es corregeix a l\'instant. Segons la ' +
+      'Escriu la resposta al camp <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). Segons la ' +
       'qüestió cal escriure un <b>número</b> (val una fracció: <code>3/4</code>), una ' +
       '<b>matriu per files</b> (<code>2 1; 1 1</code>, o amb fraccions <code>1/2 3; 0 -2</code>), ' +
       'una <b>dimensió</b> (<code>3x2</code>) o simplement <code>sí</code> / <code>no</code>. ' +
@@ -2012,6 +2014,7 @@
           id: 'resp', label: 'La teva resposta', type: 'text', value: '', ancho: '18rem',
           place: '3/4 · 2 1; 1 1 · 3x2 · sí'
         },
+        { id: 'comprobar', label: 'Comprova', type: 'button', click: function (c) { c._chk = true; } },
         {
           id: 'sig', label: 'Següent qüestió', type: 'button',
           click: function (c) { c.n.value = String(Number(c.n.value || 1) + 1); limpia(c); }
@@ -2061,13 +2064,19 @@
           {
             txt: 'Reinicia el marcador', tip: 'posa els encerts a zero',
             set: { n: 1 },
-            extra: function (c) { marcador = {}; limpia(c); }
+            extra: function (c) { marcador = {}; vistas = {}; limpia(c); }
           }
         ])
       ],
-      safe(function (v) {
+      safe(function (v, ctl) {
         var Q = generaCuestion(v.tipo, v.semilla, v.n);
-        var C = corrigeQ(Q, v.resp);
+        if (verSol) { solDe = Q.clavePregunta; verSol = false; }
+        var ver = solDe === Q.clavePregunta;
+        if (ver) vistas[Q.clavePregunta] = true;
+        /* solo se corrige con «Comprobar» o Intro */
+        var texto = String(v.resp === undefined ? '' : v.resp).trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = Q.clavePregunta + '|' + texto; }
+        var C = ctl._corr === Q.clavePregunta + '|' + texto ? corrigeQ(Q, v.resp) : null;
 
         var h = '<div class="ap-enun"><b>Qüestió ' + Q.numero + ' · ' + M.esc(Q.titulo) + '</b>' +
           '<div class="mtxd-ref">llavor ' + Q.semilla + ' · tema: ' + M.esc(nombreQ(Q.tipo)) + '</div>' +
@@ -2075,14 +2084,15 @@
         h += parrafo('<b>Com es contesta:</b> ' + Q.pide);
 
         if (!C) {
-          h += aviso('Escriu la teva resposta al camp <b>La resposta</b> i es corregirà sola. ' +
-            'Si t\'encalles, prem <b>Visualitza la solució</b> per a tenir l\'explicació pas a pas.');
+          h += aviso(texto === ''
+            ? 'Escriu la resposta al camp <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). Si t\'encalles, prem <b>Visualitza la solució</b> per tenir l\'explicació pas a pas.'
+            : 'Prem <b>Comprova</b> (o Retorn) per corregir la resposta.');
           h += pista(Q.pista);
         } else if (C.error) {
           h += aviso('<b>No he pogut llegir la teva resposta.</b> ' + M.esc(C.msg));
           h += pista(Q.pista);
         } else {
-          marcador[Q.clavePregunta] = C.ok;
+          if (marcador[Q.clavePregunta] === undefined && !vistas[Q.clavePregunta]) marcador[Q.clavePregunta] = C.ok;
           h += C.ok
             ? bien('<b>Correcte.</b> ' + C.msg)
             : mal('<b>Encara no.</b> ' + C.msg + ' Torna-ho a intentar o prem <b>Visualitza la solució</b>.');
@@ -2092,7 +2102,7 @@
           if (!C.ok) h += pista(Q.pista);
         }
 
-        if (verSol) {
+        if (ver) {
           h += titulo('Solució pas a pas');
           h += Q.explica();
           h += '<div class="mtxd-solucion"><b>Resposta correcta:</b> <code>' +
@@ -2104,7 +2114,7 @@
         for (i = 0; i < claves.length; i++) if (marcador[claves[i]]) aciertos++;
         var fallos = claves.length - aciertos;
 
-        h += M.resultado(aciertos + ' / ' + claves.length, 'qüestions encertades');
+        h += M.resultado(aciertos + ' / ' + claves.length, 'qüestions encertades a la primera');
         h += figMarcador(aciertos, fallos);
         h += M.kvs([
           'tema = <b>' + M.esc(nombreQ(Q.tipo)) + '</b>',
@@ -2114,12 +2124,16 @@
           'encerts = <b>' + aciertos + '</b>',
           'errors = <b>' + fallos + '</b>'
         ]);
-        h += parrafo('Cada qüestió compta una sola vegada en el marcador: si la corregeixes, es guarda el teu ' +
-          'últim intent. Amb la <b>mateixa llavor</b> surten sempre les mateixes qüestions, així que ' +
-          'pots repetir la tanda o compartir-la amb un company.');
+        h += parrafo('El marcador només compta la primera resposta que comprovis a cada qüestió (si abans demanes la solució, no compta). Amb la <b>mateixa llavor</b> surten sempre les mateixes qüestions, així que pots repetir la tanda o compartir-la amb un company.');
         return h;
       }, 'Escriu la resposta amb el format que demana la qüestió: un nombre com <code>3/4</code>, ' +
         'una matriu com <code>2 1; 1 1</code>, una dimensió com <code>3x2</code> o <code>sí</code> / <code>no</code>.'));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================

@@ -755,7 +755,7 @@
       (racha === undefined ? '' : '   \u00B7   racha actual: ' + racha),
       { size: 20, weight: '700', fill: COL.gris });
     return fig(b, 'Marcador de aciertos y fallos',
-      'El marcador guarda una sola respuesta por cuesti\u00F3n: si la corriges, se queda la \u00FAltima.');
+      'El marcador guarda una sola respuesta por cuestión: la primera que compruebes.');
   }
 
   /* ------------------------------------------------------------------
@@ -1558,13 +1558,13 @@
      6 · Tema 2.15 · ¿regular o singular?
      ================================================================== */
   R.existeInversa = function (node) {
-    return S.shell(node, '\u00BFRegular o singular? El criterio del determinante',
+    var api = S.shell(node, '\u00BFRegular o singular? El criterio del determinante',
       'Una matriz cuadrada tiene inversa <b>si y solo si</b> su determinante no es cero. Escribe una ' +
       'matriz cuadrada por filas: <code>2 1; 1 1</code> (o una fila por línea; valen fracciones como ' +
       '<code>1/2</code>) y el applet la clasifica. Debajo hay una <b>bater\u00EDa</b> de matrices ya ' +
       'clasificadas y un <b>juego de decisi\u00F3n r\u00E1pida</b>: mira la matriz, decide si tiene ' +
-      'inversa, escribe <code>sí</code> o <code>no</code> y pulsa <b>Comprobar</b>. El contador lleva ' +
-      'los aciertos.',
+      'inversa, escribe <code>sí</code> o <code>no</code> y pulsa <b>Comprobar</b> (o Intro). El marcador solo tiene en cuenta ' +
+      'tu primera respuesta a cada matriz.',
       [
         {
           id: 'A', label: 'Matriz A (una fila por línea)', type: 'textarea', rows: 4,
@@ -1578,7 +1578,7 @@
         },
         {
           id: 'comprueba', label: 'Comprobar', type: 'button',
-          click: function (c, api) { c._verJuego = true; if (api && api.run) api.run(); }
+          click: function (c) { c._chk = true; }
         },
         {
           id: 'otra', label: 'Otra matriz del juego', type: 'button',
@@ -1589,7 +1589,7 @@
         },
         {
           id: 'reinicia', label: 'Reiniciar el marcador', type: 'button',
-          click: function (c) { c.n.value = '1'; c.resp.value = ''; }
+          click: function (c) { c._marcadorEI = null; c._corr = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
           { txt: 'Regular de orden 3', tip: 'determinante distinto de cero', set: { A: '1 2 3\n0 1 4\n5 6 0' } },
@@ -1701,9 +1701,13 @@
         var dijoSi = (resp === 'si' || resp === 's' || resp === 'sí' || resp === 'yes' || resp === 'regular');
         var dijoNo = (resp === 'no' || resp === 'n' || resp === 'singular');
 
+        var firma = 'm' + semilla + '-' + idx + '|' + resp;
+        if (ctl._chk) { ctl._chk = false; ctl._corr = firma; }
         if (resp === '') {
           h += aviso('Escribe <code>sí</code> o <code>no</code> en la casilla ' +
             '<b>\u00BFTiene inversa?</b> y pulsa <b>Comprobar</b>.');
+        } else if (ctl._corr !== firma) {
+          h += aviso('Pulsa <b>Comprobar</b> (o Intro) para ver si aciertas.');
         } else if (!dijoSi && !dijoNo) {
           h += aviso('No entiendo la respuesta \u00AB' + S.esc(resp) + '\u00BB. Escribe exactamente ' +
             '<code>sí</code> o <code>no</code>.');
@@ -1713,13 +1717,9 @@
           if (marc.hechas[clave] === undefined) {
             marc.hechas[clave] = acierta;
             if (acierta) { marc.aciertos++; marc.racha++; } else { marc.fallos++; marc.racha = 0; }
-          } else if (marc.hechas[clave] !== acierta) {
-            if (acierta) { marc.aciertos++; marc.fallos--; marc.racha++; }
-            else { marc.aciertos--; marc.fallos++; marc.racha = 0; }
-            marc.hechas[clave] = acierta;
           }
           if (acierta) {
-            h += bien('<b>\u00A1Correcto!</b> ' + K('|A| = ' + FT(dM)) + ', as\u00ED que la matriz es ' +
+            h += bien('<b>Correcto.</b> ' + K('|A| = ' + FT(dM)) + ', as\u00ED que la matriz es ' +
               (esRegular ? '<b>regular</b> y s\u00ED tiene inversa.' : '<b>singular</b> y no tiene inversa.'));
           } else {
             h += mal('<b>No.</b> ' + K('|A| = ' + FT(dM)) + ', as\u00ED que la matriz es ' +
@@ -1746,6 +1746,12 @@
           'singular.');
         return h;
       }, EJEMPLO));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -1992,7 +1998,7 @@
      ================================================================== */
   var TIPOS = [
     { id: 'det2', txt: 'Determinante de orden 2', ap: '2.2' },
-    { id: 'det3', txt: 'Determinante de orden 3 por Sarrus', ap: '2.3' },
+    { id: 'det3', txt: 'Determinante de orden 3 por Sarrus', ap: '2.2' },
     { id: 'det4', txt: 'Determinante de orden 4 haciendo ceros', ap: '2.9' },
     { id: 'rango', txt: 'Rango de una matriz', ap: '2.12' },
     { id: 'adjunto', txt: 'Adjunto de un elemento', ap: '2.6' },
@@ -2102,6 +2108,7 @@
     if (chk.clase === 'adjM') return alg().matAdjuntos(chk.A).a[chk.i][chk.j];
     if (chk.clase === 'cuenta') return new Frac(alg().cuentaMenores(chk.f, chk.c, chk.h));
     if (chk.clase === 'raiz') return new Frac(-chk.b, chk.a);
+    if (chk.clase === 'kA') return new Frac(chk.k * chk.k * chk.k * chk.d);
     throw Error('No s\u00E9 comprobar una respuesta de la clase «' + chk.clase + '».');
   }
 
@@ -2169,13 +2176,13 @@
   }
 
   R.entrenador = function (node) {
-    return S.shell(node, 'Entrenador de ejercicios del tema',
+    var api = S.shell(node, 'Entrenador de ejercicios del tema',
       'Ejercicios generados al azar de todo el tema. Elige el <b>tipo</b> y la <b>dificultad</b>, ' +
-      'escribe la respuesta en la casilla y pulsa <b>Comprobar</b>. Los n\u00FAmeros se escriben como ' +
+      'escribe la respuesta en la casilla y pulsa <b>Comprobar</b> (o Intro). Los n\u00FAmeros se escriben como ' +
       '<code>-3</code>, <code>0,5</code> o <code>-1/3</code>: las fracciones se dan <b>exactas</b>, ' +
       'nunca como <code>0,3333</code>. Con <b>Ejercicio nuevo</b> pasas al siguiente; con <b>Ver la ' +
       'soluci\u00F3n</b> aparece la resoluci\u00F3n completa paso a paso. La <b>semilla</b> fija la ' +
-      'serie: con la misma semilla salen siempre los mismos ejercicios.',
+      'serie: con la misma semilla salen siempre los mismos ejercicios. En el marcador cuenta la primera respuesta que compruebes en cada ejercicio.',
       [
         {
           id: 'tipo', label: 'Tipo de ejercicio', type: 'select', value: 'mezcla', ancho: '17rem',
@@ -2196,14 +2203,13 @@
         { id: 'resp', label: 'Tu respuesta', type: 'text', value: '', ancho: '11rem', place: '-3   0,5   -1/3' },
         {
           id: 'comprueba', label: 'Comprobar', type: 'button',
-          click: function (c, api) { if (api && api.run) api.run(); }
+          click: function (c) { c._chk = true; }
         },
         {
           id: 'nuevo', label: 'Ejercicio nuevo', type: 'button',
           click: function (c) {
             c.n.value = String(Math.min(199, ent(c.n.value, 1, 199, 1) + 1));
             c.resp.value = '';
-            if (c.ver) { c.ver.checked = false; }
           }
         },
         {
@@ -2213,20 +2219,20 @@
             c.resp.value = '';
           }
         },
-        { id: 'ver', label: 'Ver la soluci\u00F3n', type: 'check', value: false, ancho: '13rem' },
+        { id: 'ver', label: 'Ver la soluci\u00F3n', type: 'button', click: function (c) { c._pideSol = true; } },
         {
           id: 'reinicia', label: 'Reiniciar el marcador', type: 'button',
-          click: function (c) { c._marcadorEN = null; c.n.value = '1'; c.resp.value = ''; }
+          click: function (c) { c._marcadorEN = null; c._corr = null; c._solDe = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
-          { txt: 'Orden 2 f\u00E1cil', tip: 'para calentar', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '', ver: false } },
-          { txt: 'Sarrus', tip: 'determinantes de orden 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '', ver: false } },
-          { txt: 'Orden 4 haciendo ceros', tip: 'lo más largo del tema', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '', ver: false } },
-          { txt: 'Rango', tip: 'rango por menores', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
-          { txt: 'Adjuntos', tip: 'un adjunto con su signo', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
-          { txt: 'Inversa por determinantes', tip: 'un elemento de la inversa', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '', ver: false } },
-          { txt: 'Mezcla dif\u00EDcil', tip: 'de todo y con números más grandes', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '', ver: false } },
-          { txt: 'Con la soluci\u00F3n a la vista', tip: 'para estudiar el método', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '', ver: true } }
+          { txt: 'Orden 2 f\u00E1cil', tip: 'para calentar', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '' } },
+          { txt: 'Sarrus', tip: 'determinantes de orden 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '' } },
+          { txt: 'Orden 4 haciendo ceros', tip: 'lo más largo del tema', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '' } },
+          { txt: 'Rango', tip: 'rango por menores', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '' } },
+          { txt: 'Adjuntos', tip: 'un adjunto con su signo', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '' } },
+          { txt: 'Inversa por determinantes', tip: 'un elemento de la inversa', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '' } },
+          { txt: 'Mezcla dif\u00EDcil', tip: 'de todo y con números más grandes', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '' } },
+          { txt: 'Con la soluci\u00F3n a la vista', tip: 'para estudiar el método', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '' }, extra: function (c) { c._pideSol = true; } }
         ])
       ],
       safe(function (v, ctl) {
@@ -2249,43 +2255,38 @@
         h += aviso('La respuesta es <b>' + e.pide + '</b>. Escr\u00EDbela en la casilla ' +
           '<b>Tu respuesta</b> y pulsa <b>Comprobar</b>.');
 
+        var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
+        if (ctl._pideSol) { ctl._pideSol = false; ctl._solDe = clave; }
+        var verSol = ctl._solDe === clave;
+        if (verSol) (marc.vistas || (marc.vistas = {}))[clave] = true;
+        /* solo se corrige con «Comprobar» o Intro; cuenta la primera */
+        var texto = String(v.resp || '').trim();
+        if (ctl._chk) { ctl._chk = false; ctl._corr = clave + '|' + texto; }
         var r = leeNumero(v.resp);
-        var contestado = String(v.resp || '').trim() !== '';
-        if (contestado && r === null) {
-          h += mal('No entiendo la respuesta \u00AB' + S.esc(String(v.resp)) + '\u00BB. Escribe un ' +
-            'entero (<code>-3</code>), un decimal con coma (<code>0,5</code>) o una fracci\u00F3n ' +
-            '(<code>-1/3</code>).');
-        } else if (contestado) {
+        if (texto === '') {
+          h += pista('Si te atascas, pulsa <b>Ver la solución</b>: aparece la resolución completa, paso a paso, y ese ejercicio ya no cuenta en el marcador.');
+        } else if (ctl._corr !== clave + '|' + texto) {
+          h += pista('Pulsa <b>Comprobar</b> (o Intro) para corregir tu respuesta.');
+        } else if (r === null) {
+          h += mal('No entiendo la respuesta «' + S.esc(texto) + '». Escribe un entero (<code>-3</code>), un decimal con coma (<code>0,5</code>) o una fracción (<code>-1/3</code>).');
+        } else {
           var acierta = igF(r, e.sol);
-          var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
-          if (marc.hechas[clave] === undefined) {
+          if (marc.hechas[clave] === undefined && !(marc.vistas && marc.vistas[clave])) {
             marc.hechas[clave] = acierta;
             if (acierta) { marc.aciertos++; marc.racha++; } else { marc.fallos++; marc.racha = 0; }
-          } else if (marc.hechas[clave] !== acierta) {
-            if (acierta) { marc.aciertos++; marc.fallos--; marc.racha++; }
-            else { marc.aciertos--; marc.fallos++; marc.racha = 0; }
-            marc.hechas[clave] = acierta;
           }
           if (acierta) {
-            h += bien('<b>\u00A1Correcto!</b> La respuesta es ' + K(e.solTex) + '. Racha actual: <b>' +
-              marc.racha + '</b>.');
+            h += bien('<b>Correcto.</b> La respuesta es ' + K(e.solTex) + '. Racha actual: <b>' + marc.racha + '</b>.');
           } else {
-            h += mal('<b>No es correcto.</b> Has escrito ' + K(FT(r)) + ' y la respuesta es ' +
-              K(e.solTex) + '. Aqu\u00ED tienes la resoluci\u00F3n completa:');
-            h += titulo('Resoluci\u00F3n paso a paso');
-            h += solucionEjercicio(e);
-            h += S.resultado(K(e.solTex), 'soluci\u00F3n del ejercicio');
+            h += mal('<b>No es correcto.</b> Has escrito ' + K(FT(r)) + '. Revisa el cálculo y vuelve a intentarlo, o pulsa <b>Ver la solución</b>.');
             h += ref('Repasa el <b>apartado ' + e.apartado + '</b> del tema: ' + e.tipoTxt + '.');
           }
-        } else {
-          h += pista('Si te atascas, marca <b>Ver la soluci\u00F3n</b>: aparece la resoluci\u00F3n ' +
-            'completa, paso a paso, sin contar como fallo.');
         }
 
-        if (v.ver && !(contestado && r !== null && !igF(r, e.sol))) {
-          h += titulo('Resoluci\u00F3n paso a paso');
+        if (verSol) {
+          h += titulo('Resolución paso a paso');
           h += solucionEjercicio(e);
-          h += S.resultado(K(e.solTex), 'soluci\u00F3n del ejercicio');
+          h += S.resultado(K(e.solTex), 'solución del ejercicio');
         }
 
         h += figMarcador(marc.aciertos, marc.fallos, marc.racha, 'Marcador del entrenador');
@@ -2298,6 +2299,12 @@
         ]);
         return h;
       }, EJEMPLO));
+    ['resp'].forEach(function (id) {
+      api.ctl[id].addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); api.ctl._chk = true; api.run(); }
+      });
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -2305,9 +2312,9 @@
      ================================================================== */
   var APS = [
     { ap: '2.1', t: 'Qu\u00E9 es un determinante' },
-    { ap: '2.2', t: 'Determinantes de orden 2' },
-    { ap: '2.3', t: 'Determinantes de orden 3: Sarrus' },
-    { ap: '2.4', t: 'Propiedades de los determinantes' },
+    { ap: '2.2', t: 'Determinantes de orden 2 y 3' },
+    { ap: '2.3', t: 'Propiedades de los determinantes' },
+    { ap: '2.4', t: 'Cálculo usando las propiedades' },
     { ap: '2.5', t: 'Menor complementario' },
     { ap: '2.6', t: 'Adjunto de un elemento' },
     { ap: '2.7', t: 'Desarrollo por los adjuntos de una l\u00EDnea' },
@@ -2359,26 +2366,42 @@
         'tiene menores y rango). Y las matrices singulares tambi\u00E9n tienen determinante: vale 0.';
       c.chk = { clase: 'opcion' };
     } else if (q === 2) {
-      c.tipo = 'num';
-      A = matNums(rnd, 2, 2, -5, 5);
-      c.A = A;
-      c.enunciado = 'Calcula este determinante de orden 2.';
-      c.tex = alg().detTex(A);
-      c.sol = alg().det(A);
-      c.chk = { clase: 'det', A: A };
-      c.explicacion = 'En el orden 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': producto de la ' +
-        'diagonal principal menos producto de la secundaria. Aqu\u00ED sale ' + FT(alg().det(A)) + '.';
+      /* orden 2 u orden 3 (Sarrus), según la semilla */
+      if (rnd() < 0.5) {
+        c.tipo = 'num';
+        A = matNums(rnd, 2, 2, -5, 5);
+        c.A = A;
+        c.enunciado = 'Calcula este determinante de orden 2.';
+        c.tex = alg().detTex(A);
+        c.sol = alg().det(A);
+        c.chk = { clase: 'det', A: A };
+        c.explicacion = 'En el orden 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': producto de la ' +
+          'diagonal principal menos producto de la secundaria. Aqu\u00ED sale ' + FT(alg().det(A)) + '.';
+      } else {
+        c.tipo = 'num';
+        A = matNums(rnd, 3, 3, -4, 4);
+        c.A = A;
+        c.enunciado = 'Calcula este determinante de orden 3 con la regla de Sarrus.';
+        c.tex = alg().detTex(A);
+        c.sol = alg().det(A);
+        c.chk = { clase: 'det', A: A };
+        c.explicacion = 'Sarrus: los tres productos de la diagonal principal y sus paralelas suman con ' +
+          '<b>+</b>, y los tres de la secundaria con <b>\u2212</b>. Ojo: Sarrus vale <b>solo</b> para el ' +
+          'orden 3.';
+      }
     } else if (q === 3) {
       c.tipo = 'num';
-      A = matNums(rnd, 3, 3, -4, 4);
-      c.A = A;
-      c.enunciado = 'Calcula este determinante de orden 3 con la regla de Sarrus.';
-      c.tex = alg().detTex(A);
-      c.sol = alg().det(A);
-      c.chk = { clase: 'det', A: A };
-      c.explicacion = 'Sarrus: los tres productos de la diagonal principal y sus paralelas suman con ' +
-        '<b>+</b>, y los tres de la secundaria con <b>\u2212</b>. Ojo: Sarrus vale <b>solo</b> para el ' +
-        'orden 3.';
+      var d3 = dadoNoCero(rnd, -5, 5), k3 = [2, -1, 3][dado(rnd, 0, 2)];
+      var kA = (k3 === -1 ? '-' : String(k3)) + 'A';
+      var par = function (x) { return x < 0 ? '(' + x + ')' : String(x); };
+      c.enunciado = 'Una matriz ' + K('A') + ' de orden 3 tiene ' + K('|A| = ' + d3) +
+        '. ¿Cuánto vale ' + K('|' + kA + '|') + '?';
+      c.sol = new Frac(k3 * k3 * k3 * d3);
+      c.chk = { clase: 'kA', d: d3, k: k3 };
+      c.explicacion = 'Multiplicar la matriz entera por ' + K(String(k3)) +
+        ' multiplica <b>cada una</b> de sus 3 filas, y de cada fila sale un factor (propiedad 5): ' +
+        K('|kA| = k^{3}\\,|A|') + '. Aquí, ' + K(par(k3) + '^{3}\\cdot ' + par(d3) + ' = ' + (k3 * k3 * k3 * d3)) +
+        '. El error típico es contestar ' + K('k\\,|A|') + '.';
     } else if (q === 4) {
       c.tipo = 'opcion';
       c.enunciado = 'Una matriz cuadrada tiene dos filas <b>proporcionales</b>. \u00BFCu\u00E1nto vale ' +
@@ -2490,7 +2513,8 @@
       c.sol = new Frac(alg().rango(A));
       c.chk = { clase: 'rango', A: A };
       c.explicacion = 'El rango es el orden del mayor menor no nulo. Si el determinante de orden 3 se ' +
-        'anula, se baja a los menores de orden 2; si alguno no se anula, el rango es 2.';
+        'anula, se baja a los menores de orden 2; si alguno no se anula, el rango es 2.' +
+        ' Si todos se anulan y la matriz no es nula, el rango es 1.';
     } else if (q === 12) {
       c.tipo = 'opcion';
       c.enunciado = 'Est\u00E1s calculando el rango por menores orlados y encuentras un menor de orden ' +
@@ -2514,12 +2538,12 @@
       var b13 = a13 * dado(rnd, -3, 3);
       c.enunciado = '\u00BFPara qu\u00E9 valor de ' + K('k') + ' <b>no</b> existe la inversa de una ' +
         'matriz cuyo determinante vale ' + K((a13 === 1 ? 'k' : a13 + 'k') +
-        (b13 >= 0 ? '+' + b13 : b13)) + '? (Escribe el valor de ' + K('k') + '.)';
-      c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13);
+        (b13 > 0 ? '+' + b13 : (b13 || ''))) + '? (Escribe el valor de ' + K('k') + '.)';
+      c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 > 0 ? '+' + b13 : (b13 || ''));
       c.sol = new Frac(-b13, a13);
       c.chk = { clase: 'raiz', a: a13, b: b13 };
       c.explicacion = 'No hay inversa exactamente cuando ' + K('|A| = 0') + '. Resolviendo ' +
-        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13) + ' = 0') + ' sale ' +
+        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 > 0 ? '+' + b13 : (b13 || '')) + ' = 0') + ' sale ' +
         K('k = ' + FT(new Frac(-b13, a13))) + '. Para cualquier otro valor la matriz s\u00ED es regular.';
     } else if (q === 14) {
       c.tipo = 'num';
@@ -2588,7 +2612,7 @@
   }
 
   /* Cola del único aviso de instrucciones de la autoevaluación. */
-  var AE_CORRIGE = 'Cuando las tengas las quince, pulsa <b>Corregir todo</b>: hasta entonces ' +
+  var AE_CORRIGE = 'Cuando tengas las quince, pulsa <b>Corregir todo</b>: hasta entonces ' +
     'no se muestra ninguna correcci\u00F3n, que esto es un test y no un entrenador.';
 
   R.autoevaluacion = function (node) {
@@ -2627,8 +2651,10 @@
           id: 'anterior', label: 'Anterior', type: 'button',
           click: function (c, api) {
             var k = ent(c.n.value, 1, 15, 1);
+            if (!c._resAE) c._resAE = {};
+            c._resAE[k] = String(c.resp.value || '');
             c.n.value = String(Math.max(1, k - 1));
-            c.resp.value = (c._resAE && c._resAE[ent(c.n.value, 1, 15, 1)]) || '';
+            c.resp.value = c._resAE[ent(c.n.value, 1, 15, 1)] || '';
             if (api && api.run) api.run();
           }
         },
@@ -2637,6 +2663,7 @@
           click: function (c, api) {
             if (!c._resAE) c._resAE = {};
             c._resAE[ent(c.n.value, 1, 15, 1)] = String(c.resp.value || '');
+            if (!c._verAE) c._corrAE = JSON.parse(JSON.stringify(c._resAE));
             c._verAE = true;
             if (api && api.run) api.run();
           }
@@ -2644,7 +2671,7 @@
         {
           id: 'reinicia', label: 'Empezar de nuevo', type: 'button',
           click: function (c, api) {
-            c._resAE = {}; c._verAE = false; c.n.value = '1'; c.resp.value = '';
+            c._resAE = {}; c._verAE = false; c._corrAE = null; c.n.value = '1'; c.resp.value = '';
             if (api && api.run) api.run();
           }
         },
@@ -2661,12 +2688,22 @@
       safe(function (v, ctl) {
         var semilla = ent(v.semilla, 1, 999, 1);
         var idx = ent(v.n, 1, 15, 1);
-        var res = (ctl && ctl._resAE) || {};
-        if (ctl && !ctl._resAE) ctl._resAE = res;
-        /* la respuesta que se ve en la casilla cuenta para la cuestión actual */
-        var vivo = {}, kk;
-        for (kk in res) if (Object.prototype.hasOwnProperty.call(res, kk)) vivo[kk] = res[kk];
-        if (String(v.resp || '').trim() !== '') vivo[idx] = String(v.resp);
+        /* al cambiar de semilla el test es otro: se borran las respuestas */
+        if (ctl._semAE !== undefined && ctl._semAE !== semilla) {
+          ctl._resAE = {}; ctl._verAE = false; ctl._corrAE = null;
+          ctl.resp.value = ''; v.resp = '';
+        }
+        var res = ctl._resAE || (ctl._resAE = {});
+        /* al cambiar de cuestión a mano, la casilla muestra lo guardado */
+        if (ctl._semAE === semilla && ctl._idxAE !== idx) {
+          ctl.resp.value = res[idx] || ''; v.resp = ctl.resp.value;
+        }
+        ctl._semAE = semilla; ctl._idxAE = idx;
+        /* la casilla cuenta para la cuestión actual; tras corregir, la
+           corrección queda fija */
+        var base = ctl._verAE && ctl._corrAE ? ctl._corrAE : res, vivo = {}, kk;
+        for (kk in base) if (Object.prototype.hasOwnProperty.call(base, kk)) vivo[kk] = base[kk];
+        if (!ctl._verAE && String(v.resp || '').trim() !== '') vivo[idx] = String(v.resp);
 
         var c = generaCuestion(idx, semilla);
         var h = '';
@@ -2689,7 +2726,9 @@
             '<code>-1/3</code>. Las fracciones, exactas. Pulsa <b>Guardar respuesta</b>. ' + AE_CORRIGE);
         }
         var guardada = vivo[idx];
-        if (guardada !== undefined && String(guardada).trim() !== '') {
+        if (ctl._verAE) {
+          /* ya corregido: la tabla de abajo recoge todas las respuestas */
+        } else if (guardada !== undefined && String(guardada).trim() !== '') {
           h += pista('Respuesta guardada para esta cuesti\u00F3n: <b>' + S.esc(String(guardada)) +
             '</b>. Puedes cambiarla y volver a guardar.');
         } else {
@@ -2721,6 +2760,7 @@
         var aciertos = 0;
         estado.forEach(function (x) { if (x === true) aciertos++; });
         h += titulo('Correcci\u00F3n y puntuaci\u00F3n');
+        h += pista('La corrección es de las respuestas que tenías al pulsar <b>Corregir todo</b>. Para repetir el test, pulsa <b>Empezar de nuevo</b> o cambia la semilla.');
         h += figPuntuacion(estado);
         var nota = Math.round(1000 * aciertos / 15) / 100;
         h += S.resultado(K('\\text{' + aciertos + ' de 15}') + ' \u00B7 nota ' + S.etq(nota, 2),

@@ -1503,7 +1503,7 @@
         } else if (cuad && cuad.disc > 0) {
           h += avisoSuave('L\'equació té dues solucions <b>reals però no racionals</b>. ' +
             'Aproximadament $' + letra + ' \\approx ' + esc(dec(cuad.raices[0].val())) +
-            '$ y $' + letra + ' \\approx ' + esc(dec(cuad.raices[1].val())) + '$.');
+            '$ i $' + letra + ' \\approx ' + esc(dec(cuad.raices[1].val())) + '$.');
           h += S.resultado(K('\\Delta = ' + cuad.disc + ' > 0'), 'dues solucions reals irracionals');
         } else if (cuad && cuad.disc === 0) {
           h += S.resultado(K(letra + ' = ' + dec(cuad.raices[0].val()).replace('\u2212', '-')),
