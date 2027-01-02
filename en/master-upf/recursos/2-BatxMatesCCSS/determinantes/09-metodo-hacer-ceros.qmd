@@ -5,8 +5,8 @@ filename: 09-metodo-hacer-ceros
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Method for calculating high order determinants by manufacturing zeros with the transformation of adding to one line a multiple of another, choice of pivot, reduction to a single summing when developing the prepared line, complete examples of order 4 and order 5, alternative to triangulate the matrix and detailed notice about which transformations alter the determinant and which do not, with typical errors and manipulable applets."
-categories: [Determinants, Make Zeros, Pivot, Elementary Transformations, 2 Batx, CCSS Mathematics]
+description: Method to calculate high-order determinants by creating zeros with the transformation that adds to a line a multiple of another one, choice of the pivot, reduction to a single term when expanding along the prepared line, complete examples of order 4 and order 5, the alternative of triangularizing the matrix and a detailed warning about which transformations change the determinant and which do not, with typical mistakes and interactive applets.
+categories: [determinants, creating zeros, pivot, elementary transformations, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,91 +20,91 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-In the previous section it was clear the diagnosis: the development by cofactors works for any order, but its cost depends brutally on how many zeros have the line chosen. With a zeroless line, an order determinant $4$ forces four Sarrus rules; with three zeros, one.
+The previous section left the diagnosis clear: cofactor expansion works for any order, but its cost depends enormously on how many zeros the chosen line has. With a line without zeros, a determinant of order $4$ requires four applications of Sarrus' rule; with three zeros, only one.
 
-And the obvious question was also left open: what if the matrix does not bring zeros? The answer is as direct as it is powerful: **they are manufactured**.
+The obvious question was also left open: what if the matrix has no zeros? The answer is as direct as it is powerful: **we create them**.
 
-There is a transformation that modifies the numbers of a matrix without touching the value of its determinant: adding to one line a multiple of another parallel line. It is property 9 of section 2.3, and in this section it becomes a calculation engine. The whole idea fits into three sentences:
+There is a transformation that changes the numbers of a matrix without touching the value of its determinant: adding to a line a multiple of another parallel line. It is property 9 of section 2.3, and in this section it becomes a calculation engine. The whole idea fits in three sentences:
 
-1. A comfortable element is chosen as **pivot**, preferably a $1$ or a $-1$.
-2. This transform overrides **all other elements in your column** (or row).
-3. It develops by that column: since only one non-zero element remains, **the determinant is reduced to a single summator** of order $n-1$.
+1. We choose a convenient entry as the **pivot**, preferably a $1$ or a $-1$.
+2. With that transformation we turn into zeros **all the other entries of its column** (or of its row).
+3. We expand along that column: since only one non-zero entry is left, **the determinant reduces to a single term** of order $n-1$.
 
-Repeating the process drops from order to order until it reaches an order determinant $3$ that is resolved with Sarrus. It is the method that is really used in the exercises of order $4$ and $5$, and the one worth mastering this year.
+By repeating the process we go down one order at a time until we reach a determinant of order $3$, which is solved with Sarrus' rule. This is the method really used in exercises of order $4$ and $5$, and the one you should master this year.
 
-But there is a danger that must be pointed out from now on: **not all transformations leave the determinant equal**. Confusing them is the most expensive failure in this section, because it produces erroneous results that seem perfectly reasonable.
+But there is a danger that must be pointed out right away: **not all transformations leave the determinant unchanged**. Mixing them up is the most expensive mistake of this section, because it produces wrong results that look perfectly reasonable.
 
 ## The property that makes it possible
 
 ::: {.callout-note}
-## The transformation that does not alter the determinant
+## The transformation that does not change the determinant
 
-If a line of a determinant is added to another parallel line multiplied by a number, the value of the determinant **does not vary**:
+If another parallel line multiplied by a number is added to a line of a determinant, the value of the determinant **does not change**:
 
 $$
 F_i \to F_i + k\,F_j \qquad \text{with } i \neq j
 $$
 
-The number $k$ can be any: integer, fractional, positive or negative. The same goes for columns: $C_i \to C_i + k\,C_j$.
+The number $k$ can be any number: whole, fractional, positive or negative. The same holds for columns: $C_i \to C_i + k\,C_j$.
 
-More generally, it can be added to a line **any linear combination of the others** without changing the determinant.
+More generally, we can add to a line **any linear combination of the others** without changing the determinant.
 :::
 
 ::: {.callout-important}
-## Why the Determinant Does Not Change
+## Why the determinant does not change
 
-Justification combines two already known properties.
+The justification combines two properties we already know.
 
-Let’s say that we add to the row $F_2$ $k\,F_1$. By the property of decomposition in sum (property 7), the determinant of the resulting matrix is divided into two:
+Suppose we add $k\,F_1$ to row $F_2$. By the property of splitting into a sum (property 7), the determinant of the resulting matrix splits into two:
 
 $$
 \begin{vmatrix} F_1 \\ F_2 + kF_1 \\ F_3 \end{vmatrix}
 = \begin{vmatrix} F_1 \\ F_2 \\ F_3 \end{vmatrix} + \begin{vmatrix} F_1 \\ kF_1 \\ F_3 \end{vmatrix}
 $$
 
-The first summation is the original determinant. In the second, the second row is $k$ times the first: there are **two proportional lines**, and for property 6 that determinant is worth $0$.
+The first term is the original determinant. In the second one, the second row is $k$ times the first: there are **two proportional lines**, and by property 6 that determinant is $0$.
 
-Therefore, the total sum coincides with the starting determinant. The transformation is free: change the numbers but not the result.
+Therefore, the total sum matches the starting determinant. The transformation is free: it changes the numbers but not the result.
 :::
 
-This property is the same as used in Gauss's method for row reduction matrices and calculating ranks. The difference is that here, in addition to row reduction, you have to keep track of what happens with the value of the determinant, and therefore it is convenient to be much stricter with which operations are allowed.
+This is the same property used in Gauss's method to reduce matrices to echelon form and compute ranks. The difference is that here, besides reducing to echelon form, we have to keep track of what happens to the value of the determinant, so it pays to be much stricter about which operations are allowed.
 
-## What transformations can and cannot be used
+## Which transformations can be used and which cannot
 
-This is the point where more results are spoiled. It is advisable to have it written and reviewed before each exercise.
+This is the point where most results get spoiled. It is worth writing it down and checking it before every exercise.
 
 ::: {.callout-warning}
 ## Effect of each transformation on the determinant
 
 | Transformation | Effect on the determinant | Can it be used freely? |
 |---|---|---|
-| $F_i \to F_i + k\,F_j$ (with $i \neq j$) | **Doesn't change** | Yes, it is the operation of the method |
-| $C_i \to C_i + k\,C_j$ (with $i \neq j$) | **Doesn't change** | Yes |
-| $F_i \leftrightarrow F_j$ | **Change sign** | Yes, compensating with a sign $-$ |
-| $F_i \to k\,F_i$ (with $k \neq 0$) | **It is multiplied by $k$** | Yes, compensating with a factor $1/k$ |
-| $F_i \to k\,F_j$ (substitute with another row) | Destroy the matrix | **No** |
-| $F_i \to F_i + k\,C_j$ (mix row and column) | Nonsense | **No** |
-| $F_i \to 0\cdot F_i$ | Override the Determinant | **No** |
+| $F_i \to F_i + k\,F_j$ (with $i \neq j$) | **Does not change** | Yes, it is the operation of the method |
+| $C_i \to C_i + k\,C_j$ (with $i \neq j$) | **Does not change** | Yes |
+| $F_i \leftrightarrow F_j$ | **Changes sign** | Yes, compensating with a sign $-$ |
+| $F_i \to k\,F_i$ (with $k \neq 0$) | **Gets multiplied by $k$** | Yes, compensating with a factor $1/k$ |
+| $F_i \to k\,F_j$ (replacing it with another row) | Destroys the matrix | **No** |
+| $F_i \to F_i + k\,C_j$ (mixing row and column) | Meaningless | **No** |
+| $F_i \to 0\cdot F_i$ | Makes the determinant zero | **No** |
 
-The first four rows of the table are the tools of the method. The last three are not “dangerous operations”: they are **incorrect**, they have no meaning in this context.
+The first four rows of the table are the tools of the method. The last three are not "dangerous operations": they are **incorrect** operations, with no meaning at all in this context.
 :::
 
 ::: {.callout-caution}
 ## Multiplying a row is not free
 
-Here is the difference between calculating a **rank** and calculate a **determinant**.
+Here is the essential difference between finding a **rank** and calculating a **determinant**.
 
-When calculating a rank, multiplying a row by $3$ is harmless: the rank does not vary. When a determinant is calculated, that same operation **multiplies the result by 3**, and if it is not compensated, the final number is wrong by a factor $3$.
+When finding a rank, multiplying a row by $3$ is harmless: the rank does not change. When calculating a determinant, that same operation **multiplies the result by 3**, and if it is not compensated, the final number is wrong by a factor of $3$.
 
-Concrete example. Take $\begin{vmatrix} 2 & 1 \\ 4 & 3\end{vmatrix} = 2$. If we do $F_1 \to 3F_1$:
+A specific example. Let $\begin{vmatrix} 2 & 1 \\ 4 & 3\end{vmatrix} = 2$. If we perform $F_1 \to 3F_1$:
 
 $$
 \begin{vmatrix} 6 & 3 \\ 4 & 3\end{vmatrix} = 18 - 12 = 6 = 3\cdot 2
 $$
 
-The determinant has tripled. To recover the original value you have to divide by $3$ at the end, or take the $3$ as a common factor from the beginning:
+The determinant has tripled. To recover the original value we must divide by $3$ at the end, or else take the $3$ out as a common factor from the start:
 
 $$
 \begin{vmatrix} 6 & 3 \\ 4 & 3\end{vmatrix} = 3\begin{vmatrix} 2 & 1 \\ 4 & 3\end{vmatrix} = 3\cdot 2 = 6
@@ -114,57 +114,57 @@ $$
 ::: {.callout-caution}
 ## The double multiple trap
 
-Beware of operations that multiply **also the row that is modified**. Write
+Be careful with operations that also multiply **the row being modified**. Writing
 
 $$
 F_1 \to 2F_1 + 3F_2
 $$
 
-**no** is the allowed transformation. The allowed one is $F_1 \to F_1 + k F_2$, with the row $F_1$ intact and without factor. When we put $2F_1$ we are, in fact, multiplying the first row by $2$, and that doubles the determinant.
+is **not** the allowed transformation. The allowed one is $F_1 \to F_1 + k F_2$, with row $F_1$ left intact and without any factor. By writing $2F_1$ we are in fact multiplying the first row by $2$, and that doubles the determinant.
 
 There are two correct ways to proceed:
 
-- **Use fractions:** do $F_1 \to F_1 + \frac{3}{2}F_2$, which is legitimate. The problem is the denominators.
-- **Compensate:** do $F_1 \to 2F_1 + 3F_2$ and remember that the determinant obtained is **double** of the target, so that in the end you have to divide by $2$.
+- **Use fractions:** perform $F_1 \to F_1 + \frac{3}{2}F_2$, which is legitimate. The drawback is the denominators.
+- **Compensate:** perform $F_1 \to 2F_1 + 3F_2$ and remember that the determinant obtained is **twice** the one we want, so at the end we must divide by $2$.
 
-Both are valid if done consciously. What is not worth doing $F_1 \to 2F_1 + 3F_2$ and not remembering the factor: the result will come out twice as large and will seem perfectly credible.
+Both are valid if done deliberately. What is not valid is to perform $F_1 \to 2F_1 + 3F_2$ and forget about the factor: the result will come out twice as big and will look perfectly believable.
 :::
 
 ## The method, step by step
 
 ::: {.callout-note}
-## Calculation of a determinant by making zeros
+## Calculating a determinant by creating zeros
 
-1. **Choose the line** where it is easiest to make zeros. It should contain at least one $1$ or one $-1$.
-2. **Choose the pivot:** the element $1$ or $-1$ of that line. Your row (or column) will be the one that joins the others.
-3. **Make zeros:** with transformations of type $F_i \to F_i + k F_p$, cancel all elements of the chosen line except the pivot. Each $k$ is chosen so that the subtraction is exactly zero.
-4. **Develop** on the prepared line. Only the summation of the pivot survives: the determinant remains equal to the pivot by its cofactor.
-5. **Repeat** with the order determinant $n-1$ obtained, until reaching the order $3$, which is resolved by Sarrus.
+1. **Choose the line** where it is easiest to create zeros. It should contain at least a $1$ or a $-1$.
+2. **Choose the pivot:** the entry $1$ or $-1$ of that line. Its row (or column) will be the one added to the others.
+3. **Create zeros:** with transformations of the type $F_i \to F_i + k F_p$, turn into zeros all the entries of the chosen line except the pivot. Each $k$ is chosen so that the subtraction gives exactly zero.
+4. **Expand** along the prepared line. Only the term of the pivot survives: the determinant equals the pivot times its cofactor.
+5. **Repeat** with the determinant of order $n-1$ obtained, until reaching order $3$, which is solved with Sarrus' rule.
 :::
 
 ::: {.callout-tip}
-## How the pivot is chosen and why it matters so much
+## How to choose the pivot and why it matters so much
 
-You are looking for a $1$ or a $-1$ because the multiplier to be applied is then an integer. If the pivot were, for example, a $4$ and we wanted to cancel a $3$ of its column, the factor $-\frac{3}{4}$ would be needed and fractions would appear throughout the matrix.
+We look for a $1$ or a $-1$ because then the multiplier we have to use is a whole number. If the pivot were, for example, a $4$ and we wanted to turn a $3$ in its column into zero, we would need the factor $-\frac{3}{4}$ and fractions would appear throughout the matrix.
 
-If there are neither $1$ nor $-1$ in the whole matrix, there are two elegant outputs:
+If there is no $1$ or $-1$ anywhere in the matrix, there are two elegant ways out:
 
-- **Subtract two similar lines** to manufacture a $1$. For example, if one row begins with $7$ and another begins with $6$, your difference begins with $1$.
-- **Take common factor** out of some line to simplify the numbers before you start.
+- **Subtract two similar lines** to create a $1$. For example, if one row starts with $7$ and another with $6$, their difference starts with $1$.
+- **Take out a common factor** from some line to simplify the numbers before starting.
 
-And a practical warning: when you have to decide between pivoting on a $4$ or on a $-1$ of the same line, it is always advisable to pivot on the $-1$ and cancel the $4$, although in the line the $-1$ is “more uncomfortable”. Working with wholes is worth more than any other aesthetic consideration.
+And a practical warning: when you have to decide between pivoting on a $4$ or on a $-1$ of the same line, it is always better to pivot on the $-1$ and turn the $4$ into zero, even if the $-1$ is in a "less comfortable" place in the line. Working with whole numbers is worth more than any aesthetic consideration.
 :::
 
-### Applet · Choice of pivot {.unnumbered}
+### Applet · Choosing the pivot {.unnumbered}
 
-Load a matrix and try to designate different elements as pivot; the applet will show you the necessary multipliers in each case. Experiment comparing a pivot equal to $1$ with any other and observe how fractions appear as soon as the pivot ceases to be $1$ or $-1$; use that comparison to decide the pivot before writing anything on the paper.
+Load a matrix and try picking different entries as pivot; the applet will show you the multipliers needed in each case. Experiment by comparing a pivot equal to $1$ with any other one and watch how fractions appear as soon as the pivot stops being $1$ or $-1$; use that comparison to decide the pivot before writing anything on paper.
 
 ::: {#panel-pivote .applet-panel data-applet-det="pivote"}
 :::
 
-## Solved examples of order 4
+## Worked examples of order 4
 
-### Example Resolved 1: Pivot in the Corner
+### Worked example 1: pivot in the corner
 
 Calculate
 
@@ -172,35 +172,35 @@ $$
 |A| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 1 & 0 & 4 \\ -1 & 3 & 2 & 1 \\ 0 & 2 & 1 & -2 \end{vmatrix}
 $$
 
-**Choice of pivot.** The element $a_{11} = 1$ is ideal: it is in a corner and is worth exactly $1$. We will turn the other entries of the **first column**, $2$, $-1$ and $0$, into zeros.
+**Choosing the pivot.** The entry $a_{11} = 1$ is ideal: it is in a corner and is exactly $1$. We are going to turn into zeros the rest of the **first column**, whose entries are $2$, $-1$ and $0$.
 
-**Make zeros.**
+**Creating zeros.**
 
-- To cancel the $2$ of the second row: $F_2 \to F_2 - 2F_1$. The new row is $(2-2,\ 1-4,\ 0+2,\ 4-6) = (0,\ -3,\ 2,\ -2)$.
-- To cancel the $-1$ of the third row: $F_3 \to F_3 + F_1$. The new row is $(-1+1,\ 3+2,\ 2-1,\ 1+3) = (0,\ 5,\ 1,\ 4)$.
-- The fourth row begins with $0$: it is not touched.
+- To turn the $2$ of the second row into zero: $F_2 \to F_2 - 2F_1$. The new row is $(2-2,\ 1-4,\ 0+2,\ 4-6) = (0,\ -3,\ 2,\ -2)$.
+- To turn the $-1$ of the third row into zero: $F_3 \to F_3 + F_1$. The new row is $(-1+1,\ 3+2,\ 2-1,\ 1+3) = (0,\ 5,\ 1,\ 4)$.
+- The fourth row already starts with $0$: we leave it as it is.
 
-The determinant, which **has not changed in value**, is now
+The determinant, which **has not changed its value**, is now
 
 $$
 |A| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -3 & 2 & -2 \\ 0 & 5 & 1 & 4 \\ 0 & 2 & 1 & -2 \end{vmatrix}
 $$
 
-**Develop by the first column.** There is only one non-zero element, the pivot $1$, in the position $(1,1)$, whose sign is $+$:
+**Expanding along the first column.** There is only one non-zero entry, the pivot $1$, in position $(1,1)$, whose sign is $+$:
 
 $$
 |A| = 1\cdot\begin{vmatrix} -3 & 2 & -2 \\ 5 & 1 & 4 \\ 2 & 1 & -2 \end{vmatrix}
 $$
 
-**Solve the determinant of order 3.** Positive products: $(-3)\cdot 1\cdot(-2) = 6$, $2\cdot 4\cdot 2 = 16$ and $(-2)\cdot 5\cdot 1 = -10$; add up $12$. Negative products: $(-2)\cdot 1\cdot 2 = -4$, $(-3)\cdot 4\cdot 1 = -12$ and $2\cdot 5\cdot(-2) = -20$; sum up $-36$. Therefore
+**Solving the determinant of order 3.** Positive products: $(-3)\cdot 1\cdot(-2) = 6$, $2\cdot 4\cdot 2 = 16$ and $(-2)\cdot 5\cdot 1 = -10$; they add up to $12$. Negative products: $(-2)\cdot 1\cdot 2 = -4$, $(-3)\cdot 4\cdot 1 = -12$ and $2\cdot 5\cdot(-2) = -20$; they add up to $-36$. Therefore
 
 $$
 |A| = 12 - (-36) = 48
 $$
 
-Compare with exercise 4 of the previous section, where the same determinant was calculated by developing by the fourth row: there was a need for **three** sarrus rules and here it was enough **a**.
+Compare with exercise 4 of the previous section, where the same determinant was calculated by expanding along the fourth row: there we needed Sarrus' rule **three** times and here **once** has been enough.
 
-### Resolved Example 2: Pivot in an interior $-1$
+### Worked example 2: pivot on an inner $-1$
 
 Calculate
 
@@ -208,46 +208,46 @@ $$
 |B| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 3 & 4 & 2 & 0 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-It is the determinant that we already resolved by cofactors in the previous section, where it came out $19$. Let's do it now by making zeros to check that the two methods match.
+This is the determinant we already solved with cofactors in the previous section, where we got $19$. Let us do it now by creating zeros to check that both methods agree.
 
-**Choice of line and pivot.** The second column is $(0,\ 4,\ -1,\ 0)$: it already has two zeroes and only the $4$ remains to be annulled. As a pivot we choose the $-1$ of the position $(3,2)$, not the $4$. The reason is the usual one: if we pivoted on it $4$ we would have to multiply the third row by $\frac{1}{4}$ and decimals would appear.
+**Choosing the line and the pivot.** The second column is $(0,\ 4,\ -1,\ 0)$: it already has two zeros and only the $4$ is left to eliminate. As pivot we choose the $-1$ in position $(3,2)$, not the $4$. The reason is the usual one: if we pivoted on the $4$ we would have to add $\frac{1}{4}$ of the second row to the third row, and fractions would appear.
 
-**Make zeros.** To override the $4$ of the second row using the third:
+**Creating zeros.** To turn the $4$ of the second row into zero using the third one:
 
 $$
 F_2 \to F_2 + 4F_3
 $$
 
-The second row is $(3+24,\ 4-4,\ 2+12,\ 0+8) = (27,\ 0,\ 14,\ 8)$. The determinant does not change:
+The new second row is $(3+24,\ 4-4,\ 2+12,\ 0+8) = (27,\ 0,\ 14,\ 8)$. The determinant does not change:
 
 $$
 |B| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 27 & 0 & 14 & 8 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-**Develop by the second column,** which is now $(0,\ 0,\ -1,\ 0)$. The only living summation corresponds to the element $-1$ in the position $(3,2)$, whose sign is $(-1)^{3+2} = -1$:
+**Expanding along the second column,** which is now $(0,\ 0,\ -1,\ 0)$. The only surviving term corresponds to the entry $-1$ in position $(3,2)$, whose sign is $(-1)^{3+2} = -1$:
 
 $$
 |B| = -(-1)\cdot\begin{vmatrix} 2 & 5 & 1 \\ 27 & 14 & 8 \\ 4 & 2 & 1 \end{vmatrix} = \begin{vmatrix} 2 & 5 & 1 \\ 27 & 14 & 8 \\ 4 & 2 & 1 \end{vmatrix}
 $$
 
-**Solve the determinant of order 3.** Positive products: $2\cdot 14\cdot 1 = 28$, $5\cdot 8\cdot 4 = 160$ and $1\cdot 27\cdot 2 = 54$; add up $242$. Negative products: $1\cdot 14\cdot 4 = 56$, $2\cdot 8\cdot 2 = 32$ and $5\cdot 27\cdot 1 = 135$; sum up $223$. Therefore
+**Solving the determinant of order 3.** Positive products: $2\cdot 14\cdot 1 = 28$, $5\cdot 8\cdot 4 = 160$ and $1\cdot 27\cdot 2 = 54$; they add up to $242$. Negative products: $1\cdot 14\cdot 4 = 56$, $2\cdot 8\cdot 2 = 32$ and $5\cdot 27\cdot 1 = 135$; they add up to $223$. Therefore
 
 $$
 |B| = 242 - 223 = 19
 $$
 
-It matches the result of the previous section, as it had to be. Intermediate numbers have grown ($27$, $14$), but it's only needed **a** sarrus rule instead of two.
+It matches the result of the previous section, as it had to. The intermediate numbers have grown ($27$, $14$), but Sarrus' rule was needed only **once** instead of twice.
 
-### Applet · Make zeros {.unnumbered}
+### Applet · Creating zeros {.unnumbered}
 
-Enter a matrix of order $3$, $4$ or $5$ and go step by step. The applet takes a $1$ or $-1$ as the pivot if there is one; if not, it takes a common factor out of the pivot row to get one, and that number stays outside as a multiplier. Then it creates zeros in the pivot column with $F_i \to F_i + k F_j$, which does not change the value of the determinant, and expands along that column. To choose the pivot yourself, or to try operations that do change the value, use the pivot-choice applet and the zeros lab.
+Enter a matrix of order $3$, $4$ or $5$ and move forward step by step. The applet chooses a $1$ or a $-1$ as pivot if there is one; if not, it takes a common factor out of its row to get it, and that number stays outside as a multiplier. Then it creates zeros in the pivot column with $F_i \to F_i + k F_j$, which does not change the value of the determinant, and expands along that column. To choose the pivot yourself or to try operations that do change the value, use the pivot choice applet and the zeros lab.
 
 ::: {#panel-hacerCeros .applet-panel data-applet-det="hacerCeros"}
 :::
 
 ## A determinant of order 5
 
-### Example Resolved 3: Two Rounds of Zeroes
+### Worked example 3: two rounds of zeros
 
 Calculate
 
@@ -255,181 +255,181 @@ $$
 |C| = \begin{vmatrix} 1 & 0 & -1 & -1 & -2 \\ -1 & -1 & 1 & 3 & 3 \\ 3 & 0 & 0 & 0 & -1 \\ -2 & 3 & 3 & -1 & 2 \\ -1 & 0 & 0 & -1 & 3 \end{vmatrix}
 $$
 
-**First round.** The natural pivot is $c_{11} = 1$. We make the rest of the first column zero:
+**First round.** The natural pivot is $c_{11} = 1$. We turn the rest of the first column into zeros:
 
 - $F_2 \to F_2 + F_1$: $(-1+1,\ -1+0,\ 1-1,\ 3-1,\ 3-2) = (0,\ -1,\ 0,\ 2,\ 1)$.
 - $F_3 \to F_3 - 3F_1$: $(3-3,\ 0-0,\ 0+3,\ 0+3,\ -1+6) = (0,\ 0,\ 3,\ 3,\ 5)$.
 - $F_4 \to F_4 + 2F_1$: $(-2+2,\ 3+0,\ 3-2,\ -1-2,\ 2-4) = (0,\ 3,\ 1,\ -3,\ -2)$.
 - $F_5 \to F_5 + F_1$: $(-1+1,\ 0+0,\ 0-1,\ -1-1,\ 3-2) = (0,\ 0,\ -1,\ -2,\ 1)$.
 
-The determinant, without changing its value, remains
+The determinant, without changing its value, becomes
 
 $$
 |C| = \begin{vmatrix} 1 & 0 & -1 & -1 & -2 \\ 0 & -1 & 0 & 2 & 1 \\ 0 & 0 & 3 & 3 & 5 \\ 0 & 3 & 1 & -3 & -2 \\ 0 & 0 & -1 & -2 & 1 \end{vmatrix}
 = 1\cdot\begin{vmatrix} -1 & 0 & 2 & 1 \\ 0 & 3 & 3 & 5 \\ 3 & 1 & -3 & -2 \\ 0 & -1 & -2 & 1 \end{vmatrix}
 $$
 
-because when developing by the first column only the pivot survives, with sign $+$.
+because when expanding along the first column only the pivot survives, with sign $+$.
 
-**Second round.** In the order determinant $4$, the first column is $(-1,\ 0,\ 3,\ 0)$: there is a $-1$ as pivot and only one element to be annulled, the $3$ of the third row.
+**Second round.** In the determinant of order $4$, the first column is $(-1,\ 0,\ 3,\ 0)$: there is a $-1$ as pivot and only one entry left to eliminate, the $3$ of the third row.
 
 $$
 F_3 \to F_3 + 3F_1
 $$
 
-The third row is $(3-3,\ 1+0,\ -3+6,\ -2+3) = (0,\ 1,\ 3,\ 1)$. The determinant becomes
+The new third row is $(3-3,\ 1+0,\ -3+6,\ -2+3) = (0,\ 1,\ 3,\ 1)$. The determinant becomes
 
 $$
 \begin{vmatrix} -1 & 0 & 2 & 1 \\ 0 & 3 & 3 & 5 \\ 0 & 1 & 3 & 1 \\ 0 & -1 & -2 & 1 \end{vmatrix}
 = -1\cdot\begin{vmatrix} 3 & 3 & 5 \\ 1 & 3 & 1 \\ -1 & -2 & 1 \end{vmatrix}
 $$
 
-again developing by the first column, where the pivot $-1$ is in position $(1,1)$ and bears sign $+$.
+again by expanding along the first column, where the pivot $-1$ is in position $(1,1)$ and carries sign $+$.
 
-**Third stage: the determinant of order 3.** Positive products: $3\cdot 3\cdot 1 = 9$, $3\cdot 1\cdot(-1) = -3$ and $5\cdot 1\cdot(-2) = -10$; add up $-4$. Negative products: $5\cdot 3\cdot(-1) = -15$, $3\cdot 1\cdot(-2) = -6$ and $3\cdot 1\cdot 1 = 3$; sum up $-18$. Thus the determinant of order $3$ is valid $-4 - (-18) = 14$.
+**Third stage: the determinant of order 3.** Positive products: $3\cdot 3\cdot 1 = 9$, $3\cdot 1\cdot(-1) = -3$ and $5\cdot 1\cdot(-2) = -10$; they add up to $-4$. Negative products: $5\cdot 3\cdot(-1) = -15$, $3\cdot 1\cdot(-2) = -6$ and $3\cdot 1\cdot 1 = 3$; they add up to $-18$. Therefore the determinant of order $3$ is $-4 - (-18) = 14$.
 
-**Outcome.**
+**Result.**
 
 $$
 |C| = -1\cdot 14 = -14
 $$
 
-A determinant of order $5$ solved with **a single** application of Sarrus' rule and five elementary transformations. With the definition, $120$ products of five factors would have been needed.
+A determinant of order $5$ solved with Sarrus' rule **only once** and five elementary transformations. From the definition, $120$ products of five factors would have been needed.
 
 ::: {.callout-tip}
-## Variant of triangular
+## The triangularizing variant
 
-There is an alternative to the previous method: instead of preparing a single line, continue making zeros until the matrix becomes **triangular**. Then the determinant is directly the product of the elements of the main diagonal.
+There is an alternative to the previous method: instead of preparing a single line, keep creating zeros until the matrix becomes **triangular**. Then the determinant is simply the product of the entries of the main diagonal.
 
-In example 3, after the first round we already had zeros under the corner $1$. Continuing with the same strategy in each successive column would arrive at an upper triangular matrix and the result would be the product of its diagonal.
+In example 3, after the first round we already had zeros below the $1$ in the corner. Continuing with the same strategy in each following column we would reach an upper triangular matrix, and the result would be the product of its diagonal.
 
-Which of the two variants is appropriate? It depends on the exercise:
+Which of the two variants is better? It depends on the exercise:
 
-- **Preparing a line and developing** is preferable when comfortable pivots appear in scattered positions, because each round reduces the order by one unit.
-- **Triangular** is preferable when the matrix is almost row-reduced, because then no intermediate determinant has to be calculated.
+- **Preparing a line and expanding** is preferable when convenient pivots appear in scattered positions, because each round lowers the order by one.
+- **Triangularizing** is preferable when the matrix is already almost in echelon form, because then no intermediate determinant has to be calculated.
 
-In either case, the rules on which transformations alter the determinant are exactly the same.
+In both cases, the rules about which transformations change the determinant are exactly the same.
 :::
 
 ::: {.callout-tip}
-## A classic method with its own name
+## A classic method with a name of its own
 
-The idea of pivoting to reduce the order of a determinant is based on a classical procedure known as the **Chío rule**, which systematizes the passage from one determinant of order $n$ to another of order $n-1$ when there is a $1$ in the upper left corner.
+The idea of pivoting to lower the order of a determinant is the basis of a classical procedure known as **Chio's rule**, which systematizes the step from a determinant of order $n$ to one of order $n-1$ when there is a $1$ in the top left corner.
 
-With that rule, each element of the new determinant is obtained with a small order determinant $2$ formed by the pivot, the element, and the two that complete the rectangle. In the background is the same account that we have done row by row, written more compactly. Its existence is worth knowing: if you ever see such a procedure, you already know where it comes from and why it works.
+With this rule, each entry of the new determinant is obtained from a small determinant of order $2$ formed by the pivot, the entry, and the two others that complete the rectangle. In essence it is the same calculation we have done row by row, written more compactly. It is worth knowing that it exists: if you ever see a procedure like this, you already know where it comes from and why it works.
 :::
 
 ### Applet · Zeros lab {.unnumbered}
 
-Design your own sequence of transformations on a matrix and check at each step if the determinant has been preserved, changed sign or multiplied by a factor. Experiment deliberately with forbidden operations—substituting one row for a multiple of another, or doing $2F_1 + 3F_2$—to see with your own eyes what the result is spoiled in and how it should be compensated.
+Design your own sequence of transformations on a matrix and check at each step whether the determinant has been preserved, has changed sign or has been multiplied by a factor. Deliberately experiment with forbidden operations —replacing a row with a multiple of another one, or doing $2F_1 + 3F_2$— to see with your own eyes how the result gets spoiled and how it would have to be compensated.
 
 ::: {#panel-laboratorioCeros .applet-panel data-applet-det="laboratorioCeros"}
 :::
 
 ::: {.callout-caution}
-## Typical errors of the method
+## Typical mistakes
 
-- **Forgetting to compensate for a row swap.** If at any time you do $F_1 \leftrightarrow F_3$ to place a $1$ above, the determinant changes sign. Write it down in the margin at the time of doing so, not at the end.
-- **Forgetting to compensate for a factor.** If you get a $2$ out of a row, that $2$ multiplies the determinant and has to reappear in the result.
-- **Modify the pivot row.** The row used to make zeros **is not touched**: it is the one that adds to the others. If you modify it mid-process, the following transformations no longer override what they should.
-- **Make two badly chained transformations.** If you do $F_2 \to F_2 + F_1$ and then $F_3 \to F_3 + F_2$, the second uses the **new** $F_2$, not the original. It is valid, but you have to be aware of it. The safest thing is to make all the operations of a round taking always as a reference the row of the pivot, which does not change.
-- **Arithmetic errors with negative ones.** Most mistakes with this method are sign slips in the additions, not errors of understanding. Write each new complete row before moving on to the next one and check that the element that was to be cancelled has actually been zeroed out.
-- **Do not verify the result.** If the determinant had to come out whole and comes out fractional, there is a mistake. And if you have time, calculate the same determinant by developing another line: it is the best possible check.
+- **Forgetting to compensate for a row swap.** If at some point you perform $F_1 \leftrightarrow F_3$ to move a $1$ to the top, the determinant changes sign. Write it in the margin when you do it, not at the end.
+- **Forgetting to compensate for a factor.** If you take a $2$ out of a row, that $2$ multiplies the determinant and has to reappear in the result.
+- **Changing the pivot row.** The row used to create zeros **is not touched**: it is the one added to the others. If you change it halfway through, the following transformations no longer eliminate what they should.
+- **Chaining two transformations wrongly.** If you perform $F_2 \to F_2 + F_1$ and then $F_3 \to F_3 + F_2$, the second one uses the **new** $F_2$, not the original one. This is valid, but you have to be aware of it. The safest way is to do all the operations of a round always taking the pivot row as the reference, since it does not change.
+- **Arithmetic mistakes with negative numbers.** Most errors in this method are badly done sums with signs, not conceptual mistakes. Write each new row completely before moving on to the next one and check that the entry that had to be eliminated has actually become zero.
+- **Not checking the result.** If the determinant was supposed to be a whole number and comes out as a fraction, there is a mistake. And if you have time, calculate the same determinant by expanding along another line: it is the best possible check.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- The transformation $F_i \to F_i + k F_j$ (and its column version) **does not alter the determinant**. It is the engine of the method.
-- $F_i \leftrightarrow F_j$ **change the sign**; $F_i \to k F_i$ **multiply the determinant by $k$**. Both are usable if compensated.
-- $F_i \to 2F_1 + 3F_2$ is not the allowed transformation: multiply the determinant by $2$.
-- Substituting one row with a multiple of another, or mixing rows with columns, are operations **incorrect**.
-- **Method:** choose a pivot $1$ or $-1$, make the rest of its column (or row) zero and expand along it, which leaves a single term of order $n-1$.
-- The process is repeated until it reaches the order $3$, which is solved with Sarrus.
-- The variant of **triangular** matrix is also valid: the determinant is then the product of the main diagonal.
-- With this method, an order determinant $5$ is resolved with one or two Sarrus rules, as opposed to the $120$ products of the definition.
+- The transformation $F_i \to F_i + k F_j$ (and its column version) **does not change the determinant**. It is the engine of the method.
+- $F_i \leftrightarrow F_j$ **changes the sign**; $F_i \to k F_i$ **multiplies the determinant by $k$**. Both can be used if they are compensated.
+- $F_i \to 2F_1 + 3F_2$ is not the allowed transformation: it multiplies the determinant by $2$.
+- Replacing a row with a multiple of another one, or mixing rows with columns, are **incorrect** operations.
+- **Method:** choose a pivot $1$ or $-1$, eliminate the rest of its column (or row) and expand along it, which leaves a single term of order $n-1$.
+- The process is repeated until reaching order $3$, which is solved with Sarrus' rule.
+- The variant of **triangularizing** the matrix is also valid: the determinant is then the product of the main diagonal.
+- With this method, a determinant of order $5$ is solved by applying Sarrus' rule once or twice, compared with the $120$ products of the definition.
 
-## Proposed exercises
+## Practice exercises
 
-**1 (basic).** State how the determinant of a matrix changes when applying each of these transformations: $F_2 \to F_2 - 5F_1$; $F_1 \leftrightarrow F_4$; $C_3 \to 4C_3$; $F_3 \to F_3 + 2C_1$.
+**1 (basic).** State how the determinant of a matrix changes when each of these transformations is applied: $F_2 \to F_2 - 5F_1$; $F_1 \leftrightarrow F_4$; $C_3 \to 4C_3$; $F_3 \to F_3 + 2C_1$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-- $F_2 \to F_2 - 5F_1$: **does not change**. This is the transformation allowed.
-- $F_1 \leftrightarrow F_4$: **change of sign**.
-- $C_3 \to 4C_3$:    **multiplied by $4$**.
-- $F_3 \to F_3 + 2C_1$: **is not a valid operation**. You cannot mix rows with columns, because their elements do not occupy corresponding positions.
+- $F_2 \to F_2 - 5F_1$: **it does not change**. This is the allowed transformation.
+- $F_1 \leftrightarrow F_4$: **it changes sign**.
+- $C_3 \to 4C_3$: it gets **multiplied by $4$**.
+- $F_3 \to F_3 + 2C_1$: **it is not a valid operation**. Rows cannot be mixed with columns, because their entries do not occupy corresponding positions.
 :::
 
-**2 (basic).** Calculate $\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 4 \\ 1 & 1 & 5 \end{vmatrix}$ by making zeros in the first column.
+**2 (basic).** Calculate $\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 4 \\ 1 & 1 & 5 \end{vmatrix}$ by creating zeros in the first column.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-With pivot $a_{11} = 1$, we do $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - F_1$:
+With pivot $a_{11} = 1$, we perform $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - F_1$:
 
 $$
 \begin{vmatrix} 1 & 2 & 3 \\ 0 & 1 & -2 \\ 0 & -1 & 2 \end{vmatrix} = 1\cdot\begin{vmatrix} 1 & -2 \\ -1 & 2\end{vmatrix} = 2 - 2 = 0
 $$
 
-The determinant is null. And you see why: in the transformed matrix, the third row is the opposite of the second.
+The determinant is zero. And we can see why: in the transformed matrix, the third row is the opposite of the second one.
 :::
 
-**3 (basic).** A student calculates a determinant by doing $F_1 \to 3F_1$ and obtains $30$. How much is the original determinant worth?
+**3 (basic).** A student calculates a determinant by performing $F_1 \to 3F_1$ and gets $30$. What is the value of the original determinant?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-When multiplying a row by $3$, the determinant is multiplied by $3$. If the result is $30$, the original is valid
+When a row is multiplied by $3$, the determinant gets multiplied by $3$. If the result obtained is $30$, the original one is
 
 $$
 \frac{30}{3} = 10
 $$
 :::
 
-**4 (medium).** Calculate $\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 1 & 4 & 9 & 16 \\ 1 & 8 & 27 & 64 \end{vmatrix}$ by making zeros in the first column.
+**4 (intermediate).** Calculate $\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 1 & 4 & 9 & 16 \\ 1 & 8 & 27 & 64 \end{vmatrix}$ by creating zeros in the first column.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-Pivot $1$ top left, subtract the first row from the other three:
+With pivot $1$ in the top left corner, we subtract the first row from the other three:
 
 $$
 \begin{vmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 3 & 8 & 15 \\ 0 & 7 & 26 & 63 \end{vmatrix} = \begin{vmatrix} 1 & 2 & 3 \\ 3 & 8 & 15 \\ 7 & 26 & 63 \end{vmatrix}
 $$
 
-They are positive products $1\cdot 8\cdot 63 = 504$, $2\cdot 15\cdot 7 = 210$ and $3\cdot 3\cdot 26 = 234$, which add up $948$. Negative products: $3\cdot 8\cdot 7 = 168$, $1\cdot 15\cdot 26 = 390$ and $2\cdot 3\cdot 63 = 378$, which add up $936$. The determinant is worth
+By Sarrus' rule: positive products $1\cdot 8\cdot 63 = 504$, $2\cdot 15\cdot 7 = 210$ and $3\cdot 3\cdot 26 = 234$, which add up to $948$. Negative products: $3\cdot 8\cdot 7 = 168$, $1\cdot 15\cdot 26 = 390$ and $2\cdot 3\cdot 63 = 378$, which add up to $936$. The determinant is
 
 $$
 948 - 936 = 12
 $$
 :::
 
-**5 (medium).** Calculate $\begin{vmatrix} 2 & 1 & 3 & 1 \\ 1 & 0 & 2 & 2 \\ 3 & 1 & 1 & 0 \\ 1 & 2 & 0 & 1 \end{vmatrix}$ by choosing a reasonable pivot.
+**5 (intermediate).** Calculate $\begin{vmatrix} 2 & 1 & 3 & 1 \\ 1 & 0 & 2 & 2 \\ 3 & 1 & 1 & 0 \\ 1 & 2 & 0 & 1 \end{vmatrix}$ choosing a sensible pivot.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-A good pivot is the $1$ of the $(2,1)$ position, because its row also contains a zero. We make the rest of the first column zero:
+A good pivot is the $1$ in position $(2,1)$, because its row also contains a zero. We turn the rest of the first column into zeros:
 
 - $F_1 \to F_1 - 2F_2$: $(0,\ 1,\ -1,\ -3)$.
 - $F_3 \to F_3 - 3F_2$: $(0,\ 1,\ -5,\ -6)$.
 - $F_4 \to F_4 - F_2$: $(0,\ 2,\ -2,\ -1)$.
 
-The pivot is in the position $(2,1)$, whose sign is $(-1)^{2+1} = -1$:
+The pivot is in position $(2,1)$, whose sign is $(-1)^{2+1} = -1$:
 
 $$
 |A| = -1\cdot\begin{vmatrix} 1 & -1 & -3 \\ 1 & -5 & -6 \\ 2 & -2 & -1 \end{vmatrix}
 $$
 
-By Sarrus: positive $1\cdot(-5)\cdot(-1) = 5$, $(-1)(-6)(2) = 12$ and $(-3)(1)(-2) = 6$, that add $23$. Negatives: $(-3)(-5)(2) = 30$, $1\cdot(-6)\cdot(-2) = 12$ and $(-1)(1)(-1) = 1$, that add $43$. The Determinant of Order $3$ okay $23 - 43 = -20$, then
+By Sarrus' rule: positive $1\cdot(-5)\cdot(-1) = 5$, $(-1)(-6)(2) = 12$ and $(-3)(1)(-2) = 6$, which add up to $23$. Negative: $(-3)(-5)(2) = 30$, $1\cdot(-6)\cdot(-2) = 12$ and $(-1)(1)(-1) = 1$, which add up to $43$. The determinant of order $3$ is $23 - 43 = -20$, so
 
 $$
 |A| = -1\cdot(-20) = 20
 $$
 :::
 
-**6 (medium).** Calculate $\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 4 \\ 2 & 1 & 0 \end{vmatrix}$ by first taking out common factor.
+**6 (intermediate).** Calculate $\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 4 \\ 2 & 1 & 0 \end{vmatrix}$ by taking out a common factor first.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -447,14 +447,14 @@ $$
 $$
 :::
 
-**7 (medium).** Is it correct to write $F_2 \to 3F_2 - 2F_1$ when calculating a determinant? Explain what should be done.
+**7 (intermediate).** Is it correct to write $F_2 \to 3F_2 - 2F_1$ when calculating a determinant? Explain what should be done.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-It can be done, but **is not neutral**: by multiplying $F_2$ by $3$, the determinant is multiplied by $3$. If used, divide the final result by $3$ to recover the original value.
+The operation can be done, but it is **not neutral**: when $F_2$ is multiplied by $3$, the determinant gets multiplied by $3$. If it is used, the final result must be divided by $3$ to recover the original value.
 
-The clean alternative is $F_2 \to F_2 - \frac{2}{3}F_1$, which does leave the determinant intact, at the expense of handling fractions. Either way is acceptable as long as you are aware of the factor.
+The clean alternative is $F_2 \to F_2 - \frac{2}{3}F_1$, which does leave the determinant unchanged, at the cost of working with fractions. Either way is acceptable as long as you keep the factor in mind.
 :::
 
 **8 (advanced).** Calculate $\begin{vmatrix} 1 & 1 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 & 1 \\ 1 & 1 & 3 & 1 & 1 \\ 1 & 1 & 1 & 4 & 1 \\ 1 & 1 & 1 & 1 & 5 \end{vmatrix}$.
@@ -462,7 +462,7 @@ The clean alternative is $F_2 \to F_2 - \frac{2}{3}F_1$, which does leave the de
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-We subtract the first row from all others, an operation that does not alter the determinant:
+We subtract the first row from all the others, an operation that does not change the determinant:
 
 $$
 \begin{vmatrix} 1 & 1 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 2 & 0 & 0 \\ 0 & 0 & 0 & 3 & 0 \\ 0 & 0 & 0 & 0 & 4 \end{vmatrix}
@@ -477,21 +477,21 @@ $$
 A determinant of order $5$ solved without calculating a single determinant of order $3$.
 :::
 
-**9 (advanced).** Let $A$ be a matrix of order $4$ with $|A| = 5$. They are applied, in this order: $F_1 \leftrightarrow F_2$, then $F_3 \to 2F_3$ and lastly $F_4 \to F_4 + 7F_1$. What is the determinant of the final matrix?
+**9 (advanced).** Let $A$ be a matrix of order $4$ with $|A| = 5$. We apply, in this order: $F_1 \leftrightarrow F_2$, then $F_3 \to 2F_3$ and finally $F_4 \to F_4 + 7F_1$. What is the determinant of the final matrix?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-One-to-one effects apply:
+We apply the effects one by one:
 
-- $F_1 \leftrightarrow F_2$ change the sign: the determinant becomes valid $-5$.
-- $F_3 \to 2F_3$ and multiply it by $2$: it becomes valid $-10$.
-- $F_4 \to F_4 + 7F_1$ it doesn't change it: it's still worth it $-10$.
+- $F_1 \leftrightarrow F_2$ changes the sign: the determinant becomes $-5$.
+- $F_3 \to 2F_3$ multiplies it by $2$: it becomes $-10$.
+- $F_4 \to F_4 + 7F_1$ does not change it: it is still $-10$.
 
-The final matrix has a determinant $-10$.
+The final matrix has determinant $-10$.
 :::
 
-**10 (advanced).** It shows that if a row of one matrix is a linear combination of two others, its determinant is zero, using the method of making zeros.
+**10 (advanced).** Prove that if a row of a matrix is a linear combination of two others, its determinant is zero, using the method of creating zeros.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -502,13 +502,13 @@ $$
 F_3 \to F_3 - \lambda F_1 - \mu F_2
 $$
 
-which is a succession of two permissible operations, and therefore **it does not change the determinant**. The third row is
+which is a succession of two allowed operations and therefore **does not change the determinant**. The new third row is
 
 $$
 (\lambda F_1 + \mu F_2) - \lambda F_1 - \mu F_2 = (0,\ 0,\ \dots,\ 0)
 $$
 
-The resulting determinant has a row of zeros, then $0$. As the transformations have not modified it, the original determinant was also $0$.
+The resulting determinant has a row of zeros, so it is $0$. Since the transformations have not changed it, the original determinant was also $0$.
 
-This argument demonstrates all at once the properties on equal lines, proportional and linear combination of the others: they are all particular cases of the same reasoning.
+This argument proves in one go the properties about equal lines, proportional lines and linear combinations of the others: they are all particular cases of the same reasoning.
 :::

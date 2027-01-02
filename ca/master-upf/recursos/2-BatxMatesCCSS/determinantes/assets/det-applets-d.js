@@ -1232,7 +1232,7 @@
         { id: 'reinicia', label: 'Reinicia', type: 'button', click: reinicia },
         chips([
           {
-            txt: 'Ordre 4 clàssic', tip: 'pivoti 1 en la primera fila',
+            txt: 'Ordre 4 clàssic', tip: 'pivot 1 a la primera fila',
             set: { A: '2 1 3 1\n1 0 2 4\n3 2 1 0\n1 1 1 1', figuras: true }, extra: reinicia
           },
           {
@@ -1241,7 +1241,7 @@
           },
           {
             txt: 'Ordre 4 sense cap 1', tip: 'cal treure factor comú',
-            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 2', figuras: true }, extra: reinicia
+            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 3', figuras: true }, extra: reinicia
           },
           {
             txt: 'Ordre 5', tip: 'tres rondes de zeros',
@@ -1420,12 +1420,12 @@
 
   /* Categoría de un elemento como pivote. */
   function categoriaPivote(f) {
-    if (cero(f)) return { clave: 'cero', txt: 'val 0: no pot ser pivoti', col: COL.gris, orden: 3 };
+    if (cero(f)) return { clave: 'cero', txt: 'val 0: no pot ser pivot', col: COL.gris, orden: 3 };
     if (esEnt(f) && (f.n === 1n || f.n === -1n)) {
-      return { clave: 'uno', txt: 'val 1 o −1: el millor pivot', col: COL.verde, orden: 0 };
+      return { clave: 'uno', txt: 'És el millor pivot possible: no cal dividir', col: COL.verde, orden: 0 };
     }
-    if (esEnt(f)) return { clave: 'entero', txt: 'enter diferent de ±1: pot portar fraccions', col: COL.naranja, orden: 1 };
-    return { clave: 'frac', txt: 'ja és una fracció: el pitjor cas', col: COL.rojo, orden: 2 };
+    if (esEnt(f)) return { clave: 'entero', txt: 'És un enter diferent de ±1: caldrà treure\'l com a factor comú i poden aparèixer fraccions', col: COL.naranja, orden: 1 };
+    return { clave: 'frac', txt: 'És una fracció: caldrà treure-la com a factor comú de la seva fila i no oblidar-la al final', col: COL.rojo, orden: 2 };
   }
 
   /* Figura del tablero de candidatos, con el elegido recuadrado. */
@@ -1532,7 +1532,7 @@
             set: { A: '2 1 3 1\n1 0 2 4\n3 2 1 0\n1 1 1 1', i: 3, j: 1, ver: false }
           },
           {
-            txt: 'Tria un 0 (avís)', tip: 'un zero no pot ser pivoti',
+            txt: 'Tria un 0 (avís)', tip: 'un zero no pot ser pivot',
             set: { A: '2 1 3 1\n1 0 2 4\n3 2 1 0\n1 1 1 1', i: 2, j: 2, ver: false }
           },
           {
@@ -1541,7 +1541,7 @@
           },
           {
             txt: 'Sense cap ±1', tip: 'toca treure factor comú',
-            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 2', i: 1, j: 1, ver: false }
+            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 3', i: 1, j: 1, ver: false }
           },
           {
             txt: 'Ordre 5 amb pivot 1', tip: 'tres rondes',
@@ -1590,7 +1590,7 @@
 
         h += titulo('El teu pivot');
         h += parrafo('Has triat l\'element de la <b>fila ' + (i + 1) + ', columna ' + (j + 1) +
-          '</b>, que val ' + K(FT(elegido)) + ': ' + cat.txt + '.');
+          '</b>, que val ' + K(FT(elegido)) + '. ' + cat.txt + '.');
         h += caja('El pivot triat, requadrat', cap().matTex(A, { marca: [[i, j]] }));
         h += figCandidatos(A, [i, j], reco);
 
@@ -1612,15 +1612,22 @@
         ]);
 
         var datosFrac = hayFracciones(A);
-        if (rMio.fracK || (rMio.fracMat && !datosFrac)) {
-          h += aviso('<b>Avís: la teva elecció obliga a treballar amb fraccions.</b> Amb un pivot que no val ' +
+        var unidad = esEnt(elegido) && (elegido.n === 1n || elegido.n === -1n);
+        var conFrac = rMio.fracK || (rMio.fracMat && !datosFrac);
+        if (!unidad) {
+          h += aviso(conFrac
+            ? '<b>Avís: la teva elecció obliga a treballar amb fraccions.</b> Amb un pivot que no val ' +
             K('\\pm 1') + ' cal dividir per ell (aquí es treu factor comú de la seva fila), de manera que ' +
             'les matrius intermèdies s\'omplen de denominadors. Els comptes continuen sent exactes i el ' +
-            'resultat és el mateix, però la probabilitat d\'equivocar-se es multiplica.');
-        } else if (rMio.factores > 0) {
-          h += aviso('<b>Avís: cal treure algun factor comú.</b> Quan el pivot no val ' + K('\\pm 1') +
+            'resultat és el mateix, però la probabilitat d\'equivocar-se es multiplica.'
+            : '<b>Avís: cal treure un factor comú.</b> Quan el pivot no val ' + K('\\pm 1') +
             ', es treu com a factor comú de la seva fila i aquest nombre queda fora multiplicant: no ' +
             'l\'oblidis al final.');
+        } else if (conFrac || rMio.factores > 0) {
+          h += aviso('<b>Bon pivot, però no n\'hi ha prou:</b> val ' + K('\\pm 1') + ', però en una ronda posterior ja no ' +
+            'queda cap ' + K('\\pm 1') + ' i cal treure un factor comú d\'una fila' +
+            (conFrac ? ', de manera que apareixen fraccions' : '') + '. ' + (rAuto.factores > 0
+              ? 'Amb el pivot recomanat passa el mateix.' : 'Amb el pivot recomanat s\'evita.'));
         } else {
           h += bien('Bona elecció: el pivot val ' + K(FT(elegido)) + ', tots els ' +
             'multiplicadors ' + K('k') + ' surten sencers' + (datosFrac ? '.' : ' i no apareix cap fracció.'));
@@ -1845,12 +1852,14 @@
             }
           },
           {
-            txt: 'Començar a triangular (ordre 4)', tip: 'només amb l\'operació innòcua',
+            txt: 'Triangular una d\'ordre 4', tip: 'només l\'operació innòcua: al final, producte de la diagonal',
             set: { A: '1 2 3 1\n2 1 0 1\n0 1 1 1\n3 3 3 5', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: function () {
               hist.length = 0;
               hist.push({ tipo: 'sumar', i: 1, j: 0, k: '-2' });
               hist.push({ tipo: 'sumar', i: 3, j: 0, k: '-3' });
+              hist.push({ tipo: 'sumar', i: 2, j: 1, k: '1/3' });
+              hist.push({ tipo: 'sumar', i: 3, j: 1, k: '-1' });
             }
           },
           {
@@ -1927,6 +1936,13 @@
 
         h += titulo('El marcador');
         h += caja('Matriu actual', cap().matTex(sim.matriz));
+        var triAct = true, fi, co;
+        for (fi = 1; fi < n; fi++) for (co = 0; co < fi; co++) if (!cero(sim.matriz.a[fi][co])) triAct = false;
+        if (triAct && nOk > 0) {
+          h += bien('La matriu actual és <b>triangular</b>: el seu determinant és el producte de la diagonal, ' +
+            K(sim.matriz.a.map(function (r, x) { return S.parNegTex(FT(r[x])); }).join(' \\cdot ') +
+              ' = ' + FT(sim.detActual)) + '.');
+        }
         h += S.tabla(['Concepte', 'Valor', 'D\'on surt'], [
           ['Determinant original', K(FT(sim.detOriginal)), 'de la matriu que vas escriure'],
           ['Intercanvis de files',

@@ -1241,7 +1241,7 @@
           },
           {
             txt: 'Orden 4 sin ningún 1', tip: 'hay que sacar factor común',
-            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 2', figuras: true }, extra: reinicia
+            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 3', figuras: true }, extra: reinicia
           },
           {
             txt: 'Orden 5', tip: 'tres rondas de ceros',
@@ -1422,10 +1422,10 @@
   function categoriaPivote(f) {
     if (cero(f)) return { clave: 'cero', txt: 'vale 0: no puede ser pivote', col: COL.gris, orden: 3 };
     if (esEnt(f) && (f.n === 1n || f.n === -1n)) {
-      return { clave: 'uno', txt: 'vale 1 o −1: el mejor pivote', col: COL.verde, orden: 0 };
+      return { clave: 'uno', txt: 'Es el mejor pivote posible: no hay que dividir', col: COL.verde, orden: 0 };
     }
-    if (esEnt(f)) return { clave: 'entero', txt: 'entero distinto de ±1: puede traer fracciones', col: COL.naranja, orden: 1 };
-    return { clave: 'frac', txt: 'ya es una fracción: el peor caso', col: COL.rojo, orden: 2 };
+    if (esEnt(f)) return { clave: 'entero', txt: 'Es un entero distinto de ±1: habrá que sacarlo como factor común y pueden aparecer fracciones', col: COL.naranja, orden: 1 };
+    return { clave: 'frac', txt: 'Es una fracción: habrá que sacarla como factor común de su fila y no olvidarla al final', col: COL.rojo, orden: 2 };
   }
 
   /* Figura del tablero de candidatos, con el elegido recuadrado. */
@@ -1541,7 +1541,7 @@
           },
           {
             txt: 'Sin ningún ±1', tip: 'toca sacar factor común',
-            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 2', i: 1, j: 1, ver: false }
+            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 3', i: 1, j: 1, ver: false }
           },
           {
             txt: 'Orden 5 con pivote 1', tip: 'tres rondas',
@@ -1590,7 +1590,7 @@
 
         h += titulo('Tu pivote');
         h += parrafo('Has elegido el elemento de la <b>fila ' + (i + 1) + ', columna ' + (j + 1) +
-          '</b>, que vale ' + K(FT(elegido)) + ': ' + cat.txt + '.');
+          '</b>, que vale ' + K(FT(elegido)) + '. ' + cat.txt + '.');
         h += caja('El pivote elegido, recuadrado', cap().matTex(A, { marca: [[i, j]] }));
         h += figCandidatos(A, [i, j], reco);
 
@@ -1612,15 +1612,22 @@
         ]);
 
         var datosFrac = hayFracciones(A);
-        if (rMio.fracK || (rMio.fracMat && !datosFrac)) {
-          h += aviso('<b>Aviso: tu elección obliga a trabajar con fracciones.</b> Con un pivote que no vale ' +
+        var unidad = esEnt(elegido) && (elegido.n === 1n || elegido.n === -1n);
+        var conFrac = rMio.fracK || (rMio.fracMat && !datosFrac);
+        if (!unidad) {
+          h += aviso(conFrac
+            ? '<b>Aviso: tu elección obliga a trabajar con fracciones.</b> Con un pivote que no vale ' +
             K('\\pm 1') + ' hay que dividir por él (aquí se saca como factor común de su fila), así que ' +
             'las matrices intermedias se llenan de denominadores. Las cuentas siguen siendo exactas y el ' +
-            'resultado es el mismo, pero la probabilidad de equivocarse se multiplica.');
-        } else if (rMio.factores > 0) {
-          h += aviso('<b>Aviso: hay que sacar algún factor común.</b> Cuando el pivote no vale ' + K('\\pm 1') +
+            'resultado es el mismo, pero la probabilidad de equivocarse se multiplica.'
+            : '<b>Aviso: hay que sacar un factor común.</b> Cuando el pivote no vale ' + K('\\pm 1') +
             ', se saca como factor común de su fila y ese número queda fuera multiplicando: no lo ' +
             'olvides al final.');
+        } else if (conFrac || rMio.factores > 0) {
+          h += aviso('<b>Buen pivote, pero no basta:</b> vale ' + K('\\pm 1') + ', pero en una ronda posterior ya no ' +
+            'queda ningún ' + K('\\pm 1') + ' y hay que sacar un factor común de una fila' +
+            (conFrac ? ', así que aparecen fracciones' : '') + '. ' + (rAuto.factores > 0
+              ? 'Con el pivote recomendado ocurre lo mismo.' : 'Con el pivote recomendado se evita.'));
         } else {
           h += bien('Buena elección: el pivote vale ' + K(FT(elegido)) + ', todos los ' +
             'multiplicadores ' + K('k') + ' salen enteros' + (datosFrac ? '.' : ' y no aparece ninguna fracción.'));
@@ -1845,12 +1852,14 @@
             }
           },
           {
-            txt: 'Empezar a triangular (orden 4)', tip: 'solo con la operación inocua',
+            txt: 'Triangular una de orden 4', tip: 'solo la operación inocua: al final, producto de la diagonal',
             set: { A: '1 2 3 1\n2 1 0 1\n0 1 1 1\n3 3 3 5', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: function () {
               hist.length = 0;
               hist.push({ tipo: 'sumar', i: 1, j: 0, k: '-2' });
               hist.push({ tipo: 'sumar', i: 3, j: 0, k: '-3' });
+              hist.push({ tipo: 'sumar', i: 2, j: 1, k: '1/3' });
+              hist.push({ tipo: 'sumar', i: 3, j: 1, k: '-1' });
             }
           },
           {
@@ -1927,6 +1936,13 @@
 
         h += titulo('El marcador');
         h += caja('Matriz actual', cap().matTex(sim.matriz));
+        var triAct = true, fi, co;
+        for (fi = 1; fi < n; fi++) for (co = 0; co < fi; co++) if (!cero(sim.matriz.a[fi][co])) triAct = false;
+        if (triAct && nOk > 0) {
+          h += bien('La matriz actual es <b>triangular</b>: su determinante es el producto de la diagonal, ' +
+            K(sim.matriz.a.map(function (r, x) { return S.parNegTex(FT(r[x])); }).join(' \\cdot ') +
+              ' = ' + FT(sim.detActual)) + '.');
+        }
         h += S.tabla(['Concepto', 'Valor', 'De dónde sale'], [
           ['Determinante original', K(FT(sim.detOriginal)), 'de la matriz que escribiste'],
           ['Intercambios de filas',

@@ -1241,7 +1241,7 @@
           },
           {
             txt: 'Order 4 without any 1', tip: 'a common factor must be taken out',
-            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 2', figuras: true }, extra: reinicia
+            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 3', figuras: true }, extra: reinicia
           },
           {
             txt: 'Order 5', tip: 'three rounds of zeros',
@@ -1422,10 +1422,10 @@
   function categoriaPivote(f) {
     if (cero(f)) return { clave: 'cero', txt: '0: cannot be a pivot', col: COL.gris, orden: 3 };
     if (esEnt(f) && (f.n === 1n || f.n === -1n)) {
-      return { clave: 'uno', txt: 'equal to 1 or −1: the best pivot', col: COL.verde, orden: 0 };
+      return { clave: 'uno', txt: 'It is the best possible pivot: no division is needed', col: COL.verde, orden: 0 };
     }
-    if (esEnt(f)) return { clave: 'entero', txt: 'an integer other than ±1: may bring fractions', col: COL.naranja, orden: 1 };
-    return { clave: 'frac', txt: 'it is a fraction: the worst case', col: COL.rojo, orden: 2 };
+    if (esEnt(f)) return { clave: 'entero', txt: 'It is an integer other than ±1: it will have to be taken out as a common factor, and fractions may appear', col: COL.naranja, orden: 1 };
+    return { clave: 'frac', txt: 'It is a fraction: it will have to be taken out as a common factor of its row, and not forgotten at the end', col: COL.rojo, orden: 2 };
   }
 
   /* Figura del tablero de candidatos, con el elegido recuadrado. */
@@ -1541,7 +1541,7 @@
           },
           {
             txt: 'Without any ±1', tip: 'taking out a common factor',
-            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 2', i: 1, j: 1, ver: false }
+            set: { A: '2 4 6 8\n4 2 8 6\n6 8 2 4\n8 6 4 3', i: 1, j: 1, ver: false }
           },
           {
             txt: 'Order 5 with pivot 1', tip: 'three rounds',
@@ -1590,7 +1590,7 @@
 
         h += titulo('Your pivot');
         h += parrafo('You have chosen the element in <b>row ' + (i + 1) + ', column ' + (j + 1) +
-          '</b>, whose value is ' + K(FT(elegido)) + ': ' + cat.txt + '.');
+          '</b>, whose value is ' + K(FT(elegido)) + '. ' + cat.txt + '.');
         h += caja('The chosen pivot, boxed', cap().matTex(A, { marca: [[i, j]] }));
         h += figCandidatos(A, [i, j], reco);
 
@@ -1612,15 +1612,22 @@
         ]);
 
         var datosFrac = hayFracciones(A);
-        if (rMio.fracK || (rMio.fracMat && !datosFrac)) {
-          h += aviso('<b>Careful: your choice forces you to work with fractions.</b> With a pivot that is not ' +
+        var unidad = esEnt(elegido) && (elegido.n === 1n || elegido.n === -1n);
+        var conFrac = rMio.fracK || (rMio.fracMat && !datosFrac);
+        if (!unidad) {
+          h += aviso(conFrac
+            ? '<b>Careful: your choice forces you to work with fractions.</b> With a pivot that is not ' +
             K('\\pm 1') + ' you have to divide by it (here it is taken out as a common factor of its ' +
             'row), so the intermediate matrices fill up with denominators. The calculations are still ' +
-            'exact and the result is the same, but the chance of making a mistake multiplies.');
-        } else if (rMio.factores > 0) {
-          h += aviso('<b>Careful: a common factor has to be taken out.</b> When the pivot is not ' + K('\\pm 1') +
+            'exact and the result is the same, but the chance of making a mistake multiplies.'
+            : '<b>Careful: a common factor has to be taken out.</b> When the pivot is not ' + K('\\pm 1') +
             ', it is taken out as a common factor of its row and that number stays outside as a ' +
             'multiplier: do not forget it at the end.');
+        } else if (conFrac || rMio.factores > 0) {
+          h += aviso('<b>A good pivot, but not enough:</b> it is ' + K('\\pm 1') + ', but in a later round there is no ' +
+            K('\\pm 1') + ' left and a common factor has to be taken out of a row' +
+            (conFrac ? ', so fractions appear' : '') + '. ' + (rAuto.factores > 0
+              ? 'The same happens with the recommended pivot.' : 'The recommended pivot avoids it.'));
         } else {
           h += bien('Good choice: the pivot is ' + K(FT(elegido)) + ', all the ' +
             'multipliers ' + K('k') + ' are integers' + (datosFrac ? '.' : ' and no fraction appears.'));
@@ -1845,12 +1852,14 @@
             }
           },
           {
-            txt: 'Start triangularizing (order 4)', tip: 'only with the harmless operation',
+            txt: 'Triangularize one of order 4', tip: 'only the harmless operation: at the end, product of the diagonal',
             set: { A: '1 2 3 1\n2 1 0 1\n0 1 1 1\n3 3 3 5', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: function () {
               hist.length = 0;
               hist.push({ tipo: 'sumar', i: 1, j: 0, k: '-2' });
               hist.push({ tipo: 'sumar', i: 3, j: 0, k: '-3' });
+              hist.push({ tipo: 'sumar', i: 2, j: 1, k: '1/3' });
+              hist.push({ tipo: 'sumar', i: 3, j: 1, k: '-1' });
             }
           },
           {
@@ -1927,6 +1936,13 @@
 
         h += titulo('The running tally');
         h += caja('Current matrix', cap().matTex(sim.matriz));
+        var triAct = true, fi, co;
+        for (fi = 1; fi < n; fi++) for (co = 0; co < fi; co++) if (!cero(sim.matriz.a[fi][co])) triAct = false;
+        if (triAct && nOk > 0) {
+          h += bien('The current matrix is <b>triangular</b>: its determinant is the product of the diagonal, ' +
+            K(sim.matriz.a.map(function (r, x) { return S.parNegTex(FT(r[x])); }).join(' \\cdot ') +
+              ' = ' + FT(sim.detActual)) + '.');
+        }
         h += S.tabla(['Concept', 'Value', 'Where it comes from'], [
           ['Original determinant', K(FT(sim.detOriginal)), 'of the matrix you wrote'],
           ['Row swaps',
