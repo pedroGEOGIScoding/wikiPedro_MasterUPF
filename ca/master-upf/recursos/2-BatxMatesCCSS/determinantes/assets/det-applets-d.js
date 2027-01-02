@@ -316,7 +316,7 @@
     var n = parseInt(String(v), 10);
     if (!isFinite(n)) {
       throw Error('Revisa ' + etiqueta + ': ha de ser un nombre enter entre ' +
-        min + ' i ' + max + ', i el que hi ha escrit no és un número.');
+        min + ' i ' + max + ', i el que hi ha escrit no és un nombre.');
     }
     if (n < min || n > max) {
       throw Error('Revisa ' + etiqueta + ': el nombre ha d\'estar entre ' + min + ' i ' + max +
@@ -459,7 +459,7 @@
 
     var yBase = y0 + d0.h;
     if (nivel < 2) {
-      b += S.txt(W / 2, yBase + 58, 'Prem «Pas següent» per a partir-ho en quatre determinants d\'ordre 3',
+      b += S.txt(W / 2, yBase + 58, 'Prem «Pas següent» per a partir-lo en quatre determinants d\'ordre 3',
         { size: 18, weight: '700', fill: COL.morado });
       return cierra(b, W, 'Cascada del determinant d\'ordre 4',
         'Cada nivell de la cascada és una crida més del desenvolupament pels adjunts.');
@@ -562,7 +562,7 @@
           click: function () { nivel = Math.min(4, nivel + 1); }
         },
         { id: 'todo', label: 'Visualitza-ho tot', type: 'button', click: function () { nivel = 4; } },
-        { id: 'reinicia', label: 'Reinicia', type: 'button', click: reinicia },
+        { id: 'reinicia', label: 'Torna a començar', type: 'button', click: reinicia },
         chips([
           {
             txt: 'Clàssic sense zeros', tip: 'els quatre menors cal calcular-los',
@@ -617,14 +617,14 @@
         h += titulo('Nivell 1 · triar la línia del desenvolupament');
         h += parrafo(S.esc(ML.descripcion) + ' Aquí es desenvolupa per la <b>' + D.tipo + ' ' +
           D.indice1 + '</b>, que té <b>' + D.ceros + '</b> ' +
-          (D.ceros === 1 ? 'zero' : 'zeros') + ': cada zero s\'estalvia un ' +
+          (D.ceros === 1 ? 'zero' : 'zeros') + ': cada zero estalvia un ' +
           'determinant d\'ordre 3 enter, perquè el seu sumand val 0.');
         h += caja('La línia triada, ressaltada',
           cap().matTex(A, { marca: D.terminos.map(function (t) { return [t.i, t.j]; }) }));
         if (D.ceros < ML.ceros) {
           h += aviso('La <b>' + ML.tipo + ' ' + ML.indice1 + '</b> té ' +
             plural(ML.ceros, 'zero', 'zeros') +
-            ', més que la que has triat: per aquí sortirien menys comptes. El resultat ' +
+            ', més que la que has triat: per aquí sortirien menys càlculs. El resultat ' +
             'és el mateix per qualsevol de les vuit línies, però el treball no.');
         }
 
@@ -640,7 +640,7 @@
             var cuerpo = '<p>' + S.esc('Terme ' + (k2 + 1) + ': element a' + t.i1 + t.j1 +
               ' val ' + NT(t.elem) + ' i el seu signe és ' + (t.signo > 0 ? '+' : '\u2212') +
               ' perquè ' + t.i1 + ' + ' + t.j1 + ' = ' + (t.i1 + t.j1) +
-              (t.signo > 0 ? ' és parell.' : ' és imparell.')) + '</p>';
+              (t.signo > 0 ? ' és parell.' : ' és senar.')) + '</p>';
             if (cero(t.elem)) {
               cuerpo += '<p class="detd-bien">L\'element val 0, així que aquest sumand és 0 ' +
                 '<b>sense calcular el menor</b>: per això convé la línia amb més zeros.</p>';
@@ -702,7 +702,7 @@
           '|A| = <b>' + NT(total) + '</b>'
         ]);
         if (nivel < 4) {
-          h += pista('vas pel nivell ' + nivel + '. Fes clic <b>Pas següent</b> ' +
+          h += pista('vas pel nivell ' + nivel + '. Fes clic a <b>Pas següent</b> ' +
             plural(4 - nivel, 'vegada', 'vegades') + ' més, o <b>Veure tot</b>.');
         } else {
           h += parrafo('<b>Per a l\'examen.</b> S\'escriu el desenvolupament per la línia triada ' +
@@ -830,7 +830,7 @@
       K('n') + ' cal calcular ' + K('n') + ' determinants d\'ordre ' + K('n-1') + ', i cadascun ' +
       'd\'ells torna a partir-se, fins a arribar a l\'ordre 2, que es resol de cap. Tria l\'ordre ' +
       'amb el control lliscant (de 2 a 5) i mira quants nodes apareixen en cada nivell. No hi ha ' +
-      'matriu per escriure: aquest applet compta <b>treball</b>, no números. Si vols calcular un ' +
+      'matriu per escriure: aquest applet compta <b>treball</b>, no nombres. Si vols calcular un ' +
       'determinant concret d\'ordre 4, usa l\'applet de la cascada i escriu allí la teva matriu, ' +
       'per exemple <code>2 1 3 1; 1 0 2 4; 3 2 1 0; 1 1 1 1</code>.',
       [
@@ -995,7 +995,7 @@
       b += S.txt(x0 + (3 * wBarra + 16) / 2, yBase + 30, 'n = ' + g,
         { size: 19, weight: '700', fill: COL.texto });
     });
-    b += S.txt(xEje - 14, yTop - 26, 'comptes', { size: 16, weight: '700', fill: COL.gris, anchor: 'end' });
+    b += S.txt(xEje - 14, yTop - 26, 'operacions', { size: 16, weight: '700', fill: COL.gris, anchor: 'end' });
 
     /* leyenda dentro del lienzo, en una banda propia */
     var yLeg = yBase + 62;
@@ -1044,7 +1044,7 @@
         var h = parrafo('La <b>definició general</b> diu que un determinant d\'ordre ' + K('n') +
           ' és la suma de ' + K('n!') + ' sumands, i cada sumand és un producte de ' + K('n') +
           ' elements: un de cada fila i un de cada columna. Això són ' + K('n!\\cdot(n-1)') +
-          ' multiplicacions. El <b>desenvolupament per adjunts</b> reaprofita comptes, però segueix ' +
+          ' multiplicacions. El <b>desenvolupament per adjunts</b> reaprofita càlculs, però segueix ' +
           'sent recursiu. I si abans de desenvolupar es <b>fan zeros</b>, cada ordre baixa ' +
           'amb un únic menor.');
 
@@ -1082,10 +1082,10 @@
         h += S.paso(3, 'Si abans es <b>fan zeros</b> en una columna amb ' + K('F_i \\to F_i + kF_j') +
           ', el desenvolupament per aquesta columna deixa <b>un sol sumand</b>: l\'ordre baixa d\'un en un ' +
           'sense obrir branques. El cost passa a créixer com ' + K('n^3') + ', no com ' + K('n!') + ': ' +
-          'només ' + K(String(costeCeros(n6))) + ' comptes en ordre 6.', 'ap-paso-clave');
+          'només ' + K(String(costeCeros(n6))) + ' operacions en ordre 6.', 'ap-paso-clave');
         h += S.paso(4, 'I hi ha un premi extra: ' + K('F_i \\to F_i + kF_j') + ' <b>no canvia el valor ' +
           'del determinant</b>, així que no cal arrossegar cap factor ni cap signe. Per això ' +
-          'és l\'operació regna del mètode.', 'ap-paso-clave');
+          'és l\'operació reina del mètode.', 'ap-paso-clave');
 
         h += S.kvs([
           'tram = <b>n de ' + desde + ' a ' + hasta + '</b>',
@@ -1096,11 +1096,11 @@
         ]);
         h += aviso('Ull amb la lectura de la gràfica: a <b>escala logarítmica</b> cada franja val ' +
           'deu vegades més que l\'anterior, així que una barra que sembla «només el doble» d\'alta pot ' +
-          'valer cent vegades més. Canvia a escala normal per veure el cop de veritat.');
+          'valer cent vegades més. Canvia a escala normal per veure el salt de veritat.');
         h += parrafo('<b>Conclusió per a l\'examen.</b> Davant d\'un determinant d\'ordre 4 o 5, primer ' +
-          'es mira si hi ha zeros o si alguna propietat ho anul·la; si no, es busca un pivot igual a ' +
+          'es mira si hi ha zeros o si alguna propietat l\'anul·la; si no, es busca un pivot igual a ' +
           K('1') + ' o ' + K('-1') + ', es fan zeros en la seva columna i es desenvolupa per ella. ' +
-          'Desenvolupar «al brut» per una fila sense zeros és multiplicar el treball per ' +
+          'Desenvolupar «a la brava» per una fila sense zeros és multiplicar el treball per ' +
           K(String(Math.round(costeAdjuntos(hasta) / costeCeros(hasta)))) + ' en ordre ' + hasta + '.');
         return h;
       }, 'Tria dos ordres entre 2 i 6, amb «fins a» major que «des de».'));
@@ -1214,8 +1214,8 @@
       '), es fan zeros en la resta de la seva columna i es desenvolupa per aquesta columna: queda un ' +
       '<b>únic sumand</b> i l\'ordre baixa en un. Escriu una matriu d\'ordre 3, 4 o 5 per files: ' +
       '<code>2 1 3 1; 1 0 2 4; 3 2 1 0; 1 1 1 1</code> (o una fila per línia). Valen decimals amb ' +
-      'coma (<code>0,5</code>) i fraccions (<code>1/2</code>). Amb <b>Pas següent</b> avança un ' +
-      'a un i amb <b>Resol-ho tot</b> ho veus acabat.',
+      'coma (<code>0,5</code>) i fraccions (<code>1/2</code>). Amb <b>Pas següent</b> avances d\'un en ' +
+      'un i amb <b>Resol-ho tot</b> ho veus acabat.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 5,
@@ -1229,7 +1229,7 @@
           click: function () { visible = visible + 1; }
         },
         { id: 'todo', label: 'Resol-ho tot', type: 'button', click: function () { visible = 999; } },
-        { id: 'reinicia', label: 'Reinicia', type: 'button', click: reinicia },
+        { id: 'reinicia', label: 'Torna a començar', type: 'button', click: reinicia },
         chips([
           {
             txt: 'Ordre 4 clàssic', tip: 'pivot 1 a la primera fila',
@@ -1275,7 +1275,7 @@
         if (visible < 1) visible = 1;
 
         var h = caja('Determinant de partida, d\'ordre ' + A.f, cap().detTex(A));
-        h += parrafo('El mètode té tres moviments i només tres: <b>tria el pivot</b>, ' +
+        h += parrafo('El mètode té tres moviments i només tres: <b>triar el pivot</b>, ' +
           '<b>fer zeros</b> en la resta de la seva columna amb ' + K('F_i \\to F_i + kF_j') + ' i ' +
           '<b>desenvolupar</b> per aquesta columna, on ja només queda un element diferent de zero. ' +
           'Cada vegada que es repeteix, l\'ordre baixa en un.');
@@ -1283,9 +1283,9 @@
         var props = cap().detPropiedades(A);
         var anula = props.filter(function (o) { return o.anula; });
         if (anula.length) {
-          h += aviso('Abans de fer un sol compte, fixa\'t: ' + S.esc(anula[0].descripcion) +
+          h += aviso('Abans de fer un sol càlcul, fixa\'t: ' + S.esc(anula[0].descripcion) +
             ' Aquest determinant es pot donar per resolt <b>sense fer zeros</b>. Així i tot, el mètode ' +
-            'de baix funciona i arriba al mateix número.');
+            'de baix funciona i arriba al mateix nombre.');
         }
 
         var tri = props.filter(function (o) { return o.clave === 'triangular'; });
@@ -1388,8 +1388,8 @@
               K(FT(res.restante)) + ': ' + K(FT(res.factor) + '\\cdot' +
               S.parNegTex(FT(res.restante)) + ' = ' + FT(res.total)) + '.');
           }
-          h += bien('El mateix nombre que surt desenvolupant per adjunts «al brut», però amb ' +
-            'moltíssimes menys comptes: aquí només hi ha hagut <b>' +
+          h += bien('El mateix nombre que surt desenvolupant per adjunts «a la brava», però amb ' +
+            'moltíssimes menys operacions: aquí només hi ha hagut <b>' +
             res.pasos.filter(function (p) { return p.tipo === 'ceros'; }).length +
             '</b> operacions de fer zeros.');
         }
@@ -1436,7 +1436,7 @@
 
     b += S.txt(W / 2, 32, 'Cada posició, com a candidata a pivot',
       { size: 21, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 58, 'verd: val 1 o −1   ·   taronja: sencer   ·   vermell: fracció   ' +
+    b += S.txt(W / 2, 58, 'verd: val 1 o −1   ·   taronja: enter   ·   vermell: fracció   ' +
       '· gris: val 0', { size: 17, weight: '700', fill: COL.gris });
     b += S.txt(W / 2, 84, 'requadre morat gruixut: la teva elecció   ·   ' +
       'requadre blau discontinu per dins: la recomanada',
@@ -1480,7 +1480,7 @@
       '   · recomanat: fila ' + (reco[0] + 1) + ', columna ' + (reco[1] + 1),
       { size: 18, weight: '700', fill: COL.texto });
     return cierra(b, W, 'Candidats a pivot',
-      'Un pivot igual a 1 o a −1 fa que tots els multiplicadors k surtin sencers; ' +
+      'Un pivot igual a 1 o a −1 fa que tots els multiplicadors k surtin enters; ' +
       'qualsevol altre pivot obliga a dividir.');
   }
 
@@ -1618,7 +1618,7 @@
           h += aviso(conFrac
             ? '<b>Avís: la teva elecció obliga a treballar amb fraccions.</b> Amb un pivot que no val ' +
             K('\\pm 1') + ' cal dividir per ell (aquí es treu factor comú de la seva fila), de manera que ' +
-            'les matrius intermèdies s\'omplen de denominadors. Els comptes continuen sent exactes i el ' +
+            'les matrius intermèdies s\'omplen de denominadors. Els càlculs continuen sent exactes i el ' +
             'resultat és el mateix, però la probabilitat d\'equivocar-se es multiplica.'
             : '<b>Avís: cal treure un factor comú.</b> Quan el pivot no val ' + K('\\pm 1') +
             ', es treu com a factor comú de la seva fila i aquest nombre queda fora multiplicant: no ' +
@@ -1630,7 +1630,7 @@
               ? 'Amb el pivot recomanat passa el mateix.' : 'Amb el pivot recomanat s\'evita.'));
         } else {
           h += bien('Bona elecció: el pivot val ' + K(FT(elegido)) + ', tots els ' +
-            'multiplicadors ' + K('k') + ' surten sencers' + (datosFrac ? '.' : ' i no apareix cap fracció.'));
+            'multiplicadors ' + K('k') + ' surten enters' + (datosFrac ? '.' : ' i no apareix cap fracció.'));
         }
         if (igF(rMio.total, rAuto.total)) {
           h += parrafo('Fixa\'t en l\'última fila de la taula: <b>les dues eleccions donen el mateix ' +
@@ -1663,7 +1663,7 @@
           ' en la matriu; si no hi ha cap, moltes vegades es pot fabricar amb una operació ' +
           K('F_i \\to F_i + kF_j') + ' (per exemple restant dues files semblants), i aquesta operació ' +
           '<b>no canvia el determinant</b>. Només com a últim recurs es treu factor comú d\'una ' +
-          'fila, que sí que ho canvia.');
+          'fila, que sí que el canvia.');
         return h;
       }, EJEMPLO));
   };
@@ -1709,7 +1709,7 @@
         factor = factor.por(k);
         desc = 'Multipliquem la fila ' + i1 + ' per ' + NT(k) +
           '. En multiplicar una línia per un nombre, el determinant queda MULTIPLICAT per aquest ' +
-          'número: es multiplica per ' + NT(k) + '.';
+          'nombre: es multiplica per ' + NT(k) + '.';
         tex = 'F_{' + i1 + '} \\to ' + S.parNegTex(FT(k)) + 'F_{' + i1 + '}';
         efecto = 'factor';
       } else {
@@ -1781,8 +1781,8 @@
       PT(sim.detOriginal), { size: 19, weight: '700', fill: COL.texto });
 
     return cierra(b, W, 'Relació entre el determinant actual i l\'original',
-      'El coeficient de la dreta és el producte del signe dels intercanvis pel factor ' +
-      'els productes. Només Fᵢ → Fᵢ + k·Fj ho deixa en 1.');
+      'El coeficient de la dreta és el producte del signe dels intercanvis pel producte dels ' +
+      'factors. Només Fᵢ → Fᵢ + k·Fj el deixa en 1.');
   }
 
   R.laboratorioCeros = function (node) {
@@ -1793,10 +1793,10 @@
       'Aquí manes tu: aplica les transformacions que vulguis i l\'applet porta el compte ' +
       '<b>exacte</b> de com va canviant el determinant. Recorda l\'avís clau de l\'apartat: ' +
       K('F_i \\leftrightarrow F_j') + ' li <b>canvia el signe</b>, ' + K('F_i \\to kF_i') +
-      ' el <b>multiplica per k</b> i només ' + K('F_i \\to F_i + kF_j') + ' ho deixa <b>intacte</b>. ' +
+      ' el <b>multiplica per k</b> i només ' + K('F_i \\to F_i + kF_j') + ' el deixa <b>intacte</b>. ' +
       'Escriu la matriu per files: <code>2 1 3; 1 0 2; 3 2 1</code> (o una fila per línia); valen ' +
       'fraccions: <code>1/2 3; 0 -2</code>. Les files es numeren <b>des d\'1</b>. Amb ' +
-      '<b>Desfés</b> treus l\'últim moviment i amb <b>Reinicia</b> tornes a la matriu de partida.',
+      '<b>Desfés</b> treus l\'últim moviment i amb <b>Torna a començar</b> recuperes la matriu de partida.',
       [
         {
           id: 'A', label: 'Matriu de partida (una fila per línia)', type: 'textarea', rows: 5,
@@ -1808,7 +1808,7 @@
         },
         { id: 'i', label: 'Fila Fi', type: 'number', min: 1, max: 5, value: 2, ancho: '8rem' },
         { id: 'j', label: 'Fila Fj', type: 'number', min: 1, max: 5, value: 1, ancho: '8rem' },
-        { id: 'k', label: 'Número k', type: 'text', value: '-2', ancho: '8rem' },
+        { id: 'k', label: 'Nombre k', type: 'text', value: '-2', ancho: '8rem' },
         {
           id: 'aplicar', label: 'Aplica la transformació', type: 'button',
           click: function (ctl) {
@@ -1821,7 +1821,7 @@
           }
         },
         { id: 'deshacer', label: 'Desfés', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reinicia', type: 'button', click: limpia },
+        { id: 'reiniciar', label: 'Torna a començar', type: 'button', click: limpia },
         chips([
           {
             txt: 'Comença de zero (ordre 3)', tip: 'matriu neta',
@@ -1905,8 +1905,8 @@
         if (ultimo && !ultimo.ok) lista.push(ultimo.error);
         if (descartados > 0) {
           lista.push('He descartat ' + descartados + ' moviment(s) de l\'historial perquè ' +
-            'nomenaven files que no existeixen en una matriu d\'ordre ' + n + '. Fes clic a reiniciar si ' +
-            'vols començar net.');
+            'nomenaven files que no existeixen en una matriu d\'ordre ' + n + '. Prem <b>Torna a començar</b> si ' +
+            'vols partir de zero.');
         }
         h += avisos(lista);
 
@@ -1931,7 +1931,7 @@
         if (!nOk) {
           h += parrafo('Encara no has aplicat cap transformació vàlida. Un primer moviment ' +
             'típic és ' + K('F_2 \\to F_2 - 2F_1') + ': tria <b>Fi → Fi + k·Fj</b>, escriu ' +
-            'Fi = 2, Fj = 1 i k = −2, i prem <b>Aplicar transformació</b>.');
+            'Fi = 2, Fj = 1 i k = −2, i prem <b>Aplica la transformació</b>.');
         }
 
         h += titulo('El marcador');
@@ -1966,7 +1966,7 @@
           h += bien('El compte quadra: el determinant actual és exactament l\'original ' +
             'multiplicat pel coeficient acumulat.');
         } else {
-          h += mal('Alguna cosa no quadra en el seguiment. Prem <b>Reinicia</b> i avisa el professor.');
+          h += mal('Alguna cosa no quadra en el seguiment. Prem <b>Torna a començar</b> i avisa el professor.');
         }
 
         if (igF(sim.coef, F1())) {
@@ -1977,7 +1977,7 @@
           h += aviso('<b>Coeficient ' + K(FT(sim.coef)) + ':</b> el determinant de la matriu ' +
             'actual <b>ja no és</b> el de l\'original. Si estàs calculant un determinant fent ' +
             'zeros, has de desfer aquest coeficient al final; per això en el mètode sol s\'usa ' +
-            K('F_i \\to F_i + kF_j') + ', que ho deixa en 1.');
+            K('F_i \\to F_i + kF_j') + ', que el deixa en 1.');
         }
 
         h += S.kvs([
@@ -1991,7 +1991,7 @@
         h += parrafo('<b>L\'avís que cal memoritzar.</b> De les tres operacions elementals, ' +
           'només ' + K('F_i \\to F_i + kF_j') + ' conserva el determinant. ' +
           K('F_i \\leftrightarrow F_j') + ' li canvia el signe i ' + K('F_i \\to kF_i') +
-          ' ho multiplica per ' + K('k') + ' (d\'aquí ve que ' + K('|ca| = k^n|A|') + ', perquè es ' +
+          ' el multiplica per ' + K('k') + ' (d\'aquí ve que ' + K('|ca| = k^n|A|') + ', perquè es ' +
           'multipliquen les ' + K('n') + ' files). A Gauss s\'usen les tres sense por, perquè el ' +
           'rang no canvia; amb determinants, cadascuna deixa la seva petjada.');
         return h;

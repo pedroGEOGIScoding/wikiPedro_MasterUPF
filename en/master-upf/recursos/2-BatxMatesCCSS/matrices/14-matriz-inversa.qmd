@@ -80,7 +80,7 @@ We have not yet seen determinants, so we will give the existence criterion in te
 
 A square matrix $A$ of order $n$ has an inverse **if and only if** its rank is full:
 $$
-A \text{ it is regular} \iff \operatorname{rg}(A) = n .
+A \text{ is regular} \iff \operatorname{rank}(A) = n .
 $$
 Equivalently: $A$ has an inverse if and only if its $n$ rows are linearly independent, that is, if no zero row appears when reducing it to echelon form.
 :::
@@ -88,17 +88,17 @@ Equivalently: $A$ has an inverse if and only if its $n$ rows are linearly indepe
 ::: {.callout-important}
 ## Why the rank must be full
 
-**If $\operatorname{rg}(A) < n$, the inverse cannot exist.** To see this we use a property of the product: **the rows of a product $A\cdot B$ are linear combinations of the rows of $B$** (each row of the result is obtained by combining the rows of $B$ with the coefficients of the corresponding row of $A$) and, in the same way, **its columns are linear combinations of the columns of $A$**. Since the rank is the same whether counted by rows or by columns, it follows that
+**If $\operatorname{rank}(A) < n$, the inverse cannot exist.** To see this we use a property of the product: **the rows of a product $A\cdot B$ are linear combinations of the rows of $B$** (each row of the result is obtained by combining the rows of $B$ with the coefficients of the corresponding row of $A$) and, in the same way, **its columns are linear combinations of the columns of $A$**. Since the rank is the same whether counted by rows or by columns, it follows that
 $$
-\operatorname{rg}(A\cdot B) \le \operatorname{rg}(A) \quad \text{and} \quad \operatorname{rg}(A\cdot B)\le \operatorname{rg}(B):
+\operatorname{rank}(A\cdot B) \le \operatorname{rank}(A) \quad \text{and} \quad \operatorname{rank}(A\cdot B)\le \operatorname{rank}(B):
 $$
 a product cannot have a larger rank than any of its factors. Now, if $A$ had an inverse we would have $A\cdot A^{-1} = I_n$, and the identity has rank $n$ (it is in echelon form with $n$ pivots). Then
 $$
-n = \operatorname{rg}(I_n) = \operatorname{rg}(A\cdot A^{-1}) \le \operatorname{rg}(A),
+n = \operatorname{rank}(I_n) = \operatorname{rank}(A\cdot A^{-1}) \le \operatorname{rank}(A),
 $$
-which forces $\operatorname{rg}(A)=n$. If the rank is smaller, no inverse is possible.
+which forces $\operatorname{rank}(A)=n$. If the rank is smaller, no inverse is possible.
 
-**And if $\operatorname{rg}(A)=n$, the inverse exists.** We will see this constructively in the next section: the Gauss-Jordan method builds it. When the rank is full, row reduction never produces a zero row and you can always reach the identity; the matrix that appears on the other side is the inverse.
+**And if $\operatorname{rank}(A)=n$, the inverse exists.** We will see this constructively in the next section: the Gauss-Jordan method builds it. When the rank is full, row reduction never produces a zero row and you can always reach the identity; the matrix that appears on the other side is the inverse.
 
 An intuitive reading: if the rank is less than $n$, some row of $A$ is a linear combination of the others, so $A$ "loses information" when multiplying. And what is lost cannot be recovered: there is no matrix that undoes the operation.
 :::
@@ -196,7 +196,7 @@ $$
 $$
 and it has no solution: the left-hand side of the second equation is twice that of the first, so it would require $x+2z = 1$ and $x+2z = 0$ at the same time. The system is **inconsistent** and therefore **$A$ has no inverse**: it is singular.
 
-This could have been foreseen without any calculation. The second row of $A$ is twice the first, so $\operatorname{rg}(A) = 1 < 2$ and the rank criterion had already given the verdict. That is why it is best to **compute the rank first**: if it is not full, the exercise ends there, and that is the complete answer.
+This could have been foreseen without any calculation. The second row of $A$ is twice the first, so $\operatorname{rank}(A) = 1 < 2$ and the rank criterion had already given the verdict. That is why it is best to **compute the rank first**: if it is not full, the exercise ends there, and that is the complete answer.
 
 ### Applet · The inverse from the definition {.unnumbered}
 
@@ -330,7 +330,7 @@ Very recognizable applications are built on this idea. In classical cryptography
 
 Among matrices **there is no division**; its role is played by the **inverse matrix**. A square matrix $A$ of order $n$ is **invertible** if there is $A^{-1}$ of the same order with $A\cdot A^{-1} = A^{-1}\cdot A = I_n$, and it is **singular** if there is not. Only square matrices can have an inverse, and not all of them do. When it exists, it is **unique**, as is proved in three lines with associativity and the neutral element.
 
-The existence criterion is expressed with the rank: $A$ has an inverse if and only if $\operatorname{rg}(A) = n$, that is, if its rows are linearly independent and no zero row appears when reducing it to echelon form. The underlying reason is that a product cannot have a larger rank than its factors, and the identity has full rank.
+The existence criterion is expressed with the rank: $A$ has an inverse if and only if $\operatorname{rank}(A) = n$, that is, if its rows are linearly independent and no zero row appears when reducing it to echelon form. The underlying reason is that a product cannot have a larger rank than its factors, and the identity has full rank.
 
 To compute it we can use the **definition**: we call the inverse $X$, set up $A\cdot X = I$ and solve the $n$ systems that appear, one per column; if any of them is inconsistent, the inverse does not exist. For **order 2** there is a shortcut worth memorizing:
 $$

@@ -19,6 +19,7 @@
   var LANG = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
   if (LANG !== 'ca' && LANG !== 'en') LANG = 'es';
   function t(es, ca, en) { return LANG === 'ca' ? ca : LANG === 'en' ? en : es; }
+  var TVM = LANG === 'en' ? 'ARC' : 'TVM';   // tasa de variación media / average rate of change
   var COMA = LANG !== 'en';
   var R = {};
 
@@ -800,12 +801,12 @@
       var y = muestras([f], x0, x1, 400);
       var h = pasos([
         K('f(a)=f(' + ft(a) + ')=' + ft(fa)) + ', ' + K('f(b)=f(' + ft(b) + ')=' + ft(fb)),
-        KD('\\operatorname{TVM}[a,b]=\\dfrac{f(b)-f(a)}{b-a}=\\dfrac{' + ft(fb) + '-' + ftp(fa) + '}{' + ft(b) + '-' + ftp(a) + '}=' + ft(m))
+        KD('\\operatorname{' + TVM + '}[a,b]=\\dfrac{f(b)-f(a)}{b-a}=\\dfrac{' + ft(fb) + '-' + ftp(fa) + '}{' + ft(b) + '-' + ftp(a) + '}=' + ft(m))
       ]);
       var frase = sg(m) > 0 ? t('De media, la función <b>sube</b> ', 'De mitjana, la funció <b>puja</b> ', 'On average the function <b>rises</b> ') + K(ft(m)) + t(' por cada unidad de $x$.', ' per cada unitat de $x$.', ' per unit of $x$.')
         : sg(m) < 0 ? t('De media, la función <b>baja</b> ', 'De mitjana, la funció <b>baixa</b> ', 'On average the function <b>falls</b> ') + K(ft(neg(m))) + t(' por cada unidad de $x$.', ' per cada unitat de $x$.', ' per unit of $x$.')
           : t('De media no cambia: la secante es horizontal.', 'De mitjana no canvia: la secant és horitzontal.', 'On average there is no change: the secant is horizontal.');
-      return h + resultado(K('\\operatorname{TVM}=' + ft(m)), t('pendiente de la recta secante', 'pendent de la recta secant', 'slope of the secant line')) + nota(frase) +
+      return h + resultado(K('\\operatorname{' + TVM + '}=' + ft(m)), t('pendiente de la recta secante', 'pendent de la recta secant', 'slope of the secant line')) + nota(frase) +
         grafica({ x0: x0, x1: x1, y0: y[0], y1: y[1], segs: [{ f: f }, { f: rec, color: COL.naranja, w: 2.2 }],
           pts: [{ x: val(a), y: val(fa), color: COL.naranja }, { x: val(b), y: val(fb), color: COL.naranja }],
           pie: t('Azul: la función. Naranja: la secante.', 'Blau: la funció. Taronja: la secant.', 'Blue: the function. Orange: the secant.') });
@@ -843,7 +844,7 @@
             { f: function (x) { return y0 + mt * (x - x0); }, color: COL.verde, w: 2, dash: '7 5' }],
           pts: [{ x: x0, y: y0, color: COL.verde }, { x: x0 + h, y: o.f(x0 + h), color: COL.naranja }],
           pie: t('Naranja: secante. Verde discontinuo: tangente.', 'Taronja: secant. Verd discontinu: tangent.', 'Orange: secant. Dashed green: tangent.') }) +
-          tabla([K('h'), K('\\operatorname{TVM}[x_0,\\,x_0+h]')], filas) +
+          tabla([K('h'), K('\\operatorname{' + TVM + '}[x_0,\\,x_0+h]')], filas) +
           resultado(K('f\'(' + k(x0) + ')=' + k(mt, 4)), t('los valores de la tabla se acercan a este número', 'els valors de la taula s’acosten a aquest nombre', 'the values in the table approach this number'));
       });
   };
@@ -881,7 +882,7 @@
           d = grado(P) ? coef[1] : CERO;
           L.push(K('f(x)=' + pt(P) + ',\\quad f(x_0)=f(' + ft(c) + ')=' + ft(ev(P, c))));
           L.push(t('Restamos: ', 'Restem: ', 'Subtract: ') + K('f(' + ft(c) + '+h)-f(' + ft(c) + ')=' + pt(pd, 'h')));
-          L.push(t('Dividimos entre $h$ (vale porque $h\\neq0$): ', 'Dividim entre $h$ (val perquè $h\\neq0$): ', 'Divide by $h$ (allowed because $h\\neq0$): ') + K(pt(pq, 'h')));
+          L.push(t('Dividimos entre $h$ (vale porque $h\\neq0$): ', 'Dividim per $h$ (val perquè $h\\neq0$): ', 'Divide by $h$ (allowed because $h\\neq0$): ') + K(pt(pq, 'h')));
           L.push(t('Ahora $h\\to0$: ', 'Ara $h\\to0$: ', 'Now let $h\\to0$: ') + K('f\'(' + ft(c) + ')=' + ft(d)));
         } else if (v.tipo === 'inv') {
           var D0 = sub(mul(F(3), mul(c, c)), F(2));
@@ -892,7 +893,7 @@
           var con0 = function (x) { return D0.n === D0.d ? x : ft0 + '\\left(' + x + '\\right)'; };
           L.push(K('f(x_0)=' + ft(div(UNO, D0))) + ', ' + K('f(x_0+h)=\\dfrac{1}{' + pt(Dh, 'h') + '}'));
           L.push(t('Restamos con denominador común: ', 'Restem amb denominador comú: ', 'Subtract using a common denominator: ') + K('f(x_0+h)-f(x_0)=\\dfrac{' + pt(num, 'h') + '}{' + con0(pt(Dh, 'h')) + '}'));
-          L.push(t('Dividimos entre $h$ y simplificamos: ', 'Dividim entre $h$ i simplifiquem: ', 'Divide by $h$ and simplify: ') + K('\\dfrac{' + pt(num2, 'h') + '}{' + con0(pt(Dh, 'h')) + '}'));
+          L.push(t('Dividimos entre $h$ y simplificamos: ', 'Dividim per $h$ i simplifiquem: ', 'Divide by $h$ and simplify: ') + K('\\dfrac{' + pt(num2, 'h') + '}{' + con0(pt(Dh, 'h')) + '}'));
           L.push(t('Ahora $h\\to0$: ', 'Ara $h\\to0$: ', 'Now let $h\\to0$: ') + K('f\'(' + ft(c) + ')=' + ft(d)));
         } else {
           if (val(c) < 0) throw Error(t('√x solo existe si x ≥ 0.', '√x només existeix si x ≥ 0.', '√x only exists if x ≥ 0.'));
@@ -1291,7 +1292,7 @@
   };
 
   R.quizTabla = function (node) {
-    quiz(node, t('Entrena la tabla con los ejemplos', 'Entrena la taula amb els exemples', 'Practise the table with the examples'),
+    quiz(node, t('Entrena la tabla con los ejemplos', 'Entrena la taula amb els exemples', 'Practice the table with the examples'),
       t('Seis derivadas de la tabla. Elige la correcta en cada caso.', 'Sis derivades de la taula. Tria la correcta en cada cas.', 'Six derivatives from the table. Choose the correct one in each case.'), null, [
         { q: K('f(x)=5x^3-\\sqrt[4]{x}'), ops: ['$15x^2-\\dfrac{1}{4\\sqrt[4]{x^3}}$', '$15x^2-\\dfrac14\\sqrt[4]{x^3}$', '$5x^2-\\dfrac{1}{4\\sqrt[4]{x}}$'], ok: 0, por: t('$\\sqrt[4]{x}=x^{1/4}$ y el exponente baja a $-\\dfrac34$.', '$\\sqrt[4]{x}=x^{1/4}$ i l’exponent baixa a $-\\dfrac34$.', '$\\sqrt[4]{x}=x^{1/4}$ and the exponent drops to $-\\dfrac34$.') },
         { q: K('f(x)=7^{3x^2-4}'), ops: ['$(3x^2-4)\\,7^{3x^2-5}$', '$6x\\cdot 7^{3x^2-4}$', '$6x\\cdot\\ln 7\\cdot 7^{3x^2-4}$'], ok: 2, por: t('$(a^g)\'=a^g\\ln a\\cdot g\'$.', '$(a^g)\'=a^g\\ln a\\cdot g\'$.', '$(a^g)\'=a^g\\ln a\\cdot g\'$.') },

@@ -744,7 +744,7 @@
             'and ' + (n - 1) + ' columns',
             alfaTxt(i1, j1) + ' = ' + NT(men)
           ],
-          pie: 'in green, the remaining submatrix; in grey, the deleted row and column',
+          pie: 'in green, the remaining submatrix; in gray, the deleted row and column',
           label: 'Row and column deleted to obtain the minor',
           cap: 'Press any cell in the figure to change position. The element ' +
             K(aTex(i1, j1)) + ' is <b>not</b> part of its own minor.'
@@ -1125,7 +1125,7 @@
         h += titulo('Step 1 · the minor ' + K(alfaTex(i1, j1)));
         h += figMatriz(A, {
           fila: i, col: j,
-          titulo: 'Cofactor of ' + aTxt(i1, j1) + ': first cross out the line ' + i1 + ' and column ' + j1,
+          titulo: 'Cofactor of ' + aTxt(i1, j1) + ': first cross out row ' + i1 + ' and column ' + j1,
           notas: [
             aTxt(i1, j1) + ' = ' + NT(elem),
             alfaTxt(i1, j1) + ' = ' + NT(men),
@@ -1419,18 +1419,18 @@
         var S = capa();
         var A = leeCuad(v.A, 3, 5);
         var n = A.f;
-        var tipo = leeTipo(v.tipo);
+        var tipo = leeTipo(v.tipo), tipoTxt = tipo === 'fila' ? 'row' : 'column';
         var k1 = leeIndice(v.k, n, tipo === 'fila' ? 'row' : 'column');
         var D = S.desarrollo(A, tipo, k1 - 1);
         var det = S.det(A);
         var vistos = (st.mostrar === null) ? n : Math.max(0, Math.min(n, st.mostrar));
 
         var h = cabecera(A);
-        h += titulo('Expansion along the ' + tipo + ' ' + k1);
+        h += titulo('Expansion along ' + tipoTxt + ' ' + k1);
         h += parrafo(M.esc(D.descripcion));
         h += figMatriz(A, {
           lineaTipo: tipo, linea: k1 - 1,
-          titulo: 'Expanding along ' + tipo + ' ' + k1 + ' (orange)',
+          titulo: 'Expanding along ' + tipoTxt + ' ' + k1 + ' (orange)',
           notas: [
             'order ' + n + ': ' + n + ' terms',
             'zeros on the line: ' + D.ceros,
@@ -1484,7 +1484,7 @@
           var sumandos = D.terminos.map(function (t) { return FT(t.producto); });
           h += caja('The full sum',
             '|A| = ' + M.sumandosTex(cadena) + ' = ' + M.sumandosTex(sumandos) + ' = ' + FT(D.total));
-          h += M.resultado(K('|A| = ' + FT(D.total)), 'determinant of the ' + tipo + ' ' + k1);
+          h += M.resultado(K('|A| = ' + FT(D.total)), 'determinant, expanding along ' + tipoTxt + ' ' + k1);
           h += figBarras(D.terminos.map(function (t) {
             return {
               etq: aTxt(t.i1, t.j1) + ' \u00b7 ' + ATxt(t.i1, t.j1),
@@ -1500,7 +1500,7 @@
               '; the color shows the sign and the number in brackets, the value with its sign.'
           });
           if (igual(D.total, det)) {
-            h += bien('Check: the expansion along the ' + tipo + ' ' + k1 + ' gives ' + K(FT(D.total)) +
+            h += bien('Check: the expansion along ' + tipoTxt + ' ' + k1 + ' gives ' + K(FT(D.total)) +
               ', exactly the determinant of the matrix. And you would get the same along any of the ' +
               (2 * n) + ' lines.');
           } else {
@@ -1514,7 +1514,7 @@
           D.terminos.map(function (t, q) {
             return {
               celdas: [
-                'nº ' + (q + 1) + ' (row ' + t.i1 + ', column ' + t.j1 + ')',
+                'term ' + (q + 1) + ' (row ' + t.i1 + ', column ' + t.j1 + ')',
                 K(aTex(t.i1, t.j1) + ' = ' + FT(t.elem)),
                 K(t.signo === 1 ? '+1' : '-1'),
                 K(alfaTex(t.i1, t.j1) + ' = ' + FT(t.menor)),
@@ -1525,7 +1525,7 @@
             };
           }));
         h += M.kvs([
-          'chosen line: <b>' + tipo + ' ' + k1 + '</b>',
+          'chosen line: <b>' + tipoTxt + ' ' + k1 + '</b>',
           'terms: <b>' + n + '</b>',
           'zeros: <b>' + D.ceros + '</b>',
           'minors actually needed: <b>' + (n - D.ceros) + '</b>',
@@ -1569,8 +1569,8 @@
         var det = S.det(A);
 
         var h = cabecera(A);
-        h += titulo('Zeros and cost of each ' + (2 * n) + ' lines');
-        h += parrafo('Expanding along a line costs <b>one minor ' + (n - 1) + ' for each ' +
+        h += titulo('Zeros and cost of each of the ' + (2 * n) + ' lines');
+        h += parrafo('Expanding along a line costs <b>one minor of order ' + (n - 1) + ' for each ' +
           'non-zero element</b>. If the line has ' + K('c') + ' zeros, you have to calculate ' + K('n - c') +
           ' minors instead of ' + K('n') + '.');
         var filas = mejor.lineas.map(function (L) {
@@ -1744,7 +1744,7 @@
             }
             return lista;
           })(),
-          titulo: 'In orange ' + nombre + ' ' + i1 + ' (the elements); in green ' + nombre + ' ' +
+          titulo: 'In orange, ' + nombre + ' ' + i1 + ' (the elements); in green, ' + nombre + ' ' +
             k1 + ' (where the cofactors come from)',
           notas: [
             'elements: ' + nombre + ' ' + i1,
@@ -1758,10 +1758,10 @@
             'position of the green line.'
         });
 
-        h += M.tabla(['Adding', 'Element', 'Cofactor', 'Sign', 'Minor', 'Product'],
+        h += M.tabla(['Term', 'Element', 'Cofactor', 'Sign', 'Minor', 'Product'],
           terminos.map(function (t, q2) {
             return [
-              'nº ' + (q2 + 1),
+              String(q2 + 1),
               K(aTex(t.ei, t.ej) + ' = ' + FT(t.elem)),
               K(ATex(t.ai, t.aj) + ' = ' + FT(t.adj)),
               K(t.signo === 1 ? '+1' : '-1'),
@@ -1782,7 +1782,7 @@
             nota: '(' + NT(t.prod) + ')'
           };
         }), {
-          titulo: 'The ' + n + ' and their signs',
+          titulo: 'The ' + n + ' terms and their signs',
           pie: 'total sum = ' + NT(suma),
           label: 'Sum of products with another line',
           cap: i1 === k1 ? 'With ' + K('i = k') + ' they add up to the determinant.'
@@ -1819,8 +1819,8 @@
           else B.a[q][k] = A.a[q][i];
         }
         var detB = S.det(B);
-        h += parrafo('Look at the matrix ' + K('B') + ' obtained by <b>copying the ' + nombre + ' ' + i1 +
-          ' over the ' + nombre + ' ' + k1 + '</b>, leaving everything else the same. When only ' +
+        h += parrafo('Look at the matrix ' + K('B') + ' obtained by <b>copying ' + nombre + ' ' + i1 +
+          ' over ' + nombre + ' ' + k1 + '</b>, leaving everything else the same. When only ' +
           nombre + ' ' + k1 + ' changes, the cofactors of that line <b>do not change</b>: they are computed by crossing it out, so ' +
           'they do not depend on what is written in it.');
         h += caja('Matrix B: ' + nombre + ' ' + k1 + ' has been replaced by ' + nombre + ' ' + i1,
@@ -1835,7 +1835,7 @@
           var DB = S.desarrollo(B, tipo, k);
           h += M.kvs([
             'requested sum: <b>' + M.esc(NT(suma)) + '</b>',
-            'expansion of |B| along the ' + nombre + ' ' + k1 + ': <b>' + M.esc(NT(DB.total)) + '</b>',
+            'expansion of |B| along ' + nombre + ' ' + k1 + ': <b>' + M.esc(NT(DB.total)) + '</b>',
             '|B| = <b>' + M.esc(NT(detB)) + '</b>',
             '|A| = <b>' + M.esc(NT(det)) + '</b>'
           ]);

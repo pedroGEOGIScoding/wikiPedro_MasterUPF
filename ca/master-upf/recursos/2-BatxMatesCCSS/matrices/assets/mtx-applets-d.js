@@ -372,7 +372,7 @@
     b += M.txt(830, 190, 'a la dreta: la identitat I', { size: 19, weight: '700', fill: COL.texto, anchor: 'end' });
     b += M.txt(W / 2, 240, singular
       ? 'ha aparegut una fila de zeros: la matriu és singular'
-      : (listo ? 'ja s\'ha arribat a la identitat: a la dreta està la inversa'
+      : (listo ? 'ja s\'ha arribat a la identitat: a la dreta hi ha la inversa'
         : 'elements del bloc esquerre que falten per col·locar: ' + faltan),
       { size: 21, weight: '700', fill: singular ? COL.rojo : (listo ? COL.verde : COL.azul) });
     b += M.txt(W / 2, 278, 'operacions aplicades: ' + hechas, { size: 19, weight: '600', fill: COL.gris });
@@ -401,7 +401,7 @@
     b += M.txt(W / 2, base + 84, 'respostes: ' + (aciertos + fallos) +
       '   · percentatge d\'encerts: ' + Math.round(100 * aciertos / total) + ' %',
       { size: 20, weight: '600', fill: COL.gris });
-    return M.svgWrap(b, W, H, 'Marcador d\'encerts i fallades',
+    return M.svgWrap(b, W, H, 'Marcador d\'encerts i errors',
       'El marcador desa una sola resposta per qüestió: la primera que comprovis.');
   }
 
@@ -484,7 +484,7 @@
           [K('\\det(A)'), K(FT(D)), regular ? 'diferent de zero' : 'igual a zero'],
           [K('\\operatorname{rg}(A)'), K(String(r)), r === n ? 'màxim: ' + K(String(n)) : 'menor que ' + K(String(n))],
           ['Files', r === n ? 'independents' : 'dependents',
-            r === n ? 'cap sobra' : 'alguna és combinació lineal de les altres'],
+            r === n ? 'no en sobra cap' : 'alguna és combinació lineal de les altres'],
           ['Tipus', regular ? M.badge('regular', 'si') : M.badge('singular', 'no'),
             regular ? 'té inversa' : 'no té inversa']
         ]);
@@ -504,7 +504,7 @@
             h += caja('Comprovació', 'A\\cdot A^{-1} = ' + alg().matTex(alg().matProd(A, inv.inv)) +
               ' = I \\quad \\checkmark');
             h += parrafo('Fixa\'t en si han sortit fraccions: això passa sempre que el determinant ' +
-              'no val ' + K('\\pm 1') + ', perquè al final cal dividir entre ell.');
+              'no val ' + K('\\pm 1') + ', perquè al final cal dividir per ell.');
           } else if (!v.verInv) {
             h += aviso('Marca la casella <b>Ensenya la inversa si existeix</b> per a veure la matriu ' +
               K('A^{-1}') + ' i la comprovació del producte.');
@@ -559,7 +559,7 @@
           id: 'ver', label: 'Mira també la comprovació X·A = I', type: 'check', value: true, ancho: '15rem'
         },
         chips([
-          { txt: 'Inversa sencera · det = 1', tip: 'tot surt rodó', set: { A: '2 1\n1 1' } },
+          { txt: 'Inversa entera · det = 1', tip: 'tot surt rodó', set: { A: '2 1\n1 1' } },
           { txt: 'Inversa amb fraccions · det = 2', tip: 'apareixen 1/2 i −3/2', set: { A: '4 6\n1 2' } },
           { txt: 'Amb un element nul', tip: 'sistema esglaonat de sortida', set: { A: '3 0\n2 1' } },
           { txt: 'Amb nombres negatius', tip: 'compte amb els signes', set: { A: '-1 2\n3 -4' } },
@@ -660,7 +660,7 @@
             K('A\\cdot X = I') + ' <b>no té solució</b>: no existeix la inversa. Comprova que les dues ' +
             'files de ' + K('A') + ' són proporcionals: la segona no aporta informació nova i per això ' +
             'els sistemes es queden «coixos».');
-          h += parrafo('Això ensenya una cosa important: la inversa no és un compte que a vegades surt malament, ' +
+          h += parrafo('Això ensenya una cosa important: la inversa no és un càlcul que a vegades surt malament, ' +
             'sinó la solució d\'una equació matricial que a vegades <b>no existeix</b>.');
           return h;
         }
@@ -680,7 +680,7 @@
             alg().matTex(alg().matProd(X, A)) + ' \\quad \\checkmark');
           h += parrafo('Hem imposat només ' + K('A\\cdot X = I') + ' i ha sortit gratis ' +
             K('X\\cdot A = I') + '. En matrius quadrades això passa sempre, encara que el ' +
-            'commutatiu en general: la inversa commuta amb la seva matriu.');
+            'producte no sigui commutatiu en general: la inversa commuta amb la seva matriu.');
         } else {
           h += aviso('Marca la casella per a veure també la comprovació ' + K('X\\cdot A = I') +
             ', que no és evident perquè el producte de matrius no és commutatiu.');
@@ -706,7 +706,7 @@
     return M.shell(node, 'Fórmula ràpida de la inversa d\'ordre 2',
       'Per a l\'ordre 2, i <b>només</b> per a l\'ordre 2, hi ha una fórmula que s\'aprèn de memòria: s\'' +
       'intercanvien els elements de la diagonal principal, es canvia el signe als de la secundària i ' +
-      'es divideix tot entre el determinant. Escriu la matriu per files: <code>2 1; 1 1</code> ' +
+      'es divideix tot pel determinant. Escriu la matriu per files: <code>2 1; 1 1</code> ' +
       '(o una fila per línia). Pots utilitzar fraccions: <code>1/2 3; 0 -2</code>.',
       [
         {
@@ -715,13 +715,13 @@
         },
         chips([
           { txt: 'Inversa amb fraccions · det = 2', tip: 'la fórmula obliga a dividir', set: { A: '4 6\n1 2' } },
-          { txt: 'Inversa sencera · det = 1', tip: 'no apareixen fraccions', set: { A: '2 1\n1 1' } },
+          { txt: 'Inversa entera · det = 1', tip: 'no apareixen fraccions', set: { A: '2 1\n1 1' } },
           { txt: 'det = −1', tip: 'ull amb els signes', set: { A: '1 2\n3 5' } },
           { txt: 'Amb negatius', tip: 'doble canvi de signe', set: { A: '-1 2\n3 -4' } },
           { txt: 'Simètrica', tip: 'la seva inversa també ho és', set: { A: '2 1\n1 3' } },
           { txt: 'Diagonal', tip: 'la inversa són els inversos', set: { A: '3 0\n0 -2' } },
           { txt: 'Entrades fraccionàries', tip: 'fraccions dins i fora', set: { A: '1/2 3\n0 -2' } },
-          { txt: 'Singular · det = 0', tip: 'la fórmula demana dividir entre 0', set: { A: '1 2\n2 4' } },
+          { txt: 'Singular · det = 0', tip: 'la fórmula demana dividir per 0', set: { A: '1 2\n2 4' } },
           { txt: 'Ordre 3 (avís)', tip: 'la fórmula NO val', set: { A: '1 2 3\n0 1 4\n5 6 0' } }
         ])
       ],
@@ -763,7 +763,7 @@
         h += caja('Determinant', alg().detPasos(A).tex);
 
         if (!res.existe) {
-          h += mal('El determinant val ' + K('0') + '. La fórmula demana <b>dividir entre ' +
+          h += mal('El determinant val ' + K('0') + '. La fórmula demana <b>dividir per ' +
             K('ad-bc') + '</b>, i entre zero no es pot dividir: la matriu és <b>singular</b> i ' +
             '<b>no té inversa</b>.');
           h += parrafo('Comprova que ' + K('a\\cdot d = ' + FT(a.por(d))) + ' i ' +
@@ -781,12 +781,12 @@
         h += titulo('Pas 3 · la matriu de la fórmula');
         h += parrafo('S\'intercanvien ' + K('a') + ' i ' + K('d') + ' (la diagonal principal) i es ' +
           'canvia el signe a ' + K('b') + ' i a ' + K('c') + ' (la diagonal secundària). Aquesta matriu és ' +
-          '<b>adjunta transposada</b>, encara que de moment n\'hi ha prou amb recordar el dibuix.');
+          'l\'<b>adjunta transposada</b>, encara que de moment n\'hi ha prou amb recordar el dibuix.');
         h += caja('Intercanvia i canvia els signes',
           '\\left(\\begin{array}{cc} d & -b \\\\ -c & a \\end{array}\\right) = ' + alg().matTex(res.adjunta));
 
-        h += titulo('Pas 4 · dividir entre el determinant');
-        h += caja('La fórmula completa, amb els números', res.tex);
+        h += titulo('Pas 4 · dividir pel determinant');
+        h += caja('La fórmula completa, amb els nombres', res.tex);
         h += M.resultado(K('A^{-1} = ' + alg().matTex(res.inv)), 'inversa de la matriu');
 
         h += titulo('Pas 5 · comprovació pels dos costats');
@@ -817,7 +817,7 @@
           'det = <b>' + fracTxt(res.det) + '</b>'
         ]);
         h += parrafo('<b>Avís important:</b> aquesta recepta ' + K('\\left(\\begin{array}{cc} d & -b \\\\ ' +
-          '-c & a \\end{array}\\right)') + ' és exclusiva de l\'ordre 2. Per a l\'ordre 3 o major s\'usa el ' +
+          '-c & a \\end{array}\\right)') + ' és exclusiva de l\'ordre 2. Per a l\'ordre 3 o superior s\'usa el ' +
           'mètode de Gauss-Jordan sobre ' + K('(A\\mid I)') + '.');
         return h;
       }, EJEMPLO));
@@ -870,9 +870,9 @@
           }
         },
         { id: 'deshacer', label: 'Desfés', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reinicia', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Torna a començar', type: 'button', click: function () { hist.length = 0; } },
         chips([
-          { txt: 'Ordre 2 · inversa sencera', tip: 'det = 1', set: { A: '2 1\n1 1', modo: 'auto' }, extra: limpia },
+          { txt: 'Ordre 2 · inversa entera', tip: 'det = 1', set: { A: '2 1\n1 1', modo: 'auto' }, extra: limpia },
           { txt: 'Ordre 2 · inversa amb fraccions', tip: 'det = 2', set: { A: '4 6\n1 2', modo: 'auto' }, extra: limpia },
           { txt: 'Ordre 3 · clàssica', tip: 'la dels llibres', set: { A: '1 2 3\n0 1 4\n5 6 0', modo: 'auto' }, extra: limpia },
           { txt: 'Ordre 3 · amb fraccions', tip: 'inversa plena de fraccions', set: { A: '2 1 1\n1 3 2\n1 0 0', modo: 'auto' }, extra: limpia },
@@ -891,7 +891,7 @@
         var A = leeCuadrada(v.A, 'la matriu A', 4);
         var n = A.f;
         if (n < 2) {
-          throw Error('Escriu una matriu d\'ordre 2, 3 o 4. Una matriu d\'ordre 1 és un sol número: ' +
+          throw Error('Escriu una matriu d\'ordre 2, 3 o 4. Una matriu d\'ordre 1 és un sol nombre: ' +
             'la seva inversa és el seu invers i no fa falta cap mètode. Prova amb 2 1; 1 1.');
         }
         var amp0 = alg().matPegada(A, alg().matIdentidad(n));
@@ -946,7 +946,7 @@
             return h;
           }
 
-          h += bien('A l\'esquerra ha quedat la identitat, així que a la dreta està ' + K('A^{-1}') + '.');
+          h += bien('A l\'esquerra ha quedat la identitat, així que a la dreta hi ha ' + K('A^{-1}') + '.');
           h += caja('La inversa', 'A^{-1} = ' + alg().matTex(IP.inv));
           h += titulo('Comprovació obligatòria');
           h += caja('Per l\'esquerra', 'A\\cdot A^{-1} = ' + alg().matTex(IP.comprobacion.AI) + ' = I');
@@ -961,7 +961,7 @@
             'det(A) = <b>' + fracTxt(alg().det(A)) + '</b>',
             'rg(A) = <b>' + n + '</b>'
           ]);
-          h += parrafo('<b>Com s\'escriu en un examen.</b> S\'ha copiat ' + K('(A\\mid I)') + ', s\'indica ' +
+          h += parrafo('<b>Com s\'escriu en un examen.</b> Es copia ' + K('(A\\mid I)') + ', s\'indica ' +
             'cada operació amb la notació ' + K('F_i \\to F_i - kF_j') + ' damunt de la fletxa, i en ' +
             'arribar a ' + K('(I\\mid A^{-1})') + ' s\'enuncia la conclusió i es comprova el producte.');
           return h;
@@ -971,8 +971,8 @@
         h += titulo('Mode manual: tu dirigeixes el procés');
         h += parrafo('Tria el tipus d\'operació, files i multiplicadors i prem ' +
           '<b>Aplica l\'operació</b>. Recorda les tres operacions permeses: intercanviar dues files, ' +
-          'multiplicar una fila per un número <b>diferent de zero</b> i sumar a una fila un múltiple de ' +
-          'l\'altra. Amb <b>Desfés</b> suprimeixes l\'últim moviment i amb <b>Reinicia</b> tornes a ' +
+          'multiplicar una fila per un nombre <b>diferent de zero</b> i sumar a una fila un múltiple de ' +
+          'l\'altra. Amb <b>Desfés</b> suprimeixes l\'últim moviment i amb <b>Torna a començar</b> recuperes ' +
           K('(A\\mid I)') + '.');
 
         var actual = amp0.copia(), avisos = [], lista = '', nOk = 0, singular = false;
@@ -1041,7 +1041,7 @@
             K('\\operatorname{rg}(A) = ' + alg().rango(A) + ' < ' + n) + ' i ' + K('\\det(A) = 0') + '. ' +
             'La matriu <b>no té inversa</b> i el procés no pot arribar a ' + K('(I\\mid A^{-1})') + '.');
         } else if (falta === 0) {
-          h += bien('Objectiu complert. A l\'esquerra hi ha la identitat, de manera que a la dreta està ' +
+          h += bien('Objectiu complert. A l\'esquerra hi ha la identitat, de manera que a la dreta hi ha ' +
             K('A^{-1}') + '.');
           h += caja('La inversa que has obtingut', 'A^{-1} = ' + alg().matTex(der));
           var P = alg().matProd(A, der);
@@ -1210,12 +1210,12 @@
               'pot triar el costat a capritx.')
             : mal('Les dues matrius són <b>diferents</b>: ' + K('A^{-1}B \\ne BA^{-1}') + '. Per això el ' +
               'costat pel qual es multiplica forma part de la resposta, i equivocar-se de costat dona un ' +
-              'resultat erroni encara que els comptes estiguin ben fetes.');
+              'resultat erroni encara que els càlculs estiguin ben fets.');
         }
 
         h += M.kvs([
           'tipus = <b>' + tipo + '</b>',
-          'es multiplica per la <b>' + (res.lado === 'izquierda' ? 'esquerra' : res.lado === 'derecha' ? 'dreta' : res.lado) + '</b>',
+          'es multiplica <b>' + (res.lado === 'izquierda' ? 'per l\'esquerra' : res.lado === 'derecha' ? 'per la dreta' : res.lado) + '</b>',
           'det(A) = <b>' + (A.f === A.c ? fracTxt(alg().det(A)) : 'no quadrada') + '</b>',
           'dim(X) = <b>' + alg().dimTxt(res.X) + '</b>',
           'comprovació = <b>' + (res.comprobacion.correcta ? 'correcta' : 'fallida') + '</b>'
@@ -1323,7 +1323,7 @@
       return {
         rotulo: 'Has escrit ' + K('A-1') + ' en comptes de ' + K('A-I'),
         texto: 'L\'«u» del producte de matrius és la <b>matriu identitat</b> ' + K('I') + '. ' +
-          'No es pot restar el número 1 a una matriu: el factor comú correcte és ' + K('A - I') +
+          'No es pot restar el nombre 1 a una matriu: el factor comú correcte és ' + K('A - I') +
           ', perquè ' + K('X = IX') + '.'
       };
     }
@@ -1345,7 +1345,7 @@
 
     return M.shell(node, 'Entrenador d\'aïllament',
       'Qüestions d\'opció múltiple sobre <b>el pas següent</b> en aïllar una equació matricial. ' +
-      'Tria el tipus d\'equació (o deixa-ho en aleatori), llegeix l\'enunciat i marca la teva opció en l\'aspecte ' +
+      'Tria el tipus d\'equació (o deixa-ho en aleatori), llegeix l\'enunciat i marca la teva opció al ' +
       'desplegable <b>La teva resposta</b>: la correcció és immediata i, si falles, l\'applet et diu ' +
       '<b>quin error típic</b> has comès (dividir matrius, multiplicar pel costat equivocat o ' +
       'oblidar l\'ordre del producte). Pots anar a una qüestió concreta escrivint el seu número, per ' +
@@ -1428,7 +1428,7 @@
         h += '</ol>';
 
         if (elegida < 0) {
-          h += aviso('Tria una opció al desplegable <b>La resposta</b> (a, b, c o d) i es corregirà ' +
+          h += aviso('Tria una opció al desplegable <b>La teva resposta</b> (a, b, c o d) i es corregirà ' +
             'a l\'instant.');
         } else if (elegida >= Q.opciones.length) {
           h += aviso('Aquesta qüestió només té ' + Q.opciones.length + ' opcions (' +
@@ -1462,7 +1462,7 @@
           ['Dividir matrius', K('X = \\dfrac{B}{A}'),
             'La divisió de matrius no existeix: només es pot multiplicar per ' + K('A^{-1}') + '.'],
           ['Costat equivocat', K('XA = B \\Rightarrow X = A^{-1}B'),
-            'Per aquest costat ' + K('A^{-1}') + ' no toca a ' + K('A') + ' i no se simplifica res.'],
+            'Per aquest costat ' + K('A^{-1}') + ' no toca ' + K('A') + ' i no se simplifica res.'],
           ['Ordre del producte', K('AX = B \\Rightarrow X = BA^{-1}'),
             'El producte no és commutatiu: ' + K('A^{-1}B \\ne BA^{-1}') + ' en general.']
         ]);
@@ -1480,7 +1480,7 @@
         h += parrafo('El marcador compta cada qüestió una sola vegada: si la corregeixes, es guarda el teu últim ' +
           'intent. Fes clic a <b>Següent qüestió</b> per a avançar per tota la tanda.');
         return h;
-      }, 'Tria una opció desplegable <b>La resposta</b>, per exemple <code>b</code>.'));
+      }, 'Tria una opció del desplegable <b>La teva resposta</b>, per exemple <code>b</code>.'));
   };
 
   /* ==================================================================
@@ -1780,7 +1780,7 @@
       tipo: 'rango',
       titulo: 'Rang d\'una matriu',
       enun: 'Calcula el rang de' + KD(alg().matTex(A)),
-      pide: 'Escriu un nombre sencer, per exemple <code>2</code>.',
+      pide: 'Escriu un nombre enter, per exemple <code>2</code>.',
       modo: 'numero', clave: new Frac(r),
       pista: 'Esglaona per Gauss i compta les <b>files no nul·les</b> que queden.',
       explica: function () {
@@ -1934,7 +1934,7 @@
         var f = FR(s.replace(',', '.'));
         return {
           ok: igF(f, Q.clave), leido: K(FT(f)),
-          msg: 'He llegit el número ' + fracTxt(f) + '.'
+          msg: 'He llegit el nombre ' + fracTxt(f) + '.'
         };
       }
       if (Q.modo === 'matriz') {
@@ -1998,7 +1998,7 @@
       'Qüestions <b>generades a l\'atzar</b> sobre tot el tema: dimensions, tipus de matriu, ' +
       'transposada, suma i resta, producte, potències, rang, inversa i equacions matricials. ' +
       'Escriu la resposta al camp <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). Segons la ' +
-      'qüestió cal escriure un <b>número</b> (val una fracció: <code>3/4</code>), una ' +
+      'qüestió cal escriure un <b>nombre</b> (val una fracció: <code>3/4</code>), una ' +
       '<b>matriu per files</b> (<code>2 1; 1 1</code>, o amb fraccions <code>1/2 3; 0 -2</code>), ' +
       'una <b>dimensió</b> (<code>3x2</code>) o simplement <code>sí</code> / <code>no</code>. ' +
       'Canvia la <b>llavor</b> per a tenir una tanda diferent i usa <b>Següent qüestió</b> per a ' +
@@ -2023,7 +2023,7 @@
           id: 'ant', label: 'Qüestió anterior', type: 'button',
           click: function (c) { c.n.value = String(Math.max(1, Number(c.n.value || 1) - 1)); limpia(c); }
         },
-        { id: 'ver', label: 'Visualitza la solució', type: 'button', click: function () { verSol = true; } },
+        { id: 'ver', label: 'Veure la solució', type: 'button', click: function () { verSol = true; } },
         chips([
           {
             txt: 'Tanda completa del tema', tip: 'qüestions de tots els apartats',
@@ -2085,7 +2085,7 @@
 
         if (!C) {
           h += aviso(texto === ''
-            ? 'Escriu la resposta al camp <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). Si t\'encalles, prem <b>Visualitza la solució</b> per tenir l\'explicació pas a pas.'
+            ? 'Escriu la resposta al camp <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). Si t\'encalles, prem <b>Veure la solució</b> per tenir l\'explicació pas a pas.'
             : 'Prem <b>Comprova</b> (o Retorn) per corregir la resposta.');
           h += pista(Q.pista);
         } else if (C.error) {
@@ -2095,7 +2095,7 @@
           if (marcador[Q.clavePregunta] === undefined && !vistas[Q.clavePregunta]) marcador[Q.clavePregunta] = C.ok;
           h += C.ok
             ? bien('<b>Correcte.</b> ' + C.msg)
-            : mal('<b>Encara no.</b> ' + C.msg + ' Torna-ho a intentar o prem <b>Visualitza la solució</b>.');
+            : mal('<b>Encara no.</b> ' + C.msg + ' Torna-ho a intentar o prem <b>Veure la solució</b>.');
           if (C.leido) {
             h += '<div class="mtxd-caja"><span class="mtxd-et">la teva resposta:</span> ' + C.leido + '</div>';
           }

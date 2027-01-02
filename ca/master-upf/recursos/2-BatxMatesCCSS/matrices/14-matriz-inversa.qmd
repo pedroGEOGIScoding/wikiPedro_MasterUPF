@@ -24,7 +24,7 @@ format:
 
 Repassa mentalment el que saps fer amb matrius: sumar, restar, multiplicar per un nombre, multiplicar dues matrius, elevar a una potència, transposar. I ara fixa't en el que **no** apareix en aquesta llista: **dividir**. No és un oblit ni una omissió pedagògica. La divisió de matrius, tal com la coneixes amb els nombres, **no existeix**.
 
-Amb els nombres reals la divisió funciona perquè tot nombre diferent de zero té un **invers**: l'invers de $3$ és $\tfrac13$, i dividir entre $3$ és exactament el mateix que multiplicar per $\tfrac13$. La igualtat que defineix aquesta relació és
+Amb els nombres reals la divisió funciona perquè tot nombre diferent de zero té un **invers**: l'invers de $3$ és $\tfrac13$, i dividir per $3$ és exactament el mateix que multiplicar per $\tfrac13$. La igualtat que defineix aquesta relació és
 $$
 3 \cdot \tfrac13 = \tfrac13 \cdot 3 = 1 .
 $$
@@ -49,11 +49,11 @@ on $I_n$ és la matriu identitat d'ordre $n$.
 
 Hi ha tres detalls en aquesta definició que mereixen atenció.
 
-**Només les matrius quadrades poden tenir inversa.** Si $A$ és d'ordre $m\times n$ amb $m\neq n$, el producte $A\cdot B$ i el producte $B\cdot A$ no poden donar els dos una matriu identitat del mateix ordre, perquè les dimensions no quadren. Davant d'un enunciat que demani la inversa d'una matriu rectangular, la resposta completa és: no existeix, perquè no és quadrada.
+**Només les matrius quadrades poden tenir inversa.** Si $A$ és d'ordre $m\times n$ amb $m\neq n$, el producte $A\cdot B$ i el producte $B\cdot A$ no poden donar tots dos una matriu identitat del mateix ordre, perquè les dimensions no quadren. Davant d'un enunciat que demani la inversa d'una matriu rectangular, la resposta completa és: no existeix, perquè no és quadrada.
 
 **Ser quadrada no basta.** La matriu $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ és quadrada i no té inversa, com comprovarem més avall. Hi ha infinites matrius quadrades singulars.
 
-**La definició exigeix el producte pels dos costats.** Es demana $A\cdot A^{-1}=I$ **i** $A^{-1}\cdot A=I$. Com que el producte de matrius no és commutatiu, en principi són dues condicions diferents. Ara bé, per a matrius quadrades es demostra que si una es compleix l'altra també, de manera que a la pràctica n'hi ha prou de comprovar-ne una. És un dels pocs casos en què l'ordre dels factors no importa (un altre és el producte per la identitat, $A\cdot I = I\cdot A$), i precisament per això convé no refiar-se'n: en les equacions matricials l'ordre torna a ser decisiu.
+**La definició exigeix el producte pels dos costats.** Es demana $A\cdot A^{-1}=I$ **i** $A^{-1}\cdot A=I$. Com que el producte de matrius no és commutatiu, en principi són dues condicions diferents. Ara bé, per a matrius quadrades es demostra que si una es compleix l'altra també, de manera que a la pràctica n'hi ha prou amb comprovar-ne una. És un dels pocs casos en què l'ordre dels factors no importa (un altre és el producte per la identitat, $A\cdot I = I\cdot A$), i precisament per això convé no refiar-se'n: en les equacions matricials l'ordre torna a ser decisiu.
 
 ::: {.callout-important}
 ## La inversa, si existeix, és única
@@ -96,7 +96,7 @@ un producte no pot tenir més rang que cap dels seus factors. Ara bé, si $A$ ti
 $$
 n = \operatorname{rg}(I_n) = \operatorname{rg}(A\cdot A^{-1}) \le \operatorname{rg}(A),
 $$
-el que força $\operatorname{rg}(A)=n$. Si el rang és menor, no hi ha inversa possible.
+cosa que força $\operatorname{rg}(A)=n$. Si el rang és menor, no hi ha inversa possible.
 
 **I si $\operatorname{rg}(A)=n$, la inversa existeix.** Això ho veurem de manera constructiva en l'apartat següent: el mètode de Gauss-Jordan la fabrica. Quan el rang és màxim, l'esglaonament mai produeix una fila nul·la i sempre es pot arribar a la identitat; la matriu que apareix a l'altre costat és la inversa.
 
@@ -105,14 +105,14 @@ Una lectura intuïtiva: si el rang és menor que $n$, alguna fila de $A$ és com
 
 ### Applet · Quan té inversa una matriu? {.unnumbered}
 
-Edita una matriu quadrada i el panell calcula el seu rang, el seu determinant i el veredicte: regular o singular, amb l'explicació de per què una matriu singular no pot tenir inversa. Prova els escenaris de matrius **gairebé singulars** i observa què passa en canviar un sol element: veuràs que basta modificar un nombre perquè el rang baixi i la inversa desaparegui, i que el rang i el determinant sempre donen el mateix veredicte.
+Edita una matriu quadrada i l'applet calcula el seu rang, el seu determinant i el veredicte: regular o singular, amb l'explicació de per què una matriu singular no pot tenir inversa. Prova els escenaris de matrius **gairebé singulars** i observa què passa en canviar un sol element: veuràs que basta modificar un nombre perquè el rang baixi i la inversa desaparegui, i que el rang i el determinant sempre donen el mateix veredicte.
 
 ::: {#panel-inversaExiste .applet-panel data-applet-mtx="inversaExiste"}
 :::
 
 ## Càlcul de la inversa per definició
 
-El primer mètode per a calcular una inversa és el més directe possible: **aplica la definició**. Es diu a la inversa desconeguda $X$, s'escriuen els seus elements com incògnites, es planteja la igualtat $A\cdot X = I$, s'efectua el producte i s'igualen les matrius element a element. El que surt és un sistema d'equacions lineals.
+El primer mètode per a calcular una inversa és el més directe possible: **aplica la definició**. S'anomena $X$ la inversa desconeguda, s'escriuen els seus elements com a incògnites, es planteja la igualtat $A\cdot X = I$, s'efectua el producte i s'igualen les matrius element a element. El que surt és un sistema d'equacions lineals.
 
 ::: {.callout-note}
 ## Mètode directe (o per definició)
@@ -120,7 +120,7 @@ El primer mètode per a calcular una inversa és el més directe possible: **apl
 Per a una matriu $A$ d'ordre $n$:
 
 1. Escriu $X = (x_{ij})$ amb $n^2$ incògnites.
-2. Planteja $A\cdot X = I_n$ i fa el producte.
+2. Planteja $A\cdot X = I_n$ i fes el producte.
 3. Iguala element a element. Apareix un sistema de $n^2$ equacions amb $n^2$ incògnites que **es descompon en $n$ sistemes independents** de $n$ equacions amb $n$ incògnites: un per cada columna de $X$.
 4. Resol cada sistema. Si algun és incompatible, la inversa no existeix.
 5. Comprova que també $X\cdot A = I_n$.
@@ -128,7 +128,7 @@ Per a una matriu $A$ d'ordre $n$:
 La descomposició del pas 3 és la clau per a no ofegar-se: la primera columna de $X$ només intervé en la primera columna del producte, la segona en la segona, i així successivament.
 :::
 
-### Exemple resolt 1 · Una inversa amb nombres sencers
+### Exemple resolt 1 · Una inversa amb nombres enters
 
 Calcula, si existeix, la inversa de $A = \begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix}$.
 
@@ -175,11 +175,11 @@ $$
 \qquad\qquad
 \left\{\begin{array}{rcl} y+2t & = & 0 \\ 3t & = & 1 \end{array}\right.
 $$
-Del primer: $z=0$ i $x=1$. Del segon: $t=\tfrac13$ i $y = -2t = -\tfrac23$. Així mateix
+Del primer: $z=0$ i $x=1$. Del segon: $t=\tfrac13$ i $y = -2t = -\tfrac23$. Així,
 $$
 A^{-1} = \begin{pmatrix} 1 & -\tfrac23 \\[2pt] 0 & \tfrac13 \end{pmatrix},
 $$
-i la comprovació és immediata. Observa dues coses: la inversa d'una matriu de nombres sencers **no té per què tenir elements sencers**, i la inversa d'una matriu triangular superior torna a ser triangular superior. Això últim no és casualitat i es pot raonar mirant el sistema: el $0$ de la posició $(2,1)$ obliga que $z=0$.
+i la comprovació és immediata. Observa dues coses: la inversa d'una matriu de nombres enters **no té per què tenir elements enters**, i la inversa d'una matriu triangular superior torna a ser triangular superior. Això últim no és casualitat i es pot raonar mirant el sistema: el $0$ de la posició $(2,1)$ obliga que $z=0$.
 
 ### Exemple resolt 3 · Quan la inversa no existeix
 
@@ -196,11 +196,11 @@ $$
 $$
 i no té solució: la segona equació és el doble de la primera en la seva part esquerra, així que exigiria alhora $x+2z = 1$ i $x+2z = 0$. El sistema és **incompatible** i, per tant, **$A$ no té inversa**: és singular.
 
-Això era previsible sense fer cap compte. La segona fila de $A$ és el doble de la primera, així que $\operatorname{rg}(A) = 1 < 2$ i el criteri del rang ja dictava sentència. Per això, **calcular primer el rang**: Si no és màxim, l'exercici acaba aquí, i aquesta és la resposta completa.
+Això era previsible sense fer cap compte. La segona fila de $A$ és el doble de la primera, així que $\operatorname{rg}(A) = 1 < 2$ i el criteri del rang ja dictava sentència. Per això convé **calcular primer el rang**: si no és màxim, l'exercici acaba aquí, i aquesta és la resposta completa.
 
 ### Applet · La inversa per definició {.unnumbered}
 
-El panell planteja $A\cdot X = I$ amb les incògnites de $X$ per a una matriu d'ordre $2$, mostra el producte simbòlic, separa el sistema de quatre equacions en els dos sistemes de dues incògnites, els resol pas a pas i comprova després que també $X\cdot A = I$. Prova amb una matriu singular i observa en quin moment exacte el sistema es torna incompatible: aquí està la raó que la inversa no existeixi.
+L'applet planteja $A\cdot X = I$ amb les incògnites de $X$ per a una matriu d'ordre $2$, mostra el producte simbòlic, separa el sistema de quatre equacions en els dos sistemes de dues incògnites, els resol pas a pas i comprova després que també $X\cdot A = I$. Prova amb una matriu singular i observa en quin moment exacte el sistema es torna incompatible: aquí hi ha la raó que la inversa no existeixi.
 
 ::: {#panel-inversaDef .applet-panel data-applet-mtx="inversaDef"}
 :::
@@ -216,7 +216,7 @@ Si $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ i $ad - bc \neq 0$, llavor
 $$
 A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
 $$
-La recepta es recorda en tres gestos: **s'intercanvien els elements de la diagonal principal**, **es canvia de signe als de la diagonal secundària** i **es divideix tot entre $ad-bc$**.
+La recepta es recorda en tres gestos: **s'intercanvien els elements de la diagonal principal**, **es canvia el signe dels de la diagonal secundària** i **es divideix tot per $ad-bc$**.
 
 Si $ad - bc = 0$, la matriu és singular i no té inversa.
 :::
@@ -231,12 +231,12 @@ $$
 = \begin{pmatrix} ad-bc & 0 \\ 0 & ad-bc \end{pmatrix}
 = (ad-bc)\, I_2 .
 $$
-Dividint entre $ad-bc$ —el que exigeix que no sigui zero— queda exactament $I_2$. I el mateix càlcul per l'altre costat dona el mateix.
+Dividint per $ad-bc$ —cosa que exigeix que no sigui zero— queda exactament $I_2$. I el mateix càlcul per l'altre costat dona el mateix.
 
-El número $ad-bc$ s'anomenarà **determinant** de $A$ i s'escriurà $|A|$; és el protagonista del tema següent. Ja pots intuir el seu paper: **és el nombre que decideix si una matriu té inversa o no**. Fixa't en l'exemple 3: per a $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ es té $ad-bc = 4-4 = 0$, i en efecte no hi havia inversa.
+El nombre $ad-bc$ s'anomenarà **determinant** de $A$ i s'escriurà $|A|$; és el protagonista del tema següent. Ja pots intuir el seu paper: **és el nombre que decideix si una matriu té inversa o no**. Fixa't en l'exemple 3: per a $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ es té $ad-bc = 4-4 = 0$, i en efecte no hi havia inversa.
 :::
 
-Amb la fórmula, l'exemple 1 es resol en una línia. Per a $A = \begin{pmatrix} 7 & 3 \\ 2 & 1\end{pmatrix}$, el número $ad-bc = 7\cdot 1 - 3\cdot 2 = 1$, i per tant
+Amb la fórmula, l'exemple 1 es resol en una línia. Per a $A = \begin{pmatrix} 7 & 3 \\ 2 & 1\end{pmatrix}$, el nombre $ad-bc = 7\cdot 1 - 3\cdot 2 = 1$, i per tant
 $$
 A^{-1} = \frac{1}{1}\begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix} = \begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix},
 $$
@@ -260,7 +260,7 @@ Escriu els quatre elements d'una matriu d'ordre $2$ i segueix la fórmula pas a 
 
 ## Propietats de la matriu inversa
 
-Aquestes quatre propietats s'usen constantment per simplificar expressions sense calcular cap inversa, i les seves demostracions són curtes. Totes segueixen el mateix esquema: **per a demostrar que certa matriu és la inversa d'una altra, n'hi ha prou multiplicar i veure que surt la identitat**, perquè la inversa és única.
+Aquestes quatre propietats s'usen constantment per simplificar expressions sense calcular cap inversa, i les seves demostracions són curtes. Totes segueixen el mateix esquema: **per a demostrar que certa matriu és la inversa d'una altra, n'hi ha prou amb multiplicar i veure que surt la identitat**, perquè la inversa és única.
 
 ::: {.callout-note}
 ## Les quatre propietats
@@ -280,7 +280,7 @@ $$
 ::: {.callout-important}
 ## Les quatre demostracions
 
-**$(A^{-1})^{-1} = A$.** La definició de $A^{-1}$ diu que $A\cdot A^{-1} = A^{-1}\cdot A = I$. Llegida al revés, aquesta mateixa igualtat afirma que $A$ és una matriu que multiplicada per $A^{-1}$ pels dos costats dona la identitat, és a dir, que $A$ és la inversa de $A^{-1}$. Per la unicitat, $(A^{-1})^{-1} = A$. Inverteix dues vegades retorna al punt de partida.
+**$(A^{-1})^{-1} = A$.** La definició de $A^{-1}$ diu que $A\cdot A^{-1} = A^{-1}\cdot A = I$. Llegida al revés, aquesta mateixa igualtat afirma que $A$ és una matriu que multiplicada per $A^{-1}$ pels dos costats dona la identitat, és a dir, que $A$ és la inversa de $A^{-1}$. Per la unicitat, $(A^{-1})^{-1} = A$. Invertir dues vegades retorna al punt de partida.
 
 **$(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$.** Multipliquem $A\cdot B$ per $B^{-1}\cdot A^{-1}$ i vegem què surt, usant l'associativa:
 $$
@@ -310,7 +310,7 @@ D'aquestes propietats es dedueix alguna més que resulta útil. Aplicant la sego
 
 1. **Escriure $A^{-1} = \dfrac{1}{A}$** o calcular la inversa invertint cada element. La inversa de $\begin{pmatrix} 1 & 2 \\ 3 & 4\end{pmatrix}$ no és $\begin{pmatrix} 1 & 1/2 \\ 1/3 & 1/4\end{pmatrix}$. La notació $A^{-1}$ és un símbol, no una fracció.
 2. **Aplicar la fórmula de l'ordre 2 a matrius d'ordre 3.** No existeix tal fórmula.
-3. **Oblidar dividir entre $ad-bc$** en usar la fórmula, o dividir només un element en lloc dels quatre.
+3. **Oblidar dividir per $ad-bc$** en usar la fórmula, o dividir només un element en lloc dels quatre.
 4. **Escriure $(AB)^{-1} = A^{-1}B^{-1}$.** L'ordre s'inverteix: $(AB)^{-1} = B^{-1}A^{-1}$.
 5. **Suposar que $(A+B)^{-1} = A^{-1}+B^{-1}$.** És fals gairebé sempre. Prova amb $A=B=I$: l'esquerra és $\tfrac12 I$ i la dreta és $2I$.
 6. **Intentar calcular la inversa d'una matriu rectangular.** No existeix, i dir-ho és la resposta completa.
@@ -321,7 +321,7 @@ D'aquestes propietats es dedueix alguna més que resulta útil. Aplicant la sego
 ::: {.callout-tip}
 ## Per a què serveix desfer una matriu
 
-La inversa és l'eina **desfés**. Si una matriu codifica una transformació —girar una figura, barrejar unes quantitats, repartir una producció entre sectors—, la seva inversa és l'operació que retorna les coses al seu estat inicial. Aquesta és la raó que les matrius singulars no tinguin inversa: representen transformacions que **destrueixen informació**, com aixafar una figura del pla sobre una recta, i una vegada aixafada no hi ha manera de saber d'on venia cada punt.
+La inversa és l'eina de **desfer**. Si una matriu codifica una transformació —girar una figura, barrejar unes quantitats, repartir una producció entre sectors—, la seva inversa és l'operació que retorna les coses al seu estat inicial. Aquesta és la raó que les matrius singulars no tinguin inversa: representen transformacions que **destrueixen informació**, com aixafar una figura del pla sobre una recta, i una vegada aixafada no hi ha manera de saber d'on venia cada punt.
 
 Amb aquesta idea es construeixen aplicacions molt recognoscibles. En criptografia clàssica, un missatge es xifra multiplicant blocs de lletres convertides en nombres per una matriu regular, i el destinatari desxifra multiplicant per la inversa; si la matriu triada fos singular, el missatge seria irrecuperable fins i tot per a qui conegués la clau. En economia, els models d'entrades i sortides entre sectors productius calculen quant cal produir per a satisfer una demanda resolent un sistema la solució del qual és $X = (I-A)^{-1}D$. I en els gràfics per ordinador, cada vegada que una càmera torna a la seva posició inicial s'està aplicant la inversa de la matriu que l'havia mogut.
 :::
@@ -332,15 +332,15 @@ Entre les matrius **no existeix la divisió**; el seu paper l'exerceix la **matr
 
 El criteri d'existència s'expressa amb el rang: $A$ té inversa si i només si $\operatorname{rg}(A) = n$, és a dir, si les seves files són linealment independents i en esglaonar-la no apareix cap fila nul·la. La raó profunda és que un producte no pot tenir més rang que els seus factors, i la identitat té rang màxim.
 
-Per calcular-la es pot utilitzar la **definició**: s'anomena $X$ a la inversa, es planteja $A\cdot X = I$ i es resolen els $n$ sistemes que apareixen, un per columna; si algun és incompatible, la inversa no existeix. A l'**ordre 2** hi ha una drecera que s'ha de memoritzar:
+Per calcular-la es pot utilitzar la **definició**: s'anomena $X$ la inversa, es planteja $A\cdot X = I$ i es resolen els $n$ sistemes que apareixen, un per columna; si algun és incompatible, la inversa no existeix. A l'**ordre 2** hi ha una drecera que s'ha de memoritzar:
 $$
 \begin{pmatrix} a & b \\ c & d\end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a\end{pmatrix},
 $$
-vàlid sempre que $ad-bc\neq 0$; aquest número serà el **determinant**, protagonista del tema següent.
+vàlid sempre que $ad-bc\neq 0$; aquest nombre serà el **determinant**, protagonista del tema següent.
 
 Les **propietats** fonamentals són $(A^{-1})^{-1}=A$, $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$ —amb l'ordre invertit—, $(A^t)^{-1} = (A^{-1})^t$ i $(kA)^{-1} = \tfrac1k A^{-1}$ amb $k\neq 0$. Totes es demostren multiplicant i comprovant que surt la identitat, i totes s'usaran sense descans en resoldre equacions matricials.
 
-Falta el més pràctic: un mètode eficaç per a invertir matrius d'ordre $3$ o major. Això és exactament l'apartat següent.
+Falta el més pràctic: un mètode eficaç per a invertir matrius d'ordre $3$ o superior. Això és exactament l'apartat següent.
 
 ## Exercicis proposats
 
@@ -395,7 +395,7 @@ $ad-bc = k^2 - 4$, que s'anul·la si $k=2$ o $k=-2$. Per tant $A$ és regular si
 $$
 A^{-1} = \frac{1}{k^2-4}\begin{pmatrix} k & -1 \\ -4 & k \end{pmatrix}.
 $$
-Per a $k=2$ la matriu és $\begin{pmatrix} 2 & 1 \\ 4 & 2\end{pmatrix}$, la segona fila de la qual és el doble de la primera: rang $1$, singular. Per a $k=-2$ ocorre l'anàleg.
+Per a $k=2$ la matriu és $\begin{pmatrix} 2 & 1 \\ 4 & 2\end{pmatrix}$, la segona fila de la qual és el doble de la primera: rang $1$, singular. Per a $k=-2$ passa una cosa anàloga.
 :::
 
 **6 (mitjà).** Sabent que $A^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}$, calcula $A$, $(A^t)^{-1}$ i $(3A)^{-1}$.
@@ -409,7 +409,7 @@ A = \frac12\begin{pmatrix} 2 & 1 \\ 0 & 1\end{pmatrix} = \begin{pmatrix} 1 & \tf
 $$
 Per la propietat de la transposada, $(A^t)^{-1} = (A^{-1})^t = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$.
 
-I per la del producte per un número, $(3A)^{-1} = \tfrac13 A^{-1} = \begin{pmatrix} \tfrac13 & -\tfrac13 \\[2pt] 0 & \tfrac23\end{pmatrix}$.
+I per la del producte per un nombre, $(3A)^{-1} = \tfrac13 A^{-1} = \begin{pmatrix} \tfrac13 & -\tfrac13 \\[2pt] 0 & \tfrac23\end{pmatrix}$.
 :::
 
 **7 (avançat).** Demostra que si $A$ és regular i $A\cdot B = A\cdot C$, llavors $B = C$. Per què cal la hipòtesi que $A$ sigui regular?
@@ -429,7 +429,7 @@ La hipòtesi és imprescindible perquè sense ella la cancel·lació és falsa. 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Suposem que $A$ fos regular. Multiplicant la igualtat $A^2 = A$ per $A^{-1}$ a l'esquerra:
+Suposem que $A$ fos regular. Multiplicant la igualtat $A^2 = A$ per $A^{-1}$ per l'esquerra:
 $$
 A^{-1}A^2 = A^{-1}A \implies (A^{-1}A)A = I \implies A = I,
 $$

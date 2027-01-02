@@ -987,7 +987,7 @@
     shell(node, t('Ampliar una fila de píxeles', 'Ampliar una fila de píxels', 'Enlarging a row of pixels'),
       t('Cada píxel guarda un número: aquí, un tono de gris de 0 (negro) a 255 (blanco). Elige los dos píxeles vecinos y cuánto amplías.',
         'Cada píxel guarda un nombre: aquí, un to de gris de 0 (negre) a 255 (blanc). Tria els dos píxels veïns i quant amplies.',
-        'Each pixel stores a number: here, a shade of grey from 0 (black) to 255 (white). Choose two neighbouring pixels and the zoom factor.'),
+        'Each pixel stores a number: here, a shade of gray from 0 (black) to 255 (white). Choose two neighboring pixels and the zoom factor.'),
       [
         { id: 'a', label: t('Píxel izquierdo', 'Píxel esquerre', 'Left pixel'), type: 'range', min: 0, max: 255, step: 5, value: 40 },
         { id: 'b', label: t('Píxel derecho', 'Píxel dret', 'Right pixel'), type: 'range', min: 0, max: 255, step: 5, value: 200 },
@@ -1007,7 +1007,7 @@
         return nota(t('Borde naranja: píxeles fotografiados. El resto son ', 'Vora taronja: píxels fotografiats. La resta són ', 'Orange border: photographed pixels. The others are ') + '<b>' + (z - 1) + '</b>' + t(' píxeles inventados con una función.', ' píxels inventats amb una funció.', ' pixels made up with a function.')) + fila +
           pasos([t('Recta por los dos puntos $(1,\\,f(1))$ y $(2,\\,f(2))$: ', 'Recta que passa pels punts $(1,\\,f(1))$ i $(2,\\,f(2))$: ', 'Line through the points $(1,\\,f(1))$ and $(2,\\,f(2))$: ') + K('f(x)=' + pt(trim([fij(b - a), fij(2 * a - b)]))),
             t('Punto medio: ', 'Punt mitjà: ', 'Midpoint: ') + K('f(1{,}5)=' + k((a + b) / 2, 2))].map(function (s) { return COMA ? s : s.replace('1{,}5', '1.5'); })) +
-          grafica({ H: 230, x0: 0.6, x1: 2.4, y0: -20, y1: 275, segs: [{ f: f, a: 1, b: 2 }], pts: pts, pie: t('Los puntos verdes son los colores nuevos.', 'Els punts verds són els colors nous.', 'The green points are the new colours.') });
+          grafica({ H: 230, x0: 0.6, x1: 2.4, y0: -20, y1: 275, segs: [{ f: f, a: 1, b: 2 }], pts: pts, pie: t('Los puntos verdes son los colores nuevos.', 'Els punts verds són els colors nous.', 'The green points are the new colors.') });
       });
   };
 
@@ -1016,7 +1016,7 @@
     function g(spec) { return function () { var a = ANCHO; ANCHO = Math.min(a, 380); var s = '<div style="max-width:380px">' + grafica(spec) + '</div>'; ANCHO = a; return s; }; }
     function base(o) { return Object.assign({ x0: -5, x1: 5, y0: -5, y1: 5, H: 220 }, o); }
     quiz(node, t('¿Qué familia es?', 'Quina família és?', 'Which family is it?'),
-      t('Mira la forma de cada gráfica y reconoce la familia.', 'Mira la forma de cada gràfica i reconeix la família.', 'Look at the shape of each graph and recognise the family.'), ops, [
+      t('Mira la forma de cada gráfica y reconoce la familia.', 'Mira la forma de cada gràfica i reconeix la família.', 'Look at the shape of each graph and recognize the family.'), ops, [
         { q: g(base({ segs: [{ f: function (x) { return 2 / (x + 2) + 1; }, b: -2 }, { f: function (x) { return 2 / (x + 2) + 1; }, a: -2 }], vlines: [{ x: -2, color: COL.gris }], hlines: [{ y: 1, color: COL.gris }] })), ok: 1, por: t('Dos ramas separadas por una asíntota vertical y una horizontal.', 'Dues branques separades per una asímptota vertical i una d’horitzontal.', 'Two branches separated by a vertical and a horizontal asymptote.') },
         { q: g(base({ segs: [{ f: function (x) { return Math.exp(-x) - 2; } }], hlines: [{ y: -2, color: COL.gris }] })), ok: 2, por: t('Se acerca a una horizontal solo por un lado y crece muy deprisa por el otro.', 'S’acosta a una horitzontal només per un costat i creix molt de pressa per l’altre.', 'It approaches a horizontal line on one side only and grows very fast on the other.') },
         { q: g(base({ segs: [{ f: function (x) { return Math.log(x + 3); }, a: -3 }], vlines: [{ x: -3, color: COL.gris }] })), ok: 3, por: t('Solo existe a la derecha de una asíntota vertical y crece cada vez más despacio.', 'Només existeix a la dreta d’una asímptota vertical i creix cada vegada més a poc a poc.', 'It only exists to the right of a vertical asymptote and grows more and more slowly.') },

@@ -48,9 +48,9 @@
     return s || '0';
   }
   var OBJ = function () {
-    return [{ value: 'max', label: t('Maximizar', 'Maximitzar', 'Maximise') }, { value: 'min', label: t('Minimizar', 'Minimitzar', 'Minimise') }];
+    return [{ value: 'max', label: t('Maximizar', 'Maximitzar', 'Maximize') }, { value: 'min', label: t('Minimizar', 'Minimitzar', 'Minimize') }];
   };
-  function verbo(modo) { return modo === 'min' ? t('Minimizar', 'Minimitzar', 'Minimise') : t('Maximizar', 'Maximitzar', 'Maximise'); }
+  function verbo(modo) { return modo === 'min' ? t('Minimizar', 'Minimitzar', 'Minimize') : t('Maximizar', 'Maximitzar', 'Maximize'); }
   function activa(q, p) { return F.eq(F.add(F.mul(q.a, p.x), F.mul(q.b, p.y)), q.c); }
 
   /* Óptimo de f sobre la región: vértices, direcciones de recesión y empates */
@@ -199,10 +199,10 @@
   /* ---------- 4.1 · plantear ---------- */
   I.reg('programa', function (n) {
     var EJ = ejemplos(['lamp', 'avion']);
-    build(n, t('Applet · Plantear programación lineal', 'Applet · Plantejar programació lineal', 'Applet · Setting up a linear programme'),
+    build(n, t('Applet · Plantear programación lineal', 'Applet · Plantejar programació lineal', 'Applet · Setting up a linear program'),
       t('Elige un ejemplo o escribe tu problema: el objetivo, los dos coeficientes de la función y las restricciones. El applet ordena las cuatro piezas del programa lineal. ',
         'Tria un exemple o escriu el teu problema: l’objectiu, els dos coeficients de la funció i les restriccions. L’applet ordena les quatre peces del programa lineal. ',
-        'Choose an example or type your own problem: the objective, the two coefficients of the function and the constraints. The applet organises the four parts of the linear programme. ') + '<br>' + I.FORMATO_SIS,
+        'Choose an example or type your own problem: the objective, the two coefficients of the function and the constraints. The applet organizes the four parts of the linear program. ') + '<br>' + I.FORMATO_SIS,
       [{ id: 'modo', label: L_OBJ(), type: 'select', value: 'max', options: OBJ() },
         { id: 'f', label: L_F(), type: 'text', value: '75 80' },
         { id: 'S', label: L_S(), rows: 6, value: S_LAMP },
@@ -224,7 +224,7 @@
           (r.vac ? t('Ningún punto cumple todas las restricciones: la región está vacía.', 'Cap punt compleix totes les restriccions: la regió és buida.', 'No point satisfies all the constraints: the region is empty.')
             : t('Son los puntos que cumplen <b>todas</b> las restricciones. El siguiente paso es calcular sus vértices y optimizar.',
               'Són els punts que compleixen <b>totes</b> les restriccions. El pas següent és calcular-ne els vèrtexs i optimitzar.',
-              'These are the points that satisfy <b>all</b> the constraints. The next step is to find its vertices and optimise.')) + '</p>' +
+              'These are the points that satisfy <b>all</b> the constraints. The next step is to find its vertices and optimize.')) + '</p>' +
           grafico(p.L, r, null));
         h += I.info(t('Antes de calcular, comprueba las unidades: todos los términos de una restricción deben medir lo mismo (horas con horas, kilos con kilos).',
           'Abans de calcular, comprova les unitats: tots els termes d’una restricció han de mesurar el mateix (hores amb hores, quilos amb quilos).',
@@ -236,7 +236,7 @@
   /* ---------- 4.2 · resolver por vértices ---------- */
   I.reg('resolver', function (n) {
     var EJ = ejemplos(['lamp', 'avion', 'cafe', 'dieta']);
-    build(n, t('Applet · Resolver un programa lineal', 'Applet · Resoldre un programa lineal', 'Applet · Solving a linear programme'),
+    build(n, t('Applet · Resolver un programa lineal', 'Applet · Resoldre un programa lineal', 'Applet · Solving a linear program'),
       t('El applet calcula los vértices de la región, evalúa la función objetivo en cada uno y marca el óptimo. ',
         'L’applet calcula els vèrtexs de la regió, avalua la funció objectiu en cadascun i marca l’òptim. ',
         'The applet finds the vertices of the region, evaluates the objective function at each one and marks the optimum. ') + '<br>' + I.FORMATO_SIS,
@@ -315,7 +315,7 @@
         h += conclusion(r, v.modo);
         h += I.info(t('Todas las rectas de nivel son paralelas. Para <b>maximizar</b>, desplázalas en el sentido de la flecha hasta la última que todavía toca la región; para <b>minimizar</b>, en el sentido contrario.',
           'Totes les rectes de nivell són paral·leles. Per <b>maximitzar</b>, desplaça-les en el sentit de la fletxa fins a l’última que encara toca la regió; per <b>minimitzar</b>, en sentit contrari.',
-          'All the level lines are parallel. To <b>maximise</b>, move them in the direction of the arrow up to the last one that still touches the region; to <b>minimise</b>, move them the opposite way.'));
+          'All the level lines are parallel. To <b>maximize</b>, move them in the direction of the arrow up to the last one that still touches the region; to <b>minimize</b>, move them the opposite way.'));
         return h;
       });
   });
@@ -326,15 +326,15 @@
       unica: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 6\n1 2 <= 8', f: '3 2',
         d: t('Maximizamos 3x + 2y: una sola recta de nivel extrema toca la región en un vértice. <b>Solución única</b>.',
           'Maximitzem 3x + 2y: una sola recta de nivell extrema toca la regió en un vèrtex. <b>Solució única</b>.',
-          'We maximise 3x + 2y: a single extreme level line touches the region at one vertex. <b>Unique solution</b>.') },
+          'We maximize 3x + 2y: a single extreme level line touches the region at one vertex. <b>Unique solution</b>.') },
       multiple: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 6', f: '1 1',
         d: t('Maximizamos x + y: la función es paralela a un lado de la región, así que todos los puntos de ese segmento dan el mismo óptimo.',
           'Maximitzem x + y: la funció és paral·lela a un costat de la regió, de manera que tots els punts d’aquest segment donen el mateix òptim.',
-          'We maximise x + y: the function is parallel to one side of the region, so every point of that segment gives the same optimum.') },
+          'We maximize x + y: the function is parallel to one side of the region, so every point of that segment gives the same optimum.') },
       abierta: { S: '1 0 >= 0\n0 1 >= 0\n1 -1 >= 0', f: '1 1',
         d: t('Maximizamos x + y en una región no acotada: siempre hay una recta de nivel mejor. Aun así, el <b>mínimo</b> sí existe.',
           'Maximitzem x + y en una regió no fitada: sempre hi ha una recta de nivell millor. Tot i això, el <b>mínim</b> sí que existeix.',
-          'We maximise x + y over an unbounded region: there is always a better level line. Even so, the <b>minimum</b> does exist.') },
+          'We maximize x + y over an unbounded region: there is always a better level line. Even so, the <b>minimum</b> does exist.') },
       vacia: { S: '1 1 <= 2\n1 1 >= 8', f: '1 1',
         d: t('Las dos restricciones se contradicen: no hay región factible.', 'Les dues restriccions es contradiuen: no hi ha regió factible.', 'The two constraints contradict each other: there is no feasible region.') }
     };
@@ -471,7 +471,7 @@
         }
         h += I.info(t('La constante 760 no cambia el vértice óptimo, pero sí el coste. En transporte, la dificultad no es optimizar sino <b>elegir las incógnitas</b> y expresar las demás cantidades mediante la oferta y la demanda.',
           'La constant 760 no canvia el vèrtex òptim, però sí el cost. En transport, la dificultat no és optimitzar sinó <b>triar les incògnites</b> i expressar les altres quantitats mitjançant l’oferta i la demanda.',
-          'The constant 760 does not change the optimal vertex, but it does change the cost. In transport problems the difficulty is not optimising but <b>choosing the unknowns</b> and writing the other amounts using supply and demand.'));
+          'The constant 760 does not change the optimal vertex, but it does change the cost. In transport problems the difficulty is not optimizing but <b>choosing the unknowns</b> and writing the other amounts using supply and demand.'));
         return h;
       });
   });
@@ -509,13 +509,13 @@
       t('Resuelve en el cuaderno: dibuja la región, calcula los vértices y evalúa la función en ellos. Escribe el punto óptimo y el valor de ',
         'Resol al quadern: dibuixa la regió, calcula els vèrtexs i avalua-hi la funció. Escriu el punt òptim i el valor de ',
         'Solve on paper: draw the region, find the vertices and evaluate the function at them. Type the optimal point and the value of ') + k('f') +
-      t(', y pulsa <b>Comprobar</b>.', ', i prem <b>Comprovar</b>.', ', then press <b>Check</b>.'),
-      [{ id: 'tipo', label: t('Practicar', 'Practicar', 'Practise'), type: 'select', value: 'max', options: [
+      t(', y pulsa <b>Comprobar</b>.', ', i prem <b>Comprova</b>.', ', then press <b>Check</b>.'),
+      [{ id: 'tipo', label: t('Practicar', 'Practicar', 'Practice'), type: 'select', value: 'max', options: [
         { value: 'max', label: t('Máximos', 'Màxims', 'Maxima') }, { value: 'min', label: t('Mínimos', 'Mínims', 'Minima') }] },
         { id: 'x', label: t('x del óptimo', 'x de l’òptim', 'x at the optimum'), type: 'text', value: '' },
         { id: 'y', label: t('y del óptimo', 'y de l’òptim', 'y at the optimum'), type: 'text', value: '' },
         { id: 'f', label: t('Valor de f', 'Valor de f', 'Value of f'), type: 'text', value: '' },
-        { type: 'boton', label: t('Comprobar', 'Comprovar', 'Check'), onClick: function (c, x) { x.pedir = 'check'; } },
+        { type: 'boton', label: t('Comprobar', 'Comprova', 'Check'), onClick: function (c, x) { x.pedir = 'check'; } },
         { type: 'boton', label: t('Pista', 'Pista', 'Hint'), onClick: function (c, x) { x.pedir = 'pista'; } },
         { type: 'boton', label: t('Ver la solución', 'Veure la solució', 'Show the solution'), onClick: function (c, x) { x.pedir = 'sol'; } },
         { type: 'boton', label: t('Otro ejercicio', 'Un altre exercici', 'Another exercise'), onClick: function (c, x) { x.pedir = 'otro'; } }],

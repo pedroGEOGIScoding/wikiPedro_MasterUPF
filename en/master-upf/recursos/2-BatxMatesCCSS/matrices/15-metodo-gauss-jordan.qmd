@@ -28,7 +28,7 @@ The good news is that nothing new needs to be invented. The three systems that a
 
 This procedure is called the **Gauss-Jordan method** (the Jordan in the name is Wilhelm Jordan, a 19th-century German geodesist who spread this variant, not the French mathematician Camille Jordan), and it is summed up in a formula worth engraving in your memory:
 $$
-(A \mid I) \ \xrightarrow{\ \text{elementary Transformations}\ } \ (I \mid A^{-1}) .
+(A \mid I) \ \xrightarrow{\ \text{elementary transformations}\ } \ (I \mid A^{-1}) .
 $$
 All the work consists of **producing the identity in the left-hand block**. Once you achieve it, the inverse appears by itself in the right-hand block, without any extra calculation. It is the same row reduction you used for the rank, taken one step further: it is not enough to make zeros below the pivots, you must also make them above and leave the pivots equal to $1$.
 
@@ -155,7 +155,7 @@ $$
 A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}.
 $$
 
-**Preliminary check of the rank.** Before starting it is a good idea to make sure that the exercise has a solution. Reducing mentally: $F_2 \to F_2 - F_1$ gives $(0,-1,1)$ and then $F_3 \to F_3 + F_2$ gives $(0,0,2)$, which is not zero. There are three pivots, $\operatorname{rg}(A)=3$ and the inverse exists.
+**Preliminary check of the rank.** Before starting it is a good idea to make sure that the exercise has a solution. Reducing mentally: $F_2 \to F_2 - F_1$ gives $(0,-1,1)$ and then $F_3 \to F_3 + F_2$ gives $(0,0,2)$, which is not zero. There are three pivots, $\operatorname{rank}(A)=3$ and the inverse exists.
 
 **Step 1. Augmented matrix.**
 $$
@@ -291,7 +291,7 @@ which is again upper triangular. **The inverse of a triangular matrix is triangu
 ::: {.callout-note}
 ## The warning sign
 
-If, while reducing the left-hand block, a **whole row of zeros to the left of the line** appears, the process stops. That zero row indicates that $\operatorname{rg}(A) < n$, and by the criterion of the previous section the matrix is **singular**: it has no inverse.
+If, while reducing the left-hand block, a **whole row of zeros to the left of the line** appears, the process stops. That zero row indicates that $\operatorname{rank}(A) < n$, and by the criterion of the previous section the matrix is **singular**: it has no inverse.
 
 There is no need to keep operating or to try to fix it with more transformations: the rank does not change with elementary operations, so the zero row can no longer be removed. The correct answer to the exercise is "$A$ has no inverse because its rank is less than its order", stating the rank obtained.
 :::
@@ -314,7 +314,7 @@ $$
 0 & -2 & -2 & -1 & 0 & 1
 \end{array}\right)
 $$
-The second row of the left-hand block has vanished, even though numbers remain on the right. We can see why: the second row of $C$ was exactly twice the first, so $\operatorname{rg}(C) = 2 < 3$. **$C$ is singular and has no inverse.**
+The second row of the left-hand block has vanished, even though numbers remain on the right. We can see why: the second row of $C$ was exactly twice the first, so $\operatorname{rank}(C) = 2 < 3$. **$C$ is singular and has no inverse.**
 
 Notice the interpretation from the point of view of systems: that row says $0 = -2$ in the first system, which confirms that $C\cdot X = I$ is inconsistent. It is the same phenomenon as in example 3 of the previous section, seen with different notation.
 
@@ -405,7 +405,7 @@ $$
 \xrightarrow{F_2 \to F_2 - 2F_1}
 \left(\begin{array}{rr|rr} 1 & 3 & 1 & 0 \\ 0 & 0 & -2 & 1\end{array}\right)
 $$
-The second row of the left-hand block is zero, so $\operatorname{rg} = 1 < 2$ and the matrix is **singular**: it has no inverse. Indeed, $ad-bc = 6-6 = 0$.
+The second row of the left-hand block is zero, so $\operatorname{rank} = 1 < 2$ and the matrix is **singular**: it has no inverse. Indeed, $ad-bc = 6-6 = 0$.
 :::
 
 **3 (intermediate).** Compute by Gauss-Jordan the inverse of $\begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$.
@@ -451,7 +451,7 @@ Check: $A\cdot A^{-1} = \tfrac13\begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-With $F_2 \to F_2 - 4F_1$ and $F_3 \to F_3 - 5F_1$ the left-hand block becomes $\begin{pmatrix} 1 & 2 & 3 \\ 0 & -3 & -6 \\ 0 & -3 & -6\end{pmatrix}$, and with $F_3 \to F_3 - F_2$ the third row vanishes. So $\operatorname{rg} = 2 < 3$ and the matrix is singular.
+With $F_2 \to F_2 - 4F_1$ and $F_3 \to F_3 - 5F_1$ the left-hand block becomes $\begin{pmatrix} 1 & 2 & 3 \\ 0 & -3 & -6 \\ 0 & -3 & -6\end{pmatrix}$, and with $F_3 \to F_3 - F_2$ the third row vanishes. So $\operatorname{rank} = 2 < 3$ and the matrix is singular.
 
 The reason jumps out in the original matrix: $F_3 = F_1 + F_2$, because $(1,2,3)+(4,5,6) = (5,7,9)$. The third row contributes no new information.
 :::

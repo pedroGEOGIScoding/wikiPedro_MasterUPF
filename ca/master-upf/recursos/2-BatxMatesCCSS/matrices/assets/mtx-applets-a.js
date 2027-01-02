@@ -195,7 +195,7 @@
   var COMO_MAT =
     'Escriu la matriu <b>per files</b>: els elements d\'una fila separats per espais i les ' +
     'files separades per <code>;</code> o per salts de línia. Per exemple <code>1 2 3; 4 5 6</code> ' +
-    'és una matriu de dimensió 2×3. S\'admeten sencers (<code>-2</code>), decimals amb coma ' +
+    'és una matriu de dimensió 2×3. S\'admeten enters (<code>-2</code>), decimals amb coma ' +
     '(<code>0,5</code>) i fraccions (<code>1/2 3; 0 -2</code>). Totes les files han de tenir el ' +
     'mateix nombre d\'elements.';
 
@@ -477,7 +477,7 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
           { txt: 'matriu columna 4×1', tit: 'Una sola columna', set: { modo: 'posicion', f: 4, c: 1, i: 3, j: 1 } },
           { txt: 'quadrada d\'ordre 4', tit: 'Tantes files com columnes', set: { modo: 'posicion', f: 4, c: 4, i: 3, j: 3 } },
           { txt: 'rectangular 5×2', set: { modo: 'posicion', f: 5, c: 2, i: 4, j: 2 } },
-          { txt: 'la meva matriu amb fraccions', tit: 'Els elements no tenen per què ser sencers',
+          { txt: 'la meva matriu amb fraccions', tit: 'Els elements no tenen per què ser enters',
             set: { modo: 'propia', txt: '1/2 3 -2; 0 -1/4 5', i: 1, j: 3 } },
           { txt: 'taula de vendes 3×4', tit: 'Una matriu és una taula de dades ordenada',
             set: { modo: 'propia', txt: '12 15 9 20; 8 11 14 6; 21 17 13 19', i: 2, j: 4 } }
@@ -601,7 +601,7 @@ return S.shell(node, 'Matrius definides per una fórmula',
       'Moltes matrius no es donen escrivint els seus elements, sinó amb una <b>fórmula de l\'element ' +
       'general</b>: $a_{ij} = i + j$, $a_{ij} = i \\cdot j$, $a_{ij} = (-1)^{i+j}$… ' +
       'Tria l\'ordre amb els controls lliscants, tria una fórmula de la llista (o marca ' +
-      '<i>una altra fórmula</i> i escriu-la tu usant sol <code>i</code>, <code>j</code>, números i ' +
+      '<i>una altra fórmula</i> i escriu-la tu usant sol <code>i</code>, <code>j</code>, nombres i ' +
       'els signes <code>+ - * / ^ ( )</code>, per exemple <code>2i-j</code> o <code>(-1)^(i+j)</code>) ' +
       'i mou el control lliscant <b>destapades</b> per a veure com es construeix la matriu cel·la a cel·la, ' +
       'en l\'ordre de lectura: primer tota la fila 1, després la fila 2, etc.',
@@ -735,7 +735,7 @@ return S.shell(node, 'Matrius definides per una fórmula',
       var neg = false;
       if (u.charAt(0) === '-') { neg = true; u = u.slice(1); }
       if (u === '') throw Error('No entenc la casella «' + tok + '» de la posició (' + fila +
-        ', ' + col + '). Escriu un número (3, -2, 0,5, 3/4) o alguna cosa com 2x-1.');
+        ', ' + col + '). Escriu un nombre (3, -2, 0,5, 3/4) o alguna cosa com 2x-1.');
       var tieneVar = /[a-z]/.test(u);
       var num = u.replace(/[a-z]/g, '').replace(/\*/g, '');
       var val;
@@ -845,7 +845,7 @@ return S.shell(node, 'Igualtat de matrius',
             if (EA.v && EB.v && EA.v !== EB.v) {
               throw Error('En la posició ' + pos + ' es comparen dues incògnites diferents (' + EA.v +
                 ' i ' + EB.v + '). Aquest applet resol posicions en les quals una incògnita es compara ' +
-                'amb un número o amb si mateixa: escriu per exemple 2x en A i 6 en B.');
+                'amb un nombre o amb si mateixa: escriu per exemple 2x en A i 6 en B.');
             }
             if (!incog) {
               if (igualF(EA.b, EB.b)) { res = S.badge('es compleix', 'si'); clase = 'ap-ok-row'; }
@@ -889,7 +889,7 @@ return S.shell(node, 'Igualtat de matrius',
         if (!posibles) {
           h += S.expr('Conclusió', 'A \\ne B \\quad \\text{per a qualsevol valor de les incògnites}');
           trivialesFalsas.forEach(function (c, p) {
-            h += S.paso(p + 1, 'En la posició ' + c.pos + ' cal comparar dos números fixos, ' +
+            h += S.paso(p + 1, 'En la posició ' + c.pos + ' cal comparar dos nombres fixos, ' +
               'i no coincideixen: $' + FT(c.a) + ' \\ne ' + FT(c.b) + '$. Cap incògnita pot arreglar-ho.',
               'ap-paso-avi');
           });
@@ -947,7 +947,7 @@ return S.shell(node, 'Igualtat de matrius',
         });
 
         vars.forEach(function (u, p) {
-          h += S.paso(p + 1, 'La posició ' + asign[u][0].pos + ' obliga al fet que $' + u + ' = ' +
+          h += S.paso(p + 1, 'La posició ' + asign[u][0].pos + ' implica que $' + u + ' = ' +
             FT(asign[u][0].val) + '$.', p === vars.length - 1 ? 'ap-paso-clave' : '');
         });
         if (libres.length) {
@@ -1040,7 +1040,7 @@ return S.shell(node, 'Classificador de matriu',
         });
 
         if (reto && !destapa) {
-          h += tarjeta('Mode repte', '<p>Marca amunt les caselles de les propietats que creguis que ' +
+          h += tarjeta('Mode repte', '<p>Marca a dalt les caselles de les propietats que creguis que ' +
             'compleix aquesta matriu i després activa <b>Destapar</b>. Pensa en l\'ordre habitual: ' +
             'És quadrada?, té zeros fora de la diagonal?, què passa en transposar-la?, ' +
             'El seu determinant és zero?</p>' +
@@ -1289,7 +1289,7 @@ return S.shell(node, 'Transposició de matrius',
         ]);
 
         var fila = A.a[i - 1].map(function (x, k) { return '$a_{' + i + (k + 1) + '} = ' + FT(x) + '$'; });
-        h += nota('La fila ' + i + ' de $A$ és ' + fila.join(', ') + ', i aquests mateixos números formen la ' +
+        h += nota('La fila ' + i + ' de $A$ és ' + fila.join(', ') + ', i aquests mateixos nombres formen la ' +
           'columna ' + i + ' de $A^t$, en el mateix ordre.');
 
         /* propiedades */
@@ -1587,11 +1587,11 @@ return S.shell(node, 'Tota matriu quadrada és suma d\'una simètrica i una anti
           pon(ctl, { txt: S.matTxt(S.matAleatoria(n, n, { min: -5, max: 8 })) });
         } },
         escenarios([
-          { txt: 'clàssica 3×3', tit: 'La matriu dels nou primers números', set: { txt: '1 2 3; 4 5 6; 7 8 9', i: 1, j: 2, pasos: true } },
+          { txt: 'clàssica 3×3', tit: 'La matriu dels nou primers nombres', set: { txt: '1 2 3; 4 5 6; 7 8 9', i: 1, j: 2, pasos: true } },
           { txt: 'ordre 2', set: { txt: '1 2; 3 4', i: 1, j: 2, pasos: true } },
           { txt: 'ja és simètrica', tit: 'Llavors H és la matriu nul·la', set: { txt: '1 2 3; 2 0 -1; 3 -1 4', i: 1, j: 3, pasos: true } },
           { txt: 'ja és antisimètrica', tit: 'Llavors S és la matriu nul·la', set: { txt: '0 2 -3; -2 0 5; 3 -5 0', i: 1, j: 2, pasos: true } },
-          { txt: 'apareixen fraccions', tit: 'Les mitjanes no sempre són senceres', set: { txt: '0 1; 0 0', i: 1, j: 2, pasos: true } },
+          { txt: 'apareixen fraccions', tit: 'Les mitjanes no sempre són enteres', set: { txt: '0 1; 0 0', i: 1, j: 2, pasos: true } },
           { txt: 'ordre 4', set: { txt: '1 2 3 4; 0 1 2 3; 0 0 1 2; 0 0 0 1', i: 2, j: 4, pasos: false } },
           { txt: 'amb fraccions', set: { txt: '1/2 3; -2 5/3', i: 1, j: 2, pasos: true } }
         ])

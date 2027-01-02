@@ -143,13 +143,13 @@ A restaurant prepares three types of set menu and buys fish, vegetables and legu
 $$
 K = \begin{pmatrix} 6 & 14 & 12 \\ 8 & 18 & 13 \\ 12 & 26 & 15 \end{pmatrix},
 \qquad
-P = \begin{pmatrix} 12{,}5 & 10{,}6 \\ 16 & 11{,}9 \\ 6{,}2 & 8{,}4 \end{pmatrix}
+P = \begin{pmatrix} 12.5 & 10.6 \\ 16 & 11.9 \\ 6.2 & 8.4 \end{pmatrix}
 $$
 
 In $K$, the rows are the menus (basic, daily, special) and the columns the foods. In $P$, the rows are the foods and the columns the weeks. The columns of $K$ and the rows of $P$ represent **the same thing**, the foods, which is why the product $(3\times 3)\cdot(3\times 2) = 3\times 2$ makes sense:
 
 $$
-K\cdot P = \begin{pmatrix} 373{,}4 & 331 \\ 468{,}6 & 408{,}2 \\ 659 & 562{,}6 \end{pmatrix}
+K\cdot P = \begin{pmatrix} 373.4 & 331 \\ 468.6 & 408.2 \\ 659 & 562.6 \end{pmatrix}
 $$
 
 Each row is a menu and each column a week: the entry $(2,1)$ is the cost of the daily menu in the first week. Comparing columns, all three menus were cheaper to prepare in the second week.
@@ -352,7 +352,7 @@ $$
 A^0 = I,\qquad A^1 = A,\qquad A^k = \underbrace{A\cdot A\cdots A}_{k \text{ factors}}
 $$
 
-That is, $A^k = A^{k-1}\cdot A$. Powers only make sense for square matrices: if $A$ were not square, the product $A\cdot A$ would not be compatible with itself.
+That is, $A^k = A^{k-1}\cdot A$. Powers only make sense for square matrices: if $A$ were not square, $A\cdot A$ could not be computed, because the dimensions would not be compatible.
 :::
 
 Since all the powers of $A$ are products of the same matrix, they **commute with each other**, and therefore the usual rules hold:
@@ -478,9 +478,9 @@ If you build the matrix of a network by putting a $1$ in position $(i,j)$ when t
 
 - **Multiplying cell by cell.** The matrix product is **not** $c_{ij} = a_{ij}b_{ij}$. That mistake turns the whole exercise into a zero.
 - **Multiplying column by row instead of row by column.** Row of the first, column of the second, always in that order.
-- **Swapping the order of the factors "because it makes no difference".** It always makes a difference.
+- **Swapping the order of the factors "because it makes no difference".** In general it does make a difference: you may only do it if you have checked that the matrices commute.
 - **Applying the usual algebraic identities.** $(A+B)^2 = A^2 + AB + BA + B^2$, not $A^2 + 2AB + B^2$.
-- **Deducing $X = 0$ from $AX = 0$**, or cancelling $A$ in $AB = AC$. Both things are false.
+- **Deducing $X = 0$ from $AX = 0$**, or canceling $A$ in $AB = AC$. Both things are false.
 - **Computing powers of non-square matrices.** $A^2$ only exists if $A$ is square.
 - **Forgetting that $A^0 = I$**, not the zero matrix or the matrix of ones.
 - **Conjecturing $A^n$ without proving it.** The pattern must be proved by induction.

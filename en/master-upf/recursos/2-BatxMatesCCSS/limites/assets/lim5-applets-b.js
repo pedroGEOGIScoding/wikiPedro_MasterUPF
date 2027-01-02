@@ -127,10 +127,10 @@
     return h + '</tr></tbody></table></div>';
   }
   R.ceroCero = function (node) {
-    shell(node, t('Resuelve 0/0 factorizando', 'Resol 0/0 factoritzant', 'Solve 0/0 by factorising'),
+    shell(node, t('Resuelve 0/0 factorizando', 'Resol 0/0 factoritzant', 'Solve 0/0 by factoring'),
       t('Escribe numerador, denominador y el punto. El applet sustituye, factoriza con Ruffini y simplifica.',
         'Escriu numerador, denominador i el punt. L’applet substitueix, factoritza amb Ruffini i simplifica.',
-        'Type the numerator, the denominator and the point. The applet substitutes, factorises with Ruffini and simplifies.'),
+        'Type the numerator, the denominator and the point. The applet substitutes, factors with Ruffini and simplifies.'),
       [
         { id: 'P', label: t('Numerador $P(x)$', 'Numerador $P(x)$', 'Numerator $P(x)$'), value: '1 0 -4' },
         { id: 'Q', label: t('Denominador $Q(x)$', 'Denominador $Q(x)$', 'Denominator $Q(x)$'), value: '1 0 -7 6' },
@@ -234,7 +234,7 @@
         var P1 = ruffini(P, c).q, p1c = ev(P1, c);
         L.push(t('Los dos se anulan: ', 'Tots dos s’anul·len: ', 'Both vanish: ') + K('\\dfrac{0}{0}') + t('. Multiplicamos y dividimos por el conjugado ', '. Multipliquem i dividim pel conjugat ', '. Multiply and divide by the conjugate ') + K(con) + '.');
         L.push(K('(' + dif + ')(' + con + ')=' + pt([F(1), kk]) + '-' + ft(mul(m, m)) + '=' + pt([F(1), sub(kk, mul(m, m))])));
-        L.push(t('Factorizamos el otro polinomio: ', 'Factoritzem l’altre polinomi: ', 'Factorise the other polynomial: ') + K(pt(P) + '=' + binomio(c) + (grado(P1) ? '(' + pt(P1) + ')' : '\\cdot ' + ftp(P1[0]))));
+        L.push(t('Factorizamos el otro polinomio: ', 'Factoritzem l’altre polinomi: ', 'Factor the other polynomial: ') + K(pt(P) + '=' + binomio(c) + (grado(P1) ? '(' + pt(P1) + ')' : '\\cdot ' + ftp(P1[0]))));
         var res, simp;
         if (den) {
           simp = (grado(P1) ? '(' + pt(P1) + ')' : ftp(P1[0]) + '\\cdot') + '(' + con + ')';
@@ -278,7 +278,7 @@
           .concat(M.raicesNum(rr.resto).map(function (x) { return { x: x, s: k(x, 3) }; })).sort(function (a, b) { return a.x - b.x; });
         var av = [], holes = [], L = [];
         var h = kvs([['f(x)', K('\\dfrac{' + pt(P) + '}{' + pt(Q) + '}')]]);
-        L.push('<b>' + t('Dominio', 'Domini', 'Domain') + '</b>: ' + K('\\mathbb{R}' + (ceros.length ? '-\\{' + ceros.map(function (z) { return z.s; }).join(';\\ ') + '\\}' : '')));
+        L.push('<b>' + t('Dominio', 'Domini', 'Domain') + '</b>: ' + K('\\mathbb{R}' + (ceros.length ? '-\\{' + ceros.map(function (z) { return z.s; }).join(M.COMA ? ';\\ ' : ',\\ ') + '\\}' : '')));
         ceros.forEach(function (z) {
           if (z.c) {
             var r = limPunto(P, Q, z.c);
@@ -339,8 +339,8 @@
         c('\\dfrac{x-1}{x^2-1}', '1', 1, t('Sale $\\frac{0}{0}$ y el límite es $\\frac12$: agujero.', 'Surt $\\frac{0}{0}$ i el límit és $\\frac12$: forat.', 'We get $\\frac{0}{0}$ and the limit is $\\frac12$: a hole.')),
         c('\\dfrac{x-1}{x^2-1}', '-1', 0, t('Sale $\\frac{-2}{0}$: los laterales son infinitos.', 'Surt $\\frac{-2}{0}$: els laterals són infinits.', 'We get $\\frac{-2}{0}$: the one-sided limits are infinite.')),
         c('\\dfrac{2x}{x^2+1}', '0', 2, t('El denominador no se anula en 0: la función es continua y vale 0.', 'El denominador no s’anul·la en 0: la funció és contínua i val 0.', 'The denominator is not zero at 0: the function is continuous and equals 0.')),
-        c('\\dfrac{x^2-4}{(x-2)^2}', '2', 0, t('$\\frac{0}{0}$, pero al simplificar queda $\\frac{x+2}{x-2}$: sigue habiendo asíntota.', '$\\frac{0}{0}$, però en simplificar queda $\\frac{x+2}{x-2}$: continua havent-hi asímptota.', '$\\frac{0}{0}$, but after cancelling we have $\\frac{x+2}{x-2}$: there is still an asymptote.')),
-        c('\\dfrac{x^2-3x}{x}', '0', 1, t('Simplificando queda $x-3$: agujero en $(0;-3)$.', 'Simplificant queda $x-3$: forat a $(0;-3)$.', 'After cancelling we get $x-3$: a hole at $(0,-3)$.'))
+        c('\\dfrac{x^2-4}{(x-2)^2}', '2', 0, t('$\\frac{0}{0}$, pero al simplificar queda $\\frac{x+2}{x-2}$: sigue habiendo asíntota.', '$\\frac{0}{0}$, però en simplificar queda $\\frac{x+2}{x-2}$: continua havent-hi asímptota.', '$\\frac{0}{0}$, but after canceling we have $\\frac{x+2}{x-2}$: there is still an asymptote.')),
+        c('\\dfrac{x^2-3x}{x}', '0', 1, t('Simplificando queda $x-3$: agujero en $(0;-3)$.', 'Simplificant queda $x-3$: forat a $(0;-3)$.', 'After canceling we get $x-3$: a hole at $(0,-3)$.'))
       ]);
   };
 
@@ -395,7 +395,7 @@
         var disc = f.puntos.filter(function (p) { return p.tipo !== 'c'; }).map(function (p) { return p.c; });
         return kvs([['f(x)', K(f.tex)]]) + tabla([t('Punto', 'Punt', 'Point'), K('f(c^-)'), K('f(c)'), K('f(c^+)'), t('Tipo', 'Tipus', 'Type')], filas) +
           grafica({ x0: f.x0, x1: f.x1, y0: f.y0, y1: f.y1, segs: f.segs, pts: f.pts, vlines: (f.v || []).map(function (x) { return { x: x, l: 'x = ' + x }; }) }) +
-          resultado(disc.length ? K('\\mathbb{R}-\\{' + disc.join(';\\ ') + '\\}') : K('\\mathbb{R}'),
+          resultado(disc.length ? K('\\mathbb{R}-\\{' + disc.join(M.COMA ? ';\\ ' : ',\\ ') + '\\}') : K('\\mathbb{R}'),
             v.fn === 'b' ? t('es continua en su dominio (−6; 4] salvo en x = −1', 'és contínua al seu domini (−6; 4] excepte a x = −1', 'is continuous on its domain (−6, 4] except at x = −1')
               : t('es continua en', 'és contínua a', 'is continuous on'));
       });
@@ -581,7 +581,7 @@
         var fig = '<figure class="ap-fig"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + t('Tramos recorridos', 'Trams recorreguts', 'Stretches covered') + '">' + b + '</svg></figure>';
         var dec = function (z) { return z >= 0.001 ? nu(z, 6) : z.toExponential(2).replace('-', '−').replace('.', M.COMA ? ',' : '.'); };
         return kvs([[t('Recorrido', 'Recorregut', 'Covered'), dec(S) + ' m'], [t('Queda', 'Queda', 'Left'), dec(q) + ' m']]) + fig +
-          resultado(K(limTex('+\\infty', '100\\left(1-' + k(0.5) + '^{\\,n}\\right)') + '=100'), t('metros: sí llega, en el límite', 'metres: sí que hi arriba, en el límit', 'metres: yes, in the limit'));
+          resultado(K('\\displaystyle\\lim_{n\\to+\\infty}100\\left(1-' + k(0.5) + '^{\\,n}\\right)=100'), t('metros: sí llega, en el límite', 'metres: sí que hi arriba, en el límit', 'meters: yes, in the limit'));
       });
   };
 
@@ -617,7 +617,7 @@
       var res = div(F(c - a1), F(c - b1));
       e.q = limTex(String(c), '\\dfrac{' + pt(P) + '}{' + pt(Q) + '}');
       e.r = val(res); e.rt = ft(res);
-      e.pista = t('Sale 0/0: factoriza y simplifica.', 'Surt 0/0: factoritza i simplifica.', 'It is 0/0: factorise and cancel.');
+      e.pista = t('Sale 0/0: factoriza y simplifica.', 'Surt 0/0: factoritza i simplifica.', 'It is 0/0: factor and cancel.');
     } else if (tipo === 'kcero') {
       var d = azar(-4, 4), m, lado = Math.random() < 0.5 ? 1 : -1;
       do { m = noCero(-8, 8); } while (m + d === 0);

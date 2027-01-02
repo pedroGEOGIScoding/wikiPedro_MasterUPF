@@ -73,8 +73,8 @@ If this reading is clear to you, you will stop memorizing isolated rules: almost
 | Lower triangular | zeros above the diagonal | $\begin{pmatrix} 1 & 0 \\ 7 & 2\end{pmatrix}$ |
 | Symmetric | $A^t = A$ | $\begin{pmatrix} 1 & 3 \\ 3 & 5\end{pmatrix}$ |
 | Antisymmetric | $A^t = -A$, with a zero diagonal | $\begin{pmatrix} 0 & 2 \\ -2 & 0\end{pmatrix}$ |
-| Invertible (non-singular) | has an inverse, $\operatorname{rg}(A)=n$ | $\begin{pmatrix} 1 & 2 \\ 0 & 1\end{pmatrix}$ |
-| Singular | has no inverse, $\operatorname{rg}(A)<n$ | $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ |
+| Invertible (non-singular) | has an inverse, $\operatorname{rank}(A)=n$ | $\begin{pmatrix} 1 & 2 \\ 0 & 1\end{pmatrix}$ |
+| Singular | has no inverse, $\operatorname{rank}(A)<n$ | $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ |
 
 ## What holds and what does not
 
@@ -95,7 +95,7 @@ This is probably the most profitable table of the whole topic. Half of exam mist
 | $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$ | **Yes** | the order **is reversed** here too |
 | $(A+B)^{-1} = A^{-1} + B^{-1}$ | **No** | there is no simple formula for the inverse of a sum |
 | $(A^{-1})^{-1} = A$ and $(kA)^{-1} = \tfrac1k A^{-1}$ | **Yes** | undoing what was undone, with $k\neq 0$ |
-| $\operatorname{rg}(A^t) = \operatorname{rg}(A)$ | **Yes** | row rank and column rank coincide |
+| $\operatorname{rank}(A^t) = \operatorname{rank}(A)$ | **Yes** | row rank and column rank coincide |
 | Every square matrix has an inverse | **No** | only those of maximal rank |
 | Matrix division exists | **No** | it is replaced by multiplication by the inverse |
 
@@ -120,7 +120,7 @@ This is probably the most profitable table of the whole topic. Half of exam mist
 2. **Multiplying entry by entry.** The matrix product combines **rows with columns**, not positions with positions.
 3. **Taking for granted that $A\cdot B = B\cdot A$**, or writing the result of solving an equation with the factors in the wrong order.
 4. **Expanding $(A+B)^2$ as if they were numbers**, forgetting that $AB$ and $BA$ cannot be combined into $2AB$.
-5. **Cancelling matrices** in $A\cdot B = A\cdot C$ without checking that $A$ is invertible.
+5. **Canceling matrices** in $A\cdot B = A\cdot C$ without checking that $A$ is invertible.
 6. **Deducing from $A\cdot B = 0$ that one of the two is zero.** There are zero divisors.
 7. **Forgetting to reverse the order** in $(A\cdot B)^t$ and in $(A\cdot B)^{-1}$.
 8. When computing the rank, **dividing a row by a parameter** without discussing the case in which it is zero.
@@ -215,7 +215,7 @@ With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - F_1$:
 $$
 \begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 0 & -2 & -2 \end{pmatrix}.
 $$
-Swapping the last two rows, it is left in echelon form with two non-zero rows, so $\operatorname{rg}(A) = 2$. It was to be expected: the second row is twice the first.
+Swapping the last two rows, it is left in echelon form with two non-zero rows, so $\operatorname{rank}(A) = 2$. It was to be expected: the second row is twice the first.
 :::
 
 **8 (intermediate).** Discuss the rank of $M = \begin{pmatrix} 1 & 2 \\ 2 & k\end{pmatrix}$ according to the values of $k$.
@@ -223,7 +223,7 @@ Swapping the last two rows, it is left in echelon form with two non-zero rows, s
 ::: {.callout-note collapse="true"}
 ## Solution
 
-$F_2 \to F_2 - 2F_1$ gives $\begin{pmatrix} 1 & 2 \\ 0 & k-4\end{pmatrix}$. If $k \neq 4$, there are two non-zero rows and $\operatorname{rg}(M) = 2$. If $k = 4$, the second row vanishes and $\operatorname{rg}(M) = 1$. Note that the operation used does not divide by anything that can be zero, which is the essential precaution in these exercises.
+$F_2 \to F_2 - 2F_1$ gives $\begin{pmatrix} 1 & 2 \\ 0 & k-4\end{pmatrix}$. If $k \neq 4$, there are two non-zero rows and $\operatorname{rank}(M) = 2$. If $k = 4$, the second row vanishes and $\operatorname{rank}(M) = 1$. Note that the operation used does not divide by anything that can be zero, which is the essential precaution in these exercises.
 :::
 
 **9 (advanced).** Discuss the rank of $P = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & k\end{pmatrix}$.
@@ -389,7 +389,7 @@ If you got T1 or T2 wrong, go over the operations and their properties; if you g
 
 ### Applet · Topic self-assessment {.unnumbered}
 
-It generates random questions on **the whole topic**: dimensions, types of matrix, transpose, addition, product, powers, rank, inverse and matrix equations. Choose the **question topic** (or leave the random mode), write the answer in **Your answer** and press **Check** (or Enter). Depending on the question you type a number (a fraction such as `3/4` is accepted), a matrix by rows (`2 1; 1 1`), a dimension (`3x2`) or `yes`/`no`. If you get stuck, **See the solution** explains it step by step; with **Next question** you move on and the scoreboard counts the questions you get right first time (if you ask for the solution first, it does not count). The **seed** fixes the set: with the same seed the same questions come out, so you can repeat it or share it.
+It generates random questions on **the whole topic**: dimensions, types of matrix, transpose, addition, product, powers, rank, inverse and matrix equations. Choose the **question topic** (or leave the random mode), write the answer in **Your answer** and press **Check** (or Enter). Depending on the question you type a number (a fraction such as `3/4` is accepted), a matrix by rows (`2 1; 1 1`), a dimension (`3x2`) or `yes`/`no`. If you get stuck, **Show the solution** explains it step by step; with **Next question** you move on and the scoreboard counts the questions you get right first time (if you ask for the solution first, it does not count). The **seed** fixes the set: with the same seed the same questions come out, so you can repeat it or share it.
 
 ::: {#panel-autoevaluacion .applet-panel data-applet-mtx="autoevaluacion"}
 :::

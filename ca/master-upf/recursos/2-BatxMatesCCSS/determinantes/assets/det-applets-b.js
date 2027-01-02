@@ -231,7 +231,7 @@
      ------------------------------------------------------------------ */
   var EJEMPLO = 'Escriu la matriu <b>per files</b>: les files se separen amb «;» (o amb un salt de ' +
     'línia) i els elements amb espais. Exemple copiable: <code>2 1 3; 0 4 1; 5 2 6</code>. ' +
-    'S\'admeten sencers (<code>3</code>), negatius (<code>-2</code>), decimals amb coma ' +
+    'S\'admeten enters (<code>3</code>), negatius (<code>-2</code>), decimals amb coma ' +
     '(<code>0,5</code>) i fraccions (<code>3/4</code>).';
 
   /* ¿Es este trozo de texto un número admitido? (entero, decimal con coma
@@ -269,7 +269,7 @@
     }
     if (malos.length) {
       throw Error('A ' + nombre + ' hi ha ' + (malos.length === 1 ? 'un element' : malos.length +
-        ' elements') + ' que no ' + (malos.length === 1 ? 'és un número: ' : 'són números: ') +
+        ' elements') + ' que no ' + (malos.length === 1 ? 'és un nombre: ' : 'són nombres: ') +
         malos.slice(0, 4).join(', ') + '. Cada element ha de ser un enter (3), un negatiu ' +
         '(-2), un decimal amb coma (0,5) o una fracció (3/4). Exemple copiable: 2 1 3; 0 4 1; 5 2 6.');
     }
@@ -799,8 +799,8 @@
       '<b>què li passa al seu determinant</b>. ' + EJEMPLO + ' Tria la transformació, si actua sobre ' +
       '<b>files</b> o sobre <b>columnes</b>, els números de línia (es compten <b>des d\'1</b>) i el ' +
       'multiplicador ' + K('k') + ' (admet <code>3</code>, <code>-2</code>, <code>0,5</code> i ' +
-      '<code>3/4</code>). Fes clic a <b>Aplica la transformació</b> per a encadenar-les; pots fer <b>Desfés</b> per desfer ' +
-      'l\'última o <b>Reinicia</b> per tornar a començar. A dalt veuràs sempre la matriu de partida i la transformada, amb ' +
+      '<code>3/4</code>). Fes clic a <b>Aplica la transformació</b> per a encadenar-les; pots prémer <b>Desfés</b> per desfer ' +
+      'l\'última o <b>Torna a començar</b> per recuperar la matriu de partida. A dalt veuràs sempre la matriu de partida i la transformada, amb ' +
       'els seus dos determinants, i sota la propietat que has usat en cada pas.',
       [
         {
@@ -812,7 +812,7 @@
           options: [
             { value: 'cambiar', label: 'Intercanvia dues línies: Lᵢ ↔ Lⱼ' },
             { value: 'multiplicar', label: 'Multiplica una línia per k: Lᵢ → k·Lᵢ' },
-            { value: 'sumar', label: 'Sumar a una línia una altra per k: Lᵢ → Lᵢ + k·Lⱼ' },
+            { value: 'sumar', label: 'Suma a una línia una altra per k: Lᵢ → Lᵢ + k·Lⱼ' },
             { value: 'transponer', label: 'Transposa la matriu: A → Aᵗ' },
             { value: 'combinar', label: 'Línia = combinació lineal de les altres' }
           ]
@@ -834,7 +834,7 @@
           }
         },
         { id: 'deshacer', label: 'Desfés', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reinicia', type: 'button', click: function () { limpia(); } },
+        { id: 'reiniciar', label: 'Torna a començar', type: 'button', click: function () { limpia(); } },
         chips([
           {
             txt: 'Intercanvia dues files', tip: 'F₁ ↔ F₃: el determinant canvia de signe',
@@ -992,7 +992,7 @@
             parrafo(ultima.prop.enun));
         } else {
           h += pista('Encara no has aplicat cap transformació: tria una al desplegable, ' +
-            'ajusta les línies i prem <b>Aplicar transformació</b>. Prova primer d\'intercanviar ' +
+            'ajusta les línies i prem <b>Aplica la transformació</b>. Prova primer d\'intercanviar ' +
             'dues files i fixa\'t en el signe del determinant.');
         }
 
@@ -1109,7 +1109,7 @@
       'de la diagonal principal</b>. ' + EJEMPLO + ' L\'applet reconeix si el que has escrit és ' +
       'triangular superior, triangular inferior, diagonal, escalar o la identitat, i ressalta la ' +
       'diagonal en la figura. Si tries <b>Triangular pas a pas</b>, agafa la matriu que sigui i la ' +
-      'converteix en triangular usant sol ' + K('F_i \\to F_i + k\\,F_j') + ', que <b>no canvia</b> el ' +
+      'converteix en triangular usant només ' + K('F_i \\to F_i + k\\,F_j') + ', que <b>no canvia</b> el ' +
       'determinant: veuràs com el valor es manté fins que al final n\'hi ha prou amb multiplicar la ' +
       'diagonal. Exemple copiable de matriu triangular: <code>2 5 1; 0 3 4; 0 0 -1</code>.',
       [
@@ -1225,7 +1225,7 @@
 
         if (forma.tri) {
           h += propBox('Propietat 11 · determinant d\'una matriu triangular',
-            parrafo('Com que la matriu és ' + forma.nombre + ', el determinant és directament ' +
+            parrafo('Com que la matriu és ' + forma.nombre + ', el determinant és directament el ' +
               'producte dels elements de la diagonal principal, sense desenvolupar res:') +
             KD(S.detTex(A) + '=' + prodTex(diag) + '=' + FT(prodDiag)) +
             parrafo(cero(prodDiag)
@@ -1426,7 +1426,7 @@
             : S.badge('revisa les dades', 'no') + ' Amb aquests nombres no coincideixen, cosa que només pot ser ' +
               'ocórrer si les matrius no són quadrades del mateix ordre.'));
 
-        h += titulillo('Els comptes, un al costat de l\'altre');
+        h += titulillo('Els càlculs, un al costat de l\'altre');
         h += S.tabla(['què es calcula', 'matriu', 'determinant'], [
           [K('A'), KD(S.matTex(A)), K(FT(dA))],
           [K('B'), KD(S.matTex(B)), K(FT(dB))],
@@ -1519,10 +1519,10 @@
     return S.shell(node, 'Una línia que és suma de dos sumands',
       'La <b>propietat 7</b> diu que si una línia d\'un determinant és <b>suma de dos sumands</b>, ' +
       'el determinant es parteix en la <b>suma de dos determinants</b> que només es diferencien en aquesta ' +
-      'línia. ' + EJEMPLO + ' Tria si es reparteix una <b>fila</b> o una <b>columna</b>, el seu nombre (es ' +
-      'compta <b>des d\'1</b>) i escriu el <b>primer sumand</b> com una llista de números separats ' +
+      'línia. ' + EJEMPLO + ' Tria si es reparteix una <b>fila</b> o una <b>columna</b>, el seu número (es ' +
+      'compta <b>des d\'1</b>) i escriu el <b>primer sumand</b> com una llista de nombres separats ' +
       'per espais: per exemple, per a la fila 2 de <code>3 1 2; 5 4 7; 1 0 6</code> pots escriure ' +
-      '<code>2 1 3</code>, i el segon sumand es calcula només (<code>3 3 4</code>). ' +
+      '<code>2 1 3</code>, i el segon sumand es calcula sol (<code>3 3 4</code>). ' +
       'Admet negatius, decimals amb coma i fraccions.',
       [
         {
@@ -1566,7 +1566,7 @@
 
         var crudo = String(v.u === undefined ? '' : v.u).trim();
         if (crudo === '') {
-          throw Error('Falta el primer sumand: escriu ' + n + ' números separats per espais, ' +
+          throw Error('Falta el primer sumand: escriu ' + n + ' nombres separats per espais, ' +
             'per exemple ' + linea.map(function () { return '1'; }).join(' ') + '.');
         }
         var trozos = crudo.replace(/[;,\t]+/g, ' ').split(/\s+/).filter(function (t) { return t !== ''; });
@@ -1576,7 +1576,7 @@
           trozos = crudo.trim().split(/\s+/).filter(function (t) { return t !== ''; });
         }
         if (trozos.length !== n) {
-          throw Error('El primer sumand ha de tenir ' + n + ' números (un per cada element de la ' +
+          throw Error('El primer sumand ha de tenir ' + n + ' nombres (un per cada element de la ' +
             nombreLinea(tipo, i + 1) + ') i has escrit ' + trozos.length + '. ' +
             'Separa\'ls amb espais, per exemple ' + linea.map(function () { return '1'; }).join(' ') + '.');
         }
@@ -1672,7 +1672,7 @@
         h += titulillo('I això no és el mateix que sumar dues matrius');
         h += parrafo('Si en lloc de repartir <b>una sola línia</b> sumes les dues matrius ' +
           K('A_1') + ' i ' + K('A_2') + ' <b>senceres</b>, surt una altra matriu diferent, perquè totes les ' +
-          'altres línies se sumen també amb si mateixes i queden duplicades:');
+          'altres línies se sumen també amb elles mateixes i queden duplicades:');
         h += KD('A_1 + A_2 = ' + S.matTex(SU));
         h += S.kvs([
           K('\\det(A_1) + \\det(A_2)') + ' = <b>' + nt(suma) + '</b>',
@@ -1682,11 +1682,11 @@
         h += (igF(dSU, suma)
           ? parrafo(S.badge('casualitat', 'info') + ' Amb aquests nombres concrets ' +
               K('\\det(A_1 + A_2)') + ' ha coincidit amb ' + K('\\det(A_1) + \\det(A_2)') + ', però no ' +
-              'hi ha cap propietat darrere: canvia un número i es trenca.')
+              'hi ha cap propietat darrere: canvia un nombre i es trenca.')
           : mal('<b>' + K('\\det(A_1 + A_2) = ' + FT(dSU)) + '</b> enfront de <b>' +
               K('\\det(A_1) + \\det(A_2) = ' + FT(suma)) + '</b>. Són valors diferents: ' +
               K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '. ' +
-              'La propietat 7 només reparteix <b>una línia</b>, deixant la resta de la matriu intacte.'));
+              'La propietat 7 només reparteix <b>una línia</b>, deixant la resta de la matriu intacta.'));
         h += parrafo('Resum per a no confondre\'s mai més: ' +
           K('\\left|A\\cdot B\\right| = \\left|A\\right|\\cdot\\left|B\\right|') + ' <b>sí</b>; ' +
           K('\\left|A + B\\right| = \\left|A\\right| + \\left|B\\right|') + ' <b>no</b>; i la ' +
@@ -1725,11 +1725,11 @@
 
     return S.shell(node, 'Treure el factor comú d\'una línia',
       'Si tots els elements d\'una línia són múltiples d\'un mateix nombre ' + K('k') + ', aquest ' +
-      'número <b>surt fora</b> del determinant i dins queda la línia dividida entre ' + K('k') + ': ' +
-      'és la propietat 5 llegida a l\'inrevés. ' + EJEMPLO + ' L\'applet detecta només el factor comú més gran ' +
+      'nombre <b>surt fora</b> del determinant i dins queda la línia dividida per ' + K('k') + ': ' +
+      'és la propietat 5 llegida a l\'inrevés. ' + EJEMPLO + ' L\'applet detecta automàticament el factor comú més gran ' +
       'de cada fila i de cada columna i te\'ls ofereix. Tria la línia, prem <b>Extreu el factor</b> ' +
       'i repeteix-ho: els factors es van encadenant fora del determinant. Amb <b>Extreu-ho tot</b> ' +
-      'fa d\'una vegada, i amb <b>Desfer</b> o <b>Reiniciar</b> tornes enrere. ' +
+      'ho fa d\'una vegada, i amb <b>Desfés</b> o <b>Torna a començar</b> tornes enrere. ' +
       'Exemple copiable: <code>4 8 12; 3 6 9; 5 10 15</code>.',
       [
         {
@@ -1749,7 +1749,7 @@
         },
         { id: 'todos', label: 'Extreu-ho tot', type: 'button', click: function () { hist.push({ todos: true }); } },
         { id: 'deshacer', label: 'Desfés', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reinicia', type: 'button', click: function () { limpia(); } },
+        { id: 'reiniciar', label: 'Torna a començar', type: 'button', click: function () { limpia(); } },
         chips([
           { txt: 'Factor en cada fila', tip: 'Les tres files tenen un factor comú',
             set: { A: '4 8 12; 3 6 9; 5 10 20', tipo: 'fila', i: 1 }, extra: limpia },
@@ -1880,7 +1880,7 @@
               ];
             }));
           h += pista('Tria una d\'aquestes línies en els controls i prem <b>Extreu el factor</b>, ' +
-            'o usa <b>Extreure tots</b> per a encadenar-los.');
+            'o usa <b>Extreu-ho tot</b> per a encadenar-los.');
         } else {
           h += parrafo(S.badge('no queda res a extreure', 'info') + ' Cap fila ni cap columna ' +
             'de la matriu actual té un factor comú major que 1: aquest determinant ja està en la seva ' +
@@ -1896,7 +1896,7 @@
             pasosHtml += S.paso(String(q + 1),
               '<p>' + S.texifica('Traiem el factor ' + K(FT(f.factor)) + ' de la ' +
                 nombreLinea(f.tipo, f.indice1) + ': tots els seus elements eren múltiples de ' +
-                K(FT(f.factor)) + ', així que es divideixen entre ell i el factor surt fora.') + '</p>' +
+                K(FT(f.factor)) + ', així que es divideixen per ell i el factor surt fora.') + '</p>' +
               KD(acumulado + '\\cdot' + S.detTex(f.matriz)),
               'detb-ok');
             filas.push([String(q + 1), K(linTex(f.tipo, f.indice1)), K(FT(f.factor)),
@@ -1928,7 +1928,7 @@
               'determinant de partida val 0 sense necessitat de calcular res més.'));
         }
         h += parrafo(S.badge('compte', 'info') + ' Treure el factor comú d\'<b>una línia</b> no és el mateix ' +
-          'que treure-ho de <b>tota la matriu</b>. Si s\'ha multiplicat per ' + K('k') + ' les ' + n +
+          'que treure\'l de <b>tota la matriu</b>. Si s\'han multiplicat per ' + K('k') + ' les ' + n +
           ' línies, el determinant queda multiplicat per ' + K('k^{' + n + '}') + ', no per ' + K('k') +
           ': aquesta és la fórmula ' + K('\\left|kA\\right| = k^{n}\\left|A\\right|') + '.');
         return h;
@@ -1974,8 +1974,8 @@
 
   R.atajos = function (node) {
     return S.shell(node, 'Detector de dreceres',
-      'Pega aquí un determinant i, <b>abans de calcular res</b>, l\'applet l\'examina i et diu ' +
-      'què es pot aprofitar: una línia de zeros, dues línies iguals, dos proporcionals, una que ' +
+      'Enganxa aquí un determinant i, <b>abans de calcular res</b>, l\'applet l\'examina i et diu ' +
+      'què es pot aprofitar: una línia de zeros, dues línies iguals, dues de proporcionals, una que ' +
       'és combinació lineal de les altres, que la matriu sigui triangular o que hi hagi factors comuns. ' +
       'Després proposa l\'<b>estratègia més econòmica</b> i l\'executa fins al final. ' +
       'Si no hi ha cap drecera, ho diu i calcula pel mètode general. ' + EJEMPLO,
@@ -2150,7 +2150,7 @@
               : 'El determinant que queda dins val ' + K(FT(dRest)) + '.') + '</p>' +
             KD(S.detTex(A) + '=' + FT(fuera) + '\\cdot' + FT(dRest) + '=' + FT(dA)), 'detb-ok');
           resumen = 'S\'han tret ' + sacados.length + (sacados.length === 1 ? ' factor' : ' factors') +
-            ' fora: els números de dins són molt més petits i el compte final és immediat.';
+            ' fora: els nombres de dins són molt més petits i el càlcul final és immediat.';
         } else if (est.clave === 'ceros') {
           var mej = capa().mejorLinea(A);
           var des = capa().desarrollo(A, mej.tipo, mej.indice);
@@ -2204,9 +2204,9 @@
         /* --- comprobación y método general opcional --- */
         var comprobado = est.clave === 'anula' ? cero(dA) : true;
         h += (comprobado
-          ? bien('La drecera i el càlcul exacte de la capa coincideixen: ' +
+          ? bien('La drecera i el càlcul directe coincideixen: ' +
               K(S.detTex(A) + '=' + FT(dA)) + '.')
-          : mal('La drecera i el càlcul exacte no coincideixen; revisa les dades.'));
+          : mal('La drecera i el càlcul directe no coincideixen; revisa les dades.'));
 
         if (v.ver) {
           h += titulillo('El mateix determinant pel mètode general');
@@ -2214,7 +2214,7 @@
             h += KD(capa().sarrus(A).tex);
             h += parrafo('Compara: per Sarrus cal fer <b>sis productes de tres factors</b> ' +
               'i una resta; amb la drecera, ' +
-              (est.clave === 'anula' ? '<b>cap compte</b>.' : 'bastant menys.'));
+              (est.clave === 'anula' ? '<b>cap càlcul</b>.' : 'bastant menys.'));
           } else {
             var mj = capa().mejorLinea(A);
             var dg = capa().desarrollo(A, mj.tipo, mj.indice);
@@ -2288,7 +2288,7 @@
       cadena = [
         'La ' + nombreLinea('fila', iz + 1) + ' és <b>tota de zeros</b>.',
         'Propietat 2: si una línia d\'un determinant és tota de zeros, el determinant val <b>0</b>.',
-        'No hi ha cap compte: el valor és 0.'
+        'No cal fer cap càlcul: el valor és 0.'
       ];
       pistaTxt = 'Mira si alguna fila és tota de zeros.';
     } else if (tipo === 'iguales') {
@@ -2300,9 +2300,9 @@
           ' són <b>idèntiques</b>.',
         'Propietat 4: un determinant amb dues línies iguals val <b>0</b>.',
         'Es veu de seguida amb la propietat 3: en intercanviar-les el determinant canvia de signe, ' +
-          'però la matriu no canvia; l\'únic número que és igual al seu oposat és el 0.'
+          'però la matriu no canvia; l\'únic nombre que és igual al seu oposat és el 0.'
       ];
-      pistaTxt = 'Compara les files de dues en dues: hi ha dos exactament iguals?';
+      pistaTxt = 'Compara les files de dues en dues: n\'hi ha dues d\'exactament iguals?';
     } else if (tipo === 'proporcionales') {
       var f1 = d(0, n - 1), f2 = (f1 + 1 + d(0, n - 2)) % n, k1 = noNulo(d, -4, 5);
       if (k1 === 1) k1 = 3;
@@ -2315,7 +2315,7 @@
         'Dins queden dues files <b>iguals</b>, i per la propietat 4 aquest determinant val 0.',
         'Total: ' + k1 + ' · 0 = <b>0</b>.'
       ];
-      pistaTxt = 'Divideix una fila entre una altra, element a element: si surt sempre el mateix nombre, ' +
+      pistaTxt = 'Divideix una fila per una altra, element a element: si surt sempre el mateix nombre, ' +
         'són proporcionals.';
     } else if (tipo === 'colProporcionales') {
       var c1 = d(0, n - 1), c2 = (c1 + 1 + d(0, n - 2)) % n, k2 = noNulo(d, -3, 4);
@@ -2401,7 +2401,7 @@
       'desenvolupar-lo ni aplicar Sarrus. Mira\'l bé, decideix quina propietat el resol i escriu el seu ' +
       'valor a <b>La teva resposta</b> i prem <b>Comprova</b> (o Retorn). S\'admet un enter (<code>-12</code>), un ' +
       'decimal amb coma (<code>0,5</code>) o una fracció (<code>3/4</code>). ' +
-      'Amb <b>Nou repte</b> passa al següent i amb <b>Visualitza la solució</b> apareix la cadena ' +
+      'Amb <b>Nou repte</b> passa al següent i amb <b>Veure la solució</b> apareix la cadena ' +
       'completa de propietats. El marcador va comptant els teus encerts.',
       [
         {
@@ -2421,7 +2421,7 @@
           id: 'ant', label: 'Repte anterior', type: 'button',
           click: function (c) { c.n.value = String(Math.max(1, Number(c.n.value || 1) - 1)); limpia(c); }
         },
-        { id: 'ver', label: 'Visualitza la solució', type: 'button', click: function () { verSol = true; } },
+        { id: 'ver', label: 'Veure la solució', type: 'button', click: function () { verSol = true; } },
         {
           id: 'cero', label: 'Reinicia el marcador', type: 'button',
           click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {}, vistas: {} }; limpia(c); }
@@ -2482,7 +2482,7 @@
               ? bien('<b>Correcte.</b> El determinant val ' + K(FT(Q.valor)) +
                   '. I l\'important: es resol amb propietats, sense desenvolupar res.')
               : mal('<b>Encara no.</b> Has escrit ' + K(FT(leido)) + ' i no és el valor correcte. ' +
-                  S.esc(Q.pista) + ' Torna-ho a intentar o prem <b>Visualitza la solució</b>.');
+                  S.esc(Q.pista) + ' Torna-ho a intentar o prem <b>Veure la solució</b>.');
           }
         }
 
@@ -2502,7 +2502,7 @@
         body += g.svg;
         var xT = g.x1 + 44, yT = y0 + 16;
         body += S.txt(xT, yT, 'Cerca:', { size: 18, weight: '700', anchor: 'start', fill: COL.azulOsc });
-        ['una línia de zeros', 'dues línies iguals', 'dos proporcionals',
+        ['una línia de zeros', 'dues línies iguals', 'dues línies proporcionals',
           'una combinació lineal', 'una forma triangular', 'un factor comú'
         ].forEach(function (t, q) {
           body += S.txt(xT, yT + 30 + q * 27, '\u2022 ' + t,

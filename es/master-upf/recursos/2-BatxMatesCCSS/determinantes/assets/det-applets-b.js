@@ -800,7 +800,7 @@
       '<b>filas</b> o sobre <b>columnas</b>, los números de línea (se cuentan <b>desde 1</b>) y el ' +
       'multiplicador ' + K('k') + ' (admite <code>3</code>, <code>-2</code>, <code>0,5</code> y ' +
       '<code>3/4</code>). Pulsa <b>Aplicar transformación</b> para encadenarlas; puedes <b>Deshacer</b> ' +
-      'la última o <b>Reiniciar</b>. Arriba verás siempre la matriz de partida y la transformada, con ' +
+      'la última o <b>Empezar de nuevo</b>. Arriba verás siempre la matriz de partida y la transformada, con ' +
       'sus dos determinantes, y debajo la propiedad que has usado en cada paso.',
       [
         {
@@ -834,7 +834,7 @@
           }
         },
         { id: 'deshacer', label: 'Deshacer', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reiniciar', type: 'button', click: function () { limpia(); } },
+        { id: 'reiniciar', label: 'Empezar de nuevo', type: 'button', click: function () { limpia(); } },
         chips([
           {
             txt: 'Intercambiar dos filas', tip: 'F₁ ↔ F₃: el determinante cambia de signo',
@@ -1729,7 +1729,7 @@
       'es la propiedad 5 leída al revés. ' + EJEMPLO + ' El applet detecta solo el mayor factor común ' +
       'de cada fila y de cada columna y te los ofrece. Elige la línea, pulsa <b>Extraer el factor</b> ' +
       'y repítelo: los factores se van encadenando fuera del determinante. Con <b>Extraer todos</b> lo ' +
-      'hace de una vez, y con <b>Deshacer</b> o <b>Reiniciar</b> vuelves atrás. ' +
+      'hace de una vez, y con <b>Deshacer</b> o <b>Empezar de nuevo</b> vuelves atrás. ' +
       'Ejemplo copiable: <code>4 8 12; 3 6 9; 5 10 15</code>.',
       [
         {
@@ -1749,7 +1749,7 @@
         },
         { id: 'todos', label: 'Extraer todos', type: 'button', click: function () { hist.push({ todos: true }); } },
         { id: 'deshacer', label: 'Deshacer', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reiniciar', type: 'button', click: function () { limpia(); } },
+        { id: 'reiniciar', label: 'Empezar de nuevo', type: 'button', click: function () { limpia(); } },
         chips([
           { txt: 'Factor en cada fila', tip: 'Las tres filas tienen factor común',
             set: { A: '4 8 12; 3 6 9; 5 10 20', tipo: 'fila', i: 1 }, extra: limpia },
@@ -2204,9 +2204,9 @@
         /* --- comprobación y método general opcional --- */
         var comprobado = est.clave === 'anula' ? cero(dA) : true;
         h += (comprobado
-          ? bien('El atajo y el cálculo exacto de la capa coinciden: ' +
+          ? bien('El atajo y el cálculo directo coinciden: ' +
               K(S.detTex(A) + '=' + FT(dA)) + '.')
-          : mal('El atajo y el cálculo exacto no coinciden; revisa los datos.'));
+          : mal('El atajo y el cálculo directo no coinciden; revisa los datos.'));
 
         if (v.ver) {
           h += titulillo('El mismo determinante por el método general');

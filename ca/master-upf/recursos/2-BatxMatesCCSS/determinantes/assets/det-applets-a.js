@@ -194,7 +194,7 @@
   var COMO_MAT =
     'Escriu la matriu <b>per files</b>: els elements d\'una fila separats per espais i les ' +
     'files separades per <code>;</code> o per salts de línia. Per exemple <code>1 2 3; 4 5 6</code> ' +
-    'és una matriu de dimensió 2×3. S\'admeten sencers (<code>-2</code>), decimals amb coma ' +
+    'és una matriu de dimensió 2×3. S\'admeten enters (<code>-2</code>), decimals amb coma ' +
     '(<code>0,5</code>) i fraccions (<code>1/2</code>). Totes les files han de tenir el mateix ' +
     'nombre d\'elements.';
 
@@ -723,7 +723,7 @@
       'A cada matriu <b>quadrada</b> se li associa un nombre, el seu <b>determinant</b>. ' +
       'Les matrius rectangulars no tenen determinant. ' + COMO_MAT + ' ' +
       'Prova primer amb <code>3 1; 2 4</code> i després amb <code>1 2 3; 4 5 6</code>, que no és ' +
-      'quadrada. Amb el control lliscant <b>producte destacat</b> es ressaltaran en la figura els valors ' +
+      'quadrada. Amb el control lliscant <b>producte destacat</b> es ressaltaran en la figura els ' +
       'elements d\'un dels sumands de la definició: en cada sumand hi ha <b>un element de ' +
       'cada fila i un de cada columna</b>, i hi ha tants sumands com maneres de triar-los, és a dir,' +
       ' n!.',
@@ -742,7 +742,7 @@
           { txt: 'no quadrada 3×2', set: { txt: '1 2; 3 4; 5 6', k: 0 } },
           { txt: 'determinant nul', tit: 'La segona fila és el doble de la primera', set: { txt: '1 2; 2 4', k: 0 } },
           { txt: 'amb fraccions', set: { txt: '1/2 3; -2 1/4', k: 0 } },
-          { txt: 'ordre 4 (només el número)', tit: 'Amb 4! = 24 sumands ja no es llisten', set: { txt: '1 0 2 3; 0 1 4 5; 2 1 0 1; 3 0 1 2', k: 0 } }
+          { txt: 'ordre 4 (només el nombre)', tit: 'Amb 4! = 24 sumands ja no es llisten', set: { txt: '1 0 2 3; 0 1 4 5; 2 1 0 1; 3 0 1 2', k: 0 } }
         ])
       ],
       guarda(function (v) {
@@ -836,7 +836,7 @@
               ]
             };
           });
-          h += S.tabla(['#', 'Producte', 'Signe', 'Compte', 'Aporta'], filas, { thPrimera: false });
+          h += S.tabla(['#', 'Producte', 'Signe', 'Càlcul', 'Aporta'], filas, { thPrimera: false });
 
           /* suma llana con los signos bien espaciados: a11·a22 - a12·a21 */
           var listaTxt = lista.map(function (t, idx) {
@@ -849,7 +849,7 @@
               if (idx === 0) return (t.signo === 1 ? '' : '-') + s;
               return (t.signo === 1 ? ' + ' : ' - ') + s;
             }).join(''));
-          h += S.expr('Amb els números de la matriu',
+          h += S.expr('Amb els nombres de la matriu',
             '|A| = ' + S.sumandosTex(lista.map(function (t) { return FT(t.aporta); })) +
             ' = ' + FT(D));
           h += nota(n === 1
@@ -878,7 +878,7 @@
           tarjeta('Notació',
             '<p>El determinant s\'escriu amb <b>barres verticals</b>:</p>' +
             S.expr('', '|A| = ' + S.detTex(A) + ' = ' + FT(D), false)),
-          tarjeta('Cura',
+          tarjeta('Compte',
             '<p>Aquestes barres <b>no són un valor absolut</b>. Un determinant pot ser negatiu: ' +
             'aquí val $' + FT(D) + '$.</p>')
         ]);
@@ -892,7 +892,7 @@
   R.orden1 = function (node) {
     return S.shell(node, 'Determinant d\'ordre 1',
       'Una matriu d\'ordre 1 té un únic element, $A = (a)$, i el seu determinant és ' +
-      'exactament aquest número: $|A| = a$. Mou el control lliscant per a canviar $a$, o tria el mode ' +
+      'exactament aquest nombre: $|A| = a$. Mou el control lliscant per a canviar $a$, o tria el mode ' +
       '<i>ho escric jo</i> i tecleja el valor. ' + COMO_NUM + ' Per exemple <code>-5</code>, ' +
       '<code>0,5</code> o <code>3/4</code>. Fixa\'t bé en l\'avís: aquestes barres <b>no són un ' +
       'valor absolut</b>.',
@@ -987,7 +987,7 @@
             'negatius.</p>')
         ]);
         h += nota('Aquest cas sembla una ximpleria, però és la base de la definició: ' +
-          'determinant d\'ordre $n$ s\'acabarà reduint, pas a pas, a determinants d\'' +
+          'un determinant d\'ordre $n$ s\'acabarà reduint, pas a pas, a determinants d\'' +
           'ordre 1.');
         return h;
       }));
@@ -1060,7 +1060,7 @@
           },
           label: 'Determinant d\'ordre 2 amb les dues diagonals ressaltades',
           cap: 'En verd la diagonal principal, en vermell la secundària. El determinant és ' +
-            'resta dels seus productes.'
+            'la resta dels seus productes.'
         });
 
         h += S.resultado(K('|A| = ' + FT(D)), 'determinant d\'ordre 2');
@@ -1120,7 +1120,7 @@
             'determinant <b>canvia de signe</b>: l\'àrea no canvia, canvia l\'orientació.');
         } else {
           h += nota('Canvia el mode a <i>àrea del paral·lelogram</i> per a veure què significa ' +
-            'geomètricament aquest número.');
+            'geomètricament aquest nombre.');
         }
 
         h += rejilla2([
@@ -1179,7 +1179,7 @@
 
         var h = enun('Es copien al costat de la matriu les seves dues primeres columnes. Les tres ' +
           'diagonals <b>descendents</b> (verdes) sumen; les tres <b>ascendents</b> (vermelles) ' +
-          'resta. En total, sis productes de tres factors.');
+          'resten. En total, sis productes de tres factors.');
 
         var lineas = [];
         Rs.positivos.forEach(function (t, i) {
@@ -1256,12 +1256,12 @@
             celdas: [String(i + 4), S.badge('\u2212', 'no'), K(nombresTex(t)), esc(t.txt), K(FT(t.valor.opuesto()))]
           });
         });
-        h += S.tabla(['#', 'Signe', 'Producte', 'Compte', 'Aporta'], filas, { thPrimera: false });
+        h += S.tabla(['#', 'Signe', 'Producte', 'Càlcul', 'Aporta'], filas, { thPrimera: false });
 
         h += S.expr('Fórmula de Sarrus',
           '|A| = ' + Rs.positivos.map(function (t) { return nombresTex(t); }).join(' + ') +
           ' - ' + Rs.negativos.map(function (t) { return nombresTex(t); }).join(' - '));
-        h += S.expr('Amb els números de la matriu',
+        h += S.expr('Amb els nombres de la matriu',
           '|A| = ' + S.sumandosTex(Rs.positivos.map(function (t) { return FT(t.valor); })) +
           ' - \\left(' + S.sumandosTex(Rs.negativos.map(function (t) { return FT(t.valor); })) +
           '\\right) = ' + FT(Rs.sumaPositivos) + ' - ' + S.parNegTex(FT(Rs.sumaNegativos)) +
@@ -1280,14 +1280,26 @@
             'en una i veure d\'on surt cada producte.');
         }
 
-        h += rejilla2([
-          tarjeta('Comprovació', '<p>El mateix determinant calculat per la capa d\'àlgebra ' +
-            'general val ' + K(FT(S.det(A))) + ', que coincideix amb el resultat de Sarrus.</p>',
-            'ap-card-ok'),
-          tarjeta('Avís important',
-            '<p>La regla de Sarrus <b>només val per a l\'ordre 3</b>. No existeix una «Sarrus d\'' +
-            'ordre 4»: a partir d\'aquí cal desenvolupar pels adjunts o fer zeros.</p>')
-        ]);
+        var a = A.a, pn = function (x) { return S.parNegTex(FT(x)); };
+        var menor = function (f1, c1, f2, c2) { return a[f1][c1].por(a[f2][c2]).menos(a[f1][c2].por(a[f2][c1])); };
+        var menorTex = function (f1, c1, f2, c2) {
+          return '\\begin{vmatrix}' + FT(a[f1][c1]) + ' & ' + FT(a[f1][c2]) + ' \\\\ ' +
+            FT(a[f2][c1]) + ' & ' + FT(a[f2][c2]) + '\\end{vmatrix}';
+        };
+        h += tarjeta('Comprovació per un altre camí', '<p>Desenvolupant per la primera fila (ho veuràs a l\'apartat 2.7): cada element de la ' +
+            'fila 1 es multiplica pel determinant 2×2 que queda en ratllar la seva fila i la seva ' +
+            'columna, amb els signes +, −, +.</p>' +
+          S.expr('', '\\begin{aligned}|A| &= ' + pn(a[0][0]) + ' \\cdot ' + menorTex(1, 1, 2, 2) +
+            ' \\\\ &\\quad - ' + pn(a[0][1]) + ' \\cdot ' + menorTex(1, 0, 2, 2) +
+            ' \\\\ &\\quad + ' + pn(a[0][2]) + ' \\cdot ' + menorTex(1, 0, 2, 1) +
+            ' \\\\ &= ' + pn(a[0][0]) + ' \\cdot ' + pn(menor(1, 1, 2, 2)) + ' - ' +
+            pn(a[0][1]) + ' \\cdot ' + pn(menor(1, 0, 2, 2)) + ' + ' + pn(a[0][2]) + ' \\cdot ' +
+            pn(menor(1, 0, 2, 1)) + ' \\\\ &= ' + FT(S.det(A)) + '\\end{aligned}')
+            .replace('class="eq-expr"', 'class="eq-expr eq-expr-sm"') +
+          '<p>El resultat coincideix amb el de la regla de Sarrus.</p>', 'ap-card-ok');
+        h += tarjeta('Avís important',
+          '<p>La regla de Sarrus <b>només val per a l\'ordre 3</b>. No existeix una «Sarrus d\'' +
+          'ordre 4»: a partir d\'aquí cal desenvolupar pels adjunts o fer zeros.</p>');
         return h;
       }));
   };
@@ -1366,9 +1378,9 @@
         ] },
         { id: 'val', label: 'El determinant val', type: 'text', value: '0', ancho: '7rem' },
         escenarios([
-          { txt: 'x² − 16 = 0', tit: 'Dues solucions senceres', set: { txt: 'x 2; 8 x', letra: 'x', val: '0' } },
+          { txt: 'x² − 16 = 0', tit: 'Dues solucions enteres', set: { txt: 'x 2; 8 x', letra: 'x', val: '0' } },
           { txt: 'equació de primer grau', tit: 'El determinant és lineal en x', set: { txt: 'x 1; 3 2', letra: 'x', val: '0' } },
-          { txt: 'igual a un número', tit: 'No sempre s\'iguala a zero', set: { txt: 'x 1; 3 2', letra: 'x', val: '5' } },
+          { txt: 'igual a un nombre', tit: 'No sempre s\'iguala a zero', set: { txt: 'x 1; 3 2', letra: 'x', val: '5' } },
           { txt: '3×3 amb x en la diagonal', set: { txt: 'x 1 1; 1 x 1; 1 1 x', letra: 'x', val: '0' } },
           { txt: '3×3, solució doble', set: { txt: '1 1 1; 1 x 1; 1 1 x', letra: 'x', val: '0' } },
           { txt: 'paràmetre k', tit: 'La mateixa tècnica amb una altra lletra', set: { txt: 'k-1 2; 3 k', letra: 'k', val: '0' } },
@@ -1401,7 +1413,7 @@
         var n = Q.f;
 
         var h = enun('Quan dins d\'un determinant hi ha una incògnita, el determinant deixa ' +
-          'de ser un número i passa a ser un <b>polinomi</b>. L\'equació es resol en dos ' +
+          'de ser un nombre i passa a ser un <b>polinomi</b>. L\'equació es resol en dos ' +
           'temps: primer es <b>desenvolupa</b> el determinant, i després es resol l\'' +
           'equació polinòmica que surt.');
 
@@ -1433,7 +1445,7 @@
           return h;
         }
         if (grado === 0) {
-          h += S.resultado(K('\\text{sense soluci\\acute{o}}'), 'cap valor compleix la igualtat');
+          h += S.resultado(K('\\text{sense solució}'), 'cap valor compleix la igualtat');
           h += avisoSuave('El determinant val sempre $' + FT(S.pIndep(pol)) +
             '$, que no és $' + FT(b) + '$: <b>cap de cap</b> valor de $' + letra +
             '$ compleix la igualtat.');
@@ -1517,15 +1529,22 @@
             '$' + letra + '$ fa que el determinant valgui $' + FT(b) + '$.');
         }
 
+        var gEl = 0;
+        Q.A.forEach(function (fila) {
+          fila.forEach(function (p) { gEl = Math.max(gEl, S.pGrado(p)); });
+        });
+
         h += rejilla2([
           tarjeta('El polinomi del determinant',
             S.expr('', '|A(' + letra + ')| = ' + S.pTex(pol, letra), false) +
-            '<p>Grau ' + S.pGrado(pol) + '. En una matriu d\'ordre ' + n +
-            ' el grau mai passa de ' + n + ', perquè en cada sumand hi ha ' + n +
-            ' factors i cadascun aporta com a molt un grau.</p>'),
+            '<p>Grau ' + S.pGrado(pol) + '. Cada sumand del determinant multiplica ' + n +
+            ' elements (un de cada fila i un de cada columna), i en multiplicar polinomis els ' +
+            'graus se sumen. Aquí cap element no té grau més gran que ' + gEl + ', així que el ' +
+            'determinant no pot tenir grau més gran que $' + n + ' \\cdot ' + gEl + ' = ' +
+            (n * gEl) + '$.</p>'),
           tarjeta('Per a què serveix',
-            '<p>Resoldre $|A| = 0$ és exactament localitzar els valors del paràmetre per als valors ' +
-            'que la matriu <b>no té inversa</b> i el seu rang baixa. És l\'eina central de ' +
+            '<p>Resoldre $|A| = 0$ és exactament localitzar els valors del paràmetre per als ' +
+            'quals la matriu <b>no té inversa</b> i el seu rang baixa. És l\'eina central de ' +
             'la discussió de sistemes amb paràmetre.</p>')
         ]);
         return h;
@@ -1546,15 +1565,15 @@
        decirlo evita el aviso absurdo de «has escrito 4 coordenadas». */
     var malos = noNumeros(p);
     if (malos.length) {
-      throw Error('En el punt ' + nombre + ' hi ha alguna cosa que no és un número: ' +
+      throw Error('En el punt ' + nombre + ' hi ha alguna cosa que no és un nombre: ' +
         malos.map(function (s) { return '«' + s + '»'; }).join(', ') +
-        '. Cada coordenada ha de ser un nombre: sencer (2), decimal amb coma (1,5) o ' +
+        '. Cada coordenada ha de ser un nombre: enter (2), decimal amb coma (1,5) o ' +
         'fracció (1/2). Escriu els dos nombres separats per un espai, per exemple 2 4.');
     }
     if (p.length !== 2) {
       throw Error('El punt ' + nombre + ' necessita exactament DUES coordenades separades per un ' +
-        'espai, i has escrit ' + p.length + ' número' + (p.length === 1 ? '' : 's') +
-        '. Per exemple 2 4, o 1,5 -2 amb decimals de coma.');
+        'espai, i has escrit ' + p.length + ' nombre' + (p.length === 1 ? '' : 's') +
+        '. Per exemple 2 4, o 1,5 -2 amb coma decimal.');
     }
     return [F(p[0]), F(p[1])];
   }
@@ -1562,7 +1581,7 @@
   R.areaDet = function (node) {
     return S.shell(node, 'Àrea d\'un triangle per determinant',
       'Escriu les coordenades de tres punts, cadascun amb els dos nombres separats per un ' +
-      '<b>espaiat</b>: per exemple <code>2 4</code>, o <code>1,5 -2</code> amb decimals de coma, ' +
+      '<b>espai</b>: per exemple <code>2 4</code>, o <code>1,5 -2</code> amb coma decimal, ' +
       'o <code>1/2 3</code> amb fraccions. L\'applet dibuixa el triangle i calcula la seva àrea amb ' +
       'la fórmula del <b>mig determinant</b> d\'ordre 3 que s\'obté posant les ' +
       'coordenades dels tres punts en les dues primeres columnes i una columna d\'<b>uns</b> ' +
@@ -1665,7 +1684,7 @@
               ' - \\left(' + S.sumandosTex(Rs.negativos.map(function (t) { return FT(t.valor); })) +
               '\\right)'), K(FT(D))],
           [S.paso(3, 'Es pren el valor absolut'), K('|' + FT(D) + '|'), K(FT(abs(D)))],
-          [S.paso(4, 'Es divideix entre 2'), K('\\frac{' + FT(abs(D)) + '}{2}'), K(FT(area))]
+          [S.paso(4, 'Es divideix per 2'), K('\\frac{' + FT(abs(D)) + '}{2}'), K(FT(area))]
         ], { thPrimera: false });
 
         h += rejilla3([

@@ -705,14 +705,14 @@
     });
     b += S.txt(W / 2, 344, info.ordenTxt || ('your matrix is square of order ' + info.orden),
       { size: 20, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 382, '|A| = ' + info.detTxt + '   and   rg(A) = ' + info.rango,
+    b += S.txt(W / 2, 382, '|A| = ' + info.detTxt + '   and   rank(A) = ' + info.rango,
       { size: 22, weight: '700', fill: regular ? COL.verde : COL.rojo });
     b += S.txt(W / 2, 418, regular ? 'conclusion: it is regular and has an inverse'
       : 'conclusion: it is singular and has no inverse',
       { size: 20, weight: '700', fill: regular ? COL.verde : COL.rojo });
     return fig(b, 'Verdict: regular or singular matrix',
       'There is a single criterion: ' +
-      K('|A| \\ne 0 \\iff \\operatorname{rg}(A) = n \\iff A^{-1} \\text{ exists}') + '.');
+      K('|A| \\ne 0 \\iff \\operatorname{rank}(A) = n \\iff A^{-1} \\text{ exists}') + '.');
   }
 
   /* ------------------------------------------------------------------
@@ -828,7 +828,7 @@
           }
         },
         {
-          id: 'cero', label: 'Start over', type: 'button',
+          id: 'cero', label: 'Start again', type: 'button',
           click: function (c) { c.llenas.value = '0'; }
         },
         chips([
@@ -1072,7 +1072,7 @@
             'that is the expansion of the determinant along that row', K('|A| = ' + FT(D)),
             'cofactor expansion (2.7)'],
           [K('i \\ne j') + ' (off the diagonal)', 'the elements of a row times the cofactors of <b>another</b> row',
-            K('0'), 'the alien row (2.7, “Cofactors of a different line” applet)']
+            K('0'), 'alien cofactors (2.7, “Cofactors of a different line” applet)']
         ]);
         h += parrafo('The off-diagonal case is exactly what you see in the applet ' +
           '<b>“Cofactors of a different line”</b> in section 2.7: multiplying the elements of a line by ' +
@@ -1122,7 +1122,7 @@
             'sides by this number:' +
             KD('A\\cdot\\left(\\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}\\right) = I'));
           h += S.paso(3, 'And that is exactly the definition of the inverse: the matrix that, multiplied ' +
-            'by ' + K('A') + ' gives the identity.' +
+            'by ' + K('A') + ', gives the identity.' +
             KD('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t} = ' + alg().matTex(alg().matEscalar(adjT, F1().entre(D)))),
             'ap-paso-clave');
           h += caja('Product check',
@@ -1265,13 +1265,13 @@
             'The process stops here: the last step would require dividing by ' + K('|A|') +
             ', and you cannot divide by zero.');
           h += parrafo('A singular matrix does not mean the calculation went wrong: it means that its rows are linearly dependent (' +
-            K('\\operatorname{rg}(A) = ' + r + ' < ' + n) +
+            K('\\operatorname{rank}(A) = ' + r + ' < ' + n) +
             '), and no matrix multiplied by it can give the identity.');
           h += figVeredicto({ regular: false, orden: n, rango: r, detTxt: numTxt(D) });
           h += S.kvs([
             'order = <b>' + n + '</b>',
             '|A| = <b>' + numTxt(D) + '</b>',
-            'rg(A) = <b>' + r + '</b>',
+            'rank(A) = <b>' + r + '</b>',
             'type = <b>singular</b>',
             'inverse = <b>does not exist</b>'
           ]);
@@ -1430,7 +1430,7 @@
           }
           h += parrafo('<b>How the rows are related.</b> ' + rel +
             ': the rows are not independent and ' +
-            K('\\operatorname{rg}(A) = ' + alg().rango(A)) +
+            K('\\operatorname{rank}(A) = ' + alg().rango(A)) +
             '. For order 2, |A| = 0 means exactly that: one row is a multiple of the other.');
           h += figVeredicto({ regular: false, orden: 2, rango: alg().rango(A), detTxt: numTxt(D) });
           return h;
@@ -1633,7 +1633,7 @@
         h += titulo('Four ways to say the same thing');
         h += S.tabla(['How you say it…', 'Regular matrix', 'Singular matrix'], [
           ['with the determinant', K('|A| \\ne 0'), K('|A| = 0')],
-          ['with the rank', K('\\operatorname{rg}(A) = n') + ' (maximum rank)', K('\\operatorname{rg}(A) < n')],
+          ['with the rank', K('\\operatorname{rank}(A) = n') + ' (maximum rank)', K('\\operatorname{rank}(A) < n')],
           ['with the rows', 'the ' + K('n') + ' rows are <b>linearly independent</b>',
             'some row is a linear combination of the others'],
           ['with the inverse', K('A^{-1}') + ' exists and is unique', 'there is no inverse']
@@ -1641,7 +1641,7 @@
         h += parrafo('The four rows of the table are the <b>same</b> property seen from four ' +
           'angles. If one row depends on the others, when you make zeros by Gaussian elimination a zero row appears, ' +
           'the determinant is ' + K('0') + ' and the rank drops: it all fits together. In your matrix, ' +
-          K('\\operatorname{rg}(A) = ' + rg) + ' and the order is ' + K(String(n)) + ', ' +
+          K('\\operatorname{rank}(A) = ' + rg) + ' and the order is ' + K(String(n)) + ', ' +
           (regular ? 'which match: maximum rank.' : 'that do not match: the rank falls short.'));
         if (regular) {
           h += parrafo('Before computing it we already know its determinant: ' +
@@ -1735,7 +1735,7 @@
         h += figMarcador(marc.aciertos, marc.fallos, marc.racha, 'Quick decision game score');
         h += S.kvs([
           '|A| = <b>' + numTxt(D) + '</b>',
-          'rg(A) = <b>' + rg + '</b>',
+          'rank(A) = <b>' + rg + '</b>',
           'type = <b>' + (regular ? 'regular' : 'singular') + '</b>',
           'correct in the game = <b>' + marc.aciertos + '</b>',
           'streak = <b>' + marc.racha + '</b>'
@@ -1763,7 +1763,7 @@
       '<code>1 1 1; 1 k 1; 1 1 k</code> (one row per line or separated by “;”). The entries can ' +
       'be numbers (<code>3</code>, <code>-2</code>, <code>1/2</code>) or expressions in that letter: ' +
       '<code>k</code>, <code>k-1</code>, <code>2k+3</code>, <code>k^2</code>. The applet computes ' +
-      K('|A|') + ' as a <b>polynomial</b> in the parameter, solves ' + K('|A| = 0') + ', dice ' +
+      K('|A|') + ' as a <b>polynomial</b> in the parameter, solves ' + K('|A| = 0') + ', says ' +
       'for which values the inverse does <b>not</b> exist and for which it does, marks them on a number line ' +
       'and, if you like, computes the inverse for a particular value.',
       [
@@ -1873,7 +1873,7 @@
             return [
               K(r.tex),
               K('|A| = 0'),
-              'rg(A) = ' + r.rango + ' < ' + n,
+              'rank(A) = ' + r.rango + ' < ' + n,
               '<b class="ap-ko">has no inverse</b>'
             ];
           });
@@ -2062,7 +2062,7 @@
         for (q = 0; q < c; q++) A.a[f - 1][q] = A.a[0][q].por(lam);
       }
       e.A = A;
-      e.enunciado = 'Calculate the rank of this matrix ' + f + '\u00D7' + c + '.';
+      e.enunciado = 'Calculate the rank of this ' + f + '\u00D7' + c + ' matrix.';
       e.tex = alg().matTex(A);
       e.pide = 'a whole number';
       e.sol = new Frac(alg().rango(A));
@@ -2180,7 +2180,7 @@
       'Randomly generated exercises from the whole topic. Choose the <b>type</b> and the <b>difficulty</b>, ' +
       'type the answer in the box and press <b>Check</b> (or Enter). Numbers are written as ' +
       '<code>-3</code>, <code>0.5</code> or <code>-1/3</code>: give fractions <b>exactly</b>, ' +
-      'never as <code>0.3333</code>. <b>New exercise</b> takes you to the next one; with <b>See the ' +
+      'never as <code>0.3333</code>. <b>Another exercise</b> takes you to the next one; with <b>Show the ' +
       'solution</b> the complete worked solution appears step by step. The <b>seed</b> fixes the ' +
       'series: the same seed always gives the same exercises. The score counts the first answer you check for each exercise.',
       [
@@ -2206,7 +2206,7 @@
           click: function (c) { c._chk = true; }
         },
         {
-          id: 'nuevo', label: 'New exercise', type: 'button',
+          id: 'nuevo', label: 'Another exercise', type: 'button',
           click: function (c) {
             c.n.value = String(Math.min(199, ent(c.n.value, 1, 199, 1) + 1));
             c.resp.value = '';
@@ -2219,7 +2219,7 @@
             c.resp.value = '';
           }
         },
-        { id: 'ver', label: 'See the solution', type: 'button', click: function (c) { c._pideSol = true; } },
+        { id: 'ver', label: 'Show the solution', type: 'button', click: function (c) { c._pideSol = true; } },
         {
           id: 'reinicia', label: 'Reset the score', type: 'button',
           click: function (c) { c._marcadorEN = null; c._corr = null; c._solDe = null; c.n.value = '1'; c.resp.value = ''; }
@@ -2247,13 +2247,13 @@
 
         var h = '';
         h += titulo('Exercise no. ' + idx + ' \u00B7 ' + e.tipoTxt);
-        h += parrafo('<b>Part ' + e.apartado + '</b> \u00B7 difficulty <b>' +
+        h += parrafo('<b>Section ' + e.apartado + '</b> \u00B7 difficulty <b>' +
           (dif === 'facil' ? 'easy' : (dif === 'dificil' ? 'difficult' : 'medium')) +
           '</b> · series with seed <b>' + semilla + '</b>.');
         h += parrafo(e.enunciado);
         h += caja('Exercise data', e.tex);
-        h += aviso('The answer is <b>' + e.pide + '</b>. Type it in the box ' +
-          '<b>Your answer</b> and press <b>Check</b>.');
+        h += aviso('The answer is <b>' + e.pide + '</b>. Type it in the ' +
+          '<b>Your answer</b> box and press <b>Check</b>.');
 
         var clave = tipo + '-' + dif + '-' + semilla + '-' + idx;
         if (ctl._pideSol) { ctl._pideSol = false; ctl._solDe = clave; }
@@ -2264,7 +2264,7 @@
         if (ctl._chk) { ctl._chk = false; ctl._corr = clave + '|' + texto; }
         var r = leeNumero(v.resp);
         if (texto === '') {
-          h += pista('If you get stuck, press <b>See the solution</b>: the full worked solution appears step by step, and that exercise no longer counts in the score.');
+          h += pista('If you get stuck, press <b>Show the solution</b>: the full worked solution appears step by step, and that exercise no longer counts in the score.');
         } else if (ctl._corr !== clave + '|' + texto) {
           h += pista('Press <b>Check</b> (or Enter) to mark your answer.');
         } else if (r === null) {
@@ -2278,7 +2278,7 @@
           if (acierta) {
             h += bien('<b>Correct.</b> The answer is ' + K(e.solTex) + '. Current streak: <b>' + marc.racha + '</b>.');
           } else {
-            h += mal('<b>That is not right.</b> You wrote ' + K(FT(r)) + '. Check your working and try again, or press <b>See the solution</b>.');
+            h += mal('<b>That is not right.</b> You wrote ' + K(FT(r)) + '. Check your working and try again, or press <b>Show the solution</b>.');
             h += ref('Review <b>section ' + e.apartado + '</b> of the topic: ' + e.tipoTxt + '.');
           }
         }
@@ -2669,7 +2669,7 @@
           }
         },
         {
-          id: 'reinicia', label: 'Start over', type: 'button',
+          id: 'reinicia', label: 'Start again', type: 'button',
           click: function (c, api) {
             c._resAE = {}; c._verAE = false; c._corrAE = null; c.n.value = '1'; c.resp.value = '';
             if (api && api.run) api.run();
@@ -2760,7 +2760,7 @@
         var aciertos = 0;
         estado.forEach(function (x) { if (x === true) aciertos++; });
         h += titulo('Marking and score');
-        h += pista('The marking is for the answers you had when you pressed <b>Mark all</b>. To repeat the test, press <b>Start over</b> or change the seed.');
+        h += pista('The marking is for the answers you had when you pressed <b>Mark all</b>. To repeat the test, press <b>Start again</b> or change the seed.');
         h += figPuntuacion(estado);
         var nota = Math.round(1000 * aciertos / 15) / 100;
         h += S.resultado(K('\\text{' + aciertos + ' of 15}') + ' \u00B7 grade ' + S.etq(nota, 2),

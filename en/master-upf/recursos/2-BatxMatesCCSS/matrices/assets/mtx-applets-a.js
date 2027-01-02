@@ -598,9 +598,9 @@ return S.shell(node, 'Dimension and elements of a matrix',
 
   R.constructor = function (node) {
 return S.shell(node, 'Matrices defined by a formula',
-      'Many matrices are not given by writing their elements, but through a <b>formula for the element ' +
-      'general</b>: $a_{ij} = i + j$, $a_{ij} = i \\cdot j$, $a_{ij} = (-1)^{i+j}$… ' +
-      'Choose the order with the sliders, pick a formula from the list (or tick ' +
+      'Many matrices are not given by writing their elements, but through a <b>formula for the general ' +
+      'element</b>: $a_{ij} = i + j$, $a_{ij} = i \\cdot j$, $a_{ij} = (-1)^{i+j}$… ' +
+      'Choose the order with the sliders, pick a formula from the list (or choose ' +
       '<i>another formula</i> and write it yourself using only <code>i</code>, <code>j</code>, numbers and ' +
       'the signs <code>+ - * / ^ ( )</code>, for example <code>2i-j</code> or <code>(-1)^(i+j)</code>) ' +
       'and move the <b>revealed cells</b> slider to see how the matrix is built cell by cell, ' +
@@ -713,7 +713,7 @@ return S.shell(node, 'Matrices defined by a formula',
   function leeElem(tok, fila, col) {
     var s = String(tok).trim().toLowerCase()
       .replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/·/g, '*');
-    if (s === '') throw Error('There is an empty box at position (' + fila + ', ' + col + ').');
+    if (s === '') throw Error('There is an empty entry at position (' + fila + ', ' + col + ').');
     var letras = s.replace(/[^a-z]/g, '').split('');
     var vistas = [], i;
     for (i = 0; i < letras.length; i++) {
@@ -725,7 +725,7 @@ return S.shell(node, 'Matrices defined by a formula',
     }
     if (vistas.length > 1) {
       throw Error('At position (' + fila + ', ' + col + ') there are two different unknowns (' +
-        vistas.join(' and ') + '). In this applet each box can contain at most one unknown: ' +
+        vistas.join(' and ') + '). In this applet each entry can contain at most one unknown: ' +
         'write, for example, 2x-1.');
     }
     /* troceamos en términos conservando el signo */
@@ -734,7 +734,7 @@ return S.shell(node, 'Matrices defined by a formula',
     t.forEach(function (u) {
       var neg = false;
       if (u.charAt(0) === '-') { neg = true; u = u.slice(1); }
-      if (u === '') throw Error('I don\'t understand the box “' + tok + '” at position (' + fila +
+      if (u === '') throw Error('I don\'t understand the entry “' + tok + '” at position (' + fila +
         ', ' + col + '). Write a number (3, -2, 0.5, 3/4) or something like 2x-1.');
       var tieneVar = /[a-z]/.test(u);
       var num = u.replace(/[a-z]/g, '').replace(/\*/g, '');
@@ -762,7 +762,7 @@ return S.shell(node, 'Matrices defined by a formula',
     var n = g[0].length, i;
     for (i = 1; i < g.length; i++) {
       if (g[i].length !== n) {
-        throw Error('En ' + nombre + ' row 1 has ' + n + ' elements and row ' + (i + 1) +
+        throw Error('In ' + nombre + ' row 1 has ' + n + ' elements and row ' + (i + 1) +
           ' has ' + g[i].length + '. All rows in a matrix must have the same number ' +
           'of elements: write, for example, x 2; 3 y.');
       }
@@ -786,7 +786,7 @@ return S.shell(node, 'Matrices defined by a formula',
 return S.shell(node, 'Matrix equality',
       'Two matrices are equal when they have <b>the same dimension</b> and <b>all their elements ' +
       'match one by one</b>. Write each matrix by rows, separating the rows with <code>;</code>: ' +
-      '<code>x 2; 3 y</code> and <code>5 2; 3 -1</code>. Boxes can be numbers ' +
+      '<code>x 2; 3 y</code> and <code>5 2; 3 -1</code>. Entries can be numbers ' +
       '(<code>3</code>, <code>-2</code>, <code>0.5</code>, <code>3/4</code>) or contain an unknown ' +
       '<code>x</code>, <code>y</code>, <code>z</code>, <code>t</code>, on its own or with a coefficient and a constant term ' +
       '(<code>2x</code>, <code>x+1</code>, <code>3z-2</code>). The applet first compares ' +
@@ -1035,8 +1035,8 @@ return S.shell(node, 'Matrix classifier',
           pie: 'Dimension ' + A.f + ' × ' + A.c + (cl.cuadrada ? ' · trace ' + llano(cl.traza) : ''),
           label: 'Matrix to be classified',
           cap: 'Dimension $' + S.dimTex(A) + '$' + (cl.cuadrada
-            ? ', determinant $\\det(A) = ' + FT(cl.det) + '$ and rank $\\operatorname{rg}(A) = ' + cl.rango + '$.'
-            : ' and rank $\\operatorname{rg}(A) = ' + cl.rango + '$.')
+            ? ', determinant $\\det(A) = ' + FT(cl.det) + '$ and rank $\\operatorname{rank}(A) = ' + cl.rango + '$.'
+            : ' and rank $\\operatorname{rank}(A) = ' + cl.rango + '$.')
         });
 
         if (reto && !destapa) {
@@ -1183,7 +1183,7 @@ return S.shell(node, 'Special square matrices',
           pie: 'Trace (sum of main diagonal) = ' + llano(cl.traza),
           label: 'Square matrix with its two diagonals highlighted',
           cap: 'The main diagonal is $a_{11}, a_{22}, \\dots, a_{' + n + n + '}$; the secondary one goes from ' +
-            '$a_{1' + n + '}$ to $a_{' + n + '1}$. Only the main one intervenes in the trace.'
+            '$a_{1' + n + '}$ to $a_{' + n + '1}$. Only the main one enters into the trace.'
         });
         h += S.leyenda([
           [COL.azul, 'main diagonal: ' + K(dp.map(function (x) { return FT(x); }).join(',\\; '))],
@@ -1194,7 +1194,7 @@ return S.shell(node, 'Special square matrices',
           'order ' + K(String(n)),
           'trace ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)),
           'determinant ' + K('\\det(A) = ' + FT(cl.det)),
-          'rank ' + K('\\operatorname{rg}(A) = ' + cl.rango),
+          'rank ' + K('\\operatorname{rank}(A) = ' + cl.rango),
           cumple ? S.badge('yes, it is ' + T.nom, 'si') : S.badge('it is no longer ' + T.nom, 'no')
         ]);
 
@@ -1289,7 +1289,7 @@ return S.shell(node, 'Matrix transposition',
         ]);
 
         var fila = A.a[i - 1].map(function (x, k) { return '$a_{' + i + (k + 1) + '} = ' + FT(x) + '$'; });
-        h += nota('Row ' + i + ' of $A$ is ' + fila.join(', ') + ', and those same numbers form the ' +
+        h += nota('Row ' + i + ' of $A$ is ' + fila.join(', ') + ', and those same numbers form ' +
           'column ' + i + ' of $A^t$, in the same order.');
 
         /* propiedades */

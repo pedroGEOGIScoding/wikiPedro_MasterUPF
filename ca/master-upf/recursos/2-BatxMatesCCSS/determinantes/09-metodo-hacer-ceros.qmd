@@ -26,7 +26,7 @@ En l'apartat anterior va quedar clar el diagnòstic: el desenvolupament per adju
 
 I també va quedar oberta la pregunta evident: i si la matriu no porta zeros? La resposta és tan directa com potent: **es fabriquen**.
 
-Existeix una transformació que modifica els números d'una matriu sense tocar el valor del seu determinant: sumar a una línia un múltiple d'una altra línia paral·lela. És la propietat 9 de l'apartat 2.3, i en aquest apartat es converteix en un motor de càlcul. La idea completa cap en tres frases:
+Existeix una transformació que modifica els nombres d'una matriu sense tocar el valor del seu determinant: sumar a una línia un múltiple d'una altra línia paral·lela. És la propietat 9 de l'apartat 2.3, i en aquest apartat es converteix en un motor de càlcul. La idea completa cap en tres frases:
 
 1. Es tria un element còmode com **pivot**, preferiblement un $1$ o un $-1$.
 2. Amb aquesta transformació s'anul·len **tots els altres elements de la columna** (o de la fila).
@@ -47,7 +47,7 @@ $$
 F_i \to F_i + k\,F_j \qquad \text{amb } i \neq j
 $$
 
-El nombre $k$ pot ser qualsevol: sencer, fraccionari, positiu o negatiu. El mateix val per a columnes: $C_i \to C_i + k\,C_j$.
+El nombre $k$ pot ser qualsevol: enter, fraccionari, positiu o negatiu. El mateix val per a columnes: $C_i \to C_i + k\,C_j$.
 
 Més generalment, es pot sumar a una línia **qualsevol combinació lineal de les altres** sense que el determinant canviï.
 :::
@@ -145,14 +145,14 @@ Les dues són vàlides si es fan conscientment. El que no val és fer $F_1 \to 2
 ::: {.callout-tip}
 ## Com es tria el pivot i per què importa tant
 
-Es busca un $1$ o un $-1$ perquè el multiplicador que s'ha d'aplicar és llavors un nombre sencer. Si el pivot fos, per exemple, un $4$ i volguéssim anul·lar un $3$ de la seva columna, caldria el factor $-\frac{3}{4}$ i apareixerien fraccions en tota la matriu.
+Es busca un $1$ o un $-1$ perquè el multiplicador que s'ha d'aplicar és llavors un nombre enter. Si el pivot fos, per exemple, un $4$ i volguéssim anul·lar un $3$ de la seva columna, caldria el factor $-\frac{3}{4}$ i apareixerien fraccions en tota la matriu.
 
 Si en tota la matriu no hi ha cap $1$ ni cap $-1$, hi ha dues sortides elegants:
 
 - **Restar dues línies semblants** per a fabricar un $1$. Per exemple, si una fila comença per $7$ i una altra per $6$, la seva diferència comença per $1$.
-- **Treure el factor comú** d'alguna línia per a simplificar els números abans de començar.
+- **Treure el factor comú** d'alguna línia per a simplificar els nombres abans de començar.
 
-I un advertiment pràctic: quan cal decidir entre pivotar sobre un $4$ o sobre un $-1$ de la mateixa línia, sempre convé pivotar sobre el $-1$ i anul·lar el $4$, encara que en la línia el $-1$ estigui «més incòmode». Treballar amb sencers val més que qualsevol altra consideració estètica.
+I un advertiment pràctic: quan cal decidir entre pivotar sobre un $4$ o sobre un $-1$ de la mateixa línia, sempre convé pivotar sobre el $-1$ i anul·lar el $4$, encara que en la línia el $-1$ estigui «més incòmode». Treballar amb nombres enters val més que qualsevol altra consideració estètica.
 :::
 
 ### Applet · Elecció del pivot {.unnumbered}
@@ -314,7 +314,7 @@ En qualsevol de les dues, les regles sobre quines transformacions alteren el det
 ::: {.callout-tip}
 ## Un mètode clàssic amb nom propi
 
-La idea de pivotar per a reduir l'ordre d'un determinant està a la base d'un procediment clàssic conegut com a **regla de Chio**, que sistematitza el pas d'un determinant d'ordre $n$ a un altre d'ordre $n-1$ quan hi ha un $1$ a la cantonada superior esquerra.
+La idea de pivotar per a reduir l'ordre d'un determinant està a la base d'un procediment clàssic conegut com a **regla de Chió**, que sistematitza el pas d'un determinant d'ordre $n$ a un altre d'ordre $n-1$ quan hi ha un $1$ a la cantonada superior esquerra.
 
 Amb aquesta regla, cada element del nou determinant s'obté amb un petit determinant d'ordre $2$ format pel pivot, l'element, i els dos que completen el rectangle. En el fons és la mateixa operació que hem fet fila per fila, escrita de forma més compacta. Val la pena conèixer la seva existència: si alguna vegada veus un procediment així, ja saps d'on surt i per què funciona.
 :::
@@ -330,11 +330,11 @@ Dissenya la teva pròpia seqüència de transformacions sobre una matriu i compr
 ## Errors típics del mètode
 
 - **Oblidar compensar un intercanvi de files.** Si en algun moment fas $F_1 \leftrightarrow F_3$ per a col·locar un $1$ a dalt, el determinant canvia de signe. Anota-ho al marge en el moment de fer-lo, no al final.
-- **Oblidar compensar un factor.** Si treus un $2$ d'una fila, aquest $2$ multiplica al determinant i ha de reaparèixer en el resultat.
+- **Oblidar compensar un factor.** Si treus un $2$ d'una fila, aquest $2$ multiplica el determinant i ha de reaparèixer en el resultat.
 - **Modificar la fila del pivot.** La fila que s'utilitza per a fer zeros **no es toca**: és la que se suma a les altres. Si la modifiques a mig procés, les transformacions següents ja no anul·len el que havien d'anul·lar.
 - **Fer dues transformacions encadenades malament.** Si fas $F_2 \to F_2 + F_1$ i a continuació $F_3 \to F_3 + F_2$, la segona fa servir la **nova** $F_2$, no l'original. És vàlid, però cal ser conscient d'això. El més segur és fer totes les operacions d'una ronda prenent sempre com a referència la fila del pivot, que no canvia.
 - **Errors d'aritmètica amb els negatius.** La majoria de les errades d'aquest mètode són sumes mal fetes amb signes, no errors de concepte. Escriu cada nova fila completa abans de passar a la següent i comprova que l'element que s'havia d'anul·lar ha quedat efectivament en zero.
-- **No verificar el resultat.** Si el determinant havia de sortir sencer i surt fraccionari, hi ha un error. I si tens temps, calcula el mateix determinant desenvolupant per una altra línia: és la millor comprovació possible.
+- **No verificar el resultat.** Si el determinant havia de sortir enter i surt fraccionari, hi ha un error. I si tens temps, calcula el mateix determinant desenvolupant per una altra línia: és la millor comprovació possible.
 :::
 
 ## Resum de l'apartat
@@ -353,7 +353,7 @@ Dissenya la teva pròpia seqüència de transformacions sobre una matriu i compr
 **1 (bàsic).** Indica com canvia el determinant d'una matriu en aplicar cadascuna d'aquestes transformacions: $F_2 \to F_2 - 5F_1$; $F_1 \leftrightarrow F_4$; $C_3 \to 4C_3$; $F_3 \to F_3 + 2C_1$.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 - $F_2 \to F_2 - 5F_1$: **no canvia**. És la transformació permesa.
 - $F_1 \leftrightarrow F_4$: **canvia de signe**.
@@ -364,7 +364,7 @@ Dissenya la teva pròpia seqüència de transformacions sobre una matriu i compr
 **2 (bàsic).** Calcula $\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 4 \\ 1 & 1 & 5 \end{vmatrix}$ fent zeros a la primera columna.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 Amb pivot $a_{11} = 1$, fem $F_2 \to F_2 - 2F_1$ i $F_3 \to F_3 - F_1$:
 
@@ -378,7 +378,7 @@ El determinant és nul. I es veu per què: en la matriu transformada, la tercera
 **3 (bàsic).** Un alumne calcula un determinant fent $F_1 \to 3F_1$ i obté $30$. Quant val el determinant original?
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 En multiplicar una fila per $3$, el determinant queda multiplicat per $3$. Si el resultat obtingut és $30$, l'original val
 
@@ -390,7 +390,7 @@ $$
 **4 (mitjà).** Calcula $\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 1 & 4 & 9 & 16 \\ 1 & 8 & 27 & 64 \end{vmatrix}$ fent zeros a la primera columna.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 Amb pivot $1$ a dalt a l'esquerra, restarem la primera fila a les altres tres:
 
@@ -408,7 +408,7 @@ $$
 **5 (mitjà).** Calcula $\begin{vmatrix} 2 & 1 & 3 & 1 \\ 1 & 0 & 2 & 2 \\ 3 & 1 & 1 & 0 \\ 1 & 2 & 0 & 1 \end{vmatrix}$ triant un pivot raonable.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 Un bon pivot és el $1$ de la posició $(2,1)$, perquè la seva fila conté a més un zero. Anul·lem la resta de la primera columna:
 
@@ -432,7 +432,7 @@ $$
 **6 (mitjà).** Calcula $\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 4 \\ 2 & 1 & 0 \end{vmatrix}$ traient primer factor comú.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 La primera fila és múltiple de $3$, així que traiem aquest factor fora:
 
@@ -450,9 +450,9 @@ $$
 **7 (mitjà).** És correcte escriure $F_2 \to 3F_2 - 2F_1$ en calcular un determinant? Explica què caldria fer.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
-L'operació es pot fer, però **no és neutra**: en multiplicar $F_2$ per $3$, el determinant queda multiplicat per $3$. Si s'utilitza, cal dividir el resultat final entre $3$ per a recuperar el valor original.
+L'operació es pot fer, però **no és neutra**: en multiplicar $F_2$ per $3$, el determinant queda multiplicat per $3$. Si s'utilitza, cal dividir el resultat final per $3$ per a recuperar el valor original.
 
 L'alternativa neta és $F_2 \to F_2 - \frac{2}{3}F_1$, que sí que deixa el determinant intacte, a costa de treballar amb fraccions. Qualsevol de les dues vies és acceptable sempre que es tingui present el factor.
 :::
@@ -460,7 +460,7 @@ L'alternativa neta és $F_2 \to F_2 - \frac{2}{3}F_1$, que sí que deixa el dete
 **8 (avançat).** Calcula $\begin{vmatrix} 1 & 1 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 & 1 \\ 1 & 1 & 3 & 1 & 1 \\ 1 & 1 & 1 & 4 & 1 \\ 1 & 1 & 1 & 1 & 5 \end{vmatrix}$.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 Restem la primera fila a totes les altres, operació que no altera el determinant:
 
@@ -480,7 +480,7 @@ Un determinant d'ordre $5$ resolt sense calcular ni un sol determinant d'ordre $
 **9 (avançat).** Sigui $A$ una matriu d'ordre $4$ amb $|A| = 5$. Se li apliquen, en aquest ordre: $F_1 \leftrightarrow F_2$, per tant $F_3 \to 2F_3$ i finalment $F_4 \to F_4 + 7F_1$. Quin és el determinant de la matriu final?
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 S'apliquen els efectes un a un:
 
@@ -494,7 +494,7 @@ La matriu final té determinant $-10$.
 **10 (avançat).** Demostra que si una fila d'una matriu és combinació lineal d'altres dues, el seu determinant és nul, usant el mètode de fer zeros.
 
 ::: {.callout-note collapse="true"}
-## Solucions
+## Solució
 
 Suposem que $F_3 = \lambda F_1 + \mu F_2$. Apliquem la transformació
 

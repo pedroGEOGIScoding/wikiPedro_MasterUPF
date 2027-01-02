@@ -703,7 +703,7 @@
         M: cambiaLineas(A, tipo, i, j), prop: PROP.cambio, efecto: 'signo', factor: new Frac(-1),
         txt: lin(tipo, i + 1) + ' \u2194 ' + lin(tipo, j + 1),
         tex: linTex(tipo, i + 1) + ' \\leftrightarrow ' + linTex(tipo, j + 1),
-        desc: 'We have swapped the ' + nombreLinea(tipo, i + 1) + ' and the ' +
+        desc: 'We have swapped ' + nombreLinea(tipo, i + 1) + ' and ' +
           nombreLinea(tipo, j + 1) + '.'
       };
     }
@@ -717,14 +717,14 @@
         efecto: cero(k) ? 'cero' : 'factor', factor: k,
         txt: lin(tipo, i + 1) + ' \u2192 ' + pt(k) + ' \u00b7 ' + lin(tipo, i + 1),
         tex: linTex(tipo, i + 1) + ' \\to ' + S.parNegTex(FT(k)) + linTex(tipo, i + 1),
-        desc: 'We have multiplied the ' + nombreLinea(tipo, i + 1) + ' by ' + nt(k) + '.'
+        desc: 'We have multiplied ' + nombreLinea(tipo, i + 1) + ' by ' + nt(k) + '.'
       };
     }
     if (o.op === 'sumar') {
       i = leeIndice(o.i, n, tipo === 'fila' ? 'row Lᵢ' : 'column Lᵢ');
       j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second column Lⱼ');
       if (i === j) {
-        throw Error('You cannot add to the ' + nombreLinea(tipo, i + 1) + ' a multiple of itself: ' +
+        throw Error('You cannot add to ' + nombreLinea(tipo, i + 1) + ' a multiple of itself: ' +
           'choose another line. The valid operation is Lᵢ → Lᵢ + k·Lⱼ with i different from j.');
       }
       k = FR(o.k);
@@ -734,7 +734,7 @@
         txt: lin(tipo, i + 1) + ' \u2192 ' + lin(tipo, i + 1) + sumaCoefTxt(nt(k)) + lin(tipo, j + 1),
         tex: linTex(tipo, i + 1) + ' \\to ' + linTex(tipo, i + 1) + sumaCoef(FT(k)) +
           linTex(tipo, j + 1),
-        desc: 'To the ' + nombreLinea(tipo, i + 1) + ' we have added ' + nt(k) + ' times the ' +
+        desc: 'To ' + nombreLinea(tipo, i + 1) + ' we have added ' + nt(k) + ' times ' +
           nombreLinea(tipo, j + 1) + '.'
       };
     }
@@ -742,7 +742,7 @@
       i = leeIndice(o.i, n, tipo === 'fila' ? 'row Lᵢ' : 'column Lᵢ');
       j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second column Lⱼ');
       if (i === j) {
-        throw Error('To replace the ' + nombreLinea(tipo, i + 1) + ' by a linear combination ' +
+        throw Error('To replace ' + nombreLinea(tipo, i + 1) + ' by a linear combination ' +
           'of the others, line Lⱼ must be a different one.');
       }
       k = FR(o.k);
@@ -762,7 +762,7 @@
       return {
         M: ponLinea(A, tipo, i, nueva), prop: PROP.comb, efecto: 'cero', factor: F0(),
         txt: txtOp, tex: texOp,
-        desc: 'We have replaced the ' + nombreLinea(tipo, i + 1) + ' by a linear combination of ' +
+        desc: 'We have replaced ' + nombreLinea(tipo, i + 1) + ' by a linear combination of ' +
           'the other lines.'
       };
     }
@@ -800,7 +800,7 @@
       '<b>rows</b> or <b>columns</b>, the line numbers (counted <b>from 1</b>) and the ' +
       'multiplier ' + K('k') + ' (accepts <code>3</code>, <code>-2</code>, <code>0.5</code> and ' +
       '<code>3/4</code>). Press <b>Apply transformation</b> to chain them; you can <b>Undo</b> ' +
-      'the last one or <b>Restart</b>. At the top you will always see the starting matrix and the transformed one, with ' +
+      'the last one or <b>Start again</b>. At the top you will always see the starting matrix and the transformed one, with ' +
       'their two determinants, and below, the property used at each step.',
       [
         {
@@ -834,7 +834,7 @@
           }
         },
         { id: 'deshacer', label: 'Undo', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reset', type: 'button', click: function () { limpia(); } },
+        { id: 'reiniciar', label: 'Start again', type: 'button', click: function () { limpia(); } },
         chips([
           {
             txt: 'Swap two rows', tip: 'F₁ ↔ F₃: the determinant changes sign',
@@ -1020,7 +1020,7 @@
         });
         var previsto = d0.por(factorTeorico);
         h += parrafo(igF(previsto, dF)
-          ? S.badge('the properties are right', 'si') + ' Chaining the effects of the ' +
+          ? S.badge('the properties check out', 'si') + ' Chaining the effects of the ' +
             pasos.length + ' transformation' + (pasos.length === 1 ? '' : 's') + ', the determinant ' +
             'should be multiplied by ' + K(FT(factorTeorico)) + ', that is, ' +
             K(FT(d0) + '\\cdot' + FT(factorTeorico) + '=' + FT(previsto)) + ', and the direct calculation of the ' +
@@ -1626,7 +1626,7 @@
         body += operador((g1.x1 + x2) / 2, yMed, '+');
         var yPie = y0 + gA.H + 96;
         body += S.txt(40, yPie, nt(dA) + ' = ' + nt(d1) + ' + ' + pt(d2) + ' = ' + nt(suma) +
-          (igF(dA, suma) ? '   ✓ is met' : '   \u2717'),
+          (igF(dA, suma) ? '   ✓ it holds' : '   \u2717'),
           { size: 24, weight: '700', anchor: 'start',
             fill: igF(dA, suma) ? COL.verde : COL.rojo, family: FAM_OP });
         var W = g2.x1 + 46, H = yPie + 60;
@@ -1636,7 +1636,7 @@
 
         h += propBox('Property 7 · a line that is a sum of two terms',
           KD('\\det(A) = \\det(A_1) + \\det(A_2)') +
-          parrafo('We have split the ' + nombreLinea(tipo, i + 1) + ' like this:') +
+          parrafo('We have split ' + nombreLinea(tipo, i + 1) + ' like this:') +
           KD(linTex(tipo, i + 1) + ' = \\left(' + u.map(function (f) { return FT(f); }).join(',\\ ') +
             '\\right) + \\left(' + w.map(function (f) { return FT(f); }).join(',\\ ') + '\\right)') +
           parrafo('The rest of the matrix <b>is not touched</b>: the two new determinants are exact ' +
@@ -1729,7 +1729,7 @@
       'this is property 5 read backwards. ' + EJEMPLO + ' The applet automatically detects the greatest common factor ' +
       'of each row and column and offers them to you. Choose the line, press <b>Extract the factor</b> ' +
       'and repeat: the factors pile up outside the determinant. With <b>Extract all</b> you ' +
-      'do it all at once, and with <b>Undo</b> or <b>Restart</b> you go back. ' +
+      'do it all at once, and with <b>Undo</b> or <b>Start again</b> you go back. ' +
       'Example to copy: <code>4 8 12; 3 6 9; 5 10 15</code>.',
       [
         {
@@ -1749,7 +1749,7 @@
         },
         { id: 'todos', label: 'Extract all', type: 'button', click: function () { hist.push({ todos: true }); } },
         { id: 'deshacer', label: 'Undo', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reset', type: 'button', click: function () { limpia(); } },
+        { id: 'reiniciar', label: 'Start again', type: 'button', click: function () { limpia(); } },
         chips([
           { txt: 'Factor in each row', tip: 'The three rows have a common factor',
             set: { A: '4 8 12; 3 6 9; 5 10 20', tipo: 'fila', i: 1 }, extra: limpia },
@@ -1928,7 +1928,7 @@
               'starting determinant is 0 with nothing else to calculate.'));
         }
         h += parrafo(S.badge('careful', 'info') + ' Taking a common factor out of <b>one line</b> is not the same ' +
-          'as taking it out of <b>the whole matrix</b>. If you multiply by ' + K('k') + ' the ' + n +
+          'as taking it out of <b>the whole matrix</b>. If you multiply the ' + n + ' lines by ' + K('k') + ',' +
           ' the determinant is multiplied by ' + K('k^{' + n + '}') + ', not by ' + K('k') +
           ': that is the formula ' + K('\\left|kA\\right| = k^{n}\\left|A\\right|') + '.');
         return h;
@@ -2134,7 +2134,7 @@
           }
           sacados.forEach(function (s, q2) {
             pasos += S.paso(String(q2 + 1), '<p>' + S.texifica('We take out the factor ' +
-              K(FT(s.f.factor)) + ' of the ' + nombreLinea(s.f.tipo, s.f.indice1) + '.') + '</p>' +
+              K(FT(s.f.factor)) + ' of ' + nombreLinea(s.f.tipo, s.f.indice1) + '.') + '</p>' +
               KD(sacados.slice(0, q2 + 1).map(function (z) { return FT(z.f.factor); }).join('\\cdot ') +
                 '\\cdot' + S.detTex(s.M)), 'detb-ok');
           });
@@ -2155,7 +2155,7 @@
           var mej = capa().mejorLinea(A);
           var des = capa().desarrollo(A, mej.tipo, mej.indice);
           pasos += S.paso('1', '<p>' + S.texifica(mej.descripcion) + '</p>', 'detb-ok');
-          pasos += S.paso('2', '<p>' + S.texifica('We expand along the ' +
+          pasos += S.paso('2', '<p>' + S.texifica('We expand along ' +
             nombreLinea(mej.tipo, mej.indice1) + ': terms with element 0 vanish, so ' +
             'you only need to calculate ' + (n - des.ceros) + ' minor' + (n - des.ceros === 1 ? '' : 's') +
             ' instead of ' + n + '.') + '</p>' + KD(des.tex), 'detb-ok');
@@ -2204,9 +2204,9 @@
         /* --- comprobación y método general opcional --- */
         var comprobado = est.clave === 'anula' ? cero(dA) : true;
         h += (comprobado
-          ? bien('The shortcut and the exact calculation by the algebra layer agree: ' +
+          ? bien('The shortcut and the direct calculation agree: ' +
               K(S.detTex(A) + '=' + FT(dA)) + '.')
-          : mal('The shortcut and the exact calculation do not match; check the data.'));
+          : mal('The shortcut and the direct calculation do not match; check the data.'));
 
         if (v.ver) {
           h += titulillo('The same determinant by the general method');
@@ -2296,7 +2296,7 @@
       ponFila(i2b, fila(i1));
       titulo = 'Two equal lines';
       cadena = [
-        nombreLinea('fila', i1 + 1).replace(/^r/, 'R').replace(/^c/, 'C') + ' and the ' + nombreLinea('fila', i2b + 1) +
+        nombreLinea('fila', i1 + 1).replace(/^r/, 'R').replace(/^c/, 'C') + ' and ' + nombreLinea('fila', i2b + 1) +
           ' are <b>identical</b>.',
         'Property 4: a determinant with two equal lines equals <b>0</b>.',
         'You can see it at once with property 3: swapping them changes the sign of the determinant, ' +
@@ -2369,7 +2369,7 @@
       ponFila(0, porK(fila0, new Frac(kf)));
       titulo = 'Common factor and triangular matrix';
       cadena = [
-        'All elements of the ' + nombreLinea('fila', 1) + ' are multiples of ' + kf + '.',
+        'All elements of ' + nombreLinea('fila', 1) + ' are multiples of ' + kf + '.',
         'Property 5 backwards: we take the factor ' + kf + ' outside the determinant.',
         'What is left inside is an <b>upper triangular</b> matrix, so its determinant is ' +
           'the product of the diagonal.',
@@ -2401,7 +2401,7 @@
       'expanding it or applying Sarrus. Look at it carefully, decide which property solves it and write its ' +
       'value in <b>Your answer</b> and press <b>Check</b> (or Enter). It may be an integer (<code>-12</code>), a ' +
       'decimal (<code>0.5</code>) or a fraction (<code>3/4</code>). ' +
-      'With <b>New challenge</b> you move on to the next one, and with <b>See the solution</b> the full chain ' +
+      'With <b>New challenge</b> you move on to the next one, and with <b>Show the solution</b> the full chain ' +
       'of properties appears. The score counts your correct answers.',
       [
         {
@@ -2421,7 +2421,7 @@
           id: 'ant', label: 'Previous challenge', type: 'button',
           click: function (c) { c.n.value = String(Math.max(1, Number(c.n.value || 1) - 1)); limpia(c); }
         },
-        { id: 'ver', label: 'See the solution', type: 'button', click: function () { verSol = true; } },
+        { id: 'ver', label: 'Show the solution', type: 'button', click: function () { verSol = true; } },
         {
           id: 'cero', label: 'Reset the score', type: 'button',
           click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {}, vistas: {} }; limpia(c); }
@@ -2482,7 +2482,7 @@
               ? bien('<b>Correct.</b> The determinant equals ' + K(FT(Q.valor)) +
                   '. And the key point: it is solved with properties, without expanding anything.')
               : mal('<b>Not yet.</b> You have written ' + K(FT(leido)) + ' and that is not the right value. ' +
-                  S.esc(Q.pista) + ' Try again or tap <b>See the solution</b>.');
+                  S.esc(Q.pista) + ' Try again or tap <b>Show the solution</b>.');
           }
         }
 

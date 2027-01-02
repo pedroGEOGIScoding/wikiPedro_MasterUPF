@@ -28,7 +28,7 @@ $$
 A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}
 $$
 
-A primera vista hi ha nou números. Però si observes un moment veuràs que la segona fila és el doble de la primera i que la tercera és el triple. És a dir: si et donen la primera fila, les altres dues **no aporten absolutament res nou**; podries reconstruir-les de memòria. La taula ocupa nou caselles, però només conté la informació d'una fila.
+A primera vista hi ha nou nombres. Però si observes un moment veuràs que la segona fila és el doble de la primera i que la tercera és el triple. És a dir: si et donen la primera fila, les altres dues **no aporten absolutament res nou**; podries reconstruir-les de memòria. La taula ocupa nou caselles, però només conté la informació d'una fila.
 
 Aquest fenomen té un nom tècnic i una mesura precisa. El nom és **dependència lineal**; la mesura és el **rang**, que veurem en l'apartat següent. I tots dos es recolzen en una única idea, la de **combinació lineal de files**, que és la que s'estudia aquí.
 
@@ -37,14 +37,14 @@ No és un concepte decoratiu. Quan al tema de sistemes tinguis tres equacions am
 ::: {.callout-tip}
 ## Una idea que no és només matemàtica
 
-La pregunta «quanta informació nova aporta cada fila d'aquesta taula?» apareix en molts llocs fora de classe. En una enquesta amb vint preguntes, si dues d'elles mesuren el mateix, una sobres. En un model econòmic amb diversos indicadors, si un és combinació dels altres, no afegeix capacitat de predicció. En la compressió d'imatges i de dades, la tècnica consisteix precisament a detectar i eliminar la informació redundant.
+La pregunta «quanta informació nova aporta cada fila d'aquesta taula?» apareix en molts llocs fora de classe. En una enquesta amb vint preguntes, si dues d'elles mesuren el mateix, una sobra. En un model econòmic amb diversos indicadors, si un és combinació dels altres, no afegeix capacitat de predicció. En la compressió d'imatges i de dades, la tècnica consisteix precisament a detectar i eliminar la informació redundant.
 
 Tots aquests problemes es formulen igual: es col·loquen les dades en una matriu i es pregunta quantes files són realment independents. Aquest nombre és el rang, i aprendre a reconèixer combinacions lineals és aprendre a calcular-lo.
 :::
 
 ## Combinació lineal de files
 
-Comencem per fixar la notació. Si $A$ és una matriu de $m$ files, anomenarem $F_1$, $F_2$, ..., $F_m$ a les seves files, enteses com a llistes de nombres. Les files es poden sumar entre si i multiplicar per nombres, exactament igual que les matrius fila que són:
+Comencem per fixar la notació. Si $A$ és una matriu de $m$ files, anomenarem $F_1$, $F_2$, ..., $F_m$ les seves files, enteses com a llistes de nombres. Les files es poden sumar entre si i multiplicar per nombres, exactament igual que les matrius fila que són:
 
 $$
 F_1 = \begin{pmatrix} 1 & 2 & 3 \end{pmatrix},
@@ -57,7 +57,7 @@ $$
 ::: {.callout-note}
 ## Definició: combinació lineal de files
 
-Donades les files $F_{j_1}, F_{j_2}, \dots, F_{j_m}$ d'una matriu, s'anomena **combinació lineal** d'elles a qualsevol fila de la forma
+Donades les files $F_{j_1}, F_{j_2}, \dots, F_{j_m}$ d'una matriu, s'anomena **combinació lineal** d'elles qualsevol fila de la forma
 
 $$
 k_1F_{j_1} + k_2F_{j_2} + \cdots + k_mF_{j_m}
@@ -74,7 +74,7 @@ $$
 Les files d'un conjunt són **linealment independents** quan **cap** d'elles depèn linealment de les altres del conjunt: no hi ha cap elecció de coeficients que permeti obtenir-ne una a partir de les altres. (Una sola fila és independent si no és la fila nul·la.)
 :::
 
-Convé llegir la definició amb calma, perquè tanca dues coses diferents. «Ser combinació lineal» és una **construcció**: agafen files, les multipliques per números i les sumes. «Dependre linealment» és una **propietat**: una fila concreta resulta ser el resultat d'aquesta construcció feta amb les altres.
+Convé llegir la definició amb calma, perquè tanca dues coses diferents. «Ser combinació lineal» és una **construcció**: agafes files, les multipliques per nombres i les sumes. «Dependre linealment» és una **propietat**: una fila concreta resulta ser el resultat d'aquesta construcció feta amb les altres.
 
 ::: {.callout-note}
 ## La mateixa definició val per a columnes
@@ -100,7 +100,7 @@ Abans de muntar cap sistema, convé tenir l'ull entrenat. Hi ha situacions en le
 1. **Una fila de zeros.** La fila nul·la és sempre combinació lineal de les altres: només cal prendre tots els coeficients iguals a zero. Una fila nul·la mai aporta informació.
 2. **Dues files iguals.** Si $F_2 = F_1$, llavors $F_2 = 1\cdot F_1$: dependència amb coeficient $1$.
 3. **Dues files proporcionals.** Si els elements d'una fila són tots el mateix múltiple dels d'una altra, $F_i = kF_j$, hi ha dependència. És el cas més freqüent en els exercicis.
-4. **Una fila que és suma o resta d'altres dos.** $F_3 = F_1 + F_2$ o $F_3 = F_1 - F_2$ són combinacions lineals amb coeficients $1$ i $\pm 1$.
+4. **Una fila que és suma o resta d'altres dues.** $F_3 = F_1 + F_2$ o $F_3 = F_1 - F_2$ són combinacions lineals amb coeficients $1$ i $\pm 1$.
 
 Si no veus cap d'aquestes quatre coses, no significa que les files siguin independents: significa que cal investigar amb el mètode general.
 :::
@@ -123,22 +123,22 @@ $$
 
 per tant $F_3 = 2F_2 - F_1$ i també depèn.
 
-**Les dues primeres files.** Són independents entre si? Perquè $F_1$ depengués de $F_2$ hauria d'existir un número $\alpha$ amb
+**Les dues primeres files.** Són independents entre si? Perquè $F_1$ depengués de $F_2$ hauria d'existir un nombre $\alpha$ amb
 
 $$
 \begin{pmatrix} 1 & 2 \end{pmatrix} = \alpha\begin{pmatrix} 3 & 4 \end{pmatrix} = \begin{pmatrix} 3\alpha & 4\alpha \end{pmatrix}
 $$
 
-De la primera coordenada sortiria $\alpha = \tfrac13$ i de la segona $\alpha = \tfrac12$. Com que $\tfrac13 \neq \tfrac12$, **no existeix tal $\alpha$**: les dues primeres files són linealment independents.
+De la primera coordenada sortiria $\alpha = \tfrac13$ i de la segona $\alpha = \tfrac12$. Com que $\tfrac13 \neq \tfrac12$, **no existeix cap $\alpha$ així**: les dues primeres files són linealment independents.
 
-**Conclusió.** En aquesta matriu hi ha **dues** files linealment independents, per exemple $F_1$ i $F_2$, i altres dos que en depenen.
+**Conclusió.** En aquesta matriu hi ha **dues** files linealment independents, per exemple $F_1$ i $F_2$, i altres dues que en depenen.
 
 ::: {.callout-important}
 ## La dependència és una relació mútua, no una jerarquia
 
 És temptador dir «$F_4$ depèn de $F_1$» com si $F_1$ fos la fila important i $F_4$ la subordinada. Però de $F_4 = -2F_1$ es dedueix igualment $F_1 = -\tfrac12 F_4$. La dependència és una relació **entre** les files, no una propietat d'una d'elles.
 
-El mateix passa amb relacions més llargues. De $F_3 = 2F_2 - F_1$ s'obté, despullant:
+El mateix passa amb relacions més llargues. De $F_3 = 2F_2 - F_1$ s'obté, aïllant:
 
 $$
 F_1 = 2F_2 - F_3,
@@ -159,9 +159,9 @@ $$
 
 Aquí $F_2 = 2F_1$ i $F_3 = 3F_1$. També es pot escriure $F_3 = F_1 + F_2$, que és una altra combinació lineal vàlida de les mateixes files. Sigui quina sigui la que triïs, la conclusió és la mateixa: hi ha **una sola** fila linealment independent, i les altres dues depenen d'ella.
 
-Compara aquest resultat amb la sensació inicial de «nou números, molta informació». La matriu només conté, en realitat, la informació de tres nombres.
+Compara aquest resultat amb la sensació inicial de «nou nombres, molta informació». La matriu només conté, en realitat, la informació de tres nombres.
 
-### Exemple resolt 3: files esglaonades sempre són independents
+### Exemple resolt 3: les files esglaonades sempre són independents
 
 Analitza les files de
 
@@ -182,7 +182,7 @@ Aquest raonament és important perquè justifica tot el mètode de Gauss de l'ap
 ::: {.callout-important}
 ## Per què això és tan útil
 
-En una matriu **esglaonada** —és a dir, amb zeros per sota de la diagonal i on cada fila comença amb més zeros que l'anterior— totes les files no nul·les són automàticament independents, per l'argument que acaben de llegir: cada fila té un primer element no nul en una posició on totes les de baix tenen zeros, i aquest element no pot fabricar-se combinant les altres.
+En una matriu **esglaonada** —és a dir, amb zeros per sota de la diagonal i on cada fila comença amb més zeros que l'anterior— totes les files no nul·les són automàticament independents, per l'argument que acabes de llegir: cada fila té un primer element no nul en una posició on totes les de baix tenen zeros, i aquest element no pot fabricar-se combinant les altres.
 
 D'aquí surt l'estratègia de l'apartat 1.13: en lloc d'investigar dependències a mà, es transforma la matriu en una esglaonada mitjançant operacions que no alteren la dependència, i llavors basta **comptar les files que no s'han anul·lat**. Tot el mètode de Gauss aplicat al rang es recolza en la demostració anterior.
 :::
@@ -196,9 +196,9 @@ Quan cap dependència és visible, cal treballar. El procediment consisteix a **
 
 Per a esbrinar si $F_1$ depèn de $F_2$ i $F_3$:
 
-**Pas 1.** Plantejar $F_1 = k_1F_2 + k_2F_3$ i igualar element a element. Cada columna produeix una equació.
+**Pas 1.** Planteja $F_1 = k_1F_2 + k_2F_3$ i iguala element a element. Cada columna produeix una equació.
 
-**Pas 2.** Prendre tantes equacions com incògnites (aquí, dues columnes) i resoldre el sistema per a trobar $k_1$ i $k_2$.
+**Pas 2.** Pren tantes equacions com incògnites (aquí, dues columnes) i resol el sistema per trobar $k_1$ i $k_2$.
 
 **Pas 3. Comprova** els valors obtinguts en **totes** les equacions restants.
 
@@ -214,9 +214,9 @@ $$
 A = \begin{pmatrix} 2 & 0 & 3 & -4 \\ 3 & -5 & 2 & 3 \\ 8 & -10 & 7 & 2 \end{pmatrix}
 $$
 
-**Descartar el fàcil.** Cap fila és nul·la i cap és múltiple d'una altra: els quocients entre elements corresponents no són constants. Cal anar al mètode general.
+**Descartem els casos fàcils.** Cap fila no és nul·la i cap és múltiple d'una altra: els quocients entre elements corresponents no són constants. Cal anar al mètode general.
 
-**Pas 1. Plantejar.** Suposem $F_1 = k_1F_2 + k_2F_3$ i comparem columna a columna:
+**Pas 1. Plantegem.** Suposem $F_1 = k_1F_2 + k_2F_3$ i comparem columna a columna:
 
 $$
 \begin{array}{ll}
@@ -227,7 +227,7 @@ $$
 \end{array}
 $$
 
-**Pas 2. Resoldre amb les dues primeres.** De la segona equació, $-5k_1 = 10k_2$, és a dir, $k_1 = -2k_2$. Substituint en la primera:
+**Pas 2. Resolem amb les dues primeres.** De la segona equació, $-5k_1 = 10k_2$, és a dir, $k_1 = -2k_2$. Substituint en la primera:
 
 $$
 2 = 3(-2k_2) + 8k_2 = -6k_2 + 8k_2 = 2k_2 \;\Rightarrow\; k_2 = 1
@@ -235,7 +235,7 @@ $$
 
 i per tant $k_1 = -2$.
 
-**Pas 3. Comprova en les columnes que sobren.**
+**Pas 3. Comprovem a les columnes que sobren.**
 
 $$
 \text{columna 3:}\quad 2\cdot(-2) + 7\cdot 1 = -4 + 7 = 3 \;\checkmark
@@ -285,7 +285,7 @@ $$
 ::: {.callout-caution}
 ## El pas que no es pot saltar
 
-Fixa't en el que ha passat en l'exemple 5: els coeficients $k_1 = 1$ i $k_2 = 1$ funcionaven a **tres** de les quatre columnes. Si t'haguessin parat en veure que quadren les tres primeres, haurien afirmat una dependència falsa i l'exercici sencer estaria malament.
+Fixa't en el que ha passat en l'exemple 5: els coeficients $k_1 = 1$ i $k_2 = 1$ funcionaven a **tres** de les quatre columnes. Si t'haguessis aturat en veure que quadren les tres primeres, hauries afirmat una dependència falsa i l'exercici sencer estaria malament.
 
 La regla és categòrica: els coeficients s'**obtenen** amb algunes equacions, però es **verifiquen en totes les altres**, sense excepció. Basta que una falli perquè no hi hagi dependència.
 
@@ -312,7 +312,7 @@ $$
 k_1F_1 + k_2F_2 + \cdots + k_mF_m = 0
 $$
 
-és prenent $k_1 = k_2 = \cdots = k_m = 0$. Si existeix alguna elecció de coeficients **no tots nuls** que anul·leu la combinació, les files són **dependents**.
+és prenent $k_1 = k_2 = \cdots = k_m = 0$. Si existeix alguna elecció de coeficients **no tots nuls** que anul·li la combinació, les files són **dependents**.
 
 **Per què és equivalent?** Suposa que hi ha una combinació nul·la amb algun coeficient diferent de zero, per exemple $k_1\neq 0$. Llavors es pot aïllar:
 
@@ -347,7 +347,7 @@ Escriure la relació en aquesta forma és la manera més neta de presentar el re
 
 ### Applet · Files dependents i independents {.unnumbered}
 
-Introdueix una matriu completa i deixa que l'applet classifiqui les seves files: veuràs quins formen un conjunt independent, quins es poden escriure en funció d'unes altres i amb quins coeficients exactes, amb la relació de dependència escrita en forma d'igualtat perquè puguis comprovar-la a mà.
+Introdueix una matriu completa i deixa que l'applet classifiqui les seves files: veuràs quines formen un conjunt independent, quines es poden escriure en funció d'altres i amb quins coeficients exactes, amb la relació de dependència escrita en forma d'igualtat perquè puguis comprovar-la a mà.
 
 ::: {#panel-dependencia .applet-panel data-applet-mtx="dependencia"}
 :::
@@ -360,7 +360,7 @@ Introdueix una matriu completa i deixa que l'applet classifiqui les seves files:
 Recapitulem el que hem vist en els exemples:
 
 - A $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{pmatrix}$ hi ha **una** fila independent.
-- A $\begin{pmatrix} 2 & 0 & 3 & -4 \\ 3 & -5 & 2 & 3 \\ 8 & -10 & 7 & 2 \end{pmatrix}$ hi ha **dos**.
+- A $\begin{pmatrix} 2 & 0 & 3 & -4 \\ 3 & -5 & 2 & 3 \\ 8 & -10 & 7 & 2 \end{pmatrix}$ hi ha **dues**.
 - A $\begin{pmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}$ hi ha **tres**.
 
 En cada cas, l'**elecció concreta** de les files independents admetia diverses respostes, però el seu **nombre** era sempre el mateix. Aquest nombre és una característica de la matriu, no de la manera de mirar-la, i mereix un nom propi: és el **rang**.
@@ -384,12 +384,12 @@ Amb ell es respon de cop a la pregunta del principi: quanta informació no repet
 
 En les proves d'accés, els enunciats d'aquest bloc solen tenir la forma «estudia la dependència lineal de les files» o «indica quantes files independents té». En ambdós casos s'espera:
 
-1. Que descartin explícitament els casos immediats (fila nul·la, files proporcionals).
+1. Que descartis explícitament els casos immediats (fila nul·la, files proporcionals).
 2. Que plantegis la combinació amb coeficients i mostris **com** els obtens.
 3. Que facis la **comprovació** a les columnes restants, escrita.
-4. Que concloguin amb una frase clara: «hi ha dues files independents, per exemple $F_2$ i $F_3$, i es compleix $F_1 = -2F_2 + F_3$».
+4. Que concloguis amb una frase clara: «hi ha dues files independents, per exemple $F_2$ i $F_3$, i es compleix $F_1 = -2F_2 + F_3$».
 
-Els tres primers punts són el raonament; el quart és la resposta. Falta qualsevol d'ells costa puntuació encara que el nombre final sigui correcte.
+Els tres primers punts són el raonament; el quart és la resposta. Si en falta qualsevol, es perd puntuació encara que el nombre final sigui correcte.
 :::
 
 ## Resum de l'apartat
@@ -402,7 +402,7 @@ Els tres primers punts són el raonament; el quart és la resposta. Falta qualse
 - **Mètode general**: plantejar $F_i = k_1F_j + k_2F_l$, obtenir els coeficients amb algunes columnes i **comprovar-los en totes les altres**. Si falla una sola comprovació, no hi ha dependència.
 - La dependència és una relació **mútua**: de $F_3 = 2F_2 - F_1$ es dedueix $F_1 = 2F_2 - F_3$.
 - Formulació equivalent: les files són independents quan l'única combinació lineal seva que dona la fila nul·la és la de **tots els coeficients zero**.
-- L'elecció de les files independents no és única, però **el seu número sí que ho és**: aquest nombre és el **rang**, que es defineix en l'apartat següent.
+- L'elecció de les files independents no és única, però **el seu nombre sí que ho és**: aquest nombre és el **rang**, que es defineix en l'apartat següent.
 
 ## Exercicis proposats
 
@@ -481,7 +481,7 @@ $$
 0\cdot F_1 + \cdots + 1\cdot F_i + \cdots + 0\cdot F_m = 0
 $$
 
-una combinació lineal que dona la fila nul·la **sense que tots els coeficients siguin zero**. Segons la formulació equivalent, les files són dependents. (Dic d'una altra manera: la fila nul·la és sempre combinació lineal de les altres, amb tots els coeficients iguals a zero.)
+una combinació lineal que dona la fila nul·la **sense que tots els coeficients siguin zero**. Segons la formulació equivalent, les files són dependents. (Dit d'una altra manera: la fila nul·la és sempre combinació lineal de les altres, amb tots els coeficients iguals a zero.)
 
 **6.** Cal resoldre $\begin{pmatrix} x & y \end{pmatrix} = k_1\begin{pmatrix} 1 & 2 \end{pmatrix} + k_2\begin{pmatrix} 3 & 4 \end{pmatrix}$, és a dir, el sistema
 
@@ -506,7 +506,7 @@ Sempre hi ha solució, així que **qualsevol** fila de dos elements és combinac
 
 **7.** No. Per l'exercici anterior, dues files independents de longitud $2$ ja generen **totes** les files de dos elements. Qualsevol fila addicional serà per força combinació lineal d'elles. Amb files de $2$ elements no hi pot haver més de $2$ independents, per moltes files que tingui la matriu. Aquesta observació és la que donarà lloc a la fita $\operatorname{rg}(A)\le \min(m,n)$ de l'apartat següent.
 
-**8.** **Columnes**: $C_2 = 2C_1$, per tant depenen; i $C_3$ no és múltiple de $C_1$, així que $C_1$ i $C_3$ són independents. Hi ha **dos** columnes independents.
+**8.** **Columnes**: $C_2 = 2C_1$, per tant depenen; i $C_3$ no és múltiple de $C_1$, així que $C_1$ i $C_3$ són independents. Hi ha **dues** columnes independents.
 
 **Files**: $F_2 - F_1 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$ i $F_3 - F_2 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$, d'on $F_3 = 2F_2 - F_1$. Com que $F_1$ i $F_2$ no són proporcionals, hi ha **dues** files independents.
 

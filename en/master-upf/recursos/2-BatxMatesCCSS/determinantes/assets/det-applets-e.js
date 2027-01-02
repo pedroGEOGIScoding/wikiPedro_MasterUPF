@@ -211,7 +211,7 @@
   var EJ_MAT = 'Write the matrix by rows, with elements separated by spaces and rows ' +
     'separated by “;” or by a line break. Copyable example: <code>1 2 3 4; 2 4 6 8; 1 0 1 0</code>. ' +
     'Integers (<code>-2</code>), decimals (<code>0.5</code>) and fractions (<code>1/2</code>) are accepted.';
-  var EJ_IDX = 'Rows and columns are numbered <b>from 1</b>: to take the first and third ' +
+  var EJ_IDX = 'Rows and columns are numbered <b>from 1</b>: to take the first and third, write ' +
     '<code>1 3</code>.';
   var EJ_PAR = 'A matrix <b>with a parameter</b> is written the same way, using the letter <code>k</code> in the ' +
     'entries that contain it. Copyable example: <code>1 1 1; 1 k 1; 1 1 k</code>. Also valid are ' +
@@ -579,14 +579,14 @@
       zonas.push((a + c) / 2);
     }
     zonas.forEach(function (x) {
-      b += S.txt(x, y + 62, 'rg = ' + generico, { size: 21, weight: 'bold', fill: COL.verde });
+      b += S.txt(x, y + 62, 'rank = ' + generico, { size: 21, weight: 'bold', fill: COL.verde });
     });
     for (i = 0; i < n; i++) {
       b += S.line(pos[i], y - 40, pos[i], y + 22, COL.rojo, 2.6, '6 5');
       b += S.circle(pos[i], y, 11, COL.rojo, '#ffffff', 3);
       b += S.txt(pos[i], y - 56, letra + ' = ' + nTxt(criticos[i].valor),
         { size: 21, weight: 'bold', fill: COL.rojo });
-      b += S.txt(pos[i], y - 96, 'rg = ' + criticos[i].rango,
+      b += S.txt(pos[i], y - 96, 'rank = ' + criticos[i].rango,
         { size: 21, weight: 'bold', fill: COL.rojo });
     }
     if (!n) {
@@ -602,7 +602,7 @@
         xk = zonas[z];
       }
       b += S.poly([[xk, y + 104], [xk - 15, y + 134], [xk + 15, y + 134]], COL.morado, COL.morado, 1);
-      b += S.txt(xk, y + 166, letra + ' actual = ' + nTxt(kv),
+      b += S.txt(xk, y + 166, 'current ' + letra + ' = ' + nTxt(kv),
         { size: 21, weight: 'bold', fill: COL.morado });
     }
     var H = S.altoDibujado(b) + 24;
@@ -983,7 +983,7 @@
           'determinants examined by the method of bordered minors, at most: <b>' + costeOrl + '</b>',
           'a non-zero minor of order h only forces us to look at <b>(m − h)·(n − h)</b> bordered minors'
         ]);
-        h1 += parrafo('In addition, the method <b>certifies</b> the result: if all the bordered minors of a non- ' +
+        h1 += parrafo('In addition, the method <b>certifies</b> the result: if all the bordered minors of a non-' +
           'zero minor of order ' + K('h') + ' are zero, it is already proven that there is no minor of order ' +
           K('h+1') + ' that is non-zero, without having to calculate them.');
         return h1;
@@ -1000,7 +1000,7 @@
       K('\\min(m, n)') + ', and going down until you find a non-zero minor: that order is the rank, ' +
       'and that minor is the <b>witness minor</b>. ' + EJ_MAT + ' The applet shows the minors it tests, ' +
       'why it stops, and checks the two basic properties: ' +
-      K('\\operatorname{rg}(A) \\le \\min(m, n)') + ' and ' + K('\\operatorname{rg}(A) = \\operatorname{rg}(A^t)') + '.',
+      K('\\operatorname{rank}(A) \\le \\min(m, n)') + ' and ' + K('\\operatorname{rank}(A) = \\operatorname{rank}(A^t)') + '.',
       [
         {
           id: 'A', label: 'Matrix (one row per line)', type: 'textarea', rows: 4,
@@ -1075,9 +1075,9 @@
           h1 += aviso('There is <b>no</b> non-zero minor, not even of order 1: all the ' +
             'elements are 0. The matrix is the zero matrix and its rank is <b>0</b>. It is the only case in which ' +
             'the rank is 0.');
-          h1 += S.resultado(K('\\operatorname{rg}(A) = 0'), 'zero matrix');
+          h1 += S.resultado(K('\\operatorname{rank}(A) = 0'), 'zero matrix');
         } else {
-          h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'order of the largest non-zero minor');
+          h1 += S.resultado(K('\\operatorname{rank}(A) = ' + rg), 'order of the largest non-zero minor');
           h1 += caja('Witness minor (' + (rg === 1 ? 'row ' : 'rows ') + D.testigo.filas1.join(', ') + (rg === 1 ? ', column ' : ', columns ') +
             D.testigo.cols1.join(', ') + ')',
             cap().detTex(D.testigo.mat) + ' = ' + FT(D.testigo.valor) + ' \\ne 0');
@@ -1088,7 +1088,7 @@
             notas: A.a.map(function (_, i) {
               return D.testigo.filas.indexOf(i) >= 0 ? 'row of the witness minor' : '';
             }),
-            pie: ['rg(A) = ' + rg + '   ·   min(m, n) = ' + mx],
+            pie: ['rank(A) = ' + rg + '   ·   min(m, n) = ' + mx],
             label: 'Highlighted witness minor of the rank',
             cap: 'It is enough to have <b>one</b> non-zero minor of order ' + rg + ' to be sure that the rank is at ' +
               'least ' + rg + '; and since all those of higher order are zero, the rank is exactly ' + rg + '.'
@@ -1096,25 +1096,25 @@
         }
 
         h1 += titulo('The two properties that you should always keep in mind');
-        h1 += caja('Rank bound', '\\operatorname{rg}(A) \\le \\min(m, n) = \\min(' + A.f + ', ' + A.c +
+        h1 += caja('Rank bound', '\\operatorname{rank}(A) \\le \\min(m, n) = \\min(' + A.f + ', ' + A.c +
           ') = ' + mx);
-        h1 += parrafo('Here ' + K('\\operatorname{rg}(A) = ' + rg) + ' and ' + K(rg + ' \\le ' + mx) +
+        h1 += parrafo('Here ' + K('\\operatorname{rank}(A) = ' + rg) + ' and ' + K(rg + ' \\le ' + mx) +
           ': the bound holds' + (rg === mx ? ' equal, so the rank is <b>maximum</b>.'
             : ', and moreover the inequality is <b>strict</b>, a sign that some line depends on the others.'));
         h1 += bien('Check with the other method: Gaussian elimination gives ' +
-          K('\\operatorname{rg}(A) = ' + rgGauss) + ', the same number.');
+          K('\\operatorname{rank}(A) = ' + rgGauss) + ', the same number.');
         if (v.trans) {
           var At = cap().matTrans(A);
           var Dt = rangoPorDefinicion(At, 1);
           h1 += caja('Transpose, of size ' + cap().dimTxt(At), cap().matTex(At));
           h1 += S.kvs([
-            'rg(A) = <b>' + rg + '</b>',
-            'rg(Aᵗ) = <b>' + Dt.rango + '</b>',
+            'rank(A) = <b>' + rg + '</b>',
+            'rank(Aᵗ) = <b>' + Dt.rango + '</b>',
             Dt.rango === rg ? 'they agree, as they had to' : 'do not match'
           ]);
           h1 += parrafo('When you transpose, each minor of ' + K('A') + ' becomes a minor of ' +
             K('A^t') + ' with rows and columns swapping roles, and the determinant does not change ' +
-            'because ' + K('|M^t| = |M|') + '. That is why ' + K('\\operatorname{rg}(A) = \\operatorname{rg}(A^t)') +
+            'because ' + K('|M^t| = |M|') + '. That is why ' + K('\\operatorname{rank}(A) = \\operatorname{rank}(A^t)') +
             ': it makes no difference whether you work with rows or columns.');
         }
         h1 += figBarras([
@@ -1124,10 +1124,10 @@
           { etq: 'rank', valor: rg, col: rg === mx ? COL.verde : COL.rojo, extra: rg === mx ? 'maximum' : 'not maximum' }
         ], {
           titulo: 'The rank against its bound',
-          sub: 'rg(A) ≤ min(m, n)',
+          sub: 'rank(A) ≤ min(m, n)',
           pie: ['The rank can never exceed the number of rows or columns.'],
           label: 'Rank compared to the number of rows and columns',
-          cap: 'When the rank is equal to min(m, n) the matrix is said to have <b>maximum rank</b>.'
+          cap: 'When the rank is equal to min(m, n) the matrix is said to have <b>full rank</b> (maximum rank).'
         });
         return h1;
       }));
@@ -1139,7 +1139,7 @@
   R.rangoVsGauss = function (node) {
     var st = { hechas: 0, iguales: 0, fallos: [], semilla: 20260911, ultima: null };
     return S.shell(node, 'The two routes to the rank agree',
-      'The rank can be calculated in two ways: <b>reducing to echelon form by Gauss</b> and counting the non- ' +
+      'The rank can be calculated in two ways: <b>reducing to echelon form by Gauss</b> and counting the non-' +
       'zero rows, or looking for the <b>non-zero minor of highest order</b>. Both routes always lead to the same ' +
       'number. ' + EJ_MAT + ' On the left you will see the row reduction with its steps and on the right the ' +
       'witness minor. With the button <b>“Check a thousand random matrices”</b> the applet generates a thousand matrices of ' +
@@ -1243,9 +1243,9 @@
         ]);
         if (G.rango === RM.rango) {
           h1 += bien('Both routes give <b>' + G.rango + '</b>. It is no coincidence: row reduction does not change the ' +
-            'rank, and the number of non-zero rows of an echelon matrix is exactly the order of the largest non- ' +
+            'rank, and the number of non-zero rows of an echelon matrix is exactly the order of the largest non-' +
             'zero minor it has (the one formed by the pivot columns).');
-          h1 += S.resultado(K('\\operatorname{rg}(A) = ' + G.rango), 'by both methods');
+          h1 += S.resultado(K('\\operatorname{rank}(A) = ' + G.rango), 'by both methods');
         } else {
           h1 += mal('The two routes give different numbers (' + G.rango + ' and ' + RM.rango +
             '). That cannot happen: if you see it, tell your teacher and show the matrix you typed.');
@@ -1259,7 +1259,7 @@
             notas: A.a.map(function (_, i) {
               return G.filasNulas.some(function (k) { return G.orden[k] === i; }) ? 'becomes zero after row reduction' : 'survives row reduction';
             }),
-            pie: ['The two methods agree: rg(A) = ' + G.rango],
+            pie: ['The two methods agree: rank(A) = ' + G.rango],
             label: 'Witness minor of the rank and rows that survive the reduction',
             cap: 'The number of rows that do not become zero after row reduction equals the order of the witness minor. Which one becomes zero depends on the operations (row swaps included); what does not change is how many survive.'
           });
@@ -1307,7 +1307,7 @@
       'The method of bordered minors calculates the rank without looking at all the minors. The chain is always the ' +
       'same: <b>find a non-zero element</b> (a minor of order 1), <b>border it</b> with one more row and ' +
       'one more column, and then decide: if any bordered minor is non-zero, go up an order ' +
-      'with it; and if <b>all</b> the bordered minors are zero, the rank is the order of the minor we already had and ' +
+      'with it; and if <b>all</b> the bordered minors are zero, the rank is the order of the minor we already had, and we ' +
       'stop. ' + EJ_MAT + ' Use the <b>“Next step”</b> button to move forward one step at a time.',
       [
         {
@@ -1400,7 +1400,7 @@
         }
 
         if (vis === n) {
-          h1 += S.resultado(K('\\operatorname{rg}(A) = ' + RM.rango), 'by the method of bordered minors');
+          h1 += S.resultado(K('\\operatorname{rank}(A) = ' + RM.rango), 'by the method of bordered minors');
           if (RM.menorTestigo) {
             h1 += caja('Witness minor, of order ' + RM.menorTestigo.orden,
               cap().detTex(RM.menorTestigo.mat) + ' = ' + FT(RM.menorTestigo.valor) + ' \\ne 0');
@@ -1411,7 +1411,7 @@
             h1 += aviso('There is no non-zero element, so the matrix is zero and its rank is 0.');
           }
           h1 += parrafo('Check by the other route: Gaussian elimination gives ' +
-            K('\\operatorname{rg}(A) = ' + cap().rango(A)) + '. The two methods always agree.');
+            K('\\operatorname{rank}(A) = ' + cap().rango(A)) + '. The two methods always agree.');
         }
         return h1;
       }));
@@ -1499,7 +1499,7 @@
             'proves nothing. Choose other rows and columns and look again.');
         } else {
           h1 += bien('The starting minor is non-zero, so ' +
-            K('\\operatorname{rg}(A) \\ge ' + h) + '. The question now is whether we can go up to ' + (h + 1) + '.');
+            K('\\operatorname{rank}(A) \\ge ' + h) + '. The question now is whether we can go up to ' + (h + 1) + '.');
         }
         h1 += S.kvs([
           'starting order: <b>' + h + '</b>',
@@ -1520,7 +1520,7 @@
         h1 += (el.nulo
           ? aviso(L.length === 1 ? 'This bordered minor <b>equals 0</b> and it is the only one: with this starting minor we cannot go up an order.' : 'This bordered minor <b>equals 0</b>: on its own it does not let us go up an order. We have to look at the others.')
           : bien('This bordered minor is <b>non-zero</b>: we can already state that ' +
-            K('\\operatorname{rg}(A) \\ge ' + el.orden) + ', and the method continues with it as the new minor of ' +
+            K('\\operatorname{rank}(A) \\ge ' + el.orden) + ', and the method continues with it as the new minor of ' +
             'partida.'));
         h1 += figMat(A, {
           titulo: 'Add a row and a column',
@@ -1569,10 +1569,10 @@
         if (cero(val)) {
           h1 += parrafo(nulos === L.length
             ? 'Since the starting minor is 0, ' + (L.length === 1 ? 'its bordered minor being zero' : 'its bordered minors being zero') + ' <b>proves nothing</b>: we must start from a non-zero minor.'
-            : 'With a zero starting minor the bordered-minors theorem cannot be applied, although a non-zero bordered minor does prove that ' + K('\\operatorname{rg}(A) \\ge ' + (h + 1)) + '.');
+            : 'With a zero starting minor the bordered-minors theorem cannot be applied, although a non-zero bordered minor does prove that ' + K('\\operatorname{rank}(A) \\ge ' + (h + 1)) + '.');
         } else if (nulos === L.length) {
           h1 += parrafo((L.length === 1 ? 'The only bordered minor is 0' : '<b>All</b> the bordered minors are 0') + '. Since the starting minor is non-zero, the method of bordered minors ends here: ' +
-            K('\\operatorname{rg}(A) = ' + h) + '. There is no need to calculate any other minor of order ' + (h + 1) + ', nor of any higher order.');
+            K('\\operatorname{rank}(A) = ' + h) + '. There is no need to calculate any other minor of order ' + (h + 1) + ', nor of any higher order.');
         } else {
           var total = cap().cuentaMenores(A.f, A.c, h + 1);
           h1 += parrafo('There ' + (L.length - nulos === 1 ? 'is' : 'are') + ' <b>' + (L.length - nulos) + '</b> non-zero ' + (L.length - nulos === 1 ? 'bordered minor' : 'bordered minors') +
@@ -1622,7 +1622,7 @@
     }
     genera('3x4');
 
-    return S.shell(node, 'Self-marking rank challenge',
+    var api = S.shell(node, 'Self-marking rank challenge',
       'The applet proposes a matrix and you write its <b>rank</b>. Press <b>“Check”</b> and it is marked ' +
       'instantly: if you get it wrong, the full reasoning by the method of bordered minors appears, step by step. ' +
       'The size of the matrix sets the difficulty. The score counter is kept between challenges. ' +
@@ -1639,7 +1639,7 @@
             { value: '4x5', label: '4×5 (hard)' }
           ], ancho: '11rem'
         },
-        { id: 'resp', label: 'My answer: rg(A) =', type: 'number', min: 0, max: 5, value: '', ancho: '9rem' },
+        { id: 'resp', label: 'My answer: rank(A) =', type: 'number', min: 0, max: 5, value: '', ancho: '9rem' },
         {
           id: 'corrige', label: 'Check', type: 'button',
           click: function (ctl) {
@@ -1665,7 +1665,7 @@
           }
         },
         {
-          id: 'ver', label: 'See the solution', type: 'button',
+          id: 'ver', label: 'Show the solution', type: 'button',
           click: function () { st.verSol = true; }
         },
         {
@@ -1684,8 +1684,8 @@
 
         var h1 = titulo('Challenge: what is the rank of this matrix?');
         h1 += caja('Challenge matrix, of size ' + cap().dimTxt(A), cap().matTex(A));
-        h1 += parrafo('Type the rank in the box <b>“My answer”</b> and press <b>“Check”</b>. ' +
-          'Remember the bound: ' + K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
+        h1 += parrafo('Type the rank in the box <b>“My answer”</b> and press <b>“Check”</b> (or Enter). ' +
+          'Remember the bound: ' + K('\\operatorname{rank}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
             Math.min(A.f, A.c)) + ', so the answer is between 0 and ' + Math.min(A.f, A.c) + '.');
         h1 += S.kvs([
           'size: <b>' + cap().dimTxt(A) + '</b>',
@@ -1710,7 +1710,7 @@
         } else {
           h1 += pista('Start with a non-zero element and keep bordering: it is faster than calculating ' +
             'minors at random. And if the matrix has a row that is a combination of the others, the rank ' +
-            'definitely goes down.');
+            'is certainly less than the number of rows.');
         }
 
         if (st.verSol) {
@@ -1725,7 +1725,7 @@
             h1 += S.paso(p.tipo === 'inicio' ? 'start' : String(q), cuerpo,
               p.tipo === 'todosNulos' ? 'detc-paso-dep' : '');
           });
-          h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'solution of the challenge');
+          h1 += S.resultado(K('\\operatorname{rank}(A) = ' + rg), 'solution of the challenge');
           if (RM.menorTestigo) {
             h1 += caja('Witness minor', cap().detTex(RM.menorTestigo.mat) + ' = ' +
               FT(RM.menorTestigo.valor) + ' \\ne 0');
@@ -1733,21 +1733,25 @@
               titulo: 'The witness minor of the challenge',
               sub: 'order ' + RM.menorTestigo.orden + '   ·   value = ' + nTxt(RM.menorTestigo.valor),
               filasSel: RM.menorTestigo.filas, colsSel: RM.menorTestigo.cols,
-              pie: ['rg(A) = ' + rg],
+              pie: ['rank(A) = ' + rg],
               label: 'Witness minor of the challenge',
               cap: 'A non-zero minor of that order with all its bordered minors zero completes the proof.'
             });
           } else {
             h1 += aviso('The challenge matrix is the zero matrix: its rank is 0.');
           }
-          h1 += parrafo('Check by Gauss: ' + K('\\operatorname{rg}(A) = ' + cap().rango(A)) +
+          h1 += parrafo('Check by Gauss: ' + K('\\operatorname{rank}(A) = ' + cap().rango(A)) +
             '. Press <b>“New challenge”</b> for another matrix; you can raise the difficulty by changing the size.');
         } else {
-          h1 += pista('When you want to give up, press <b>“See the solution”</b>: the full reasoning ' +
+          h1 += pista('When you want to give up, press <b>“Show the solution”</b>: the full reasoning ' +
             'with bordered minors will appear. Careful: that does not count as a correct answer.');
         }
         return h1;
       }));
+    api.ctl.resp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); api.ctl.corrige.click(); }
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -1830,7 +1834,7 @@
           } else if (!D.raices.length) {
             h1 += parrafo('The equation <b>has no real solutions</b>: the determinant is not zero ' +
               'for any value of ' + K(letra) + ', so the rank is always the maximum, ' +
-              K('\\operatorname{rg}(A) = ' + E.generico) + ', and there are no cases to discuss.');
+              K('\\operatorname{rank}(A) = ' + E.generico) + ', and there are no cases to discuss.');
           } else {
             h1 += S.tabla(['Solution of det(A) = 0', 'Multiplicity', 'Rank at that value'],
               D.raices.map(function (r) {
@@ -1861,7 +1865,7 @@
         h1 += S.tabla(['Case', 'Rank', 'Why'], E.tabla.map(function (t) {
           return { celdas: [K(t.condicion), K(String(t.rango)), t.explicacion] };
         }));
-        h1 += S.resultado(K('\\operatorname{rg}(A) = ' + E.generico),
+        h1 += S.resultado(K('\\operatorname{rank}(A) = ' + E.generico),
           'rank if ' + (E.criticos.length ? letra + ' is not one of the critical values' : 'for any ' + letra));
 
         h1 += figRecta(E.criticos, E.generico, letra, kv);
@@ -1872,7 +1876,7 @@
           (E.criticos.some(function (c) { return c.valor.irracional; }) ? ' Irrational critical values cannot be reached exactly with the slider: their rank is shown in the table above.' : ''));
         h1 += caja('Matrix for ' + letra + ' = ' + nTxt(kv), cap().matTex(Ak));
         if (MP.f === MP.c) h1 += caja('Determinant for ' + letra + ' = ' + nTxt(kv), '\\det(A) = ' + FT(cap().det(Ak)));
-        h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rank for ' + letra + ' = ' + nTxt(kv));
+        h1 += S.resultado(K('\\operatorname{rank}(A) = ' + rk), 'rank for ' + letra + ' = ' + nTxt(kv));
         var esCritico = E.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
           h1 += aviso('You are exactly at a <b>critical value</b>. For ' + K(letra + ' = ' + FT(kv)) +
@@ -2181,7 +2185,7 @@
           h1 += titulo('This is how the discussion is written in an exam');
           var red = '';
           red += '<p class="detc-txt"><b>1) Set-up.</b> The matrix has size ' + MP.f + '×' + MP.c +
-            ', so ' + K('\\operatorname{rg}(A) \\le \\min(' + MP.f + ', ' + MP.c + ') = ' + mx) +
+            ', so ' + K('\\operatorname{rank}(A) \\le \\min(' + MP.f + ', ' + MP.c + ') = ' + mx) +
             '. We first study a minor of order ' + mx + '.</p>';
           if (E.generico < mx) {
             red += '<p class="detc-txt"><b>2) Equation.</b> All the minors of order ' + mx + ' are zero for any ' +
@@ -2207,7 +2211,7 @@
           }
           red += '<p class="detc-txt"><b>3) General case.</b> If ' + K(E.condicionGeneral || letra + ' \\in \\mathbb{R}') +
             ', ' + (E.generico ? 'there is a non-zero minor of order ' + E.generico : 'all the entries are zero') + ', and therefore ' +
-            K('\\operatorname{rg}(A) = ' + E.generico) + '.</p>';
+            K('\\operatorname{rank}(A) = ' + E.generico) + '.</p>';
           if (E.criticos.length) {
             red += '<p class="detc-txt"><b>4) Special cases.</b></p>';
             E.criticos.forEach(function (c) {
@@ -2218,7 +2222,7 @@
           }
           red += '<p class="detc-txt"><b>Answer.</b></p>';
           red += S.tabla(['Case', 'Rank'], E.tabla.map(function (t) {
-            return [K(t.condicion), K('\\operatorname{rg}(A) = ' + t.rango)];
+            return [K(t.condicion), K('\\operatorname{rank}(A) = ' + t.rango)];
           }));
           h1 += '<div class="detc-caja dete-redaccion">' + red + '</div>';
           h1 += !E.criticos.length ? pista('Even if there are no cases to separate, writing “the rank is ' + E.generico +

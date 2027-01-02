@@ -5,7 +5,7 @@ filename: 07-sistemas-homogeneos
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "A system is homogeneous when all its independent terms are zero. It is always consistent, because the trivial solution fulfills it, and the only question is whether that is the only solution or there are infinite. It is determined by the rank versus the number of unknowns."
+description: "A system is homogeneous when all its constant terms are zero. It is always consistent, because the trivial solution satisfies it, and the only question is whether that is the only solution or there are infinitely many. The answer comes from comparing the rank with the number of unknowns."
 categories: [Systems of Equations, Homogeneous Systems, Trivial Solution, Rank, Infinite Solutions, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
@@ -33,95 +33,95 @@ a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= 0
 \end{aligned}\right.
 $$
 
-And it has a property that makes it special: **always** is consistent.
+And it has a property that makes it special: it is **always** consistent.
 
 ::: {.callout-important}
-## Why a homogeneous is never incompatible
+## Why a homogeneous system is never inconsistent
 
 Two reasons, and both are good.
 
-**The direct one.** Taking all unknowns equal to zero, each equation is met: $0 = 0$. That's the **trivial Solution**, and it's always there.
+**The direct reason.** If all the unknowns are zero, every equation holds: $0 = 0$. That is the **trivial solution**, and it is always there.
 
-**Rouche-Frobenius.** The matrices $A$ and $A^{*}$ differ only in a column of **zeros**, and a column of zeros does not provide rank. Therefore $\operatorname{rg}(A) = \operatorname{rg}(A^{*})$ **always**, and the theorem says that the system is consistent.
+**The Rouché–Frobenius reason.** The matrices $A$ and $A^{*}$ differ only in a column of **zeros**, and a column of zeros adds no rank. Therefore $\operatorname{rank}(A) = \operatorname{rank}(A^{*})$ **always**, and the theorem says that the system is consistent.
 
-The second reason is that it is convenient to know how to say in an exam, because it explains the phenomenon instead of just checking it.
+The second reason is the one worth giving in an exam, because it explains the phenomenon instead of just checking it.
 :::
 
 ## The only question left
 
-If a homogeneous is always consistent, the classification is reduced to two cases:
+Since a homogeneous system is always consistent, the classification comes down to two cases:
 
 | Rank versus unknowns | Type | Solutions |
 |---|---|---|
-| $\operatorname{rg}(A) = n$ | SCD | **only** the trivial one |
-| $\operatorname{rg}(A) < n$ | SCI | infinitude, in addition to the trivial |
+| $\operatorname{rank}(A) = n$ | SCD | **only** the trivial one |
+| $\operatorname{rank}(A) < n$ | SCI | infinitely many, besides the trivial one |
 
-And for square systems there is an immediate shortcut: just look if $|A| = 0$. If the determinant is not nullified, the rank is maximum and there is only the trivial.
+And for square systems there is an immediate shortcut: just check whether $|A| = 0$. If the determinant is not zero, the rank is maximal and there is only the trivial solution.
 
 ::: {.callout-note}
-## What is really asked in an exam
+## What an exam really asks for
 
-No one will congratulate you for finding the trivial solution: it is there by definition and in general **has no interest**.
+No one will congratulate you for finding the trivial solution: it is there by definition and in general **it is of no interest**.
 
-When an exercise asks to solve a homogeneous, it looks for the **parametric family** of nontrivial solutions. And if the system only has the trivial, what it expects is that you justify it with the rank or with the determinant.
+When an exercise asks you to solve a homogeneous system, it is after the **parametric family** of non-trivial solutions. And if the system only has the trivial solution, you are expected to justify it with the rank or with the determinant.
 :::
 
-## Solved Example of the Book
+## Solved example from the textbook
 
 $$
 \left\{\begin{aligned} 2x-3y+z &= 0 \\ -2x-2z &= 0 \\ -3y-z &= 0 \end{aligned}\right.
 $$
 
-**Step 1.** The rank of the coefficient matrix is calculated. Sale $\operatorname{rg}(A) = 2$.
+**Step 1.** We calculate the rank of the coefficient matrix. We get $\operatorname{rank}(A) = 2$.
 
-**Step 2.** It is compared with the number of unknowns: $2 < 3$, then the system is **consistent indeterminate**.
+**Step 2.** We compare it with the number of unknowns: $2 < 3$, so the system is **consistent and indeterminate**.
 
-**Step 3.** An equation is dispensed with, the one that remains, and an unknown is passed to the second member. With $z = \lambda$ we obtain:
+**Step 3.** We drop one equation, the redundant one, and move one unknown to the right-hand side. With $z = \lambda$ we obtain:
 
 $$
 x = -\lambda, \qquad y = -\tfrac{\lambda}{3}, \qquad z = \lambda
 $$
 
-that with $\lambda$.
+which, as $\lambda$ runs over the real numbers, gives all the solutions.
 
 ::: {.callout-tip}
 ## Check that the trivial is included
 
-Substitute $\lambda = 0$ into the previous solution: exit $x=y=z=0$, the trivial.
+Substitute $\lambda = 0$ into the solution above: you get $x=y=z=0$, the trivial one.
 
-That check is good control. In a homogeneous, the parametric solution **must** contain the trivial. If setting the parameter to zero does not get you out, there is a sign error somewhere.
+This is a good check. In a homogeneous system, the parametric solution **must** contain the trivial one. If setting the parameter to zero does not give it, there is a sign error somewhere.
 :::
 
 ### Applet · Homogeneous systems {.unnumbered}
 
 <div data-applet-sis="homogeneo"></div>
 
-## The Structure of Solutions
+## The structure of the solutions
 
-Homogeneous has a property that **no other system** possesses, and it is worth seeing.
+Homogeneous systems have a property that **no other system** has, and it is worth seeing.
 
-If $u$ and $v$ are two solutions of a homogeneous, then:
+If $u$ and $v$ are two solutions of a homogeneous system, then:
 
-- **$u + v$** it is also a solution.
-- **$k\cdot u$** it is also a solution for any number $k$.
+- **$u + v$** is also a solution.
+- **$k\cdot u$** is also a solution, for any number $k$.
 
 ::: {.callout-important}
-## And this fails in the non-homogeneous
+## And this fails for non-homogeneous systems
 
-Think about why. If $u$ and $v$ completion $Au = 0$ and $Av = 0$, then $A(u+v) = Au + Av = 0 + 0 = 0$. It works because the zeros add up and remain zero.
+Think about why. If $u$ and $v$ satisfy $Au = 0$ and $Av = 0$, then $A(u+v) = Au + Av = 0 + 0 = 0$. It works because zeros add up to zero.
 
-But if the system were $Au = B$ with $B \neq 0$, then $A(u+v) = B + B = 2B \neq B$: the sum **is not** solution.
+But if the system were $Au = B$ with $B \neq 0$, then $A(u+v) = B + B = 2B \neq B$: the sum **is not** a solution.
 
-That difference is what makes the solutions of a homogeneous form an ordered structure, generated by a few basic solutions, while those of any system do not.
+That difference is why the solutions of a homogeneous system form an organized structure, generated by a few basic solutions, while those of a general system do not.
 :::
 
 ### Applet · Solutions of a homogeneous {.unnumbered}
 
 <div data-applet-sis="homobase"></div>
 
-## Homogeneous with parameter
+## Homogeneous systems with a parameter
 
-It is a very frequent exercise, and has an advantage over the general case: **do not compare two ranks**, because they always coincide. It is enough to study the rank of $A$.
+It is a very common exercise, and it has an advantage over the general case: **there is no need to compare two ranks**, because they always coincide. It is enough to study the rank of $A$.
 
 ### Worked example
 
@@ -135,11 +135,11 @@ We compute the determinant as a function of $a$: it turns out that $|A| = a$. Se
 - If $a = 0$, the rank drops to 2 and there are **infinitely many** solutions: $x=\lambda$, $y=0$, $z=0$.
 
 ::: {.callout-tip}
-## The discussion of a homogeneous is shorter
+## Discussing a homogeneous system is shorter
 
-In any system you have to study the two ranks and compare. In a homogeneous, only one.
+In a general system you have to study both ranks and compare them. In a homogeneous system, only one.
 
-And the answer always has the same form: “for such a value of the parameter there are infinite solutions; for others, only the trivial”. If your answer says “incompatible” in any case, you have made a mistake, because that is impossible in a homogeneous.
+And the answer always has the same form: “for such a value of the parameter there are infinitely many solutions; for the others, only the trivial one”. If your answer says “inconsistent” in any case, you have made a mistake, because that is impossible in a homogeneous system.
 :::
 
 ## Proposed activities
@@ -158,26 +158,26 @@ $$
 \text{b) } \left\{\begin{aligned} 2x+3y+z &= 0 \\ -2x+y-3z &= 0 \\ 4x+2y+4z &= 0 \end{aligned}\right.
 $$
 
-**3.** It explains how the coefficients of a homogeneous system must be in order to have **single** the trivial solution.
+**3.** Explain what the coefficients of a homogeneous system must be like for it to have **only** the trivial solution.
 
-**4.** Write a homogeneous system of four equations that have: a) single solution, b) infinite solutions. Resolve each.
+**4.** Write a homogeneous system of four equations that has: a) a unique solution, b) infinitely many solutions. Solve each one.
 
-**5.** Discuss and resolve based on $m$:
+**5.** Discuss and solve in terms of $m$:
 
 $$
 \left\{\begin{aligned} mx+2z &= 0 \\ my-z &= 0 \\ x-y+z &= 0 \end{aligned}\right.
 $$
 
-**6.** A homogeneous system has three equations and four unknowns. Can you have only the trivial solution? Reason it without calculating anything.
+**6.** A homogeneous system has three equations and four unknowns. Can it have only the trivial solution? Explain without calculating anything.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
 **1.** $|A|=-3 \neq 0$: the rank is 3, equal to the number of unknowns, so the only solution is the **trivial** one: $x=y=z=0$.
 
-**2.** a) $|A|=7 \neq 0$: only the trivial solution. b) $|A|=0$ and $\operatorname{rg}(A)=2$: infinitely many solutions, $x=-5\lambda$, $y=2\lambda$, $z=4\lambda$.
+**2.** a) $|A|=7 \neq 0$: only the trivial solution. b) $|A|=0$ and $\operatorname{rank}(A)=2$: infinitely many solutions, $x=-5\lambda$, $y=2\lambda$, $z=4\lambda$.
 
-**3.** That they are **linearly independent**, i.e. that the rank of the coefficient matrix equals the number of unknowns. For a square system, it is equal to $|A| \neq 0$.
+**3.** The columns of the coefficient matrix must be **linearly independent**, that is, its rank must equal the number of unknowns. For a square system, this is equivalent to $|A| \neq 0$.
 
 **4.** a) For example $x=0$, $y=0$, $z=0$ and $x+y+z=0$: the rank is 3 and only the trivial solution exists. b) For example $x+y=0$, $y+z=0$, $x-z=0$ and $x+2y+z=0$: the rank is 2 and the solutions are $(\lambda,-\lambda,\lambda)$.
 
@@ -185,11 +185,11 @@ Notice this detail: with four equations you can have a unique solution **only if
 
 **5.** $|A| = m^2-3m = m(m-3)$. If $m \neq 0$ and $m \neq 3$: only the trivial solution. If $m=0$: $(\lambda,\lambda,0)$. If $m=3$: $(-2\lambda,\lambda,3\lambda)$. Check it in the applet above with $m=0$ and $m=3$.
 
-**6.** **He can't.** With four unknowns and only three equations, the rank is at most 3, always less than 4. Thus the system is necessarily consistent **indeterminate** and has infinite solutions.
+**6.** **It cannot.** With four unknowns and only three equations, the rank is at most 3, always less than 4. Therefore the system is necessarily consistent and **indeterminate**, with infinitely many solutions.
 
-Very useful rule of thumb: a homogeneous system with **more unknowns than equations** always has nontrivial solutions. And that observation resolves many paragraphs of reasoning without writing a single account.
+A very useful general rule: a homogeneous system with **more unknowns than equations** always has non-trivial solutions. That single observation answers many “explain why” questions without writing a single calculation.
 :::
 
 ## Continue
 
-Part 8 brings all the above together in the most frequent exercise of the access test: the **systems with parameters**, discussed with Rouche-Frobenius and resolved with Cramer.
+Part 8 brings all of the above together in the most common exercise in the university entrance exam: **systems with parameters**, discussed with Rouché–Frobenius and solved with Cramer’s rule.

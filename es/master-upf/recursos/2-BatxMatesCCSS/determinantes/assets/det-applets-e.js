@@ -1622,7 +1622,7 @@
     }
     genera('3x4');
 
-    return S.shell(node, 'Reto de rango autocorregido',
+    var api = S.shell(node, 'Reto de rango autocorregido',
       'El applet propone una matriz y tú escribes su <b>rango</b>. Pulsa <b>«Comprobar»</b> y se corrige al ' +
       'instante: si fallas, aparece el razonamiento completo por el método de los orlados, paso a paso. ' +
       'La dificultad la marca el tamaño de la matriz. El contador de aciertos se mantiene entre retos. ' +
@@ -1684,7 +1684,7 @@
 
         var h1 = titulo('Reto: ¿cuál es el rango de esta matriz?');
         h1 += caja('Matriz del reto, de dimensión ' + cap().dimTxt(A), cap().matTex(A));
-        h1 += parrafo('Escribe el rango en la casilla <b>«Mi respuesta»</b> y pulsa <b>«Comprobar»</b>. ' +
+        h1 += parrafo('Escribe el rango en la casilla <b>«Mi respuesta»</b> y pulsa <b>«Comprobar»</b> (o Intro). ' +
           'Recuerda la cota: ' + K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
             Math.min(A.f, A.c)) + ', así que la respuesta está entre 0 y ' + Math.min(A.f, A.c) + '.');
         h1 += S.kvs([
@@ -1709,8 +1709,8 @@
                 'que el rango sea al menos ' + rg + '.'));
         } else {
           h1 += pista('Empieza por un elemento distinto de cero y ve orlando: es más rápido que calcular ' +
-            'menores a lo loco. Y si la matriz tiene una fila que es combinación de las otras, el rango ' +
-            'baja seguro.');
+            'menores a lo loco. Y si la matriz tiene una fila que es combinación de las otras, seguro que el rango ' +
+            'es menor que el número de filas.');
         }
 
         if (st.verSol) {
@@ -1748,6 +1748,10 @@
         }
         return h1;
       }));
+    api.ctl.resp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); api.ctl.corrige.click(); }
+    });
+    return api;
   };
 
   /* ==================================================================

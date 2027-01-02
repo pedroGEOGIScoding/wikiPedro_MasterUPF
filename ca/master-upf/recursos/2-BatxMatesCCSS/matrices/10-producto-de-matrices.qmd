@@ -22,9 +22,9 @@ format:
 
 ## L'operació que obliga a desaprendre
 
-Fins aquí, tot el que has fet amb matrius s'ha portat com esperava: sumar és sumar casella a casella, amb les mateixes propietats que la suma de nombres, i multiplicar per un nombre tampoc amaga sorpreses.
+Fins aquí, tot el que has fet amb matrius s'ha comportat com esperaves: sumar és sumar casella a casella, amb les mateixes propietats que la suma de nombres, i multiplicar per un nombre tampoc amaga sorpreses.
 
-El producte de dues matrius és una altra història. No es defineix casella a casella, no sempre es pot fer, i **quan es pot fer en les dues ordres, els dos resultats gairebé mai coincideixen**. A més admet que dues matrius no nul·les multiplicades donin la matriu nul·la, cosa que amb nombres és impossible. Bona part del treball d'aquest apartat consisteix a desactivar automatismes: coses que donaves per certes des de l'ESO i que aquí deixen de ser-ho.
+El producte de dues matrius és una altra història. No es defineix casella a casella, no sempre es pot fer, i **quan es pot fer en els dos ordres, els dos resultats gairebé mai coincideixen**. A més, admet que dues matrius no nul·les multiplicades donin la matriu nul·la, cosa que amb nombres és impossible. Bona part del treball d'aquest apartat consisteix a desactivar automatismes: coses que donaves per certes des de l'ESO i que aquí deixen de ser-ho.
 
 A canvi, és l'operació que dona sentit a tot el tema: el rang, la matriu inversa, les equacions matricials i la resolució de sistemes es recolzen en ella.
 
@@ -49,15 +49,15 @@ $$
 (m\times n)\cdot(n\times p) = m\times p
 $$
 
-La matriu producte té **tantes files com la primera** i **tates columnes com la segona**. El nombre $n$, que és el que comparteixen, desapareix del resultat: és la longitud de les files i columnes que s'aparellen.
+La matriu producte té **tantes files com la primera** i **tantes columnes com la segona**. El nombre $n$, que és el que comparteixen, desapareix del resultat: és la longitud de les files i columnes que s'aparellen.
 :::
 
-La forma pràctica de comprovar-ho és escriure les dues dimensions seguides i mirar els dos números del centre: en $(3\times 4)\cdot(4\times 2)$ coincideixen i el resultat és $3\times 2$; en $(2\times 3)\cdot(2\times 4)$ no coincideixen, perquè $3\neq 2$, i el producte no existeix.
+La forma pràctica de comprovar-ho és escriure les dues dimensions seguides i mirar els dos nombres del centre: en $(3\times 4)\cdot(4\times 2)$ coincideixen i el resultat és $3\times 2$; en $(2\times 3)\cdot(2\times 4)$ no coincideixen, perquè $3\neq 2$, i el producte no existeix.
 
 ::: {.callout-warning}
 ## L'ordre és part de l'enunciat
 
-Si existeix $A\cdot B$ no implica en absolut que existeixi $B\cdot A$. Si $A$ és $3\times 4$ i $B$ és $4\times 2$, el producte $A\cdot B$ és $3\times 2$, però $B\cdot A$ seria $(4\times 2)\cdot(3\times 4)$ i **no està definit**, perquè $2\neq 3$. Hi ha exercicis de selectivitat l'única dificultat de la qual consisteix a adonar-se que un dels dos productes demanats no existeix.
+Que existeixi $A\cdot B$ no implica en absolut que existeixi $B\cdot A$. Si $A$ és $3\times 4$ i $B$ és $4\times 2$, el producte $A\cdot B$ és $3\times 2$, però $B\cdot A$ seria $(4\times 2)\cdot(3\times 4)$ i **no està definit**, perquè $2\neq 3$. Hi ha exercicis de selectivitat l'única dificultat dels quals consisteix a adonar-se que un dels dos productes demanats no existeix.
 :::
 
 ## Definició i regla de càlcul
@@ -65,7 +65,7 @@ Si existeix $A\cdot B$ no implica en absolut que existeixi $B\cdot A$. Si $A$ é
 ::: {.callout-note}
 ## Producte de dues matrius
 
-Siguin $A = (a_{ij})$ de dimensió $m\times n$ i $B = (b_{ij})$ de dimensió $n\times p$. El producte $C = A\cdot B$ és la matriu de dimensió $m\times p$ l'element $c_{ij}$ s'obté multiplicant la **fila $i$ de $A$** per la **columna $j$ de $B$**, és a dir:
+Siguin $A = (a_{ij})$ de dimensió $m\times n$ i $B = (b_{ij})$ de dimensió $n\times p$. El producte $C = A\cdot B$ és la matriu de dimensió $m\times p$ l'element $c_{ij}$ de la qual s'obté multiplicant la **fila $i$ de $A$** per la **columna $j$ de $B$**, és a dir:
 
 $$
 c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj} = \sum_{k=1}^{n} a_{ik}\,b_{kj}
@@ -74,11 +74,11 @@ $$
 Cada element del resultat és, per tant, un producte d'una matriu fila per una matriu columna: l'operació de l'apartat anterior, repetida $m\cdot p$ vegades.
 :::
 
-Convé fixar bé la lectura dels subíndexs, perquè són la clau de tot. A $c_{ij}$, el primer subíndex $i$ diu **la fila de $A$** s'usa; el segon, $j$, diu **la columna de $B$** s'usa; i l'índex $k$ recorre la longitud comuna, aparellant termes fins a desaparèixer en sumar.
+Convé fixar bé la lectura dels subíndexs, perquè són la clau de tot. A $c_{ij}$, el primer subíndex $i$ diu **quina fila de $A$** s'usa; el segon, $j$, diu **quina columna de $B$** s'usa; i l'índex $k$ recorre la longitud comuna, aparellant termes fins a desaparèixer en sumar.
 
 ### Exemple resolt 1: el càlcul complet, pas a pas
 
-Calcula $A\cdot B$ sent
+Calcula $A\cdot B$, on
 
 $$
 A = \begin{pmatrix} 5 & -3 & 4 \\ 0 & 1 & 2 \end{pmatrix},
@@ -176,7 +176,7 @@ Sempre que les dimensions permetin efectuar les operacions indicades:
 
 1. **Associativa**: $(A\cdot B)\cdot C = A\cdot(B\cdot C)$.
 2. **Distributiva per l'esquerra**: $A\cdot(B + C) = A\cdot B + A\cdot C$.
-3. **Distributiva a la dreta**: $(B + C)\cdot A = B\cdot A + C\cdot A$.
+3. **Distributiva per la dreta**: $(B + C)\cdot A = B\cdot A + C\cdot A$.
 4. **Element neutre**: si $A$ és $m\times n$, es compleix $I_m\cdot A = A$ i $A\cdot I_n = A$, on $I_k$ és la matriu identitat d'ordre $k$. Per a matrius quadrades d'ordre $n$: $A\cdot I = I\cdot A = A$.
 5. **Compatibilitat amb el producte per un nombre**: $k(A\cdot B) = (kA)\cdot B = A\cdot(kB)$.
 6. **Transposada d'un producte**: $(A\cdot B)^t = B^t\cdot A^t$.
@@ -185,7 +185,7 @@ Sempre que les dimensions permetin efectuar les operacions indicades:
 ::: {.callout-important}
 ## Per què hi ha dues propietats distributives i no una
 
-Amb nombres reals n'hi ha prou una distributiva, perquè $a(b+c)$ i $(b+c)a$ són el mateix. Amb matrius **no ho són**, de manera que cadascuna necessita el seu enunciat.
+Amb nombres reals n'hi ha prou amb una distributiva, perquè $a(b+c)$ i $(b+c)a$ són el mateix. Amb matrius **no ho són**, de manera que cadascuna necessita el seu enunciat.
 
 **Justificació de la primera.** L'element $(k,j)$ de $B+C$ és $b_{kj} + c_{kj}$. Llavors l'element $(i,j)$ de $A(B+C)$ val
 
@@ -211,7 +211,7 @@ $$
 (A\cdot B)^t = B^t\cdot A^t
 $$
 
-Ull al detall: no és $A^t\cdot B^t$, i hi ha una raó de dimensions que ho fa inevitable. Si $A$ és $m\times n$ i $B$ és $n\times p$, llavors $A^t\cdot B^t$ seria $(n\times m)\cdot(p\times n)$, que en general **ni tan sols existeix**; en canvi $B^t\cdot A^t$ és $(p\times n)\cdot(n\times m) = p\times m$, just la dimensió de $(A\cdot B)^t$.
+Compte amb el detall: no és $A^t\cdot B^t$, i hi ha una raó de dimensions que ho fa inevitable. Si $A$ és $m\times n$ i $B$ és $n\times p$, llavors $A^t\cdot B^t$ seria $(n\times m)\cdot(p\times n)$, que en general **ni tan sols existeix**; en canvi $B^t\cdot A^t$ és $(p\times n)\cdot(n\times m) = p\times m$, just la dimensió de $(A\cdot B)^t$.
 
 **Comprovació amb l'exemple 1.** Vam veure que
 
@@ -281,18 +281,18 @@ $$
 A\cdot B = \begin{pmatrix} 1 - 1 & 1 - 1 \\ 1 - 1 & 1 - 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
 $$
 
-A matrius com aquestes se les anomena **divisors de zero**. I per si calgués un recordatori de la no commutativitat, en l'altre ordre el resultat no és nul:
+Les matrius com aquestes s'anomenen **divisors de zero**. I per si calgués un recordatori de la no commutativitat, en l'altre ordre el resultat no és nul:
 
 $$
 B\cdot A = \begin{pmatrix} 1+1 & 1+1 \\ -1-1 & -1-1 \end{pmatrix} = \begin{pmatrix} 2 & 2 \\ -2 & -2 \end{pmatrix}
 $$
 
-**Conseqüència pràctica**: de l'equació $A\cdot X = 0$ **no** es pot deduir que $X = 0$. Aquest raonament, que és correcte amb números, aquí és un error greu.
+**Conseqüència pràctica**: de l'equació $A\cdot X = 0$ **no** es pot deduir que $X = 0$. Aquest raonament, que és correcte amb nombres, aquí és un error greu.
 :::
 
 ### El producte no és cancel·latiu
 
-Amb nombres, $ab = ac$ i $a\neq 0$ es dedueix $b = c$. Amb matrius, tampoc. Siguin $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 3 \\ 4 & 1 \end{pmatrix}$ i $C = \begin{pmatrix} 3 & 2 \\ 3 & 2 \end{pmatrix}$.
+Amb nombres, de $ab = ac$ i $a\neq 0$ es dedueix $b = c$. Amb matrius, tampoc. Siguin $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 3 \\ 4 & 1 \end{pmatrix}$ i $C = \begin{pmatrix} 3 & 2 \\ 3 & 2 \end{pmatrix}$.
 
 $$
 A\cdot B = \begin{pmatrix} 2+4 & 3+1 \\ 2+4 & 3+1 \end{pmatrix} = \begin{pmatrix} 6 & 4 \\ 6 & 4 \end{pmatrix}
@@ -309,7 +309,7 @@ Es compleix $A\cdot B = A\cdot C$ amb $A\neq 0$ i, tanmateix, $B\neq C$. **No es
 
 Tot l'anterior té una causa comuna: en el conjunt de les matrius **no hi ha element invers general**. Només algunes matrius quadrades tenen inversa, i les que la tenen s'anomenaran regulars; quan $A$ la té, llavors sí que es pot cancel·lar multiplicant per $A^{-1}$, però $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ no la té.
 
-Per això, en les equacions matricials la regla d'or serà: **mai es divideix entre una matriu**; es multiplica per la seva inversa, decidint si per l'esquerra o per la dreta, perquè el producte no commuta.
+Per això, en les equacions matricials la regla d'or serà: **mai no es divideix per una matriu**; es multiplica per la seva inversa, decidint si per l'esquerra o per la dreta, perquè el producte no commuta.
 :::
 
 ### Els productes notables no valen
@@ -323,7 +323,7 @@ $$
 (A+B)^2 = (A+B)(A+B) = A^2 + A B + B A + B^2
 $$
 
-Per a poder escriure $AB + BA = 2AB$ caldrà que $A$ i $B$ commutessin, i en general no ho fan. Així que la fórmula correcta és la de dalt, amb els dos termes creuats separats.
+Per a poder escriure $AB + BA = 2AB$ caldria que $A$ i $B$ commutessin, i en general no ho fan. Així que la fórmula correcta és la de dalt, amb els dos termes creuats separats.
 
 Per la mateixa raó:
 
@@ -352,7 +352,7 @@ $$
 A^0 = I,\qquad A^1 = A,\qquad A^k = \underbrace{A\cdot A\cdots A}_{k \text{ factors}}
 $$
 
-És a dir, $A^k = A^{k-1}\cdot A$. Les potències només tenen sentit per a matrius quadrades: si $A$ no ho fos, el producte $A\cdot A$ no seria compatible amb si mateix.
+És a dir, $A^k = A^{k-1}\cdot A$. Les potències només tenen sentit per a matrius quadrades: si $A$ no ho fos, el producte $A\cdot A$ no es podria calcular, perquè les dimensions no serien compatibles.
 :::
 
 Com que totes les potències de $A$ són productes de la mateixa matriu, **commuten entre si**, i per tant es compleixen les regles habituals:
@@ -367,7 +367,7 @@ En canvi, en general $(A\cdot B)^k \neq A^k\cdot B^k$; la igualtat sí que està
 
 ### Exemple resolt 4: calcula $A^3$
 
-Sigui $A = \begin{pmatrix} 0 & 1 \\ 2 & 3 \end{pmatrix}$. Es calculen potències successives, una darrere d'una altra:
+Sigui $A = \begin{pmatrix} 0 & 1 \\ 2 & 3 \end{pmatrix}$. Es calculen potències successives, l'una darrere l'altra:
 
 $$
 A^2 = \begin{pmatrix} 0+2 & 0+3 \\ 0+6 & 2+9 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 6 & 11 \end{pmatrix},
@@ -377,7 +377,7 @@ $$
 
 ### El problema de veritat: trobar $A^n$
 
-Cap examen et demanarà $A^{100}$ perquè facis noranta-nou productes: quan apareix una potència alta, **sempre hi ha una regularitat darrere**, i l'exercici consisteix a descobrir-la.
+Cap examen no et demanarà $A^{100}$ perquè facis noranta-nou productes: quan apareix una potència alta, **sempre hi ha una regularitat darrere**, i l'exercici consisteix a descobrir-la.
 
 ::: {.callout-note}
 ## Com s'obté la fórmula de $A^n$
@@ -386,7 +386,7 @@ Cap examen et demanarà $A^{100}$ perquè facis noranta-nou productes: quan apar
 
 **Pas 2. Conjectura el patró.** Observa quins elements es repeteixen, quins creixen i com (de forma lineal, amb potències de $2$...) i escriu la fórmula candidata per a $A^n$.
 
-**Pas 3. Demostrar-la per inducció.** Es comprova per a $n=1$ i es prova que si val per a $n$ també val per a $n+1$, calculant $A^{n+1} = A^n\cdot A$. En un examen convé fer-ho sempre que es demani demostrar el resultat: observar un patró en els primers casos no és una demostració.
+**Pas 3. Demostra-la per inducció.** Es comprova per a $n=1$ i es prova que si val per a $n$ també val per a $n+1$, calculant $A^{n+1} = A^n\cdot A$. En un examen convé fer-ho sempre que es demani demostrar el resultat: observar un patró en els primers casos no és una demostració.
 :::
 
 ### Exemple resolt 5: un patró lineal
@@ -423,7 +423,7 @@ A^3 = -A,
 A^4 = (-I)(-I) = I
 $$
 
-A partir d'aquí tot es repeteix amb **període $4$**. Per a calcular qualsevol potència només cal dividir l'exponent entre $4$ i quedar-se amb la resta:
+A partir d'aquí tot es repeteix amb **període $4$**. Per a calcular qualsevol potència només cal dividir l'exponent per $4$ i quedar-se amb el residu:
 
 $$
 A^{2026} = A^{4\cdot 506 + 2} = (A^4)^{506}\cdot A^2 = I\cdot(-I) = -I
@@ -434,8 +434,8 @@ Aquest truc —reduir l'exponent usant que alguna potència dona $I$— és el q
 ::: {.callout-note}
 ## Tres noms que convé reconèixer
 
-- **Matriu idempotent**: compleix $A^2 = A$, i llavors $A^n = A$ per a tot $n\geq 1$. Exemple: $\begin{pmatrix} 2 & -2 \\ 1 & -1 \end{pmatrix}$, el quadrat del qual és ella mateixa.
-- **Matriu nilpotent**: alguna potència seva és la matriu nul·la. Exemple: $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, el quadrat del qual ja és $0$. És un altre exemple que una matriu no nul·la pot multiplicar-se per si mateixa i donar zero.
+- **Matriu idempotent**: compleix $A^2 = A$, i llavors $A^n = A$ per a tot $n\geq 1$. Exemple: $\begin{pmatrix} 2 & -2 \\ 1 & -1 \end{pmatrix}$, el quadrat de la qual és ella mateixa.
+- **Matriu nilpotent**: alguna potència seva és la matriu nul·la. Exemple: $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, el quadrat de la qual ja és $0$. És un altre exemple que una matriu no nul·la pot multiplicar-se per si mateixa i donar zero.
 - **Matriu periòdica**: existeix $p$ amb $A^p = I$; el menor d'aquests $p$ és el període. La de l'exemple 6 té període $4$.
 
 Detectar a quin d'aquests tipus pertany la matriu de l'enunciat estalvia la major part del treball.
@@ -453,7 +453,7 @@ Introdueix una matriu quadrada i mou el lliscador de l'exponent per a veure la s
 ::: {.callout-tip}
 ## Una matriu és una transformació, i el producte és una composició
 
-Multiplica una matriu $2\times 2$ per una columna $\begin{pmatrix} x \\ y \end{pmatrix}$: obté una altra columna, un altre punt del pla. Una matriu $2\times 2$ és, per tant, una **màquina que transforma punts del pla en punts del pla**.
+Multiplica una matriu $2\times 2$ per una columna $\begin{pmatrix} x \\ y \end{pmatrix}$: obtens una altra columna, un altre punt del pla. Una matriu $2\times 2$ és, per tant, una **màquina que transforma punts del pla en punts del pla**.
 
 Per exemple, $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ duplica la primera coordenada i deixa la segona: estira el dibuix horitzontalment. La matriu $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ de l'exemple 6 porta el punt $(1,0)$ a $(0,1)$ i el $(0,1)$ a $(-1,0)$: és un **gir de 90 graus**. I ara s'entén per què la seva quarta potència és la identitat: quatre girs de 90 graus deixen tot com estava.
 
@@ -470,15 +470,15 @@ Edita els quatre elements d'una matriu $2\times 2$ i observa com es deforma la f
 ::: {.callout-tip}
 ## Una altra aplicació: comptar camins en una xarxa
 
-Si construeixes la matriu d'una xarxa posant un $1$ en la posició $(i,j)$ quan hi ha connexió directa del punt $i$ al $j$ i un $0$ quan no n'hi ha, llavors l'element $(i,j)$ de $A^2$ compte **quants camins de dos trams** porten de $i$ a $j$: la suma $\sum_k a_{ik}a_{kj}$ afegeix un $1$ per cada escala intermèdia $k$ connectada alhora amb $i$ i amb $j$. Sobre aquesta idea funcionen els càlculs de vols amb transbord i les anàlisis de xarxes socials.
+Si construeixes la matriu d'una xarxa posant un $1$ en la posició $(i,j)$ quan hi ha connexió directa del punt $i$ al $j$ i un $0$ quan no n'hi ha, llavors l'element $(i,j)$ de $A^2$ compta **quants camins de dos trams** porten de $i$ a $j$: la suma $\sum_k a_{ik}a_{kj}$ afegeix un $1$ per cada escala intermèdia $k$ connectada alhora amb $i$ i amb $j$. Sobre aquesta idea funcionen els càlculs de vols amb transbord i les anàlisis de xarxes socials.
 :::
 
 ::: {.callout-caution}
 ## Errors típics del producte de matrius
 
-- **Multiplicar la casella a la casella.** El producte de matrius **no** és $c_{ij} = a_{ij}b_{ij}$. Aquest error converteix tot l'exercici en zero.
+- **Multiplicar casella a casella.** El producte de matrius **no** és $c_{ij} = a_{ij}b_{ij}$. Aquest error deixa tot l'exercici a zero.
 - **Multiplicar la columna per fila en lloc de la fila per columna.** Fila de la primera, columna de la segona, sempre en aquest ordre.
-- **Canviar l'ordre dels factors «perquè tant és».** Mai no és igual mai.
+- **Canviar l'ordre dels factors «perquè tant és».** En general no és el mateix: només es pot fer si s'ha comprovat que les matrius commuten.
 - **Aplicar productes notables.** $(A+B)^2 = A^2 + AB + BA + B^2$, no $A^2 + 2AB + B^2$.
 - **Deduir $X = 0$ de $AX = 0$**, o cancel·lar $A$ a $AB = AC$. Totes dues coses són falses.
 - **Calcular les potències de matrius no quadrades.** $A^2$ només existeix si $A$ és quadrada.
@@ -507,7 +507,7 @@ Si construeixes la matriu d'una xarxa posant un $1$ en la posició $(i,j)$ quan 
 
 **4.** Troba dues matrius $2\times 2$ no nul·les el producte de les quals sigui la matriu nul·la, diferents de les del text.
 
-**5.** Donada $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$, calcula $A^2$ i $A^3$, conjectura l'expressió de $A^n$ i mostra-la per inducció.
+**5.** Donada $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$, calcula $A^2$ i $A^3$, conjectura l'expressió de $A^n$ i demostra-la per inducció.
 
 **6.** Sigui $A = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$. Calcula $A^2$, $A^3$ i dedueix $A^n$.
 
@@ -546,13 +546,13 @@ $$
 A(B+C) = \begin{pmatrix} 20+3 & 10+24 \\ -10+0 & -5+0 \end{pmatrix} = \begin{pmatrix} 23 & 34 \\ -10 & -5 \end{pmatrix}
 $$
 
-D'altra banda, $AB = \begin{pmatrix} 14 & 26 \\ -7 & -4 \end{pmatrix}$ i $AC = \begin{pmatrix} 9 & 8 \\ -3 & -1 \end{pmatrix}$, la suma del qual és $\begin{pmatrix} 23 & 34 \\ -10 & -5 \end{pmatrix}$. Coincideixen.
+D'altra banda, $AB = \begin{pmatrix} 14 & 26 \\ -7 & -4 \end{pmatrix}$ i $AC = \begin{pmatrix} 9 & 8 \\ -3 & -1 \end{pmatrix}$, la suma de les quals és $\begin{pmatrix} 23 & 34 \\ -10 & -5 \end{pmatrix}$. Coincideixen.
 
 **3.** $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ i $BA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$: **no commuten**.
 
 $A+B = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, per tant $(A+B)^2 = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.
 
-En canvi $A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ i $2AB = \begin{pmatrix} 4 & 2 \\ 2 & 2 \end{pmatrix}$, la suma de la qual és $\begin{pmatrix} 6 & 4 \\ 4 & 4 \end{pmatrix}$, diferent de $(A+B)^2$. La fórmula correcta és $A^2 + AB + BA + B^2$, que sí que retorna $\begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.
+En canvi $A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ i $2AB = \begin{pmatrix} 4 & 2 \\ 2 & 2 \end{pmatrix}$, la suma de les quals és $\begin{pmatrix} 6 & 4 \\ 4 & 4 \end{pmatrix}$, diferent de $(A+B)^2$. La fórmula correcta és $A^2 + AB + BA + B^2$, que sí que retorna $\begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.
 
 **4.** Per exemple,
 
@@ -606,7 +606,7 @@ $$
 X = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix}
 $$
 
-amb $a$ i $b$ reals qualssevol. Són infinites, i entre elles estan $I$ i la mateixa $A$.
+amb $a$ i $b$ reals qualssevol. Són infinites, i entre elles hi ha $I$ i la mateixa $A$.
 
 **9.** Per inducció. Per a $n=1$ és trivial i per a $n=2$ és la hipòtesi. Si $A^n = A$, llavors
 
@@ -614,5 +614,5 @@ $$
 A^{n+1} = A^n\cdot A = A\cdot A = A^2 = A
 $$
 
-per tant la propietat es manté per a tot $n\geq 1$. Aquestes matrius són les **idempotents**, i quan identifiquen una, totes les seves potències estan calculades.
+per tant la propietat es manté per a tot $n\geq 1$. Aquestes matrius són les **idempotents**, i quan n'identifiques una, ja tens calculades totes les seves potències.
 :::

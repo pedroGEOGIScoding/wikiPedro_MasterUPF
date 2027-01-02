@@ -590,7 +590,7 @@
             t('Racional: el denominador no puede valer 0. Resolvemos ', 'Racional: el denominador no pot valer 0. Resolem ', 'Rational: the denominator cannot be 0. We solve ') + K(pt(Q) + '=0'),
             malos.length ? t('Soluciones: ', 'Solucions: ', 'Solutions: ') + K(malos.map(function (m) { return 'x=' + m.s; }).join(',\\ '))
               : t('No tiene soluciones reales: el denominador nunca se anula.', 'No té solucions reals: el denominador no s’anul·la mai.', 'It has no real solutions: the denominator is never zero.')]);
-          return h + resultado(K('\\operatorname{Dom}f=\\mathbb{R}' + (malos.length ? '-\\{' + malos.map(function (m) { return m.s; }).join(';\\ ') + '\\}' : '')), t('dominio', 'domini', 'domain'));
+          return h + resultado(K('\\operatorname{Dom}f=\\mathbb{R}' + (malos.length ? '-\\{' + malos.map(function (m) { return m.s; }).join(COMA ? ';\\ ' : ',\\ ') + '\\}' : '')), t('dominio', 'domini', 'domain'));
         }
         /* raíz y logaritmo: estudiar el signo de P */
         var estricto = tipo === 'log';
@@ -650,7 +650,7 @@
       exp: { tex: 'f(x)=2^x', f: function (x) { return Math.pow(2, x); }, x0: -5, x1: 4, y0: -1, y1: 10, p: [{ x: 0, y: 1 }],
         dom: '\\mathbb{R}', nota: t('Siempre positiva. Pasa por $(0;1)$.', 'Sempre positiva. Passa per $(0;1)$.', 'Always positive. It goes through $(0,1)$.') },
       log: { tex: 'f(x)=\\ln x', f: function (x) { return x > 0 ? Math.log(x) : NaN; }, a: 0, x0: -2, x1: 10, y0: -4, y1: 3, p: [{ x: 1, y: 0 }], v: [{ x: 0, l: 'x = 0' }],
-        dom: '(0;+\\infty)', nota: t('Solo existe si $x>0$. Pasa por $(1;0)$.', 'Només existeix si $x>0$. Passa per $(1;0)$.', 'It only exists if $x>0$. It goes through $(1,0)$.') },
+        dom: COMA ? '(0;+\\infty)' : '(0,+\\infty)', nota: t('Solo existe si $x>0$. Pasa por $(1;0)$.', 'Només existeix si $x>0$. Passa per $(1;0)$.', 'It only exists if $x>0$. It goes through $(1,0)$.') },
       tro: { tex: 'f(x)=\\begin{cases}x+1 & x<1\\\\ 3 & x\\ge 1\\end{cases}', segs: [{ f: function (x) { return x + 1; }, b: 1 }, { f: function () { return 3; }, a: 1 }], x0: -4, x1: 5, y0: -3, y1: 5,
         p: [{ x: 1, y: 2, open: true }, { x: 1, y: 3 }], dom: '\\mathbb{R}', nota: t('Dos fórmulas. En $x=1$ hay un salto: ● pertenece a la función y ○ no.', 'Dues fórmules. En $x=1$ hi ha un salt: ● pertany a la funció i ○ no.', 'Two formulas. At $x=1$ there is a jump: ● belongs to the function and ○ does not.') },
       abs: { tex: 'f(x)=|x-1|', f: function (x) { return Math.abs(x - 1); }, x0: -4, x1: 6, y0: -1, y1: 6, p: [{ x: 1, y: 0 }], dom: '\\mathbb{R}',
@@ -787,7 +787,7 @@
         if (ind) {
           var pau = ind === '\\dfrac{\\infty}{\\infty}' || ind === '\\infty-\\infty' || ind === '\\dfrac{0}{0}';
           return h + mal(t('Indeterminación ', 'Indeterminació ', 'Indeterminate form ') + K(ind) + t('. El resultado no se puede saber sin transformar la expresión.', '. El resultat no es pot saber sense transformar l’expressió.', '. The result cannot be known without transforming the expression.')) +
-            nota(ind === '1^\\infty' ? t('La indeterminación $1^\\infty$ no entra en la PAU 2026.', 'La indeterminació $1^\\infty$ no entra a les PAU 2026.', 'The $1^\\infty$ form is not part of the 2026 university entrance exam.')
+            nota(ind === '1^\\infty' ? t('La indeterminación $1^\\infty$ no entra en la PAU (según las orientaciones vigentes).', 'La indeterminació $1^\\infty$ no entra a les PAU (segons les orientacions vigents).', 'The $1^\\infty$ form is not part of the university entrance exam under the current guidelines.')
               : pau ? t('Es una de las tres indeterminaciones que entran en la PAU.', 'És una de les tres indeterminacions que entren a les PAU.', 'It is one of the three indeterminate forms in the exam.')
                 : t('Aparece en el libro, aunque en la PAU se ven poco.', 'Surt al llibre, tot i que a les PAU es veuen poc.', 'It is in the textbook, although it is rare in the exam.'));
         }
@@ -814,7 +814,7 @@
         c('\\dfrac{7}{+\\infty}', 0, K('0') + t(': un número entre algo enorme.', ': un nombre entre una cosa enorme.', ': a number divided by something huge.')),
         c('\\dfrac{+\\infty}{+\\infty}', 1, t('Hay que comparar grados o dividir por el término dominante.', 'Cal comparar graus o dividir pel terme dominant.', 'Compare degrees or divide by the dominant term.')),
         c('\\dfrac{0}{+\\infty}', 0, K('0')),
-        c('\\dfrac{0}{0}', 1, t('Factoriza y simplifica.', 'Factoritza i simplifica.', 'Factorise and simplify.')),
+        c('\\dfrac{0}{0}', 1, t('Factoriza y simplifica.', 'Factoritza i simplifica.', 'Factor and simplify.')),
         c('(-\\infty)\\cdot(-\\infty)', 0, K('+\\infty')),
         c('0\\cdot(+\\infty)', 1, t('Se transforma en $\\frac{0}{0}$ o en $\\frac{\\infty}{\\infty}$.', 'Es transforma en $\\frac{0}{0}$ o en $\\frac{\\infty}{\\infty}$.', 'Turn it into $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$.'))
       ]);
@@ -1011,7 +1011,7 @@
           var den = ra ? ft(add(ra, ra)) : '2\\sqrt{' + ft(A[0]) + '}';
           var v_ = val(bb) / (2 * Math.sqrt(val(A[0])));
           res = ra ? ft(div(bb, add(ra, ra))) : (esCero(bb) ? '0' : '\\dfrac{' + ft(bb) + '}{' + den + '}\\approx ' + k(v_, 4));
-          L.push(t('Dividimos arriba y abajo entre $x$ (dentro de la raíz, entre $x^2$): el numerador tiende a ', 'Dividim dalt i baix entre $x$ (dins l’arrel, entre $x^2$): el numerador tendeix a ', 'Divide top and bottom by $x$ (inside the root, by $x^2$): the numerator tends to ') + K(ft(bb)) +
+          L.push(t('Dividimos arriba y abajo entre $x$ (dentro de la raíz, entre $x^2$): el numerador tiende a ', 'Dividim dalt i baix per $x$ (dins l’arrel, per $x^2$): el numerador tendeix a ', 'Divide top and bottom by $x$ (inside the root, by $x^2$): the numerator tends to ') + K(ft(bb)) +
             t(' y el denominador a ', ' i el denominador a ', ' and the denominator to ') + K(den) + '.');
         }
         var chk = function (x) {

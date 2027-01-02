@@ -353,7 +353,7 @@
       : 'conclusion: it is singular and has no inverse',
       { size: 20, weight: '600', fill: regular ? COL.verde : COL.rojo });
     return M.svgWrap(b, W, H, 'Verdict: regular or singular matrix',
-      'There is a single criterion: ' + K('\\det(A) \\ne 0 \\iff \\operatorname{rg}(A) = n \\iff \\text{there exists } A^{-1}') + '.');
+      'There is a single criterion: ' + K('\\det(A) \\ne 0 \\iff \\operatorname{rank}(A) = n \\iff \\text{there exists } A^{-1}') + '.');
   }
 
   /* Barra de avance del método de Gauss-Jordan. */
@@ -474,7 +474,7 @@
         h += titulo('Step 2 · the rank');
         var RP = alg().rangoPasos(A);
         h += parrafo('Row-reducing by Gauss leaves ' + K(String(RP.rango)) + (RP.rango === 1 ? ' non-zero row, ' : ' non-zero rows, ') +
-          'so ' + K('\\operatorname{rg}(A) = ' + r) + '. The rank of a matrix of order ' + n +
+          'so ' + K('\\operatorname{rank}(A) = ' + r) + '. The rank of a matrix of order ' + n +
           ' can never exceed ' + K(String(n)) + '.');
         h += caja('Row echelon form, with the pivots marked',
           alg().matTex(RP.fin, { marca: RP.pivotes }));
@@ -482,7 +482,7 @@
         h += titulo('Step 3 · the verdict');
         h += M.tabla(['Criterion', 'Value', 'Reading'], [
           [K('\\det(A)'), K(FT(D)), regular ? 'non-zero' : 'equal to zero'],
-          [K('\\operatorname{rg}(A)'), K(String(r)), r === n ? 'maximum: ' + K(String(n)) : 'less than ' + K(String(n))],
+          [K('\\operatorname{rank}(A)'), K(String(r)), r === n ? 'maximum: ' + K(String(n)) : 'less than ' + K(String(n))],
           ['Rows', r === n ? 'independent' : 'dependent',
             r === n ? 'none is redundant' : 'some are linear combinations of the others'],
           ['Type', regular ? M.badge('regular', 'si') : M.badge('singular', 'no'),
@@ -511,12 +511,12 @@
           }
         } else {
           h += mal('The matrix is <b>singular</b>: ' + K('\\det(A) = 0') + ' and ' +
-            K('\\operatorname{rg}(A) = ' + r + ' < ' + n) + ', so it <b>has no inverse</b>.');
+            K('\\operatorname{rank}(A) = ' + r + ' < ' + n) + ', so it <b>has no inverse</b>.');
           h += titulo('Why can\'t a singular matrix have an inverse?');
           h += M.paso(1, 'Suppose there were a matrix ' + K('X') + ' with ' + K('A\\cdot X = I') + '.');
           h += M.paso(2, 'The rank of a product never exceeds the rank of each factor: ' +
-            KD('\\operatorname{rg}(A\\cdot X) \\le \\operatorname{rg}(A) = ' + r));
-          h += M.paso(3, 'But ' + K('\\operatorname{rg}(I) = ' + n) + ', because the identity has ' +
+            KD('\\operatorname{rank}(A\\cdot X) \\le \\operatorname{rank}(A) = ' + r));
+          h += M.paso(3, 'But ' + K('\\operatorname{rank}(I) = ' + n) + ', because the identity has ' +
             n + ' pivots, we would have ' + K(n + ' \\le ' + r) + ', which is false.', 'ap-paso-clave');
           h += M.paso(4, 'Contradiction: that ' + K('X') + ' does not exist. A matrix with ' +
             'dependent rows “loses information”, and that loss cannot be undone by multiplying.', 'ap-paso-clave');
@@ -527,7 +527,7 @@
         h += M.kvs([
           'order = <b>' + n + '</b>',
           'det(A) = <b>' + fracTxt(D) + '</b>',
-          'rg(A) = <b>' + r + '</b>',
+          'rank(A) = <b>' + r + '</b>',
           'type = <b>' + (regular ? 'regular' : 'singular') + '</b>',
           'trace = <b>' + fracTxt(C.traza) + '</b>'
         ]);
@@ -870,7 +870,7 @@
           }
         },
         { id: 'deshacer', label: 'Undo', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reset', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Start again', type: 'button', click: function () { hist.length = 0; } },
         chips([
           { txt: 'Order 2 · integer inverse', tip: 'det = 1', set: { A: '2 1\n1 1', modo: 'auto' }, extra: limpia },
           { txt: 'Order 2 · inverse with fractions', tip: 'det = 2', set: { A: '4 6\n1 2', modo: 'auto' }, extra: limpia },
@@ -931,7 +931,7 @@
             h += M.paso(2, 'No elementary operation can turn a row of zeros into a row ' +
               'of the identity, because adding multiples of zeros still gives zeros. The process is ' +
               '<b>stuck</b> for good.', 'ap-paso-clave');
-            h += M.paso(3, 'Therefore ' + K('\\operatorname{rg}(A) = ' + alg().rango(A) + ' < ' + n) +
+            h += M.paso(3, 'Therefore ' + K('\\operatorname{rank}(A) = ' + alg().rango(A) + ' < ' + n) +
               ' and ' + K('\\det(A) = ' + FT(alg().det(A))) + ': the matrix is singular.', 'ap-paso-clave');
             h += parrafo('There is no need to keep calculating: as soon as the zero row appears, the answer to the ' +
               'exercise is already <b>“there is no ' + K('A^{-1}') + '”</b>, and that is how it should be written, with its justification.');
@@ -939,7 +939,7 @@
               false, true);
             h += M.kvs([
               'order = <b>' + n + '</b>',
-              'rg(A) = <b>' + alg().rango(A) + '</b>',
+              'rank(A) = <b>' + alg().rango(A) + '</b>',
               'det(A) = <b>' + fracTxt(alg().det(A)) + '</b>',
               'zero row = <b>F' + (fnul >= 0 ? fnul + 1 : '—') + '</b>'
             ]);
@@ -959,7 +959,7 @@
             'order = <b>' + n + '</b>',
             'steps = <b>' + (IP.pasos.length - 1) + '</b>',
             'det(A) = <b>' + fracTxt(alg().det(A)) + '</b>',
-            'rg(A) = <b>' + n + '</b>'
+            'rank(A) = <b>' + n + '</b>'
           ]);
           h += parrafo('<b>How to write it in an exam.</b> Copy ' + K('(A\\mid I)') + ', indicate ' +
             'each operation with the notation ' + K('F_i \\to F_i - kF_j') + ' above the arrow, and on ' +
@@ -972,7 +972,7 @@
         h += parrafo('Choose the type of operation, rows and multiplier and press ' +
           '<b>Apply operation</b>. Remember the three allowed operations: swap two rows, ' +
           'multiply a row by a <b>non-zero</b> number, and add to a row a multiple of ' +
-          'another. With <b>Undo</b> you remove the last move and with <b>Restart</b> you go back to ' +
+          'another. With <b>Undo</b> you remove the last move and with <b>Start again</b> you go back to ' +
           K('(A\\mid I)') + '.');
 
         var actual = amp0.copia(), avisos = [], lista = '', nOk = 0, singular = false;
@@ -1038,7 +1038,7 @@
         if (singular) {
           h += mal('A <b>row of zeros</b> has appeared in the left block. This happens when a ' +
             'row of ' + K('A') + ' is a linear combination of the others: ' +
-            K('\\operatorname{rg}(A) = ' + alg().rango(A) + ' < ' + n) + ' and ' + K('\\det(A) = 0') + '. ' +
+            K('\\operatorname{rank}(A) = ' + alg().rango(A) + ' < ' + n) + ' and ' + K('\\det(A) = 0') + '. ' +
             'The matrix <b>has no inverse</b> and the process cannot reach ' + K('(I\\mid A^{-1})') + '.');
         } else if (falta === 0) {
           h += bien('Goal reached. The identity is on the left, so on the right is ' +
@@ -1055,7 +1055,7 @@
           'operations applied = <b>' + nOk + '</b>',
           'elements still to be placed = <b>' + falta + '</b>',
           'rank of the left block = <b>' + alg().rango(izq) + '</b>',
-          'rg(A) = <b>' + alg().rango(A) + '</b>',
+          'rank(A) = <b>' + alg().rango(A) + '</b>',
           'det(A) = <b>' + fracTxt(alg().det(A)) + '</b>'
         ]);
         h += parrafo('The left and right blocks always move <b>together</b>: each operation is ' +
@@ -1170,7 +1170,7 @@
             h += M.kvs([
               'order of A = <b>' + A.f + '</b>',
               'det(A) = <b>' + fracTxt(alg().det(A)) + '</b>',
-              'rg(A) = <b>' + alg().rango(A) + '</b>',
+              'rank(A) = <b>' + alg().rango(A) + '</b>',
               'dim(B) = <b>' + alg().dimTxt(B) + '</b>'
             ]);
           }
@@ -1792,7 +1792,7 @@
         });
         hh += M.paso(String(RP.pasos.length), M.texifica(RP.resumen), 'ap-paso-clave');
         hh += M.paso(String(RP.pasos.length + 1), 'Remember the bound: ' +
-          K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' + Math.min(A.f, A.c)) + '.');
+          K('\\operatorname{rank}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' + Math.min(A.f, A.c)) + '.');
         return hh;
       }
     };
@@ -1815,11 +1815,11 @@
           var D = alg().detPasos(S0);
           var hh = M.paso(1, 'Calculate the determinant:' + KD(D.tex));
           hh += M.paso(2, 'We get ' + K('\\det(A) = ' + FT(D.valor)) + ', that is, <b>zero</b>.', 'ap-paso-clave');
-          hh += M.paso(3, 'Moreover, ' + K('\\operatorname{rg}(A) = ' + alg().rango(S0) + ' < 2') +
+          hh += M.paso(3, 'Moreover, ' + K('\\operatorname{rank}(A) = ' + alg().rango(S0) + ' < 2') +
             ': the rows are linearly dependent.');
           hh += M.paso(4, 'If there were ' + K('A^{-1}') + ' we would have ' + K('A\\cdot A^{-1} = I') +
             ', but the rank of a product never exceeds that of its factors: we would get ' +
-            K('2 = \\operatorname{rg}(I) \\le \\operatorname{rg}(A) = 1') + ', which is impossible. ' +
+            K('2 = \\operatorname{rank}(I) \\le \\operatorname{rank}(A) = 1') + ', which is impossible. ' +
             'The matrix is <b>singular</b>: it does <b>not</b> have an inverse.', 'ap-paso-clave');
           return hh;
         }
@@ -1831,7 +1831,7 @@
       tipo: 'inversa',
       titulo: 'Calculation of the inverse matrix',
       enun: 'Consider the matrix' + KD('A = ' + alg().matTex(A)) +
-        '<p class="mtxd-txt">Calculate ' + K('A^{-1}') + ' (It can have fractional entries.)</p>',
+        '<p class="mtxd-txt">Calculate ' + K('A^{-1}') + '. (It can have fractional entries.)</p>',
       pide: 'Write the matrix by rows, with fractions if necessary: <code>1/2 3; 0 -2</code>.',
       modo: 'matriz', clave: inv.inv,
       pista: 'For order 2: ' + K('A^{-1} = \\dfrac{1}{ad-bc}\\left(\\begin{array}{cc} d & -b \\\\ -c & a \\end{array}\\right)') + '.',
@@ -2023,7 +2023,7 @@
           id: 'ant', label: 'Previous question', type: 'button',
           click: function (c) { c.n.value = String(Math.max(1, Number(c.n.value || 1) - 1)); limpia(c); }
         },
-        { id: 'ver', label: 'See the solution', type: 'button', click: function () { verSol = true; } },
+        { id: 'ver', label: 'Show the solution', type: 'button', click: function () { verSol = true; } },
         chips([
           {
             txt: 'Full review of the topic', tip: 'questions from all sections',
@@ -2085,7 +2085,7 @@
 
         if (!C) {
           h += aviso(texto === ''
-            ? 'Type your answer in the <b>Your answer</b> box and press <b>Check</b> (or Enter). If you get stuck, tap <b>See the solution</b> for a step-by-step explanation.'
+            ? 'Type your answer in the <b>Your answer</b> box and press <b>Check</b> (or Enter). If you get stuck, tap <b>Show the solution</b> for a step-by-step explanation.'
             : 'Press <b>Check</b> (or Enter) to mark your answer.');
           h += pista(Q.pista);
         } else if (C.error) {
@@ -2095,7 +2095,7 @@
           if (marcador[Q.clavePregunta] === undefined && !vistas[Q.clavePregunta]) marcador[Q.clavePregunta] = C.ok;
           h += C.ok
             ? bien('<b>Correct.</b> ' + C.msg)
-            : mal('<b>Not yet.</b> ' + C.msg + ' Try again or tap <b>See the solution</b>.');
+            : mal('<b>Not yet.</b> ' + C.msg + ' Try again or tap <b>Show the solution</b>.');
           if (C.leido) {
             h += '<div class=\"mtxd-caja\"><span class=\"mtxd-et\">your answer:</span> ' + C.leido + '</div>';
           }

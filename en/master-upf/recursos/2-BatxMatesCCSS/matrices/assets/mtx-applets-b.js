@@ -543,7 +543,7 @@
           }
         });
         var body = '';
-        body += S.txt(40, 46, 'Addition and subtraction are done element by element: each box with the box in the same place',
+        body += S.txt(40, 46, 'Addition and subtraction are done element by element: each entry with the entry in the same position',
           { size: 17, weight: '700', anchor: 'start', fill: COL.azulOsc });
         body += S.txt(40, 72, 'Dimensions: ' + A.f + '\u00d7' + A.c + '  and  ' + B.f + '\u00d7' + B.c +
           '  \u2192  result ' + Cm.f + '\u00d7' + Cm.c, { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
@@ -553,7 +553,7 @@
         var yPie = y0 + gA.H + 62;
         if (hayPaso) {
           var a = A.a[pi][pj], b = B.a[pi][pj], c2 = Cm.a[pi][pj];
-          body += S.txt(40, yPie, 'Step ' + paso + ' of ' + n + ' → box in row ' + (pi + 1) +
+          body += S.txt(40, yPie, 'Step ' + paso + ' of ' + n + ' → entry in row ' + (pi + 1) +
             ' and column ' + (pj + 1) + ':', { size: 18, weight: '700', anchor: 'start', fill: COL.rojo });
           body += S.txt(40, yPie + 30, fracTxtP(a) + ' ' + signo + ' ' + fracTxtP(b) + ' = ' + fracTxt(c2),
             { size: 24, weight: '700', anchor: 'start', fill: COL.texto });
@@ -562,7 +562,7 @@
           body += S.line(gA.cx(pj) + cw / 2 - 6, yy, gB.cx(pj) - cw / 2 + 6, yy, COL.rojo, 2.4, '6 5');
           body += S.line(gB.cx(pj) + cw / 2 - 6, yy, gC.cx(pj) - cw / 2 + 6, yy, COL.rojo, 2.4, '6 5');
         } else {
-          body += S.txt(40, yPie, 'Slider “step” at 0: the complete result is seen. Move it to see the box by box.',
+          body += S.txt(40, yPie, 'Slider “step” at 0: the whole result is shown. Move it to see it entry by entry.',
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var W = gC.x1 + 46, H = yPie + 60;
@@ -588,7 +588,7 @@
             filas.push(f2);
           }
         }
-        h += titulillo('The ' + n + ' calculations, one per box');
+        h += titulillo('The ' + n + ' calculations, one per entry');
         h += S.tabla(['entry', 'operation', 'result'], filas);
 
         /* --- comentario didáctico --- */
@@ -619,7 +619,7 @@
       '“;”: for example $A$ = <code>1 2; 3 4</code>, $B$ = <code>0 -1; 5 2</code> and ' +
       '$C$ = <code>2 2; -1 0</code>. Fractions are also allowed (<code>1/2 3; 0 -2</code>). ' +
       'Choose the property you want to check and the applet does the <strong>two calculations in parallel</strong> ' +
-      'and compares the results box by box. The “Random matrices” button generates three ' +
+      'and compares the results entry by entry. The “Random matrices” button generates three ' +
       'new matrices so you can check again.',
       [
         { id: 'A', type: 'textarea', label: 'Matrix A', rows: 3, value: '1 2; 3 4', ancho: '210px' },
@@ -675,7 +675,7 @@
             nomI = 'A + B'; nomD = 'B + A';
             tex = 'A + B = B + A';
             titulo = 'Commutative property';
-            comento = 'Adding means adding box by box, and in each box we add two <em>numbers</em>: ' +
+            comento = 'Adding means adding entry by entry, and in each entry we add two <em>numbers</em>: ' +
               'since addition of numbers is commutative, so is addition of matrices. ' +
               'Careful: this will <strong>not</strong> happen with matrix multiplication.';
           } else if (p === 'asociativa') {
@@ -706,7 +706,7 @@
           h += cmp.html;
           h += parrafo(cmp.iguales
             ? S.badge('holds', 'si') + ' The two matrices agree in all ' + (izq.f * izq.c) +
-              ' boxes, one by one.'
+              ' entries, one by one.'
             : S.badge('do not match', 'no') + ' They differ in ' + K(posTex(cmp.dif)) + '.');
           h += parrafo(comento);
           h += '</div>';
@@ -727,7 +727,7 @@
               { size: 19, weight: '700', anchor: 'start', fill: COL.azulOsc });
             body += S.txt(40, 80, cmp.iguales
               ? 'The two paths lead to exactly the same matrix.'
-              : 'The two paths do NOT lead to the same matrix: look at the highlighted boxes.',
+              : 'The two paths do NOT lead to the same matrix: look at the highlighted entries.',
               { size: 17, weight: '600', anchor: 'start', fill: cmp.iguales ? COL.verde : COL.rojo });
             body += g1.svg + g2.svg;
             body += operador((g1.x1 + xx) / 2, 130 + g1.H / 2, cmp.iguales ? '=' : '\u2260');
@@ -756,7 +756,7 @@
     S.shell(node, 'Product of a number and a matrix',
       'Write the matrix $A$ by rows (<code>1 2 3; 4 5 6</code>; fractions such as ' +
       '<code>1/2 3; 0 -2</code> are also valid) and move the $k$ slider: it goes in steps of <strong>0.25</strong>, ' +
-      'so you can test negative and fractional values. In the figure you will see inside each box ' +
+      'so you can test negative and fractional values. In the figure you will see inside each cell ' +
       'the calculation $k\\cdot a_{ij}$ and its result. With the property selector, the matrix $B$ ' +
       '(<code>0 -1 2; 3 3 -4</code>) and a second number $h$, you can check $k(A+B)=kA+kB$, ' +
       '$(k+h)A=kA+hA$ and $k(hA)=(kh)A$.',
@@ -815,7 +815,7 @@
         var W = gR.x1 + 56, H = y0 + Math.max(gA.H, gR.H) + 90;
         body += S.txt(40, H - 34, cero(k)
           ? 'With k = 0 all products are 0: the result is the zero matrix.'
-          : 'Each box on the right shows the calculation and, above it, its result.',
+          : 'Each cell on the right shows the calculation and, above it, its result.',
           { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
 
         var h = figura(body, W, H, 'Product of a number and a matrix',
@@ -837,7 +837,7 @@
             'multiplying by $-1$ means exactly changing the sign of all the elements.');
         } else if (negF(k)) {
           h += parrafo('With negative $k$, all elements change sign <em>as well as</em> changing ' +
-            'size. Check it box by box in the figure.');
+            'size. Check it cell by cell in the figure.');
         }
 
         /* --- propiedad elegida --- */
@@ -888,7 +888,7 @@
       'and $B$ = <code>0 1; 1 0</code>) and move the two sliders: $\\alpha$ and $\\beta$ go in steps of ' +
       '<strong>0.5</strong> from $-4$ to $4$. In “target matrix” you can write the matrix that ' +
       'you want to reach (<code>2 3; 3 2</code>) and the applet tells you whether the current combination reaches it ' +
-      'and in which boxes it fails. Leave it empty if you don\'t want a target.',
+      'and in which entries it fails. Leave it empty if you don\'t want a target.',
       [
         { id: 'A', type: 'textarea', label: 'Matrix A', rows: 3, value: '1 0; 0 1', ancho: '210px' },
         { id: 'B', type: 'textarea', label: 'Matrix B', rows: 3, value: '0 1; 1 0', ancho: '210px' },
@@ -970,7 +970,7 @@
         var pieTxt, pieSize = 18, pieCol = COL.gris, pieW = '700';
         if (Obj && Obj.f === Rm.f && Obj.c === Rm.c) {
           pieTxt = alcanzado
-            ? 'Goal REACHED: the combination matches the target matrix in every box.'
+            ? 'Goal REACHED: the combination matches the target matrix in every entry.'
             : 'Not yet: there are mismatches in ' + dif.length + ' cell' + (dif.length === 1 ? '' : 's') +
               ' (marked in red). Move the sliders.';
           pieCol = alcanzado ? COL.verde : COL.rojo;
@@ -978,7 +978,7 @@
           pieTxt = 'The combination has been nulled: the result is the zero matrix.';
           pieCol = COL.verde;
         } else {
-          pieTxt = 'Move the sliders and watch each box of the result change.';
+          pieTxt = 'Move the sliders and watch each entry of the result change.';
           pieSize = 17; pieW = '600';
         }
         var pieL = parteTxt(pieTxt, 62);
@@ -1015,14 +1015,14 @@
               'the target matrix <strong>is a linear combination</strong> of $A$ and $B$.');
           } else {
             h += parrafo(S.badge('not yet', 'no') + ' The current combination and the target differ in ' +
-              K(posTex(dif)) + '. Try moving $\\alpha$ first, watching only one of those boxes.');
+              K(posTex(dif)) + '. Try moving $\\alpha$ first, watching only one of those entries.');
             h += comparaMatrices(K('\\alpha A + \\beta B'), Rm, 'target', Obj).html;
           }
         }
         h += parrafo('Here is an idea that will come back in the rank section: all the matrices that ' +
           'can be written as $\\alpha A + \\beta B$ form a family; finding out whether a particular matrix ' +
           'belongs to that family means solving a system of equations with unknowns ' +
-          '$\\alpha$ and $\\beta$, one equation per box.');
+          '$\\alpha$ and $\\beta$, one equation per entry.');
         return h;
       }));
   };
@@ -1191,7 +1191,7 @@
           var hayCero = fc.pasos.some(function (p) { return cero(p.a) || cero(p.b); });
           h += parrafo(S.badge('result 0', 'info') + ' The product is 0' +
             (hayCero ? '.' : ' <strong>although no factor is zero</strong>: the positive products and ' +
-              'the negative ones have cancelled out. This is the root of a phenomenon you will see in the product of ' +
+              'the negative ones have canceled out. This is the root of a phenomenon you will see in the product of ' +
               'matrices: you can get the zero matrix without either of the two matrices being zero.'));
         }
         h += parrafo('This calculation is the <strong>building block</strong> with which the product of ' +
@@ -1315,7 +1315,7 @@
           }).join(' + ') + '  =  ' + fracTxt(cel.valor);
           body += S.txt(40, yPie + 34, cuenta, { size: 22, weight: '700', anchor: 'start', fill: COL.texto });
         } else {
-          body += S.txt(40, yPie, 'Automatic mode: the ' + (P.f * P.c) + ' boxes of the result, already calculated.',
+          body += S.txt(40, yPie, 'Automatic mode: the ' + (P.f * P.c) + ' entries of the result, already calculated.',
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var W = Math.max(gP.x1 + 46, gB.x1 + 46), H = yPie + 66;
@@ -1323,7 +1323,7 @@
         var h = aviso;
         h += figura(body, W, H, 'Matrix product, row-by-column scheme',
           'Compatibility rule: ' + K('(m\\times n)\\cdot(n\\times p) = m\\times p') +
-          '. Each box is ' + K('c_{ij} = \\sum_{k=1}^{' + A.c + '} a_{ik}\\,b_{kj}') + '.');
+          '. Each entry is ' + K('c_{ij} = \\sum_{k=1}^{' + A.c + '} a_{ik}\\,b_{kj}') + '.');
 
         h += KD(S.matTex(A) + '\\cdot' + S.matTex(B) + '=' + S.matTex(P,
           celda ? { marca: [[ii, jj]] } : {}));
@@ -1331,7 +1331,7 @@
         if (celda) {
           var c3 = pp.celdas[ii][jj];
           h += titulillo('Detailed calculation of ' + K('c_{' + i + j + '}'));
-          h += S.paso('1', '<p>We take the <strong>row ' + i + '</strong> of $A$ and the ' +
+          h += S.paso('1', '<p>We take <strong>row ' + i + '</strong> of $A$ and ' +
             '<strong>column ' + j + '</strong> of $B$:</p>' +
             KD(S.matTex(S.matDe([A.a[ii]])) + '\\quad\\text{and}\\quad ' +
               S.matTex(S.matTrans(S.matDe([B.col(jj)])))), 'mtxb-paso0');
@@ -1345,7 +1345,7 @@
           filasD.push({ celdas: ['<strong>sum</strong>', '', '<strong>' + K(FT(c3.valor)) + '</strong>'], clase: 'mtxb-ok' });
           h += S.tabla(['pair', 'product', 'value'], filasD);
         } else {
-          h += titulillo('The ' + (P.f * P.c) + ' result boxes');
+          h += titulillo('The ' + (P.f * P.c) + ' entries of the result');
           var filasA = [];
           var r, c4;
           for (r = 0; r < P.f; r++) {
@@ -1382,7 +1382,7 @@
     S.shell(node, 'Matrix multiplication is not commutative',
       'Write $A$ and $B$ by rows, separating the rows with “;”: for example $A$ = <code>1 2; 3 4</code> ' +
       'and $B$ = <code>0 1; 1 0</code>. The applet calculates $A\\cdot B$ and $B\\cdot A$ <strong>at once</strong> and ' +
-      'marks the boxes where they differ. If you also write a third matrix $C$ ' +
+      'marks the entries where they differ. If you also write a third matrix $C$ ' +
       '(<code>2 1; 0 3</code>), it also checks whether $A\\cdot B = A\\cdot C$ with $B \\ne C$, that is, whether ' +
       'the cancellation law fails. Leave $C$ empty if you don\'t need it. Try all the scenarios: ' +
       'there are zero divisors, a failure of cancellation and matrices that do commute.',
@@ -1519,7 +1519,7 @@
         /* --- propiedad cancelativa --- */
         var cTxt = String(v.C === undefined || v.C === null ? '' : v.C).trim();
         if (cTxt !== '') {
-          h += titulillo('Can A be cancelled? (cancellation law)');
+          h += titulillo('Can A be canceled? (cancellation law)');
           var C = leeMat(cTxt, 'matrix C');
           var ppAC = S.matProdPasos(A, C);
           if (!ppAC.compatible) {
@@ -1536,7 +1536,7 @@
               h += parrafo(S.badge('cancellation FAILS', 'no') + ' We have $A\\cdot B = A\\cdot C$ and ' +
                 'yet $B \\ne C$. That is, <strong>$AB = AC$ does not imply $B = C$</strong>, even though ' +
                 '$A$ is not the zero matrix. With numbers it would (just divide by $x\\ne0$), but ' +
-                'matrices cannot be divided. Cancelling is only allowed when $A$ has an inverse, and ' +
+                'matrices cannot be divided. Canceling is only allowed when $A$ has an inverse, and ' +
                 'then you multiply by $A^{-1}$ on the left: $A^{-1}AB = A^{-1}AC$.');
               h += KD('A\\cdot B = A\\cdot C = ' + S.matTex(AB) + '\\quad\\text{and yet}\\quad B \\ne C');
             } else if (igualProd && igualBC) {
@@ -1550,7 +1550,7 @@
             }
           }
         } else {
-          h += titulillo('Can A be cancelled? (cancellation law)');
+          h += titulillo('Can A be canceled? (cancellation law)');
           h += parrafo('Write a third matrix $C$ (or press the “Cancellation fails” scenario) to ' +
             'check whether $A\\cdot B = A\\cdot C$ can happen with $B \\ne C$. Preview: yes, it can.');
         }
@@ -1678,7 +1678,7 @@
             parrafo(pp.patron) + '</div>';
         } else {
           h += parrafo(S.badge('no obvious pattern', 'info') + ' Up to $A^{' + n + '}$ no ' +
-            'power repeats. That doesn\'t mean there is no rule: look at the numbers in each box and look for a ' +
+            'power repeats. That doesn\'t mean there is no rule: look at the numbers in each entry and look for a ' +
             'familiar sequence (multiples, powers of a number, $n$ itself…).');
         }
 
@@ -1730,7 +1730,7 @@
           'with the matrix <code>1 1; 0 1</code>: squared, it gives <code>1 2; 0 1</code>, not <code>1 1; 0 1</code>.');
         h += parrafo('One more important warning for the exam: since the product is not commutative, ' +
           '$(A\\cdot B)^2 \\ne A^2\\cdot B^2$ in general. It can only be expanded that way when $A$ and $B$ ' +
-          'conmutan.');
+          'commute.');
         return h;
       }));
   };
@@ -1750,7 +1750,7 @@
   var FIGURAS = {
     cuadrado: { nombre: 'unit square', pts: [[0, 0], [1, 0], [1, 1], [0, 1]] },
     triangulo: { nombre: 'triangle', pts: [[0, 0], [2, 0], [1, 2]] },
-    casa: { nombre: 'casa', pts: [[0, 0], [2, 0], [2, 1.5], [1, 2.5], [0, 1.5]] },
+    casa: { nombre: 'house', pts: [[0, 0], [2, 0], [2, 1.5], [1, 2.5], [0, 1.5]] },
     efe: {
       nombre: 'letter F',
       pts: [[0, 0], [0.6, 0], [0.6, 1.1], [1.5, 1.1], [1.5, 1.7], [0.6, 1.7],

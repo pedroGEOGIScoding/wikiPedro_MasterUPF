@@ -517,7 +517,7 @@
     return M.shell(node, 'Combinacions lineals de files',
       'Una <b>combinació lineal</b> de les files ' + K('F_1') + ' i ' + K('F_2') + ' és una fila del tipus ' +
       K('aF_1 + bF_2') + '. ' + EJEMPLO + ' Aquí cada fila s\'escriu a part, amb els seus elements separats per ' +
-      'espais (<code>1 2 3</code>); valen sencers (<code>-2</code>), decimals amb coma (<code>0,5</code>) i ' +
+      'espais (<code>1 2 3</code>); valen enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) i ' +
       'fraccions (<code>3/4</code>). Mou els controls lliscants de ' + K('a') + ' i de ' + K('b') +
       ' per a veure néixer la fila resultant element a element. En el <b>sentit contrari</b>, escriu una ' +
       'tercera fila ' + K('F_3') + ' i l\'applet esbrina si és combinació lineal de les dues primeres i amb ' +
@@ -595,7 +595,7 @@
               ' = ' + FT(res[j]))
           ]);
         }
-        h += M.tabla(['Posició', 'Element de F₁', 'Element de F₂', 'Compte i resultat'], filasTbl);
+        h += M.tabla(['Posició', 'Element de F₁', 'Element de F₂', 'Càlcul i resultat'], filasTbl);
 
         h += figFilas([
           { etq: 'F1', vals: f1, col: COL.azul, nota: 'primera fila' },
@@ -633,7 +633,7 @@
           if (ok && q !== null) prop = q;
         }
         if (prop) {
-          h += aviso('Cura: aquestes dues files són <b>proporcionals</b>, ' + K('F_2 = ' + FT(prop) + 'F_1') +
+          h += aviso('Compte: aquestes dues files són <b>proporcionals</b>, ' + K('F_2 = ' + FT(prop) + 'F_1') +
             '. Totes les seves combinacions lineals són múltiples de ' + K('F_1') + ': per molts coeficients que ' +
             'provis, no sortirà cap fila «nova». Dues files proporcionals només aporten rang 1.');
         }
@@ -658,7 +658,7 @@
         var r123 = alg().rango(A3);
 
         h += caja('Les tres files juntes formen la matriu', alg().matTex(A3));
-        h += parrafo('Pregunta si ' + K('F_3') + ' és combinació lineal de ' + K('F_1') + ' i ' + K('F_2') +
+        h += parrafo('Preguntar si ' + K('F_3') + ' és combinació lineal de ' + K('F_1') + ' i ' + K('F_2') +
           ' és preguntar-se si el sistema ' + K('xF_1 + yF_2 = F_3') + ' (una equació per columna) ' +
           '<b>té solució</b>.');
         if (C.dependiente) {
@@ -692,8 +692,8 @@
             ? 'La fila vermella es pot escriure amb les altres dues: es pot ratllar sense que canviï el rang.'
             : 'Les tres files són independents: cap s\'obté de les altres.'
         });
-        h += parrafo('<b>Idea clau.</b> Afegeix a una matriu una fila que és una combinació lineal de les quals ja ' +
-          'estan <b>no canvia el rang</b>: aquesta fila no aporta informació nova. És exactament el que fa ' +
+        h += parrafo('<b>Idea clau.</b> Afegir a una matriu una fila que és combinació lineal de les que ja hi ha ' +
+          '<b>no canvia el rang</b>: aquesta fila no aporta informació nova. És exactament el que fa el ' +
           'mètode de Gauss en convertir-la en una fila de zeros.');
         return h;
       }));
@@ -704,7 +704,7 @@
      ================================================================== */
   R.dependencia = function (node) {
     return M.shell(node, 'Files dependents i independents',
-      EJEMPLO + ' Els elements poden ser sencers (<code>-2</code>), decimals amb coma (<code>0,5</code>) o ' +
+      EJEMPLO + ' Els elements poden ser enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) o ' +
       'fraccions (<code>3/4</code>). L\'applet diu <b>que files són independents</b> (aporten informació ' +
       'nova), <b>quines files depenen d\'altres</b> i escriu la relació en forma d\'igualtat, del tipus ' +
       K('F_3 = 2F_1 - F_2') + '. Recorda: un conjunt de files és <b>dependent</b> quan alguna d\'elles es ' +
@@ -776,8 +776,8 @@
 
         if (v.detalle) {
           h += titulo('Estudi de fila a fila');
-          h += parrafo('Per a cada fila es planteja el sistema «existeixen coeficients que l\'escriguin amb les ' +
-            'd\'altres?». Si el sistema té solució, la fila és dependent; si és incompatible, és independent.');
+          h += parrafo('Per a cada fila es planteja el sistema «existeixen coeficients que permetin escriure-la amb les ' +
+            'altres?». Si el sistema té solució, la fila és dependent; si és incompatible, és independent.');
           A.a.forEach(function (fila, idx) {
             var C = alg().combFilas(A, idx);
             var cuerpo = '<p>' + M.texifica(C.explicacion) + '</p>';
@@ -803,7 +803,7 @@
             K('\\operatorname{rg}(A) = ' + FI.rango) + '.');
           h += parrafo('Les files que formen la «base» triada per l\'applet són ' +
             FI.indices.map(function (k) { return K(fTex(k)); }).join(', ') + '. Podrien triar-se unes altres: el que ' +
-            'no canvia mai és <b>quantes</b> files independents hi ha, i aquest número és el rang.');
+            'no canvia mai és <b>quantes</b> files independents hi ha, i aquest nombre és el rang.');
         }
         return h;
       }));
@@ -847,7 +847,7 @@
         if (v.pasos) {
           h += titulo('Esglaonat pel mètode de Gauss');
           h += parrafo('Només s\'utilitzen <b>operacions elementals de files</b>, que no canvien el rang: canviar ' +
-            'dues files de lloc, multiplicar una fila per un número diferent de zero i sumar a una fila un ' +
+            'dues files de lloc, multiplicar una fila per un nombre diferent de zero i sumar a una fila un ' +
             'múltiple d\'una altra (' + K('F_i \\to F_i - kF_j') + ').');
           h += pasosGauss(P.pasos ? { pasos: P.pasos } : { pasos: [] }, 0);
         }
@@ -927,13 +927,13 @@
     function op1(hist) { hist.length = 0; }
 
     return M.shell(node, 'El rang no canvia amb les operacions elementals',
-      'Les <b>tres operacions elementals de files</b> són: canvia dues files de lloc, multiplica una fila ' +
-      'per un número ' + K('k \\ne 0') + ' i sumar a una fila un múltiple d\'una altra. Cap de les tres canvia el ' +
-      'rang. Hi ha una quarta operació, <b>prohibida</b>: Multiplica una fila per ' + K('0') +
-      '. Aquesta sí que pot baixar-ho, i per això no val. ' + EJEMPLO + ' Les files es numeren des d\'1; el multiplicador ' +
-      K('k') + ' admet sencers (<code>3</code>), decimals amb coma (<code>0,5</code>), fraccions ' +
+      'Les <b>tres operacions elementals de files</b> són: canviar dues files de lloc, multiplicar una fila ' +
+      'per un nombre ' + K('k \\ne 0') + ' i sumar a una fila un múltiple d\'una altra. Cap de les tres canvia el ' +
+      'rang. Hi ha una quarta operació, <b>prohibida</b>: multiplicar una fila per ' + K('0') +
+      '. Aquesta sí que pot fer baixar el rang, i per això no val. ' + EJEMPLO + ' Les files es numeren des d\'1; el multiplicador ' +
+      K('k') + ' admet enters (<code>3</code>), decimals amb coma (<code>0,5</code>), fraccions ' +
       '(<code>3/4</code>) i negatius (<code>-2</code>). Tria l\'operació i prem <b>Aplica l\'operació</b>; ' +
-      'pots <b>Desfer</b> o <b>Reiniciar</b>. Si la matriu té un paràmetre, usa l\'applet «Rang d\'una matriu amb un paràmetre» de l\'apartat 1.13.',
+      'pots prémer <b>Desfés</b> o <b>Torna a començar</b>. Si la matriu té un paràmetre, usa l\'applet «Rang d\'una matriu amb un paràmetre» de l\'apartat 1.13.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 3,
@@ -963,7 +963,7 @@
           }
         },
         { id: 'deshacer', label: 'Desfés', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reinicia', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Torna a començar', type: 'button', click: function () { hist.length = 0; } },
         chips([
           {
             txt: 'Rang màxim · suma de files', tip: 'F₂ → F₂ − 2F₁ no canvia el rang',
@@ -1011,7 +1011,7 @@
         h += M.resultado(K('\\operatorname{rg} = ' + r0), 'rang de partida');
         h += titulo('Operacions aplicades');
         h += parrafo('Cada pas mostra l\'operació en notació matemàtica, la matriu que queda i el seu rang. ' +
-          'Fixa\'t a l\'última columna: mentre facis servir les tres operacions permeses, el rang <b>no es mourà </b>.');
+          'Fixa\'t a l\'última columna: mentre facis servir les tres operacions permeses, el rang <b>no es mourà</b>.');
 
         var actual = A0.copia();
         var lista = '', avisos = [], huboProhibida = false, filasTbl = [], nOk = 0;
@@ -1073,7 +1073,7 @@
             '</li></ul>';
         }
         h += lista || parrafo('Encara no has aplicat cap operació: tria una al desplegable, ' +
-          'ajusta les files i el multiplicador, i prem <b>Aplicar operació</b>.');
+          'ajusta les files i el multiplicador, i prem <b>Aplica l\'operació</b>.');
 
         h += caja('Matriu actual', alg().matTex(actual));
         var rF = alg().rango(actual);
@@ -1108,7 +1108,7 @@
           },
           {
             celdas: ['<b>PROHIBIDA</b>: multiplicar una fila per ' + K('0'), K('F_i \\to 0 \\cdot F_i'),
-              M.badge('sí, pot baixar-ho', 'no'),
+              M.badge('sí, el pot fer baixar', 'no'),
               'la fila desapareix (es torna nul·la) i no hi ha manera de recuperar-la: es perd informació'],
             clase: 'mtxc-ko'
           }
@@ -1183,7 +1183,7 @@
           }
         },
         { id: 'deshacer', label: 'Desfés', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reinicia', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Torna a començar', type: 'button', click: function () { hist.length = 0; } },
         chips([
           {
             txt: 'Rang màxim', tip: 'tres pivots',
@@ -1267,7 +1267,7 @@
               etq: 'F' + (idx + 1) + '\u2032', vals: fila,
               col: nula ? COL.rojo : COL.verde,
               fondo: nula ? '#fdf3f3' : '#f2fbf4',
-              nota: nula ? 'fila nul·la: no compta' : 'fila amb pivot: compte'
+              nota: nula ? 'fila nul·la: no compta' : 'fila amb pivot: compta'
             };
           }), {
             titulo: 'La matriu esglaonada, fila a fila',
@@ -1283,7 +1283,7 @@
         h += parrafo('Tria el tipus d\'operació, files i multiplicador, i prem <b>Aplica l\'operació</b>. ' +
           'L\'applet comprova que l\'operació és legal (per exemple, no deixa multiplicar per ' + K('0') +
           ' ni sumar a una fila un múltiple d\'ella mateixa), l\'aplica i et diu si t\'has acostat a la forma ' +
-          'esglaonada. Amb <b>Desfés</b> suprimeixes l\'últim moviment i amb <b>Reinicia</b> tornes al començament.');
+          'esglaonada. Amb <b>Desfés</b> suprimeixes l\'últim moviment i amb <b>Torna a començar</b> recuperes la matriu inicial.');
 
         var actual = A.copia(), avisos = [], lista = '', nOk = 0;
         var dAnt = desorden(actual);
@@ -1475,7 +1475,7 @@
           titulo: 'La matriu per a k = ' + fracTxt(kv),
           pie: 'rang = ' + rk,
           label: 'Matriu amb el paràmetre substituït',
-          cap: 'En substituir ' + K('k') + ' per un número concret la matriu és una matriu corrent, i el seu rang ' +
+          cap: 'En substituir ' + K('k') + ' per un nombre concret la matriu és una matriu corrent, i el seu rang ' +
             'es calcula com sempre, esglaonant.'
         });
 

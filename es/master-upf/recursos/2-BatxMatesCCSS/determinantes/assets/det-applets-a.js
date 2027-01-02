@@ -1280,14 +1280,26 @@
             'en una y ver de dónde sale cada producto.');
         }
 
-        h += rejilla2([
-          tarjeta('Comprobación', '<p>El mismo determinante calculado por la capa de álgebra ' +
-            'general vale ' + K(FT(S.det(A))) + ', que coincide con el resultado de Sarrus.</p>',
-            'ap-card-ok'),
-          tarjeta('Aviso importante',
-            '<p>La regla de Sarrus <b>solo vale para el orden 3</b>. No existe una «Sarrus de ' +
-            'orden 4»: a partir de ahí hay que desarrollar por los adjuntos o hacer ceros.</p>')
-        ]);
+        var a = A.a, pn = function (x) { return S.parNegTex(FT(x)); };
+        var menor = function (f1, c1, f2, c2) { return a[f1][c1].por(a[f2][c2]).menos(a[f1][c2].por(a[f2][c1])); };
+        var menorTex = function (f1, c1, f2, c2) {
+          return '\\begin{vmatrix}' + FT(a[f1][c1]) + ' & ' + FT(a[f1][c2]) + ' \\\\ ' +
+            FT(a[f2][c1]) + ' & ' + FT(a[f2][c2]) + '\\end{vmatrix}';
+        };
+        h += tarjeta('Comprobación por otro camino', '<p>Desarrollando por la primera fila (lo verás en el apartado 2.7): cada elemento de la ' +
+            'fila 1 se multiplica por el determinante 2×2 que queda al tachar su fila y su columna, ' +
+            'con los signos +, −, +.</p>' +
+          S.expr('', '\\begin{aligned}|A| &= ' + pn(a[0][0]) + ' \\cdot ' + menorTex(1, 1, 2, 2) +
+            ' \\\\ &\\quad - ' + pn(a[0][1]) + ' \\cdot ' + menorTex(1, 0, 2, 2) +
+            ' \\\\ &\\quad + ' + pn(a[0][2]) + ' \\cdot ' + menorTex(1, 0, 2, 1) +
+            ' \\\\ &= ' + pn(a[0][0]) + ' \\cdot ' + pn(menor(1, 1, 2, 2)) + ' - ' +
+            pn(a[0][1]) + ' \\cdot ' + pn(menor(1, 0, 2, 2)) + ' + ' + pn(a[0][2]) + ' \\cdot ' +
+            pn(menor(1, 0, 2, 1)) + ' \\\\ &= ' + FT(S.det(A)) + '\\end{aligned}')
+            .replace('class="eq-expr"', 'class="eq-expr eq-expr-sm"') +
+          '<p>El resultado coincide con el de la regla de Sarrus.</p>', 'ap-card-ok');
+        h += tarjeta('Aviso importante',
+          '<p>La regla de Sarrus <b>solo vale para el orden 3</b>. No existe una «Sarrus de ' +
+          'orden 4»: a partir de ahí hay que desarrollar por los adjuntos o hacer ceros.</p>');
         return h;
       }));
   };
@@ -1433,7 +1445,7 @@
           return h;
         }
         if (grado === 0) {
-          h += S.resultado(K('\\text{sin soluci\\acute{o}n}'), 'ningún valor cumple la igualdad');
+          h += S.resultado(K('\\text{sin solución}'), 'ningún valor cumple la igualdad');
           h += avisoSuave('El determinante vale siempre $' + FT(S.pIndep(pol)) +
             '$, que no es $' + FT(b) + '$: <b>ningún</b> valor de $' + letra +
             '$ cumple la igualdad.');
@@ -1517,12 +1529,19 @@
             '$' + letra + '$ hace que el determinante valga $' + FT(b) + '$.');
         }
 
+        var gEl = 0;
+        Q.A.forEach(function (fila) {
+          fila.forEach(function (p) { gEl = Math.max(gEl, S.pGrado(p)); });
+        });
+
         h += rejilla2([
           tarjeta('El polinomio del determinante',
             S.expr('', '|A(' + letra + ')| = ' + S.pTex(pol, letra), false) +
-            '<p>Grado ' + S.pGrado(pol) + '. En una matriz de orden ' + n +
-            ' el grado nunca pasa de ' + n + ', porque en cada sumando hay ' + n +
-            ' factores y cada uno aporta como mucho un grado.</p>'),
+            '<p>Grado ' + S.pGrado(pol) + '. Cada sumando del determinante multiplica ' + n +
+            ' elementos (uno de cada fila y uno de cada columna), y al multiplicar polinomios los ' +
+            'grados se suman. Aquí ningún elemento tiene grado mayor que ' + gEl + ', así que el ' +
+            'determinante no puede tener grado mayor que $' + n + ' \\cdot ' + gEl + ' = ' +
+            (n * gEl) + '$.</p>'),
           tarjeta('Para qué sirve',
             '<p>Resolver $|A| = 0$ es exactamente localizar los valores del parámetro para los ' +
             'que la matriz <b>no tiene inversa</b> y su rango baja. Es la herramienta central de ' +

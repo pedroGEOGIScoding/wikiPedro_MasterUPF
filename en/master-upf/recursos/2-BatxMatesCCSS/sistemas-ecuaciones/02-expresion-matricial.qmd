@@ -5,8 +5,8 @@ filename: 02-expresion-matricial
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Every system of linear equations is summarized in the expression AX=B, with the matrix of coefficients, the unknowns and the independent terms. When A has inverse, the system is solved by solving for X as in a first degree equation."
-categories: [Systems of Equations, Matrix expression, Expanded Matrix, Inverse Matrix, AX  B, 2 Batx, CCSS Mathematics]
+description: "Every system of linear equations can be summarized as AX=B, with the coefficient matrix, the matrix of unknowns and the matrix of constant terms. When A has an inverse, the system is solved for X just like a first-degree equation."
+categories: [Systems of Equations, matrix form, augmented matrix, inverse matrix, AX=B, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,11 +20,11 @@ format:
     html-math-method: katex
 ---
 
-## Why it is important to switch to matrices
+## Why it helps to switch to matrices
 
-In topic 1 we saw that an equality between matrices condenses many equations at once. Now let’s use that the other way around: **turn a system into a single matrix equality**.
+In Topic 1 we saw that an equality between matrices packs many equations into one. Now we use that the other way round: **turn a system into a single matrix equality**.
 
-The advantage is not just aesthetics. A good idea is to substitute systems with their coefficients and work with matrices; and another good idea is to simplify those matrices by getting many coefficients to be null, which is what the Gauss method is going to consist of.
+The advantage is not just aesthetic. One good idea is to replace systems with their coefficients and work with matrices; another is to simplify those matrices by making many coefficients zero, which is exactly what Gaussian elimination does.
 
 ## The three matrices
 
@@ -45,16 +45,16 @@ A\cdot X = B
 $$
 
 ::: {.callout-important}
-## Check that the product plays back the system
+## Check that the product gives back the system
 
-Don’t believe the formula: multiply. When you do $A\cdot X$ you get a column matrix whose first row is exactly $a_{11}x_1 + \cdots + a_{1n}x_n$, that is, the left member of the first equation.
+Don’t take the formula on trust: multiply. When you compute $A\cdot X$ you get a column matrix whose first row is exactly $a_{11}x_1 + \cdots + a_{1n}x_n$, that is, the left-hand side of the first equation.
 
-Matching it to $B$ means matching row by row, and that's the $m$ equations of the system. The matrix expression is not a capricious notation: it is **the same system** written differently.
+Setting it equal to $B$ means equating row by row, and that gives the $m$ equations of the system. The matrix form is not an arbitrary notation: it is **the same system** written differently.
 :::
 
-## The Expanded Matrix
+## The augmented matrix
 
-It's called **expanded Matrix** of the system, and is written $A^{*}$, to the matrix formed by the coefficients of the unknowns **and** the independent terms of each equation:
+The **augmented matrix** of the system, written $A^{*}$, is the matrix formed by the coefficients of the unknowns **and** the constant terms of each equation:
 
 $$
 A^{*} = \left(\begin{array}{ccc|c} a_{11} & \cdots & a_{1n} & b_1 \\ \vdots & \ddots & \vdots & \vdots \\ a_{m1} & \cdots & a_{mn} & b_m \end{array}\right)
@@ -63,20 +63,20 @@ $$
 The vertical line is not mandatory, but it should be drawn: remember that the last column plays a different role.
 
 ::: {.callout-note}
-## The augmented matrix is the protagonist of the topic
+## The augmented matrix is the star of the topic
 
-It is worked on in Gauss, and its rank is half of the Rouche-Frobenius theorem. It is, by far, the object that you are going to handle most in all nine parts.
+Gaussian elimination works on it, and its rank is half of the Rouché–Frobenius theorem. It is by far the object you will handle most throughout the nine parts.
 
-And look at a detail that we will use a lot: $A^{*}$ it has exactly **a column more** than $A$. That is why their rank can only be equal to that of $A$ or one more. There's no other way.
+Notice a detail that we will use a lot: $A^{*}$ has exactly **one column more** than $A$. That is why its rank can only be equal to that of $A$ or one greater. There is no other possibility.
 :::
 
-### Applet · Matrix expression {.unnumbered}
+### Applet · Matrix form {.unnumbered}
 
 <div data-applet-sis="matricial"></div>
 
-## Solve by solving for X
+## Solving for X
 
-If the system is written $AX = B$, it is tempting to solve for $X$ as in a first degree equation. And you can, with two conditions:
+If the system is written $AX = B$, it is tempting to solve for $X$ as in a first-degree equation. And you can, under two conditions:
 
 $$
 AX = B \;\Longrightarrow\; A^{-1}AX = A^{-1}B \;\Longrightarrow\; IX = A^{-1}B \;\Longrightarrow\; \boxed{X = A^{-1}B}
@@ -85,37 +85,37 @@ $$
 ::: {.callout-important}
 ## The two conditions, and what they mean
 
-For it to exist $A^{-1}$ two things are needed:
+For $A^{-1}$ to exist, two things are needed:
 
-**That $A$ is square**, that is, that the system has **as many equations as unknowns**.
+**$A$ must be square**, that is, the system must have **as many equations as unknowns**.
 
-**That $|A| \neq 0$**, that is, that the equations are linearly independent.
+**$|A| \neq 0$ must hold**, that is, the equations must be linearly independent.
 
 And those conditions are not a technicality. They are telling us something about the system: for it to have a unique solution, the number of **linearly independent** equations must match the number of unknowns.
 :::
 
-### Example of the book
+### Textbook example
 
-Resolve matrix
+Let us solve this system using matrices:
 
 $$
 \left\{\begin{aligned} x+y-z &= 0 \\ -2x-y+z &= -1 \\ x-y+2z &= 0 \end{aligned}\right.
 $$
 
-The coefficient matrix has determinant $|A| = 1 \neq 0$, so it exists $A^{-1}$. Calculate y by multiplying:
+The coefficient matrix has determinant $|A| = 1 \neq 0$, so $A^{-1}$ exists. We compute it and multiply:
 
 $$
 X = A^{-1}B = \begin{pmatrix} -1 & -1 & 0 \\ 5 & 3 & 1 \\ 3 & 2 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ -3 \\ -2 \end{pmatrix}
 $$
 
-Then $x=1$, $y=-3$, $z=-2$.
+Therefore $x=1$, $y=-3$, $z=-2$.
 
 ::: {.callout-warning}
-## Beware of order and with the determinant
+## Watch the order and the determinant
 
-It is $X = A^{-1}B$, with the inverse **to the left**. Writing $BA^{-1}$ would give something else, or it wouldn’t exist directly, because dimensions don’t fit.
+It is $X = A^{-1}B$, with the inverse **on the left**. Writing $BA^{-1}$ would give something different, or would simply not exist, because the dimensions do not match.
 
-And if $|A| = 0$, this method **cannot be applied**. That does not mean that the system has no solution: it can be inconsistent or indeterminate consistent. To know this, Gauss or Rouche-Frobenius are needed, and hence this method is the most limited of the three on the subject.
+And if $|A| = 0$, this method **cannot be applied**. That does not mean the system has no solution: it can be inconsistent, or consistent and indeterminate. To find out you need Gaussian elimination or Rouché–Frobenius, which makes this method the most limited of the three in this topic.
 :::
 
 ### Applet · Solve with the inverse matrix {.unnumbered}
@@ -124,11 +124,11 @@ And if $|A| = 0$, this method **cannot be applied**. That does not mean that the
 
 ## Comparison with other methods
 
-| Method | When to serve | Advantage |
+| Method | When it works | Advantage |
 |---|---|---|
-| Reverse matrix | Only if $A$ is square and $\lvert A\rvert \neq 0$ | Elegant and straightforward |
+| Inverse matrix | Only if $A$ is square and $\lvert A\rvert \neq 0$ | Elegant and direct |
 | Gauss | **Always** | It also classifies the system |
-| Cramer | Square with $\lvert A\rvert \neq 0$, or generalized | Give each unknown separately |
+| Cramer | Square with $\lvert A\rvert \neq 0$, or generalized | Gives each unknown separately |
 
 ::: {.callout-tip}
 ## When to choose the inverse matrix
@@ -140,13 +140,13 @@ But there is a case where it is the best option: when you have to solve **severa
 
 ## Proposed activities
 
-**1.** Write by equations the system whose matrix expression is:
+**1.** Write as equations the system whose matrix form is:
 
 $$
 \begin{pmatrix} 1 & 2 & -1 \\ 1 & -2 & 1 \\ 0 & -2 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ -2 \end{pmatrix}
 $$
 
-**2.** Determine the matrix expression of this system and solve it as a matrix equation:
+**2.** Find the matrix form of this system and solve it as a matrix equation:
 
 $$
 \left\{\begin{aligned} -3x+y+2z &= 0 \\ -x-2y+z &= -2 \\ x-y+z &= 1 \end{aligned}\right.
@@ -160,7 +160,7 @@ $$
 \text{b) } \left\{\begin{aligned} 6x+y &= 15 \\ 2x-3y &= 8 \end{aligned}\right.
 $$
 
-**4.** Solve by inverse matrix:
+**4.** Solve using the inverse matrix:
 
 $$
 \text{a) } \left\{\begin{aligned} 2x-y &= 0 \\ -5x+3y &= -1 \end{aligned}\right.
@@ -168,9 +168,9 @@ $$
 \text{b) } \left\{\begin{aligned} x-4y &= 10 \\ -2x+5y &= -11 \end{aligned}\right.
 $$
 
-**5.** Can a system of two equations and three unknowns be solved by the inverse matrix method? Reason the answer.
+**5.** Can a system of two equations and three unknowns be solved by the inverse matrix method? Justify your answer.
 
-**6.** A system $MX = N$ has three unknowns and is known to $\operatorname{rg}(M) = 2$. Can you have a single solution?
+**6.** A system $MX = N$ has three unknowns and it is known that $\operatorname{rank}(M) = 2$. Can it have a unique solution?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -197,19 +197,19 @@ $$
 
 That is, $x=y=z=1$. Check it with the applet, which shows the inverse step by step and the verification.
 
-**3.** In a the coefficient matrix is $\begin{pmatrix} 1&2&-3 \\ -1&-1&2 \\ 0&3&-5 \end{pmatrix}$ and in b it is $\begin{pmatrix} 6&1 \\ 2&-3 \end{pmatrix}$. Be careful with the third equation: the coefficient of $x$ is **zero**, it is not omitted.
+**3.** In a) the coefficient matrix is $\begin{pmatrix} 1&2&-3 \\ -1&-1&2 \\ 0&3&-5 \end{pmatrix}$ and in b) it is $\begin{pmatrix} 6&1 \\ 2&-3 \end{pmatrix}$. Watch the third equation in a): the coefficient of $x$ is **zero**; it is not omitted.
 
-**4.** In a, $|A| = 1$ and the solution is $x=-1$, $y=-2$. In b, $|A| = -3$ and the solution is $x=-2$, $y=-3$. Check the two by substituting.
+**4.** In a), $|A| = 1$ and the solution is $x=-1$, $y=-2$. In b), $|A| = -3$ and the solution is $x=-2$, $y=-3$. Check both by substituting.
 
 **5.** No. With two equations and three unknowns the matrix $A$ is $2\times 3$, it is not square and therefore has no inverse. The method requires the same number of equations as unknowns.
 
-And there's a reason behind it: with fewer equations than you know the system, if it's consistent, has **infinite** solutions, and a single matrix $X$ i couldn’t represent them all.
+And there is a deeper reason: with fewer equations than unknowns, the system, if consistent, has **infinitely many** solutions, and a single matrix $X$ could not represent them all.
 
-**6.** It cannot have a single solution. If the rank of $M$ is 2 and there are three unknowns, the rank is less than the number of unknowns, so the system is inconsistent or consistent with infinitely many solutions.
+**6.** It cannot have a unique solution. If the rank of $M$ is 2 and there are three unknowns, the rank is less than the number of unknowns, so the system is either inconsistent or consistent with infinitely many solutions.
 
-The complete justification will be in part 4, with Rouche-Frobenius.
+The full justification comes in part 4, with Rouché–Frobenius.
 :::
 
-## Continue
+## Next
 
-Part 3 presents the method that works **always**, without conditions: the **Gauss method**.
+Part 3 presents the method that **always** works, with no conditions: **Gaussian elimination**.

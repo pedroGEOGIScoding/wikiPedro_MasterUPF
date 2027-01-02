@@ -5,8 +5,8 @@ filename: 04-teorema-rouche-frobenius
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "The Rouche-Frobenius theorem classifies any system by comparing two ranks, that of the coefficient matrix and that of the extended one, without needing to solve it. It is the criterion that articulates the whole topic and the basis of the discussion with parameters."
-categories: [Systems of Equations, Rouche - Frobenius, Rank, Expanded Matrix, degrees of freedom, 2 Batx, CCSS Mathematics]
+description: "The Rouché–Frobenius theorem classifies any system by comparing two ranks, that of the coefficient matrix and that of the augmented matrix, without solving it. It is the criterion that holds the whole topic together and the basis for discussing systems with parameters."
+categories: [Systems of Equations, Rouché–Frobenius, Rank, augmented matrix, degrees of freedom, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,108 +20,108 @@ format:
     html-math-method: katex
 ---
 
-## Classify Unsolved
+## Classifying without solving
 
-Gauss classifies the system, but at the same time solves it. Sometimes it only interests the first thing: to know **how many solutions there are** without calculating them.
+Gaussian elimination classifies the system, but it solves it at the same time. Sometimes only the first part matters: knowing **how many solutions there are** without computing them.
 
-That’s what the theorem of this section is for. And there is a practical reason of weight: when the system depends on a parameter, solving it for each value would be endless, while comparing two ranks is done once for all cases.
+That’s what the theorem of this section is for. And there is a weighty practical reason: when the system depends on a parameter, solving it for every value would be endless, whereas comparing two ranks is done once for all cases.
 
 ## The statement
 
 ::: {.callout-important}
-## Rouche - Frobenius theorem
+## Rouché–Frobenius theorem
 
-The condition **necessary and sufficient** for a system $AX = B$ has solution is that the rank of the coefficient matrix $A$ be the same as the rank of the extended matrix $A^{*}$.
+The **necessary and sufficient** condition for a system $AX = B$ to have a solution is that the rank of the coefficient matrix $A$ equals the rank of the augmented matrix $A^{*}$.
 
 $$
-\text{The system is consistent} \iff \operatorname{rg}(A) = \operatorname{rg}(A^{*})
+\text{The system is consistent} \iff \operatorname{rank}(A) = \operatorname{rank}(A^{*})
 $$
 :::
 
 And once we know it's consistent, the number of unknowns decides the rest:
 
 $$
-\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = r \;\begin{cases} r = n & \Rightarrow \text{SCD} \\ r < n & \Rightarrow \text{SCI} \end{cases}
+\operatorname{rank}(A) = \operatorname{rank}(A^{*}) = r \;\begin{cases} r = n & \Rightarrow \text{SCD} \\ r < n & \Rightarrow \text{SCI} \end{cases}
 \qquad
-\operatorname{rg}(A) \neq \operatorname{rg}(A^{*}) \Rightarrow \text{SI}
+\operatorname{rank}(A) \neq \operatorname{rank}(A^{*}) \Rightarrow \text{SI}
 $$
 
 ## Why it's true
 
-The proof of the book has two halves, and it deserves to be read because it explains **what the theorem means**.
+The textbook proof has two halves, and it is worth reading because it explains **what the theorem means**.
 
-**If the system is consistent, the ranks match.** If there is a solution $x_1=c_1, \ldots, x_n=c_n$, then each constant term $b_i$ can be written as $a_{i1}c_1 + \cdots + a_{in}c_n$. That is: the last column of $A^{*}$ is **linear combination** of the above. And a column that is a combination of others does not bring rank.
+**If the system is consistent, the ranks match.** If there is a solution $x_1=c_1, \ldots, x_n=c_n$, then each constant term $b_i$ can be written as $a_{i1}c_1 + \cdots + a_{in}c_n$. That is: the last column of $A^{*}$ is a **linear combination** of the previous ones. And a column that is a combination of others adds no rank.
 
-**If the ranks match, the system is supported.** If $\operatorname{rg}(A) = \operatorname{rg}(A^{*})$, the column of independent terms is a linear combination of the columns of coefficients, that is, there are numbers $c_1, \ldots, c_n$ that generate it. And those numbers are precisely a solution of the system.
+**If the ranks match, the system is consistent.** If $\operatorname{rank}(A) = \operatorname{rank}(A^{*})$, the column of constant terms is a linear combination of the coefficient columns, that is, there are numbers $c_1, \ldots, c_n$ that produce it. And those numbers are precisely a solution of the system.
 
 ::: {.callout-note}
-## The idea in a sentence
+## The idea in one sentence
 
-The theorem says that a system has a solution **exactly when** the column of independent terms does not provide new information.
+The theorem says that a system has a solution **exactly when** the column of constant terms adds no new information.
 
-If he brings it, it’s because he’s asking for something that the coefficients can’t give, and there’s the contradiction. That is why the rank goes up and the system becomes inconsistent.
+If it does add new information, it is because it asks for something the coefficients cannot give, and there is the contradiction. That is why the rank goes up and the system becomes inconsistent.
 :::
 
-## There are only three cases, and there can be no more
+## There are only three cases, and there cannot be more
 
-Since $A^{*}$ has **one more column** than $A$, its rank can only be equal to $A$ or one more. And since the rank of $A$ cannot pass from the number of unknowns, the complete classification is:
+Since $A^{*}$ has **one more column** than $A$, its rank can only be equal to that of $A$ or one greater. And since the rank of $A$ cannot exceed the number of unknowns, the complete classification is:
 
 | Ranks | Comparison with $n$ | Type |
 |---|---|---|
-| $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = n$ | same | SCD |
-| $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) < n$ | minor | SCI |
-| $\operatorname{rg}(A) \neq \operatorname{rg}(A^{*})$ | irrelevant | YES |
+| $\operatorname{rank}(A) = \operatorname{rank}(A^{*}) = n$ | equal | SCD |
+| $\operatorname{rank}(A) = \operatorname{rank}(A^{*}) < n$ | smaller | SCI |
+| $\operatorname{rank}(A) \neq \operatorname{rank}(A^{*})$ | irrelevant | SI |
 
-### Applet · Ruché-Frobenius theorem {.unnumbered}
+### Applet · Rouché–Frobenius theorem {.unnumbered}
 
 <div data-applet-sis="rouche"></div>
 
 ## The degrees of freedom
 
-When the system is undetermined consistent, the solution depends on **parameters**. And their number is not arbitrary:
+When the system is consistent with infinitely many solutions, the solution depends on **parameters**. And their number is not arbitrary:
 
 $$
 \text{number of parameters} = n - r
 $$
 
-Unknowns less rank. With three unknowns and rank 2 there are **a** parameter; with rank 1, there are **two**.
+Unknowns minus rank. With three unknowns and rank 2 there is **one** parameter; with rank 1 there are **two**.
 
 ::: {.callout-tip}
 ## What this reveals about equations
 
 The rank is the number of equations that **really provide information**, not the number of equations written.
 
-A system with five equations and rank 2 has only two useful equations: the other three are combinations of them. That’s the deep sense of rank, the same one we saw in topic 1 with linearly independent rows.
+A system with five equations and rank 2 has only two useful equations: the other three are combinations of them. That is the deep meaning of rank, the same one we saw in Topic 1 with linearly independent rows.
 :::
 
 ::: {.callout-warning}
-## Two different answers can be both correct
+## Two different answers can both be correct
 
-In an indeterminate consistent system one can **choose** which unknown makes parameter. Two students can deliver solutions that look very different and both are valid.
+In a system with infinitely many solutions you can **choose** which unknown acts as the parameter. Two students may hand in solutions that look very different and both be valid.
 
-What never changes is **how many** parameters are needed. If yours has a parameter and that of your partner two, one of the two has been wrong.
+What never changes is **how many** parameters are needed. If yours has one parameter and your classmate’s has two, one of you is wrong.
 :::
 
 ### Applet · Degrees of freedom {.unnumbered}
 
 <div data-applet-sis="rouchegrado"></div>
 
-## Add an equation
+## Adding an equation
 
-A very common type of exercise: given a system, **add an equation** to result in a particular type.
+A very common type of exercise: given a system, **add an equation** so that it becomes of a particular type.
 
 With the theorem in hand, the recipe is immediate:
 
-- To get **SCD** (starting from a consistent system that is short of only one rank, $\operatorname{rg}(A)=n-1$): add an equation whose coefficients are **not** a linear combination of the existing ones. The rank then rises to $n$. If two or more ranks are missing, one equation is not enough.
+- To get **SCD** (starting from a consistent system that is short of only one rank, $\operatorname{rank}(A)=n-1$): add an equation whose coefficients are **not** a linear combination of the existing ones. The rank then rises to $n$. If two or more ranks are missing, one equation is not enough.
 - To get **SCI**: add an **exact** linear combination of the existing equations, constant term included. Nothing changes (this works when the starting system already has infinitely many solutions).
 - To get **SI**: copy the coefficients of a linear combination but **change** the constant term. The rank of $A^{*}$ rises while that of $A$ does not. Beware: if the starting system is already inconsistent, no added equation can fix it.
 
 ::: {.callout-note}
 ## The third case is the most instructive
 
-Think about it: you’re writing an equation whose coefficients are perfectly consistent with the system, and yet you break it. Just change the number on the right.
+Think about it: you are writing an equation whose coefficients are perfectly compatible with the system, and yet you break it, just by changing the number on the right.
 
-That’s exactly what the theorem says: incompatibility lives on **column of independent terms**, not in the coefficients.
+That is exactly what the theorem says: inconsistency lives in the **column of constant terms**, not in the coefficients.
 :::
 
 ### Applet · Add an equation {.unnumbered}
@@ -139,12 +139,12 @@ In 1905 Frobenius published his own proof and credited the result to Rouché and
 
 Because a theorem with two surnames and a story behind it stops being a formula fallen from the sky. Someone thought of it, someone completed it and someone decided what to call it.
 
-And its scope is enormous: it makes it possible to solve any type of first-degree system, without exceptions, based on two ranks.
+And its reach is enormous: it lets us deal with any linear system, without exception, in terms of two ranks.
 :::
 
 ## Proposed activities
 
-**1.** Use the theorem to determine whether these systems are consistent and solve them by Gauss if they are:
+**1.** Use the theorem to determine whether these systems are consistent and, if they are, solve them by Gaussian elimination:
 
 $$
 \text{a) } \left\{\begin{aligned} 2x-3y+z &= -2 \\ -x-y+2z &= 0 \\ x-4y+3z &= -2 \end{aligned}\right.
@@ -152,7 +152,7 @@ $$
 \text{b) } \left\{\begin{aligned} x+3y-2z &= 11 \\ -2x-3y+z &= 0 \\ -x-z &= 7 \end{aligned}\right.
 $$
 
-**2.** Discuss via Rouche-Frobenius:
+**2.** Discuss using Rouché–Frobenius:
 
 $$
 \text{a) } \left\{\begin{aligned} x+3y-5z &= -8 \\ 3x+6y-5z &= 0 \\ 4x+9y-10z &= -8 \end{aligned}\right.
@@ -160,38 +160,38 @@ $$
 \text{b) } \left\{\begin{aligned} x+2y+z &= 3 \\ x+y-3z &= 3 \\ 2x+3y+z &= 3 \end{aligned}\right.
 $$
 
-**3.** To the system $2x+2y-z=1$, $-x-y+z=3$ add an equation to make it:
+**3.** Add an equation to the system $2x+2y-z=1$, $-x-y+z=3$ so that it becomes:
 
-a) determined consistent, b) indeterminate consistent, c) incompatible.
+a) consistent with a unique solution, b) consistent with infinitely many solutions, c) inconsistent.
 
-**4.** In a system of three unknowns and rank 2, how many parameters do solutions depend on? What if the rank was 1? And in a system of $n$ unknowns and rank $m$?
+**4.** In a system of three unknowns and rank 2, how many parameters do the solutions depend on? What if the rank were 1? And in a system of $n$ unknowns and rank $m$?
 
-**5.** A system $MX=N$ has three unknowns and the matrix $M$ has four rows $F_1$, $F_2$, $F_3$ and $F_4$. If it is true that $\operatorname{rg}(F_1,F_2,F_3) = \operatorname{rg}(F_1,F_2,F_4) = \operatorname{rg}(F_2,F_3,F_4) = 3$, which row would you remove to solve it? What kind of system is it?
+**5.** A system $MX=N$ has three unknowns and the matrix $M$ has four rows $F_1$, $F_2$, $F_3$ and $F_4$. If it is true that $\operatorname{rank}(F_1,F_2,F_3) = \operatorname{rank}(F_1,F_2,F_4) = \operatorname{rank}(F_2,F_3,F_4) = 3$, which row would you remove to solve it? What kind of system is it?
 
 **6.** Is it possible for a system of two equations with two unknowns to have exactly **two** different solutions? Justify your answer.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** a) $\operatorname{rg}(A)=\operatorname{rg}(A^{*})=2<3$: consistent with infinitely many solutions, $x=\lambda-\dfrac25$, $y=\lambda+\dfrac25$, $z=\lambda$. b) $\operatorname{rg}(A)=2$ and $\operatorname{rg}(A^{*})=3$: **inconsistent** ($E_1+E_2$ gives $-x-z=11$, which contradicts the third equation, $-x-z=7$).
+**1.** a) $\operatorname{rank}(A)=\operatorname{rank}(A^{*})=2<3$: consistent with infinitely many solutions, $x=\lambda-\dfrac25$, $y=\lambda+\dfrac25$, $z=\lambda$. b) $\operatorname{rank}(A)=2$ and $\operatorname{rank}(A^{*})=3$: **inconsistent** ($E_1+E_2$ gives $-x-z=11$, which contradicts the third equation, $-x-z=7$).
 
 **2.** a) Consistent with infinitely many solutions ($E_3=E_1+E_2$): $x=16-5\lambda$, $y=\dfrac{10\lambda}{3}-8$, $z=\lambda$. b) $|A|=-3\neq 0$: unique solution, $x=-4$, $y=4$, $z=-1$.
 
-**3.** The starting system holds when $x+y=4$ and $z=7$. For a, take for instance $x=0$ (giving $x=0$, $y=4$, $z=7$). For b, take $x+y=4$, which is the sum $E_1+E_2$. For c, the same combination with a different constant term: $x+y=5$.
+**3.** The starting system holds when $x+y=4$ and $z=7$. a) Add, for instance, $x=0$ (giving $x=0$, $y=4$, $z=7$). b) Add $x+y=4$, which is the sum $E_1+E_2$. c) The same combination with a different constant term: $x+y=5$.
 
 The applet tells you instantly what you have achieved with the equation you write.
 
 **4.** With three unknowns and rank 2, **one** parameter. With rank 1, **two** parameters. In general, if the system is consistent, $n-m$ parameters.
 
-**5.** Since $\operatorname{rg}(F_1,F_2,F_3)=3$ and there are only three unknowns, $F_4$ is a combination of $F_1,F_2,F_3$ and can be removed. The second triple lets us remove $F_3$, and the third one $F_1$. Nothing can be said about $F_2$, because $\operatorname{rg}(F_1,F_3,F_4)$ is not given. If the system is consistent, it has a **unique solution**.
+**5.** Since $\operatorname{rank}(F_1,F_2,F_3)=3$ and there are only three unknowns, $F_4$ is a combination of $F_1,F_2,F_3$ and can be removed. The second triple lets us remove $F_3$, and the third one $F_1$. Nothing can be said about $F_2$, because $\operatorname{rank}(F_1,F_3,F_4)$ is not given. If the system is consistent, it has a **unique solution**.
 
 The key is that each given triple has rank 3, the largest possible with three unknowns, so the row left out adds no new information.
 
 **6.** It is not possible. If a linear system has two different solutions, it has **infinitely many**: the midpoint (half-sum) of two solutions is also a solution, and so on.
 
-Therefore, the classification of the subject has only three cases and not four. A linear system never has a finite number of solutions greater than one, and that is an exclusive property of linearity.
+That is why the classification in this topic has only three cases and not four. A linear system never has a finite number of solutions greater than one, and that is an exclusive property of linearity.
 :::
 
-## Continue
+## Next
 
-With the classification resolved, part 5 provides a method of calculation that gives **each question separately**, without the need to row-reduce: **Cramer's rule**.
+With classification settled, part 5 gives a method of calculation that finds **each unknown separately**, without row-reducing: **Cramer’s rule**.

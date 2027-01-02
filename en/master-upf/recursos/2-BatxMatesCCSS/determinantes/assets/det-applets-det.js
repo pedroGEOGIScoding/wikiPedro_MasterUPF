@@ -461,7 +461,7 @@
       terminos: terminos, total: total, valor: total, ceros: ceros,
       tipo: tipo, indice: k, indice1: k + 1, orden: n,
       matriz: A, matTex: S.matTex(A), tex: tex,
-      descripcion: 'We expand along the ' + ordinalLinea(tipo) + ' ' + (k + 1) + ': we multiply ' +
+      descripcion: 'We expand along ' + ordinalLinea(tipo) + ' ' + (k + 1) + ': we multiply ' +
         'each element of that ' + ordinalLinea(tipo) + ' by its cofactor and add the ' + n +
         ' products. The result is ' + numTxt(total) + '.' +
         (ceros ? ' That ' + ordinalLinea(tipo) + ' has ' + ceros + ' zero' + (ceros === 1 ? '' : 's') +
@@ -636,7 +636,7 @@
       var pd = {
         tipo: 'desarrollo', factor: elem.por(new Frac(sg)), matriz: men.copia(),
         descripcion: 'In column ' + (pj + 1) + ' only one non-zero element is left, the one in ' +
-          'the row ' + (pi + 1) + ', whose value is ' + numTxt(elem) + '. Expanding along that column ' +
+          'row ' + (pi + 1) + ', whose value is ' + numTxt(elem) + '. Expanding along that column ' +
           'there is only one term: ' + numTxt(elem) + ' times its cofactor, whose sign is ' +
           (sg === 1 ? '+' : MENOS) + ' because ' + (pi + 1) + ' + ' + (pj + 1) + ' = ' +
           (pi + pj + 2) + ' is ' + ((pi + pj) % 2 === 0 ? 'even' : 'odd') + '. We are left with a ' +
@@ -937,11 +937,11 @@
         tipo: 'nula', orden: 0, menor: null, valor: F0(),
         descripcion: 'All the elements are 0: there is no non-zero minor of order 1, ' +
           'so the rank is 0.',
-        tex: '\\operatorname{rg}(A) = 0'
+        tex: '\\operatorname{rank}(A) = 0'
       });
       return {
         rango: 0, pasos: pasos, menorTestigo: null, orden: 0, maximo: maxi,
-        matriz: A, matTex: S.matTex(A), tex: '\\operatorname{rg}(A) = 0'
+        matriz: A, matTex: S.matTex(A), tex: '\\operatorname{rank}(A) = 0'
       };
     }
     /* 1 · un elemento no nulo: rango al menos 1 */
@@ -986,7 +986,7 @@
               : 'All the bordered minors of the order-' + rango + ' minor we found (' + cand.length + ' in total) are 0. ') +
             'By the method of bordered minors, that is enough to ensure that there is no non-zero minor of order ' + (rango + 1) +
             ': the rank is ' + rango + '.',
-          tex: '\\operatorname{rg}(A) = ' + rango
+          tex: '\\operatorname{rank}(A) = ' + rango
         });
         break;
       }
@@ -996,12 +996,12 @@
         tipo: 'maximo', orden: rango, menor: testigo, valor: testigo.valor,
         descripcion: 'We have reached the highest possible order, ' + maxi + ', with a minor different ' +
           'from zero (' + numTxt(testigo.valor) + '), so the rank is ' + rango + '.',
-        tex: '\\operatorname{rg}(A) = ' + rango
+        tex: '\\operatorname{rank}(A) = ' + rango
       });
     }
     return {
       rango: rango, pasos: pasos, menorTestigo: testigo, orden: rango, maximo: maxi,
-      matriz: A, matTex: S.matTex(A), tex: '\\operatorname{rg}(A) = ' + rango
+      matriz: A, matTex: S.matTex(A), tex: '\\operatorname{rank}(A) = ' + rango
     };
   }
 
@@ -1432,7 +1432,7 @@
         : hayConstante
         ? 'There is a minor of order ' + generico + ' which does not depend on ' + L + ' and is not zero, so ' +
           'the rank is ' + generico + ' for any value of ' + L + '.'
-        : 'We set to zero the minors of order ' + generico + ' and solve: the values of ' + L +
+        : 'We set the minors of order ' + generico + ' equal to zero and solve: the values of ' + L +
           ' that make all of them zero are the only ones that can lower the rank.',
       tex: ''
     });
@@ -1452,7 +1452,7 @@
       }
     });
     criticos.forEach(function (cr) {
-      pasos.push({ descripcion: cr.descripcion, tex: S.matTex(cr.matriz) + ',\\quad \\operatorname{rg} = ' + cr.rango });
+      pasos.push({ descripcion: cr.descripcion, tex: S.matTex(cr.matriz) + ',\\quad \\operatorname{rank} = ' + cr.rango });
     });
     var cond = criticos.length
       ? criticos.map(function (cr) { return L + ' \\ne ' + fTex(cr.valor); }).join(' \\text{ and } ')
@@ -1462,7 +1462,7 @@
         ? 'For any other value of ' + L + ' there is a minor of order ' + generico +
           ' that is non-zero, so the rank is ' + generico + '.'
         : 'The rank is ' + generico + ' for any value of ' + L + '.',
-      tex: '\\operatorname{rg}(A) = ' + generico
+      tex: '\\operatorname{rank}(A) = ' + generico
     });
     var tabla = criticos.map(function (cr) {
       return {
@@ -1476,14 +1476,14 @@
       caso: criticos.length ? '$' + cond + '$' : 'for any value of $' + L + '$',
       condicion: cond, rango: generico,
       explicacion: generico === 0 ? 'All the entries are zero, so the rank is 0.' : 'In the general case there is a minor of order ' + generico + ' that is non-zero, so ' +
-        'that the rank is ' + generico + '.'
+        'the rank is ' + generico + '.'
     });
     var tex = criticos.length
-      ? '\\operatorname{rg}(A) = ' + generico + ' \\text{ if } ' + cond + '; \\quad ' +
+      ? '\\operatorname{rank}(A) = ' + generico + ' \\text{ if } ' + cond + '; \\quad ' +
         criticos.map(function (cr) {
-          return '\\operatorname{rg}(A) = ' + cr.rango + ' \\text{ if } ' + cr.tex;
+          return '\\operatorname{rank}(A) = ' + cr.rango + ' \\text{ if } ' + cr.tex;
         }).join('; \\quad ')
-      : '\\operatorname{rg}(A) = ' + generico + ' \\text{ for all } ' + L;
+      : '\\operatorname{rank}(A) = ' + generico + ' \\text{ for all } ' + L;
     return {
       letra: L, generico: generico, criticos: criticos, tabla: tabla, pasos: pasos,
       tex: tex, condicionGeneral: cond, matTex: S.matParamTex(Q),

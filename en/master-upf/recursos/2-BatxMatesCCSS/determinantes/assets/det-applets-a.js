@@ -1280,14 +1280,26 @@
             'by one and see where each product comes from.');
         }
 
-        h += rejilla2([
-          tarjeta('Check', '<p>The same determinant computed by the ' +
-            'general algebra layer is ' + K(FT(S.det(A))) + ', which matches the result of Sarrus\' rule.</p>',
-            'ap-card-ok'),
-          tarjeta('Important warning',
-            '<p>Sarrus\' rule <b>is only valid for order 3</b>. There is no “Sarrus rule of ' +
-            'order 4”: from there on you must expand by cofactors or create zeros.</p>')
-        ]);
+        var a = A.a, pn = function (x) { return S.parNegTex(FT(x)); };
+        var menor = function (f1, c1, f2, c2) { return a[f1][c1].por(a[f2][c2]).menos(a[f1][c2].por(a[f2][c1])); };
+        var menorTex = function (f1, c1, f2, c2) {
+          return '\\begin{vmatrix}' + FT(a[f1][c1]) + ' & ' + FT(a[f1][c2]) + ' \\\\ ' +
+            FT(a[f2][c1]) + ' & ' + FT(a[f2][c2]) + '\\end{vmatrix}';
+        };
+        h += tarjeta('Check by another route', '<p>Expanding along the first row (you will see it in section 2.7): each element of row 1 ' +
+            'is multiplied by the 2×2 determinant left after crossing out its row and its column, ' +
+            'with the signs +, −, +.</p>' +
+          S.expr('', '\\begin{aligned}|A| &= ' + pn(a[0][0]) + ' \\cdot ' + menorTex(1, 1, 2, 2) +
+            ' \\\\ &\\quad - ' + pn(a[0][1]) + ' \\cdot ' + menorTex(1, 0, 2, 2) +
+            ' \\\\ &\\quad + ' + pn(a[0][2]) + ' \\cdot ' + menorTex(1, 0, 2, 1) +
+            ' \\\\ &= ' + pn(a[0][0]) + ' \\cdot ' + pn(menor(1, 1, 2, 2)) + ' - ' +
+            pn(a[0][1]) + ' \\cdot ' + pn(menor(1, 0, 2, 2)) + ' + ' + pn(a[0][2]) + ' \\cdot ' +
+            pn(menor(1, 0, 2, 1)) + ' \\\\ &= ' + FT(S.det(A)) + '\\end{aligned}')
+            .replace('class="eq-expr"', 'class="eq-expr eq-expr-sm"') +
+          '<p>The result matches the one given by Sarrus\' rule.</p>', 'ap-card-ok');
+        h += tarjeta('Important warning',
+          '<p>Sarrus\' rule <b>is only valid for order 3</b>. There is no “Sarrus rule of ' +
+          'order 4”: from there on you must expand by cofactors or create zeros.</p>');
         return h;
       }));
   };
@@ -1517,12 +1529,19 @@
             '$' + letra + '$ makes the determinant equal $' + FT(b) + '$.');
         }
 
+        var gEl = 0;
+        Q.A.forEach(function (fila) {
+          fila.forEach(function (p) { gEl = Math.max(gEl, S.pGrado(p)); });
+        });
+
         h += rejilla2([
           tarjeta('The polynomial of the determinant',
             S.expr('', '|A(' + letra + ')| = ' + S.pTex(pol, letra), false) +
-            '<p>Degree ' + S.pGrado(pol) + '. In a matrix of order ' + n +
-            ' the degree never exceeds ' + n + ', because each term has ' + n +
-            ' factors and each one contributes at most one degree.</p>'),
+            '<p>Degree ' + S.pGrado(pol) + '. Each term of the determinant multiplies ' + n +
+            ' entries (one from each row and one from each column), and when you multiply ' +
+            'polynomials their degrees add up. No entry here has degree greater than ' + gEl + ', so ' +
+            'the determinant cannot have degree greater than $' + n + ' \\cdot ' + gEl + ' = ' +
+            (n * gEl) + '$.</p>'),
           tarjeta('What it is for',
             '<p>Solving $|A| = 0$ means exactly finding the parameter values for ' +
             'which the matrix <b>has no inverse</b> and its rank drops. It is the central tool for ' +
@@ -1635,7 +1654,7 @@
         h += figuraUna(M, {
           titulo: 'The determinant of the coordinates',
           subtitulo: 'one row per vertex and a third column of ones',
-          nombre: 'coordenadas', barras: true, rot: false,
+          nombre: 'coordinates', barras: true, rot: false,
           colorCelda: function (i, j) { return j === 2 ? COL.naranja : COL.texto; },
           lineas: [
             { txt: 'added (descending diagonals): ' + NT(Rs.sumaPositivos), col: COL.verde },

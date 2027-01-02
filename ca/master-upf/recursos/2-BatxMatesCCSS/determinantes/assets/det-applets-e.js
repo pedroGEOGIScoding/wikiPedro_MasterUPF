@@ -228,7 +228,7 @@
     var A = cap().parseMat(s);
     if (maxF && A.f > maxF) {
       throw Error('Aquest applet treballa amb un màxim de ' + maxF + ' files i has escrit ' + A.f +
-        '. Suprimeix alguna fila: així tot es veu gran i els comptes continuen sent instantanis.');
+        '. Suprimeix alguna fila: així tot es veu gran i els càlculs continuen sent instantanis.');
     }
     if (maxC && A.c > maxC) {
       throw Error('Aquest applet treballa amb un màxim de ' + maxC + ' columnes i has escrit ' + A.c +
@@ -279,7 +279,7 @@
     return tk.map(function (t) {
       var u = t.replace(/[−–—]/g, '-');
       if (!/^[+-]?\d+(?:[.,]\d+)?(?:\/\d+)?$/.test(u)) {
-        throw Error('No entenc «' + t + '» en ' + etiqueta + '. Escriu sencers (−1), decimals amb ' +
+        throw Error('No entenc «' + t + '» en ' + etiqueta + '. Escriu enters (−1), decimals amb ' +
           'coma (0,5) o fraccions (3/2), separats per espais. Si no n\'hi ha cap, escriu «cap».');
       }
       return FR(u);
@@ -711,7 +711,7 @@
             set: { A: ESC.cuatro5.replace(/; /g, '\n'), h: 3, filas: '1 2 3', cols: '1 3 4', todos: false }
           },
           {
-            txt: 'Menor d\'ordre 1', tip: 'un sol element: el menor és el propi número',
+            txt: 'Menor d\'ordre 1', tip: 'un sol element: el menor és el propi nombre',
             set: { A: '1 2 3 4\n2 4 6 8\n1 0 1 0', h: 1, filas: '2', cols: '3', todos: false }
           },
           {
@@ -839,7 +839,7 @@
               clase: m.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          h1 += S.tabla(['Nº', 'Files', 'Columnes', 'Valor del menor', 'Nul?'], tbl);
+          h1 += S.tabla(['Núm.', 'Files', 'Columnes', 'Valor del menor', 'Nul?'], tbl);
           var noNulos = L.filter(function (m) { return !m.nulo; }).length;
           h1 += parrafo('Dels ' + L.length + ', hi ha <b>' + noNulos + '</b> diferents de zero. Per al ' +
             'rang n\'hi ha prou amb trobar <b>un</b>: no cal calcular-los tots, i d\'això s\'ocupa el ' +
@@ -995,7 +995,7 @@
      ================================================================== */
   R.rangoDef = function (node) {
     return S.shell(node, 'El rang per definició',
-      'El <b>rang</b> d\'una matriu és l\'<b>ordre del major menor no nul</b> que té. Aplica la ' +
+      'El <b>rang</b> d\'una matriu és l\'<b>ordre del major menor no nul</b> que té. Aplicar la ' +
       'definició al peu de la lletra consisteix a començar per l\'ordre més alt possible, ' +
       K('\\min(m, n)') + ', i anar baixant fins a trobar un menor diferent de zero: aquest ordre és el rang, ' +
       'i aquest menor és el <b>menor testimoni</b>. ' + EJ_MAT + ' L\'applet mostra els menors que va provant, ' +
@@ -1054,7 +1054,7 @@
               clase: mm.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          cuerpo += S.tabla(['Nº', 'Files i columnes triades', 'Menor i valor', 'Resultat'], tb);
+          cuerpo += S.tabla(['Núm.', 'Files i columnes triades', 'Menor i valor', 'Resultat'], tb);
           var ocultos = niv.probados - niv.muestra.length;
           if (ocultos > 0) cuerpo += '<p class="detc-txt">Per no allargar la taula, ' +
             (ocultos === 1 ? 'no es mostra 1 menor, que val 0.' : 'no es mostren ' + ocultos + ' menors; tots valen 0.') + '</p>';
@@ -1102,7 +1102,7 @@
           ': la fita es compleix' + (rg === mx ? ' amb igualtat, així que el rang és <b>màxim</b>.'
             : ', i a més és <b>estricta</b>, senyal que alguna línia depèn de les altres.'));
         h1 += bien('Comprovació amb l\'altre mètode: esglaonant per Gauss ' +
-          K('\\operatorname{rg}(A) = ' + rgGauss) + ', el mateix número.');
+          K('\\operatorname{rg}(A) = ' + rgGauss) + ', el mateix nombre.');
         if (v.trans) {
           var At = cap().matTrans(A);
           var Dt = rangoPorDefinicion(At, 1);
@@ -1115,7 +1115,7 @@
           h1 += parrafo('En transposar, cada menor de ' + K('A') + ' es converteix en un menor de ' +
             K('A^t') + ' amb les files i les columnes canviades de paper, i el determinant no canvia ' +
             'perquè ' + K('|M^t| = |M|') + '. Per això ' + K('\\operatorname{rg}(A) = \\operatorname{rg}(A^t)') +
-            ': fa igual treballar per files o per columnes.');
+            ': tant és treballar per files o per columnes.');
         }
         h1 += figBarras([
           { etq: 'files m', valor: A.f, col: COL.azul },
@@ -1141,7 +1141,7 @@
     return S.shell(node, 'Els dos camins per al rang donen el mateix',
       'El rang es pot calcular de dues maneres: <b>esglaonant per Gauss</b> i comptant les files no ' +
       'nul·les, o buscant el <b>menor no nul de major ordre</b>. Els dos camins porten sempre al mateix ' +
-      'número. ' + EJ_MAT + ' A l\'esquerra veuràs l\'esglaonament amb els seus passos i a la dreta el menor ' +
+      'nombre. ' + EJ_MAT + ' A l\'esquerra veuràs l\'esglaonament amb els seus passos i a la dreta el menor ' +
       'testimoni. Amb el botó <b>«Comprova mil matrius a l\'atzar»</b> l\'applet genera mil matrius de ' +
       'dimensions variades, incloses les no quadrades, i comprova que els dos mètodes coincideixen en ' +
       'totes: el comptador queda a la vista.',
@@ -1247,7 +1247,7 @@
             'no nul que té (el que formen les columnes dels pivots).');
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + G.rango), 'pels dos mètodes');
         } else {
-          h1 += mal('Els dos camins donen números diferents (' + G.rango + ' i ' + RM.rango +
+          h1 += mal('Els dos camins donen nombres diferents (' + G.rango + ' i ' + RM.rango +
             '). Això no pot passar: si ho veus, avisa el professor amb la matriu que has escrit.');
         }
         if (RM.menorTestigo) {
@@ -1268,7 +1268,7 @@
         /* --- comprobador masivo --- */
         h1 += titulo('Comprovació massiva: mil matrius a l\'atzar');
         h1 += parrafo('Fes clic al botó <b>«Comprova mil matrius a l\'atzar»</b>: l\'applet genera mil matrius ' +
-          'de dimensions entre 1×1 i 4×5 (moltes d\'elles <b>no quadrades</b>) amb entrades senceres de −3 a ' +
+          'de dimensions entre 1×1 i 4×5 (moltes d\'elles <b>no quadrades</b>) amb entrades enteres de −3 a ' +
           '3, calcula el rang per Gauss i pel mètode dels menors, i compara els dos nombres.');
         if (!st.hechas) {
           h1 += pista('Encara no has fet clic al botó. Cada clic afegeix mil comprovacions més al ' +
@@ -1441,7 +1441,7 @@
             set: { A: ESC.tres4.replace(/; /g, '\n'), filas: '1 3', cols: '1 2', cual: 1 }
           },
           {
-            txt: 'Orla un element (ordre 1)', tip: 'molts orlats d\'ordre 2',
+            txt: 'Orlar un element (ordre 1)', tip: 'molts orlats d\'ordre 2',
             set: { A: ESC.tres4.replace(/; /g, '\n'), filas: '1', cols: '1', cual: 1 }
           },
           {
@@ -1554,7 +1554,7 @@
             clase: o.nulo ? 'detc-ko' : 'detc-ok'
           };
         });
-        h1 += S.tabla(['Nº', 'Què s\'afegeix', 'Menor d\'ordre ' + (h + 1) + ' resultant', 'Valor', 'Resultat'], tbl);
+        h1 += S.tabla(['Núm.', 'Què s\'afegeix', 'Menor d\'ordre ' + (h + 1) + ' resultant', 'Valor', 'Resultat'], tbl);
         h1 += figBarras([
           { etq: 'orlats no nuls', valor: L.length - nulos, col: COL.verde },
           { etq: 'orlats nuls', valor: nulos, col: COL.rojo },
@@ -1622,7 +1622,7 @@
     }
     genera('3x4');
 
-    return S.shell(node, 'Repte de rang autocorregit',
+    var api = S.shell(node, 'Repte de rang autocorregit',
       'L\'applet proposa una matriu i tu escrius el seu <b>rang</b>. Fes clic a <b>«Comprova»</b> i es corregeix a l\'' +
       'instant: si falles, apareix el raonament complet pel mètode dels orlats, pas a pas. ' +
       'La dificultat marca la mida de la matriu. El comptador d\'encerts es manté entre reptes. ' +
@@ -1665,7 +1665,7 @@
           }
         },
         {
-          id: 'ver', label: 'Visualitza la solució', type: 'button',
+          id: 'ver', label: 'Veure la solució', type: 'button',
           click: function () { st.verSol = true; }
         },
         {
@@ -1684,7 +1684,7 @@
 
         var h1 = titulo('Repte: quin és el rang d\'aquesta matriu?');
         h1 += caja('Matriu del repte, de dimensió ' + cap().dimTxt(A), cap().matTex(A));
-        h1 += parrafo('Escriu el rang a la casella <b>«La meva resposta»</b> i prem <b>«Comprova»</b>. ' +
+        h1 += parrafo('Escriu el rang a la casella <b>«La meva resposta»</b> i prem <b>«Comprova»</b> (o Retorn). ' +
           'Recorda la fita: ' + K('\\operatorname{rg}(A) \\le \\min(' + A.f + ', ' + A.c + ') = ' +
             Math.min(A.f, A.c)) + ', així que la resposta està entre 0 i ' + Math.min(A.f, A.c) + '.');
         h1 += S.kvs([
@@ -1695,8 +1695,8 @@
         ]);
 
         if (st.ultima && st.ultima.vacia) {
-          h1 += aviso('Escriu primer un nombre sencer a la casella <b>«La meva resposta»</b> (per exemple ' +
-            '<code>2</code>) i torna a prémer «Comprovar».');
+          h1 += aviso('Escriu primer un nombre enter a la casella <b>«La meva resposta»</b> (per exemple ' +
+            '<code>2</code>) i torna a prémer «Comprova».');
         } else if (st.ultima && st.ultima.acierto) {
           h1 += bien('<b>Correcte.</b> El rang és ' + K(String(rg)) + '. Mira avall el raonament per ' +
             'orlats per a confirmar que has arribat pel bon camí.');
@@ -1709,8 +1709,8 @@
                 'que el rang sigui almenys ' + rg + '.'));
         } else {
           h1 += pista('Comença per un element diferent de zero i ves orlant: és més ràpid que calcular ' +
-            'menors a la babalà. I si la matriu té una fila que és combinació de les altres, el rang ' +
-            'baixa segur.');
+            'menors a la babalà. I si la matriu té una fila que és combinació de les altres, segur que el rang ' +
+            'és més petit que el nombre de files.');
         }
 
         if (st.verSol) {
@@ -1743,11 +1743,15 @@
           h1 += parrafo('Comprovació per Gauss: ' + K('\\operatorname{rg}(A) = ' + cap().rango(A)) +
             '. Fes clic a <b>«Nou repte»</b> per a una altra matriu; pots pujar la dificultat canviant la mida.');
         } else {
-          h1 += pista('Quan vulguis rendir-te, prem <b>«Visualitza la solució»</b>: apareixerà el raonament ' +
+          h1 += pista('Quan vulguis rendir-te, prem <b>«Veure la solució»</b>: apareixerà el raonament ' +
             'sencer per orlats. Ull: això no compta com a encert.');
         }
         return h1;
       }));
+    api.ctl.resp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); api.ctl.corrige.click(); }
+    });
+    return api;
   };
 
   /* ==================================================================
@@ -1757,9 +1761,9 @@
     return S.shell(node, 'Rang d\'una matriu amb un paràmetre',
       'Quan la matriu porta un paràmetre, el rang pot canviar segons el valor que prengui. El pla és ' +
       'sempre el mateix: es calcula el menor de major ordre en funció de ' + K('k') + ', es resol ' +
-      K('\\det = 0') + ', i els valors de ' + K('k') + ' que salin són els <b>valors crítics</b>; en cada ' +
+      K('\\det = 0') + ', i els valors de ' + K('k') + ' que surtin són els <b>valors crítics</b>; en cada ' +
       'un es recalcula el rang, i per als altres valors es dona el <b>cas general</b>. ' + EJ_PAR + ' ' +
-      'El control lliscant substitueix ' + K('k') + ' per un número concret per a veure\'l.',
+      'El control lliscant substitueix ' + K('k') + ' per un nombre concret per a veure\'l.',
       [
         {
           id: 'P', label: 'Matriu amb paràmetre (una fila per línia)', type: 'textarea', rows: 4,

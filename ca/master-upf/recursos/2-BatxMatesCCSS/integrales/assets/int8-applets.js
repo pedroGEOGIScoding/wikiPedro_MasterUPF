@@ -830,7 +830,7 @@
     shell(node, t('Del velocímetro a la distancia', 'Del velocímetre a la distància', 'From speed to distance'),
       t('La distancia recorrida es el <b>área</b> que queda bajo la gráfica velocidad–tiempo. Cambia el tipo de movimiento y la duración.',
         'La distància recorreguda és l’<b>àrea</b> que queda sota la gràfica velocitat–temps. Canvia el tipus de moviment i la durada.',
-        'The distance travelled is the <b>area</b> under the speed–time graph. Change the type of motion and the duration.'), [
+        'The distance traveled is the <b>area</b> under the speed–time graph. Change the type of motion and the duration.'), [
       { id: 'tipo', label: t('Movimiento', 'Moviment', 'Motion'), type: 'select', value: 'cte', options: [
         { value: 'cte', label: t('Velocidad constante', 'Velocitat constant', 'Constant speed') },
         { value: 'lin', label: t('Acelera poco a poco', 'Accelera a poc a poc', 'Speeds up steadily') },
@@ -856,7 +856,7 @@
       return kvs([[t('Distancia = área', 'Distància = àrea', 'Distance = area'), nu(d, 2) + ' km']]) + KD(formula) +
         grafica({ x0: -0.3, x1: 6.4, y0: -10, y1: 145, segs: [{ f: f, a: 0, b: T }], areas: [{ f: f, a: 0, b: T }],
           alt: t('Velocidad frente a tiempo con el área sombreada', 'Velocitat davant del temps amb l’àrea ombrejada', 'Speed against time with the area shaded'),
-          pie: t('Eje X: horas. Eje Y: km/h. Área sombreada: kilómetros.', 'Eix X: hores. Eix Y: km/h. Àrea ombrejada: quilòmetres.', 'X axis: hours. Y axis: km/h. Shaded area: kilometres.') });
+          pie: t('Eje X: horas. Eje Y: km/h. Área sombreada: kilómetros.', 'Eix X: hores. Eix Y: km/h. Àrea ombrejada: quilòmetres.', 'X axis: hours. Y axis: km/h. Shaded area: kilometers.') });
     });
   };
 
@@ -891,7 +891,7 @@
       return KD('F(x)=' + F_ + '\\quad\\Rightarrow\\quad F\'(x)=' + D.f + '=f(x)') +
         kvs([[t('Pendiente en ', 'Pendent a ', 'Slope at ') + 'x₀ = ' + nu(x0, 1), nu(m, 3)]]) +
         grafica({ x0: -3, x1: 3, y0: -6, y1: 8, segs: segs, pts: pts,
-          pie: t('Azul: la primitiva elegida. Gris: otras. Naranja: tangentes paralelas.', 'Blau: la primitiva triada. Gris: altres. Taronja: tangents paral·leles.', 'Blue: the chosen primitive. Grey: others. Orange: parallel tangents.') });
+          pie: t('Azul: la primitiva elegida. Gris: otras. Naranja: tangentes paralelas.', 'Blau: la primitiva triada. Gris: altres. Taronja: tangents paral·leles.', 'Blue: the chosen primitive. Gray: others. Orange: parallel tangents.') });
     });
   };
 
@@ -939,9 +939,9 @@
       [], [
         { q: K('\\displaystyle\\int 4x^3\\,dx'), ops: ops('12x^2+k', 'x^4+k', '4x^4+k'), ok: 1, por: K('(x^4)\'=4x^3') + '.' },
         { q: K('\\displaystyle\\int 5\\cos x\\,dx'), ops: ops('5' + SEN() + ' x+k', '-5' + SEN() + ' x+k', '5\\cos x+k'), ok: 0, por: t('El 5 sale fuera y ', 'El 5 surt fora i ', 'The 5 comes out and ') + K('(' + SEN() + ' x)\'=\\cos x') + '.' },
-        { q: K('\\displaystyle\\int e^{2x}\\,dx'), ops: ops('2e^{2x}+k', 'e^{2x}+k', '\\dfrac{e^{2x}}{2}+k'), ok: 2, por: t('Falta un 2, que se compensa dividiendo entre 2.', 'Falta un 2, que es compensa dividint entre 2.', 'A 2 is missing and is compensated by dividing by 2.') },
+        { q: K('\\displaystyle\\int e^{2x}\\,dx'), ops: ops('2e^{2x}+k', 'e^{2x}+k', '\\dfrac{e^{2x}}{2}+k'), ok: 2, por: t('Falta un 2, que se compensa dividiendo entre 2.', 'Falta un 2, que es compensa dividint per 2.', 'A 2 is missing and is compensated by dividing by 2.') },
         { q: K('\\displaystyle\\int \\dfrac{1}{x^2}\\,dx'), ops: ops('\\ln(x^2)+k', '-\\dfrac{1}{x}+k', '\\dfrac{1}{x}+k'), ok: 1, por: K('x^{-2}\\to\\dfrac{x^{-1}}{-1}=-\\dfrac1x') + '. ' + t('No es un logaritmo.', 'No és un logaritme.', 'It is not a logarithm.') },
-        { q: K('\\displaystyle\\int (3x+1)^2\\,dx'), ops: ops('\\dfrac{(3x+1)^3}{9}+k', '\\dfrac{(3x+1)^3}{3}+k', '(3x+1)^3+k'), ok: 0, por: t('Hay que dividir entre el exponente 3 y entre la derivada 3.', 'Cal dividir entre l’exponent 3 i entre la derivada 3.', 'Divide by the exponent 3 and by the derivative 3.') }
+        { q: K('\\displaystyle\\int (3x+1)^2\\,dx'), ops: ops('\\dfrac{(3x+1)^3}{9}+k', '\\dfrac{(3x+1)^3}{3}+k', '(3x+1)^3+k'), ok: 0, por: t('Hay que dividir entre el exponente 3 y entre la derivada 3.', 'Cal dividir per l’exponent 3 i per la derivada 3.', 'Divide by the exponent 3 and by the derivative 3.') }
       ]);
   };
 

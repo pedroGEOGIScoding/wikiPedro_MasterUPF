@@ -1165,7 +1165,7 @@
       ' y se aplica en cinco pasos: el determinante (si es cero, se acabó), los adjuntos uno a uno, ' +
       'la matriz de los adjuntos, su transpuesta y, por último, dividir entre ' + K('|A|') +
       ' y comprobar. Escribe la matriz por filas: <code>1 2 3; 0 1 4; 5 6 0</code> (o una fila por línea; valen fracciones como <code>1/2</code> y decimales con coma como <code>0,5</code>). ' +
-      'Usa <b>Siguiente paso</b> para avanzar de uno en uno, o <b>Ver todos los pasos</b> para verlos de golpe.',
+      'Usa <b>Paso siguiente</b> para avanzar de uno en uno, o <b>Ver todos los pasos</b> para verlos de golpe.',
       [
         {
           id: 'A', label: 'Matriz A (una fila por línea)', type: 'textarea', rows: 4,
@@ -1173,7 +1173,7 @@
         },
         { id: 'paso', label: 'Pasos vistos', type: 'number', min: 1, max: 5, value: 1, ancho: '9rem' },
         {
-          id: 'sig', label: 'Siguiente paso', type: 'button',
+          id: 'sig', label: 'Paso siguiente', type: 'button',
           click: function (c) { c.paso.value = String(Math.min(5, ent(c.paso.value, 1, 5, 1) + 1)); }
         },
         {
@@ -1279,7 +1279,7 @@
         }
         h += bien('<b>' + K('|A| = ' + FT(D) + ' \\ne 0') + '</b>: la matriz es <b>regular</b> y la inversa existe (y es única). Podemos seguir.');
         if (vistos < 2) {
-          h += aviso('Pulsa <b>Siguiente paso</b> para calcular los adjuntos, uno a uno.');
+          h += aviso('Pulsa <b>Paso siguiente</b> para calcular los adjuntos, uno a uno.');
           return h;
         }
 
@@ -1300,7 +1300,7 @@
         }
         h += S.tabla(['Adjunto', 'Lugar', 'Signo', 'Menor complementario', 'Valor'], filasAdj);
         if (vistos < 3) {
-          h += aviso('Pulsa <b>Siguiente paso</b> para escribir la matriz de los adjuntos.');
+          h += aviso('Pulsa <b>Paso siguiente</b> para escribir la matriz de los adjuntos.');
           return h;
         }
 
@@ -1308,7 +1308,7 @@
         h += titulo(PASOS_INV[2]);
         h += S.paso(3, 'Cada adjunto se escribe en el mismo lugar que ocupa su elemento en A.' + KD(res.pasos[1].tex));
         if (vistos < 4) {
-          h += aviso('Pulsa <b>Siguiente paso</b> para transponerla.');
+          h += aviso('Pulsa <b>Paso siguiente</b> para transponerla.');
           return h;
         }
 
@@ -1318,7 +1318,7 @@
         h += figTransp(res.adj, res.adjT);
         h += parrafo('<b>Error típico.</b> Olvidar la transposición. Salvo que la matriz de los adjuntos sea simétrica, sale otra matriz y la comprobación final falla, también en el orden 2.');
         if (vistos < 5) {
-          h += aviso('Pulsa <b>Siguiente paso</b> para dividir entre el determinante y comprobar.');
+          h += aviso('Pulsa <b>Paso siguiente</b> para dividir entre el determinante y comprobar.');
           return h;
         }
 
@@ -2180,7 +2180,7 @@
       'Ejercicios generados al azar de todo el tema. Elige el <b>tipo</b> y la <b>dificultad</b>, ' +
       'escribe la respuesta en la casilla y pulsa <b>Comprobar</b> (o Intro). Los n\u00FAmeros se escriben como ' +
       '<code>-3</code>, <code>0,5</code> o <code>-1/3</code>: las fracciones se dan <b>exactas</b>, ' +
-      'nunca como <code>0,3333</code>. Con <b>Ejercicio nuevo</b> pasas al siguiente; con <b>Ver la ' +
+      'nunca como <code>0,3333</code>. Con <b>Otro ejercicio</b> pasas al siguiente; con <b>Ver la ' +
       'soluci\u00F3n</b> aparece la resoluci\u00F3n completa paso a paso. La <b>semilla</b> fija la ' +
       'serie: con la misma semilla salen siempre los mismos ejercicios. En el marcador cuenta la primera respuesta que compruebes en cada ejercicio.',
       [
@@ -2206,7 +2206,7 @@
           click: function (c) { c._chk = true; }
         },
         {
-          id: 'nuevo', label: 'Ejercicio nuevo', type: 'button',
+          id: 'nuevo', label: 'Otro ejercicio', type: 'button',
           click: function (c) {
             c.n.value = String(Math.min(199, ent(c.n.value, 1, 199, 1) + 1));
             c.resp.value = '';

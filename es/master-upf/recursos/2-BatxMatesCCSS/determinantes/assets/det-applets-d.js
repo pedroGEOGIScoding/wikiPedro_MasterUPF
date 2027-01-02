@@ -562,7 +562,7 @@
           click: function () { nivel = Math.min(4, nivel + 1); }
         },
         { id: 'todo', label: 'Ver todo', type: 'button', click: function () { nivel = 4; } },
-        { id: 'reinicia', label: 'Reiniciar', type: 'button', click: reinicia },
+        { id: 'reinicia', label: 'Empezar de nuevo', type: 'button', click: reinicia },
         chips([
           {
             txt: 'Clásico sin ceros', tip: 'los cuatro menores hay que calcularlos',
@@ -1229,7 +1229,7 @@
           click: function () { visible = visible + 1; }
         },
         { id: 'todo', label: 'Resolver entero', type: 'button', click: function () { visible = 999; } },
-        { id: 'reinicia', label: 'Reiniciar', type: 'button', click: reinicia },
+        { id: 'reinicia', label: 'Empezar de nuevo', type: 'button', click: reinicia },
         chips([
           {
             txt: 'Orden 4 clásico', tip: 'pivote 1 en la primera fila',
@@ -1796,7 +1796,7 @@
       ' lo <b>multiplica por k</b> y solo ' + K('F_i \\to F_i + kF_j') + ' lo deja <b>intacto</b>. ' +
       'Escribe la matriz por filas: <code>2 1 3; 1 0 2; 3 2 1</code> (o una fila por línea); valen ' +
       'fracciones: <code>1/2 3; 0 -2</code>. Las filas se numeran <b>desde 1</b>. Con ' +
-      '<b>Deshacer</b> quitas el último movimiento y con <b>Reiniciar</b> vuelves a la matriz de partida.',
+      '<b>Deshacer</b> quitas el último movimiento y con <b>Empezar de nuevo</b> vuelves a la matriz de partida.',
       [
         {
           id: 'A', label: 'Matriz de partida (una fila por línea)', type: 'textarea', rows: 5,
@@ -1821,7 +1821,7 @@
           }
         },
         { id: 'deshacer', label: 'Deshacer', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reiniciar', type: 'button', click: limpia },
+        { id: 'reiniciar', label: 'Empezar de nuevo', type: 'button', click: limpia },
         chips([
           {
             txt: 'Empezar de cero (orden 3)', tip: 'matriz limpia',
@@ -1905,8 +1905,8 @@
         if (ultimo && !ultimo.ok) lista.push(ultimo.error);
         if (descartados > 0) {
           lista.push('He descartado ' + descartados + ' movimiento(s) del historial porque ' +
-            'nombraban filas que no existen en una matriz de orden ' + n + '. Pulsa Reiniciar si ' +
-            'quieres empezar limpio.');
+            'nombraban filas que no existen en una matriz de orden ' + n + '. Pulsa <b>Empezar de nuevo</b> si ' +
+            'quieres partir de cero.');
         }
         h += avisos(lista);
 
@@ -1966,7 +1966,7 @@
           h += bien('La cuenta cuadra: el determinante actual es exactamente el original ' +
             'multiplicado por el coeficiente acumulado.');
         } else {
-          h += mal('Algo no cuadra en el seguimiento. Pulsa <b>Reiniciar</b> y avisa al profesor.');
+          h += mal('Algo no cuadra en el seguimiento. Pulsa <b>Empezar de nuevo</b> y avisa al profesor.');
         }
 
         if (igF(sim.coef, F1())) {

@@ -5,7 +5,7 @@ filename: 11-rango-de-una-matriz
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "The rank of a matrix defined as the order of its largest non-zero minor, its equivalence with the number of linearly independent rows and with the rank obtained by Gaussian elimination, the bound rg(A) ≤ min(m, n), the equality of rg(A) and the rank of the transpose, and the determinant test for square matrices."
+description: "The rank of a matrix defined as the order of its largest non-zero minor, its equivalence with the number of linearly independent rows and with the rank obtained by Gaussian elimination, the bound rank(A) ≤ min(m, n), the equality of rank(A) and the rank of the transpose, and the determinant test for square matrices."
 categories: [Determinants, Rank, Linear dependence, Gaussian elimination, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
@@ -43,9 +43,9 @@ It is unusual in mathematics for three such different paths to lead to the same 
 ::: {.callout-note}
 ## Definition: rank of a matrix
 
-The **rank** of a matrix $A$ of dimension $m\times n$, written $\operatorname{rg}(A)$, is the **order of the largest non-zero minor of $A$**.
+The **rank** of a matrix $A$ of dimension $m\times n$, written $\operatorname{rank}(A)$, is the **order of the largest non-zero minor of $A$**.
 
-In other words, $\operatorname{rg}(A) = h$ if both of the following conditions hold:
+In other words, $\operatorname{rank}(A) = h$ if both of the following conditions hold:
 
 - there is **some** minor of order $h$ with a non-zero value, and
 - **all** minors of order $h+1$ are zero, if there are any minors of that order.
@@ -55,8 +55,8 @@ By convention, the rank of the zero matrix is $0$, because it has no non-zero mi
 
 The definition has a two-part structure that is worth learning by heart, because it is the one you must reproduce in any argument about ranks:
 
-- To show that $\operatorname{rg}(A) \ge h$ it is enough to **exhibit one** non-zero minor of order $h$. It is a statement of existence, proved by showing an example.
-- To show that $\operatorname{rg}(A) < h+1$ you must check that **all** minors of order $h+1$ are zero. It is a universal statement, and one case is not enough.
+- To show that $\operatorname{rank}(A) \ge h$ it is enough to **exhibit one** non-zero minor of order $h$. It is a statement of existence, proved by showing an example.
+- To show that $\operatorname{rank}(A) < h+1$ you must check that **all** minors of order $h+1$ are zero. It is a universal statement, and one case is not enough.
 
 ::: {.callout-caution}
 ## The classic mistake: settling the rank with a single zero minor
@@ -76,7 +76,7 @@ $$
 = 1\cdot(30-1) - 3\cdot(10-0) + 0 = -1 \neq 0
 $$
 
-There is a non-zero minor of order $3$, so $\operatorname{rg}(A) = 3$: anyone who had stopped at the first minor would have given a **wrong** answer. Only when all **four** minors of order $3$ are zero can we say that the rank is less than $3$.
+There is a non-zero minor of order $3$, so $\operatorname{rank}(A) = 3$: anyone who had stopped at the first minor would have given a **wrong** answer. Only when all **four** minors of order $3$ are zero can we say that the rank is less than $3$.
 :::
 
 ### Worked example 1: rank of a $2\times 3$ matrix
@@ -87,7 +87,7 @@ $$
 A = \begin{pmatrix} 1 & -2 & 1 \\ 0 & 0 & -2 \end{pmatrix}
 $$
 
-**Highest possible order.** Since $\min\{2,3\} = 2$, the largest minor that can be formed has order $2$, and therefore $\operatorname{rg}(A) \le 2$.
+**Highest possible order.** Since $\min\{2,3\} = 2$, the largest minor that can be formed has order $2$, and therefore $\operatorname{rank}(A) \le 2$.
 
 **Look for a non-zero minor of order $2$.** With columns $1$ and $3$:
 
@@ -98,7 +98,7 @@ $$
 **Conclusion.** We have found a non-zero minor of the highest possible order, so there is nothing left to check:
 
 $$
-\operatorname{rg}(A) = 2
+\operatorname{rank}(A) = 2
 $$
 
 Notice the detail: the first minor that occurs to almost everyone, the one with columns $1$ and $2$, equals $\begin{vmatrix} 1 & -2 \\ 0 & 0 \end{vmatrix} = 0$. If we had stopped there, we would have wrongly concluded that the rank is $1$. **A zero minor settles nothing.**
@@ -111,16 +111,16 @@ $$
 B = \begin{pmatrix} 2 & -4 & 6 \\ -1 & 2 & -3 \\ 3 & -6 & 9 \end{pmatrix}
 $$
 
-**Bound.** $\operatorname{rg}(B)\le 3$.
+**Bound.** $\operatorname{rank}(B)\le 3$.
 
-**Minors of order $3$.** There is only one, the determinant itself. Since $F_2 = -\tfrac12 F_1$, there are two proportional rows and therefore $|B| = 0$. So $\operatorname{rg}(B) \le 2$.
+**Minors of order $3$.** There is only one, the determinant itself. Since $F_2 = -\tfrac12 F_1$, there are two proportional rows and therefore $|B| = 0$. So $\operatorname{rank}(B) \le 2$.
 
-**Minors of order $2$.** There are $\dbinom{3}{2}\dbinom{3}{2} = 9$ of them. Let us see that they all vanish without computing them one by one: in $B$ we have $F_2 = -\tfrac12 F_1$ and $F_3 = \tfrac32 F_1$, that is, **all three rows are proportional to each other**. Any $2\times 2$ submatrix inherits this proportionality between its two rows, and a determinant with two proportional rows is zero. All nine minors of order $2$ are zero and $\operatorname{rg}(B)\le 1$.
+**Minors of order $2$.** There are $\dbinom{3}{2}\dbinom{3}{2} = 9$ of them. Let us see that they all vanish without computing them one by one: in $B$ we have $F_2 = -\tfrac12 F_1$ and $F_3 = \tfrac32 F_1$, that is, **all three rows are proportional to each other**. Any $2\times 2$ submatrix inherits this proportionality between its two rows, and a determinant with two proportional rows is zero. All nine minors of order $2$ are zero and $\operatorname{rank}(B)\le 1$.
 
 **Minors of order $1$.** The entry $a_{11} = 2 \neq 0$ is a non-zero minor of order $1$. Therefore
 
 $$
-\operatorname{rg}(B) = 1
+\operatorname{rank}(B) = 1
 $$
 
 **Reading.** The matrix has nine entries, and all its information comes down to a single row; the other two are rescaled copies.
@@ -134,7 +134,7 @@ Let $r$ be the maximum number of linearly independent rows of $A$ and let $s$ be
 
 **First, $s \le r$.** If there is a non-zero minor of order $s$, formed with certain $s$ rows of $A$, then those $s$ rows are linearly independent: if one of them were a linear combination of the others, that relation would be inherited by the submatrix and the determinant would be zero, contrary to the assumption. So $A$ has at least $s$ independent rows, that is, $r \ge s$.
 
-**Second, $r \le s$.** If $A$ has $r$ linearly independent rows, keep the $R$ submatrix of size $r\times n$ formed only by them. Its $r$ rows are independent, so $\operatorname{rg}(R) = r$ as a number of independent rows; and since the row rank equals the column rank, $R$ also has $r$ independent columns. Choosing those $r$ columns gives a square submatrix of order $r$ whose **columns** are independent (they are the ones we chose), and a square matrix with all its columns independent has a non-zero determinant. That determinant is a non-zero minor of order $r$ of $A$, so $s \ge r$.
+**Second, $r \le s$.** If $A$ has $r$ linearly independent rows, keep the $R$ submatrix of size $r\times n$ formed only by them. Its $r$ rows are independent, so $\operatorname{rank}(R) = r$ as a number of independent rows; and since the row rank equals the column rank, $R$ also has $r$ independent columns. Choosing those $r$ columns gives a square submatrix of order $r$ whose **columns** are independent (they are the ones we chose), and a square matrix with all its columns independent has a non-zero determinant. That determinant is a non-zero minor of order $r$ of $A$, so $s \ge r$.
 
 From the two inequalities it follows that $r = s$: **the order of the largest non-zero minor is the number of independent lines**. The two definitions name the same number, and from now on we will use whichever is more convenient.
 :::
@@ -145,7 +145,7 @@ From the two inequalities it follows that $r = s$: **the order of the largest no
 **Fundamental bound.** Since the order of a minor cannot exceed $\min\{m,n\}$,
 
 $$
-0 \le \operatorname{rg}(A) \le \min\{m,\, n\}
+0 \le \operatorname{rank}(A) \le \min\{m,\, n\}
 $$
 
 A rank greater than that minimum is impossible and reveals a calculation error.
@@ -153,14 +153,14 @@ A rank greater than that minimum is impossible and reveals a calculation error.
 **Rank of the transpose.** The minors of $A^{t}$ are exactly the transposes of the minors of $A$ —swapping rows and columns when choosing them is the same as transposing—, and transposing does not change the value of a determinant. Therefore $A$ and $A^{t}$ have the same non-zero minors and
 
 $$
-\operatorname{rg}(A) = \operatorname{rg}\!\left(A^{t}\right)
+\operatorname{rank}(A) = \operatorname{rank}\!\left(A^{t}\right)
 $$
 
-**Rank zero.** $\operatorname{rg}(A) = 0$ if and only if $A$ is the zero matrix, because a single non-zero entry is enough to have a non-zero minor of order $1$.
+**Rank zero.** $\operatorname{rank}(A) = 0$ if and only if $A$ is the zero matrix, because a single non-zero entry is enough to have a non-zero minor of order $1$.
 
-**Rank of the identity.** $\operatorname{rg}(I_n) = n$, because $|I_n| = 1 \neq 0$ is a non-zero minor of order $n$.
+**Rank of the identity.** $\operatorname{rank}(I_n) = n$, because $|I_n| = 1 \neq 0$ is a non-zero minor of order $n$.
 
-**Echelon matrix.** If $A$ is in echelon form with $k$ non-zero rows, taking those $k$ non-zero rows and the $k$ pivot columns gives a triangular submatrix with all its diagonal entries non-zero; its determinant is the product of that diagonal and does not vanish. Moreover, any minor of order $k+1$ uses at least one zero row, so it equals $0$. Hence $\operatorname{rg}(A) = k$.
+**Echelon matrix.** If $A$ is in echelon form with $k$ non-zero rows, taking those $k$ non-zero rows and the $k$ pivot columns gives a triangular submatrix with all its diagonal entries non-zero; its determinant is the product of that diagonal and does not vanish. Moreover, any minor of order $k+1$ uses at least one zero row, so it equals $0$. Hence $\operatorname{rank}(A) = k$.
 :::
 
 ### Applet · Rank as the order of the largest non-zero minor {.unnumbered}
@@ -180,7 +180,7 @@ When the matrix is square, the definition by minors gives an immediate test that
 Let $A$ be a square matrix of order $n$. Then:
 
 $$
-|A| \neq 0 \;\Longleftrightarrow\; \operatorname{rg}(A) = n
+|A| \neq 0 \;\Longleftrightarrow\; \operatorname{rank}(A) = n
 $$
 
 In that case we say that $A$ has **full rank**, that it is **non-singular** (or **invertible**), and that its $n$ rows are linearly independent.
@@ -221,7 +221,7 @@ $$
 **Conclusion.**
 
 $$
-\operatorname{rg}(C) = 2
+\operatorname{rank}(C) = 2
 $$
 
 **Check by dependence.** The determinant vanished because $F_3 = F_1 + F_2$: indeed, $2+1 = 3$, $-1+4 = 3$ and $3+(-2) = 1$. This fits with rank $2$: there are two independent rows and the third one follows from them.
@@ -248,19 +248,19 @@ $$
 
 **Route 1: by minors.**
 
-*Bound.* $\operatorname{rg}(D)\le\min\{3,4\} = 3$.
+*Bound.* $\operatorname{rank}(D)\le\min\{3,4\} = 3$.
 
 *A non-zero minor of order $2$.* Rows $1$ and $2$, columns $1$ and $3$:
 
 $$
 \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
-\;\Longrightarrow\; \operatorname{rg}(D)\ge 2
+\;\Longrightarrow\; \operatorname{rank}(D)\ge 2
 $$
 
 *The minors of order $3$.* There are four, one for each discarded column. But in $D$ we have $F_3 = F_1 + F_2$, and any submatrix of order $3$ uses all three rows, so it inherits that linear combination. A determinant with a row that is a linear combination of the others is zero, so **all four** minors of order $3$ vanish and
 
 $$
-\operatorname{rg}(D) = 2
+\operatorname{rank}(D) = 2
 $$
 
 **Route 2: by Gaussian elimination.** With $F_2 \to F_2 - 2F_1$ and $F_3 \to F_3 - 3F_1$:
@@ -275,7 +275,7 @@ $$
 \begin{pmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -6 \\ 0 & 0 & 0 & 0 \end{pmatrix}
 $$
 
-Two non-zero rows, so $\operatorname{rg}(D) = 2$. **The same result.**
+Two non-zero rows, so $\operatorname{rank}(D) = 2$. **The same result.**
 
 **Verdict.** In this case Gaussian elimination was shorter, and with numerical matrices it usually is. The advantage of the route by minors here was conceptual: the observation $F_3 = F_1 + F_2$ let us discard the four minors of order $3$ at once, without computing any of them.
 
@@ -322,11 +322,11 @@ So a particular minor that was zero may stop being zero: in $I_2$, with $F_1 \to
 ::: {.callout-tip}
 ## Where all this is heading
 
-Every system of linear equations can be written as $A\cdot X = B$, where $A$ is the coefficient matrix. Adding the column of constant terms gives the augmented matrix $A' = (A\,|\,B)$. The Rouché–Frobenius theorem states that the number of solutions is decided by comparing three numbers: $\operatorname{rg}(A)$, $\operatorname{rg}(A')$ and the number of unknowns $n$.
+Every system of linear equations can be written as $A\cdot X = B$, where $A$ is the coefficient matrix. Adding the column of constant terms gives the augmented matrix $A' = (A\,|\,B)$. The Rouché–Frobenius theorem states that the number of solutions is decided by comparing three numbers: $\operatorname{rank}(A)$, $\operatorname{rank}(A')$ and the number of unknowns $n$.
 
-- If $\operatorname{rg}(A) \neq \operatorname{rg}(A')$, the system is **inconsistent**: it has no solution.
-- If $\operatorname{rg}(A) = \operatorname{rg}(A') = n$, it is **consistent and determined**: a unique solution.
-- If $\operatorname{rg}(A) = \operatorname{rg}(A') < n$, it is **consistent and undetermined**: infinitely many solutions.
+- If $\operatorname{rank}(A) \neq \operatorname{rank}(A')$, the system is **inconsistent**: it has no solution.
+- If $\operatorname{rank}(A) = \operatorname{rank}(A') = n$, it is **consistent and determined**: a unique solution.
+- If $\operatorname{rank}(A) = \operatorname{rank}(A') < n$, it is **consistent and undetermined**: infinitely many solutions.
 
 Notice that the matrices $A$ and $A'$ have different numbers of columns, so the tool you need is the rank of **rectangular** matrices. And when the system depends on a parameter, those ranks have to be discussed case by case. That is why the machinery of minors we are building is essential and not mere decoration.
 :::
@@ -338,7 +338,7 @@ Notice that the matrices $A$ and $A'$ have different numbers of columns, so the 
 - **Forgetting the bound.** A rank greater than $\min\{m,n\}$ is impossible; writing the bound at the start avoids nonsense.
 - **Saying that the rank is $0$ because there are many zeros.** The rank is $0$ only for the zero matrix.
 - **Looking for the determinant of a rectangular matrix.** It does not exist. A rectangular matrix only has minors.
-- **Writing $\operatorname{rg}(A) = |A|$.** The rank is an order, not a value. The correct statement is: if $|A|\neq 0$ then $\operatorname{rg}(A) = n$.
+- **Writing $\operatorname{rank}(A) = |A|$.** The rank is an order, not a value. The correct statement is: if $|A|\neq 0$ then $\operatorname{rank}(A) = n$.
 - **Always choosing the first rows and columns.** The minor in the top left corner may vanish even though the rank is full; you are completely free to choose.
 - **Confusing “$|A| = 0$” with “$A$ is the zero matrix”.** A great many non-zero matrices have zero determinant.
 :::
@@ -348,23 +348,23 @@ Notice that the matrices $A$ and $A'$ have different numbers of columns, so the 
 
 A complete solution contains, in this order:
 
-1. The **bound**: $\operatorname{rg}(A)\le\min\{m,n\}$.
+1. The **bound**: $\operatorname{rank}(A)\le\min\{m,n\}$.
 2. The **witness minor**: a specific minor, with its rows and columns identified, whose computed value is not zero. This establishes the lower bound.
 3. The **vanishing of the next order**: all minors of the next higher order, computed or justified by a visible linear dependence.
-4. The **conclusion**: $\operatorname{rg}(A) = h$.
+4. The **conclusion**: $\operatorname{rank}(A) = h$.
 
 If you rely on a relation such as $F_3 = F_1 + F_2$ to discard several minors at once, **write it down and check it** entry by entry. It is a perfectly valid argument and saves a lot of work, but only if you prove that the relation holds.
 :::
 
 ## Summary of this section
 
-- The **rank** of $A$ is the **order of the largest non-zero minor of $A$**, written $\operatorname{rg}(A)$.
+- The **rank** of $A$ is the **order of the largest non-zero minor of $A$**, written $\operatorname{rank}(A)$.
 - This number equals the **maximum number of linearly independent rows (or columns)** and the number of non-zero rows of any echelon form of $A$: the three readings are equivalent.
-- To prove $\operatorname{rg}(A)\ge h$ **one** non-zero minor of order $h$ is enough; to prove $\operatorname{rg}(A)<h$ you need **all** those of order $h$ to be zero.
-- **Bound:** $0\le\operatorname{rg}(A)\le\min\{m,n\}$.
-- $\operatorname{rg}(A) = 0$ only for the zero matrix; $\operatorname{rg}(I_n) = n$.
-- $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$, because the minors of the transpose are the transposes of the minors, and transposing does not change a determinant.
-- If $A$ is square of order $n$: $\;|A|\neq 0 \Longleftrightarrow \operatorname{rg}(A) = n$. Then $A$ is **non-singular**; if $|A| = 0$ it is **singular**.
+- To prove $\operatorname{rank}(A)\ge h$ **one** non-zero minor of order $h$ is enough; to prove $\operatorname{rank}(A)<h$ you need **all** those of order $h$ to be zero.
+- **Bound:** $0\le\operatorname{rank}(A)\le\min\{m,n\}$.
+- $\operatorname{rank}(A) = 0$ only for the zero matrix; $\operatorname{rank}(I_n) = n$.
+- $\operatorname{rank}(A) = \operatorname{rank}(A^{t})$, because the minors of the transpose are the transposes of the minors, and transposing does not change a determinant.
+- If $A$ is square of order $n$: $\;|A|\neq 0 \Longleftrightarrow \operatorname{rank}(A) = n$. Then $A$ is **non-singular**; if $|A| = 0$ it is **singular**.
 - Elementary transformations **do not change the rank**: although a particular minor may go from zero to non-zero, the new rows are combinations of the old ones (and vice versa), so the number of independent rows is the same.
 - **Gaussian elimination** is preferable for numerical matrices; **minors** are essential with parameters and with square matrices whose inverse is also wanted.
 - The rank is the tool used to discuss the number of solutions of a linear system.
@@ -397,7 +397,7 @@ $$
 
 is non-singular or singular, and give its rank.
 
-**4.** It is known that $A$ has dimension $4\times 6$ and that $\operatorname{rg}(A) = 3$. Answer: **(a)** how many rows can be removed without changing the rank? **(b)** what is $\operatorname{rg}(A^{t})$? **(c)** can any minors of order $4$ of $A$ be non-zero?
+**4.** It is known that $A$ has dimension $4\times 6$ and that $\operatorname{rank}(A) = 3$. Answer: **(a)** how many rows can be removed without changing the rank? **(b)** what is $\operatorname{rank}(A^{t})$? **(c)** can any minors of order $4$ of $A$ be non-zero?
 
 **5.** Find the rank of
 
@@ -411,21 +411,21 @@ by minors and by Gaussian elimination, and compare the work each method requires
 
 **7.** Can a $5\times 3$ matrix have rank $4$? And rank $3$? And rank $0$ without being the zero matrix? Justify all three answers.
 
-**8.** Let $A$ be square of order $3$ with $|A| = 5$. Find $\operatorname{rg}(A)$, $\operatorname{rg}(A^{t})$ and $\operatorname{rg}(2A)$, justifying the last one with the property $|kA| = k^{n}|A|$.
+**8.** Let $A$ be square of order $3$ with $|A| = 5$. Find $\operatorname{rank}(A)$, $\operatorname{rank}(A^{t})$ and $\operatorname{rank}(2A)$, justifying the last one with the property $|kA| = k^{n}|A|$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** For $A$: the only minor of order $2$ is $\begin{vmatrix} 1 & -1 \\ 2 & -2 \end{vmatrix} = -2 + 2 = 0$, so the rank is less than $2$; and $a_{11} = 1 \neq 0$ is a non-zero minor of order $1$. Hence $\operatorname{rg}(A) = 1$.
+**1.** For $A$: the only minor of order $2$ is $\begin{vmatrix} 1 & -1 \\ 2 & -2 \end{vmatrix} = -2 + 2 = 0$, so the rank is less than $2$; and $a_{11} = 1 \neq 0$ is a non-zero minor of order $1$. Hence $\operatorname{rank}(A) = 1$.
 
-For $B$: the three minors of order $2$ contain the zero row, so they are all zero; and $b_{11} = 3\neq 0$. Therefore $\operatorname{rg}(B) = 1$.
+For $B$: the three minors of order $2$ contain the zero row, so they are all zero; and $b_{11} = 3\neq 0$. Therefore $\operatorname{rank}(B) = 1$.
 
-For $C$: all the entries are zero, there is no non-zero minor of any order and $\operatorname{rg}(C) = 0$. This is the only possible case of rank zero.
+For $C$: all the entries are zero, there is no non-zero minor of any order and $\operatorname{rank}(C) = 0$. This is the only possible case of rank zero.
 
 **2.** In $D$ we have $F_2 = 2F_1$ and $F_3 = 3F_1$: the three rows are proportional to each other. Any $2\times 2$ submatrix is made of two proportional rows, so its determinant is zero. Therefore all nine minors of order $2$ vanish and the rank is less than $2$. Since $d_{11} = 1\neq 0$,
 
 $$
-\operatorname{rg}(D) = 1
+\operatorname{rank}(D) = 1
 $$
 
 **3.** By Sarrus' rule, the positive products add up to $1\cdot 1\cdot 7 + (-1)\cdot(-1)\cdot 1 + 2\cdot 2\cdot(-4) = 7 + 1 - 16 = -8$ and the negative ones to $1\cdot 1\cdot 2 + 1\cdot(-1)\cdot(-4) + (-1)\cdot 2\cdot 7 = 2 + 4 - 14 = -8$. So $|E| = -8 - (-8) = 0$: the matrix is **singular** and has no inverse. Since
@@ -434,31 +434,31 @@ $$
 \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1 + 2 = 3 \neq 0
 $$
 
-we get $\operatorname{rg}(E) = 2$. And indeed $F_3 = 3F_1 - F_2$: $3\cdot 1 - 2 = 1$, $3\cdot(-1) - 1 = -4$ and $3\cdot 2 - (-1) = 7$.
+we get $\operatorname{rank}(E) = 2$. And indeed $F_3 = 3F_1 - F_2$: $3\cdot 1 - 2 = 1$, $3\cdot(-1) - 1 = -4$ and $3\cdot 2 - (-1) = 7$.
 
-**4.** **(a)** There are $4$ rows and only $3$ independent ones: you can remove **one** row (one that is a linear combination of three other independent rows) without changing the rank. **(b)** $\operatorname{rg}(A^{t}) = 3$, because the rank does not change under transposition; note that $A^{t}$ is $6\times 4$. **(c)** No. If some minor of order $4$ were non-zero, the rank would be at least $4$, and we know it is $3$. All minors of order $4$ of $A$ are zero.
+**4.** **(a)** There are $4$ rows and only $3$ independent ones: you can remove **one** row (one that is a linear combination of three other independent rows) without changing the rank. **(b)** $\operatorname{rank}(A^{t}) = 3$, because the rank does not change under transposition; note that $A^{t}$ is $6\times 4$. **(c)** No. If some minor of order $4$ were non-zero, the rank would be at least $4$, and we know it is $3$. All minors of order $4$ of $A$ are zero.
 
-**5.** *By minors.* Bound: $\operatorname{rg}(F)\le\min\{2,4\} = 2$. With columns $1$ and $2$,
+**5.** *By minors.* Bound: $\operatorname{rank}(F)\le\min\{2,4\} = 2$. With columns $1$ and $2$,
 
 $$
 \begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0
 $$
 
-so $\operatorname{rg}(F) = 2$, which is the highest possible. A single determinant of order $2$ and we are done.
+so $\operatorname{rank}(F) = 2$, which is the highest possible. A single determinant of order $2$ and we are done.
 
-*By Gaussian elimination.* The matrix is already in echelon form: the first pivot is in position $(1,1)$ and the second in $(2,2)$, with zeros below. Two non-zero rows, so $\operatorname{rg}(F) = 2$.
+*By Gaussian elimination.* The matrix is already in echelon form: the first pivot is in position $(1,1)$ and the second in $(2,2)$, with zeros below. Two non-zero rows, so $\operatorname{rank}(F) = 2$.
 
 *Comparison.* Here both methods are immediate because the matrix has the identity of order $2$ in its first two columns. In general, when the matrix is very wide and has few zeros, Gaussian elimination forces you to carry all the columns along, while the study by minors can stay within a small, well-chosen block.
 
-**6.** If $C_1$ and $C_2$ are proportional, the determinant of the matrix is zero by the property of proportional lines, so $\operatorname{rg}(A) < 3$, that is, $\operatorname{rg}(A)\le 2$. Since it does not have full rank, $|A| = 0$ and the matrix is singular: $A^{-1}$ does not exist.
+**6.** If $C_1$ and $C_2$ are proportional, the determinant of the matrix is zero by the property of proportional lines, so $\operatorname{rank}(A) < 3$, that is, $\operatorname{rank}(A)\le 2$. Since it does not have full rank, $|A| = 0$ and the matrix is singular: $A^{-1}$ does not exist.
 
-**7.** Rank $4$: **impossible**, because $\operatorname{rg}(A)\le\min\{5,3\} = 3$; besides, there are no minors of order $4$, since there are only three columns. Rank $3$: **possible**, it is the full rank for that dimension and is reached as soon as there is a non-zero minor of order $3$. Rank $0$ without being zero: **impossible**, because any non-zero entry is already a non-zero minor of order $1$ and guarantees rank at least $1$.
+**7.** Rank $4$: **impossible**, because $\operatorname{rank}(A)\le\min\{5,3\} = 3$; besides, there are no minors of order $4$, since there are only three columns. Rank $3$: **possible**, it is the full rank for that dimension and is reached as soon as there is a non-zero minor of order $3$. Rank $0$ without being zero: **impossible**, because any non-zero entry is already a non-zero minor of order $1$ and guarantees rank at least $1$.
 
-**8.** Since $|A| = 5 \neq 0$, the matrix is non-singular and $\operatorname{rg}(A) = 3$. Transposing does not change the rank, so $\operatorname{rg}(A^{t}) = 3$; this is also consistent with $|A^{t}| = |A| = 5$. For $2A$, with $n = 3$,
+**8.** Since $|A| = 5 \neq 0$, the matrix is non-singular and $\operatorname{rank}(A) = 3$. Transposing does not change the rank, so $\operatorname{rank}(A^{t}) = 3$; this is also consistent with $|A^{t}| = |A| = 5$. For $2A$, with $n = 3$,
 
 $$
 |2A| = 2^{3}\cdot|A| = 8\cdot 5 = 40 \neq 0
 $$
 
-so $\operatorname{rg}(2A) = 3$. In general, multiplying a matrix by a non-zero number never changes its rank: it amounts to multiplying every row by that number, which is an allowed elementary transformation.
+so $\operatorname{rank}(2A) = 3$. In general, multiplying a matrix by a non-zero number never changes its rank: it amounts to multiplying every row by that number, which is an allowed elementary transformation.
 :::

@@ -437,7 +437,7 @@
       size: 22, weight: '700', fill: COL.azulOsc
     });
     b += S.txt(W / 2, 62,
-      'Level ' + nivel + ' of 4 · expansion along the ' + (esFila ? 'row ' : 'column ') + i1,
+      'Level ' + nivel + ' of 4 · expansion along ' + (esFila ? 'row ' : 'column ') + i1,
       { size: 17, weight: '700', fill: COL.gris });
 
     /* --- nivel 1: el determinante de orden 4 --- */
@@ -562,7 +562,7 @@
           click: function () { nivel = Math.min(4, nivel + 1); }
         },
         { id: 'todo', label: 'View all', type: 'button', click: function () { nivel = 4; } },
-        { id: 'reinicia', label: 'Reset', type: 'button', click: reinicia },
+        { id: 'reinicia', label: 'Start again', type: 'button', click: reinicia },
         chips([
           {
             txt: 'Classic without zeros', tip: 'the four minors have to be calculated',
@@ -615,7 +615,7 @@
         var h = caja('Starting determinant, order 4', cap().detTex(A));
 
         h += titulo('Level 1 · choose the line of expansion');
-        h += parrafo(S.esc(ML.descripcion) + ' Here we expand along <b>' + D.tipo + ' ' +
+        h += parrafo(S.esc(ML.descripcion) + ' Here we expand along <b>' + (D.tipo === 'fila' ? 'row' : 'column') + ' ' +
           D.indice1 + '</b>, which has <b>' + D.ceros + '</b> ' +
           (D.ceros === 1 ? 'zero' : 'zeros') + ': each zero saves a whole ' +
           'determinant of order 3, because its term is 0.');
@@ -703,7 +703,7 @@
         ]);
         if (nivel < 4) {
           h += pista('you are on level ' + nivel + '. Press <b>Next step</b> ' +
-            plural(4 - nivel, 'time', 'times') + ' again, or <b>View all</b>.');
+            (4 - nivel) + ' more ' + (4 - nivel === 1 ? 'time' : 'times') + ', or <b>View all</b>.');
         } else {
           h += parrafo('<b>For the exam.</b> Write the expansion along the chosen line, ' +
             'showing the sign of each cofactor, solve each order-3 minor with Sarrus and ' +
@@ -1209,7 +1209,7 @@
     function reinicia() { visible = 1; }
 
     return S.shell(node, 'Method of creating zeros',
-      'The key property is this: <b>' + K('F_i \\to F_i + kF_j') + ' does not change the value of ' +
+      'The key property is this: <b>' + K('F_i \\to F_i + kF_j') + ' does not change the value of the ' +
       'determinant</b>. You choose a <b>pivot</b> (better if it is ' + K('1') + ' or ' + K('-1') +
       '), create zeros in the rest of its column and expand along that column: what remains is a ' +
       '<b>single term</b> and the order goes down by one. Write a matrix of order 3, 4 or 5 by rows: ' +
@@ -1229,7 +1229,7 @@
           click: function () { visible = visible + 1; }
         },
         { id: 'todo', label: 'Solve all', type: 'button', click: function () { visible = 999; } },
-        { id: 'reinicia', label: 'Reset', type: 'button', click: reinicia },
+        { id: 'reinicia', label: 'Start again', type: 'button', click: reinicia },
         chips([
           {
             txt: 'Classic order 4', tip: 'pivot 1 in the first row',
@@ -1437,7 +1437,7 @@
     b += S.txt(W / 2, 32, 'Each position, as a candidate for pivot',
       { size: 21, weight: '700', fill: COL.azulOsc });
     b += S.txt(W / 2, 58, 'green: 1 or −1 · orange: integer · red: fraction   ' +
-      '·   grey: value 0', { size: 17, weight: '700', fill: COL.gris });
+      '·   gray: value 0', { size: 17, weight: '700', fill: COL.gris });
     b += S.txt(W / 2, 84, 'thick purple box: your choice   ·   ' +
       'dashed blue box inside: the recommended one',
       { size: 16, weight: '700', fill: COL.morado });
@@ -1796,7 +1796,7 @@
       ' <b>multiplies it by k</b> and only ' + K('F_i \\to F_i + kF_j') + ' leaves it <b>unchanged</b>. ' +
       'Write the matrix by rows: <code>2 1 3; 1 0 2; 3 2 1</code> (or one row per line); you can use ' +
       'fractions: <code>1/2 3; 0 -2</code>. Rows are numbered <b>from 1</b>. With ' +
-      '<b>Undo</b> you remove the last move and with <b>Reset</b> you return to the starting matrix.',
+      '<b>Undo</b> you remove the last move and with <b>Start again</b> you return to the starting matrix.',
       [
         {
           id: 'A', label: 'Starting matrix (one row per line)', type: 'textarea', rows: 5,
@@ -1821,7 +1821,7 @@
           }
         },
         { id: 'deshacer', label: 'Undo', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reset', type: 'button', click: limpia },
+        { id: 'reiniciar', label: 'Start again', type: 'button', click: limpia },
         chips([
           {
             txt: 'Start from scratch (order 3)', tip: 'clean matrix',
@@ -1905,8 +1905,8 @@
         if (ultimo && !ultimo.ok) lista.push(ultimo.error);
         if (descartados > 0) {
           lista.push('I have discarded ' + descartados + ' move(s) from the history because ' +
-            'they named rows that do not exist in a matrix of ' + n + '. Press Reset if ' +
-            'you want to start afresh.');
+            'they named rows that do not exist in a matrix of ' + n + '. Press <b>Start again</b> if ' +
+            'you want a clean slate.');
         }
         h += avisos(lista);
 
@@ -1966,13 +1966,13 @@
           h += bien('It all checks out: the current determinant is exactly the original one ' +
             'multiplied by the cumulative coefficient.');
         } else {
-          h += mal('Something does not add up in the tracking. Press <b>Reset</b> and tell your teacher.');
+          h += mal('Something does not add up in the tracking. Press <b>Start again</b> and tell your teacher.');
         }
 
         if (igF(sim.coef, F1())) {
           h += bien('<b>Coefficient 1:</b> everything you have done leaves the determinant unchanged. That ' +
             'only happens if you have limited yourself to ' + K('F_i \\to F_i + kF_j') + ' (or if the signs and ' +
-            'factors have exactly cancelled out).');
+            'factors have exactly canceled out).');
         } else {
           h += aviso('<b>Coefficient ' + K(FT(sim.coef)) + ':</b> the determinant of the current ' +
             'matrix <b>is no longer</b> that of the original one. If you are calculating a determinant by creating ' +
@@ -1986,7 +1986,7 @@
           'accumulated sign = <b>' + (sim.signo > 0 ? '+1' : '\u22121') + '</b>',
           'accumulated factor = <b>' + NT(sim.factor) + '</b>',
           '|original| = <b>' + NT(sim.detOriginal) + '</b>',
-          '|actual| = <b>' + NT(sim.detActual) + '</b>'
+          '|current| = <b>' + NT(sim.detActual) + '</b>'
         ]);
         h += parrafo('<b>The warning to memorize.</b> Of the three elementary operations, ' +
           'only ' + K('F_i \\to F_i + kF_j') + ' preserves the determinant. ' +

@@ -208,10 +208,10 @@
           h += err(t('No se puede aplicar Cramer directamente porque ', 'No es pot aplicar Cramer directament perquè ', 'Cramer’s rule cannot be applied directly because ') + k('|A| = 0') +
             t('. Estudia el sistema con Rouché-Frobenius y, si es compatible, usa la <b>generalización</b> de Cramer (apartado 3.6).',
               '. Estudia el sistema amb Rouché-Frobenius i, si és compatible, fes servir la <b>generalització</b> de Cramer (apartat 3.6).',
-              '. Study the system with Rouché-Frobenius and, if it is consistent, use the <b>generalisation</b> of Cramer’s rule (section 3.6).'));
+              '. Study the system with Rouché-Frobenius and, if it is consistent, use the <b>generalization</b> of Cramer’s rule (section 3.6).'));
         } else {
           h += err(t('Cramer directo exige una matriz <b>cuadrada</b>. Con ' + nEc(p.m) + ' y ' + nInc(n) + ' no hay determinante de ', 'Cramer directe exigeix una matriu <b>quadrada</b>. Amb ' + nEc(p.m) + ' i ' + nInc(n) + ' no hi ha determinant d’', 'Direct Cramer requires a <b>square</b> matrix. With ' + nEc(p.m) + ' and ' + nInc(n) + ' there is no determinant of ') +
-            k('A') + t('. Usa la generalización del apartado 3.6.', '. Fes servir la generalització de l’apartat 3.6.', '. Use the generalisation in section 3.6.'));
+            k('A') + t('. Usa la generalización del apartado 3.6.', '. Fes servir la generalització de l’apartat 3.6.', '. Use the generalization in section 3.6.'));
         }
         h += info(t('Para tu información, el sistema es ', 'Per a la teva informació, el sistema és ', 'For your information, the system is ') + etiqueta(S.analiza(p.A, p.b).tipo) + '.');
         return h;
@@ -276,7 +276,7 @@
   }
 
   S.reg('cramergen', function (node) {
-    build(node, t('Cramer generalizado', 'Cramer generalitzat', 'Generalised Cramer'),
+    build(node, t('Cramer generalizado', 'Cramer generalitzat', 'Generalized Cramer'),
       t('Cramer también sirve para sistemas compatibles indeterminados o con distinto número de ecuaciones que de incógnitas: se eligen tantas ecuaciones como el rango y las incógnitas sobrantes pasan al segundo miembro como parámetros.',
         'Cramer també serveix per a sistemes compatibles indeterminats o amb diferent nombre d’equacions que d’incògnites: es trien tantes equacions com el rang i les incògnites sobrants passen al segon membre com a paràmetres.',
         'Cramer’s rule also works for indeterminate systems, or when equations and unknowns differ in number: keep as many equations as the rank and move the extra unknowns to the right-hand side as parameters.') + ' ' + FORMATO,
@@ -748,8 +748,8 @@
     resp.type = 'text'; resp.className = 'mx-in'; resp.setAttribute('autocomplete', 'off');
     var campoResp = campo(t('Tu respuesta', 'La teva resposta', 'Your answer'), resp);
     var bC = chip(t('Comprobar', 'Comprova', 'Check'), 'ap-chip ap-chip-accion', function () { comprobar(resp.value); });
-    chip(t('Ver solución', 'Mostra la solució', 'Show solution'), 'ap-chip', solucion);
-    chip(t('Otro ejercicio', 'Un altre exercici', 'New exercise'), 'ap-chip', nuevo);
+    chip(t('Ver la solución', 'Veure la solució', 'Show the solution'), 'ap-chip ap-chip-accion', solucion);
+    chip(t('Otro ejercicio', 'Un altre exercici', 'Another exercise'), 'ap-chip ap-chip-accion', nuevo);
 
     var est = {}, aciertos = 0, intentos = 0;
     function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }

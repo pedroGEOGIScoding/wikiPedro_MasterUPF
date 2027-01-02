@@ -5,7 +5,7 @@ filename: 05-regla-de-cramer
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Cramer's rule gives each unknown as a quotient of determinants, without row-reducing and without depending on the others. It requires as many equations as unknowns and non-zero determinant, and its great advantage is that a single unknown can be calculated if it is the only thing that is asked."
+description: "Cramer's rule gives each unknown as a quotient of determinants, without row-reducing and independently of the others. It requires as many equations as unknowns and a non-zero determinant, and its great advantage is that a single unknown can be calculated on its own if that is all that is asked."
 categories: [Systems of Equations, Cramer's rule, Determinants, Cramer System, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
@@ -22,13 +22,13 @@ format:
 
 ## A formula for every unknown
 
-Gauss obtains the unknowns in chain: first the last, and with it the previous. Cramer does something different: give **an independent formula for each**.
+Gaussian elimination finds the unknowns in a chain: first the last one, and with it the one before. Cramer does something different: it gives **an independent formula for each one**.
 
 That has a very practical consequence. If an exam asks for only the value of $z$, with Cramer you calculate two determinants and you are done. With Gauss you would have to solve the whole system.
 
 ## The statement
 
-Given a system of $n$ equations with $n$ if the determinant of the coefficient matrix is **non-zero**, then the system is consistent determined and its solution is:
+Given a system of $n$ equations with $n$ unknowns, if the determinant of the coefficient matrix is **non-zero**, then the system is consistent with a unique solution, and the solution is:
 
 $$
 x_i = \frac{|A_i|}{|A|}
@@ -39,13 +39,13 @@ where $A_i$ is the matrix resulting from **substituting in $A$ the coefficient c
 ::: {.callout-important}
 ## The two conditions, and why they suffice
 
-**So many equations as unknowns**, so that $A$ it is square and has a determinant.
+**As many equations as unknowns**, so that $A$ is square and has a determinant.
 
 **$|A| \neq 0$**, to be able to divide.
 
-And look at what is deduced for free: if $|A| \neq 0$, then $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = n$ and, by Rouche-Frobenius, the system is **consistent determined**. Cramer’s own condition guarantees that the solution exists and is unique.
+And look at what comes for free: if $|A| \neq 0$, then $\operatorname{rank}(A) = \operatorname{rank}(A^{*}) = n$ and, by Rouché–Frobenius, the system is **consistent and determinate**. Cramer’s own condition guarantees that the solution exists and is unique.
 
-Systems that meet both conditions are called **cramer Systems**.
+Systems that meet both conditions are called **Cramer systems**.
 :::
 
 ### Applet · Can Cramer be applied? {.unnumbered}
@@ -54,35 +54,35 @@ Systems that meet both conditions are called **cramer Systems**.
 
 ## Where the formula comes from
 
-It's not a spell. It comes out of solving the system with the inverse matrix, which we already saw in part 2.
+It is not magic. It comes from solving the system with the inverse matrix, which we saw in part 2.
 
-Starting from $X = A^{-1}B$ and substituting $A^{-1}$ for its expression with the enclosed transpose:
+Starting from $X = A^{-1}B$ and replacing $A^{-1}$ with its expression in terms of the transposed cofactor matrix:
 
 $$
 x_i = \frac{A_{1i}b_1 + A_{2i}b_2 + \cdots + A_{ni}b_n}{|A|}
 $$
 
-And the numerator is exactly the **development by cofactors** of a determinant: that of the matrix $A$ with its column $i$ substituted by $b$.
+And the numerator is exactly the **cofactor expansion** of a determinant: that of the matrix $A$ with its column $i$ replaced by $b$.
 
 ::: {.callout-note}
 ## Topic 2 at work in topic 3
 
-There's the connection. Cofactor development, which in the previous topic seemed like a calculation technique, is what makes Cramer’s rule work.
+There is the connection. Cofactor expansion, which in the previous topic seemed just a calculation technique, is what makes Cramer’s rule work.
 
-If you were wondering what it was like to develop a determinant by a row, this is the answer.
+If you ever wondered what expanding a determinant along a row was good for, this is the answer.
 :::
 
-## Developed example of the book
+## Worked example from the textbook
 
-Resolve with Cramer
+Let us solve using Cramer’s rule
 
 $$
 \left\{\begin{aligned} 2x-3y+z &= -2 \\ -2x-2z &= 0 \\ 3x-2y-3z &= 4 \end{aligned}\right.
 $$
 
-**Step 1.** We checked the conditions. There are three equations and three unknowns, and the determinant of the coefficient matrix is $|A| = 32 \neq 0$. It can be applied.
+**Step 1.** We check the conditions. There are three equations and three unknowns, and the determinant of the coefficient matrix is $|A| = 32 \neq 0$. The rule can be applied.
 
-**Step 2.** We calculate a determinant by unknown, substituting the corresponding column:
+**Step 2.** We calculate one determinant per unknown, replacing the corresponding column:
 
 $$
 |A_x| = \begin{vmatrix} \mathbf{-2} & -3 & 1 \\ \mathbf{0} & 0 & -2 \\ \mathbf{4} & -2 & -3 \end{vmatrix} = 32
@@ -99,17 +99,17 @@ $$
 ::: {.callout-tip}
 ## The denominator is always the same
 
-$|A|$ it is calculated **one time only** and serves for all unknowns. What changes from one to the other is just the numerator.
+$|A|$ is calculated **only once** and serves for all the unknowns. The only thing that changes from one to another is the numerator.
 
-That detail, in addition to saving work, is a check: if at any time you get a different denominator for two unknowns, you have made a mistake.
+That detail not only saves work, it is also a check: if you ever get a different denominator for two unknowns, you have made a mistake.
 :::
 
 ::: {.callout-warning}
 ## The Two Classic Mistakes
 
-**Substitute the wrong column.** To $y$ it changes the **second** column, not the first. It seems obvious and is the most frequent failure, especially with four unknowns.
+**Replacing the wrong column.** For $y$ you replace the **second** column, not the first. It seems obvious, yet it is the most frequent mistake, especially with four unknowns.
 
-**Forget to check $|A| \neq 0$ before you start.** If the determinant is zero, all quotients are invalid and work is lost. Find $|A|$ **first**, always.
+**Forgetting to check $|A| \neq 0$ before starting.** If the determinant is zero, all the quotients are meaningless and the work is wasted. Always calculate $|A|$ **first**.
 :::
 
 ### Applet · Cramer's Rule {.unnumbered}
@@ -118,26 +118,26 @@ That detail, in addition to saving work, is a check: if at any time you get a di
 
 ## When to choose Cramer and when Gauss
 
-| Status | Recommended method |
+| Situation | Recommended method |
 |---|---|
-| They only ask for an unknown | Cramer, no doubt |
-| System $2\times 2$ or $3\times 3$ with comfortable numbers | Cramer |
-| System with uncomfortable fractions | Gauss |
+| Only one unknown is asked for | Cramer, without a doubt |
+| $2\times 2$ or $3\times 3$ system with friendly numbers | Cramer |
+| System with awkward fractions | Gauss |
 | Non-square system | Gauss, or generalized Cramer |
-| We have to **discuss**, not only solve | Rouche - Frobenius |
-| System $4\times 4$ or higher | Gauss |
+| You have to **discuss**, not just solve | Rouché–Frobenius |
+| $4\times 4$ system or larger | Gauss |
 
 ::: {.callout-note}
-## A calculation that should be done
+## A calculation worth doing
 
-For a system $3\times 3$, Cramer requires **four** determinants of order 3. Each is six products of three factors per Sarrus, so about fifty multiplications in total.
+For a $3\times 3$ system, Cramer requires **four** determinants of order 3. With Sarrus, each one takes six products of three factors, so about fifty multiplications in total.
 
-Gauss, in the same system, rounds twenty operations. Cramer is sleeker and more mechanical, but not faster. Their real advantage is another: the independence of each unknown.
+Gaussian elimination, on the same system, takes around twenty multiplications and divisions. Cramer is neater and more mechanical, but not faster. Its real advantage is something else: each unknown is found independently.
 :::
 
 ## Proposed activities
 
-**1.** Evaluate whether Cramer's rule can be applied to these systems and, if possible, solve them:
+**1.** Decide whether Cramer’s rule can be applied to these systems and, if so, solve them:
 
 $$
 \text{a) } \left\{\begin{aligned} x+y+z &= -2 \\ -y+z &= -4 \\ -2x+z &= -3 \end{aligned}\right.
@@ -145,7 +145,7 @@ $$
 \text{b) } \left\{\begin{aligned} x+2y+z+t &= 0 \\ x-3y+z-2t &= -2 \\ -2y+3t &= -3 \end{aligned}\right.
 $$
 
-**2.** Solve by Cramer:
+**2.** Solve using Cramer’s rule:
 
 $$
 \text{a) } \left\{\begin{aligned} 2x+y &= 2 \\ -3x-2y &= -1 \end{aligned}\right.
@@ -153,40 +153,40 @@ $$
 \text{b) } \left\{\begin{aligned} 2a-3b &= 6 \\ -a+5b &= -3 \end{aligned}\right.
 $$
 
-**3.** Solve for Cramer, if possible:
+**3.** Solve using Cramer’s rule, if possible:
 
 $$
 \left\{\begin{aligned} -x+2y-z &= 2 \\ x-y+2z &= 1 \\ -2x+z &= -1 \end{aligned}\right.
 $$
 
-**4.** Write two systems of linear equations in which Cramer can be applied and that comply: the first, have **three** equations; the second, have **four** unknowns.
+**4.** Write two systems of linear equations to which Cramer’s rule can be applied, such that the first has **three** equations and the second has **four** unknowns.
 
-**5.** In the activity 3 system, calculate **only** the value of $z$, without solving the rest. Compare the work with solving the whole system.
+**5.** In the system of activity 3, calculate **only** the value of $z$, without finding the others. Compare the work with solving the whole system.
 
-**6.** If in a Cramer system all independent terms are zero, what solution does the rule give? Just look at the numerators.
+**6.** If all the constant terms of a Cramer system are zero, what solution does the rule give? Explain it by looking at the numerators.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** In a there are three equations and three unknowns; calculate $|A|$ and, if not nullified, apply Cramer. In b there are **three** equations and **four** unknowns, so $A$ is not square and Cramer direct **cannot be applied**: we will have to wait for part 6.
+**1.** In a) there are three equations and three unknowns; calculate $|A|$ and, if it is not zero, apply Cramer’s rule. In b) there are **three** equations and **four** unknowns, so $A$ is not square and Cramer’s rule **cannot be applied** directly: that has to wait for part 6.
 
-**2.** In a, $|A| = -1$, and the solution is $x=3$, $y=-4$. In b, $|A| = 7$, and exits $a=3$, $b=0$. Check the two by substituting.
+**2.** In a), $|A| = -1$, and the solution is $x=3$, $y=-4$. In b), $|A| = 7$, and we get $a=3$, $b=0$. Check both by substituting.
 
-**3.** Calculate first $|A|$. If not annulled, the three quotients give the solution. The applet shows the four determinants with the substituted column marked.
+**3.** First calculate $|A|$. If it is not zero, the three quotients give the solution. The applet shows the four determinants with the replaced column highlighted.
 
-**4.** For the first, any system $3\times 3$ with non-zero determinant, for example with extended identity matrix. For the second, one needs **four** equations in addition to the four unknowns: Cramer’s condition is that there are as many of them as of others.
+**4.** For the first, any $3\times 3$ system with a non-zero determinant, for example one whose coefficient matrix is the identity. For the second, you need **four** equations to go with the four unknowns: Cramer’s condition is that there are as many of one as of the other.
 
 This exercise checks if you have understood the condition, not if you know how to calculate.
 
-**5.** There are only two things that need to be determined: $|A|$ and $|A_z|$. Compared to the four that the entire system would require, it is half the work.
+**5.** Only two determinants are needed: $|A|$ and $|A_z|$. Compared with the four that the whole system would require, it is half the work.
 
-This is the real advantage of Cramer, and the reason why faster methods are still used.
+This is the real advantage of Cramer’s rule, and the reason it is still used even though faster methods exist.
 
-**6.** Every numerator has a column **whole of zeros**, so all the determinants $|A_i|$ they are worth zero. So the solution is $x_1 = x_2 = \cdots = 0$: the **trivial solution**.
+**6.** Every numerator has a column made **entirely of zeros**, so all the determinants $|A_i|$ are zero. Therefore the solution is $x_1 = x_2 = \cdots = 0$: the **trivial solution**.
 
-And it is consistent: a system with all independent null terms is homogeneous, and if it is also Cramer's, the trivial is its only solution. That's what Part 7 is all about.
+And that makes sense: a system whose constant terms are all zero is homogeneous, and if it is also a Cramer system, the trivial solution is its only solution. Part 7 is about exactly that.
 :::
 
 ## Continue
 
-Cramer seemed limited to square systems with non-zero determinant. Part 6 breaks that limitation with a simple idea: **Convert any consistent system into one of Cramer**.
+Cramer’s rule seemed limited to square systems with a non-zero determinant. Part 6 removes that limitation with a simple idea: **turning any consistent system into a Cramer system**.

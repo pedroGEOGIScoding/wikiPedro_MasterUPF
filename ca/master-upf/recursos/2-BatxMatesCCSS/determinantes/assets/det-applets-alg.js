@@ -196,7 +196,7 @@
       return decimalAFrac(String(v));
     }
     if (typeof v === 'string') return numTxtAFrac(v);
-    throw Error('No entenc el número «' + v + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
+    throw Error('No entenc el nombre «' + v + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
   }
   function decimalAFrac(s) {
     var neg = s.charAt(0) === '-';
@@ -214,7 +214,7 @@
     var m = s.split('/');
     if (m.length > 2) throw Error('«' + t + '» té massa barres. Una fracció s\'escriu amb una sola barra, per exemple 3/4.');
     if (!/^-?\d+(\.\d+)?$/.test(m[0]) || (m[1] !== undefined && !/^-?\d+(\.\d+)?$/.test(m[1]))) {
-      throw Error('No entenc el número «' + t + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
+      throw Error('No entenc el nombre «' + t + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
     }
     var a = decimalAFrac(m[0]);
     if (m[1] === undefined) return a;
@@ -1166,10 +1166,10 @@
      6 · lectura y construcción de matrices
      ================================================================== */
   var AYUDA_MAT = 'Escriu cada fila en una línia o separada per «;», i els elements ' +
-    'amb espais: <code>1 2 3; 4 5 6</code>. S\'admeten sencers (3), negatius (-2), ' +
+    'amb espais: <code>1 2 3; 4 5 6</code>. S\'admeten enters (3), negatius (-2), ' +
     'decimals amb coma o amb punt (0,5) i fraccions (3/4).';
   var AYUDA_TXT = 'Escriu cada fila en una línia o separada per «;», i els elements amb ' +
-    'espais: 1 2 3; 4 5 6. S\'admeten sencers (3), negatius (-2), decimals amb coma ' +
+    'espais: 1 2 3; 4 5 6. S\'admeten enters (3), negatius (-2), decimals amb coma ' +
     'o amb punt (0,5) i fraccions (3/4).';
 
   /* Acepta Mat, array de arrays o texto y devuelve siempre una Mat. */
@@ -1219,7 +1219,7 @@
       filas.push(trozos);
     }
     if (!filas.length) {
-      throw Error('No s\'ha trobat cap fila amb números. ' + (ejemplo || AYUDA_TXT));
+      throw Error('No s\'ha trobat cap fila amb nombres. ' + (ejemplo || AYUDA_TXT));
     }
     return filas;
   }
@@ -1269,7 +1269,7 @@
     if (!/^[0-9ij\+\-\*\^\(\)\.\/]*$/.test(s)) {
       var malo = s.split('').filter(function (c) { return !/[0-9ij\+\-\*\^\(\)\.\/]/.test(c); })[0];
       throw Error('A la fórmula no pot aparèixer «' + malo + '». Usa només les lletres i i j, ' +
-        'números i els signes + - * / ^ ( ). Exemples: i+j, i*j, 2i-j, (-1)^(i+j).');
+        'nombres i els signes + - * / ^ ( ). Exemples: i+j, i*j, 2i-j, (-1)^(i+j).');
     }
     var p = 0;
     function fin() { return p >= s.length; }
@@ -1293,7 +1293,7 @@
         if (come('*')) acc = acc.por(factor());
         else if (come('/')) {
           var d = factor();
-          if (cero(d)) throw Error('La fórmula intenta dividir entre 0 en la posició i=' + vi + ', j=' + vj + '.');
+          if (cero(d)) throw Error('La fórmula intenta dividir per 0 en la posició i=' + vi + ', j=' + vj + '.');
           acc = acc.entre(d);
         } else if (/[0-9ij\(]/.test(ver())) acc = acc.por(factor());   /* producto implícito: 2i */
         else break;
@@ -1802,7 +1802,7 @@
     if (u.length !== v.length) {
       throw Error('La fila té ' + u.length + ' element' + (u.length === 1 ? '' : 's') +
         ' i la columna ' + v.length + ': no es poden aparellar. El producte d\'una matriu fila ' +
-        '$1 \\times n$ per una matriu columna $n \\times 1$ exigeix el mateix número $n$ en les dues. ' +
+        '$1 \\times n$ per una matriu columna $n \\times 1$ exigeix el mateix nombre $n$ en les dues. ' +
         'Afegeix o treu elements fins a igualar les longituds.');
     }
     var pasos = [], total = F0(), i;
@@ -1882,7 +1882,7 @@
     A = exigeCuadrada(A, 'les potències d\'una matriu');
     var e = Number(n === undefined ? 4 : n);
     if (!isFinite(e) || e !== Math.round(e) || e < 1 || e > 20) {
-      throw Error('Per a la taula de potències tria un exponent sencer entre 1 i 20 (has escrit «»' + n + '»).');
+      throw Error('Per a la taula de potències tria un exponent enter entre 1 i 20 (has escrit «»' + n + '»).');
     }
     var lim = Math.max(e, 2 * A.f + 2, 6);
     if (lim > 20) lim = 20;
@@ -1918,7 +1918,7 @@
       patron = 'La matriu és idempotent: $A^2 = A$, de manera que $A^n = A$ per a tot $n \\ge 1$.';
     } else if (periodo !== null && desde === 0) {
       patron = 'Les potències són periòdiques de ' + periodo + ': $A^{' + periodo + '} = I$, ' +
-        'per tant $A^{n}$ només depèn de la resta de dividir $n$ entre ' + periodo + '.';
+        'per tant $A^{n}$ només depèn de la resta de dividir $n$ per ' + periodo + '.';
     } else if (periodo !== null) {
       patron = 'Les potències es repeteixen a partir de $A^{' + desde + '}$ amb període ' + periodo +
         ': $A^{n+' + periodo + '} = A^{n}$ per a $n \\ge ' + desde + '$.';
@@ -2077,7 +2077,7 @@
     }
     if (['cambiar', 'multiplicar', 'sumar'].indexOf(tipo) < 0) {
       return malo('No conec l\'operació «' + op.tipo + '». Les operacions elementals de files són ' +
-        'tres: «canviar» dues files de lloc, «multiplicar» una fila per un número diferent de 0 i ' +
+        'tres: «canviar» dues files de lloc, «multiplicar» una fila per un nombre diferent de 0 i ' +
         '«sumar» a una fila un múltiple d\'una altra.');
     }
     if (!existe(i)) {
@@ -2162,7 +2162,7 @@
           fila.push(S.pRecorta(S.parsePol(t, letra)));
         } catch (e) {
           throw Error('No entenc l\'element «' + filas[i][j] + '» (fila ' + (i + 1) + ', columna ' +
-            (j + 1) + '). Pot ser un número (3, -2, 1/2) o una expressió en ' + letra +
+            (j + 1) + '). Pot ser un nombre (3, -2, 1/2) o una expressió en ' + letra +
             ' com ' + letra + ', ' + letra + '-1, 2' + letra + '+3 o ' + letra + '^2.');
         }
       }
@@ -2395,7 +2395,7 @@
       return {
         existe: false, det: D, inv: null,
         tex: '\\det(A) = ' + prodTex([a, d]) + ' - ' + prodTex([b, c]) + ' = 0',
-        motivo: 'El determinant $ad - bc$ val $0$, i la fórmula demana dividir entre ell: ' +
+        motivo: 'El determinant $ad - bc$ val $0$, i la fórmula demana dividir per ell: ' +
           'la matriu és singular i no té inversa.'
       };
     }
@@ -2448,7 +2448,7 @@
         }
         D = matResta(MC, MB);
         nota('Primer passem $B$ al segon membre <em>restant-la</em> en els dos costats: ' +
-          'la suma de matrius sí que es comporta com la de números.',
+          'la suma de matrius sí que es comporta com la de nombres.',
           'A X = C - B = ' + matTex(D));
       } else {
         D = MB;
@@ -2583,7 +2583,7 @@
     var base = {
       'AX=B': [
         { enunciado: 'A $AX = B$ (amb $A$ regular), quin és el primer pas per a aïllar $X$?',
-          opciones: ['Dividir els dos membres entre $A$', 'Multiplicar els dos membres per $A^{-1}$ per l\'esquerra',
+          opciones: ['Dividir els dos membres per $A$', 'Multiplicar els dos membres per $A^{-1}$ per l\'esquerra',
             'Multiplicar els dos membres per $A^{-1}$ per la dreta', 'Restar $A$ als dos membres'],
           correcta: 1,
           porque: NO_DIV + ' Com que $A$ multiplica $X$ per l\'esquerra, cal multiplicar per $A^{-1}$ per l\'esquerra: $A^{-1}AX = A^{-1}B$.' },
@@ -2598,7 +2598,7 @@
       ],
       'XA=B': [
         { enunciado: 'A $XA = B$ (amb $A$ regular), per on es multiplica per $A^{-1}$?',
-          opciones: ['Per l\'esquerra', 'Per la dreta', 'Tant és, el producte és commutatiu', 'Es divideix entre $A$'],
+          opciones: ['Per l\'esquerra', 'Per la dreta', 'Tant és, el producte és commutatiu', 'Es divideix per $A$'],
           correcta: 1,
           porque: 'Ara $A$ està a la dreta de $X$, de manera que s\'ha de multiplicar per $A^{-1}$ per la dreta: $XAA^{-1} = BA^{-1}$. El producte de matrius no és commutatiu.' },
         { enunciado: 'Què queda en simplificar $X(AA^{-1})$?',
@@ -2612,7 +2612,7 @@
       ],
       'AX+B=C': [
         { enunciado: 'En $AX + B = C$, què es fa primer?',
-          opciones: ['Multiplicar per $A^{-1}$', 'Restar $B$ als dos membres', 'Dividir entre $A$', 'Sumar $I$'],
+          opciones: ['Multiplicar per $A^{-1}$', 'Restar $B$ als dos membres', 'Dividir per $A$', 'Sumar $I$'],
           correcta: 1,
           porque: 'La suma de matrius es comporta com la de nombres: es passa $B$ a l\'altre membre restant, i queda $AX = C - B$.' },
         { enunciado: 'Després, a $AX = C - B$, es multiplica per $A^{-1}$...',
@@ -2628,17 +2628,17 @@
         { enunciado: 'A $XA + B = C$, quina és la seqüència correcta?',
           opciones: ['Restar $B$ i multiplicar per $A^{-1}$ per la dreta',
             'Restar $B$ i multiplicar per $A^{-1}$ per l\'esquerra',
-            'Dividir entre $A$ i restar $B$', 'Multiplicar per $A^{-1}$ i després sumar $B$'],
+            'Dividir per $A$ i restar $B$', 'Multiplicar per $A^{-1}$ i després sumar $B$'],
           correcta: 0,
           porque: 'Primer $XA = C - B$; i com que $A$ està a la dreta de $X$, es multiplica per $A^{-1}$ per la dreta: $X = (C-B)A^{-1}$.' },
         { enunciado: 'Quin error es comet en escriure $X = A^{-1}(C-B)$?',
-          opciones: ['Cap', 'S\'ha multiplicat pel costat equivocat', 'S\'ha oblidat de restar $B$', 'S\'ha dividit entre $A$'],
+          opciones: ['Cap', 'S\'ha multiplicat pel costat equivocat', 'S\'ha oblidat de restar $B$', 'S\'ha dividit per $A$'],
           correcta: 1,
           porque: 'Multiplicar per l\'esquerra donaria $A^{-1}XA$, que no se simplifica. Cal multiplicar pel costat en el qual està $A$.' }
       ],
       'AXB=C': [
         { enunciado: 'A $AXB = C$ (amb $A$ i $B$ regulars), quantes multiplicacions per inverses calen?',
-          opciones: ['Una, per $A^{-1}$', 'Una, per $B^{-1}$', 'Dues: per $A^{-1}$ per l\'esquerra i per $B^{-1}$ per la dreta', 'Cap: es divideix entre $AB$'],
+          opciones: ['Una, per $A^{-1}$', 'Una, per $B^{-1}$', 'Dues: per $A^{-1}$ per l\'esquerra i per $B^{-1}$ per la dreta', 'Cap: es divideix per $AB$'],
           correcta: 2,
           porque: 'Cada factor s\'elimina per la seva banda: $A^{-1}(AXB)B^{-1} = A^{-1}CB^{-1}$, i queda $X = A^{-1}CB^{-1}$.' },
         { enunciado: 'La solució correcta és...',
@@ -2651,7 +2651,7 @@
           opciones: ['$AX - X = B$ i després $(A - I)X = B$', '$AX - X = B$ i després $(A - 1)X = B$',
             'Es passa $X$ multiplicant', 'No es pot agrupar'],
           correcta: 0,
-          porque: 'Es treu $X$ factor comú per la dreta usant $X = IX$: $AX - IX = (A - I)X = B$. L\'«u» de les matrius és la identitat $I$, no el número 1.' },
+          porque: 'Es treu $X$ factor comú per la dreta usant $X = IX$: $AX - IX = (A - I)X = B$. L\'«u» de les matrius és la identitat $I$, no el nombre 1.' },
         { enunciado: 'Si $A - I$ és regular, llavors...',
           opciones: ['$X = B(A-I)^{-1}$', '$X = (A-I)^{-1}B$', '$X = B - A + I$', 'No hi ha solució'],
           correcta: 1,

@@ -38,8 +38,8 @@
         { id: 'a', label: '$a$', type: 'range', min: -2, max: 6, step: 0.5, value: 0 },
         { id: 'b', label: '$b$', type: 'range', min: 10, max: 30, step: 1, value: 14 },
         { type: 'presets', list: [
-          { label: t('Reiniciar', 'Reinicia', 'Reset'), apply: preset({ a: '0', b: '14' }) },
-          { label: t('Ver la solución', 'Mira la solució', 'Show the solution'), apply: preset({ a: '2', b: '19' }) }] }
+          { label: t('Empezar de nuevo', 'Torna a començar', 'Start again'), apply: preset({ a: '0', b: '14' }) },
+          { label: t('Ver la solución', 'Veure la solució', 'Show the solution'), apply: preset({ a: '2', b: '19' }) }] }
       ],
       function (v) {
         var a = Number(v.a), b = Number(v.b), i = 4 * a - 3, d = 24 - b;
@@ -188,7 +188,7 @@
      ================================================================== */
   function dominioTex(fam) {
     if (!fam.fuera.length) return fam.tipo === 'ln' && !fam.dom(0.137) ? '\\emptyset' : '\\mathbb{R}';
-    if (fam.tipo === 'rac') return '\\mathbb{R}-\\{' + fam.fuera.map(function (c) { return c.tex; }).join(';\\ ') + '\\}';
+    if (fam.tipo === 'rac') return '\\mathbb{R}-\\{' + fam.fuera.map(function (c) { return c.tex; }).join(SEP) + '\\}';
     var tr = tramos(fam.fuera, function (x) { return fam.dom(x) ? 1 : null; }).filter(function (x) { return x.s; });
     return tr.length ? tr.map(intervalo).join('\\cup ') : '\\emptyset';
   }
@@ -487,7 +487,7 @@
           K('f\'\'(x)=' + (p === 1 ? '2' : '\\dfrac{2}{' + k(p) + '}') + '+\\dfrac{' + k(2 * q) + '}{x^3}>0') + ': ' + t('es un mínimo.', 'és un mínim.', 'it is a minimum.'),
           t('Valor mínimo: ', 'Valor mínim: ', 'Minimum value: ') + K('f(' + k(x, 2) + ')' + (Math.abs(y * 100 - Math.round(y * 100)) < 1e-7 && Math.abs(x * 100 - Math.round(x * 100)) < 1e-7 ? '=' : '\\approx ') + k(y, 2))];
         var f = function (z) { return z * z / p + q / z; };
-        return pasos(L) + resultado(K('x' + (exacto ? '=' : '\\approx ') + k(x, 2)), t('el punto que hace mínima la función', 'el punt que fa mínima la funció', 'the point that minimises the function')) +
+        return pasos(L) + resultado(K('x' + (exacto ? '=' : '\\approx ') + k(x, 2)), t('el punto que hace mínima la función', 'el punt que fa mínima la funció', 'the point that minimizes the function')) +
           grafica({ x0: 0, x1: x * 2.5, y0: 0, y1: y * 2.5, segs: [{ f: f, a: 0, b: x * 2.5 }], pts: [{ x: x, y: y, color: COL.verde }] });
       });
   };
@@ -508,13 +508,13 @@
         var V = Number(v.V), r = Number(v.r), h = V / (Math.PI * r * r);
         var A = function (x) { return 2 * Math.PI * x * x + 2 * V / x; };
         var ro = Math.cbrt(V / (2 * Math.PI)), Ao = A(ro), a = A(r), extra = (a / Ao - 1) * 100;
-        var h_ = kvs([[K('r'), nu(r, 2) + ' cm'], [K('h'), nu(h, 2) + ' cm'], [t('Aluminio', 'Alumini', 'Aluminium'), nu(a, 1) + ' cm²']]);
+        var h_ = kvs([[K('r'), nu(r, 2) + ' cm'], [K('h'), nu(h, 2) + ' cm'], [t('Aluminio', 'Alumini', 'Aluminum'), nu(a, 1) + ' cm²']]);
         h_ += Math.abs(r - ro) < 0.006 ? bien(t('<b>Es la mejor lata:</b> la altura es igual al diámetro ($h=2r$).', '<b>És la millor llauna:</b> l’altura és igual al diàmetre ($h=2r$).', '<b>This is the best can:</b> the height equals the diameter ($h=2r$).'))
-          : aviso(t('Gasta un ', 'Gasta un ', 'It uses ') + nu(extra, 1) + t(' % más de aluminio que la óptima.', ' % més d’alumini que l’òptima.', '% more aluminium than the optimal one.'));
+          : aviso(t('Gasta un ', 'Gasta un ', 'It uses ') + nu(extra, 1) + t(' % más de aluminio que la óptima.', ' % més d’alumini que l’òptima.', '% more aluminum than the optimal one.'));
         var X = [1.5, 8.2];
         return h_ + grafica({ x0: X[0], x1: X[1], y0: 0, y1: Math.max(a, Ao * 2) * 1.05, segs: [{ f: A, a: 2, b: 8 }],
           pts: [{ x: ro, y: Ao, color: COL.verde }, { x: r, y: a, color: COL.naranja }],
-          pie: t('Horizontal: radio. Vertical: aluminio (cm²). Verde: óptima. Naranja: la tuya.', 'Horitzontal: radi. Vertical: alumini (cm²). Verd: òptima. Taronja: la teva.', 'Horizontal: radius. Vertical: aluminium (cm²). Green: optimal. Orange: yours.') });
+          pie: t('Horizontal: radio. Vertical: aluminio (cm²). Verde: óptima. Naranja: la tuya.', 'Horitzontal: radi. Vertical: alumini (cm²). Verd: òptima. Taronja: la teva.', 'Horizontal: radius. Vertical: aluminum (cm²). Green: optimal. Orange: yours.') });
       });
   };
 
@@ -524,7 +524,7 @@
         'Els corrals se separen amb tanques paral·leles al costat $x$. Si hi ha paret, ocupa un costat $y$ i no gasta tanca.',
         'The pens are separated by fences parallel to side $x$. A wall, if any, replaces one side $y$ and uses no fencing.'),
       [
-        { id: 'L', label: t('Metros de valla', 'Metres de tanca', 'Metres of fencing'), value: '96' },
+        { id: 'L', label: t('Metros de valla', 'Metres de tanca', 'Meters of fencing'), value: '96' },
         { id: 'n', label: t('Número de corrales', 'Nombre de corrals', 'Number of pens'), value: '2' },
         { id: 'w', label: t('¿Hay pared?', 'Hi ha paret?', 'Is there a wall?'), type: 'select', value: 'no', options: [{ value: 'no', label: t('No', 'No', 'No') }, { value: 'si', label: t('Sí, en un lado', 'Sí, en un costat', 'Yes, on one side') }] },
         { id: 'p', label: t('Prueba tu lado $x$ (% del máximo)', 'Prova el teu costat $x$ (% del màxim)', 'Try your side $x$ (% of the maximum)'), type: 'range', min: 2, max: 98, step: 1, value: 25 },

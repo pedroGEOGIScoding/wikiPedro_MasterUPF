@@ -627,7 +627,9 @@
       var el = nodes[i];
       if (el.getAttribute('data-done') === '1') continue;
       try {
-        window.katex.render(el.getAttribute('data-tex'), el, {
+        var tex = el.getAttribute('data-tex');
+        if (LANG === 'en') tex = tex.replace(/\\operatorname\{rg\}/g, '\\operatorname{rank}');
+        window.katex.render(tex, el, {
           throwOnError: false, displayMode: el.hasAttribute('data-display'), output: 'html'
         });
         el.setAttribute('data-done', '1');

@@ -380,7 +380,7 @@
   function signoAdj(i, j) {
     var a = Number(i), b = Number(j);
     if (!isFinite(a) || !isFinite(b) || Math.round(a) !== a || Math.round(b) !== b) {
-      throw Error('Per a calcular el signe (−1)^(i+j) calen dos índexs sencers.');
+      throw Error('Per a calcular el signe (−1)^(i+j) calen dos índexs enters.');
     }
     return ((a + b) % 2 === 0) ? 1 : -1;
   }
@@ -404,7 +404,7 @@
   function tableroSignos(n) {
     var k = Number(n), a = [], i, j;
     if (!isFinite(k) || k < 1 || Math.round(k) !== k) {
-      throw Error('El tauler de signes es dibuixa per a un ordre sencer major o igual que 1.');
+      throw Error('El tauler de signes es dibuixa per a un ordre enter major o igual que 1.');
     }
     for (i = 0; i < k; i++) {
       a.push([]);
@@ -583,7 +583,7 @@
           descripcion: 'El pivot triat és l\'element de la fila ' + (pi + 1) + ', columna ' +
             (pj + 1) + ', que val ' + numTxt(g) + '. Traiem factor comú ' + numTxt(g) +
             ' de la fila ' + (pi + 1) + ': multiplicar una línia per un nombre multiplica el ' +
-            'determinant per aquest número, així que el factor ' + numTxt(g) + ' surt fora i el ' +
+            'determinant per aquest nombre, així que el factor ' + numTxt(g) + ' surt fora i el ' +
             'pivot passa a ser 1.',
           tex: '\\det = ' + fTex(g) + '\\cdot' + detTex(nueva)
         };
@@ -595,7 +595,7 @@
           tipo: 'pivote', factor: null, matriz: actual.copia(),
           descripcion: 'Triem com a pivot l\'element de la fila ' + (pi + 1) + ', columna ' +
             (pj + 1) + ', que val ' + numTxt(pv) + ': en ser ' + numTxt(pv) +
-            ' els comptes per a fer zeros surten sense fraccions.',
+            ' els càlculs per a fer zeros surten sense fraccions.',
           tex: ''
         };
         pasos.push(pe); ronda.pasos.push(pe);
@@ -813,8 +813,8 @@
           anula: false, valor: null, factor: k,
           lineas: [{ tipo: 'fila', indice: i, indice1: i + 1 }],
           descripcion: 'Tots els elements de la fila ' + (i + 1) + ' són múltiples de ' +
-            numTxt(k) + ': es pot treure aquest factor fora del determinant i els comptes queden ' +
-            'més petites.',
+            numTxt(k) + ': es pot treure aquest factor fora del determinant i els càlculs queden ' +
+            'més petits.',
           tex: '\\det(A) = ' + fTex(k) + '\\cdot\\det(A\')'
         });
       }
@@ -1028,7 +1028,7 @@
     if (cero(d)) {
       pasos.push({
         descripcion: 'Com que el determinant és 0, la matriu és singular i no té inversa: a la ' +
-          'fórmula A⁻¹ = (1/|A|)·Adj(A)ᵗ caldria dividir entre 0.',
+          'fórmula A⁻¹ = (1/|A|)·Adj(A)ᵗ caldria dividir per 0.',
         tex: '\\det(A) = 0 \\Rightarrow \\nexists A^{-1}'
       });
       return {
@@ -1051,7 +1051,7 @@
     });
     var inv = S.matEscalar(adjT, F1().entre(d));
     pasos.push({
-      descripcion: 'Dividim entre el determinant, és a dir multipliquem per 1/' + (/^\d+$/.test(numTxt(d)) ? numTxt(d) : '(' + numTxt(d) + ')') +
+      descripcion: 'Dividim pel determinant, és a dir multipliquem per 1/' + (/^\d+$/.test(numTxt(d)) ? numTxt(d) : '(' + numTxt(d) + ')') +
         ', i ja tenim la inversa.',
       tex: 'A^{-1} = \\frac{1}{' + fTex(d) + '}\\cdot' + S.matTex(adjT) + ' = ' + S.matTex(inv)
     });
@@ -1089,7 +1089,7 @@
       return S.pRecorta(S.parsePol(String(txt).replace(/^\+/, ''), letra));
     } catch (e) {
       throw Error('No entenc l\'element «' + txt + '» (fila ' + (i + 1) + ', columna ' + (j + 1) +
-        '). Pot ser un número (3, −2, 1/2) o una expressió en ' + letra + ' com ' + letra + ', ' +
+        '). Pot ser un nombre (3, −2, 1/2) o una expressió en ' + letra + ' com ' + letra + ', ' +
         letra + '−1, 2' + letra + '+3 o ' + letra + '^2.');
     }
   }
@@ -1291,7 +1291,7 @@
     var pol = R.pol, L = Q.letra;
     var pasos = [];
     pasos.push({
-      descripcion: 'Desenvolupem el determinant tractant ' + L + ' com un número qualsevol. ' +
+      descripcion: 'Desenvolupem el determinant tractant ' + L + ' com un nombre qualsevol. ' +
         'Queda un polinomi en ' + L + '.',
       tex: '\\det(A) = ' + R.tex
     });

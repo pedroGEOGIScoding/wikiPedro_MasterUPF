@@ -722,12 +722,12 @@
           h += '<p>' + t('La incógnita ya está despejada.', 'La incògnita ja està aïllada.', 'The unknown is already isolated.') + '</p>';
         } else {
           h += '<p><b>' + t('Paso 1.', 'Pas 1.', 'Step 1.') + '</b> ' + t('Despejamos ', 'Aïllem ', 'Isolate ') + k('x') +
-            t(' dividiendo entre ', ' dividint entre ', ' by dividing by ') + k(F.tex(a)) + ':</p>';
+            t(' dividiendo entre ', ' dividint per ', ' by dividing by ') + k(F.tex(a)) + ':</p>';
           h += kd('x \\;' + SG[sgFinal] + '\\; \\frac{' + F.tex(c) + '}{' + F.tex(a) + '} = ' + F.tex(q));
         }
         if (neg) {
           h += warn(t('<b>Atención al signo.</b> Como hemos dividido entre un número <b>negativo</b>, la desigualdad ha <b>cambiado de sentido</b>: ',
-            '<b>Atenció al signe.</b> Com que hem dividit entre un nombre <b>negatiu</b>, la desigualtat ha <b>canviat de sentit</b>: ',
+            '<b>Atenció al signe.</b> Com que hem dividit per un nombre <b>negatiu</b>, la desigualtat ha <b>canviat de sentit</b>: ',
             '<b>Watch the sign.</b> We have divided by a <b>negative</b> number, so the inequality has <b>reversed</b>: ') +
             k(SG[v.sg]) + t(' ha pasado a ser ', ' ha passat a ser ', ' has become ') + k(SG[sgFinal]) + '.');
         } else {

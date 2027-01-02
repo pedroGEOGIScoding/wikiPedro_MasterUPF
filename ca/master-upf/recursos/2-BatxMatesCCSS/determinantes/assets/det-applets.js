@@ -159,7 +159,7 @@
     var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
     var x = Number(s);
     if (s === '' || !Number.isFinite(x))
-      throw Error((nombre || 'El valor') + ' ha de ser un número. Escriu la part decimal amb coma o punt: 3,75 o 3.75');
+      throw Error((nombre || 'El valor') + ' ha de ser un nombre. Escriu la part decimal amb coma o punt: 3,75 o 3.75');
     if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser major o igual que ' + String(min).replace('.', ',') + '.');
     if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' ha de ser menor o igual que ' + String(max).replace('.', ',') + '.');
     return x;
@@ -168,7 +168,7 @@
   function fraccionTxt(v, nombre) {
     var s = String(v).trim().replace(/\s/g, '');
     if (!/^[+-]?\d+(\/\d+)?$/.test(s))
-      throw Error((nombre || 'La fracció') + ' s\'escriu amb la barra inclinada, numerador i denominador sencers. Exemples: 7/12, -3/4, 5');
+      throw Error((nombre || 'La fracció') + ' s\'escriu amb la barra inclinada, numerador i denominador enters. Exemples: 7/12, -3/4, 5');
     var p = s.split('/');
     var b = p.length > 1 ? Number(p[1]) : 1;
     if (b === 0) throw Error('El denominador no pot ser 0: la divisió entre zero no està definida.');
@@ -179,7 +179,7 @@
     if (!s) throw Error('Escriu els nombres separats per espais, comes o punt i coma. Exemple: 2 3,5 -1/2 pi');
     var L = s.split(/[\s;]+|,(?=\s|-?\d*\/)/).filter(Boolean);
     var out = L.map(function (t) { return valorSimbolico(t); });
-    if (max && out.length > max) throw Error('Màxim ' + max + ' números perquè la figura es llegeixi bé.');
+    if (max && out.length > max) throw Error('Màxim ' + max + ' nombres perquè la figura es llegeixi bé.');
     return out;
   }
 
@@ -211,7 +211,7 @@
       v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '{,}') + '}';
     } else {
       var x = Number(s.replace(',', '.'));
-      if (!Number.isFinite(x)) throw Error('No entenc «' + t + '». Admeto sencers, decimals (3,5), fraccions (7/4), pi, e, phi i arrels com sqrt2 o raiz(3).');
+      if (!Number.isFinite(x)) throw Error('No entenc «' + t + '». Admeto enters, decimals (3,5), fraccions (7/4), pi, e, phi i arrels com sqrt2 o raiz(3).');
       v = x; tx = String(m ? s : s).replace(',', '{,}');
     }
     if (div !== 1) { v = v / div; tx = '\\dfrac{' + tx + '}{' + div + '}'; }
@@ -262,7 +262,7 @@
   Frac.prototype.menos = function (o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); };
   Frac.prototype.por = function (o) { return new Frac(this.n * o.n, this.d * o.d); };
   Frac.prototype.entre = function (o) {
-    if (o.n === 0n) throw Error('No es pot dividir entre 0.');
+    if (o.n === 0n) throw Error('No es pot dividir per 0.');
     return new Frac(this.n * o.d, this.d * o.n);
   };
   Frac.prototype.opuesto = function () { return new Frac(-this.n, this.d); };
@@ -784,7 +784,7 @@
   /* División entera con resto, guardando cada paso para el applet.
      Devuelve { q, r, pasos:[{mono, monoTex, producto, resto}] }        */
   function pDiv(A, B) {
-    if (pEsCero(B)) throw Error('No es pot dividir entre el polinomi nul.');
+    if (pEsCero(B)) throw Error('No es pot dividir pel polinomi nul.');
     var q = CERO(), r = pRecorta(pCopia(A)), pasos = [];
     var gB = pGrado(B), lB = pLider(B), guarda = 0;
     while (!pEsCero(r) && pGrado(r) >= gB) {
@@ -883,8 +883,8 @@
     var permitido = new RegExp('^[0-9' + v + '\\+\\-\\*\\^\\(\\)\\./]*$');
     if (!permitido.test(s)) {
       var malo = s.split('').filter(function (c) { return !permitido.test(c); })[0];
-      throw Error('No entenc el símbol «' + malo + '». Usa només números, la lletra ' + v +
-        ', els signes + - * ^ ( ) i la barra / per a dividir entre un nombre. Exemple: 2x^3-x/2+5');
+      throw Error('No entenc el símbol «' + malo + '». Usa només nombres, la lletra ' + v +
+        ', els signes + - * ^ ( ) i la barra / per a dividir per un nombre. Exemple: 2x^3-x/2+5');
     }
     var i = 0;
     function fin() { return i >= s.length; }
@@ -895,7 +895,7 @@
       var j = i;
       while (!fin() && /[0-9.]/.test(ver())) i++;
       var txt = s.slice(j, i);
-      if (!/^\d+(\.\d+)?$/.test(txt)) throw Error('Número mal escrit a prop de «' + txt + '». Exemples vàlids: 3, 2.5, 7/2');
+      if (!/^\d+(\.\d+)?$/.test(txt)) throw Error('Nombre mal escrit a prop de «' + txt + '». Exemples vàlids: 3, 2.5, 7/2');
       if (txt.indexOf('.') >= 0) {                    /* decimal exacto -> fracción */
         var pd = txt.split('.');
         var den = Math.pow(10, pd[1].length);
@@ -930,8 +930,8 @@
         if (come('*')) { acc = pMult(acc, factor()); continue; }
         if (come('/')) {
           var d = factor();
-          if (pGrado(d) > 0) throw Error('En aquesta casella només es pot dividir entre un nombre. Per a una fracció algebraica usa les dues caselles, numerador i denominador.');
-          if (pEsCero(d)) throw Error('No es pot dividir entre 0.');
+          if (pGrado(d) > 0) throw Error('En aquesta casella només es pot dividir per un nombre. Per a una fracció algebraica usa les dues caselles, numerador i denominador.');
+          if (pEsCero(d)) throw Error('No es pot dividir per 0.');
           acc = pEscala(acc, new Frac(d[0].d, d[0].n));
           continue;
         }
@@ -1248,7 +1248,7 @@
   }
   function fraxMult(A, B) { return new Frax(pMult(A.n, B.n), pMult(A.d, B.d)); }
   function fraxDiv(A, B) {
-    if (pEsCero(B.n)) throw Error('No es pot dividir entre una fracció amb numerador nul.');
+    if (pEsCero(B.n)) throw Error('No es pot dividir per una fracció amb numerador nul.');
     return new Frax(pMult(A.n, B.d), pMult(A.d, B.n));
   }
 
@@ -1570,7 +1570,7 @@
     var g = pGrado(D);
     if (g === 1) {
       var a = D[1], b = D[0];
-      pasos.push({ t: 'Agrupo la incògnita i els números', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
+      pasos.push({ t: 'Agrupo la incògnita i els nombres', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
       var S = solLineal(a, b);
       pasos.push({ t: 'Desplaçament', tex: S.tex });
       return { grado: 1, pasos: pasos, sol: S, poli: D };

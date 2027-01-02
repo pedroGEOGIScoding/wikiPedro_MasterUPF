@@ -85,7 +85,7 @@
         '<b>' + t('Respuesta.', 'Resposta.', 'Answer.') + '</b> ' + K('f(x)=' + (nulo(P) ? ft(kk) : pt(P) + kTex))
       ]) + grafica({ x0: X[0], x1: X[1], y0: Math.min(Y[0], val(y0) - 2), y1: Math.max(Y[1], val(y0) + 2), segs: segs,
         pts: [{ x: c0, y: val(y0), color: COL.naranja }],
-        pie: t('De toda la familia (en gris), solo la azul pasa por el punto naranja.', 'De tota la família (en gris), només la blava passa pel punt taronja.', 'Of the whole family (grey), only the blue curve goes through the orange point.') });
+        pie: t('De toda la familia (en gris), solo la azul pasa por el punto naranja.', 'De tota la família (en gris), només la blava passa pel punt taronja.', 'Of the whole family (gray), only the blue curve goes through the orange point.') });
     });
   };
 
@@ -456,14 +456,14 @@
   R.entrenador8 = function (node) {
     var api = shell(node, t('Entrenador de integrales', 'Entrenador d’integrals', 'Integral trainer'),
       t('Resuelve en el cuaderno, escribe tu respuesta y pulsa <b>Comprobar</b>. En las primitivas no hace falta la $+k$. En las definidas y las áreas puedes escribir fracciones como <code>32/3</code>.',
-        'Resol al quadern, escriu la resposta i prem <b>Comprovar</b>. A les primitives no cal la $+k$. A les definides i les àrees pots escriure fraccions com <code>32/3</code>.',
+        'Resol al quadern, escriu la resposta i prem <b>Comprova</b>. A les primitives no cal la $+k$. A les definides i les àrees pots escriure fraccions com <code>32/3</code>.',
         'Solve on paper, type your answer and press <b>Check</b>. No $+k$ is needed for primitives. For definite integrals and areas you can type fractions such as <code>32/3</code>.'), [
-      { id: 'tipo', label: t('Practicar', 'Practicar', 'Practise'), type: 'select', value: 'prim', options: [
+      { id: 'tipo', label: t('Practicar', 'Practicar', 'Practice'), type: 'select', value: 'prim', options: [
         { value: 'prim', label: t('Primitivas', 'Primitives', 'Primitives') },
         { value: 'def', label: t('Integral definida', 'Integral definida', 'Definite integral') },
         { value: 'area', label: t('Áreas', 'Àrees', 'Areas') }] },
       { id: 'r', label: t('Tu respuesta', 'La teva resposta', 'Your answer'), type: 'text', value: '' },
-      { type: 'boton', label: t('Comprobar', 'Comprovar', 'Check'), onClick: function (c, x) { x.pedir = 'check'; } },
+      { type: 'boton', label: t('Comprobar', 'Comprova', 'Check'), onClick: function (c, x) { x.pedir = 'check'; } },
       { type: 'boton', label: t('Ver la solución', 'Veure la solució', 'Show the solution'), onClick: function (c, x) { x.pedir = 'sol'; } },
       { type: 'boton', label: t('Otro ejercicio', 'Un altre exercici', 'Another exercise'), onClick: function (c, x) { x.pedir = 'otro'; } }
     ], function (v, ctl, x) {

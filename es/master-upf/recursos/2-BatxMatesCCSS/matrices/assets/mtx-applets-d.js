@@ -870,7 +870,7 @@
           }
         },
         { id: 'deshacer', label: 'Deshacer', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reiniciar', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Empezar de nuevo', type: 'button', click: function () { hist.length = 0; } },
         chips([
           { txt: 'Orden 2 · inversa entera', tip: 'det = 1', set: { A: '2 1\n1 1', modo: 'auto' }, extra: limpia },
           { txt: 'Orden 2 · inversa con fracciones', tip: 'det = 2', set: { A: '4 6\n1 2', modo: 'auto' }, extra: limpia },
@@ -972,7 +972,7 @@
         h += parrafo('Elige el tipo de operación, las filas y el multiplicador y pulsa ' +
           '<b>Aplicar operación</b>. Recuerda las tres operaciones permitidas: intercambiar dos filas, ' +
           'multiplicar una fila por un número <b>distinto de cero</b> y sumar a una fila un múltiplo de ' +
-          'otra. Con <b>Deshacer</b> quitas el último movimiento y con <b>Reiniciar</b> vuelves a ' +
+          'otra. Con <b>Deshacer</b> quitas el último movimiento y con <b>Empezar de nuevo</b> vuelves a ' +
           K('(A\\mid I)') + '.');
 
         var actual = amp0.copia(), avisos = [], lista = '', nOk = 0, singular = false;

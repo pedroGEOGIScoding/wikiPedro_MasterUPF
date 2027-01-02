@@ -5,8 +5,8 @@ filename: 03-metodo-de-gauss
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Gauss's method converts any system into a row-reduced equivalent one by elementary transformations. It always works, without conditions, and also classifies the system by just looking at the last non-zero row of the extended matrix."
-categories: [Systems of Equations, Gauss's method, Elementary Transformations, discussion, Parameter, 2 Batx, CCSS Mathematics]
+description: "Gaussian elimination turns any system into an equivalent echelon system by means of elementary transformations. It always works, with no conditions, and it also classifies the system just by looking at the last non-zero row of the augmented matrix."
+categories: [Systems of Equations, Gauss's method, Elementary Transformations, classification, Parameter, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -22,71 +22,71 @@ format:
 
 ## The method that always works
 
-The inverse matrix required two conditions. Gauss does not demand any: it serves for any system, with more equations than unknowns or on the contrary, consistent or inconsistent.
+The inverse matrix needed two conditions. Gauss needs none: it works for any system, with more equations than unknowns or fewer, consistent or inconsistent.
 
-And it does two things at once. **Solve** the system and, by the way, the **classified**. That is why it is the reference tool of the subject, and two of the eight objectives speak directly to it.
+And it does two things at once. It **solves** the system and, along the way, **classifies** it. That is why it is the key tool of this topic, and two of the eight goals refer to it directly.
 
 ## Equivalent systems
 
-Two systems are **equivalents** if they have the same solutions, even if they don't have the same number of equations.
+Two systems are **equivalent** if they have the same solutions, even if they do not have the same number of equations.
 
-And to move from one system to another equivalent, we use the **elementary transformations**:
+To move from one system to an equivalent one we use the **elementary transformations**:
 
 1. **Swap** two equations: $E_i \leftrightarrow E_j$.
 2. **Multiply or divide** an equation by a non-zero number: $E_i \to aE_i$.
-3. **Substitute** an equation for the sum of itself plus another multiplied by a number: $E_i \to E_i + bE_j$.
+3. **Replace** an equation with the sum of itself and another one multiplied by a number: $E_i \to E_i + bE_j$.
 
-And you can also **delete** an equation that is a linear combination of the others, because it does not provide information.
+You can also **delete** an equation that is a linear combination of the others, because it provides no new information.
 
 ::: {.callout-important}
-## The “other than zero” condition is not an ornament
+## The “non-zero” condition is not decoration
 
 If you multiply an equation by zero, you convert it into $0=0$ and **destroy information**: the resulting system is no longer equivalent, because it would have more solutions than the original.
 
-This is the same care that had to be taken in topic 1 with rank, and for the same reason.
+The same care was needed with the rank in Topic 1, and for the same reason.
 :::
 
 ## The procedure
 
-The method is to write the **expanded Matrix** and row-reduce it until all elements below the diagonal are zero.
+The method consists of writing the **augmented matrix** and row-reducing it until all the entries below the diagonal are zero.
 
-### Developed example of the book
+### Worked example from the textbook
 
-Resolve
+Let us solve
 
 $$
 \left\{\begin{aligned} x-3y+2z &= -1 \\ -2x+4z &= -6 \\ x-2y+z &= 0 \end{aligned}\right.
 $$
 
-**Step 1.** Write the extended matrix:
+**Step 1.** Write the augmented matrix:
 
 $$
 \left(\begin{array}{ccc|c} 1 & -3 & 2 & -1 \\ -2 & 0 & 4 & -6 \\ 1 & -2 & 1 & 0 \end{array}\right)
 $$
 
-**Step 2.** We make zeros in the first column with $E_2 \to E_2 + 2E_1$ and $E_3 \to E_3 - E_1$:
+**Step 2.** We create zeros in the first column using $E_2 \to E_2 + 2E_1$ and $E_3 \to E_3 - E_1$:
 
 $$
 \left(\begin{array}{ccc|c} 1 & -3 & 2 & -1 \\ 0 & -6 & 8 & -8 \\ 0 & 1 & -1 & 1 \end{array}\right)
 $$
 
-**Step 3.** We swap the second and third rows, to have a 1 as a pivot, and we do zero below:
+**Step 3.** We swap the second and third rows, to get a 1 as the pivot, and we create a zero below it:
 
 $$
 \left(\begin{array}{ccc|c} 1 & -3 & 2 & -1 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 2 & -2 \end{array}\right)
 $$
 
-**Step 4.** We rewrite the system and solve from the bottom up: from $2z=-2$ it comes out $z=-1$; from $y-z=1$ it comes out $y=0$; and from the first, $x=1$.
+**Step 4.** We write the system again and solve from the bottom up: $2z=-2$ gives $z=-1$; $y-z=1$ gives $y=0$; and the first equation gives $x=1$.
 
 ::: {.callout-tip}
 ## Two tips to avoid fractions
 
-**Place a 1 as a pivot** whenever you can, swapping rows. Working with pivot 1 removes all fractions from the process.
+**Put a 1 in the pivot position** whenever you can, by swapping rows. Working with pivot 1 avoids fractions.
 
-**Do not drag denominators.** If an equation is left with fractions, multiply it by the least common multiple before proceeding: it is an allowed transformation and the system remains equivalent.
+**Do not carry denominators along.** If an equation ends up with fractions, multiply it by the least common multiple before going on: it is an allowed transformation and the system stays equivalent.
 :::
 
-### Applet · Gaussian method {.unnumbered}
+### Applet · Gaussian elimination {.unnumbered}
 
 <div data-applet-sis="gauss"></div>
 
@@ -103,7 +103,7 @@ $$
 ::: {.callout-note}
 ## Two examples that differ in a single number
 
-The book compares these two systems:
+The textbook compares these two systems:
 
 $$
 \left\{\begin{aligned} x+y-z &= 2 \\ 2x-y+2z &= -2 \\ 3x+z &= \mathbf{0} \end{aligned}\right.
@@ -113,17 +113,17 @@ $$
 
 After row reduction, the first one is left with **two** equations and three unknowns: consistent with infinitely many solutions (SCI). The second one produces the equation $0 = 1$: inconsistent (SI).
 
-Just change the last number, and the system goes from having infinite solutions to having none. Here it is seen that compatibility **does not depend only on the coefficients**: independent terms also decide.
+Only the last number changes, and the system goes from having infinitely many solutions to having none. This shows that consistency **does not depend only on the coefficients**: the constant terms count too.
 :::
 
 ::: {.callout-warning}
-## Rows of zeros: when they can be thrown
+## Rows of zeros: when they can be dropped
 
-If you have a row left in the stairway **whole** of zeros, constant term included, that equation is trivial and can be suppressed: it was a linear combination of the others and contributed nothing.
+If row reduction leaves you a row made **entirely** of zeros, constant term included, that equation is trivial and can be removed: it was a linear combination of the others and added nothing.
 
-But if the row has the coefficients to zero and the constant term **no**, it cannot be thrown away: it is the signal that the system is inconsistent.
+But if the row has zero coefficients and the constant term is **not** zero, it cannot be dropped: it is the sign that the system is inconsistent.
 
-Confusing these two cases is the most frequent reading error of the section.
+Confusing these two cases is the most frequent reading mistake in this section.
 :::
 
 ### Applet · Discuss with Gauss {.unnumbered}
@@ -132,27 +132,27 @@ Confusing these two cases is the most frequent reading error of the section.
 
 ## Discussion with a parameter
 
-A system **is said to be dependent on a parameter** when some of its independent coefficients or terms is a real number that can take any value.
+A system is said to **depend on a parameter** when one of its coefficients or constant terms is a real number that can take any value.
 
-To discuss it is to identify which parameter values SCD, SCI, or SI is for.
+Discussing it means finding for which values of the parameter it is SCD, SCI or SI.
 
-### Solved Example of the Book
+### Solved example from the textbook
 
 $$
 \left\{\begin{aligned} 2x-y+2z &= 2 \\ 2x-4z &= -4 \\ -y+\lambda z &= 1 \end{aligned}\right.
 $$
 
-Step until you get an equivalent system, and analyze the last row. The factor $\lambda - 6$ appears, which is nullified when $\lambda = 6$:
+Row-reduce until you get an equivalent echelon system, and analyze the last row. The factor $\lambda - 6$ appears, which vanishes when $\lambda = 6$:
 
-- If $\lambda = 6$, the last row is left with zero coefficient and independent non-zero term: **inconsistent system**.
-- If $\lambda \neq 6$, there are as many valid equations as unknowns: **consistent determined**, with solution based on $\lambda$.
+- If $\lambda = 6$, the last row has a zero coefficient and a non-zero constant term: **inconsistent system**.
+- If $\lambda \neq 6$, there are as many valid equations as unknowns: **consistent and determinate**, with the solution in terms of $\lambda$.
 
 ::: {.callout-important}
-## The error that invalidates the entire discussion
+## The mistake that ruins the whole discussion
 
-**Never divide by an expression that contains the parameter** without checking before it is not overridden.
+**Never divide by an expression that contains the parameter** without first checking that it is not zero.
 
-If after row reduction you do $E_2 \to E_2 - \dfrac{3}{\lambda-6}E_1$, you are silently assuming that $\lambda \neq 6$. And that case, which you have inadvertently excluded, is just the one the exercise wanted you to study.
+If during row reduction you do $E_2 \to E_2 - \dfrac{3}{\lambda-6}E_1$, you are silently assuming that $\lambda \neq 6$. And that case, which you have excluded without noticing, is exactly the one the exercise wanted you to study.
 
 The safe way to work is to **separate the critical case before operating**: first study $\lambda = 6$ by substituting that value into the system and then, assuming $\lambda \neq 6$, operate freely. Beware: multiplying an equation by $(\lambda-6)$ is not a valid transformation either when $\lambda = 6$, because you would be multiplying by zero.
 :::
@@ -163,7 +163,7 @@ The safe way to work is to **separate the critical case before operating**: firs
 
 ## Proposed activities
 
-**1.** Solve by Gauss:
+**1.** Solve by Gaussian elimination:
 
 $$
 \text{a) } \left\{\begin{aligned} x+2y-2z &= 1 \\ y-z &= 1 \\ 3x-2z &= 7 \end{aligned}\right.
@@ -171,7 +171,7 @@ $$
 \text{b) } \left\{\begin{aligned} -x-y+z &= 0 \\ 2x-2y+z &= 3 \\ x-y &= 0 \end{aligned}\right.
 $$
 
-**2.** Analyze and solve by Gauss:
+**2.** Analyze and solve by Gaussian elimination:
 
 $$
 \text{a) } \left\{\begin{aligned} 2x-3y+5z &= 3 \\ 3x+y-2z &= -1 \\ 4x-5y+2z &= 5 \end{aligned}\right.
@@ -179,7 +179,7 @@ $$
 \text{b) } \left\{\begin{aligned} 2x+3y-z &= 4 \\ x-2y+3z &= 1 \\ 6x+2y+4z &= 2 \end{aligned}\right.
 $$
 
-**3.** Gauss discusses these systems:
+**3.** Discuss these systems by Gaussian elimination:
 
 $$
 \text{a) } \left\{\begin{aligned} x+2y-2z &= 1 \\ -x-y+z &= 0 \\ y-z &= 1 \end{aligned}\right.
@@ -187,19 +187,19 @@ $$
 \text{b) } \left\{\begin{aligned} -2x+y-z &= 1 \\ 2x-2y-z &= 3 \\ -y-2z &= 7 \end{aligned}\right.
 $$
 
-**4.** Discuss by Gauss based on $m$:
+**4.** Discuss by Gaussian elimination in terms of $m$:
 
 $$
 \left\{\begin{aligned} 2x+y+z &= 2 \\ 3x-y+z &= 0 \\ x-y+mz &= 1 \end{aligned}\right.
 $$
 
-**5.** Solve for Gauss the four unknowns system:
+**5.** Solve by Gaussian elimination the system with four unknowns:
 
 $$
 \left\{\begin{aligned} 3x-2y-t &= -2 \\ x+2y-2z-t &= 0 \\ y+z-4t &= -4 \end{aligned}\right.
 $$
 
-**6.** Determine two constants $a$ and $b$ so that, by adding equation $4x+y+az=b$ to the system $3x-y+z=5$, $2x+3y+z=8$, the resulting system is undetermined consistent.
+**6.** Find two constants $a$ and $b$ so that, when the equation $4x+y+az=b$ is added to the system $3x-y+z=5$, $2x+3y+z=8$, the resulting system is consistent with infinitely many solutions.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -216,11 +216,11 @@ $$
 
 **6.** The added equation must be a **linear combination** of the first two, constant term included. Find $\alpha$ and $\beta$ such that $\alpha(3,-1,1) + \beta(2,3,1) = (4,1,a)$; then $b$ must equal $5\alpha + 8\beta$.
 
-From the first component comes $3\alpha+2\beta=4$ and from the second $-\alpha+3\beta=1$. Solving, $\alpha=\dfrac{10}{11}$ and $\beta=\dfrac{7}{11}$, so $a=\alpha+\beta=\dfrac{17}{11}$ and $b=5\alpha+8\beta=\dfrac{106}{11}$.
+The first component gives $3\alpha+2\beta=4$ and the second $-\alpha+3\beta=1$. Solving, $\alpha=\dfrac{10}{11}$ and $\beta=\dfrac{7}{11}$, so $a=\alpha+\beta=\dfrac{17}{11}$ and $b=5\alpha+8\beta=\dfrac{106}{11}$.
 
-This exercise is great because it uses the method the other way around: instead of solving a system, you build one with the properties you ask for.
+This is a great exercise because it uses the method the other way round: instead of solving a system, you build one with the required properties.
 :::
 
-## Continue
+## Next
 
-Gauss solves and classifies, but mixes the two. Part 4 introduces a criterion that **separates** classification of the calculation: the **rouche - Frobenius theorem**.
+Gaussian elimination solves and classifies, but it mixes both tasks. Part 4 introduces a criterion that **separates** the classification from the calculation: the **Rouché–Frobenius theorem**.

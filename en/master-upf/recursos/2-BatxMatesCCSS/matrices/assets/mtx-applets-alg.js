@@ -422,7 +422,7 @@
         for (var c2 = 0; c2 < A.c; c2++) A.a[i][c2] = A.a[i][c2].menos(f.por(A.a[r][c2]));
         pasos.push({
           M: A.copia(), op: opTex(i, r, f),
-          desc: 'We make zero the element in row ' + (i + 1) + ', column ' + (j + 1) + '.'
+          desc: 'We make the element in row ' + (i + 1) + ', column ' + (j + 1) + ' zero.'
         });
       }
       piv.push([r, j]);
@@ -447,7 +447,7 @@
           for (var c3 = 0; c3 < A.c; c3++) A.a[i][c3] = A.a[i][c3].menos(f2.por(A.a[pr][c3]));
           pasos.push({
             M: A.copia(), op: opTex(i, pr, f2),
-            desc: 'We make zero the element in row ' + (i + 1) + ' above the pivot.'
+            desc: 'We make the element above the pivot in row ' + (i + 1) + ' zero.'
           });
         }
       }
@@ -1687,15 +1687,15 @@
           : 'No: $a_{' + (fa.i + 1) + (fa.j + 1) + '} = ' + fTex(A.a[fa.i][fa.j]) + '$ and $a_{' +
             (fa.j + 1) + (fa.i + 1) + '} = ' + fTex(A.a[fa.j][fa.i]) + '$, but it should be $a_{ij} = -a_{ji}$.');
       z.regular = r.regular
-        ? 'Yes: $\\det(A) = ' + fTex(r.det) + ' \\ne 0$ and $\\operatorname{rg}(A) = ' + f + '$, the order of the matrix, so $A^{-1}$ exists.'
-        : 'No: $\\det(A) = 0$ and $\\operatorname{rg}(A) = ' + r.rango + ' < ' + f + '$, so $A^{-1}$ does not exist.';
+        ? 'Yes: $\\det(A) = ' + fTex(r.det) + ' \\ne 0$ and $\\operatorname{rank}(A) = ' + f + '$, the order of the matrix, so $A^{-1}$ exists.'
+        : 'No: $\\det(A) = 0$ and $\\operatorname{rank}(A) = ' + r.rango + ' < ' + f + '$, so $A^{-1}$ does not exist.';
       z.singular = r.singular
         ? 'Yes, its determinant is $0$, so it has no inverse. Its rows are linearly dependent.'
         : 'No, its determinant is $' + fTex(r.det) + ' \\ne 0$, so it is regular and has an inverse.';
       z.traza = 'The trace is the sum of the main diagonal: $\\operatorname{tr}(A) = ' + fTex(r.traza) + '$.';
     }
-    z.rango = 'The rank is $\\operatorname{rg}(A) = ' + r.rango + '$: it is the number of ' +
-      'linearly independent rows, and it always satisfies $\\operatorname{rg}(A) \\le \\min(' + f + ',\\ ' + c + ') = ' +
+    z.rango = 'The rank is $\\operatorname{rank}(A) = ' + r.rango + '$: it is the number of ' +
+      'linearly independent rows, and it always satisfies $\\operatorname{rank}(A) \\le \\min(' + f + ',\\ ' + c + ') = ' +
       Math.min(f, c) + '$.';
     r.razones = z;
     return r;
@@ -2086,7 +2086,7 @@
       resumen: 'Row reduction leaves ' + G.rango + ' non-zero row' + (G.rango === 1 ? '' : 's') +
         ' and ' + nulas.length + ' zero row' +
         (nulas.length === 1 ? '' : 's') +
-        ', so $\\operatorname{rg}(A) = ' + G.rango + '$.'
+        ', so $\\operatorname{rank}(A) = ' + G.rango + '$.'
     };
   }
   /* Una operación elemental de filas, validada.
@@ -2403,7 +2403,7 @@
         condicion: cr.tex,
         rango: cr.rango,
         explicacion: 'Substituting $' + cr.tex + '$, the minors that vanish are all those ' + ordenesNulos(cr.rango, generico) +
-          ', so $\\operatorname{rg}(A) = ' + cr.rango + '$: some row becomes a ' +
+          ', so $\\operatorname{rank}(A) = ' + cr.rango + '$: some row becomes a ' +
           'linear combination of the others.'
       });
     });
@@ -2417,14 +2417,14 @@
       condicion: cond,
       rango: generico,
       explicacion: generico === 0 ? 'All the entries are zero, so the rank is 0.' : 'In the general case there is a minor of order ' + generico + ' other than zero, ' +
-        'so the rank is the maximum possible here: $\\operatorname{rg}(A) = ' + generico + '$.'
+        'so the rank is the maximum possible here: $\\operatorname{rank}(A) = ' + generico + '$.'
     });
     var tex = criticos.length
-      ? '\\operatorname{rg}(A) = ' + generico + ' \\text{ if } ' + cond + '; \\quad ' +
+      ? '\\operatorname{rank}(A) = ' + generico + ' \\text{ if } ' + cond + '; \\quad ' +
         criticos.map(function (cr) {
-          return '\\operatorname{rg}(A) = ' + cr.rango + ' \\text{ if } ' + cr.tex;
+          return '\\operatorname{rank}(A) = ' + cr.rango + ' \\text{ if } ' + cr.tex;
         }).join('; \\quad ')
-      : '\\operatorname{rg}(A) = ' + generico + ' \\text{ for all } ' + L;
+      : '\\operatorname{rank}(A) = ' + generico + ' \\text{ for all } ' + L;
     return {
       criticos: criticos, generico: generico, tabla: tabla, tex: tex,
       letra: L, f: Q.f, c: Q.c, maximo: maxr,
@@ -2461,7 +2461,7 @@
     if (r < n) {
       return {
         existe: false, inv: null, rango: r, orden: n, det: det(B),
-        motivo: 'The matrix is singular: $\\det(A) = 0$ and $\\operatorname{rg}(A) = ' + r + ' < ' + n +
+        motivo: 'The matrix is singular: $\\det(A) = 0$ and $\\operatorname{rank}(A) = ' + r + ' < ' + n +
           '$. Its rows are linearly dependent, so there is no matrix $X$ with ' +
           '$A\\cdot X = I$: it has no inverse.'
       };

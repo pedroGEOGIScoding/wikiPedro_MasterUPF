@@ -24,7 +24,7 @@ format:
 
 Calcular una inversa per definició funciona, però només és còmode en l'ordre $2$. Per a una matriu d'ordre $3$ caldria plantejar nou incògnites i resoldre tres sistemes de tres equacions amb tres incògnites cadascun; per a l'ordre $4$, setze incògnites i quatre sistemes. El mètode és correcte i és lentíssim.
 
-La bona notícia és que no fa falta inventar res nou. Els tres sistemes que apareixen en l'ordre $3$ tenen **la mateixa matriu de coeficients**, $A$, i només es diferencien en el terme independent: la primera columna de la identitat, la segona i la tercera. I resoldre diversos sistemes amb la mateixa matriu de coeficients és precisament el que fa el mètode de Gauss quan s'aplica a una matriu ampliada. La idea, llavors, és escriure $A$ i la identitat **una al costat de l'altra** i esglaonar les dues alhora.
+La bona notícia és que no cal inventar res nou. Els tres sistemes que apareixen en l'ordre $3$ tenen **la mateixa matriu de coeficients**, $A$, i només es diferencien en el terme independent: la primera columna de la identitat, la segona i la tercera. I resoldre diversos sistemes amb la mateixa matriu de coeficients és precisament el que fa el mètode de Gauss quan s'aplica a una matriu ampliada. La idea, llavors, és escriure $A$ i la identitat **una al costat de l'altra** i esglaonar les dues alhora.
 
 Aquest procediment s'anomena **mètode de Gauss-Jordan** (el Jordan del nom és Wilhelm Jordan, un geodesta alemany del segle XIX que va difondre aquesta variant, i no el matemàtic francès Camille Jordan), i es resumeix en una fórmula que convé gravar:
 $$
@@ -40,9 +40,9 @@ Tot el treball consisteix a **fabricar la identitat en el bloc de l'esquerra**. 
 Sigui $A$ una matriu quadrada d'ordre $n$.
 
 1. **Construeix la matriu ampliada** $(A \mid I_n)$: la matriu $A$ a l'esquerra, la identitat del mateix ordre a la dreta, separades per una línia vertical. És una matriu de $n$ files i $2n$ columnes.
-2. **Cap avall.** Amb transformacions elementals **per files**, aconsegueix zeros per sota de la diagonal principal del bloc esquerre: primer la columna $1$, després la columna $2$, després la $3$... en aquest ordre. Si un element de la diagonal és zero, intercanvia aquesta fila amb una altra de més avall l'element en aquesta columna no sigui zero.
+2. **Cap avall.** Amb transformacions elementals **per files**, aconsegueix zeros per sota de la diagonal principal del bloc esquerre: primer la columna $1$, després la columna $2$, després la $3$... en aquest ordre. Si un element de la diagonal és zero, intercanvia aquesta fila amb una altra de més avall l'element de la qual en aquesta columna no sigui zero.
 3. **Cap amunt.** Amb el bloc esquerre ja triangular, repeteix el procés en sentit contrari: usa l'última fila per fer zeros per sobre de l'últim pivot, després la penúltima, i així fins a la primera.
-4. **Normalitza.** Divideix cada fila entre l'element de la diagonal, per tal que el bloc esquerre quedi exactament $I_n$.
+4. **Normalitza.** Divideix cada fila per l'element de la diagonal, per tal que el bloc esquerre quedi exactament $I_n$.
 5. **Llegeix la resposta.** El bloc dret és $A^{-1}$.
 6. **Comprova** que $A\cdot A^{-1} = I_n$.
 
@@ -56,7 +56,7 @@ Els passos 3 i 4 es poden intercanviar, i de vegades convé: normalitzar abans d
 
 Hi ha dues maneres d'entendre-ho, i les dues són instructives.
 
-**Primera explicació: són $n$ sistemes resolts alhora.** Cerca $A^{-1}$ és cercar la matriu $X$ tal que $A\cdot X = I$. Si anomenem $X_1, X_2, \dots, X_n$ a les columnes de $X$ i $e_1, e_2, \dots, e_n$ a les columnes de la identitat, aquesta igualtat equival als $n$ sistemes
+**Primera explicació: són $n$ sistemes resolts alhora.** Cercar $A^{-1}$ és cercar la matriu $X$ tal que $A\cdot X = I$. Si anomenem $X_1, X_2, \dots, X_n$ les columnes de $X$ i $e_1, e_2, \dots, e_n$ les columnes de la identitat, aquesta igualtat equival als $n$ sistemes
 $$
 A\cdot X_1 = e_1, \quad A\cdot X_2 = e_2, \quad \dots, \quad A\cdot X_n = e_n .
 $$
@@ -78,7 +78,7 @@ El bloc dret porta el compte de tot el que li hem fet a l'esquerre. Per això, s
 
 En el càlcul del rang estava permès barrejar operacions per files amb operacions per columnes, perquè el rang per files coincideix amb el rang per columnes. **Aquí no.**
 
-En calcular una inversa, cada operació per files correspon a multiplicar per l'esquerra i cada operació per columnes correspon a multiplicar per la dreta. Si es barregen, el resultat final no és $A^{-1}$, sinó un producte desordenat de factors que no significa res. Es pot treballar tot l'exercici per files —l'habitual, i ho recomanable— o tot per columnes, però **no es poden alternar dins del mateix càlcul**.
+En calcular una inversa, cada operació per files correspon a multiplicar per l'esquerra i cada operació per columnes correspon a multiplicar per la dreta. Si es barregen, el resultat final no és $A^{-1}$, sinó un producte desordenat de factors que no significa res. Es pot treballar tot l'exercici per files —l'habitual i el més recomanable— o tot per columnes, però **no es poden alternar dins del mateix càlcul**.
 
 Si tries columnes, la disposició canvia: cal escriure la identitat **a sota** de $A$, no a la dreta. El més senzill és acostumar-se a treballar sempre per files i no tornar a pensar en això.
 :::
@@ -200,7 +200,7 @@ $$
 \end{array}\right)
 $$
 
-**Pas 5. Cap amunt: netegem la tercera columna.** L'única fila amb un element no nul per sobre de l'últim pivot és la segona:
+**Pas 5. Cap amunt: neteja la tercera columna.** L'única fila amb un element no nul per sobre de l'últim pivot és la segona:
 $$
 \begin{array}{l} \\ F_2 \to F_2 - F_3 \\ \\ \end{array}
 \longrightarrow
@@ -293,7 +293,7 @@ que torna a ser triangular superior. **La inversa d'una matriu triangular és tr
 
 Si en esglaonar el bloc esquerre apareix una **fila sencera de zeros a l'esquerra de la línia**, el procés s'atura. Aquesta fila nul·la indica que $\operatorname{rg}(A) < n$, i pel criteri de l'apartat anterior la matriu és **singular**: no té inversa.
 
-No cal seguir operant ni intentar arreglar-lo amb més transformacions: el rang no canvia amb les operacions elementals, així que la fila nul·la ja no es pot eliminar. La resposta correcta a l'exercici és «$A$ no té inversa perquè el seu rang és menor que la seva ordre», indicant el rang obtingut.
+No cal seguir operant ni intentar arreglar-ho amb més transformacions: el rang no canvia amb les operacions elementals, així que la fila nul·la ja no es pot eliminar. La resposta correcta a l'exercici és «$A$ no té inversa perquè el seu rang és menor que el seu ordre», indicant el rang obtingut.
 :::
 
 Vegem-ho amb
@@ -314,27 +314,27 @@ $$
 0 & -2 & -2 & -1 & 0 & 1
 \end{array}\right)
 $$
-La segona fila del bloc esquerre s'ha anul·lat, encara que a la dreta hi quedin números. Es veu per què: la segona fila de $C$ era exactament el doble de la primera, de manera que $\operatorname{rg}(C) = 2 < 3$. **$C$ és singular i no té inversa.**
+La segona fila del bloc esquerre s'ha anul·lat, encara que a la dreta hi quedin nombres. Es veu per què: la segona fila de $C$ era exactament el doble de la primera, de manera que $\operatorname{rg}(C) = 2 < 3$. **$C$ és singular i no té inversa.**
 
-Fixa't en la interpretació des del punt de vista dels sistemes: aquesta fila diu $0 = -2$ en el primer sistema, el que confirma que $C\cdot X = I$ és incompatible. És el mateix fenomen que en l'exemple 3 de l'apartat anterior, vist amb una altra notació.
+Fixa't en la interpretació des del punt de vista dels sistemes: aquesta fila diu $0 = -2$ en el primer sistema, cosa que confirma que $C\cdot X = I$ és incompatible. És el mateix fenomen que en l'exemple 3 de l'apartat anterior, vist amb una altra notació.
 
 ::: {.callout-tip}
 ## Consells pràctics per a no perdre's amb les fraccions
 
-Les fraccions són la principal font d'errors en aquest mètode, no la teoria. Aquests costums redueixen les fallades a la meitat.
+Les fraccions són la principal font d'errors en aquest mètode, no la teoria. Aquests costums redueixen els errors a la meitat.
 
 - **Retarda les divisions.** Fes primer tots els zeros amb operacions que no divideixin, i normalitza els pivots al final. Com més tard entrin les fraccions, menys operacions les arrossegaran.
-- **Usa la variant $F_i \to aF_i - bF_j$.** Per a anul·lar un $3$ sota d'un pivot $2$ és millor $F_2 \to 2F_2 - 3F_1$ que $F_2 \to F_2 - \tfrac32 F_1$: s'evita la fracció completament. Recorda que el factor $a$ hauria de ser diferent de zero.
+- **Usa la variant $F_i \to aF_i - bF_j$.** Per a anul·lar un $3$ sota d'un pivot $2$ és millor $F_2 \to 2F_2 - 3F_1$ que $F_2 \to F_2 - \tfrac32 F_1$: s'evita la fracció completament. Recorda que el factor $a$ ha de ser diferent de zero.
 - **Treu factor comú al final.** Si tota la inversa porta denominador $2$, escriu-lo com $\tfrac12$ multiplicant una matriu d'enters. Es llegeix millor i la comprovació és més ràpida.
-- **Mai aproximats amb decimals.** Treballa amb fraccions exactes; $0{,}333$ no és $\tfrac13$ i els errors d'arrodoniment es multipliquen en cada pas.
-- **Una operació per línia.** Si fas dues operacions alhora, assegura't que cap fa servir una fila que l'altra estigui modificant.
+- **No aproximis mai amb decimals.** Treballa amb fraccions exactes; $0{,}333$ no és $\tfrac13$ i els errors d'arrodoniment es multipliquen en cada pas.
+- **Una operació per línia.** Si fas dues operacions alhora, assegura't que cap no faci servir una fila que l'altra estigui modificant.
 - **Escriu les operacions al marge.** Quan la comprovació final falli —i alguna vegada fallarà—, poder repassar els passos evita repetir l'exercici sencer.
-- **Comprova sempre.** Multiplicar $A$ pel resultat costa menys que refà l'exercici, i el producte ha de donar la identitat exacta. Si surt «gairebé» la identitat, hi ha un error.
+- **Comprova sempre.** Multiplicar $A$ pel resultat costa menys que refer l'exercici, i el producte ha de donar la identitat exacta. Si surt «gairebé» la identitat, hi ha un error.
 :::
 
 ### Applet · Mètode de Gauss-Jordan {.unnumbered}
 
-Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i tria el mode. A **mode automàtic** el plafó construeix $(A\mid I)$ i avança pas a pas fins a $(I\mid A^{-1})$, mostrant l'operació de cada etapa i l'estat dels dos blocs: observa com el bloc dret va acumulant exactament el que se li fa a l'esquerra. A **mode manual**, proposa tu cada operació i l'applet la valida, avisant si no acosta a l'objectiu. Prova també amb una matriu singular i fixa't en el moment en què apareix la fila nul·la i el panell deté el procés.
+Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i tria el mode. En **mode automàtic** l'applet construeix $(A\mid I)$ i avança pas a pas fins a $(I\mid A^{-1})$, mostrant l'operació de cada etapa i l'estat dels dos blocs: observa com el bloc dret va acumulant exactament el que es fa a l'esquerre. En **mode manual** proposes tu cada operació i l'applet la valida, avisant-te si no t'acosta a l'objectiu. Prova també amb una matriu singular i fixa't en el moment en què apareix la fila nul·la i l'applet atura el procés.
 
 ::: {#panel-gaussJordan .applet-panel data-applet-mtx="gaussJordan"}
 :::
@@ -344,7 +344,7 @@ Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i tria el mode. A **mode autom
 
 1. **Operar només en un bloc.** Cada transformació s'ha d'aplicar a la fila **completa**, als dos costats de la línia. És l'error més freqüent i arruïna el resultat sense donar cap senyal.
 2. **Barrejar les operacions per files i columnes.** Permès per al rang, prohibit per a la inversa.
-3. **Detenir-se en la forma triangular** i donar el bloc dret com a resposta. Cal arribar a la identitat exacta, amb zeros a dalt i a baix i uns en la diagonal.
+3. **Aturar-se en la forma triangular** i donar el bloc dret com a resposta. Cal arribar a la identitat exacta, amb zeros a dalt i a baix i uns en la diagonal.
 4. **Desordenar els passos** i perdre els zeros ja assolits. Primer la columna $1$ cap avall, després la $2$, després la $3$; i només després, cap amunt.
 5. **Continuar operant després d'una fila nul·la.** Quan apareix, l'exercici ha acabat: la matriu és singular.
 6. **Confondre l'ordre de lectura.** La inversa és el bloc **dret** al final del procés, no l'esquerre ni una barreja dels dos.
@@ -355,9 +355,9 @@ Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i tria el mode. A **mode autom
 ::: {.callout-tip}
 ## D'on ve el nom i per què segueix vigent
 
-El cognom doble del mètode recorda el seu doble origen: l'eliminació cap avall s'associa a Gauss, i la variant que continua cap amunt fins a deixar la identitat es va popularitzar a finals del segle XIX en manuals de geodèsia, la ciència de mesurar la Terra, on calia resoldre sistemes enormes d'equacions procedents de triangulacions. No és casual que les dues idees naixessin en contextos aplicats: ningú inventa algoritmes per gust, s’inventen quan hi ha massa comptes que fer.
+El cognom doble del mètode recorda el seu doble origen: l'eliminació cap avall s'associa a Gauss, i la variant que continua cap amunt fins a deixar la identitat es va popularitzar a finals del segle XIX en manuals de geodèsia, la ciència de mesurar la Terra, on calia resoldre sistemes enormes d'equacions procedents de triangulacions. No és casual que les dues idees naixessin en contextos aplicats: ningú no inventa algorismes per gust, s'inventen quan hi ha massa comptes a fer.
 
-Avui, curiosament, els programes de càlcul **eviten** invertir matrius sempre que poden. Per a resoldre $A\cdot X = B$ és més ràpid i més estable esglaonar directament que calcular $A^{-1}$ i multiplicar després, perquè el segon camí fa més operacions i acumula més error d'arrodoniment. La inversa segueix sent imprescindible com **concepte** —i en els exàmens, com a eina—, però en el càlcul numèric s'ha convertit en un objecte que s'estudia més que es calcula.
+Avui, curiosament, els programes de càlcul **eviten** invertir matrius sempre que poden. Per a resoldre $A\cdot X = B$ és més ràpid i més estable esglaonar directament que calcular $A^{-1}$ i multiplicar després, perquè el segon camí fa més operacions i acumula més error d'arrodoniment. La inversa segueix sent imprescindible com a **concepte** —i en els exàmens, com a eina—, però en el càlcul numèric s'ha convertit en un objecte que s'estudia més que no pas es calcula.
 :::
 
 ## Resum de l'apartat
@@ -370,9 +370,9 @@ S'escriu la matriu ampliada amb la identitat al costat, s'apliquen transformacio
 
 Funciona per dues raons equivalents: la matriu ampliada resol simultàniament els $n$ sistemes $A\cdot X_j = e_j$ que defineixen les columnes de la inversa, i cada operació per files equival a multiplicar per l'esquerra per una matriu elemental, de manera que el bloc dret acumula el producte $E_r\cdots E_1 = A^{-1}$.
 
-Dues restriccions importants: **no es poden barrejar** operacions per files amb operacions per columnes, a diferència del que ocorria amb el rang; i si apareix una **fila nul·la** en el bloc esquerre, la matriu és **singular** i l'exercici acaba aquí. Convé calcular el rang abans de començar per a no treballar en va.
+Dues restriccions importants: **no es poden barrejar** operacions per files amb operacions per columnes, a diferència del que passava amb el rang; i si apareix una **fila nul·la** en el bloc esquerre, la matriu és **singular** i l'exercici acaba aquí. Convé calcular el rang abans de començar per a no treballar en va.
 
-En l'exercici, la major dificultat són les **fraccions**: Endarrerir les divisions, utilitzar operacions del tipus $F_i \to aF_i - bF_j$, treure factor comú al final i treballar sempre amb fraccions exactes evita gairebé tots els errors. I la **comprovació** $A\cdot A^{-1} = I$ mai s'ha d'ometre.
+En l'exercici, la major dificultat són les **fraccions**: endarrerir les divisions, utilitzar operacions del tipus $F_i \to aF_i - bF_j$, treure factor comú al final i treballar sempre amb fraccions exactes evita gairebé tots els errors. I la **comprovació** $A\cdot A^{-1} = I$ mai no s'ha d'ometre.
 
 Amb la inversa ja calculable per a qualsevol ordre, estem llestos per a l'objectiu final del tema: resoldre **equacions matricials**.
 
@@ -395,7 +395,7 @@ Normalitzant amb $F_1 \to \tfrac12 F_1$ queda $\left(\begin{array}{rr|rr} 1 & 0 
 Amb la fórmula: $ad-bc = 6-5 = 1$ i $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$. Coincideix.
 :::
 
-**2 (bàsic).** Té invers la matriu $\begin{pmatrix} 1 & 3 \\ 2 & 6 \end{pmatrix}$? Comença el mètode de Gauss-Jordan i explica el que passa.
+**2 (bàsic).** Té inversa la matriu $\begin{pmatrix} 1 & 3 \\ 2 & 6 \end{pmatrix}$? Comença el mètode de Gauss-Jordan i explica el que passa.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -413,7 +413,7 @@ La segona fila del bloc esquerre és nul·la, de manera que $\operatorname{rg} =
 ::: {.callout-note collapse="true"}
 ## Solució
 
-És triangular amb uns en la diagonal, així que n'hi ha prou pujar:
+És triangular amb uns en la diagonal, així que n'hi ha prou amb pujar:
 $$
 \left(\begin{array}{rrr|rrr} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & 3 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1\end{array}\right)
 \begin{array}{l} F_1 \to F_1 - 2F_3 \\ F_2 \to F_2 - 3F_3 \\ \\ \end{array}

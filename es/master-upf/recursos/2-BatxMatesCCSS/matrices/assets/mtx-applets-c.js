@@ -933,7 +933,7 @@
       '. Esa sí puede bajarlo, y por eso no vale. ' + EJEMPLO + ' Las filas se numeran desde 1; el multiplicador ' +
       K('k') + ' admite enteros (<code>3</code>), decimales con coma (<code>0,5</code>), fracciones ' +
       '(<code>3/4</code>) y negativos (<code>-2</code>). Elige la operación y pulsa <b>Aplicar operación</b>; ' +
-      'puedes <b>Deshacer</b> o <b>Reiniciar</b>. Si la matriz lleva un parámetro, usa el applet «Rango de una matriz con un parámetro» del apartado 1.13.',
+      'puedes <b>Deshacer</b> o <b>Empezar de nuevo</b>. Si la matriz lleva un parámetro, usa el applet «Rango de una matriz con un parámetro» del apartado 1.13.',
       [
         {
           id: 'A', label: 'Matriz (una fila por línea)', type: 'textarea', rows: 3,
@@ -963,7 +963,7 @@
           }
         },
         { id: 'deshacer', label: 'Deshacer', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reiniciar', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Empezar de nuevo', type: 'button', click: function () { hist.length = 0; } },
         chips([
           {
             txt: 'Rango máximo · suma de filas', tip: 'F₂ → F₂ − 2F₁ no cambia el rango',
@@ -1183,7 +1183,7 @@
           }
         },
         { id: 'deshacer', label: 'Deshacer', type: 'button', click: function () { hist.pop(); } },
-        { id: 'reiniciar', label: 'Reiniciar', type: 'button', click: function () { hist.length = 0; } },
+        { id: 'reiniciar', label: 'Empezar de nuevo', type: 'button', click: function () { hist.length = 0; } },
         chips([
           {
             txt: 'Rango máximo', tip: 'tres pivotes',
@@ -1283,7 +1283,7 @@
         h += parrafo('Elige el tipo de operación, las filas y el multiplicador, y pulsa <b>Aplicar operación</b>. ' +
           'El applet comprueba que la operación es legal (por ejemplo, no deja multiplicar por ' + K('0') +
           ' ni sumar a una fila un múltiplo de ella misma), la aplica y te dice si te has acercado a la forma ' +
-          'escalonada. Con <b>Deshacer</b> quitas el último movimiento y con <b>Reiniciar</b> vuelves al principio.');
+          'escalonada. Con <b>Deshacer</b> quitas el último movimiento y con <b>Empezar de nuevo</b> vuelves al principio.');
 
         var actual = A.copia(), avisos = [], lista = '', nOk = 0;
         var dAnt = desorden(actual);
