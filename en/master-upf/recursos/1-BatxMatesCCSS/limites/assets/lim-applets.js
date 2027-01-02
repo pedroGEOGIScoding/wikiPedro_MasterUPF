@@ -41,6 +41,13 @@
   }
   function errBox(m) { return '<div class="ap-err">Warning: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(valor, etiqueta) {
+    valor = valor.split('\\lim_').join('\\lim\\limits_'); /* la variable, debajo de «lim»: ocupa menos en el móvil */
+    return '<div class="ap-res"><span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span></div>';
+  }
+  /* límite de un cálculo: destacado si hay valor; si no, como paso normal */
+  function destacaLim(L) { return hay(L) ? destaca(T(lt(L)), 'value of the limit') : step(key('Result: ') + desc(L)); }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
   function key(t) { return '<span class="ap-key">' + t + '</span>'; }
   function ok(t) { return '<span class="ap-ok">' + t + '</span>'; }
@@ -736,11 +743,10 @@
           (alterna ? 'alternate in sign' : 'oscillate') + ' without approaching any value.');
         if (alterna) h += step(note('This is what happens with $(-1)^{n}$ or $(-1)^{n}n$: even and odd terms behave differently, so the sequence does not approach a single value.'));
       } else if (lim.kind === 'inf') {
-        h += step(key('Conclusion: ') + T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (lim.v > 0 ? '+' : '-') + INF) +
-          ' ' + note(lim.v > 0 ? 'the sequence grows without bound' : 'the sequence decreases without bound'));
+        h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (lim.v > 0 ? '+' : '-') + INF), lim.v > 0 ? 'the sequence grows without bound' : 'the sequence decreases without bound');
         h += step(note('Since infinity is not a real number, we also say that in this case the limit does not exist, even though we know the behavior perfectly.'));
       } else if (lim.kind === 'fin') {
-        h += step(key('Conclusion: ') + T(LIMT('n', '+' + INF, 'a_{n}') + '=' + nt(lim.v, 6)) + ' ' + chip(num(lim.v, 6)));
+        h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + nt(lim.v, 6)), 'limit of the sequence');
         h += step(note('The limit of a sequence, if it exists, is unique.'));
       } else {
         h += step(bad('The limit cannot be estimated') + ' numerically: the sequence converges very slowly or stops being defined. It has to be studied by working with the expression.');
@@ -845,6 +851,7 @@
         else { res = '\\text{does not exist}'; why = 'because the terms alternate in sign and grow in absolute value'; }
       }
       h += step(key('Result: ') + T(res) + ', ' + why + '.');
+      if (res.indexOf('text') < 0) h += destaca(T(LIMT('n', '+' + INF, t === 'nk' ? 'n^{' + nt(k) + '}' : base + '^{n}') + '=' + res), 'limit of the sequence');
       h += step(note('These two families are the basis of all the limit calculations in this unit. It is worth understanding them rather than memorising them.'));
       var terms = [], i;
       for (i = 1; i <= 25; i++) terms.push(f(i));
@@ -878,7 +885,7 @@
       h += tbl(['n', 'P(n)', 'leading monomial', 'cociente'], rows);
       h += step(note('Look at the last column: the ratio between the polynomial and its leading monomial tends to one. That is exactly what it means for the other terms to be negligible.'));
       var res = n === 0 ? nt(a) : (a > 0 ? '+' + INF : '-' + INF);
-      h += step(key('Result: ') + chip(T(res)));
+      h += destaca(T(LIMT('n', '+' + INF, 'P(n)') + '=' + res), 'limit of the polynomial');
       return h;
     });
   };
@@ -923,6 +930,7 @@
         h += step(key('Case: higher degree on the bottom: ') + 'the limit is ' + chip(T('0')) +
           'because the denominator grows much faster.');
       }
+      h += destaca(T(LIMT('n', '+' + INF, '\\dfrac{' + polTex(P, 'n') + '}{' + polTex(Q, 'n') + '}') + '=' + (m > k ? (a / b > 0 ? '+' : '-') + INF : m === k ? c : '0')), 'limit of the quotient');
       h += tbl(['n', 'value'], rows);
       h += step(note(m < k
         ? 'Look at the table: convergence can be slow. A limit of zero does not mean the terms are small from the start.'
@@ -1049,6 +1057,7 @@
       h += step(r.ind
         ? bad('It is an indeterminate form') + ' of type ' + chip(r.ind) + '. ' + r.why
         : ok('Determined result') + ': ' + chip(T(r.res)) + '. ' + r.why);
+      if (!r.ind && r.res.indexOf('\\text') < 0) h += destaca(T(expr + '=' + r.res), 'the result is clear');
       h += step(note('The seven indeterminate forms of the course are: $\\infty-\\infty$, $0\\cdot\\infty$, $\\dfrac{0}{0}$, $\\dfrac{\\infty}{\\infty}$, $1^{\\infty}$, $0^{0}$ and $\\infty^{0}$.'));
       h += '<table class="ap-tbl"><tr><th>Determined</th><th>Indeterminate form</th></tr>' +
         '<tr><td>' + T('k+' + INF + '=+' + INF) + '</td><td>' + T('+' + INF + '-(+' + INF + ')') + '</td></tr>' +
@@ -1215,7 +1224,7 @@
       var gp = grado(fn), gq = grado(fd);
       if (gp === null || gq === null) {
         h += step(key('Step 2. ') + 'Some part does not grow like a power of $n$ (there are exponentials or logarithms). Compare orders of growth: exponentials grow faster than any power, and logarithms more slowly.');
-        h += step(key('Result: ') + desc(L));
+        h += destacaLim(L);
       } else {
         var bienP = Math.abs(sp - gp) < 0.01, bienQ = Math.abs(sq - gq) < 0.01;
         h += step(key('Step 2. ') + 'The numerator has degree ' + T(gtex(gp)) + ' and the denominator ' + T(gtex(gq)) + '. ' +
@@ -1232,6 +1241,7 @@
             ? 'they tie, so the limit is the ratio of the leading coefficients: ' + desc(L)
             : 'the denominator wins, so the limit is ' + chip(T('0')) + '.'));
       }
+      if (gp !== null && gq !== null && hay(L)) h += destaca(T(lt(L)), 'value of the limit');
       h += tbl(['n', 'value'], [10, 100, 1000, 10000, 100000].map(function (x) {
         return { cells: [String(x), T(vt(f(x), 8))], mark: x === 100000 };
       }));
@@ -1281,7 +1291,7 @@
       var La = limitSeq(parse(p.a)), Lb = limitSeq(parse(p.b));
       if (!(La.kind === 'inf' && Lb.kind === 'inf' && La.v === (p.op === '-' ? Lb.v : -Lb.v))) {
         h += step(ok('There is no ∞ − ∞ indeterminate form here') + ': the first part tends to ' + desc(La) + ' and the second to ' + desc(Lb) + '.');
-        h += step(key('Result: ') + desc(L));
+        h += destacaLim(L);
         return h;
       }
       h += step(key('Step 1. ') + 'Substituting gives ' + T(INF + '-' + INF) + ', indeterminate.');
@@ -1290,7 +1300,7 @@
       if (polinomio) {
         h += step(key('Step 2. ') + 'It is a polynomial: the highest-degree term decides.' +
           TD(texify(src) + '=' + racTex(p.op === '-' ? RACIONAL.sub(ta.rac, tb.rac) : RACIONAL.add(ta.rac, tb.rac), 'n')));
-        h += step(key('Result: ') + desc(L));
+        h += destacaLim(L);
         return h;
       }
       if (conj && !ta.root && !tb.root) { h += warnStep('There are no roots here, so the conjugate is not needed: we subtract the fractions.'); conj = false; }
@@ -1325,7 +1335,7 @@
             (gn < gd ? 'so the limit is zero.' : gn > gd ? 'so the limit is infinite.' : 'so the limit is the ratio of the leading coefficients.'));
         }
       }
-      h += step(key('Result: ') + desc(L));
+      h += destacaLim(L);
       h += tbl(['n', 'value'], [10, 100, 1000, 10000, 100000].map(function (x) {
         return { cells: [String(x), T(vt(f(x), 8))], mark: x === 100000 };
       }));
@@ -1376,20 +1386,22 @@
         h += step(key('Different case: ') + 'the numerator does not vanish but the denominator does: it is not an indeterminate form, it is an infinite limit.');
       }
       if (p.length === 1 && p[0] === 0) {
-        h += step(key('Result: ') + chip(T('0')));
+        h += destaca(T('0'), 'value of the limit');
       } else if (!anula(q, c)) {
         var a2 = anula(p, c) ? 0 : polEval(p, c), b2 = polEval(q, c);
         var sust = '\\dfrac{' + nt(a2, 6) + '}{' + nt(b2, 6) + '}', fin = fracTex(a2, b2);
         h += step(key('Step ' + (paso++) + '. ') + 'We substitute into the simplified expression: ' +
           T(LIMT('x', nt(c), fx(p, q)) + (q.length === 1 && q[0] === 1 ? '' : '=' + sust) + (sust === fin ? '' : '=' + fin)) + ' ' +
           note('approximate value ' + num(a2 / b2, 6)));
+        h += destaca(T(fin), 'value of the limit');
       } else {
         var g = function (x) { return polEval(p, x) / polEval(q, x); };
         var izq = g(c - 1e-5) > 0 ? '+' : '-', der = g(c + 1e-5) > 0 ? '+' : '-';
         h += step(key('We study the one-sided limits: ') + T(LIMT('x', nt(c) + '^{-}', fx(p, q)) + '=' + izq + INF) + ' and ' +
           T(LIMT('x', nt(c) + '^{+}', fx(p, q)) + '=' + der + INF) + '.');
-        h += step(key('Result: ') + (izq === der ? chip(T(izq + INF)) : bad('the limit does not exist') + ', because the one-sided limits differ') +
-          ' ' + note('at x = ' + num(c) + ' there is a vertical asymptote'));
+        h += izq === der
+          ? destaca(T(izq + INF), 'value of the limit; at x = ' + num(c) + ' there is a vertical asymptote')
+          : step(key('Result: ') + bad('the limit does not exist') + ', because the one-sided limits differ' + ' ' + note('at x = ' + num(c) + ' there is a vertical asymptote'));
       }
       var f = function (x) { var d = polEval(Q, x); return d === 0 ? NaN : polEval(P, x) / d; };
       h += tbl(['x', 'value'], [c - 0.1, c - 0.01, c - 0.001, c + 0.001, c + 0.01, c + 0.1].map(function (x) {
@@ -1449,7 +1461,7 @@
       h += step(key('Step 1. ') + 'Factor by factor: ' + T(texify(p.a)) + ' tends to ' + dice(tA) + ' and ' + T(texify(p.b)) + ' to ' + dice(tB) + '.');
       if (!((tA === '0' && tB === '∞') || (tA === '∞' && tB === '0'))) {
         h += step(ok('It is not of the zero times infinity type') + ', so nothing needs to be transformed.');
-        return h + step(key('Result: ') + desc(L)) + tabla;
+        return h + destacaLim(L) + tabla;
       }
       h += step(bad('It is the indeterminate form') + ' ' + T('0\\cdot' + INF) + '.');
       var ra = A.rac, rb = B.rac;
@@ -1481,7 +1493,7 @@
         h += step(key('Step 3. ') + 'We compare orders of growth: exponentials grow faster than powers, and powers faster than logarithms.');
       }
       h += tabla;
-      h += step(key('Result: ') + (L.kind === 'osc' && modo === 'pt' ? bad('the limit does not exist') + ', the one-sided limits differ' : desc(L)));
+      h += L.kind === 'osc' && modo === 'pt' ? step(key('Result: ') + bad('the limit does not exist') + ', the one-sided limits differ') : destacaLim(L);
       h += step(note('A useful way to see it: $0\\cdot\\infty$ can always be rewritten as $\\dfrac{0}{0}$ or as $\\dfrac{\\infty}{\\infty}$ by moving one of the factors to the denominator.'));
       return h;
     });
@@ -1505,7 +1517,7 @@
       var signo = a < 0 ? '-' : '+';
       var h = step(key('Sequence: ') + TD('a_{n}=\\left(1' + signo + '\\dfrac{' + nt(Math.abs(k)) + '}{n}\\right)^{n}'));
       h += tbl(['n', 'base', 'a\u2099'], rows);
-      h += step(key('Limit: ') + chip(T(a === 0 ? '1' : a === 1 ? 'e' : 'e^{' + gtex(a) + '}')) + ' ' + note('approximate value ' + num(Math.exp(a), 8)));
+      h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (a === 0 ? '1' : a === 1 ? 'e' : 'e^{' + gtex(a) + '}')), 'approximate value ' + num(Math.exp(a), 8));
       var aprox = f(1e6), cerca = Math.abs(aprox - Math.exp(a)) < 1e-3 * Math.max(1, Math.exp(a));
       h += step('Numerical estimation with ' + T('n=10^{6}') + ': ' + chip(num(aprox, 8)) + ' ' +
         (cerca ? ok('consistent') : note('convergence is slower for this value of k')));
@@ -1539,7 +1551,7 @@
       var base1 = Lb.kind === 'fin' && Math.abs(Lb.v - 1) < 1e-6;
       if (!base1 || Le.kind !== 'inf') {
         h += step(note('It is not of the type one to the power of infinity' + (base1 ? ': the exponent does not tend to infinity, and one raised to a number is one.' : ', because the base does not tend to one.')));
-        h += step(key('Result: ') + desc(limitInf(direct, 1)));
+        h += destacaLim(limitInf(direct, 1));
         return h;
       }
       h += step(bad('It is the indeterminate form one to the power of infinity') + '.');
@@ -1566,6 +1578,7 @@
       }
       h += step(key('Step 3. ') + 'Since the exponent tends to ' + T(lt(E)) + ', the limit is ' +
         chip(T(res)) + (E.kind === 'fin' ? ' ' + note('approximate value ' + num(Math.exp(E.v), 6)) : ''));
+      h += destaca(T(res), 'value of the limit');
       var d5 = direct(1e5), bien = E.kind === 'fin' && Math.abs(d5 - Math.exp(E.v)) < 1e-2 * Math.max(1, Math.exp(E.v));
       if (bien) h += step(key('Direct check with ') + T('x=10^{5}') + ': ' + chip(num(d5, 6)) + ' ' + ok('matches'));
       h += step(note('The long method is to write the base as $1+\\dfrac{1}{\\text{something}}$ and force the exponent to equal that same something. Multiply and divide by the same thing: you change nothing, yet you change everything.'));
@@ -1636,7 +1649,7 @@
   /* API pública para el módulo de ampliación. */
   window.LIM = {
     kt: kt, T: T, TD: TD, INF: INF, TO: TO, LIMT: LIMT,
-    head: head, errBox: errBox, step: step, warnStep: warnStep,
+    head: head, errBox: errBox, step: step, warnStep: warnStep, destaca: destaca,
     key: key, ok: ok, bad: bad, note: note, chip: chip, tbl: tbl,
     nt: nt, num: num, plain: plain, gcd: gcd, fracTex: fracTex,
     polParse: polParse, polDeg: polDeg, polLead: polLead, polEval: polEval,

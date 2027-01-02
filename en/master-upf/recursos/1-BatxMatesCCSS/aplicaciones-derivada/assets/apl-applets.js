@@ -355,6 +355,11 @@
     padre.appendChild(el('div', 'ap-step' + (aviso ? ' ap-warn' : ''), html));
   }
 
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(padre, valor, etiqueta) {
+    padre.appendChild(el('div', 'ap-res', '<span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span>'));
+  }
+
   /* Ejecuta fn cada vez que el usuario cambia algo. */
   function vivo(controles, fn) {
     var root = controles[0].closest('.mx-applet');
@@ -595,7 +600,7 @@
       if (!crit.length) {
         paso(o.out, 'No critical points: the function is monotonic and has no relative extrema.');
       }
-      var i, pts = [];
+      var i, pts = [], claves = [];
       for (i = 0; i < crit.length; i++) {
         var a = crit[i], v2 = polyEval(d2, a), y = polyEval(c, a);
         var txt = T("f''(" + num(a) + ')=' + num(v2)) + ' \u2192 ';
@@ -610,8 +615,12 @@
         else { txt += key('relative maximum'); }
         txt += ' at ' + T('(' + num(a) + ',\\ ' + num(y) + ')');
         paso(o.out, txt);
+        var tipoE = Math.abs(v2) >= 1e-9 ? (v2 > 0 ? 'relative minimum' : 'relative maximum')
+          : (iz > 0 && de < 0 ? 'relative maximum' : iz < 0 && de > 0 ? 'relative minimum' : '');
+        if (tipoE) claves.push([T('(' + num(a) + ',\\ ' + num(y) + ')'), tipoE]);
         pts.push({ x: a, y: y, color: color, etiqueta: 'x=' + num(a) });
       }
+      claves.forEach(function (r) { destaca(o.out, r[0], r[1]); });
 
       var rg = rangoY(function (x) { return polyEval(c, x); }, -5, 6);
       dibuja(cv, {
@@ -827,6 +836,7 @@
             T(varn.charAt(0) + "''=" + num(v2)) + ', this is a ' +
             key(v2 < 0 ? 'maximum' : 'minimum') + ', with optimal value ' +
             T(num(y)) + '.');
+          destaca(o.out, T('x=' + num(a)), (v2 < 0 ? 'maximum' : 'minimum') + ', with optimal value ' + T(num(y)));
           pts.push({ x: a, y: y, etiqueta: 'optimum' });
         }
       }
@@ -1401,6 +1411,12 @@
           'denominator by ' + key(String(gn - gd)) + ' degrees, and the branches grow ' +
           'faster than any straight line.');
       }
+      var asin = vl.map(function (v) { return T('x=' + num(v.x)); })
+        .concat(hl.map(function (v) { return T('y=' + num(v.y)); }))
+        .concat(gn === gd + 1 && dv.r.every(function (v) { return Math.abs(v) < 1e-9; }) ? []
+          : rc.map(function (r) { return T('y=' + polyTex([r.b, r.m])); }));
+      if (asin.length) destaca(o.out, asin.map(function (t) { return '<span class="ap-res-item">' + t + '</span>'; }).join(' '), asin.length > 1 ? 'asymptotes' : 'asymptote');
+
 
       var rg = rangoY(F, -6, 6);
       dibuja(cv, {

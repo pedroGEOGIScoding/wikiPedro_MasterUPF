@@ -878,6 +878,10 @@
 
   function errBox(m) { return '<div class="ap-err">Aviso: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(valor, etiqueta) {
+    return '<div class="ap-res"><span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span></div>';
+  }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
   function key(t) { return '<span class="ap-key">' + t + '</span>'; }
   function ok(t) { return '<span class="ap-ok">' + t + '</span>'; }
@@ -1045,6 +1049,7 @@
       var n0 = fa - tvm * a;
       h += step(key('Recta secante: ') + T('y=' + lineT(tvm, n0)) +
         '. Su pendiente es exactamente la TVM.');
+      h += destaca(T('\\mathrm{TVM}=' + nt(tvm)), 'pendiente de la recta secante');
       h += step(note('Lectura: entre ' + T('x=' + qt(a)) + ' y ' + T('x=' + qt(b)) +
         (Math.abs(tvm) < 1e-9 ? ' la función, en promedio, no varía (la secante es horizontal).'
           : ' la función ' + (tvm > 0 ? 'aumenta' : 'disminuye') + ', en promedio, ' + num(Math.abs(tvm)) +
@@ -1199,6 +1204,7 @@
       h += step('Velocidad media: ' +
         TD('v_{m}=\\dfrac{d(' + nt(ts[i2]) + ')-d(' + nt(ts[i1]) + ')}{' + nt(ts[i2]) + '-' + par(ts[i1]) +
           '}=\\dfrac{' + nt(dd) + '}{' + nt(dt) + '}=' + nt(vm) + '\\ \\mathrm{' + un + '}'));
+      h += destaca(T('v_{m}=' + nt(vm) + '\\ \\mathrm{' + un + '}'), 'velocidad media en el tramo elegido');
 
       var tramos = [], vs = [], j;
       for (j = 0; j + 1 < ts.length; j++) {
@@ -1282,6 +1288,7 @@
         h += step(P.exacta
           ? key('Límite exacto: ') + TD("f'(" + qt(a) + ')=' + nt(P.m)) + ' calculado con las reglas de derivación, no con la tabla.'
           : key('Límite: ') + TD("f'(" + qt(a) + ')\\approx ' + nt(P.m)) + ' según la tabla.');
+        h += destaca(T("f'(" + qt(a) + ')' + (P.exacta ? '=' : '\\approx ') + nt(P.m)), 'derivada en el punto');
         h += step(note('La tabla se acerca a ese número, pero nunca lo alcanza. La derivada no es un valor de la tabla: es el límite al que la tabla apunta.'));
       } else {
         h += warnStep(bad('No existe la derivada: ') + porQueNo(P, a));
@@ -1362,6 +1369,7 @@
           ' y por tanto ' + TD("f'(" + qt(a) + ')=' + nt(P.m)));
         h += step(ok('Los dos caminos coinciden.') + ' El límite de la definición y la sustitución en ' +
           T("f'(x)") + ' dan el mismo número, como tenía que ser.');
+        h += destaca(T("f'(" + qt(a) + ')=' + nt(P.m)), 'derivada en el punto');
       }
 
       h += step(note('Truco de cálculo según el tipo de función: si es polinómica, saca ' + T('h') +
@@ -1452,6 +1460,7 @@
           h += step(ok('Las dos pendientes coinciden') + ': ' + T("f'(" + qt(c) + ')=' + nt(md, 4)) +
             '. La función es ' + ok('derivable') + ' en ' + T('x=' + qt(c)) +
             ' y la gráfica pasa por ahí sin pico.');
+          h += destaca(T("f'(" + qt(c) + ')=' + nt(md, 4)), 'derivada en el punto');
         } else if (!isFinite(mi) || !isFinite(md)) {
           h += warnStep('Es continua pero ' + bad('no derivable') + ': una de las pendientes laterales es infinita (tangente vertical).');
         } else {
@@ -1524,6 +1533,7 @@
       if (P.ok) {
         h += step(key('Pendiente de la tangente: ') + T("f'(" + qt(a) + ')=' + nt(P.m)) +
           (isFinite(msec) ? '. Diferencia actual: ' + T(nt(Math.abs(msec - P.m), 5)) : '') + '.');
+        h += destaca(T("f'(" + qt(a) + ')=' + nt(P.m)), 'pendiente de la recta tangente');
         if (isFinite(msec) && Math.abs(msec - P.m) < 0.01) {
           h += step(ok('Con este ') + T('h') + ok(' la secante y la tangente ya casi no se distinguen.') +
             ' Pero ojo: ' + T('h') + ' no vale cero. Si ' + T('h=0') + ', ' + T('Q') + ' y ' + T('P') +
@@ -1598,6 +1608,7 @@
         TD('y-' + par(fa) + '=' + par(m) + '\\left(x-' + par(a) + '\\right)'));
       h += step(key('Recta tangente: ') + TD('y=' + lineT(m, fa - m * a)) +
         note('Se escribe en la forma ' + T('y=mx+n') + ', con la pendiente delante.'));
+      h += destaca(T('y=' + lineT(m, fa - m * a)), 'recta tangente en ' + T('x=' + qt(a)));
       h += step(note('Comprobación: sustituye ' + T('x=' + qt(a)) + ' en la tangente y debe salir ' +
         T(nt(fa)) + ', que es ' + T('f(' + qt(a) + ')') + '. Si no sale, hay un error de signo.'));
 
@@ -1795,6 +1806,7 @@
       var h = step('Tangente en ' + T('a=' + qt(a)) + ': ' + TD('y=' + lineT(m, fa - m * a)));
       h += step('Aproximación lineal ' + T('f(x)\\approx f(a)+f\'(a)\\,(x-a)') + ' en ' + T('x=' + nt(x)) + ': ' +
         TD('f(' + nt(x) + ')\\approx ' + nt(fa) + '+' + par(m) + '\\cdot\\left(' + nt(x) + '-' + par(a) + '\\right)=' + nt(apr, 6)));
+      h += destaca(T('f(' + nt(x) + ')\\approx ' + nt(apr, 6)), 'aproximación lineal');
       if (!isFinite(real)) {
         h += warnStep('La función no está definida en ' + T('x=' + nt(x)) + ': no hay valor real con el que comparar.');
       } else {
@@ -1881,7 +1893,7 @@
       dnum: dnum, fnOf: fnOf, readF: readF, analizaPunto: analizaPunto, porQueNo: porQueNo,
       cortesDominio: cortesDominio, readInt: readInt,
       plot: plot, tbl: tbl,
-      errBox: errBox, step: step, warnStep: warnStep,
+      errBox: errBox, step: step, warnStep: warnStep, destaca: destaca,
       key: key, ok: ok, bad: bad, note: note, chip: chip,
       rowText: rowText, mini: mini, rng: rng, sel: sel, row: row,
       shell: shell, live: live, readS: readS, readN: readN, readList: readList,

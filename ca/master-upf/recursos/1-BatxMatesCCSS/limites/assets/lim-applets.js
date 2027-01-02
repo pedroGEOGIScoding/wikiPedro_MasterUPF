@@ -41,6 +41,13 @@
   }
   function errBox(m) { return '<div class="ap-err">Avís: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(valor, etiqueta) {
+    valor = valor.split('\\lim_').join('\\lim\\limits_'); /* la variable, debajo de «lim»: ocupa menos en el móvil */
+    return '<div class="ap-res"><span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span></div>';
+  }
+  /* límite de un cálculo: destacado si hay valor; si no, como paso normal */
+  function destacaLim(L) { return hay(L) ? destaca(T(lt(L)), 'valor del límit') : step(key('Resultat: ') + desc(L)); }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
   function key(t) { return '<span class="ap-key">' + t + '</span>'; }
   function ok(t) { return '<span class="ap-ok">' + t + '</span>'; }
@@ -736,11 +743,10 @@
           (alterna ? 'alternen de signe' : 'oscil·len') + ' sense acostar-se a cap valor.');
         if (alterna) h += step(note('És el que passa amb $(-1)^{n}$ o amb $(-1)^{n}n$: els termes parells i els senars es comporten de manera diferent, així que la successió no s’acosta a un únic valor.'));
       } else if (lim.kind === 'inf') {
-        h += step(key('Conclusió: ') + T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (lim.v > 0 ? '+' : '-') + INF) +
-          ' ' + note(lim.v > 0 ? 'la successió creix indefinidament' : 'la successió decreix indefinidament'));
+        h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (lim.v > 0 ? '+' : '-') + INF), lim.v > 0 ? 'la successió creix indefinidament' : 'la successió decreix indefinidament');
         h += step(note('Com l\'infinit no és un nombre real, també es diu que en aquest cas el límit no existeix, encara que coneguem perfectament el comportament.'));
       } else if (lim.kind === 'fin') {
-        h += step(key('Conclusió: ') + T(LIMT('n', '+' + INF, 'a_{n}') + '=' + nt(lim.v, 6)) + ' ' + chip(num(lim.v, 6)));
+        h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + nt(lim.v, 6)), 'límit de la successió');
         h += step(note('El límit d\'una successió, si existeix, és únic.'));
       } else {
         h += step(bad('No es pot estimar el límit') + ' numèricament: la successió convergeix molt a poc a poc o deixa d’estar definida. Cal estudiar-la operant l’expressió.');
@@ -845,6 +851,7 @@
         else { res = '\\text{no existeix}'; why = 'perquè els termes alternen de signe i creixen en valor absolut'; }
       }
       h += step(key('Resultat: ') + T(res) + ', ' + why + '.');
+      if (res.indexOf('text') < 0) h += destaca(T(LIMT('n', '+' + INF, t === 'nk' ? 'n^{' + nt(k) + '}' : base + '^{n}') + '=' + res), 'límit de la successió');
       h += step(note('Aquestes dues famílies són la base de tot el càlcul de límits del tema. Val la pena entendre-les en lloc de memoritzar-les.'));
       var terms = [], i;
       for (i = 1; i <= 25; i++) terms.push(f(i));
@@ -878,7 +885,7 @@
       h += tbl(['n', 'P(n)', 'monomi principal', 'cociente'], rows);
       h += step(note('Mira l\'última columna: el quocient entre el polinomi i el seu monomi principal tendeix a un. Això és exactament el que vol dir que els altres termes siguin menyspreables.'));
       var res = n === 0 ? nt(a) : (a > 0 ? '+' + INF : '-' + INF);
-      h += step(key('Resultat: ') + chip(T(res)));
+      h += destaca(T(LIMT('n', '+' + INF, 'P(n)') + '=' + res), 'límit del polinomi');
       return h;
     });
   };
@@ -923,6 +930,7 @@
         h += step(key('Cas de grau més gran a baix: ') + 'el límit és ' + chip(T('0')) +
           ', perquè el denominador creix molt més de pressa.');
       }
+      h += destaca(T(LIMT('n', '+' + INF, '\\dfrac{' + polTex(P, 'n') + '}{' + polTex(Q, 'n') + '}') + '=' + (m > k ? (a / b > 0 ? '+' : '-') + INF : m === k ? c : '0')), 'límit del quocient');
       h += tbl(['n', 'valor'], rows);
       h += step(note(m < k
         ? 'Fixa’t en la taula: la convergència pot ser lenta. Que un límit valgui zero no vol dir que els termes siguin petits des del principi.'
@@ -1049,6 +1057,7 @@
       h += step(r.ind
         ? bad('És una indeterminació') + ' del tipus ' + chip(r.ind) + '. ' + r.why
         : ok('Resultat determinat') + ': ' + chip(T(r.res)) + '. ' + r.why);
+      if (!r.ind && r.res.indexOf('\\text') < 0) h += destaca(T(expr + '=' + r.res), 'el resultat és clar');
       h += step(note('Les set indeterminacions del curs són: $\\infty-\\infty$, $0\\cdot\\infty$, $\\dfrac{0}{0}$, $\\dfrac{\\infty}{\\infty}$, $1^{\\infty}$, $0^{0}$ i $\\infty^{0}$.'));
       h += '<table class="ap-tbl"><tr><th>Sí que està determinat</th><th>És indeterminació</th></tr>' +
         '<tr><td>' + T('k+' + INF + '=+' + INF) + '</td><td>' + T('+' + INF + '-(+' + INF + ')') + '</td></tr>' +
@@ -1215,7 +1224,7 @@
       var gp = grado(fn), gq = grado(fd);
       if (gp === null || gq === null) {
         h += step(key('Pas 2. ') + 'Alguna part no creix com una potència de $n$ (hi ha exponencials o logaritmes). Es comparen els ordres de creixement: les exponencials creixen més de pressa que qualsevol potència, i els logaritmes, més a poc a poc.');
-        h += step(key('Resultat: ') + desc(L));
+        h += destacaLim(L);
       } else {
         var bienP = Math.abs(sp - gp) < 0.01, bienQ = Math.abs(sq - gq) < 0.01;
         h += step(key('Pas 2. ') + 'El numerador té grau ' + T(gtex(gp)) + ' i el denominador ' + T(gtex(gq)) + '. ' +
@@ -1232,6 +1241,7 @@
             ? 'empaten, per tant el límit és el quocient dels coeficients principals: ' + desc(L)
             : 'guanya el denominador, així que el límit és ' + chip(T('0')) + '.'));
       }
+      if (gp !== null && gq !== null && hay(L)) h += destaca(T(lt(L)), 'valor del límit');
       h += tbl(['n', 'valor'], [10, 100, 1000, 10000, 100000].map(function (x) {
         return { cells: [String(x), T(vt(f(x), 8))], mark: x === 100000 };
       }));
@@ -1281,7 +1291,7 @@
       var La = limitSeq(parse(p.a)), Lb = limitSeq(parse(p.b));
       if (!(La.kind === 'inf' && Lb.kind === 'inf' && La.v === (p.op === '-' ? Lb.v : -Lb.v))) {
         h += step(ok('Aquí no hi ha indeterminació ∞ − ∞') + ': la primera part tendeix a ' + desc(La) + ' i la segona a ' + desc(Lb) + '.');
-        h += step(key('Resultat: ') + desc(L));
+        h += destacaLim(L);
         return h;
       }
       h += step(key('Pas 1. ') + 'En substituir s\'obté ' + T(INF + '-' + INF) + ', indeterminat.');
@@ -1290,7 +1300,7 @@
       if (polinomio) {
         h += step(key('Pas 2. ') + 'És un polinomi: mana el terme de grau més alt.' +
           TD(texify(src) + '=' + racTex(p.op === '-' ? RACIONAL.sub(ta.rac, tb.rac) : RACIONAL.add(ta.rac, tb.rac), 'n')));
-        h += step(key('Resultat: ') + desc(L));
+        h += destacaLim(L);
         return h;
       }
       if (conj && !ta.root && !tb.root) { h += warnStep('Aquí no hi ha arrels, així que no cal el conjugat: restem les fraccions.'); conj = false; }
@@ -1325,7 +1335,7 @@
             (gn < gd ? 'per tant el límit és zero.' : gn > gd ? 'per tant el límit és infinit.' : 'per tant el límit és el quocient dels coeficients principals.'));
         }
       }
-      h += step(key('Resultat: ') + desc(L));
+      h += destacaLim(L);
       h += tbl(['n', 'valor'], [10, 100, 1000, 10000, 100000].map(function (x) {
         return { cells: [String(x), T(vt(f(x), 8))], mark: x === 100000 };
       }));
@@ -1376,20 +1386,22 @@
         h += step(key('Cas diferent: ') + 'el numerador no s’anul·la i el denominador sí: no és una indeterminació, és un límit infinit.');
       }
       if (p.length === 1 && p[0] === 0) {
-        h += step(key('Resultat: ') + chip(T('0')));
+        h += destaca(T('0'), 'valor del límit');
       } else if (!anula(q, c)) {
         var a2 = anula(p, c) ? 0 : polEval(p, c), b2 = polEval(q, c);
         var sust = '\\dfrac{' + nt(a2, 6) + '}{' + nt(b2, 6) + '}', fin = fracTex(a2, b2);
         h += step(key('Pas ' + (paso++) + '. ') + 'Substituïm a l’expressió simplificada: ' +
           T(LIMT('x', nt(c), fx(p, q)) + (q.length === 1 && q[0] === 1 ? '' : '=' + sust) + (sust === fin ? '' : '=' + fin)) + ' ' +
           note('valor aproximat ' + num(a2 / b2, 6)));
+        h += destaca(T(fin), 'valor del límit');
       } else {
         var g = function (x) { return polEval(p, x) / polEval(q, x); };
         var izq = g(c - 1e-5) > 0 ? '+' : '-', der = g(c + 1e-5) > 0 ? '+' : '-';
         h += step(key('Estudiem els laterals: ') + T(LIMT('x', nt(c) + '^{-}', fx(p, q)) + '=' + izq + INF) + ' i ' +
           T(LIMT('x', nt(c) + '^{+}', fx(p, q)) + '=' + der + INF) + '.');
-        h += step(key('Resultat: ') + (izq === der ? chip(T(izq + INF)) : bad('no existeix el límit') + ', perquè els laterals són diferents') +
-          ' ' + note('a x = ' + num(c) + ' hi ha una asímptota vertical'));
+        h += izq === der
+          ? destaca(T(izq + INF), 'valor del límit; en x = ' + num(c) + ' hi ha una asímptota vertical')
+          : step(key('Resultat: ') + bad('no existeix el límit') + ', perquè els laterals són diferents' + ' ' + note('a x = ' + num(c) + ' hi ha una asímptota vertical'));
       }
       var f = function (x) { var d = polEval(Q, x); return d === 0 ? NaN : polEval(P, x) / d; };
       h += tbl(['x', 'valor'], [c - 0.1, c - 0.01, c - 0.001, c + 0.001, c + 0.01, c + 0.1].map(function (x) {
@@ -1449,7 +1461,7 @@
       h += step(key('Pas 1. ') + 'Factor per factor: ' + T(texify(p.a)) + ' tendeix a ' + dice(tA) + ' i ' + T(texify(p.b)) + ' a ' + dice(tB) + '.');
       if (!((tA === '0' && tB === '∞') || (tA === '∞' && tB === '0'))) {
         h += step(ok('No és del tipus zero per infinit') + ', així que no cal transformar res.');
-        return h + step(key('Resultat: ') + desc(L)) + tabla;
+        return h + destacaLim(L) + tabla;
       }
       h += step(bad('És la indeterminació') + ' ' + T('0\\cdot' + INF) + '.');
       var ra = A.rac, rb = B.rac;
@@ -1481,7 +1493,7 @@
         h += step(key('Pas 3. ') + 'Comparem els ordres de creixement: les exponencials creixen més de pressa que les potències, i les potències més que els logaritmes.');
       }
       h += tabla;
-      h += step(key('Resultat: ') + (L.kind === 'osc' && modo === 'pt' ? bad('no existeix el límit') + ', els laterals no coincideixen' : desc(L)));
+      h += L.kind === 'osc' && modo === 'pt' ? step(key('Resultat: ') + bad('no existeix el límit') + ', els laterals no coincideixen') : destacaLim(L);
       h += step(note('Una forma útil de veure-ho: $0\\cdot\\infty$ sempre es pot reescriure com $\\dfrac{0}{0}$ o com $\\dfrac{\\infty}{\\infty}$, passant un dels factors al denominador.'));
       return h;
     });
@@ -1505,7 +1517,7 @@
       var signo = a < 0 ? '-' : '+';
       var h = step(key('Successió: ') + TD('a_{n}=\\left(1' + signo + '\\dfrac{' + nt(Math.abs(k)) + '}{n}\\right)^{n}'));
       h += tbl(['n', 'base', 'a\u2099'], rows);
-      h += step(key('Límit: ') + chip(T(a === 0 ? '1' : a === 1 ? 'e' : 'e^{' + gtex(a) + '}')) + ' ' + note('valor aproximat ' + num(Math.exp(a), 8)));
+      h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (a === 0 ? '1' : a === 1 ? 'e' : 'e^{' + gtex(a) + '}')), 'valor aproximat ' + num(Math.exp(a), 8));
       var aprox = f(1e6), cerca = Math.abs(aprox - Math.exp(a)) < 1e-3 * Math.max(1, Math.exp(a));
       h += step('Estimació numèrica amb ' + T('n=10^{6}') + ': ' + chip(num(aprox, 8)) + ' ' +
         (cerca ? ok('coherent') : note('la convergència és més lenta per a aquest valor de k')));
@@ -1539,7 +1551,7 @@
       var base1 = Lb.kind === 'fin' && Math.abs(Lb.v - 1) < 1e-6;
       if (!base1 || Le.kind !== 'inf') {
         h += step(note('No és del tipus u elevat a infinit' + (base1 ? ': l’exponent no tendeix a infinit, i u elevat a un nombre és u.' : ', perquè la base no tendeix a u.')));
-        h += step(key('Resultat: ') + desc(limitInf(direct, 1)));
+        h += destacaLim(limitInf(direct, 1));
         return h;
       }
       h += step(bad('És la indeterminació u elevat a infinit') + '.');
@@ -1566,6 +1578,7 @@
       }
       h += step(key('Pas 3. ') + 'Com que l’exponent tendeix a ' + T(lt(E)) + ', el límit és ' +
         chip(T(res)) + (E.kind === 'fin' ? ' ' + note('valor aproximat ' + num(Math.exp(E.v), 6)) : ''));
+      h += destaca(T(res), 'valor del límit');
       var d5 = direct(1e5), bien = E.kind === 'fin' && Math.abs(d5 - Math.exp(E.v)) < 1e-2 * Math.max(1, Math.exp(E.v));
       if (bien) h += step(key('Comprovació directa amb ') + T('x=10^{5}') + ': ' + chip(num(d5, 6)) + ' ' + ok('coincideix'));
       h += step(note('El mètode llarg consisteix a escriure la base com $1+\\dfrac{1}{\\text{alguna cosa}}$ i forçar que l\'exponent sigui igual a aquesta mateixa cosa. Multiplicar i dividir pel mateix: no canvies res, però ho canvies tot.'));
@@ -1636,7 +1649,7 @@
   /* API pública para el módulo de ampliación. */
   window.LIM = {
     kt: kt, T: T, TD: TD, INF: INF, TO: TO, LIMT: LIMT,
-    head: head, errBox: errBox, step: step, warnStep: warnStep,
+    head: head, errBox: errBox, step: step, warnStep: warnStep, destaca: destaca,
     key: key, ok: ok, bad: bad, note: note, chip: chip, tbl: tbl,
     nt: nt, num: num, plain: plain, gcd: gcd, fracTex: fracTex,
     polParse: polParse, polDeg: polDeg, polLead: polLead, polEval: polEval,

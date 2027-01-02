@@ -55,6 +55,10 @@
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
   function key(t) { return '<span class="ap-key">' + t + '</span>'; }
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(valor, etiqueta) {
+    return '<div class="ap-res"><span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span></div>';
+  }
   function ok(t) { return '<span class="ap-ok">' + t + '</span>'; }
   function bad(t) { return '<span class="ap-bad">' + t + '</span>'; }
   function note(t) { return '<span class="ap-note">' + t + '</span>'; }
@@ -136,30 +140,39 @@
     floor: Math.floor, round: Math.round, sign: Math.sign
   };
 
-  function compile(src) {
+  /* Con ex = true responde a «¿existe f(x)?»: un resultado enorme (desbordamiento) o diminuto
+     sigue siendo un valor. f.ex es esa versión y f.dens, los denominadores de la expresión. */
+  function compile(src, ex) {
     var s = window.mxAlias(src).replace(/\s+/g, '').replace(/,/g, '.');
     if (!s) throw new Error('l\'expressió està buida.');
-    var i = 0;
+    var i = 0, dens = [];
+    function sat(v) { return !ex ? v : v === Infinity ? 1e300 : v === -Infinity ? -1e300 : v; }
+    function suma(a, b) { return a + b; }
+    function resta(a, b) { return a - b; }
+    function por(a, b) { var r = a * b; return ex && r === 0 && a && b ? 1e-300 : r; }
+    function entre(a, b) { return (ex ? b === 0 || (TOL && Math.abs(b) < TOL) : Math.abs(b) < Math.max(1e-14, TOL)) ? NaN : a / b; }
 
     function expr() {
       var v = term();
       for (;;) {
-        if (s[i] === '+') { i++; v = bin(v, term(), function (a, b) { return a + b; }); }
-        else if (s[i] === '-') { i++; v = bin(v, term(), function (a, b) { return a - b; }); }
+        if (s[i] === '+') { i++; v = bin(v, term(), suma); }
+        else if (s[i] === '-') { i++; v = bin(v, term(), resta); }
         else return v;
       }
     }
     function term() {
       var v = unary();
       for (;;) {
-        if (s[i] === '*') { i++; v = bin(v, unary(), function (a, b) { return a * b; }); }
+        if (s[i] === '*') { i++; v = bin(v, unary(), por); }
         else if (s[i] === '/') {
           i++;
-          v = bin(v, unary(), function (a, b) { return Math.abs(b) < Math.max(1e-14, TOL) ? NaN : a / b; });
+          var d = unary();
+          dens.push(d);
+          v = bin(v, d, entre);
         }
         else if (i < s.length && /[0-9x(a-z]/i.test(s[i]) && s[i] !== 'e' || (s[i] === 'e' && !/[0-9]/.test(s[i - 1] || ''))) {
           /* producto implicito: 2x, 3(x+1), xsqrt(x) */
-          if (/[0-9x(a-z]/i.test(s[i])) { v = bin(v, unary(), function (a, b) { return a * b; }); }
+          if (/[0-9x(a-z]/i.test(s[i])) { v = bin(v, unary(), por); }
           else return v;
         }
         else return v;
@@ -175,10 +188,13 @@
       if (s[i] === '^') {
         i++;
         var e = unary();
+        if (e(0.5) < 0) dens.push(b);              /* x^(-1), (x-1)^(-2)… */
         return function (x) {
-          var bb = cero(b(x)), ee = e(x);
+          var bb = cero(b(x)), ee = e(x), r;
           if (bb < 0 && !Number.isInteger(ee)) return NaN;
-          return Math.pow(bb, ee);
+          if (bb === 0 && ee < 0) return NaN;
+          r = Math.pow(bb, ee);
+          return ex && r === 0 && bb ? 1e-300 : sat(r);
         };
       }
       return b;
@@ -214,8 +230,9 @@
           var arg = expr();
           if (s[i] !== ')') throw new Error('falta tancar el parèntesi de <code>' + name + '</code>.');
           i++;
-          var g = FUNCS[name];
-          return function (x) { return g(arg(x)); };
+          var g = FUNCS[name], esExp = name === 'exp';
+          if (name === 'tan') dens.push(function (x) { return Math.cos(arg(x)); });
+          return function (x) { var r = g(arg(x)); return ex && esExp && r === 0 ? 1e-300 : sat(r); };
         }
         if (name === 'e') { i += 1; return function () { return Math.E; }; }
         throw new Error('no conec <code>' + name + '</code>. Usa <code>sqrt</code>, <code>cbrt</code>, <code>abs</code>, <code>ln</code>, <code>log</code>, <code>exp</code>.');
@@ -224,12 +241,14 @@
       if (num) { i += num[0].length; var val = parseFloat(num[0]); return function () { return val; }; }
       throw new Error('no entenc el caràcter «' + (s[i] || 'final') + '» en la posició ' + (i + 1) + '.');
     }
-    function bin(a, b, op) { return function (x) { return op(a(x), b(x)); }; }
+    function bin(a, b, op) { return function (x) { return sat(op(a(x), b(x))); }; }
 
     var f = expr();
     if (i < s.length) throw new Error('sobra el caràcter «' + s[i] + '» en la posició ' + (i + 1) + '.');
     /* prueba de humo */
     try { f(1); } catch (e) { throw new Error('l\'expressió no es pot avaluar.'); }
+    if (ex) f.dens = dens;
+    else { f.ex = compile(src, true); f.dens = f.ex.dens; }
     return f;
   }
 
@@ -322,27 +341,38 @@
     var c = snap(x);
     return Math.abs(c - x) < 1e-7 ? c : x;
   }
+  function huecosDe(f, a, b) {
+    var h = [];
+    (f.dens || []).forEach(function (g) {
+      MX.ceros(g, a, b).forEach(function (c) { if (!h.some(function (o) { return Math.abs(o - c) < 1e-9; })) h.push(c); });
+    });
+    return h;
+  }
   function tramos(f, a, b, N) {
     N = N || 4000;
-    var xs = [], y = [], k, j, m, cortes = {};
+    var xs = [], y = [], k, j, m, cortes = {}, ex = f.ex || f, huecos = huecosDe(f, a, b);
+    function esHueco(x, tol) { return huecos.some(function (h) { return Math.abs(h - x) < tol; }); }
+    function vale(x) { return esHueco(x, 1e-12) ? NaN : safe(ex, x); }
     for (k = 0; k <= N; k++) xs.push(a + (b - a) * k / N);
     /* puntos "de libro" (enteros, medios, tercios…) que no existen: huecos aislados */
     [1, 2, 3, 4, 5, 10].forEach(function (d) {
       if ((b - a) * d > 2000) return;
       for (var q = Math.ceil(a * d); q <= b * d; q++) {
         var c = q / d;
-        if (isNaN(safe(f, c)) && !isNaN(safe(f, c - 1e-6)) && !isNaN(safe(f, c + 1e-6))) xs.push(c);
+        if (isNaN(vale(c)) && !isNaN(vale(c - 1e-6)) && !isNaN(vale(c + 1e-6))) xs.push(c);
       }
     });
+    /* los ceros de los denominadores son siempre muestras: allí f no existe */
+    xs = xs.filter(function (v) { return !esHueco(v, 1e-9); }).concat(huecos.filter(function (h) { return h >= a && h <= b; }));
     xs.sort(function (u, v) { return u - v; });
     xs = xs.filter(function (v, i) { return !i || v - xs[i - 1] > 1e-9; });
     var n = xs.length - 1;
     function X(k) { return xs[k]; }
-    for (k = 0; k <= n; k++) y.push(safe(f, X(k)));
+    for (k = 0; k <= n; k++) y.push(vale(X(k)));
     function borde(xd, xu) {
-      for (var j = 0; j < 60; j++) { var m = (xd + xu) / 2; if (isNaN(safe(f, m))) xu = m; else xd = m; }
+      for (var j = 0; j < 60; j++) { var m = (xd + xu) / 2; if (isNaN(vale(m))) xu = m; else xd = m; }
       var m0 = (xd + xu) / 2;
-      return { x: afina(m0), x0: m0, cerrado: !isNaN(enFrontera(f, m0)) };
+      return { x: afina(m0), x0: m0, cerrado: !esHueco(m0, 1e-6) && !isNaN(enFrontera(ex, m0)) };
     }
     for (k = 1; k <= n; k++) {          /* polos que caen entre dos muestras */
       if (isNaN(y[k - 1]) || isNaN(y[k])) continue;
@@ -350,20 +380,20 @@
       if (y[k - 1] * y[k] < 0) {
         for (j = 0; j < 60; j++) {
           m = (l + h) / 2;
-          var ym = safe(f, m);
+          var ym = vale(m);
           if (isNaN(ym)) break;
-          if (ym * safe(f, l) <= 0) h = m; else l = m;
+          if (ym * vale(l) <= 0) h = m; else l = m;
         }
-        var c = (l + h) / 2, vc = safe(f, c);
+        var c = (l + h) / 2, vc = vale(c);
         if (isNaN(vc) || Math.abs(vc) > 1e3 * (1 + Math.max(Math.abs(y[k - 1]), Math.abs(y[k])))) cortes[k] = afina(c);
-      } else if (k < n && !isNaN(y[k + 1]) && Math.abs(y[k]) > 200 && Math.abs(y[k]) >= Math.abs(y[k - 1]) && Math.abs(y[k]) >= Math.abs(y[k + 1])) {
+      } else if (k < n && !isNaN(y[k + 1]) && Math.abs(y[k]) > 200 && Math.abs(y[k]) < 1e299 && Math.abs(y[k]) >= Math.abs(y[k - 1]) && Math.abs(y[k]) >= Math.abs(y[k + 1])) {
         l = X(k - 1); h = X(k + 1);
         for (j = 0; j < 80; j++) {
           var m1 = l + (h - l) / 3, m2 = h - (h - l) / 3;
-          if (Math.abs(safe(f, m1)) < Math.abs(safe(f, m2))) l = m1; else h = m2;
+          if (Math.abs(vale(m1)) < Math.abs(vale(m2))) l = m1; else h = m2;
         }
         var q = (l + h) / 2;
-        if (isNaN(safe(f, q)) || Math.abs(safe(f, q)) > 1e8) cortes[q > X(k) ? k + 1 : k] = afina(q);
+        if (isNaN(vale(q)) || Math.abs(vale(q)) > 1e8) cortes[q > X(k) ? k + 1 : k] = afina(q);
       }
     }
     var out = [], cur = null;
@@ -384,11 +414,12 @@
   }
   /* ¿existe f en todos los puntos que hay más allá de la ventana por un lado (s = −1 o 1)? */
   function sigueHasta(f, s, desde) {
+    var ex = f.ex || f;
     for (var k = 1; k <= 400; k++) {
-      var v = f(s * (desde + 0.4937 * k));
+      var v = ex(s * (desde + 0.4937 * k));
       if (Number.isNaN(v)) return false;
     }
-    return true;
+    return !huecosDe(f, s < 0 ? -desde - 200 : desde, s < 0 ? -desde : desde + 200).length;
   }
   /* inf = { izq, der }: lados en los que el tramo que llega al borde de la ventana sigue hasta ∞ */
   function texTramos(L, inf) {
@@ -404,17 +435,20 @@
     }).join('\\cup ');
   }
   /* recorrido observado: une los valores de cada tramo y detecta las ramas infinitas */
+  function infinito(v) { return v >= 1e299 ? Infinity : v <= -1e299 ? -Infinity : v; }
   function limiteLateral(f, x, s) {
-    var v1 = safe(f, x + s * 1e-2), v2 = safe(f, x + s * 1e-4), v3 = safe(f, x + s * 1e-6);
+    var ex = f.ex || f;
+    var v1 = safe(ex, x + s * 1e-2), v2 = safe(ex, x + s * 1e-4), v3 = safe(ex, x + s * 1e-6);
     if (isNaN(v1) || isNaN(v2) || isNaN(v3)) return NaN;
+    if (infinito(v3) !== v3) return infinito(v3);
     var d1 = Math.abs(v2 - v1), d2 = Math.abs(v3 - v2);
     if (d2 > 0.5 && d2 >= 0.5 * d1) return v3 > v2 ? Infinity : -Infinity;
-    var v4 = safe(f, x + s * 1e-8);
+    var v4 = safe(ex, x + s * 1e-8);
     return !isNaN(v4) && Math.abs(v4 - v3) <= Math.max(d2, 1e-9) ? v4 : v3;
   }
   function recorridoDe(f, L) {
     var I = L.map(function (r) {
-      var min = Math.min.apply(null, r.ys), max = Math.max.apply(null, r.ys), minI = true, maxI = true;
+      var min = infinito(Math.min.apply(null, r.ys)), max = infinito(Math.max.apply(null, r.ys)), minI = true, maxI = true;
       [[r.lo, 1], [r.hi, -1]].forEach(function (e) {
         var q = e[0], v;
         if (q.borde) return;
@@ -460,6 +494,7 @@
   function ventanaY(L) {
     var v = [];
     L.forEach(function (r) { v = v.concat(r.ys); });
+    v = v.filter(function (y) { return Math.abs(y) < 1e299; });
     if (!v.length) return [-6, 6];
     v.sort(function (a, b) { return a - b; });
     var lo = v[Math.floor(v.length * 0.03)], hi = v[Math.floor(v.length * 0.97)];
@@ -647,7 +682,7 @@
       var L = tramos(f, w.xmin, w.xmax), lim = w.xmax;
       var izq = sigueHasta(f, -1, lim), der = sigueHasta(f, 1, lim);
       var seCorta = function () { return (L[0].lo.borde && !izq) || (L[L.length - 1].hi.borde && !der); };
-      if (!L.length || seCorta()) {          /* hay fronteras lejos: se amplía la exploración */
+      if (!L.length || !izq || !der) {       /* hay fronteras o puntos excluidos lejos: se amplía la exploración */
         var L2 = tramos(f, -200, 200, 40000);
         if (L2.length && (L2.length <= 6 || !L.length)) {
           L = L2; lim = 200;
@@ -672,9 +707,10 @@
       } else {
         /* si solo se conoce lo que hay dentro de la ventana, no se escribe «Dom f =» sino la intersección */
         var parcial = seCorta();
-        h += step(key('Domini: ') + T(parcial
+        h += destaca(T(parcial
           ? '\\mathrm{Dom}\\,f\\cap\\left[' + nt(-lim) + ',\\ ' + nt(lim) + '\\right]=' + texTramos(L)
-          : '\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })));
+          : '\\mathrm{Dom}\\,f=' + texTramos(L, { izq: izq, der: der })),
+          parcial ? 'domini dins de la finestra estudiada' : 'domini');
         if (parcial) {
           h += warnStep('Fora de la finestra el domini es torna a interrompre (per exemple, perquè es repeteix periòdicament): aquí només apareixen els intervals entre ' +
             T(nt(-lim)) + ' i ' + T(nt(lim)) + '.');
@@ -782,7 +818,7 @@
       var L = tramos(f, a, b);
       if (!L.length) throw new Error('la funció no està definida en cap punt de l\'interval triat.');
       var runs = L.map(function (r) {
-        return { a: r.lo.x, b: r.hi.x, min: Math.min.apply(null, r.ys), max: Math.max.apply(null, r.ys) };
+        return { a: r.lo.x, b: r.hi.x, ac: r.lo.cerrado, bc: r.hi.cerrado, min: Math.max(-1e4, Math.min.apply(null, r.ys)), max: Math.min(1e4, Math.max.apply(null, r.ys)) };
       });
 
       /* Ventana vertical ajustada al recorrido observado, con tope. */
@@ -819,10 +855,11 @@
         }
       });
 
-      /* Extremos del dominio marcados sobre el eje horizontal. */
-      var marcas = [];
-      runs.forEach(function (r) { marcas.push([r.a, 0], [r.b, 0]); });
-      items.push({ type: 'points', pts: marcas, fill: '#2e7d32' });
+      /* Extremos del dominio sobre el eje horizontal: punto relleno si pertenece y hueco si no. */
+      var llenas = [], huecas = [];
+      runs.forEach(function (r) { (r.ac ? llenas : huecas).push([r.a, 0]); (r.bc ? llenas : huecas).push([r.b, 0]); });
+      items.push({ type: 'points', pts: llenas, fill: '#2e7d32' });
+      items.push({ type: 'points', pts: huecas, fill: '#2e7d32', open: true });
 
       h += plot(items, w, { alt: 'projeccions del domini i del recorregut' });
 

@@ -36,6 +36,9 @@
       plotSVG = P.plotSVG,
       rowText = P.rowText, mini = P.mini, sel = P.sel, val = P.val, nv = P.nv, iv = P.iv,
       live = P.live, shell = P.shell;
+  var destaca = P.destaca;
+  /* cada fórmula de una lista salta de línea entera */
+  function item(t) { return '<span class="ap-res-item">' + t + '</span>'; }
 
   /* ---- utilidades comunes de este módulo ---------------------------- */
   var vt = P.vt, anula = P.anula, enPolo = P.enPolo, partir = P.partir;
@@ -231,6 +234,7 @@
           : fp || fm
             ? note('Només hi ha asímptota horitzontal cap a ') + T(fp ? '+' + INF : '-' + INF) + ': ' + T('y=' + nt(fp ? Lp.v : Lm.v, 6)) + '.'
             : note('No hi ha asímptota horitzontal: cap límit no és finit.'));
+      h += destaca([T(LIMT('x', '+' + INF, 'f(x)') + '=' + tx(Lp)), T(LIMT('x', '-' + INF, 'f(x)') + '=' + tx(Lm))].map(item).join(' '), 'límits a l\'infinit');
       h += step(key('Truc pràctic: ') + 'amb quocients de polinomis no cal substituir. N\'hi ha prou amb comparar els graus, exactament com amb les successions.');
       var v = [fp ? Lp.v : null, fm ? Lm.v : null].filter(function (q) { return q !== null; });
       var lo = v.length ? Math.min.apply(null, v) - 5 : -8, hi = v.length ? Math.max.apply(null, v) + 5 : 8;
@@ -283,6 +287,8 @@
             T(xm(a)) + ' i es torna a substituir.');
         }
       }
+      var V = borde ? U : (S.iguales ? S.d : null);
+      if (V && (V.kind === 'fin' || V.kind === 'inf')) h += destaca(T(LIMT('x', nt(a) + (borde ? (S.i.kind === 'dom' ? '^{+}' : '^{-}') : ''), 'f(x)') + '=' + tx(V)), borde ? 'límit lateral' : 'valor del límit');
       var hueco = !isFinite(fa) && S.iguales && S.i.kind === 'fin';
       h += plotSVG({
         x0: a - 5, x1: a + 5, y0: -10, y1: 10,
@@ -326,6 +332,7 @@
         : Li.kind === 'dom' || Ld.kind === 'dom'
           ? 'La funció només està definida per un costat de ' + T(nt(a)) + ': l’únic lateral amb sentit és ' + chip(txt(Li.kind === 'dom' ? Ld : Li)) + '.'
           : sinLimite(S));
+      if (S.iguales && (Ld.kind === 'fin' || Ld.kind === 'inf')) h += destaca(T(LIMT('x', nt(a), 'f(x)') + '=' + tx(Ld)), 'els dos límits laterals coincideixen');
       if (Li.kind === 'fin' && Ld.kind === 'fin' && !S.iguales) {
         h += step(key('Salt: ') + 'la diferència entre els dos laterals és ' + chip(num(Math.abs(Ld.v - Li.v), 6)) +
           '. ' + note('És una discontinuïtat de salt finit, que veurem en l\'apartat de continuïtat.'));
@@ -455,8 +462,10 @@
         h += plotSVG({ x0: -8, x1: 8, y0: -8, y1: 8, curves: [{ f: f }] });
         return h;
       }
+      var ejes = [];
       R.raices.forEach(function (c) {
         var e = enPolo(R.P, R.Q, c), ct = nt(c, 4);
+        if (!e.hueco) ejes.push(T('x=' + ct));
         var veces = e.mp > 0
           ? 'El numerador també s’anul·la: el factor ' + T(xm(Math.round(c * 1e4) / 1e4)) + ' apareix ' + e.mp + (e.mp === 1 ? ' vegada' : ' vegades') +
             ' a dalt i ' + e.mq + (e.mq === 1 ? ' vegada' : ' vegades') + ' a baix. '
@@ -470,6 +479,7 @@
             T(LIMT('x', ct + '^{+}', 'f(x)') + '=' + signoInf(e.der)));
         }
       });
+      if (ejes.length) h += destaca(ejes.map(item).join(' '), ejes.length > 1 ? 'asímptotes verticals' : 'asímptota vertical');
       h += step(key('Com es decideix el signe: ') + 'se substitueix un valor molt proper a l’arrel i es mira el signe del numerador i del denominador. No cal calcular res més.');
       h += step(note('Una funció racional pot tenir tantes asímptotes verticals com arrels diferents tingui el denominador, i com a màxim una d’horitzontal. En general, una funció pot tenir com a màxim dues asímptotes horitzontals.'));
       var base = R.xv.concat(R.huecos.map(function (q) { return q.x; }), [0]);
@@ -500,8 +510,7 @@
         return h;
       }
       var kk = m === k ? polLead(R.P) / polLead(R.Q) : 0;
-      h += step(key('Asímptota horitzontal: ') + chip(T('y=' + nt(kk, 6))) + ' ' +
-        note(m === k ? 'quocient dels coeficients principals' : 'perquè el denominador té grau més gran'));
+      h += destaca(T('y=' + nt(kk, 6)), m === k ? 'asímptota horitzontal: quocient dels coeficients principals' : 'asímptota horitzontal: el denominador té més grau');
       h += tbl(['x', 'f(x)', 'f(x) \u2212 k', 'posició'], [1000, -1000].map(function (x) {
         var d = f(x) - kk;
         return {
@@ -557,8 +566,7 @@
         chip(T('m=' + nt(mm, 6))) + ' ' + note('diferent de zero, així que sí que existeix l\'asímptota'));
       h += step(key('Pas 2. ') + T(LIMT('x', INF, '\\left[f(x)-mx\\right]') + '=' + nt(nn, 6)) + ', així que ' +
         chip(T('n=' + nt(nn, 6))));
-      h += step(key('Asímptota obliqua: ') + chip(T('y=' + recta)) + ' ' +
-        note('coincideix amb el quocient de la divisió de polinomis, i aquesta és la forma més ràpida de trobar-la'));
+      h += destaca(T('y=' + recta), 'asímptota obliqua: coincideix amb el quocient de la divisió de polinomis');
       if (pos.mas === 0) {
         h += step('La divisió és exacta: la funció coincideix amb la recta ' + T('y=' + recta) + ' excepte en els punts on s’anul·la el denominador.');
       } else {
@@ -743,21 +751,6 @@
     }
     return res;
   }
-  /* ceros (con cambio de signo) de g en [-lim, lim] */
-  function ceros(g, lim) {
-    var res = [], x, ant = g(-lim - 0.0005), i, m, lo, hi;
-    for (x = -lim - 0.0005 + 0.01; x <= lim; x += 0.01) {
-      var cur = g(x);
-      if (isFinite(ant) && isFinite(cur) && ant * cur < 0) {
-        lo = x - 0.01; hi = x;
-        for (i = 0; i < 60; i++) { m = (lo + hi) / 2; if (g(lo) * g(m) <= 0) hi = m; else lo = m; }
-        if (Math.abs(g(m)) < 1e-6) res.push(Math.round(m * 1e6) / 1e6);
-      } else if (cur === 0) res.push(Math.round(x * 1e6) / 1e6);
-      ant = cur;
-    }
-    return res;
-  }
-
   /* Evaluación con tolerancia, solo para decidir si un extremo calculado
      numéricamente (p. ej. ±√2) pertenece al dominio: allí un resultado como
      4·10⁻¹⁶ es en realidad un cero. */
@@ -787,22 +780,68 @@
     }
   };
 
+  /* «¿Existe f(x)?»: un resultado enorme (desbordamiento) o diminuto sigue siendo un valor. */
+  function sat(v) { return v === Infinity ? 1e300 : v === -Infinity ? -1e300 : v; }
+  var EXISTE = {
+    num: function (v) { return function () { return v; }; },
+    x: function () { return function (x) { return x; }; },
+    add: function (a, b) { return function (x) { return sat(a(x) + b(x)); }; },
+    sub: function (a, b) { return function (x) { return sat(a(x) - b(x)); }; },
+    mul: function (a, b) { return function (x) { var u = a(x), v = b(x), r = u * v; return r === 0 && u && v ? 1e-300 : sat(r); }; },
+    div: function (a, b) { return function (x) { var d = b(x); return d === 0 ? NaN : sat(a(x) / d); }; },
+    neg: function (a) { return function (x) { return -a(x); }; },
+    pow: function (a, b) {
+      return function (x) {
+        var u = a(x), v = b(x), r;
+        if (u === 0 && v < 0) return NaN;
+        r = Math.pow(u, v);
+        return r === 0 && u ? 1e-300 : sat(r);
+      };
+    },
+    fun: function (n, a) {
+      var F = {
+        sqrt: function (v) { return v < 0 ? NaN : Math.sqrt(v); },
+        cbrt: Math.cbrt, abs: Math.abs,
+        ln: function (v) { return v <= 0 ? NaN : Math.log(v); },
+        log: function (v) { return v <= 0 ? NaN : Math.log10(v); },
+        exp: function (v) { var r = Math.exp(v); return r === 0 ? 1e-300 : r; },
+        sin: Math.sin, cos: Math.cos, tan: Math.tan
+      }[n];
+      return function (x) { return sat(F(a(x))); };
+    }
+  };
+
+  /* Puntos de [a, b] que anulan algún denominador, a cualquier profundidad (p. ej. el de
+     exp(1/(x²−2))), o que hacen infinita una tangente: allí f no existe. */
+  function excluidos(src, a, b) {
+    var lista = [], res = [];
+    parse(src, Object.assign({}, EXISTE, {
+      div: function (u, v) { lista.push(v); return EXISTE.div(u, v); },
+      pow: function (u, v) { if (v(0.5) < 0) lista.push(u); return EXISTE.pow(u, v); }
+    }));
+    argumentos(src, 'tan').forEach(function (arg) {
+      var g = parse(arg, EXISTE);
+      lista.push(function (x) { return Math.cos(g(x)); });
+    });
+    lista.forEach(function (g) {
+      window.MX.ceros(g, a, b).forEach(function (c) { if (!res.some(function (o) { return Math.abs(o - c) < 1e-9; })) res.push(c); });
+    });
+    return res;
+  }
+
   /* Estudio en [-lim, lim] */
   function dominioEn(f, src, lim) {
-    var puntos = [], cortes = [], fz = parse(src, FRONTERA);
-    var p = partir(src), den = p && p.op === '/' ? parse(p.b) : null;
-    var def = function (x) { return isFinite(f(x)) && (!den || (isFinite(den(x)) && den(x) !== 0)); };
+    var cortes = [], fz = parse(src, FRONTERA), fx = parse(src, EXISTE);
+    var huecos = excluidos(src, -lim, lim), puntos = huecos.slice();
+    var def = function (x) {
+      return !huecos.some(function (h) { return Math.abs(h - x) < 1e-12; }) && isFinite(fx(x));
+    };
     var frontera = function (x0, x1) {
       var d0 = def(x0), i, m;
       for (i = 0; i < 60; i++) { m = (x0 + x1) / 2; if (def(m) === d0) x0 = m; else x1 = m; }
       var r = Math.round(m * 1000) / 1000;
       return { x: Math.abs(r - m) < 1e-6 ? r : m, dentro: isFinite(fz(m)) };
     };
-    if (den) puntos = puntos.concat(ceros(den, lim));
-    argumentos(src, 'tan').forEach(function (a) {
-      var g = parse(a);
-      puntos = puntos.concat(ceros(function (x) { return Math.cos(g(x)); }, lim));
-    });
     var xs = [], i0;
     for (i0 = -100 * lim; i0 <= 100 * lim; i0++) xs.push(i0 / 100);
     var tramos = [], ini = null, k;
@@ -831,17 +870,18 @@
     if (f.rac) {
       return { puntos: polRoots(f.rac.Q).slice(), tramos: [[-Infinity, Infinity, false, false]] };
     }
+    var fx = parse(src, EXISTE);
     var sigue = function (s, desde) {
-      for (var k = 1; k <= 400; k++) if (Number.isNaN(f(s * (desde + 0.4937 * k)))) return false;
-      return true;
+      for (var k = 1; k <= 400; k++) if (Number.isNaN(fx(s * (desde + 0.4937 * k)))) return false;
+      return !excluidos(src, s < 0 ? -desde - 200 : desde, s < 0 ? -desde : desde + 200).length;
     };
     var D = dominioEn(f, src, 10);
     var abreIzq = function () { return D.tramos.length > 0 && D.tramos[0][0] === -Infinity; };
     var abreDer = function () { return D.tramos.length > 0 && D.tramos[D.tramos.length - 1][1] === Infinity; };
     var izq = sigue(-1, 10), der = sigue(1, 10);
-    if (!D.tramos.length || (abreIzq() && !izq) || (abreDer() && !der)) {
+    if (!D.tramos.length || !izq || !der) {    /* hay fronteras o puntos excluidos lejos */
       var D2 = dominioEn(f, src, 200);
-      if (D2.tramos.length && (D2.tramos.length <= 6 || !D.tramos.length)) {
+      if (D2.tramos.length && ((D2.tramos.length <= 6 && D2.puntos.length <= 6) || !D.tramos.length)) {
         D = D2; izq = sigue(-1, 200); der = sigue(1, 200);
       }
     }
@@ -906,8 +946,7 @@
       h += step(key('Regla de la família: ') + msg[0]);
       h += step(key('Com s\'aplica: ') + msg[1]);
       var D = dominio(f, src);
-      h += step(key('És contínua a: ') + T(dominioTex(D)) +
-        (f.rac ? '' : ' ' + note(D.lim === 200 ? '(estudiat entre −200 i 200)' : '(estudiat entre −10 i 10)')));
+      h += destaca(T(dominioTex(D)), 'és contínua en aquest conjunt' + (f.rac ? '' : ' ' + (D.lim === 200 ? '(estudiat entre −200 i 200)' : '(estudiat entre −10 i 10)')));
       if (D.recortado) h += warnStep('Fora de la finestra el domini es torna a interrompre (per exemple, perquè es repeteix periòdicament): aquí només apareixen els intervals estudiats.');
       if (D.puntos.length) h += step(key('Punts exclosos: ') + D.puntos.map(function (v) { return chip('x = ' + num(v, 3)); }).join(''));
       h += step(key('Exemples del llibre: ') + T('\\dfrac{1-x}{x-2}') + ' és contínua en ' +
@@ -991,9 +1030,9 @@
       h += step(ok('Els signes són diferents') + ' i ' + T('f') + ' és contínua a l’interval, per tant existeix almenys un punt ' +
         T('c\\in\\left(' + nt(a) + ';\\ ' + nt(b) + '\\right)') + ' amb ' + T('f(c)=0') + '.');
       h += tbl(['Pas', 'a', 'b', 'punt mitjà', 'f del punt mitjà'], rows);
-      h += step(exacta !== null
-        ? key('Solució exacta: ') + chip(num(exacta, 8))
-        : key('Solució aproximada: ') + chip(num(c, 8)) + ' amb un error més petit que ' + chip(num((hi - lo) / 2, 8)));
+      h += exacta !== null
+        ? destaca(T('c=' + nt(exacta, 8)), 'solució exacta')
+        : destaca(T('c\\approx ' + nt(c, 8)), 'solució aproximada, amb un error menor que ' + num((hi - lo) / 2, 8));
       h += step(note('Cada pas divideix l\'interval per dos, així que l\'error es redueix a la meitat. Amb vint passos l\'interval inicial s\'ha dividit per més d\'un milió.'));
       h += step(key('Aquí s\'ajunten dos temes: ') + 'la fita d\'error del tema de nombres reals i la continuïtat d\'aquest. La bisecció no dona el valor exacte, dona un valor amb ' + key('error fitat') + '.');
       h += plotSVG({

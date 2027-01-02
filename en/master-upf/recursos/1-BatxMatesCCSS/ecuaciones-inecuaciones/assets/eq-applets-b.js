@@ -1529,7 +1529,7 @@
           solucion.push({ tex: kk !== null ? String(kk) : num(xVal, 5), val: xVal, exacta: kk !== null });
           filas.push({
             celdas: [K('t = ' + tt.tex()), K(num(tv, 4)), K(xTex),
-              S.badge(kk !== null ? 'exact Solution' : 'approximate solution', 'si')],
+              S.badge(kk !== null ? 'exact solution' : 'approximate solution', 'si')],
             clase: 'ap-ok-row'
           });
         });

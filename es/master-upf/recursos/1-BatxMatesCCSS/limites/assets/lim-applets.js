@@ -41,6 +41,13 @@
   }
   function errBox(m) { return '<div class="ap-err">Aviso: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(valor, etiqueta) {
+    valor = valor.split('\\lim_').join('\\lim\\limits_'); /* la variable, debajo de «lim»: ocupa menos en el móvil */
+    return '<div class="ap-res"><span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span></div>';
+  }
+  /* límite de un cálculo: destacado si hay valor; si no, como paso normal */
+  function destacaLim(L) { return hay(L) ? destaca(T(lt(L)), 'valor del límite') : step(key('Resultado: ') + desc(L)); }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
   function key(t) { return '<span class="ap-key">' + t + '</span>'; }
   function ok(t) { return '<span class="ap-ok">' + t + '</span>'; }
@@ -736,11 +743,10 @@
           (alterna ? 'alternan de signo' : 'oscilan') + ' sin acercarse a ningún valor.');
         if (alterna) h += step(note('Es lo que ocurre con $(-1)^{n}$ o con $(-1)^{n}n$: los términos pares y los impares se comportan de forma distinta, así que la sucesión no se acerca a un único valor.'));
       } else if (lim.kind === 'inf') {
-        h += step(key('Conclusión: ') + T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (lim.v > 0 ? '+' : '-') + INF) +
-          ' ' + note(lim.v > 0 ? 'la sucesión crece indefinidamente' : 'la sucesión decrece indefinidamente'));
+        h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (lim.v > 0 ? '+' : '-') + INF), lim.v > 0 ? 'la sucesión crece indefinidamente' : 'la sucesión decrece indefinidamente');
         h += step(note('Como el infinito no es un número real, también se dice que en este caso el límite no existe, aunque conozcamos perfectamente el comportamiento.'));
       } else if (lim.kind === 'fin') {
-        h += step(key('Conclusión: ') + T(LIMT('n', '+' + INF, 'a_{n}') + '=' + nt(lim.v, 6)) + ' ' + chip(num(lim.v, 6)));
+        h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + nt(lim.v, 6)), 'límite de la sucesión');
         h += step(note('El límite de una sucesión, si existe, es único.'));
       } else {
         h += step(bad('No se puede estimar el límite') + ' numéricamente: la sucesión converge muy despacio o deja de estar definida. Hay que estudiarla operando la expresión.');
@@ -845,6 +851,7 @@
         else { res = '\\text{no existe}'; why = 'porque los términos alternan de signo y crecen en valor absoluto'; }
       }
       h += step(key('Resultado: ') + T(res) + ', ' + why + '.');
+      if (res.indexOf('text') < 0) h += destaca(T(LIMT('n', '+' + INF, t === 'nk' ? 'n^{' + nt(k) + '}' : base + '^{n}') + '=' + res), 'límite de la sucesión');
       h += step(note('Estas dos familias son la base de todo el cálculo de límites del tema. Merece la pena entenderlas en lugar de memorizarlas.'));
       var terms = [], i;
       for (i = 1; i <= 25; i++) terms.push(f(i));
@@ -878,7 +885,7 @@
       h += tbl(['n', 'P(n)', 'monomio principal', 'cociente'], rows);
       h += step(note('Mira la última columna: el cociente entre el polinomio y su monomio principal tiende a uno. Eso es exactamente lo que significa que los demás términos sean despreciables.'));
       var res = n === 0 ? nt(a) : (a > 0 ? '+' + INF : '-' + INF);
-      h += step(key('Resultado: ') + chip(T(res)));
+      h += destaca(T(LIMT('n', '+' + INF, 'P(n)') + '=' + res), 'límite del polinomio');
       return h;
     });
   };
@@ -923,6 +930,7 @@
         h += step(key('Caso grado mayor abajo: ') + 'el límite es ' + chip(T('0')) +
           ', porque el denominador crece mucho más deprisa.');
       }
+      h += destaca(T(LIMT('n', '+' + INF, '\\dfrac{' + polTex(P, 'n') + '}{' + polTex(Q, 'n') + '}') + '=' + (m > k ? (a / b > 0 ? '+' : '-') + INF : m === k ? c : '0')), 'límite del cociente');
       h += tbl(['n', 'valor'], rows);
       h += step(note(m < k
         ? 'Fíjate en la tabla: la convergencia puede ser lenta. Que un límite valga cero no significa que los términos sean pequeños desde el principio.'
@@ -1049,6 +1057,7 @@
       h += step(r.ind
         ? bad('Es una indeterminación') + ' del tipo ' + chip(r.ind) + '. ' + r.why
         : ok('Resultado determinado') + ': ' + chip(T(r.res)) + '. ' + r.why);
+      if (!r.ind && r.res.indexOf('\\text') < 0) h += destaca(T(expr + '=' + r.res), 'el resultado está claro');
       h += step(note('Las siete indeterminaciones del curso son: $\\infty-\\infty$, $0\\cdot\\infty$, $\\dfrac{0}{0}$, $\\dfrac{\\infty}{\\infty}$, $1^{\\infty}$, $0^{0}$ y $\\infty^{0}$.'));
       h += '<table class="ap-tbl"><tr><th>Sí está determinado</th><th>Es indeterminación</th></tr>' +
         '<tr><td>' + T('k+' + INF + '=+' + INF) + '</td><td>' + T('+' + INF + '-(+' + INF + ')') + '</td></tr>' +
@@ -1215,7 +1224,7 @@
       var gp = grado(fn), gq = grado(fd);
       if (gp === null || gq === null) {
         h += step(key('Paso 2. ') + 'Alguna parte no crece como una potencia de $n$ (hay exponenciales o logaritmos). Se comparan los órdenes de crecimiento: las exponenciales crecen más deprisa que cualquier potencia, y los logaritmos, más despacio.');
-        h += step(key('Resultado: ') + desc(L));
+        h += destacaLim(L);
       } else {
         var bienP = Math.abs(sp - gp) < 0.01, bienQ = Math.abs(sq - gq) < 0.01;
         h += step(key('Paso 2. ') + 'El numerador tiene grado ' + T(gtex(gp)) + ' y el denominador ' + T(gtex(gq)) + '. ' +
@@ -1232,6 +1241,7 @@
             ? 'empatan, luego el límite es el cociente de los coeficientes principales: ' + desc(L)
             : 'gana el denominador, luego el límite es ' + chip(T('0')) + '.'));
       }
+      if (gp !== null && gq !== null && hay(L)) h += destaca(T(lt(L)), 'valor del límite');
       h += tbl(['n', 'valor'], [10, 100, 1000, 10000, 100000].map(function (x) {
         return { cells: [String(x), T(vt(f(x), 8))], mark: x === 100000 };
       }));
@@ -1281,7 +1291,7 @@
       var La = limitSeq(parse(p.a)), Lb = limitSeq(parse(p.b));
       if (!(La.kind === 'inf' && Lb.kind === 'inf' && La.v === (p.op === '-' ? Lb.v : -Lb.v))) {
         h += step(ok('Aquí no hay indeterminación ∞ − ∞') + ': la primera parte tiende a ' + desc(La) + ' y la segunda a ' + desc(Lb) + '.');
-        h += step(key('Resultado: ') + desc(L));
+        h += destacaLim(L);
         return h;
       }
       h += step(key('Paso 1. ') + 'Al sustituir se obtiene ' + T(INF + '-' + INF) + ', indeterminado.');
@@ -1290,7 +1300,7 @@
       if (polinomio) {
         h += step(key('Paso 2. ') + 'Es un polinomio: manda el término de mayor grado.' +
           TD(texify(src) + '=' + racTex(p.op === '-' ? RACIONAL.sub(ta.rac, tb.rac) : RACIONAL.add(ta.rac, tb.rac), 'n')));
-        h += step(key('Resultado: ') + desc(L));
+        h += destacaLim(L);
         return h;
       }
       if (conj && !ta.root && !tb.root) { h += warnStep('Aquí no hay raíces, así que no hace falta el conjugado: restamos las fracciones.'); conj = false; }
@@ -1325,7 +1335,7 @@
             (gn < gd ? 'así que el límite es cero.' : gn > gd ? 'así que el límite es infinito.' : 'así que el límite es el cociente de los coeficientes principales.'));
         }
       }
-      h += step(key('Resultado: ') + desc(L));
+      h += destacaLim(L);
       h += tbl(['n', 'valor'], [10, 100, 1000, 10000, 100000].map(function (x) {
         return { cells: [String(x), T(vt(f(x), 8))], mark: x === 100000 };
       }));
@@ -1376,20 +1386,22 @@
         h += step(key('Caso distinto: ') + 'el numerador no se anula y el denominador sí: no es una indeterminación, es un límite infinito.');
       }
       if (p.length === 1 && p[0] === 0) {
-        h += step(key('Resultado: ') + chip(T('0')));
+        h += destaca(T('0'), 'valor del límite');
       } else if (!anula(q, c)) {
         var a2 = anula(p, c) ? 0 : polEval(p, c), b2 = polEval(q, c);
         var sust = '\\dfrac{' + nt(a2, 6) + '}{' + nt(b2, 6) + '}', fin = fracTex(a2, b2);
         h += step(key('Paso ' + (paso++) + '. ') + 'Sustituimos en la expresión simplificada: ' +
           T(LIMT('x', nt(c), fx(p, q)) + (q.length === 1 && q[0] === 1 ? '' : '=' + sust) + (sust === fin ? '' : '=' + fin)) + ' ' +
           note('valor aproximado ' + num(a2 / b2, 6)));
+        h += destaca(T(fin), 'valor del límite');
       } else {
         var g = function (x) { return polEval(p, x) / polEval(q, x); };
         var izq = g(c - 1e-5) > 0 ? '+' : '-', der = g(c + 1e-5) > 0 ? '+' : '-';
         h += step(key('Estudiamos los laterales: ') + T(LIMT('x', nt(c) + '^{-}', fx(p, q)) + '=' + izq + INF) + ' y ' +
           T(LIMT('x', nt(c) + '^{+}', fx(p, q)) + '=' + der + INF) + '.');
-        h += step(key('Resultado: ') + (izq === der ? chip(T(izq + INF)) : bad('no existe el límite') + ', porque los laterales son distintos') +
-          ' ' + note('en x = ' + num(c) + ' hay una asíntota vertical'));
+        h += izq === der
+          ? destaca(T(izq + INF), 'valor del límite; en x = ' + num(c) + ' hay una asíntota vertical')
+          : step(key('Resultado: ') + bad('no existe el límite') + ', porque los laterales son distintos' + ' ' + note('en x = ' + num(c) + ' hay una asíntota vertical'));
       }
       var f = function (x) { var d = polEval(Q, x); return d === 0 ? NaN : polEval(P, x) / d; };
       h += tbl(['x', 'valor'], [c - 0.1, c - 0.01, c - 0.001, c + 0.001, c + 0.01, c + 0.1].map(function (x) {
@@ -1449,7 +1461,7 @@
       h += step(key('Paso 1. ') + 'Factor por factor: ' + T(texify(p.a)) + ' tiende a ' + dice(tA) + ' y ' + T(texify(p.b)) + ' a ' + dice(tB) + '.');
       if (!((tA === '0' && tB === '∞') || (tA === '∞' && tB === '0'))) {
         h += step(ok('No es del tipo cero por infinito') + ', así que no hay que transformar nada.');
-        return h + step(key('Resultado: ') + desc(L)) + tabla;
+        return h + destacaLim(L) + tabla;
       }
       h += step(bad('Es la indeterminación') + ' ' + T('0\\cdot' + INF) + '.');
       var ra = A.rac, rb = B.rac;
@@ -1481,7 +1493,7 @@
         h += step(key('Paso 3. ') + 'Comparamos los órdenes de crecimiento: las exponenciales crecen más deprisa que las potencias, y las potencias más que los logaritmos.');
       }
       h += tabla;
-      h += step(key('Resultado: ') + (L.kind === 'osc' && modo === 'pt' ? bad('no existe el límite') + ', los laterales no coinciden' : desc(L)));
+      h += L.kind === 'osc' && modo === 'pt' ? step(key('Resultado: ') + bad('no existe el límite') + ', los laterales no coinciden') : destacaLim(L);
       h += step(note('Una forma útil de verlo: $0\\cdot\\infty$ siempre se puede reescribir como $\\dfrac{0}{0}$ o como $\\dfrac{\\infty}{\\infty}$, pasando uno de los factores al denominador.'));
       return h;
     });
@@ -1505,7 +1517,7 @@
       var signo = a < 0 ? '-' : '+';
       var h = step(key('Sucesión: ') + TD('a_{n}=\\left(1' + signo + '\\dfrac{' + nt(Math.abs(k)) + '}{n}\\right)^{n}'));
       h += tbl(['n', 'base', 'aₙ'], rows);
-      h += step(key('Límite: ') + chip(T(a === 0 ? '1' : a === 1 ? 'e' : 'e^{' + gtex(a) + '}')) + ' ' + note('valor aproximado ' + num(Math.exp(a), 8)));
+      h += destaca(T(LIMT('n', '+' + INF, 'a_{n}') + '=' + (a === 0 ? '1' : a === 1 ? 'e' : 'e^{' + gtex(a) + '}')), 'valor aproximado ' + num(Math.exp(a), 8));
       var aprox = f(1e6), cerca = Math.abs(aprox - Math.exp(a)) < 1e-3 * Math.max(1, Math.exp(a));
       h += step('Estimación numérica con ' + T('n=10^{6}') + ': ' + chip(num(aprox, 8)) + ' ' +
         (cerca ? ok('coherente') : note('la convergencia es más lenta para este valor de k')));
@@ -1539,7 +1551,7 @@
       var base1 = Lb.kind === 'fin' && Math.abs(Lb.v - 1) < 1e-6;
       if (!base1 || Le.kind !== 'inf') {
         h += step(note('No es del tipo uno elevado a infinito' + (base1 ? ': el exponente no tiende a infinito, y uno elevado a un número es uno.' : ', porque la base no tiende a uno.')));
-        h += step(key('Resultado: ') + desc(limitInf(direct, 1)));
+        h += destacaLim(limitInf(direct, 1));
         return h;
       }
       h += step(bad('Es la indeterminación uno elevado a infinito') + '.');
@@ -1566,6 +1578,7 @@
       }
       h += step(key('Paso 3. ') + 'Como el exponente tiende a ' + T(lt(E)) + ', el límite es ' +
         chip(T(res)) + (E.kind === 'fin' ? ' ' + note('valor aproximado ' + num(Math.exp(E.v), 6)) : ''));
+      h += destaca(T(res), 'valor del límite');
       var d5 = direct(1e5), bien = E.kind === 'fin' && Math.abs(d5 - Math.exp(E.v)) < 1e-2 * Math.max(1, Math.exp(E.v));
       if (bien) h += step(key('Comprobación directa con ') + T('x=10^{5}') + ': ' + chip(num(d5, 6)) + ' ' + ok('coincide'));
       h += step(note('El método largo consiste en escribir la base como $1+\\dfrac{1}{\\text{algo}}$ y forzar que el exponente sea igual a ese algo. Multiplicar y dividir por lo mismo: no cambias nada, pero lo cambias todo.'));
@@ -1636,7 +1649,7 @@
   /* API pública para el módulo de ampliación. */
   window.LIM = {
     kt: kt, T: T, TD: TD, INF: INF, TO: TO, LIMT: LIMT,
-    head: head, errBox: errBox, step: step, warnStep: warnStep,
+    head: head, errBox: errBox, step: step, warnStep: warnStep, destaca: destaca,
     key: key, ok: ok, bad: bad, note: note, chip: chip, tbl: tbl,
     nt: nt, num: num, plain: plain, gcd: gcd, fracTex: fracTex,
     polParse: polParse, polDeg: polDeg, polLead: polLead, polEval: polEval,

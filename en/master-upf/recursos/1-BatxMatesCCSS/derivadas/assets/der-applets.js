@@ -878,6 +878,10 @@
 
   function errBox(m) { return '<div class="ap-err">Warning: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
+  /* resultado destacado, con el mismo formato que los applets de 2.º */
+  function destaca(valor, etiqueta) {
+    return '<div class="ap-res"><span class="ap-res-num">' + valor + '</span><span class="ap-res-lab">' + etiqueta + '</span></div>';
+  }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
   function key(t) { return '<span class="ap-key">' + t + '</span>'; }
   function ok(t) { return '<span class="ap-ok">' + t + '</span>'; }
@@ -1045,6 +1049,7 @@
       var n0 = fa - tvm * a;
       h += step(key('Secant line: ') + T('y=' + lineT(tvm, n0)) +
         '. Its slope is exactly the ARC.');
+      h += destaca(T('\\mathrm{ARC}=' + nt(tvm)), 'slope of the secant line');
       h += step(note('Reading: between ' + T('x=' + qt(a)) + ' and ' + T('x=' + qt(b)) +
         (Math.abs(tvm) < 1e-9 ? ' the function, on average, does not change (the secant is horizontal).'
           : ' the function ' + (tvm > 0 ? 'increases' : 'decreases') + ', on average, ' + num(Math.abs(tvm)) +
@@ -1199,6 +1204,7 @@
       h += step('Average speed: ' +
         TD('v_{m}=\\dfrac{d(' + nt(ts[i2]) + ')-d(' + nt(ts[i1]) + ')}{' + nt(ts[i2]) + '-' + par(ts[i1]) +
           '}=\\dfrac{' + nt(dd) + '}{' + nt(dt) + '}=' + nt(vm) + '\\ \\mathrm{' + un + '}'));
+      h += destaca(T('v_{m}=' + nt(vm) + '\\ \\mathrm{' + un + '}'), 'average velocity over the chosen interval');
 
       var tramos = [], vs = [], j;
       for (j = 0; j + 1 < ts.length; j++) {
@@ -1282,6 +1288,7 @@
         h += step(P.exacta
           ? key('Exact limit: ') + TD("f'(" + qt(a) + ')=' + nt(P.m)) + ' computed with the differentiation rules, not with the table.'
           : key('Limit: ') + TD("f'(" + qt(a) + ')\\approx ' + nt(P.m)) + ' according to the table.');
+        h += destaca(T("f'(" + qt(a) + ')' + (P.exacta ? '=' : '\\approx ') + nt(P.m)), 'derivative at the point');
         h += step(note('The table gets closer to that number but never reaches it. The derivative is not a value in the table: it is the limit the table points to.'));
       } else {
         h += warnStep(bad('The derivative does not exist: ') + porQueNo(P, a));
@@ -1362,6 +1369,7 @@
           ' and therefore ' + TD("f'(" + qt(a) + ')=' + nt(P.m)));
         h += step(ok('The two routes agree.') + ' The limit from the definition and substituting into ' +
           T("f'(x)") + ' give the same number, as they should.');
+        h += destaca(T("f'(" + qt(a) + ')=' + nt(P.m)), 'derivative at the point');
       }
 
       h += step(note('Calculation tip for each type of function: if it is a polynomial, factor out ' + T('h') +
@@ -1452,6 +1460,7 @@
           h += step(ok('The two slopes match') + ': ' + T("f'(" + qt(c) + ')=' + nt(md, 4)) +
             '. The function is ' + ok('differentiable') + ' at ' + T('x=' + qt(c)) +
             ' and the graph goes through there with no corner.');
+          h += destaca(T("f'(" + qt(c) + ')=' + nt(md, 4)), 'derivative at the point');
         } else if (!isFinite(mi) || !isFinite(md)) {
           h += warnStep('It is continuous but ' + bad('not differentiable') + ': one of the one-sided slopes is infinite (vertical tangent).');
         } else {
@@ -1524,6 +1533,7 @@
       if (P.ok) {
         h += step(key('Slope of the tangent: ') + T("f'(" + qt(a) + ')=' + nt(P.m)) +
           (isFinite(msec) ? '. Current difference: ' + T(nt(Math.abs(msec - P.m), 5)) : '') + '.');
+        h += destaca(T("f'(" + qt(a) + ')=' + nt(P.m)), 'slope of the tangent line');
         if (isFinite(msec) && Math.abs(msec - P.m) < 0.01) {
           h += step(ok('With this ') + T('h') + ok(' the secant and the tangent are now almost indistinguishable.') +
             ' But watch out: ' + T('h') + ' is not zero. If ' + T('h=0') + ', ' + T('Q') + ' and ' + T('P') +
@@ -1598,6 +1608,7 @@
         TD('y-' + par(fa) + '=' + par(m) + '\\left(x-' + par(a) + '\\right)'));
       h += step(key('Tangent line: ') + TD('y=' + lineT(m, fa - m * a)) +
         note('It is written in the form ' + T('y=mx+n') + ', with the slope in front.'));
+      h += destaca(T('y=' + lineT(m, fa - m * a)), 'tangent line at ' + T('x=' + qt(a)));
       h += step(note('Check: substitute ' + T('x=' + qt(a)) + ' in the tangent and it must come out ' +
         T(nt(fa)) + ', which is ' + T('f(' + qt(a) + ')') + '. If it doesn\'t come out, there is a sign error.'));
 
@@ -1795,6 +1806,7 @@
       var h = step('Tangent at ' + T('a=' + qt(a)) + ': ' + TD('y=' + lineT(m, fa - m * a)));
       h += step('Linear approximation ' + T('f(x)\\approx f(a)+f\'(a)\\,(x-a)') + ' at ' + T('x=' + nt(x)) + ': ' +
         TD('f(' + nt(x) + ')\\approx ' + nt(fa) + '+' + par(m) + '\\cdot\\left(' + nt(x) + '-' + par(a) + '\\right)=' + nt(apr, 6)));
+      h += destaca(T('f(' + nt(x) + ')\\approx ' + nt(apr, 6)), 'linear approximation');
       if (!isFinite(real)) {
         h += warnStep('The function is not defined at ' + T('x=' + nt(x)) + ': there is no actual value to compare with.');
       } else {
@@ -1881,7 +1893,7 @@
       dnum: dnum, fnOf: fnOf, readF: readF, analizaPunto: analizaPunto, porQueNo: porQueNo,
       cortesDominio: cortesDominio, readInt: readInt,
       plot: plot, tbl: tbl,
-      errBox: errBox, step: step, warnStep: warnStep,
+      errBox: errBox, step: step, warnStep: warnStep, destaca: destaca,
       key: key, ok: ok, bad: bad, note: note, chip: chip,
       rowText: rowText, mini: mini, rng: rng, sel: sel, row: row,
       shell: shell, live: live, readS: readS, readN: readN, readList: readList,

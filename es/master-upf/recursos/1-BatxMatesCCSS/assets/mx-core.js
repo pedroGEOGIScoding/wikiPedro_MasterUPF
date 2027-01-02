@@ -899,7 +899,42 @@
   document.addEventListener('shown.bs.collapse', function (e) { autofit(e.target); });
   document.addEventListener('shown.bs.tab', ajustaPagina);
 
+  /* Ceros de g en [a, b]: ceros exactos, cambios de signo y raíces dobles. Con ellos se sabe
+     dónde se anula un denominador aunque ninguna muestra caiga justo en ese punto. */
+  function ceros(g, a, b) {
+    var out = [], n = 4000, ys = [], k, j, y, lo, hi, m;
+    function X(k) { return a + (b - a) * k / n; }
+    function v(x) { try { return g(x); } catch (e) { return NaN; } }
+    function mete(r) {
+      var c = Math.round(r * 1e6) / 1e6;
+      if (Math.abs(c - r) < 1e-9) r = c;
+      if (out.length < 200 && !out.some(function (o) { return Math.abs(o - r) < 1e-4; })) out.push(r);
+    }
+    for (k = 0; k <= n; k++) ys.push(v(X(k)));
+    for (k = 0; k <= n; k++) {
+      y = ys[k];
+      if (y === 0) { mete(X(k)); continue; }
+      if (!k || !isFinite(y) || !isFinite(ys[k - 1])) continue;
+      if (ys[k - 1] * y < 0) {
+        lo = X(k - 1); hi = X(k);
+        for (j = 0; j < 60; j++) { m = (lo + hi) / 2; if (v(lo) * v(m) <= 0) hi = m; else lo = m; }
+        m = (lo + hi) / 2;
+        if (Math.abs(v(m)) <= 1e-6 * (Math.abs(ys[k - 1]) + Math.abs(y))) mete(m);   /* un salto o un polo no es un cero */
+      } else if (k < n && ys[k + 1] * y > 0 && Math.abs(y) < Math.abs(ys[k - 1]) && Math.abs(y) <= Math.abs(ys[k + 1])) {
+        lo = X(k - 1); hi = X(k + 1);
+        for (j = 0; j < 80; j++) {
+          var m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+          if (Math.abs(v(m1)) < Math.abs(v(m2))) hi = m2; else lo = m1;
+        }
+        m = (lo + hi) / 2;
+        if (Math.abs(v(m)) < 1e-9 * Math.min(Math.abs(ys[k - 1]), Math.abs(ys[k + 1]))) mete(m);
+      }
+    }
+    return out;
+  }
+
   window.MX = {
+    ceros: ceros,
     LANG: LANG, COMA: COMA, t: t, kt: kt, esc: esc,
     red: red, nu: nu, escribe: escribe, num: num, lee: lee, leeEntero: leeEntero, texExpr: texExpr, limpiaTex: limpiaTex,
     campo: campo, normaliza: normaliza, ejemplos: ejemplos, aplica: aplica,

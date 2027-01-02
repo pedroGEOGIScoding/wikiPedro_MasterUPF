@@ -42,6 +42,7 @@
   var rowText = C.rowText, mini = C.mini, sel = C.sel, row = C.row, rng = C.rng;
   var step = C.step, warnStep = C.warnStep, errBox = C.errBox;
   var key = C.key, ok = C.ok, bad = C.bad, note = C.note, chip = C.chip;
+  var destaca = C.destaca;
   var SINTAXIS = C.SINTAXIS;
   var dtex = C.dtex, poli = C.poli, analizaPunto = C.analizaPunto, readInt = C.readInt;
 
@@ -127,7 +128,7 @@
 
       var h = step('Funció: ' + TD('f(x)=' + F.tx));
       if (!F.dtx) return h + warnStep('No puc derivar aquesta expressió amb regles: ' + (F.derr || ''));
-      h += step(key('Funció derivada: ') + TD("f'(x)=" + F.dtx));
+      h += destaca(T("f'(x)=" + F.dtx), 'funció derivada');
       if (F.ast.k === '+' || F.ast.k === '-') {
         h += step(note('Com que és una suma, cada sumand es deriva per separat: ') +
           'les constants soltes desapareixen perquè la seva derivada és ' + T('0') + '.');
@@ -196,7 +197,7 @@
         ' del denominador i fem ' + T('h\\to 0') + '.');
 
       if (!F.dtx) return h + warnStep('No puc completar el pas 4 amb regles per a aquesta expressió: ' + (F.derr || ''));
-      h += step(key('Resultat: ') + TD("f'(x)=" + F.dtx));
+      h += destaca(T("f'(x)=" + F.dtx), 'funció derivada');
 
       var pts = [-2, -1, -0.5, 0.5, 1, 2, 3], filas = [], i, x, apr, exa;
       for (i = 0; i < pts.length; i++) {
@@ -326,7 +327,7 @@
       h += step(key('Pas 2. ') + 'Els nombres que multipliquen es conserven: ' +
         TD("h'(x)=" + par(k1) + '\\cdot\\left(' + A.dtx + '\\right)' +
         '+' + par(k2) + '\\cdot\\left(' + B.dtx + '\\right)'));
-      h += step(key('Resultat simplificat: ') + TD("h'(x)=" + dtex(DH)));
+      h += destaca(T("h'(x)=" + dtex(DH)), 'derivada simplificada');
       h += isFinite(hf(a)) ? step('Valors en ' + T('x=' + qt(a)) + ': ' + T('h(' + qt(a) + ')=' + nt(hf(a), 5)) +
         ' i ' + T("h'(" + qt(a) + ')=' + nt(dhf(a), 5)) + '.')
         : warnStep('A ' + T('x=' + qt(a)) + ' la funció no està definida.');
@@ -460,6 +461,7 @@
       else if (n === 1.5) limpia = '\\dfrac{3}{2}\\sqrt{x}';
       else if (n < 0 && Number.isInteger(n)) limpia = '-\\dfrac{' + qt(-n) + '}{x^{' + qt(1 - n) + '}}';
       if (limpia) h += step(note('Sense exponents negatius ni fraccionaris: ') + T("f'(x)=" + limpia));
+      h += destaca(T("f'(x)=" + (limpia || derPot(n))), 'derivada de la potència');
 
       var fx = f(x), dx = isFinite(fx) ? df(x) : NaN;
       h += step('A ' + T('x=' + qt(x)) + ': ' + (isFinite(fx) ? T('f(' + qt(x) + ')=' + nt(fx, 6)) : T('f(' + qt(x) + ')') + ' ' + bad('no existeix')) +
@@ -743,7 +745,7 @@
       h += step(key('Pas 3. ') + 'Substituïm en la fórmula: ' +
         TD("h'(x)=\\underbrace{\\left(" + A.dtx + "\\right)\\cdot\\left(" + B.tx + "\\right)}_{f'\\cdot g}" +
         "+\\underbrace{\\left(" + A.tx + "\\right)\\cdot\\left(" + B.dtx + "\\right)}_{f\\cdot g'}"));
-      h += step(key('Resultat: ') + TD("h'(x)=" + dtex(DH)));
+      h += destaca(T("h'(x)=" + dtex(DH)), 'regla del producte');
 
       var hv = ev(H, a), dv2 = isFinite(hv) ? ev(DH, a) : NaN;
       var apr = (ev(H, a + 1e-6) - ev(H, a - 1e-6)) / 2e-6;
@@ -803,7 +805,7 @@
       h += step(key('Pas 3. ') + 'Substituïm, cuidant l\'ordre de la resta: ' +
         TD("h'(x)=\\dfrac{\\left(" + A.dtx + "\\right)\\left(" + B.tx + "\\right)-\\left(" +
         A.tx + "\\right)\\left(" + B.dtx + "\\right)}{\\left(" + B.tx + "\\right)^{2}}"));
-      h += step(key('Resultat: ') + TD("h'(x)=" + dtex(DH)));
+      h += destaca(T("h'(x)=" + dtex(DH)), 'regla del quocient');
 
       var dv2 = isFinite(ev(H, a)) ? ev(DH, a) : NaN;
       var apr = (ev(H, a + 1e-6) - ev(H, a - 1e-6)) / 2e-6;
@@ -951,7 +953,7 @@
         TD("g'\\left(f(x)\\right)=" + dtex(GPfx)));
       h += step(key('Pas 5. ') + 'Multipliquem per la derivada de la interna: ' +
         TD("\\left[g\\left(f(x)\\right)\\right]'=\\left(" + dtex(GPfx) + "\\right)\\cdot\\left(" + F.dtx + "\\right)"));
-      h += step(key('Resultat: ') + TD("\\left[g\\left(f(x)\\right)\\right]'=" + dtex(CADENA)));
+      h += destaca(T("\\left[g\\left(f(x)\\right)\\right]'=" + dtex(CADENA)), 'regla de la cadena');
 
       var dentro = isFinite(ev(COMP, a));
       var v1 = dentro ? ev(CADENA, a) : NaN, v2 = dentro ? ev(DCOMP, a) : NaN;
@@ -1047,7 +1049,7 @@
       }
 
       if (F.dtx) {
-        h += step(key('Derivada completa: ') + TD("f'(x)=" + F.dtx));
+        h += destaca(T("f'(x)=" + F.dtx), 'derivada completa');
         var dv3 = F.df(a);
         h += isFinite(F.f(a)) && isFinite(dv3)
           ? step('A ' + T('x=' + qt(a)) + ' val ' + T(nt(dv3, 6)) + '. ' +
@@ -1103,7 +1105,7 @@
         V.tx + "\\right)\\cdot\\dfrac{" + U.dtx + "}{" + U.tx + "}"));
       h += step(key('Pas 4. ') + 'Aïllem ' + T("y'") + ' multiplicant per ' + T('y') + ': ' +
         TD("y'=\\left[" + dtex(corchete) + "\\right]\\cdot\\left(" + U.tx + "\\right)^{" + V.tx + "}"));
-      h += step(key('Pas 5. ') + 'I ja està. Resultat ordenat: ' + TD("y'=" + dtex(DY)));
+      h += destaca(T("y'=" + dtex(DY)), 'per derivació logarítmica');
 
       var v1 = ev(DY, a), v2 = ev(corchete, a) * ev(Y, a);
       var apr = (ev(Y, a + 1e-6) - ev(Y, a - 1e-6)) / 2e-6;
