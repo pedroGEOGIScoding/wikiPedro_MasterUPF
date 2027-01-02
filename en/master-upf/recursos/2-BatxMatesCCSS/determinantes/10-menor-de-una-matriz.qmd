@@ -5,8 +5,8 @@ filename: 10-menor-de-una-matriz
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "General definition of minor h of any matrix as determinant of the submatrix formed by choosing h rows and h columns, order of a minor, essential difference with the minor of an element and combinatorial count of how many minors of order h has a matrix of dimension m by n."
-categories: [Determinants, Minors, Submatrices, Combinatorics, 2 Batx, CCSS Mathematics]
+description: General definition of a minor of order h of any matrix as the determinant of the submatrix formed by choosing h rows and h columns, order of a minor, essential difference with the minor of an entry and combinatorial count of how many minors of order h an m by n matrix has.
+categories: [determinants, minors, submatrices, combinatorics, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,27 +20,27 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-Until now, whenever the word “minor” appeared, it meant the minor of a particular entry (the complementary minor): the minor of $a_{23}$, that of $a_{11}$. You crossed out the row and column of that entry and computed the determinant of what was left. It was a tool for expanding by cofactors, and it only made sense for **square** matrices, the only ones that have a determinant.
+Until now, every time the word “minor” appeared it came with the words “of an entry” and was always attached to one specific element: the minor of $a_{23}$, the minor of $a_{11}$. You crossed out the row and the column of that element and calculated the determinant of what was left. It was a tool at the service of cofactor expansion, and it only made sense for **square** matrices, because only they have a determinant.
 
-This section takes a leap of generality that seems small and is not. Let's do the opposite of cross out: **choose** a few rows and a few columns—as many rows as columns—and stick with the square bit that make up your crosses. The determinant of that bit is what we will call a **less than the matrix**.
+This section takes a step in generality that looks small and is not. We are going to do the opposite of crossing out: **choose** a few rows and a few columns — as many rows as columns — and keep the small square block formed by their intersections. The determinant of that block is what we will call a **minor of the matrix**.
 
-The advantage is huge. By not relying on a particular element, this idea no longer needs the starting matrix to be square: a block $2\times 2$ can be extracted from a matrix $3\times 7$. And this opens the door to measure with determinants something that until now we only knew how to measure by Gauss: the **rank** of a rectangular matrix.
+The advantage is enormous. Since it no longer depends on a particular element, this idea no longer needs the starting matrix to be square: you can extract a $2\times 2$ block from a $3\times 7$ matrix. And that opens the door to measuring with determinants something we could only measure by Gauss so far: the **rank** of a rectangular matrix.
 
 ::: {.callout-tip}
-## Why is this change of viewpoint worth it?
+## Why this change of viewpoint pays off
 
-In the matrix block you calculated ranks by row-reducing: you transformed the matrix until the number of non-zero rows was read. The method works and is fast, but **with parameters it gets stuck**: as soon as you do $F_2 \to F_2 - \frac{1}{k}F_1$ you are dividing by $k$, and you have to open a separate case for $k = 0$; two or three more pivots and the discussion branches out without control.
+In the matrices topic you calculated ranks by row reduction: you transformed the matrix until you could read off the number of non-zero rows. The method works and is fast, but **with parameters it gets stuck**: as soon as you do $F_2 \to F_2 - \frac{1}{k}F_1$ you are dividing by $k$, and you have to open a separate case for $k = 0$; two or three more pivots and the discussion branches out of control.
 
-The determinants offer an elegant outlet. A minor with parameter is a polynomial, and a polynomial equals zero and resolves. The whole discussion is concentrated in a few roots, rather than dispersed in a chain of suspicious divisions. That’s the real reason why rank is studied again, now from the determinants.
+Determinants offer an elegant way out. A minor with a parameter is a polynomial, and a polynomial is set equal to zero and solved. The whole discussion is concentrated in a few roots instead of being scattered along a chain of suspicious divisions. That is the real reason why rank is studied again, now with determinants.
 :::
 
-## From cross out lines to choose lines
+## From crossing out to choosing lines
 
-### Reminder: the minor
+### Reminder: the minor of an entry
 
-If $A$ is square of order $n$, the least complementary element of $a_{ij}$, which we wrote $\alpha_{ij}$, is the determinant of order $n-1$ that is obtained **by deleting** the row $i$ and the column $j$. For example, if
+If $A$ is square of order $n$, the minor of the entry $a_{ij}$, which we wrote as $\alpha_{ij}$, is the determinant of order $n-1$ obtained by **deleting** row $i$ and column $j$. For example, if
 
 $$
 A = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & 4 \\ 1 & 1 & -2 \end{pmatrix},
@@ -48,109 +48,109 @@ A = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & 4 \\ 1 & 1 & -2 \end{pmatrix},
 \alpha_{12} = \begin{vmatrix} 3 & 4 \\ 1 & -2 \end{vmatrix} = 3\cdot(-2) - 4\cdot 1 = -10
 $$
 
-Look at three features of that construction, because all three are going to change right now: the starting matrix **had to be square**, the result was a determinant of order $n-1$ and only of that order, and each minor was **labeled by an element**, the $a_{ij}$ of which it was complementary.
+Notice three features of that construction, because all three are about to change: the starting matrix **had to be square**, the result was a determinant of order $n-1$ and only of that order, and each minor of an entry was **labelled by an element**, the $a_{ij}$ it belonged to.
 
 ### The general definition
 
 ::: {.callout-note}
 ## Definition: minor of order $h$ of a matrix
 
-Whether $A$ is a matrix of dimension $m\times n$, square or not. It's called **less order $h$** of $A$ the determinant of the square matrix of order $h$ formed by the elements which are simultaneously in $h$ rows and in $h$ columns of $A$, freely chosen and maintaining their relative order.
+Let $A$ be a matrix of dimension $m\times n$, square or not. A **minor of order $h$** of $A$ is the determinant of the square matrix of order $h$ formed by the entries that lie simultaneously in $h$ rows and in $h$ columns of $A$, chosen freely and keeping their relative order.
 
-The number $h$ it is called **order of the minor**, and necessarily
+The number $h$ is called the **order of the minor**, and necessarily
 
 $$
 1 \le h \le \min\{m,\, n\}
 $$
 
-because you can't choose more rows than there are or more columns than there are.
+because you cannot choose more rows than there are, or more columns than there are.
 :::
 
-The square matrix that is formed when crossing those rows and columns is called the **submatrix** of $A$. The minor is its determinant: the submatrix is a table, the minor is a number.
+The square matrix formed by crossing those rows and columns is called a **submatrix** of $A$. The minor is its determinant: the submatrix is a table, the minor is a number.
 
 ::: {.callout-warning}
-## Submatrix and minor are not the same
+## Submatrix and minor differ
 
-**Subarray** is the square block of numbers and is written with parentheses, $\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$; **minor** is the determinant of that subarray, i.e. a number, and is written with vertical bars, $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1$.
+The **submatrix** is the square block of numbers and is written with brackets, $\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$; the **minor** is the determinant of that submatrix, that is, a number, and is written with vertical bars, $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1$.
 
-When you read “There is a lower order $3$ other than zero, it is being asserted that there is a square block $3\times 3$ whose **determinant** does not cancel. Saying “a minor of order $3$ is equal to $\begin{pmatrix} \cdots \end{pmatrix}$” is a type error: a number is never equal to a matrix.
+When you read “there is a non-zero minor of order $3$”, it means that there is a square block $3\times 3$ whose **determinant** is not zero. Saying “a minor of order $3$ equals $\begin{pmatrix} \cdots \end{pmatrix}$” is a type error: a number is never equal to a matrix.
 :::
 
 ### How a minor is named
 
-For communication to be possible, it must be clear **which rows and which columns** have been chosen. We will write $M_{\,1\,3\;\mid\;2\,4}$ for the minor that is formed with the rows $1$ and $3$ and with the columns $2$ and $4$. In practice, it is enough to announce it in words before the calculation: “I take the first and third rows and the second and fourth columns”. What **no** well, it's good to write a loose determinant and wait for it to guess where it came from.
+To communicate clearly we must state **which rows and which columns** have been chosen. We will write $M_{\,1\,3\;\mid\;2\,4}$ for the minor formed with rows $1$ and $3$ and columns $2$ and $4$. In practice it is enough to announce it in words before the calculation: “I take the first and third rows and the second and fourth columns”. What is **not** acceptable is writing a bare determinant and expecting the reader to guess where it came from.
 
 ::: {.callout-caution}
-## The most frequent error of the entire section
+## The most common mistake here
 
-Confusing **minor complementary to an element** with **minor to a matrix**. They are two different concepts, although the first is a particular case of the second:
+Confusing the **minor of an entry** with a **minor of a matrix**. They are two different concepts, although the first is a particular case of the second:
 
-| | minor $\alpha_{ij}$ | Minor of order $h$ |
+| | Minor of an entry $\alpha_{ij}$ | Minor of order $h$ |
 |---|---|---|
-| Starting matrix | Only square, of order $n$ | Any, of dimension $m\times n$ |
-| Construction | It **suppressed** the row $i$ and the column $j$ | It **choose** $h$ rows and $h$ columns |
+| Starting matrix | Square only, of order $n$ | Any, of dimension $m\times n$ |
+| Construction | Row $i$ and column $j$ are **deleted** | $h$ rows and $h$ columns are **chosen** |
 | Order of the result | Always $n-1$ | Any $h$ with $1\le h\le\min\{m,n\}$ |
-| Label | One element, $a_{ij}$ | Two lists: rows and columns |
-| It serves to | Cofactors, development, reverse | Rank, linear dependence |
+| Label | An element, $a_{ij}$ | Two lists: rows and columns |
+| Used for | Cofactors, expansion, inverse | Rank, linear dependence |
 
-Mnemonic rule: in the complementary **remove two lines**; in the smallest of a matrix **you stay with the ones you want**.
+Memory aid: for the minor of an entry **you remove two lines**; for a minor of a matrix **you keep the ones you like**.
 :::
 
-## Examples of child extraction
+## Examples of extracting minors
 
-### Resolved Example 1: Minors of a matrix $3\times 4$
+### Worked example 1: minors of a $3\times 4$ matrix
 
-Let's consider
+Consider
 
 $$
 A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}
 $$
 
-As $m = 3$ and $n = 4$, it has $\min\{3,4\} = 3$: in this matrix there are minor of order $1$, of order $2$ and of order $3$, and **none of Order $4$**, because you have to choose four rows and there are only three.
+Since $m = 3$ and $n = 4$, we have $\min\{3,4\} = 3$: this matrix has minors of order $1$, of order $2$ and of order $3$, and **none of order $4$**, because we would need to choose four rows and there are only three.
 
-**A minor of order $1$.** Just choose a row and a column. With the row $2$ and the column $3$ we obtain $M_{\,2\;\mid\;3} = \begin{vmatrix} 1 \end{vmatrix} = 1$. A minor of order $1$ is literally **an element of the matrix**, because the determinant of order $1$ coincides with its single element.
+**A minor of order $1$.** It is enough to choose one row and one column. With row $2$ and column $3$ we get $M_{\,2\;\mid\;3} = \begin{vmatrix} 1 \end{vmatrix} = 1$. A minor of order $1$ is literally **an entry of the matrix**, because the determinant of order $1$ equals its only element.
 
-**A minor of order $2$.** Let us choose rows $1$ and $2$ and columns $1$ and $3$. When crossing them, the elements $a_{11} = 1$, $a_{13} = -1$, $a_{21} = 2$, $a_{23} = 1$ are collected:
+**A minor of order $2$.** Let us choose rows $1$ and $2$ and columns $1$ and $3$. Where they cross we collect the entries $a_{11} = 1$, $a_{13} = -1$, $a_{21} = 2$, $a_{23} = 1$:
 
 $$
 M_{\,1\,2\;\mid\;1\,3} = \begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = 1\cdot 1 - (-1)\cdot 2 = 1 + 2 = 3
 $$
 
-**Another minor of order $2$, this time null.** With rows $1$ and $2$ and columns $1$ and $2$:
+**Another minor of order $2$, this time zero.** With rows $1$ and $2$ and columns $1$ and $2$:
 
 $$
 M_{\,1\,2\;\mid\;1\,2} = \begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 4 - 4 = 0
 $$
 
-It is annulled because in that submatrix the second row is twice the first. Note the important detail: **within the same matrix there are minors of the same order that are worth zero and others that are not**. The fact that a specific minor is annulled does not say much; the informative thing is if there is one that is not annulled.
+It vanishes because in that submatrix the second row is twice the first. Notice the important detail: **within the same matrix there are minors of the same order that are zero and others that are not**. The fact that one particular minor vanishes says little; what matters is whether there is one that does not.
 
-**A minor of order $3$.** You have to take the three rows and choose three of the four columns. With columns $1$, $3$ and $4$:
+**A minor of order $3$.** We have to take all three rows and choose three of the four columns. With columns $1$, $3$ and $4$:
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,3\,4} = \begin{vmatrix} 1 & -1 & 3 \\ 2 & 1 & 0 \\ 3 & 0 & 3 \end{vmatrix}
 $$
 
-We apply the Sarrus rule. Products with plus sign add up $1\cdot 1\cdot 3 + (-1)\cdot 0\cdot 3 + 3\cdot 2\cdot 0 = 3$ and products with minus sign add up $3\cdot 1\cdot 3 + 1\cdot 0\cdot 0 + (-1)\cdot 2\cdot 3 = 9 - 6 = 3$. Therefore
+We apply Sarrus' rule. The products with a plus sign add up to $1\cdot 1\cdot 3 + (-1)\cdot 0\cdot 3 + 3\cdot 2\cdot 0 = 3$ and the products with a minus sign add up to $3\cdot 1\cdot 3 + 1\cdot 0\cdot 0 + (-1)\cdot 2\cdot 3 = 9 - 6 = 3$. Therefore
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,3\,4} = 3 - 3 = 0
 $$
 
-**Interpretation.** This minor is annulled, and it is no coincidence. In $A$ is met $F_3 = F_1 + F_2$, since $3 = 1+2$, $6 = 2+4$, $0 = -1+1$ and $3 = 3+0$. Any submatrix that uses the **three** rows will inherit that relationship, and as a determinant with a linear combination line of the others is zero, **all** the minor of order $3$ of $A$ are null. It is exactly the mechanism by which determinants detect linear dependence.
+**Interpretation.** This minor is zero, and that is no coincidence. In $A$ we have $F_3 = F_1 + F_2$, since $3 = 1+2$, $6 = 2+4$, $0 = -1+1$ and $3 = 3+0$. Any submatrix that uses all **three** rows will inherit that relation, and since a determinant with a line that is a linear combination of the others is zero, **all** the minors of order $3$ of $A$ are zero. This is exactly the mechanism by which determinants detect linear dependence.
 
-### Resolved Example 2: All Minors in a Matrix $2\times 3$
+### Worked example 2: all the minors of a $2\times 3$ matrix
 
-Be
+Let
 
 $$
 B = \begin{pmatrix} -1 & 0 & 2 \\ 0 & -2 & 3 \end{pmatrix}
 $$
 
-Here $\min\{2,3\} = 2$, then there are only minor order $1$ and of order $2$. Let's list them **all**, without exception.
+Here $\min\{2,3\} = 2$, so there are only minors of order $1$ and of order $2$. We are going to list them **all**, without exception.
 
-**Minors in order $1$.** They are the six elements of the matrix: $-1$, $0$, $2$, $0$, $-2$ and $3$. Four are non-zero and two are zero.
+**Minors of order $1$.** They are the six entries of the matrix: $-1$, $0$, $2$, $0$, $-2$ and $3$. Four are non-zero and two are zero.
 
-**Minors in order $2$.** You have to take the two rows—there is no choice—and two of the three columns. The possible pairs are $\{1,2\}$, $\{1,3\}$ and $\{2,3\}$:
+**Minors of order $2$.** We have to take both rows — there is no choice — and two of the three columns. The possible pairs are $\{1,2\}$, $\{1,3\}$ and $\{2,3\}$:
 
 $$
 M_{\,1\,2\;\mid\;1\,2} = \begin{vmatrix} -1 & 0 \\ 0 & -2 \end{vmatrix} = (-1)(-2) - 0\cdot 0 = 2
@@ -164,21 +164,21 @@ $$
 M_{\,1\,2\;\mid\;2\,3} = \begin{vmatrix} 0 & 2 \\ -2 & 3 \end{vmatrix} = 0\cdot 3 - 2\cdot(-2) = 4
 $$
 
-**Counting.** The matrix $B$ has a total of $6 + 3 = 9$ smaller. The three of order $2$ are non-zero, which anticipates that the rank of $B$ will be $2$.
+**Count.** The matrix $B$ has $6 + 3 = 9$ minors in total. The three of order $2$ are non-zero, which anticipates that the rank of $B$ will be $2$.
 
-**Minors $3$: do not exist.** It would take three rows and $B$ only has two. This is the point at which the constraint $h \le \min\{m,n\}$ ceases to be a formula and becomes obvious.
+**Minors of order $3$: they do not exist.** Three rows would be needed and $B$ has only two. This is where the restriction $h \le \min\{m,n\}$ stops being a formula and becomes something obvious.
 
-### Applet · Smaller than a matrix {.unnumbered}
+### Applet · Minor of a matrix {.unnumbered}
 
-Enter a rectangular matrix, choose the order $h$ and say which rows and columns you select: the applet highlights the submatrix and computes its determinant. Try rows and columns that are not next to each other — for example rows $1$ and $3$ with columns $2$ and $4$ — to convince yourself that a minor does not require adjacent lines.
+Enter a rectangular matrix, choose the order $h$ and say which rows and which columns you select: the applet highlights the submatrix that is cut out and calculates its determinant. Try taking non-consecutive rows and columns — for example rows $1$ and $3$ with columns $2$ and $4$ — to convince yourself that a minor does not require the chosen lines to be next to each other.
 
 ::: {#panel-menorGeneral .applet-panel data-applet-det="menorGeneral"}
 :::
 
 ::: {.callout-important}
-## The chosen rows and columns do not have to be consecutive
+## Chosen lines need not be consecutive
 
-It is a doubt that always appears. The definition reads "$h$ rows and $h$ columns freely chosen", and freely means freely. In a matrix $4\times 5$ it is perfectly legitimate to take the rows $1$ and $4$ together with columns $1$ and $5$:
+This doubt always comes up. The definition says “$h$ rows and $h$ columns chosen freely”, and freely means freely. In a $4\times 5$ matrix it is perfectly legitimate to take rows $1$ and $4$ together with columns $1$ and $5$:
 
 $$
 A = \begin{pmatrix} \mathbf{1} & 0 & 3 & -1 & \mathbf{2} \\ 4 & 5 & 6 & 7 & 8 \\ 0 & 1 & 0 & 1 & 0 \\ \mathbf{2} & 1 & 1 & 3 & \mathbf{5} \end{pmatrix}
@@ -186,42 +186,42 @@ A = \begin{pmatrix} \mathbf{1} & 0 & 3 & -1 & \mathbf{2} \\ 4 & 5 & 6 & 7 & 8 \\
 M_{\,1\,4\;\mid\;1\,5} = \begin{vmatrix} 1 & 2 \\ 2 & 5 \end{vmatrix} = 5 - 4 = 1
 $$
 
-The only thing you must respect is the **relative order**: a row that came earlier in $A$ still comes earlier in the submatrix, and likewise for the columns. If you allowed yourself to reorder them you could change the sign of the determinant and the minor would no longer be well defined. That is why the lists are always written in increasing order.
+The only thing to respect is the **relative order**: the row that came first in $A$ still comes first in the submatrix, and the same goes for the columns. If you allowed yourself to reorder them you could change the sign of the determinant and the minor would no longer be well defined. That is why the lists are always written in increasing order.
 :::
 
-## How many children does a matrix have
+## How many minors a matrix has
 
-The above examples leave an uncomfortable feeling: the minors are many. They should be counted accurately, because that count is the argument that justifies in paragraph 2.12 looking for a shortcut instead of calculating them all.
+The previous examples leave an uncomfortable feeling: there are a lot of minors. It is worth counting them precisely, because that count is the argument that justifies looking for a shortcut in section 2.12 instead of calculating them all.
 
 ::: {.callout-note}
-## Counting the number of minors in order $h$
+## Counting the minors of order $h$
 
-Let $A$ be an $m\times n$ matrix and $h$ with $1\le h\le\min\{m,n\}$. The number of minors of order $h$ of $A$ is
+Let $A$ have dimension $m\times n$ and let $h$ with $1\le h\le\min\{m,n\}$. The number of minors of order $h$ of $A$ is
 
 $$
 N(h) = \binom{m}{h}\cdot\binom{n}{h}
 $$
 
-where $\dbinom{m}{h} = \dfrac{m!}{h!\,(m-h)!}$ is the combinatorial number that counts how many shapes $h$ objects can be chosen from $m$ regardless of the order.
+where $\dbinom{m}{h} = \dfrac{m!}{h!\,(m-h)!}$ is the binomial coefficient that counts in how many ways $h$ objects can be chosen from $m$ regardless of order.
 :::
 
 ::: {.callout-important}
-## Why counting is a product of combinatorial numbers
+## Why the count is a product of binomial coefficients
 
-Constructing a minor of order $h$ consists of making **two independent decisions**:
+Building a minor of order $h$ consists of taking **two independent decisions**:
 
-**First decision: what $h$ rows.** $h$ rows are chosen from the $m$ available. The order in which the names are irrelevant, because in the submatrix they are always placed in increasing order: “rows $1$ and $3$” and “rows $3$ and $1$” produce the same submatrix. Choosing subsets regardless of order is just what counts the combinatorial number, so there are $\dbinom{m}{h}$ possibilities.
+**First decision: which $h$ rows.** We choose $h$ rows out of the $m$ available. The order in which you name them does not matter, because in the submatrix they are always placed in increasing order: “rows $1$ and $3$” and “rows $3$ and $1$” produce the same submatrix. Choosing subsets regardless of order is precisely what the binomial coefficient counts, so there are $\dbinom{m}{h}$ possibilities.
 
-**Second decision: what $h$ columns.** By the same reasoning, $\dbinom{n}{h}$ possibilities.
+**Second decision: which $h$ columns.** By the same reasoning, $\dbinom{n}{h}$ possibilities.
 
-**The two decisions are independent:** any choice of rows is combined with any choice of columns, and each pair produces a distinct minor. By the principle of multiplication, the total is the product of the two numbers.
+**The two decisions are independent:** any choice of rows can be combined with any choice of columns, and each pair produces a different minor. By the multiplication principle, the total is the product of the two numbers.
 
-**Check in a known case.** If $A$ is square of order $n$ and we take $h = n-1$, it results $N(n-1) = \dbinom{n}{n-1}^2 = n^2$, and indeed a square matrix of order $n$ has exactly $n^2$ minor, one for each of its $n^2$ elements. The overall count contains the one you already knew.
+**Check in a known case.** If $A$ is square of order $n$ and we take $h = n-1$, we get $N(n-1) = \dbinom{n}{n-1}^2 = n^2$, and indeed a square matrix of order $n$ has exactly $n^2$ minors of entries, one for each of its $n^2$ elements. The general count contains the one you already knew.
 :::
 
-### Solved Example 3: Counting in a matrix $3\times 4$
+### Worked example 3: counting in a $3\times 4$ matrix
 
-Let us return to the matrix $A$ of example 1, of dimension $3\times 4$. The possible orders are $h = 1$, $h = 2$ and $h = 3$.
+Let us go back to the matrix $A$ of example 1, of dimension $3\times 4$. The possible orders are $h = 1$, $h = 2$ and $h = 3$.
 
 $$
 N(1) = \binom{3}{1}\binom{4}{1} = 3\cdot 4 = 12
@@ -235,9 +235,9 @@ $$
 N(3) = \binom{3}{3}\binom{4}{3} = 1\cdot 4 = 4
 $$
 
-In total, $12 + 18 + 4 = 34$ minors. The order count $1$ is immediate to check: there are $12$ elements and each one is a minor order $1$. And the one of order $3$ is also seen with the naked eye: there is only one way to choose the three rows and four ways to discard a column. The smallest $18$ of order $2$ is already a respectable number for such a small matrix.
+In total, $12 + 18 + 4 = 34$ minors. The count for order $1$ is immediate to check: there are $12$ entries and each one is a minor of order $1$. The count for order $3$ can also be seen at a glance: there is only one way to choose the three rows and four ways to discard a column. The $18$ minors of order $2$ are already a respectable number for such a small matrix.
 
-### Solved Example 4: Counting in a matrix $4\times 4$
+### Worked example 4: counting in a $4\times 4$ matrix
 
 If $A$ is square of order $4$:
 
@@ -248,11 +248,11 @@ N(3) = \binom{4}{3}^2 = 16, \quad
 N(4) = 1
 $$
 
-Total: $16 + 36 + 16 + 1 = 69$ minors. The $16$ of order $3$ are minors, and the only one of order $4$ it is the determinant itself $|A|$.
+Total: $16 + 36 + 16 + 1 = 69$ minors. The $16$ of order $3$ are the minors of the entries, and the only one of order $4$ is the determinant $|A|$ itself.
 
-### Example solved 5: combinatorial explosion
+### Worked example 5: combinatorial explosion
 
-Repeat the calculation for a matrix $4\times 5$:
+Let us repeat the calculation for a $4\times 5$ matrix:
 
 $$
 N(1) = 20, \quad
@@ -261,114 +261,114 @@ N(3) = \binom{4}{3}\binom{5}{3} = 40, \quad
 N(4) = \binom{4}{4}\binom{5}{4} = 5
 $$
 
-Total: $20 + 60 + 40 + 5 = 125$ minors. And for a matrix $5\times 6$ the total already exceeds four hundred.
+Total: $20 + 60 + 40 + 5 = 125$ minors. And for a $5\times 6$ matrix the total is already over four hundred.
 
-**Strategic conclusion.** Calculating all the minor ones to figure out the rank is an unfeasible plan as soon as the matrix grows a little. We need a procedure that examines **very few** minors and yet guarantees the result: the edge method in paragraph 2.12. This tally shows that such a shortcut is not a convenience, but a necessity.
+**Strategic conclusion.** Calculating all the minors to find the rank is not a viable plan once the matrix grows a little. We need a procedure that examines **very few** minors and still guarantees the result: the bordering method of section 2.12. This count shows that the shortcut is not a convenience but a necessity.
 
-### Applet · Child count {.unnumbered}
+### Applet · Counting minors {.unnumbered}
 
-Set the number of rows and columns in a matrix and check how the number of minors in each order changes; pay attention to two specific things: that the maximum possible order is always the minimum between rows and columns, and how fast the total grows from a matrix $3\times 3$ to one $5\times 6$.
+Set the number of rows and columns of a matrix and see how the number of minors of each order changes; pay attention to two specific things: the largest possible order is always the minimum of rows and columns, and how fast the total grows when going from a $3\times 3$ matrix to a $5\times 6$ one.
 
 ::: {#panel-cuentaMenores .applet-panel data-applet-det="cuentaMenores"}
 :::
 
 ::: {.callout-tip}
-## A particular case with its own name
+## A special case with its own name
 
-When the matrix is square in order $n$ and we take $h = n$, the count gives
+When the matrix is square of order $n$ and we take $h = n$, the count gives
 
 $$
 N(n) = \binom{n}{n}\binom{n}{n} = 1
 $$
 
-That is, **a square matrix has a single minor of maximum order: its own determinant**. This explains why in a square matrix the question “is it $|A| \neq 0$?” is so decisive: if the answer is yes, we have found a minor non-zero of the largest possible order and there is nothing else to investigate.
+In other words, **a square matrix has a single minor of maximum order: its own determinant**. This explains why for a square matrix the question “is $|A| \neq 0$?” is so decisive: if the answer is yes, we have found a non-zero minor of the largest possible order and there is nothing left to investigate.
 
-In contrast, a matrix $3\times 5$ has $\dbinom{3}{3}\dbinom{5}{3} = 10$ lower maximum order. It is enough that **one** of the ten is not annulled so that the rank is $3$; it takes ten zeros to get rid of. This asymmetry between “just one” and “all are needed” is the axis of reasoning about ranks.
+By contrast, a $3\times 5$ matrix has $\dbinom{3}{3}\dbinom{5}{3} = 10$ minors of maximum order. It is enough that **one** of the ten is non-zero for the rank to be $3$; all ten must be zero to rule it out. That asymmetry between “one is enough” and “all are needed” is the core of the reasoning about rank.
 :::
 
-## The minor as a particular case
+## The entry's minor as a special case
 
 ::: {.callout-note}
-## The minor, Reread
+## The minor of an entry, revisited
 
-Let $A$ be a square matrix of order $n$. The complementary minor $\alpha_{ij}$ is the minor of order $n-1$ that is obtained by choosing:
+Let $A$ be square of order $n$. The minor $\alpha_{ij}$ of an entry is the minor of order $n-1$ obtained by choosing:
 
-- **all rows except the $i$**, i.e. the remaining $n-1$ rows;
-- **all columns except $j$**, i.e. the remaining $n-1$ columns.
+- **all the rows except row $i$**, that is, the remaining $n-1$ rows;
+- **all the columns except column $j$**, that is, the remaining $n-1$ columns.
 
-With list notation, if $n = 4$,
+In list notation, if $n = 4$,
 
 $$
 \alpha_{23} = M_{\,1\,3\,4\;\mid\;1\,2\,4}
 $$
 
-Delete row $2$ is the same as choosing rows $1$, $3$ and $4$; delete column $3$ is the same as choosing columns $1$, $2$ and $4$. There are two ways to describe the same submatrix.
+Deleting row $2$ is the same as choosing rows $1$, $3$ and $4$; deleting column $3$ is the same as choosing columns $1$, $2$ and $4$. They are two ways of describing the same submatrix.
 :::
 
-### Resolved Example 6: The Same Submatrix Viewed in Two Ways
+### Worked example 6: one submatrix seen in two ways
 
-Be
+Let
 
 $$
 A = \begin{pmatrix} 2 & 0 & 1 & -1 \\ 3 & 1 & 0 & 2 \\ -1 & 4 & 2 & 0 \\ 1 & 1 & 1 & 1 \end{pmatrix}
 $$
 
-**As a minor.** To find $\alpha_{23}$ we crossed the line $2$ and the column $3$. **As a minor of order $3$.** We chose the rows $1$, $3$, $4$ and columns $1$, $2$, $4$. The exact same submatrix comes out:
+**As the minor of an entry.** To find $\alpha_{23}$ we cross out row $2$ and column $3$. **As a minor of order $3$.** We choose rows $1$, $3$, $4$ and columns $1$, $2$, $4$. Exactly the same submatrix comes out:
 
 $$
 \alpha_{23} = M_{\,1\,3\,4\;\mid\;1\,2\,4} = \begin{vmatrix} 2 & 0 & -1 \\ -1 & 4 & 0 \\ 1 & 1 & 1 \end{vmatrix}
 $$
 
-By Sarrus, the positive products add up $2\cdot 4\cdot 1 + 0\cdot 0\cdot 1 + (-1)(-1)\cdot 1 = 9$ and the negative ones $(-1)\cdot 4\cdot 1 + 2\cdot 0\cdot 1 + 0\cdot(-1)\cdot 1 = -4$, then $\alpha_{23} = 9 - (-4) = 13$.
+By Sarrus' rule, the positive products add up to $2\cdot 4\cdot 1 + 0\cdot 0\cdot 1 + (-1)(-1)\cdot 1 = 9$ and the negative ones to $(-1)\cdot 4\cdot 1 + 2\cdot 0\cdot 1 + 0\cdot(-1)\cdot 1 = -4$, so $\alpha_{23} = 9 - (-4) = 13$.
 
-**What needs to be retained.** There are no two things: there is only one, looking from two sides. The minors are the minor of order $n-1$ of a square matrix, and are only a part of all their minor ones: here, $16$ of the $69$.
+**What to remember.** These are not two things: there is only one, seen from two sides. The minors of the entries are the minors of order $n-1$ of a square matrix, and they are only part of all its minors: here, $16$ of the $69$.
 
 ::: {.callout-caution}
-## Three Confusions to Avoid
+## Three confusions to avoid
 
-**"A minor has a sign."** No. The Sign $(-1)^{i+j}$ belongs to the **cofactor**, not the minor. The construction $A_{ij} = (-1)^{i+j}\alpha_{ij}$ only makes sense in the development by cofactors, where there is a reference element $a_{ij}$; in a freely chosen minor $h$ there is no privileged element, so there is no sign to apply.
+**“A minor has a sign.”** No. The sign $(-1)^{i+j}$ belongs to the **cofactor**, not to the minor. The construction $A_{ij} = (-1)^{i+j}\alpha_{ij}$ only makes sense in cofactor expansion, where there is a reference entry $a_{ij}$; in a freely chosen minor of order $h$ there is no privileged entry, so there is no sign to apply.
 
-**"A minor of order $h$ comes out from cross out $h$ rows."** On the contrary: he comes out from **choose** $h$ rows. If a matrix has $5$ rows and I take a minor of order $2$, I am choosing $2$ rows and discarding $3$, not crossing out $2$.
+**“A minor of order $h$ comes from crossing out $h$ rows.”** On the contrary: it comes from **choosing** $h$ rows. If a matrix has $5$ rows and I take a minor of order $2$, I am choosing $2$ rows and discarding $3$, not crossing out $2$.
 
-**"Only square matrices have minors."** False, and this is the novelty of the paragraph. What only the squares have is **determinant**. Minors has any matrix: a matrix $2\times 100$ has no determinant and yet has $\dbinom{2}{2}\dbinom{100}{2} = 4950$ minor of order $2$.
+**“Only square matrices have minors.”** False, and this is the novelty of the section. What only square matrices have is a **determinant**. Every matrix has minors: a $2\times 100$ matrix has no determinant and yet it has $\dbinom{2}{2}\dbinom{100}{2} = 4950$ minors of order $2$.
 :::
 
-## What information does a minor provide?
+## What information a minor gives
 
-We haven’t yet defined the rank with determinants—that’s the next section—but we can advance the idea that makes it work.
+We have not yet defined rank with determinants — that is the next section — but we can already anticipate the idea that makes it work.
 
 ::: {.callout-important}
-## A non-zero minor certifies independence
+## A non-zero minor proves independence
 
-Assume that in a matrix $A$ you find a non-zero minor $h$, formed with rows $i_1,\ldots,i_h$ and columns $j_1,\ldots,j_h$. So those $h$ rows of $A$ are **linearly independent**.
+Suppose that in a matrix $A$ you find a non-zero minor of order $h$, formed with rows $i_1,\ldots,i_h$ and columns $j_1,\ldots,j_h$. Then those $h$ rows of $A$ are **linearly independent**.
 
-**Why?** By reduction to absurdity. If those $h$ rows were dependent, one of them would be a linear combination of the others $h-1$. By restricting ourselves to the columns $j_1,\ldots,j_h$, that relationship would continue to be fulfilled between the rows of the subarray, because an equality between complete lines is fulfilled position by position. But a determinant with a linear combination line of the others is zero, and we had assumed that the smallest **is not** is zero. Contradiction.
+**Why.** By contradiction. If those $h$ rows were dependent, one of them would be a linear combination of the other $h-1$. Restricting to columns $j_1,\ldots,j_h$, that relation would still hold between the rows of the submatrix, because an equality between whole lines holds position by position. But a determinant with a line that is a linear combination of the others is zero, and we had assumed that the minor is **not** zero. Contradiction.
 
-**The other side.** The reciprocal is not valid for a specific minor: a minor can be annulled even if the rows are independent, because the problem may be in the rows **columns** elected. In the matrix of example 1, $M_{\,1\,2\,\mid\,1\,2}$ is zero and yet $F_1$ and $F_2$ are independent: what fails is to have chosen two proportional columns. With columns $1$ and $3$ the minor is valid $3$ and the independence is certified.
+**The other side.** The converse does not hold for a particular minor: a minor can be zero even though the rows are independent, because the problem may lie in the chosen **columns**. In the matrix of example 1, $M_{\,1\,2\,\mid\,1\,2}$ is zero and yet $F_1$ and $F_2$ are independent: what fails is that we chose two proportional columns. With columns $1$ and $3$ the minor is $3$ and independence is proved.
 
-**Operational Morale.** To prove that there are $h$ independent lines it is enough **to find a** minor of order $h$ not null; to prove that there are none, exhaust **all**. Searching is easier than exhausting, and the edge method exists to narrow down that “all” to a short list.
+**Practical rule.** To prove that there are $h$ independent lines it is enough to **find one** non-zero minor of order $h$; to prove that there are not, you must go through them **all**. Finding is easier than exhausting, and the bordering method exists to reduce that “all” to a short list.
 :::
 
 ::: {.callout-tip}
-## Minors outside the exam
+## Minors beyond the exam
 
-The idea of looking at square blocks of a rectangular table is not a school trick. In applied statistics, checking whether certain minors in the data matrix are nullified is equivalent to detecting redundant variables, which could be eliminated without losing information. In code theory, the non-zero minors of a generating matrix ensure that a message is reconstructed even if some of its parts are lost. And in geometry, the absolute value of a minor of order $2$ built from the coordinates of two vectors in the plane is the area of the parallelogram they determine, so their nullification means that they are aligned.
+The idea of looking at square blocks of a rectangular table is not a school trick. In applied statistics, checking whether certain minors of the data matrix are zero amounts to detecting redundant variables, which could be removed without losing information. In coding theory, the non-zero minors of a generator matrix guarantee that a message can be rebuilt even if some of its parts are lost. And in geometry, a minor of order $2$ formed with the coordinates of two vectors in the plane measures, in absolute value, the area of the parallelogram they span, so if it is zero the vectors are aligned.
 
-In all three cases the question is the same as we are going to learn to answer: what is the order of the largest square block with non-zero determinant?
+In all three cases the question is the one we are going to learn to answer: what is the order of the largest square block with a non-zero determinant?
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- A smaller order **$h$** of a matrix $A$ of dimension $m\times n$ is the determinant of the square sub-matrix of order $h$ obtained by **choosing** $h$ rows and $h$ columns from $A$, respecting their relative order.
-- **Subarray** is a table and is written with parentheses; **minor** is a number and is written with vertical bars.
-- The order of a minor satisfies $1 \le h \le \min\{m,n\}$, and the minor of order $1$ are the elements of the matrix.
-- **Every matrix has minors**, whether square or not. Only the determinant requires a square matrix.
-- The **minor** $\alpha_{ij}$ it is the smallest order $n-1$ obtained by choosing all the rows except the $i$ and all the columns except the $j$: a particular case of the general concept. The **sign** $(-1)^{i+j}$ it belongs to the cofactor, not the minor.
-- Number of children in the order $h$: $\;N(h) = \dbinom{m}{h}\dbinom{n}{h}$. A square matrix has $n^2$ less than order $n-1$ and exactly **one** of order $n$, which is $|A|$.
-- The total grows very fast: $34$ in a matrix $3\times 4$, $69$ in a $4\times 4$, $125$ in a $4\times 5$. Calculating them all is not a viable strategy.
-- If a minor of order $h$ is non-zero, the $h$ rows that form it are **linearly independent**. The reciprocal does not apply to a specific minor.
+- A **minor of order $h$** of a matrix $A$ of dimension $m\times n$ is the determinant of the square submatrix of order $h$ obtained by **choosing** $h$ rows and $h$ columns of $A$, respecting their relative order.
+- The **submatrix** is a table and is written with brackets; the **minor** is a number and is written with vertical bars.
+- The order of a minor satisfies $1 \le h \le \min\{m,n\}$, and the minors of order $1$ are the entries of the matrix.
+- **Every matrix has minors**, whether it is square or not. Only the determinant requires a square matrix.
+- The **minor of an entry** $\alpha_{ij}$ is the minor of order $n-1$ obtained by choosing all the rows except row $i$ and all the columns except column $j$: a particular case of the general concept. The **sign** $(-1)^{i+j}$ belongs to the cofactor, not to the minor.
+- Number of minors of order $h$: $\;N(h) = \dbinom{m}{h}\dbinom{n}{h}$. A square matrix has $n^2$ minors of order $n-1$ and exactly **one** of order $n$, which is $|A|$.
+- The total grows very fast: $34$ in a $3\times 4$ matrix, $69$ in a $4\times 4$ one, $125$ in a $4\times 5$ one. Calculating them all is not a viable strategy.
+- If a minor of order $h$ is non-zero, the $h$ rows that form it are **linearly independent**. The converse does not hold for a particular minor.
 
-## Proposed exercises
+## Practice exercises
 
 **1.** Given the matrix
 
@@ -376,13 +376,13 @@ $$
 A = \begin{pmatrix} 1 & -2 & 0 & 4 \\ 3 & 1 & 5 & -1 \\ 0 & 2 & -3 & 2 \end{pmatrix}
 $$
 
-writes the submatrix and calculates the smallest corresponding to: **(a)** rows $1$ and $3$ with columns $2$ and $4$; **(b)** rows $1$, $2$, $3$ with columns $1$, $2$, $3$; **(c)** row $2$ with column $3$.
+write the submatrix and calculate the minor corresponding to: **(a)** rows $1$ and $3$ with columns $2$ and $4$; **(b)** rows $1$, $2$, $3$ with columns $1$, $2$, $3$; **(c)** row $2$ with column $3$.
 
-**2.** What is the maximum order of a minor in a dimension matrix $2\times 7$? And in one of $6\times 3$? And in one of $5\times 5$?
+**2.** What is the largest order of a minor in a matrix of dimension $2\times 7$? And in one of $6\times 3$? And in one of $5\times 5$?
 
-**3.** Calculate how many minors in each order have a dimension matrix $3\times 5$ and how many they have in total.
+**3.** Calculate how many minors of each order a matrix of dimension $3\times 5$ has and how many it has in total.
 
-**4.** A square matrix of order $5$. How many minors in order $4$ do you have? How many of order $5$? And how many in total?
+**4.** A square matrix of order $5$. How many minors of order $4$ does it have? How many of order $5$? And how many in total?
 
 **5.** Find **all** the minors of order $2$ of
 
@@ -390,7 +390,7 @@ $$
 B = \begin{pmatrix} 1 & -1 \\ 2 & -2 \\ 0 & 0 \\ -3 & 2 \end{pmatrix}
 $$
 
-and say how many are other than zero.
+and say how many are non-zero.
 
 **6.** In the matrix
 
@@ -398,11 +398,11 @@ $$
 C = \begin{pmatrix} 2 & 1 & 0 & 3 \\ 4 & 2 & 0 & 6 \\ 1 & 5 & 2 & -1 \end{pmatrix}
 $$
 
-find a non-zero minor of order $2$ and another that is null, explaining in each case why that result comes out.
+find a non-zero minor of order $2$ and another that is zero, explaining in each case why you get that result.
 
-**7.** Let $A$ be a square matrix of order $4$. Express the minor $\alpha_{31}$ as a minor of order $3$ indicating the list of rows and the list of columns chosen.
+**7.** Let $A$ be square of order $4$. Express the minor $\alpha_{31}$ of the entry as a minor of order $3$, stating the list of rows and the list of columns chosen.
 
-**8.** Show that if an $m\times n$ matrix has a row of zeros, every minor that contains that row is zero. Can we conclude that **all** the minors of the matrix are zero?
+**8.** Justify that if a matrix of dimension $m\times n$ has a zero row, all the minors that contain it are zero. Can we conclude that **all** the minors of the matrix are zero?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -414,19 +414,19 @@ $$
 M_{\,1\,3\;\mid\;2\,4} = \begin{vmatrix} -2 & 4 \\ 2 & 2 \end{vmatrix} = -4 - 8 = -12
 $$
 
-**(b)** The three rows and the first three columns:
+**(b)** All three rows and the first three columns:
 
 $$
 M_{\,1\,2\,3\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & -2 & 0 \\ 3 & 1 & 5 \\ 0 & 2 & -3 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 1\cdot(-3) + (-2)\cdot 5\cdot 0 + 0\cdot 3\cdot 2 = -3$. Negative products: $0\cdot 1\cdot 0 + 1\cdot 5\cdot 2 + (-2)\cdot 3\cdot(-3) = 28$. Then the minor is worth $-3 - 28 = -31$.
+Positive products: $1\cdot 1\cdot(-3) + (-2)\cdot 5\cdot 0 + 0\cdot 3\cdot 2 = -3$. Negative products: $0\cdot 1\cdot 0 + 1\cdot 5\cdot 2 + (-2)\cdot 3\cdot(-3) = 28$. So the minor is $-3 - 28 = -31$.
 
-**(c)** Row $2$, column $3$: the submatrix is $\begin{pmatrix} 5 \end{pmatrix}$ and the smallest of order $1$ is worth $5$.
+**(c)** Row $2$, column $3$: the submatrix is $\begin{pmatrix} 5 \end{pmatrix}$ and the minor of order $1$ is $5$.
 
-**2.** In $2\times 7$: $\min\{2,7\} = 2$, maximum order $2$. In $6\times 3$: $\min\{6,3\} = 3$, maximum order $3$. In $5\times 5$: maximum order $5$, and that single minor is the determinant of the matrix.
+**2.** In $2\times 7$: $\min\{2,7\} = 2$, largest order $2$. In $6\times 3$: $\min\{6,3\} = 3$, largest order $3$. In $5\times 5$: largest order $5$, and that single minor is the determinant of the matrix.
 
-**3.** Matrix $3\times 5$, with $\min\{3,5\} = 3$:
+**3.** $3\times 5$ matrix, with $\min\{3,5\} = 3$:
 
 $$
 N(1) = 3\cdot 5 = 15, \quad
@@ -436,9 +436,9 @@ $$
 
 Total: $15 + 30 + 10 = 55$ minors.
 
-**4.** For $m = n = 5$: $\;N(4) = \dbinom{5}{4}^2 = 25$ and $N(5) = \dbinom{5}{5}^2 = 1$. $25$ Minors of order $4$ are minors, one for each element. In addition $N(1) = 25$, $N(2) = \dbinom{5}{2}^2 = 100$ and $N(3) = \dbinom{5}{3}^2 = 100$. Total: $25 + 100 + 100 + 25 + 1 = 251$.
+**4.** For $m = n = 5$: $\;N(4) = \dbinom{5}{4}^2 = 25$ and $N(5) = \dbinom{5}{5}^2 = 1$. The $25$ minors of order $4$ are the minors of the entries, one for each element. Also $N(1) = 25$, $N(2) = \dbinom{5}{2}^2 = 100$ and $N(3) = \dbinom{5}{3}^2 = 100$. Total: $25 + 100 + 100 + 25 + 1 = 251$.
 
-**5.** You have to choose $2$ rows Between $4$ and the $2$ the only columns: $\dbinom{4}{2}\dbinom{2}{2} = 6$ minors.
+**5.** We have to choose $2$ rows out of $4$ and the only $2$ columns: $\dbinom{4}{2}\dbinom{2}{2} = 6$ minors.
 
 $$
 M_{\,1\,2} = \begin{vmatrix} 1 & -1 \\ 2 & -2 \end{vmatrix} = -2 + 2 = 0, \qquad
@@ -455,23 +455,23 @@ M_{\,2\,4} = \begin{vmatrix} 2 & -2 \\ -3 & 2 \end{vmatrix} = 4 - 6 = -2, \qquad
 M_{\,3\,4} = \begin{vmatrix} 0 & 0 \\ -3 & 2 \end{vmatrix} = 0
 $$
 
-Only **two** of the six are non-zero: $M_{\,1\,4} = -1$ and $M_{\,2\,4} = -2$. Those who cancel do so for two reasons: $M_{\,1\,2}$ because their rows are proportional ($F_2 = 2F_1$), and the other three because they contain the row of zeros $F_3$.
+Only **two** of the six are non-zero: $M_{\,1\,4} = -1$ and $M_{\,2\,4} = -2$. The ones that vanish do so for two reasons: $M_{\,1\,2}$ because its rows are proportional ($F_2 = 2F_1$), and the other three because they contain the zero row $F_3$.
 
-**6.** A minor **null**: rows $1$ and $2$ with columns $1$ and $2$, which is worth $\begin{vmatrix} 2 & 1 \\ 4 & 2 \end{vmatrix} = 4 - 4 = 0$. It is annulled because in $C$ it is fulfilled $F_2 = 2F_1$, and that proportionality is inherited in any submatrix formed with those two rows: **any** minor of order $2$ using the rows $1$ and $2$ will be null.
+**6.** A **zero** minor: rows $1$ and $2$ with columns $1$ and $2$, which is $\begin{vmatrix} 2 & 1 \\ 4 & 2 \end{vmatrix} = 4 - 4 = 0$. It vanishes because in $C$ we have $F_2 = 2F_1$, and that proportionality is inherited by any submatrix formed with those two rows: **any** minor of order $2$ that uses rows $1$ and $2$ will be zero.
 
-A minor **not null**: rows $1$ and $3$ with columns $1$ and $2$, which is valid $\begin{vmatrix} 2 & 1 \\ 1 & 5 \end{vmatrix} = 10 - 1 = 9 \neq 0$. Here the two rows of the submatrix are not proportional, and thus $F_1$ and $F_3$ are linearly independent at $C$.
+A **non-zero** minor: rows $1$ and $3$ with columns $1$ and $2$, which is $\begin{vmatrix} 2 & 1 \\ 1 & 5 \end{vmatrix} = 10 - 1 = 9 \neq 0$. Here the two rows of the submatrix are not proportional, and therefore $F_1$ and $F_3$ are linearly independent in $C$.
 
-**7.** Delete row $3$ leaves rows $1$, $2$, $4$; delete column $1$ leaves columns $2$, $3$, $4$. Therefore
+**7.** Deleting row $3$ leaves rows $1$, $2$, $4$; deleting column $1$ leaves columns $2$, $3$, $4$. Therefore
 
 $$
 \alpha_{31} = M_{\,1\,2\,4\;\mid\;2\,3\,4}
 $$
 
-**8.** If a row of $A$ is zero and a minor includes it among its $h$ chosen rows, the submatrix also has a row of zeros, and a determinant with a line of zeros is zero. So all those minors are zero. We **cannot** conclude that all the minors of the matrix are zero: it is enough not to choose that row. For example,
+**8.** If a row of $A$ is made of zeros and a minor includes it among its $h$ chosen rows, the submatrix also has a zero row, and a determinant with a line of zeros is zero. So all those minors are zero. We **cannot** conclude that all the minors of the matrix are zero: it is enough not to choose that row. For example,
 
 $$
 \begin{pmatrix} 1 & 0 \\ 0 & 0 \\ 0 & 1 \end{pmatrix}
 $$
 
-has its second row zero and yet the minor formed by rows $1$ and $3$ with the two columns equals $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0$.
+has a zero second row and yet the minor formed by rows $1$ and $3$ with both columns is $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0$.
 :::

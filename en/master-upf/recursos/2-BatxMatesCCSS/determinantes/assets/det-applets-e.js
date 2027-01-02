@@ -741,37 +741,44 @@
           'order of the minor: <b>' + h + '</b>',
           'minors of order ' + h + ' that the matrix has: <b>' + cuantos + '</b>'
         ]);
-        h1 += parrafo('I have taken rows <b>' + lista1(fil) + '</b> and columns <b>' + lista1(col) +
-          '</b>. With those ' + h + ' ' + plural(h, 'row') + ' and those ' + h + ' ' + plural(h, 'column') +
-          ' we form a square submatrix of order ' + h + ', and its determinant is the minor.');
+        h1 += parrafo(h === 1
+          ? 'I have taken row <b>' + lista1(fil) + '</b> and column <b>' + lista1(col) + '</b>. They cross in a ' +
+            'single cell, a submatrix of order 1, and its determinant (the number itself) is the minor.'
+          : 'I have taken rows <b>' + lista1(fil) + '</b> and columns <b>' + lista1(col) + '</b>. With those ' + h +
+            ' rows and ' + h + ' columns we form a square submatrix of order ' + h +
+            ', and its determinant is the minor.');
         h1 += caja('Chosen submatrix', cap().matTex(Msub));
         h1 += caja('Minor of order ' + h, cap().detTex(Msub) + ' = ' + FT(val));
         h1 += S.resultado(K(FT(val)), 'value of the minor of order ' + h);
 
         if (cero(val)) {
-          h1 += aviso('This minor <b>equals 0</b>. A zero minor cannot be a witness of the rank: you have to ' +
-            'try another one. Notice that inside the submatrix there are lines that are equal, proportional or ' +
-            'a combination of the others, and that is why the determinant is zero.');
+          h1 += aviso(h === 1
+            ? 'This minor <b>equals 0</b>: the chosen entry is a 0. A zero minor cannot be a witness of the ' +
+              'rank: you have to try another one.'
+            : 'This minor <b>equals 0</b>. A zero minor cannot be a witness of the rank: you have to try another ' +
+              'one. Notice that inside the submatrix there are lines that are zero, equal, proportional or a ' +
+              'combination of the others, and that is why the determinant is zero.');
         } else {
-          h1 += bien('This minor is <b>non-zero</b>, so the rank of the matrix is <b>at least ' +
-            h + '</b>: we have already found ' + h + ' ' + plural(h, 'row') + ' and ' + h + ' ' +
-            plural(h, 'column') + ' that “support” one another.');
+          h1 += bien('This minor is <b>non-zero</b>, so the rank of the matrix is <b>at least ' + h +
+            '</b>: ' + (h === 1 ? 'it is enough to have one non-zero entry.'
+              : 'we have already found ' + h + ' rows and ' + h + ' columns that “support” one another.'));
         }
 
         h1 += figMat(A, {
           titulo: 'The minor of order ' + h + ' inside the matrix',
-          sub: 'rows ' + lista1(fil) + '   ·   columns ' + lista1(col) +
+          sub: (h === 1 ? 'row ' : 'rows ') + lista1(fil) + '   ·   ' + (h === 1 ? 'column ' : 'columns ') + lista1(col) +
             '   ·   value of the minor = ' + nTxt(val),
           filasSel: fil, colsSel: col,
           notas: A.a.map(function (_, i) { return fil.indexOf(i) >= 0 ? 'chosen row' : ''; }),
           pie: ['Only the cells that are in both a chosen row and a chosen column make up the minor.'],
           label: 'Minor of order ' + h + ' highlighted inside the matrix',
-          cap: 'The ' + h + ' rows and ' + h + ' selected columns intersect in ' + (h * h) +
-            ' cells: they are those of the submatrix whose determinant we are calculating.'
+          cap: h === 1 ? 'The chosen row and column cross in a single cell: that is the submatrix of order 1.'
+            : 'The ' + h + ' chosen rows and ' + h + ' chosen columns intersect in ' + (h * h) +
+              ' cells: they are those of the submatrix whose determinant we are calculating.'
         });
 
         /* El menor complementario es un caso particular. */
-        h1 += titulo('The complementary minor is a special case of this');
+        h1 += titulo('The minor of an entry is a special case of this');
         if (A.f === A.c && h === A.f - 1 && A.f >= 2) {
           var falF = -1, falC = -1, i;
           for (i = 0; i < A.f; i++) if (fil.indexOf(i) < 0) falF = i;
@@ -779,25 +786,25 @@
           var alfa = cap().menorComp(A, falF, falC);
           h1 += parrafo('You have taken <b>all the rows except row ' + (falF + 1) + '</b> and <b>all the ' +
             'columns except column ' + (falC + 1) + '</b>. That is exactly deleting row ' + (falF + 1) +
-            ' and column ' + (falC + 1) + ', i.e. the <b>minor</b> of the element ' +
+            ' and column ' + (falC + 1) + ', i.e. the <b>minor</b> of the entry ' +
             K('a_{' + (falF + 1) + (falC + 1) + '}') + ':');
-          h1 += caja('Minor', '\\alpha_{' + (falF + 1) + (falC + 1) + '} = ' +
+          h1 += caja('Minor of the entry', '\\alpha_{' + (falF + 1) + (falC + 1) + '} = ' +
             cap().detTex(Msub) + ' = ' + FT(alfa));
           h1 += bien('It matches the minor you have just calculated: ' + K(FT(val)) + '. The minor ' +
-            'of the previous section is nothing more than a minor of order ' + h + ' chosen in a ' +
+            'of an entry (section 2.5) is nothing more than a minor of order ' + h + ' chosen in a ' +
             'very specific way.');
         } else {
           h1 += parrafo('In a square matrix of order ' + K('n') + ', if we take <b>all the rows ' +
             'except one</b> and <b>all the columns except one</b>, the minor of order ' + K('n-1') +
-            ' that results is the <b>minor</b> ' + K('\\alpha_{ij}') + ' of the element ' +
-            K('a_{ij}') + ' that has been left out. This is the connection with the previous section: ' +
-            'the complementary minors are just a few of the many minors the matrix has.');
+            ' that results is the <b>minor</b> ' + K('\\alpha_{ij}') + ' of the entry ' +
+            K('a_{ij}') + ' that has been left out. This is the connection with section 2.5: ' +
+            'the minors of entries are just a few of the many minors the matrix has.');
           if (A.f === A.c) {
             h1 += pista('Try with ' + K('h = ' + (A.f - 1)) + ' and leave out a single row and a single ' +
               'column: the applet will recognize the minor and tell you.');
           } else {
             h1 += pista('This matrix is ' + cap().dimTxt(A) + ', so it is not square and it has no ' +
-              'complementary minors in the sense of the previous section; minors of order ' + h +
+              'minors of entries in the sense of section 2.5; minors of order ' + h +
               ', on the other hand, it has ' + cuantos + '.');
           }
         }
@@ -815,8 +822,8 @@
             return {
               celdas: [
                 String(q + 1),
-                'rows ' + m.filas1.join(', '),
-                'columns ' + m.cols1.join(', '),
+                (h === 1 ? 'row ' : 'rows ') + m.filas1.join(', '),
+                (h === 1 ? 'column ' : 'columns ') + m.cols1.join(', '),
                 K(FT(m.valor)),
                 m.nulo ? S.badge('zero', 'no') : S.badge('non-zero', 'si') + (esEl ? ' · the chosen one' : '')
               ],
@@ -830,7 +837,7 @@
             'method of bordered minors does.');
         } else {
           h1 += pista('Tick the box “See the list of all the minors of that order” to see the ' +
-            cuantos + ' minors of order ' + h + ' minors, each with its value.');
+            cuantos + ' minors of order ' + h + ', each with its value.');
         }
         return h1;
       }));
@@ -859,7 +866,7 @@
         chips([
           { txt: 'Matrix 3×3', tip: 'the determinant of order 3', set: { m: 3, n: 3, A: '1 2 3\n4 5 6\n7 8 10', comprueba: true } },
           { txt: 'Matrix 3×4', tip: 'the matrix of a system of 3 equations', set: { m: 3, n: 4, A: ESC.tres4.replace(/; /g, '\n'), comprueba: true } },
-          { txt: '4×4 matrix', tip: '70 minors in total', set: { m: 4, n: 4, A: ESC.cuad4.replace(/; /g, '\n'), comprueba: true } },
+          { txt: '4×4 matrix', tip: '69 minors in total', set: { m: 4, n: 4, A: ESC.cuad4.replace(/; /g, '\n'), comprueba: true } },
           { txt: 'Matrix 4×5', tip: 'many minors', set: { m: 4, n: 5, A: ESC.cuatro5.replace(/; /g, '\n'), comprueba: true } },
           { txt: 'Matrix 5×5', tip: 'the count skyrockets', set: { m: 5, n: 5, A: '1 0 0 0 0\n0 1 0 0 0\n0 0 1 0 0\n0 0 0 1 0\n0 0 0 0 1', comprueba: false } },
           { txt: 'Matrix 2×6', tip: 'few rows, many columns', set: { m: 2, n: 6, A: '1 2 3 4 5 6\n2 4 6 8 10 12', comprueba: true } },
@@ -907,7 +914,16 @@
           sub: 'total: ' + total + ' ' + plural(total, 'minor', 'minors'),
           pie: ['The highest possible order is min(' + m + ', ' + n + ') = ' + mx + '.'],
           label: 'Number of minors of each order',
-          cap: 'The middle orders have the most minors: that is where the count skyrockets.'
+          cap: (function () {
+            var mv = 0, os = [];
+            serie.forEach(function (s) {
+              if (s.valor > mv) { mv = s.valor; os = [s.orden]; } else if (s.valor === mv) os.push(s.orden);
+            });
+            if (mx === 1) return 'There are only minors of order 1: ' + total + ' in total.';
+            return (os.length === 1 ? 'Order ' + os[0] + ' has the most minors (' + mv + ').'
+              : 'Orders ' + os.join(' and ') + ' have the most minors (' + mv + ' each).') +
+              ' In large matrices, the count skyrockets at the middle orders.';
+          })()
         });
 
         var Amx = null;
@@ -920,10 +936,11 @@
           }
           h1 += titulo('Check on a particular matrix');
           h1 += caja('Check matrix, dimension ' + cap().dimTxt(Amx), cap().matTex(Amx));
-          var tb2 = [];
+          var tb2 = [], totNul = 0;
           for (h = 1; h <= mx; h++) {
             var L = cap().menoresDeOrden(Amx, h);
             var nul = L.filter(function (x) { return x.nulo; }).length;
+            totNul += nul;
             tb2.push({
               celdas: [
                 String(h), String(comb(m, h) * comb(n, h)), String(L.length),
@@ -934,9 +951,12 @@
             });
           }
           h1 += S.tabla(['Order h', 'Formula', 'Actual count', 'Non-zero', 'Zero', 'Match?'], tb2);
-          h1 += bien('The count given by the formula and the actual number of minors agree for ' +
-            'all orders. Notice also how many of them <b>equal 0</b>: searching for them blindly is ' +
-            'a waste of time.');
+          h1 += bien('The count given by the formula and the actual number of minors agree for all orders. ' +
+            (totNul
+              ? 'Notice also how many of them <b>equal 0</b>: searching blindly for a non-zero one can waste a lot ' +
+                'of time.'
+              : 'In this matrix no minor equals 0; in others many do, and searching blindly for a non-zero one can ' +
+                'waste a lot of time.'));
         }
 
         h1 += titulo('Why the method of bordered minors avoids calculating them all');
@@ -947,7 +967,7 @@
           '<b>' + mxT + '</b> minors of this matrix. The <b>method of bordered minors</b> does not do that: it starts from ' +
           'a non-zero element (a minor of order 1) and at each step it only looks at the minors obtained ' +
           'by adding <b>one row and one column</b> to it. If a non-zero minor of order ' + K('h') + ' has ' +
-          'has all its bordered minors equal to zero, the rank is ' + K('h') + ' and if any of them is non-zero, we go up one ' +
+          'all its bordered minors equal to zero, the rank is ' + K('h') + ' and if any of them is non-zero, we go up one ' +
           'order with it.');
         h1 += S.kvs([
           'minors of the matrix: <b>' + mxT + '</b>',

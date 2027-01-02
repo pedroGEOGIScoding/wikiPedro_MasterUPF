@@ -741,33 +741,40 @@
           'orden del menor: <b>' + h + '</b>',
           'menores de orden ' + h + ' que tiene la matriz: <b>' + cuantos + '</b>'
         ]);
-        h1 += parrafo('He tomado las filas <b>' + lista1(fil) + '</b> y las columnas <b>' + lista1(col) +
-          '</b>. Con esas ' + h + ' ' + plural(h, 'fila') + ' y esas ' + h + ' ' + plural(h, 'columna') +
-          ' se forma una submatriz cuadrada de orden ' + h + ', y su determinante es el menor.');
+        h1 += parrafo(h === 1
+          ? 'He tomado la fila <b>' + lista1(fil) + '</b> y la columna <b>' + lista1(col) + '</b>. Se cruzan en una ' +
+            'sola celda, una submatriz de orden 1, y su determinante (el propio número) es el menor.'
+          : 'He tomado las filas <b>' + lista1(fil) + '</b> y las columnas <b>' + lista1(col) + '</b>. Con esas ' + h +
+            ' filas y esas ' + h + ' columnas se forma una submatriz cuadrada de orden ' + h +
+            ', y su determinante es el menor.');
         h1 += caja('Submatriz elegida', cap().matTex(Msub));
         h1 += caja('Menor de orden ' + h, cap().detTex(Msub) + ' = ' + FT(val));
         h1 += S.resultado(K(FT(val)), 'valor del menor de orden ' + h);
 
         if (cero(val)) {
-          h1 += aviso('Este menor <b>vale 0</b>. Un menor nulo no sirve como testigo del rango: hay que ' +
-            'probar otro. Fíjate en que dentro de la submatriz hay líneas iguales, proporcionales o ' +
-            'combinación de las otras, y por eso el determinante se anula.');
+          h1 += aviso(h === 1
+            ? 'Este menor <b>vale 0</b>: el elemento elegido es un 0. Un menor nulo no sirve como testigo del ' +
+              'rango: hay que probar otro.'
+            : 'Este menor <b>vale 0</b>. Un menor nulo no sirve como testigo del rango: hay que probar otro. ' +
+              'Fíjate en que dentro de la submatriz hay líneas nulas, iguales, proporcionales o combinación de ' +
+              'las otras, y por eso el determinante se anula.');
         } else {
-          h1 += bien('Este menor es <b>distinto de cero</b>, así que el rango de la matriz es <b>al menos ' +
-            h + '</b>: ya hemos encontrado ' + h + ' ' + plural(h, 'fila') + ' y ' + h + ' ' +
-            plural(h, 'columna') + ' que se «sostienen» entre sí.');
+          h1 += bien('Este menor es <b>distinto de cero</b>, así que el rango de la matriz es <b>al menos ' + h +
+            '</b>: ' + (h === 1 ? 'basta con que haya un elemento distinto de cero.'
+              : 'ya hemos encontrado ' + h + ' filas y ' + h + ' columnas que se «sostienen» entre sí.'));
         }
 
         h1 += figMat(A, {
           titulo: 'El menor de orden ' + h + ' dentro de la matriz',
-          sub: 'filas ' + lista1(fil) + '   ·   columnas ' + lista1(col) +
+          sub: (h === 1 ? 'fila ' : 'filas ') + lista1(fil) + '   ·   ' + (h === 1 ? 'columna ' : 'columnas ') + lista1(col) +
             '   ·   valor del menor = ' + nTxt(val),
           filasSel: fil, colsSel: col,
           notas: A.a.map(function (_, i) { return fil.indexOf(i) >= 0 ? 'fila elegida' : ''; }),
           pie: ['Solo las celdas que están a la vez en una fila elegida y en una columna elegida forman el menor.'],
           label: 'Menor de orden ' + h + ' resaltado dentro de la matriz',
-          cap: 'Las ' + h + ' filas y las ' + h + ' columnas elegidas se cruzan en ' + (h * h) +
-            ' celdas: son las de la submatriz cuyo determinante estamos calculando.'
+          cap: h === 1 ? 'La fila y la columna elegidas se cruzan en una sola celda: esa es la submatriz de orden 1.'
+            : 'Las ' + h + ' filas y las ' + h + ' columnas elegidas se cruzan en ' + (h * h) +
+              ' celdas: son las de la submatriz cuyo determinante estamos calculando.'
         });
 
         /* El menor complementario es un caso particular. */
@@ -784,20 +791,20 @@
           h1 += caja('Menor complementario', '\\alpha_{' + (falF + 1) + (falC + 1) + '} = ' +
             cap().detTex(Msub) + ' = ' + FT(alfa));
           h1 += bien('Coincide con el menor que acabas de calcular: ' + K(FT(val)) + '. El menor ' +
-            'complementario del tema anterior no es más que un menor de orden ' + h + ' elegido de una ' +
+            'complementario del apartado 2.5 no es más que un menor de orden ' + h + ' elegido de una ' +
             'forma muy concreta.');
         } else {
           h1 += parrafo('En una matriz cuadrada de orden ' + K('n') + ', si se toman <b>todas las filas ' +
             'menos una</b> y <b>todas las columnas menos una</b>, el menor de orden ' + K('n-1') +
             ' que sale es el <b>menor complementario</b> ' + K('\\alpha_{ij}') + ' del elemento ' +
-            K('a_{ij}') + ' que se ha dejado fuera. Ahí está la conexión con el apartado anterior: ' +
+            K('a_{ij}') + ' que se ha dejado fuera. Ahí está la conexión con el apartado 2.5: ' +
             'los menores complementarios son solo unos cuantos de los muchos menores que tiene la matriz.');
           if (A.f === A.c) {
             h1 += pista('Prueba con ' + K('h = ' + (A.f - 1)) + ' y deja fuera una sola fila y una sola ' +
               'columna: el applet reconocerá el menor complementario y te lo dirá.');
           } else {
             h1 += pista('Esta matriz es de ' + cap().dimTxt(A) + ', así que no es cuadrada y no tiene ' +
-              'menores complementarios en el sentido del apartado anterior; menores de orden ' + h +
+              'menores complementarios en el sentido del apartado 2.5; menores de orden ' + h +
               ', en cambio, tiene ' + cuantos + '.');
           }
         }
@@ -815,8 +822,8 @@
             return {
               celdas: [
                 String(q + 1),
-                'filas ' + m.filas1.join(', '),
-                'columnas ' + m.cols1.join(', '),
+                (h === 1 ? 'fila ' : 'filas ') + m.filas1.join(', '),
+                (h === 1 ? 'columna ' : 'columnas ') + m.cols1.join(', '),
                 K(FT(m.valor)),
                 m.nulo ? S.badge('nulo', 'no') : S.badge('no nulo', 'si') + (esEl ? ' · el elegido' : '')
               ],
@@ -859,7 +866,7 @@
         chips([
           { txt: 'Matriz 3×3', tip: 'el caso del determinante de orden 3', set: { m: 3, n: 3, A: '1 2 3\n4 5 6\n7 8 10', comprueba: true } },
           { txt: 'Matriz 3×4', tip: 'la matriz de un sistema de 3 ecuaciones', set: { m: 3, n: 4, A: ESC.tres4.replace(/; /g, '\n'), comprueba: true } },
-          { txt: 'Matriz 4×4', tip: '70 menores en total', set: { m: 4, n: 4, A: ESC.cuad4.replace(/; /g, '\n'), comprueba: true } },
+          { txt: 'Matriz 4×4', tip: '69 menores en total', set: { m: 4, n: 4, A: ESC.cuad4.replace(/; /g, '\n'), comprueba: true } },
           { txt: 'Matriz 4×5', tip: 'muchísimos menores', set: { m: 4, n: 5, A: ESC.cuatro5.replace(/; /g, '\n'), comprueba: true } },
           { txt: 'Matriz 5×5', tip: 'el recuento se dispara', set: { m: 5, n: 5, A: '1 0 0 0 0\n0 1 0 0 0\n0 0 1 0 0\n0 0 0 1 0\n0 0 0 0 1', comprueba: false } },
           { txt: 'Matriz 2×6', tip: 'pocas filas, muchas columnas', set: { m: 2, n: 6, A: '1 2 3 4 5 6\n2 4 6 8 10 12', comprueba: true } },
@@ -907,7 +914,16 @@
           sub: 'total: ' + total + ' ' + plural(total, 'menor', 'menores'),
           pie: ['El orden más alto posible es mín(' + m + ', ' + n + ') = ' + mx + '.'],
           label: 'Número de menores de cada orden',
-          cap: 'Los órdenes intermedios son los que más menores tienen: ahí es donde el recuento se dispara.'
+          cap: (function () {
+            var mv = 0, os = [];
+            serie.forEach(function (s) {
+              if (s.valor > mv) { mv = s.valor; os = [s.orden]; } else if (s.valor === mv) os.push(s.orden);
+            });
+            if (mx === 1) return 'Solo hay menores de orden 1: ' + total + ' en total.';
+            return (os.length === 1 ? 'El orden con más menores es el ' + os[0] + ' (' + mv + ').'
+              : 'Los órdenes con más menores son el ' + os.join(' y el ') + ' (' + mv + ' cada uno).') +
+              ' En matrices grandes, el recuento se dispara en los órdenes intermedios.';
+          })()
         });
 
         var Amx = null;
@@ -920,10 +936,11 @@
           }
           h1 += titulo('Comprobación sobre una matriz concreta');
           h1 += caja('Matriz de comprobación, de dimensión ' + cap().dimTxt(Amx), cap().matTex(Amx));
-          var tb2 = [];
+          var tb2 = [], totNul = 0;
           for (h = 1; h <= mx; h++) {
             var L = cap().menoresDeOrden(Amx, h);
             var nul = L.filter(function (x) { return x.nulo; }).length;
+            totNul += nul;
             tb2.push({
               celdas: [
                 String(h), String(comb(m, h) * comb(n, h)), String(L.length),
@@ -934,9 +951,12 @@
             });
           }
           h1 += S.tabla(['Orden h', 'Fórmula', 'Contados de verdad', 'No nulos', 'Nulos', '¿Cuadra?'], tb2);
-          h1 += bien('El recuento que da la fórmula y el número de menores que hay de verdad coinciden en ' +
-            'todos los órdenes. Fíjate además en cuántos de ellos <b>valen 0</b>: buscarlos a ciegas es ' +
-            'perder el tiempo.');
+          h1 += bien('El recuento que da la fórmula y el número de menores que hay de verdad coinciden en todos ' +
+            'los órdenes. ' + (totNul
+              ? 'Fíjate además en cuántos de ellos <b>valen 0</b>: buscar a ciegas uno no nulo puede hacer perder ' +
+                'mucho tiempo.'
+              : 'En esta matriz ningún menor vale 0; en otras valen 0 muchos, y buscar a ciegas uno no nulo puede ' +
+                'hacer perder mucho tiempo.'));
         }
 
         h1 += titulo('Por qué el método de los orlados evita calcularlos todos');

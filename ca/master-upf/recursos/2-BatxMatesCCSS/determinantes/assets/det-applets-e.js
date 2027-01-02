@@ -741,33 +741,40 @@
           'ordre del menor: <b>' + h + '</b>',
           'menors d\'ordre ' + h + ' que té la matriu: <b>' + cuantos + '</b>'
         ]);
-        h1 += parrafo('He pres les files <b>' + lista1(fil) + '</b> i les columnes <b>' + lista1(col) +
-          '</b>. Amb aquestes ' + h + ' ' + plural(h, 'fila', 'files') + ' i aquestes ' + h + ' ' + plural(h, 'columna', 'columnes') +
-          ' es forma una submatriu quadrada d\'ordre ' + h + ', i el seu determinant és el menor.');
+        h1 += parrafo(h === 1
+          ? 'He pres la fila <b>' + lista1(fil) + '</b> i la columna <b>' + lista1(col) + '</b>. Es creuen en una ' +
+            'sola cel·la, una submatriu d\'ordre 1, i el seu determinant (el mateix nombre) és el menor.'
+          : 'He pres les files <b>' + lista1(fil) + '</b> i les columnes <b>' + lista1(col) + '</b>. Amb aquestes ' + h +
+            ' files i aquestes ' + h + ' columnes es forma una submatriu quadrada d\'ordre ' + h +
+            ', i el seu determinant és el menor.');
         h1 += caja('Submatriu triada', cap().matTex(Msub));
         h1 += caja('Menor d\'ordre ' + h, cap().detTex(Msub) + ' = ' + FT(val));
         h1 += S.resultado(K(FT(val)), 'valor del menor d\'ordre ' + h);
 
         if (cero(val)) {
-          h1 += aviso('Aquest menor <b>val 0</b>. Un menor nul no serveix com a testimoni del rang: cal ' +
-            'provar un altre. Fixa\'t que dins de la submatriu hi ha línies iguals, proporcionals o ' +
-            'combinació de les altres, i per això el determinant s\'anul·la.');
+          h1 += aviso(h === 1
+            ? 'Aquest menor <b>val 0</b>: l\'element triat és un 0. Un menor nul no serveix com a testimoni del ' +
+              'rang: cal provar-ne un altre.'
+            : 'Aquest menor <b>val 0</b>. Un menor nul no serveix com a testimoni del rang: cal provar-ne un ' +
+              'altre. Fixa\'t que dins de la submatriu hi ha línies nul·les, iguals, proporcionals o combinació ' +
+              'de les altres, i per això el determinant s\'anul·la.');
         } else {
-          h1 += bien('Aquest menor és <b>diferent de zero</b>, així que el rang de la matriu és <b>almenys ' +
-            h + '</b>: ja hem trobat ' + h + ' ' + plural(h, 'fila', 'files') + ' i ' + h + ' ' +
-            plural(h, 'columna', 'columnes') + ' que es «sostenen» entre si.');
+          h1 += bien('Aquest menor és <b>diferent de zero</b>, així que el rang de la matriu és <b>almenys ' + h +
+            '</b>: ' + (h === 1 ? 'n\'hi ha prou que hi hagi un element diferent de zero.'
+              : 'ja hem trobat ' + h + ' files i ' + h + ' columnes que es «sostenen» entre si.'));
         }
 
         h1 += figMat(A, {
           titulo: 'El menor d\'ordre ' + h + ' dins de la matriu',
-          sub: 'files ' + lista1(fil) + '   ·   columnes ' + lista1(col) +
+          sub: (h === 1 ? 'fila ' : 'files ') + lista1(fil) + '   ·   ' + (h === 1 ? 'columna ' : 'columnes ') + lista1(col) +
             '   · valor del menor = ' + nTxt(val),
           filasSel: fil, colsSel: col,
           notas: A.a.map(function (_, i) { return fil.indexOf(i) >= 0 ? 'fila triada' : ''; }),
           pie: ['Només les cel·les que estan alhora en una fila triada i en una columna triada formen el menor.'],
           label: 'Menor d\'ordre ' + h + ' ressaltat dins de la matriu',
-          cap: 'Les ' + h + ' files i les ' + h + ' columnes triades es creuen en ' + (h * h) +
-            ' cel·les: són les de la submatriu que el seu determinant estem calculant.'
+          cap: h === 1 ? 'La fila i la columna triades es creuen en una sola cel·la: aquesta és la submatriu d\'ordre 1.'
+            : 'Les ' + h + ' files i les ' + h + ' columnes triades es creuen en ' + (h * h) +
+              ' cel·les: són les de la submatriu de la qual estem calculant el determinant.'
         });
 
         /* El menor complementario es un caso particular. */
@@ -784,20 +791,20 @@
           h1 += caja('Menor complementari', '\\alpha_{' + (falF + 1) + (falC + 1) + '} = ' +
             cap().detTex(Msub) + ' = ' + FT(alfa));
           h1 += bien('Coincideix amb el menor que acabes de calcular: ' + K(FT(val)) + '. El menor ' +
-            'complementari del tema anterior no és més que un menor d\'ordre ' + h + ' triat d\'una ' +
+            'complementari de l\'apartat 2.5 no és més que un menor d\'ordre ' + h + ' triat d\'una ' +
             'forma molt concreta.');
         } else {
           h1 += parrafo('En una matriu quadrada d\'ordre ' + K('n') + ', si es prenen <b>totes les files ' +
             'menys una</b> i <b>totes les columnes menys una</b>, el menor d\'ordre ' + K('n-1') +
-            ' que surti és el <b>menor complementari</b> ' + K('\\alpha_{ij}') + ' de l\'element ' +
-            K('a_{ij}') + ' que s\'ha deixat fora. Aquí hi ha la connexió amb l\'apartat anterior: ' +
+            ' que surt és el <b>menor complementari</b> ' + K('\\alpha_{ij}') + ' de l\'element ' +
+            K('a_{ij}') + ' que s\'ha deixat fora. Aquí hi ha la connexió amb l\'apartat 2.5: ' +
             'els menors complementaris són només uns quants dels molts menors que té la matriu.');
           if (A.f === A.c) {
-            h1 += pista('Prova amb ' + K('h = ' + (A.f - 1)) + ' i deixa fos una sola fila i una sola ' +
+            h1 += pista('Prova amb ' + K('h = ' + (A.f - 1)) + ' i deixa fora una sola fila i una sola ' +
               'columna: l\'applet reconeixerà el menor complementari i te\'l dirà.');
           } else {
             h1 += pista('Aquesta matriu és de ' + cap().dimTxt(A) + ', així que no és quadrada i no té ' +
-              'menors complementaris en el sentit de l\'apartat anterior; menors d\'ordre ' + h +
+              'menors complementaris en el sentit de l\'apartat 2.5; menors d\'ordre ' + h +
               ', en canvi, té ' + cuantos + '.');
           }
         }
@@ -815,8 +822,8 @@
             return {
               celdas: [
                 String(q + 1),
-                'files ' + m.filas1.join(', '),
-                'columnes ' + m.cols1.join(', '),
+                (h === 1 ? 'fila ' : 'files ') + m.filas1.join(', '),
+                (h === 1 ? 'columna ' : 'columnes ') + m.cols1.join(', '),
                 K(FT(m.valor)),
                 m.nulo ? S.badge('nul', 'no') : S.badge('no nul', 'si') + (esEl ? ' · el triat' : '')
               ],
@@ -859,7 +866,7 @@
         chips([
           { txt: 'Matriu 3×3', tip: 'el cas del determinant d\'ordre 3', set: { m: 3, n: 3, A: '1 2 3\n4 5 6\n7 8 10', comprueba: true } },
           { txt: 'Matriu 3×4', tip: 'la matriu d\'un sistema de 3 equacions', set: { m: 3, n: 4, A: ESC.tres4.replace(/; /g, '\n'), comprueba: true } },
-          { txt: 'Matriu 4×4', tip: '70 menors en total', set: { m: 4, n: 4, A: ESC.cuad4.replace(/; /g, '\n'), comprueba: true } },
+          { txt: 'Matriu 4×4', tip: '69 menors en total', set: { m: 4, n: 4, A: ESC.cuad4.replace(/; /g, '\n'), comprueba: true } },
           { txt: 'Matriu 4×5', tip: 'moltíssims menors', set: { m: 4, n: 5, A: ESC.cuatro5.replace(/; /g, '\n'), comprueba: true } },
           { txt: 'Matriu 5×5', tip: 'el recompte es dispara', set: { m: 5, n: 5, A: '1 0 0 0 0\n0 1 0 0 0\n0 0 1 0 0\n0 0 0 1 0\n0 0 0 0 1', comprueba: false } },
           { txt: 'Matriu 2×6', tip: 'poques files, moltes columnes', set: { m: 2, n: 6, A: '1 2 3 4 5 6\n2 4 6 8 10 12', comprueba: true } },
@@ -907,7 +914,16 @@
           sub: 'total: ' + total + ' ' + plural(total, 'menor', 'menors'),
           pie: ['L\'ordre més alt possible és mín(' + m + ', ' + n + ') = ' + mx + '.'],
           label: 'Nombre de menors de cada ordre',
-          cap: 'Els ordres intermedis són els que més menors tenen: aquí és on el recompte es dispara.'
+          cap: (function () {
+            var mv = 0, os = [];
+            serie.forEach(function (s) {
+              if (s.valor > mv) { mv = s.valor; os = [s.orden]; } else if (s.valor === mv) os.push(s.orden);
+            });
+            if (mx === 1) return 'Només hi ha menors d\'ordre 1: ' + total + ' en total.';
+            return (os.length === 1 ? 'L\'ordre amb més menors és el ' + os[0] + ' (' + mv + ').'
+              : 'Els ordres amb més menors són el ' + os.join(' i el ') + ' (' + mv + ' cadascun).') +
+              ' En matrius grans, el recompte es dispara en els ordres intermedis.';
+          })()
         });
 
         var Amx = null;
@@ -920,10 +936,11 @@
           }
           h1 += titulo('Comprovació sobre una matriu concreta');
           h1 += caja('Matriu de comprovació, de dimensió ' + cap().dimTxt(Amx), cap().matTex(Amx));
-          var tb2 = [];
+          var tb2 = [], totNul = 0;
           for (h = 1; h <= mx; h++) {
             var L = cap().menoresDeOrden(Amx, h);
             var nul = L.filter(function (x) { return x.nulo; }).length;
+            totNul += nul;
             tb2.push({
               celdas: [
                 String(h), String(comb(m, h) * comb(n, h)), String(L.length),
@@ -935,8 +952,11 @@
           }
           h1 += S.tabla(['Ordre h', 'Fórmula', 'Comptats de veritat', 'No nuls', 'Nuls', 'Quadra?'], tb2);
           h1 += bien('El recompte que dona la fórmula i el nombre de menors que hi ha de veritat coincideixen en ' +
-            'tots els ordres. Fixa\'t a més en quants d\'ells <b>valen 0</b>: cercar-los a cegues és ' +
-            'perdre el temps.');
+            'tots els ordres. ' + (totNul
+              ? 'Fixa\'t a més en quants d\'ells <b>valen 0</b>: buscar-ne a cegues un de no nul pot fer perdre molt ' +
+                'de temps.'
+              : 'En aquesta matriu cap menor val 0; en d\'altres en valen 0 molts, i buscar-ne a cegues un de no ' +
+                'nul pot fer perdre molt de temps.'));
         }
 
         h1 += titulo('Per què el mètode dels orlats evita calcular-los tots');
