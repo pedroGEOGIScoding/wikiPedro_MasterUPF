@@ -331,7 +331,7 @@
     var total = sp.menos(sn);
     var tex = '\\begin{aligned}\\det(A) &= ' +
       pos.map(function (t) { return prodTex(t.factores); }).join(' + ') +
-      ' - \\left(' + neg.map(function (t) { return prodTex(t.factores); }).join(' + ') + '\\right) \\\\' +
+      ' \\\\ &\\quad - \\left(' + neg.map(function (t) { return prodTex(t.factores); }).join(' + ') + '\\right) \\\\' +
       '&= \\left(' + pos.map(function (t) { return fTex(t.valor); }).join(' + ') + '\\right) - ' +
       '\\left(' + neg.map(function (t) { return fTex(t.valor); }).join(' + ') + '\\right) \\\\' +
       '&= ' + fTex(sp) + ' - \\left(' + fTex(sn) + '\\right) = ' + fTex(total) +
@@ -1051,7 +1051,7 @@
     });
     var inv = S.matEscalar(adjT, F1().entre(d));
     pasos.push({
-      descripcion: 'We divide by the determinant, i.e. multiply by 1/' + numTxt(d) +
+      descripcion: 'We divide by the determinant, i.e. multiply by 1/' + (/^\d+$/.test(numTxt(d)) ? numTxt(d) : '(' + numTxt(d) + ')') +
         ', and we have the inverse.',
       tex: 'A^{-1} = \\frac{1}{' + fTex(d) + '}\\cdot' + S.matTex(adjT) + ' = ' + S.matTex(inv)
     });

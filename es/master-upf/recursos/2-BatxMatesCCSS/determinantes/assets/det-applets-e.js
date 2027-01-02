@@ -698,8 +698,8 @@
           value: '1 2 3 4\n2 4 6 8\n1 0 1 0', ancho: '17rem'
         },
         { id: 'h', label: 'Orden h del menor', type: 'number', min: 1, max: 5, value: 2, ancho: '9rem' },
-        { id: 'filas', label: 'Filas que tomo (desde 1)', type: 'text', value: '1 3', ancho: '10rem' },
-        { id: 'cols', label: 'Columnas que tomo (desde 1)', type: 'text', value: '1 2', ancho: '10rem' },
+        { id: 'filas', label: 'Filas que tomo', type: 'text', value: '1 3', ancho: '10rem' },
+        { id: 'cols', label: 'Columnas que tomo', type: 'text', value: '1 2', ancho: '10rem' },
         { id: 'todos', label: 'Ver la lista de todos los menores de ese orden', type: 'check', value: false },
         chips([
           {
@@ -839,7 +839,7 @@
               clase: m.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          h1 += S.tabla(['Nº', 'Filas (desde 1)', 'Columnas (desde 1)', 'Valor del menor', '¿Nulo?'], tbl);
+          h1 += S.tabla(['Nº', 'Filas', 'Columnas', 'Valor del menor', '¿Nulo?'], tbl);
           var noNulos = L.filter(function (m) { return !m.nulo; }).length;
           h1 += parrafo('De los ' + L.length + ', hay <b>' + noNulos + '</b> distintos de cero. Para el ' +
             'rango basta con encontrar <b>uno</b>: no hace falta calcularlos todos, y de eso se ocupa el ' +
@@ -1054,7 +1054,7 @@
               clase: mm.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          cuerpo += S.tabla(['Nº', 'Filas y columnas elegidas (desde 1)', 'Menor y su valor', 'Resultado'], tb);
+          cuerpo += S.tabla(['Nº', 'Filas y columnas elegidas', 'Menor y su valor', 'Resultado'], tb);
           var ocultos = niv.probados - niv.muestra.length;
           if (ocultos > 0) cuerpo += '<p class="detc-txt">Para no alargar la tabla, ' +
             (ocultos === 1 ? 'no se muestra 1 menor, que vale 0.' : 'no se muestran ' + ocultos + ' menores; todos valen 0.') + '</p>';

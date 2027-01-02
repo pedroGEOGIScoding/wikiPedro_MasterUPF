@@ -542,7 +542,7 @@
       var listaP = S.sumandosTex(vp.map(fTex));
       var listaN = S.sumandosTex(vn.map(fTex));
       tex = '\\begin{aligned}' +
-        '\\det(A) &= ' + sp + ' - \\left(' + sn + '\\right) \\\\' +
+        '\\det(A) &= ' + sp + ' \\\\ &\\quad - \\left(' + sn + '\\right) \\\\' +
         '&= \\left(' + listaP + '\\right) - \\left(' + listaN + '\\right) \\\\' +
         '&= ' + fTex(sumaP) + ' - ' + S.parNegTex(fTex(sumaN)) + ' = ' + fTex(v) +
         '\\end{aligned}';

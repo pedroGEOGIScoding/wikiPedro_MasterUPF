@@ -698,8 +698,8 @@
           value: '1 2 3 4\n2 4 6 8\n1 0 1 0', ancho: '17rem'
         },
         { id: 'h', label: 'Ordre h del menor', type: 'number', min: 1, max: 5, value: 2, ancho: '9rem' },
-        { id: 'filas', label: 'Files que prenc (des d\'1)', type: 'text', value: '1 3', ancho: '10rem' },
-        { id: 'cols', label: 'Columnes que prenc (des d\'1)', type: 'text', value: '1 2', ancho: '10rem' },
+        { id: 'filas', label: 'Files que prenc', type: 'text', value: '1 3', ancho: '10rem' },
+        { id: 'cols', label: 'Columnes que prenc', type: 'text', value: '1 2', ancho: '10rem' },
         { id: 'todos', label: 'Mostra la llista de tots els menors d\'aquest ordre', type: 'check', value: false },
         chips([
           {
@@ -839,7 +839,7 @@
               clase: m.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          h1 += S.tabla(['Nº', 'Files (des d\'1)', 'Columnes (des d\'1)', 'Valor del menor', 'Nul?'], tbl);
+          h1 += S.tabla(['Nº', 'Files', 'Columnes', 'Valor del menor', 'Nul?'], tbl);
           var noNulos = L.filter(function (m) { return !m.nulo; }).length;
           h1 += parrafo('Dels ' + L.length + ', hi ha <b>' + noNulos + '</b> diferents de zero. Per al ' +
             'rang n\'hi ha prou amb trobar <b>un</b>: no cal calcular-los tots, i d\'això s\'ocupa el ' +
@@ -1054,7 +1054,7 @@
               clase: mm.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          cuerpo += S.tabla(['Nº', 'Files i columnes triades (des d\'1)', 'Menor i valor', 'Resultat'], tb);
+          cuerpo += S.tabla(['Nº', 'Files i columnes triades', 'Menor i valor', 'Resultat'], tb);
           var ocultos = niv.probados - niv.muestra.length;
           if (ocultos > 0) cuerpo += '<p class="detc-txt">Per no allargar la taula, ' +
             (ocultos === 1 ? 'no es mostra 1 menor, que val 0.' : 'no es mostren ' + ocultos + ' menors; tots valen 0.') + '</p>';

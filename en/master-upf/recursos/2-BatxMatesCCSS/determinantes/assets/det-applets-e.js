@@ -698,8 +698,8 @@
           value: '1 2 3 4\n2 4 6 8\n1 0 1 0', ancho: '17rem'
         },
         { id: 'h', label: 'Order h of the minor', type: 'number', min: 1, max: 5, value: 2, ancho: '9rem' },
-        { id: 'filas', label: 'Rows I take (from 1)', type: 'text', value: '1 3', ancho: '10rem' },
-        { id: 'cols', label: 'Columns I take (from 1)', type: 'text', value: '1 2', ancho: '10rem' },
+        { id: 'filas', label: 'Rows I take', type: 'text', value: '1 3', ancho: '10rem' },
+        { id: 'cols', label: 'Columns I take', type: 'text', value: '1 2', ancho: '10rem' },
         { id: 'todos', label: 'See the list of all the minors of that order', type: 'check', value: false },
         chips([
           {
@@ -839,7 +839,7 @@
               clase: m.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          h1 += S.tabla(['No.', 'Rows (from 1)', 'Columns (from 1)', 'Value of the minor', 'Zero?'], tbl);
+          h1 += S.tabla(['No.', 'Rows', 'Columns', 'Value of the minor', 'Zero?'], tbl);
           var noNulos = L.filter(function (m) { return !m.nulo; }).length;
           h1 += parrafo('Of the ' + L.length + ', there are <b>' + noNulos + '</b> that are non-zero. For the ' +
             'rank it is enough to find <b>one</b>: you don\'t need to calculate them all, and that is what the ' +
@@ -1054,7 +1054,7 @@
               clase: mm.nulo ? 'detc-ko' : 'detc-ok'
             };
           });
-          cuerpo += S.tabla(['No.', 'Selected rows and columns (from 1)', 'Minor and its value', 'Result'], tb);
+          cuerpo += S.tabla(['No.', 'Selected rows and columns', 'Minor and its value', 'Result'], tb);
           var ocultos = niv.probados - niv.muestra.length;
           if (ocultos > 0) cuerpo += '<p class="detc-txt">To keep the table short, ' +
             (ocultos === 1 ? '1 minor is not shown; it is 0.' : ocultos + ' minors are not shown; they are all 0.') + '</p>';
