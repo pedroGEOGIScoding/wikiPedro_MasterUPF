@@ -643,7 +643,14 @@
       var idx = -1, q;
       for (q = 0; q < L.length; q++) if (!L[q].nulo) { idx = q; break; }
       var muestra = L.slice(0, Math.min(tope, idx >= 0 ? idx + 1 : L.length));
+      var num = muestra.map(function (_, k) { return k + 1; });
+      /* el menor no nulo debe verse aunque caiga más allá del tope */
+      if (idx >= muestra.length) {
+        muestra = L.slice(0, tope - 1).concat([L[idx]]);
+        num = num.slice(0, tope - 1).concat([idx + 1]);
+      }
       niveles.push({
+        num: num,
         orden: h, total: L.length, muestra: muestra,
         probados: idx >= 0 ? idx + 1 : L.length,
         hallado: idx >= 0 ? L[idx] : null
@@ -1027,47 +1034,18 @@
 
         h1 += titulo('La cerca, ordre per ordre, de major a menor');
         D.niveles.forEach(function (niv, q) {
-          var cuerpo = '<p>Ordre <b>' + niv.orden + '</b>: aquesta matriu té <b>' + niv.total + '</b> ' +
-            plural(niv.total, 'menor', 'menors') + ' d\'aquest ordre.</p>';
-          var tb = niv.muestra.map(function (mm, i) {
-            return {
-              celdas: [
-                String(i + 1),
-                'files ' + mm.filas1.join(', ') + ' · columnes ' + mm.cols1.join(', '),
-                KD(cap().detTex(mm.mat) + ' = ' + FT(mm.valor)),
-                mm.nulo ? S.badge('val 0', 'no') : S.badge('diferent de 0', 'si')
-              ],
-              clase: mm.nulo ? 'detc-ko' : 'detc-ok'
-            };
-          });
-          cuerpo += S.tabla(['Nº', 'Files i columnes triades (des d\'1)', 'Menor i valor', 'Resultat'], tb);
-          if (niv.muestra.length < (niv.hallado ? niv.probados : niv.total)) {
-            cuerpo += '<p class="detc-txt">(es mostren els ' + niv.muestra.length + ' primers dels ' +
-              niv.total + ')</p>';
-          }
-          if (niv.hallado) {
-            cuerpo += '<p class="detc-bien"><b>Trobat!</b> El menor de les files ' +
-              niv.hallado.filas1.join(', ') + ' i les columnes ' + niv.hallado.cols1.join(', ') + ' val ' +
-              K(FT(niv.hallado.valor)) + ' ≠ 0. Com que és d\'ordre ' + niv.orden + ' i no hi ha cap no nul ' +
-              'd\'ordre major, <b>aquí s\'atura la cerca</b>: el rang és ' + niv.orden + '.</p>';
-          } else {
-            cuerpo += '<p class="detc-aviso"><b>Tots</b> els ' + niv.total + ' ' +
-              plural(niv.total, 'menor', 'menors') + ' d\'ordre ' + niv.orden + ' ' +
-              plural(niv.total, 'val', 'valen') + ' 0, així que el rang <b>no arriba a ' + niv.orden +
-              '</b> i cal baixar a l\'ordre ' + (niv.orden - 1) + '.</p>';
-          }
-          return cuerpo;
-        });
-        D.niveles.forEach(function (niv, q) {
+          var uno = niv.orden === 1;
           var cuerpo = '<p>Ordre <b>' + niv.orden + '</b>: hi ha <b>' + niv.total + '</b> ' +
             plural(niv.total, 'menor', 'menors') + ' d\'aquest ordre' +
-            (niv.hallado ? ', i hem hagut de provar ' + niv.probados + ' fins a donar amb un no nul.'
-              : ', i els hem comprovat tots.') + '</p>';
+            (niv.hallado
+              ? (niv.total === 1 ? ', i no és nul.' : niv.probados === 1 ? ', i el primer que provem ja és diferent de zero.'
+                : ', i hem hagut de provar-ne ' + niv.probados + ' fins a trobar-ne un de no nul.')
+              : (niv.total === 1 ? ', i l\'hem comprovat.' : ', i els hem comprovat tots.')) + '</p>';
           var tb = niv.muestra.map(function (mm, i) {
             return {
               celdas: [
-                String(i + 1),
-                'files ' + mm.filas1.join(', ') + ' · columnes ' + mm.cols1.join(', '),
+                String(niv.num[i]),
+                (uno ? 'fila ' : 'files ') + mm.filas1.join(', ') + (uno ? ' · columna ' : ' · columnes ') + mm.cols1.join(', '),
                 K(cap().detTex(mm.mat) + ' = ' + FT(mm.valor)),
                 mm.nulo ? S.badge('val 0', 'no') : S.badge('diferent de 0', 'si')
               ],
@@ -1075,13 +1053,16 @@
             };
           });
           cuerpo += S.tabla(['Nº', 'Files i columnes triades (des d\'1)', 'Menor i valor', 'Resultat'], tb);
+          var ocultos = niv.probados - niv.muestra.length;
+          if (ocultos > 0) cuerpo += '<p class="detc-txt">Per no allargar la taula, ' +
+            (ocultos === 1 ? 'no es mostra 1 menor, que val 0.' : 'no es mostren ' + ocultos + ' menors; tots valen 0.') + '</p>';
           if (niv.hallado) {
-            cuerpo += '<p class="detc-bien"><b>Aquí s\'atura.</b> El menor de les files ' +
-              niv.hallado.filas1.join(', ') + ' i les columnes ' + niv.hallado.cols1.join(', ') +
+            cuerpo += '<p class="detc-bien"><b>Aquí s\'atura.</b> El menor de ' + (uno ? 'la fila ' : 'les files ') +
+              niv.hallado.filas1.join(', ') + (uno ? ' i la columna ' : ' i les columnes ') + niv.hallado.cols1.join(', ') +
               ' val ' + K(FT(niv.hallado.valor)) + ' i és diferent de zero: hi ha un menor no nul d\'ordre ' +
               niv.orden + ' i cap d\'ordre major, per tant el rang és <b>' + niv.orden + '</b>.</p>';
           } else {
-            cuerpo += '<p class="detc-aviso">Tots valen 0: el rang <b>no arriba a ' + niv.orden +
+            cuerpo += '<p class="detc-aviso">' + (niv.total === 1 ? 'Val 0' : 'Tots valen 0') + ': el rang <b>no arriba a ' + niv.orden +
               '</b>. Baixem un ordre i tornem a provar.</p>';
           }
           h1 += S.paso(q === 0 ? 'ordre ' + niv.orden : String(niv.orden), cuerpo,
@@ -1095,7 +1076,7 @@
           h1 += S.resultado(K('\\operatorname{rg}(A) = 0'), 'matriu nul·la');
         } else {
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'ordre del major menor no nul');
-          h1 += caja('Menor testimoni (files ' + D.testigo.filas1.join(', ') + ', columnes ' +
+          h1 += caja('Menor testimoni (' + (rg === 1 ? 'fila ' : 'files ') + D.testigo.filas1.join(', ') + (rg === 1 ? ', columna ' : ', columnes ') +
             D.testigo.cols1.join(', ') + ')',
             cap().detTex(D.testigo.mat) + ' = ' + FT(D.testigo.valor) + ' \\ne 0');
           h1 += figMat(A, {
@@ -1200,7 +1181,7 @@
           { txt: 'Matriu nul·la', tip: 'rang 0 pels dos camins', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Quadrada 4×4 singular', tip: 'determinant 0: el rang no és 4', set: { A: ESC.cuad4.replace(/; /g, '\n'), pasos: false } },
           { txt: 'Matriu 4×5', tip: 'dimensions diferents', set: { A: ESC.cuatro5.replace(/; /g, '\n'), pasos: false } },
-          { txt: 'Amb fraccions', tip: 'els pivots surten fraccionaris', set: { A: ESC.frac.replace(/; /g, '\n'), pasos: true } }
+          { txt: 'Amb fraccions', tip: 'aritmètica exacta, sense decimals', set: { A: ESC.frac.replace(/; /g, '\n'), pasos: true } }
         ])
       ],
       safe(function (v) {
@@ -1274,11 +1255,11 @@
               '   · menors: menor no nul d\'ordre ' + RM.rango,
             filasSel: RM.menorTestigo.filas, colsSel: RM.menorTestigo.cols,
             notas: A.a.map(function (_, i) {
-              return G.filasNulas.indexOf(i) >= 0 ? 's\'anul·la en esglaonar' : 'sobreviu en esglaonar';
+              return G.filasNulas.some(function (k) { return G.orden[k] === i; }) ? 's\'anul·la en esglaonar' : 'sobreviu en esglaonar';
             }),
             pie: ['Els dos mètodes coincideixen: rg(A) = ' + G.rango],
             label: 'Menor testimoni del rang i files que sobreviuen a l\'esglaonar',
-            cap: 'Les files que no s\'anul·len en esglaonar són tantes com l\'ordre del menor testimoni.'
+            cap: 'Les files que no s\'anul·len en esglaonar són tantes com l\'ordre del menor testimoni. Quina s\'anul·la depèn de les operacions (també dels intercanvis); el que no canvia és quantes en queden.'
           });
         }
 

@@ -134,7 +134,7 @@ Sea $r$ el número máximo de filas linealmente independientes de $A$ y sea $s$ 
 
 **Primero, $s \le r$.** Si existe un menor de orden $s$ no nulo, formado con ciertas $s$ filas de $A$, esas $s$ filas son linealmente independientes: si una de ellas fuera combinación lineal de las otras, esa relación se heredaría en la submatriz y el determinante sería cero, contra lo supuesto. Luego $A$ tiene al menos $s$ filas independientes, es decir, $r \ge s$.
 
-**Segundo, $r \le s$.** Si $A$ tiene $r$ filas linealmente independientes, quedémonos con la submatriz $R$ de $r\times n$ formada solo por ellas. Sus $r$ filas son independientes, así que $\operatorname{rg}(R) = r$ como número de filas independientes; y como el rango por filas coincide con el rango por columnas, $R$ tiene también $r$ columnas independientes. Eligiendo esas $r$ columnas se obtiene una submatriz cuadrada de orden $r$ cuyas filas son independientes, y una matriz cuadrada con todas sus filas independientes tiene determinante distinto de cero. Ese determinante es un menor de orden $r$ de $A$ no nulo, luego $s \ge r$.
+**Segundo, $r \le s$.** Si $A$ tiene $r$ filas linealmente independientes, quedémonos con la submatriz $R$ de $r\times n$ formada solo por ellas. Sus $r$ filas son independientes, así que $\operatorname{rg}(R) = r$ como número de filas independientes; y como el rango por filas coincide con el rango por columnas, $R$ tiene también $r$ columnas independientes. Eligiendo esas $r$ columnas se obtiene una submatriz cuadrada de orden $r$ cuyas **columnas** son independientes (son las que hemos elegido), y una matriz cuadrada con todas sus columnas independientes tiene determinante distinto de cero. Ese determinante es un menor de orden $r$ de $A$ no nulo, luego $s \ge r$.
 
 De las dos desigualdades se sigue $r = s$: **el orden del mayor menor no nulo es el número de líneas independientes**. Las dos definiciones nombran el mismo número, y en adelante usaremos la que resulte más cómoda.
 :::
@@ -160,7 +160,7 @@ $$
 
 **Rango de la identidad.** $\operatorname{rg}(I_n) = n$, porque $|I_n| = 1 \neq 0$ es un menor de orden $n$ no nulo.
 
-**Matriz escalonada.** Si $A$ es escalonada con $k$ filas no nulas, tomando las $k$ filas no nulas y las $k$ columnas de los pivotes se obtiene una submatriz triangular con todos los elementos de la diagonal distintos de cero; su determinante es el producto de esa diagonal y no se anula. Luego $\operatorname{rg}(A) = k$.
+**Matriz escalonada.** Si $A$ es escalonada con $k$ filas no nulas, tomando las $k$ filas no nulas y las $k$ columnas de los pivotes se obtiene una submatriz triangular con todos los elementos de la diagonal distintos de cero; su determinante es el producto de esa diagonal y no se anula. Además, cualquier menor de orden $k+1$ usa al menos una fila de ceros, así que vale $0$. Luego $\operatorname{rg}(A) = k$.
 :::
 
 ### Applet · Rango como orden del mayor menor no nulo {.unnumbered}
@@ -236,7 +236,7 @@ Y al revés: si en un problema te sale que una matriz $3\times 3$ tiene rango $4
 
 ## Comparación con el método de Gauss
 
-Las dos técnicas dan el mismo número, pero no cuestan lo mismo. Conviene tenerlas las dos disponibles y saber cuándo tira una y cuándo la otra.
+Las dos técnicas dan el mismo número, pero no cuestan lo mismo. Conviene tener las dos a mano y saber cuándo usar una y cuándo la otra.
 
 ### Ejemplo resuelto 4: la misma matriz por los dos caminos
 
@@ -302,7 +302,7 @@ Escribe una matriz y compara en paralelo las dos vías: a la izquierda el escalo
 - ya conoces alguna dependencia entre líneas, porque entonces muchos menores se anulan sin necesidad de calcularlos.
 - te piden a la vez el rango y la inversa: el determinante que calculas para el rango es el que necesitas para la inversa.
 
-**Y una advertencia de método mixto.** Nada impide combinar los dos: se puede simplificar la matriz con transformaciones elementales —que no alteran el rango— y aplicar después el estudio por menores a la matriz simplificada. Es a menudo lo más rápido. Lo único que no se puede hacer es simplificar con transformaciones que sí cambian el rango.
+**Y una advertencia de método mixto.** Nada impide combinar los dos: se puede simplificar la matriz con transformaciones elementales —que no alteran el rango— y aplicar después el estudio por menores a la matriz simplificada. Es a menudo lo más rápido. Lo único que no se puede hacer es usar operaciones que sí pueden cambiar el rango, como multiplicar una fila por $0$ (o por una expresión con parámetro que pueda valer $0$).
 :::
 
 ::: {.callout-important}
@@ -310,8 +310,8 @@ Escribe una matriz y compara en paralelo las dos vías: a la izquierda el escalo
 
 Que los dos métodos coincidan puede parecer sorprendente, pero se sigue de las propiedades de los determinantes que ya conoces:
 
-- $F_i \leftrightarrow F_j$ cambia el signo de los menores afectados, y un número no nulo sigue siendo no nulo al cambiar de signo. El rango no se ve.
-- $F_i \to k F_i$ con $k\neq 0$ multiplica esos menores por $k$, y un número no nulo multiplicado por $k \neq 0$ sigue siendo no nulo.
+- $F_i \leftrightarrow F_j$ solo reordena las filas: cada menor de la nueva matriz es un menor de la antigua, como mucho cambiado de signo. Los menores no nulos siguen siendo no nulos, así que el rango no cambia.
+- $F_i \to k F_i$ con $k\neq 0$ multiplica por $k$ los menores que contienen la fila $i$ (los demás no cambian), y un número no nulo multiplicado por $k \neq 0$ sigue siendo no nulo.
 - $F_i \to F_i + k F_j$ **no altera** el valor de los menores que contienen las dos filas $i$ y $j$ (tampoco el de los que no contienen la fila $i$). Los que contienen la fila $i$ pero no la $j$ sí pueden cambiar.
 
 Así, un menor concreto que era nulo puede dejar de serlo: en $I_2$, con $F_1 \to F_1 + F_2$, el elemento $a_{12}$ pasa de $0$ a $1$. Lo que no cambia es el **orden del mayor menor no nulo**, porque las filas nuevas son combinaciones de las antiguas y viceversa, así que el número de filas independientes es el mismo. Por eso, al llegar a la forma escalonada, el rango se lee contando las filas no nulas.
@@ -365,7 +365,7 @@ Si te apoyas en una relación como $F_3 = F_1 + F_2$ para descartar de golpe var
 - $\operatorname{rg}(A) = 0$ solo para la matriz nula; $\operatorname{rg}(I_n) = n$.
 - $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$, porque los menores de la traspuesta son los traspuestos de los menores y trasponer no cambia un determinante.
 - Si $A$ es cuadrada de orden $n$: $\;|A|\neq 0 \Longleftrightarrow \operatorname{rg}(A) = n$. Entonces $A$ es **regular**; si $|A| = 0$ es **singular**.
-- Las transformaciones elementales **no cambian el rango**, porque no convierten menores nulos en no nulos ni al contrario.
+- Las transformaciones elementales **no cambian el rango**: aunque algún menor concreto pueda pasar de nulo a no nulo, las filas nuevas son combinaciones de las antiguas (y al revés), así que el número de filas independientes es el mismo.
 - **Gauss** es preferible con matrices numéricas; **los menores** son imprescindibles con parámetros y con matrices cuadradas de las que también se quiere la inversa.
 - El rango es la herramienta con la que se discute el número de soluciones de un sistema lineal.
 

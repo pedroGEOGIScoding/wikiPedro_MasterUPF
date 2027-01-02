@@ -397,6 +397,7 @@
     var ncols = A.c - aug;
     var pasos = [{ M: A.copia(), op: '', desc: 'Matriu de partida.' }];
     var piv = [], r = 0, j, i, k;
+    var orden = A.a.map(function (_, q) { return q; });   /* fila original en cada posición */
     for (j = 0; j < ncols && r < A.f; j++) {
       k = -1;
       for (i = r; i < A.f; i++) if (!cero(A.a[i][j])) { k = i; break; }
@@ -406,11 +407,13 @@
       }
       if (k < 0) continue;
       if (k !== r) {
+        var eraCero = cero(A.a[r][j]);
         var tmp = A.a[r]; A.a[r] = A.a[k]; A.a[k] = tmp;
+        tmp = orden[r]; orden[r] = orden[k]; orden[k] = tmp;
         pasos.push({
           M: A.copia(),
           op: 'F_{' + (r + 1) + '} \\leftrightarrow F_{' + (k + 1) + '}',
-          desc: 'Intercanviem les files ' + (r + 1) + ' i ' + (k + 1) + ' per a tenir un pivot no nul.'
+          desc: 'Intercanviem les files ' + (r + 1) + ' i ' + (k + 1) + (eraCero ? ' per a tenir un pivot no nul.' : ' per a treballar amb un pivot enter.')
         });
       }
       for (i = r + 1; i < A.f; i++) {
@@ -460,7 +463,7 @@
       }
     }
     return {
-      pasos: pasos, fin: A, escalonada: A, pivotes: piv, rango: piv.length,
+      pasos: pasos, fin: A, escalonada: A, pivotes: piv, rango: piv.length, orden: orden,
       filaIncompatible: incompat, aug: aug, jordan: jordan
     };
   }
@@ -2041,10 +2044,10 @@
       if (todo) nulas.push(i);
     }
     return {
-      pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango,
+      pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango, orden: G.orden,
       filasNulas: nulas,
       cota: Math.min(A.f, A.c),
-      resumen: 'En esglaonar queden ' + G.rango + (G.rango === 1 ? ' fila no nul·la' : ' files no nul·les') +
+      resumen: 'En esglaonar ' + (G.rango === 1 ? 'queda ' : 'queden ') + G.rango + (G.rango === 1 ? ' fila no nul·la' : ' files no nul·les') +
         ' i ' + nulas.length +
         (nulas.length === 1 ? ' fila nul·la' : ' files nul·les') +
         ', per tant $\\operatorname{rg}(A) = ' + G.rango + '$.'

@@ -1229,7 +1229,7 @@
           var nulas = filasNulas(G.fin);
           h += titulo('Automatic row reduction');
           h += parrafo('In each step an element below a pivot is made zero with the operation ' +
-            K('F_i \\to F_i - kF_j') + ', or two rows are swapped when the pivot turns out to be zero. None of these ' +
+            K('F_i \\to F_i - kF_j') + ', or two rows are swapped when the pivot turns out to be zero (or to use an integer pivot). None of these ' +
             'operations changes the rank.');
           h += pasosGauss(G, 0);
           h += caja('Row echelon form, with the pivots marked',

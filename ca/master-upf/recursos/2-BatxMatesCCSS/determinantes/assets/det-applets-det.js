@@ -981,9 +981,10 @@
         pasos.push({
           tipo: 'todosNulos', orden: rango + 1, menor: null, valor: F0(),
           probados: cand.length, orladosNulos: cand,
-          descripcion: 'Tots els menors orlats del menor d\'ordre ' + rango + ' que hem ' +
-            'trobat (' + cand.length + ' en total) valen 0. Pel mètode dels orlats, això ' +
-            'n\'hi ha prou per a assegurar que no hi ha cap menor d\'ordre ' + (rango + 1) +
+          descripcion: (cand.length === 1
+              ? 'L\'únic menor orlat del menor d\'ordre ' + rango + ' que hem trobat val 0. '
+              : 'Tots els menors orlats del menor d\'ordre ' + rango + ' que hem trobat (' + cand.length + ' en total) valen 0. ') +
+            'Pel mètode dels orlats, amb això n\'hi ha prou per a assegurar que no hi ha cap menor d\'ordre ' + (rango + 1) +
             ' diferent de zero: el rang és ' + rango + '.',
           tex: '\\operatorname{rg}(A) = ' + rango
         });

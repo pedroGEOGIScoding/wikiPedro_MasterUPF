@@ -643,7 +643,14 @@
       var idx = -1, q;
       for (q = 0; q < L.length; q++) if (!L[q].nulo) { idx = q; break; }
       var muestra = L.slice(0, Math.min(tope, idx >= 0 ? idx + 1 : L.length));
+      var num = muestra.map(function (_, k) { return k + 1; });
+      /* el menor no nulo debe verse aunque caiga más allá del tope */
+      if (idx >= muestra.length) {
+        muestra = L.slice(0, tope - 1).concat([L[idx]]);
+        num = num.slice(0, tope - 1).concat([idx + 1]);
+      }
       niveles.push({
+        num: num,
         orden: h, total: L.length, muestra: muestra,
         probados: idx >= 0 ? idx + 1 : L.length,
         hallado: idx >= 0 ? L[idx] : null
@@ -1027,47 +1034,18 @@
 
         h1 += titulo('La búsqueda, orden por orden, de mayor a menor');
         D.niveles.forEach(function (niv, q) {
-          var cuerpo = '<p>Orden <b>' + niv.orden + '</b>: esta matriz tiene <b>' + niv.total + '</b> ' +
-            plural(niv.total, 'menor', 'menores') + ' de ese orden.</p>';
-          var tb = niv.muestra.map(function (mm, i) {
-            return {
-              celdas: [
-                String(i + 1),
-                'filas ' + mm.filas1.join(', ') + ' · columnas ' + mm.cols1.join(', '),
-                KD(cap().detTex(mm.mat) + ' = ' + FT(mm.valor)),
-                mm.nulo ? S.badge('vale 0', 'no') : S.badge('distinto de 0', 'si')
-              ],
-              clase: mm.nulo ? 'detc-ko' : 'detc-ok'
-            };
-          });
-          cuerpo += S.tabla(['Nº', 'Filas y columnas elegidas (desde 1)', 'Menor y su valor', 'Resultado'], tb);
-          if (niv.muestra.length < (niv.hallado ? niv.probados : niv.total)) {
-            cuerpo += '<p class="detc-txt">(se muestran los ' + niv.muestra.length + ' primeros de los ' +
-              niv.total + ')</p>';
-          }
-          if (niv.hallado) {
-            cuerpo += '<p class="detc-bien"><b>¡Encontrado!</b> El menor de las filas ' +
-              niv.hallado.filas1.join(', ') + ' y las columnas ' + niv.hallado.cols1.join(', ') + ' vale ' +
-              K(FT(niv.hallado.valor)) + ' ≠ 0. Como es de orden ' + niv.orden + ' y no hay ninguno no nulo ' +
-              'de orden mayor, <b>aquí se para la búsqueda</b>: el rango es ' + niv.orden + '.</p>';
-          } else {
-            cuerpo += '<p class="detc-aviso"><b>Todos</b> los ' + niv.total + ' ' +
-              plural(niv.total, 'menor', 'menores') + ' de orden ' + niv.orden + ' ' +
-              plural(niv.total, 'vale', 'valen') + ' 0, así que el rango <b>no llega a ' + niv.orden +
-              '</b> y hay que bajar al orden ' + (niv.orden - 1) + '.</p>';
-          }
-          return cuerpo;
-        });
-        D.niveles.forEach(function (niv, q) {
+          var uno = niv.orden === 1;
           var cuerpo = '<p>Orden <b>' + niv.orden + '</b>: hay <b>' + niv.total + '</b> ' +
             plural(niv.total, 'menor', 'menores') + ' de ese orden' +
-            (niv.hallado ? ', y hemos tenido que probar ' + niv.probados + ' hasta dar con uno no nulo.'
-              : ', y los hemos comprobado todos.') + '</p>';
+            (niv.hallado
+              ? (niv.total === 1 ? ', y no es nulo.' : niv.probados === 1 ? ', y el primero que probamos ya es distinto de cero.'
+                : ', y hemos tenido que probar ' + niv.probados + ' hasta dar con uno no nulo.')
+              : (niv.total === 1 ? ', y lo hemos comprobado.' : ', y los hemos comprobado todos.')) + '</p>';
           var tb = niv.muestra.map(function (mm, i) {
             return {
               celdas: [
-                String(i + 1),
-                'filas ' + mm.filas1.join(', ') + ' · columnas ' + mm.cols1.join(', '),
+                String(niv.num[i]),
+                (uno ? 'fila ' : 'filas ') + mm.filas1.join(', ') + (uno ? ' · columna ' : ' · columnas ') + mm.cols1.join(', '),
                 K(cap().detTex(mm.mat) + ' = ' + FT(mm.valor)),
                 mm.nulo ? S.badge('vale 0', 'no') : S.badge('distinto de 0', 'si')
               ],
@@ -1075,13 +1053,16 @@
             };
           });
           cuerpo += S.tabla(['Nº', 'Filas y columnas elegidas (desde 1)', 'Menor y su valor', 'Resultado'], tb);
+          var ocultos = niv.probados - niv.muestra.length;
+          if (ocultos > 0) cuerpo += '<p class="detc-txt">Para no alargar la tabla, ' +
+            (ocultos === 1 ? 'no se muestra 1 menor, que vale 0.' : 'no se muestran ' + ocultos + ' menores; todos valen 0.') + '</p>';
           if (niv.hallado) {
-            cuerpo += '<p class="detc-bien"><b>Aquí se para.</b> El menor de las filas ' +
-              niv.hallado.filas1.join(', ') + ' y las columnas ' + niv.hallado.cols1.join(', ') +
+            cuerpo += '<p class="detc-bien"><b>Aquí se para.</b> El menor de ' + (uno ? 'la fila ' : 'las filas ') +
+              niv.hallado.filas1.join(', ') + (uno ? ' y la columna ' : ' y las columnas ') + niv.hallado.cols1.join(', ') +
               ' vale ' + K(FT(niv.hallado.valor)) + ' y es distinto de cero: hay un menor no nulo de orden ' +
               niv.orden + ' y ninguno de orden mayor, luego el rango es <b>' + niv.orden + '</b>.</p>';
           } else {
-            cuerpo += '<p class="detc-aviso">Todos valen 0: el rango <b>no llega a ' + niv.orden +
+            cuerpo += '<p class="detc-aviso">' + (niv.total === 1 ? 'Vale 0' : 'Todos valen 0') + ': el rango <b>no llega a ' + niv.orden +
               '</b>. Bajamos un orden y volvemos a probar.</p>';
           }
           h1 += S.paso(q === 0 ? 'orden ' + niv.orden : String(niv.orden), cuerpo,
@@ -1095,7 +1076,7 @@
           h1 += S.resultado(K('\\operatorname{rg}(A) = 0'), 'matriz nula');
         } else {
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'orden del mayor menor no nulo');
-          h1 += caja('Menor testigo (filas ' + D.testigo.filas1.join(', ') + ', columnas ' +
+          h1 += caja('Menor testigo (' + (rg === 1 ? 'fila ' : 'filas ') + D.testigo.filas1.join(', ') + (rg === 1 ? ', columna ' : ', columnas ') +
             D.testigo.cols1.join(', ') + ')',
             cap().detTex(D.testigo.mat) + ' = ' + FT(D.testigo.valor) + ' \\ne 0');
           h1 += figMat(A, {
@@ -1200,7 +1181,7 @@
           { txt: 'Matriz nula', tip: 'rango 0 por los dos caminos', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Cuadrada 4×4 singular', tip: 'determinante 0: el rango no es 4', set: { A: ESC.cuad4.replace(/; /g, '\n'), pasos: false } },
           { txt: 'Matriz 4×5', tip: 'dimensiones distintas', set: { A: ESC.cuatro5.replace(/; /g, '\n'), pasos: false } },
-          { txt: 'Con fracciones', tip: 'los pivotes salen fraccionarios', set: { A: ESC.frac.replace(/; /g, '\n'), pasos: true } }
+          { txt: 'Con fracciones', tip: 'aritmética exacta, sin decimales', set: { A: ESC.frac.replace(/; /g, '\n'), pasos: true } }
         ])
       ],
       safe(function (v) {
@@ -1274,11 +1255,11 @@
               '   ·   menores: menor no nulo de orden ' + RM.rango,
             filasSel: RM.menorTestigo.filas, colsSel: RM.menorTestigo.cols,
             notas: A.a.map(function (_, i) {
-              return G.filasNulas.indexOf(i) >= 0 ? 'se anula al escalonar' : 'sobrevive al escalonar';
+              return G.filasNulas.some(function (k) { return G.orden[k] === i; }) ? 'se anula al escalonar' : 'sobrevive al escalonar';
             }),
             pie: ['Los dos métodos coinciden: rg(A) = ' + G.rango],
             label: 'Menor testigo del rango y filas que sobreviven al escalonar',
-            cap: 'Las filas que no se anulan al escalonar son tantas como el orden del menor testigo.'
+            cap: 'Las filas que no se anulan al escalonar son tantas como el orden del menor testigo. Cuál se anula depende de las operaciones (también de los intercambios); lo que no cambia es cuántas quedan.'
           });
         }
 

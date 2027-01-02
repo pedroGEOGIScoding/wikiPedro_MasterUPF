@@ -397,6 +397,7 @@
     var ncols = A.c - aug;
     var pasos = [{ M: A.copia(), op: '', desc: 'Matriz de partida.' }];
     var piv = [], r = 0, j, i, k;
+    var orden = A.a.map(function (_, q) { return q; });   /* fila original en cada posición */
     for (j = 0; j < ncols && r < A.f; j++) {
       k = -1;
       for (i = r; i < A.f; i++) if (!cero(A.a[i][j])) { k = i; break; }
@@ -406,11 +407,13 @@
       }
       if (k < 0) continue;
       if (k !== r) {
+        var eraCero = cero(A.a[r][j]);
         var tmp = A.a[r]; A.a[r] = A.a[k]; A.a[k] = tmp;
+        tmp = orden[r]; orden[r] = orden[k]; orden[k] = tmp;
         pasos.push({
           M: A.copia(),
           op: 'F_{' + (r + 1) + '} \\leftrightarrow F_{' + (k + 1) + '}',
-          desc: 'Intercambiamos las filas ' + (r + 1) + ' y ' + (k + 1) + ' para tener un pivote no nulo.'
+          desc: 'Intercambiamos las filas ' + (r + 1) + ' y ' + (k + 1) + (eraCero ? ' para tener un pivote no nulo.' : ' para trabajar con un pivote entero.')
         });
       }
       for (i = r + 1; i < A.f; i++) {
@@ -460,7 +463,7 @@
       }
     }
     return {
-      pasos: pasos, fin: A, escalonada: A, pivotes: piv, rango: piv.length,
+      pasos: pasos, fin: A, escalonada: A, pivotes: piv, rango: piv.length, orden: orden,
       filaIncompatible: incompat, aug: aug, jordan: jordan
     };
   }
@@ -2078,10 +2081,10 @@
       if (todo) nulas.push(i);
     }
     return {
-      pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango,
+      pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango, orden: G.orden,
       filasNulas: nulas,
       cota: Math.min(A.f, A.c),
-      resumen: 'Al escalonar quedan ' + G.rango + ' fila' + (G.rango === 1 ? '' : 's') +
+      resumen: 'Al escalonar ' + (G.rango === 1 ? 'queda ' : 'quedan ') + G.rango + ' fila' + (G.rango === 1 ? '' : 's') +
         ' no nula' + (G.rango === 1 ? '' : 's') + ' y ' + nulas.length + ' fila' +
         (nulas.length === 1 ? '' : 's') + ' nula' + (nulas.length === 1 ? '' : 's') +
         ', luego $\\operatorname{rg}(A) = ' + G.rango + '$.'

@@ -981,9 +981,10 @@
         pasos.push({
           tipo: 'todosNulos', orden: rango + 1, menor: null, valor: F0(),
           probados: cand.length, orladosNulos: cand,
-          descripcion: 'Todos los menores orlados del menor de orden ' + rango + ' que hemos ' +
-            'encontrado (' + cand.length + ' en total) valen 0. Por el método de los orlados, eso ' +
-            'basta para asegurar que no hay ningún menor de orden ' + (rango + 1) +
+          descripcion: (cand.length === 1
+              ? 'El único menor orlado del menor de orden ' + rango + ' que hemos encontrado vale 0. '
+              : 'Todos los menores orlados del menor de orden ' + rango + ' que hemos encontrado (' + cand.length + ' en total) valen 0. ') +
+            'Por el método de los orlados, eso basta para asegurar que no hay ningún menor de orden ' + (rango + 1) +
             ' distinto de cero: el rango es ' + rango + '.',
           tex: '\\operatorname{rg}(A) = ' + rango
         });

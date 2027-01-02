@@ -643,7 +643,14 @@
       var idx = -1, q;
       for (q = 0; q < L.length; q++) if (!L[q].nulo) { idx = q; break; }
       var muestra = L.slice(0, Math.min(tope, idx >= 0 ? idx + 1 : L.length));
+      var num = muestra.map(function (_, k) { return k + 1; });
+      /* el menor no nulo debe verse aunque caiga más allá del tope */
+      if (idx >= muestra.length) {
+        muestra = L.slice(0, tope - 1).concat([L[idx]]);
+        num = num.slice(0, tope - 1).concat([idx + 1]);
+      }
       niveles.push({
+        num: num,
         orden: h, total: L.length, muestra: muestra,
         probados: idx >= 0 ? idx + 1 : L.length,
         hallado: idx >= 0 ? L[idx] : null
@@ -1027,47 +1034,18 @@
 
         h1 += titulo('The search, order by order, from highest to lowest');
         D.niveles.forEach(function (niv, q) {
-          var cuerpo = '<p>Order <b>' + niv.orden + '</b>: this matrix has <b>' + niv.total + '</b> ' +
-            plural(niv.total, 'minor', 'minors') + ' of that order.</p>';
-          var tb = niv.muestra.map(function (mm, i) {
-            return {
-              celdas: [
-                String(i + 1),
-                'rows ' + mm.filas1.join(', ') + ' · columns ' + mm.cols1.join(', '),
-                KD(cap().detTex(mm.mat) + ' = ' + FT(mm.valor)),
-                mm.nulo ? S.badge('is 0', 'no') : S.badge('other than 0', 'si')
-              ],
-              clase: mm.nulo ? 'detc-ko' : 'detc-ok'
-            };
-          });
-          cuerpo += S.tabla(['No.', 'Selected rows and columns (from 1)', 'Minor and its value', 'Result'], tb);
-          if (niv.muestra.length < (niv.hallado ? niv.probados : niv.total)) {
-            cuerpo += '<p class=\"detc-txt\">(showing the first ' + niv.muestra.length + ' of the ' +
-              niv.total + ')</p>';
-          }
-          if (niv.hallado) {
-            cuerpo += '<p class=\"detc-bien\"><b>Found.</b> The minor with rows ' +
-              niv.hallado.filas1.join(', ') + ' and columns ' + niv.hallado.cols1.join(', ') + ' is ' +
-              K(FT(niv.hallado.valor)) + ' ≠ 0. Since it is of order ' + niv.orden + ' and there is no non-zero one ' +
-              'of higher order, <b>the search stops here</b>: the rank is ' + niv.orden + '.</p>';
-          } else {
-            cuerpo += '<p class="detc-aviso"><b>All</b> the ' + niv.total + ' ' +
-              plural(niv.total, 'minor', 'minors') + ' of order ' + niv.orden + ' ' +
-              plural(niv.total, 'is', 'are') + ' 0, so the rank <b>does not reach ' + niv.orden +
-              '</b> and we have to go down to order ' + (niv.orden - 1) + '.</p>';
-          }
-          return cuerpo;
-        });
-        D.niveles.forEach(function (niv, q) {
-          var cuerpo = '<p>Order <b>' + niv.orden + '</b>: there are <b>' + niv.total + '</b> ' +
+          var uno = niv.orden === 1;
+          var cuerpo = '<p>Order <b>' + niv.orden + '</b>: there ' + (niv.total === 1 ? 'is' : 'are') + ' <b>' + niv.total + '</b> ' +
             plural(niv.total, 'minor', 'minors') + ' of that order' +
-            (niv.hallado ? ', and we had to try ' + niv.probados + ' until finding a non-zero one.'
-              : ', and we\'ve checked them all.') + '</p>';
+            (niv.hallado
+              ? (niv.total === 1 ? ', and it is not zero.' : niv.probados === 1 ? ', and the first one we try is already non-zero.'
+                : ', and we had to try ' + niv.probados + ' before finding a non-zero one.')
+              : (niv.total === 1 ? ', and we have checked it.' : ', and we have checked them all.')) + '</p>';
           var tb = niv.muestra.map(function (mm, i) {
             return {
               celdas: [
-                String(i + 1),
-                'rows ' + mm.filas1.join(', ') + ' · columns ' + mm.cols1.join(', '),
+                String(niv.num[i]),
+                (uno ? 'row ' : 'rows ') + mm.filas1.join(', ') + (uno ? ' · column ' : ' · columns ') + mm.cols1.join(', '),
                 K(cap().detTex(mm.mat) + ' = ' + FT(mm.valor)),
                 mm.nulo ? S.badge('is 0', 'no') : S.badge('other than 0', 'si')
               ],
@@ -1075,13 +1053,16 @@
             };
           });
           cuerpo += S.tabla(['No.', 'Selected rows and columns (from 1)', 'Minor and its value', 'Result'], tb);
+          var ocultos = niv.probados - niv.muestra.length;
+          if (ocultos > 0) cuerpo += '<p class="detc-txt">To keep the table short, ' +
+            (ocultos === 1 ? '1 minor is not shown; it is 0.' : ocultos + ' minors are not shown; they are all 0.') + '</p>';
           if (niv.hallado) {
-            cuerpo += '<p class=\"detc-bien\"><b>It stops here.</b> The minor with rows ' +
-              niv.hallado.filas1.join(', ') + ' and columns ' + niv.hallado.cols1.join(', ') +
+            cuerpo += '<p class=\"detc-bien\"><b>It stops here.</b> The minor with ' + (uno ? 'row ' : 'rows ') +
+              niv.hallado.filas1.join(', ') + (uno ? ' and column ' : ' and columns ') + niv.hallado.cols1.join(', ') +
               ' is ' + K(FT(niv.hallado.valor)) + ' and is non-zero: there is a non-zero minor of order ' +
               niv.orden + ' and none of higher order, so the rank is <b>' + niv.orden + '</b>.</p>';
           } else {
-            cuerpo += '<p class=\"detc-aviso\">They are all 0: the rank <b>does not reach ' + niv.orden +
+            cuerpo += '<p class="detc-aviso">' + (niv.total === 1 ? 'It is 0' : 'They are all 0') + ': the rank <b>does not reach ' + niv.orden +
               '</b>. We go down one order and try again.</p>';
           }
           h1 += S.paso(q === 0 ? 'order ' + niv.orden : String(niv.orden), cuerpo,
@@ -1095,7 +1076,7 @@
           h1 += S.resultado(K('\\operatorname{rg}(A) = 0'), 'zero matrix');
         } else {
           h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rg), 'order of the largest non-zero minor');
-          h1 += caja('Witness minor (rows ' + D.testigo.filas1.join(', ') + ', columns ' +
+          h1 += caja('Witness minor (' + (rg === 1 ? 'row ' : 'rows ') + D.testigo.filas1.join(', ') + (rg === 1 ? ', column ' : ', columns ') +
             D.testigo.cols1.join(', ') + ')',
             cap().detTex(D.testigo.mat) + ' = ' + FT(D.testigo.valor) + ' \\ne 0');
           h1 += figMat(A, {
@@ -1200,7 +1181,7 @@
           { txt: 'Zero matrix', tip: 'rank 0 by both routes', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Singular 4×4 square', tip: 'determinant 0: the rank does not reach 4', set: { A: ESC.cuad4.replace(/; /g, '\n'), pasos: false } },
           { txt: 'Matrix 4×5', tip: 'different dimensions', set: { A: ESC.cuatro5.replace(/; /g, '\n'), pasos: false } },
-          { txt: 'With fractions', tip: 'fractional pivots appear', set: { A: ESC.frac.replace(/; /g, '\n'), pasos: true } }
+          { txt: 'With fractions', tip: 'exact arithmetic, no decimals', set: { A: ESC.frac.replace(/; /g, '\n'), pasos: true } }
         ])
       ],
       safe(function (v) {
@@ -1274,11 +1255,11 @@
               '   ·   minors: non-zero minor of order ' + RM.rango,
             filasSel: RM.menorTestigo.filas, colsSel: RM.menorTestigo.cols,
             notas: A.a.map(function (_, i) {
-              return G.filasNulas.indexOf(i) >= 0 ? 'becomes zero after row reduction' : 'survive the row reduction';
+              return G.filasNulas.some(function (k) { return G.orden[k] === i; }) ? 'becomes zero after row reduction' : 'survives row reduction';
             }),
             pie: ['The two methods agree: rg(A) = ' + G.rango],
             label: 'Witness minor of the rank and rows that survive the reduction',
-            cap: 'The number of rows that do not become zero after row reduction equals the order of the witness minor.'
+            cap: 'The number of rows that do not become zero after row reduction equals the order of the witness minor. Which one becomes zero depends on the operations (row swaps included); what does not change is how many survive.'
           });
         }
 

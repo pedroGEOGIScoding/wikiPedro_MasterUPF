@@ -1229,7 +1229,7 @@
           var nulas = filasNulas(G.fin);
           h += titulo('Esglaonat automàtic');
           h += parrafo('En cada pas es fa zero un element per sota d\'un pivot amb l\'operació ' +
-            K('F_i \\to F_i - kF_j') + ', o s\'intercanvien dues files quan el pivot surt nul. Cap d\'aquestes ' +
+            K('F_i \\to F_i - kF_j') + ', o s\'intercanvien dues files quan el pivot surt nul (o per a fer servir un pivot enter). Cap d\'aquestes ' +
             'operacions canvia el rang.');
           h += pasosGauss(G, 0);
           h += caja('Forma esglaonada, amb els pivots marcats',

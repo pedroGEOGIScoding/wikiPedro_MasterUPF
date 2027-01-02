@@ -981,10 +981,11 @@
         pasos.push({
           tipo: 'todosNulos', orden: rango + 1, menor: null, valor: F0(),
           probados: cand.length, orladosNulos: cand,
-          descripcion: 'All the bordered minors of the minor of order ' + rango + ' that we have ' +
-            'found (' + cand.length + ' in total) are 0. By the method of bordered minors, that ' +
-            'is enough to ensure that there is no minor of order ' + (rango + 1) +
-            ' that is non-zero: the rank is ' + rango + '.',
+          descripcion: (cand.length === 1
+              ? 'The only bordered minor of the order-' + rango + ' minor we found is 0. '
+              : 'All the bordered minors of the order-' + rango + ' minor we found (' + cand.length + ' in total) are 0. ') +
+            'By the method of bordered minors, that is enough to ensure that there is no non-zero minor of order ' + (rango + 1) +
+            ': the rank is ' + rango + '.',
           tex: '\\operatorname{rg}(A) = ' + rango
         });
         break;

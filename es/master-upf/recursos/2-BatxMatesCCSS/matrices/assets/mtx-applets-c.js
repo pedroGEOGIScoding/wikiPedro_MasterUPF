@@ -1229,7 +1229,7 @@
           var nulas = filasNulas(G.fin);
           h += titulo('Escalonado automático');
           h += parrafo('En cada paso se hace cero un elemento por debajo de un pivote con la operación ' +
-            K('F_i \\to F_i - kF_j') + ', o se intercambian dos filas cuando el pivote sale nulo. Ninguna de esas ' +
+            K('F_i \\to F_i - kF_j') + ', o se intercambian dos filas cuando el pivote sale nulo (o para usar un pivote entero). Ninguna de esas ' +
             'operaciones cambia el rango.');
           h += pasosGauss(G, 0);
           h += caja('Forma escalonada, con los pivotes marcados',
