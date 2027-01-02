@@ -882,7 +882,7 @@
           var disc = k * k + 4 * pot;
           if (disc < 0) throw Error('El discriminant és negatiu: amb aquestes dades l\'equació no té solucions reals.');
           var r1 = (-k + Math.sqrt(disc)) / 2, r2 = (-k - Math.sqrt(disc)) / 2;
-          h += S.paso(4, 'Fórmula de l’equació de segon grau: $x = ' + (k === 0 ? '\\pm \\sqrt{' + kf(pot, 6) + '}' : 'rebutjada' + (-k) + ' \\pm \\sqrt{' + kf(disc, 6) + '}}{2}') + '$, que dona $x_1 = ' + kf(r1, 6) + '$ i $x_2 = ' + kf(r2, 6) + '$.');
+          h += S.paso(4, 'Fórmula de l’equació de segon grau: $x = ' + (k === 0 ? '\\pm \\sqrt{' + kf(pot, 6) + '}' : '\\dfrac{' + (-k) + ' \\pm \\sqrt{' + kf(disc, 6) + '}}{2}') + '$, que dona $x_1 = ' + kf(r1, 6) + '$ i $x_2 = ' + kf(r2, 6) + '$.');
           function valida(x) { return x > 0 && x + k > 0; }
           var buenas = [r1, r2].filter(valida);
           h += S.paso(5, 'Comprovació del domini: ' + (k === 0 ? 'cal' : 'calen') + ' $x>0$' + (k === 0 ? '' : ' i $x' + mas(k) + '>0$') + '. ' +

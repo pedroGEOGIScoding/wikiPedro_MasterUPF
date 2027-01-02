@@ -255,7 +255,7 @@
         else if (n.n === 'floor') r = '\\left\\lfloor ' + x + ' \\right\\rfloor';
         else if (n.n === 'exp') r = 'e^{' + x + '}';
         else {
-          var nom = { sin: LANG === 'en' ? '\\sin' : '\\operatorname{sen}', sen: LANG === 'en' ? '\\sin' : '\\operatorname{sen}',
+          var nom = { sin: LANG === 'es' ? '\\operatorname{sen}' : '\\sin', sen: LANG === 'es' ? '\\operatorname{sen}' : '\\sin',
             cos: '\\cos', tan: '\\tan', asin: '\\arcsin', acos: '\\arccos', atan: '\\arctan',
             ln: '\\ln', log: '\\log', log2: '\\log_{2}', round: '\\operatorname{round}', sign: '\\operatorname{sgn}' }[n.n];
           r = nom + '\\left(' + x + '\\right)';

@@ -882,7 +882,7 @@
           var disc = k * k + 4 * pot;
           if (disc < 0) throw Error('The discriminant is negative: with these data the equation has no real solutions.');
           var r1 = (-k + Math.sqrt(disc)) / 2, r2 = (-k - Math.sqrt(disc)) / 2;
-          h += S.paso(4, 'Quadratic formula: $x = ' + (k === 0 ? '\\pm \\sqrt{' + kf(pot, 6) + '}' : 'rejected' + (-k) + ' \\pm \\sqrt{' + kf(disc, 6) + '}}{2}') + '$, which gives $x_1 = ' + kf(r1, 6) + '$ and $x_2 = ' + kf(r2, 6) + '$.');
+          h += S.paso(4, 'Quadratic formula: $x = ' + (k === 0 ? '\\pm \\sqrt{' + kf(pot, 6) + '}' : '\\dfrac{' + (-k) + ' \\pm \\sqrt{' + kf(disc, 6) + '}}{2}') + '$, which gives $x_1 = ' + kf(r1, 6) + '$ and $x_2 = ' + kf(r2, 6) + '$.');
           function valida(x) { return x > 0 && x + k > 0; }
           var buenas = [r1, r2].filter(valida);
           h += S.paso(5, 'Domain check: ' + (k === 0 ? 'we need' : 'we need') + ' $x>0$' + (k === 0 ? '' : ' and $x' + mas(k) + '>0$') + '. ' +
