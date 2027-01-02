@@ -1552,10 +1552,10 @@
         },
         { id: 'comprueba', label: 'Comprova les 2n línies', type: 'check', value: true },
         chips([
-          { txt: 'Ordre 3 sense zeros', tip: 'és igual la línia: tres menors sempre', set: { A: multilinea(ESC.tres), comprueba: true } },
+          { txt: 'Ordre 3 sense zeros', tip: 'és igual la línia: tres menors sempre', set: { A: multilinea('2 -1 3; 1 4 1; 5 2 -2'), comprueba: true } },
           { txt: 'Ordre 3 amb zeros', tip: 'una columna amb dos zeros', set: { A: multilinea(ESC.conCeros), comprueba: true } },
           { txt: 'Ordre 4 amb molts zeros', tip: 'la millor línia estalvia tres menors', set: { A: multilinea(ESC.cuatroCeros), comprueba: true } },
-          { txt: 'Ordre 4 sense zeros', tip: 'quatre menors d\'ordre 3 obligatòriament', set: { A: multilinea(ESC.cuatro), comprueba: true } },
+          { txt: 'Ordre 4 sense zeros', tip: 'quatre menors d\'ordre 3 obligatòriament', set: { A: multilinea('1 2 1 3; 2 1 -1 2; 4 1 2 1; 3 1 1 -2'), comprueba: true } },
           { txt: 'Ordre 5', tip: 'aquí triar bé es nota molt', set: { A: multilinea(ESC.cinco), comprueba: true } },
           { txt: 'Triangular', tip: 'la primera columna té tot zeros menys un', set: { A: multilinea(ESC.triangular), comprueba: true } },
           { txt: 'Identitat', tip: 'cost mínim', set: { A: multilinea(ESC.identidad), comprueba: true } }
@@ -1807,6 +1807,11 @@
           }
         }
 
+        if (i1 === k1) { // sin cero
+          h += titulo('Amb la mateixa línia no hi ha zero');
+          h += parrafo('Amb ' + K('i = k') + ' no s\'anul·la res: la suma és el desenvolupament per aquesta línia i val ' +
+            K('|A| = ' + FT(det)) + '. El zero només apareix quan els adjunts són d\'una <b>altra</b> línia.');
+        } else {
         h += titulo('Per què surt zero');
         var B = A.copia();
         for (q = 0; q < n; q++) {
@@ -1839,6 +1844,7 @@
               'propi ' + K('|B| = 0') + '. Això demostra la propietat.');
           }
         }
+        } // fin i ≠ k
         h += M.tabla(['Cas', 'Què se suma', 'Quant val'], [
           [K('i = k'), K('a_{i1}A_{i1} + \\dots + a_{in}A_{in}'), K('|A| = ' + FT(det))],
           [K('i \\ne k'), K('a_{i1}A_{k1} + \\dots + a_{in}A_{kn}'), K('0')]

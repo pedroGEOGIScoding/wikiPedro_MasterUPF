@@ -37,9 +37,9 @@ En aquest apartat aprendràs a aplicar-lo amb ordre i sense perdre't, veuràs qu
 
 Per a calcular un determinant d'ordre $n$ amb $n > 3$:
 
-1. **Tria la línia** —fila o columna— amb més zeros.
+1. **Triar la línia** —fila o columna— amb més zeros.
 2. **Desenvolupar** pels adjunts d'aquesta línia, escrivint els $n$ sumands amb els seus signes i descartant d'entrada els que porten element nul.
-3. Cada sumand conté un determinant d'ordre $n-1$. Si $n-1 = 3$, es resol amb Sarrus; si $n - 1 = 2$, amb el producte creuat; si segueix sent més gran que $3$, **es torna al pas 1** amb ell.
+3. Cada sumand conté un determinant d'ordre $n-1$. Si $n-1 = 3$, es resol amb Sarrus; si és més gran que $3$, **es torna al pas 1** amb ell.
 4. Multiplicar cada determinant pel seu element i pel seu signe, i sumar.
 :::
 
@@ -55,10 +55,10 @@ $$
 |A| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 3 & 4 & 2 & 0 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-**Pas 1: escull la línia.** Comptem els zeros:
+**Pas 1: triar la línia.** Comptem els zeros:
 
 - files: la primera té $1$, la segona té $1$, la tercera cap, la quarta té $1$;
-- columnes: la primera cap, la segona en té **dues**, la tercera cap, la quarta té $1$.
+- columnes: la primera cap, la segona en té **dos**, la tercera cap, la quarta té $1$.
 
 La guanyadora és la **segona columna**, amb dos zeros. Desenvolupant per ella ens estalviem dos determinants d'ordre $3$ sencers.
 
@@ -135,7 +135,7 @@ $$
 \begin{vmatrix} 3 & 4 & 2 \\ 6 & -1 & 3 \\ 4 & 0 & 2 \end{vmatrix} = (-6 + 48 + 0) - (-8 + 0 + 48) = 42 - 40 = 2
 $$
 
-I a l'assemblador:
+I en assemblar:
 
 $$
 |A| = 2\cdot(-2) + 5\cdot 5 - 1\cdot 2 = -4 + 25 - 2 = 19
@@ -172,7 +172,7 @@ En ordre $3$, aquests $6$ productes són exactament els de la regla de Sarrus: p
 ::: {.callout-important}
 ## El cost del desenvolupament per adjunts
 
-El desenvolupament per adjunts no redueix el nombre total de multiplicacions —al final els productes són els mateixos—, però **reorganitza el treball en tasques petites i comprovables**, i això ho canvia tot en la pràctica.
+El desenvolupament per adjunts produeix els mateixos $n!$ productes que la definició; en treure factor comú estalvia algunes multiplicacions (en ordre $4$ són $40$ en lloc de $72$), però el cost continua creixent com $n!$. El que de veritat aporta és que **reorganitza el treball en tasques petites i comprovables**, i això ho canvia tot en la pràctica.
 
 Si sempre es desenvolupa per una línia sense zeros, un determinant d'ordre $n$ genera $n$ determinants d'ordre $n-1$; cadascun d'aquests genera $n-1$ determinants d'ordre $n-2$, i així successivament. El nombre de determinants d'ordre $2$ que acaben calculant-se és
 
@@ -185,7 +185,7 @@ $$
 
 Ara bé, **cada zero de la línia triada esborra una branca sencera de l'arbre**. Si en l'ordre $4$ la línia té dos zeros, el treball es redueix a la meitat; si en té tres, a la quarta part. Aquest és el marge real de millora, i és enorme.
 
-La conclusió pràctica és la de l'apartat següent: si la matriu no porta zeros, cal fabricar-los abans de desenvolupar.
+La conclusió pràctica és la de l'apartat següent: si la matriu no té zeros, cal fabricar-los abans de desenvolupar.
 :::
 
 ### Applet · Cost del càlcul {.unnumbered}
@@ -233,7 +233,7 @@ $$
 
 Productes positius: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot 1 = 2$ i $2\cdot(-2)\cdot 2 = -8$; sumen $-6$. Productes negatius: $2\cdot 0\cdot 1 = 0$, $1\cdot 1\cdot 2 = 2$ i $2\cdot(-2)\cdot 1 = -4$; sumen $-2$. Per tant, $E_2 = -6 - (-2) = -4$.
 
-**Acoblament.**
+**Assemblatge.**
 
 $$
 K = 3\cdot(-8) + 2\cdot(-4) = -24 - 8 = -32
@@ -257,23 +257,23 @@ Tria l'ordre (de $2$ a $5$) i observa l'arbre de la recursió: cada determinant 
 
 Abans de començar a desenvolupar qualsevol determinant d'ordre $4$ o superior, dedica quinze segons a això:
 
-1. **Hi ha una línia de zeros?** Llavors el determinant val $0$ i es va acabar.
+1. **Hi ha una línia de zeros?** Llavors el determinant val $0$ i ja està.
 2. **Hi ha dues línies iguals o proporcionals?** Llavors val $0$ també.
 3. **És triangular o diagonal?** Llavors és el producte de la diagonal principal.
 4. **Es pot treure factor comú d'alguna línia?** Treu-lo: els nombres es fan més petits i el determinant que queda és més fàcil.
-5. **Quina és la línia més zero?** Aquesta és la línia de desenvolupament.
+5. **Quina línia té més zeros?** Aquesta és la línia de desenvolupament.
 
-Aquests cinc controls resolen de cop una fracció sorprenent dels determinants d'examen i, en la resta dels casos, redueixen el treball a la meitat. Cap d'ells consumeix temps: són pures observacions.
+Aquests cinc controls resolen de cop una fracció sorprenent dels determinants d'examen i, en la resta dels casos, solen reduir molt la feina. Cap d'ells no consumeix temps: són pures observacions.
 :::
 
 ::: {.callout-caution}
-## Errors típics en ordres altes
+## Errors típics en ordres alts
 
 - **Perdre el fil dels signes.** Amb quatre o cinc sumands, cadascun amb el seu signe de posició i el seu element possiblement negatiu, és fàcil descol·locar-se. Solució: escriure els signes de la línia **abans** d'escriure res més, com una tira: $+\ -\ +\ -$.
-- **Copiar la submatriu malament.** És l'error més car, perquè no es detecta fins al final i obliga a refer-ho tot. Taxa físicament la fila i la columna sobre l'enunciat abans de copiar.
+- **Copiar la submatriu malament.** És l'error més car, perquè no es detecta fins al final i obliga a refer-ho tot. Ratlla físicament la fila i la columna sobre l'enunciat abans de copiar.
 - **Intentar aplicar Sarrus a l'ordre 4.** No existeix cap versió de la regla de Sarrus per a ordre $4$ o superior. Les diagonals d'un quadrat $4\times 4$ donen vuit productes i fan falta vint-i-quatre. Qualsevol resposta obtinguda així és incorrecta.
 - **Desenvolupar per una línia dolenta havent-hi una bona.** No dona un resultat erroni, però multiplica el treball i les probabilitats d'error.
-- **No comprova el resultat.** Si el determinant hauria de sortir sencer i surt amb fraccions, hi ha un error en algun pas; revisa abans de lliurar.
+- **No comprovar el resultat.** Si el determinant hauria de donar un nombre enter i surt amb fraccions, hi ha un error en algun pas; revisa abans de lliurar.
 :::
 
 ::: {.callout-tip}
@@ -283,7 +283,7 @@ Un programa de càlcul numèric **no** utilitza el desenvolupament per adjunts p
 
 El que fa un ordinador és esglaonar la matriu amb transformacions elementals —el mètode de Gauss— i multiplicar després els elements de la diagonal, portant el compte dels canvis de signe produïts pels intercanvis de files. Aquest procediment té un cost proporcional a $n^3$: per a $n = 20$ són unes vuit mil operacions, un sospir.
 
-El mètode de l'apartat següent, fer zeros abans de desenvolupar, és precisament la versió manual d'aquesta mateixa idea, i és la que s'usa en la pràctica en Batxillerat per a ordres $4$ i $5$.
+El mètode de l'apartat següent, fer zeros abans de desenvolupar, és precisament la versió manual d'aquesta mateixa idea, i és la que s'usa en la pràctica al Batxillerat per a ordres $4$ i $5$.
 :::
 
 ## Resum de l'apartat
@@ -293,7 +293,7 @@ El mètode de l'apartat següent, fer zeros abans de desenvolupar, és precisame
 - Un determinant d'ordre $n$ té $n!$ productes en la seva definició: $24$ en ordre $4$, $120$ en ordre $5$, $720$ en ordre $6$.
 - Desenvolupar per una línia sense zeros condueix, en cascada, a $n!/2$ determinants d'ordre $2$.
 - **Cada zero de la línia triada elimina una branca sencera del càlcul.** Per això l'elecció de línia és decisiva.
-- Convé nomenar els determinants intermedis ($D_1$, $D_2$, ...), calcular-los a part i assemblar-los al final.
+- Convé posar nom als determinants intermedis ($D_1$, $D_2$, ...), calcular-los a part i assemblar-los al final.
 - Abans de desenvolupar, comprovar sempre si el determinant es resol només per les propietats: línia de zeros, línies proporcionals, forma triangular o factors comuns.
 - Si no hi ha zeros, es fabriquen amb la propietat de sumar a una línia un múltiple d'una altra, tal com es veurà en l'apartat 2.9.
 
@@ -344,7 +344,7 @@ $$
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-La tercera columna i la quarta fila tenen un zero cadascuna. Desenvolupem per la **quarta fila**, els signes de la qual són $-,\,+,\,-,\,+$:
+Les files segona i quarta i les columnes primera i tercera tenen un zero cadascuna. Desenvolupem, per exemple, per la **quarta fila**, els signes de la qual són $-,\,+,\,-,\,+$:
 
 $$
 |A| = -0 + 2\begin{vmatrix} 1 & -1 & 3 \\ 2 & 0 & 4 \\ -1 & 2 & 1 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 & 3 \\ 2 & 1 & 4 \\ -1 & 3 & 1 \end{vmatrix} + (-2)\begin{vmatrix} 1 & 2 & -1 \\ 2 & 1 & 0 \\ -1 & 3 & 2 \end{vmatrix}
@@ -371,7 +371,7 @@ $$
 $$
 :::
 
-**5 (mitjà).** Sense calcular res, vaig donar quant val $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 5 & 1 & 0 & 7 \\ 3 & 3 & 3 & 3 \end{vmatrix}$.
+**5 (mitjà).** Sense calcular res, digues quant val $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 5 & 1 & 0 & 7 \\ 3 & 3 & 3 & 3 \end{vmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
@@ -402,17 +402,17 @@ $$
 
 Aquest determinant té dues files proporcionals —la segona és $2{,}5$ vegades la primera—, de manera que val $0$. Per tant $|A| = 0$.
 
-Hi ha una drecera encara més ràpida: en la matriu original, les files segona i tercera són $(1,2,0,0)$ i $(4,5,0,0)$, i juntament amb la primera, $(3,0,0,0)$, formen tres files que només tenen dues posicions no nul·les. Tres línies que viuen en dues posicions no poden ser independents, de manera que el determinant és necessàriament nul.
+Hi ha una drecera encara més ràpida: les columnes tercera, $(0,0,0,7)$, i quarta, $(0,0,0,6)$, són proporcionals, així que $|A| = 0$ sense desenvolupar res. També es veu per files: les files segona i tercera són $(1,2,0,0)$ i $(4,5,0,0)$, i juntament amb la primera, $(3,0,0,0)$, formen tres files que només tenen dues posicions no nul·les. Tres línies que viuen en dues posicions no poden ser independents, de manera que el determinant és necessàriament nul.
 :::
 
-**8 (avançat).** Un determinant d'ordre $6$ es calcula per la definició. Si una persona triga cinc segons a formar cada producte de sis factors i sumar-ho, quant temps li portaria? Compari-ho amb desenvolupar per una fila que tingui cinc zeros.
+**8 (avançat).** Un determinant d'ordre $6$ es calcula per la definició. Si una persona triga cinc segons a formar cada producte de sis factors i sumar-ho, quant trigaria? Compara-ho amb desenvolupar per una fila que tingui cinc zeros.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
 Per la definició hi ha $6! = 720$ productes. A cinc segons cadascun, $3600$ segons, és a dir, **una hora sencera** de càlcul ininterromput i sense fallades, una cosa poc realista.
 
-Amb una fila de cinc zeros, el desenvolupament deixa un únic determinant d'ordre $5$; si aquest al seu torn es treballa amb zeros, s'arriba de seguida a l'ordre $3$. La diferència entre ambdues vies no és de grau, és de naturalesa: per això ningú calcula determinants per la definició més enllà de l'ordre $3$.
+Amb una fila de cinc zeros, el desenvolupament deixa un únic determinant d'ordre $5$; si aquest al seu torn es treballa amb zeros, s'arriba de seguida a l'ordre $3$. La diferència entre ambdues vies no és de grau, és de naturalesa: per això ningú no calcula determinants per la definició més enllà de l'ordre $3$.
 :::
 
 **9 (avançat).** Justifica que el determinant d'una matriu triangular superior d'ordre $n$ és el producte dels elements de la seva diagonal principal, usant el desenvolupament per adjunts.
@@ -426,7 +426,7 @@ $$
 |A| = a_{11}\cdot\begin{vmatrix} a_{22} & a_{23} & \cdots \\ 0 & a_{33} & \cdots \\ \vdots & \vdots & \ddots \end{vmatrix}
 $$
 
-El determinant que queda és d'ordre $n-1$ i  **Torna a ser triangular superior**, perquè en treure la primera fila i la primera columna l'estructura de zeros es conserva. Repetint l'argument es van extraient $a_{22}$, $a_{33}$, i així successivament, fins a arribar a un determinant d'ordre $1$ igual a $a_{nn}$. En total:
+El determinant que queda és d'ordre $n-1$ i **torna a ser triangular superior**, perquè en treure la primera fila i la primera columna l'estructura de zeros es conserva. Repetint l'argument es van extraient $a_{22}$, $a_{33}$, i així successivament, fins a arribar a un determinant d'ordre $1$ igual a $a_{nn}$. En total:
 
 $$
 |A| = a_{11}a_{22}a_{33}\cdots a_{nn}

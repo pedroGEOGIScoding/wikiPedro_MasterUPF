@@ -39,7 +39,7 @@ Para calcular un determinante de orden $n$ con $n > 3$:
 
 1. **Elegir la línea** —fila o columna— con más ceros.
 2. **Desarrollar** por los adjuntos de esa línea, escribiendo los $n$ sumandos con sus signos y descartando de entrada los que llevan elemento nulo.
-3. Cada sumando contiene un determinante de orden $n-1$. Si $n-1 = 3$, se resuelve con Sarrus; si $n - 1 = 2$, con el producto cruzado; si sigue siendo mayor que $3$, **se vuelve al paso 1** con él.
+3. Cada sumando contiene un determinante de orden $n-1$. Si $n-1 = 3$, se resuelve con Sarrus; si es mayor que $3$, **se vuelve al paso 1** con él.
 4. Multiplicar cada determinante por su elemento y por su signo, y sumar.
 :::
 
@@ -172,7 +172,7 @@ En orden $3$, esos $6$ productos son exactamente los de la regla de Sarrus: por 
 ::: {.callout-important}
 ## El coste del desarrollo por adjuntos
 
-El desarrollo por adjuntos no reduce el número total de multiplicaciones —al final los productos son los mismos—, pero **reorganiza el trabajo en tareas pequeñas y comprobables**, y eso lo cambia todo en la práctica.
+El desarrollo por adjuntos produce los mismos $n!$ productos que la definición; al sacar factor común ahorra algunas multiplicaciones (en orden $4$ son $40$ en lugar de $72$), pero el coste sigue creciendo como $n!$. Lo que de verdad aporta es que **reorganiza el trabajo en tareas pequeñas y comprobables**, y eso lo cambia todo en la práctica.
 
 Si se desarrolla siempre por una línea sin ceros, un determinante de orden $n$ genera $n$ determinantes de orden $n-1$; cada uno de estos genera $n-1$ determinantes de orden $n-2$, y así sucesivamente. El número de determinantes de orden $2$ que acaban calculándose es
 
@@ -263,7 +263,7 @@ Antes de empezar a desarrollar cualquier determinante de orden $4$ o superior, d
 4. **¿Se puede sacar factor común de alguna línea?** Sácalo: los números se hacen más pequeños y el determinante que queda es más fácil.
 5. **¿Cuál es la línea con más ceros?** Esa es la línea de desarrollo.
 
-Estos cinco controles resuelven de golpe una fracción sorprendente de los determinantes de examen y, en el resto de los casos, reducen el trabajo a la mitad. Ninguno de ellos consume tiempo: son puras observaciones.
+Estos cinco controles resuelven de golpe una fracción sorprendente de los determinantes de examen y, en el resto de los casos, suelen reducir mucho el trabajo. Ninguno de ellos consume tiempo: son puras observaciones.
 :::
 
 ::: {.callout-caution}
@@ -344,7 +344,7 @@ $$
 ::: {.callout-note collapse="true"}
 ## Soluciones
 
-La tercera columna y la cuarta fila tienen un cero cada una. Desarrollamos por la **cuarta fila**, cuyos signos son $-,\,+,\,-,\,+$:
+Las filas segunda y cuarta y las columnas primera y tercera tienen un cero cada una. Desarrollamos, por ejemplo, por la **cuarta fila**, cuyos signos son $-,\,+,\,-,\,+$:
 
 $$
 |A| = -0 + 2\begin{vmatrix} 1 & -1 & 3 \\ 2 & 0 & 4 \\ -1 & 2 & 1 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 & 3 \\ 2 & 1 & 4 \\ -1 & 3 & 1 \end{vmatrix} + (-2)\begin{vmatrix} 1 & 2 & -1 \\ 2 & 1 & 0 \\ -1 & 3 & 2 \end{vmatrix}
@@ -402,7 +402,7 @@ $$
 
 Ese determinante tiene dos filas proporcionales —la segunda es $2{,}5$ veces la primera—, así que vale $0$. Por tanto $|A| = 0$.
 
-Hay un atajo aún más rápido: en la matriz original, las filas segunda y tercera son $(1,2,0,0)$ y $(4,5,0,0)$, y junto con la primera, $(3,0,0,0)$, forman tres filas que solo tienen dos posiciones no nulas. Tres líneas que viven en dos posiciones no pueden ser independientes, de modo que el determinante es necesariamente nulo.
+Hay un atajo aún más rápido: las columnas tercera, $(0,0,0,7)$, y cuarta, $(0,0,0,6)$, son proporcionales, así que $|A| = 0$ sin desarrollar nada. También se ve por filas: las filas segunda y tercera son $(1,2,0,0)$ y $(4,5,0,0)$, y junto con la primera, $(3,0,0,0)$, forman tres filas que solo tienen dos posiciones no nulas. Tres líneas que viven en dos posiciones no pueden ser independientes, de modo que el determinante es necesariamente nulo.
 :::
 
 **8 (avanzado).** Un determinante de orden $6$ se calcula por la definición. Si una persona tarda cinco segundos en formar cada producto de seis factores y sumarlo, ¿cuánto tiempo le llevaría? Compáralo con desarrollar por una fila que tenga cinco ceros.

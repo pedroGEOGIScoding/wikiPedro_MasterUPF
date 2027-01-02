@@ -566,7 +566,7 @@
         chips([
           {
             txt: 'Clàssic sense zeros', tip: 'els quatre menors cal calcular-los',
-            set: { A: '2 1 3 1\n1 0 2 4\n3 2 1 0\n1 1 1 1', linea: 'mejor' }, extra: reinicia
+            set: { A: '2 1 3 1\n1 2 2 4\n3 2 1 2\n1 1 1 1', linea: 'mejor' }, extra: reinicia
           },
           {
             txt: 'Amb una fila de tres zeros', tip: 'la millor línia deixa un sol menor',
@@ -894,8 +894,8 @@
             '<b>fes zeros</b>.');
         }
         h += parrafo('<b>Idea clau.</b> L\'arbre creix com el factorial. Cada zero que aconsegueixis a ' +
-          'la línia del desenvolupament <b>poda una branca sencera</b>: si en una columna hi ha tres zeros, dels' +
-          ' ' + n + ' fills del primer nivell sobreviu un només.');
+          'la línia del desenvolupament <b>poda una branca sencera</b>: si en una columna només queda un element no nul, dels' +
+          ' ' + n + ' fills del primer nivell només en sobreviu un.');
         return h;
       }, 'Mou el control lliscant entre 2 i 5. Aquest applet no necessita que escriguis cap matriu.'));
   };
@@ -1257,7 +1257,7 @@
             set: { A: '1/2 3 0 1\n0 -2 1 1\n1 1 1 0\n2 0 1 1', figuras: true }, extra: reinicia
           },
           {
-            txt: 'Triangular d\'ordre 4', tip: 'no fa falta ni un zero més',
+            txt: 'Triangular d\'ordre 4', tip: 'n\'hi ha prou amb la diagonal',
             set: { A: '2 5 1 3\n0 3 4 1\n0 0 -1 2\n0 0 0 4', figuras: true }, extra: reinicia
           },
           {
@@ -1286,6 +1286,11 @@
           h += aviso('Abans de fer un sol compte, fixa\'t: ' + S.esc(anula[0].descripcion) +
             ' Aquest determinant es pot donar per resolt <b>sense fer zeros</b>. Així i tot, el mètode ' +
             'de baix funciona i arriba al mateix número.');
+        }
+
+        var tri = props.filter(function (o) { return o.clave === 'triangular'; });
+        if (tri.length && !anula.length) {
+          h += aviso(S.esc(tri[0].descripcion) + ' No cal fer cap zero: els passos de sota només serveixen per comprovar-ho.');
         }
 
         h += titulo('Els passos, un a un (' + visible + ' de ' + N + ')');
@@ -1488,7 +1493,7 @@
         if (p.k && !esEnt(p.k)) fracK = true;
       }
       if (p.tipo === 'factor') factores++;
-      if (p.matriz && hayFracciones(p.matriz)) fracMat = true;
+      if (p.tipo !== 'inicio' && p.matriz && hayFracciones(p.matriz)) fracMat = true;
     });
     return {
       ops: ops, factores: factores, fracK: fracK, fracMat: fracMat,
@@ -1543,7 +1548,7 @@
             set: { A: '1 2 0 1 3\n0 1 1 2 1\n2 0 1 1 0\n1 1 2 0 1\n3 1 0 1 2', i: 1, j: 1, ver: false }
           },
           {
-            txt: 'Matriu amb fraccions', tip: 'el pivot fraccionari és el pitjor',
+            txt: 'Matriu amb fraccions', tip: 'compara\'l amb un pivot igual a 1',
             set: { A: '1/2 3 0\n2 1 1\n0 1 2', i: 1, j: 1, ver: false }
           }
         ])
@@ -1606,15 +1611,19 @@
           ['Resultat', K(FT(rMio.total)), K(FT(rAuto.total))]
         ]);
 
-        if (rMio.fracK || rMio.fracMat || rMio.factores > 0) {
-          h += aviso('<b>Avís: la teva elecció obliga a treballar amb fraccions.</b> Amb un pivot que ' +
-            'no val ' + K('\\pm 1') + ', el multiplicador ' + K('k = -a_{ij}/\\text{pivot}') +
-            ' no surt sencer, així que les matrius intermèdies s\'omplen de denominadors. Els comptes ' +
-            'continuen sent exactes i el resultat és el mateix, però la probabilitat d\'equivocar-se ' +
-            'es multiplica.');
+        var datosFrac = hayFracciones(A);
+        if (rMio.fracK || (rMio.fracMat && !datosFrac)) {
+          h += aviso('<b>Avís: la teva elecció obliga a treballar amb fraccions.</b> Amb un pivot que no val ' +
+            K('\\pm 1') + ' cal dividir per ell (aquí es treu factor comú de la seva fila), de manera que ' +
+            'les matrius intermèdies s\'omplen de denominadors. Els comptes continuen sent exactes i el ' +
+            'resultat és el mateix, però la probabilitat d\'equivocar-se es multiplica.');
+        } else if (rMio.factores > 0) {
+          h += aviso('<b>Avís: cal treure algun factor comú.</b> Quan el pivot no val ' + K('\\pm 1') +
+            ', es treu com a factor comú de la seva fila i aquest nombre queda fora multiplicant: no ' +
+            'l\'oblidis al final.');
         } else {
           h += bien('Bona elecció: el pivot val ' + K(FT(elegido)) + ', tots els ' +
-            'multiplicadors ' + K('k') + ' surten sencers i no apareix cap fracció.');
+            'multiplicadors ' + K('k') + ' surten sencers' + (datosFrac ? '.' : ' i no apareix cap fracció.'));
         }
         if (igF(rMio.total, rAuto.total)) {
           h += parrafo('Fixa\'t en l\'última fila de la taula: <b>les dues eleccions donen el mateix ' +
@@ -1836,7 +1845,7 @@
             }
           },
           {
-            txt: 'Triangular una d\'ordre 4', tip: 'només amb l\'operació innòcua',
+            txt: 'Començar a triangular (ordre 4)', tip: 'només amb l\'operació innòcua',
             set: { A: '1 2 3 1\n2 1 0 1\n0 1 1 1\n3 3 3 5', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: function () {
               hist.length = 0;

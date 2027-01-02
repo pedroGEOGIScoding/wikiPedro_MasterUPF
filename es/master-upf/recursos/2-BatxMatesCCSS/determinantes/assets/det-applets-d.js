@@ -566,7 +566,7 @@
         chips([
           {
             txt: 'Clásico sin ceros', tip: 'los cuatro menores hay que calcularlos',
-            set: { A: '2 1 3 1\n1 0 2 4\n3 2 1 0\n1 1 1 1', linea: 'mejor' }, extra: reinicia
+            set: { A: '2 1 3 1\n1 2 2 4\n3 2 1 2\n1 1 1 1', linea: 'mejor' }, extra: reinicia
           },
           {
             txt: 'Con una fila de tres ceros', tip: 'la mejor línea deja un solo menor',
@@ -894,7 +894,7 @@
             '<b>haz ceros</b>.');
         }
         h += parrafo('<b>Idea clave.</b> El árbol crece como el factorial. Cada cero que consigas en ' +
-          'la línea del desarrollo <b>poda una rama entera</b>: si en una columna hay tres ceros, de ' +
+          'la línea del desarrollo <b>poda una rama entera</b>: si en una columna solo queda un elemento no nulo, de ' +
           'los ' + n + ' hijos del primer nivel sobrevive uno solo.');
         return h;
       }, 'Mueve el deslizador entre 2 y 5. Este applet no necesita que escribas ninguna matriz.'));
@@ -1257,7 +1257,7 @@
             set: { A: '1/2 3 0 1\n0 -2 1 1\n1 1 1 0\n2 0 1 1', figuras: true }, extra: reinicia
           },
           {
-            txt: 'Triangular de orden 4', tip: 'no hace falta ni un cero más',
+            txt: 'Triangular de orden 4', tip: 'basta multiplicar la diagonal',
             set: { A: '2 5 1 3\n0 3 4 1\n0 0 -1 2\n0 0 0 4', figuras: true }, extra: reinicia
           },
           {
@@ -1286,6 +1286,11 @@
           h += aviso('Antes de hacer una sola cuenta, fíjate: ' + S.esc(anula[0].descripcion) +
             ' Este determinante se puede dar por resuelto <b>sin hacer ceros</b>. Aun así, el método ' +
             'de abajo funciona y llega al mismo número.');
+        }
+
+        var tri = props.filter(function (o) { return o.clave === 'triangular'; });
+        if (tri.length && !anula.length) {
+          h += aviso(S.esc(tri[0].descripcion) + ' No hace falta hacer ningún cero: los pasos de abajo solo sirven para comprobarlo.');
         }
 
         h += titulo('Los pasos, uno a uno (' + visible + ' de ' + N + ')');
@@ -1488,7 +1493,7 @@
         if (p.k && !esEnt(p.k)) fracK = true;
       }
       if (p.tipo === 'factor') factores++;
-      if (p.matriz && hayFracciones(p.matriz)) fracMat = true;
+      if (p.tipo !== 'inicio' && p.matriz && hayFracciones(p.matriz)) fracMat = true;
     });
     return {
       ops: ops, factores: factores, fracK: fracK, fracMat: fracMat,
@@ -1543,7 +1548,7 @@
             set: { A: '1 2 0 1 3\n0 1 1 2 1\n2 0 1 1 0\n1 1 2 0 1\n3 1 0 1 2', i: 1, j: 1, ver: false }
           },
           {
-            txt: 'Matriz con fracciones', tip: 'el pivote fraccionario es el peor',
+            txt: 'Matriz con fracciones', tip: 'compáralo con un pivote igual a 1',
             set: { A: '1/2 3 0\n2 1 1\n0 1 2', i: 1, j: 1, ver: false }
           }
         ])
@@ -1606,15 +1611,19 @@
           ['Resultado', K(FT(rMio.total)), K(FT(rAuto.total))]
         ]);
 
-        if (rMio.fracK || rMio.fracMat || rMio.factores > 0) {
-          h += aviso('<b>Aviso: tu elección obliga a trabajar con fracciones.</b> Con un pivote que ' +
-            'no vale ' + K('\\pm 1') + ', el multiplicador ' + K('k = -a_{ij}/\\text{pivote}') +
-            ' no sale entero, así que las matrices intermedias se llenan de denominadores. Las cuentas ' +
-            'siguen siendo exactas y el resultado es el mismo, pero la probabilidad de equivocarse ' +
-            'se multiplica.');
+        var datosFrac = hayFracciones(A);
+        if (rMio.fracK || (rMio.fracMat && !datosFrac)) {
+          h += aviso('<b>Aviso: tu elección obliga a trabajar con fracciones.</b> Con un pivote que no vale ' +
+            K('\\pm 1') + ' hay que dividir por él (aquí se saca como factor común de su fila), así que ' +
+            'las matrices intermedias se llenan de denominadores. Las cuentas siguen siendo exactas y el ' +
+            'resultado es el mismo, pero la probabilidad de equivocarse se multiplica.');
+        } else if (rMio.factores > 0) {
+          h += aviso('<b>Aviso: hay que sacar algún factor común.</b> Cuando el pivote no vale ' + K('\\pm 1') +
+            ', se saca como factor común de su fila y ese número queda fuera multiplicando: no lo ' +
+            'olvides al final.');
         } else {
           h += bien('Buena elección: el pivote vale ' + K(FT(elegido)) + ', todos los ' +
-            'multiplicadores ' + K('k') + ' salen enteros y no aparece ninguna fracción.');
+            'multiplicadores ' + K('k') + ' salen enteros' + (datosFrac ? '.' : ' y no aparece ninguna fracción.'));
         }
         if (igF(rMio.total, rAuto.total)) {
           h += parrafo('Fíjate en la última fila de la tabla: <b>las dos elecciones dan el mismo ' +
@@ -1836,7 +1845,7 @@
             }
           },
           {
-            txt: 'Triangular una de orden 4', tip: 'solo con la operación inocua',
+            txt: 'Empezar a triangular (orden 4)', tip: 'solo con la operación inocua',
             set: { A: '1 2 3 1\n2 1 0 1\n0 1 1 1\n3 3 3 5', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: function () {
               hist.length = 0;

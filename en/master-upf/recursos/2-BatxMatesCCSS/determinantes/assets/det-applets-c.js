@@ -1552,10 +1552,10 @@
         },
         { id: 'comprueba', label: 'Check all 2n lines', type: 'check', value: true },
         chips([
-          { txt: 'Order 3 without zeros', tip: 'the line does not matter: always three minors', set: { A: multilinea(ESC.tres), comprueba: true } },
+          { txt: 'Order 3 without zeros', tip: 'the line does not matter: always three minors', set: { A: multilinea('2 -1 3; 1 4 1; 5 2 -2'), comprueba: true } },
           { txt: 'Order 3 with zeros', tip: 'a column with two zeros', set: { A: multilinea(ESC.conCeros), comprueba: true } },
           { txt: 'Order 4 with many zeros', tip: 'the best line saves two minors', set: { A: multilinea(ESC.cuatroCeros), comprueba: true } },
-          { txt: 'Order 4 without zeros', tip: '4 minors of order 3, no way around it', set: { A: multilinea(ESC.cuatro), comprueba: true } },
+          { txt: 'Order 4 without zeros', tip: '4 minors of order 3, no way around it', set: { A: multilinea('1 2 1 3; 2 1 -1 2; 4 1 2 1; 3 1 1 -2'), comprueba: true } },
           { txt: 'Order 5', tip: 'here choosing well makes a big difference', set: { A: multilinea(ESC.cinco), comprueba: true } },
           { txt: 'Triangular', tip: 'the first column has all zeros except one', set: { A: multilinea(ESC.triangular), comprueba: true } },
           { txt: 'Identity', tip: 'minimum cost', set: { A: multilinea(ESC.identidad), comprueba: true } }
@@ -1807,6 +1807,11 @@
           }
         }
 
+        if (i1 === k1) { // sin cero
+          h += titulo('With the same line there is no zero');
+          h += parrafo('With ' + K('i = k') + ' nothing cancels: the sum is the expansion along that line and equals ' +
+            K('|A| = ' + FT(det)) + '. The zero only appears when the cofactors belong to a <b>different</b> line.');
+        } else {
         h += titulo('Why do we get zero?');
         var B = A.copia();
         for (q = 0; q < n; q++) {
@@ -1839,6 +1844,7 @@
               'value ' + K('|B| = 0') + '. That proves the property.');
           }
         }
+        } // fin i ≠ k
         h += M.tabla(['Case', 'What is added', 'How much it is'], [
           [K('i = k'), K('a_{i1}A_{i1} + \\dots + a_{in}A_{in}'), K('|A| = ' + FT(det))],
           [K('i \\ne k'), K('a_{i1}A_{k1} + \\dots + a_{in}A_{kn}'), K('0')]

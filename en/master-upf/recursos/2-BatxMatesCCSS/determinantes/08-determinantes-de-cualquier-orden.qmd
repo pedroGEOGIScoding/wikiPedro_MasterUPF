@@ -5,8 +5,8 @@ filename: 08-determinantes-de-cualquier-orden
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Repeated application of the development by cofactors to calculate determinants of order 4 and 5, complete example of order 4 solved by two different lines, example of order 5 with successive reductions, cost of the calculation by the definition versus the development by cofactors, counting of products and intermediate determinants and criteria of work organization, with resolved examples, typical errors and manipulable applets."
-categories: [Determinants, higher order, Development by Cofactors, Recursion, 2 Batx, CCSS Mathematics]
+description: Repeated application of cofactor expansion to calculate determinants of order 4 and 5, a complete example of order 4 solved along two different lines, an example of order 5 with successive reductions, the cost of calculating from the definition compared with cofactor expansion, a count of products and intermediate determinants and criteria for organising the work, with worked examples, typical mistakes and interactive applets.
+categories: [determinants, higher order, cofactor expansion, recursion, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,34 +20,34 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-Until the previous section, everything you knew how to calculate had a very clear limit: order $3$. The cross product formula serves the order $2$ and the Sarrus rule for the order $3$, and there ends the catalog of direct recipes. **Sarrus rule does not support any extension to order 4**: diagonals that are drawn on a square of $4\times 4$ produce eight products, and a determinant of $4$ he's twenty-four. It just doesn't add up.
+Until the previous section, everything you knew how to calculate had a very clear limit: order $3$. The cross-multiplication formula works for order $2$ and Sarrus' rule for order $3$, and that is the end of the list of direct recipes. **Sarrus' rule cannot be extended to order 4 in any way**: the diagonals drawn on a $4\times 4$ square produce eight products, and a determinant of order $4$ has twenty-four. It simply does not fit.
 
-The theorem of development by cofactors breaks that limit. If a determinant of order $4$ is written as the sum of four determinants of order $3$, and those we already know how to calculate, the problem is solved. And if we had a determinant of order $5$, we would write it as a sum of five of order $4$, each of which is decomposed into four of order $3$. The procedure has no ceiling: drop order in order until you reach a known terrain.
+The cofactor expansion theorem breaks that limit. If a determinant of order $4$ is written as a sum of four determinants of order $3$, and we already know how to calculate those, the problem is solved. And if we had a determinant of order $5$, we would write it as a sum of five of order $4$, each of which splits into four of order $3$. The procedure has no ceiling: it goes down order by order until it reaches familiar ground.
 
-That's what's called a **recursive method**: a method that solves a problem by reducing it to several equal but smaller problems, until reaching a case that is known to be solved directly.
+This is what is called a **recursive method**: a method that solves a problem by reducing it to several problems of the same kind but smaller, until it reaches a case that can be solved directly.
 
-In this section you will learn how to apply it in order and without getting lost, you will see how much it really costs in number of operations and you will understand why, starting from the order $4$, calculating without zeros is a bad business. It is that finding which will give rise to the method in the following paragraph.
+In this section you will learn to apply it in an orderly way without getting lost, you will see how much it really costs in number of operations and you will understand why, from order $4$ onwards, calculating without zeros is a bad deal. That finding is what will motivate the method of the next section.
 
 ## The recursive method
 
 ::: {.callout-note}
 ## General scheme
 
-To calculate an order determinant $n$ with $n > 3$:
+To calculate a determinant of order $n$ with $n > 3$:
 
-1. **Choose the line**—row or column—with more zeros.
-2. **Develop** by the cofactors of that line, writing the $n$ summands with their signs and discarding at first those that carry null element.
-3. Each summation contains a determinant of order $n-1$. If $n-1 = 3$, it is resolved with Sarrus; if $n - 1 = 2$, with the cross product; if it remains greater than $3$, **it returns to step 1** with it.
-4. Multiply each determinant by its element and by its sign, and add.
+1. **Choose the line** —row or column— with the most zeros.
+2. **Expand** by the cofactors of that line, writing the $n$ terms with their signs and discarding from the start those with a zero entry.
+3. Each term contains a determinant of order $n-1$. If $n-1 = 3$, it is solved with Sarrus; if it is greater than $3$, **go back to step 1** with it.
+4. Multiply each determinant by its entry and its sign, and add.
 :::
 
-Point 3 is the heart of the matter: the same procedure applies to the smaller determinants that appear. It is therefore advisable to work with a strict writing discipline: each intermediate determinant with a name ($D_1$, $D_2$, ...), its value calculated separately and the final sum assembled at the end. Trying to do it all in a single line of working is the fast track to error.
+Point 3 is the heart of the matter: the same procedure is applied to the subdeterminants as they appear. That is why it is worth working with strict writing discipline: each intermediate determinant with a name ($D_1$, $D_2$, …), its value calculated separately and the final sum assembled at the end. Trying to carry it all in a single line of working is the fast track to error.
 
 ## A determinant of order 4, step by step
 
-### Example solved 1: development by the column with more zeros
+### Worked example 1: expansion along the column with the most zeros
 
 Calculate
 
@@ -55,14 +55,14 @@ $$
 |A| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 3 & 4 & 2 & 0 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-**Step 1: Choose the line.** Count the zeros:
+**Step 1: choose the line.** We count the zeros:
 
-- the first one has $1$, the second one has $1$, the third none, the fourth one has $1$;
-- columns: the first none, the second has **two**, the third one is none, the fourth has $1$.
+- rows: the first has $1$, the second has $1$, the third none, the fourth has $1$;
+- columns: the first none, the second has **two**, the third none, the fourth has $1$.
 
-The winner is the **second column**, with two zeros. By developing it we save two determinants of order $3$ whole.
+The winner is the **second column**, with two zeros. Expanding along it saves us two whole determinants of order $3$.
 
-**Step 2: Write the development.** The signs of the column $2$, from top to bottom, are $-,\,+,\,-,\,+$, because $1+2 = 3$ it is odd. The elements are $0$, $4$, $-1$ and $0$:
+**Step 2: write the expansion.** The signs of column $2$, from top to bottom, are $-,\,+,\,-,\,+$, because $1+2 = 3$ is odd. The entries are $0$, $4$, $-1$ and $0$:
 
 $$
 |A| = -0\cdot\begin{vmatrix} 3 & 2 & 0 \\ 6 & 3 & 2 \\ 4 & 2 & 1 \end{vmatrix}
@@ -71,48 +71,48 @@ $$
 + 0\cdot\begin{vmatrix} 2 & 5 & 1 \\ 3 & 2 & 0 \\ 6 & 3 & 2 \end{vmatrix}
 $$
 
-The first and last addends are nullified. There are only two determinants of order $3$ to be calculated.
+The first and last terms vanish. Only two determinants of order $3$ are left to calculate.
 
-**Step 3: Solve the determinants of order 3.**
+**Step 3: solve the determinants of order 3.**
 
 $$
 D_1 = \begin{vmatrix} 2 & 5 & 1 \\ 6 & 3 & 2 \\ 4 & 2 & 1 \end{vmatrix}
 $$
 
-Positive products: $2\cdot 3\cdot 1 = 6$, $5\cdot 2\cdot 4 = 40$ and $1\cdot 6\cdot 2 = 12$; add up $58$. Negative products: $1\cdot 3\cdot 4 = 12$, $2\cdot 2\cdot 2 = 8$ and $5\cdot 6\cdot 1 = 30$; sum up $50$. Therefore $D_1 = 58 - 50 = 8$.
+Positive products: $2\cdot 3\cdot 1 = 6$, $5\cdot 2\cdot 4 = 40$ and $1\cdot 6\cdot 2 = 12$; they add up to $58$. Negative products: $1\cdot 3\cdot 4 = 12$, $2\cdot 2\cdot 2 = 8$ and $5\cdot 6\cdot 1 = 30$; they add up to $50$. Therefore $D_1 = 58 - 50 = 8$.
 
 $$
 D_2 = \begin{vmatrix} 2 & 5 & 1 \\ 3 & 2 & 0 \\ 4 & 2 & 1 \end{vmatrix}
 $$
 
-Positive products: $2\cdot 2\cdot 1 = 4$, $5\cdot 0\cdot 4 = 0$ and $1\cdot 3\cdot 2 = 6$; add up $10$. Negative products: $1\cdot 2\cdot 4 = 8$, $2\cdot 0\cdot 2 = 0$ and $5\cdot 3\cdot 1 = 15$; sum up $23$. Therefore $D_2 = 10 - 23 = -13$.
+Positive products: $2\cdot 2\cdot 1 = 4$, $5\cdot 0\cdot 4 = 0$ and $1\cdot 3\cdot 2 = 6$; they add up to $10$. Negative products: $1\cdot 2\cdot 4 = 8$, $2\cdot 0\cdot 2 = 0$ and $5\cdot 3\cdot 1 = 15$; they add up to $23$. Therefore $D_2 = 10 - 23 = -13$.
 
-**Step 4: Assemble.**
+**Step 4: assemble.**
 
 $$
 |A| = 4\cdot D_1 + 1\cdot D_2 = 4\cdot 8 + (-13) = 32 - 13 = 19
 $$
 
-The determinant is worth $19$.
+The determinant equals $19$.
 
 ::: {.callout-warning}
-## The sign of the third summing
+## The sign of the third term
 
-Look closely at the term $-(-1)\cdot D_2$. There are two negative signs at play and they are of a different nature: one comes from the other **position** $(3,2)$, whose sum of indices is odd, and the other is the **value** the Element $a_{32} = -1$. And when they are multiplied, it results in $+1\cdot D_2$, i.e. $+(-13)$.
+Look carefully at the term $-(-1)\cdot D_2$. There are two negative signs in play and they are of a different nature: one comes from the **position** $(3,2)$, whose index sum is odd, and the other is the **value** of the entry $a_{32} = -1$. Multiplying them gives $+1\cdot D_2$, that is, $+(-13)$.
 
-Writing it with parentheses, $-(-1)$, and not as $--1$, costs a second and avoids the most common error of the whole section.
+Writing it with brackets, $-(-1)$, and not as $--1$, takes one second and avoids the most common mistake of the whole section.
 :::
 
 ### Applet · Determinant of order 4 {.unnumbered}
 
-Write an order matrix $4$, choose the line you want to develop and follow the four commands with their sign, their element and their associated order determinant $3$. Experiment by solving the same matrix for two different lines—one with zeros and one without—and compare the number of order determinants $3$ that you have had to calculate in each case.
+Enter a matrix of order $4$, choose the line you want to expand along and follow the four terms with their sign, their entry and their associated determinant of order $3$. Experiment by solving the same matrix along two different lines —one with zeros and another without— and compare the number of determinants of order $3$ you had to calculate in each case.
 
 ::: {#panel-orden4 .applet-panel data-applet-det="orden4"}
 :::
 
-### Example solved 2: the same determinant by a worse line
+### Worked example 2: the same determinant along a worse line
 
-Let's repeat the above calculation by developing the **first row**, which only has a zero, to see what difference there is. The signs are $+,\,-,\,+,\,-$ and the elements, $2$, $0$, $5$ and $1$:
+We are going to repeat the previous calculation expanding along the **first row**, which has only one zero, to see what difference it makes. The signs are $+,\,-,\,+,\,-$ and the entries $2$, $0$, $5$ and $1$:
 
 $$
 |A| = 2\begin{vmatrix} 4 & 2 & 0 \\ -1 & 3 & 2 \\ 0 & 2 & 1 \end{vmatrix}
@@ -121,7 +121,7 @@ $$
 - 1\begin{vmatrix} 3 & 4 & 2 \\ 6 & -1 & 3 \\ 4 & 0 & 2 \end{vmatrix}
 $$
 
-Now we have to calculate **three** determinants of Order $3$ instead of two:
+Now we have to calculate **three** determinants of order $3$ instead of two:
 
 $$
 \begin{vmatrix} 4 & 2 & 0 \\ -1 & 3 & 2 \\ 0 & 2 & 1 \end{vmatrix} = (12 + 0 + 0) - (0 + 16 - 2) = 12 - 14 = -2
@@ -135,30 +135,30 @@ $$
 \begin{vmatrix} 3 & 4 & 2 \\ 6 & -1 & 3 \\ 4 & 0 & 2 \end{vmatrix} = (-6 + 48 + 0) - (-8 + 0 + 48) = 42 - 40 = 2
 $$
 
-And when assembling:
+And assembling:
 
 $$
 |A| = 2\cdot(-2) + 5\cdot 5 - 1\cdot 2 = -4 + 25 - 2 = 19
 $$
 
-Same result, $19$, as the theorem guarantees. But with a $50\,\%$ more work and, above all, with a $50\,\%$ more opportunity to be wrong. **Choosing the line well is not an elegance: it is a strategy of reducing errors.**
+Same result, $19$, as the theorem guarantees. But with $50\,\%$ more work and, above all, $50\,\%$ more chances of making a mistake. **Choosing the line well is not a matter of elegance: it is a strategy for reducing errors.**
 
 ## How much each method costs
 
 ::: {.callout-important}
-## The cost of calculation by definition
+## The cost of calculating from the definition
 
-By definition, an order determinant $n$ is the sum of **all** the possible products of $n$ elements, one from each row and one from each column, half with its sign and the other half with the opposite. How many products are there?
+By definition, a determinant of order $n$ is the sum of **all** possible products of $n$ entries, one from each row and one from each column, half of them with their sign and the other half with the opposite one. How many products are there?
 
-To form one of these products you have to choose an element from the first row—$n$ possibilities—, then one from the second row that does not repeat column—$n-1$ possibilities—, then one from the third—$n-2$—and so on until the rows are exhausted. In total:
+To form one of these products you have to choose an entry from the first row —$n$ possibilities—, then one from the second row without repeating a column —$n-1$ possibilities—, then one from the third —$n-2$— and so on until the rows run out. In total:
 
 $$
 n\cdot(n-1)\cdot(n-2)\cdots 2\cdot 1 = n!
 $$
 
-And half, $n!/2$, is positive and the other half negative. The concrete cases are eloquent:
+And half of them, $n!/2$, carry a positive sign and the other half a negative one. The specific cases speak for themselves:
 
-| Order $n$ | Outputs $n!$ | Positive | Negatives | Factors by product |
+| Order $n$ | Products $n!$ | Positive | Negative | Factors per product |
 |---|---|---|---|---|
 | $2$ | $2$ | $1$ | $1$ | $2$ |
 | $3$ | $6$ | $3$ | $3$ | $3$ |
@@ -166,38 +166,38 @@ And half, $n!/2$, is positive and the other half negative. The concrete cases ar
 | $5$ | $120$ | $60$ | $60$ | $5$ |
 | $6$ | $720$ | $360$ | $360$ | $6$ |
 
-In order $3$, those $6$ products are exactly those of the Sarrus rule: that is why the rule exists and is comfortable. In order $4$ they would need $24$ products of four factors each, without any mnemonic rule that helps to order them and distribute the signs well. It is humanly unfeasible without error. And in order $6$, $720$ products: not even worth thinking about.
+For order $3$, these $6$ products are exactly those of Sarrus' rule: that is why the rule exists and is convenient. For order $4$ you would need $24$ products of four factors each, without any memory aid to help you organise them and share out the signs correctly. It is humanly unworkable without errors. And for order $6$, $720$ products: it is not even worth thinking about.
 :::
 
 ::: {.callout-important}
-## The cost of development per cofactor
+## The cost of cofactor expansion
 
-Development by cofactors does not reduce the total number of multiplications – in the end, the products are the same **reorganize work into small, testable tasks**, and that changes everything in practice.
+Cofactor expansion produces the same $n!$ products as the definition; by taking out common factors it saves some multiplications (for order $4$ there are $40$ instead of $72$), but the cost still grows like $n!$. What it really contributes is that it **reorganises the work into small, checkable tasks**, and that changes everything in practice.
 
-If it is always developed by a zeroless line, an order determinant $n$ generates $n$ order determinants $n-1$; each of these generates $n-1$ order determinants $n-2$, and so on. The number of determinants of order $2$ that end up being calculated is
+If you always expand along a line without zeros, a determinant of order $n$ generates $n$ determinants of order $n-1$; each of these generates $n-1$ determinants of order $n-2$, and so on. The number of determinants of order $2$ that end up being calculated is
 
 $$
 n\cdot(n-1)\cdots 3 = \frac{n!}{2}
 $$
 
-- Order $4$: you get to $12$ determinants of Order $2$, grouped in $4$ determinants of Order $3$.
-- Order $5$: you get to $60$ determinants of Order $2$, grouped in $20$ of order $3$ and $5$ of order $4$.
+- Order $4$: you reach $12$ determinants of order $2$, grouped into $4$ determinants of order $3$.
+- Order $5$: you reach $60$ determinants of order $2$, grouped into $20$ of order $3$ and $5$ of order $4$.
 
-Now, **each zero of the chosen line deletes an entire branch from the tree**. If in the order $4$ the line has two zeros, the work is reduced to half; if it has three, to the fourth part. That’s the real margin for improvement, and it’s huge.
+Now then, **each zero in the chosen line removes a whole branch of the tree**. If for order $4$ the line has two zeros, the work is halved; if it has three, it drops to a quarter. That is the real room for improvement, and it is huge.
 
-The practical conclusion is that if the matrix does not bring zeros, they must be manufactured before developing.
+The practical conclusion is that of the next section: if the matrix comes with no zeros, you have to make them before expanding.
 :::
 
-### Applet · Cost of calculation {.unnumbered}
+### Applet · Cost of the calculation {.unnumbered}
 
-Choose the range of orders (from $2$ to $6$) and the scale, and see how many multiplications each route needs: the general definition, cofactor expansion with no zeros, and expansion after creating zeros. Look especially at the jump from order $4$ to order $5$ to see why factorial growth makes direct calculation impractical.
+Choose the range of orders (from $2$ to $6$) and the scale, and see how many multiplications each route requires: the general definition, cofactor expansion without any zeros and expansion after making zeros. Pay particular attention to the jump from order $4$ to order $5$ to get an idea of why factorial growth makes direct calculation unworkable.
 
 ::: {#panel-coste .applet-panel data-applet-det="coste"}
 :::
 
 ## A determinant of order 5
 
-### Example solved 3: two successive reductions
+### Worked example 3: two successive reductions
 
 Calculate
 
@@ -205,15 +205,15 @@ $$
 |N| = \begin{vmatrix} 1 & 2 & 0 & 0 & 2 \\ -2 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & -2 \\ 1 & 2 & 3 & 0 & 1 \\ -1 & 2 & -2 & 0 & 1 \end{vmatrix}
 $$
 
-**The first reduction.** The fourth column is $(0,\ 0,\ 1,\ 0,\ 0)$: it has four zeros and a single non-zero element. It's the best possible line. By developing it, only the summand corresponding to $a_{34} = 1$, whose sign is $(-1)^{3+4} = -1$, survives:
+**First reduction.** The fourth column is $(0,\ 0,\ 1,\ 0,\ 0)$: it has four zeros and a single non-zero entry. It is the best possible line. Expanding along it, only the term corresponding to $a_{34} = 1$ survives, with sign $(-1)^{3+4} = -1$:
 
 $$
 |N| = -1\cdot\begin{vmatrix} 1 & 2 & 0 & 2 \\ -2 & 0 & 0 & 1 \\ 1 & 2 & 3 & 1 \\ -1 & 2 & -2 & 1 \end{vmatrix}
 $$
 
-We have gone from order $5$ to order $4$ without calculating anything.
+In one stroke we have gone from order $5$ to order $4$ without calculating anything.
 
-**Second reduction.** The Determinant of Order $4$ what is left, let us call it $K$, the third column is $(0,\ 0,\ 3,\ -2)$ and has two zeros. We developed it; the signs are $+,\,-,\,+,\,-$:
+**Second reduction.** In the determinant of order $4$ that remains, call it $K$, the third column is $(0,\ 0,\ 3,\ -2)$ and it has two zeros. We expand along it; the signs are $+,\,-,\,+,\,-$:
 
 $$
 K = +0 - 0 + 3\begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ -1 & 2 & 1 \end{vmatrix} - (-2)\begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ 1 & 2 & 1 \end{vmatrix}
@@ -225,13 +225,13 @@ $$
 E_1 = \begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ -1 & 2 & 1 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot(-1) = -2$ and $2\cdot(-2)\cdot 2 = -8$; add up $-10$. Negative products: $2\cdot 0\cdot(-1) = 0$, $1\cdot 1\cdot 2 = 2$ and $2\cdot(-2)\cdot 1 = -4$; sum up $-2$. Then $E_1 = -10 - (-2) = -8$.
+Positive products: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot(-1) = -2$ and $2\cdot(-2)\cdot 2 = -8$; they add up to $-10$. Negative products: $2\cdot 0\cdot(-1) = 0$, $1\cdot 1\cdot 2 = 2$ and $2\cdot(-2)\cdot 1 = -4$; they add up to $-2$. So $E_1 = -10 - (-2) = -8$.
 
 $$
 E_2 = \begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ 1 & 2 & 1 \end{vmatrix}
 $$
 
-Positive products: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot 1 = 2$ and $2\cdot(-2)\cdot 2 = -8$; add up $-6$. Negative products: $2\cdot 0\cdot 1 = 0$, $1\cdot 1\cdot 2 = 2$ and $2\cdot(-2)\cdot 1 = -4$; sum up $-2$. Then $E_2 = -6 - (-2) = -4$.
+Positive products: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot 1 = 2$ and $2\cdot(-2)\cdot 2 = -8$; they add up to $-6$. Negative products: $2\cdot 0\cdot 1 = 0$, $1\cdot 1\cdot 2 = 2$ and $2\cdot(-2)\cdot 1 = -4$; they add up to $-2$. So $E_2 = -6 - (-2) = -4$.
 
 **Assembly.**
 
@@ -243,11 +243,11 @@ $$
 |N| = -1\cdot K = -(-32) = 32
 $$
 
-The Determinant of Order $5$ okay $32$, and to get it we have only calculated **two** determinants of Order $3$. Without zeros, it would have taken 20.
+The determinant of order $5$ equals $32$, and to obtain it we have only calculated **two** determinants of order $3$. Without zeros, twenty would have been needed.
 
 ### Applet · Recursive calculation {.unnumbered}
 
-Choose the order (from $2$ to $5$) and look at the recursion tree: each determinant splits into determinants of lower order until reaching order $2$, which can be done mentally. There is no matrix to enter, because the applet counts the **work**, it does not compute numbers. Check that order $5$ produces $60$ determinants of order $2$, and think how many branches you would save at each level if the chosen line had zeros: every zero element prunes a whole branch.
+Choose the order (from $2$ to $5$) and look at the recursion tree: each determinant splits into others of lower order until it reaches order $2$, which is solved mentally. There is no matrix to enter, because the applet counts the **work**, it does not calculate numbers. Check that for order $5$ there are $60$ determinants of order $2$ and think how many branches you would save at each level if the chosen line had zeros: each zero entry prunes a whole branch.
 
 ::: {#panel-recursivo .applet-panel data-applet-det="recursivo"}
 :::
@@ -255,56 +255,56 @@ Choose the order (from $2$ to $5$) and look at the recursion tree: each determin
 ::: {.callout-tip}
 ## The strategy of looking before writing
 
-Before you begin to develop any determinant of order $4$ or higher, spend fifteen seconds on this:
+Before starting to expand any determinant of order $4$ or higher, spend fifteen seconds on this:
 
-1. **Is there a line of zeros?** Then the determinant is $0$ and you are done.
-2. **Are two lines the same or proportional?** So it goes $0$ as well.
-3. **Is it triangular or diagonal?** So it's the product of the main diagonal.
-4. **Is it possible to get a common factor from a line?** Take it out: the numbers get smaller and the remaining determinant is easier.
-5. **What is the line with the most zeros?** That is the line of development.
+1. **Is there a line of zeros?** Then the determinant is $0$ and that is the end of it.
+2. **Are there two equal or proportional lines?** Then it is $0$ as well.
+3. **Is it triangular or diagonal?** Then it is the product of the main diagonal.
+4. **Can a common factor be taken out of some line?** Take it out: the numbers get smaller and the remaining determinant is easier.
+5. **Which line has the most zeros?** That is the line to expand along.
 
-These five checks immediately solve a surprising share of exam determinants and, in the other cases, cut the work in half. None of them are time-consuming: they are pure observations.
+These five checks settle a surprising fraction of exam determinants at a stroke and, in the remaining cases, usually reduce the work a lot. None of them takes any time: they are pure observations.
 :::
 
 ::: {.callout-caution}
-## Typical Errors in High Orders
+## Typical mistakes with high orders
 
-- **Lose the thread of signs.** With four or five addends, each with its position sign and possibly negative element, it is easy to dislodge. Solution: Write the line signs **before** to write nothing else, like a strip: $+\ -\ +\ -$.
-- **Miscopying the submatrix.** It is the most expensive error, because it is not detected until the end and forces to redo everything. Physically cross out the row and column above the statement before copying.
-- **Try applying Sarrus to order 4.** There is no version of the Sarrus rule for order $4$ or higher. The diagonals of a square $4\times 4$ give eight products and require twenty-four. Any answer thus obtained is incorrect.
-- **Develop by a bad line having a good one.** It does not give a wrong result, but multiplies the work and the chances of failure.
-- **Do not check the result.** If the determinant should come out whole and comes out with fractions, there is an error in some step; check before delivering.
+- **Losing track of the signs.** With four or five terms, each with its position sign and a possibly negative entry, it is easy to get muddled. Solution: write the signs of the line **before** writing anything else, as a strip: $+\ -\ +\ -$.
+- **Copying the submatrix wrongly.** It is the most expensive mistake, because it is not detected until the end and forces you to redo everything. Physically cross out the row and column on the statement before copying.
+- **Trying to apply Sarrus to order 4.** There is no version of Sarrus' rule for order $4$ or higher. The diagonals of a $4\times 4$ square give eight products and twenty-four are needed. Any answer obtained this way is wrong.
+- **Expanding along a poor line when there is a good one.** It does not give a wrong result, but it multiplies the work and the chances of failure.
+- **Not checking the result.** If the determinant should come out as an integer and comes out with fractions, there is a mistake in some step; check before handing it in.
 :::
 
 ::: {.callout-tip}
 ## How a computer does it
 
-Numerical software **does not** use cofactor expansion for large matrices. The reason is exactly what we have just counted: the number of operations grows like $n!$, and with $n = 20$ that is more than two quintillion products: a home computer would take years to compute them all.
+A numerical computing program does **not** use cofactor expansion for large matrices. The reason is exactly the one we have just described: the number of operations grows like $n!$, and with $n = 20$ that is more than two quintillion products: a home computer would take years to calculate them all.
 
-What a computer does is row-reduce the matrix with elementary transformations—Gauss’ method—and then multiply the diagonal elements, keeping track of the sign changes produced by row exchanges. This procedure has a cost proportional to $n^3$: for $n = 20$ it is about eight thousand operations, a sigh.
+What a computer does is reduce the matrix to echelon form with elementary row operations —Gauss's method— and then multiply the diagonal entries, keeping track of the sign changes produced by row swaps. That procedure has a cost proportional to $n^3$: for $n = 20$ it is about eight thousand operations, a breeze.
 
-The method in the following section, making zeros before developing, is precisely the manual version of that same idea, and is the one used in practice in Baccalaureate for orders $4$ and $5$.
+The method of the next section, making zeros before expanding, is precisely the manual version of that same idea, and it is the one used in practice in Baccalaureate for orders $4$ and $5$.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- The development by cofactors allows to calculate determinants of **any order**, applying it repeatedly until reaching the order $3$ or $2$.
-- Sarrus' rule **cannot extend** beyond the order $3$.
-- A determinant of order $n$ has $n!$ products in its definition: $24$ in order $4$, $120$ in order $5$, $720$ in order $6$.
-- Develop by a zeroless line leads, cascading, to $n!/2$ determinants of Order $2$.
-- **Each zero on the chosen line removes an entire branch from the calculation.** Therefore, the choice of line is decisive.
-- It is convenient to name the intermediate determinants ($D_1$, $D_2$, ...), calculate them separately and assemble them at the end.
-- Before developing, always check if the determinant is solved only by the properties: zero line, proportional lines, triangular shape or common factors.
-- If there are no zeros, they are manufactured with the property of adding to one line a multiple of another, as will be seen in section 2.9.
+- Cofactor expansion lets us calculate determinants of **any order**, applying it repeatedly until reaching order $3$ or $2$.
+- Sarrus' rule **cannot be extended** beyond order $3$.
+- A determinant of order $n$ has $n!$ products in its definition: $24$ for order $4$, $120$ for order $5$, $720$ for order $6$.
+- Expanding along a line without zeros leads, in a cascade, to $n!/2$ determinants of order $2$.
+- **Each zero in the chosen line removes a whole branch of the calculation.** That is why the choice of line is decisive.
+- It is worth naming the intermediate determinants ($D_1$, $D_2$, …), calculating them separately and assembling them at the end.
+- Before expanding, always check whether the determinant can be settled by the properties alone: line of zeros, proportional lines, triangular form or common factors.
+- If there are no zeros, they are made with the property of adding to a line a multiple of another, as we will see in section 2.9.
 
-## Proposed exercises
+## Practice exercises
 
-**1 (basic).** How many products does the definition of an order determinant have? $4$? And how many are positive?
+**1 (basic).** How many products does the definition of a determinant of order $4$ have? And how many are positive?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-$4! = 24$ products, of which $12$ they show a positive sign and $12$ negative. Each product has four factors, one from each row and one from each column.
+$4! = 24$ products, of which $12$ carry a positive sign and $12$ a negative one. Each product has four factors, one from each row and one from each column.
 :::
 
 **2 (basic).** Calculate $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 2 & 3 & 0 & 0 \\ 4 & 5 & -1 & 0 \\ 6 & 7 & 8 & 2 \end{vmatrix}$.
@@ -312,13 +312,13 @@ $4! = 24$ products, of which $12$ they show a positive sign and $12$ negative. E
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-The matrix is triangular lower, so the determinant is the product of the main diagonal:
+The matrix is lower triangular, so the determinant is the product of the main diagonal:
 
 $$
 1\cdot 3\cdot(-1)\cdot 2 = -6
 $$
 
-It can also be obtained by developing by the first row, which has three zeros: it is $1$ by a determinant of order $3$ which in turn is triangular.
+It can also be obtained by expanding along the first row, which has three zeros: what is left is $1$ times a determinant of order $3$ which in turn is triangular.
 :::
 
 **3 (basic).** Calculate $\begin{vmatrix} 2 & 1 & 3 & 0 \\ 0 & 0 & 5 & 0 \\ 1 & 2 & 1 & 4 \\ 3 & 0 & 2 & 1 \end{vmatrix}$.
@@ -326,25 +326,25 @@ It can also be obtained by developing by the first row, which has three zeros: i
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-The second row has three zeroes. Its only non-zero element is $a_{23} = 5$, with sign $(-1)^{2+3} = -1$:
+The second row has three zeros. Its only non-zero entry is $a_{23} = 5$, with sign $(-1)^{2+3} = -1$:
 
 $$
 |A| = -5\begin{vmatrix} 2 & 1 & 0 \\ 1 & 2 & 4 \\ 3 & 0 & 1 \end{vmatrix}
 $$
 
-By Sarrus: positive $2\cdot 2\cdot 1 = 4$, $1\cdot 4\cdot 3 = 12$, $0$; suman $16$. Negatives: $0$, $2\cdot 4\cdot 0 = 0$, $1\cdot 1\cdot 1 = 1$; sumn $1$. The Determinant of Order $3$ okay $15$, then
+By Sarrus: positive $2\cdot 2\cdot 1 = 4$, $1\cdot 4\cdot 3 = 12$, $0$; they add up to $16$. Negative: $0$, $2\cdot 4\cdot 0 = 0$, $1\cdot 1\cdot 1 = 1$; they add up to $1$. The determinant of order $3$ equals $15$, so
 
 $$
 |A| = -5\cdot 15 = -75
 $$
 :::
 
-**4 (medium).** Calculate $\begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 1 & 0 & 4 \\ -1 & 3 & 2 & 1 \\ 0 & 2 & 1 & -2 \end{vmatrix}$ by reasonably choosing the line.
+**4 (intermediate).** Calculate $\begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 1 & 0 & 4 \\ -1 & 3 & 2 & 1 \\ 0 & 2 & 1 & -2 \end{vmatrix}$, choosing the line with a reason.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-The third column and the fourth row each have a zero. We developed for the **fourth Row**, whose signs are $-,\,+,\,-,\,+$:
+The second and fourth rows and the first and third columns each have one zero. We expand, for instance, along the **fourth row**, whose signs are $-,\,+,\,-,\,+$:
 
 $$
 |A| = -0 + 2\begin{vmatrix} 1 & -1 & 3 \\ 2 & 0 & 4 \\ -1 & 2 & 1 \end{vmatrix} - 1\begin{vmatrix} 1 & 2 & 3 \\ 2 & 1 & 4 \\ -1 & 3 & 1 \end{vmatrix} + (-2)\begin{vmatrix} 1 & 2 & -1 \\ 2 & 1 & 0 \\ -1 & 3 & 2 \end{vmatrix}
@@ -371,66 +371,66 @@ $$
 $$
 :::
 
-**5 (medium).** Without calculating anything, say how much it is worth $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 5 & 1 & 0 & 7 \\ 3 & 3 & 3 & 3 \end{vmatrix}$.
+**5 (intermediate).** Without calculating anything, say what $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 5 & 1 & 0 & 7 \\ 3 & 3 & 3 & 3 \end{vmatrix}$ equals.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-Okay $0$, because the second row is twice the first: $F_2 = 2F_1$. A determinant with two proportional lines is null. There is absolutely no need to develop anything.
+It equals $0$, because the second row is twice the first: $F_2 = 2F_1$. A determinant with two proportional lines is zero. There is no need to expand anything at all.
 :::
 
-**6 (medium).** In a determinant of order $5$, a column has four zeros. How many determinants of order $3$ does it have to be calculated at most?
+**6 (intermediate).** In a determinant of order $5$, a column has four zeros. How many determinants of order $3$ have to be calculated at most?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-When developing by that column only a summand remains, with a determinant of order $4$. If that determinant of order $4$ if there were no zeros, you would have to calculate them **four** determinants of Order $3$.
+Expanding along that column leaves only one term, with a determinant of order $4$. If that determinant of order $4$ had no zeros, its **four** determinants of order $3$ would have to be calculated.
 
-So the maximum is $4$, compared to $20$ that would be needed if the initial column did not have zeros. In the solved example 3, thanks to the zeros of the order determinant $4$, two were sufficient.
+So the maximum is $4$, compared with the $20$ that would be needed if the initial column had no zeros. In worked example 3, thanks to the zeros of the determinant of order $4$, two were enough.
 :::
 
-**7 (medium).** Calculate $\begin{vmatrix} 3 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 4 & 5 & 0 & 0 \\ 2 & 1 & 7 & 6 \end{vmatrix}$ and explain the result.
+**7 (intermediate).** Calculate $\begin{vmatrix} 3 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 4 & 5 & 0 & 0 \\ 2 & 1 & 7 & 6 \end{vmatrix}$ and explain the result.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-Developing by the front row remains $3$ by the determinant of order $3$ formed by the rows $2$, $3$ and $4$ and the columns $2$, $3$ and $4$:
+Expanding along the first row leaves $3$ times the determinant of order $3$ formed by rows $2$, $3$ and $4$ and columns $2$, $3$ and $4$:
 
 $$
 |A| = 3\begin{vmatrix} 2 & 0 & 0 \\ 5 & 0 & 0 \\ 1 & 7 & 6 \end{vmatrix}
 $$
 
-That determinant has two proportional rows—the second is $2{,}5$ times the first—so it is valid $0$. Therefore $|A| = 0$.
+That determinant has two proportional rows —the second is $2.5$ times the first—, so it equals $0$. Therefore $|A| = 0$.
 
-There is an even faster shortcut: in the original matrix, the second and third rows are $(1,2,0,0)$ and $(4,5,0,0)$, and together with the first, $(3,0,0,0)$, form three rows that only have two non-zero positions. Three lines living in two positions cannot be independent, so the determinant is necessarily zero.
+There is an even quicker shortcut: the third column, $(0,0,0,7)$, and the fourth, $(0,0,0,6)$, are proportional, so $|A| = 0$ without expanding anything. It can also be seen by rows: the second and third rows are $(1,2,0,0)$ and $(4,5,0,0)$, and together with the first, $(3,0,0,0)$, they form three rows that have only two non-zero positions. Three lines living in two positions cannot be independent, so the determinant is necessarily zero.
 :::
 
-**8 (advanced).** A determinant of order $6$ is calculated by the definition. If a person takes five seconds to form each six-factor product and add it together, how long would it take? Compare it to developing for a row that has five zeros.
+**8 (advanced).** A determinant of order $6$ is calculated from the definition. If someone takes five seconds to form each product of six factors and add it, how long would it take them? Compare this with expanding along a row that has five zeros.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-By definition there are $6! = 720$ products. At five seconds each, $3600$ seconds, that is, **an entire hour** of uninterrupted and faultless calculation, something unrealistic.
+By the definition there are $6! = 720$ products. At five seconds each, $3600$ seconds, that is, **a whole hour** of uninterrupted, faultless calculation, which is hardly realistic.
 
-With a row of five zeros, the development leaves a single determinant of order $5$; if this in turn is worked with zeros, it immediately reaches the order $3$. The difference between the two ways is not one of degree, it is one of nature: that is why no one calculates determinants by the definition beyond the order $3$.
+With a row of five zeros, the expansion leaves a single determinant of order $5$; if this in turn is worked with zeros, order $3$ is reached quickly. The difference between the two routes is not one of degree, it is one of kind: that is why nobody calculates determinants from the definition beyond order $3$.
 :::
 
-**9 (advanced).** It justifies that the determinant of an upper triangular matrix of order $n$ is the product of the elements of its main diagonal, using the development by cofactors.
+**9 (advanced).** Justify that the determinant of an upper triangular matrix of order $n$ is the product of the entries on its main diagonal, using cofactor expansion.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-It is reasoned by successive reduction. In an upper triangular matrix, the first column is $(a_{11},\ 0,\ 0,\ \dots,\ 0)$. Developing by it, all the summands are annulled except the first, which bears sign $+$:
+We argue by successive reduction. In an upper triangular matrix, the first column is $(a_{11},\ 0,\ 0,\ \dots,\ 0)$. Expanding along it, all the terms vanish except the first one, which carries the sign $+$:
 
 $$
 |A| = a_{11}\cdot\begin{vmatrix} a_{22} & a_{23} & \cdots \\ 0 & a_{33} & \cdots \\ \vdots & \vdots & \ddots \end{vmatrix}
 $$
 
-The determinant that remains is of order $n-1$ and **again is triangular superior**, because when removing the first row and the first column the structure of zeros is preserved. Repeating the argument is extracted $a_{22}$, $a_{33}$, and so on, until you reach a determinant of order $1$ equal to $a_{nn}$. In total:
+The remaining determinant is of order $n-1$ and it is **again upper triangular**, because removing the first row and the first column preserves the structure of zeros. Repeating the argument we extract $a_{22}$, $a_{33}$, and so on, until we reach a determinant of order $1$ equal to $a_{nn}$. In total:
 
 $$
 |A| = a_{11}a_{22}a_{33}\cdots a_{nn}
 $$
 
-The same reasoning, developed by the first row rather than by the first column, serves for the lower triangles.
+The same argument, expanding along the first row instead of the first column, works for lower triangular matrices.
 :::

@@ -566,7 +566,7 @@
         chips([
           {
             txt: 'Classic without zeros', tip: 'the four minors have to be calculated',
-            set: { A: '2 1 3 1\n1 0 2 4\n3 2 1 0\n1 1 1 1', linea: 'mejor' }, extra: reinicia
+            set: { A: '2 1 3 1\n1 2 2 4\n3 2 1 2\n1 1 1 1', linea: 'mejor' }, extra: reinicia
           },
           {
             txt: 'With a row of three zeros', tip: 'the best line leaves only one minor',
@@ -630,7 +630,7 @@
 
         h += titulo('Level 2 · splitting it into four determinants of order 3');
         h += parrafo('The determinant is the sum of the products of the elements of the chosen ' +
-          'line by their cofactors: ' + K('|A| = \\sum a_{ij}\\cdot A_{ij}') + ', and each cofactor is ' +
+          'line by their cofactors: ' + K('|A| = \\sum a_{ij}\\cdot A_{ij}') + ', and each cofactor ' +
           'is ' + K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + ', with ' + K('\\alpha_{ij}') +
           ' a determinant of <b>order 3</b>. That is the recursion: order 4 rests on order 3.');
         h += caja('Proposed expansion', D.tex);
@@ -894,7 +894,7 @@
             '<b>create zeros</b>.');
         }
         h += parrafo('<b>Key idea.</b> The tree grows like the factorial. Every zero you get in ' +
-          'the line of expansion <b>prunes a whole branch</b>: if a column has three zeros, of the ' +
+          'the line of expansion <b>prunes a whole branch</b>: if a column has only one non-zero entry, of ' +
           'the ' + n + ' first-level branches only one survives.');
         return h;
       }, 'Move the slider between 2 and 5. This applet does not need you to write any matrices.'));
@@ -1257,7 +1257,7 @@
             set: { A: '1/2 3 0 1\n0 -2 1 1\n1 1 1 0\n2 0 1 1', figuras: true }, extra: reinicia
           },
           {
-            txt: 'Triangular order 4', tip: 'no zero needs to be created',
+            txt: 'Triangular order 4', tip: 'just multiply the diagonal',
             set: { A: '2 5 1 3\n0 3 4 1\n0 0 -1 2\n0 0 0 4', figuras: true }, extra: reinicia
           },
           {
@@ -1286,6 +1286,11 @@
           h += aviso('Before doing a single calculation, look: ' + S.esc(anula[0].descripcion) +
             ' This determinant can be solved <b>without creating zeros</b>. Even so, the method ' +
             'below works and reaches the same number.');
+        }
+
+        var tri = props.filter(function (o) { return o.clave === 'triangular'; });
+        if (tri.length && !anula.length) {
+          h += aviso(S.esc(tri[0].descripcion) + ' No zeros are needed: the steps below only serve to check it.');
         }
 
         h += titulo('The steps, one by one (' + visible + ' of ' + N + ')');
@@ -1488,7 +1493,7 @@
         if (p.k && !esEnt(p.k)) fracK = true;
       }
       if (p.tipo === 'factor') factores++;
-      if (p.matriz && hayFracciones(p.matriz)) fracMat = true;
+      if (p.tipo !== 'inicio' && p.matriz && hayFracciones(p.matriz)) fracMat = true;
     });
     return {
       ops: ops, factores: factores, fracK: fracK, fracMat: fracMat,
@@ -1543,7 +1548,7 @@
             set: { A: '1 2 0 1 3\n0 1 1 2 1\n2 0 1 1 0\n1 1 2 0 1\n3 1 0 1 2', i: 1, j: 1, ver: false }
           },
           {
-            txt: 'Matrix with fractions', tip: 'a fractional pivot is the worst',
+            txt: 'Matrix with fractions', tip: 'compare it with a pivot equal to 1',
             set: { A: '1/2 3 0\n2 1 1\n0 1 2', i: 1, j: 1, ver: false }
           }
         ])
@@ -1606,15 +1611,19 @@
           ['Result', K(FT(rMio.total)), K(FT(rAuto.total))]
         ]);
 
-        if (rMio.fracK || rMio.fracMat || rMio.factores > 0) {
-          h += aviso('<b>Careful: your choice forces you to work with fractions.</b> With a pivot that ' +
-            'is not ' + K('\\pm 1') + ', the multiplier ' + K('k = -a_{ij}/\\text{pivot}') +
-            ' is not a whole number, so the intermediate matrices fill up with denominators. The calculations ' +
-            'are still exact and the result is the same, but the chance of making a mistake ' +
-            'multiplies.');
+        var datosFrac = hayFracciones(A);
+        if (rMio.fracK || (rMio.fracMat && !datosFrac)) {
+          h += aviso('<b>Careful: your choice forces you to work with fractions.</b> With a pivot that is not ' +
+            K('\\pm 1') + ' you have to divide by it (here it is taken out as a common factor of its ' +
+            'row), so the intermediate matrices fill up with denominators. The calculations are still ' +
+            'exact and the result is the same, but the chance of making a mistake multiplies.');
+        } else if (rMio.factores > 0) {
+          h += aviso('<b>Careful: a common factor has to be taken out.</b> When the pivot is not ' + K('\\pm 1') +
+            ', it is taken out as a common factor of its row and that number stays outside as a ' +
+            'multiplier: do not forget it at the end.');
         } else {
           h += bien('Good choice: the pivot is ' + K(FT(elegido)) + ', all the ' +
-            'multipliers ' + K('k') + ' are integers and no fraction appears.');
+            'multipliers ' + K('k') + ' are integers' + (datosFrac ? '.' : ' and no fraction appears.'));
         }
         if (igF(rMio.total, rAuto.total)) {
           h += parrafo('Look at the last row of the table: <b>the two choices give the same ' +
@@ -1836,7 +1845,7 @@
             }
           },
           {
-            txt: 'Triangularize one of order 4', tip: 'only with the harmless operation',
+            txt: 'Start triangularizing (order 4)', tip: 'only with the harmless operation',
             set: { A: '1 2 3 1\n2 1 0 1\n0 1 1 1\n3 3 3 5', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: function () {
               hist.length = 0;

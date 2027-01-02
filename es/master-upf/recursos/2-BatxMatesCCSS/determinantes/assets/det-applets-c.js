@@ -1552,10 +1552,10 @@
         },
         { id: 'comprueba', label: 'Comprobar las 2n líneas', type: 'check', value: true },
         chips([
-          { txt: 'Orden 3 sin ceros', tip: 'da igual la línea: tres menores siempre', set: { A: multilinea(ESC.tres), comprueba: true } },
+          { txt: 'Orden 3 sin ceros', tip: 'da igual la línea: tres menores siempre', set: { A: multilinea('2 -1 3; 1 4 1; 5 2 -2'), comprueba: true } },
           { txt: 'Orden 3 con ceros', tip: 'una columna con dos ceros', set: { A: multilinea(ESC.conCeros), comprueba: true } },
           { txt: 'Orden 4 con muchos ceros', tip: 'la mejor línea ahorra tres menores', set: { A: multilinea(ESC.cuatroCeros), comprueba: true } },
-          { txt: 'Orden 4 sin ceros', tip: 'cuatro menores de orden 3 sí o sí', set: { A: multilinea(ESC.cuatro), comprueba: true } },
+          { txt: 'Orden 4 sin ceros', tip: 'cuatro menores de orden 3 sí o sí', set: { A: multilinea('1 2 1 3; 2 1 -1 2; 4 1 2 1; 3 1 1 -2'), comprueba: true } },
           { txt: 'Orden 5', tip: 'aquí elegir bien se nota mucho', set: { A: multilinea(ESC.cinco), comprueba: true } },
           { txt: 'Triangular', tip: 'la primera columna tiene todo ceros menos uno', set: { A: multilinea(ESC.triangular), comprueba: true } },
           { txt: 'Identidad', tip: 'coste mínimo', set: { A: multilinea(ESC.identidad), comprueba: true } }
@@ -1807,6 +1807,11 @@
           }
         }
 
+        if (i1 === k1) { // sin cero
+          h += titulo('Con la misma línea no hay cero');
+          h += parrafo('Con ' + K('i = k') + ' no se anula nada: la suma es el desarrollo por esa línea y vale ' +
+            K('|A| = ' + FT(det)) + '. El cero aparece solo cuando los adjuntos son de <b>otra</b> línea.');
+        } else {
         h += titulo('Por qué sale cero');
         var B = A.copia();
         for (q = 0; q < n; q++) {
@@ -1839,6 +1844,7 @@
               'propio ' + K('|B| = 0') + '. Eso demuestra la propiedad.');
           }
         }
+        } // fin i ≠ k
         h += M.tabla(['Caso', 'Qué se suma', 'Cuánto vale'], [
           [K('i = k'), K('a_{i1}A_{i1} + \\dots + a_{in}A_{in}'), K('|A| = ' + FT(det))],
           [K('i \\ne k'), K('a_{i1}A_{k1} + \\dots + a_{in}A_{kn}'), K('0')]
