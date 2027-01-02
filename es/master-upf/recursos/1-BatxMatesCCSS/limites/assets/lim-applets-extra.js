@@ -137,7 +137,7 @@
   LX.epsilondelta = function (root) {
     var out = shell(root, 'Applet · La definición rigurosa', [
       'La definición formal dice: $\\lim_{x \\to a}f(x)=L$ si para todo $\\varepsilon\\gt 0$ existe un $\\delta\\gt 0$ tal que, si $0\\lt \\left|x-a\\right|\\lt \\delta$, entonces $\\left|f(x)-L\\right|\\lt \\varepsilon$.',
-      'En lenguaje llano: por estrecha que sea la banda horizontal de altura $\\varepsilon$ alrededor de $L$, siempre puedo encontrar una banda vertical de anchura $\\delta$ alrededor de $a$ donde la función no se escapa.',
+      'En lenguaje llano: por estrecha que sea la banda horizontal $(L-\\varepsilon,\\,L+\\varepsilon)$, siempre puedo encontrar una banda vertical $(a-\\delta,\\,a+\\delta)$ en la que la función no se sale de la banda horizontal (sin contar el propio punto $a$).',
       'Mueve $\\varepsilon$ y observa cuánto hay que estrechar $\\delta$. El applet calcula el mayor $\\delta$ que sirve.',
       'Ejemplo del libro: para $\\lim_{x \\to 1}(2x+3)=5$ basta tomar $\\delta=\\dfrac{\\varepsilon}{2}$.'
     ],
@@ -201,7 +201,7 @@
 
   LX.liminf = function (root) {
     var out = shell(root, 'Applet · Límite de una función en el infinito', [
-      'Si consideramos la expresión de $f(x)$ como el término general de una sucesión, el límite de la función cuando $x$ tiende a infinito coincide con el límite de la sucesión.',
+      'Si $f(x)$ tiene límite cuando $x$ tiende a infinito, ese límite coincide con el de la sucesión $a_n=f(n)$ que se obtiene al sustituir $x$ por $n$.',
       'Por eso todo lo aprendido con sucesiones se reutiliza aquí, con una novedad: ahora también podemos ir hacia $-\\infty$.',
       'Cuidado con el recíproco: la sucesión $\\sin(\\pi n)$ vale siempre $0$, pero la función $\\sin(\\pi x)$ oscila y <b>no tiene límite</b>. Pruébalo con <code>sin(pi*x)</code>.',
       'Ejemplos del libro: <code>2/x</code> tiende a $0$ por los dos lados; <code>(4*x^3+2*x)/(x^3-7)</code> tiende a $4$ por los dos lados.',

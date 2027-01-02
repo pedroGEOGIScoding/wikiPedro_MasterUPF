@@ -847,7 +847,7 @@
 
   reg('curvatura', function (node) {
     var o = shell(node, 'Applet \u00b7 Curvatura y puntos de inflexión', [
-      'La segunda derivada mide como gira la tangente. Si ' + T("f''>0") +
+      'La segunda derivada mide cómo gira. Si ' + T("f''>0") +
         ' la curva es ' + key('convexa') + ', con forma de valle. Si ' + T("f''<0") +
         ' es ' + key('cóncava') + ', con forma de loma.',
       'Donde ' + T("f''") + ' cambia de signo hay un ' + key('punto de inflexión') + '.',
@@ -1202,7 +1202,7 @@
         'extremos y curvatura.',
       'El applet resuelve las cuatro y las explica en orden.',
       'Prueba <code>x^3-3x^2+2</code>, <code>x^4-2x^2</code>, <code>-x^3+3x</code>.',
-      'Fíjate en como el ' + key('grado') + ' y el ' + key('signo del coeficiente principal') +
+      'Fíjate en cómo el ' + key('grado') + ' y el ' + key('signo del coeficiente principal') +
         ' deciden por sí solos hacia dónde se van las ramas.'
     ].concat(SINTAXIS));
 

@@ -988,7 +988,7 @@
           h += S.expr('Lo que queda tras dividir por todas ellas', T(Rr.resto));
           if (S.pGrado(Rr.resto) >= 1) {
             h += '<p class="ap-note">Ese factor ya no tiene raíces racionales: si es de grado 2 se termina con la fórmula ' +
-              'de segundo grado, y si es de grado mayor puede que no haya raíces elementales.</p>';
+              'de segundo grado, y si es de grado mayor puede que no se pueda resolver con los métodos de este curso.</p>';
           }
         } else {
           h += '<p class="ap-warn">Ningún candidato da resto 0: este polinomio no tiene raíces racionales. ' +
@@ -1129,25 +1129,27 @@
         if (!(x > 0) || !(y > 0)) throw Error('Solo existe el logaritmo de números positivos: x e y deben ser mayores que 0.');
 
         var L = function (t) { return logb(t, b); };
-        var bt = S.kf(b, 6);
+        var esE = Math.abs(b - Math.E) < 1e-6;
+        var bt = esE ? 'e' : S.kf(b, 6);
+        var lg = esE ? '\\ln ' : '\\log_{' + bt + '} ';
         var h = S.expr('Definición de logaritmo',
-          '\\log_{' + bt + '} N = c \\iff ' + bt + '^{\\,c} = N');
+          lg + 'N = c \\iff ' + bt + '^{\\,c} = N');
         h += S.kvs([
-          K('\\log_{' + bt + '} ' + S.kf(x, 6) + ' = ' + num(L(x), d)),
-          K('\\log_{' + bt + '} ' + S.kf(y, 6) + ' = ' + num(L(y), d)),
+          K(lg + S.kf(x, 6) + ' = ' + num(L(x), d)),
+          K(lg + S.kf(y, 6) + ' = ' + num(L(y), d)),
           K(bt + '^{' + num(L(x), d) + '} \\approx ' + num(Math.pow(b, L(x)), d))
         ]);
 
         var props = [
-          ['Producto', '\\log_{' + bt + '}(x\\,y)', L(x * y), '\\log_{' + bt + '} x + \\log_{' + bt + '} y', L(x) + L(y)],
-          ['Cociente', '\\log_{' + bt + '}\\dfrac{x}{y}', L(x / y), '\\log_{' + bt + '} x - \\log_{' + bt + '} y', L(x) - L(y)],
-          ['Potencia', '\\log_{' + bt + '} x^{' + S.kf(p, 4) + '}', L(Math.pow(x, p)), S.kf(p, 4) + '\\log_{' + bt + '} x', p * L(x)],
-          ['Base', '\\log_{' + bt + '} ' + bt, L(b), '1', 1],
-          ['Unidad', '\\log_{' + bt + '} 1', L(1), '0', 0],
-          ['Inversa', bt + '^{\\log_{' + bt + '} x}', Math.pow(b, L(x)), 'x', x],
-          ['Cambio de base (neperianos)', '\\log_{' + bt + '} x', L(x), '\\dfrac{\\ln x}{\\ln ' + bt + '}', Math.log(x) / Math.log(b)],
-          ['Cambio de base (decimales)', '\\log_{' + bt + '} x', L(x), '\\dfrac{\\log x}{\\log ' + bt + '}', Math.log10(x) / Math.log10(b)],
-          ['Recíproco', '\\log_{' + bt + '} x', L(x), '\\dfrac{1}{\\log_{x} ' + bt + '}',
+          ['Producto', lg + '(x\\,y)', L(x * y), lg + 'x + ' + lg + 'y', L(x) + L(y)],
+          ['Cociente', lg + '\\dfrac{x}{y}', L(x / y), lg + 'x - ' + lg + 'y', L(x) - L(y)],
+          ['Potencia', lg + 'x^{' + S.kf(p, 4) + '}', L(Math.pow(x, p)), S.kf(p, 4) + lg + 'x', p * L(x)],
+          ['Base', lg + bt, L(b), '1', 1],
+          ['Unidad', lg + '1', L(1), '0', 0],
+          ['Inversa', bt + '^{' + lg + 'x}', Math.pow(b, L(x)), 'x', x],
+          ['Cambio de base (neperianos)', lg + 'x', L(x), '\\dfrac{\\ln x}{\\ln ' + bt + '}', Math.log(x) / Math.log(b)],
+          ['Cambio de base (decimales)', lg + 'x', L(x), '\\dfrac{\\log x}{\\log ' + bt + '}', Math.log10(x) / Math.log10(b)],
+          ['Recíproco', lg + 'x', L(x), '\\dfrac{1}{\\log_{x} ' + bt + '}',
             Math.abs(x - 1) < 1e-12 ? Infinity : 1 / (Math.log(b) / Math.log(x))]
         ];
         var filas = props.map(function (pr) {
@@ -1166,7 +1168,7 @@
           '<div class="eq-check-caja"><b>Logaritmo neperiano</b><br>' + K('\\ln ' + S.kf(x, 6) + ' = ' + num(Math.log(x), d)) +
           '<br><span class="ap-key">base ' + K('e \\approx 2{,}718281828') + '</span></div>' +
           '<div class="eq-check-caja"><b>Cambio de base</b><br>' +
-          K('\\log_{' + bt + '} ' + S.kf(x, 6) + ' = \\dfrac{\\ln ' + S.kf(x, 6) + '}{\\ln ' + bt + '} = ' + num(L(x), d)) +
+          K(lg + S.kf(x, 6) + ' = \\dfrac{\\ln ' + S.kf(x, 6) + '}{\\ln ' + bt + '} = ' + num(L(x), d)) +
           '<br><span class="ap-key">así se calcula cualquier base con la calculadora</span></div></div>';
         h += '<p class="ap-note">Fíjate en lo que <b>no</b> hay en la tabla: no existe ninguna propiedad para ' +
           K('\\log_a (x + y)') + '. El logaritmo de una suma no se puede descomponer, y confundirlo con ' +
@@ -1308,7 +1310,7 @@
           { txt: '2^(x+1) = 32', tip: 'potencia exacta', set: { b: '2', e: 'x+1', n: '32' } },
           { txt: '3^(x²−1) = 81', tip: 'lleva a una cuadrática', set: { b: '3', e: 'x^2-1', n: '81' } },
           { txt: '3^(1−x²) = 1/27', tip: 'exponente negativo', set: { b: '3', e: '1-x^2', n: '1/27' } },
-          { txt: '5^(x²−5x+6) = 1', tip: 'todo número elevado a 0 vale 1', set: { b: '5', e: 'x^2-5x+6', n: '1' } },
+          { txt: '5^(x²−5x+6) = 1', tip: 'toda base positiva elevada a 0 vale 1', set: { b: '5', e: 'x^2-5x+6', n: '1' } },
           { txt: '2^x = 10', tip: 'no es potencia exacta: logaritmos', set: { b: '2', e: 'x', n: '10' } },
           { txt: '7^(2x−1) = 3', tip: 'vía logarítmica', set: { b: '7', e: '2x-1', n: '3' } },
           { txt: '2^x = −4', tip: 'imposible: la exponencial es positiva', set: { b: '2', e: 'x', n: '-4' } },

@@ -207,7 +207,7 @@
     for (i = 0; i < 2; i++) {
       if (s.ecus[i].trivial) {
         throw Error('En la ecuación (' + (i + 1) + ') han desaparecido las dos incógnitas: al pasar todo ' +
-          'a un miembro queda algo del tipo 0 = k. Escribe una ecuación con x o con y, por ejemplo 2x+3y=12.');
+          'a un miembro queda algo del tipo 0 = 5. Escribe una ecuación con x o con y, por ejemplo 2x+3y=12.');
       }
     }
     return s;
@@ -580,7 +580,7 @@
           leyenda: [{ color: COL.azul, texto: 'soluciones de la ecuación' }],
           titulo: 'Las infinitas soluciones forman una recta',
           label: 'Recta de soluciones de la ecuación',
-          cap: 'Los puntos de la tabla son solo siete de los infinitos puntos de la recta.'
+          cap: 'Los puntos de la tabla son solo ' + tv.puntos.length + ' de los infinitos puntos de la recta.'
         }));
         return h;
       }));
@@ -1349,7 +1349,7 @@
             'Geometría y álgebra dicen lo mismo: un punto de corte ⟺ una única solución.';
         } else if (d.tipo === 'SI') {
           conclusion = 'No hay <b>ningún</b> punto que cumpla las dos ecuaciones a la vez. ' +
-            'Al resolver aparece un absurdo del tipo $0 = k$ con $k \\neq 0$: eso es, algebraicamente, ' +
+            'Al resolver aparece un absurdo del tipo $0 = c$ con $c \\neq 0$: eso es, algebraicamente, ' +
             'el paralelismo de las rectas.';
         } else {
           conclusion = 'Todos los puntos de la recta cumplen las dos ecuaciones. ' +

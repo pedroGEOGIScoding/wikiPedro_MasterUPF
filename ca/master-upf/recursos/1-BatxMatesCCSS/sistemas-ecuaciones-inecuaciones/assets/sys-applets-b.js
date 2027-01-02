@@ -76,7 +76,7 @@
   var S = window.SYS;
   if (!S) {
     if (window.console && console.error) {
-      console.error('sistemes sys-applets-b.js necessita sys-applets.js carregat abans.');
+      console.error('[sistemes] sys-applets-b.js necessita sys-applets.js carregat abans.');
     }
     return;
   }
@@ -93,7 +93,7 @@
   function lin() {
     if (!S.parseSistema || !S.gauss || !S.discute) {
       throw Error('No s\'ha carregat la capa d\'àlgebra lineal (sys-applets-lin.js). ' +
-        'Torna a carregar la pàgina, si l\'avís persisteix, avisa el professor.');
+        'Torna a carregar la pàgina; si l\'avís persisteix, avisa el professor.');
     }
     return S;
   }
@@ -136,7 +136,7 @@
       try {
         var h = fn(v, ctl, out, api);
         return (h === undefined || h === null || h === '')
-          ? '<div class="mx-bad">No hi ha res a mostrar encara: revisa les dades que heu escrit.</div>'
+          ? '<div class="mx-bad">Encara no hi ha res a mostrar: revisa les dades que has escrit.</div>'
           : h;
       } catch (e) {
         var m = (e && e.message) ? e.message : 'No he pogut calcular amb aquestes dades.';
@@ -178,7 +178,7 @@
       .filter(function (l) { return l !== ''; });
     if (!lineas.length) {
       throw Error('Escriu ' + etiqueta + ': una fila per línia i els nombres separats per espais. ' +
-        'Exemple de matriu ampliada 3×4:\n1 1 6\n2 -1 1 3\n1 2 -1 4');
+        'Exemple de matriu ampliada 3×4:\n1 1 1 6\n2 -1 1 3\n1 2 -1 4');
     }
     if (filas && lineas.length !== filas) {
       throw Error(etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1) + ' ha de tenir ' + filas +
@@ -190,7 +190,7 @@
       if (cols && trozos.length !== cols) {
         throw Error('La fila ' + (i + 1) + ' té ' + trozos.length + ' números i hauria de tenir ' + cols +
           '. Separa els nombres amb espais i escriu un 0 on falti un coeficient. ' +
-          'Els nombres poden ser sencers (3, -2), decimals amb coma (0,5) o fraccions (3/4).');
+          'Els nombres poden ser enters (3, -2), decimals amb coma (0,5) o fraccions (3/4).');
       }
       return trozos.map(function (t) { return FR(t); });
     });
@@ -214,7 +214,7 @@
     var s = lin().parseSistema(txt, vars);
     if (minEc && s.m < minEc) {
       throw Error('Aquest applet necessita almenys ' + minEc + ' equacions i només has escrit ' + s.m +
-        '. Escriu una equació per línia, per exemple:\n2x-3y+z=5\nx+i-z=0\n3x+2y=7');
+        '. Escriu una equació per línia, per exemple:\n2x-3y+z=5\nx+y-z=0\n3x+2y=7');
     }
     if (maxEc && s.m > maxEc) {
       throw Error('Aquest applet admet com a molt ' + maxEc + ' equacions i has escrit ' + s.m + '.');
@@ -228,7 +228,7 @@
     G.pasos.forEach(function (p, i) {
       if (desde && i < desde) return;
       var cuerpo = (p.op ? KD(p.op) : '') + KD(lin().matTex(p.M, { aug: aug }));
-      h += S.paso(i === 0 ? 'inicio' : String(i), '<p>' + p.desc + '</p>' + cuerpo,
+      h += S.paso(i === 0 ? 'inici' : String(i), '<p>' + p.desc + '</p>' + cuerpo,
         i === 0 ? 'sysb-paso0' : '');
     });
     return h;
@@ -368,13 +368,187 @@
     return S.pResta(S.pSuma(S.pSuma(t1, t2), t3), S.pSuma(S.pSuma(t4, t5), t6));
   }
 
+  /* Coeficiente·variable con su signo, como se escribe a mano. */
+  function termK(p, v) {
+    var nz = p.filter(function (c) { return c.n !== 0n; }).length;
+    if (!nz) return { s: '', t: '' };
+    if (nz > 1) return { s: '+', t: '\\left(' + polTex(p) + '\\right)' + v };
+    var neg = p.some(function (c) { return c.n < 0n; });
+    var t = polTex(neg ? p.map(function (c) { return c.opuesto(); }) : p);
+    return { s: neg ? '-' : '+', t: (t === '1' ? '' : t) + v };
+  }
+  function filaSistema(a, b, c) {
+    var x = termK(a, 'x'), y = termK(b, 'y');
+    var izq = x.t ? (x.s === '-' ? '-' : '') + x.t : '';
+    var op = y.t ? (x.t ? y.s : (y.s === '-' ? '-' : '')) : '';
+    return izq + ' & ' + op + ' & ' + (y.t || (x.t ? '' : '0')) + ' & = & ' + polTex(c);
+  }
+  /* Factor de un producto: entre paréntesis si es negativo o tiene varios términos. */
+  function factorK(p) {
+    var t = polTex(p);
+    var nz = p.filter(function (c) { return c.n !== 0n; }).length;
+    return (nz > 1 || t.charAt(0) === '-') ? '\\left(' + t + '\\right)' : t;
+  }
+  function textoRaices(lista) {
+    return lista.map(function (n) { return 'k = ' + (n.frac ? FT(n.frac) : n.tex); }).join(', \\quad ');
+  }
+  /* Raíces reales (racionales e irracionales) de una lista de polinomios. */
+  function raicesDe(polis) {
+    var out = [];
+    polis.forEach(function (p) {
+      if (S.pEsCero(p)) return;
+      (lin().solUni(p).raices || []).forEach(function (n) {
+        if (!out.some(function (m) { return Math.abs(m.val - n.val) < 1e-9; })) out.push(n);
+      });
+    });
+    return out.sort(function (a, b) { return a.val - b.val; });
+  }
+  /* ------------------------------------------------------------------
+     Escalonamiento con parámetro. Solo intercambios de filas y
+     F_i -> a·F_i - q(k)·F_j con a constante distinta de 0: son válidos
+     para cualquier valor de k (nunca se divide ni se multiplica por
+     una expresión que pueda valer 0).
+     ------------------------------------------------------------------ */
+  function mcmDen(q) {
+    var m = 1n;
+    q.forEach(function (c) {
+      var a = m, b = c.d;
+      while (b) { var t = a % b; a = b; b = t; }
+      m = m / a * c.d;
+    });
+    return m;
+  }
+  function multQ(q) {                       /* «- (k+1)», «+ 2», «- k» */
+    var nz = q.filter(function (c) { return c.n !== 0n; });
+    if (nz.length === 1) {
+      var neg = nz[0].n < 0n;
+      var t = polTex(neg ? S.pEscala(q, -1) : q);
+      return (neg ? '+ ' : '- ') + (t === '1' ? '' : t);
+    }
+    return '- \\left(' + polTex(q) + '\\right)';
+  }
+  function gaussK(P) {
+    var M = P.map(function (f) { return f.slice(); });
+    var n = M[0].length - 1, pasos = [], r = 0, col, i, guarda;
+    var F = function (i) { return 'F_{' + (i + 1) + '}'; };
+    var copia = function () { return M.map(function (f) { return f.slice(); }); };
+    var unidad = function (p) { return Math.abs(p[p.length - 1].val()) === 1 ? 0 : 1; };
+    for (col = 0; col < n && r < M.length; col++) {
+      for (guarda = 0; guarda < 20; guarda++) {
+        var nz = [];
+        for (i = r; i < M.length; i++) if (!S.pEsCero(M[i][col])) nz.push(i);
+        if (!nz.length) break;
+        /* pivote: la expresión de menor grado; entre números, mejor 1 o -1 */
+        nz.sort(function (a, b) {
+          return (S.pGrado(M[a][col]) - S.pGrado(M[b][col])) ||
+            (unidad(M[a][col]) - unidad(M[b][col])) || (a - b);
+        });
+        var piv = nz[0];
+        if (piv !== r) {
+          var tmp = M[r]; M[r] = M[piv]; M[piv] = tmp;
+          pasos.push({ op: F(r) + ' \\leftrightarrow ' + F(piv), M: copia() });
+        }
+        var ops = [], quedan = false;
+        for (i = r + 1; i < M.length; i++) {
+          if (S.pEsCero(M[i][col])) continue;
+          var q = S.pDiv(M[i][col], M[r][col]).q;
+          var a = new Frac(mcmDen(q), 1n);
+          var qa = S.pEscala(q, a);
+          M[i] = M[i].map(function (x, j) { return S.pResta(S.pEscala(x, a), S.pMult(qa, M[r][j])); });
+          var at = a.n === 1n && a.d === 1n ? '' : FT(a);
+          ops.push(F(i) + ' \\to ' + at + F(i) + ' ' + multQ(qa) + F(r));
+          if (!S.pEsCero(M[i][col])) quedan = true;
+        }
+        if (ops.length) pasos.push({ op: ops.join(', \\quad '), M: copia() });
+        if (!quedan) break;
+      }
+      if (!S.pEsCero(M[r][col])) r++;
+    }
+    return { M: M, pasos: pasos };
+  }
+  /* Matriz de polinomios con los pivotes recuadrados. */
+  function matEscTex(M) {
+    var colspec = 'c'.repeat(M[0].length - 1) + '|c';
+    var filas = M.map(function (fila) {
+      var piv = -1, j;
+      for (j = 0; j < fila.length - 1; j++) if (!S.pEsCero(fila[j])) { piv = j; break; }
+      return fila.map(function (p, j) { return j === piv ? '\\boxed{' + polTex(p) + '}' : polTex(p); }).join(' & ');
+    });
+    return '\\left(\\begin{array}{' + colspec + '}' + filas.join(' \\\\ ') + '\\end{array}\\right)';
+  }
+  function factorizadoK(p) {
+    if (S.pGrado(p) < 2) return polTex(p);
+    var Fz = S.factorizaPol(p);
+    if (!Fz.lineales.length) return polTex(p);
+    var t = S.factorizaTexPol(Fz, 'k');
+    return t && t !== polTex(p) ? polTex(p) + ' = ' + t : polTex(p);
+  }
+
+  function compruebaGrado(Dk) {
+    if (S.pGrado(Dk) >= 3 && S.pGrado(S.raicesRacionales(Dk).resto) >= 3) throw Error('El determinant queda de grau 3 o més i no es pot factoritzar amb els mètodes d’aquest curs. Fes servir coeficients de primer grau en k.');
+  }
+  /* Rango con tolerancia: solo para los valores irracionales de k. */
+  function rangoNum(M) {
+    var A = M.map(function (f) { return f.slice(); }), r = 0, col, i, j, m = 1;
+    A.forEach(function (f) { f.forEach(function (x) { m = Math.max(m, Math.abs(x)); }); });
+    for (col = 0; col < A[0].length && r < A.length; col++) {
+      var p = -1, best = 1e-8 * m;
+      for (i = r; i < A.length; i++) if (Math.abs(A[i][col]) > best) { best = Math.abs(A[i][col]); p = i; }
+      if (p < 0) continue;
+      var tmp = A[r]; A[r] = A[p]; A[p] = tmp;
+      for (i = r + 1; i < A.length; i++) {
+        var q = A[i][col] / A[r][col];
+        for (j = col; j < A[0].length; j++) A[i][j] -= q * A[r][j];
+      }
+      r++;
+    }
+    return r;
+  }
+  /* Rangos y tipo para un valor crítico (exacto si es racional). P = matriz ampliada en k. */
+  function casoK(P, raiz, vars) {
+    var n = vars.length;
+    if (raiz.frac) {
+      var M = P.map(function (f) { return f.map(function (p) { return evalK(p, raiz.frac); }); });
+      var D = lin().discute(M.map(function (f) { return f.slice(0, n); }), M.map(function (f) { return f[n]; }), vars);
+      return { rA: D.rA, rAb: D.rAb, tipo: D.tipo, M: M };
+    }
+    var N = P.map(function (f) {
+      return f.map(function (p) {
+        var v = 0, i;
+        for (i = p.length - 1; i >= 0; i--) v = v * raiz.val + numF(p[i]);
+        return v;
+      });
+    });
+    var rA = rangoNum(N.map(function (f) { return f.slice(0, n); })), rAb = rangoNum(N);
+    return { rA: rA, rAb: rAb, tipo: rA < rAb ? 'SI' : (rA === n ? 'SCD' : 'SCI'), M: null };
+  }
+  /* Si |A| es siempre 0: valores de k que cambian la discusión y caso general. */
+  function casosDetNulo(P, vars) {
+    var n = vars.length, menores = [], i, j, c;
+    var menor = function (filas, cols) {
+      return detPol(filas.map(function (i) { return cols.map(function (j) { return P[i][j]; }); }));
+    };
+    var pares = [[0, 1], [0, 2], [1, 2], [0, 3], [1, 3], [2, 3]].filter(function (q) { return q[1] <= n; });
+    var filas2 = n === 2 ? [[0, 1]] : [[0, 1], [0, 2], [1, 2]];
+    filas2.forEach(function (fi) { pares.forEach(function (co) { menores.push(menor(fi, co)); }); });
+    if (n === 3) [[0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach(function (co) { menores.push(menor([0, 1, 2], co)); });
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) menores.push(P[i][j]);
+    var cand = raicesDe(menores);
+    var libre = [[13, 7], [17, 5], [-23, 9], [31, 11]].map(function (q) { return new Frac(q[0], q[1]); })
+      .filter(function (f) { return !cand.some(function (r) { return Math.abs(r.val - numF(f)) < 1e-6; }); })[0];
+    var general = casoK(P, { frac: libre }, vars);
+    var especiales = cand.map(function (r) { return { raiz: r, caso: casoK(P, r, vars) }; })
+      .filter(function (x) { return x.caso.rA !== general.rA || x.caso.rAb !== general.rAb; });
+    return { general: general, especiales: especiales };
+  }
+
   /* Texto explicativo de la discusión, común a varios applets. */
   function bloqueDiscusion(D) {
     var h = S.kvs([
       'rg(A) = <b>' + D.rA + '</b>',
       'rg(A|B) = <b>' + D.rAb + '</b>',
       'incògnites: <b>' + D.n + '</b>',
-      'tipo: <b>' + D.tipo + '</b>'
+      'tipus: <b>' + D.tipo + '</b>'
     ]);
     h += '<p class="sysb-txt">' + S.texifica(D.texto) + '</p>';
     return h;
@@ -383,8 +557,8 @@
   /* Solución (única o paramétrica) presentada con cariño. */
   function bloqueSolucion(D) {
     if (D.tipo === 'SI') {
-      return '<p class="ap-warn">En esglaonar apareix una fila del tipus ' + K('0 = k') + ' amb ' +
-        K('k \\neq 0') + ', que és un absurd: <b>el sistema no té solució</b>.</p>';
+      return '<p class="ap-warn">En escalonar apareix una fila del tipus ' + K('0 = c') + ' amb ' +
+        K('c \\neq 0') + ', que és un absurd: <b>el sistema no té solució</b>.</p>';
     }
     if (D.tipo === 'SCD') {
       return S.resultado(K(solTexto(D.vars, D.sol)), 'solució única del sistema');
@@ -425,7 +599,7 @@
         var A = sis.A, b = sis.b;
         var D = lin().discute(A, b, ['x', 'y']);
 
-        var h = caja('Sistema tal com ho ha llegit la miniaplicació', lin().sisTex(A, b, ['x', 'y']));
+        var h = caja('Sistema tal com l\'ha llegit l\'applet', lin().sisTex(A, b, ['x', 'y']));
         h += '<div class="sysb-tipo">' + insignia(D.tipo) + '</div>';
 
         /* --- razones de los coeficientes --- */
@@ -497,7 +671,7 @@
       'Els sis coeficients del sistema ' +
       K('\\left\\{\\begin{array}{l} a x + b y = c \\\\ a\'x + b\'y = c\' \\end{array}\\right.') +
       ' poden ser números o expressions amb el paràmetre ' + K('k') + '. ' +
-      'Escriu sencers (<code>3</code>, <code>-2</code>), decimals amb coma (<code>0,5</code>), ' +
+      'Escriu enters (<code>3</code>, <code>-2</code>), decimals amb coma (<code>0,5</code>), ' +
       'fraccions (<code>3/4</code>) o expressions en <code>k</code> (<code>k</code>, <code>k-1</code>, ' +
       '<code>2k+3</code>, <code>k^2</code>). Mou el lliscador per a veure què passa a les rectes; ' +
       'la taula de discussió calcula els <b>valors crítics exactes</b> de ' + K('k') + '.',
@@ -512,8 +686,8 @@
         chips([
           { txt: 'kx+y=3 · 4x+ky=6', tip: 'valors crítics k = 2 i k = −2', set: { a1: 'k', b1: '1', c1: '3', a2: '4', b2: 'k', c2: '6', k: 2 } },
           { txt: 'SCD per a gairebé tot k', tip: 'un únic valor crític', set: { a1: '1', b1: '2', c1: '3', a2: 'k', b2: '4', c2: '6', k: 1 } },
-          { txt: 'SCI en el valor crític', tip: 'les dues rectes es fundin', set: { a1: '1', b1: '2', c1: '3', a2: '2', b2: '4', c2: 'k', k: 6 } },
-          { txt: 'SI en el valor crític', tip: 'rectes paral·leles', set: { a1: '1', b1: '2', c1: '3', a2: '2', b2: '4', c2: '5', k: 1 } },
+          { txt: 'SCI en el valor crític', tip: 'les dues rectes es fonen', set: { a1: '1', b1: '2', c1: '3', a2: '2', b2: '4', c2: 'k', k: 6 } },
+          { txt: 'SI en el valor crític', tip: 'a k = 2 les rectes són paral·leles', set: { a1: '1', b1: '1', c1: '3', a2: 'k', b2: '2', c2: '4', k: 2 } },
           { txt: 'Sense valors crítics', tip: 'sempre SCD', set: { a1: '1', b1: '0', c1: 'k', a2: '0', b2: '1', c2: '2', k: 3 } },
           { txt: 'Paràmetre quadràtic', tip: 'k² − 1 = 0', set: { a1: 'k', b1: '1', c1: '1', a2: '1', b2: 'k', c2: '1', k: 1 } }
         ])
@@ -528,28 +702,28 @@
 
         var h = caja('Sistema amb paràmetre',
           '\\left\\{\\begin{array}{rcrcl}' +
-          polTex(P[0][0]) + ' \\cdot x & + & ' + polTex(P[0][1]) + ' \\cdot y & = & ' + polTex(Q[0]) + ' \\\\ ' +
-          polTex(P[1][0]) + ' \\cdot x & + & ' + polTex(P[1][1]) + ' \\cdot y & = & ' + polTex(Q[1]) +
+          filaSistema(P[0][0], P[0][1], Q[0]) + ' \\\\ ' + filaSistema(P[1][0], P[1][1], Q[1]) +
           '\\end{array}\\right.');
 
         /* --- determinante como polinomio en k --- */
         var Dk = detPol(P);
         h += '<h5>Pas 1 · el determinant en funció de ' + K('k') + '</h5>';
-        h += caja('Determinant', '|A(k)| = ' + polTex(P[0][0]) + ' \\cdot ' + polTex(P[1][1]) +
-          ' - ' + polTex(P[0][1]) + ' \\cdot ' + polTex(P[1][0]) + ' = ' + polTex(Dk));
+        h += caja('Determinant', '|A(k)| = ' + factorK(P[0][0]) + ' \\cdot ' + factorK(P[1][1]) +
+          ' - ' + factorK(P[0][1]) + ' \\cdot ' + factorK(P[1][0]) + ' = ' + polTex(Dk));
 
+        compruebaGrado(Dk);
         var cr = criticos(Dk);
+        var todas = raicesDe(cr.siempre ? [] : [Dk]);
+        var Ab = [[P[0][0], P[0][1], Q[0]], [P[1][0], P[1][1], Q[1]]];
         var texCrit;
         if (cr.siempre) {
           texCrit = 'El determinant és idènticament ' + K('0') + ': <b>per a qualsevol valor de </b>' + K('k') +
-            ' les dues equacions tenen coeficients proporcionals, així que el sistema mai és compatible determinat.';
+            ' les dues equacions tenen coeficients proporcionals, així que el sistema mai no és compatible determinat.';
         } else if (!cr.lista.length && !cr.otros.length) {
           texCrit = 'El determinant no s\'anul·la per a cap valor de ' + K('k') +
             ': el sistema és <b>compatible determinat per a tot</b> ' + K('k') + ', sense casos especials.';
         } else {
-          texCrit = 'Els <b>valors crítics</b> són els que anul·len el determinant: ' +
-            K(listaKTex(cr.lista) || '\\text{cap racional}') +
-            (cr.otros.length ? ' (i a més ' + K(cr.otros.map(function (n) { return 'k = ' + n.tex; }).join(', ')) + ')' : '') +
+          texCrit = 'Els <b>valors crítics</b> són els que anul·len el determinant: ' + K(textoRaices(todas)) +
             '. Per a qualsevol altre valor de ' + K('k') + ' el determinant no és zero i el sistema és SCD.';
         }
         h += '<p class="sysb-txt">' + texCrit + '</p>';
@@ -557,33 +731,32 @@
         /* --- tabla de discusión por casos --- */
         h += '<h5>Pas 2 · taula de discussió</h5>';
         var filas = [];
+        var fila = function (etq, raiz, caso) {
+          var Ak = raiz && raiz.frac ? caso.M.map(function (f) { return f.slice(0, 2); }) : null;
+          return [K(etq), K(Ak ? lin().sisTex(lin().Mat(Ak), caso.M.map(function (f) { return f[2]; }), ['x', 'y']) : '|A| = 0'),
+            'rg(A) = ' + caso.rA + ' · rg(A|B) = ' + caso.rAb, insignia(caso.tipo)];
+        };
         if (!cr.siempre) {
-          var excep = cr.lista.length
-            ? 'k \\neq ' + cr.lista.map(function (f) { return FT(f); }).join(', \\; k \\neq ')
+          var excep = todas.length
+            ? todas.map(function (n) { return 'k \\neq ' + (n.frac ? FT(n.frac) : n.tex); }).join(', \\; ')
             : '\\text{qualsevol } k';
           filas.push([K(excep), K('|A| \\neq 0'), 'rg(A) = rg(A|B) = 2 = n', insignia('SCD')]);
-        }
-        cr.lista.forEach(function (k0) {
-          var Ak = evalMat(P, k0);
-          var bk = Q.map(function (p) { return evalK(p, k0); });
-          var Dk0 = lin().discute(Ak, bk, ['x', 'y']);
-          filas.push([
-            K('k = ' + FT(k0)),
-            K(lin().sisTex(Ak, bk, ['x', 'y'])),
-            'rg(A) = ' + Dk0.rA + ' · rg(A|B) = ' + Dk0.rAb,
-            insignia(Dk0.tipo)
-          ]);
-        });
-        if (cr.siempre) {
-          var Ag = evalMat(P, kVal), bg = Q.map(function (p) { return evalK(p, kVal); });
-          var Dg = lin().discute(Ag, bg, ['x', 'y']);
-          filas.push([K('k = ' + FT(kVal)), K(lin().sisTex(Ag, bg, ['x', 'y'])),
-            'rg(A) = ' + Dg.rA + ' · rg(A|B) = ' + Dg.rAb, insignia(Dg.tipo)]);
+          todas.forEach(function (r) {
+            filas.push(fila('k = ' + (r.frac ? FT(r.frac) : r.tex), r, casoK(Ab, r, ['x', 'y'])));
+          });
+        } else {
+          var nulo = casosDetNulo(Ab, ['x', 'y']);
+          filas.push([K(nulo.especiales.length ? '\\text{un altre valor de } k' : '\\text{qualsevol } k'), K('|A| = 0'),
+            'rg(A) = ' + nulo.general.rA + ' · rg(A|B) = ' + nulo.general.rAb, insignia(nulo.general.tipo)]);
+          nulo.especiales.forEach(function (x) {
+            var r = x.raiz;
+            filas.push(fila('k = ' + (r.frac ? FT(r.frac) : r.tex), r, x.caso));
+          });
         }
         h += S.tabla(['Cas', 'Situació', 'Rangs', 'Tipus'], filas);
 
         /* --- el valor del deslizador --- */
-        h += '<h5>Pas 3 · què ocorre amb ' + K('k = ' + FT(kVal)) + '</h5>';
+        h += '<h5>Pas 3 · què passa amb ' + K('k = ' + FT(kVal)) + '</h5>';
         var A2 = evalMat(P, kVal);
         var b2 = Q.map(function (p) { return evalK(p, kVal); });
         var D2 = lin().discute(A2, b2, ['x', 'y']);
@@ -597,7 +770,7 @@
         h += bloqueSolucion(D2);
         h += figura2x2(A2, b2, {
           punto: D2.tipo === 'SCD' ? D2.sol : null,
-          titulo: 'Les dues rectes per k = ' + numF(kVal).toString().replace('.', ','),
+          titulo: 'Les dues rectes per a k = ' + numF(kVal).toString().replace('.', ','),
           cap: 'Mou el lliscador: en passar per un valor crític les rectes es tornen paral·leles o es fonen en una sola.'
         });
         return h;
@@ -679,7 +852,7 @@
         h += bloqueDiscusion(D);
         h += bloqueSolucion(D);
         if (D.tipo === 'SCD') {
-          h += '<p class="sysb-txt">Com el sistema és ' + nombreTipo('SCD') + ', només hi ha una terna que ho compleix: ' +
+          h += '<p class="sysb-txt">Com que el sistema és ' + nombreTipo('SCD') + ', només hi ha una terna que el compleix: ' +
             K('\\left(' + D.sol.map(function (f) { return FT(f); }).join(',\\; ') + '\\right)') + '.</p>';
         }
         h += caja('Matriu ampliada del sistema', lin().matTex(D.Ab, { aug: 1 }));
@@ -758,7 +931,7 @@
       b += S.txt(600, 196, 'π₁', { anchor: 'start', size: 24, weight: 'bold', fill: COL.azul });
       b += S.txt(600, 356, 'π₂', { anchor: 'start', size: 24, weight: 'bold', fill: COL.rojo });
       b += S.txt(330, 108, 'π₃', { size: 24, weight: 'bold', fill: COL.verde });
-      b += S.txt(360, 526, 'dues rectes de cort paral·leles: no hi ha punt comú als tres', { size: 19, weight: 'bold', fill: COL.texto });
+      b += S.txt(360, 526, 'dues rectes de tall paral·leles: no hi ha punt comú als tres', { size: 19, weight: 'bold', fill: COL.texto });
       return b;
     },
     prisma: function () {
@@ -772,7 +945,7 @@
       b += S.txt(120, 250, 'π₁', { size: 24, weight: 'bold', fill: COL.azul });
       b += S.txt(650, 250, 'π₂', { size: 24, weight: 'bold', fill: COL.rojo });
       b += S.txt(120, 470, 'π₃', { size: 24, weight: 'bold', fill: COL.verde });
-      b += S.txt(380, 534, 'tres rectes de cort paral·leles: formen un prisma, sense punt comú', { size: 19, weight: 'bold', fill: COL.texto });
+      b += S.txt(380, 534, 'tres rectes de tall paral·leles: formen un prisma, sense punt comú', { size: 19, weight: 'bold', fill: COL.texto });
       return b;
     }
   };
@@ -790,7 +963,7 @@
       rangos: 'rg(A) = rg(A|B) = 2 < 3 = n',
       tipo: 'SCI',
       texto: 'Els plans es tallen dos a dos en la mateixa recta (formen un feix). Tots els punts d\'aquesta recta són ' +
-        'solucions: hi ha infinites, descrites amb un paràmetre (un grau de llibertat).'
+        'solucions: n\'hi ha infinites, descrites amb un paràmetre (un grau de llibertat).'
     },
     plano: {
       titulo: 'Els tres plans són el mateix',
@@ -800,7 +973,7 @@
         'les solucions depenen de dos paràmetres (dos graus de llibertat).'
     },
     paralelos: {
-      titulo: 'Plànols paral·lels diferents',
+      titulo: 'Plans paral·lels diferents',
       rangos: 'rg(A) = 1 < rg(A|B) = 2',
       tipo: 'SI',
       texto: 'Els coeficients de les incògnites són proporcionals, però els termes independents no segueixen aquesta ' +
@@ -810,7 +983,7 @@
       titulo: 'Dos plans paral·lels tallats per un tercer',
       rangos: 'rg(A) = 2 < rg(A|B) = 3',
       tipo: 'SI',
-      texto: 'El tercer pla talla als altres dos en dues rectes paral·leles. No existeix cap punt que estigui en els ' +
+      texto: 'El tercer pla talla els altres dos en dues rectes paral·leles. No existeix cap punt que estigui en els ' +
         'tres plans alhora: el sistema és incompatible.'
     },
     prisma: {
@@ -856,25 +1029,25 @@
 
   R.planos3 = function (node) {
     S.shell(node, 'Posicions relatives de tres plans',
-      'Cada equació amb tres incògnites és un <b>plà</b> de l\'espai, i resoleu el sistema cercant els punts ' +
+      'Cada equació amb tres incògnites és un <b>pla</b> de l\'espai, i resoldre el sistema és cercar els punts ' +
       'comuns als tres. Escriu el sistema amb una equació per línia (<code>x+y+z=6</code>, ' +
       '<code>2x-3y+z=5</code>); admet decimals amb coma (<code>0,5</code>) i fraccions (<code>3/4</code>). ' +
-      'També podeu escollir directament una posició al desplegable per a veure l\'esquema.',
+      'També pots escollir directament una posició al desplegable per veure\'n l\'esquema.',
       [
         {
           id: 'sis', label: 'Sistema (una equació per línia)', type: 'textarea', rows: 3,
           value: 'x+y+z=6\n2x-y+z=3\nx+2y-z=2', ancho: '22rem'
         },
         {
-          id: 'modo', label: 'Quin dibuix', type: 'select', value: 'sistema', ancho: '13rem',
+          id: 'modo', label: 'Què dibuixo', type: 'select', value: 'sistema', ancho: '13rem',
           options: [
             { value: 'sistema', label: 'la posició del meu sistema' },
-            { value: 'punto', label: 'esquema: cort en un punt' },
+            { value: 'punto', label: 'esquema: tall en un punt' },
             { value: 'recta', label: 'esquema: recta comuna' },
             { value: 'plano', label: 'esquema: plans coincidents' },
             { value: 'paralelos', label: 'esquema: plans paral·lels' },
-            { value: 'dosParalelos', label: 'esquema: dos paral·lels i un assecant' },
-            { value: 'prisma', label: 'esquema: prisma (corts dues a dues)' }
+            { value: 'dosParalelos', label: 'esquema: dos paral·lels i un de secant' },
+            { value: 'prisma', label: 'esquema: prisma (talls dos a dos)' }
           ]
         },
         chips([
@@ -882,7 +1055,7 @@
           { txt: 'SCI · recta', tip: 'un feix de plans', set: { modo: 'sistema', sis: 'x+y+z=3\n2x+y-z=2\n3x+2y=5' } },
           { txt: 'SCI · pla', tip: 'les tres equacions són la mateixa', set: { modo: 'sistema', sis: 'x+y+z=3\n2x+2y+2z=6\n3x+3y+3z=9' } },
           { txt: 'SI · paral·lels', tip: 'mateixos coeficients, diferent terme', set: { modo: 'sistema', sis: 'x+y+z=1\nx+y+z=2\nx+y+z=3' } },
-          { txt: 'SI · prisma', tip: 'corts dues a dues', set: { modo: 'sistema', sis: 'x+y+z=1\nx-y+2z=2\n2x+4z=5' } },
+          { txt: 'SI · prisma', tip: 'talls dos a dos', set: { modo: 'sistema', sis: 'x+y+z=1\nx-y+2z=2\n2x+4z=5' } },
           { txt: 'SI · dos paral·lels', tip: 'dos plans paral·lels i un que els talla', set: { modo: 'sistema', sis: 'x+y+z=1\n2x+2y+2z=5\nx-y=0' } }
         ])
       ],
@@ -899,20 +1072,20 @@
           clave = v.modo;
         }
         if (!DESC_ESCENA[clave]) {
-          throw Error('Tria una de les opcions del desplegable «Quina dibuix»: la posició del vostre sistema ' +
+          throw Error('Tria una de les opcions del desplegable «Què dibuixo»: la posició del teu sistema ' +
             'o un dels sis esquemes.');
         }
         var info = DESC_ESCENA[clave];
         h += '<div class="sysb-tipo">' + insignia(info.tipo) + '</div>';
         h += S.svgWrap(ESCENAS[clave](), 760, 560,
-          'Esquema de tres plànols: ' + info.titulo,
+          'Esquema de tres plans: ' + info.titulo,
           info.titulo + '. És un esquema, no una figura a escala: serveix per reconèixer la posició relativa.');
         h += S.kvs(['posició: <b>' + info.titulo + '</b>', 'rangs típics: <b>' + info.rangos + '</b>',
-          'tipo: <b>' + info.tipo + '</b>']);
+          'tipus: <b>' + info.tipo + '</b>']);
         h += '<p class="sysb-txt">' + info.texto + '</p>';
 
         if (D) {
-          h += '<h5>Els rangs del vostre sistema</h5>';
+          h += '<h5>Els rangs del teu sistema</h5>';
           h += bloqueDiscusion(D);
           h += bloqueSolucion(D);
           h += caja('Matriu ampliada', lin().matTex(lin().matAmpliada(A, b), { aug: 1 }));
@@ -992,9 +1165,9 @@
       '<b>quatre números separats per espais</b> en cada fila (els tres coeficients i el terme ' +
       'independent). Admet enters (<code>1 -2 3 5</code>), decimals amb coma (<code>0,5</code>) i ' +
       'fraccions (<code>3/4</code>); escriu <code>0</code> on falti una incògnita. ' +
-      'En el <b>mode automàtic</b> veureu tots els passos en la notació ' +
-      K('F_i \\to F_i - k\\,F_j') + '; en el <b>mode manual</b> trieu l\'operació (fila origen, ' +
-      'fila destino i multiplicador) i la miniaplicació aplica l\'efecte i et diu si vas bé.',
+      'En el <b>mode automàtic</b> veuràs tots els passos en la notació ' +
+      K('F_i \\to F_i - k\\,F_j') + '; en el <b>mode manual</b> tries tu l\'operació (fila origen, ' +
+      'fila destinació i multiplicador) i l\'applet aplica l\'efecte i et diu si vas bé.',
       [
         {
           id: 'M', label: 'Matriu ampliada 3×4', type: 'textarea', rows: 3,
@@ -1040,11 +1213,11 @@
         },
         chips([
           { txt: 'SCD · solució única', tip: '(1, 2, 3)', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', modo: 'auto' }, extra: function () { hist.length = 0; } },
-          { txt: 'SCI · fila nul·la', tip: 'aparece 0 0 0 | 0', set: { M: '1 1 1 3\n2 1 -1 2\n3 2 0 5', modo: 'auto' }, extra: function () { hist.length = 0; } },
-          { txt: 'SI · fila NO ÉS POSSIBLE', tip: 'aparece 0 0 0 | k', set: { M: '1 1 1 1\n2 2 2 5\n1 -1 0 0', modo: 'auto' }, extra: function () { hist.length = 0; } },
+          { txt: 'SCI · fila nul·la', tip: 'apareix 0 0 0 | 0', set: { M: '1 1 1 3\n2 1 -1 2\n3 2 0 5', modo: 'auto' }, extra: function () { hist.length = 0; } },
+          { txt: 'SI · fila impossible', tip: 'apareix 0 0 0 | c amb c ≠ 0', set: { M: '1 1 1 1\n2 2 2 5\n1 -1 0 0', modo: 'auto' }, extra: function () { hist.length = 0; } },
           { txt: 'Amb fraccions', tip: 'coeficients 1/2 i 3/4', set: { M: '1/2 1 -1 2\n3/4 -1 2 1\n1 1 1 4', modo: 'auto' }, extra: function () { hist.length = 0; } },
-          { txt: 'Fa falta intercanviar', tip: 'el primer pivot és 0', set: { M: '0 2 1 5\n1 1 1 6\n2 -1 1 3', modo: 'auto' }, extra: function () { hist.length = 0; } },
-          { txt: 'Practica en manual', tip: 'comença tu l\'escalonat', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', modo: 'manual', tipo: 'resta', dest: '2', orig: '1', k: '2' }, extra: function () { hist.length = 0; } }
+          { txt: 'Cal intercanviar', tip: 'el primer pivot és 0', set: { M: '0 2 1 5\n1 1 1 6\n2 -1 1 3', modo: 'auto' }, extra: function () { hist.length = 0; } },
+          { txt: 'Practica en manual', tip: 'comença tu l\'escalonament', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', modo: 'manual', tipo: 'resta', dest: '2', orig: '1', k: '2' }, extra: function () { hist.length = 0; } }
         ])
       ],
       safe(function (v) {
@@ -1054,14 +1227,14 @@
         var D = lin().discute(pa.A, pa.b, vars);
 
         var h = caja('Sistema que representa aquesta matriu', lin().sisTex(pa.A, pa.b, vars));
-        h += caja('Matriu ampliada de la partida', lin().matTex(M, { aug: 1 }));
+        h += caja('Matriu ampliada de partida', lin().matTex(M, { aug: 1 }));
 
         if (v.modo === 'auto') {
           var G = lin().gauss(M, { aug: 1 });
-          h += '<h5>Escalonat automàtic</h5>';
-          h += '<p class="sysb-txt">Cada pas usa una operació elemental: suma a una fila un múltiple d\'una altra ' +
+          h += '<h5>Escalonament automàtic</h5>';
+          h += '<p class="sysb-txt">Cada pas usa una operació elemental: sumar a una fila un múltiple d\'una altra ' +
             '(' + K('F_i \\to F_i - k F_j') + ') o intercanviar dues files. Aquestes operacions no canvien les ' +
-            'solucions del sistema: el sistema que sali és <b>equivalent</b> al de partida.</p>';
+            'solucions del sistema: el sistema que surt és <b>equivalent</b> al de partida.</p>';
           h += pasosGauss(G, 1, 0);
           h += caja('Matriu escalonada, amb els pivots marcats',
             lin().matTex(G.fin, { aug: 1, marca: G.pivotes }));
@@ -1069,7 +1242,7 @@
           if (dg.incompatibles.length) {
             h += '<p class="ap-warn">La fila ' + dg.incompatibles[0].fila + ' ha quedat ' +
               K('0x + 0y + 0z = ' + FT(dg.incompatibles[0].valor)) + ', que és impossible. ' +
-              'Quan apareix una fila així es pot parar: el sistema és <b>incompatible</b>.</p>';
+              'Tan bon punt apareix una fila així es pot parar: el sistema és <b>incompatible</b>.</p>';
           }
           if (dg.nulas.length) {
             h += '<p class="sysb-txt">Han quedat ' + dg.nulas.length + ' fila(s) completament nul·les (' +
@@ -1080,10 +1253,10 @@
           h += bloqueDiscusion(D);
           h += bloqueSolucion(D);
           if (D.tipo === 'SCD') {
-            h += '<p class="sysb-txt">Des de l\'última fila cap amunt es buida cada incògnita (substitució ' +
+            h += '<p class="sysb-txt">Des de l\'última fila cap amunt s\'aïlla cada incògnita (substitució ' +
               'cap endarrere) i s\'obté la solució.</p>';
             var comp = lin().compruebaSol(pa.A, pa.b, D.sol);
-            h += S.tabla(['Equació', 'Primer membre', 'Terme independent', 'Quadriu?'],
+            h += S.tabla(['Equació', 'Primer membre', 'Terme independent', 'Quadra?'],
               comp.filas.map(function (f) {
                 return [K('E_' + f.ecuacion), K(FT(f.valor)), K(FT(f.esperado)),
                   f.ok ? S.badge('sí', 'si') : S.badge('no', 'no')];
@@ -1093,10 +1266,10 @@
         }
 
         /* ---------------- modo manual ---------------- */
-        h += '<h5>Mode manual: tu trieu l\'operació</h5>';
+        h += '<h5>Mode manual: tu tries l\'operació</h5>';
         h += '<p class="sysb-txt">Tria el tipus d\'operació, la fila destinació, la fila origen i el multiplicador; ' +
-          'després prem <b>Aplicar operació</b>. Podeu <b>Desfés</b> l\'últim moviment o <b>Reinicialitza</b> ' +
-          'i començar de nou. Recorda: el multiplicador pot ser sencer (<code>2</code>), decimal amb coma ' +
+          'després prem <b>Aplica l\'operació</b>. Pots prémer <b>Desfés</b> per anul·lar l\'últim moviment o <b>Reinicia</b> ' +
+          'i començar de nou. Recorda: el multiplicador pot ser enter (<code>2</code>), decimal amb coma ' +
           '(<code>0,5</code>) o fracció (<code>3/4</code>), i també negatiu (<code>-3</code>).</p>';
 
         var actual = M.copia(), errores = [];
@@ -1121,7 +1294,7 @@
             ' significa que aquesta equació era combinació de les altres.');
         }
         if (dgm.incompatibles.length) {
-          avisos.push('Atenció La fila ' + dgm.incompatibles[0].fila + ' dice ' +
+          avisos.push('Atenció: la fila ' + dgm.incompatibles[0].fila + ' diu ' +
             K('0 = ' + FT(dgm.incompatibles[0].valor)) + ', que és impossible: el sistema és incompatible.');
         }
         if (avisos.length) h += '<ul class="sysb-avisos"><li>' + avisos.join('</li><li>') + '</li></ul>';
@@ -1130,7 +1303,7 @@
         h += sug
           ? '<p class="sysb-pista"><b>Pista:</b> ' + sug + '</p>'
           : '<p class="ap-ok">La matriu ja està <b>escalonada</b>: a sota de cada pivot només hi ha zeros. ' +
-          'Ara es buida de baix a dalt.</p>';
+          'Ara s\'aïlla de baix a dalt.</p>';
 
         var pam = parte(actual);
         h += S.kvs([
@@ -1138,7 +1311,7 @@
           'rg(A|B) actual = <b>' + lin().rango(actual) + '</b>',
           'operacions aplicades: <b>' + hist.filter(function (o) { return !o.error; }).length + '</b>'
         ]);
-        h += '<p class="sysb-txt">Les operacions elementals no canvien els rangs ni les solucions: el ' +
+        h += '<p class="sysb-txt">Les operacions elementals no canvien els rangs ni les solucions: el sistema de ' +
           'la matriu actual és equivalent al de partida. Per això la classificació no varia per moltes operacions ' +
           'que facis.</p>';
         h += '<div class="sysb-tipo">' + insignia(D.tipo) + '</div>';
@@ -1153,22 +1326,22 @@
   R.escalonada = function (node) {
     S.shell(node, 'Forma escalonada, pivots i rang',
       'Escriu la matriu ampliada del sistema: <b>una fila per línia</b> i els nombres separats per espais ' +
-      '(per exemple <code>1 1 6</code>). Val enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) ' +
-      'i fraccions (<code>3/4</code>). L\'applet escalona, <b>marca els pivots</b>, compta l\'interval i localitza ' +
-      'les files nul·les (' + K('0 = 0') + ') i les files impossibles (' + K('0 = k') + ' amb ' + K('k \\neq 0') + ').',
+      '(per exemple <code>1 1 1 6</code>). Valen enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) ' +
+      'i fraccions (<code>3/4</code>). L\'applet escalona, <b>marca els pivots</b>, compta el rang i localitza ' +
+      'les files nul·les (' + K('0 = 0') + ') i les files impossibles (' + K('0 = c') + ' amb ' + K('c \\neq 0') + ').',
       [
         {
           id: 'M', label: 'Matriu ampliada', type: 'textarea', rows: 3,
           value: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', ancho: '18rem'
         },
         {
-          id: 'jordan', label: 'Segueix fins a Gauss-Jordan (zeros també amunt)', type: 'check', value: false
+          id: 'jordan', label: 'Continua fins a Gauss-Jordan (zeros també a dalt)', type: 'check', value: false
         },
         chips([
-          { txt: 'SCD · tres pivots', tip: 'rango 3', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', jordan: false } },
+          { txt: 'SCD · tres pivots', tip: 'rang 3', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', jordan: false } },
           { txt: 'SCI · una fila nul·la', tip: 'rang 2 amb 3 incògnites', set: { M: '1 1 1 3\n2 1 -1 2\n3 2 0 5', jordan: false } },
-          { txt: 'SI · fila NO ÉS POSSIBLE', tip: '0 0 0 | 3', set: { M: '1 1 1 1\n2 2 2 5\n1 -1 0 0', jordan: false } },
-          { txt: 'Dues files nul·les', tip: 'rango 1', set: { M: '1 2 3 4\n2 4 6 8\n3 6 9 12', jordan: false } },
+          { txt: 'SI · fila impossible', tip: '0 0 0 | 3', set: { M: '1 1 1 1\n2 2 2 5\n1 -1 0 0', jordan: false } },
+          { txt: 'Dues files nul·les', tip: 'rang 1', set: { M: '1 2 3 4\n2 4 6 8\n3 6 9 12', jordan: false } },
           { txt: 'Sistema 2×3', tip: 'menys equacions que incògnites', set: { M: '1 1 1 6\n1 -1 2 3', jordan: false } },
           { txt: 'Gauss-Jordan', tip: 'matriu identitat a l\'esquerra', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', jordan: true } }
         ])
@@ -1181,9 +1354,9 @@
         var G = lin().gauss(M, { aug: 1, jordan: !!v.jordan });
 
         var h = caja('Sistema associat', lin().sisTex(pa.A, pa.b, vars));
-        h += caja('Matriu ampliada de la partida', lin().matTex(M, { aug: 1 }));
-        h += '<h5>Escalonat</h5>';
-        h += pasosGauss(G, 1, 1) || '<p class="sysb-txt">La matriu ja estava escalonada: no hi ha cap operació.</p>';
+        h += caja('Matriu ampliada de partida', lin().matTex(M, { aug: 1 }));
+        h += '<h5>Escalonament</h5>';
+        h += pasosGauss(G, 1, 1) || '<p class="sysb-txt">La matriu ja estava escalonada: no ha calgut cap operació.</p>';
         h += caja(v.jordan ? 'Forma reduïda de Gauss-Jordan (pivots marcats)' : 'Forma escalonada (pivots marcats)',
           lin().matTex(G.fin, { aug: 1, marca: G.pivotes }));
 
@@ -1193,7 +1366,7 @@
         });
         h += '<h5>Els pivots</h5>';
         h += filas.length
-          ? S.tabla(['Pivote', 'Fila', 'Columna'], filas)
+          ? S.tabla(['Pivot', 'Fila', 'Columna'], filas)
           : '<p class="sysb-txt">No hi ha cap pivot: tots els coeficients són nuls.</p>';
         h += '<p class="sysb-txt">Un <b>pivot</b> és el primer element no nul d\'una fila escalonada. ' +
           'El nombre de pivots de la part de coeficients és el <b>rang</b> de ' + K('A') + '.</p>';
@@ -1204,7 +1377,7 @@
           'rg(A) = <b>' + rA + '</b>',
           'rg(A|B) = <b>' + rAb + '</b>',
           'incògnites = <b>' + (M.c - 1) + '</b>',
-          'files nulas = <b>' + dg.nulas.length + '</b>',
+          'files nul·les = <b>' + dg.nulas.length + '</b>',
           'files impossibles = <b>' + dg.incompatibles.length + '</b>'
         ]);
         if (dg.nulas.length) {
@@ -1212,7 +1385,7 @@
             '. Corresponen a equacions que eren combinació de les altres; es poden ratllar sense perdre res.</p>';
         }
         if (dg.incompatibles.length) {
-          h += '<p class="ap-warn">Fila impossible: el nombre ' + dg.incompatibles[0].fila + ' ha quedat ' +
+          h += '<p class="ap-warn">Fila impossible: la número ' + dg.incompatibles[0].fila + ' ha quedat ' +
             K('0 = ' + FT(dg.incompatibles[0].valor)) + '. Cap terna de nombres pot complir-la, ' +
             'així que el sistema no té solució.</p>';
         }
@@ -1230,7 +1403,7 @@
      7 · Tema 4.10 · expresión matricial de un sistema
      ================================================================== */
   R.matricial = function (node) {
-    S.shell(node, 'Expressió matricial de sistema',
+    S.shell(node, 'Expressió matricial d\'un sistema',
       'Tot sistema lineal es pot escriure com a ' + K('A \\cdot X = B') + ', on ' + K('A') +
       ' és la matriu de coeficients, ' + K('X') + ' la columna d\'incògnites i ' + K('B') +
       ' la de termes independents. En el mode <b>sistema → matrius</b> escriu una equació per línia ' +
@@ -1259,7 +1432,7 @@
           { txt: 'SI · contradicció', tip: 'sense solució', set: { modo: 'sm', sis: 'x+y=1\nx+y=2\nx-y=0', M: '1 1 1\n1 1 2\n1 -1 0' } },
           { txt: 'Sistema 2×2', tip: 'matrius petites', set: { modo: 'sm', sis: '2x+3y=5\nx-y=1', M: '2 3 5\n1 -1 1' } },
           { txt: 'De matrius a sistema', tip: 'camí de tornada', set: { modo: 'ms', M: '1 0 -2 4\n0 1 3 -1\n2 1 0 5', sis: 'x-2z=4\ny+3z=-1\n2x+y=5' } },
-          { txt: 'Amb fraccions', tip: 'coeficientes 1/2', set: { modo: 'sm', sis: '1/2x+y=3\nx-1/3y=1', M: '1/2 1 3\n1 -1/3 1' } }
+          { txt: 'Amb fraccions', tip: 'coeficients 1/2', set: { modo: 'sm', sis: '1/2x+y=3\nx-1/3y=1', M: '1/2 1 3\n1 -1/3 1' } }
         ])
       ],
       safe(function (v) {
@@ -1274,7 +1447,7 @@
           var pa = parte(M);
           A = pa.A; b = pa.b;
           vars = ['x', 'y', 'z', 't'].slice(0, A.c);
-          h += caja('Matriu ampliada de la partida', lin().matTex(M, { aug: 1 }));
+          h += caja('Matriu ampliada de partida', lin().matTex(M, { aug: 1 }));
           h += caja('Sistema que representa', lin().sisTex(A, b, vars));
           h += '<p class="sysb-txt">Cada fila és una equació: la primera columna multiplica a ' + K(vars[0]) +
             ', la segona ' + K(vars[1] || 'y') + ', i la columna de la dreta (després de la ratlla) recull ' +
@@ -1297,8 +1470,11 @@
         var i, j;
         for (i = 0; i < A.f; i++) {
           var trozos = [];
-          for (j = 0; j < A.c; j++) trozos.push(FT(A.a[i][j]) + ' \\cdot ' + vars[j]);
-          prodFilas.push([K('\\text{fila } ' + (i + 1)), K(trozos.join(' + ')), K(FT(b[i]))]);
+          for (j = 0; j < A.c; j++) {
+            var cij = A.a[i][j];
+            trozos.push((j === 0 ? (negF(cij) ? '-' : '') : (negF(cij) ? ' - ' : ' + ')) + FT(absF(cij)) + ' \\cdot ' + vars[j]);
+          }
+          prodFilas.push([K('\\text{fila } ' + (i + 1)), K(trozos.join('')), K(FT(b[i]))]);
         }
         h += S.tabla(['Fila de A', 'Producte fila × X', 'Terme independent'], prodFilas);
 
@@ -1335,7 +1511,7 @@
       'El teorema de Rouché-Frobenius compara ' + K('\\operatorname{rg}(A)') + ' amb ' +
       K('\\operatorname{rg}(A|B)') + ' i amb el nombre d\'incògnites ' + K('n') + '. ' +
       'Escriu el sistema amb una equació per línia: <code>2x-3y+z=5</code>, <code>x+y-z=0</code>. ' +
-      'Podeu utilitzar enters, decimals amb coma (<code>0,5x+y=1</code>) i fraccions (<code>3/4x-y=2</code>), ' +
+      'Pots utilitzar enters, decimals amb coma (<code>0,5x+y=1</code>) i fraccions (<code>3/4x-y=2</code>), ' +
       'i posar incògnites en els dos membres (<code>3x=2y-1</code>). Pots escriure de 2 a 4 equacions.',
       [
         {
@@ -1345,7 +1521,7 @@
         chips([
           { txt: 'SCD · rg = rg = n', tip: 'solució única', set: { sis: 'x+y+z=6\n2x-y+z=3\nx+2y-z=2' } },
           { txt: 'SCI · rg = rg < n', tip: 'un paràmetre', set: { sis: 'x+y+z=3\n2x+y-z=2\n3x+2y=5' } },
-          { txt: 'SCI · dos paràmetres', tip: 'rango 1', set: { sis: 'x+y+z=3\n2x+2y+2z=6' } },
+          { txt: 'SCI · dos paràmetres', tip: 'rang 1', set: { sis: 'x+y+z=3\n2x+2y+2z=6' } },
           { txt: 'SI · rg(A) < rg(A|B)', tip: 'sense solució', set: { sis: 'x+y+z=1\n2x+2y+2z=5\nx-y=0' } },
           { txt: 'Més equacions que incògnites', tip: '4 equacions, 3 incògnites', set: { sis: 'x+y+z=6\n2x-y+z=3\nx+2y-z=2\n4x+2y+z=11' } },
           { txt: 'Sistema 2×2 senzill', tip: 'per a començar', set: { sis: '2x+3y=5\nx-y=1' } }
@@ -1364,9 +1540,9 @@
         h += '<h5>Pas 1 · calcular els dos rangs</h5>';
         var GA = lin().gauss(A, { aug: 0 });
         var GAb = lin().gauss(Ab, { aug: 1 });
-        h += caja('Escalonant A, hi ha ' + D.rA + ' pivote(s)',
+        h += caja('En escalonar A, hi ha ' + D.rA + ' pivote(s)',
           lin().matTex(GA.fin, { marca: GA.pivotes }));
-        h += caja('Escalonant (A|B), hi ha ' + D.rAb + ' pivote(s)',
+        h += caja('En escalonar (A|B), hi ha ' + D.rAb + ' pivote(s)',
           lin().matTex(GAb.fin, { aug: 1, marca: GAb.pivotes }));
 
         h += '<h5>Pas 2 · aplicar el teorema</h5>';
@@ -1404,7 +1580,7 @@
         h += '<h5>Pas 3 · comprovació</h5>';
         if (D.tipo === 'SCD') {
           var comp = lin().compruebaSol(A, b, D.sol);
-          h += S.tabla(['Equació', 'Primer membre', 'Ha de valer', 'Quadriu?'],
+          h += S.tabla(['Equació', 'Primer membre', 'Ha de valer', 'Quadra?'],
             comp.filas.map(function (f) {
               return [K('E_' + f.ecuacion), K(FT(f.valor)), K(FT(f.esperado)),
                 f.ok ? S.badge('sí', 'si') : S.badge('no', 'no')];
@@ -1415,13 +1591,13 @@
           h += '<p class="sysb-txt">Donant el valor ' + K('0') + ' a tots els paràmetres s\'obté una solució ' +
             'concreta, ' + K('\\left(' + ej.map(function (f) { return FT(f); }).join(',\\; ') + '\\right)') +
             ', que serveix per a comprovar que la fórmula general és correcta:</p>';
-          h += S.tabla(['Equació', 'Primer membre', 'Ha de valer', 'Quadriu?'],
+          h += S.tabla(['Equació', 'Primer membre', 'Ha de valer', 'Quadra?'],
             compi.filas.map(function (f) {
               return [K('E_' + f.ecuacion), K(FT(f.valor)), K(FT(f.esperado)),
                 f.ok ? S.badge('sí', 'si') : S.badge('no', 'no')];
             }));
         } else {
-          h += '<p class="sysb-txt">No hi ha res a comprovar: en esglaonar apareix una igualtat impossible, ' +
+          h += '<p class="sysb-txt">No hi ha res a comprovar: en escalonar apareix una igualtat impossible, ' +
             'així que cap llista de valors pot complir totes les equacions alhora.</p>';
         }
         return h;
@@ -1438,7 +1614,7 @@
       '(<code>0,5</code>), una fracció (<code>3/4</code>) o una expressió amb el paràmetre ' + K('k') +
       ' (<code>k</code>, <code>k-1</code>, <code>2k+3</code>). Per exemple: <code>k 1 1 3</code> / ' +
       '<code>1 k 1 3</code> / <code>1 1 k 3</code>. L\'applet calcula els <b>valors crítics exactes</b> ' +
-      'de ' + K('k') + ' (els que anul·len un pivot) i discuteix cada cas.',
+      'de ' + K('k') + ' (els que canvien els rangs) i discuteix cada cas. Esglaona sense dividir mai per ' + K('k') + '.',
       [
         {
           id: 'M', label: 'Matriu ampliada amb paràmetre k', type: 'textarea', rows: 3,
@@ -1446,10 +1622,10 @@
         },
         { id: 'k', label: 'Valor de k', type: 'range', min: -5, max: 5, step: 0.5, value: 2 },
         chips([
-          { txt: 'Crítics k = 1 i k = −2', tip: 'el clàssic |A| = (k−1)²(k+2)', set: { M: 'k 1 1 3\n1 k 1 3\n1 1 k 3', k: 2 } },
+          { txt: 'Crítics k = 1 i k = −2', tip: 'apareixen els tres tipus: SCD, SCI i SI', set: { M: 'k 1 1 3\n1 k 1 3\n1 1 k 3', k: 2 } },
           { txt: 'SCD llevat d\'un valor', tip: 'un únic valor crític', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 k 2', k: 0 } },
-          { txt: 'SCI en el valor crític', tip: 'apareix una fila nul·la', set: { M: '1 1 1 3\n2 2 2 6\n1 -1 k 1', k: 1 } },
-          { txt: 'SI en el valor crític', tip: 'aparece 0 = k', set: { M: '1 1 1 1\n2 2 2 k\n1 -1 0 0', k: 3 } },
+          { txt: 'SCI en el valor crític', tip: 'a k = 4 apareix una fila nul·la', set: { M: '1 1 1 3\n1 2 3 6\n2 3 k 9', k: 4 } },
+          { txt: 'SI en el valor crític', tip: 'a k = 4 apareix 0 = 1', set: { M: '1 1 1 1\n1 2 3 2\n2 3 k 4', k: 4 } },
           { txt: 'Paràmetre en el terme independent', tip: 'només canvia B', set: { M: '1 1 1 k\n2 -1 1 3\n1 2 -1 2', k: 6 } },
           { txt: 'Sense valors crítics', tip: 'SCD per a tot k', set: { M: '1 0 0 k\n0 1 0 2\n0 0 1 3', k: 1 } }
         ])
@@ -1459,13 +1635,13 @@
           .map(function (l) { return l.trim(); })
           .filter(function (l) { return l !== ''; });
         if (lineas.length !== 3) {
-          throw Error('Escriu exactament 3 files, una per línia. Exemple:\nk 1 3\n1 k 1 3\n1 1 k 3');
+          throw Error('Escriu exactament 3 files, una per línia. Exemple:\nk 1 1 3\n1 k 1 3\n1 1 k 3');
         }
         var P = lineas.map(function (l, i) {
           var t = l.split(/\s+/).filter(function (x) { return x !== ''; });
           if (t.length !== 4) {
             throw Error('La fila ' + (i + 1) + ' té ' + t.length + ' elements i hauria de tenir 4 ' +
-              '(tres coeficients i el terme independent). Separrals amb espais.');
+              '(tres coeficients i el terme independent). Separa\'ls amb espais.');
           }
           return t.map(function (x, j) {
             return polK(x, 'l\'element de la fila ' + (i + 1) + ', columna ' + (j + 1));
@@ -1476,56 +1652,76 @@
 
         var h = caja('Matriu ampliada amb paràmetre', matPolTex(P, 1));
 
-        /* --- determinante en función de k --- */
-        var Pc = P.map(function (f) { return f.slice(0, 3); });
-        var Dk = detPol(Pc);
-        h += '<h5>Pas 1 · el determinant d\'A en funció de ' + K('k') + '</h5>';
-        h += caja('Determinant desenvolupat', '|A(k)| = ' + polTex(Dk));
-        var cr = criticos(Dk);
-        if (cr.siempre) {
-          h += '<p class="sysb-txt">El determinant és idènticament nul: el rang de ' + K('A') +
-            ' és menor que 3 per a <b>qualsevol</b> valor de ' + K('k') + ', així que el sistema mai és ' +
-            'compatible determinat.</p>';
-        } else if (!cr.lista.length && !cr.otros.length) {
-          h += '<p class="sysb-txt">El determinant no s\'anul·la mai: el sistema és <b>compatible determinat ' +
-            'per a tot</b> ' + K('k') + '.</p>';
+        /* --- escalonamiento con el parámetro --- */
+        var n = 3;
+        var G = gaussK(P), U = G.M;
+        h += '<h5>Pas 1 · esglaonar sense dividir per ' + K('k') + '</h5>';
+        h += G.pasos.map(function (p, i) {
+          return S.paso(String(i + 1), KD(p.op) + KD(matPolTex(p.M, 1)));
+        }).join('') || '<p class="sysb-txt">La matriu ja està esglaonada.</p>';
+        h += caja('Forma esglaonada (pivots emmarcats)', matEscTex(U));
+        h += '<p class="sysb-txt">Només s’han fet servir intercanvis de files i combinacions ' +
+          K('F_i \\to a\\,F_i - q(k)\\,F_j') + ' amb ' + K('a') + ' un nombre diferent de 0: són vàlids per a ' +
+          '<b>qualsevol</b> ' + K('k') + ', perquè no es divideix mai per una expressió que pugui valer 0.</p>';
+
+        /* valores que anulan un pivote o, en una fila sin pivote, el término independiente */
+        var pivotes = [], libres = [], rAgen = 0, rAbgen = 0;
+        U.forEach(function (fila) {
+          var j, piv = null;
+          for (j = 0; j < n; j++) if (!S.pEsCero(fila[j])) { piv = fila[j]; break; }
+          if (piv) { rAgen++; rAbgen++; pivotes.push(piv); return; }
+          if (!S.pEsCero(fila[n])) { rAbgen++; libres.push(fila[n]); }
+        });
+        pivotes.concat(libres).forEach(function (p) {
+          if (S.pGrado(p) >= 3 && S.pGrado(S.raicesRacionales(p).resto) >= 3) {
+            throw Error('Apareix una equació de grau 3 o més en k que no es pot factoritzar amb els mètodes ' +
+              'd’aquest curs. Fes servir coeficients de primer grau en k.');
+          }
+        });
+        var general = { rA: rAgen, rAb: rAbgen, tipo: rAgen < rAbgen ? 'SI' : (rAgen === n ? 'SCD' : 'SCI') };
+        var especiales = raicesDe(pivotes.concat(libres))
+          .map(function (r) { return { raiz: r, caso: casoK(P, r, vars) }; })
+          .filter(function (x) { return x.caso.rA !== general.rA || x.caso.rAb !== general.rAb; });
+        var todas = especiales.map(function (x) { return x.raiz; });
+        h += '<p class="sysb-txt">Pivots: ' + pivotes.map(function (p) { return K(factorizadoK(p)); }).join(', ') +
+          (libres.length ? '. A la fila sense pivot queda ' + K('0 = ' + factorizadoK(libres[0])) : '') + '.</p>';
+        if (rAgen < n) {
+          h += '<p class="sysb-txt">Hi ha una fila sense coeficients: ' + K('\\operatorname{rg}(A) \\le ' + rAgen) +
+            ' per a <b>qualsevol</b> ' + K('k') + ', així que el sistema mai no és compatible determinat.</p>';
+        }
+        if (todas.length) {
+          var causa = libres.length
+            ? (todas.length > 1 ? 'anul·len' : 'anul·la') + ' un pivot o el terme independent de la fila sense pivot'
+            : (todas.length > 1 ? 'anul·len' : 'anul·la') + ' un pivot';
+          h += '<p class="sysb-txt">' + (todas.length > 1 ? 'Els <b>valors crítics</b> són ' : 'El <b>valor crític</b> és ') +
+            K(textoRaices(todas)) + ': ' + causa + ' i ' + (todas.length > 1 ? 'canvien' : 'canvia') + ' els rangs.</p>';
         } else {
-          h += '<p class="sysb-txt">Els <b>valors crítics</b> són les solucions de ' + K('|A(k)| = 0') + ': ' +
-            K(listaKTex(cr.lista) || '\\text{cap racional}') +
-            (cr.otros.length ? ' (a més de ' + K(cr.otros.map(function (n) { return 'k = ' + n.tex; }).join(', ')) + ')' : '') +
-            '. Per a la resta de valors el determinant no és zero i el sistema és SCD.</p>';
+          h += '<p class="sysb-txt">Cap valor real de ' + K('k') + ' canvia els rangs: la discussió és la ' +
+            'mateixa per a qualsevol ' + K('k') + '.</p>';
         }
 
         /* --- tabla de casos --- */
         h += '<h5>Pas 2 · discussió per casos</h5>';
         var filas = [];
-        if (!cr.siempre) {
-          var etq = cr.lista.length
-            ? 'k \\neq ' + cr.lista.map(function (f) { return FT(f); }).join(', \\; k \\neq ')
-            : '\\text{qualsevol } k';
-          filas.push([K(etq), K('|A| \\neq 0'), 'rg(A) = rg(A|B) = 3 = n', insignia('SCD')]);
-        }
-        cr.lista.forEach(function (k0) {
-          var Mk = evalMat(P, k0);
-          var pk = parte(Mk);
-          var Dk0 = lin().discute(pk.A, pk.b, vars);
-          filas.push([
-            K('k = ' + FT(k0)),
-            K(lin().matTex(Mk, { aug: 1 })),
-            'rg(A) = ' + Dk0.rA + ' · rg(A|B) = ' + Dk0.rAb,
-            insignia(Dk0.tipo)
-          ]);
+        var fila = function (etq, caso) {
+          return [K(etq), K(caso.M ? lin().matTex(lin().Mat(caso.M), { aug: 1 }) : '\\text{s’anul·la un pivot}'),
+            'rg(A) = ' + caso.rA + ' · rg(A|B) = ' + caso.rAb, insignia(caso.tipo)];
+        };
+        var etq = todas.length
+          ? todas.map(function (r) { return 'k \\neq ' + (r.frac ? FT(r.frac) : r.tex); }).join(', \\; ')
+          : '\\text{qualsevol } k';
+        filas.push([K(etq), K('\\text{vegeu la forma esglaonada}'),
+          'rg(A) = ' + general.rA + ' · rg(A|B) = ' + general.rAb + (general.tipo === 'SCD' ? ' = n' : ''),
+          insignia(general.tipo)]);
+        especiales.forEach(function (x) {
+          var r = x.raiz;
+          filas.push(fila('k = ' + (r.frac ? FT(r.frac) : r.tex), x.caso));
         });
-        if (cr.siempre) {
-          var Mg = evalMat(P, kVal), pg = parte(Mg);
-          var Dg = lin().discute(pg.A, pg.b, vars);
-          filas.push([K('k = ' + FT(kVal)), K(lin().matTex(Mg, { aug: 1 })),
-            'rg(A) = ' + Dg.rA + ' · rg(A|B) = ' + Dg.rAb, insignia(Dg.tipo)]);
-        }
         h += S.tabla(['Cas', 'Matriu ampliada', 'Rangs', 'Tipus'], filas);
-        h += '<p class="sysb-txt">Un valor de ' + K('k') + ' és crític quan en escalonar <b>desapareix un ' +
+        h += '<p class="sysb-txt">Un valor de ' + K('k') + ' és crític quan en substituir-lo <b>desapareix un ' +
           'pivot</b>: llavors cal mirar l\'última columna per a saber si la fila queda ' + K('0 = 0') +
-          ' (compatible indeterminat) o ' + K('0 = k') + ' amb ' + K('k \\neq 0') + ' (incompatible).</p>';
+          ' (si no hi ha cap altra contradicció, compatible indeterminat) o ' + K('0 = c') + ' amb ' + K('c \\neq 0') +
+          ' (incompatible).</p>';
 
         /* --- Gauss para el valor del deslizador --- */
         h += '<h5>Pas 3 · Gauss per a ' + K('k = ' + FT(kVal)) + '</h5>';
@@ -1561,23 +1757,23 @@
       titulo: 'Entrades de cinema',
       texto: 'En una sessió de cinema s\'han venut 90 entrades i s\'han recaptat 615 €. L\'entrada d\'adult ' +
         'costa 8 € i la de nen 5 €. Quantes entrades de cada classe s\'han venut?',
-      pista: 'Diu x al nombre d\'entrades d\'adult e i al d\'entrades de nen.',
+      pista: 'Anomena x el nombre d\'entrades d\'adult i y el d\'entrades de nen.',
       vars: ['x', 'y'],
-      incognitas: 'x = entradas d\'adult, y = entradas de nen',
+      incognitas: 'x = entrades d\'adult, y = entrades de nen',
       ecus: ['x+y=90', '8x+5y=615'],
       unidades: ['entrades d\'adult', 'entrades de nen'],
-      comentario: 'La primera equació compta entrades i el segon compte euros. Fusiona les unitats en una mateixa ' +
+      comentario: 'La primera equació compta entrades i la segona compta euros. Barrejar unitats en una mateixa ' +
         'equació és l\'error més freqüent en aquesta mena de problemes.'
     },
     {
       id: 'numeros',
       titulo: 'Dos nombres',
-      texto: 'La suma de dos nombres és 45 i la seva diferència és 11. Quins són aquests números?',
-      pista: 'Crida x al nombre major i i al menor.',
+      texto: 'La suma de dos nombres és 45 i la seva diferència és 11. Quins són aquests nombres?',
+      pista: 'Anomena x el nombre més gran i y el més petit.',
       vars: ['x', 'y'],
-      incognitas: 'x = número major, y = número menor',
+      incognitas: 'x = nombre més gran, y = nombre més petit',
       ecus: ['x+y=45', 'x-y=11'],
-      unidades: ['(nombre major)', '(nombre menor)'],
+      unidades: ['(nombre més gran)', '(nombre més petit)'],
       comentario: 'Sumant les dues equacions desapareix la y: és el cas ideal per al mètode de reducció.'
     },
     {
@@ -1587,20 +1783,20 @@
         'de cada classe?',
       pista: 'Cada animal té un cap; les gallines tenen 2 potes i els conills 4.',
       vars: ['x', 'y'],
-      incognitas: 'x = gallinas, y = conejos',
+      incognitas: 'x = gallines, y = conills',
       ecus: ['x+y=30', '2x+4y=84'],
       unidades: ['gallinas', 'conejos'],
-      comentario: 'L\'equació de les potes se simplifica dividint entre 2: x + 2y = 42. Simplifica abans de ' +
-        'resoldre estalvia comptes.'
+      comentario: 'L\'equació de les potes se simplifica dividint entre 2: x + 2y = 42. Simplificar abans de ' +
+        'resoldre estalvia càlculs.'
     },
     {
       id: 'edades',
       titulo: 'Edats de mare i fill',
       texto: 'Una mare té 30 anys més que el seu fill. Dins de 10 anys l\'edat de la mare serà el triple ' +
         'de la del fill. Quina edat té cadascun ara?',
-      pista: 'Crida x a l\'edat de la mare i i a la del fill, avui.',
+      pista: 'Anomena x l\'edat de la mare i y la del fill, avui.',
       vars: ['x', 'y'],
-      incognitas: 'x = edad de la mare avui, y = edad del fill avui',
+      incognitas: 'x = edat de la mare avui, y = edat del fill avui',
       ecus: ['x-y=30', 'x+10=3(y+10)'],
       unidades: ['anys (mare)', 'anys (fill)'],
       comentario: 'En els problemes d\'edats convé escriure sempre a quin moment es refereix cada equació: ' +
@@ -1611,7 +1807,7 @@
       titulo: 'Barreja de cafè',
       texto: 'Es volen preparar 20 kg de barreja de cafè que costi 6,50 €/kg barrejant un cafè de 5 €/kg amb ' +
         'un altre de 8 €/kg. Quants quilos cal posar de cadascun?',
-      pista: 'Crida x als quilos del cafè de 5 €/kg i i als del cafè de 8 €/kg.',
+      pista: 'Anomena x els quilos del cafè de 5 €/kg i y els del cafè de 8 €/kg.',
       vars: ['x', 'y'],
       incognitas: 'x = kg de cafè de 5 €/kg, y = kg de cafè de 8 €/kg',
       ecus: ['x+y=20', '5x+8y=130'],
@@ -1623,13 +1819,13 @@
       id: 'cursos',
       titulo: 'Tres cursos',
       texto: 'En un centre hi ha 100 alumnes repartits en tres cursos A, B i C. El curs A té 10 alumnes més ' +
-        'que el B, i el C té la meitat d\'alumnes que el A. Quants alumnes hi ha en cada curs?',
-      pista: 'Crida x, y, z al nombre d\'alumnes d\'A, B i C.',
+        'que el B, i el C té la meitat d\'alumnes que l\'A. Quants alumnes hi ha en cada curs?',
+      pista: 'Anomena x, y, z el nombre d\'alumnes d\'A, B i C.',
       vars: ['x', 'y', 'z'],
-      incognitas: 'x = alumnos de A, y = alumnos de B, z = alumnos de C',
+      incognitas: 'x = alumnes de A, y = alumnes de B, z = alumnes de C',
       ecus: ['x+y+z=100', 'x-y=10', 'x-2z=0'],
       unidades: ['alumnes en A', 'alumnes en B', 'alumnes en C'],
-      comentario: '«La meitat de A» es tradueix com z = x/2, és a dir, x − 2z = 0. Convé llevar els ' +
+      comentario: '«La meitat de A» es tradueix com z = x/2, és a dir, x − 2z = 0. Convé treure els ' +
         'denominadors quan apareixen.'
     },
     {
@@ -1638,7 +1834,7 @@
       texto: 'Una persona inverteix 12 000 € en tres fons que donen el 3%, el 5% i el 4% anual. Al cap d\'un ' +
         'any rep 500 € d\'interessos i sap que l\'invertit en el tercer fons és igual a la suma del ' +
         'invertit en els altres dos. Quant va posar en cada fons?',
-      pista: 'Crida x, y, z a les quantitats invertides en cada fons, en euros.',
+      pista: 'Anomena x, y, z les quantitats invertides a cada fons, en euros.',
       vars: ['x', 'y', 'z'],
       incognitas: 'x = € al 3%, y = € al 5%, z = € al 4%',
       ecus: ['x+y+z=12000', '3x+5y+4z=50000', 'x+y-z=0'],
@@ -1651,12 +1847,12 @@
       titulo: 'Monedes d\'1, 2 i 5 euros',
       texto: 'En una guardiola hi ha 30 monedes d\'1 €, 2 € i 5 €, que sumen 87 €. A més, el nombre de monedes de ' +
         '1 € és igual a la suma de les de 2 € i les de 5 €. Quantes monedes hi ha de cada valor?',
-      pista: 'Crida x, y, z al nombre de monedes d\'1 €, 2 € i 5 €.',
+      pista: 'Anomena x, y, z el nombre de monedes d\'1 €, 2 € i 5 €.',
       vars: ['x', 'y', 'z'],
       incognitas: 'x = monedes d\'1 €, y = monedes de 2 €, z = monedes de 5 €',
       ecus: ['x+y+z=30', 'x+2y+5z=87', 'x-y-z=0'],
       unidades: ['monedes de 1 €', 'monedes de 2 €', 'monedes de 5 €'],
-      comentario: 'Una equació compta monedes i un altre compte euros: són magnituds diferents i no es poden ' +
+      comentario: 'Una equació compta monedes i una altra compta euros: són magnituds diferents i no es poden ' +
         'sumar entre si.'
     },
     {
@@ -1664,28 +1860,28 @@
       titulo: 'Un rectangle mal descrit (cas SCI)',
       texto: 'El perímetre d\'un rectangle és 20 m i la suma de la base i l\'alçada és 10 m. Quant mesuren la ' +
         'base i l\'altura?',
-      pista: 'Crida x a la base e i a l\'altura.',
+      pista: 'Anomena x la base i y l\'altura.',
       vars: ['x', 'y'],
       incognitas: 'x = base, y = altura',
       ecus: ['2x+2y=20', 'x+y=10'],
       unidades: ['m de base', 'm d\'altura'],
       esperadoTipo: 'SCI',
       comentario: 'Les dues equacions diuen el mateix: la segona és la primera dividida entre 2. El sistema és ' +
-        'compatible indeterminat i el problema, tal com està enunciat, no té solució única. Fan falta ' +
+        'compatible indeterminat i el problema, tal com està enunciat, no té solució única. Calen ' +
         'més dades.'
     },
     {
       id: 'fruta',
       titulo: 'Una factura impossible (cas SI)',
-      texto: 'Una fruteria ven 3 kg de peres i 2 kg de pomes per 11 € i, amb els mateixos preus, 6 kg de ' +
+      texto: 'Una fruiteria ven 3 kg de peres i 2 kg de pomes per 11 € i, amb els mateixos preus, 6 kg de ' +
         'peres i 4 kg de pomes per 20 €. Quant costa el quilo de cada fruita?',
-      pista: 'Crida x al preu del quilo de peres i i al del quilo de pomes.',
+      pista: 'Anomena x el preu del quilo de peres i y el del quilo de pomes.',
       vars: ['x', 'y'],
       incognitas: 'x = €/kg de peres, y = €/kg de pomes',
       ecus: ['3x+2y=11', '6x+4y=20'],
       unidades: ['€/kg de peres', '€/kg de pomes'],
       esperadoTipo: 'SI',
-      comentario: 'La segona compra és exactament el doble de la primera, així que hauria de costar 22 € i núm. 20 €. ' +
+      comentario: 'La segona compra és exactament el doble de la primera, així que hauria de costar 22 € i no 20 €. ' +
         'Les dades es contradiuen: el sistema és incompatible i l\'enunciat està malament.'
     }
   ];
@@ -1700,32 +1896,32 @@
 
   R.problemas = function (node) {
     S.shell(node, 'De l\'enunciat al sistema',
-      'Trieu un problema, <b>declareu què representa cada incògnita</b> i introduïu les equacions, una a cada ' +
+      'Tria un problema, <b>declara què representa cada incògnita</b> i escriu les equacions, una a cada ' +
       'casella. Escriu les equacions completes amb el signe igual: <code>x+y=90</code>, ' +
       '<code>8x+5y=615</code>, <code>2x-3y+z=5</code>. S\'admeten decimals amb coma (<code>0,5x+y=3</code>), ' +
       'fraccions (<code>3/4x-y=2</code>), parèntesis (<code>x+10=3(y+10)</code>) i incògnites en els dos ' +
-      'membres. Si el problema només té dues incògnites, deixa buida la tercera casella. La miniaplicació resol ' +
-      '<b>tu</b> sistema, ho compara amb el correcte i després ho resol per Gauss.',
+      'membres. Si el problema només té dues incògnites, deixa buida la tercera casella. L\'applet resol ' +
+      '<b>el teu</b> sistema, el compara amb el correcte i després el resol per Gauss.',
       [
         {
           id: 'prob', label: 'Problema', type: 'select', value: 'cine', ancho: '18rem',
           options: BANCO.map(function (p) { return { value: p.id, label: p.titulo }; })
         },
-        { id: 'inc', label: 'Els meus incògnites', type: 'text', value: '', place: 'x = entradas d\'adult, y = entradas de nen', ancho: '20rem' },
+        { id: 'inc', label: 'Les meves incògnites', type: 'text', value: '', place: 'x = entrades d\'adult, y = entrades de nen', ancho: '20rem' },
         { id: 'e1', label: 'Equació 1', type: 'text', value: '', place: 'x+y=90', ancho: '13rem' },
         { id: 'e2', label: 'Equació 2', type: 'text', value: '', place: '8x+5y=615', ancho: '13rem' },
         { id: 'e3', label: 'Equació 3 (si fa falta)', type: 'text', value: '', place: 'x-2z=0', ancho: '13rem' },
         {
-          id: 'ver', label: 'Visualitza la solució oficial', type: 'check', value: false
+          id: 'ver', label: 'Veure la solució oficial', type: 'check', value: false
         },
         chips([
           {
             txt: 'SCD · entrades de cinema', tip: 'solució única',
-            set: { prob: 'cine', inc: 'x = entradas d\'adult, y = entradas de nen', e1: 'x+y=90', e2: '8x+5y=615', e3: '' }
+            set: { prob: 'cine', inc: 'x = entrades d\'adult, y = entrades de nen', e1: 'x+y=90', e2: '8x+5y=615', e3: '' }
           },
           {
             txt: 'SCD · tres incògnites', tip: 'sistema 3×3',
-            set: { prob: 'cursos', inc: 'x = alumnos de A, y = alumnos de B, z = alumnos de C', e1: 'x+y+z=100', e2: 'x-y=10', e3: 'x-2z=0' }
+            set: { prob: 'cursos', inc: 'x = alumnes de A, y = alumnes de B, z = alumnes de C', e1: 'x+y+z=100', e2: 'x-y=10', e3: 'x-2z=0' }
           },
           {
             txt: 'SCI · rectangle', tip: 'falten dades',
@@ -1737,7 +1933,7 @@
           },
           {
             txt: 'Plantejament erroni', tip: 'per a veure la correcció',
-            set: { prob: 'granja', inc: 'x = gallinas, y = conejos', e1: 'x+y=30', e2: '2x+2y=84', e3: '' }
+            set: { prob: 'granja', inc: 'x = gallines, y = conills', e1: 'x+y=30', e2: '2x+2y=84', e3: '' }
           },
           {
             txt: 'Comença de zero', tip: 'esborra les caselles',
@@ -1759,15 +1955,15 @@
         var decl = String(v.inc || '').trim();
 
         if (decl) {
-          h += '<p class="sysb-txt"><b>Tus incògnites:</b> ' + S.esc(decl) + '</p>';
+          h += '<p class="sysb-txt"><b>Les teves incògnites:</b> ' + S.esc(decl) + '</p>';
         } else {
-          h += '<p class="ap-warn">Abans d\'escriure cap equació, introduïu a la casella ' +
-            '«Mis incògnites» què representa cada lletra, amb les seves unitats. Per exemple: ' +
+          h += '<p class="ap-warn">Abans d\'escriure cap equació, escriu a la casella ' +
+            '«Les meves incògnites» què representa cada lletra, amb les seves unitats. Per exemple: ' +
             '<code>' + S.esc(P.incognitas) + '</code>. Sense aquesta frase, un sistema no significa res.</p>';
         }
 
         if (!mias.length) {
-          h += '<p class="sysb-txt">Escriviu ara les equacions a les caselles de dalt, una a cada casella. ' +
+          h += '<p class="sysb-txt">Escriu ara les equacions a les caselles de dalt, una a cada casella. ' +
             'Recorda: cada equació tradueix una frase de l\'enunciat, i tots dos membres han de mesurar el mateix ' +
             '(euros amb euros, quilos amb quilos, persones amb persones).</p>';
           if (v.ver) h += solucionOficial(P, esp, Desp);
@@ -1801,17 +1997,17 @@
         var mismoTipo = (Dmio.tipo === Desp.tipo);
 
         if (equivale) {
-          h += '<p class="ap-ok"><b>Correcte</b> El vostre sistema i el sistema oficial tenen exactament ' +
-            'les mateixes solucions: són <b>sistemes equivalents</b>. Pot ser que les equacions estiguin buides ' +
-            'escrites d\'una altra forma (multiplicades per un número, amb els termes en un altre ordre o ' +
+          h += '<p class="ap-ok"><b>Correcte.</b> El teu sistema i el sistema oficial tenen exactament ' +
+            'les mateixes solucions: són <b>sistemes equivalents</b>. Pot ser que les teves equacions estiguin ' +
+            'escrites d\'una altra forma (multiplicades per un nombre, amb els termes en un altre ordre o ' +
             'sumades entre si), però diuen el mateix.</p>';
         } else if (mismoTipo && Dmio.tipo === 'SCD') {
-          h += '<p class="ap-warn"><b>Encara no.</b> El vostre sistema té solució única, però no és la que ' +
+          h += '<p class="ap-warn"><b>Encara no.</b> El teu sistema té solució única, però no és la que ' +
             'demana el problema: surt ' + K(solTexto(P.vars, Dmio.sol)) + ' i hauria de sortir ' +
             K(solTexto(P.vars, Desp.sol)) + '. Revisa quina frase de l\'enunciat has traduït malament.</p>';
         } else {
-          h += '<p class="ap-warn"><b>Encara no.</b> El vostre sistema és un ' + nombreTipo(Dmio.tipo) +
-            ', mentre que el plantejament correcte dóna un ' + nombreTipo(Desp.tipo) + '. ' +
+          h += '<p class="ap-warn"><b>Encara no.</b> El teu sistema és un ' + nombreTipo(Dmio.tipo) +
+            ', mentre que el plantejament correcte dona un ' + nombreTipo(Desp.tipo) + '. ' +
             (Dmio.tipo === 'SCI'
               ? 'Que surti indeterminat sol significar que has escrit dues vegades la mateixa informació, o que falta una equació.'
               : (Dmio.tipo === 'SI'
@@ -1837,8 +2033,8 @@
               clase: bien ? 'ap-ok-row' : ''
             });
           });
-          h += '<h5>Compleix la solució del problema cadascuna de les equacions?</h5>';
-          h += S.tabla(['Equació', 'Escrita en net', 'S\'està substituint', 'Veredicte'], filasC);
+          h += '<h5>La solució del problema compleix cadascuna de les teves equacions?</h5>';
+          h += S.tabla(['Equació', 'Escrita en net', 'Substituint', 'Veredicte'], filasC);
         }
 
         /* --- resolución oficial --- */

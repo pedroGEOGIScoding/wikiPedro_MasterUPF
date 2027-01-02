@@ -836,7 +836,7 @@
         }
       }
     }
-    /* ¿alguna fila del tipo 0 0 0 | k con k distinto de 0? */
+    /* ¿alguna fila del tipo 0 0 0 | c con c distinto de 0? */
     var incompat = -1;
     if (aug > 0) {
       for (i = 0; i < A.f; i++) {
@@ -861,7 +861,7 @@
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
       throw Error('Solo tienen determinante las matrices cuadradas: esta es de ' + M.f + '×' + M.c +
-        '. Para discutir un sistema con distinto número de ecuaciones e incógnitas usa el rango (S.rango).');
+        '. Para discutir un sistema con distinto número de ecuaciones e incógnitas usa el rango.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -971,7 +971,7 @@
       out.gl = null;
       out.texto = 'Como $\\operatorname{rg}(A) = ' + rA + '$ y $\\operatorname{rg}(A|B) = ' + rAb +
         '$ son distintos, el sistema es <strong>incompatible</strong>: no tiene ninguna solución. ' +
-        'Al escalonar aparece una fila del tipo $0 = k$ con $k \\neq 0$, que es un absurdo.';
+        'Al escalonar aparece una fila del tipo $0 = c$ con $c \\neq 0$, que es un absurdo.';
       out.teorema = 'rg(A) < rg(A|B) ⟹ sistema incompatible (SI)';
       return out;
     }
@@ -1052,10 +1052,10 @@
       expr: expr,
       texParam: partes.join(', \\quad '),
       texLista: partes,
-      descripcion: 'Las incógnitas ' + libres.map(function (j2) { return vars[j2]; }).join(', ') +
-        ' quedan libres: se les llama ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(', ') +
-        ' y las demás se escriben en función de ' +
-        (libres.length === 1 ? 'ese parámetro' : 'esos parámetros') + '. Cada valor del parámetro da una solución distinta.',
+      descripcion: libres.length === 1
+        ? 'La incógnita ' + vars[libres[0]] + ' queda libre: se le llama ' + PARAMTXT[0] + ' y las demás se escriben en función de ese parámetro. Cada valor del parámetro da una solución distinta.'
+        : 'Las incógnitas ' + libres.map(function (j2) { return vars[j2]; }).join(' y ') +
+        ' quedan libres: se les llama ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(' y ') + ' y las demás se escriben en función de esos parámetros. Cada elección de valores da una solución distinta.',
       ejemplo: ejemplo
     };
   }
@@ -1094,7 +1094,7 @@
     if (M.f !== 2 || M.c !== 2) {
       throw Error('Los métodos de sustitución, igualación y reducción se aplican aquí a sistemas de ' +
         '2 ecuaciones con 2 incógnitas. Este sistema es de ' + M.f + '×' + M.c +
-        '. Para 3 incógnitas usa el método de Gauss (S.resuelve).');
+        '. Para 3 incógnitas usa el método de Gauss.');
     }
     if (!b || b.length !== 2) {
       throw Error('Faltan los términos independientes: cada una de las dos ecuaciones necesita su número tras el signo =.');
@@ -1221,7 +1221,7 @@
         iv = alt;
       } else {
         throw Error('Para igualar hace falta que la misma incógnita aparezca en las dos ecuaciones. ' +
-          'En este sistema no ocurre: resuélvelo por sustitución (S.sustitucion) o por reducción (S.reduccion).');
+          'En este sistema no ocurre: resuélvelo por sustitución o por reducción.');
       }
     }
     var io = 1 - iv;
@@ -1736,6 +1736,7 @@
   function plano(o) {
     o = o || {};
     var W = o.W || 720, H = o.H || 520;
+    if (S.anchoLienzo && S.anchoLienzo(W) < W) { W = S.anchoLienzo(W); H = Math.min(H, Math.round(W * 1.2)); }
     var mL = o.mL === undefined ? 64 : o.mL;
     var mR = o.mR === undefined ? 30 : o.mR;
     var mT = o.mT === undefined ? (o.titulo ? 50 : 26) : o.mT;
@@ -1837,8 +1838,9 @@
     function Y(v) { return H - mB - (v - ymin) / (ymax - ymin) * IH; }
     function r1(v) { return Math.round(v * 10) / 10; }
 
-    var px2 = o.ticks || pasoBonito(xmax - xmin);
-    var py2 = o.ticksY || o.ticks || pasoBonito(ymax - ymin);
+    /* con lienzo estrecho, marcas más espaciadas */
+    var px2 = o.ticks || pasoBonito((xmax - xmin) * (W < 600 ? 1.6 : 1));
+    var py2 = o.ticksY || o.ticks || pasoBonito((ymax - ymin) * (W < 600 ? 1.6 : 1));
     var b = '';
 
     /* ---------------------------------------------------------------
@@ -1874,7 +1876,10 @@
             yy = e.y + d; xx = e.x + dx2;
             if (yy - size < mT || yy > H - mB) continue;
             caja = cajaTexto(xx, yy, e.s, size, anchor);
-            if (caja.x0 < mL - 8 || caja.x1 > W - mR + 8) continue;
+            /* si se sale por un lado, se empuja hacia dentro */
+            var fuera = caja.x0 < mL - 8 ? mL - 8 - caja.x0 : (caja.x1 > W - mR + 8 ? W - mR + 8 - caja.x1 : 0);
+            if (fuera) { xx += fuera; caja = cajaTexto(xx, yy, e.s, size, anchor); }
+            if (caja.x0 < mL - 9 || caja.x1 > W - mR + 9) continue;
             libre = true;
             for (i2 = 0; i2 < puestas.length; i2++) {
               if (chocanCajas(caja, puestas[i2])) { libre = false; break; }

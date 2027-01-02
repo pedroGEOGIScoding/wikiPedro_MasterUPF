@@ -132,7 +132,7 @@
   var S = window.SYS;
   if (!S) {
     if (window.console && console.warn) {
-      console.warn('sys-applets-lin.js needs sys-applets.js loaded before.');
+      console.warn('sys-applets-lin.js needs sys-applets.js loaded first.');
     }
     return;
   }
@@ -161,7 +161,7 @@
       return decimalAFrac(String(v));
     }
     if (typeof v === 'string') return numTxtAFrac(v);
-    throw Error('I don’t understand the number.”' + v + '». Write an integer (3), a decimal with a comma (0.5), or a fraction (3/4).');
+    throw Error('I don\'t understand the number “' + v + '”. Write an integer (3), a decimal (0.5) or a fraction (3/4).');
   }
   function decimalAFrac(s) {
     var neg = s.charAt(0) === '-';
@@ -177,14 +177,14 @@
     var s = String(t).trim().replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(',', '.');
     if (s === '') throw Error('A number is missing. Write for example 3, -2, 0.5 or 3/4.');
     var m = s.split('/');
-    if (m.length > 2) throw Error('«' + t + 'It has too many bars. A fraction is written with a single bar, for example 3/4.');
+    if (m.length > 2) throw Error('“' + t + '” has too many bars. A fraction is written with a single bar, for example 3/4.');
     if (!/^-?\d+(\.\d+)?$/.test(m[0]) || (m[1] !== undefined && !/^-?\d+(\.\d+)?$/.test(m[1]))) {
-      throw Error('I don’t understand the number.”' + t + '». Write an integer (3), a decimal with a comma (0.5), or a fraction (3/4).');
+      throw Error('I don\'t understand the number “' + t + '”. Write an integer (3), a decimal (0.5) or a fraction (3/4).');
     }
     var a = decimalAFrac(m[0]);
     if (m[1] === undefined) return a;
     var b = decimalAFrac(m[1]);
-    if (b.n === 0n) throw Error('The denominator of a fraction cannot be 0. Review «' + t + '».');
+    if (b.n === 0n) throw Error('The denominator of a fraction cannot be 0. Check “' + t + '”.');
     return a.entre(b);
   }
 
@@ -347,15 +347,15 @@
     var s = normaliza(txt);
     etiqueta = etiqueta || 'the expression';
     if (s === '') {
-      throw Error('Missing ' + etiqueta + '. Write something like 2x+3y (use unknowns) ' +
+      throw Error('Missing ' + etiqueta + '. Write something like 2x+3y (use the unknowns ' +
         vars.join(', ') + ').');
     }
     var letras = vars.join('');
     var permitido = new RegExp('^[0-9' + letras + '\\+\\-\\*\\^\\(\\)\\./]*$');
     if (!permitido.test(s)) {
       var malo = s.split('').filter(function (c) { return !permitido.test(c); })[0];
-      throw Error('I don\'t understand the symbol."' + malo + '» in «' + txt + '». Use only numbers, unknowns ' +
-        vars.join(', ') + ', the signos + - * ^ ( and the / bar to divide by a number. Example: 2x-3y=5');
+      throw Error('I don\'t understand the symbol “' + malo + '” in “' + txt + '”. Use only numbers, the unknowns ' +
+        vars.join(', ') + ', the signs + - * ^ ( ) and the bar / to divide by a number. Correct example: 2x-3y=5');
     }
     var i = 0;
     function fin() { return i >= s.length; }
@@ -368,7 +368,7 @@
       while (!fin() && /[0-9.]/.test(ver())) i++;
       var t = s.slice(j, i);
       if (!/^\d+(\.\d+)?$/.test(t)) {
-        throw Error('Number misspelled near «' + t + '» in «' + txt + '». Valid examples: 3, 2.5 (with comma) or 7/2.');
+        throw Error('Badly written number near “' + t + '” in “' + txt + '”. Valid examples: 3, 2.5 or 7/2.');
       }
       return decimalAFrac(t);
     }
@@ -376,9 +376,9 @@
       var j = i;
       while (!fin() && /[0-9]/.test(ver())) i++;
       var t = s.slice(j, i);
-      if (!/^\d+$/.test(t)) throw Error('After the signo ^ tiene you go a natural exponent. Example: x^2');
+      if (!/^\d+$/.test(t)) throw Error('The ^ sign must be followed by a natural exponent. Example: x^2');
       var n = Number(t);
-      if (n > 6) throw Error('In this layer the exponents reach up to 6. Review «' + txt + '».');
+      if (n > 6) throw Error('Here exponents can be at most 6. Check “' + txt + '”.');
       return n;
     }
     function expresion() {
@@ -404,7 +404,7 @@
               'Write for example x/2+y=1 (correct) instead of 1/(x+y)=1.');
           }
           var c = mpCoef(d, ceros(nv).split(',').map(Number));
-          if (cero(c)) throw Error('Cannot be divided by 0. Review «' + txt + '».');
+          if (cero(c)) throw Error('You cannot divide by 0. Check “' + txt + '”.');
           acc = mpScale(acc, F1().entre(c));
           continue;
         }
@@ -421,20 +421,20 @@
     function base() {
       if (come('(')) {
         var e = expresion();
-        if (!come(')')) throw Error('We need to close a parenthesis on “' + txt + '». Count open and closed parentheses.');
+        if (!come(')')) throw Error('A closing parenthesis is missing in “' + txt + '”. Count the opening and closing parentheses.');
         return e;
       }
       if (!fin() && esVar(ver())) { var idx = vars.indexOf(ver()); i++; return mpVarP(idx, nv); }
       if (!fin() && /[0-9.]/.test(ver())) return mpConst(numero(), nv);
       if (come('-')) return mpNeg(base());
       if (come('+')) return base();
-      throw Error('I don\'t understand."' + s.slice(i) + '» in «' + txt + '». Correct equation example: 2x-3y=5');
+      throw Error('I don\'t understand “' + s.slice(i) + '” in “' + txt + '”. Correct equation example: 2x-3y=5');
     }
 
     var res = expresion();
     if (!fin()) {
-      throw Error('There’s something at the end of it.”' + txt + '»: «' + s.slice(i) + '». ' +
-        'Write each equation with a single signo =, for example 2x+3y=5.');
+      throw Error('There is something extra at the end of “' + txt + '”: “' + s.slice(i) + '”. ' +
+        'Write each equation with a single = sign, for example 2x+3y=5.');
     }
     return res;
   }
@@ -444,16 +444,16 @@
      ------------------------------------------------------------------ */
   function partePorIgual(txt) {
     var s = normaliza(txt);
-    if (s === '') throw Error('The equation is missing. Write it with an equal sign, for example 2x+3y=5.');
+    if (s === '') throw Error('The equation is missing. Write it with an equals sign, for example 2x+3y=5.');
     var trozos = s.split('=');
     if (trozos.length === 1) {
-      throw Error('To the equation «' + txt + '» is missing the signo =. An equation is written like this: 2x+3y=5.');
+      throw Error('In the equation “' + txt + '” the = sign is missing. An equation is written like this: 2x+3y=5.');
     }
     if (trozos.length > 2) {
-      throw Error('The equation «' + txt + '» has ' + (trozos.length - 1) + ' signos =. Write only one, for example 2x+3y=5.');
+      throw Error('The equation “' + txt + '” has ' + (trozos.length - 1) + ' = signs. Write only one, for example 2x+3y=5.');
     }
     if (trozos[0] === '' || trozos[1] === '') {
-      throw Error('A member of the equation is missing »' + txt + '». The two sides of the signo = deben have content, for example x=3.');
+      throw Error('One side is missing in the equation “' + txt + '”. Both sides of the = sign must contain something, for example x=3.');
     }
     return trozos;
   }
@@ -471,8 +471,8 @@
     vars = (vars || detectaVars(txt)).map(function (v) { return String(v).toLowerCase(); });
     var nv = vars.length;
     var tr = partePorIgual(txt);
-    var L = parseMulti(tr[0], vars, 'the first member of the equation');
-    var R = parseMulti(tr[1], vars, 'the second member of the equation');
+    var L = parseMulti(tr[0], vars, 'the left-hand side of the equation');
+    var R = parseMulti(tr[1], vars, 'the right-hand side of the equation');
     var D = mpSub(L, R);
     /* comprobación de linealidad, con mensaje didáctico */
     var ks = mpClaves(D), i;
@@ -480,10 +480,10 @@
       var e = ks[i].split(',').map(Number), suma = 0, j;
       for (j = 0; j < e.length; j++) suma += e[j];
       if (suma > 1) {
-        throw Error('The equation «' + txt + '» is not linear: the term appears ' +
+        throw Error('The equation “' + txt + '” is not linear: it contains the term ' +
           monomioTex(D[ks[i]], ks[i], vars, true).replace(/[\\{}^]/g, '') +
-          '. In a linear system the unknowns are alone, without squares or products between them: ' +
-          '2x+3y=5 is linear, x^2+y=1 or xy=2 are not.');
+          '. In a linear system the unknowns appear on their own, without squares or products between them: ' +
+          '2x+3y=5 is linear; x^2+y=1 and xy=2 are not.');
       }
     }
     var coef = [], todoCero = true;
@@ -519,7 +519,7 @@
     var lineas = bruto.split(/[\n;]+/).map(function (l) { return l.trim(); })
       .filter(function (l) { return l !== ''; });
     if (!lineas.length) {
-      throw Error('You haven\'t written an equation. Write one equation per line, for example:\n2x+3y=5\nx-y=1');
+      throw Error('You have not written any equations. Write one equation per line, for example:\n2x+3y=5\nx-y=1');
     }
     if (!vars) {
       var v = [];
@@ -583,7 +583,7 @@
   function parseInec(txt, vars) {
     var s = normaliza(txt);
     if (s === '') {
-      throw Error('Missing inequality sign. Write it with <=, >=, < or >, for example 2x+3y<=6, x>=0 or y<4.');
+      throw Error('The inequality is missing. Write it with <=, >=, < or >, for example 2x+3y<=6.');
     }
     var rel = null, pos2 = -1, cand = ['<=', '>=', '<', '>', '='], k;
     for (k = 0; k < cand.length; k++) {
@@ -591,25 +591,25 @@
       if (p >= 0) { rel = cand[k]; pos2 = p; break; }
     }
     if (!rel) {
-      throw Error('A «' + txt + 'It lacks the symbol of inequality. Write for example 2x+3y<=6, x>=0 or y<4.');
+      throw Error('In “' + txt + '” there is no inequality symbol. Write for example 2x+3y<=6, x>=0 or y<4.');
     }
     vars = (vars || ['x', 'y']).map(function (q) { return String(q).toLowerCase(); });
     if (vars.length < 2) vars = [vars[0] || 'x', 'y'];
     var izq = s.slice(0, pos2), der = s.slice(pos2 + rel.length);
     if (izq === '' || der === '') {
-      throw Error('One member is missing in «' + txt + '». On both sides of inequality there must be an expression, for example x+y<=10.');
+      throw Error('One side is missing in “' + txt + '”. There must be an expression on both sides of the inequality, for example x+y<=10.');
     }
-    var L = parseMulti(izq, vars, 'the first member of the inequality');
-    var R = parseMulti(der, vars, 'the second member of the inequality');
+    var L = parseMulti(izq, vars, 'the left-hand side of the inequality');
+    var R = parseMulti(der, vars, 'the right-hand side of the inequality');
     var D = mpSub(L, R);
     if (mpGrado(D) > 1) {
-      throw Error('Inequalities »' + txt + '"It\'s not linear. Inequalities are of the type ' +
+      throw Error('The inequality “' + txt + '” is not linear. In this topic inequalities are of the form ' +
         'a x + b y <= c, with no squares or products of unknowns.');
     }
     var a = mpCoef(D, [1, 0]), bb = mpCoef(D, [0, 1]);
     var c = mpCoef(D, [0, 0]).opuesto();
     if (cero(a) && cero(bb)) {
-      throw Error('In «' + txt + 'The two unknowns have disappeared. An inequity of the enclosure must contain x or y, ' +
+      throw Error('In “' + txt + '” both unknowns have cancelled out. An inequality of the region must contain x or y, ' +
         'for example, x>=0, y>=0 or 2x+y<=8.');
     }
     return { a: a, b: bb, c: c, rel: rel, txt: String(txt) };
@@ -618,7 +618,7 @@
     var lineas = String(txt || '').split(/[\n;]+/).map(function (l) { return l.trim(); })
       .filter(function (l) { return l !== ''; });
     if (!lineas.length) {
-      throw Error('You haven\'t written any inequities. Put one per line, for example:\nx>=0\ny>=0\nx+y<=6');
+      throw Error('You have not written any inequalities. Write one per line, for example:\nx>=0\ny>=0\nx+y<=6');
     }
     return lineas.map(function (l) { return parseInec(l, vars); });
   }
@@ -638,15 +638,15 @@
     if (!(this instanceof Mat)) return new Mat(filas);
     if (filas && filas.a && filas.f !== undefined) filas = filas.a;
     if (!filas || !filas.length) {
-      throw Error('A matrix needs at least one row. Pass it an array of arrays, for example S.matDe[[[1,2],[3,4]].');
+      throw Error('A matrix needs at least one row. Pass it an array of arrays, for example S.matDe([[1,2],[3,4]]).');
     }
     var c = filas[0].length, i, j;
     var a = [];
     for (i = 0; i < filas.length; i++) {
       if (filas[i].length !== c) {
-        throw Error('All rows in the matrix must have the same number of elements: row 1 has ' +
-          c + ' and the row ' + (i + 1) + ' tiene ' + filas[i].length + '. ' +
-          'If an equation does not have an unknown, write a 0 instead.');
+        throw Error('All the rows of the matrix must have the same number of entries: row 1 has ' +
+          c + ' and row ' + (i + 1) + ' has ' + filas[i].length + '. ' +
+          'If an equation is missing an unknown, write a 0 in its place.');
       }
       var fila = [];
       for (j = 0; j < c; j++) fila.push(F(filas[i][j]));
@@ -690,7 +690,7 @@
   function matAmpliada(A, b) {
     var M = (A && A.a) ? A : Mat(A);
     if (!b || b.length !== M.f) {
-      throw Error('The column of independent terms must have as many numbers as equations (' +
+      throw Error('The column of constant terms must have as many numbers as there are equations (' +
         M.f + '). Check the system data.');
     }
     var a = [], i, j;
@@ -728,7 +728,7 @@
   function matPorVector(M, v) {
     M = (M && M.a) ? M : Mat(M);
     if (v.length !== M.c) {
-      throw Error('The vector must have so many components (' + v.length + ') as columns the matrix (' + M.c + ').');
+      throw Error('The vector must have as many components (' + v.length + ') as the matrix has columns (' + M.c + ').');
     }
     var r = [], i, k;
     for (i = 0; i < M.f; i++) {
@@ -806,7 +806,7 @@
         for (var c2 = 0; c2 < A.c; c2++) A.a[i][c2] = A.a[i][c2].menos(f.por(A.a[r][c2]));
         pasos.push({
           M: A.copia(), op: opTex(i, r, f),
-          desc: 'We make the row element zero ' + (i + 1) + ', column ' + (j + 1) + '.'
+          desc: 'We make zero the entry in row ' + (i + 1) + ', column ' + (j + 1) + '.'
         });
       }
       piv.push([r, j]);
@@ -822,7 +822,7 @@
           pasos.push({
             M: A.copia(),
             op: 'F_{' + (pr + 1) + '} \\to ' + fTex(inv) + 'F_{' + (pr + 1) + '}',
-            desc: 'Divide the row ' + (pr + 1) + ' between your pivot to be worth 1.'
+            desc: 'We divide row ' + (pr + 1) + ' by its pivot so that it equals 1.'
           });
         }
         for (i = pr - 1; i >= 0; i--) {
@@ -831,12 +831,12 @@
           for (var c3 = 0; c3 < A.c; c3++) A.a[i][c3] = A.a[i][c3].menos(f2.por(A.a[pr][c3]));
           pasos.push({
             M: A.copia(), op: opTex(i, pr, f2),
-            desc: 'We make the row element zero ' + (i + 1) + ' above the pivot.'
+            desc: 'We make zero the entry in row ' + (i + 1) + ' above the pivot.'
           });
         }
       }
     }
-    /* ¿alguna fila del tipo 0 0 0 | k con k distinto de 0? */
+    /* ¿alguna fila del tipo 0 0 0 | c con c distinto de 0? */
     var incompat = -1;
     if (aug > 0) {
       for (i = 0; i < A.f; i++) {
@@ -860,8 +860,8 @@
   function det(M) {
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
-      throw Error('Only the square matrices have a determinant: this is ' + M.f + '×' + M.c +
-        '. To discuss a system with different number of equations and unknowns use the rank (S.range).');
+      throw Error('Only square matrices have a determinant: this one is ' + M.f + '×' + M.c +
+        '. To discuss a system with a different number of equations and unknowns, use the rank.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -898,7 +898,7 @@
   function detPasos(M) {
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
-      throw Error('Only the determinant of square matrices is calculated. This is from ' + M.f + '×' + M.c + '.');
+      throw Error('The determinant is only computed for square matrices. This one is ' + M.f + '×' + M.c + '.');
     }
     var a = M.a, v = det(M), tex;
     if (M.f === 1) {
@@ -953,7 +953,7 @@
     var M = (A && A.a) ? A : Mat(A);
     if (!b || b.length !== M.f) {
       throw Error('There are ' + M.f + ' equations but ' + (b ? b.length : 0) +
-        ' independent terms. Every equation needs its number to the right of it signo =.');
+        ' constant terms. Each equation needs its number to the right of the = sign.');
     }
     vars = (vars || ['x', 'y', 'z', 't'].slice(0, M.c));
     var Ab = matAmpliada(M, b);
@@ -966,24 +966,24 @@
     };
     if (rA < rAb) {
       out.tipo = 'SI';
-      out.nombre = 'incompatible';
+      out.nombre = 'inconsistent';
       out.sol = null;
       out.gl = null;
-      out.texto = 'As $\\operatorname{rg}(A) = ' + rA + '$ and $\\operatorname{rg}(A|B) = ' + rAb +
-        '$ they are different, the system is <strong>inconsistent</strong>: it has no solution. ' +
-        'After row reduction, a row of the type $0 = k$ with $k \\neq 0$ appears, which is absurd.';
-      out.teorema = 'rg(A) < rg(A|B) ⟹ inconsistent System (SI)';
+      out.texto = 'Since $\\operatorname{rank}(A) = ' + rA + '$ and $\\operatorname{rank}(A|B) = ' + rAb +
+        '$ are different, the system is <strong>inconsistent</strong>: it has no solution. ' +
+        'Row reduction gives a row of the type $0 = c$ with $c \\neq 0$, which is a contradiction.';
+      out.teorema = 'rank(A) < rank(A|B) ⟹ inconsistent system (SI)';
       return out;
     }
     if (rA === n) {
       out.tipo = 'SCD';
-      out.nombre = 'determined consistent';
+      out.nombre = 'consistent determinate';
       out.sol = despejaUnica(G, n);
       out.solTex = vars.map(function (v, i) { return v + ' = ' + fTex(out.sol[i]); }).join(', \\quad ');
-      out.texto = 'As $\\operatorname{rg}(A) = \\operatorname{rg}(A|B) = ' + rA +
-        '$ and matches the number of unknowns ($n = ' + n + '$), the system is ' +
-        '<strong>determined consistent</strong>: you have only one solution.';
-      out.teorema = 'rg(A) = rg(A|B) = n ⟹ determined consistent system (SCD)';
+      out.texto = 'Since $\\operatorname{rank}(A) = \\operatorname{rank}(A|B) = ' + rA +
+        '$, which equals the number of unknowns ($n = ' + n + '$), the system is ' +
+        '<strong>consistent determinate</strong>: it has a unique solution.';
+      out.teorema = 'rank(A) = rank(A|B) = n ⟹ consistent determinate system (SCD)';
       return out;
     }
     out.tipo = 'SCI';
@@ -991,12 +991,12 @@
     out.param = parametriza(G, n, vars);
     out.sol = null;
     out.solTex = out.param.texParam;
-    out.texto = 'As $\\operatorname{rg}(A) = \\operatorname{rg}(A|B) = ' + rA +
-      '$ but there are $n = ' + n + '$ unknown, the system is <strong>consistent indeterminate</strong> ' +
+    out.texto = 'Since $\\operatorname{rank}(A) = \\operatorname{rank}(A|B) = ' + rA +
+      '$ but there are $n = ' + n + '$ unknowns, the system is <strong>consistent indeterminate</strong> ' +
       'with $' + n + ' - ' + rA + ' = ' + (n - rA) + '$ degree' + (n - rA === 1 ? '' : 's') +
-      ' freedom: there are infinite solutions, which are described with ' +
-      (n - rA === 1 ? 'a Parameter' : (n - rA) + ' parameters') + '.';
-    out.teorema = 'rg(A) = rg(A|B) < n ⟹ indeterminate consistent system (SCI)';
+      ' of freedom: there are infinitely many solutions, which are described with ' +
+      (n - rA === 1 ? 'a parameter' : (n - rA) + ' parameters') + '.';
+    out.teorema = 'rank(A) = rank(A|B) < n ⟹ consistent indeterminate system (SCI)';
     return out;
   }
 
@@ -1052,10 +1052,10 @@
       expr: expr,
       texParam: partes.join(', \\quad '),
       texLista: partes,
-      descripcion: 'The unknowns ' + libres.map(function (j2) { return vars[j2]; }).join(', ') +
-        ' they are free: they are called ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(', ') +
-        ' and the others are written according to ' +
-        (libres.length === 1 ? 'that parameter' : 'these parameters') + '. Each parameter value gives a different solution.',
+      descripcion: libres.length === 1
+        ? 'The unknown ' + vars[libres[0]] + ' is free: call it ' + PARAMTXT[0] + ' and the others are written in terms of that parameter. Each value of the parameter gives a different solution.'
+        : 'The unknowns ' + libres.map(function (j2) { return vars[j2]; }).join(' and ') +
+        ' are free: we call them ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(' and ') + ' and the others are written in terms of these parameters. Each choice of values gives a different solution.',
       ejemplo: ejemplo
     };
   }
@@ -1092,12 +1092,12 @@
   function exige2x2(A, b) {
     var M = (A && A.a) ? A : Mat(A);
     if (M.f !== 2 || M.c !== 2) {
-      throw Error('The substitution, equalization and reduction methods are applied here to ' +
-        '2 equations with 2 unknowns. This system is of ' + M.f + '×' + M.c +
-        '. For 3 unknowns use the Gauss method (S.resolve).');
+      throw Error('The substitution, equating and elimination methods are applied here to systems of ' +
+        '2 equations with 2 unknowns. This system is ' + M.f + '×' + M.c +
+        '. For 3 unknowns use Gaussian elimination.');
     }
     if (!b || b.length !== 2) {
-      throw Error('The independent terms are missing: each of the two equations needs its number after signo =.');
+      throw Error('The constant terms are missing: each of the two equations needs its number after the = sign.');
     }
     return M;
   }
@@ -1129,8 +1129,8 @@
     if (cero(M.a[e0][iv])) {
       var otra = 1 - e0;
       if (!cero(M.a[otra][iv])) {
-        aviso = 'In the equation (' + (e0 + 1) + ') the unknown does not appear $' + vars[iv] +
-          '$, so you can\'t solve for it there: we use the equation (' + (otra + 1) + ').';
+        aviso = 'In equation (' + (e0 + 1) + ') there is no unknown $' + vars[iv] +
+          '$, so we cannot solve for it there: we use equation (' + (otra + 1) + ').';
         e0 = otra;
       } else {
         iv = 1 - iv;
@@ -1138,8 +1138,8 @@
           throw Error('This system has no equation with the unknowns needed to substitute. ' +
             'Check that you have written the two equations correctly, for example 2x+3y=5 and x-y=1.');
         }
-        aviso = 'The chosen unknown does not appear in the equation (' + (e0 + 1) + '), so we clear $' +
-          vars[iv] + '$ in its place.';
+        aviso = 'The chosen unknown does not appear in the equation (' + (e0 + 1) + '), so we solve for $' +
+          vars[iv] + '$ instead.';
       }
     }
     var io = 1 - iv, e1 = 1 - e0;
@@ -1147,11 +1147,11 @@
     var a2 = M.a[e1][iv], b2 = M.a[e1][io], c2 = F(b[e1]);
     var pasos = [];
     pasos.push({
-      desc: 'We write the system and choose what to clear.',
+      desc: 'We write down the system and choose which unknown to isolate.',
       tex: sisTex(M, b, vars)
     });
     pasos.push({
-      desc: 'Clear $' + vars[iv] + '$ in the equation (' + (e0 + 1) + ').' + (aviso ? ' ' + aviso : ''),
+      desc: 'We isolate $' + vars[iv] + '$ in the equation (' + (e0 + 1) + ').' + (aviso ? ' ' + aviso : ''),
       tex: despejaTex(a, bb, c, vars[iv], vars[io])
     });
     /* sustituimos: a2·(c - bb·vo)/a + b2·vo = c2  */
@@ -1159,12 +1159,12 @@
     var coefO = b2.menos(k.por(bb));
     var rhs = c2.menos(k.por(c));
     pasos.push({
-      desc: 'We substitute that expression into the equation (' + (e1 + 1) + ': Now there is only the unknown $' + vars[io] + '$.',
+      desc: 'We substitute that expression into equation (' + (e1 + 1) + '): now the only unknown left is $' + vars[io] + '$.',
       tex: fTex(a2) + '\\left(' + despejaTex(a, bb, c, vars[iv], vars[io]).split('=')[1] + '\\right)' +
         coefVarTex(b2, vars[io], false) + ' = ' + fTex(c2)
     });
     pasos.push({
-      desc: 'We remove denominators and group similar terms together.',
+      desc: 'We clear the denominators and collect like terms.',
       tex: coefVarTex(coefO, vars[io], true) + ' = ' + fTex(rhs)
     });
     var out = { pasos: pasos, metodo: 'sustitucion', despejada: vars[iv], ecuacion: e0 + 1, aviso: aviso, vars: vars };
@@ -1173,14 +1173,14 @@
         out.tipo = 'SCI';
         out.sol = null;
         pasos.push({
-          desc: 'We come to an identity $0 = 0$: the two equations say the same thing. The system is <strong>consistent indeterminate</strong> (infinite solutions).',
+          desc: 'We reach an identity $0 = 0$: the two equations say the same thing. The system is <strong>consistent indeterminate</strong> (infinitely many solutions).',
           tex: '0 = 0'
         });
       } else {
         out.tipo = 'SI';
         out.sol = null;
         pasos.push({
-          desc: 'We arrive at an absurdity: the system is <strong>inconsistent</strong> and has no solution.',
+          desc: 'We reach a contradiction: the system is <strong>inconsistent</strong> and has no solution.',
           tex: '0 = ' + fTex(rhs)
         });
       }
@@ -1188,12 +1188,12 @@
     }
     var vo = rhs.entre(coefO);
     pasos.push({
-      desc: 'Clear $' + vars[io] + '$.',
+      desc: 'We isolate $' + vars[io] + '$.',
       tex: vars[io] + ' = \\dfrac{' + fTex(rhs) + '}{' + fTex(coefO) + '} = ' + fTex(vo)
     });
     var vi = c.menos(bb.por(vo)).entre(a);
     pasos.push({
-      desc: 'We go back to the expression solved for to get $' + vars[iv] + '$.',
+      desc: 'We go back to the isolated expression to obtain $' + vars[iv] + '$.',
       tex: vars[iv] + ' = ' + fTex(vi)
     });
     var sol = [];
@@ -1217,11 +1217,11 @@
     if (cero(M.a[0][iv]) || cero(M.a[1][iv])) {
       var alt = 1 - iv;
       if (!cero(M.a[0][alt]) && !cero(M.a[1][alt])) {
-        aviso = 'The unknown $' + vars[iv] + '$ does not appear in the two equations, so let\'s equalize by clearing $' + vars[alt] + '$.';
+        aviso = 'The unknown $' + vars[iv] + '$ does not appear in both equations, so we use the equating method by isolating $' + vars[alt] + '$.';
         iv = alt;
       } else {
-        throw Error('In order to equalize, the same unknown must appear in both equations. ' +
-          'In this system it does not occur: solve it by substitution (S.substitution) or by reduction (S.reduction).');
+        throw Error('To use the equating method, the same unknown must appear in both equations. ' +
+          'That does not happen in this system: solve it by substitution or elimination.');
       }
     }
     var io = 1 - iv;
@@ -1230,7 +1230,7 @@
     var pasos = [];
     pasos.push({ desc: 'We start from the system.', tex: sisTex(M, b, vars) });
     pasos.push({
-      desc: 'We solve for the same unknown $' + vars[iv] + '$ in both equations.' + (aviso ? ' ' + aviso : ''),
+      desc: 'We isolate the same unknown $' + vars[iv] + '$ in both equations.' + (aviso ? ' ' + aviso : ''),
       tex: '\\begin{aligned}' + despejaTex(a1, b1, c1, vars[iv], vars[io]).replace('=', '&=') + ' \\\\ ' +
         despejaTex(a2, b2, c2, vars[iv], vars[io]).replace('=', '&=') + '\\end{aligned}'
     });
@@ -1238,12 +1238,12 @@
     var coefO = b2.entre(a2).menos(b1.entre(a1));
     var rhs = c2.entre(a2).menos(c1.entre(a1));
     pasos.push({
-      desc: 'We equalize the two expressions, because the two are worth $' + vars[iv] + '$.',
+      desc: 'We equate the two expressions, since both are equal to $' + vars[iv] + '$.',
       tex: despejaTex(a1, b1, c1, vars[iv], vars[io]).split('=')[1] + ' = ' +
         despejaTex(a2, b2, c2, vars[iv], vars[io]).split('=')[1]
     });
     pasos.push({
-      desc: 'We multiply in cross, we group and we have an equation with a single unknown.',
+      desc: 'We cross-multiply, collect terms and get an equation with a single unknown.',
       tex: coefVarTex(coefO, vars[io], true) + ' = ' + fTex(rhs)
     });
     var out = { pasos: pasos, metodo: 'igualacion', despejada: vars[iv], aviso: aviso, vars: vars };
@@ -1253,14 +1253,14 @@
         pasos.push({ desc: 'You get $0 = 0$: the two lines are the same and the system is <strong>consistent indeterminate</strong>.', tex: '0 = 0' });
       } else {
         out.tipo = 'SI'; out.sol = null;
-        pasos.push({ desc: 'An absurdity is obtained: the lines are parallel and the system is <strong>inconsistent</strong>.', tex: '0 = ' + fTex(rhs) });
+        pasos.push({ desc: 'We get a contradiction: the lines are parallel and the system is <strong>inconsistent</strong>.', tex: '0 = ' + fTex(rhs) });
       }
       return out;
     }
     var vo = rhs.entre(coefO);
     var vi = c1.menos(b1.por(vo)).entre(a1);
-    pasos.push({ desc: 'Clear $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
-    pasos.push({ desc: 'Substitute in any of the solve for expressions.', tex: vars[iv] + ' = ' + fTex(vi) });
+    pasos.push({ desc: 'We isolate $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
+    pasos.push({ desc: 'We substitute into either of the isolated expressions.', tex: vars[iv] + ' = ' + fTex(vi) });
     var sol = []; sol[iv] = vi; sol[io] = vo;
     out.tipo = 'SCD'; out.sol = sol;
     out.comprobacion = compruebaSol(M, b, sol);
@@ -1277,7 +1277,7 @@
     if (cero(p) || cero(q)) {
       var alt = 1 - ie;
       if (!cero(M.a[0][alt]) && !cero(M.a[1][alt])) {
-        aviso = 'The unknown $' + vars[ie] + '$ is already missing in an equation, so we remove $' + vars[alt] + '$.';
+        aviso = 'The unknown $' + vars[ie] + '$ is already missing from one equation, so we eliminate $' + vars[alt] + '$.';
         ie = alt; p = M.a[0][ie]; q = M.a[1][ie];
       }
     }
@@ -1287,21 +1287,21 @@
     var m1, m2, textoMult;
     if (cero(p) || cero(q)) {
       m1 = F1(); m2 = F1();
-      textoMult = 'The unknown $' + vars[ie] + '$ no longer appears in one of the equations: we add directly.';
+      textoMult = 'The unknown $' + vars[ie] + '$ no longer appears in one of the equations: we add them directly.';
     } else if (p.d === 1n && q.d === 1n) {
       var L = S.mcm(Number(absF(p).n), Number(absF(q).n));
       m1 = new Frac(L).entre(absF(p));
       m2 = new Frac(L).entre(absF(q));
       /* los signos deben quedar opuestos para que al sumar se cancele */
       if (pos(p) === pos(q)) m2 = m2.opuesto();
-      textoMult = 'The m.c.m. coefficients of $' + vars[ie] + '$ ($' + fTex(absF(p)) + '$ y $' +
-        fTex(absF(q)) + '$) is $' + L + '$: multiply the first equation by $' + fTex(m1) +
+      textoMult = 'The LCM of the coefficients of $' + vars[ie] + '$ ($' + fTex(absF(p)) + '$ and $' +
+        fTex(absF(q)) + '$) is $' + L + '$: we multiply the first equation by $' + fTex(m1) +
         '$ and the second by $' + fTex(m2) + '$ so that the coefficients of $' + vars[ie] +
-        '$ come out opposites.';
+        '$ turn out to be opposites.';
     } else {
       m1 = q; m2 = p.opuesto();
-      textoMult = 'Multiply the first equation by $' + fTex(m1) + '$ and the second by $' +
-        fTex(m2) + '$) so that the coefficients of $' + vars[ie] + '$ be opposites.';
+      textoMult = 'We cross-multiply (the first equation by $' + fTex(m1) + '$ and the second by $' +
+        fTex(m2) + '$) so that the coefficients of $' + vars[ie] + '$ are opposites.';
     }
     var f1 = [M.a[0][0].por(m1), M.a[0][1].por(m1), F(b[0]).por(m1)];
     var f2 = [M.a[1][0].por(m2), M.a[1][1].por(m2), F(b[1]).por(m2)];
@@ -1312,27 +1312,27 @@
     var sx = f1[0].mas(f2[0]), sy = f1[1].mas(f2[1]), sc = f1[2].mas(f2[2]);
     var coefO = (io === 0) ? sx : sy;
     pasos.push({
-      desc: 'We add the two equations: the unknown $' + vars[ie] + '$ desaparece.',
+      desc: 'We add the two equations: the unknown $' + vars[ie] + '$ disappears.',
       tex: ecu2Tex(sx, sy, sc, vars)
     });
     var out = { pasos: pasos, metodo: 'reduccion', eliminada: vars[ie], m1: m1, m2: m2, aviso: aviso, vars: vars };
     if (cero(coefO)) {
       if (cero(sc)) {
         out.tipo = 'SCI'; out.sol = null;
-        pasos.push({ desc: 'Everything is annulled y remains $0 = 0$: the system is <strong> consistent indeterminate </strong>.', tex: '0 = 0' });
+        pasos.push({ desc: 'Everything cancels out, leaving $0 = 0$: the system is <strong>consistent indeterminate</strong>.', tex: '0 = 0' });
       } else {
         out.tipo = 'SI'; out.sol = null;
-        pasos.push({ desc: 'There is an absurdity: the system is <strong>inconsistent</strong>.', tex: '0 = ' + fTex(sc) });
+        pasos.push({ desc: 'We get a contradiction: the system is <strong>inconsistent</strong>.', tex: '0 = ' + fTex(sc) });
       }
       return out;
     }
     var vo = sc.entre(coefO);
-    pasos.push({ desc: 'Clear $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
+    pasos.push({ desc: 'We isolate $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
     /* volvemos a una ecuación original para la otra incógnita */
     var fil = cero(M.a[0][ie]) ? 1 : 0;
     var vi = F(b[fil]).menos(M.a[fil][io].por(vo)).entre(M.a[fil][ie]);
     pasos.push({
-      desc: 'Substitute the equation (' + (fil + 1) + ') to obtain $' + vars[ie] + '$.',
+      desc: 'We substitute into equation (' + (fil + 1) + ') to obtain $' + vars[ie] + '$.',
       tex: vars[ie] + ' = ' + fTex(vi)
     });
     var sol = []; sol[ie] = vi; sol[io] = vo;
@@ -1345,10 +1345,10 @@
     var M = (A && A.a) ? A : Mat(A);
     if (M.f !== M.c) {
       throw Error('Cramer\'s rule only applies when there are as many equations as there are unknowns. ' +
-        'This system has ' + M.f + ' equations and ' + M.c + ' use it with the Gaussian method.');
+        'This system has ' + M.f + ' equations and ' + M.c + ' unknowns: use Gaussian elimination for it.');
     }
     if (!b || b.length !== M.f) {
-      throw Error('Independent terms are lacking: they are needed ' + M.f + ' numbers after them signos =.');
+      throw Error('Constant terms are missing: you need ' + M.f + ' numbers after the = signs.');
     }
     var vars = ['x', 'y', 'z', 't'].slice(0, M.c);
     var D = det(M), dets = { D: D }, i, j;
@@ -1373,13 +1373,13 @@
           '} = ' + fTex(out.sol[k]);
       }).join(', \\quad ');
       out.comprobacion = compruebaSol(M, b, out.sol);
-      out.texto = 'As $D = ' + fTex(D) + ' \\neq 0$, the system is supported determined and Cramer\'s rule gives the solution.';
+      out.texto = 'Since $D = ' + fTex(D) + ' \\neq 0$, the system is consistent determinate and Cramer\'s rule gives the solution.';
     } else {
       var d = discute(M, b, vars);
       out.tipo = d.tipo;
       out.sol = d.sol;
       out.discusion = d;
-      out.texto = 'As $D = 0$, Cramer’s rule cannot be applied: you have to discuss the system with the ranks. ' +
+      out.texto = 'Since $D = 0$, Cramer\'s rule cannot be applied: the system has to be discussed using ranks. ' +
         'Here it turns out ' + (d.tipo === 'SI' ? 'inconsistent' : 'consistent indeterminate') + '.';
     }
     return out;
@@ -1425,7 +1425,7 @@
       return {
         tipo: 'punto', x: x, y: y, det: d,
         tex: puntoTex(x, y),
-        texto: 'The lines are drying: they are cut in a single point.'
+        texto: 'The lines are intersecting: they cross at a single point.'
       };
     }
     var e1 = A.a.por(B.c).menos(B.a.por(A.c));
@@ -1433,7 +1433,7 @@
     if (cero(e1) && cero(e2)) {
       return {
         tipo: 'coincidentes', x: null, y: null, det: d,
-        texto: 'The two equations represent the same line: there are infinite common points.'
+        texto: 'The two equations represent the same line: there are infinitely many common points.'
       };
     }
     return {
@@ -1451,11 +1451,11 @@
     var rel = q.rel || '<=';
     rel = String(rel).replace('≤', '<=').replace('≥', '>=').replace('=<', '<=').replace('=>', '>=');
     if (['<=', '<', '>=', '>', '='].indexOf(rel) < 0) {
-      throw Error('The relationship «' + q.rel + '"It\'s not valid. Use "<=", "<", ">=", ">" or "=".');
+      throw Error('The relation “' + q.rel + '” is not valid. Use "<=", "<", ">=", ">" or "=".');
     }
     var a = F(q.a), b = F(q.b), c = F(q.c === undefined ? 0 : q.c);
     if (cero(a) && cero(b)) {
-      throw Error('In the inequity, the two unknowns have disappeared (a = b = 0). ' +
+      throw Error('Both unknowns have cancelled out in the inequality (a = b = 0). ' +
         'Write something like x>=0, y>=0 or 2x+3y<=12.');
     }
     return { a: a, b: b, c: c, rel: rel, txt: q.txt };
@@ -1495,7 +1495,7 @@
   function vertices(inecs) {
     var L = (typeof inecs === 'string' ? parseInecs(inecs) : inecs || []).map(normInec);
     if (L.length < 2) {
-      throw Error('For an enclosure to have vertices it takes at least two inequations. ' +
+      throw Error('A region needs at least two inequalities to have vertices. ' +
         'Write for example x>=0, y>=0 and x+y<=6.');
     }
     var res = [], i, j;
@@ -1673,7 +1673,7 @@
     if (/[\\${}_^]/.test(t)) t = quitaTex(t);
     /* convenio español y signo menos tipográfico, también en los
        rótulos que ya venían en texto llano */
-    t = t.replace(/(\d)\.(\d)/g, '$1,$2');
+    
     t = t.replace(/-(?=\s*[\d(a-zA-Z])/g, '−');
     t = t.replace(/\s{2,}/g, ' ').trim();
     return S.esc(t);
@@ -1736,6 +1736,7 @@
   function plano(o) {
     o = o || {};
     var W = o.W || 720, H = o.H || 520;
+    if (S.anchoLienzo && S.anchoLienzo(W) < W) { W = S.anchoLienzo(W); H = Math.min(H, Math.round(W * 1.2)); }
     var mL = o.mL === undefined ? 64 : o.mL;
     var mR = o.mR === undefined ? 30 : o.mR;
     var mT = o.mT === undefined ? (o.titulo ? 50 : 26) : o.mT;
@@ -1837,8 +1838,9 @@
     function Y(v) { return H - mB - (v - ymin) / (ymax - ymin) * IH; }
     function r1(v) { return Math.round(v * 10) / 10; }
 
-    var px2 = o.ticks || pasoBonito(xmax - xmin);
-    var py2 = o.ticksY || o.ticks || pasoBonito(ymax - ymin);
+    /* con lienzo estrecho, marcas más espaciadas */
+    var px2 = o.ticks || pasoBonito((xmax - xmin) * (W < 600 ? 1.6 : 1));
+    var py2 = o.ticksY || o.ticks || pasoBonito((ymax - ymin) * (W < 600 ? 1.6 : 1));
     var b = '';
 
     /* ---------------------------------------------------------------
@@ -1874,7 +1876,10 @@
             yy = e.y + d; xx = e.x + dx2;
             if (yy - size < mT || yy > H - mB) continue;
             caja = cajaTexto(xx, yy, e.s, size, anchor);
-            if (caja.x0 < mL - 8 || caja.x1 > W - mR + 8) continue;
+            /* si se sale por un lado, se empuja hacia dentro */
+            var fuera = caja.x0 < mL - 8 ? mL - 8 - caja.x0 : (caja.x1 > W - mR + 8 ? W - mR + 8 - caja.x1 : 0);
+            if (fuera) { xx += fuera; caja = cajaTexto(xx, yy, e.s, size, anchor); }
+            if (caja.x0 < mL - 9 || caja.x1 > W - mR + 9) continue;
             libre = true;
             for (i2 = 0; i2 < puestas.length; i2++) {
               if (chocanCajas(caja, puestas[i2])) { libre = false; break; }
@@ -2102,12 +2107,12 @@
     p = S.pRecorta(p);
     if (S.pEsCero(p)) return { tipo: 'infinitas', raices: [], grado: -1 };
     var g = S.pGrado(p);
-    if (g === 0) return { tipo: 'ninguna', raices: [], grado: 0 };
+    if (g === 0) return { tipo: 'none', raices: [], grado: 0 };
     if (g === 1) return { tipo: 'una', grado: 1, raices: [numRac(p[0].opuesto().entre(p[1]))] };
     if (g === 2) {
       var Q = S.solCuadratica(p[2], p[1], p[0]);
       return {
-        tipo: Q.tipo === 'ninguna' ? 'ninguna' : (Q.tipo === 'doble' ? 'doble' : 'dos'),
+        tipo: Q.tipo === 'none' ? 'none' : (Q.tipo === 'doble' ? 'doble' : 'dos'),
         grado: 2, disc: Q.disc, cuad: Q,
         raices: Q.raices.map(numIrr)
       };
@@ -2124,7 +2129,7 @@
       raices.push(numRac(resto[0].opuesto().entre(resto[1])));
     }
     raices.sort(function (u, v) { return u.val - v.val; });
-    return { tipo: raices.length ? 'varias' : 'ninguna', grado: g, raices: raices };
+    return { tipo: raices.length ? 'varias' : 'none', grado: g, raices: raices };
   }
 
   /* Evalúa un polinomio de una variable en un número exacto */
@@ -2165,8 +2170,8 @@
     var D1 = mpCoef(P, [1, 0]), E1 = mpCoef(P, [0, 1]), Ff = mpCoef(P, [0, 0]);
     var g = mpGrado(P);
     if (g > 2) {
-      throw Error('The equation «' + texto + '» has degree ' + g + '. On this topic nonlinear systems ' +
-        'combine straight lines with parabolas, circles or hyperbolas: the maximum degree is 2.');
+      throw Error('The equation “' + texto + '” has degree ' + g + '. In this topic non-linear systems ' +
+        'combine lines with parabolas, circles or hyperbolas: the maximum degree is 2.');
     }
     var C = {
       poly: P, grado: g, tex: mpTex(P, ['x', 'y']) + ' = 0', txt: texto,
@@ -2304,8 +2309,8 @@
   function curva(txt) {
     var vars = ['x', 'y'];
     var tr = partePorIgual(txt);
-    var L = parseMulti(tr[0], vars, 'the first member of the equation');
-    var R = parseMulti(tr[1], vars, 'the second member of the equation');
+    var L = parseMulti(tr[0], vars, 'the left-hand side of the equation');
+    var R = parseMulti(tr[1], vars, 'the right-hand side of the equation');
     var C = curvaDePoly(mpSub(L, R), String(txt));
     C.texOriginal = normaliza(txt);
     return C;
@@ -2341,7 +2346,7 @@
           otra = c2; cual = 0;
           pasos.push({
             desc: 'The two equations have the same quadratic part: subtracting them (the first minus ' +
-              fTex(k) + ' the second time, the squares disappear and there is a straight line.',
+              fTex(k) + ' times the second), the squares cancel out and a straight line remains.',
             tex: lin.tex
           });
         }
@@ -2352,13 +2357,13 @@
         if (f1 && f2) {
           var P = S.pResta(f1, f2);
           pasos.push({
-            desc: 'Clear $y$ in the two equations and we equalize them, because the two are $y$.',
+            desc: 'We isolate $y$ in both equations and equate the expressions, since both are equal to $y$.',
             tex: S.pTex(f1, 'x') + ' = ' + S.pTex(f2, 'x')
           });
           return remataIgualacion(P, f1, c1, c2, pasos);
         }
-        throw Error('I cannot solve this non-linear system by hand. In this theme they are combined: a straight line with a ' +
-          'a straight line with a circle, a straight line with a hyperbola xy = k, two circles, ' +
+        throw Error('I cannot solve this non-linear system by hand. This topic combines: a line with a ' +
+          'parabola, a line with a circle, a line with a hyperbola xy = k, two circles, ' +
           'or two functions of the type y = f(x). Write the equations like this: "y=x^2-1" and "y=2x+2".');
       }
     }
@@ -2369,12 +2374,12 @@
       /* y = (-k - a x)/b */
       var Q = [lk.opuesto().entre(lb), la.opuesto().entre(lb)];
       pasos.push({
-        desc: 'Let\'s solve $y$ in the linear equation.',
+        desc: 'We isolate $y$ in the linear equation.',
         tex: 'y = ' + S.pTex(S.pRecorta(Q), 'x')
       });
       var P2 = sustituyeMp(otra.poly, 1, Q);
       pasos.push({
-        desc: 'Substitute into the other equation: there is one equation with only one unknown.',
+        desc: 'We substitute into the other equation: we get an equation with a single unknown.',
         tex: S.pTex(P2, 'x') + ' = 0'
       });
       sol = solUni(P2);
@@ -2383,7 +2388,7 @@
         soluciones.push(parSol(rx, ry));
       });
       if (sol.tipo === 'infinitas') tipoSis = 'infinitas';
-      if (sol.tipo === 'ninguna') tipoSis = 'ninguna';
+      if (sol.tipo === 'none') tipoSis = 'none';
     } else {
       var xv = lk.opuesto().entre(la);
       pasos.push({ desc: 'The linear equation gives the value of $x$.', tex: 'x = ' + fTex(xv) });
@@ -2395,7 +2400,7 @@
       sol = solUni(P3);
       sol.raices.forEach(function (ry) { soluciones.push(parSol(numRac(xv), ry)); });
       if (sol.tipo === 'infinitas') tipoSis = 'infinitas';
-      if (sol.tipo === 'ninguna') tipoSis = 'ninguna';
+      if (sol.tipo === 'none') tipoSis = 'none';
     }
     pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
     return {
@@ -2419,7 +2424,7 @@
       var ry = rx.frac ? evalNum(f1, rx) : numAprox(evalNumFlot(f1, rx.val));
       soluciones.push(parSol(rx, ry));
     });
-    var tipoSis = sol.tipo === 'infinitas' ? 'infinitas' : (soluciones.length ? 'finitas' : 'ninguna');
+    var tipoSis = sol.tipo === 'infinitas' ? 'infinitely many' : (soluciones.length ? 'finitas' : 'none');
     pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
     return {
       pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: sol,
@@ -2446,11 +2451,11 @@
     return sols.map(function (s, i) { return 'P_{' + (i + 1) + '} = ' + s.tex; }).join(', \\quad ');
   }
   function textoSoluciones(sols, tipo) {
-    if (tipo === 'infinitas') return 'The two equations are equivalent: there are <strong> infinite solutions</strong>.';
-    if (!sols.length) return 'The equation has no real solution: the two curves <strong> are not cut </strong>.';
+    if (tipo === 'infinitas') return 'The two equations are equivalent: there are <strong>infinitely many solutions</strong>.';
+    if (!sols.length) return 'The equation has no real solution: the two curves <strong>do not intersect</strong>.';
     if (sols.length === 1) return 'There is <strong>a single solution</strong>: curves are tangent or touch at a point.';
-    return 'There are <strong>' + sols.length + ' solutions</strong>: each value of an unknown is taken to the ' +
-      'solve for expression to get the other. We should check each pair in the two initial equations.';
+    return 'There are <strong>' + sols.length + ' solutions</strong>: each value of one unknown is substituted into the ' +
+      'isolated expression to obtain the other one. It is a good idea to check each pair in the two original equations.';
   }
 
   /* ==================================================================

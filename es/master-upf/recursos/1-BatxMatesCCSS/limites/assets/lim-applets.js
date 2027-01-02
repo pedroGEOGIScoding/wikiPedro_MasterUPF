@@ -631,7 +631,7 @@
 
   LI.sucesion = function (root) {
     var out = shell(root, 'Applet · Términos y término general', [
-      'Una sucesión es un conjunto de números reales que se pueden numerar. El <b>término general</b> $a_{n}$ permite calcular cualquier término sabiendo el lugar que ocupa.',
+      'Una sucesión es una lista ordenada e infinita de números reales: a cada número natural $n$ le corresponde un término. El <b>término general</b> $a_{n}$ permite calcular cualquier término sabiendo el lugar que ocupa.',
       'Escribe el término general usando <code>n</code>: por ejemplo <code>3*n</code>, <code>1/n</code>, <code>n^2-1</code>, <code>(-1)^n*n</code>, <code>(3*n-1)/(2*n+5)</code>.',
       'Ejemplo del libro: la sucesión 3, 6, 9, 12, 15, 18, ... tiene $a_{n}=3n$, luego $a_{10}=30$ y $a_{62}=186$.',
       'Cambia el término que quieres consultar y observa la lista y el diagrama de puntos.'
@@ -715,7 +715,7 @@
       'El límite de una sucesión es el número real al que se aproximan sus términos cuando $n$ toma valores muy grandes. Se escribe $\\lim_{n \\to \\infty} a_{n}=a$.',
       'Prueba los cuatro casos del libro: <code>1/n</code> tiende a 0; <code>n^2-1</code> tiende a infinito; <code>-2^n</code> tiende a menos infinito; <code>(-1)^n*n</code> no tiene límite.',
       'También <code>(1+1/n)^n</code>, que tiende al número $e$, y <code>(3*n-1)/(2*n+5)</code>, que tiende a $3/2$.',
-      'Observa la tabla: el límite no es un término de la sucesión, es el valor al que se acercan.'
+      'Observa la tabla: el límite no tiene por qué ser un término de la sucesión; es el valor al que se acercan.'
     ], rowText('an', 'aₙ', '(3*n-1)/(2*n+5)'));
 
     live(root, out, function () {

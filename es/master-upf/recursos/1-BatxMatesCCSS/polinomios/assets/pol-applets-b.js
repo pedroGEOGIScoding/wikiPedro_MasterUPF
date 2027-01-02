@@ -167,7 +167,7 @@
         for (var j = 1; j < n; j++) {
           filas.push([
             String(j),
-            K(rf.baja[j - 1].tex(true) + ' \\cdot ' + a.tex(true) + ' = ' + rf.sube[j].tex(true)),
+            K(rf.baja[j - 1].tex(true) + ' \\cdot ' + (a.n < 0n ? '\\left(' + a.tex(true) + '\\right)' : a.tex(true)) + ' = ' + rf.sube[j].tex(true)),
             K(sumaTex(rf.arriba[j], rf.sube[j], rf.baja[j])),
             K(rf.baja[j].tex(true)) + (j === n - 1 ? ' ' + S.badge('resto', rf.resto.n === 0n ? 'si' : 'info') : '')
           ]);
@@ -400,7 +400,7 @@
           S.ruffiniHTML(Q, raiz, { cap: '' }));
         h += S.paso(4, 'El <b>cociente</b> que sale es ya el correcto: ' + K(T(rf.cociente)) +
           '. El <b>resto</b>, en cambio, ha salido dividido entre ' + K(A.tex(true)) +
-          ', así que hay que multiplicarlo: ' + K(rf.resto.tex(true) + ' \\cdot ' + A.tex(true) + ' = ' + restoReal.tex(true)));
+          ', así que hay que multiplicarlo: ' + K(rf.resto.tex(true) + ' \\cdot ' + (A.n < 0n ? '\\left(' + A.tex(true) + '\\right)' : A.tex(true)) + ' = ' + restoReal.tex(true)));
 
         h += S.expr('Cociente', T(rf.cociente));
         h += S.expr('Resto', restoReal.tex(true));
@@ -466,10 +466,13 @@
         h += '<p>Divisores positivos de ' + K(String(indepNoNulo.n < 0n ? -indepNoNulo.n : indepNoNulo.n)) + ': ' +
           S.kvs(divs.map(function (d) { return K(String(d)); })) +
           ' Con los dos signos, los candidatos enteros son ' +
-          K('\\pm ' + divs.join(',\\ \\pm ')) + '.</p>';
+          divs.map(function (d) { return K('\\pm ' + d); }).join(', ') + '.</p>';
 
         var cand = S.candidatosRaiz(p).filter(function (c) { return c.esEntero(); });
-        if (cand.length > 24) cand = cand.slice(0, 24);
+        /* se prueban todos; en la tabla se muestran los primeros y las raíces */
+        var ocultos = Math.max(0, cand.length - 24);
+        if (ocultos) cand.sort(function (a, b) { return Math.abs(a.val()) - Math.abs(b.val()) || b.val() - a.val(); });
+        if (ocultos) cand = cand.slice(0, 24).concat(cand.slice(24).filter(function (c) { return S.pEval(p, c).valor.n === 0n; }));
         var filas = [], raices = [];
         cand.forEach(function (c) {
           var val = S.pEval(p, c).valor;
@@ -484,6 +487,7 @@
           });
         });
         h += S.tabla(['Candidato', 'Valor numérico', '¿Anula el polinomio?', 'Consecuencia'], filas);
+        if (ocultos) h += '<p class="ap-note">' + 'Se han probado todos los candidatos; en la tabla aparecen los primeros y los que son raíz.' + '</p>';
 
         raices.sort(function (a, b) { return a.val() - b.val(); });
         if (raices.length) {
@@ -495,8 +499,8 @@
             'fraccionarias, irracionales o ninguna raíz real.</p>';
         }
         h += '<p>Fíjate en que la lista de candidatos es <b>finita</b>: eso es lo que hace útil el criterio. ' +
-          'Si $P(x)$ tuviera una raíz entera fuera de esa lista, el término independiente no sería divisible por ella, ' +
-          'lo que es imposible.</p>';
+          'Toda raíz entera $r$ divide al término independiente (al escribir $P(r)=0$ y despejar $a_0$ se ve que $a_0$ ' +
+          'es múltiplo de $r$), así que fuera de la lista no puede haber ninguna.</p>';
         return h;
       });
   };
@@ -561,8 +565,8 @@
           h += '<p>' + S.badge('ninguna raíz racional', 'no') +
             ' El polinomio puede tener raíces reales, pero entonces serán irracionales: no hay ninguna fracción que lo anule.</p>';
         }
-        h += '<p>Observa el papel del coeficiente principal: si vale ' + K('\\pm 1') + ', el único divisor posible de $q$ ' +
-          'es 1 y todas las raíces racionales son forzosamente enteras. En cuanto $a_n$ crece, la lista de candidatos se alarga.</p>';
+        h += '<p>Observa el papel del coeficiente principal: si vale ' + K('\\pm 1') + ', solo puede ser $q = 1$ ' +
+          '(o $-1$) y todas las raíces racionales son forzosamente enteras. En cuanto $a_n$ crece, la lista de candidatos se alarga.</p>';
         return h;
       });
   };
@@ -624,7 +628,7 @@
           'Cada raíz está marcada sobre el eje X. Fíjate en la diferencia entre atravesar y rebotar.');
         h += '<p>Razón: junto a una raíz $a$ de multiplicidad $m$ se puede escribir $P(x) = (x-a)^m\\,Q(x)$ con ' +
           '$Q(a) \\neq 0$. El factor $(x-a)^m$ cambia de signo al pasar por $a$ solo si $m$ es impar; si $m$ es par ' +
-          'es siempre positivo y la curva se queda del mismo lado del eje.</p>';
+          'nunca es negativo y la curva se queda del mismo lado del eje.</p>';
         return h;
       });
   };
@@ -687,8 +691,8 @@
           'los puntos de corte con el eje X son los mismos.</p>';
 
         h += graficaPol(p, mapa, 'Los puntos rojos y morados son las raíces que has elegido.');
-        h += '<p>Cualquier otro polinomio con exactamente esas raíces y esas multiplicidades es un múltiplo de este: ' +
-          'las raíces determinan el polinomio salvo el factor constante.</p>';
+        h += '<p>Cualquier otro polinomio <b>del mismo grado</b> con esas raíces y multiplicidades es este multiplicado ' +
+          'por un número: las raíces determinan el polinomio salvo el coeficiente principal.</p>';
         return h;
       });
   };

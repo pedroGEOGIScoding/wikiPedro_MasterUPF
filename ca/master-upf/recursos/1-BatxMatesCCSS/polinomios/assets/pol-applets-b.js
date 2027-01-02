@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   var S = window.POL;
-  if (!S) { console.error('polinomis mancada pol-applets.js'); return; }
+  if (!S) { console.error('[polinomis] falta pol-applets.js'); return; }
   var R = S.registry;
   var K = S.K, KD = S.KD, P = S.parsePol, T = S.pTex, COL = S.COL;
   var Frac = S.Frac, F0 = function (n, d) { return new Frac(n, d === undefined ? 1 : d); };
@@ -42,7 +42,7 @@
     if (S.pEsCero(p)) throw Error('Has escrit el polinomi nul. Escriu un polinomi amb algun terme, per exemple x^3-4x^2+5x-2.');
     if (S.pGrado(p) > (gmax || 8)) {
       throw Error('En aquest applet el grau no pot passar de ' + (gmax || 8) +
-        ' perquè la taula es llegeixi bé. Proveu amb alguna cosa com x^4-1.');
+        ' perquè la taula es llegeixi bé. Prova amb alguna cosa com x^4-1.');
     }
     return p;
   }
@@ -50,7 +50,7 @@
   /* Lee una lista de números racionales separados por espacios o comas */
   function leeRaices(txt, max) {
     var s = String(txt || '').trim();
-    if (!s) throw Error('Escriu les arrels separades per espais. S\'admeten sencers i fraccions: 2 -1 1/2');
+    if (!s) throw Error('Escriu les arrels separades per espais. S\'admeten enters i fraccions: 2 -1 1/2');
     var partes = s.split(/[\s;,]+/).filter(Boolean);
     if (!partes.length) throw Error('Escriu almenys una arrel. Exemple: 2 -1 1/2');
     if (partes.length > (max || 6)) {
@@ -120,7 +120,7 @@
       cap: cap
     }) + S.leyenda([
       [COL.rojo, 'Multiplicitat <b>senar</b>: la gràfica <b>travessa</b> l\'eix X.'],
-      [COL.morado, 'Multiplicitat <b>parell</b>: la gràfica <b>rebota</b> i no canvia de signe.']
+      [COL.morado, 'Multiplicitat <b>parella</b>: la gràfica <b>rebota</b> i no canvia de signe.']
     ]);
   }
 
@@ -132,7 +132,7 @@
   R.ruffiniPaso = function (node) {
     S.shell(node, 'Ruffini pas a pas',
       'Escriu el polinomi amb <code>^</code> per als exponents i sense espais: <code>4x^3-x^2+3x+1</code>. ' +
-      'També admet productes com <code>2x(x-1)^2</code>. A la casella del divisor només escriu el número <b>a</b> ' +
+      'També admet productes com <code>2x(x-1)^2</code>. A la casella del divisor escriu només el nombre <b>a</b> ' +
       'del divisor $x - a$: si vols dividir entre $x + 3$, escriu <code>-3</code>. S\'admeten fraccions: <code>1/2</code>.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: '4x^3-x^2+3x+1', ancho: '22rem' },
       { id: 'a', type: 'text', label: 'Valor de a (divisor x − a)', value: '-2', ancho: '10rem' },
@@ -154,7 +154,7 @@
         var h = S.expr('Divisió plantejada',
           '\\dfrac{' + T(p) + '}{' + divisorTex(a) + '}');
 
-        h += '<p>Els coeficients de $P(x)$, ordenats de major a menor grau i amb un <b>0</b> en cada terme que manca, són ' +
+        h += '<p>Els coeficients de $P(x)$, ordenats de grau més alt a més baix i amb un <b>0</b> en cada terme que falta, són ' +
           S.kvs(rf.arriba.map(function (c, i) {
             return K('a_{' + (n - 1 - i) + '} = ' + c.tex(true));
           })) + '</p>';
@@ -167,15 +167,15 @@
         for (var j = 1; j < n; j++) {
           filas.push([
             String(j),
-            K(rf.baja[j - 1].tex(true) + ' \\cdot ' + a.tex(true) + ' = ' + rf.sube[j].tex(true)),
+            K(rf.baja[j - 1].tex(true) + ' \\cdot ' + (a.n < 0n ? '\\left(' + a.tex(true) + '\\right)' : a.tex(true)) + ' = ' + rf.sube[j].tex(true)),
             K(sumaTex(rf.arriba[j], rf.sube[j], rf.baja[j])),
-            K(rf.baja[j].tex(true)) + (j === n - 1 ? ' ' + S.badge('resto', rf.resto.n === 0n ? 'si' : 'info') : '')
+            K(rf.baja[j].tex(true)) + (j === n - 1 ? ' ' + S.badge('residu', rf.resto.n === 0n ? 'si' : 'info') : '')
           ]);
         }
         h += S.tabla(['Pas', 'Multipliques per ' + K(a.tex(true)), 'Sumes la columna', 'Anotes a sota'], filas);
 
-        h += S.expr('Cociente C(x)', T(rf.cociente));
-        h += S.expr('Resta R', rf.resto.tex(true));
+        h += S.expr('Quocient C(x)', T(rf.cociente));
+        h += S.expr('Residu R', rf.resto.tex(true));
 
         var ok = S.pIgual(S.pSuma(S.pMult(rf.cociente, binomio(a)), [rf.resto]), p);
         h += S.expr('Comprovació',
@@ -183,9 +183,9 @@
           (rf.resto.n === 0n ? '' : ' + \\left(' + rf.resto.tex(true) + '\\right)'));
         h += '<p>' + S.badge(ok ? 'La identitat de la divisió es compleix' : 'revisa les dades', ok ? 'si' : 'no') +
           ' El grau del quocient és ' + K(String(S.pGrado(rf.cociente))) +
-          ', una unitat menys que el del dividend, i la resta és sempre un número.</p>';
+          ', una unitat menys que el del dividend, i el residu és sempre un nombre.</p>';
         if (rf.resto.n === 0n) {
-          h += '<p>' + S.badge('divisió exacta', 'si') + ' Com la resta és 0, ' + K(divisorTex(a)) +
+          h += '<p>' + S.badge('divisió exacta', 'si') + ' Com que el residu és 0, ' + K(divisorTex(a)) +
             ' és un factor de $P(x)$ i ' + K('x = ' + a.tex(true)) + ' és una arrel.</p>';
         }
         return h;
@@ -194,9 +194,9 @@
 
   /* ---------------- 4.2 ruffiniVsLarga ----------------------------- */
   R.ruffiniVsLarga = function (node) {
-    S.shell(node, 'Ruffini enfront de la divisió llarga',
+    S.shell(node, 'Ruffini davant la divisió llarga',
       'La mateixa divisió feta de les dues maneres. Escriu el polinomi amb <code>^</code> i sense espais ' +
-      '(<code>x^4+4x^2-2x+1</code>) i en l\'altra casella el número <b>a</b> del divisor $x - a$ ' +
+      '(<code>x^4+4x^2-2x+1</code>) i en l\'altra casella el nombre <b>a</b> del divisor $x - a$ ' +
       '(per a dividir entre $x + 5$ escriu <code>-5</code>).',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^3+4x^2-2x+1', ancho: '22rem' },
       { id: 'a', type: 'text', label: 'Valor de a (divisor x − a)', value: '-5', ancho: '10rem' },
@@ -239,19 +239,19 @@
 
         var mismos = S.pIgual(D.q, rf.cociente) && D.r.length === 1 && S.pIgual(D.r, [rf.resto]);
         h += S.expr('Quocient', T(D.q));
-        h += S.expr('Resta', T(D.r));
+        h += S.expr('Residu', T(D.r));
         h += '<p>' + S.badge(mismos ? 'els dos mètodes donen el mateix' : 'atenció: no coincideixen', mismos ? 'si' : 'no') +
-          ' Ruffini no és un mètode diferent: és la llarga divisió escrita només amb els coeficients, ' +
-          'aprofitant que el divisor és mónico i de grau 1 i canviant la resta per una suma amb l\'oposat.</p>';
+          ' Ruffini no és un mètode diferent: és la divisió llarga escrita només amb els coeficients, ' +
+          'aprofitant que el divisor és mònic i de grau 1 i canviant la resta per la suma de l\'oposat.</p>';
         return h;
       });
   };
 
   /* ---------------- 4.3 teoremaResto ------------------------------- */
   R.teoremaResto = function (node) {
-    S.shell(node, 'Teorema de la resta',
-      'Compara el valor numèric $P(a)$ amb la resta de dividir entre $x - a$. Escriu el polinomi amb ' +
-      '<code>^</code> i sense espais (<code>x^4-3x^3+5x-4</code>) i en l\'altra casella el número <b>a</b>. ' +
+    S.shell(node, 'Teorema del residu',
+      'Compara el valor numèric $P(a)$ amb el residu de dividir entre $x - a$. Escriu el polinomi amb ' +
+      '<code>^</code> i sense espais (<code>x^4-3x^3+5x-4</code>) i en l\'altra casella el nombre <b>a</b>. ' +
       'Recorda: per al divisor $x + 3$ cal escriure <code>-3</code>.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^4-3x^3+5x-4', ancho: '22rem' },
       { id: 'a', type: 'text', label: 'Valor de a', value: '-3', ancho: '10rem' },
@@ -272,7 +272,7 @@
 
         var h = S.expr('Camí 1 · substituir', 'P\\left(' + a.tex(true) + '\\right) = ' + ev.valor.tex(true));
         h += S.ruffiniHTML(p, a, {
-          cap: 'Camí 2: Ruffini. L\'última casella de la fila de sota és la resta.'
+          cap: 'Camí 2: Ruffini. L\'última casella de la fila de sota és el residu.'
         });
         h += S.expr('Camí 2 · dividir', 'R = ' + rf.resto.tex(true));
 
@@ -287,15 +287,15 @@
         filas = acu;
         h += S.tabla(['Columna', 'Acumulat en substituir (Horner)', 'Fila de sota del Ruffini'], filas);
         h += '<p>Les dues columnes són idèntiques: la regla de Ruffini <b>és</b> el mètode d\'Horner d\'avaluar un ' +
-          'polinomi. Per això una sola taula et dóna alhora el valor numèric, la resta i el quocient.</p>';
+          'polinomi. Per això una sola taula et dona alhora el valor numèric, el residu i el quocient.</p>';
 
         h += S.expr('Conseqüència (teorema del factor)',
-          '\\left(' + divisorTex(a) + '\\right) \\text{ divideix a } P(x) \\iff P\\left(' + a.tex(true) + '\\right) = 0');
+          '\\left(' + divisorTex(a) + '\\right) \\text{ divideix } P(x) \\iff P\\left(' + a.tex(true) + '\\right) = 0');
         h += '<p>' + S.badge(rf.resto.n === 0n ? 'x = ' + a.txt() + ' és arrel de P(x)' : 'x = ' + a.txt() + ' no és arrel de P(x)',
           rf.resto.n === 0n ? 'si' : 'no') +
           ' ' + (rf.resto.n === 0n
             ? 'La divisió és exacta i $P(x) = \\left(' + divisorTex(a) + '\\right)\\left(' + T(rf.cociente) + '\\right)$.'
-            : 'Com la resta val ' + K(rf.resto.tex(true)) + ' i no és 0, el binomi no és factor de $P(x)$.') + '</p>';
+            : 'Com que el residu val ' + K(rf.resto.tex(true)) + ' i no és 0, el binomi no és factor de $P(x)$.') + '</p>';
         return h;
       });
   };
@@ -330,7 +330,7 @@
           if (!hallada) break;
           var rf = S.ruffini(q, hallada);
           tandas++;
-          h += S.paso(tandas, 'Proveu amb ' + K('x = ' + hallada.tex(true)) + ': la resta surt 0, així que ' +
+          h += S.paso(tandas, 'Provo amb ' + K('x = ' + hallada.tex(true)) + ': el residu surt 0, així que ' +
             K(divisorTex(hallada)) + ' és factor.' + S.ruffiniHTML(q, hallada, { cap: '' }) +
             '<p>Nou polinomi amb el qual seguir: ' + K(T(rf.cociente)) + '</p>');
           extraidas.push(hallada);
@@ -339,7 +339,7 @@
 
         if (!extraidas.length) {
           h += '<p>' + S.badge('cap arrel racional', 'no') +
-            ' Cap candidat $\\dfrac{p}{q}$ anul·la el polinomi, de manera que Ruffini no es pot arrencar: ' +
+            ' Cap candidat $\\dfrac{p}{q}$ anul·la el polinomi, de manera que Ruffini no es pot començar: ' +
             'aquest polinomi no té factors de grau 1 amb coeficients racionals.</p>';
           return h;
         }
@@ -352,10 +352,10 @@
         if (S.pGrado(q) > 0) {
           h += '<p>El que queda, ' + K(T(q)) + ', ja no té arrels racionals' +
             (S.pGrado(q) === 2 ? ': si vols saber si té arrels reals, resol l\'equació de segon grau amb la fórmula habitual.' : '.') +
-            ' Aquí és on Ruffini es deté.</p>';
+            ' Aquí és on Ruffini s\'atura.</p>';
         } else {
-          h += '<p>El procés ha acabat amb un quocient constant: el polinomi s\'ha descomposta completament ' +
-            'en factors de grau 1, després totes les seves arrels són racionals.</p>';
+          h += '<p>El procés ha acabat amb un quocient constant: el polinomi s\'ha descompost completament ' +
+            'en factors de grau 1, per tant totes les seves arrels són racionals.</p>';
         }
         return h;
       });
@@ -364,7 +364,7 @@
   /* ---------------- 4.5 ruffiniAxB --------------------------------- */
   R.ruffiniAxB = function (node) {
     S.shell(node, 'Ruffini amb divisor ax − b',
-      'Ruffini només serveix tal qual per a divisors $x - a$. Aquí es fa l\'arranjament per a divisors de grau 1 ' +
+      'Ruffini només serveix tal qual per a divisors $x - a$. Aquí es fa l\'adaptació per a divisors de grau 1 ' +
       'qualssevol. Escriu el polinomi amb <code>^</code> i sense espais (<code>x^4-5x^2-2x-1</code>) i el ' +
       'divisor complet amb el seu coeficient (<code>2x-5</code>, <code>3x+1</code>).',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: 'x^4-5x^2-2x-1', ancho: '22rem' },
@@ -394,25 +394,25 @@
           (raiz.n < 0n ? '+ ' + new Frac(-raiz.n, raiz.d).tex(true) : '- ' + raiz.tex(true)) + '\\right)');
         h += S.paso(1, 'Escric el divisor com a ' + K(A.tex(true) + '\\left(' + divisorTex(raiz) + '\\right)') +
           '. La seva arrel és ' + K('x = ' + raiz.tex(true)) + '.');
-        h += S.paso(2, 'Divideix tots els coeficients de $P(x)$ entre ' + K(A.tex(true)) + ': ' +
+        h += S.paso(2, 'Divideixo tots els coeficients de $P(x)$ entre ' + K(A.tex(true)) + ': ' +
           KD('\\dfrac{P(x)}{' + A.tex(true) + '} = ' + T(Q)));
         h += S.paso(3, 'Aplico Ruffini a aquest polinomi amb l\'arrel ' + K(raiz.tex(true)) + ':' +
           S.ruffiniHTML(Q, raiz, { cap: '' }));
-        h += S.paso(4, 'El <b>cocient</b> que surt ja és el correcte: ' + K(T(rf.cociente)) +
-          '. El <b>resta</b>, en canvi, s\'ha dividit entre ' + K(A.tex(true)) +
-          ', així que cal multiplicar-ho: ' + K(rf.resto.tex(true) + ' \\cdot ' + A.tex(true) + ' = ' + restoReal.tex(true)));
+        h += S.paso(4, 'El <b>quocient</b> que surt ja és el correcte: ' + K(T(rf.cociente)) +
+          '. El <b>residu</b>, en canvi, ha sortit dividit entre ' + K(A.tex(true)) +
+          ', així que cal multiplicar-lo: ' + K(rf.resto.tex(true) + ' \\cdot ' + (A.n < 0n ? '\\left(' + A.tex(true) + '\\right)' : A.tex(true)) + ' = ' + restoReal.tex(true)));
 
         h += S.expr('Quocient', T(rf.cociente));
-        h += S.expr('Resta', restoReal.tex(true));
+        h += S.expr('Residu', restoReal.tex(true));
 
         var ok = S.pIgual(D.q, rf.cociente) && S.pIgual(D.r, [restoReal]);
         h += '<p>' + S.badge(ok ? 'coincideix amb la divisió llarga' : 'revisa les dades', ok ? 'si' : 'no') +
-          ' La divisió llarga dóna quocient ' + K(T(D.q)) + ' i resta ' + K(T(D.r)) + '.</p>';
-        h += '<p>Per què funciona: $P(x) = C(x)\\left(' + T(d) + '\\right) + R$ es dedueix ' +
+          ' La divisió llarga dona quocient ' + K(T(D.q)) + ' i residu ' + K(T(D.r)) + '.</p>';
+        h += '<p>Per què funciona: de $P(x) = C(x)\\left(' + T(d) + '\\right) + R$ se\'n dedueix ' +
           '$\\dfrac{P(x)}{' + A.tex(true) + '} = C(x)\\left(' + divisorTex(raiz) + '\\right) + \\dfrac{R}{' + A.tex(true) + '}$. ' +
-          'En aplicar Ruffini a l\'esquerra, obtindreu $C(x)$ intacte i la resta reduïda a la ' +
+          'En aplicar Ruffini a l\'esquerra, obtens $C(x)$ intacte i el residu reduït a la ' +
           (A.txt() === '2' ? 'mitad' : 'fracció $\\dfrac{R}{' + A.tex(true) + '}$') + '.</p>';
-        h += '<p>Per a saber si ' + K(T(d)) + ' és factor de $P(x)$ et basta el valor numèric: ' +
+        h += '<p>Per a saber si ' + K(T(d)) + ' és factor de $P(x)$ n\'hi ha prou amb el valor numèric: ' +
           K('P\\left(' + raiz.tex(true) + '\\right) = ' + S.pEval(p, raiz).valor.tex(true)) +
           '. ' + (restoReal.n === 0n ? 'Val 0, així que la divisió és exacta.' : 'No val 0, així que la divisió no és exacta.') + '</p>';
         return h;
@@ -425,8 +425,8 @@
 
   /* ---------------- 5.1 raicesEnteras ------------------------------ */
   R.raicesEnteras = function (node) {
-    S.shell(node, 'Cercador d\'arrels senceres',
-      'Prova els divisors del terme independent, que són els únics candidats arran sencera. ' +
+    S.shell(node, 'Cercador d\'arrels enteres',
+      'Prova els divisors del terme independent, que són els únics candidats a arrel entera. ' +
       'Escriu el polinomi amb <code>^</code> i sense espais: <code>2x^3+3x^2-11x-6</code>. ' +
       'També admet productes com <code>x(x-2)^2</code>.',
       [{ id: 'p', type: 'text', label: 'Polinomi P(x)', value: '2x^3+3x^2-11x-6', ancho: '24rem' },
@@ -465,11 +465,14 @@
         var divs = S.divisores(Number(indepNoNulo.n));
         h += '<p>Divisors positius de ' + K(String(indepNoNulo.n < 0n ? -indepNoNulo.n : indepNoNulo.n)) + ': ' +
           S.kvs(divs.map(function (d) { return K(String(d)); })) +
-          ' Amb els dos signes, els candidats sencers són ' +
-          K('\\pm ' + divs.join(',\\ \\pm ')) + '.</p>';
+          ' Amb els dos signes, els candidats enters són ' +
+          divs.map(function (d) { return K('\\pm ' + d); }).join(', ') + '.</p>';
 
         var cand = S.candidatosRaiz(p).filter(function (c) { return c.esEntero(); });
-        if (cand.length > 24) cand = cand.slice(0, 24);
+        /* se prueban todos; en la tabla se muestran los primeros y las raíces */
+        var ocultos = Math.max(0, cand.length - 24);
+        if (ocultos) cand.sort(function (a, b) { return Math.abs(a.val()) - Math.abs(b.val()) || b.val() - a.val(); });
+        if (ocultos) cand = cand.slice(0, 24).concat(cand.slice(24).filter(function (c) { return S.pEval(p, c).valor.n === 0n; }));
         var filas = [], raices = [];
         cand.forEach(function (c) {
           var val = S.pEval(p, c).valor;
@@ -483,20 +486,21 @@
               esRaiz ? K('\\left(' + divisorTex(c) + '\\right) \\text{ és factor}') : '—']
           });
         });
-        h += S.tabla(['Candidat', 'Valor numèric', 'Anula el polinomi?', 'Conseqüència'], filas);
+        h += S.tabla(['Candidat', 'Valor numèric', 'Anul·la el polinomi?', 'Conseqüència'], filas);
+        if (ocultos) h += '<p class="ap-note">' + 'S’han provat tots els candidats; a la taula hi surten els primers i els que són arrel.' + '</p>';
 
         raices.sort(function (a, b) { return a.val() - b.val(); });
         if (raices.length) {
-          h += '<p>' + S.badge('arrels senceres oposades', 'si') + ' ' +
+          h += '<p>' + S.badge('arrels enteres trobades', 'si') + ' ' +
             S.kvs(raices.map(function (r) { return K('x = ' + r.tex(true)); })) + '</p>';
         } else {
-          h += '<p>' + S.badge('cap arrel sencera', 'no') +
-            ' Cap divisor del terme independent anul·la el polinomi. Pot ser que tingui arrels ' +
+          h += '<p>' + S.badge('cap arrel entera', 'no') +
+            ' Cap divisor del terme independent no anul·la el polinomi. Pot ser que tingui arrels ' +
             'fraccionàries, irracionals o cap arrel real.</p>';
         }
-        h += '<p>Fixa\'t en què la llista de candidats és <b>finita</b>: això és el que fa útil el criteri. ' +
-          'Si $P(x)$ tingués una arrel sencera fora d\'aquesta llista, el terme independent no seria divisible per ella, ' +
-          'el que és impossible.</p>';
+        h += '<p>Fixa\'t que la llista de candidats és <b>finita</b>: això és el que fa útil el criteri. ' +
+          'Tota arrel entera $r$ divideix el terme independent (escrivint $P(r)=0$ i aïllant $a_0$ es veu que $a_0$ ' +
+          'és múltiple de $r$), així que fora de la llista no n’hi pot haver cap.</p>';
         return h;
       });
   };
@@ -523,9 +527,9 @@
         var E = S.pEntero(p).p;
         var a0 = S.pIndep(E), an = S.pLider(E);
         var n0 = Number(a0.n < 0n ? -a0.n : a0.n), nn = Number(an.n < 0n ? -an.n : an.n);
-        var h = S.expr('Polinomi amb coeficients sencers', T(E));
+        var h = S.expr('Polinomi amb coeficients enters', T(E));
         if (!S.pIgual(E, p)) {
-          h += '<p>Els coeficients de partida no eren sencers: s\'ha multiplicat pel mínim comú múltiple dels ' +
+          h += '<p>Els coeficients de partida no eren enters: s\'ha multiplicat pel mínim comú múltiple dels ' +
             'denominadors. Això no canvia les arrels, perquè multiplicar per un nombre no nul no crea ni destrueix zeros.</p>';
         }
         var Dp = n0 === 0 ? [1] : S.divisores(n0);
@@ -561,8 +565,8 @@
           h += '<p>' + S.badge('cap arrel racional', 'no') +
             ' El polinomi pot tenir arrels reals, però llavors seran irracionals: no hi ha cap fracció que l\'anul·li.</p>';
         }
-        h += '<p>Observa el paper del coeficient principal: si val ' + K('\\pm 1') + ', l\'únic divisor possible de $q$ ' +
-          'és 1 i totes les arrels racionals són forçosament senceres. Quan $a_n$ creix, la llista de candidats s\'allarga.</p>';
+        h += '<p>Observa el paper del coeficient principal: si val ' + K('\\pm 1') + ', només pot ser $q = 1$ ' +
+          '(o $-1$) i totes les arrels racionals són forçosament enteres. Quan $a_n$ creix, la llista de candidats s’allarga.</p>';
         return h;
       });
   };
@@ -593,11 +597,11 @@
         lista.sort(function (a, b) { return a.raiz.val() - b.raiz.val(); });
 
         var h = S.expr('Polinomi desenvolupat', T(p));
-        h += S.expr('Forma de factorització', S.factorizaTexPol(Fz));
+        h += S.expr('Forma factoritzada', S.factorizaTexPol(Fz));
 
         if (!lista.length) {
           h += '<p>' + S.badge('sense arrels racionals', 'no') +
-            ' La gràfica d\'aquest polinomi no talla a l\'eix X en cap punt de coordenada racional.</p>';
+            ' La gràfica d\'aquest polinomi no talla l\'eix X en cap punt de coordenada racional.</p>';
           h += graficaPol(p, [], 'La corba no toca l\'eix X en cap arrel racional.');
           return h;
         }
@@ -607,11 +611,11 @@
           return [K('x = ' + L.raiz.tex(true)),
             K(S.potTex(S.factorLinTex(L.raiz), L.mult)),
             String(L.mult),
-            par ? 'par' : 'senar',
-            S.badge(par ? 'rebot (toca i torna)' : 'cort (travessa)', par ? 'info' : 'si'),
+            par ? 'parella' : 'senar',
+            S.badge(par ? 'rebot (toca i torna)' : 'tall (travessa)', par ? 'info' : 'si'),
             par ? 'no canvia de signe' : 'canvia de signe'];
         });
-        h += S.tabla(['Raíz', 'Factor', 'Multiplicitat', 'Paritat', 'Comportament', 'Signe de P(x)'], filas);
+        h += S.tabla(['Arrel', 'Factor', 'Multiplicitat', 'Paritat', 'Comportament', 'Signe de P(x)'], filas);
 
         var suma = lista.reduce(function (s, L) { return s + L.mult; }, 0);
         h += '<p>La suma de les multiplicitats de les arrels racionals és ' + K(String(suma)) +
@@ -622,16 +626,16 @@
 
         h += graficaPol(p, lista,
           'Cada arrel està marcada sobre l\'eix X. Fixa\'t en la diferència entre travessar i rebotar.');
-        h += '<p>Raó: al costat d\'una arrel $a$ de multiplicitat $m$ es pot escriure $P(x) = (x-a)^m\\,Q(x)$ amb ' +
+        h += '<p>Raó: a prop d\'una arrel $a$ de multiplicitat $m$ es pot escriure $P(x) = (x-a)^m\\,Q(x)$ amb ' +
           '$Q(a) \\neq 0$. El factor $(x-a)^m$ canvia de signe en passar per $a$ només si $m$ és senar; si $m$ és parell ' +
-          'és sempre positiu i la corba es queda del mateix costat de l\'eix.</p>';
+          'no és mai negatiu i la corba es queda al mateix costat de l’eix.</p>';
         return h;
       });
   };
 
   /* ---------------- 5.4 constructorRaices -------------------------- */
   R.constructorRaices = function (node) {
-    S.shell(node, 'Construeix un polinomi a partir de les arrels',
+    S.shell(node, 'Construir un polinomi a partir de les seves arrels',
       'Escriu les arrels separades per espais; repeteix una arrel per donar-li multiplicitat. S\'admeten enters ' +
       'i fraccions: <code>2 -1 1/2</code> o <code>1 1 -3</code>. A l\'altra casella tria el coeficient ' +
       'principal $k$ (un enter diferent de 0).',
@@ -667,7 +671,7 @@
         var factores = mapa.map(function (m) {
           return S.potTex('\\left(' + divisorTex(m.raiz) + '\\right)', m.mult);
         }).join('');
-        var h = S.expr('Forma de factorització', 'P(x) = ' + (k === 1 ? '' : (k === -1 ? '-' : k + '\\,')) + factores);
+        var h = S.expr('Forma factoritzada', 'P(x) = ' + (k === 1 ? '' : (k === -1 ? '-' : k + '\\,')) + factores);
         h += S.expr('Forma desenvolupada', 'P(x) = ' + T(p));
 
         var filas = mapa.map(function (m) {
@@ -675,7 +679,7 @@
             K('P\\left(' + m.raiz.tex(true) + '\\right) = ' + S.pEval(p, m.raiz).valor.tex(true)),
             m.mult % 2 === 0 ? 'rebote' : 'corte'];
         });
-        h += S.tabla(['Raíz', 'Multiplicitat', 'Comprovació', 'A la gràfica'], filas);
+        h += S.tabla(['Arrel', 'Multiplicitat', 'Comprovació', 'A la gràfica'], filas);
 
         h += S.kvs([
           K('\\text{grau} = ' + S.pGrado(p)),
@@ -683,12 +687,12 @@
           K('a_0 = ' + S.pIndep(p).tex(true))
         ]);
         h += '<p>El grau és igual al nombre d\'arrels comptades amb la seva multiplicitat, i el terme independent val ' +
-          K('P(0) = ' + S.pIndep(p).tex(true)) + '. Canvia $k$ estira o reflecteix la corba, però <b>no mou les arrels</b>: ' +
+          K('P(0) = ' + S.pIndep(p).tex(true)) + '. Canviar $k$ estira o reflecteix la corba, però <b>no mou les arrels</b>: ' +
           'els punts de tall amb l\'eix X són els mateixos.</p>';
 
         h += graficaPol(p, mapa, 'Els punts vermells i morats són les arrels que has triat.');
-        h += '<p>Qualsevol altre polinomi amb exactament aquestes arrels i aquestes multiplicitats és un múltiple d\'aquest: ' +
-          'les arrels determinen el polinomi excepte el factor constant.</p>';
+        h += '<p>Qualsevol altre polinomi <b>del mateix grau</b> amb aquestes arrels i multiplicitats és aquest multiplicat ' +
+          'per un nombre: les arrels determinen el polinomi llevat del coeficient principal.</p>';
         return h;
       });
   };
@@ -713,7 +717,7 @@
       function (v) {
         var p = leePol(v.p, 'el polinomi P(x)', 6);
         var n = S.pGrado(p);
-        if (n < 1) throw Error('Escriu un polinomi de grau 1 o major: un nombre només no té arrels. Exemple: x^2-5x+6');
+        if (n < 1) throw Error('Escriu un polinomi de grau 1 o superior: un nombre tot sol no té arrels. Exemple: x^2-5x+6');
         var an = S.pLider(p), an1 = p[n - 1] || F0(0), a0 = S.pIndep(p);
 
         var teoSuma = an1.entre(an).opuesto();
@@ -743,7 +747,7 @@
           var disc = Bc.por(Bc).menos(F0(4).por(A).por(Cc));
           var tipo = disc.val() > 0 ? 'irracionals conjugades' : (disc.val() === 0 ? 'racional doble' : 'no reals (complexes conjugades)');
           filas.push([K('\\text{arrels de } ' + T(resto)), tipo, '2']);
-          aviso = 'Del factor ' + K(T(resto)) + ' no fa falta calcular les arrels una a una: la seva suma val ' +
+          aviso = 'Del factor ' + K(T(resto)) + ' no cal calcular les arrels una a una: la seva suma val ' +
             K(sumaRes.tex(true)) + ' i el seu producte ' + K(prodRes.tex(true)) +
             ', perquè les relacions també s\'apliquen a aquest factor de grau 2. Són ' + tipo + '.';
         } else if (S.pGrado(resto) > 2) {
@@ -755,8 +759,8 @@
 
         if (!exacto) {
           h += '<p>' + S.badge('comprovació parcial', 'info') +
-            ' Queda el factor ' + K(T(resto)) + ', de grau major que 2, les arrels del qual no sabem calcular a mà. ' +
-            'Les relacions segueixen sent veritables: parlen de <b>totes</b> les arrels, comptant les no reals.</p>';
+            ' Queda el factor ' + K(T(resto)) + ', de grau superior a 2, les arrels del qual no sabem calcular a mà. ' +
+            'Les relacions continuen sent certes: parlen de <b>totes</b> les arrels, comptant les no reals.</p>';
           return h;
         }
 
@@ -772,7 +776,7 @@
           '$P(x) = a_n (x - x_1)\\cdots(x - x_n)$. En desenvolupar aquest producte, el coeficient de $x^{n-1}$ és ' +
           '$-a_n(x_1 + \\cdots + x_n)$ i el terme independent és $a_n(-1)^n x_1 \\cdots x_n$. Igualant amb els ' +
           'coeficients de $P(x)$ surten les dues relacions.</p>';
-        h += '<p>Ús pràctic: serveixen de <b>control d\'errors</b>. Si cerqueu dos nombres que sumen ' +
+        h += '<p>Ús pràctic: serveixen de <b>control d\'errors</b>. Si buscaves dos nombres que sumin ' +
           K(teoSuma.tex(true)) + ' i multipliquin ' + K(teoProd.tex(true)) + ' i les teves arrels no compleixen això, ' +
           'la factorització està malament.</p>';
         return h;

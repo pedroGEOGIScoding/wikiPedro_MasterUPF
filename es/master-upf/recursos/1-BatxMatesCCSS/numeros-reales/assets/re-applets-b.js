@@ -380,8 +380,8 @@
         if (Math.abs(x) > 1e9) throw Error('Usa un número menor que mil millones para que la figura se lea.');
 
         var u = Math.pow(10, -d);
-        var xr = Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
-        var xt = Math.trunc(x * Math.pow(10, d)) / Math.pow(10, d);
+        var xr = S.redondea(x, d);
+        var xt = S.trunca(x, d);
         var eaR = Math.abs(x - xr), eaT = Math.abs(x - xt);
         var erR = x !== 0 ? eaR / Math.abs(x) : 0, erT = x !== 0 ? eaT / Math.abs(x) : 0;
 
@@ -394,14 +394,15 @@
           { thPrimera: true });
 
         h += S.paso(1, 'El número exacto vale ' + K(sv.tex + ' = ' + kf(x, Math.min(10, d + 6)) + '\\ldots') + '.');
-        h += S.paso(2, '<b>Truncar</b> es cortar: se borran todas las cifras a partir del decimal ' + d + '.º, ' +
-          'sin mirar nada más. Se obtiene ' + K(tFix(xt, d)) + ', que siempre queda por debajo del valor exacto ' +
+        h += S.paso(2, '<b>Truncar</b> es cortar: se borran todas las cifras ' +
+          (d === 0 ? 'decimales' : 'que hay detrás del decimal ' + d + '.º') + ', ' +
+          'sin mirar nada más. Se obtiene ' + K(tFix(xt, d)) + ', que nunca supera al valor exacto ' +
           '(en los números positivos).');
         h += S.paso(3, '<b>Redondear</b> es elegir el vecino más próximo: se mira <b>solo</b> la cifra siguiente; ' +
           'si es menor que 5 se deja igual, y si es 5 o mayor se suma una unidad a la última cifra conservada. ' +
           'Aquí sale ' + K(tFix(xr, d)) + '.', eaR <= eaT ? 'ap-paso-clave' : '');
         h += S.paso(4, 'Por eso el redondeo nunca es peor que el truncamiento: su error no pasa de <b>media unidad</b> ' +
-          'del último orden conservado, mientras que el del truncamiento puede llegar a <b>una unidad entera</b>.');
+          'del último orden conservado, mientras que el del truncamiento puede ser de casi <b>una unidad entera</b>.');
 
         /* Recta ampliada entre los dos vecinos de la malla de paso u. */
         var lo = Math.floor(x / u) * u, hi = lo + u;
@@ -412,10 +413,11 @@
           tramos: [{ a: lo, b: med, col: 'rgba(46,125,50,.20)', alto: 22 },
                    { a: med, b: hi, col: 'rgba(224,123,0,.20)', alto: 22 }],
           puntos: [
-            { x: x, tex: sv.tex, col: COL.rojo, arriba: true },
-            { x: xt, tex: 'truncamiento', col: COL.naranja, arriba: false },
-            { x: xr, tex: 'redondeo', col: COL.verde, arriba: false }
-          ],
+            { x: x, tex: sv.tex, col: COL.rojo, arriba: true }
+            ].concat(Math.abs(xr - xt) < u / 2
+              ? [{ x: xr, tex: '\\text{redondeo = truncamiento}', col: COL.verde, arriba: false }]
+              : [{ x: xt, tex: '\\text{truncamiento}', col: COL.naranja, arriba: false },
+                 { x: xr, tex: '\\text{redondeo}', col: COL.verde, arriba: false }]),
           titulo: 'Zoom entre los dos valores vecinos con ' + d + ' ' + (d === 1 ? 'decimal' : 'decimales'),
           label: 'Recta ampliada con el redondeo y el truncamiento',
           cap: 'El truncamiento siempre cae en el extremo izquierdo de la casilla; el redondeo salta al extremo más cercano. ' +
@@ -553,11 +555,11 @@
         }
 
         if (x !== 0) {
-          var red = Number(x.toPrecision(k));
+          var red = S.redondeaCifras(x, k);
           var nk = S.notCient(red, k - 1);
           h += S.tabla(['Cifras significativas', 'Redondeo', 'En notación científica'],
             [1, 2, 3, 4].filter(function (j) { return j <= 8; }).map(function (j) {
-              var y = Number(x.toPrecision(j));
+              var y = S.redondeaCifras(x, j);
               return { celdas: [String(j), nc(y, 10), K(ncTex(y, j - 1))], clase: j === k ? 'ap-hi' : '' };
             }), { thPrimera: true });
           h += S.resultado(K(ncTex(red, k - 1)), 'tu número redondeado a ' + k + ' ' +
@@ -603,6 +605,9 @@
         var modo = String(v.modo) === 'trunca' ? 'trunca' : 'redondea';
         var a = S.real(String(v.a).trim(), -1e9, 1e9, 'La aproximación');
         if (a === 0) throw Error('Usa una aproximación distinta de 0 para poder calcular el error relativo.');
+        var u = a * Math.pow(10, d);
+        if (Math.abs(u - Math.round(u)) > 1e-7 * Math.max(1, Math.abs(u)))
+          throw Error(String(v.a).trim() + ' tiene cifras por debajo del orden elegido: una aproximación a ese orden no puede tenerlas. Cambia el orden o la aproximación.');
         var c = S.cotaErr(d, modo);
         var dl = Math.max(0, d);
         var crel = c / Math.abs(a);
@@ -615,9 +620,9 @@
 
         h += S.paso(1, modo === 'redondea'
           ? 'Al <b>redondear</b> en el orden elegido, el valor exacto no puede estar a más de <b>media unidad</b> ' +
-            'de ese orden: ' + KD('E_a \\le \\dfrac{10^{-' + d + '}}{2} = ' + tFix(c, Math.max(0, d + 1)))
-          : 'Al <b>truncar</b> se pierde todo lo que venía detrás, así que el error puede llegar a <b>una unidad</b> ' +
-            'entera de ese orden: ' + KD('E_a \\le 10^{-' + d + '} = ' + tFix(c, Math.max(0, d))));
+            'de ese orden: ' + KD('E_a \\le \\dfrac{10^{' + (-d) + '}}{2} = ' + tFix(c, Math.max(0, d + 1)))
+          : 'Al <b>truncar</b> se pierde todo lo que venía detrás, así que el error puede ser de casi <b>una unidad</b> ' +
+            'entera de ese orden: ' + KD('E_a \\le 10^{' + (-d) + '} = ' + tFix(c, Math.max(0, d))));
         h += S.paso(2, 'La cota del error relativo se obtiene dividiendo por el valor: ' +
           KD('E_r \\le \\dfrac{' + tFix(c, Math.max(0, d + 1)) + '}{' + tFix(Math.abs(a), dl) + '} = ' +
              kf(crel, 6) + ' = ' + kf(crel * 100, 3) + '\\,\\%'));

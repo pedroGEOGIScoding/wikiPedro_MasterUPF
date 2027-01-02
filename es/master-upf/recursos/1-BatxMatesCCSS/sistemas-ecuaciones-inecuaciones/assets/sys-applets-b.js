@@ -368,6 +368,180 @@
     return S.pResta(S.pSuma(S.pSuma(t1, t2), t3), S.pSuma(S.pSuma(t4, t5), t6));
   }
 
+  /* Coeficiente·variable con su signo, como se escribe a mano. */
+  function termK(p, v) {
+    var nz = p.filter(function (c) { return c.n !== 0n; }).length;
+    if (!nz) return { s: '', t: '' };
+    if (nz > 1) return { s: '+', t: '\\left(' + polTex(p) + '\\right)' + v };
+    var neg = p.some(function (c) { return c.n < 0n; });
+    var t = polTex(neg ? p.map(function (c) { return c.opuesto(); }) : p);
+    return { s: neg ? '-' : '+', t: (t === '1' ? '' : t) + v };
+  }
+  function filaSistema(a, b, c) {
+    var x = termK(a, 'x'), y = termK(b, 'y');
+    var izq = x.t ? (x.s === '-' ? '-' : '') + x.t : '';
+    var op = y.t ? (x.t ? y.s : (y.s === '-' ? '-' : '')) : '';
+    return izq + ' & ' + op + ' & ' + (y.t || (x.t ? '' : '0')) + ' & = & ' + polTex(c);
+  }
+  /* Factor de un producto: entre paréntesis si es negativo o tiene varios términos. */
+  function factorK(p) {
+    var t = polTex(p);
+    var nz = p.filter(function (c) { return c.n !== 0n; }).length;
+    return (nz > 1 || t.charAt(0) === '-') ? '\\left(' + t + '\\right)' : t;
+  }
+  function textoRaices(lista) {
+    return lista.map(function (n) { return 'k = ' + (n.frac ? FT(n.frac) : n.tex); }).join(', \\quad ');
+  }
+  /* Raíces reales (racionales e irracionales) de una lista de polinomios. */
+  function raicesDe(polis) {
+    var out = [];
+    polis.forEach(function (p) {
+      if (S.pEsCero(p)) return;
+      (lin().solUni(p).raices || []).forEach(function (n) {
+        if (!out.some(function (m) { return Math.abs(m.val - n.val) < 1e-9; })) out.push(n);
+      });
+    });
+    return out.sort(function (a, b) { return a.val - b.val; });
+  }
+  /* ------------------------------------------------------------------
+     Escalonamiento con parámetro. Solo intercambios de filas y
+     F_i -> a·F_i - q(k)·F_j con a constante distinta de 0: son válidos
+     para cualquier valor de k (nunca se divide ni se multiplica por
+     una expresión que pueda valer 0).
+     ------------------------------------------------------------------ */
+  function mcmDen(q) {
+    var m = 1n;
+    q.forEach(function (c) {
+      var a = m, b = c.d;
+      while (b) { var t = a % b; a = b; b = t; }
+      m = m / a * c.d;
+    });
+    return m;
+  }
+  function multQ(q) {                       /* «- (k+1)», «+ 2», «- k» */
+    var nz = q.filter(function (c) { return c.n !== 0n; });
+    if (nz.length === 1) {
+      var neg = nz[0].n < 0n;
+      var t = polTex(neg ? S.pEscala(q, -1) : q);
+      return (neg ? '+ ' : '- ') + (t === '1' ? '' : t);
+    }
+    return '- \\left(' + polTex(q) + '\\right)';
+  }
+  function gaussK(P) {
+    var M = P.map(function (f) { return f.slice(); });
+    var n = M[0].length - 1, pasos = [], r = 0, col, i, guarda;
+    var F = function (i) { return 'F_{' + (i + 1) + '}'; };
+    var copia = function () { return M.map(function (f) { return f.slice(); }); };
+    var unidad = function (p) { return Math.abs(p[p.length - 1].val()) === 1 ? 0 : 1; };
+    for (col = 0; col < n && r < M.length; col++) {
+      for (guarda = 0; guarda < 20; guarda++) {
+        var nz = [];
+        for (i = r; i < M.length; i++) if (!S.pEsCero(M[i][col])) nz.push(i);
+        if (!nz.length) break;
+        /* pivote: la expresión de menor grado; entre números, mejor 1 o -1 */
+        nz.sort(function (a, b) {
+          return (S.pGrado(M[a][col]) - S.pGrado(M[b][col])) ||
+            (unidad(M[a][col]) - unidad(M[b][col])) || (a - b);
+        });
+        var piv = nz[0];
+        if (piv !== r) {
+          var tmp = M[r]; M[r] = M[piv]; M[piv] = tmp;
+          pasos.push({ op: F(r) + ' \\leftrightarrow ' + F(piv), M: copia() });
+        }
+        var ops = [], quedan = false;
+        for (i = r + 1; i < M.length; i++) {
+          if (S.pEsCero(M[i][col])) continue;
+          var q = S.pDiv(M[i][col], M[r][col]).q;
+          var a = new Frac(mcmDen(q), 1n);
+          var qa = S.pEscala(q, a);
+          M[i] = M[i].map(function (x, j) { return S.pResta(S.pEscala(x, a), S.pMult(qa, M[r][j])); });
+          var at = a.n === 1n && a.d === 1n ? '' : FT(a);
+          ops.push(F(i) + ' \\to ' + at + F(i) + ' ' + multQ(qa) + F(r));
+          if (!S.pEsCero(M[i][col])) quedan = true;
+        }
+        if (ops.length) pasos.push({ op: ops.join(', \\quad '), M: copia() });
+        if (!quedan) break;
+      }
+      if (!S.pEsCero(M[r][col])) r++;
+    }
+    return { M: M, pasos: pasos };
+  }
+  /* Matriz de polinomios con los pivotes recuadrados. */
+  function matEscTex(M) {
+    var colspec = 'c'.repeat(M[0].length - 1) + '|c';
+    var filas = M.map(function (fila) {
+      var piv = -1, j;
+      for (j = 0; j < fila.length - 1; j++) if (!S.pEsCero(fila[j])) { piv = j; break; }
+      return fila.map(function (p, j) { return j === piv ? '\\boxed{' + polTex(p) + '}' : polTex(p); }).join(' & ');
+    });
+    return '\\left(\\begin{array}{' + colspec + '}' + filas.join(' \\\\ ') + '\\end{array}\\right)';
+  }
+  function factorizadoK(p) {
+    if (S.pGrado(p) < 2) return polTex(p);
+    var Fz = S.factorizaPol(p);
+    if (!Fz.lineales.length) return polTex(p);
+    var t = S.factorizaTexPol(Fz, 'k');
+    return t && t !== polTex(p) ? polTex(p) + ' = ' + t : polTex(p);
+  }
+
+  function compruebaGrado(Dk) {
+    if (S.pGrado(Dk) >= 3 && S.pGrado(S.raicesRacionales(Dk).resto) >= 3) throw Error('El determinante queda de grado 3 o más y no se puede factorizar con los métodos de este curso. Usa coeficientes de primer grado en k.');
+  }
+  /* Rango con tolerancia: solo para los valores irracionales de k. */
+  function rangoNum(M) {
+    var A = M.map(function (f) { return f.slice(); }), r = 0, col, i, j, m = 1;
+    A.forEach(function (f) { f.forEach(function (x) { m = Math.max(m, Math.abs(x)); }); });
+    for (col = 0; col < A[0].length && r < A.length; col++) {
+      var p = -1, best = 1e-8 * m;
+      for (i = r; i < A.length; i++) if (Math.abs(A[i][col]) > best) { best = Math.abs(A[i][col]); p = i; }
+      if (p < 0) continue;
+      var tmp = A[r]; A[r] = A[p]; A[p] = tmp;
+      for (i = r + 1; i < A.length; i++) {
+        var q = A[i][col] / A[r][col];
+        for (j = col; j < A[0].length; j++) A[i][j] -= q * A[r][j];
+      }
+      r++;
+    }
+    return r;
+  }
+  /* Rangos y tipo para un valor crítico (exacto si es racional). P = matriz ampliada en k. */
+  function casoK(P, raiz, vars) {
+    var n = vars.length;
+    if (raiz.frac) {
+      var M = P.map(function (f) { return f.map(function (p) { return evalK(p, raiz.frac); }); });
+      var D = lin().discute(M.map(function (f) { return f.slice(0, n); }), M.map(function (f) { return f[n]; }), vars);
+      return { rA: D.rA, rAb: D.rAb, tipo: D.tipo, M: M };
+    }
+    var N = P.map(function (f) {
+      return f.map(function (p) {
+        var v = 0, i;
+        for (i = p.length - 1; i >= 0; i--) v = v * raiz.val + numF(p[i]);
+        return v;
+      });
+    });
+    var rA = rangoNum(N.map(function (f) { return f.slice(0, n); })), rAb = rangoNum(N);
+    return { rA: rA, rAb: rAb, tipo: rA < rAb ? 'SI' : (rA === n ? 'SCD' : 'SCI'), M: null };
+  }
+  /* Si |A| es siempre 0: valores de k que cambian la discusión y caso general. */
+  function casosDetNulo(P, vars) {
+    var n = vars.length, menores = [], i, j, c;
+    var menor = function (filas, cols) {
+      return detPol(filas.map(function (i) { return cols.map(function (j) { return P[i][j]; }); }));
+    };
+    var pares = [[0, 1], [0, 2], [1, 2], [0, 3], [1, 3], [2, 3]].filter(function (q) { return q[1] <= n; });
+    var filas2 = n === 2 ? [[0, 1]] : [[0, 1], [0, 2], [1, 2]];
+    filas2.forEach(function (fi) { pares.forEach(function (co) { menores.push(menor(fi, co)); }); });
+    if (n === 3) [[0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach(function (co) { menores.push(menor([0, 1, 2], co)); });
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) menores.push(P[i][j]);
+    var cand = raicesDe(menores);
+    var libre = [[13, 7], [17, 5], [-23, 9], [31, 11]].map(function (q) { return new Frac(q[0], q[1]); })
+      .filter(function (f) { return !cand.some(function (r) { return Math.abs(r.val - numF(f)) < 1e-6; }); })[0];
+    var general = casoK(P, { frac: libre }, vars);
+    var especiales = cand.map(function (r) { return { raiz: r, caso: casoK(P, r, vars) }; })
+      .filter(function (x) { return x.caso.rA !== general.rA || x.caso.rAb !== general.rAb; });
+    return { general: general, especiales: especiales };
+  }
+
   /* Texto explicativo de la discusión, común a varios applets. */
   function bloqueDiscusion(D) {
     var h = S.kvs([
@@ -383,8 +557,8 @@
   /* Solución (única o paramétrica) presentada con cariño. */
   function bloqueSolucion(D) {
     if (D.tipo === 'SI') {
-      return '<p class="ap-warn">Al escalonar aparece una fila del tipo ' + K('0 = k') + ' con ' +
-        K('k \\neq 0') + ', que es un absurdo: <b>el sistema no tiene solución</b>.</p>';
+      return '<p class="ap-warn">Al escalonar aparece una fila del tipo ' + K('0 = c') + ' con ' +
+        K('c \\neq 0') + ', que es un absurdo: <b>el sistema no tiene solución</b>.</p>';
     }
     if (D.tipo === 'SCD') {
       return S.resultado(K(solTexto(D.vars, D.sol)), 'solución única del sistema');
@@ -513,7 +687,7 @@
           { txt: 'kx+y=3 · 4x+ky=6', tip: 'valores críticos k = 2 y k = −2', set: { a1: 'k', b1: '1', c1: '3', a2: '4', b2: 'k', c2: '6', k: 2 } },
           { txt: 'SCD para casi todo k', tip: 'un único valor crítico', set: { a1: '1', b1: '2', c1: '3', a2: 'k', b2: '4', c2: '6', k: 1 } },
           { txt: 'SCI en el valor crítico', tip: 'las dos rectas se funden', set: { a1: '1', b1: '2', c1: '3', a2: '2', b2: '4', c2: 'k', k: 6 } },
-          { txt: 'SI en el valor crítico', tip: 'rectas paralelas', set: { a1: '1', b1: '2', c1: '3', a2: '2', b2: '4', c2: '5', k: 1 } },
+          { txt: 'SI en el valor crítico', tip: 'en k = 2 las rectas son paralelas', set: { a1: '1', b1: '1', c1: '3', a2: 'k', b2: '2', c2: '4', k: 2 } },
           { txt: 'Sin valores críticos', tip: 'siempre SCD', set: { a1: '1', b1: '0', c1: 'k', a2: '0', b2: '1', c2: '2', k: 3 } },
           { txt: 'Parámetro cuadrático', tip: 'k² − 1 = 0', set: { a1: 'k', b1: '1', c1: '1', a2: '1', b2: 'k', c2: '1', k: 1 } }
         ])
@@ -528,17 +702,19 @@
 
         var h = caja('Sistema con parámetro',
           '\\left\\{\\begin{array}{rcrcl}' +
-          polTex(P[0][0]) + ' \\cdot x & + & ' + polTex(P[0][1]) + ' \\cdot y & = & ' + polTex(Q[0]) + ' \\\\ ' +
-          polTex(P[1][0]) + ' \\cdot x & + & ' + polTex(P[1][1]) + ' \\cdot y & = & ' + polTex(Q[1]) +
+          filaSistema(P[0][0], P[0][1], Q[0]) + ' \\\\ ' + filaSistema(P[1][0], P[1][1], Q[1]) +
           '\\end{array}\\right.');
 
         /* --- determinante como polinomio en k --- */
         var Dk = detPol(P);
         h += '<h5>Paso 1 · el determinante en función de ' + K('k') + '</h5>';
-        h += caja('Determinante', '|A(k)| = ' + polTex(P[0][0]) + ' \\cdot ' + polTex(P[1][1]) +
-          ' - ' + polTex(P[0][1]) + ' \\cdot ' + polTex(P[1][0]) + ' = ' + polTex(Dk));
+        h += caja('Determinante', '|A(k)| = ' + factorK(P[0][0]) + ' \\cdot ' + factorK(P[1][1]) +
+          ' - ' + factorK(P[0][1]) + ' \\cdot ' + factorK(P[1][0]) + ' = ' + polTex(Dk));
 
+        compruebaGrado(Dk);
         var cr = criticos(Dk);
+        var todas = raicesDe(cr.siempre ? [] : [Dk]);
+        var Ab = [[P[0][0], P[0][1], Q[0]], [P[1][0], P[1][1], Q[1]]];
         var texCrit;
         if (cr.siempre) {
           texCrit = 'El determinante es idénticamente ' + K('0') + ': <b>para cualquier valor de </b>' + K('k') +
@@ -547,9 +723,7 @@
           texCrit = 'El determinante no se anula para ningún valor de ' + K('k') +
             ': el sistema es <b>compatible determinado para todo</b> ' + K('k') + ', sin casos especiales.';
         } else {
-          texCrit = 'Los <b>valores críticos</b> son los que anulan el determinante: ' +
-            K(listaKTex(cr.lista) || '\\text{ninguno racional}') +
-            (cr.otros.length ? ' (y además ' + K(cr.otros.map(function (n) { return 'k = ' + n.tex; }).join(', ')) + ')' : '') +
+          texCrit = 'Los <b>valores críticos</b> son los que anulan el determinante: ' + K(textoRaices(todas)) +
             '. Para cualquier otro valor de ' + K('k') + ' el determinante no es cero y el sistema es SCD.';
         }
         h += '<p class="sysb-txt">' + texCrit + '</p>';
@@ -557,28 +731,27 @@
         /* --- tabla de discusión por casos --- */
         h += '<h5>Paso 2 · tabla de discusión</h5>';
         var filas = [];
+        var fila = function (etq, raiz, caso) {
+          var Ak = raiz && raiz.frac ? caso.M.map(function (f) { return f.slice(0, 2); }) : null;
+          return [K(etq), K(Ak ? lin().sisTex(lin().Mat(Ak), caso.M.map(function (f) { return f[2]; }), ['x', 'y']) : '|A| = 0'),
+            'rg(A) = ' + caso.rA + ' · rg(A|B) = ' + caso.rAb, insignia(caso.tipo)];
+        };
         if (!cr.siempre) {
-          var excep = cr.lista.length
-            ? 'k \\neq ' + cr.lista.map(function (f) { return FT(f); }).join(', \\; k \\neq ')
+          var excep = todas.length
+            ? todas.map(function (n) { return 'k \\neq ' + (n.frac ? FT(n.frac) : n.tex); }).join(', \\; ')
             : '\\text{cualquier } k';
           filas.push([K(excep), K('|A| \\neq 0'), 'rg(A) = rg(A|B) = 2 = n', insignia('SCD')]);
-        }
-        cr.lista.forEach(function (k0) {
-          var Ak = evalMat(P, k0);
-          var bk = Q.map(function (p) { return evalK(p, k0); });
-          var Dk0 = lin().discute(Ak, bk, ['x', 'y']);
-          filas.push([
-            K('k = ' + FT(k0)),
-            K(lin().sisTex(Ak, bk, ['x', 'y'])),
-            'rg(A) = ' + Dk0.rA + ' · rg(A|B) = ' + Dk0.rAb,
-            insignia(Dk0.tipo)
-          ]);
-        });
-        if (cr.siempre) {
-          var Ag = evalMat(P, kVal), bg = Q.map(function (p) { return evalK(p, kVal); });
-          var Dg = lin().discute(Ag, bg, ['x', 'y']);
-          filas.push([K('k = ' + FT(kVal)), K(lin().sisTex(Ag, bg, ['x', 'y'])),
-            'rg(A) = ' + Dg.rA + ' · rg(A|B) = ' + Dg.rAb, insignia(Dg.tipo)]);
+          todas.forEach(function (r) {
+            filas.push(fila('k = ' + (r.frac ? FT(r.frac) : r.tex), r, casoK(Ab, r, ['x', 'y'])));
+          });
+        } else {
+          var nulo = casosDetNulo(Ab, ['x', 'y']);
+          filas.push([K(nulo.especiales.length ? '\\text{otro valor de } k' : '\\text{cualquier } k'), K('|A| = 0'),
+            'rg(A) = ' + nulo.general.rA + ' · rg(A|B) = ' + nulo.general.rAb, insignia(nulo.general.tipo)]);
+          nulo.especiales.forEach(function (x) {
+            var r = x.raiz;
+            filas.push(fila('k = ' + (r.frac ? FT(r.frac) : r.tex), r, x.caso));
+          });
         }
         h += S.tabla(['Caso', 'Situación', 'Rangos', 'Tipo'], filas);
 
@@ -1041,7 +1214,7 @@
         chips([
           { txt: 'SCD · solución única', tip: '(1, 2, 3)', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', modo: 'auto' }, extra: function () { hist.length = 0; } },
           { txt: 'SCI · fila nula', tip: 'aparece 0 0 0 | 0', set: { M: '1 1 1 3\n2 1 -1 2\n3 2 0 5', modo: 'auto' }, extra: function () { hist.length = 0; } },
-          { txt: 'SI · fila imposible', tip: 'aparece 0 0 0 | k', set: { M: '1 1 1 1\n2 2 2 5\n1 -1 0 0', modo: 'auto' }, extra: function () { hist.length = 0; } },
+          { txt: 'SI · fila imposible', tip: 'aparece 0 0 0 | c con c ≠ 0', set: { M: '1 1 1 1\n2 2 2 5\n1 -1 0 0', modo: 'auto' }, extra: function () { hist.length = 0; } },
           { txt: 'Con fracciones', tip: 'coeficientes 1/2 y 3/4', set: { M: '1/2 1 -1 2\n3/4 -1 2 1\n1 1 1 4', modo: 'auto' }, extra: function () { hist.length = 0; } },
           { txt: 'Hace falta intercambiar', tip: 'el primer pivote es 0', set: { M: '0 2 1 5\n1 1 1 6\n2 -1 1 3', modo: 'auto' }, extra: function () { hist.length = 0; } },
           { txt: 'Practicar en manual', tip: 'empieza tú el escalonado', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 -1 2', modo: 'manual', tipo: 'resta', dest: '2', orig: '1', k: '2' }, extra: function () { hist.length = 0; } }
@@ -1155,7 +1328,7 @@
       'Escribe la matriz ampliada del sistema: <b>una fila por línea</b> y los números separados por espacios ' +
       '(por ejemplo <code>1 1 1 6</code>). Valen enteros (<code>-2</code>), decimales con coma (<code>0,5</code>) ' +
       'y fracciones (<code>3/4</code>). El applet escalona, <b>marca los pivotes</b>, cuenta el rango y localiza ' +
-      'las filas nulas (' + K('0 = 0') + ') y las filas imposibles (' + K('0 = k') + ' con ' + K('k \\neq 0') + ').',
+      'las filas nulas (' + K('0 = 0') + ') y las filas imposibles (' + K('0 = c') + ' con ' + K('c \\neq 0') + ').',
       [
         {
           id: 'M', label: 'Matriz ampliada', type: 'textarea', rows: 3,
@@ -1297,8 +1470,11 @@
         var i, j;
         for (i = 0; i < A.f; i++) {
           var trozos = [];
-          for (j = 0; j < A.c; j++) trozos.push(FT(A.a[i][j]) + ' \\cdot ' + vars[j]);
-          prodFilas.push([K('\\text{fila } ' + (i + 1)), K(trozos.join(' + ')), K(FT(b[i]))]);
+          for (j = 0; j < A.c; j++) {
+            var cij = A.a[i][j];
+            trozos.push((j === 0 ? (negF(cij) ? '-' : '') : (negF(cij) ? ' - ' : ' + ')) + FT(absF(cij)) + ' \\cdot ' + vars[j]);
+          }
+          prodFilas.push([K('\\text{fila } ' + (i + 1)), K(trozos.join('')), K(FT(b[i]))]);
         }
         h += S.tabla(['Fila de A', 'Producto fila × X', 'Término independiente'], prodFilas);
 
@@ -1438,7 +1614,7 @@
       '(<code>0,5</code>), una fracción (<code>3/4</code>) o una expresión con el parámetro ' + K('k') +
       ' (<code>k</code>, <code>k-1</code>, <code>2k+3</code>). Por ejemplo: <code>k 1 1 3</code> / ' +
       '<code>1 k 1 3</code> / <code>1 1 k 3</code>. El applet calcula los <b>valores críticos exactos</b> ' +
-      'de ' + K('k') + ' (los que anulan un pivote) y discute cada caso.',
+      'de ' + K('k') + ' (los que cambian los rangos) y discute cada caso. Escalona sin dividir nunca por ' + K('k') + '.',
       [
         {
           id: 'M', label: 'Matriz ampliada con parámetro k', type: 'textarea', rows: 3,
@@ -1446,10 +1622,10 @@
         },
         { id: 'k', label: 'Valor de k', type: 'range', min: -5, max: 5, step: 0.5, value: 2 },
         chips([
-          { txt: 'Críticos k = 1 y k = −2', tip: 'el clásico |A| = (k−1)²(k+2)', set: { M: 'k 1 1 3\n1 k 1 3\n1 1 k 3', k: 2 } },
+          { txt: 'Críticos k = 1 y k = −2', tip: 'aparecen los tres tipos: SCD, SCI y SI', set: { M: 'k 1 1 3\n1 k 1 3\n1 1 k 3', k: 2 } },
           { txt: 'SCD salvo un valor', tip: 'un único valor crítico', set: { M: '1 1 1 6\n2 -1 1 3\n1 2 k 2', k: 0 } },
-          { txt: 'SCI en el valor crítico', tip: 'aparece una fila nula', set: { M: '1 1 1 3\n2 2 2 6\n1 -1 k 1', k: 1 } },
-          { txt: 'SI en el valor crítico', tip: 'aparece 0 = k', set: { M: '1 1 1 1\n2 2 2 k\n1 -1 0 0', k: 3 } },
+          { txt: 'SCI en el valor crítico', tip: 'en k = 4 aparece una fila nula', set: { M: '1 1 1 3\n1 2 3 6\n2 3 k 9', k: 4 } },
+          { txt: 'SI en el valor crítico', tip: 'en k = 4 aparece 0 = 1', set: { M: '1 1 1 1\n1 2 3 2\n2 3 k 4', k: 4 } },
           { txt: 'Parámetro en el término independiente', tip: 'solo cambia B', set: { M: '1 1 1 k\n2 -1 1 3\n1 2 -1 2', k: 6 } },
           { txt: 'Sin valores críticos', tip: 'SCD para todo k', set: { M: '1 0 0 k\n0 1 0 2\n0 0 1 3', k: 1 } }
         ])
@@ -1476,56 +1652,76 @@
 
         var h = caja('Matriz ampliada con parámetro', matPolTex(P, 1));
 
-        /* --- determinante en función de k --- */
-        var Pc = P.map(function (f) { return f.slice(0, 3); });
-        var Dk = detPol(Pc);
-        h += '<h5>Paso 1 · el determinante de A en función de ' + K('k') + '</h5>';
-        h += caja('Determinante desarrollado', '|A(k)| = ' + polTex(Dk));
-        var cr = criticos(Dk);
-        if (cr.siempre) {
-          h += '<p class="sysb-txt">El determinante es idénticamente nulo: el rango de ' + K('A') +
-            ' es menor que 3 para <b>cualquier</b> valor de ' + K('k') + ', así que el sistema nunca es ' +
-            'compatible determinado.</p>';
-        } else if (!cr.lista.length && !cr.otros.length) {
-          h += '<p class="sysb-txt">El determinante no se anula nunca: el sistema es <b>compatible determinado ' +
-            'para todo</b> ' + K('k') + '.</p>';
+        /* --- escalonamiento con el parámetro --- */
+        var n = 3;
+        var G = gaussK(P), U = G.M;
+        h += '<h5>Paso 1 · escalonar sin dividir por ' + K('k') + '</h5>';
+        h += G.pasos.map(function (p, i) {
+          return S.paso(String(i + 1), KD(p.op) + KD(matPolTex(p.M, 1)));
+        }).join('') || '<p class="sysb-txt">La matriz ya está escalonada.</p>';
+        h += caja('Forma escalonada (pivotes recuadrados)', matEscTex(U));
+        h += '<p class="sysb-txt">Solo se han usado intercambios de filas y combinaciones ' +
+          K('F_i \\to a\\,F_i - q(k)\\,F_j') + ' con ' + K('a') + ' un número distinto de 0: valen para ' +
+          '<b>cualquier</b> ' + K('k') + ', porque nunca se divide por una expresión que pueda valer 0.</p>';
+
+        /* valores que anulan un pivote o, en una fila sin pivote, el término independiente */
+        var pivotes = [], libres = [], rAgen = 0, rAbgen = 0;
+        U.forEach(function (fila) {
+          var j, piv = null;
+          for (j = 0; j < n; j++) if (!S.pEsCero(fila[j])) { piv = fila[j]; break; }
+          if (piv) { rAgen++; rAbgen++; pivotes.push(piv); return; }
+          if (!S.pEsCero(fila[n])) { rAbgen++; libres.push(fila[n]); }
+        });
+        pivotes.concat(libres).forEach(function (p) {
+          if (S.pGrado(p) >= 3 && S.pGrado(S.raicesRacionales(p).resto) >= 3) {
+            throw Error('Aparece una ecuación de grado 3 o más en k que no se puede factorizar con los métodos ' +
+              'de este curso. Usa coeficientes de primer grado en k.');
+          }
+        });
+        var general = { rA: rAgen, rAb: rAbgen, tipo: rAgen < rAbgen ? 'SI' : (rAgen === n ? 'SCD' : 'SCI') };
+        var especiales = raicesDe(pivotes.concat(libres))
+          .map(function (r) { return { raiz: r, caso: casoK(P, r, vars) }; })
+          .filter(function (x) { return x.caso.rA !== general.rA || x.caso.rAb !== general.rAb; });
+        var todas = especiales.map(function (x) { return x.raiz; });
+        h += '<p class="sysb-txt">Pivotes: ' + pivotes.map(function (p) { return K(factorizadoK(p)); }).join(', ') +
+          (libres.length ? '. En la fila sin pivote queda ' + K('0 = ' + factorizadoK(libres[0])) : '') + '.</p>';
+        if (rAgen < n) {
+          h += '<p class="sysb-txt">Hay una fila sin coeficientes: ' + K('\\operatorname{rg}(A) \\le ' + rAgen) +
+            ' para <b>cualquier</b> ' + K('k') + ', así que el sistema nunca es compatible determinado.</p>';
+        }
+        if (todas.length) {
+          var causa = libres.length
+            ? (todas.length > 1 ? 'anulan' : 'anula') + ' un pivote o el término independiente de la fila sin pivote'
+            : (todas.length > 1 ? 'anulan' : 'anula') + ' un pivote';
+          h += '<p class="sysb-txt">' + (todas.length > 1 ? 'Los <b>valores críticos</b> son ' : 'El <b>valor crítico</b> es ') +
+            K(textoRaices(todas)) + ': ' + causa + ' y ' + (todas.length > 1 ? 'cambian' : 'cambia') + ' los rangos.</p>';
         } else {
-          h += '<p class="sysb-txt">Los <b>valores críticos</b> son las soluciones de ' + K('|A(k)| = 0') + ': ' +
-            K(listaKTex(cr.lista) || '\\text{ninguno racional}') +
-            (cr.otros.length ? ' (además de ' + K(cr.otros.map(function (n) { return 'k = ' + n.tex; }).join(', ')) + ')' : '') +
-            '. Para el resto de valores el determinante no es cero y el sistema es SCD.</p>';
+          h += '<p class="sysb-txt">Ningún valor real de ' + K('k') + ' cambia los rangos: la discusión es la ' +
+            'misma para cualquier ' + K('k') + '.</p>';
         }
 
         /* --- tabla de casos --- */
         h += '<h5>Paso 2 · discusión por casos</h5>';
         var filas = [];
-        if (!cr.siempre) {
-          var etq = cr.lista.length
-            ? 'k \\neq ' + cr.lista.map(function (f) { return FT(f); }).join(', \\; k \\neq ')
-            : '\\text{cualquier } k';
-          filas.push([K(etq), K('|A| \\neq 0'), 'rg(A) = rg(A|B) = 3 = n', insignia('SCD')]);
-        }
-        cr.lista.forEach(function (k0) {
-          var Mk = evalMat(P, k0);
-          var pk = parte(Mk);
-          var Dk0 = lin().discute(pk.A, pk.b, vars);
-          filas.push([
-            K('k = ' + FT(k0)),
-            K(lin().matTex(Mk, { aug: 1 })),
-            'rg(A) = ' + Dk0.rA + ' · rg(A|B) = ' + Dk0.rAb,
-            insignia(Dk0.tipo)
-          ]);
+        var fila = function (etq, caso) {
+          return [K(etq), K(caso.M ? lin().matTex(lin().Mat(caso.M), { aug: 1 }) : '\\text{se anula un pivote}'),
+            'rg(A) = ' + caso.rA + ' · rg(A|B) = ' + caso.rAb, insignia(caso.tipo)];
+        };
+        var etq = todas.length
+          ? todas.map(function (r) { return 'k \\neq ' + (r.frac ? FT(r.frac) : r.tex); }).join(', \\; ')
+          : '\\text{cualquier } k';
+        filas.push([K(etq), K('\\text{ver forma escalonada}'),
+          'rg(A) = ' + general.rA + ' · rg(A|B) = ' + general.rAb + (general.tipo === 'SCD' ? ' = n' : ''),
+          insignia(general.tipo)]);
+        especiales.forEach(function (x) {
+          var r = x.raiz;
+          filas.push(fila('k = ' + (r.frac ? FT(r.frac) : r.tex), x.caso));
         });
-        if (cr.siempre) {
-          var Mg = evalMat(P, kVal), pg = parte(Mg);
-          var Dg = lin().discute(pg.A, pg.b, vars);
-          filas.push([K('k = ' + FT(kVal)), K(lin().matTex(Mg, { aug: 1 })),
-            'rg(A) = ' + Dg.rA + ' · rg(A|B) = ' + Dg.rAb, insignia(Dg.tipo)]);
-        }
         h += S.tabla(['Caso', 'Matriz ampliada', 'Rangos', 'Tipo'], filas);
-        h += '<p class="sysb-txt">Un valor de ' + K('k') + ' es crítico cuando al escalonar <b>desaparece un ' +
+        h += '<p class="sysb-txt">Un valor de ' + K('k') + ' es crítico cuando al sustituirlo <b>desaparece un ' +
           'pivote</b>: entonces hay que mirar la última columna para saber si la fila queda ' + K('0 = 0') +
-          ' (compatible indeterminado) o ' + K('0 = k') + ' con ' + K('k \\neq 0') + ' (incompatible).</p>';
+          ' (si no hay otra contradicción, compatible indeterminado) o ' + K('0 = c') + ' con ' + K('c \\neq 0') +
+          ' (incompatible).</p>';
 
         /* --- Gauss para el valor del deslizador --- */
         h += '<h5>Paso 3 · Gauss para ' + K('k = ' + FT(kVal)) + '</h5>';

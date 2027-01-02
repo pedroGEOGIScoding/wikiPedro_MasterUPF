@@ -55,7 +55,7 @@
     root.querySelectorAll('[data-tex]').forEach(function (e) {
       if (e.dataset.done) return;
       try {
-        katex.render(e.dataset.tex, e, {
+        katex.render(window.MX && MX.signos ? MX.signos(e.dataset.tex) : e.dataset.tex, e, {
           throwOnError: false,
           displayMode: e.hasAttribute('data-display')
         });
@@ -93,7 +93,7 @@
   function nc(x, d) { return fmt(x, d).replace('.', ','); }          /* texto  */
   /* Rótulos de figuras: signo menos tipográfico (U+2212) en vez del guion. */
   function etq(x, d) { return nc(x, d).replace('-', '−'); }
-  function kf(x, d) { return fmt(x, d).replace('.', '{,}'); }        /* KaTeX  */
+  function kf(x, d) { return x === Infinity ? '+\\infty' : x === -Infinity ? '-\\infty' : fmt(x, d).replace('.', '{,}'); }        /* KaTeX  */
 
   function grupos(s, sep) {
     var neg = s.charAt(0) === '-';
@@ -172,6 +172,7 @@
     var neg = 1;
     if (s.charAt(0) === '-') { neg = -1; s = s.slice(1); }
     else if (s.charAt(0) === '+') { s = s.slice(1); }
+    if (s === '') throw Error('Hay una casilla vacía: escribe un número (por ejemplo 3, -2,5, 7/4 o sqrt2).');
 
     /* fracción puramente numérica: 7/4 */
     var mf = s.match(/^(\d+(?:[.,]\d+)?)\/(\d+)$/);
@@ -188,7 +189,7 @@
     if (s === 'pi' || s === 'π') { v = Math.PI; tx = '\\pi'; }
     else if (s === 'e') { v = Math.E; tx = 'e'; }
     else if (s === 'phi' || s === 'aureo' || s === 'φ') { v = (1 + Math.sqrt(5)) / 2; tx = '\\varphi'; }
-    else if ((m = s.match(/^(?:sqrt|raiz|raíz|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
+    else if ((m = s.match(/^(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
       var a = Number(m[1].replace(',', '.'));
       v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '{,}') + '}';
     } else {
@@ -400,7 +401,7 @@
     if (op === '*') {
       x = A * B;
       pasos.push('Se multiplican las mantisas y se suman los exponentes: $(' +
-        kf(a.m, dec) + ' \\cdot ' + kf(b.m, dec) + ') \\cdot 10^{' + a.e + '+' + b.e + '} = ' +
+        kf(a.m, dec) + ' \\cdot ' + (b.m < 0 ? '(' + kf(b.m, dec) + ')' : kf(b.m, dec)) + ') \\cdot 10^{' + a.e + (b.e < 0 ? '+(' + b.e + ')' : '+' + b.e) + '} = ' +
         kf(a.m * b.m, dec) + ' \\cdot 10^{' + (a.e + b.e) + '}$');
     } else if (op === '/') {
       if (B === 0) throw Error('No se puede dividir entre 0.');
@@ -426,8 +427,11 @@
   /* ==================================================================
      6 · aproximaciones, errores y cotas
      ================================================================== */
-  function redondea(x, dec) { var p = Math.pow(10, dec); return Math.round(Math.abs(x) * p) / p * Math.sign(x || 1); }
-  function trunca(x, dec) { var p = Math.pow(10, dec); return Math.trunc(x * p) / p; }
+  /* 15 cifras: 1,005·100 vale 100,499999999999986 en binario y debe leerse como 100,5 */
+  function limpia(v) { return Number(v.toPrecision(15)); }
+  function redondea(x, dec) { var p = Math.pow(10, dec); return Math.round(limpia(Math.abs(x) * p)) / p * Math.sign(x || 1); }
+  function trunca(x, dec) { var p = Math.pow(10, dec); return Math.trunc(limpia(x * p)) / p; }
+  function redondeaCifras(x, k) { return x === 0 ? 0 : redondea(x, k - 1 - Math.floor(Math.log10(Math.abs(x)))); }
   function errAbs(exacto, aprox) { return Math.abs(exacto - aprox); }
   function errRel(exacto, aprox) {
     if (exacto === 0) return Infinity;
@@ -590,6 +594,13 @@
     suave: '#f2f7fd'
   };
 
+  /* ancho del panel que se está dibujando: las gráficas se adaptan al móvil */
+  var ANCHO_OUT = 0;
+  function estrecho() { return ANCHO_OUT > 0 && ANCHO_OUT < 480; }
+  /* lienzo máximo para que las letras de 16 unidades no bajen de unos 10 px en pantalla */
+  function anchoLienzo(W) {
+    return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
+  }
   function svgWrap(body, W, H, label, cap) {
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
@@ -602,7 +613,8 @@
       '" font-size="' + (o.size || 18) + '" font-weight="' + (o.weight || 'normal') +
       '" fill="' + (o.fill || COL.texto) + '"' +
       (o.family ? ' font-family="' + o.family + '"' : '') +
-      (o.style ? ' font-style="' + o.style + '"' : '') + '>' + s + '</text>';
+      (o.style ? ' font-style="' + o.style + '"' : '') +
+      (o.halo ? ' paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round"' : '') + '>' + s + '</text>';
   }
   function line(x1, y1, x2, y2, col, w, dash) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
@@ -643,10 +655,25 @@
               tramos:[{a,b,col,abierto:[bool,bool],alto}], titulo }
      Devuelve el HTML completo de la figura.
      ------------------------------------------------------------------ */
+  /* Paso de marcas legible: 1, 2, 2,5 o 5 por una potencia de 10. */
+  function pasoRedondo(p) {
+    var u = Math.pow(10, Math.floor(Math.log10(p) + 1e-9)), m = p / u;
+    if ((p >= 1 && Math.abs(p - Math.round(p)) < 1e-9) ||
+        [1, 2, 2.5, 5].some(function (k) { return Math.abs(m - k) < 1e-9; })) return p;
+    var r = m < 1.5 ? 1 : m < 2.25 ? 2 : m < 3.5 ? 2.5 : m < 7.5 ? 5 : 10;
+    return r * u;
+  }
+  function decimalesPaso(p) {
+    for (var d = 0; d < 12; d++) if (Math.abs(p * Math.pow(10, d) - Math.round(p * Math.pow(10, d))) < 1e-6) return d;
+    return 12;
+  }
+
   function rectaReal(opts) {
     var min = opts.min, max = opts.max;
     var W = opts.W || 1000, H = opts.H || (opts.alto || 220);
     var mx = opts.mx === undefined ? 70 : opts.mx;
+    W = anchoLienzo(W);
+    if (W < 600) mx = Math.round(mx * 0.65);
     var yy = opts.y || Math.round(H * 0.62);
     if (max <= min) throw Error('El extremo derecho de la recta debe ser mayor que el izquierdo.');
     function X(v) { return mx + (v - min) / (max - min) * (W - 2 * mx); }
@@ -665,15 +692,18 @@
     b += poly([[mx - 40, yy], [mx - 24, yy - 8], [mx - 24, yy + 8]], COL.eje, COL.eje);
 
     /* marcas */
-    var paso = opts.paso || (max - min) / 10;
-    var ini = Math.ceil(min / paso) * paso;
-    for (var v = ini; v <= max + 1e-9; v += paso) {
-      var x = X(v);
-      var mayor = Math.abs(v / paso - Math.round(v / paso)) < 1e-9;
-      b += line(x, yy - (mayor ? 9 : 5), x, yy + (mayor ? 9 : 5), COL.gris, 1.6);
-      if (opts.etiquetas !== false) {
-        var et = Math.abs(v) < 1e-9 ? '0' : etq(v, opts.dec === undefined ? 2 : opts.dec);
-        b += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris });
+    var paso = pasoRedondo(opts.paso || (max - min) / 10);
+    var dec = Math.max(opts.dec === undefined ? 2 : opts.dec, decimalesPaso(paso));
+    var rotulos = '';   /* se pintan al final para que las guías no los crucen */
+    /* si las etiquetas no caben, se rotula una de cada varias marcas */
+    var anchoEt = Math.max(etq(min, dec).length, etq(max, dec).length) * (opts.sizeEt || 17) * 0.58 + 6;
+    var cada = Math.max(1, Math.ceil(anchoEt / ((W - 2 * mx) * paso / (max - min))));
+    for (var i = Math.ceil(min / paso - 1e-6); i * paso <= max + paso * 1e-6; i++) {
+      var v = i * paso, x = X(v);
+      b += line(x, yy - 9, x, yy + 9, COL.gris, 1.6);
+      if (opts.etiquetas !== false && i % cada === 0) {
+        var et = i === 0 ? '0' : etq(v, dec);
+        rotulos += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris, halo: true });
       }
     }
 
@@ -686,12 +716,14 @@
       if (p.hueco) b += circle(x, yy, 8, '#fff', col, 3);
       else b += circle(x, yy, 8, col, '#fff', 2.4);
       if (p.tex) {
-        b += '<foreignObject x="' + (x - 90) + '" y="' + (arriba ? yy - 84 : yy + 44) + '" width="180" height="40">' +
+        var wf = estrecho() ? 220 : 380;
+        b += '<foreignObject x="' + (estrecho() ? Math.max(0, Math.min(W - wf, x - wf / 2)) : x - wf / 2) + '" y="' + (arriba ? yy - 84 : yy + 44) + '" width="' + wf + '" height="40">' +
           '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:19px;color:' + col + '">' +
           '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
       }
     });
-    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: 20, weight: '700', fill: COL.azulOsc }) + b;
+    b += rotulos;
+    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: Math.max(13, Math.min(20, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
     return svgWrap(b, W, H, opts.label || 'Recta real', opts.cap);
   }
 
@@ -701,7 +733,13 @@
               puntos:[{x,y,col,tex}], rectas:[{y}|{x}], cap }
      ------------------------------------------------------------------ */
   function ejes(opts) {
-    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58;
+    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58, kx = 1, ky = 1;
+    var W0 = W, H0 = H;
+    W = anchoLienzo(W);
+    if (W < W0) {
+      H = Math.min(H, Math.round(W * 1.15)); m = Math.min(m, 50);
+      kx = W / W0; ky = H / H0;
+    }
     var xmin = opts.xmin, xmax = opts.xmax, ymin = opts.ymin, ymax = opts.ymax;
     function X(v) { return m + (v - xmin) / (xmax - xmin) * (W - 2 * m); }
     function Y(v) { return H - m - (v - ymin) / (ymax - ymin) * (H - 2 * m); }
@@ -709,13 +747,15 @@
 
     var px = opts.paso || Math.max(1, Math.round((xmax - xmin) / 10));
     var py = opts.pasoY || Math.max(1, Math.round((ymax - ymin) / 8));
+    var cadaX = Math.max(1, Math.ceil((Math.max(etq(xmin, 0).length, etq(xmax, 0).length) * 9.3 + 6) / ((W - 2 * m) * px / (xmax - xmin))));
+    var cadaY = Math.max(1, Math.ceil(20 / ((H - 2 * m) * py / (ymax - ymin))));
     for (var v = Math.ceil(xmin / px) * px; v <= xmax; v += px) {
       b += line(X(v), m, X(v), H - m, COL.guia, 1);
-      b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
+      if (Math.round(v / px) % cadaX === 0) b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
     }
     for (var w = Math.ceil(ymin / py) * py; w <= ymax; w += py) {
       b += line(m, Y(w), W - m, Y(w), COL.guia, 1);
-      b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
+      if (Math.round(w / py) % cadaY === 0) b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
     }
     if (ymin <= 0 && ymax >= 0) b += line(m, Y(0), W - m, Y(0), COL.eje, 2.2);
     if (xmin <= 0 && xmax >= 0) b += line(X(0), m, X(0), H - m, COL.eje, 2.2);
@@ -730,7 +770,7 @@
         dentro = true;
       }
       b += path(d, c.col || COL.azul, c.w || 3, 'none', c.dash);
-      if (c.label) b += '<foreignObject x="' + (c.lx || W - 250) + '" y="' + (c.ly || 70) + '" width="200" height="40">' +
+      if (c.label) b += '<foreignObject x="' + (c.lx ? Math.max(0, Math.min(c.lx * kx, W - 200)) : W - 250) + '" y="' + (c.ly ? c.ly * ky : 70) + '" width="200" height="40">' +
         '<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:19px;color:' + (c.col || COL.azul) + '">' +
         '<span data-tex="' + esc(c.label) + '"></span></div></foreignObject>';
     });
@@ -895,14 +935,16 @@
       return v;
     }
     function run() {
+      ANCHO_OUT = out.clientWidth || node.clientWidth;
       try {
         var html = compute(values(), ctl, out, api);
         if (html !== undefined && html !== null) {
           out.innerHTML = texifica(html);
           tex(out);
+          if (window.MX && MX.autofit) MX.autofit(out);
         }
       } catch (e) {
-        out.innerHTML = '<div class="mx-bad ap-err">' + esc(e.message) + '</div>';
+        out.innerHTML = '<div class="mx-bad ap-err">' + (window.MX ? MX.conTex(e.message) : esc(e.message)) + '</div>';
         tex(out);
         window.RE.log.push({ applet: title, error: e.message });
       }
@@ -992,7 +1034,7 @@
     fraccionDeDecimal: fraccionDeDecimal, raizContinua: raizContinua,
     /* notación científica y errores */
     notCient: notCient, normalizaNC: normalizaNC, opNC: opNC,
-    redondea: redondea, trunca: trunca, errAbs: errAbs, errRel: errRel,
+    redondea: redondea, trunca: trunca, redondeaCifras: redondeaCifras, errAbs: errAbs, errRel: errRel,
     cotaErr: cotaErr, cifrasSig: cifrasSig, propaga: propaga,
     /* radicales y logaritmos */
     simplificaRadical: simplificaRadical, radTex: radTex,
@@ -1004,7 +1046,7 @@
     rectaReal: rectaReal, ejes: ejes,
     /* salidas y armazón */
     resultado: resultado, badge: badge, kvs: kvs, tabla: tabla, paso: paso,
-    shell: shell,
+    shell: shell, estrecho: estrecho, anchoLienzo: anchoLienzo,
     log: []
   };
 

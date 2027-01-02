@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   var S = window.RE;
-  if (!S) { console.error('[real] unloaded re-applets.js'); return; }
+  if (!S) { console.error('[reals] re-applets.js not loaded'); return; }
   var R = S.registry;
   var K = S.K, KD = S.KD, nc = S.nc, kf = S.kf, COL = S.COL;
 
@@ -65,7 +65,7 @@
   function analiza(t) {
     var bruto = String(t).trim();
     var s = bruto.toLowerCase().replace(/\s/g, '');
-    if (!s) throw Error('There is an empty number on the list.');
+    if (!s) throw Error('There is an empty number in the list.');
 
     /* ¿acaba en puntos suspensivos? */
     var susp = /(\.\.\.|…)$/.test(s);
@@ -79,28 +79,28 @@
       return {
         tex: String(z), val: z,
         conj: z >= 0 ? 'N' : 'Z',
-        razon: z >= 0 ? 'It\'s a positive integer or zero, so it\'s already in $\\mathbb{N}$.'
+        razon: z >= 0 ? 'It is a positive integer or zero, so it is already in $\\mathbb{N}$.'
           : 'It is a negative integer: it belongs to $\\mathbb{Z}$ but not to $\\mathbb{N}$.'
       };
     }
 
     /* fracción de enteros */
     if ((m = s.match(/^([+-]?\d+)\/(\d+)$/))) {
-      if (Number(m[2]) === 0) throw Error('The denominator of «' + bruto + 'It\'s 0 and that doesn\'t define a number.');
+      if (Number(m[2]) === 0) throw Error('The denominator of “' + bruto + '” is 0 and that does not define any number.');
       var f = new S.Frac(Number(m[1]), Number(m[2]));
       var d = S.decimalDeFraccion(Number(m[1]), Number(m[2]));
       if (f.esEntero()) {
         return {
           tex: '\\dfrac{' + m[1] + '}{' + m[2] + '} = ' + f.txt(), val: f.val(),
           conj: f.val() >= 0 ? 'N' : 'Z',
-          razon: 'The fraction is simplified to an integer, and every integer is a very particular rational.'
+          razon: 'The fraction simplifies to an integer, and every integer is a very particular rational number.'
         };
       }
       return {
         tex: f.tex(), val: f.val(), dec: d,
         conj: 'Q',
         razon: 'It is a quotient of integers with denominator other than 1: its decimal expression is ' +
-          (d.tipo === 'exacto' ? 'exacta' : 'regular') + '.'
+          (d.tipo === 'exacto' ? 'terminating' : 'periodic') + '.'
       };
     }
 
@@ -111,28 +111,28 @@
         var blo = bloqueRepetido(deci);
         if (blo) {
           return {
-            tex: (sg < 0 ? '-' : '') + ente + '{,}' + deci.slice(0, deci.length - 3 * blo.length) +
+            tex: (sg < 0 ? '-' : '') + ente + '.' + deci.slice(0, deci.length - 3 * blo.length) +
               '\\overline{' + blo + '}', val: sg * Number(ente + '.' + deci),
             conj: 'Q',
-            razon: 'Decimals are repeated with period $' + blo + '$, and every periodic decimal can be written as a fraction.'
+            razon: 'The decimal digits repeat with period $' + blo + '$, and every periodic decimal can be written as a fraction.'
           };
         }
         return {
-          tex: (sg < 0 ? '-' : '') + ente + '{,}' + deci + '\\ldots', val: sg * Number(ente + '.' + deci),
+          tex: (sg < 0 ? '-' : '') + ente + '.' + deci + '\\ldots', val: sg * Number(ente + '.' + deci),
           conj: 'I',
-          razon: 'It has infinite decimal places that do not form any period, so it cannot be written as a fraction.'
+          razon: 'It has infinitely many decimal digits that do not form any period, so it cannot be written as a fraction.'
         };
       }
       var frx = new S.Frac(Number((sg < 0 ? '-' : '') + ente + deci), Math.pow(10, deci.length));
       return {
-        tex: (sg < 0 ? '-' : '') + ente + '{,}' + deci, val: sg * Number(ente + '.' + deci),
+        tex: (sg < 0 ? '-' : '') + ente + '.' + deci, val: sg * Number(ente + '.' + deci),
         conj: 'Q',
         razon: 'Exact decimal: equals the fraction $' + frx.tex(true) + '$.'
       };
     }
 
     /* raíces cuadradas */
-    if ((m = s.match(/^([+-]?)(?:sqrt|raiz|raíz|r)\(?(\d+)\)?$/))) {
+    if ((m = s.match(/^([+-]?)(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+)\)?$/))) {
       var n = Number(m[2]), neg = m[1] === '-' ? -1 : 1;
       var texr = (neg < 0 ? '-' : '') + '\\sqrt{' + n + '}';
       if (S.esCuadradoPerfecto(n)) {
@@ -140,33 +140,33 @@
         return {
           tex: texr + ' = ' + raiz, val: raiz,
           conj: raiz >= 0 ? 'N' : 'Z',
-          razon: 'Careful: $' + n + '$ is a perfect square, so the root is exact and the number is integer.'
+          razon: 'Careful: $' + n + '$ is a perfect square, so the root is exact and the number is an integer.'
         };
       }
       return {
         tex: texr, val: neg * Math.sqrt(n),
         conj: 'I',
-        razon: 'As $' + n + '$ is not a perfect square, $\\sqrt{' + n + '}$ it\'s irrational.'
+        razon: 'Since $' + n + '$ is not a perfect square, $\\sqrt{' + n + '}$ is irrational.'
       };
     }
 
     /* constantes célebres */
     if (s === 'pi' || s === 'π') {
-      return { tex: '\\pi', val: Math.PI, conj: 'I', razon: 'It is irrational (and also transcendent): it is not the root of any polynomial equation of integer coefficients.' };
+      return { tex: '\\pi', val: Math.PI, conj: 'I', razon: 'It is irrational (and also transcendental): it is not a root of any polynomial equation with integer coefficients.' };
     }
     if (s === 'e') {
-      return { tex: 'e', val: Math.E, conj: 'I', razon: 'It is irrational and transcendent; it is the basis of the Neperian logarithms.' };
+      return { tex: 'e', val: Math.E, conj: 'I', razon: 'It is irrational and transcendental; it is the base of natural logarithms.' };
     }
-    if (s === 'phi' || s === 'φ' || s === 'aureo' || s === 'áureo') {
-      return { tex: '\\varphi', val: (1 + Math.sqrt(5)) / 2, conj: 'I', razon: 'The gold number is worth $\\dfrac{1+\\sqrt{5}}{2}$: it is irrational, though algebraic, because an exact radical appears.' };
+    if (s === 'phi' || s === 'φ' || s === 'aureo' || s === 'golden') {
+      return { tex: '\\varphi', val: (1 + Math.sqrt(5)) / 2, conj: 'I', razon: 'The golden ratio equals $\\dfrac{1+\\sqrt{5}}{2}$: it is irrational because $\\sqrt{5}$ is, although it is an algebraic number (it is a root of $x^2-x-1=0$).' };
     }
 
-    throw Error('I don\'t understand."' + bruto + '». Write integers (-7), fractions with bar (24/36), ' +
-      'decimals with comma (0.25), decimals with ellipsis (1.272727... or 0.1010001001...) ' +
-      'or the words pi, e, phi, sqrt2, root(3).');
+    throw Error('I don\'t understand “' + bruto + '”. Enter integers (-7), fractions with a slash (24/36), ' +
+      'decimals with a point (0.25), decimals with an ellipsis (1.272727… or 0.1010010001…) ' +
+      'or the words pi, e, phi, sqrt2, sqrt(3).');
   }
 
-  var NOMBRE = { N: 'naturales', Z: 'enteros', Q: 'racionales', I: 'irracionales' };
+  var NOMBRE = { N: 'naturals', Z: 'integers', Q: 'rationals', I: 'irrationals' };
   var SIMB = { N: '\\mathbb{N}', Z: '\\mathbb{Z}', Q: '\\mathbb{Q}', I: '\\mathbb{I}' };
 
   /* ==================================================================
@@ -176,23 +176,23 @@
   /* ---------------- 1.1 clasifica ---------------------------------- */
   R.clasifica = function (node) {
     S.shell(node, 'Classify real numbers',
-      'Write several numbers separated by spaces and the applet tells which set each belongs to. ' +
-      'Supported formats: integers <code>-7</code>, fractions with bar <code>24/36</code>, decimals with comma <code>0.25</code>, ' +
-      'decimals with ellipsis points <code>1,272727...</code> or <code>0,1010010001...</code> and the words <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>raiz(3)</code>. ' +
+      'Enter several numbers separated by spaces and the applet tells you which set each one belongs to. ' +
+      'Accepted formats: integers <code>-7</code>, fractions with a slash <code>24/36</code>, decimals with a point <code>0.25</code>, ' +
+      'decimals with an ellipsis <code>1.272727…</code> or <code>0.1010010001...</code> and the words <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>sqrt(3)</code>. ' +
       'Example input: <code>-7 24/36 0.25 sqrt2 pi</code>.',
       [{ id: 'lista', label: 'Numbers', type: 'text', value: '-7 24/36 0.25 sqrt2 pi', ancho: '340px' },
       {
         type: 'presets', list: [
-          { label: '5 0/4 raiz(9) 1,5', apply: function (c) { c.lista.value = '5 0/4 raiz(9) 1,5'; } },
-          { label: '1,272727… y 0,1010010001…', apply: function (c) { c.lista.value = '1,272727… 0,1010010001...'; } },
+          { label: '5 0/4 sqrt(9) 1.5', apply: function (c) { c.lista.value = '5 0/4 sqrt(9) 1.5'; } },
+          { label: '1.272727… and 0.1010010001…', apply: function (c) { c.lista.value = '1.272727… 0.1010010001...'; } },
           { label: 'pi e phi', apply: function (c) { c.lista.value = 'pi e phi'; } },
-          { label: 'roots', apply: function (c) { c.lista.value = 'sqrt2 root(3) root(16) root(50)'; } }
+          { label: 'roots', apply: function (c) { c.lista.value = 'sqrt2 sqrt(3) sqrt(16) sqrt(50)'; } }
         ]
       }],
       function (v) {
-        var partes = String(v.lista).trim().split(/\s+/).filter(Boolean);
-        if (!partes.length) throw Error('Write at least one number. Example: -7 24/36 0.25 sqrt2 pi');
-        if (partes.length > 8) throw Error('At most 8 numbers, so that the table and the figure are read well.');
+        var partes = String(v.lista).trim().split(/[\s;]+|,(?=\s|$)/).filter(Boolean);
+        if (!partes.length) throw Error('Enter at least one number. Example: -7 24/36 0.25 sqrt2 pi');
+        if (partes.length > 8) throw Error('At most 8 numbers, so that the table and the figure remain readable.');
 
         var filas = [], puntos = [], cuenta = { N: 0, Z: 0, Q: 0, I: 0 };
         partes.forEach(function (t) {
@@ -220,13 +220,13 @@
           fig = S.rectaReal({
             min: lo - marg, max: hi + marg, W: 1000, H: 250, paso: (hi - lo + 2 * marg) / 10, dec: 2,
             puntos: puntos, titulo: 'They are all real numbers: they occupy a point on the line',
-            cap: 'Rationals appear in blue and irrationals in purple, but in the real line there is no visible difference between them: the two types of number fill the line without leaving gaps.'
+            cap: 'Rationals appear in blue and irrationals in purple, but on the real line there is no visible difference between them: together, the two kinds of number fill the line without leaving gaps.'
           });
         }
 
-        return S.tabla(['Number', 'Minimum set', 'Chain of inclusions', 'Approximate value', 'Why'], filas) +
-          S.kvs(['Natural: <b>' + cuenta.N + '</b>', 'Non-natural integers: <b>' + cuenta.Z + '</b>',
-            'Rationals not integers: <b>' + cuenta.Q + '</b>', 'Irrational: <b>' + cuenta.I + '</b>']) +
+        return S.tabla(['Number', 'Smallest set', 'Chain of inclusions', 'Approximate value', 'Why'], filas) +
+          S.kvs(['Natural numbers: <b>' + cuenta.N + '</b>', 'Non-natural integers: <b>' + cuenta.Z + '</b>',
+            'Non-integer rationals: <b>' + cuenta.Q + '</b>', 'Irrationals: <b>' + cuenta.I + '</b>']) +
           fig +
           '<div class="mx-info">Remember the chain $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$ and that $\\mathbb{I} = \\mathbb{R} - \\mathbb{Q}$. ' +
           'An irrational number is never rational, but it is real.</div>';
@@ -236,15 +236,15 @@
   /* ---------------- 1.2 fracDecimal ------------------------------- */
   R.fracDecimal = function (node) {
     S.shell(node, 'From fraction to decimal',
-      'Write the numerator and denominator and the applet does the whole division step by step, detects the period and classifies the decimal expression. ' +
-      'Input format: two whole numbers, one in each box. Example: numerator <code>7</code> and denominator <code>12</code> give $0{,}58\\overline{3}$.',
-      [{ id: 'a', label: 'Numberer', type: 'number', value: 7, min: -9999, max: 9999 },
+      'Enter the numerator and the denominator and the applet does the long division step by step, detects the period and classifies the decimal expansion. ' +
+      'Input format: two integers, one in each box. Example: numerator <code>7</code> and denominator <code>12</code> give $0.58\\overline{3}$.',
+      [{ id: 'a', label: 'Numerator', type: 'number', value: 7, min: -9999, max: 9999 },
       { id: 'b', label: 'Denominator', type: 'number', value: 12, min: 1, max: 9999 },
-      { id: 'ver', label: 'See the long division', type: 'check', value: true },
+      { id: 'ver', label: 'Show the long division', type: 'check', value: true },
       {
         type: 'presets', list: [
-          { label: '3/8 exacto', title: 'Denominator with only factors 2', apply: function (c) { c.a.value = 3; c.b.value = 8; } },
-          { label: '1/7 pure newspaper', apply: function (c) { c.a.value = 1; c.b.value = 7; } },
+          { label: '3/8 exact', title: 'Denominator with only factors 2', apply: function (c) { c.a.value = 3; c.b.value = 8; } },
+          { label: '1/7 pure periodic', apply: function (c) { c.a.value = 1; c.b.value = 7; } },
           { label: '7/12 mixed periodic', apply: function (c) { c.a.value = 7; c.b.value = 12; } },
           { label: '1/11', apply: function (c) { c.a.value = 1; c.b.value = 11; } },
           { label: '11/400', apply: function (c) { c.a.value = 11; c.b.value = 400; } },
@@ -264,44 +264,44 @@
         var otros = fac.filter(function (p) { return p[0] !== 2 && p[0] !== 5; })
           .map(function (p) { return p[0]; });
 
-        var etiqueta = d.tipo === 'entero' ? 'whole number'
-          : d.tipo === 'exacto' ? 'decimal Accurate'
+        var etiqueta = d.tipo === 'entero' ? 'integer'
+          : d.tipo === 'exacto' ? 'exact decimal'
             : d.tipo === 'puro' ? 'pure periodic decimal'
-              : d.tipo === 'mixto' ? 'decimal periodic mixed' : 'decimal with a lot of numbers';
+              : d.tipo === 'mixto' ? 'mixed periodic decimal' : 'decimal with a very large number of digits';
         var clase = d.tipo === 'exacto' || d.tipo === 'entero' ? 'si' : 'info';
 
         var h = S.resultado(K(S.decimalTex(d)), 'decimal expression of $' + f.tex(true) + '$');
         h += S.kvs([
-          'Canonical Representative: $' + f.tex(true) + '$',
+          'Canonical representative: $' + f.tex(true) + '$',
           'Type: ' + S.badge(etiqueta, clase),
-          'Anteperiod: <b>' + (d.antip || '—') + '</b>',
+          'Non-repeating part: <b>' + (d.antip || '—') + '</b>',
           'Period: <b>' + (d.per || '—') + '</b>',
-          'Length of period: <b>' + (d.per ? d.per.length : 0) + '</b>'
+          'Period length: <b>' + (d.per ? d.per.length : 0) + '</b>'
         ]);
         h += cifrasHTML(d.signo, d.ent, d.antip, d.per, d.per ? Math.max(2, Math.ceil(6 / d.per.length)) : 0);
 
-        h += S.paso(1, 'The fraction is simplified to <b>canonical Representative</b>: $\\dfrac{' + a + '}{' + b +
+        h += S.paso(1, 'The fraction is simplified to its <b>canonical representative</b>: $\\dfrac{' + a + '}{' + b +
           '} = ' + f.tex(true) + '$. The type of decimal depends only on this irreducible denominator.', 'ap-paso-clave');
-        h += S.paso(2, 'The denominator is factored: $' + den + ' = ' + (fac.length ? S.factorizaTex(den) : '1') + '$.');
+        h += S.paso(2, 'We factor the denominator: $' + den + ' = ' + (fac.length ? S.factorizaTex(den) : '1') + '$.');
         h += S.paso(3, soloDosCinco
-          ? 'Only the factors $2$ and $5$, which form $10$, appear. That is why the division ends: the decimal expression is <b>exact</b>.'
-          : 'The prime factor appears ' + otros.join(' and ') + 'which does not divide any power from $10$. That is why the division never ends: the decimal expression is <b>periodic</b>.',
+          ? 'Only the factors $2$ and $5$ appear, the same ones that make up $10$. That is why the division ends: the decimal expression is <b>exact</b>.'
+          : 'The prime factor appears ' + otros.join(' and ') + ', which does not divide any power of $10$. That is why the division never ends: the decimal expression is <b>periodic</b>.',
           'ap-paso-clave');
         if (d.per) {
           h += S.paso(4, d.tipo === 'puro'
-            ? 'The period starts right behind the coma, so it\'s <b>pure Newspaper</b>: $' + S.decimalTex(d) + '$.'
-            : 'In front of the period are the figures $' + d.antip + '$ (the <b> antecedent</b>), so it is <b> a mixed periodic</b>: $' + S.decimalTex(d) + '$.');
-          h += S.paso(5, 'The period has a maximum $' + (den - 1) + '$ figures: the possible remains when dividing between $' + den +
-            '$ are $1, 2, \\ldots, ' + (den - 1) + '$, and as soon as a rest is repeated the whole block of figures is repeated.');
+            ? 'The period starts right after the decimal point, so it is <b>pure periodic</b>: $' + S.decimalTex(d) + '$.'
+            : 'Before the period we have the digits $' + d.antip + '$ (the <b>pre-period</b>), so it is <b>mixed periodic</b>: $' + S.decimalTex(d) + '$.');
+          h += S.paso(5, 'The period has at most $' + (den - 1) + '$ digits: the possible remainders when dividing by $' + den +
+            '$ are $1, 2, \\ldots, ' + (den - 1) + '$, and as soon as a remainder repeats, the whole block of digits repeats.');
         }
 
         if (v.ver && d.pasos.length) {
           var filas = d.pasos.slice(0, 14).map(function (p, i) {
             return { celdas: [String(i + 1), K(String(p.resto)), K(p.resto + ' \\cdot 10 = ' + p.num), K(String(p.cifra)), K(String(p.nuevo))] };
           });
-          h += '<div class="mx-info">Long division: in each row a zero is added to the rest, divided by ' + den +
-            ' and the rest moves to the next row. When a remainder is repeated, the period is repeated.</div>';
-          h += S.tabla(['Step', 'Rest', 'It goes down a zero', 'Decimal figure', 'New Rest'], filas);
+          h += '<div class="mx-info">Long division: in each row a zero is appended to the remainder, it is divided by ' + den +
+            ' and the new remainder goes to the next row. When a remainder repeats, the period repeats.</div>';
+          h += S.tabla(['Step', 'Remainder', 'A zero is brought down', 'Decimal digit', 'New remainder'], filas);
           if (d.pasos.length > 14) h += '<div class="mx-info">The first 14 rows of ' + d.pasos.length + '.</div>';
         }
         return h;
@@ -311,34 +311,34 @@
   /* ---------------- 1.3 generatriz -------------------------------- */
   R.generatriz = function (node) {
     S.shell(node, 'Generating fraction',
-      'Break the decimal expression into three pieces and the applet reconstructs the fraction with the general rule. ' +
-      'Input format: the <b> integer part</b> is a number; the <b> antecedent period</b> and the <b>period</b> are strips of digits (leave them empty if there are none). ' +
-      'Example: for $2{,}58\\overline{3}$ write whole part <code>2</code>, anteperiod <code>58</code> and period <code>3</code>.',
+      'Split the decimal expression into three parts and the applet rebuilds the fraction with the general rule. ' +
+      'Input format: the <b>integer part</b> is a number; the <b>pre-period</b> and the <b>period</b> are strings of digits (leave them empty if there are none). ' +
+      'Example: for $2.58\\overline{3}$ enter integer part <code>2</code>, pre-period <code>58</code> and period <code>3</code>.',
       [{ id: 'sg', label: 'Sign', type: 'select', value: '1', options: [{ value: '1', label: '+' }, { value: '-1', label: '−' }] },
-      { id: 'ent', label: 'Whole part', type: 'number', value: 2, min: 0, max: 99999 },
-      { id: 'ant', label: 'Anteperiod', type: 'text', value: '58', place: 'figures or empty', ancho: '130px' },
-      { id: 'per', label: 'Period', type: 'text', value: '3', place: 'figures or empty', ancho: '130px' },
+      { id: 'ent', label: 'Integer part', type: 'number', value: 2, min: 0, max: 99999 },
+      { id: 'ant', label: 'Pre-period', type: 'text', value: '58', place: 'digits or empty', ancho: '130px' },
+      { id: 'per', label: 'Period', type: 'text', value: '3', place: 'digits or empty', ancho: '130px' },
       {
         type: 'presets', list: [
-          { label: '0,4747…', apply: function (c) { c.sg.value = '1'; c.ent.value = 0; c.ant.value = ''; c.per.value = '47'; } },
-          { label: '8,35 exacto', apply: function (c) { c.sg.value = '1'; c.ent.value = 8; c.ant.value = '35'; c.per.value = ''; } },
-          { label: '9,464646…', apply: function (c) { c.sg.value = '1'; c.ent.value = 9; c.ant.value = ''; c.per.value = '46'; } },
-          { label: '0,999…', title: 'The result is surprising', apply: function (c) { c.sg.value = '1'; c.ent.value = 0; c.ant.value = ''; c.per.value = '9'; } },
-          { label: '3,267123123…', apply: function (c) { c.sg.value = '1'; c.ent.value = 3; c.ant.value = '267'; c.per.value = '123'; } },
-          { label: '−1,5999…', apply: function (c) { c.sg.value = '-1'; c.ent.value = 1; c.ant.value = '5'; c.per.value = '9'; } }
+          { label: '0.4747…', apply: function (c) { c.sg.value = '1'; c.ent.value = 0; c.ant.value = ''; c.per.value = '47'; } },
+          { label: '8.35 exact', apply: function (c) { c.sg.value = '1'; c.ent.value = 8; c.ant.value = '35'; c.per.value = ''; } },
+          { label: '9.464646…', apply: function (c) { c.sg.value = '1'; c.ent.value = 9; c.ant.value = ''; c.per.value = '46'; } },
+          { label: '0.999…', title: 'The result is surprising', apply: function (c) { c.sg.value = '1'; c.ent.value = 0; c.ant.value = ''; c.per.value = '9'; } },
+          { label: '3.267123123…', apply: function (c) { c.sg.value = '1'; c.ent.value = 3; c.ant.value = '267'; c.per.value = '123'; } },
+          { label: '−1.5999…', apply: function (c) { c.sg.value = '-1'; c.ent.value = 1; c.ant.value = '5'; c.per.value = '9'; } }
         ]
       }],
       function (v) {
         var sg = Number(v.sg) < 0 ? -1 : 1;
-        var ent = S.entero(v.ent, 0, 999999, 'The whole part');
+        var ent = S.entero(v.ent, 0, 999999, 'The integer part');
         var ant = String(v.ant || '').replace(/\s/g, '');
         var per = String(v.per || '').replace(/\s/g, '');
-        if (!/^\d*$/.test(ant)) throw Error('The preperiod can only contain figures from 0 to 9, without coma or signs. Example: 58');
-        if (!/^\d*$/.test(per)) throw Error('The period can only contain figures from 0 to 9, without coma or signs. Example: 3');
-        if (ant.length + per.length > 9) throw Error('Use a maximum of 9 digits between the preperiod and the period.');
+        if (!/^\d*$/.test(ant)) throw Error('The pre-period can only contain digits from 0 to 9, without a decimal point or signs. Example: 58');
+        if (!/^\d*$/.test(per)) throw Error('The period can only contain digits from 0 to 9, without a decimal point or signs. Example: 3');
+        if (ant.length + per.length > 9) throw Error('Use at most 9 digits between the pre-period and the period.');
 
         var h, sig = sg < 0 ? '-' : '';
-        var texNum = sig + ent + (ant || per ? '{,}' + ant + (per ? '\\overline{' + per + '}' : '') : '');
+        var texNum = sig + ent + (ant || per ? '.' + ant + (per ? '\\overline{' + per + '}' : '') : '');
         h = S.resultado(K(texNum), 'starting decimal expression');
         h += cifrasHTML(sg, ent, ant, per, per ? 3 : 0);
 
@@ -346,17 +346,17 @@
           /* decimal exacto: se multiplica por la potencia de 10 justa */
           if (!ant) {
             var fe = new S.Frac(sg * ent, 1);
-            return h + S.paso(1, 'There is no decimal part: the number is already integer, $' + fe.tex(true) + '$.') +
-              '<div class="mx-info">Everything is rational: it is written with denominator $1$.</div>';
+            return h + S.paso(1, 'There is no decimal part: the number is already an integer, $' + fe.tex(true) + '$.') +
+              '<div class="mx-info">Every integer is rational: it can be written with denominator $1$.</div>';
           }
           var p10 = Math.pow(10, ant.length);
           var fx = new S.Frac(Number(sig + String(ent) + ant), p10);
-          h += S.paso(1, 'It is called $x = ' + texNum + '$. As there is $' + ant.length + '$ decimal places, multiplied by $10^{' + ant.length + '} = ' + p10 + '$:');
-          h += S.paso(2, '$' + p10 + 'x = ' + sig + ent + ant + '$, from where $x = \\dfrac{' + sig + ent + ant + '}{' + p10 + '}$.');
-          h += S.paso(3, 'It is simplified by dividing by the greatest common divisor: ' +
+          h += S.paso(1, 'We call $x = ' + texNum + '$. Since there are $' + ant.length + '$ decimal places, we multiply by $10^{' + ant.length + '} = ' + p10 + '$:');
+          h += S.paso(2, '$' + p10 + 'x = ' + sig + ent + ant + '$, so $x = \\dfrac{' + sig + ent + ant + '}{' + p10 + '}$.');
+          h += S.paso(3, 'We simplify by dividing by the greatest common divisor: ' +
             '$\\text{m.c.d.}(' + Math.abs(Number(String(ent) + ant)) + ', ' + p10 + ') = ' + S.mcd(Number(String(ent) + ant), p10) + '$.', 'ap-paso-clave');
           h += KD('x = ' + fx.tex() + (fx.esEntero() ? '' : ' = ' + kf(fx.val(), 8)));
-          return h + '<div class="mx-info">Fast rule for exact decimals: in the numerator goes the number without the comma; in the denominator, a $1$ followed by as many zeros as there are decimal places.</div>';
+          return h + '<div class="mx-info">Quick rule for exact decimals: the numerator is the number without the decimal point; the denominator is a $1$ followed by as many zeros as there are decimal places.</div>';
         }
 
         /* periódico puro o mixto: fórmula general */
@@ -364,18 +364,18 @@
         var nueves = '9'.repeat(per.length), ceros = '0'.repeat(ant.length);
         var k1 = ant.length + per.length, k2 = ant.length;
 
-        h += S.paso(1, 'It is called $x = ' + texNum + '$ it seeks to multiply by two powers of $10$ let them leave <b>the same decimal tail</b>.');
-        h += S.paso(2, 'Multiplying by $10^{' + k1 + '}$ the period is just behind the coma: $10^{' + k1 + '}x = ' +
-          sig + g.todo + '{,}\\overline{' + per + '}$.');
+        h += S.paso(1, 'We call $x = ' + texNum + '$ and we look for two powers of $10$ that leave <b>the same decimal tail</b>.');
+        h += S.paso(2, 'Multiplying by $10^{' + k1 + '}$ the period starts right after the decimal point: $10^{' + k1 + '}x = ' +
+          sig + g.todo + '.\\overline{' + per + '}$.');
         h += S.paso(3, ant.length
-          ? 'Multiplying by $10^{' + k2 + '}$ only the numbers from the pre-period are left out: $10^{' + k2 + '}x = ' + sig + g.sin + '{,}\\overline{' + per + '}$.'
-          : 'Multiplying by $10^{0} = 1$ leaves the number as it is: $x = ' + sig + g.sin + '{,}\\overline{' + per + '}$.');
-        h += S.paso(4, 'When subtracting, the infinite decimal places are canceled because they are identical:', 'ap-paso-clave');
+          ? 'Multiplying by $10^{' + k2 + '}$ only the pre-period digits move out of the decimal part: $10^{' + k2 + '}x = ' + sig + g.sin + '.\\overline{' + per + '}$.'
+          : 'Multiplying by $10^{0} = 1$ leaves the number as it is: $x = ' + sig + g.sin + '.\\overline{' + per + '}$.');
+        h += S.paso(4, 'When we subtract, the infinitely many decimal digits cancel out because they are identical:', 'ap-paso-clave');
         h += KD('(10^{' + k1 + '} - 10^{' + k2 + '})\\,x = ' + sig + g.todo + ' - ' + (sg < 0 ? '(' + sig + g.sin + ')' : g.sin) +
           ' = ' + sig + g.num);
-        h += S.paso(5, 'And as $10^{' + k1 + '} - 10^{' + k2 + '} = ' + nueves + ceros + '$, it is directly the <b>generating fraction</b>:');
+        h += S.paso(5, 'And since $10^{' + k1 + '} - 10^{' + k2 + '} = ' + nueves + ceros + '$, we get the <b>generating fraction</b> directly:');
         h += KD('x = \\dfrac{' + sig + g.todo + ' - ' + g.sin + '}{' + nueves + ceros + '} = \\dfrac{' + sig + g.num + '}{' + g.den + '} = ' + g.frac.tex());
-        h += S.paso(6, 'Check: Splitting again retrieves the starting decimal expression.');
+        h += S.paso(6, 'Check: dividing again recovers the original decimal expression.');
 
         var comp = S.decimalDeFraccion(Number(g.frac.n), Number(g.frac.d), 40);
         /* Comprobación numérica: se reconstruye el decimal con el periodo
@@ -383,37 +383,44 @@
         var esperado = sg * (ent + Number('0.' + ant + per + per + per + per));
         var iguales = Math.abs(g.frac.val() - esperado) < 1e-5;
         h += S.resultado(K(g.frac.tex()), 'irreducible generating fraction') +
-          S.kvs(['Return to decimal: $' + S.decimalTex(comp) + '$',
+          S.kvs(['Back to the decimal: $' + S.decimalTex(comp) + '$',
             'Value: <b>' + nc(g.frac.val(), 8) + '</b>',
-            iguales ? S.badge('coincide', 'si') : S.badge('review the figures', 'avi')]);
-        h += '<div class="mx-info">General rule: <b>numerator</b> = (all figures up to the end of the period) − (the figures up to the end of the pre-period); ' +
-          '<b>denominator</b> = tantos $9$ as figures have the period, followed by $0$ as figures have the foreperiod.</div>';
-        if (per === '9' && !ant) h += '<div class="mx-info">Test with $0{,}\\overline{9}$: the fraction gives exactly $1$. It is not a mistake or an approximation: ' +
+            iguales ? S.badge('matches', 'si') : S.badge('check the digits', 'avi')]);
+        h += '<div class="mx-info">General rule: <b>numerator</b> = (all the digits up to the end of the period) − (the digits up to the end of the pre-period); ' +
+          '<b>denominator</b> = as many $9$s as there are digits in the period, followed by as many $0$s as there are digits in the pre-period.</div>';
+        if (per === '9' && !ant) h += '<div class="mx-info">Try $0.\\overline{9}$: the fraction gives exactly $1$. It is neither a mistake nor an approximation: ' +
           'the two decimal expressions name the same point on the line.</div>';
         return h;
       });
   };
 
+  /* « = valor» si el decimal es exacto, « ≈ valor» si está redondeado */
+  function igual(x, tex, d) {
+    var exacto = Math.abs(Number(x.toFixed(d)) - x) < 1e-12 && !/sqrt|pi|varphi|^-?e(\b|\})/.test(tex);
+    if (exacto && tex.replace('.', '.') === String(x)) return '';
+    return (exacto ? ' = ' : ' \\approx ') + kf(x, d);
+  }
+
   /* ---------------- 1.4 densidad ---------------------------------- */
   R.densidad = function (node) {
-    S.shell(node, 'Density of Rationals',
-      'Choose two numbers and the applet makes as many numbers as you want between them, first with the midpoint and then with the repeated arithmetic mean. ' +
-      'Input format: in each box, an integer, a decimal with comma or a fraction with bar. They are also valid <code>pi</code>, <code>e</code>, <code>sqrt2</code>. ' +
+    S.shell(node, 'Density of the rational numbers',
+      'Choose two numbers and the applet produces as many numbers as you want between them, first with the midpoint and then with the repeated arithmetic mean. ' +
+      'Input format: in each box, an integer, a decimal or a fraction with a slash. <code>pi</code>, <code>e</code> and <code>sqrt2</code> are also valid. ' +
       'Example: <code>1/3</code> and <code>2/5</code>.',
-      [{ id: 'a', label: 'First issue', type: 'text', value: '1/3', ancho: '150px' },
-      { id: 'b', label: 'Second issue', type: 'text', value: '2/5', ancho: '150px' },
-      { id: 'n', label: 'How many intermediate', type: 'range', value: 4, min: 1, max: 7 },
+      [{ id: 'a', label: 'First number', type: 'text', value: '1/3', ancho: '150px' },
+      { id: 'b', label: 'Second number', type: 'text', value: '2/5', ancho: '150px' },
+      { id: 'n', label: 'How many in between', type: 'range', value: 4, min: 1, max: 7 },
       {
         type: 'presets', list: [
-          { label: '0 y 1', apply: function (c) { c.a.value = '0'; c.b.value = '1'; } },
-          { label: '1.41 and sqrt2', apply: function (c) { c.a.value = '1,41'; c.b.value = 'sqrt2'; } },
-          { label: '3,14 and pi', apply: function (c) { c.a.value = '3,14'; c.b.value = 'pi'; } },
-          { label: '7/10 y 71/100', apply: function (c) { c.a.value = '7/10'; c.b.value = '71/100'; } }
+          { label: '0 and 1', apply: function (c) { c.a.value = '0'; c.b.value = '1'; } },
+          { label: '1.41 and sqrt2', apply: function (c) { c.a.value = '1.41'; c.b.value = 'sqrt2'; } },
+          { label: '3.14 and pi', apply: function (c) { c.a.value = '3.14'; c.b.value = 'pi'; } },
+          { label: '7/10 and 71/100', apply: function (c) { c.a.value = '7/10'; c.b.value = '71/100'; } }
         ]
       }],
       function (v) {
         var A = S.valorSimbolico(v.a), B = S.valorSimbolico(v.b);
-        if (A.v === B.v) throw Error('The two numbers are the same: between a number and itself there is nothing. Change one of the two, for example 1/3 and 2/5.');
+        if (A.v === B.v) throw Error('The two numbers are equal: there is nothing between a number and itself. Change one of them, for example 1/3 and 2/5.');
         var a = Math.min(A.v, B.v), b = Math.max(A.v, B.v);
         var n = S.entero(v.n, 1, 7, 'The number of intermediate numbers');
 
@@ -426,7 +433,7 @@
         }
 
         var filas = lista.map(function (m, i) {
-          return [String(i + 1), K(kf(m, 10)), K(kf(m - a, 10)), i === 0 ? 'midpoint of the two extremes' : 'midpoint between the previous number and the far left'];
+          return [String(i + 1), K(kf(m, 10)), K(kf(m - a, 10)), i === 0 ? 'midpoint of the two endpoints' : 'midpoint between the previous number and the left endpoint'];
         });
 
         var puntos = [{ x: a, tex: 'a', col: COL.azulOsc }, { x: b, tex: 'b', col: COL.azulOsc }];
@@ -437,8 +444,8 @@
           paso: (b - a) * 1.5 / 10, dec: Math.max(2, Math.min(8, Math.ceil(-Math.log10(b - a)) + 3)),
           tramos: [{ a: a, b: b, col: 'rgba(25,118,210,.18)', alto: 22 }],
           puntos: puntos,
-          titulo: 'Between two different real numbers fit infinite numbers',
-          cap: 'Each red dot is the arithmetic mean of the previous one with the far left. The process never ends: that is why it is said that $\\mathbb{Q}$ and $\\mathbb{R}$ son <b>dense</b>.'
+          titulo: 'Between two different real numbers there are infinitely many numbers',
+          cap: 'Each red dot is the arithmetic mean of the previous one and the left endpoint. The process never ends: that is why we say that $\\mathbb{Q}$ and $\\mathbb{R}$ are <b>dense</b>.'
         });
 
         /* Un racional y un irracional concretos entre a y b */
@@ -447,18 +454,22 @@
           var cand = Math.ceil(a * d + 1) / d;
           if (cand > a && cand < b) { rac = new S.Frac(Math.ceil(a * d + 1), d); den = d; }
         }
-        var irr = a + (b - a) / Math.SQRT2;
+        /* racional + √2/10^k: siempre irracional y dentro del intervalo */
+        var k = 1;
+        while (rac && rac.val() + Math.SQRT2 / Math.pow(10, k) >= b && k < 12) k++;
+        var irr = rac ? rac.val() + Math.SQRT2 / Math.pow(10, k) : null;
 
-        return S.resultado(K(kf((a + b) / 2, 10)), 'midpoint $\\dfrac{a+b}{2}$ of $' + A.tex + '$ y $' + B.tex + '$') +
-          S.kvs(['$a = ' + A.tex + ' \\approx ' + kf(a, 8) + '$', '$b = ' + B.tex + ' \\approx ' + kf(b, 8) + '$',
+        return S.resultado(K(kf((a + b) / 2, 10)), 'midpoint $\\dfrac{a+b}{2}$ of $' + A.tex + '$ and $' + B.tex + '$') +
+          S.kvs(['$a = ' + A.tex + igual(a, A.tex, 8) + '$', '$b = ' + B.tex + igual(b, B.tex, 8) + '$',
             'Distance: $b - a\\approx ' + kf(b - a, 10) + '$']) +
-          S.tabla(['Step', 'Intermediate number', 'Distance to the far left', 'How it was obtained'], filas) +
+          S.tabla(['Step', 'Intermediate number', 'Distance to the left endpoint', 'How it was obtained'], filas) +
           fig +
-          S.paso(1, 'If $a < b$, the mean always follows $a < \\dfrac{a+b}{2} < b$: it is enough to add $a$ and $b$ to the two parts of the inequality and divide by 2.', 'ap-paso-clave') +
-          S.paso(2, 'The process can be repeated over either of the two pieces, so <b> no two real numbers are pasted </b>: between any two there are infinites.') +
-          S.paso(3, (rac ? 'A rational of the interval: $' + rac.tex(true) + ' \\approx ' + kf(rac.val(), 8) + '$. ' : '') +
-            'An irrational interval: $a + \\dfrac{b-a}{\\sqrt{2}} \\approx ' + kf(irr, 10) + '$, because by adding a rational to a small irrational the result is still irrational.') +
-          '<div class="mx-info">Important consequence: there is no "next number" to $\\dfrac{1}{2}$ in $\\mathbb{Q}$ or $\\mathbb{R}$. In $\\mathbb{Z}$ yes, it is the $\\ldots$ good, the next of $3$ is $4$; in $\\mathbb{R}$ the question has no answer.</div>';
+          S.paso(1, 'If $a < b$, the mean always satisfies $a < \\dfrac{a+b}{2} < b$: adding $a$ to both sides of $a<b$ and dividing by 2 gives $a < \\dfrac{a+b}{2}$; adding $b$ instead gives $\\dfrac{a+b}{2} < b$.', 'ap-paso-clave') +
+          S.paso(2, 'The process can be repeated on either of the two pieces, so <b>no two real numbers are next to each other</b>: between any two there are infinitely many.') +
+          S.paso(3, rac
+            ? 'A rational number in the interval: $' + rac.tex(true) + igual(rac.val(), '', 10) + '$. An irrational number in the interval: $' + rac.tex(true) + ' + \\dfrac{\\sqrt{2}}{10^{' + k + '}} \\approx ' + kf(irr, 10) + '$, because the sum of a rational and an irrational is always irrational.'
+            : 'The interval is so narrow that the applet does not search for specific examples, but they still exist.') +
+          '<div class="mx-info">An important consequence: there is no “next number” after $\\dfrac{1}{2}$. In $\\mathbb{Z}$ there is one (after $3$ comes $4$), but in $\\mathbb{Q}$ and in $\\mathbb{R}$ the question has no answer.</div>';
       });
   };
 
@@ -490,39 +501,39 @@
     return s.slice(0, cuantas);
   }
   var TEXTOREGLA = {
-    naturales: 'behind the comma all followed natural numbers are written',
-    pares: 'behind the comma all even numbers are written in a row',
-    impares: 'behind the comma all odd numbers are written in a row',
-    unos: 'behind the comma goes a 1, then a 1 with a zero, then a 1 with two zeros...',
-    cuadrados: 'the squares 1, 4, 9, 16, 25... are written behind the comma.'
+    naturales: 'after the decimal point, all the natural numbers are written one after another',
+    pares: 'after the decimal point, all the even numbers are written one after another',
+    impares: 'after the decimal point, all the odd numbers are written one after another',
+    unos: 'after the decimal point comes a 1, then a 1 with one zero, then a 1 with two zeros...',
+    cuadrados: 'after the decimal point, the squares 1, 4, 9, 16, 25… are written'
   };
 
   /* ---------------- 2.1 irracionales ------------------------------ */
   R.irracionales = function (node) {
     S.shell(node, 'Making irrational numbers',
-      'Choose a method and the applet builds an irrational number and explains why it is. ' +
-      'Input format: the <b>rational number</b> is written as integer, decimal with comma or fraction with bar (<code>3</code>, <code>-1.5</code>, <code>7/4</code>); ' +
-      'the <b>radicating</b> it is a natural number. Example: "add" method, rational <code>1</code> and base <code>√5</code> give $1+\\sqrt{5}$.',
+      'Choose a method and the applet builds an irrational number and explains why it is irrational. ' +
+      'Input format: the <b>rational number</b> is written as an integer, a decimal or a fraction with a slash (<code>3</code>, <code>-1.5</code>, <code>7/4</code>); ' +
+      'the <b>radicand</b> is a natural number. Example: “sum” method, rational <code>1</code> and base <code>√5</code> give $1+\\sqrt{5}$.',
       [{
         id: 'modo', label: 'Method', type: 'select', value: 'suma', options: [
-          { value: 'suma', label: 'racional + irracionto the' },
+          { value: 'suma', label: 'rational + irrational' },
           { value: 'producto', label: 'rational · irrational' },
-          { value: 'raiz', label: 'square root not exact' },
-          { value: 'regla', label: 'number formation rule' }]
+          { value: 'raiz', label: 'non-exact square root' },
+          { value: 'regla', label: 'digit formation rule' }]
       },
       { id: 'a', label: 'Rational number', type: 'text', value: '1', ancho: '120px' },
       {
-        id: 'base', label: 'Irrational starting', type: 'select', value: 'sqrt5',
+        id: 'base', label: 'Starting irrational', type: 'select', value: 'sqrt5',
         options: BASES.map(function (b) { return { value: b.value, label: b.label }; })
       },
-      { id: 'n', label: 'Radicando', type: 'number', value: 50, min: 2, max: 9999 },
+      { id: 'n', label: 'Radicand', type: 'number', value: 50, min: 2, max: 9999 },
       {
         id: 'regla', label: 'Rule', type: 'select', value: 'naturales', options: [
-          { value: 'naturales', label: 'all natural' },
-          { value: 'pares', label: 'all Pairs' },
-          { value: 'impares', label: 'all the odd' },
-          { value: 'unos', label: 'some separated by zeros' },
-          { value: 'cuadrados', label: 'perfect Squares' }]
+          { value: 'naturales', label: 'all the natural numbers' },
+          { value: 'pares', label: 'all the even numbers' },
+          { value: 'impares', label: 'all the odd numbers' },
+          { value: 'unos', label: 'ones separated by zeros' },
+          { value: 'cuadrados', label: 'perfect squares' }]
       },
       {
         type: 'presets', list: [
@@ -530,47 +541,47 @@
           { label: '3·√5', apply: function (c) { c.modo.value = 'producto'; c.a.value = '3'; c.base.value = 'sqrt5'; } },
           { label: '2 − π', apply: function (c) { c.modo.value = 'suma'; c.a.value = '2'; c.base.value = 'pi'; } },
           { label: '√50', apply: function (c) { c.modo.value = 'raiz'; c.n.value = 50; } },
-          { label: '√49 (trampa)', apply: function (c) { c.modo.value = 'raiz'; c.n.value = 49; } },
-          { label: '0,1234567891011…', apply: function (c) { c.modo.value = 'regla'; c.regla.value = 'naturales'; } }
+          { label: '√49 (trap)', apply: function (c) { c.modo.value = 'raiz'; c.n.value = 49; } },
+          { label: '0.1234567891011…', apply: function (c) { c.modo.value = 'regla'; c.regla.value = 'naturales'; } }
         ]
       }],
       function (v) {
         var h = '';
         if (v.modo === 'raiz') {
-          var n = S.entero(v.n, 2, 999999, 'El radicando');
+          var n = S.entero(v.n, 2, 999999, 'The radicand');
           var perf = S.esCuadradoPerfecto(n);
-          h += S.resultado(K('\\sqrt{' + n + '}'), perf ? 'exact root: is an integer' : 'inaccurate root: irrational number');
+          h += S.resultado(K('\\sqrt{' + n + '}'), perf ? 'exact root: it is an integer' : 'non-exact root: irrational number');
           h += S.kvs(['Approximate value: <b>' + nc(Math.sqrt(n), 10) + '</b>',
-            'Factoring: $' + n + ' = ' + S.factorizaTex(n) + '$',
-          perf ? S.badge('racional', 'no') : S.badge('irracional', 'si')]);
+            'Factorization: $' + n + ' = ' + S.factorizaTex(n) + '$',
+          perf ? S.badge('rational', 'no') : S.badge('irrational', 'si')]);
           if (perf) {
-            h += S.paso(1, 'When factoring, <b>all</b> exponents are pairs, so the root is exact: $\\sqrt{' + n + '} = ' + Math.round(Math.sqrt(n)) + '$, a whole number.', 'ap-paso-avi');
-            h += '<div class="mx-info">Frequent error: Irrationalize any number with the root symbol.$\\sqrt{49}$,$\\sqrt{0{,}25}$ or $\\sqrt{\\dfrac{9}{16}}$ are rational.</div>';
+            h += S.paso(1, 'When factoring, <b>all</b> the exponents are even, so the root is exact: $\\sqrt{' + n + '} = ' + Math.round(Math.sqrt(n)) + '$, an integer.', 'ap-paso-avi');
+            h += '<div class="mx-info">A common mistake: taking any number with a root symbol to be irrational. $\\sqrt{49}$, $\\sqrt{0.25}$ or $\\sqrt{\\dfrac{9}{16}}$ are rational.</div>';
           } else {
             var impar = S.factoriza(n).filter(function (p) { return p[1] % 2 === 1; });
-            h += S.paso(1, 'The radicand is factored: $' + n + ' = ' + S.factorizaTex(n) + '$.');
-            h += S.paso(2, 'The cousin $' + impar[0][0] + '$ appears with exponent <b>odd</b> ($' + impar[0][1] +
-              '$), so you can\'t divide it into two equal halves: the root is not exact.', 'ap-paso-clave');
-            h += S.paso(3, 'General rule: if $n$ is a natural number that <b> is not </b> is perfect square, then $\\sqrt{n}$ is irrational.');
+            h += S.paso(1, 'We factor the radicand: $' + n + ' = ' + S.factorizaTex(n) + '$.');
+            h += S.paso(2, 'The prime $' + impar[0][0] + '$ appears with an <b>odd</b> exponent ($' + impar[0][1] +
+              '$), so it cannot be split into two equal halves: the root is not exact.', 'ap-paso-clave');
+            h += S.paso(3, 'General rule: if $n$ is a natural number that is <b>not</b> a perfect square, then $\\sqrt{n}$ is irrational.');
             var sr = S.simplificaRadical(n, 2, 1);
-            if (sr.fuera !== 1) h += S.paso(4, 'Factors can be extracted: $\\sqrt{' + n + '} = ' + S.radTex(sr.fuera, 2, sr.dentro) +
-              '$, but there\'s still an exact root inside.');
+            if (sr.fuera !== 1) h += S.paso(4, 'Factors can be taken out: $\\sqrt{' + n + '} = ' + S.radTex(sr.fuera, 2, sr.dentro) +
+              '$, but there is still a non-exact root inside.');
           }
           return h;
         }
 
         if (v.modo === 'regla') {
           var cif = cifrasRegla(v.regla, 40);
-          h += S.resultado(K('0{,}' + cif.slice(0, 26) + '\\ldots'), 'irrational number built with a rule');
+          h += S.resultado(K('0.' + cif.slice(0, 26) + '\\ldots'), 'irrational number built with a rule');
           h += cifrasHTML(1, 0, cif.slice(0, 30), '', 0);
           h += S.paso(1, 'Rule used: ' + TEXTOREGLA[v.regla] + '.');
-          h += S.paso(2, 'The figures go on forever and <b>never</b> a fixed block is repeated, because the numbers that are written are increasingly longer.', 'ap-paso-clave');
+          h += S.paso(2, 'The digits go on forever and a fixed block is <b>never</b> repeated, because the numbers being written get longer and longer.', 'ap-paso-clave');
           h += S.paso(3, 'Since there is no period, the number cannot be written as a fraction: it is irrational.');
-          h += S.tabla(['Rule', 'Number', 'First figures'],
+          h += S.tabla(['Rule', 'Number', 'First digits'],
             Object.keys(TEXTOREGLA).map(function (k2) {
-              return [k2, K('0{,}' + cifrasRegla(k2, 18) + '\\ldots'), TEXTOREGLA[k2]];
+              return [k2, K('0.' + cifrasRegla(k2, 18) + '\\ldots'), TEXTOREGLA[k2]];
             }));
-          h += '<div class="mx-info">With this method you build as many irrationals as you want: just invent a rule that does not end up repeating itself.</div>';
+          h += '<div class="mx-info">With this method you can build as many irrational numbers as you like: just invent a rule that never ends up repeating.</div>';
           return h;
         }
 
@@ -582,38 +593,38 @@
         var texop = suma ? A.tex + ' + ' + b.tex : (A.tex === '1' ? b.tex : A.tex + ' \\cdot ' + b.tex);
         var cero = !suma && A.v === 0;
 
-        h += S.resultado(K(texop + ' \\approx ' + kf(val, 10)), cero ? 'attention: the product by 0 is rational' : 'irrational number');
+        h += S.resultado(K(texop + ' \\approx ' + kf(val, 10)), cero ? 'careful: the product by 0 is rational' : 'irrational number');
         h += S.kvs(['Rational: $' + A.tex + '$', 'Irrational: $' + b.tex + ' \\approx ' + kf(b.val, 10) + '$',
-        cero ? S.badge('racional', 'no') : S.badge('irracional', 'si')]);
+        cero ? S.badge('rational', 'no') : S.badge('irrational', 'si')]);
         if (cero) {
-          h += S.paso(1, 'Careful with the case $0 \\cdot ' + b.tex + ' = 0$: $0$ is rational. The product rule requires that the rational be <b> other than zero</b>.', 'ap-paso-avi');
+          h += S.paso(1, 'Careful with the case $0 \\cdot ' + b.tex + ' = 0$: $0$ is rational. The product rule requires the rational number to be <b>different from zero</b>.', 'ap-paso-avi');
           return h;
         }
-        h += S.paso(1, 'We assume the opposite: that $' + texop + '$ rational, say equal to a number $r \\in \\mathbb{Q}$.');
+        h += S.paso(1, 'Suppose the opposite: that $' + texop + '$ were rational, say equal to a number $r \\in \\mathbb{Q}$.');
         h += S.paso(2, suma
-          ? 'Then $' + b.tex + ' = r - ' + A.tex + '$, and the remainder of two rationals is rational.'
+          ? 'Then $' + b.tex + ' = r - ' + A.tex + '$, and the difference of two rationals is rational.'
           : 'Then $' + b.tex + ' = \\dfrac{r}{' + A.tex + '}$, and the quotient of two rationals (with nonzero denominator) is rational.');
-        h += S.paso(3, 'But $' + b.tex + '$ it is irrational: contradiction. Therefore $' + texop + '$ <b>no</b> it is rational.', 'ap-paso-clave');
-        h += S.paso(4, 'Training rules that are constantly used: yes $a \\in \\mathbb{Q}$ and $b \\in \\mathbb{I}$, then $a + b \\in \\mathbb{I}$, $a - b \\in \\mathbb{I}$, ' +
-          'and if so $a \\neq 0$, also $a \\cdot b \\in \\mathbb{I}$ and $\\dfrac{b}{a} \\in \\mathbb{I}$.');
+        h += S.paso(3, 'But $' + b.tex + '$ is irrational: a contradiction. Therefore $' + texop + '$ is <b>not</b> rational.', 'ap-paso-clave');
+        h += S.paso(4, 'Formation rules used all the time: if $a \\in \\mathbb{Q}$ and $b \\in \\mathbb{I}$, then $a + b \\in \\mathbb{I}$, $a - b \\in \\mathbb{I}$, ' +
+          'and if in addition $a \\neq 0$, also $a \\cdot b \\in \\mathbb{I}$ and $\\dfrac{b}{a} \\in \\mathbb{I}$.');
         h += S.tabla(['Operation', 'Result', 'Example'],
-          [['racional + irracionto the', S.badge('always irrational', 'si'), K('2 + \\sqrt{3}')],
-          ['rational (not null) · irrational', S.badge('always irrational', 'si'), K('3\\sqrt{5}')],
-          ['irrational + irracional', S.badge('it can be anyone', 'avi'), K('\\sqrt{2} + (-\\sqrt{2}) = 0')],
-          ['irrational · irrational', S.badge('it can be anyone', 'avi'), K('\\sqrt{2} \\cdot \\sqrt{2} = 2')],
-          ['irrational squared', S.badge('it can be anyone', 'avi'), K('(\\sqrt[4]{2})^{2} = \\sqrt{2}')]]);
-        h += '<div class="mx-info">Note the asymmetry: mixing a rational with an irrational always gives irrational, but mixing two irrationals does not guarantee anything.</div>';
+          [['rational + irrational', S.badge('always irrational', 'si'), K('2 + \\sqrt{3}')],
+          ['rational (nonzero) · irrational', S.badge('always irrational', 'si'), K('3\\sqrt{5}')],
+          ['irrational + irrational', S.badge('it can be either', 'avi'), K('\\sqrt{2} + (-\\sqrt{2}) = 0')],
+          ['irrational · irrational', S.badge('it can be either', 'avi'), K('\\sqrt{2} \\cdot \\sqrt{2} = 2')],
+          ['irrational squared', S.badge('it can be either', 'avi'), K('(\\sqrt[4]{2})^{2} = \\sqrt{2}')]]);
+        h += '<div class="mx-info">Notice the asymmetry: mixing a rational with an irrational always gives an irrational, but mixing two irrationals guarantees nothing.</div>';
         return h;
       });
   };
 
   /* ---------------- 2.2 raizDos ----------------------------------- */
   R.raizDos = function (node) {
-    S.shell(node, 'The irrationality of the root of 2',
-      'The applet reconstructs the proof by reduction to absurdity and lets you try to find a fraction that gives the exact root. ' +
-      'Input format: the <b>radicando</b> is a natural number greater than 1 and the <b>test denominator</b> is a natural. ' +
-      'Example: radicando <code>2</code> and denominator <code>70</code> give the Fraction $99/70$, almost right but not right.',
-      [{ id: 'n', label: 'Radicando', type: 'number', value: 2, min: 2, max: 999 },
+    S.shell(node, 'The irrationality of the square root of 2',
+      'The applet reconstructs the proof by contradiction and lets you try to find a fraction that gives the exact root. ' +
+      'Input format: the <b>radicand</b> is a natural number greater than 1 and the <b>test denominator</b> is a natural number. ' +
+      'Example: radicand <code>2</code> and denominator <code>70</code> give the fraction $99/70$, which almost hits it, but not quite.',
+      [{ id: 'n', label: 'Radicand', type: 'number', value: 2, min: 2, max: 999 },
       { id: 'q', label: 'Test denominator', type: 'number', value: 70, min: 1, max: 100000 },
       {
         type: 'presets', list: [
@@ -621,7 +632,7 @@
           { label: '√2 with q = 408', apply: function (c) { c.n.value = 2; c.q.value = 408; } },
           { label: '√3', apply: function (c) { c.n.value = 3; c.q.value = 71; } },
           { label: '√7', apply: function (c) { c.n.value = 7; c.q.value = 100; } },
-          { label: '√9 (this is accurate)', apply: function (c) { c.n.value = 9; c.q.value = 1; } }
+          { label: '√9 (this one is exact)', apply: function (c) { c.n.value = 9; c.q.value = 1; } }
         ]
       },
       {
@@ -630,7 +641,7 @@
         }
       }],
       function (v) {
-        var n = S.entero(v.n, 2, 999999, 'El radicando');
+        var n = S.entero(v.n, 2, 999999, 'The radicand');
         var q = S.entero(v.q, 1, 1000000, 'The test denominator');
         var perf = S.esCuadradoPerfecto(n);
         var raiz = Math.sqrt(n);
@@ -640,43 +651,43 @@
         var p = Math.round(raiz * q);
         var izq = p * p, der = n * q * q;
         h += S.resultado(K('\\sqrt{' + n + '} \\approx \\dfrac{' + p + '}{' + q + '} = ' + kf(p / q, 10)),
-          'best denominator fraction $' + q + '$');
+          'best fraction with denominator $' + q + '$');
         h += S.kvs(['$p^2 = ' + S.milTex(izq) + '$', '$' + n + 'q^2 = ' + S.milTex(der) + '$',
           'Difference: $' + S.milTex(Math.abs(izq - der)) + '$',
-        izq === der ? S.badge('Exact equality!', 'si') : S.badge('they are never the same', 'no'),
+        izq === der ? S.badge('exact equality', 'si') : S.badge('they are never equal', 'no'),
           'Error: $' + kf(Math.abs(p / q - raiz), 12) + '$']);
 
         if (perf) {
           h += S.paso(1, '$' + n + '$ is a perfect square, so $\\sqrt{' + n + '} = ' + Math.round(raiz) +
-            '$ is a whole number and can be written as a fraction. Change the radicand for one that is not perfect square (2, 3, 5, 6, 7, 8, 10...) to see the demonstration.', 'ap-paso-avi');
+            '$ is an integer and it can be written as a fraction. Change the radicand to one that is not a perfect square (2, 3, 5, 6, 7, 8, 10…) to see the proof.', 'ap-paso-avi');
           return h;
         }
 
         /* Aproximaciones racionales cada vez mejores */
         var apr = S.raizContinua(raiz, 7);
-        h += S.tabla(['Fraction', 'Value', 'Square of fraction', 'Error'],
+        h += S.tabla(['Fraction', 'Value', 'Square of the fraction', 'Error'],
           apr.map(function (a) {
             return [K('\\dfrac{' + a.p + '}{' + a.q + '}'), K(kf(a.val, 10)),
               K('\\dfrac{' + S.milTex(a.p * a.p) + '}{' + S.milTex(a.q * a.q) + '} = ' + kf(a.p * a.p / (a.q * a.q), 10)),
               K(kf(a.err, 12))];
           }));
-        h += '<div class="mx-info">The fractions get as close as you want, but none is right: the square always stays a little above or a little below $' + n + '$.</div>';
+        h += '<div class="mx-info">The fractions get as close as you like, but none hits it exactly: the square always stays a little above or a little below $' + n + '$.</div>';
 
         if (n === 2) {
-          h += S.paso(1, 'It is supposed to be the opposite of what you want to prove: that $\\sqrt{2}$ <b> yes </b> is rational. Then it can be written $\\sqrt{2} = \\dfrac{p}{q}$ with $p$ and $q$ integers, $q \\neq 0$ and the fraction <b> irreducible</b> (already simplified).');
-          h += S.paso(2, 'Raising to the square: $2 = \\dfrac{p^2}{q^2}$, that is $p^2 = 2q^2$.');
-          h += S.paso(3, 'Then $p^2$ is even. And if the square of a number is even, so is the number (the square of an odd is odd). So $p$ is par: $p = 2k$.', 'ap-paso-clave');
-          h += S.paso(4, 'Substituting: $(2k)^2 = 2q^2 \\Rightarrow 4k^2 = 2q^2 \\Rightarrow q^2 = 2k^2$. With the same reasoning, $q$ is also even.');
-          h += S.paso(5, 'Contradiction: $p$ and $q$ are the two pairs, so the fraction $\\dfrac{p}{q}$ could be simplified by $2$, and we had assumed that it was irreducible.', 'ap-paso-clave');
-          h += S.paso(6, 'The initial assumption is impossible. Therefore $\\sqrt{2}$<b></b> is not rational: it is irrational.');
+          h += S.paso(1, 'We assume the opposite of what we want to prove: that $\\sqrt{2}$ <b>is</b> rational. Then it can be written $\\sqrt{2} = \\dfrac{p}{q}$ with $p$ and $q$ integers, $q \\neq 0$ and the fraction <b>irreducible</b> (already simplified).');
+          h += S.paso(2, 'Squaring: $2 = \\dfrac{p^2}{q^2}$, that is, $p^2 = 2q^2$.');
+          h += S.paso(3, 'So $p^2$ is even. And if the square of a number is even, the number is even too (the square of an odd number is odd). So $p$ is even: $p = 2k$.', 'ap-paso-clave');
+          h += S.paso(4, 'Substituting: $(2k)^2 = 2q^2 \\Rightarrow 4k^2 = 2q^2 \\Rightarrow q^2 = 2k^2$. By the same reasoning, $q$ is also even.');
+          h += S.paso(5, 'Contradiction: $p$ and $q$ are both even, so the fraction $\\dfrac{p}{q}$ could be simplified by $2$, and we had assumed it was irreducible.', 'ap-paso-clave');
+          h += S.paso(6, 'The initial assumption is impossible. Therefore $\\sqrt{2}$ is <b>not</b> rational: it is irrational.');
         } else {
           var impares = S.factoriza(n).filter(function (x) { return x[1] % 2 === 1; });
           var t = impares[0][0], et = impares[0][1];
-          h += S.paso(1, 'It\'s supposed to $\\sqrt{' + n + '} = \\dfrac{p}{q}$ with the irreducible fraction. Elevating the square, $p^2 = ' + n + 'q^2$.');
-          h += S.paso(2, 'The radicand is factored: $' + n + ' = ' + S.factorizaTex(n) + '$. The cousin $' + t + '$ appears with odd exponent $' + et + '$.');
-          h += S.paso(3, 'In a square such as $p^2$ or $q^2$, <b>all</b> of the exponents of factorization are pairs.', 'ap-paso-clave');
-          h += S.paso(4, 'But in $' + n + 'q^2$ the exponent of $' + t + '$ is odd more even, i.e <b>odd</b>. And in $p^2$ it is even. Two factorizations of the same number cannot disagree: contradiction.');
-          h += S.paso(5, 'Therefore $\\sqrt{' + n + '}$ it\'s irrational. The same argument holds for the root of any natural that is not perfect square.');
+          h += S.paso(1, 'Suppose that $\\sqrt{' + n + '} = \\dfrac{p}{q}$ with the fraction irreducible. Squaring, $p^2 = ' + n + 'q^2$.');
+          h += S.paso(2, 'We factor the radicand: $' + n + ' = ' + S.factorizaTex(n) + '$. The prime $' + t + '$ appears with an odd exponent $' + et + '$.');
+          h += S.paso(3, 'In a square such as $p^2$ or $q^2$, <b>all</b> the exponents in the factorization are even.', 'ap-paso-clave');
+          h += S.paso(4, 'But in $' + n + 'q^2$ the exponent of $' + t + '$ is odd plus even, that is, <b>odd</b>. And in $p^2$ it is even. Two factorizations of the same number cannot disagree: contradiction.');
+          h += S.paso(5, 'Therefore $\\sqrt{' + n + '}$ is irrational. The same argument works for the root of any natural number that is not a perfect square.');
         }
 
         /* Figura: el cuadrado unidad y su diagonal llevada a la recta */
@@ -698,27 +709,27 @@
         b += S.path('M ' + (x0 + u) + ' ' + (y0 - u) + ' A ' + (u * Math.SQRT2) + ' ' + (u * Math.SQRT2) + ' 0 0 1 ' + xd + ' ' + y0,
           COL.rojo, 2, 'none', '6 5');
         b += S.circle(xd, y0, 9, COL.rojo, '#fff', 2.4);
-        b += S.txt(xd, y0 - 20, '√2 ≈ 1,4142…', { size: 19, fill: COL.rojo, weight: '700' });
-        b += S.txt(W / 2, 40, 'The diagonal of the square of side 1 measures √2', { size: 21, weight: '700', fill: COL.azulOsc });
-        h += S.svgWrap(b, W, H, 'Square side 1 and its diagonal brought to the real line',
-          'The diagonal exists, can be drawn and can be carried with the compass to the line: it is a perfectly real number. What does not exist is the fraction that measures it.');
-        h += '<div class="mx-info">This discovery was a scandal in the school of Pythagoras, who argued that everything could be measured with ratios of whole numbers. The diagonal of the simplest possible square proved no.</div>';
+        b += S.txt(xd, y0 - 20, '√2 ≈ 1.4142…', { size: 19, fill: COL.rojo, weight: '700' });
+        b += S.txt(W / 2, 40, 'The diagonal of a square of side 1 measures √2', { size: 21, weight: '700', fill: COL.azulOsc });
+        h += S.svgWrap(b, W, H, 'Square of side 1 and its diagonal transferred to the real line',
+          'The diagonal exists, it can be drawn and it can be carried to the line with a compass: it is a perfectly real number. What does not exist is a fraction that measures it.');
+        h += '<div class="mx-info">This discovery caused a scandal in the school of Pythagoras, which held that everything could be measured with ratios of whole numbers. The diagonal of the simplest possible square proved that it could not.</div>';
         return h;
       });
   };
 
   /* ---------------- 2.3 aureo ------------------------------------- */
   R.aureo = function (node) {
-    S.shell(node, 'The number of gold',
-      'Divide a segment in golden ratio and observe how the ratios of the Fibonacci sequence approach $\\varphi$. ' +
-      'Input format: The <b>length of the segment</b> is a positive number (allows comma: <code>12,5</code>) and the <b>Fibonacci terms</b> are chosen with the slider. ' +
+    S.shell(node, 'The golden number',
+      'Divide a segment in the golden ratio and see how the ratios of the Fibonacci sequence approach $\\varphi$. ' +
+      'Input format: the <b>segment length</b> is a positive number (a decimal is fine: <code>12.5</code>) and the <b>Fibonacci terms</b> are chosen with the slider. ' +
       'Example: length <code>10</code> and <code>12</code> terms.',
       [{ id: 'L', label: 'Length of segment', type: 'number', value: 10, min: 1, max: 1000, step: 0.5 },
       { id: 'k', label: 'Fibonacci Terms', type: 'range', value: 12, min: 4, max: 20 },
       {
         type: 'presets', list: [
           { label: 'segment of 1', apply: function (c) { c.L.value = 1; } },
-          { label: 'ID: 85 × 53 mm', title: 'Almost a Golden Rectangle', apply: function (c) { c.L.value = 85; c.k.value = 10; } },
+          { label: 'ID card: 85 × 53 mm', title: 'Almost a golden rectangle', apply: function (c) { c.L.value = 85; c.k.value = 10; } },
           { label: '20 terms', apply: function (c) { c.k.value = 20; } }
         ]
       }],
@@ -728,17 +739,17 @@
         var phi = (1 + Math.sqrt(5)) / 2;
         var a = L / phi, b = L - a;                  /* parte mayor y parte menor */
 
-        var h = S.resultado(K('\\varphi = \\dfrac{1+\\sqrt{5}}{2} \\approx ' + kf(phi, 12)), 'number of gold or divine proportion');
-        h += S.kvs(['Total segment: $' + kf(L, 4) + '$', 'Major part $a \\approx ' + kf(a, 6) + '$',
-          'Minor part $b \\approx ' + kf(b, 6) + '$',
+        var h = S.resultado(K('\\varphi = \\dfrac{1+\\sqrt{5}}{2} \\approx ' + kf(phi, 12)), 'golden number or divine proportion');
+        h += S.kvs(['Total segment: $' + kf(L, 4) + '$', 'Longer part $a \\approx ' + kf(a, 6) + '$',
+          'Shorter part $b \\approx ' + kf(b, 6) + '$',
           '$\\dfrac{a+b}{a} \\approx ' + kf(L / a, 10) + '$', '$\\dfrac{a}{b} \\approx ' + kf(a / b, 10) + '$']);
 
-        h += S.paso(1, 'The golden ratio consists of splitting a segment of length $a+b$ into two pieces so that <b>the total is to the larger piece what the larger piece is to the smaller one</b>:', 'ap-paso-clave');
+        h += S.paso(1, 'The golden ratio consists of splitting a segment of length $a+b$ into two pieces so that <b>the whole is to the longer piece as the longer piece is to the shorter one</b>:', 'ap-paso-clave');
         h += KD('\\dfrac{a+b}{a} = \\dfrac{a}{b} = \\varphi');
-        h += S.paso(2, 'By calling $x = \\dfrac{a}{b}$ and dividing everything by $b$ we arrive at $\\dfrac{x+1}{x} = x$, i.e. the second degree equation');
+        h += S.paso(2, 'Calling $x = \\dfrac{a}{b}$ and dividing everything by $b$ we get $\\dfrac{x+1}{x} = x$, that is, the quadratic equation');
         h += KD('x^2 - x - 1 = 0 \\quad \\Longrightarrow \\quad x = \\dfrac{1 \\pm \\sqrt{5}}{2}');
-        h += S.paso(3, 'The positive solution is $\\varphi = \\dfrac{1+\\sqrt{5}}{2}$. As it appears $\\sqrt{5}$, it is irrational, and $1$ and $2$ are rational, ' +
-          '$\\varphi$ it is irrational because of training rules.');
+        h += S.paso(3, 'The positive solution is $\\varphi = \\dfrac{1+\\sqrt{5}}{2}$. Since it contains $\\sqrt{5}$, which is irrational, and $1$ and $2$ are rational, ' +
+          '$\\varphi$ is irrational by the formation rules.');
         h += S.paso(4, 'From $\\varphi^2 = \\varphi + 1$ two very elegant identities emerge: $\\varphi^2 \\approx ' + kf(phi * phi, 8) +
           '$ and $\\dfrac{1}{\\varphi} = \\varphi - 1 \\approx ' + kf(1 / phi, 8) + '$.');
 
@@ -762,10 +773,10 @@
         bd += S.rect(xR, yR, wR, hR, 'rgba(25,118,210,.08)', COL.azul, { r: 0, sw: 2.4 });
         bd += S.rect(xR, yR, hR, hR, 'rgba(46,125,50,.10)', COL.verde, { r: 0, sw: 2.2 });
         bd += S.txt(xR + hR / 2, yR + hR / 2 + 8, 'cuadrado', { size: 18, fill: COL.verde, weight: '700' });
-        bd += S.txt(xR + hR + (wR - hR) / 2, yR + hR / 2 + 8, 'áureo', { size: 17, fill: COL.azul, weight: '700' });
-        bd += S.txt(xR + wR / 2, yR + hR + 34, 'Golden rectangle: removing one square leaves another golden rectangle', { size: 17, fill: COL.gris });
+        bd += S.txt(xR + hR + (wR - hR) / 2, yR + hR / 2 + 8, 'golden', { size: 17, fill: COL.azul, weight: '700' });
+        bd += S.txt(xR + wR / 2, yR + hR + 34, 'Golden rectangle: removing a square from it leaves another golden rectangle', { size: 17, fill: COL.gris });
         h += S.svgWrap(bd, W, H, 'Segment divided into golden ratio and golden rectangle',
-          'The golden rectangle can be disassembled into a square plus another golden rectangle, and so on endlessly: hence the golden spiral.');
+          'The golden rectangle can be split into a square plus another golden rectangle, and so on forever: hence the golden spiral.');
 
         /* Fibonacci */
         var F = [1, 1];
@@ -780,9 +791,9 @@
         }
         h += S.tabla(['Fibonacci Ratio', 'Value', 'Distance to $\\varphi$'], filas, { thPrimera: true });
         h += '<div class="mx-info">The sequence $1, 1, 2, 3, 5, 8, 13, 21, \\ldots$ is formed by adding the two previous terms together. ' +
-          'The ratios of two consecutive terms approach $\\varphi$ alternating above and below, and with ' + (k > 12 ? 'this amount of' : 'a few') +
-          ' several decimal places are already correct.</div>';
-        h += '<div class="mx-info">Curiosity: $\\varphi$ is the irrational “hardest to approximate” by fractions, because its development in continuous fraction is $1 + \\dfrac{1}{1 + \\dfrac{1}{1 + \\ldots}}$, all some.</div>';
+          'The ratios of two consecutive terms approach $\\varphi$, alternating above and below, and with ' + (k > 12 ? 'this many' : 'just a few') +
+          ' terms you already get several decimal places right.</div>';
+        h += '<div class="mx-info">Curiosity: $\\varphi$ is the irrational number that is “hardest to approximate” by fractions, because its continued fraction expansion is $1 + \\dfrac{1}{1 + \\dfrac{1}{1 + \\ldots}}$, all ones.</div>';
         return h;
       });
   };
@@ -794,10 +805,10 @@
   /* ---------------- 3.1 rectaZoom --------------------------------- */
   R.rectaZoom = function (node) {
     S.shell(node, 'Zoom in on the real line',
-      'Extend the line around a number and watch as smaller and smaller intervals of rational ends wrap it in. ' +
-      'Input format: the <b>center</b> supports integers, decimals with comma, fractions with bar and the words <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>root(3)</code>; ' +
-      '<b>Zoom </b> moves with the slider. Example: center <code>sqrt2</code> with zoom <code>3</code>.',
-      [{ id: 'c', label: 'Centre', type: 'text', value: 'sqrt2', ancho: '150px' },
+      'Magnify the line around a number and watch smaller and smaller intervals with rational endpoints close in on it. ' +
+      'Input format: the <b>center</b> accepts integers, decimals, fractions with a slash and the words <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>sqrt(3)</code>; ' +
+      'the <b>zoom</b> is moved with the slider. Example: center <code>sqrt2</code> with zoom <code>3</code>.',
+      [{ id: 'c', label: 'Center', type: 'text', value: 'sqrt2', ancho: '150px' },
       { id: 'k', label: 'Zoom level', type: 'range', value: 2, min: 0, max: 6 },
       {
         type: 'presets', list: [
@@ -812,7 +823,7 @@
         var C = S.valorSimbolico(v.c);
         var k = S.entero(v.k, 0, 6, 'The zoom level');
         var c = C.v;
-        if (Math.abs(c) > 1e6) throw Error('Choose a center with an absolute value less than one million to make sense of the figure.');
+        if (Math.abs(c) > 1e6) throw Error('Choose a center with absolute value less than one million so that the figure makes sense.');
 
         var u = Math.pow(10, -k);                    /* unidad del nivel actual */
         var izq = Math.floor(c / u) * u, der = izq + u;
@@ -826,8 +837,8 @@
           { x: izq, tex: kf(izq, k + 1), col: COL.verde, arriba: false },
           { x: der, tex: kf(der, k + 1), col: COL.verde, arriba: false }],
           titulo: 'Zoom ' + (k === 0 ? '×1' : '×10^' + k) + ' around ' + C.txt,
-          cap: 'The green stripe is the amplitude range $10^{-' + k + '}$ with rational extremes that catches the number. ' +
-            'No matter how small the zoom, there is always a smaller one: the number occupies a dot, not a bit.'
+          cap: 'The green strip is the interval of width $10^{-' + k + '}$ with rational endpoints that traps the number. ' +
+            'No matter how small the zoom, there is always a smaller one: the number occupies a point, not a small piece.'
         });
 
         /* Intervalos encajados: cada nivel añade una cifra decimal */
@@ -838,7 +849,7 @@
           filas.push({
             celdas: [K('10^{-' + j + '}'),
               K('\\left[\\,' + kf(aj, j) + ' \\; , \\; ' + kf(aj + uj, j) + '\\,\\right]'),
-              K(kf(uj, 8)), j === k ? S.badge('drawn Level', 'info') : ''],
+              K(kf(uj, 8)), j === k ? S.badge('level drawn', 'info') : ''],
             clase: j === k ? 'ap-ok-row' : ''
           });
         }
@@ -847,67 +858,67 @@
         try { d = /^[+-]?\d+(\/\d+)?$/.test(String(v.c).replace(/\s/g, '')) ? S.decimalDeFraccion(Number(String(v.c).split('/')[0]), Number(String(v.c).split('/')[1] || 1), 30) : null; }
         catch (e) { d = null; }
 
-        return S.resultado(K(C.tex + ' \\approx ' + kf(c, Math.min(12, k + 6))), 'expanded Number') +
-          S.kvs(['Width of window: $' + kf(hi - lo, 8) + '$',
-            'And it will catch you: $' + kf(izq, k + 1) + ',\\, ' + kf(der, k + 1) + ']$',
-            'Amplitude: $10^{-' + k + '} = ' + kf(u, 8) + '$',
-          d ? 'Decimal expression: $' + S.decimalTex(d) + '$' : 'Non-periodic infinite decimal figures']) +
+        return S.resultado(K(C.tex + ' \\approx ' + kf(c, Math.min(12, k + 6))), 'magnified number') +
+          S.kvs(['Window width: $' + kf(hi - lo, 8) + '$',
+            'Interval that traps it: $[' + kf(izq, k + 1) + ',\\, ' + kf(der, k + 1) + ']$',
+            'Width: $10^{-' + k + '} = ' + kf(u, 8) + '$',
+          d ? 'Decimal expression: $' + S.decimalTex(d) + '$' : 'Infinitely many non-periodic decimal digits']) +
           fig +
-          S.tabla(['Amplitude', 'Range of rational extremes', 'Length', ''], filas) +
-          S.paso(1, 'Each decimal place that is added divides the previous interval into $10$ parts and chooses one: the intervals are <b> fitted </b>, each within the previous one.', 'ap-paso-clave') +
-          S.paso(2, 'The lengths $1, 0{,}1, 0{,}01, 0{,}001, \\ldots$ tend to $0$, so there is only one point left within all of them. That point is the number.') +
-          S.paso(3, 'The <b>completeness</b> of $\\mathbb{R}$ says exactly this: every sequence of nested intervals whose amplitude tends to zero determines a single real number. ' +
-            'In $\\mathbb{Q}$ this fails: the intervals $[1{,}4;\\,1{,}5]$, $[1{,}41;\\,1{,}42]$, ... do not enclose any common rational, because the point they seek is $\\sqrt{2}$.') +
-          '<div class="mx-info">That is why it is said that $\\mathbb{Q}$ has “holes” and that $\\mathbb{R}$ does not: the real ones fill the line completely, without leaving a hole.</div>';
+          S.tabla(['Width', 'Interval with rational endpoints', 'Length', ''], filas) +
+          S.paso(1, 'Each decimal digit added divides the previous interval into $10$ parts and picks one: the intervals are <b>nested</b>, each inside the previous one.', 'ap-paso-clave') +
+          S.paso(2, 'The lengths $1, 0.1, 0.01, 0.001, \\ldots$ tend to $0$, so only one point remains inside all of them. That point is the number.') +
+          S.paso(3, 'The <b>completeness</b> of $\\mathbb{R}$ says exactly this: every sequence of nested closed intervals whose width tends to zero determines a unique real number. ' +
+            'In $\\mathbb{Q}$ this fails: the intervals $[1.4;\\,1.5]$, $[1.41;\\,1.42]$, … do not contain any common rational number, because the point they are after is $\\sqrt{2}$.') +
+          '<div class="mx-info">That is why we say that $\\mathbb{Q}$ has “holes” and $\\mathbb{R}$ does not: the real numbers fill the line completely, leaving no gaps.</div>';
       });
   };
 
   /* ---------------- 3.2 valorAbsoluto ----------------------------- */
   R.valorAbsoluto = function (node) {
     S.shell(node, 'Absolute value and distance',
-      'Calculate absolute values, the distance between two numbers and solve an inequality with absolute value. ' +
-      'Input format: both numbers support integers, decimals with commas and fractions with bars (<code>-2,3</code>, <code>-1/5</code>); the <b>radio</b> it\'s positive. ' +
-      'Example: <code>-9</code> and <code>5</code> are at a distance $14$.',
+      'Calculate absolute values and the distance between two numbers, and solve an inequality with absolute value. ' +
+      'Input format: both numbers accept integers, decimals and fractions with a slash (<code>-2.3</code>, <code>-1/5</code>); the <b>radius</b> is positive. ' +
+      'Example: <code>-9</code> and <code>5</code> are $14$ apart.',
       [{ id: 'x', label: 'First number x', type: 'text', value: '-9', ancho: '120px' },
-      { id: 'y', label: 'Second number and', type: 'text', value: '5', ancho: '120px' },
-      { id: 'r', label: 'Radio R', type: 'number', value: 4, min: 0.1, max: 100, step: 0.5 },
+      { id: 'y', label: 'Second number y', type: 'text', value: '5', ancho: '120px' },
+      { id: 'r', label: 'Radius r', type: 'number', value: 4, min: 0.1, max: 100, step: 0.5 },
       {
         id: 'sen', label: 'Inequality', type: 'select', value: 'menor', options: [
           { value: 'menor', label: '|t − x| < r' }, { value: 'mayor', label: '|t − x| > r' }]
       },
       {
         type: 'presets', list: [
-          { label: '3 y 8', apply: function (c) { c.x.value = '3'; c.y.value = '8'; } },
-          { label: '−2,3 y −4,5', apply: function (c) { c.x.value = '-2,3'; c.y.value = '-4,5'; } },
-          { label: '−1/5 y 9/5', apply: function (c) { c.x.value = '-1/5'; c.y.value = '9/5'; } },
-          { label: 'sótano −9 and 5th floor', apply: function (c) { c.x.value = '-9'; c.y.value = '5'; } }
+          { label: '3 and 8', apply: function (c) { c.x.value = '3'; c.y.value = '8'; } },
+          { label: '−2.3 and −4.5', apply: function (c) { c.x.value = '-2.3'; c.y.value = '-4.5'; } },
+          { label: '−1/5 and 9/5', apply: function (c) { c.x.value = '-1/5'; c.y.value = '9/5'; } },
+          { label: 'basement −9 and floor 5', apply: function (c) { c.x.value = '-9'; c.y.value = '5'; } }
         ]
       }],
       function (v) {
         var X = S.valorSimbolico(v.x), Y = S.valorSimbolico(v.y);
-        var r = S.real(v.r, 0.01, 1000, 'The Radio');
+        var r = S.real(v.r, 0.01, 1000, 'The radius');
         var x = X.v, y = Y.v;
         var dist = Math.abs(x - y);
 
-        var h = S.resultado(K('\\mathrm{d}(x,y) = |x - y| = ' + kf(dist, 6)), 'distance Between $' + X.tex + '$ y $' + Y.tex + '$');
+        var h = S.resultado(K('\\mathrm{d}(x,y) = |x - y| = ' + kf(dist, 6)), 'distance Between $' + X.tex + '$ and $' + Y.tex + '$');
         h += S.kvs(['$|x| = |' + X.tex + '| = ' + kf(Math.abs(x), 6) + '$',
           '$|y| = |' + Y.tex + '| = ' + kf(Math.abs(y), 6) + '$',
           '$|x + y| = ' + kf(Math.abs(x + y), 6) + '$',
           '$|x| + |y| = ' + kf(Math.abs(x) + Math.abs(y), 6) + '$',
-        Math.abs(x + y) <= Math.abs(x) + Math.abs(y) ? S.badge('triangle inequality correct', 'si') : S.badge('imposible', 'no')]);
+        Math.abs(x + y) <= Math.abs(x) + Math.abs(y) ? S.badge('triangle inequality holds', 'si') : S.badge('impossible', 'no')]);
 
         var lo = Math.min(x, y, x - r) - 1, hi = Math.max(x, y, x + r) + 1;
         h += S.rectaReal({
           min: lo, max: hi, W: 1050, H: 300, paso: (hi - lo) / 10, dec: 2,
           tramos: [{ a: Math.min(x, y), b: Math.max(x, y), col: 'rgba(198,40,40,.18)', alto: 24 }],
           puntos: [{ x: x, tex: 'x = ' + X.tex, col: COL.azulOsc }, { x: y, tex: 'y = ' + Y.tex, col: COL.verde }],
-          titulo: 'Distance is the length of the line piece between the two points',
+          titulo: 'The distance is the length of the segment between the two points',
           cap: 'The distance does not depend on the order: $|x-y| = |y-x|$. That\'s why it always comes out positive or zero.'
         });
 
-        h += S.paso(1, 'It is defined by pieces: $|a| = a$ if $a \\ge 0$ and $|a| = -a$ if $a < 0$. The absolute value <b> is never</b> negative.', 'ap-paso-clave');
+        h += S.paso(1, 'Piecewise definition: $|a| = a$ if $a \\ge 0$ and $|a| = -a$ if $a < 0$. The absolute value is <b>never</b> negative.', 'ap-paso-clave');
         h += S.paso(2, 'Here: $|' + X.tex + ' - (' + Y.tex + ')| = |' + kf(x - y, 6) + '| = ' + kf(dist, 6) + '$.');
-        h += S.paso(3, 'Interpretation: if $x = -9$ is the basement 9 and $y = 5$ the floor 5, the distance $14$ is the floors that the elevator goes up, not the difference of labels.');
+        h += S.paso(3, 'Interpretation: if $x$ and $y$ are two floors of a building (negative ones are basements), from floor $' + X.tex + '$ to floor $' + Y.tex + '$ the lift travels $' + kf(dist, 6) + '$ floors: the distance, not the signed difference of the labels.');
 
         /* Desigualdad con valor absoluto */
         var menor = v.sen === 'menor';
@@ -915,8 +926,8 @@
           ? '(' + kf(x - r, 4) + ',\\, ' + kf(x + r, 4) + ')'
           : '(-\\infty,\\, ' + kf(x - r, 4) + ') \\cup (' + kf(x + r, 4) + ',\\, +\\infty)';
         h += S.paso(4, menor
-          ? 'Inequality $|t - x| < r$ says “numbers that are $x$ at a distance less than $r$”. It is divided into $-r < t - x < r$ and, adding $x$, into $x - r < t < x + r$.'
-          : 'Inequality $|t - x| > r$ says “numbers that are $x$ at a distance greater than $r$”. It is split into two cases: $t - x > r$ or $t - x < -r$.', 'ap-paso-clave');
+          ? 'The inequality $|t - x| < r$ says “the numbers whose distance to $x$ is less than $r$”. It unfolds into $-r < t - x < r$ and, adding $x$, into $x - r < t < x + r$.'
+          : 'The inequality $|t - x| > r$ says “the numbers whose distance to $x$ is greater than $r$”. It splits into two cases: $t - x > r$ or $t - x < -r$.', 'ap-paso-clave');
         h += S.resultado(K(sol), 'solution of $|t - (' + kf(x, 4) + ')| ' + (menor ? '<' : '>') + ' ' + kf(r, 4) + '$');
 
         var yl = Math.max(r * 2, 4);
@@ -927,11 +938,11 @@
           { f: function () { return r; }, col: COL.verde, dash: '7 5', label: 'y = r', lx: 700, ly: 140 }],
           puntos: [{ x: x - r, y: r, tex: 'x-r', col: COL.rojo }, { x: x + r, y: r, tex: 'x+r', col: COL.rojo },
           { x: x, y: 0, tex: 'x', col: COL.azulOsc }],
-          cap: 'The graph of $y = |t-x|$ is a "V" with the vertex at $x$. The points where the V lies below the line $y = r$ are the solution of $|t-x| < r$; those above, that of $|t-x| > r$.'
+          cap: 'The graph of $y = |t-x|$ is a “V” with its vertex at $x$. The points where the V lies below the line $y = r$ are the solution of $|t-x| < r$; the ones above are the solution of $|t-x| > r$.'
         });
 
-        h += '<div class="mx-info">Properties to be memorized: $|a| \\ge 0$; $|a| = |-a|$; $|a| = 0 \\Leftrightarrow a = 0$; ' +
-          '$|a \\cdot b| = |a| \\cdot |b|$; $|a + b| \\le |a| + |b|$ (desigualdad triangular).</div>';
+        h += '<div class="mx-info">Properties worth memorizing: $|a| \\ge 0$; $|a| = |-a|$; $|a| = 0 \\Leftrightarrow a = 0$; ' +
+          '$|a \\cdot b| = |a| \\cdot |b|$; $|a + b| \\le |a| + |b|$ (triangle inequality).</div>';
         return h;
       });
   };
@@ -952,15 +963,15 @@
   }
 
   R.raicesPitagoras = function (node) {
-    S.shell(node, 'Represent roots and fractions on the line',
-      'Two constructions with ruler y compass: Pythagoras\' theorem for roots and Thales\' theorem for fractions. ' +
-      'Input format: for the root, the <b>radicando</b> is a natural (<code>12</code>); for the fraction, <b>numerator</b> and <b>denominator</b> integers (<code>7</code> and <code>5</code>).',
+    S.shell(node, 'Representing roots and fractions on the line',
+      'Two compass-and-straightedge constructions: the Pythagorean theorem for roots and Thales\' theorem for fractions. ' +
+      'Input format: for the root, the <b>radicand</b> is a natural number (<code>12</code>); for the fraction, the <b>numerator</b> and <b>denominator</b> are integers (<code>7</code> and <code>5</code>).',
       [{
         id: 'modo', label: 'Construction', type: 'select', value: 'pitagoras', options: [
           { value: 'pitagoras', label: 'root with Pythagoras' }, { value: 'tales', label: 'fraction with Thales' }]
       },
-      { id: 'n', label: 'Radicando', type: 'number', value: 12, min: 2, max: 200 },
-      { id: 'p', label: 'Numberer', type: 'number', value: 7, min: -60, max: 60 },
+      { id: 'n', label: 'Radicand', type: 'number', value: 12, min: 2, max: 200 },
+      { id: 'p', label: 'Numerator', type: 'number', value: 7, min: -60, max: 60 },
       { id: 'q', label: 'Denominator', type: 'number', value: 5, min: 1, max: 24 },
       {
         type: 'presets', list: [
@@ -986,7 +997,7 @@
           /* Figura de Tales */
           var W = 1040, H = 480, x0 = 110, u = 220, yEje = 380;
           var b = '';
-          b += S.txt(W / 2, 42, 'Theorem of Thales: Divide the unit into ' + trozos + ' equal parts', { size: 21, weight: '700', fill: COL.azulOsc });
+          b += S.txt(W / 2, 42, 'Thales\' theorem: divide the unit into ' + trozos + ' equal parts', { size: 21, weight: '700', fill: COL.azulOsc });
           var base = x0;                              /* pantalla del entero m */
           b += S.line(base - 70, yEje, W - 40, yEje, COL.eje, 2.6);
           b += S.poly([[W - 40, yEje], [W - 58, yEje - 8], [W - 58, yEje + 8]], COL.eje, COL.eje);
@@ -1014,22 +1025,22 @@
             '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:20px;color:' + COL.rojo + '">' +
             '<span data-tex="' + S.esc(f.tex(true)) + '"></span></div></foreignObject>';
           var figT = S.svgWrap(b, W, H, 'Construction of a fraction with Thales\' theorem',
-            'An auxiliary ray is drawn from the whole point, marked on it $' + trozos + '$ equal segments, the last mark is joined with the next point on the axis and they are drawn parallel: the unit is divided into $' + trozos + '$ equal parts.');
+            'An auxiliary ray is drawn from the integer point, and on it we mark $' + trozos + '$ equal segments, the last mark is joined to the next point of the axis and parallel lines are drawn: the unit is divided into $' + trozos + '$ equal parts.');
 
           return S.resultado(K(f.tex() + ' = ' + kf(val, 6)), 'fraction represented') +
-            S.kvs(['Canonical Representative: $' + f.tex(true) + '$',
-              'Whole part: <b>' + m + '</b>', 'Pieces of the unit: <b>' + trozos + '</b>',
-              'Taken <b>' + kSel + '</b> of those pieces']) +
+            S.kvs(['Canonical representative: $' + f.tex(true) + '$',
+              'Integer part: <b>' + m + '</b>', 'Pieces of the unit: <b>' + trozos + '</b>',
+              'We take <b>' + kSel + '</b> of those pieces']) +
             figT +
-            S.paso(1, 'The whole part is located: the number is between $' + m + '$ y $' + (m + 1) + '$.', 'ap-paso-clave') +
-            S.paso(2, 'From the point $' + m + '$ a ray line is drawn any (no matter the angle) and on it they are carried with the compass $' + trozos + '$ equal segments.') +
-            S.paso(3, 'Join the last mark with the dot $' + (m + 1) + '$ of the axis and are drawn parallel to that line by the other marks.') +
-            S.paso(4, 'By Thales\' theorem, these parallels cut the unit into $' + trozos + '$ equal parts. Counting $' + kSel + '$ from them is obtained $' + f.tex(true) + '$.') +
-            '<div class="mx-info">This construction demonstrates that<b> any</b> fraction can be represented with ruler y compass, with exact precision and without using the decimal expression.</div>';
+            S.paso(1, 'We locate the integer part: the number is between $' + m + '$ and $' + (m + 1) + '$.', 'ap-paso-clave') +
+            S.paso(2, 'From the point $' + m + '$ we draw any ray (the angle does not matter) and on it we mark off with the compass $' + trozos + '$ equal segments.') +
+            S.paso(3, 'We join the last mark to the point $' + (m + 1) + '$ of the axis and draw lines parallel to it through the other marks.') +
+            S.paso(4, 'By Thales\' theorem, these parallels cut the unit into $' + trozos + '$ equal parts. Counting $' + kSel + '$ of them we get $' + f.tex(true) + '$.') +
+            '<div class="mx-info">This construction shows that <b>every</b> fraction can be represented with ruler and compass, exactly and without using its decimal expansion.</div>';
         }
 
         /* --- modo Pitágoras --- */
-        var n = S.entero(v.n, 2, 400, 'El radicando');
+        var n = S.entero(v.n, 2, 400, 'The radicand');
         var L = sumaCuadrados(n);
         var raiz = Math.sqrt(n);
         var perf = S.esCuadradoPerfecto(n);
@@ -1086,25 +1097,25 @@
         g += S.txt(PX(raiz), PY(0) - 22, '√' + n + ' ≈ ' + nc(raiz, 4), { size: 19, fill: COL.rojo, weight: '700' });
 
         var pasosTex = L.map(function (a) { return a + '^2'; }).join(' + ');
-        var h2 = S.resultado(K('\\sqrt{' + n + '} \\approx ' + kf(raiz, 8)), perf ? 'exact root' : 'irrational root, but constructible with ruler y compass');
+        var h2 = S.resultado(K('\\sqrt{' + n + '} \\approx ' + kf(raiz, 8)), perf ? 'exact root' : 'irrational root, but constructible with ruler and compass');
         h2 += S.kvs(['Decomposition: $' + n + ' = ' + pasosTex + '$',
           'Triangles needed: <b>' + Math.max(1, L.length - 1) + '</b>',
-        perf ? S.badge('whole number', 'no') : S.badge('irracional', 'si')]);
-        h2 += S.svgWrap(g, Wp, Hp, 'A chain of right triangles that builds the root of ' + n,
-          'Each triangle uses the hypotenuse of the previous one as its base; the final arc carries the last hypotenuse to the real line.');
-        h2 += S.paso(1, 'The radicand is decomposed into sum of squares: $' + n + ' = ' + pasosTex + '$.', 'ap-paso-clave');
-        h2 += S.paso(2, 'With the first two squares a right triangle of cathetes is built $' + L[0] + '$ y $' + (L[1] || 0) +
-          '$ leaning on the line. By the Pythagorean theorem its hypotenuse measures $\\sqrt{' + (L[0] * L[0] + (L[1] ? L[1] * L[1] : 0)) + '}$.');
-        if (L.length > 2) h2 += S.paso(3, 'Each remaining square is used as a footplate for a new triangle raised over the previous hypotenuse. In the end the hypotenuse measures exactly $\\sqrt{' + n + '}$.');
-        h2 += S.paso(L.length > 2 ? 4 : 3, 'With the compass centered on the origin y radius that hypotenuse takes the measurement line: the cutoff point is $\\sqrt{' + n + '}$, located exactly, not approximately.');
-        h2 += S.tabla(['Triangle', 'Catets', 'Hypotenuse'],
+        perf ? S.badge('integer', 'no') : S.badge('irrational', 'si')]);
+        h2 += S.svgWrap(g, Wp, Hp, 'Chain of right triangles that builds the square root of ' + n,
+          'Each triangle uses the previous hypotenuse as its base; the final arc carries the last hypotenuse to the real line.');
+        h2 += S.paso(1, 'The radicand is split into a sum of squares: $' + n + ' = ' + pasosTex + '$.', 'ap-paso-clave');
+        h2 += S.paso(2, 'With the first two squares we build a right triangle with legs $' + L[0] + '$ and $' + (L[1] || 0) +
+          '$ resting on the line. By the Pythagorean theorem its hypotenuse measures $\\sqrt{' + (L[0] * L[0] + (L[1] ? L[1] * L[1] : 0)) + '}$.');
+        if (L.length > 2) h2 += S.paso(3, 'Each remaining square is used as a leg of a new triangle raised on the previous hypotenuse. At the end the hypotenuse measures exactly $\\sqrt{' + n + '}$.');
+        h2 += S.paso(L.length > 2 ? 4 : 3, 'With the compass centered at the origin and that hypotenuse as radius, we transfer the length to the line: the intersection point is $\\sqrt{' + n + '}$, located exactly, not approximately.');
+        h2 += S.tabla(['Triangle', 'Legs', 'Hypotenuse'],
           tri.map(function (t, i3) {
             var hipAnt = i3 === 0 ? L[0] : tri[i3 - 1].hip;
             return [String(i3 + 1),
               K((i3 === 0 ? String(L[0]) : '\\sqrt{' + Math.round(hipAnt * hipAnt) + '}') + ' \\text{ and } ' + t.cat),
               K('\\sqrt{' + Math.round(t.hip * t.hip) + '} \\approx ' + kf(t.hip, 6))];
           }));
-        h2 += '<div class="mx-info">Important conclusion: irrationals are not “approximate numbers.” $\\sqrt{' + n + '}$ has an exact place on the line, and that place can be found with ruler y compass.</div>';
+        h2 += '<div class="mx-info">Important conclusion: irrational numbers are not “approximate numbers”. $\\sqrt{' + n + '}$ has an exact place on the line, and that place can be found with ruler and compass.</div>';
         return h2;
       });
   };
@@ -1118,8 +1129,8 @@
   /* Lee un extremo de intervalo: número, fracción, constante o infinito */
   function extremo(t, nombre) {
     var s = String(t).trim().toLowerCase().replace(/\s/g, '').replace(/−/g, '-');
-    if (/^[+]?(inf|infinito|∞)$/.test(s)) return INF;
-    if (/^-(inf|infinito|∞)$/.test(s)) return -INF;
+    if (/^[+]?(inf|infinito|infinit|infinity|oo|∞)$/.test(s)) return INF;
+    if (/^-(inf|infinito|infinit|infinity|oo|∞)$/.test(s)) return -INF;
     return S.valorSimbolico(s).v;
   }
 
@@ -1128,15 +1139,16 @@
      si el extremo está incluido.                                     */
   function intervaloTxt(s, nombre) {
     var t = String(s).trim().replace(/\s/g, '').replace(/−/g, '-');
-    var m = t.match(/^([\[\(\]])(.+)[;,](.+)([\]\)\[])$/);
-    if (!m) throw Error((nombre || 'The Interval') + ' is written with brackets or parentheses, the two ends and a comma: ' +
-      '[-2,3) · (0,5] · [1;7] · (-inf,4). If you use decimals, write them with a period or separate them with a semicolon: (1.5,2.5) or (1.5;2.5).');
-    var a = extremo(m[2]), b = extremo(m[3]);
-    var ai = m[1] === '[', bi = m[4] === ']';
-    if (!Number.isFinite(a) && ai) throw Error('Infinity is never included: write $(-\\infty$ with parentheses, not brackets.');
-    if (!Number.isFinite(b) && bi) throw Error('Infinity is never included: write $+\\infty)$ with parentheses, not brackets.');
-    if (a > b) throw Error((nombre || 'The Interval') + ' the left end is larger than the right. Write the minor first: [-2,3], not [3,2].');
-    if (a === b && !(ai && bi)) throw Error('If the two ends are equal, the interval can only be $[a,a] = \\{a\\}$; written in parentheses is the empty set.');
+    var m = t.match(/^([\[\(\]])(.+)([\]\)\[])$/);
+    var par = m ? m[2].split(m[2].indexOf(';') >= 0 ? ';' : ',') : [];
+    if (par.length !== 2 || !par[0] || !par[1]) throw Error((nombre || 'The Interval') + ' is written with brackets or parentheses, the two ends and a comma: ' +
+      '[-2,3) · (0,5] · [1;7] · (-inf,4]. If you use decimals, write them with a point or separate them with a semicolon: (1.5,2.5) or (1.5;2.5).');
+    var a = extremo(par[0]), b = extremo(par[1]);
+    var ai = m[1] === '[', bi = m[3] === ']';
+    if (!Number.isFinite(a) && ai) throw Error('Infinity is never included: write $(-\\infty$ with a parenthesis, not a bracket.');
+    if (!Number.isFinite(b) && bi) throw Error('Infinity is never included: write $+\\infty)$ with a parenthesis, not a bracket.');
+    if (a > b) throw Error((nombre || 'The Interval') + ' has a left endpoint greater than the right one. Write the smaller one first: [-2,3), not [3,-2).');
+    if (a === b && !(ai && bi)) throw Error('If both endpoints are equal, the interval can only be $[a,a] = \\{a\\}$; written with parentheses it is the empty set.');
     return { a: a, b: b, ai: ai, bi: bi };
   }
 
@@ -1186,23 +1198,23 @@
 
   /* ---------------- 4.1 intervalos -------------------------------- */
   R.intervalos = function (node) {
-    S.shell(node, 'Intervals and ray lines',
-      'Choose the type of interval, its ends and a test point: the applet writes the three notations and draws the set on the line. ' +
-      'Input format: the <b>ends</b> and the <b>testpoint</b> are numbers (allow decimal comma, for example <code>2,5</code>). ' +
-      'Example: type "semi-open from the left" with ends <code>-1</code> and <code>4</code> gives $(-1, 4]$.',
+    S.shell(node, 'Intervals and rays',
+      'Choose the type of interval, its endpoints and a test point: the applet writes the three notations and draws the set on the line. ' +
+      'Input format: the <b>endpoints</b> and the <b>test point</b> are numbers (decimals are fine, for example <code>2.5</code>). ' +
+      'Example: type “half-open on the left” with endpoints <code>-1</code> and <code>4</code> gives $(-1, 4]$.',
       [{
         id: 'tipo', label: 'Type', type: 'select', value: 'semiIzq', options: [
           { value: 'abierto', label: 'open (a, b)' },
           { value: 'cerrado', label: 'closed [a, b]' },
-          { value: 'semiIzq', label: 'semi-open on the left (a, b)' },
-          { value: 'semiDer', label: 'semi-open on the right [a, b]' },
+          { value: 'semiIzq', label: 'half-open on the left (a, b]' },
+          { value: 'semiDer', label: 'half-open on the right [a, b)' },
           { value: 'menor', label: 'ray (−∞, b)' },
           { value: 'menorIg', label: 'ray (−∞, b]' },
           { value: 'mayor', label: 'ray (a, +∞)' },
           { value: 'mayorIg', label: 'ray [a, +∞)' }]
       },
-      { id: 'a', label: 'End to End', type: 'number', value: -1, min: -100, max: 100, step: 0.5 },
-      { id: 'b', label: 'End b', type: 'number', value: 4, min: -100, max: 100, step: 0.5 },
+      { id: 'a', label: 'Endpoint a', type: 'number', value: -1, min: -100, max: 100, step: 0.5 },
+      { id: 'b', label: 'Endpoint b', type: 'number', value: 4, min: -100, max: 100, step: 0.5 },
       { id: 'x', label: 'Test point', type: 'number', value: 4, min: -100, max: 100, step: 0.5 },
       {
         type: 'presets', list: [
@@ -1210,21 +1222,21 @@
           { label: '(−3, 5)', apply: function (c) { c.tipo.value = 'abierto'; c.a.value = -3; c.b.value = 5; c.x.value = 0; } },
           { label: '(2, 8]', apply: function (c) { c.tipo.value = 'semiIzq'; c.a.value = 2; c.b.value = 8; c.x.value = 8; } },
           { label: '(−∞, 6)', apply: function (c) { c.tipo.value = 'menor'; c.a.value = 0; c.b.value = 6; c.x.value = 6; } },
-          { label: 'edad ≤ 18', apply: function (c) { c.tipo.value = 'menorIg'; c.a.value = 0; c.b.value = 18; c.x.value = 18; } },
-          { label: 'porcentaje > 26 %', apply: function (c) { c.tipo.value = 'mayor'; c.a.value = 26; c.b.value = 100; c.x.value = 26; } }
+          { label: 'age ≤ 18', apply: function (c) { c.tipo.value = 'menorIg'; c.a.value = 0; c.b.value = 18; c.x.value = 18; } },
+          { label: 'percentage > 26 %', apply: function (c) { c.tipo.value = 'mayor'; c.a.value = 26; c.b.value = 100; c.x.value = 26; } }
         ]
       }],
       function (v) {
-        var a = S.real(v.a, -1000, 1000, 'The extreme a');
-        var b = S.real(v.b, -1000, 1000, 'The end b');
-        var x = S.real(v.x, -1000, 1000, 'The Test Point');
+        var a = S.real(v.a, -1000, 1000, 'Endpoint a');
+        var b = S.real(v.b, -1000, 1000, 'Endpoint b');
+        var x = S.real(v.x, -1000, 1000, 'The test point');
         var t = v.tipo, I;
         if (t === 'menor') I = { a: -INF, b: b, ai: false, bi: false };
         else if (t === 'menorIg') I = { a: -INF, b: b, ai: false, bi: true };
         else if (t === 'mayor') I = { a: a, b: INF, ai: false, bi: false };
         else if (t === 'mayorIg') I = { a: a, b: INF, ai: true, bi: false };
         else {
-          if (a >= b) throw Error('For a limited interval it is necessary that the end a be less than b. Try a = -1 and b = 4.');
+          if (a >= b) throw Error('For a bounded interval, endpoint a must be less than b. Try a = -1 and b = 4.');
           I = { a: a, b: b, ai: (t === 'cerrado' || t === 'semiDer'), bi: (t === 'cerrado' || t === 'semiIzq') };
         }
 
@@ -1234,56 +1246,56 @@
         var acotado = Number.isFinite(I.a) && Number.isFinite(I.b);
 
         var h = S.resultado(K(intTex(I)), 'interval notation');
-        h += S.kvs(['Overall notation: $' + conjTex(I) + '$',
-          'End left: ' + (Number.isFinite(I.a) ? (I.ai ? 'included' : 'excluded') : 'there is no'),
-          'Right end: ' + (Number.isFinite(I.b) ? (I.bi ? 'included' : 'excluded') : 'there is no'),
-          acotado ? 'Amplitude: $' + kf(I.b - I.a, 6) + '$' : 'Amplitude: infinite']);
+        h += S.kvs(['Set notation: $' + conjTex(I) + '$',
+          'Left endpoint: ' + (Number.isFinite(I.a) ? (I.ai ? 'included' : 'excluded') : 'none'),
+          'Right endpoint: ' + (Number.isFinite(I.b) ? (I.bi ? 'included' : 'excluded') : 'none'),
+          acotado ? 'Width: $' + kf(I.b - I.a, 6) + '$' : 'Width: infinite']);
 
         d.puntos.push({ x: x, tex: 'x = ' + kf(x, 4), col: dentro ? COL.verde : COL.rojo });
         h += S.rectaReal({
           min: ven.lo, max: ven.hi, W: 1050, H: 320, paso: (ven.hi - ven.lo) / 10, dec: 1,
           tramos: d.tramos, puntos: d.puntos,
-          titulo: 'Interval ' + (t === 'abierto' ? 'abierto' : t === 'cerrado' ? 'cerrado' : t.indexOf('semi') === 0 ? 'semiabierto' : 'semirrecta'),
-          cap: 'The point <b>fill</b> indicates end included and the point <b>hollow</b> excluded. ' +
-            'The rays are drawn with the arrow: infinity is not a number, so it is never included.'
+          titulo: (t === 'abierto' ? 'Open interval' : t === 'cerrado' ? 'Closed interval' : t.indexOf('semi') === 0 ? 'Half-open interval' : 'Ray'),
+          cap: 'A <b>filled</b> dot means the endpoint is included and a <b>hollow</b> dot means it is excluded. ' +
+            'Rays are drawn with an arrow: infinity is not a number, so it is never included.'
         });
 
-        h += S.resultado(S.badge(dentro ? 'yes it belongs' : 'does not belong', dentro ? 'si' : 'no'),
-          'is it $x = ' + kf(x, 4) + '$ in $' + intTex(I) + '$?');
-        h += S.paso(1, 'To check membership is to check inequalities: ' +
-          (Number.isFinite(I.a) ? '$' + kf(x, 4) + ' ' + (I.ai ? '\\ge' : '>') + ' ' + kf(I.a, 4) + '$ is ' + (Number.isFinite(I.a) ? ((I.ai ? x >= I.a : x > I.a) ? '<b>cierto</b>' : '<b>falso</b>') : '') + '. ' : '') +
-          (Number.isFinite(I.b) ? '$' + kf(x, 4) + ' ' + (I.bi ? '\\le' : '<') + ' ' + kf(I.b, 4) + '$ is ' + ((I.bi ? x <= I.b : x < I.b) ? '<b>cierto</b>' : '<b>falso</b>') + '.' : ''), 'ap-paso-clave');
+        h += S.resultado(S.badge(dentro ? 'it belongs' : 'does not belong', dentro ? 'si' : 'no'),
+          'is $x = ' + kf(x, 4) + '$ in $' + intTex(I) + '$?');
+        h += S.paso(1, 'Checking membership means checking the inequalities: ' +
+          (Number.isFinite(I.a) ? '$' + kf(x, 4) + ' ' + (I.ai ? '\\ge' : '>') + ' ' + kf(I.a, 4) + '$ is ' + (Number.isFinite(I.a) ? ((I.ai ? x >= I.a : x > I.a) ? '<b>true</b>' : '<b>false</b>') : '') + '. ' : '') +
+          (Number.isFinite(I.b) ? '$' + kf(x, 4) + ' ' + (I.bi ? '\\le' : '<') + ' ' + kf(I.b, 4) + '$ is ' + ((I.bi ? x <= I.b : x < I.b) ? '<b>true</b>' : '<b>false</b>') + '.' : ''), 'ap-paso-clave');
         if (acotado) {
           var c0 = (I.a + I.b) / 2, r0 = (I.b - I.a) / 2;
           h += S.paso(2, 'Midpoint: $\\dfrac{' + kf(I.a, 4) + ' + ' + kf(I.b, 4) + '}{2} = ' + kf(c0, 6) +
-            '$; semiamplitud: $\\dfrac{' + kf(I.b, 4) + ' - ' + kf(I.a, 4) + '}{2} = ' + kf(r0, 6) + '$.');
+            '$; half-width: $\\dfrac{' + kf(I.b, 4) + ' - ' + kf(I.a, 4) + '}{2} = ' + kf(r0, 6) + '$.');
           h += S.paso(3, (I.ai || I.bi)
-            ? 'Only open intervals <b></b> can be written as an environment. This is not, because some extreme is included.'
-            : 'As it is open, it can be written as environment: $' + intTex(I) + ' = E(' + kf(c0, 6) + ',\\, ' + kf(r0, 6) + ')$, ' +
+            ? 'Only <b>open</b> intervals can be written as a neighborhood. This one is not open, because one of its endpoints is included.'
+            : 'Since it is open, it can be written as a neighborhood: $' + intTex(I) + ' = E(' + kf(c0, 6) + ',\\, ' + kf(r0, 6) + ')$, ' +
             'and also with absolute value: $|x - ' + kf(c0, 6) + '| < ' + kf(r0, 6) + '$.');
         } else {
-          h += S.paso(2, 'A ray is not bounded on one side, so it has no midpoint or finite amplitude. Inequalities are written $' + conjTex(I) + '$.');
+          h += S.paso(2, 'A ray is not bounded on one side, so it has no midpoint and no finite width. With inequalities it is written $' + conjTex(I) + '$.');
         }
-        h += '<div class="mx-info">The entire line is written $\\mathbb{R} = (-\\infty, +\\infty)$, and decomposes into $\\mathbb{R} = (-\\infty, 0) \\cup \\{0\\} \\cup (0, +\\infty)$.</div>';
+        h += '<div class="mx-info">The whole line is written $\\mathbb{R} = (-\\infty, +\\infty)$, and it splits into $\\mathbb{R} = (-\\infty, 0) \\cup \\{0\\} \\cup (0, +\\infty)$.</div>';
         return h;
       });
   };
 
   /* ---------------- 4.2 operaIntervalos --------------------------- */
   R.operaIntervalos = function (node) {
-    S.shell(node, 'Intersection and Intersection of intervals',
-      'Write two intervals and the applet calculates its intersection and union, with drawing and explanation. ' +
-      'Input format: bracket or parentheses, the two ends separated by comma and closure: <code>[-2,3)</code>, <code>(0.5]</code>, <code>(-inf,4]</code>. ' +
-      'For decimals, use period or separate with semicolon: <code>(1.5,2.5)</code>. Example: <code>[-2,3)</code> and <code>(1,5)</code>.',
+    S.shell(node, 'Union and intersection of intervals',
+      'Enter two intervals and the applet computes their intersection and union, with a drawing and an explanation. ' +
+      'Input format: a bracket or parenthesis, the two endpoints separated by a comma, and the closing symbol: <code>[-2,3)</code>, <code>(0,5]</code>, <code>(-inf,4]</code>. ' +
+      'For decimals, use a point or separate with a semicolon: <code>(1.5,2.5)</code>. Example: <code>[-2,3)</code> and <code>(1,5]</code>.',
       [{ id: 'A', label: 'Interval A', type: 'text', value: '[-2,3)', ancho: '150px' },
       { id: 'B', label: 'Interval B', type: 'text', value: '(1,5]', ancho: '150px' },
       {
         type: 'presets', list: [
-          { label: '[-2,3) y (1,5]', apply: function (c) { c.A.value = '[-2,3)'; c.B.value = '(1,5]'; } },
-          { label: 'disjuntos', apply: function (c) { c.A.value = '[-4,-1)'; c.B.value = '(2,6]'; } },
-          { label: 'encajados', apply: function (c) { c.A.value = '[0,10]'; c.B.value = '(2,4)'; } },
-          { label: 'pegados', apply: function (c) { c.A.value = '[0,2)'; c.B.value = '[2,5)'; } },
-          { label: 'with ray lines', apply: function (c) { c.A.value = '(-inf,1]'; c.B.value = '(-3,inf)'; } }
+          { label: '[-2,3) and (1,5]', apply: function (c) { c.A.value = '[-2,3)'; c.B.value = '(1,5]'; } },
+          { label: 'disjoint', apply: function (c) { c.A.value = '[-4,-1)'; c.B.value = '(2,6]'; } },
+          { label: 'nested', apply: function (c) { c.A.value = '[0,10]'; c.B.value = '(2,4)'; } },
+          { label: 'touching', apply: function (c) { c.A.value = '[0,2)'; c.B.value = '[2,5)'; } },
+          { label: 'with rays', apply: function (c) { c.A.value = '(-inf,1]'; c.B.value = '(-3,inf)'; } }
         ]
       }],
       function (v) {
@@ -1332,7 +1344,7 @@
           { a: dB.tramos[0].a, b: dB.tramos[0].b, col: 'rgba(46,125,50,.30)', alto: 14 }],
           puntos: dA.puntos.concat(dB.puntos),
           titulo: 'A in blue (wide band) and B in green (narrow band)',
-          cap: 'Where the two bands overlap is the <b>intersection</b>; all that covers at least one of them is the <b>union</b>.'
+          cap: 'Where the two bands overlap is the <b>intersection</b>; everything covered by at least one of them is the <b>union</b>.'
         });
 
         var tramosRes = [];
@@ -1345,19 +1357,19 @@
           tramos: tramosRes,
           puntos: (inter ? dibuja(inter, COL.rojo, 20, ven).puntos : []),
           titulo: 'Result: intersection (red) and union (orange)',
-          cap: inter ? 'The Intersection $' + intTex(inter) + '$ these are the numbers that meet <b>the two</b> conditions at the same time.'
-            : 'The intersection is empty: no number meets both conditions at once.'
+          cap: inter ? 'The intersection $' + intTex(inter) + '$ is made of the numbers that satisfy <b>both</b> conditions at once.'
+            : 'The intersection is empty: no number satisfies both conditions at once.'
         });
 
-        h += S.paso(1, 'For the <b> intersection</b> the largest of the left ends and the smallest of the right ends are taken. ' +
-          'If one end coincides in the two ranges, it is only included when both are included.', 'ap-paso-clave');
+        h += S.paso(1, 'For the <b>intersection</b>, take the largest of the left endpoints and the smallest of the right endpoints. ' +
+          'If an endpoint is shared by both intervals, it is included only when both include it.', 'ap-paso-clave');
         h += S.paso(2, inter
           ? 'Here: left $= \\max(' + kf(A.a, 4) + ', ' + kf(B.a, 4) + ')$ and right $= \\min(' + kf(A.b, 4) + ', ' + kf(B.b, 4) +
-          ')$, then $A \\cap B = ' + intTex(inter) + '$.'
-          : 'Here the largest of the left ends is to the right of the smallest of the rights, so there is no common number: $A \\cap B = \\varnothing$.');
-        h += S.paso(3, 'For the <b> junction</b> it is first checked whether the intervals overlap or touch. ' +
-          (uni ? 'Here yes, so the union is a single interval: $' + intTex(uni) + '$.'
-            : 'Not here, so the union remains as two separate pieces and must be written with the symbol $\\cup$: $' +
+          ')$, so $A \\cap B = ' + intTex(inter) + '$.'
+          : 'Here the largest of the left endpoints lies to the right of the smallest of the right endpoints, so there is no common number: $A \\cap B = \\varnothing$.');
+        h += S.paso(3, 'For the <b>union</b>, first check whether the intervals overlap or touch. ' +
+          (uni ? 'Here they do, so the union is a single interval: $' + intTex(uni) + '$.'
+            : 'Here they do not, so the union stays as two separate pieces and must be written with the symbol $\\cup$: $' +
             intTex(dos[0]) + ' \\cup ' + intTex(dos[1]) + '$.'), 'ap-paso-clave');
         h += S.tabla(['Test number', 'Is it in A?', 'Is it in B?', '? $A \\cap B$?', '? $A \\cup B$?'],
           [A.a, B.a, inter ? (Number.isFinite(inter.a) && Number.isFinite(inter.b) ? (inter.a + inter.b) / 2 : inter.a) : (Number.isFinite(A.b) ? A.b : 0), B.b]
@@ -1368,35 +1380,35 @@
                 S.badge(eA && eB ? 'yes' : 'no', eA && eB ? 'si' : 'no'), S.badge(eA || eB ? 'yes' : 'no', eA || eB ? 'si' : 'no')];
             }));
         h += '<div class="mx-info">Reading trick: <b>intersection</b> is translated as “and” (both things at once) and <b>union</b> as “or” (at least one of the two). ' +
-          'The extremes are the ones that cause more failures: always look at whether the point enters or not.</div>';
+          'Endpoints cause the most mistakes: always check whether the point is included or not.</div>';
         return h;
       });
   };
 
   /* ---------------- 4.3 entornos ---------------------------------- */
   R.entornos = function (node) {
-    S.shell(node, 'Reduced environments and environments',
-      'It goes from environment to interval and from interval to environment, and checks if a number is in the environment. ' +
-      'Input format: the <b>center</b> supports integers, decimals with commas and fractions (<code>6.5</code>, <code>-7/2</code>); the <b>radius</b> is positive. ' +
-      '<b>Interval</b> is written with parentheses: <code>(3,10)</code>. Example: center <code>5</code> and radius <code>2</code> dan $(3, 7)$.',
-      [{ id: 'a', label: 'Centre a', type: 'text', value: '5', ancho: '120px' },
-      { id: 'r', label: 'Radio R', type: 'number', value: 2, min: 0.1, max: 500, step: 0.5 },
-      { id: 'red', label: 'Reduced environment', type: 'check', value: false },
+    S.shell(node, 'Neighborhoods and punctured neighborhoods',
+      'Convert a neighborhood into an interval and an interval into a neighborhood, and check whether a number belongs to the neighborhood. ' +
+      'Input format: the <b>center</b> accepts integers, decimals and fractions (<code>6.5</code>, <code>-7/2</code>); the <b>radius</b> is positive. ' +
+      'The <b>interval</b> is written with parentheses: <code>(3,10)</code>. Example: center <code>5</code> and radius <code>2</code> give $(3, 7)$.',
+      [{ id: 'a', label: 'Center a', type: 'text', value: '5', ancho: '120px' },
+      { id: 'r', label: 'Radius r', type: 'number', value: 2, min: 0.1, max: 500, step: 0.5 },
+      { id: 'red', label: 'Punctured neighborhood', type: 'check', value: false },
       { id: 'x', label: 'Test number', type: 'number', value: 5, min: -1000, max: 1000, step: 0.25 },
       { id: 'iv', label: 'Interval to convert', type: 'text', value: '(3,10)', ancho: '150px' },
       {
         type: 'presets', list: [
           { label: 'E(5, 2)', apply: function (c) { c.a.value = '5'; c.r.value = 2; c.x.value = 6; } },
           { label: 'E(2, 4)', apply: function (c) { c.a.value = '2'; c.r.value = 4; c.x.value = -2; } },
-          { label: 'E(−10; 0,001)', apply: function (c) { c.a.value = '-10'; c.r.value = 0.001; c.x.value = -10; } },
-          { label: 'reduced by 5', apply: function (c) { c.a.value = '5'; c.r.value = 2; c.red.checked = true; c.x.value = 5; } },
-          { label: 'intervalo (−8,1)', apply: function (c) { c.iv.value = '(-8,1)'; } }
+          { label: 'E(−10; 0.001)', apply: function (c) { c.a.value = '-10'; c.r.value = 0.001; c.x.value = -10; } },
+          { label: 'punctured at 5', apply: function (c) { c.a.value = '5'; c.r.value = 2; c.red.checked = true; c.x.value = 5; } },
+          { label: 'interval (−8,1)', apply: function (c) { c.iv.value = '(-8,1)'; } }
         ]
       }],
       function (v) {
         var A = S.valorSimbolico(v.a);
         var a = A.v;
-        var r = S.real(v.r, 0.0001, 10000, 'The Radio');
+        var r = S.real(v.r, 0.0001, 10000, 'The radius');
         var x = S.real(v.x, -100000, 100000, 'The test number');
         var red = !!v.red;
 
@@ -1405,11 +1417,11 @@
 
         var h = S.resultado(K((red ? 'E^{*}(' : 'E(') + kf(a, 6) + ',\\, ' + kf(r, 6) + ') = ' +
           (red ? '(' + kf(a - r, 6) + ',\\, ' + kf(a, 6) + ') \\cup (' + kf(a, 6) + ',\\, ' + kf(a + r, 6) + ')' : intTex(I))),
-          'entorno ' + (red ? 'reducido ' : '') + 'centre $' + kf(a, 6) + '$ and radio $' + kf(r, 6) + '$');
+          (red ? 'punctured ' : '') + 'neighborhood with center $' + kf(a, 6) + '$ and radius $' + kf(r, 6) + '$');
         h += S.kvs(['With inequalities: $' + (red ? '0 < |x - ' + kf(a, 6) + '| < ' + kf(r, 6) : '|x - ' + kf(a, 6) + '| < ' + kf(r, 6)) + '$',
-          'Overall notation: $' + (red ? '\\{x \\in \\mathbb{R} : 0 < |x - ' + kf(a, 6) + '| < ' + kf(r, 6) + '\\}' : conjTex(I)) + '$',
-          'Amplitude: $2r = ' + kf(2 * r, 6) + '$',
-          'Extremes: $a - r = ' + kf(a - r, 6) + '$ y $a + r = ' + kf(a + r, 6) + '$']);
+          'Set notation: $' + (red ? '\\{x \\in \\mathbb{R} : 0 < |x - ' + kf(a, 6) + '| < ' + kf(r, 6) + '\\}' : conjTex(I)) + '$',
+          'Width: $2r = ' + kf(2 * r, 6) + '$',
+          'Endpoints: $a - r = ' + kf(a - r, 6) + '$ and $a + r = ' + kf(a + r, 6) + '$']);
 
         var ven = ventana([I]);
         var puntos = [{ x: a - r, tex: 'a-r', col: COL.azul, hueco: true, arriba: false },
@@ -1422,32 +1434,32 @@
             ? [{ a: a - r, b: a, col: 'rgba(25,118,210,.22)', alto: 24 }, { a: a, b: a + r, col: 'rgba(25,118,210,.22)', alto: 24 }]
             : [{ a: a - r, b: a + r, col: 'rgba(25,118,210,.22)', alto: 24 }],
           puntos: puntos,
-          titulo: (red ? 'Reduced environment' : 'Environment') + ' centre ' + nc(a, 4) + ' and radio ' + nc(r, 4),
-          cap: 'The environment is the compass: click in the center and open the radio. ' + (red ? 'In the reduced environment the center itself is removed: the point remains hollow.' : 'The ends remain hollow because the environment is an open gap.')
+          titulo: (red ? 'Punctured neighborhood' : 'Neighborhood') + ' with center ' + nc(a, 4) + ' and radius ' + nc(r, 4),
+          cap: 'A neighborhood is like a compass: put the point at the center and open it to the radius. ' + (red ? 'In a punctured neighborhood the center itself is removed: the point is left hollow.' : 'The endpoints are hollow because a neighborhood is an open interval.')
         });
-        h += S.resultado(S.badge(dentro ? 'it is in the environment' : 'is not in the environment', dentro ? 'si' : 'no'),
-          'complejo $x = ' + kf(x, 4) + '$ the distance condition?');
-        h += S.paso(1, 'Definition: $E(a, r)$ are the numbers that are from $a$ to a <b>distance less than </b> $r$, i.e. $|x - a| < r$.', 'ap-paso-clave');
-        h += S.paso(2, 'When you remove the absolute value: $-r < x - a < r$, and adding $a$ it remains $a - r < x < a + r$, that is the open interval $' + intTex(I) + '$.');
-        h += S.paso(3, 'Here $|' + kf(x, 4) + ' - ' + kf(a, 4) + '| = ' + kf(Math.abs(x - a), 6) + '$, that ' +
+        h += S.resultado(S.badge(dentro ? 'it is in the neighborhood' : 'it is not in the neighborhood', dentro ? 'si' : 'no'),
+          'does $x = ' + kf(x, 4) + '$ satisfy the distance condition?');
+        h += S.paso(1, 'Definition: $E(a, r)$ is the set of numbers at a <b>distance less than</b> $r$ from $a$, that is, $|x - a| < r$.', 'ap-paso-clave');
+        h += S.paso(2, 'Removing the absolute value: $-r < x - a < r$, and adding $a$ gives $a - r < x < a + r$, that is, the open interval $' + intTex(I) + '$.');
+        h += S.paso(3, 'Here $|' + kf(x, 4) + ' - ' + kf(a, 4) + '| = ' + kf(Math.abs(x - a), 6) + '$, which ' +
           (Math.abs(x - a) < r ? 'yes' : 'no') + ' is less than the radius $' + kf(r, 4) + '$.' +
-          (red ? ' In a reduced environment, it is necessary to $x \\neq a$.' : ''));
-        h += S.paso(4, 'The <b>reduced environment</b> $E^{*}(a, r)$ is the environment without its center: $E(a,r) - \\{a\\}$. It\'s used a lot at the limits, ' +
-          'where it matters what happens <b>search</b> one point but no <b>in</b> the point.');
+          (red ? ' In addition, in a punctured neighborhood we must require $x \\neq a$.' : ''));
+        h += S.paso(4, 'The <b>punctured neighborhood</b> $E^{*}(a, r)$ is the neighborhood without its center: $E(a,r) - \\{a\\}$. It is used all the time in limits, ' +
+          'where what matters is what happens <b>near</b> a point, not <b>at</b> the point.');
 
         /* Camino inverso: de intervalo a entorno */
         var J = intervaloTxt(v.iv, 'The interval to be converted');
         if (!Number.isFinite(J.a) || !Number.isFinite(J.b)) {
-          h += '<div class="mx-info">A ray cannot be written as an environment: environments are always bounded and open intervals.</div>';
+          h += '<div class="mx-info">A ray cannot be written as a neighborhood: neighborhoods are always bounded, open intervals.</div>';
           return h;
         }
         var c2 = (J.a + J.b) / 2, r2 = (J.b - J.a) / 2;
-        h += S.resultado(K('E\\left(' + kf(c2, 6) + ',\\, ' + kf(r2, 6) + '\\right)'), 'the Interval $' + intTex(J) + '$ written as an environment');
+        h += S.resultado(K('E\\left(' + kf(c2, 6) + ',\\, ' + kf(r2, 6) + '\\right)'), 'the interval $' + intTex(J) + '$ written as a neighborhood');
         h += S.paso(5, 'Center: the midpoint, $\\dfrac{' + kf(J.a, 4) + ' + ' + kf(J.b, 4) + '}{2} = ' + kf(c2, 6) + '$.');
-        h += S.paso(6, 'Radius: half the amplitude, $\\dfrac{' + kf(J.b, 4) + ' - ' + kf(J.a, 4) + '}{2} = ' + kf(r2, 6) + '$.');
-        if (J.ai || J.bi) h += S.paso(7, 'Note: the interval you have written has some closed end, so strictly speaking it is not an environment. ' +
-          'Environments correspond only to open intervals.', 'ap-paso-avi');
-        h += '<div class="mx-info">Translation summary: $E(a,r) = (a-r,\\, a+r) = \\{x : |x-a| < r\\}$ and, conversely, $(b,c) = E\\left(\\dfrac{b+c}{2},\\, \\dfrac{c-b}{2}\\right)$.</div>';
+        h += S.paso(6, 'Radius: half the width, $\\dfrac{' + kf(J.b, 4) + ' - ' + kf(J.a, 4) + '}{2} = ' + kf(r2, 6) + '$.');
+        if (J.ai || J.bi) h += S.paso(7, 'Note: the interval you entered has a closed endpoint, so strictly speaking it is not a neighborhood. ' +
+          'Neighborhoods correspond only to open intervals.', 'ap-paso-avi');
+        h += '<div class="mx-info">Conversion summary: $E(a,r) = (a-r,\\, a+r) = \\{x : |x-a| < r\\}$ and, conversely, $(b,c) = E\\left(\\dfrac{b+c}{2},\\, \\dfrac{c-b}{2}\\right)$.</div>';
         return h;
       });
   };

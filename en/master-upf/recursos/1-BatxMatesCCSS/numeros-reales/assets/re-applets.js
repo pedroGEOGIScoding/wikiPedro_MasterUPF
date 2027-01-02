@@ -55,7 +55,7 @@
     root.querySelectorAll('[data-tex]').forEach(function (e) {
       if (e.dataset.done) return;
       try {
-        katex.render(e.dataset.tex, e, {
+        katex.render(window.MX && MX.signos ? MX.signos(e.dataset.tex) : e.dataset.tex, e, {
           throwOnError: false,
           displayMode: e.hasAttribute('data-display')
         });
@@ -90,10 +90,10 @@
     if (s.indexOf('e') >= 0) return x.toExponential(Math.min(d, 12));
     return s;
   }
-  function nc(x, d) { return fmt(x, d).replace('.', ','); }          /* texto  */
+  function nc(x, d) { return fmt(x, d).replace('.', '.'); }          /* texto  */
   /* Rótulos de figuras: signo menos tipográfico (U+2212) en vez del guion. */
   function etq(x, d) { return nc(x, d).replace('-', '−'); }
-  function kf(x, d) { return fmt(x, d).replace('.', '{,}'); }        /* KaTeX  */
+  function kf(x, d) { return x === Infinity ? '+\\infty' : x === -Infinity ? '-\\infty' : fmt(x, d).replace('.', '.'); }        /* KaTeX  */
 
   function grupos(s, sep) {
     var neg = s.charAt(0) === '-';
@@ -104,13 +104,13 @@
       out = ent.charAt(i) + out;
       if (++c % 3 === 0 && i > 0) out = sep + out;
     }
-    return (neg ? '-' : '') + out + (dec ? ',' + dec : '');
+    return (neg ? '-' : '') + out + (dec ? '.' + dec : '');
   }
   function mil(x) { return grupos(String(x), FINO); }
   function milTex(x) {
     var s = String(x), p = s.split('.');
     var ent = grupos(p[0], '\\,');
-    return ent + (p[1] ? '{,}' + p[1] : '');
+    return ent + (p[1] ? '.' + p[1] : '');
   }
   /* Ajusta a entero los resultados que solo se desvían por el redondeo
      de la coma flotante: log(1000) en base 10 debe salir 3, no 2,999… */
@@ -122,7 +122,7 @@
   /* Notación con n cifras significativas, en texto español */
   function sig(x, n) {
     if (!Number.isFinite(x) || x === 0) return nc(x, 0);
-    return String(Number(x.toPrecision(n))).replace('.', ',');
+    return String(Number(x.toPrecision(n))).replace('.', '.');
   }
 
   /* ==================================================================
@@ -132,36 +132,36 @@
     var s = String(v).trim().replace(',', '.');
     var x = Number(s);
     if (s === '' || !Number.isFinite(x) || !Number.isInteger(x))
-      throw Error((nombre || 'The Value') + ' it must be a whole number. Example: 12');
-    if (min !== undefined && x < min) throw Error((nombre || 'The Value') + ' it must be at least ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'The Value') + ' cannot pass from ' + max + ' in this applet.');
+      throw Error((nombre || 'The value') + ' must be an integer. Example: 12');
+    if (min !== undefined && x < min) throw Error((nombre || 'The value') + ' must be at least ' + min + '.');
+    if (max !== undefined && x > max) throw Error((nombre || 'The value') + ' cannot be greater than ' + max + ' in this applet.');
     return x;
   }
   function real(v, min, max, nombre) {
     var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
     var x = Number(s);
     if (s === '' || !Number.isFinite(x))
-      throw Error((nombre || 'The Value') + ' it must be a number. Write the decimal part with comma or period: 3.75 or 3.75');
-    if (min !== undefined && x < min) throw Error((nombre || 'The Value') + ' it must be greater than or equal to ' + String(min).replace('.', ',') + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'The Value') + ' it must be less than or equal to ' + String(max).replace('.', ',') + '.');
+      throw Error((nombre || 'The value') + ' must be a number. Write decimals with a point or a comma: 3.75 or 3,75');
+    if (min !== undefined && x < min) throw Error((nombre || 'The value') + ' must be greater than or equal to ' + String(min).replace('.', '.') + '.');
+    if (max !== undefined && x > max) throw Error((nombre || 'The value') + ' must be less than or equal to ' + String(max).replace('.', '.') + '.');
     return x;
   }
   /* "7/12", "-3/4", "5"  ->  Frac */
   function fraccionTxt(v, nombre) {
     var s = String(v).trim().replace(/\s/g, '');
     if (!/^[+-]?\d+(\/\d+)?$/.test(s))
-      throw Error((nombre || 'The fraction') + ' is written with the slash, numerator and denominator integers. Examples: 7/12, -3/4, 5');
+      throw Error((nombre || 'The fraction') + ' is written with a slash and an integer numerator and denominator. Examples: 7/12, -3/4, 5');
     var p = s.split('/');
     var b = p.length > 1 ? Number(p[1]) : 1;
-    if (b === 0) throw Error('The denominator cannot be 0: the division by zero is not defined.');
+    if (b === 0) throw Error('The denominator cannot be 0: division by zero is undefined.');
     return new Frac(Number(p[0]), b);
   }
   function listaReales(txt, nombre, max) {
     var s = String(txt || '').trim();
-    if (!s) throw Error('Write the numbers separated by spaces, commas, or semicolons. Example: 2 3.5 - 1/2 pi');
+    if (!s) throw Error('Enter the numbers separated by spaces, commas or semicolons. Example: 2 3.5 -1/2 pi');
     var L = s.split(/[\s;]+|,(?=\s|-?\d*\/)/).filter(Boolean);
     var out = L.map(function (t) { return valorSimbolico(t); });
-    if (max && out.length > max) throw Error('Maximum ' + max + ' numbers to make the figure read well.');
+    if (max && out.length > max) throw Error('Maximum ' + max + ' numbers, so that the figure stays readable.');
     return out;
   }
 
@@ -172,13 +172,14 @@
     var neg = 1;
     if (s.charAt(0) === '-') { neg = -1; s = s.slice(1); }
     else if (s.charAt(0) === '+') { s = s.slice(1); }
+    if (s === '') throw Error('There is an empty box: type a number (for example 3, -2.5, 7/4 or sqrt2).');
 
     /* fracción puramente numérica: 7/4 */
     var mf = s.match(/^(\d+(?:[.,]\d+)?)\/(\d+)$/);
     if (mf) {
       var nn = Number(mf[1].replace(',', '.')), dd = Number(mf[2]);
       if (dd === 0) throw Error('The denominator cannot be 0.');
-      return { v: neg * nn / dd, tex: (neg < 0 ? '-' : '') + '\\dfrac{' + mf[1].replace(',', '{,}') + '}{' + mf[2] + '}', txt: String(t).trim() };
+      return { v: neg * nn / dd, tex: (neg < 0 ? '-' : '') + '\\dfrac{' + mf[1].replace(',', '.') + '}{' + mf[2] + '}', txt: String(t).trim() };
     }
 
     var div = 1, m = s.match(/^(.*)\/(\d+)$/);
@@ -188,13 +189,13 @@
     if (s === 'pi' || s === 'π') { v = Math.PI; tx = '\\pi'; }
     else if (s === 'e') { v = Math.E; tx = 'e'; }
     else if (s === 'phi' || s === 'aureo' || s === 'φ') { v = (1 + Math.sqrt(5)) / 2; tx = '\\varphi'; }
-    else if ((m = s.match(/^(?:sqrt|raiz|raíz|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
+    else if ((m = s.match(/^(?:sqrt|raiz|raíz|arrel|root|r)\(?(\d+(?:[.,]\d+)?)\)?$/))) {
       var a = Number(m[1].replace(',', '.'));
-      v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '{,}') + '}';
+      v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '.') + '}';
     } else {
       var x = Number(s.replace(',', '.'));
-      if (!Number.isFinite(x)) throw Error('I don\'t understand."' + t + '». I admit integers, decimals (3.5), fractions (7/4), pi, e, phi and roots like sqrt2 or root(3).');
-      v = x; tx = String(m ? s : s).replace(',', '{,}');
+      if (!Number.isFinite(x)) throw Error('I don\'t understand “' + t + '”. I accept integers, decimals (3.5), fractions (7/4), pi, e, phi and roots such as sqrt2 or sqrt(3).');
+      v = x; tx = String(m ? s : s).replace(',', '.');
     }
     if (div !== 1) { v = v / div; tx = '\\dfrac{' + tx + '}{' + div + '}'; }
     if (neg < 0) { v = -v; tx = '-' + tx; }
@@ -244,7 +245,7 @@
   Frac.prototype.menos = function (o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); };
   Frac.prototype.por = function (o) { return new Frac(this.n * o.n, this.d * o.d); };
   Frac.prototype.entre = function (o) {
-    if (o.n === 0n) throw Error('Cannot be divided by 0.');
+    if (o.n === 0n) throw Error('You cannot divide by 0.');
     return new Frac(this.n * o.d, this.d * o.n);
   };
   Frac.prototype.opuesto = function () { return new Frac(-this.n, this.d); };
@@ -317,7 +318,7 @@
   /* Cadena legible:  3,4\overline{27}  */
   function decimalTex(d) {
     var s = (d.signo < 0 ? '-' : '') + d.ent;
-    if (d.antip || d.per) s += '{,}' + d.antip + (d.per ? '\\overline{' + d.per + '}' : '');
+    if (d.antip || d.per) s += '.' + d.antip + (d.per ? '\\overline{' + d.per + '}' : '');
     if (d.tipo === 'truncado') s += '\\ldots';
     return s;
   }
@@ -379,7 +380,7 @@
   /* Acepta "3,4e5", "3,4·10^5", "3.4 x 10^5", "0,00072" y normaliza. */
   function normalizaNC(txt) {
     var s = String(txt || '').trim().toLowerCase().replace(/\s|·|×|x/g, '').replace(',', '.');
-    if (!s) throw Error('Write a number. Valid formats: 3.45e8 · 3.45*10^8 · 0.00072');
+    if (!s) throw Error('Enter a number. Valid formats: 3.45e8 · 3.45*10^8 · 0.00072');
     /* Solo se traduce la parte «·10^n» del final, nunca un 10 que forme
        parte de la mantisa (9,109e-31 debe quedarse como está). */
     if (s.indexOf('e') < 0 && (s.indexOf('^') >= 0 || s.indexOf('*') >= 0)) {
@@ -388,7 +389,7 @@
       });
     }
     var m = s.match(/^([+-]?\d*\.?\d+)(?:e([+-]?\d+))?$/);
-    if (!m) throw Error('I don\'t understand."' + txt + '». Write it like this: 3.45e8 (mantissa, the letter e and the exponent) or 0.00072');
+    if (!m) throw Error('I don\'t understand “' + txt + '”. Write it like this: 3.45e8 (mantissa, the letter e and the exponent) or 0.00072');
     var x = Number(m[1]) * Math.pow(10, m[2] ? Number(m[2]) : 0);
     if (!Number.isFinite(x)) throw Error('The number is too large for the applet.');
     return { x: x, mant: Number(m[1]), exp: m[2] ? Number(m[2]) : 0, nc: notCient(x) };
@@ -399,11 +400,11 @@
     var a = notCient(A), b = notCient(B), pasos = [], x;
     if (op === '*') {
       x = A * B;
-      pasos.push('Then, add the following: $(' +
-        kf(a.m, dec) + ' \\cdot ' + kf(b.m, dec) + ') \\cdot 10^{' + a.e + '+' + b.e + '} = ' +
+      pasos.push('Multiply the mantissas and add the exponents: $(' +
+        kf(a.m, dec) + ' \\cdot ' + (b.m < 0 ? '(' + kf(b.m, dec) + ')' : kf(b.m, dec)) + ') \\cdot 10^{' + a.e + (b.e < 0 ? '+(' + b.e + ')' : '+' + b.e) + '} = ' +
         kf(a.m * b.m, dec) + ' \\cdot 10^{' + (a.e + b.e) + '}$');
     } else if (op === '/') {
-      if (B === 0) throw Error('Cannot be divided by 0.');
+      if (B === 0) throw Error('You cannot divide by 0.');
       x = A / B;
       pasos.push('Divide the mantissas and subtract the exponents: $(' +
         kf(a.m, dec) + ' : ' + kf(b.m, dec) + ') \\cdot 10^{' + a.e + '-(' + b.e + ')} = ' +
@@ -412,22 +413,25 @@
       var E = Math.max(a.e, b.e);
       var ma = A / Math.pow(10, E), mb = B / Math.pow(10, E);
       x = op === '+' ? A + B : A - B;
-      pasos.push('Before adding or subtracting, you must match exponents. The older one is taken, $10^{' + E + '}$:');
+      pasos.push('Before adding or subtracting, the exponents must be made equal. We take the larger one, $10^{' + E + '}$:');
       pasos.push('$' + kf(ma, dec + 2) + ' \\cdot 10^{' + E + '} ' + (op === '+' ? '+' : '-') + ' ' +
         kf(mb, dec + 2) + ' \\cdot 10^{' + E + '} = ' + kf(op === '+' ? ma + mb : ma - mb, dec + 2) +
         ' \\cdot 10^{' + E + '}$');
     }
     var fin = notCient(x, dec);
     if (Math.abs(fin.m) !== 0 && (Math.abs(fin.m) < 1 || Math.abs(fin.m) >= 10)) fin = notCient(x, dec);
-    pasos.push('The mantissa is adjusted to the range $[1,10)$: $' + fin.tex + '$');
+    pasos.push('The mantissa is adjusted to the interval $[1,10)$: $' + fin.tex + '$');
     return { x: x, res: fin, pasos: pasos };
   }
 
   /* ==================================================================
      6 · aproximaciones, errores y cotas
      ================================================================== */
-  function redondea(x, dec) { var p = Math.pow(10, dec); return Math.round(Math.abs(x) * p) / p * Math.sign(x || 1); }
-  function trunca(x, dec) { var p = Math.pow(10, dec); return Math.trunc(x * p) / p; }
+  /* 15 cifras: 1,005·100 vale 100,499999999999986 en binario y debe leerse como 100,5 */
+  function limpia(v) { return Number(v.toPrecision(15)); }
+  function redondea(x, dec) { var p = Math.pow(10, dec); return Math.round(limpia(Math.abs(x) * p)) / p * Math.sign(x || 1); }
+  function trunca(x, dec) { var p = Math.pow(10, dec); return Math.trunc(limpia(x * p)) / p; }
+  function redondeaCifras(x, k) { return x === 0 ? 0 : redondea(x, k - 1 - Math.floor(Math.log10(Math.abs(x)))); }
   function errAbs(exacto, aprox) { return Math.abs(exacto - aprox); }
   function errRel(exacto, aprox) {
     if (exacto === 0) return Infinity;
@@ -451,15 +455,15 @@
   function propaga(a, ea, b, eb, op) {
     if (op === '+' || op === '-') {
       return { val: op === '+' ? a + b : a - b, cota: ea + eb,
-        regla: 'In addition and subtraction the absolute error dimensions are added: $\\varepsilon \\le \\varepsilon_a + \\varepsilon_b$.' };
+        regla: 'In addition and subtraction, the absolute error bounds are added: $\\varepsilon \\le \\varepsilon_a + \\varepsilon_b$.' };
     }
     if (op === '*') {
       return { val: a * b, cota: Math.abs(a) * eb + Math.abs(b) * ea + ea * eb,
-        regla: 'In the product the relative errors are added: $\\varepsilon_r \\le \\varepsilon_{ra} + \\varepsilon_{rb}$, from where $\\varepsilon \\le |a|\\varepsilon_b + |b|\\varepsilon_a + \\varepsilon_a\\varepsilon_b$.' };
+        regla: 'In a product, the relative errors add up: $\\varepsilon_r \\le \\varepsilon_{ra} + \\varepsilon_{rb}$, from which $\\varepsilon \\le |a|\\varepsilon_b + |b|\\varepsilon_a + \\varepsilon_a\\varepsilon_b$.' };
     }
-    if (Math.abs(b) - eb <= 0) throw Error('With that dimension the divisor could be 0: it reduces the error dimension of b.');
+    if (Math.abs(b) - eb <= 0) throw Error('With that bound the divisor could be 0: reduce the error bound of b.');
     return { val: a / b, cota: (Math.abs(a) * eb + Math.abs(b) * ea) / (Math.abs(b) * (Math.abs(b) - eb)),
-      regla: 'Relative errors are also added to the quotient: $\\varepsilon_r \\le \\varepsilon_{ra} + \\varepsilon_{rb}$.' };
+      regla: 'In a quotient the relative errors also add up: $\\varepsilon_r \\le \\varepsilon_{ra} + \\varepsilon_{rb}$.' };
   }
 
   /* ==================================================================
@@ -468,10 +472,10 @@
   /* Simplifica k·raiz(idx, n): extrae factores e informa de los pasos. */
   function simplificaRadical(n, idx, k) {
     idx = idx || 2; k = k === undefined ? 1 : k;
-    if (!Number.isInteger(n)) throw Error('The radicand must be whole in this applet.');
-    if (idx < 2 || idx > 12) throw Error('The index should be between 2 and 12.');
+    if (!Number.isInteger(n)) throw Error('The radicand must be an integer in this applet.');
+    if (idx < 2 || idx > 12) throw Error('The index must be between 2 and 12.');
     var neg = n < 0;
-    if (neg && idx % 2 === 0) throw Error('An even-index root of a negative number does not exist in the real numbers:$\\sqrt[' + idx + ']{' + n + '}$ it is not a real number.');
+    if (neg && idx % 2 === 0) throw Error('An even-index root of a negative number does not exist in the real numbers: $\\sqrt[' + idx + ']{' + n + '}$ it is not a real number.');
     var f = factoriza(n), fuera = 1, dentro = 1, detalle = [];
     f.forEach(function (p) {
       var q = Math.floor(p[1] / idx), r = p[1] % idx;
@@ -522,7 +526,7 @@
     if (den.tipo === 'mono') {
       var idx = den.idx, n = den.n, k = den.k === undefined ? 1 : den.k;
       var falta = idx - 1;
-      pasos.push('The denominator is an index root $' + idx + '$. Then multiply up and down by $\\sqrt[' + idx + ']{' + n + '^{' + falta + '}}$, so the denominator becomes $\\sqrt' + idx + ']{' + n + '^{' + idx + '}} = ' + n + '$.');
+      pasos.push('The denominator is a root with index $' + idx + '$. Multiply the numerator and denominator by $\\sqrt[' + idx + ']{' + n + '^{' + falta + '}}$, so that the denominator becomes $\\sqrt[' + idx + ']{' + n + '^{' + idx + '}} = ' + n + '$.');
       var dentroFin = Math.pow(n, falta);
       pasos.push('$\\dfrac{' + numK + '}{' + (k === 1 ? '' : k) + '\\sqrt[' + idx + ']{' + n + '}} = \\dfrac{' + numK + '\\sqrt[' + idx + ']{' + dentroFin + '}}{' + (k === 1 ? '' : k + ' \\cdot ') + n + '}$');
       var s = simplificaRadical(dentroFin, idx, numK);
@@ -531,22 +535,22 @@
       var kFin = s.fuera / (g || 1), dFin = denFin / (g || 1);
       var tex = dFin === 1 ? radTex(kFin, idx, s.dentro)
         : '\\dfrac{' + radTex(kFin, idx, s.dentro) + '}{' + dFin + '}';
-      if (g > 1) pasos.push('The common factor is simplified $' + g + '$ between numerator and denominator.');
+      if (g > 1) pasos.push('We cancel the common factor $' + g + '$ in the numerator and denominator.');
       return { pasos: pasos, tex: tex, val: numK / (k * Math.pow(n, 1 / idx)) };
     }
     /* binomio: a·raiz(ra) + b·raiz(rb), con ra o rb posiblemente 1 */
     var a = den.a, b = den.b, ra = den.ra || 1, rb = den.rb || 1;
     var conjA = a, conjB = -b;
-    pasos.push('The denominator is a pair with roots. It is multiplied by its **conjugate**, which is the same binomial with the central sign changed, to apply $(x+y)(x-y) = x^2 - y^2$ and make the roots disappear.');
+    pasos.push('The denominator is a binomial with roots. We multiply by its **conjugate**, which is the same binomial with the middle sign changed, in order to apply $(x+y)(x-y) = x^2 - y^2$ and make the roots disappear.');
     var dEnt = a * a * ra - b * b * rb;
-    if (dEnt === 0) throw Error('That conjugate overrides the denominator: it chooses other coefficients.');
+    if (dEnt === 0) throw Error('That conjugate makes the denominator zero: choose other coefficients.');
     pasos.push('$(' + radTex(a, 2, ra) + (b < 0 ? ' - ' + radTex(-b, 2, rb) : ' + ' + radTex(b, 2, rb)) + ')\\cdot(' +
       radTex(conjA, 2, ra) + (conjB < 0 ? ' - ' + radTex(-conjB, 2, rb) : ' + ' + radTex(conjB, 2, rb)) + ') = ' +
       (a * a === 1 ? '' : a * a) + (ra === 1 ? '1' : ra) + ' - ' + (b * b === 1 ? '' : b * b) + (rb === 1 ? '1' : rb) + ' = ' + dEnt + '$');
     /* Si el numerador y el denominador comparten factor, se simplifica */
     var gk = mcd(Math.round(numK), Math.round(dEnt)) || 1;
     var kNum = numK / gk, kDen = dEnt / gk;
-    if (gk > 1) pasos.push('Number and denominator share the factor $' + gk + '$, so it\'s simplified.');
+    if (gk > 1) pasos.push('The numerator and denominator share the factor $' + gk + '$, so it is cancelled.');
     var interior = radTex(conjA, 2, ra) + (conjB < 0 ? ' - ' + radTex(-conjB, 2, rb) : ' + ' + radTex(conjB, 2, rb));
     var numTex = (kNum === 1 ? '' : (kNum === -1 ? '-' : kNum)) +
       (kNum === 1 ? interior : '\\left(' + interior + '\\right)');
@@ -564,8 +568,8 @@
      8 · logaritmos
      ================================================================== */
   function logb(x, b) {
-    if (x <= 0) throw Error('There is no logarithm of a negative number or 0: the argument must be greater than 0.');
-    if (b <= 0 || b === 1) throw Error('The base of a logarithm must be positive and distinct from 1.');
+    if (x <= 0) throw Error('There is no logarithm of a negative number or of 0: the argument must be greater than 0.');
+    if (b <= 0 || b === 1) throw Error('The base of a logarithm must be positive and different from 1.');
     return casi(Math.log(x) / Math.log(b));
   }
   /* Comprueba las tres propiedades con dos números, para el applet */
@@ -590,6 +594,13 @@
     suave: '#f2f7fd'
   };
 
+  /* ancho del panel que se está dibujando: las gráficas se adaptan al móvil */
+  var ANCHO_OUT = 0;
+  function estrecho() { return ANCHO_OUT > 0 && ANCHO_OUT < 480; }
+  /* lienzo máximo para que las letras de 16 unidades no bajen de unos 10 px en pantalla */
+  function anchoLienzo(W) {
+    return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
+  }
   function svgWrap(body, W, H, label, cap) {
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
@@ -602,7 +613,8 @@
       '" font-size="' + (o.size || 18) + '" font-weight="' + (o.weight || 'normal') +
       '" fill="' + (o.fill || COL.texto) + '"' +
       (o.family ? ' font-family="' + o.family + '"' : '') +
-      (o.style ? ' font-style="' + o.style + '"' : '') + '>' + s + '</text>';
+      (o.style ? ' font-style="' + o.style + '"' : '') +
+      (o.halo ? ' paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round"' : '') + '>' + s + '</text>';
   }
   function line(x1, y1, x2, y2, col, w, dash) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
@@ -643,12 +655,27 @@
               tramos:[{a,b,col,abierto:[bool,bool],alto}], titulo }
      Devuelve el HTML completo de la figura.
      ------------------------------------------------------------------ */
+  /* Paso de marcas legible: 1, 2, 2,5 o 5 por una potencia de 10. */
+  function pasoRedondo(p) {
+    var u = Math.pow(10, Math.floor(Math.log10(p) + 1e-9)), m = p / u;
+    if ((p >= 1 && Math.abs(p - Math.round(p)) < 1e-9) ||
+        [1, 2, 2.5, 5].some(function (k) { return Math.abs(m - k) < 1e-9; })) return p;
+    var r = m < 1.5 ? 1 : m < 2.25 ? 2 : m < 3.5 ? 2.5 : m < 7.5 ? 5 : 10;
+    return r * u;
+  }
+  function decimalesPaso(p) {
+    for (var d = 0; d < 12; d++) if (Math.abs(p * Math.pow(10, d) - Math.round(p * Math.pow(10, d))) < 1e-6) return d;
+    return 12;
+  }
+
   function rectaReal(opts) {
     var min = opts.min, max = opts.max;
     var W = opts.W || 1000, H = opts.H || (opts.alto || 220);
     var mx = opts.mx === undefined ? 70 : opts.mx;
+    W = anchoLienzo(W);
+    if (W < 600) mx = Math.round(mx * 0.65);
     var yy = opts.y || Math.round(H * 0.62);
-    if (max <= min) throw Error('The right end of the line should be larger than the left.');
+    if (max <= min) throw Error('The right end of the number line must be greater than the left end.');
     function X(v) { return mx + (v - min) / (max - min) * (W - 2 * mx); }
     var b = '';
 
@@ -665,15 +692,18 @@
     b += poly([[mx - 40, yy], [mx - 24, yy - 8], [mx - 24, yy + 8]], COL.eje, COL.eje);
 
     /* marcas */
-    var paso = opts.paso || (max - min) / 10;
-    var ini = Math.ceil(min / paso) * paso;
-    for (var v = ini; v <= max + 1e-9; v += paso) {
-      var x = X(v);
-      var mayor = Math.abs(v / paso - Math.round(v / paso)) < 1e-9;
-      b += line(x, yy - (mayor ? 9 : 5), x, yy + (mayor ? 9 : 5), COL.gris, 1.6);
-      if (opts.etiquetas !== false) {
-        var et = Math.abs(v) < 1e-9 ? '0' : etq(v, opts.dec === undefined ? 2 : opts.dec);
-        b += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris });
+    var paso = pasoRedondo(opts.paso || (max - min) / 10);
+    var dec = Math.max(opts.dec === undefined ? 2 : opts.dec, decimalesPaso(paso));
+    var rotulos = '';   /* se pintan al final para que las guías no los crucen */
+    /* si las etiquetas no caben, se rotula una de cada varias marcas */
+    var anchoEt = Math.max(etq(min, dec).length, etq(max, dec).length) * (opts.sizeEt || 17) * 0.58 + 6;
+    var cada = Math.max(1, Math.ceil(anchoEt / ((W - 2 * mx) * paso / (max - min))));
+    for (var i = Math.ceil(min / paso - 1e-6); i * paso <= max + paso * 1e-6; i++) {
+      var v = i * paso, x = X(v);
+      b += line(x, yy - 9, x, yy + 9, COL.gris, 1.6);
+      if (opts.etiquetas !== false && i % cada === 0) {
+        var et = i === 0 ? '0' : etq(v, dec);
+        rotulos += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris, halo: true });
       }
     }
 
@@ -686,13 +716,15 @@
       if (p.hueco) b += circle(x, yy, 8, '#fff', col, 3);
       else b += circle(x, yy, 8, col, '#fff', 2.4);
       if (p.tex) {
-        b += '<foreignObject x="' + (x - 90) + '" y="' + (arriba ? yy - 84 : yy + 44) + '" width="180" height="40">' +
+        var wf = estrecho() ? 220 : 380;
+        b += '<foreignObject x="' + (estrecho() ? Math.max(0, Math.min(W - wf, x - wf / 2)) : x - wf / 2) + '" y="' + (arriba ? yy - 84 : yy + 44) + '" width="' + wf + '" height="40">' +
           '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:19px;color:' + col + '">' +
           '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
       }
     });
-    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: 20, weight: '700', fill: COL.azulOsc }) + b;
-    return svgWrap(b, W, H, opts.label || 'Actual line', opts.cap);
+    b += rotulos;
+    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: Math.max(13, Math.min(20, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
+    return svgWrap(b, W, H, opts.label || 'Real line', opts.cap);
   }
 
   /* ------------------------------------------------------------------
@@ -701,7 +733,13 @@
               puntos:[{x,y,col,tex}], rectas:[{y}|{x}], cap }
      ------------------------------------------------------------------ */
   function ejes(opts) {
-    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58;
+    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58, kx = 1, ky = 1;
+    var W0 = W, H0 = H;
+    W = anchoLienzo(W);
+    if (W < W0) {
+      H = Math.min(H, Math.round(W * 1.15)); m = Math.min(m, 50);
+      kx = W / W0; ky = H / H0;
+    }
     var xmin = opts.xmin, xmax = opts.xmax, ymin = opts.ymin, ymax = opts.ymax;
     function X(v) { return m + (v - xmin) / (xmax - xmin) * (W - 2 * m); }
     function Y(v) { return H - m - (v - ymin) / (ymax - ymin) * (H - 2 * m); }
@@ -709,13 +747,15 @@
 
     var px = opts.paso || Math.max(1, Math.round((xmax - xmin) / 10));
     var py = opts.pasoY || Math.max(1, Math.round((ymax - ymin) / 8));
+    var cadaX = Math.max(1, Math.ceil((Math.max(etq(xmin, 0).length, etq(xmax, 0).length) * 9.3 + 6) / ((W - 2 * m) * px / (xmax - xmin))));
+    var cadaY = Math.max(1, Math.ceil(20 / ((H - 2 * m) * py / (ymax - ymin))));
     for (var v = Math.ceil(xmin / px) * px; v <= xmax; v += px) {
       b += line(X(v), m, X(v), H - m, COL.guia, 1);
-      b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
+      if (Math.round(v / px) % cadaX === 0) b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
     }
     for (var w = Math.ceil(ymin / py) * py; w <= ymax; w += py) {
       b += line(m, Y(w), W - m, Y(w), COL.guia, 1);
-      b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
+      if (Math.round(w / py) % cadaY === 0) b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
     }
     if (ymin <= 0 && ymax >= 0) b += line(m, Y(0), W - m, Y(0), COL.eje, 2.2);
     if (xmin <= 0 && xmax >= 0) b += line(X(0), m, X(0), H - m, COL.eje, 2.2);
@@ -730,7 +770,7 @@
         dentro = true;
       }
       b += path(d, c.col || COL.azul, c.w || 3, 'none', c.dash);
-      if (c.label) b += '<foreignObject x="' + (c.lx || W - 250) + '" y="' + (c.ly || 70) + '" width="200" height="40">' +
+      if (c.label) b += '<foreignObject x="' + (c.lx ? Math.max(0, Math.min(c.lx * kx, W - 200)) : W - 250) + '" y="' + (c.ly ? c.ly * ky : 70) + '" width="200" height="40">' +
         '<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:19px;color:' + (c.col || COL.azul) + '">' +
         '<span data-tex="' + esc(c.label) + '"></span></div></foreignObject>';
     });
@@ -740,7 +780,7 @@
         '<div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:18px;color:' + (p.col || COL.rojo) + '">' +
         '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
     });
-    return svgWrap(b, W, H, opts.label || 'Chart', opts.cap);
+    return svgWrap(b, W, H, opts.label || 'Graph', opts.cap);
   }
 
   /* ==================================================================
@@ -837,8 +877,8 @@
         el.className = 'mx-in';
         var live = document.createElement('span');
         live.className = 'mx-mono';
-        live.textContent = String(el.value).replace('.', ',');
-        el.addEventListener('input', function () { live.textContent = String(el.value).replace('.', ','); });
+        live.textContent = String(el.value).replace('.', '.');
+        el.addEventListener('input', function () { live.textContent = String(el.value).replace('.', '.'); });
         lab.appendChild(el); lab.appendChild(live);
       } else if (f.type === 'number') {
         el = document.createElement('input');
@@ -895,14 +935,16 @@
       return v;
     }
     function run() {
+      ANCHO_OUT = out.clientWidth || node.clientWidth;
       try {
         var html = compute(values(), ctl, out, api);
         if (html !== undefined && html !== null) {
           out.innerHTML = texifica(html);
           tex(out);
+          if (window.MX && MX.autofit) MX.autofit(out);
         }
       } catch (e) {
-        out.innerHTML = '<div class="mx-bad ap-err">' + esc(e.message) + '</div>';
+        out.innerHTML = '<div class="mx-bad ap-err">' + (window.MX ? MX.conTex(e.message) : esc(e.message)) + '</div>';
         tex(out);
         window.RE.log.push({ applet: title, error: e.message });
       }
@@ -923,22 +965,22 @@
     var claves = Object.keys(R).sort();
     function ok(f) { try { return !!f(); } catch (e) { return false; } }
     var filas = [
-      ['KaTeX Local', !!window.katex],
+      ['Local KaTeX', !!window.katex],
       ['Core re-applets.js', true],
       ['Module re-applets-a.js', window.RE && window.RE.extraA === true],
       ['Module re-applets-b.js', window.RE && window.RE.extraB === true],
       ['Module re-applets-c.js', window.RE && window.RE.extraC === true],
       ['Exact Fractions (BigInt)', ok(function () { return new Frac(6, 8).txt() === '3/4'; })],
       ['Period of 1/7', ok(function () { return decimalDeFraccion(1, 7).per === '142857'; })],
-      ['Generating 0.1&#772;6&#772;', ok(function () { return fraccionDeDecimal(1, 0, '', '16').frac.txt() === '16/99'; })],
+      ['Generating fraction of 0.1&#772;6&#772;', ok(function () { return fraccionDeDecimal(1, 0, '', '16').frac.txt() === '16/99'; })],
       ['Simplifying Radicals', ok(function () { var s = simplificaRadical(72, 2); return s.fuera === 6 && s.dentro === 2; })],
-      ['Logarithm', ok(function () { return Math.abs(logb(1000, 10) - 3) < 1e-12; })]
+      ['Logarithms', ok(function () { return Math.abs(logb(1000, 10) - 3) < 1e-12; })]
     ];
-    var h = '<h4 class="mx-title">Applet · Technical diagnosis</h4>' +
-      '<div class="mx-instr">Check that the theme has loaded well. If any rows come out red, check the order of charge in <code>assets/_scripts.html</code>.</div>' +
-      '<table class="ap-tbl ap-re"><thead><tr><th>Check</th><th>State</th></tr></thead><tbody>';
+    var h = '<h4 class="mx-title">Applet · Technical diagnostics</h4>' +
+      '<div class="mx-instr">Check that the topic has loaded correctly. If any row shows up in red, check the loading order in <code>assets/_scripts.html</code>.</div>' +
+      '<table class="ap-tbl ap-re"><thead><tr><th>Check</th><th>Status</th></tr></thead><tbody>';
     filas.forEach(function (f) {
-      h += '<tr><th>' + f[0] + '</th><td>' + badge(f[1] ? 'correct' : 'falla', f[1] ? 'si' : 'no') + '</td></tr>';
+      h += '<tr><th>' + f[0] + '</th><td>' + badge(f[1] ? 'correct' : 'fails', f[1] ? 'si' : 'no') + '</td></tr>';
     });
     h += '</tbody></table>' +
       kvs(['Registered Applets: <b>' + claves.length + '</b>',
@@ -992,7 +1034,7 @@
     fraccionDeDecimal: fraccionDeDecimal, raizContinua: raizContinua,
     /* notación científica y errores */
     notCient: notCient, normalizaNC: normalizaNC, opNC: opNC,
-    redondea: redondea, trunca: trunca, errAbs: errAbs, errRel: errRel,
+    redondea: redondea, trunca: trunca, redondeaCifras: redondeaCifras, errAbs: errAbs, errRel: errRel,
     cotaErr: cotaErr, cifrasSig: cifrasSig, propaga: propaga,
     /* radicales y logaritmos */
     simplificaRadical: simplificaRadical, radTex: radTex,
@@ -1004,7 +1046,7 @@
     rectaReal: rectaReal, ejes: ejes,
     /* salidas y armazón */
     resultado: resultado, badge: badge, kvs: kvs, tabla: tabla, paso: paso,
-    shell: shell,
+    shell: shell, estrecho: estrecho, anchoLienzo: anchoLienzo,
     log: []
   };
 

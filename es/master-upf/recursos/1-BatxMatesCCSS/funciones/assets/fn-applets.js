@@ -1092,7 +1092,7 @@
     var out = shell(root, 'Applet \u00b7 Funci\u00f3n inversa', [
       'La inversa $f^{-1}$ deshace lo que hace $f$: si $f(a)=b$, entonces $f^{-1}(b)=a$.',
       'Se calcula escribiendo $y=f(x)$, intercambiando $x$ por $y$ y despejando. Las gr\u00e1ficas de $f$ y $f^{-1}$ son sim\u00e9tricas respecto de la recta $y=x$.',
-      'Casos preparados: $3x+9$, cuya inversa es $\\tfrac{1}{3}x-3$; $\\sqrt{x+2}$, cuya inversa es $x^{2}-2$; $\\dfrac{5x}{2x-1}$, cuya inversa es $\\dfrac{x}{2x-5}$.',
+      'Casos preparados: $3x+9$, cuya inversa es $\\tfrac{1}{3}x-3$; $\\sqrt{x+2}$, cuya inversa es $x^{2}-2$ (con $x\\geq 0$); $\\dfrac{5x}{2x-1}$, cuya inversa es $\\dfrac{x}{2x-5}$.',
       'Detalle esencial: el dominio de $f^{-1}$ es el recorrido de $f$. Compru\u00e9balo con la ra\u00edz cuadrada.'
     ],
       '<div class="ap-row"><label class="ap-lab">Funci\u00f3n</label><select class="ap-sel" data-role="c">' +
@@ -1236,7 +1236,7 @@
       var h = step('Modelo: ' + T('f(x)=' + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
       h += step('Con una compra de ' + T(nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
         nt(Math.floor(x / t))) + ', luego recibe ' + chip(T(nt(f(x)))));
-      h += step(note('Fijate en el salto: hasta ' + T(nt(Math.ceil(x / t) * t)) +
+      h += step(note('Fíjate en el salto: hasta ' + T(nt(Math.ceil(x / t) * t)) +
         ' no aumenta el vale. Comprar un euro m\u00e1s puede no cambiar nada, o cambiarlo todo.'));
       h += plot([{ type: 'fn', f: f, color: '#8e44ad' }],
         { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: -v, ymax: f(Math.max(4 * t, x * 1.3)) + 2 * v });
@@ -1252,7 +1252,7 @@
     var out = shell(root, 'Applet \u00b7 Operaciones con funciones', [
       'Se pueden sumar, restar, multiplicar y dividir funciones punto a punto. El dominio del resultado es la <b>intersecci\u00f3n</b> de los dominios.',
       'En el cociente hay una condici\u00f3n extra: adem\u00e1s hay que quitar los puntos donde el divisor se anula.',
-      'Ejemplo del libro: $f(x)=x^{2}-2x$ y $g(x)=\\dfrac{3}{x}$. Comprueba que $(f\\cdot g)(x)=3x-6$ y que $(f\\cdot g)(2)=0$.',
+      'Ejemplo del libro: $f(x)=x^{2}-2x$ y $g(x)=\\dfrac{3}{x}$. Comprueba que $(f\\cdot g)(x)=3x-6$ para $x\\neq 0$ y que $(f\\cdot g)(2)=0$.',
       'Prueba tambi\u00e9n <code>sqrt(x)</code> con <code>x/(x+1)</code> y busca los puntos problem\u00e1ticos.'
     ], rowText('f', 'f(x) =', 'x^2-2x') + rowText('g', 'g(x) =', '3/x') +
        '<div class="ap-row">' + mini('x0', 'evaluar en x', 2, 0.5) +

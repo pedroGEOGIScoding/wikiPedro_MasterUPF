@@ -417,16 +417,119 @@
   }
 
   /* ---------- presentación de la salida ---------- */
+  /* separa en vertical las etiquetas de fórmulas que se pisan dentro de una gráfica */
+  function despeja(svg) {
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width) return;
+    var fos = Array.prototype.slice.call(svg.querySelectorAll('foreignObject'));
+    if (!fos.length) return;
+    if (!svg.getAttribute('data-vb')) svg.setAttribute('data-vb', svg.getAttribute('viewBox'));
+    else svg.setAttribute('viewBox', svg.getAttribute('data-vb'));
+    fos.forEach(function (fo) {
+      if (fo.hasAttribute('data-y0')) fo.setAttribute('y', fo.getAttribute('data-y0'));
+      else fo.setAttribute('data-y0', fo.getAttribute('y') || 0);
+    });
+    var R = svg.getBoundingClientRect();
+    if (!R.width) return;
+    var k = R.width / svg.viewBox.baseVal.width;
+    var puestos = [];
+    Array.prototype.forEach.call(svg.querySelectorAll('text'), function (t) {
+      var r = t.getBoundingClientRect();
+      if (r.width && (t.textContent || '').trim()) puestos.push({ l: r.left, r: r.right, t: r.top, b: r.bottom });
+    });
+    function choca(c) {
+      return puestos.some(function (q) {
+        var w = Math.min(c.r, q.r) - Math.max(c.l, q.l), h = Math.min(c.b, q.b) - Math.max(c.t, q.t);
+        return w > 1 && h > 1 && w * h > 0.12 * Math.min((c.r - c.l) * (c.b - c.t), (q.r - q.l) * (q.b - q.t));
+      });
+    }
+    var arribaMin = R.top, abajoMax = R.bottom;
+    fos.forEach(function (fo) {
+      var el = fo.querySelector('.katex');
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width) return;
+      var h = r.height + 1, dir = (r.top + r.bottom) / 2 < (R.top + R.bottom) / 2 ? -1 : 1;
+      var pasos = [0, dir * h, dir * 2 * h, -dir * h, -dir * 2 * h, dir * 3 * h];
+      var caja = null, d = 0;
+      for (var i = 0; i < pasos.length; i++) {
+        var c = { l: r.left, r: r.right, t: r.top + pasos[i], b: r.bottom + pasos[i] };
+        if (!choca(c)) { caja = c; d = pasos[i]; break; }
+      }
+      if (!caja) caja = { l: r.left, r: r.right, t: r.top, b: r.bottom };
+      puestos.push(caja);
+      if (d) fo.setAttribute('y', (parseFloat(fo.getAttribute('data-y0')) + d / k).toFixed(1));
+      arribaMin = Math.min(arribaMin, caja.t);
+      abajoMax = Math.max(abajoMax, caja.b);
+    });
+    var sobra = (R.top - arribaMin) / k, falta = (abajoMax - R.bottom) / k;
+    if (sobra > 0.5 || falta > 0.5) {
+      var v = svg.viewBox.baseVal;
+      sobra = Math.max(0, sobra + 2); falta = Math.max(0, falta + 2);
+      svg.setAttribute('viewBox', v.x + ' ' + (v.y - sobra) + ' ' + v.width + ' ' + (v.height + sobra + falta));
+    }
+  }
+
   function autofit(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('.katex-display'), function (d) {
       var k = d.querySelector('.katex');
       if (!k) return;
       k.style.fontSize = '';
+      k.style.whiteSpace = '';
+      d.style.overflowX = d.style.overflowY = d.style.textAlign = k.style.textAlign = '';
+      d.classList.remove('mx-salto');
       if (!d.clientWidth || d.scrollWidth <= d.clientWidth + 1) return;
       var base = parseFloat(getComputedStyle(k).fontSize);
-      var r = Math.max(0.78, (d.clientWidth - 2) / d.scrollWidth);
-      k.style.fontSize = (base * r).toFixed(2) + 'px';
+      var r = (d.clientWidth - 2) / d.scrollWidth;
+      /* una cadena muy larga baja de línea en los signos = ⟹ antes que salirse */
+      if (r < 0.78) {
+        k.style.whiteSpace = 'normal';
+        d.classList.add('mx-salto');
+        if (d.scrollWidth <= d.clientWidth + 1) return;
+        r = (d.clientWidth - 2) / d.scrollWidth;
+      }
+      k.style.fontSize = (base * Math.max(0.78, r)).toFixed(2) + 'px';
+      /* si aun así no cabe (matrices, dos sistemas en paralelo), se desliza desde la izquierda */
+      if (d.scrollWidth > d.clientWidth + 1) {
+        d.style.overflowX = 'auto';
+        d.style.overflowY = 'hidden';
+        d.style.textAlign = 'left';
+        k.style.textAlign = 'left';
+      }
     });
+    /* tablas de los applets que no caben: se compactan antes de recurrir al desplazamiento */
+    Array.prototype.forEach.call((root || document).querySelectorAll('.applet table.ap-tbl, .applet table.ap-tabla'), function (t) {
+      t.classList.remove('mx-compacta');
+      var w = t.parentNode;
+      if (w && w.clientWidth && t.scrollWidth > w.clientWidth + 1) t.classList.add('mx-compacta');
+    });
+    /* cajas de división larga: se reducen un poco y, si no basta, el divisor y el cociente pasan arriba */
+    Array.prototype.forEach.call((root || document).querySelectorAll('.applet .pol-caja-scroll'), function (w) {
+      var t = w.querySelector('table');
+      if (!t) return;
+      w.classList.remove('pol-caja-estrecha');
+      t.style.fontSize = '';
+      if (!w.clientWidth || w.scrollWidth <= w.clientWidth + 1) return;
+      var base = parseFloat(getComputedStyle(t).fontSize);
+      var ajusta = function (min) { t.style.fontSize = (base * Math.max(min, (w.clientWidth - 2) / w.scrollWidth)).toFixed(2) + 'px'; };
+      ajusta(0.82);
+      if (w.scrollWidth <= w.clientWidth + 1) return;
+      w.classList.add('pol-caja-estrecha');
+      t.style.fontSize = '';
+      if (w.scrollWidth > w.clientWidth + 1) ajusta(0.7);
+    });
+    /* figuras propias con lienzo ancho: no dejar que las letras bajen de unos 8 px; si hace falta, se desliza */
+    Array.prototype.forEach.call((root || document).querySelectorAll('.ap-fig > svg'), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.parentNode.clientWidth;
+      if (!vb || !vb.width || !w) return;
+      svg.style.minWidth = '';
+      svg.parentNode.style.overflowX = '';
+      if (w / vb.width >= 0.45) return;
+      svg.style.minWidth = Math.ceil(vb.width * 0.45) + 'px';
+      svg.parentNode.style.overflowX = 'auto';
+      svg.parentNode.scrollLeft = (svg.parentNode.scrollWidth - svg.parentNode.clientWidth) / 2;
+    });
+    Array.prototype.forEach.call((root || document).querySelectorAll('.ap-fig > svg'), despeja);
   }
 
   function decora(out) {
@@ -460,7 +563,9 @@
 
   function ancho(el) {
     var w = el ? el.clientWidth : 0;
-    return w ? Math.max(260, Math.min(720, w - 34)) : 640;
+    /* la zona de salida vacía está oculta: se mide la caja que la contiene */
+    if (!w && el && el.parentNode && el.parentNode.clientWidth) w = el.parentNode.clientWidth - 24;
+    return w ? Math.max(240, Math.min(720, w - 34)) : 640;
   }
 
   /* vuelve a dibujar si cambia el ancho (giro del móvil, pestañas) */
@@ -571,26 +676,52 @@
     var b = '<defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + T + '" width="' + (W - L - R) +
       '" height="' + (H - T - B) + '"/></clipPath></defs>';
     var ejeY = x0 <= 0 && x1 >= 0 ? X(0) : X(x0), ejeX = y0 <= 0 && y1 >= 0 ? Y(0) : Y(y0);
+    /* cajas de los rótulos ya escritos, para que los siguientes no caigan encima */
+    var cajas = [];
+    function caja(x, y, str, size, anchor) {
+      var w = String(str).length * size * 0.56, x0c = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+      return [x0c, y - size * 0.8, x0c + w, y + size * 0.2];
+    }
+    function libre(c) {
+      return c[0] >= 0 && c[2] <= W && c[1] >= 0 && c[3] <= H && !cajas.some(function (q) {
+        return c[0] < q[2] && c[2] > q[0] && c[1] < q[3] && c[3] > q[1];
+      });
+    }
+    function pon(x, y, str, o) {
+      cajas.push(caja(x, y, str, o.size || 13, o.anchor || 'middle'));
+      return texto(x, y, str, o);
+    }
+    /* escribe el rótulo en la primera posición libre de la lista [x, y, anclaje] */
+    function donde(cands, str, o) {
+      var el = cands[0];
+      for (var i = 0; i < cands.length; i++) {
+        if (libre(caja(cands[i][0], cands[i][1], str, o.size || 13, cands[i][2]))) { el = cands[i]; break; }
+      }
+      o.anchor = el[2];
+      return pon(el[0], el[1], str, o);
+    }
+    var nombres = texto(W - R - 6, ejeX - 6, s.nx || 'x', { fill: COL.eje, size: 14 }) +
+      texto(ejeY + 11, T + 11, s.ny || 'y', { fill: COL.eje, size: 14 });
+    cajas.push(caja(W - R - 6, ejeX - 6, s.nx || 'x', 14, 'middle'), caja(ejeY + 11, T + 11, s.ny || 'y', 14, 'middle'));
     var tx = marcas(x0, x1, Math.max(4, Math.floor(W / 60)));
     if (s.enteroX) tx = tx.filter(function (v) { return Math.abs(v - Math.round(v)) < 1e-9; });
     tx.forEach(function (v) {
       b += linea(X(v), T, X(v), H - B, '#eef1f5', 1);
       if (Math.abs(v) > 1e-9 && X(v) > L + 10 && X(v) < W - R - 16) {
-        b += texto(X(v), Math.min(H - 3, ejeX + 15), nu(v, 4), { fill: COL.eje, size: 12 });
+        b += pon(X(v), Math.min(H - 3, ejeX + 15), nu(v, 4), { fill: COL.eje, size: 12 });
       }
     });
     var ty = marcas(y0, y1, Math.max(4, Math.floor(H / 45)));
     var izq = ejeY - 5 < L + 24;
     ty.forEach(function (v) {
       b += linea(L, Y(v), W - R, Y(v), '#eef1f5', 1);
-      if (Math.abs(v) > 1e-9 && Y(v) > T + 12 && Y(v) < H - B - 6) {
-        b += texto(izq ? Math.max(L + 2, ejeY + 5) : ejeY - 5, Y(v) + 4, nu(v, 4),
+      if (Math.abs(v) > 1e-9 && Y(v) > T + (izq ? 22 : 12) && Y(v) < H - B - 6) {
+        b += pon(izq ? Math.max(L + 2, ejeY + 5) : ejeY - 5, Y(v) + 4, nu(v, 4),
           { fill: COL.eje, size: 12, anchor: izq ? 'start' : 'end' });
       }
     });
     b += linea(L, ejeX, W - R, ejeX, COL.eje, 1.5) + linea(ejeY, T, ejeY, H - B, COL.eje, 1.5);
-    b += texto(W - R - 6, ejeX - 6, s.nx || 'x', { fill: COL.eje, size: 14 }) +
-      texto(ejeY + 11, T + 11, s.ny || 'y', { fill: COL.eje, size: 14 });
+    b += nombres;
 
     var g = '<g clip-path="url(#' + id + ')">';
     (s.hlines || []).forEach(function (h) {
@@ -635,30 +766,33 @@
       b += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (p.r || 5) +
         '" fill="' + (p.open ? '#fff' : c) + '" stroke="' + c + '" stroke-width="2.4"/>';
     });
-    var puestos = [];
-    function cabe(px, py) {
-      return !puestos.some(function (q) { return Math.abs(q[0] - px) < 40 && Math.abs(q[1] - py) < 13; });
-    }
+    puntos.forEach(function (p) {
+      cajas.push([X(p.x) - 5, Y(p.y) - 5, X(p.x) + 5, Y(p.y) + 5]);
+    });
     puntos.forEach(function (p) {
       if (!p.label) return;
       var px = X(p.x), py = Y(p.y), largo = String(p.label).length * 6.8;
       var der = px + 8 + largo < W - R;
-      var lx = der ? px + 8 : px - 8, ly = py - 9;
-      if (ly < T + 12) ly = py + 17;
-      if (!cabe(lx, ly)) ly = py + 17;
-      puestos.push([lx, ly]);
-      b += texto(lx, ly, p.label, { anchor: der ? 'start' : 'end', size: 13, halo: true });
+      var a = der ? 'start' : 'end', d = der ? 8 : -8, c = der ? 'end' : 'start';
+      b += donde([[px + d, py - 9 < T + 12 ? py + 17 : py - 9, a], [px + d, py + 17, a], [px - d, py - 9, c],
+        [px - d, py + 17, c], [px + d, py - 24, a], [px + d, py + 32, a], [px, py - 22, 'middle'], [px, py + 30, 'middle'],
+        [px - d, py - 24, c], [px - d, py + 32, c], [px, py - 38, 'middle'], [px, py + 45, 'middle']],
+        p.label, { size: 13, halo: true });
     });
     (s.hlines || []).forEach(function (h) {
       if (h.l && h.y > y0 && h.y < y1) {
-        b += texto(W - R - 4, Y(h.y) - 5, h.l, { anchor: 'end', fill: color(h.color, COL.naranja), weight: 700, halo: true });
+        var yl = Y(h.y);
+        b += donde([[W - R - 4, yl - 5, 'end'], [W - R - 18, yl - 5, 'end'], [W - R - 4, yl + 15, 'end'],
+          [L + 8, yl - 5, 'start'], [L + 8, yl + 15, 'start'], [W - R - 4, yl - 21, 'end'], [W / 2, yl - 6, 'middle']],
+          h.l, { fill: color(h.color, COL.naranja), weight: 700, halo: true });
       }
     });
     (s.vlines || []).forEach(function (v, i) {
       if (v.l && v.x > x0 && v.x < x1) {
-        var der = X(v.x) < W - 80;
-        b += texto(X(v.x) + (der ? 5 : -5), H - B - 20 - (i % 2) * 16, v.l,
-          { anchor: der ? 'start' : 'end', fill: color(v.color, COL.rojo), weight: 700, halo: true });
+        var der = X(v.x) < W - 80, xv = X(v.x) + (der ? 5 : -5), a = der ? 'start' : 'end';
+        var xo = X(v.x) + (der ? -5 : 5), c = der ? 'end' : 'start';
+        b += donde([[xv, H - B - 20 - (i % 2) * 16, a], [xv, H - B - 36 - (i % 2) * 16, a], [xo, H - B - 20, c],
+          [xv, T + 16, a], [xv, H - B - 54, a]], v.l, { fill: color(v.color, COL.rojo), weight: 700, halo: true });
       }
     });
 
@@ -667,10 +801,39 @@
       esc(s.alt || t('Gráfica', 'Gràfica', 'Graph')) + '">' + b + '</svg>' + pie + '</figure>';
   }
 
+  /* ---------- signos en el TeX que generan los applets ---------- */
+  /* «+ -3» pasa a «- 3», «- -1» a «- (-1)», «· -2» a «· (-2)» y «1x» a «x» */
+  var NUM_TEX = '(\\d+(?:\\{,\\}\\d+)?(?:\\\\overline\\{\\d+\\})?|\\\\[dt]?frac\\{(?:[^{}]|\\{[^{}]*\\})*\\}\\{(?:[^{}]|\\{[^{}]*\\})*\\})';
+  var RE_RESTA = new RegExp('-\\s*-\\s*' + NUM_TEX, 'g');
+  var RE_RESTA_L = /-\s*-\s*(\\sqrt\{[^{}]*\}|\\pi|\\varphi|[a-z](?![a-zA-Z]))/g;
+  var RE_POR = new RegExp('(\\\\cdot|\\\\times)\\s*-\\s*' + NUM_TEX, 'g');
+  function signos(tex) {
+    return String(tex)
+      .replace(RE_RESTA, '- (-$1)')
+      .replace(RE_RESTA_L, '- (-$1)')
+      .replace(/\+(?:\s|\\[,;:])*-(?!\s*\\infty)(?=\s*(?:[\d(a-zA-Z{]|\\(?:[dt]?frac|sqrt|left|pi|varphi|log|ln)))/g, '- ')
+      .replace(RE_POR, '$1 (-$2)')
+      .replace(/(^|[^\d.,_^}a-zA-Z\\])1(?=[xyzt](?![a-zA-Z]))/g, '$1');
+  }
+
+  /* mensaje de error: escapa el texto y deja el $...$ listo para KaTeX */
+  function conTex(msg) {
+    return String(msg).split(/(\$[^$\n]+\$)/).map(function (p, i) {
+      return i % 2 ? '<span data-tex="' + esc(p.slice(1, -1)) + '"></span>' : esc(p);
+    }).join('');
+  }
+
   /* ---------- ecuaciones anchas en el texto de la página ---------- */
   var pendiente = null;
   function ajustaPagina() { autofit(document.querySelector('main') || document); }
   window.addEventListener('load', function () { setTimeout(ajustaPagina, 60); });
+  /* las fuentes de KaTeX llegan más tarde y ensanchan las fórmulas: se vuelve a ajustar */
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener('loadingdone', function () {
+      clearTimeout(pendiente);
+      pendiente = setTimeout(ajustaPagina, 80);
+    });
+  }
   window.addEventListener('resize', function () {
     clearTimeout(pendiente);
     pendiente = setTimeout(ajustaPagina, 150);
@@ -685,7 +848,7 @@
     LANG: LANG, COMA: COMA, t: t, kt: kt, esc: esc,
     red: red, nu: nu, escribe: escribe, num: num, lee: lee, leeEntero: leeEntero, texExpr: texExpr, limpiaTex: limpiaTex,
     campo: campo, normaliza: normaliza, ejemplos: ejemplos, aplica: aplica,
-    shell: shell, live: live, decora: decora, autofit: autofit,
+    shell: shell, live: live, decora: decora, autofit: autofit, signos: signos, conTex: conTex,
     ancho: ancho, observa: observa, grafica: grafica, marcas: marcas, COL: COL,
     setAncho: function (w) { ANCHO = w; }
   };

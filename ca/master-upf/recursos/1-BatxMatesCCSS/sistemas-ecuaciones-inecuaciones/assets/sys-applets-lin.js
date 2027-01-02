@@ -132,7 +132,7 @@
   var S = window.SYS;
   if (!S) {
     if (window.console && console.warn) {
-      console.warn('sys-miniaplicacions-lin.js necessita sys-miniaplicacions.js carregat abans.');
+      console.warn('sys-applets-lin.js necessita sys-applets.js carregat abans.');
     }
     return;
   }
@@ -161,7 +161,7 @@
       return decimalAFrac(String(v));
     }
     if (typeof v === 'string') return numTxtAFrac(v);
-    throw Error('No entenc el número «' + v + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
+    throw Error('No entenc el nombre «' + v + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
   }
   function decimalAFrac(s) {
     var neg = s.charAt(0) === '-';
@@ -179,7 +179,7 @@
     var m = s.split('/');
     if (m.length > 2) throw Error('«' + t + '» té massa barres. Una fracció s\'escriu amb una sola barra, per exemple 3/4.');
     if (!/^-?\d+(\.\d+)?$/.test(m[0]) || (m[1] !== undefined && !/^-?\d+(\.\d+)?$/.test(m[1]))) {
-      throw Error('No entenc el número «' + t + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
+      throw Error('No entenc el nombre «' + t + '». Escriu un enter (3), un decimal amb coma (0,5) o una fracció (3/4).');
     }
     var a = decimalAFrac(m[0]);
     if (m[1] === undefined) return a;
@@ -355,7 +355,7 @@
     if (!permitido.test(s)) {
       var malo = s.split('').filter(function (c) { return !permitido.test(c); })[0];
       throw Error('No entenc el símbol «' + malo + '" en "' + txt + '». Usa només números, les incògnites ' +
-        vars.join(', ') + ', els signos + -  ^ ( ) i la barra / per a dividir entre un nombre. Exemple correcte: 2x-3y=5');
+        vars.join(', ') + ', els signes + - * ^ ( ) i la barra / per a dividir entre un nombre. Exemple correcte: 2x-3y=5');
     }
     var i = 0;
     function fin() { return i >= s.length; }
@@ -368,7 +368,7 @@
       while (!fin() && /[0-9.]/.test(ver())) i++;
       var t = s.slice(j, i);
       if (!/^\d+(\.\d+)?$/.test(t)) {
-        throw Error('Número mal escrit a prop de «' + t + '" en "' + txt + '». Exemples vàlids: 3, 2,5 (amb coma) o 7/2.');
+        throw Error('Nombre mal escrit a prop de «' + t + '" en "' + txt + '». Exemples vàlids: 3, 2,5 (amb coma) o 7/2.');
       }
       return decimalAFrac(t);
     }
@@ -376,9 +376,9 @@
       var j = i;
       while (!fin() && /[0-9]/.test(ver())) i++;
       var t = s.slice(j, i);
-      if (!/^\d+$/.test(t)) throw Error('Després del signo ^ té que anar un exponent natural. Exemple: x^2');
+      if (!/^\d+$/.test(t)) throw Error('Després del signe ^ hi ha d\'anar un exponent natural. Exemple: x^2');
       var n = Number(t);
-      if (n > 6) throw Error('En aquesta capa els exponents arriben fins a 6. Revisa «' + txt + '».');
+      if (n > 6) throw Error('Aquí els exponents arriben fins a 6. Revisa «' + txt + '».');
       return n;
     }
     function expresion() {
@@ -433,8 +433,8 @@
 
     var res = expresion();
     if (!fin()) {
-      throw Error('Sobra alguna cosa al final de «' + txt + '»: «' + s.slice(i) + '». ' +
-        'Escriu cada equació amb un sol signo =, per exemple 2x+3y=5.');
+      throw Error('Hi sobra alguna cosa al final de «' + txt + '»: «' + s.slice(i) + '». ' +
+        'Escriu cada equació amb un sol signe =, per exemple 2x+3y=5.');
     }
     return res;
   }
@@ -444,16 +444,16 @@
      ------------------------------------------------------------------ */
   function partePorIgual(txt) {
     var s = normaliza(txt);
-    if (s === '') throw Error('Falta l\'equació. Escríbela amb un signe igual, per exemple 2x+3y=5.');
+    if (s === '') throw Error('Falta l\'equació. Escriu-la amb un signe igual, per exemple 2x+3y=5.');
     var trozos = s.split('=');
     if (trozos.length === 1) {
-      throw Error('A l\'equació "' + txt + '" li falta el signo =. Una equació s\'escriu així: 2x+3y=5.');
+      throw Error('A l\'equació «' + txt + '» li falta el signe =. Una equació s\'escriu així: 2x+3y=5.');
     }
     if (trozos.length > 2) {
-      throw Error('L\'equació «' + txt + '" té ' + (trozos.length - 1) + ' signos =. Escriu només un, per exemple 2x+3y=5.');
+      throw Error('L\'equació «' + txt + '» té ' + (trozos.length - 1) + ' signes =. Escriu-ne només un, per exemple 2x+3y=5.');
     }
     if (trozos[0] === '' || trozos[1] === '') {
-      throw Error('Falta un membre de l\'equació «' + txt + '». Els dos costats del signo = deben tenen contingut, per exemple x=3.');
+      throw Error('Falta un membre de l\'equació «' + txt + '». Els dos costats del signe = han de tenir contingut, per exemple x=3.');
     }
     return trozos;
   }
@@ -480,7 +480,7 @@
       var e = ks[i].split(',').map(Number), suma = 0, j;
       for (j = 0; j < e.length; j++) suma += e[j];
       if (suma > 1) {
-        throw Error('L\'equació «' + txt + '" no és lineal: apareix el terme ' +
+        throw Error('L\'equació «' + txt + '» no és lineal: apareix el terme ' +
           monomioTex(D[ks[i]], ks[i], vars, true).replace(/[\\{}^]/g, '') +
           '. En un sistema lineal les incògnites van soles, sense quadrats ni productes entre elles: ' +
           '2x+3y=5 és lineal, x^2+y=1 o xy=2 no ho són.');
@@ -519,7 +519,7 @@
     var lineas = bruto.split(/[\n;]+/).map(function (l) { return l.trim(); })
       .filter(function (l) { return l !== ''; });
     if (!lineas.length) {
-      throw Error('No heu escrit cap equació. Escriu una equació per línia, per exemple:\n2x+3y=5\nx-y=1');
+      throw Error('No has escrit cap equació. Escriu una equació per línia, per exemple:\n2x+3y=5\nx-y=1');
     }
     if (!vars) {
       var v = [];
@@ -583,7 +583,7 @@
   function parseInec(txt, vars) {
     var s = normaliza(txt);
     if (s === '') {
-      throw Error('Falta la inequació. Escríbela amb <=, >=, < o >, per exemple 2x+3y<=6.');
+      throw Error('Falta la inequació. Escriu-la amb <=, >=, < o >, per exemple 2x+3y<=6.');
     }
     var rel = null, pos2 = -1, cand = ['<=', '>=', '<', '>', '='], k;
     for (k = 0; k < cand.length; k++) {
@@ -591,7 +591,7 @@
       if (p >= 0) { rel = cand[k]; pos2 = p; break; }
     }
     if (!rel) {
-      throw Error('A «' + txt + '" li falta el símbol de desigualtat. Escriu per exemple 2x+3y<=6, x>=0 o y<4.');
+      throw Error('A «' + txt + '» li falta el símbol de desigualtat. Escriu per exemple 2x+3y<=6, x>=0 o y<4.');
     }
     vars = (vars || ['x', 'y']).map(function (q) { return String(q).toLowerCase(); });
     if (vars.length < 2) vars = [vars[0] || 'x', 'y'];
@@ -603,14 +603,14 @@
     var R = parseMulti(der, vars, 'el segon membre de la inequació');
     var D = mpSub(L, R);
     if (mpGrado(D) > 1) {
-      throw Error('La inequació "' + txt + '» no és lineal. En aquest tema les inequacions són del tipus ' +
-        'a x + b i <= c, sense quadrats ni productes d\'incògnites.');
+      throw Error('La inequació «' + txt + '» no és lineal. En aquest tema les inequacions són del tipus ' +
+        'a x + b y <= c, sense quadrats ni productes d\'incògnites.');
     }
     var a = mpCoef(D, [1, 0]), bb = mpCoef(D, [0, 1]);
     var c = mpCoef(D, [0, 0]).opuesto();
     if (cero(a) && cero(bb)) {
-      throw Error('En "' + txt + '» han desaparegut les dues incògnites. Una inequació del recinte ha de contenir x o y, ' +
-        'per exemple x>=0, i>=0 o 2x+y<=8.');
+      throw Error('En «' + txt + '» han desaparegut les dues incògnites. Una inequació del recinte ha de contenir x o y, ' +
+        'per exemple x>=0, y>=0 o 2x+y<=8.');
     }
     return { a: a, b: bb, c: c, rel: rel, txt: String(txt) };
   }
@@ -638,15 +638,15 @@
     if (!(this instanceof Mat)) return new Mat(filas);
     if (filas && filas.a && filas.f !== undefined) filas = filas.a;
     if (!filas || !filas.length) {
-      throw Error('Una matriu necessita almenys una fila. Feu clic a un ratlla d\'arrays, per exemple S.matDe(1,2,3,4).');
+      throw Error('Una matriu necessita almenys una fila. Passa-li un array d\'arrays, per exemple S.matDe([[1,2],[3,4]]).');
     }
     var c = filas[0].length, i, j;
     var a = [];
     for (i = 0; i < filas.length; i++) {
       if (filas[i].length !== c) {
-        throw Error('Totes les files de la matriu tenen el mateix nombre d\'elements: la fila 1 té ' +
+        throw Error('Totes les files de la matriu han de tenir el mateix nombre d\'elements: la fila 1 té ' +
           c + ' i la fila ' + (i + 1) + ' té ' + filas[i].length + '. ' +
-          'Si una equació no porta una incògnita, escriu un 0 en el seu lloc.');
+          'Si una equació no té alguna incògnita, escriu un 0 al seu lloc.');
       }
       var fila = [];
       for (j = 0; j < c; j++) fila.push(F(filas[i][j]));
@@ -728,7 +728,7 @@
   function matPorVector(M, v) {
     M = (M && M.a) ? M : Mat(M);
     if (v.length !== M.c) {
-      throw Error('El vector ha de tenir tantes components' + v.length + ') com a columnes la matriu (' + M.c + ').');
+      throw Error('El vector ha de tenir tants components (' + v.length + ') com columnes té la matriu (' + M.c + ').');
     }
     var r = [], i, k;
     for (i = 0; i < M.f; i++) {
@@ -836,7 +836,7 @@
         }
       }
     }
-    /* ¿alguna fila del tipo 0 0 0 | k con k distinto de 0? */
+    /* ¿alguna fila del tipo 0 0 0 | c con c distinto de 0? */
     var incompat = -1;
     if (aug > 0) {
       for (i = 0; i < A.f; i++) {
@@ -860,8 +860,8 @@
   function det(M) {
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
-      throw Error('Només tenen determinant les matrius quadrades: aquesta és ' + M.f + '×' + M.c +
-        '. Per discutir un sistema amb diferent nombre d\'equacions i incògnites usa el rang (S.rango).');
+      throw Error('Només tenen determinant les matrius quadrades: aquesta és de ' + M.f + '×' + M.c +
+        '. Per discutir un sistema amb diferent nombre d’equacions i incògnites fes servir el rang.');
     }
     var n = M.f, a = M.a;
     if (n === 1) return a[0][0];
@@ -953,7 +953,7 @@
     var M = (A && A.a) ? A : Mat(A);
     if (!b || b.length !== M.f) {
       throw Error('Hi ha ' + M.f + ' equacions però ' + (b ? b.length : 0) +
-        ' termes independents. Cada equació necessita el seu nombre a la dreta del signo =.');
+        ' termes independents. Cada equació necessita el seu nombre a la dreta del signe =.');
     }
     vars = (vars || ['x', 'y', 'z', 't'].slice(0, M.c));
     var Ab = matAmpliada(M, b);
@@ -969,9 +969,9 @@
       out.nombre = 'incompatible';
       out.sol = null;
       out.gl = null;
-      out.texto = 'Com $\\operatorname{rg}(A) = ' + rA + '$ i $\\operatorname{rg}(A|B) = ' + rAb +
+      out.texto = 'Com que $\\operatorname{rg}(A) = ' + rA + '$ i $\\operatorname{rg}(A|B) = ' + rAb +
         '$ són diferents, el sistema és <strong>incompatible</strong>: no té cap solució. ' +
-        'En esglaonar apareix una fila del tipus $0 = k$ amb $k \\neq 0$, que és un absurd.';
+        'En esglaonar apareix una fila del tipus $0 = c$ amb $c \\neq 0$, que és un absurd.';
       out.teorema = 'rg(A) < rg(A|B) ⟹ sistema incompatible (SI)';
       return out;
     }
@@ -980,7 +980,7 @@
       out.nombre = 'compatible determinat';
       out.sol = despejaUnica(G, n);
       out.solTex = vars.map(function (v, i) { return v + ' = ' + fTex(out.sol[i]); }).join(', \\quad ');
-      out.texto = 'Com $\\operatorname{rg}(A) = \\operatorname{rg}(A|B) = ' + rA +
+      out.texto = 'Com que $\\operatorname{rg}(A) = \\operatorname{rg}(A|B) = ' + rA +
         '$ i coincideix amb el nombre d\'incògnites ($n = ' + n + '$), el sistema és ' +
         '<strong>compatible determinat</strong>: té una única solució.';
       out.teorema = 'rg(A) = rg(A|B) = n ⟹ sistema compatible determinat (SCD)';
@@ -991,11 +991,11 @@
     out.param = parametriza(G, n, vars);
     out.sol = null;
     out.solTex = out.param.texParam;
-    out.texto = 'Com $\\operatorname{rg}(A) = \\operatorname{rg}(A|B) = ' + rA +
+    out.texto = 'Com que $\\operatorname{rg}(A) = \\operatorname{rg}(A|B) = ' + rA +
       '$ però hi ha $n = ' + n + '$ incògnites, el sistema és <strong>compatible indeterminat</strong> ' +
-      'amb $' + n + ' - ' + rA + ' = ' + (n - rA) + '$ grado' + (n - rA === 1 ? '' : 's') +
+      'amb $' + n + ' - ' + rA + ' = ' + (n - rA) + '$ grau' + (n - rA === 1 ? '' : 's') +
       ' de llibertat: hi ha infinites solucions, que es descriuen amb ' +
-      (n - rA === 1 ? 'un paràmetre' : (n - rA) + ' PARÀMETRES') + '.';
+      (n - rA === 1 ? 'un paràmetre' : (n - rA) + ' paràmetres') + '.';
     out.teorema = 'rg(A) = rg(A|B) < n ⟹ sistema compatible indeterminat (SCI)';
     return out;
   }
@@ -1052,10 +1052,10 @@
       expr: expr,
       texParam: partes.join(', \\quad '),
       texLista: partes,
-      descripcion: 'Les incògnites ' + libres.map(function (j2) { return vars[j2]; }).join(', ') +
-        ' queden lliures: se\'n diu ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(', ') +
-        ' i les altres s\'escriuen en funció de ' +
-        (libres.length === 1 ? 'aquest paràmetre' : 'aquests paràmetres') + '. Cada valor del paràmetre dóna una solució diferent.',
+      descripcion: libres.length === 1
+        ? 'La incògnita ' + vars[libres[0]] + ' queda lliure: s’anomena ' + PARAMTXT[0] + ' i les altres s’escriuen en funció d’aquest paràmetre. Cada valor del paràmetre dona una solució diferent.'
+        : 'Les incògnites ' + libres.map(function (j2) { return vars[j2]; }).join(' i ') +
+        ' queden lliures: se\'ls anomena ' + libres.map(function (_, k) { return PARAMTXT[k]; }).join(' i ') + ' i les altres s’escriuen en funció d’aquests paràmetres. Cada elecció de valors dona una solució diferent.',
       ejemplo: ejemplo
     };
   }
@@ -1092,12 +1092,12 @@
   function exige2x2(A, b) {
     var M = (A && A.a) ? A : Mat(A);
     if (M.f !== 2 || M.c !== 2) {
-      throw Error('Els mètodes de substitució, igualació i reducció s\'apliquen aquí a sistemes ' +
-        '2 equacions amb 2 incògnites. Aquest sistema és ' + M.f + '×' + M.c +
-        '. Per a 3 incògnites usa el mètode de Gauss (S.resuelve).');
+      throw Error('Els mètodes de substitució, igualació i reducció s\'apliquen aquí a sistemes de ' +
+        '2 equacions amb 2 incògnites. Aquest sistema és de ' + M.f + '×' + M.c +
+        '. Per a 3 incògnites fes servir el mètode de Gauss.');
     }
     if (!b || b.length !== 2) {
-      throw Error('Falten els termes independents: cadascuna de les dues equacions necessita el seu nombre després del signo =.');
+      throw Error('Falten els termes independents: cadascuna de les dues equacions necessita el seu nombre després del signe =.');
     }
     return M;
   }
@@ -1130,16 +1130,16 @@
       var otra = 1 - e0;
       if (!cero(M.a[otra][iv])) {
         aviso = 'En l\'equació (' + (e0 + 1) + ') no apareix la incògnita $' + vars[iv] +
-          '$, així que no es pot aïllar aquí: usem l\'equació (' + (otra + 1) + ').';
+          '$, així que no es pot aïllar allà: usem l\'equació (' + (otra + 1) + ').';
         e0 = otra;
       } else {
         iv = 1 - iv;
         if (cero(M.a[e0][iv])) {
           throw Error('Aquest sistema no té cap equació amb les incògnites necessàries per substituir. ' +
-            'Revisa que hàgiu escrit bé les dues equacions, per exemple 2x+3y=5 i x-y=1.');
+            'Revisa que hagis escrit bé les dues equacions, per exemple 2x+3y=5 i x-y=1.');
         }
-        aviso = 'La incògnita triada no apareix en l\'equació (' + (e0 + 1) + '), així que despleguem $' +
-          vars[iv] + '$ en el seu lloc.';
+        aviso = 'La incògnita triada no apareix en l\'equació (' + (e0 + 1) + '), així que aïllem $' +
+          vars[iv] + '$ al seu lloc.';
       }
     }
     var io = 1 - iv, e1 = 1 - e0;
@@ -1151,7 +1151,7 @@
       tex: sisTex(M, b, vars)
     });
     pasos.push({
-      desc: 'Acomiadaments $' + vars[iv] + '$ en l\'equació (' + (e0 + 1) + ').' + (aviso ? ' ' + aviso : ''),
+      desc: 'Aïllem $' + vars[iv] + '$ en l\'equació (' + (e0 + 1) + ').' + (aviso ? ' ' + aviso : ''),
       tex: despejaTex(a, bb, c, vars[iv], vars[io])
     });
     /* sustituimos: a2·(c - bb·vo)/a + b2·vo = c2  */
@@ -1164,7 +1164,7 @@
         coefVarTex(b2, vars[io], false) + ' = ' + fTex(c2)
     });
     pasos.push({
-      desc: 'Quitem denominadors i agrupem els termes semblants.',
+      desc: 'Traiem denominadors i agrupem els termes semblants.',
       tex: coefVarTex(coefO, vars[io], true) + ' = ' + fTex(rhs)
     });
     var out = { pasos: pasos, metodo: 'sustitucion', despejada: vars[iv], ecuacion: e0 + 1, aviso: aviso, vars: vars };
@@ -1188,7 +1188,7 @@
     }
     var vo = rhs.entre(coefO);
     pasos.push({
-      desc: 'Acomiadaments $' + vars[io] + '$.',
+      desc: 'Aïllem $' + vars[io] + '$.',
       tex: vars[io] + ' = \\dfrac{' + fTex(rhs) + '}{' + fTex(coefO) + '} = ' + fTex(vo)
     });
     var vi = c.menos(bb.por(vo)).entre(a);
@@ -1221,7 +1221,7 @@
         iv = alt;
       } else {
         throw Error('Per igualar cal que la mateixa incògnita aparegui en les dues equacions. ' +
-          'En aquest sistema no ocorre: ressuselvel per substitució (S.sustitucion) o per reducció (S.reduccion).');
+          'En aquest sistema no passa: resol-lo per substitució o per reducció.');
       }
     }
     var io = 1 - iv;
@@ -1230,7 +1230,7 @@
     var pasos = [];
     pasos.push({ desc: 'Partim del sistema.', tex: sisTex(M, b, vars) });
     pasos.push({
-      desc: 'Desplaiem la mateixa incògnita $' + vars[iv] + '$ en les dues equacions.' + (aviso ? ' ' + aviso : ''),
+      desc: 'Aïllem la mateixa incògnita $' + vars[iv] + '$ en les dues equacions.' + (aviso ? ' ' + aviso : ''),
       tex: '\\begin{aligned}' + despejaTex(a1, b1, c1, vars[iv], vars[io]).replace('=', '&=') + ' \\\\ ' +
         despejaTex(a2, b2, c2, vars[iv], vars[io]).replace('=', '&=') + '\\end{aligned}'
     });
@@ -1259,7 +1259,7 @@
     }
     var vo = rhs.entre(coefO);
     var vi = c1.menos(b1.por(vo)).entre(a1);
-    pasos.push({ desc: 'Acomiadaments $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
+    pasos.push({ desc: 'Aïllem $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
     pasos.push({ desc: 'Substituïm en qualsevol de les expressions aïllades.', tex: vars[iv] + ' = ' + fTex(vi) });
     var sol = []; sol[iv] = vi; sol[io] = vo;
     out.tipo = 'SCD'; out.sol = sol;
@@ -1277,7 +1277,7 @@
     if (cero(p) || cero(q)) {
       var alt = 1 - ie;
       if (!cero(M.a[0][alt]) && !cero(M.a[1][alt])) {
-        aviso = 'La incògnita $' + vars[ie] + '$ ja mancada en una equació, així que eliminem $' + vars[alt] + '$.';
+        aviso = 'La incògnita $' + vars[ie] + '$ ja no apareix en una equació, així que eliminem $' + vars[alt] + '$.';
         ie = alt; p = M.a[0][ie]; q = M.a[1][ie];
       }
     }
@@ -1294,7 +1294,7 @@
       m2 = new Frac(L).entre(absF(q));
       /* los signos deben quedar opuestos para que al sumar se cancele */
       if (pos(p) === pos(q)) m2 = m2.opuesto();
-      textoMult = 'El m.c.m. dels coeficients de $' + vars[ie] + '$ ($' + fTex(absF(p)) + '$ y $' +
+      textoMult = 'El m.c.m. dels coeficients de $' + vars[ie] + '$ ($' + fTex(absF(p)) + '$ i $' +
         fTex(absF(q)) + '$) és $' + L + '$: multipliquem la primera equació per $' + fTex(m1) +
         '$ i la segona per $' + fTex(m2) + '$ perquè els coeficients de $' + vars[ie] +
         '$ surtin oposats.';
@@ -1312,7 +1312,7 @@
     var sx = f1[0].mas(f2[0]), sy = f1[1].mas(f2[1]), sc = f1[2].mas(f2[2]);
     var coefO = (io === 0) ? sx : sy;
     pasos.push({
-      desc: 'Summem les dues equacions: la incògnita $' + vars[ie] + '$ desaparece.',
+      desc: 'Summem les dues equacions: la incògnita $' + vars[ie] + '$ desapareix.',
       tex: ecu2Tex(sx, sy, sc, vars)
     });
     var out = { pasos: pasos, metodo: 'reduccion', eliminada: vars[ie], m1: m1, m2: m2, aviso: aviso, vars: vars };
@@ -1327,7 +1327,7 @@
       return out;
     }
     var vo = sc.entre(coefO);
-    pasos.push({ desc: 'Acomiadaments $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
+    pasos.push({ desc: 'Aïllem $' + vars[io] + '$.', tex: vars[io] + ' = ' + fTex(vo) });
     /* volvemos a una ecuación original para la otra incógnita */
     var fil = cero(M.a[0][ie]) ? 1 : 0;
     var vi = F(b[fil]).menos(M.a[fil][io].por(vo)).entre(M.a[fil][ie]);
@@ -1345,10 +1345,10 @@
     var M = (A && A.a) ? A : Mat(A);
     if (M.f !== M.c) {
       throw Error('La regla de Cramer només s\'aplica quan hi ha tantes equacions com incògnites. ' +
-        'Aquest sistema té ' + M.f + ' equacions i ' + M.c + ' incògnites: usa-ho amb el mètode de Gauss.');
+        'Aquest sistema té ' + M.f + ' equacions i ' + M.c + ' incògnites: resol-lo amb el mètode de Gauss.');
     }
     if (!b || b.length !== M.f) {
-      throw Error('Falten termes independents: calen ' + M.f + ' números després de els signos =.');
+      throw Error('Falten termes independents: calen ' + M.f + ' nombres després dels signes =.');
     }
     var vars = ['x', 'y', 'z', 't'].slice(0, M.c);
     var D = det(M), dets = { D: D }, i, j;
@@ -1373,13 +1373,13 @@
           '} = ' + fTex(out.sol[k]);
       }).join(', \\quad ');
       out.comprobacion = compruebaSol(M, b, out.sol);
-      out.texto = 'Com $D = ' + fTex(D) + ' \\neq 0$, el sistema és compatible determinat i la regla de Cramer dóna la solució.';
+      out.texto = 'Com que $D = ' + fTex(D) + ' \\neq 0$, el sistema és compatible determinat i la regla de Cramer dona la solució.';
     } else {
       var d = discute(M, b, vars);
       out.tipo = d.tipo;
       out.sol = d.sol;
       out.discusion = d;
-      out.texto = 'Com $D = 0$, la regla de Cramer no es pot aplicar: cal discutir el sistema amb els rangs. ' +
+      out.texto = 'Com que $D = 0$, la regla de Cramer no es pot aplicar: cal discutir el sistema amb els rangs. ' +
         'Aquí resulta ' + (d.tipo === 'SI' ? 'incompatible' : 'compatible indeterminat') + '.';
     }
     return out;
@@ -1393,7 +1393,7 @@
     var A = F(a), B = F(b), C = F(c === undefined ? 0 : c);
     if (cero(A) && cero(B)) {
       throw Error('Una recta a·x + b·y = c necessita que a o b no sigui 0. ' +
-        'Si escriviu 0x+0y=c no esteu descrivint una recta: reviseu els coeficients.');
+        'Si escrius 0x+0y=c no estàs descrivint una recta: revisa els coeficients.');
     }
     return { a: A, b: B, c: C };
   }
@@ -1451,12 +1451,12 @@
     var rel = q.rel || '<=';
     rel = String(rel).replace('≤', '<=').replace('≥', '>=').replace('=<', '<=').replace('=>', '>=');
     if (['<=', '<', '>=', '>', '='].indexOf(rel) < 0) {
-      throw Error('La relació "' + q.rel + '" no val. Usa "<=", "<", ">=", ">" o "=".');
+      throw Error('La relació «' + q.rel + '» no és vàlida. Usa "<=", "<", ">=", ">" o "=".');
     }
     var a = F(q.a), b = F(q.b), c = F(q.c === undefined ? 0 : q.c);
     if (cero(a) && cero(b)) {
-      throw Error('En la inequació han desaparegut les dues incògnites (a = b = 0). ' +
-        'Escriu alguna cosa com x>=0, i>=0 o 2x+3y<=12.');
+      throw Error('A la inequació han desaparegut les dues incògnites (a = b = 0). ' +
+        'Escriu alguna cosa com x>=0, y>=0 o 2x+3y<=12.');
     }
     return { a: a, b: b, c: c, rel: rel, txt: q.txt };
   }
@@ -1495,7 +1495,7 @@
   function vertices(inecs) {
     var L = (typeof inecs === 'string' ? parseInecs(inecs) : inecs || []).map(normInec);
     if (L.length < 2) {
-      throw Error('Perquè un recinte tingui vèrtexs fan falta almenys dues inequacions. ' +
+      throw Error('Perquè un recinte tingui vèrtexs calen almenys dues inequacions. ' +
         'Escriu per exemple x>=0, y>=0 i x+y<=6.');
     }
     var res = [], i, j;
@@ -1565,8 +1565,8 @@
     var L = (typeof inecs === 'string' ? parseInecs(inecs) : inecs || []).map(normInec);
     f = f || {};
     if (f.p === undefined || f.q === undefined) {
-      throw Error('La funció objectiu s\'escriu com {p, q} per a F = p·x + q·i. ' +
-        'Por ejemplo, para F = 3x + 2y usa {p:3, q:2}.');
+      throw Error('La funció objectiu s\'escriu com {p, q} per a F = p·x + q·y. ' +
+        'Per exemple, per a F = 3x + 2y fes servir {p:3, q:2}.');
     }
     var p = F(f.p), q = F(f.q);
     var V = vertices(L);
@@ -1736,6 +1736,7 @@
   function plano(o) {
     o = o || {};
     var W = o.W || 720, H = o.H || 520;
+    if (S.anchoLienzo && S.anchoLienzo(W) < W) { W = S.anchoLienzo(W); H = Math.min(H, Math.round(W * 1.2)); }
     var mL = o.mL === undefined ? 64 : o.mL;
     var mR = o.mR === undefined ? 30 : o.mR;
     var mT = o.mT === undefined ? (o.titulo ? 50 : 26) : o.mT;
@@ -1774,7 +1775,7 @@
     });
     var curvas = (o.curvas || []).map(function (c) {
       var cu = c.curva || (c.txt ? curva(c.txt) : null);
-      if (!cu) throw Error('Cada elemento de «curvas» necesita su ecuación: {txt:"y=x^2-1"} o {curva: S.curva("x^2+y^2=25")}.');
+      if (!cu) throw Error('Cada element de «curvas» necessita la seva equació: {txt:"y=x^2-1"} o {curva: S.curva("x^2+y^2=25")}.');
       return {
         curva: cu, color: c.color || COL.verde,
         etiqueta: c.etiqueta ? textoPlano(c.etiqueta) : c.etiqueta,
@@ -1837,8 +1838,9 @@
     function Y(v) { return H - mB - (v - ymin) / (ymax - ymin) * IH; }
     function r1(v) { return Math.round(v * 10) / 10; }
 
-    var px2 = o.ticks || pasoBonito(xmax - xmin);
-    var py2 = o.ticksY || o.ticks || pasoBonito(ymax - ymin);
+    /* con lienzo estrecho, marcas más espaciadas */
+    var px2 = o.ticks || pasoBonito((xmax - xmin) * (W < 600 ? 1.6 : 1));
+    var py2 = o.ticksY || o.ticks || pasoBonito((ymax - ymin) * (W < 600 ? 1.6 : 1));
     var b = '';
 
     /* ---------------------------------------------------------------
@@ -1874,7 +1876,10 @@
             yy = e.y + d; xx = e.x + dx2;
             if (yy - size < mT || yy > H - mB) continue;
             caja = cajaTexto(xx, yy, e.s, size, anchor);
-            if (caja.x0 < mL - 8 || caja.x1 > W - mR + 8) continue;
+            /* si se sale por un lado, se empuja hacia dentro */
+            var fuera = caja.x0 < mL - 8 ? mL - 8 - caja.x0 : (caja.x1 > W - mR + 8 ? W - mR + 8 - caja.x1 : 0);
+            if (fuera) { xx += fuera; caja = cajaTexto(xx, yy, e.s, size, anchor); }
+            if (caja.x0 < mL - 9 || caja.x1 > W - mR + 9) continue;
             libre = true;
             for (i2 = 0; i2 < puestas.length; i2++) {
               if (chocanCajas(caja, puestas[i2])) { libre = false; break; }
@@ -2102,12 +2107,12 @@
     p = S.pRecorta(p);
     if (S.pEsCero(p)) return { tipo: 'infinitas', raices: [], grado: -1 };
     var g = S.pGrado(p);
-    if (g === 0) return { tipo: 'ninguna', raices: [], grado: 0 };
+    if (g === 0) return { tipo: 'cap', raices: [], grado: 0 };
     if (g === 1) return { tipo: 'una', grado: 1, raices: [numRac(p[0].opuesto().entre(p[1]))] };
     if (g === 2) {
       var Q = S.solCuadratica(p[2], p[1], p[0]);
       return {
-        tipo: Q.tipo === 'ninguna' ? 'ninguna' : (Q.tipo === 'doble' ? 'doble' : 'dos'),
+        tipo: Q.tipo === 'cap' ? 'cap' : (Q.tipo === 'doble' ? 'doble' : 'dos'),
         grado: 2, disc: Q.disc, cuad: Q,
         raices: Q.raices.map(numIrr)
       };
@@ -2124,7 +2129,7 @@
       raices.push(numRac(resto[0].opuesto().entre(resto[1])));
     }
     raices.sort(function (u, v) { return u.val - v.val; });
-    return { tipo: raices.length ? 'varias' : 'ninguna', grado: g, raices: raices };
+    return { tipo: raices.length ? 'varias' : 'cap', grado: g, raices: raices };
   }
 
   /* Evalúa un polinomio de una variable en un número exacto */
@@ -2165,7 +2170,7 @@
     var D1 = mpCoef(P, [1, 0]), E1 = mpCoef(P, [0, 1]), Ff = mpCoef(P, [0, 0]);
     var g = mpGrado(P);
     if (g > 2) {
-      throw Error('L\'equació «' + texto + '" té grau ' + g + '. En aquest tema els sistemes no lineals ' +
+      throw Error('L\'equació «' + texto + '» té grau ' + g + '. En aquest tema els sistemes no lineals ' +
         'combinen rectes amb paràboles, circumferències o hipèrboles: el grau màxim és 2.');
     }
     var C = {
@@ -2352,7 +2357,7 @@
         if (f1 && f2) {
           var P = S.pResta(f1, f2);
           pasos.push({
-            desc: 'Desplaiem $y$ en les dues equacions i les igualem, perquè les dues valen $y$.',
+            desc: 'Aïllem $y$ en les dues equacions i les igualem, perquè totes dues valen $y$.',
             tex: S.pTex(f1, 'x') + ' = ' + S.pTex(f2, 'x')
           });
           return remataIgualacion(P, f1, c1, c2, pasos);
@@ -2369,7 +2374,7 @@
       /* y = (-k - a x)/b */
       var Q = [lk.opuesto().entre(lb), la.opuesto().entre(lb)];
       pasos.push({
-        desc: 'Desplaiem $y$ en l\'equació lineal.',
+        desc: 'Aïllem $y$ en l\'equació lineal.',
         tex: 'y = ' + S.pTex(S.pRecorta(Q), 'x')
       });
       var P2 = sustituyeMp(otra.poly, 1, Q);
@@ -2383,10 +2388,10 @@
         soluciones.push(parSol(rx, ry));
       });
       if (sol.tipo === 'infinitas') tipoSis = 'infinitas';
-      if (sol.tipo === 'ninguna') tipoSis = 'ninguna';
+      if (sol.tipo === 'cap') tipoSis = 'cap';
     } else {
       var xv = lk.opuesto().entre(la);
-      pasos.push({ desc: 'L\'equació lineal dóna directament el valor de $x$.', tex: 'x = ' + fTex(xv) });
+      pasos.push({ desc: 'L\'equació lineal dona directament el valor de $x$.', tex: 'x = ' + fTex(xv) });
       var P3 = sustituyeMp(otra.poly, 0, [xv]);
       pasos.push({
         desc: 'Substituïm aquest valor en l\'altra equació i resolem en $y$.',
@@ -2395,7 +2400,7 @@
       sol = solUni(P3);
       sol.raices.forEach(function (ry) { soluciones.push(parSol(numRac(xv), ry)); });
       if (sol.tipo === 'infinitas') tipoSis = 'infinitas';
-      if (sol.tipo === 'ninguna') tipoSis = 'ninguna';
+      if (sol.tipo === 'cap') tipoSis = 'cap';
     }
     pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
     return {
@@ -2419,7 +2424,7 @@
       var ry = rx.frac ? evalNum(f1, rx) : numAprox(evalNumFlot(f1, rx.val));
       soluciones.push(parSol(rx, ry));
     });
-    var tipoSis = sol.tipo === 'infinitas' ? 'infinitas' : (soluciones.length ? 'finitas' : 'ninguna');
+    var tipoSis = sol.tipo === 'infinitas' ? 'infinites' : (soluciones.length ? 'finitas' : 'cap');
     pasos.push({ desc: textoSoluciones(soluciones, tipoSis), tex: solucionesTex(soluciones) });
     return {
       pasos: pasos, soluciones: soluciones, tipo: tipoSis, curvas: [c1, c2], uni: sol,
@@ -2449,7 +2454,7 @@
     if (tipo === 'infinitas') return 'Les dues equacions són equivalents: hi ha <strong>infinites solucions</strong>.';
     if (!sols.length) return 'L\'equació no té solució real: les dues corbes <strong>no es tallen</strong>.';
     if (sols.length === 1) return 'Hi ha <strong>una única solució</strong>: les corbes són tangents o es toquen en un punt.';
-    return 'Hi ha <strong>' + sols.length + ' solucions</strong>: cada valor d\'una incògnita s\'emporta a la ' +
+    return 'Hi ha <strong>' + sols.length + ' solucions</strong>: cada valor d\'una incògnita es porta a la ' +
       'expressió aïllada per a obtenir l\'altra. Convé comprovar cada parell en les dues equacions inicials.';
   }
 

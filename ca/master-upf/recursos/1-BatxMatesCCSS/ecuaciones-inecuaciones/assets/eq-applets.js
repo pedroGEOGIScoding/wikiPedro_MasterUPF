@@ -65,7 +65,7 @@
     root.querySelectorAll('[data-tex]').forEach(function (e) {
       if (e.dataset.done) return;
       try {
-        katex.render(e.dataset.tex, e, {
+        katex.render(window.MX && MX.signos ? MX.signos(e.dataset.tex) : e.dataset.tex, e, {
           throwOnError: false,
           displayMode: e.hasAttribute('data-display')
         });
@@ -144,15 +144,15 @@
     if (s === '' || !Number.isFinite(x) || !Number.isInteger(x))
       throw Error((nombre || 'El valor') + ' ha de ser un nombre enter. Exemple: 12');
     if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser almenys ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquesta miniaplicació.');
+    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquest applet.');
     return x;
   }
   function real(v, min, max, nombre) {
     var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
     var x = Number(s);
     if (s === '' || !Number.isFinite(x))
-      throw Error((nombre || 'El valor') + ' ha de ser un número. Escriu la part decimal amb coma o punt: 3,75 o 3.75');
-    if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser major o igual que ' + String(min).replace('.', ',') + '.');
+      throw Error((nombre || 'El valor') + ' ha de ser un nombre. Escriu la part decimal amb coma o amb punt: 3,75 o 3.75');
+    if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser més gran o igual que ' + String(min).replace('.', ',') + '.');
     if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' ha de ser menor o igual que ' + String(max).replace('.', ',') + '.');
     return x;
   }
@@ -160,7 +160,7 @@
   function fraccionTxt(v, nombre) {
     var s = String(v).trim().replace(/\s/g, '');
     if (!/^[+-]?\d+(\/\d+)?$/.test(s))
-      throw Error((nombre || 'La fracció') + ' s\'escriu amb la barra inclinada, numerador i denominador sencers. Exemples: 7/12, -3/4, 5');
+      throw Error((nombre || 'La fracció') + ' s\'escriu amb la barra inclinada, amb numerador i denominador enters. Exemples: 7/12, -3/4, 5');
     var p = s.split('/');
     var b = p.length > 1 ? Number(p[1]) : 1;
     if (b === 0) throw Error('El denominador no pot ser 0: la divisió entre zero no està definida.');
@@ -171,7 +171,7 @@
     if (!s) throw Error('Escriu els nombres separats per espais, comes o punt i coma. Exemple: 2 3,5 -1/2 pi');
     var L = s.split(/[\s;]+|,(?=\s|-?\d*\/)/).filter(Boolean);
     var out = L.map(function (t) { return valorSimbolico(t); });
-    if (max && out.length > max) throw Error('Màxim ' + max + ' números perquè la figura es llegeixi bé.');
+    if (max && out.length > max) throw Error('Màxim ' + max + ' nombres perquè la figura es llegeixi bé.');
     return out;
   }
 
@@ -203,7 +203,7 @@
       v = Math.sqrt(a); tx = '\\sqrt{' + m[1].replace(',', '{,}') + '}';
     } else {
       var x = Number(s.replace(',', '.'));
-      if (!Number.isFinite(x)) throw Error('No entenc «' + t + '». Admeto sencers, decimals (3,5), fraccions (7/4), pi, e, phi i arrels com sqrt2 o raiz(3).');
+      if (!Number.isFinite(x)) throw Error('No entenc «' + t + '». Admeto enters, decimals (3,5), fraccions (7/4), pi, e, phi i arrels com sqrt2 o raiz(3).');
       v = x; tx = String(m ? s : s).replace(',', '{,}');
     }
     if (div !== 1) { v = v / div; tx = '\\dfrac{' + tx + '}{' + div + '}'; }
@@ -298,6 +298,13 @@
     suave: '#f2f7fd'
   };
 
+  /* ancho del panel que se está dibujando: las gráficas se adaptan al móvil */
+  var ANCHO_OUT = 0;
+  function estrecho() { return ANCHO_OUT > 0 && ANCHO_OUT < 480; }
+  /* lienzo máximo para que las letras de 16 unidades no bajen de unos 10 px en pantalla */
+  function anchoLienzo(W) {
+    return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
+  }
   function svgWrap(body, W, H, label, cap) {
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
@@ -355,8 +362,10 @@
     var min = opts.min, max = opts.max;
     var W = opts.W || 1000, H = opts.H || (opts.alto || 220);
     var mx = opts.mx === undefined ? 70 : opts.mx;
+    W = anchoLienzo(W);
+    if (W < 600) mx = Math.round(mx * 0.65);
     var yy = opts.y || Math.round(H * 0.62);
-    if (max <= min) throw Error('L\'extrem dret de la recta ha de ser major que l\'esquerre.');
+    if (max <= min) throw Error('L\'extrem dret de la recta ha de ser més gran que l\'esquerre.');
     function X(v) { return mx + (v - min) / (max - min) * (W - 2 * mx); }
     var b = '';
 
@@ -375,11 +384,15 @@
     /* marcas */
     var paso = opts.paso || (max - min) / 10;
     var ini = Math.ceil(min / paso) * paso;
+    /* si las etiquetas no caben, se rotula una de cada varias marcas */
+    var decEt = opts.dec === undefined ? 2 : opts.dec;
+    var anchoEt = Math.max(etq(min, decEt).length, etq(max, decEt).length) * (opts.sizeEt || 17) * 0.58 + 6;
+    var cada = Math.max(1, Math.ceil(anchoEt / ((W - 2 * mx) * paso / (max - min))));
     for (var v = ini; v <= max + 1e-9; v += paso) {
       var x = X(v);
       var mayor = Math.abs(v / paso - Math.round(v / paso)) < 1e-9;
       b += line(x, yy - (mayor ? 9 : 5), x, yy + (mayor ? 9 : 5), COL.gris, 1.6);
-      if (opts.etiquetas !== false) {
+      if (opts.etiquetas !== false && Math.round(v / paso) % cada === 0) {
         var et = Math.abs(v) < 1e-9 ? '0' : etq(v, opts.dec === undefined ? 2 : opts.dec);
         b += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris });
       }
@@ -399,7 +412,7 @@
           '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
       }
     });
-    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: 20, weight: '700', fill: COL.azulOsc }) + b;
+    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: Math.max(13, Math.min(20, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
     return svgWrap(b, W, H, opts.label || 'Recta real', opts.cap);
   }
 
@@ -409,7 +422,13 @@
               puntos:[{x,y,col,tex}], rectas:[{y}|{x}], cap }
      ------------------------------------------------------------------ */
   function ejes(opts) {
-    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58;
+    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58, kx = 1, ky = 1;
+    var W0 = W, H0 = H;
+    W = anchoLienzo(W);
+    if (W < W0) {
+      H = Math.min(H, Math.round(W * 1.15)); m = Math.min(m, 50);
+      kx = W / W0; ky = H / H0;
+    }
     var xmin = opts.xmin, xmax = opts.xmax, ymin = opts.ymin, ymax = opts.ymax;
     function X(v) { return m + (v - xmin) / (xmax - xmin) * (W - 2 * m); }
     function Y(v) { return H - m - (v - ymin) / (ymax - ymin) * (H - 2 * m); }
@@ -417,13 +436,15 @@
 
     var px = opts.paso || Math.max(1, Math.round((xmax - xmin) / 10));
     var py = opts.pasoY || Math.max(1, Math.round((ymax - ymin) / 8));
+    var cadaX = Math.max(1, Math.ceil((Math.max(etq(xmin, 0).length, etq(xmax, 0).length) * 9.3 + 6) / ((W - 2 * m) * px / (xmax - xmin))));
+    var cadaY = Math.max(1, Math.ceil(20 / ((H - 2 * m) * py / (ymax - ymin))));
     for (var v = Math.ceil(xmin / px) * px; v <= xmax; v += px) {
       b += line(X(v), m, X(v), H - m, COL.guia, 1);
-      b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
+      if (Math.round(v / px) % cadaX === 0) b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
     }
     for (var w = Math.ceil(ymin / py) * py; w <= ymax; w += py) {
       b += line(m, Y(w), W - m, Y(w), COL.guia, 1);
-      b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
+      if (Math.round(w / py) % cadaY === 0) b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
     }
     if (ymin <= 0 && ymax >= 0) b += line(m, Y(0), W - m, Y(0), COL.eje, 2.2);
     if (xmin <= 0 && xmax >= 0) b += line(X(0), m, X(0), H - m, COL.eje, 2.2);
@@ -438,7 +459,7 @@
         dentro = true;
       }
       b += path(d, c.col || COL.azul, c.w || 3, 'none', c.dash);
-      if (c.label) b += '<foreignObject x="' + (c.lx || W - 250) + '" y="' + (c.ly || 70) + '" width="200" height="40">' +
+      if (c.label) b += '<foreignObject x="' + (c.lx ? Math.max(0, Math.min(c.lx * kx, W - 200)) : W - 250) + '" y="' + (c.ly ? c.ly * ky : 70) + '" width="200" height="40">' +
         '<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:19px;color:' + (c.col || COL.azul) + '">' +
         '<span data-tex="' + esc(c.label) + '"></span></div></foreignObject>';
     });
@@ -609,14 +630,16 @@
       Object.keys(ctl).forEach(function (k) {
         if (ctl[k] && typeof ctl[k]._sincroniza === 'function') ctl[k]._sincroniza();
       });
+      ANCHO_OUT = out.clientWidth || node.clientWidth;
       try {
         var html = compute(values(), ctl, out, api);
         if (html !== undefined && html !== null) {
           out.innerHTML = texifica(html);
           tex(out);
+          if (window.MX && MX.autofit) MX.autofit(out);
         }
       } catch (e) {
-        out.innerHTML = '<div class="mx-bad ap-err">' + esc(e.message) + '</div>';
+        out.innerHTML = '<div class="mx-bad ap-err">' + (window.MX ? MX.conTex(e.message) : esc(e.message)) + '</div>';
         tex(out);
         (window.EQ && window.EQ.log ? window.EQ.log : []).push({ applet: title, error: e.message });
       }
@@ -800,8 +823,8 @@
     var permitido = new RegExp('^[0-9' + v + '\\+\\-\\*\\^\\(\\)\\./]*$');
     if (!permitido.test(s)) {
       var malo = s.split('').filter(function (c) { return !permitido.test(c); })[0];
-      throw Error('No entenc el símbol «' + malo + '». Usa només números, la lletra ' + v +
-        ', els signos + -  ^ ( ) i la barra / per a dividir entre un nombre. Exemple: 2x^3-x/2+5');
+      throw Error('No entenc el símbol «' + malo + '». Usa només nombres, la lletra ' + v +
+        ', els signes + - * ^ ( ) i la barra / per dividir entre un nombre. Exemple: 2x^3-x/2+5');
     }
     var i = 0;
     function fin() { return i >= s.length; }
@@ -812,7 +835,7 @@
       var j = i;
       while (!fin() && /[0-9.]/.test(ver())) i++;
       var txt = s.slice(j, i);
-      if (!/^\d+(\.\d+)?$/.test(txt)) throw Error('Número mal escrit a prop de «' + txt + '». Exemples vàlids: 3, 2.5, 7/2');
+      if (!/^\d+(\.\d+)?$/.test(txt)) throw Error('Nombre mal escrit a prop de «' + txt + '». Exemples vàlids: 3, 2.5, 7/2');
       if (txt.indexOf('.') >= 0) {                    /* decimal exacto -> fracción */
         var pd = txt.split('.');
         var den = Math.pow(10, pd[1].length);
@@ -824,7 +847,7 @@
       var j = i;
       while (!fin() && /[0-9]/.test(ver())) i++;
       var t = s.slice(j, i);
-      if (!/^\d+$/.test(t)) throw Error('Després de ^ té que anar un exponent natural. Exemple: x^3');
+      if (!/^\d+$/.test(t)) throw Error('Després de ^ hi ha d\'anar un exponent natural. Exemple: x^3');
       var n = Number(t);
       if (n > 12) throw Error('En aquest applet els exponents arriben fins a 12.');
       return n;
@@ -878,7 +901,7 @@
     }
 
     var res = expresion();
-    if (!fin()) throw Error('Sobra alguna cosa al final: «' + s.slice(i) + '». Exemple correcte: 2x^3-5x+1');
+    if (!fin()) throw Error('Hi sobra alguna cosa al final: «' + s.slice(i) + '». Exemple correcte: 2x^3-5x+1');
     if (pGrado(res) > 12) throw Error('En aquest applet el grau màxim és 12.');
     return pRecorta(res);
   }
@@ -1219,10 +1242,10 @@
         (p[i].n === 1n && p[i].d === 1n ? '' : (p[i].n === -1n && p[i].d === 1n ? '-' : p[i].tex(true))) +
         v + (i > 1 ? '^{' + i + '}' : '');
       h += '<span class="' + cl + '"><span class="pol-term-x">' + K(t) + '</span>' +
-        '<span class="pol-term-g">' + (i === 0 ? 'independent' : 'grado ' + i) + '</span></span>';
+        '<span class="pol-term-g">' + (i === 0 ? 'independent' : 'grau ' + i) + '</span></span>';
     }
     if (!hay) h += '<span class="pol-term"><span class="pol-term-x">' + K('0') + '</span>' +
-      '<span class="pol-term-g">nulo</span></span>';
+      '<span class="pol-term-g">nul</span></span>';
     return h + '</div>';
   }
 
@@ -1247,7 +1270,7 @@
     h += '</tr></tbody></table>';
     var cap = opts.cap === undefined
       ? 'Fila 1: coeficients ordenats de major a menor grau, amb els zeros dels termes que falten. Fila 2: cada valor es multiplica per ' +
-        K(R2.r.tex(true)) + '. Fila 3: suma de les dues anteriors. L\'última casella és la resta.'
+        K(R2.r.tex(true)) + '. Fila 3: suma de les dues anteriors. L\'última casella és el residu.'
       : opts.cap;
     return h + (cap ? '<p class="pol-ruf-cap">' + cap + '</p>' : '');
   }
@@ -1452,7 +1475,7 @@
           '<span data-tex="' + esc(numTex(v)) + '"></span></div></foreignObject>';
       });
     });
-    if (C.esVacio()) b += txt(W / 2, yy - 42, 'El conjunt solució està buit', { s: 22, a: 'middle', c: COL.rojo, w: 700 });
+    if (C.esVacio()) b += txt(W / 2, yy - 42, 'El conjunt solució és buit', { s: 22, a: 'middle', c: COL.rojo, w: 700 });
     return svgWrap(b, W, H, opts.label || 'Conjunt solució sobre la recta real', opts.cap);
   }
 
@@ -1475,7 +1498,7 @@
     var A = parsePol(izqTxt), B = parsePol(derTxt);
     var D = pResta(A, B);
     var pasos = [];
-    pasos.push({ t: 'Pas tot al primer membre', tex: pTex(D) + ' = 0' });
+    pasos.push({ t: 'Passo tot al primer membre', tex: pTex(D) + ' = 0' });
     var den = 1n;
     D.forEach(function (c) { den = den * c.d / bmcd(den, c.d); });
     if (den !== 1n) {
@@ -1485,9 +1508,9 @@
     var g = pGrado(D);
     if (g === 1) {
       var a = D[1], b = D[0];
-      pasos.push({ t: 'Agrupo la incògnita i els números', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
+      pasos.push({ t: 'Agrupo la incògnita i els nombres', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
       var S = solLineal(a, b);
-      pasos.push({ t: 'Desplaçament', tex: S.tex });
+      pasos.push({ t: 'Aïllo', tex: S.tex });
       return { grado: 1, pasos: pasos, sol: S, poli: D };
     }
     return { grado: g, pasos: pasos, poli: D };
@@ -1523,7 +1546,7 @@
       R.raices = [new Irr(-B, 0, 1, 2 * A)];
       R.conj = Conj.puntos([R.raices[0].val()]);
     } else {
-      R.tipo = 'ninguna'; R.raices = []; R.conj = Conj.vacio();
+      R.tipo = 'cap'; R.raices = []; R.conj = Conj.vacio();
     }
     R.exacta = disc >= 0 && (simplRaiz(disc) || {}).dentro === 1;
     R.suma = new Frac(BigInt(-B), BigInt(A));
@@ -1536,7 +1559,7 @@
     return pTex(pDe([c, b, a]).map(function (f) { return f; })).replace(/x/g, v) + ' = 0';
   }
   function raicesTex(R) {
-    if (R.tipo === 'ninguna') return '\\varnothing';
+    if (R.tipo === 'cap') return '\\varnothing';
     return R.raices.map(function (r, i) { return v0(R, i) + ' = ' + r.tex(); }).join(', \\quad ');
   }
   function v0(R, i) { return R.tipo === 'doble' ? 'x_1 = x_2' : 'x_' + (i + 1); }
@@ -1558,7 +1581,7 @@
           rama.motivo = 'dues solucions';
           if (t.esRacional() && t.frac().esCuadrado && t.frac().esCuadrado()) rama.exacta = true;
         } else if (tv === 0) { rama.valores = [0]; rama.motivo = 'una solució'; }
-        else { rama.valores = []; rama.motivo = 'cap: un valor parell d\'una potència parell no pot ser negatiu'; }
+        else { rama.valores = []; rama.motivo = 'cap: una potència d’exponent parell no pot ser negativa'; }
       } else {
         rama.valores = [Math.cbrt(tv)];
         rama.motivo = 'una solució';
@@ -1696,9 +1719,9 @@
      E10 · ecuaciones trigonométricas elementales
      ================================================================== */
   var TRIG_NOT = {
-    sen: { tex: '\\operatorname{sen}', f: Math.sin, per: 2 },
+    sen: { tex: '\\operatorname{sin}', f: Math.sin, per: 2 },
     cos: { tex: '\\cos', f: Math.cos, per: 2 },
-    tg: { tex: '\\operatorname{tg}', f: Math.tan, per: 1 }
+    tg: { tex: '\\operatorname{tan}', f: Math.tan, per: 1 }
   };
   /* ángulos notables: valor -> {tex, rad} */
   var NOTABLES = [
@@ -1803,7 +1826,7 @@
     var g = pGrado(p);
     if (g === 2) {                              /* añade raíces irracionales */
       var Q = solCuadratica(p[2], p[1], p[0]);
-      if (Q.tipo !== 'ninguna' && !ceros.length) {
+      if (Q.tipo !== 'cap' && !ceros.length) {
         Q.raices.forEach(function (r) { ceros.push({ v: r.val(), tex: r.tex(), tipo: 'cero' }); });
       }
     }
@@ -1847,7 +1870,7 @@
     cab.forEach(function (c, i) { h += (i ? '<th>' : '<th class="eq-th-lab">') + c + '</th>'; });
     h += '</tr></thead><tbody><tr><th>Signe de ' + K(etiqueta || 'f(x)') + '</th>';
     fila1.forEach(function (c) { h += '<td>' + c + '</td>'; });
-    h += '</tr><tr><th>Cumple ' + K(RELS[T.rel].tex + ' 0') + '?</th>';
+    h += '</tr><tr><th>Compleix ' + K(RELS[T.rel].tex + ' 0') + '?</th>';
     fila2.forEach(function (c) { h += '<td>' + c + '</td>'; });
     return h + '</tr></tbody></table>';
   }
@@ -1975,7 +1998,7 @@
     expr: expr, terminosHTML: terminosHTML, ruffiniHTML: ruffiniHTML,
     divisionLargaHTML: divisionLargaHTML,
     resultado: resultado, badge: badge, kvs: kvs, tabla: tabla, paso: paso,
-    shell: shell, log: [],
+    shell: shell, estrecho: estrecho, anchoLienzo: anchoLienzo, log: [],
     monta: monta
   };
 

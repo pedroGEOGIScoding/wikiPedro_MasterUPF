@@ -225,11 +225,12 @@
 
         var lista = E.pasos, det = '';
         for (var m = 1; m < lista.length; m++) {
-          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + at + ' + ' +
-            coef(p, g - m).tex(true) + ' = ' + lista[m].tex(true) + '$';
+          var ck = coef(p, g - m), neg = ck.n < 0n;
+          det += (m > 1 ? '<br>' : '') + '$' + lista[m - 1].tex(true) + ' \\cdot ' + (a.n < 0n ? '\\left(' + at + '\\right)' : at) +
+            (neg ? ' - ' + ck.opuesto().tex(true) : ' + ' + ck.tex(true)) + ' = ' + lista[m].tex(true) + '$';
         }
         h += S.paso(1, 'El acumulado arranca en el coeficiente principal $' + coef(p, g).tex(true) +
-          '$ y en cada casilla se <b>multiplica por ' + at + ' y se suma el coeficiente siguiente</b>:' +
+          '$ y en cada casilla se <b>multiplica por $' + at + '$ y se suma el coeficiente siguiente</b>:' +
           (det ? '<br>' + det : ''), 'ap-paso-clave');
         h += S.paso(2, 'El último acumulado es el valor numérico: $P(' + at + ') = ' + E.valor.tex(true) + '$.');
         h += S.paso(3, 'Por qué funciona: basta sacar factor común $x$ repetidamente,' +
@@ -427,7 +428,7 @@
           throw Error('En este modelo el valor de x tiene sentido entre ' + M.min + ' y ' + M.max + '. Prueba con otro número.');
         var E = S.pEval(p, x);
         var h = S.expr(M.nombre, 'P(x) = ' + T(p));
-        h += S.resultado(K(E.valor.tex(true) + '\\;\\text{' + M.ud + '}'), 'valor para $x = ' + x.tex(true) + '$');
+        h += S.resultado(K(E.valor.tex(true)) + ' ' + M.ud, 'valor para $x = ' + x.tex(true) + '$');
         h += '<div class="mx-info">' + M.expl + '</div>';
 
         var filas = [];
@@ -512,7 +513,7 @@
         h += S.paso(resta ? 3 : 2, gr === g
           ? 'El grado de la suma es el mayor de los dos grados, porque los coeficientes principales no se han cancelado.'
           : 'Los coeficientes de grado $' + g + '$ eran opuestos y se han anulado: el grado ha <b>bajado</b>. ' +
-          'Al sumar polinomios el grado nunca aumenta, pero puede disminuir.', 'ap-paso-clave');
+          'El grado de la suma nunca supera al mayor de los dos, pero puede ser menor.', 'ap-paso-clave');
         return h;
       });
   };

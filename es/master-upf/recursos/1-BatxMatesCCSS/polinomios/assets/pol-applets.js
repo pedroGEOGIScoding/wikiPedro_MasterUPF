@@ -65,7 +65,7 @@
     root.querySelectorAll('[data-tex]').forEach(function (e) {
       if (e.dataset.done) return;
       try {
-        katex.render(e.dataset.tex, e, {
+        katex.render(window.MX && MX.signos ? MX.signos(e.dataset.tex) : e.dataset.tex, e, {
           throwOnError: false,
           displayMode: e.hasAttribute('data-display')
         });
@@ -314,6 +314,13 @@
     suave: '#f2f7fd'
   };
 
+  /* ancho del panel que se está dibujando: las gráficas se adaptan al móvil */
+  var ANCHO_OUT = 0;
+  function estrecho() { return ANCHO_OUT > 0 && ANCHO_OUT < 480; }
+  /* lienzo máximo para que las letras de 16 unidades no bajen de unos 10 px en pantalla */
+  function anchoLienzo(W) {
+    return ANCHO_OUT > 0 ? Math.min(W, Math.max(340, Math.round((ANCHO_OUT - 43) / 0.6))) : W;
+  }
   function svgWrap(body, W, H, label, cap) {
     return '<div class="ap-fig"><svg role="img" aria-label="' + esc(label) +
       '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
@@ -371,6 +378,8 @@
     var min = opts.min, max = opts.max;
     var W = opts.W || 1000, H = opts.H || (opts.alto || 220);
     var mx = opts.mx === undefined ? 70 : opts.mx;
+    W = anchoLienzo(W);
+    if (W < 600) mx = Math.round(mx * 0.65);
     var yy = opts.y || Math.round(H * 0.62);
     if (max <= min) throw Error('El extremo derecho de la recta debe ser mayor que el izquierdo.');
     function X(v) { return mx + (v - min) / (max - min) * (W - 2 * mx); }
@@ -391,11 +400,15 @@
     /* marcas */
     var paso = opts.paso || (max - min) / 10;
     var ini = Math.ceil(min / paso) * paso;
+    /* si las etiquetas no caben, se rotula una de cada varias marcas */
+    var decEt = opts.dec === undefined ? 2 : opts.dec;
+    var anchoEt = Math.max(etq(min, decEt).length, etq(max, decEt).length) * (opts.sizeEt || 17) * 0.58 + 6;
+    var cada = Math.max(1, Math.ceil(anchoEt / ((W - 2 * mx) * paso / (max - min))));
     for (var v = ini; v <= max + 1e-9; v += paso) {
       var x = X(v);
       var mayor = Math.abs(v / paso - Math.round(v / paso)) < 1e-9;
       b += line(x, yy - (mayor ? 9 : 5), x, yy + (mayor ? 9 : 5), COL.gris, 1.6);
-      if (opts.etiquetas !== false) {
+      if (opts.etiquetas !== false && Math.round(v / paso) % cada === 0) {
         var et = Math.abs(v) < 1e-9 ? '0' : etq(v, opts.dec === undefined ? 2 : opts.dec);
         b += txt(x, yy + 32, et, { size: opts.sizeEt || 17, fill: COL.gris });
       }
@@ -415,7 +428,7 @@
           '<span data-tex="' + esc(p.tex) + '"></span></div></foreignObject>';
       }
     });
-    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: 20, weight: '700', fill: COL.azulOsc }) + b;
+    if (opts.titulo) b = txt(W / 2, 30, esc(opts.titulo), { size: Math.max(13, Math.min(20, Math.floor((W - 16) / (String(opts.titulo).length * 0.55)))), weight: '700', fill: COL.azulOsc }) + b;
     return svgWrap(b, W, H, opts.label || 'Recta real', opts.cap);
   }
 
@@ -425,7 +438,13 @@
               puntos:[{x,y,col,tex}], rectas:[{y}|{x}], cap }
      ------------------------------------------------------------------ */
   function ejes(opts) {
-    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58;
+    var W = opts.W || 940, H = opts.H || 560, m = opts.m || 58, kx = 1, ky = 1;
+    var W0 = W, H0 = H;
+    W = anchoLienzo(W);
+    if (W < W0) {
+      H = Math.min(H, Math.round(W * 1.15)); m = Math.min(m, 50);
+      kx = W / W0; ky = H / H0;
+    }
     var xmin = opts.xmin, xmax = opts.xmax, ymin = opts.ymin, ymax = opts.ymax;
     function X(v) { return m + (v - xmin) / (xmax - xmin) * (W - 2 * m); }
     function Y(v) { return H - m - (v - ymin) / (ymax - ymin) * (H - 2 * m); }
@@ -433,13 +452,15 @@
 
     var px = opts.paso || Math.max(1, Math.round((xmax - xmin) / 10));
     var py = opts.pasoY || Math.max(1, Math.round((ymax - ymin) / 8));
+    var cadaX = Math.max(1, Math.ceil((Math.max(etq(xmin, 0).length, etq(xmax, 0).length) * 9.3 + 6) / ((W - 2 * m) * px / (xmax - xmin))));
+    var cadaY = Math.max(1, Math.ceil(20 / ((H - 2 * m) * py / (ymax - ymin))));
     for (var v = Math.ceil(xmin / px) * px; v <= xmax; v += px) {
       b += line(X(v), m, X(v), H - m, COL.guia, 1);
-      b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
+      if (Math.round(v / px) % cadaX === 0) b += txt(X(v), H - m + 26, etq(v, 0), { size: 16, fill: COL.gris });
     }
     for (var w = Math.ceil(ymin / py) * py; w <= ymax; w += py) {
       b += line(m, Y(w), W - m, Y(w), COL.guia, 1);
-      b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
+      if (Math.round(w / py) % cadaY === 0) b += txt(m - 12, Y(w) + 6, etq(w, 0), { size: 16, fill: COL.gris, anchor: 'end' });
     }
     if (ymin <= 0 && ymax >= 0) b += line(m, Y(0), W - m, Y(0), COL.eje, 2.2);
     if (xmin <= 0 && xmax >= 0) b += line(X(0), m, X(0), H - m, COL.eje, 2.2);
@@ -454,7 +475,7 @@
         dentro = true;
       }
       b += path(d, c.col || COL.azul, c.w || 3, 'none', c.dash);
-      if (c.label) b += '<foreignObject x="' + (c.lx || W - 250) + '" y="' + (c.ly || 70) + '" width="200" height="40">' +
+      if (c.label) b += '<foreignObject x="' + (c.lx ? Math.max(0, Math.min(c.lx * kx, W - 200)) : W - 250) + '" y="' + (c.ly ? c.ly * ky : 70) + '" width="200" height="40">' +
         '<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:19px;color:' + (c.col || COL.azul) + '">' +
         '<span data-tex="' + esc(c.label) + '"></span></div></foreignObject>';
     });
@@ -619,14 +640,16 @@
       return v;
     }
     function run() {
+      ANCHO_OUT = out.clientWidth || node.clientWidth;
       try {
         var html = compute(values(), ctl, out, api);
         if (html !== undefined && html !== null) {
           out.innerHTML = texifica(html);
           tex(out);
+          if (window.MX && MX.autofit) MX.autofit(out);
         }
       } catch (e) {
-        out.innerHTML = '<div class="mx-bad ap-err">' + esc(e.message) + '</div>';
+        out.innerHTML = '<div class="mx-bad ap-err">' + (window.MX ? MX.conTex(e.message) : esc(e.message)) + '</div>';
         tex(out);
         window.POL.log.push({ applet: title, error: e.message });
       }
@@ -1267,40 +1290,39 @@
     return h + (cap ? '<p class="pol-ruf-cap">' + cap + '</p>' : '');
   }
 
-  /* División larga en formato monoespaciado clásico */
+  /* División larga en caja, una columna por grado, con las fórmulas en KaTeX */
   function divisionLargaHTML(A, B, v) {
     v = v || 'x';
-    function pl(p) {                                  /* texto plano de un polinomio */
-      p = pRecorta(p);
-      if (pEsCero(p)) return '0';
-      var s = '', primero = true;
-      for (var i = p.length - 1; i >= 0; i--) {
-        var c = p[i];
-        if (c.n === 0n) continue;
-        var neg = c.n < 0n;
-        var abs = new Frac(neg ? -c.n : c.n, c.d);
-        s += primero ? (neg ? '-' : '') : (neg ? ' - ' : ' + ');
-        if (!(i > 0 && abs.n === 1n && abs.d === 1n)) s += abs.txt();
-        if (i === 1) s += v; else if (i > 1) s += v + '^' + i;
-        primero = false;
-      }
-      return s;
+    var D = pDiv(A, B), gA = Math.max(pGrado(A), 0);
+    function term(c, k, signo) {
+      var neg = c.n < 0n, abs = new Frac(neg ? -c.n : c.n, c.d);
+      var cuerpo = k === 0 ? abs.tex(true) : ((abs.n === 1n && abs.d === 1n ? '' : abs.tex(true)) + v + (k > 1 ? '^{' + k + '}' : ''));
+      return (neg ? '-' : (signo ? '+' : '')) + cuerpo;
     }
-    var D = pDiv(A, B);
-    var lineas = [];
-    var cab = pl(A);
-    var anchoIzq = Math.max(cab.length, 20) + 2;
-    lineas.push(pad(cab, anchoIzq) + '| ' + pl(B));
-    lineas.push(pad('', anchoIzq) + '| ' + pl(D.q));
-    lineas.push(rep('-', anchoIzq) + '+' + rep('-', Math.max(pl(B).length, pl(D.q).length) + 2));
-    D.pasos.forEach(function (s) {
-      lineas.push(pad('-(' + pl(s.producto) + ')', anchoIzq));
-      lineas.push(pad(pl(s.resto), anchoIzq));
+    /* fila de un polinomio: cambia = signos opuestos (los productos se suman) */
+    function fila(p, cambia, desde, clase, lado) {
+      var q = pRecorta(p), cero = pEsCero(q), primero = true, h = '<tr class="' + clase + '">';
+      for (var k = gA; k >= 0; k--) {
+        var c = q[k], txt = '';
+        if (!cero && c && c.n !== 0n) {
+          if (cambia) c = new Frac(-c.n, c.d);
+          txt = K(term(c, k, cambia || !primero));
+          primero = false;
+        } else if (cero && k === 0) txt = K('0');
+        h += '<td' + (k <= desde ? ' class="pol-caja-op"' : '') + '>' + txt + '</td>';
+      }
+      return h + (lado || '<td class="pol-caja-libre"></td>') + '</tr>';
+    }
+    var h = '<div class="pol-caja-scroll"><p class="pol-caja-cab">Divisor: ' + K(pTex(B)) + ' · Cociente: ' + K(pTex(D.q)) + '</p><table class="pol-caja"><tbody>';
+    h += fila(A, false, -1, 'pol-caja-d', '<td class="pol-caja-div">' + K(pTex(B)) + '</td>');
+    var parcial = pGrado(A);
+    D.pasos.forEach(function (p, i) {
+      h += fila(p.producto, true, parcial, 'pol-caja-prod', i === 0 ? '<td class="pol-caja-coc">' + K(pTex(D.q)) + '</td>' : '');
+      h += fila(p.resto, false, -1, i === D.pasos.length - 1 ? 'pol-caja-resto' : 'pol-caja-parcial', '');
+      parcial = pGrado(p.resto);
     });
-    return '<div class="pol-mono">' + esc(lineas.join('\n')) + '</div>';
+    return h + '</tbody></table></div><p class="pol-ruf-cap">Cada producto se escribe con el signo cambiado, así que basta con sumar las dos filas. El cociente se escribe debajo del divisor.</p>';
   }
-  function pad(s, n) { while (s.length < n) s += ' '; return s; }
-  function rep(c, n) { var s = ''; for (var i = 0; i < n; i++) s += c; return s; }
 
   /* ==================================================================
      9 · applet de diagnóstico (siempre en el núcleo)
@@ -1383,7 +1405,7 @@
     expr: expr, terminosHTML: terminosHTML, ruffiniHTML: ruffiniHTML,
     divisionLargaHTML: divisionLargaHTML,
     resultado: resultado, badge: badge, kvs: kvs, tabla: tabla, paso: paso,
-    shell: shell,
+    shell: shell, estrecho: estrecho, anchoLienzo: anchoLienzo,
     log: []
   };
 

@@ -619,7 +619,10 @@
             celdas: [
               '$V_{' + (i + 1) + '}$',
               '$' + w.tex.split('\\Rightarrow')[0] + '$',
-              '$' + fTex(p) + '\\cdot' + fTex(w.x) + ' + ' + fTex(q) + '\\cdot' + fTex(w.y) + '$',
+              '$' + (function () {
+                var par = function (f) { var t = fTex(f); return t.charAt(0) === '-' ? '\\left(' + t + '\\right)' : t; };
+                return fTex(p) + '\\cdot' + par(w.x) + ' + ' + par(q) + '\\cdot' + par(w.y);
+              })() + '$',
               '<b>$' + fTex(w.valor) + '$</b>',
               (esMax ? S.badge('máximo', 'si') : '') + (esMin ? S.badge('mínimo', 'info') : '')
             ]
@@ -1070,7 +1073,11 @@
       pide: 'Escribe SCD, SCI o SI.',
       modo: 'texto',
       clave: D.tipo,
-      alias: { SCD: ['scd', 'compatible determinado', 'determinado'], SCI: ['sci', 'compatible indeterminado', 'indeterminado'], SI: ['si', 'incompatible'] },
+      alias: {
+        SCD: ['scd', 'compatible determinado', 'determinado', 'compatible determinat', 'determinat', 'consistent and determinate', 'consistent determinate', 'determinate', 'independent', 'consistent independent'],
+        SCI: ['sci', 'compatible indeterminado', 'indeterminado', 'compatible indeterminat', 'indeterminat', 'consistent and indeterminate', 'consistent indeterminate', 'indeterminate', 'dependent', 'consistent dependent'],
+        SI: ['si', 'incompatible', 'inconsistent']
+      },
       pista: 'Compara las razones $\\dfrac{a}{a\'}$, $\\dfrac{b}{b\'}$ y $\\dfrac{c}{c\'}$, o calcula el determinante de la matriz de coeficientes.',
       explica: function () {
         var hh = S.expr('Sistema', S.sisTex(S.matDe(A), B, ['x', 'y']));
@@ -1186,7 +1193,7 @@
           hh += S.paso(i + 1, p.desc + (p.op ? ' &nbsp; ' + K(p.op) : '') + KD(S.matTex(p.M)));
         });
         hh += S.paso(G.pasos.length + 1,
-          'Quedan <strong>' + rg + '</strong> pivote' + (rg === 1 ? '' : 's') + ', así que ' +
+          'Hay <strong>' + rg + '</strong> pivote' + (rg === 1 ? '' : 's') + ', así que ' +
           K('\\operatorname{rg}(A) = ' + rg) + '.', 'ap-paso-clave');
         return hh;
       }
@@ -1240,7 +1247,10 @@
       pide: 'Escribe <code>sí</code> o <code>no</code>.',
       modo: 'texto',
       clave: ok ? 'SI' : 'NO',
-      alias: { SI: ['si', 'sí', 'cumple', 'verdadero', 'v'], NO: ['no', 'falso', 'f', 'no cumple'] },
+      alias: {
+        SI: ['si', 'sí', 'cumple', 'verdadero', 'v', 'yes', 'y', 'true', 'compleix', 'cert', 'it does'],
+        NO: ['no', 'falso', 'f', 'no cumple', 'fals', 'false', 'no compleix', 'it does not']
+      },
       pista: 'Sustituye las coordenadas del punto en el primer miembro y compara con el segundo.',
       explica: function () {
         var val = I.a.por(fr(x0)).mas(I.b.por(fr(y0)));

@@ -301,7 +301,7 @@
    -------------------------------------------------------------------- */
 .applet .ap-grid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: .9rem;
   margin: .6rem 0;
 }
@@ -521,25 +521,52 @@
   margin: 0 0 .25rem;
   font-size: .8rem;
   font-weight: 700;
-  letter-spacing: .02em;
-  text-transform: uppercase;
   color: #4a5b6d;
 }
 
-/* 9.2 · Caja de la regla de Ruffini y de la división larga: monoespaciada */
-.applet .pol-mono {
-  margin: .55rem 0;
-  padding: .75rem .9rem;
-  background: #fbfcfe;
-  border: 1px solid #d3ddea;
-  border-radius: 9px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.02rem;
-  line-height: 1.5;
+/* 9.2 · División larga en caja: una columna por grado */
+.applet .pol-caja-scroll { overflow-x: auto; margin: .55rem 0 .2rem; }
+.applet .pol-caja-cab { display: none; margin: 0 0 .35rem; font-size: .92rem; }
+.applet .pol-caja-estrecha .pol-caja-cab { display: block; }
+.applet .pol-caja-estrecha .pol-caja td { padding: .18em .16em; }
+.applet .pol-caja-estrecha td.pol-caja-div,
+.applet .pol-caja-estrecha tr td.pol-caja-coc { display: none; }
+.applet table.pol-caja {
+  display: table;
+  border-collapse: collapse;
+  width: auto !important;
+  max-width: none;
+  overflow: visible;
+  margin: 0;
+  font-size: 1.05rem;
   color: #1f2937;
-  white-space: pre;
-  overflow-x: auto;
 }
+.applet .pol-caja td {
+  border: 0;
+  padding: .22em .4em;
+  text-align: right;
+  white-space: nowrap;
+  background: transparent;
+}
+.applet .pol-caja tr.pol-caja-prod td { color: #12385f; }
+.applet .pol-caja tr.pol-caja-prod td.pol-caja-op { border-bottom: 2px solid #1f2937; }
+.applet .pol-caja tr.pol-caja-resto td:not(.pol-caja-libre) { font-weight: 700; color: #8a5300; background: #fdf1d8; }
+.applet .pol-caja td.pol-caja-div {
+  text-align: left;
+  border-left: 3px solid #1f2937;
+  border-bottom: 3px solid #1f2937;
+  padding-left: .8rem;
+  font-weight: 700;
+  color: #0d5c3a;
+}
+.applet .pol-caja tr.pol-caja-prod td.pol-caja-coc {
+  text-align: left;
+  border-left: 3px solid #1f2937;
+  padding-left: .8rem;
+  font-weight: 700;
+  color: #12385f;
+}
+.applet .pol-caja td.pol-caja-libre { padding: 0; }
 
 /* 9.3 · Tabla de Ruffini dibujada con celdas */
 .applet .pol-ruf {

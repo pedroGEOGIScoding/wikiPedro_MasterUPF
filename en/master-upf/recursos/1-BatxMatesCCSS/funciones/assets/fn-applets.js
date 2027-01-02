@@ -51,10 +51,6 @@
   function T(t) { return '$' + t + '$'; }
   function TD(t) { return '$$' + t + '$$'; }
 
-  function head(title, bullets) {
-    return '<div class="ap-head"><h4 class="ap-title">' + title + '</h4><ul class="ap-help">' +
-      bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
-  }
   function errBox(m) { return '<div class="ap-err">Warning: ' + m + '</div>'; }
   function step(h) { return '<div class="ap-step">' + h + '</div>'; }
   function warnStep(h) { return '<div class="ap-step ap-warn">' + h + '</div>'; }
@@ -73,7 +69,7 @@
   function nt(x) {
     if (x === null || x === undefined || !isFinite(x)) return '\\text{undefined}';
     var y = nz(x), r = Math.round(y * 1e4) / 1e4;
-    return Number.isInteger(r) ? String(r) : String(r).replace('.', '{,}');
+    return Number.isInteger(r) ? String(r) : String(r).replace('.', '.');
   }
 
   function qt(x) {
@@ -99,6 +95,8 @@
 
   /* Expresion de usuario a LaTeX aproximado, para mostrarla bonita. */
   function toTex(src) {
+    var bueno = window.MX && MX.texExpr(src);
+    if (bueno) return bueno;
     var s = String(src);
     s = s.replace(/\bsqrt\(([^()]*)\)/g, '\\sqrt{$1}');
     s = s.replace(/\bcbrt\(([^()]*)\)/g, '\\sqrt[3]{$1}');
@@ -181,18 +179,20 @@
       if (s[i] === '(') {
         i++;
         var v = expr();
-        if (s[i] !== ')') throw new Error('close a parenthesis.');
+        if (s[i] !== ')') throw new Error('a closing parenthesis is missing.');
         i++;
         return v;
       }
       if (s[i] === '|') {
         i++;
         var w = expr();
-        if (s[i] !== '|') throw new Error('it is necessary to close the absolute value bar.');
+        if (s[i] !== '|') throw new Error('the closing absolute value bar is missing.');
         i++;
         return function (x) { return Math.abs(w(x)); };
       }
       /* nombre: funcion, constante o variable */
+      if (s[i] === 'x') { i += 1; return function (x) { return x; }; }
+      if (s.substr(i, 2) === 'pi') { i += 2; return function () { return Math.PI; }; }
       var m = /^[a-zA-Z][a-zA-Z0-9]*/.exec(s.slice(i));
       if (m) {
         var name = m[0];
@@ -204,22 +204,22 @@
           if (s[i] !== '(') throw new Error('after <code>' + name + '</code> a parenthesis is needed.');
           i++;
           var arg = expr();
-          if (s[i] !== ')') throw new Error('the parenthesis of <code>' + name + '</code>.');
+          if (s[i] !== ')') throw new Error('a closing parenthesis is missing for <code>' + name + '</code>.');
           i++;
           var g = FUNCS[name];
           return function (x) { return g(arg(x)); };
         }
         if (name === 'e') { i += 1; return function () { return Math.E; }; }
-        throw new Error('i don\'t know <code>' + name + '</code>. Usa <code>sqrt</code>, <code>cbrt</code>, <code>abs</code>, <code>ln</code>, <code>log</code>, <code>exp</code>.');
+        throw new Error('I don\'t recognize <code>' + name + '</code>. Use <code>sqrt</code>, <code>cbrt</code>, <code>abs</code>, <code>ln</code>, <code>log</code>, <code>exp</code>.');
       }
       var num = /^\d+(\.\d+)?/.exec(s.slice(i));
       if (num) { i += num[0].length; var val = parseFloat(num[0]); return function () { return val; }; }
-      throw new Error('i don\'t understand the character."' + (s[i] || 'final') + '» in the position ' + (i + 1) + '.');
+      throw new Error('I don\'t understand the character “' + (s[i] || 'final') + '” at position ' + (i + 1) + '.');
     }
     function bin(a, b, op) { return function (x) { return op(a(x), b(x)); }; }
 
     var f = expr();
-    if (i < s.length) throw new Error('there is more character »' + s[i] + '» in the position ' + (i + 1) + '.');
+    if (i < s.length) throw new Error('there is an extra character “' + s[i] + '” at position ' + (i + 1) + '.');
     /* prueba de humo */
     try { f(1); } catch (e) { throw new Error('the expression cannot be evaluated.'); }
     return f;
@@ -262,21 +262,175 @@
     return { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
   }
 
+  /* raíces en [a,b]: cambios de signo, muestras exactas y raíces dobles */
   function zeros(f, a, b) {
-    var out = [], prev = safe(f, a), n = 2000;
-    for (var k = 1; k <= n; k++) {
-      var x = a + (b - a) * k / n, cur = safe(f, x);
-      if (!isNaN(prev) && !isNaN(cur) && prev * cur < 0) {
-        var lo = a + (b - a) * (k - 1) / n, hi = x;
-        for (var j = 0; j < 60; j++) {
-          var m = (lo + hi) / 2;
-          if (safe(f, lo) * safe(f, m) <= 0) hi = m; else lo = m;
-        }
-        out.push(snap((lo + hi) / 2));
+    var out = [], n = 4000, ys = [], k;
+    function X(k) { return a + (b - a) * k / n; }
+    for (k = 0; k <= n; k++) ys.push(safe(f, X(k)));
+    function mete(r) {
+      r = snap(r);
+      if (Math.abs(r) < 1e-9) r = 0;
+      if (out.length < 15 && !out.some(function (o) { return Math.abs(o - r) < (b - a) / n * 1.5; })) out.push(r);
+    }
+    for (k = 0; k <= n; k++) {
+      var y = ys[k], lo, hi, j, m;
+      if (isNaN(y)) continue;
+      if (Math.abs(y) < 1e-10) { mete(X(k)); continue; }
+      if (k > 0 && !isNaN(ys[k - 1]) && ys[k - 1] * y < 0) {
+        lo = X(k - 1); hi = X(k);
+        for (j = 0; j < 60; j++) { m = (lo + hi) / 2; if (safe(f, lo) * safe(f, m) <= 0) hi = m; else lo = m; }
+        if (Math.abs(safe(f, (lo + hi) / 2)) < 1e-6) mete((lo + hi) / 2);  /* no son raíces los saltos ni los polos */
+        continue;
       }
-      prev = cur;
+      if (k > 0 && k < n && Math.abs(y) < 0.05 && Math.abs(y) <= Math.abs(ys[k - 1]) && Math.abs(y) <= Math.abs(ys[k + 1])) {
+        lo = X(k - 1); hi = X(k + 1);
+        for (j = 0; j < 80; j++) {
+          var m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+          if (Math.abs(safe(f, m1)) < Math.abs(safe(f, m2))) hi = m2; else lo = m1;
+        }
+        if (Math.abs(safe(f, (lo + hi) / 2)) < 1e-7) mete((lo + hi) / 2);
+      }
     }
     return out;
+  }
+
+  /* dominio observado en [a,b]: tramos con extremos afinados */
+  function afina(x) {
+    var r = Math.round(x * 1e4) / 1e4;
+    if (Math.abs(r - x) < 2e-6) return r === 0 ? 0 : r;
+    var c = snap(x);
+    return Math.abs(c - x) < 1e-7 ? c : x;
+  }
+  function tramos(f, a, b) {
+    var N = 4000, xs = [], y = [], k, j, m, cortes = {};
+    for (k = 0; k <= N; k++) xs.push(a + (b - a) * k / N);
+    /* puntos "de libro" (enteros, medios, tercios…) que no existen: huecos aislados */
+    [1, 2, 3, 4, 5, 10].forEach(function (d) {
+      if ((b - a) * d > 2000) return;
+      for (var q = Math.ceil(a * d); q <= b * d; q++) {
+        var c = q / d;
+        if (isNaN(safe(f, c)) && !isNaN(safe(f, c - 1e-6)) && !isNaN(safe(f, c + 1e-6))) xs.push(c);
+      }
+    });
+    xs.sort(function (u, v) { return u - v; });
+    xs = xs.filter(function (v, i) { return !i || v - xs[i - 1] > 1e-9; });
+    var n = xs.length - 1;
+    function X(k) { return xs[k]; }
+    for (k = 0; k <= n; k++) y.push(safe(f, X(k)));
+    function borde(xd, xu) {
+      for (var j = 0; j < 60; j++) { var m = (xd + xu) / 2; if (isNaN(safe(f, m))) xu = m; else xd = m; }
+      var c = afina((xd + xu) / 2);
+      return { x: c, cerrado: !isNaN(safe(f, c)) };
+    }
+    for (k = 1; k <= n; k++) {          /* polos que caen entre dos muestras */
+      if (isNaN(y[k - 1]) || isNaN(y[k])) continue;
+      var l = X(k - 1), h = X(k);
+      if (y[k - 1] * y[k] < 0) {
+        for (j = 0; j < 60; j++) {
+          m = (l + h) / 2;
+          var ym = safe(f, m);
+          if (isNaN(ym)) break;
+          if (ym * safe(f, l) <= 0) h = m; else l = m;
+        }
+        var c = (l + h) / 2, vc = safe(f, c);
+        if (isNaN(vc) || Math.abs(vc) > 1e3 * (1 + Math.max(Math.abs(y[k - 1]), Math.abs(y[k])))) cortes[k] = afina(c);
+      } else if (k < n && !isNaN(y[k + 1]) && Math.abs(y[k]) > 200 && Math.abs(y[k]) >= Math.abs(y[k - 1]) && Math.abs(y[k]) >= Math.abs(y[k + 1])) {
+        l = X(k - 1); h = X(k + 1);
+        for (j = 0; j < 80; j++) {
+          var m1 = l + (h - l) / 3, m2 = h - (h - l) / 3;
+          if (Math.abs(safe(f, m1)) < Math.abs(safe(f, m2))) l = m1; else h = m2;
+        }
+        var q = (l + h) / 2;
+        if (isNaN(safe(f, q)) || Math.abs(safe(f, q)) > 1e8) cortes[q > X(k) ? k + 1 : k] = afina(q);
+      }
+    }
+    var out = [], cur = null;
+    for (k = 0; k <= n; k++) {
+      if (cortes[k] !== undefined && cur) {
+        cur.hi = { x: cortes[k], cerrado: false }; out.push(cur); cur = null;
+        if (!isNaN(y[k])) cur = { lo: { x: cortes[k], cerrado: false }, ys: [] };
+      }
+      if (!isNaN(y[k])) {
+        if (!cur) cur = { lo: k === 0 ? { x: a, cerrado: true, borde: true } : borde(X(k), X(k - 1)), ys: [] };
+        cur.ys.push(y[k]);
+      } else if (cur) {
+        cur.hi = borde(X(k - 1), X(k)); out.push(cur); cur = null;
+      }
+    }
+    if (cur) { cur.hi = { x: b, cerrado: true, borde: true }; out.push(cur); }
+    return out;
+  }
+  /* infinito = true: el tramo que llega al borde de la ventana sigue hasta ∞ */
+  function texTramos(L, infinito) {
+    if (!L.length) return '\\varnothing';
+    if (infinito && L.length === 1 && L[0].lo.borde && L[0].hi.borde) return '\\mathbb{R}';
+    return L.map(function (r) {
+      var izq = infinito && r.lo.borde ? '\\left(-\\infty' : (r.lo.cerrado ? '\\left[' : '\\left(') + nt(r.lo.x);
+      var der = infinito && r.hi.borde ? '+\\infty\\right)' : nt(r.hi.x) + (r.hi.cerrado ? '\\right]' : '\\right)');
+      return izq + ',\\ ' + der;
+    }).join('\\cup ');
+  }
+  /* recorrido observado: une los valores de cada tramo y detecta las ramas infinitas */
+  function limiteLateral(f, x, s) {
+    var v1 = safe(f, x + s * 1e-2), v2 = safe(f, x + s * 1e-4), v3 = safe(f, x + s * 1e-6);
+    if (isNaN(v1) || isNaN(v2) || isNaN(v3)) return NaN;
+    var d1 = Math.abs(v2 - v1), d2 = Math.abs(v3 - v2);
+    if (d2 > 0.5 && d2 >= 0.5 * d1) return v3 > v2 ? Infinity : -Infinity;
+    var v4 = safe(f, x + s * 1e-8);
+    return !isNaN(v4) && Math.abs(v4 - v3) <= Math.max(d2, 1e-9) ? v4 : v3;
+  }
+  function recorridoDe(f, L) {
+    var I = L.map(function (r) {
+      var min = Math.min.apply(null, r.ys), max = Math.max.apply(null, r.ys), minI = true, maxI = true;
+      [[r.lo, 1], [r.hi, -1]].forEach(function (e) {
+        var q = e[0], v;
+        if (q.borde) return;
+        if (q.cerrado) { v = safe(f, q.x); }
+        else {
+          v = limiteLateral(f, q.x, e[1]);
+          if (isNaN(v)) return;
+          if (v === Infinity) { max = v; return; }
+          if (v === -Infinity) { min = v; return; }
+          if (Math.abs(v - afina(v)) < 1e-5) v = afina(v);
+        }
+        if (v < min - 1e-9) { min = v; minI = !!q.cerrado; }
+        else if (v > max + 1e-9) { max = v; maxI = !!q.cerrado; }
+        else if (!q.cerrado) {
+          if (Math.abs(v - min) < 2e-2 && r.ys.every(function (y) { return y >= v - 1e-6; })) { min = v; minI = false; }
+          else if (Math.abs(v - max) < 2e-2 && r.ys.every(function (y) { return y <= v + 1e-6; })) { max = v; maxI = false; }
+        }
+      });
+      return { min: min, max: max, minI: minI && isFinite(min), maxI: maxI && isFinite(max) };
+    }).sort(function (p, q) { return p.min - q.min; });
+    var u = [];
+    I.forEach(function (r) {
+      var t = u[u.length - 1];
+      if (t && (r.min < t.max - 1e-6 || (Math.abs(r.min - t.max) <= 1e-6 && (r.minI || t.maxI)))) {
+        if (r.max > t.max) { t.max = r.max; t.maxI = r.maxI; }
+        if (Math.abs(r.min - t.min) <= 1e-6) t.minI = t.minI || r.minI;
+      } else u.push({ min: r.min, max: r.max, minI: r.minI, maxI: r.maxI });
+    });
+    return u;
+  }
+  function texRec(R) {
+    if (R.length === 1 && R[0].min === -Infinity && R[0].max === Infinity) return '\\mathbb{R}';
+    return R.map(function (r) {
+      if (r.min !== -Infinity && Math.abs(r.max - r.min) < 1e-9) return '\\left\\{' + nt(afina(r.min)) + '\\right\\}';
+      return (r.minI ? '\\left[' : '\\left(') + (r.min === -Infinity ? '-\\infty' : nt(afina(r.min))) + ',\\ ' +
+        (r.max === Infinity ? '+\\infty' : nt(afina(r.max))) + (r.maxI ? '\\right]' : '\\right)');
+    }).join('\\cup ');
+  }
+  /* ventana vertical legible aunque la función se dispare */
+  function ventanaY(L) {
+    var v = [];
+    L.forEach(function (r) { v = v.concat(r.ys); });
+    if (!v.length) return [-6, 6];
+    v.sort(function (a, b) { return a - b; });
+    var lo = v[Math.floor(v.length * 0.03)], hi = v[Math.floor(v.length * 0.97)];
+    if (v[v.length - 1] - v[0] < 3 * (hi - lo) + 4) { lo = v[0]; hi = v[v.length - 1]; }
+    lo = Math.min(lo, -0.5); hi = Math.max(hi, 0.5);
+    var m = (hi - lo) * 0.1;
+    return [lo - m, hi + m];
   }
 
   function symmetry(f) {
@@ -288,7 +442,7 @@
       if (Math.abs(a - b) > 1e-6) par = false;
       if (Math.abs(a + b) > 1e-6) impar = false;
     });
-    if (!tested) return 'without data';
+    if (!tested) return 'no data';
     if (par && impar) return 'nula';
     if (par) return 'par';
     if (impar) return 'impar';
@@ -303,67 +457,26 @@
 
   function plot(items, w, opts) {
     w = w || W0; opts = opts || {};
-    var W = 520, H = 380, pad = 30;
-    function sx(x) { return pad + (x - w.xmin) / (w.xmax - w.xmin) * (W - 2 * pad); }
-    function sy(y) { return H - pad - (y - w.ymin) / (w.ymax - w.ymin) * (H - 2 * pad); }
-    var g = '', t;
-
-    var stepX = niceStep(w.xmax - w.xmin), stepY = niceStep(w.ymax - w.ymin);
-    for (t = Math.ceil(w.xmin / stepX) * stepX; t <= w.xmax; t += stepX)
-      g += '<line x1="' + sx(t).toFixed(1) + '" y1="' + pad + '" x2="' + sx(t).toFixed(1) + '" y2="' + (H - pad) + '" stroke="#eef2f7"/>';
-    for (t = Math.ceil(w.ymin / stepY) * stepY; t <= w.ymax; t += stepY)
-      g += '<line x1="' + pad + '" y1="' + sy(t).toFixed(1) + '" x2="' + (W - pad) + '" y2="' + sy(t).toFixed(1) + '" stroke="#eef2f7"/>';
-
-    g += '<line x1="' + pad + '" y1="' + sy(0).toFixed(1) + '" x2="' + (W - pad) + '" y2="' + sy(0).toFixed(1) + '" stroke="#94a3b8" stroke-width="1.6"/>';
-    g += '<line x1="' + sx(0).toFixed(1) + '" y1="' + pad + '" x2="' + sx(0).toFixed(1) + '" y2="' + (H - pad) + '" stroke="#94a3b8" stroke-width="1.6"/>';
-
+    var g = { x0: w.xmin, x1: w.xmax, y0: w.ymin, y1: w.ymax, curvas: [], vlines: [], hlines: [], segs: [], pts: [],
+      alt: opts.alt || 'graph of the function', iguales: !!opts.iguales };
     items.forEach(function (it) {
       if (!it) return;
-      if (it.type === 'fn') {
-        var d = '', pen = false, prevY = null, N = 700;
-        for (var k = 0; k <= N; k++) {
-          var x = w.xmin + (w.xmax - w.xmin) * k / N;
-          var y = safe(it.f, x);
-          var outOf = isNaN(y) || y < w.ymin - (w.ymax - w.ymin) || y > w.ymax + (w.ymax - w.ymin);
-          var jump = (prevY !== null && !isNaN(y) && Math.abs(y - prevY) > (w.ymax - w.ymin) * 0.6);
-          if (outOf || jump) { pen = false; prevY = isNaN(y) ? null : y; continue; }
-          d += (pen ? 'L' : 'M') + sx(x).toFixed(1) + ',' + sy(y).toFixed(1) + ' ';
-          pen = true; prevY = y;
-        }
-        g += '<path d="' + d + '" fill="none" stroke="' + (it.color || '#2a76dd') +
-          '" stroke-width="' + (it.width || 2.5) + '"' + (it.dash ? ' stroke-dasharray="6 4"' : '') + '/>';
-      }
-      if (it.type === 'vline') {
-        g += '<line x1="' + sx(it.x).toFixed(1) + '" y1="' + pad + '" x2="' + sx(it.x).toFixed(1) +
-          '" y2="' + (H - pad) + '" stroke="' + (it.color || '#e63946') + '" stroke-width="1.6" stroke-dasharray="5 4"/>';
-      }
-      if (it.type === 'hline') {
-        g += '<line x1="' + pad + '" y1="' + sy(it.y).toFixed(1) + '" x2="' + (W - pad) +
-          '" y2="' + sy(it.y).toFixed(1) + '" stroke="' + (it.color || '#e63946') + '" stroke-width="1.6" stroke-dasharray="5 4"/>';
-      }
-      if (it.type === 'seg') {
-        g += '<line x1="' + sx(it.x1).toFixed(1) + '" y1="' + sy(it.y1).toFixed(1) +
-          '" x2="' + sx(it.x2).toFixed(1) + '" y2="' + sy(it.y2).toFixed(1) +
-          '" stroke="' + (it.color || '#2a9d8f') + '" stroke-width="' + (it.width || 9) +
-          '" opacity="' + (it.opacity === undefined ? 0.85 : it.opacity) + '"' +
-          (it.dash ? ' stroke-dasharray="5 4"' : '') + ' stroke-linecap="butt"/>';
-      }
-      if (it.type === 'points') {
-        (it.pts || []).forEach(function (p) {
-          g += '<circle cx="' + sx(p[0]).toFixed(1) + '" cy="' + sy(p[1]).toFixed(1) + '" r="5" fill="' +
-            (it.fill || '#e63946') + '" stroke="#fff" stroke-width="1.4"/>';
-          if (it.labels) {
-            g += '<text x="' + (sx(p[0]) + 7).toFixed(1) + '" y="' + (sy(p[1]) - 7).toFixed(1) +
-              '" font-size="11.5" fill="#334155">(' + nice(p[0]) + ', ' + nice(p[1]) + ')</text>';
-          }
-        });
-      }
+      var c = it.color === '#cbd5e1' ? '#a3afbd' : it.color;
+      if (it.type === 'fn') g.curvas.push({ f: function (x) { return safe(it.f, x); }, color: c, w: it.width, dash: it.dash ? '7 5' : null });
+      if (it.type === 'vline') g.vlines.push({ x: it.x, color: c });
+      if (it.type === 'hline') g.hlines.push({ y: it.y, color: c });
+      if (it.type === 'seg') g.segs.push({ x1: it.x1, y1: it.y1, x2: it.x2, y2: it.y2, color: c || '#2a9d8f', w: it.width || 9,
+        op: it.opacity === undefined ? 0.6 : it.opacity, dash: it.dash ? '5 4' : null });
+      if (it.type === 'points') (it.pts || []).forEach(function (q) {
+        g.pts.push({ x: q[0], y: q[1], color: it.fill, open: !!it.open, label: it.labels ? '(' + nice(q[0]) + (MX.COMA ? '; ' : ', ') + nice(q[1]) + ')' : null });
+      });
     });
-    return '<svg class="ap-fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-      (opts.alt || 'graph of the function') + '">' + g + '</svg>';
+    g.W = MX.ancho(ZONA);
+    g.H = Math.max(230, Math.min(420, Math.round(g.W * (opts.iguales ? 0.8 : 0.66))));
+    return MX.grafica(g);
   }
 
-  function nice(v) { return String(Math.round(v * 100) / 100).replace('.', ','); }
+  function nice(v) { return String(Math.round(v * 100) / 100).replace('.', '.'); }
   function niceStep(r) {
     var raw = r / 10, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), n = raw / mag;
     return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * mag;
@@ -388,25 +501,16 @@
   }
   function get(r, role) { return r.querySelector('[data-role="' + role + '"]'); }
   function val(r, role) { return get(r, role).value; }
-  function nv(r, role) { return parseFloat(get(r, role).value); }
+  function nv(r, role) { return MX.lee(get(r, role)); }
 
+  var ZONA = null;
   function live(root, out, fn) {
-    function run() {
-      try { out.innerHTML = fn(); }
-      catch (e) { out.innerHTML = errBox(e && e.message ? e.message : String(e)); }
-      kt(out);
-    }
-    Array.prototype.forEach.call(root.querySelectorAll('input,select'), function (el) {
-      el.addEventListener('input', run); el.addEventListener('change', run);
-    });
-    run();
+    MX.live(root, out, function () { ZONA = out; return fn(); }, errBox);
   }
 
   function shell(root, title, bullets, controls) {
-    root.classList.add('applet');
-    root.innerHTML = head(title, bullets) + controls + '<div class="ap-out" data-role="out"></div>';
-    kt(root);
-    return get(root, 'out');
+    ZONA = MX.shell(root, { title: title, bullets: bullets, controls: controls });
+    return ZONA;
   }
 
   var SINTAXIS = 'Syntax: <code>x^2</code>, <code>3x</code>, <code>1/x</code>, <code>sqrt(x)</code>, <code>cbrt(x)</code>, <code>abs(x)</code> or <code>|x|</code>, <code>ln(x)</code>, <code>log(x)</code>, <code>exp(x)</code>, <code>pi</code>, <code>e</code>.';
@@ -417,19 +521,19 @@
 
   FN.maquina = function (root) {
     var out = shell(root, 'Applet · Function machine', [
-      'A function is a machine: enter a value $x$, the independent variable, and exit a single value $y=f(x)$, the dependent variable.',
-      'Write the expression and the input value. The applet constructs the table of values and marks the point on the graph.',
-      'Examples: <code>7.5x</code> for fabric price at $7{,}50$ euros per meter; <code>2x-1</code>; <code>x^2-3</code>; <code>1/x</code>.',
+      'A function is a machine: a value $x$ goes in, the independent variable, and a single value $y=f(x)$ comes out, the dependent variable.',
+      'Enter the expression and the input value. The applet builds the table of values and marks the point on the graph.',
+      'Examples: <code>7.5x</code> for the price of fabric at $7.50$ euros per meter; <code>2x-1</code>; <code>x^2-3</code>; <code>1/x</code>.',
       SINTAXIS
     ], rowText('f', 'f(x) =', '2x-1') +
-       '<div class="ap-row">' + mini('x0', 'entrada x', 3) + mini('paso', 'step Table', 1) + '</div>');
+       '<div class="ap-row">' + mini('x0', 'input x', 3) + mini('paso', 'table step', 1) + '</div>');
 
     live(root, out, function () {
       var src = val(root, 'f'), f = compile(src), x0 = nv(root, 'x0'), p = nv(root, 'paso') || 1;
       var y0 = safe(f, x0);
       var h = step('Function: ' + T('f(x)=' + toTex(src)));
-      h += step(key('Entry ') + T('x=' + nt(x0)) + ' ' + T('\\longrightarrow') + ' ' +
-        key('salida ') + (isNaN(y0) ? bad('does not exist: $x$ is not in the domain')
+      h += step(key('Input ') + T('x=' + nt(x0)) + ' ' + T('\\longrightarrow') + ' ' +
+        key('output ') + (isNaN(y0) ? bad('does not exist: $x$ is not in the domain')
                                     : T('f(' + nt(x0) + ')=' + nt(y0))));
       var rows = '';
       for (var k = -3; k <= 3; k++) {
@@ -446,17 +550,17 @@
 
   FN.esfuncion = function (root) {
     var out = shell(root, 'Applet · Is it a function?', [
-      'Vertical line criterion: a graph represents a function if <b>none</b> the vertical line cuts it in more than one point.',
-      'Choose a relationship and move the vertical line. The applet counts how many points of the curve it finds.',
-      'Circumference and relation $\\pm\\sqrt{x}$ are not functions; the parable $y=x^{2}$ the cubic is.',
-      'Think: Is the amount of fruit a family buys and the price of the purchase a function? What about the amount of fruit and the price of a kilo?'
+      'Vertical line test: a graph represents a function if <b>no</b> vertical line crosses it at more than one point.',
+      'Choose a relation and move the vertical line. The applet counts how many points of the curve it meets.',
+      'The circle and the relation $\\pm\\sqrt{x}$ are not functions; the parabola $y=x^{2}$ and the cubic are.',
+      'Think: is the relation between the amount of fruit a family buys and the price of the purchase a function? And the relation between the amount of fruit and the price of one kilo?'
     ],
-      '<div class="ap-row"><label class="ap-lab">Relationship</label><select class="ap-sel" data-role="rel">' +
-      '<option value="par">y = x^2 (parable)</option>' +
-      '<option value="cir">x^2 + y^2 = 9 (circumference)</option>' +
+      '<div class="ap-row"><label class="ap-lab">Relation</label><select class="ap-sel" data-role="rel">' +
+      '<option value="par">y = x^2 (parabola)</option>' +
+      '<option value="cir">x^2 + y^2 = 9 (circle)</option>' +
       '<option value="rai">y = \u00b1\u221ax</option>' +
       '<option value="cub">y = x^3 - 3x</option></select></div>' +
-      range('a', 'recta x =', -4, 4, 1, 0.25));
+      range('a', 'line x =', -4, 4, 1, 0.25));
 
     live(root, out, function () {
       var rel = val(root, 'rel'), a = nv(root, 'a');
@@ -483,20 +587,20 @@
         pts = [[a, a * a * a - 3 * a]]; cuenta = 1; txt = 'y=x^{3}-3x';
       }
       items.push({ type: 'points', pts: pts });
-      var h = step('Relationship: ' + T(txt));
-      h += step('The line ' + T('x=' + nt(a)) + ' cut the graph in ' + key(cuenta) +
+      var h = step('Relation: ' + T(txt));
+      h += step('The line ' + T('x=' + nt(a)) + ' crosses the graph at ' + key(cuenta) +
         ' point' + (cuenta === 1 ? '' : 's') + '.');
-      h += step(esF ? ok('It is a function') + ': no vertical cuts it twice.'
-                    : bad('It is not a function') + ': there are verticals that cut it twice, then one $x$ would have two images.');
-      h += plot(items, { xmin: -5, xmax: 5, ymin: -5, ymax: 5 });
+      h += step(esF ? ok('It is a function') + ': no vertical line crosses it twice.'
+                    : bad('It is not a function') + ': some vertical lines cross it twice, so one $x$ would have two images.');
+      h += plot(items, { xmin: -5, xmax: 5, ymin: -5, ymax: 5 }, { iguales: true });
       return h;
     });
   };
 
   FN.dominio = function (root) {
     var out = shell(root, 'Applet · Domain of an expression', [
-      'The domain is the set of values for which the function <b> exists</b>. It is studied by looking at what operations appear.',
-      'Rules: polynomials are defined in everything $\\mathbb{R}$; denominators cannot be annulled; even-index roots require radix greater than or equal to zero; logarithms demand strictly positive argument.',
+      'The domain is the set of values for which the function <b>exists</b>. We study it by looking at which operations appear.',
+      'Rules: polynomials are defined on all of $\\mathbb{R}$; denominators cannot be zero; even-index roots require a radicand greater than or equal to zero; logarithms require a strictly positive argument.',
       'Examples: <code>3x^2+2x-7</code>, <code>3/(x+1)</code>, <code>sqrt(x-1)</code>, <code>log(x+1)</code>, <code>1/ln(x)</code>, <code>(x^4+4)/(x^2-4)</code>, <code>sqrt(x^2-1)</code>, <code>cbrt(x)</code>.',
       SINTAXIS
     ], rowText('f', 'f(x) =', '3/(x+1)'));
@@ -504,25 +608,21 @@
     live(root, out, function () {
       var src = val(root, 'f'), f = compile(src);
       var w = { xmin: -10, xmax: 10, ymin: -8, ymax: 8 };
-      var pts = scan(f, w.xmin, w.xmax, 2400), g = gaps(pts);
+      var L = tramos(f, w.xmin, w.xmax);
       var h = step('Function: ' + T('f(x)=' + toTex(src)));
-      h += step(key('Hints of the expression: ') +
-        [/\//.test(src) ? 'there is a quotient, find where the denominator is nullified' : null,
-         /sqrt/.test(src) ? 'there is a square root, it demands non-negative radicand' : null,
-         /cbrt/.test(src) ? 'there is an odd-indexed cube root, and it restricts nothing' : null,
-         /ln|log/.test(src) ? 'there is a logarithm, it demands a positive argument' : null,
-         /abs|\|/.test(src) ? 'there is an absolute value, which does not restrict' : null]
+      h += step(key('Clues in the expression: ') +
+        [/\//.test(src) ? 'there is a quotient: find where the denominator is zero' : null,
+         /sqrt/.test(src) ? 'there is a square root: it requires a non-negative radicand' : null,
+         /cbrt/.test(src) ? 'there is a cube root, of odd index, which restricts nothing' : null,
+         /ln|log/.test(src) ? 'there is a logarithm: it requires a positive argument' : null,
+         /abs|\|/.test(src) ? 'there is an absolute value, which restricts nothing' : null]
           .filter(Boolean).join('; ') || 'polynomial operations only');
-      if (!g.length) {
-        h += step(key('Domain: ') + T('\\mathbb{R}') + ' ' + ok('(no excluded points detected)'));
+      if (!L.length) {
+        h += warnStep(key('Domain: ') + 'no value was found between ' + T('-10') + ' and ' + T('10') + ' for which it exists.');
       } else {
-        h += step(key('Undefined areas detected in ') + T('[-10,10]') + ':');
-        g.forEach(function (r) {
-          var pun = Math.abs(r.b - r.a) < 0.05;
-          h += step(pun ? 'Excluded point around ' + T('x\\approx ' + nt(snap((r.a + r.b) / 2)))
-                        : 'Interval without images ' + T('\\left(' + nt(snap(r.a)) + ',\\ ' + nt(snap(r.b)) + '\\right)'));
-        });
-        h += step(note('The applet scans numerically: it uses its prompts as a guide and then justifies the domain by solving the exact condition.'));
+        h += step(key('Domain: ') + T('\\mathrm{Dom}\\,f=' + texTramos(L, true)));
+        h += step(note('The applet explores numerically between ' + T('-10') + ' and ' + T('10') +
+          ': use the result as a guide and justify it by solving the exact condition.'));
       }
       h += plot([{ type: 'fn', f: f }], w);
       return h;
@@ -530,32 +630,30 @@
   };
 
   FN.recorrido = function (root) {
-    var out = shell(root, 'Applet · Domain and chart path', [
-      'The domain is read by projecting the graph on the horizontal axis; the path, projecting on the vertical axis.',
-      'Examples to compare: <code>x^2</code> has path $[0,+\\infty)$; <code>sqrt(x)</code> as well, but its domain is $[0,+\\infty)$; <code>1/x</code> excludes zero in both.',
-      'The test <code>exp(x)</code>: domain all $\\mathbb{R}$ and path $(0,+\\infty)$. And <code>ln(x)</code>, which is just the opposite.',
-      'Adjust the window to see if the path grows without limit or stalls.'
+    var out = shell(root, 'Applet · Domain and range on the graph', [
+      'The domain is read by projecting the graph onto the horizontal axis; the range, by projecting it onto the vertical axis.',
+      'Examples to compare: <code>x^2</code> has range $[0,+\\infty)$; so does <code>sqrt(x)</code>, but its domain is $[0,+\\infty)$; <code>1/x</code> excludes zero from both.',
+      'Try <code>exp(x)</code>: domain all of $\\mathbb{R}$ and range $(0,+\\infty)$. And <code>ln(x)</code>, which is just the opposite.',
+      'Adjust the window to see whether the range grows without bound or levels off.'
     ], rowText('f', 'f(x) =', 'x^2-3') +
-       '<div class="ap-row">' + mini('a', 'from x', -6) + mini('b', 'up to x', 6) + '</div>');
+       '<div class="ap-row">' + mini('a', 'from x', -6) + mini('b', 'to x', 6) + '</div>');
 
     live(root, out, function () {
       var src = val(root, 'f'), f = compile(src), a = nv(root, 'a'), b = nv(root, 'b');
-      if (!(b > a)) throw new Error('the right end should be larger than the left.');
-      var pts = scan(f, a, b, 2000), r = rangeOf(pts), g = gaps(pts);
-      var h = step('Function: ' + T('f(x)=' + toTex(src)) + ' en ' + T('\\left[' + nt(a) + ',\\ ' + nt(b) + '\\right]'));
-      h += step(key('Observed domain: ') + (g.length
-        ? 'the interval minus ' + g.length + ' zone' + (g.length === 1 ? '' : 's') + ' undefined'
-        : 'the entire interval'));
-      h += step(key('Observed route: ') + (r
-        ? T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]')
-        : bad('the function is not defined at any point in the interval')));
+      if (!(b > a)) throw new Error('the right endpoint must be greater than the left one.');
+      var L = tramos(f, a, b);
+      var h = step('Function: ' + T('f(x)=' + toTex(src)) + ' on ' + T('\\left[' + nt(a) + ',\\ ' + nt(b) + '\\right]'));
+      if (!L.length) throw new Error('the function is not defined at any point of the interval.');
+      h += step(key('Observed domain: ') + T(texTramos(L, false)));
+      h += step(key('Observed range: ') + T(texRec(recorridoDe(f, L))));
       var z = zeros(f, a, b);
-      h += step(key('Cuts with horizontal axis: ') + (z.length
+      h += step(key('Intercepts with the horizontal axis: ') + (z.length
         ? z.map(function (v) { return chip(T('\\left(' + nt(v) + ',0\\right)')); }).join('') : 'none in this interval'));
       var y0 = safe(f, 0);
-      h += step(key('Cut with vertical axis: ') + (isNaN(y0) ? 'there is not, because $x=0$ it is not in the domain'
+      h += step(key('Intercept with the vertical axis: ') + (isNaN(y0) ? 'none, because $x=0$ is not in the domain'
         : chip(T('\\left(0,' + nt(y0) + '\\right)'))));
-      h += plot([{ type: 'fn', f: f }], { xmin: a, xmax: b, ymin: r ? Math.min(-1, r.min - 1) : -6, ymax: r ? Math.max(1, r.max + 1) : 6 });
+      var vy = ventanaY(L);
+      h += plot([{ type: 'fn', f: f }], { xmin: a, xmax: b, ymin: vy[0], ymax: vy[1] });
       return h;
     });
   };
@@ -567,27 +665,27 @@
   /* ---------- Applet · Proyecciones: dominio y recorrido ---------- */
   FN.proyecciones = function (root) {
     var CAT = {
-      par:  { src: 'x^2',        tex: 'x^{2}',            nota: 'All domain $\\mathbb{R}$, path $[0,+\\infty)$.' },
-      rai:  { src: 'sqrt(x)',    tex: '\\sqrt{x}',        nota: 'Domain and route match: $[0,+\\infty)$.' },
-      inv:  { src: '1/x',        tex: '\\dfrac{1}{x}',    nota: 'Zero is excluded in the domain and in the path.' },
-      abso: { src: 'abs(x)',     tex: '\\left|x\\right|', nota: 'Domain $\\mathbb{R}$, path $[0,+\\infty)$.' },
-      cub:  { src: 'x^3',        tex: 'x^{3}',            nota: 'Domain and course are everything $\\mathbb{R}$.' },
-      semi: { src: 'sqrt(4-x^2)', tex: '\\sqrt{4-x^{2}}', nota: 'Semicircumference: domain $[-2,2]$, path $[0,2]$.' },
-      par4: { src: 'x^2-4',      tex: 'x^{2}-4',          nota: 'The journey begins at the minimum, not at zero.' },
-      lg:   { src: 'ln(x)',      tex: '\\ln x',           nota: 'Domain $(0,+\\infty)$, path $\\mathbb{R}$.' },
-      ex:   { src: 'exp(x)',     tex: 'e^{x}',            nota: 'The opposite of the logarithm.' },
-      hip:  { src: 'sqrt(x^2-1)', tex: '\\sqrt{x^{2}-1}', nota: 'Dominion split in two intervals.' }
+      par:  { src: 'x^2',        tex: 'x^{2}',            nota: 'Domain all of $\\mathbb{R}$, range $[0,+\\infty)$.' },
+      rai:  { src: 'sqrt(x)',    tex: '\\sqrt{x}',        nota: 'Domain and range coincide: $[0,+\\infty)$.' },
+      inv:  { src: '1/x',        tex: '\\dfrac{1}{x}',    nota: 'Zero is excluded from both the domain and the range.' },
+      abso: { src: 'abs(x)',     tex: '\\left|x\\right|', nota: 'Domain $\\mathbb{R}$, range $[0,+\\infty)$.' },
+      cub:  { src: 'x^3',        tex: 'x^{3}',            nota: 'Domain and range are all of $\\mathbb{R}$.' },
+      semi: { src: 'sqrt(4-x^2)', tex: '\\sqrt{4-x^{2}}', nota: 'Semicircle: domain $[-2,2]$, range $[0,2]$.' },
+      par4: { src: 'x^2-4',      tex: 'x^{2}-4',          nota: 'The range starts at the minimum, not at zero.' },
+      lg:   { src: 'ln(x)',      tex: '\\ln x',           nota: 'Domain $(0,+\\infty)$, range $\\mathbb{R}$.' },
+      ex:   { src: 'exp(x)',     tex: 'e^{x}',            nota: 'Just the opposite of the logarithm.' },
+      hip:  { src: 'sqrt(x^2-1)', tex: '\\sqrt{x^{2}-1}', nota: 'Domain split into two intervals.' }
     };
 
-    var out = shell(root, 'Applet · Projections: domain and route', [
-      'The <b>domain</b> is the shadow of the graph on the horizontal axis; the <b>tour</b>, his shadow on the vertical axis. Here you see them drawn.',
-      'Choose a curve from the catalog or write your own. Turn each projection on and off to see them separately.',
-      'It starts with $\\sqrt{4-x^{2}}$: the domain is a short segment and the path too. Continue with $\\dfrac{1}{x}$, where the two projections appear split into two pieces.',
-      'Compare $e^{x}$ with $\\ln x$: their projections are interchanged, because they are inverse functions.',
+    var out = shell(root, 'Applet · Projections: domain and range', [
+      'The <b>domain</b> is the shadow of the graph on the horizontal axis; the <b>range</b>, its shadow on the vertical axis. Here you can see them drawn.',
+      'Choose a curve from the list or enter your own. Turn each projection on and off to see them separately.',
+      'Start with $\\sqrt{4-x^{2}}$: the domain is a short segment and so is the range. Then try $\\dfrac{1}{x}$, where both projections appear split into two pieces.',
+      'Compare $e^{x}$ with $\\ln x$: their projections are swapped, because they are inverse functions.',
       SINTAXIS
     ],
       '<div class="ap-row"><label class="ap-lab">Curve</label><select class="ap-sel" data-role="c">' +
-      '<option value="semi">\u221a(4-x\u00b2), semicircunferencia</option>' +
+      '<option value="semi">√(4-x²), semicircle</option>' +
       '<option value="par">x\u00b2</option>' +
       '<option value="rai">\u221ax</option>' +
       '<option value="inv">1/x</option>' +
@@ -597,13 +695,13 @@
       '<option value="lg">ln x</option>' +
       '<option value="ex">e^x</option>' +
       '<option value="hip">\u221a(x\u00b2-1)</option>' +
-      '<option value="libre">write my expression</option></select></div>' +
+      '<option value="libre">enter my own expression</option></select></div>' +
       rowText('f', 'expression', 'sqrt(4-x^2)') +
-      '<div class="ap-row">' + mini('a', 'from x', -6) + mini('b', 'up to x', 6) + '</div>' +
+      '<div class="ap-row">' + mini('a', 'from x', -6) + mini('b', 'to x', 6) + '</div>' +
       '<div class="ap-row">' +
-      '<label class="ap-lab"><input type="checkbox" data-role="vd" checked> dominio</label>' +
-      '<label class="ap-lab"><input type="checkbox" data-role="vr" checked> recorrido</label>' +
-      '<label class="ap-lab"><input type="checkbox" data-role="vg" checked> guide Lines</label>' +
+      '<label class="ap-lab"><input type="checkbox" data-role="vd" checked> domain</label>' +
+      '<label class="ap-lab"><input type="checkbox" data-role="vr" checked> range</label>' +
+      '<label class="ap-lab"><input type="checkbox" data-role="vg" checked> guide lines</label>' +
       '</div>');
 
     /* Al cambiar el catalogo, se escribe la expresion en el campo. */
@@ -620,43 +718,32 @@
       var src = val(root, 'f');
       var f = compile(src);
       var a = nv(root, 'a'), b = nv(root, 'b');
-      if (!(b > a)) throw new Error('the right end should be larger than the left.');
+      if (!(b > a)) throw new Error('the right endpoint must be greater than the left one.');
       var verD = get(root, 'vd').checked, verR = get(root, 'vr').checked, verG = get(root, 'vg').checked;
 
-      var pts = scan(f, a, b, 2400);
-
-      /* Tramos del dominio: rachas de puntos definidos. */
-      var runs = [], cur = null;
-      pts.forEach(function (p) {
-        if (!isNaN(p.y)) { if (!cur) cur = { a: p.x, b: p.x, min: p.y, max: p.y }; else { cur.b = p.x; cur.min = Math.min(cur.min, p.y); cur.max = Math.max(cur.max, p.y); } }
-        else if (cur) { runs.push(cur); cur = null; }
+      var L = tramos(f, a, b);
+      if (!L.length) throw new Error('the function is not defined at any point in the chosen interval.');
+      var runs = L.map(function (r) {
+        return { a: r.lo.x, b: r.hi.x, min: Math.min.apply(null, r.ys), max: Math.max.apply(null, r.ys) };
       });
-      if (cur) runs.push(cur);
-
-      if (!runs.length) throw new Error('the function is not defined at any point in the chosen interval.');
 
       /* Ventana vertical ajustada al recorrido observado, con tope. */
-      var lo = Math.max(-40, Math.min.apply(null, runs.map(function (r) { return r.min; })));
-      var hi = Math.min(40, Math.max.apply(null, runs.map(function (r) { return r.max; })));
-      if (hi - lo < 2) { lo -= 1; hi += 1; }
-      var w = { xmin: a, xmax: b, ymin: lo - (hi - lo) * 0.12, ymax: hi + (hi - lo) * 0.12 };
+      var vy = ventanaY(L);
+      var w = { xmin: a, xmax: b, ymin: Math.max(-40, vy[0]), ymax: Math.min(40, vy[1]) };
 
       var h = step('Function: ' + T('f(x)=' + (c !== 'libre' && CAT[c] ? CAT[c].tex : toTex(src))) +
         ' in the window ' + T('\\left[' + nt(a) + ',\\ ' + nt(b) + '\\right]'));
       if (c !== 'libre' && CAT[c]) h += step(note(CAT[c].nota));
 
-      h += step(key('Observed domain: ') + runs.map(function (r) {
-        return T('\\left[' + nt(snap(r.a)) + ',\\ ' + nt(snap(r.b)) + '\\right]');
-      }).join(' ' + T('\\cup') + ' ') + ' ' + note('(projection on the horizontal axis, green)'));
+      h += step(key('Observed domain: ') + T(texTramos(L, false)) + ' ' +
+        note('(projection on the horizontal axis, green)'));
 
-      h += step(key('Observed route: ') + runs.map(function (r) {
-        return T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]');
-      }).join(' ' + T('\\cup') + ' ') + ' ' + note('(projection on the vertical axis, in purple)'));
+      h += step(key('Observed range: ') + T(texRec(recorridoDe(f, L))) + ' ' +
+        note('(projection on the vertical axis, in purple)'));
 
       if (runs.length > 1) {
-        h += step(warnStep('') || '', '');
-        h += warnStep('The domain is ' + key('party in ' + runs.length + ' tramos') +
-          '. This occurs when the expression prohibits an intermediate zone, by a denominator that is nullified or by a negative radicand.');
+        h += warnStep('The domain is ' + key('split into ' + runs.length + ' pieces') +
+          '. This happens when the expression rules out a middle region, because a denominator is zero or a radicand is negative.');
       }
 
       /* Elementos graficos */
@@ -679,20 +766,20 @@
       runs.forEach(function (r) { marcas.push([r.a, 0], [r.b, 0]); });
       items.push({ type: 'points', pts: marcas, fill: '#2a9d8f' });
 
-      h += plot(items, w, { alt: 'domain and route projections' });
+      h += plot(items, w, { alt: 'projections of the domain and range' });
 
-      h += step(note('In green, the shadow on the horizontal axis, which is the domain. In purple, the shadow on the vertical axis, which is the path. The gray lines connect the ends of the curve to the two shadows.'));
-      h += step(key('Methodological notice: ') + 'the applet scans numerically within the chosen window. If the route grows without limit, expand the window and check that the purple shadow is extended: that indicates that the route is not limited.');
+      h += step(note('In green, the shadow on the horizontal axis, which is the domain. In purple, the shadow on the vertical axis, which is the range. The gray lines join the ends of the curve to the two shadows.'));
+      h += step(key('A note on method: ') + 'the applet explores numerically within the chosen window. If the range grows without bound, widen the window and check that the purple shadow gets longer: that shows the range is unbounded.');
       return h;
     });
   };
 
   FN.simetria = function (root) {
     var out = shell(root, 'Applet · Even and odd symmetry', [
-      'A function is <b>par</b> if $f(-x)=f(x)$, and is then symmetrical about the vertical axis. It <b>odd</b> if $f(-x)=-f(x)$, and then it is symmetrical about the origin.',
-      'The applet draws $f(x)$ in blue and $f(-x)$ in strokes, so you can see if they match or if they are opposite.',
+      'A function is <b>even</b> if $f(-x)=f(x)$, and is then symmetric about the vertical axis. It is <b>odd</b> if $f(-x)=-f(x)$, and is then symmetric about the origin.',
+      'The applet draws $f(x)$ in blue and $f(-x)$ dashed, so you can see whether they coincide or are opposites.',
       'Examples: <code>1/x</code> is odd; <code>sqrt(x^2-1)</code> is even; <code>x-1</code> has neither of the two symmetries.',
-      'Test also <code>x^2-6x-7</code>, <code>3/x^2</code> and <code>2x^3-5x</code>. Pay attention to the exponents.'
+      'Also try <code>x^2-6x-7</code>, <code>3/x^2</code> and <code>2x^3-5x</code>. Pay attention to the exponents.'
     ], rowText('f', 'f(x) =', '1/x'));
 
     live(root, out, function () {
@@ -706,11 +793,11 @@
       h += '<table class="ap-tbl"><tr><th>' + T('x') + '</th><th>-3</th><th>-2</th><th>-1</th><th>1</th><th>2</th><th>3</th></tr>' +
         '<tr><td>' + T('f(x)') + '</td>' + tabla + '</tr></table>';
       h += step(key('Diagnosis: ') + (
-        s === 'par' ? ok('pair Function') + '. It is true ' + T('f(-x)=f(x)') + ', symmetry with respect to the vertical axis.'
-        : s === 'impar' ? ok('odd function') + '. It is true ' + T('f(-x)=-f(x)') + 'Symmetry with respect to origin.'
-        : s === 'nula' ? note('function is identically null: it satisfies both conditions at the same time.')
-        : bad('none of the two') + '. Ni ' + T('f(-x)=f(x)') + ' ni ' + T('f(-x)=-f(x)') + '.'));
-      h += step(note('Many functions are neither even nor odd. It is not a defect: most have no symmetry.'));
+        s === 'par' ? ok('even function') + '. It holds that ' + T('f(-x)=f(x)') + ', symmetry with respect to the vertical axis.'
+        : s === 'impar' ? ok('odd function') + '. It holds that ' + T('f(-x)=-f(x)') + ', symmetry with respect to the origin.'
+        : s === 'nula' ? note('the function is identically zero: it satisfies both conditions at once.')
+        : bad('neither of the two') + '. Ni ' + T('f(-x)=f(x)') + ' ni ' + T('f(-x)=-f(x)') + '.'));
+      h += step(note('Many functions are neither even nor odd. That is not a flaw: most have no symmetry.'));
       h += plot([{ type: 'fn', f: f, color: '#2a76dd' },
                  { type: 'fn', f: function (x) { return safe(f, -x); }, color: '#e63946', dash: true }], W0);
       return h;
@@ -723,10 +810,10 @@
 
   FN.polinomica = function (root) {
     var out = shell(root, 'Applet · Polynomial functions', [
-      'Your domain is always $\\mathbb{R}$. The degree determines the overall shape of the graph and the maximum number of cuts with the horizontal axis.',
-      'Move the coefficients of $f(x)=ax^{3}+bx^{2}+cx+d$. With $a=0$ you get a parable; with $a=b=0$ a straight line.',
-      'Count the cuts with the horizontal axis: never exceed the grade. Test $a=1$, $b=0$, $c=-3$, $d=0$.',
-      'Observe the branches: in odd degree they come out in opposite directions; in even degree, in the same direction.'
+      'Their domain is always $\\mathbb{R}$. The degree determines the general shape of the graph and the maximum number of intercepts with the horizontal axis.',
+      'Move the coefficients of $f(x)=ax^{3}+bx^{2}+cx+d$. With $a=0$ you get a parabola; with $a=b=0$, a straight line.',
+      'Count the intercepts with the horizontal axis: they never exceed the degree. Try $a=1$, $b=0$, $c=-3$, $d=0$.',
+      'Look at the ends of the graph: for odd degree they go in opposite directions; for even degree, in the same direction.'
     ],
       '<div class="ap-row">' + mini('a', 'a', 1) + mini('b', 'b', 0) + mini('c', 'c', -3) + mini('d', 'd', 0) + '</div>');
 
@@ -736,37 +823,37 @@
       var gr = Math.abs(a) > 1e-12 ? 3 : Math.abs(b) > 1e-12 ? 2 : Math.abs(c) > 1e-12 ? 1 : 0;
       var z = zeros(f, -8, 8);
       var h = step('Function: ' + T('f(x)=' + qt(a) + 'x^{3}+' + qt(b) + 'x^{2}+' + qt(c) + 'x+' + qt(d)));
-      h += step(key('Grade: ') + gr + ' \u00b7 ' + key('Domain: ') + T('\\mathbb{R}'));
-      h += step(key('Cuts with horizontal axis: ') + (z.length
-        ? z.map(function (v) { return chip(T(nt(v))); }).join('') : 'none Visible') +
-        ' ' + note('(maximum ' + gr + ')'));
-      h += step(key('Cut with vertical axis: ') + chip(T('\\left(0,' + qt(d) + '\\right)')) +
-        ' ' + note('it is always the constant term'));
+      h += step(key('Degree: ') + gr + ' \u00b7 ' + key('Domain: ') + T('\\mathbb{R}'));
+      h += step(key('Intercepts with the horizontal axis: ') + (z.length
+        ? z.map(function (v) { return chip(T(nt(v))); }).join('') : 'none visible') +
+        ' ' + note('(at most ' + gr + ')'));
+      h += step(key('Intercept with the vertical axis: ') + chip(T('\\left(0,' + qt(d) + '\\right)')) +
+        ' ' + note('is always the constant term'));
       h += plot([{ type: 'fn', f: f }], W0);
       return h;
     });
   };
 
   FN.afin = function (root) {
-    var out = shell(root, 'Applet · Related function: slope and orderly', [
-      'The polynomials of the first degree are called <b>affines</b> and are of the type $f(x)=mx+n$. Its graph is a slope line $m$ that passes through $(0,n)$.',
-      'The number $n$ is the <b> ordered in the origin </b>. If $n=0$ the function is called <b>linear</b> and passes through the source. If $m=0$ it is called <b>constant</b>.',
-      'The slope is what goes up or down $y$ when $x$ a unit advances. Move $m$ and check the variation triangle.',
-      'Test $m=3$, $n=-1$; then $m=0$, $n=2$; then $m=-2$, $n=0$.'
-    ], range('m', 'pendiente m', -5, 5, 3, 0.25) + range('n', 'ordenada n', -5, 5, -1, 0.5));
+    var out = shell(root, 'Applet · Affine function: slope and y-intercept', [
+      'First-degree polynomial functions are called <b>affine</b> and have the form $f(x)=mx+n$. Their graph is a straight line with slope $m$ that passes through $(0,n)$.',
+      'The number $n$ is the <b>y-intercept</b>. If $n=0$ the function is called <b>linear</b> and passes through the origin. If $m=0$ it is called <b>constant</b>.',
+      'The slope is how much $y$ goes up or down when $x$ advances one unit. Move $m$ and check the slope triangle.',
+      'Try $m=3$, $n=-1$; then $m=0$, $n=2$; then $m=-2$, $n=0$.'
+    ], range('m', 'slope m', -5, 5, 3, 0.25) + range('n', 'y-intercept n', -5, 5, -1, 0.5));
 
     live(root, out, function () {
       var m = nv(root, 'm'), n = nv(root, 'n');
       var f = function (x) { return m * x + n; };
-      var tipo = Math.abs(m) < 1e-12 ? 'constante' : Math.abs(n) < 1e-12 ? 'lineal' : 'affine';
-      var h = step('Function: ' + T('f(x)=' + qt(m) + 'x+' + qt(n)) + ' \u00b7 ' + key('tipo ' + tipo));
-      h += step(key('Slope: ') + T('m=' + qt(m)) + ' ' + note('(for every unit that moves forward $x$, the $y$ ' +
+      var tipo = Math.abs(m) < 1e-12 ? 'constant' : Math.abs(n) < 1e-12 ? 'linear' : 'affine';
+      var h = step('Function: ' + T('f(x)=' + qt(m) + 'x+' + qt(n)) + ' \u00b7 ' + key('type ' + tipo));
+      h += step(key('Slope: ') + T('m=' + qt(m)) + ' ' + note('(for every unit $x$ advances, $y$ ' +
         (m > 0 ? 'rises ' : m < 0 ? 'falls ' : 'does not change') + (m !== 0 ? qt(Math.abs(m)) : '') + ')'));
-      h += step(key('Cut the vertical axis into ') + chip(T('\\left(0,' + qt(n) + '\\right)')));
-      h += step(key('Cut the horizontal axis into ') + (Math.abs(m) > 1e-12
+      h += step(key('Crosses the vertical axis at ') + chip(T('\\left(0,' + qt(n) + '\\right)')));
+      h += step(key('Crosses the horizontal axis at ') + (Math.abs(m) > 1e-12
         ? chip(T('\\left(' + qt(-n / m) + ',0\\right)')) : (Math.abs(n) < 1e-12 ? 'the whole axis' : 'no point')));
-      h += step(m > 0 ? 'Es ' + ok('creciente') : m < 0 ? 'Es ' + bad('decreciente') : 'It is constant');
-      h += step('Angle with horizontal axis: ' + T('\\alpha=\\arctan(' + nt(m) + ')\\approx ' +
+      h += step(m > 0 ? 'It is ' + ok('increasing') : m < 0 ? 'It is ' + bad('decreasing') : 'It is constant');
+      h += step('Angle with the horizontal axis: ' + T('\\alpha=\\arctan(' + nt(m) + ')\\approx ' +
         nt(Math.atan(m) * 180 / Math.PI) + '^{\\circ}'));
       h += plot([{ type: 'fn', f: f }, { type: 'points', pts: [[0, n]], labels: true }], W0);
       return h;
@@ -774,11 +861,11 @@
   };
 
   FN.rectados = function (root) {
-    var out = shell(root, 'Applet · Line by two points', [
-      'Given two points, the slope is $m=\\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}}$, and with it you get the equation of the line.',
+    var out = shell(root, 'Applet · Line through two points', [
+      'Given two points, the slope is $m=\\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}}$, and from it we get the equation of the line.',
       'Examples: $(0,-1)$ and $(1,2)$ give slope $3$; $(-1,0)$ and $(0,2)$ give slope $2$.',
-      'Make the two points the same abscissa. The applet warns: the line would be vertical and is not a function.',
-      'Make them have the same ordered and you will get a horizontal line, zero slope.'
+      'Give both points the same x-coordinate. The applet warns you: the line would be vertical and is not a function.',
+      'Give them the same y-coordinate and you get a horizontal line, with zero slope.'
     ],
       '<div class="ap-row">' + mini('x1', 'x\u2081', 0) + mini('y1', 'y\u2081', -1) + mini('x2', 'x\u2082', 1) + mini('y2', 'y\u2082', 2) + '</div>');
 
@@ -788,12 +875,12 @@
         T('P_{2}\\left(' + nt(x2) + ',' + nt(y2) + '\\right)'));
       if (Math.abs(x2 - x1) < 1e-12) {
         return h + warnStep(bad('Vertical line') + ': ' + T('x=' + nt(x1)) +
-          '. It is not a function, because to that single value of $x$ correspond infinite $y$.');
+          '. It is not a function, because that single value of $x$ corresponds to infinitely many values of $y$.');
       }
       var m = snap((y2 - y1) / (x2 - x1)), n = snap(y1 - m * x1);
       h += step(key('Slope: ') + T('m=\\dfrac{' + nt(y2) + '-' + nt(y1) + '}{' + nt(x2) + '-' + nt(x1) + '}=' + qt(m)));
       h += step(key('Equation: ') + T('y=' + qt(m) + 'x+' + qt(n)));
-      h += step('Distance between points: ' + T('d=\\sqrt{\\left(' + nt(x2 - x1) + '\\right)^{2}+\\left(' +
+      h += step('Distance between the points: ' + T('d=\\sqrt{\\left(' + nt(x2 - x1) + '\\right)^{2}+\\left(' +
         nt(y2 - y1) + '\\right)^{2}}=' + nt(Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)))));
       h += plot([{ type: 'fn', f: function (x) { return m * x + n; } },
                  { type: 'points', pts: [[x1, y1], [x2, y2]], labels: true }], W0);
@@ -803,31 +890,31 @@
 
   FN.cuadratica = function (root) {
     var out = shell(root, 'Applet · Quadratic function and vertex', [
-      'The second degree polynomials, $f(x)=ax^{2}+bx+c$ with $a\\neq 0$, they are called <b>quadratic</b> and its graph is a parable.',
-      'The vertex is in $x=-\\dfrac{b}{2a}$. If $a>0$ this is a minimum; yes $a<0$, a maximum. The larger the $|a|$, the more closed the branches.',
-      'Example of the book: $f(x)=-x^{2}+4x-1$ has vertex in $(2,3)$, which is a maximum.',
-      'Move $a$ past positive and negative values, and observe how the vertex changes from minimum to maximum.'
+      'Second-degree polynomial functions, $f(x)=ax^{2}+bx+c$ with $a\\neq 0$, are called <b>quadratic</b> and their graph is a parabola.',
+      'The vertex is at $x=-\\dfrac{b}{2a}$. If $a>0$ it is a minimum; if $a<0$, a maximum. The larger $|a|$ is, the narrower the parabola.',
+      'Example from the book: $f(x)=-x^{2}+4x-1$ has its vertex at $(2,3)$, which is a maximum.',
+      'Move $a$ through positive and negative values, and watch the vertex change from minimum to maximum.'
     ],
       '<div class="ap-row">' + mini('a', 'a', -1, 0.5) + mini('b', 'b', 4, 0.5) + mini('c', 'c', -1, 0.5) + '</div>');
 
     live(root, out, function () {
       var a = nv(root, 'a'), b = nv(root, 'b'), c = nv(root, 'c');
-      if (Math.abs(a) < 1e-12) throw new Error('$a=0$ is not a quadratic function, but affine.');
+      if (Math.abs(a) < 1e-12) throw new Error('with $a=0$ it is not a quadratic function, but an affine one.');
       var f = function (x) { return a * x * x + b * x + c; };
       var vx = snap(-b / (2 * a)), vy = snap(f(vx)), D = b * b - 4 * a * c;
       var h = step('Function: ' + T('f(x)=' + qt(a) + 'x^{2}+' + qt(b) + 'x+' + qt(c)) + ' \u00b7 ' +
         key('Domain ') + T('\\mathbb{R}'));
       h += step(key('Vertex: ') + T('V\\left(-\\dfrac{b}{2a},\\ f\\left(-\\dfrac{b}{2a}\\right)\\right)=\\left(' +
         qt(vx) + ',\\ ' + qt(vy) + '\\right)') + ' \u00b7 ' + (a > 0 ? ok('minimum') : bad('maximum')));
-      h += step(key('Route: ') + T(a > 0 ? '\\left[' + qt(vy) + ',+\\infty\\right)' : '\\left(-\\infty,' + qt(vy) + '\\right]'));
+      h += step(key('Range: ') + T(a > 0 ? '\\left[' + qt(vy) + ',+\\infty\\right)' : '\\left(-\\infty,' + qt(vy) + '\\right]'));
       h += step(key('Discriminant: ') + T('\\Delta=' + nt(D)) + ' ' + T('\\Rightarrow') + ' ' +
-        (D > 1e-9 ? 'two cuts with horizontal axis' : Math.abs(D) <= 1e-9 ? 'tangent to the axis' : 'no cut'));
+        (D > 1e-9 ? 'two intercepts with the horizontal axis' : Math.abs(D) <= 1e-9 ? 'tangent to the axis' : 'no intercept'));
       if (D > 1e-9) {
         var r1 = snap((-b - Math.sqrt(D)) / (2 * a)), r2 = snap((-b + Math.sqrt(D)) / (2 * a));
-        h += step('Cuts: ' + chip(T(nt(Math.min(r1, r2)))) + chip(T(nt(Math.max(r1, r2)))));
+        h += step('Intercepts: ' + chip(T(nt(Math.min(r1, r2)))) + chip(T(nt(Math.max(r1, r2)))));
       }
       h += step('Axis of symmetry: the vertical line ' + T('x=' + qt(vx)) +
-        '. Every parabola is symmetrical about that axis.');
+        '. Every parabola is symmetric about that axis.');
       h += plot([{ type: 'fn', f: f }, { type: 'vline', x: vx, color: '#8e44ad' },
                  { type: 'points', pts: [[vx, vy]], labels: true }], W0);
       return h;
@@ -835,25 +922,25 @@
   };
 
   FN.canonica = function (root) {
-    var out = shell(root, 'Applet · Canonical form of the parable', [
-      'Every parabola can be written as $f(x)=a\\left(x-h\\right)^{2}+k$, where $(h,k)$ is directly the vertex.',
-      'Move $h$ and $k$: the shape does not change, it only moves. Move $a$: change the opening and orientation.',
-      'Check the equivalence with the developed form shown by the applet.',
-      'This script anticipates the transformations of functions: $h$ moves horizontally and $k$ vertically.'
+    var out = shell(root, 'Applet · Vertex form of the parabola', [
+      'Every parabola can be written as $f(x)=a\\left(x-h\\right)^{2}+k$, where $(h,k)$ is the vertex itself.',
+      'Move $h$ and $k$: the shape does not change, it only shifts. Move $a$: the width and orientation change.',
+      'Check that it matches the expanded form shown by the applet.',
+      'This way of writing it anticipates function transformations: $h$ shifts horizontally and $k$ vertically.'
     ], range('a', 'a', -3, 3, 1, 0.25) + range('h', 'h', -5, 5, 2, 0.5) + range('k', 'k', -5, 5, -3, 0.5));
 
     live(root, out, function () {
       var a = nv(root, 'a'), hh = nv(root, 'h'), k = nv(root, 'k');
-      if (Math.abs(a) < 1e-12) throw new Error('with $a=0$ there is no parable.');
+      if (Math.abs(a) < 1e-12) throw new Error('with $a=0$ there is no parabola.');
       var f = function (x) { return a * (x - hh) * (x - hh) + k; };
       var b = snap(-2 * a * hh), c = snap(a * hh * hh + k);
-      var h = step(key('Canonical form: ') + T('f(x)=' + qt(a) + '\\left(x-' + qt(hh) + '\\right)^{2}+' + qt(k)));
-      h += step(key('Developed form: ') + T('f(x)=' + qt(a) + 'x^{2}+' + qt(b) + 'x+' + qt(c)));
+      var h = step(key('Vertex form: ') + T('f(x)=' + qt(a) + '\\left(x-' + qt(hh) + '\\right)^{2}+' + qt(k)));
+      h += step(key('Expanded form: ') + T('f(x)=' + qt(a) + 'x^{2}+' + qt(b) + 'x+' + qt(c)));
       h += step(key('Vertex: ') + chip(T('\\left(' + qt(hh) + ',\\ ' + qt(k) + '\\right)')) +
-        ' ' + note('read directly, without calculating anything'));
-      h += step('Cuts with horizontal axis: ' + (a * k < 0
+        ' ' + note('read off directly, with no calculation'));
+      h += step('Intercepts with the horizontal axis: ' + (a * k < 0
         ? chip(T(nt(snap(hh - Math.sqrt(-k / a))))) + chip(T(nt(snap(hh + Math.sqrt(-k / a)))))
-        : Math.abs(k) < 1e-12 ? chip(T(qt(hh))) + ' ' + note('(doble)') : bad('ninguno')));
+        : Math.abs(k) < 1e-12 ? chip(T(qt(hh))) + ' ' + note('(double)') : bad('none')));
       h += plot([{ type: 'fn', f: f }, { type: 'points', pts: [[hh, k]], labels: true }], W0);
       return h;
     });
@@ -861,14 +948,14 @@
 
   FN.interlineal = function (root) {
     var out = shell(root, 'Applet · Linear Interpolation', [
-      'If we know two points of a function whose expression we do not know, we can estimate intermediate values with $f(x)=y_{0}+\\dfrac{y_{1}-y_{0}}{x_{1}-x_{0}}\\left(x-x_{0}\\right)$.',
-      'Example of the book with the Spanish population: in 1900 there were $18\\,617$ thousands of inhabitants and in 1920, $21\\,389$. Interpolating, in 1910 there would be $20\\,003$.',
-      'If the order point falls <b>out</b> of the known interval, is no longer interpolation but <b>extrapolation</b>, and the applet warns.',
+      'If we know two points of a function whose expression is unknown, we can estimate intermediate values with $f(x)=y_{0}+\\dfrac{y_{1}-y_{0}}{x_{1}-x_{0}}\\left(x-x_{0}\\right)$.',
+      'Example from the book using the Spanish population: in 1900 there were $18\\,617$ thousand inhabitants and in 1920, $21\\,389$. Interpolating, in 1910 there would be $20\\,003$.',
+      'If the requested point falls <b>outside</b> the known interval, it is no longer interpolation but <b>extrapolation</b>, and the applet warns you.',
       'Try to estimate $\\sqrt{10}$ from $\\sqrt{9}=3$ and $\\sqrt{16}=4$, and compare with the actual value.'
     ],
       '<div class="ap-row">' + mini('x0', 'x\u2080', 1900) + mini('y0', 'y\u2080', 18617) + '</div>' +
       '<div class="ap-row">' + mini('x1', 'x\u2081', 1920) + mini('y1', 'y\u2081', 21389) + '</div>' +
-      '<div class="ap-row">' + mini('x', 'estimated at x', 1910) + '</div>');
+      '<div class="ap-row">' + mini('x', 'estimate at x', 1910) + '</div>');
 
     live(root, out, function () {
       var x0 = nv(root, 'x0'), y0 = nv(root, 'y0'), x1 = nv(root, 'x1'), y1 = nv(root, 'y1'), x = nv(root, 'x');
@@ -879,9 +966,9 @@
         T('f(x)=' + nt(y0) + '+\\dfrac{' + nt(y1) + '-' + nt(y0) + '}{' + nt(x1) + '-' + nt(x0) + '}\\left(x-' + nt(x0) + '\\right)'));
       h += step('Slope: ' + T('m=' + nt(m)) + ' ' + note('(average variation per unit)'));
       h += step(key('Estimate: ') + T('f(' + nt(x) + ')=' + nt(y)));
-      h += step(dentro ? ok('It is interpolation') + ': the point is within the known range.'
-        : warnStep('') && bad('It is extrapolation') + ': the point is outside the range, so the estimate is less reliable.');
-      h += step(note('The closer the two known points are, the less error it is to assume that the function is a line.'));
+      h += step(dentro ? ok('It is interpolation') + ': the point lies within the known interval.'
+        : bad('It is extrapolation') + ': the point lies outside the interval, so the estimate is less reliable.');
+      h += step(note('The closer the two known points are, the smaller the error made by assuming that the function is a straight line.'));
       var w = { xmin: Math.min(x0, x1, x) - Math.abs(x1 - x0) * 0.3, xmax: Math.max(x0, x1, x) + Math.abs(x1 - x0) * 0.3,
                 ymin: Math.min(y0, y1, y) - Math.abs(y1 - y0) * 0.3, ymax: Math.max(y0, y1, y) + Math.abs(y1 - y0) * 0.3 };
       h += plot([{ type: 'fn', f: function (t) { return y0 + m * (t - x0); } },
@@ -893,15 +980,15 @@
 
   FN.intercuadratica = function (root) {
     var out = shell(root, 'Applet · Quadratic interpolation', [
-      'With <b>three</b> non-aligned points can be adjusted a parabola $f(x)=ax^{2}+bx+c$, imposing it to go through all three.',
-      'That forces you to solve a system of three equations with three unknowns, just what you learned with Gauss’ method.',
-      'Try a company’s profits: $(2017,12315)$, $(2019,16240)$, $(2021,23230)$, and estimate 2018.',
-      'Compare the result with the linear interpolation between the two closest points: they almost never match.'
+      'With <b>three</b> non-collinear points we can fit a parabola $f(x)=ax^{2}+bx+c$ by requiring it to pass through all three.',
+      'This means solving a system of three equations in three unknowns, exactly what you learned with Gauss\'s method.',
+      'Try it with a company\'s profits: $(2017,12315)$, $(2019,16240)$, $(2021,23230)$, and estimate the year 2018.',
+      'Compare the result with linear interpolation between the two closest points: they almost never coincide.'
     ],
       '<div class="ap-row">' + mini('x0', 'x\u2080', 2017) + mini('y0', 'y\u2080', 12315) + '</div>' +
       '<div class="ap-row">' + mini('x1', 'x\u2081', 2019) + mini('y1', 'y\u2081', 16240) + '</div>' +
       '<div class="ap-row">' + mini('x2', 'x\u2082', 2021) + mini('y2', 'y\u2082', 23230) + '</div>' +
-      '<div class="ap-row">' + mini('x', 'estimated at x', 2018) + '</div>');
+      '<div class="ap-row">' + mini('x', 'estimate at x', 2018) + '</div>');
 
     live(root, out, function () {
       var X = [nv(root, 'x0'), nv(root, 'x1'), nv(root, 'x2')];
@@ -923,11 +1010,11 @@
           return nt(Y[i]) + '=a\\cdot ' + nt(xi) + '^{2}+b\\cdot ' + nt(xi) + '+c';
         }).join('\\\\') + '\\end{array}\\right.'));
       h += step(key('Solution: ') + T('a=' + nt(a)) + ', ' + T('b=' + nt(b)) + ', ' + T('c=' + nt(c)));
-      h += step(key('Interpolation Parable: ') + T('f(x)=' + nt(a) + 'x^{2}+' + nt(b) + 'x+' + nt(c)));
+      h += step(key('Interpolating parabola: ') + T('f(x)=' + nt(a) + 'x^{2}+' + nt(b) + 'x+' + nt(c)));
       h += step(key('Estimate: ') + T('f(' + nt(x) + ')=' + nt(f(x))));
-      h += step('Check on the three given points: ' + X.map(function (xi, i) {
-        return T(nt(f(xi))) + ' in front of ' + T(nt(Y[i]));
-      }).join(' \u00b7 ') + ' ' + ok('(coinciden)'));
+      h += step('Check at the three given points: ' + X.map(function (xi, i) {
+        return T(nt(f(xi))) + ' versus ' + T(nt(Y[i]));
+      }).join(' \u00b7 ') + ' ' + ok('(they coincide)'));
       var xs = X.concat([x]), ys = Y.concat([f(x)]);
       var w = { xmin: Math.min.apply(null, xs) - 1, xmax: Math.max.apply(null, xs) + 1,
                 ymin: Math.min.apply(null, ys) * 0.9, ymax: Math.max.apply(null, ys) * 1.1 };
@@ -942,11 +1029,11 @@
      ================================================================= */
 
   FN.racional = function (root) {
-    var out = shell(root, 'Applet · Rational and asymptote functions', [
-      'A rational function is a ratio of polynomials. The basic case is the <b>inverse proportionality</b>, $f(x)=\\dfrac{k}{x}$, whose graph is a hyperbola.',
-      'His domain is $\\mathbb{R}-\\{0\\}$: in $x=0$ there is a <b> vertical asymptote </b>. And growing up $|x|$ the function approaches $y=0$: there is one <b>horizontal asymptote</b>.',
-      'With $k>0$ the graph occupies the first and third quadrant; with $k<0$, the second and the fourth. It is also an odd function.',
-      'With the sliders $p$ and $q$ work $f(x)=\\dfrac{k}{x-p}+q$: the vertical asymptote passes to $x=p$ and the horizontal a $y=q$.'
+    var out = shell(root, 'Applet · Rational functions and asymptotes', [
+      'A rational function is a quotient of polynomials. The basic case is <b>inverse proportionality</b>, $f(x)=\\dfrac{k}{x}$, whose graph is a hyperbola.',
+      'Its domain is $\\mathbb{R}-\\{0\\}$: at $x=0$ there is a <b>vertical asymptote</b>. And as $|x|$ grows, the function approaches $y=0$: there is a <b>horizontal asymptote</b>.',
+      'With $k>0$ the graph occupies the first and third quadrants; with $k<0$, the second and fourth. It is also an odd function.',
+      'With the sliders $p$ and $q$ you work with $f(x)=\\dfrac{k}{x-p}+q$: the vertical asymptote moves to $x=p$ and the horizontal one to $y=q$.'
     ], range('k', 'k', -6, 6, 2, 0.5) + range('p', 'p', -5, 5, 0, 0.5) + range('q', 'q', -5, 5, 0, 0.5));
 
     live(root, out, function () {
@@ -957,11 +1044,11 @@
       h += step(key('Domain: ') + T('\\mathbb{R}-\\left\\{' + qt(p) + '\\right\\}'));
       h += step(key('Vertical asymptote: ') + T('x=' + qt(p)) + ' \u00b7 ' +
         key('Horizontal asymptote: ') + T('y=' + qt(q)));
-      h += step(key('Route: ') + T('\\mathbb{R}-\\left\\{' + qt(q) + '\\right\\}'));
-      h += step('Monotony: ' + (k > 0 ? bad('decreciente') + ' in each branch' : ok('creciente') + ' in each branch') +
-        '. ' + note('It is never increasing or decreasing in the whole domain, because the domain is split.'));
+      h += step(key('Range: ') + T('\\mathbb{R}-\\left\\{' + qt(q) + '\\right\\}'));
+      h += step('Monotonicity: ' + (k > 0 ? bad('decreasing') + ' on each branch' : ok('increasing') + ' on each branch') +
+        '. ' + note('It is never increasing or decreasing on the whole domain, because the domain is split.'));
       if (Math.abs(p) < 1e-12 && Math.abs(q) < 1e-12) {
-        h += step('With ' + T('p=q=0') + ' the function is ' + ok('impar') + ', symmetrical with respect to the origin, and does not cut the axes.');
+        h += step('With ' + T('p=q=0') + ' the function is ' + ok('odd') + ', symmetric about the origin, and it does not cross the axes.');
       }
       h += plot([{ type: 'fn', f: f }, { type: 'vline', x: p }, { type: 'hline', y: q }], W0);
       return h;
@@ -970,13 +1057,13 @@
 
   FN.radical = function (root) {
     var out = shell(root, 'Applet · Functions with radicals', [
-      'In $f(x)=\\sqrt[n]{g(x)}$ the domain depends on the parity of the index: yes $n$ is <b>pair</b>, we must demand $g(x)\\geq 0$; if it is <b>odd</b>, the domain is of $g$.',
-      'Examples with even index: <code>x - 1</code> domain Name $[1,+\\infty)$; <code>x^2-1</code> da $(-\\infty,-1]\\cup[1,+\\infty)$; <code>x^2+1</code> give it all $\\mathbb{R}$.',
+      'In $f(x)=\\sqrt[n]{g(x)}$ the domain depends on the parity of the index: if $n$ is <b>even</b>, we must require $g(x)\\geq 0$; if it is <b>odd</b>, the domain is that of $g$.',
+      'Examples with even index: <code>x-1</code> gives domain $[1,+\\infty)$; <code>x^2-1</code> gives $(-\\infty,-1]\\cup[1,+\\infty)$; <code>x^2+1</code> gives all of $\\mathbb{R}$.',
       'Change the index to odd with the same radicand and observe that the domain widens to all $\\mathbb{R}$.',
-      'Remember: with even index only the root is taken <b>positive</b>. If both were taken, each $x$ would have two images and would not be a function.'
-    ], rowText('g', 'radicando g(x) =', 'x^2-1') +
+      'Remember: with an even index only the <b>positive</b> root is taken. If both were taken, each $x$ would have two images and it would not be a function.'
+    ], rowText('g', 'radicand g(x) =', 'x^2-1') +
        '<div class="ap-row"><label class="ap-lab">index</label><select class="ap-sel" data-role="n">' +
-       '<option value="2">2, par</option><option value="3">3, impar</option></select></div>');
+       '<option value="2">2, even</option><option value="3">3, odd</option></select></div>');
 
     live(root, out, function () {
       var src = val(root, 'g'), g = compile(src), n = parseInt(val(root, 'n'), 10);
@@ -987,26 +1074,26 @@
       var pts = scan(f, w.xmin, w.xmax, 2000), gp = gaps(pts);
       var h = step('Function: ' + T('f(x)=' + (n === 2 ? '\\sqrt{' : '\\sqrt[3]{') + toTex(src) + '}'));
       h += step(key('Condition: ') + (n === 2
-        ? 'the index is even, then you have to solve ' + T(toTex(src) + '\\geq 0')
+        ? 'the index is even, so we must solve ' + T(toTex(src) + '\\geq 0')
         : 'the index is odd, so there is no new restriction'));
-      h += step(key('Undefined areas detected: ') + (gp.length
+      h += step(key('Undefined regions detected: ') + (gp.length
         ? gp.map(function (r) { return T('\\left(' + nt(snap(r.a)) + ',\\ ' + nt(snap(r.b)) + '\\right)'); }).join(' \u00b7 ')
-        : ok('none, the domain is the whole range explored')));
+        : ok('none: the domain is the whole explored interval')));
       var r = rangeOf(pts);
-      if (r) h += step(key('Observed route: ') + T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]'));
+      if (r) h += step(key('Observed range: ') + T('\\left[' + nt(snap(r.min)) + ',\\ ' + nt(snap(r.max)) + '\\right]'));
       h += plot([{ type: 'fn', f: f, color: '#2a9d8f' },
                  { type: 'fn', f: g, color: '#cbd5e1', dash: true }], w);
-      h += step(note('In discontinuous gray, the radicand. Where it lies below the axis and the index is even, the function disappears.'));
+      h += step(note('In dashed gray, the radicand. Where it lies below the axis and the index is even, the function disappears.'));
       return h;
     });
   };
 
   FN.inversa = function (root) {
     var out = shell(root, 'Applet · Inverse function', [
-      'The reverse $f^{-1}$ undoes what it does $f$: if $f(a)=b$, then $f^{-1}(b)=a$.',
-      'It is calculated by writing $y=f(x)$, exchanging $x$ for $y$ and clearing. The graphs of $f$ and $f^{-1}$ are symmetrical with respect to the line $y=x$.',
-      'Prepared cases: $3x+9$, whose inverse is $\\tfrac{1}{3}x-3$; $\\sqrt{x+2}$, whose inverse is $x^{2}-2$; $\\dfrac{5x}{2x-1}$, whose inverse is $\\dfrac{x}{2x-5}$.',
-      'In the end, the domain of $f^{-1}$ is the path of $f$. Check it with the square root.'
+      'The inverse $f^{-1}$ undoes what $f$ does: if $f(a)=b$, then $f^{-1}(b)=a$.',
+      'It is found by writing $y=f(x)$, swapping $x$ and $y$ and solving for $y$. The graphs of $f$ and $f^{-1}$ are symmetric about the line $y=x$.',
+      'Ready-made cases: $3x+9$, whose inverse is $\\tfrac{1}{3}x-3$; $\\sqrt{x+2}$, whose inverse is $x^{2}-2$ (with $x\\geq 0$); $\\dfrac{5x}{2x-1}$, whose inverse is $\\dfrac{x}{2x-5}$.',
+      'Key detail: the domain of $f^{-1}$ is the range of $f$. Check it with the square root.'
     ],
       '<div class="ap-row"><label class="ap-lab">Function</label><select class="ap-sel" data-role="c">' +
       '<option value="lin">f(x) = 3x + 9</option>' +
@@ -1021,14 +1108,14 @@
         fi = function (x) { return x / 3 - 3; };
         tf = '3x+9'; ti = '\\dfrac{1}{3}x-3';
         pasos = ['y=3x+9', 'x=3y+9', 'y=\\dfrac{x-9}{3}=\\dfrac{1}{3}x-3'];
-        dom = 'Domain and route of the two: ' + T('\\mathbb{R}');
+        dom = 'Domain and range of both: ' + T('\\mathbb{R}');
       } else if (c === 'rai') {
         f = function (x) { return x < -2 ? NaN : Math.sqrt(x + 2); };
         fi = function (x) { return x < 0 ? NaN : x * x - 2; };
         tf = '\\sqrt{x+2}'; ti = 'x^{2}-2';
         pasos = ['y=\\sqrt{x+2}', 'x=\\sqrt{y+2}', 'x^{2}=y+2', 'y=x^{2}-2'];
         dom = T('\\text{Dom}(f)=\\left[-2,+\\infty\\right)') + ' and ' + T('\\text{Im}(f)=\\left[0,+\\infty\\right)') +
-          'which is exactly the domain of the inverse.';
+          ', which is exactly the domain of the inverse.';
       } else if (c === 'rac') {
         f = function (x) { return Math.abs(2 * x - 1) < 1e-12 ? NaN : 5 * x / (2 * x - 1); };
         fi = function (x) { return Math.abs(2 * x - 5) < 1e-12 ? NaN : x / (2 * x - 5); };
@@ -1042,39 +1129,39 @@
         tf = 'x^{2}'; ti = '\\sqrt{x}';
         pasos = ['y=x^{2}', 'x=y^{2}', 'y=\\sqrt{x}'];
         dom = 'Without the restriction ' + T('x\\geq 0') + ', the function ' + T('x^{2}') +
-          ' would not be injective and would not have inverse.';
+          ' would not be one-to-one and would have no inverse.';
       }
       var h = step('Function: ' + T('f(x)=' + tf));
       h += step(key('Process: ') + pasos.map(function (p) { return T(p); }).join(' ' + T('\\longrightarrow') + ' '));
-      h += step(key('Reverse: ') + T('f^{-1}(x)=' + ti));
+      h += step(key('Inverse: ') + T('f^{-1}(x)=' + ti));
       h += step(dom);
       h += step('Check at a point: ' + T('f(2)=' + nt(safe(f, 2))) + ' and ' +
         T('f^{-1}\\left(' + nt(safe(f, 2)) + '\\right)=' + nt(safe(fi, safe(f, 2)))) + ' ' + ok('(back to 2)'));
       h += plot([{ type: 'fn', f: f, color: '#2a76dd' }, { type: 'fn', f: fi, color: '#2a9d8f' },
                  { type: 'fn', f: function (x) { return x; }, color: '#cbd5e1', dash: true }],
-        { xmin: -6, xmax: 8, ymin: -6, ymax: 8 });
+        { xmin: -6, xmax: 8, ymin: -6, ymax: 8 }, { iguales: true });
       h += step(note('In blue $f$, in green its inverse and in gray the line $y=x$, which acts as a mirror.'));
       return h;
     });
   };
 
   FN.trozos = function (root) {
-    var out = shell(root, 'Applet · Part-defined functions', [
-      'Many real situations need several expressions depending on the interval you are in $x$: fees, taxes, shipping.',
-      'Define three sections and the two cut points. The applet evaluates each slice and checks whether the function <b> fits</b> at the borders.',
-      'Book Example: $x^{2}$ if $x\\leq 1$, $0{,}5x$ if $1\\lt x\\leq 4$, and $\\log_{2}x$ if $x>4$. Test <code>x^2</code>, <code>0.5x</code>, <code>log(x)/log(2)</code>.',
-      'Other: $2$ if $x<-2$, <code>x^2-7</code> if $-2\\leq x\\leq 0$, and <code>-7-x</code> if $x>0$.'
+    var out = shell(root, 'Applet · Piecewise functions', [
+      'Many real situations need different expressions depending on the interval $x$ lies in: fares, taxes, shipping costs.',
+      'Define three pieces and the two breakpoints. The applet evaluates each piece and checks whether the function <b>matches up</b> at the boundaries.',
+      'Example from the book: $x^{2}$ if $x\\leq 1$, $0.5x$ if $1\\lt x\\leq 4$, and $\\log_{2}x$ if $x>4$. Try <code>x^2</code>, <code>0.5x</code>, <code>log(x)/log(2)</code>.',
+      'Another one: $2$ if $x<-2$, <code>x^2-7</code> if $-2\\leq x\\leq 0$, and <code>-7-x</code> if $x>0$.'
     ],
-      rowText('f1', 'tramo 1', 'x^2') +
-      '<div class="ap-row">' + mini('c1', 'up to x =', 1, 0.5) + '</div>' +
-      rowText('f2', 'tramo 2', '0.5x') +
-      '<div class="ap-row">' + mini('c2', 'up to x =', 4, 0.5) + '</div>' +
-      rowText('f3', 'tramo 3', 'log(x)/log(2)'));
+      rowText('f1', 'piece 1', 'x^2') +
+      '<div class="ap-row">' + mini('c1', 'to x =', 1, 0.5) + '</div>' +
+      rowText('f2', 'piece 2', '0.5x') +
+      '<div class="ap-row">' + mini('c2', 'to x =', 4, 0.5) + '</div>' +
+      rowText('f3', 'piece 3', 'log(x)/log(2)'));
 
     live(root, out, function () {
       var f1 = compile(val(root, 'f1')), f2 = compile(val(root, 'f2')), f3 = compile(val(root, 'f3'));
       var c1 = nv(root, 'c1'), c2 = nv(root, 'c2');
-      if (!(c2 > c1)) throw new Error('the second cut-off point should be greater than the first.');
+      if (!(c2 > c1)) throw new Error('the second breakpoint must be greater than the first.');
       var F = function (x) { return x <= c1 ? safe(f1, x) : x <= c2 ? safe(f2, x) : safe(f3, x); };
       var h = step(TD('f(x)=\\left\\{\\begin{array}{ll}' +
         toTex(val(root, 'f1')) + ' & \\text{if } x\\leq ' + nt(c1) + '\\\\' +
@@ -1082,16 +1169,23 @@
         toTex(val(root, 'f3')) + ' & \\text{if } x>' + nt(c2) + '\\end{array}\\right.'));
       [[c1, f1, f2], [c2, f2, f3]].forEach(function (p) {
         var izq = safe(p[1], p[0]), der = safe(p[2], p[0]);
-        h += step('At the Border ' + T('x=' + nt(p[0])) + ': the left section is worth ' + T(nt(izq)) +
-          ' and the law is worth ' + T(nt(der)) + ' ' + T('\\Rightarrow') + ' ' +
-          (Math.abs(izq - der) < 1e-6 ? ok('fit, the graph doesn\'t jump') : bad('there\'s a jump')));
+        h += step('At the boundary ' + T('x=' + nt(p[0])) + ': the left piece is ' + T(nt(izq)) +
+          ' and the right one is ' + T(nt(der)) + ' ' + T('\\Rightarrow') + ' ' +
+          (Math.abs(izq - der) < 1e-6 ? ok('they match, the graph does not jump') : bad('there is a jump')));
       });
       var xs = [c1 - 1, c1, (c1 + c2) / 2, c2, c2 + 1];
       h += '<table class="ap-tbl"><tr><th>' + T('x') + '</th>' + xs.map(function (x) { return '<th>' + T(nt(x)) + '</th>'; }).join('') + '</tr>' +
         '<tr><td>' + T('f(x)') + '</td>' + xs.map(function (x) {
           var y = F(x); return '<td>' + (isNaN(y) ? bad('\u2014') : T(nt(y))) + '</td>';
         }).join('') + '</tr></table>';
-      h += plot([{ type: 'fn', f: F }, { type: 'vline', x: c1, color: '#cbd5e1' }, { type: 'vline', x: c2, color: '#cbd5e1' }],
+      /* extremos de cada tramo: relleno si pertenece a la función, hueco si no */
+      var marcas = [];
+      [[c1, f1, f2], [c2, f2, f3]].forEach(function (p) {
+        var izq = safe(p[1], p[0]), der = safe(p[2], p[0]);
+        if (isFinite(izq)) marcas.push({ type: 'points', pts: [[p[0], izq]], fill: '#1a6fc4' });
+        if (isFinite(der) && !(Math.abs(izq - der) < 1e-6)) marcas.push({ type: 'points', pts: [[p[0], der]], fill: '#1a6fc4', open: true });
+      });
+      h += plot([{ type: 'fn', f: F }, { type: 'vline', x: c1, color: '#cbd5e1' }, { type: 'vline', x: c2, color: '#cbd5e1' }].concat(marcas),
         { xmin: -6, xmax: 10, ymin: -6, ymax: 8 });
       return h;
     });
@@ -1099,9 +1193,9 @@
 
   FN.absoluto = function (root) {
     var out = shell(root, 'Applet · Absolute value function', [
-      'The absolute value is a piecewise function: $|x|=x$ if $x\\geq 0$ and $|x|=-x$ if $x<0$. Its graph is two ray lines that meet at the origin.',
-      'Compare two different transformations. $|f(x)|$ reflects up the negative part. $f(|x|)$ copies the right side to the left.',
-      'Try <code>x-2</code>, <code>x^2-4</code> and <code>x^3</code>. With the cubic, the difference between the two transformations is spectacular.',
+      'The absolute value is a piecewise function: $|x|=x$ if $x\\geq 0$ and $|x|=-x$ if $x<0$. Its graph consists of two rays that meet at the origin.',
+      'Compare two different transformations. $|f(x)|$ reflects the negative part upwards. $f(|x|)$ copies the right-hand side onto the left.',
+      'Try <code>x-2</code>, <code>x^2-4</code> and <code>x^3</code>. With the cubic, the difference between the two transformations is striking.',
       'Conclusion: $|f(x)|$ is never negative, and $f(|x|)$ is always an even function.'
     ], rowText('f', 'f(x) =', 'x^2-4'));
 
@@ -1117,8 +1211,8 @@
       }).join('');
       h += '<table class="ap-tbl"><tr><th>' + T('x') + '</th><th>' + T('f(x)') + '</th><th>' +
         T('|f(x)|') + '</th><th>' + T('f(|x|)') + '</th></tr>' + tabla + '</table>';
-      h += step(T('\\left|f(x)\\right|') + ' is obtained by reflecting with respect to the horizontal axis the part of the graph that was below.');
-      h += step(T('f\\left(|x|\\right)') + ' is obtained by erasing the left side and substituting it with the reflection of the right. That is why it always turns out ' + ok('par') + '.');
+      h += step(T('\\left|f(x)\\right|') + ' is obtained by reflecting in the horizontal axis the part of the graph that was below it.');
+      h += step(T('f\\left(|x|\\right)') + ' is obtained by erasing the left side and replacing it with the mirror image of the right side. That is why it is always ' + ok('even') + '.');
       h += plot([{ type: 'fn', f: f, color: '#2a76dd', dash: true },
                  { type: 'fn', f: g1, color: '#e63946' },
                  { type: 'fn', f: g2, color: '#2a9d8f' }], W0);
@@ -1127,23 +1221,23 @@
   };
 
   FN.parteentera = function (root) {
-    var out = shell(root, 'Applet · Whole part function', [
-      'The whole part assigns to each number the greater integer less than or equal to it. It is a piecewise function with infinite constant spans.',
-      'Appears in tranche fees. Example of the book: a supermarket gives a voucher of $5$ euros for each $40$ purchase, which is modeled on $f(x)=5\\left[\\dfrac{x}{40}\\right]$.',
-      'Change the voucher and tranche and check how much a customer receives based on their purchase.',
-      'The decimal part is obtained as $x-[x]$, and is a periodic period function $1$.'
+    var out = shell(root, 'Applet · Integer part (floor) function', [
+      'The integer part assigns to each number the greatest integer less than or equal to it. It is a piecewise function with infinitely many constant pieces.',
+      'It appears in tiered pricing. Example from the book: a supermarket gives a $5$-euro voucher for every $40$ euros spent, which is modeled by $f(x)=5\\left[\\dfrac{x}{40}\\right]$.',
+      'Change the voucher and the tier and check how much a customer gets depending on the purchase.',
+      'The fractional part is obtained as $x-[x]$, and it is a periodic function with period $1$.'
     ],
-      '<div class="ap-row">' + mini('v', 'vale', 5) + mini('t', 'for each', 40) + mini('x', 'compra', 95) + '</div>');
+      '<div class="ap-row">' + mini('v', 'price', 5) + mini('t', 'for each', 40) + mini('x', 'purchase', 95) + '</div>');
 
     live(root, out, function () {
       var v = nv(root, 'v'), t = nv(root, 't'), x = nv(root, 'x');
-      if (!(t > 0)) throw new Error('the tranche must be positive.');
+      if (!(t > 0)) throw new Error('the tier must be positive.');
       var f = function (u) { return v * Math.floor(u / t); };
       var h = step('Model: ' + T('f(x)=' + nt(v) + '\\left[\\dfrac{x}{' + nt(t) + '}\\right]'));
       h += step('With a purchase of ' + T(nt(x)) + ': ' + T('\\left[\\dfrac{' + nt(x) + '}{' + nt(t) + '}\\right]=' +
-        nt(Math.floor(x / t))) + ', then receive ' + chip(T(nt(f(x)))));
-      h += step(note('Look at the jump: until ' + T(nt(Math.ceil(x / t) * t)) +
-        ' does not increase the voucher. Buying one more euro may not change anything, or change everything.'));
+        nt(Math.floor(x / t))) + ', so you get ' + chip(T(nt(f(x)))));
+      h += step(note('Notice the jump: up to ' + T(nt(Math.ceil(x / t) * t)) +
+        ' the voucher does not increase. Spending one more euro may change nothing, or change everything.'));
       h += plot([{ type: 'fn', f: f, color: '#8e44ad' }],
         { xmin: 0, xmax: Math.max(4 * t, x * 1.3), ymin: -v, ymax: f(Math.max(4 * t, x * 1.3)) + 2 * v });
       return h;
@@ -1155,13 +1249,13 @@
      ================================================================= */
 
   FN.operaciones = function (root) {
-    var out = shell(root, 'Applet · Function operations', [
-      'You can add, subtract, multiply, and divide functions point by point. The result domain is the <b>intersection</b> of the domains.',
-      'In the quotient there is an extra condition: you also have to remove the points where the divisor cancels.',
-      'Example of the book: $f(x)=x^{2}-2x$ and $g(x)=\\dfrac{3}{x}$. Check that $(f\\cdot g)(x)=3x-6$ and that $(f\\cdot g)(2)=0$.',
-      'Also try <code>sqrt(x)</code> with <code>x/(x+1)</code> and look for trouble spots.'
+    var out = shell(root, 'Applet · Operations with functions', [
+      'Functions can be added, subtracted, multiplied and divided point by point. The domain of the result is the <b>intersection</b> of the domains.',
+      'In the quotient there is an extra condition: we must also remove the points where the divisor is zero.',
+      'Example of the book: $f(x)=x^{2}-2x$ and $g(x)=\\dfrac{3}{x}$. Check that $(f\\cdot g)(x)=3x-6$ for $x\\neq 0$ and that $(f\\cdot g)(2)=0$.',
+      'Also try <code>sqrt(x)</code> with <code>x/(x+1)</code> and look for the problem points.'
     ], rowText('f', 'f(x) =', 'x^2-2x') + rowText('g', 'g(x) =', '3/x') +
-       '<div class="ap-row">' + mini('x0', 'evaluate in x', 2, 0.5) +
+       '<div class="ap-row">' + mini('x0', 'evaluate at x', 2, 0.5) +
        '<label class="ap-lab">operation</label><select class="ap-sel" data-role="op">' +
        '<option value="+">f + g</option><option value="-">f - g</option>' +
        '<option value="*">f \u00b7 g</option><option value="/">f / g</option></select></div>');
@@ -1178,13 +1272,13 @@
       var h = step('Functions: ' + T('f(x)=' + toTex(val(root, 'f'))) + ' and ' + T('g(x)=' + toTex(val(root, 'g'))));
       h += step(key('Operation: ') + T('\\left(f' + simb + 'g\\right)(x)=f(x)' + simb + 'g(x)'));
       var a0 = safe(f, x0), b0 = safe(g, x0), y0 = H(x0);
-      h += step('En ' + T('x=' + nt(x0)) + ': ' + T('f=' + nt(a0)) + ', ' + T('g=' + nt(b0)) + ' ' +
+      h += step('At ' + T('x=' + nt(x0)) + ': ' + T('f=' + nt(a0)) + ', ' + T('g=' + nt(b0)) + ' ' +
         T('\\Rightarrow') + ' ' + (isNaN(y0) ? bad('does not exist') : chip(T(nt(y0)))));
       h += step(key('Domain of the result: ') + T('\\text{Dom}(f)\\cap\\text{Dom}(g)') +
         (op === '/' ? ', also removing the points where ' + T('g(x)=0') : ''));
       if (op === '/') {
         var zg = zeros(g, -8, 8);
-        h += step('Zeros ' + T('g') + ' detectados: ' + (zg.length
+        h += step('Zeros of ' + T('g') + ' detected: ' + (zg.length
           ? zg.map(function (v) { return chip(T(nt(v)), true); }).join('') : 'none in the window'));
       }
       h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
@@ -1198,10 +1292,10 @@
 
   FN.composicion = function (root) {
     var out = shell(root, 'Applet · Composition of functions', [
-      'To compose is to apply one function to the result of another: $\\left(g\\circ f\\right)(x)=g\\left(f(x)\\right)$. First act $f$ and then $g$.',
-      'Order matters, and the two compositions almost never coincide. Check it out with <code>x+1</code> and <code>x^2</code>.',
-      'Test $f(x)=$<code>x-3</code> with $g(x)=$<code>sqrt(x)</code>. The composition $g\\circ f$ only exists where $f(x)\\geq 0$.',
-      'A special case: if $g$ is the inverse of $f$, then $\\left(g\\circ f\\right)(x)=x$. Test <code>3x+9</code> with <code>x/3-3</code>.'
+      'To compose is to apply one function to the result of another: $\\left(g\\circ f\\right)(x)=g\\left(f(x)\\right)$. First $f$ acts and then $g$.',
+      'Order matters, and the two compositions almost never coincide. Check it with <code>x+1</code> and <code>x^2</code>.',
+      'Try $f(x)=$<code>x-3</code> with $g(x)=$<code>sqrt(x)</code>. The composition $g\\circ f$ only exists where $f(x)\\geq 0$.',
+      'A special case: if $g$ is the inverse of $f$, then $\\left(g\\circ f\\right)(x)=x$. Try <code>3x+9</code> with <code>x/3-3</code>.'
     ], rowText('f', 'f(x) =', 'x-3') + rowText('g', 'g(x) =', 'sqrt(x)') +
        '<div class="ap-row">' + mini('x0', 'follow the value x', 7, 0.5) + '</div>');
 
@@ -1211,16 +1305,17 @@
       var fg = function (x) { var v = safe(g, x); return isNaN(v) ? NaN : safe(f, v); };
       var a = safe(f, x0), b = isNaN(a) ? NaN : safe(g, a);
       var h = step('Functions: ' + T('f(x)=' + toTex(val(root, 'f'))) + ' and ' + T('g(x)=' + toTex(val(root, 'g'))));
-      h += step(key('Tour of value: ') + T(nt(x0)) + ' ' + T('\\xrightarrow{\\ f\\ }') + ' ' +
+      h += step(key('Path of the value: ') + T(nt(x0)) + ' ' + T('\\xrightarrow{\\ f\\ }') + ' ' +
         (isNaN(a) ? bad('does not exist') : T(nt(a))) + ' ' + T('\\xrightarrow{\\ g\\ }') + ' ' +
         (isNaN(b) ? bad('does not exist') : chip(T(nt(b)))));
-      h += step(key('Condition of existence: ') + 'for it to exist ' + T('\\left(g\\circ f\\right)(x)') +
-        ', the value ' + T('f(x)') + ' it belongs to the domain of ' + T('g') + '.');
+      h += step(key('Existence condition: ') + 'for it to exist ' + T('\\left(g\\circ f\\right)(x)') +
+        ', the value ' + T('f(x)') + ' must belong to the domain of ' + T('g') + '.');
       var c1 = gf(2), c2 = fg(2);
-      h += step('Comparison of order in ' + T('x=2') + ': ' + T('\\left(g\\circ f\\right)(2)=' + nt(c1)) +
-        ' in front of ' + T('\\left(f\\circ g\\right)(2)=' + nt(c2)) + ' ' +
-        (Math.abs(c1 - c2) < 1e-9 ? note('(They agree on this point, but it doesn’t always have to happen)')
-                                  : ok('(other: order matters)')));
+      h += step('Comparing the order at ' + T('x=2') + ': ' + T('\\left(g\\circ f\\right)(2)=' + nt(c1)) +
+        ' versus ' + T('\\left(f\\circ g\\right)(2)=' + nt(c2)) + ' ' +
+        (isNaN(c1) && isNaN(c2) ? note('(none of them exists at ' + T('x=2') + ')')
+          : Math.abs(c1 - c2) < 1e-9 ? note('(they coincide at this point, but this need not always happen)')
+          : ok('(different: order matters)')));
       h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true },
                  { type: 'fn', f: g, color: '#94a3b8', dash: true },
                  { type: 'fn', f: gf, color: '#2a76dd' },
@@ -1232,15 +1327,15 @@
 
   FN.transformaciones = function (root) {
     var out = shell(root, 'Applet · Elementary transformations', [
-      'The graph of $f$ is obtained without calculating tables: $f(x)+k$ translates vertically, $f(x-h)$ translates horizontally, $-f(x)$ reflects with respect to the horizontal axis and $f(-x)$ with respect to the vertical.',
-      'Beware of the horizontal sign: $f(x-h)$ with $h>0$ move to LA <b>right</b>, even if the sign is less. This is the most repeated mistake on the subject.',
-      'The factor $a$ multiplies the height: with $|a|>1$ it stretches, with $0<|a|<1$ it achata, and with $a<0$ it reflects.',
-      'Book Example: from $f(x)=x^{2}-2x+1$ get $x^{2}-2x+3$, $x^{2}-2x-2$ and $\\left(x-1\\right)^{2}-2\\left(x-1\\right)+1$.'
+      'Once the graph of $f$ is known, others are obtained without making tables: $f(x)+k$ shifts it vertically, $f(x-h)$ shifts it horizontally, $-f(x)$ reflects it in the horizontal axis and $f(-x)$ in the vertical axis.',
+      'Watch out for the horizontal sign: $f(x-h)$ with $h>0$ shifts to the <b>right</b>, even though the sign is minus. It is the most common mistake in this topic.',
+      'The factor $a$ multiplies the height: with $|a|>1$ it stretches, with $0<|a|<1$ it flattens, and with $a<0$ it reflects.',
+      'Example from the book: starting from $f(x)=x^{2}-2x+1$, obtain $x^{2}-2x+3$, $x^{2}-2x-2$ and $\\left(x-1\\right)^{2}-2\\left(x-1\\right)+1$.'
     ], rowText('f', 'f(x) =', 'x^2') +
        range('a', 'factor a', -3, 3, 1, 0.25) +
-       range('h', 'translation h', -5, 5, 0, 0.5) +
-       range('k', 'translation k', -5, 5, 0, 0.5) +
-       '<div class="ap-row"><label class="ap-lab">reflejar x</label><select class="ap-sel" data-role="rx">' +
+       range('h', 'shift h', -5, 5, 0, 0.5) +
+       range('k', 'shift k', -5, 5, 0, 0.5) +
+       '<div class="ap-row"><label class="ap-lab">reflect x</label><select class="ap-sel" data-role="rx">' +
        '<option value="1">no</option><option value="-1">yes, f(-x)</option></select></div>');
 
     live(root, out, function () {
@@ -1248,38 +1343,41 @@
       var rx = parseFloat(val(root, 'rx'));
       var G = function (x) { var v = safe(f, rx * (x - hh)); return isNaN(v) ? NaN : a * v + k; };
       var h = step(key('Base: ') + T('f(x)=' + toTex(val(root, 'f'))));
-      h += step(key('Transformed: ') + T('g(x)=' + qt(a) + '\\,f\\left(' + (rx < 0 ? '-' : '') +
-        '\\left(x-' + qt(hh) + '\\right)\\right)+' + qt(k)));
+      var arg = Math.abs(hh) < 1e-9 ? (rx < 0 ? '-x' : 'x')
+        : (rx < 0 ? '-\\left(x-' + nt(hh) + '\\right)' : 'x-' + nt(hh));
+      var coef = Math.abs(a - 1) < 1e-9 ? '' : Math.abs(a + 1) < 1e-9 ? '-' : nt(a) + '\\,';
+      h += step(key('Transformed: ') + T('g(x)=' + (Math.abs(a) < 1e-9 ? nt(k)
+        : coef + 'f\\left(' + arg + '\\right)' + (Math.abs(k) < 1e-9 ? '' : '+' + nt(k)))));
       var desc = [];
-      if (Math.abs(hh) > 1e-9) desc.push('horizontal Translation of ' + nt(Math.abs(hh)) + ' units towards the ' + (hh > 0 ? 'right' : 'left'));
-      if (Math.abs(k) > 1e-9) desc.push('vertical Translation of ' + nt(Math.abs(k)) + ' units to ' + (k > 0 ? 'up' : 'down'));
-      if (Math.abs(a - 1) > 1e-9) desc.push((a < 0 ? 'the horizontal axis and ' : '') +
-        (Math.abs(a) > 1 ? 'estiramiento' : 'achatamiento') + ' vertical Factor ' + nt(Math.abs(a)));
-      if (rx < 0) desc.push('reflection on the vertical axis');
+      if (Math.abs(hh) > 1e-9) desc.push('horizontal shift of ' + nt(Math.abs(hh)) + ' units to the ' + (hh > 0 ? 'right' : 'left'));
+      if (Math.abs(k) > 1e-9) desc.push('vertical shift of ' + nt(Math.abs(k)) + ' units ' + (k > 0 ? 'up' : 'down'));
+      if (Math.abs(a - 1) > 1e-9) desc.push((a < 0 ? 'reflection in the horizontal axis and ' : '') +
+        (Math.abs(a) > 1 ? 'vertical stretch' : 'vertical compression') + ' by a factor of ' + nt(Math.abs(a)));
+      if (rx < 0) desc.push('reflection in the vertical axis');
       h += step(key('Reading: ') + (desc.length ? desc.join('; ') + '.' : 'no transformation, ' + T('g=f') + '.'));
-      h += step('Control at a point: ' + T('f(1)=' + nt(safe(f, 1))) + ' and ' + T('g(' + nt(1 + hh) + ')=' + nt(G(1 + hh))));
+      h += step('Check at a point: ' + T('f(1)=' + nt(safe(f, 1))) + ' and ' + T('g(' + nt(hh + rx) + ')=' + nt(G(hh + rx))));
       h += plot([{ type: 'fn', f: f, color: '#cbd5e1', dash: true }, { type: 'fn', f: G, color: '#2a76dd' }], W0);
-      h += step(note('In discontinuous gray the original function, in blue the transform.'));
+      h += step(note('In dashed gray, the original function; in blue, the transformed one.'));
       return h;
     });
   };
 
   FN.diagnostico = function (root) {
     var out = shell(root, 'Applet · Module diagnostics', [
-      'Applet Service: Checks KaTeX, the expression compiler and the drawing.',
-      'Write any expression to see how the engine interprets it.'
-    ], rowText('f', 'prueba', 'sqrt(x^2-1)/(x-3)'));
+      'Service applet: checks KaTeX, the expression compiler and the drawing.',
+      'Enter any expression to see how the engine reads it.'
+    ], rowText('f', 'test', 'sqrt(x^2-1)/(x-3)'));
 
     live(root, out, function () {
       var src = val(root, 'f'), f = compile(src);
-      var h = step('KaTeX: ' + (window.katex ? ok('cargado') : bad('not loaded')) + ' \u00b7 autorenderizado: ' +
-        (window.renderMathInElement ? ok('disponible') : bad('not available')));
-      h += step('Compiler: ' + ok('correcto') + ' · translation to LaTeX: ' + T(toTex(src)));
+      var h = step('KaTeX: ' + (window.katex ? ok('loaded') : bad('not loaded')) + ' · auto-render: ' +
+        (window.renderMathInElement ? ok('available') : bad('not available')));
+      h += step('Compiler: ' + ok('correct') + ' · LaTeX translation: ' + T(toTex(src)));
       h += step('Values: ' + [-2, 0, 2, 4].map(function (x) {
         var y = safe(f, x);
         return T('f(' + x + ')=' + (isNaN(y) ? '\\text{does not exist}' : nt(y)));
       }).join(' \u00b7 '));
-      h += step('Proof of Notation: ' + T('\\dfrac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}') + ', ' +
+      h += step('Notation test: ' + T('\\dfrac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}') + ', ' +
         T('\\left(-\\infty,-1\\right]\\cup\\left[1,+\\infty\\right)') + ', ' + T('f^{-1}(x)') + ', ' +
         T('\\left(g\\circ f\\right)(x)'));
       h += plot([{ type: 'fn', f: f }], W0);
@@ -1298,11 +1396,11 @@
         try { FN[k](node); }
         catch (e) {
           node.classList.add('applet');
-          node.innerHTML = errBox('the applet «' + k + '» could not start: ' + (e && e.message ? e.message : e));
+          node.innerHTML = errBox('the applet “' + k + '” could not start: ' + (e && e.message ? e.message : e));
         }
       } else {
         node.classList.add('applet');
-        node.innerHTML = errBox('there is no applet with the key «' + k + '\u00bb.');
+        node.innerHTML = errBox('there is no applet with the key “' + k + '\u00bb.');
       }
     });
   }

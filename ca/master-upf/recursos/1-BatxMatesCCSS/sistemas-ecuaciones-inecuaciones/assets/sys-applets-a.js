@@ -99,13 +99,13 @@
   var S = window.SYS;
   if (!S) {
     if (window.console && console.error) {
-      console.error('sistemes sys-applets-a.js necessita sys-applets.js carregat abans.');
+      console.error('[sistemes] sys-applets-a.js necessita sys-applets.js carregat abans.');
     }
     return;
   }
   if (!S.parseSistema || !S.plano) {
     if (window.console && console.error) {
-      console.error('sistemes sys-applets-a.js necessita la capa sys-applets-lin.js carregada abans.');
+      console.error('[sistemes] sys-applets-a.js necessita la capa sys-applets-lin.js carregada abans.');
     }
     return;
   }
@@ -182,7 +182,7 @@
     'Escriu cada equació amb un signe <code>=</code> i les incògnites <code>x</code> i <code>y</code>. ' +
     'Pots col·locar els termes en l\'ordre que vulguis i posar incògnites en els dos membres: ' +
     '<code>2x-3y=5</code>, <code>4y+2x=6</code>, <code>3x=2y-1</code>, <code>x=3</code>. ' +
-    'S\'admeten parèntesis (<code>2(x-1)+y=4</code>), coeficients sencers (<code>-2</code>), ' +
+    'S\'admeten parèntesis (<code>2(x-1)+y=4</code>), coeficients enters (<code>-2</code>), ' +
     'decimals amb coma (<code>0,5x+y=2</code>) i fraccions (<code>x/2+y/3=1</code>). ' +
     'No escriguis <code>x^2</code> ni <code>xy</code>: en un sistema lineal les incògnites van soles i de grau 1.';
 
@@ -195,19 +195,19 @@
     var a = String(t1 === undefined ? '' : t1).trim();
     var b = String(t2 === undefined ? '' : t2).trim();
     if (a === '' || b === '') {
-      throw Error('Falten equacions. Aquest applet necessita dues equacions, una a cada casella, ' +
+      throw Error('Falten equacions. Aquest applet necessita DUES equacions, una a cada casella, ' +
         'per exemple 2x+3y=12 i x-y=1.');
     }
     var s = S.parseSistema(a + '\n' + b, ['x', 'y']);
     if (s.m !== 2) {
-      throw Error('S\'han llegit ' + s.m + ' equacions i aquí fan falta exactament 2. ' +
+      throw Error('S\'han llegit ' + s.m + ' equacions i aquí en calen exactament 2. ' +
         'Escriu una sola equació a cada casella, per exemple 2x+3y=12 i x-y=1.');
     }
     var i;
     for (i = 0; i < 2; i++) {
       if (s.ecus[i].trivial) {
-        throw Error('En l\'equació (' + (i + 1) + ') han desaparegut les dues incògnites: en passar tot ' +
-          'a un membre queda una mica del tipus 0 = k. Escriu una equació amb x o amb y, per exemple 2x+3y=12.');
+        throw Error('En l\'equació (' + (i + 1) + ') han desaparegut les dues incògnites: en passar-ho tot ' +
+          'a un membre queda una cosa del tipus 0 = 5. Escriu una equació amb x o amb y, per exemple 2x+3y=12.');
       }
     }
     return s;
@@ -271,7 +271,7 @@
     return S.badge('incompatible (SI) · cap solució', 'no');
   }
   function nombreGeom(t) {
-    if (t === 'SCD') return 'rectes assecants (es tallen en un punt)';
+    if (t === 'SCD') return 'rectes secants (es tallen en un punt)';
     if (t === 'SCI') return 'rectes coincidents (són la mateixa recta)';
     return 'rectes paral·leles (no es tallen mai)';
   }
@@ -394,10 +394,10 @@
   R.esSolucion = function (node) {
     S.shell(node, 'Comprovació de solucions',
       COMO_ECU + '<br>' +
-      'Després escriviu les coordenades del punt que voleu provar: ' + COMO_NUM +
+      'Després escriu les coordenades del punt que vols provar: ' + COMO_NUM +
       ' Per exemple <code>x0 = 3</code> i <code>y0 = 2</code>, o <code>x0 = 1/2</code> i <code>y0 = 0,5</code>. ' +
       'Un punt és solució del <b>sistema</b> només si compleix <b>les dues</b> equacions alhora: ' +
-      'observa què ocorre quan compleix una sola.',
+      'observa què passa quan només en compleix una.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
@@ -406,10 +406,10 @@
         escenarios([
           { txt: 'sí que és solució: (3, 2)', tit: 'Compleix les dues equacions', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '3', py: '2' } },
           { txt: 'només compleix la (1)', tit: 'Punt d\'una recta però no de l\'altra', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '0', py: '4' } },
-          { txt: 'no compleix cap', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '1', py: '1' } },
-          { txt: 'solució amb fraccions', tit: 'La solució no sempre és sencera', set: { e1: '2x+y=4', e2: '4x-y=1', px: '5/6', py: '7/3' } },
+          { txt: 'no en compleix cap', set: { e1: '2x+3y=12', e2: 'x-y=1', px: '1', py: '1' } },
+          { txt: 'solució amb fraccions', tit: 'La solució no sempre és entera', set: { e1: '2x+y=4', e2: '4x-y=1', px: '5/6', py: '7/3' } },
           { txt: 'decimals amb coma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', px: '2', py: '2' } },
-          { txt: 'rectes paral·leles (SI)', tit: 'Cap punt pot complir les dues', set: { e1: 'x+y=2', e2: 'x+y=5', px: '1', py: '1' } },
+          { txt: 'rectes paral·leles (SI)', tit: 'Cap punt no pot complir les dues', set: { e1: 'x+y=2', e2: 'x+y=5', px: '1', py: '1' } },
           { txt: 'rectes coincidents (SCI)', tit: 'Infinits punts són solució', set: { e1: 'x+y=4', e2: '2x+2y=8', px: '1', py: '3' } }
         ])
       ],
@@ -450,16 +450,16 @@
             nota('El punt està en les dues rectes alhora, així que pertany a la intersecció: és solució del sistema.');
         } else if (cuantas === 1) {
           veredicto = S.badge('P NO és solució del sistema', 'no') +
-            nota('Cura: compleix <b>una</b> equació no basta. El punt està sobre una de les rectes, ' +
+            nota('Compte: amb complir <b>una</b> equació no n\'hi ha prou. El punt és sobre una de les rectes, ' +
               'però no sobre l\'altra, i la solució del sistema és el que tenen <b>en comú</b>.');
         } else {
           veredicto = S.badge('P NO és solució del sistema', 'no') +
             nota('El punt no està sobre cap de les dues rectes.');
         }
-        h += S.paso(2, 'Veredicte: ' + cuantas + ' de 2 equacions satisfetes.<br>' + veredicto);
+        h += S.paso(2, 'Veredicte: hi ha ' + cuantas + ' de 2 equacions satisfetes.<br>' + veredicto);
 
         var puntos = [{ x: P[0], y: P[1], etiqueta: 'P(' + S.etq(num(P[0]), 3) + ', ' + S.etq(num(P[1]), 3) + ')', color: cuantas === 2 ? COL.verde : COL.morado }];
-        var leg = leyenda2(s).concat([{ color: cuantas === 2 ? COL.verde : COL.morado, texto: 'punto P' }]);
+        var leg = leyenda2(s).concat([{ color: cuantas === 2 ? COL.verde : COL.morado, texto: 'punt P' }]);
         if (d.tipo === 'SCD') {
           if (!(igualF(d.sol[0], P[0]) && igualF(d.sol[1], P[1]))) {
             puntos.push({ x: d.sol[0], y: d.sol[1], etiqueta: 'solució', color: COL.verde, dy: 22 });
@@ -490,8 +490,8 @@
   R.unaEcuacion = function (node) {
     S.shell(node, 'Una equació, infinites solucions',
       'Escriu <b>una sola</b> equació lineal amb dues incògnites. ' + COMO_ECU + '<br>' +
-      'Trieu després de quin valor sencer $x$ comença la taula i quants punts vols. ' +
-      'Fixa\'t en què a cada valor de $x$ li correspon un valor de $y$: per això hi ha ' +
+      'Tria després a partir de quin valor enter de $x$ comença la taula i quants punts vols. ' +
+      'Fixa\'t que a cada valor de $x$ li correspon un valor de $y$: per això hi ha ' +
       '<b>infinites</b> solucions i totes juntes formen una recta.',
       [
         { id: 'ecu', label: 'Equació', type: 'text', value: '2x+3y=12', ancho: '15rem' },
@@ -500,10 +500,10 @@
         escenarios([
           { txt: '2x+3y=12', set: { ecu: '2x+3y=12', x0: -2, np: 6 } },
           { txt: 'x-y=1', tit: 'Pendent 1', set: { ecu: 'x-y=1', x0: -2, np: 6 } },
-          { txt: '3x=2y-1 (orden libre)', set: { ecu: '3x=2y-1', x0: -2, np: 6 } },
+          { txt: '3x=2y-1 (ordre lliure)', set: { ecu: '3x=2y-1', x0: -2, np: 6 } },
           { txt: '0,5x+y=3 (decimals)', set: { ecu: '0,5x+y=3', x0: -2, np: 6 } },
           { txt: 'x/2+y/3=1 (fraccions)', set: { ecu: 'x/2+y/3=1', x0: -2, np: 6 } },
-          { txt: 'y=4 (recta horizontal)', set: { ecu: 'y=4', x0: -2, np: 6 } },
+          { txt: 'y=4 (recta horitzontal)', set: { ecu: 'y=4', x0: -2, np: 6 } },
           { txt: 'x=3 (recta vertical)', tit: 'Aquí no es pot aïllar y', set: { ecu: 'x=3', x0: -2, np: 6 } }
         ])
       ],
@@ -517,7 +517,7 @@
         var np = S.entero(v.np, 2, 10, 'El nombre de punts');
         var r = S.rectaDe(e.coef[0], e.coef[1], e.b);
 
-        var h = enun('Una equació lineal amb dues incògnites no té una solució: té infinites parelles $(x, y)$.');
+        var h = enun('Una equació lineal amb dues incògnites no té una sola solució: té infinites parelles $(x, y)$.');
         h += S.expr('Equació (ja reduïda)', S.ecuTex(e.coef, e.b, ['x', 'y']));
 
         var xs = [], i;
@@ -525,8 +525,8 @@
 
         if (esCero(r.b)) {
           var xf = r.c.entre(r.a);
-          h += S.paso(1, 'Aquí el coeficient $y$ és $0$: l\'equació no depèn de $y$. ' +
-            'Es aïlla directament $x$ i queda una <b>recta vertical</b>.' + KD('x = ' + FD(xf)));
+          h += S.paso(1, 'Aquí el coeficient de $y$ és $0$: l\'equació no depèn de $y$. ' +
+            'S\'aïlla directament $x$ i queda una <b>recta vertical</b>.' + KD('x = ' + FD(xf)));
           var tv0 = tablaValores(r, xs);
           h += S.paso(2, 'Qualsevol valor de $y$ val: la $x$ sempre és la mateixa.' +
             tablaValoresHTML(tv0, 'Algunes solucions'));
@@ -543,12 +543,12 @@
         }
 
         var m = r.a.opuesto().entre(r.b), n = r.c.entre(r.b);
-        h += S.paso(1, 'Desplaiem $y$ per a poder anar donant valors a $x$: passem el terme en $x$ a l\'altre membre ' +
+        h += S.paso(1, 'Aïllem $y$ per poder anar donant valors a $x$: passem el terme en $x$ a l\'altre membre ' +
           'i dividim entre el coeficient de $y$.' +
           KD('y = \\dfrac{' + FT(r.c) + ' - ' + (esCero(r.a) ? '0' : (FT(r.a) + 'x')) + '}{' + FT(r.b) + '} \\quad\\Longrightarrow\\quad ' +
             S.explicitaTex(r)));
         h += S.kvs([
-          'pendiente m = ' + K(FT(m)),
+          'pendent m = ' + K(FT(m)),
           'ordenada en l\'origen n = ' + K(FT(n)),
           S.badge('forma explícita y = m x + n', 'info')
         ]);
@@ -562,13 +562,13 @@
             '$' + S.puntoTex(p.x, p.y) + '$'
           ];
         });
-        h += S.paso(2, 'Donem valors sencers a $x$ i calculem la $y$ corresponent. ' +
+        h += S.paso(2, 'Donem valors enters a $x$ i calculem la $y$ corresponent. ' +
           'Cada fila és una solució diferent de l\'equació.' +
           S.tabla(['x', 'Substituïm', 'y', 'Solució (x, y)'], filas, { thPrimera: false }));
 
         h += S.paso(3, 'En portar aquests punts al pla es veu que estan alineats: el conjunt de <b>totes</b> ' +
           'les solucions de l\'equació és una recta. Per això una sola equació no determina un punt, ' +
-          'i fa falta una segona equació per a tenir un sistema amb solució única.',
+          'i cal una segona equació per tenir un sistema amb solució única.',
           'ap-paso-clave');
 
         h += fig(S.plano({
@@ -580,7 +580,7 @@
           leyenda: [{ color: COL.azul, texto: 'solucions de l\'equació' }],
           titulo: 'Les infinites solucions formen una recta',
           label: 'Recta de solucions de l\'equació',
-          cap: 'Els punts de la taula són només set dels infinits punts de la recta.'
+          cap: 'Els punts de la taula són només ' + tv.puntos.length + ' dels infinits punts de la recta.'
         }));
         return h;
       }));
@@ -595,8 +595,8 @@
       '$\\left\\{\\begin{array}{l} a x + b y = c \\\\ a\'x + b\'y = c\' \\end{array}\\right.$ ' +
       'i observa alhora tres coses: la classificació del sistema, la comparació de les raons ' +
       '$a/a\'$, $b/b\'$ i $c/c\'$, i la posició de les dues rectes. ' +
-      'Tots els coeficients són sencers entre −6 i 6. ' +
-      'Prova a deixar iguals les raons de $x$ i $y$ però diferent la dels termes independents.',
+      'Tots els coeficients són enters entre −6 i 6. ' +
+      'Prova de deixar iguals les raons de $x$ i $y$ però diferent la dels termes independents.',
       [
         { id: 'a1', label: 'a', type: 'range', value: 1, min: -6, max: 6, step: 1 },
         { id: 'b1', label: 'b', type: 'range', value: 1, min: -6, max: 6, step: 1 },
@@ -605,7 +605,7 @@
         { id: 'b2', label: "b'", type: 'range', value: -1, min: -6, max: 6, step: 1 },
         { id: 'c2', label: "c'", type: 'range', value: 1, min: -12, max: 12, step: 1 },
         escenarios([
-          { txt: 'assecants (SCD)', tit: 'Raons de x i y diferents', set: { a1: 1, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 } },
+          { txt: 'secants (SCD)', tit: 'Raons de x i y diferents', set: { a1: 1, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 } },
           { txt: 'paral·leles (SI)', tit: 'Mateixes raons en x i y, diferent en c', set: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 10 } },
           { txt: 'coincidents (SCI)', tit: 'Les tres raons iguals', set: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 8 } },
           { txt: 'una recta horitzontal', set: { a1: 0, b1: 1, c1: 3, a2: 2, b2: -1, c2: 1 } },
@@ -621,11 +621,11 @@
         var c2 = S.entero(v.c2, -12, 12, "El terme independent c'");
         if (a1 === 0 && b1 === 0) {
           throw Error('En la primera equació, a i b no poden ser 0 alhora: 0x + 0y = c no és una recta. ' +
-            'Mou el control lliscant de a o b.');
+            'Mou el control lliscant d\'a o el de b.');
         }
         if (a2 === 0 && b2 === 0) {
           throw Error("En la segona equació, a' i b' no poden ser 0 alhora: 0x + 0y = c' no és una recta. " +
-            "Mou el lliscador de a' o el de b'.");
+            "Mou el control lliscant d'a' o el de b'.");
         }
         var A = S.matDe([[a1, b1], [a2, b2]]), b = [F(c1), F(c2)];
         var d = S.discute(A, b, ['x', 'y']);
@@ -656,8 +656,8 @@
           (cx !== 0
             ? 'Com $ab\' - a\'b \\neq 0$, les raons $a/a\'$ i $b/b\'$ són <b>diferents</b>: les rectes es tallen.'
             : (cy === 0 && cz === 0
-              ? 'Els tres productes creuats són $0$: les tres raons coincideixen i les dues equacions són la <b>misma recta</b>.'
-              : 'Les raons de $x$ i $y$ coincideixen però la dels termes independents no: rectes <b>paral·lels</b> diferents.')));
+              ? 'Els tres productes en creu són $0$: les tres raons coincideixen i les dues equacions són la <b>mateixa recta</b>.'
+              : 'Les raons de $x$ i $y$ coincideixen però la dels termes independents no: rectes <b>paral·leles</b> diferents.')));
 
         var conclusion;
         if (d.tipo === 'SCD') {
@@ -665,7 +665,7 @@
             'una única solució, ' + K(S.puntoTex(d.sol[0], d.sol[1])) + '.';
         } else if (d.tipo === 'SCI') {
           conclusion = 'Com $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} = \\dfrac{c}{c\'}$, la segona equació és la primera ' +
-            'multiplicada per un número: sobra informació i el sistema és <b>compatible indeterminat</b>.';
+            'multiplicada per un nombre: sobra informació i el sistema és <b>compatible indeterminat</b>.';
         } else {
           conclusion = 'Com $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} \\neq \\dfrac{c}{c\'}$, les dues equacions es contradiuen: ' +
             'el sistema és <b>incompatible</b>.';
@@ -694,11 +694,11 @@
      4 · equivalentes · Sistemas equivalentes
      ================================================================== */
   var TRANS = [
-    { value: 'mult1', label: 'Multiplica l\'equació (1) per k' },
-    { value: 'mult2', label: 'Multiplica l\'equació (2) per k' },
+    { value: 'mult1', label: 'Multiplicar l\'equació (1) per k' },
+    { value: 'mult2', label: 'Multiplicar l\'equació (2) per k' },
     { value: 'suma', label: 'Substituir (2) per (2) + k·(1)' },
     { value: 'resta', label: 'Substituir (2) per (2) − k·(1)' },
-    { value: 'inter', label: 'Intercanvia les dues equacions' },
+    { value: 'inter', label: 'Intercanviar les dues equacions' },
     { value: 'cero', label: '⚠ PROHIBIDA: multiplicar l\'equació (1) per 0' },
     { value: 'copia', label: '⚠ PROHIBIDA: substituir (2) per una còpia de (1)' }
   ];
@@ -707,8 +707,8 @@
     S.shell(node, 'Sistemes equivalents',
       'Dos sistemes són <b>equivalents</b> quan tenen exactament les mateixes solucions. ' +
       COMO_ECU + '<br>' +
-      'Trieu una transformació i un número $k$ (' + COMO_NUM + ') i compara la solució abans i després. ' +
-      'Les dues últimes transformacions de la llista estan marcades com prohibides: comprova-ho tu mateix.',
+      'Tria una transformació i un nombre $k$ (' + COMO_NUM + ') i compara la solució abans i després. ' +
+      'Les dues últimes transformacions de la llista estan marcades com a prohibides: comprova-ho tu mateix.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
@@ -740,7 +740,7 @@
           if (esCero(k)) { prohibida = true; }
           g1 = esc1(f1, k); g2 = f2.slice();
           texto = 'Multipliquem els <b>dos membres</b> de l\'equació (1) per $k = ' + FT(k) + '$. ' +
-            'Multiplicar una equació per un nombre diferent de zero no canvia les seves solucions, ' +
+            'Multiplicar una equació per un nombre diferent de zero no en canvia les solucions, ' +
             'perquè l\'operació es pot desfer dividint entre $k$.';
         } else if (op === 'mult2') {
           if (esCero(k)) { prohibida = true; }
@@ -817,7 +817,7 @@
 
         if (prohibida) {
           h += S.paso(3, 'Regla que cal recordar: només són transformacions vàlides ' +
-            '<b>multiplicar una equació per un número diferent de 0</b>, ' +
+            '<b>multiplicar una equació per un nombre diferent de 0</b>, ' +
             '<b>sumar a una equació un múltiple d\'una altra</b> e ' +
             '<b>intercanviar equacions</b>. Tota la resta pot perdre o inventar solucions.',
             'ap-paso-clave');
@@ -874,8 +874,8 @@
       }
     }
     if (mejor) {
-      return nota('Es pot fer, però en despullar $' + vars[iv] + '$ en l\'equació (' + (e0 + 1) +
-        ') apareixen denominadors. Hauríem estat més còmode despullar $' + vars[mejor.va] +
+      return nota('Es pot fer, però en aïllar $' + vars[iv] + '$ en l\'equació (' + (e0 + 1) +
+        ') apareixen denominadors. Hauria estat més còmode aïllar $' + vars[mejor.va] +
         '$ en l\'equació (' + (mejor.ec + 1) + '), el coeficient del qual és $' + FT(s.A.a[mejor.ec][mejor.va]) + '$.');
     }
     return nota('En aquest sistema cap coeficient és $1$ ni $-1$: les fraccions són inevitables ' +
@@ -886,13 +886,13 @@
     S.shell(node, 'Mètode de substitució',
       COMO_ECU + '<br>' +
       'Tria quina incògnita vols aïllar i en quina de les dues equacions. ' +
-      'La miniaplicació buida, substitueix en l\'altra equació, resol l\'equació d\'una incògnita que ' +
+      'L\'applet aïlla, substitueix en l\'altra equació, resol l\'equació d\'una incògnita que ' +
       'resulta i torna enrere. Prova les quatre combinacions: totes porten a la mateixa solució, ' +
-      'però unes donen comptes molt més nets que unes altres.',
+      'però unes donen comptes molt més nets que d\'altres.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
-        { id: 'des', label: 'Desplaça', type: 'select', options: [{ value: 'x', label: 'la incògnita x' }, { value: 'y', label: 'la incògnita i' }], value: 'x', ancho: '11rem' },
+        { id: 'des', label: 'Aïllar', type: 'select', options: [{ value: 'x', label: 'la incògnita x' }, { value: 'y', label: 'la incògnita i' }], value: 'x', ancho: '11rem' },
         { id: 'ec', label: 'En l\'equació', type: 'select', options: [{ value: '1', label: '(1)' }, { value: '2', label: '(2)' }], value: '2', ancho: '8rem' },
         escenarios([
           { txt: 'elecció còmoda: x en (2)', tit: 'Coeficient 1', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x', ec: '2' } },
@@ -902,7 +902,7 @@
           { txt: 'amb fraccions', set: { e1: 'x/2+y/3=1', e2: 'x-y=1', des: 'x', ec: '2' } },
           { txt: 'incompatible (SI)', set: { e1: 'x+y=2', e2: '2x+2y=7', des: 'x', ec: '1' } },
           { txt: 'indeterminat (SCI)', set: { e1: 'x+y=4', e2: '2x+2y=8', des: 'x', ec: '1' } },
-          { txt: 'falta una incògnita', tit: 'La miniaplicació corregeix l\'elecció', set: { e1: 'y=4', e2: '2x-y=0', des: 'x', ec: '1' } }
+          { txt: 'falta una incògnita', tit: 'L\'applet corregeix l\'elecció', set: { e1: 'y=4', e2: '2x-y=0', des: 'x', ec: '1' } }
         ])
       ],
       guarda(function (v) {
@@ -911,7 +911,7 @@
         var desde = (String(v.ec) === '2') ? 1 : 0;
         var res = S.sustitucion(s.A, s.b, { despejar: des, desde: desde, vars: ['x', 'y'] });
 
-        var h = enun('Idea del mètode: <b>aïllar una incògnita</b> en una equació i <b>porta aquesta expressió</b> ' +
+        var h = enun('Idea del mètode: <b>aïllar una incògnita</b> en una equació i <b>portar aquesta expressió</b> ' +
           'a l\'altra, per a quedar-nos amb una sola incògnita.');
         h += S.kvs([
           'incògnita aïllada: ' + K(res.despejada),
@@ -930,7 +930,7 @@
           leyenda: leyenda2(s),
           titulo: 'Comprovació gràfica',
           label: 'Rectes del sistema i solució obtinguda per substitució',
-          cap: 'El punt obtingut amb el compte és exactament el tall de les dues rectes.'
+          cap: 'El punt obtingut amb el càlcul és exactament el tall de les dues rectes.'
         }));
         return h;
       }));
@@ -942,17 +942,17 @@
   R.igualacion = function (node) {
     S.shell(node, 'Mètode d\'igualació',
       COMO_ECU + '<br>' +
-      'Tria la incògnita que es desplaceu <b>en les dues equacions</b>. Com les dues expressions valen ' +
+      'Tria la incògnita que s\'aïlla <b>a les dues equacions</b>. Com que les dues expressions valen ' +
       'el mateix (aquesta incògnita), es poden igualar entre si i desapareix una incògnita. ' +
       'Aquest mètode és especialment còmode quan el sistema ja ve amb una incògnita aïllada, ' +
       'com $y = 2x-1$ e $y = -x+5$.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
-        { id: 'des', label: 'Desplaça en ambdues', type: 'select', options: [{ value: 'x', label: 'la incògnita x' }, { value: 'y', label: 'la incògnita i' }], value: 'y', ancho: '13rem' },
+        { id: 'des', label: 'Aïllar a totes dues', type: 'select', options: [{ value: 'x', label: 'la incògnita x' }, { value: 'y', label: 'la incògnita i' }], value: 'y', ancho: '13rem' },
         escenarios([
           { txt: 'aïllar y', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'y' } },
-          { txt: 'despejar x', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x' } },
+          { txt: 'aïllar x', set: { e1: '2x+3y=12', e2: 'x-y=1', des: 'x' } },
           { txt: 'ja aïllades: y=2x-1, y=-x+5', tit: 'El cas ideal per igualar', set: { e1: 'y=2x-1', e2: 'y=-x+5', des: 'y' } },
           { txt: 'amb fraccions', set: { e1: 'x/2+y/3=1', e2: '2x-y=4', des: 'y' } },
           { txt: 'decimals amb coma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', des: 'y' } },
@@ -965,7 +965,7 @@
         var des = (v.des === 'x') ? 'x' : 'y';
         var res = S.igualacion(s.A, s.b, { despejar: des, vars: ['x', 'y'] });
 
-        var h = enun('Idea del mètode: desplaceu <b>la mateixa incògnita</b> en les dues equacions i igualar ' +
+        var h = enun('Idea del mètode: aïllar <b>la mateixa incògnita</b> a les dues equacions i igualar ' +
           'les dues expressions obtingudes.');
         h += S.kvs(['incògnita aïllada en les dues: ' + K(res.despejada), badgeTipo(res.tipo)]);
         if (res.aviso) h += '<div class="mx-info">' + res.aviso + '</div>';
@@ -995,17 +995,17 @@
       COMO_ECU + '<br>' +
       'Tria quina incògnita vols <b>fer desaparèixer</b>. L\'applet calcula el m.c.m. dels seus dos ' +
       'coeficients, multiplica cada equació pel número necessari perquè quedin oposats i suma ' +
-      'les dues equacions. És el mètode més ràpid quan els coeficients d\'una incògnita ja ' +
+      'les dues equacions. És el mètode més ràpid quan els coeficients d\'una incògnita ja són ' +
       'iguals o oposats, com en $3x+2y=7$ i $3x-2y=1$.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: '5x-2y=11', ancho: '13rem' },
-        { id: 'eli', label: 'Suprimeix', type: 'select', options: [{ value: 'x', label: 'la incògnita x' }, { value: 'y', label: 'la incògnita i' }], value: 'y', ancho: '11rem' },
+        { id: 'eli', label: 'Eliminar', type: 'select', options: [{ value: 'x', label: 'la incògnita x' }, { value: 'y', label: 'la incògnita i' }], value: 'y', ancho: '11rem' },
         escenarios([
           { txt: 'eliminar y (m.c.m. de 3 i 2)', set: { e1: '2x+3y=12', e2: '5x-2y=11', eli: 'y' } },
           { txt: 'eliminar x (m.c.m. de 2 i 5)', set: { e1: '2x+3y=12', e2: '5x-2y=11', eli: 'x' } },
           { txt: 'coeficients ja oposats', tit: 'N\'hi ha prou amb sumar', set: { e1: '3x+2y=7', e2: '3x-2y=1', eli: 'y' } },
-          { txt: 'coeficients iguals', tit: 'N\'hi ha prou amb restaurar', set: { e1: 'x+4y=9', e2: 'x-2y=3', eli: 'x' } },
+          { txt: 'coeficients iguals', tit: 'N\'hi ha prou amb restar', set: { e1: 'x+4y=9', e2: 'x-2y=3', eli: 'x' } },
           { txt: 'amb fraccions', set: { e1: 'x/2+y/3=1', e2: '2x-y=4', eli: 'y' } },
           { txt: 'decimals amb coma', set: { e1: '0,5x+y=3', e2: 'x-2y=-2', eli: 'x' } },
           { txt: 'incompatible (SI)', set: { e1: 'x+y=2', e2: '2x+2y=7', eli: 'x' } },
@@ -1017,8 +1017,8 @@
         var eli = (v.eli === 'x') ? 'x' : 'y';
         var res = S.reduccion(s.A, s.b, { eliminar: eli, vars: ['x', 'y'] });
 
-        var h = enun('Idea del mètode: multiplicar cada equació per un nombre perquè els coeficients de ' +
-          'una incògnita quedin <b>oposats</b>; en sumar, aquesta incògnita es va.');
+        var h = enun('Idea del mètode: multiplicar cada equació per un nombre perquè els coeficients ' +
+          'd\'una incògnita quedin <b>oposats</b>; en sumar, aquesta incògnita se\'n va.');
         h += S.kvs([
           'incògnita eliminada: ' + K(res.eliminada),
           'multiplicador de (1): ' + K(FT(res.m1)),
@@ -1028,7 +1028,7 @@
         if (res.aviso) h += '<div class="mx-info">' + res.aviso + '</div>';
         h += pasosHTML(res);
         h += finalHTML(res, s);
-        h += nota('Multiplica una equació sencera per un nombre diferent de zero i dues equacions són ' +
+        h += nota('Multiplicar una equació sencera per un nombre diferent de zero i sumar dues equacions són ' +
           'transformacions que donen un sistema <b>equivalent</b>: per això el resultat és vàlid. ' +
           'Aquest mateix mecanisme, repetit de forma ordenada, és el mètode de Gauss.');
 
@@ -1044,7 +1044,7 @@
           leyenda: leyenda2(s),
           titulo: 'Comprovació gràfica',
           label: 'Rectes del sistema i solució obtinguda per reducció',
-          cap: 'L\'equació que queda després de sumar curta a les dues rectes just en el seu punt comú.'
+          cap: 'L\'equació que queda després de sumar talla les dues rectes just en el seu punt comú.'
         }));
         return h;
       }));
@@ -1070,14 +1070,14 @@
       (res.tipo === 'SCD'
         ? KD(S.puntoTex(res.sol[0], res.sol[1]))
         : (res.tipo === 'SCI' ? 'infinites solucions' : 'sense solució')) + '</div></div>';
-    return tarjeta(titulo + ' · ' + res.pasos.length + ' pasos', cuerpo, clase);
+    return tarjeta(titulo + ' · ' + res.pasos.length + ' passos', cuerpo, clase);
   }
 
   R.comparaMetodos = function (node) {
     S.shell(node, 'Els tres mètodes en paral·lel',
       COMO_ECU + '<br>' +
       'El mateix sistema es resol alhora per <b>substitució</b>, <b>igualació</b> i <b>reducció</b>. ' +
-      'Els tres donen sempre la mateixa solució (si n\'hi ha): el que canvia és la comoditat dels comptes. ' +
+      'Els tres donen sempre la mateixa solució (si n\'hi ha): el que canvia és la comoditat dels càlculs. ' +
       'Al final l\'applet raona quin convé en aquest sistema concret.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: '2x+3y=12', ancho: '13rem' },
@@ -1141,14 +1141,14 @@
         if (opuestosX || opuestosY || igualesX || igualesY) {
           reco = 'reducció';
           motivo = 'els coeficients de $' + ((opuestosX || igualesX) ? 'x' : 'y') + '$ ja són ' +
-            ((opuestosX || opuestosY) ? 'opuestos' : 'iguals') + ', així que n\'hi ha prou amb ' +
+            ((opuestosX || opuestosY) ? 'oposats' : 'iguals') + ', així que n\'hi ha prou amb ' +
             ((opuestosX || opuestosY) ? 'sumar' : 'restar') + ' les dues equacions i no cal multiplicar per res.';
         } else if (unos.length) {
           reco = 'substitució';
           motivo = 'la incògnita $' + unos[0].va + '$ té coeficient $\\pm 1$ en l\'equació (' + unos[0].ec +
             '), així que en aïllar-la no apareix cap denominador.';
           if (yaDespejadas) {
-            motivo += ' També seria molt còmoda la <b>igualació</b>, perquè $y$ es buida netament en les dues equacions.';
+            motivo += ' També seria molt còmoda la <b>igualació</b>, perquè $y$ s\'aïlla netament en les dues equacions.';
           }
         } else if (yaDespejadas) {
           reco = 'igualació';
@@ -1158,7 +1158,7 @@
           motivo = 'cap coeficient és $1$ ni $-1$: aïllar produiria fraccions des del primer pas, ' +
             'mentre que la reducció treballa només amb productes i sumes de nombres enters.';
         }
-        h += S.paso(2, 'En aquest sistema convé el mètode <b>' + reco + '</b>, perquè ' + motivo,
+        h += S.paso(2, 'En aquest sistema convé aplicar la <b>' + reco + '</b>, perquè ' + motivo,
           'ap-paso-clave');
         h += nota('Regla pràctica: si alguna incògnita té coeficient $1$ o $-1$, substitució; ' +
           'si els coeficients d\'una incògnita són iguals o oposats, reducció; ' +
@@ -1183,18 +1183,18 @@
   R.metodoGrafico = function (node) {
     S.shell(node, 'Mètode gràfic',
       COMO_ECU + '<br>' +
-      'L\'applet despulla $y$ en cada equació, construeix una taula de valors, dibuixa les dues rectes ' +
+      'L\'applet aïlla $y$ a cada equació, construeix una taula de valors, dibuixa les dues rectes ' +
       'i llegeix la solució en el punt de tall. Usa la casella per a veure o amagar les taules i el ' +
-      'deslizador per a ampliar o reduir la finestra del dibuix. ' +
+      'control lliscant per a ampliar o reduir la finestra del dibuix. ' +
       'Recorda que el mètode gràfic dóna la solució <b>aproximada</b>: només és exacta quan el tall ' +
-      'cau sobre un punt de coordenades senceres.',
+      'cau sobre un punt de coordenades enteres.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: 'x+y=5', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
-        { id: 'zoom', label: 'ventana ±', type: 'range', value: 8, min: 4, max: 20, step: 1 },
+        { id: 'zoom', label: 'finestra ±', type: 'range', value: 8, min: 4, max: 20, step: 1 },
         { id: 'tab', label: 'veure taules de valors', type: 'check', value: true },
         escenarios([
-          { txt: 'tall sencer (3, 2)', set: { e1: 'x+y=5', e2: 'x-y=1', zoom: 8, tab: true } },
+          { txt: 'tall enter (3, 2)', set: { e1: 'x+y=5', e2: 'x-y=1', zoom: 8, tab: true } },
           { txt: 'tall fraccionari', tit: 'La lectura gràfica només aproxima', set: { e1: '2x+3y=4', e2: '5x-7y=1', zoom: 8, tab: true } },
           { txt: 'una recta horitzontal', set: { e1: 'y=3', e2: '2x-y=1', zoom: 8, tab: true } },
           { txt: 'una recta vertical', set: { e1: 'x=2', e2: 'x+2y=8', zoom: 8, tab: true } },
@@ -1214,7 +1214,7 @@
 
         var h = S.expr('Sistema', S.sisTex(s.A, s.b, ['x', 'y']));
 
-        h += S.paso(1, 'Escrivim cada equació a <b>forma explícita</b> $y = m x + n$ ' +
+        h += S.paso(1, 'Escrivim cada equació en <b>forma explícita</b> $y = m x + n$ ' +
           '(si el coeficient de $y$ és 0 la recta és vertical i s\'escriu $x = k$).' +
           KD('\\begin{aligned}(1)\\quad & ' + S.explicitaTex(r1) + ' \\\\ (2)\\quad & ' + S.explicitaTex(r2) + '\\end{aligned}'));
 
@@ -1245,13 +1245,13 @@
         }));
 
         if (c.tipo === 'punto') {
-          h += S.paso(verTab ? 3 : 2, 'Les rectes es tallen en un punt. Les vostres coordenades exactes s\'obtenen ' +
+          h += S.paso(verTab ? 3 : 2, 'Les rectes es tallen en un punt. Les seves coordenades exactes s\'obtenen ' +
             'resolent el sistema; el dibuix serveix per a <b>veure</b> i comprovar la solució.' +
             S.expr('Solució', S.puntoTex(c.x, c.y)) +
             S.kvs(['x = ' + K(FT(c.x)), 'y = ' + K(FT(c.y)), badgeTipo('SCD')]) +
             (c.x.d === 1n && c.y.d === 1n
-              ? nota('Aquí les coordenades són senceres, així que es llegeixen bé en la gràfica.')
-              : nota('Les coordenades no són senceres: en la gràfica només es poden estimar ' +
+              ? nota('Aquí les coordenades són enteres, així que es llegeixen bé a la gràfica.')
+              : nota('Les coordenades no són enteres: a la gràfica només es poden estimar ' +
                 '($x \\approx ' + S.kf(num(c.x), 3) + '$, $i \\approx ' + S.kf(num(c.y), 3) + '$). ' +
                 'Aquest és el punt feble del mètode gràfic.')),
             'ap-paso-clave');
@@ -1276,7 +1276,7 @@
   var CASOS = [
     ['SCD', 'Rectes secants', 'Un únic punt en comú. El sistema és compatible determinat (SCD): ' +
       'té una sola solució. Les raons compleixen $\\dfrac{a}{a\'} \\neq \\dfrac{b}{b\'}$.'],
-    ['SI', 'Rectes paral·lels', 'Cap punt en comú. El sistema és incompatible (SI): no té solució. ' +
+    ['SI', 'Rectes paral·leles', 'Cap punt en comú. El sistema és incompatible (SI): no té solució. ' +
       'Les raons compleixen $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} \\neq \\dfrac{c}{c\'}$.'],
     ['SCI', 'Rectes coincidents', 'Infinits punts en comú, tots els de la recta. El sistema és ' +
       'compatible indeterminat (SCI). Les raons compleixen $\\dfrac{a}{a\'} = \\dfrac{b}{b\'} = \\dfrac{c}{c\'}$.']
@@ -1294,16 +1294,16 @@
       'Dues rectes del pla només poden estar de tres maneres: tallar-se en un punt, ser paral·leles o ' +
       'ser la mateixa recta. Aquests tres casos corresponen exactament als tres tipus de sistema. ' +
       COMO_ECU + '<br>' +
-      'Usa els botons d\'escenari per a saltar d\'un cas a un altre, o escriviu les vostres pròpies equacions i ' +
+      'Usa els botons d\'escenari per saltar d\'un cas a un altre, o escriu les teves pròpies equacions i ' +
       'comprova en quin cas cauen.',
       [
         { id: 'e1', label: 'Equació (1)', type: 'text', value: 'x+y=5', ancho: '13rem' },
         { id: 'e2', label: 'Equació (2)', type: 'text', value: 'x-y=1', ancho: '13rem' },
         escenarios([
-          { txt: 'assecants · SCD', tit: 'Una única solució', set: { e1: 'x+y=5', e2: 'x-y=1' } },
+          { txt: 'secants · SCD', tit: 'Una única solució', set: { e1: 'x+y=5', e2: 'x-y=1' } },
           { txt: 'paral·leles · SI', tit: 'Cap solució', set: { e1: 'x+2y=4', e2: '2x+4y=10' } },
           { txt: 'coincidents · SCI', tit: 'Infinites solucions', set: { e1: 'x+2y=4', e2: '2x+4y=8' } },
-          { txt: 'assecants perpendiculars', set: { e1: 'y=2x-1', e2: 'x+2y=6' } },
+          { txt: 'secants perpendiculars', set: { e1: 'y=2x-1', e2: 'x+2y=6' } },
           { txt: 'paral·leles horitzontals', set: { e1: 'y=2', e2: 'y=-3' } },
           { txt: 'paral·leles verticals', set: { e1: 'x=1', e2: 'x=4' } },
           { txt: 'coincidents amb fraccions', set: { e1: 'x/2+y/2=2', e2: 'x+y=4' } },
@@ -1331,25 +1331,25 @@
         h += S.paso(1, 'Comparem els coeficients amb productes creuats, que valen encara que algun coeficient sigui 0.' +
           KD('a b\' - a\'b = ' + FT(pAB) + ', \\qquad a c\' - a\'c = ' + FT(pAC) + ', \\qquad b c\' - b\'c = ' + FT(pBC)) +
           (esCero(pAB)
-            ? 'El primer és $0$: les dues rectes tenen la <b>misma adreça</b>.'
-            : 'El primer no és $0$: les adreces són <b>diferents</b> i per tant les rectes es tallen.'));
+            ? 'El primer és $0$: les dues rectes tenen la <b>mateixa direcció</b>.'
+            : 'El primer no és $0$: les direccions són <b>diferents</b> i per tant les rectes es tallen.'));
 
         h += S.paso(2, 'Els pendents (o la verticalitat) confirmen l\'anterior.' +
           KD('\\begin{aligned}(1)\\quad & ' + S.explicitaTex(r1) + ' \\\\ (2)\\quad & ' + S.explicitaTex(r2) + '\\end{aligned}') +
           (c.tipo === 'punto'
             ? 'Pendents diferents: les rectes es creuen una sola vegada.'
             : (c.tipo === 'paralelas'
-              ? 'Misma pendent i diferent ordenada en l\'origen: mai es troben.'
-              : 'Misma pendent i mateixa ordenada en l\'origen: és una única recta escrita de dues formes.')));
+              ? 'Mateix pendent i ordenada a l\'origen diferent: mai no es troben.'
+              : 'Mateix pendent i mateixa ordenada a l\'origen: és una única recta escrita de dues maneres.')));
 
         var conclusion;
         if (d.tipo === 'SCD') {
           conclusion = 'Hi ha exactament <b>un</b> punt que compleix les dues equacions: ' +
             KD(S.puntoTex(d.sol[0], d.sol[1])) +
-            'Geometria i àlgebra diuen el mateix: un punt de tall  una única solució.';
+            'Geometria i àlgebra diuen el mateix: un punt de tall ⟺ una única solució.';
         } else if (d.tipo === 'SI') {
           conclusion = 'No hi ha <b>cap</b> punt que compleixi les dues equacions alhora. ' +
-            'En resoldre apareix un absurd del tipus $0 = k$ amb $k \\neq 0$: això és, algebraicament, ' +
+            'En resoldre apareix un absurd del tipus $0 = c$ amb $c \\neq 0$: això és, algebraicament, ' +
             'el paral·lelisme de les rectes.';
         } else {
           conclusion = 'Tots els punts de la recta compleixen les dues equacions. ' +
